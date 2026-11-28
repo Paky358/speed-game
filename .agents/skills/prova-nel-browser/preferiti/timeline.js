@@ -561,7 +561,7 @@
       }
       await W.dorme(250);
     }
-    no("la partita sullo stesso telefono non finisce («" + T(P).slice(0, 160) + "»)");
+    no("la partita sullo stesso telefono non finisce dopo " + turni + " turni («" + T(P).slice(0, 160) + "») · errori: " + W.erroriTel().slice(0, 3).join(" | "));
   }
   COPIONE.aggiungi("tp3", { nome: "Linea del tempo sullo stesso telefono: ricordi, posti con gli anni, anno, carta girata; poi niente carte ripetute", fai: async function () {
     RIC = { "Il matrimonio di Ciro": 2018 };
@@ -574,6 +574,9 @@
     var viste = JSON.parse(P.localStorage.getItem("sg-tl-viste") || "{}");
     if (Object.keys(viste).length < 7) no("le carte viste ricordate sono " + Object.keys(viste).length);
     if (!await W.aspetta(function () { return W.clicca(P, /Rigioca/); }, 5000)) no("non trovo «Rigioca»");
+    // (dal 22 nov 2026 «↻ Rigioca» sullo stesso telefono mostra prima le regole di prima: si riparte da lì)
+    var bR = await W.aspetta(function () { return P.document.querySelector(".stepper") && [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Comincia|Gioca|Inizia|▶/.test(x.textContent) && !/Rigioca/.test(x.textContent) && !x.disabled; }); }, 4000);
+    if (bR) { bR.click(); await W.dorme(400); }
     var n2 = await partitaLocale(P, t2);
     var doppie = t2.filter(function (x) { return x !== "Il matrimonio di Ciro" && t1.indexOf(x) >= 0; });
     if (doppie.length) no("nella seconda partita tornano carte della prima: " + doppie.join(" | "));

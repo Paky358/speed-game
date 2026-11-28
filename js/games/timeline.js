@@ -3310,7 +3310,8 @@
   // sceglie = questo telefono deve ancora scegliere: allora la riga dice anche il premio a chi è più veloce («+50 al più veloce»)
   function testoContaT(vm, guardo, sceglie) {
     var au = vm.carta && vm.carta.autore, pr = vm.giocatori.filter(function (g) { return !g.via && g.id !== au; }).length, n = vm.hannoScelto.length;
-    var c = vm.giro >= vm.carte && vm.carte > 1 ? "🔥 Ultima carta ×2" : "⚡ Carta " + vm.giro + " di " + vm.carte;
+    // («×2» qui solo per chi non ha la carta in mano: a chi sceglie lo dice già la carta, «🔥 ×2»)
+    var c = vm.giro >= vm.carte && vm.carte > 1 ? "🔥 Ultima carta" + (sceglie ? "" : " ×2") : "⚡ Carta " + vm.giro + " di " + vm.carte;
     if (sceglie) return c + " · +" + VELOCE + " al più veloce" + (n ? " · ✅ " + n + " su " + pr : "");
     return c + " · " + (n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : "nessuno ha scelto");
   }
