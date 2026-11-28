@@ -17,7 +17,7 @@ window.SG_PREZZO_FOTO = {
   "a1-coca-cola": "a/aa/CocaColaBottle_background_free.png|795",   // Coca-Cola, 1,5 litri
   "a1-acqua-6": "c/ce/Water_Bottle_(51308317077).jpg|1113",   // Acqua naturale, 6 bottiglie
   "a1-banane": "a/a9/Bunch_of_bananas_on_sale.jpg|4165",   // Banane, 1 kg
-  "a1-zucchero": "3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg|1149",   // Zucchero bianco, 1 kg
+  "a1-zucchero": "3/31/Sugar_on_a_blue_plate_(close_up).jpg|2304",   // Zucchero bianco, 1 kg (28 nov 2026, il proprietario: prima tre mucchietti quasi tutti di zucchero di canna scuro; prima Sucre_blanc_cassonade_complet_rapadura.jpg)
   "a1-farina": "0/09/Flours.jpg|4751",   // Farina 00, 1 kg
   "a1-sale-grosso": "b/b8/Sea_Salt_-_Macro_(51840172425).jpg|5184",   // Sale grosso, 1 kg
   "a1-peroni-66": "3/30/Bottle_Peroni_Nastro_Azzurro.jpg|1182",   // Birra Peroni, 66 cl
@@ -257,7 +257,7 @@ window.SG_PREZZO_FOTO = {
   "a2-sciarpa-squadra": "9/97/Uzbekistan_national_football_team_supporter.jpg|3024",   // Sciarpa della squadra
   "a2-havaianas": "5/5f/Havaianas_Aqua_and_White_Flip_flops_at_Lung_Mei_Beach.jpg|5184",   // Infradito Havaianas
   "a2-camicia": "a/a5/Camisade_puño_doble.jpg|1697",   // Camicia bianca da uomo
-  "a2-canottiera": "e/e6/Old_style_vest_(tank_top),_from_1950s_Chinese_advertisement.jpg|285",   // Canottiera della salute
+  "a2-canottiera": "loc:carte/prezzo/a2-canottiera.jpg",   // Canottiera della salute (28 nov 2026, il proprietario: «tagliamo quella parte sotto che non ha senso»: ritagliata sopra l'orlo ripiegato e portata a 540 px; fonte Commons «Old style vest (tank top), from 1950s Chinese advertisement.jpg», pubblico dominio)
   "a2-felpa": "c/c2/Hoodie_m7agar.jpg|1200",   // Felpa col cappuccio
   "a2-pigiama": "1/1c/Flannel_Shirt_For_Abi.jpg|2382",   // Pigiama di flanella
   "a2-adilette": "8/83/Adidas_Purple_Original_Adilette_22_Slide.jpg|5184",   // Ciabatte Adidas Adilette
@@ -677,7 +677,7 @@ window.SG_PREZZO_FOTO = {
   "a5-v-pianista#2": "5/5b/Fortepian_Calisia_M-280.jpg|4608",   // Panchetta regolabile
   "a5-v-pianista#3": "1/18/Metronomes_101.jpgsubstantially_substrate_supply_surface_switch.jpg|1200",   // Metronomo
   "a5-v-dj#0": "2/2f/DJM_350.jpg|1923",   // Console Pioneer DJ
-  "a5-v-dj#1": "0/0e/Electrodynamic-loudspeaker.png|524",   // Due casse attive
+  "a5-v-dj#1": "a/ae/Nubert_nuPro_A-700_Powered_Speaker_(Aktiv-Lautsprecherbox),_edited_and_partly_reconstructed,_without_background.jpg|1750",   // Due casse attive (28 nov 2026, ripasso dei disegni: prima uno schema tecnico con numeri e righe sopra la cassa, che non si potevano tagliare via; prima Electrodynamic-loudspeaker.png)
   "a5-v-dj#2": "0/00/Słuchawki_referencyjne_K-701_firmy_AKG.jpg|1881",   // Cuffie da DJ
   "a5-v-dj#3": "6/62/Disco_ball.jpg|223",   // Palla stroboscopica
   "a5-v-streamer#0": "0/04/MSI-Gaming-PC_2024-09-30.png|3840",   // PC da gaming
@@ -893,7 +893,7 @@ window.SG_PREZZO_FOTO = {
   "a7-burro-250-g": "3/3c/Block_of_butter_in_butter_dish.jpg|3024",   // Burro, 250 g
   "a7-wurstel-wudy-grill-3-pezzi": "8/8b/Wiener_Wuerstchen_(fcm).jpg|2700",   // Wurstel Aia Wudy Grill, 3 pezzi (250 g)
   "a7-pan-bauletto-mulino-bianco-400-g": "3/39/Breadindia.jpg|640",   // Pan Bauletto Mulino Bianco, 400 g
-  "a7-yogurt-activia-bianco-4-vasetti": "7/7a/Yasuda_yogurt_150ml.jpg|640",   // Yogurt Activia bianco, 4 vasetti
+  // "a7-yogurt-activia-bianco-4-vasetti": tolta il 28 nov 2026 (il proprietario: era una bottiglietta giapponese, un altro prodotto; su Commons nessuna foto libera di vasetti di yogurt bianco): resta l'emoji
   "a7-prosecco-doc-brut-75-cl": "c/ce/Prosecco_di_Conegliano_bottle_and_glass.jpg|2406",   // Prosecco DOC brut, 75 cl
   "a7-olio-di-semi-di-girasole-1-litro": "3/33/Bottle_1_liter_Sunflower_refined_oil.jpg|1200",   // Olio di semi di girasole, 1 litro
   "a7-tavoletta-milka-al-latte-100-g": "9/90/Milka_Alpine_Milk_Chocolate_bar_100g.jpg|2960",   // Tavoletta Milka al latte, 90 g
