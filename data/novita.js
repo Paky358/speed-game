@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 465,
+    data: "28 novembre 2026",
+    titolo: "Ruota: il CruciRuota è un cruciverba vero 🧩",
+    descrizione: [
+      "🧩 Nel CruciRuota le quattro parole del tema si incrociano come in un cruciverba vero, in orizzontale e in verticale, ognuna col suo numero. Una lettera che esce in un incrocio aiuta due parole; intorno, le caselle nere.",
+      "🎡 La ruota è più grande: niente più scritte come «Sery gira la ruota…» (si vede già dal punteggio illuminato). «🔒 La so!» è un tasto piccolo nell'angolo in basso a sinistra e le faccine stanno nell'angolo a destra.",
+      "🔤 Le caselle del tabellone hanno sempre la stessa forma, in ogni manche, gioco veloce e telefono: il tabellone può essere più grande o più piccolo, ma la casella non si allunga e non si schiaccia mai."
+    ]
+  },
+  {
     v: 464,
     data: "28 novembre 2026",
     titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",

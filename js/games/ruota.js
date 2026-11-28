@@ -227,6 +227,29 @@
   function listaSp(tipo) { var l = tipo === "tempo" ? window.SG_RUOTA_TEMPO : tipo === "mondo" ? window.SG_RUOTA_MONDO : tipo === "cruci" ? window.SG_RUOTA_CRUCI : null; return Array.isArray(l) ? l : []; }
   function chiaveSp(tipo, it) { return tipo === "cruci" ? it.p.join("|").toUpperCase() : String(it.f).toUpperCase(); }
   function annoTesto(a) { a = Math.round(+a || 0); return a < 0 ? -a + " a.C." : String(a); }   // (gli anni senza il punto delle migliaia)
+  // 🧩 (28 nov 2026, il proprietario: «le parole si devono incastrare tra di loro… una lettera posizionata in un punto preciso
+  // fa indovinare anche altre parole») il CruciRuota è un cruciverba vero: la griglia come testo, righe separate da «|», «#» = casella
+  // nera. Lo schema di ogni tema (s: [x, y, "o"|"v"] per parola, w, h) lo fa .agents/skills/prova-nel-browser/ruota-cruci/schemi.js
+  var RIGHE_MAX = 9;
+  var FORMA_CELLA = 1.35;   // (28 nov 2026) la casella del tabellone: alta 1,35 volte la sua larghezza, sempre   // (le righe che il tabellone può avere: 4 per le frasi, fino a 9 per il cruciverba)
+  function griglia(it) {
+    var g = [], y, j;
+    for (y = 0; y < it.h; y++) { g.push([]); for (j = 0; j < it.w; j++) g[y].push("#"); }
+    it.p.forEach(function (w, i) { var s = it.s[i]; w = String(w).toUpperCase(); for (j = 0; j < w.length; j++) g[s[1] + (s[2] === "v" ? j : 0)][s[0] + (s[2] === "o" ? j : 0)] = w.charAt(j); });
+    return g.map(function (r) { return r.join(""); }).join("|");
+  }
+  function celleParola(it, i) { var s = it.s[i], out = []; for (var j = 0; j < it.p[i].length; j++) out.push((s[1] + (s[2] === "v" ? j : 0)) * (it.w + 1) + s[0] + (s[2] === "o" ? j : 0)); return out; }
+  function eCruci(tab) { return String(tab || "").indexOf("#") >= 0; }
+  // le parole lette dal disegno della griglia (ogni fila di 2 o più caselle, in riga e in colonna): i numeri e i conti di chi scrive
+  function paroleDi(tab) {
+    var rr = String(tab || "").split("|"), h = rr.length, w = rr[0].length, out = [], x, y, st;
+    function c(x, y) { return y >= 0 && y < h && x >= 0 && x < w && rr[y].charAt(x) !== "#"; }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+      if (c(x, y) && !c(x - 1, y) && c(x + 1, y)) { st = []; for (var a = x; c(a, y); a++) st.push(y * (w + 1) + a); out.push({ d: "o", celle: st }); }
+      if (c(x, y) && !c(x, y - 1) && c(x, y + 1)) { st = []; for (var b = y; c(x, b); b++) st.push(b * (w + 1) + x); out.push({ d: "v", celle: st }); }
+    }
+    return out;
+  }
   // il tabellone: righe da 12 caselle, a capo tra una parola e l'altra
   function righe(frase) {
     var out = [], riga = "";
@@ -345,7 +368,7 @@
       var fr = null, cat = "", it, x;
       if (tipo === "tempo" && (it = pescaSp("tempo"))) { fr = String(it.f).toUpperCase(); cat = annoTesto(it.anno); }
       else if (tipo === "mondo" && (it = pescaSp("mondo"))) { fr = String(it.f).toUpperCase(); cat = it.paese + ": " + String(it.parola).toUpperCase(); }
-      else if (tipo === "cruci" && (it = pescaSp("cruci"))) { fr = chiaveSp("cruci", it); cat = it.c; }
+      else if (tipo === "cruci" && (it = pescaSp("cruci")) && it.s) { fr = griglia(it); cat = it.c; }   // 🧩 il cruciverba
       else if (tipo === "triplete") {
         var c = tri ? tri.c : catTriplete();
         if (c) { x = pesca(function (y) { return lampoOk(y) && y.c === c; }); fr = x.f; cat = x.c; tri = tri || { n: 0, di: 3, c: c, vinti: {}, ultimo: null }; tri.n++; }
@@ -355,14 +378,14 @@
       fr.split("").forEach(function (ch, k) { if (eLettera(ch)) pos.push(k); });
       var L = { tipo: tipo, frase: fr, cat: cat, pos: mischiaArr(pos), n: 0, T: [Date.now()], fuori: {}, chi: null, cand: [], prove: 0, vince: null };
       if (tri) L.tri = tri;
-      if (tipo === "cruci") { L.ok = [0, 0, 0, 0]; L.parole = {}; }
+      if (tipo === "cruci") { L.ok = it.p.map(function () { return 0; }); L.parole = {}; L.par = it.p.map(function (w, i) { return { p: String(w).toUpperCase(), celle: celleParola(it, i) }; }); }
       return L;
     }
     function apriLampo(L) {
       P.lampo = L; P.fase = "lampo";
       P.msg = L.tipo === "tempo" ? "⏳ La ruota del tempo! Cosa è successo nel " + L.cat + "? Vale " + fmtN(PREMIO_LAMPO) :
         L.tipo === "mondo" ? "🌍 GiraMondo! Cosa vuol dire " + L.cat.split(": ")[1] + "? Vale " + fmtN(PREMIO_LAMPO) :
-        L.tipo === "cruci" ? "🧩 CruciRuota! Quattro parole sul tema: " + fmtN(CRUCI_PAROLA) + " l'una" :
+        L.tipo === "cruci" ? "🧩 CruciRuota! Un cruciverba di quattro parole sul tema: " + fmtN(CRUCI_PAROLA) + " l'una" :
         L.tipo === "triplete" ? "🎯 Triplete, frase " + L.tri.n + " di 3: " + fmtN(PREMIO_LAMPO) + (L.tri.n === 1 ? " l'una, tutte e 3 alla stessa persona +" + fmtN(TRI_BONUS) : "") :
         "🔔 Frase lampo! Chi la sa prenota: vale " + fmtN(PREMIO_LAMPO) + " e comincia la manche";
     }
@@ -464,7 +487,7 @@
     P.lampoTab = function () {
       var L = P.lampo, vis = {}, tutta = P.fase === "lampofine";
       for (var k = 0; k < L.n; k++) vis[L.pos[k]] = 1;
-      if (L.ok) { var rg = 0; L.frase.split("").forEach(function (ch, i) { if (ch === "|") rg++; else if (L.ok[rg]) vis[i] = 1; }); }
+      if (L.ok && L.par) L.par.forEach(function (q, r) { if (L.ok[r]) q.celle.forEach(function (i) { vis[i] = 1; }); });   // (le parole trovate: tutte le loro caselle)
       return L.frase.split("").map(function (ch, i) { return eLettera(ch) && !vis[i] && !tutta ? "_" : ch; }).join("");
     };
     P.lampoRivela = function () {   // compare una lettera (in un posto a caso)
@@ -511,18 +534,20 @@
     // 🧩 il CruciRuota: chi prenota scrive le parole che sa (anche una sola). Ogni parola giusta vale CRUCI_PAROLA e resta
     // scoperta; una parola scritta tutta e sbagliata (o nessuna parola) = fuori dal CruciRuota, come nella frase lampo
     function cruciSoluzione(p, testo) {
-      var L = P.lampo, vere = L.frase.split("|"), scritte = String(testo || "").split("|"), nuove = [], sbagliata = false;
-      vere.forEach(function (w, r) {
+      var L = P.lampo, viste = P.lampoTab(), t = String(testo || ""), nuove = [], sbagliata = false;
+      L.par.forEach(function (q, r) {
         if (L.ok[r]) return;
-        var x = scritte[r] || "";
-        if (x.indexOf("?") >= 0 || x.indexOf("_") >= 0 || solo(x).length !== solo(w).length) return;   // (parola lasciata vuota o a metà)
-        if (solo(x) === solo(w)) nuove.push(r); else sbagliata = true;
+        if (!q.celle.some(function (i) { return viste.charAt(i) === "_"; })) return;   // (già tutta scoperta dalle lettere: non la scrive nessuno)
+        var x = q.celle.map(function (i) { return t.charAt(i); }).join("");
+        if (x.indexOf("?") >= 0 || x.indexOf("_") >= 0 || solo(x).length !== solo(q.p).length) return;   // (parola lasciata vuota o a metà)
+        if (solo(x) === solo(q.p)) nuove.push(r); else sbagliata = true;
       });
+      var vere = L.par.map(function (q) { return q.p; });
       if (sbagliata || !nuove.length) { lampoFuori(p.id, sbagliata ? "❌ Sbagliato!" : "🏳️ Nessuna parola!"); return; }
       nuove.forEach(function (r) { L.ok[r] = p.id; });
-      // le lettere di quelle parole non escono più una per una
-      var riga = []; var rg = 0; L.frase.split("").forEach(function (ch) { riga.push(rg); if (ch === "|") rg++; });
-      L.pos = L.pos.slice(0, L.n).concat(L.pos.slice(L.n).filter(function (k) { return !L.ok[riga[k]]; }));
+      // le lettere di quelle parole non escono più una per una (negli incroci la lettera è già scoperta: aiuta anche l'altra parola)
+      var trovata = {}; L.par.forEach(function (q, r) { if (L.ok[r]) q.celle.forEach(function (i) { trovata[i] = 1; }); });
+      L.pos = L.pos.slice(0, L.n).concat(L.pos.slice(L.n).filter(function (k) { return !trovata[k]; }));
       var premio = CRUCI_PAROLA * nuove.length;
       p.totale += premio; p.stat.lampo++; L.parole[p.id] = (L.parole[p.id] || 0) + nuove.length; L.ultimo = p.id;
       L.chi = null; L.cand = []; L.prove++;
@@ -1598,21 +1623,21 @@
     }
     // 🧩 le parole che un bot sa scrivere adesso (le altre restano "?"): null se non ne riconosce nessuna
     function cruciBot(b) {
-      var L = P.lampo; if (!b || !L || !L.ok) return null;
-      var vere = L.frase.split("|"), viste = P.lampoTab().split("|"), sa = false;
-      var out = vere.map(function (w, r) {
-        if (L.ok[r]) return w;
-        var noti = viste[r].replace(/_/g, "").length, q = noti / w.length;
-        if (conosce(b.nome, w, liv) && q >= ({ facile: 0.55, medio: 0.4, difficile: 0.28 }[liv] || 0.4) + (H.botSoglia[b.id + r] || 0)) { sa = true; return w; }
-        return viste[r].replace(/_/g, "?");
+      var L = P.lampo; if (!b || !L || !L.ok || !L.par) return null;
+      var viste = P.lampoTab(), out = viste.split(""), sa = false;
+      L.par.forEach(function (q, r) {
+        if (L.ok[r]) return;
+        var buchi = q.celle.filter(function (i) { return viste.charAt(i) === "_"; }).length; if (!buchi) return;
+        var qq = 1 - buchi / q.celle.length;
+        if (conosce(b.nome, q.p, liv) && qq >= ({ facile: 0.55, medio: 0.4, difficile: 0.28 }[liv] || 0.4) + (H.botSoglia[b.id + r] || 0)) { sa = true; q.celle.forEach(function (i, j) { out[i] = q.p.charAt(j); }); }
       });
-      return sa ? out.join("|") : null;
+      return sa ? out.join("").replace(/_/g, "?") : null;
     }
     function botCruci() {
       var L = P.lampo; H.botSoglia = H.botSoglia || {};
       P.giocatori.forEach(function (b) {
         if (!b.bot || b.via || L.fuori[b.id] || H.botAspetta[b.id]) return;
-        L.frase.split("|").forEach(function (w, r) { if (H.botSoglia[b.id + r] == null) H.botSoglia[b.id + r] = Math.random() * 0.15; });
+        L.par.forEach(function (w, r) { if (H.botSoglia[b.id + r] == null) H.botSoglia[b.id + r] = Math.random() * 0.15; });
         if (!cruciBot(b)) return;
         var rr = { facile: [1100, 2400], medio: [800, 1800], difficile: [550, 1300] }[liv] || [800, 1800], d = rr[0] + Math.random() * (rr[1] - rr[0]), n = L.n;
         H.botAspetta[b.id] = true;
@@ -2101,8 +2126,8 @@
     // in alto, fisso: categoria, tabellone, cosa succede (e l'orologio dei momenti col fiato sospeso)
     ui.cat = el("div", { class: "ru-cat" });
     ui.tab = el("div", { class: "ru-tab" }); ui.celle = [];
-    for (var r = 0; r < RIGHE; r++) for (var c = 0; c < COL; c++) {
-      var d = el("div", { class: "ru-cella vuota" }); ui.celle.push(d); ui.tab.appendChild(d);
+    for (var r = 0; r < RIGHE_MAX; r++) for (var c = 0; c < COL; c++) {
+      var d = el("div", { class: "ru-cella vuota" }); if (r >= RIGHE) d.hidden = true; ui.celle.push(d); ui.tab.appendChild(d);   // (le righe in più solo per il cruciverba)
       // mentre risolvi: tocchi una casella coperta per scriverci
       d.addEventListener("click", function (e) { var b = e.currentTarget._buco; if (ui.scrivi && b != null) { ui.cur = b; ui.ridisegna(); } });
     }
@@ -2424,7 +2449,7 @@
     var S = ui.S, b = banda(ui, true), h = Math.max(0, b.bot - b.top), D0 = Math.round(S.VW * 0.98);
     var su = 0.06, giu = 0.02;   // (la lancetta sporge sopra la ruota del 5%; 15 nov 2026, il proprietario: «tagliata in basso non mi va bene»: sempre INTERA)
     var d = Math.max(0, Math.min(D0, h / (1 + su + giu)));
-    d = Math.min(d, S.VW * (ui.modo === "ruota" ? 0.92 : 0.8));   // 🎡 (27 nov 2026) sempre della stessa misura, grande quanto ci sta (intera)
+    d = Math.min(d, S.VW * (ui.modo === "ruota" ? 0.97 : 0.8));   // (28 nov 2026, il proprietario: «la ruota è la cosa principale, facciamola più grande possibile»)   // 🎡 (27 nov 2026) sempre della stessa misura, grande quanto ci sta (intera)
     var serve = d * (1 + su + giu), y = (serve <= h ? (h - serve) / 2 : 0) + d * su, x = (S.VW - d) / 2;   // (y: dentro la striscia)
     var k = [Math.round(b.top), Math.round(h), Math.round(x), Math.round(y), Math.round(d), D0].join("|");
     if (k === ui.kAlto) return;
@@ -2446,7 +2471,15 @@
     // 🎡 (19 nov 2026) una misura sola per tutta la partita: caselle alte una volta e mezza, mai più di un dodicesimo dello schermo
     var S = ui.S, cella = ui.celle[0], cw = cella ? cella.offsetWidth : 0;
     var lampo = ui.modo === "lampo";   // (27 nov 2026: nei giochi veloci la ruota non c'è: il tabellone si prende lo spazio)
-    var ch = cw > 0 ? Math.floor(lampo ? Math.min(cw * 2.15, S.VH * 0.088) : Math.min(cw * 1.6, S.VH * 0.066)) : 0;
+    // (28 nov 2026, il proprietario: «quel quadratino bianco non deve essere una volta più stretto, una volta più lungo… scegliamo una forma
+    // e basta») la casella è SEMPRE alta FORMA_CELLA volte la sua larghezza, in ogni manche, gioco veloce e telefono; il tabellone può essere
+    // più grande o più piccolo (se le righe non ci stanno si stringe tutto, casella compresa), mai la casella allungata o schiacciata
+    var nR = ui.vm && eCruci(ui.vm.tab) ? ui.vm.tab.split("|").length : RIGHE, hMax = S.VH * (nR > RIGHE ? 0.5 : lampo ? 0.36 : 0.27);
+    var largo = ui.tab.parentNode ? ui.tab.parentNode.clientWidth : 0, gap = 3, pad = 14;
+    var cwPieno = largo ? (largo - pad - gap * (COL - 1)) / COL : cw, cwOk = Math.min(cwPieno, (hMax - pad - gap * (nR - 1)) / nR / FORMA_CELLA);
+    var lw = cwOk < cwPieno - 0.5 ? Math.floor(cwOk * COL + gap * (COL - 1) + pad) + "px" : "";
+    if (ui.tab.style.maxWidth !== lw) { ui.tab.style.maxWidth = lw; ui.tab.style.marginLeft = ui.tab.style.marginRight = lw ? "auto" : ""; ui.tab.style.width = lw ? "100%" : ""; }
+    var ch = cw > 0 ? Math.floor(cwOk * FORMA_CELLA) : 0;
     if (ch === ui.chTab) return;
     ui.chTab = ch;
     ui.tab.classList.toggle("alta", ch > 0);
@@ -2665,7 +2698,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     tempo: { ico: "⏳", tit: "LA RUOTA DEL TEMPO", nome: "La ruota del tempo!", sotto: "Cosa è successo in quell'anno? Chi la sa prenota: " + fmtN(PREMIO_LAMPO) },
     mondo: { ico: "🌍", tit: "GIRAMONDO", nome: "GiraMondo!", sotto: "Cosa vuol dire questa parola straniera? Chi la sa prenota: " + fmtN(PREMIO_LAMPO) },
     triplete: { ico: "🎯", tit: "TRIPLETE", nome: "Triplete!", sotto: "3 frasi sullo stesso tema: " + fmtN(PREMIO_LAMPO) + " l'una, tutte e 3 +" + fmtN(TRI_BONUS) },
-    cruci: { ico: "🧩", tit: "CRUCIRUOTA", nome: "CruciRuota!", sotto: "4 parole sul tema, " + fmtN(CRUCI_PAROLA) + " l'una: prenota e scrivi quelle che sai" }
+    cruci: { ico: "🧩", tit: "CRUCIRUOTA", nome: "CruciRuota!", sotto: "un cruciverba di 4 parole sul tema, " + fmtN(CRUCI_PAROLA) + " l'una: prenota e scrivi quelle che sai" }
   };
   // la riga sopra il tabellone nei giochi veloci
   function titoloLampo(L, cat) {
@@ -2743,6 +2776,8 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     var mtx = vm.msg || "";
     if (ui.flat && (f === "spiega" || f === "fintro" || f === "finemanche" && vm.vince || ["fbusta", "fesito", "frivela", "fcambio"].indexOf(f) >= 0 || mioTurno && FASI_FIN.indexOf(f) >= 0 || f === "lampo" && L && !L.chi || mioTurno && (f === "consonante" || f === "vocale" || f === "vlettera" || f === "express" || f === "sceltaexp" || f === "mistero"))) mtx = "";
     else if (ui.flat && f === "gira" && !vm.cons && !vm.exp && !mioTurno && att) mtx = "Consonanti finite: " + nomeDi(vm, cb, att, true) + " compra una vocale o risolve";
+    // (28 nov 2026, il proprietario: «sto Sery gira la ruota… tanto già è illuminato, non serve scrivere tutte queste cose»)
+    else if (ui.flat && (f === "girando" || /(gira la ruota|compra una vocale|prova a risolvere|ci ripensa)…?\.?$/.test(mtx))) mtx = "";
     if (ui.msg.textContent !== mtx) ui.msg.textContent = mtx;
     tempo(ui, vm);
     orologio(ui, vm);
@@ -3019,12 +3054,14 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   // 📐 (23 nov 2026, scelta C del proprietario) senza la ruota in mezzo la striscia e la riga che spiega scendono al centro dello spazio
   // libero tra i punteggi e i tasti: niente si ingrandisce, si sposta soltanto (sul telefono alto prima metà schermo restava vuota)
   function centraScritte(ui, on) {
-    var S = ui.S; [ui.striscia, ui.msg].forEach(function (e) { if (e.style.marginTop) e.style.marginTop = ""; });
+    var S = ui.S; [ui.striscia, ui.msg].forEach(function (e) { if (e.style.marginTop) e.style.marginTop = ""; if (e.style.visibility) e.style.visibility = ""; });
     if (!on) return;
     var el = !ui.striscia.hidden && ui.striscia.offsetHeight ? ui.striscia : ui.msg.offsetHeight ? ui.msg : null; if (!el) return;
     var ult = ui.msg.offsetHeight ? ui.msg : el, vr = S.vista.getBoundingClientRect();
     var bar = S.barraEl.classList.contains("on") ? S.barraEl.offsetHeight : 0, libero = (S.VH - bar - 8) - (ult.getBoundingClientRect().bottom - vr.top);
     if (libero > 60) el.style.marginTop = Math.floor(libero / 2) + "px";
+    // (28 nov 2026) se non c'è posto (chi scrive nel CruciRuota sul telefono piccolo) le righe non finiscono sopra la tastiera: si nascondono
+    else if (libero < 0) [ui.striscia, ui.msg].forEach(function (e) { e.style.visibility = "hidden"; });
   }
   // 🏁 (27 nov 2026) a fine manche i soldi della manche passano nel Totale: «+1.200» vola dalla riga Manche alla riga Totale, poi il Totale cresce
   function volaTotale(ui, id, d, tot) {
@@ -3194,13 +3231,18 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ui.nuove = nu; ui.tabPrec = b;
     }
     var nn = Object.keys(ui.nuove).length, passo = passoTessere(nn), nuove = 0, buco = 0;
-    var rr = righeIdx(vm.tab), su = Math.floor((RIGHE - Math.min(RIGHE, rr.length)) / 2);
-    ui.celle.forEach(function (d) { if (d.className !== "ru-cella vuota") d.className = "ru-cella vuota"; if (d.textContent) d.textContent = ""; d._buco = null; });
-    rr.slice(0, RIGHE).forEach(function (riga, r) {
+    var cr = eCruci(vm.tab), rr = righeIdx(vm.tab), nR = cr ? Math.min(RIGHE_MAX, rr.length) : RIGHE, su = cr ? 0 : Math.floor((RIGHE - Math.min(RIGHE, rr.length)) / 2);
+    // 🧩 il cruciverba: le caselle fuori dallo schema sono nere, la prima casella di ogni parola ha il suo numero
+    var num = {}; if (cr) { var nn0 = 0; paroleDi(vm.tab).map(function (q) { return q.celle[0]; }).sort(function (a, b) { return a - b; }).forEach(function (i) { if (!num[i]) num[i] = ++nn0; }); }
+    if (ui.tab.classList.contains("cruci") !== cr) { ui.tab.classList.toggle("cruci", cr); ui.chTab = -1; }
+    var vu = cr ? "ru-cella nero" : "ru-cella vuota";
+    ui.celle.forEach(function (d, i) { var hid = i >= nR * COL; if (d.hidden !== hid) d.hidden = hid; if (d.className !== vu) d.className = vu; if (d.textContent) d.textContent = ""; d._buco = null; if (d.hasAttribute("data-n")) d.removeAttribute("data-n"); });
+    rr.slice(0, nR).forEach(function (riga, r) {
       var x0 = Math.floor((COL - riga.len) / 2);
       for (var j = 0; j < riga.len; j++) {
         var k = riga.start + j, ch = vm.tab.charAt(k), d = ui.celle[(su + r) * COL + x0 + j];
-        if (!d || ch === " ") continue;
+        if (!d || ch === " " || ch === "#") continue;
+        if (num[k]) d.setAttribute("data-n", num[k]);
         if (ch === "_") {
           var sv = vivo && vivo.charAt(buco) !== "_" ? vivo.charAt(buco) : "", sc = inRisolvi && ui.scritto[buco] || sv;
           d.className = "ru-cella " + (sc ? "scritta" + (sv ? " vivo" : "") : "coperta") + (inRisolvi && buco === ui.cur ? " cursore" : ""); d.textContent = sc || "";
@@ -3245,7 +3287,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       var trovate = cruci && L.ok ? L.ok.filter(function (x) { return x; }).length : 0;
       var tx = !L ? "" : f === "lampofine" ? (cruci ? (L.vince ? "🧩 " + nomeDi(vm, ui.cb, L.vince, true) + " comincia la manche" : "Nessuna parola trovata") :
           L.vince ? "🎉 " + nomeDi(vm, ui.cb, L.vince, true) + " +" + fmtN(PREMIO_LAMPO) : "Nessuno l'ha indovinata") :
-        L.chi ? "✍️ " + nomeDi(vm, ui.cb, L.chi, true) + " risponde…" :
+        L.chi && !cruci ? "✍️ " + nomeDi(vm, ui.cb, L.chi, true) + " risponde…" :   // (il CruciRuota tiene il conto delle parole: chi risponde lo dice già la riga sotto)
         cruci ? fmtN(CRUCI_PAROLA) + " a parola · trovate " + trovate + " di 4" : "Vale " + fmtN(PREMIO_LAMPO) + " · lettere " + L.n + "/" + L.tot;
       if (ui.lampoSub.textContent !== tx) ui.lampoSub.textContent = tx;
     } else if (tipo === "buste") aggiornaBuste(ui, vm);
@@ -3493,7 +3535,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     ui.scrivi = mioTurno && (f === "risolvi" || f === "ftempo" || (f === "lampo" && !!(L && L.chi))) || !!ui.segreto;
     if (chiave === ui.kTast) { if (ui.scrivi) statoScritto(ui); if (ui.avAgg) ui.avAgg(vm); if (ui.finAgg) ui.finAgg(vm); return; }   // (cambia solo il numero di «⏩ Avanti», o chi ha risolto la finale)
     ui.kTast = chiave; svuota(ui.azioni); ui.okBtn = null; ui.annBtn = null; ui.rsStato = null; ui.avAgg = null; ui.finAgg = null;
-    if (ui.facc === undefined) ui.facc = cb.online && !cb.telefono && !cb.targa && ui.t.faccine ? ui.t.faccine() : null;   // la fila delle faccine (online)
+    if (ui.facc === undefined) { ui.facc = cb.online && !cb.telefono && !cb.targa && ui.t.faccine ? ui.t.faccine() : null; if (ui.facc && ui.flat) ui.facc.classList.add("ru-facc"); }   // la fila delle faccine (online; senza studio nell'angolo in basso a destra)
     function stato(txt, cls) { var d = el("div", { class: "ru-stato" + (cls ? " " + cls : ""), text: txt }); ui.azioni.appendChild(d); return d; }
     function aspetta(txt) { stato(txt); if (ui.facc) ui.azioni.appendChild(ui.facc); }   // chi guarda: cosa succede e le faccine
     function btn(cls, txt, fn, off) { var b = el("button", { class: "ru-btn " + cls, text: txt, onclick: fn }); if (off) b.disabled = true; return b; }
@@ -3593,12 +3635,14 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
         // la finestra la prima volta. Si tocca solo con almeno i punti che si perderebbero sbagliando (se no è spento e dice perché).
         if (vm.sel && vm.sel.id === att && FASI_SEL.indexOf(f) >= 0) stato("👆 " + nAtt + " sceglie… la " + vm.sel.L + "?", "piccolo");
         else if (f === "sceltaexp" || f === "mistero" || vm.exp) stato(f === "sceltaexp" ? "🚂 " + nAtt + " decide: Express o no?" : f === "mistero" ? "❓ " + nAtt + " decide: apre il Mistero?" : "🚂 " + nAtt + " è sull'Express: +" + fmtN(vm.expTot || 0) + "…", "piccolo");
-        var bSeg = btn("segreta corto" + (sgS.ok ? "" : " spento"), sgS.ok ? "🔒 La so! · vale " + fmtN(sgS.v) : "🔒 La so! · servono " + fmtN(sgS.serve) + " punti", function () {
+        var bSeg = btn("segreta corto angolo" + (sgS.ok ? "" : " spento"), "", function () {
           if (!sgS.ok) { rianima(bSeg, "no"); return; }
           function apri() { ui.segreto = segK(vm); ui.segTab = vm.tab; ui.scritto = []; ui.cur = 0; ui.kTast = ""; ui.ridisegna(); }
           if (!ui.segSpiegata) { ui.segSpiegata = true; return spiegaLocale(ui, "laso", apri); }   // 📖 la prima volta: la finestra che spiega
           apri();
         });
+        // (28 nov 2026, il proprietario: «sto La so! gigante… facciamolo più piccolo») un tasto piccolo in due righe: «🔒 La so!» e quanto vale
+        bSeg.textContent = ""; bSeg.appendChild(el("b", { text: "🔒 La so!" })); bSeg.appendChild(el("small", { text: sgS.ok ? "vale " + fmtN(sgS.v) : "servono " + fmtN(sgS.serve) }));
         if (!sgS.ok) bSeg.setAttribute("aria-disabled", "true");
         riga(ui.facc ? [ bSeg, ui.facc ] : [ bSeg ]);
         return;
@@ -3607,7 +3651,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
         return aspetta("🔒 Soluzione bloccata! A fine manche: giusta, prendi i punti; sbagliata, ne perdi metà · Tocca a " + nomeDi(vm, cb, att) + "…");
       if (me && !cb.telefono && ui.segNota === segK(vm) && FASI_SEG.indexOf(f) >= 0 && !(vm.lock && vm.lock.indexOf(cb.myId) >= 0))
         return aspetta("⏰ Troppo tardi per «La so!»: ormai è scoperto il 40% delle lettere · Tocca a " + nomeDi(vm, cb, att) + "…");
-      if (f === "lampo" && L && L.chi) return aspetta(L.tipo === "cruci" ? "🧩 " + nAtt + " risponde alla CruciRuota…" : "✍️ " + nAtt + " prova a risolvere " + ({ tempo: "la ruota del tempo", mondo: "il GiraMondo", triplete: "la frase del Triplete" }[L.tipo] || "la frase lampo") + "…");
+      if (f === "lampo" && L && L.chi) return aspetta(ui.flat ? "" : L.tipo === "cruci" ? "🧩 " + nAtt + " risponde alla CruciRuota…" : "✍️ " + nAtt + " prova a risolvere " + ({ tempo: "la ruota del tempo", mondo: "il GiraMondo", triplete: "la frase del Triplete" }[L.tipo] || "la frase lampo") + "…");   // (28 nov 2026) senza studio lo dice già la riga delle notizie («Giulia prenota! Scrive la soluzione…»): mai due volte
       if (me && me.via) return aspetta("Rientro nella partita…");
       var tx = f === "sceltaexp" ? "🚂 " + nAtt + " decide: Express o no?" : f === "mistero" ? "❓ " + nAtt + " decide: apre il Mistero?" :
         vm.exp ? "🚂 " + nAtt + " è sull'Express: +" + fmtN(vm.expTot || 0) + "… si ferma?" :
@@ -3775,7 +3819,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "Le lettere della frase compaiono una alla volta.", "Chi la sa " + prenota + " e scrive tutta la frase: se sbaglia, è fuori.",
       "Vale " + fmtN(PREMIO_LAMPO) + " punti e " + (vm.manche <= 1 ? "gira per primo la ruota nella prima manche." : "comincia la manche.") ] };
     if (t === "lampo:mondo") return { ico: "🌍", tit: "GiraMondo!", righe: [ "In alto c'è una parola straniera: cosa vuol dire?", "Le lettere della risposta compaiono una alla volta: chi la sa " + prenota + " e la scrive.", "Vale " + fmtN(PREMIO_LAMPO) + " punti e comincia la manche." ] };
-    if (t === "lampo:cruci") return { ico: "🧩", tit: "CruciRuota!", righe: [ "Quattro parole sullo stesso tema, una per riga.", "Le lettere compaiono piano: chi ne sa una " + prenota + " e scrive quelle che sa.", fmtN(CRUCI_PAROLA) + " punti a parola. Comincia la manche chi ne trova di più." ] };
+    if (t === "lampo:cruci") return { ico: "🧩", tit: "CruciRuota!", righe: [ "Un piccolo cruciverba: quattro parole sullo stesso tema che si incrociano, in orizzontale e in verticale. Una lettera in un incrocio aiuta due parole.", "Le lettere compaiono piano: chi ne sa una " + prenota + " e scrive quelle che sa.", fmtN(CRUCI_PAROLA) + " punti a parola. Comincia la manche chi ne trova di più." ] };
     if (t === "manche") {
       var r = [ "Categoria: " + String(vm.cat || "").toUpperCase() + (S0.firma != null ? " · " + firmaTesto(S0.firma) : ""), (tu ? "Cominci tu" : "Comincia " + chi) + ": gira la ruota col dito." ];
       if (S0.prima) r.push("Chiami una consonante: prendi lo spicchio per ogni volta che c'è. Le vocali costano " + fmtN(COSTO_VOCALE) + ".", "💥 Bancarotta: perdi i soldi della manche. Quando la sai, 💡 Risolvi.");
@@ -3879,16 +3923,13 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     statoScritto(ui);
   }
   // 🧩 quante parole del CruciRuota sono scritte tutte (le caselle coperte di una riga piene)
-  function paroleIntere(ui) {
-    var tab = ui.vm.tab, b = 0, rg = 0, righe = {};
-    for (var i = 0; i < tab.length; i++) {
-      var ch = tab.charAt(i);
-      if (ch === "|") { rg++; continue; }
-      if (ch !== "_") continue;
-      var r = righe[rg] || (righe[rg] = { tot: 0, pieni: 0 });
-      r.tot++; if (ui.scritto[b]) r.pieni++; b++;
-    }
-    return Object.keys(righe).filter(function (k) { return righe[k].pieni === righe[k].tot; }).length;
+  function paroleIntere(ui) {   // (le parole del cruciverba con tutte le caselle coperte scritte; negli incroci la stessa casella conta per tutte e due)
+    var tab = ui.vm.tab, buco = {}, b = 0;
+    for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") buco[i] = b++;
+    return paroleDi(tab).filter(function (q) {
+      var cop = q.celle.filter(function (i) { return buco[i] != null; });
+      return cop.length && cop.every(function (i) { return !!ui.scritto[buco[i]]; });
+    }).length;
   }
   function finale(t, vm, cb) {
     stile();   // (chi arriva proprio alla fine non ha mai aperto lo studio: il riquadro della finale ha bisogno delle regole di stile)
@@ -4342,6 +4383,10 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-flat .ru-cella{position:relative;border-radius:5px;background:linear-gradient(180deg,#ffffff,#e6eaf3);color:#0f1a44;box-shadow:inset 0 -3px 0 rgba(15,26,68,.16),inset 0 1px 0 #fff}",
       ".ru-flat .ru-cella.vuota{background:linear-gradient(180deg,#16276e,#101c55);box-shadow:inset 0 0 0 1px rgba(130,170,255,.14),inset 0 -2px 4px rgba(0,0,0,.35)}",
       ".ru-flat .ru-cella.coperta{background:linear-gradient(180deg,#ffffff,#e6eaf3)}",
+      // 🧩 il cruciverba: caselle nere fuori dallo schema, il numero piccolo in alto a sinistra sulla prima casella di ogni parola
+      ".ru-cella[hidden]{display:none}",
+      ".ru-flat .ru-tab.cruci .ru-cella.nero{background:#04061a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}",
+      ".ru-flat .ru-tab.cruci .ru-cella[data-n]:before{content:attr(data-n);position:absolute;left:2px;top:1px;font-size:max(9px,calc(var(--ru-ch,30px) * .26));font-weight:800;line-height:1;color:#46557f;z-index:2}",
       ".ru-flat .ru-cella.nuova{animation:none}",
       ".ru-flat .ru-cella.nuova:after{content:'';position:absolute;inset:-1px;border-radius:5px;background:radial-gradient(circle at 50% 40%,#e9f7ff,#5cc0ff 55%,#2e8fff);box-shadow:0 0 14px 3px rgba(79,180,255,.85);opacity:0;animation:ruAccende 1s ease-out backwards;animation-delay:var(--rit,0s);pointer-events:none}",
       "@keyframes ruAccende{0%{opacity:0}8%{opacity:1}58%{opacity:1}100%{opacity:0}}",
@@ -4364,6 +4409,11 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-btn.segreta.corto{flex:0 0 auto;min-height:40px;padding:0 18px;font-size:.9rem;border-radius:99px;margin:0 auto}",
       ".ru-btn.segreta.corto.spento{opacity:.55;color:#c9c2a8;box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.35)}",
       ".ru-btn.segreta.corto.no{animation:ruNo .45s ease-in-out}",
+      // (28 nov 2026) «La so!» e le faccine negli angoli in basso, appena sopra la barra del tempo, ai lati della ruota (la ruota è tonda: lì c'è posto), mai su una riga loro
+      ".ru-flat .ru-btn.segreta.angolo{position:absolute;left:10px;bottom:calc(100% + 4px);margin:0;min-height:0;height:auto;padding:5px 12px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.1;font-size:.86rem;max-width:42%;z-index:3}",
+      ".ru-flat .ru-btn.segreta.angolo b{font-weight:900;white-space:nowrap}.ru-flat .ru-btn.segreta.angolo small{font-size:.72rem;font-weight:800;opacity:.85;white-space:nowrap}",
+      ".ru-flat .ru-azioni .ru-facc{position:absolute;right:10px;bottom:calc(100% + 2px);margin:0;z-index:3}",
+      ".ru-flat .ru-azioni>.ru-riga:has(>.angolo):not(:has(>:not(.angolo):not(.ru-facc))){min-height:0;height:0}",
       // 🎡 la ruota che «si sveglia» quando tocca a me girarla: l'anello di luce pulsa e il disco dondola piano (niente mani, niente scritte)
       ".ru-dondola{position:absolute;inset:0;border-radius:50%}",
       ".ru-sveglia{position:absolute;inset:0.6%;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,236,160,.95),inset 0 0 18px 6px rgba(255,214,107,.75),0 0 22px 6px rgba(255,194,71,.7);opacity:0;pointer-events:none}",
@@ -4413,7 +4463,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "Con almeno " + COSTO_VOCALE + " puoi <b>comprare una vocale</b>. Quando pensi di saperla, <b>risolvi</b>: scrivi le lettere che mancano (tocca una casella per scriverci).",
       "Chi risolve si tiene i soldi della manche (almeno " + fmtN(MINIMO_RISOLVI) + "). Vince chi alla fine ne ha di più.",
       "🔔 <b>Giochi veloci</b>: la partita comincia con la frase lampo (chi la vince prende " + fmtN(PREMIO_LAMPO) + " e gira per primo); poi ogni manche si apre con un gioco senza ruota. Le lettere compaiono da sole: chi la sa tocca <b>Prenoto!</b> e la scrive; chi sbaglia è fuori da quel gioco. Online vince chi ha i riflessi più pronti, non chi ha internet più veloce.",
-      "I giochi veloci: 🔔 <b>Frase lampo</b> (vale " + fmtN(PREMIO_LAMPO) + "); 🌍 <b>GiraMondo</b> (una parola straniera curiosa: cosa vuol dire?); 🧩 <b>CruciRuota</b> (4 parole sul tema, una per riga: prenoti e scrivi quelle che sai, " + fmtN(CRUCI_PAROLA) + " l'una). Comincia la manche chi ha vinto il gioco veloce. Nelle manche la categoria può essere anche un anno («ANNO 79»): cosa è successo quell'anno?",
+      "I giochi veloci: 🔔 <b>Frase lampo</b> (vale " + fmtN(PREMIO_LAMPO) + "); 🌍 <b>GiraMondo</b> (una parola straniera curiosa: cosa vuol dire?); 🧩 <b>CruciRuota</b> (un piccolo cruciverba: 4 parole sul tema che si incrociano in orizzontale e in verticale, ognuna col suo numero; prenoti e scrivi quelle che sai, " + fmtN(CRUCI_PAROLA) + " l'una). Comincia la manche chi ha vinto il gioco veloce. Nelle manche la categoria può essere anche un anno («ANNO 79»): cosa è successo quell'anno?",
       "🔒 <b>La so!</b> Mentre gioca un altro puoi scrivere la soluzione in segreto e bloccarla (una volta per manche), ma solo all'inizio: finché è scoperto meno del 40% delle lettere. Il tasto ti dice quanto vale adesso: " + fmtN(SEG_MAX) + " a tabellone vuoto, poi sempre meno. Nessuno la vede: a fine manche, se era giusta prendi quei punti, se era sbagliata ne perdi metà. Si può solo se hai almeno i punti che perderesti. Online e contro i Bot, non sullo stesso telefono.",
       "🚂 <b>Express</b>: se la ruota si ferma lì, puoi salire sull'Express. Chiami consonanti senza girare (" + fmtN(EXPRESS_V) + " l'una), compri vocali e quando vuoi ti fermi e risolvi. Ma se sbagli una lettera o la soluzione: <b>Bancarotta</b>! Oppure giochi lo spicchio come uno normale.",
       "🔔 <b>Giro finale</b>: nell'ultima manche la ruota gira una volta sola. Ogni consonante vale quella cifra più " + fmtN(BONUS_VELOCE) + ", le vocali sono gratis ma non valgono niente. A turno si chiama una lettera e, se c'è, hai 5 secondi per decidere se risolvere.",
@@ -4487,5 +4537,5 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   });
 
   // per le prove
-  window.__RUOTA = { ui: function () { return R; }, fitCat: function () { if (R) catInDueRighe(R); }, creaPartita: creaPartita, controllaFrase: controllaFrase, spicchiDi: spicchiDi, apreMistero: apreMistero, leggiNostre: leggiNostre, righe: righe, righeIdx: righeIdx, coperta: coperta, solo: solo, corta: corta, valoreSeg: valoreSeg, quotaTab: quotaTab, decidiBot: decidiBot, letteraBot: letteraBot, SPICCHI: SPICCHI, BUSTE: BUSTE, INCASSI: INCASSI, frasi: frasi, durataGiro: durataGiro, GIRO_MIN: GIRO_MIN, GIRO_MAX: GIRO_MAX };
+  window.__RUOTA = { ui: function () { return R; }, fitCat: function () { if (R) catInDueRighe(R); }, creaPartita: creaPartita, controllaFrase: controllaFrase, spicchiDi: spicchiDi, apreMistero: apreMistero, leggiNostre: leggiNostre, righe: righe, righeIdx: righeIdx, coperta: coperta, solo: solo, corta: corta, valoreSeg: valoreSeg, quotaTab: quotaTab, decidiBot: decidiBot, letteraBot: letteraBot, SPICCHI: SPICCHI, BUSTE: BUSTE, INCASSI: INCASSI, frasi: frasi, durataGiro: durataGiro, GIRO_MIN: GIRO_MIN, GIRO_MAX: GIRO_MAX, griglia: griglia, paroleDi: paroleDi, celleParola: celleParola };
 })();
