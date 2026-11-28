@@ -331,7 +331,14 @@ window.apriTel = async function (nome, opz) {
 window.reteDi = nome => { const w = finestra(nome); return ((w && w.__reti) || []).filter(h => !h.__sala && !(h.stato && h.stato().chiusa)).pop() || null; };
 window.vmDi = cod => { const s = statoStanza(cod); return s && (s.vm || s); };
 window.finestra = nome => { const f = document.getElementById("tel-" + nome); return f && f.contentWindow; };
-window.dorme = ms => new Promise(r => setTimeout(r, ms));
+// ⏩ Con `prova.js --veloce N` (28 nov 2026, «🧪 Prove veloci») l'orologio della pagina corre N volte più in fretta (window.__veloce = { N, T0 }, messo da
+// sg-strumenti/veloce.js) ma il lavoro vero del telefono (caricare un gioco, disegnare) no: quindi le attese di chi PROVA non si dividono tutte per N.
+// Le attese corte (fino a 600 ms: «lascia il tempo di disegnare») restano di tempo vero; quelle lunghe (aspettare un conto alla rovescia o un timer
+// dell'app) si dividono per N ma mai sotto 600 ms veri; e il tempo massimo di aspetta() è di tempo vero. SENZA --veloce (N = 1) tutto è identico a prima.
+window.dorme = ms => new Promise(r => {
+  const N = (window.__veloce && window.__veloce.N) || 1;
+  setTimeout(r, N > 1 ? (ms <= 600 ? ms * N : Math.max(600 * N, ms)) : ms);   // (setTimeout della pagina: il ritardo si divide per N)
+});
 window.__RUOTA_SPIEGA = false;   // (la Ruota caricata in questa pagina, per le prove del motore: senza le finestre che spiegano)
 // 🎡 la Ruota della Fortuna (dal 27 nov 2026 senza il tasto «Gira»): una spinta vera col dito sul bordo della ruota.
 // forza 0-1 (più forte = dito più veloce). Restituisce false se la ruota non si può girare (non «si è svegliata»).
@@ -350,8 +357,9 @@ window.spingiRuota = async function (w, forza) {
 };
 // aspetta che cond() sia vera (ogni 100 ms, al massimo ms); restituisce il valore o null
 window.aspetta = async function (cond, ms, passo) {
-  const fine = Date.now() + (ms || 5000);
-  while (Date.now() < fine) { let v = null; try { v = cond(); } catch (e) {} if (v) return v; await dorme(passo || 100); }
+  const V = window.__veloce, N = (V && V.N) || 1, vero = () => N > 1 ? V.T0 + (Date.now() - V.T0) / N : Date.now();   // (con --veloce il tempo massimo è di tempo vero)
+  const fine = vero() + (ms || 5000);
+  while (vero() < fine) { let v = null; try { v = cond(); } catch (e) {} if (v) return v; await dorme(passo || 100); }
   return null;
 };
 window.testo = w => (w && w.document && w.document.body ? w.document.body.innerText : "");
