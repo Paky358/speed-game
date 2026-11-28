@@ -178,7 +178,8 @@
   // un posto da rubare (né quello di chi gioca): giusto, o sbagliato (−1 se non c'è)
   function postoGiusto(linea, Y, escludi) { for (var g = 0; g <= linea.length; g++) if (g !== escludi && giustoIn(linea, g, Y)) return g; return -1; }
   function postoSbagliato(linea, Y, escludi) { for (var g = linea.length; g >= 0; g--) if (g !== escludi && !giustoIn(linea, g, Y)) return g; return -1; }
-  function bottone(w, re, ancheSpento) { return [].filter.call(w.document.querySelectorAll(".st-barra button"), function (b) { return re.test(b.textContent) && (ancheSpento || !b.disabled); })[0] || null; }
+  // (28 nov 2026: «✋ Rubala» e «✅ Mettila qui» ci sono ma nascosti finché non si tocca un posto: contano solo quelli che si vedono)
+  function bottone(w, re, ancheSpento) { return [].filter.call(w.document.querySelectorAll(".st-barra button"), function (b) { return re.test(b.textContent) && (ancheSpento || !b.disabled) && b.getClientRects().length > 0; })[0] || null; }
   // ruba coi tasti: il posto di chi gioca non si tocca (lì c'è la sua carta, «📍 L'ha messa qui …»), poi «✋ Rubala: va qui!»
   async function rubaTasti(w, linea, gap, tent, chiGioca, primaDi) {
     if (!await W.aspetta(function () { return bottone(w, /👍 Passo/); }, 12000)) return "non trova «👍 Passo» («" + T(w).slice(-160) + "»)";
@@ -186,8 +187,8 @@
     if (sl.length !== linea.length) return "vede " + sl.length + " posti invece di " + linea.length + " (quello di chi gioca non si tocca)";
     var ch = w.document.querySelector(".st-sch-in .tl-asse > .tl-ev.tent .chi");
     if (!ch || ch.textContent.indexOf(chiGioca) < 0) return "la carta di chi gioca non dice «📍 L'ha messa qui " + chiGioca + "» (" + (ch && ch.textContent) + ")";
-    var br = bottone(w, /Tocca il posto/, true);
-    if (!br || !br.disabled) return "«✋ Rubala» si può toccare prima di scegliere il posto";
+    // (28 nov 2026: prima di scegliere il posto «✋ Rubala» non si vede: c'è solo «👍 Passo»)
+    if (bottone(w, /Rubala/, true)) return "«✋ Rubala» si vede prima di scegliere il posto";
     sl[gap < tent ? gap : gap - 1].click(); await W.dorme(150);
     if (primaDi) await primaDi();
     var b = bottone(w, /Rubala: va qui/);
@@ -642,7 +643,8 @@
         if (fatto.ricaricaH && !fatto.guarda) {
           // un amico arriva a partita cominciata: guarda (niente tasti per rubare)
           var N = await W.apriTel("Nino", { hash: "gioco=timeline&stanza=" + C, x: 555 });
-          if (!await W.aspetta(function () { return /Stai guardando/.test(T(W.finestra("Nino"))); }, 15000)) no("Nino non legge «Stai guardando» («" + T(W.finestra("Nino")).slice(0, 160) + "»)");
+          // (28 nov 2026: con la targhetta «👀 Guardi» in basso la riga non ripete «Stai guardando»: dice «🎮 Alla prossima partita giochi anche tu!»)
+          if (!await W.aspetta(function () { return /Stai guardando|giochi anche tu/.test(T(W.finestra("Nino"))); }, 15000)) no("Nino non legge che guarda («" + T(W.finestra("Nino")).slice(-200) + "»)");
           if (W.finestra("Nino").document.querySelector(".tl-vota") || bottone(W.finestra("Nino"), /👍 Passo|Rubala/, true)) no("Nino che guarda ha i tasti per rubare");
           fatto.guarda = true; note.push("Nino guarda"); void N;
         }
@@ -1544,7 +1546,9 @@
         // la carta di partenza dell'altro non c'è nella mia linea
         Object.keys(partenza).forEach(function (n) { if (n !== chi && vista.split(" | ").indexOf(partenza[n]) >= 0) no(chi + " vede nella sua linea la carta di partenza di " + n); });
         if (Object.keys(partenza).length === 2 && partenza.Paky === partenza.Giulia) no("la carta di partenza è la stessa per tutti e due");
-        if (!/Messe bene: \d+ su 5|Spareggio/.test(stato())) no("sotto «Tocca a te» non c'è «Messe bene: … su 5» («" + stato() + "»)");
+        // (28 nov 2026: le carte messe bene le dice il punteggio in alto, «2/5»: la riga «Messe bene» sotto «Tocca a te» non c'è più)
+        var chipChi = [].filter.call(P.document.querySelectorAll(".stp-chip, .tl-pl"), function (c) { return c.textContent.indexOf(chi) >= 0; })[0];
+        if (!chipChi || !/\d+\/5|⚔️/.test(chipChi.textContent)) no("il punteggio di " + chi + " in alto non dice le carte messe bene («" + (chipChi && chipChi.textContent) + "»)");
         var anni = [].map.call(P.document.querySelectorAll(".st-sch-in .tl-asse > .tl-ev .anno"), function (a) { var t2 = a.textContent; return /a\.C\./.test(t2) ? -parseInt(t2, 10) : parseInt(t2, 10); });
         var l2 = anni.map(function (a) { return { anno: a }; }), ok = gapOk(l2, Y), ko = gapKo(l2, Y);
         // Paky sempre giusta; Giulia sbaglia la seconda e la quarta carta

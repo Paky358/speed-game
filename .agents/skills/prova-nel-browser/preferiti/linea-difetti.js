@@ -231,4 +231,50 @@
     if (!/Classifica finale/.test(T(P))) no("la partita non finisce («" + T(P).slice(0, 160) + "»)");
     return nf + " foto, " + azioni + " mosse · " + (W.erroriTel().length ? "ERRORI: " + W.erroriTel().slice(0, 4).join(" / ") : "nessun errore");
   } });
+
+  // ===================== lfa: le proposte della riga dell'anno (28 nov 2026, «più spazio alla linea») =====================
+  // Sullo stesso telefono, senza rubare: al turno k la riga dell'anno nel modo modi[k] (window.__tlAnnoRiga: «sempre» com'era,
+  // «dopo» col tasto dopo il tocco, «unita» sulla stessa riga del tasto); foto prima del tocco, dopo il tocco e con l'anno.
+  // W.__pfOpz = { nome, nomi, misura, modi }
+  COPIONE.aggiungi("lfa", { nome: "Foto: le proposte della riga dell'anno", fai: async function () {
+    var o = W.__pfOpz || {}, nomeRun = o.nome || "a", nomi = o.nomi || ["Paky", "Giulia", "Luca"], mis = o.misura || [360, 640];
+    var modi = o.modi || ["sempre", "dopo", "unita"];
+    var P = await W.apriTel("Paky", { x: 0 }); W.misuraTel("Paky", mis[0], mis[1], 1150);
+    async function foto(cosa) { await W.scatta("Paky", nomeRun + "-" + cosa); }
+    var tess = await W.aspetta(function () { return A.tessera(P, "La linea del tempo"); }, 8000); if (!tess) no("non trovo la tessera");
+    tess.click(); await W.dorme(900);
+    if (!await W.aspetta(function () { return W.clicca(P, /Su questo telefono/); }, 8000)) no("non c'è «Su questo telefono»");
+    await W.dorme(700);
+    if (await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 3000)) {
+      while (P.document.querySelectorAll(".sala-riga input").length < nomi.length) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
+      [].forEach.call(P.document.querySelectorAll(".sala-riga input"), function (c, k) { c.value = nomi[k] || c.value; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
+    }
+    for (var k = 0; k < 6; k++) {
+      if (P.document.querySelector(".stepper") || P.document.querySelector(".tl-vinci")) {
+        var senza = [].find.call(P.document.querySelectorAll(".modo-chip"), function (x) { return /Gioca solo chi ha la carta/.test(x.textContent) && vis(x); });
+        if (!senza) no("nelle impostazioni non trovo «Senza» (rubare)"); senza.click(); await W.dorme(200);
+        var bb = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Comincia|Gioca|Inizia|▶/.test(x.textContent) && !x.disabled; });
+        if (!bb) no("non trovo il tasto per cominciare"); bb.click(); await W.dorme(400); break;
+      }
+      var b2 = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Inizia|Pronti|▶/.test(x.textContent) && !x.disabled; });
+      if (!b2) break; b2.click(); await W.dorme(500);
+    }
+    for (var m = 0; m < modi.length; m++) {
+      P.__tlAnnoRiga = modi[m];
+      var sono = await W.aspetta(function () { return tasto(P, /📱 Sono /, "body"); }, 25000);
+      if (!sono) no("non arriva il turno " + (m + 1) + " («" + T(P).slice(0, 140) + "»)");
+      sono.click();
+      var sl = await W.aspetta(function () { var x = P.document.querySelectorAll(".st-sch-in .tl-slot"); return x.length && vis(x[0]) ? x : null; }, 8000);
+      if (!sl) no("niente posti da toccare al turno " + (m + 1));
+      await W.dorme(1300); await foto(modi[m] + "-1-prima");
+      sl[Math.min(1, sl.length - 1)].click(); await W.dorme(1000); await foto(modi[m] + "-2-dopo");
+      var piu = [].filter.call(P.document.querySelectorAll(".st-barra.on .tl-anno .pa"), function (x) { return /\+1$/.test(x.textContent.trim()) && vis(x); })[0];
+      if (piu) { piu.click(); await W.dorme(150); piu.click(); await W.dorme(700); await foto(modi[m] + "-3-anno"); }
+      var c = P.document.querySelector(".tl-conferma"); if (!c || !vis(c)) no("dopo il tocco «✅ Mettila qui» non si vede (" + modi[m] + ")");
+      c.click();
+      var pr = await W.aspetta(function () { return tasto(P, /Prossima carta|La classifica|^Avanti ▶$/); }, 15000);
+      if (pr) { await W.dorme(600); pr.click(); }
+    }
+    return "proposte: " + modi.join(", ") + " · " + (W.erroriTel().length ? "ERRORI: " + W.erroriTel().slice(0, 4).join(" / ") : "nessun errore");
+  } });
 })();

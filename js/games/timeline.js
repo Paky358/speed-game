@@ -91,6 +91,9 @@
     ".tl-stato{flex:0 0 auto;text-align:center;font-weight:900;font-size:1.05rem;margin:6px 0 4px;letter-spacing:.01em}",
     ".tl-stato small{display:block;font-size:.78rem;font-weight:700;color:var(--testo-tenue);margin-top:1px}",
     ".tl-stato{display:flex;align-items:center;justify-content:center;gap:10px}",
+    // (28 nov 2026, il proprietario: «Tocca a te» e «Dove va questa carta?» in alto ripetevano quello che si vede già:
+    //  la scritta resta solo per chi usa la lettura dello schermo, nascosta, e lo spazio va alla linea)
+    ".tl-stato.muto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
     ".tl-chi{width:44px;height:44px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 0 0 2px var(--accento);flex:0 0 auto}",
     ".tl-chi svg,.tl-reaz svg{width:100%;height:100%;display:block}",
     ".tl-reaz-riga{display:flex;align-items:center;gap:12px}",
@@ -369,14 +372,24 @@
     ".tl-ev.tent .card{border:2px dashed var(--o-oro-testo);border-left-width:4px;background:var(--o-crema)}",
     ".tl-asse:before{background:linear-gradient(rgba(255,255,255,.04),rgba(255,109,151,.5) 8%,rgba(255,109,151,.5) 92%,rgba(255,255,255,.04))}",
     ".oro .tl-conferma.btn:disabled,.st-vista .tl-conferma.btn:disabled{opacity:1;filter:none;background:rgba(255,255,255,.09);color:var(--o-tenue);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
-    // (21 nov 2026, scelta E del proprietario: il tasto spento sembrava rotto. Finché non si sceglie il posto al suo posto c'è
-    //  l'ISTRUZIONE, scritta tenue in un riquadro tratteggiato della stessa misura; scelto il posto diventa il tasto vero)
-    ".oro .btn.tl-istr:disabled,.st-vista .btn.tl-istr:disabled{opacity:1;filter:none;background:none;color:var(--o-tenue,#a6acc8);box-shadow:none;border:2px dashed rgba(255,255,255,.24);text-shadow:none;cursor:default;transform:none}",
+    // (21 nov 2026, scelta E: al posto del tasto spento l'istruzione in un riquadro tratteggiato. 28 nov 2026, il proprietario:
+    //  «non serve neanche scriverlo, è scontato»: il tasto compare solo dopo aver toccato il posto, prima lì c'è la linea)
     ".tl-anno.spento{opacity:.7}",
     ".tl-pl.turno .n,.tl-gv.attivo .nm{color:var(--o-oro-testo)}",
     ".tl-timer-fill{background:linear-gradient(90deg,var(--o-oro),var(--o-oro-chiaro));box-shadow:0 0 10px rgba(224,34,90,.55)}",
     ".tl-timer.poco .tl-timer-fill{background:linear-gradient(90deg,var(--o-oro-chiaro),var(--o-rosso));box-shadow:0 0 10px rgba(214,60,74,.6)}",
     ".tl-ep,.tl-vinci{background:var(--o-carta)}",
+    // (28 nov 2026, «più spazio alla linea»: niente scritte in alto; il tasto «✅ Mettila qui» e «✋ Rubala» compaiono solo dopo
+    //  aver toccato un posto; l'ultima carta che vale doppio lo dice la carta stessa, «🔥 ×2» accanto ai ????)
+    ".tl-stato.muto+.tl-timer{margin-top:6px}",
+    ".tl-nascosto{display:none!important}",
+    ".tl-mano .x2{flex:0 0 auto;font-weight:900;font-size:.76rem;letter-spacing:.02em;padding:2px 9px;border-radius:99px;background:linear-gradient(90deg,#ff8a3a,#e0225a);color:#fff;box-shadow:0 0 10px rgba(255,120,60,.45);position:relative;z-index:1}",
+    ".tl-mano.con-x2 .cat .cn{display:none}.tl-mano .x2{margin-left:auto}.tl-mano .x2+.cambia{margin-left:0}",
+    // (la riga dell'anno «unita»: l'anno e «✅ Mettila qui» sulla stessa riga, una proposta)
+    ".tl-anno.unita .riga{gap:6px}",
+    ".tl-anno.unita .pa,.tl-anno.unita .v{height:52px}",
+    ".tl-anno.unita .pa{min-width:44px;font-size:.95rem}",
+    ".tl-anno.unita .riga .tl-conferma{flex:0 0 auto;width:auto;min-height:52px;margin:0;padding:0 14px;font-size:1.02rem;white-space:nowrap}",
     // (21 nov 2026, scelta A del proprietario: sui telefoni bassi, quando tocca a te o rubi, la linea restava stretta (una carta
     //  e mezza). La carta in mano più bassa (foto più piccola, la spiegazione resta intera) e niente rotella sotto l'anno:
     //  restano − 10, − 1, + 1, + 10)
@@ -864,16 +877,18 @@
     return im;
   }
   // cambia: la funzione del tasto «🔄 Cambia» (una volta a partita, al proprio turno), o niente
-  function nodoCartaMano(el, carta, occhiello, cambia) {
+  // doppio: l'ultima carta, che vale doppio («🔥 ×2» accanto ai ????: prima lo diceva una riga in alto)
+  function nodoCartaMano(el, carta, occhiello, cambia, doppio) {
     var cat = carta._cat || carta.cat, ic = infoCat(cat), ft = nodoFoto(el, { cat: cat, titolo: carta.titolo }, "ft");
     // 📖 16 nov 2026 (il proprietario): la spiegazione si legge PRIMA di scegliere il posto (le spiegazioni non svelano l'anno:
     // controllate tutte). Online la carta viaggia senza: ogni telefono la prende dalle sue carte (fattoDi)
     var ds = cat === "noi" || !carta.titolo ? "" : fattoDi({ titolo: carta.titolo, cat: cat, fatto: carta.fatto });
-    return el("div", { class: "tl-mano" + (ft ? " con-foto" : "") + (cambia ? " con-cambia" : "") + (ds ? " con-desc" : ""), style: stileCat(cat) }, [
+    return el("div", { class: "tl-mano" + (ft ? " con-foto" : "") + (cambia ? " con-cambia" : "") + (ds ? " con-desc" : "") + (doppio ? " con-x2" : ""), style: stileCat(cat) }, [
       ft,
       el("div", { class: "fil", text: ic.icona }),
       el("div", { class: "alto" }, [
         el("div", { class: "testa" }, [ el("span", { class: "cat" }, [ ic.icona, el("span", { class: "cn", text: " " + ic.nome }) ]),
+          doppio ? el("span", { class: "x2", text: "🔥 ×2", title: "Ultima carta: vale doppio" }) : null,
           cambia ? el("button", { class: "cambia", type: "button", text: "🔄 Cambia", "aria-label": "Cambia carta (una volta a partita)",
             onclick: function (e) { e.currentTarget.disabled = true; cambia(); } }) : null,
           el("span", { class: "anno", text: "????" }) ]),
@@ -892,7 +907,7 @@
       el("div", { class: "card" }, [
         nodoFoto(el, ev, "ft"),
         el("div", { class: "tit" }, [ el("span", { class: "ic", text: ic.icona }), el("span", { text: ev.titolo }) ]),
-        (!tent && ev.fatto) ? el("div", { class: "desc", text: ev.fatto }) : null,
+        ((!tent || ev.conDesc) && ev.fatto) ? el("div", { class: "desc", text: ev.fatto }) : null,
         chi ? el("div", { class: "chi", text: chi }) : null
       ])
     ]);
@@ -924,7 +939,11 @@
     }
     // il posto i (prima della carta i): la carta messa per prova, o il punto da toccare
     function posto(i) {
-      if (opts.tent === i && fantasma) asse.appendChild(nodoEvento(el, fantasma, true, null, opts.tentChi || null));
+      // (28 nov 2026: quando la carta è già sulla linea, «📍 L'ha messa qui», la carta in mano in alto non c'è più: era la stessa
+      //  carta due volte. La spiegazione allora sta qui, sulla carta della linea)
+      if (opts.tent === i && fantasma) asse.appendChild(nodoEvento(el, opts.descTent ? { titolo: fantasma.titolo, cat: fantasma.cat, conDesc: true,
+        fatto: fantasma.cat === "noi" ? (opts.carta.autoreNome ? "📸 Un ricordo di " + opts.carta.autoreNome : "📸 Un vostro ricordo")
+          : fattoDi({ titolo: opts.carta.titolo, cat: fantasma.cat, fatto: opts.carta.fatto }) } : fantasma, true, null, opts.tentChi || null));
       else if (opts.scegli) asse.appendChild(slot(i));
     }
     linea.forEach(function (ev, i) {
@@ -971,7 +990,7 @@
   function selettoreAnno(el, opz) {
     var lo = opz.lo, hi = opz.hi, val = null, verso = opz.verso || null;
     var box = el("div", { class: "tl-anno" + (opz.spento ? " spento" : "") });
-    var inp = el("input", { class: "v", type: "text", inputmode: "numeric", maxlength: "9", autocomplete: "off", placeholder: opz.segnaposto || "📅 L'anno? (facoltativo)", "aria-label": "Anno" });
+    var inp = el("input", { class: "v", type: "text", inputmode: "numeric", maxlength: "9", autocomplete: "off", placeholder: opz.segnaposto || (opz.segni ? opz.segni[0] : "📅 L'anno? (facoltativo)"), "aria-label": "Anno" });
     var sl = el("input", { class: "sl", type: "range", step: "1", "aria-label": "Scorri gli anni" });
     // dove parte il cursore (l'anno non è ancora detto): a metà; prima della prima carta vicino a lei, dopo l'ultima vicino a lei
     function inizio() {
@@ -1010,8 +1029,15 @@
     inp.addEventListener("blur", function () { var v = leggi(inp.value); if (v != null) metti(v); else scriviInp(); });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
     function tasto(tx, d) { return el("button", { class: "pa", type: "button", text: tx, onclick: function () { metti(val == null ? inizio() : val + d); } }); }
-    box.appendChild(el("div", { class: "riga" }, [ tasto("−10", -10), tasto("−1", -1), inp, tasto("+1", 1), tasto("+10", 10) ]));
+    var m10 = tasto("−10", -10), p10 = tasto("+10", 10), riga = el("div", { class: "riga" }, [ m10, tasto("−1", -1), inp, tasto("+1", 1), p10 ]);
+    box.appendChild(riga);
     box.appendChild(sl);
+    // la riga «unita» (una proposta, 28 nov 2026): −1, l'anno, +1 e il tasto sulla stessa riga; niente −10, +10 e rotella
+    box.unisci = function (nodo) {
+      box.classList.add("unita");
+      [m10, p10, sl].forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      riga.appendChild(nodo);
+    };
     imposta(lo, hi, verso);
     if (opz.valore != null) metti(opz.valore);
     box.imposta = imposta;
@@ -1024,7 +1050,7 @@
     // la scritta nella casella non si taglia mai (16 nov 2026: «L'anno? (facoltativo)» era tagliata): appena la casella è
     // nella pagina si misura e, se non ci sta, si prende la più corta che ci sta (si rifà se cambia la larghezza)
     if (!opz.segnaposto) {
-      var SEGNI = ["📅 L'anno? (facoltativo)", "L'anno? (facoltativo)", "📅 L'anno? (se vuoi)", "L'anno? (se vuoi)", "📅 L'anno?", "L'anno?"], cv = null, largo = -1;
+      var SEGNI = opz.segni || ["📅 L'anno? (facoltativo)", "L'anno? (facoltativo)", "📅 L'anno? (se vuoi)", "L'anno? (se vuoi)", "📅 L'anno?", "L'anno?"], cv = null, largo = -1;
       var adatta = function () {
         if (!inp.isConnected) return;
         var w = inp.clientWidth - 10; if (!(w > 0) || w === largo) return;
@@ -1110,16 +1136,62 @@
     aggiorna();
     return box;
   }
-  // la barra in basso dei comandi: se è più alta del solito (anno, Rubala) il maxischermo lascia il posto giusto
+  // la barra in basso dei comandi: il maxischermo le lascia solo il posto che prende davvero (28 nov 2026, «più spazio alla
+  // linea»: prima una barra bassa, una riga sola, teneva sempre 104 px). Se nella barra non si vede niente (il tasto che
+  // compare solo dopo aver toccato un posto) la barra resta giù e la linea arriva fino in fondo: i nodi restano lì, pronti
   function barraTL(S, nodi) {
     barra(S, nodi);
-    var misura = function () {
-      var h = S.barraEl.offsetHeight;
-      // (la barra di chi guarda è bassa, ma il suo posto preciso glielo lascia lo stesso: la linea che guarda resta più alta che si può)
-      if (h > 120 || S.barraEl.querySelector(".tl-spia")) { S.vista.style.setProperty("--tl-barra", (h - 8) + "px"); S.vista.classList.add("tl-alta"); }
-      else S.vista.classList.remove("tl-alta");
+    if (!nodi.some(function (n) { return n && !n.classList.contains("tl-nascosto"); })) { viaBarra(S); return; }
+    misuraBarra(S); setTimeout(function () { misuraBarra(S); }, 60);
+    // (la barra può cambiare altezza da sola: la riga del conto che va a capo, o i tasti dello studio come «📱 Sono Luca ▶»,
+    //  che non passano di qui: si rimisura ogni volta, così il posto lasciato alla barra è sempre quello vero)
+    if (!S.tlRo && window.ResizeObserver) {
+      S.tlRo = new ResizeObserver(function () { if (!S.barraEl.isConnected) { S.tlRo.disconnect(); return; } misuraBarra(S); });
+      S.tlRo.observe(S.barraEl);
+    }
+  }
+  function misuraBarra(S) {
+    if (!S.barraEl.classList.contains("on")) return;
+    var h = S.barraEl.offsetHeight;
+    // (con la targhetta di chi guarda in basso resta il posto della targhetta, tranne la barra alta e quella di chi guarda le linee)
+    if (S.vista.classList.contains("st-con-targa") && !(h > 120) && !S.barraEl.querySelector(".tl-spia")) { S.vista.classList.remove("tl-alta"); return; }
+    var v = Math.max(0, h - 8) + "px";
+    if (S.vista.style.getPropertyValue("--tl-barra") !== v) S.vista.style.setProperty("--tl-barra", v);
+    S.vista.classList.add("tl-alta");
+  }
+  // toccato un posto la barra sale col tasto: il posto scelto (con la carta per prova) resta in vista, la linea scorre quanto basta
+  function vediScelto(S) {
+    var fai = function () {
+      var z = S.sch.querySelector(".tl-scroll"), s = z && z.querySelector(".tl-slot.sel"); if (!s) return;
+      var zr = z.getBoundingClientRect(), r = s.getBoundingClientRect();
+      if (r.bottom > zr.bottom - 10) z.scrollTop += Math.min(r.bottom - zr.bottom + 14, Math.max(0, r.top - zr.top - 16));
     };
-    misura(); setTimeout(misura, 60);
+    setTimeout(fai, 80); setTimeout(fai, 360);
+  }
+  // la riga dell'anno (28 nov 2026: il proprietario decide sulle foto). "sempre" = come prima, sopra il tasto e spenta finché non
+  // si sceglie il posto; "dopo" = compare col tasto, dopo aver toccato il posto; "unita" = sulla stessa riga del tasto, dopo il tocco
+  var ANNO_RIGA = "sempre";
+  function annoRiga() { var v = window.__tlAnnoRiga; return v === "dopo" || v === "unita" || v === "sempre" ? v : ANNO_RIGA; }
+  // la barra di chi mette la carta: prima del tocco solo la riga dell'anno (se si vede) e le righe in più; dopo il tocco anche il tasto
+  // (o il tasto dentro la riga dell'anno). Restituisce la funzione da chiamare al tocco
+  function barraMetti(S, sel, conf, altri) {
+    var modo = sel ? annoRiga() : "sempre", fatto = false;
+    if (modo === "unita") sel.unisci(conf);
+    function metti(dopo) {
+      var vedi = dopo || modo === "sempre";
+      // (al tocco la barra sale e lo spazio della linea si accorcia: la linea corta, che sta al centro, salirebbe di colpo sotto
+      //  il dito; la faccio scivolare su insieme alla barra, solo con transform)
+      var asse = dopo && S.sch ? S.sch.querySelector(".tl-scroll>.tl-asse") : null, y0 = asse ? asse.getBoundingClientRect().top : 0;
+      if (sel) sel.classList.toggle("tl-nascosto", !vedi);
+      conf.classList.toggle("tl-nascosto", !dopo);
+      barraTL(S, [modo === "unita" ? null : sel, modo === "unita" ? sel : conf].concat(altri || []));
+      if (asse && asse.animate) {
+        var d = y0 - asse.getBoundingClientRect().top;
+        if (Math.abs(d) > 2) asse.animate([{ transform: "translateY(" + d + "px)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
+    }
+    metti(false);
+    return function () { if (!fatto) { fatto = true; metti(true); } vediScelto(S); };
   }
 
   // Il risultato: la carta si gira e svela l'anno, poi i punti e chi ha provato a rubarla
@@ -1291,12 +1363,18 @@
     var el = S.t.el, sch = S.sch;
     fermaTimer(S); vuota(sch);
     if (!ST.piatto) sch.appendChild(nodoTop(el, o.giocatori, o.turnoId));   // (📺 senza studio i punteggi con le faccine stanno già in alto)
-    sch.appendChild(el("div", { class: "tl-stato" }, [ el("div", {}, [ el("span", { text: o.stato }), o.sotto ? el("small", { text: o.sotto }) : null ]) ]));
+    // (28 nov 2026: la scritta in alto, «Tocca a te!» «Dove va questa carta?», ripeteva quello che si vede già: il punteggio
+    //  acceso, la carta, i posti con il +. Resta solo per la lettura dello schermo, nascosta; lo spazio va alla linea)
+    sch.appendChild(el("div", { class: "tl-stato muto", role: "status" }, [ el("div", {}, [ el("span", { text: o.stato }), o.sotto ? el("small", { text: o.sotto }) : null ]) ]));
     if (o.rimMs != null) { var tot = o.totMs || TEMPO * 1000; S.timer = barraTimer(el, Math.min(tot, Math.max(0, o.rimMs)), tot, o.onScaduto || null); sch.appendChild(S.timer); }
-    sch.appendChild(o.pannello || nodoCartaMano(el, o.carta || { titolo: "" }, null, o.cambia || null));   // pannello: al posto della carta (si ruba tutti insieme)
+    // pannello: al posto della carta (si ruba tutti insieme). La carta già messa sulla linea (o.tent: si ruba, si aspetta) non si
+    // ripete in alto: è giù, al suo posto, con la spiegazione (28 nov 2026)
+    var sulla = o.tent != null && !!o.carta;
+    if (o.pannello) sch.appendChild(o.pannello);
+    else if (!sulla) sch.appendChild(nodoCartaMano(el, o.carta || { titolo: "" }, null, o.cambia || null, !!o.doppio));
     var z = el("div", { class: "tl-scroll" }), k = o.chiave;
     z.addEventListener("scroll", function () { memScroll = { k: k, top: z.scrollTop }; }, { passive: true });
-    var asse = nodoLinea(el, o.linea || [], { carta: o.carta, scegli: o.scegli, sel: o.sel, tent: o.tent, tentChi: o.tentChi, fantChi: o.fantChi, marca: o.marca, nuovo: o.nuovo });
+    var asse = nodoLinea(el, o.linea || [], { carta: o.carta, scegli: o.scegli, sel: o.sel, tent: o.tent, tentChi: o.tentChi, fantChi: o.fantChi, marca: o.marca, nuovo: o.nuovo, descTent: sulla });
     z.appendChild(asse); sch.appendChild(z);
     if (memScroll.k === k) z.scrollTop = memScroll.top;
     else {
@@ -1310,38 +1388,50 @@
     return new Promise(function (fine) {
       var scelto = null, finito = false, sel = null;
       function chiudi(v) { if (finito) return; finito = true; fermaTimer(S); viaBarra(S); fine({ gap: v, anno: v != null && sel ? sel.valore() : null }); }
-      var conf = S.t.el("button", { class: "btn btn-primario tl-conferma tl-istr", text: "👆 Tocca dove va la carta", disabled: "disabled", onclick: function () { if (scelto != null) chiudi(scelto); } });
+      // (28 nov 2026: il tasto compare solo dopo aver toccato un posto; prima, al suo posto, c'è la linea)
+      var conf = S.t.el("button", { class: "btn btn-primario tl-conferma", text: "✅ Mettila qui", onclick: function () { if (scelto != null) chiudi(scelto); } });
       // «📅 Dimmi l'anno»: si accende quando hai scelto il posto (solo gli anni di quel posto)
-      if (o.anno) sel = selettoreAnno(S.t.el, { lo: o.anni[0], hi: o.anni[1], spento: true, onCambia: function (v) { if (scelto != null) conf.textContent = "✅ Mettila qui" + (v != null ? " · " + annoTesto(v) : ""); } });
+      if (o.anno) sel = selettoreAnno(S.t.el, { lo: o.anni[0], hi: o.anni[1], spento: true, onCambia: function (v) { if (scelto != null) conf.textContent = testoMetti(v); } });
       // (o.sotto e o.chiave: «🧍 Ognuno la sua linea», dove ognuno ha la sua linea e la sua memoria dello scorrimento)
       schermoGioco(S, { giocatori: o.giocatori, turnoId: o.turnoId, stato: "Tocca a te, " + o.nome + "!", sotto: o.sotto || (o.doppio ? "🔥 Ultima carta: vale doppio!" : "Dove va questa carta?"), rimMs: TEMPO * 1000,
-        onScaduto: function () { chiudi(null); }, carta: o.carta, linea: o.linea, nuovo: o.nuovo, chiave: o.chiave || "loc|" + chiaveCarta(o.carta),
+        onScaduto: function () { chiudi(null); }, carta: o.carta, linea: o.linea, nuovo: o.nuovo, doppio: o.doppio, chiave: o.chiave || "loc|" + chiaveCarta(o.carta),
         // «🔄 Cambia carta»: risolve con { cambia: true } (la carta nuova la pesca chi chiama)
         cambia: o.cambia ? function () { if (finito) return; finito = true; FX.voto(); fermaTimer(S); viaBarra(S); fine({ cambia: true }); } : null,
         scegli: function (i) {
-          scelto = i; conf.disabled = false;
+          scelto = i;
           if (sel) { var l = limitiPosto(o.linea, i, o.anni); sel.imposta(l[0], l[1], i === 0 ? "giu" : i >= o.linea.length ? "su" : null); sel.accendi(true); }
-          var v = sel ? sel.valore() : null;
-          conf.textContent = "✅ Mettila qui" + (v != null ? " · " + annoTesto(v) : "");
+          conf.textContent = testoMetti(sel ? sel.valore() : null);
+          tocco();
         } });
-      barraTL(S, [sel, conf]);
+      var tocco = barraMetti(S, sel, conf);
     });
   }
-  // la riga sotto i tasti di «✋ Rubala»: quanto si vince e quanto si rischia
-  function notaRuba(el, doppio) {
-    return el("p", { class: "tl-attesa", text: "✋ Se ha sbagliato e indovini il posto +" + fmtN(PUNTI * (doppio ? 2 : 1)) + ", se no −" + fmtN(VOTO * (doppio ? 2 : 1)) + (doppio ? " 🔥" : "") });
+  // la scritta del tasto: «✅ Mettila qui · 1990» (con la riga dell'anno unita al tasto l'anno si legge già lì accanto)
+  function testoMetti(v) { return "✅ Mettila qui" + (v != null && annoRiga() !== "unita" ? " · " + annoTesto(v) : ""); }
+  // la riga sotto i tasti di «✋ Rubala»: quanto si vince e quanto si rischia. tocca: è anche l'unica spiegazione di cosa fare
+  // (28 nov 2026: «✋ Rubala» compare dopo aver toccato il posto; prima la stessa cosa si leggeva in alto, nel tasto e qui)
+  function notaRuba(el, doppio, tocca) {
+    var p = fmtN(PUNTI * (doppio ? 2 : 1)), m = fmtN(VOTO * (doppio ? 2 : 1)) + (doppio ? " 🔥" : "");
+    return el("p", { class: "tl-attesa", text: tocca ? "✋ Ha sbagliato? Tocca il posto giusto: +" + p + ", se sbagli tu −" + m
+      : "✋ Se ha sbagliato e indovini il posto +" + p + ", se no −" + m });
+  }
+  // i tasti di chi può rubare: «👍 Passo» e, dopo aver toccato un posto, «✋ Rubala: va qui!» (prima c'è solo «Passo», largo)
+  function tastiRuba(el, passo, ruba) {
+    var bRuba = el("button", { class: "btn btn-rosso tl-nascosto", text: "✋ Rubala: va qui!", onclick: ruba });
+    var box = el("div", { class: "tl-vota" }, [ el("button", { class: "btn btn-verde", text: "👍 Passo", onclick: passo }), bRuba ]);
+    box.scelto = function () { bRuba.classList.remove("tl-nascosto"); };
+    return box;
   }
   // «✋ Rubala» uno alla volta (in segreto, col telefono in mano): tocca il posto giusto e «✋ Rubala», o «👍 Passo».
   // Risolve col posto scelto, o −1 (passo)
   function rubaSulloSchermo(S, o) {
     return new Promise(function (fine) {
       var el = S.t.el, scelto = null;
-      var bRuba = el("button", { class: "btn btn-rosso tl-istr", text: "👆 Tocca il posto giusto", disabled: "disabled", onclick: function () { if (scelto != null) { viaBarra(S); fine(scelto); } } });
+      var tasti = tastiRuba(el, function () { viaBarra(S); fine(-1); }, function () { if (scelto != null) { viaBarra(S); fine(scelto); } });
       schermoGioco(S, { giocatori: o.giocatori, turnoId: o.turnoId, stato: o.nome + ", la rubi?", sotto: o.chi + " l'ha messa qui. Sbaglia? Tocca il posto giusto",
-        carta: o.carta, linea: o.linea, tent: o.gap, tentChi: "📍 L'ha messa qui " + o.chi, fantChi: "✋ Secondo te va qui", chiave: "locv|" + chiaveCarta(o.carta) + "|" + o.nome,
-        scegli: function (i) { scelto = i; bRuba.disabled = false; bRuba.textContent = "✋ Rubala: va qui!"; } });
-      barraTL(S, [ el("div", { class: "tl-vota" }, [
-        el("button", { class: "btn btn-verde", text: "👍 Passo", onclick: function () { viaBarra(S); fine(-1); } }), bRuba ]), notaRuba(el, o.doppio) ]);
+        carta: o.carta, linea: o.linea, tent: o.gap, tentChi: "📍 L'ha messa qui " + o.chi, fantChi: "✋ Secondo te va qui", doppio: o.doppio, chiave: "locv|" + chiaveCarta(o.carta) + "|" + o.nome,
+        scegli: function (i) { scelto = i; tasti.scelto(); vediScelto(S); } });
+      barraTL(S, [ tasti, notaRuba(el, o.doppio, true) ]);
     });
   }
   // «✋ Rubala» tutti insieme sullo stesso telefono: chi vuole tocca il suo avatar e poi il posto giusto (anche in tanti sullo stesso);
@@ -2887,7 +2977,10 @@
   // chi non gioca questa carta: aspetta il giro dopo (vm.prossimi), guarda nella Sala, o guarda fino alla prossima partita
   function testoFuori(vm, myId) {
     if ((vm.prossimi || []).some(function (x) { return x.id === myId; })) return vm.insieme || vm.linee ? "✋ Entri dalla prossima carta: intanto guarda!" : "✋ Entri al prossimo giro: intanto guarda!";
-    return (vm.guarda || []).indexOf(myId) >= 0 ? "👀 Questa volta guardi: gioca chi è stato scelto." : "👀 Stai guardando: alla prossima partita giochi anche tu!";
+    // (28 nov 2026: con la targhetta in basso, «👀 Guardi», non si ripete «Stai guardando»)
+    var targa = REG && conTarga(REG.t);
+    return (vm.guarda || []).indexOf(myId) >= 0 ? (targa ? "🎮 Questa volta gioca chi è stato scelto." : "👀 Questa volta guardi: gioca chi è stato scelto.")
+      : targa ? "🎮 Alla prossima partita giochi anche tu!" : "👀 Stai guardando: alla prossima partita giochi anche tu!";
   }
   function conTarga(t) { return !!(t && t.guarda && !t.eliminazione); }
   function faccineDi(t) { return conTarga(t) || !t.faccine ? null : t.faccine(); }
@@ -3125,10 +3218,11 @@
     if (R.mostrato === chiave) return;
     R.mostrato = chiave;
     if (S.shot && S.shot() !== S.R.schermo) suSchermo(S, 700);
-    var conf = null, sel = null;
+    var conf = null, sel = null, tocco = null;
     if (mioTurno) {
-      var testoConf = function () { var v = sel ? sel.valore() : null; return memSel.gap == null ? "👆 Tocca dove va la carta" : "✅ Mettila qui" + (v != null ? " · " + annoTesto(v) : ""); };
-      conf = el("button", { class: "btn btn-primario tl-conferma tl-istr",
+      var testoConf = function () { return testoMetti(sel ? sel.valore() : null); };
+      // (28 nov 2026: il tasto compare solo dopo aver toccato un posto)
+      conf = el("button", { class: "btn btn-primario tl-conferma",
         onclick: function () { if (memSel.gap != null) { var a = sel ? sel.valore() : null; viaBarra(S); fermaTimer(S); cb.onGap(memSel.gap, a); } } });
       // «📅 Dimmi l'anno»: si accende col posto scelto, solo con gli anni di quel posto (resta anche se la schermata si ridisegna)
       if (vm.annoOn) {
@@ -3138,21 +3232,22 @@
         if (memSel.gap != null) { var l0 = limitiPosto(vm.linea, memSel.gap, vm.anni); sel.imposta(l0[0], l0[1], memSel.gap === 0 ? "giu" : memSel.gap >= vm.linea.length ? "su" : null); }
       }
       conf.textContent = testoConf();
-      if (memSel.gap == null) conf.disabled = true;
     }
     var ioG = trovaG(vm, cb.myId);   // («🔄 Cambia carta»: una volta a partita, solo a turno)
     schermoGioco(S, { giocatori: giocHUD(vm, cb.myId), turnoId: vm.turnoId, stato: mioTurno ? "Tocca a te!" : "Tocca a " + nomeT,
       cambia: mioTurno && vm.cambiOn && ioG && !ioG.cambio && cb.onCambia ? function () { FX.voto(); cb.onCambia(); } : null,
       sotto: vm.doppio ? "🔥 Ultima carta: vale doppio!" : (mioTurno ? "Dove va questa carta?" : "Sta scegliendo dove metterla…"), rimMs: vm._fino ? vm._fino - Date.now() : null,
-      carta: vm.carta, linea: vm.linea, sel: mioTurno ? memSel.gap : null, chiave: "vm-t|" + kT,
+      carta: vm.carta, linea: vm.linea, sel: mioTurno ? memSel.gap : null, doppio: vm.doppio, chiave: "vm-t|" + kT,
       scegli: mioTurno ? function (i) {
-        memSel = { k: kCarta, gap: i }; conf.disabled = false;
+        memSel = { k: kCarta, gap: i };
         if (sel) { var l = limitiPosto(vm.linea, i, vm.anni); sel.imposta(l[0], l[1], i === 0 ? "giu" : i >= vm.linea.length ? "su" : null); sel.accendi(true); }
         conf.textContent = testoConf();
+        tocco();
       } : null });
-    if (conf) barraTL(S, [sel, conf]);
+    if (conf) { tocco = barraMetti(S, sel, conf); if (memSel.gap != null) tocco(); }
+    // chi aspetta: una riga sola, chi sceglie e cosa può fare lui (prima «Tocca a Giulia · Sta scegliendo…» in alto e questa in basso)
     else barraTL(S, [ el("p", { class: "tl-attesa", text: io < 0 ? testoFuori(vm, cb.myId)
-      : (vm.carta && vm.carta.autore === cb.myId ? "📸 È un tuo ricordo: guardali sudare!" : "✋ Guarda bene la linea: se sbaglia, puoi rubargliela!") }), faccineDi(R.t) ]);
+      : (vm.carta && vm.carta.autore === cb.myId ? "📸 È un tuo ricordo: " + nomeT + " sceglie dove metterlo" : "⏳ " + nomeT + " sceglie dove metterla: se sbaglia, puoi rubargliela!") }), faccineDi(R.t) ]);
   }
   // «✋ Rubala» online: chi gioca ha scelto il posto; gli altri toccano il posto giusto e «✋ Rubala: va qui!», o «👍 Passo».
   // In segreto: sui leggii si alza un cartellino coperto per chi ha deciso, chi ruba e dove si scopre col risultato.
@@ -3183,45 +3278,55 @@
         }, 2000); }
         regiaTick(R);
       };
-      var bRuba = el("button", { class: "btn btn-rosso tl-istr", text: scelto != null ? "✋ Rubala: va qui!" : "👆 Tocca il posto giusto", onclick: function () { if (scelto != null) decidi(scelto); } });
-      if (scelto == null) bRuba.disabled = true;
+      // (28 nov 2026: «✋ Rubala» compare dopo aver toccato il posto; cosa fare lo dice una riga sola, sotto)
+      var tasti = tastiRuba(el, function () { decidi(-1); }, function () { if (scelto != null) decidi(scelto); });
+      if (scelto != null) tasti.scelto();
       o.stato = "✋ La rubi?"; o.sotto = nomeT + " l'ha messa qui. Sbaglia? Tocca il posto giusto";
-      o.fantChi = "✋ Secondo te va qui"; o.sel = scelto;
-      o.scegli = function (i) { scelto = i; memRuba = { k: kT, gap: i }; bRuba.disabled = false; bRuba.textContent = "✋ Rubala: va qui!"; };
+      o.fantChi = "✋ Secondo te va qui"; o.sel = scelto; o.doppio = vm.doppio;
+      o.scegli = function (i) { scelto = i; memRuba = { k: kT, gap: i }; tasti.scelto(); vediScelto(S); };
       schermoGioco(S, o);
-      barraTL(S, [ el("div", { class: "tl-vota" }, [ el("button", { class: "btn btn-verde", text: "👍 Passo", onclick: function () { decidi(-1); } }), bRuba ]), notaRuba(el, vm.doppio) ]);
+      barraTL(S, [ tasti, notaRuba(el, vm.doppio, true) ]);
       return;
     }
-    // niente da fare: la telecamera va sui concorrenti a vedere i cartellini che si alzano
+    // niente da fare: la telecamera va sui concorrenti a vedere i cartellini che si alzano. Una riga sola in basso (prima la
+    // stessa cosa si leggeva anche in alto: «✋ Te la rubano? Gli altri decidono se rubartela…»)
     var mio = R.mioVoto;
     o.stato = mioTurno ? "✋ Te la rubano?" : guardo ? "✋ Si ruba…" : mioRicordo ? "📸 È il tuo ricordo" : mio != null && mio >= 0 ? "✋ Hai provato a rubarla" : mio === -1 ? "👍 Hai passato" : "✅ Hai deciso";
     o.sotto = mioTurno ? "Gli altri decidono se rubartela…" : nomeT + " l'ha messa qui";
+    o.doppio = vm.doppio;
     schermoGioco(S, o);
-    barraTL(S, [ el("p", { class: "tl-attesa", text: mioTurno ? "🤞 Se hai sbagliato, chi indovina il posto te la ruba!" : (guardo ? ((vm.prossimi || []).some(function (x) { return x.id === cb.myId; }) ? testoFuori(vm, cb.myId) : "👀 Stai guardando: gli altri decidono se rubare la carta di " + nomeT + ".")
-      : mioRicordo ? "📸 L'hai scritto tu: questa volta non rubi." : mio != null && mio >= 0 ? "✋ Secondo te va «" + primaMinuscola(etichettaSlot(vm.linea, mio)) + "». Aspetta gli altri…"
-      : "Aspetta gli altri…") }), faccineDi(R.t) ]);
+    // (chi guarda con la targhetta «👀 Guardi» in basso non legge di nuovo «Stai guardando»; chi guarda senza la targhetta sì)
+    barraTL(S, [ el("p", { class: "tl-attesa", text: mioTurno ? "🤞 Gli altri decidono se rubartela…" : (guardo ? ((vm.prossimi || []).some(function (x) { return x.id === cb.myId; }) ? testoFuori(vm, cb.myId) : (conTarga(R.t) ? "👀 " : "👀 Stai guardando: ") + (conTarga(R.t) ? "Gli" : "gli") + " altri decidono se rubare la carta di " + nomeT)
+      : mioRicordo ? "📸 L'hai scritto tu: questa volta non rubi." : mio != null && mio >= 0 ? "✋ Secondo te va «" + primaMinuscola(etichettaSlot(vm.linea, mio)) + "»: aspetta gli altri…"
+      : mio === -1 ? "👍 Hai passato: aspetta gli altri…" : "✅ Hai deciso: aspetta gli altri…") }), faccineDi(R.t) ]);
     largo(S, 900);
     if (mio != null && io >= 0) cartello(S, io, "su", null);
   }
 
   // ---------- ⚡ TUTTI INSIEME: la stessa carta per tutti ----------
-  // "✅ 2 su 5 hanno scelto": si aggiorna solo questa riga (e i cartellini coperti sui leggii), il resto resta fermo
-  function testoContaT(vm, guardo) {   // (guardo: chi guarda soltanto non legge «sbrigati!»)
+  // "⚡ Carta 2 di 5 · ✅ 2 su 5 hanno scelto": si aggiorna solo questa riga (e i cartellini coperti sui leggii), il resto resta fermo
+  // (28 nov 2026: a che carta siamo e «+50 al più veloce» stavano in una riga in alto: ora sono qui, in fondo, e la linea prende
+  //  il posto; il premio dell'anno lo dice la casella dell'anno)
+  // sceglie = questo telefono deve ancora scegliere: allora la riga dice anche il premio a chi è più veloce («+50 al più veloce»)
+  function testoContaT(vm, guardo, sceglie) {
     var au = vm.carta && vm.carta.autore, pr = vm.giocatori.filter(function (g) { return !g.via && g.id !== au; }).length, n = vm.hannoScelto.length;
-    return n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : guardo ? "Nessuno ha ancora scelto" : "Nessuno ha ancora scelto: sbrigati!";
+    var c = vm.giro >= vm.carte && vm.carte > 1 ? "🔥 Ultima carta ×2" : "⚡ Carta " + vm.giro + " di " + vm.carte;
+    if (sceglie) return c + " · +" + VELOCE + " al più veloce" + (n ? " · ✅ " + n + " su " + pr : "");
+    return c + " · " + (n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : "nessuno ha scelto");
   }
   function mostraTutti(R, vm, io) {
     var S = R.S, el = R.t.el, cb = R.cb, kCarta = chiaveCarta(vm.carta), n = vm.n;
     var hoScelto = io >= 0 && (R.mioPosa != null || vm.hannoScelto.indexOf(cb.myId) >= 0);
+    var sceglie = io >= 0 && !hoScelto && !(vm.carta && vm.carta.autore === cb.myId);
     vm.hannoScelto.forEach(function (id) { var i = idxDi(vm, id); if (i >= 0 && !R.alzati[id]) { R.alzati[id] = true; cartello(S, i, "su", null); } });
     var chiave = "tt|" + n + "|" + (io < 0 ? "guarda" : hoScelto ? "fatto" : "scegli") + "|" + vm.giocatori.length;
-    if (R.mostrato === chiave) { if (R.contaT) { var tc = testoContaT(vm, io < 0); if (R.contaT.textContent !== tc) R.contaT.textContent = tc; } return; }
+    if (R.mostrato === chiave) { if (R.contaT) { var tc = testoContaT(vm, io < 0, sceglie); if (R.contaT.textContent !== tc) R.contaT.textContent = tc; } return; }
     R.mostrato = chiave;
     var ultimaC = vm.giro >= vm.carte && vm.carte > 1;
     var stato = ultimaC ? "🔥 Ultima carta: vale doppio!" : "⚡ Carta " + vm.giro + " di " + vm.carte;
-    R.contaT = el("p", { class: "tl-attesa", text: testoContaT(vm, io < 0) });
+    R.contaT = el("p", { class: "tl-attesa", text: testoContaT(vm, io < 0, sceglie) });
     var o = { giocatori: giocHUD(vm, cb.myId), turnoId: null, stato: stato, rimMs: vm._fino ? vm._fino - Date.now() : null, totMs: TEMPO_T * 1000,
-      carta: vm.carta, linea: vm.linea, nuovo: R.nuovoT, chiave: "vm-tt|" + n };
+      carta: vm.carta, linea: vm.linea, nuovo: R.nuovoT, doppio: ultimaC, chiave: "vm-tt|" + n };
     if (io < 0) {
       o.sotto = "Tutti piazzano questa carta…";
       schermoGioco(S, o);
@@ -3232,20 +3337,22 @@
     if (vm.carta && vm.carta.autore === cb.myId) {
       o.sotto = "📸 È un tuo ricordo: lo giocano gli altri!";
       schermoGioco(S, o);
-      barraTL(S, [ R.contaT, faccineDi(R.t) ]);
+      barraTL(S, [ el("p", { class: "tl-attesa", text: o.sotto }), R.contaT, faccineDi(R.t) ]);
       return;
     }
     if (hoScelto) {
+      // (dove l'hai messa lo dice la carta sulla linea, «📍 L'hai messa qui · 1990»: prima anche una riga in alto)
       o.sotto = R.mioPosa != null ? "✅ Fatta! L'hai messa qui" + (R.mioAnnoT != null ? " (" + annoTesto(R.mioAnnoT) + ")" : "") + ": aspetta gli altri…" : "✅ Hai già scelto: aspetta gli altri…";
-      if (R.mioPosa != null) o.tent = R.mioPosa;
+      if (R.mioPosa != null) { o.tent = R.mioPosa; o.tentChi = "📍 L'hai messa qui" + (R.mioAnnoT != null ? " · " + annoTesto(R.mioAnnoT) : ""); }
       schermoGioco(S, o);
       barraTL(S, [ R.contaT, faccineDi(R.t) ]);
       return;
     }
-    // da scegliere: tocca il punto, (se vuoi) l'anno, poi "✅ Mettila qui" (vale la prima: conta anche chi è più veloce)
-    var sel = null, kA = "T|" + n;
-    function testoConf() { var v = sel ? sel.valore() : null; return memSel.gap == null ? "👆 Tocca dove va la carta" : "✅ Mettila qui" + (v != null ? " · " + annoTesto(v) : ""); }
-    var conf = el("button", { class: "btn btn-primario tl-conferma tl-istr", onclick: function () {
+    // da scegliere: tocca il punto, (se vuoi) l'anno, poi "✅ Mettila qui" (vale la prima: conta anche chi è più veloce).
+    // Il tasto compare dopo aver toccato il posto (28 nov 2026)
+    var sel = null, kA = "T|" + n, tocco = null;
+    function testoConf() { return testoMetti(sel ? sel.valore() : null); }
+    var conf = el("button", { class: "btn btn-primario tl-conferma", onclick: function () {
       if (memSel.gap == null || R.mioPosa != null) return;
       var gap = memSel.gap, anno = sel ? sel.valore() : null; R.mioPosa = gap; R.mioAnnoT = anno; FX.voto();
       cb.onPosa(gap, anno);
@@ -3257,27 +3364,31 @@
       regiaTick(R);
     } });
     if (vm.annoOn) {
+      // (la casella dice quanto vale l'anno: prima lo diceva la riga in alto «l'anno più vicino +100»)
       sel = selettoreAnno(el, { lo: (vm.anni || [-3000, 2026])[0], hi: (vm.anni || [-3000, 2026])[1], spento: memSel.gap == null,
+        segni: ["📅 L'anno? Esatto +" + BONUS_ESATTO, "L'anno? Esatto +" + BONUS_ESATTO, "📅 L'anno? +" + BONUS_ESATTO, "L'anno? +" + BONUS_ESATTO, "L'anno?"],
         valore: memAnno.k === kA ? memAnno.v : null, onCambia: function (v) { memAnno = { k: kA, v: v }; conf.textContent = testoConf(); } });
       if (memSel.gap != null) { var l0 = limitiPosto(vm.linea, memSel.gap, vm.anni); sel.imposta(l0[0], l0[1], memSel.gap === 0 ? "giu" : memSel.gap >= vm.linea.length ? "su" : null); }
     }
     conf.textContent = testoConf();
-    if (memSel.gap == null) conf.disabled = true;
     o.sotto = vm.annoOn ? "Dove va? +50 al più veloce, l'anno più vicino +100" : "Dove va? Al più veloce dei giusti 50 punti in più"; o.sel = memSel.gap;
     o.scegli = function (i) {
-      memSel = { k: kCarta, gap: i }; conf.disabled = false;
+      memSel = { k: kCarta, gap: i };
       if (sel) { var l = limitiPosto(vm.linea, i, vm.anni); sel.imposta(l[0], l[1], i === 0 ? "giu" : i >= vm.linea.length ? "su" : null); sel.accendi(true); }
       conf.textContent = testoConf();
+      tocco();
     };
     schermoGioco(S, o);
-    barraTL(S, [ sel, conf, R.contaT ]);
+    tocco = barraMetti(S, sel, conf, [ R.contaT ]);
+    if (memSel.gap != null) tocco();
   }
   // ---------- «🧍 Ognuno la sua linea»: ognuno mette la carta nella SUA linea; chi non gioca guarda le linee degli altri ----------
   // "✅ 2 su 3 hanno scelto" (contano solo quelli che giocano questa carta)
   function testoContaL(vm) {
     var gi = giocanoVm(vm), pr = gi.filter(function (g) { return !g.via; }).length;
     var n = vm.hannoScelto.filter(function (id) { return gi.some(function (g) { return g.id === id; }); }).length;
-    return n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : "Nessuno ha ancora scelto";
+    // (28 nov 2026: «🃏 Carta 3» e lo spareggio stavano in una riga in alto: ora qui, in fondo)
+    return (vm.spar ? "⚔️ Spareggio" : "🃏 Carta " + vm.giro) + " · " + (n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : "nessuno ha scelto");
   }
   function mostraLinee(R, vm, io) {
     var S = R.S, el = R.t.el, cb = R.cb, n = vm.n, kCarta = chiaveCarta(vm.carta);
@@ -3298,8 +3409,8 @@
       barraTL(S, [ R.contaT, faccineDi(R.t) ]);
       return;
     }
-    // da scegliere: tocca il posto nella TUA linea, poi «✅ Mettila qui» (vale la prima)
-    var conf = el("button", { class: "btn btn-primario tl-conferma tl-istr", onclick: function () {
+    // da scegliere: tocca il posto nella TUA linea, poi «✅ Mettila qui» (vale la prima; il tasto compare dopo il tocco)
+    var conf = el("button", { class: "btn btn-primario tl-conferma", text: "✅ Mettila qui", onclick: function () {
       if (memSel.gap == null || R.mioPosa != null) return;
       var gap = memSel.gap; R.mioPosa = gap; FX.voto();
       cb.onPosa(gap, null);
@@ -3310,13 +3421,13 @@
       }, 2000);
       regiaTick(R);
     } });
-    conf.textContent = memSel.gap == null ? "👆 Tocca dove va la carta" : "✅ Mettila qui";
-    if (memSel.gap == null) conf.disabled = true;
+    // (le carte messe bene le dice il tuo punteggio in alto, «2/5»: prima anche una riga «Messe bene: 2 su 5»)
     o.sotto = vm.spar ? "Mettila giusta da solo e vinci!" : "Messe bene: " + fmtN(okVista(me ? me.ok : 0, vm.vinci)) + " su " + vm.vinci;
     o.sel = memSel.gap;
-    o.scegli = function (i) { memSel = { k: kCarta, gap: i }; conf.disabled = false; conf.textContent = "✅ Mettila qui"; };
+    o.scegli = function (i) { memSel = { k: kCarta, gap: i }; tocco(); };
     schermoGioco(S, o);
-    barraTL(S, [ conf, R.contaT ]);
+    var tocco = barraMetti(S, null, conf, [ R.contaT ]);
+    if (memSel.gap != null) tocco();
   }
   // chi guarda (ha finito, non gioca lo spareggio, guarda soltanto, aspetta di entrare): in basso la fila degli avatar di chi gioca.
   // Toccandone uno si vede la SUA linea e, appena ha scelto, dove ha messo la carta. Cambia solo la linea (niente lampeggio)
@@ -3345,7 +3456,7 @@
       });
       // (sotto gli avatar, su una riga: perché guardo e a che punto sono, corti)
       var nota = me && me.fin ? "🏁 Hai finito! Tocca chi vuoi guardare 🤫"
-        : me && vm.spar ? "⚔️ Spareggio: lo giocano loro, guarda 🤫" : testoFuori(vm, cb.myId);
+        : me && vm.spar ? "Lo giocano loro: guarda 🤫" : testoFuori(vm, cb.myId);   // («⚔️ Spareggio» lo dice la riga del conto)
       R.contaT = el("p", { class: "tl-attesa conta", text: testoContaL(vm) });
       barraTL(S, [ el("div", { class: "tl-gvoto tl-spia" }, [ gr, el("div", { class: "info" }, [ el("div", { class: "nota", text: nota }), R.contaT ]) ]), faccineDi(R.t) ]);
     }
