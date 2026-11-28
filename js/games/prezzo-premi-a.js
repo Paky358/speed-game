@@ -124,9 +124,7 @@
     aiuto: "✍️ Ogni errore lo fa salire",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Scrivi il prezzo di 3 prodotti, uno dopo l'altro. Ogni errore fa salire l'alpinista: se supera la vetta cade e fai 0. Più resta in basso, più punti: fino a 550, +200 se li indovini tutti e tre.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Scrivi il prezzo di 3 prodotti, uno dopo l'altro. Più sbagli, più l'alpinista sale la montagna: se va oltre la vetta, cade giù.",
-    es: "Costa 10 € e scrivi 12 € → hai sbagliato di poco: l'alpinista sale di qualche passo.",
-    pt: "Più resta in basso, più punti: fino a 550. Tutti e tre quasi giusti: +200. Se cade: 0.",
+    frase: "Indovina il prezzo di 3 prodotti: più sbagli, più l'alpinista sale. *Oltre la vetta cade!*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
@@ -414,9 +412,7 @@
     aiuto: "⬆️ Dal meno caro al più caro",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Metti 5 prodotti in fila, dal meno caro in alto al più caro in basso: tocca due prodotti per scambiarli di posto. 70 punti per ogni prodotto al posto giusto, +100 se sono tutti giusti.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "5 prodotti in colonna. Tocca un prodotto e poi un altro per scambiarli: in alto il meno caro, in fondo il più caro.",
-    es: "In alto il caffè (3 €), poi le cuffie (80 €), in fondo la bici (400 €).",
-    pt: "70 punti per ogni prodotto al posto giusto, +100 se sono tutti giusti.",
+    frase: "Ordina i 5 prodotti: tocca due per scambiarli. *Il meno caro in alto!*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------

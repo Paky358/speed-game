@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 467,
+    data: "28 novembre 2026",
+    titolo: "Indovina il prezzo: le regole dei giochi a premi in una frase 📖",
+    descrizione: [
+      "📖 Prima di ogni gioco a premi niente più tre riquadri da leggere: c'è una frase sola, grande, che dice cosa fare. La parte importante è in giallo.",
+      "🎯 I punti si scoprono giocando, senza conti da leggere prima. Esempio di Plinko: «Dove cadono, sono punti!»",
+      "⏱️ La schermata delle regole dura meno: 15 secondi invece di 25. «⏩ Avanti» c'è sempre, per chi ha già capito."
+    ]
+  },
+  {
     v: 464,
     data: "28 novembre 2026",
     titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",
