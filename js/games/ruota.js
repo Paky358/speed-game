@@ -2206,7 +2206,7 @@
       ui.ro = new ResizeObserver(function () {
         if (!S.vivo()) { ui.ro.disconnect(); return; }
         if (ui.rafMis) return;   // (le misure al fotogramma dopo: cambiare il tabellone dentro la notifica la farebbe ripartire in tondo)
-        ui.rafMis = requestAnimationFrame(function () { ui.rafMis = 0; if (!S.vivo()) return; if (ui.kCatW !== ui.cat.clientWidth) { ui.kCatW = ui.cat.clientWidth; catInDueRighe(ui); ui.kCatW = ui.cat.clientWidth; } adattaTab(ui); if (ui.alta) posAlto(ui); if (ui.quadro.classList.contains("on")) posQuadro(ui); });
+        ui.rafMis = requestAnimationFrame(function () { ui.rafMis = 0; if (!S.vivo()) return; if (ui.kCatW !== ui.cat.clientWidth) { ui.kCatW = ui.cat.clientWidth; catInDueRighe(ui); ui.kCatW = ui.cat.clientWidth; } adattaTab(ui); if (ui.alta) posAlto(ui); if (ui.quadro.classList.contains("on")) posQuadro(ui); nienteSopraBarra(ui); });
       });
       ui.ro.observe(S.barraEl); ui.ro.observe(ui.sopra);
     }
@@ -2946,7 +2946,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     if (ui.flat) { var bmz = banda(ui, true), kmz = Math.round(bmz.top) + "|" + Math.round(bmz.bot);
       if (kmz !== ui.kMezzo) { ui.kMezzo = kmz; S.vista.style.setProperty("--ru-mezzo", bmz.top.toFixed(0) + "px"); S.vista.style.setProperty("--ru-basso", Math.max(0, S.VH - bmz.bot).toFixed(0) + "px"); } }
     if (bh !== ui.barraH) { var primaB = ui.barraH === -1; ui.barraH = bh; if (!primaB && S.shot) ST.camera(S, S.shot(), 350); if (ui.quadro.classList.contains("on")) posQuadro(ui); if (ui.alta) posAlto(ui); }
-    if (ui.flat) { adattaTab(ui); if (ui.alta) posAlto(ui); }
+    if (ui.flat) { adattaTab(ui); if (ui.alta) posAlto(ui); nienteSopraBarra(ui); }
     // 🎡 (27 nov 2026: la ruota tagliata in basso sul telefono del proprietario) dopo che la pagina si è sistemata, si rimisura: la ruota
     // sta SEMPRE intera tra i punteggi e i tasti, anche se la barra in basso è cambiata dopo
     if (ui.flat && !ui.rafVerifica) ui.rafVerifica = requestAnimationFrame(function () {
@@ -3054,14 +3054,21 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   // 📐 (23 nov 2026, scelta C del proprietario) senza la ruota in mezzo la striscia e la riga che spiega scendono al centro dello spazio
   // libero tra i punteggi e i tasti: niente si ingrandisce, si sposta soltanto (sul telefono alto prima metà schermo restava vuota)
   function centraScritte(ui, on) {
-    var S = ui.S; [ui.striscia, ui.msg].forEach(function (e) { if (e.style.marginTop) e.style.marginTop = ""; if (e.style.visibility) e.style.visibility = ""; });
+    var S = ui.S; [ui.striscia, ui.msg].forEach(function (e) { if (e.style.marginTop) e.style.marginTop = ""; });
     if (!on) return;
     var el = !ui.striscia.hidden && ui.striscia.offsetHeight ? ui.striscia : ui.msg.offsetHeight ? ui.msg : null; if (!el) return;
     var ult = ui.msg.offsetHeight ? ui.msg : el, vr = S.vista.getBoundingClientRect();
     var bar = S.barraEl.classList.contains("on") ? S.barraEl.offsetHeight : 0, libero = (S.VH - bar - 8) - (ult.getBoundingClientRect().bottom - vr.top);
     if (libero > 60) el.style.marginTop = Math.floor(libero / 2) + "px";
-    // (28 nov 2026) se non c'è posto (chi scrive nel CruciRuota sul telefono piccolo) le righe non finiscono sopra la tastiera: si nascondono
-    else if (libero < 0) [ui.striscia, ui.msg].forEach(function (e) { e.style.visibility = "hidden"; });
+  }
+  // (29 nov 2026) se non c'è posto (chi scrive nel CruciRuota sul telefono piccolo) le righe di passaggio non finiscono MAI sopra la barra
+  // in basso (la scritta sopra la tastiera, «Risolvi», i tasti): si nascondono finché non torna il posto
+  function nienteSopraBarra(ui) {
+    if (!ui.flat) return;
+    var S = ui.S, righe = [ui.striscia, ui.msg]; righe.forEach(function (e) { if (e.style.visibility) e.style.visibility = ""; });
+    if (!S.barraEl.classList.contains("on") || !S.barraEl.offsetHeight) return;
+    var su = S.barraEl.getBoundingClientRect().top;
+    righe.forEach(function (e) { if (e.offsetHeight && e.getBoundingClientRect().bottom > su - 2) e.style.visibility = "hidden"; });
   }
   // 🏁 (27 nov 2026) a fine manche i soldi della manche passano nel Totale: «+1.200» vola dalla riga Manche alla riga Totale, poi il Totale cresce
   function volaTotale(ui, id, d, tot) {
