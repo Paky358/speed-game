@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 469,
+    data: "29 novembre 2026",
+    titolo: "Linea del tempo: più spazio alla linea 📏",
+    descrizione: [
+      "✂️ In alto non ci sono più «Tocca a te!» e «Dove va questa carta?»: resta solo la barretta del tempo, e la linea degli anni si allunga.",
+      "👆 «✅ Mettila qui» compare solo quando hai toccato un posto: prima non c'è nessun tasto e la linea arriva fino in fondo allo schermo. Lo stesso per «✋ Rubala»: all'inizio c'è solo «👍 Passo».",
+      "🃏 Quando si ruba o si aspetta, la carta non compare più due volte: c'è solo sulla linea, al posto dove l'hanno messa, con la sua spiegazione.",
+      "🔥 L'ultima carta che vale doppio lo dice la carta stessa: «🔥 ×2».",
+      "🧹 Chi aspetta o guarda legge una riga sola, in basso. In «Tutti insieme» e in «Ognuno la sua linea» quella riga dice anche a che carta siete; in «Tutti insieme», a chi deve ancora scegliere, anche il premio per il più veloce: «⚡ Carta 2 di 5 · +50 al più veloce».",
+      "📅 In «Tutti insieme» la casella dell'anno dice quanto vale: «L'anno? Esatto +100»."
+    ]
+  },
+  {
     v: 468,
     data: "28 novembre 2026",
     titolo: "Indovina il prezzo: le regole dei giochi a premi in una frase 📖",
