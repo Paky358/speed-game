@@ -44,7 +44,7 @@
     await W.pzPronto(w);
     w.__tuttiPremi = Object.assign({}, w.SG_PREZZO_PREMI);   // (nomi e spiegazioni di tutti, per le foto di psi)
     Object.keys(w.SG_PREZZO_PREMI).forEach(function (k) { if (premi.indexOf(k) < 0) delete w.SG_PREZZO_PREMI[k]; });
-    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto/.test(t.textContent); })[0]; }, 8000);
+    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto|Indovina il prezzo/i.test(t.textContent); })[0]; }, 8000);
     if (!tess) no("in home non c'è la tessera del Prezzo è Giusto");
     tess.click(); await W.dorme(500);
     if (!await W.aspetta(function () { return W.clicca(w, /Contro il Bot/); }, 8000)) no("non trovo «Contro il Bot»");

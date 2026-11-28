@@ -21,7 +21,7 @@
     var w = await W.apriTel("Paky", { x: 0, spiaPrezzo: true, prima: function (w2) { w2.__imp = imp; var f = w2.frameElement; if (f && L) { f.style.transform = "none"; f.style.width = L + "px"; f.style.height = Al + "px"; } } });
     await W.pzPronto(w);
     Object.keys(w.SG_PREZZO_PREMI).forEach(function (k) { if (premi.indexOf(k) < 0) delete w.SG_PREZZO_PREMI[k]; });
-    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto/.test(t.textContent); })[0]; }, 8000);
+    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto|Indovina il prezzo/i.test(t.textContent); })[0]; }, 8000);
     if (!tess) no("in home non c'è la tessera del Prezzo è Giusto");
     tess.click(); await W.dorme(500);
     if (!await W.aspetta(function () { return W.clicca(w, /Contro il Bot/); }, 8000)) no("non trovo «Contro il Bot» (" + T(w).slice(0, 120) + ")");
@@ -47,15 +47,37 @@
         if (f === "premio.intro" && h.premio && !visti[h.premio.tipo]) {
           var tipo = h.premio.tipo, k = h.k, t0 = Date.now();
           visti[tipo] = 1;
+          var piano = Math.round((H().scadenza - Date.now()) / 100) / 10;   // (quanto durerà la schermata, dal piano di chi tiene la partita)
           await W.dorme(1500);
-          var d = w.document, p = d.querySelector(".pz-come") || d.querySelector(".pz-intro p"), testo = p ? p.textContent : "", righe3 = d.querySelectorAll(".pz-come .r").length, gv = W.PZ.controllaVista(w);
-          if (pre === "dopo" && righe3 !== 3) no(tipo + ": sulla regola non ci sono le tre righe (come si gioca, esempio, punti)");
+          // (28 nov 2026, scelta A: una frase sola, con la parte in giallo, al posto dei tre riquadri)
+          var d = w.document, p = d.querySelector(".pz-frase") || d.querySelector(".pz-come") || d.querySelector(".pz-intro p"), testo = p ? p.textContent : "", gv = W.PZ.controllaVista(w);
+          if (pre === "dopo") {
+            if (!d.querySelector(".pz-intro.frase .pz-frase")) no(tipo + ": sulla regola non c'è la frase sola");
+            if (d.querySelector(".pz-come")) no(tipo + ": sulla regola ci sono ancora i tre riquadri");
+            if (!d.querySelector(".pz-frase em") || !d.querySelector(".pz-frase em").textContent.trim()) no(tipo + ": nella frase non c'è la parte in giallo");
+            if (testo.indexOf("*") >= 0) no(tipo + ": nella frase si vedono gli asterischi");
+            if (parole(testo) > 17) no(tipo + ": la frase ha " + parole(testo) + " parole");
+          }
           if (gv.length) no(tipo + " a " + tag + ": " + gv.join("; "));
           await W.scatta("Paky", pre + "-regole-" + tipo + "-" + tag);
-          // quanto dura davvero la schermata (senza «Avanti»)
-          await W.aspetta(function () { return H().k !== k; }, 60000);
-          tIntro[tipo] = Math.round((Date.now() - t0) / 100) / 10;
-          if (pre === "dopo" && (tIntro[tipo] < 14.5 || tIntro[tipo] > 31)) no(tipo + ": la regola resta " + tIntro[tipo] + " s (deve essere tra 15 e 30)");
+          // (28 nov 2026) le altre misure nella stessa partita: W.__pfOpz.anche = [[360, 640]] (il telefono si rimisura, la schermata si adatta)
+          var anche = o.anche || [];
+          for (var a2 = 0; a2 < anche.length; a2++) {
+            var tag2 = anche[a2][0] + "x" + anche[a2][1];
+            W.misuraTel("Paky", anche[a2][0], anche[a2][1], 0); await W.dorme(1300);
+            var gv2 = W.PZ.controllaVista(w); if (gv2.length) no(tipo + " a " + tag2 + ": " + gv2.join("; "));
+            await W.scatta("Paky", pre + "-regole-" + tipo + "-" + tag2);
+            W.misuraTel("Paky", L, Al, 0); await W.dorme(500);
+          }
+          if (o.avanti) {   // (per fare in fretta: il tempo dal piano, poi «Avanti»; col Bot basta un tocco)
+            tIntro[tipo] = piano; var av = d.querySelector(".st-barra.on .pz-avanti:not([disabled])"); if (av) av.click();
+            await W.aspetta(function () { return H().k !== k; }, 60000);
+          } else {
+            // quanto dura davvero la schermata (senza «Avanti»)
+            await W.aspetta(function () { return H().k !== k; }, 60000);
+            tIntro[tipo] = Math.round((Date.now() - t0) / 100) / 10;
+          }
+          if (pre === "dopo" && (tIntro[tipo] < 14.5 || tIntro[tipo] > 16.5)) no(tipo + ": la regola resta " + tIntro[tipo] + " s (con la frase sola deve essere circa 15)");
           if (!misurati[tipo]) { misurati[tipo] = 1; righe.push(tipo + ": " + parole(testo) + " parole, " + testo.length + " lettere, " + tIntro[tipo] + " s"); }
           continue;
         }

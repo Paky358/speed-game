@@ -128,9 +128,7 @@
     aiuto: "🔍 Quanti sono giusti? Non si sa",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Cinque prodotti col cartellino: per ognuno dì se il prezzo è ✓ giusto o ✗ sbagliato (quanti sono giusti non si sa). 3 giusti: 200 punti · 4 giusti: 400 · tutti e 5 giusti: 700.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "5 prodotti, ognuno col suo cartellino. Per ognuno tocca ✓ se il prezzo è giusto o ✗ se è sbagliato. Quanti sono giusti non si sa.",
-    es: "Latte a 1,79 € → ✓ giusto. Bicicletta a 99 € → ✗ sbagliato (costa di più).",
-    pt: "3 risposte giuste: 200 punti · 4: 400 · tutte e 5: 700.",
+    frase: "Cinque prodotti col cartellino: *tocca ✓ se il prezzo è giusto, ✗ se è sbagliato*.",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
     _P5: P5, _falso: cartellinoFalso,   // (per la simulazione e le prove)
 
@@ -328,9 +326,7 @@
     aiuto: "👀 In ogni prezzo, una cifra in più",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "In ogni prezzo c'è una cifra in più (mai la prima né l'ultima): toccala per toglierla. 120 punti per ogni prezzo giusto, +300 se li fai giusti tutti e tre.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "In ogni prezzo c'è una cifra di troppo, mai la prima né l'ultima. Toccala per toglierla: vedi subito il prezzo che viene.",
-    es: "Vedi 2 7 4 9 € e pensi che costi 249 € → togli il 7.",
-    pt: "120 punti per ogni prezzo giusto, +300 se li fai giusti tutti e tre.",
+    frase: "Tre prezzi hanno una cifra in più: *toccala per toglierla* e trovare il prezzo giusto.",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
     _TG: TG, _strizza: strizza, _togliA: togliA, _verosimile: verosimile,   // (per la simulazione e le prove)
 
