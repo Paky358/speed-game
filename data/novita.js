@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 464,
+    data: "28 novembre 2026",
+    titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",
+    descrizione: [
+      "👀 Nella giornata un calciatore non sparisce più dietro un altro: quando due finiscono uno davanti all'altro, uno dei due fa un passetto di lato. Possono stare vicinissimi e coprirsi un po', ma di ognuno si vede sempre più di metà.",
+      "⚽ Chi ha il pallone resta dove sta: si sposta chi gli sta attorno (prima l'arbitro e chi non fa l'azione). Così i tuoi calciatori si vedono anche quando ricevono il passaggio, e non sembra più che la passino a un avversario.",
+      "🤫 Come sempre non svela niente: fino al tiro tutto è uguale, che finisca in gol o no."
+    ]
+  },
+  {
     v: 463,
     data: "28 novembre 2026",
     titolo: "Mini Asta: l'album diventa un libro da sfogliare 📖",
     descrizione: [
       "🏟️ La copertina è uno stadio di notte con le prime 4 di quella stagione in posa, la campione davanti: toccala e i riflettori si accendono uno dopo l'altro, poi il libro si apre. Ogni stagione ha la sua.",
       "🛡️ L'indice è un campo visto dall'alto con gli scudetti delle squadre: d'argento, e d'oro quando una squadra è completa.",
-      "🌆 Ogni squadra ha due pagine con i suoi colori e la sua città dietro: il Vesuvio, il Colosseo, il Duomo, la Mole… Nella prima portieri e difensori, nella seconda centrocampisti e attaccanti.",
+      "🌆 Ogni squadra ha la sua pagina coi suoi colori e la sua città dietro: il Vesuvio, il Colosseo, il Duomo, la Mole… Se la rosa è lunga le pagine sono due: nella prima portieri e difensori, nella seconda centrocampisti e attaccanti.",
       "👆 Le pagine si sfogliano col dito, con il fruscio della carta. Le figurine che ti mancano hanno il bordo d'oro: toccale e sai chi ti manca.",
       "✨ La figurina nuova vola e si attacca da sola la prima volta che apri l'album. Quando completi una squadra, la pagina fa festa.",
       "🔢 Ogni figurina ha il suo numero per sempre, in ordine di ruolo e di maglia. Se un calciatore esce dal listone resta al suo posto: chi l'ha preso ce l'ha «💎 Introvabile». Chi entra dopo va in fondo alla pagina della sua squadra.",
