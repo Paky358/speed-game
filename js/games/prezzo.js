@@ -1603,7 +1603,7 @@
     await ST.suSchermo(S, 600); if (!vivoK(R, k)) return;
     // (25 ott 2026, il proprietario: «abbiamo la scritta sopra con i due giochi, ma per cliccarli devi cliccare sotto»: chi sceglie
     //  li vede una volta sola, grandi e da toccare nel pannello; sul maxischermo li vede chi aspetta, e dopo la scelta tutti)
-    var carte = sc.opz.map(function (o) { var c = el("div", { class: "pz-gioco" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", { text: o.spiega || o.regola }) ]); c._tipo = o.tipo; return c; });
+    var carte = sc.opz.map(function (o) { var c = el("div", { class: "pz-gioco" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", null, o.frase ? fraseNodi(o.frase) : [ o.spiega || o.regola ]) ]); c._tipo = o.tipo; return c; });   // (28 nov 2026: anche nella scelta la frase sola, senza conti; quella di prima solo dalla foto di un'app vecchia)
     R.ui.carte = carte;
     schermo(R, [ el("div", { class: "pz-testa", text: "🎁 Gioco a premi" }),
       // (20 nov 2026: chi sceglie ha il pannello alzato fin sotto la testata: il titolo spuntava tagliato a metà sopra il pannello)
@@ -1616,7 +1616,7 @@
     if (!tocca) return attesa(R, (chi.bot ? "🤖 " : "") + chi.nome + " sta scegliendo…");
     var fine = R.cb.locale === "telefono" ? Date.now() + TL.scegli : fineVM(R);
     var bottoni = sc.opz.map(function (o) {
-      var b = el("button", { class: "pz-sc pz-scgioco", type: "button" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", { text: o.spiega || o.regola }) ]);
+      var b = el("button", { class: "pz-sc pz-scgioco", type: "button" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", null, o.frase ? fraseNodi(o.frase) : [ o.spiega || o.regola ]) ]);
       b.addEventListener("click", function () {
         if (b.disabled) return;
         bottoni.forEach(function (x) { x.disabled = true; }); b.classList.add("sel"); Z().vibra(12);

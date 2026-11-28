@@ -15,6 +15,7 @@ window.SG_NOVITA = [
     descrizione: [
       "📖 Prima di ogni gioco a premi niente più tre riquadri da leggere: c'è una frase sola, grande, che dice cosa fare. La parte importante è in giallo.",
       "🎯 I punti si scoprono giocando, senza conti da leggere prima. Esempio di Plinko: «Dove cadono, sono punti!»",
+      "🎁 La stessa frase c'è anche quando chi vince l'Offerta sceglie tra due giochi a premi.",
       "⏱️ La schermata delle regole dura meno: 15 secondi invece di 25. «⏩ Avanti» c'è sempre, per chi ha già capito."
     ]
   },

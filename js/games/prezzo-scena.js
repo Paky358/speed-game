@@ -845,6 +845,7 @@
       // (21 nov 2026, scelta D del proprietario) le schede della scelta del gioco a premi col vetro scuro della Notte vivace
       ".pz-sc.pz-scgioco{background:linear-gradient(160deg,#272e52,#161b31);color:var(--o-testo);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.09),0 16px 32px -16px rgba(0,0,0,.9)}",
       ".pz-sc.pz-scgioco b{color:var(--o-testo)}.pz-sc.pz-scgioco small{color:var(--o-tenue)}",
+      ".pz-sc.pz-scgioco small em,.pz-gioco small em{font-style:normal;color:var(--n-monete,#ffc247)}",   // (28 nov 2026: la frase delle regole anche nella scelta, con la parte in giallo)
       ".pz-sc.pz-scgioco.sel{background:linear-gradient(160deg,#3d2246,#211a33);box-shadow:inset 0 0 0 2px var(--o-oro),0 0 26px -6px rgba(255,79,134,.65)}",
       // (21 nov 2026) i disegni dei giochi a premi al posto delle emoji (iconaPremio): grandi quanto la loro emoji, un po' di più perché sono tessere
       ".pz-ic{display:block;width:1.25em;height:1.25em;-webkit-user-drag:none;user-select:none;pointer-events:none}.i.dis{display:flex;align-items:center;justify-content:center;line-height:1}",
