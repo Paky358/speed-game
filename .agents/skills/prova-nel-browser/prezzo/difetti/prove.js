@@ -5,7 +5,7 @@
 //       «alla Ruota del 100», durante la Vetrina «La puntata sta finendo».
 // pzf5: la scheda grande (Più o meno) in poco spazio si stringe («corta», poi senza foto): niente sale sul titolo né scende sulle righe sotto.
 // pzf4: senza grafica: il luogo non si ripete se la descrizione o il nome lo dicono già; i titoli lunghi del pannello vanno su due righe;
-//       le spiegazioni dei giochi a premi hanno le tre righe e il tempo tra 15 e 30 s.
+//       le regole dei giochi a premi sono una frase sola (al massimo 17 parole, la parte in giallo tra * *, niente conti dei punti) e durano 15 s.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -95,12 +95,17 @@
     // le spiegazioni
     var tipi = Object.keys(L), guai = [];
     tipi.forEach(function (k) {
-      var g = L[k]; if (!g.fai || !g.es || !g.pt) guai.push(k + " senza le tre righe");
-      var n = (g.fai + " " + g.es + " " + g.pt).trim().split(/\s+/).filter(function (x) { return /[0-9A-Za-zÀ-ú]/.test(x); }).length, s = Math.max(15, Math.min(30, Math.round(6 + n / 2.5)));
-      if (s < 15 || s > 30) guai.push(k + " " + s + " s");
+      // (28 nov 2026, scelta A del proprietario: una frase sola al posto delle tre righe; tra * * la parte in giallo; niente conti dei punti)
+      var g = L[k], fr = g.frase || ""; if (!fr) guai.push(k + " senza la frase");
+      if (g.fai || g.es || g.pt) guai.push(k + " ha ancora le tre righe");
+      var ast = fr.split("*").length - 1; if (!ast || ast % 2) guai.push(k + ": la parte in giallo (tra * *) manca o non si chiude");
+      if (/\d[\d.]*\s*punt/i.test(fr)) guai.push(k + ": nella frase ci sono i conti dei punti");
+      var n = fr.split("*").join("").trim().split(/\s+/).filter(function (x) { return /[0-9A-Za-zÀ-ú]/.test(x); }).length, s = Math.max(15, Math.min(30, Math.round(6 + n / 2.5)));
+      if (n > 17) guai.push(k + ": " + n + " parole");
+      if (s !== 15) guai.push(k + " " + s + " s");
     });
     if (guai.length) no(guai.join(", "));
-    return "luogo doppio tolto in " + doppi + " prodotti su " + tutti.length + " · " + tipi.length + " giochi a premi con le tre righe" + errori();
+    return "luogo doppio tolto in " + doppi + " prodotti su " + tutti.length + " · " + tipi.length + " giochi a premi con la frase sola" + errori();
   } });
 
   COPIONE.aggiungi("pzf5", { nome: "Prezzo: la scheda grande in poco spazio si stringe e non copre titolo e righe", fai: async function () {

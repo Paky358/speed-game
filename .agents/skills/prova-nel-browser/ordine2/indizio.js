@@ -3,9 +3,9 @@
 // (carica da sola ordine2/tabellone.js, di cui usa gli aiuti: COPIONE.o2t)
 // Con Edge invisibile: prova.js --porta 8995 --carica ordine2/tabellone.js,ordine2/indizio.js --prova o2i1,o2i2,o2i3,o2i4,o2i5,o2i6,o2i7,o2i8,o2i9,o2i10 --rifai
 // o2i1 il controllo degli indizi del gioco con 312 esempi (blocca / avviso / vale), coi messaggi che dicono le due parole
-// o2i2 il numero: nessuno scelto all'inizio, «Invia» spento con «Scegli il numero», numeri su due file sopra il campo e grandi,
-//      l'Invio della tastiera chiude e basta (manda solo col numero e l'indizio buono), il blocco e l'avviso «è un'altra parola?»
-//      (secondo tocco su «Sì, invia»; l'Invio non conferma)
+// o2i2 il numero (dal 28 nov 2026): la casella accanto al campo dice 0, il pannellino si apre sopra (numeri su due file, grandi,
+//      il campo tiene il cursore), il numero scelto va nella casella e lo chiude; il blocco e l'avviso «è un'altra parola?»
+//      (secondo tocco su «Sì, invia»; l'Invio non conferma); senza toccare il numero l'Invio manda l'indizio con lo 0
 // o2i3 il capo segna le sue parole mentre scrive: il numero si mette da solo (e lui lo cambia), le vede solo lui, dopo
 //      l'invio non gli si chiede «Quali parole intendevi?», a fine turno «💭 pensava a»; senza segni la domanda c'è come prima
 // o2i4 (c3) l'host che fa il capo scrive l'indizio e intanto uno esce e rientra: il campo resta lo stesso, col testo, il
@@ -16,7 +16,8 @@
 // o2i7 contro il Bot (il capo segna mentre scrive, «pensava a» dopo il turno del Bot) e «🧪 Prova da solo» di IL PAPPONE
 //      (il capo sei tu: segni e mandi; il capo Bot segna le sue di nascosto)
 // o2i8 la tastiera: a 360x640 la barra del capo e le caselle; con lo schermo che si accorcia (360x380, Android) e con lo studio
-//      fermo e la pagina spostata come su iPhone (360x640 → 340 visibili) numeri, campo e «Invia» si vedono tutti
+//      fermo e la pagina spostata come su iPhone (360x640 → 340 visibili) la casella del numero, il campo, «Invia» e il
+//      pannellino dei numeri aperto si vedono tutti
 // o2i9 la bozza (testo, numero, segni) resta per il turno del capo, anche se la foto si rifà; al turno dopo (anche saltando delle
 //      foto) il campo riparte vuoto e funziona
 // o2i10 tanti indizi veri scritti nel campo contro il Bot a 360x640 con la tastiera aperta: la riga dice il blocco o l'avviso
@@ -174,37 +175,41 @@
     await O.comincia(X); await O.tuttiCalmi(X.nomi, 15000);
     var k = vm(C).turno, capo = X.capi[k], w = W.finestra(capo), ind = k === 0 ? "Luca" : "Sara";
     if (!await W.aspetta(function () { return inp(w); }, 5000)) no(capo + " non ha il campo dell'indizio");
+    // (28 nov 2026, il disegno del proprietario: il numero in una casella accanto al campo, che parte da 0 e apre SOPRA il
+    // pannellino coi numeri. Prima: due file di numeri sopra il campo e nessun numero già scelto)
+    var box = function () { return q(w, ".or-sotto .or-numbox"); }, pop = function () { return q(w, ".or-sotto .or-numpop"); };
     var rimL = await aMisura(capo, 412, 915);
     try {
+      box().click(); await W.dorme(150);
       var aL = Math.min.apply(null, qa(w, ".or-sotto .or-num[data-n]").map(function (b) { return b.getBoundingClientRect().height; }));
-      if (aL < 40) no("a 412x915 i numeri sono alti " + Math.round(aL) + " px");
-      N.push("a 412x915 numeri alti " + Math.round(aL) + " px");
+      if (aL < 40) no("a 412x915 i numeri del pannellino sono alti " + Math.round(aL) + " px");
+      box().click(); await W.dorme(150);
+      N.push("a 412x915 numeri del pannellino alti " + Math.round(aL) + " px");
     } finally { rimL(); }
     var rim = await aMisura(capo, 360, 640);
     try {
-      // 1. all'inizio: nessun numero acceso, «Invia» spento con «Scegli il numero»
-      if (qa(w, ".or-sotto .or-num.on").length) no("all'inizio c'è già un numero scelto");
-      var bi = bInvia(w); if (!bi || bi.getAttribute("aria-disabled") !== "true" || !bi.classList.contains("manca") || !/Scegli il numero/.test(bi.textContent)) no("«Invia» non è spento con «Scegli il numero» («" + (bi && bi.textContent) + "», spento " + (bi && bi.getAttribute("aria-disabled")) + ")");
-      // 2. i numeri: 11 (1-9, 0, ∞), su due file, sopra il campo, grandi
+      // 1. all'inizio: la casella dice 0, il pannellino è chiuso, «Invia» acceso
+      if (!box() || !box().offsetParent || box().textContent.replace("▴", "") !== "0") no("all'inizio la casella del numero non dice 0 («" + (box() && box().textContent) + "»)");
+      if (pop().offsetParent) no("all'inizio il pannellino dei numeri è già aperto");
+      var bi = bInvia(w); if (!bi || bi.getAttribute("aria-disabled") === "true" || bi.textContent !== "Invia") no("all'inizio «Invia» non è acceso («" + (bi && bi.textContent) + "»)");
+      // 2. il pannellino: 11 numeri (1-9, 0, ∞) e il ?, su due file, sopra il campo, grandi; un numero lo chiude e va nella casella
+      inp(w).focus(); await W.dorme(200);
+      box().click(); await W.dorme(200);
+      if (!pop().offsetParent) no("toccando la casella il pannellino non si apre");
+      if (w.document.activeElement !== inp(w)) no("aprendo il pannellino il campo perde il cursore (la tastiera si chiuderebbe)");
       var nn = qa(w, ".or-sotto .or-num[data-n]"), file = {}, ir = inp(w).getBoundingClientRect();
       if (nn.length !== 11) no("i tasti dei numeri sono " + nn.length);
       if (nn.map(function (b) { return b.textContent; }).join(" ") !== "1 2 3 4 5 6 7 8 9 0 ∞") no("i numeri sono «" + nn.map(function (b) { return b.textContent; }).join(" ") + "»");
       var minL = 999, minA = 999;
-      nn.forEach(function (b) { var r = b.getBoundingClientRect(); file[Math.round(r.top)] = 1; minL = Math.min(minL, r.width); minA = Math.min(minA, r.height); if (r.bottom > ir.top + 1) no("il numero " + b.textContent + " non sta sopra il campo"); });
+      nn.forEach(function (b) { var r = b.getBoundingClientRect(); file[Math.round(r.top)] = 1; minL = Math.min(minL, r.width); minA = Math.min(minA, r.height); if (r.bottom > ir.top + 1) no("il numero " + b.textContent + " non sta sopra il campo"); if (r.top < 0) no("il numero " + b.textContent + " esce in alto"); });
       if (Object.keys(file).length !== 2) no("i numeri stanno su " + Object.keys(file).length + " file");
-      if (minL < 44 || minA < 36) no("i numeri sono piccoli: " + Math.round(minL) + "x" + Math.round(minA) + " px (prima 30 px di larghezza)");
-      N.push("a 360x640 numeri su 2 file sopra il campo, " + Math.round(minL) + "x" + Math.round(minA) + " px, nessuno scelto, «Scegli il numero»");
-      // 3. scrivo e premo Invio senza numero: non parte, la tastiera si chiude, la riga dice di scegliere il numero
+      if (minL < 44 || minA < 38) no("i numeri sono piccoli: " + Math.round(minL) + "x" + Math.round(minA) + " px");
+      numB(w, 3).click(); await W.dorme(150);
+      if (pop().offsetParent) no("scelto il 3 il pannellino resta aperto");
+      if (box().textContent.replace("▴", "") !== "3" || !numB(w, 3).classList.contains("on")) no("scelto il 3 la casella dice «" + box().textContent + "»");
+      N.push("a 360x640 casella da 0, pannellino su 2 file sopra il campo, " + Math.round(minL) + "x" + Math.round(minA) + " px, il 3 va nella casella e lo chiude");
+      // 3. scrivo e premo Invio con un indizio che non vale: non parte, la tastiera si chiude
       var p = buono(w, C, usati); usati.push(p);
-      inp(w).focus(); await W.dorme(200); scrivi(w, p);
-      bInvia(w).click(); await W.dorme(500);
-      if (vm(C).passo !== "indizio") no("il tocco su «Scegli il numero» ha mandato l'indizio");
-      if (!/Scegli il numero qui sopra/.test(msg(w).t) || w.document.activeElement !== inp(w)) no("il tocco su «Scegli il numero» non lo dice o chiude la tastiera («" + msg(w).t + "»)");
-      invio(w); await W.dorme(900);
-      if (vm(C).passo !== "indizio") no("l'Invio della tastiera ha mandato l'indizio senza numero");
-      if (w.document.activeElement === inp(w)) no("l'Invio della tastiera non chiude la tastiera");
-      if (!/Scegli il numero/.test(msg(w).t)) no("dopo l'Invio senza numero la riga dice «" + msg(w).t + "»");
-      N.push("Invio senza numero: non parte, tastiera chiusa, «" + msg(w).t + "»");
       // 4. un indizio che non vale (la parola del tabellone): la riga lo dice con le due parole, niente parte
       var tab = vm(C).tab, cop = tab.filter(function (c) { return !c.g; }), W0 = cop[0].w;
       numB(w, 3).click();
@@ -231,15 +236,15 @@
       if (!await W.aspetta(function () { var v = vm(C); return v.passo === "indovina" && v.indizio && v.indizio.parola === dub.p && v.indizio.n === 4; }, 6000)) no("«Sì, invia» non manda «" + dub.p + " 4»");
       N.push("cambiato il numero l'avviso resta; «Sì, invia»: parte «" + dub.p + " 4»");
     } finally { rim(); }
-    // 6. l'altro capo: numero scelto e indizio buono, l'Invio della tastiera lo manda
+    // 6. l'altro capo: senza toccare il numero (la casella dice 0) e indizio buono, l'Invio della tastiera lo manda con lo 0
     var chiave = await O.chiaveDi(X.capi[k]);
     await sbaglia(O, X, C, chiave, ind);
     var k2 = vm(C).turno, capo2 = X.capi[k2], w2 = W.finestra(capo2);
     if (!await W.aspetta(function () { return vm(C).passo === "indizio" && inp(w2); }, 8000)) no(capo2 + " non ha il campo");
     var p2 = buono(w2, C, usati); usati.push(p2);
-    numB(w2, 2).click(); inp(w2).focus(); scrivi(w2, p2); invio(w2);
-    if (!await W.aspetta(function () { var v = vm(C); return v.passo === "indovina" && v.indizio && v.indizio.parola === p2 && v.indizio.n === 2; }, 6000)) no("con il numero scelto l'Invio della tastiera non manda l'indizio");
-    N.push(capo2 + ": 2 + Invio della tastiera: parte «" + p2 + " 2»");
+    inp(w2).focus(); scrivi(w2, p2); invio(w2);
+    if (!await W.aspetta(function () { var v = vm(C); return v.passo === "indovina" && v.indizio && v.indizio.parola === p2 && v.indizio.n === 0 && v.indizio.z; }, 6000)) no("senza toccare il numero l'Invio della tastiera non manda l'indizio con lo 0 (" + JSON.stringify(vm(C).indizio) + ")");
+    N.push(capo2 + ": senza toccare il numero + Invio della tastiera: parte «" + p2 + " 0»");
     senzaErrori();
     return N.join(" · ");
   } });
@@ -293,7 +298,9 @@
     await finoA(O, X, C, k, chiave, usati);
     var p3 = buono(w, C, usati); usati.push(p3);
     if (!await W.aspetta(function () { return inp(w); }, 5000)) no(capo + " non ha il campo al secondo turno");
-    if (qa(w, ".or-sotto .or-num.on").length || pensate(w).length) no("al turno nuovo restano il numero o le parole segnate prima");
+    // (dal 28 nov 2026 il numero parte da 0: al turno nuovo la casella torna a 0)
+    var accesi = qa(w, ".or-sotto .or-num.on").map(function (b) { return b.getAttribute("data-n"); }).join(",");
+    if ((accesi && accesi !== "0") || q(w, ".or-sotto .or-numbox").textContent.replace("▴", "") !== "0" || pensate(w).length) no("al turno nuovo restano il numero o le parole segnate prima (" + accesi + ")");
     numB(w, 1).click(); scrivi(w, p3); bInvia(w).click();
     if (!await W.aspetta(function () { return vm(C).passo === "indovina" && vm(C).indizio.parola === p3; }, 6000)) no("il secondo indizio non parte");
     if (vm(C).indizio.pen) no("senza parole segnate l'indizio dice che le ha già date");
@@ -508,9 +515,10 @@
     var k = vm(C).turno, capo = X.capi[k], w = W.finestra(capo);
     if (!await W.aspetta(function () { return inp(w); }, 5000)) no(capo + " non ha il campo");
     function dentro(quando, H, cima) {
-      var ri = inp(w).getBoundingClientRect(), rb = bInvia(w).getBoundingClientRect(), nn = qa(w, ".or-sotto .or-num[data-n]"), top = Math.min.apply(null, nn.map(function (b) { return b.getBoundingClientRect().top; }));
-      var basso = Math.max(ri.bottom, rb.bottom);
-      if (top < (cima || 0) - 1 || basso > H + 1) no(quando + ": numeri, campo e «Invia» non si vedono tutti (da " + Math.round(top) + " a " + Math.round(basso) + " in " + (cima || 0) + "-" + H + ")");
+      var ri = inp(w).getBoundingClientRect(), rb = bInvia(w).getBoundingClientRect(), rx = q(w, ".or-sotto .or-numbox").getBoundingClientRect(), top = Math.min(ri.top, rb.top, rx.top);
+      var pp = q(w, ".or-sotto .or-numpop"); if (pp && pp.offsetParent) top = Math.min(top, pp.getBoundingClientRect().top);
+      var basso = Math.max(ri.bottom, rb.bottom, rx.bottom);
+      if (top < (cima || 0) - 1 || basso > H + 1) no(quando + ": la casella del numero, il campo e «Invia» non si vedono tutti (da " + Math.round(top) + " a " + Math.round(basso) + " in " + (cima || 0) + "-" + H + ")");
       return Math.round(basso - top);
     }
     // 1. a 360x640, campo chiuso: le caselle e la barra
@@ -527,8 +535,9 @@
       inp(w).focus(); await W.dorme(700);
       if (!w.document.querySelector(".or-scrive")) no("scrivendo lo schermo non lascia il posto al tabellone");
       dentro("tastiera aperta (360x380)", 380);
+      q(w, ".or-sotto .or-numbox").click(); await W.dorme(200); dentro("tastiera aperta (360x380) col pannellino dei numeri", 380); q(w, ".or-sotto .or-numbox").click(); await W.dorme(150);
       var cc = O.carte(w), r0 = cc[0].getBoundingClientRect(), bt = w.document.querySelector(".st-barra").getBoundingClientRect().top;
-      if (r0.height < 18) no("con la tastiera (360x380) le caselle sono alte " + Math.round(r0.height) + " px");
+      if (r0.height < 24) no("con la tastiera (360x380) le caselle sono alte " + Math.round(r0.height) + " px");
       if (cc[cc.length - 1].getBoundingClientRect().bottom > bt + 1) no("con la tastiera l'ultima riga va sotto la barra");
       N.push("Android 360x380: caselle " + Math.round(r0.width) + "x" + Math.round(r0.height) + ", numeri e campo in vista");
       inp(w).blur(); await W.dorme(500);
@@ -542,10 +551,12 @@
       w.document.documentElement.style.setProperty("--alt", "320px"); w.dispatchEvent(new w.Event("resize")); await W.dorme(700);
       var vh = Math.round(w.document.querySelector(".st-vista").getBoundingClientRect().height);
       if (vh < 600) no("iPhone: con la tastiera lo studio si è accorciato (" + vh + " px): non è fermo");
-      var ri = inp(w).getBoundingClientRect(), nn = qa(w, ".or-sotto .or-num[data-n]"), top = Math.min.apply(null, nn.map(function (b) { return b.getBoundingClientRect().top; }));
+      q(w, ".or-sotto .or-numbox").click(); await W.dorme(200);
+      var ri = inp(w).getBoundingClientRect(), top = q(w, ".or-sotto .or-numpop").getBoundingClientRect().top;
       var serve = Math.round(ri.bottom - top);
-      if (serve > 290) no("iPhone: dai numeri al campo servono " + serve + " px (sopra la tastiera ne restano circa 300)");
-      N.push("iPhone (studio fermo a " + vh + " px): numeri e campo in " + serve + " px, sopra la tastiera");
+      if (serve > 290) no("iPhone: dal pannellino dei numeri al campo servono " + serve + " px (sopra la tastiera ne restano circa 300)");
+      N.push("iPhone (studio fermo a " + vh + " px): pannellino dei numeri e campo in " + serve + " px, sopra la tastiera");
+      q(w, ".or-sotto .or-numbox").click(); await W.dorme(150);
       inp(w).blur(); await W.dorme(400);
     } finally { rim2(); }
     senzaErrori();

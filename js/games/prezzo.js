@@ -215,11 +215,11 @@
   // ---------------- i giochi a premi registrati ----------------
   function premi() { return window.SG_PREZZO_PREMI || {}; }
   function premioDi(tipo) { var g = premi()[tipo]; return g && typeof g.prepara === "function" && typeof g.fine === "function" ? g : null; }
-  function infoPremio(tipo) { var g = premioDi(tipo) || {}; return { tipo: tipo, nome: g.nome || tipo, icona: g.icona || "🎁", regola: g.regola || "", spiega: g.spiega || g.regola || "", fai: g.fai || "", es: g.es || "", pt: g.pt || "" }; }
+  function infoPremio(tipo) { var g = premioDi(tipo) || {}; return { tipo: tipo, nome: g.nome || tipo, icona: g.icona || "🎁", regola: g.regola || "", spiega: g.spiega || g.regola || "", frase: g.frase || "", fai: g.fai || "", es: g.es || "", pt: g.pt || "" }; }
   // quanto resta la schermata delle regole (20 nov 2026, il proprietario: «metterei più tempo per la spiegazione dei minigiochi… così chi non gioca
   // capisce bene»): una lettura con calma, 2,5 parole al secondo, più 6 secondi per guardare l'esempio; tra 15 e 30 secondi. «⏩ Avanti» resta.
   function parole(s) { return String(s || "").trim().split(/\s+/).filter(function (x) { return /[0-9A-Za-zÀ-ú]/.test(x); }).length; }
-  function tempoRegole(tipo) { var i = infoPremio(tipo), n = parole(i.fai ? i.fai + " " + i.es + " " + i.pt : i.spiega); return Math.max(15, Math.min(30, Math.round(6 + n / 2.5))) * 1000; }
+  function tempoRegole(tipo) { var i = infoPremio(tipo), n = parole(i.frase ? i.frase.split("*").join("") : i.fai ? i.fai + " " + i.es + " " + i.pt : i.spiega); return Math.max(15, Math.min(30, Math.round(6 + n / 2.5))) * 1000; }
 
   // ---------------- le impostazioni ----------------
   function leggiImp(imp, modo) {
@@ -364,7 +364,7 @@
       if (f === "scegli" && H.scelta) o.scelta = { chi: H.scelta.chi, opz: H.scelta.opz.map(infoPremio), fatta: H.scelta.fatta };
       if (f === "premio" && H.premio) {
         var g = premioDi(H.premio.tipo), inf = infoPremio(H.premio.tipo);
-        o.premio = { tipo: H.premio.tipo, nome: inf.nome, icona: inf.icona, regola: inf.regola, spiega: inf.spiega, fai: inf.fai, es: inf.es, pt: inf.pt, da: H.premio.da || null, sec: H.premio.sec || 0,
+        o.premio = { tipo: H.premio.tipo, nome: inf.nome, icona: inf.icona, regola: inf.regola, spiega: inf.spiega, frase: inf.frase, fai: inf.fai, es: inf.es, pt: inf.pt, da: H.premio.da || null, sec: H.premio.sec || 0,
           fatti: Object.keys(H.premio.fatti) };
         if (s === "gioca" && g && g.pubblico) { try { o.premio.pub = g.pubblico(H.premio.st, apiPremio()); } catch (e) { o.premio.pub = {}; } }
         if (s === "riv") { o.premio.riv = H.premio.riv; o.premio.punti = H.premio.punti; }
@@ -1603,7 +1603,7 @@
     await ST.suSchermo(S, 600); if (!vivoK(R, k)) return;
     // (25 ott 2026, il proprietario: «abbiamo la scritta sopra con i due giochi, ma per cliccarli devi cliccare sotto»: chi sceglie
     //  li vede una volta sola, grandi e da toccare nel pannello; sul maxischermo li vede chi aspetta, e dopo la scelta tutti)
-    var carte = sc.opz.map(function (o) { var c = el("div", { class: "pz-gioco" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", { text: o.spiega || o.regola }) ]); c._tipo = o.tipo; return c; });
+    var carte = sc.opz.map(function (o) { var c = el("div", { class: "pz-gioco" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", null, o.frase ? fraseNodi(o.frase) : [ o.spiega || o.regola ]) ]); c._tipo = o.tipo; return c; });   // (28 nov 2026: anche nella scelta la frase sola, senza conti; quella di prima solo dalla foto di un'app vecchia)
     R.ui.carte = carte;
     schermo(R, [ el("div", { class: "pz-testa", text: "🎁 Gioco a premi" }),
       // (20 nov 2026: chi sceglie ha il pannello alzato fin sotto la testata: il titolo spuntava tagliato a metà sopra il pannello)
@@ -1616,7 +1616,7 @@
     if (!tocca) return attesa(R, (chi.bot ? "🤖 " : "") + chi.nome + " sta scegliendo…");
     var fine = R.cb.locale === "telefono" ? Date.now() + TL.scegli : fineVM(R);
     var bottoni = sc.opz.map(function (o) {
-      var b = el("button", { class: "pz-sc pz-scgioco", type: "button" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", { text: o.spiega || o.regola }) ]);
+      var b = el("button", { class: "pz-sc pz-scgioco", type: "button" }, [ Z().iconaPremio(el, o.tipo, o.icona), el("b", { text: o.nome }), el("small", null, o.frase ? fraseNodi(o.frase) : [ o.spiega || o.regola ]) ]);
       b.addEventListener("click", function () {
         if (b.disabled) return;
         bottoni.forEach(function (x) { x.disabled = true; }); b.classList.add("sel"); Z().vibra(12);
@@ -1642,8 +1642,11 @@
     ST.accendiSolo(S, -1); ST.tutteNormali(S);
     await ST.suSchermo(S, 600); if (!vivoK(R, k)) return;
     schermo(R, [ el("div", { class: "pz-testa", text: "🎁 Gioco a premi" + (vm.nPremio > 1 ? " · " + vm.iPremio + " di " + vm.nPremio : "") }),
-      el("div", { class: "pz-intro" + (pr.fai ? " come" : "") }, [ Z().iconaPremio(el, pr.tipo, pr.icona), el("b", { text: pr.nome }),
-        pr.fai ? el("div", { class: "pz-come" }, [
+      // (28 nov 2026, scelta A del proprietario: «una spiegazione chiara al volo»: UNA frase grande, la parte importante in giallo;
+      //  i tre riquadri restano solo per la foto di un telefono che tiene la partita con l'app di prima)
+      el("div", { class: "pz-intro" + (pr.frase ? " frase" : pr.fai ? " come" : "") }, [ Z().iconaPremio(el, pr.tipo, pr.icona), el("b", { text: pr.nome }),
+        pr.frase ? el("p", { class: "pz-frase" }, fraseNodi(pr.frase))
+        : pr.fai ? el("div", { class: "pz-come" }, [
           el("div", { class: "r fai" }, [ el("i", { text: "👉 Come si gioca" }), el("span", { text: pr.fai }) ]),
           pr.es ? el("div", { class: "r es" }, [ el("i", { text: "💡 Esempio" }), el("span", { text: pr.es }) ]) : null,
           pr.pt ? el("div", { class: "r pt" }, [ el("i", { text: "🏆 Punti" }), el("span", { text: pr.pt }) ]) : null ])
@@ -1654,10 +1657,14 @@
     barraAvanti(R, k, T.intro, "Si comincia tra ");   // (il tempo vero arriva dalla foto: vm.restaMs, dalla lunghezza della spiegazione)
     Z().FX.tada(); ST.pubblico(S, "applauso");
   }
+  // (28 nov 2026) la frase delle regole: il testo, e tra * * la parte in giallo (mai HTML: solo nodi di testo)
+  function fraseNodi(s) {
+    return String(s || "").split("*").map(function (p, i) { if (!(i % 2)) return document.createTextNode(p); var e = document.createElement("em"); e.textContent = p; return e; });
+  }
   // (21 nov 2026) le regole del gioco a premi sul telefono basso: se non ci stanno, prima le scritte si stringono (f1, poi f2),
   // poi la riga «Si gioca tutti insieme!» sparisce; MAI ingrandite per riempire e MAI una riga tagliata a metà
   function adattaIntro(R) {
-    var sch = R.S.sch.querySelector(".pz-sch"), box = sch && sch.querySelector(".pz-intro.come"), sotto = sch && sch.querySelector(".pz-sotto"); if (!box) return;
+    var sch = R.S.sch.querySelector(".pz-sch"), box = sch && sch.querySelector(".pz-intro.come,.pz-intro.frase"), sotto = sch && sch.querySelector(".pz-sotto"); if (!box) return;
     // (anche la riga sotto deve stare dentro: misurata col suo riquadro, che non ha animazioni)
     function ci() { return sch.scrollHeight <= sch.clientHeight + 1 && (!sotto || sotto.style.display === "none" || sotto.getBoundingClientRect().bottom <= sch.getBoundingClientRect().bottom + 1); }
     function prova() {

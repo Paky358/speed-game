@@ -138,9 +138,7 @@
     aiuto: "🎲 Cifra per cifra, contro il dado",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Ogni cifra del prezzo ha il suo dado: per ognuna dì se la cifra vera è ⬆️ più alta, = uguale o ⬇️ più bassa del dado. La prima cifra vale 200 punti, le altre 60, +150 se le indovini tutte.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Sopra ogni cifra del prezzo c'è un dado. Per ogni cifra dì se quella vera è ⬆️ più alta, = uguale o ⬇️ più bassa.",
-    es: "Il primo dado è 3 e pensi che costi 2.500 € → la prima cifra (2) è ⬇️ più bassa.",
-    pt: "Prima cifra giusta 200 punti, le altre 60 l'una, +150 se le indovini tutte.",
+    frase: "Ogni cifra del prezzo ha un dado: *quella vera è più alta, uguale o più bassa?*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
@@ -337,9 +335,7 @@
     aiuto: "🎯 Il prezzo dentro la finestrella",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Una finestrella sale sulla scala dei prezzi: tocca «Stop!» quando il prezzo vero ci sta dentro. Dentro 600 punti, appena fuori 350, più lontano meno.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Una finestrella sale sulla scala dei prezzi: tocca «🎯 Stop!» quando il prezzo vero ci sta dentro. Si tocca una volta sola.",
-    es: "Scala da 100 a 1.100 € e pensi che costi 600 € → Stop quando la finestrella arriva a 600.",
-    pt: "Prezzo dentro: 600 punti. Appena fuori: 350, poi 200 e 75.",
+    frase: "La finestrella sale sulla scala dei prezzi: *tocca «Stop!» quando dentro c'è il prezzo giusto*.",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------

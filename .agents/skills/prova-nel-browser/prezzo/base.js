@@ -141,7 +141,7 @@
 
   // ---------------- apertura dei modi ----------------
   async function apriGioco(w) {
-    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto/.test(t.textContent); })[0]; }, 5000);
+    var tess = await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".tessera"), function (t) { return /Prezzo è Giusto|Indovina il prezzo/i.test(t.textContent); })[0]; }, 5000);
     if (!tess) no("in home non c'è la tessera del Prezzo è Giusto");
     tess.click(); await W.dorme(300);
   }

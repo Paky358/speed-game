@@ -2279,7 +2279,9 @@
       else if (B.segnate.length >= 9) { avviso("Al massimo 9 parole"); return; }
       else B.segnate.push(i);
       // il numero segue le parole segnate, finché il capo non ne sceglie uno lui (∞ resta ∞; lo «0» con delle parole non ha senso)
-      if (B.n === 0 || B.n == null || B.auto) { B.n = B.segnate.length || null; B.auto = !!B.segnate.length; }
+      // (dal 28 nov 2026 il numero parte da 0: senza parole segnate torna a 0)
+      if (!B.scelto || B.n === 0 || B.n == null || B.auto) { B.n = B.segnate.length || 0; B.auto = !!B.segnate.length; B.scelto = false; }
+      apriNumeri(ui, false);
       if (B.msg && B.msg.c === "manca") B.msg = null;   // (il numero adesso c'è)
       aggiorna(ui, vm, ui.cb); aggiornaScrivi(ui);   // (cambiano solo il bordo delle caselle, il numero e la riga d'aiuto)
       return;
@@ -2761,11 +2763,11 @@
   }
   // chi guarda soltanto (link con guarda=1): in basso la targhetta del core "👀 Guardi · 😂 · ✕": faccine e uscita le dà lei
   function conTarga(t) { return !!(t && t.guarda && !t.eliminazione); }
-  // ✍️ L'INDIZIO DEL CAPO (22 ott 2026). Dall'alto: la riga d'aiuto (o l'errore, o l'avviso «è un'altra parola?»), i numeri su due
-  // file (1-6; 7 8 9 0 ∞) e il campo con «Invia». I numeri stanno SOPRA il campo: con la tastiera aperta il telefono fa vedere il
-  // campo sopra la tastiera, e i numeri subito sopra si vedono (sotto finivano coperti, c2). Nessun numero già scelto: «Invia»
-  // è spento con «Scegli il numero» finché il capo non ne tocca uno (o non segna delle parole: il numero si mette da solo).
-  // L'Invio della tastiera chiude la tastiera; manda l'indizio solo se il numero c'è e l'indizio vale.
+  // ✍️ L'INDIZIO DEL CAPO. Dall'alto: la riga d'aiuto (o l'errore, o l'avviso «è un'altra parola?») e UNA riga: la casella del
+  // numero, il campo e «Invia». (28 nov 2026, il proprietario dopo il tabellone schiacciato sul suo Samsung S25: «vicino al tuo
+  // indizio mettiamo anche una casella con il numero 0 iniziale. Si clicca quella casella e si apre sopra con tutti i numeri, così
+  // si recupera spazio». Prima, dal 22 ott, due file di numeri sopra il campo e nessun numero già scelto.) Il numero parte da 0;
+  // se il capo segna le sue parole si mette da solo. L'Invio della tastiera la chiude; manda l'indizio solo se vale.
   // Tutto quello che il capo ha fatto sta nella «bozza» (ui.bozza): se la barra si rifà, o se intanto si aspetta qualcuno,
   // testo, numero e parole segnate tornano come erano (c3)
   var INF = "inf";
@@ -2773,15 +2775,28 @@
   // tasca per due turni, al turno nuovo il campo riparte vuoto e non con le parole segnate due turni fa)
   function chiaveBozza(vm) { return vm.bid + "|" + (vm.nt || 0); }
   function bozzaDi(ui, vm) {
-    if (!ui.bozza || ui.bozza.k !== chiaveBozza(vm)) ui.bozza = { k: chiaveBozza(vm), testo: "", n: null, auto: false, segnate: [], conferma: "", msg: null };
+    // (scelto = il capo ha toccato un numero lui: lo 0 di partenza no)
+    if (!ui.bozza || ui.bozza.k !== chiaveBozza(vm)) ui.bozza = { k: chiaveBozza(vm), testo: "", n: 0, scelto: false, auto: false, segnate: [], conferma: "", msg: null };
     return ui.bozza;
+  }
+  // 🔢 il pannellino dei numeri, sopra la riga dell'indizio: si apre e si chiude toccando la casella del numero
+  function apriNumeri(ui, si) {
+    var X = ui.scr; if (!X) return;
+    si = !!si; if (X.aperto === si) return;
+    X.aperto = si; X.pop.classList.toggle("su", si); X.box.classList.toggle("aperto", si);
+    X.box.setAttribute("aria-expanded", String(si));
+    if (si) chiudiAiuto(ui);
   }
   function creaScrivi(ui, vm, cb) {
     var el = ui.el, B = bozzaDi(ui, vm), X = ui.scr = { k: B.k, nums: [] };
     // (i tocchi sui numeri, su «Invia» e sulle caselle non tolgono il cursore dal campo: la tastiera resta aperta)
     function tieniTastiera(b) { b.addEventListener("mousedown", function (e) { if (ui.scrive) e.preventDefault(); }); return b; }
-    X.input = el("input", { type: "text", class: "or-input", placeholder: "Il tuo indizio", maxlength: "24", autocomplete: "off",
-      autocorrect: "off", autocapitalize: "characters", spellcheck: "false", enterkeyhint: "done" });
+    // (28 nov 2026, il proprietario dal Samsung S25: sopra la tastiera Chrome metteva la barra del riempimento automatico, chiave,
+    // carta e posizione, che ruba altezza al tabellone. Con «off» Chrome la mostra lo stesso: un nome che non è un tipo di dato
+    // («indizio») gli dice che qui non c'è niente da riempire; e i gestori di password lo saltano)
+    X.input = el("input", { type: "text", class: "or-input", placeholder: "Il tuo indizio", maxlength: "24", autocomplete: "indizio",
+      autocorrect: "off", autocapitalize: "characters", spellcheck: "false", enterkeyhint: "done",
+      "data-lpignore": "true", "data-1p-ignore": "true", "data-bwignore": "true", "data-form-type": "other" });
     X.input.value = B.testo;
     X.tx = el("span", { class: "tx" });
     X.msg = el("div", { class: "or-scr-msg" }, [ X.tx ]);
@@ -2789,14 +2804,21 @@
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, INF].forEach(function (n) {
       var b = tieniTastiera(el("button", { class: "or-num" + (n === INF ? " inf" : n === 0 ? " zero" : ""), "data-n": String(n), text: n === INF ? "∞" : String(n), onclick: function () {
         var B = ui.bozza; if (!B) return;
-        B.n = n; B.auto = false; if (B.msg && B.msg.c === "manca") B.msg = null;   // (l'avviso «è un'altra parola?» resta: è sulla parola)
+        B.n = n; B.scelto = true; B.auto = false; if (B.msg && B.msg.c === "manca") B.msg = null;   // (l'avviso «è un'altra parola?» resta: è sulla parola)
         if (n === 0 && B.segnate.length) { B.segnate = []; if (ui.vm) aggiorna(ui, ui.vm, ui.cb); }   // (lo «0»: nessuna nostra parola c'entra)
+        apriNumeri(ui, false);
         aggiornaScrivi(ui);
       } }));
       X.nums.push(b); X.numeri.appendChild(b);
     });
-    X.numeri.appendChild(tieniTastiera(el("button", { class: "or-num or-aiuto-b", "aria-label": "Come si dà l'indizio", text: "?", onclick: function () { apriAiuto(ui); } })));
-    X.invia = tieniTastiera(el("button", { class: "or-btn or-invia", onclick: function () { mandaIndizio(ui, false); } }));
+    X.numeri.appendChild(tieniTastiera(el("button", { class: "or-num or-aiuto-b", "aria-label": "Come si dà l'indizio", text: "?", onclick: function () { apriNumeri(ui, false); apriAiuto(ui); } })));
+    X.pop = el("div", { class: "or-numpop", role: "dialog", "aria-label": "Il numero dell'indizio" }, [
+      el("div", { class: "or-numpop-t", text: "Quante parole vostre c'entrano?" }), X.numeri ]);
+    // la casella del numero, accanto al campo: dice il numero (0 di partenza) e apre il pannellino
+    X.boxN = el("b", { class: "or-numbox-n" });
+    X.box = tieniTastiera(el("button", { class: "or-numbox", type: "button", "aria-label": "Scegli il numero", "aria-expanded": "false",
+      onclick: function () { apriNumeri(ui, !X.aperto); } }, [ X.boxN, el("i", { text: "▴" }) ]));
+    X.invia = tieniTastiera(el("button", { class: "or-btn or-invia", onclick: function () { apriNumeri(ui, false); mandaIndizio(ui, false); } }));
     X.input.addEventListener("input", function () {
       var B = ui.bozza; if (!B) return;
       B.testo = X.input.value; B.msg = null;
@@ -2808,7 +2830,7 @@
     X.input.addEventListener("focus", function () { scrive(ui, true); chiudiAiuto(ui); });
     X.input.addEventListener("blur", function () { scrive(ui, false); });
     X.input.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); mandaIndizio(ui, true); } });
-    X.el = el("div", { class: "or-scr" }, [ X.msg, X.numeri, el("div", { class: "or-riga" }, [ X.input, X.invia ]) ]);
+    X.el = el("div", { class: "or-scr" }, [ X.msg, X.pop, el("div", { class: "or-riga" }, [ X.box, X.input, X.invia ]) ]);
     aggiornaScrivi(ui);
   }
   // quello che dice la riga d'aiuto, quale numero è acceso e cosa dice «Invia» (cambia solo quello che serve)
@@ -2818,13 +2840,15 @@
     var testo = pulisciIndizio(B.testo), msg = B.msg, cls = msg ? msg.c : "";
     if (!msg) {
       var nomi = B.segnate.map(function (i) { return vm.tab[i] ? vm.tab[i].w : ""; }).filter(Boolean);
-      msg = { t: B.n === 0 ? "0 = nessuna vostra parola c'entra · tentativi liberi"
+      msg = { t: B.n === 0 && B.scelto ? "0 = nessuna vostra parola c'entra · tentativi liberi"
         : B.n === INF ? "∞ = tentativi liberi, anche per gli indizi di prima"
         : nomi.length ? "🤔 Pensi a: " + nomi.join(", ")
-        : "👆 Segna le parole a cui pensi: il numero viene da sé" };
+        : "👆 Segna le tue parole, o tocca il numero" };
     }
     if (X.tx.textContent !== msg.t) X.tx.textContent = msg.t;
     var mc = "or-scr-msg" + (cls ? " " + cls : ""); if (X.msg.className !== mc) X.msg.className = mc;
+    var nb = B.n === INF ? "∞" : String(B.n == null ? 0 : B.n); if (X.boxN.textContent !== nb) X.boxN.textContent = nb;
+    X.box.classList.toggle("inf", B.n === INF);
     var pronto = B.n != null, conf = !!B.conferma && B.conferma === testo;
     var it = !pronto ? "Scegli il numero" : conf ? "Sì, invia" : "Invia";
     if (X.invia.textContent !== it) X.invia.textContent = it;
@@ -3372,6 +3396,23 @@
       // (22 ott 2026) il capo che dà l'indizio ha la barra coi numeri su due file: «👑 Tocca a te» resta ma senza spazio vuoto
       // attorno, così le caselle restano alte almeno 44 px anche a 360x640
       ".or-capo-ind .or-ind{min-height:0}",
+      // ⌨️ il capo che scrive l'indizio (28 nov 2026, il proprietario dal Samsung S25 con la tastiera aperta: il tabellone era una
+      // striscia di 40 px con le parole una sopra l'altra; «togli le squadre, fai rimanere solamente le parole»). Mentre scrive
+      // restano SOLO il tabellone e la riga dell'indizio: via squadre e punteggi, «👑 Sei il capo dei…» e il ‹ (tornano appena il
+      // campo perde il cursore: mandato l'indizio o chiusa la tastiera). La clessidra, se c'è, resta. Le caselle mai sotto 25 px:
+      // se proprio non c'è posto il tabellone scorre, ma le parole non si schiacciano mai una sull'altra
+      ".or-studio.or-scrive .st-sch-in{padding-top:calc(8px + env(safe-area-inset-top))!important}",
+      ".or-scrive .or-ruolo,.or-scrive .or-pannelli,.or-studio.or-scrive .st-esci{display:none}",
+      ".or-studio.or-scrive .or-tab{grid-template-rows:repeat(5,minmax(25px,1fr));gap:3px 4px;padding:3px 4px;overflow-y:auto;overscroll-behavior:contain}",
+      ".or-studio.or-scrive .or-tab.venti{grid-template-rows:repeat(4,minmax(25px,1fr))}",
+      ".or-studio.or-scrive .st-barra{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}",
+      // 🔢 la casella del numero accanto al campo e il pannellino che si apre sopra (0-9, ∞, ?)
+      ".or-scr{position:relative}",
+      ".or-numbox{flex:0 0 auto;width:56px;height:44px;border:0;border-radius:14px;padding:0;display:flex;align-items:center;justify-content:center;gap:3px;font:inherit;cursor:pointer;touch-action:manipulation;background:#ebe7da;color:#1f1f1f}",
+      ".or-numbox-n{font-size:1.35rem;font-weight:900;line-height:1}.or-numbox.inf .or-numbox-n{font-size:1.5rem}.or-numbox i{font-style:normal;font-size:.9rem;line-height:1;opacity:.8;transition:transform .15s}.or-numbox.aperto i{transform:rotate(180deg)}",
+      ".or-numpop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:9;display:none;flex-direction:column;gap:7px;padding:10px;border-radius:16px;background:#171036;box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.22)}.or-numpop.su{display:flex}",
+      ".or-numpop-t{text-align:center;font-size:.78rem;font-weight:800;color:#e6e9ff}",
+      ".or-numpop .or-numeri{gap:6px}.or-numpop .or-num{height:42px}",
       // ---- a fine partita (21 ott 2026): il tabellone svelato sta TUTTO sopra la barra (p4): le righe si abbassano quanto serve,
       // la chat sui telefoni bassi lascia il posto ----
       "@media(max-height:760px){.or-fine-v .or-chat{display:none}.or-fine-v .or-facce{display:none}.or-fine-v .or-ind{min-height:0}.or-fine-v .or-fine-tit{font-size:.86rem;line-height:1.15}}",   // (sui telefoni bassi, a fine partita, anche le faccine delle squadre lasciano il posto: nella Sala le caselle da 26 a 33 px)
@@ -3555,6 +3596,7 @@
       ".or-studio .or-btn.or-passo.sicuri{background:var(--o-rosso,#d63c4a);color:#fff}",
       ".or-studio .or-stato{color:var(--on-sec)}",
       ".or-studio .or-input{background:rgba(255,255,255,.08);color:var(--on-testo);border:1.5px solid rgba(255,255,255,.2)}.or-studio .or-input::placeholder{color:rgba(166,172,200,.7)}",
+      ".or-studio .or-numbox{background:var(--on-carta);color:var(--on-inchiostro);box-shadow:0 0 0 1px rgba(255,255,255,.2)}.or-studio .or-numbox.aperto{box-shadow:0 0 0 2.5px #fcc419}",
       ".or-studio .or-num{background:rgba(255,255,255,.1);color:var(--on-testo);box-shadow:inset 0 0 0 1px var(--on-filo)}.or-studio .or-num.on{background:var(--on-carta);color:var(--on-inchiostro);box-shadow:none}",
       ".or-studio .or-chip{background:rgba(255,255,255,.1)}.or-studio .or-chip.mio{background:rgba(252,196,25,.22)}.or-studio .or-chip.on{background:var(--on-carta);color:var(--on-inchiostro)}",
       ".or-studio .or-toast{background:var(--o-carta-piena,#151a2e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.5)}",
@@ -3662,7 +3704,8 @@
       dove.gruppo = lista.slice();
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:14px", text: "📝 Le tue parole" }));
       box.appendChild(el("p", { class: "modulo-nota", text: "Restano salvate sul tuo profilo. Scrivile di fila, separate da virgola e spazio (es. Peppe, Ibiza, Kebab): così le puoi copiare e passare agli amici." }));
-      var input = el("input", { type: "text", class: "link-campo", maxlength: "2000", placeholder: "Peppe, Ibiza, Kebab", autocomplete: "off" });
+      var input = el("input", { type: "text", class: "link-campo", maxlength: "2000", placeholder: "Peppe, Ibiza, Kebab", autocomplete: "parole",   // (come l'indizio: niente riempimento automatico)
+        "data-lpignore": "true", "data-1p-ignore": "true", "data-bwignore": "true", "data-form-type": "other" });
       var esito = el("p", { class: "modulo-nota or-esito" });
       var elenco = el("div", { class: "or-lista" });
       var conta = el("div", { class: "or-conta" });

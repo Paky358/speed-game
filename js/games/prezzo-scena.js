@@ -845,6 +845,7 @@
       // (21 nov 2026, scelta D del proprietario) le schede della scelta del gioco a premi col vetro scuro della Notte vivace
       ".pz-sc.pz-scgioco{background:linear-gradient(160deg,#272e52,#161b31);color:var(--o-testo);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.09),0 16px 32px -16px rgba(0,0,0,.9)}",
       ".pz-sc.pz-scgioco b{color:var(--o-testo)}.pz-sc.pz-scgioco small{color:var(--o-tenue)}",
+      ".pz-sc.pz-scgioco small em,.pz-gioco small em{font-style:normal;color:var(--n-monete,#ffc247)}",   // (28 nov 2026: la frase delle regole anche nella scelta, con la parte in giallo)
       ".pz-sc.pz-scgioco.sel{background:linear-gradient(160deg,#3d2246,#211a33);box-shadow:inset 0 0 0 2px var(--o-oro),0 0 26px -6px rgba(255,79,134,.65)}",
       // (21 nov 2026) i disegni dei giochi a premi al posto delle emoji (iconaPremio): grandi quanto la loro emoji, un po' di più perché sono tessere
       ".pz-ic{display:block;width:1.25em;height:1.25em;-webkit-user-drag:none;user-select:none;pointer-events:none}.i.dis{display:flex;align-items:center;justify-content:center;line-height:1}",
@@ -864,6 +865,13 @@
       ".pz-intro.come.f1,.pz-intro.come.f2{gap:4px}.pz-intro.come.f1 .i{font-size:34px}.pz-intro.come.f2 .i{font-size:28px}.pz-intro.come.f1 b{font-size:21px}.pz-intro.come.f2 b{font-size:19px}",
       ".pz-intro.f1 .pz-come,.pz-intro.f2 .pz-come{gap:5px;margin-top:0}.pz-intro.f1 .pz-come .r{padding:6px 11px}.pz-intro.f2 .pz-come .r{padding:5px 10px;gap:1px}.pz-intro.f2 .pz-come .r i{font-size:10.5px}",
       ".pz-intro.f1 .pz-come .r span{font-size:14.5px;line-height:1.27}.pz-intro.f1 .pz-come .r.pt span{font-size:13.5px}.pz-intro.f2 .pz-come .r span{font-size:13.5px;line-height:1.24}.pz-intro.f2 .pz-come .r.pt span{font-size:12.5px}",
+      // (28 nov 2026, scelta A: una frase sola al posto dei tre riquadri; il disegno e la frase grandi, la parte importante in giallo)
+      ".pz-intro.frase{gap:8px;width:100%;max-width:440px}.pz-intro.frase .i{font-size:clamp(46px,calc(var(--alt,640px) * .095),76px)}.pz-intro.frase b{font-size:clamp(25px,calc(var(--alt,640px) * .042),34px);line-height:1.1}",
+      ".pz-intro .pz-frase{margin:6px 0 0;max-width:340px;font-size:clamp(21px,calc(var(--alt,640px) * .031),25px);font-weight:800;line-height:1.3;color:var(--o-testo);text-wrap:balance}",
+      ".pz-intro .pz-frase em{font-style:normal;color:var(--n-monete,#ffc247)}",
+      // (sul telefono basso, se non ci sta: prima più piccolo il disegno, poi anche le scritte; adattaIntro in prezzo.js)
+      ".pz-intro.frase.f1,.pz-intro.frase.f2{gap:5px}.pz-intro.frase.f1 .i{font-size:38px}.pz-intro.frase.f2 .i{font-size:30px}.pz-intro.frase.f1 b{font-size:23px}.pz-intro.frase.f2 b{font-size:21px}",
+      ".pz-intro.f1 .pz-frase{font-size:18px;margin-top:2px}.pz-intro.f2 .pz-frase{font-size:16.5px;margin-top:0;line-height:1.26}",
       // la ruota del 100
       ".pz-ruota{position:relative;height:calc(var(--h) * 3);border-radius:18px;overflow:hidden;background:#140d3a;box-shadow:inset 0 0 0 3px #ffd43b,0 6px 20px rgba(0,0,0,.45);touch-action:none;cursor:grab}",
       ".pz-ruota .pz-rstr{position:absolute;left:0;right:0;top:0;will-change:transform}",

@@ -53,9 +53,7 @@
     aiuto: "↕️ Più su o più giù?",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Scrivi un prezzo: ti diciamo se quello vero è ⬆️ più su o ⬇️ più giù, e riprovi. Chi lo trova prima vince: 400 punti al primo, 300 al secondo, 250 al terzo, 200 agli altri che lo trovano.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Scrivi quanto costa: il telefono ti dice se il prezzo vero è ⬆️ più su o ⬇️ più giù, e riprovi. Basta andarci vicino.",
-    es: "Scrivi 50 € → «⬆️ più su». Scrivi 90 € → «⬇️ più giù». Scrivi 70 € → «🎯 Preso!»",
-    pt: "Il primo che lo trova 400 punti, il secondo 300, il terzo 250, gli altri 200.",
+    frase: "Scrivi un prezzo: ti diciamo «più su» o «più giù». *Trova quello vero in fretta!*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
