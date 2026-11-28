@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 465,
+    data: "28 novembre 2026",
+    titolo: "Mini Asta: l'album sembra un libro vero 📖",
+    descrizione: [
+      "📚 La copertina ora è un libro in rilievo: il dorso a sinistra e, a destra e sotto, lo spessore delle pagine.",
+      "👀 Sulla copertina si vedono bene tutte e 4 le squadre: la campione davanti, le altre dietro e ai lati, nessuna nascosta. Le scritte stanno sempre dentro la cornice, anche sui telefoni piccoli.",
+      "🔊 Le pagine si sfogliano col suono vero della carta: un fruscio quando le tiri col dito, il colpetto della pagina quando si appoggia. La copertina ha il suono del cartone.",
+      "📳 Quando la pagina si appoggia il telefono fa una vibrazione leggera, mai mentre la tiri col dito. La pagina segue il dito con un po' di peso e si posa con un piccolo rimbalzo."
+    ]
+  },
+  {
     v: 464,
     data: "28 novembre 2026",
     titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",
