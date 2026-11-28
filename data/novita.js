@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 465,
+    data: "28 novembre 2026",
+    titolo: "Parole in Codice: il tabellone si legge anche mentre scrivi l'indizio 🔎",
+    descrizione: [
+      "⌨️ Quando il capo scrive l'indizio e si apre la tastiera, restano solo il tabellone e la riga dell'indizio: squadre, punteggi e «Sei il capo» si fanno da parte e tornano appena mandi l'indizio o chiudi la tastiera. Prima il tabellone diventava una striscia con le parole una sopra l'altra.",
+      "🔢 Il numero sta in una casella accanto all'indizio e parte da 0: toccandola si apre sopra il pannellino con tutti i numeri. Se segni le tue parole sul tabellone, il numero si mette da solo come prima.",
+      "🧩 Le parole del tabellone non si schiacciano mai una sull'altra, nemmeno sui telefoni più piccoli.",
+      "🔑 Sul campo dell'indizio il telefono non dovrebbe più proporre password, carte e indirizzi sopra la tastiera."
+    ]
+  },
+  {
     v: 464,
     data: "28 novembre 2026",
     titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",
