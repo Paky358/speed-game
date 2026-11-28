@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 465,
+    data: "28 novembre 2026",
+    titolo: "Calcio Biliardo: la palla rimbalza ancora un po' di più 🏓",
+    descrizione: [
+      "🏓 La palla è un po' più rimbalzina su sponde, pali e pedine.",
+      "🛼 Rotola più a lungo e quando va piano non si ferma più di colpo: rallenta dolce fino a fermarsi.",
+      "⚽ La forza del tiro, le pedine e i Bot restano come prima."
+    ]
+  },
+  {
     v: 464,
     data: "28 novembre 2026",
     titolo: "Mini Asta: nessun calciatore nascosto dietro un altro 👀",
