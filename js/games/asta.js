@@ -8688,8 +8688,8 @@
   //  mettendo il file in ALB_IMG.cartella e il suo nome qui (true, o la squadra nella lista festa); se manca, resta il disegno del codice.
   //  copertina: il nome del file (29 nov 2026: «copertina-stadio», di Gemini; c'è anche «copertina-viola»), lo sfondo uguale per tutte le stagioni; pacchetto: pacchetto.webp (o pacchetto-<stagione>.webp
   //  se c'è in pacchettiStagione); festa: festa/<Squadra>.webp (la squadra completa). Niente dorso: le carte escono di faccia (29 nov 2026).
-  var ALB_FUOCO = { Roma: { box: [0.22, 0.39, 0.84, 0.62], r: 2752 / 1536, festaSotto: 1 }, Napoli: { box: [0.05, 0.49, 0.97, 0.72], r: 1376 / 768 } };   // 🏛️ (29 nov 2026, il proprietario: «si vede il Colosseo con la figurina sopra?») dove sta il monumento nell'immagine della città (x0, y0, x1, y1 in frazioni, poi altezza / larghezza): la scheda lo mette largo intorno alla carta, la festa mette le figurine sotto
-  var ALB_IMG = { cartella: "carte/album/", copertina: "copertina-stadio", pacchetto: true, pacchettiStagione: [], festa: ["Napoli", "Roma"] };   // (festa: le città di Gemini già arrivate, carte/album/festa/<Squadra>.webp)
+  var ALB_CITTA = window.SG_ALBUM_CITTA || {}, ALB_FUOCO = ALB_CITTA;   // 🏙️ le città di Gemini: i dati stanno in data/album-citta.js (la chat «Città delle squadre»); qui solo il codice che li legge
+  var ALB_IMG = { cartella: "carte/album/", copertina: "copertina-stadio", pacchetto: true, pacchettiStagione: [], festa: Object.keys(ALB_CITTA) };   // (festa: le città di Gemini già arrivate, carte/album/festa/<Squadra>.webp)
   function albImg(nome) { return ALB_IMG.cartella + nome + ".webp"; }
   function metalloDi(f) { return METALLI[ALB_SPECIALI[f] || f] || null; }
   function luce(x) { var s = String(x), m = s.indexOf("rgb") === 0 ? s.replace(/[^0-9,]/g, "").split(",") : null, n = m ? 0 : parseInt(s.slice(1), 16) || 0, v = m ? [+m[0], +m[1], +m[2]] : [n >> 16, n >> 8 & 255, n & 255]; v = v.map(function (y) { y /= 255; return y <= 0.03928 ? y / 12.92 : Math.pow((y + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
@@ -13708,6 +13708,20 @@
       ".pk-carta.oro.girata .pk-raggi{opacity:1;transition:opacity .4s}.pk-carta.argento.girata .pk-raggi{opacity:.55;transition:opacity .4s;background:radial-gradient(circle,rgba(230,236,255,.6),rgba(200,210,240,.2) 40%,rgba(200,210,240,0) 68%)}",
       ".pk-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%) scale(.4);opacity:0;z-index:3;font-weight:900;font-size:.78rem;white-space:nowrap;padding:3px 9px;border-radius:99px;color:#0b0f26;background:linear-gradient(180deg,#fff3b8,#f2c230);box-shadow:0 0 14px rgba(242,194,48,.7);transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .2s}",
       ".pk-carta.girata .pk-tag{opacity:1;transform:translateX(-50%) scale(1)}.pk-carta.nuova .pk-tag{background:linear-gradient(180deg,#ff8fb1,#e0225a);color:#fff;box-shadow:0 0 16px rgba(224,34,90,.75)}",
+      ".pk-mazzo .pk-carta.girata .pk-tag{transition:none;animation:pkTimbro .42s cubic-bezier(.2,1.5,.4,1) .2s both}@keyframes pkTimbro{0%{opacity:0;transform:translateX(-50%) scale(2.6) rotate(-16deg)}60%{opacity:1;transform:translateX(-50%) scale(.9) rotate(-5deg)}100%{opacity:1;transform:translateX(-50%) scale(1) rotate(-6deg)}}",
+      ".pk-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff,rgba(255,255,255,.55) 35%,rgba(255,255,255,0) 75%);animation:pkFlash .6s ease-out both}.pk-flash.oro{background:radial-gradient(circle at 50% 45%,#fff8d6,rgba(255,216,74,.6) 35%,rgba(255,216,74,0) 75%)}@keyframes pkFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}",
+      ".pk-attesa{position:absolute;left:-40%;top:-25%;width:180%;aspect-ratio:1;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity}.pk-mazzo .pk-scint{z-index:20}",
+      ".lb-pk.con-sf{background:#070918}.lb-pk.con-sf>.pk-testa,.lb-pk.con-sf>.pk-scena,.lb-pk.con-sf>.pk-vassoio,.lb-pk.con-sf>.pk-piede{position:relative;z-index:1}.pk-sf{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}.pk-sf canvas{position:absolute;inset:0;width:100%;height:100%}",
+      ".lb-pk.con-sf .pk-dito:not(.pk-ritrovato){position:absolute;left:50%;bottom:3%;transform:translateX(-50%);margin:0;width:max-content;max-width:92%;padding:5px 12px;border-radius:99px;background:rgba(7,9,24,.66);color:#e6e9f7;text-align:center}.lb-pk.con-sf .pk-dito:empty{display:none}",
+      ".pk-sf-riflettore{background:radial-gradient(90% 55% at 50% 0%,#241a4a,rgba(36,26,74,0) 70%),radial-gradient(120% 80% at 50% 100%,#1a0f2e,#070918 70%)}",
+      ".pk-cono{position:absolute;left:50%;top:-8%;width:150%;height:100%;margin-left:-75%;transform-origin:50% 0;will-change:transform;-webkit-mask:linear-gradient(#000 10%,rgba(0,0,0,.5) 60%,transparent 92%);mask:linear-gradient(#000 10%,rgba(0,0,0,.5) 60%,transparent 92%)}",
+      ".pk-cono.c{background:conic-gradient(from 0deg at 50% 0%,rgba(255,244,220,0) 160deg,rgba(255,244,220,.3) 171deg,rgba(255,250,235,.5) 180deg,rgba(255,244,220,.3) 189deg,rgba(255,244,220,0) 200deg);animation:pkOndeggia 9s ease-in-out infinite}",
+      ".pk-cono.l{background:conic-gradient(from 0deg at 50% 0%,rgba(224,34,90,0) 138deg,rgba(224,34,90,.34) 149deg,rgba(224,34,90,0) 160deg);animation:pkOndeggia 11s ease-in-out infinite -3s}.pk-cono.r{background:conic-gradient(from 0deg at 50% 0%,rgba(79,216,255,0) 200deg,rgba(79,216,255,.3) 211deg,rgba(79,216,255,0) 222deg);animation:pkOndeggia 12s ease-in-out infinite reverse -5s}",
+      "@keyframes pkOndeggia{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}",
+      ".pk-pozza{position:absolute;left:10%;right:10%;top:62%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,200,.38),rgba(255,236,200,0))}",
+      ".pk-sale{position:absolute;bottom:18%;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffd84a;opacity:0;animation:pkSale 6s linear infinite;will-change:transform,opacity}@keyframes pkSale{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}80%{opacity:.5}100%{opacity:0;transform:translateY(-55vh)}}",
+      ".pk-sf-tunnel .pk-bocca{position:absolute;left:50%;top:var(--pk-by,33%);width:60%;aspect-ratio:1;margin:-30% 0 0 -30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,252,240,.4),rgba(255,252,240,0));animation:pkRespira 4s ease-in-out infinite;will-change:transform,opacity}@keyframes pkRespira{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}",
+      ".pk-sf-gemini{background-color:#0b0a1c;background-size:auto 116%;background-position:center 100%}.pk-velo{position:absolute;inset:0;background:radial-gradient(36% 22% at 50% 50%,rgba(7,9,24,.5),rgba(7,9,24,.22) 60%,rgba(7,9,24,0) 100%),linear-gradient(180deg,rgba(7,9,24,.35),rgba(7,9,24,0) 18%,rgba(7,9,24,0) 80%,rgba(7,9,24,.35))}",
       ".pk-carta.doppia .pk-tag{background:rgba(20,24,46,.9);color:#c9cfe6;box-shadow:none;border:1px solid rgba(255,255,255,.2)}",
       ".pk-copie{position:absolute;right:-6px;top:-6px;z-index:4;min-width:24px;height:24px;border-radius:99px;background:#151a2e;border:1.5px solid #ffd84a;color:#ffe28a;font-weight:900;font-size:.72rem;display:none;align-items:center;justify-content:center;padding:0 4px}.pk-carta.girata .pk-copie{display:flex}",
       ".pk-carta.mini{width:54px}.pk-carta.mini .pk-tag{display:none}.pk-carta.mini .pk-copie{transform:scale(.7)}",
@@ -13954,6 +13968,8 @@
   }
   function pkTinta(stag) {   // la bustina col colore della stagione, metallizzata: moltiplica il colore, rimette i riflessi d'argento, ritaglia la forma
     var k = stag || "oggi"; if (PK_TINTE[k]) return Promise.resolve(PK_TINTE[k]);
+    var anno = stag || ALB_ANNO_OGGI; if (ALB_IMG.pacchettiStagione.indexOf(anno) >= 0) return new Promise(function (ok) {   // 🖼️ la busta di Gemini di quella stagione (carte/album/pacchetti/<anno>.webp, stessa forma per tutte): se non arriva, quella colorata qui sotto
+      var im = new Image(); im.onload = function () { ok(PK_TINTE[k] = { url: im.src, r: im.naturalHeight / im.naturalWidth, propria: 1 }); }; im.onerror = function () { ALB_IMG.pacchettiStagione = ALB_IMG.pacchettiStagione.filter(function (y) { return y !== anno; }); ok(pkTinta(stag)); }; im.src = albImg("pacchetti/" + anno); });
     return pkBase().then(function (im) {
       var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d");
       x.drawImage(im, 0, 0); x.globalCompositeOperation = "multiply"; x.fillStyle = copColore(stag); x.fillRect(0, 0, w, h); x.fillRect(0, 0, w, h);   // (due volte: il colore pieno)
@@ -14035,7 +14051,7 @@
     for (var p = lista.length; p < LIB_PAG; p++) lista.push({ libero: true, num: b0 + p + 1 });   // (i posti liberi: per chi arriverà)
     var f = el("div", { class: "lb-foglio lb-pag" }), cont = el("div", { class: "lb-cont" }); f.appendChild(el("canvas", { class: "lb-sf" })); f.appendChild(cont); f.__sq = sq; f.__pag = pag; f.__lista = lista;
     var oc = albConta(l); if (oc.n && oc.p === oc.n && !libNuove(l).length) f.classList.add("completa");
-    else if (oc.n - oc.p <= 1 && ALB_IMG.festa.indexOf(sq) >= 0) { var pre = new Image(); pre.src = albImg("festa/" + sq); }   // 🌆 (la città della festa: si scarica solo quando serve)   // 🏆 (29 nov 2026) la cornice d'oro: la squadra è completa (le nuove la accendono con la festa)
+    else if (oc.n - oc.p <= 1 && ALB_IMG.festa.indexOf(sq) >= 0) { var pre = new Image(); pre.src = albImg("festa/" + ((ALB_CITTA[sq] || {}).file || sq)); }   // 🌆 (la città della festa: si scarica solo quando serve)   // 🏆 (29 nov 2026) la cornice d'oro: la squadra è completa (le nuove la accendono con la festa)
     f.appendChild(el("div", { class: "lb-cornice" }));
     cont.appendChild(libGriglia(lista));   // (squadra, scudetto e conto stanno nella riga sottile in alto: libBarra) f.appendChild(el("div", { class: "lb-pn", text: String(i + 1) }));
     return f;
@@ -14324,7 +14340,7 @@
     for (var i = 0; i < 44; i++) { var c = el("div", { class: "lb-cori", style: "left:" + (4 + (i * 37 % 92)) + "%;background:" + cols[i % 4] + ";" + (i % 3 ? "" : "width:5px;height:5px;border-radius:50%") }); f.appendChild(c); cori.push({ n: c, d: (i * 13 % 20) / 100, x: ((i * 29) % 21 - 10) * 2.2, rot: (i * 47) % 360, v: 0.8 + (i * 7 % 5) / 10 }); }
     var banda = el("div", { class: "lb-banda", text: "⭐ " + (nomeF || sq + " completa!") }), grande = null, ventaglio = [];
     if (ALB_IMG.festa.indexOf(sq) >= 0) {   // 🌆 (29 nov 2026) la città di Gemini a tutto schermo: nel cielo la scritta e un ventaglio delle figurine più belle, i coriandoli sopra
-      grande = el("div", { class: "lb-festa-img", style: "background-image:url(" + albImg("festa/" + sq) + ")" }, [ banda ]); document.body.appendChild(grande);
+      grande = el("div", { class: "lb-festa-img", style: "background-image:url(" + albImg("festa/" + ((ALB_CITTA[sq] || {}).file || sq)) + ")" }, [ banda ]); document.body.appendChild(grande);
       cori.forEach(function (c) { grande.appendChild(c.n); });
       var belle = [].slice.call(LIB.scena.querySelectorAll(".lb-pag,.cat-sq")).filter(function (g) { return g.__sq === sq; }).reduce(function (a, g) { return a.concat([].slice.call(g.querySelectorAll(".lb-cas"))); }, [])
         .filter(function (b) { return b.__c && b.querySelector(".lb-fig canvas"); }).sort(function (a, b) { return ALB_METALLI.indexOf(b.__c.met) - ALB_METALLI.indexOf(a.__c.met); }).slice(0, 5);
@@ -14336,7 +14352,7 @@
     } else f.appendChild(banda);
     try { if (navigator.vibrate) navigator.vibrate([20, 50, 30]); } catch (e) {}
     var H = f.clientHeight, fs = LIB.festa;
-    return (grande ? new Promise(function (ok) { var im = new Image(), t = setTimeout(ok, 900); im.onload = im.onerror = function () { clearTimeout(t); ok(); }; im.src = albImg("festa/" + sq); }) : Promise.resolve()).then(function () { return libTempo(grande ? 3600 : 2200, function (k) {
+    return (grande ? new Promise(function (ok) { var im = new Image(), t = setTimeout(ok, 900); im.onload = im.onerror = function () { clearTimeout(t); ok(); }; im.src = albImg("festa/" + ((ALB_CITTA[sq] || {}).file || sq)); }) : Promise.resolve()).then(function () { return libTempo(grande ? 3600 : 2200, function (k) {
       if (fs !== LIB.festa) k = 1;
       festa.style.opacity = (k < 0.15 ? k / 0.15 : Math.max(0, 1 - (k - 0.15) * 1.2)).toFixed(3);
       if (grande) grande.style.opacity = (k < 0.1 ? k / 0.1 : k > 0.88 ? (1 - k) / 0.12 : 1).toFixed(3);
@@ -14367,6 +14383,7 @@
   //  PK_CARTE carte per pacchetto; PK_PESI la probabilità di ogni carta per categoria (bronzo, argento, oro: chi va all'asta; rara: chi non
   //  c'è mai andato; ex: chi è uscito dal listone); PK_MANCA quante volte in più esce, dentro la sua categoria, chi ti manca; PK_AIUTO quanto
   //  la carta «sempre nuova» preferisce le squadre quasi finite. In ogni pacchetto: almeno una che manca e almeno una di un calciatore all'asta.
+  var PK_SFONDO = "gemini";   // 🎆 (29 nov 2026, il proprietario: «uno sfondo bello», prima era un fondo viola vuoto; ha scelto il tunnel degli spogliatoi di Gemini) "oggi" = com'era · "riflettore" · "tunnel" · "gemini" (carte/album/sfondo-pacchetti.webp); per le foto window.__pkSfondo
   var PK_CARTE = 5, PK_PESI = { bronzo: 0.58, argento: 0.28, oro: 0.08, rara: 0.052, ex: 0.008 }, PK_MANCA = 3, PK_AIUTO = 2;
   function libPacchi(stag) { var pk = albStat().pk || {}; return Math.max(0, Math.round(+pk[chiaveStag(stag)] || 0)); }
   function albCopie(x) { return x ? (x[0] || 0) + (x[4] || 0) + (x[5] || 0) + (x[17] || 0) : 0; }   // (🔁 le copie che hai avuto: asta, ufficio, scambio, pacchetti)
@@ -14432,10 +14449,50 @@
     try {
       var ctx = window.SGCuore.audioCtx && window.SGCuore.audioCtx(); if (!ctx) return; var o = ctx.currentTime;
       function nota(f, da, dur, vol, forma) { var s = ctx.createOscillator(), g = ctx.createGain(); s.type = forma || "sine"; s.frequency.value = f; g.gain.setValueAtTime(0, o + da); g.gain.linearRampToValueAtTime(vol, o + da + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, o + da + dur); s.connect(g); g.connect(ctx.destination); s.start(o + da); s.stop(o + da + dur + 0.02); }
+      if (tipo === "stagnola" || tipo === "cric" || tipo === "flap") {   // (📦 29 nov 2026) rumori fatti col codice: la stagnola che si strappa, un «cric» mentre si strappa, il colpetto della carta
+        var lun = tipo === "stagnola" ? 0.42 : tipo === "cric" ? 0.07 : 0.11, nn = Math.round(ctx.sampleRate * lun), bf = ctx.createBuffer(1, nn, ctx.sampleRate), dd = bf.getChannelData(0);
+        for (var i2 = 0; i2 < nn; i2++) { var u = i2 / nn, sc = tipo === "flap" ? Math.pow(1 - u, 3) : (Math.random() < (tipo === "stagnola" ? 0.09 : 0.2) ? 1 : 0.18) * Math.pow(1 - u, tipo === "stagnola" ? 1.2 : 2); dd[i2] = (Math.random() * 2 - 1) * sc; }
+        var so = ctx.createBufferSource(), fi = ctx.createBiquadFilter(), ga = ctx.createGain(); so.buffer = bf; fi.type = tipo === "flap" ? "bandpass" : "highpass"; fi.frequency.value = tipo === "flap" ? 1800 : 2600; if (tipo === "flap") { fi.Q.value = 0.8; fi.frequency.setValueAtTime(2600, o); fi.frequency.exponentialRampToValueAtTime(700, o + lun); }
+        ga.gain.value = tipo === "stagnola" ? 0.3 : tipo === "cric" ? 0.12 : 0.22; so.connect(fi); fi.connect(ga); ga.connect(ctx.destination); so.start(); return; }
+      if (tipo === "timbro") { nota(140, 0, 0.12, 0.3, "triangle"); nota(70, 0, 0.16, 0.25); return; }
+      if (tipo === "sale") { var s0 = ctx.createOscillator(), g0 = ctx.createGain(); s0.type = "sine"; s0.frequency.setValueAtTime(320, o); s0.frequency.exponentialRampToValueAtTime(980, o + 0.5); g0.gain.setValueAtTime(0, o); g0.gain.linearRampToValueAtTime(0.08, o + 0.4); g0.gain.linearRampToValueAtTime(0, o + 0.55); s0.connect(g0); g0.connect(ctx.destination); s0.start(o); s0.stop(o + 0.6); return; }
       if (tipo === "ding") { nota(1320, 0, 0.25, 0.09); nota(1980, 0.04, 0.2, 0.05); }
       else if (tipo === "argento") { nota(1175, 0, 0.35, 0.1); nota(1568, 0.06, 0.35, 0.08); }
       else if (tipo === "oro") { nota(98, 0, 0.35, 0.35, "triangle"); nota(784, 0.05, 0.6, 0.1); nota(1175, 0.12, 0.6, 0.09); nota(1568, 0.2, 0.8, 0.09); }
     } catch (e) {}
+  }
+  function pkSfondo(ov, stag, poco) {   // 🎆 lo sfondo: si disegna UNA volta; si muovono solo transform e opacity
+    var tipo = window.__pkSfondo || PK_SFONDO; if (tipo === "oggi") return; var el = window.SGCuore.el, sf = el("div", { class: "pk-sf pk-sf-" + tipo }); ov.insertBefore(sf, ov.firstChild); ov.classList.add("con-sf");
+    if (tipo === "riflettore") {   // il riflettore dall'alto: il cono di luce che ondeggia piano, la pozza di luce sotto la carta, le scintille che salgono
+      sf.appendChild(el("div", { class: "pk-cono l" })); sf.appendChild(el("div", { class: "pk-cono r" })); sf.appendChild(el("div", { class: "pk-cono c" })); sf.appendChild(el("div", { class: "pk-pozza" }));
+      if (!poco) for (var i = 0; i < 18; i++) sf.appendChild(el("i", { class: "pk-sale", style: "left:" + (8 + (i * 53) % 84) + "%;animation-delay:" + (-(i * 0.71) % 6).toFixed(2) + "s;animation-duration:" + (5 + (i * 37) % 4) + "s;" + (i % 3 ? "" : "width:3px;height:3px;") }));
+      return;
+    }
+    if (tipo === "gemini") { sf.style.backgroundImage = "url(" + albImg("sfondo-pacchetti") + ")";   /* (🖼️ il tunnel degli spogliatoi di Gemini, carte/album/sfondo-pacchetti.webp: si scarica solo quando si aprono i pacchetti) */ sf.appendChild(el("div", { class: "pk-velo" })); return; }
+    // il tunnel degli spogliatoi verso il campo illuminato, coi colori della campione della stagione (disegnato una volta su una tela)
+    var L = copLista(stag), sq = L && L[0] ? L[0][0] : null, T = sq && SF() ? SF().tinte(sq) : { c1: "#e0225a", c2: "#4fd8ff" }, cv = document.createElement("canvas"); sf.appendChild(cv); sf.appendChild(el("div", { class: "pk-bocca" }));
+    requestAnimationFrame(function () { if (!sf.isConnected) return; var W = sf.clientWidth, H = sf.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); var x = cv.getContext("2d"); x.scale(dpr, dpr); pkTunnel(x, W, H, T.c1, T.c2); sf.style.setProperty("--pk-by", Math.round(H * 0.19) + "px"); });
+  }
+  function pkTunnel(x, W, H, c1, c2) {
+    var vx = W / 2, vy = H * 0.19, ow = W * 0.3, oh = H * 0.11, x0 = vx - ow / 2, x1 = vx + ow / 2, y0 = vy - oh / 2, y1 = vy + oh / 2;
+    function poli(p, f) { x.beginPath(); x.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.closePath(); x.fillStyle = f; x.fill(); }
+    function lin(ax, ay, bx, by, a, b) { var g = x.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
+    poli([0, 0, W, 0, x1, y0, x0, y0], lin(0, 0, 0, y0, "#06071a", "#1b1e38"));   // il soffitto
+    poli([0, H, W, H, x1, y1, x0, y1], lin(0, H, 0, y1, "#05060f", "#262a40"));   // il pavimento
+    poli([0, 0, x0, y0, x0, y1, 0, H], lin(0, 0, x0, 0, "#080a1c", "#20233b"));   // il muro a sinistra
+    poli([W, 0, x1, y0, x1, y1, W, H], lin(W, 0, x1, 0, "#080a1c", "#20233b"));   // il muro a destra
+    poli([W * 0.36, H, W * 0.64, H, x1 - ow * 0.3, y1, x0 + ow * 0.3, y1], lin(0, H, 0, y1, SFmix(c1, "#000000", 0.75), SFmix(c1, "#000000", 0.45)));   // il tappeto coi colori della squadra
+    for (var k = 1; k <= 7; k++) { var t = 1 - 1 / (1 + k * 0.55), lx = t * x0, rx = W - t * (W - x1), ty = t * y0, by = H - t * (H - y1);   // le costole del tunnel e le luci del soffitto
+      x.strokeStyle = "rgba(255,255,255," + (0.03 + t * 0.05).toFixed(3) + ")"; x.lineWidth = 1; x.strokeRect(lx, ty, rx - lx, by - ty);
+      var lw = (rx - lx) * 0.16, lh = Math.max(2, (y0 - ty) * 0.06 + 2); x.fillStyle = "rgba(255,246,220," + (0.35 + t * 0.4).toFixed(3) + ")"; x.shadowColor = "rgba(255,240,200,.9)"; x.shadowBlur = 12; x.fillRect(vx - lw / 2, ty + (y0 - ty) * 0.25, lw, lh); x.shadowBlur = 0; }
+    x.lineWidth = 3; x.shadowBlur = 14;   // le strisce di luce coi colori della squadra lungo gli spigoli
+    [[0, H, x0, y1, c1], [W, H, x1, y1, c2], [0, 0, x0, y0, c2], [W, 0, x1, y0, c1], [0, H * 0.5, x0, vy, c1], [W, H * 0.5, x1, vy, c2]].forEach(function (l) { x.strokeStyle = l[4]; x.shadowColor = l[4]; x.globalAlpha = 0.85; x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
+    x.globalAlpha = 1; x.shadowBlur = 0;
+    var g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, "#ffffff"); g.addColorStop(0.4, "#e6f2ff"); g.addColorStop(0.55, "#7fd08b"); g.addColorStop(1, "#2f8f45"); x.fillStyle = g; x.fillRect(x0, y0, ow, oh);   // il campo illuminato in fondo
+    x.globalCompositeOperation = "lighter"; var r = x.createRadialGradient(vx, vy, oh * 0.2, vx, vy, W * 0.75); r.addColorStop(0, "rgba(255,250,235,.55)"); r.addColorStop(0.35, "rgba(255,240,210,.14)"); r.addColorStop(1, "rgba(255,240,210,0)"); x.fillStyle = r; x.fillRect(0, 0, W, H);
+    var f = x.createRadialGradient(vx, H * 0.78, 4, vx, H * 0.78, W * 0.6); f.addColorStop(0, "rgba(255,245,220,.16)"); f.addColorStop(1, "rgba(255,245,220,0)"); x.fillStyle = f; x.fillRect(0, y1, W, H - y1);   // il riflesso sul pavimento
+    x.globalCompositeOperation = "source-over";
+    function SFmix(a, b, k) { return SF() && SF().mix ? SF().mix(a, b, k) : a; }
   }
   function libVibra(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   // ---- 📦 la schermata dei pacchetti ----
@@ -14443,10 +14500,11 @@
     var C = window.SGCuore, el = C.el, stag = LIB.stag, festa = ++LIB.festa, poco = libPocoMoto();
     var ov = el("div", { class: "lb-pk" + (poco ? " poco" : ""), style: "--pk-rara:" + metalloDi("rara").medio + ";--pk-ex:" + metalloDi("ex").filo }), scena = el("div", { class: "pk-scena" }), piede = el("div", { class: "pk-piede" }), vass = el("div", { class: "pk-vassoio" });
     ov.appendChild(el("div", { class: "pk-testa" }, [ el("b", { text: "📦 Pacchetti" }), el("span", { class: "pk-quanti" }), el("button", { class: "pk-chiudi", text: "✕", "aria-label": "Chiudi", onclick: chiudi }) ]));
-    ov.appendChild(scena); ov.appendChild(vass); ov.appendChild(piede); document.body.appendChild(ov); LIB.pk = ov;
+    ov.appendChild(scena); ov.appendChild(vass); ov.appendChild(piede); pkSfondo(ov, stag, poco); document.body.appendChild(ov); LIB.pk = ov;
     function vivo() { return festa === LIB.festa && ov.isConnected; }
     function chiudi() { ov.remove(); LIB.pk = null; if (ALB_VISTA === "catalogo") catalogo(stag); else libro(stag, LIB.i || 0); }
     function quanti() { var n = libPacchi(stag); ov.querySelector(".pk-quanti").textContent = n ? (n === 1 ? "1 da aprire" : n + " da aprire") : "nessuno da aprire"; return n; }
+    function testa(t) { ov.querySelector(".pk-quanti").textContent = t || ""; }   // (📦 29 nov 2026, il proprietario: mentre apri «nessuno da aprire» sembrava un errore)
     function pulisci() { scena.innerHTML = ""; piede.innerHTML = ""; vass.innerHTML = ""; G = {}; }
     function tasti(dopo) {   // i due tasti: «📦 Apri 1» e «📦 Aprili tutti (N)»
       var n = quanti();
@@ -14461,7 +14519,7 @@
       scena.appendChild(pila); scena.appendChild(el("p", { class: "pk-dito", text: n === 1 ? "Hai 1 pacchetto da aprire" : "Hai " + n + " pacchetti da aprire" })); tasti(false);
     }
     function bustaNodo(luci) {
-      var imP = ALB_IMG.pacchettiStagione.indexOf(stag) >= 0 ? albImg("pacchetto-" + stag) : ALB_IMG.pacchetto ? albImg("pacchetto") : null;
+      var imP = ALB_IMG.pacchettiStagione.indexOf(stag || ALB_ANNO_OGGI) >= 0 ? albImg("pacchetti/" + (stag || ALB_ANNO_OGGI)) : ALB_IMG.pacchetto ? albImg("pacchetto") : null;
       var col = copColore(stag), anno = stag || ALB_ANNO_OGGI, L = copLista(stag), wb = Math.round(Math.min(220, scena.clientWidth * 0.56) * 0.62);
       if (tinta) {   // (🖼️ la bustina di Gemini col colore della stagione)
         var bt = L && L[0] ? copBusto(stag, L[0], wb) : null, bb = null; if (bt) { var stt = copStemma(L[0][0], wb); bt.className = "bu"; bb = el("div", { class: "pk-bu", style: "width:" + wb + "px;height:" + wb + "px" }, [ bt ]); if (stt) { stt.style.opacity = "1"; bb.appendChild(stt); } }
@@ -14481,7 +14539,7 @@
     // ---- «📦 Apri 1»: si decide e si salva, poi si striscia il pacchetto ----
     function uno() {
       pulisci(); scena.appendChild(el("p", { class: "pk-dito", text: "⏳ Prendo il pacchetto…" }));
-      libPrendi(stag, 1).then(function (e) { if (!vivo()) return; if (!e) return casa(); quanti(); striscia(e.pacchi[0], e); }, function (er) { if (vivo()) errore(er); });
+      libPrendi(stag, 1).then(function (e) { if (!vivo()) return; if (!e) return casa(); testa(""); striscia(e.pacchi[0], e); }, function (er) { if (vivo()) errore(er); });
     }
     function striscia(carte, e) {
       pulisci(); var b = bustaNodo(true), m = migliore(carte), luce = b.querySelector(".pk-luce"), linea = b.querySelector(".pk-taglio i");
@@ -14489,7 +14547,7 @@
       if (m) b.classList.add(["", "argento", "oro"][m]); scena.appendChild(b); scena.appendChild(el("p", { class: "pk-dito", text: "👉 Striscia sul pacchetto per aprirlo" }));   // (col bronzo nessuna classe: mai un nome vuoto)
       prepara(carte, largaMazzo());   // (le 3 figurine si disegnano adesso, a pacchetto chiuso: quando si apre sono pronte)
       var d = null, aperto = false;
-      function prog(p) { linea.style.transform = "scaleX(" + p.toFixed(3) + ")"; if (m) luce.style.opacity = (Math.min(1, p * 1.6) * (m === 2 ? 1 : 0.55)).toFixed(3); if (lu2) lu2.style.opacity = Math.min(1, p * 1.6).toFixed(3); }
+      var cric = 0; function prog(p) { var q = Math.floor(p * 5); if (q > cric && p < 1) libSuono("cric"); cric = q; linea.style.transform = "scaleX(" + p.toFixed(3) + ")"; if (m) luce.style.opacity = (Math.min(1, p * 1.6) * (m === 2 ? 1 : 0.55)).toFixed(3); if (lu2) lu2.style.opacity = Math.min(1, p * 1.6).toFixed(3); }
       G.giu = function (ev) { if (aperto) return; d = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d || aperto) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; if (Math.abs(dx) < Math.abs(dy)) return; prog(Math.max(0, Math.min(1, Math.abs(dx) / (b.clientWidth * 0.8)))); };
       G.su = function (ev) {
@@ -14501,10 +14559,11 @@
     function apri(b, carte, m) {   // lo strappo; con un oro il pacchetto si accende e butta fuori raggi e scintille
       var str = b.querySelector(".pk-strappo"), fr = b.querySelector(".pk-fronte"), luce = b.querySelector(".pk-luce"), lu2 = b.querySelector(".pk-luce2"), sp = b.__sp;
       if (sp) { if (sp === "ex") libSuono("oro"); else libSuono("argento"); libVibra([16, 40, 24]); }
-      libSuono("carta"); libVibra(m === 2 ? [20, 40, 30] : 14); if (m === 2) libSuono("oro"); else if (m === 1) libSuono("argento");
+      libSuono("stagnola"); libVibra(m === 2 ? [20, 40, 30] : 12); if (m === 2) libSuono("oro"); else if (m === 1) libSuono("argento");
       var scint = [], nS = sp ? 14 : m === 2 ? 14 : m ? 6 : 0; if (!poco) for (var i = 0; i < nS; i++) { var a = (i / nS) * Math.PI * 2, s = el("div", { class: "pk-scint " + (sp && i % 2 === 0 ? "sp" : m === 2 ? "oro" : "argento") }); if (sp && i % 2 === 0) s.style.background = "radial-gradient(circle,#fff," + metalloDi(sp).ovr + " 45%,rgba(0,0,0,0) 70%)"; s.__a = a; b.appendChild(s); scint.push(s); }
       if (m === 2 && !poco) b.appendChild(el("div", { class: "pk-raggi2" }));
       var rg = b.querySelector(".pk-raggi2");
+      if (!poco) { var fl = el("div", { class: "pk-flash" + (m === 2 ? " oro" : "") }); ov.appendChild(fl); setTimeout(function () { fl.remove(); }, 700); }   // (⚡ un lampo di luce, poi le carte escono)
       return libTempo(m === 2 ? 1100 : m === 1 ? 800 : 600, function (k) {
         var e1 = 1 - Math.pow(1 - Math.min(1, k / 0.55), 3);
         str.style.transform = "translate(" + (50 * e1).toFixed(1) + "px," + (-110 * e1).toFixed(1) + "px) rotate(" + (22 * e1).toFixed(1) + "deg)"; str.style.opacity = (1 - e1).toFixed(3);
@@ -14540,6 +14599,25 @@
       n.classList.add("girata");   // (la carta è già di faccia: «girata» accende «NUOVA!» e la luce)
       return libTempo(poco ? 1 : 340, function (k) { n.__gira.style.transform = "scale(" + (1 + Math.sin(k * Math.PI) * 0.07).toFixed(3) + ")"; });
     }
+    var SPECIALI_PK = { oro: 1, rara: 1, ex: 1 };
+    function scopri(n, mz, w) {   // (📦 29 nov 2026, il proprietario: «un'apertura che dà soddisfazione») la carta in cima al mazzetto
+      var o = n.__o, sp = SPECIALI_PK[o.met] && !poco, MT = metalloDi(o.met);
+      function batti() { if (o.nuova || o.sale) setTimeout(function () { if (vivo()) libSuono("timbro"); }, 230); }   // («NUOVA!» come un timbro che batte)
+      if (!sp) { n.__attesa = 0; n.style.opacity = ""; libSuono("flap"); libVibra(8); n.classList.add("pronta", "girata"); batti(); libTempo(poco ? 1 : 300, function (k) { n.__gira.style.transform = "scale(" + (1 + Math.sin(k * Math.PI) * 0.06).toFixed(3) + ")"; }); return Promise.resolve(); }   // (si può già strisciare: il dito non aspetta mai)
+      n.__attesa = 1; n.style.opacity = "0"; var tinta = o.met === "oro" ? "rgba(255,216,74,.95)" : MT.ovr, alone = el("div", { class: "pk-attesa", style: "background:radial-gradient(circle," + tinta + ",rgba(0,0,0,0) 62%)" }); mz.appendChild(alone);
+      libSuono("sale");
+      return libTempo(560, function (k) { alone.style.opacity = (0.25 + 0.75 * k).toFixed(3); alone.style.transform = "scale(" + (0.55 + 0.6 * k + Math.sin(k * 18) * 0.03).toFixed(3) + ")"; }).then(function () {
+        if (!vivo()) return; n.__attesa = 0; n.style.opacity = ""; n.classList.add("pronta", "girata"); libSuono("oro"); libVibra([18, 40, 26]); batti();
+        var scint = []; for (var i = 0; i < 16; i++) { var s = el("div", { class: "pk-scint " + (o.met === "oro" ? "oro" : "sp") }); if (o.met !== "oro") s.style.background = "radial-gradient(circle,#fff," + MT.ovr + " 45%,rgba(0,0,0,0) 70%)"; s.style.top = "50%"; s.__a = i / 16 * Math.PI * 2; mz.appendChild(s); scint.push(s); }
+        var lu = n.querySelector(".pk-luccica i");
+        libTempo(820, function (k) {
+          n.__gira.style.transform = "scale(" + (1 + Math.sin(Math.min(1, k * 2) * Math.PI) * 0.1).toFixed(3) + ")";
+          alone.style.opacity = (1 - k).toFixed(3); alone.style.transform = "scale(" + (1.15 + k * 0.5).toFixed(3) + ")";
+          if (lu) { lu.style.opacity = Math.sin(Math.min(1, k * 1.4) * Math.PI).toFixed(3); lu.style.transform = "translateX(" + (-140 + 300 * Math.min(1, k * 1.4)).toFixed(1) + "%) skewX(-14deg)"; }   // (il riflesso che passa)
+          scint.forEach(function (s, i) { var r = k * (w * 0.55 + (i % 3) * 22); s.style.transform = "translate(" + (Math.cos(s.__a) * r).toFixed(1) + "px," + (Math.sin(s.__a) * r - 30 * k).toFixed(1) + "px) scale(" + (1.2 - k * 0.8).toFixed(3) + ")"; s.style.opacity = (1 - k).toFixed(3); });
+        }).then(function () { alone.remove(); scint.forEach(function (s) { s.remove(); }); if (lu) lu.style.opacity = "0"; n.__gira.style.transform = "none"; });
+      });
+    }
     function inclina(n, dx, dy, w) {   // la carta (girata) sotto il dito si inclina e la luce le scorre sopra
       if (poco) return; var ry = Math.max(-22, Math.min(22, dx / w * 40)), rx = Math.max(-16, Math.min(16, -dy / w * 32));
       n.__gira.style.transform = "rotateX(" + rx.toFixed(1) + "deg) rotateY(" + ry.toFixed(1) + "deg)";
@@ -14554,19 +14632,23 @@
       pulisci(); var w = largaMazzo();
       var mz = el("div", { class: "pk-mazzo", style: "width:" + w + "px;height:" + Math.round(w * 1.36) + "px;margin-bottom:26px" }); scena.appendChild(mz);
       var nodi = carte.map(function (o, i) { var n = cartaNodo(o, w, true); n.classList.add("in-mazzo"); n.style.zIndex = 10 - i; mz.appendChild(n); return n; });
-      var dito = el("p", { class: "pk-dito", text: "↔ Trascina di lato per sbirciare i bordi · striscia via per la prossima" }); scena.appendChild(dito);
+      var guida = false; try { guida = !localStorage.getItem("sg-pk-guida"); } catch (er) {}   // (il suggerimento corto, solo la prima volta)
+      var dito = el("p", { class: "pk-dito", text: guida ? "↔ Inclina per sbirciare · striscia via" : "" }); scena.appendChild(dito);
       vass.innerHTML = ""; var top = 0, d = null, via = false;
       function posa(t, dx) {   // t (-1…1): le carte sotto si aprono a ventaglio e si vedono i bordi; dx: la carta in cima segue un po' il dito
         mz.style.transform = "translateX(" + (-t * (nodi.length - 1 - top) * w * 0.065).toFixed(1) + "px)";   // (il mazzetto si sposta dall'altra parte: il ventaglio resta nello schermo)
+        var vis = Math.min(1, Math.abs(t) * 6);   // (📦 29 nov 2026, il proprietario: «quando non giro, i contorni delle carte dietro non devono essere visibili»: da ferme esattamente dietro e spente)
         for (var i = top; i < nodi.length; i++) { var p = i - top, n = nodi[i];
-          n.style.transform = p ? "translate(" + (p * 3 + t * p * w * 0.13).toFixed(1) + "px," + (p * 4).toFixed(1) + "px) rotate(" + (t * p * 2.6).toFixed(2) + "deg)" : "translate(" + ((dx || 0) * 0.35).toFixed(1) + "px,0) rotate(" + ((dx || 0) / w * 6).toFixed(2) + "deg)"; }
+          if (p) { n.style.opacity = vis.toFixed(3); n.style.transform = vis ? "translate(" + (t * p * w * 0.13).toFixed(1) + "px," + (Math.abs(t) * p * 4).toFixed(1) + "px) rotate(" + (t * p * 2.6).toFixed(2) + "deg)" : "none"; }
+          else { n.style.opacity = n.__attesa ? "0" : ""; n.style.transform = "translate(" + ((dx || 0) * 0.35).toFixed(1) + "px,0) rotate(" + ((dx || 0) / w * 6).toFixed(2) + "deg)"; } }
       }
-      posa(0); rivela(nodi[0]);
+      posa(0); var esce = !poco && !(ult && ult.uscite.length) ? mz.animate([{ transform: "translateY(70px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,1.25,.4,1)" }) : null;   // (le carte escono dal pacchetto)
+      testa("Carta 1 di " + nodi.length); via = true; setTimeout(function () { if (!vivo()) return; scopri(nodi[0], mz, w).then(function () { via = false; }); }, esce ? 300 : 0);
       G.giu = function (ev) { if (via) return; d = { x: ev.clientX, y: ev.clientY, t: performance.now() }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
-      G.muovi = function (ev) { if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y;
+      G.muovi = function (ev) { if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; d.max = Math.max(d.max || 0, Math.abs(dx), Math.abs(dy));
         if (Math.abs(dy) > Math.abs(dx) * 1.2) { posa(0); inclina(nodi[top], dx, dy, w); } else { piatta(nodi[top]); posa(Math.max(-1, Math.min(1, dx / (w * 0.5))), dx); } };
       G.su = function (ev) {
-        if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y, dt = Math.max(1, performance.now() - d.t), tocco = Math.abs(dx) < 8 && Math.abs(dy) < 8; d = null;
+        if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y, dt = Math.max(1, performance.now() - d.t), tocco = Math.abs(dx) < 8 && Math.abs(dy) < 8 && !(d.max > 12); d = null;   // (chi ha sbirciato e torna al punto di partenza non butta via la carta)
         if (tocco || Math.abs(dx) > Math.abs(dy) && (Math.abs(dx) > w * 0.7 || Math.abs(dx) > 45 && Math.abs(dx) / dt > 0.55)) butta(dx >= 0 ? 1 : -1); else { posa(0); piatta(nodi[top]); }
       };
       function butta(s) {   // la carta vola di lato e finisce nel vassoio in basso; sotto c'è la prossima, già di faccia
@@ -14574,11 +14656,11 @@
         libSuono("carta", 200); piatta(n);
         var x0 = parseFloat((/translate\(([-0-9.]+)px/.exec(n.style.transform) || [0, 0])[1]) || 0;
         for (var i = top + 1; i < nodi.length; i++) nodi[i].style.transition = "transform .22s ease-out";
-        top++; posa(0);
+        top++; if (top < nodi.length && SPECIALI_PK[nodi[top].__o.met] && !poco) nodi[top].__attesa = 1; posa(0);
         libTempo(poco ? 1 : 300, function (k) { var e2 = k * k; n.style.transform = "translate(" + (x0 + s * e2 * w * 1.3).toFixed(1) + "px," + (-26 * Math.sin(k * Math.PI)).toFixed(1) + "px) rotate(" + (s * 25 * e2).toFixed(1) + "deg)"; n.style.opacity = (1 - e2).toFixed(3); })
-          .then(function () { n.remove(); for (var i = top; i < nodi.length; i++) nodi[i].style.transition = ""; if (top >= nodi.length) return fine(); via = false; rivela(nodi[top]); dito.textContent = top === nodi.length - 1 ? "✓ L'ultima · striscia via per il riassunto" : "↔ Sbircia i bordi · striscia via per la prossima (" + (nodi.length - top) + ")"; });
+          .then(function () { n.remove(); for (var i = top; i < nodi.length; i++) nodi[i].style.transition = ""; if (top >= nodi.length) return fine(); testa("Carta " + (top + 1) + " di " + nodi.length); dito.textContent = ""; scopri(nodi[top], mz, w).then(function () { via = false; }); });
       }
-      function fine() { libVisto(e.t || (albStat().pkUltimo || {}).t); riassunto(carte, false); }
+      function fine() { libVisto(e.t || (albStat().pkUltimo || {}).t); try { localStorage.setItem("sg-pk-guida", "1"); } catch (er) {} riassunto(carte, false); }
     }
     // ---- il riassunto: le carte trovate, «NUOVA!», ⬆, ×copie ----
     function riassunto(carte, tante) {
@@ -14596,7 +14678,7 @@
     //  poi le carte si scorrono col dito una alla volta, poi il riassunto ----
     function tutti() {
       pulisci(); scena.appendChild(el("p", { class: "pk-dito", text: "⏳ Prendo i pacchetti…" }));
-      libPrendi(stag, libPacchi(stag)).then(function (e) { if (!vivo()) return; if (!e) return casa(); quanti(); onda(e); }, function (er) { if (vivo()) errore(er); });
+      libPrendi(stag, libPacchi(stag)).then(function (e) { if (!vivo()) return; if (!e) return casa(); testa(""); onda(e); }, function (er) { if (vivo()) errore(er); });
     }
     function onda(e) {
       pulisci(); var fila = el("div", { class: "pk-fila" }), P = e.pacchi, VIS = 6, nodi = []; scena.appendChild(fila);
@@ -14652,7 +14734,7 @@
     var tinta = null;
     function via() {
       if (!vivo()) return;
-      if (ult && ult.uscite.length) { quanti(); if (ult.pacchi.length === 1) mazzetto(ult.pacchi[0], ult); else scorri(ult); scena.insertBefore(el("p", { class: "pk-dito pk-ritrovato", text: "📦 Ecco il pacchetto che stavi aprendo" }), scena.firstChild); return; }
+      if (ult && ult.uscite.length) { testa(""); if (ult.pacchi.length === 1) mazzetto(ult.pacchi[0], ult); else scorri(ult); scena.insertBefore(el("p", { class: "pk-dito pk-ritrovato", text: "📦 Ecco il pacchetto che stavi aprendo" }), scena.firstChild); return; }
       if (modo === "tutti") tutti(); else if (modo === "uno") uno(); else casa();
     }
     if (ALB_IMG.pacchetto) { var fatto = false, t0 = setTimeout(function () { if (!fatto) { fatto = true; via(); } }, 1500);   // (la bustina colorata; se tarda più di 1,5 s, il pacchetto disegnato)
@@ -15090,7 +15172,7 @@
     var velo = el("div", { class: "alb-velo", onclick: function (e) { if (e.target === velo) velo.remove(); } });
     var f = el("div", { class: "alb-foglio ask ask-" + ver, style: "--luce:" + luce }), cv = el("canvas", { class: "ask-sf" }); f.appendChild(cv);
     var citta = ALB_IMG.festa.indexOf(sq) >= 0, piena = citta && ver === "A";   // 🌆 la città di Gemini (la stessa immagine della festa): nella A dietro tutta la scheda, nella B in fondo e sfumata sopra lo sfondo della squadra
-    var cittaEl = citta ? el("div", { class: "ask-citta" + (piena ? " piena" : ""), style: "background-image:url(" + albImg("festa/" + sq) + ")" }) : null; if (cittaEl) f.appendChild(cittaEl);
+    var cittaEl = citta ? el("div", { class: "ask-citta" + (piena ? " piena" : ""), style: "background-image:url(" + albImg("festa/" + ((ALB_CITTA[sq] || {}).file || sq)) + ")" }) : null; if (cittaEl) f.appendChild(cittaEl);
     f.appendChild(el("div", { class: "ask-buio" }));
     var corpo = el("div", { class: "ask-corpo" }); f.appendChild(corpo);
     f.appendChild(el("button", { class: "ask-x", text: "✕", "aria-label": "Chiudi", onclick: function () { velo.remove(); } }));

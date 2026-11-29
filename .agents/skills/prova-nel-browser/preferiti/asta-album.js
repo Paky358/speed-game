@@ -332,7 +332,7 @@
       if (q(P, ".pk-mazzo")) no("un tocco ha aperto il pacchetto");
       await gesto(P, b, [0.05, 0.14], [0.95, 0.14]);
       if (!await W.aspetta(function () { return qa(P, ".pk-mazzo .pk-carta").length === 5; }, 5000)) no("strisciando non escono le 5 carte");
-      if (!q(P, ".pk-mazzo .pk-carta.girata")) no("la prima carta non si vede subito");
+      if (!await W.aspetta(function () { return q(P, ".pk-mazzo .pk-carta.girata"); }, 2500)) no("la prima carta non si vede subito");   // (29 nov 2026: le carte escono dal pacchetto, poi la prima si scopre; l'oro aspetta mezzo secondo)
       // 5. il mazzetto di faccia: trascinando piano si sbircia (non si butta), strisciando si butta; 5 volte; poi il riassunto
       var mz0 = q(P, ".pk-mazzo"); await W.dorme(400); var prima5 = qa(P, ".pk-mazzo .pk-carta").length; await gesto(P, mz0, [0.4, 0.5], [0.62, 0.5], 14); await W.dorme(500);
       if (qa(P, ".pk-mazzo .pk-carta").length !== prima5) no("sbirciando piano la carta è volata via");

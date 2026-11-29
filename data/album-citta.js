@@ -1,0 +1,14 @@
+// 🏙️ LE CITTÀ DELLE SQUADRE nell'album della Mini Asta (le immagini di Gemini). Le fa la chat «🏙️ Città delle squadre»: qui solo i dati,
+//  il codice che li legge sta in js/games/asta.js (ALB_CITTA). Una città vale per la festa della squadra completa e per lo sfondo della
+//  scheda del calciatore.
+//  Per aggiungerne una:
+//   1. l'immagine in carte/album/festa/<file>.webp (circa 1080 di larghezza, 9:16; la città nella fascia centrale, sotto scuro);
+//   2. una riga qui: "Squadra": { file: "<file>", box: [x0, y0, x1, y1], r: altezza / larghezza }
+//      box = dove sta il monumento nell'immagine, in frazioni (0 = sinistra / in alto, 1 = destra / in basso): la scheda lo mette intero
+//      sopra la carta, largo quanto il telefono; festaSotto: 1 = nella festa le figurine stanno SOTTO il monumento (se no in alto, nel cielo);
+//   3. le foto di controllo della scheda su 360x780 e 360x640 e della festa (D:/SG-album-prove/scheda-squadra: foto-tre.js, foto-roma2.js).
+//  La Lazio avrà una sua Roma con altri monumenti: MAI la stessa immagine della Roma.
+window.SG_ALBUM_CITTA = {
+  Napoli: { file: "Napoli", box: [0.05, 0.49, 0.97, 0.72], r: 1376 / 768 },   // il Vesuvio col contorno azzurro e Castel dell'Ovo
+  Roma: { file: "Roma", box: [0.22, 0.39, 0.84, 0.62], r: 2752 / 1536, festaSotto: 1 }   // il Colosseo coi fuochi giallorossi
+};

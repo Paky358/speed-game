@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 480,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta: aprire i pacchetti è una festa 📦",
+    descrizione: [
+      "🏟️ I pacchetti si aprono nel tunnel degli spogliatoi, con il campo illuminato in fondo: la carta esce in controluce.",
+      "✂️ Strappi il pacchetto col dito e senti la stagnola; un lampo di luce e le carte escono, ognuna col suo colpetto.",
+      "🃏 Si vede solo la prima carta: inclinando il mazzetto di lato sbirci i bordi delle altre (bronzo, argento, oro).",
+      "🥇 L'oro, la RARA e la EX si fanno aspettare mezzo secondo con la luce del loro colore, poi scintille e un riflesso. «NUOVA!» arriva come un timbro.",
+      "🔢 In alto «Carta 1 di 5» mentre apri."
+    ]
+  },
+  {
     v: 479,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: più spazio alla figurina 🃏",
