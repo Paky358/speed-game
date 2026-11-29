@@ -280,6 +280,7 @@
       return;
     }
     if (N.utente && N.utente()) return dopo();   // dentro, ma il profilo non arriva (rete): si entra lo stesso, arriverà
+    if (N.inRiserva && N.inRiserva() && ric) { senzaRete = true; return dopo(); }   // 🔑 Google ha avuto un guasto: si entra col profilo ricordato (js/nube.js, la copia di riserva)
     if (ric) return navigator.onLine === false ? (senzaRete = true, dopo()) : schermataBentornato(dopo, ric, o);   // sessione scaduta: basta la password
     schermataBenvenuto(dopo, o);
   }
@@ -309,6 +310,35 @@
   function testaProfilo(titolo, sotto) {
     return el("div", { class: "bp-testa" }, [ el("div", { class: "bp-logo", "aria-hidden": "true", html: "<img src=\"app/icona.svg\" alt=\"\">" }), el("h1", { text: titolo }), sotto ? el("p", { class: "bp-sotto", text: sotto }) : null ]);
   }
+  // 🔑 (29 nov 2026) nome e password dentro un modulo vero: così il portachiavi dell'iPhone e quello di Google li salvano
+  // e la volta dopo li riempiono da soli (col dito o con la faccia). Il tasto «Entra» manda il modulo; il modulo chiama fai()
+  function modulo(c, campi, fai) {
+    var f = el("form", { class: "bp-modulo", action: "#", method: "post" }, campi);
+    f.addEventListener("submit", function (e) { e.preventDefault(); fai(); });
+    c.appendChild(f);
+    return function () { if (f.requestSubmit) { try { return f.requestSubmit(); } catch (e) {} } fai(); };
+  }
+  // il nome già scritto (Bentornato): per i portachiavi c'è, ma non si vede
+  function nomeNascosto(nome) {
+    return el("input", { class: "bp-nome-nascosto", type: "text", name: "username", autocomplete: "username", value: nome, tabindex: "-1", "aria-hidden": "true" });
+  }
+  // 📲 (29 nov 2026) arrivati da un link nel browser (su iPhone i link di WhatsApp si aprono SEMPRE in Safari, che non ha la memoria
+  // dell'app): chi ha già l'app la apre e scrive il codice della stanza, senza password. Nell'app installata non serve
+  function installata() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
+  function aiutoApp(o) {
+    var cod = o && o.codice ? String(o.codice).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) : "";
+    if (!cod || installata()) return null;
+    var b = el("button", { class: "bp-app-copia", type: "button", text: "📋 Copia il codice", onclick: function () {
+      var fatto = function () { b.textContent = "✅ Copiato"; };
+      try { navigator.clipboard.writeText(cod).then(fatto, fatto); } catch (e) { fatto(); }
+    } });
+    return el("div", { class: "bp-app" }, [
+      el("div", { class: "bp-app-t", text: "📲 Hai già Revel House sul telefono?" }),
+      el("div", { class: "bp-app-s", text: "Aprila dall'icona, tocca «🔑 Ho un codice» e scrivi:" }),
+      el("div", { class: "bp-app-riga" }, [ el("b", { class: "bp-app-cod", text: cod }), b ]),
+      el("div", { class: "bp-app-s", text: "Se no, entra qui sotto." })
+    ]);
+  }
   // Invio nel primo campo porta al secondo, nel secondo preme il tasto
   function invioCampi(a, b, fai) {
     a.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); b.focus(); } });
@@ -321,14 +351,15 @@
     var s = schermataProfiloBase(), c = s._contenuto;
     c.appendChild(testaProfilo("Benvenuto in Revel House!", "Crea il tuo profilo: scegli un nome, una password e poi il tuo avatar."));
     if (o.invito) c.appendChild(el("div", { class: "bp-invito", text: o.invito }));
+    var app = aiutoApp(o); if (app) { c.appendChild(app); s.classList.add("con-app"); }
     var ant = el("div", { class: "sl-anteprima bp-anteprima", "aria-hidden": "true" });   // l'avatar che avrai (nasce dal nome: col 🎲 cambiano tutti e due)
-    var nome = el("input", { class: "link-campo", type: "text", maxlength: "16", placeholder: "Come ti chiami?", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
-    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "Scegli una password (almeno 6)", autocomplete: "new-password", enterkeyhint: "go" });
+    var nome = el("input", { class: "link-campo", type: "text", maxlength: "16", placeholder: "Come ti chiami?", name: "username", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
+    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "Scegli una password (almeno 6)", name: "password", autocomplete: "new-password", enterkeyhint: "go" });
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
-    c.appendChild(ant); c.appendChild(nome); c.appendChild(pwd); c.appendChild(avviso);
+    c.appendChild(ant); var invia = modulo(c, [nome, pwd], avanti); c.appendChild(avviso);
     if (o.nome) nome.value = o.nome;
     cuore.dadoNome(nome, ant);   // 🎲 un nome buffo a caso (se è vuoto mette il nome dell'ultima volta)
-    var bAvanti = el("button", { class: "btn btn-primario", text: "Avanti ▶", onclick: avanti });
+    var bAvanti = el("button", { class: "btn btn-primario", text: "Avanti ▶", onclick: function () { invia(); } });
     function avanti() {
       if (bAvanti.disabled) return;
       var n = (nome.value || "").trim().slice(0, 16), pw = pwd.value || "";
@@ -353,7 +384,7 @@
         });
       }).catch(function (e) { bAvanti.disabled = false; avviso.textContent = erroreProfilo(e, n); });
     }
-    invioCampi(nome, pwd, avanti);
+    invioCampi(nome, pwd, function () { invia(); });
     s._piede.appendChild(bAvanti);
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "Hai già un profilo? Entra", onclick: function () {
       schermataEntraProfilo(dopo, Object.assign({}, o, { nome: (nome.value || "").trim() }));
@@ -417,12 +448,13 @@
     var s = schermataProfiloBase("bp-entra"), c = s._contenuto;
     c.appendChild(testaProfilo("Entra col tuo profilo", "Scrivi il nome e la password che hai scelto quando l'hai creato."));
     if (o.invito) c.appendChild(el("div", { class: "bp-invito", text: o.invito }));
-    var nome = el("input", { class: "link-campo", type: "text", maxlength: "20", placeholder: "Il tuo nome", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
-    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La tua password", autocomplete: "current-password", enterkeyhint: "go" });
+    var app = aiutoApp(o); if (app) { c.appendChild(app); s.classList.add("con-app"); }
+    var nome = el("input", { class: "link-campo", type: "text", maxlength: "20", placeholder: "Il tuo nome", name: "username", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
+    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La tua password", name: "password", autocomplete: "current-password", enterkeyhint: "go" });
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
     nome.value = o.nome || "";
-    c.appendChild(nome); c.appendChild(pwd); c.appendChild(avviso);
-    var bEntra = el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: entra });
+    var invia = modulo(c, [nome, pwd], entra); c.appendChild(avviso);
+    var bEntra = el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: function () { invia(); } });
     function entra() {
       if (bEntra.disabled) return;
       var n = (nome.value || "").trim(), pw = pwd.value || "";
@@ -432,7 +464,7 @@
       SGNube.accedi(n, pw).then(function () { attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
         .catch(function (e) { bEntra.disabled = false; avviso.textContent = erroreProfilo(e, n); });
     }
-    invioCampi(nome, pwd, entra);
+    invioCampi(nome, pwd, function () { invia(); });
     s._piede.appendChild(bEntra);
     if (window.SGTrasloco && SGTrasloco.acceso()) s._piede.appendChild(tastoCodiceTrasloco(dopo, o));   // 🏠📦 (password dimenticata, o l'app reinstallata su iPhone)
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Non ho un profilo: lo creo", onclick: function () { schermataBenvenuto(dopo, o); } }));
@@ -446,12 +478,13 @@
     var s = schermataProfiloBase("bp-bentornato", o.indietro), c = s._contenuto;
     c.appendChild(testaProfilo("Bentornato, " + ric.nome + "! 👋", "Per sicurezza scrivi la tua password: poi entri da solo."));
     if (o.invito) c.appendChild(el("div", { class: "bp-invito", text: o.invito }));
+    var app = aiutoApp(o); if (app) { c.appendChild(app); s.classList.add("con-app"); }
     if (window.SGOmino) c.appendChild(el("div", { class: "sl-anteprima bp-anteprima", "aria-hidden": "true", html: SGOmino.svg(ric.omino || SGOmino.casuale(ric.nome)) }));
-    var nome = el("input", { type: "text", autocomplete: "username", value: ric.nome, hidden: "hidden", "aria-hidden": "true" });   // (per chi salva le password: il nome c'è già)
-    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La tua password", autocomplete: "current-password", enterkeyhint: "go" });
+    var nome = nomeNascosto(ric.nome);   // (per chi salva le password: il nome c'è già, ma non si vede)
+    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La tua password", name: "password", autocomplete: "current-password", enterkeyhint: "go" });
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
-    c.appendChild(nome); c.appendChild(pwd); c.appendChild(avviso);
-    var bEntra = el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: entra });
+    var invia = modulo(c, [nome, pwd], entra); c.appendChild(avviso);
+    var bEntra = el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: function () { invia(); } });
     var bLoStesso = el("button", { class: "btn btn-fantasma bp-gia", text: "▶ Gioca lo stesso (senza rete)", hidden: "hidden", onclick: function () { senzaRete = true; dopo(); } });
     function entra() {
       if (bEntra.disabled) return;
@@ -465,11 +498,11 @@
           if (e && e.code === "auth/network-request-failed") bLoStesso.hidden = false;   // senza rete si gioca lo stesso
         });
     }
-    pwd.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); entra(); } });
+    pwd.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); invia(); } });
     s._piede.appendChild(bEntra);
     s._piede.appendChild(bLoStesso);
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "Non sei " + ric.nome + "? Cambia profilo", onclick: function () {
-      dimenticaProfilo(); schermataBenvenuto(dopo, { invito: o.invito, daLink: o.daLink });
+      dimenticaProfilo(); schermataBenvenuto(dopo, { invito: o.invito, daLink: o.daLink, codice: o.codice });
     } }));
     mostra(s);
   }

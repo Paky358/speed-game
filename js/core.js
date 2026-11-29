@@ -2485,7 +2485,7 @@
       // chi l'ha già usato qui entra da solo. Il link letto qui sopra si usa dopo (la pagina ricaricata lo ritrova)
       function parti() {
         var ls0 = daLink ? linkParams : cuore.linkSessione();
-        cuore.garantisciProfilo(vai, { daLink: !!(daLink || ls0), invito: cuore.invitoDi(ls0) });
+        cuore.garantisciProfilo(vai, { daLink: !!(daLink || ls0), invito: cuore.invitoDi(ls0), codice: ls0 ? ls0.sala || ls0.gruppo || ls0.stanza || "" : "" });   // (📲 il codice per «Hai già l'app? Aprila e scrivi…»)
       }
       function vai() {
         stileAvatar();   // (il profilo ora c'è di sicuro, anche se appena creato)

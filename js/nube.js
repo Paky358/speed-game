@@ -62,7 +62,8 @@
       // la sessione resta salvata: riaprendo l'app si e' gia' loggati
       auth.onAuthStateChanged(function (u) {
         utente = u || null; ultimaScheda = null; cacheClass = null;
-        if (u) caricaProfilo(u.uid);
+        if (u) { salvaRiserva(u); caricaProfilo(u.uid); }
+        else if (riserva() && !uscitaVoluta) { profilo = null; recupera(pronto); }   // 🔑 fuori senza aver toccato «Esci»: prima si chiede a Google
         else { profilo = null; pronto = true; notifica(); }
       });
       // all'apertura mancava la rete e il profilo non è arrivato: appena torna la rete si rilegge da solo
@@ -83,6 +84,54 @@
       get: function () { var c = window.SGCuore; try { return base && c && c.gtMio ? c.gtMio(base, d.nome) : base; } catch (e) { return base; } },
       set: function (v) { base = v; } });
     return d;
+  }
+  // 🔑 LA COPIA DI RISERVA DELL'ACCESSO (29 nov 2026). A ogni apertura Firebase chiede a Google se l'accesso vale ancora:
+  // se Google risponde con un SUO errore (guasto 5xx, troppe richieste 429) Firebase cancella l'accesso dal telefono e alla
+  // volta dopo si chiedeva la password. Qui il telefono ne tiene una copia (la stessa cosa che tiene Firebase): se ci si
+  // ritrova fuori senza aver toccato «Esci», si chiede a Google con la copia. Accesso ancora buono = lo si rimette e la
+  // pagina si riapre (una volta); «password cambiata / profilo cancellato» = fuori davvero; guasto o niente rete = lo si
+  // rimette per la prossima apertura e intanto si entra col profilo ricordato, come senza rete.
+  var RISERVA_K = "sg-accesso-riserva", RIC_K = "sg-accesso-ricaricato", uscitaVoluta = false, inRiserva = false;
+  var KEY_FB = CONFIG.apiKey;
+  var DEFINITIVI = /TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED|USER_NOT_FOUND|INVALID_GRANT_TYPE|MISSING_REFRESH_TOKEN|INVALID_ID_TOKEN|PROJECT_NUMBER_MISMATCH/;
+  function riserva() { try { var r = JSON.parse(localStorage.getItem(RISERVA_K) || "null"); return r && r.uid && r.stsTokenManager && r.stsTokenManager.refreshToken ? r : null; } catch (e) { return null; } }
+  function togliRiserva() { try { localStorage.removeItem(RISERVA_K); } catch (e) {} }
+  function salvaRiserva(u) {
+    try { var j = u.toJSON ? u.toJSON() : null; if (j && j.uid && j.stsTokenManager && j.stsTokenManager.refreshToken) localStorage.setItem(RISERVA_K, JSON.stringify(j)); } catch (e) {}
+  }
+  function fuoriDavvero() { togliRiserva(); profilo = null; pronto = true; notifica(); }
+  function entraDiRiserva() { inRiserva = true; pronto = true; notifica(); }
+  function recupera(giaDentro) {   // giaDentro = l'app era già partita (Firebase ci butta fuori a partita in corso): niente ricarica
+    var r = riserva(), st = r.stsTokenManager, fermo = null;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var tempo = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+    fetch("https://securetoken.googleapis.com/v1/token?key=" + KEY_FB, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctrl ? ctrl.signal : undefined,
+      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(st.refreshToken)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (j) { return { ok: res.ok, stato: res.status, j: j }; });
+    }).then(function (x) {
+      clearTimeout(tempo);
+      var msg = (x.j && x.j.error && (x.j.error.message || x.j.error.status)) || "";
+      if (!x.ok && x.stato >= 400 && x.stato < 500 && x.stato !== 429 && DEFINITIVI.test(String(msg))) return fuoriDavvero();   // l'accesso non vale più
+      if (!x.ok) fermo = true;   // guasto di Google: si rimette la copia e si entra come senza rete
+      else if (x.j) { st.accessToken = x.j.id_token || x.j.access_token || st.accessToken; st.refreshToken = x.j.refresh_token || st.refreshToken; st.expirationTime = Date.now() + (+x.j.expires_in || 3600) * 1000; }
+      rimetti(r, !fermo && !giaDentro);
+    }, function () { clearTimeout(tempo); rimetti(r, false); });   // niente rete (o troppo lenta)
+  }
+  // rimette la copia dove la cerca Firebase. riapri = l'accesso è buono: la pagina si riapre (mai due volte in un minuto)
+  function rimetti(r, riapri) {
+    r.apiKey = KEY_FB; r.appName = "[DEFAULT]";
+    try { localStorage.setItem(RISERVA_K, JSON.stringify(r)); } catch (e) {}
+    var scrivi = window.SGTrasloco && SGTrasloco.scriviAccesso ? SGTrasloco.scriviAccesso(r) : Promise.reject(new Error("no"));
+    scrivi.then(function () {
+      var prima = 0; try { prima = +sessionStorage.getItem(RIC_K) || 0; } catch (e) {}
+      if (riapri && Date.now() - prima > 60000) {
+        try { sessionStorage.setItem(RIC_K, String(Date.now())); } catch (e) {}
+        if (+(sessionStorage.getItem(RIC_K) || 0) > 0) return location.reload();
+      }
+      entraDiRiserva();
+    }, function () { entraDiRiserva(); });
   }
   function caricaProfilo(uid) {
     db.collection("profili").doc(uid).get().then(function (doc) {
@@ -146,7 +195,8 @@
       if (!auth) return Promise.reject(new Error("offline"));
       return auth.signInWithEmailAndPassword(emailDa(nome), pwd);
     },
-    esci: function () { return auth ? auth.signOut() : Promise.resolve(); },
+    esci: function () { uscitaVoluta = true; togliRiserva(); return auth ? auth.signOut() : Promise.resolve(); },
+    inRiserva: function () { return inRiserva && !utente; },   // 🔑 fuori per un guasto di Google: si gioca col profilo ricordato (alla prossima apertura si rientra)
     // 🗑️ (26 nov 2026) cancella il profilo per sempre (diritto alla cancellazione, vedi privacy.html).
     // Per sicurezza Firebase vuole un accesso fresco: si chiede la password e si rientra (reauthenticate), poi
     // 1) le richieste di amicizia mandate e ricevute, 2) la scheda pubblica, 3) il profilo, 4) l'account.
@@ -168,6 +218,7 @@
         return db.collection("profili").doc(uid).delete().catch(function (e) { ultimaScheda = null; throw e; });   // (resta: la scheda si ripubblica)
       }).then(function () {
         profilo = null; ultimaScheda = null;
+        uscitaVoluta = true; togliRiserva();
         return u.delete();
       });
     },
