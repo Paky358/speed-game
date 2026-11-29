@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 473,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta: l'album è uno scaffale e un catalogo 📚",
+    descrizione: [
+      "📚 Aprendo l'album trovi subito tutti gli album, uno per stagione, ognuno con la sua copertina e quante figurine hai. Tocca una copertina: le luci si accendono e sei dentro.",
+      "📒 Niente più pagine da girare: le squadre scorrono una dopo l'altra, 4 figurine per riga. In alto gli scudetti: tocchi e salti alla squadra. «NUOVO» ti dice dove ci sono figurine nuove.",
+      "⇅ Col tasto «Ordina» le metti per squadra, per ruolo, per rarità, dalle più recenti o per numero di copie. «Solo quelle che ho» nasconde quelle che ti mancano.",
+      "🏟️ Su ogni figurina un simbolino dice come l'hai presa: il campo se giocando, la scatola se da un pacchetto.",
+      "🎉 Completi tutti i portieri, i difensori, i centrocampisti o gli attaccanti di una stagione? Festa, come per una squadra completa."
+    ]
+  },
+  {
     v: 472,
     data: "29 novembre 2026",
     titolo: "Mini Asta: i pacchetti dell'album si aprono 📦",

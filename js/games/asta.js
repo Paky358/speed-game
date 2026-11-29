@@ -13405,18 +13405,19 @@
   // Il prezzo (il proprietario tramite il Cervello): comprato a 1 all'asta = nella media; d'ufficio e scambio = fuori, scritti a parte.
   function chiaveAlbum(stag) { return "al_" + chiaveStag(stag); }
   var ALB_METALLI = ["bronzo", "argento", "oro", "rara", "ex"];   // (29 nov 2026: dopo l'oro le due carte speciali dei pacchetti; la carta tiene la migliore presa)
-  function albVoce(v) {   // la voce di sempre, allungata a 18 numeri (le voci di prima del 28 nov 2026 ne hanno 16: il metallo è «non si sa», -1)
+  function albVoce(v) {   // la voce di sempre, allungata a 19 numeri (le voci di prima del 28 nov 2026 ne hanno 16: il metallo è «non si sa», -1; quelle di prima del 29 nov 18: quando l'hai presa «non si sa», 0)
     var x = v && v.length >= 16 ? v.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ""];
-    if (x.length < 17 || typeof x[16] !== "number") x[16] = -1; if (x.length < 18 || typeof x[17] !== "number") x[17] = 0;
-    return x.slice(0, 18);
+    if (x.length < 17 || typeof x[16] !== "number") x[16] = -1; if (x.length < 18 || typeof x[17] !== "number") x[17] = 0; if (x.length < 19 || typeof x[18] !== "number") x[18] = 0;
+    return x.slice(0, 19);
   }
+  function albMinuti() { return Math.max(1, Math.round((Date.now() - Date.UTC(2026, 0, 1)) / 60000)); }   // 🕒 (29 nov 2026) quando hai preso la figurina, in minuti dal 1° gennaio 2026: si scrive SOLO la prima volta (podio o pacchetto)
   function idAlbum(c) { return personaDi(chiaveCalc(c)) || ("k" + chiaveSq(chiaveCalc(c))); }
   function albumDati(me, A, st) {
     var sk = chiaveAlbum(STAG_ATT), vecchie = (st && st[sk]) || {}, set = [], nuove = [], oggi = dataOggi(), visti = {};
     var giorni = !me.gio ? [] : me.prima ? [[A && A.prima ? A.prima[0] : null, me.prima[0]], [A && A.prima ? A.prima[1] : null, me.prima[1]], [A, me.gio]] : [[A, me.gio]];
     (me.kit || []).forEach(function (c, k) {
       var id = idAlbum(c); if (visti[id]) return; visti[id] = 1;
-      var v = vecchie[id], x = albVoce(v), mt = ALB_METALLI.indexOf(fasciaDi(c));
+      var v = vecchie[id], x = albVoce(v), mt = ALB_METALLI.indexOf(fasciaDi(c)); if (!v) x[18] = albMinuti();
       x[16] = Math.max(x[16], mt);
       if (!v) nuove.push(c);
       if (c.uff) x[4]++; else if (c.sc) x[5]++;
@@ -13568,7 +13569,7 @@
     s.classList.add("alb"); if (o.menu) s._menu = o.menu; if (o.tabs) o.tabs(s);
     return s;
   }
-  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); libro(ALB.stag, 0, true); }   // (📖 il libro: si apre dalla copertina)
+  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
   // ⏳ una stagione passata che il telefono non ha ancora: si scarica (come quando si gioca)
   function albPronta(stag, fn) {
     if (stagionePronta(stag)) return fn();
@@ -13582,8 +13583,8 @@
     });
   }
   // l'album di una stagione: l'indice del libro; la pagina di una squadra: la sua prima pagina (28 nov 2026: il libro qui sotto)
-  function albIndice(stag) { libro(stag, 0); }
-  function albSquadra(stag, sq) { libro(stag, -1, false, sq); }
+  function albIndice(stag) { if (ALB_VISTA === "catalogo") catalogo(stag); else libro(stag, 0); }
+  function albSquadra(stag, sq) { if (ALB_VISTA === "catalogo") catalogo(stag, sq); else libro(stag, -1, false, sq); }
   // =========================================================
   // 📖🏟️ IL LIBRO DA SFOGLIARE «IN TEMA STADIO» (28 nov 2026, novità v463; il proprietario: «deve essere proprio una soddisfazione per
   //  chi lo apre»; ha scelto la versione B «Stadio» sulle foto di D:/SG-album-prove/libro2, e «se il telefono si gira in orizzontale si
@@ -13817,7 +13818,7 @@
   // l'album di una stagione: con la copertina (cop) o dritto alla pagina i
   function libro(stag, i, cop, sq) {
     albPronta(stag, function () {
-      libStile(); libCaricaSuoni(); ALB.stag = LIB.stag = stag; LIB.ab = albLista(stag); LIB.pag = libPagine(LIB.ab); LIB.viste = libViste(stag, LIB.ab); if (sq) i = libDi(sq);
+      libStile(); libCaricaSuoni(); LIB.cat = false; ALB.stag = LIB.stag = stag; LIB.ab = albLista(stag); LIB.pag = libPagine(LIB.ab); LIB.viste = libViste(stag, LIB.ab); if (sq) i = libDi(sq);
       LIB.ab.squadre.forEach(function (q) { libCittaImg(q); });   // (le città in file cominciano ad arrivare subito)
       var s = libSchermata(); window.SGCuore.mostra(s);
       if (cop) libCopertina(); else libMostra(i || 0, true);
@@ -13869,9 +13870,10 @@
   //  della seconda parte, `libColpo`) cade esattamente quando la pagina si posa; «fruscio» = la pagina tirata col dito (e lasciata tornare);
   //  «copertina» = il cartone che si apre. Vibrazione: SOLO quando una pagina si appoggia (`libPosata`), mai mentre si trascina né al tocco, mai a raffica.
   var LIB_NOMI_SUONI = ["pagina-1", "pagina-2", "pagina-3", "fruscio-1", "fruscio-2", "copertina"], LIB_SUONI = { presi: false, b: {}, ultimo: {}, prima: {}, vibra: 0 };
-  function libCaricaSuoni() {
-    if (LIB_SUONI.presi || !window.fetch) return; var C = window.SGCuore, c = C.audioCtx && C.audioCtx(); if (!c) return; LIB_SUONI.presi = true;
-    LIB_NOMI_SUONI.forEach(function (k) {
+  function libCaricaSuoni(solo) {   // (solo: i nomi che servono; 📚 nel catalogo solo «copertina»: le pagine non si girano più)
+    if (!window.fetch) return; var C = window.SGCuore, c = C.audioCtx && C.audioCtx(); if (!c) return; LIB_SUONI.chiesti = LIB_SUONI.chiesti || {};
+    var nomi = (solo || LIB_NOMI_SUONI).filter(function (k) { return !LIB_SUONI.chiesti[k]; }); if (!nomi.length) return; LIB_SUONI.presi = true;
+    nomi.forEach(function (k) { LIB_SUONI.chiesti[k] = 1;
       fetch("suoni/album/" + k + ".mp3").then(function (r) { if (!r.ok) throw new Error("manca"); return r.arrayBuffer(); })
         .then(function (d) { return new Promise(function (ok, no) { c.decodeAudioData(d, ok, no); }); })
         .then(function (b) { LIB_SUONI.b[k] = { buf: b, colpo: libColpo(b) }; }).catch(function () {});
@@ -14053,8 +14055,18 @@
     return f;
   }
   function libFig(c) { var el = window.SGCuore.el, cp = albCopie(c.x), f = el("div", { class: "lb-fig", style: "--r:" + (((c.num * 37) % 7 - 3) * 0.8).toFixed(1) + "deg" }, [ el("div", { class: "alb-attesa" }) ]); if (cp >= 2) f.appendChild(el("span", { class: "lb-copie", text: "×" + cp }));
+    if (LIB.cat) { var co = catCome(c.x); if (co) f.appendChild(co); return f; }   // (📚 nel catalogo: niente scritte piccole, «⬆ ora è oro» sta nella scheda; il simbolino di come l'hai presa)
     if (c.esce) f.appendChild(el("span", { class: "lb-raro", text: "💎 Introvabile" })); else if (c.sale) f.appendChild(el("span", { class: "lb-ora " + c.sale, text: "⬆ ora è " + c.sale })); return f; }
-  function libVuoto(c) { var el = window.SGCuore.el; return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: c.esce || c.met === "rara" ? "📦 Solo nei pacchetti" : c.agg ? c.squadra : ALB_SIGLA[c.ruolo] }) ]); }
+  // 🏟️📦 come l'hai presa (29 nov 2026, il proprietario): il campo = giocando (asta, d'ufficio, scambio: la rosa finale), la scatola = da un pacchetto; tutti e due = due simbolini (disegnati da noi; forse li rifà Gemini)
+  var CAT_CAMPO = '<svg viewBox="0 0 24 16" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="14.5" rx="2" fill="#2fa84f" stroke="#fff" stroke-width="1.5"/><path d="M12 1v14" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="8" r="2.8" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M1 4.6h3.4v6.8H1M23 4.6h-3.4v6.8H23" fill="none" stroke="#fff" stroke-width="1.1"/></svg>';
+  var CAT_SCATOLA = '<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M2 5 10 1.5 18 5v9l-8 3.5L2 14z" fill="#d39a4c" stroke="#5a3510" stroke-width="1"/><path d="M2 5l8 3.5L18 5M10 8.5v9" fill="none" stroke="#5a3510" stroke-width="1"/><path d="M6 3.2l8 3.6" stroke="#fbe0a8" stroke-width="1.8"/></svg>';
+  function catCome(x) {
+    if (!x) return null; var gioca = (x[0] || 0) + (x[4] || 0) + (x[5] || 0) > 0, pacco = (x[17] || 0) > 0; if (!gioca && !pacco) return null;
+    var el = window.SGCuore.el; return el("span", { class: "cat-come" + (gioca && pacco ? " due" : ""), title: gioca && pacco ? "Presa giocando e in un pacchetto" : gioca ? "Presa giocando" : "Trovata in un pacchetto", html: (gioca ? CAT_CAMPO : "") + (pacco ? CAT_SCATOLA : "") });
+  }
+  function libVuoto(c) { var el = window.SGCuore.el, solo = c.esce || c.met === "rara";
+    if (LIB.cat) return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }), solo ? el("span", { class: "cat-pkv", title: "Solo nei pacchetti", html: CAT_SCATOLA }) : null ]);   // (📚 nel catalogo «Solo nei pacchetti» è la scatolina nell'angolo)
+    return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: solo ? "📦 Solo nei pacchetti" : c.agg || LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }) ]); }
   function libAdatta(f) {   // la pagina intera nello spazio, con le figurine più grandi che ci stanno (e il prato libero in fondo; 16 posti = 4×4)
     var gr = f.querySelector(".lb-gr"), n = gr.children.length, gap = 7; gr.style.marginTop = ""; gr.style.rowGap = ""; var gw = gr.clientWidth || f.clientWidth - 28;
     var prato = Math.max(26, f.clientHeight * 0.06), gh = f.clientHeight - gr.offsetTop - prato - 16, best = null;
@@ -14257,7 +14269,9 @@
     var el = window.SGCuore.el, cas = [].filter.call(f.querySelectorAll(".lb-cas"), function (x) { return x.__c === c; })[0]; if (!cas) return Promise.resolve();
     LIB.viste.f[c.id] = 1; LIB.viste.m[c.id] = c.metPreso; libSalvaViste();
     var vu = cas.querySelector(".lb-vuoto"), fg = libFig(c); fg.style.opacity = "0"; cas.insertBefore(fg, cas.firstChild);
-    var r = cas.getBoundingClientRect(), w = Math.round(Math.min(window.innerWidth * 0.52, 240)), x0 = (window.innerWidth - w) / 2, y0 = window.innerHeight * 0.16;
+    var r = cas.getBoundingClientRect(), sr = LIB.scena && LIB.scena.getBoundingClientRect();   // (📚 nel catalogo che scorre: la casella fuori dallo schermo viene in vista prima del volo)
+    if (sr && (r.top < sr.top + 4 || r.bottom > sr.bottom - 4) && LIB.scena.scrollHeight > LIB.scena.clientHeight) { LIB.scena.scrollTop += r.top - sr.top - (sr.height - r.height) / 2; r = cas.getBoundingClientRect(); }
+    var w = Math.round(Math.min(window.innerWidth * 0.52, 240)), x0 = (window.innerWidth - w) / 2, y0 = window.innerHeight * 0.16;
     var src = conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }), cv = null;
     if (src) { cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); }
     var cw = Math.max(40, Math.round(cas.clientWidth)), s2 = conStag(c.stag, function () { return figurinaCanvas(c, null, cw, false); });
@@ -14294,9 +14308,9 @@
     }).then(function () { lampo.remove(); pill.remove(); stelle.forEach(function (x) { x.remove(); }); var o = cas.querySelector(".lb-ora"); if (o) o.remove(); });
   }
   function libCompleta(f) {
-    [].forEach.call(LIB.scena.querySelectorAll(".lb-pag"), function (g) { if (g.__sq === f.__sq) g.classList.add("completa"); });   // 🏆 (la cornice d'oro si accende)
-    var el = window.SGCuore.el, sq = f.__sq, T = SF() ? SF().tinte(sq) : { c1: "#f2c230", c2: "#fff", l1: "#f2c230" }, rgba = SF() ? SF().rgba : function () { return "rgba(242,194,48,.4)"; };
-    var sc = LIB.su ? LIB.su.querySelector(".sc") : null, vec = sc && sc.querySelector("svg");
+    [].forEach.call(LIB.scena.querySelectorAll(".lb-pag,.cat-sq"), function (g) { if (g.__sq === f.__sq) g.classList.add("completa"); });   // 🏆 (la cornice d'oro si accende)
+    var el = window.SGCuore.el, sq = f.__sq, nomeF = f.__nome, T = SF() && !nomeF ? SF().tinte(sq) : { c1: "#f2c230", c2: "#fff", l1: "#f2c230" }, rgba = SF() ? SF().rgba : function () { return "rgba(242,194,48,.4)"; };
+    var sc = f.querySelector(".cat-tit .sc") || (LIB.su ? LIB.su.querySelector(".sc") : null), vec = sc && sc.querySelector("svg"), pagina = f; if (f.__palco) f = f.__palco();   // (📚 nel catalogo la festa sta sullo schermo, non sulla squadra lunga)
     var festa = el("div", { class: "lb-festa", style: "background:radial-gradient(120% 70% at 50% 18%," + rgba(T.l1, 0.55) + "," + rgba(T.l1, 0.12) + " 45%,rgba(0,0,0,0) 75%)" }); f.appendChild(festa);
     var oro = null, anello = null;
     if (vec && window.SG_SCUDETTI) { var box = el("div", { style: "position:absolute;inset:0;pointer-events:none" }); sc.style.position = "relative"; sc.style.display = "inline-block"; sc.appendChild(box);
@@ -14304,11 +14318,11 @@
       anello = el("div", { style: "position:absolute;inset:-12%;border-radius:50%;border:3px solid rgba(255,214,90,.95);opacity:0" }); box.appendChild(anello); }
     var cols = [T.c1, T.c2, "#ffd84a", "#ffffff"], cori = [];
     for (var i = 0; i < 44; i++) { var c = el("div", { class: "lb-cori", style: "left:" + (4 + (i * 37 % 92)) + "%;background:" + cols[i % 4] + ";" + (i % 3 ? "" : "width:5px;height:5px;border-radius:50%") }); f.appendChild(c); cori.push({ n: c, d: (i * 13 % 20) / 100, x: ((i * 29) % 21 - 10) * 2.2, rot: (i * 47) % 360, v: 0.8 + (i * 7 % 5) / 10 }); }
-    var banda = el("div", { class: "lb-banda", text: "⭐ " + sq + " completa!" }), grande = null, ventaglio = [];
+    var banda = el("div", { class: "lb-banda", text: "⭐ " + (nomeF || sq + " completa!") }), grande = null, ventaglio = [];
     if (ALB_IMG.festa.indexOf(sq) >= 0) {   // 🌆 (29 nov 2026) la città di Gemini a tutto schermo: nel cielo la scritta e un ventaglio delle figurine più belle, i coriandoli sopra
       grande = el("div", { class: "lb-festa-img", style: "background-image:url(" + albImg("festa/" + sq) + ")" }, [ banda ]); document.body.appendChild(grande);
       cori.forEach(function (c) { grande.appendChild(c.n); });
-      var belle = [].slice.call(LIB.scena.querySelectorAll(".lb-pag")).filter(function (g) { return g.__sq === sq; }).reduce(function (a, g) { return a.concat([].slice.call(g.querySelectorAll(".lb-cas"))); }, [])
+      var belle = [].slice.call(LIB.scena.querySelectorAll(".lb-pag,.cat-sq")).filter(function (g) { return g.__sq === sq; }).reduce(function (a, g) { return a.concat([].slice.call(g.querySelectorAll(".lb-cas"))); }, [])
         .filter(function (b) { return b.__c && b.querySelector(".lb-fig canvas"); }).sort(function (a, b) { return ALB_METALLI.indexOf(b.__c.met) - ALB_METALLI.indexOf(a.__c.met); }).slice(0, 5);
       var wv = Math.round(Math.min(window.innerWidth * 0.22, 96));
       belle.forEach(function (b, i) { var src = b.querySelector(".lb-fig canvas"), cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0);
@@ -14381,7 +14395,7 @@
       var pacchi = []; for (var i = 0; i < k; i++) pacchi.push(libPescaPacchetto(ab, presi));
       if (window.SG_PROVA_PACCO) pacchi = window.SG_PROVA_PACCO(pacchi, ab) || pacchi;   // (solo per le prove e le foto)
       var uscite = [].concat.apply([], pacchi);
-      uscite.forEach(function (o) { var x = voci[o.id] || albVoce(miei[o.id]); x[16] = Math.max(x[16], ALB_METALLI.indexOf(o.met)); x[17]++; voci[o.id] = x; o.copie = albCopie(x); });
+      uscite.forEach(function (o) { var x = voci[o.id] || albVoce(miei[o.id]); if (!miei[o.id] && !voci[o.id]) x[18] = albMinuti(); x[16] = Math.max(x[16], ALB_METALLI.indexOf(o.met)); x[17]++; voci[o.id] = x; o.copie = albCopie(x); });
       var set = Object.keys(voci).map(function (id) { return [sk + "." + id, voci[id]]; });
       var t = Date.now(); set.push(["pk." + pkk, ha - k], ["pkUltimo", { s: pkk, t: t, p: JSON.stringify(pacchi.map(function (l) { return l.map(function (o) { return [o.id, o.met, o.nuova ? 1 : 0, o.sale ? 1 : 0]; }); })) }]);
       //  (⚠️ 29 nov 2026: p è un TESTO. Il Firestore vero NON accetta liste dentro liste («Nested arrays are not supported»): coi pacchi come
@@ -14426,7 +14440,7 @@
     ov.appendChild(el("div", { class: "pk-testa" }, [ el("b", { text: "📦 Pacchetti" }), el("span", { class: "pk-quanti" }), el("button", { class: "pk-chiudi", text: "✕", "aria-label": "Chiudi", onclick: chiudi }) ]));
     ov.appendChild(scena); ov.appendChild(vass); ov.appendChild(piede); document.body.appendChild(ov); LIB.pk = ov;
     function vivo() { return festa === LIB.festa && ov.isConnected; }
-    function chiudi() { ov.remove(); LIB.pk = null; libro(stag, LIB.i || 0); }
+    function chiudi() { ov.remove(); LIB.pk = null; if (ALB_VISTA === "catalogo") catalogo(stag); else libro(stag, LIB.i || 0); }
     function quanti() { var n = libPacchi(stag); ov.querySelector(".pk-quanti").textContent = n ? (n === 1 ? "1 da aprire" : n + " da aprire") : "nessuno da aprire"; return n; }
     function pulisci() { scena.innerHTML = ""; piede.innerHTML = ""; vass.innerHTML = ""; G = {}; }
     function tasti(dopo) {   // i due tasti: «📦 Apri 1» e «📦 Aprili tutti (N)»
@@ -14694,6 +14708,322 @@
     })));
     C.mostra(s);
   }
+  // =========================================================
+  // 📚 LO SCAFFALE E IL CATALOGO (29 nov 2026, il proprietario: «aprire l'album non mi soddisfa per niente… sfogliarlo ci vuole una vita,
+  //  molto macchinoso»; il disegno l'ha deciso lui). Dai Trofei e da «📒 Il tuo album» si apre SUBITO lo scaffale: tutti gli album, uno
+  //  per stagione, ognuno con la SUA copertina (lo stadio e le prime 4, come libCopSquadre), dal più recente in alto a sinistra al più
+  //  vecchio; su ogni copertina il progresso; le stagioni mai giocate spente; il bollino dei pacchetti. Al tocco le luci si accendono in
+  //  un attimo (meno di un secondo) e si entra nel CATALOGO: niente pagine da girare, una lista che scorre in verticale, una squadra dopo
+  //  l'altra (testata con scudetto, nome e conto; le figurine in griglia: portieri, difensori, centrocampisti, attaccanti, ognuno per
+  //  numero di maglia; chi manca è una sagoma; niente posti vuoti: chi arriva dopo entra al suo ruolo e numero e la griglia si allunga).
+  //  In alto la fila fissa degli scudetti: il tocco salta alla squadra, scorrendo si accende quella che guardi, «NUOVO» su quelle con
+  //  figurine nuove. Restano la scheda «con te», il volo della figurina nuova, la festa della squadra completa, i pacchetti. Leggerezza:
+  //  le figurine si disegnano solo quando stanno per comparire (una per fotogramma) e si buttano quando sono lontane; le squadre fuori
+  //  dallo schermo non si disegnano affatto (content-visibility, con l'altezza vera già calcolata).
+  //  ALB_VISTA = "libro" rimette il libro a pagine di prima (il codice c'è ancora).
+  // =========================================================
+  var ALB_VISTA = "catalogo";
+  var ALB_TOT = { "2015-16": 274, "2016-17": 259, "2017-18": 277, "2018-19": 269, "2019-20": 283, "2020-21": 310, "2021-22": 290, "2022-23": 302, "2023-24": 306, "2024-25": 292, "2025-26": 297 };   // (le figurine degli album fissi delle stagioni passate: non cambiano mai; servono allo scaffale prima che la stagione arrivi)
+  var CAT = { s: null, lista: null, palco: null, ind: null, sez: [], coda: [], raf: 0, vicino: null, lontano: null, fermo: 0, festeggia: false, att: -1, apre: false, col: 4, fw: 80, gap: 7 };
+  function catStile() {
+    if (document.getElementById("cat-stile")) return;
+    var s = document.createElement("style"); s.id = "cat-stile";
+    s.textContent = [
+      ".cat .contenuto{overflow:hidden}",
+      ".cat-scaff{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(var(--sc,2),minmax(0,1fr));gap:12px;padding:6px 4px 22px;align-content:start}",
+      ".cat-cop{position:relative;aspect-ratio:3/4;border:0;padding:0;margin:0;border-radius:5px 12px 12px 5px;overflow:hidden;font:inherit;color:#fff;text-align:center;background:linear-gradient(160deg,var(--cs),#05061a 75%);box-shadow:inset 7px 0 0 rgba(0,0,0,.4),inset 8px 0 0 rgba(242,194,48,.32),0 12px 22px -12px #000,0 2px 0 -1px rgba(255,255,255,.08)}",
+      ".cat-cop:after{content:'';position:absolute;inset:5px 5px 5px 12px;border:1px solid rgba(242,194,48,.6);border-radius:6px;z-index:5;pointer-events:none}",
+      ".cat-img{position:absolute;inset:0;background-size:cover;background-position:center 62%}",
+      ".cat-tinta{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,var(--cs) 150%);opacity:.6;pointer-events:none}",
+      ".cat-buio{position:absolute;inset:0;background:#05061a;opacity:.6;pointer-events:none}",
+      ".cat-luce{position:absolute;left:-10%;width:60%;top:-14%;height:62%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,250,225,.85),rgba(255,236,170,.25) 55%,rgba(255,236,170,0))}",
+      ".cat-luce.l1{left:50%}.cat-luce.l2{left:20%;top:-20%}.cat-luce.l3{left:-22%;top:20%;height:40%}.cat-luce.l4{left:62%;top:20%;height:40%}",
+      ".cat-bu{position:absolute;left:9%;right:6%;top:35%;bottom:12%;z-index:2;pointer-events:none}",
+      ".cat-bu .p{position:absolute}.cat-bu canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}",
+      ".cat-bu .p.c0:before{content:'';position:absolute;inset:-10% -16% 0;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,216,74,.34),rgba(0,0,0,0) 66%)}",
+      ".cat-an{position:absolute;left:12px;right:6px;top:6.5%;display:flex;flex-direction:column;align-items:center;z-index:3;line-height:1.05}",
+      ".cat-an small{font-family:var(--o-tit);font-weight:800;letter-spacing:.2em;font-size:.58rem;color:#ffe28a}",
+      ".cat-an b{font-family:var(--o-tit);font-weight:800;font-size:1.45rem;background:linear-gradient(180deg,#fffbe0,#ffd84a 40%,#c98a1a 75%,#ffe9a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,50,0,.6));padding-bottom:.08em;white-space:nowrap}",
+      ".cat-an i{font-style:normal;font-weight:800;font-size:.62rem;color:#e8ecff;letter-spacing:.08em}",
+      ".cat-pc{position:absolute;left:calc(50% + 3px);bottom:4.2%;transform:translateX(-50%);z-index:6;font-weight:900;font-size:.74rem;color:#0b0f26;background:linear-gradient(180deg,#fff3b8,#f2c230);border-radius:99px;padding:2px 9px;white-space:nowrap}",
+      ".cat-pk{position:absolute;right:8px;top:8px;z-index:6;background:#e0225a;color:#fff;font-weight:900;font-size:.72rem;border-radius:99px;padding:2px 7px;box-shadow:0 2px 8px rgba(0,0,0,.55);white-space:nowrap}",
+      ".cat-cop.spento{filter:grayscale(.9) brightness(.55)}.cat-cop.spento .cat-pc{background:rgba(255,255,255,.85)}",
+      ".cat-riga .pkb{font:inherit;font-weight:900;font-size:.8rem;color:#fff;background:#e0225a;border:0;border-radius:99px;padding:5px 10px;margin-left:6px;flex:0 0 auto}",
+      ".cat-riga .dp{font:inherit;font-weight:900;font-size:.85rem;width:32px;height:32px;border-radius:50%;border:1px solid var(--o-filo);background:var(--o-carta);color:var(--o-testo);flex:0 0 auto;margin-left:6px}.cat-riga .dp.on{background:linear-gradient(180deg,#fff3b8,#f2c230);color:#0b0f26}",
+      ".cat-ind{flex:0 0 auto;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:4px 2px 8px;margin:0 -4px;border-bottom:1px solid rgba(255,255,255,.08)}.cat-ind::-webkit-scrollbar{display:none}",
+      ".cat-ind button{position:relative;flex:0 0 auto;width:40px;height:44px;border:0;padding:4px 5px;margin:0;border-radius:10px;background:none;font:inherit;opacity:.55;transition:opacity .15s,background .15s}",
+      ".cat-ind button svg{width:100%;height:auto;display:block}.cat-ind button.on{opacity:1;background:rgba(242,194,48,.18);box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.7)}",
+      ".cat-nuovo{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);font-size:.5rem;font-weight:900;letter-spacing:.04em;color:#fff;background:#e0225a;border-radius:99px;padding:0 4px;line-height:1.5;white-space:nowrap}",
+      ".cat-vista{position:relative;flex:1;min-height:0}",
+      ".cat-lista{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 2px 26px}",
+      ".cat-palco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}",
+      ".cat-sq{position:relative;margin:0 0 14px;padding:0 6px 12px;border-radius:16px;background:linear-gradient(180deg,var(--sqc,rgba(255,255,255,.08)),rgba(13,16,32,0) 110px),rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);content-visibility:auto}",
+      ".cat-sq.completa{border-color:rgba(242,194,48,.75);box-shadow:0 0 0 1px rgba(242,194,48,.35),0 0 18px -4px rgba(242,194,48,.45)}",
+      ".cat-tit{display:flex;align-items:center;gap:8px;height:46px;min-width:0}.cat-tit .sc{flex:0 0 auto;width:26px;display:inline-block;position:relative}.cat-tit .sc svg{width:100%;height:auto;display:block}",
+      ".cat-tit b{font-family:var(--o-tit);font-weight:800;font-size:1.12rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding-bottom:.12em;margin-bottom:-.12em}",
+      ".cat-tit .lb-conto{margin:0 0 0 auto;flex:0 0 auto}",
+      ".cat .lb-gr{grid-template-columns:repeat(var(--col,4),var(--fw,80px));gap:var(--gap,7px);justify-content:center}",
+      ".cat-lista.doppi .lb-cas:not(.doppia){opacity:.12}",
+      ".cat-salta{animation:catSalta .7s ease-out}@keyframes catSalta{0%{box-shadow:0 0 0 3px rgba(242,194,48,.9)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}",
+      ".cat-barra{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 6px}.cat-ord .or{color:var(--o-tenue);font-weight:700}",
+      ".cat-ord{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--o-filo);background:var(--o-carta);color:var(--o-testo);font:inherit;font-size:.86rem}.cat-ord b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cat-ord .ic{font-weight:900;color:#ffd84a}.cat-ord .fr{margin-left:auto;opacity:.7}",
+      ".cat-solo{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 7px 0 10px;border-radius:99px;border:1px solid var(--o-filo);background:var(--o-carta);color:var(--o-testo);font:inherit;font-size:.8rem;font-weight:800}",
+      ".cat-solo i{position:relative;width:32px;height:18px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .15s}.cat-solo i:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}",
+      ".cat-solo.on{border-color:rgba(242,194,48,.7)}.cat-solo.on i{background:#f2c230}.cat-solo.on i:after{transform:translateX(14px)}",
+      ".cat-ind.tx button{width:auto;display:flex;align-items:center;gap:5px;padding:4px 11px;height:36px;margin-top:4px;border-radius:99px;color:var(--o-testo);font-size:.8rem}.cat-ind.tx button b{white-space:nowrap}",
+      ".cat-sq.nuda{background:none;border:0;padding-top:6px}.cat-tit .sc.em{font-size:1.3rem;text-align:center;line-height:1}",
+      ".cat-vuota{color:var(--o-tenue);font-size:.85rem;text-align:center;padding:8px 0 4px}",
+      ".cat-come{position:absolute;left:50%;bottom:-5%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:2px;padding:2px 5px;border-radius:99px;background:rgba(8,10,24,.92);border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 5px rgba(0,0,0,.5);pointer-events:none}",
+      ".cat-come svg{display:block;height:calc(var(--fw,80px)*.13);width:auto}.cat-come.due{padding:2px 4px}.cat-come.due svg{height:calc(var(--fw,80px)*.11)}",
+      ".cat-pkv{position:absolute;right:6%;top:5%;z-index:2;opacity:.95;line-height:0}.lb-vuoto .cat-pkv svg{position:static;display:block;height:calc(var(--fw,80px)*.2);width:auto;top:auto}",
+      ".cat .lb-vuoto .nm.due{white-space:normal;overflow-wrap:break-word;line-height:1.05;text-align:center}",
+      ".cat-voce{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;margin:0 0 6px;border-radius:14px;border:1px solid var(--o-filo);background:var(--o-carta);color:var(--o-testo);font:inherit;text-align:left}.cat-voce.on{border-color:rgba(242,194,48,.75);background:rgba(242,194,48,.12)}",
+      ".cat-voce .ic{font-size:1.3rem;width:28px;text-align:center}.cat-voce .tx{flex:1;min-width:0;display:flex;flex-direction:column}.cat-voce .tx small{color:var(--o-tenue);font-size:.76rem}.cat-voce .ok{font-weight:900;color:#ffd84a}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+  // ---- 📚 lo scaffale ----
+  function albScaffale2() {
+    var C = window.SGCuore, el = C.el, o = ALB.opz || {}, st = albStat();
+    libStile(); catStile(); catVia(); LIB.festa++; CAT.apre = false; libCaricaSuoni(["copertina"]);   // (il suono del cartone pronto prima del tocco)
+    var s = C.schermata({ icona: "📒", titolo: "Album", sotto: "Mini Asta", indietro: o.indietro || C.tornaHome });
+    s.classList.add("lb", "cat"); if (o.menu) s._menu = o.menu;
+    var su = el("div", { class: "lb-riga cat-riga" }); s._contenuto.appendChild(su);
+    su.appendChild(el("button", { class: "ind", text: "‹", "aria-label": "Indietro", onclick: function () { (o.indietro || C.tornaHome)(); } }));
+    su.appendChild(el("span", { class: "sc ic", text: "📒" })); su.appendChild(el("b", { text: "I tuoi album" }));
+    if (o.tabs) su.appendChild(el("button", { class: "tr", text: "🏆 Trofei", style: "margin-left:auto", onclick: function () { if (C.schermataSfide) C.schermataSfide(); } }));
+    var gr = el("div", { class: "cat-scaff" }); s._contenuto.appendChild(gr);
+    var stagioni = [null].concat(ELENCO_STAGIONI.slice().reverse()), tiles = [];
+    stagioni.forEach(function (id) {
+      var mie = st[chiaveAlbum(id)] || {}, npk = libPacchi(id), giocata = !id || Object.keys(mie).length > 0 || npk > 0;
+      var t = el("button", { class: "cat-cop" + (giocata ? "" : " spento"), "data-stag": id || "oggi", style: "--cs:" + copColore(id) });
+      if (ALB_IMG.copertina) t.appendChild(el("div", { class: "cat-img", style: "background-image:url(" + albImg(ALB_IMG.copertina === true ? "copertina" : ALB_IMG.copertina) + ")" }));
+      t.appendChild(el("div", { class: "cat-tinta" })); t.appendChild(el("div", { class: "cat-buio" }));
+      [0, 1, 2, 3, 4].forEach(function (i) { t.appendChild(el("div", { class: "cat-luce l" + i })); });
+      var bu = el("div", { class: "cat-bu" }); t.appendChild(bu);
+      t.appendChild(el("div", { class: "cat-an" }, [ el("small", { text: "SERIE A" }), el("b", { text: id || ALB_ANNO_OGGI }), id ? null : el("i", { text: "DI OGGI" }) ]));
+      var pc = el("span", { class: "cat-pc" }); t.appendChild(pc);
+      if (npk || libUltimo(id)) t.appendChild(el("span", { class: "cat-pk", text: "📦 " + (npk || "…") }));
+      t.addEventListener("click", function () { catApri(t, id); });
+      gr.appendChild(t); var x = { t: t, id: id, bu: bu, pc: pc, mie: mie, giocata: giocata }; tiles.push(x); catConto(x);
+    });
+    C.mostra(s); CAT.s = s;
+    function colonne() { gr.style.setProperty("--sc", gr.clientWidth >= 520 ? 3 : 2); }
+    colonne(); requestAnimationFrame(colonne);
+    // le copertine: prima quelle giocate (le stagioni arrivano una alla volta, come quando si gioca), poi le altre; un busto alla volta
+    var festa = LIB.festa, coda = tiles.filter(function (x) { return x.giocata; }).concat(tiles.filter(function (x) { return !x.giocata; }));
+    (function prossima() {
+      if (festa !== LIB.festa || !coda.length || !s.isConnected) return; var x = coda.shift();
+      caricaStagione(x.id, function (ok) { if (festa !== LIB.festa || !s.isConnected) return; if (ok) { catConto(x); catBusti(x, festa, prossima); } else prossima(); });
+    })();
+  }
+  function catConto(x) {   // «12 / 297» (🔒 sulle stagioni mai giocate)
+    var o = stagionePronta(x.id) ? albConta(albLista(x.id).tutte) : { p: Object.keys(x.mie).length, n: ALB_TOT[x.id] || 0 };
+    x.pc.textContent = (x.giocata ? "" : "🔒 ") + o.p + " / " + (o.n || "…");
+  }
+  function catBusti(x, festa, poi) {   // la foto di squadra piccola: la campione davanti in mezzo, la 2ª dietro alta, la 3ª e la 4ª ai lati (come la copertina grande)
+    var L = copLista(x.id), el = window.SGCuore.el; if (!L || !L.length) return poi();
+    var W = x.bu.clientWidth, H = x.bu.clientHeight; if (!W || !H) return poi();
+    var n = Math.min(4, L.length), w0 = Math.floor(Math.min(H / 1.52, W / 2.06)), w1 = Math.floor(w0 * 0.74), yC = H - w0, yS = Math.max(0, yC - w1 * 0.66), yL = Math.max(0, yC - w1 * 0.22), dx = Math.min(W / 2 - w1 / 2, w0 * 0.34 + w1 * 0.56);
+    var nodi = [];
+    for (var j = 0; j < n; j++) {
+      var w = j ? w1 : w0, cx = j === 2 ? W / 2 - dx : j === 3 ? W / 2 + dx : W / 2, y = j === 0 ? yC : j === 1 ? yS : yL;
+      var p = el("div", { class: "p c" + j, style: "left:" + Math.round(cx - w / 2) + "px;top:" + Math.round(y) + "px;width:" + w + "px;height:" + w + "px;z-index:" + (j === 0 ? 2 : j === 1 ? 0 : 1) }); x.bu.appendChild(p); nodi.push({ p: p, x: L[j], w: w });
+    }
+    var dopo = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 250 }); } : function (f) { setTimeout(f, 30); };
+    (function uno() {
+      if (festa !== LIB.festa || !x.t.isConnected) return; if (!nodi.length) return poi();
+      var q = nodi.shift(), cv = copBusto(x.id, q.x, q.w); if (cv) { cv.style.width = cv.style.height = ""; q.p.appendChild(cv); requestAnimationFrame(function () { cv.style.opacity = "1"; }); }
+      dopo(uno);
+    })();
+  }
+  // ---- 💡 il tocco: le luci si accendono in un attimo, poi il catalogo ----
+  function catApri(t, id) {
+    if (CAT.apre) return; CAT.apre = true; libCaricaSuoni(["copertina"]);
+    var buio = t.querySelector(".cat-buio"), luci = [].slice.call(t.querySelectorAll(".cat-luce")), festa = LIB.festa;
+    libSfoglia("copertina", 0.62, 0.55);   // (la vibrazione del tocco la fa già il cuore: è un tasto)
+    libTempo(620, function (k) {
+      buio.style.opacity = (0.6 * (1 - Math.min(1, k / 0.55))).toFixed(3);
+      luci.forEach(function (c, i) { var da = [0.02, 0.12, 0.2, 0.3, 0.36][i], v = Math.max(0, Math.min(1, (k - da) / 0.16)); c.style.opacity = v.toFixed(3); });
+      t.style.transform = "scale(" + (1 + 0.035 * Math.sin(Math.min(1, k) * Math.PI)).toFixed(4) + ")";
+    }).then(function () { if (festa !== LIB.festa) return; catalogo(id); });
+  }
+  // ---- 📒 il catalogo ----
+  // ⇅ ORDINA (29 nov 2026, il proprietario, come la collezione di Pokémon TCG Pocket: «griglia pulita, figurine grandi»): un tasto apre
+  //  un foglio dal basso con 5 ordini (si ricorda sul telefono, sg-alb-ordine): per squadra (di partenza), per ruolo, per rarità (con le
+  //  sezioni, il conto e l'indice in alto), per ordine di ottenimento e per numero di copie (solo la griglia). Accanto «Solo quelle che ho»
+  //  (sg-alb-solo). Il reparto completo (tutti i portieri…) fa la stessa festa della squadra completa: le ricompense le decide il proprietario.
+  var CAT_ORDINI = [
+    { k: "squadra", t: "Per squadra", b: "Squadra", ic: "🛡️", d: "Squadre in ordine alfabetico, dentro per ruolo e numero" },
+    { k: "ruolo", t: "Per ruolo", b: "Ruolo", ic: "🧤", d: "Portieri, difensori, centrocampisti, attaccanti" },
+    { k: "rarita", t: "Per rarità", b: "Rarità", ic: "💎", d: "Le speciali, poi oro, argento e bronzo" },
+    { k: "presa", t: "Per ordine di ottenimento", b: "Recenti", ic: "🕒", d: "Le più recenti in alto" },
+    { k: "copie", t: "Per numero di copie", b: "Copie", ic: "🔁", d: "Quelle con più copie in alto" }
+  ];
+  var CAT_RUOLI = { P: ["🧤", "Portieri", "Portieri completi!"], D: ["🛡️", "Difensori", "Difensori completi!"], C: ["⚙️", "Centrocampisti", "Centrocampisti completi!"], A: ["⚽", "Attaccanti", "Attaccanti completi!"] };
+  var CAT_MET = [["ex", "💎", "EX"], ["rara", "🟣", "RARA"], ["oro", "🥇", "Oro"], ["argento", "🥈", "Argento"], ["bronzo", "🥉", "Bronzo"]];
+  function catOrdine() { try { var o = localStorage.getItem("sg-alb-ordine"); if (CAT_ORDINI.some(function (x) { return x.k === o; })) return o; } catch (e) {} return "squadra"; }
+  function catSolo() { try { return localStorage.getItem("sg-alb-solo") === "1"; } catch (e) { return false; } }
+  function catMetDi(c) { return c.x && c.metFisso ? c.metFisso : c.met; }
+  // le sezioni secondo l'ordine: [{ k, ic, html, t, l, festa, nome }] (k = la chiave: la squadra, "ruolo:P", "met:oro"; senza testate in «presa» e «copie»)
+  function catSezioni(ab, stag, ordine) {
+    return conStag(stag, function () {
+      function mg(c) { var x = numeroMaglia(c).n; return x == null ? 1e4 : x; }
+      function perSq(a, b) { return a.squadra.localeCompare(b.squadra, "it") || ALB_RUOLI.indexOf(a.ruolo) - ALB_RUOLI.indexOf(b.ruolo) || mg(a) - mg(b) || a.nome.localeCompare(b.nome, "it"); }
+      function perRu(a, b) { return ALB_RUOLI.indexOf(a.ruolo) - ALB_RUOLI.indexOf(b.ruolo) || mg(a) - mg(b) || a.nome.localeCompare(b.nome, "it"); }
+      var tutte = ab.tutte.slice();
+      if (ordine === "ruolo") return ALB_RUOLI.map(function (r) { var R = CAT_RUOLI[r]; return { k: "ruolo:" + r, ic: R[0], t: R[1], nome: R[2], festa: true, l: tutte.filter(function (c) { return c.ruolo === r; }).sort(function (a, b) { return a.squadra.localeCompare(b.squadra, "it") || mg(a) - mg(b) || a.nome.localeCompare(b.nome, "it"); }) }; });
+      if (ordine === "rarita") return CAT_MET.map(function (m) { return { k: "met:" + m[0], ic: m[1], t: m[2], l: tutte.filter(function (c) { return catMetDi(c) === m[0]; }).sort(perSq) }; }).filter(function (s) { return s.l.length; });
+      if (ordine === "presa") return [{ k: "tutte", l: tutte.sort(function (a, b) { var ta = a.x ? +a.x[18] || 0 : -1, tb = b.x ? +b.x[18] || 0 : -1; return tb - ta || perSq(a, b); }) }];
+      if (ordine === "copie") return [{ k: "tutte", l: tutte.sort(function (a, b) { return albCopie(b.x) - albCopie(a.x) || perSq(a, b); }) }];
+      var per = {}, ord = ab.squadre.slice();   // (per squadra: anche chi è arrivato dopo, al suo ruolo e numero: niente posti vuoti)
+      tutte.forEach(function (c) { if (!per[c.squadra]) { per[c.squadra] = []; if (ord.indexOf(c.squadra) < 0) ord.push(c.squadra); } per[c.squadra].push(c); });
+      return ord.filter(function (sq) { return per[sq]; }).sort(function (a, b) { return a.localeCompare(b, "it"); }).map(function (sq) { return { k: sq, sq: sq, t: sq, festa: true, l: per[sq].sort(perRu) }; });
+    });
+  }
+  function catalogo(stag, sq) {
+    albPronta(stag, function () {
+      var C = window.SGCuore, el = C.el, o = ALB.opz || {}, ordine = catOrdine(), solo = catSolo();
+      libStile(); catStile(); catVia(); LIB.festa++; CAT.apre = false; CAT.ordine = ordine;
+      var ab = albLista(stag), gr = catSezioni(ab, stag, ordine), per = {}; gr.forEach(function (g) { per[g.k] = g.l; });
+      ALB.stag = LIB.stag = stag; LIB.ab = { squadre: gr.map(function (g) { return g.k; }), per: per, tutte: ab.tutte, agg: [], colori: ab.colori };
+      LIB.viste = libViste(stag, LIB.ab); LIB.su = null; LIB.giro = null; LIB.pag = []; LIB.nodi = {}; LIB.coda = []; LIB.trascinato = false; LIB.perRuolo = ordine !== "squadra"; LIB.cat = true;
+      if (!LIB.viste.r) { LIB.viste.r = 1; ALB_RUOLI.forEach(function (r) { var l = ab.tutte.filter(function (c) { return c.ruolo === r; }), oc = albConta(l); if (oc.n && oc.p === oc.n) LIB.viste.c["ruolo:" + r] = 1; }); libSalvaViste(); }   // (i reparti già completi prima di oggi non fanno festa)
+      var s = C.schermata({ icona: "📒", titolo: "Album", sotto: "Mini Asta · " + albNome(stag), indietro: albScaffale2 });
+      s.classList.add("lb", "cat"); if (o.menu) s._menu = o.menu;
+      var su = el("div", { class: "lb-riga cat-riga" }); s._contenuto.appendChild(su);
+      su.appendChild(el("button", { class: "ind", text: "‹", "aria-label": "Tutti gli album", onclick: function () { albScaffale2(); } }));
+      var tb = el("b", { text: stag || ALB_ANNO_OGGI }); su.appendChild(tb); su.appendChild(libConto(ab.tutte, true));
+      var npk = libPacchi(stag) || (libUltimo(stag) ? "…" : 0);
+      if (npk) su.appendChild(el("button", { class: "pkb", text: "📦 " + npk, "aria-label": "Apri i pacchetti", onclick: function () { libPacchetti(); } }));
+      requestAnimationFrame(function () { libTitoloIntero(tb); });
+      var od = CAT_ORDINI.filter(function (x) { return x.k === ordine; })[0];
+      var sw = el("button", { class: "cat-solo" + (solo ? " on" : ""), role: "switch", "aria-checked": solo ? "true" : "false", onclick: function () { try { localStorage.setItem("sg-alb-solo", solo ? "0" : "1"); } catch (e) {} catalogo(stag); } }, [ el("span", { class: "t", text: "Solo quelle che ho" }), el("i") ]);
+      s._contenuto.appendChild(el("div", { class: "cat-barra" }, [ el("button", { class: "cat-ord", onclick: catFoglioOrdina }, [ el("span", { class: "ic", text: "⇅" }), el("b", { text: od.b }), el("span", { class: "fr", text: "▾" }) ]), sw ]));
+      var conInd = ordine === "squadra" || ordine === "ruolo" || ordine === "rarita", ind = el("div", { class: "cat-ind" + (ordine === "squadra" ? "" : " tx") }); if (conInd) s._contenuto.appendChild(ind);
+      var vista = el("div", { class: "cat-vista" }), lista = el("div", { class: "cat-lista" + (solo ? " solo" : "") }), palco = el("div", { class: "cat-palco" }); vista.appendChild(lista); vista.appendChild(palco); s._contenuto.appendChild(vista);
+      CAT.s = s; CAT.lista = lista; CAT.palco = palco; CAT.ind = ind; LIB.scena = lista; LIB.s = s;
+      var tinta = SF() && SF().rgba ? SF().rgba : null, oro = "rgba(242,194,48,.3)";
+      gr.forEach(function (g, i) {
+        var oc = albConta(g.l), vis = solo ? g.l.filter(function (c) { return c.x; }) : g.l, col = g.sq ? ((ab.colori || {})[g.sq] || ["#334", "#889"]) : null;
+        var sez = el("section", { class: "cat-sq" + (g.t ? "" : " nuda") + (g.festa && oc.n && oc.p === oc.n && !libNuove(g.l).length ? " completa" : ""), style: "--sqc:" + (col ? (tinta ? tinta(col[0], 0.42) : col[0]) : oro) });
+        sez.__sq = g.k; sez.__lista = g.l; sez.__vis = vis; sez.__festa = !!g.festa; sez.__nome = g.sq ? null : g.nome; sez.__palco = function () { return palco; };
+        if (g.t) sez.appendChild(el("div", { class: "cat-tit" }, [ g.sq ? el("span", { class: "sc", html: libScudetto(g.sq, g.l) }) : el("span", { class: "sc em", text: g.ic }), el("b", { text: g.t }), libConto(g.l, true) ]));
+        var grg = libGriglia(vis); sez.appendChild(grg); if (!vis.length) sez.appendChild(el("div", { class: "cat-vuota", text: "Ancora nessuna" }));
+        if (ordine === "copie") [].forEach.call(grg.querySelectorAll(".lb-cas"), function (b) { var cp = albCopie(b.__c.x); if (cp === 1) { var f = b.querySelector(".lb-fig"); if (f) f.appendChild(el("span", { class: "lb-copie", text: "×1" })); } });
+        lista.appendChild(sez); CAT.sez.push(sez);
+        if (conInd) ind.appendChild(g.sq ? el("button", { "data-sq": g.k, "aria-label": g.t, html: libScudetto(g.sq, g.l), onclick: function () { catSalta(i); } }) : el("button", { "data-sq": g.k, onclick: function () { catSalta(i); } }, [ el("span", { text: g.ic }), el("b", { text: g.t }) ]));
+      });
+      catNuove(); C.mostra(s);
+      catMisura(); catNomi();
+      CAT.vicino = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var x = e.target, j = CAT.coda.indexOf(x); if (e.isIntersecting) { if (!x.__ok && j < 0) CAT.coda.push(x); } else if (j >= 0) CAT.coda.splice(j, 1); });
+        if (CAT.coda.length && !CAT.raf) CAT.raf = requestAnimationFrame(catFigura);
+      }, { root: lista, rootMargin: "320px 0px" });
+      CAT.lontano = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && e.target.__ok) catLibera(e.target); }); }, { root: lista, rootMargin: "1600px 0px" });
+      [].forEach.call(lista.querySelectorAll(".lb-fig"), catOsserva);
+      var giro = false;
+      lista.addEventListener("scroll", function () {
+        var ora = performance.now(), dy = Math.abs(lista.scrollTop - (CAT.yScroll == null ? lista.scrollTop : CAT.yScroll)), dt = Math.max(8, ora - (CAT.tScroll || ora - 16));
+        CAT.vel = 0.6 * (CAT.vel || 0) + 0.4 * (dy / dt * 1000); CAT.yScroll = lista.scrollTop; CAT.tScroll = ora;   // (quanto corre la lista, in px al secondo)
+        if (!giro) { giro = true; requestAnimationFrame(function () { giro = false; catAttiva(); }); }
+        clearTimeout(CAT.fermo); CAT.fermo = setTimeout(catFermo, 240);
+      }, { passive: true });
+      if (sq) { var k = gr.map(function (g) { return g.k; }).indexOf(sq); if (k >= 0) catSalta(k, true); }
+      catAttiva(); clearTimeout(CAT.fermo); CAT.fermo = setTimeout(catFermo, 420);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (CAT.lista === lista) { catMisura(); catNomi(); } });
+    });
+  }
+  function catFoglioOrdina() {   // ⇅ il foglio dal basso con gli ordini
+    var el = window.SGCuore.el, ora = catOrdine(), vec = document.querySelector(".alb-velo"); if (vec) vec.remove();
+    var velo = el("div", { class: "alb-velo", onclick: function (e) { if (e.target === velo) velo.remove(); } }, [ el("div", { class: "alb-foglio cat-ordina" }, [
+      el("button", { class: "chiudi", text: "✕", "aria-label": "Chiudi", onclick: function () { velo.remove(); } }), el("div", { class: "alb-sk-tit", style: "text-align:left;margin:2px 0 12px", text: "Ordina" })
+    ].concat(CAT_ORDINI.map(function (x) { return el("button", { class: "cat-voce" + (x.k === ora ? " on" : ""), onclick: function () { velo.remove(); if (x.k === ora) return; try { localStorage.setItem("sg-alb-ordine", x.k); } catch (e) {} catalogo(LIB.stag); } }, [ el("span", { class: "ic", text: x.ic }), el("span", { class: "tx" }, [ el("b", { text: x.t }), el("small", { text: x.d }) ]), el("span", { class: "ok", text: x.k === ora ? "✓" : "" }) ]); }))) ]);
+    document.body.appendChild(velo);
+  }
+  function catMisura() {   // 4 figurine per riga su tutti i telefoni in verticale (6 col telefono girato o sullo schermo largo), 8 px tra una e l'altra; l'altezza vera di ogni sezione (per quelle non disegnate)
+    var L = CAT.lista; if (!L || !L.isConnected) return;
+    var W = L.clientWidth - 4 - 12 - 2, col = W >= 520 ? 6 : 4, gap = 8, fw = Math.max(44, Math.floor((W - gap * (col - 1)) / col));
+    CAT.col = col; CAT.fw = fw; CAT.gap = gap; L.style.setProperty("--col", col); L.style.setProperty("--fw", fw + "px"); L.style.setProperty("--gap", gap + "px");
+    CAT.sez.forEach(function (sez) { var n = sez.__vis.length, r = Math.ceil(n / col), h = (sez.classList.contains("nuda") ? 6 : 46) + (r ? r * fw * 1.36 + (r - 1) * gap : 34) + 12 + 2; sez.style.containIntrinsicSize = "auto " + Math.round(h) + "px"; });
+  }
+  var CAT_MISURA = null;
+  function catNomi() {   // ✍️ il nome sulle sagome sempre intero: se non ci sta si rimpicciolisce (mai «…»); misurato col carattere vero, una volta per nome
+    var L = CAT.lista; if (!L) return; var nm = L.querySelector(".lb-vuoto .nm"); if (!nm) return;
+    var cs = getComputedStyle(nm), px = CAT.fw * 0.118 + 2, spazio = Math.max(20, CAT.fw - 9), tutte = L.querySelectorAll(".lb-vuoto .nm");
+    var m = document.createElement("div"); m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:" + cs.fontFamily + ";font-weight:" + cs.fontWeight + ";font-size:" + px + "px;letter-spacing:" + cs.letterSpacing;
+    var parti = [];   // (per ogni nome: tutto, e la parola più lunga, che su due righe deve stare intera)
+    [].forEach.call(tutte, function (n) { var t = n.textContent, pz = t.replace(/([\s-])/g, "$1\u0001").split("\u0001").filter(Boolean); parti.push(pz.length); [t].concat(pz).forEach(function (x) { var sp = document.createElement("span"); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; sp.textContent = x.trim(); m.appendChild(sp); }); });
+    document.body.appendChild(m); var w = [].map.call(m.children, function (sp) { return sp.offsetWidth; }); m.remove();   // (una misura sola per tutti i nomi)
+    var k = 0;
+    [].forEach.call(tutte, function (n, i) {
+      var tw = w[k], lw = 0; for (var j = 1; j <= parti[i]; j++) lw = Math.max(lw, w[k + j]); k += parti[i] + 1;
+      n.classList.remove("due"); n.style.textOverflow = "clip";
+      if (tw <= spazio) { n.style.fontSize = ""; return; }
+      var uno = px * spazio / tw;
+      if (uno >= px * 0.8 || parti[i] < 2) { n.style.fontSize = Math.max(6, Math.floor(uno * 10) / 10) + "px"; return; }   // (poco più lungo, o una parola sola: più piccolo su una riga)
+      n.classList.add("due"); n.style.fontSize = Math.floor(Math.min(px, px * spazio / lw, px * spazio * 1.85 / tw) * 10) / 10 + "px";   // (su due righe)
+    });
+  }
+  function catVia() {   // (il catalogo di prima: niente osservatori né timer che restano)
+    if (CAT.vicino) CAT.vicino.disconnect(); if (CAT.lontano) CAT.lontano.disconnect(); CAT.vicino = CAT.lontano = null;
+    if (CAT.raf) cancelAnimationFrame(CAT.raf); CAT.raf = 0; clearTimeout(CAT.fermo); CAT.coda = []; CAT.sez = []; CAT.lista = null; CAT.festeggia = false;
+  }
+  function catOsserva(x) { if (CAT.vicino) CAT.vicino.observe(x); if (CAT.lontano) CAT.lontano.observe(x); }
+  function catFigura() {   // una figurina per fotogramma, solo quelle vicine allo schermo; mentre la lista CORRE (il dito che la lancia) si aspetta:
+    //  il telefono pensa solo a scorrere, le figurine arrivano appena rallenta (misurato col computer rallentato ×4: D:/SG-album-prove/catalogo/misura.js)
+    CAT.raf = 0; var x = null;
+    if (performance.now() - (CAT.tScroll || 0) < 110 && (CAT.vel || 0) > 700) { CAT.raf = requestAnimationFrame(catFigura); return; }
+    while (CAT.coda.length && !x) { var y = CAT.coda.shift(); if (y.isConnected && !y.__ok) x = y; }
+    if (x) {
+      var cas = x.parentNode, c = cas && cas.__c, w = Math.max(40, CAT.fw || Math.round(cas.clientWidth || 80));
+      try { var src = c && conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
+      x.__ok = true; libLc(x);
+    }
+    if (CAT.coda.length) CAT.raf = requestAnimationFrame(catFigura);
+  }
+  function catLibera(x) {   // lontana dallo schermo: la foto si butta (300 figurine disegnate sarebbero troppa memoria); torna quando ti avvicini
+    var cv = x.querySelector("canvas"); if (!cv) return; cv.remove(); x.__ok = false;
+    if (!x.querySelector(".alb-attesa")) x.insertBefore(window.SGCuore.el("div", { class: "alb-attesa" }), x.firstChild);
+  }
+  function catSalta(i, subito) {   // 🛡 il tocco su uno scudetto: dritto a quella squadra
+    var sez = CAT.sez[i], L = CAT.lista; if (!sez || !L) return;
+    L.scrollTop = Math.max(0, sez.offsetTop - 6); catAttiva();
+    var n = 0; (function ancora() { if (++n > 6 || !L.isConnected) return; requestAnimationFrame(function () { var y = Math.max(0, sez.offsetTop - 6); if (Math.abs(L.scrollTop - y) > 1) L.scrollTop = y; ancora(); }); })();   // (le squadre sopra, appena disegnate, possono cambiare un poco di altezza: si ricorregge)
+    if (!subito) { sez.classList.remove("cat-salta"); void sez.offsetWidth; sez.classList.add("cat-salta"); }
+  }
+  function catAttiva() {   // lo scudetto della squadra che stai guardando si accende (e la fila lo tiene in vista)
+    var L = CAT.lista; if (!L || !CAT.sez.length) return;
+    var y = L.scrollTop + Math.min(120, L.clientHeight * 0.3), j = 0;
+    for (var i = 0; i < CAT.sez.length; i++) { if (CAT.sez[i].offsetTop <= y) j = i; else break; }
+    if (L.scrollTop + L.clientHeight >= L.scrollHeight - 4) j = CAT.sez.length - 1;   // (in fondo: l'ultima)
+    if (j === CAT.att) return; CAT.att = j;
+    var bs = CAT.ind.children; for (var k = 0; k < bs.length; k++) bs[k].classList.toggle("on", k === j);
+    var b = bs[j]; if (b) { var a = b.offsetLeft - (CAT.ind.clientWidth - b.offsetWidth) / 2; try { CAT.ind.scrollTo({ left: a, behavior: "smooth" }); } catch (e) { CAT.ind.scrollLeft = a; } }
+  }
+  function catNuove() {   // «NUOVO» sulle squadre con figurine nuove (e lo scudetto d'oro se la squadra è completa)
+    if (!CAT.ind) return; var el = window.SGCuore.el;
+    [].forEach.call(CAT.ind.children, function (b, i) {
+      var sez = CAT.sez[i]; if (!sez) return; var nu = libNuove(sez.__lista).length, v = b.querySelector(".cat-nuovo");
+      if (nu && !v) b.appendChild(el("span", { class: "cat-nuovo", text: "NUOVO" })); else if (!nu && v) v.remove();
+    });
+  }
+  function catDaFare(sez) {   // c'è qualcosa da festeggiare in questa squadra? (figurine nuove, un metallo salito, la squadra appena completa)
+    var l = sez.__lista; if (libNuove(l).length) return true;
+    if (l.some(function (c) { return c.x && LIB.viste.f[c.id] && LIB.viste.m[c.id] != null && LIB.viste.m[c.id] < c.metPreso; })) return true;
+    var o = albConta(l); return sez.__festa && o.n && o.p === o.n && !LIB.viste.c[sez.__sq];
+  }
+  function catFermo() {   // a lista ferma: le squadre che si vedono festeggiano (il volo, il metallo che sale, la squadra completa); intanto non si scorre
+    var L = CAT.lista; if (!L || !L.isConnected || CAT.festeggia || LIB.pk) return;
+    var su = L.scrollTop, giu = su + L.clientHeight, festa = LIB.festa;
+    var da = CAT.sez.filter(function (s) { return s.offsetTop < giu - 50 && s.offsetTop + s.offsetHeight > su + 50 && catDaFare(s); });
+    if (!da.length) return;
+    CAT.festeggia = true; L.style.overflowY = "hidden";
+    var p = Promise.resolve(); da.forEach(function (sez) { p = p.then(function () { if (festa !== LIB.festa) return; return libFesteggia(sez).then(function () { var oc = albConta(sez.__lista); if (sez.__festa && oc.n && oc.p === oc.n) sez.classList.add("completa"); }); }); });
+    function fine() { CAT.festeggia = false; if (L.isConnected) L.style.overflowY = ""; if (festa === LIB.festa) { catNuove(); [].forEach.call(CAT.ind.children, function (b, i) { var sez = CAT.sez[i]; if (sez && CAT.ordine === "squadra" && sez.classList.contains("completa") && window.SG_SCUDETTI) { var on = b.classList.contains("on"), n = b.querySelector(".cat-nuovo"); b.innerHTML = libScudetto(sez.__sq, sez.__lista); if (n) b.appendChild(n); b.classList.toggle("on", on); } }); } }
+    p.then(fine, fine);
+  }
+  window.addEventListener("resize", function () { if (CAT.lista && CAT.lista.isConnected) { catMisura(); CAT.att = -1; catAttiva(); } });
   // la scheda «con te» (scelta C): i numeri di questa stagione e, se l'hai preso in più stagioni, il riquadro «In tutte le stagioni»
   function albScheda(c) {
     var C = window.SGCuore, el = C.el, vec = document.querySelector(".alb-velo"); if (vec) vec.remove();
@@ -14739,7 +15069,7 @@
   function escA(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   giocoFanta.album = apriAlbum;   // (lo usa la pagina dei Trofei: SGCuore.apriAlbum)
   giocoFanta.libro = function () { return LIB; };   // (per le prove: lo stato del libro)
-  giocoFanta.provaAlbum = { suoni: LIB_SUONI, prendi: libPrendi, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
+  giocoFanta.provaAlbum = { suoni: LIB_SUONI, prendi: libPrendi, cat: CAT, segnaViste: function (stag, ids) { var tutte = {}; try { tutte = JSON.parse(localStorage.getItem(libChiaveViste()) || "{}") || {}; } catch (e) {} var v = tutte[chiaveStag(stag)]; if (!v) return false; ids.forEach(function (id) { v.f[id] = 1; v.m[id] = 0; }); localStorage.setItem(libChiaveViste(), JSON.stringify(tutte)); return true; }, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,
     ovrSq: function (sq) { return overallSquadra(sq); } };   // (per le foto: 16 = 4×4, 15 = 3×5)   // (per le prove: il tetto del giorno)
 

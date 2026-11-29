@@ -1,17 +1,17 @@
 // PROVE DELL'ALBUM DELLE FIGURINE DELLA MINI ASTA (27 nov 2026; scelte del proprietario in D:/SG-album-prove/LEGGIMI.md).
 // Uso (dopo copione-prova.js): await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-album.js"); await COPIONE.prova("al1")
-// Con Edge invisibile: prova.js --porta 8998 --carica preferiti/asta.js,preferiti/asta-album.js --prova al1,al2,al3,al4,al5,al6,al7,al8,al9
+// Con Edge invisibile: prova.js --porta 8998 --carica preferiti/asta.js,preferiti/asta-album.js --prova al1,al2,al3,al4,al5,al6,al7,al8,al9,al10,al11,al12
 //
 // pkP(stat): i pacchi dell'ultimo aperto (dal 29 nov 2026 un testo JSON: il Firestore vero non accetta liste dentro liste)
 // al1 La partita online di tf1 (preferiti/asta-trofei.js: in 3 + Bea che guarda col link) guardando anche l'album: i numeri «con te»
-//     (stat.astafanta.al_oggi.<calciatore>) si salvano SOLO sul podio, una volta, uno per calciatore della rosa (18 numeri: dal 28 nov 2026 anche il metallo preso e i pacchetti; una partita,
+//     (stat.astafanta.al_oggi.<calciatore>) si salvano SOLO sul podio, una volta, uno per calciatore della rosa (19 numeri: dal 28 nov 2026 anche il metallo preso e i pacchetti, dal 29 nov quando l'hai presa; una partita,
 //     comprato all'asta o d'ufficio, i d'ufficio quanti dice il gioco); 📦 +1 pacchetto sul podio (pk.oggi); Bea niente; dopo il podio l'avviso «📒 Nell'album».
-// al2 (il libro, 28 nov 2026, novità v463) Dai Trofei la copertina («3 / N figurine»), l'indice sul campo coi 20 scudetti, le due pagine
-//     dell'Inter (1ª portieri e difensori, 2ª con le 3 prese e le sagome, tutto dentro la pagina), la scheda «con te» (Martinez L., Barella
-//     in due stagioni), il fumetto di chi manca, ‹ indietro, lo scaffale dalla copertina, la 2017-18; la prima volta niente voli; la riga
-//     «Il tuo album» nella prima schermata della Mini Asta; niente scorre di lato.
-// al3 (il libro) La figurina nuova vola una volta sola e la squadra appena completa (il Lecce) si accende; «+1» nell'indice; il dito
-//     sfoglia avanti e indietro (il tiro corto torna); col telefono girato le due pagine affiancate.
+// al2 (lo scaffale e il catalogo, 29 nov 2026) Dai Trofei SUBITO lo scaffale (12 album dal più recente, il conto, le mai giocate spente),
+//     il catalogo (20 squadre, 20 scudetti, 4 per riga), l'Inter in ordine senza posti vuoti, i simbolini di come l'hai presa, niente scritte
+//     piccole nella griglia, la scheda «con te» senza prezzi (Martinez L., Barella in due stagioni), il fumetto di chi manca, «Ordina» (ruolo,
+//     rarità, ottenimento, copie: si ricorda), «Solo quelle che ho», ‹ allo scaffale, la 2017-18; la riga «Il tuo album» della Mini Asta.
+// al3 (il catalogo) La figurina nuova vola una volta sola, «NUOVO» sull'indice, la squadra appena completa (il Lecce) fa festa e prende la
+//     cornice d'oro; il reparto completo («Portieri completi!»); col telefono girato 6 per riga, dritto 4.
 // al5 (i pacchetti, 29 nov 2026) i due tasti, si striscia (un tocco non basta), 3 carte salvate PRIMA dell'animazione, il mazzetto si gira
 //     e si butta, il riassunto; «Aprili tutti» con 60 pacchetti (al massimo 6 in fila, un tocco salta alla fine, il nastro, il riassunto);
 //     l'ordine a caso (la migliore al 1°, 2° o 3° posto); i doppioni ×4 e il filtro; il metallo preso resta, quando sale «⬆ Oro!».
@@ -19,12 +19,14 @@
 // al7 la pagina si ricarica a metà apertura: riaprendo lo stesso pacchetto, niente perso né rimescolato.
 // al8 due telefoni con lo stesso profilo aprono insieme: nessun pacchetto aperto due volte né perso (la scrittura sicura).
 // al9 il tetto del giorno (10), poi «torna domani».
-// al4 (l'album fisso) L'ordine per ruolo e numero di maglia; chi esce dal listone resta al suo posto («💎 Introvabile» se preso,
-//     «📦 Solo nei pacchetti» se no, e non conta più nel totale); chi entra dopo va negli «🆕 Aggiornamenti» col numero dopo l'ultimo;
-//     la città di una squadra presa da un file (carte/album/citta/<Squadra>.webp; qui l'immagine di prova in album/citta-prova/).
+// al4 (l'album fisso) L'ordine per ruolo e numero di maglia; chi esce dal listone resta al suo posto (la scatolina 📦 sulla sagoma se non
+//     l'hai); chi entra dopo sta tra quelli del suo ruolo nel catalogo (il numero resta un'etichetta); niente «Aggiornamenti» in fondo.
+// al10 lo scaffale su 360x640 e 360x780: scritte dentro e intere, i 4 calciatori di ogni copertina visibili, il tocco apre in meno di 1 s.
+// al11 il suono: solo il cartone della copertina (una vibrazione al tocco); scorrendo niente.
+// al12 il pacchetto che va al Firestore vero: niente liste dentro le liste.
 (function () {
-  function pkP(st) { var p = st && st.pkUltimo && st.pkUltimo.p; return typeof p === "string" ? JSON.parse(p) : (p || []); }
   "use strict";
+  function pkP(st) { var p = st && st.pkUltimo && st.pkUltimo.p; return typeof p === "string" ? JSON.parse(p) : (p || []); }
   var W = window, A = COPIONE.aiuti, no = A.no;
   function q(w, s) { return w.document.querySelector(s); }
   function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
@@ -52,7 +54,8 @@
         l.forEach(function (s) {
           if (!s.podio) no(n + ": album salvato prima del podio (" + s.k + ")");
           if (!/^al_oggi\.(fc\d+|k[A-Za-z]+)$/.test(s.k)) no(n + ": chiave strana " + s.k);
-          if (!s.x || s.x.length !== 18) no(n + ": la voce " + s.k + " non ha 18 numeri");
+          if (!s.x || s.x.length !== 19) no(n + ": la voce " + s.k + " non ha 19 numeri");
+          else if (!(s.x[18] > 0)) no(n + ": la voce " + s.k + " non dice quando l'hai presa (x[18])");
           else if ([0, 1, 2].indexOf(s.x[16]) < 0 || s.x[17] !== 0) no(n + ": la voce " + s.k + " ha metallo/pacchetti " + s.x[16] + "/" + s.x[17]);
           else { if (s.x[6] !== 1) no(n + ": " + s.k + " partite " + s.x[6]); if (s.x[0] + s.x[4] + s.x[5] !== 1) no(n + ": " + s.k + " comprato/ufficio/scambio " + s.x.slice(0, 6)); if (s.x[0] && (s.x[2] !== s.x[1] || s.x[3] !== s.x[1])) no(n + ": " + s.k + " prezzo più basso e più alto sbagliati " + s.x.slice(0, 4)); }
         });
@@ -71,17 +74,23 @@
   } });
 
 
-  // (28 nov 2026, novità v463: l'album è un LIBRO da sfogliare; al2 riscritta, al3 nuova)
-  function vista(w) { return qa(w, ".lb-scena > .lb-foglio").filter(function (f) { return f.style.visibility === "visible" && !f.style.transform; })[0] || null; }
-  function sqVista(w) { var f = vista(w); return f ? (f.__sq ? f.__sq + " " + f.__pag : (f.classList.contains("lb-ind") ? "indice" : "?")) : "niente"; }
-  async function apriCopertina(P) {
-    var r = q(P, ".lb-cop").getBoundingClientRect();
-    q(P, ".lb-cop").dispatchEvent(new P.MouseEvent("click", { bubbles: true, clientX: r.left + r.width / 2, clientY: r.bottom - 30 }));
-    if (!await W.aspetta(function () { return !q(P, ".lb-cop") && sqVista(P) === "indice"; }, 8000)) no("la copertina non si apre sull'indice (" + sqVista(P) + ")");
+  // (29 nov 2026: l'album è lo SCAFFALE con tutte le copertine e il CATALOGO che scorre; al2, al3, al4, al10, al11 riscritte; il libro a pagine è spento)
+  function album(P) { return P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0].provaAlbum; }
+  async function apriScaffale(P) { P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".cat-scaff .cat-cop"); }, 20000)) no("lo scaffale non arriva"); }
+  async function apriCatalogo(P, stag) {
+    if (!q(P, ".cat-scaff")) await apriScaffale(P);
+    var t = q(P, ".cat-cop[data-stag='" + (stag || "oggi") + "']"); if (!t) no("sullo scaffale manca la " + (stag || "oggi")); t.click();
+    if (!await W.aspetta(function () { return q(P, ".cat-lista .cat-sq") && !album(P).cat.apre; }, 20000)) no("il catalogo " + (stag || "oggi") + " non arriva");
+    await W.dorme(300);
   }
-  function libro(P) { var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0]; return g && g.libro ? g.libro() : {}; }
-  function fermo(P, voluto) { return sqVista(P) === voluto && !libro(P).giro && !P.document.querySelector(".lb-vola"); }
-  async function vai(P, sel, voluto) { var b = q(P, sel); if (!b) no("non trovo " + sel); b.click(); if (!await W.aspetta(function () { return fermo(P, voluto); }, 8000)) no("dopo " + sel + " si vede «" + sqVista(P) + "» (voluto «" + voluto + "»)"); await W.dorme(300); }
+  function sezione(P, k) { return qa(P, ".cat-sq").filter(function (s) { return s.__sq === k; })[0] || null; }
+  async function salta(P, k) { var b = q(P, ".cat-ind button[data-sq='" + k + "']"); if (!b) no("nell'indice manca " + k); b.click(); await W.dorme(500); }
+  function carta(P, k, nome) { var s = sezione(P, k); return s ? [].filter.call(s.querySelectorAll(".lb-cas"), function (b) { return b.__c.nome === nome; })[0] || null : null; }
+  async function ordina(P, k) {
+    q(P, ".cat-ord").click(); await W.dorme(250); var v = qa(P, ".cat-voce"), i = ["squadra", "ruolo", "rarita", "presa", "copie"].indexOf(k); if (v.length !== 5) no("il foglio «Ordina» ha " + v.length + " voci");
+    v[i].click(); if (!await W.aspetta(function () { return album(P).cat.ordine === k && q(P, ".cat-lista .cat-sq"); }, 8000)) no("l'ordine «" + k + "» non arriva"); await W.dorme(300);
+  }
+  function senzaScelte(P) { try { P.localStorage.removeItem("sg-alb-ordine"); P.localStorage.removeItem("sg-alb-solo"); } catch (e) {} }
   function datiFinti(P) {
     var ids = P.SG_FANTA_IDS; function id(k) { return "fc" + ids[k]; }
     var st = { al_oggi: {}, al_201718: {} };
@@ -93,184 +102,178 @@
   }
   function pulisciViste(P) { Object.keys(P.localStorage).filter(function (k) { return /^sg-alb-viste/.test(k); }).forEach(function (k) { P.localStorage.removeItem(k); }); }
 
-  COPIONE.aggiungi("al2", { nome: "Album (il libro): dai Trofei la copertina, l'indice sul campo, le due pagine dell'Inter, la scheda «con te», chi manca, lo scaffale e la 2017-18", fai: async function () {
+  COPIONE.aggiungi("al2", { nome: "Album: dai Trofei lo scaffale con tutte le copertine, il catalogo che scorre (4 per riga, l'indice degli scudetti), l'Inter in ordine, la scheda, chi manca, «Ordina» e «Solo quelle che ho», la 2017-18", fai: async function () {
     var x = [], stat = {};
     W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
     try {
       var P = await W.apriTel("Paky", { x: 0 });
       if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; stat.al_201718 = d.st.al_201718; pulisciViste(P);
+      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; stat.al_201718 = d.st.al_201718; pulisciViste(P); senzaScelte(P);
       // 1. la prima schermata della Mini Asta: «📒 Il tuo album · 3 figurine»
       var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0]; P.SGCuore.schermataModo(g); await W.dorme(300);
       if (!/Il tuo album/.test(testo(P, ".alb-entra")) || !/3 figurine/.test(testo(P, ".alb-entra"))) no("nella prima schermata della Mini Asta: «" + testo(P, ".alb-entra") + "»");
-      // 2. dai Trofei: le linguette, poi la copertina
+      // 2. dai Trofei: le linguette, poi SUBITO lo scaffale (dal più recente al più vecchio, le stagioni mai giocate spente)
       P.SGCuore.schermataSfide(); await W.dorme(300);
       var tab = qa(P, ".alb-tab button"); if (tab.length !== 2 || !/Trofei/.test(tab[0].textContent) || !/Album/.test(tab[1].textContent)) no("non ci sono le linguette «Trofei · Album»");
-      tab[1].click();
-      if (!await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 20000)) no("la copertina non arriva (" + testo(P, ".schermata h1") + ")");
-      if (!/^3 \/ \d{3} figurine$/.test(testo(P, ".lb-cop .pc"))) no("la copertina dice «" + testo(P, ".lb-cop .pc") + "»");
-      if (q(P, ".schermata.lb .alb-tab") || !/Album/.test(testo(P, ".lb-riga")) || !q(P, ".lb-riga .tr")) no("in cima all'album non c'è la riga sottile «‹ Album … 🏆 Trofei» (o ci sono ancora le linguette): «" + testo(P, ".lb-riga") + "»");
-      x.push("copertina «" + testo(P, ".lb-cop .pc") + "»");
-      await apriCopertina(P);
-      var sq = qa(P, ".lb-ig button[data-sq]"); if (sq.length !== 20) no("squadre nell'indice " + sq.length);
-      if (!/^3 \/ \d{3}$/.test(testo(P, ".lb-ind .lb-it .n"))) no("l'indice dice «" + testo(P, ".lb-ind .lb-it .n") + "»");
-      if (!q(P, ".lb-ig .scudetto")) no("niente scudetti nell'indice");
-      if (q(P, ".lb-ig .nuove")) no("la prima volta l'indice segna figurine «nuove»");
-      x.push("indice: " + sq.length + " squadre, «" + testo(P, ".lb-ind .lb-it .n") + "»");
-      // 3. l'Inter: due pagine da 16 posti (4×4), la rosa in ordine di ruolo e maglia, poi i posti liberi; in cima «‹ 🛡 Inter 3 / 21»
-      await vai(P, ".lb-ig button[data-sq=Inter]", "Inter 1");
-      var f1 = vista(P); if (f1.querySelectorAll(".lb-cas").length !== 16) no("la 1ª pagina dell'Inter ha " + f1.querySelectorAll(".lb-cas").length + " posti (voluti 16)");
-      if (f1.querySelectorAll(".lb-fig").length) no("nella 1ª pagina dell'Inter ci sono figurine (Martinez L., Barella e Thuram sono dal 17° posto)");
-      if (!f1.querySelector(".lb-sf") || !q(P, ".lb-riga .scudetto") || !/Inter/.test(testo(P, ".lb-riga")) || !/3 \/ 21/.test(testo(P, ".lb-riga"))) no("la riga in cima: «" + testo(P, ".lb-riga") + "»");
-      var nums = qa(P, ".lb-cas").filter(function (b) { return f1.contains(b); }).map(function (b) { return b.__c.num; }); if (nums[0] !== 225 || nums[15] !== 240) no("i numeri della 1ª pagina dell'Inter: " + nums[0] + "…" + nums[15] + " (voluti 225…240: l'Inter è l'8ª squadra, 32 posti a testa)");
-      await vai(P, ".lb-fr.giu", "Inter 2");
-      var f2 = vista(P);
-      if (!await W.aspetta(function () { return f2.querySelectorAll(".lb-fig canvas").length >= 3; }, 8000)) no("le 3 figurine prese dell'Inter non si disegnano (" + f2.querySelectorAll(".lb-fig canvas").length + ")");
-      var vuote = f2.querySelectorAll(".lb-vuoto").length, slot = f2.querySelectorAll(".lb-cas:not(.libero)").length, liberi = f2.querySelectorAll(".lb-cas.libero").length;
-      if (vuote !== slot - 3) no("sagome " + vuote + " su " + slot + " (voluto " + (slot - 3) + ")");
-      if (slot !== 5 || liberi !== 11) no("la 2ª pagina dell'Inter: " + slot + " calciatori e " + liberi + " posti liberi (voluti 5 e 11)");
+      tab[1].click(); if (!await W.aspetta(function () { return q(P, ".cat-scaff .cat-cop"); }, 20000)) no("dai Trofei non si apre lo scaffale");
+      var cop = qa(P, ".cat-cop"), ord = cop.map(function (b) { return b.dataset.stag; });
+      if (cop.length !== 12 || ord[0] !== "oggi" || ord[1] !== "2025-26" || ord[11] !== "2015-16") no("lo scaffale: " + ord.join(", "));
+      var tOggi = q(P, ".cat-cop[data-stag=oggi]"), t17 = q(P, ".cat-cop[data-stag='2017-18']"), t16 = q(P, ".cat-cop[data-stag='2016-17']");
+      if (!/^3 \/ \d{3}$/.test(testo(P, ".cat-cop[data-stag=oggi] .cat-pc"))) no("sulla copertina di oggi: «" + testo(P, ".cat-cop[data-stag=oggi] .cat-pc") + "»");
+      if (tOggi.classList.contains("spento") || t17.classList.contains("spento") || !t16.classList.contains("spento")) no("spente: oggi " + tOggi.classList.contains("spento") + ", 2017-18 " + t17.classList.contains("spento") + ", 2016-17 " + t16.classList.contains("spento") + " (volute: no, no, sì)");
+      if (!q(P, ".cat-riga .tr")) no("in cima allo scaffale manca «🏆 Trofei»");
+      x.push("scaffale: 12 album, oggi «" + testo(P, ".cat-cop[data-stag=oggi] .cat-pc") + "»");
+      // 3. il catalogo: 20 squadre, l'indice con 20 scudetti, 4 per riga
+      await apriCatalogo(P, "oggi");
+      if (qa(P, ".cat-sq").length !== 20 || qa(P, ".cat-ind button").length !== 20) no("squadre " + qa(P, ".cat-sq").length + ", scudetti " + qa(P, ".cat-ind button").length + " (volute 20)");
+      if (!/^3 \/ \d{3}$/.test(testo(P, ".cat-riga .lb-conto .n"))) no("in alto: «" + testo(P, ".cat-riga .lb-conto .n") + "»");
+      if (album(P).cat.col !== 4) no("figurine per riga " + album(P).cat.col + " (volute 4)");
       if (P.document.documentElement.scrollWidth > P.innerWidth + 1) no("la pagina scorre di lato");
-      var cas = qa(P, ".lb-cas:not(.libero)").filter(function (b) { return f2.contains(b); });
-      cas.forEach(function (b) { var r = b.getBoundingClientRect(), rf = f2.getBoundingClientRect(); if (r.bottom > rf.bottom - 20 || r.right > rf.right + 1 || r.left < rf.left - 1) no("la casella di " + b.__c.nome + " esce dalla pagina"); });
-      x.push("Inter: 1ª pagina " + f1.querySelectorAll(".lb-cas").length + " caselle, 2ª " + (slot - vuote) + " figurine e " + vuote + " sagome");
-      // 4. la scheda «con te» di Martinez L.
-      cas.filter(function (b) { return b.__c.nome === "Martinez L."; })[0].click(); await W.dorme(300);
+      // l'Inter: dall'indice; in ordine P, D, C, A; tutti i calciatori, niente posti vuoti; le 3 figurine
+      await salta(P, "Inter"); var si = sezione(P, "Inter");
+      var on = q(P, ".cat-ind button.on"); if (!on || on.dataset.sq !== "Inter") no("dopo il salto lo scudetto acceso non è l'Inter");
+      var ru = si.__lista.map(function (c) { return "PDCA".indexOf(c.ruolo); }); for (var i = 1; i < ru.length; i++) if (ru[i] < ru[i - 1]) no("l'Inter non è in ordine di ruolo");
+      if (si.querySelectorAll(".lb-cas").length !== si.__lista.length || si.querySelector(".lb-cas.libero")) no("nell'Inter ci sono posti vuoti di riempimento");
+      if (!await W.aspetta(function () { return si.querySelectorAll(".lb-fig canvas").length >= 3; }, 8000)) no("le 3 figurine prese dell'Inter non si disegnano");
+      if (!/^3 \/ \d+$/.test(si.querySelector(".cat-tit .lb-conto .n").textContent)) no("la testata dell'Inter: «" + si.querySelector(".cat-tit").textContent + "»");
+      if (q(P, ".cat-lista .lb-ora") || q(P, ".cat-lista .lb-raro")) no("nella griglia ci sono ancora le scritte piccole («ora è…», «Introvabile»)");
+      var ma = carta(P, "Inter", "Martinez L."), th = carta(P, "Inter", "Thuram");
+      if (!ma.querySelector(".cat-come svg") || ma.querySelectorAll(".cat-come svg").length !== 1) no("Martinez L. (comprato all'asta) non ha il simbolino del campo");
+      if (!th.querySelector(".cat-come svg")) no("Thuram (d'ufficio) non ha il simbolino del campo");
+      x.push("catalogo: 20 squadre, 4 per riga; Inter " + si.__lista.length + " calciatori in ordine, «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»");
+      // 4. la scheda «con te» di Martinez L. (senza prezzi) e di Barella (in due stagioni)
+      ma.click(); await W.dorme(300);
       var sk = testo(P, ".alb-foglio");
-      ["Con te nella Serie A di oggi", "6,4", "voto · 3 partite", "7,7", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»"); });
-      if (/In tutte le stagioni/.test(sk)) no("Martinez L. ha «In tutte le stagioni» ma è in una stagione sola");
-      if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Martinez L. ci sono ancora i prezzi (29 nov 2026: via): «" + sk.slice(0, 200) + "»");   // (💰 il proprietario: niente prezzi)
+      ["Con te nella Serie A di oggi", "6,4", "voto · 3 partite", "7,7", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»: " + sk.slice(0, 200)); });
+      if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Martinez L. ci sono ancora i prezzi");
       q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
-      cas.filter(function (b) { return b.__c.nome === "Barella"; })[0].click(); await W.dorme(300);
-      sk = testo(P, ".alb-foglio");
+      carta(P, "Inter", "Barella").click(); await W.dorme(300); sk = testo(P, ".alb-foglio");
       if (!/In tutte le stagioni/.test(sk) || !/2 · Oggi, 2017-18/.test(sk)) no("Barella non ha «In tutte le stagioni · 2 · Oggi, 2017-18»");
-      if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Barella ci sono ancora i prezzi (anche «In tutte le stagioni»)");
       q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
       // uno mai preso: il fumetto, niente scheda
-      cas.filter(function (b) { return !b.__c.x; })[0].click(); await W.dorme(300);
+      var mai = [].filter.call(si.querySelectorAll(".lb-cas"), function (b) { return !b.__c.x && !b.__c.esce && b.__c.met !== "rara"; })[0]; mai.click(); await W.dorme(300);
       if (q(P, ".alb-velo")) no("toccando uno mai preso si apre la scheda");
       if (!/Non l'hai ancora preso/.test(testo(P, ".lb-fum"))) no("toccando uno mai preso non c'è «Non l'hai ancora preso…»");
-      x.push("schede: Martinez L. e Barella; mai preso: il fumetto");
-      // 5. indietro con ‹ fino all'indice
-      await vai(P, ".lb-fr.su", "Inter 1");
-      // 6. lo scaffale (dalla copertina) e la 2017-18
-      P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .scaf"); }, 8000)) no("la copertina non torna");
-      q(P, ".lb-cop .scaf").click(); await W.dorme(300);
-      var cop = qa(P, ".alb-cop"); if (cop.length !== 12) no("album sullo scaffale " + cop.length + " (voluto 12)");
-      var c17 = cop.filter(function (b) { return /2017-18/.test(b.textContent); })[0];
-      if (!c17 || c17.classList.contains("chiuso")) no("la 2017-18 (con una figurina) è spenta");
-      c17.click();
-      if (!await W.aspetta(function () { return q(P, ".lb-cop") && /2017-18/.test(testo(P, ".lb-cop .st")); }, 20000)) no("la copertina della 2017-18 non arriva");
-      if (!/^1 \/ \d{3} figurine$/.test(testo(P, ".lb-cop .pc"))) no("2017-18: la copertina dice «" + testo(P, ".lb-cop .pc") + "»");
-      await apriCopertina(P);
-      x.push("scaffale 12 album, 2017-18 «" + testo(P, ".lb-ind .lb-it .n") + "» con " + qa(P, ".lb-ig button[data-sq]").length + " squadre");
+      x.push("schede: Martinez L. (senza prezzi) e Barella; mai preso: il fumetto");
+      // 5. «Ordina»: per ruolo (4 sezioni, l'indice dei ruoli), per rarità, per ottenimento (le prese in alto), per copie; si ricorda
+      await ordina(P, "ruolo");
+      var ks = qa(P, ".cat-sq").map(function (s) { return s.__sq; }); if (ks.join(",") !== "ruolo:P,ruolo:D,ruolo:C,ruolo:A") no("per ruolo le sezioni sono " + ks.join(","));
+      if (!/Portieri/.test(testo(P, ".cat-ind")) || qa(P, ".cat-ind button").length !== 4) no("per ruolo l'indice non è dei 4 ruoli");
+      var po = sezione(P, "ruolo:P").__lista; if (po.some(function (c) { return c.ruolo !== "P"; })) no("tra i portieri c'è chi non è portiere");
+      for (var j = 1; j < po.length; j++) if (po[j].squadra.localeCompare(po[j - 1].squadra, "it") < 0) no("i portieri non sono per squadra in ordine alfabetico");
+      if (!/Portieri/.test(sezione(P, "ruolo:P").querySelector(".cat-tit").textContent)) no("la sezione dei portieri non ha la sua testata");
+      await ordina(P, "rarita"); ks = qa(P, ".cat-sq").map(function (s) { return s.__sq.slice(4); });
+      var giusto = ["ex", "rara", "oro", "argento", "bronzo"].filter(function (m) { return ks.indexOf(m) >= 0; }); if (ks.join(",") !== giusto.join(",")) no("per rarità l'ordine è " + ks.join(","));
+      await ordina(P, "presa"); var tutte = qa(P, ".cat-lista .lb-cas"); if (qa(P, ".cat-sq").length !== 1 || q(P, ".cat-ind")) no("per ottenimento ci vuole la griglia sola, senza sezioni né indice");
+      if (!tutte.slice(0, 3).every(function (b) { return b.__c.x; })) no("per ottenimento le prese non sono in alto");
+      await ordina(P, "copie"); tutte = qa(P, ".cat-lista .lb-cas"); if (tutte[0].__c.nome !== "Martinez L." || !/×3/.test(tutte[0].textContent)) no("per copie in cima c'è «" + tutte[0].__c.nome + "» (voluto Martinez L. ×3)");
+      if (P.localStorage.getItem("sg-alb-ordine") !== "copie") no("l'ordine non si ricorda sul telefono");
+      await ordina(P, "squadra");
+      x.push("Ordina: ruolo (4 sezioni), rarità " + giusto.join("/") + ", ottenimento, copie (Martinez L. ×3 in cima)");
+      // 6. «Solo quelle che ho»
+      q(P, ".cat-solo").click(); if (!await W.aspetta(function () { return q(P, ".cat-lista.solo .cat-sq"); }, 8000)) no("«Solo quelle che ho» non si accende");
+      if (sezione(P, "Inter").querySelectorAll(".lb-cas").length !== 3 || !/Ancora nessuna/.test(sezione(P, "Bologna").textContent)) no("con «Solo quelle che ho» l'Inter ha " + sezione(P, "Inter").querySelectorAll(".lb-cas").length + " figurine (volute 3)");
+      if (P.localStorage.getItem("sg-alb-solo") !== "1") no("«Solo quelle che ho» non si ricorda");
+      q(P, ".cat-solo").click(); await W.aspetta(function () { return q(P, ".cat-lista:not(.solo) .cat-sq"); }, 8000);
+      x.push("solo quelle che ho: l'Inter 3, il Bologna «Ancora nessuna»");
+      // 7. indietro allo scaffale e la 2017-18
+      q(P, ".cat-riga .ind").click(); if (!await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000)) no("‹ non torna allo scaffale");
+      await apriCatalogo(P, "2017-18");
+      if (!/^1 \/ \d{3}$/.test(testo(P, ".cat-riga .lb-conto .n"))) no("2017-18: in alto «" + testo(P, ".cat-riga .lb-conto .n") + "»");
       if (q(P, ".lb-vola")) no("la prima volta vola una figurina (dovevano contare tutte come già viste)");
+      x.push("2017-18 «" + testo(P, ".cat-riga .lb-conto .n") + "» con " + qa(P, ".cat-sq").length + " squadre");
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; }
     return x.join(" · ");
   } });
 
-  COPIONE.aggiungi("al3", { nome: "Album (il libro): la figurina nuova vola una volta sola, la squadra appena completa si accende, il dito sfoglia, col telefono girato la pagina sola del Lecce", fai: async function () {
+  COPIONE.aggiungi("al3", { nome: "Album (catalogo): la figurina nuova vola una volta sola, «NUOVO» sull'indice, la squadra appena completa fa festa, il reparto completo fa la sua festa, col telefono girato 6 per riga", fai: async function () {
     var x = [], stat = {};
     W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
     try {
       var P = await W.apriTel("Paky", { x: 0 });
       if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P);
-      var gA = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0], lecce = gA.provaAlbum.lista(null).per.Lecce;   // (tutta la rosa del Lecce, come nell'album)
-      lecce.slice(1).forEach(function (c) { stat.al_oggi[c.id] = [1, 5, 5, 5, 0, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-20|Inter|0"]; });   // (al Lecce manca solo il portiere)
-      // 1. la prima volta: niente voli
-      P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 20000)) no("la copertina non arriva");
-      await apriCopertina(P);
-      if (q(P, ".lb-ig .nuove")) no("la prima volta ci sono «nuove» nell'indice");
+      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P); senzaScelte(P);
+      var pr = album(P), ab = pr.lista(null), lecce = ab.per.Lecce, v = function (o) { return [1, 3, 3, 3, 0, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-20|Inter|0", 0, 0, 0]; };
+      lecce.slice(1).forEach(function (c) { stat.al_oggi[c.id] = v(); });   // (al Lecce manca solo il portiere)
+      // 1. la prima volta: niente voli, niente «NUOVO»
+      await apriCatalogo(P, "oggi"); await W.dorme(900);
+      if (q(P, ".lb-vola") || q(P, ".cat-nuovo")) no("la prima volta vola qualcosa o c'è «NUOVO»");
       // 2. dopo una partita: il portiere del Lecce (la completa) e Dimarco
-      stat.al_oggi[lecce[0].id] = [1, 3, 3, 3, 0, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-28|Inter|0"];
-      stat.al_oggi[d.id("Dimarco (Inter)")] = [1, 12, 12, 12, 0, 0, 1, 70, 80, 0, 1, 0, 0, 1, 80, "2026-11-28|Lecce|0"];
-      P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 8000)) no("la copertina non torna");
-      await apriCopertina(P);
-      var nu = qa(P, ".lb-ig button[data-sq]").filter(function (b) { return b.querySelector(".nuove"); }).map(function (b) { return b.dataset.sq + " " + b.querySelector(".nuove").textContent; });
-      if (nu.join(",") !== "Inter +1,Lecce +1") no("nell'indice le nuove sono «" + nu.join(", ") + "» (voluto Inter +1, Lecce +1)");
-      // 3. il Lecce: vola il portiere, si attacca, poi la festa (lo scudetto d'oro, «Lecce completa!»)
-      q(P, ".lb-ig button[data-sq=Lecce]").click();
-      var volo = await W.aspetta(function () { return q(P, ".lb-vola"); }, 6000); if (!volo) no("la figurina nuova del Lecce non vola");
-      var festa = await W.aspetta(function () { return /Lecce completa/.test(testo(P, ".lb-banda")); }, 8000); if (!festa) no("niente «⭐ Lecce completa!»");
-      await W.aspetta(function () { return !q(P, ".lb-banda"); }, 6000);
-      var f = vista(P); if (!f || f.__sq !== "Lecce" || f.querySelectorAll(".lb-vuoto").length) no("dopo il volo la 1ª pagina del Lecce ha ancora caselle vuote");
-      x.push("Lecce: vola il portiere, poi «Lecce completa!»");
-      // 4. di nuovo: niente voli né feste
-      P.SGCuore.apriAlbum(); await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 8000); await apriCopertina(P);
-      nu = qa(P, ".lb-ig .nuove").length; if (nu !== 1) no("riaprendo, «nuove» nell'indice " + nu + " (voluto 1: Dimarco non ancora visto)");
-      q(P, ".lb-ig button[data-sq=Lecce]").click(); await W.aspetta(function () { return fermo(P, "Lecce 1"); }, 5000); await W.dorme(1500);
-      if (q(P, ".lb-vola") || q(P, ".lb-banda")) no("riaprendo il Lecce vola o festeggia di nuovo");
-      // 5. il dito: si trascina la pagina a sinistra (il Lecce ha 13 calciatori: UNA pagina sola, poi il Milan) e poi a destra (torna)
-      var sc = q(P, ".lb-scena"), r = sc.getBoundingClientRect();
-      async function tira(da, a) { var id = 7; sc.dispatchEvent(new P.PointerEvent("pointerdown", { bubbles: true, pointerId: id, clientX: r.left + r.width * da, clientY: r.top + r.height * 0.5, button: 0 }));
-        for (var k = 1; k <= 8; k++) { await W.dorme(30); sc.dispatchEvent(new P.PointerEvent("pointermove", { bubbles: true, pointerId: id, clientX: r.left + r.width * (da + (a - da) * k / 8), clientY: r.top + r.height * 0.5 })); }
-        await W.dorme(120);
-        sc.dispatchEvent(new P.PointerEvent("pointerup", { bubbles: true, pointerId: id, clientX: r.left + r.width * a, clientY: r.top + r.height * 0.5 })); }
-      await tira(0.85, 0.2); if (!await W.aspetta(function () { return fermo(P, "Milan 1"); }, 4000)) no("trascinando a sinistra dal Lecce (una pagina sola) non si va al Milan (" + sqVista(P) + ")");
-      await tira(0.15, 0.9); if (!await W.aspetta(function () { return fermo(P, "Lecce 1"); }, 4000)) no("trascinando a destra non si torna (" + sqVista(P) + ")");
-      await tira(0.85, 0.75); await W.dorme(900); if (sqVista(P) !== "Lecce 1") no("un tiro corto gira la pagina (" + sqVista(P) + ")");
-      x.push("il dito: avanti, indietro, il tiro corto torna");
-      // 6. il telefono girato: il Lecce ha una pagina sola («pagina N»); dritto di nuovo: una
+      stat.al_oggi[lecce[0].id] = v(); stat.al_oggi[d.id("Dimarco (Inter)")] = v();
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await apriCatalogo(P, "oggi");
+      var nu = qa(P, ".cat-ind button").filter(function (b) { return b.querySelector(".cat-nuovo"); }).map(function (b) { return b.dataset.sq; });
+      if (nu.join(",") !== "Inter,Lecce") no("«NUOVO» su " + nu.join(", ") + " (voluto Inter, Lecce)");
+      // 3. il Lecce: vola il portiere, poi la festa
+      await salta(P, "Lecce");
+      if (!await W.aspetta(function () { return q(P, ".lb-vola"); }, 6000)) no("la figurina nuova del Lecce non vola");
+      if (!await W.aspetta(function () { return /Lecce completa/.test(testo(P, ".lb-banda")); }, 8000)) no("niente «⭐ Lecce completa!»");
+      await W.aspetta(function () { return !q(P, ".lb-banda") && !pr.cat.festeggia; }, 10000);
+      var sl = sezione(P, "Lecce"); if (!sl.classList.contains("completa") || sl.querySelector(".lb-vuoto")) no("dopo la festa il Lecce non ha la cornice d'oro o ha ancora sagome");
+      if (q(P, ".cat-ind button[data-sq=Lecce] .cat-nuovo")) no("dopo il volo il Lecce ha ancora «NUOVO»");
+      if (q(P, ".cat-lista").style.overflowY === "hidden") no("dopo la festa il catalogo non scorre più");
+      x.push("Lecce: vola il portiere, poi «Lecce completa!», la cornice d'oro");
+      // 4. di nuovo: niente voli né feste; «NUOVO» solo sull'Inter (Dimarco non ancora visto)
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await apriCatalogo(P, "oggi");
+      nu = qa(P, ".cat-ind button .cat-nuovo").length; if (nu !== 1) no("riaprendo, «NUOVO» su " + nu + " squadre (voluta 1: l'Inter)");
+      await salta(P, "Lecce"); await W.dorme(1800); if (q(P, ".lb-vola") || q(P, ".lb-banda")) no("riaprendo il Lecce vola o festeggia di nuovo");
+      // 5. il reparto completo: tutti i portieri (già visti: solo la festa del reparto)
+      var por = ab.tutte.filter(function (c) { return c.ruolo === "P"; }); por.forEach(function (c) { if (!stat.al_oggi[c.id]) stat.al_oggi[c.id] = v(); });
+      if (!pr.segnaViste(null, por.map(function (c) { return c.id; }))) no("non riesco a segnare i portieri come già visti");   // (già visti: solo la festa del reparto)
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await apriCatalogo(P, "oggi"); await ordina(P, "ruolo");
+      if (!await W.aspetta(function () { return /Portieri completi/.test(testo(P, ".lb-banda")); }, 8000)) no("niente «⭐ Portieri completi!»");
+      await W.aspetta(function () { return !q(P, ".lb-banda") && !pr.cat.festeggia; }, 10000);
+      if (!sezione(P, "ruolo:P").classList.contains("completa")) no("i portieri completi non hanno la cornice d'oro");
+      x.push("reparto: «Portieri completi!»");
+      // 6. il telefono girato: 6 per riga; dritto di nuovo: 4
+      await ordina(P, "squadra"); senzaScelte(P);
       var fr = W.document.getElementById("tel-Paky"), w0 = fr.style.width, h0 = fr.style.height;
-      fr.style.width = "640px"; fr.style.height = "360px";
-      if (!await W.aspetta(function () { return q(P, ".lb-aperto .due") && q(P, ".lb-aperto .due").querySelectorAll(".lb-foglio").length === 1; }, 4000)) no("col telefono girato il Lecce non ha la sua pagina sola");
-      if (!/Lecce · pagina [0-9]+$/.test(testo(P, ".lb-aperto .bar span"))) no("girato: «" + testo(P, ".lb-aperto .bar span") + "» (voluto «Lecce · pagina N»)");
-      x.push("girato: «" + testo(P, ".lb-aperto .bar span") + "»");
-      fr.style.width = w0; fr.style.height = h0;
-      if (!await W.aspetta(function () { return !q(P, ".lb-aperto") && vista(P); }, 4000)) no("rigirando il telefono il libro non torna a una pagina");
+      fr.style.width = "740px"; fr.style.height = "360px"; P.dispatchEvent(new P.Event("resize"));
+      if (!await W.aspetta(function () { return pr.cat.col === 6; }, 4000)) no("col telefono girato le figurine per riga sono " + pr.cat.col + " (volute 6)");
+      fr.style.width = w0; fr.style.height = h0; P.dispatchEvent(new P.Event("resize"));
+      if (!await W.aspetta(function () { return pr.cat.col === 4; }, 4000)) no("rigirando il telefono non tornano 4 per riga");
+      x.push("girato 6 per riga, dritto 4");
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; }
     return x.join(" · ");
   } });
 
-  COPIONE.aggiungi("al4", { nome: "Album fisso: ordine per ruolo e numero di maglia, chi esce resta (💎 Introvabile o 📦 Solo nei pacchetti), chi entra va nel primo posto libero della sua squadra, la città da un file", fai: async function () {
+  COPIONE.aggiungi("al4", { nome: "Album fisso: ordine per ruolo e numero di maglia, chi esce resta (📦 sulla sagoma se non l'hai), chi entra va al suo ruolo, niente aggiornamenti in fondo", fai: async function () {
     var x = [], stat = {};
     W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
     try {
       var P = await W.apriTel("Paky", { x: 0 });
       if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P);
-      var FIS = P.SG_ALBUM_OGGI, DAT = P.SG_FANTA_CALCIATORI, NUM = Object.assign({}, P.SG_FANTA_NUMERI || {}); Object.keys((P.SG_FANTA_CAMPO || {}).calciatori || {}).forEach(function (k) { if (NUM[k] == null) NUM[k] = P.SG_FANTA_CAMPO.calciatori[k][2]; });   // (anche i numeri dei «solo per il campo»)
+      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P); senzaScelte(P);
+      var FIS = P.SG_ALBUM_OGGI, DAT = P.SG_FANTA_CALCIATORI, NUM = Object.assign({}, P.SG_FANTA_NUMERI || {}); Object.keys((P.SG_FANTA_CAMPO || {}).calciatori || {}).forEach(function (k) { if (NUM[k] == null) NUM[k] = P.SG_FANTA_CAMPO.calciatori[k][2]; });
       if (!FIS || Object.keys(FIS).length !== 20) no("non c'è l'album fisso di oggi (data/album-oggi.js)");
-      // 1. l'ordine: in ogni squadra P, D, C, A e dentro il ruolo per numero di maglia (chi non l'ha in fondo)
-      var male = [];
+      // 1. l'ordine dell'album fisso: in ogni squadra P, D, C, A e dentro il ruolo per numero di maglia (chi non l'ha in fondo)
+      var male = [], num = function (v) { var n = NUM[v]; return Array.isArray(n) ? n[0] : n; };
       Object.keys(FIS).forEach(function (sq) { var l = FIS[sq], ru = "PDCA";
-        for (var i = 1; i < l.length; i++) { var a = l[i - 1].split("|"), b = l[i].split("|"); if (ru.indexOf(a[0]) > ru.indexOf(b[0])) male.push(sq + ": " + l[i]); else if (a[0] === b[0]) { var na = NUM[a[1] + " (" + sq + ")"], nb = NUM[b[1] + " (" + sq + ")"]; na = na == null ? 1e4 : (na[0] != null ? na[0] : na); nb = nb == null ? 1e4 : (nb[0] != null ? nb[0] : nb); if (na > nb) male.push(sq + ": " + a[1] + " (" + na + ") prima di " + b[1] + " (" + nb + ")"); } } });
+        for (var i = 1; i < l.length; i++) { var a = l[i - 1].split("|"), b = l[i].split("|"); if (ru.indexOf(a[0]) > ru.indexOf(b[0])) male.push(sq + ": " + l[i]); else if (a[0] === b[0]) { var na = num(a[1] + " (" + sq + ")"), nb = num(b[1] + " (" + sq + ")"); if (na != null && nb != null && na > nb) male.push(sq + ": " + l[i]); else if (na == null && nb != null) male.push(sq + ": " + l[i]); } } });
       if (male.length) no("ordine dell'album: " + male.slice(0, 4).join(" · "));
-      // 2. cambia il listone (come se arrivasse quello nuovo): escono Martinez L. (che hai: 💎) e Bisseck (che non hai: 🔒); Barella «entra dopo»
+      // 2. cambia il listone: escono Martinez L. (che hai) e Bisseck (che non hai); Barella «entra dopo»
       function togli(k) { ["P", "D", "C", "A"].forEach(function (r) { ["A", "B", "C"].forEach(function (f) { var l = (DAT[r] || {})[f]; if (l) { var j = l.indexOf(k); if (j >= 0) l.splice(j, 1); } }); }); }
       var salvaD = JSON.stringify(DAT), salvaF = JSON.stringify(FIS);
-      togli("Martinez L. (Inter)"); togli("Bisseck (Inter)");
-      FIS.Inter = FIS.Inter.filter(function (v) { return v !== "C|Barella"; });
-      P.L2S.CITTA_FILE.push("Napoli"); P.L2S.CARTELLA = "/.agents/skills/prova-nel-browser/album/citta-prova/";
+      togli("Martinez L. (Inter)"); togli("Bisseck (Inter)"); FIS.Inter = FIS.Inter.filter(function (v) { return v !== "C|Barella"; });
       try {
-        P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 20000)) no("la copertina non arriva");
-        await apriCopertina(P);
-        if (q(P, ".lb-ig button.agg")) no("ci sono gli «🆕 Aggiornamenti»: Barella doveva andare nel posto libero dell'Inter");
-        // la 1ª pagina dell'Inter: Bisseck 📦 al suo posto; la 2ª: Martinez L. 💎 al suo posto e Barella nel primo posto libero (n. 245)
-        await vai(P, ".lb-ig button[data-sq=Inter]", "Inter 1");
-        var bis = qa(P, ".lb-cas").filter(function (b) { return vista(P).contains(b) && b.__c.nome === "Bisseck"; })[0];
-        if (!bis || !/Solo nei pacchetti/.test(bis.textContent)) no("Bisseck (uscito, non preso) non dice «📦 Solo nei pacchetti»");
+        await apriCatalogo(P, "oggi");
+        if (qa(P, ".cat-sq").length !== 20) no("nel catalogo ci sono " + qa(P, ".cat-sq").length + " sezioni (volute le 20 squadre, niente aggiornamenti in fondo)");
+        await salta(P, "Inter");
+        var bis = carta(P, "Inter", "Bisseck"); if (!bis || !bis.querySelector(".cat-pkv svg")) no("Bisseck (uscito, non preso) non ha la scatolina 📦");
+        if (/Solo nei pacchetti/.test(bis.textContent)) no("sulla sagoma di Bisseck c'è ancora la scritta «Solo nei pacchetti»");
         bis.click(); await W.dorme(200); if (!/Solo nei pacchetti/.test(testo(P, ".lb-fum"))) no("il fumetto di Bisseck non dice «Solo nei pacchetti»");
-        var nI = testo(P, ".lb-riga .lb-conto .n"); x.push("Inter «" + nI + "» (Bisseck conta: si trova nei pacchetti)");
-        await vai(P, ".lb-fr.giu", "Inter 2");
-        var f2 = vista(P), mar = qa(P, ".lb-cas").filter(function (b) { return f2.contains(b) && b.__c.nome === "Martinez L."; })[0];
-        if (!mar || !mar.querySelector(".lb-fig") || !/Introvabile/.test(mar.textContent)) no("Martinez L. (uscito, preso) non ha «💎 Introvabile»");
-        var bar = qa(P, ".lb-cas").filter(function (b) { return f2.contains(b) && b.__c.nome === "Barella"; })[0];
-        if (!bar || !bar.__c.arrivo || bar.__c.num !== 245) no("Barella (arrivato dopo) non è nel primo posto libero dell'Inter (n. " + (bar && bar.__c.num) + ", voluto 245)");
-        var lib = qa(P, ".lb-cas.libero").filter(function (b) { return f2.contains(b); }).map(function (b) { return b.__c.num; }); if (lib[0] !== 246) no("il primo posto libero dopo Barella è " + lib[0]);
-        x.push("Barella arrivato dopo: n. " + (bar && bar.__c.num) + " nel posto libero dell'Inter; Martinez L. 💎, Bisseck 📦");
-        // la città del Napoli dal file: la pagina si disegna con l'immagine
-        P.SGCuore.apriAlbum(); await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 8000); await apriCopertina(P);
-        await vai(P, ".lb-ig button[data-sq=Napoli]", "Napoli 1");
-        if (!await W.aspetta(function () { var c = libro(P).citta; return c && c.Napoli && c.Napoli.ok; }, 6000)) no("la città del Napoli dal file non arriva");
-        x.push("città da file: il Napoli prende l'immagine (" + libro(P).citta.Napoli.img.naturalWidth + "x" + libro(P).citta.Napoli.img.naturalHeight + ")");
-      } finally { var D0 = JSON.parse(salvaD), F0 = JSON.parse(salvaF); Object.keys(D0).forEach(function (k) { DAT[k] = D0[k]; }); Object.keys(F0).forEach(function (k) { FIS[k] = F0[k]; }); P.L2S.CITTA_FILE.length = 0; P.L2S.CARTELLA = "carte/album/citta/"; }
+        var mar = carta(P, "Inter", "Martinez L."); if (!mar || !mar.querySelector(".lb-fig") || !mar.__c.esce) no("Martinez L. (uscito, preso) non resta al suo posto con la figurina");
+        var si = sezione(P, "Inter"), bar = carta(P, "Inter", "Barella");
+        if (!bar || !bar.__c.arrivo || bar.__c.num !== 245) no("Barella (arrivato dopo) non ha il n. 245 (" + (bar && bar.__c.num) + ")");
+        var l = si.__lista, ib = l.indexOf(bar.__c); if (ib < 0 || l.slice(0, ib).some(function (c) { return "PDCA".indexOf(c.ruolo) > 2; }) || l.slice(ib + 1).some(function (c) { return "PDCA".indexOf(c.ruolo) < 2; })) no("Barella non è tra i centrocampisti dell'Inter");
+        x.push("Inter «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»: Barella arrivato dopo tra i centrocampisti (n. 245), Martinez L. al suo posto, Bisseck con la 📦");
+      } finally { var D0 = JSON.parse(salvaD), F0 = JSON.parse(salvaF); Object.keys(D0).forEach(function (k) { DAT[k] = D0[k]; }); Object.keys(F0).forEach(function (k) { FIS[k] = F0[k]; }); }
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; }
     return x.join(" · ");
   } });
+
 
   // ---- 📦 i pacchetti (29 nov 2026): aiuti delle prove ----
   function statConSpia(stat, salvate) {
@@ -283,7 +286,7 @@
     function ev(t, k) { var x = r.left + r.width * (da[0] + (a[0] - da[0]) * k), y = r.top + r.height * (da[1] + (a[1] - da[1]) * k); (document.elementFromPoint ? sc : sc).dispatchEvent(new P.PointerEvent(t, { bubbles: true, pointerId: id, clientX: x, clientY: y, button: 0 })); }
     ev("pointerdown", 0); for (var k = 1; k <= n; k++) { await W.dorme(25); ev("pointermove", k / n); } await W.dorme(60); ev("pointerup", 1);
   }
-  async function apriPacchetti(P) { P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .pk-apri"); }, 20000)) no("sulla copertina non c'è «Apri i pacchetti»"); q(P, ".lb-cop .pk-apri").click(); if (!await W.aspetta(function () { return q(P, ".lb-pk .pk-piede button") || q(P, ".pk-mazzo") || q(P, ".pk-nastro"); }, 5000)) no("la schermata dei pacchetti non si apre"); }
+  async function apriPacchetti(P) { await apriCatalogo(P, "oggi"); if (!q(P, ".cat-riga .pkb")) no("nel catalogo non c'è il tasto dei pacchetti"); q(P, ".cat-riga .pkb").click(); if (!await W.aspetta(function () { return q(P, ".lb-pk .pk-piede button") || q(P, ".pk-mazzo") || q(P, ".pk-nastro"); }, 5000)) no("la schermata dei pacchetti non si apre"); }
   function tasto(P, re) { return qa(P, ".pk-piede button").filter(function (b) { return re.test(b.textContent); })[0]; }
 
   COPIONE.aggiungi("al5", { nome: "Pacchetti: i due tasti, si striscia (il tocco non basta), 3 carte salvate prima dell'animazione, il mazzetto si gira e si butta, «Aprili tutti» a onda, l'ordine a caso, i doppioni ×N, il metallo che sale", fai: async function () {
@@ -299,16 +302,17 @@
       stat.al_oggi[id("Thuram (Inter)")] = [0, 0, 0, 0, 1, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-21|Torino|0"];
       stat.al_oggi[id("Barella (Inter)")] = [1, 14, 14, 14, 0, 0, 1, 65, 75, 0, 1, 0, 0, 0, 75, "2026-11-20|Lecce|0", 1, 3];   // (×4: 1 all'asta + 3 nei pacchetti)
       P.SG_PROVA_PACCO = function (pacchi) { pacchi.forEach(function (l) { var m = l.map(function (o) { return ["bronzo", "argento", "oro"].indexOf(o.met); }), best = Math.max.apply(null, m); if (m.filter(function (y) { return y === best; }).length === 1) migliori[m.indexOf(best)]++; }); return pacchi; };
-      // 1. il pallino sui Trofei, la copertina, ⬆ ora è oro, i doppioni ×4 e il filtro
+      // 1. il pallino sui Trofei, lo scaffale e il catalogo con 📦 3, «⬆ ora è oro» nella scheda (non nella griglia), i doppioni ×4, i due simbolini
       P.SGCuore.schermataSfide(); await W.dorme(300);
       if (testo(P, ".alb-tab .alb-pallino") !== "3") no("il pallino dei pacchetti sui Trofei dice «" + testo(P, ".alb-tab .alb-pallino") + "»");
-      P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 20000)) no("la copertina non arriva");
-      if (testo(P, ".lb-cop .pk-n") !== "3") no("sulla copertina: «" + testo(P, ".lb-cop .pk-apri") + "»");
-      await apriCopertina(P); await vai(P, ".lb-ig button[data-sq=Inter]", "Inter 1"); await vai(P, ".lb-fr.giu", "Inter 2");
-      var trova = function (nome) { return qa(P, ".lb-cas").filter(function (b) { return vista(P) && vista(P).contains(b) && b.__c.nome === nome; })[0]; };
-      if (oro.ruolo === "C" || oro.ruolo === "A") { var co = trova(oro.nome); if (!co || co.__c.metFisso !== "bronzo" || !/ora è oro/.test(co.textContent)) no(oro.nome + ": la carta non è bronzo con «⬆ ora è oro»"); }
-      var ba = trova("Barella"); if (!ba || !ba.querySelector(".lb-copie") || ba.querySelector(".lb-copie").textContent !== "×4") no("Barella non ha «×4» (" + (ba && ba.textContent) + ")");
-      x.push("Barella ×4");
+      await apriScaffale(P); if (testo(P, ".cat-cop[data-stag=oggi] .cat-pk") !== "📦 3") no("sulla copertina di oggi: «" + testo(P, ".cat-cop[data-stag=oggi] .cat-pk") + "»");
+      await apriCatalogo(P, "oggi"); if (testo(P, ".cat-riga .pkb") !== "📦 3") no("nel catalogo: «" + testo(P, ".cat-riga .pkb") + "»");
+      await salta(P, "Inter");
+      var co = carta(P, "Inter", oro.nome); if (!co || co.__c.metFisso !== "bronzo" || /ora è/.test(co.textContent)) no(oro.nome + ": la carta non è bronzo, o nella griglia c'è ancora «ora è oro»");
+      co.click(); await W.dorme(300); if (!/ora è oro/.test(testo(P, ".alb-foglio"))) no(oro.nome + ": nella scheda manca «⬆ ora è oro»"); q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
+      var ba = carta(P, "Inter", "Barella"); if (!ba || !ba.querySelector(".lb-copie") || ba.querySelector(".lb-copie").textContent !== "×4") no("Barella non ha «×4» (" + (ba && ba.textContent) + ")");
+      if (!ba.querySelector(".cat-come.due") || ba.querySelectorAll(".cat-come svg").length !== 2) no("Barella (asta e pacchetti) non ha i due simbolini");
+      x.push("Barella ×4 coi due simbolini");
       // 2. la schermata dei pacchetti: i due tasti
       await apriPacchetti(P);
       if (!tasto(P, /Apri 1/) || !tasto(P, /Aprili tutti \(3\)/)) no("i due tasti: " + qa(P, ".pk-piede button").map(function (b) { return b.textContent; }).join(" | "));
@@ -354,14 +358,14 @@
       // 8. il metallo che sale (come ricomprato): «⬆ Oro!» una volta
       qa(P, ".pk-piede button").pop().click(); await W.dorme(600);
       stat.al_oggi[id(oro.nome + " (Inter)")][16] = 2;
-      P.SGCuore.apriAlbum(); await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 8000); await apriCopertina(P);
-      q(P, ".lb-ig button[data-sq=Inter]").click(); await W.aspetta(function () { return fermo(P, "Inter 1"); }, 6000);
-      if (oro.ruolo === "C" || oro.ruolo === "A") { await W.dorme(3500); await vai(P, ".lb-fr.giu", "Inter 2"); }
-      if (!await W.aspetta(function () { return /Oro!/.test(testo(P, ".lb-su")); }, 45000)) no("niente festa «⬆ Oro!» quando il metallo sale");   // (prima volano le figurine nuove dei 60 pacchetti)
-      // 9. il filtro doppioni: le carte restano al loro posto, si spengono le altre
-      P.SGCuore.apriAlbum(); await W.aspetta(function () { return q(P, ".lb-cop canvas"); }, 8000); await apriCopertina(P);
-      q(P, ".lb-it .lb-doppi").click(); await W.dorme(200); if (!q(P, ".lb-scena.doppi") || !q(P, ".lb-filtro")) no("il filtro «🔁 Doppioni» non si accende");
-      x.push("filtro doppioni");
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await apriCatalogo(P, "oggi"); await salta(P, "Inter");
+      if (!await W.aspetta(function () { return /Oro!/.test(testo(P, ".lb-su")); }, 60000)) no("niente festa «⬆ Oro!» quando il metallo sale");   // (prima volano le figurine nuove dei pacchetti)
+      await W.aspetta(function () { return !album(P).cat.festeggia; }, 90000);
+      // 9. per numero di copie: in cima quella con più copie
+      await ordina(P, "copie"); var cc = qa(P, ".cat-lista .lb-cas").slice(0, 4).map(function (b) { var c = b.querySelector(".lb-copie"); return c ? +c.textContent.slice(1) : 0; });
+      if (!cc[0] || cc.some(function (n, i) { return i && n > cc[i - 1]; })) no("per copie l'ordine in cima è " + cc.join(", "));
+      senzaScelte(P);
+      x.push("per copie: in cima ×" + cc.join(", ×"));
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; W.__spiaProgressi = null; }
     return x.join(" · ");
@@ -433,90 +437,67 @@
     if (!d.ok) no("il giorno dopo si deve ripartire: " + JSON.stringify(d));
     return "tetto " + pr.PK_GIORNO + " al giorno: 1°, 10° sì, 11° no, il giorno dopo sì";
   } });
-  // al10 (28 nov 2026, il proprietario sul suo Samsung: «non sembra neanche quasi un libro… il calciatore del Napoli sta dietro a quello dell'Inter…
-  //  le scritte escono dai bordi») La copertina su 360x640 e 360x780, oggi e 2017-18: ogni scritta dentro la cornice d'oro e intera (anche il titolo
-  //  della riga in alto), di ogni calciatore si vede più di metà corpo (pixel veri dei busti), c'è lo spessore del libro (pagine e cartone dietro).
-  COPIONE.aggiungi("al10", { nome: "Album: la copertina è un libro (dorso, spessore delle pagine), nessun calciatore nascosto, nessuna scritta fuori dalla cornice o tagliata", fai: async function () {
-    var x = [];
-    for (var m of [[360, 640], [360, 780]]) {
-      var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-      var fr = document.getElementById("tel-Paky"); fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; P.dispatchEvent(new P.Event("resize")); await W.dorme(300);
-      for (var stag of ["oggi", "2017-18"]) {
-        P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .scaf"); }, 20000)) no("la copertina non arriva");
-        if (stag !== "oggi") { q(P, ".lb-cop .scaf").click(); await W.dorme(600); var bt = qa(P, ".alb-cop").filter(function (b) { return b.textContent.indexOf(stag) >= 0; })[0]; if (!bt) no("nello scaffale manca la " + stag); bt.click(); await W.dorme(800); }
-        if (!await W.aspetta(function () { var c = qa(P, ".lb-cop"); c = c[c.length - 1]; return c && c.querySelectorAll("canvas.bu").length === 4; }, 20000)) no(m.join("x") + " " + stag + ": i 4 calciatori della copertina non arrivano");
-        await W.dorme(700);
-        var r = P.eval(`(function () {
-          var tutte = document.querySelectorAll(".lb-cop"), f = tutte[tutte.length - 1], cor = f.querySelector(".cor").getBoundingClientRect(), fuori = [];
-          var dentro = function (r) { return r.left >= cor.left - 1 && r.right <= cor.right + 1 && r.top >= cor.top - 1 && r.bottom <= cor.bottom + 1; };
-          [].forEach.call(f.querySelectorAll(".tx *, .tc, .pk-apri"), function (e) { if (e.matches(".emo-r,.emo-r *")) return; var r = e.getBoundingClientRect(); if (r.width && !dentro(r)) fuori.push("«" + e.textContent.slice(0, 18) + "» fuori dalla cornice"); if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === "hidden") fuori.push("«" + e.textContent.slice(0, 18) + "» tagliato"); });
-          var b = document.querySelector(".lb-riga b"); if (b && b.scrollWidth > b.clientWidth + 1) fuori.push("in alto «" + b.textContent + "» tagliato");
-          var libro = !!(f.querySelector(".dorso") && document.querySelector(".lb-spess .pag") && document.querySelector(".lb-spess .ret"));
-          var dati = [].slice.call(f.querySelectorAll(".lb-cs-p.su canvas.bu")).concat([].slice.call(f.querySelectorAll(".lb-cs-p.campione canvas.bu"))).map(function (c) { return { c: c, r: c.getBoundingClientRect(), d: c.getContext("2d").getImageData(0, 0, c.width, c.height).data }; });
-          var alfa = function (q, x, y) { var px = Math.floor((x - q.r.left) / q.r.width * q.c.width), py = Math.floor((y - q.r.top) / q.r.height * q.c.height); return px < 0 || py < 0 || px >= q.c.width || py >= q.c.height ? 0 : q.d[(py * q.c.width + px) * 4 + 3]; };
-          var vis = dati.map(function (q, io) { var tot = 0, vede = 0; for (var i = 0; i < 50; i++) for (var j = 0; j < 50; j++) { var x = q.r.left + (i + .5) / 50 * q.r.width, y = q.r.top + (j + .5) / 50 * q.r.height; if (alfa(q, x, y) < 128) continue; tot++; if (!dati.slice(io + 1).some(function (z) { return alfa(z, x, y) >= 128; })) vede++; } return Math.round(100 * vede / Math.max(1, tot)); });
-          var fb = f.getBoundingClientRect(), sc = f.parentNode.getBoundingClientRect();
-          return { fuori: fuori, libro: libro, vis: vis, bordo: [Math.round(sc.right - fb.right), Math.round(sc.bottom - fb.bottom)] };
-        })()`);
-        var dove = m.join("x") + " " + stag;
-        if (r.fuori.length) no(dove + ": " + r.fuori.join(" · "));
-        if (!r.libro || r.bordo[0] < 10 || r.bordo[1] < 10) no(dove + ": la copertina non ha lo spessore del libro (" + JSON.stringify(r) + ")");
-        if (r.vis.length !== 4 || r.vis.some(function (v) { return v <= 50; })) no(dove + ": un calciatore è nascosto (si vede " + r.vis.join("%, ") + "%)");
-        x.push(dove + " visti " + r.vis.join("/") + "%");
+  // al10 (29 nov 2026, il proprietario: «aprire l'album non mi soddisfa per niente… sfogliarlo ci vuole una vita») Lo scaffale su 360x640 e
+  //  360x780: ogni copertina (oggi e 2017-18) ha le scritte dentro la cornice e intere, i 4 calciatori arrivano e di ognuno si vede più di metà
+  //  corpo (pixel veri dei busti), il conto; le stagioni mai giocate spente; il tocco accende le luci e in meno di un secondo apre il catalogo.
+  COPIONE.aggiungi("al10", { nome: "Album: lo scaffale, ogni copertina con le scritte dentro e i 4 calciatori visibili, le stagioni mai giocate spente, il tocco apre il catalogo in meno di un secondo", fai: async function () {
+    var x = [], stat = {}; W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
+    try {
+      for (var m of [[360, 640], [360, 780]]) {
+        var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+        var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; stat.al_201718 = d.st.al_201718; pulisciViste(P); senzaScelte(P);
+        var fr = document.getElementById("tel-Paky"); fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; P.dispatchEvent(new P.Event("resize")); await W.dorme(300);
+        await apriScaffale(P);
+        for (var stag of ["oggi", "2017-18"]) {
+          var t = q(P, ".cat-cop[data-stag='" + stag + "']"), gr = q(P, ".cat-scaff"); gr.scrollTop = Math.max(0, t.offsetTop - 10);
+          if (!await W.aspetta(function () { return t.querySelectorAll(".cat-bu canvas").length === 4; }, 25000)) no(m.join("x") + " " + stag + ": i 4 calciatori della copertina non arrivano");
+          await W.dorme(600);
+          var tr = t.getBoundingClientRect(), cor = { left: tr.left + 5, right: tr.right - 5, top: tr.top + 5, bottom: tr.bottom - 5 }, fuori = [];
+          [].forEach.call(t.querySelectorAll(".cat-an small, .cat-an b, .cat-an i, .cat-pc, .cat-pk"), function (e) { var r = e.getBoundingClientRect(); if (r.width && (r.left < cor.left - 1 || r.right > cor.right + 1 || r.top < cor.top - 1 || r.bottom > cor.bottom + 1)) fuori.push("«" + e.textContent + "» fuori dalla cornice"); if (e.scrollWidth > e.clientWidth + 1) fuori.push("«" + e.textContent + "» tagliato"); });
+          if (!/^\d+ \/ \d{3}$/.test(testo(P, ".cat-cop[data-stag='" + stag + "'] .cat-pc"))) fuori.push("il conto dice «" + testo(P, ".cat-cop[data-stag='" + stag + "'] .cat-pc") + "»");
+          // di ognuno più di metà corpo: dietro la 2ª (c1), poi la 3ª e la 4ª (c2, c3), davanti la campione (c0)
+          var dati = [".c1", ".c2", ".c3", ".c0"].map(function (c) { var cv = t.querySelector(".cat-bu " + c + " canvas"); return { c: cv, r: cv.getBoundingClientRect(), d: cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data }; });
+          var alfa = function (z, px, py) { var a = Math.floor((px - z.r.left) / z.r.width * z.c.width), b = Math.floor((py - z.r.top) / z.r.height * z.c.height); return a < 0 || b < 0 || a >= z.c.width || b >= z.c.height ? 0 : z.d[(b * z.c.width + a) * 4 + 3]; };
+          var vis = dati.map(function (z, io) { var tot = 0, vede = 0; for (var i = 0; i < 40; i++) for (var j = 0; j < 40; j++) { var px = z.r.left + (i + .5) / 40 * z.r.width, py = z.r.top + (j + .5) / 40 * z.r.height; if (alfa(z, px, py) < 128) continue; tot++; if (!dati.slice(io + 1).some(function (y) { return alfa(y, px, py) >= 128; })) vede++; } return tot ? Math.round(vede / tot * 100) : 0; });
+          var dove = m.join("x") + " " + stag;
+          if (fuori.length) no(dove + ": " + fuori.join(" · "));
+          if (vis.some(function (v) { return v <= 50; })) no(dove + ": un calciatore è nascosto (si vede " + vis.join("%, ") + "%)");
+          x.push(dove + " visti " + vis.join("/") + "%");
+        }
+        if (!q(P, ".cat-cop[data-stag='2016-17']").classList.contains("spento")) no("la 2016-17 (mai giocata) non è spenta");
+        // il tocco: le luci e il catalogo in meno di un secondo
+        q(P, ".cat-scaff").scrollTop = 0; var t0 = performance.now(); q(P, ".cat-cop[data-stag=oggi]").click();
+        await W.aspetta(function () { return q(P, ".cat-lista .cat-sq"); }, 5000); var ms = Math.round(performance.now() - t0);
+        if (ms > 1000) no(m.join("x") + ": dal tocco al catalogo " + ms + " ms (voluto meno di un secondo)");
+        x.push("tocco → catalogo " + ms + " ms");
       }
-    }
-    return "scritte dentro, libro con dorso e pagine; " + x.join(" · ");
+    } finally { W.__statFinte = null; }
+    return "scritte dentro, calciatori visibili, spente le mai giocate; " + x.join(" · ");
   } });
-  // al11 (28 nov 2026, il proprietario: «quando sfogli le pagine sembra che stai sparando colpi di pistola… una leggera vibrazione ci potrebbe stare»)
-  //  I suoni veri di carta (suoni/album: 6 registrazioni) arrivano quando si apre l'album; la copertina fa il suono del cartone e vibra quando si
-  //  appoggia (MAI al tocco); col dito: il fruscio appena la pagina si alza, nessuna vibrazione mentre si trascina; lasciata girare, il colpo della
-  //  pagina («flap») cade quando si appoggia e lì un colpetto leggero; tirata poco e lasciata tornare: niente colpo, niente vibrazione; col tasto ›
-  //  tre volte di fila le vibrazioni mai più vicine di 350 ms; due suoni di pagina di fila mai identici.
-  COPIONE.aggiungi("al11", { nome: "Album: i suoni veri della carta (fruscio, pagina col colpo quando si appoggia, copertina) e la vibrazione leggera solo quando la pagina si posa", fai: async function () {
+  // al11 (29 nov 2026) Il suono: solo il cartone della copertina quando si apre (le pagine non si girano più: i loro suoni non si scaricano);
+  //  la vibrazione: una sola al tocco della copertina (quella del cuore: è un tasto), nessuna né suoni mentre si scorre il catalogo.
+  COPIONE.aggiungi("al11", { nome: "Album: il suono del cartone quando si apre una copertina (solo quello), una vibrazione sola al tocco, niente mentre si scorre", fai: async function () {
     var stat = {}; W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
-    var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-    var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P);
-    var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0], S = g.provaAlbum.suoni, vib = [], son = [];
-    P.navigator.vibrate = function (p) { vib.push([P.performance.now(), p]); return true; };
-    S.spia = function (tipo, k, off, dopo, posa, colpo) { var t = P.performance.now(); son.push({ tipo: tipo, k: k, t: t, colpo: posa == null ? null : t + (colpo - off + dopo) * 1000 }); };
-    P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .scaf"); }, 20000)) no("la copertina non arriva");
-    if (!await W.aspetta(function () { return Object.keys(S.b).length === 6; }, 15000)) no("i suoni dell'album non arrivano: " + Object.keys(S.b).join(", "));
-    // 1. la copertina
-    var t0 = P.performance.now(); await apriCopertina(P); await W.dorme(300);
-    var sc = son.filter(function (x) { return x.tipo === "copertina"; });
-    if (sc.length !== 1) no("la copertina: suoni " + JSON.stringify(son));
-    if (vib.length !== 1 || vib[0][0] - t0 < 1500) no("la copertina deve vibrare una volta sola quando si appoggia, non al tocco: " + JSON.stringify(vib.map(function (v) { return [Math.round(v[0] - t0), v[1]]; })));
-    if (Math.abs(vib[0][0] - sc[0].colpo) > 120) no("il colpo del cartone non cade quando la copertina si appoggia (" + Math.round(sc[0].colpo - vib[0][0]) + " ms)");
-    // 2. il dito: tira, trascina, lascia
-    var scena = q(P, ".lb-scena"), r = scena.getBoundingClientRect(), y = r.top + r.height * 0.5;
-    function pe(tipo, x) { scena.dispatchEvent(new P.PointerEvent(tipo, { bubbles: true, cancelable: true, pointerId: 7, button: 0, isPrimary: true, clientX: x, clientY: y })); }
-    async function trascina(da, a, passi, ms) { pe("pointerdown", r.left + r.width * da); for (var i = 1; i <= passi; i++) { pe("pointermove", r.left + r.width * (da + (a - da) * i / passi)); await W.dorme(ms || 25); } }
-    var ap = 0; await W.dorme(600); vib = []; son = [];
-    await trascina(0.9, 0.35, 14);
-    if (vib.length) no("vibra mentre si trascina: " + vib.length);
-    if (son.length !== 1 || son[0].tipo !== "fruscio") no("appena si tira la pagina ci vuole un fruscio (solo quello): " + JSON.stringify(son.map(function (x) { return x.tipo; })));
-    pe("pointerup", r.left + r.width * 0.35);
-    if (!await W.aspetta(function () { return vib.length === 1; }, 3000)) no("la pagina girata col dito non vibra quando si appoggia");
-    var pg = son.filter(function (x) { return x.tipo === "pagina"; });
-    if (pg.length !== 1) no("girata col dito: i suoni della pagina sono " + pg.length);
-    if (Math.abs(vib[0][0] - pg[0].colpo) > 120) no("il colpo della pagina non cade quando si appoggia (" + Math.round(pg[0].colpo - vib[0][0]) + " ms)");
-    if (vib[0][1] > 14) no("la vibrazione non è leggera: " + vib[0][1]);
-    var dito = Math.round(pg[0].colpo - vib[0][0]);
-    // 3. tirata poco e lasciata tornare
-    await W.dorme(900); vib = []; son = [];
-    await trascina(0.9, 0.75, 12, 60); await W.dorme(200); pe("pointerup", r.left + r.width * 0.75); await W.dorme(1200);
-    if (vib.length) no("la pagina che torna indietro non deve vibrare: " + vib.length);
-    if (son.some(function (x) { return x.tipo === "pagina"; })) no("la pagina che torna indietro non deve fare il colpo");
-    // 4. col tasto ›, tre volte di fila
-    vib = []; son = [];
-    for (var n = 0; n < 3; n++) { var b = q(P, ".lb-fr.giu"); if (b) b.click(); await W.dorme(250); while (g.provaAlbum && P.document.querySelector(".lb-scena") && son.length < n + 1) await W.dorme(50); await W.dorme(600); }
-    await W.dorme(700);
-    for (var i = 1; i < vib.length; i++) if (vib[i][0] - vib[i - 1][0] < 350) no("vibrazioni a raffica: " + Math.round(vib[i][0] - vib[i - 1][0]) + " ms · " + JSON.stringify(vib.map(function (v) { return [Math.round(v[0] - vib[0][0]), v[1]]; })) + " · suoni " + JSON.stringify(son.map(function (x) { return [Math.round(x.t - vib[0][0]), x.tipo, x.colpo && Math.round(x.colpo - vib[0][0])]; })));
-    var pp = son.filter(function (x) { return x.tipo === "pagina"; });
-    if (pp.length < 3 || vib.length < 3) no("col tasto ›: " + pp.length + " suoni di pagina e " + vib.length + " vibrazioni (ne servono 3)");
-    for (var j = 1; j < pp.length; j++) if (pp[j].k === pp[j - 1].k) no("due suoni di pagina di fila uguali: " + pp[j].k);
-    S.spia = null;
-    return "6 suoni arrivati; copertina: cartone e un colpetto quando si appoggia; col dito: fruscio, niente vibrazione trascinando, colpo e colpetto insieme (" + dito + " ms); tornata indietro: niente; col tasto ›: " + pp.map(function (x) { return x.k; }).join(", ") + ", vibrazioni a " + vib.slice(1).map(function (v, i) { return Math.round(v[0] - vib[i][0]); }).join(", ") + " ms";
+    try {
+      var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P); senzaScelte(P);
+      var S = album(P).suoni, vib = [], son = [];
+      P.navigator.vibrate = function (p) { vib.push([P.performance.now(), p]); return true; };
+      S.spia = function (tipo, k) { son.push({ tipo: tipo, k: k, t: P.performance.now() }); };
+      await apriScaffale(P);
+      if (!await W.aspetta(function () { return S.b.copertina; }, 15000)) no("il suono della copertina non arriva");
+      await W.dorme(300); vib = []; son = [];
+      q(P, ".cat-cop[data-stag=oggi]").click(); await W.aspetta(function () { return q(P, ".cat-lista .cat-sq"); }, 5000); await W.dorme(300);
+      if (son.length !== 1 || son[0].tipo !== "copertina") no("al tocco della copertina i suoni sono " + JSON.stringify(son.map(function (s) { return s.tipo; })) + " (voluto: il cartone)");
+      if (vib.length !== 1 || vib[0][1] > 15) no("al tocco della copertina le vibrazioni sono " + JSON.stringify(vib.map(function (v) { return v[1]; })) + " (voluta una, leggera)");
+      if (Object.keys(S.b).some(function (k) { return k !== "copertina"; })) no("si scaricano anche i suoni delle pagine: " + Object.keys(S.b).join(", "));
+      // scorrere: niente suoni, niente vibrazioni
+      vib = []; son = []; var L = q(P, ".cat-lista");
+      for (var i = 0; i < 25; i++) { L.scrollTop += 120; await W.dorme(40); }
+      await W.dorme(600);
+      if (vib.length || son.length) no("scorrendo: vibrazioni " + vib.length + ", suoni " + son.length);
+      return "il cartone al tocco (un suono, una vibrazione leggera), solo quel suono scaricato; scorrendo niente";
+    } finally { W.__statFinte = null; if (P) album(P).suoni.spia = null; }
   } });
   // al12 (29 nov 2026, il proprietario sul suo Samsung con la v471: «📦 Il pacchetto non si è aperto… riprova», sempre) la scrittura del
   //  pacchetto rispetta le regole del Firestore VERO: nessuna lista dentro una lista («Nested arrays are not supported»: l'ultimo pacchetto
