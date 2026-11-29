@@ -79,7 +79,8 @@ async function turno() {
       if (!n) return;
       const k = String(++nf).padStart(2, "0");
       if (arg.solo !== "412") await scatta(n, PRE + k + "-" + f + "-360", 360, 640);
-      if (arg.solo !== "360") await scatta(n, PRE + k + "-" + f + "-412", 412, 915);
+      const AL = (arg.alto || "412x915").split("x").map(Number);   // (--alto 360x780: il secondo telefono)
+      if (arg.solo !== "360") await scatta(n, PRE + k + "-" + f + "-" + AL.join("x"), AL[0], AL[1]);
     }
     fs.writeFileSync(DIARIO, "Copione " + quale + " in " + N + " (" + DOM + ") · " + new Date().toISOString() + "\n");
     const AMICI = ["Giulia", "Luca", "Sara", "Marco", "Ugo", "Rita", "Teo", "Nina", "Elia"].slice(0, N - 1);

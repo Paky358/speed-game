@@ -21,7 +21,6 @@
   var MANO_MS = 1500;              // la lancetta comune: chi la muove la tiene finché è fermo da più di 1,5 s
   var TURNI_INSIEME = 7;           // "Tutti insieme" sullo stesso telefono
   var SQ = ["A", "B"];
-  var FRASI = ["Più a destra!", "Più a sinistra!", "Fidatevi di me", "Ma che dici?!", "È ovvio!", "Ci sta", "Non ci credo", "Lo sapevo!"];
 
   function fmtN(n) { var s = String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }   // 1.000
   // il ventaglio degli avatar sul bordo nella rivelazione: [giro verso l'esterno, spostamento di lato] per il 1°, 2°, 3°… vicino
@@ -174,7 +173,7 @@
       out.forEach(function (w) { M.usateP[w] = 1; M.recP.push(w); }); M.salva();
       return out;
     };
-    M.salva = function () { scriviLS(LS_SC, M.recS, 450); scriviLS(LS_PA, M.recP, 600); };
+    M.salva = function () { scriviLS(LS_SC, M.recS, 600); scriviLS(LS_PA, M.recP, 600); };
     return M;
   }
   // il mazzo in breve (per la ripresa: scale e parole già uscite in questa partita) e il mazzo rifatto da lì
@@ -480,12 +479,11 @@
     var ui = { t: t, s: s };
     ui.Q = creaQuadrante(t);
     ui.esci = el("button", { class: "lu-esci", type: "button", "aria-label": "Esci", text: "‹", onclick: onEsci });
-    ui.a = el("div", { class: "lu-box a" }); ui.aT = el("span"); ui.aN = el("b"); ui.a.appendChild(ui.aT); ui.a.appendChild(ui.aN);
-    ui.b = el("div", { class: "lu-box b" }); ui.bT = el("span"); ui.bN = el("b"); ui.b.appendChild(ui.bT); ui.b.appendChild(ui.bN);
+    ui.punti = el("div", { class: "lu-punti" }); ui.chips = {}; ui.kChips = "";   // i punteggi di tutti, in alto (29 nov 2026)
     ui.timer = el("div", { class: "lu-timer spento", html: "<svg viewBox='0 0 36 36'><circle cx='18' cy='18' r='15.5' class='f'/><circle cx='18' cy='18' r='15.5' class='p'/></svg><span></span>" });
     ui.timerP = ui.timer.querySelector(".p"); ui.timerN = ui.timer.querySelector("span");
     ui.turnoTx = el("small", { class: "lu-turno" });
-    var barra = el("div", { class: "lu-barra" }, [ui.esci, ui.a, el("div", { class: "lu-centro" }, [ui.turnoTx, ui.timer]), ui.b]);
+    var barra = el("div", { class: "lu-barra" }, [ui.esci, ui.punti, el("div", { class: "lu-centro" }, [ui.turnoTx, ui.timer])]);
     ui.avImg = el("img", { alt: "" }); ui.av = el("div", { class: "lu-av" }, [ui.avImg]);
     ui.chi = el("b"); ui.sotto = el("span");
     var testa = el("div", { class: "lu-testa" }, [ui.av, el("div", { class: "lu-chi" }, [ui.chi, ui.sotto])]);
@@ -495,11 +493,9 @@
     var estremi = el("div", { class: "lu-estremi" }, [ui.sx, ui.dx, ui.firma]);
     // la scala e la parola stanno nella metà di sotto del disco (sotto i due capi della mezza ruota)
     ui.Q.corpo.appendChild(estremi); ui.Q.corpo.appendChild(ui.parola);
-    ui.gente = el("div", { class: "lu-gente" });
     ui.pan = el("div", { class: "lu-pan" });
-    ui.fondo = el("div", { class: "lu-fondo" });
     ui.banner = el("div", { class: "lu-banner" });
-    ui.root = el("div", { class: "lu" }, [barra, testa, ui.Q.nodo, ui.gente, ui.pan, ui.fondo, ui.banner]);
+    ui.root = el("div", { class: "lu" }, [barra, testa, ui.Q.nodo, ui.pan, ui.banner]);
     s._contenuto.appendChild(ui.root);
     return ui;
   }
@@ -896,8 +892,9 @@
         H.scadenza = Date.now() + T_COSA * 1000;
       } else {
         H.modo = "classico"; H.sub = "scala";
-        // Classico: due scale tra cui scegliere (con «Mescolate» una delle due è vostra; con «Solo le nostre» tutte e due, finché ci sono)
-        var due = mescola([H.mazzo.scala("classico", nostra), H.mazzo.scala("classico", nostra && H.imp.nostreModo === "solo")].filter(Boolean));
+        // Classico: tre scale tra cui scegliere (29 nov 2026; con «Mescolate» una delle tre è vostra; con «Solo le nostre» tutte, finché ci sono)
+        var solo = nostra && H.imp.nostreModo === "solo";
+        var due = mescola([H.mazzo.scala("classico", nostra), H.mazzo.scala("classico", solo), H.mazzo.scala("classico", solo)].filter(Boolean));
         H.seg.due = due;
         H.seg.nostre = due.map(function (s) { return !!s.nostra; });
         H.seg.scale = due.map(function (s) { return [s.sx, s.dx]; });
@@ -923,7 +920,7 @@
     // le mosse (dell'host e degli amici)
     function mossa(id, m) {
       var p = pById(id);
-      if (m.t === "frase") return frase(id, m.k);
+      if (m.t === "frase") return;   // (le frasi veloci non ci sono più: 29 nov 2026)
       if (m.t === "squadra") { if (H.fase === "lobby" && p) { p.sq = m.s === 1 ? 1 : 0; bd(); } return; }
       if (H.fase !== "gioco" || !p || p.via) return;   // chi guarda soltanto non fa mosse
       if (H.respiro) return;   // (il respiro dopo una ripresa: nessuna mossa conta, il tempo è fermo)
@@ -938,7 +935,7 @@
         if (id !== H.sens || H.pausa) return;
         if (H.modo === "classico") {
           if (m.t === "scala" && H.sub === "scala") {
-            var si = m.i === 1 && H.seg.scale[1] ? 1 : 0;
+            var si = (m.i | 0) > 0 && H.seg.scale[m.i | 0] ? m.i | 0 : 0;
             H.scala = H.seg.scale[si]; H.scalaN = !!(H.seg.nostre || [])[si]; H.sub = "indizio";
             (H.seg.due || []).forEach(function (s, j) { if (j !== si) H.mazzo.libera(s); });   // la scala vostra non scelta può tornare
             return bd();
@@ -1008,13 +1005,6 @@
       if (H.conferme.length && Math.abs(v - H.lanConf) > 0.5) {   // qualcuno sposta: le conferme si spengono
         H.conferme = []; avvisa("✋ " + nomeDi(id) + " ha spostato: confermate di nuovo"); bd();
       }
-    }
-    function frase(id, k) {
-      k = k | 0; if (k < 0 || k >= FRASI.length) return;
-      if (!pById(id) && !inGuarda(id)) return;
-      if (H.fase === "gioco" && id === H.sens && (H.passo === "indovina" || H.passo === "scommette")) return;   // il sensitivo è muto
-      var ora = Date.now(); if (ora - (H.ultFrase[id] || 0) < 1200) return; H.ultFrase[id] = ora;
-      veloce({ t: "frase", chi: id, k: k });
     }
     function rivela() {
       if (H.passo !== "indovina" && H.passo !== "scommette") return;
@@ -1273,7 +1263,6 @@
     if (m.t === "lan") lanRemota(UI, m, cb);
     else if (m.t === "lanNo") lanNegata(UI, m, cb);
     else if (m.t === "lanP") lancetteDiTutti(UI, m, cb);
-    else if (m.t === "frase") fumetto(UI, m);
     else if (m.t === "avviso") banner(UI, m.tx);
   }
 
@@ -1335,14 +1324,14 @@
     ui.cb = cb; ui.vm = null; ui.kTurno = null; ui.kPan = null; ui.kRiv = null; ui.kTimer = null; ui.scade = 0;
     ui.drag = false; ui.lastN = 0; ui.inviato = null; ui.ultInvio = 0; ui.anim = false; ui.lanP = {}; ui.bloccP = [];
     ui.manoVista = null; ui.kGente = ""; ui.avvN = null; ui.bozza = 50; ui.kBozza = null; ui.scrivo = false; ui.toccato = false; ui.mioLan = 50;
-    // in fondo: le faccine (il mio avatar le fa sui telefoni di tutti) e le frasi veloci
+    // le faccine (il mio avatar le fa sui telefoni di tutti): piccole, nell'angolo in basso a destra della ruota, dove il disco è tondo
     ui.targa = !!t.guarda && !t.eliminazione;
     ui.fac = ui.targa ? null : t.faccine();
     if (ui.targa) ui.root.classList.add("lu-targa");
-    ui.bFrasi = t.el("button", { class: "lu-frasi-b", type: "button", "aria-label": "Frasi veloci", text: "💬", onclick: function () { apriFrasi(ui); } });
-    ui.muto = t.el("div", { class: "lu-muto", text: "🤐 Muto come un pesce: non puoi aiutarli!" });
-    if (ui.fac) ui.fondo.appendChild(ui.fac);
-    ui.fondo.appendChild(ui.bFrasi); ui.fondo.appendChild(ui.muto);
+    if (ui.fac) {
+      ui.fac.classList.add("lu-facc"); ui.Q.nodo.appendChild(ui.fac);
+      ui.fac.addEventListener("pointerdown", function (e) { e.stopPropagation(); });   // (il dito sulle faccine non muove la lancetta)
+    }
     t.mostra(ui.s);
     ui.Q.misura();
     ui.tic = setInterval(function () {
@@ -1356,21 +1345,6 @@
       if (v.formula !== "solo" && v.passo === "indovina" && !ui.drag && ui.confV != null && Date.now() - (ui.suT || 0) > 600 && Math.abs(ui.Q.v - ui.confV) > 0.25) ui.Q.lan(ui.confV, true);
     }, 250);
     return ui;
-  }
-  function apriFrasi(ui) {
-    if (ui.menuFrasi) { chiudiFrasi(ui); return; }
-    var t = ui.t, m = t.el("div", { class: "lu-frasi" });
-    FRASI.forEach(function (f, k) { m.appendChild(bottone(t, "grigio piccolo", f, function () { ui.cb.invia({ t: "frase", k: k }); chiudiFrasi(ui); })); });
-    ui.root.appendChild(m); ui.menuFrasi = m;
-  }
-  function chiudiFrasi(ui) { if (ui.menuFrasi && ui.menuFrasi.parentNode) ui.menuFrasi.parentNode.removeChild(ui.menuFrasi); ui.menuFrasi = null; }
-  function fumetto(ui, m) {
-    var p = gioc(ui.vm, m.chi), g = (ui.vm.guarda || []).filter(function (x) { return x.id === m.chi; })[0];
-    var nome = m.chi === ui.cb.myId ? "Tu" : (p ? p.nome : g ? g.nome : "…");
-    var f = ui.t.el("div", { class: "lu-fum", text: nome + ": " + (FRASI[m.k] || "") });
-    f.style.top = (22 + Math.random() * 22).toFixed(0) + "%";
-    ui.root.appendChild(f);
-    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 2700);
   }
   function gioc(vm, id) { var l = (vm && vm.players) || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   // chi sono in questo turno
@@ -1407,7 +1381,7 @@
     // (la rivelazione: finché la tendina non si è aperta i punti restano quelli di prima, se no si capisce chi ha fatto punti)
     var kRv = "riv|" + vm.partita + "|" + vm.turno, Rv = vm.passo === "rivela" ? vm.rivela : null;
     var vmP = Rv && !Rv.saltato && (ui.kRiv !== kRv ? (vm.resta || 0) >= T_RIVELA - 2 : ui.anim) ? puntiPrima(vm) : vm;
-    if (!ui.anim) mettiPunti(ui, vmP, r);
+    mettiPunti(ui, vmP, r);
     var turnoTesto = vm.formula === "squadre" ? (vm.spareggio ? "Spareggio" : "Turno " + vm.turno) : "Turno " + vm.turno + (vm.turniTot ? "/" + vm.turniTot : "");
     tx(ui.turnoTx, (r.guardo ? "👀 " : "") + turnoTesto);
     // ---- il sensitivo e la parola ----
@@ -1461,16 +1435,11 @@
         else if (vm.passo !== "indovina") Q.togli();
       }
     }
-    // ---- chi c'è (conferme, lucchetti, voti, punti) ----
-    mettiGente(ui, vmP, r);
     // ---- il pannello in basso (fatto una volta per turno e passo) ----
     pannello(ui, vm, r, seg);
     // ---- in fondo: il sensitivo è muto mentre gli altri indovinano ----
     var muto = r.sensIo && (vm.passo === "indovina" || vm.passo === "scommette");
     if (ui.fac) ui.fac.style.display = muto ? "none" : "";
-    ui.bFrasi.style.display = muto ? "none" : "";
-    ui.muto.style.display = muto ? "" : "none";
-    if (muto) chiudiFrasi(ui);
   }
   function sottotitolo(vm, r, sens) {
     var nome = sens ? sens.nome : "";
@@ -1489,59 +1458,62 @@
     if (vm.passo === "rivela") return vm.rivela && vm.rivela.saltato ? "Turno saltato" : "🥁 Ecco dov'era!";
     return "";
   }
-  function mettiPunti(ui, vm, r) {
-    var my = r.io ? gioc(vm, r.io.id) || r.io : null;   // (dalla foto passata: nella rivelazione i punti di prima)
+  // i punteggi in alto (29 nov 2026, come negli altri giochi): ognuno col nome intero e i punti; a squadre e «tutti insieme»
+  // un riquadro per squadra (o uno solo) coi nomi dentro. I segni del momento (🔮 il sensitivo, ✅ ha confermato, ✋ tiene la
+  // lancetta, 🔒 ha bloccato, ⬅️➡️ la scommessa) accanto al nome
+  function segnoDi(vm, p) {
+    if (p.id === vm.sens) return "🔮";
     if (vm.formula === "squadre") {
-      ui.a.className = "lu-box a sq" + (my && my.sq === 0 && !r.guardo ? " mia" : "") + (vm.sensSq === 0 && vm.passo !== "rivela" ? " tocca" : "");
-      ui.b.className = "lu-box b sq" + (my && my.sq === 1 && !r.guardo ? " mia" : "") + (vm.sensSq === 1 && vm.passo !== "rivela" ? " tocca" : "");
-      tx(ui.aT, "Squadra A" + (my && my.sq === 0 && !r.guardo ? " · tu" : "")); tx(ui.aN, fmtN(vm.sqPunti[0]));
-      tx(ui.bT, "Squadra B" + (my && my.sq === 1 && !r.guardo ? " · tu" : "")); tx(ui.bN, fmtN(vm.sqPunti[1]));
-      return;
+      if (vm.passo === "indovina" && p.sq === vm.sensSq) return (vm.conferme || []).indexOf(p.id) >= 0 ? "✅" : vm.mano === p.id ? "✋" : "";
+      if (vm.passo === "scommette" && p.sq !== vm.sensSq) { var vo = (vm.voti || {})[p.id]; return vo === "sx" ? "⬅️" : vo === "dx" ? "➡️" : "🤔"; }
+      return "";
     }
-    if (vm.formula === "insieme") {
-      ui.a.className = "lu-box a ins"; ui.b.className = "lu-box b";
-      tx(ui.aT, "🤝 Insieme"); tx(ui.aN, fmtN(vm.tot || 0));
-      tx(ui.bT, "Su"); tx(ui.bN, fmtN((vm.turniTot || 0) * 4));
-      return;
-    }
-    var ord = vm.players.slice().sort(function (a, b) { return b.punti - a.punti; }), primo = ord[0];
-    ui.a.className = "lu-box a"; ui.b.className = "lu-box b";
-    var pari = primo ? ord.filter(function (q) { return q.punti === primo.punti; }).length : 0;
-    tx(ui.aT, "In testa"); tx(ui.aN, !primo || !primo.punti ? "—" : pari > 1 ? "In " + pari + " a " + fmtN(primo.punti) : primo.nome.split(" ")[0] + " " + fmtN(primo.punti));
-    if (my && !r.guardo) { tx(ui.bT, "Tu · " + (1 + ord.filter(function (q) { return q.punti > my.punti; }).length) + "°"); tx(ui.bN, fmtN(my.punti)); }
-    else if (r.aspetto) { tx(ui.bT, "Entri tra poco"); tx(ui.bN, "✋"); }
-    else { tx(ui.bT, "Guardi"); tx(ui.bN, "👀"); }
+    if (vm.formula === "insieme") return vm.passo === "indovina" ? ((vm.conferme || []).indexOf(p.id) >= 0 ? "✅" : vm.mano === p.id ? "✋" : "") : "";
+    return vm.passo === "indovina" && (vm.bloccati || []).indexOf(p.id) >= 0 ? "🔒" : "";
   }
-  function mettiGente(ui, vm, r) {
-    var t = ui.t, lista = [], myId = ui.cb.myId;
-    vm.players.forEach(function (p) {
-      var badge = "", cls = "";
-      if (vm.formula === "squadre") {
-        cls = p.sq === 1 ? "b" : "a";
-        if (vm.passo === "indovina" && p.sq === vm.sensSq && p.id !== vm.sens) { if ((vm.conferme || []).indexOf(p.id) >= 0) { badge = "✅"; cls += " si"; } else if (vm.mano === p.id) badge = "✋"; }
-        else if (vm.passo === "scommette" && p.sq !== vm.sensSq) { var vo = (vm.voti || {})[p.id]; badge = vo === "sx" ? "⬅️" : vo === "dx" ? "➡️" : "🤔"; if (vo) cls += " si"; }
-        else if (vm.passo === "indovina" || vm.passo === "scommette") { if (vm.passo === "indovina" && p.sq !== vm.sensSq) return; if (vm.passo === "scommette" && p.sq === vm.sensSq) return; }
-        if (p.id === vm.sens) { if (vm.passo === "indovina" || vm.passo === "scommette") return; badge = "🔮"; }
-      } else if (vm.formula === "insieme") {
-        if (p.id === vm.sens) badge = "🔮";
-        else if (vm.passo === "indovina") { if ((vm.conferme || []).indexOf(p.id) >= 0) { badge = "✅"; cls = "si"; } else if (vm.mano === p.id) badge = "✋"; }
-      } else {
-        if (p.id === vm.sens) badge = "🔮";
-        else if (vm.passo === "indovina" && (vm.bloccati || []).indexOf(p.id) >= 0) { badge = "🔒"; cls = "si"; }
-        badge = badge + " " + fmtN(p.punti);
-      }
-      if (p.via || p.forse) cls += " via";
-      if (p.id === myId) cls += " tu";
-      lista.push({ id: p.id, nome: (p.forse ? "📶 " : "") + (p.id === myId ? "Tu" : p.nome), badge: badge, cls: cls });
+  function mettiPunti(ui, vm, r) {
+    var my = r.io ? gioc(vm, r.io.id) || r.io : null, myId = ui.cb.myId, l = [];   // (dalla foto passata: nella rivelazione i punti di prima)
+    function nomeDi(p) { return (p.forse ? "📶 " : "") + p.nome; }
+    function membri(fn) {
+      return vm.players.filter(fn).map(function (p) { var s = segnoDi(vm, p); return { t: nomeDi(p) + (s ? " " + s : ""), tu: p.id === myId && !r.guardo, via: !!(p.via || p.forse) }; });
+    }
+    if (vm.formula === "squadre") {
+      [0, 1].forEach(function (q) {
+        l.push({ k: "sq" + q, cls: "sq " + (q ? "b" : "a") + (my && my.sq === q && !r.guardo ? " mia" : "") + (vm.sensSq === q && vm.passo !== "rivela" ? " tocca" : ""),
+          n: "Squadra " + SQ[q], num: vm.sqPunti[q], sub: membri(function (p) { return p.sq === q && !p.via; }) });
+      });
+    } else if (vm.formula === "insieme") {
+      l.push({ k: "ins", cls: "ins", n: "🤝 Insieme", num: vm.tot || 0, suf: " su " + fmtN((vm.turniTot || 0) * 4), sub: membri(function (p) { return !p.via; }) });
+    } else {
+      vm.players.forEach(function (p) {
+        if (p.via && p.id !== myId) return;
+        var s = segnoDi(vm, p);
+        l.push({ k: p.id, cls: (p.id === myId && !r.guardo ? "tu" : "") + (p.via || p.forse ? " via" : "") + (p.id === vm.sens ? " sens" : ""), n: nomeDi(p), num: p.punti || 0, segno: s });
+      });
+    }
+    mettiChips(ui, l);
+  }
+  function mettiChips(ui, l) {
+    var k = JSON.stringify(l); if (k === ui.kChips) return; ui.kChips = k;
+    var el = ui.t.el, box = ui.punti, vecchi = ui.chips || {}, nuovi = {};
+    box.classList.toggle("uno", l.length === 1); box.classList.toggle("tanti", l.length > 4);
+    l.forEach(function (d, i) {
+      var c = vecchi[d.k];
+      if (!c) { c = { n: el("span", { class: "n" }), v: el("b"), s: el("i"), sub: el("small") }; c.el = el("div", { class: "lu-c" }, [c.n, c.v, c.s, c.sub]); }
+      c.el.className = "lu-c " + (d.cls || "") + (d.sub ? " con-sub" : "");
+      tx(c.n, d.n); c.num = d.num; c.suf = d.suf || "";
+      if (!c.conta) tx(c.v, fmtN(d.num) + c.suf);
+      tx(c.s, d.segno || ""); c.s.style.display = d.segno ? "" : "none";
+      if (d.sub) {
+        var ks = JSON.stringify(d.sub);
+        if (ks !== c.kSub) { c.kSub = ks; svuota(c.sub); d.sub.forEach(function (m, j) { if (j) c.sub.appendChild(document.createTextNode(" · ")); c.sub.appendChild(el("span", { class: (m.tu ? "tu" : "") + (m.via ? " via" : ""), text: m.t })); }); }
+        c.sub.style.display = "";
+      } else c.sub.style.display = "none";
+      if (box.children[i] !== c.el) box.insertBefore(c.el, box.children[i] || null);
+      nuovi[d.k] = c;
     });
-    var k = JSON.stringify(lista);
-    if (k === ui.kGente) return;
-    ui.kGente = k; svuota(ui.gente);
-    // in tanti (da 9) solo le faccine coi segni: con i nomi ne entravano 7-10 e gli altri sparivano senza dirlo
-    ui.gente.classList.toggle("tanti", lista.length > 8);
-    lista.forEach(function (x) {
-      ui.gente.appendChild(t.el("div", { class: "lu-p " + x.cls, title: x.nome }, [t.el("img", { alt: "", src: srcAvatar(ui.omini[x.id], x.nome) }), t.el("span", { text: x.nome }), x.badge ? t.el("i", { text: x.badge }) : null]));
-    });
+    Object.keys(vecchi).forEach(function (x) { if (!nuovi[x] && vecchi[x].el.parentNode) vecchi[x].el.parentNode.removeChild(vecchi[x].el); });
+    ui.chips = nuovi;
   }
   // la lancetta comune che si muove (dal telefono di chi la tiene)
   function lanRemota(ui, m, cb) {
@@ -1706,7 +1678,7 @@
       } else if (tipo === "attesa") {
         ui.pan.appendChild(el("div", { class: "lu-nota", text: r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : vm.scala ? "Intanto guardate la scala: preparatevi a discutere!" : "Il sensitivo sta scegliendo la scala…" }));
       } else if (tipo === "guarda") {
-        var tg = r.sensIo ? (r.sq ? (r.ins ? "Guarda gli altri cercare il bersaglio 🍿" : "Guarda la tua squadra cercare il bersaglio 🍿") : "Guarda dove mettono la lancetta gli altri 🍿") : r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : r.guardo ? (ui.t.guarda ? "👀 Guardi la partita" : "👀 Guardi la partita: entri alla prossima.") :
+        var tg = r.sensIo ? (r.sq ? (r.ins ? "🤐 Muto come un pesce: guarda gli altri cercare il bersaglio" : "🤐 Muto come un pesce: guarda la tua squadra cercare il bersaglio") : "🤐 Muto come un pesce: guarda dove mettono la lancetta gli altri") : r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : r.guardo ? (ui.t.guarda ? "👀 Guardi la partita" : "👀 Guardi la partita: entri alla prossima.") :
           vm.passo === "scommette" ? "Aspettate la scommessa della Squadra " + SQ[1 - vm.sensSq] + "…" :
           r.scommetto ? "Guardate la lancetta: tra poco scommettete voi, più a sinistra o più a destra!" : "Guarda la lancetta degli altri…";
         ui.pan.appendChild(el("div", { class: "lu-nota", text: tg }));
@@ -1775,7 +1747,7 @@
     if (ui.kRiv === k) return;
     ui.kRiv = k;
     var subito = (vm.resta || 0) < (R.saltato ? T_SALTA : T_RIVELA) - 2;   // arrivato tardi (pagina ricaricata): niente animazione
-    ui.drag = false; Q.trascina(null); Q.tag(null); Q.togli(); chiudiFrasi(ui);
+    ui.drag = false; Q.trascina(null); Q.tag(null); Q.togli();
     function dopo(ms, fn) { setTimeout(function () { if (ui.kRiv === k && document.body.contains(ui.s)) fn(); }, ms); }
     function mostraEsito() { var e = ui.panEl && ui.panEl.esito; if (e) e.classList.add("vis"); }
     if (R.saltato) { Q.vediLan(false); Q.tendina("chiusa", true); Q.pop("⏭️ Turno saltato", "piccolo"); dopo(subito ? 0 : 300, mostraEsito); return; }
@@ -1837,14 +1809,16 @@
   }
   // i punti in alto che contano fino al nuovo valore
   function contaPunti(ui, vm, r) {
-    var da = [Number(String(ui.aN.textContent).replace(/\D/g, "")) || 0, Number(String(ui.bN.textContent).replace(/\D/g, "")) || 0];
-    mettiPunti(ui, vm, r); mettiGente(ui, vm, r);
-    if (vm.formula === "solo") return;
-    var a = vm.formula === "insieme" ? [vm.tot || 0, (vm.turniTot || 0) * 4] : [vm.sqPunti[0], vm.sqPunti[1]], n = [ui.aN, ui.bN];
-    [0, 1].forEach(function (i) {
-      if (a[i] <= da[i]) return;
-      var v = da[i]; n[i].textContent = fmtN(v); n[i].parentNode.classList.add("sale");
-      var iv = setInterval(function () { v++; n[i].textContent = fmtN(Math.min(v, a[i])); if (v >= a[i]) { clearInterval(iv); setTimeout(function () { n[i].parentNode.classList.remove("sale"); }, 500); } }, 160);
+    var da = {}; Object.keys(ui.chips || {}).forEach(function (k) { da[k] = ui.chips[k].num; });
+    mettiPunti(ui, vm, r);
+    Object.keys(ui.chips).forEach(function (k) {
+      var c = ui.chips[k], a = c.num; if (da[k] == null || !(a > da[k]) || c.conta) return;
+      var v = da[k]; c.conta = true; tx(c.v, fmtN(v) + c.suf); c.el.classList.add("sale");
+      var iv = setInterval(function () {
+        v++; if (!document.body.contains(c.el)) { clearInterval(iv); return; }
+        tx(c.v, fmtN(Math.min(v, c.num)) + c.suf);
+        if (v >= c.num) { clearInterval(iv); c.conta = false; tx(c.v, fmtN(c.num) + c.suf); setTimeout(function () { c.el.classList.remove("sale"); }, 500); }
+      }, 160);
     });
   }
 
@@ -1972,14 +1946,13 @@
       var T = { n: L.turno, sens: sens, sq: sq, modo: modoDelTurno(imp.domande, L.turno), scala: null, parola: null, bers: null, lan: 50, toccato: false };
       var nostra = L.mazzo.nostraOra();   // 📝 una scala scritta dal gruppo in questo turno?
       if (T.modo === "cosa") { var sc = L.mazzo.scala("cosa", nostra); if (!sc) T.modo = "classico"; else { T.sc = sc; T.scala = [sc.sx, sc.dx]; T.scalaN = !!sc.nostra; T.parole = L.mazzo.parole(sc, 3); T.altre = false; } }
-      if (T.modo === "classico") { T.opz = mescola([L.mazzo.scala("classico", nostra), L.mazzo.scala("classico", nostra && imp.nostreModo === "solo")].filter(Boolean)); T.bers = 3 + Math.round(Math.random() * 94); }
+      if (T.modo === "classico") { var soloN = nostra && imp.nostreModo === "solo"; T.opz = mescola([L.mazzo.scala("classico", nostra), L.mazzo.scala("classico", soloN), L.mazzo.scala("classico", soloN)].filter(Boolean)); T.bers = 3 + Math.round(Math.random() * 94); }
       if (sens === mio) L.stat.turniSensitivo++;
       L.T = T;
       t.passaA(sens, function () { schermoTurno(); });
     }
     function schermoTurno() {
       var T = L.T, ui = L.ui = scheletro(t, esci), Q = ui.Q;
-      ui.fondo.style.display = "none";
       tx(ui.turnoTx, L.formula === "squadre" ? (L.spareggio ? "Spareggio" : "Turno " + T.n) : "Turno " + T.n + "/" + TURNI_INSIEME);
       mettiPunteggio();
       mettiAvatar(ui, null, T.sens);
@@ -1993,12 +1966,12 @@
     }
     function mettiPunteggio() {
       var ui = L.ui;
-      if (L.formula === "squadre") {
-        ui.a.className = "lu-box a sq" + (L.T && L.T.sq === 0 ? " tocca" : ""); ui.b.className = "lu-box b sq" + (L.T && L.T.sq === 1 ? " tocca" : "");
-        tx(ui.aT, "Squadra A"); tx(ui.aN, fmtN(L.sqPunti[0])); tx(ui.bT, "Squadra B"); tx(ui.bN, fmtN(L.sqPunti[1]));
-      } else { tx(ui.aT, "Tutti insieme"); tx(ui.aN, fmtN(L.tot)); tx(ui.bT, "Su"); tx(ui.bN, fmtN(TURNI_INSIEME * 4)); }
-      var g = ui.gente; svuota(g);
-      if (L.formula === "squadre") [0, 1].forEach(function (q) { L.sq[q].forEach(function (n) { g.appendChild(t.el("div", { class: "lu-p " + (q ? "b" : "a") + (L.T && n === L.T.sens ? " si" : "") }, [t.el("img", { alt: "", src: srcAvatar(null, n) }), t.el("span", { text: n })])); }); });
+      var sens = L.T && L.T.sens;
+      if (L.formula === "squadre") mettiChips(ui, [0, 1].map(function (q) {
+        return { k: "sq" + q, cls: "sq " + (q ? "b" : "a") + (L.T && L.T.sq === q ? " tocca" : ""), n: "Squadra " + SQ[q], num: L.sqPunti[q],
+          sub: L.sq[q].map(function (n) { return { t: n + (n === sens ? " 🔮" : ""), tu: false, via: false }; }) };
+      }));
+      else mettiChips(ui, [{ k: "ins", cls: "ins", n: "🤝 Insieme", num: L.tot, suf: " su " + fmtN(TURNI_INSIEME * 4) }]);
     }
     function pan() { var ui = L.ui; svuota(ui.pan); ui.root.classList.remove("scrive"); ui.Q.trascina(null); return ui.pan; }
     function tienePremuto(testo) {   // "👁️ Tieni premuto per vedere il bersaglio": la tendina si apre solo finché si tiene il dito
@@ -2181,6 +2154,19 @@
       ".lu::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.4px 1.4px at 9% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 72%,#fffa,transparent),radial-gradient(1.2px 1.2px at 78% 9%,#fff,transparent),radial-gradient(1px 1px at 91% 58%,#fffa,transparent),radial-gradient(1.3px 1.3px at 56% 4%,#fff,transparent),radial-gradient(1px 1px at 4% 46%,#fff8,transparent),radial-gradient(1px 1px at 67% 88%,#fff8,transparent)}",
       ".lu>*{position:relative}",
       ".lu-barra{flex:none;display:grid;grid-template-columns:36px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}",
+      ".lu-barra{grid-template-columns:36px minmax(0,1fr) auto}",
+      ".lu-punti{min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.lu-punti::-webkit-scrollbar{display:none}",
+      ".lu-c{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;height:44px;box-sizing:border-box;padding:2px 7px;border-radius:12px;background:rgba(255,255,255,.1);text-align:center;line-height:1.1;transition:background .3s}",
+      ".lu-punti.tanti .lu-c{flex:1 0 auto;min-width:64px;max-width:120px}",
+      ".lu-c .n{display:block;font-size:11.5px;font-weight:800;color:#ffffffd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.16em;margin-bottom:-.16em}",
+      ".lu-c b{display:block;font-size:18px;font-weight:1000;white-space:nowrap;font-variant-numeric:tabular-nums}",
+      ".lu-c i{position:absolute;right:2px;top:1px;font-style:normal;font-size:12px;line-height:1}",
+      ".lu-c small{display:block;font-size:10px;font-weight:750;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.16em;margin-bottom:-.16em}.lu-c small .tu{color:#ffd43b}.lu-c small .via{opacity:.5}",
+      ".lu-c.con-sub{padding-top:1px;padding-bottom:1px}.lu-c.con-sub b{font-size:16px}",
+      ".lu-c.tu{outline:2px solid #ffd43b;outline-offset:-2px}.lu-c.tu .n{color:#fff}.lu-c.via{opacity:.45}.lu-c.sens{background:rgba(151,117,250,.28)}",
+      ".lu-c.sq.a{box-shadow:inset 0 -3px #f06595}.lu-c.sq.b{box-shadow:inset 0 -3px #5c7cfa}.lu-c.mia{outline:2px solid #ffd43b;outline-offset:-2px}.lu-c.tocca{background:rgba(255,212,59,.2)}",
+      ".lu-c.sale b{animation:luSale .35s ease infinite alternate}",
+      ".lu-dial .lu-facc{position:absolute;right:0;bottom:0;margin:0;z-index:3;transform:scale(.82);transform-origin:100% 100%}",
       ".lu-esci{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer}",
       ".lu-box{min-width:0;border-radius:12px;padding:3px 8px;background:rgba(255,255,255,.1);text-align:center;line-height:1.1;transition:background .3s}",
       ".lu-box span{display:block;font-size:11px;font-weight:800;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -2275,6 +2261,9 @@
       ".schermata.lu-piena{background:var(--o-fondo)}",
       ".lu{background:radial-gradient(120% 65% at 50% 42%,#1d2346 0%,#131833 46%,var(--o-fondo) 100%)}",
       ".lu-esci,.lu-frasi-b{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 1px 0 rgba(255,255,255,.06);color:var(--o-testo)}",
+      ".lu-c{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 1px 0 rgba(255,255,255,.06)}",
+      ".lu-c.sq.a{box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 -3px #f06595}.lu-c.sq.b{box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 -3px #5c7cfa}",
+      ".lu-c.tu,.lu-c.mia{outline-color:var(--o-oro)}.lu-c.tocca{background:var(--o-carta-viva)}.lu-c.sens{background:rgba(151,117,250,.22)}",
       ".lu-box{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 1px 0 rgba(255,255,255,.06)}",
       ".lu-box.a.sq{box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 -3px #f06595}.lu-box.b.sq{box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 -3px #5c7cfa}",
       ".lu-box.mia{outline-color:var(--o-oro)}.lu-box.tocca{background:var(--o-carta-viva)}",

@@ -4,7 +4,7 @@
 //      (ritrova il bersaglio), il sensitivo spento (tempo fermo, poi torna), Rivincita col 3-2-1, Cambia gioco.
 // 281: 4 telefoni a squadre (Cosa ne pensi?, a 7): lancetta comune contesa da due (uno solo la tiene, l'altro vede
 //      «✋ Giulia»), conferme che si spengono se qualcuno sposta, scommessa, partita intera; l'host ricarica (la partita riprende).
-// 282: 6 telefoni a squadre, Classico: due scale, indizio con la parola della scala rifiutato, uno spento più di 20 s
+// 282: 6 telefoni a squadre, Classico: tre scale (si sceglie la terza), indizio con la parola della scala rifiutato, uno spento più di 20 s
 //      (si continua; quando torna rientra al suo posto), il sensitivo che esce (turno saltato).
 // 283: chi arriva a partita cominciata guarda (niente tasti) ed entra alla Rivincita; Misto con «✏️ La scelgo io».
 // 284: sullo stesso telefono: a squadre (con la scommessa) e tutti insieme (7 turni e il voto).
@@ -287,12 +287,18 @@
     var v = vm(C);
     if (v.modo !== "classico" || v.sub !== "scala") no("non si parte col Classico (" + v.modo + "/" + v.sub + ")");
     var wS = tel(C, v.sens);
-    if (!await W.aspetta(function () { return wS.document.querySelectorAll(".lu-carta").length === 2; }, 4000)) no("il sensitivo non ha 2 scale");
+    if (!await W.aspetta(function () { return wS.document.querySelectorAll(".lu-carta").length === 3; }, 4000)) no("il sensitivo non ha 3 scale");
     if (wS.document.querySelector(".lu-g-bers").style.visibility === "hidden") no("il sensitivo non vede il bersaglio");
     var wAl = W.finestra(nomeId(C, v.players.filter(function (p) { return p.id !== v.sens; })[0].id));
     if (!await W.aspetta(function () { return wAl.document.querySelector(".lu-g-bers"); }, 4000)) no("un altro non ha il quadrante");
     if (wAl.document.querySelector(".lu-g-bers").style.visibility !== "hidden") no("un altro vede il bersaglio");
-    await giocaPasso(C); // scala
+    // la terza scala: è quella che si gioca, per tutti
+    var c3 = wS.document.querySelectorAll(".lu-carta")[2], t3 = c3.textContent;
+    c3.click();
+    if (!await W.aspetta(function () { return vm(C).sub === "indizio"; }, 3000)) no("dopo la terza scala non si passa all'indizio");
+    var sc3 = vm(C).scala || [];
+    if (t3.indexOf(sc3[0]) < 0 || t3.indexOf(sc3[1]) < 0) no("si gioca un'altra scala (" + sc3.join(" ↔ ") + ") invece della terza («" + t3 + "»)");
+    if (!await W.aspetta(function () { return T(wAl).indexOf(sc3[0]) >= 0; }, 3000)) no("gli altri non vedono la scala scelta");
     // indizio con la parola della scala: rifiutato
     var sc = vm(C).scala, campo = await W.aspetta(function () { return wS.document.querySelector(".lu-campo"); }, 3000);
     var vietata = sc[1].split(" ").filter(function (x) { return x.length >= 4; })[0] || sc[0].split(" ").filter(function (x) { return x.length >= 4; })[0];
@@ -435,7 +441,7 @@
     });
     var dial = d.querySelector(".lu-dial");
     if (dial && dial.getBoundingClientRect().height < 90) out.push("quadrante troppo piccolo (" + Math.round(dial.getBoundingClientRect().height) + ")");
-    [].forEach.call(d.querySelectorAll(".lu-pan button, .lu-est, .lu-box b"), function (b) { if (b.scrollWidth > b.clientWidth + 2) out.push("«" + b.textContent.slice(0, 20) + "» tagliato"); });
+    [].forEach.call(d.querySelectorAll(".lu-pan button, .lu-est, .lu-c b, .lu-c .n"), function (b) { if (b.scrollWidth > b.clientWidth + 2) out.push("«" + b.textContent.slice(0, 20) + "» tagliato"); });
     return out.map(function (x) { return nome + " " + larg + "x" + alt + ": " + x; });
   }
   async function misuraTutti(nomi) {
@@ -725,7 +731,7 @@
     if (!idS) no("Sara non si collega");
     if (!await W.aspetta(function () { return (vm(C).prossimi || []).some(function (x) { return x.id === idS; }); }, 8000)) no("Sara non è tra i «prossimi» (" + JSON.stringify(vm(C).prossimi) + ")");
     if (ids(C, "players").indexOf(idS) >= 0) no("Sara è subito tra i giocatori");
-    if (!await W.aspetta(function () { return /Entri tra poco/.test(T(S)); }, 6000)) no("Sara non legge «Entri tra poco» («" + T(S).slice(0, 160) + "»)");
+    if (!await W.aspetta(function () { return /Entri dal prossimo turno/.test(T(S)); }, 6000)) no("Sara non legge «Entri dal prossimo turno» («" + T(S).slice(0, 160) + "»)");
     // Bea guarda soltanto
     var B = await W.apriTel("Bea", { hash: "gioco=lunghezza&stanza=" + C + "&guarda=1", salaSempre: true });
     if (!await W.aspetta(function () { return B.document.querySelector(".sg-guardo"); }, 8000)) no("Bea non ha la targhetta del core");
@@ -774,16 +780,16 @@
         if (v.passo !== "rivela") { await giocaPasso(C, { veloce: true }); continue; }
         // la rivelazione appena arrivata: i testi in alto e sotto la ruota sui telefoni di tutti
         var nomi = v.players.map(function (p) { return p.nome; });
-        var prima = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-box b, .lu-p i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
+        var prima = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-c b, .lu-c i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
         var guadagno = formula === "squadre" ? (v.rivela.pt || 0) + (v.rivela.scom && v.rivela.scom.giusta ? 1 : 0) : Object.keys(v.rivela.pts || {}).reduce(function (s, k) { return s + v.rivela.pts[k]; }, 0);
         await W.dorme(900);
-        var durante = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-box b, .lu-p i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
+        var durante = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-c b, .lu-c i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
         // (il conto alla rovescia in alto cambia: si guardano solo le cifre dei punti, senza il turno)
         function pulito(s) { return String(s); }   // (i punti in alto e accanto ai nomi, senza il conto alla rovescia)
         if (guadagno > 0) {
           durante.forEach(function (d, i) { if (pulito(d).replace(/s/g, "") !== pulito(prima[i]).replace(/s/g, "")) no(formula + ": durante il rullo " + nomi[i] + " vede i punti cambiati («" + pulito(prima[i]) + "» → «" + pulito(d) + "»)"); });
           await W.dorme(3200);
-          var dopo = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-box b, .lu-p i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
+          var dopo = nomi.map(function (n) { var w = W.finestra(n); return w ? [].map.call(w.document.querySelectorAll(".lu-c b, .lu-c i"), function (x) { return x.textContent.trim(); }).join(",") : ""; });
           if (dopo.every(function (d, i) { return pulito(d).replace(/s/g, "") === pulito(prima[i]).replace(/s/g, ""); })) no(formula + ": dopo la rivelazione i punti non sono cambiati");
           controllati++;
         }

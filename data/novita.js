@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 475,
+    data: "29 novembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tre scale e i punteggi in alto",
+    descrizione: [
+      "🎯 Nel Classico il sensitivo sceglie tra TRE scale, non più due: è più facile trovarne una che ispira.",
+      "🏆 I punteggi di tutti stanno in alto, col nome intero, come negli altri giochi: niente più la stessa cosa scritta due volte.",
+      "😂 Le faccine piccole nell'angolo in basso, accanto alla ruota: non rubano spazio.",
+      "💬 Via le frasi veloci: lo spazio va alla ruota e alle scale.",
+    ],
+  },
+  {
     v: 473,
     data: "29 novembre 2026",
     titolo: "Mini Asta: l'album è uno scaffale e un catalogo 📚",
