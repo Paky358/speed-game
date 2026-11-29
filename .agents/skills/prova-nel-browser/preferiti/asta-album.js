@@ -2,6 +2,7 @@
 // Uso (dopo copione-prova.js): await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-album.js"); await COPIONE.prova("al1")
 // Con Edge invisibile: prova.js --porta 8998 --carica preferiti/asta.js,preferiti/asta-album.js --prova al1,al2,al3,al4,al5,al6,al7,al8,al9
 //
+// pkP(stat): i pacchi dell'ultimo aperto (dal 29 nov 2026 un testo JSON: il Firestore vero non accetta liste dentro liste)
 // al1 La partita online di tf1 (preferiti/asta-trofei.js: in 3 + Bea che guarda col link) guardando anche l'album: i numeri «con te»
 //     (stat.astafanta.al_oggi.<calciatore>) si salvano SOLO sul podio, una volta, uno per calciatore della rosa (18 numeri: dal 28 nov 2026 anche il metallo preso e i pacchetti; una partita,
 //     comprato all'asta o d'ufficio, i d'ufficio quanti dice il gioco); 📦 +1 pacchetto sul podio (pk.oggi); Bea niente; dopo il podio l'avviso «📒 Nell'album».
@@ -22,6 +23,7 @@
 //     «📦 Solo nei pacchetti» se no, e non conta più nel totale); chi entra dopo va negli «🆕 Aggiornamenti» col numero dopo l'ultimo;
 //     la città di una squadra presa da un file (carte/album/citta/<Squadra>.webp; qui l'immagine di prova in album/citta-prova/).
 (function () {
+  function pkP(st) { var p = st && st.pkUltimo && st.pkUltimo.p; return typeof p === "string" ? JSON.parse(p) : (p || []); }
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no;
   function q(w, s) { return w.document.querySelector(s); }
@@ -134,13 +136,14 @@
       // 4. la scheda «con te» di Martinez L.
       cas.filter(function (b) { return b.__c.nome === "Martinez L."; })[0].click(); await W.dorme(300);
       var sk = testo(P, ".alb-foglio");
-      ["Con te nella Serie A di oggi", "6,4", "voto · 3 partite", "7,7", "Comprato all'asta", "2 volte", "pagato in media 14 · da 9 a 19", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»"); });
+      ["Con te nella Serie A di oggi", "6,4", "voto · 3 partite", "7,7", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»"); });
       if (/In tutte le stagioni/.test(sk)) no("Martinez L. ha «In tutte le stagioni» ma è in una stagione sola");
+      if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Martinez L. ci sono ancora i prezzi (29 nov 2026: via): «" + sk.slice(0, 200) + "»");   // (💰 il proprietario: niente prezzi)
       q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
       cas.filter(function (b) { return b.__c.nome === "Barella"; })[0].click(); await W.dorme(300);
       sk = testo(P, ".alb-foglio");
       if (!/In tutte le stagioni/.test(sk) || !/2 · Oggi, 2017-18/.test(sk)) no("Barella non ha «In tutte le stagioni · 2 · Oggi, 2017-18»");
-      if (!/pagato 14/.test(sk) || /in media 14 · da/.test(sk)) no("Barella comprato una volta: «pagato 14»");
+      if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Barella ci sono ancora i prezzi (anche «In tutte le stagioni»)");
       q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
       // uno mai preso: il fumetto, niente scheda
       cas.filter(function (b) { return !b.__c.x; })[0].click(); await W.dorme(300);
@@ -313,7 +316,7 @@
       var prima = salvate.length; tasto(P, /Apri 1/).click();
       if (!await W.aspetta(function () { return q(P, ".pk-busta"); }, 5000)) no("il pacchetto non arriva");
       var sv = salvate.slice(prima); if (sv.length !== 1) no("salvataggi prima della striscia: " + sv.length + " (voluto 1)");
-      if (stat.pk.oggi !== 2 || !stat.pkUltimo || stat.pkUltimo.p.length !== 1 || stat.pkUltimo.p[0].length !== 5) no("dopo «Apri 1»: pacchetti " + stat.pk.oggi + ", ultimo " + JSON.stringify(stat.pkUltimo).slice(0, 80));
+      if (stat.pk.oggi !== 2 || !stat.pkUltimo || pkP(stat).length !== 1 || pkP(stat)[0].length !== 5) no("dopo «Apri 1»: pacchetti " + stat.pk.oggi + ", ultimo " + JSON.stringify(stat.pkUltimo).slice(0, 80));
       // 4. un tocco non basta; la striscia sì
       var b = q(P, ".pk-busta"); await gesto(P, b, [0.5, 0.5], [0.5, 0.5], 1); await W.dorme(400);
       if (q(P, ".pk-mazzo")) no("un tocco ha aperto il pacchetto");
@@ -392,7 +395,7 @@
       if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
       pulisciViste(P); try { P.localStorage.removeItem("sg-pk-visto"); } catch (e) {}
       await apriPacchetti(P); tasto(P, /Apri 1/).click(); if (!await W.aspetta(function () { return q(P, ".pk-busta"); }, 5000)) no("il pacchetto non arriva");
-      var ids = stat.pkUltimo.p[0].map(function (q0) { return q0[0]; }).join(","); if (stat.pk.oggi !== 1) no("pacchetti dopo «Apri 1»: " + stat.pk.oggi);
+      var ids = pkP(stat)[0].map(function (q0) { return q0[0]; }).join(","); if (stat.pk.oggi !== 1) no("pacchetti dopo «Apri 1»: " + stat.pk.oggi);
       // la pagina si ricarica (un telefono nuovo con lo stesso profilo e la stessa memoria)
       P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
       await apriPacchetti(P);
@@ -412,7 +415,7 @@
       for (var P of [A1, A2]) { if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); }); await apriPacchetti(P); }
       var t1 = tasto(A1, /Aprili tutti/), t2 = tasto(A2, /Aprili tutti/); if (!t1 || !t2) no("«Aprili tutti» non c'è su tutti e due");
       t1.click(); t2.click(); await W.dorme(1500);
-      var aperti = salvate.map(function (s) { var p = s.set.filter(function (kv) { return kv[0] === "pkUltimo"; })[0]; return p ? p[1].p.length : 0; }), somma = aperti.reduce(function (a, b) { return a + b; }, 0);
+      var aperti = salvate.map(function (s) { var p = s.set.filter(function (kv) { return kv[0] === "pkUltimo"; })[0]; return p ? pkP({ pkUltimo: p[1] }).length : 0; }), somma = aperti.reduce(function (a, b) { return a + b; }, 0);
       if (somma !== 5) no("pacchetti aperti in tutto " + somma + " (" + aperti.join(" + ") + ", voluto 5)");
       if (stat.pk.oggi !== 0) no("pacchetti rimasti " + stat.pk.oggi);
       var secondo = A2.document.querySelector(".pk-fila") ? "l'onda" : testo(A2, ".pk-scena");
@@ -514,5 +517,42 @@
     for (var j = 1; j < pp.length; j++) if (pp[j].k === pp[j - 1].k) no("due suoni di pagina di fila uguali: " + pp[j].k);
     S.spia = null;
     return "6 suoni arrivati; copertina: cartone e un colpetto quando si appoggia; col dito: fruscio, niente vibrazione trascinando, colpo e colpetto insieme (" + dito + " ms); tornata indietro: niente; col tasto ›: " + pp.map(function (x) { return x.k; }).join(", ") + ", vibrazioni a " + vib.slice(1).map(function (v, i) { return Math.round(v[0] - vib[i][0]); }).join(", ") + " ms";
+  } });
+  // al12 (29 nov 2026, il proprietario sul suo Samsung con la v471: «📦 Il pacchetto non si è aperto… riprova», sempre) la scrittura del
+  //  pacchetto rispetta le regole del Firestore VERO: nessuna lista dentro una lista («Nested arrays are not supported»: l'ultimo pacchetto
+  //  aperto era una lista di liste di liste e la transazione falliva sempre; i telefoni finti la accettavano). Si prendono 1 e 3 pacchetti
+  //  con una transazione finta che fa lo stesso controllo del Firestore, poi la ricarica a metà li ritrova uguali (anche col formato di prima).
+  //  Con Firebase vero: D:/SG-album-prove/pacchetto-firestore/verifica.js.
+  COPIONE.aggiungi("al12", { nome: "Pacchetti: la scrittura che va al Firestore vero non ha liste dentro le liste (online il pacchetto non si apriva mai)", fai: async function () {
+    var stat = { pk: { oggi: 4 } }, x = [];
+    W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      var pr = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0].provaAlbum;
+      function dentro(v, dove) {   // come il Firestore: un array non può contenere un array; niente undefined, niente funzioni
+        if (v === undefined || typeof v === "function") no("valore non valido per il Firestore in " + dove);
+        if (Array.isArray(v)) v.forEach(function (y, i) { if (Array.isArray(y)) no("lista dentro una lista in " + dove + "[" + i + "] (il Firestore vero la rifiuta)"); dentro(y, dove + "[" + i + "]"); });
+        else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { dentro(v[k], dove + "." + k); });
+      }
+      var vera = P.SGNube.transazioneStat, campi = 0;
+      P.SGNube.transazioneStat = function (g, fn) {
+        var e = fn(JSON.parse(JSON.stringify(stat))); if (!e) return Promise.resolve(null);
+        e.set.forEach(function (kv) { dentro(kv[1], "stat." + g + "." + kv[0]); campi++; var o = stat, k = kv[0].split("."); for (var i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; o[k[k.length - 1]] = JSON.parse(JSON.stringify(kv[1])); });
+        return Promise.resolve(e);
+      };
+      try {
+        var e1 = await pr.prendi(null, 1); if (!e1 || e1.uscite.length !== 5) no("1 pacchetto: carte " + (e1 && e1.uscite.length));
+        var e3 = await pr.prendi(null, 3); if (!e3 || e3.n !== 3 || e3.uscite.length !== 15) no("3 pacchetti: " + (e3 && e3.n) + " pacchetti, " + (e3 && e3.uscite.length) + " carte");
+        if (stat.pk.oggi !== 0) no("pacchetti rimasti " + stat.pk.oggi + " (voluti 0)");
+        if (typeof stat.pkUltimo.p !== "string") no("l'ultimo pacchetto aperto non è un testo: " + typeof stat.pkUltimo.p);
+        x.push("1 + 3 pacchetti, " + campi + " campi scritti, nessuna lista dentro una lista");
+      } finally { P.SGNube.transazioneStat = vera; }
+      var ids = JSON.parse(stat.pkUltimo.p).map(function (l) { return l.map(function (q) { return q[0]; }).join(","); }).join(" | ");
+      var att = e3.pacchi.map(function (l) { return l.map(function (o) { return o.id; }).join(","); }).join(" | ");
+      if (ids !== att) no("l'ultimo aperto salvato non è quello aperto");
+      x.push("l'ultimo aperto salvato uguale");
+    } finally { W.__statFinte = null; }
+    return x.join(" · ");
   } });
 })();

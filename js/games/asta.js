@@ -14383,7 +14383,9 @@
       var uscite = [].concat.apply([], pacchi);
       uscite.forEach(function (o) { var x = voci[o.id] || albVoce(miei[o.id]); x[16] = Math.max(x[16], ALB_METALLI.indexOf(o.met)); x[17]++; voci[o.id] = x; o.copie = albCopie(x); });
       var set = Object.keys(voci).map(function (id) { return [sk + "." + id, voci[id]]; });
-      var t = Date.now(); set.push(["pk." + pkk, ha - k], ["pkUltimo", { s: pkk, t: t, p: pacchi.map(function (l) { return l.map(function (o) { return [o.id, o.met, o.nuova ? 1 : 0, o.sale ? 1 : 0]; }); }) }]);
+      var t = Date.now(); set.push(["pk." + pkk, ha - k], ["pkUltimo", { s: pkk, t: t, p: JSON.stringify(pacchi.map(function (l) { return l.map(function (o) { return [o.id, o.met, o.nuova ? 1 : 0, o.sale ? 1 : 0]; }); })) }]);
+      //  (⚠️ 29 nov 2026: p è un TESTO. Il Firestore vero NON accetta liste dentro liste («Nested arrays are not supported»): coi pacchi come
+      //   liste di liste di liste la transazione falliva sempre e online il pacchetto non si apriva mai; i telefoni finti delle prove le accettavano)
       return { set: set, pacchi: pacchi, uscite: uscite, n: k, t: t };
     }
     var N = window.SGNube;
@@ -14398,7 +14400,8 @@
     var u = albStat().pkUltimo; if (!u || u.s !== chiaveStag(stag) || !u.p) return null;
     try { if (localStorage.getItem("sg-pk-visto") === String(u.t)) return null; } catch (e) {}
     var ab = albLista(stag), perId = {}; ab.tutte.forEach(function (c) { perId[c.id] = c; });
-    var pacchi = u.p.map(function (l) { return l.map(function (q) { var c = perId[q[0]]; return c ? { c: c, id: q[0], met: q[1], nuova: !!q[2], sale: !!q[3], copie: albCopie(c.x) } : null; }).filter(Boolean); });
+    var pp = u.p; if (typeof pp === "string") { try { pp = JSON.parse(pp); } catch (e) { return null; } } if (!Array.isArray(pp)) return null;
+    var pacchi = pp.map(function (l) { return l.map(function (q) { var c = perId[q[0]]; return c ? { c: c, id: q[0], met: q[1], nuova: !!q[2], sale: !!q[3], copie: albCopie(c.x) } : null; }).filter(Boolean); });
     return { pacchi: pacchi, uscite: [].concat.apply([], pacchi), t: u.t };
   }
   function libVisto(t) { try { localStorage.setItem("sg-pk-visto", String(t)); } catch (e) {} }
@@ -14705,7 +14708,8 @@
       var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); });
       if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cv); }
       var pa = x[6], part = pa + (pa === 1 ? " partita" : " partite"), righe = [];
-      if (x[0]) righe.push(riga("Comprato all'asta", x[0] + (x[0] === 1 ? " volta" : " volte")), riga("💰 Prezzo", x[0] > 1 ? "pagato in media " + Math.round(x[1] / x[0]) + " · da " + x[2] + " a " + x[3] : "pagato " + x[1]));
+      //  (💰 29 nov 2026, il proprietario: niente prezzi nella scheda, «con tanti scambi non hanno senso»: via «Comprato all'asta N volte» e
+      //   «💰 Prezzo». I numeri x[0]-x[3] restano salvati come prima, solo non si mostrano: serviranno alla scheda rifatta)
       if (x[4]) righe.push(riga("Senza asta", "📋 " + x[4] + (x[4] === 1 ? " volta" : " volte") + " d'ufficio"));
       if (x[5]) righe.push(riga("Con uno scambio", "🔄 " + x[5] + (x[5] === 1 ? " volta" : " volte")));
       if (x[17]) righe.push(riga("Dai pacchetti", "📦 " + x[17] + (x[17] === 1 ? " volta" : " volte")));   // (📦 28 nov 2026)
@@ -14729,14 +14733,13 @@
       if (stag.length < 2) return null;
       var r = [ riga("Stagioni", stag.length + " · " + stag.join(", ")) ];
       if (t[2]) r.push(riga("Partite · voto", t[2] + " · " + virgolaA(t[3] / 10 / t[2])), riga("Gol · assist", t[4] + " · " + t[5]));
-      if (t[0]) r.push(riga("Comprato", t[0] + (t[0] === 1 ? " volta" : " volte") + " · in media " + Math.round(t[1] / t[0]) + " 💰"));
       return el("div", { class: "alb-tutte" }, [ el("div", { class: "alb-ruolo", style: "margin:0 0 6px", text: "In tutte le stagioni" }), el("div", { class: "alb-righe" }, r) ]);
     }
   }
   function escA(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   giocoFanta.album = apriAlbum;   // (lo usa la pagina dei Trofei: SGCuore.apriAlbum)
   giocoFanta.libro = function () { return LIB; };   // (per le prove: lo stato del libro)
-  giocoFanta.provaAlbum = { suoni: LIB_SUONI, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
+  giocoFanta.provaAlbum = { suoni: LIB_SUONI, prendi: libPrendi, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,
     ovrSq: function (sq) { return overallSquadra(sq); } };   // (per le foto: 16 = 4×4, 15 = 3×5)   // (per le prove: il tetto del giorno)
 

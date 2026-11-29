@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 472,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta: i pacchetti dell'album si aprono 📦",
+    descrizione: [
+      "📦 Toccando «Apri 1» il pacchetto ora si apre davvero: prima diceva sempre «Il pacchetto non si è aperto». I pacchetti che avevi messo da parte ci sono tutti, non ne hai perso nessuno.",
+      "📒 Nella scheda di un calciatore dell'album non ci sono più i prezzi pagati all'asta: restano partite, voto, fantamedia, gol, assist, cartellini, le vinte con lui e la partita migliore."
+    ]
+  },
+  {
     v: 471,
     data: "29 novembre 2026",
     titolo: "Ruota: il CruciRuota è un cruciverba vero 🧩",
