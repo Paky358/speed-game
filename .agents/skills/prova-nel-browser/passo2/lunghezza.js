@@ -350,7 +350,7 @@
     W.clicca(P, /‹/, ".lu-esci");
     if (!await W.aspetta(function () { return !P.document.querySelector(".lu"); }, 5000)) no("l'host non esce");
     senzaErrori();
-    return "Classico con 2 scale, indizio vietato rifiutato, due dita: la tiene " + gioc[0].nome + ", conferme spente allo spostamento, " + opp.nome + " spento 20 s → via e poi rientra, sensitivo uscito → turno saltato";
+    return "Classico con 3 scale, indizio vietato rifiutato, due dita: la tiene " + gioc[0].nome + ", conferme spente allo spostamento, " + opp.nome + " spento 20 s → via e poi rientra, sensitivo uscito → turno saltato";
   } });
 
   COPIONE.aggiungi(283, { nome: "Lunghezza d'Onda: chi arriva tardi e tocca «👀 Guarda» nella Sala guarda ed entra alla Rivincita; Misto con «La scelgo io»", fai: async function () {
