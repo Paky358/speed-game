@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 478,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva Roma 🏛️",
+    descrizione: [
+      "🏛️ La Roma ha la sua città: il Colosseo coi pini e i fuochi d'artificio. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
     v: 477,
     data: "29 novembre 2026",
     titolo: "Mini Asta: la scheda del calciatore rifatta 🃏",
