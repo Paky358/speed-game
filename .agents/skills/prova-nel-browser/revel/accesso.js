@@ -1,4 +1,4 @@
-// 🔑 PROVE DELL ACCESSO CHE NON SI PERDE (29 nov 2026, novità v474), sull app vera COSTRUITA (dist/) servita in locale.
+// 🔑 PROVE DELL ACCESSO CHE NON SI PERDE (29 nov 2026, novità v475), sull app vera COSTRUITA (dist/) servita in locale.
 // Accesso FINTO e TUTTE le risposte di Google finte: Firebase vero non si tocca mai. Nessun account vero.
 // Prima: bash costruisci-versione-online.sh, poi un server statico su dist/ (porta 8977, o PORTA=…), poi:
 //   "C:\Program Files\nodejs\node.exe" .agents/skills/prova-nel-browser/revel/accesso.js
