@@ -62,6 +62,20 @@
         var pk = pacchi[n] || []; if (pk.length !== 1 || pk[0].n !== 1 || !pk[0].podio) no(n + ": pacchetti salvati " + JSON.stringify(pk) + " (voluto uno, +1, sul podio)");
         if (!avvisi[n] && n !== "Giulia") no(n + ": niente avviso «📒 Nell'album» dopo il podio");   // (Giulia in tf1 ricarica sul podio prima del suo avviso: le figurine restano salvate una volta, l'avviso non torna)
       });
+      // 📦 (29 nov 2026) il «+1» con la busta sul tasto della Rivincita: chi gioca col profilo sì, Bea che guarda no; e col tetto del giorno raggiunto no
+      ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (w && !q(w, ".pk-piu")) no(n + ": a fine partita niente «+1» sulla Rivincita"); });
+      var wb = W.finestra("Bea"); if (wb && q(wb, ".pk-piu")) no("Bea guarda e vede il «+1»");
+      var wp = W.finestra("Paky"), pr1 = wp.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0].provaAlbum, ng = wp.SGNube.statGioco, oggi = (function () { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); })();
+      var caso = async function (stat, guarda) { wp.SGNube.statGioco = function () { return stat; }; var rg = wp.document.createElement("div"), bt = wp.document.createElement("button"); bt.className = "ft-primo"; rg.appendChild(bt); wp.document.body.appendChild(rg);
+        pr1.piuUno({ guarda: !!guarda, linkParams: {} }, { classifica: [{ id: "a" }, { id: "b" }], sessione: "s1" }, "a", rg); await W.dorme(200); var si = !!rg.querySelector(".pk-piu"); rg.remove(); return si; };
+      try {
+        if (!await caso({ pkGiorno: oggi + "|8" })) no("con 8 pacchetti oggi (questa partita fa 9) niente «+1»");
+        if (await caso({ pkGiorno: oggi + "|9" })) no("con 9 pacchetti oggi (questa partita fa 10, il tetto) c'è il «+1»");
+        if (await caso({ pkGiorno: oggi + "|10", ultimaPartitaTrofei: "s1" })) no("al tetto c'è il «+1»");
+        if (!await caso({ pkGiorno: "2020-1-1|10" })) no("col tetto di un altro giorno niente «+1»");
+        if (await caso({}, true)) no("chi guarda vede il «+1»");
+      } finally { wp.SGNube.statGioco = ng; }
+      x.push("«+1»: Paky, Giulia e Luca sì, Bea no; il tetto del giorno lo toglie");
       if (salvati.Bea) no("Bea guarda e salva l'album");
       if (pacchi.Bea) no("Bea guarda e prende un pacchetto");
       var uff = 0; ["Paky", "Giulia", "Luca"].forEach(function (n) { (salvati[n] || []).forEach(function (s) { uff += s.x[4]; }); });

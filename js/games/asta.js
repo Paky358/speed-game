@@ -266,6 +266,9 @@
   var stile = document.createElement("style");
   stile.textContent = [
     ".as-round{text-align:center;margin:6px 0 14px;}",
+    ".pk-piu{position:absolute;z-index:3;display:flex;align-items:center;gap:3px;padding:2px 5px 2px 8px;border-radius:99px;background:linear-gradient(180deg,#fff3b8,#f2c230);color:#0b0f26;box-shadow:0 4px 12px -3px rgba(0,0,0,.6),0 0 12px rgba(242,194,48,.55);transform:translateX(-50%);pointer-events:none;animation:pkPiu 2.4s ease-in-out infinite}",
+    ".pk-piu b{font-weight:900;font-size:.82rem;line-height:1}.pk-piu img{height:24px;width:auto;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}.pk-piu.sotto{position:static;transform:none;margin:6px auto 0;width:max-content}",
+    "@keyframes pkPiu{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.08)}}",
     ".as-round .n{font-size:.8rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--testo-tenue);}",
     ".as-round .t{font-size:2rem;font-weight:900;line-height:1.05;margin-top:2px;",
       "background:linear-gradient(135deg,#ffe58a,var(--accento) 55%,#ff9d3a);",
@@ -13380,7 +13383,7 @@
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
           // i tasti di fine uguali per tutti li mette il core (in una riga a tutta larghezza); se no quelli di sempre
           var riga = el("div", { style: "width:100%" });
-          if (t.tastiFine && t.tastiFine(riga, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) return [ fa, riga ];
+          if (t.tastiFine && t.tastiFine(riga, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { pkProssimo(t, vm, cb.myId, riga); return [ fa, riga ]; }
           return [ fa ].concat(cb.sonoHost ? [ el("button", { class: "btn btn-primario", text: "🔄 Nuova partita", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ]
             : [ el("p", { class: "sa-nota", text: cb._chiusa ? "🚪 L'host ha chiuso la stanza" : "In attesa dell'host per un'altra partita…" }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ]);
         } });
@@ -13448,6 +13451,28 @@
     var oggi = dataOggi(), g = String(st.pkGiorno || "").split("|"), n = g[0] === oggi ? (+g[1] || 0) : 0;
     if (n >= PK_GIORNO) return { ok: false, set: [] };
     return { ok: true, set: [["pkGiorno", oggi + "|" + (n + 1)]] };
+  }
+  // 📦 «+1» sul tasto della Rivincita (29 nov 2026, il proprietario: «alla settima, ottava partita di fila dici basta… vabbè, dai, mi prendo un
+  //  altro pacchetto se ne gioco un'altra»): la busta della stagione in piccolo (la stessa dei pacchetti, MAI l'emoji 📦) solo se la prossima
+  //  partita darebbe davvero un pacchetto: online, almeno 2 persone, col profilo, sotto il tetto del giorno. Chi guarda e lo stesso telefono no.
+  //  Il tasto è del core (e cambia la sua scritta da solo): il «+1» sta appoggiato sul suo angolo, non dentro.
+  function pkProssimo(t, vm, meId, riga) {
+    try {
+      var righe = vm.classifica || []; if (t.guarda || righe.length < 2 || (t.linkParams && t.linkParams.prova)) return;
+      if (!(window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo && SGNube.profilo())) return;
+      if (!righe.some(function (r) { return r.id === meId; })) return;
+      var st = SGNube.statGioco ? (SGNube.statGioco("astafanta") || {}) : {}, oggi = dataOggi(), g = String(st.pkGiorno || "").split("|"), n = g[0] === oggi ? (+g[1] || 0) : 0;
+      if (st.ultimaPartitaTrofei !== vm.sessione && n < PK_GIORNO) n++;   // (questa partita non è ancora contata: il pacchetto del podio arriva adesso)
+      if (n >= PK_GIORNO) return;   // (tetto raggiunto: la prossima non darebbe niente)
+      var el = window.SGCuore.el, b = el("span", { class: "pk-piu", title: "La prossima partita ti dà un pacchetto" }, [ el("b", { text: "+1" }) ]);
+      var im = el("img", { alt: "", draggable: "false" }); b.appendChild(im);
+      pkTinta(STAG_ATT).then(function (tt) { im.src = tt.url; }, function () { im.remove(); });   // (la busta colorata della stagione; quella di Gemini da sola, quando arriva)
+      requestAnimationFrame(function () {
+        var p = riga.querySelector(".ft-primo"); if (!p || !p.parentNode) { riga.appendChild(b); b.classList.add("sotto"); return; }
+        var box = p.parentNode; if (getComputedStyle(box).position === "static") box.style.position = "relative";
+        b.style.left = Math.round(p.offsetLeft + p.offsetWidth - 14) + "px"; b.style.top = Math.round(p.offsetTop - 9) + "px"; box.appendChild(b);
+      });
+    } catch (e) {}
   }
   // sullo stesso telefono: una riga gentile, una volta al giorno su questo telefono («📒 Figurine e pacchetti si vincono online»)
   function avvisoSoloOnline() {
@@ -15283,7 +15308,7 @@
   function escA(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   giocoFanta.album = apriAlbum;   // (lo usa la pagina dei Trofei: SGCuore.apriAlbum)
   giocoFanta.libro = function () { return LIB; };   // (per le prove: lo stato del libro)
-  giocoFanta.provaAlbum = { suoni: LIB_SUONI, prendi: libPrendi, cat: CAT, segnaViste: function (stag, ids) { var tutte = {}; try { tutte = JSON.parse(localStorage.getItem(libChiaveViste()) || "{}") || {}; } catch (e) {} var v = tutte[chiaveStag(stag)]; if (!v) return false; ids.forEach(function (id) { v.f[id] = 1; v.m[id] = 0; }); localStorage.setItem(libChiaveViste(), JSON.stringify(tutte)); return true; }, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
+  giocoFanta.provaAlbum = { piuUno: pkProssimo, suoni: LIB_SUONI, prendi: libPrendi, cat: CAT, segnaViste: function (stag, ids) { var tutte = {}; try { tutte = JSON.parse(localStorage.getItem(libChiaveViste()) || "{}") || {}; } catch (e) {} var v = tutte[chiaveStag(stag)]; if (!v) return false; ids.forEach(function (id) { v.f[id] = 1; v.m[id] = 0; }); localStorage.setItem(libChiaveViste(), JSON.stringify(tutte)); return true; }, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,
     ovrSq: function (sq) { return overallSquadra(sq); } };   // (per le foto: 16 = 4×4, 15 = 3×5)   // (per le prove: il tetto del giorno)
 
