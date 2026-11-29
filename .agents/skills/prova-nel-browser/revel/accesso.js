@@ -1,0 +1,132 @@
+// 🔑 PROVE DELL ACCESSO CHE NON SI PERDE (29 nov 2026, novità v475), sull app vera COSTRUITA (dist/) servita in locale.
+// Accesso FINTO e TUTTE le risposte di Google finte: Firebase vero non si tocca mai. Nessun account vero.
+// Prima: bash costruisci-versione-online.sh, poi un server statico su dist/ (porta 8977, o PORTA=…), poi:
+//   "C:\Program Files\nodejs\node.exe" .agents/skills/prova-nel-browser/revel/accesso.js
+// Controlla: Google 503/500/429 all apertura = niente password (la copia di riserva); password cambiata = fuori davvero;
+// «Esci» = fuori e copia buttata; il modulo per i portachiavi; «Hai già Revel House?» col codice nel browser, mai nell app installata.
+// Le foto vanno in FOTO (di partenza D:/SG-revel-prove/accesso).
+const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
+const KEY = "AIzaSyCxCbBMyn8Y_Xjfl2raDwGw-YmfgVeZj4g", FB = "firebase:authUser:" + KEY + ":[DEFAULT]";
+const PORTA = process.env.PORTA || "8977", URL0 = "http://127.0.0.1:" + PORTA + "/";
+const LOOKUP_OK = { status: 200, contentType: "application/json", body: JSON.stringify({ kind: "identitytoolkit#GetAccountInfoResponse", users: [{ localId: "uidprova", email: "prova@sg.local", providerUserInfo: [{ providerId: "password", email: "prova@sg.local", federatedId: "prova@sg.local", rawId: "prova@sg.local" }], passwordUpdatedAt: 1, validSince: "1", lastLoginAt: "1", createdAt: "1" }] }) };
+const TOKEN_OK = { status: 200, contentType: "application/json", body: JSON.stringify({ access_token: "nuovo", expires_in: "3600", token_type: "Bearer", refresh_token: "finto-refresh", id_token: "nuovo", user_id: "uidprova", project_id: "768605679598" }) };
+const err = (code, msg) => ({ status: code, contentType: "application/json", body: JSON.stringify({ error: { code, message: msg, status: "X", errors: [{ message: msg }] } }) });
+let LOOKUP = LOOKUP_OK, TOKEN = TOKEN_OK;
+const FOTO = process.env.FOTO || "D:/SG-revel-prove/accesso"; try { require("fs").mkdirSync(FOTO, { recursive: true }); } catch (e) {}
+const esiti = []; let ok = true;
+function controlla(nome, cond, info) { esiti.push((cond ? "✅ " : "❌ ") + nome + (info ? "  · " + info : "")); if (!cond) ok = false; }
+async function rispondi(route, r) { if (r === "abort") return route.abort("internetdisconnected"); return route.fulfill(r); }
+async function stato(p) {
+  return p.evaluate(() => ({
+    pwd: [...document.querySelectorAll("input[type=password]")].some(i => i.offsetParent),
+    testo: document.body.innerText.replace(/\s+/g, " ").slice(0, 80),
+    riserva: !!localStorage.getItem("sg-accesso-riserva"),
+    app: (document.querySelector(".bp-app-cod") || {}).textContent || "",
+    modulo: !!document.querySelector("form.bp-modulo input[type=password][name=password]"),
+    nascosto: !!document.querySelector("form.bp-modulo .bp-nome-nascosto[autocomplete=username]")
+  }));
+}
+async function salvato(p) {
+  return p.evaluate(FB => new Promise(ok => { const q = indexedDB.open("firebaseLocalStorageDb", 1); q.onupgradeneeded = () => { try { q.result.createObjectStore("firebaseLocalStorage", { keyPath: "fbase_key" }); } catch (e) {} };
+    q.onsuccess = () => { const g = q.result.transaction("firebaseLocalStorage").objectStore("firebaseLocalStorage").get(FB); g.onsuccess = () => { q.result.close(); ok(!!g.result); }; }; }), FB);
+}
+async function nuovo(b, opz) {
+  const ctx = await b.newContext(Object.assign({ viewport: { width: 380, height: 760 } }, opz || {}));
+  await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:lookup/, r => rispondi(r, LOOKUP));
+  await ctx.route(/securetoken\.googleapis\.com/, r => rispondi(r, TOKEN));
+  await ctx.route(/firebaseapp\.com|getProjectConfig|firestore\.googleapis\.com|hivemq|emqx|ably\.(io|com)/, r => r.abort());
+  const p = await ctx.newPage(); p.on("pageerror", e => console.log("   ERRORE pagina: " + e.message.slice(0, 160)));
+  return { ctx, p };
+}
+async function mettiAccesso(p) {
+  await p.goto(URL0);
+  await p.evaluate(([FB, KEY]) => new Promise(ok => {
+    localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Prova" }));
+    const u = { uid: "uidprova", email: "prova@sg.local", emailVerified: false, isAnonymous: false, providerData: [{ providerId: "password", uid: "prova@sg.local", email: "prova@sg.local", displayName: null, phoneNumber: null, photoURL: null }],
+      stsTokenManager: { refreshToken: "finto-refresh", accessToken: "finto-access", expirationTime: Date.now() + 3e6 }, createdAt: "1", lastLoginAt: "1", apiKey: KEY, appName: "[DEFAULT]" };
+    const q = indexedDB.open("firebaseLocalStorageDb", 1);
+    q.onupgradeneeded = () => { try { q.result.createObjectStore("firebaseLocalStorage", { keyPath: "fbase_key" }); } catch (e) {} };
+    q.onsuccess = () => { const tx = q.result.transaction("firebaseLocalStorage", "readwrite"); tx.objectStore("firebaseLocalStorage").put({ fbase_key: FB, value: u }); tx.oncomplete = () => { q.result.close(); ok(); }; };
+  }), [FB, KEY]);
+}
+const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9000); return stato(p); };
+
+(async () => {
+  const b = await chromium.launch({ channel: "msedge", headless: true, args: ["--disable-gpu"] });
+  // 1. apertura normale: dentro, e il telefono si tiene la copia
+  let { ctx, p } = await nuovo(b);
+  LOOKUP = LOOKUP_OK; TOKEN = TOKEN_OK;
+  await mettiAccesso(p);
+  let s = await apri(p);
+  controlla("apertura normale: dentro", !s.pwd, s.testo);
+  controlla("la copia di riserva c'è", s.riserva);
+  // 2. Google col guasto (503) all'apertura: Firebase butta fuori, la copia lo riporta dentro (senza password)
+  LOOKUP = err(503, "UNAVAILABLE");
+  s = await apri(p, 12000);
+  controlla("Google 503 all'apertura: NIENTE password", !s.pwd, s.testo);
+  controlla("Google 503: l'accesso è di nuovo al suo posto", await salvato(p));
+  // 3. Google torna a posto: si riapre ed è tutto normale
+  LOOKUP = LOOKUP_OK;
+  s = await apri(p);
+  controlla("Google di nuovo a posto: dentro", !s.pwd, s.testo);
+  // 4. troppe richieste (429) sul rinnovo, col lasciapassare scaduto
+  await p.evaluate(([FB]) => new Promise(ok => { const q = indexedDB.open("firebaseLocalStorageDb", 1); q.onsuccess = () => { const st = q.result.transaction("firebaseLocalStorage", "readwrite").objectStore("firebaseLocalStorage"); const g = st.get(FB); g.onsuccess = () => { const v = g.result; v.value.stsTokenManager.expirationTime = Date.now() - 1000; st.put(v).onsuccess = () => ok(); }; }; }), [FB]);
+  TOKEN = err(429, "TOO_MANY_ATTEMPTS_TRY_LATER");
+  s = await apri(p, 12000);
+  controlla("rinnovo con 429: NIENTE password", !s.pwd, s.testo);
+  TOKEN = TOKEN_OK;
+  // 5. niente rete quando si chiede a Google con la copia
+  LOOKUP = err(500, "INTERNAL_ERROR"); TOKEN = "abort";
+  await p.evaluate(() => sessionStorage.clear());
+  s = await apri(p, 12000);
+  controlla("Google 500 e poi niente rete: NIENTE password", !s.pwd, s.testo);
+  controlla("…e l'accesso è rimesso per la prossima apertura", await salvato(p));
+  LOOKUP = LOOKUP_OK; TOKEN = TOKEN_OK;
+  s = await apri(p);
+  controlla("dopo, con la rete: dentro", !s.pwd, s.testo);
+  // 6. password cambiata su un altro telefono: l'accesso non vale più → fuori davvero (password), e la copia sparisce
+  LOOKUP = err(400, "TOKEN_EXPIRED"); TOKEN = err(400, "TOKEN_EXPIRED");
+  await p.evaluate(() => sessionStorage.clear());
+  s = await apri(p, 12000);
+  controlla("password cambiata: chiede la password", s.pwd, s.testo);
+  controlla("password cambiata: copia buttata", !s.riserva);
+  controlla("Bentornato: nome e password in un modulo (portachiavi)", s.modulo && s.nascosto);
+  await ctx.close();
+  // 7. «Esci» apposta: niente copia, si esce davvero
+  ({ ctx, p } = await nuovo(b)); LOOKUP = LOOKUP_OK; TOKEN = TOKEN_OK;
+  await mettiAccesso(p); s = await apri(p);
+  await p.evaluate(() => SGNube.esci());
+  await p.waitForTimeout(1500);
+  s = await apri(p, 8000);
+  controlla("dopo «Esci»: fuori davvero", s.pwd, s.testo);
+  controlla("dopo «Esci»: copia buttata", !s.riserva);
+  await ctx.close();
+  // 8. link della Sala aperto nel browser senza accesso: «Hai già Revel House?» col codice
+  ({ ctx, p } = await nuovo(b));
+  await p.goto(URL0 + "#sala=ABCD"); await p.waitForTimeout(9000);
+  s = await stato(p);
+  controlla("link nel browser: riquadro «Hai già l'app?» col codice", s.app === "ABCD", s.app || s.testo);
+  controlla("benvenuto: nome e password in un modulo", await p.evaluate(() => !!document.querySelector("form.bp-modulo input[name=username][autocomplete=username]") && !!document.querySelector("form.bp-modulo input[name=password][autocomplete=new-password]")));
+  const vede = await p.evaluate(() => { const r = document.querySelector(".bp-app").getBoundingClientRect(), pw = document.querySelector("form.bp-modulo input[type=password]").getBoundingClientRect(), pi = document.querySelector(".piede").getBoundingClientRect(), t = document.querySelector(".bp-testa").getBoundingClientRect(); return t.top >= 0 && r.top >= 0 && pw.bottom <= pi.top + 1 && pi.bottom <= innerHeight + 1; });
+  controlla("riquadro e tasto dentro lo schermo (380x760)", vede);
+  await p.screenshot({ path: FOTO + "/link-browser.png" });
+  await p.setViewportSize({ width: 360, height: 640 }); await p.waitForTimeout(500);
+  const vede2 = await p.evaluate(() => { const r = document.querySelector(".bp-app").getBoundingClientRect(), pw = document.querySelector("form.bp-modulo input[type=password]").getBoundingClientRect(), pi = document.querySelector(".piede").getBoundingClientRect(), t = document.querySelector(".bp-testa").getBoundingClientRect(); return t.top >= 0 && r.top >= 0 && pw.bottom <= pi.top + 1 && pi.bottom <= innerHeight + 1; });
+  controlla("riquadro e tasto dentro lo schermo (360x640)", vede2);
+  await p.screenshot({ path: FOTO + "/link-browser-piccolo.png" });
+  // «Hai già un profilo? Entra»: anche lì il riquadro e il modulo
+  await p.click(".bp-gia"); await p.waitForTimeout(600);
+  s = await stato(p);
+  controlla("Entra: riquadro col codice e modulo", s.app === "ABCD" && s.modulo, s.testo);
+  await ctx.close();
+  // 9. lo stesso link nell'app installata: niente riquadro
+  ({ ctx, p } = await nuovo(b));
+  await p.addInitScript(() => { const m = window.matchMedia.bind(window); window.matchMedia = q => /standalone/.test(q) ? { matches: true, media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} } : m(q); });
+  await p.goto(URL0 + "#sala=ABCD"); await p.waitForTimeout(9000);
+  s = await stato(p);
+  controlla("nell'app installata: niente riquadro", !s.app, s.testo);
+  await ctx.close();
+  await b.close();
+  console.log(esiti.join("\n"));
+  console.log(ok ? "TUTTO OK" : "QUALCOSA NON VA");
+})();

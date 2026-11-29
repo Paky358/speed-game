@@ -105,7 +105,7 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k === FB_UTENTE || /^firebase:/.test(k) || /^sg-trasloco-/.test(k)) continue;
+        if (k === FB_UTENTE || /^firebase:/.test(k) || /^sg-trasloco-/.test(k) || k === "sg-accesso-riserva") continue;   // (la copia di riserva dell accesso la rifà il telefono che arriva)
         if (altroTelefono && SOLO_QUI.test(k)) continue;
         o[k] = localStorage.getItem(k);
       }
@@ -286,6 +286,6 @@
   window.SGTrasloco = {
     acceso: acceso, prima: prima, inCorso: function () { return inCorso; },
     prepara: prepara, ricevi: ricevi, segnaArrivo: segnaArrivo, codiceValido: codiceValido, bello: bello, ora: ora,
-    leggiAccesso: leggiAccesso, cose: cose, riquadro: riquadro, comeInstallare: comeInstallare
+    leggiAccesso: leggiAccesso, scriviAccesso: scriviAccesso, cose: cose, riquadro: riquadro, comeInstallare: comeInstallare
   };
 })();
