@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 484,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Monza 🏛️",
+    descrizione: [
+      "🏛️ Il Monza ha la sua città: la Villa Reale col contorno rosso e le due ali, coi fuochi rossi e bianchi sopra il tetto. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
     v: 483,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva il Milan 🏰",
