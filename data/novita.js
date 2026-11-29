@@ -14,7 +14,7 @@ window.SG_NOVITA = [
     titolo: "Mini Asta, album: più spazio alla figurina 🃏",
     descrizione: [
       "🏙️ La scheda del calciatore ora è alta tutto lo schermo: la figurina è più grande e dietro si vede la città intera, il Colosseo per la Roma e il Vesuvio col Castel dell'Ovo per il Napoli, col cielo e i fuochi.",
-      "📊 Le statistiche sono le stesse di prima, solo più piccole."
+      "📊 Le statistiche sono le stesse di prima, più piccole e senza icone: solo il numero e la scritta. Se ci sono, i gialli sono in giallo e i rossi in rosso."
     ]
   },
   {

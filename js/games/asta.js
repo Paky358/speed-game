@@ -15054,7 +15054,7 @@
       ".ask-buio{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,20,.02),rgba(6,8,20,.22) 30%,rgba(6,8,20,.62) 52%,rgba(6,8,20,.8) 78%,rgba(6,8,20,.86))}",
       ".ask-A{height:calc(var(--alt,100vh) - 18px)}.ask-A .ask-corpo{flex:1;min-height:0;gap:8px;padding-top:12px}.ask-A .ask-fig{margin-top:auto;max-width:230px}",
       ".ask-A .ask-big{gap:8px;width:94%}.ask-A .ask-big>div{border-radius:12px;padding:5px 4px 5px}.ask-A .ask-big b{font-size:1.5rem}.ask-A .ask-big span{margin-top:2px;font-size:.64rem}",
-      ".ask-A .ask-pic{gap:6px;width:94%}.ask-A .ask-pic>div{border-radius:11px;padding:4px 2px 4px;gap:1px}.ask-A .ask-pic .ico{height:15px;font-size:14px}.ask-A .ask-pic .ico svg{height:15px}.ask-A .ask-pic b{font-size:1.02rem}.ask-A .ask-pic span{font-size:.56rem}",
+      ".ask-A .ask-pic{gap:6px;width:94%}.ask-A .ask-pic>div{border-radius:11px;padding:5px 2px 5px;gap:2px}.ask-A .ask-pic b.gi{color:#ffd23f}.ask-A .ask-pic b.ro{color:#ff3b30}.ask-A .ask-pic .ico{height:15px;font-size:14px}.ask-A .ask-pic .ico svg{height:15px}.ask-A .ask-pic b{font-size:1.02rem}.ask-A .ask-pic span{font-size:.56rem}",
       ".ask-A .ask-best{width:94%;gap:8px;border-radius:11px;padding:5px 10px;font-size:.72rem;line-height:1.25}.ask-A .ask-best svg{width:18px;height:18px}.ask-A .ask-best b{font-size:.86rem}.ask-A .ask-best small{font-size:.64rem}.ask-A .ask-id{font-size:.86rem}.ask-A .ask-sez{width:94%;font-size:.64rem}",
       ".ask-x{position:absolute;z-index:3;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,10,24,.55);color:#fff;font:inherit;font-weight:900;font-size:1rem}",
       ".ask-corpo{position:relative;z-index:2;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff}",
@@ -15124,10 +15124,10 @@
       if (x) {   // 📊 (29 nov 2026, il proprietario: «vorrei che le statistiche fossero fisse, che ci sia tutto per tutti») sempre le stesse caselle, anche a 0
         var por = c.ruolo === "P", n = function (i) { return x[i] || 0; };
         corpo.appendChild(el("div", { class: "ask-big" }, [ el("div", {}, [ el("b", { text: voto }), el("span", { text: "voto medio" }) ]), el("div", { class: "fm" }, [ el("b", { text: fm }), el("span", { text: "fantamedia" }) ]) ]));
-        var p = function (k, v, t, si) { return el("div", {}, [ ico(k), el("b", { class: si ? "si" : "", text: String(v) }), el("span", { text: t }) ]); };
+        var p = function (k, v, t, si) { return el("div", {}, [ el("b", { class: si === true ? "si" : si || "", text: String(v) }), el("span", { text: t }) ]); };   // (29 nov 2026, il proprietario: niente icone nelle caselle, solo il numero e la scritta; gialli in giallo e rossi in rosso se più di 0)
         var su = por ? [ p("🥅", n(22), "gol subiti"), p("🧤", n(23), "rigori parati", n(23) > 0), p("🔒", n(24), "porte inviolate", n(24) > 0), p("🙈", n(21), "autogol") ]
           : [ p("⚽", n(9), "gol", n(9) > 0), p("👟", n(10), "assist", n(10) > 0), p("rigore", n(19) + "/" + n(20), "rigori", n(19) > 0), p("🙈", n(21), "autogol") ];
-        corpo.appendChild(el("div", { class: "ask-pic" }, su.concat([ p("🟨", n(11), "gialli"), p("🟥", n(12), "rossi"), p("coppa", n(13), "vinte con lui", n(13) > 0), p("campo", pa, pa === 1 ? "partita" : "partite") ])));
+        corpo.appendChild(el("div", { class: "ask-pic" }, su.concat([ p("🟨", n(11), "gialli", n(11) > 0 && "gi"), p("🟥", n(12), "rossi", n(12) > 0 && "ro"), p("coppa", n(13), "vinte con lui", n(13) > 0), p("campo", pa, pa === 1 ? "partita" : "partite") ])));
       }
     }
     if (!x) corpo.appendChild(el("div", { class: "ask-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }));
