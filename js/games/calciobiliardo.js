@@ -29,9 +29,9 @@
   var ATT_D = Math.exp(-1.2 * DT), ATT_P = Math.exp(-0.85 * DT), DEC = 0.8 * DT;
   var E_URTO = 0.82, E_MURO = 0.72;                            // urti più morbidi del biliardo
   // 🏓 la palla più viva (27 nov 2026, il proprietario: «la pallina rimbalza veramente poco»): scivola di più sull'erba e
-  // rimbalza più forte su sponde, pali e pedine (le pedine restano come prima). PALLA_VIVA = false: com'era
+  // rimbalza più forte su sponde, pali e pedine (le pedine restano come prima). PALLA_VIVA = false: com'era. 28 nov 2026 (il proprietario: «un po' più rimbalzina… continua a camminare un altro po'»): meno attrito e meno freno (muore dolce), sponde 0,92, pedine 0,91
   var PALLA_VIVA = true;
-  var ATT_P2 = PALLA_VIVA ? Math.exp(-0.65 * DT) : ATT_P, DEC_P = PALLA_VIVA ? 0.65 * DT : DEC, E_MURO_P = PALLA_VIVA ? 0.9 : E_MURO, E_URTO_P = PALLA_VIVA ? 0.9 : E_URTO;
+  var ATT_P2 = PALLA_VIVA ? Math.exp(-0.58 * DT) : ATT_P, DEC_P = PALLA_VIVA ? 0.45 * DT : DEC, E_MURO_P = PALLA_VIVA ? 0.92 : E_MURO, E_URTO_P = PALLA_VIVA ? 0.91 : E_URTO;
   var MAX_SEC = 8;                                             // un tiro dura al massimo 8 secondi
   var TEMPO = 30;                                              // online: secondi per tirare
   // le due squadre (26 nov 2026, scelti dal proprietario): Lampone (sotto, chi apre la stanza) e Ciano (sopra)

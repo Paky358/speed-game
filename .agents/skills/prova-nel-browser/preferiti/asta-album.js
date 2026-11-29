@@ -430,4 +430,89 @@
     if (!d.ok) no("il giorno dopo si deve ripartire: " + JSON.stringify(d));
     return "tetto " + pr.PK_GIORNO + " al giorno: 1°, 10° sì, 11° no, il giorno dopo sì";
   } });
+  // al10 (28 nov 2026, il proprietario sul suo Samsung: «non sembra neanche quasi un libro… il calciatore del Napoli sta dietro a quello dell'Inter…
+  //  le scritte escono dai bordi») La copertina su 360x640 e 360x780, oggi e 2017-18: ogni scritta dentro la cornice d'oro e intera (anche il titolo
+  //  della riga in alto), di ogni calciatore si vede più di metà corpo (pixel veri dei busti), c'è lo spessore del libro (pagine e cartone dietro).
+  COPIONE.aggiungi("al10", { nome: "Album: la copertina è un libro (dorso, spessore delle pagine), nessun calciatore nascosto, nessuna scritta fuori dalla cornice o tagliata", fai: async function () {
+    var x = [];
+    for (var m of [[360, 640], [360, 780]]) {
+      var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      var fr = document.getElementById("tel-Paky"); fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; P.dispatchEvent(new P.Event("resize")); await W.dorme(300);
+      for (var stag of ["oggi", "2017-18"]) {
+        P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .scaf"); }, 20000)) no("la copertina non arriva");
+        if (stag !== "oggi") { q(P, ".lb-cop .scaf").click(); await W.dorme(600); var bt = qa(P, ".alb-cop").filter(function (b) { return b.textContent.indexOf(stag) >= 0; })[0]; if (!bt) no("nello scaffale manca la " + stag); bt.click(); await W.dorme(800); }
+        if (!await W.aspetta(function () { var c = qa(P, ".lb-cop"); c = c[c.length - 1]; return c && c.querySelectorAll("canvas.bu").length === 4; }, 20000)) no(m.join("x") + " " + stag + ": i 4 calciatori della copertina non arrivano");
+        await W.dorme(700);
+        var r = P.eval(`(function () {
+          var tutte = document.querySelectorAll(".lb-cop"), f = tutte[tutte.length - 1], cor = f.querySelector(".cor").getBoundingClientRect(), fuori = [];
+          var dentro = function (r) { return r.left >= cor.left - 1 && r.right <= cor.right + 1 && r.top >= cor.top - 1 && r.bottom <= cor.bottom + 1; };
+          [].forEach.call(f.querySelectorAll(".tx *, .tc, .pk-apri"), function (e) { if (e.matches(".emo-r,.emo-r *")) return; var r = e.getBoundingClientRect(); if (r.width && !dentro(r)) fuori.push("«" + e.textContent.slice(0, 18) + "» fuori dalla cornice"); if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === "hidden") fuori.push("«" + e.textContent.slice(0, 18) + "» tagliato"); });
+          var b = document.querySelector(".lb-riga b"); if (b && b.scrollWidth > b.clientWidth + 1) fuori.push("in alto «" + b.textContent + "» tagliato");
+          var libro = !!(f.querySelector(".dorso") && document.querySelector(".lb-spess .pag") && document.querySelector(".lb-spess .ret"));
+          var dati = [].slice.call(f.querySelectorAll(".lb-cs-p.su canvas.bu")).concat([].slice.call(f.querySelectorAll(".lb-cs-p.campione canvas.bu"))).map(function (c) { return { c: c, r: c.getBoundingClientRect(), d: c.getContext("2d").getImageData(0, 0, c.width, c.height).data }; });
+          var alfa = function (q, x, y) { var px = Math.floor((x - q.r.left) / q.r.width * q.c.width), py = Math.floor((y - q.r.top) / q.r.height * q.c.height); return px < 0 || py < 0 || px >= q.c.width || py >= q.c.height ? 0 : q.d[(py * q.c.width + px) * 4 + 3]; };
+          var vis = dati.map(function (q, io) { var tot = 0, vede = 0; for (var i = 0; i < 50; i++) for (var j = 0; j < 50; j++) { var x = q.r.left + (i + .5) / 50 * q.r.width, y = q.r.top + (j + .5) / 50 * q.r.height; if (alfa(q, x, y) < 128) continue; tot++; if (!dati.slice(io + 1).some(function (z) { return alfa(z, x, y) >= 128; })) vede++; } return Math.round(100 * vede / Math.max(1, tot)); });
+          var fb = f.getBoundingClientRect(), sc = f.parentNode.getBoundingClientRect();
+          return { fuori: fuori, libro: libro, vis: vis, bordo: [Math.round(sc.right - fb.right), Math.round(sc.bottom - fb.bottom)] };
+        })()`);
+        var dove = m.join("x") + " " + stag;
+        if (r.fuori.length) no(dove + ": " + r.fuori.join(" · "));
+        if (!r.libro || r.bordo[0] < 10 || r.bordo[1] < 10) no(dove + ": la copertina non ha lo spessore del libro (" + JSON.stringify(r) + ")");
+        if (r.vis.length !== 4 || r.vis.some(function (v) { return v <= 50; })) no(dove + ": un calciatore è nascosto (si vede " + r.vis.join("%, ") + "%)");
+        x.push(dove + " visti " + r.vis.join("/") + "%");
+      }
+    }
+    return "scritte dentro, libro con dorso e pagine; " + x.join(" · ");
+  } });
+  // al11 (28 nov 2026, il proprietario: «quando sfogli le pagine sembra che stai sparando colpi di pistola… una leggera vibrazione ci potrebbe stare»)
+  //  I suoni veri di carta (suoni/album: 6 registrazioni) arrivano quando si apre l'album; la copertina fa il suono del cartone e vibra quando si
+  //  appoggia (MAI al tocco); col dito: il fruscio appena la pagina si alza, nessuna vibrazione mentre si trascina; lasciata girare, il colpo della
+  //  pagina («flap») cade quando si appoggia e lì un colpetto leggero; tirata poco e lasciata tornare: niente colpo, niente vibrazione; col tasto ›
+  //  tre volte di fila le vibrazioni mai più vicine di 350 ms; due suoni di pagina di fila mai identici.
+  COPIONE.aggiungi("al11", { nome: "Album: i suoni veri della carta (fruscio, pagina col colpo quando si appoggia, copertina) e la vibrazione leggera solo quando la pagina si posa", fai: async function () {
+    var stat = {}; W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
+    var P = await W.apriTel("Paky", { x: 0 }); if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+    var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; pulisciViste(P);
+    var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0], S = g.provaAlbum.suoni, vib = [], son = [];
+    P.navigator.vibrate = function (p) { vib.push([P.performance.now(), p]); return true; };
+    S.spia = function (tipo, k, off, dopo, posa, colpo) { var t = P.performance.now(); son.push({ tipo: tipo, k: k, t: t, colpo: posa == null ? null : t + (colpo - off + dopo) * 1000 }); };
+    P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".lb-cop .scaf"); }, 20000)) no("la copertina non arriva");
+    if (!await W.aspetta(function () { return Object.keys(S.b).length === 6; }, 15000)) no("i suoni dell'album non arrivano: " + Object.keys(S.b).join(", "));
+    // 1. la copertina
+    var t0 = P.performance.now(); await apriCopertina(P); await W.dorme(300);
+    var sc = son.filter(function (x) { return x.tipo === "copertina"; });
+    if (sc.length !== 1) no("la copertina: suoni " + JSON.stringify(son));
+    if (vib.length !== 1 || vib[0][0] - t0 < 1500) no("la copertina deve vibrare una volta sola quando si appoggia, non al tocco: " + JSON.stringify(vib.map(function (v) { return [Math.round(v[0] - t0), v[1]]; })));
+    if (Math.abs(vib[0][0] - sc[0].colpo) > 120) no("il colpo del cartone non cade quando la copertina si appoggia (" + Math.round(sc[0].colpo - vib[0][0]) + " ms)");
+    // 2. il dito: tira, trascina, lascia
+    var scena = q(P, ".lb-scena"), r = scena.getBoundingClientRect(), y = r.top + r.height * 0.5;
+    function pe(tipo, x) { scena.dispatchEvent(new P.PointerEvent(tipo, { bubbles: true, cancelable: true, pointerId: 7, button: 0, isPrimary: true, clientX: x, clientY: y })); }
+    async function trascina(da, a, passi, ms) { pe("pointerdown", r.left + r.width * da); for (var i = 1; i <= passi; i++) { pe("pointermove", r.left + r.width * (da + (a - da) * i / passi)); await W.dorme(ms || 25); } }
+    var ap = 0; await W.dorme(600); vib = []; son = [];
+    await trascina(0.9, 0.35, 14);
+    if (vib.length) no("vibra mentre si trascina: " + vib.length);
+    if (son.length !== 1 || son[0].tipo !== "fruscio") no("appena si tira la pagina ci vuole un fruscio (solo quello): " + JSON.stringify(son.map(function (x) { return x.tipo; })));
+    pe("pointerup", r.left + r.width * 0.35);
+    if (!await W.aspetta(function () { return vib.length === 1; }, 3000)) no("la pagina girata col dito non vibra quando si appoggia");
+    var pg = son.filter(function (x) { return x.tipo === "pagina"; });
+    if (pg.length !== 1) no("girata col dito: i suoni della pagina sono " + pg.length);
+    if (Math.abs(vib[0][0] - pg[0].colpo) > 120) no("il colpo della pagina non cade quando si appoggia (" + Math.round(pg[0].colpo - vib[0][0]) + " ms)");
+    if (vib[0][1] > 14) no("la vibrazione non è leggera: " + vib[0][1]);
+    var dito = Math.round(pg[0].colpo - vib[0][0]);
+    // 3. tirata poco e lasciata tornare
+    await W.dorme(900); vib = []; son = [];
+    await trascina(0.9, 0.75, 12, 60); await W.dorme(200); pe("pointerup", r.left + r.width * 0.75); await W.dorme(1200);
+    if (vib.length) no("la pagina che torna indietro non deve vibrare: " + vib.length);
+    if (son.some(function (x) { return x.tipo === "pagina"; })) no("la pagina che torna indietro non deve fare il colpo");
+    // 4. col tasto ›, tre volte di fila
+    vib = []; son = [];
+    for (var n = 0; n < 3; n++) { var b = q(P, ".lb-fr.giu"); if (b) b.click(); await W.dorme(250); while (g.provaAlbum && P.document.querySelector(".lb-scena") && son.length < n + 1) await W.dorme(50); await W.dorme(600); }
+    await W.dorme(700);
+    for (var i = 1; i < vib.length; i++) if (vib[i][0] - vib[i - 1][0] < 350) no("vibrazioni a raffica: " + Math.round(vib[i][0] - vib[i - 1][0]) + " ms · " + JSON.stringify(vib.map(function (v) { return [Math.round(v[0] - vib[0][0]), v[1]]; })) + " · suoni " + JSON.stringify(son.map(function (x) { return [Math.round(x.t - vib[0][0]), x.tipo, x.colpo && Math.round(x.colpo - vib[0][0])]; })));
+    var pp = son.filter(function (x) { return x.tipo === "pagina"; });
+    if (pp.length < 3 || vib.length < 3) no("col tasto ›: " + pp.length + " suoni di pagina e " + vib.length + " vibrazioni (ne servono 3)");
+    for (var j = 1; j < pp.length; j++) if (pp[j].k === pp[j - 1].k) no("due suoni di pagina di fila uguali: " + pp[j].k);
+    S.spia = null;
+    return "6 suoni arrivati; copertina: cartone e un colpetto quando si appoggia; col dito: fruscio, niente vibrazione trascinando, colpo e colpetto insieme (" + dito + " ms); tornata indietro: niente; col tasto ›: " + pp.map(function (x) { return x.k; }).join(", ") + ", vibrazioni a " + vib.slice(1).map(function (v, i) { return Math.round(v[0] - vib[i][0]); }).join(", ") + " ms";
+  } });
 })();

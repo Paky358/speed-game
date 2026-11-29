@@ -9,13 +9,69 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 465,
-    data: "28 novembre 2026",
+    v: 471,
+    data: "29 novembre 2026",
     titolo: "Ruota: il CruciRuota è un cruciverba vero 🧩",
     descrizione: [
       "🧩 Nel CruciRuota le quattro parole del tema si incrociano come in un cruciverba vero, in orizzontale e in verticale, ognuna col suo numero. Una lettera che esce in un incrocio aiuta due parole; intorno, le caselle nere.",
-      "🎡 La ruota è più grande: niente più scritte come «Sery gira la ruota…» (si vede già dal punteggio illuminato). «🔒 La so!» è un tasto piccolo nell'angolo in basso a sinistra e le faccine stanno nell'angolo a destra.",
+      "🎡 La ruota è più grande: niente più scritte come «Sery gira la ruota…» (si vede già dal punteggio illuminato). «🔒 La so!» è un tasto piccolo nell'angolo in basso a sinistra e le faccine stanno nell'angolo a destra, appena sopra la barra del tempo.",
       "🔤 Le caselle del tabellone hanno sempre la stessa forma, in ogni manche, gioco veloce e telefono: il tabellone può essere più grande o più piccolo, ma la casella non si allunga e non si schiaccia mai."
+    ]
+  },
+  {
+    v: 469,
+    data: "29 novembre 2026",
+    titolo: "Linea del tempo: più spazio alla linea 📏",
+    descrizione: [
+      "✂️ In alto non ci sono più «Tocca a te!» e «Dove va questa carta?»: resta solo la barretta del tempo, e la linea degli anni si allunga.",
+      "👆 «✅ Mettila qui» compare solo quando hai toccato un posto: prima non c'è nessun tasto e la linea arriva fino in fondo allo schermo. Lo stesso per «✋ Rubala»: all'inizio c'è solo «👍 Passo».",
+      "🃏 Quando si ruba o si aspetta, la carta non compare più due volte: c'è solo sulla linea, al posto dove l'hanno messa, con la sua spiegazione.",
+      "🔥 L'ultima carta che vale doppio lo dice la carta stessa: «🔥 ×2».",
+      "🧹 Chi aspetta o guarda legge una riga sola, in basso. In «Tutti insieme» e in «Ognuno la sua linea» quella riga dice anche a che carta siete; in «Tutti insieme», a chi deve ancora scegliere, anche il premio per il più veloce: «⚡ Carta 2 di 5 · +50 al più veloce».",
+      "📅 In «Tutti insieme» la casella dell'anno dice quanto vale: «L'anno? Esatto +100»."
+    ]
+  },
+  {
+    v: 468,
+    data: "28 novembre 2026",
+    titolo: "Indovina il prezzo: le regole dei giochi a premi in una frase 📖",
+    descrizione: [
+      "📖 Prima di ogni gioco a premi niente più tre riquadri da leggere: c'è una frase sola, grande, che dice cosa fare. La parte importante è in giallo.",
+      "🎯 I punti si scoprono giocando, senza conti da leggere prima. Esempio di Plinko: «Dove cadono, sono punti!»",
+      "🎁 La stessa frase c'è anche quando chi vince l'Offerta sceglie tra due giochi a premi.",
+      "⏱️ La schermata delle regole dura meno: 15 secondi invece di 25. «⏩ Avanti» c'è sempre, per chi ha già capito."
+    ]
+  },
+  {
+    v: 467,
+    data: "28 novembre 2026",
+    titolo: "Mini Asta: l'album sembra un libro vero 📖",
+    descrizione: [
+      "📚 La copertina ora è un libro in rilievo: il dorso a sinistra e, a destra e sotto, lo spessore delle pagine.",
+      "👀 Sulla copertina si vedono bene tutte e 4 le squadre: la campione davanti, le altre dietro e ai lati, nessuna nascosta. Le scritte stanno sempre dentro la cornice, anche sui telefoni piccoli.",
+      "🔊 Le pagine si sfogliano col suono vero della carta: un fruscio quando le tiri col dito, il colpetto della pagina quando si appoggia. La copertina ha il suono del cartone.",
+      "📳 Quando la pagina si appoggia il telefono fa una vibrazione leggera, mai mentre la tiri col dito. La pagina segue il dito con un po' di peso e si posa con un piccolo rimbalzo."
+    ]
+  },
+  {
+    v: 466,
+    data: "28 novembre 2026",
+    titolo: "Calcio Biliardo: la palla rimbalza ancora un po' di più 🏓",
+    descrizione: [
+      "🏓 La palla è un po' più rimbalzina su sponde, pali e pedine.",
+      "🛼 Rotola più a lungo e quando va piano non si ferma più di colpo: rallenta dolce fino a fermarsi.",
+      "⚽ La forza del tiro, le pedine e i Bot restano come prima."
+    ]
+  },
+  {
+    v: 465,
+    data: "28 novembre 2026",
+    titolo: "Parole in Codice: il tabellone si legge anche mentre scrivi l'indizio 🔎",
+    descrizione: [
+      "⌨️ Quando il capo scrive l'indizio e si apre la tastiera, restano solo il tabellone e la riga dell'indizio: squadre, punteggi e «Sei il capo» si fanno da parte e tornano appena mandi l'indizio o chiudi la tastiera. Prima il tabellone diventava una striscia con le parole una sopra l'altra.",
+      "🔢 Il numero sta in una casella accanto all'indizio e parte da 0: toccandola si apre sopra il pannellino con tutti i numeri. Se segni le tue parole sul tabellone, il numero si mette da solo come prima.",
+      "🧩 Le parole del tabellone non si schiacciano mai una sull'altra, nemmeno sui telefoni più piccoli.",
+      "🔑 Sul campo dell'indizio il telefono non dovrebbe più proporre password, carte e indirizzi sopra la tastiera."
     ]
   },
   {
