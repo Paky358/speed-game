@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 474,
+    v: 475,
     data: "29 novembre 2026",
     titolo: "Niente più password chiesta a sorpresa 🔑",
     descrizione: [
@@ -17,6 +17,15 @@ window.SG_NOVITA = [
       "🔒 Chi apriva revelhouse.it senza «https» (per esempio da un indirizzo scritto in un messaggio) finiva in un app vuota, senza il suo profilo. Adesso va sempre nel posto giusto.",
       "📲 Se apri il link di una partita nel browser e hai già l’app sul telefono, te lo dice: apri Revel House dall icona, tocca «🔑 Ho un codice» e scrivi il codice della stanza, che vedi grande e puoi copiare.",
       "🗝️ Nome e password li salva il telefono (il portachiavi dell’iPhone o di Google): la volta dopo si riempiono da soli."
+    ]
+  },
+  {
+    v: 474,
+    data: "29 novembre 2026",
+    titolo: "Disegna e Indovina: c'è il bianco 🤍",
+    descrizione: [
+      "🤍 Nella tavolozza, accanto al nero, c'è il bianco: va con la matita, le linee dritte, i cerchi e il secchiello. Fai lo sfondo nero e disegnaci sopra le stelle!",
+      "🧽 La gomma resta com'era."
     ]
   },
   {

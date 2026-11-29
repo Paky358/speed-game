@@ -2,13 +2,15 @@
 // memoria delle parole uscite.
 // Uso (dopo aver caricato copione-prova.js): await COPIONE.carica("migliora/scarabocchio-2.js"); await COPIONE.prova("sb4")
 //
-// sb4: chi disegna ha 16 colori, 5 grandezze, matita/linea/tondo/secchiello, annulla e ripeti; una linea dritta e un tondo
+// sb4: chi disegna ha 17 colori (dal 29 nov 2026 anche il bianco), 5 grandezze, matita/linea/tondo/secchiello, annulla e ripeti; una linea dritta e un tondo
 //      arrivano uguali sul telefono di chi indovina; annulla li toglie, «↷ Ripeti» li rimette; il promemoria «niente lettere»
 //      compare a chi disegna; a 360x640 e 412x915 niente scorre, gli strumenti stanno nello schermo e la lavagna resta grande.
 // sb5: in 4, «🔤 Ha scritto!» (serve 2 su 3): al primo «1/2» per tutti, al secondo il turno finisce, chi disegnava torna ai
 //      punti di prima del turno e la schermata dei punti lo dice; in 2 il tasto non c'è.
 // sb6: chi indovina per primo: la sua faccina salta su tutti i telefoni («⚡ Luca per primo!», a lui «⚡ Per primo! +…»).
 // sb7: in 6 chi disegna prende una volta e mezza la sua parte (punti / 5 × 1,5).
+// sb9: il bianco vero (29 nov 2026): sfondo nero col secchiello, poi in bianco linea, tondo e secchiello dentro il tondo;
+//      lo vedono uguale chi indovina, chi guarda col link e chi arriva tardi; il pallino del bianco ha il filo grigio e si accende.
 // sb8: le parole uscite si ricordano: con tutte le facili «uscite ieri» tranne 8, le 3 proposte sono tra quelle 8; dopo la
 //      scelta le 3 proposte sono nella memoria e quelle più vecchie di 30 giorni spariscono.
 (function () {
@@ -62,10 +64,10 @@
     return d[0] + d[1] + d[2] < 200;
   }
 
-  COPIONE.aggiungi("sb4", { nome: "Scarabocchio: 16 colori, 5 grandezze, linea, tondo, annulla e ripeti (anche sugli altri telefoni) e misure", fai: async function () {
+  COPIONE.aggiungi("sb4", { nome: "Scarabocchio: 17 colori, 5 grandezze, linea, tondo, annulla e ripeti (anche sugli altri telefoni) e misure", fai: async function () {
     var N = [], X = await stanza(["Luca", "Giulia"]), D = await alDisegno(X), w = D.w, d = w.document;
     var altro = X.nomi.filter(function (n) { return n !== D.chi; })[0], wa = W.finestra(altro);
-    if (d.querySelectorAll(".sb-col").length !== 16) no("chi disegna ha " + d.querySelectorAll(".sb-col").length + " colori, non 16");
+    if (d.querySelectorAll(".sb-col").length !== 17) no("chi disegna ha " + d.querySelectorAll(".sb-col").length + " colori, non 17");
     if (d.querySelectorAll(".sb-spess").length !== 5) no("le grandezze sono " + d.querySelectorAll(".sb-spess").length + ", non 5");
     ["matita", "linea", "tondo", "secchio"].forEach(function (k) { if (!d.querySelector(".sb-m-" + k)) no("manca lo strumento «" + k + "»"); });
     var rip = d.querySelector("[aria-label='Ripeti']");
@@ -177,6 +179,53 @@
     return chi + " +" + pts + ", chi disegna +" + pd;
   } });
 
+
+  function chiaro(w, x, y) {   // il punto (x, y) della lavagna è chiaro?
+    var cv = w.document.querySelector(".sb-cv"), d = cv.getContext("2d").getImageData(Math.round(x / 1000 * cv.width), Math.round(y / 1200 * cv.height), 1, 1).data;
+    return d[0] + d[1] + d[2] > 600;
+  }
+  COPIONE.aggiungi("sb9", { nome: "Scarabocchio: il bianco vero (linea, tondo e secchiello su sfondo nero), uguale per chi indovina, chi guarda e chi arriva tardi", fai: async function () {
+    var N = [], X = await stanza(["Luca", "Giulia"]), D = await alDisegno(X), w = D.w, d = w.document;
+    var altro = X.nomi.filter(function (n) { return n !== D.chi; })[0], wa = W.finestra(altro);
+    var bi = d.querySelector(".sb-col[aria-label='Bianco']"), ne = d.querySelector(".sb-col[aria-label='Nero']");
+    if (!bi) no("nella tavolozza non c'è il bianco");
+    if (!bi.classList.contains("bianco")) no("il pallino del bianco non ha il filo grigio");
+    var bc = w.getComputedStyle(bi).borderTopColor.match(/[0-9]+/g).map(Number);
+    if (bc[0] > 200 && bc[1] > 200 && bc[2] > 200) no("il bordo del bianco è chiaro (" + bc.join(",") + "): sparisce");
+    if (bi.previousElementSibling !== ne) no("il bianco non è accanto al nero");
+    // sfondo nero col secchiello
+    tocca(w, ne); tocca(w, d.querySelector(".sb-m-secchio"));
+    await gesto(w, [[500, 1100]]);
+    if (!await W.aspetta(function () { return scuro(wa, 100, 100) && scuro(wa, 900, 1100); }, 3000)) no("lo sfondo nero non arriva a " + altro);
+    // in bianco: linea dritta grossa
+    tocca(w, bi);
+    if (!bi.classList.contains("on")) no("toccato il bianco non si accende");
+    if (d.querySelector(".sb-gomma").classList.contains("on")) no("col bianco si accende anche la gomma");
+    tocca(w, d.querySelector(".sb-spess.s3")); tocca(w, d.querySelector(".sb-m-linea"));
+    await gesto(w, [[100, 800], [300, 900], [900, 800]]);
+    if (!await W.aspetta(function () { return chiaro(wa, 500, 800); }, 3000)) no("la linea bianca non arriva a " + altro);
+    if (!chiaro(w, 500, 800)) no("chi disegna non vede la sua linea bianca");
+    // un tondo bianco e il secchiello bianco dentro
+    tocca(w, d.querySelector(".sb-spess.s1")); tocca(w, d.querySelector(".sb-m-tondo"));
+    await gesto(w, [[200, 150], [500, 300], [800, 450]]);
+    if (!await W.aspetta(function () { return chiaro(wa, 500, 150) && scuro(wa, 500, 300); }, 3000)) no("il tondo bianco non arriva a " + altro);
+    tocca(w, d.querySelector(".sb-m-secchio"));
+    await gesto(w, [[500, 300]]);
+    if (!await W.aspetta(function () { return chiaro(wa, 500, 300) && chiaro(wa, 400, 320); }, 3000)) no("il secchiello bianco non riempie il tondo per " + altro);
+    if (!scuro(wa, 100, 1100)) no("il secchiello bianco è uscito dal tondo");
+    if (!chiaro(w, 500, 300)) no("chi disegna non vede il tondo riempito di bianco");
+    N.push("sfondo nero, linea, tondo e secchiello bianchi ✓");
+    // chi guarda col link e chi arriva tardi
+    await W.apriTel("Dina", { hash: "gioco=scarabocchio&stanza=" + X.C + "&guarda=1", x: 555 });
+    await W.apriTel("Tom", { hash: "gioco=scarabocchio&stanza=" + X.C, x: 740 });
+    for (var q of ["Dina", "Tom"]) {
+      var wq = W.finestra(q);
+      if (!await W.aspetta(function () { return wq.document.querySelector(".sb-cv") && chiaro(wq, 500, 800) && chiaro(wq, 500, 300) && scuro(wq, 100, 100) && scuro(wq, 500, 600); }, 8000)) no(q + " non vede il disegno bianco su nero uguale");
+    }
+    N.push("Dina (guarda) e Tom (tardi) uguali ✓");
+    W.__sb9 = D.chi;
+    return N.join(" · ");
+  } });
   COPIONE.aggiungi("sb8", { nome: "Scarabocchio: le parole uscite non tornano per 30 giorni", fai: async function () {
     var src = await (await fetch("/js/games/scarabocchio.js?" + Date.now())).text();
     var i = src.indexOf("var FACILI_TESTO"), j = src.indexOf("].join", i);
