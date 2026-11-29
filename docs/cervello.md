@@ -160,6 +160,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · la scheda del calciatore alta tutto lo schermo: statistiche più piccole, figurina più grande, la città intera sopra la carta (Roma e Napoli), senza città la carta più grande (novità v479) · 90c578cd
 - 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · ritocco della v478: la Roma nuova coi fuochi giallorossi, il Colosseo largo intorno alla carta della scheda e le figurine della festa sotto di lui (`ALB_FUOCO`) · b164e4af
 - 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · la Roma ha la sua città di Gemini (Colosseo coi pini) dietro la scheda e nella festa (novità v478); la Lazio avrà la sua · bf01ccad
 - 29 nov 2026 · 📖 Album · PUBBLICATO · ritocco della v477: dalla scheda del calciatore via le pillole «1 volta d'ufficio / con uno scambio / dai pacchetti» (il proprietario: lo dicono i simbolini nel catalogo; i numeri restano salvati); al2 OK · master e lavori-in-corso
