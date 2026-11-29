@@ -16,5 +16,6 @@ window.SG_ALBUM_CITTA = {
   Atalanta: { file: "Atalanta", box: [0.03, 0.325, 1, 0.64], r: 1935 / 1080, festaSotto: 1 },   // Città Alta di Bergamo col contorno blu: il Campanone, le cupole, le Mura e Porta San Giacomo
   Bologna: { file: "Bologna", box: [0.38, 0.27, 0.65, 0.64], r: 1935 / 1080, festaSotto: 1 },   // le Due Torri da via Rizzoli, l'Asinelli col contorno rosso e la Garisenda blu
   Cagliari: { file: "Cagliari", box: [0.14, 0.22, 0.86, 0.56], r: 1935 / 1080, festaSotto: 1 },   // il Bastione di Saint Remy col contorno rosso e blu (la scalinata, sotto, è il suo piede)
-  Como: { file: "Como", box: [0.54, 0.32, 0.78, 0.60], r: 1935 / 1080, festaSotto: 1 }   // la cupola del Duomo col contorno azzurro sul lago, Brunate col faro
+  Como: { file: "Como", box: [0.54, 0.32, 0.78, 0.60], r: 1935 / 1080, festaSotto: 1 },   // la cupola del Duomo col contorno azzurro sul lago, Brunate col faro
+  Fiorentina: { file: "Fiorentina", box: [0.06, 0.37, 0.92, 0.57], r: 1935 / 1080, festaSotto: 1 }   // da piazzale Michelangelo: la Cupola col contorno viola, il campanile di Giotto, Palazzo Vecchio, il Ponte Vecchio
 };
