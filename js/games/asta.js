@@ -15125,9 +15125,9 @@
         var por = c.ruolo === "P", n = function (i) { return x[i] || 0; };
         corpo.appendChild(el("div", { class: "ask-big" }, [ el("div", {}, [ el("b", { text: voto }), el("span", { text: "voto medio" }) ]), el("div", { class: "fm" }, [ el("b", { text: fm }), el("span", { text: "fantamedia" }) ]) ]));
         var p = function (k, v, t, si) { return el("div", {}, [ el("b", { class: si === true ? "si" : si || "", text: String(v) }), el("span", { text: t }) ]); };   // (29 nov 2026, il proprietario: niente icone nelle caselle, solo il numero e la scritta; gialli in giallo e rossi in rosso se più di 0)
-        var su = por ? [ p("🥅", n(22), "gol subiti"), p("🧤", n(23), "rigori parati", n(23) > 0), p("🔒", n(24), "porte inviolate", n(24) > 0), p("🙈", n(21), "autogol") ]
-          : [ p("⚽", n(9), "gol", n(9) > 0), p("👟", n(10), "assist", n(10) > 0), p("rigore", n(19) + "/" + n(20), "rigori", n(19) > 0), p("🙈", n(21), "autogol") ];
-        corpo.appendChild(el("div", { class: "ask-pic" }, su.concat([ p("🟨", n(11), "gialli", n(11) > 0 && "gi"), p("🟥", n(12), "rossi", n(12) > 0 && "ro"), p("coppa", n(13), "vinte con lui", n(13) > 0), p("campo", pa, pa === 1 ? "partita" : "partite") ])));
+        var su = por ? [ p("🥅", n(22), "gol subiti"), p("🧤", n(23), "rigori parati", n(23) > 0), p("🔒", n(24), "porte inviolate", n(24) > 0) ]   // (29 nov 2026, l'ordine scelto dal proprietario: partite, poi i tre del ruolo / gialli, rossi, autogol, vinte con lui)
+          : [ p("⚽", n(9), "gol", n(9) > 0), p("👟", n(10), "assist", n(10) > 0), p("rigore", n(19) + "/" + n(20), "rigori", n(19) > 0) ];
+        corpo.appendChild(el("div", { class: "ask-pic" }, [ p("campo", pa, pa === 1 ? "partita" : "partite") ].concat(su, [ p("🟨", n(11), "gialli", n(11) > 0 && "gi"), p("🟥", n(12), "rossi", n(12) > 0 && "ro"), p("🙈", n(21), "autogol"), p("coppa", n(13), "vinte con lui", n(13) > 0) ])));
       }
     }
     if (!x) corpo.appendChild(el("div", { class: "ask-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }));
