@@ -8692,6 +8692,8 @@
   //  copertina: il nome del file (29 nov 2026: «copertina-stadio», di Gemini; c'è anche «copertina-viola»), lo sfondo uguale per tutte le stagioni; pacchetto: pacchetto.webp (o pacchetto-<stagione>.webp
   //  se c'è in pacchettiStagione); festa: festa/<Squadra>.webp (la squadra completa). Niente dorso: le carte escono di faccia (29 nov 2026).
   var ALB_CITTA = window.SG_ALBUM_CITTA || {}, ALB_FUOCO = ALB_CITTA;   // 🏙️ le città di Gemini: i dati stanno in data/album-citta.js (la chat «Città delle squadre»); qui solo il codice che li legge
+  var CITTA_CIMA = 14;   // (nella scheda la cima del monumento sta almeno a 14 px dal bordo di sopra del foglio: la carta ha sempre la stessa misura)
+  var CITTA_SPAZIO = 0.32;   // (lo spazio sopra la carta per la città, in altezza dell'immagine, uguale per tutte le squadre: sui telefoni bassi la carta si stringe)
   var ALB_IMG = { cartella: "carte/album/", copertina: "copertina-stadio", pacchetto: true, pacchettiStagione: [], festa: Object.keys(ALB_CITTA) };   // (festa: le città di Gemini già arrivate, carte/album/festa/<Squadra>.webp)
   function albImg(nome) { return ALB_IMG.cartella + nome + ".webp"; }
   function metalloDi(f) { return METALLI[ALB_SPECIALI[f] || f] || null; }
@@ -15246,9 +15248,14 @@
     var fw = 46; while (corpo.scrollHeight > corpo.clientHeight + 1 && fw > 24) { fw -= 2; fig.style.width = fw + "%"; }   // (📏 sul telefono basso si stringe la figurina, mai le caselle)
     if (ver === "A") {   // 🏛️ (29 nov 2026, il proprietario sul suo Samsung: «così fa proprio schifo, non si vede niente… diamo più spazio alla grafica della figurina») la parte di sopra prende tutto lo spazio che le statistiche (più piccole) lasciano
       var fz = piena ? ALB_FUOCO[sq] : null, W = f.clientWidth, cb = function () { return (fig.querySelector("canvas") || fig).getBoundingClientRect(); }, libero = function () { return cb().top - corpo.getBoundingClientRect().top - 12; };
-      if (fz) { var Hi = W * fz.r, bH = (fz.box[3] - fz.box[1]) * Hi, serve = bH * 0.74 + 14;   // la città larga quanto il foglio (mai ingrandita): il monumento intero sopra la carta, la carta davanti al suo piede
-        while (libero() < serve && fw > 30) { fw -= 2; fig.style.width = fw + "%"; }
-        var fr = f.getBoundingClientRect(), top = cb().top - fr.top, oy = Math.min(0, top + bH * 0.26 - fz.box[3] * Hi);
+      if (fz) { var Hi = W * fz.r, bH = (fz.box[3] - fz.box[1]) * Hi;   // la città larga quanto il foglio (mai ingrandita), la carta davanti al piede del monumento
+        //  🏙️ (29 nov 2026, il proprietario col Cervello: «sullo stesso telefono la figurina ha sempre la stessa misura e la stessa posizione; è la città che si adatta»)
+        //  la carta NON si stringe più per far posto al monumento (prima da 46% fino a 30%: ogni squadra aveva la sua misura); la città scende o sale perché
+        //  il piede del monumento stia dietro la carta, ma la cima resta SEMPRE dentro il foglio (CITTA_CIMA px dal bordo): i monumenti alti hanno più piede dietro la carta
+        //  (29 nov 2026, il proprietario sul telefono piccolo: la carta «occupa tutta la struttura») sopra la carta resta SEMPRE lo stesso spazio per la città,
+        //  CITTA_SPAZIO dell'altezza dell'immagine, uguale per tutte le squadre: sui telefoni bassi la carta si stringe (fino al 30%), sempre della stessa misura
+        var serve = CITTA_SPAZIO * Hi * 0.74 + 14; while (libero() < serve && fw > 30) { fw -= 2; fig.style.width = fw + "%"; }
+        var fr = f.getBoundingClientRect(), top = cb().top - fr.top, oy = Math.min(0, Math.max(CITTA_CIMA - fz.box[1] * Hi, top + bH * 0.26 - fz.box[3] * Hi));
         cittaEl.style.backgroundSize = W + "px auto"; cittaEl.style.backgroundPosition = "0 " + Math.round(oy) + "px"; cittaEl.style.backgroundColor = "#11132a"; cittaEl.style.backgroundRepeat = "no-repeat";
         var fb = cb().bottom - fr.top; f.querySelector(".ask-buio").style.background = "linear-gradient(180deg,rgba(6,8,20,.04) 0," + "rgba(6,8,20,.12) " + Math.round(fb - 40) + "px,rgba(6,8,20,.7) " + Math.round(fb + 46) + "px,rgba(6,8,20,.86) 100%)"; }
       else if (!piena) { while (libero() > 70 && fw < 64) { fw += 2; fig.style.width = fw + "%"; } if (libero() < 0 && fw > 30) { fw -= 2; fig.style.width = fw + "%"; } fig.style.marginBottom = Math.max(0, Math.round(libero() / 2)) + "px"; }   // (senza città la figurina più grande, al centro della parte di sopra)

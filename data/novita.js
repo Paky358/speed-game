@@ -9,6 +9,56 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 486,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: tutte le città di oggi 🏙️",
+    descrizione: [
+      "🏙️ Arrivano le ultime città della Serie A di oggi: Sassuolo (il Palazzo Ducale), Torino (la Gran Madre sul Po), Udinese (il Castello sul colle sopra piazza Libertà) e Venezia (San Marco dalla laguna). Ora ogni squadra di oggi ha la sua città di notte coi fuochi nei suoi colori.",
+      "📱 Sui telefoni piccoli la figurina della scheda è un po' più piccola, sempre uguale in tutte le squadre, così dietro si vede il monumento."
+    ]
+  },
+  {
+    v: 485,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Parma ⛪",
+    descrizione: [
+      "⛪ Il Parma ha la sua città: piazza Duomo col Battistero rosa e il suo doppio contorno giallo e blu, il campanile con l'angelo dorato e il Duomo, coi fuochi gialli e blu. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
+    v: 484,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Monza 🏛️",
+    descrizione: [
+      "🏛️ Il Monza ha la sua città: la Villa Reale col contorno rosso e le due ali, coi fuochi rossi e bianchi sopra il tetto. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
+    v: 483,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Milan 🏰",
+    descrizione: [
+      "🏰 Il Milan ha la sua città: il Castello Sforzesco col contorno rosso e la Torre del Filarete, coi fuochi rossi e bianchi accanto alla torre e i coriandoli rossi e neri. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
+    v: 482,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: altre 10 città 🏙️",
+    descrizione: [
+      "🏙️ Hanno la loro città di notte, coi fuochi nei loro colori: Atalanta (Città Alta di Bergamo), Bologna (le Due Torri), Cagliari (il Bastione di Saint Remy), Como (il Duomo sul lago), Fiorentina (la Cupola da piazzale Michelangelo), Frosinone (la città vecchia sul colle), Genoa (la Lanterna), Inter (il Duomo di Milano), Juventus (la Mole con le Alpi) e Lecce (piazza del Duomo).",
+      "🃏 Nella scheda del calciatore la figurina ha sempre la stessa misura e lo stesso posto in tutte le squadre: è la città dietro che si sposta, con la cima del monumento sempre in vista."
+    ]
+  },
+  {
+    v: 481,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva la Lazio 🏰",
+    descrizione: [
+      "🏰 La Lazio ha la sua Roma: Castel Sant'Angelo col contorno celeste, Ponte Sant'Angelo con gli angeli e la cupola di San Pietro, coi fuochi d'artificio biancocelesti. Si vede dietro la scheda dei suoi calciatori, col castello intero sopra la carta, e nella festa quando completi la squadra, con le figurine sul ponte sotto di lui."
+    ]
+  },
+  {
     v: 480,
     data: "29 novembre 2026",
     titolo: "Mini Asta: aprire i pacchetti è una festa 📦",
