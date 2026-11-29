@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 486,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: tutte le città di oggi 🏙️",
+    descrizione: [
+      "🏙️ Arrivano le ultime città della Serie A di oggi: Sassuolo (il Palazzo Ducale), Torino (la Gran Madre sul Po), Udinese (il Castello sul colle sopra piazza Libertà) e Venezia (San Marco dalla laguna). Ora ogni squadra di oggi ha la sua città di notte coi fuochi nei suoi colori.",
+      "📱 Sui telefoni piccoli la figurina della scheda è un po' più piccola, sempre uguale in tutte le squadre, così dietro si vede il monumento."
+    ]
+  },
+  {
     v: 485,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva il Parma ⛪",
