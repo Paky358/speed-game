@@ -4586,7 +4586,8 @@
       var por = { c: (rose[P.c] || []).filter(function (y) { return y.ruolo === "P"; }), f: (rose[P.f] || []).filter(function (y) { return y.ruolo === "P"; }) }, presi = { c: 0, f: 0 };
       P.ev.forEach(function (e, ei) {
         var avv = e.s === "c" ? "f" : "c";
-        if (e.t === "gol" || e.t === "rig") { dai(e.chi, e.m, "gol", 3, pi, ei); dai(e.ass, e.m, "ass", 1, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "sub", -1, pi, ei); }); presi[avv]++; }
+        if (e.t === "gol" || e.t === "rig") { dai(e.chi, e.m, "gol", 3, pi, ei); if (e.t === "rig" && e.chi && punti[e.chi]) punti[e.chi][punti[e.chi].length - 1].rs = 1;   // (📒 29 nov 2026: il gol su rigore, per i numeri dell'album)
+ dai(e.ass, e.m, "ass", 1, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "sub", -1, pi, ei); }); presi[avv]++; }
         else if (e.t === "rigP") { dai(e.chi, e.m, "rig", -3, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "par", 3, pi, ei); }); }
         else if (e.t === "rigF") { dai(e.chi, e.m, "rig", -3, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "rigF", 0, pi, ei); }); }   // 🧤 (15 nov 2026 notte, il proprietario: «se qualcuno ha il portiere, quel rigore deve vedersi»: il rigore contro un vostro portiere si vede in OGNI esito, se no vederlo voleva dire «non va fuori»)
         else if (e.t === "aut") { dai(e.chi, e.m, "aut", -2, pi, ei); por[e.s].forEach(function (y) { dai(y.k, e.m, "sub", -1, pi, ei); }); presi[e.s]++; }
@@ -13408,7 +13409,8 @@
   function albVoce(v) {   // la voce di sempre, allungata a 19 numeri (le voci di prima del 28 nov 2026 ne hanno 16: il metallo è «non si sa», -1; quelle di prima del 29 nov 18: quando l'hai presa «non si sa», 0)
     var x = v && v.length >= 16 ? v.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ""];
     if (x.length < 17 || typeof x[16] !== "number") x[16] = -1; if (x.length < 18 || typeof x[17] !== "number") x[17] = 0; if (x.length < 19 || typeof x[18] !== "number") x[18] = 0;
-    return x.slice(0, 19);
+    for (var i = 19; i < 25; i++) if (x.length <= i || typeof x[i] !== "number") x[i] = 0;   // (📒 29 nov 2026: 19 rigori segnati, 20 rigori tirati, 21 autogol, 22 gol subiti, 23 rigori parati, 24 porte inviolate; 0 per le partite di prima)
+    return x.slice(0, 25);
   }
   function albMinuti() { return Math.max(1, Math.round((Date.now() - Date.UTC(2026, 0, 1)) / 60000)); }   // 🕒 (29 nov 2026) quando hai preso la figurina, in minuti dal 1° gennaio 2026: si scrive SOLO la prima volta (podio o pacchetto)
   function idAlbum(c) { return personaDi(chiaveCalc(c)) || ("k" + chiaveSq(chiaveCalc(c))); }
@@ -13427,7 +13429,8 @@
         var Aq = gg[0], G = gg[1], y = G && G.cal && G.cal[k]; if (!y) return;
         var vt = y.v != null ? y.v : 6, fv = y.fv != null ? y.fv : vt, gol = 0;
         giocate++; x[6]++; x[7] += Math.round(vt * 10); x[8] += Math.round(fv * 10);
-        (y.ev || []).forEach(function (q) { if (q.t === "gol") { x[9]++; gol++; } else if (q.t === "ass") x[10]++; else if (q.t === "amm") x[11]++; else if (q.t === "esp") x[12]++; });
+        (y.ev || []).forEach(function (q) { if (q.t === "gol") { x[9]++; gol++; if (q.rs) { x[19]++; x[20]++; } } else if (q.t === "ass") x[10]++; else if (q.t === "amm") x[11]++; else if (q.t === "esp") x[12]++;
+          else if (q.t === "rig") x[20]++; else if (q.t === "aut") x[21]++; else if (q.t === "sub") x[22]++; else if (q.t === "par") x[23]++; else if (q.t === "inv") x[24]++; });
         if (!x[15] || Math.round(fv * 10) > x[14]) {
           var P = Aq && Aq.partite ? Aq.partite.filter(function (q) { return q.c === c.squadra || q.f === c.squadra; })[0] : null;
           x[14] = Math.round(fv * 10); x[15] = oggi + "|" + (P ? (P.c === c.squadra ? P.f : P.c) : "") + "|" + gol;
@@ -15024,9 +15027,125 @@
     p.then(fine, fine);
   }
   window.addEventListener("resize", function () { if (CAT.lista && CAT.lista.isConnected) { catMisura(); CAT.att = -1; catAttiva(); } });
+  // =========================================================
+  // 🃏 LA SCHEDA «CON TE» RIFATTA (29 nov 2026, il proprietario dal suo Samsung: «sono ancora decentrate le statistiche, e poi magari facciamo uno
+  //  sfondo più caruccio… diverso, un po' particolare per ogni squadra, sempre a tema Notte vivace»). Dietro, lo sfondo della SUA squadra (lo
+  //  stesso delle pagine dell'album: js/album-sfondi.js, i colori, i riflettori, la filigrana del campo, la città; dove c'è la città di Gemini,
+  //  in fondo e sfumata), scuro perché i numeri si leggano; dietro la figurina una luce del colore del suo metallo. Il nome una volta sola (sulla
+  //  figurina), «Figurina 20» (non si confonde col numero di maglia), tutto centrato (prima il ✕ «galleggiava» a destra e stringeva tutto).
+  //  I numeri con le icone disegnate del gioco (pallone, scarpino, cartellini), il lampone sui valori importanti. Due proposte (ALB_SCHEDA):
+  //  «A» = vetrina (tutto in colonna), «B» = tabellone (la figurina accanto, i numeri in un tabellone); «oggi» = com'era.
+  // =========================================================
+  var ALB_SCHEDA = "A";   // (29 nov 2026: il proprietario ha scelto la A, «la vetrina»)
+  var ASK_COPPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z" fill="#ffd24a" stroke="#8a5a00" stroke-width="1"/><path d="M7 5H4.2a3 3 0 0 0 3.4 4M17 5h2.8a3 3 0 0 1-3.4 4" fill="none" stroke="#ffd24a" stroke-width="1.6"/><path d="M10.6 12.2h2.8l.5 4h-3.8z" fill="#e0b23a"/><rect x="8" y="16.2" width="8" height="2.6" rx=".8" fill="#c98a1a"/><rect x="6.8" y="18.6" width="10.4" height="2.4" rx=".8" fill="#8a5a00"/></svg>';
+  var ASK_VOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18.5" rx="2.4" fill="#f4f5fb" stroke="#8a92b8" stroke-width="1"/><path d="M8 8h8M8 11.5h8M8 15h5" stroke="#8a92b8" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.5" cy="16.5" r="3.6" fill="#e0225a"/></svg>';
+  var ASK_RIGORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="21" rx="6" ry="1.5" fill="#f4f5fb" opacity=".85"/><circle cx="12" cy="11" r="7.2" fill="#fff" stroke="#1b1f33" stroke-width="1.2"/><path d="M12 7.4l2.7 2-1 3.1h-3.4l-1-3.1z" fill="#1b1f33"/><path d="M12 7.4V4.2M14.7 9.4l3-1M13.7 12.5l1.9 2.5M10.3 12.5l-1.9 2.5M9.3 9.4l-3-1" stroke="#1b1f33" stroke-width="1"/></svg>';
+  var ASK_STELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20.1l1.3-6.6L2.5 9l6.6-.8z" fill="#ffd24a" stroke="#9a6b12" stroke-width="1"/></svg>';
+  function askStile() {
+    if (document.getElementById("ask-stile")) return;
+    var s = document.createElement("style"); s.id = "ask-stile";
+    s.textContent = [
+      ".alb-velo .ask{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0;max-height:calc(var(--alt,100vh) - 18px);background:#0a0d1e}",
+      ".ask-sf{position:absolute;left:0;top:0;width:100%;height:100%;display:block}",
+      ".ask-citta{position:absolute;left:0;right:0;bottom:0;height:58%;background-size:cover;background-position:center bottom;opacity:.62;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}",
+      ".ask-citta.piena{top:0;height:auto;background-size:auto 190%;background-position:center 100%;opacity:1;-webkit-mask-image:none;mask-image:none}.ask-citta.piena~.ask-buio{background:linear-gradient(180deg,rgba(6,8,20,.1),rgba(6,8,20,.18) 38%,rgba(6,8,20,.66) 54%,rgba(6,8,20,.82) 76%,rgba(6,8,20,.88))}",
+      ".ask-buio{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,20,.02),rgba(6,8,20,.22) 30%,rgba(6,8,20,.62) 52%,rgba(6,8,20,.8) 78%,rgba(6,8,20,.86))}",
+      ".ask-x{position:absolute;z-index:3;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(8,10,24,.55);color:#fff;font:inherit;font-weight:900;font-size:1rem}",
+      ".ask-corpo{position:relative;z-index:2;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff}",
+      ".ask-fig{position:relative;width:46%;max-width:200px;margin-top:4px}.ask-fig canvas{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}",
+      ".ask-alone{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--luce) 0,rgba(0,0,0,0) 62%);opacity:.55;pointer-events:none}",
+      ".ask-id,.ask-sez{text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}.ask-id{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;text-align:center;font-weight:800;font-size:.92rem}.ask-id .sc{width:22px;display:inline-block}.ask-id .sc svg{width:100%;height:auto;display:block}",
+      ".ask-id i{font-style:normal;color:#c9cfe6;font-weight:700}.ask-id .fg{font-size:.74rem;font-weight:900;letter-spacing:.04em;color:#ffe28a;border:1px solid rgba(242,194,48,.6);border-radius:99px;padding:2px 9px;background:rgba(0,0,0,.3)}",
+      ".ask-sez{display:flex;align-items:center;gap:10px;width:100%;font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ffe28a;text-align:center}.ask-sez:before,.ask-sez:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(242,194,48,0),rgba(242,194,48,.7))}.ask-sez:after{transform:scaleX(-1)}",
+      ".ask-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.ask-big>div{border-radius:16px;padding:10px 6px 9px;text-align:center;background:rgba(14,18,40,.72);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}",
+      ".ask-big b{display:block;font-family:var(--o-tit);font-weight:800;font-size:2.2rem;line-height:1}.ask-big span{display:block;margin-top:4px;font-size:.74rem;font-weight:800;color:#c9cfe6}.ask-big .fm{border-color:rgba(224,34,90,.55);box-shadow:inset 0 0 22px rgba(224,34,90,.22)}.ask-big .fm b{color:#ff5c8a}",
+      ".ask-pic{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.ask-pic>div{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;padding:8px 2px 7px;background:rgba(14,18,40,.72);border:1px solid rgba(255,255,255,.1)}",
+      ".ask-pic .ico{height:20px;display:flex;align-items:center;justify-content:center;font-size:18px}.ask-pic .ico svg{height:20px;width:auto}.ask-pic b{font-family:var(--o-tit);font-size:1.3rem;font-weight:800;line-height:1}.ask-pic b.si{color:#ff5c8a}.ask-pic span{font-size:.62rem;font-weight:800;color:#c9cfe6;text-align:center;line-height:1.1}",
+      ".ask-best{display:flex;align-items:center;gap:10px;width:100%;border-radius:14px;padding:10px 12px;background:linear-gradient(90deg,rgba(242,194,48,.16),rgba(14,18,40,.75) 55%);border:1px solid rgba(242,194,48,.55);font-size:.86rem;line-height:1.3;text-align:left}",
+      ".ask-best svg{flex:0 0 auto;width:26px;height:26px}.ask-best b{color:#ff5c8a;font-size:1.05rem}.ask-best small{display:block;color:#c9cfe6;font-size:.76rem;font-weight:700}",
+      ".ask-chip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.ask-chip span{font-size:.76rem;font-weight:800;border-radius:99px;padding:4px 10px;background:rgba(14,18,40,.75);border:1px solid rgba(255,255,255,.14)}",
+      ".ask-mai{color:#c9cfe6;font-size:.9rem;text-align:center;padding:6px 10px}",
+      ".ask .alb-tutte{background:rgba(14,18,40,.72);border-color:rgba(242,194,48,.45)}",
+      // B · il tabellone: la figurina accanto, i numeri in un tabellone a righe
+      ".ask-B .ask-eroe{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center;width:100%;margin-top:6px}.ask-B .ask-fig{width:100%;max-width:none;margin:0}",
+      ".ask-B .ask-dx{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.ask-B .ask-dx .sc{width:46px}.ask-B .ask-dx .sc svg{width:100%;height:auto;display:block}",
+      ".ask-B .ask-dx .sq{font-family:var(--o-tit);font-weight:800;font-size:1.1rem;line-height:1.1}.ask-B .ask-dx i{font-style:normal;color:#c9cfe6;font-weight:700;font-size:.84rem}",
+      ".ask-anello{position:relative;width:106px;height:106px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(14,18,40,.95) 58%,rgba(0,0,0,0) 59%),conic-gradient(#ff5c8a var(--p),rgba(255,255,255,.12) 0)}",
+      ".ask-anello b{font-family:var(--o-tit);font-weight:800;font-size:1.9rem;line-height:1;color:#ff5c8a}.ask-anello span{font-size:.54rem;font-weight:900;letter-spacing:.01em;color:#c9cfe6;text-transform:uppercase}",
+      ".ask-tab{width:100%;border-radius:16px;overflow:hidden;background:rgba(10,13,30,.8);border:1px solid rgba(255,255,255,.12)}.ask-tab>div{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid rgba(255,255,255,.07)}.ask-tab>div:first-child{border-top:0}",
+      ".ask-tab .ico{display:flex;align-items:center;justify-content:center;font-size:18px}.ask-tab .ico svg{height:20px;width:auto}.ask-tab span{font-weight:800;color:#c9cfe6;font-size:.9rem}.ask-tab b{font-family:var(--o-tit);font-weight:800;font-size:1.25rem}.ask-tab b.si{color:#ff5c8a}",
+      ".ask-icona .ic{font-size:20px}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+  function albSchedaNuova(c, ver) {
+    askStile();
+    var C = window.SGCuore, el = C.el, x = c.x, met = x ? (c.metFisso || c.met) : c.met, M = metalloDi(met) || metalloDi("bronzo"), luce = met === "ex" ? M.filo : M.medio, sq = c.squadra;
+    var velo = el("div", { class: "alb-velo", onclick: function (e) { if (e.target === velo) velo.remove(); } });
+    var f = el("div", { class: "alb-foglio ask ask-" + ver, style: "--luce:" + luce }), cv = el("canvas", { class: "ask-sf" }); f.appendChild(cv);
+    var citta = ALB_IMG.festa.indexOf(sq) >= 0, piena = citta && ver === "A";   // 🌆 la città di Gemini (la stessa immagine della festa): nella A dietro tutta la scheda, nella B in fondo e sfumata sopra lo sfondo della squadra
+    if (citta) f.appendChild(el("div", { class: "ask-citta" + (piena ? " piena" : ""), style: "background-image:url(" + albImg("festa/" + sq) + ")" }));
+    f.appendChild(el("div", { class: "ask-buio" }));
+    var corpo = el("div", { class: "ask-corpo" }); f.appendChild(corpo);
+    f.appendChild(el("button", { class: "ask-x", text: "✕", "aria-label": "Chiudi", onclick: function () { velo.remove(); } }));
+    velo.appendChild(f);
+    // la figurina (o la sagoma) con la luce del suo metallo
+    var fig = el("div", { class: "ask-fig" }, [ el("div", { class: "ask-alone" }) ]);
+    if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cc); } }
+    else fig.appendChild(el("div", { class: "alb-slot", style: "position:relative" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
+    var scu = window.SG_SCUDETTI ? SG_SCUDETTI.svg(sq, {}) : "", ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
+    var pa = x ? x[6] : 0, voto = pa ? virgolaA(x[7] / 10 / pa) : "–", fm = pa ? virgolaA(x[8] / 10 / pa) : "–";
+    var chip = [];
+    if (x && x[4]) chip.push("📋 " + x[4] + (x[4] === 1 ? " volta" : " volte") + " d'ufficio");
+    if (x && x[5]) chip.push("🔄 " + x[5] + (x[5] === 1 ? " volta" : " volte") + " con uno scambio");
+    if (x && x[17]) chip.push("📦 " + x[17] + (x[17] === 1 ? " volta" : " volte") + " dai pacchetti");
+    if (x && c.sale) chip.push("⬆ la tua è " + c.metFisso + ", ora è " + c.sale);
+    var best = null;
+    if (pa && x[15]) { var bb = String(x[15]).split("|"), d = bb[0].split("-"), gol = +bb[2] || 0;
+      best = el("div", { class: "ask-best", html: ASK_STELLA + "<div>La partita migliore: <b>" + virgolaA(x[14] / 10) + "</b> di fantavoto<small>" + (bb[1] ? "contro " + escA(bb[1]) : "") + (d.length === 3 ? " · " + (+d[2]) + " " + ALB_MESI[(+d[1] - 1) % 12] : "") + (gol ? " · " + gol + " gol" : "") + "</small></div>" }); }
+    var gialli = x ? x[11] : 0, rossi = x ? x[12] : 0, cart = gialli + (rossi ? " · " + rossi : "");
+    if (ver === "B") {
+      var dx = el("div", { class: "ask-dx" }, [ el("span", { class: "sc", html: scu }), el("div", { class: "sq", text: sq }), el("i", { text: ALB_RUOLO[c.ruolo] }), el("span", { class: "ask-id" }, [ el("span", { class: "fg", text: "Figurina " + c.num }) ]) ]);
+      if (pa) { var an = el("div", { class: "ask-anello", style: "--p:" + Math.max(4, Math.min(100, (x[8] / 10 / pa - 4) / 6 * 100)).toFixed(0) + "%" }, [ el("b", { text: fm }), el("span", { text: "fantamedia" }) ]); dx.appendChild(an); }
+      corpo.appendChild(el("div", { class: "ask-eroe" }, [ fig, dx ]));
+      corpo.appendChild(el("div", { class: "ask-sez", text: "Con te nella " + albNome(c.stag) }));
+      if (pa) {
+        var r = function (k, t, v, si) { return el("div", {}, [ ico(k), el("span", { text: t }), el("b", { class: si ? "si" : "", text: String(v) }) ]); };
+        corpo.appendChild(el("div", { class: "ask-tab" }, [ r("voto", "Voto medio · " + pa + (pa === 1 ? " partita" : " partite"), voto), r("⚽", "Gol", x[9], x[9] > 0), r("👟", "Assist", x[10], x[10] > 0), r(rossi ? "🟨🟥" : "🟨", rossi ? "Gialli · rossi" : "Gialli", cart), r("coppa", "Vinte con lui", x[13] + " su " + pa, x[13] > 0) ]));
+      }
+    } else {
+      corpo.appendChild(fig);
+      corpo.appendChild(el("div", { class: "ask-id" }, [ el("span", { class: "sc", html: scu }), el("b", { text: sq }), el("i", { text: "· " + ALB_RUOLO[c.ruolo] }), el("span", { class: "fg", text: "Figurina " + c.num }) ]));
+      corpo.appendChild(el("div", { class: "ask-sez", text: "Con te nella " + albNome(c.stag) }));
+      if (x) {   // 📊 (29 nov 2026, il proprietario: «vorrei che le statistiche fossero fisse, che ci sia tutto per tutti») sempre le stesse caselle, anche a 0
+        var por = c.ruolo === "P", n = function (i) { return x[i] || 0; };
+        corpo.appendChild(el("div", { class: "ask-big" }, [ el("div", {}, [ el("b", { text: voto }), el("span", { text: "voto medio" }) ]), el("div", { class: "fm" }, [ el("b", { text: fm }), el("span", { text: "fantamedia" }) ]) ]));
+        var p = function (k, v, t, si) { return el("div", {}, [ ico(k), el("b", { class: si ? "si" : "", text: String(v) }), el("span", { text: t }) ]); };
+        var su = por ? [ p("🥅", n(22), "gol subiti"), p("🧤", n(23), "rigori parati", n(23) > 0), p("🔒", n(24), "porte inviolate", n(24) > 0), p("🙈", n(21), "autogol") ]
+          : [ p("⚽", n(9), "gol", n(9) > 0), p("👟", n(10), "assist", n(10) > 0), p("rigore", n(19) + "/" + n(20), "rigori", n(19) > 0), p("🙈", n(21), "autogol") ];
+        corpo.appendChild(el("div", { class: "ask-pic" }, su.concat([ p("🟨", n(11), "gialli"), p("🟥", n(12), "rossi"), p("coppa", n(13), "vinte con lui", n(13) > 0), p("campo", pa, pa === 1 ? "partita" : "partite") ])));
+      }
+    }
+    if (!x) corpo.appendChild(el("div", { class: "ask-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }));
+    else if (!pa) corpo.appendChild(el("div", { class: "ask-mai", text: !x[0] && !x[4] && !x[5] && x[17] ? "Trovata in un pacchetto. Compralo all'asta e qui arrivano i suoi numeri con te." : "Non ha ancora giocato una giornata con te." }));
+    if (best) corpo.appendChild(best);
+    if (chip.length) corpo.appendChild(el("div", { class: "ask-chip" }, chip.map(function (t) { return el("span", { text: t }); })));
+    var tutte = x ? albTutteSk(c.id) : null; if (tutte) corpo.appendChild(tutte);
+    document.body.appendChild(velo);
+    var fw = 46; while (corpo.scrollHeight > corpo.clientHeight + 1 && fw > 24) { fw -= 2; fig.style.width = fw + "%"; }   // (📏 sul telefono basso si stringe la figurina, mai le caselle)
+    requestAnimationFrame(function () { if (!f.isConnected || piena) return; try { var L = SF(); if (L) L.pagina(cv, sq, 1, "B", { top: f.clientHeight * 0.16, pratoAlto: Math.max(26, f.clientHeight * 0.05) }); } catch (e) {} });   // (lo sfondo della squadra, come nelle pagine dell'album)
+    function albTutteSk(id) {   // la somma di tutte le stagioni: solo se l'hai preso in più di una
+      var st = albStat(), stag = [], t = [0, 0, 0, 0, 0, 0]; [null].concat(ELENCO_STAGIONI.slice().reverse()).forEach(function (s0) { var y = (st[chiaveAlbum(s0)] || {})[id]; if (!y) return; stag.push(s0 || "Oggi"); t[2] += y[6]; t[3] += y[7]; t[4] += y[9]; t[5] += y[10]; });
+      if (stag.length < 2) return null;
+      var riga = function (a, b) { return el("div", {}, [ el("span", { text: a }), el("b", { text: b }) ]); }, r = [ riga("Stagioni", stag.length + " · " + stag.join(", ")) ];
+      if (t[2]) r.push(riga("Partite · voto", t[2] + " · " + virgolaA(t[3] / 10 / t[2])), riga("Gol · assist", t[4] + " · " + t[5]));
+      return el("div", { class: "alb-tutte" }, [ el("div", { class: "alb-ruolo", style: "margin:0 0 6px", text: "In tutte le stagioni" }), el("div", { class: "alb-righe" }, r) ]);
+    }
+  }
   // la scheda «con te» (scelta C): i numeri di questa stagione e, se l'hai preso in più stagioni, il riquadro «In tutte le stagioni»
   function albScheda(c) {
     var C = window.SGCuore, el = C.el, vec = document.querySelector(".alb-velo"); if (vec) vec.remove();
+    var ver = window.__albScheda || ALB_SCHEDA; if (ver !== "oggi") return albSchedaNuova(c, ver);   // (🃏 29 nov 2026: la scheda rifatta; "oggi" = com'era)
     var x = c.x, fig = el("div", { class: "fig" });
     var tit = [ el("div", { class: "alb-sk-tit", text: c.nome }), el("div", { class: "alb-sk-sot", text: "N. " + c.num + " · " + c.squadra + " · " + ALB_RUOLO[c.ruolo] }) ];
     var corpo;

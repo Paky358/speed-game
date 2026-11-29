@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 477,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta: la scheda del calciatore rifatta 🃏",
+    descrizione: [
+      "🏙️ Dietro la scheda c'è la sua squadra, coi suoi colori e i riflettori. Il Napoli ha dietro la sua città: il Vesuvio e Castel dell'Ovo.",
+      "📊 Le statistiche sono sempre le stesse per tutti: gol, assist, rigori, autogol, gialli, rossi, vinte con lui e partite. I portieri hanno gol subiti, rigori parati e porte inviolate.",
+      "✨ Tutto centrato, il nome una volta sola e «Figurina 20» al posto di «N. 20», che si confondeva col numero di maglia.",
+      "📒 Da oggi l'album conta anche rigori, autogol, gol subiti, rigori parati e porte inviolate. Per le partite di prima partono da zero."
+    ]
+  },
+  {
     v: 473,
     data: "29 novembre 2026",
     titolo: "Mini Asta: l'album è uno scaffale e un catalogo 📚",

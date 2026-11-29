@@ -54,7 +54,7 @@
         l.forEach(function (s) {
           if (!s.podio) no(n + ": album salvato prima del podio (" + s.k + ")");
           if (!/^al_oggi\.(fc\d+|k[A-Za-z]+)$/.test(s.k)) no(n + ": chiave strana " + s.k);
-          if (!s.x || s.x.length !== 19) no(n + ": la voce " + s.k + " non ha 19 numeri");
+          if (!s.x || s.x.length !== 25) no(n + ": la voce " + s.k + " non ha 25 numeri");
           else if (!(s.x[18] > 0)) no(n + ": la voce " + s.k + " non dice quando l'hai presa (x[18])");
           else if ([0, 1, 2].indexOf(s.x[16]) < 0 || s.x[17] !== 0) no(n + ": la voce " + s.k + " ha metallo/pacchetti " + s.x[16] + "/" + s.x[17]);
           else { if (s.x[6] !== 1) no(n + ": " + s.k + " partite " + s.x[6]); if (s.x[0] + s.x[4] + s.x[5] !== 1) no(n + ": " + s.k + " comprato/ufficio/scambio " + s.x.slice(0, 6)); if (s.x[0] && (s.x[2] !== s.x[1] || s.x[3] !== s.x[1])) no(n + ": " + s.k + " prezzo più basso e più alto sbagliati " + s.x.slice(0, 4)); }
@@ -144,12 +144,17 @@
       // 4. la scheda «con te» di Martinez L. (senza prezzi) e di Barella (in due stagioni)
       ma.click(); await W.dorme(300);
       var sk = testo(P, ".alb-foglio");
-      ["Con te nella Serie A di oggi", "6,4", "voto · 3 partite", "7,7", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»: " + sk.slice(0, 200)); });
+      ["Con te nella Serie A di oggi", "6,4", "voto medio", "7,7", "fantamedia", "rigori", "autogol", "gialli", "rossi", "partite", "Figurina ", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»: " + sk.slice(0, 200)); });
       if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Martinez L. ci sono ancora i prezzi");
-      q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
+      var pic = qa(P, ".ask-pic>div"), cr = q(P, ".ask-corpo").getBoundingClientRect(), gr = q(P, ".ask-pic").getBoundingClientRect();   // 📊 (29 nov 2026) le statistiche fisse e centrate
+      if (pic.length !== 8) no("nella scheda le caselle piccole sono " + pic.length + " (volute 8, sempre le stesse)");
+      if (Math.abs((gr.left - cr.left) - (cr.right - gr.right)) > 2) no("le caselle non sono centrate: " + Math.round(gr.left - cr.left) + " a sinistra, " + Math.round(cr.right - gr.right) + " a destra");
+      if (q(P, ".ask-corpo").scrollHeight > q(P, ".ask-corpo").clientHeight + 1) no("la scheda scorre");
+      if (/N. d/.test(sk)) no("nella scheda c'è ancora «N. …»");
+      q(P, ".alb-foglio .ask-x").click(); await W.dorme(200);
       carta(P, "Inter", "Barella").click(); await W.dorme(300); sk = testo(P, ".alb-foglio");
       if (!/In tutte le stagioni/.test(sk) || !/2 · Oggi, 2017-18/.test(sk)) no("Barella non ha «In tutte le stagioni · 2 · Oggi, 2017-18»");
-      q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
+      q(P, ".alb-foglio .ask-x").click(); await W.dorme(200);
       // uno mai preso: il fumetto, niente scheda
       var mai = [].filter.call(si.querySelectorAll(".lb-cas"), function (b) { return !b.__c.x && !b.__c.esce && b.__c.met !== "rara"; })[0]; mai.click(); await W.dorme(300);
       if (q(P, ".alb-velo")) no("toccando uno mai preso si apre la scheda");
@@ -309,7 +314,7 @@
       await apriCatalogo(P, "oggi"); if (testo(P, ".cat-riga .pkb") !== "📦 3") no("nel catalogo: «" + testo(P, ".cat-riga .pkb") + "»");
       await salta(P, "Inter");
       var co = carta(P, "Inter", oro.nome); if (!co || co.__c.metFisso !== "bronzo" || /ora è/.test(co.textContent)) no(oro.nome + ": la carta non è bronzo, o nella griglia c'è ancora «ora è oro»");
-      co.click(); await W.dorme(300); if (!/ora è oro/.test(testo(P, ".alb-foglio"))) no(oro.nome + ": nella scheda manca «⬆ ora è oro»"); q(P, ".alb-foglio .chiudi").click(); await W.dorme(200);
+      co.click(); await W.dorme(300); if (!/ora è oro/.test(testo(P, ".alb-foglio"))) no(oro.nome + ": nella scheda manca «⬆ ora è oro»"); q(P, ".alb-foglio .ask-x").click(); await W.dorme(200);
       var ba = carta(P, "Inter", "Barella"); if (!ba || !ba.querySelector(".lb-copie") || ba.querySelector(".lb-copie").textContent !== "×4") no("Barella non ha «×4» (" + (ba && ba.textContent) + ")");
       if (!ba.querySelector(".cat-come.due") || ba.querySelectorAll(".cat-come svg").length !== 2) no("Barella (asta e pacchetti) non ha i due simbolini");
       x.push("Barella ×4 coi due simbolini");
