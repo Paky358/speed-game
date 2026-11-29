@@ -27,5 +27,5 @@ window.SG_ALBUM_CITTA = {
   Milan: { file: "Milan", box: [0.04, 0.315, 0.96, 0.66], r: 1935 / 1080, festaSotto: 1 },   // (2ª immagine, coi fuochi grandi ai lati della torre) il Castello Sforzesco con la Torre del Filarete da piazza Castello, contorno rosso, coriandoli rossi e neri
   Monza: { file: "Monza", box: [0.0, 0.355, 1.0, 0.60], r: 1935 / 1080, festaSotto: 1 },   // la Villa Reale col contorno rosso, le ali a ferro di cavallo, fuochi rossi e bianchi sopra il tetto
   Parma: { file: "Parma", box: [0.36, 0.225, 0.97, 0.69], r: 1935 / 1080, festaSotto: 1 },   // piazza Duomo: il Battistero col doppio contorno giallo e blu, il campanile con l'angelo, il Duomo
-  Sassuolo: { file: "Sassuolo", box: [0.02, 0.39, 0.98, 0.63], r: 1935 / 1080, festaSotto: 1 }   // il Palazzo Ducale col contorno verde, le colline dietro, fuochi verdi sopra il tetto
+  Sassuolo: { file: "Sassuolo", box: [0.07, 0.39, 0.93, 0.61], r: 1935 / 1080, festaSotto: 1 }   // il Palazzo Ducale con le due torri e il contorno verde, le colline dietro, fuochi verdi sopra il tetto, pochi coriandoli
 };
