@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 481,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva la Lazio 🏰",
+    descrizione: [
+      "🏰 La Lazio ha la sua Roma: Castel Sant'Angelo col contorno celeste, Ponte Sant'Angelo con gli angeli e la cupola di San Pietro, coi fuochi d'artificio biancocelesti. Si vede dietro la scheda dei suoi calciatori, col castello intero sopra la carta, e nella festa quando completi la squadra, con le figurine sul ponte sotto di lui."
+    ]
+  },
+  {
     v: 480,
     data: "29 novembre 2026",
     titolo: "Mini Asta: aprire i pacchetti è una festa 📦",

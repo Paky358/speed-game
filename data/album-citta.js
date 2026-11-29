@@ -6,9 +6,11 @@
 //   2. una riga qui: "Squadra": { file: "<file>", box: [x0, y0, x1, y1], r: altezza / larghezza }
 //      box = dove sta il monumento nell'immagine, in frazioni (0 = sinistra / in alto, 1 = destra / in basso): la scheda lo mette intero
 //      sopra la carta, largo quanto il telefono; festaSotto: 1 = nella festa le figurine stanno SOTTO il monumento (se no in alto, nel cielo);
-//   3. le foto di controllo della scheda su 360x780 e 360x640 e della festa (D:/SG-album-prove/scheda-squadra: foto-tre.js, foto-roma2.js).
-//  La Lazio avrà una sua Roma con altri monumenti: MAI la stessa immagine della Roma.
+//   3. le foto di controllo della scheda su 360x780 e 360x640 e della festa: node D:/SG-album-prove/citta/lavoro/foto-citta.js <porta> <altezza> <Squadra>
+//      (la lista delle viste, i testi per Gemini e le foto stanno in D:/SG-album-prove/citta, LEGGIMI).
+//  Due squadre della stessa città hanno viste diverse (la Lazio Castel Sant'Angelo, la Roma il Colosseo).
 window.SG_ALBUM_CITTA = {
   Napoli: { file: "Napoli", box: [0.05, 0.49, 0.97, 0.72], r: 1376 / 768 },   // il Vesuvio col contorno azzurro e Castel dell'Ovo
-  Roma: { file: "Roma", box: [0.22, 0.39, 0.84, 0.62], r: 2752 / 1536, festaSotto: 1 }   // il Colosseo coi fuochi giallorossi
+  Roma: { file: "Roma", box: [0.22, 0.39, 0.84, 0.62], r: 2752 / 1536, festaSotto: 1 },   // il Colosseo coi fuochi giallorossi
+  Lazio: { file: "Lazio", box: [0.38, 0.29, 0.94, 0.61], r: 1935 / 1080, festaSotto: 1 }   // Castel Sant'Angelo col contorno celeste, Ponte Sant'Angelo e la cupola di San Pietro
 };
