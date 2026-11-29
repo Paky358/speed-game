@@ -20,5 +20,6 @@ window.SG_ALBUM_CITTA = {
   Fiorentina: { file: "Fiorentina", box: [0.06, 0.37, 0.92, 0.57], r: 1935 / 1080, festaSotto: 1 },   // da piazzale Michelangelo: la Cupola col contorno viola, il campanile di Giotto, Palazzo Vecchio, il Ponte Vecchio
   Frosinone: { file: "Frosinone", box: [0.02, 0.34, 0.98, 0.58], r: 1935 / 1080, festaSotto: 1 },   // la città vecchia sul colle col campanile della Cattedrale, doppio contorno giallo e blu
   Genoa: { file: "Genoa", box: [0.64, 0.295, 0.92, 0.55], r: 1935 / 1080, festaSotto: 1 },   // la Lanterna sul suo scoglio dal Porto Antico, contorno rosso e blu (la Sampdoria avrà piazza De Ferrari)
-  Inter: { file: "Inter", box: [0.40, 0.26, 0.98, 0.62], r: 1935 / 1080, festaSotto: 1 }   // il Duomo con la Madonnina da piazza del Duomo, contorno blu, la Galleria a sinistra (il Milan avrà il Castello Sforzesco)
+  Inter: { file: "Inter", box: [0.40, 0.26, 0.98, 0.62], r: 1935 / 1080, festaSotto: 1 },   // il Duomo con la Madonnina da piazza del Duomo, contorno blu, la Galleria a sinistra (il Milan avrà il Castello Sforzesco)
+  Juventus: { file: "Juventus", box: [0.60, 0.15, 0.88, 0.52], r: 1935 / 1080, festaSotto: 1 }   // la Mole col contorno bianco dal Monte dei Cappuccini, le Alpi e il Po (il Torino avrà la Gran Madre)
 };
