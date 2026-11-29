@@ -4,8 +4,9 @@
 //  Per aggiungerne una:
 //   1. l'immagine in carte/album/festa/<file>.webp (circa 1080 di larghezza, 9:16; la città nella fascia centrale, sotto scuro);
 //   2. una riga qui: "Squadra": { file: "<file>", box: [x0, y0, x1, y1], r: altezza / larghezza }
-//      box = dove sta il monumento nell'immagine, in frazioni (0 = sinistra / in alto, 1 = destra / in basso): la scheda lo mette intero
-//      sopra la carta, largo quanto il telefono; festaSotto: 1 = nella festa le figurine stanno SOTTO il monumento (se no in alto, nel cielo);
+//      box = dove sta il monumento nell'immagine, in frazioni (0 = sinistra / in alto, 1 = destra / in basso): nella scheda la carta ha
+//      sempre la stessa misura, il piede del monumento va dietro la carta e la cima resta dentro il foglio; festaSotto: 1 = nella festa le
+//      figurine stanno SOTTO il monumento (se no in alto, nel cielo);
 //   3. le foto di controllo della scheda su 360x780 e 360x640 e della festa: node D:/SG-album-prove/citta/lavoro/foto-citta.js <porta> <altezza> <Squadra>
 //      (la lista delle viste, i testi per Gemini e le foto stanno in D:/SG-album-prove/citta, LEGGIMI).
 //  Due squadre della stessa città hanno viste diverse (la Lazio Castel Sant'Angelo, la Roma il Colosseo).
@@ -22,6 +23,6 @@ window.SG_ALBUM_CITTA = {
   Genoa: { file: "Genoa", box: [0.64, 0.295, 0.92, 0.55], r: 1935 / 1080, festaSotto: 1 },   // la Lanterna sul suo scoglio dal Porto Antico, contorno rosso e blu (la Sampdoria avrà piazza De Ferrari)
   Inter: { file: "Inter", box: [0.40, 0.26, 0.98, 0.62], r: 1935 / 1080, festaSotto: 1 },   // il Duomo con la Madonnina da piazza del Duomo, contorno blu, la Galleria a sinistra (il Milan avrà il Castello Sforzesco)
   Juventus: { file: "Juventus", box: [0.60, 0.15, 0.88, 0.52], r: 1935 / 1080, festaSotto: 1 },   // la Mole col contorno bianco dal Monte dei Cappuccini, le Alpi e il Po (il Torino avrà la Gran Madre)
-  Lecce: { file: "Lecce", box: [0.08, 0.17, 0.68, 0.55], r: 1935 / 1080, festaSotto: 1 },   // piazza del Duomo: il campanile a sinistra e la facciata barocca, contorno giallo e rosso
-  Milan: { file: "Milan", box: [0.04, 0.315, 0.96, 0.66], r: 1935 / 1080, festaSotto: 1 }   // il Castello Sforzesco con la Torre del Filarete da piazza Castello, contorno rosso, coriandoli rossi e neri
+  Lecce: { file: "Lecce", box: [0.08, 0.17, 0.68, 0.55], r: 1935 / 1080, festaSotto: 1 }   // piazza del Duomo: il campanile a sinistra e la facciata barocca, contorno giallo e rosso
+  // Milan: { file: "Milan", box: [0.04, 0.315, 0.96, 0.66], r: 1935 / 1080, festaSotto: 1 },   // DA RIFARE (fuochi piccoli e scuri): si rimette quando arriva l'immagine nuova; il Castello Sforzesco con la Torre del Filarete da piazza Castello, contorno rosso, coriandoli rossi e neri
 };

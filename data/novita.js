@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 482,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: altre 10 città 🏙️",
+    descrizione: [
+      "🏙️ Hanno la loro città di notte, coi fuochi nei loro colori: Atalanta (Città Alta di Bergamo), Bologna (le Due Torri), Cagliari (il Bastione di Saint Remy), Como (il Duomo sul lago), Fiorentina (la Cupola da piazzale Michelangelo), Frosinone (la città vecchia sul colle), Genoa (la Lanterna), Inter (il Duomo di Milano), Juventus (la Mole con le Alpi) e Lecce (piazza del Duomo).",
+      "🃏 Nella scheda del calciatore la figurina ha sempre la stessa misura e lo stesso posto in tutte le squadre: è la città dietro che si sposta, con la cima del monumento sempre in vista."
+    ]
+  },
+  {
     v: 481,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva la Lazio 🏰",
