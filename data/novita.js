@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 485,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Parma ⛪",
+    descrizione: [
+      "⛪ Il Parma ha la sua città: piazza Duomo col Battistero rosa e il suo doppio contorno giallo e blu, il campanile con l'angelo dorato e il Duomo, coi fuochi gialli e blu. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
     v: 484,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva il Monza 🏛️",
