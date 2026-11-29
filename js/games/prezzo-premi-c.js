@@ -93,9 +93,7 @@
     aiuto: "➕➖ Quanti pezzi nel carrello?",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Cinque prodotti del supermercato, senza prezzo: riempi il carrello col più e il meno per spendere tra 20 e 22 €. Dentro la fascia 600 punti, poco fuori 350, più lontano meno.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "5 prodotti del supermercato, senza prezzo. Con + e − scegli quanti pezzi comprare: il carrello deve costare tra 20 e 22 €.",
-    es: "2 pacchi di pasta + 3 latte + 1 caffè = 21 € → dentro!",
-    pt: "Dentro: 600 punti. Fuori di poco (fino a 1,50 €): 350. Più lontano: 200, 75, poi 0.",
+    frase: "Scegli quanti pezzi di ogni prodotto, senza vedere i prezzi: *spendi tra 20 e 22 €*.",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
@@ -282,9 +280,7 @@
     aiuto: "🔢 Rimetti le cifre in ordine",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Le cifre di un prezzo sono mescolate: tocca due cifre per scambiarle e rimettile in ordine. 60 punti per ogni cifra al posto giusto, +400 se la cassaforte si apre.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Le cifre di un prezzo sono mescolate. Tocca due cifre per scambiarle e rimetti il prezzo in ordine.",
-    es: "Vedi 9 4 2 1 e pensi che costi 1.249 € → scambi le cifre finché leggi 1 2 4 9.",
-    pt: "60 punti per ogni cifra al posto giusto, +400 se la cassaforte si apre.",
+    frase: "Le cifre del prezzo sono mescolate: *tocca due cifre per scambiarle* e apri la cassaforte!",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------

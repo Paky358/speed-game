@@ -184,6 +184,25 @@
     return L.join(" · ");
   }
   function R0(w) { return w.__RUOTA; }
+  // nt4 (28 nov 2026, il proprietario: «le parole si devono incastrare tra di loro») il CruciRuota è un cruciverba vero: per ogni tema
+  // la griglia sta nel tabellone (al massimo 12 x 9), le file di lettere sono SOLO le 4 parole (niente lettere che si toccano per sbaglio),
+  // ogni parola ne incrocia almeno un'altra, tutte collegate, e negli incroci la stessa lettera
+  COPIONE.aggiungi("nt4", { nome: "CruciRuota: i 130 schemi sono cruciverba veri (incroci, niente lettere a caso, nel tabellone)", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }); if (!w.__RUOTA && w.SGCuore && w.SGCuore.scaricaGioco) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));
+    var R = w.__RUOTA, C = w.SG_RUOTA_CRUCI, inc = 0;
+    C.forEach(function (it) {
+      if (!it.s || it.w > 12 || it.h > 9) no(it.c + ": senza schema o troppo grande");
+      var g = R.griglia(it), par = it.p.map(function (x, i) { return R.celleParola(it, i); });
+      par.forEach(function (c, i) { if (c.map(function (k) { return g.charAt(k); }).join("") !== it.p[i].toUpperCase()) no(it.c + ": " + it.p[i] + " non sta sulle sue caselle (incrocio con una lettera diversa)"); });
+      var file = R.paroleDi(g).map(function (q) { return q.celle.join(","); }).sort(), attese = par.map(function (c) { return c.join(","); }).sort();
+      if (JSON.stringify(file) !== JSON.stringify(attese)) no(it.c + ": lettere che si toccano per sbaglio\n" + g.split("|").join("\n"));
+      var gruppo = [0], cambia = true;
+      while (cambia) { cambia = false; par.forEach(function (c, i) { if (gruppo.indexOf(i) >= 0) return; if (gruppo.some(function (j) { return par[j].some(function (k) { return c.indexOf(k) >= 0; }); })) { gruppo.push(i); cambia = true; } }); }
+      if (gruppo.length !== par.length) no(it.c + ": parole staccate dalle altre");
+      var celle = {}; par.forEach(function (c) { c.forEach(function (k) { celle[k] = (celle[k] || 0) + 1; }); }); inc += Object.keys(celle).filter(function (k) { return celle[k] > 1; }).length;
+    });
+    return C.length + " cruciverba: tutti nel tabellone, solo le 4 parole, tutte incrociate e collegate (" + inc + " incroci in tutto)";
+  } });
   COPIONE.aggiungi("nt2", { nome: "Ruota rifatta contro i Bot sul 360x780: finestre, frase lampo, ruota intera senza «Gira», tocco e spinta, punteggi, tastiera in basso, «Non ci sono», «La so!»", fai: async function () { return await partitaBot([360, 780]); } });
   COPIONE.aggiungi("nt3", { nome: "Ruota rifatta contro i Bot sul 360x640", fai: async function () { return await partitaBot([360, 640]); } });
 })();

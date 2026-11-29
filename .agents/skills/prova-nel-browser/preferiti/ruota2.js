@@ -50,18 +50,20 @@
     if (P.scaletta[0] !== "classica" || P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("la scaletta: " + P.scaletta.join(","));
     // 🧩 CruciRuota
     P.scaletta = ["cruci", "triplete", "tempo", "mondo"]; P.nuovaManche();
-    var Lp = P.lampo, righe = Lp.frase.split("|");
-    if (Lp.tipo !== "cruci" || righe.length !== 4) no("il primo gioco non è il CruciRuota a 4 righe (" + Lp.tipo + ")");
-    if (R.righeIdx(Lp.frase).length !== 4) no("le 4 parole non vanno una per riga");
+    // (28 nov 2026: il CruciRuota è un cruciverba vero: le 4 parole si incrociano in una griglia con le caselle nere «#»)
+    var Lp = P.lampo, righe = Lp.par ? Lp.par.map(function (q) { return q.p; }) : [];
+    if (Lp.tipo !== "cruci" || !Lp.par || Lp.par.length !== 4 || Lp.frase.indexOf("#") < 0) no("il primo gioco non è il CruciRuota a cruciverba (" + Lp.tipo + ")");
+    Lp.par.forEach(function (q, r) { if (!Lp.par.some(function (u, s) { return s !== r && u.celle.some(function (i) { return q.celle.indexOf(i) >= 0; }); })) no("la parola " + q.p + " non incrocia nessun'altra"); });
+    function scritto(quali, lettera) { var t = Lp.frase.split("").map(function (ch) { return ch === "#" || ch === "|" ? ch : "?"; }); quali.forEach(function (r) { Lp.par[r].celle.forEach(function (i, j) { t[i] = lettera || Lp.par[r].p.charAt(j); }); }); return t.join(""); }
     P.prenota("b", 0, 300); P.lampoAssegna();
-    P.lampoSoluzione("b", righe.map(function (x, i) { return i === 2 ? x : x.replace(/./g, "?"); }).join("|"));
+    P.lampoSoluzione("b", scritto([2]));
     if (P.fase !== "lampo" || Lp.ok[2] !== "b" || P.trova("b").totale !== 500) no("una parola giusta: fase " + P.fase + ", ok " + JSON.stringify(Lp.ok) + ", Luca " + P.trova("b").totale);
-    if (P.lampoTab().split("|")[2] !== righe[2]) no("la parola trovata non resta scoperta");
-    if (P.vista().tab.indexOf(righe[0]) >= 0) no("nella foto c'è una parola non ancora trovata");
+    if (Lp.par[2].celle.map(function (i) { return P.lampoTab().charAt(i); }).join("") !== righe[2]) no("la parola trovata non resta scoperta");
+    if (!Lp.par[0].celle.some(function (i) { return P.vista().tab.charAt(i) === "_"; })) no("nella foto c'è una parola non ancora trovata");
     P.prenota("c", 0, 300); P.lampoAssegna();
-    P.lampoSoluzione("c", righe.map(function (x, i) { return i === 0 ? x.replace(/./g, "X") : x.replace(/./g, "?"); }).join("|"));
+    P.lampoSoluzione("c", scritto([0], "X"));
     if (!Lp.fuori.c) no("una parola sbagliata non mette fuori");
-    P.prenota("b", 0, 300); P.lampoAssegna(); P.lampoSoluzione("b", righe.join("|"));
+    P.prenota("b", 0, 300); P.lampoAssegna(); P.lampoSoluzione("b", scritto([0, 1, 2, 3]));
     if (P.fase !== "lampofine" || Lp.vince !== "b" || P.trova("b").totale !== 2000) no("CruciRuota finito: fase " + P.fase + ", vince " + Lp.vince + ", Luca " + P.trova("b").totale);
     L.push("CruciRuota «" + Lp.cat + "» ok");
     P.dopoLampo();
@@ -208,13 +210,14 @@
     function az(a, x) { W.reteDi("Luca").invia({ t: "azione", a: a, x: x }); }
     // 🧩 CruciRuota: Luca scrive una parola sola
     var v = await finche(C, function (x) { return x.fase === "lampo" && x.lampo && x.lampo.tipo === "cruci" && x.lampo.n >= 3 && !x.sigla; }, null, 45000, "non arriva il CruciRuota");
-    var Pp = P.__RUOTA.ultima, righe = Pp.lampo.frase.split("|");
+    var Pp = P.__RUOTA.ultima, righe = Pp.lampo.par.map(function (q) { return q.p; });   // (28 nov 2026: il cruciverba, le parole sulle loro caselle)
     az("prenoto", { n: v.lampo.n, ms: 300 });
     await finche(C, function (x) { return x.lampo && x.lampo.chi === idL; }, null, 5000, "Luca non riesce a prenotare");
-    az("soluzione", righe.map(function (x, i) { return i === 1 ? x : x.replace(/./g, "?"); }).join("|"));
+    var t1 = Pp.lampoTab().split("").map(function (ch) { return ch === "_" ? "?" : ch; }); Pp.lampo.par[1].celle.forEach(function (i, j) { t1[i] = righe[1].charAt(j); });
+    az("soluzione", t1.join(""));
     v = await finche(C, function (x) { return x.lampo && x.lampo.ok && x.lampo.ok[1] === idL; }, null, 5000, "la parola di Luca non vale");
     var gL = v.giocatori.filter(function (g) { return g.id === idL; })[0];
-    if (v.fase !== "lampo" || gL.totale !== 500 || v.tab.split("|")[1] !== righe[1]) no("dopo la parola: fase " + v.fase + ", Luca " + gL.totale + ", tab " + v.tab);
+    if (v.fase !== "lampo" || gL.totale !== 500 || Pp.lampo.par[1].celle.map(function (i) { return v.tab.charAt(i); }).join("") !== righe[1]) no("dopo la parola: fase " + v.fase + ", Luca " + gL.totale + ", tab " + v.tab);
     if (!await W.aspetta(function () { return /trovate 1 di 4/.test(W.testo(Lw)); }, 4000)) no("sul telefono di Luca non si legge «trovate 1 di 4»");
     L.push("CruciRuota: Luca trova " + righe[1] + " (+500)");
     // Paky finisce il CruciRuota

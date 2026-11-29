@@ -178,7 +178,8 @@
   // un posto da rubare (né quello di chi gioca): giusto, o sbagliato (−1 se non c'è)
   function postoGiusto(linea, Y, escludi) { for (var g = 0; g <= linea.length; g++) if (g !== escludi && giustoIn(linea, g, Y)) return g; return -1; }
   function postoSbagliato(linea, Y, escludi) { for (var g = linea.length; g >= 0; g--) if (g !== escludi && !giustoIn(linea, g, Y)) return g; return -1; }
-  function bottone(w, re, ancheSpento) { return [].filter.call(w.document.querySelectorAll(".st-barra button"), function (b) { return re.test(b.textContent) && (ancheSpento || !b.disabled); })[0] || null; }
+  // (28 nov 2026: «✋ Rubala» e «✅ Mettila qui» ci sono ma nascosti finché non si tocca un posto: contano solo quelli che si vedono)
+  function bottone(w, re, ancheSpento) { return [].filter.call(w.document.querySelectorAll(".st-barra button"), function (b) { return re.test(b.textContent) && (ancheSpento || !b.disabled) && b.getClientRects().length > 0; })[0] || null; }
   // ruba coi tasti: il posto di chi gioca non si tocca (lì c'è la sua carta, «📍 L'ha messa qui …»), poi «✋ Rubala: va qui!»
   async function rubaTasti(w, linea, gap, tent, chiGioca, primaDi) {
     if (!await W.aspetta(function () { return bottone(w, /👍 Passo/); }, 12000)) return "non trova «👍 Passo» («" + T(w).slice(-160) + "»)";
@@ -186,8 +187,8 @@
     if (sl.length !== linea.length) return "vede " + sl.length + " posti invece di " + linea.length + " (quello di chi gioca non si tocca)";
     var ch = w.document.querySelector(".st-sch-in .tl-asse > .tl-ev.tent .chi");
     if (!ch || ch.textContent.indexOf(chiGioca) < 0) return "la carta di chi gioca non dice «📍 L'ha messa qui " + chiGioca + "» (" + (ch && ch.textContent) + ")";
-    var br = bottone(w, /Tocca il posto/, true);
-    if (!br || !br.disabled) return "«✋ Rubala» si può toccare prima di scegliere il posto";
+    // (28 nov 2026: prima di scegliere il posto «✋ Rubala» non si vede: c'è solo «👍 Passo»)
+    if (bottone(w, /Rubala/, true)) return "«✋ Rubala» si vede prima di scegliere il posto";
     sl[gap < tent ? gap : gap - 1].click(); await W.dorme(150);
     if (primaDi) await primaDi();
     var b = bottone(w, /Rubala: va qui/);
@@ -247,7 +248,9 @@
             if (!scriviAnno(P, an)) no("non trovo la casella dell'anno");
             await W.dorme(150);
             var cf = P.document.querySelector(".tl-conferma");
-            if (!cf || cf.textContent.indexOf(annoTx(an)) < 0) no("il tasto dice «" + (cf && cf.textContent) + "» invece dell'anno " + annoTx(an));
+            // (29 nov 2026: con la riga «unita» l'anno sta nella casella accanto al tasto, che dice solo «✅ Mettila qui»)
+            var vA = P.document.querySelector(".st-barra .tl-anno.unita .v");
+            if (!cf || (cf.textContent.indexOf(annoTx(an)) < 0 && !(vA && vA.value === annoTx(an)))) no("né il tasto («" + (cf && cf.textContent) + "») né la casella dicono l'anno " + annoTx(an));
             if (!misurato.scelta) { var m1 = await misure(P, "Paky"); if (m1) no(m1); misurato.scelta = true; }
           }
           if (!W.clicca(P, /Mettila qui/, ".tl-conferma")) no("Paky non riesce a confermare");
@@ -560,7 +563,7 @@
       }
       await W.dorme(250);
     }
-    no("la partita sullo stesso telefono non finisce («" + T(P).slice(0, 160) + "»)");
+    no("la partita sullo stesso telefono non finisce dopo " + turni + " turni («" + T(P).slice(0, 160) + "») · errori: " + W.erroriTel().slice(0, 3).join(" | "));
   }
   COPIONE.aggiungi("tp3", { nome: "Linea del tempo sullo stesso telefono: ricordi, posti con gli anni, anno, carta girata; poi niente carte ripetute", fai: async function () {
     RIC = { "Il matrimonio di Ciro": 2018 };
@@ -573,11 +576,79 @@
     var viste = JSON.parse(P.localStorage.getItem("sg-tl-viste") || "{}");
     if (Object.keys(viste).length < 7) no("le carte viste ricordate sono " + Object.keys(viste).length);
     if (!await W.aspetta(function () { return W.clicca(P, /Rigioca/); }, 5000)) no("non trovo «Rigioca»");
+    // (dal 22 nov 2026 «↻ Rigioca» sullo stesso telefono mostra prima le regole di prima: si riparte da lì)
+    var bR = await W.aspetta(function () { return P.document.querySelector(".stepper") && [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Comincia|Gioca|Inizia|▶/.test(x.textContent) && !/Rigioca/.test(x.textContent) && !x.disabled; }); }, 4000);
+    if (bR) { bR.click(); await W.dorme(400); }
     var n2 = await partitaLocale(P, t2);
     var doppie = t2.filter(function (x) { return x !== "Il matrimonio di Ciro" && t1.indexOf(x) >= 0; });
     if (doppie.length) no("nella seconda partita tornano carte della prima: " + doppie.join(" | "));
     senzaErrori();
     return "2 partite da " + n1 + " e " + n2 + " turni, nessuna carta ripetuta (" + Object.keys(viste).length + " carte ricordate dopo la prima), ricordo uscito, misure ok";
+  } });
+
+  // =================== tpa: la riga dell'anno (29 nov 2026, scelta C del proprietario) ===================
+  // Sullo stesso telefono: prima del tocco la riga non si vede; dopo, una riga sola −1 · anno · +1 · «✅ Mettila qui» (niente −10,
+  // +10, rotella). Nella casella la partenza, spenta: il punto medio del posto, o nel posto aperto la carta vicina ± 1; non vale
+  // come risposta (casella vuota, niente «ha»). +1/−1 partono da lì; tenendo premuto l'anno corre e non esce mai dal posto.
+  function annoLetto(t) { t = String(t || "").replace(/\s+/g, ""); var n = parseInt(t.replace(/[^\d-]/g, ""), 10); return isFinite(n) ? (/a\.?c/i.test(t) ? -Math.abs(n) : n) : null; }
+  COPIONE.aggiungi("tpa", { nome: "Linea del tempo: la riga dell'anno unita, la partenza dal punto medio, i tasti che corrono tenendo premuto", fai: async function () {
+    RIC = {};
+    var P = await W.apriTel("Paky", { x: 0 });
+    await localeTl(P, ["Paky", "Giulia"], false);
+    var note = [];
+    for (var giro = 0; giro < 3; giro++) {
+      if (!await W.aspetta(function () { return W.clicca(P, /tocca a me/); }, 20000)) no("non arriva il turno " + (giro + 1) + " («" + T(P).slice(0, 160) + "»)");
+      var sl = await W.aspetta(function () { var x = P.document.querySelectorAll(".st-sch-in .tl-slot"); return x.length ? x : null; }, 8000);
+      if (!sl) no("niente posti da toccare");
+      await W.dorme(300);
+      var box = P.document.querySelector(".st-barra .tl-anno");
+      if (!box) no("non c'è la riga dell'anno");
+      if (box.getClientRects().length) no("la riga dell'anno si vede prima di toccare un posto");
+      var linea = [].map.call(P.document.querySelectorAll(".st-sch-in .tl-asse > .tl-ev .anno"), function (x) { return annoLetto(x.textContent); });
+      // giro 1: un posto in mezzo; giro 2: «Prima del…»; giro 3: «Dopo il…» (e lì nessun tasto: il suggerimento non vale)
+      var quale = giro === 0 ? 1 : giro === 1 ? 0 : linea.length;
+      sl[quale].click(); await W.dorme(400);
+      box = P.document.querySelector(".st-barra .tl-anno");
+      if (!box.classList.contains("unita")) no("la riga dell'anno non è «unita»");
+      if (box.querySelector(".sl")) no("c'è ancora la rotella");
+      var tasti = [].map.call(box.querySelectorAll(".pa"), function (x) { return x.textContent.trim(); });
+      if (tasti.join(" ") !== "−1 +1") no("i tasti della riga sono «" + tasti.join(" ") + "» invece di «−1 +1»");
+      if (!box.querySelector(".tl-conferma") || !box.getClientRects().length) no("dopo il tocco il tasto non è nella riga dell'anno");
+      var inp = box.querySelector(".v"), lo = quale > 0 ? linea[quale - 1] : null, hi = quale < linea.length ? linea[quale] : null;
+      var att = quale === 0 ? hi - 1 : quale === linea.length ? lo + 1 : Math.round((lo + hi) / 2);
+      // («Dopo il 2026»: oltre l'anno di oggi non si va, la partenza resta sul 2026)
+      if (quale === linea.length && annoLetto(inp.placeholder) === lo) att = lo;
+      if (!box.classList.contains("sugg") || inp.value !== "" || box.classList.contains("ha") || annoLetto(inp.placeholder) !== att)
+        no("giro " + (giro + 1) + ": la partenza è «" + inp.placeholder + "» (casella «" + inp.value + "», " + box.className + ") invece di " + annoTx(att) + " · linea " + linea.join(","));
+      var cf = getComputedStyle(inp, "::placeholder").color;
+      if (!/0\.4\d|0\.5/.test(cf)) no("la partenza non è spenta (colore " + cf + ")");
+      if (giro === 2) { note.push("«Dopo il " + annoTx(lo) + "»: partenza " + annoTx(att) + ", non toccata = niente anno"); }
+      else {
+        var su = quale !== 0, bt = [].find.call(box.querySelectorAll(".pa"), function (x) { return x.textContent.trim() === (su ? "+1" : "−1"); });
+        bt.click(); await W.dorme(120);
+        var a1 = att + (su ? 1 : -1);
+        if (annoLetto(inp.value) !== Math.max(lo == null ? -1e9 : lo, Math.min(hi, a1)) || box.classList.contains("sugg") || !box.classList.contains("ha"))
+          no("giro " + (giro + 1) + ": dopo un tocco la casella dice «" + inp.value + "» invece di " + annoTx(a1));
+        // tenuto premuto 2 s: corre, e non esce dal posto
+        var op = { bubbles: true, pointerId: 9, pointerType: "touch", isPrimary: true, button: 0 };
+        bt.dispatchEvent(new P.PointerEvent("pointerdown", op)); await W.dorme(2000);
+        bt.dispatchEvent(new P.PointerEvent("pointerup", op)); await W.dorme(200);
+        var a2 = annoLetto(inp.value), spazio = su ? hi - a1 : (a1 - (lo == null ? -3500 : lo));
+        if (su ? a2 > hi : (lo != null && a2 < lo)) no("tenendo premuto l'anno esce dal posto (" + a2 + ", posto " + lo + "-" + hi + ")");
+        if (Math.abs(a2 - a1) < Math.min(12, spazio)) no("tenendo premuto 2 s l'anno si è mosso solo di " + Math.abs(a2 - a1) + " (da " + a1 + " a " + a2 + ", spazio " + spazio + ")");
+        // (il click che arriva subito dopo aver lasciato il dito è lo stesso tocco: un tocco nuovo, più tardi, fa un anno)
+        var a3 = a2; await W.dorme(700); bt.click(); await W.dorme(200);
+        if (annoLetto(inp.value) !== a2 + (su ? 1 : -1) && !(su ? a2 === hi : a2 === lo)) no("dopo aver tenuto premuto, un tocco non fa più un anno («" + inp.value + "»)");
+        note.push((su ? "in mezzo " + annoTx(lo) + "-" + annoTx(hi) : "«Prima del " + annoTx(hi) + "»") + ": partenza " + annoTx(att) + ", un tocco " + annoTx(a1) + ", tenuto 2 s " + annoTx(a3));
+      }
+      if (!W.clicca(P, /Mettila qui/, ".tl-conferma")) no("non riesco a confermare");
+      if (await W.aspetta(function () { return P.document.querySelector(".tl-gv"); }, 3000)) W.clicca(P, /Nessuno la ruba/);
+      // (dopo il risultato o «Prossima carta», o il gioco passa da solo a «📱 Sono Giulia, tocca a me»)
+      if (!await W.aspetta(function () { return W.clicca(P, /Prossima carta|La classifica|Avanti/, ".st-barra button") || /tocca a me/.test(T(P)); }, 15000)) no("non arriva «Prossima carta» («" + T(P).slice(0, 160) + "»)");
+      await W.dorme(300);
+    }
+    senzaErrori();
+    return note.join(" · ");
   } });
 
   // =================== tp4: rientri, ripresa, chi guarda, tempo scaduto ===================
@@ -642,7 +713,8 @@
         if (fatto.ricaricaH && !fatto.guarda) {
           // un amico arriva a partita cominciata: guarda (niente tasti per rubare)
           var N = await W.apriTel("Nino", { hash: "gioco=timeline&stanza=" + C, x: 555 });
-          if (!await W.aspetta(function () { return /Stai guardando/.test(T(W.finestra("Nino"))); }, 15000)) no("Nino non legge «Stai guardando» («" + T(W.finestra("Nino")).slice(0, 160) + "»)");
+          // (28 nov 2026: con la targhetta «👀 Guardi» in basso la riga non ripete «Stai guardando»: dice «🎮 Alla prossima partita giochi anche tu!»)
+          if (!await W.aspetta(function () { return /Stai guardando|giochi anche tu/.test(T(W.finestra("Nino"))); }, 15000)) no("Nino non legge che guarda («" + T(W.finestra("Nino")).slice(-200) + "»)");
           if (W.finestra("Nino").document.querySelector(".tl-vota") || bottone(W.finestra("Nino"), /👍 Passo|Rubala/, true)) no("Nino che guarda ha i tasti per rubare");
           fatto.guarda = true; note.push("Nino guarda"); void N;
         }
@@ -1544,7 +1616,9 @@
         // la carta di partenza dell'altro non c'è nella mia linea
         Object.keys(partenza).forEach(function (n) { if (n !== chi && vista.split(" | ").indexOf(partenza[n]) >= 0) no(chi + " vede nella sua linea la carta di partenza di " + n); });
         if (Object.keys(partenza).length === 2 && partenza.Paky === partenza.Giulia) no("la carta di partenza è la stessa per tutti e due");
-        if (!/Messe bene: \d+ su 5|Spareggio/.test(stato())) no("sotto «Tocca a te» non c'è «Messe bene: … su 5» («" + stato() + "»)");
+        // (28 nov 2026: le carte messe bene le dice il punteggio in alto, «2/5»: la riga «Messe bene» sotto «Tocca a te» non c'è più)
+        var chipChi = [].filter.call(P.document.querySelectorAll(".stp-chip, .tl-pl"), function (c) { return c.textContent.indexOf(chi) >= 0; })[0];
+        if (!chipChi || !/\d+\/5|⚔️/.test(chipChi.textContent)) no("il punteggio di " + chi + " in alto non dice le carte messe bene («" + (chipChi && chipChi.textContent) + "»)");
         var anni = [].map.call(P.document.querySelectorAll(".st-sch-in .tl-asse > .tl-ev .anno"), function (a) { var t2 = a.textContent; return /a\.C\./.test(t2) ? -parseInt(t2, 10) : parseInt(t2, 10); });
         var l2 = anni.map(function (a) { return { anno: a }; }), ok = gapOk(l2, Y), ko = gapKo(l2, Y);
         // Paky sempre giusta; Giulia sbaglia la seconda e la quarta carta

@@ -379,21 +379,21 @@
   } });
 
   // ===================== pzb9: Più o meno, il tastierino riparte vuoto; la regola resta 15-30 s (20 nov 2026: dalla lunghezza della spiegazione) =====================
-  COPIONE.aggiungi("pzb9", { nome: "Prezzo: Più o meno, dopo un prezzo sbagliato il tastierino riparte vuoto; la regola resta 15-30 s con «Si comincia tra…» e le tre righe (come si gioca, esempio, punti)", fai: async function () {
+  COPIONE.aggiungi("pzb9", { nome: "Prezzo: Più o meno, dopo un prezzo sbagliato il tastierino riparte vuoto; la regola resta circa 15 s con «Si comincia tra…» e la frase sola con la parte in giallo", fai: async function () {
     var w = await PZ().contrBot({ formato: "tv", durata: "veloce", offerte: "vista", liv: "medio", nBot: 1 });
     var L = w.SG_PREZZO_PREMI || {}; if (!L.piuomeno) no("«Più o meno» non è registrato");
     Object.keys(L).forEach(function (k) { if (k !== "piuomeno") delete L[k]; });
     var H = function () { return w.__prezzoH; }, intro = null;
     var ok = await PZ().giocaTutti(["Paky"], function () {
       var h = H();
-      if (h.fase === "premio" && h.sotto === "intro") { if (!intro) intro = { t0: Date.now(), conto: false }; if (/Si comincia tra/.test(T(w))) intro.conto = true; if (w.document.querySelectorAll(".pz-come .r").length === 3) intro.righe = true; }
+      if (h.fase === "premio" && h.sotto === "intro") { if (!intro) intro = { t0: Date.now(), conto: false }; if (/Si comincia tra/.test(T(w))) intro.conto = true; if (w.document.querySelector(".pz-intro.frase .pz-frase em") && !w.document.querySelector(".pz-come")) intro.righe = true; }   // (28 nov 2026: una frase sola al posto delle tre righe)
       return h.fase === "premio" && h.sotto === "gioca" && w.document.querySelector(".pz-pan.su .pz-ok");
     }, { ms: 240000, passo: 200, avanti: false });
     if (!ok) no("non si arriva a «Più o meno»");
     if (!intro) no("la regola del gioco a premi non si è vista");
     var durIntro = Date.now() - intro.t0;
-    if (durIntro < 14000 || durIntro > 31500) no("la regola è restata " + durIntro + " ms (deve essere tra 15 e 30 s, dalla lunghezza della spiegazione)");
-    if (!intro.righe) no("sulla regola mancano le tre righe «Come si gioca», «Esempio», «Punti»");
+    if (durIntro < 14000 || durIntro > 16800) no("la regola è restata " + durIntro + " ms (con la frase sola deve essere circa 15 s)");
+    if (!intro.righe) no("sulla regola non c'è la frase sola con la parte in giallo (o ci sono ancora i tre riquadri)");
     if (!intro.conto) no("sulla regola manca «Si comincia tra…»");
     function tasto(tx) { return [].filter.call(w.document.querySelectorAll(".pz-pan.su .pz-k"), function (x) { return x.textContent.trim() === tx; })[0]; }
     function disp() { return ((w.document.querySelector(".pz-pan.su .pz-disp .v") || {}).textContent || "").trim(); }

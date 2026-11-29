@@ -208,9 +208,7 @@
     aiuto: "💸 Fermalo al momento giusto",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Il prezzo sale da solo, un passo alla volta: tocca «È troppo!» appena supera il prezzo vero. Subito dopo vale 600 punti, poi 450, 350… Se tocchi prima che lo superi, prendi poco.",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Sul telefono passano prezzi sempre più alti. Tocca «✋ È troppo!» appena il prezzo supera quello vero.",
-    es: "Pensi che costi 3.000 € → passano 2.500… 2.800… 3.200 → tocca adesso!",
-    pt: "Subito dopo il prezzo vero: 600 punti, poi 450, 350, 250. Se tocchi troppo presto: 200, poi 100.",
+    frase: "Il prezzo sale da solo: tocca «È troppo!» *appena supera quello vero*. Una volta sola!",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
@@ -603,9 +601,7 @@
     aiuto: "🤔 Indovina e vinci i gettoni",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
     spiega: "Tre domande: dei due prezzi, qual è quello giusto? Ogni risposta giusta vale 50 punti e un gettone. Poi lasci cadere i gettoni nel Plinko: la casella in mezzo vale 200!",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
-    fai: "Prima 3 domande: tra due prezzi, tocca quello giusto. Poi scegli dove far cadere i tuoi gettoni tra i chiodini.",
-    es: "2 risposte giuste → 100 punti e 3 gettoni (uno ce l'hai sempre).",
-    pt: "Ogni gettone vale la casella dove cade: 200 in mezzo, poi 50, 25 e 10. Accanto al 200: 0.",
+    frase: "Tre volte, scegli il prezzo giusto tra due: più indovini, più gettoni. *Dove cadono, sono punti!*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
 
     // ---------------- host ----------------
