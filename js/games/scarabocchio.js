@@ -159,9 +159,9 @@
   var LW = 1000, LH = 1200;                                    // la lavagna "logica", un po' più alta che larga (sta meglio sul telefono): i punti viaggiano in queste coordinate
   // i colori (l'ultimo, bianco, è la gomma): 12 pieni e 4 chiari per gli sfondi col secchiello (cielo, erba, rosa chiaro, crema)
   var COLORI = ["#1d1d27", "#868e96", "#8b5a2b", "#e03131", "#fd7e14", "#fcc419", "#2f9e44", "#3bc9db", "#1971c2", "#7048e8", "#f06595", "#f5c6a0",
-    "#a5d8ff", "#b2f2bb", "#fcc2d7", "#fff3bf", "#ffffff"];
-  var NOMI_COL = ["Nero", "Grigio", "Marrone", "Rosso", "Arancione", "Giallo", "Verde", "Azzurro", "Blu", "Viola", "Rosa", "Pelle", "Cielo", "Erba", "Rosa chiaro", "Crema", "Gomma"];
-  var GOMMA = COLORI.length - 1;
+    "#a5d8ff", "#b2f2bb", "#fcc2d7", "#fff3bf", "#ffffff", "#ffffff"];   // l'ultimo è il BIANCO vero (29 nov 2026): in fondo, così sui telefoni con l'app di prima diventa la gomma, che è bianca uguale
+  var NOMI_COL = ["Nero", "Grigio", "Marrone", "Rosso", "Arancione", "Giallo", "Verde", "Azzurro", "Blu", "Viola", "Rosa", "Pelle", "Cielo", "Erba", "Rosa chiaro", "Crema", "Gomma", "Bianco"];
+  var GOMMA = 16, BIANCO = 17;                                 // (la gomma resta il 16: i numeri dei colori viaggiano nei tratti)
   var SPESSORI = [4, 10, 18, 32, 56];                          // 5 grandezze, dalla finissima alla grossa (in unità della lavagna), anche per la gomma
   var NOMI_SP = ["Finissimo", "Sottile", "Medio", "Grosso", "Grossissimo"];
   var BONUS_DIS_MOLTI = 1.5;                                   // da 6 giocatori in su chi disegna prende una volta e mezza la sua parte
@@ -371,10 +371,11 @@
       ".sb-riga{flex:0 0 auto;padding:5px 6px 2px}",
       ".sb-strumenti{display:flex;flex-direction:column;gap:6px;align-items:stretch}",
       ".sb-strumenti[hidden],.sb-gente[hidden]{display:none}",
-      // i 16 colori in due file da 8 (accanto annulla, ripeti, gomma e cestino); sotto le 5 grandezze e matita, linea, tondo, secchiello
-      ".sb-tavolozza{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) 40px 40px;gap:4px 4px;align-items:center;width:100%;max-width:440px;margin:0 auto}",
+      // i 17 colori in due file da 9 e 8 (il bianco accanto al nero) (accanto annulla, ripeti, gomma e cestino); sotto le 5 grandezze e matita, linea, tondo, secchiello
+      ".sb-tavolozza{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) 40px 40px;gap:4px 4px;align-items:center;width:100%;max-width:440px;margin:0 auto}",
       ".sb-col{display:block;width:100%;max-width:28px;aspect-ratio:1/1;justify-self:center;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--c);cursor:pointer;padding:0;transition:transform .12s}",
       ".sb-col.on{border-color:#ffe066;transform:scale(1.22);box-shadow:0 0 0 2px rgba(255,224,102,.5)}",
+      ".sb-tavolozza .sb-str.c10{grid-column:10}.sb-tavolozza .sb-str.c11{grid-column:11}",
       ".sb-tavolozza .sb-str{width:40px;height:30px;font-size:1rem}",
       ".sb-attrezzi{display:flex;gap:4px;justify-content:center;align-items:center;max-width:440px;margin:0 auto;width:100%}",
       ".sb-attrezzi .sb-sep{flex:0 0 6px}",
@@ -490,6 +491,7 @@
       // gli strumenti: tasti bianchi col filo d'oro, quello scelto con il filo d'oro pieno
       ".oro.g-scarabocchio .sb-col{border-color:rgba(255,255,255,.3)}",   // (il filo chiaro fa vedere anche il pallino nero sul fondo scuro)
       ".oro.g-scarabocchio .sb-col.on{border-color:var(--o-oro);box-shadow:0 0 0 2px var(--o-carta),0 0 0 3.5px var(--o-oro)}",
+      ".sb-col.bianco,.oro.g-scarabocchio .sb-col.bianco{border-color:#9aa1ab}.sb-col.bianco.on,.oro.g-scarabocchio .sb-col.bianco.on{border-color:var(--o-oro,#ffe066)}",   // il bianco col filo grigio, se no sparisce
       ".oro.g-scarabocchio .sb-spess,.oro.g-scarabocchio .sb-str{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       ".oro.g-scarabocchio .sb-spess.on,.oro.g-scarabocchio .sb-gomma.on,.oro.g-scarabocchio .sb-modo.on{background:var(--o-carta-viva);box-shadow:inset 0 0 0 2px var(--o-oro)}",
       ".oro.g-scarabocchio .sb-nolett,.oro.g-scarabocchio .sb-lett{background:var(--o-carta-piena);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
@@ -574,9 +576,10 @@
     // rettangolo tra il tocco e il dito), "secchio" (riempie una zona). La gomma è un colore: va con matita, linea e tondo.
     var scelta = { c: 0, w: 2, modo: "matita" };
     var tavolozza = el("div", { class: "sb-tavolozza" }), attrezzi = el("div", { class: "sb-attrezzi" });
-    var bCol = COLORI.slice(0, GOMMA).map(function (c, i) {
-      return el("button", { class: "sb-col", style: "--c:" + c, "aria-label": NOMI_COL[i], onclick: function () { scelta.c = i; aggStrumenti(); } });
+    var bCol = COLORI.map(function (c, i) {
+      return i === GOMMA ? null : el("button", { class: "sb-col" + (i === BIANCO ? " bianco" : ""), style: "--c:" + c, "aria-label": NOMI_COL[i], onclick: function () { scelta.c = i; aggStrumenti(); } });
     });
+    var ordCol = [0, BIANCO, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];   // in tavolozza il bianco sta accanto al nero
     var bGomma = el("button", { class: "sb-str sb-gomma", "aria-label": "Gomma", text: "🧽", onclick: function () { scelta.c = GOMMA; if (scelta.modo === "secchio") scelta.modo = "matita"; aggStrumenti(); } });
     var bSp = SPESSORI.map(function (_, i) {   // cinque grandezze, per matita, linea, tondo e gomma
       return el("button", { class: "sb-spess s" + i, "aria-label": NOMI_SP[i], onclick: function () { scelta.w = i; if (scelta.modo === "secchio") scelta.modo = "matita"; aggStrumenti(); } }, [el("i")]);
@@ -596,14 +599,15 @@
     var bAnn = el("button", { class: "sb-str", "aria-label": "Annulla", text: "↶", onclick: annullaMio });
     var bRip = el("button", { class: "sb-str", "aria-label": "Ripeti", text: "↷", onclick: ripetiMio });
     var bPul = el("button", { class: "sb-str", "aria-label": "Cancella tutto", text: "🗑️", onclick: pulisciMio });
-    bCol.slice(0, 8).forEach(function (b) { tavolozza.appendChild(b); }); tavolozza.appendChild(bAnn); tavolozza.appendChild(bRip);
-    bCol.slice(8).forEach(function (b) { tavolozza.appendChild(b); }); tavolozza.appendChild(bGomma); tavolozza.appendChild(bPul);
+    bAnn.classList.add("c10"); bRip.classList.add("c11"); bGomma.classList.add("c10"); bPul.classList.add("c11");
+    ordCol.slice(0, 9).forEach(function (i) { tavolozza.appendChild(bCol[i]); }); tavolozza.appendChild(bAnn); tavolozza.appendChild(bRip);
+    ordCol.slice(9).forEach(function (i) { tavolozza.appendChild(bCol[i]); }); tavolozza.appendChild(bGomma); tavolozza.appendChild(bPul);
     bSp.forEach(function (b) { attrezzi.appendChild(b); }); attrezzi.appendChild(el("span", { class: "sb-sep" }));
     bModi.forEach(function (b) { attrezzi.appendChild(b); });
     strumenti.appendChild(tavolozza); strumenti.appendChild(attrezzi);
     function aggStrumenti() {
       var col = scelta.c === GOMMA ? "#fff" : COLORI[scelta.c];
-      bCol.forEach(function (b, i) { b.classList.toggle("on", i === scelta.c); });
+      bCol.forEach(function (b, i) { if (b) b.classList.toggle("on", i === scelta.c); });
       bGomma.classList.toggle("on", scelta.c === GOMMA);
       bModi.forEach(function (b, i) { b.classList.toggle("on", ["matita", "linea", "tondo", "secchio"][i] === scelta.modo); b.style.setProperty("--c", col); });
       bSp.forEach(function (b, i) { b.classList.toggle("on", scelta.modo !== "secchio" && i === scelta.w); b.style.setProperty("--c", col); });
@@ -1820,7 +1824,7 @@
       "Chi indovina <b>scrive la risposta in chat</b> (vale anche dentro una frase, al plurale o con un sinonimo: «è un'auto!»). Se è giusta non la vede nessuno: compare solo «Marco ha indovinato!». Se ci sei quasi, il gioco lo dice solo a te.",
       "Punti: chi indovina prende <b>tanti punti quanti secondi mancano</b> (indovini con 57 secondi sul timer? +57), e il primo <b>+10</b>. Chi disegna prende una parte di ogni risposta giusta: <b>più amici indovinano, più punti</b> (da 6 giocatori in su una volta e mezza, perché disegna poche volte).",
       "Quando ha indovinato più di metà del gruppo, restano <b>20 secondi</b>. Chi ha già indovinato vede la parola e può chiacchierare con chi la sa.",
-      "Chi disegna ha 16 colori (4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
+      "Chi disegna ha 17 colori (il bianco e 4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
       "Il tempo è poco: mentre passa si scoprono alcune lettere della parola.",
       "Chi disegna <b>non può scrivere lettere o numeri</b> sulla lavagna. Se lo fa, gli altri toccano <b>«🔤 Ha scritto!»</b>: quando lo dice più di metà di chi indovina, il turno finisce e chi disegnava prende 0 punti (da 3 giocatori in su).",
       "Le parole uscite non tornano per 30 giorni (le ricorda il telefono di chi apre la partita).",

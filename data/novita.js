@@ -20,6 +20,37 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 476,
+    data: "29 novembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tre scale e i punteggi in alto",
+    descrizione: [
+      "🎯 Nel Classico il sensitivo sceglie tra TRE scale, non più due: è più facile trovarne una che ispira.",
+      "🏆 I punteggi di tutti stanno in alto, col nome intero, come negli altri giochi: niente più la stessa cosa scritta due volte.",
+      "😂 Le faccine piccole nell'angolo in basso, accanto alla ruota: non rubano spazio.",
+      "💬 Via le frasi veloci: lo spazio va alla ruota e alle scale.",
+    ],
+  },
+  {
+    v: 475,
+    data: "29 novembre 2026",
+    titolo: "Niente più password chiesta a sorpresa 🔑",
+    descrizione: [
+      "🔑 Se il telefono perdeva l accesso per un guasto di un attimo dei server, alla volta dopo ti chiedeva di nuovo la password. Adesso l’app se ne accorge da sola e ti fa rientrare senza chiedere niente.",
+      "🔒 Chi apriva revelhouse.it senza «https» (per esempio da un indirizzo scritto in un messaggio) finiva in un app vuota, senza il suo profilo. Adesso va sempre nel posto giusto.",
+      "📲 Se apri il link di una partita nel browser e hai già l’app sul telefono, te lo dice: apri Revel House dall icona, tocca «🔑 Ho un codice» e scrivi il codice della stanza, che vedi grande e puoi copiare.",
+      "🗝️ Nome e password li salva il telefono (il portachiavi dell’iPhone o di Google): la volta dopo si riempiono da soli."
+    ]
+  },
+  {
+    v: 474,
+    data: "29 novembre 2026",
+    titolo: "Disegna e Indovina: c'è il bianco 🤍",
+    descrizione: [
+      "🤍 Nella tavolozza, accanto al nero, c'è il bianco: va con la matita, le linee dritte, i cerchi e il secchiello. Fai lo sfondo nero e disegnaci sopra le stelle!",
+      "🧽 La gomma resta com'era."
+    ]
+  },
+  {
     v: 473,
     data: "29 novembre 2026",
     titolo: "Mini Asta: l'album è uno scaffale e un catalogo 📚",
