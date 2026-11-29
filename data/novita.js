@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 479,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: più spazio alla figurina 🃏",
+    descrizione: [
+      "🏙️ La scheda del calciatore ora è alta tutto lo schermo: la figurina è più grande e dietro si vede la città intera, il Colosseo per la Roma e il Vesuvio col Castel dell'Ovo per il Napoli, col cielo e i fuochi.",
+      "📊 Le statistiche sono le stesse di prima, solo più piccole."
+    ]
+  },
+  {
     v: 478,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva Roma 🏛️",
