@@ -144,9 +144,10 @@
       // 4. la scheda «con te» di Martinez L. (senza prezzi) e di Barella (in due stagioni)
       ma.click(); await W.dorme(300);
       var sk = testo(P, ".alb-foglio");
-      ["Con te nella Serie A di oggi", "6,4", "voto medio", "7,7", "fantamedia", "rigori", "autogol", "gialli", "rossi", "partite", "Figurina ", "📋 1 volta d'ufficio", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»: " + sk.slice(0, 200)); });
+      ["Con te nella Serie A di oggi", "6,4", "voto medio", "7,7", "fantamedia", "rigori", "autogol", "gialli", "rossi", "partite", "Figurina ", "10,5", "contro Cagliari", "12 nov"].forEach(function (t) { if (sk.indexOf(t) < 0) no("nella scheda di Martinez L. manca «" + t + "»: " + sk.slice(0, 200)); });
       if (/Comprato|pagato|Prezzo|💰|in media/.test(sk)) no("nella scheda di Martinez L. ci sono ancora i prezzi");
       var pic = qa(P, ".ask-pic>div"), cr = q(P, ".ask-corpo").getBoundingClientRect(), gr = q(P, ".ask-pic").getBoundingClientRect();   // 📊 (29 nov 2026) le statistiche fisse e centrate
+      if (/volta d'ufficio|dai pacchetti|con uno scambio/.test(sk)) no("nella scheda ci sono ancora le pillole di come l'hai presa");
       if (pic.length !== 8) no("nella scheda le caselle piccole sono " + pic.length + " (volute 8, sempre le stesse)");
       if (Math.abs((gr.left - cr.left) - (cr.right - gr.right)) > 2) no("le caselle non sono centrate: " + Math.round(gr.left - cr.left) + " a sinistra, " + Math.round(cr.right - gr.right) + " a destra");
       if (q(P, ".ask-corpo").scrollHeight > q(P, ".ask-corpo").clientHeight + 1) no("la scheda scorre");

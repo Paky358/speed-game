@@ -15096,9 +15096,7 @@
     var scu = window.SG_SCUDETTI ? SG_SCUDETTI.svg(sq, {}) : "", ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
     var pa = x ? x[6] : 0, voto = pa ? virgolaA(x[7] / 10 / pa) : "–", fm = pa ? virgolaA(x[8] / 10 / pa) : "–";
     var chip = [];
-    if (x && x[4]) chip.push("📋 " + x[4] + (x[4] === 1 ? " volta" : " volte") + " d'ufficio");
-    if (x && x[5]) chip.push("🔄 " + x[5] + (x[5] === 1 ? " volta" : " volte") + " con uno scambio");
-    if (x && x[17]) chip.push("📦 " + x[17] + (x[17] === 1 ? " volta" : " volte") + " dai pacchetti");
+    // (29 nov 2026, il proprietario: via «1 volta d'ufficio / con uno scambio / dai pacchetti»: come l'hai presa lo dicono i simbolini nel catalogo; i numeri restano salvati)
     if (x && c.sale) chip.push("⬆ la tua è " + c.metFisso + ", ora è " + c.sale);
     var best = null;
     if (pa && x[15]) { var bb = String(x[15]).split("|"), d = bb[0].split("-"), gol = +bb[2] || 0;
