@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 470,
+    data: "29 novembre 2026",
+    titolo: "Linea del tempo: l'anno su una riga sola 📅",
+    descrizione: [
+      "📅 Toccato il posto, in basso c'è una riga sola: −1, l'anno, +1 e «✅ Mettila qui». Niente più −10, +10 e rotella.",
+      "🎯 Nella casella c'è già un anno da cui partire, un po' spento: quello a metà del posto (tra il 1940 e il 1950 parte dal 1945). Nei posti «Prima del…» e «Dopo il…» parte dall'anno della carta vicina.",
+      "👆 È solo un aiuto: l'anno conta solo se tocchi +1 o −1 o lo scrivi. E resta sempre dentro il posto che hai scelto.",
+      "⏩ Tieni premuto +1 o −1: l'anno corre sempre più veloce. Toccando la casella lo scrivi con la tastiera.",
+      "⚡ In «Tutti insieme» la riga in basso dice i premi: «più veloce +50 · anno esatto +100»."
+    ]
+  },
+  {
     v: 469,
     data: "29 novembre 2026",
     titolo: "Linea del tempo: più spazio alla linea 📏",

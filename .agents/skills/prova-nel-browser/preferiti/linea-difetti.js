@@ -266,10 +266,19 @@
       sono.click();
       var sl = await W.aspetta(function () { var x = P.document.querySelectorAll(".st-sch-in .tl-slot"); return x.length && vis(x[0]) ? x : null; }, 8000);
       if (!sl) no("niente posti da toccare al turno " + (m + 1));
-      await W.dorme(1300); await foto(modi[m] + "-1-prima");
-      sl[Math.min(1, sl.length - 1)].click(); await W.dorme(1000); await foto(modi[m] + "-2-dopo");
+      // (o.posti: quale posto toccare a ogni turno, es. [1, 0] = un posto in mezzo, poi «Prima del…»; o.tieni: ms col dito su +1 o −1)
+      var quale = o.posti ? o.posti[m] : 1, pre = (o.posti ? "p" + quale + "-" : "") + modi[m];
+      await W.dorme(1300); await foto(pre + "-1-prima");
+      sl[Math.min(quale, sl.length - 1)].click(); await W.dorme(1000); await foto(pre + "-2-dopo");
       var piu = [].filter.call(P.document.querySelectorAll(".st-barra.on .tl-anno .pa"), function (x) { return /\+1$/.test(x.textContent.trim()) && vis(x); })[0];
-      if (piu) { piu.click(); await W.dorme(150); piu.click(); await W.dorme(700); await foto(modi[m] + "-3-anno"); }
+      var meno = [].filter.call(P.document.querySelectorAll(".st-barra.on .tl-anno .pa"), function (x) { return /[−-]1$/.test(x.textContent.trim()) && vis(x); })[0];
+      var bt = quale === 0 && meno ? meno : piu;
+      if (bt) { bt.click(); await W.dorme(150); bt.click(); await W.dorme(700); await foto(pre + "-3-anno"); }
+      if (bt && o.tieni) {
+        var opzP = { bubbles: true, pointerId: 7, pointerType: "touch", isPrimary: true, button: 0 };
+        bt.dispatchEvent(new P.PointerEvent("pointerdown", opzP)); await W.dorme(o.tieni);
+        bt.dispatchEvent(new P.PointerEvent("pointerup", opzP)); await W.dorme(500); await foto(pre + "-4-tenuto");
+      }
       var c = P.document.querySelector(".tl-conferma"); if (!c || !vis(c)) no("dopo il tocco «✅ Mettila qui» non si vede (" + modi[m] + ")");
       c.click();
       var pr = await W.aspetta(function () { return tasto(P, /Prossima carta|La classifica|^Avanti ▶$/); }, 15000);

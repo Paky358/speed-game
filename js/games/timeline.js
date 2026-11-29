@@ -390,6 +390,12 @@
     ".tl-anno.unita .pa,.tl-anno.unita .v{height:52px}",
     ".tl-anno.unita .pa{min-width:44px;font-size:.95rem}",
     ".tl-anno.unita .riga .tl-conferma{flex:0 0 auto;width:auto;min-height:52px;margin:0;padding:0 14px;font-size:1.02rem;white-space:nowrap}",
+    // (29 nov 2026: l'anno di partenza è un suggerimento: grande come un anno vero ma spento, la casella tratteggiata)
+    ".tl-anno.sugg .v{border-style:dashed}",
+    ".tl-anno.sugg .v::placeholder{color:rgba(244,245,251,.46);font-size:1.15rem;letter-spacing:.04em;font-weight:900}",
+    ".tl-anno.unita .v{font-size:1.08rem;letter-spacing:.02em}",
+    ".tl-anno.unita.sugg .v::placeholder{font-size:1.08rem;letter-spacing:.02em}",
+    ".tl-anno .pa{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
     // (21 nov 2026, scelta A del proprietario: sui telefoni bassi, quando tocca a te o rubi, la linea restava stretta (una carta
     //  e mezza). La carta in mano più bassa (foto più piccola, la spiegazione resta intera) e niente rotella sotto l'anno:
     //  restano − 10, − 1, + 1, + 10)
@@ -985,8 +991,15 @@
     wrap._stop = function () { if (wrap._to) clearTimeout(wrap._to); if (toPoco) clearTimeout(toPoco); if (anim) try { anim.pause(); } catch (e) {} };
     return wrap;
   }
-  // «📅 Dimmi l'anno»: [−10] [−1] [anno] [+1] [+10] e sotto il cursore per i salti lunghi.
-  // opz: { lo, hi, valore, spento, segnaposto, onCambia(v) }. Restituisce il nodo con .imposta(lo, hi), .valore(), .accendi(si)
+  // «📅 Dimmi l'anno»: [−10] [−1] [anno] [+1] [+10] e sotto il cursore per i salti lunghi (con la riga «unita», quella di
+  // partenza dal 29 nov 2026, solo [−1] [anno] [+1] e il tasto).
+  // 29 nov 2026 (idea del proprietario): scelto il posto, nella casella c'è già un anno di partenza, spento come un suggerimento:
+  // il punto medio del posto (tra il 1940 e il 1950: 1945); nel posto aperto da un lato l'anno della carta vicina spostato di 1
+  // verso quel lato («Prima del 1922»: 1921). NON è una risposta: vale solo se si tocca +1 o −1 (si parte da lì) o si scrive
+  // l'anno; se no niente anno, come prima (chi non tocca niente non prende il bonus per fortuna). L'anno resta sempre dentro il
+  // posto scelto. Tenendo premuto +1 o −1 l'anno corre sempre più veloce (i posti larghi, «tra il 776 a.C. e il 1922»); toccando
+  // la casella si scrive con la tastiera dei numeri.
+  // opz: { lo, hi, valore, spento, segnaposto, segni, onCambia(v) }. Restituisce il nodo con .imposta(lo, hi), .valore(), .accendi(si)
   function selettoreAnno(el, opz) {
     var lo = opz.lo, hi = opz.hi, val = null, verso = opz.verso || null;
     var box = el("div", { class: "tl-anno" + (opz.spento ? " spento" : "") });
@@ -998,12 +1011,27 @@
       if (hi - lo > 120 && verso === "su") return Math.min(hi, lo + 10);
       return Math.round((lo + hi) / 2);
     }
+    // l'anno di partenza della casella (il suggerimento): il punto medio del posto, o la carta vicina ± 1 nel posto aperto
+    function partenza() {
+      if (verso === "giu") return Math.max(lo, hi - 1);
+      if (verso === "su") return Math.min(hi, lo + 1);
+      return Math.round((lo + hi) / 2);
+    }
+    // con il posto scelto e l'anno non ancora detto, la casella mostra la partenza, spenta (è solo la scritta di sfondo)
+    var rimisura = null;
+    function aggSugg() {
+      var on = val == null && !box.classList.contains("spento");
+      box.classList.toggle("sugg", on);
+      if (on) { var tx = annoTesto(partenza()); if (inp.placeholder !== tx) inp.placeholder = tx; }
+      else if (rimisura) rimisura();
+      else { var ps = opz.segnaposto || (opz.segni ? opz.segni[0] : "📅 L'anno? (facoltativo)"); if (inp.placeholder !== ps) inp.placeholder = ps; }
+    }
     function scriviInp() { var tx = val == null ? "" : annoTesto(val); if (document.activeElement !== inp && inp.value !== tx) inp.value = tx; }
     function metti(v, daCursore) {
       v = Math.max(lo, Math.min(hi, Math.round(v)));
       val = v; box.classList.add("ha");
       if (!daCursore) sl.value = String(v);
-      scriviInp();
+      scriviInp(); aggSugg();
       if (opz.onCambia) opz.onCambia(v);
     }
     function imposta(a, b, v) {
@@ -1011,7 +1039,7 @@
       sl.min = String(lo); sl.max = String(hi);
       if (val != null && (val < lo || val > hi)) { val = null; box.classList.remove("ha"); if (opz.onCambia) opz.onCambia(null); }
       sl.value = String(val != null ? val : inizio());
-      scriviInp();
+      scriviInp(); aggSugg();
     }
     function leggi(s) {
       s = String(s || "").toLowerCase().replace(/\s+/g, "");
@@ -1024,11 +1052,35 @@
     // mentre si scrive: appena l'anno è dentro i limiti vale già (il tasto lo dice)
     inp.addEventListener("input", function () {
       var v = leggi(inp.value);
-      if (v != null && v >= lo && v <= hi && v !== val) { val = v; box.classList.add("ha"); sl.value = String(v); if (opz.onCambia) opz.onCambia(v); }
+      if (v != null && v >= lo && v <= hi && v !== val) { val = v; box.classList.add("ha"); sl.value = String(v); aggSugg(); if (opz.onCambia) opz.onCambia(v); }
     });
     inp.addEventListener("blur", function () { var v = leggi(inp.value); if (v != null) metti(v); else scriviInp(); });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
-    function tasto(tx, d) { return el("button", { class: "pa", type: "button", text: tx, onclick: function () { metti(val == null ? inizio() : val + d); } }); }
+    // +1 / −1: un tocco = un anno (dalla partenza, se l'anno non è ancora detto). Tenendo premuto l'anno corre: dopo 0,42 s parte,
+    // sempre più veloce e a salti sempre più grandi (1, 2, 5, 10, 25, 50 anni), fino al bordo del posto. Niente vibrazione mentre corre
+    function tasto(tx, d) {
+      var b = el("button", { class: "pa", type: "button", text: tx }), premuto = false, n = 0, tAvvio = null, tPasso = null, finito = 0;
+      function passo(salto) { metti((val == null ? partenza() : val) + d * salto); }
+      function ferma() { premuto = false; clearTimeout(tAvvio); clearTimeout(tPasso); }
+      function corri() {
+        if (!premuto || !b.isConnected) return ferma();
+        n++;
+        passo(n < 12 ? 1 : n < 22 ? 2 : n < 32 ? 5 : n < 42 ? 10 : n < 52 ? 25 : 50);
+        if ((d > 0 && val >= hi) || (d < 0 && val <= lo)) return ferma();
+        tPasso = setTimeout(corri, Math.max(45, 170 - n * 9));
+      }
+      b.addEventListener("pointerdown", function (e) {
+        if (e.button) return;
+        premuto = true; n = 0; finito = 0; passo(1);
+        tAvvio = setTimeout(corri, 420);
+        try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { b.addEventListener(ev, function () { if (premuto) finito = Date.now(); ferma(); }); });
+      // (il click che segue il dito l'ha già fatto pointerdown; quello senza dito, dalla tastiera o dalle prove, fa un passo)
+      b.addEventListener("click", function () { if (finito && Date.now() - finito < 600) { finito = 0; return; } passo(1); });
+      b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      return b;
+    }
     var m10 = tasto("−10", -10), p10 = tasto("+10", 10), riga = el("div", { class: "riga" }, [ m10, tasto("−1", -1), inp, tasto("+1", 1), p10 ]);
     box.appendChild(riga);
     box.appendChild(sl);
@@ -1046,13 +1098,13 @@
       if (inp.ownerDocument.activeElement === inp) { var v = leggi(inp.value); if (v != null) { val = Math.max(lo, Math.min(hi, Math.round(v))); box.classList.add("ha"); sl.value = String(val); } }
       return val;
     };
-    box.accendi = function (si) { box.classList.toggle("spento", !si); };
+    box.accendi = function (si) { box.classList.toggle("spento", !si); aggSugg(); };
     // la scritta nella casella non si taglia mai (16 nov 2026: «L'anno? (facoltativo)» era tagliata): appena la casella è
     // nella pagina si misura e, se non ci sta, si prende la più corta che ci sta (si rifà se cambia la larghezza)
     if (!opz.segnaposto) {
       var SEGNI = opz.segni || ["📅 L'anno? (facoltativo)", "L'anno? (facoltativo)", "📅 L'anno? (se vuoi)", "L'anno? (se vuoi)", "📅 L'anno?", "L'anno?"], cv = null, largo = -1;
       var adatta = function () {
-        if (!inp.isConnected) return;
+        if (!inp.isConnected || box.classList.contains("sugg")) return;
         var w = inp.clientWidth - 10; if (!(w > 0) || w === largo) return;
         largo = w;
         try {
@@ -1062,6 +1114,7 @@
           if (inp.placeholder !== ok) inp.placeholder = ok;
         } catch (e) {}
       };
+      rimisura = function () { largo = -1; adatta(); };
       requestAnimationFrame(function () { requestAnimationFrame(adatta); });
       if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (!inp.isConnected) { ro.disconnect(); return; } requestAnimationFrame(adatta); }); ro.observe(inp); }
     }
@@ -1168,9 +1221,10 @@
     };
     setTimeout(fai, 80); setTimeout(fai, 360);
   }
-  // la riga dell'anno (28 nov 2026: il proprietario decide sulle foto). "sempre" = come prima, sopra il tasto e spenta finché non
-  // si sceglie il posto; "dopo" = compare col tasto, dopo aver toccato il posto; "unita" = sulla stessa riga del tasto, dopo il tocco
-  var ANNO_RIGA = "sempre";
+  // la riga dell'anno (28 nov 2026: tre proposte sulle foto). "sempre" = come prima, sopra il tasto e spenta finché non si sceglie
+  // il posto; "dopo" = compare col tasto, dopo aver toccato il posto; "unita" = sulla stessa riga del tasto, dopo il tocco.
+  // 29 nov 2026: il proprietario ha scelto «unita» (−1, l'anno, +1 e «✅ Mettila qui» su una riga; niente −10, +10 né rotella)
+  var ANNO_RIGA = "unita";
   function annoRiga() { var v = window.__tlAnnoRiga; return v === "dopo" || v === "unita" || v === "sempre" ? v : ANNO_RIGA; }
   // la barra di chi mette la carta: prima del tocco solo la riga dell'anno (se si vede) e le righe in più; dopo il tocco anche il tasto
   // (o il tasto dentro la riga dell'anno). Restituisce la funzione da chiamare al tocco
@@ -3312,7 +3366,9 @@
     var au = vm.carta && vm.carta.autore, pr = vm.giocatori.filter(function (g) { return !g.via && g.id !== au; }).length, n = vm.hannoScelto.length;
     // («×2» qui solo per chi non ha la carta in mano: a chi sceglie lo dice già la carta, «🔥 ×2»)
     var c = vm.giro >= vm.carte && vm.carte > 1 ? "🔥 Ultima carta" + (sceglie ? "" : " ×2") : "⚡ Carta " + vm.giro + " di " + vm.carte;
-    if (sceglie) return c + " · +" + VELOCE + " al più veloce" + (n ? " · ✅ " + n + " su " + pr : "");
+    // (29 nov 2026: la casella dell'anno ora mostra l'anno di partenza: il premio dell'anno lo dice questa riga. Chi ha già scelto
+    //  lo dicono i cartellini alzati in alto)
+    if (sceglie) return c + " · più veloce +" + VELOCE + (vm.annoOn ? " · anno esatto +" + BONUS_ESATTO : "");
     return c + " · " + (n ? "✅ " + n + " su " + pr + (n === 1 ? " ha scelto" : " hanno scelto") : "nessuno ha scelto");
   }
   function mostraTutti(R, vm, io) {
