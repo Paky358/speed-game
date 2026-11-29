@@ -13,7 +13,7 @@ window.SG_NOVITA = [
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: arriva Roma 🏛️",
     descrizione: [
-      "🏛️ La Roma ha la sua città: il Colosseo coi pini e i fuochi d'artificio. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+      "🏛️ La Roma ha la sua città: il Colosseo coi fuochi d'artificio giallorossi. Si vede dietro la scheda dei suoi calciatori, tutto intorno alla carta, e nella festa quando completi la squadra, con le figurine sulla strada sotto di lui."
     ]
   },
   {

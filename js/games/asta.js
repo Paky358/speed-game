@@ -8688,6 +8688,7 @@
   //  mettendo il file in ALB_IMG.cartella e il suo nome qui (true, o la squadra nella lista festa); se manca, resta il disegno del codice.
   //  copertina: il nome del file (29 nov 2026: «copertina-stadio», di Gemini; c'è anche «copertina-viola»), lo sfondo uguale per tutte le stagioni; pacchetto: pacchetto.webp (o pacchetto-<stagione>.webp
   //  se c'è in pacchettiStagione); festa: festa/<Squadra>.webp (la squadra completa). Niente dorso: le carte escono di faccia (29 nov 2026).
+  var ALB_FUOCO = { Roma: [0.22, 0.39, 0.84, 0.62, 2752 / 1536] };   // 🏛️ (29 nov 2026, il proprietario: «si vede il Colosseo con la figurina sopra?») dove sta il monumento nell'immagine della città (x0, y0, x1, y1 in frazioni, poi altezza / larghezza): la scheda lo mette largo intorno alla carta, la festa mette le figurine sotto
   var ALB_IMG = { cartella: "carte/album/", copertina: "copertina-stadio", pacchetto: true, pacchettiStagione: [], festa: ["Napoli", "Roma"] };   // (festa: le città di Gemini già arrivate, carte/album/festa/<Squadra>.webp)
   function albImg(nome) { return ALB_IMG.cartella + nome + ".webp"; }
   function metalloDi(f) { return METALLI[ALB_SPECIALI[f] || f] || null; }
@@ -14327,10 +14328,11 @@
       cori.forEach(function (c) { grande.appendChild(c.n); });
       var belle = [].slice.call(LIB.scena.querySelectorAll(".lb-pag,.cat-sq")).filter(function (g) { return g.__sq === sq; }).reduce(function (a, g) { return a.concat([].slice.call(g.querySelectorAll(".lb-cas"))); }, [])
         .filter(function (b) { return b.__c && b.querySelector(".lb-fig canvas"); }).sort(function (a, b) { return ALB_METALLI.indexOf(b.__c.met) - ALB_METALLI.indexOf(a.__c.met); }).slice(0, 5);
-      var wv = Math.round(Math.min(window.innerWidth * 0.22, 96));
+      var wv = Math.round(Math.min(window.innerWidth * 0.22, 96)), fz = ALB_FUOCO[sq], topV = null;
+      if (fz) { var Wv = window.innerWidth, Hv = window.innerHeight, Hi2 = Math.max(Wv, Hv / fz[4]) * fz[4], y1 = Hv - Hi2 + fz[3] * Hi2 + 12; if (y1 + wv * 1.7 < Hv * 0.96) topV = Math.round(y1); }   // 🏛️ (sotto il Colosseo, sulla strada: il monumento resta tutto in vista)
       belle.forEach(function (b, i) { var src = b.querySelector(".lb-fig canvas"), cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0);
         cv.style.cssText = "width:" + wv + "px;height:auto;display:block;border-radius:6px;box-shadow:0 10px 22px -8px #000"; var n = belle.length, a = (i - (n - 1) / 2);
-        var v = el("div", { class: "lb-festa-fig", style: "width:" + wv + "px;margin-left:" + (-wv / 2) + "px" }, [ cv ]); v.__a = a; grande.appendChild(v); ventaglio.push(v); });
+        var v = el("div", { class: "lb-festa-fig", style: "width:" + wv + "px;margin-left:" + (-wv / 2) + "px" + (topV != null ? ";top:" + topV + "px" : "") }, [ cv ]); v.__a = a; grande.appendChild(v); ventaglio.push(v); });
     } else f.appendChild(banda);
     try { if (navigator.vibrate) navigator.vibrate([20, 50, 30]); } catch (e) {}
     var H = f.clientHeight, fs = LIB.festa;
@@ -15084,7 +15086,7 @@
     var velo = el("div", { class: "alb-velo", onclick: function (e) { if (e.target === velo) velo.remove(); } });
     var f = el("div", { class: "alb-foglio ask ask-" + ver, style: "--luce:" + luce }), cv = el("canvas", { class: "ask-sf" }); f.appendChild(cv);
     var citta = ALB_IMG.festa.indexOf(sq) >= 0, piena = citta && ver === "A";   // 🌆 la città di Gemini (la stessa immagine della festa): nella A dietro tutta la scheda, nella B in fondo e sfumata sopra lo sfondo della squadra
-    if (citta) f.appendChild(el("div", { class: "ask-citta" + (piena ? " piena" : ""), style: "background-image:url(" + albImg("festa/" + sq) + ")" }));
+    var cittaEl = citta ? el("div", { class: "ask-citta" + (piena ? " piena" : ""), style: "background-image:url(" + albImg("festa/" + sq) + ")" }) : null; if (cittaEl) f.appendChild(cittaEl);
     f.appendChild(el("div", { class: "ask-buio" }));
     var corpo = el("div", { class: "ask-corpo" }); f.appendChild(corpo);
     f.appendChild(el("button", { class: "ask-x", text: "✕", "aria-label": "Chiudi", onclick: function () { velo.remove(); } }));
@@ -15131,6 +15133,9 @@
     var tutte = x ? albTutteSk(c.id) : null; if (tutte) corpo.appendChild(tutte);
     document.body.appendChild(velo);
     var fw = 46; while (corpo.scrollHeight > corpo.clientHeight + 1 && fw > 24) { fw -= 2; fig.style.width = fw + "%"; }   // (📏 sul telefono basso si stringe la figurina, mai le caselle)
+    if (piena && ALB_FUOCO[sq]) { var bx = ALB_FUOCO[sq], W = f.clientWidth, fr = f.getBoundingClientRect(), gr = (fig.querySelector("canvas") || fig).getBoundingClientRect();   // 🏛️ il monumento intorno alla carta, col suo contorno di luce ai lati
+      var Wi = W * 0.96 / (bx[2] - bx[0]), Hi = Wi * bx[4], oy = (gr.top + gr.bottom) / 2 - fr.top - (bx[1] + bx[3]) / 2 * Hi; oy = Math.max(oy, 4 - bx[1] * Hi);
+      cittaEl.style.backgroundSize = Math.round(Wi) + "px auto"; cittaEl.style.backgroundPosition = Math.round(W / 2 - (bx[0] + bx[2]) / 2 * Wi) + "px " + Math.round(oy) + "px"; cittaEl.style.backgroundColor = "#121226"; }
     requestAnimationFrame(function () { if (!f.isConnected || piena) return; try { var L = SF(); if (L) L.pagina(cv, sq, 1, "B", { top: f.clientHeight * 0.16, pratoAlto: Math.max(26, f.clientHeight * 0.05) }); } catch (e) {} });   // (lo sfondo della squadra, come nelle pagine dell'album)
     function albTutteSk(id) {   // la somma di tutte le stagioni: solo se l'hai preso in più di una
       var st = albStat(), stag = [], t = [0, 0, 0, 0, 0, 0]; [null].concat(ELENCO_STAGIONI.slice().reverse()).forEach(function (s0) { var y = (st[chiaveAlbum(s0)] || {})[id]; if (!y) return; stag.push(s0 || "Oggi"); t[2] += y[6]; t[3] += y[7]; t[4] += y[9]; t[5] += y[10]; });
