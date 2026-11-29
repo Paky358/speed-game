@@ -12,5 +12,6 @@
 window.SG_ALBUM_CITTA = {
   Napoli: { file: "Napoli", box: [0.05, 0.49, 0.97, 0.72], r: 1376 / 768 },   // il Vesuvio col contorno azzurro e Castel dell'Ovo
   Roma: { file: "Roma", box: [0.22, 0.39, 0.84, 0.62], r: 2752 / 1536, festaSotto: 1 },   // il Colosseo coi fuochi giallorossi
-  Lazio: { file: "Lazio", box: [0.38, 0.29, 0.94, 0.61], r: 1935 / 1080, festaSotto: 1 }   // Castel Sant'Angelo col contorno celeste, Ponte Sant'Angelo e la cupola di San Pietro
+  Lazio: { file: "Lazio", box: [0.38, 0.29, 0.94, 0.61], r: 1935 / 1080, festaSotto: 1 },   // Castel Sant'Angelo col contorno celeste, Ponte Sant'Angelo e la cupola di San Pietro
+  Atalanta: { file: "Atalanta", box: [0.03, 0.325, 1, 0.64], r: 1935 / 1080, festaSotto: 1 }   // Città Alta di Bergamo col contorno blu: il Campanone, le cupole, le Mura e Porta San Giacomo
 };
