@@ -20,6 +20,15 @@ window.SG_NOVITA = [
     ],
   },
   {
+    v: 474,
+    data: "29 novembre 2026",
+    titolo: "Disegna e Indovina: c'è il bianco 🤍",
+    descrizione: [
+      "🤍 Nella tavolozza, accanto al nero, c'è il bianco: va con la matita, le linee dritte, i cerchi e il secchiello. Fai lo sfondo nero e disegnaci sopra le stelle!",
+      "🧽 La gomma resta com'era."
+    ]
+  },
+  {
     v: 473,
     data: "29 novembre 2026",
     titolo: "Mini Asta: l'album è uno scaffale e un catalogo 📚",
