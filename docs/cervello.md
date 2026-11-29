@@ -160,6 +160,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 29 nov 2026 · 🃏 Album (scheda) · salvato · la prova dei pacchetti al5 non dà più NO a caso: l'ordine «per copie» si controlla dai dati (le carte nuove dei pacchetti arrivano col volo, prima la prova le leggeva vuote) e l'ordine a caso con una soglia giusta; il gioco era giusto, niente da pubblicare · lavori-in-corso
 - 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · l'apertura dei pacchetti rifatta nel tunnel di Gemini (carte dietro nascoste, strappo, lampo, flap, oro col suo momento, timbro NUOVA!, «Carta N di 5») e le città in data/album-citta.js (novità v480) · fef7891b
 - 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · ritocco della v479: le 8 caselle della scheda nell'ordine scelto dal proprietario (Partite · Gol · Assist · Rigori / Gialli · Rossi · Autogol · Vinte con lui; i portieri coi loro) · ea41104b
 - 29 nov 2026 · 🃏 Album (scheda) · PUBBLICATO · ritocco della v479: nella scheda del calciatore le 8 caselle senza icone, gialli in giallo e rossi in rosso · 3e39fc2e

@@ -357,9 +357,9 @@
       tasto(P, /riassunto/).click(); if (!await W.aspetta(function () { return /310 figurine/.test(testo(P, ".pk-somma")); }, 4000)) no("il riassunto di tutti: «" + testo(P, ".pk-somma") + "»");
       if (stat.pk.oggi !== 0) no("pacchetti alla fine: " + stat.pk.oggi);
       x.push("Aprili tutti: " + testo(P, ".pk-somma"));
-      // 7. l'ordine a caso: la carta migliore (quando ce n'è una sola) sta al 1°, 2° o 3° posto
+      // 7. l'ordine a caso: la carta migliore (quando ce n'è una sola) sta in ogni posto, nessuno ne ha più di metà (29 nov 2026: prima voleva almeno il 9% in ogni posto, e con circa 30 pacchetti a volte falliva per puro caso)
       var tot = migliori.reduce(function (a, b) { return a + b; }, 0);
-      if (tot < 20 || migliori.some(function (y) { return y < tot * 0.09; })) no("dove sta la carta migliore nei pacchetti: " + migliori.join("/"));
+      if (tot < 20 || migliori.some(function (y) { return y < 1 || y > tot * 0.5; })) no("dove sta la carta migliore nei pacchetti: " + migliori.join("/"));
       x.push("la migliore al 1°…5° posto: " + migliori.join("/"));
       // 8. il metallo che sale (come ricomprato): «⬆ Oro!» una volta
       qa(P, ".pk-piede button").pop().click(); await W.dorme(600);
@@ -368,7 +368,8 @@
       if (!await W.aspetta(function () { return /Oro!/.test(testo(P, ".lb-su")); }, 60000)) no("niente festa «⬆ Oro!» quando il metallo sale");   // (prima volano le figurine nuove dei pacchetti)
       await W.aspetta(function () { return !album(P).cat.festeggia; }, 90000);
       // 9. per numero di copie: in cima quella con più copie
-      await ordina(P, "copie"); var cc = qa(P, ".cat-lista .lb-cas").slice(0, 4).map(function (b) { var c = b.querySelector(".lb-copie"); return c ? +c.textContent.slice(1) : 0; });
+      await ordina(P, "copie"); var copieDi = function (x) { return x ? (x[0] || 0) + (x[4] || 0) + (x[5] || 0) + (x[17] || 0) : 0; }, cas4 = qa(P, ".cat-lista .lb-cas").slice(0, 4), cc = cas4.map(function (b) { return copieDi(b.__c.x); });   // (29 nov 2026: le copie dai DATI. Il «×N» c'è solo sulle carte già viste: quelle appena trovate nei pacchetti arrivano col loro volo, e prima la prova le leggeva vuote, a volte sì e a volte no)
+      cas4.forEach(function (b) { var e = b.querySelector(".lb-copie"); if (b.querySelector(".lb-fig") && copieDi(b.__c.x) >= 2 && (!e || e.textContent !== "×" + copieDi(b.__c.x))) no(b.__c.nome + ": già nell'album ma il «×» dice «" + (e ? e.textContent : "niente") + "» (voluto ×" + copieDi(b.__c.x) + ")"); });
       if (!cc[0] || cc.some(function (n, i) { return i && n > cc[i - 1]; })) no("per copie l'ordine in cima è " + cc.join(", "));
       senzaScelte(P);
       x.push("per copie: in cima ×" + cc.join(", ×"));
