@@ -351,7 +351,9 @@ window.spingiRuota = async function (w, forza) {
   const Ev = w.PointerEvent || w.MouseEvent, ev = (t, a) => p.dispatchEvent(new Ev(t, { bubbles: true, cancelable: true, pointerId: 7, pointerType: "touch", isPrimary: true, clientX: cx + R * Math.cos(a), clientY: cy + R * Math.sin(a) }));
   const a0 = -0.5, a1 = 0.75, n = 6, dt = Math.round(70 - 55 * f);
   ev("pointerdown", a0);
-  for (let k = 1; k <= n; k++) { await dorme(dt); ev("pointermove", a0 + (a1 - a0) * k / n); }
+  // (il tempo tra un pointermove e l'altro è di tempo dell'APP, non di chi prova: l'app misura la velocità del dito con performance.now(), quindi qui si usa
+  //  il setTimeout della pagina, che con --veloce è già diviso per N. Con dorme() la spinta a ×3-×5 sembrava N volte più lenta e la ruota non girava)
+  for (let k = 1; k <= n; k++) { await new Promise(r => setTimeout(r, dt)); ev("pointermove", a0 + (a1 - a0) * k / n); }
   ev("pointerup", a1);
   return true;
 };
