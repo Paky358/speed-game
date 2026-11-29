@@ -18,5 +18,5 @@ window.SG_ALBUM_CITTA = {
   Cagliari: { file: "Cagliari", box: [0.14, 0.22, 0.86, 0.56], r: 1935 / 1080, festaSotto: 1 },   // il Bastione di Saint Remy col contorno rosso e blu (la scalinata, sotto, è il suo piede)
   Como: { file: "Como", box: [0.54, 0.32, 0.78, 0.60], r: 1935 / 1080, festaSotto: 1 },   // la cupola del Duomo col contorno azzurro sul lago, Brunate col faro
   Fiorentina: { file: "Fiorentina", box: [0.06, 0.37, 0.92, 0.57], r: 1935 / 1080, festaSotto: 1 },   // da piazzale Michelangelo: la Cupola col contorno viola, il campanile di Giotto, Palazzo Vecchio, il Ponte Vecchio
-  Frosinone: { file: "Frosinone", box: [0.02, 0.34, 0.98, 0.58], r: 1935 / 1080, festaSotto: 1 }   // la città vecchia sul colle col campanile della Cattedrale, contorno giallo
+  Frosinone: { file: "Frosinone", box: [0.02, 0.34, 0.98, 0.58], r: 1935 / 1080, festaSotto: 1 }   // la città vecchia sul colle col campanile della Cattedrale, doppio contorno giallo e blu
 };
