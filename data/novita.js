@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 487,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta: ancora una partita, ancora un pacchetto",
+    descrizione: [
+      "📦 A fine partita online, sul tasto per rigiocare, il «+1» con la busta: la prossima partita ti dà un altro pacchetto. Quando hai preso i 10 del giorno non c'è più."
+    ]
+  },
+  {
     v: 486,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: tutte le città di oggi 🏙️",
