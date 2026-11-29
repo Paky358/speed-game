@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 483,
+    data: "29 novembre 2026",
+    titolo: "Mini Asta, album: arriva il Milan 🏰",
+    descrizione: [
+      "🏰 Il Milan ha la sua città: il Castello Sforzesco col contorno rosso e la Torre del Filarete, coi fuochi rossi e bianchi accanto alla torre e i coriandoli rossi e neri. Si vede dietro la scheda dei suoi calciatori e nella festa quando completi la squadra."
+    ]
+  },
+  {
     v: 482,
     data: "29 novembre 2026",
     titolo: "Mini Asta, album: altre 10 città 🏙️",
