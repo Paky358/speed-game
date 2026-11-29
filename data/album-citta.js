@@ -30,5 +30,7 @@ window.SG_ALBUM_CITTA = {
   Sassuolo: { file: "Sassuolo", box: [0.07, 0.39, 0.93, 0.61], r: 1935 / 1080, festaSotto: 1 },   // il Palazzo Ducale con le due torri e il contorno verde, le colline dietro, fuochi verdi sopra il tetto, pochi coriandoli
   Torino: { file: "Torino", box: [0.30, 0.19, 0.74, 0.565], r: 1935 / 1080, festaSotto: 1 },   // la Gran Madre col contorno granata di là dal Po, il ponte Vittorio Emanuele I, la collina (niente Superga)
   Udinese: { file: "Udinese", box: [0.16, 0.207, 0.88, 0.50], r: 1935 / 1080, festaSotto: 1 },   // il Castello sul colle col campanile dell'angelo, contorno bianco; sotto, piazza Libertà con la Loggia del Lionello e la torre dell'orologio
-  Venezia: { file: "Venezia", box: [0.24, 0.145, 1.0, 0.64], r: 1935 / 1080, festaSotto: 1 }   // il bacino di San Marco: il campanile a sinistra e il Palazzo Ducale col contorno arancione, le gondole
+  Venezia: { file: "Venezia", box: [0.24, 0.145, 1.0, 0.64], r: 1935 / 1080, festaSotto: 1 },   // il bacino di San Marco: il campanile a sinistra e il Palazzo Ducale col contorno arancione, le gondole
+  // stagioni passate
+  Sampdoria: { file: "Sampdoria", box: [0.26, 0.135, 0.82, 0.595], r: 1935 / 1080, festaSotto: 1 }   // Genova, piazza De Ferrari: Palazzo Ducale con la torre e il contorno blu e rosso, la fontana (il Genoa ha la Lanterna)
 };
