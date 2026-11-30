@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 490,
+    data: "30 novembre 2026",
+    titolo: "Tutti d'Accordo: 300 domande nuove 🐑",
+    descrizione: [
+      "🐑 Tutti d'Accordo ha 301 domande nuove, quasi 1.100 in tutto: cibo, calcio, TV, scuola, famiglia, vacanze, città, musica, casa, lavoro e serate con gli amici.",
+      "🔁 Le domande non si ripetono finché non sono uscite tutte."
+    ]
+  },
+  {
     v: 489,
     data: "30 novembre 2026",
     titolo: "Linea del tempo: rubare è più chiaro, e più spazio alla linea ✋",
