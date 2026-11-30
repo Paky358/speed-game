@@ -78,7 +78,9 @@ jobs:
           CODICE=$(curl -s -o /tmp/risposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json)
           echo "Risposta di IndexNow: $CODICE"; cat /tmp/risposta.txt; echo
-          case "$CODICE" in 200|202) echo "✅ Bing avvisato";; *) echo "⚠️ IndexNow ha risposto $CODICE (la pubblicazione va avanti lo stesso)";; esac
+          # la risposta anche come nota della pubblicazione: le note si leggono senza entrare in GitHub (il registro no)
+          case "$CODICE" in 200|202) echo "::notice title=IndexNow::Bing avvisato: risposta $CODICE, $(echo "$INDIRIZZI" | jq length) indirizzi";;
+            *) echo "::warning title=IndexNow::IndexNow ha risposto $CODICE (la pubblicazione va avanti lo stesso): $(head -c 200 /tmp/risposta.txt | tr '\n' ' ')";; esac
 
       - name: Costruisci la porta di trasloco (dist-porta/)
         if: env.FASE == 'porta'

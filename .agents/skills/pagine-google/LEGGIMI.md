@@ -47,5 +47,5 @@ Gli indirizzi delle pagine NON si cambiano (Google li ricorda). Un gioco che si 
 A ogni pubblicazione (con FASE `anche` o `porta`) il workflow `.github/workflows/deploy.yml` manda a IndexNow tutti gli indirizzi di
 `sitemap.xml`: così Bing (e DuckDuckGo, Yandex…) sanno subito cosa è cambiato. La chiave è pubblica per natura e sta in
 `sito/4e9e6294d93666fb03b3361a3a043939.txt` (si apre su revelhouse.it/4e9e6294d93666fb03b3361a3a043939.txt): NON cancellarla e non
-cambiarla senza cambiare anche il workflow. La risposta (200 o 202 = bene) si legge nel registro di GitHub Actions, passo «Avvisa Bing
+cambiarla senza cambiare anche il workflow. La risposta (200 o 202 = bene) si legge nelle note della pubblicazione su GitHub Actions («IndexNow: Bing avvisato: risposta 202…», si vedono anche senza entrare) e nel registro del passo «Avvisa Bing
 delle pagine»; se va male la pubblicazione va avanti lo stesso. Google NON usa IndexNow: per Google resta Search Console.
