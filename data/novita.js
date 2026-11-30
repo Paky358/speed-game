@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 489,
+    data: "30 novembre 2026",
+    titolo: "Linea del tempo: rubare è più chiaro, e più spazio alla linea ✋",
+    descrizione: [
+      "✋ Quando un amico mette la carta, in basso ci sono due tasti piccoli sulla stessa riga: «👍 Passo» e «✋ Scegli tu l'anno». Prima c'era un «Passo» enorme con una riga di spiegazione sotto.",
+      "👆 «Scegli tu l'anno» ti fa vedere dove toccare: la linea va sulla carta dell'amico e i posti liberi si accendono. Tocchi un posto e il tasto diventa «✋ Rubala: va qui!». Puoi anche toccare subito un posto.",
+      "🧮 I punti (posto giusto +100, sbagliato −50) si leggono in piccolo solo alla prima rubata della partita: poi li dice il risultato.",
+      "⏳ Mentre un amico sceglie dove mettere la carta non c'è più la riga in basso: il suo punteggio in alto pulsa piano e la linea arriva fino in fondo.",
+      "😂 Durante la partita niente tasto delle faccine: le trovate nella classifica finale."
+    ]
+  },
+  {
     v: 488,
     data: "30 novembre 2026",
     titolo: "Calcio a Dischi: la rivincita si vede bene anche dagli amici",
