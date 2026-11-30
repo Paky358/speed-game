@@ -189,6 +189,24 @@
     if (!ch || ch.textContent.indexOf(chiGioca) < 0) return "la carta di chi gioca non dice «📍 L'ha messa qui " + chiGioca + "» (" + (ch && ch.textContent) + ")";
     // (28 nov 2026: prima di scegliere il posto «✋ Rubala» non si vede: c'è solo «👍 Passo»)
     if (bottone(w, /Rubala/, true)) return "«✋ Rubala» si vede prima di scegliere il posto";
+    // (30 nov 2026: due tasti bassi sulla stessa riga, «👍 Passo» e «✋ Scegli tu l'anno»; niente riga di spiegazione, solo la prima
+    //  rubata della partita i punti in piccolo; «Scegli tu l'anno» prima del posto accende i posti liberi)
+    var bP = bottone(w, /👍 Passo/), bS = bottone(w, /Scegli tu l'anno/);
+    if (!bS) return "prima del posto non c'è «✋ Scegli tu l'anno»";
+    var rP = bP.getBoundingClientRect(), rS = bS.getBoundingClientRect();
+    if (Math.abs(rP.top - rS.top) > 2) return "«Passo» e «Scegli tu l'anno» non sono sulla stessa riga";
+    if (rP.height > 52 || rS.height > 52) return "i tasti del ruba sono alti " + Math.round(rP.height) + " e " + Math.round(rS.height) + " px (al massimo 52)";
+    var barT = ((w.document.querySelector(".st-barra") || {}).textContent || "").replace(/\s+/g, " ");
+    if (/Ha sbagliato\?|Tocca il posto giusto|indovini il posto/.test(barT)) return "sotto i tasti c'è ancora la riga di spiegazione («" + barT.slice(0, 120) + "»)";
+    rubaTasti.n = (rubaTasti.n || 0) + 1;
+    var nota = w.document.querySelector(".st-barra .tl-nota-ruba");
+    rubaTasti.visti = rubaTasti.visti || new WeakMap();
+    if (rubaTasti.visti.has(w) && nota) return "la riga dei punti si vede di nuovo dopo la prima rubata";
+    rubaTasti.visti.set(w, 1);
+    bS.click(); await W.dorme(120);
+    var z = w.document.querySelector(".st-sch-in .tl-scroll");
+    if (!z || !z.classList.contains("tl-pulsa")) return "«Scegli tu l'anno» non accende i posti";
+    if (bottone(w, /Rubala/, true)) return "«Scegli tu l'anno» prima del posto ha già rubato";
     sl[gap < tent ? gap : gap - 1].click(); await W.dorme(150);
     if (primaDi) await primaDi();
     var b = bottone(w, /Rubala: va qui/);

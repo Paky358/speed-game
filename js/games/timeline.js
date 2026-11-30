@@ -192,9 +192,22 @@
     ".tl-desc-es{font-size:.86rem;color:var(--testo-tenue);line-height:1.4;max-width:34ch;animation:tlPop .4s ease 1.5s both}",
     ".tl-finito{font-size:1rem;font-weight:800;color:var(--verde);animation:tlPop .4s ease 1.6s both}",
     // voto e attesa
-    ".tl-vota{display:flex;gap:12px;}",
-    ".tl-vota .btn{flex:1;font-size:1.15rem;min-height:60px}",
+    // (30 nov 2026, il proprietario: «un "Passo" grande quanto quasi tutto lo schermo… due tasti, "Passo" oppure "Scegli tu
+    //  l'anno", più piccoli, così si recupera spazio per la linea»)
+    ".tl-vota{display:flex;gap:10px;}",
+    ".st-barra .tl-vota .btn{flex:1 1 0;width:auto;min-width:0;font-size:1rem;min-height:46px;margin:0;padding:0 10px;white-space:nowrap}",
+    ".st-barra .tl-vota .btn.passo{flex:0 0 auto;padding:0 16px}",
+    ".tl-vota+.tl-nota-ruba{margin-top:6px}",
+    ".tl-nota-ruba{font-size:.78rem;font-weight:700;color:var(--o-tenue);text-align:center;margin:0}",
+    ".st-barra .btn.tl-nessuno{min-height:46px;font-size:1rem}",
+    // «✋ Scegli tu l'anno» prima di aver toccato un posto: i posti liberi si accendono un attimo e la linea va su quello di chi gioca
+    ".tl-scroll.tl-pulsa .tl-slot:not(.sel) .lab{border-style:solid;border-color:#ff6d97;background:rgba(255,109,151,.18);color:#fff}",
+    ".tl-scroll.tl-pulsa .tl-slot:not(.sel) .lab,.tl-scroll.tl-pulsa .tl-slot:not(.sel) .piu{animation:tlPulsa .5s ease-in-out 3}",
     ".tl-attesa{color:var(--testo-tenue);text-align:center;font-weight:700;margin:0}",
+    // (30 nov 2026: chi aspetta legge al massimo una riga piccola; il punteggio di chi gioca, in alto, pulsa piano)
+    ".tl-attesa.piccola{font-size:.82rem;line-height:1.25}",
+    ".st-vista.tl-aspetta .stp-chip.acceso{animation:tlTurno 1.8s ease-in-out infinite}",
+    "@keyframes tlTurno{0%,100%{opacity:1}50%{opacity:.55}}",
     ".tl-conferma:disabled{opacity:.55;filter:grayscale(.4)}",
     // classifica finale col podio
     ".tl-podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0 14px}",
@@ -403,7 +416,7 @@
       ".tl-mano{padding:8px 12px 10px;margin-bottom:6px}.tl-mano.con-foto{padding-left:72px;min-height:66px}" +
       ".tl-mano .ft{left:10px;top:10px;width:52px;height:52px}.tl-mano.con-foto .alto{min-height:52px}.tl-mano.con-foto .desc{margin-left:-62px}" +
       ".tl-mano .tit{font-size:1.02rem;margin-top:3px}.tl-mano.con-desc .desc{font-size:.8rem;line-height:1.25;margin-top:4px}" +
-      ".tl-mano .fil{font-size:4.2rem}.tl-anno .sl{display:none}.tl-vota .btn{min-height:48px}}",
+      ".tl-mano .fil{font-size:4.2rem}.tl-anno .sl{display:none}.st-barra .tl-vota .btn{min-height:44px}}",
     "@media (prefers-reduced-motion:reduce){.tl-mano,.tl-mano:after{animation:none}}"
   ].join("");
   document.head.appendChild(stile);
@@ -1193,6 +1206,7 @@
   // linea»: prima una barra bassa, una riga sola, teneva sempre 104 px). Se nella barra non si vede niente (il tasto che
   // compare solo dopo aver toccato un posto) la barra resta giù e la linea arriva fino in fondo: i nodi restano lì, pronti
   function barraTL(S, nodi) {
+    S.vista.classList.remove("tl-aspetta");
     barra(S, nodi);
     if (!nodi.some(function (n) { return n && !n.classList.contains("tl-nascosto"); })) { viaBarra(S); return; }
     misuraBarra(S); setTimeout(function () { misuraBarra(S); }, 60);
@@ -1462,30 +1476,46 @@
   }
   // la scritta del tasto: «✅ Mettila qui · 1990» (con la riga dell'anno unita al tasto l'anno si legge già lì accanto)
   function testoMetti(v) { return "✅ Mettila qui" + (v != null && annoRiga() !== "unita" ? " · " + annoTesto(v) : ""); }
-  // la riga sotto i tasti di «✋ Rubala»: quanto si vince e quanto si rischia. tocca: è anche l'unica spiegazione di cosa fare
-  // (28 nov 2026: «✋ Rubala» compare dopo aver toccato il posto; prima la stessa cosa si leggeva in alto, nel tasto e qui)
-  function notaRuba(el, doppio, tocca) {
-    var p = fmtN(PUNTI * (doppio ? 2 : 1)), m = fmtN(VOTO * (doppio ? 2 : 1)) + (doppio ? " 🔥" : "");
-    return el("p", { class: "tl-attesa", text: tocca ? "✋ Ha sbagliato? Tocca il posto giusto: +" + p + ", se sbagli tu −" + m
-      : "✋ Se ha sbagliato e indovini il posto +" + p + ", se no −" + m });
+  // la riga dei punti di «✋ Rubala»: SOLO la prima rubata della partita, in piccolo (30 nov 2026: poi i punti li dice il risultato;
+  // prima c'era sempre «✋ Ha sbagliato? Tocca il posto giusto: +100, se sbagli tu −50»). null = già vista
+  function notaRuba(S, el, doppio) {
+    if (S.tlNotaRuba) return null;
+    S.tlNotaRuba = true;
+    var p = fmtN(PUNTI * (doppio ? 2 : 1)), m = fmtN(VOTO * (doppio ? 2 : 1));
+    return el("p", { class: "tl-nota-ruba", text: "Posto giusto +" + p + " · sbagliato −" + m + (doppio ? " 🔥" : "") });
   }
-  // i tasti di chi può rubare: «👍 Passo» e, dopo aver toccato un posto, «✋ Rubala: va qui!» (prima c'è solo «Passo», largo)
-  function tastiRuba(el, passo, ruba) {
-    var bRuba = el("button", { class: "btn btn-rosso tl-nascosto", text: "✋ Rubala: va qui!", onclick: ruba });
-    var box = el("div", { class: "tl-vota" }, [ el("button", { class: "btn btn-verde", text: "👍 Passo", onclick: passo }), bRuba ]);
-    box.scelto = function () { bRuba.classList.remove("tl-nascosto"); };
+  // i tasti di chi può rubare, su una riga e bassi: «👍 Passo» e «✋ Scegli tu l'anno», che dopo aver toccato un posto diventa
+  // «✋ Rubala: va qui!» (30 nov 2026). Toccato prima del posto, «Scegli tu l'anno» fa vedere dove toccare (guidaRuba);
+  // toccare un posto direttamente va bene lo stesso; «Passo» resta sempre lì
+  function tastiRuba(el, passo, ruba, guida) {
+    var fatto = false;
+    var bRuba = el("button", { class: "btn btn-rosso", text: "✋ Scegli tu l'anno", onclick: function () { if (fatto) ruba(); else if (guida) guida(); } });
+    var box = el("div", { class: "tl-vota" }, [ el("button", { class: "btn btn-verde passo", text: "👍 Passo", onclick: passo }), bRuba ]);
+    box.scelto = function () { if (fatto) return; fatto = true; bRuba.textContent = "✋ Rubala: va qui!"; };
     return box;
+  }
+  // «✋ Scegli tu l'anno» prima del posto: la linea va sulla carta di chi gioca (i posti liberi accanto, sopra e sotto, si vedono) e
+  // i posti si accendono un attimo (solo transform sull'animazione)
+  function guidaRuba(S) {
+    var z = S.sch && S.sch.querySelector(".tl-scroll"); if (!z) return;
+    var t = z.querySelector(".tl-ev.tent");
+    if (t) {
+      var zr = z.getBoundingClientRect(), r = t.getBoundingClientRect(), d = (r.top + r.height / 2) - (zr.top + zr.height / 2);
+      if (Math.abs(d) > 8) { try { z.scrollTo({ top: z.scrollTop + d, behavior: "smooth" }); } catch (e) { z.scrollTop += d; } }
+    }
+    z.classList.remove("tl-pulsa"); void z.offsetWidth; z.classList.add("tl-pulsa");
+    clearTimeout(z.__pulsa); z.__pulsa = setTimeout(function () { z.classList.remove("tl-pulsa"); }, 1700);
   }
   // «✋ Rubala» uno alla volta (in segreto, col telefono in mano): tocca il posto giusto e «✋ Rubala», o «👍 Passo».
   // Risolve col posto scelto, o −1 (passo)
   function rubaSulloSchermo(S, o) {
     return new Promise(function (fine) {
       var el = S.t.el, scelto = null;
-      var tasti = tastiRuba(el, function () { viaBarra(S); fine(-1); }, function () { if (scelto != null) { viaBarra(S); fine(scelto); } });
+      var tasti = tastiRuba(el, function () { viaBarra(S); fine(-1); }, function () { if (scelto != null) { viaBarra(S); fine(scelto); } }, function () { guidaRuba(S); });
       schermoGioco(S, { giocatori: o.giocatori, turnoId: o.turnoId, stato: o.nome + ", la rubi?", sotto: o.chi + " l'ha messa qui. Sbaglia? Tocca il posto giusto",
         carta: o.carta, linea: o.linea, tent: o.gap, tentChi: "📍 L'ha messa qui " + o.chi, fantChi: "✋ Secondo te va qui", doppio: o.doppio, chiave: "locv|" + chiaveCarta(o.carta) + "|" + o.nome,
         scegli: function (i) { scelto = i; tasti.scelto(); vediScelto(S); } });
-      barraTL(S, [ tasti, notaRuba(el, o.doppio, true) ]);
+      barraTL(S, [ tasti, notaRuba(S, el, o.doppio) ]);
     });
   }
   // «✋ Rubala» tutti insieme sullo stesso telefono: chi vuole tocca il suo avatar e poi il posto giusto (anche in tanti sullo stesso);
@@ -1493,7 +1523,7 @@
   function rubaTuttiInsieme(S, o) {
     return new Promise(function (fine) {
       var el = S.t.el, rube = {}, attivo = null, chips = {}, asse = null;
-      var fatto = el("button", { class: "btn btn-primario", text: "Nessuno la ruba: avanti ▶", onclick: function () { viaBarra(S); fine(rube); } });
+      var fatto = el("button", { class: "btn btn-primario tl-nessuno", text: "Nessuno la ruba: avanti ▶", onclick: function () { viaBarra(S); fine(rube); } });
       var tt = el("div", { class: "tt" }), gr = el("div", { class: "gr" });
       function aggiorna(avviso) {
         o.votanti.forEach(function (vi) {
@@ -1533,7 +1563,7 @@
           rube[attivo] = i; attivo = null; aggiorna();
         } });
       aggiorna();
-      barraTL(S, [ fatto, notaRuba(el, o.doppio) ]);
+      barraTL(S, [ fatto, notaRuba(S, el, o.doppio) ]);
     });
   }
 
@@ -3037,7 +3067,9 @@
       : targa ? "🎮 Alla prossima partita giochi anche tu!" : "👀 Stai guardando: alla prossima partita giochi anche tu!";
   }
   function conTarga(t) { return !!(t && t.guarda && !t.eliminazione); }
-  function faccineDi(t) { return conTarga(t) || !t.faccine ? null : t.faccine(); }
+  // (30 nov 2026, il proprietario: «le reaction possiamo anche toglierle, così si recupera tutto lo spazio»: durante la partita
+  //  niente tasto delle faccine; restano nella classifica finale e nella saletta del core. Il resto dell'app non cambia)
+  function faccineDi(t) { return null; }
   function idxDi(vm, id) { for (var i = 0; i < vm.giocatori.length; i++) if (vm.giocatori[i].id === id) return i; return -1; }
   function giocHUD(vm, meId) {
     if (vm.linee) return hudL(vm.giocatori, vm.vinci, meId);   // («🧍 Ognuno la sua linea»: "3/10" o la medaglia)
@@ -3299,9 +3331,14 @@
         tocco();
       } : null });
     if (conf) { tocco = barraMetti(S, sel, conf); if (memSel.gap != null) tocco(); }
-    // chi aspetta: una riga sola, chi sceglie e cosa può fare lui (prima «Tocca a Giulia · Sta scegliendo…» in alto e questa in basso)
-    else barraTL(S, [ el("p", { class: "tl-attesa", text: io < 0 ? testoFuori(vm, cb.myId)
-      : (vm.carta && vm.carta.autore === cb.myId ? "📸 È un tuo ricordo: " + nomeT + " sceglie dove metterlo" : "⏳ " + nomeT + " sceglie dove metterla: se sbaglia, puoi rubargliela!") }), faccineDi(R.t) ]);
+    // chi aspetta (30 nov 2026, il proprietario: «due righe per dirmi che il mio avversario sta scegliendo: non mettiamo neanche una
+    // riga, tanto c'è il suo nome lampeggiante in alto»): niente riga, il punteggio di chi gioca pulsa piano e la linea arriva in
+    // fondo. Una riga piccola solo per quello che in alto non si legge: chi guarda o entra dopo, il proprio ricordo
+    else {
+      var txA = io < 0 ? testoFuori(vm, cb.myId) : vm.carta && vm.carta.autore === cb.myId ? "📸 È un tuo ricordo: " + nomeT + " sceglie dove metterlo" : null;
+      barraTL(S, [ txA ? el("p", { class: "tl-attesa piccola", text: txA }) : null ]);
+      S.vista.classList.add("tl-aspetta");
+    }
   }
   // «✋ Rubala» online: chi gioca ha scelto il posto; gli altri toccano il posto giusto e «✋ Rubala: va qui!», o «👍 Passo».
   // In segreto: sui leggii si alza un cartellino coperto per chi ha deciso, chi ruba e dove si scopre col risultato.
@@ -3332,14 +3369,14 @@
         }, 2000); }
         regiaTick(R);
       };
-      // (28 nov 2026: «✋ Rubala» compare dopo aver toccato il posto; cosa fare lo dice una riga sola, sotto)
-      var tasti = tastiRuba(el, function () { decidi(-1); }, function () { if (scelto != null) decidi(scelto); });
+      // (30 nov 2026: due tasti piccoli, «👍 Passo» e «✋ Scegli tu l'anno» → «✋ Rubala: va qui!»; niente riga di spiegazione)
+      var tasti = tastiRuba(el, function () { decidi(-1); }, function () { if (scelto != null) decidi(scelto); }, function () { guidaRuba(S); });
       if (scelto != null) tasti.scelto();
       o.stato = "✋ La rubi?"; o.sotto = nomeT + " l'ha messa qui. Sbaglia? Tocca il posto giusto";
       o.fantChi = "✋ Secondo te va qui"; o.sel = scelto; o.doppio = vm.doppio;
       o.scegli = function (i) { scelto = i; memRuba = { k: kT, gap: i }; tasti.scelto(); vediScelto(S); };
       schermoGioco(S, o);
-      barraTL(S, [ tasti, notaRuba(el, vm.doppio, true) ]);
+      barraTL(S, [ tasti, notaRuba(S, el, vm.doppio) ]);
       return;
     }
     // niente da fare: la telecamera va sui concorrenti a vedere i cartellini che si alzano. Una riga sola in basso (prima la
@@ -3350,7 +3387,7 @@
     o.doppio = vm.doppio;
     schermoGioco(S, o);
     // (chi guarda con la targhetta «👀 Guardi» in basso non legge di nuovo «Stai guardando»; chi guarda senza la targhetta sì)
-    barraTL(S, [ el("p", { class: "tl-attesa", text: mioTurno ? "🤞 Gli altri decidono se rubartela…" : (guardo ? ((vm.prossimi || []).some(function (x) { return x.id === cb.myId; }) ? testoFuori(vm, cb.myId) : (conTarga(R.t) ? "👀 " : "👀 Stai guardando: ") + (conTarga(R.t) ? "Gli" : "gli") + " altri decidono se rubare la carta di " + nomeT)
+    barraTL(S, [ el("p", { class: "tl-attesa piccola", text: mioTurno ? "🤞 Gli altri decidono se rubartela…" : (guardo ? ((vm.prossimi || []).some(function (x) { return x.id === cb.myId; }) ? testoFuori(vm, cb.myId) : (conTarga(R.t) ? "👀 " : "👀 Stai guardando: ") + (conTarga(R.t) ? "Gli" : "gli") + " altri decidono se rubare la carta di " + nomeT)
       : mioRicordo ? "📸 L'hai scritto tu: questa volta non rubi." : mio != null && mio >= 0 ? "✋ Secondo te va «" + primaMinuscola(etichettaSlot(vm.linea, mio)) + "»: aspetta gli altri…"
       : mio === -1 ? "👍 Hai passato: aspetta gli altri…" : "✅ Hai deciso: aspetta gli altri…") }), faccineDi(R.t) ]);
     largo(S, 900);
@@ -3387,14 +3424,14 @@
     if (io < 0) {
       o.sotto = "Tutti piazzano questa carta…";
       schermoGioco(S, o);
-      barraTL(S, [ R.contaT, el("p", { class: "tl-attesa", text: testoFuori(vm, cb.myId) }), faccineDi(R.t) ]);
+      barraTL(S, [ R.contaT, el("p", { class: "tl-attesa piccola", text: testoFuori(vm, cb.myId) }), faccineDi(R.t) ]);
       return;
     }
     // il mio ricordo: lo giocano gli altri, io guardo
     if (vm.carta && vm.carta.autore === cb.myId) {
       o.sotto = "📸 È un tuo ricordo: lo giocano gli altri!";
       schermoGioco(S, o);
-      barraTL(S, [ el("p", { class: "tl-attesa", text: o.sotto }), R.contaT, faccineDi(R.t) ]);
+      barraTL(S, [ el("p", { class: "tl-attesa piccola", text: o.sotto }), R.contaT, faccineDi(R.t) ]);
       return;
     }
     if (hoScelto) {
