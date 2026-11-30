@@ -124,6 +124,8 @@ HN=$(impronta data/novita.js); cp data/novita.js "dist/novita.$HN.js"
   tr -d '\r' < app/testa.html
   echo '<script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });</script>'
   echo "<link rel=\"stylesheet\" href=\"stile.$HS.css\">"
+  # 🌙 (30 nov 2026) il body nasce già Notte vivace (tema-oro): prima, finché il cuore non partiva, si vedeva il blu di SPeeD GAME con la trama
+  echo '<body class="tema-oro">'
   echo '<div id="app"></div>'
   # 🔎 (26 nov 2026) il testo per Google: chi apre l'app non lo vede (si nasconde prima di arrivare). Lo fa .agents/skills/pagine-google/fai-pagine.js
   if [ -e app/ingresso.html ]; then tr -d '\r' < app/ingresso.html; fi

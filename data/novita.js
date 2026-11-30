@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 491,
+    data: "30 novembre 2026",
+    titolo: "All’apertura niente più lo sfondo blu di prima 🌙",
+    descrizione: [
+      "🌙 Aprendo o ricaricando l’app, per un attimo si vedeva ancora lo sfondo blu coi rombetti di SPeeD GAME: adesso il blu notte di Revel House c’è dal primo istante."
+    ]
+  },
+  {
     v: 490,
     data: "30 novembre 2026",
     titolo: "Tutti d'Accordo: 300 domande nuove 🐑",
