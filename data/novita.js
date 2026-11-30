@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 492,
+    data: "30 novembre 2026",
+    titolo: "Indovina il Paese: 110 piatti e drink nuovi 🍹",
+    descrizione: [
+      "🍜 Indovina il Paese ha 110 schede nuove, 357 in tutto: 54 piatti, 35 dolci, 14 cibi da strada e 7 drink da tutto il mondo, dal Kung Pao al Bœuf bourguignon, dalla Tarte Tatin al Caffè dalgona.",
+      "📸 Ogni piatto ha la sua foto vera, controllata una per una."
+    ]
+  },
+  {
     v: 491,
     data: "30 novembre 2026",
     titolo: "All’apertura niente più lo sfondo blu di prima 🌙",
