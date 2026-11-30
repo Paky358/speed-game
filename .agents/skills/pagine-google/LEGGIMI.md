@@ -42,3 +42,10 @@ Gli indirizzi delle pagine NON si cambiano (Google li ricorda). Un gioco che si 
   red flag», «il calcio con le pedine», «l'asta del fantacalcio» (per «Fantacalcio» c'è la nota in fondo alla pagina, `marchi`).
   Il perché dei nomi e le ricerche di Google: D:/SG-nomi/giochi/LEGGIMI.md.
 - Black Jack e Poker: sempre chiaro che le monete sono finte.
+
+## 🔔 IndexNow per Bing (30 nov 2026)
+A ogni pubblicazione (con FASE `anche` o `porta`) il workflow `.github/workflows/deploy.yml` manda a IndexNow tutti gli indirizzi di
+`sitemap.xml`: così Bing (e DuckDuckGo, Yandex…) sanno subito cosa è cambiato. La chiave è pubblica per natura e sta in
+`sito/4e9e6294d93666fb03b3361a3a043939.txt` (si apre su revelhouse.it/4e9e6294d93666fb03b3361a3a043939.txt): NON cancellarla e non
+cambiarla senza cambiare anche il workflow. La risposta (200 o 202 = bene) si legge nel registro di GitHub Actions, passo «Avvisa Bing
+delle pagine»; se va male la pubblicazione va avanti lo stesso. Google NON usa IndexNow: per Google resta Search Console.

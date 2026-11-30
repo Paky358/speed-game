@@ -58,6 +58,28 @@ jobs:
           GIT_SSH_COMMAND="ssh -i ~/.ssh/revel -o IdentitiesOnly=yes" git push -f git@github.com:Paky358/revelhouse.git gh-pages
           rm -f ~/.ssh/revel
 
+      # 🔎 IndexNow (30 nov 2026): avvisa Bing (e DuckDuckGo, Yandex e gli altri che lo usano) delle pagine della mappa del sito.
+      # Google NON usa IndexNow. La chiave è pubblica per natura: sta in sito/<chiave>.txt (revelhouse.it/<chiave>.txt).
+      # Aspetta che revelhouse.it mostri la chiave (il sito si aggiorna un attimo dopo il push), poi manda gli indirizzi.
+      # Se qualcosa va male la pubblicazione NON si ferma: si legge solo la risposta qui nel registro (200 o 202 = bene).
+      - name: Avvisa Bing delle pagine (IndexNow)
+        if: env.FASE != 'spento'
+        continue-on-error: true
+        run: |
+          CHIAVE=4e9e6294d93666fb03b3361a3a043939
+          DOVE="https://revelhouse.it/$CHIAVE.txt"
+          for i in $(seq 1 30); do
+            if [ "$(curl -fsSL "$DOVE?v=$GITHUB_SHA-$i" 2>/dev/null)" = "$CHIAVE" ]; then echo "La chiave è online: $DOVE"; break; fi
+            echo "Aspetto revelhouse.it ($i/30)…"; sleep 10
+          done
+          INDIRIZZI=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's/<[^>]*>//g' | jq -R . | jq -sc .)
+          echo "Indirizzi: $(echo "$INDIRIZZI" | jq length)"
+          jq -nc --arg k "$CHIAVE" --arg d "$DOVE" --argjson u "$INDIRIZZI" '{host:"revelhouse.it",key:$k,keyLocation:$d,urlList:$u}' > /tmp/indexnow.json
+          CODICE=$(curl -s -o /tmp/risposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json)
+          echo "Risposta di IndexNow: $CODICE"; cat /tmp/risposta.txt; echo
+          case "$CODICE" in 200|202) echo "✅ Bing avvisato";; *) echo "⚠️ IndexNow ha risposto $CODICE (la pubblicazione va avanti lo stesso)";; esac
+
       - name: Costruisci la porta di trasloco (dist-porta/)
         if: env.FASE == 'porta'
         run: bash costruisci-porta.sh
