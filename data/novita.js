@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 488,
+    data: "30 novembre 2026",
+    titolo: "Calcio a Dischi: la rivincita si vede bene anche dagli amici",
+    descrizione: [
+      "⚽ Online, dopo la rivincita, il tiro si vede muovere anche sul telefono dell'amico e di chi guarda: prima si vedevano le pedine ferme e poi, di colpo, la palla al posto nuovo."
+    ]
+  },
+  {
     v: 487,
     data: "29 novembre 2026",
     titolo: "Mini Asta: ancora una partita, ancora un pacchetto",

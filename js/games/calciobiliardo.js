@@ -1633,6 +1633,9 @@
       return;
     }
     if (m.t === "vm" && m.vm) {
+      // una partita nuova (rivincita, "Nuova partita"): i tiri ricominciano da 1, quindi si riparte a contarli
+      // (prima restava il numero dell'ultimo tiro della partita prima e i tiri nuovi non si animavano più)
+      if (m.vm.partita !== S.partita) { S.partita = m.vm.partita; S.ultimoN = 0; }
       if (S.anim) S.attesa = m.vm;
       else { S.vm = m.vm; disegnaOnline(t, m.vm, cb); }
     } else if (m.t === "tiro" && m.n > S.ultimoN && UI && document.body.contains(UI.cv) && S.vm && S.vm.fase === "gioco") {

@@ -1,7 +1,7 @@
 // CALCIO BILIARDO A SQUADRE (26 nov 2026): 1 contro 1, 2 contro 1, 2 contro 2, persone e Bot come si vuole, il ⚡ passaggio.
 // Uso (dopo copione-prova.js, da una pagina qualsiasi del sito):
 //   await COPIONE.carica("calcio/squadre.js"); await COPIONE.prova("cq1")
-//   Edge invisibile: prova.js --porta 8981 --carica calcio/squadre.js --prova cq1,cq2,cq3,cq4,cq5 --rifai
+//   Edge invisibile: prova.js --porta 8981 --carica calcio/squadre.js --prova cq1,cq2,cq3,cq4,cq5,cr1,cr2 --rifai
 // cq1 Stesso telefono: Paky e Giulia contro due Bot (Giulia passa ai Lampone con la freccia, «＋ 🤖 Bot» due volte nei Ciano):
 //     6 pedine a squadra, chi tira va a giro (Paky, Bot, Giulia, Bot…), il passaggio rifà tirare lo stesso; i Bot tirano da soli.
 // cq2 Online in 3: Paky apre, entrano Giulia (Ciano) e Luca (Lampone); Luca passa ai Ciano con la sua freccia; l'host mette un
@@ -12,6 +12,9 @@
 // cq4 La Sala in 3: dal gioco «Calcio Biliardo in 3» la prima scelta è «👥 A squadre: giocate tutti»; nella saletta siedono tutti e
 //     tre (2 contro 1).
 // cq5 Le misure: la saletta in 4 su 360x640 e 412x915 (niente scorre) e il campo a squadre (le targhette con i due nomi).
+// cr1 Online in 2 + Bea che guarda: prima partita, Rivincita, seconda Rivincita, Giulia che ricarica; a ogni tiro su chi non
+//     tira la palla passa da tante posizioni (prima, dalla Rivincita l'ospite vedeva solo l'inizio e la fine del tiro).
+// cr2 Lo stesso in 2 contro 2, prima e dopo la Rivincita.
 // Profili finti, mai account veri.
 (function () {
   "use strict";
@@ -247,6 +250,96 @@
       esiti.push(n + " " + m[0] + "x" + m[1] + " ok");
     }
     return esiti.join(" · ") || "ok";
+  } });
+
+  // ---------- cr1: dopo la Rivincita il tiro si vede muovere anche sui telefoni degli altri ----------
+  // (30 nov 2026, trovato dal proprietario su due Android: dalla rivincita l'ospite vedeva la palla ferma e poi di colpo al
+  //  posto nuovo. I tiri della partita nuova ricominciano da 1 e l'ospite li scartava come già visti.)
+  // Online: Paky apre, Giulia gioca, Bea guarda col link. Prima partita, Rivincita, seconda Rivincita, poi Giulia ricarica.
+  // A ogni tiro, su Giulia e Bea la palla deve passare da tante posizioni diverse mentre il tiro corre.
+  // Anche in 2 contro 2 (Luca con Paky, Marco con Giulia) dopo la Rivincita.
+  function spiaTiro(w) {   // guarda il campo mentre il tiro corre: quante posizioni diverse vede
+    var o = { pos: {}, n: 0, ferma: false };
+    o.t = setInterval(function () {
+      var u = w.__CB && w.__CB.ui; if (!u || !u.anim || !u.anim.s) return;
+      var k = u.anim.s.x.map(function (x, i) { return Math.round(x * 1000) + "," + Math.round(u.anim.s.y[i] * 1000); }).join(";");   // (la pedina tirata e quello che tocca: non sempre la palla)
+      if (!o.pos[k]) { o.pos[k] = 1; o.n++; }
+    }, 25);
+    o.fine = function () { clearInterval(o.t); return o.n; };
+    return o;
+  }
+  // si gioca fino alla fine: a ogni tiro (anche dei Bot) si guarda la palla su chi non tira
+  async function giocaGuardando(C, nomi, guardano, etichetta) {
+    var fino = Date.now() + 150000, ultimo = -1, rapporto = [];
+    while (Date.now() < fino && vm(C).fase !== "fine" && rapporto.length < 6) {
+      var v = vm(C);
+      if (v.fase === "gioco" && v.stato === "mira" && v.n !== ultimo && v.st) {
+        var p = oraTira(v); if (!p) { await W.dorme(150); continue; }
+        ultimo = v.n;
+        await W.dorme(300);
+        var spie = guardano.map(function (n) { return { n: n, s: spiaTiro(W.finestra(n)) }; });
+        if (!p.bot && !p.andato) {
+          var w = W.finestra(p.nome), t = tiroDa(w, { x: v.st.x, y: v.st.y }, v.turno, v.solo);
+          w.__CB.ui.cb.onTiro(t.i, t.vx, t.vy);
+        }
+        await W.aspetta(function () { var x = vm(C); return x.n !== ultimo || x.fase === "fine"; }, 35000);
+        await W.dorme(200);
+        spie.forEach(function (x) {
+          if (x.n === p.nome) return x.s.fine();
+          var n = x.s.fine();
+          if (n < 6) no(etichetta + ", tiro " + v.n + " di " + p.nome + ": su " + x.n + " il tiro non si muove (" + n + " posizioni)");
+        });
+        rapporto.push(p.nome + ":" + guardano.filter(function (n) { return n !== p.nome; }).join("+"));
+        continue;
+      }
+      await W.dorme(150);
+    }
+    return rapporto;
+  }
+  async function rivincita(P, C, nomi) {
+    if (vm(C).fase !== "fine") await gioca(C, nomi);   // (si finisce la partita: fino al gol)
+    if (!await W.aspetta(function () { return vm(C).fase === "fine"; }, 30000)) no("la partita non finisce");
+    await W.dorme(900);
+    if (!await W.aspetta(function () { return W.clicca(P, /Rivincita|Nuova partita/); }, 8000)) no("non trovo «Rivincita» né «Nuova partita» («" + T(P).slice(0, 80) + "»)");
+    if (!await W.aspetta(function () { return vm(C).fase === "lobby"; }, 8000)) no("la Rivincita non torna in saletta");
+    await W.dorme(600);
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go"); }, 10000)) no("dopo la Rivincita non trovo «Comincia»");
+    if (!await W.aspetta(function () { return vm(C).fase === "gioco"; }, 12000)) no("la partita della Rivincita non parte");
+  }
+  aggiungi("cr1", { nome: "Calcio online: dopo la Rivincita il tiro si vede muovere anche sul telefono dell'amico e di chi guarda", fai: async function () {
+    var P = await tel("Paky", { x: 0 }), C = await apriStanza(P);
+    await tel("Giulia", { x: 185, hash: "gioco=calciobiliardo&stanza=" + C });
+    if (!await W.aspetta(function () { return (vm(C).players || []).length === 2; }, 8000)) no("Giulia non entra");
+    await tel("Bea", { x: 370, hash: "gioco=calciobiliardo&stanza=" + C + "&guarda=1" });
+    await W.dorme(800);
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go"); }, 8000)) no("non trovo «Comincia»");
+    if (!await W.aspetta(function () { return vm(C).fase === "gioco"; }, 12000)) no("la partita non parte");
+    var esiti = [];
+    var g = ["Paky", "Giulia"], chi = ["Paky", "Giulia", "Bea"], NOMI = chi;
+    esiti.push("1ª " + (await giocaGuardando(C, g, chi, "prima partita")).length + " tiri");
+    await rivincita(P, C, NOMI);
+    esiti.push("rivincita " + (await giocaGuardando(C, g, chi, "dopo la Rivincita")).length + " tiri");
+    await rivincita(P, C, NOMI);
+    esiti.push("2ª rivincita " + (await giocaGuardando(C, g, chi, "dopo la seconda Rivincita")).length + " tiri");
+    // Giulia ricarica la pagina dopo la rivincita
+    await rivincita(P, C, NOMI);
+    await W.ricarica("Giulia");
+    if (!await W.aspetta(function () { var w = W.finestra("Giulia"); return w && w.__CB && w.__CB.ui && w.document.body.contains(w.__CB.ui.cv); }, 15000)) no("Giulia ricaricata non torna in partita");
+    esiti.push("dopo la ricarica " + (await giocaGuardando(C, g, chi, "Giulia ricaricata")).length + " tiri");
+    [P, W.finestra("Giulia"), W.finestra("Bea")].forEach(function (w, k) { var e = errori(w); if (e.length) no(chi[k] + ", errori: " + e[0]); });
+    return esiti.join(" · ");
+  } });
+  aggiungi("cr2", { nome: "Calcio online 2 contro 2: dopo la Rivincita il tiro si vede muovere su tutti i telefoni", fai: async function () {
+    var P = await tel("Paky", { x: 0 }), C = await apriStanza(P), chi = ["Giulia", "Luca", "Marco"];
+    for (var i = 0; i < chi.length; i++) await tel(chi[i], { x: 140 * (i + 1), hash: "gioco=calciobiliardo&stanza=" + C });
+    if (!await W.aspetta(function () { return (vm(C).players || []).length === 4; }, 10000)) no("non entrano tutti");
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go"); }, 8000)) no("non trovo «Comincia»");
+    if (!await W.aspetta(function () { return vm(C).fase === "gioco"; }, 12000)) no("la partita non parte");
+    var tutti = ["Paky"].concat(chi), NOMI = tutti, esiti = [];
+    esiti.push("1ª " + (await giocaGuardando(C, tutti, tutti, "prima partita")).length + " tiri");
+    await rivincita(P, C, NOMI);
+    esiti.push("rivincita " + (await giocaGuardando(C, tutti, tutti, "dopo la Rivincita")).length + " tiri");
+    return esiti.join(" · ");
   } });
 
   // ---------- le scene per le foto (D:\SG-calcio-prove\lab\foto-gioco.js): ognuna torna [[telefono, file, larghezza, altezza]] ----------
