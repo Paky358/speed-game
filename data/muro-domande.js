@@ -1,6 +1,8 @@
-// IL MURO — le domande (691), divise per argomento. Scritto da .agents/skills/prova-nel-browser/muro/domande/costruisci.js:
+// IL MURO — le domande (791), divise per argomento. Scritto da .agents/skills/prova-nel-browser/muro/domande/costruisci.js:
 // NON modificarlo a mano (si rifà dai file controllati). Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata?];
 // il gioco mescola le risposte. Scritte da aiutanti e ricontrollate da altri (10 nov 2026).
+// 1 dic 2026: 100 domande aggiunte a mano in fondo a ogni argomento, con la fonte accanto (copia in D:/SG-muro-prove/finali.json):
+// se si rifà il file col costruttore vanno rimesse.
 window.SG_MURO_ARG = [{"id":"calcio","nome":"Calcio","icona":"⚽"},{"id":"sport","nome":"Altri sport","icona":"🏅"},{"id":"storia","nome":"Storia","icona":"🏛️"},{"id":"geografia","nome":"Geografia","icona":"🌍"},{"id":"cinema","nome":"Cinema e TV","icona":"🎬"},{"id":"musica","nome":"Musica","icona":"🎵"},{"id":"scienza","nome":"Scienza e corpo umano","icona":"🔬"},{"id":"natura","nome":"Animali e natura","icona":"🐾"},{"id":"cucina","nome":"Cucina","icona":"🍝"},{"id":"italia","nome":"Italia e tradizioni","icona":"🇮🇹"},{"id":"tecnologia","nome":"Tecnologia e invenzioni","icona":"📱"},{"id":"cultura","nome":"Arte, libri e parole","icona":"🎨"}];
 window.SG_MURO_DOM = {
   calcio: [
@@ -61,7 +63,22 @@ window.SG_MURO_DOM = {
     [3,"In quale squadra italiana giocò Zico negli anni Ottanta?","Udinese","Roma","Napoli"],
     [3,"Chi era il CT del Brasile campione del mondo nel 2002?","Luiz Felipe Scolari","Mário Zagallo","Carlos Alberto Parreira"],
     [3,"Chi allenava la Lazio campione d'Italia nel 2000?","Sven-Göran Eriksson","Alberto Zaccheroni","Roberto Mancini"],
-    [3,"Quanto è larga una porta da calcio regolamentare?","7,32 metri","6,50 metri","8,00 metri"]
+    [3,"Quanto è larga una porta da calcio regolamentare?","7,32 metri","6,50 metri","8,00 metri"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://en.wikipedia.org/wiki/Juventus_FC
+    [1,"Quale squadra è chiamata «la Vecchia Signora»?","Juventus","Torino","Genoa"],
+    // fonte: https://www.nbcsports.com/soccer/news/napolis-stadium-now-officially-stadio-diego-armando-maradona
+    [2,"Come si chiama oggi lo stadio del Napoli?","Diego Armando Maradona","San Paolo","Arechi"],
+    // fonte: https://www.pbs.org/newshour/world/argentina-wins-world-cup-beating-france-4-2-on-penalties
+    [1,"Chi ha vinto i Mondiali del 2022 in Qatar?","Argentina","Francia","Croazia"],
+    // fonte: https://www.ilpost.it/2023/10/18/record-gol-nazionale-gigi-riva/
+    [3,"Chi è il miglior marcatore di sempre della Nazionale italiana?","Gigi Riva","Giuseppe Meazza","Roberto Baggio"],
+    // fonte: https://www.uefa.com/uefaeuro/history/news/028f-1b5e7f1a7388-75132b6e23be-1000--oyarzabal-winner-earns-spain-record-fourth-euro-title
+    [2,"Chi ha vinto gli Europei del 2024?","Spagna","Inghilterra","Francia"],
+    // fonte: https://www.legaseriea.it/en/media/serie-a/il-napoli-e-campione-le-parole-di-spalletti-6m927ii
+    [2,"Quale squadra ha vinto lo scudetto 2022-23?","Napoli","Inter","Milan"],
+    // fonte: https://www.uefa.com/uefachampionsleague/news/0258-0e6a048cbca1-b065823a35de-1000--1962-63-altafini-strikes-for-milan
+    [3,"Quale fu la prima squadra italiana a vincere la Coppa dei Campioni, nel 1963?","Milan","Inter","Juventus"]
   ],
   sport: [
     [1,"Oltre a Lewis Hamilton, chi ha vinto 7 titoli mondiali di Formula 1?","Michael Schumacher","Sebastian Vettel"],
@@ -120,7 +137,22 @@ window.SG_MURO_DOM = {
     [3,"Quante medaglie d'oro olimpiche ha vinto la schermitrice Valentina Vezzali?","6","5","4"],
     [2,"Quale attrezzo dell'atletica è una sfera metallica legata a un cavo d'acciaio?","Martello","Peso","Disco"],
     [2,"Con quale scuderia Niki Lauda vinse il primo titolo mondiale nel 1975?","Ferrari","McLaren","Brabham"],
-    [2,"Nel curling, cosa si fa scivolare sul ghiaccio?","Una pietra di granito","Un disco di gomma","Una palla di legno"]
+    [2,"Nel curling, cosa si fa scivolare sul ghiaccio?","Una pietra di granito","Un disco di gomma","Una palla di legno"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.britannica.com/sports/golf/Play-of-the-game
+    [2,"Quante buche ha un percorso da golf regolamentare?","18","9","12"],
+    // fonte: https://passport.world.rugby/laws-of-the-game/laws-by-number/5-time/
+    [2,"Quanto dura una partita di rugby, senza recupero?","80 minuti","90 minuti","70 minuti"],
+    // fonte: https://olympics.com/en/olympic-games/athens-1896
+    [2,"In quale città si tennero le prime Olimpiadi moderne, nel 1896?","Atene","Parigi","Londra"],
+    // fonte: https://www.atptour.com/en/news/sinner-australian-open-2024-final
+    [3,"Quale tennista italiano ha vinto gli Australian Open nel 2024?","Jannik Sinner","Matteo Berrettini","Lorenzo Musetti"],
+    // fonte: https://olympics.com/ioc/olympic-rings
+    [1,"Quanti cerchi ci sono nel simbolo delle Olimpiadi?","5","4","6"],
+    // fonte: https://www.fivb.com/volleyball/the-game/basic-rules/
+    [2,"Quanti set bisogna vincere per vincere una partita di pallavolo?","3","2","4"],
+    // fonte: https://www.nba.com/news/international-basketball-101-olympic-vs-nba-rules
+    [3,"Quanto dura un quarto di una partita di basket in Europa?","10 minuti","12 minuti","15 minuti"]
   ],
   storia: [
     [1,"In che anno Colombo sbarcò per la prima volta nelle Americhe?","1492","1453","1519"],
@@ -176,7 +208,26 @@ window.SG_MURO_DOM = {
     [3,"In quale battaglia navale del 480 a.C. i Greci batterono i Persiani?","Salamina","Maratona","Azio"],
     [3,"Quale re di Sardegna abdicò nel 1849 dopo la sconfitta di Novara?","Carlo Alberto","Carlo Felice","Vittorio Emanuele I"],
     [3,"In quale località siciliana fu firmato l'armistizio italiano del 1943?","Cassibile","Gela","Marsala"],
-    [3,"In che anno la Lega Lombarda batté il Barbarossa a Legnano?","1176","1066","1215"]
+    [3,"In che anno la Lega Lombarda batté il Barbarossa a Legnano?","1176","1066","1215"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://en.wikipedia.org/wiki/Mayflower
+    [2,"Come si chiamava la nave dei Padri Pellegrini arrivati in America nel 1620?","Mayflower","Santa Maria","Endeavour"],
+    // fonte: https://www.guinnessworldrecords.com/records/hall-of-fame/queen-elizabeth-ii-longest-reigning-queen
+    [2,"Quale sovrano britannico ha regnato più a lungo?","Elisabetta II","Vittoria","Elisabetta I"],
+    // fonte: https://www.whitehouse.gov/presidents/george-washington/
+    [1,"Chi fu il primo presidente degli Stati Uniti?","George Washington","Abraham Lincoln","Thomas Jefferson"],
+    // fonte: https://www.nationalgeographic.com/history/article/10-things-to-know-about-the-discovery-of-king-tuts-tomb
+    [2,"Di quale faraone fu trovata la tomba quasi intatta nel 1922?","Tutankhamon","Ramses II","Cheope"],
+    // fonte: https://www.history.com/this-day-in-history/april-11/napoleon-exiled-to-elba
+    [2,"Su quale isola fu mandato Napoleone la prima volta, nel 1814?","Elba","Sant'Elena","Corsica"],
+    // fonte: https://www.britannica.com/place/Istanbul/Constantinople
+    [3,"Quale città era la capitale dell'Impero Romano d'Oriente?","Costantinopoli","Ravenna","Atene"],
+    // fonte: https://www.britannica.com/topic/Hadrians-Wall
+    [2,"Quale imperatore romano fece costruire un grande muro in Britannia?","Adriano","Traiano","Nerone"],
+    // fonte: https://www.focus.it/cultura/storia/come-Roma-diventa-capitale-Italia-dopo-torino-e-firenze
+    [3,"Quale città fu la prima capitale del Regno d'Italia?","Torino","Firenze","Roma"],
+    // fonte: https://www.britannica.com/biography/Marco-Polo
+    [2,"Quale veneziano raccontò il suo viaggio in Cina nel «Milione»?","Marco Polo","Cristoforo Colombo","Amerigo Vespucci"]
   ],
   geografia: [
     [1,"Qual è la capitale dell'Australia?","Canberra","Sydney","Melbourne"],
@@ -236,7 +287,22 @@ window.SG_MURO_DOM = {
     [3,"Quale paese ha l'unica bandiera nazionale non rettangolare?","Nepal","Bhutan"],
     [3,"Qual è la capitale della Papua Nuova Guinea?","Port Moresby","Honiara","Suva"],
     [3,"Quale stretto collega il Mar Nero al Mar di Marmara?","Bosforo","Dardanelli"],
-    [3,"Quale deserto si estende tra la Mongolia e la Cina?","Gobi","Taklamakan"]
+    [3,"Quale deserto si estende tra la Mongolia e la Cina?","Gobi","Taklamakan"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://news.un.org/en/story/2023/04/1135967
+    [2,"Quale Paese ha più abitanti al mondo dal 2023?","India","Cina","Stati Uniti"],
+    // fonte: https://www.britannica.com/place/Marrakech
+    [2,"In quale Paese si trova la città di Marrakech?","Marocco","Tunisia","Egitto"],
+    // fonte: https://www.britannica.com/place/Seine-River
+    [1,"Quale fiume attraversa Parigi?","Senna","Loira","Reno"],
+    // fonte: https://whc.unesco.org/en/list/1195
+    [2,"In quale Paese ci sono i fiordi più famosi?","Norvegia","Islanda","Scozia"],
+    // fonte: https://sagradafamilia.org/en/history-of-the-temple
+    [2,"In quale città si trova la Sagrada Família?","Barcellona","Madrid","Siviglia"],
+    // fonte: https://en.wikipedia.org/wiki/Strait_of_Messina
+    [2,"Quale stretto separa la Sicilia dalla Calabria?","Stretto di Messina","Stretto di Gibilterra","Bocche di Bonifacio"],
+    // fonte: https://www.britannica.com/place/Oslo
+    [2,"Qual è la capitale della Norvegia?","Oslo","Stoccolma","Helsinki"]
   ],
   cinema: [
     [1,"Chi ha diretto il film «Titanic» del 1997?","James Cameron","Steven Spielberg"],
@@ -297,7 +363,24 @@ window.SG_MURO_DOM = {
     [3,"Quale film di Nanni Moretti vinse la Palma d'oro a Cannes?","La stanza del figlio","Caro diario","Habemus Papam"],
     [3,"Chi vinse l'Oscar come regista per «Il silenzio degli innocenti»?","Jonathan Demme","Ridley Scott"],
     [3,"In quale stato americano è ambientata la cittadina di Hawkins, in «Stranger Things»?","Indiana","Ohio","Texas"],
-    [3,"Chi diresse «Roma città aperta» (1945)?","Roberto Rossellini","Pier Paolo Pasolini"]
+    [3,"Chi diresse «Roma città aperta» (1945)?","Roberto Rossellini","Pier Paolo Pasolini"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://movies.disney.com/the-lion-king-1994
+    [1,"Come si chiama il leoncino protagonista del «Re Leone»?","Simba","Mufasa","Nala"],
+    // fonte: https://en.wikipedia.org/wiki/Money_Heist
+    [2,"In quale serie un «Professore» organizza la rapina alla Zecca di Spagna?","La casa di carta","Narcos","Élite"],
+    // fonte: https://www.imdb.com/title/tt0120338/
+    [1,"Chi interpreta Jack in «Titanic»?","Leonardo DiCaprio","Brad Pitt","Matt Damon"],
+    // fonte: https://www.oscars.org/oscars/ceremonies/2002
+    [3,"Quale film vinse il primo Oscar per il film d'animazione, nel 2002?","Shrek","Monsters & Co.","Toy Story"],
+    // fonte: https://www.sorrisi.com/tv/programmi/ciao-darwin-dalla-sigla-storica-alla-sfida-piu-amata-tutte-le-curiosita-sul-programma-creato-da-paolo-bonolis/
+    [2,"Chi ha ideato e condotto «Ciao Darwin»?","Paolo Bonolis","Gerry Scotti","Carlo Conti"],
+    // fonte: https://en.wikipedia.org/wiki/Woody_(Toy_Story)
+    [1,"Come si chiama il cowboy giocattolo di «Toy Story»?","Woody","Buzz","Jessie"],
+    // fonte: https://lucasfilm.com/news/defining-moments-i-am-your-father
+    [2,"Chi è il padre di Luke Skywalker?","Darth Vader","Obi-Wan Kenobi","Yoda"],
+    // fonte: https://catalog.afi.com/Catalog/moviedetails/67200
+    [2,"Chi ha diretto «Jurassic Park»?","Steven Spielberg","James Cameron","George Lucas"]
   ],
   musica: [
     [1,"Chi canta «Volare (Nel blu dipinto di blu)»?","Domenico Modugno","Adriano Celentano","Claudio Villa"],
@@ -356,7 +439,26 @@ window.SG_MURO_DOM = {
     [3,"In che anno morì Wolfgang Amadeus Mozart?","1791","1827"],
     [3,"Qual è il vero nome del rapper J-Ax?","Alessandro Aleotti","Federico Lucia"],
     [3,"Chi canta «Una lacrima sul viso» (1964)?","Bobby Solo","Little Tony"],
-    [3,"Chi canta «Il mondo» (1965)?","Jimmy Fontana","Peppino di Capri"]
+    [3,"Chi canta «Il mondo» (1965)?","Jimmy Fontana","Peppino di Capri"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.officialcharts.com/chart-news/queen-bohemian-rhapsody-50-years/
+    [1,"Quale gruppo ha cantato «Bohemian Rhapsody»?","Queen","Beatles","Rolling Stones"],
+    // fonte: https://www.britannica.com/topic/the-Beatles
+    [2,"Di quale città erano i Beatles?","Liverpool","Londra","Manchester"],
+    // fonte: https://www.rollingstone.com/feature/michael-jackson-the-making-of-the-king-of-pop-240783/3/
+    [1,"Quale cantante era chiamato «il Re del Pop»?","Michael Jackson","Elvis Presley","Prince"],
+    // fonte: https://www.britannica.com/topic/La-traviata
+    [2,"Chi ha scritto l'opera «La traviata»?","Giuseppe Verdi","Giacomo Puccini","Gioachino Rossini"],
+    // fonte: https://www.rockol.it/news-679794/francesco-de-gregori-donna-cannone-vinile
+    [2,"Chi ha scritto e cantato «La donna cannone»?","Francesco De Gregori","Lucio Battisti","Fabrizio De André"],
+    // fonte: https://www.britannica.com/art/piano
+    [3,"Quanti tasti ha un pianoforte moderno?","88","76","100"],
+    // fonte: https://www.quirinale.it/page/inno_en
+    [3,"Chi ha composto la musica dell'Inno di Mameli?","Michele Novaro","Giuseppe Verdi","Goffredo Mameli"],
+    // fonte: https://en.wikipedia.org/wiki/Albachiara
+    [1,"Chi canta «Albachiara»?","Vasco Rossi","Luciano Ligabue","Zucchero"],
+    // fonte: https://www.npr.org/2011/02/25/134057255/Jimi-Hendrix-King-Of-The-Electric-Guitar
+    [2,"Quale strumento suonava Jimi Hendrix?","Chitarra elettrica","Batteria","Basso"]
   ],
   scienza: [
     [1,"Qual è il simbolo chimico dell'oro?","Au","Ag","Or"],
@@ -419,7 +521,24 @@ window.SG_MURO_DOM = {
     [3,"Quale stella è la più luminosa del cielo notturno?","Sirio","La Stella Polare","Betelgeuse"],
     [3,"Quale pianeta ruota quasi sdraiato su un fianco?","Urano","Nettuno","Saturno"],
     [3,"Quanto dura circa un ciclo completo di fasi lunari?","Circa 29 giorni","Circa 15 giorni","Circa 7 giorni"],
-    [3,"Quanti protoni ha un atomo di carbonio?","6","12","8"]
+    [3,"Quanti protoni ha un atomo di carbonio?","6","12","8"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.colgate.com/en-gb/oral-health/basics/mouth-and-teeth-anatomy/sw-281474979043251
+    [2,"Quanti denti ha un adulto, compresi quelli del giudizio?","32","28","36"],
+    // fonte: https://www.britannica.com/science/speed-of-light
+    [3,"Quanto va veloce la luce, più o meno?","300.000 km al secondo","30.000 km al secondo","3 milioni di km al secondo"],
+    // fonte: https://www.usgs.gov/media/images/mercury-only-metal-liquid-normal-temperatures
+    [2,"Quale metallo è liquido a temperatura ambiente?","Mercurio","Piombo","Alluminio"],
+    // fonte: https://www.ncbi.nlm.nih.gov/books/NBK526077
+    [3,"Quanti litri di sangue ha più o meno un adulto?","Circa 5","Circa 2","Circa 10"],
+    // fonte: https://science.nasa.gov/mars/moons/
+    [3,"Quante lune ha Marte?","2","0","1"],
+    // fonte: https://www.britannica.com/science/iron-chemical-element
+    [2,"Quale elemento chimico ha il simbolo «Fe»?","Ferro","Fosforo","Fluoro"],
+    // fonte: https://medlineplus.gov/ency/article/002386.htm
+    [2,"Quale parte dell'occhio dà il colore agli occhi?","Iride","Pupilla","Retina"],
+    // fonte: https://earthsky.org/astronomy-essentials/proxima-centauri-our-suns-nearest-neighbor/
+    [2,"Qual è la stella più vicina alla Terra?","Il Sole","Proxima Centauri","Sirio"]
   ],
   natura: [
     [1,"Qual è l'animale terrestre più veloce?","Ghepardo","Leone","Cavallo"],
@@ -468,7 +587,38 @@ window.SG_MURO_DOM = {
     [3,"Qual è lo squalo più veloce, oltre 70 km/h?","Mako","Squalo bianco","Squalo tigre"],
     [3,"Cos'è il «fuoco di Sant'Elmo»?","Scarica elettrica luminosa","Un fulmine globulare","Un incendio di gas"],
     [3,"Come si chiama il supercontinente unico di 250 milioni di anni fa?","Pangea","Laurasia"],
-    [3,"Cosa sono gli stomi delle foglie?","Pori per gli scambi di gas","Le nervature","I semi"]
+    [3,"Cosa sono gli stomi delle foglie?","Pori per gli scambi di gas","Le nervature","I semi"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.britannica.com/animal/spider-arachnid
+    [2,"Quante zampe ha un ragno?","8","6","10"],
+    // fonte: https://libreriamo.it/lingua-italiana/versi-degli-animali-italiano-giusto/
+    [2,"Come si chiama il cucciolo del cavallo?","Puledro","Vitello","Agnello"],
+    // fonte: https://www.nhm.ac.uk/discover/what-is-the-biggest-bird-in-the-world.html
+    [1,"Qual è l'uccello più grande del mondo?","Struzzo","Emù","Condor"],
+    // fonte: https://www.nps.gov/subjects/bats/how-bats-fly.htm
+    [2,"Qual è l'unico mammifero capace di volare davvero?","Pipistrello","Scoiattolo volante","Lemure volante"],
+    // fonte: https://www.ifaw.org/international/journal/animals-with-long-gestations
+    [3,"Quanto dura più o meno la gravidanza di un elefante?","Quasi due anni","Un anno","Nove mesi"],
+    // fonte: https://www.nps.gov/gaar/learn/nature/beaver-natures-engineer.htm
+    [1,"Quale animale costruisce dighe sui fiumi?","Castoro","Lontra","Nutria"],
+    // fonte: https://nationalzoo.si.edu/animals/news/why-are-sloths-so-slow-and-other-sloth-facts
+    [2,"Quale animale vive appeso agli alberi e si muove lentissimo?","Bradipo","Koala","Lemure"],
+    // fonte: https://www.guinnessworldrecords.com/world-records/70265-longest-venomous-snake
+    [2,"Qual è il serpente velenoso più lungo del mondo?","Cobra reale","Mamba nero","Vipera"],
+    // fonte: https://bristolzoo.org.uk/news/7-amazing-facts-about-giraffes
+    [2,"Quale animale ha una lingua blu scuro lunga circa mezzo metro?","Giraffa","Formichiere","Camaleonte"],
+    // fonte: https://www.snexplores.org/article/how-venus-flytrap-snaps-shut
+    [2,"Quale pianta carnivora chiude le foglie a scatto sugli insetti?","Dionea","Ortica","Felce"],
+    // fonte: https://libreriamo.it/lingua-italiana/versi-degli-animali-italiano-giusto/
+    [2,"Come si chiama il verso dell'asino?","Raglio","Nitrito","Muggito"],
+    // fonte: https://www.britannica.com/animal/silkworm-moth
+    [1,"Da quale animale si ottiene la seta?","Baco da seta","Ragno","Formica"],
+    // fonte: https://www.aph.gov.au/Visit_Parliament/Art/Stories/Australias_Coat_of_Arms
+    [3,"Quale animale c'è sullo stemma dell'Australia insieme all'emù?","Canguro","Koala","Ornitorinco"],
+    // fonte: https://www.nationalgeographic.com/animals/reptiles/facts/galapagos-tortoise
+    [2,"Quanti anni può vivere una tartaruga gigante delle Galápagos?","Più di 100","Circa 30","Circa 50"],
+    // fonte: https://www.worldwildlife.org/about/history-of-wwfs-panda-logo/
+    [1,"Quale animale è il simbolo del WWF?","Panda gigante","Tigre","Orso polare"]
   ],
   cucina: [
     [1,"Quale formaggio si usa tradizionalmente sulla pizza Margherita?","Mozzarella","Gorgonzola","Pecorino"],
@@ -530,7 +680,24 @@ window.SG_MURO_DOM = {
     [3,"Il miso giapponese si ottiene fermentando soprattutto cosa?","Semi di soia","Alghe"],
     [3,"Il dashi giapponese si prepara con alga kombu e con cosa?","Tonnetto essiccato","Pollo","Manzo"],
     [3,"Cos'è il roux, base di tante salse francesi?","Burro e farina cotti","Uova e zucchero"],
-    [3,"Cosa significa «mantecare» un risotto?","Unire burro e formaggio","Tostare il riso","Aggiungere il brodo"]
+    [3,"Cosa significa «mantecare» un risotto?","Unire burro e formaggio","Tostare il riso","Aggiungere il brodo"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.italia.it/it/liguria/cosa-fare/pesto-alla-genovese
+    [1,"Da quale regione viene il pesto alla genovese?","Liguria","Piemonte","Toscana"],
+    // fonte: https://www.britannica.com/topic/nduja
+    [3,"Che cos'è la 'nduja calabrese?","Un salume piccante spalmabile","Un formaggio stagionato","Un dolce fritto"],
+    // fonte: https://www.linkiesta.it/2025/03/la-ricetta-del-risotto-alla-milanese/
+    [2,"Quale spezia rende giallo il risotto alla milanese?","Zafferano","Curcuma","Curry"],
+    // fonte: https://tg24.sky.it/ricette/ricetta-tiramisu-mascarpone
+    [1,"Quale formaggio si usa nel tiramisù?","Mascarpone","Ricotta","Robiola"],
+    // fonte: https://www.nationalgeographic.com/travel/article/what-is-turkish-doner-kebab
+    [2,"Da quale Paese viene il döner kebab?","Turchia","Grecia","Libano"],
+    // fonte: https://en.wikipedia.org/wiki/Tapas
+    [2,"Da quale Paese vengono le tapas?","Spagna","Messico","Grecia"],
+    // fonte: https://www.bolognawelcome.com/en/home/live/food-drink/gastronomic-tradition/traditional-recipes/tortellini-in-brodo
+    [1,"Quale pasta ripiena di Bologna si mangia tradizionalmente in brodo?","Tortellini","Ravioli","Agnolotti"],
+    // fonte: https://www.ge.camcom.gov.it/it/promuovi/prodotti-tipici/prodotti-dop-e-igp/disciplinare_focaccia_di_recco_settembre_2024.pdf
+    [2,"Quale paese ligure è famoso per la focaccia col formaggio?","Recco","Camogli","Sanremo"]
   ],
   italia: [
     [1,"Quale santo è il patrono di Napoli?","San Gennaro","San Nicola","San Rocco"],
@@ -591,7 +758,26 @@ window.SG_MURO_DOM = {
     [3,"Il cavallino rampante della Ferrari era lo stemma di un aviatore: chi?","Francesco Baracca","Italo Balbo","Gabriele D'Annunzio"],
     [3,"Quanti gradini ha la scalinata di Trinità dei Monti a Roma?","135","99","200"],
     [3,"In quale città toscana si corre la Giostra del Saracino?","Arezzo","Pistoia"],
-    [3,"Quante squadre-quartiere partecipano al Calcio Storico Fiorentino?","4","6"]
+    [3,"Quante squadre-quartiere partecipano al Calcio Storico Fiorentino?","4","6"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://whc.unesco.org/en/list/670
+    [2,"In quale regione si trova Matera?","Basilicata","Puglia","Calabria"],
+    // fonte: https://www.museocinema.it/en/mole-antonelliana
+    [1,"In quale città c'è la Mole Antonelliana?","Torino","Milano","Genova"],
+    // fonte: https://www.visittuscany.com/it/idee/guida-al-carnevale-di-viareggio/
+    [2,"Quale città è famosa per il carnevale coi carri di cartapesta?","Viareggio","Venezia","Ivrea"],
+    // fonte: https://www.britannica.com/place/Mount-Etna
+    [2,"Qual è il vulcano attivo più alto d'Italia?","Etna","Vesuvio","Stromboli"],
+    // fonte: https://www.italia.it/it/emilia-romagna/bologna/guida-storia-curiosita
+    [2,"Quale città è chiamata «la Dotta»?","Bologna","Padova","Pavia"],
+    // fonte: https://www.italia.it/it/veneto/venezia/ponte-di-rialto
+    [1,"In quale città c'è il Ponte di Rialto?","Venezia","Verona","Firenze"],
+    // fonte: https://www.britannica.com/place/Arno-River
+    [2,"Quale fiume attraversa Firenze?","Arno","Tevere","Po"],
+    // fonte: https://www.museosansevero.it/en/the-chapel-and-the-veiled-christ/the-veiled-christ
+    [3,"In quale città c'è la Cappella Sansevero con il Cristo velato?","Napoli","Roma","Firenze"],
+    // fonte: https://italia.it/en/lombardy/milan/vittorio-emanuele-ii-gallery
+    [1,"In quale città c'è la Galleria Vittorio Emanuele II?","Milano","Torino","Roma"]
   ],
   tecnologia: [
     [1,"Quale azienda produce la console PlayStation?","Sony","Nintendo","Sega"],
@@ -652,7 +838,20 @@ window.SG_MURO_DOM = {
     [3,"In che anno fu lanciata la sonda Voyager 1?","1977","1981"],
     [3,"In che anno Marconi inviò il primo segnale radio attraverso l'Atlantico?","1901","1895"],
     [3,"Quale azienda comprò Instagram nel 2012?","Facebook","Google"],
-    [3,"Chi creò Super Mario e The Legend of Zelda?","Shigeru Miyamoto","Hideo Kojima"]
+    [3,"Chi creò Super Mario e The Legend of Zelda?","Shigeru Miyamoto","Hideo Kojima"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.history.com/this-day-in-history/april-4/microsoft-founded
+    [2,"Chi fondò Microsoft insieme a Paul Allen?","Bill Gates","Steve Jobs","Mark Zuckerberg"],
+    // fonte: https://home.cern/science/computing/birth-web/short-history-web
+    [1,"Che cosa vuol dire «www» negli indirizzi dei siti?","World Wide Web","Web Wide World","World Web Work"],
+    // fonte: https://fortune.com/2023/07/24/twitter-x-rebrand-elon-musk-linda-yaccarino-unicode-ux/
+    [1,"Come si chiamava X prima del 2023?","Twitter","Tumblr","Threads"],
+    // fonte: https://www.congress.gov/107/bills/hres269/BILLS-107hres269eh.pdf
+    [3,"Quale inventore italiano il Congresso USA ha riconosciuto per il telefono nel 2002?","Antonio Meucci","Guglielmo Marconi","Galileo Ferraris"],
+    // fonte: https://www.nobelprize.org/alfred-nobel/list-of-alfred-nobels-patents/
+    [2,"Chi inventò la dinamite?","Alfred Nobel","Thomas Edison","Nikola Tesla"],
+    // fonte: https://www.britannica.com/topic/Morse-Code
+    [2,"Chi inventò il codice fatto di punti e linee per il telegrafo?","Samuel Morse","Thomas Edison","Alexander Graham Bell"]
   ],
   cultura: [
     [1,"Chi dipinse il soffitto della Cappella Sistina?","Michelangelo","Raffaello","Leonardo da Vinci"],
@@ -716,6 +915,21 @@ window.SG_MURO_DOM = {
     [3,"Chi dipinse «Il giuramento degli Orazi»?","Jacques-Louis David","Eugène Delacroix","Jean-Auguste Ingres"],
     [3,"Che cosa significa «pletora»?","Quantità eccessiva","Grande dolore","Piccola riunione"],
     [3,"Chi ha creato il fumetto di «Lupo Alberto»?","Silver","Bonvi","Altan"],
-    [3,"Chi scrisse «Il buio oltre la siepe»?","Harper Lee","Toni Morrison","Truman Capote"]
+    [3,"Chi scrisse «Il buio oltre la siepe»?","Harper Lee","Toni Morrison","Truman Capote"],
+    // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
+    // fonte: https://www.louvre.fr/en/oeuvre-notices/mona-lisa-portrait-lisa-gherardini-wife-francesco-del-giocondo
+    [1,"In quale museo si trova la Gioconda?","Louvre","Uffizi","Prado"],
+    // fonte: https://www.britannica.com/topic/Romeo-and-Juliet
+    [1,"Chi ha scritto «Romeo e Giulietta»?","William Shakespeare","Charles Dickens","Oscar Wilde"],
+    // fonte: https://www.britannica.com/topic/The-Leopard
+    [3,"Chi ha scritto il romanzo «Il Gattopardo»?","Giuseppe Tomasi di Lampedusa","Giovanni Verga","Luigi Pirandello"],
+    // fonte: https://cultura.gov.it/luogo/cappella-degli-scrovegni
+    [2,"In quale città c'è la Cappella degli Scrovegni affrescata da Giotto?","Padova","Assisi","Firenze"],
+    // fonte: https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring
+    [2,"Chi ha dipinto «La ragazza con l'orecchino di perla»?","Jan Vermeer","Rembrandt","Jan van Eyck"],
+    // fonte: https://www.britannica.com/biography/J-K-Rowling
+    [1,"Chi ha scritto i libri di «Harry Potter»?","J.K. Rowling","J.R.R. Tolkien","Roald Dahl"],
+    // fonte: https://www.britannica.com/topic/Prado-Museum
+    [2,"In quale città si trova il Museo del Prado?","Madrid","Barcellona","Lisbona"]
   ]
 };

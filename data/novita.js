@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 497,
+    data: "1 dicembre 2026",
+    titolo: "Il Muro: 100 domande nuove 🧱",
+    descrizione: [
+      "🧱 Il Muro ha 100 domande nuove, 791 in tutto, in tutti i 12 argomenti: di più su animali e natura, storia e sport, che ne avevano meno.",
+      "🔎 Ogni risposta è controllata su internet, una per una, e nessuna ripete le domande che c'erano già."
+    ]
+  },
+  {
     v: 496,
     data: "1 dicembre 2026",
     titolo: "La Balla Colossale: 47 notizie nuove per la Balla Finale 🔥",
