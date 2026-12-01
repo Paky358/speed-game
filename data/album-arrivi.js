@@ -7,5 +7,18 @@
 // scritti, in ordine di ruolo, numero di maglia e nome.
 // Forma: { "<stagione o oggi>": { "<Squadra>": ["C|Nome", …] } }
 window.SG_ALBUM_ARRIVI = {
-  oggi: {}
+  oggi: {
+    // 1 dic 2026: i calciatori entrati col listone del 1° dicembre
+    "Bologna": ["C|Odgaard","D|Darmian"],
+    "Cagliari": ["C|Fadera"],
+    "Fiorentina": ["D|Joao Mario"],
+    "Frosinone": ["C|Zerbin"],
+    "Juventus": ["D|Cabal"],
+    "Lazio": ["D|Leite"],
+    "Monza": ["P|Tornqvist"],
+    "Parma": ["C|Almqvist","C|Sierro"],
+    "Roma": ["C|De Roon"],
+    "Torino": ["C|Gineitis","D|Comert"],
+    "Udinese": ["D|Palma"]
+  }
 };

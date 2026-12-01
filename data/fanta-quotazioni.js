@@ -324,6 +324,21 @@ window.SG_FANTA_QUOTAZIONI = {
     "Liberali (Como)": 12,
     "Ghilardi (Roma)": 10,
     "Zeballos (Monza)": 8,
-    "Birligea (Frosinone)": 9
+    "Birligea (Frosinone)": 9,
+    // 1 dic 2026: entrano i calciatori del listone sopra la soglia dell’asta che giocano (il proprietario: «solo chi gioca»)
+    "Almqvist (Parma)": 7,
+    "Sierro (Parma)": 7,
+    "De Roon (Roma)": 6,
+    "Odgaard (Bologna)": 6,
+    "Fadera (Cagliari)": 6,
+    "Zerbin (Frosinone)": 6,
+    "Gineitis (Torino)": 6,
+    "Cabal (Juventus)": 7,
+    "Joao Mario (Fiorentina)": 6,
+    "Leite (Lazio)": 6,
+    "Darmian (Bologna)": 6,
+    "Comert (Torino)": 5,
+    "Palma (Udinese)": 5,
+    "Tornqvist (Monza)": 5
   }
 };

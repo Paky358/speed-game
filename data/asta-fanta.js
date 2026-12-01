@@ -27,8 +27,8 @@ window.SG_FANTA_CALCIATORI = {
     ],
     C: [
       "Gollini (Roma)", "Okoye (Udinese)", "Provedel (Inter)",
-      "De Gea (Fiorentina)", "Falcone (Lecce)", "Corvi (Parma)",
-      "Muric (Sassuolo)", "Thiam (Monza)"
+      "De Gea (Fiorentina)", "Falcone (Lecce)", "Tornqvist (Monza)",
+      "Corvi (Parma)", "Muric (Sassuolo)", "Thiam (Monza)"
     ]
   },
 
@@ -61,14 +61,16 @@ window.SG_FANTA_CALCIATORI = {
     C: [
       "Leysen F. (Sassuolo)", "Spence (Inter)", "Valeri (Parma)",
       "Valle (Como)", "Veiga D. (Lecce)", "Spinazzola (Napoli)",
-      "Monterisi (Frosinone)", "Scalvini (Atalanta)", "Ze Pedro (Cagliari)",
-      "Celik (Juventus)", "Stones (Inter)", "Sutalo J. (Lazio)",
-      "Vasquez (Genoa)", "Bellanova (Atalanta)", "Favasuli (Napoli)",
-      "Olivera (Napoli)", "Delprato (Parma)", "Kolasinac (Atalanta)",
-      "Lucumi (Juventus)", "Marin R. (Napoli)", "Mazzocchi (Venezia)",
-      "Mina (Cagliari)", "Cambiaso (Juventus)", "Cinquegrano (Sassuolo)",
-      "Fortini (Torino)", "Obert (Cagliari)", "Valdepenas (Fiorentina)",
-      "Vojvoda (Udinese)", "Zappacosta (Atalanta)", "Beukema (Napoli)"
+      "Cabal (Juventus)", "Monterisi (Frosinone)", "Scalvini (Atalanta)",
+      "Ze Pedro (Cagliari)", "Celik (Juventus)", "Stones (Inter)",
+      "Sutalo J. (Lazio)", "Vasquez (Genoa)", "Bellanova (Atalanta)",
+      "Favasuli (Napoli)", "Olivera (Napoli)", "Joao Mario (Fiorentina)",
+      "Leite (Lazio)", "Darmian (Bologna)", "Delprato (Parma)",
+      "Kolasinac (Atalanta)", "Lucumi (Juventus)", "Marin R. (Napoli)",
+      "Mazzocchi (Venezia)", "Mina (Cagliari)", "Cambiaso (Juventus)",
+      "Cinquegrano (Sassuolo)", "Fortini (Torino)", "Obert (Cagliari)",
+      "Valdepenas (Fiorentina)", "Vojvoda (Udinese)", "Zappacosta (Atalanta)",
+      "Beukema (Napoli)", "Comert (Torino)", "Palma (Udinese)"
     ],
     // X = SOLO IN CAMPO (10 nov 2026, il proprietario): fuori dall'asta per la quotazione bassa (da 4 in giù), ma giocano nella giornata
     // con la loro squadra, con faccia e numero. Il mazzo dell'asta pesca solo da A, B e C
@@ -124,8 +126,10 @@ window.SG_FANTA_CALCIATORI = {
       "Musah (Milan)", "Piotrowski (Udinese)", "Volpato (Sassuolo)",
       "Basic (Venezia)", "Fagioli (Fiorentina)", "Jones C. (Inter)",
       "Thorstvedt (Sassuolo)", "Mkhitaryan (Inter)", "Winks (Cagliari)",
-      "Rowe (Atalanta)", "Monteiro J. (Lecce)", "Ndour (Fiorentina)",
-      "Busio (Venezia)", "Locatelli (Juventus)"
+      "Rowe (Atalanta)", "Almqvist (Parma)", "Sierro (Parma)",
+      "Monteiro J. (Lecce)", "Ndour (Fiorentina)", "Busio (Venezia)",
+      "Locatelli (Juventus)", "De Roon (Roma)", "Odgaard (Bologna)",
+      "Fadera (Cagliari)", "Zerbin (Frosinone)", "Gineitis (Torino)"
     ],
     // X = SOLO IN CAMPO (10 nov 2026, il proprietario): fuori dall'asta per la quotazione bassa (da 5 in giù), ma giocano nella giornata
     // con la loro squadra, con faccia e numero. Il mazzo dell'asta pesca solo da A, B e C

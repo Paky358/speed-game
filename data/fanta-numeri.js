@@ -51,5 +51,7 @@ window.SG_FANTA_NUMERI = {
   // Venezia
   "Stankovic F. (Venezia)": 1, "Hainaut (Venezia)": 18, "Juan Jesus (Venezia)": 15, "Mazzocchi (Venezia)": 70, "Busio (Venezia)": 6, "Adams A. (Venezia)": 45, "Yeboah J. (Venezia)": 10, "Rrahmani Al. (Venezia)": 7,
   // 10 nov 2026: i nuovi del listone (due fonti d'accordo; Birligea 11 confermato dal proprietario)
-  "Perez K. (Venezia)": 71, "Basic (Venezia)": 26, "Fabbian (Parma)": 80, "Daffara (Parma)": 30, "Ehizibue (Genoa)": 3, "Alaba (Udinese)": 5, "Liberali (Como)": 30, "Ghilardi (Roma)": 87, "Zeballos (Monza)": 22, "Birligea (Frosinone)": 11
+  "Perez K. (Venezia)": 71, "Basic (Venezia)": 26, "Fabbian (Parma)": 80, "Daffara (Parma)": 30, "Ehizibue (Genoa)": 3, "Alaba (Udinese)": 5, "Liberali (Como)": 30, "Ghilardi (Roma)": 87, "Zeballos (Monza)": 22, "Birligea (Frosinone)": 11,
+  // 1 dic 2026: entrano i calciatori del listone nuovi (il proprietario: «solo chi gioca»)
+  "Almqvist (Parma)": 11, "Sierro (Parma)": 4, "De Roon (Roma)": 15, "Odgaard (Bologna)": 21, "Fadera (Cagliari)": 39, "Zerbin (Frosinone)": 24, "Gineitis (Torino)": 66, "Cabal (Juventus)": 32, "Leite (Lazio)": 2, "Darmian (Bologna)": 36, "Comert (Torino)": 5, "Palma (Udinese)": 16, "Tornqvist (Monza)": 1
 };

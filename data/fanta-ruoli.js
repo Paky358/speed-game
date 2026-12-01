@@ -49,4 +49,6 @@ window.SG_FANTA_RUOLI = {
   "Belghali (Torino)": "Dd;E", "Coco (Torino)": "Dc", "Comuzzo (Torino)": "Dc", "Fortini (Torino)": "E", "Ismajli (Torino)": "Dc",
   "Abankwah (Udinese)": "Dd;Dc", "Alaba (Udinese)": "Dc", "Kamara H. (Udinese)": "Ds;E", "Solet (Udinese)": "Dc", "Vojvoda (Udinese)": "Dd;E",
   "Hainaut (Venezia)": "Dd;E", "Juan Jesus (Venezia)": "Ds;Dc", "Mazzocchi (Venezia)": "Dd;Ds;E",
+  // 1 dic 2026: entrano i calciatori del listone nuovi (il proprietario: «solo chi gioca»)
+  "Almqvist (Parma)": "W;A", "Sierro (Parma)": "M;C", "De Roon (Roma)": "M;C", "Odgaard (Bologna)": "T", "Fadera (Cagliari)": "W", "Zerbin (Frosinone)": "W", "Gineitis (Torino)": "M;C", "Cabal (Juventus)": "B;Ds;E", "Joao Mario (Fiorentina)": "Dd;E", "Leite (Lazio)": "Dc", "Darmian (Bologna)": "B;Dd;E", "Comert (Torino)": "Dc", "Palma (Udinese)": "Dc"
 };

@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 494,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta del Fanta: 14 calciatori nuovi all'asta 🆕",
+    descrizione: [
+      "🆕 All'asta ci sono tutti quelli che hanno la quotazione per entrarci e giocano davvero: entrano Odgaard e Darmian (Bologna), Gineitis e Comert (Torino), Almqvist e Sierro (Parma), De Roon (Roma), Fadera (Cagliari), Zerbin (Frosinone), Cabal (Juventus), Joao Mario (Fiorentina), Leite (Lazio), Palma (Udinese) e il portiere Tornqvist (Monza).",
+      "👕 Ognuno col suo numero di maglia vero (Joao Mario per ora senza: le fonti non erano d'accordo), la sua altezza e il suo posto nell'album delle figurine."
+    ]
+  },
+  {
     v: 493,
     data: "1 dicembre 2026",
     titolo: "Mini Asta del Fanta: quotazioni aggiornate al listone di oggi ⚽",
