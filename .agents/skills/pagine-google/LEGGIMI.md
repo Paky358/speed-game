@@ -49,3 +49,10 @@ A ogni pubblicazione (con FASE `anche` o `porta`) il workflow `.github/workflows
 `sito/4e9e6294d93666fb03b3361a3a043939.txt` (si apre su revelhouse.it/4e9e6294d93666fb03b3361a3a043939.txt): NON cancellarla e non
 cambiarla senza cambiare anche il workflow. La risposta (200 o 202 = bene) si legge nelle note della pubblicazione su GitHub Actions («IndexNow: Bing avvisato: risposta 202…», si vedono anche senza entrare) e nel registro del passo «Avvisa Bing
 delle pagine»; se va male la pubblicazione va avanti lo stesso. Google NON usa IndexNow: per Google resta Search Console.
+
+## 🌐 «Online» nei titoli e chi arriva dal computer (1 dic 2026)
+- Ogni titolo ha «online» e la ricerca principale del gioco; le parole scelte e il perché sono in `parole-chiave.md` (qui accanto).
+- Sotto «▶ Gioca ora» la frase cambia da sola: sul telefono «Si apre subito sul telefono…», col mouse o lo schermo largo «Si gioca dal
+  browser, anche dal computer…» (`.gc-tel` / `.gc-pc` in pagine/giochi.css, senza JavaScript).
+- Le foto dell'app aperta dal computer (home, «Come giocate?», la Sala): scenario `pcf` in `pc-foto.js`, con
+  `prova-nel-browser/prezzo/difetti/foto.js <porta> <cartella> pcf ../pagine-google/pc-foto.js '{"dsf":1,"timeout":400}'`.

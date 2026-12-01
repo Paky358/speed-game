@@ -1,0 +1,40 @@
+# 🔎 Le parole che cerca la gente (1 dic 2026)
+
+Fonte: i suggerimenti di Google mentre si scrive (italiano, Italia), presi il 1 dic 2026 (una richiesta ogni mezzo secondo).
+Per ogni gioco: la ricerca principale (nel titolo, con «online») e quelle vicine (nella descrizione e nel testo, scritte in modo naturale).
+Regole: MAI i nomi protetti di giochi o programmi di altri (né nei titoli né nei testi, né in quello nascosto); niente parole a raffica;
+niente promesse false; gli indirizzi delle pagine NON cambiano.
+
+| Gioco | Principale | Vicine | Perché |
+|---|---|---|---|
+| Revel House (ingresso) | giochi da fare con gli amici online | party game online gratis · giochi per serate con amici · giochi online con amici telefono | le tre frasi più suggerite per chi cerca una serata, non un gioco preciso |
+| Tutti i giochi | giochi da fare con gli amici online | party game online · giochi per serate tra amici · giochi da fare online con amici a distanza | come sopra |
+| L'Infiltrato | gioco dell'impostore online | impostore gioco online con amici · gioco dell'impostore gratis · gioco dell'impostore regole | è la ricerca più forte di tutte; «impostore» solo come descrizione, il nome resta L'Infiltrato |
+| La Ruota Fortunata | gioco della ruota online | indovina la frase online · gioco della ruota con gli amici | il nome del programma TV non si può usare; «gioco della ruota online» è suggerito da solo |
+| Indovina il prezzo | indovina il prezzo online | gioco indovina il prezzo · quiz dei prezzi | è già il nome; i suggerimenti vanno su arte e case, la parte «con gli amici» ci distingue |
+| Mini Asta del Fanta | asta fantacalcio online | asta fantacalcio online gratis · simulatore asta fantacalcio | «fantacalcio» solo nel testo e nella descrizione, con la nota sul marchio; il titolo resta quello scelto (B) con «online» |
+| Parole in Codice | parole in codice online | gioco di parole a squadre online | la gente cerca il gioco in scatola col suo nome: non lo scriviamo |
+| Disegna e Indovina | disegna e indovina online | disegna e indovina gioco online · disegna e indovina la parola | è il nome ed è la frase cercata |
+| Linea del tempo | linea del tempo gioco online | indovina l'anno gioco · gioco in che anno è successo | suggerito così; «indovina l'anno» è vicino |
+| Stessa Lunghezza d'Onda | stessa lunghezza d'onda online | gioco per capire cosa pensano gli amici | il nome inglese dell'originale non si scrive |
+| La Balla Colossale | gioco delle bugie online | inventa la notizia falsa · chi mente meglio | nessuna frase fissa suggerita: descrizione semplice |
+| Memata | crea il meme online | gioco crea meme online · gioco meme con amici | «gioco crea meme online» è suggerito |
+| Una Vita Perfetta… Quasi | party game online | gioco pregi e difetti · gioco per serate con amici | la frase cercata contiene un marchio («red flag»): via anche dal testo |
+| Chi di Noi? | chi è più probabile che online | chi è più probabile che domande · gioco sugli amici | suggerito da Google |
+| Tutti d'Accordo | tutti d'accordo online | gioco della risposta più scontata · pensa come il gruppo | nessuna frase fissa: il nome nuovo dice già il gioco |
+| Nomi, Cose e Città | nomi cose città online | nomi cose città online con amici · in due · gratis | fortissimo, già nel titolo |
+| Una parola sola | una parola sola online | gioco degli indizi | poche ricerche: descrizione chiara |
+| La Patata Bollente | patata bollente gioco online | gioco della bomba · gioco di parole veloce | suggerito da Google |
+| Indovina il Paese | indovina il paese dal piatto | indovina il piatto · indovina il paese gioco | «dal cibo» e «dal piatto» sono suggeriti |
+| Il Muro | il muro gioco online | quiz a squadre online · gioco a squadre di domande | il nome del programma TV non si scrive |
+| L'Asta | gioco dell'asta online | asta con gli amici · gioco di carte all'asta | poche ricerche |
+| La Scalinata | gioco di bluff online | gioco dei numeri · gioco di intuito | poche ricerche |
+| Al Galoppo! | corsa dei cavalli online | corsa dei cavalli gioco online · gioco cavalli gratis | suggerito da Google; il nome viene dopo nel titolo |
+| Palla Matta | gioco dei pioli online | gioco della pallina che rimbalza | il nome dell'originale non si scrive |
+| Calcio a Dischi | calcio con le pedine online | gioco di calcio con le pedine | suggerito da Google |
+| Scopa · Scopa 2 contro 2 · Scopone | scopa / scopone online | con amici · gratis · a coppie · scientifico | cercatissimi, i titoli c'erano già |
+| Black Jack | blackjack online gratis | blackjack online gratis con amici · senza soldi | la gente scrive «blackjack» attaccato |
+| Poker | poker online con amici | poker online con amici gratis · senza soldi | suggerito da Google; le monete sono finte |
+| Tris · Tris Gigante | tris online | tris online per due · con amici · 2 player | suggerito da Google |
+| Quattro in Fila | quattro in fila online | gioco delle pedine in fila | il nome del gioco di Hasbro non si scrive |
+| Air Hockey | air hockey online | air hockey 2 player · gratis | suggerito da Google; nel testo resta chiaro che si gioca in due sullo stesso telefono |
