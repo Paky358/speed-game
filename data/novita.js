@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 495,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta: Odgaard gioca davanti nel Bologna ⚽",
+    descrizione: [
+      "⚽ Se hai comprato Odgaard, in campo gioca davanti, tra i trequartisti, e non più in mezzo al centrocampo.",
+      "🧩 Il Bologna in campo è più simile a quello vero: Orsolini e Cambiaghi dietro la punta."
+    ]
+  },
+  {
     v: 494,
     data: "1 dicembre 2026",
     titolo: "Mini Asta del Fanta: 14 calciatori nuovi all'asta 🆕",

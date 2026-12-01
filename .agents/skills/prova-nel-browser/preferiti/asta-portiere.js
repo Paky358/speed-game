@@ -143,6 +143,13 @@
     // nella linea d'attacco, gli esterni a tutta fascia sulle fasce (mai in mezzo alla difesa), l'attaccante più forte di punta; tutti diversi
     var linea = function (s, nomi) { var p = fuori.posti(s, true), t = fuori.titolari(s, p), n = fuori.modulo(s).linee.length, l = {}; p.forEach(function (o, i) { if (t[i]) l[t[i].nome] = o; }); return { l: l, n: n, t: t }; };
     var M1 = linea("Milan"); ["Pulisic", "Moreira"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li !== M1.n - 1) ko.push("il Milan: " + x + " non è nella linea d'attacco"); });
+    // ⚽ (1 dic 2026, il proprietario: Odgaard «facciamolo giocare bello in avanti») nel Bologna Orsolini e Cambiaghi dietro la punta; Odgaard non è titolare,
+    // ma un vostro centrocampista dell'elenco «davanti» va prima nei posti da centrocampista della linea d'attacco (in attacco e in difesa)
+    var B1 = linea("Bologna"); ["Orsolini", "Cambiaghi"].forEach(function (x) { if (!B1.l[x] || B1.l[x].li < B1.n - 2) ko.push("il Bologna: " + x + " non è dietro la punta"); });
+    if (fuori.modulo("Bologna").davanti.indexOf("Odgaard") < 0) ko.push("il Bologna: Odgaard non è nell'elenco di chi gioca davanti");
+    [true, false].forEach(function (att) { var p = fuori.posti("Bologna", att), n = fuori.modulo("Bologna").linee.length, o = fuori.ordine(p, "C", att, true), i0 = o[0];
+      if (!p[i0] || p[i0].ru !== "C" || !(p[i0].li >= n - 2)) ko.push("il Bologna" + (att ? " (attacca)" : " (difende)") + ": Odgaard comprato non va davanti");
+      var oN = fuori.ordine(p, "C", att); if (oN.filter(function (i) { return i !== "su"; }).length !== o.filter(function (i) { return i !== "su"; }).length) ko.push("il Bologna: con «davanti» i posti sono di più o di meno"); });
     var I1 = linea("Inter"); if (!I1.l["Dimarco"] || I1.l["Dimarco"].li !== 1 || Math.abs(I1.l["Dimarco"].y - 0.5) < 0.3) ko.push("l'Inter: Dimarco non è esterno sulla fascia");
     sq.forEach(function (s) { var T = linea(s).t, visti = {}; T.forEach(function (x) { if (!x) return; if (visti[x.k]) ko.push(s + ": " + x.nome + " in campo due volte"); visti[x.k] = 1; }); if (T.filter(Boolean).length !== 11) ko.push(s + ": in campo " + T.filter(Boolean).length + " titolari"); });
     if (ko.length) no(ko.slice(0, 6).join(" · ") + (ko.length > 6 ? " … (" + ko.length + ")" : ""));

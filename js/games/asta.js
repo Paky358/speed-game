@@ -8511,11 +8511,15 @@
     ord.sort(function (p, q) { return p.i - q.i; });
     return [{ x: base[0][0], y: base[0][1], gk: true, ru: "P" }].concat(ord.map(function (o) { return { x: o.x, y: o.y, ru: o.ru }; }));
   }
-  function ordineRuolo(posti, ruolo, att) {   // dove va un vostro calciatore che non c'entra: prima i posti del suo ruolo, poi i vicini; MAI un attaccante in difesa
-    var giro = { P: ["P"], D: ["D", "C", "A"], C: ["C", "A", "su", "D"], A: ["A", "su", "C"] }[ruolo] || ["C"], out = [];
+  function ordineRuolo(posti, ruolo, att, davanti) {   // dove va un vostro calciatore che non c'entra: prima i posti del suo ruolo, poi i vicini; MAI un attaccante in difesa
+    // ⚽ (1 dic 2026, il proprietario: Odgaard «facciamolo giocare bello in avanti») un vostro centrocampista che la sua squadra fa giocare DAVANTI
+    // (l'elenco di data/fanta-moduli.js) e non è titolare va prima nei posti da centrocampista della linea d'attacco, poi tra gli attaccanti, poi in mezzo
+    var nL = 0; posti.forEach(function (o) { if (o.li != null && o.li + 1 > nL) nL = o.li + 1; });
+    var avanti = function (o) { return o.li != null && (o.li === nL - 1 || (nL >= 4 && o.li === nL - 2)); };
+    var giro = { P: ["P"], D: ["D", "C", "A"], C: davanti ? ["Cav", "A", "C", "su", "D"] : ["C", "A", "su", "D"], A: ["A", "su", "C"] }[ruolo] || ["C"], out = [];
     giro.forEach(function (r) {
       if (r === "su") return out.push("su");
-      var l = []; posti.forEach(function (o, i) { if (o.ru === r) l.push(i); });
+      var l = []; posti.forEach(function (o, i) { if (r === "Cav" ? o.ru === "C" && avanti(o) : o.ru === r && out.indexOf(i) < 0) l.push(i); });
       if (r === "A") l.sort(function (p, q) { return att ? posti[q].x - posti[p].x : posti[p].x - posti[q].x; });   // (l'attaccante il più avanti possibile)
       if (r === "D") l.sort(function (p, q) { return att ? posti[p].x - posti[q].x : posti[q].x - posti[p].x; });   // (il difensore il più dietro possibile)
       out = out.concat(l);
@@ -9363,7 +9367,7 @@
         });
         (sc.noti || []).forEach(function (nt) {
           if (nt.sq !== q[0]) return;
-          var ord = ordineRuolo(posti, nt.ruolo, q[0] === "A"), o = null, i;
+          var ord = ordineRuolo(posti, nt.ruolo, q[0] === "A", nt.ruolo === "C" && !!sqQ && moduloDi(sqQ).davanti.map(normNome).indexOf(normNome(splitCalc(nt.k).nome)) >= 0), o = null, i;
           asse.forEach(function (t, j) { if (!o && t && t.k === nt.k && posti[j] && !posti[j].via && !posti[j].nome) o = posti[j]; });   // 👕 (un vostro titolare: al suo posto)
           for (i = 0; i < ord.length && !o; i++) {
             if (ord[i] === "su") {   // (i posti del suo ruolo sono presi: uno nuovo più avanti, lontano da tutti)
