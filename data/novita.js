@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 493,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta del Fanta: quotazioni aggiornate al listone di oggi ⚽",
+    descrizione: [
+      "📈 Le quotazioni dei calciatori sono quelle del listone di Fantacalcio.it di oggi: 231 sono cambiate, chi sta giocando bene vale di più, chi gioca poco di meno.",
+      "🔄 Chi è sceso troppo in basso non va più all'asta ma gioca ancora in campo con la sua squadra (come Dragusin, Colombo e Juan Jesus); chi è salito torna all'asta (Beukema, Bobcek, Elphege).",
+      "🎯 Ogni squadra ha sempre almeno un rigorista all'asta."
+    ]
+  },
+  {
     v: 492,
     data: "30 novembre 2026",
     titolo: "Indovina il Paese: 110 piatti e drink nuovi 🍹",
