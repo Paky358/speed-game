@@ -9,6 +9,34 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 495,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta: Odgaard gioca davanti nel Bologna ⚽",
+    descrizione: [
+      "⚽ Se hai comprato Odgaard, in campo gioca davanti, tra i trequartisti, e non più in mezzo al centrocampo.",
+      "🧩 Il Bologna in campo è più simile a quello vero: Orsolini e Cambiaghi dietro la punta."
+    ]
+  },
+  {
+    v: 494,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta del Fanta: 14 calciatori nuovi all'asta 🆕",
+    descrizione: [
+      "🆕 All'asta ci sono tutti quelli che hanno la quotazione per entrarci e giocano davvero: entrano Odgaard e Darmian (Bologna), Gineitis e Comert (Torino), Almqvist e Sierro (Parma), De Roon (Roma), Fadera (Cagliari), Zerbin (Frosinone), Cabal (Juventus), Joao Mario (Fiorentina), Leite (Lazio), Palma (Udinese) e il portiere Tornqvist (Monza).",
+      "👕 Ognuno col suo numero di maglia vero (Joao Mario per ora senza: le fonti non erano d'accordo), la sua altezza e il suo posto nell'album delle figurine."
+    ]
+  },
+  {
+    v: 493,
+    data: "1 dicembre 2026",
+    titolo: "Mini Asta del Fanta: quotazioni aggiornate al listone di oggi ⚽",
+    descrizione: [
+      "📈 Le quotazioni dei calciatori sono quelle del listone di Fantacalcio.it di oggi: 231 sono cambiate, chi sta giocando bene vale di più, chi gioca poco di meno.",
+      "🔄 Chi è sceso troppo in basso non va più all'asta ma gioca ancora in campo con la sua squadra (come Dragusin, Colombo e Juan Jesus); chi è salito torna all'asta (Beukema, Bobcek, Elphege).",
+      "🎯 Ogni squadra ha sempre almeno un rigorista all'asta."
+    ]
+  },
+  {
     v: 492,
     data: "30 novembre 2026",
     titolo: "Indovina il Paese: 110 piatti e drink nuovi 🍹",

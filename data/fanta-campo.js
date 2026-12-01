@@ -19,27 +19,27 @@ window.SG_FANTA_CAMPO = {
   aggiornati: "11 novembre 2026",
   calciatori: {
     // per fare 11 titolari
-    "Enem (Bologna)": ["A", 3, 22],
+    "Enem (Bologna)": ["A", 2, 22],
     "Rodriguez Ju. (Cagliari)": ["D", 5, 15],
-    "Marcandalli (Genoa)": ["D", 5, 27],
+    "Marcandalli (Genoa)": ["D", 4, 27],
     "Maleh (Lecce)": ["C", 7, 14],
     "Foe Ondoa (Monza)": ["C", 4, 8],
-    "Troilo (Parma)": ["D", 5, 37],
+    "Troilo (Parma)": ["D", 4, 37],
     "Keita M. (Parma)": ["C", 6, 16],
-    "Gueye (Udinese)": ["A", 6, 7],
-    "Bayo V. (Udinese)": ["A", 1, 15],
-    "Sagrado (Venezia)": ["D", 6, 20],
+    "Gueye (Udinese)": ["A", 5, 7],
+    "Bayo V. (Udinese)": ["A", 3, 15],
+    "Sagrado (Venezia)": ["D", 5, 20],
     // gli esterni che mancavano al 3-5-2 (11 nov 2026, approvati dal proprietario): difensori per il fantacalcio, in campo sulle fasce
     "Britschgi (Parma)": ["D", 4, 27],
     "Haps (Venezia)": ["D", 5, 5],
     // i battitori che non c'erano
     "Deiola (Cagliari)": ["C", 5, 14],
     "Sow (Genoa)": ["C", 4, 97],
-    "Amorim (Genoa)": ["C", 5, 4],
+    "Amorim (Genoa)": ["C", 4, 4],
     "Pierotti (Lecce)": ["C", 4, 50],
-    "Jashari (Milan)": ["C", 6, 30],
+    "Jashari (Milan)": ["C", 9, 30],
     "Forson O. (Monza)": ["C", 1, 11],
-    "Unai Gomez (Udinese)": ["C", 5, 46],
+    "Unai Gomez (Udinese)": ["C", 4, 46],
     "Zarraga (Udinese)": ["C", 2, 6]
   }
 };

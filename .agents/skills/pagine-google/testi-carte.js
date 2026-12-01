@@ -13,7 +13,7 @@ module.exports = {
   },
 
   scopa2v2: {
-    titolo: "Scopa a squadre 2 contro 2 online gratis",
+    titolo: "Scopa 2 contro 2 online, a coppie con gli amici",
     descr: "Scopa in quattro, a squadre: tu e il compagno contro due avversari. Gioca online con gli amici dal telefono o contro i Bot. Gratis, per le vostre serate.",
     h1: "Scopa 2 contro 2: la Scopa a squadre da fare in quattro",
     intro: "Quattro al tavolo, due squadre, un solo obiettivo: fare più punti degli avversari. È la Scopa che tutti giocano d'estate, adesso sul telefono. Si gioca gratis, anche online con gli amici.",
@@ -39,7 +39,7 @@ module.exports = {
   },
 
   blackjack: {
-    titolo: "Black Jack online con gli amici, gratis",
+    titolo: "Blackjack online gratis con gli amici",
     descr: "Gioca a Black Jack online con gli amici dal telefono: chiedi carta, stai, raddoppia e dividi contro il banco. Da 1 a 10, con monete finte. Gratis!",
     h1: "Black Jack online: il 21 da giocare con gli amici",
     intro: "Avvicinati al 21 più del banco, senza sballare. Il Black Jack che conoscete, da fare tutti insieme dal telefono: gratis e per divertirvi. Le monete sono finte, non ci sono soldi veri.",
@@ -52,7 +52,7 @@ module.exports = {
   },
 
   poker: {
-    titolo: "Poker online con gli amici, con monete finte",
+    titolo: "Poker online con gli amici, gratis e senza soldi",
     descr: "Poker online con gli amici dal telefono: Texas Hold'em o all'italiana, contro i Bot o in compagnia. Solo monete finte, gratis e senza soldi veri.",
     h1: "Poker online: Texas Hold'em e Poker all'italiana con gli amici",
     intro: "Un tavolo da Poker sempre pronto, nel telefono. Scegliete il Texas Hold'em o il Poker all'italiana e giocate contro i Bot o con gli amici. Per divertirvi: le monete sono finte, niente soldi veri.",
@@ -64,7 +64,7 @@ module.exports = {
   },
 
   tris: {
-    titolo: "Tris online gratis, contro il Bot o con un amico",
+    titolo: "Tris online per due, con un amico o col Bot",
     descr: "Gioca a Tris online gratis: contro il Bot, con un amico sullo stesso telefono o online. C'è anche il Tris che sparisce, dove non si pareggia mai!",
     h1: "Tris online: il gioco delle X e delle O da fare con gli amici",
     intro: "Il Tris lo sanno tutti, ma qui ha qualche sorpresa. Una partita dura pochi secondi, quindi è perfetto quando avete un attimo libero. Si gioca gratis dal telefono.",
@@ -88,7 +88,7 @@ module.exports = {
   },
 
   drop4: {
-    titolo: "Quattro in Fila online: allinea le pedine, gratis",
+    titolo: "Quattro in Fila online con gli amici, gratis",
     descr: "Gioca online a Quattro in Fila, il gioco delle pedine da allineare: contro il Bot, con un amico sullo stesso telefono o online. Gratis, dal telefono.",
     h1: "Quattro in Fila: allinea quattro pedine, online o sullo stesso telefono",
     intro: "Fai cadere le pedine, allinea quattro dello stesso colore e batti l'amico. Regole semplicissime, partite veloci e tanta voglia di rivincita. Si gioca gratis dal telefono.",
@@ -101,8 +101,8 @@ module.exports = {
   },
 
   hockey: {
-    titolo: "Air Hockey al neon gratis, contro il Bot o un amico",
-    descr: "Gioca ad air hockey al neon dal telefono: sfida il Bot (Facile, Medio o Difficile) o un amico sullo stesso telefono. Colpisci il disco e segna. Gratis!",
+    titolo: "Air Hockey online gratis, in due su un telefono",
+    descr: "Air hockey online al neon, gratis dal browser: sfida il Bot (Facile, Medio o Difficile) o un amico sullo stesso telefono. Colpisci il disco e segna!",
     h1: "Air Hockey: il disco al neon contro il Bot o un amico",
     intro: "Un campo da air hockey che brilla al neon, nel telefono. Muovi la racchetta col dito, colpisci il disco e segna nella porta di fronte. Perfetto per le sfide a due.",
     sezioni: [
@@ -114,7 +114,7 @@ module.exports = {
   },
 
   calciobiliardo: {
-    titolo: "Calcio a Dischi: il calcio con le pedine, gratis",
+    titolo: "Calcio a Dischi online: il calcio con le pedine",
     descr: "Gioca a Calcio a Dischi dal telefono: tira i calciatori come una fionda e fai gol. Da 1 contro 1 a 2 contro 2, anche coi Bot, online o in compagnia.",
     h1: "Calcio a Dischi: il calcio con le pedine, da soli o a squadre",
     intro: "Tiri indietro un calciatore come una fionda, colpisci la palla e fai gol. È il calcio con le pedine, da giocare sul telefono: contro il Bot, con un amico o a squadre. Gratis.",

@@ -140,7 +140,7 @@ giochi.forEach(function (g, i) {
     "  <h1>" + h(t.h1) + "</h1>\n" +
     (g.foto ? '  <figure class="gc-foto"><img src="' + g.foto + '" alt="' + h(g.nome) + ': la copertina del gioco" width="800" height="500" fetchpriority="high"></figure>\n'
             : '  <figure class="gc-foto gc-foto-senza"><span aria-hidden="true">' + h(g.icona) + "</span></figure>\n") +
-    "  " + gioca(g) + '\n  <p class="gc-sotto">Si apre subito sul telefono: niente da scaricare.</p>\n' +
+    "  " + gioca(g) + '\n  <p class="gc-sotto"><span class="gc-tel">Si apre subito sul telefono: niente da scaricare.</span><span class="gc-pc">Si gioca dal browser, anche dal computer: gli amici entrano dal loro telefono.</span></p>\n' +
     fatti(g) +
     '  <p class="pg-intro">' + h(t.intro) + "</p>\n" +
     sezioni(t.sezioni) +

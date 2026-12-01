@@ -12,8 +12,8 @@ module.exports = {
     ]
   },
   patata: {
-    titolo: "La Patata Bollente: gioco della bomba online",
-    descr: "Gioca alla Patata Bollente con gli amici, gratis dal telefono: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10.",
+    titolo: "La Patata Bollente online: il gioco della bomba",
+    descr: "La Patata Bollente online con gli amici, gratis: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10 giocatori.",
     h1: "La Patata Bollente: passa la bomba prima che scoppi",
     intro: "Una categoria, una bomba che ticchetta e un telefono da passare di mano in mano. Dì una parola in fretta e lancia la bomba a un amico: a chi scade il tempo, esplode!",
     sezioni: [
@@ -23,8 +23,8 @@ module.exports = {
     ]
   },
   unaparola: {
-    titolo: "Una parola sola: gioco di indizi online",
-    descr: "Gioca a Una parola sola con gli amici, gratis dal telefono: scrivete un indizio di una parola, ma gli indizi uguali si cancellano! Da 3 a 10 giocatori.",
+    titolo: "Una parola sola online: il gioco degli indizi",
+    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10 giocatori.",
     h1: "Una parola sola: dai l'indizio giusto, ma non uguale agli altri",
     intro: "Uno di voi deve indovinare una parola misteriosa. Tutti gli altri gli danno un aiuto di una sola parola, scritta di nascosto. C'è un trucco: gli indizi uguali si cancellano!",
     sezioni: [
@@ -35,9 +35,9 @@ module.exports = {
     ]
   },
   dadoveviene: {
-    titolo: "Indovina il Paese: da dove viene questo piatto?",
-    descr: "Gioca a Indovina il Paese con gli amici, gratis dal telefono: guarda la foto di un piatto o di un drink e indovina da che paese arriva. Fuoco o ghiaccio!",
-    h1: "Indovina il Paese: da dove viene questo piatto o questo drink?",
+    titolo: "Indovina il Paese dal piatto: gioco online",
+    descr: "Indovina il paese dal piatto, online con gli amici: guarda la foto di un piatto o di un drink e scopri da che paese arriva. Fuoco o ghiaccio? Gratis.",
+    h1: "Indovina il Paese dal piatto: da dove viene questo piatto o questo drink?",
     intro: "Compare la foto vera di un piatto o di un drink da tutto il mondo. Voi lo guardate, ne discutete e provate a indovinare il paese dal piatto: da dove viene?",
     sezioni: [
       { t: "Come si gioca", p: ["Avete 3 tentativi. Dopo ogni errore il gioco vi dice quanto siete lontani e in che direzione, con una freccia: Fuoco, Caldo, Tiepido, Freddo, Lontanissimo."], li: ["All'inizio vedete la foto e gli ingredienti.", "Dopo il primo errore scoprite come si prepara.", "Dopo il secondo, il nome.", "Alla fine una scheda con il paese e una curiosità.", "3 punti al primo tentativo, 2 al secondo, 1 al terzo."] },
@@ -46,7 +46,7 @@ module.exports = {
     ]
   },
   muro: {
-    titolo: "Il Muro: gioco a squadre di domande online",
+    titolo: "Il Muro online: quiz a squadre con gli amici",
     descr: "Gioca al Muro online con gli amici, gratis dal telefono: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.",
     h1: "Il Muro: uno risponde, l'altro scommette le palline",
     intro: "Un gioco di squadra pieno di fiducia: uno di voi risponde a una domanda, il suo compagno non la vede e scommette comunque su quanto la sa. Poi le palline cadono sul muro.",
@@ -57,8 +57,8 @@ module.exports = {
     ]
   },
   prezzo: {
-    titolo: "Indovina il prezzo: il quiz dei prezzi con gli amici",
-    descr: "Quanto costa? Indovina i prezzi di cose vere con gli amici, gratis dal telefono: l'Offerta, i giochi a premi e la Vetrina finale. Da 1 a 8 giocatori.",
+    titolo: "Indovina il prezzo online: il quiz dei prezzi",
+    descr: "Indovina il prezzo online con gli amici: quanto costano le cose vere? L'Offerta, i giochi a premi e la Vetrina finale. Gratis, da 1 a 8 giocatori.",
     h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
@@ -68,9 +68,9 @@ module.exports = {
     ]
   },
   ruota: {
-    titolo: "La Ruota Fortunata: gira e indovina la frase",
-    descr: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase prima degli altri. Gratis dal telefono, con gli amici o contro i Bot, da 1 a 4.",
-    h1: "La Ruota Fortunata: gira, chiama le lettere, indovina la frase",
+    titolo: "Gioco della ruota online: indovina la frase",
+    descr: "Il gioco della ruota online con gli amici: gira, chiama le consonanti, compra le vocali e indovina la frase prima degli altri. Gratis, anche contro i Bot.",
+    h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
       { t: "Come si gioca", p: ["Si sa solo la categoria della frase. Nel tuo turno giri la ruota e chiami una consonante: guadagni quello che dice lo spicchio per ogni lettera presente. Se non c'è, il turno passa."], li: ["Bancarotta: perdi i soldi della manche.", "Passa: perdi il turno.", "Raddoppia: i soldi della manche diventano il doppio.", "Con abbastanza soldi puoi comprare una vocale.", "Quando credi di saperla, risolvi."] },
@@ -79,7 +79,7 @@ module.exports = {
     ]
   },
   asta: {
-    titolo: "L'Asta: gioco di carte all'asta con gli amici",
+    titolo: "L'Asta online: carte all'asta con gli amici",
     descr: "Gioca a L'Asta online con gli amici, gratis dal telefono: rilancia per le carte migliori, costruisci il tuo kit e fatelo votare. Da 2 a 10 giocatori.",
     h1: "L'Asta: compra le carte migliori e costruisci il kit perfetto",
     intro: "Tutti hanno gli stessi crediti e davanti ci sono delle carte da conquistare: rilancia, bluffa, passa al momento giusto. Alla fine il tuo kit sfila e gli amici lo votano.",
@@ -90,8 +90,8 @@ module.exports = {
     ]
   },
   scalinata: {
-    titolo: "La Scalinata: gioco di bluff e numeri online",
-    descr: "Gioca alla Scalinata con gli amici, gratis dal telefono: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8 con i Bot.",
+    titolo: "La Scalinata online: gioco di bluff con i numeri",
+    descr: "La Scalinata online con gli amici, gratis: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8, anche con i Bot.",
     h1: "La Scalinata: scegli un numero che nessun altro sceglierà",
     intro: "Una scala, tanti giocatori e una scelta segreta ogni round: 1, 3 o 5 gradini. Se qualcuno sceglie come te, restate fermi. Il primo in cima vince!",
     sezioni: [
@@ -101,7 +101,7 @@ module.exports = {
     ]
   },
   horto: {
-    titolo: "Al Galoppo! La corsa dei cavalli con gli amici",
+    titolo: "Corsa dei cavalli online con gli amici: Al Galoppo!",
     descr: "Al Galoppo! è la corsa dei cavalli dal telefono, gratis: frusta a ritmo per accelerare e gestisci l'energia. Contro i Bot o online fino a 8.",
     h1: "Al Galoppo! La corsa dei cavalli da fare con gli amici",
     intro: "Cancelletti aperti, si parte! Tocca la frusta a ritmo giusto per dare la spinta al tuo cavallo, ma occhio all'energia: se la finisci, ti fermi sul più bello.",
@@ -112,8 +112,8 @@ module.exports = {
     ]
   },
   pallamatta: {
-    titolo: "Palla Matta: il gioco dei pioli dal telefono",
-    descr: "Gioca a Palla Matta gratis dal telefono: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o in sfida fino a 4.",
+    titolo: "Palla Matta online: il gioco dei pioli, gratis",
+    descr: "Palla Matta online gratis: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o in sfida con gli amici fino a 4.",
     h1: "Palla Matta: fai rimbalzare la pallina e fai scoppiare i pioli",
     intro: "Mira, tira e guarda la pallina rimbalzare in mille direzioni. Con 10 palline devi far scoppiare tutti i pioli arancioni: sembra facile, ma non lo è.",
     sezioni: [

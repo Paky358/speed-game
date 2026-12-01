@@ -12,7 +12,8 @@
    - In campo ci sono i titolari (la formazione più forte) al loro posto. L'ultimo elenco (dove c'è) dice quali centrocampisti del
      fantacalcio giocano davanti, sulle fasce o da trequartisti (es. Pulisic e Moreira ai lati di Ramos nel Milan): vanno nei posti
      d'attacco, gli altri centrocampisti in mezzo (11 nov 2026, il proprietario: «il Milan con il 4-3-3, chi sta a destra e a sinistra?»).
-     Odgaard (Bologna) e Addai (Como) giocano davanti ma non sono nei nostri dati: al loro posto un altro centrocampista titolare.
+     Addai (Como) gioca davanti ma non è nei nostri dati: al suo posto un altro centrocampista titolare. Odgaard (Bologna) è entrato il 1 dic 2026:
+     non è tra i più forti, ma se è di qualcuno gioca davanti (ordineRuolo in js/games/asta.js usa questo elenco anche per i vostri che non sono titolari).
    - Con la difesa a tre, l'ultimo elenco dice quali difensori del fantacalcio sono gli esterni a tutta fascia (es. Dimarco nell'Inter):
      vanno sulle fasce, mai in mezzo alla difesa.
    Formato: "Squadra": ["modulo", difensori, centrocampisti, attaccanti, [centrocampisti che giocano davanti], [esterni a tutta fascia]]
@@ -23,7 +24,7 @@ window.SG_FANTA_MODULI = {
   aggiornati: "11 novembre 2026",
   squadre: {
     "Atalanta": ["4-2-3-1", 4, 4, 2, ["Zalewski", "Rowe"]],
-    "Bologna": ["3-4-2-1", 5, 4, 1, ["Bernardeschi", "Cambiaghi"], ["Zortea", "Miranda J."]],
+    "Bologna": ["3-4-2-1", 5, 4, 1, ["Orsolini", "Cambiaghi", "Odgaard"], ["Zortea", "Miranda J."]],   // (1 dic 2026: Orsolini e Cambiaghi dietro la punta come nelle probabili formazioni di Fantacalcio.it; Odgaard, se è di qualcuno, gioca davanti)
     "Cagliari": ["4-4-2", 4, 4, 2],
     "Como": ["4-2-3-1", 4, 5, 1, ["Paz N.", "Baturina"]],
     "Fiorentina": ["4-2-3-1", 4, 5, 1, ["Mastantuono", "Goncalves P.", "Njie"]],

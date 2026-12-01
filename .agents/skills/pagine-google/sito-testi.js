@@ -7,20 +7,20 @@ module.exports = {
 
   // la pagina d'ingresso: <title> e descrizione (stanno in app/testa.html e in index.html: le scrive fai-pagine.js)
   ingresso: {
-    titolo: "Revel House · giochi da fare con gli amici, online e dal telefono",
-    descr: "Giochi per le serate con gli amici, gratis dal telefono: ognuno dal suo o passandovelo. L'Infiltrato, La Ruota Fortunata, Disegna e Indovina e tanti altri.",
-    h1: "Revel House: giochi da fare con gli amici, dal telefono",
+    titolo: "Revel House · giochi da fare con gli amici online",
+    descr: "Giochi da fare con gli amici online, gratis dal telefono: party game per le serate, ognuno dal suo o passandovelo. L'Infiltrato, La Ruota Fortunata e tanti altri.",
+    h1: "Revel House: giochi da fare con gli amici online, dal telefono",
     p: [
-      "Revel House è una raccolta di giochi per le serate con gli amici. Si gioca dal telefono, gratis e senza pubblicità: ognuno dal suo, anche da città diverse, oppure tutti intorno a un telefono solo che passa di mano in mano.",
+      "Revel House è una raccolta di party game online gratis per le serate con gli amici. Si gioca dal telefono, gratis e senza pubblicità: ognuno dal suo, anche da città diverse, oppure tutti intorno a un telefono solo che passa di mano in mano.",
       "Chi apre la serata manda il link nel gruppo di WhatsApp, gli amici entrano con un tocco e da lì si passa da un gioco all'altro senza uscire, con la classifica della serata che somma i punti di tutti i giochi."
     ]
   },
 
   // la pagina di tutti i giochi: revelhouse.it/giochi/
   tutti: {
-    titolo: "Giochi da fare con gli amici online e sul telefono",
+    titolo: "Giochi da fare con gli amici online, gratis",
     descr: "Più di 30 giochi da fare con gli amici, gratis dal telefono: online ognuno dal suo o passandovi un telefono solo. Quiz, carte, bluff, disegni, asta e sfide.",
-    h1: "Giochi da fare con gli amici, online o sullo stesso telefono",
+    h1: "Giochi da fare con gli amici online: party game per le serate",
     intro: "Una serata in casa, una cena che si allunga, un gruppo sparso in città diverse: qui trovi i giochi di Revel House, tutti gratis e senza pubblicità, da fare dal telefono con gli amici.",
     sezioni: [
       { t: "Ognuno dal suo telefono", p: ["Chi apre la serata tocca «Gioca online» e manda il link o il codice di 4 lettere nel gruppo. Gli amici entrano con un tocco, si siedono in saletta e quando tutti sono pronti si parte. Finita una partita si sceglie il gioco dopo senza uscire: la Sala della serata tiene insieme il gruppo e somma i punti di tutti i giochi."] },
