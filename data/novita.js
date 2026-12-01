@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 496,
+    data: "1 dicembre 2026",
+    titolo: "La Balla Colossale: 47 notizie nuove per la Balla Finale 🔥",
+    descrizione: [
+      "🗞️ La Balla Finale ha 47 notizie nuove, 114 in tutto: dal Big Ben che si regola con le monetine al Sole che su Venere sorge a ovest, dalla Vespa disegnata da chi costruiva elicotteri a UNO inventato da un barbiere.",
+      "🔎 Ogni notizia è vera e controllata su internet, una per una."
+    ]
+  },
+  {
     v: 495,
     data: "1 dicembre 2026",
     titolo: "Mini Asta: Odgaard gioca davanti nel Bologna ⚽",
