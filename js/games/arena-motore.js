@@ -116,7 +116,8 @@
   }
   function togli(s, o) { var k = s.ogg.indexOf(o); if (k >= 0) s.ogg.splice(k, 1); }
   function alleati(P, a, b) { return a.gruppo >= 0 && a.gruppo === b.gruppo; }
-  function ev(P, E, o) { o.n = ++P.n; o.f = P.f; o.imp = o.imp || 0; E.push(o); return o.n; }
+  // pos: dove sono tutti in quel momento (una cifra per sfidante, l'indice in POSTI; «9» = già fuori), per la mappa
+  function ev(P, E, o) { o.n = ++P.n; o.f = P.f; o.imp = o.imp || 0; o.pos = P.s.map(function (s) { return s.vivo ? POSTI.indexOf(s.posto) : 9; }).join(""); E.push(o); return o.n; }
 
   function lasciaGruppo(P, s) {
     if (s.gruppo < 0) return;
@@ -140,7 +141,7 @@
   function muore(P, E, s, da, come, o, extra) {
     if (!s.vivo) return;
     s.vivo = 0; s.hp = 0;
-    s.morto = { f: P.f, da: da ? da.i : -1, come: come, o: o || "" };
+    s.morto = { f: P.f, n: P.n, da: da ? da.i : -1, come: come, o: o || "" }; // n: il momento che l'ha messo fuori (l'ultimo creato)
     P.posti[s.posto].ogg = P.posti[s.posto].ogg.concat(s.ogg); s.ogg = [];
     if (da) da.uccisi++;
     lasciaGruppo(P, s);

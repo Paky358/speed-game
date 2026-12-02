@@ -48,7 +48,7 @@
     vendetta: { c: "e o o2 perche sorp", s: "A V C o o2 ro p" },
     tradisce: { c: "e o o2 cp dur", s: "A V o o2 p durata" },
     abbandona: { c: "o cp dur", s: "A V o p durata" },
-    alleanza: { c: "n cp", s: "A B gruppo n p" },
+    alleanza: { c: "n cp", s: "A B AB gruppo n p" },
     ruba: { c: "o", s: "A V o p" },
     trappola_mette: { c: "", s: "A p" },
     trappola: { c: "e", s: "A V p" },
@@ -85,7 +85,7 @@
     tipo: "banchetto mare eruzione frana nebbia ultima bestie",
     ferito: "0 1", sete: "0 1", solo: "0 1", n: "", u: ""
   };
-  var NOMI = "A B V C D gruppo caduti o o2 ro"; // si possono accordare: {A:o/a}, {o:lo/la}
+  var NOMI = "A B V C D AB gruppo caduti o o2 ro"; // si possono accordare: {A:o/a}, {o:lo/la}; {AB:i/e} = A e B insieme
   var GEN_OGG = { coltello: "m", lancia: "f", ascia: "f", arco: "m", pistola: "f", kit: "m", cibo: "m", borraccia: "f", corda: "f", tagliola: "f", mani: "f", niente: "m" };
 
   // ---------------- leggere le frasi ----------------
@@ -160,6 +160,7 @@
     var chi = { A: e.a && s[e.a[0]], V: e.v && s[e.v[0]], B: e.a && e.a.length > 1 ? s[e.a[1]] : null, C: x.chi !== undefined ? s[x.chi] : null };
     var gruppo = e.k === "ponte" ? (e.v || []) : e.k === "alleanza" ? (e.m || []) : (e.a || []);
     var liste = { gruppo: gruppo.map(function (i) { return s[i]; }), caduti: (e.k === "ponte" ? e.m || [] : []).map(function (i) { return s[i]; }) };
+    liste.AB = [chi.A, chi.B].filter(Boolean);
     if (e.D) chi.D = { nome: e.D, gen: "m" }; // chi manda il regalo: il genere non si sa, le frasi non lo accordano
     function f(m, nome, forme) {
       if (forme !== undefined) { // accordo: {A:o/a}

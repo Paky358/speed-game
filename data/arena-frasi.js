@@ -45,8 +45,8 @@ window.SG_ARENA_FRASI = {
   "alleanza|n=2": [
     "{A} e {B} si stringono la mano con sospetto. Patto fatto, occhi aperti da entrambe le parti.",
     "{A} sputa sulla mano e la porge a {B}. {B} la guarda un attimo, poi la stringe lo stesso.",
-    "{A} e {B} decidono di restare unit{gruppo:i/e}, e si danno anche un nome di squadra: «I Due Che Non Sanno Cosa Fanno».",
-    "Un abbraccio impacciato, due pacche sulla schiena: {A} e {B} sono alleat{gruppo:i/e}. Nessuno sa dove mettere le mani.",
+    "{A} e {B} decidono di restare unit{AB:i/e}, e si danno anche un nome di squadra: «I Due Che Non Sanno Cosa Fanno».",
+    "Un abbraccio impacciato, due pacche sulla schiena: {A} e {B} sono alleat{AB:i/e}. Nessuno sa dove mettere le mani.",
     "«Io non ti attacco, tu non attacchi me.» Semplice come un contratto: {A} e {B} firmano a voce.",
     "{A} si avvicina a {B} con le mani alzate. {B} le abbassa con calma: alleanza fatta.",
     "{B} offre metà delle sue provviste a {A}, {A} ricambia con un sorriso nervoso. È nata un'alleanza.",
@@ -55,7 +55,7 @@ window.SG_ARENA_FRASI = {
     "{A} chiede a {B} se può fare un pezzo di strada insieme. {B} dice sì, ma tiene un occhio sulla borsa.",
     "{A} e {B} si giurano fedeltà con grande cerimonia. Durerà quanto dura, ma intanto è bellissima.",
     "«Ti guardo le spalle.» «E io le tue.» {A} e {B} si stringono la mano e già si controllano a vicenda.",
-    "{A} e {B} sono alleat{gruppo:i/e}. Il patto è semplice: ognuno mangia metà e nessuno dorme per primo.",
+    "{A} e {B} sono alleat{AB:i/e}. Il patto è semplice: ognuno mangia metà e nessuno dorme per primo.",
     "{A} e {B} si incontrano, si guardano e scoppiano a ridere. Alleanza sulla fiducia, almeno finché dura.",
     "Dopo un lungo silenzio, {A} dice: «Insieme?». {B} risponde: «Insieme.» Nasce una squadra da due.",
     "{A} e {B} battono il cinque per sigillare il patto. Il cinque va a vuoto, ma il patto regge.",
@@ -64,7 +64,7 @@ window.SG_ARENA_FRASI = {
     "{B} ha una paura matta di restare sol{B:o/a}, {A} pure. Si guardano e si capiscono al volo: alleanza fatta.",
     "Un passo avanti di {A}, uno di {B}: si ritrovano a un palmo e decidono di fidarsi. Per ora.",
     "{A} e {B} fanno un patto con tanto di stretta di mano. Il rumore è quello di un'alleanza fragile ma sincera.",
-    "«Se mi tradisci ti inseguo fino al Forziere.» «Affare fatto.» {A} e {B} sono alleat{gruppo:i/e}.",
+    "«Se mi tradisci ti inseguo fino al Forziere.» «Affare fatto.» {A} e {B} sono alleat{AB:i/e}.",
     "{A} lascia cadere un'arma, {B} fa lo stesso. Nessuno si fida ancora, ma la speranza c'è.",
     "{A} e {B} si mettono d'accordo in due parole: insieme, e se uno cade che l'altro faccia finta di niente.",
     "{A} e {B} si scambiano un fischio da nulla, il loro segnale segreto. Alleanza ufficiale.",
@@ -83,7 +83,7 @@ window.SG_ARENA_FRASI = {
     "{A} e {B} si stringono la mano e si promettono di dividere tutto. {B} chiede di cominciare dal Forziere.",
     "{A} e {B} si guardano e capiscono che ognuno per conto suo non ce la fa. Insieme, forse, un po' meno peggio.",
     "{A} e {B} fanno un patto di non belligeranza, scritto solo a voce. Ci vuole mezza giornata a metterlo insieme.",
-    "Prima un'occhiata di diffidenza, poi una di intesa: {A} e {B} diventano compagn{gruppo:i/e} di strada."
+    "Prima un'occhiata di diffidenza, poi una di intesa: {A} e {B} diventano compagn{AB:i/e} di strada."
   ],
   "alleanza|n=2|cp=1": [
     "{A} e {B} si ritrovano! Dopo essersi persi di vista, la coppia è di nuovo unita.",
@@ -94,7 +94,7 @@ window.SG_ARENA_FRASI = {
     "Si erano persi, adesso si ritrovano: {A} e {B} tornano a fare squadra, come una vera coppia.",
     "{A} avvista {B} da lontano e {B:lo/la} raggiunge di corsa. Poi si ritrovano insieme, come prima.",
     "{B} aveva cercato {A} dappertutto. {A} era dietro l'angolo. Coppia riunita, scuse reciproche.",
-    "Smarrit{gruppo:i/e} e poi ritrovat{gruppo:i/e}: {A} e {B} si rivedono {in_p}. Un sorriso e si riparte.",
+    "Smarrit{AB:i/e} e poi ritrovat{AB:i/e}: {A} e {B} si rivedono {in_p}. Un sorriso e si riparte.",
     "{A} e {B} si rimettono insieme: la coppia riprende da dove si era fermata. Con più cautela, ma insieme.",
     "Ritrovarsi è bello: {A} e {B} si abbracciano, si guardano e promettono di non perdersi più.",
     "{A} e {B} si vedono e si capiscono subito. Ricomposta la coppia: da qui in poi, appiccicati.",
@@ -108,9 +108,9 @@ window.SG_ARENA_FRASI = {
     "Un cenno, un sorriso, e {A} e {B} tornano una coppia. Non servono altre parole."
   ],
   "alleanza|n=2|t=notte": [
-    "Nel buio, {A} e {B} si ritrovano a bisbigliare. Alleat{gruppo:i/e}, finché dura la notte, e forse anche dopo.",
+    "Nel buio, {A} e {B} si ritrovano a bisbigliare. Alleat{AB:i/e}, finché dura la notte, e forse anche dopo.",
     "Sotto le stelle, {A} e {B} si giurano di vegliare a turno. Il primo a dormire è {A}, e si vede.",
-    "Nella notte fredda, {A} e {B} si avvicinano per scaldarsi e finiscono alleat{gruppo:i/e}. Pratico.",
+    "Nella notte fredda, {A} e {B} si avvicinano per scaldarsi e finiscono alleat{AB:i/e}. Pratico.",
     "{A} e {B} si incontrano al buio e si riconoscono dal respiro. Un patto sussurrato e via.",
     "Una voce nel buio: «Sei da sol{B:o/a}?». «Sì.» «Anch'io.» {A} e {B} si alleano senza vedersi in faccia.",
     "{A} e {B} accendono un fuocherello da due, e intorno a quello nasce un'alleanza. Per stanotte, almeno.",
@@ -141,7 +141,7 @@ window.SG_ARENA_FRASI = {
   ],
   "alleanza|n=3+|cp=1": [
     "{A} e {B} si ritrovano, e portano con sé il gruppo: {gruppo} sono in {n}, con la coppia di nuovo insieme.",
-    "Dopo essersi pers{gruppo:i/e}, {A} e {B} si riabbracciano. Tra le braccia ora c'è tutta la compagnia di {gruppo}.",
+    "Dopo essersi pers{AB:i/e}, {A} e {B} si riabbracciano. Tra le braccia ora c'è tutta la compagnia di {gruppo}.",
     "La coppia {A} e {B} è di nuovo unita, e il gruppo ne approfitta: {gruppo} sono in {n}.",
     "{A} e {B} si ritrovano nel gruppo: il resto fa finta di niente, ma sorride.",
     "Una coppia che si ritrova e una compagnia che cresce: {gruppo} sono in {n}, grazie al ritorno di {A} e {B}.",
@@ -152,28 +152,28 @@ window.SG_ARENA_FRASI = {
     "{A} e {B} arrivano: {gruppo} sono in {n}. Qualcuno comincia a dire che forse sono troppi.",
     "Un gruppo da {n}: {A} e {B} entrano, e {gruppo} sembrano una gita scolastica con le armi.",
     "{A} e {B} si aggiungono alla compagnia. {gruppo} sono in {n}, e per fare silenzio ci vuole un colpo di fortuna.",
-    "Un gruppo così numeroso fa paura a chiunque: {gruppo}, in {n}, da quando sono arrivat{gruppo:i/e} anche {A} e {B}.",
+    "Un gruppo così numeroso fa paura a chiunque: {gruppo}, in {n}, da quando sono arrivat{AB:i/e} anche {A} e {B}.",
     "{gruppo} sono in {n} da quando si uniscono {A} e {B}. Il primo a litigare sul turno di guardia già c'è.",
     "Altri due nell'alleanza: {A} e {B}. {gruppo} sono in {n} ora, e il Forziere sembra più vicino.",
     "{A} e {B} vengono accolti nel gruppo. Adesso {gruppo} sono in {n}, e a ognuno spetta un pezzo di pane in meno.",
-    "Un gruppo di {n}: {gruppo}, con {A} e {B} appena entrat{gruppo:i/e}. Scegliere il sentiero giusto diventa una questione di maggioranza.",
+    "Un gruppo di {n}: {gruppo}, con {A} e {B} appena entrat{AB:i/e}. Scegliere il sentiero giusto diventa una questione di maggioranza.",
     "La banda di {gruppo} accoglie {A} e {B}. Adesso sono in {n}, e i sospetti sono distribuiti equamente.",
     "{A} e {B} si uniscono alla compagnia, che arriva così a {n} persone: {gruppo}. Il gruppo di tutti contro tutti.",
-    "Il gruppo ormai ha l'aria di una squadra: {gruppo} sono in {n}, con {A} e {B} appena entrat{gruppo:i/e}.",
+    "Il gruppo ormai ha l'aria di una squadra: {gruppo} sono in {n}, con {A} e {B} appena entrat{AB:i/e}.",
     "{A} e {B} si sono uniti: {gruppo}, in {n}, cominciano a occupare un bel po' di spazio.",
     "Con {A} e {B} dentro, {gruppo} fanno {n}. La parola d'ordine: nessuno tradisce prima di cena.",
     "{gruppo} sono in {n}: {A} e {B} sono gli ultimi a unirsi. Per tutto il resto dell'Arena, un guaio in più."
   ],
   "alleanza|p=bosco": [
     "Nel Bosco, tra le foglie, {A} e {B} si mettono d'accordo senza dire una parola, e spariscono insieme tra le frasche.",
-    "{A} e {B} si ritrovano nel Bosco e decidono di restare unit{gruppo:i/e}: gli alberi sono tanti, i nemici anche."
+    "{A} e {B} si ritrovano nel Bosco e decidono di restare unit{AB:i/e}: gli alberi sono tanti, i nemici anche."
   ],
   "alleanza|p=forz": [
     "Al Forziere, {A} e {B} si stringono la mano. In mezzo alle casse e ai sospetti nasce un'alleanza.",
     "{A} e {B} decidono di restare insieme proprio al Forziere, dove l'aria è sempre un po' tesa."
   ],
   "alleanza|p=grotte": [
-    "Nelle Grotte, al buio, {A} e {B} si cercano con le mani e si ritrovano alleat{gruppo:i/e}. Un patto tra i sassi.",
+    "Nelle Grotte, al buio, {A} e {B} si cercano con le mani e si ritrovano alleat{AB:i/e}. Un patto tra i sassi.",
     "{A} e {B} decidono di restare insieme nelle Grotte: l'eco aiuta a tenersi d'occhio, anche senza vedersi."
   ],
   "alleanza|p=lago": [
@@ -182,7 +182,7 @@ window.SG_ARENA_FRASI = {
   ],
   "alleanza|p=palude": [
     "Nella Palude, tra le canne alte, {A} e {B} si accordano a voce bassa. Un patto di fango e di sospetti.",
-    "{A} e {B} decidono di restare unit{gruppo:i/e} nella Palude, dove da soli ci si perde e in compagnia si affonda più piano."
+    "{A} e {B} decidono di restare unit{AB:i/e} nella Palude, dove da soli ci si perde e in compagnia si affonda più piano."
   ],
   "alleanza|p=relitto": [
     "Al Relitto, tra le casse e il legno umido, {A} e {B} si alleano. Un patto da marinai, per quanto dura.",
@@ -197,7 +197,7 @@ window.SG_ARENA_FRASI = {
     "Dalla Vetta si vede lontano, e {A} e {B} decidono di guardarsi le spalle a vicenda. Utile, con quel panorama."
   ],
   "alleanza|p=vulc": [
-    "Sul Vulcano, con i fumi che pizzicano il naso, {A} e {B} si alleano: da sol{gruppo:i/e} non ce la fanno a respirare.",
+    "Sul Vulcano, con i fumi che pizzicano il naso, {A} e {B} si alleano: da sol{AB:i/e} non ce la fanno a respirare.",
     "{A} e {B} si stringono la mano sul Vulcano, mentre intorno le pietre scottano. Un patto caldo, in tutti i sensi."
   ],
   "attacca,via_scontro|e=ferisce": [
