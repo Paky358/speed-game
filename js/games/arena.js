@@ -179,6 +179,8 @@
       ".ar-gen.manca button{box-shadow:inset 0 0 0 1.5px #ffc247;color:#ffe2b0}",
       ".ar-cerca{font-size:.72rem;color:#a6acc8;font-weight:700}",
       ".ar-piede{flex:none;display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06);background:rgba(13,16,32,.92)}",
+      ".ar-fine-foto{display:flex;justify-content:center;margin-top:12px}.ar-fine-foto .btn{width:auto;min-width:0;padding:0 26px}",
+      ".ar-vince-piede{display:flex;gap:8px;width:100%;max-width:360px;flex:none}.ar-vince-piede .ar-btn{flex:1;white-space:nowrap}.ar-vince-piede .ar-btn.vetro{flex:none;padding:0 16px}",
       ".ar-piede .ar-btn{flex:1;white-space:nowrap}.ar-piede .ar-btn.vetro{flex:none;padding:0 14px}",
       // il foglio per fare uno sfidante
       ".ar-velo{position:absolute;inset:0;z-index:40;background:rgba(3,5,14,.62);display:flex;align-items:flex-end;animation:arVelo .25s ease both}",
@@ -773,6 +775,185 @@
   function elencoNomi(l) { return l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0] || ""; }
 
   // =====================================================================
+  //   📸 LA FOTO DELLA PARTITA da mandare nel gruppo: chi vince (grande, con la sua foto), il podio, i premi della partita,
+  //   chi l'aveva detto e com'è finita tra di voi. Disegnata su un'immagine; sul telefono si apre la condivisione (WhatsApp…),
+  //   se non c'è l'immagine si scarica. Le foto dei famosi vengono da Wikimedia (si possono disegnare: rispondono a tutti);
+  //   se una non arriva, o l'immagine non si può salvare, al suo posto il gettone col colore della coppia.
+  //   f = { w, giorni, uccisi, testo, premi, presi (null = niente scommessa), p2, p3 }; cl = [{ nome, pos, punti }]
+  // =====================================================================
+  var SITO = "revelhouse.it", FONT_F = "'SG Testo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  function datiFoto(q, S, presi) {
+    var p2 = -1, p3 = -1; (q.posti || []).forEach(function (p, i) { if (p === 2) p2 = i; if (p === 3) p3 = i; });
+    return { w: q.w, giorni: q.giorni, uccisi: q.uccisi, testo: q.testo || "", premi: q.premi || [], presi: presi || null, p2: p2, p3: p3 };
+  }
+  function fotoArena(S, f, cl, fatto) {
+    var caratteri = document.fonts && document.fonts.load ? document.fonts.load("800 40px 'SG Testo'") : null;   // (prima di disegnare, il carattere dell'app)
+    var serve = [f.w, f.p2, f.p3].filter(function (i) { return i >= 0 && S[i]; }), img = {}, manca = serve.length * 2, finito = false;
+    (f.premi || []).forEach(function (r) { (r.a || []).slice(0, 1).forEach(function (i) { if (serve.indexOf(i) < 0 && S[i]) { serve.push(i); manca += 2; } }); });
+    // una foto da disegnare: quelle di Commons «Special:FilePath» passano da un rimando che non si può disegnare, quindi si chiede
+    // a Commons l'indirizzo vero della miniatura (upload.wikimedia.org, che risponde a tutti); al massimo 7 s, poi niente foto
+    function carica(src, cb0) {
+      var ok = false, tm = setTimeout(function () { cb(null); }, 7000);
+      function cb(x) { if (ok) return; ok = true; clearTimeout(tm); cb0(x); }
+      function prendi(u) {
+        if (!u) return cb(null);
+        var im = new Image();
+        if (!/^data:/.test(u)) im.crossOrigin = "anonymous";
+        im.onload = function () { cb(im); }; im.onerror = function () { cb(null); };
+        im.src = u;
+      }
+      var m = src && /commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)/.exec(src);
+      if (!m || !window.fetch) return prendi(src);
+      var nome; try { nome = decodeURIComponent(m[1]); } catch (e) { nome = m[1]; }
+      fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=400&titles=" + encodeURIComponent("File:" + nome))
+        .then(function (r) { return r.json(); })
+        .then(function (j) { var p = j && j.query && j.query.pages, k = p && Object.keys(p)[0], ii = k && p[k].imageinfo && p[k].imageinfo[0]; prendi(ii && (ii.thumburl || ii.url)); }, function () { cb(null); });
+    }
+    function pronto() { if (--manca > 0 || finito) return; finito = true; disegna(true); }
+    serve.forEach(function (i) {
+      carica(S[i].foto, function (im) { img["f" + i] = im; pronto(); });
+      carica(S[i].em ? emoUrl(S[i].em) : null, function (im) { img["e" + i] = im; pronto(); });
+    });
+    if (!manca) { finito = true; disegna(true); }
+    function disegna(conFoto) {
+      if (caratteri && conFoto === true) { var c0 = caratteri; caratteri = null; return c0.then(function () { disegna(true); }, function () { disegna(true); }); }
+      var W = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = 2600;
+      var x = cv.getContext("2d"), F = FONT_F;
+      function font(p, px) { x.font = p + " " + px + "px " + F; }
+      function corto(s, max) { s = String(s || ""); if (x.measureText(s).width <= max) return s; while (s.length > 1 && x.measureText(s + "…").width > max) s = s.slice(0, -1); return s + "…"; }
+      function righe(s, max, n) {
+        var par = String(s || "").split(" "), out = [], cur = "";
+        par.forEach(function (p) { var pr = cur ? cur + " " + p : p; if (x.measureText(pr).width <= max || !cur) cur = pr; else { out.push(cur); cur = p; } });
+        if (cur) out.push(cur);
+        if (out.length > n) { out = out.slice(0, n); out[n - 1] = corto(out[n - 1] + " …", max); }
+        return out.map(function (r) { return corto(r, max); });
+      }
+      function rett(X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+      function vetro(X, Y, w, h) { rett(X, Y, w, h, 26); x.fillStyle = "rgba(30,36,62,.62)"; x.fill(); x.strokeStyle = "rgba(255,255,255,.1)"; x.lineWidth = 2; x.stroke(); }
+      // la faccia: foto (tagliata a cerchio) o gettone (fondo scuro e l'emoji), col contorno del colore della coppia
+      function faccia(i, cx, cy, r) {
+        var s = S[i] || {}, fo = conFoto && img["f" + i], e = img["e" + i];
+        x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.closePath();
+        x.fillStyle = "#151a2e"; x.fill(); x.clip();
+        if (fo) { var k = Math.max(2 * r / fo.width, 2 * r / fo.height), w = fo.width * k, h = fo.height * k; x.drawImage(fo, cx - w / 2, cy - h / 2.4, w, h); }
+        else if (e) x.drawImage(e, cx - r * .72, cy - r * .72, r * 1.44, r * 1.44);
+        else if (s.em) { x.textAlign = "center"; x.textBaseline = "middle"; x.font = Math.round(r * 1.2) + "px " + F; x.fillStyle = "#fff"; x.fillText(s.em, cx, cy + r * .06); x.textBaseline = "alphabetic"; }
+        else { x.textAlign = "center"; x.textBaseline = "middle"; font("900", Math.round(r * .9)); x.fillStyle = "#a6acc8"; x.fillText((s.nome || "?").charAt(0).toUpperCase(), cx, cy + r * .04); x.textBaseline = "alphabetic"; }
+        x.restore();
+        x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.lineWidth = Math.max(4, r * .07); x.strokeStyle = s.col || COL_GIOCO; x.stroke();
+      }
+      // lo sfondo: la notte dell'app, una luce lampone in alto e una oro dietro chi vince
+      var g = x.createLinearGradient(0, 0, 0, 2600); g.addColorStop(0, "#151a2e"); g.addColorStop(1, "#0d1020"); x.fillStyle = g; x.fillRect(0, 0, W, 2600);
+      var rg = x.createRadialGradient(W / 2, 0, 20, W / 2, 0, 700); rg.addColorStop(0, "rgba(224,34,90,.32)"); rg.addColorStop(1, "rgba(224,34,90,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, 800);
+      var y = 84;
+      x.textAlign = "center"; x.fillStyle = "#f4f5fb"; font("900", 54); x.fillText("🏟️ L'Arena", W / 2, y);
+      y += 44; font("700", 28); x.fillStyle = "#a6acc8"; x.fillText("24 sfidanti, un'isola, un solo vincitore", W / 2, y);
+      // chi vince
+      var Wv = S[f.w] || {}, R = 160, cy = y + 128 + R;
+      var og = x.createRadialGradient(W / 2, cy, R * .6, W / 2, cy, R * 2.1); og.addColorStop(0, "rgba(255,194,71,.30)"); og.addColorStop(1, "rgba(255,194,71,0)"); x.fillStyle = og; x.fillRect(0, cy - R * 2.2, W, R * 4.4);
+      faccia(f.w, W / 2, cy, R);
+      font("400", 92); x.fillText("👑", W / 2, cy - R - 8);
+      y = cy + R + 88;
+      x.fillStyle = "#ffc247";
+      var nm = Wv.nome + " vince!", px = 70; font("900", px); while (px > 40 && x.measureText(nm).width > W - 100) { px -= 4; font("900", px); }
+      var rn = righe(nm, W - 100, 2); rn.forEach(function (r, k) { x.fillText(r, W / 2, y + k * (px + 8)); }); y += (rn.length - 1) * (px + 8);
+      y += 50; font("700", 32); x.fillStyle = "#a6acc8";
+      var chi = Wv.da >= 0 ? "l'ha portat" + (Wv.gen === "f" ? "a " : "o ") + Wv.di : "del gioco";
+      x.fillText(corto(f.giorni + (f.giorni === 1 ? " giorno" : " giorni") + " · " + f.uccisi + (f.uccisi === 1 ? " eliminato" : " eliminati") + " · " + chi, W - 100), W / 2, y);
+      // la frase di chi vince
+      if (f.testo) {
+        font("650", 32); var rt = righe(f.testo.replace(/\*\*/g, ""), W - 180, 3), h = rt.length * 44 + 46;
+        y += 34; vetro(60, y, W - 120, h); x.fillStyle = "#f4f5fb";
+        rt.forEach(function (r, k) { x.fillText(r, W / 2, y + 56 + k * 44); }); y += h;
+      }
+      // il podio: 2° e 3°
+      var pod = [[f.p2, "🥈", "2°"], [f.p3, "🥉", "3°"]].filter(function (p) { return p[0] >= 0 && S[p[0]]; });
+      if (pod.length) {
+        y += 36; var bw = (W - 120 - 24) / 2, bh = 132;
+        pod.forEach(function (p, k) {
+          var X = pod.length === 1 ? (W - bw) / 2 : 60 + k * (bw + 24), s = S[p[0]] || {};
+          vetro(X, y, bw, bh); faccia(p[0], X + 26 + 46, y + bh / 2, 46);
+          x.textAlign = "left"; font("400", 34); x.fillText(p[1], X + 140, y + 54);
+          font("850", 32); x.fillStyle = "#f4f5fb"; x.fillText(corto(s.nome, bw - 200), X + 186, y + 54);
+          font("650", 24); x.fillStyle = "#a6acc8"; x.fillText(corto(s.da >= 0 ? "di " + s.di : "del gioco", bw - 160), X + 140, y + 94);
+        });
+        x.textAlign = "center"; y += bh;
+      }
+      // i premi della partita e la scommessa
+      var pr = [];
+      (f.premi || []).forEach(function (r) {
+        var a = r.a || [], n0 = S[a[0]] ? S[a[0]].nome : "";
+        if (r.k === "eliminazioni") pr.push(["⚔️", "Più eliminazioni", n0 + " · " + r.n, a[0]]);
+        if (r.k === "alleanza") { var nn = a.map(function (i) { return S[i] ? S[i].nome : ""; }); pr.push(["🤝", "L'alleanza più lunga", (nn.length > 3 ? nn.slice(0, 2).join(", ") + " e altri " + (nn.length - 2) : elencoNomi(nn)) + " · " + r.n + (r.n === 1 ? " giorno" : " giorni"), a[0]]); }
+        if (r.k === "traditore") pr.push(["🐍", "Il traditore", n0, a[0]]);
+      });
+      if (f.presi) pr.push(["🎯", "La scommessa", f.presi.length ? "L'avevano detto: " + elencoNomi(f.presi) : "Nessuno l'aveva indovinato", -1]);
+      if (pr.length) {
+        y += 24;
+        pr.forEach(function (r) {
+          var conF = r[3] >= 0 && S[r[3]], mx = W - 120 - 106 - (conF ? 110 : 30);
+          font("850", 32); var rr = righe(r[2], mx, 2), bh = rr.length > 1 ? 146 : 104;   // (un premio lungo va a capo, mai tagliato a metà)
+          y += 14; vetro(60, y, W - 120, bh);
+          x.textAlign = "center"; font("400", 44); x.fillText(r[0], 60 + 56, y + bh / 2 + 16);
+          x.textAlign = "left"; font("650", 24); x.fillStyle = "#a6acc8"; x.fillText(r[1], 60 + 106, y + 42);
+          font("850", 32); x.fillStyle = "#f4f5fb"; rr.forEach(function (l, k) { x.fillText(l, 60 + 106, y + 82 + k * 42); });
+          if (conF) faccia(r[3], W - 60 - 60, y + bh / 2, 36);
+          y += bh;
+        });
+        x.textAlign = "center";
+      }
+      // com'è finita tra di voi
+      if (cl && cl.length) {
+        y += 58; font("900", 36); x.fillStyle = "#f4f5fb"; x.fillText("🏆 Tra di voi", W / 2, y); y += 18;
+        var due = cl.length > 6, cw = due ? (W - 120 - 20) / 2 : W - 120, rh = due ? 70 : 76, nr = due ? Math.ceil(cl.length / 2) : cl.length;
+        var med = cl.map(function (r) { var posto = 1 + cl.filter(function (z) { return z.pos < r.pos; }).length; return ["🥇", "🥈", "🥉"][posto - 1] || posto + "°"; });
+        cl.forEach(function (r, k) {
+          var col = due ? (k < nr ? 0 : 1) : 0, rr = due ? k % nr : k, X = 60 + col * (cw + 20), Y = y + 14 + rr * (rh + 10);
+          rett(X, Y, cw, rh, 20); x.fillStyle = r.pos === 1 ? "rgba(255,194,71,.14)" : "rgba(30,36,62,.55)"; x.fill();
+          x.textAlign = "center"; font(/°/.test(med[k]) ? "850" : "400", /°/.test(med[k]) ? 28 : 34); x.fillStyle = "#a6acc8"; x.fillText(med[k], X + 40, Y + rh / 2 + 11);
+          x.textAlign = "left"; font("850", due ? 27 : 31); x.fillStyle = "#f4f5fb";
+          var nome = corto(r.nome, due ? cw * .42 : cw * .34); x.fillText(nome, X + 78, Y + rh / 2 + 10);
+          var wn = x.measureText(nome).width; font("650", due ? 21 : 25); x.fillStyle = r.pos === 1 ? "#ffc247" : "#a6acc8";
+          x.textAlign = "right"; x.fillText(corto(String(r.punti || "").replace(/^👑 /, ""), cw - 78 - wn - 40), X + cw - 22, Y + rh / 2 + 9);
+        });
+        x.textAlign = "center"; y += 14 + nr * (rh + 10);
+      }
+      // il piede: il nome dell'app
+      y += 66; font("900", 34); x.fillStyle = "rgba(255,255,255,.92)"; x.fillText("🏟️ L'Arena · Revel House", W / 2, y);
+      y += 42; font("700", 25); x.fillStyle = "rgba(166,172,200,.95)"; x.fillText("Giocate con noi: " + SITO, W / 2, y);
+      y += 46;
+      var out = document.createElement("canvas"); out.width = W; out.height = y; out.getContext("2d").drawImage(cv, 0, 0);
+      var url;
+      try { url = out.toDataURL("image/jpeg", .92); }
+      catch (e) { if (conFoto) return disegna(false); if (fatto) fatto(false); return; }   // (una foto non si può salvare: senza foto)
+      if (window.__ARENA_FOTO) window.__ARENA_FOTO.ultima = url;   // (per le prove)
+      condividiFoto(url, "arena.jpg", (Wv.nome || "Chi") + " vince L'Arena 🏟️");
+      if (fatto) fatto(true);
+    }
+  }
+  function condividiFoto(url, nomeFile, testo) {
+    if (window.__ARENA_FOTO && window.__ARENA_FOTO.finta) return window.__ARENA_FOTO.finta(url);   // (le prove: niente condivisione vera)
+    try {
+      var bin = atob(url.split(",")[1]), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      var file = typeof File === "function" ? new File([arr], nomeFile, { type: url.slice(5, url.indexOf(";")) }) : null;
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: testo + " · " + SITO }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    try { var a = document.createElement("a"); a.href = url; a.download = nomeFile; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); } catch (e2) {}
+  }
+  // il tasto «📸 Foto»: mentre la prepara dice «Preparo…», se non riesce «Riprova»
+  function tastoFoto(t, cls, fai) {
+    var b = t.el("button", { class: cls, text: "📸 Foto", onclick: function () {
+      if (b.disabled) return; b.disabled = true; b.textContent = "📸 Preparo…";
+      fai(function (ok) { b.disabled = false; b.textContent = ok ? "📸 Foto" : "📸 Riprova"; });
+    } });
+    return b;
+  }
+
+  // =====================================================================
   //   lo schermo della partita: la mappa sopra, il momento sotto, 📜 Rileggi, la scommessa e i regali
   // =====================================================================
   // opz: { extra: [tasti in più nella barra], onEsci, onTocca (tocco sulla scheda), onLeggi(aperto), targa, diario (lista da usare) }
@@ -1019,7 +1200,12 @@
         if (pd) tutto.appendChild(pd);
       }
       sc.appendChild(tutto);
-      A.rifai = function () { for (var px = 150; px >= 70; px -= 10) { fai(px); if (tutto.scrollHeight <= tutto.clientHeight + 1) break; } };
+      // la faccia si rimpicciolisce finché tutto ci sta col suo margine (in alto la corona, in fondo i tasti)
+      function ciSta() {
+        var r = tutto.getBoundingClientRect(), a = tutto.firstElementChild.getBoundingClientRect(), b = tutto.lastElementChild.getBoundingClientRect();
+        return tutto.scrollHeight <= tutto.clientHeight + 1 && a.top >= r.top + 8 && b.bottom <= r.bottom - 12;
+      }
+      A.rifai = function () { for (var px = 150; px >= 70; px -= 10) { fai(px); if (ciSta()) break; } };
       A.rifai();
       vibra([60, 90, 60, 90, 120]);
     }
@@ -1200,10 +1386,16 @@
     }
     function vince(q) {
       G.fine = true; salvaUsate(usate);
-      Vi.mostra(q, { presi: imp.scommessa === "no" ? null : G.punte.filter(function (p) { return p.i === q.w; }).map(function (p) { return p.nome; }),
-        piede: function () { return t.el("button", { class: "ar-btn", text: "Avanti ▶", style: "width:100%;max-width:360px;flex:none", onclick: function () { t.fine(classificaGioc(gioc, S, q.posti, G.punte, q.w)); } }); } });
+      var presi = imp.scommessa === "no" ? null : G.punte.filter(function (p) { return p.i === q.w; }).map(function (p) { return p.nome; });
+      Vi.mostra(q, { presi: presi,
+        piede: function () {
+          // 📸 la foto della partita da mandare nel gruppo, accanto ad «Avanti»
+          return t.el("div", { class: "ar-vince-piede" }, [
+            tastoFoto(t, "ar-btn vetro", function (fatto) { fotoArena(S, datiFoto(q, S, presi), classificaGioc(gioc, S, q.posti, G.punte, q.w), fatto); }),
+            t.el("button", { class: "ar-btn", text: "Avanti ▶", onclick: function () { t.fine(classificaGioc(gioc, S, q.posti, G.punte, q.w)); } }) ]);
+        } });
     }
-    window.__arena = { P: D.P, D: D, S: S, G: G, avanti: avanti, Vi: Vi };   // (per le prove e le foto)
+    window.__arena = { P: D.P, D: D, S: S, G: G, avanti: avanti, Vi: Vi, foto: function (f, cl, cb) { fotoArena(S, f, cl, cb); } };   // (per le prove e le foto)
     scommesse(avanti);
   }
 
@@ -1394,14 +1586,14 @@
     function fine() {
       ferma();
       var q = H.item && H.item.k === "vince" ? H.item : null; if (!q || H.fase !== "gioco") return;
-      H.cl = classificaGioc(H.gioc, H.S, q.posti, H.punte, q.w);
+      H.cl = classificaGioc(H.gioc, H.S, q.posti, H.punte, q.w); H.vq = datiFoto(q, H.S, q.presi);   // (vq: per la 📸 foto della partita)
       H.fase = "fine"; H.dono = null; bd();
       if (t.risultato) t.risultato(H.cl.map(function (r) { return { nome: r.nome, pos: r.pos }; }));
     }
     // «Nuova partita»: tutti nella saletta (chi era arrivato tardi entra), e alla prossima le coppie di prima
     function nuova() {
       if (H.fase !== "fine") return;
-      ferma(); H.Cprec = H.C; H.fase = "lobby"; H.cl = null; H.item = null;
+      ferma(); H.Cprec = H.C; H.fase = "lobby"; H.cl = null; H.vq = null; H.item = null;
       H.players = presenti();
       H.guarda = H.guarda.filter(function (x) {
         if (x.tardi && H.players.length < MAX && t.puoSedersi(x.id, x.nome)) { H.players.push({ id: x.id, nome: x.nome }); return false; }
@@ -1420,7 +1612,7 @@
       if (H.fase === "coppie") { v.cv = H.cv; v.pronti = H.pronti; }
       if (H.fase === "punta") v.puntati = H.punte.map(function (x) { return x.k; });
       if (H.fase === "gioco") { v.item = H.item; v.dono = H.dono; }
-      if (H.fase === "fine") v.cl = H.cl;
+      if (H.fase === "fine") { v.cl = H.cl; v.vq = H.vq || null; }
       return v;
     }
     // la partita da ricordare: senza le foto del telefono (pesano: restano su questo telefono, in soloQui) e senza timer
@@ -1532,7 +1724,7 @@
     var ruolo = cb.sonoHost ? "h" : "o";
     if (o.t !== t || o.ruolo !== ruolo) { o.t = t; o.ruolo = ruolo; o.ui = o.vi = o.fin = o.att = null; o.n = -1; o.kp = null; o.dono = -1; }
     if (cb.sonoHost) { o.C = dati.C; o.S = dati.S; }
-    if (vm.fase === "fine") { if (o.fin && document.body.contains(o.fin)) return; o.fin = finaleOn(t, vm, cb); return; }
+    if (vm.fase === "fine") { if (vm.vq && !o.S && cb.chiedi && !o.sfFine) { o.sfFine = 1; cb.chiedi("sf"); } if (o.fin && document.body.contains(o.fin)) return; o.fin = finaleOn(t, vm, cb); return; }
     var mio = vm.players.filter(function (p) { return p.id === cb.myId; })[0], gioco = !!mio && !mio.via, guardo = (vm.guarda || []).some(function (x) { return x.id === cb.myId; });
     if (vm.fase === "coppie") {
       if (!o.C) { cb.chiedi("cp"); return attesaOn(t, o, "🏟️ Si fanno le coppie…"); }
@@ -1624,6 +1816,7 @@
       attesa: "Aspetta che l'host cominci!", onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
   function finaleOn(t, vm, cb) {
+    stile();
     var s = t.schermata({ icona: "🏟️", titolo: "Com'è finita" });
     var targa = !!t.guarda && !t.eliminazione, cl = vm.cl || [], fac = targa ? null : t.faccine();
     if (targa) s.classList.add("ar-fine-targa");
@@ -1635,6 +1828,11 @@
         t.el("span", { class: "punti", text: r.punti }) ]));
     });
     s._contenuto.appendChild(ol);
+    // 📸 la foto della partita da mandare nel gruppo (servono gli sfidanti: chi è arrivato alla fine li chiede)
+    if (vm.vq) s._contenuto.appendChild(t.el("div", { class: "ar-fine-foto" }, [tastoFoto(t, "btn btn-fantasma", function (fatto) {
+      var S2 = onPer(vm.gid).S; if (!S2) { if (cb.chiedi) cb.chiedi("sf"); return fatto(false); }
+      fotoArena(S2, vm.vq, cl, fatto);
+    })]));
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
     if (!cl.some(function (r) { return r.id === cb.myId; })) s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:10px", text: "Questa partita l'hai guardata." }));
     if (!t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) {

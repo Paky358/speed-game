@@ -41,7 +41,9 @@
   function nomeCorto(n) {
     n = String(n || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
     if (n.length <= 20) return n;
-    var di = /^(.+?) (di|da) /.exec(n); // «Madre Teresa di Calcutta» → «Madre Teresa»
+    var dt = /^(\S+) .+? detto (.+)$/.exec(n); // «Lorenzo de' Medici detto il Magnifico» → «Lorenzo il Magnifico»
+    if (dt && (dt[1] + " " + dt[2]).length <= 20) return dt[1] + " " + dt[2];
+    var di = /^(.+?) (di|da|del|della|dello|dei|degli|delle|d') /.exec(n); // «Madre Teresa di Calcutta» → «Madre Teresa», «Elisabetta II del Regno Unito» → «Elisabetta II»
     if (di && di[1].length <= 20 && di[1].split(" ").length <= 3) return di[1];
     var p = n.split(" ");
     while (p.length > 2 && /^[a-zà-ù]/.test(p[p.length - 1])) p.pop(); // «Alexandre Dumas padre» → «Alexandre Dumas»
