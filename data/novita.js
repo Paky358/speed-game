@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 500,
+    data: "2 dicembre 2026",
+    titolo: "Mini Asta: il portiere non fa più azioni da attaccante 🧤",
+    descrizione: [
+      "🧤 Quando il tuo portiere fa un assist si vede il suo lancio lungo dalla sua metà campo, mai più lui che dribbla, crossa o fa l'uno-due in area.",
+      "⚽ In avanti il portiere ci va solo nell'ultimo assalto dall'85' e nel raro gol di testa: i punti della giornata restano gli stessi."
+    ]
+  },
+  {
     v: 499,
     data: "2 dicembre 2026",
     titolo: "Memata: le categorie dei meme 🗂️",
