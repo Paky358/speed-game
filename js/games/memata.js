@@ -56,6 +56,13 @@
   function lista() { return window.SG_MEMATA || []; }
   // m[6] = { s: 1 } = il meme «didascalia sopra» (30 nov 2026): ha già i sottotitoli suoi nell'immagine, quindi il testo va in una
   // fascia bianca SOPRA l'immagine (scritte nere, come i meme «con la didascalia» dei social) e l'immagine resta intera sotto
+  // 🗂️ le categorie dei meme (30 nov 2026, #59): il 7° campo del meme { k: codice }; a ogni round ne esce una
+  // (a sorte, o tra quelle scelte dall'host nelle regole) e tutti i meme del round, «🔄 Cambia meme» compreso, sono di quella
+  var CATEGORIE = [["rea", "😮", "Reazioni"], ["ani", "🐶", "Animali"], ["car", "📺", "Cartoni"], ["fil", "🎬", "Film e serie"],
+    ["spo", "⚽", "Sport"], ["sch", "🧩", "Schemi"], ["web", "🎮", "Internet e giochi"], ["lav", "💼", "Lavoro e scuola"]];
+  var CAT_DI = {}; CATEGORIE.forEach(function (c) { CAT_DI[c[0]] = { e: c[1], n: c[2] }; });
+  function catDi(m) { return m && m[6] && m[6].k || null; }
+  function catValide(a) { return (Array.isArray(a) ? a : []).filter(function (k, i, x) { return CAT_DI[k] && x.indexOf(k) === i; }); }
   function sopraM(m) { return !!(m && m[6] && m[6].s); }
   function rec(m) { return [m[0], m[1], m[2], m[3], m[4] || null, sopraM(m) ? 1 : 0]; }   // (quello che viaggia: niente nome)
   var BANDA = 0.3;   // la fascia della didascalia: alta 0,3 della larghezza dell'immagine
@@ -285,14 +292,14 @@
     function libero(m) { return m && !rotte[m[0]] && !M.inPartita[m[0]] && usciti.indexOf(m[0]) < 0; }
     // pesca un meme: i più famosi escono più spesso (peso che scende con la posizione nell'elenco di Imgflip: a memoria vuota
     // circa 6 volte su 10 uno dei primi 300, 3 su 10 uno dei primi 100; poi la memoria li mette da parte e arrivano gli altri)
-    M.pesca = function (cond) {
+    M.pesca = function (cond, tutti) {
       var c = [], tot = 0;
       for (var i = 0; i < L.length; i++) {
-        var m = L[i]; if (!libero(m) || (cond && !cond(m, i))) continue;
+        var m = L[i]; if (!(tutti ? m && !rotte[m[0]] && !M.inPartita[m[0]] : libero(m)) || (cond && !cond(m, i))) continue;
         var w = Math.pow(1 + i / 150, -1.6) * (M.verificati[m[0]] ? 3 : 1); c.push([m, w]); tot += w;
       }
       if (!c.length) {
-        if (cond) return null;   // finito solo un gruppo (per esempio i famosi): chi chiama ripiega su tutto l'elenco
+        if (cond || tutti) return null;   // finito solo un gruppo (per esempio i famosi): chi chiama ripiega su tutto l'elenco
         usciti = []; scrivi(MEM_USCITE, usciti);   // finito tutto l'elenco: si ricomincia a dimenticare
         for (var j = 0; j < L.length; j++) if (!rotte[L[j][0]] && !M.inPartita[L[j][0]]) { c.push([L[j], 1]); tot += 1; }
         if (!c.length) return null;
@@ -301,7 +308,7 @@
       for (var k = 0; k < c.length; k++) { r -= c[k][1]; if (r <= 0) return c[k][0]; }
       return c[c.length - 1][0];
     };
-    M.prendi = function (cond) { var m = M.pesca(cond); if (m) { M.inPartita[m[0]] = 1; M.esce(m[0]); } return m; };
+    M.prendi = function (cond, tutti) { var m = M.pesca(cond, tutti); if (m) { M.inPartita[m[0]] = 1; M.esce(m[0]); } return m; };
     M.esce = function (id) { usciti = usciti.filter(function (x) { return x !== id; }); usciti.unshift(id); if (usciti.length > ricorda) usciti.length = ricorda; scrivi(MEM_USCITE, usciti); };
     M.rotta = function (id) { rotte[id] = Date.now(); scrivi(MEM_ROTTE, rotte); delete M.verificati[id]; };
     // si caricano in anticipo alcune immagini: quelle arrivate si usano prima, quelle che non arrivano non escono più
@@ -339,13 +346,14 @@
       riv: null,         // { lista: [...], passo }
       migliori: [],      // il meme migliore di ogni round (per «il meme della serata»)
       usati: [],
+      cats: catValide(imp.cat), cat: null,   // le categorie scelte dall'host ([] = a sorte a ogni round) e quella del round
       classifica: null, serata: null,
       players: [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), punti: 0 }],
       guarda: [], prossimi: [] };
     var R = t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), attesi = [];
     if (riprendo) {
       H = R.stato;
-      H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
+      H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = []; H.cats = H.cats || [];
       H.players.forEach(function (p) {
         if (p.id !== IO && !p.via && p.id !== (R.daRiserva && R.vecchioHost)) attesi.push(p.id);
         p.forse = false; p.via = p.id !== IO; if (p.id === IO) p.omino = t.mioOmino(p.nome);
@@ -373,7 +381,7 @@
     }
     function dopo(ms, fn) { ferma(); H.to = setTimeout(function () { H.to = null; if (vivo()) fn(); }, Math.max(0, ms)); }
 
-    t.onRegole = function (im) { if (H.fase !== "lobby") return; H.giri = im.giri || 3; H.tempo = im.tempo || 75; H.cambi = im.cambi != null ? im.cambi : 3; bd(); };
+    t.onRegole = function (im) { if (H.fase !== "lobby") return; H.giri = im.giri || 3; H.tempo = im.tempo || 75; H.cambi = im.cambi != null ? im.cambi : 3; H.cats = catValide(im.cat); bd(); };
     // i «🔄 Cambia meme» che restano a un giocatore in questa partita (-1 = senza limite)
     function restano(p) { return !H.cambi ? -1 : Math.max(0, H.cambi - ((p && p.cu) || 0)); }
 
@@ -434,7 +442,7 @@
     // la "foto" per tutti: MAI chi ha scritto quale meme (fino alla rivelazione)
     function vm() {
       var v = { fase: H.fase, codice: H.codice, pronta: H.pronta, giri: H.giri, tempo: H.tempo, giro: H.giro, partita: H.partita, stato: H.stato,
-        tiene: IO, rip: H.rip, fin: H.fin, resta: secondi(), tot: H.stato === "scrivi" ? H.tempo : H.stato === "vota" ? VOTO_S : 0,
+        tiene: IO, rip: H.rip, fin: H.fin, cat: H.cat, resta: secondi(), tot: H.stato === "scrivi" ? H.tempo : H.stato === "vota" ? VOTO_S : 0,
         players: H.players.map(function (p) {
           var x = H.mem[p.id];
           return { id: p.id, nome: p.nome, punti: p.punti, via: !!p.via, forse: !!p.forse, fatto: !!(x && x.f),
@@ -501,11 +509,28 @@
       H.players.forEach(function (p) { p.punti = 0; p.cu = 0; });
       prossimoGiro();
     }
-    function nuovoMeme(cond) {
+    // il meme nuovo: prima nella categoria del round (anche ripescando quelli già usciti), poi fuori (fam = i famosi, solo fuori)
+    function nuovoMeme(cond, fam) {
+      var nc = function (m, i) { return (!H.cat || catDi(m) === H.cat) && (!cond || cond(m, i)); };
+      var cf = fam && function (m, i) { return cond(m, i) && fam(m, i); };
       // (window.__MEMATA_FORZA = [id, …]: le prove e le foto scelgono i meme che escono, in ordine)
-      var fz = window.__MEMATA_FORZA, m = fz && fz.length && MZ.trova(fz.shift()) || MZ.prendi(cond) || MZ.prendi(null); if (!m) return null;
+      var fz = window.__MEMATA_FORZA, m = fz && fz.length && MZ.trova(fz.shift()) || MZ.prendi(nc) || (H.cat && MZ.prendi(nc, true)) || (cf && MZ.prendi(cf)) || MZ.prendi(cond) || MZ.prendi(null); if (!m) return null;
       H.usati.push(m[0]); MZ.prepara(8);
       return rec(m);
+    }
+    // la categoria del round: tra quelle scelte (o tra tutte quelle che hanno abbastanza meme), mai la stessa di fila se si può;
+    // le più grandi escono più spesso
+    function scegliCat() {
+      var conti = {}; lista().forEach(function (m) { var k = catDi(m); if (k) conti[k] = (conti[k] || 0) + 1; });
+      var pool = (H.cats.length ? H.cats : CATEGORIE.map(function (c) { return c[0]; })).filter(function (k) { return (conti[k] || 0) >= 8; });
+      if (!pool.length) return null;
+      var altre = pool.filter(function (k) { return k !== H.cat; });
+      var p = altre.length ? altre : pool, tot = 0;
+      // (le categorie con più meme escono più spesso: peso = radice di quanti meme ha, così «Reazioni» più di «Sport»)
+      p.forEach(function (k) { tot += Math.sqrt(conti[k]); });
+      var r = Math.random() * tot;
+      for (var i = 0; i < p.length; i++) { r -= Math.sqrt(conti[p[i]]); if (r <= 0) return p[i]; }
+      return p[p.length - 1];
     }
     function prossimoGiro() {
       ferma();
@@ -516,10 +541,11 @@
       if (H.giro > H.giri) return fine();
       entrano();
       H.fin = H.giro === H.giri && H.giri > 1;
+      H.cat = scegliCat();
       t.aCheSiamo((H.fin ? "Ultimo round" : "Round " + H.giro) + " di " + H.giri);
       H.mem = {}; H.vot = null; H.riv = null; H.scadPronti = 0; H.rotteDa = {};
       // l'ultimo round: lo stesso meme per tutti, uno dei famosi con almeno due riquadri
-      var uguale = H.fin ? nuovoMeme(function (m, i) { return i < 250 && !sopraM(m) && (!m[4] || m[4].length >= 2); }) : null;
+      var uguale = H.fin ? nuovoMeme(function (m) { return !sopraM(m) && (!m[4] || m[4].length >= 2); }, function (m, i) { return i < 250; }) : null;
       presenti().forEach(function (p) { H.mem[p.id] = { r: uguale || nuovoMeme(null), c: 0, x: [], f: false }; });
       H.stato = "scrivi"; H.scadenza = Date.now() + H.tempo * 1000;
       bd(); presenti().forEach(function (p) { segreti(p.id); });
@@ -561,7 +587,7 @@
     // l'ultimo round ha un meme solo per tutti: se non arriva a qualcuno si cambia per tutti (si ricomincia a scrivere)
     function cambiaUguale(vecchio) {
       if (H.cambiUguale >= 2) return; H.cambiUguale = (H.cambiUguale || 0) + 1;
-      var r = nuovoMeme(function (m, i) { return i < 250 && m[0] !== vecchio && !sopraM(m) && (!m[4] || m[4].length >= 2); });
+      var r = nuovoMeme(function (m) { return m[0] !== vecchio && !sopraM(m) && (!m[4] || m[4].length >= 2); }, function (m, i) { return i < 250; });
       Object.keys(H.mem).forEach(function (id) { var x = H.mem[id]; x.r = r; x.x = []; x.f = false; });
       H.scadenza = Math.max(H.scadenza, Date.now() + Math.min(H.tempo, 60) * 1000);
       bd(); presenti().forEach(function (p) { segreti(p.id); }); dopo(H.scadenza - Date.now() + ANTICIPO, chiudiScrittura);
@@ -947,7 +973,8 @@
       if (!guardo && ui.mio && ui.mio.g === vm.giro && ui.mio.p === vm.partita) {
         mostraSe(ui.scrivi, true);
         var fatto = !!ui.mio.fatto;
-        titolo = vm.fin ? "🔥 Stesso meme per tutti · punti doppi!" : fatto ? "✅ Consegnato!" : "✍️ Scrivi il tuo meme";
+        var ct = vm.cat && CAT_DI[vm.cat];
+        titolo = vm.fin ? "🔥 Stesso meme per tutti · punti doppi!" : fatto ? "✅ Consegnato!" : ct ? ct.e + " " + ct.n + " · scrivi il tuo meme" : "✍️ Scrivi il tuo meme";
         anteprima(ui);
         mostraSe(ui.cambia, !vm.fin && ui.mio.cambi !== 0 && !fatto);
         ui.cambia.disabled = !!ui.mio.chiesto;
@@ -961,7 +988,8 @@
       } else {
         ui.P.metti(null);
         var n = vm.players.filter(function (p) { return !p.via; }).length, f = vm.players.filter(function (p) { return !p.via && p.fatto; }).length;
-        titolo = "✍️ Stanno scrivendo i loro meme…"; nota = f + " di " + n + " hanno finito";
+        var ct2 = vm.cat && CAT_DI[vm.cat];
+        titolo = ct2 ? ct2.e + " " + ct2.n + " · stanno scrivendo…" : "✍️ Stanno scrivendo i loro meme…"; nota = f + " di " + n + " hanno finito";
         if (!guardo && !ui.mio) nota = "Arriva il tuo meme…";
       }
     } else if (st === "vota" && vm.voto) {
@@ -1286,9 +1314,9 @@
     ritardatari: RITARDATARI,
     riprende: true,
     riserva: true,
-    riassunto: function (imp) { var c = imp.cambi != null ? imp.cambi : 3; return (imp.giri || 3) + " round · " + (imp.tempo || 75) + " secondi per scrivere · " + (c ? c + (c === 1 ? " cambio" : " cambi") + " di meme" : "cambi di meme senza limite"); },
+    riassunto: function (imp) { var c = imp.cambi != null ? imp.cambi : 3, k = catValide(imp.cat); return (imp.giri || 3) + " round · " + (imp.tempo || 75) + " secondi per scrivere · " + (k.length === 1 ? CAT_DI[k[0]].e + " " + CAT_DI[k[0]].n : k.length ? k.length + " categorie" : "🎲 categoria a sorte") + " · " + (c ? c + (c === 1 ? " cambio" : " cambi") + " di meme" : "cambi di meme senza limite"); },
     regole: [
-      "A ogni round ognuno riceve un <b>meme famoso coi riquadri vuoti</b>: tocca un riquadro, scrivi il tuo testo e guarda subito come viene. Se non ti ispira, puoi toccare <b>🔄 Cambia meme</b> (quante volte in tutta la partita lo sceglie l'host: di solito 3).",
+      "A ogni round esce una <b>categoria</b> (animali, cartoni, film e serie…: a sorte, o quelle scelte dall'host) e ognuno riceve un <b>meme famoso coi riquadri vuoti</b>: tocca un riquadro, scrivi il tuo testo e guarda subito come viene. Se non ti ispira, puoi toccare <b>🔄 Cambia meme</b> (quante volte in tutta la partita lo sceglie l'host: di solito 3).",
       "Poi i meme passano uno alla volta, <b>senza nome</b>: vota quanto fa ridere (😂 fortissimo 200 punti, 🙂 carino 100, 😐 meh 0). Il tuo non lo voti. Se piace a tutti con 😂: <b>💯 +200</b>.",
       "Alla rivelazione si scopre chi li ha scritti, dal meno votato al più votato. L'<b>ultimo round</b> è uguale per tutti: lo stesso meme, punti doppi!",
       "Alla fine il <b>⭐ meme della serata</b> si manda su WhatsApp. I modelli dei meme arrivano da imgflip.com."
@@ -1299,7 +1327,8 @@
       var pr = leggi("sg-memata-regole", {}) || {};
       dove.giri = [3, 5, 7].indexOf(pr.giri) >= 0 ? pr.giri : 3; dove.tempo = [45, 75, 120].indexOf(pr.tempo) >= 0 ? pr.tempo : 75;
       dove.cambi = [1, 3, 5, 10, 50, 0].indexOf(pr.cambi) >= 0 ? pr.cambi : 3;
-      function salva() { scrivi("sg-memata-regole", { giri: dove.giri, tempo: dove.tempo, cambi: dove.cambi }); }
+      dove.cat = catValide(pr.cat);
+      function salva() { scrivi("sg-memata-regole", { giri: dove.giri, tempo: dove.tempo, cambi: dove.cambi, cat: dove.cat }); }
       function scelta(tit, chiave, valori, testo, pre) {
         box.appendChild(el("div", { class: "etichetta", text: tit }));
         var g = el("div", { class: "modo-griglia", style: "display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))" });
@@ -1314,6 +1343,24 @@
       scelta("Quanti round", "giri", [3, 5, 7], function (n) { return n + " round"; }, dove.giri);
       scelta("Tempo per scrivere", "tempo", [45, 75, 120], function (n) { return n + " secondi"; }, dove.tempo);
       scelta("Meme da cambiare (in tutta la partita)", "cambi", [1, 3, 5, 10, 50, 0], function (n) { return n ? String(n) : "∞ Senza limite"; }, dove.cambi);
+      // 🗂️ le categorie: «🎲 A sorte a ogni giro» (di partenza) oppure una o più categorie fisse (a ogni round una di quelle)
+      box.appendChild(el("div", { class: "etichetta", text: "Categorie dei meme" }));
+      var gc = el("div", { class: "modo-griglia", style: "display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))" });
+      var bSorte = el("button", { class: "modo-chip", style: "justify-content:center;grid-column:1/-1", onclick: function () { dove.cat = []; salva(); ridisegna(); } }, [el("div", { class: "mt", text: "🎲 A sorte a ogni giro" })]);
+      gc.appendChild(bSorte);
+      var bCat = CATEGORIE.map(function (c) {
+        var b = el("button", { class: "modo-chip", style: "justify-content:center", onclick: function () {
+          var i = dove.cat.indexOf(c[0]); if (i >= 0) dove.cat.splice(i, 1); else dove.cat.push(c[0]);
+          dove.cat = catValide(dove.cat); salva(); ridisegna();
+        } }, [el("div", { class: "mt", text: c[1] + " " + c[2] })]);
+        b.setAttribute("data-cat", c[0]); gc.appendChild(b); return b;
+      });
+      function ridisegna() {
+        bSorte.className = "modo-chip" + (dove.cat.length ? "" : " attiva");
+        bCat.forEach(function (b) { b.className = "modo-chip" + (dove.cat.indexOf(b.getAttribute("data-cat")) >= 0 ? " attiva" : ""); });
+      }
+      ridisegna();
+      box.appendChild(gc);
     },
     avvia: function (t) {
       if (t.linkParams && t.linkParams.stanza) return ospite(t, t.linkParams.stanza);

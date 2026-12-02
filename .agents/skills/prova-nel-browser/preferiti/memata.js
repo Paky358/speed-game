@@ -14,6 +14,7 @@
 // mm9 in due: partita intera (ognuno vota il meme dell'altro), classifica e meme della serata.
 // mm8 l'host ricarica mentre si vota: il voto già dato da Giulia resta (non deve rivotare) e conta alla rivelazione.
 // mm11 il testo mai gigante (28 px su 330) e la «didascalia sopra» (fascia bianca in alto) sullo schermo e nella foto.
+// mm12 le categorie: una fissa (anche dopo «Cambia meme» e nell'ultimo round), a sorte (ogni round una, mai la stessa di fila).
 // mm7 l'host ricarica DUE volte di fila mentre si scrive (la seconda durante il respiro): si riprende lo stesso round.
 (function () {
   "use strict";
@@ -455,5 +456,50 @@
       if (err.length) no(err.slice(0, 6).join(" · "));
       return esito.join("; ");
     } finally { fr.parentNode && fr.parentNode.removeChild(fr); }
+  } });
+  // mm12 (30 nov 2026): le categorie. Con «🐶 Animali» scelta nelle regole tutti i meme del round sono animali (anche dopo
+  // «🔄 Cambia meme») e il titolo lo dice; «🎲 A sorte» dà a ogni round una categoria (mai la stessa di fila) e i meme sono di quella
+  COPIONE.aggiungi("mm12", { nome: "Memata: le categorie (una fissa, Cambia meme dentro la categoria, a sorte a ogni round)", fai: async function () {
+    function idDi(w) { var im = w && w.document.querySelector(".me-img"); var m = im && /i\.imgflip\.com\/([^.]+)\./.exec(im.src || ""); return m ? m[1] : null; }
+    function catDi(w, id) { var L = w.SG_MEMATA || []; for (var i = 0; i < L.length; i++) if (L[i][0] === id) return L[i][6] && L[i][6].k || null; return "?"; }
+    var nomi = ["Paky", "Giulia", "Luca"], esito = [];
+    // 1) una categoria fissa: Animali
+    var Z = await MM.stanza(["Giulia", "Luca"], { imp: { tempo: 40, giri: 3, cambi: 3, cat: ["ani"] } }), C = Z.C;
+    if (!await W.aspetta(function () { return vm(C).stato === "scrivi" && nomi.every(function (n) { return idDi(F(n)); }); }, 12000)) no("i meme del round 1 non arrivano");
+    if (vm(C).cat !== "ani") no("la categoria del round è «" + vm(C).cat + "» invece di ani");
+    nomi.forEach(function (n) { var id = idDi(F(n)), k = catDi(F(n), id); if (k !== "ani") no(n + " ha il meme " + id + " di categoria «" + k + "»"); });
+    if (!/Animali/.test(F("Giulia").document.querySelector(".me-titolo").textContent)) no("il titolo non dice la categoria («" + F("Giulia").document.querySelector(".me-titolo").textContent + "»)");
+    // «🔄 Cambia meme» resta negli animali
+    var G = F("Giulia"), prima = idDi(G), b = G.document.querySelector(".me-cambia");
+    if (!b || !b.offsetParent) no("Giulia non ha «🔄 Cambia»");
+    MM.tocca(G, b);
+    if (!await W.aspetta(function () { return idDi(F("Giulia")) && idDi(F("Giulia")) !== prima; }, 8000)) no("il cambio non arriva");
+    var dopo = idDi(F("Giulia")); if (catDi(F("Giulia"), dopo) !== "ani") no("dopo il cambio il meme " + dopo + " è «" + catDi(F("Giulia"), dopo) + "»");
+    esito.push("Animali: 3 meme animali, il cambio " + prima + " → " + dopo + " animale");
+    // i round dopo restano animali (anche l'ultimo, uguale per tutti)
+    for (var g = 2; g <= 3; g++) {
+      var gg = g;
+      await MM.finoAllaFine(C, nomi, { ferma: function (v) { return v.giro === gg && v.stato === "scrivi" && idDi(F("Paky")); } });
+      await W.dorme(400);
+      var k2 = catDi(F("Paky"), idDi(F("Paky"))); if (vm(C).cat !== "ani" || k2 !== "ani") no("al round " + g + " categoria «" + vm(C).cat + "», meme «" + k2 + "»");
+    }
+    if (!await MM.finoAllaFine(C, nomi)) no("la partita con gli animali non finisce");
+    // 2) a sorte: ogni round una categoria, mai la stessa di fila, e i meme sono di quella
+    COPIONE.aiuti.pulisci && COPIONE.aiuti.pulisci();
+    Z = await MM.stanza(["Giulia", "Luca"], { imp: { tempo: 40, giri: 3, cambi: 1 } }); C = Z.C;
+    var viste = [];
+    for (var r = 1; r <= 2; r++) {
+      var rr = r;
+      if (rr > 1) await MM.finoAllaFine(C, nomi, { ferma: function (v) { return v.giro === rr && v.stato === "scrivi"; } });
+      if (!await W.aspetta(function () { return vm(C).giro === rr && vm(C).stato === "scrivi" && nomi.every(function (n) { return idDi(F(n)); }); }, 12000)) no("a sorte: i meme del round " + rr + " non arrivano");
+      await W.dorme(300);
+      var cat = vm(C).cat; if (!cat) no("a sorte: il round " + rr + " non ha una categoria");
+      nomi.forEach(function (n) { var k = catDi(F(n), idDi(F(n))); if (k !== cat) no("a sorte, round " + rr + " (" + cat + "): " + n + " ha un meme «" + k + "»"); });
+      viste.push(cat);
+    }
+    if (viste[0] === viste[1]) no("a sorte la stessa categoria due round di fila (" + viste[0] + ")");
+    // le regole: la scelta c'è, «A sorte» accesa di partenza
+    esito.push("a sorte: " + viste.join(" → "));
+    return esito.join("; ");
   } });
 })();

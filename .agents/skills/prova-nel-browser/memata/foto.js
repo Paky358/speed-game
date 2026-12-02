@@ -100,6 +100,14 @@ async function turno() {
     await dorme(1200);
     await due("Paky", "saletta-host");
     await due(AMICI[0], "saletta-amico");
+    // le regole dell host (le categorie): si aprono, foto, si chiudono
+    if (arg.regole) {
+      await ev(() => window.clicca(window.finestra("Paky"), /Regole/)); await dorme(900);
+      await due("Paky", "regole");
+      await ev(() => { const w = window.finestra("Paky"); const e = [].find.call(w.document.querySelectorAll(".etichetta"), x => /Categorie/.test(x.textContent)); if (e) e.scrollIntoView({ block: "start" }); }); await dorme(500);
+      await due("Paky", "regole-categorie");
+      await ev(() => { const w = window.finestra("Paky"); w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); window.clicca(w, /^(Fatto|Chiudi|✕|OK|Ok)$/); }); await dorme(700);
+    }
     await ev(() => window.clicca(window.finestra("Paky"), /Comincia/));
     let tardi = false;
     for (let giro = 1; giro <= GIRI; giro++) {
