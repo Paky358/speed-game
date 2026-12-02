@@ -1110,6 +1110,7 @@
       if (sel) { tess.appendChild(el("span", { class: "tess-voto", "aria-hidden": "true", text: "🗳️" })); tessere[g.id] = tess; }
       griglia.appendChild(tess);
     });
+    s._contenuto.appendChild(cuore.legendaModi(lista));   // (🌐 📱 ⚔️: i simbolini in fondo alle tessere)
     s._contenuto.appendChild(griglia);
     if (sel) {
       bVota = el("button", { class: "btn btn-primario sl-si-vota", type: "button", onclick: function () { if (sel.length >= 2) cuore.salaVotoApri(sel.slice()); } });

@@ -651,7 +651,7 @@
     var s = schermata({ icona: "🎮", titolo: "Quale gioco?", sotto: "Più è difficile, più punti vale",
       indietro: schermataTorneoHub });
     s.classList.add("scelta-giochi");   // (📱 le tessere come in home: due per riga, senza descrizione)
-    var griglia = el("div", { class: "griglia-giochi compatta tess-due" }), n = torneo.giocatori.length, tolti = 0;
+    var griglia = el("div", { class: "griglia-giochi compatta tess-due" }), n = torneo.giocatori.length, tolti = 0, visti = [];
     // sullo stesso telefono: niente giochi solo online, e solo i giochi dove giocate TUTTI (in 3 niente giochi a due:
     // giocherebbero solo i primi due della lista e gli altri resterebbero senza punti)
     giochi.forEach(function (g) {
@@ -661,9 +661,10 @@
       if (g.postiOnline && Math.max(g.postiOnline, +g.aSquadre || 0) < n) { tolti++; return; }   // (a squadre: Calcio Biliardo fino a 4)
       var tess = tesseraGioco(g, function () { schermataPreGioco(g, { torneo: true }); }, true);
       tess.querySelector(".info").appendChild(rigaPuntiTorneo(g));
-      griglia.appendChild(tess);
+      griglia.appendChild(tess); visti.push(g);
     });
     if (tolti) s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "Qui trovi i giochi dove giocate tutti e " + n + " insieme." }));
+    s._contenuto.appendChild(cuore.legendaModi(visti));   // (🌐 📱 ⚔️: i simbolini in fondo alle tessere)
     s._contenuto.appendChild(griglia);
     mostra(s);
   }
