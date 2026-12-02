@@ -4092,6 +4092,13 @@
         if (az && !fgE && e.m >= 92) { var rv0 = ei > 0 ? P.ev[ei - 1].r || [0, 0] : [0, 0], mioV = rv0[e.s === "c" ? 0 : 1], suoV = rv0[e.s === "c" ? 1 : 0]; if (mioV - suoV === 1 && h01(chiaveEv(P, e, "vuota")) < VARIETA.vuota) e.v = "centrovuota"; }
         // 20 il gol lampo: tutto quello che succede al primo minuto parte dal calcio d'inizio
         if (az && !fgE && e.m === 1) e.v = "lampo";
+        // 🧤 IL PORTIERE FA SOLO IL PORTIERE (2 dic 2026, il proprietario: «il mio portiere, Thiam del Monza, ha fatto lui l'azione: è entrato in
+        // area, ha scartato la gente e ha provato a fare assist crossandola… il portiere non deve fare l'azione»). Nel fanta il portiere fa qualche
+        // assist (PESO_ASS.P): la giornata e i punti restano quelli (questa riga non usa numeri a caso), ma quando chi passa è un portiere si vede
+        // SEMPRE il suo lancio lungo dalla sua metà campo, la «🏃 FUGA DA CENTROCAMPO»: mai cross, uno-due, dribbling, scene dalla fascia, anche dopo
+        // le scene da finale, il gol lampo, la porta vuota e le varianti di qui sopra. Decide solo chi passa, che si sa prima: uguale per gol,
+        // occasioni e gol annullati (anti-spoiler). In avanti il portiere va solo da attore pA (ultimo assalto, il portiere che segna). Prova po1
+        if (az && e.ass && ruoloK(e.ass) === "P") e.v = "fuga";
         // 31 la gomitata e il VAR: alcuni rossi, gialli e falli senza cartellino di difensori e punte diventano un duello aereo rivisto al monitor
         if ((e.t === "esp" || e.t === "amm" || (e.t === "rec" && e.nv)) && !e.dg && e.chi) {
           var y = (rose[e.s === "c" ? P.c : P.f] || []).filter(function (x) { return x.k === e.chi; })[0], rf = y ? ruoloFine(y) : "";
@@ -6430,7 +6437,7 @@
         } else if (esito === "linea") { muovi(por, 0.5, 0.52, 0.9); if (op.lento) rallenta(0.57, 0.8); calcia(tira, 0.57); palla([[0.57, 0.553, 0.81, 0], [0.59, 0.56, 0.83, 0.2], [0.72, 0.68, 0.82, 1.4], [1, 0.76, 0.8, 0]]); muovi(dF1, 0.59, 0.556, 0.825); posa(dF1, 0.57, {}); posa(dF1, 0.59, { cade: -0.6, salto: 0.1 }); posa(dF1, 0.71, { cade: -0.6 }); posa(dF1, 0.83, {}); scritta(0.59, "SALVATAGGIO!", "#69db7c"); tg = sc.dunque = 0.59; }
         else { muovi(por, 0.5, 0.52, 0.9); tg = tiro(0.57, [0.553, 0.81], 0.3, { dur: 0.09 }); }
         sc.segui = 0.3;   // (gli altri vanno un po' di più dietro al pallone: la difesa rincorre)
-        if (pF2 && et.passa && (tipo === "gol" || tipo === "ann")) festa(pF2, tg + 0.06);
+        if (pF2 && et.passa && (tipo === "gol" || tipo === "ann") && ruoloK(et.passa.k) !== "P") festa(pF2, tg + 0.06);   // 🧤 (2 dic 2026: il portiere che ha lanciato resta nella sua metà campo, non corre a esultare dall'altra parte)
       } else if (v === "contro") {
         if (kv === "dopoangolo") {   // 🎬 (22 nov 2026, n. 18) IL CONTROPIEDE DOPO L'ANGOLO DEGLI ALTRI: la respinta di testa nella nostra area, chi passa la raccoglie
           // nella sua metà campo e lancia subito: chi tira parte da lontanissimo, gli altri sono ancora tutti nell'area di là e rincorrono
