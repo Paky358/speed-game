@@ -23,7 +23,7 @@ var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1 };
 // 🕓 le pagine IN ATTESA: si preparano in sito-in-attesa/ (la costruzione NON la copia), fuori dalla mappa, dagli elenchi e dai link.
 // Per pubblicarne una: via da qui, rifai le pagine e la costruzione. Mini Asta, Ruota e Prezzo hanno aspettato i nomi nuovi
 // fino al 27 nov 2026 (il proprietario li ha scelti: ora sono accese).
-var IN_ATTESA = {};
+var IN_ATTESA = { arena: 1 };   // 🏟️ L'Arena (3 dic 2026): pubblicata per provarla, il nome non è ancora deciso
 // 🏷️ i nomi nuovi dei giochi (scelti dal proprietario il 27 nov 2026): li mette nell'app la chat dei nomi (ramo nomi-nuovi); qui valgono
 // già, così le pagine escono coi nomi giusti anche se le schede dicono ancora quelli di prima. Quando le schede li hanno, si può togliere.
 var NOMI = {

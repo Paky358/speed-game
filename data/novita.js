@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 502,
+    data: "3 dicembre 2026",
+    titolo: "Gioco nuovo: L'Arena 🏟️",
+    descrizione: [
+      "🏟️ 24 sfidanti su un'isola e uno solo ne esce: ognuno di voi fa la sua coppia (un amico, un personaggio famoso, chi volete; o «🎲 Un famoso a caso»), le altre le completa il gioco.",
+      "📖 Poi si guarda: l'Arena va avanti da sola, giorno e notte, e racconta tutto. La corsa al Forziere, le alleanze, i tradimenti, le trappole, i duelli, fino a chi vince a tutto schermo.",
+      "🩸 Due toni nelle regole: Crudo (di partenza) o 😅 Leggero.",
+      "🎯 Prima del via si punta su chi vince; 🪂 chi ha già i suoi due sfidanti fuori può mandare regali dal cielo a chi è ancora dentro; 📜 «Rileggi» per rivedere tutto quello che è successo.",
+      "📱 Si gioca su un telefono solo o online, ognuno dal suo, anche nella Sala della serata. A fine partita 📸 la foto per WhatsApp con chi ha vinto."
+    ]
+  },
+  {
     v: 501,
     data: "2 dicembre 2026",
     titolo: "Mini Asta: il lancio lungo del portiere 🧤",
