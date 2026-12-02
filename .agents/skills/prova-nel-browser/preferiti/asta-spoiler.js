@@ -29,12 +29,12 @@
     var w = await W.apriTel("Paky", { x: 0 }), M = await motore(w), ko = [], prove = 0, nomiVisti = 0;
     var SCENE = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo",
       "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee",
-      "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo"];   // (22 nov 2026, gruppo 2: la punizione dalla fascia in porta, la punizione a due, il tiki-taka, la sponda, la porta vuota da centrocampo, il gol lampo)   // (22 nov 2026: il cambio di gioco; le varianti del gruppo 1 sono dentro le scene di sempre, dal seme: angolo corto, finta, dribbling, cross… o tiro, scavetto, palo-palo…)   // (15 nov 2026: la fuga da centrocampo, le rimesse)   // (14 nov 2026 sera: anche la ribattuta, col gol e parata) (11-12 nov 2026: le azioni nuove; la punizione sotto la barriera è dentro «punizione», un seme su cinque)
+      "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "fuga+lancio"];   // (2 dic 2026: la fuga che parte dal lancio lungo del portiere)   // (22 nov 2026, gruppo 2: la punizione dalla fascia in porta, la punizione a due, il tiki-taka, la sponda, la porta vuota da centrocampo, il gol lampo)   // (22 nov 2026: il cambio di gioco; le varianti del gruppo 1 sono dentro le scene di sempre, dal seme: angolo corto, finta, dribbling, cross… o tiro, scavetto, palo-palo…)   // (15 nov 2026: la fuga da centrocampo, le rimesse)   // (14 nov 2026 sera: anche la ribattuta, col gol e parata) (11-12 nov 2026: le azioni nuove; la punizione sotto la barriera è dentro «punizione», un seme su cinque)
     var ESITI = ["gol", "parata", "palo", "traversa", "fuori", "alto", "linea"];
     SCENE.forEach(function (v) {
       for (var seme = 1; seme <= 300; seme++) {
-        var et = { tira: "Tira", passa: "Passa", para: "Para" }, op = { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true };
-        var sc = ESITI.map(function (es) { return M.scena(es === "gol" ? "gol" : "occ", v, es, null, et, op); });
+        var et = { tira: "Tira", passa: "Passa", para: "Para" }, op = { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true, lancio: v.indexOf("+lancio") > 0 }, v1 = v.split("+")[0];
+        var sc = ESITI.map(function (es) { return M.scena(es === "gol" ? "gol" : "occ", v1, es, null, et, op); });
         prove++;
         sc.forEach(function (s, i) {
           if (!i) return;

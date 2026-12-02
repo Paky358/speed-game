@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 501,
+    data: "2 dicembre 2026",
+    titolo: "Mini Asta: il lancio lungo del portiere 🧤",
+    descrizione: [
+      "🧤 Nuova azione: il portiere rinvia lungo dalla sua area e l'attaccante parte verso la porta. Capita a tutte le squadre, e di più a chi gioca così, come il Napoli.",
+      "🤫 Vedere il portiere che lancia non dice più come finisce: a volte è gol, più spesso no, come le altre azioni.",
+      "🙈 Il portiere che segna di testa nel recupero non diventa più un tiro da centrocampo."
+    ]
+  },
+  {
     v: 500,
     data: "2 dicembre 2026",
     titolo: "Mini Asta: il portiere non fa più azioni da attaccante 🧤",

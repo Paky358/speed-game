@@ -3965,6 +3965,11 @@
   // 🧱 (15 nov 2026, il proprietario: «i difensori segnano un po' di più, non di tanto ma comunque sono da aumentare») D da 0,09 a 0.15: prima
   // i difensori facevano circa 6 gol su 100, ora circa 9 (in Serie A sono un po' di più: si resta un po' sotto). Tra difensori decide la quotazione
   var PESO_GOL = { A: 1, C: 0.32, D: 0.15, P: 0 }, PESO_ASS = { A: 0.55, C: 1, D: 0.35, P: 0.02 };
+  // 🧤 IL LANCIO LUNGO DEL PORTIERE (2 dic 2026, il proprietario: «il lancio lungo del portiere potrebbe essere anche un'altra azione, dato che ci sono
+  // squadre che giocano così, ad esempio il Napoli»): una parte dei tiri senza assist da fuori, a giro, al volo e degli slalom comincia col rinvio
+  // lungo del portiere della squadra che attacca (la fuga con lui che lancia dalla sua area: varietaGiornata, numeri fissi del momento, mai l'esito né
+  // il tipo). LANCIO_SQ: le squadre che giocano più così. Anche l'assist vero di un portiere si vede così: vedere il portiere che lancia non dice come finisce
+  var LANCIO_P = 0.18, LANCIO_SQ = { Napoli: 2.5 };
   // 📏 (15 nov 2026, il proprietario: «i gol in più dei difensori soprattutto ai difensori alti, di testa sull'angolo: il gol alla Bremer») il peso
   // di un difensore tra chi segna è 0,09 (com'era) + 0,06 solo per i centimetri sopra i 180: fino a 180 cm 0,09, 183 cm 0,118, 186 cm 0,145,
   // 188 cm 0,163, 190 cm 0,182, 193 cm 0,209, 196 cm 0,237 (in media 0,15, PESO_GOL.D: i difensori fanno circa 9 gol su 100 e quelli da
@@ -4089,16 +4094,17 @@
         // 16 la sponda e il tiro al volo: dai cross dove chi passa è una punta e chi segna non è alto (di testa ci vanno gli alti)
         if (az && e.v === "cross" && e.ass && e.chi && ruoloK(e.ass) === "A" && cmDi(e.chi) < ALT_MEDIA && h01(chiaveEv(P, e, "sponda")) < VARIETA.sponda) e.v = "sponda";
         // 19 la porta vuota da centrocampo: solo in fondo al recupero, se la squadra che attacca è avanti di un gol (gli altri hanno mandato su anche il portiere). Dal risultato di PRIMA, mai dall'esito
-        if (az && !fgE && e.m >= 92) { var rv0 = ei > 0 ? P.ev[ei - 1].r || [0, 0] : [0, 0], mioV = rv0[e.s === "c" ? 0 : 1], suoV = rv0[e.s === "c" ? 1 : 0]; if (mioV - suoV === 1 && h01(chiaveEv(P, e, "vuota")) < VARIETA.vuota) e.v = "centrovuota"; }
+        if (az && !fgE && e.m >= 92) { var rv0 = ei > 0 ? P.ev[ei - 1].r || [0, 0] : [0, 0], mioV = rv0[e.s === "c" ? 0 : 1], suoV = rv0[e.s === "c" ? 1 : 0]; if (mioV - suoV === 1 && !(e.chi && ruoloK(e.chi) === "P") && h01(chiaveEv(P, e, "vuota")) < VARIETA.vuota) e.v = "centrovuota"; }   // 🧤 (2 dic 2026: mai il portiere che segna)
         // 20 il gol lampo: tutto quello che succede al primo minuto parte dal calcio d'inizio
-        if (az && !fgE && e.m === 1) e.v = "lampo";
+        if (az && !fgE && e.m === 1 && !(e.chi && ruoloK(e.chi) === "P")) e.v = "lampo";
         // 🧤 IL PORTIERE FA SOLO IL PORTIERE (2 dic 2026, il proprietario: «il mio portiere, Thiam del Monza, ha fatto lui l'azione: è entrato in
         // area, ha scartato la gente e ha provato a fare assist crossandola… il portiere non deve fare l'azione»). Nel fanta il portiere fa qualche
         // assist (PESO_ASS.P): la giornata e i punti restano quelli (questa riga non usa numeri a caso), ma quando chi passa è un portiere si vede
         // SEMPRE il suo lancio lungo dalla sua metà campo, la «🏃 FUGA DA CENTROCAMPO»: mai cross, uno-due, dribbling, scene dalla fascia, anche dopo
         // le scene da finale, il gol lampo, la porta vuota e le varianti di qui sopra. Decide solo chi passa, che si sa prima: uguale per gol,
         // occasioni e gol annullati (anti-spoiler). In avanti il portiere va solo da attore pA (ultimo assalto, il portiere che segna). Prova po1
-        if (az && e.ass && ruoloK(e.ass) === "P") e.v = "fuga";
+        if (az && e.ass && ruoloK(e.ass) === "P") { e.v = "fuga"; e.lancio = 1; }
+        else if (az && !e.ass && !fgE && e.chi && comprati[e.chi] && /^(fuori|giro|volee|slalom)$/.test(e.v || "") && h01(chiaveEv(P, e, "lancio")) < LANCIO_P * (LANCIO_SQ[e.s === "c" ? P.c : P.f] || 1)) { e.v = "fuga"; e.lancio = 1; }   // (e per tutti: dai tiri senza assist dei vostri, che hanno anche i tiri sbagliati; i gol di chi non è di nessuno non hanno occasioni, sarebbero quasi sempre gol)
         // 31 la gomitata e il VAR: alcuni rossi, gialli e falli senza cartellino di difensori e punte diventano un duello aereo rivisto al monitor
         if ((e.t === "esp" || e.t === "amm" || (e.t === "rec" && e.nv)) && !e.dg && e.chi) {
           var y = (rose[e.s === "c" ? P.c : P.f] || []).filter(function (x) { return x.k === e.chi; })[0], rf = y ? ruoloFine(y) : "";
@@ -4608,6 +4614,7 @@
         else if (e.t === "rigN") { dai(e.chi, e.m, "rigN", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "rigN", 0, pi, ei); }); }   // (📺 il rigore negato: niente punti)
         else if (e.t === "ann") { dai(e.chi, e.m, "ann", 0, pi, ei); dai(e.ass, e.m, "ann", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "ann", 0, pi, ei); }); }
         else if (e.t === "occ") { var pa = e.esito === "parata"; dai(e.chi, e.m, "occ", 0, pi, ei, pa ? null : VOTO_SBAGLIA); if (CON_PASSA[e.v]) dai(e.ass, e.m, "occ", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "occ", 0, pi, ei, pa ? VOTO_PARATA : null); }); }   // (anche il portiere che difende vede il momento: se para, il voto sale)
+        if (e.lancio && (e.t === "gol" || e.t === "occ" || e.t === "ann")) por[e.s].forEach(function (y) { if (y.k !== e.ass) dai(y.k, e.m, "occ", 0, pi, ei, 0); });   // 🧤 (2 dic 2026) il lancio lungo del vostro portiere lo vedete anche quando non è l'assist: niente punti, voto fermo
       });
       ["c", "f"].forEach(function (s) { if (!presi[s]) por[s].forEach(function (y) { dai(y.k, 90, "inv", 1, pi, -1); }); });   // (🔒 nei punti dal vivo il +1 c'è dal fischio d'inizio: portaIniziale)
     });
@@ -5495,7 +5502,8 @@
     // il rallentatore prima del tiro: MAI deciso da come finisce (prima partiva solo sui non-gol: era uno spoiler). ⏱️ (27 nov 2026) su OGNI tiro
     // e sempre lungo uguale (prima sui rigori, dal 75' e un tiro su tre: «veloci, poi lente»)
     if (e.v === "assedio" || e.v === "ultimo") T = [T[0], T[1], T[2] * 1.3, T[3]];
-    var op = { verso: versoDi(P, R.gk, sqAtt, e.m), lato: seme % 2 ? 1 : -1, seme: seme, rib: e.rib, ribGol: e.ribGol, come: comeV, noAng: e.noAng, difesa: difesa, lento: true };   // (⚽ la porta che si attacca: la squadra e il tempo, versoDi)
+    var op = { verso: versoDi(P, R.gk, sqAtt, e.m), lato: seme % 2 ? 1 : -1, seme: seme, rib: e.rib, ribGol: e.ribGol, come: comeV, noAng: e.noAng, difesa: difesa, lento: true, lancio: !!e.lancio && v === "fuga" };
+    if (op.lancio) ann = ["🧤 LANCIO LUNGO DEL PORTIERE", ann[1]];   // (2 dic 2026: la fuga che parte dal rinvio del portiere)   // (⚽ la porta che si attacca: la squadra e il tempo, versoDi)
     var lD = e.ass && SC_LATO[v] ? latoDifK(e.ass) : null;   // 🏃 (il terzino destro arriva dalla destra di chi attacca, il sinistro dalla sinistra)
     if (lD === "d" || lD === "s") op.lato = (lD === "d" ? 1 : -1) * (op.verso || 1) * SC_LATO[v];
     if ((t === "ann" && e.perche === "fuorigioco") || (t === "gol" && e.varOk === "fuorigioco")) { op.bandiera = true; op.fgOltre = t === "ann"; }   // 🚩 (gol annullato o convalidato: uguali fino alla decisione)
@@ -6421,9 +6429,9 @@
         tg = tiro(0.47, [0.53, 0.7], 0.2, { dur: 0.12 });
       } else if (v === "fuga") {   // 🏃 (15 nov 2026, il proprietario) la fuga da centrocampo: la difesa è alta, in linea appena oltre la metà campo; un compagno
         // lancia dalla sua metà, lui parte in linea coi difensori, la prende e va da solo verso la porta coi difensori alle spalle; l'arbitro segue
-        var pF2 = att("A", et.passa, [[0, 0.38, -0.2], [0.1, 0.4, -0.15], [0.6, 0.43, 0.05]]); calcia(pF2, 0.1);
+        var pF2 = op.lancio ? att("pA", null, [[0, 0.47, -0.66], [0.1, 0.47, -0.64], [0.6, 0.48, -0.66]]) : att("A", et.passa, [[0, 0.38, -0.2], [0.1, 0.4, -0.15], [0.6, 0.43, 0.05]]); calcia(pF2, 0.1);   // 🧤 (2 dic 2026) col lancio lungo lancia il portiere dalla sua area
         tira = att("A", et.tira, [[0, 0.6, 0.04], [0.1, 0.58, 0.08], [0.27, 0.6, 0.33], [0.45, 0.575, 0.62], [0.57, 0.55, 0.805]]);
-        palla([[0, 0.39, -0.19, 0], [0.1, 0.4, -0.145, 0], [0.19, 0.5, 0.1, 9], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]]);
+        palla(op.lancio ? [[0, 0.47, -0.65, 0], [0.1, 0.47, -0.63, 0], [0.19, 0.53, -0.1, 16], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]] : [[0, 0.39, -0.19, 0], [0.1, 0.4, -0.145, 0], [0.19, 0.5, 0.1, 9], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]]);
         var dF1 = att("D", null, [[0, 0.66, 0.05], [0.1, 0.66, 0.08], [0.27, 0.64, 0.29], [0.45, 0.605, 0.575], [0.57, 0.57, 0.775]]);   // (gli corre dietro, a un passo)
         att("D", null, [[0, 0.48, 0.05], [0.1, 0.48, 0.08], [0.3, 0.51, 0.27], [0.57, 0.52, 0.6]]);
         att("D", null, [[0, 0.33, 0.05], [0.1, 0.33, 0.08], [0.57, 0.4, 0.44]]);
@@ -6437,7 +6445,7 @@
         } else if (esito === "linea") { muovi(por, 0.5, 0.52, 0.9); if (op.lento) rallenta(0.57, 0.8); calcia(tira, 0.57); palla([[0.57, 0.553, 0.81, 0], [0.59, 0.56, 0.83, 0.2], [0.72, 0.68, 0.82, 1.4], [1, 0.76, 0.8, 0]]); muovi(dF1, 0.59, 0.556, 0.825); posa(dF1, 0.57, {}); posa(dF1, 0.59, { cade: -0.6, salto: 0.1 }); posa(dF1, 0.71, { cade: -0.6 }); posa(dF1, 0.83, {}); scritta(0.59, "SALVATAGGIO!", "#69db7c"); tg = sc.dunque = 0.59; }
         else { muovi(por, 0.5, 0.52, 0.9); tg = tiro(0.57, [0.553, 0.81], 0.3, { dur: 0.09 }); }
         sc.segui = 0.3;   // (gli altri vanno un po' di più dietro al pallone: la difesa rincorre)
-        if (pF2 && et.passa && (tipo === "gol" || tipo === "ann") && ruoloK(et.passa.k) !== "P") festa(pF2, tg + 0.06);   // 🧤 (2 dic 2026: il portiere che ha lanciato resta nella sua metà campo, non corre a esultare dall'altra parte)
+        if (pF2 && et.passa && !op.lancio && (tipo === "gol" || tipo === "ann") && ruoloK(et.passa.k) !== "P") festa(pF2, tg + 0.06);   // 🧤 (2 dic 2026: il portiere che ha lanciato resta nella sua metà campo, non corre a esultare dall'altra parte)
       } else if (v === "contro") {
         if (kv === "dopoangolo") {   // 🎬 (22 nov 2026, n. 18) IL CONTROPIEDE DOPO L'ANGOLO DEGLI ALTRI: la respinta di testa nella nostra area, chi passa la raccoglie
           // nella sua metà campo e lancia subito: chi tira parte da lontanissimo, gli altri sono ancora tutti nell'area di là e rincorrono
