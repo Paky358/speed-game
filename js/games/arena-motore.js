@@ -157,6 +157,9 @@
     var x = { lontano: opz.lontano ? 1 : 0 }, n;
     if (opz.lg) x.lg = opz.lg;
     if (opz.perche) x.perche = opz.perche;
+    if (opz.chi !== undefined) x.chi = opz.chi; // vendetta: il compagno eliminato
+    if (opz.ro) x.ro = opz.ro; // vendetta: la cosa rubata
+    if (opz.sorpresa) x.sorp = 1;
     var vince = R(P) < pa / (pa + pb * (opz.sorpresa ? .6 : 1));
     if (vince) {
       var uccide = R(P) < (opz.lontano ? .55 : opz.via ? .78 : .62) * P.pr * (b.hp <= 1 ? 1.6 : 1) * (1 - .25 * fb) + (opz.sorpresa ? .2 : 0);
@@ -253,7 +256,7 @@
           var salvo = (s.riparo === p ? .5 : 0) + (s.nasc ? .2 : 0) + .3 * TIPO[s.tipo].fort;
           if (R(P) < salvo) return;
           if (R(P) < .42 * Math.min(1.5, P.pr)) { var m = ev(P, E, { k: "bestie", a: [s.i], p: p, x: { esito: "uccide", lg: k }, imp: 3 }); muore(P, E, s, null, "bestie", "", { n: m }); }
-          else { s.hp -= 1; ev(P, E, { k: "bestie", a: [s.i], p: p, x: { esito: "ferisce", lg: k }, imp: 2 }); if (s.hp <= 0) muore(P, E, s, null, "bestie", ""); }
+          else { s.hp -= 1; var mb = ev(P, E, { k: "bestie", a: [s.i], p: p, x: { esito: s.hp <= 0 ? "uccide" : "ferisce", lg: k }, imp: s.hp <= 0 ? 3 : 2 }); if (s.hp <= 0) muore(P, E, s, null, "bestie", "", { n: mb }); }
         });
       }
     }
@@ -421,7 +424,7 @@
         if (odiati.length && R(P) < .55 * Math.min(1.6, P.pr)) {
           var v = pesca(P, odiati), r = a.rancore[v.i];
           a.agito = 1; v.agito = 1;
-          scontro(P, E, a, v, { k: "vendetta", lg: r.n, perche: r.k, rancore: true, sorpresa: notte && R(P) < .5 });
+          scontro(P, E, a, v, { k: "vendetta", lg: r.n, perche: r.k, chi: r.chi, ro: r.o, rancore: true, sorpresa: notte && R(P) < .5 });
           delete a.rancore[v.i];
           return;
         }
@@ -484,7 +487,7 @@
     vivi(P).forEach(function (s) {
       var L = LUOGO[s.posto], t = TIPO[s.tipo], cose = [];
       // bere e mangiare
-      if (L.acqua && s.sete >= 1) { s.sete = 0; if (L.malattia && R(P) < .18 * (1 - .5 * t.fort)) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "malattia" }, imp: 2 }); if (s.hp <= 0) muore(P, E, s, null, "malattia"); } else cose.push("beve"); }
+      if (L.acqua && s.sete >= 1) { s.sete = 0; if (L.malattia && R(P) < .18 * (1 - .5 * t.fort)) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "malattia", esito: s.hp <= 0 ? "uccide" : "ferisce" }, imp: s.hp <= 0 ? 3 : 2 }); if (s.hp <= 0) muore(P, E, s, null, "malattia"); } else cose.push("beve"); }
       else if (s.sete >= 2 && s.ogg.indexOf("borraccia") >= 0) { s.sete = 0; togli(s, "borraccia"); cose.push("borraccia"); }
       if (!s.vivo) return;
       if (L.cibo && s.fame >= 2 && R(P) < .4 + .15 * L.cibo) { s.fame = 0; cose.push(s.posto === "lago" ? "pesca" : s.posto === "bosco" ? "caccia" : "mangia"); }
@@ -516,11 +519,11 @@
     vivi(P).forEach(function (s) {
       var L = LUOGO[s.posto], t = TIPO[s.tipo];
       s.sete += notte ? .5 : 1; s.fame += notte ? .3 : .6;
-      if (s.sete >= 4 && R(P) < .45) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "sete" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "sete"); }
-      else if (s.fame >= 6 && R(P) < .3) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "fame" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "fame"); }
+      if (s.sete >= 4 && R(P) < .45) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "sete", esito: s.hp <= 0 ? "uccide" : "ferisce" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "sete"); }
+      else if (s.fame >= 6 && R(P) < .3) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "fame", esito: s.hp <= 0 ? "uccide" : "ferisce" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "fame"); }
       if (!s.vivo) return;
-      if (notte && L.freddo && s.riparo !== s.posto && R(P) < .45 * (1 - .4 * t.fort)) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "freddo" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "freddo"); }
-      else if (L.gas && R(P) < .1) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "gas" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "gas"); }
+      if (notte && L.freddo && s.riparo !== s.posto && R(P) < .45 * (1 - .4 * t.fort)) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "freddo", esito: s.hp <= 0 ? "uccide" : "ferisce" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "freddo"); }
+      else if (L.gas && R(P) < .1) { s.hp -= 1; ev(P, E, { k: "natura", a: [s.i], p: s.posto, x: { causa: "gas", esito: s.hp <= 0 ? "uccide" : "ferisce" }, imp: s.hp <= 0 ? 3 : 1 }); if (s.hp <= 0) muore(P, E, s, null, "gas"); }
       if (!s.vivo) return;
       if (notte && s.hp < 3 && s.riparo === s.posto && R(P) < .5) s.hp++;
       if (!notte) s.nasc = 0;
