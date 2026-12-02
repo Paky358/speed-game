@@ -84,19 +84,30 @@ async function turno() {
     async function due(n, f, tk) {
       if (!n) return;
       const k = String(++nf).padStart(2, "0");
-      if (arg.solo !== "412") await scatta(n, PRE + k + "-" + f + "-360", 360, 640);
-      if (arg.solo !== "360") await scatta(n, PRE + k + "-" + f + "-412", 412, 915);
-      if (tk && arg.solo !== "412") await scatta(n, PRE + k + "-" + f + "-tastiera", 360, 340, true);
+      for (const mm of MIS) { const [L, H] = mm.split("x").map(Number); await scatta(n, PRE + k + "-" + f + "-" + mm, L, H); }
+      if (tk) await scatta(n, PRE + k + "-" + f + "-tastiera", 360, 340, true);
     }
+    // --mis 360x780,360x640 (di partenza 360x640,412x915) · --forza id,id (i meme che escono, in ordine: Paky, Giulia, Luca…)
+    const MIS = (arg.mis || (arg.solo === "360" ? "360x640" : arg.solo === "412" ? "412x915" : "360x640,412x915")).split(",");
+    const TESTI = { Paky: ["Quando la mamma ti chiama col nome intero"], Giulia: ["quando il prof dice che la verifica è facile e poi scopri che erano tre pagine fronte e retro", "io"], Luca: ["io", "lunedì"] };
     fs.writeFileSync(DIARIO, "Memata in " + N + " · " + new Date().toISOString() + "\n");
     const AMICI = ["Giulia", "Luca", "Sara", "Marco", "Ugo", "Rita", "Teo", "Nina", "Elia"].slice(0, N - 1), NOMI = ["Paky"].concat(AMICI);
     const vm = () => ev(() => COPIONE.aiuti.vm(window.__C) || {});
     const nomeId = id => ev(id => { const p = (COPIONE.aiuti.vm(window.__C).players || []).filter(x => x.id === id)[0]; return p ? p.nome : null; }, id);
     const finoA = async (cond, ms) => { const t = Date.now() + (ms || 60000); while (Date.now() < t) { const v = await vm(); if (cond(v)) return v; await dorme(200); } return null; };
     await ev(([a, g]) => (async () => { const Z = await MM.stanza(a, { fermo: true, imp: { tempo: 90, giri: g, cambi: 3 } }); window.__C = Z.C; })(), [AMICI, GIRI]);
+    if (arg.forza) await ev(f => { window.finestra("Paky").__MEMATA_FORZA = f.split(","); }, arg.forza);
     await dorme(1200);
     await due("Paky", "saletta-host");
     await due(AMICI[0], "saletta-amico");
+    // le regole dell host (le categorie): si aprono, foto, si chiudono
+    if (arg.regole) {
+      await ev(() => window.clicca(window.finestra("Paky"), /Regole/)); await dorme(900);
+      await due("Paky", "regole");
+      await ev(() => { const w = window.finestra("Paky"); const e = [].find.call(w.document.querySelectorAll(".etichetta"), x => /Categorie/.test(x.textContent)); if (e) e.scrollIntoView({ block: "start" }); }); await dorme(500);
+      await due("Paky", "regole-categorie");
+      await ev(() => { const w = window.finestra("Paky"); w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); window.clicca(w, /^(Fatto|Chiudi|✕|OK|Ok)$/); }); await dorme(700);
+    }
     await ev(() => window.clicca(window.finestra("Paky"), /Comincia/));
     let tardi = false;
     for (let giro = 1; giro <= GIRI; giro++) {
@@ -109,6 +120,9 @@ async function turno() {
         await ev(() => { const w = window.finestra("Giulia"), c = w.document.querySelector(".me-campo"); c.value = "quando il prof dice che la verifica è facile e poi"; c.dispatchEvent(new w.Event("input", { bubbles: true })); });
         await dorme(500);
         await due("Giulia", "r1-scrive-testo-lungo", true);
+        await ev(() => { const w = window.finestra("Paky"), c = w.document.querySelector(".me-campo"); c.value = "Quando la mamma ti chiama col nome intero"; c.dispatchEvent(new w.Event("input", { bubbles: true })); });
+        await dorme(500);
+        await due("Paky", "r1-scrive-paky", true);
       }
       if (giro === 2 && !tardi) {
         tardi = true;
@@ -119,7 +133,7 @@ async function turno() {
         await due("Dina", "r2-guarda-col-link");
       }
       // tutti scrivono tranne l'ultimo, foto di chi ha consegnato, poi l'ultimo
-      for (let i = 0; i < NOMI.length - 1; i++) await ev(([n, g]) => MM.scrivi(window.finestra(n), g === 1 && n === "Luca" ? ["😂", "io dopo 5 minuti di palestra che penso di essere un atleta olimpico"] : null, true), [NOMI[i], giro]);
+      for (let i = 0; i < NOMI.length - 1; i++) await ev(([n, g, T]) => MM.scrivi(window.finestra(n), g === 1 ? T[n] || null : null, true), [NOMI[i], giro, TESTI]);
       await dorme(900);
       await due("Paky", "r" + giro + "-consegnato");
       await ev(n => MM.scrivi(window.finestra(n), null, true), NOMI[NOMI.length - 1]);

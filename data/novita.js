@@ -9,6 +9,25 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 499,
+    data: "2 dicembre 2026",
+    titolo: "Memata: le categorie dei meme 🗂️",
+    descrizione: [
+      "🗂️ A ogni round esce una categoria: 😮 Reazioni, 🐶 Animali, 📺 Cartoni, 🎬 Film e serie, ⚽ Sport, 🧩 Schemi, 🎮 Internet e giochi, 💼 Lavoro e scuola. La dice il titolo mentre scrivete.",
+      "🎲 Nelle regole chi tiene la partita sceglie «A sorte a ogni giro» (com'è di partenza: ogni round una categoria diversa) oppure una o più categorie fisse.",
+      "🔄 Anche «Cambia meme» ti dà un altro meme della stessa categoria."
+    ]
+  },
+  {
+    v: 498,
+    data: "2 dicembre 2026",
+    titolo: "Memata: scritte giuste e la didascalia sopra 😂",
+    descrizione: [
+      "🔤 Le scritte sul meme non diventano più enormi: hanno una grandezza massima, uguale per tutti i meme, e si rimpiccioliscono solo se la frase è lunga. Vale mentre scrivi, quando si vota e nella foto per WhatsApp.",
+      "🗨️ I meme che hanno già i sottotitoli loro (Homer e Bart, «I'm tired, boss», «Here we go again»…) mettono la vostra frase in una fascia bianca sopra l'immagine, come si vede sui social: l'immagine resta intera, coi suoi sottotitoli."
+    ]
+  },
+  {
     v: 497,
     data: "1 dicembre 2026",
     titolo: "Il Muro: 100 domande nuove 🧱",
