@@ -13,6 +13,7 @@
 //      round niente cambio) e i tasti per scrivere: «Avanti ▶» passa al riquadro dopo, «📤 Invia meme» manda anche a metà.
 // mm9 in due: partita intera (ognuno vota il meme dell'altro), classifica e meme della serata.
 // mm8 l'host ricarica mentre si vota: il voto già dato da Giulia resta (non deve rivotare) e conta alla rivelazione.
+// mm11 il testo mai gigante (28 px su 330) e la «didascalia sopra» (fascia bianca in alto) sullo schermo e nella foto.
 // mm7 l'host ricarica DUE volte di fila mentre si scrive (la seconda durante il respiro): si riprende lo stesso round.
 (function () {
   "use strict";
@@ -400,5 +401,59 @@
     if (tasto(F("Paky"))) no("nell'ultimo round (stesso meme per tutti) c'è il tasto per cambiare");
     if (!await MM.finoAllaFine(C, ["Paky", "Giulia", "Luca"])) no("la partita non finisce");
     return "3 cambi: · 3 → · 1 → finiti al round 2, niente cambio nell'ultimo round; " + esitoTasti;
+  } });
+  // mm11 (30 nov 2026): la grandezza più grande del testo (uguale per tutti: 28 px su 330 di larghezza, mai gigante) e la
+  // «didascalia sopra» (fascia bianca in alto, testo nero, l'immagine intera sotto) sullo schermo e nella foto per WhatsApp
+  COPIONE.aggiungi("mm11", { nome: "Memata: testo mai gigante e la fascia della didascalia sopra (schermo e foto)", fai: async function () {
+    var fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;left:0;top:0;width:1300px;height:700px;border:0;z-index:5";
+    fr.src = "/.agents/skills/prova-nel-browser/memata/fogli.html?ids=98ocwu,5urg88,30b1gx,1ur9b0&grande=1&t=" + Date.now();
+    document.body.appendChild(fr);
+    try {
+      if (!await W.aspetta(function () { return fr.contentWindow && fr.contentWindow.__pronti; }, 30000)) no("i fogli non arrivano");
+      var w = fr.contentWindow, d = w.document, M = w.SG_MEMATA_MOTORE, err = [], esito = [];
+      var celle = [].slice.call(d.querySelectorAll(".c"));
+      function cella(id) { return celle.filter(function (c) { return c.textContent.indexOf(id) >= 0; })[0]; }
+      // 1) la fascia: Homer e Bart e «I'm tired boss»
+      ["98ocwu", "5urg88"].forEach(function (id) {
+        var c = cella(id); if (!c) { err.push(id + " non c'è"); return; }
+        var q = c.querySelector(".me-quadro"), im = c.querySelector(".me-img"), box = [].slice.call(c.querySelectorAll(".me-q"));
+        var rq = q.getBoundingClientRect(), ri = im.getBoundingClientRect();
+        if (!q.classList.contains("sopra")) err.push(id + ": niente fascia");
+        if (box.length !== 1) err.push(id + ": " + box.length + " riquadri invece di 1");
+        var L = (w.SG_MEMATA.filter(function (m) { return m[0] === id; })[0]) || [], D = M.dim(M.rec(L));
+        if (Math.abs(rq.height / rq.width - D.h / D.w) > 0.02) err.push(id + ": il meme non ha la misura con la fascia");
+        if (Math.abs((ri.top - rq.top) - D.b / D.h * rq.height) > 2) err.push(id + ": l'immagine non parte sotto la fascia");
+        if (Math.abs(ri.bottom - rq.bottom) > 2) err.push(id + ": l'immagine non arriva in fondo (non è intera)");
+        var b = box[0] && box[0].getBoundingClientRect(), sp = box[0] && box[0].querySelector(".me-qt");
+        if (b && b.bottom > ri.top + 1) err.push(id + ": il testo esce dalla fascia e va sull'immagine");
+        if (sp && w.getComputedStyle(sp).color !== "rgb(0, 0, 0)") err.push(id + ": il testo non è nero (" + w.getComputedStyle(sp).color + ")");
+        if (w.getComputedStyle(q).backgroundColor !== "rgb(255, 255, 255)") err.push(id + ": la fascia non è bianca");
+        esito.push(id + " fascia " + Math.round(D.b / D.h * 100) + "%");
+      });
+      // 2) la grandezza: una parola corta in un riquadro grande non supera FS_MAX (28 px su 330 di larghezza)
+      var st = M.stileDi([0, 0, 1000, 1000, {}]), lay = M.impagina("io", 600, 600, st, 600);
+      if (lay.fs > 28 * 600 / 330 + 0.1) err.push("«io» in un riquadro enorme è grande " + lay.fs + " px (il massimo è " + (28 * 600 / 330).toFixed(1) + ")");
+      var lungo = M.impagina("quando la prof dice che la verifica è facile e poi scopri che erano tre pagine", 300, 60, st, 330);
+      if (lungo.fs >= 28) err.push("una frase lunga in un riquadro piccolo non si rimpicciolisce (" + lungo.fs + ")");
+      celle.forEach(function (c) { var q = c.querySelector(".me-quadro"), lw = q.getBoundingClientRect().width;
+        [].forEach.call(c.querySelectorAll(".me-qt"), function (sp) { var fs = parseFloat(sp.style.fontSize) || 0; if (fs > 28 * lw / 330 + 0.2) err.push("testo di " + fs + " px su un meme largo " + Math.round(lw)); }); });
+      esito.push("«io» " + lay.fs + " px su 600 (max " + (28 * 600 / 330).toFixed(1) + "), frase lunga " + lungo.fs + " px");
+      // 3) la foto: la fascia bianca in alto e l'immagine sotto (un'immagine finta tutta rossa al posto di quella di Imgflip)
+      var L0 = w.SG_MEMATA.filter(function (m) { return m[0] === "98ocwu"; })[0], r = M.rec(L0), D0 = M.dim(r);
+      var fin = d.createElement("canvas"); fin.width = 100; fin.height = 80; var fx = fin.getContext("2d"); fx.fillStyle = "#ff0000"; fx.fillRect(0, 0, 100, 80);
+      var cv = d.createElement("canvas"), W0 = 500, H0 = Math.round(W0 * D0.h / D0.w); cv.width = W0; cv.height = H0;
+      var x = cv.getContext("2d"); M.disegna(x, fin, r, ["Quando la sveglia suona"], 0, 0, W0, H0);
+      function px(yy) { var p = x.getImageData(W0 - 6, yy, 1, 1).data; return [p[0], p[1], p[2]].join(","); }
+      var fb = Math.round(D0.b / D0.h * H0);
+      if (px(3) !== "255,255,255") err.push("nella foto la fascia non è bianca (" + px(3) + ")");
+      if (px(fb + 4) !== "255,0,0") err.push("nella foto l'immagine non parte sotto la fascia (" + px(fb + 4) + ")");
+      if (px(H0 - 2) !== "255,0,0") err.push("nella foto l'immagine non arriva in fondo");
+      var scuri = 0, dati = x.getImageData(0, 0, W0, fb).data; for (var i = 0; i < dati.length; i += 4) if (dati[i] < 60 && dati[i + 1] < 60) scuri++;
+      if (scuri < 50) err.push("nella foto la didascalia non si vede (nessun pixel scuro nella fascia)");
+      esito.push("foto: fascia " + fb + " px con la scritta");
+      if (err.length) no(err.slice(0, 6).join(" · "));
+      return esito.join("; ");
+    } finally { fr.parentNode && fr.parentNode.removeChild(fr); }
   } });
 })();

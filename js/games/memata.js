@@ -26,6 +26,10 @@
   var PUNTI = [0, 100, 200];  // 😐 meh, 🙂 carino, 😂 fortissimo
   var BONUS = 200;            // 💯 tutti 😂
   var MAX_TESTO = 90;
+  // la grandezza più grande di una scritta sul meme, uguale per tutti i riquadri e tutti i meme (30 nov 2026, il proprietario:
+  // «mentre scrivi la frase diventa enorme»): 28 px su un meme largo 330 (0,085 della sua larghezza; prima 120, cioè gigante).
+  // Le frasi lunghe che non ci stanno si rimpiccioliscono come prima. Vale sullo schermo, nella rivelazione e nella foto.
+  var FS_MAX = 28;
   var MEM_USCITE = "sg-memata-uscite", MEM_ROTTE = "sg-memata-rotte", MEM_BOZZA = "sg-memata-bozza";
   var SITO = "revelhouse.it";
   var FONT_A = "'Memata Anton', Impact, 'Arial Narrow', sans-serif";
@@ -50,8 +54,20 @@
   // =========================================================
   var CLASSICO = [[25, 15, 950, 240, { va: "top" }], [25, 745, 950, 240, { va: "bottom" }]];
   function lista() { return window.SG_MEMATA || []; }
-  function rec(m) { return [m[0], m[1], m[2], m[3], m[4] || null]; }   // (quello che viaggia: niente nome)
-  function riquadri(r) { return (r && r[4] && r[4].length ? r[4] : CLASSICO); }
+  // m[6] = { s: 1 } = il meme «didascalia sopra» (30 nov 2026): ha già i sottotitoli suoi nell'immagine, quindi il testo va in una
+  // fascia bianca SOPRA l'immagine (scritte nere, come i meme «con la didascalia» dei social) e l'immagine resta intera sotto
+  function sopraM(m) { return !!(m && m[6] && m[6].s); }
+  function rec(m) { return [m[0], m[1], m[2], m[3], m[4] || null, sopraM(m) ? 1 : 0]; }   // (quello che viaggia: niente nome)
+  var BANDA = 0.3;   // la fascia della didascalia: alta 0,3 della larghezza dell'immagine
+  // le misure del meme intero (con la fascia, se c'è): w, h e b = l'altezza della fascia, in pixel dell'immagine
+  function dim(r) { var b = r && r[5] ? Math.round(r[2] * BANDA) : 0; return { w: r[2], h: r[3] + b, b: b }; }
+  function riquadri(r) {
+    if (r && r[5]) {   // la didascalia: un riquadro solo, nella fascia (millesimi del meme intero), allineata a sinistra come sui social
+      var d = dim(r), fy = d.b / d.h * 1000;
+      return [[45, Math.round(fy * 0.1), 910, Math.round(fy * 0.8), { f: "a", c: "#000000", o: "#ffffff", al: "left", cp: 0 }]];
+    }
+    return (r && r[4] && r[4].length ? r[4] : CLASSICO);
+  }
   function urlDi(r) { return "https://i.imgflip.com/" + r[0] + "." + (r[1] || "jpg"); }
   function stileDi(q) {
     var o = q[4] || {}, f = o.f || "i";
@@ -89,7 +105,7 @@
     var ctx = misuratore(), t = st.cp ? String(testo).toUpperCase() : String(testo), best = null, sc = (larg || 330) / 330;
     [false, true].forEach(function (spezza) {
       if (best) return;
-      var lo = 6 * sc, hi = Math.max(8 * sc, Math.min(h, w * 0.6, 120 * sc));
+      var lo = 6 * sc, hi = Math.max(8 * sc, Math.min(h, w * 0.6, FS_MAX * sc));
       for (var i = 0; i < 9; i++) {
         var fs = (lo + hi) / 2;
         ctx.font = st.peso + " " + fs + "px " + st.font;
@@ -146,6 +162,10 @@
           el.addEventListener("pointerdown", function (e) { if (P.modifica && P.onTocco) { e.preventDefault(); P.onTocco(i); } });
           P.q.push({ el: el, sp: sp, num: num, st: st, q: q, k: null });
         });
+        var dd = dim(r);
+        quadro.classList.toggle("sopra", !!dd.b);
+        quadro.classList.toggle("uno", riquadri(r).length === 1);   // (un riquadro solo: niente numerino sopra la scritta)
+        img.style.top = (dd.b / dd.h * 100) + "%"; img.style.height = (r[3] / dd.h * 100) + "%";
         img.src = urlDi(r);
         if (img.complete && img.naturalWidth) { P.pronta = true; stato.style.display = "none"; quadro.style.visibility = ""; }
       }
@@ -173,7 +193,7 @@
     function disponi(aw, ah) {
       var fsMin = 99, CR = box.closest(".me-scena.scrive") ? 0 : 15;   // (CR: il posto della riga dei crediti sotto il meme; con la tastiera aperta i crediti non ci sono)
       ah = Math.max(20, ah - CR);
-      var sc = Math.min(aw / P.rec[2], ah / P.rec[3]), w = Math.max(1, Math.floor(P.rec[2] * sc)), h = Math.max(1, Math.floor(P.rec[3] * sc));
+      var D = dim(P.rec), sc = Math.min(aw / D.w, ah / D.h), w = Math.max(1, Math.floor(D.w * sc)), h = Math.max(1, Math.floor(D.h * sc));
       quadro.style.width = w + "px"; quadro.style.height = h + "px"; quadro.style.marginBottom = CR + "px";
       P.q.forEach(function (v, i) {
         var tx = pulisci(P.testi[i] || ""), bw = v.q[2] / 1000 * w, bh = v.q[3] / 1000 * h, pad = Math.max(1, Math.min(bw, bh) * 0.04);
@@ -198,7 +218,9 @@
 
   // ---------- la foto per WhatsApp (canvas: stessa impaginazione) ----------
   function disegnaMeme(x, img, r, testi, X, Y, W, H) {
-    x.drawImage(img, X, Y, W, H);
+    var D = dim(r), fb = D.b / D.h * H;   // (la fascia bianca della didascalia, se c'è)
+    if (fb) { x.fillStyle = "#ffffff"; x.fillRect(X, Y, W, fb); }
+    x.drawImage(img, X, Y + fb, W, H - fb);
     riquadri(r).forEach(function (q, i) {
       var tx = pulisci((testi || [])[i] || ""); if (!tx.trim()) return;
       var st = stileDi(q), bw = q[2] / 1000 * W, bh = q[3] / 1000 * H, pad = Math.max(1, Math.min(bw, bh) * 0.04);
@@ -218,8 +240,8 @@
     var img = new Image(); img.crossOrigin = "anonymous";
     img.onload = function () {
       try {
-        var W = 1080, mw = W - 80, mh = Math.round(mw * m.rec[3] / m.rec[2]);
-        if (mh > 1150) { mh = 1150; mw = Math.round(mh * m.rec[2] / m.rec[3]); }
+        var DM = dim(m.rec), W = 1080, mw = W - 80, mh = Math.round(mw * DM.h / DM.w);
+        if (mh > 1150) { mh = 1150; mw = Math.round(mh * DM.w / DM.h); }
         var H = mh + 330, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         var x = cv.getContext("2d"), F = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
         var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#151a2e"); g.addColorStop(1, "#0d1020"); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -480,7 +502,8 @@
       prossimoGiro();
     }
     function nuovoMeme(cond) {
-      var m = MZ.prendi(cond) || MZ.prendi(null); if (!m) return null;
+      // (window.__MEMATA_FORZA = [id, …]: le prove e le foto scelgono i meme che escono, in ordine)
+      var fz = window.__MEMATA_FORZA, m = fz && fz.length && MZ.trova(fz.shift()) || MZ.prendi(cond) || MZ.prendi(null); if (!m) return null;
       H.usati.push(m[0]); MZ.prepara(8);
       return rec(m);
     }
@@ -496,7 +519,7 @@
       t.aCheSiamo((H.fin ? "Ultimo round" : "Round " + H.giro) + " di " + H.giri);
       H.mem = {}; H.vot = null; H.riv = null; H.scadPronti = 0; H.rotteDa = {};
       // l'ultimo round: lo stesso meme per tutti, uno dei famosi con almeno due riquadri
-      var uguale = H.fin ? nuovoMeme(function (m, i) { return i < 250 && (!m[4] || m[4].length >= 2); }) : null;
+      var uguale = H.fin ? nuovoMeme(function (m, i) { return i < 250 && !sopraM(m) && (!m[4] || m[4].length >= 2); }) : null;
       presenti().forEach(function (p) { H.mem[p.id] = { r: uguale || nuovoMeme(null), c: 0, x: [], f: false }; });
       H.stato = "scrivi"; H.scadenza = Date.now() + H.tempo * 1000;
       bd(); presenti().forEach(function (p) { segreti(p.id); });
@@ -538,7 +561,7 @@
     // l'ultimo round ha un meme solo per tutti: se non arriva a qualcuno si cambia per tutti (si ricomincia a scrivere)
     function cambiaUguale(vecchio) {
       if (H.cambiUguale >= 2) return; H.cambiUguale = (H.cambiUguale || 0) + 1;
-      var r = nuovoMeme(function (m, i) { return i < 250 && m[0] !== vecchio && (!m[4] || m[4].length >= 2); });
+      var r = nuovoMeme(function (m, i) { return i < 250 && m[0] !== vecchio && !sopraM(m) && (!m[4] || m[4].length >= 2); });
       Object.keys(H.mem).forEach(function (id) { var x = H.mem[id]; x.r = r; x.x = []; x.f = false; });
       H.scadenza = Math.max(H.scadenza, Date.now() + Math.min(H.tempo, 60) * 1000);
       bd(); presenti().forEach(function (p) { segreti(p.id); }); dopo(H.scadenza - Date.now() + ANTICIPO, chiudiScrittura);
@@ -1159,7 +1182,8 @@
       // il meme: prende tutto il posto che resta, l'immagine si vede intera
       ".me-meme{position:relative;flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}",
       ".me-quadro{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta);background:#000}",
-      ".me-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}",
+      ".me-img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}",
+      ".me-quadro.sopra{background:#ffffff}.me-quadro.uno .me-q .me-qn{display:none}",
       ".me-carica{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--o-tenue);font-weight:800;pointer-events:none}",
       ".me-quadro.senza{background:var(--o-carta-2)}.me-quadro.senza .me-img{visibility:hidden}",
       ".me-q{position:absolute;display:flex;box-sizing:border-box;transform-origin:50% 50%}",
@@ -1250,7 +1274,7 @@
   }
 
   // per lo strumentino dei riquadri e per le prove: lo stesso motore del gioco (impaginazione e disegno)
-  window.SG_MEMATA_MOTORE = { pannello: pannelloMeme, impagina: impagina, stileDi: stileDi, riquadri: riquadri, urlDi: urlDi, disegna: disegnaMeme, caricaFont: caricaFont, stile: stile, CLASSICO: CLASSICO };
+  window.SG_MEMATA_MOTORE = { dim: dim, rec: rec, pannello: pannelloMeme, impagina: impagina, stileDi: stileDi, riquadri: riquadri, urlDi: urlDi, disegna: disegnaMeme, caricaFont: caricaFont, stile: stile, CLASSICO: CLASSICO };
 
   SG.registra({
     id: ID, nome: "Memata", icona: "😂",

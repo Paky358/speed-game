@@ -38,12 +38,14 @@
     var m = rit[m0[0]] ? [m0[0], m0[1], m0[2], m0[3], rit[m0[0]], m0[5] + " ✏️"] : m0;
     var P = M.pannello({ el: el }), s = el("div", { class: "s" }, [P.el]);
     g.appendChild(el("div", { class: "c" }, [s, el("div", { class: "l" }, [el("b", { text: "#" + (L.indexOf(m0) + 1) + " " + m[0] }), document.createTextNode(" " + m[5])])]));
-    var b = m[4] && m[4].length ? m[4] : M.CLASSICO, t = b.map(function (_, k) { return "TESTO " + (k + 1); });
+    // (vuoto=1: niente testo di prova, si vede solo l immagine coi riquadri; sopra=1: tutti come «didascalia sopra», per confrontare)
+    var r = M.rec(m0); if (rit[m0[0]]) r[4] = rit[m0[0]]; if (q.get("sopra")) r[5] = 1;
+    var b = M.riquadri(r), t = q.get("vuoto") ? [] : b.map(function (_, k) { return r[5] ? "Quando ti dicono che domani si lavora " + (k + 1) : "TESTO " + (k + 1); });
     quanti++;
     // (contata solo quando il browser l'ha davvero decodificata: prima la foto del foglio la mostrava nera)
     P.img.addEventListener("load", function () { var im = P.img; (im.decode ? im.decode() : Promise.resolve()).then(function () { fatti++; }, function () { fatti++; }); });
     P.img.addEventListener("error", function () { fatti++; });
-    P.metti([m[0], m[1], m[2], m[3], m[4] || 0], t, {});
+    P.metti(r, t, {});
   });
   var t0 = Date.now();
   (function guarda() { if (fatti >= quanti || Date.now() - t0 > 20000) { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { window.__pronti = true; }, 1200); }); }); return; } setTimeout(guarda, 200); })();
