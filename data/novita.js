@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 498,
+    data: "2 dicembre 2026",
+    titolo: "Memata: scritte giuste e la didascalia sopra 😂",
+    descrizione: [
+      "🔤 Le scritte sul meme non diventano più enormi: hanno una grandezza massima, uguale per tutti i meme, e si rimpiccioliscono solo se la frase è lunga. Vale mentre scrivi, quando si vota e nella foto per WhatsApp.",
+      "🗨️ I meme che hanno già i sottotitoli loro (Homer e Bart, «I'm tired, boss», «Here we go again»…) mettono la vostra frase in una fascia bianca sopra l'immagine, come si vede sui social: l'immagine resta intera, coi suoi sottotitoli."
+    ]
+  },
+  {
     v: 497,
     data: "1 dicembre 2026",
     titolo: "Il Muro: 100 domande nuove 🧱",
