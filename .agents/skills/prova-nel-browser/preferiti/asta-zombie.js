@@ -3,7 +3,7 @@
 // (la spia pa: le regole della prova in w.__imp).
 // zb0 Senza telefoni: le frasi di tutti i 264 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
 //     (in 2, 3, 4, 6, 8 e 10, kit a caso dal tema): nessun errore, niente {A} rimasti, sempre un vincitore, la classifica giusta.
-// zb1 Stesso telefono in 3: l'asta fino in fondo, poi il racconto (niente passerella): va avanti da solo, ▶ lo manda avanti,
+// zb1 Stesso telefono in 3: l'asta fino in fondo, poi il racconto (niente passerella): NON va avanti da solo (dal 3 dic 2026 sera), ▶ lo manda avanti,
 //     ◀ torna indietro e «Torna al punto»; il momento che ha deciso; poi fasce svelate e classifica coi «💀 Fuori · …».
 // zb2 Online in 3 + Bea che arriva tardi (guarda): tutti vedono lo stesso passo, nessuno va oltre quello di chi tiene la partita,
 //     gli ospiti non hanno ▶ che manda avanti, Giulia ricarica e ritrova il racconto al passo giusto, ▶ dell'host va avanti
@@ -25,7 +25,7 @@
   function senzaAnimazioni(w) { var st = w.document.createElement("style"); st.textContent = ".schermata,.as-mal-carta,.as-scen,.as-sorpresa,.as-buste .r{animation:none!important;opacity:1!important}"; w.document.head.appendChild(st); }
   var IMP = { formato: "temi", tema: "zombie", crediti: 15, round: "normali", maledetta: false };
   function faseZ(w) { var f = q(w, ".zb-fase"); return f ? f.textContent : null; }
-  function passoZ(w) { var c = q(w, ".zb-carta"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function passoZ(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
 
   // i dati del gioco (motore, frasi, temi) caricati qui, senza telefoni
   async function datiGioco() {
@@ -120,6 +120,19 @@
     }
     return false;
   }
+  // gli zaini: in ognuno il nome della persona e 4 schede con la figura e il nome dell'oggetto; niente faccine (3 dic 2026 sera)
+  function zainiScritti(w, n) {
+    var x = [], z = qa(w, ".zb-z");
+    if (z.length !== n) x.push("gli zaini sono " + z.length);
+    if (q(w, ".zb-zaini .zb-g")) x.push("negli zaini ci sono ancora le faccine");
+    z.forEach(function (r) {
+      var nm = (r.querySelector(".zb-n") || {}).textContent || "", sc = r.querySelectorAll(".zb-t");
+      if (!nm.trim()) x.push("uno zaino senza nome");
+      if (sc.length !== 4) x.push(nm + ": " + sc.length + " schede");
+      sc.forEach(function (t) { var tn = t.querySelector(".nm"); if (!tn || !tn.textContent.trim() || tn.textContent === "—" && !t.classList.contains("vuoto")) x.push(nm + ": una scheda senza nome"); });
+    });
+    return x.join(", ");
+  }
   // il racconto è tutto dentro lo schermo (niente che esce)
   function racContiene(w) {
     var x = [], H = w.innerHeight, Wd = w.innerWidth;
@@ -132,17 +145,19 @@
   }
 
   // ===================================================================== zb1
-  COPIONE.aggiungi("zb1", { nome: "🧟 Stesso telefono in 3: l'asta, poi il racconto (avanti da solo, ▶, ◀, Torna al punto), poi la classifica", fai: async function () {
+  COPIONE.aggiungi("zb1", { nome: "🧟 Stesso telefono in 3: l'asta, poi il racconto (mai avanti da solo, ▶, ◀, Torna al punto), poi la classifica", fai: async function () {
     var P = await apriLocale(IMP, ["Paky", "Giulia", "Luca"]), x = [];
     if (!await astaLocale(P)) no("l'asta non arriva alla fine («" + T(P).slice(0, 120) + "»)");
     if (q(P, ".as-pas")) no("nel tema zombie c'è ancora la passerella dei voti");
     if (!await W.aspetta(function () { return faseZ(P); }, 3000)) no("il racconto non si vede");
     var e = racContiene(P); if (e) no("il racconto a 360x740: " + e);
-    if (qa(P, ".zb-z").length !== 3) no("gli zaini sono " + qa(P, ".zb-z").length);
+    var zs = zainiScritti(P, 3); if (zs) no("gli zaini: " + zs);
     var f0 = faseZ(P), p0 = passoZ(P);
-    x.push("primo passo «" + f0 + "»");
-    // va avanti da solo
-    if (!await W.aspetta(function () { return passoZ(P) !== p0; }, 9000)) no("il racconto non va avanti da solo («" + p0.slice(0, 80) + "»)");
+    x.push("primo passo «" + f0 + "»; zaini: " + qa(P, ".zb-z")[0].textContent.replace(/\s+/g, " ").slice(0, 70));
+    // NON va avanti da solo: dopo 10 s è ancora lì
+    await W.dorme(10000);
+    if (passoZ(P) !== p0) no("il racconto va avanti da solo («" + p0.slice(0, 60) + "» → «" + passoZ(P).slice(0, 60) + "»)");
+    if (q(P, ".zb-tempo")) no("c'è ancora la barretta del tempo");
     // ▶ lo manda avanti prima
     await W.dorme(600);
     var p1 = passoZ(P), avanti = qa(P, ".zb-nav")[1]; avanti.click();
@@ -217,6 +232,10 @@
     var G = W.finestra("Giulia"), L = W.finestra("Luca");
     for (var w of [P, G, L]) if (!await W.aspetta(function () { return faseZ(w); }, 4000)) no("un telefono non vede il racconto («" + T(w).slice(0, 100) + "»)");
     var e = racContiene(G); if (e) no("il racconto di Giulia: " + e);
+    var zs = zainiScritti(G, 3); if (zs) no("gli zaini di Giulia: " + zs);
+    // nessuno manda avanti: dopo 10 s si è ancora al primo passo, su tutti i telefoni
+    await W.dorme(10000);
+    if (vm(C).racconto.p !== 0) no("il racconto è andato avanti da solo (passo " + vm(C).racconto.p + ")");
     // gli ospiti: ▶ al passo dal vivo non manda avanti (dice chi lo manda avanti)
     await W.dorme(700);
     var pG = vm(C).racconto.p; qa(G, ".zb-nav")[1].click(); await W.dorme(300);
@@ -257,11 +276,11 @@
   // ===================================================================== zbf (per le foto: online in 3 fino all'inizio del racconto, poi Bea arriva tardi)
   // Lascia i telefoni aperti, grandi e in fila (360 x opz.alto), e W.__zbC = il codice della stanza. Lo usa zombie/foto-gioco.js.
   COPIONE.aggiungi("zbf", { nome: "🧟 (foto) online fino al racconto, telefoni aperti", fai: async function (opz) {
-    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoniOnline(IMP, NOMI), C = o.C;
+    var NOMI = ["Paky", "Giulia", "Luca"].slice(0, (opz && opz.n) || 3), o = await telefoniOnline(IMP, NOMI), C = o.C;
     if (!await astaOnline(C, NOMI)) no("non si arriva al racconto (fase " + vm(C).fase + ")");
     var B = await W.apriTel("Bea", { hash: "gioco=asta&stanza=" + C, x: 555 }); senzaAnimazioni(B);
     await W.aspetta(function () { return faseZ(B); }, 8000);
-    ["Paky", "Giulia", "Luca", "Bea"].forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.left = (i * 370) + "px"; f.style.height = ((opz && opz.alto) || 780) + "px"; f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); });
+    var LG = (opz && opz.largo) || 360; NOMI.concat(["Bea"]).forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.width = LG + "px"; f.style.left = (i * (LG + 10)) + "px"; f.style.height = ((opz && opz.alto) || 780) + "px"; f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); });
     W.__zbC = C;
     return "racconto aperto: " + vm(C).racconto.r.momenti.length + " momenti";
   } });

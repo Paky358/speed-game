@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 511,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: il racconto si legge con calma 🎒",
+    descrizione: [
+      "⏸️ Il racconto non va più avanti da solo: il momento dopo arriva solo quando chi tiene la partita tocca ▶ (sullo stesso telefono, chi ha il telefono in mano). Così si legge con calma, e ci si può fermare a commentare.",
+      "🎒 Gli zaini si leggono: in alto il nome di ognuno e sotto le sue 4 schede, con la figura e il NOME di ogni oggetto (prima c'erano solo le figure). L'oggetto che si usa in quel momento si accende, quello perso è barrato.",
+      "📜 Se siete in tanti gli zaini scorrono, e chi gioca in quel momento resta sempre in vista; chi è fuori diventa una riga piccola."
+    ]
+  },
+  {
     v: 510,
     data: "3 dicembre 2026",
     titolo: "L'Asta, Sopravvivenza Zombie: il racconto di chi sopravvive 🧟",
     descrizione: [
       "🧟 Nel tema «Sopravvivenza Zombie» alla fine non si vota più: parte il racconto, giorno dopo giorno e notte dopo notte. A ogni fase arriva un'emergenza (l'orda, la fuga, la fame, il buio, l'assedio, la ferita, il panico) e mette alla prova un pezzo del vostro kit: 🔪 arma, 🏠 rifugio, 🚗 trasporto o 🤝 compagno. Vince l'ultimo che resta in piedi.",
       "🎒 In alto gli zaini di tutti: chi perde l'arma, chi resta ferito 🩹, chi è fuori 💀. Le carte migliori ti salvano più spesso, ma con un trucco furbo anche un cucchiaio può bastare: le frasi sono 2.340, scritte apposta per ognuno dei 264 oggetti.",
-      "◀ ▶ Si va avanti da soli, oppure col tasto o col dito; online va avanti chi tiene la partita, per tutti insieme, e ognuno può tornare indietro sul suo telefono. Alla fine «🎬 Il momento che ha deciso», le fasce svelate e la classifica: chi sopravvive e quando sono usciti gli altri.",
+      "◀ ▶ Si va avanti col tasto o col dito; online va avanti chi tiene la partita, per tutti insieme, e ognuno può tornare indietro sul suo telefono. Alla fine «🎬 Il momento che ha deciso», le fasce svelate e la classifica: chi sopravvive e quando sono usciti gli altri.",
       "🧨 Qui la carta maledetta non toglie mezza stella: attira gli zombie. Gli altri temi restano col voto ⭐ di sempre."
     ]
   },

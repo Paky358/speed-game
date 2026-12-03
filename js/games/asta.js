@@ -10542,23 +10542,20 @@
     var m = r.momenti[P.i];
     if (m.fuori) { FX.zFuori(); if (io != null && m.chi === io) vibra([120, 60, 220]); }
   }
-  // (stesso telefono) il racconto va avanti da solo; ▶ (o il dito) lo manda avanti prima
+  // (stesso telefono) il racconto va avanti solo col tocco: ▶ (o il dito) di chi ha il telefono, mai da solo
   function raccontoLocale(t, st) {
     if (!st.zombie) { st.zombie = raccontoZombie(st.giocatori, st.tema, false); st.zp = 0; FX.round(); }
     st.giocatori.forEach(function (g) { g.votiDa = null; });   // (niente voti: niente riga «5 ⭐ da» nelle fasce svelate)
-    var r = st.zombie, ZV = SGAstaZombieVista, passi = ZV.passiDi(r), tm = null, ora = -1;
+    var r = st.zombie, ZV = SGAstaZombieVista, passi = ZV.passiDi(r), ora = -1;
     var s = schermataTemi(t, {});
     s.classList.add("as-zb");
     var V = ZV.monta(s._contenuto, r, { faccia: facciaZombie(t.el, function (i) { return st.giocatori[i]; }),
-      avanti: function (p) { if (p === ora) passo(p + 1); }, onEsci: function () { clearTimeout(tm); esciAsta(t, st); } });
+      avanti: function (p) { if (p === ora) passo(p + 1); }, onEsci: function () { esciAsta(t, st); } });
     function passo(p) {
-      clearTimeout(tm);
       if (!document.body.contains(V.root)) return;
       if (p >= passi.length) return finePartita(t, st);
       ora = st.zp = p;
-      var ms = ZV.passoMs(r, passi[p]);
-      V.live(p, ms, ms); effettiZombie(r, passi[p], null);
-      tm = setTimeout(function () { passo(p + 1); }, ms);
+      V.live(p); effettiZombie(r, passi[p], null);
     }
     t.mostra(s);
     passo(st.zp || 0);
@@ -10582,7 +10579,7 @@
     C.capo = Z.capo;
     if (C.p === Z.p) return;
     var prima = C.p; C.p = Z.p;
-    C.V.live(Z.p, Z.resta, Z.durata);
+    C.V.live(Z.p);
     if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi[Z.p], C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
   }
 
@@ -10925,7 +10922,7 @@
         hanno: st.giocatori.filter(function (g) { return (st.voti[g.id] || {})[st.voto.ordine[st.voto.k]]; }).map(function (g) { return g.id; }) } : null,
       classifica: st.classifica || null,
       titoli: st.fase === "fine" ? (st.titoli || []) : null,
-      racconto: st.fase === "racconto" && st.zombie ? { r: st.zombie, p: st.zp, resta: Math.max(0, (st.zFine || 0) - ora), durata: st.zDur || 0, capo: nomeDi(st, st.capoZ) } : null   // 🧟 (il tema zombie)
+      racconto: st.fase === "racconto" && st.zombie ? { r: st.zombie, p: st.zp, capo: nomeDi(st, st.capoZ) } : null   // 🧟 (il tema zombie)
     };
   }
 
@@ -11165,7 +11162,7 @@
       st.scadenza = null;
       if (f === "round" || f === "esito" || f === "malEsito") { avantiDaSolo(ms); return bd(); }
       if (f === "scelta") { tempoScelta(Math.max(8000, ms)); return bd(); }
-      if (f === "racconto" && st.zombie) return passoRacconto(st.zp || 0, Math.max(5000, ms));   // 🧟 il racconto riparte dal passo dove era
+      if (f === "racconto" && st.zombie) return passoRacconto(st.zp || 0);   // 🧟 il racconto riparte dal passo dove era
       if (f === "voto") { if (!st.voto) st.voto = { ordine: st.giocatori.map(function (g) { return g.id; }), k: 0 }; if (!st.voti || typeof st.voti !== "object") st.voti = {}; return apriKit(Math.max(5000, ms)); }   // ⭐ il kit in passerella riparte coi secondi che mancano
       if (f === "maledetta" && st.mal) return turnoMalO();
       if (f === "busta" && st.busta) {
@@ -11414,14 +11411,15 @@
       st.fase = "racconto"; st.scenario = null; st.zombie = raccontoZombie(st.giocatori, st.tema, true); st.capoZ = IO;
       FX.round(); passoRacconto(0);
     }
-    function passoRacconto(p, ms) {
+    // (3 dic 2026 sera, il proprietario: «non ci deve essere il tempo che le schede si switchano da sole: è sempre l'host a switcharle quando
+    //  clicca… uno deve potersi fermare un attimo»): niente tempo, il passo dopo arriva SOLO col tocco di chi tiene la partita (cb.onPassoZ).
+    //  Eccezione voluta alla regola «nessuna schermata resta ferma»; se chi tiene la partita sparisce, la porta avanti il vice.
+    function passoRacconto(p) {
       if (st.fase !== "racconto" || !st.zombie) return;
       var passi = SGAstaZombieVista.passiDi(st.zombie);
       if (p >= passi.length) return chiudiRacconto();
       stopTo(); st.capoZ = IO;   // (dopo un subentro il racconto lo manda avanti il vice)
-      var dur = SGAstaZombieVista.passoMs(st.zombie, passi[p]);
-      st.zp = p; st.zDur = dur; st.zFine = Date.now() + (ms || dur);
-      TM.dopo(function () { passoRacconto(p + 1); }, ms || dur);
+      st.zp = p; st.zDur = 0; st.zFine = null;
       bd();
     }
     function chiudiRacconto() {
