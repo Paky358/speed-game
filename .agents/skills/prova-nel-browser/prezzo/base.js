@@ -497,14 +497,14 @@
   } });
 
   // ===================== pz11: «🤖 Contro il Bot» in due tocchi, con le regole di partenza =====================
-  COPIONE.aggiungi("pz11", { nome: "Prezzo: 🤖 Contro il Bot parte in due tocchi (📺 Come in TV, Puntata, 3 Bot medi, a vista, tutte le categorie)", fai: async function () {
+  COPIONE.aggiungi("pz11", { nome: "Prezzo: 🤖 Contro il Bot parte in due tocchi (📺 Come in TV, Puntata, 3 Bot medi, offerte segrete, tutte le categorie)", fai: async function () {
     var w = await W.apriTel("Paky", { x: 0, spiaPrezzo: true });   // niente w.__imp: le regole sono quelle di partenza del gioco
     await apriGioco(w);                                            // 1° tocco
     if (!W.clicca(w, /Contro il Bot/)) no("in «Come giocate?» non c'è «🤖 Contro il Bot»");   // 2° tocco
     if (!await W.aspetta(function () { return w.__prezzoH && w.__prezzoH.fase !== "lobby"; }, 5000)) no("al secondo tocco la partita non parte (" + T(w).slice(0, 160) + ")");
     if (/Impostazioni|Comincia ▶/.test(T(w))) no("si vedono ancora le impostazioni");
     var H = w.__prezzoH, I = H.imp, nCat = (w.SGPrezzoScena && w.SGPrezzoScena.ORDINE_CAT || []).length;
-    var atteso = { formato: "tv", durata: "puntata", offerte: "vista", sforare: false, liv: "medio", nBot: 3 };
+    var atteso = { formato: "tv", durata: "puntata", offerte: "segrete", sforare: false, liv: "medio", nBot: 3 };   // (3 dic 2026: di partenza le offerte sono segrete)
     Object.keys(atteso).forEach(function (k) { if (I[k] !== atteso[k]) no("regola «" + k + "» = " + JSON.stringify(I[k]) + " invece di " + JSON.stringify(atteso[k])); });
     if (!nCat || I.cats.length !== nCat) no("categorie: " + I.cats.length + " su " + nCat);
     if (H.players.length !== 4 || !H.players.slice(1).every(function (p) { return p.bot; })) no("non siamo tu + 3 Bot: " + H.players.map(function (p) { return p.nome; }).join(", "));
