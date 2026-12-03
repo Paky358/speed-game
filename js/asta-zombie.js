@@ -117,6 +117,11 @@
     });
     function vivi() { return S.filter(function (s) { return s.vivo; }); }
     var inizio = S.map(function (s) { return POSTI.map(function (p) { return mini(s.kit[p][0]); }); });   // (gli zaini di partenza: il disegno rifà i cambi da qui)
+    // 🎒 (3 dic 2026 notte, il proprietario: «avevo la roulotte che poi è diventata un carro della spesa. Non ho capito») col lotto doppio un posto
+    // può avere due oggetti: il secondo è DI RISERVA. Lo zaino li fa vedere tutti e due, e quando il primo si perde il momento dice chi prende il suo
+    // posto (m.resta). Nei cambi «ris» = la riserva di quel posto dopo il cambio
+    function riserva(s, p) { return s.kit[p].slice(1).map(mini); }
+    var riserve = S.map(function (s) { return POSTI.map(function (p) { return riserva(s, p); }); });
     var EV = N.eventi || {}, FE = F.eventi || {};
     // 🛒🚁 gli eventi rari si decidono all'inizio, col seme: in quali partite e quando (mai dall'andamento del racconto)
     var incSi = R() < (EV.incontro || 0), incF = (EV.incDa || 2) + 2 * Math.floor(R() * (EV.incGiorni || 1));   // l'incontro: il Giorno 2
@@ -171,7 +176,8 @@
         // le conseguenze: l'oggetto perso (o il compagno scappato) non torna; la ferita si ricorda (e si cura col compagno giusto)
         if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = (notte ? "Notte " : "Giorno ") + g; }
         else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null;   // (perso quello che faceva rumore: non è più lui ad attirarli)
-          m.cambi = [{ chi: s.i, posto: E.posto, ora: mini(s.kit[E.posto][0]), via: mini(via) }]; }
+          m.cambi = [{ chi: s.i, posto: E.posto, ora: mini(s.kit[E.posto][0]), via: mini(via), ris: riserva(s, E.posto) }];
+          if (s.kit[E.posto][0]) m.resta = mini(s.kit[E.posto][0]); }   // (al suo posto arriva la riserva: il racconto lo dice)
         else if (eff === "ferito") s.ferito = 1;
         if (es === "ok" && tipo === "ferita" && s.ferito) { s.ferito = 0; m.cura = 1; }
         s.att *= N.attSceso;
@@ -207,7 +213,7 @@
           es = "ruba"; come = comp && comp.tier === "C" && R() < 0.6 ? "guai" : "ruba";
           var o = T.kit[posto].shift(); o.da = T.i; L.kit[posto].unshift(o);
           if (T.causa === o.nome) T.causa = null;
-          cambi = [{ chi: T.i, posto: posto, ora: mini(T.kit[posto][0]), via: mini(o) }, { chi: L.i, posto: posto, ora: mini(o), via: null }];
+          cambi = [{ chi: T.i, posto: posto, ora: mini(T.kit[posto][0]), via: mini(o), ris: riserva(T, posto) }, { chi: L.i, posto: posto, ora: mini(o), via: null, ris: riserva(L, posto) }];   // (quello che chi ruba aveva prima diventa la sua riserva)
         } else {
           es = "difende";
           var aOk = arm && arm.tier !== "C", cOk = comp && comp.tier !== "C";
@@ -218,7 +224,8 @@
       var lista = es === "allea" ? I.allea : es === "difende" ? (I.difende || {})[come] : (I[come] || {})[posto];
       var tx = frase(R, ctx, lista, T, L) || { fatto: T.nome + " e " + L.nome + " vanno ognuno per la sua strada.", battuta: "" };
       var mE = { k: "incE", a: T.i, b: L.i, posto: posto, ogg: mini(ogg), es: es, come: come, fatto: tx.fatto, battuta: tx.battuta };
-      if (cambi) mE.cambi = cambi;
+      if (cambi) { mE.cambi = cambi; if (T.kit[posto][0]) mE.resta = mini(T.kit[posto][0]); }   // (a chi è derubato resta la riserva, se ce l'ha)
+      if (cambi && L.kit[posto][1]) mE.tiene = mini(L.kit[posto][1]);   // (chi ruba usa la cosa rubata, che è migliore, e tiene la sua di riserva: il racconto lo dice)
       momenti.push(mE);
     }
     // 🚁 IL DUELLO DELL'ELICOTTERO (3 dic 2026 sera): ne restano due e c'è posto per uno solo. La corsa la decide il trasporto, la
@@ -269,7 +276,7 @@
         return { posto: p, ogg: x ? { nome: x.nome, emoji: x.emoji, tier: x.tier } : null, perso: persi.length ? { nome: persi[0].nome, emoji: persi[0].emoji, tier: persi[0].tier } : null };
       }) };
     });
-    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, inizio: inizio, nomi: S.map(function (s) { return s.nome; }), ids: S.map(function (s) { return s.id; }) };
+    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, inizio: inizio, riserve: riserve, nomi: S.map(function (s) { return s.nome; }), ids: S.map(function (s) { return s.id; }) };
   }
 
   var API = { gioca: gioca, kitDi: kitDi, POSTI: POSTI, EMERGENZE: EMERGENZE, N: N, caso: caso };

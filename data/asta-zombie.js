@@ -11,7 +11,9 @@
    LE REGOLE DEL MONDO (3 dic 2026, il proprietario): il rumore e la luce ATTIRANO gli zombie verso chi li fa (un rumore lontano li
    porta lontano); polizia, soldati, elicotteri e sirene sono una speranza, non una minaccia; gli zombie non ragionano, non parlano,
    non si spaventano, non si stancano; fa paura quello che sembra uno zombie (un ringhio, dei passi, l'odore); il fuoco li tiene
-   lontani ma si vede da lontano; un oggetto fa solo quello che può fare davvero. Guida intera: D:\SG-asta-prove\zombie\frasi\GUIDA.md
+   lontani ma si vede da lontano; un oggetto fa solo quello che può fare davvero. ESPLOSIVI, FUOCO, ARMI DA FUOCO E DA LANCIO, MOTOSEGHE,
+   VEICOLI E ANIMALI si usano solo a distanza o preparati prima (trappola, carica sulla porta, miccia lunga), MAI addosso a chi gioca né contro
+   uno zombie già attaccato a lui (3 dic 2026 notte: «quello mi ha buttato un esplosivo addosso»). Guida intera: D:\SG-asta-prove\zombie\frasi\GUIDA.md
    Le emergenze: orda (arma) · notte, assedio (rifugio) · fuga (trasporto) · fame, ferita, panico (compagno).
    ========================================================= */
 window.SG_ASTA_ZOMBIE = {
@@ -148,7 +150,7 @@ window.SG_ASTA_ZOMBIE = {
       ferito: ["{A} prende una buca a tutta velocità: un volo, un gomito sbucciato, ma la moto è ancora in piedi."],
       male: ["Una curva, una macchia d'olio, la moto scivola: l'orda arriva prima che {A} si rialzi."] } },
     "Cavallo Docile": { fuga: {
-      ok: ["Il cavallo non si spaventa nemmeno davanti all'orda: {A} ci passa in mezzo al trotto. ¦ Docile, ma con coraggio.",
+      ok: ["Il cavallo non si spaventa nemmeno davanti all'orda: {A} la aggira al trotto, fuori portata. ¦ Docile, ma con coraggio.",
           "{A} esce dalla città al galoppo per i campi: niente benzina, niente rumore, niente zombie. ¦ Old style."],
       perde: ["Il cavallo sente l'odore degli zombie, si impenna e sparisce al galoppo. Senza {A}."],
       ferito: ["Il cavallo salta una macchina, {A} no: caduta dura, ma il cavallo aspetta che risalga."],
@@ -297,7 +299,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il manico dell'ascia scivola e {A} si prende una botta alla spalla, ma l'orda arretra comunque."],
         male: ["L'ascia pesa e gli zombie sono troppi: al decimo fendente le braccia cedono e per {A} è finita."] } },
     "Motosega Rumorosa con Poco Carburante": { tag: "r", orda: {
-        ok: ["VRRRM. La motosega fa pulizia nel vicolo e {A} esce da una nuvola di segatura. ¦ Lo sentono fino in periferia.",
+        ok: ["VRRRM. Dietro un cancello, {A} passa la motosega tra le sbarre e gli zombie si fermano lì. ¦ Lo sentono fino in periferia.",
           "La motosega tossisce ma regge per l'ultimo giro: {A} apre la strada. ¦ Il rombo avvisa mezza città."],
         perde: ["La motosega si ferma a secco in mezzo agli zombie. {A} la lascia cadere e scappa a mani vuote."],
         ferito: ["Il contraccolpo della motosega sbatte {A} contro un muro, ma la strada è libera."],
@@ -351,7 +353,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["La corda dell'arco scatta e frusta il braccio di {A}: segno rosso, ma l'orda è finita."],
         male: ["Le frecce finiscono con l'orda a venti metri. Gli zombie salgono sul tetto e {A} non vede l'alba."] } },
     "Arpione Subacqueo": { orda: {
-        ok: ["{A} lancia l'arpione su un lampione e si fa tirare in alto dalla fune, sopra le teste dell'orda. ¦ Pesca d'altura.",
+        ok: ["{A} lancia l'arpione su un lampione e si arrampica lungo la fune, sopra le teste dell'orda. ¦ Pesca d'altura.",
           "L'arpione inchioda lo zombie più grosso a una porta, gli altri ci inciampano: per {A} strada libera."],
         perde: ["L'arpione resta conficcato in un camion e la fune non si stacca. {A} taglia e se ne va."],
         ferito: ["La fune dell'arpione brucia la mano di {A} mentre il dardo parte, ma lo zombie cade."],
@@ -375,7 +377,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il pugno trova un osso duro e {A} si sente torcere il polso, ma l'orda si dirada."],
         male: ["{A} si ritrova al centro dell'orda con le nocche d'ottone: troppo vicino e fuori da ogni via d'uscita."] } },
     "Chiodatrice da Cantiere": { tag: "r", orda: {
-        ok: ["TAC TAC TAC. {A} inchioda gli zombie al muro uno dopo l'altro. ¦ Si sente fino al quartiere vicino.",
+        ok: ["TAC TAC TAC. {A} inchioda assi sull'imbocco del vicolo e gli zombie sbattono contro il muro. ¦ Si sente fino al quartiere vicino.",
           "{A} spara chiodi con la costanza di un artigiano; il rumore però fa voltare tutta la strada."],
         perde: ["La chiodatrice si surriscalda e si spegne. {A} la lascia fumare sull'asfalto."],
         ferito: ["Un chiodo rimbalza e si pianta nella scarpa di {A}. Si va via zoppicando."],
@@ -537,7 +539,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il coltello sfugge di mano e {A} si taglia un dito. Poca roba, ma brucia."],
         male: ["Un coltello va bene per uno zombie, non per un branco: {A} finisce fuori, dietro l'albero sbagliato."] } },
     "Pistola Lanciarazzi": { tag: "r", orda: {
-        ok: ["{A} spara il razzo in mezzo all'orda: una nuvola rossa e gli zombie corrono verso la luce. ¦ Mai stato così popolare.",
+        ok: ["{A} spara il razzo in fondo alla strada: nuvola rossa, e gli zombie corrono verso la luce lontana. ¦ Mai stato così popolare.",
           "Il razzo sfreccia sopra i tetti, si vede da tutta la zona, e {A} sgattaiola dall'altra parte. ¦ Fuochi fuori stagione."],
         perde: ["Il razzo parte, ma la pistola lanciarazzi si incendia e {A} la getta in strada."],
         ferito: ["Il razzo rimbalza su un lampione e scotta il braccio di {A}. Una bruciatura, poi si scappa."],
@@ -672,7 +674,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["{A} fa il giro di ronda senza radio. Il giro finisce nel magazzino, e di là non esce nessuno."] },
       assedio: {
         ok: ["L'orda sbatte contro il filo spinato e {A} guarda dal camminamento. ¦ Gratis, e con vista.",
-          "Il mortaio sul tetto spiana la folla davanti ai cancelli: nemmeno una scheggia raggiunge {A}."],
+          "Il mortaio sul tetto spiana la folla in fondo al viale: {A} guarda da lontano, al sicuro dietro i cancelli."],
         perde: ["Gli zombie sfondano il muro nord e {A} lascia la base con lo zaino in spalla."],
         ferito: ["Dal parapetto crollato {A} cade sul tetto di lamiera e si ammacca la schiena, ma la base tiene."],
         male: ["{A} accende ogni riflettore per vederci meglio e la luce chiama l'orda al cancello: la guardia finisce lì."] } },
@@ -1453,7 +1455,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} prende un tombino con il monopattino e atterra sul gomito. Il monopattino sta bene."],
         male: ["Il monopattino di {A} resta senza batteria in piazza e gli zombie hanno tempo. Ultimo giro."] } },
     "Betoniera da Cantiere": { tag: "rp", fuga: {
-        ok: ["{A} guida la betoniera sul cavalcavia e il tamburo girevole spazza gli zombie dalla corsia.",
+        ok: ["{A} guida la betoniera sul cavalcavia e la mole spazza gli zombie dalla corsia.",
           "La betoniera di {A} cola cemento dietro di sé e sbarra la strada all'orda. ¦ Il tamburo rimbomba in tutto il quartiere."],
         perde: ["Il tamburo della betoniera di {A} si blocca con il cemento: l'intero mezzo diventa un monumento."],
         ferito: ["Un getto di cemento colpisce la schiena di {A}: lividi. La betoniera gira ancora."],
@@ -1591,7 +1593,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il trattore robusto sbanda in un solco e {A} prende una botta alla schiena sul sedile di ferro."],
         male: ["Il trattore sale la collina a otto all'ora, l'orda va a nove: il viaggio di {A} finisce in cima."] } },
     "Furgone del Pane": { fuga: {
-        ok: ["{A} sfreccia col furgone del pane per le stradine del mercato, dove l'orda non passa tra le bancarelle.",
+        ok: ["{A} sfreccia col furgone del pane tra le stradine del mercato, dove l'orda si impiglia tra le bancarelle.",
           "Il furgone del pane di {A} si infila in un vicolo stretto dove lo zombie più veloce resta incastrato. ¦ Croccante fuori, furbo dentro."],
         perde: ["Il furgone del pane si ribalta in una curva e {A} esce dalla porta posteriore, tra le pagnotte sparse."],
         ferito: ["Il furgone del pane frena di colpo e {A} si prende una cassetta di pagnotte sulla spalla."],
@@ -1791,20 +1793,20 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il botanico sparge petali per segnare la via, ma {A} inciampa in una radice e si storce il polso."],
         male: ["Nel pieno dell'attacco il botanico si ferma a raccogliere erbe e {A}, ad aspettarlo, resta in mezzo all'orda."] } },
     "Fabbro Artigiano": { tag: "p", fame: {
-        ok: ["Il fabbro accende la forgia in un cortile e cuoce un pollo trovato nel freezer. {A} fa il bis. ¦ Il pollo ringrazia.",
+        ok: ["Il fabbro accende la forgia in uno scantinato senza finestre e cuoce un pollo. {A} fa il bis. ¦ Il pollo ringrazia.",
           "Il fabbro forgia un amo con un cucchiaino e {A} pesca dal canale tre pesci gatto."],
         scappa: ["Il fabbro scopre un'officina piena di ferraglia e si chiude dentro a lavorare, lasciando {A} fuori."],
         ferito: ["Il fabbro dà un pane arrostito a {A}, ma la padella è rovente e il dito si scotta."],
         male: ["Il fabbro cerca una fucina per cucinare. {A} apre il portone: dietro c'è la folla. Niente da fare."] },
       ferita: {
         ok: ["Il fabbro fissa una stecca d'acciaio al braccio di {A} con due fascette e un po' di ingegno. ¦ Solida come una grondaia.",
-          "Il fabbro raddrizza con un colpo di martello la lamiera che bloccava la gamba di {A}."],
+          "Il fabbro fa leva con un tubo sulla lamiera che bloccava la gamba di {A} e la solleva piano."],
         scappa: ["Il fabbro si dà alla fuga trascinando l'incudine e lasciando {A} sul marciapiede. ¦ Nessuno gli aveva chiesto l'incudine."],
         ferito: ["Il fabbro libera {A} da un cancello ripiegato, ma i bordi graffiano la schiena."],
         male: ["Il fabbro tira troppo la catena e la ringhiera cede: il peso schiaccia {A}, e basta."] },
       panico: {
         ok: ["Il fabbro sbarra una porta con una trave e tre colpi di martello. {A} respira e gli zombie restano fuori.",
-          "Il fabbro rovescia un'incudine in mezzo alla strada e blocca il traffico morto. {A} sguscia via tra i resti."],
+          "Il fabbro trascina un cancello in mezzo al vicolo e ferma l'orda. {A} sguscia dall'altra parte."],
         scappa: ["Il fabbro non riesce a portare via l'amata incudine e si sistema in un portone, lasciando {A}."],
         ferito: ["Il fabbro chiude la grata giusto in tempo, ma una scheggia di ferro si pianta nella mano di {A}."],
         male: ["Il fabbro blocca la porta con un ultimo colpo di martello. Fuori resta {A}, e finisce qui."] } },
@@ -1995,7 +1997,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il cavallerizzo offre una mela a {A}, che si fa mordere un dito dal cavallo."],
         male: ["Il cavallerizzo manda {A} nella stalla a prendere il fieno, ma dentro aspetta uno zombie e non c'è ritorno."] },
       ferita: {
-        ok: ["Il cavallerizzo stende {A} sulla sella e lo porta al passo fino a un posto sicuro. ¦ Trasporto di classe.",
+        ok: ["Il cavallerizzo stende {A} sulla sella e parte al passo verso un posto sicuro. ¦ Trasporto di classe.",
           "Il cavallerizzo cura la ferita di {A} con un unguento da cavalli. Puzza, ma funziona."],
         scappa: ["Il cavallerizzo fischia, un cavallo risponde e lui se ne va al galoppo, lasciando {A}."],
         ferito: ["Il cavallerizzo issa {A} in sella, ma la mossa fa uscire male la spalla."],
@@ -2175,14 +2177,14 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["La carica apre la dispensa, ma una scheggia di legno colpisce {A} alla coscia. Poca roba."],
         male: ["L'esperto sbaglia di poco il dosaggio sulla porta della dispensa. Il botto si porta via anche {A}."] },
       ferita: {
-        ok: ["Uno zombie si getta su {A}: l'esperto lancia una carica e il rumore sveglia mezzo quartiere. ¦ E nemmeno un graffio.",
-          "L'esperto fa saltare un'auto: lo zombie vola via, {A} non si fa niente. Il botto si sente a chilometri."],
+        ok: ["L'esperto stacca a spinte lo zombie da {A}, poi fa saltare un tombino in fondo alla via. ¦ Il botto sveglia il quartiere.",
+          "Uno zombie punta {A}: l'esperto aveva minato il vicolo e lo fa saltare da dietro l'angolo. ¦ Il botto si sente a chilometri."],
         scappa: ["L'esperto di esplosivi vede una polveriera in lontananza e dimentica {A}. Se ne va felice."],
         ferito: ["Lo scoppio salva {A}, ma l'onda d'urto sbatte a terra: una spalla fuori uso, il resto a posto."],
         male: ["Il detonatore fa quello che deve, ma la carica esplode a un passo da {A}. Questa avventura finisce qui."] },
       panico: {
         ok: ["Nel caos l'esperto lancia un petardo dall'altra parte della piazza: gli zombie corrono lì, {A} esce.",
-          "L'esperto fa saltare un muro e apre a {A} una via d'uscita. Il fracasso arriva fino in città."],
+          "L'esperto piazza una carica sul muro e {A} si ripara dietro un'auto: il varco si apre. ¦ Si sente fino in città."],
         scappa: ["Nel panico l'esperto corre dietro a una deflagrazione lontana e non torna. {A} resta con la miccia."],
         ferito: ["Il muro crolla, ma una scheggia graffia {A} alla fronte. Un taglio piccolo e tanta polvere."],
         male: ["L'esperto accende la miccia sbagliata. Il resto lo fa la fisica: {A} è fuori."] } },
@@ -2463,7 +2465,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Venti gatti saltano su {A} per i croccantini: graffi su tutte le braccia, e il cibo è finito."],
         male: ["I gatti attirano un branco di zombie con i loro miagolii. {A} è fuori per la cena dei gatti."] },
       ferita: {
-        ok: ["Venti gatti saltano addosso allo zombie che minacciava {A}: un caos di peli e miagolii.",
+        ok: ["Uno zombie punta {A}, ma i venti gatti miagolano tutti insieme nel cortile accanto e lo zombie cambia strada. ¦ Un caos di peli.",
           "La signora lancia croccantini lontano: i gatti corrono, lo zombie insegue i gatti e {A} non si fa niente. ¦ Miao."],
         scappa: ["La signora corre dietro ai suoi gatti che scappano da un'altra parte. {A} resta senza di loro."],
         ferito: ["Un gatto spaventato graffia {A} per saltare via: tre righe rosse, e basta."],
@@ -2613,7 +2615,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["L'ex vigile trasporta {A} sulle spalle ma scivola sulle scale: una caviglia gonfia a testa."],
         male: ["L'ex vigile corre verso il fumo per cercare aiuto, ma non c'era nessuno e {A} è fuori."] },
       panico: {
-        ok: ["L'ex vigile apre un idrante: il getto spazza via l'orda e {A} scivola fuori.",
+        ok: ["L'ex vigile apre un idrante: il getto allaga la strada e l'orda arranca nell'acqua mentre {A} scivola fuori.",
           "L'ex vigile urla con voce da caserma: l'orda si volta verso di lui e {A} ne approfitta per svignarsela."],
         scappa: ["Il panico contagia anche l'ex vigile, che sparisce in una nube di fumo. {A} resta a tossire."],
         ferito: ["Un'ascia lanciata male dall'ex vigile sfiora {A}, che cade su un gomito."],

@@ -14,6 +14,11 @@
 // zb4 Gli altri temi restano col voto (la passerella), stesso telefono (le prove li vedono tutti: w.__astaTuttiTemi, vedi la spia).
 // zb5 Un tema alla volta (3 dic 2026): chi gioca vede solo Zombie. Nel ⚙️ niente scelta del tema, il riassunto dice Zombie, una regola
 //     ricordata col tema della pizza (o un link vecchio) gioca Zombie, sullo stesso telefono e online; IL PAPPONE vede ancora tutti i temi.
+// zb6 Senza telefoni (3 dic 2026 notte, il proprietario: «avevo la roulotte che poi è diventata un carro della spesa. Non ho capito»): 300 racconti
+//     coi lotti doppi, disegnati dalla vista vera passo per passo: all'inizio ogni oggetto di riserva si legge nello zaino («di riserva: …»);
+//     un oggetto non cambia MAI nello zaino senza che la carta di quel passo lo dica (la riserva che prende il posto, l'oggetto rubato «era di …»,
+//     la cosa di prima di chi ruba che diventa di riserva). Dal 3 dic 2026 notte l'asta non fa più lotti doppi (niente round speciali): la riserva
+//     nasce solo dall'incontro, ma la prova li dà lo stesso al racconto (una partita ripresa può averli).
 // Uso: await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-zombie.js"); await COPIONE.prova("zb1")
 // =========================================================================================================================
 (function () {
@@ -42,6 +47,53 @@
     X.tema = X.temi.filter(function (t) { return t.id === "zombie"; })[0];
     return X;
   }
+
+  // ===================================================================== zb6 (la riserva)
+  COPIONE.aggiungi("zb6", { nome: "🧟 La riserva: 300 racconti coi lotti doppi, nessun oggetto cambia nello zaino senza che la carta lo dica", fai: async function () {
+    var X = await datiGioco(), tm = X.tema, salvaV = W.SGAstaZombieVista;
+    (0, eval)(await (await fetch("/js/asta-zombie-vista.js?" + Date.now())).text());
+    var V = W.SGAstaZombieVista; W.SGAstaZombieVista = salvaV;
+    var box = document.createElement("div"); box.style.cssText = "position:fixed;left:-2000px;top:0;width:360px;height:780px;"; document.body.appendChild(box);
+    var R = 777, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; }, pesca = function (l) { return l[Math.floor(rnd() * l.length)]; };
+    var x = [], conta = { racconti: 0, riserve: 0, cambi: 0, daRiserva: 0, rubati: 0, nuoveRis: 0 };
+    try {
+      for (var g = 0; g < 300 && x.length < 8; g++) {
+        var N = [2, 3, 4, 6][g % 4], gio = [];
+        for (var p = 0; p < N; p++) gio.push({ id: "g" + p, nome: "Nome" + p, kit: tm.round.map(function (r) {
+          var c = pesca(r[pesca(["A", "B", "C"])]), o = { nome: c.nome, emoji: c.emoji, tier: "?" };
+          if (rnd() < 0.45) { var d = pesca(r[pesca(["A", "B", "C"])]); if (d.nome !== c.nome) o.bonus = { nome: d.nome, emoji: d.emoji }; }   // (lotto doppio: due oggetti nello stesso posto)
+          return o;
+        }) });
+        var r = X.Z.gioca(gio, { seme: 1 + g * 7919, tema: tm, frasi: X.F });
+        if (!r.riserve) { x.push("il racconto non ha le riserve"); break; }
+        box.innerHTML = ""; var M = V.monta(box, r, { faccia: function () { return { e: "🙂", col: "#fff" }; }, avanti: function () {} }), passi = V.passiDi(r);
+        conta.racconti++;
+        var schede = function () { return [].map.call(box.querySelectorAll(".zb-z"), function (z) { return [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", tx: t.textContent, ris: [].map.call(t.querySelectorAll(".ris:not(.da) > span"), function (x) { return x.textContent.replace("di riserva: ", ""); }) }; }); }); };
+        M.live(0);
+        var prima = schede();
+        r.riserve.forEach(function (rr, i) { rr.forEach(function (l, q) { l.forEach(function (o) { conta.riserve++; if (prima[i][q].tx.indexOf("di riserva: " + o.nome) < 0) x.push("racconto " + g + ": all'inizio lo zaino di " + r.nomi[i] + " non mostra la riserva «" + o.nome + "» (" + prima[i][q].tx + ")"); }); }); });
+        for (var j = 1; j < passi.length; j++) {
+          M.live(j);
+          var ora = schede(), m = r.momenti[passi[j].i], carta = (box.querySelector(".zb-corpo") || {}).textContent || "";
+          for (var i = 0; i < ora.length; i++) for (var q = 0; q < 4; q++) {
+            if (passi[j].k !== "deciso") ora[i][q].ris.forEach(function (n) { if (prima[i][q].ris.indexOf(n) < 0) { conta.nuoveRis++; if (carta.indexOf(n) < 0) x.push("racconto " + g + " passo " + j + ": nello zaino di " + r.nomi[i] + " compare «" + n + "» di riserva ma la carta non lo dice"); } });
+            if (ora[i][q].nm === prima[i][q].nm) continue;
+            conta.cambi++;
+            var posto = ["arma", "rifugio", "trasporto", "compagno"][q], c = (m.cambi || []).filter(function (cc) { return cc.chi === i && cc.posto === posto; })[0];
+            if (passi[j].k === "deciso") continue;   // (il momento che ha deciso rifà lo zaino della fine)
+            if (!c) { x.push("racconto " + g + " passo " + j + ": nello zaino di " + r.nomi[i] + " «" + prima[i][q].nm + "» diventa «" + ora[i][q].nm + "» senza un cambio"); continue; }
+            if (ora[i][q].nm && carta.indexOf(ora[i][q].nm) < 0) x.push("racconto " + g + " passo " + j + ": «" + ora[i][q].nm + "» arriva nello zaino di " + r.nomi[i] + " ma la carta non lo dice («" + carta.slice(0, 120) + "»)");
+            if (c.via && c.ora) conta.daRiserva++;
+            if (!c.via) { conta.rubati++; if (ora[i][q].tx.indexOf("era di") < 0) x.push("racconto " + g + " passo " + j + ": l'oggetto rubato nello zaino di " + r.nomi[i] + " non dice «era di»"); }
+          }
+          prima = ora;
+        }
+      }
+    } finally { box.remove(); }
+    if (conta.daRiserva < 20) x.push("troppo poche riserve usate (" + conta.daRiserva + ")");
+    if (x.length) no(x.slice(0, 6).join(" · "));
+    return conta.racconti + " racconti: " + conta.riserve + " oggetti di riserva tutti visibili nello zaino; " + conta.cambi + " cambi nello zaino, tutti detti dalla carta (" + conta.daRiserva + " riserve che prendono il posto, " + conta.rubati + " oggetti rubati con «era di», " + conta.nuoveRis + " cose che passano di riserva, tutte dette)";
+  } });
 
   // ===================================================================== zb0
   COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi dei 264 oggetti e 3.000 racconti col motore vero", fai: async function () {

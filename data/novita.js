@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 515,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",
+    descrizione: [
+      "🔨 L'Asta dei temi è un'asta normale in tutti e 4 i round: un oggetto alla volta, chi offre di più lo prende. Niente più busta chiusa, lotto doppio e pacco a sorpresa. Chi ha l'offerta più alta può sempre rialzare da solo.",
+      "🎒 Nel racconto ogni posto dello zaino ha una cosa sola. Se nell'incontro qualcuno ruba una cosa migliore della sua, la usa da lì in poi e la sua resta sotto, più piccola, con scritto «di riserva»: il racconto lo dice («Luca tiene di riserva: Machete»), e la cosa rubata dice da dove arriva («era di Paky»).",
+      "🛒 Se una cosa si perde e c'è quella di riserva, si legge: «Per fortuna c'è la riserva: …». Nessun oggetto cambia più nello zaino senza che si legga perché.",
+      "💥 Esplosivi, fuoco, armi da fuoco, motoseghe, veicoli e animali si usano solo a distanza o preparati prima: mai una carica che scoppia addosso a chi gioca. Le frasi che non andavano sono state riscritte.",
+      "⚽ La Mini Asta del Fanta è uguale a prima, con le sue buste."
+    ]
+  },
+  {
     v: 514,
     data: "3 dicembre 2026",
     titolo: "L'Asta: l'oggetto al centro, niente più sala 🔨",

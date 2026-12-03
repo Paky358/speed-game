@@ -26,6 +26,13 @@
   var SALTI_TEMI = [1, 3], SALTI_FANTA = [1, 2, 5];
   // i 4 round dei temi, uno diverso dall'altro (come in Modern Art): si spengono nel ⚙️ con «🔨 Tutti normali»
   var TIPI_ROUND = ["normale", "busta", "doppio", "pacco"];
+  // 🔨 (3 dic 2026 notte, il proprietario: «quelle regole le toglierei, sia quella della busta chiusa che dell'oggetto in sé. Voglio un'asta normale
+  // senza complicazioni») i round speciali dei temi sono SPENTI per tutti: i 4 round sono l'asta normale, un oggetto alla volta (il RIALZO DA SOLI resta).
+  // Niente scelta «🎭 I round» nel ⚙️, niente round nel riassunto e nelle regole; una regola ricordata coi round speciali e una partita ripresa a metà
+  // diventano l'asta normale (senzaRoundSpeciali). true = tornano come prima. La Mini Asta del Fanta non c'entra: le sue buste restano.
+  // (window.__astaRoundSpeciali: solo per le prove di prima, che provano ancora i round speciali)
+  var ROUND_SPECIALI = false;
+  function roundSpeciali() { return ROUND_SPECIALI || !!window.__astaRoundSpeciali; }
   var INFO_TIPO = {
     normale: { icona: "🔨", nome: "Asta normale", spiega: "Si rilancia a voce alta: allo scadere del tempo vince chi offre di più." },
     busta: { icona: "✉️", nome: "Busta chiusa", spiega: "Ognuno scrive in segreto quanto offre: si aprono le buste insieme e vince l'offerta più alta (a pari offerta, chi ha chiuso prima)." },
@@ -1741,7 +1748,15 @@
 
   // ---- i round diversi dei temi: 📦 lotto doppio e 🎁 pacco a sorpresa (la ✉️ busta chiusa cambia solo come si offre) ----
   function tipoDi(tipi, r) { return (tipi && tipi[r]) || "normale"; }
-  function tipiPartita(imp) { return imp && imp.round === "normali" ? ["normale", "normale", "normale", "normale"] : TIPI_ROUND.slice(); }
+  function tipiPartita(imp) { return !roundSpeciali() || imp && imp.round === "normali" ? ["normale", "normale", "normale", "normale"] : TIPI_ROUND.slice(); }
+  // 🔨 una partita ripresa (l'host ricarica, il vice) cominciata coi round speciali: senza round speciali si continua con l'asta normale
+  // (le carte ancora sul tavolo tornano carte normali; quelle già vinte restano come sono)
+  function senzaRoundSpeciali(st) {
+    if (roundSpeciali() || !st) return;
+    st.tipi = tipiPartita(null);
+    (st.tavolo || []).forEach(function (c) { if (c) { delete c.bonus; delete c.pacco; } });
+    if (st.asta && st.asta.carta) { delete st.asta.carta.bonus; delete st.asta.carta.pacco; }
+  }
   function tavoloRound(r, n, temaId, tipo) {
     var carte = carteDelRound(r, n + (tipo === "doppio" && n >= 2 ? 1 : 0), temaId);
     if (tipo === "doppio" && carte.length > n) {   // una carta in più, attaccata a un'altra: il lotto doppio
@@ -1893,6 +1908,7 @@
       "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b>.",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
+  function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
@@ -1951,11 +1967,11 @@
       }
       var tm = temaVisibile(imp.tema);   // (🧟 un tema alla volta: il nome del tema al posto di «Temi classici»)
       return (tm ? tm.icona + " " + tm.nome : "🎁 Temi classici") + " · " + (imp.crediti || 15) + " crediti" +
-        (imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
+        (!roundSpeciali() ? "" : imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
     },
     difficolta: 3,   // Difficile — vale di più nel torneo (1 facile, 2 media, 3 difficile)
 
-    regole: f === "fanta" ? REGOLE_FANTA : REGOLE_TEMI,
+    regole: f === "fanta" ? REGOLE_FANTA : regoleTemi(),
 
     impostazioni: function (box, dove, aiuti) {   // (f: "temi" per L'Asta, "fanta" per la Mini Asta Fantacalcio)
       var el = aiuti.el;
@@ -1980,7 +1996,7 @@
         wrapCrediti.hidden = (f !== "temi");
         wrapTema.hidden = (f !== "temi");
         wrapMal.hidden = (f !== "temi");
-        wrapRound.hidden = (f !== "temi");
+        wrapRound.hidden = (f !== "temi") || !roundSpeciali();   // 🔨 (3 dic 2026 notte) niente round speciali: niente scelta
         wrapFanta.hidden = (f !== "fanta");
       }
 
@@ -11228,6 +11244,7 @@
       ripristina(st, R0);
       st.tema = (st.iniziata ? (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] : temaVisibile(R0.temaId)) || st.tema;   // (🧟 in saletta un tema nascosto diventa quello visibile; una partita già cominciata finisce col suo)
       st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via) attesi[g.id] = 1; });
+      senzaRoundSpeciali(st);   // 🔨 (3 dic 2026 notte)
     }
     var TM = timerHost(st, function () { return !cb._uscito && !st.morto; });
     function stopTo() { TM.ferma(); }
@@ -11325,6 +11342,11 @@
         var B = st.busta, idx = -1;
         st.tavolo.forEach(function (c, i) { if (idx < 0 && c.nome === B.carta.nome) idx = i; });
         st.busta = null; st.fase = "scelta";
+        if (idx >= 0 && tipoDi(st.tipi, st.roundIdx) !== "busta") {   // 🔨 (3 dic 2026 notte) senza i round speciali: la stessa carta all'asta normale
+          st.nAsta++; st.asta = { carta: st.tavolo[idx], idx: idx, offerta: 1, leader: B.chooser, passati: {} }; st.fase = "asta";
+          if (!verificaPassati()) riparti();
+          return;
+        }
         return idx >= 0 ? apriBusta(B.chooser, idx) : prossima();
       }
       if (f === "asta" && st.asta) {
