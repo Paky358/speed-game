@@ -13,7 +13,8 @@
 // zb3 Online in 3: chi tiene la partita sparisce a metà racconto: il vice lo porta avanti dal passo dove era, fino alla classifica.
 // zb4 Gli altri temi restano col voto (la passerella), stesso telefono (le prove li vedono tutti: w.__astaTuttiTemi, vedi la spia).
 // zb5 Un tema alla volta (3 dic 2026): chi gioca vede solo Zombie. Nel ⚙️ niente scelta del tema, il riassunto dice Zombie, una regola
-//     ricordata col tema della pizza (o un link vecchio) gioca Zombie, sullo stesso telefono e online; IL PAPPONE vede ancora tutti i temi.
+//     ricordata col tema della pizza (o un link vecchio) gioca Zombie, sullo stesso telefono e online; dal 3 dic 2026 notte anche IL PAPPONE vede
+//     solo Zombie, più i temi in prova (TEMI_IN_PROVA: con la pizza in prova la vede lui e non Bea).
 // zb6 Senza telefoni (3 dic 2026 notte, il proprietario: «avevo la roulotte che poi è diventata un carro della spesa. Non ho capito»): 300 racconti
 //     coi lotti doppi, disegnati dalla vista vera passo per passo: all'inizio ogni oggetto di riserva si legge nello zaino («di riserva: …»);
 //     un oggetto non cambia MAI nello zaino senza che la carta di quel passo lo dica (la riserva che prende il posto, l'oggetto rubato «era di …»,
@@ -578,7 +579,7 @@
 
   // ===================================================================== zb4
   // ===================================================================== zb5
-  COPIONE.aggiungi("zb5", { nome: "🧟 Un tema alla volta: per tutti solo Zombie (niente scelta del tema, la regola vecchia della pizza gioca Zombie), IL PAPPONE li vede tutti", fai: async function () {
+  COPIONE.aggiungi("zb5", { nome: "🧟 Un tema alla volta: per tutti solo Zombie, anche per IL PAPPONE (niente scelta del tema, la regola vecchia della pizza gioca Zombie); i temi in prova li vede solo lui", fai: async function () {
     var x = [], IMPP = { formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false };
     function chipTemi(w) {   // i temi che si possono scegliere nel ⚙️ (le chip coi nomi dei temi)
       var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
@@ -631,12 +632,26 @@
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
     if (vm(C).temaId !== "zombie") no("online con la regola della pizza si gioca «" + vm(C).temaId + "»");
     x.push("online: si gioca Zombie, nella foto solo Zombie");
-    // 3) IL PAPPONE vede ancora tutti i temi
+    // 3) anche IL PAPPONE vede solo Zombie (3 dic 2026 notte, il proprietario: «nascondi tutte le altre categorie»)
     var K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true });
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
-    var chK = chipTemi(K); if (chK.length < 2) no("IL PAPPONE non vede la scelta dei temi (" + chK.length + "; è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ", temi " + (K.SG_ASTA_TEMI || []).length + ", chip " + qa(K, ".cat-chip").length + ": «" + T(K).replace(/\s+/g, " ").slice(0, 200) + "»)");
-    x.push("IL PAPPONE: " + chK.length + " temi da scegliere");
+    if (!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario())) no("il telefono di IL PAPPONE non lo riconosce come proprietario");
+    var ch0 = chipTemi(K); if (ch0.length) no("IL PAPPONE vede ancora la scelta dei temi: " + ch0.join(", "));
+    if (/\bTema\b/.test(T(K))) no("nel ⚙️ di IL PAPPONE c'è ancora la riga del tema");
+    x.push("IL PAPPONE: solo Zombie");
+    // 4) un tema in prova (la pizza): lo vede solo IL PAPPONE
+    K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });
+    senzaAnimazioni(K);
+    await alleRegole(K, ["IL PAPPONE", "Giulia"]);
+    var chK = chipTemi(K); if (chK.length !== 2) no("IL PAPPONE non vede la scelta dei temi (" + chK.length + "; è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ", temi " + (K.SG_ASTA_TEMI || []).length + ", chip " + qa(K, ".cat-chip").length + ": «" + T(K).replace(/\s+/g, " ").slice(0, 200) + "»)");
+    if (!chK.some(function (c) { return /Zombie/.test(c); })) no("IL PAPPONE col tema in prova non vede Zombie: " + chK.join(", "));
+    var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
+    senzaAnimazioni(B);
+    await alleRegole(B, ["Bea", "Giulia"]);
+    var chB = chipTemi(B); if (chB.length) no("Bea vede il tema in prova: " + chB.join(", "));
+    if (/\bTema\b/.test(T(B))) no("nel ⚙️ di Bea c'è la riga del tema in prova");
+    x.push("tema in prova: IL PAPPONE vede " + chK.join(" e ") + ", Bea niente");
     return x.join(" · ");
   } });
 

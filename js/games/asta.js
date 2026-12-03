@@ -1926,14 +1926,18 @@
   ];
   // 🧟 UN TEMA ALLA VOLTA (3 dic 2026, il proprietario: «conviene far sparire gli altri argomenti dell'asta e farne uno alla volta fatto
   // benissimo come abbiamo fatto questo»): si vedono solo i temi di TEMI_VISIBILI (null = tutti, come prima). Gli altri restano nel codice
-  // e nei dati: IL PAPPONE li vede ancora per provarli (TEMI_AL_PROPRIETARIO). Una regola ricordata, la saletta ripresa o un link vecchio
+  // e nei dati, nascosti a tutti, anche a IL PAPPONE (3 dic 2026 notte, il proprietario: «nascondi tutte le altre categorie… quando si apre
+  // l'asta si vede solo quella zombie… meglio poche cose fatte bene che tante fatte a cazzo»): lui vede in più solo i temi IN LAVORAZIONE,
+  // TEMI_IN_PROVA (il prossimo tema lo prova solo lui finché non è pronto; poi passa in TEMI_VISIBILI). Una regola ricordata, la saletta ripresa o un link vecchio
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
-  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi)
-  var TEMI_VISIBILI = ["zombie"], TEMI_AL_PROPRIETARIO = true;
+  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
+  // di TEMI_IN_PROVA)
+  var TEMI_VISIBILI = ["zombie"], TEMI_IN_PROVA = [];
   function temiVisibili() {
     var tt = window.SG_ASTA_TEMI || [];
-    if (!TEMI_VISIBILI || window.__astaTuttiTemi || (TEMI_AL_PROPRIETARIO && eIlProprietario())) return tt;
-    var v = tt.filter(function (x) { return TEMI_VISIBILI.indexOf(x.id) >= 0; });
+    if (!TEMI_VISIBILI || window.__astaTuttiTemi) return tt;
+    var ids = TEMI_VISIBILI.concat(eIlProprietario() ? window.__astaTemiInProva || TEMI_IN_PROVA : []);
+    var v = tt.filter(function (x) { return ids.indexOf(x.id) >= 0; });
     return v.length ? v : tt;
   }
   function temaVisibile(id) { var v = temiVisibili(); return v.filter(function (x) { return x.id === id; })[0] || v[0] || null; }
