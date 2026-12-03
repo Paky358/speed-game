@@ -2084,9 +2084,11 @@
       bBanSi = el("button", { class: "modo-chip", onclick: function () { scegliBan(true); } }, [ el("span", { class: "mi", text: "🎙️" }), el("div", {}, [ el("div", { class: "mt", text: "Sì" }), el("div", { class: "ms", text: "Ogni tanto il banditore sfotte chi offre" }) ]) ]);
       bBanNo = el("button", { class: "modo-chip", onclick: function () { scegliBan(false); } }, [ el("span", { class: "mi", text: "🤐" }), el("div", {}, [ el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Il banditore sta zitto" }) ]) ]);
       wrapFanta.appendChild(wrapG3);
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
-      wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bBanSi, bBanNo]));
-      scegliBan(dove.ban !== false);
+      if (BATTUTE_ON) {   // 🤐 (3 dic 2026: spente, niente voce nel ⚙️)
+        wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
+        wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bBanSi, bBanNo]));
+        scegliBan(dove.ban !== false);
+      }
       if (puoFacce()) {   // 🎨 (8 nov 2026) solo IL PAPPONE (dal 17 nov anche chi lo aiuta, Sery): l aspetto dei calciatori
         wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎨 Solo per te" }));
         wrapFanta.appendChild(el("div", { class: "modo-griglia" }, [ el("button", { class: "modo-chip", onclick: function () { apriPersonalizza(); } }, [ el("span", { class: "mi", text: "🎨" }), el("div", {}, [ el("div", { class: "mt", text: "Personalizza i calciatori" }), el("div", { class: "ms", text: "Pelle, capelli e barba (li vedono tutti)" }) ]) ]) ]));
@@ -3459,6 +3461,10 @@
   // (resta segreto fino alla fine). Una battuta per calciatore al massimo, e di solito non due calciatori di fila; scelta col «seme» del calciatore e
   // dell'offerta: uguale su tutti i telefoni. Regola del ⚙️ «🎙️ Battute del banditore», accesa di partenza (st.ban, nella foto ban)
   var BANDITORE = true;
+  // 🤐 (3 dic 2026, il proprietario: «vengano rimosse le battute del banditore. Non fanno ridere, non lo legge nessuno e occupano solo schermo, danno
+  // fastidio. Rimuoviamole del tutto»): SPENTE per tutti, anche con le regole ricordate di prima o nella ripresa (st.ban acceso); la voce del ⚙️ non c'è più.
+  // Il codice resta: BATTUTE_ON = true le riaccende (e rimette la voce nel ⚙️)
+  var BATTUTE_ON = false;
   var DEL_SQ = { Atalanta: "dell'Atalanta", Inter: "dell'Inter", Udinese: "dell'Udinese", Fiorentina: "della Fiorentina", Juventus: "della Juventus", Lazio: "della Lazio", Roma: "della Roma" };
   function delSq(sq) { return DEL_SQ[sq] || "del " + sq; }
   var BATTUTE_BAN = {
@@ -3473,7 +3479,7 @@
   };
   var BAN_SEMPRE = { guerra: 1, follia: 1, nessuno: 1 };   // (questi passano anche se c'è appena stata un'altra battuta)
   function battutaBan(S, ev, x) {
-    if (!BANDITORE || !S || !S.radice) return;
+    if (!BATTUTE_ON || !BANDITORE || !S || !S.radice) return;
     var fc = S.fum || (S.fum = { ultima: -9 });
     if (fc.carta === S.carta) return;   // (una per calciatore)
     if (!BAN_SEMPRE[ev] && (S.nCarte || 0) - fc.ultima < 2) return;

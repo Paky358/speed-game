@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 507,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: niente più battute del banditore 🤐",
+    descrizione: [
+      "🤐 Durante l'asta il fumetto del banditore con le battute non compare più: lo schermo resta libero per il calciatore, il tempo e le squadre."
+    ]
+  },
+  {
     v: 506,
     data: "3 dicembre 2026",
     titolo: "Niente più pagina ricaricata per sbaglio 🔄",
