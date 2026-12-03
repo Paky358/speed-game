@@ -14,7 +14,8 @@ window.SG_NOVITA = [
     titolo: "L'Arena: la foto da Google 🌐",
     descrizione: [
       "🌐 Quando fai uno sfidante e tocchi «Cerca la foto», in fondo alle foto c'è «Nessuna va bene? Cerca su Google»: si apre Google Immagini col suo nome, tieni premuta la foto che ti piace, tocca «Copia immagine», torna nell'app e tocca «📋 Incolla la foto copiata».",
-      "📷 «Dal telefono» ora si chiama «Dalla galleria»."
+      "📷 «Dal telefono» ora si chiama «Dalla galleria».",
+      "🤖 «Un Bot» ora sta accanto a «Un famoso a caso»: tutti e due scelgono chi è lo sfidante; sotto «La foto» restano le cose che cambiano solo la faccia."
     ]
   },
   {

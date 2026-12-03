@@ -198,6 +198,7 @@
       ".ar-tri{display:inline-block;width:18px;height:13px;border-radius:3px;background:linear-gradient(90deg,#1fa654 33.3%,#fff 33.3%,#fff 66.6%,#e5323e 66.6%);box-shadow:0 0 0 1px rgba(0,0,0,.25)}",
       ".ar-f-et{font-size:.7rem;font-weight:850;letter-spacing:.08em;color:#a6acc8;margin-top:2px}",
       ".ar-caso{width:100%}",
+      ".ar-f-chi{display:flex;gap:8px}.ar-f-chi .ar-caso{width:auto;flex:1;min-width:0;white-space:nowrap}.ar-f-chi .ar-bot{flex:none;padding:0 14px;white-space:nowrap}",
       ".ar-foto-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}",
       ".ar-incolla{min-height:58px;margin:8px 0 0;border-radius:14px;border:1.5px dashed rgba(255,46,136,.7);background:rgba(224,34,90,.08);outline:0;display:flex;align-items:center;justify-content:center;color:#a6acc8;font-weight:700;font-size:.9rem;caret-color:transparent;overflow:hidden;max-height:58px}",
       ".ar-incolla:empty::before{content:\"📋 Tieni premuto qui\"}",
@@ -418,7 +419,14 @@
           if (f.senzaRete) msg.textContent = "📶 Senza rete: esce un nome della riserva, senza foto.";
         });
       } });
-      fg.appendChild(bCaso);
+      // 🤖 un Bot sceglie CHI è lo sfidante (nome, lui/lei, faccia): sta accanto al famoso a caso, non sotto «La foto» (3 dic 2026)
+      var bBot = el("button", { class: "ar-btn vetro ar-bot", text: "🤖 Un Bot", onclick: function () {
+        var u = nomiUsati(C), tutti = []; try { tutti = SG.bot.tutti(); } catch (e) {}
+        var liberi = tutti.filter(function (b) { return !u[b.nome.toLowerCase()] || b.nome === sl.nome; }), b = liberi[Math.floor(Math.random() * liberi.length)] || tutti[0];
+        if (!b) return; var x = slotBot(b); bozza.nome = x.nome; bozza.gen = x.gen; bozza.em = x.em; bozza.foto = ""; bozza.bot = x.bot; bozza.caso = 0;
+        campo.value = x.nome; disegnaGen(); rifaiAnteprima(); griglia.innerHTML = ""; gbox.innerHTML = ""; togliZona(); msg.textContent = "";
+      } });
+      fg.appendChild(el("div", { class: "ar-f-chi" }, [bCaso, bBot]));
       var mondi = el("div", { class: "ar-f-riga" }), paesi = el("div", { class: "ar-f-riga" });
       function disegnaPref() {
         mondi.innerHTML = ""; paesi.innerHTML = "";
@@ -510,12 +518,6 @@
         el("button", { class: "ar-chip", text: "📷 Dalla galleria", onclick: function () { file.click(); } }),
         el("button", { class: "ar-chip", text: "🙂 Emoji", onclick: function () {
           var l = window.SGGettone ? SGGettone.lista() : [{ e: "🙂" }]; bozza.em = l[Math.floor(Math.random() * l.length)].e; bozza.foto = ""; rifaiAnteprima();
-        } }),
-        el("button", { class: "ar-chip", text: "🤖 Un Bot", onclick: function () {
-          var u = nomiUsati(C), tutti = []; try { tutti = SG.bot.tutti(); } catch (e) {}
-          var liberi = tutti.filter(function (b) { return !u[b.nome.toLowerCase()] || b.nome === sl.nome; }), b = liberi[Math.floor(Math.random() * liberi.length)] || tutti[0];
-          if (!b) return; var x = slotBot(b); bozza.nome = x.nome; bozza.gen = x.gen; bozza.em = x.em; bozza.foto = ""; bozza.bot = x.bot; bozza.caso = 0;
-          campo.value = x.nome; disegnaGen(); rifaiAnteprima();
         } }),
         file
       ]);
