@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 507,
+    data: "3 dicembre 2026",
+    titolo: "Indovina il prezzo: offerte segrete di partenza 🤫",
+    descrizione: [
+      "🤫 Le offerte ora partono «segrete»: ognuno scrive il suo prezzo senza vedere quello degli altri, e si scoprono tutte alla fine. Vale online, contro il Bot e sullo stesso telefono.",
+      "👀 Se preferite le offerte «a vista», chi ospita le sceglie nelle regole come sempre."
+    ]
+  },
+  {
     v: 506,
     data: "3 dicembre 2026",
     titolo: "Niente più pagina ricaricata per sbaglio 🔄",
