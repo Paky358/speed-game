@@ -2,13 +2,24 @@
 // in alto gli zaini di tutti (i 4 posti: chi usa cosa adesso, cosa ha perso, chi è ferito, chi è fuori), sotto la carta del momento
 // come nell'Arena (chi, con cosa, la frase, com'è finita). Si aggiorna solo quello che cambia: lo stesso nodo passo dopo passo.
 // opz: { nomi: [..], gettoni: [ { e, col } ] (l'emoji e il colore di ognuno), conta: nodo per il conto alla rovescia (facoltativo) }
+// (3 dic 2026 notte) Un disegno per tutti i temi col racconto: i posti e le scritte vengono dal MONDO del racconto (r.mondo, js/asta-zombie.js:
+// SGAstaZombie.mondo; senza, lo zombie: le scritte di sempre)
 (function (radice) {
   "use strict";
   var POSTI = ["arma", "rifugio", "trasporto", "compagno"];
-  var NOMI_POSTO = { arma: "🔪 Arma", rifugio: "🏠 Rifugio", trasporto: "🚗 Trasporto", compagno: "🤝 Compagno" };
-  var SPIEGA = { orda: "Arriva un'orda: tocca alle armi.", fuga: "Bisogna scappare: tocca ai mezzi.", fame: "Le scorte sono finite: tocca ai compagni.",
-    notte: "Cala il buio: tocca ai rifugi.", assedio: "L'orda bussa ai rifugi.", ferita: "Qualcuno si fa male: tocca ai compagni.",
-    panico: "Il panico si diffonde: tocca ai compagni.", elicottero: "C'è posto per uno solo: decidono il mezzo e l'arma." };
+  function mondoDi(r) { var Z = radice.SGAstaZombie; return Z && Z.mondo ? Z.mondo(r && r.mondo) : null; }
+  function postiDi(r) { var M = mondoDi(r); return M ? M.posti : POSTI; }
+  var TESTI0 = {
+    posto: { arma: "🔪 Arma", rifugio: "🏠 Rifugio", trasporto: "🚗 Trasporto", compagno: "🤝 Compagno" },
+    spiega: { orda: "Arriva un'orda: tocca alle armi.", fuga: "Bisogna scappare: tocca ai mezzi.", fame: "Le scorte sono finite: tocca ai compagni.",
+      notte: "Cala il buio: tocca ai rifugi.", assedio: "L'orda bussa ai rifugi.", ferita: "Qualcuno si fa male: tocca ai compagni.",
+      panico: "Il panico si diffonde: tocca ai compagni.", elicottero: "C'è posto per uno solo: decidono il mezzo e l'arma." },
+    ok: "✅ {n} si salva", cura: "💚 {n} guarisce", male: "💀 {n} è fuori", ferito: "🩹 {n}: una ferita", scappa: "🏃 Il compagno scappa",
+    perde: { arma: "❌ {n} perde l'arma", rifugio: "❌ {n} perde il rifugio", trasporto: "❌ {n} perde il mezzo", compagno: "❌ {n} perde l'arma" },
+    fuori: "💀", feritoIcona: "🩹", vivi: ["🧍", "in piedi"], alba: "🌅 L'alba", vince: "🏆 {n} sopravvive!",
+    att: "📢 Il rumore di prima: ", coppia: "🤝 Stanotte in coppia con ", incontro: "🛒 L'incontro", allea: "🤝 Stanotte fanno squadra",
+    sale: "🚁 {n} sale a bordo", senza: { trasporto: "A piedi", arma: "A mani nude" }
+  };
   // (3 dic 2026 sera) i momenti dei due eventi rari: 🛒 l'incontro (inc, incE) e 🚁 l'elicottero (elic, duel)
   var DUE = { inc: 1, incE: 1, elic: 1, duel: 1 };
   var TC = { A: "255,194,71", B: "196,205,224", C: "214,140,96" };   // la luce del medaglione: oro, argento, bronzo (come le fasce)
@@ -130,8 +141,8 @@
   // dal 3 dic 2026 sera) ogni posto sa l'oggetto di adesso (ogg) e l'ultimo perso (via): i cambi dei momenti (perso, scappato, rubato
   // nell'incontro: l'oggetto passa davvero all'altro) si rifanno uno per uno. I racconti di prima (senza inizio): i persi contati.
   function statoAl(r, i, n) {
-    var S = []; for (var k = 0; k < n; k++) S.push({ fuori: false, ferito: false, persi: {}, ogg: null, via: {}, ris: {} });
-    if (r.inizio) S.forEach(function (s, k) { s.ogg = {}; POSTI.forEach(function (p, q) { s.ogg[p] = (r.inizio[k] || [])[q] || null; s.ris[p] = ((r.riserve || [])[k] || [])[q] || []; }); });
+    var S = [], PP = postiDi(r); for (var k = 0; k < n; k++) S.push({ fuori: false, ferito: false, persi: {}, ogg: null, via: {}, ris: {} });
+    if (r.inizio) S.forEach(function (s, k) { s.ogg = {}; PP.forEach(function (p, q) { s.ogg[p] = (r.inizio[k] || [])[q] || null; s.ris[p] = ((r.riserve || [])[k] || [])[q] || []; }); });
     for (var j = 0; j <= i && j < r.momenti.length; j++) {
       var m = r.momenti[j];
       if (S[0].ogg && m.cambi) m.cambi.forEach(function (c) { var x = S[c.chi]; if (!x) return; x.ogg[c.posto] = c.ora || null; if (c.via) x.via[c.posto] = c.via; x.ris[c.posto] = c.ris || []; });
@@ -147,8 +158,8 @@
     return S;
   }
   // l'oggetto di un posto all'inizio (gli zaini finali dicono cosa è rimasto e cosa si è perso; all'inizio c'erano tutti e due)
-  function oggettiDi(z) {
-    return POSTI.map(function (p) { var x = z.posti.filter(function (q) { return q.posto === p; })[0] || {}; return [x.perso, x.ogg].filter(Boolean); });
+  function oggettiDi(z, PP) {
+    return (PP || POSTI).map(function (p) { var x = z.posti.filter(function (q) { return q.posto === p; })[0] || {}; return [x.perso, x.ogg].filter(Boolean); });
   }
   // un'emoji che il telefono non sa disegnare (le più nuove sui telefoni vecchi): ✨ al posto del quadratino vuoto (come nel gioco)
   var EMO_OK = {}, EMO_VUOTO = null;
@@ -196,11 +207,11 @@
     n.appendChild(tx); return n;
   }
   // il gettone di chi gioca: la faccia la dà il gioco (opz.faccia(i): un nodo, la sua immagine), se no un'emoji; il contorno del suo colore
-  function gettone(G, i) {
+  function gettone(G, i, xf) {   // (xf: il segno di chi è fuori nel mondo del racconto: 💀, 🚔)
     var g = G(i), n = el("span", "zb-g"); n.style.setProperty("--gc", g.col || "#fff");
     var f = el("span", "e");
     if (g.nodo) f.appendChild(g.nodo); else f.textContent = g.e || "🙂";
-    n.appendChild(f); n.appendChild(el("span", "x", "💀")); return n;
+    n.appendChild(f); n.appendChild(el("span", "x", xf || "💀")); return n;
   }
   function nomeB(frase, nome) {   // i nomi in grassetto dentro la frase (nome: uno o una lista: negli eventi rari sono due)
     var nn = [].concat(nome).filter(Boolean).sort(function (a, b) { return b.length - a.length; }), f = document.createDocumentFragment(), s = frase || "";
@@ -214,22 +225,23 @@
     return f;
   }
   // com'è finito un momento degli eventi rari (la riga colorata sotto la frase), null = niente riga (l'annuncio)
-  function esitoEv(m, nomi) {
+  function esitoEv(m, nomi, T) {
     var a = nomi[m.a], b = nomi[m.b], o = m.ogg ? m.ogg.nome : "";
     if (m.k === "incE") {
       if (m.es === "ruba") return ["male", (m.come === "guai" ? "😬 " : "🎒 ") + o + " passa a " + b];
       if (m.es === "difende") return ["ok", "🛡️ " + a + " tiene tutto"];
-      return ["ok", "🤝 Stanotte fanno squadra"];
+      return ["ok", T.allea];
     }
-    if (m.k === "duel") return m.fase === "corsa" ? ["cava", "🏁 " + nomi[m.chi] + " arriva prima"] : ["ok", "🚁 " + nomi[m.chi] + " sale a bordo"];
+    if (m.k === "duel") return m.fase === "corsa" ? ["cava", "🏁 " + nomi[m.chi] + " arriva prima"] : ["ok", T.sale.replace("{n}", nomi[m.chi])];
     return null;
   }
-  function esito(m, nome) {
-    if (m.es === "ok") return ["ok", m.cura ? "💚 " + nome + " guarisce" : "✅ " + nome + " si salva"];
-    if (m.es === "male") return ["male", "💀 " + nome + " è fuori"];
-    if (m.eff === "ferito") return ["cava", "🩹 " + nome + ": una ferita"];
-    if (m.eff === "scappa") return ["cava", "🏃 Il compagno scappa"];
-    return ["cava", "❌ " + nome + " perde " + (m.posto === "rifugio" ? "il rifugio" : m.posto === "trasporto" ? "il mezzo" : "l'arma")];
+  function esito(m, nome, T) {
+    function d(x) { return (x || "").replace("{n}", nome); }
+    if (m.es === "ok") return ["ok", d(m.cura ? T.cura : T.ok)];
+    if (m.es === "male") return ["male", d(T.male)];
+    if (m.eff === "ferito") return ["cava", d(T.ferito)];
+    if (m.eff === "scappa") return ["cava", d(T.scappa)];
+    return ["cava", d(T.perde[m.posto] || T.perde[Object.keys(T.perde)[0]])];
   }
   // (prima del 3 dic 2026 sera) quanto restava un passo sullo schermo prima di andare avanti da soli: oggi si va avanti solo col tocco
   function passoMs(r, P) {
@@ -251,6 +263,7 @@
     stile();
     opz = opz || {};
     var G = opz.faccia || function (i) { return { e: "🙂", col: "#fff" }; }, nomi = r.nomi, N = nomi.length;
+    var MO = mondoDi(r), T = MO ? MO.testi : TESTI0, POSTI = postiDi(r);   // (i posti e le scritte del mondo di questo racconto)
     var root = el("div", "zb oro"); box.appendChild(root);
     var testa = el("div", "zb-testa"), esci = el("button", "zb-esci", "‹"), fase = el("div", "zb-fase"), vivi = el("div", "zb-vivi");
     esci.onclick = function () { if (opz.onEsci) opz.onEsci(); };
@@ -261,7 +274,7 @@
       var riga = el("div", "zb-z"), nm = el("div", "zb-n"), p = el("div", "zb-p"), pt = el("span", "pt"), nt = document.createTextNode(nomi[i]), fer = el("i", null, "");
       pt.style.setProperty("--gc", (G(i) || {}).col || "#fff");
       nm.appendChild(pt); nm.appendChild(nt); nm.appendChild(fer);
-      var slot = oggettiDi(z).map(function (l, q) { var o0 = r.inizio ? (r.inizio[i] || [])[q] : l[0], x = scheda(o0, "", ((r.riserve || [])[i] || [])[q]); p.appendChild(x); return { n: x, l: l, k: "" }; });
+      var slot = oggettiDi(z, POSTI).map(function (l, q) { var o0 = r.inizio ? (r.inizio[i] || [])[q] : l[0], x = scheda(o0, "", ((r.riserve || [])[i] || [])[q]); p.appendChild(x); return { n: x, l: l, k: "" }; });
       riga.appendChild(nm); riga.appendChild(p); zaini.appendChild(riga);
       return { riga: riga, nt: nt, fer: fer, slot: slot, k: "" };
     });
@@ -284,26 +297,26 @@
         carta.classList.add("fase");
         corpo.appendChild(el("div", "em", m.e));
         corpo.appendChild(el("div", "t", (m.notte ? "Notte " : "Giorno ") + m.g + " · " + m.nome));
-        corpo.appendChild(el("div", "s", SPIEGA[m.tipo]));
+        corpo.appendChild(el("div", "s", T.spiega[m.tipo] || ""));
       } else if (P.k === "m" || P.k === "deciso") {
         var mm = r.momenti[P.i];
         if (P.k === "deciso") carta.classList.add("deciso");
         var ct = el("div", "zb-c-testa");
-        ct.appendChild(el("span", "zb-chip", P.k === "deciso" ? "🎬 Il momento che ha deciso" : NOMI_POSTO[mm.posto]));
+        ct.appendChild(el("span", "zb-chip", P.k === "deciso" ? "🎬 Il momento che ha deciso" : T.posto[mm.posto]));
         if (P.k !== "deciso") ct.appendChild(el("span", "zb-num", (p + 1) + " / " + tot));
         corpo.appendChild(ct);
-        if (mm.att) corpo.appendChild(el("div", "zb-att", "📢 Il rumore di prima: " + mm.att.toLowerCase()));
-        if (mm.allea != null && nomi[mm.allea]) corpo.appendChild(el("div", "zb-att allea", "🤝 Stanotte in coppia con " + nomi[mm.allea]));
+        if (mm.att) corpo.appendChild(el("div", "zb-att", T.att + mm.att.toLowerCase()));
+        if (mm.allea != null && nomi[mm.allea]) corpo.appendChild(el("div", "zb-att allea", T.coppia + nomi[mm.allea]));
         // senza l'oggetto (perso prima, o il compagno scappato): si vede quello che non c'è più, sbarrato
         var vuoto = !mm.ogg && (r.inizio ? (statoAl(r, P.i - 1, N)[mm.chi] || { via: {} }).via[mm.posto] :
           (((r.zaini[mm.chi] || {}).posti || []).filter(function (q2) { return q2.posto === mm.posto; })[0] || {}).perso);
-        var chi = el("div", "zb-chi"); chi.appendChild(gettone(G, mm.chi)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
+        var chi = el("div", "zb-chi"); chi.appendChild(gettone(G, mm.chi, T.fuori)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
         corpo.appendChild(chi);
         corpo.appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
         var fr = el("div", "zb-frase"); fr.appendChild(nomeB(mm.fatto, nomi[mm.chi]));
         if (mm.battuta) { var bt = el("span", "bt"); bt.appendChild(nomeB(mm.battuta, nomi[mm.chi])); fr.appendChild(bt); }
         corpo.appendChild(fr);
-        var es = esito(mm, nomi[mm.chi]), lg = mm.fatto + (mm.battuta || "");
+        var es = esito(mm, nomi[mm.chi], T), lg = mm.fatto + (mm.battuta || "");
         if (P.k === "deciso") corpo.appendChild(el("div", "zb-es " + es[0], es[1]));   // (il momento che ha deciso: si sa già)
         else corpo.appendChild(poi(el("div", "zb-es " + es[0], es[1]), lg));
         if (mm.resta) corpo.appendChild(P.k === "deciso" ? el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome) : poi(el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome), lg));
@@ -311,38 +324,38 @@
         // 🛒 l'incontro e 🚁 l'elicottero: le due persone (e quello che fa gola, o il mezzo e l'arma del duello)
         carta.classList.add("due");
         var ce = el("div", "zb-c-testa"), d1 = m.k === "duel";
-        ce.appendChild(el("span", "zb-chip" + (d1 ? "" : " ev"), d1 ? NOMI_POSTO[m.posto] : m.k === "elic" ? "🚁 L'elicottero" : "🛒 L'incontro"));
+        ce.appendChild(el("span", "zb-chip" + (d1 ? "" : " ev"), d1 ? T.posto[m.posto] : m.k === "elic" ? (MO ? MO.duello.e + " " + MO.duello.nome : "🚁 L'elicottero") : T.incontro));
         ce.appendChild(el("span", "zb-num", (p + 1) + " / " + tot)); corpo.appendChild(ce);
         // 🙈 (3 dic 2026 notte) la riga delle facce è uguale qualunque cosa succeda: nel duello tutti e due coi loro oggetti, nell'ordine
         // del numero (mai prima chi vince); nell'incontro chi ha la cosa che fa gola, la cosa e l'altro (niente frecce del furto né 🤝)
         var dc = el("div", "zb-chi"), i1 = d1 ? Math.min(m.chi, m.altro) : m.a, i2 = d1 ? Math.max(m.chi, m.altro) : m.b, due = [nomi[i1], nomi[i2]];
         if (d1) {
           var S0 = statoAl(r, P.i - 1, N), oDi = function (i) { return i === m.chi ? m.ogg || null : S0[i] && S0[i].ogg ? S0[i].ogg[m.posto] || null : null; };
-          var a1 = oDi(i1), a2 = oDi(i2), senza = m.posto === "trasporto" ? "A piedi" : "A mani nude";
+          var a1 = oDi(i1), a2 = oDi(i2), senza = (T.senza || {})[m.posto] || "Senza niente";
           dc.classList.add("duo");
-          dc.appendChild(gettone(G, i1)); dc.appendChild(medaglione(a1, a1 ? "" : "vuoto"));
+          dc.appendChild(gettone(G, i1, T.fuori)); dc.appendChild(medaglione(a1, a1 ? "" : "vuoto"));
           dc.appendChild(el("span", "zb-con", "🆚"));
-          dc.appendChild(medaglione(a2, a2 ? "" : "vuoto")); dc.appendChild(gettone(G, i2));
+          dc.appendChild(medaglione(a2, a2 ? "" : "vuoto")); dc.appendChild(gettone(G, i2, T.fuori));
           corpo.appendChild(dc);
           corpo.appendChild(el("div", "zb-ogg", (a1 ? a1.nome : senza) + " 🆚 " + (a2 ? a2.nome : senza)));
         } else {
-          dc.appendChild(gettone(G, i1));
+          dc.appendChild(gettone(G, i1, T.fuori));
           if (m.k === "elic" || !m.ogg) dc.appendChild(el("span", "zb-con", m.k === "elic" ? "🆚" : "👀"));
           else dc.appendChild(medaglione(m.ogg));
-          dc.appendChild(gettone(G, i2));
+          dc.appendChild(gettone(G, i2, T.fuori));
           corpo.appendChild(dc);
           if (m.ogg && m.k !== "elic") corpo.appendChild(el("div", "zb-ogg", "Fa gola: " + m.ogg.nome));
         }
         var fe = el("div", "zb-frase"); fe.appendChild(nomeB(m.fatto, due));
         if (m.battuta) { var be = el("span", "bt"); be.appendChild(nomeB(m.battuta, due)); fe.appendChild(be); }
         corpo.appendChild(fe);
-        var ee = esitoEv(m, nomi), lE = m.fatto + (m.battuta || ""); if (ee) corpo.appendChild(poi(el("div", "zb-es " + ee[0], ee[1]), lE));
+        var ee = esitoEv(m, nomi, T), lE = m.fatto + (m.battuta || ""); if (ee) corpo.appendChild(poi(el("div", "zb-es " + ee[0], ee[1]), lE));
         if (m.k === "incE" && m.tiene) corpo.appendChild(poi(el("div", "zb-ris", "🎒 " + nomi[m.b] + " tiene di riserva: " + m.tiene.nome), lE));
         if (m.k === "incE" && m.resta) corpo.appendChild(poi(el("div", "zb-ris", "🎒 A " + nomi[m.a] + " resta la riserva: " + m.resta.nome), lE));
       } else if (P.k === "fine") {
         carta.classList.add("fine");
-        corpo.appendChild(gettone(G, m.chi));
-        corpo.appendChild(el("div", "t", "🏆 " + nomi[m.chi] + " sopravvive!"));
+        corpo.appendChild(gettone(G, m.chi, T.fuori));
+        corpo.appendChild(el("div", "t", T.vince.replace("{n}", nomi[m.chi])));
         var tutti = [nomi[m.chi]].concat((m.elic || []).map(function (q3) { return nomi[q3]; }));
         var ff = el("div", "zb-frase"); ff.appendChild(nomeB(m.fatto, tutti));
         if (m.battuta) { var b2 = el("span", "bt"); b2.appendChild(nomeB(m.battuta, tutti)); ff.appendChild(b2); }
@@ -361,9 +374,9 @@
       root.setAttribute("data-p", p);   // (la slide che si vede, per le prove)
       var tops = muovi ? righe.map(function (R0) { return R0.riga.offsetTop; }) : null, nvPrima = vivi.textContent;
       for (var q = P.i; q >= 0; q--) if (r.momenti[q].k === "fase") { faseOra = r.momenti[q]; break; }
-      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? "🌅 L'alba" : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
+      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? T.alba : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
       var nv = S.filter(function (s) { return !s.fuori; }).length;
-      vivi.innerHTML = ""; vivi.appendChild(document.createTextNode("🧍 " + nv + " ")); vivi.appendChild(el("small", null, "in piedi"));
+      vivi.innerHTML = ""; vivi.appendChild(document.createTextNode(T.vivi[0] + " " + nv + " ")); vivi.appendChild(el("small", null, T.vivi[1]));
       if (muovi && nvPrima && vivi.textContent !== nvPrima) anim(vivi, [{ transform: "scale(1.18)", opacity: 0.5 }, { transform: "none", opacity: 1 }], 520);
       var oraR = null;
       righe.forEach(function (R0, i) {
@@ -373,8 +386,8 @@
         R0.riga.classList.toggle("fuori", s.fuori);
         if (muovi && s.fuori && !eraFuori) anim(R0.riga, [{ opacity: 1 }, { opacity: 0.42 }], 750);   // (lo zaino si spegne e diventa una riga piccola)
         R0.riga.classList.toggle("ora", ora); if (ora && !oraR) oraR = R0.riga;   // (negli eventi rari sono due: si scorre fino al primo)
-        var tx = (s.fuori ? "💀 " : "") + nomi[i]; if (R0.nt.data !== tx) R0.nt.data = tx;
-        R0.fer.textContent = s.ferito && !s.fuori ? "🩹" : "";
+        var tx = (s.fuori ? T.fuori + " " : "") + nomi[i]; if (R0.nt.data !== tx) R0.nt.data = tx;
+        R0.fer.textContent = s.ferito && !s.fuori ? T.feritoIcona : "";
         if (muovi && R0.fer.textContent && !eraFer) { R0.fer.style.display = "inline-block"; anim(R0.fer, [{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1.25)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 520); }
         R0.slot.forEach(function (sl, k) {   // (si rifà solo la scheda che cambia: niente lampeggio)
           var posto = POSTI[k], via, o;

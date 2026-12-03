@@ -449,7 +449,7 @@
     var righe = qa(P, ".classifica li").map(function (l) { return l.textContent.replace(/\s+/g, " "); });
     if (righe.length !== 3) no("la classifica ha " + righe.length + " righe");
     if (!/🌅 Sopravvive|🚁/.test(righe.join("|"))) no("in classifica non c'è chi sopravvive: " + righe.join(" | "));
-    if (!/💀 Fuori · (Giorno|Notte) \d|🚁 Resta a terra/.test(righe.join("|"))) no("in classifica non c'è quando sono usciti gli altri: " + righe.join(" | "));
+    if (!/💀 Fuori · (Giorno|Notte)\s\d|🚁 Resta a terra/.test(righe.join("|"))) no("in classifica non c'è quando sono usciti gli altri: " + righe.join(" | "));
     x.push(Object.keys(visti).length + " passi visti, " + fuori + " fuori; classifica: " + righe.join(" | "));
     return x.join(" · ");
   } });
@@ -633,7 +633,7 @@
     if (vm(C).temaId !== "zombie") no("online con la regola della pizza si gioca «" + vm(C).temaId + "»");
     x.push("online: si gioca Zombie, nella foto solo Zombie");
     // 3) anche IL PAPPONE vede solo Zombie (3 dic 2026 notte, il proprietario: «nascondi tutte le altre categorie»)
-    var K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true });
+    var K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = []; } });   // (senza temi in prova: oggi TEMI_IN_PROVA ha la rapina, vedi cb5)
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
     if (!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario())) no("il telefono di IL PAPPONE non lo riconosce come proprietario");
