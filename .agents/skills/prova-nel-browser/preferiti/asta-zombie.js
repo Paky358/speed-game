@@ -2,6 +2,8 @@
 // 🧟 L'Asta · Sopravvivenza Zombie: il racconto di sopravvivenza al posto del voto (3 dic 2026). Si carica dopo preferiti/asta.js
 // (la spia pa: le regole della prova in w.__imp).
 // zb0 Senza telefoni: le frasi di tutti i 264 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
+//     (dal 3 dic 2026 sera anche gli eventi rari: le loro frasi, quanto spesso capitano, mai nelle prime due fasi, l'oggetto rubato
+//     che passa davvero nello zaino dell'altro, il duello dell'elicottero che chiude il racconto)
 //     (in 2, 3, 4, 6, 8 e 10, kit a caso dal tema): nessun errore, niente {A} rimasti, sempre un vincitore, la classifica giusta.
 // zb1 Stesso telefono in 3: l'asta fino in fondo, poi il racconto (niente passerella): NON va avanti da solo (dal 3 dic 2026 sera), ▶ lo manda avanti,
 //     ◀ torna indietro e «Torna al punto»; il momento che ha deciso; poi fasce svelate e classifica coi «💀 Fuori · …».
@@ -58,9 +60,24 @@
       }); });
     });
     if (n !== 264) no("gli oggetti del tema sono " + n + " (attesi 264)");
+    // 🛒🚁 le frasi degli eventi rari: tutte le liste che il motore usa, con {A} e {B}, corte come le altre
+    var EV = F.eventi || {}, I = EV.incontro || {}, D = EV.duello || {}, liste = [], nEv = 0;
+    liste.push(["incontro.intro", I.intro], ["incontro.allea", I.allea]);
+    POSTI.forEach(function (p) { liste.push(["incontro.ruba." + p, (I.ruba || {})[p]], ["incontro.guai." + p, (I.guai || {})[p]]); });
+    ["arma", "compagno", "fortuna"].forEach(function (c) { liste.push(["incontro.difende." + c, (I.difende || {})[c]]); });
+    liste.push(["duello.intro", D.intro], ["duello.fine", D.fine], ["duello.corsa.con", (D.corsa || {}).con], ["duello.corsa.senza", (D.corsa || {}).senza]);
+    ["prima", "dopo"].forEach(function (q) { ["con", "senza"].forEach(function (c) { liste.push(["duello.scaletta." + q + "." + c, ((D.scaletta || {})[q] || {})[c]]); }); });
+    liste.forEach(function (x) {
+      if (!x[1] || !x[1].length) return no("eventi rari: «" + x[0] + "» senza frasi");
+      x[1].forEach(function (f) {
+        nEv++; var pz = f.split(" ¦ "), fa = pz[0], bt = pz[1] || "";
+        if (fa.indexOf("{A}") < 0 || fa.indexOf("{B}") < 0) no("eventi rari: «" + x[0] + "» senza {A} o {B}: " + f);
+        if (fa.replace(/\{[AB]\}/g, "Paky").length > 110 || bt.length > 45) no("eventi rari: «" + x[0] + "» troppo lunga: " + f);
+      });
+    });
     // i racconti: kit a caso dal tema (una carta per round, ogni tanto una seconda o una 🧨)
     var R = 12345, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; };
-    var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }, quanti = [2, 3, 4, 6, 8, 10], conta = { m: 0, fuori: 0, elic: 0 }, lung = [];
+    var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }, quanti = [2, 3, 4, 6, 8, 10], conta = { m: 0, fuori: 0, elic: 0, inc: 0, ruba: 0, duel: 0 }, lung = [];
     for (var g = 0; g < 3000; g++) {
       var N = quanti[g % quanti.length], gio = [];
       for (var p = 0; p < N; p++) {
@@ -77,6 +94,39 @@
       if (fine.k !== "fine" || fine.chi !== r0.ids.indexOf(r0.classifica[0].id)) no("racconto " + g + ": il finale non è di chi vince");
       r0.momenti.forEach(function (m) { if (m.k === "m") { conta.m++; if (!m.fatto) no("racconto " + g + ": momento senza frase"); if (m.fuori) conta.fuori++; } });
       if (fine.elic) conta.elic++;
+      // 🛒 l'incontro: al massimo uno, di giorno, mai nelle prime due fasi; l'annuncio e poi com'è finita, tra due persone in piedi
+      var inc = r0.momenti.map(function (m, i) { return m.k === "inc" ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (inc.length > 1) no("racconto " + g + ": " + inc.length + " incontri");
+      if (inc.length) {
+        conta.inc++;
+        var fasiPrima = r0.momenti.slice(0, inc[0]).filter(function (m) { return m.k === "fase"; }), ultF = fasiPrima[fasiPrima.length - 1] || {};
+        if (fasiPrima.length < 3 || ultF.notte) no("racconto " + g + ": l'incontro nella fase " + fasiPrima.length + (ultF.notte ? " (di notte)" : ""));
+        var mI = r0.momenti[inc[0]], mE = r0.momenti[inc[0] + 1] || {};
+        if (mE.k !== "incE" || mE.a !== mI.a || mE.b !== mI.b || mI.a === mI.b) no("racconto " + g + ": l'incontro non ha com'è finita");
+        if (r0.momenti.slice(0, inc[0]).some(function (m) { return m.fuori && (m.chi === mI.a || m.chi === mI.b); })) no("racconto " + g + ": all'incontro c'è chi è già fuori");
+        if (mE.es === "ruba") {
+          conta.ruba++;
+          if (!mE.cambi || mE.cambi.length !== 2 || !mE.ogg || mE.cambi[1].chi !== mE.b || (mE.cambi[1].ora || {}).nome !== mE.ogg.nome || (mE.cambi[0].via || {}).nome !== mE.ogg.nome) no("racconto " + g + ": il furto non sposta l'oggetto: " + JSON.stringify(mE));
+          // dopo il furto, quando il ladro usa quel posto, usa l'oggetto rubato (finché non lo perde)
+          var dopo = r0.momenti.slice(inc[0] + 2).filter(function (m) { return m.k === "m" && m.chi === mE.b && m.posto === mE.posto; })[0];
+          if (dopo && (!dopo.ogg || dopo.ogg.nome !== mE.ogg.nome || dopo.ogg.da !== mE.a)) no("racconto " + g + ": dopo il furto il ladro non usa l'oggetto rubato: " + JSON.stringify(dopo));
+        }
+      }
+      // gli zaini di partenza coi cambi dei momenti arrivano agli zaini finali (è quello che fa il disegno)
+      if (!r0.inizio) no("racconto " + g + ": niente zaini di partenza");
+      else r0.zaini.forEach(function (z, k) {
+        var ora = r0.inizio[k].slice();
+        r0.momenti.forEach(function (m) { (m.cambi || []).forEach(function (c) { if (c.chi === k) ora[POSTI.indexOf(c.posto)] = c.ora; }); });
+        z.posti.forEach(function (x, q) { if ((x.ogg || {}).nome !== (ora[q] || {}).nome) no("racconto " + g + ": lo zaino di " + z.nome + " (" + x.posto + ") rifatto dai cambi è diverso da quello finale"); });
+      });
+      // 🚁 il duello: corsa e scaletta tra gli ultimi due, chi sale vince, chi resta è secondo
+      var du = r0.momenti.filter(function (m) { return m.k === "duel"; });
+      if (du.length) {
+        conta.duel++;
+        if (du.length !== 2 || du[0].fase !== "corsa" || du[1].fase !== "scaletta" || fine.chi !== du[1].chi || !fine.duello) no("racconto " + g + ": il duello non torna: " + JSON.stringify(du));
+        if (r0.classifica[1] && r0.ids.indexOf(r0.classifica[1].id) !== du[1].altro) no("racconto " + g + ": chi resta a terra non è secondo");
+        if (r0.deciso !== r0.momenti.indexOf(du[1])) no("racconto " + g + ": col duello il momento che decide non è la scaletta");
+      }
       if (r0.deciso == null || !r0.momenti[r0.deciso]) no("racconto " + g + ": niente momento che ha deciso");
       var fuoriVisti = r0.momenti.filter(function (m) { return m.fuori; }).length;
       if (fuoriVisti < N - 1 && !fine.elic) no("racconto " + g + ": in " + N + " escono solo in " + fuoriVisti);
@@ -84,7 +134,9 @@
       lung.push(s.length);
     }
     lung.sort(function (a, b) { return a - b; });
-    return n + " oggetti, " + frasi + " frasi; 3.000 racconti: " + conta.m + " momenti, " + conta.elic + " con l'elicottero, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + ")";
+    if (conta.inc < 450 || conta.inc > 1200) no("l'incontro capita in " + conta.inc + " racconti su 3.000 (atteso circa 1 su 3)");
+    if (conta.duel < 400 || conta.duel > 1000) no("il duello dell'elicottero capita in " + conta.duel + " racconti su 3.000 (atteso circa 1 su 4)");
+    return n + " oggetti, " + frasi + " frasi, " + nEv + " frasi degli eventi rari; 3.000 racconti: " + conta.m + " momenti, " + conta.elic + " con l'elicottero (" + conta.duel + " col duello), " + conta.inc + " incontri (" + conta.ruba + " furti), grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + ")";
   } });
 
   // ---- stesso telefono: dall'home fino all'asta ----

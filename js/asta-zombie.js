@@ -42,7 +42,20 @@
     quanti: 0.85,          // quanti vengono messi alla prova a ogni fase (sui vivi)
     grazia: 2,             // nelle prime fasi nessuno è fuori (al massimo si salva per un pelo)
     maledetta: 1,          // 🧨 chi ha la carta maledetta: un po' di attenzione in più, sempre
-    fasi: 10               // al massimo 5 giorni e 5 notti; poi l'elicottero
+    fasi: 10,              // al massimo 5 giorni e 5 notti; poi l'elicottero
+    // 🛒🚁 GLI EVENTI RARI (3 dic 2026 sera, il proprietario: «mi piacciono a patto che non siano fissi… devono capitare una volta ogni tanto»)
+    eventi: {
+      incontro: 0.34,      // 🛒 l'incontro: in quante partite (si sceglie all'inizio; capita di giorno, dopo l'emergenza)
+      incDa: 2, incGiorni: 1,   //    quando: il Giorno 2 (incGiorni 2 = il Giorno 2 o il 3; più in là molte partite sono già finite)
+      allea: 0.2,          //    a volte i due si alleano per una notte
+      ruba: 0.7,           //    se no chi ha meno prova a rubare: tanto riesce, meno quello che lo ferma
+      difArma: 0.06,       //    l'arma di chi viene derubato lo difende (per fascia: A 0,18)
+      difComp: { A: 0.12, B: 0.06, C: -0.12 },   // il compagno buono copre le spalle, quello scarso combina guai
+      alleaOk: 0.15, alleaMale: 0.06,   //    la notte in coppia: più «ok», meno «fuori»
+      elicottero: 0.4,     // 🚁 l'elicottero quando ne restano due: in quante partite (si sceglie all'inizio)
+      elDa: 2, elSpan: 4,  //    da che fase può arrivare (a caso tra la 3ª e la 6ª)
+      vantaggio: 1         //    chi arriva prima alla scaletta ha un punto in più
+    }
   };
 
   // ---------------- il kit di un giocatore dalle sue carte ----------------
@@ -72,15 +85,21 @@
   // ---------------- le frasi ----------------
   // ogni frase è «fatto ¦ battuta» (come nell'Arena): la battuta esce ogni tanto e mai due volte di fila
   function dividi(t) { var i = t.indexOf("¦"); return i < 0 ? [t.trim(), ""] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; }
-  function scrivi(t, s) { return t.replace(/\{A\}/g, s.nome); }
-  function frase(R, ctx, lista, s) {
+  function scrivi(t, s, b) { t = t.replace(/\{A\}/g, s.nome); return b ? t.replace(/\{B\}/g, b.nome) : t; }
+  function frase(R, ctx, lista, s, b) {   // (b: il secondo nome, {B}, negli eventi con due persone)
     if (!lista || !lista.length) return null;
     var nuove = lista.filter(function (t) { return !ctx.usate[t]; }), t = pesca(R, nuove.length ? nuove : lista);
     ctx.usate[t] = 1;
     var pz = dividi(t), battuta = "";
-    if (pz[1] && !ctx.b && R() < 0.34) battuta = scrivi(pz[1], s);
+    if (pz[1] && !ctx.b && R() < 0.34) battuta = scrivi(pz[1], s, b);
     ctx.b = battuta ? 1 : 0;
-    return { fatto: scrivi(pz[0], s), battuta: battuta };
+    return { fatto: scrivi(pz[0], s, b), battuta: battuta };
+  }
+  function mini(o) { if (!o) return null; var x = { nome: o.nome, emoji: o.emoji, tier: o.tier }; if (o.da != null) x.da = o.da; return x; }   // (da: rubato a)
+  function pesata(R, l, peso) {
+    var tot = 0, w = l.map(function (x) { var p = Math.max(0.0001, peso(x)); tot += p; return p; }), r = R() * tot, j = 0;
+    for (; j < l.length - 1; j++) { r -= w[j]; if (r < 0) break; }
+    return l[j];
   }
   // le frasi per un oggetto (o «senza», quando il posto è vuoto) in un'emergenza: { ok: [], male: [], perde: [], ferito: [], scappa: [] }
   function frasiDi(F, ogg, emg) {
@@ -97,9 +116,16 @@
       return { i: i, id: g.id, nome: g.nome, kit: kk.kit, mal: kk.mal, vivo: true, ferito: 0, att: kk.mal.length ? N.maledetta : 0, saltato: 0, persi: [], causa: null };
     });
     function vivi() { return S.filter(function (s) { return s.vivo; }); }
+    var inizio = S.map(function (s) { return POSTI.map(function (p) { return mini(s.kit[p][0]); }); });   // (gli zaini di partenza: il disegno rifà i cambi da qui)
+    var EV = N.eventi || {}, FE = F.eventi || {};
+    // 🛒🚁 gli eventi rari si decidono all'inizio, col seme: in quali partite e quando (mai dall'andamento del racconto)
+    var incSi = R() < (EV.incontro || 0), incF = (EV.incDa || 2) + 2 * Math.floor(R() * (EV.incGiorni || 1));   // l'incontro: il Giorno 2
+    var elSi = R() < (EV.elicottero || 0), elF = (EV.elDa || 2) + Math.floor(R() * (EV.elSpan || 4)), duello = null;
     var ultimi = [null, null];
     for (var f = 0; f < N.fasi && vivi().length > 1; f++) {
       var notte = f % 2 === 1, g = Math.floor(f / 2) + 1, ultima = f === N.fasi - 1;
+      // 🚁 l'elicottero: quando ne restano due, c'è posto per uno solo (il duello chiude il racconto)
+      if (elSi && f >= elF && vivi().length === 2 && FE.duello) { duello = duelloZ(f, notte, g); break; }
       var tipi = (notte ? DI_NOTTE : DI_GIORNO).filter(function (t) { return ultimi.indexOf(t) < 0; });   // (mai la stessa emergenza del giorno o della notte di prima)
       var tipo = pesca(R, tipi); ultimi[notte ? 1 : 0] = tipo;
       var E = EMERGENZE[tipo];
@@ -122,6 +148,8 @@
         var pOk = N.ok[tier] - N.sale * f - (s.ferito ? N.ferito : 0);
         var pMale = N.male[tier] + N.sale * f + (s.ferito ? N.ferito : 0) + (tipo === "fuga" && ogg && /p/.test(ogg.tag) ? N.pesante : 0);
         // «fuori» non lascia mai nessuno: se sarebbe l'ultimo a uscire, si salva per un pelo
+        var alleato = s.alleaF === f ? s.alleaCon : null;   // 🛒 la notte in coppia dopo l'incontro: ci si copre le spalle
+        if (alleato != null) { pOk += EV.alleaOk || 0; pMale = Math.max(0, pMale - (EV.alleaMale || 0)); }
         var x = R(), es = x < pOk ? "ok" : x < pOk + pMale ? "male" : "cava";
         if (es === "male" && (vivi().length <= 1 || f < N.grazia)) es = "cava";   // (nella prima fase nessuno esce: prima si prendono i colpi)
         var fr = frasiDi(F, ogg, tipo), eff = null;
@@ -137,11 +165,13 @@
         }
         var chiave = es === "cava" ? eff : es, testo = frase(R, ctx, fr[chiave], s);
         if (!testo) testo = { fatto: s.nome + (es === "male" ? " è fuori." : " se la cava."), battuta: "" };   // (non deve succedere: le prove lo controllano)
-        var m = { k: "m", chi: s.i, tipo: tipo, posto: E.posto, ogg: ogg ? { nome: ogg.nome, emoji: ogg.emoji, tier: ogg.tier } : null,
+        var m = { k: "m", chi: s.i, tipo: tipo, posto: E.posto, ogg: mini(ogg),
           es: es, eff: eff, fatto: testo.fatto, battuta: testo.battuta, att: s.att >= 1 && s.causa ? s.causa : null };
+        if (alleato != null) m.allea = alleato;
         // le conseguenze: l'oggetto perso (o il compagno scappato) non torna; la ferita si ricorda (e si cura col compagno giusto)
         if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = (notte ? "Notte " : "Giorno ") + g; }
-        else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null; }   // (perso quello che faceva rumore: non è più lui ad attirarli)
+        else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null;   // (perso quello che faceva rumore: non è più lui ad attirarli)
+          m.cambi = [{ chi: s.i, posto: E.posto, ora: mini(s.kit[E.posto][0]), via: mini(via) }]; }
         else if (eff === "ferito") s.ferito = 1;
         if (es === "ok" && tipo === "ferita" && s.ferito) { s.ferito = 0; m.cura = 1; }
         s.att *= N.attSceso;
@@ -149,21 +179,85 @@
         if (ogg && /r/.test(ogg.tag)) { s.att += N.rumore; s.causa = eff === "perde" || eff === "scappa" ? null : ogg.nome; }
         momenti.push(m);
       });
+      S.forEach(function (s) { if (s.alleaF === f) { s.alleaF = null; s.alleaCon = null; } });
+      // 🛒 l'incontro: di giorno, dopo l'emergenza, se sono ancora almeno in due
+      if (incSi && f === incF && !notte && vivi().length >= 2 && FE.incontro) incontroZ(f);
+    }
+    // 🛒 L'INCONTRO (3 dic 2026 sera): due sopravvissuti nello stesso posto. Chi ha le cose migliori fa gola, e chi ha meno prova a
+    // prendergliele: l'arma lo difende, il compagno buono copre le spalle, quello scarso combina guai. A volte i due si alleano per la
+    // notte. L'oggetto rubato passa DAVVERO nello zaino dell'altro (e il racconto se lo ricorda: le emergenze dopo lo usano).
+    function incontroZ(f) {
+      var V = vivi(), T = pesata(R, V, function (s) { return 0.3 + forza(s) * forza(s); }), fT = forza(T);
+      var L = pesata(R, V.filter(function (s) { return s !== T; }), function (s) { return 1 + Math.max(0, fT - forza(s)); });
+      var best = [], diff = 0;   // cosa fa gola: il posto dove chi viene derubato ha di più
+      POSTI.forEach(function (p) {
+        var o = T.kit[p][0]; if (!o) return;
+        var l = L.kit[p][0], d = VAL[o.tier] - (l ? VAL[l.tier] : 0);
+        if (d > diff) { diff = d; best = [p]; } else if (d === diff && d > 0) best.push(p);
+      });
+      var posto = best.length ? pesca(R, best) : null, ogg = posto ? T.kit[posto][0] : null;
+      var I = FE.incontro, it = frase(R, ctx, I.intro, T, L) || { fatto: T.nome + " e " + L.nome + " si incontrano.", battuta: "" };
+      momenti.push({ k: "inc", a: T.i, b: L.i, posto: posto, ogg: mini(ogg), fatto: it.fatto, battuta: it.battuta });
+      var es, come = null, cambi = null;
+      if (!posto || R() < (EV.allea || 0)) es = "allea";
+      else {
+        var arm = T.kit.arma[0], comp = T.kit.compagno[0], dc = (EV.difComp || {})[comp ? comp.tier : ""] || 0;
+        var pR = Math.max(0.12, Math.min(0.85, (EV.ruba || 0.6) - (arm ? VAL[arm.tier] : 0) * (EV.difArma || 0) - dc));
+        if (R() < pR) {
+          es = "ruba"; come = comp && comp.tier === "C" && R() < 0.6 ? "guai" : "ruba";
+          var o = T.kit[posto].shift(); o.da = T.i; L.kit[posto].unshift(o);
+          if (T.causa === o.nome) T.causa = null;
+          cambi = [{ chi: T.i, posto: posto, ora: mini(T.kit[posto][0]), via: mini(o) }, { chi: L.i, posto: posto, ora: mini(o), via: null }];
+        } else {
+          es = "difende";
+          var aOk = arm && arm.tier !== "C", cOk = comp && comp.tier !== "C";
+          come = aOk && (!cOk || R() < 0.5) ? "arma" : cOk ? "compagno" : "fortuna";
+        }
+      }
+      if (es === "allea") { T.alleaF = L.alleaF = f + 1; T.alleaCon = L.i; L.alleaCon = T.i; }
+      var lista = es === "allea" ? I.allea : es === "difende" ? (I.difende || {})[come] : (I[come] || {})[posto];
+      var tx = frase(R, ctx, lista, T, L) || { fatto: T.nome + " e " + L.nome + " vanno ognuno per la sua strada.", battuta: "" };
+      var mE = { k: "incE", a: T.i, b: L.i, posto: posto, ogg: mini(ogg), es: es, come: come, fatto: tx.fatto, battuta: tx.battuta };
+      if (cambi) mE.cambi = cambi;
+      momenti.push(mE);
+    }
+    // 🚁 IL DUELLO DELL'ELICOTTERO (3 dic 2026 sera): ne restano due e c'è posto per uno solo. La corsa la decide il trasporto, la
+    // scaletta l'arma (chi arriva prima ha un punto in più). Niente botte tra amici: l'arma serve a tenere lontana l'orda dalla scaletta.
+    function duelloZ(f, notte, g) {
+      var V = mescola(R, vivi()), D = FE.duello;
+      momenti.push({ k: "fase", notte: notte, g: g, ultima: true, tipo: "elicottero", nome: "L'elicottero", e: "🚁" });
+      var it = frase(R, ctx, D.intro, V[0], V[1]) || { fatto: V[0].nome + " e " + V[1].nome + " vedono l'elicottero.", battuta: "" };
+      momenti.push({ k: "elic", a: V[0].i, b: V[1].i, fatto: it.fatto, battuta: it.battuta });
+      function peso(x, p, piu) { var o = x.kit[p][0], v = 1 + (o ? VAL[o.tier] : 0) + (piu || 0) - 0.5 * x.ferito; return v * v; }
+      var wa = peso(V[0], "trasporto"), wb = peso(V[1], "trasporto");
+      var primo = R() < wa / (wa + wb) ? V[0] : V[1], secondo = primo === V[0] ? V[1] : V[0], tP = primo.kit.trasporto[0];
+      var c1 = frase(R, ctx, tP ? D.corsa.con : D.corsa.senza, primo, secondo) || { fatto: primo.nome + " arriva prima.", battuta: "" };
+      momenti.push({ k: "duel", fase: "corsa", chi: primo.i, altro: secondo.i, posto: "trasporto", ogg: mini(tP), fatto: c1.fatto, battuta: c1.battuta });
+      var sp = peso(primo, "arma", EV.vantaggio || 1), ss = peso(secondo, "arma");
+      var vince = R() < sp / (sp + ss) ? primo : secondo, perde = vince === primo ? secondo : primo, aV = vince.kit.arma[0];
+      var sc = vince === primo ? D.scaletta.prima : D.scaletta.dopo, c2 = frase(R, ctx, aV ? sc.con : sc.senza, vince, perde) || { fatto: vince.nome + " sale.", battuta: "" };
+      momenti.push({ k: "duel", fase: "scaletta", chi: vince.i, altro: perde.i, posto: "arma", ogg: mini(aV), dopo: vince !== primo, fatto: c2.fatto, battuta: c2.battuta });
+      return { vince: vince, perde: perde, scal: momenti.length - 1 };
     }
     // all'alba: chi è ancora in piedi. Se sono più d'uno, l'elicottero ha un posto solo
     var V2 = vivi(), vince, elic = null;
-    if (V2.length > 1) {
+    if (duello) {
+      vince = duello.vince; elic = [duello.perde.i];
+      duello.perde.vivo = false; usciti.push(duello.perde.i); duello.perde.quando = "alba";
+    } else if (V2.length > 1) {
       var tot2 = 0, w2 = V2.map(function (s) { var x = 1 + forza(s) * 0.15 - s.ferito * 0.5; tot2 += x; return x; }), r2 = R() * tot2, j2 = 0;
       for (; j2 < V2.length - 1; j2++) { r2 -= w2[j2]; if (r2 < 0) break; }
       vince = V2[j2];
       elic = V2.filter(function (s) { return s !== vince; }).map(function (s) { return s.i; });
       V2.forEach(function (s) { if (s !== vince) { s.vivo = false; usciti.push(s.i); s.quando = "alba"; } });
     } else vince = V2[0];
-    var fin = frase(R, ctx, elic ? (F.finale || {}).elicottero : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
-    momenti.push({ k: "fine", chi: vince.i, elic: elic, fatto: fin.fatto.replace(/\{B\}/g, elic ? elic.map(function (i) { return S[i].nome; }).join(" e ") : ""), battuta: fin.battuta });
+    var fin = frase(R, ctx, duello ? FE.duello.fine : elic ? (F.finale || {}).elicottero : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
+    var nomiB = elic ? elic.map(function (i) { return S[i].nome; }).join(" e ") : "";
+    momenti.push({ k: "fine", chi: vince.i, elic: elic, duello: duello ? 1 : 0, fatto: fin.fatto.replace(/\{B\}/g, nomiB), battuta: (fin.battuta || "").replace(/\{B\}/g, nomiB) });
     // il momento che ha deciso: quello in cui è uscito l'ultimo rivale (o l'elicottero)
     var deciso = -1;
-    if (!elic) for (var q = momenti.length - 1; q >= 0; q--) if (momenti[q].fuori) { deciso = q; break; }
+    if (duello) deciso = duello.scal;   // (col duello: la scaletta)
+    else if (!elic) for (var q = momenti.length - 1; q >= 0; q--) if (momenti[q].fuori) { deciso = q; break; }
     if (deciso < 0) deciso = momenti.length - 1;
     // la classifica: chi è uscito dopo sta più in alto
     var ordine = [vince.i].concat(usciti.slice().reverse().filter(function (i) { return i !== vince.i; }));
@@ -175,7 +269,7 @@
         return { posto: p, ogg: x ? { nome: x.nome, emoji: x.emoji, tier: x.tier } : null, perso: persi.length ? { nome: persi[0].nome, emoji: persi[0].emoji, tier: persi[0].tier } : null };
       }) };
     });
-    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, nomi: S.map(function (s) { return s.nome; }), ids: S.map(function (s) { return s.id; }) };
+    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, inizio: inizio, nomi: S.map(function (s) { return s.nome; }), ids: S.map(function (s) { return s.id; }) };
   }
 
   var API = { gioca: gioca, kitDi: kitDi, POSTI: POSTI, EMERGENZE: EMERGENZE, N: N, caso: caso };

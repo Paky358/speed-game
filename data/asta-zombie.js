@@ -8,6 +8,10 @@
    maschili o femminili su {A}: può essere chiunque). Gli oggetti C si salvano solo con un trucco credibile
    (fortuna, distrazione, passare inosservati), mai con la forza.
    tag: r = fa rumore (attira gli zombie), p = pesante (rallenta nelle fughe), s = silenzioso.
+   LE REGOLE DEL MONDO (3 dic 2026, il proprietario): il rumore e la luce ATTIRANO gli zombie verso chi li fa (un rumore lontano li
+   porta lontano); polizia, soldati, elicotteri e sirene sono una speranza, non una minaccia; gli zombie non ragionano, non parlano,
+   non si spaventano, non si stancano; fa paura quello che sembra uno zombie (un ringhio, dei passi, l'odore); il fuoco li tiene
+   lontani ma si vede da lontano; un oggetto fa solo quello che può fare davvero. Guida intera: D:\SG-asta-prove\zombie\frasi\GUIDA.md
    Le emergenze: orda (arma) · notte, assedio (rifugio) · fuga (trasporto) · fame, ferita, panico (compagno).
    ========================================================= */
 window.SG_ASTA_ZOMBIE = {
@@ -20,7 +24,7 @@ window.SG_ASTA_ZOMBIE = {
       ferito: ["Il machete fa il suo lavoro, ma uno zombie fa in tempo ad azzannare {A} al braccio, di striscio."],
       male: ["Sono troppi anche per un machete: l'orda travolge {A}, e la sua corsa finisce qui."] } },
     "Balestra Silenziosa con Dardi Infiniti": { tag: "s", orda: {
-      ok: ["{A} abbatte gli zombie uno alla volta dal tetto, in silenzio: gli altri non capiscono da dove arrivano. ¦ Ninja di quartiere.",
+      ok: ["{A} abbatte gli zombie uno alla volta dal tetto, in silenzio: gli altri non sentono niente e restano lì. ¦ Ninja di quartiere.",
         "Un dardo, uno zombie. Un dardo, uno zombie. {A} non fa un rumore e l'orda si sfoltisce da sola."],
       perde: ["Un dardo si incastra e la balestra si inceppa: {A} la tira in testa all'ultimo zombie e scappa."],
       ferito: ["{A} ricarica troppo piano: uno zombie arriva a graffiare la spalla prima del colpo buono."],
@@ -99,7 +103,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Nella baita fa caldo, troppo: {A} si addormenta davanti al fuoco e non sente la porta che cede."] },
       assedio: {
         ok: ["Gli zombie salgono il sentiero gelato e scivolano giù uno dopo l'altro. {A} li guarda dalla finestra. ¦ Pista nera.",
-          "{A} spranga la porta della baita col tavolo di quercia. Gli zombie spingono fino all'alba, poi si stancano."],
+          "{A} spranga la porta della baita col tavolo di quercia: gli zombie spingono fino all'alba, invano."],
         perde: ["La porta di legno non regge: {A} scappa dalla finestra sul retro e scende a valle."],
         ferito: ["{A} tiene chiusa la porta con la schiena tutta la notte: la porta regge, la spalla un po' meno."],
         male: ["La baita è di legno, gli zombie sono tanti: prima dell'alba la porta va giù, e {A} con lei."] } },
@@ -112,7 +116,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["La caserma ha un portone enorme, e di notte {A} non l'ha chiuso del tutto. ¦ Un errore da pompiere."] },
       assedio: {
         ok: ["L'orda circonda la caserma: {A} apre l'idrante e li spazza via fino in fondo alla strada.",
-          "{A} chiude i portoni della caserma e accende la sirena dal tetto: l'orda gira a vuoto per tutta la notte."],
+          "{A} chiude i portoni e fa suonare la sirena di un camion lontano: l'orda corre là tutta la notte."],
         perde: ["Gli zombie entrano dal garage: {A} sale sull'autoscala e scappa sui tetti, la caserma è persa."],
         ferito: ["Il getto della manichetta è così forte che sbatte {A} contro un muro. ¦ Gli zombie se ne vanno, la schiena no."],
         male: ["L'idrante resta senz'acqua proprio quando serve: l'orda entra, e per {A} è finita."] } },
@@ -242,7 +246,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il cane abbaia per chiamare aiuto: arriva aiuto, ma arrivano anche due zombie. {A} ne esce con un altro morso."],
         male: ["Il cane abbaia per chiamare aiuto. Arrivano gli zombie, non i soccorsi: per {A} è finita."] },
       panico: {
-        ok: ["Il cane ringhia contro l'orda e la tiene lontana mentre {A} si mette al sicuro.",
+        ok: ["Il cane abbaia da un cortile lontano e l'orda ci va: {A} intanto si mette al sicuro.",
           "Il cane tira {A} per la manica nella direzione giusta. ¦ Addestrato, appunto."],
         scappa: ["Il panico di {A} contagia anche il cane: abbaia, gira su se stesso e scappa via."],
         ferito: ["Il cane abbaia, {A} scappa e prende in pieno un cartello stradale."],
@@ -274,7 +278,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} trova del cibo, il compagno vede un'ombra e urla: si scappa a mani quasi vuote, con una caviglia storta."],
         male: ["{A} entra in un supermercato. Il compagno vede uno zombie e urla. Ne arrivano trecento."] },
       ferita: {
-        ok: ["Il compagno urla così forte per la ferita di {A} che un medico si affaccia e scende ad aiutare.",
+        ok: ["Il compagno urla per la ferita di {A}: un medico apre un portone e li tira dentro prima che arrivi l'orda.",
           "Il compagno urla alla vista della ferita, l'orda corre verso di lui e {A} si medica in pace dietro un muro."],
         scappa: ["Il compagno vede la ferita di {A}, urla e scappa. Dal ferito, non dagli zombie."],
         ferito: ["Il compagno urla per la ferita di {A}: arrivano due zombie, e un'altra ferita."],
@@ -342,7 +346,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il falcione resta incastrato in un portone e l'orda piomba su {A} da dietro. Il suo raccolto finisce qui."] } },
     "Arco Composto Professionale": { tag: "s", orda: {
         ok: ["{A} tende l'arco dal tetto: una freccia, uno zombie, nessun rumore. ¦ Il silenzio vale oro.",
-          "Frecce a ritmo costante dalla finestra: {A} sfoltisce l'orda senza che nessuno capisca da dove."],
+          "Frecce a ritmo costante dalla finestra: {A} sfoltisce l'orda senza fare un rumore."],
         perde: ["L'arco cade da una finestra durante la fuga. {A} non torna indietro a prenderlo."],
         ferito: ["La corda dell'arco scatta e frusta il braccio di {A}: segno rosso, ma l'orda è finita."],
         male: ["Le frecce finiscono con l'orda a venti metri. Gli zombie salgono sul tetto e {A} non vede l'alba."] } },
@@ -359,7 +363,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Un chiodo si pianta nel guanto di {A} quando la mazza rimbalza. Brucia, ma l'orda è dietro."],
         male: ["La mazza è troppo pesante per tanti colpi: le braccia di {A} mollano e l'orda si stringe."] } },
     "Estintore Pesante": { tag: "p", orda: {
-        ok: ["{A} svuota l'estintore sull'orda: nuvola bianca, zombie disorientati e vicolo libero.",
+        ok: ["{A} svuota l'estintore sull'orda: una nuvola bianca, nessuno ci vede più e il vicolo si libera.",
           "L'estintore apre una nuvola e poi un varco a colpi di cilindro: {A} esce dal vicolo sotto la schiuma."],
         perde: ["L'estintore finisce vuoto e {A} lo lancia contro uno zombie. Poi scappa senza."],
         ferito: ["Il getto dell'estintore fa scivolare {A} su una pozza di schiuma: un livido enorme, ma l'orda è svanita."],
@@ -587,7 +591,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il manico dello spazzolone si spezza contro una ringhiera e {A} si sbuccia la mano."],
         male: ["{A} brandisce lo spazzolone contro l'orda: gli zombie non rallentano e la sua corsa finisce lì."] } },
     "Forchetta da Insalata": { orda: {
-        ok: ["Una forchetta da insalata tintinna su una lamiera: l'orda si gira e {A} scivola dall'altra parte.",
+        ok: ["{A} lancia la forchetta da insalata su una lamiera lontana: l'orda va verso il tintinnio, la strada si libera.",
           "{A} pianta la forchetta nello sportello di un'auto: l'allarme parte e l'orda corre là, la strada si libera."],
         perde: ["La forchetta da insalata si incastra tra due sbarre. {A} la lascia dov'è e si salva a mani vuote."],
         ferito: ["{A} si punge un dito con la forchetta mentre scavalca un recinto. Poca roba, ma si ricorda."],
@@ -605,8 +609,8 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} scivola su una pozza mentre guarda la spazzola e si sbuccia un gomito."],
         male: ["Davanti all'orda {A} si pettina per prendere tempo. Il tempo non basta: fuori dai giochi."] } },
     "Bacchetta Magica Giocattolo": { orda: {
-        ok: ["Si accende la stellina della bacchetta magica: gli zombie guardano la luce e {A} sparisce. ¦ Magia da quattro soldi.",
-          "La bacchetta suona una musichetta: l'orda la segue per tre strade e {A} se la fila dall'altra parte."],
+        ok: ["{A} spegne la stellina della bacchetta magica appena in tempo e resta immobile: l'orda passa oltre. ¦ Magia da quattro soldi.",
+          "{A} accende la stellina dietro una grata, poi la spegne e corre via al buio: l'orda resta alla grata."],
         perde: ["La bacchetta magica finisce sotto un'auto in corsa: {A} la saluta e scappa."],
         ferito: ["Un incantesimo finto, una caduta vera: {A} atterra sulle mani e si sbuccia il polso."],
         male: ["{A} dice la parola magica e fa un gesto grande. Gli zombie non applaudono: fuori dal gioco."] } },
@@ -617,7 +621,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["L'elastico scatta all'indietro e frusta la mano di {A}. Segno rosso, ma l'orda è lontana."],
         male: ["L'elastico tiene i capelli, non gli zombie. {A} è fuori, con una coda perfetta."] } },
     "Spaghetto Cotto": { orda: {
-        ok: ["Uno spaghetto cotto appeso a un filo oscilla, gli zombie lo inseguono con lo sguardo e {A} scivola via.",
+        ok: ["{A} si accuccia dietro un'auto, lo spaghetto cotto stretto in mano come un amuleto: l'orda passa oltre.",
           "Splat: lo spaghetto cotto sbattuto su un muro fa girare l'orda e {A} passa dietro. ¦ Al dente, forse."],
         perde: ["Lo spaghetto cotto si spezza e scivola in un tombino. {A} scappa senza."],
         ferito: ["{A} scivola proprio sullo spaghetto cotto e atterra sul fianco. Dolore e imbarazzo."],
@@ -649,7 +653,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Un'onda lancia {A} contro la ringhiera, ma gli zombie non passano."],
         male: ["Con la bassa marea gli scogli affiorano e gli zombie raggiungono la porta del faro: {A} non vede l'alba."] } },
     "Tenda da Campeggio": { notte: {
-        ok: ["{A} spegne la torcia e resta immobile: gli zombie scambiano la tenda per un cespuglio e tirano dritto. ¦ Verde mimetico.",
+        ok: ["{A} spegne la torcia e resta immobile: gli zombie passano accanto alla tenda senza notarla. ¦ Verde mimetico.",
           "{A} appende alla tenda rami e foglie secche: all'alba nessuno zombie l'ha notata."],
         perde: ["Il vento strappa i picchetti e la tenda vola nel fosso. {A} resta con il cielo come tetto."],
         ferito: ["Chiudendo la zip nel buio {A} si dà una gomitata in faccia, ma gli zombie non sentono."],
@@ -671,7 +675,7 @@ window.SG_ASTA_ZOMBIE = {
           "Il mortaio sul tetto spiana la folla davanti ai cancelli: nemmeno una scheggia raggiunge {A}."],
         perde: ["Gli zombie sfondano il muro nord e {A} lascia la base con lo zaino in spalla."],
         ferito: ["Dal parapetto crollato {A} cade sul tetto di lamiera e si ammacca la schiena, ma la base tiene."],
-        male: ["{A} spegne i riflettori per risparmiare corrente e il buio apre il varco all'orda: la sua guardia finisce lì."] } },
+        male: ["{A} accende ogni riflettore per vederci meglio e la luce chiama l'orda al cancello: la guardia finisce lì."] } },
     "Diga Idroelettrica con Energia Infinita": { notte: {
         ok: ["La diga ronza di turbine e luci: {A} dorme con i riflettori accesi sul coronamento. ¦ La bolletta non arriva mai.",
           "Le saracinesche scendono con un tonfo e i corridoi umidi restano vuoti: {A} dorme al calduccio."],
@@ -919,13 +923,13 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["La porta pieghevole della cabina si chiude sul gomito di {A}: livido, ma la cabina regge."],
         male: ["{A} alza la cornetta per chiamare aiuto e dalla cabina non esce più. ¦ L'aiuto arriva: una folla affamata."] },
       assedio: {
-        ok: ["Gli zombie premono sui vetri della cabina, ma il vetro tiene: {A} finge una conversazione animata e aspetta.",
+        ok: ["Gli zombie premono sui vetri della cabina, ma il vetro tiene: {A} resta immobile e trattiene il fiato.",
           "{A} svita la lampadina e la cabina diventa un cubo nero: gli zombie la ignorano e sfilano oltre."],
         perde: ["L'orda spinge la cabina telefonica, che cade a terra: {A} esce dal vetro rotto e la cabina resta lì."],
         ferito: ["Un pezzo di vetro incrinato punge il polso di {A}: graffio, ma la cabina resta in piedi."],
         male: ["{A} compone un numero per sentire una voce e la cabina diventa la sua ultima chiamata. ¦ Risponde l'orda."] } },
     "Igloo di Neve In Primaverile": { notte: {
-        ok: ["L'igloo non si scioglie fino a mezzogiorno: {A} dorme al fresco e gli zombie non sanno nemmeno cos'è.",
+        ok: ["L'igloo non si scioglie fino a mezzogiorno: {A} dorme al fresco e gli zombie passano oltre senza notarlo.",
           "Nel buio l'igloo sembra un cumulo di neve sporca: gli zombie passano oltre e {A} dorme dentro."],
         perde: ["L'igloo comincia a gocciolare nel tepore e crolla: {A} esce di corsa e resta senza tetto."],
         ferito: ["Un blocco di neve molle cade sul piede di {A}: dolore sordo, ma l'igloo ha ancora un tetto."],
@@ -986,7 +990,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["{A} grida «Casa mia!» dalla torretta e l'orda accorre: da lassù non si scende più."] } },
     "Scatolone del Frigorifero": { notte: {
         ok: ["{A} si infila nello scatolone del frigorifero e chiude i lembi: dentro il cartone sembra un rifiuto qualunque.",
-          "Gli zombie scambiano lo scatolone per immondizia: {A} dorme dentro senza muovere un dito."],
+          "Lo scatolone sembra immondizia tra l'immondizia: gli zombie tirano dritto e {A} dorme senza muovere un dito."],
         perde: ["La pioggia ammorbidisce lo scatolone, che si affloscia sul prato: {A} deve cercare un altro riparo."],
         ferito: ["{A} si sposta nello scatolone e sbatte il gomito contro l'angolo: livido, ma lo scatolone regge."],
         male: ["{A} starnutisce dentro lo scatolone e l'orda arriva a scartarlo: il pacco finisce lì. ¦ Più forte di un clacson."] },
@@ -997,7 +1001,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Un lembo dello scatolone si chiude sulla mano di {A}: taglietto da carta, ma lo scatolone regge."],
         male: ["{A} accende una torcia nello scatolone per leggere: l'orda vede la lanterna e il libro finisce lì."] } },
     "Carcere di Massima Sicurezza": { notte: {
-        ok: ["{A} chiude le celle una a una e dorme dietro tre cancelli. Gli zombie contano le sbarre fino all'alba. ¦ Nessuno chiede il bis.",
+        ok: ["{A} chiude le celle una a una e dorme dietro tre cancelli. Gli zombie scuotono le sbarre fino all'alba. ¦ Nessuno chiede il bis.",
           "{A} passa la notte nel blocco più isolato, con i cancelli elettrici a ronzare. Fuori nessuno entra."],
         perde: ["Un cancello resta bloccato aperto e gli zombie dilagano. {A} esce dal retro e il carcere è perso."],
         ferito: ["{A} sbatte la spalla contro una porta blindata nel buio del corridoio. Il carcere regge, il livido pure."],
@@ -1017,7 +1021,7 @@ window.SG_ASTA_ZOMBIE = {
       assedio: {
         ok: ["Gli zombie arrivano al molo e si fermano. {A} li guarda dal ponte con una tazza in mano.",
           "Dal molo l'orda guarda la nave irraggiungibile. {A} apre una scatoletta e mangia in prima fila. ¦ Posto migliore del teatro."],
-        perde: ["Alcuni zombie salgono dalla catena dell'ancora e {A} taglia gli ormeggi. La nave va alla deriva senza meta."],
+        perde: ["L'orda si accalca sul molo e la nave urta la banchina. {A} taglia gli ormeggi e il mare se la porta via."],
         ferito: ["{A} cade da una scaletta mentre rialza l'ancora e si storce la caviglia. La nave è salva."],
         male: ["{A} scende sul molo per recuperare una cassa. Il molo era più pieno del previsto. ¦ Cassa ancora lì."] } },
     "Silo Missilistico Dismesso": { tag: "p", notte: {
@@ -1051,9 +1055,9 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} mette il piede in fallo sulla passerella e batte le costole contro il parapetto. Il dirigibile regge."],
         male: ["{A} si sporge dal parapetto per guardare la città. Il vento decide che è il momento. ¦ Che vista."] },
       assedio: {
-        ok: ["Gli zombie ammassano scale e sedie sotto il dirigibile. Mancano comunque quaranta metri e {A} se la ride.",
+        ok: ["Gli zombie si ammassano sotto il dirigibile con le braccia tese. Mancano quaranta metri e {A} se la ride.",
           "{A} butta una scala di corda per tirare su le scorte. L'orda guarda dal basso e resta lì."],
-        perde: ["Un gancio dell'orda squarcia il pallone. {A} salta su un tetto e il dirigibile se ne va da solo."],
+        perde: ["Un'antenna squarcia il pallone sopra l'orda. {A} salta su un tetto e il dirigibile se ne va da solo."],
         ferito: ["Una scala di corda frusta {A} sulla schiena e il livido è enorme. Il dirigibile è al suo posto."],
         male: ["{A} scende con la scala di corda per una cassa. La scala finisce in mezzo all'orda: discesa finita."] } },
     "Ospedale Fortificato e Sigillato": { notte: {
@@ -1111,7 +1115,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} cade da una poltrona antica mentre prova a dormire. Il livido è diplomatico."],
         male: ["{A} apre il cancello a un tizio con la valigetta: dietro di lui c'era l'orda. Fine della notte in ambasciata."] },
       assedio: {
-        ok: ["L'orda preme contro il cancello e {A} fa suonare l'allarme. Gli zombie non scavalcano un confine.",
+        ok: ["L'orda preme contro il cancello e {A} resta in silenzio. Il filo spinato non si scavalca, nemmeno da morti.",
           "Gli zombie cercano un'entrata e trovano solo muro e filo spinato. {A} serve il tè dal tetto. ¦ Il visto è scaduto."],
         perde: ["Il portone cede a una spinta collettiva. {A} esce dall'uscita di servizio e l'ambasciata non è più sua."],
         ferito: ["Un frammento di vetro blindato sfiora {A} al braccio. Il vetro ha retto, la pelle no."],
@@ -1123,7 +1127,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["{A} sbatte il gomito contro il piccolo lavandino mentre si gira nel sonno. Il camper non ha un graffio."],
         male: ["{A} scende a cercare un bagno vero e incontra l'orda in fila. Il camper resta vuoto."] },
       assedio: {
-        ok: ["Gli zombie graffiano la lamiera e {A} non fiata. L'orda si stanca prima del tetto.",
+        ok: ["Gli zombie graffiano la lamiera e {A} non fiata. Graffiano per ore, ma il camper blindato tiene.",
           "L'orda circonda il camper e lo fa dondolare, ma la lamiera tiene. {A} aspetta in silenzio. ¦ Prossima fermata."],
         perde: ["Una ruota esplode sotto la spinta dell'orda e {A} scappa a piedi. Il camper resta circondato."],
         ferito: ["Un finestrino blindato si incrina e una scheggia prende {A} sul polso. Il camper regge."],
@@ -1223,7 +1227,7 @@ window.SG_ASTA_ZOMBIE = {
           "Gli zombie arrancano su per la salita e {A} li guarda come per una gita. La porta di legno ha tre sbarre. ¦ Ultimo tornante."],
         perde: ["Il peso della neve fa crollare il tetto e {A} fugge attraverso il bosco. Il rifugio è perduto."],
         ferito: ["{A} cade nel ghiaione davanti al rifugio e si sbuccia una mano. Il rifugio tiene."],
-        male: ["{A} esce a chiamare gli altri alpinisti. Rispondono in tanti: sono zombie e non si torna."] } },
+        male: ["{A} esce a chiamare gli altri alpinisti. Dal bosco arrivano passi strascicati: erano zombie e non si torna."] } },
     "Casa sull'Albero": { tag: "s", notte: {
         ok: ["{A} tira su la scala di corda e sta in silenzio tra le foglie. Sotto, gli zombie non alzano la testa.",
           "Nel buio la casa sull'albero è un'ombra tra i rami. {A} dorme sulle assi, senza fare rumore."],
@@ -1262,7 +1266,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["{A} sporge la testa per vedere se la strada è libera. Davanti al muso c'è un'orda, per niente amichevole."] } },
     "Fortino di Cuscini": { notte: {
         ok: ["{A} si seppellisce in un fortino di cuscini e coperte. L'orda cerca carne e trova un divano.",
-          "{A} costruisce un tunnel di cuscini fino al camino. Dentro fa caldo e gli zombie non ci pensano proprio."],
+          "{A} costruisce un tunnel di cuscini fino al camino. Dentro fa caldo e gli zombie passano oltre senza vederlo."],
         perde: ["Un cuscino prende fuoco da una candela e il fortino brucia in dieci secondi. {A} si getta fuori."],
         ferito: ["{A} cade da una torre di cuscini troppo alta e si storce il polso. Il fortino regge a stento."],
         male: ["Un ultimo cuscino in cima e il fortino crolla con gran fracasso. L'orda arriva e {A} non si rialza."] },
@@ -1322,7 +1326,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Uno zombie sulla riva vede spuntare dalla sabbia la testa di {A}: è finita."] } },
     "Parco Giochi con Scivolo": { notte: {
         ok: ["{A} si nasconde sotto la piattaforma dello scivolo, dietro il tubo di plastica. Gli zombie vedono solo buio.",
-          "{A} dorme nel tunnel di plastica del parco giochi. Gli zombie non capiscono le scale e nemmeno il tubo."],
+          "{A} dorme nel tunnel di plastica del parco giochi. Gli zombie non salgono le scalette e non guardano nel tubo."],
         perde: ["Il peso di {A} fa crollare il vecchio scivolo e il parco giochi si riempie di rumore. Il rifugio è perduto."],
         ferito: ["{A} scivola dal tunnel di plastica e batte la schiena contro la sabbia. Lo scivolo è ancora intero."],
         male: ["{A} dà una spinta all'altalena per riposare. Il cigolio richiama l'orda e il giro finisce lì. ¦ Ultima corsa."] },
@@ -1375,7 +1379,7 @@ window.SG_ASTA_ZOMBIE = {
           "{A} fa girare la nave su sé stessa e l'orda sul molo cade in acqua una fila dopo l'altra. ¦ Che bel tuffo."],
         perde: ["La nave di {A} si incastra tra i ghiacci e non si muove più. Si cala la scialuppa e la nave resta lì."],
         ferito: ["{A} scivola sul ponte ghiacciato della nave e si sloga il polso. La nave prosegue lo stesso."],
-        male: ["La nave vira con una lentezza storica: gli zombie salgono dalle catene dell'ancora e {A} è fuori."] } },
+        male: ["La nave vira con una lentezza storica, sbatte sulla banchina e l'orda salta a bordo: {A} è fuori."] } },
     "Autobotte con Carburante": { tag: "rp", fuga: {
         ok: ["{A} spinge l'autobotte contro la barricata di zombie e il paraurti la spazza via: strada libera.",
           "L'autobotte rimbomba per tutta la valle, ma {A} è già lontano quando arriva l'orda. ¦ Ottimo cardio per gli zombie."],
@@ -1411,7 +1415,7 @@ window.SG_ASTA_ZOMBIE = {
           "L'idrovolante di {A} sfiora le onde e si alza oltre le ciminiere della città. ¦ Vista mare, finalmente."],
         perde: ["Il galleggiante dell'idrovolante di {A} si buca. Si atterra, ma l'aereo resta alla deriva."],
         ferito: ["Ammaraggio duro: {A} sbatte il mento contro la cloche. L'idrovolante galleggia ancora."],
-        male: ["L'idrovolante non si stacca dal lago, l'orda arriva a nuoto e {A} non vede l'alba."] } },
+        male: ["L'idrovolante non si stacca dal lago e finisce contro la riva dove l'orda aspetta: {A} non vede l'alba."] } },
     "Bici da Corsa Veloce ma Vulnerabile": { tag: "s", fuga: {
         ok: ["{A} pedala come un professionista e la bici da corsa lascia l'orda a un chilometro di polvere.",
           "La bici da corsa di {A} sfila silenziosa tra gli zombie. ¦ Nessuno ha fatto in tempo a fischiare."],
@@ -1468,7 +1472,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["La zattera si sfascia contro la chiusa e il fiume si porta via {A}."] } },
     "Skateboard Rotto": { tag: "r", fuga: {
         ok: ["{A} lancia lo skateboard rotto contro una vetrina: l'orda corre a vedere e l'altra strada è libera.",
-          "{A} fa strisciare lo skateboard rotto sull'asfalto: lo scricchiolio porta l'orda dall'altra parte."],
+          "{A} manda lo skateboard rotto a strisciare per una rampa: l'orda segue lo scricchiolio e la via si libera."],
         perde: ["Lo skateboard di {A} si spacca del tutto su un gradino: restano due pezzi di legno e tanta fretta."],
         ferito: ["{A} cade dallo skateboard sull'asfalto e si sbuccia entrambe le mani. Lo skateboard resta con lui."],
         male: ["Lo skateboard rotto di {A} si blocca in un tombino e gli zombie arrivano in massa. Giro finito, senza rampa."] } },
@@ -1492,7 +1496,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["L'auto giocattolo si blocca contro un cordolo e l'orda la circonda: per {A} è l'ultimo giro."] } },
     "Slitta Senza Neve": { tag: "r", fuga: {
         ok: ["{A} lancia la slitta su un pendio d'erba bagnata e scivola via mentre gli zombie arrancano in salita.",
-          "{A} trascina la slitta su una lamiera: il fracasso richiama l'orda dall'altra parte. ¦ Din don, niente Natale."],
+          "{A} lascia scivolare la slitta su una lamiera in discesa: l'orda segue il fracasso e la via si libera. ¦ Din don, niente Natale."],
         perde: ["La slitta di {A} si spezza sui sassi del vialetto. Restano due pattini e qualche ricordo."],
         ferito: ["Senza neve la slitta sbatte ovunque e {A} si prende un colpo alla schiena. La slitta resta in piedi."],
         male: ["La slitta di {A} si pianta sul cemento e gli zombie la circondano. Questa discesa non ha arrivo."] } },
@@ -1654,7 +1658,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Le ruote del triciclo per bambini si incastrano in un binario e l'orda piomba su {A}. Corsa finita."] } },
     "Altalena a Molla Spostata a Mano": { fuga: {
         ok: ["{A} fa dondolare l'altalena a molla in mezzo a un ponte: gli zombie guardano quella e non il passaggio.",
-          "{A} si siede sull'altalena a molla tra le giostre e non si muove: per gli zombie è solo un'altra giostra. ¦ Un cavallino con fascino."],
+          "{A} si accuccia dietro l'altalena a molla tra le giostre e non si muove: l'orda passa oltre senza vedere. ¦ Cavallino da trincea."],
         perde: ["La molla dell'altalena si spezza con uno sproing e {A} scappa via lasciando i pezzi per terra."],
         ferito: ["L'altalena a molla rimbalza e {A} si prende il manico in pieno stomaco."],
         male: ["{A} dondola sull'altalena a molla in mezzo al parco, e il cigolio chiama l'orda. Fuga lentissima."] } },
@@ -1723,7 +1727,7 @@ window.SG_ASTA_ZOMBIE = {
       ferita: {
         ok: ["Il rombo di quello che russa attira gli zombie nella stanza accanto e {A} medica la ferita in pace. ¦ Per una volta il rumore serve.",
           "Quello che russa tiene caldo {A} con la sua coperta e la ferita si ferma. ¦ Peccato per il rumore."],
-        scappa: ["Stanco del proprio russare, quello che russa va a dormire lontano e {A} non lo vede più."],
+        scappa: ["Quello che russa si trascina il sacco a pelo in un'altra stanza per dormire in pace e {A} non lo vede più."],
         ferito: ["Nel buio {A} inciampa nel sacco a pelo di quello che russa e si storce una caviglia."],
         male: ["Il russare copre i passi degli zombie finché è tardi: {A} non li sente arrivare ed è fuori."] },
       panico: {
@@ -1746,7 +1750,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il soldato è preso alla sprovvista e per {A} la guerra finisce dietro il cassonetto."] },
       panico: {
         ok: ["Scoppia il caos: il soldato afferra {A} per il colletto e si barrica in un portone. ¦ Nessuno si muove senza ordine.",
-          "Il soldato urla tre comandi e {A} segue tutti e tre: l'orda passa oltre senza rallentare."],
+          "Il soldato fa tre segni a mano e {A} li segue tutti e tre: l'orda passa oltre senza accorgersene."],
         scappa: ["Nel panico il soldato imbraccia l'arma, fa un cenno a {A} e sparisce nel fumo."],
         ferito: ["Il soldato apre un varco nella folla, ma {A} cade e sbatte il ginocchio sull'asfalto."],
         male: ["Il soldato dà l'ordine di ritirata, ma {A} corre dalla parte opposta e dall'orda non esce più."] } },
@@ -2033,7 +2037,7 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["La ex stringe la benda con rabbia pensando al capogruppo, e {A} ne paga le conseguenze."],
         male: ["La ex ha un'ultima parola per il capogruppo e litiga in strada, mentre l'orda arriva a {A}: fuori dal gioco."] },
       panico: {
-        ok: ["La ex urla così forte contro il capogruppo che gli zombie si fermano, perplessi. {A} ne approfitta e scappa.",
+        ok: ["La ex urla così forte contro il capogruppo che gli zombie corrono da loro. {A} ne approfitta e scappa. ¦ Litigio utile.",
           "La ex spinge il capogruppo fuori dalla porta e fa scudo, ma {A} passa dall'altra parte. ¦ Un vantaggio inatteso."],
         scappa: ["La ex mormora «tanto è colpa sua» e se ne va nel buio, lontano da {A} e dal capogruppo."],
         ferito: ["La ex lancia una scarpa contro il capogruppo e la scarpa rimbalza su {A}."],
@@ -2051,8 +2055,8 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il sindaco ordina di fare largo e {A} si schianta contro una colonna."],
         male: ["Il sindaco ritiene la ferita di {A} una questione di principio e discute all'infinito. Il tempo è scaduto."] },
       panico: {
-        ok: ["Il sindaco grida «Largo al sindaco!» e gli zombie accorrono. {A} sgattaiola via mentre guardano la fascia. ¦ Utile, per una volta.",
-          "Il sindaco lancia una mazzetta di banconote in aria. Gli zombie non capiscono, ma {A} scappa."],
+        ok: ["Il sindaco grida «Largo al sindaco!» e gli zombie accorrono. {A} sgattaiola via mentre lo circondano. ¦ Utile, per una volta.",
+          "Il sindaco lancia in aria le banconote e strilla per riprenderle: gli zombie vanno da lui e {A} scappa."],
         scappa: ["Il sindaco dichiara lo stato di emergenza, si chiude in un'auto blu e parte con dignità, senza {A}."],
         ferito: ["Il sindaco spinge via {A} per passare per primo, e l'atterraggio è su un gradino."],
         male: ["Il sindaco pretende rispetto dagli zombie. {A} gli sta accanto e fa la sua stessa fine."] } },
@@ -2370,8 +2374,8 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il finto morso grida «Ho fame!» nel buio. Gli zombie arrivano davvero e la corsa di {A} finisce qui."] },
       ferita: {
         ok: ["Il finto morso fa il verso di uno zombie e attira i veri da una parte: {A} passa dall'altra.",
-          "Il finto morso si fa avanti e distrae lo zombie con una smorfia: {A} passa dall'altra parte. ¦ Che fegato."],
-        scappa: ["Il finto morso viene scambiato per un vero zombie da un altro gruppo e va via con loro. {A} guarda."],
+          "Il finto morso si fa avanti ringhiando e lo zombie va dietro a lui: {A} passa dall'altra parte. ¦ Che fegato."],
+        scappa: ["Un altro gruppo scambia il finto morso per uno zombie e gli corre dietro. {A} resta a guardare."],
         ferito: ["Il finto morso tira un cazzotto finto che arriva vero: {A} si ritrova con un labbro gonfio."],
         male: ["Il finto morso strilla «Sono contagioso!» e se la dà a gambe. Gli zombie trovano {A}: sipario."] },
       panico: {
@@ -2605,7 +2609,7 @@ window.SG_ASTA_ZOMBIE = {
       ferita: {
         ok: ["L'ex vigile conosce il primo soccorso a memoria: in due minuti la ferita di {A} è fasciata e si riparte.",
           "L'ex vigile si carica {A} sulle spalle come in una vecchia esercitazione e corre al riparo."],
-        scappa: ["L'ex vigile sente una sirena lontana, crede sia il suo turno e scappa. {A} resta lì con la benda."],
+        scappa: ["L'ex vigile sente una sirena lontana, crede sia il suo turno e corre là. {A} resta lì con la benda."],
         ferito: ["L'ex vigile trasporta {A} sulle spalle ma scivola sulle scale: una caviglia gonfia a testa."],
         male: ["L'ex vigile corre verso il fumo per cercare aiuto, ma non c'era nessuno e {A} è fuori."] },
       panico: {
@@ -2646,7 +2650,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il prete prega ad alta voce per aiutare {A}, ma l'orda segue la voce, e finisce qui."] },
       panico: {
         ok: ["Il prete intona un canto: la voce copre le urla e {A} scivola via in mezzo a quel baccano. ¦ Si sente da lontano.",
-          "Il prete apre le porte della chiesa e fa entrare tutti: {A} si nasconde dietro l'altare."],
+          "Il prete porta {A} in chiesa e sbarra il portone: dietro l'altare, mentre l'orda bussa."],
         scappa: ["Il prete si inginocchia in mezzo alla strada e non c'è modo di smuoverlo. {A} prosegue senza di lui."],
         ferito: ["Il prete spinge {A} dietro le panche e una caduta regala un livido gigante alla gamba."],
         male: ["Il prete prega a squarciagola e attira l'orda direttamente verso {A}, che è fuori."] } },
@@ -2723,8 +2727,8 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["L'allenatore spinge {A} fuori dal pericolo con troppa forza: gomito sbucciato."],
         male: ["L'allenatore urla ancora, gli zombie sentono, e {A} è fuori."] } },
     "Cantante Rock": { tag: "r", fame: {
-        ok: ["Il cantante conosce un locale con le colazioni dopo i concerti: {A} mangia pancake e l'orda aspetta fuori.",
-          "Il cantante suona la chitarra in strada e un negoziante terrorizzato lascia a {A} un sacchetto di viveri. ¦ Si sente fino al cielo."],
+        ok: ["Il cantante sa dove un locale da concerti teneva le scorte: {A} mangia biscotti e bibite nel retro buio.",
+          "Il cantante baratta un disco autografato con un negoziante barricato: {A} ha un sacchetto di viveri. ¦ Autografo commestibile."],
         scappa: ["Il cantante dice che il pubblico lo aspetta e se ne va con la chitarra. {A} resta nel parcheggio."],
         ferito: ["Il cantante dedica una canzone e lancia il cappello a {A}, che lo prende con un occhio."],
         male: ["Il cantante canta l'assolo ma la dispensa è vuota: {A} è fuori."] },
@@ -2789,8 +2793,8 @@ window.SG_ASTA_ZOMBIE = {
         ferito: ["Il pappagallo mima le urla del dolore un po' troppo bene: l'orda arriva e {A} se la cava a stento."],
         male: ["Il pappagallo ripete le urla del dolore e attira l'orda: {A} è fuori."] },
       panico: {
-        ok: ["Il pappagallo imita il rumore di una sirena e gli zombie corrono dall'altra parte. {A} se la squaglia. ¦ Che talento.",
-          "Il pappagallo ripete «tutti via!» con voce da capo squadra: gli zombie girano la testa e {A} se ne va."],
+        ok: ["Il pappagallo imita una sirena da un tetto lontano: gli zombie corrono là e {A} se la squaglia. ¦ Che talento.",
+          "Il pappagallo strilla «tutti via!» da un balcone lontano: gli zombie si voltano là e {A} se ne va."],
         scappa: ["Il pappagallo prende il volo e si posa su un tetto lontano. {A} lo vede sparire."],
         ferito: ["Il pappagallo si aggrappa ai capelli di {A} e becca per paura: un gran dolore, nient'altro."],
         male: ["Il pappagallo ripete l'urlo di {A} a tutto volume e l'orda arriva: è fuori."] } },
@@ -2826,7 +2830,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il furfante ruba l'unica medicina rimasta e {A} non ce la fa: è fuori."] },
       panico: {
         ok: ["Il furfante lancia in strada il bottino rubato: l'orda lo segue e {A} si defila nel trambusto.",
-          "Il furfante lancia un portafoglio in mezzo agli zombie per distrarli e {A} passa senza farsi notare. ¦ Tanto era rubato."],
+          "Il furfante scaglia un portafoglio contro una vetrina lontana: il fracasso porta gli zombie là e {A} passa. ¦ Tanto era rubato."],
         scappa: ["Nel panico il furfante prende lo zaino di {A} e corre via. Lo zaino sparisce con lui."],
         ferito: ["Il furfante spinge per passare per primo e {A} rimedia una brutta botta al fianco."],
         male: ["Il furfante offre {A} agli zombie al posto del suo zaino: è fuori."] } },
@@ -2853,7 +2857,7 @@ window.SG_ASTA_ZOMBIE = {
   // ---------------- quando il posto è vuoto (l'oggetto perso, il compagno scappato) ----------------
   senza: {
     orda: {
-      ok: ["{A} non ha più un'arma: si arrampica su un lampione e aspetta che l'orda si annoi.",
+      ok: ["{A} non ha più un'arma: si arrampica su un lampione e aspetta che l'orda perda la pista.",
         "{A} si chiude in una macchina con le sicure abbassate e aspetta che l'orda passi. ¦ La radio non va, ma va bene così.",
         "Senza un'arma {A} non fa l'eroe: si sdraia sotto un furgone e l'orda passa oltre. ¦ Strategia del tappeto.",
         "{A} lancia una bottiglia contro una vetrina dall'altra parte della piazza: l'orda corre là, {A} di qua."],
@@ -2953,5 +2957,94 @@ window.SG_ASTA_ZOMBIE = {
       "La radio gracchia: «Zona sicura a nord». {A} è l'unica voce a rispondere. ¦ Ultima persona in piedi."],
     elicottero: ["All'alba arriva l'elicottero dei soccorsi, ma c'è posto per una persona sola: sale {A}. A terra a salutare: {B}. ¦ Con poco entusiasmo.",
       "L'elicottero si abbassa sul tetto: un posto solo, e sale {A}. A guardarlo andare via: {B}. ¦ Si chiama sorte."]
+  },
+
+  // ---------------- 🛒🚁 gli eventi rari (3 dic 2026 sera): {A} e {B} sono due persone ----------------
+  // incontro: {A} ha le cose migliori, {B} prova a prenderle (ruba e guai per posto: l'oggetto passa a {B}; guai = il compagno scarso di
+  // {A} combina il guaio; difende: l'arma o il compagno di {A}, o la fortuna; allea: una notte in coppia). duello: {A} e {B} gli ultimi
+  // due; corsa: {A} arriva prima (con o senza mezzo); scaletta.prima: {A} è arrivato prima e sale; scaletta.dopo: {A} arriva dopo ma
+  // sale lo stesso ({B} era arrivato prima); fine: {A} vola via, {B} resta a terra. Niente botte tra loro: l'arma serve contro l'orda.
+  eventi: {
+    incontro: {
+      intro: ["Al supermercato resta un'ultima scatoletta: {A} e {B} ci mettono la mano sopra nello stesso momento. ¦ Nessuno molla.",
+        "In farmacia, davanti all'ultima garza, {A} e {B} si guardano. {B} guarda anche lo zaino di {A}.",
+        "Alla pompa di benzina {A} trova {B} con una tanica in mano. {B} adocchia subito lo zaino di {A}.",
+        "{A} entra in un bar a cercare acqua: dietro il bancone c'è già {B}, che fissa le cose di {A}. ¦ Silenzio teso.",
+        "Due torce si incrociano in un garage: sono {A} e {B}. E lo zaino di {A} è molto più pieno.",
+        "Al mercato coperto {A} e {B} cercano la stessa cassa d'acqua. Poi {B} vede cosa porta {A}. ¦ Occhi lunghi."],
+      ruba: {
+        arma: ["Mentre {A} beve, {B} sfila l'arma dallo zaino e sparisce tra gli scaffali. ¦ Mani veloci.",
+          "{B} chiede di vedere l'arma «solo un attimo». {A} la passa, e {B} corre via con quella in mano.",
+          "Un rumore dal retro: {A} si gira, e quando torna a guardare l'arma non c'è più. E nemmeno {B}."],
+        rifugio: ["{B} segue {A} fino al rifugio, aspetta che esca a cercare acqua e sbarra la porta da dentro.",
+          "{B} racconta di un'orda in arrivo. {A} esce a controllare e al ritorno il rifugio è chiuso da dentro.",
+          "Al rifugio di {A} bussa {B}, con un sorriso. Mezz'ora dopo dentro c'è {B}, e la chiave pure. ¦ Ospite modello."],
+        trasporto: ["{B} sale sul mezzo di {A} con una scusa, gira la chiave e parte. ¦ Neanche un saluto.",
+          "Mentre {A} carica le provviste, {B} salta al posto di guida e se ne va col mezzo.",
+          "{B} si offre di fare il pieno al mezzo di {A}: finito il pieno, il mezzo sparisce dietro l'angolo con {B}."],
+        compagno: ["{B} promette al compagno di {A} un posto più sicuro e più cibo. Il compagno cambia squadra. ¦ Tradimento.",
+          "Il compagno di {A} e {B} parlano a lungo, a bassa voce. Alla fine il compagno se ne va con {B}.",
+          "{B} divide la sua scatoletta col compagno di {A}. Basta quello: il compagno resta con {B}. ¦ Si compra così."]
+      },
+      guai: {
+        arma: ["Il compagno di {A} fa cadere l'arma con un gran fracasso: la mano di {B} arriva prima. ¦ Grazie, compagno.",
+          "Il compagno di {A} presta l'arma a {B} «solo un attimo». L'attimo dura per sempre."],
+        rifugio: ["Il compagno di {A} apre la porta del rifugio a {B}, convinto di fare bene. Ora dentro comanda {B}.",
+          "Il compagno di {A} spiega a {B} dov'è il rifugio e come si apre. {B} ringrazia e ci arriva prima di loro."],
+        trasporto: ["Il compagno di {A} lascia le chiavi nel cruscotto. {B} ringrazia e parte col mezzo. ¦ Le chiavi, appunto.",
+          "Il compagno di {A} si addormenta di guardia al mezzo. Al risveglio il mezzo corre via con {B} alla guida."],
+        compagno: ["Il compagno di {A} si mette a seguire {B} convinto che sia {A}. Nessuno lo corregge. ¦ Vista da aquila.",
+          "Il compagno di {A} si perde tra i corridoi e lo ritrova {B}, che se lo tiene. ¦ Chi trova un amico…"]
+      },
+      difende: {
+        arma: ["{B} allunga la mano verso lo zaino, ma {A} appoggia l'arma sul bancone. {B} cambia idea. ¦ Bastava lo sguardo.",
+          "{B} gira intorno allo zaino, ma {A} tiene l'arma in vista tutto il tempo. Niente da fare.",
+          "{A} non dice niente: tiene solo l'arma in mano. {B} saluta e se ne va a mani vuote."],
+        compagno: ["{B} allunga le mani, ma il compagno di {A} si mette in mezzo: niente da fare. ¦ Buon compagno.",
+          "Il compagno di {A} non perde d'occhio {B} un secondo. {B} capisce l'antifona e cambia strada.",
+          "Mentre {A} dorme, il compagno fa la guardia. {B} gira intorno allo zaino per un'ora, poi rinuncia."],
+        fortuna: ["{B} punta lo zaino di {A}, ma dagli scaffali arriva un ringhio: via di corsa, ognuno con la sua roba.",
+          "{B} aspetta il momento giusto, ma {A} si sveglia di soprassalto. Il momento giusto non arriva più.",
+          "Fuori parte l'allarme di un'auto e l'orda arriva: {A} e {B} scappano da parti opposte, zaini compresi."]
+      },
+      allea: ["{A} e {B} si guardano, poi dividono la scatoletta a metà: per stanotte si fa squadra. ¦ Fino a domattina.",
+        "Invece di litigare, {A} e {B} si chiudono nello stesso posto: stanotte si dorme a turno.",
+        "{B} propone un patto: una notte insieme, poi ognuno per la sua strada. {A} accetta. ¦ Patto di una notte.",
+        "Fuori si sentono passi strascicati. {A} e {B} decidono che per stanotte è meglio essere in due.",
+        "{A} offre a {B} un sorso d'acqua. Da rivali a coinquilini, solo per una notte."]
+    },
+    duello: {
+      intro: ["Un elicottero si abbassa sul tetto dell'ospedale. Il pilota grida: «Un posto solo!». {A} e {B} corrono.",
+        "Dalla radio una voce: «Elicottero sul tetto del municipio, un posto». {A} e {B} si guardano e partono.",
+        "Un rumore di pale sopra la città: i soccorsi! Ma il pilota alza un dito: uno solo. {A} e {B} corrono.",
+        "Il razzo di segnalazione funziona: arriva un elicottero, «C'è posto per uno!». {A} e {B} scattano."],
+      corsa: {
+        con: ["Corsa verso il tetto: col suo mezzo {A} arriva prima e afferra la scaletta. {B} è ancora a metà strada.",
+          "{A} sfreccia col mezzo tra le auto abbandonate e arriva prima. {B} vede la scaletta da lontano.",
+          "Il mezzo fa la differenza: {A} è sotto l'elicottero quando {B} deve ancora girare l'angolo."],
+        senza: ["Nessun mezzo, solo gambe: {A} corre come non ha mai corso e arriva prima di {B}.",
+          "{A} taglia per i cortili e arriva prima a piedi, mentre {B} sbaglia strada in un vicolo cieco.",
+          "A piedi {A} prende le scale antincendio e arriva prima. {B} ha scelto l'ascensore. ¦ Non andava."]
+      },
+      scaletta: {
+        prima: {
+          con: ["Il rumore delle pale chiama l'orda sul tetto: {A} la tiene lontana con l'arma e sale. {B} arriva tardi.",
+            "{A} sale tenendo a bada l'orda con l'arma, gradino dopo gradino. Quando arriva {B}, la scaletta è già su.",
+            "Il rotore chiama gli zombie sul tetto. {A} li tiene lontani con l'arma e si arrampica: per {B} niente posto."],
+          senza: ["Senza un'arma {A} non si ferma a combattere: sale e basta. {B} arriva un attimo tardi.",
+            "{A} sale a mani nude mentre l'orda invade il tetto. {B} arriva e trova solo il vento delle pale."]
+        },
+        dopo: {
+          con: ["{B} è già sulla scaletta, ma l'orda sale sul tetto e la blocca. {A} si apre la strada con l'arma e sale.",
+            "L'orda arriva alla scaletta prima di {B} e la circonda. {A} arriva dopo, si fa largo con l'arma e sale.",
+            "{B} arriva prima, ma deve scendere per difendersi dall'orda. {A} sale con l'arma in pugno. ¦ Sorpasso."],
+          senza: ["{B} arriva prima, ma un pezzo di scaletta si stacca. {A} afferra al volo la corda di riserva e sale. ¦ Fortuna sfacciata.",
+            "L'orda arriva su {B}, che deve scendere a difendersi. {A}, a mani nude, approfitta del momento e sale."]
+        }
+      },
+      fine: ["L'elicottero si alza con {A} a bordo. {B} resta sul tetto a guardarlo diventare un puntino. ¦ Nessun posto in piedi.",
+        "Il pilota chiude il portello: {A} vola verso la zona sicura. {B} aspetterà il prossimo giro. ¦ Se c'è.",
+        "Le pale si allontanano e il silenzio torna sul tetto: {A} è in salvo, {B} è ancora a terra."]
+    }
   }
 };

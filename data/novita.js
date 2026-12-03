@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 513,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: l'incontro e l'elicottero 🛒🚁",
+    descrizione: [
+      "🛒 Ogni tanto (circa una partita su 3) due sopravvissuti si incontrano nello stesso posto, come davanti all'ultima scatoletta del supermercato. Chi ha le cose migliori fa gola: l'altro prova a rubargliele. L'arma e un buon compagno lo difendono, un compagno scarso combina guai, e a volte i due fanno squadra per una notte.",
+      "🎒 Quello che viene rubato passa DAVVERO nello zaino dell'altro: da lì in poi lo usa lui, e il racconto se lo ricorda («era di Luca»). Chi ha lo zaino tutto d'oro rischia di più, ed è giusto così.",
+      "🚁 Ogni tanto (circa una partita su 4), quando ne restano due, arriva un elicottero con un posto solo: una corsa fino al tetto (conta il mezzo) e poi la scaletta da difendere dall'orda (conta l'arma). Le altre volte il finale resta come prima.",
+      "🧠 Le frasi rispettano le regole del mondo: il rumore e la luce attirano gli zombie, la polizia e i soldati sono una speranza (mai qualcosa da cui scappare), gli zombie non ragionano e non si spaventano. Le frasi che non le rispettavano sono state riscritte."
+    ]
+  },
+  {
     v: 512,
     data: "3 dicembre 2026",
     titolo: "L'Asta: un argomento alla volta, fatto benissimo 🧟",

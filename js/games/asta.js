@@ -1444,7 +1444,10 @@
     recupero: function () { beep([1200, 1200], 0.09, "square"); },                      // ⏱️ il cartello del recupero
     zNotte: function () { beep([294, 220], 0.2, "sine"); },                              // 🧟 (il racconto) cala la notte
     zGiorno: function () { beep([523, 659], 0.14, "sine"); },                            // 🧟 sorge il giorno
-    zFuori: function () { beep([330, 247, 185], 0.22, "sawtooth"); }                     // 🧟 qualcuno è fuori
+    zFuori: function () { beep([330, 247, 185], 0.22, "sawtooth"); },                    // 🧟 qualcuno è fuori
+    zIncontro: function () { beep([196, 233], 0.18, "triangle"); },                      // 🛒 l'incontro: due nello stesso posto
+    zRuba: function () { beep([660, 440], 0.09, "square"); },                            // 🫳 l'oggetto cambia zaino
+    zElic: function () { beep([98, 110, 98, 110], 0.07, "sawtooth"); }                   // 🚁 le pale dell'elicottero
   };
 
   // ⚽ i suoni dello stadio, creati al momento (niente file da scaricare): il colpo al pallone, il palo, la rete che si gonfia,
@@ -10544,10 +10547,14 @@
   // i suoni e la vibrazione di un passo (solo quando il racconto ci arriva, mai quando si torna indietro o si recupera; io: il mio posto)
   function effettiZombie(r, P, io) {
     if (document.hidden) return;
-    if (P.k === "fase") { var f = r.momenti[P.i]; if (f.notte) FX.zNotte(); else FX.zGiorno(); return; }
+    if (P.k === "fase") { var f = r.momenti[P.i]; if (f.tipo === "elicottero") FX.zElic(); else if (f.notte) FX.zNotte(); else FX.zGiorno(); return; }
     if (P.k === "fine") { FX.fine(); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
-    if (P.k !== "m") return;
     var m = r.momenti[P.i];
+    // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
+    if (P.k === "inc") { FX.zIncontro(); return; }
+    if (P.k === "incE") { if (m.es === "ruba") { FX.zRuba(); if (io != null && m.a === io) vibra([90, 50, 90]); } return; }
+    if (P.k === "duel" && m.fase === "scaletta") { FX.zFuori(); if (io != null && m.altro === io) vibra([120, 60, 220]); return; }
+    if (P.k !== "m") return;
     if (m.fuori) { FX.zFuori(); if (io != null && m.chi === io) vibra([120, 60, 220]); }
   }
   // (stesso telefono) il racconto va avanti solo col tocco: ▶ (o il dito) di chi ha il telefono, mai da solo

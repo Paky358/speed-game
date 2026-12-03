@@ -8,7 +8,9 @@
   var NOMI_POSTO = { arma: "🔪 Arma", rifugio: "🏠 Rifugio", trasporto: "🚗 Trasporto", compagno: "🤝 Compagno" };
   var SPIEGA = { orda: "Arriva un'orda: tocca alle armi.", fuga: "Bisogna scappare: tocca ai mezzi.", fame: "Le scorte sono finite: tocca ai compagni.",
     notte: "Cala il buio: tocca ai rifugi.", assedio: "L'orda bussa ai rifugi.", ferita: "Qualcuno si fa male: tocca ai compagni.",
-    panico: "Il panico si diffonde: tocca ai compagni." };
+    panico: "Il panico si diffonde: tocca ai compagni.", elicottero: "C'è posto per uno solo: decidono il mezzo e l'arma." };
+  // (3 dic 2026 sera) i momenti dei due eventi rari: 🛒 l'incontro (inc, incE) e 🚁 l'elicottero (elic, duel)
+  var DUE = { inc: 1, incE: 1, elic: 1, duel: 1 };
   var TC = { A: "255,194,71", B: "196,205,224", C: "214,140,96" };   // la luce del medaglione: oro, argento, bronzo (come le fasce)
 
   function el(tag, cls, testo) { var n = document.createElement(tag); if (cls) n.className = cls; if (testo != null) n.textContent = testo; return n; }
@@ -102,16 +104,26 @@
       ".zb-carta.fine .zb-g{width:92px;height:92px;font-size:3.1rem;box-shadow:inset 0 0 0 4px var(--gc,#fff),0 0 34px rgba(255,194,71,.5);}",
       ".zb-carta.fine .t{font-size:1.45rem;font-weight:900;color:var(--n-monete);}",
       ".zb-carta.deciso{box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.6),0 16px 34px -16px rgba(0,0,0,.9);}",
-      ".zb-carta.deciso .zb-chip{background:rgba(224,34,90,.18);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,79,134,.6);}"
+      ".zb-carta.deciso .zb-chip{background:rgba(224,34,90,.18);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,79,134,.6);}",
+      // 🛒🚁 gli eventi rari: due persone nella stessa carta (il gettone un po' più piccolo), il chip col colore dell'evento
+      ".zb-carta.due .zb-chi{gap:10px;}.zb-carta.due .zb-chi .zb-g{width:54px;height:54px;font-size:1.8rem;}.zb-carta.due .zb-chi .zb-o{width:50px;height:50px;font-size:1.6rem;}",
+      ".zb-chip.ev{background:rgba(79,216,255,.12);color:#7fe3ff;box-shadow:inset 0 0 0 1.5px rgba(79,216,255,.5);}",
+      ".zb-att.allea{background:#13283a;color:#7fe3ff;box-shadow:inset 0 0 0 1px rgba(79,216,255,.5);}"
     ].join("");
     document.head.appendChild(s);
   }
 
-  // lo stato degli zaini al passo i: rifà dall'inizio gli effetti dei momenti fino a i (compreso)
+  // lo stato degli zaini al passo i: rifà dall'inizio gli effetti dei momenti fino a i (compreso). Con gli zaini di partenza (r.inizio,
+  // dal 3 dic 2026 sera) ogni posto sa l'oggetto di adesso (ogg) e l'ultimo perso (via): i cambi dei momenti (perso, scappato, rubato
+  // nell'incontro: l'oggetto passa davvero all'altro) si rifanno uno per uno. I racconti di prima (senza inizio): i persi contati.
   function statoAl(r, i, n) {
-    var S = []; for (var k = 0; k < n; k++) S.push({ fuori: false, ferito: false, persi: {} });
+    var S = []; for (var k = 0; k < n; k++) S.push({ fuori: false, ferito: false, persi: {}, ogg: null, via: {} });
+    if (r.inizio) S.forEach(function (s, k) { s.ogg = {}; POSTI.forEach(function (p, q) { s.ogg[p] = (r.inizio[k] || [])[q] || null; }); });
     for (var j = 0; j <= i && j < r.momenti.length; j++) {
-      var m = r.momenti[j]; if (m.k !== "m") continue;
+      var m = r.momenti[j];
+      if (S[0].ogg && m.cambi) m.cambi.forEach(function (c) { var x = S[c.chi]; if (!x) return; x.ogg[c.posto] = c.ora || null; if (c.via) x.via[c.posto] = c.via; });
+      if (m.k === "fine" && m.elic) m.elic.forEach(function (q) { if (S[q]) S[q].fuori = true; });   // (all'alba chi resta a terra è fuori)
+      if (m.k !== "m") continue;
       var s = S[m.chi];
       if (m.fuori) s.fuori = true;
       if (m.eff === "ferito") s.ferito = true;
@@ -165,10 +177,27 @@
     if (g.nodo) f.appendChild(g.nodo); else f.textContent = g.e || "🙂";
     n.appendChild(f); n.appendChild(el("span", "x", "💀")); return n;
   }
-  function nomeB(frase, nome) {   // il nome in grassetto dentro la frase
-    var f = document.createDocumentFragment(), pz = frase.split(nome);
-    pz.forEach(function (t, i) { if (i) f.appendChild(el("b", null, nome)); f.appendChild(document.createTextNode(t)); });
+  function nomeB(frase, nome) {   // i nomi in grassetto dentro la frase (nome: uno o una lista: negli eventi rari sono due)
+    var nn = [].concat(nome).filter(Boolean).sort(function (a, b) { return b.length - a.length; }), f = document.createDocumentFragment(), s = frase || "";
+    while (s) {
+      var at = -1, nm = null;
+      nn.forEach(function (x) { var q = s.indexOf(x); if (q >= 0 && (at < 0 || q < at)) { at = q; nm = x; } });
+      if (at < 0) { f.appendChild(document.createTextNode(s)); break; }
+      if (at) f.appendChild(document.createTextNode(s.slice(0, at)));
+      f.appendChild(el("b", null, nm)); s = s.slice(at + nm.length);
+    }
     return f;
+  }
+  // com'è finito un momento degli eventi rari (la riga colorata sotto la frase), null = niente riga (l'annuncio)
+  function esitoEv(m, nomi) {
+    var a = nomi[m.a], b = nomi[m.b], o = m.ogg ? m.ogg.nome : "";
+    if (m.k === "incE") {
+      if (m.es === "ruba") return ["male", (m.come === "guai" ? "😬 " : "🎒 ") + o + " passa a " + b];
+      if (m.es === "difende") return ["ok", "🛡️ " + a + " tiene tutto"];
+      return ["ok", "🤝 Stanotte fanno squadra"];
+    }
+    if (m.k === "duel") return m.fase === "corsa" ? ["cava", "🏁 " + nomi[m.chi] + " arriva prima"] : ["ok", "🚁 " + nomi[m.chi] + " sale a bordo"];
+    return null;
   }
   function esito(m, nome) {
     if (m.es === "ok") return ["ok", m.cura ? "💚 " + nome + " guarisce" : "✅ " + nome + " si salva"];
@@ -207,7 +236,7 @@
       var riga = el("div", "zb-z"), nm = el("div", "zb-n"), p = el("div", "zb-p"), pt = el("span", "pt"), nt = document.createTextNode(nomi[i]), fer = el("i", null, "");
       pt.style.setProperty("--gc", (G(i) || {}).col || "#fff");
       nm.appendChild(pt); nm.appendChild(nt); nm.appendChild(fer);
-      var slot = oggettiDi(z).map(function (l) { var x = scheda(l[0]); p.appendChild(x); return { n: x, l: l, k: "" }; });
+      var slot = oggettiDi(z).map(function (l, q) { var o0 = r.inizio ? (r.inizio[i] || [])[q] : l[0], x = scheda(o0); p.appendChild(x); return { n: x, l: l, k: "" }; });
       riga.appendChild(nm); riga.appendChild(p); zaini.appendChild(riga);
       return { riga: riga, nt: nt, fer: fer, slot: slot, k: "" };
     });
@@ -237,21 +266,43 @@
         if (P.k !== "deciso") ct.appendChild(el("span", "zb-num", (p + 1) + " / " + tot));
         corpo.appendChild(ct);
         if (mm.att) corpo.appendChild(el("div", "zb-att", "📢 Il rumore di prima: " + mm.att.toLowerCase()));
+        if (mm.allea != null && nomi[mm.allea]) corpo.appendChild(el("div", "zb-att allea", "🤝 Stanotte in coppia con " + nomi[mm.allea]));
         // senza l'oggetto (perso prima, o il compagno scappato): si vede quello che non c'è più, sbarrato
-        var vuoto = !mm.ogg && (((r.zaini[mm.chi] || {}).posti || []).filter(function (q2) { return q2.posto === mm.posto; })[0] || {}).perso;
+        var vuoto = !mm.ogg && (r.inizio ? (statoAl(r, P.i - 1, N)[mm.chi] || { via: {} }).via[mm.posto] :
+          (((r.zaini[mm.chi] || {}).posti || []).filter(function (q2) { return q2.posto === mm.posto; })[0] || {}).perso);
         var chi = el("div", "zb-chi"); chi.appendChild(gettone(G, mm.chi)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
         corpo.appendChild(chi);
-        corpo.appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
+        corpo.appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
         var fr = el("div", "zb-frase"); fr.appendChild(nomeB(mm.fatto, nomi[mm.chi]));
         if (mm.battuta) { var bt = el("span", "bt"); bt.appendChild(nomeB(mm.battuta, nomi[mm.chi])); fr.appendChild(bt); }
         corpo.appendChild(fr);
         var es = esito(mm, nomi[mm.chi]); corpo.appendChild(el("div", "zb-es " + es[0], es[1]));
+      } else if (DUE[P.k]) {
+        // 🛒 l'incontro e 🚁 l'elicottero: le due persone (e quello che fa gola, o il mezzo e l'arma del duello)
+        carta.classList.add("due");
+        var ce = el("div", "zb-c-testa"), d1 = m.k === "duel";
+        ce.appendChild(el("span", "zb-chip" + (d1 ? "" : " ev"), d1 ? NOMI_POSTO[m.posto] : m.k === "elic" ? "🚁 L'elicottero" : "🛒 L'incontro"));
+        ce.appendChild(el("span", "zb-num", (p + 1) + " / " + tot)); corpo.appendChild(ce);
+        var dc = el("div", "zb-chi"), i1 = d1 ? m.chi : m.a, i2 = d1 ? m.altro : m.b, due = [nomi[i1], nomi[i2]];
+        dc.appendChild(gettone(G, i1));
+        if (d1) { dc.appendChild(el("span", "zb-con", "+")); dc.appendChild(medaglione(m.ogg, m.ogg ? "" : "vuoto")); }
+        else if (m.k === "elic" || !m.ogg || m.es === "allea") dc.appendChild(el("span", "zb-con", m.k === "elic" ? "🆚" : m.k === "inc" ? "👀" : "🤝"));
+        else { if (m.es === "ruba") dc.appendChild(el("span", "zb-con", "→")); dc.appendChild(medaglione(m.ogg)); if (m.es === "ruba") dc.appendChild(el("span", "zb-con", "→")); }
+        if (!d1) dc.appendChild(gettone(G, i2));
+        corpo.appendChild(dc);
+        if (d1) corpo.appendChild(el("div", "zb-ogg", m.ogg ? m.ogg.nome : m.posto === "trasporto" ? "A piedi" : "A mani nude"));
+        else if (m.ogg && m.es !== "allea" && m.k !== "elic") corpo.appendChild(el("div", "zb-ogg", (m.k === "inc" ? "Fa gola: " : "") + m.ogg.nome));
+        var fe = el("div", "zb-frase"); fe.appendChild(nomeB(m.fatto, due));
+        if (m.battuta) { var be = el("span", "bt"); be.appendChild(nomeB(m.battuta, due)); fe.appendChild(be); }
+        corpo.appendChild(fe);
+        var ee = esitoEv(m, nomi); if (ee) corpo.appendChild(el("div", "zb-es " + ee[0], ee[1]));
       } else if (P.k === "fine") {
         carta.classList.add("fine");
         corpo.appendChild(gettone(G, m.chi));
         corpo.appendChild(el("div", "t", "🏆 " + nomi[m.chi] + " sopravvive!"));
-        var ff = el("div", "zb-frase"); ff.appendChild(nomeB(m.fatto, nomi[m.chi]));
-        if (m.battuta) { var b2 = el("span", "bt"); b2.appendChild(nomeB(m.battuta, nomi[m.chi])); ff.appendChild(b2); }
+        var tutti = [nomi[m.chi]].concat((m.elic || []).map(function (q3) { return nomi[q3]; }));
+        var ff = el("div", "zb-frase"); ff.appendChild(nomeB(m.fatto, tutti));
+        if (m.battuta) { var b2 = el("span", "bt"); b2.appendChild(nomeB(m.battuta, tutti)); ff.appendChild(b2); }
         corpo.appendChild(ff);
       }
     }
@@ -263,14 +314,22 @@
       vivi.innerHTML = ""; vivi.appendChild(document.createTextNode("🧍 " + nv + " ")); vivi.appendChild(el("small", null, "in piedi"));
       var oraR = null;
       righe.forEach(function (R0, i) {
-        var s = S[i], ora = !!(m && m.k === "m" && m.chi === i && P.k !== "deciso") || (P.k === "fine" && m.chi === i);
+        var s = S[i], ora = !!(m && m.k === "m" && m.chi === i && P.k !== "deciso") || (P.k === "fine" && m.chi === i) ||
+          !!(m && DUE[m.k] && (m.k === "duel" ? m.chi === i || m.altro === i : m.a === i || m.b === i));
         R0.riga.classList.toggle("fuori", s.fuori);
-        R0.riga.classList.toggle("ora", ora); if (ora) oraR = R0.riga;
+        R0.riga.classList.toggle("ora", ora); if (ora && !oraR) oraR = R0.riga;   // (negli eventi rari sono due: si scorre fino al primo)
         var tx = (s.fuori ? "💀 " : "") + nomi[i]; if (R0.nt.data !== tx) R0.nt.data = tx;
         R0.fer.textContent = s.ferito && !s.fuori ? "🩹" : "";
         R0.slot.forEach(function (sl, k) {   // (si rifà solo la scheda che cambia: niente lampeggio)
-          var posto = POSTI[k], persi = s.persi[posto] || 0, via = persi >= sl.l.length && sl.l.length > 0, o = via ? sl.l[sl.l.length - 1] : sl.l[persi];
-          var usa = m && m.k === "m" && m.chi === i && m.posto === posto && P.k !== "deciso", key = (o ? o.nome : "") + "|" + via + "|" + usa;
+          var posto = POSTI[k], via, o;
+          if (s.ogg) { o = s.ogg[posto] || s.via[posto] || null; via = !s.ogg[posto] && !!s.via[posto]; }   // (adesso: l'oggetto di oggi, se no l'ultimo perso sbarrato)
+          else { var persi = s.persi[posto] || 0; via = persi >= sl.l.length && sl.l.length > 0; o = via ? sl.l[sl.l.length - 1] : sl.l[persi]; }
+          var usa = m && m.k === "m" && m.chi === i && m.posto === posto && P.k !== "deciso";
+          if (m && m.k === "duel") usa = m.chi === i && m.posto === posto;
+          else if (m && m.k === "inc") usa = m.a === i && m.posto === posto;
+          else if (m && m.k === "incE" && m.posto) usa = m.es === "ruba" ? m.b === i && m.posto === posto :
+            m.es === "difende" && m.a === i && posto === (m.come === "compagno" ? "compagno" : m.come === "arma" ? "arma" : m.posto);
+          var key = (o ? o.nome + (o.da != null ? "@" + o.da : "") : "") + "|" + via + "|" + usa;
           if (key === sl.k) return;
           var nuovoN = scheda(o, (via ? "perso" : "") + (usa ? " usa" : ""));
           sl.n.replaceWith(nuovoN); sl.n = nuovoN; sl.k = key;
@@ -293,8 +352,8 @@
       if (!root.isConnected || !root.clientHeight) return;
       var k = root.clientWidth + "x" + root.clientHeight; if (k === NV.misura) return; NV.misura = k;
       carta.style.minHeight = "";
-      var lun = function (j) { var x = r.momenti[passi[j].i]; return (x.fatto || "").length + (x.battuta || "").length + (x.att ? 60 : 0); };
-      var mm = []; for (var j = 0; j < tot; j++) if (passi[j].k === "m") mm.push(j);
+      var lun = function (j) { var x = r.momenti[passi[j].i]; return (x.fatto || "").length + (x.battuta || "").length + (x.att || x.allea != null ? 60 : 0); };
+      var mm = []; for (var j = 0; j < tot; j++) if (passi[j].k === "m" || DUE[passi[j].k]) mm.push(j);
       mm.sort(function (a, b) { return lun(a) - lun(b); });
       var cand = mm.length ? [mm[Math.floor(mm.length * 0.6)]] : [];   // (un momento un po' più lungo della metà: i più lunghi crescono, e gli zaini scorrono)
       var h = 0; cand.forEach(function (j) { disegnaCarta(j); h = Math.max(h, carta.offsetHeight); });
