@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 505,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: il racconto si legge al volo ⚡",
+    descrizione: [
+      "⚡ Ogni momento del racconto ora dice solo il fatto: chi fa cosa a chi, con che arma e come va a finire, in una o due righe.",
+      "😂 Le battute ci sono ancora, ma escono una volta ogni tanto (circa una su quattro, mai due di fila). Chi vince ha sempre la sua.",
+      "⏱️ Una partita dura circa 9 minuti invece di quasi 12."
+    ]
+  },
+  {
     v: 504,
     data: "3 dicembre 2026",
     titolo: "L'Arena: frasi più divertenti 😂",

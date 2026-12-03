@@ -810,7 +810,7 @@
       if (e.k === "ponte") D.V.ponte = true;
       D.pos = e.pos;
       q.push({ k: "ev", e: { k: e.k, a: e.a, v: e.v, m: e.m, p: e.p, p2: e.p2, o: e.o, D: e.D, pos: e.pos, x: { tipo: x.tipo, posti: x.posti, causa: x.causa } },
-        testo: f ? f.testo : "", morti: morti, num: j + 1, tot: vis.length, tipo: tipo, g: g, V: vc() });
+        testo: RAC.conBattuta(D.bat || (D.bat = {}), f), morti: morti, num: j + 1, tot: vis.length, tipo: tipo, g: g, V: vc() });
     });
     if (!P.fine && (tipo === "via" || tipo === "notte")) {
       var cad = D.prima.filter(function (i) { return !P.s[i].vivo; }).sort(function (a, b) { return P.s[a].morto.n - P.s[b].morto.n; });
@@ -821,6 +821,7 @@
       if (tipo === "notte" && D.regali && g % 2 === 1 && D.prima.length >= 3) q.push({ k: "sponsor", g: g, pos: posDi(P), vivi: D.prima.slice(), V: vc() });
     }
     if (P.fine) {
+      // chi vince: la frase intera, col fatto e la battuta (è il finale)
       var w = P.vince, fv = RAC.scegli(I, { k: "vince", a: [w], f: P.f, x: { u: P.s[w].uccisi } }, P, { usate: usate, tono: D.tono });
       var ord = P.s.slice().sort(function (a, b) { if (a.i === w) return -1; if (b.i === w) return 1; return (b.morto ? b.morto.n : 1e9) - (a.morto ? a.morto.n : 1e9); });
       var posti = []; ord.forEach(function (s, k) { posti[s.i] = k + 1; });

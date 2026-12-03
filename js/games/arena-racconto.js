@@ -189,6 +189,21 @@
     return r.charAt(0).toUpperCase() + r.slice(1);
   }
 
+  // ---------------- il fatto e la battuta (3 dic 2026) ----------------
+  // Ogni frase è «fatto ¦ battuta»: il fatto (chi fa cosa a chi e come finisce) esce sempre, la battuta in fondo
+  // circa una volta ogni BATTUTA_UNA_OGNI frasi e mai due volte di fila (il proprietario: «diventa proprio lungo da leggere»).
+  var BATTUTA_UNA_OGNI = 4;
+  function dividi(t) { var i = t.indexOf("¦"); return i < 0 ? [t.trim(), ""] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; }
+  // stato: { b: 1 se l'ultima frase mostrata aveva la battuta } (lo tiene chi tiene la partita); f: quello che dà scegli
+  function conBattuta(stato, f, rnd) {
+    if (!f) return "";
+    if (!f.battuta) { stato.b = 0; return f.fatto; }
+    var p = 1 / Math.max(1, BATTUTA_UNA_OGNI - 1); // dopo una frase senza battuta: così in media una su BATTUTA_UNA_OGNI
+    var si = !stato.b && (rnd || Math.random)() < p;
+    stato.b = si ? 1 : 0;
+    return si ? f.testo : f.fatto;
+  }
+
   // usate: { id: numero dell'ultima volta } (la memoria di chi tiene la partita); rnd: il caso (0-1)
   function scegli(I, e, P, opz) {
     opz = opz || {};
@@ -206,7 +221,8 @@
     });
     if (!scelta) scelta = tutte.slice().sort(function (a, b) { return usate[a.id] - usate[b.id]; })[0]; // tutte già uscite: la più vecchia
     usate.__n = (usate.__n || 0) + 1; usate[scelta.id] = usate.__n;
-    return { id: scelta.id, testo: scrivi(scelta.t, e, P, c) };
+    var pz = dividi(scelta.t), fatto = scrivi(pz[0], e, P, c), battuta = pz[1] ? scrivi(pz[1], e, P, c) : "";
+    return { id: scelta.id, fatto: fatto, battuta: battuta, testo: battuta ? fatto + " " + battuta : fatto };
   }
 
   // gli eventi da raccontare: un regalo per riga, e alla fine chi vince
@@ -215,6 +231,6 @@
     return e.x.lista.map(function (r) { return { k: "regalo", a: [r.a], o: r.o, f: e.f, n: e.n, x: {}, D: r.da }; });
   }
 
-  var API = { POSTO: POSTO, COSA: COSA, GEN_OGG: GEN_OGG, TIPI: TIPI, VALORI: VALORI, NOMI: NOMI, LOTTA: LOTTA, prepara: prepara, leggiChiave: leggiChiave, contesto: contesto, vale: vale, scrivi: scrivi, scegli: scegli, righe: righe, hash: hash };
+  var API = { POSTO: POSTO, COSA: COSA, GEN_OGG: GEN_OGG, TIPI: TIPI, VALORI: VALORI, NOMI: NOMI, LOTTA: LOTTA, prepara: prepara, leggiChiave: leggiChiave, contesto: contesto, vale: vale, scrivi: scrivi, scegli: scegli, righe: righe, hash: hash, dividi: dividi, conBattuta: conBattuta, BATTUTA_UNA_OGNI: BATTUTA_UNA_OGNI };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else radice.SGArenaRacconto = API;
 })(typeof window !== "undefined" ? window : this);
