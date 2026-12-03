@@ -119,6 +119,22 @@
       ".ar-campana{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:14px;font-weight:800;font-size:.86rem;color:#ffd7dc;background:rgba(214,60,74,.2);box-shadow:inset 0 0 0 1px rgba(255,107,120,.5)}",
       ".ar-campana .ar-em{width:18px;height:18px}",
       ".ar-punti{margin-top:auto;flex:none;display:flex;justify-content:center;gap:5px;padding-top:2px}",
+      // ◀ ▶ avanti e indietro tra i momenti (3 dic 2026): in fondo alla scheda; i puntini vanno in mezzo, «Torna al punto» quando si guarda indietro
+      ".ar-giu{position:relative}",
+      ".ar-ev.nav{padding-bottom:52px}",
+      ".ar-ev.nav .ar-punti{position:absolute;left:58px;right:58px;bottom:22px;margin:0;padding:0;flex-wrap:nowrap;overflow:hidden}",
+      ".ar-ev.nav.dietro .ar-punti{visibility:hidden}",
+      ".ar-nav{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:52px;z-index:31;display:flex;align-items:center;justify-content:space-between;padding:0 7px;box-sizing:border-box;pointer-events:none}",
+      ".ar-nav.no{display:none}",
+      ".ar-nv{pointer-events:auto;width:42px;height:42px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.13);background:rgba(13,16,32,.72);color:#f4f5fb;font:inherit;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}",
+      ".ar-nv:disabled{visibility:hidden}",
+      ".ar-nv.via{visibility:hidden}",
+      ".ar-nv-m{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;position:relative}",
+      ".ar-torna{pointer-events:auto;position:relative;border:none;border-radius:999px;padding:9px 15px;background:#e0225a;color:#fff;font:inherit;font-size:.86rem;font-weight:850;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(224,34,90,.35)}",
+      ".ar-nuovo{position:absolute;right:-6px;top:-13px;padding:2px 7px;border-radius:999px;background:#ffc247;color:#0d1020;font-size:.66rem;font-weight:900;line-height:1.3;animation:arNuovo 1.4s ease-in-out infinite}",
+      "@keyframes arNuovo{0%,100%{opacity:1}50%{opacity:.55}}",
+      ".ar-nv-dice{font-size:.78rem;font-weight:750;color:#a6acc8;text-align:center;animation:arEntra .25s ease both}",
+      ".ar-nv-t{position:absolute;left:22px;right:22px;bottom:4px;height:2px;border-radius:1px;background:rgba(255,255,255,.28);transform-origin:left center;transform:scaleX(0)}",
       ".ar-punti i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);transition:width .3s,background .3s}",
       ".ar-punti i.fatto{background:rgba(255,92,138,.55)}.ar-punti i.si{width:18px;background:#ff2e88}",
       ".ar-intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}",
@@ -804,13 +820,14 @@
     var vis = [];
     E.forEach(function (e) { if (e.vis) RAC.righe(e).forEach(function (x) { x.pos = e.pos; vis.push(x); }); });
     vis.forEach(function (e, j) {
-      var f = RAC.scegli(I, e, P, { usate: usate, tono: D.tono }), x = e.x || {};
+      var vivi = e.pos ? e.pos.split("").filter(function (c) { return c !== "9"; }).length : M.vivi(P).length;   // (quanti in gara in quel momento)
+      var f = RAC.scegli(I, e, P, { usate: usate, tono: D.tono, corte: RAC.quotaCorte(vivi) }), x = e.x || {};
       var morti = e.k === "regalo" ? [] : P.s.filter(function (s) { return s.morto && s.morto.n === e.n; }).map(function (s) { return s.i; });
       if (e.k === "speciale" && x.posti && STRETTA[x.tipo] && x.tipo !== "banchetto" && x.tipo !== "bestie") x.posti.forEach(function (p) { if (!D.V.chiusi[p]) D.V.chiusi[p] = x.tipo; });
       if (e.k === "ponte") D.V.ponte = true;
       D.pos = e.pos;
       q.push({ k: "ev", e: { k: e.k, a: e.a, v: e.v, m: e.m, p: e.p, p2: e.p2, o: e.o, D: e.D, pos: e.pos, x: { tipo: x.tipo, posti: x.posti, causa: x.causa } },
-        testo: RAC.conBattuta(D.bat || (D.bat = {}), f), morti: morti, num: j + 1, tot: vis.length, tipo: tipo, g: g, V: vc() });
+        testo: RAC.conBattuta(D.bat || (D.bat = {}), f, null, RAC.quotaBattuta(vivi)), morti: morti, num: j + 1, tot: vis.length, tipo: tipo, g: g, V: vc() });
     });
     if (!P.fine && (tipo === "via" || tipo === "notte")) {
       var cad = D.prima.filter(function (i) { return !P.s[i].vivo; }).sort(function (a, b) { return P.s[a].morto.n - P.s[b].morto.n; });
@@ -1034,7 +1051,10 @@
   // =====================================================================
   //   lo schermo della partita: la mappa sopra, il momento sotto, 📜 Rileggi, la scommessa e i regali
   // =====================================================================
-  // opz: { extra: [tasti in più nella barra], onEsci, onTocca (tocco sulla scheda), onLeggi(aperto), targa, diario (lista da usare) }
+  // I momenti tra cui si va avanti e indietro (◀ ▶, o col dito). Guardando indietro, dopo NAV_TORNA secondi senza toccare si torna al punto.
+  var NAVIGA = { intro: 1, ev: 1, conto: 1, vs: 1 }, NAV_TORNA = 40;
+  // opz: { extra: [tasti in più nella barra], onEsci, onLeggi(aperto), targa, diario (lista da usare),
+  //        nav: { avanti(id): va avanti la partita (null = la manda avanti un altro), cambia(dietro): si guarda indietro sì/no, chi(): chi la manda avanti } }
   function vista(t, S, opz) {
     stile();
     var el = t.el;
@@ -1055,8 +1075,17 @@
     isola.appendChild(el("div", { class: "ar-notte" }));
     isola.appendChild(el("div", { class: "ar-luna", html: em("🌙", 26) }));
     mappa.appendChild(isola);
-    var giu = el("div", { class: "ar-giu" }), ev = el("div", { class: "ar-ev", onclick: function () { if (opz.onTocca) opz.onTocca(); } });
+    var giu = el("div", { class: "ar-giu" }), ev = el("div", { class: "ar-ev", onclick: function () { if (Date.now() - NAV.sw > 500) prossimo(); } });
     giu.appendChild(ev);
+    // ◀ ▶ avanti e indietro tra i momenti già visti; «▶ Torna al punto» = dove è arrivata la partita
+    var NAV = { st: [], i: -1, live: null, nuovo: 0, sw: 0, da: 0, idle: null, dice: null, tm: null };
+    var bInd = el("button", { class: "ar-nv", text: "◀", "aria-label": "Indietro", onclick: function (e) { e.stopPropagation(); indietro(); } });
+    var bAv = el("button", { class: "ar-nv", text: "▶", "aria-label": "Avanti", onclick: function (e) { e.stopPropagation(); prossimo(); } });
+    var bTorna = el("button", { class: "ar-torna", html: "▶ Torna al punto", onclick: function (e) { e.stopPropagation(); torna(); } });
+    var nuovoEl = el("span", { class: "ar-nuovo", text: "Nuovo ▶" });
+    var mid = el("div", { class: "ar-nv-m" }), barT = el("div", { class: "ar-nv-t" });
+    var navEl = el("div", { class: "ar-nav no" }, [bInd, mid, bAv, barT]);
+    giu.appendChild(navEl);
     sc.appendChild(mappa); sc.appendChild(giu);
     s._contenuto.appendChild(sc);
     t.mostra(s);
@@ -1064,7 +1093,7 @@
     // misure: la mappa larga quanto lo schermo, ma lascia alla scheda almeno ~240 px
     function misura() {
       if (!document.body.contains(sc)) return window.removeEventListener("resize", misura);
-      var W = sc.clientWidth || 360, H = sc.clientHeight || 640, k = Math.min(W / 360, Math.max(170, H - 46 - 244 - (opz.targa ? 62 : 0)) / 372, 1.3);
+      var W = sc.clientWidth || 360, H = sc.clientHeight || 640, k = Math.min(W / 360, Math.max(170, H - 46 - 278 - (opz.targa ? 62 : 0)) / 372, 1.3);
       mappa.style.width = Math.round(360 * k) + "px"; mappa.style.height = Math.round(372 * k) + "px";
       isola.style.transform = "scale(" + k + ")";
       if (A.rifai) A.rifai(); else adattaFrase();
@@ -1177,7 +1206,7 @@
       metti(q.pos, []);
       ev.innerHTML = '<div class="ar-intro"><div class="big">' + nomeFase(q.tipo, q.g) + '</div><div class="sotto">' + esc(sotto) + "</div></div>";
     }
-    function mostraEv(q) {
+    function mostraEv(q, zitto) {
       var e = q.e, lr = chiDi(e), tutti = lr[0].concat(lr[1]), morti = q.morti;
       testa(nomeFase(q.tipo, q.g), contaVivi(e.pos));
       mappa.classList.toggle("notte", q.tipo === "notte");
@@ -1186,7 +1215,7 @@
       if (dove && LU[dove] && !/^via_/.test(e.k)) { var tq = "translate(" + LU[dove][0] + "px," + LU[dove][1] + "px)"; qui.style.setProperty("--qt", tq); qui.style.transform = tq; qui.style.setProperty("--zc", ZN[dove].c); qui.classList.add("si"); }
       else qui.classList.remove("si");
       A.rifai = carta; carta();
-      if (morti.length) vibra(morti.length > 1 ? [40, 60, 40] : 35);
+      if (morti.length && !zitto) vibra(morti.length > 1 ? [40, 60, 40] : 35);
       // (se la frase non ci sta nemmeno piccola, le facce si stringono)
       function carta() { for (var k = 0; k < 3; k++) { carta1([1, .8, .62][k]); if (ev.scrollHeight <= ev.clientHeight + 1) break; } }
       function carta1(sc) {
@@ -1240,19 +1269,19 @@
       A.sponsor = schedaAttesa("🪂", "I regali dal cielo", chi.length ? elencoNomi(chi) + (chi.length === 1 ? " sceglie" : " scelgono") + " un regalo per chi è ancora in gara. Arriva al mattino." : "Arrivano i regali per chi è ancora in gara.");
     }
     function viviDiPos(pos) { return pos ? contaVivi(pos) : S.length; }
-    function mostraVs(q) {
+    function mostraVs(q, zitto) {
       A.rifai = null;
       var a = S[q.a], b = S[q.b];
       testa("⚔️ Ultimi due", 2);
       mappa.classList.remove("notte");
       metti(q.pos, []);
       ev.innerHTML = "";
-      var tutto = el("div", { class: "ar-tutto vs", onclick: function () { if (opz.onTocca) opz.onTocca(); }, html:
+      var tutto = el("div", { class: "ar-tutto vs", onclick: function () { if (Date.now() - NAV.sw > 500) prossimo(); }, html:
         '<div class="ar-tit">' + em("🧰", 18) + " Il Forziere · le altre zone sono chiuse</div>" +
         '<div class="ar-vs"><div class="lato">' + facciaHTML(a, 112) + "<b>" + esc(a.nome) + "</b><span>" + squadra(a) + '</span></div><div class="vs">VS</div><div class="lato">' + facciaHTML(b, 112) + "<b>" + esc(b.nome) + "</b><span>" + squadra(b) + "</span></div></div>" +
         '<div class="ar-vince-s">Tutti gli altri sono fuori. Ne resterà uno solo.</div>' });
       sc.appendChild(tutto);
-      vibra([30, 80, 30]);
+      if (!zitto) vibra([30, 80, 30]);
     }
     function squadra(x) { var st = STEMMI[x.cp]; return "<i>" + em(st[0], 16) + " " + esc(st[1]) + "</i><i>" + esc(x.da >= 0 ? "di " + x.di : "del gioco") + "</i>"; }
     function diChi(x) { return x.da >= 0 ? "l'ha portat" + (x.gen === "f" ? "a " : "o ") + x.di : "del gioco"; }
@@ -1382,22 +1411,96 @@
     }
 
     // ---- un momento sullo schermo ----
-    function mostra(q, ex) {
-      ex = ex || {};
+    function disegna(q, ex, zitto) {
       via();
       mettiV(q.V);
       if (q.k === "intro") mostraIntro(q);
-      else if (q.k === "ev") mostraEv(q);
+      else if (q.k === "ev") mostraEv(q, zitto);
       else if (q.k === "conto") mostraConto(q);
-      else if (q.k === "vs") mostraVs(q);
+      else if (q.k === "vs") mostraVs(q, zitto);
       else if (q.k === "sponsor") mostraSponsor(q, ex);
       else if (q.k === "vince") mostraVince(q, ex);
-      registra(q);
     }
+    function mostra(q, ex) {
+      ex = ex || {};
+      var dietro = guardoDietro();
+      NAV.live = q; registra(q);
+      if (NAVIGA[q.k]) {
+        if (!NAV.st.length || NAV.st[NAV.st.length - 1].id !== q.id) { NAV.st.push(q); if (NAV.st.length > 400) NAV.st.shift(); }
+        if (dietro) { NAV.nuovo = 1; return navMostra(); }   // (si sta guardando indietro: solo il segno, mai il momento)
+        NAV.i = NAV.st.length - 1;
+      } else NAV.i = NAV.st.length - 1;   // (i regali e chi vince: sempre sullo schermo, per tutti)
+      NAV.nuovo = 0; NAV.da = Date.now();
+      ev.classList.toggle("nav", !!NAVIGA[q.k]);
+      disegna(q, ex, false);
+      navMostra();
+    }
+    // ---- ◀ ▶ ----
+    function guardoDietro() { return !!NAV.live && NAVIGA[NAV.live.k] && NAV.i >= 0 && NAV.i < NAV.st.length - 1; }
+    function navOk() { return !!NAV.live && NAVIGA[NAV.live.k] && !A.fogli.length && !A.leggi; }
+    function navMostra() {
+      var ok = !!NAV.live && NAVIGA[NAV.live.k], dietro = guardoDietro();
+      navEl.classList.toggle("no", !ok); ev.classList.toggle("nav", ok); ev.classList.toggle("dietro", ok && dietro);
+      if (!ok) { tempo(0); return; }
+      bInd.disabled = NAV.i <= 0;
+      bAv.classList.toggle("via", !dietro && !(opz.nav && opz.nav.avanti));
+      bAv.disabled = false;
+      if (dietro) { if (mid.firstChild !== bTorna) { mid.innerHTML = ""; mid.appendChild(bTorna); } if (NAV.nuovo) { if (nuovoEl.parentNode !== bTorna) bTorna.appendChild(nuovoEl); } else if (nuovoEl.parentNode) bTorna.removeChild(nuovoEl); }
+      else if (mid.firstChild === bTorna) mid.innerHTML = "";
+      barT.style.visibility = dietro ? "hidden" : "";
+      if (dietro !== NAV.eraDietro) { NAV.eraDietro = dietro; if (opz.nav && opz.nav.cambia) opz.nav.cambia(dietro); }
+      clearTimeout(NAV.idle);
+      if (dietro) NAV.idle = setTimeout(function () { if (document.body.contains(sc) && guardoDietro()) torna(); }, NAV_TORNA * 1000);
+    }
+    function vai(i) {
+      NAV.i = Math.max(0, Math.min(NAV.st.length - 1, i));
+      var q = NAV.st[NAV.i];
+      if (NAV.i === NAV.st.length - 1) NAV.nuovo = 0;
+      disegna(q, {}, true);
+      navMostra();
+    }
+    function indietro() { if (!navOk() || NAV.i <= 0) return; vai(NAV.i - 1); }
+    function prossimo() {
+      if (!navOk()) return;
+      if (guardoDietro()) return vai(NAV.i + 1);
+      if (Date.now() - NAV.da < 450) return;   // (un doppio tocco non salta un momento)
+      if (opz.nav && opz.nav.avanti) return opz.nav.avanti(NAV.live.id);
+      dice(opz.nav && opz.nav.chi ? "Va avanti " + opz.nav.chi() : "Va avanti chi tiene la partita");
+    }
+    function torna() { if (!guardoDietro()) return; vai(NAV.st.length - 1); }
+    function dice(tx) {
+      if (guardoDietro()) return;
+      clearTimeout(NAV.tm); mid.innerHTML = ""; mid.appendChild(el("div", { class: "ar-nv-dice", text: tx }));
+      NAV.tm = setTimeout(function () { if (!guardoDietro()) mid.innerHTML = ""; }, 1800);
+    }
+    // online: la barretta del tempo che resta prima che si vada avanti da soli
+    function tempo(ms) {
+      if (NAV.anim) { NAV.anim.cancel(); NAV.anim = null; }
+      if (!ms || !barT.animate) { barT.style.transform = "scaleX(0)"; return; }
+      NAV.anim = barT.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: ms, easing: "linear", fill: "forwards" });
+    }
+    // scorrere col dito: a sinistra avanti, a destra indietro
+    var dito = null;
+    sc.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || !navOk() || (e.target.closest && e.target.closest(".ar-velo,.ar-barra"))) return (dito = null);
+      dito = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
+    });
+    function lascia(e) {
+      if (!document.body.contains(sc)) return window.removeEventListener("pointerup", lascia);
+      var d = dito; dito = null;
+      if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < 1.4 * Math.abs(dy) || Date.now() - d.t > 900) return;
+      NAV.sw = Date.now();
+      if (dx < 0) prossimo(); else indietro();
+    }
+    window.addEventListener("pointerup", lascia);
+    window.addEventListener("pointercancel", function () { dito = null; });
     return {
       sc: sc, A: A, mostra: mostra, punta: punta, dono: dono, caricaDiario: caricaDiario, schedaAttesa: schedaAttesa,
+      tempo: tempo, nav: { indietro: indietro, avanti: prossimo, torna: torna, dietro: guardoDietro, stato: function () { return { i: NAV.i, n: NAV.st.length, nuovo: NAV.nuovo, live: NAV.live && NAV.live.id, vedo: NAV.st[NAV.i] && NAV.st[NAV.i].id }; } },
       // prima del via: le coppie sulle pedane, la mappa di giorno
-      pedane: function () { via(); A.rifai = null; qui.classList.remove("si"); mappa.classList.remove("notte"); metti(null, []); testa(em("🎯", 20) + " Scommessa", S.length, true); },
+      pedane: function () { via(); NAV.live = null; navMostra(); A.rifai = null; qui.classList.remove("si"); mappa.classList.remove("notte"); metti(null, []); testa(em("🎯", 20) + " Scommessa", S.length, true); },
       sponsorConto: function () { return A.sponsor; },
       foglioAperto: function () { return A.fogli.length > 0; },
       chiudiFogli: function () { A.fogli.slice().forEach(function (f) { f.chiudi(); }); }
@@ -1411,16 +1514,18 @@
   function partita(t, C) {
     var imp = t.impostazioni || {}, S = sfidantiDa(C), gioc = giocDa(C), I = indice(), usate = caricaUsate();
     var D = nuovoRegista(S, { tono: imp.tono, regali: imp.regali !== "no" });
-    var G = { pausa: false, tm: null, q: null, fine: false, leggo: false, foglio: false, punte: [] };
+    var G = { pausa: false, tm: null, q: null, fine: false, leggo: false, foglio: false, dietro: false, punte: [] };
     var bPausa = t.el("button", { class: "ar-tondo", text: "⏸", "aria-label": "pausa", onclick: function () { pausa(!G.pausa); } });
     function pausa(si) { G.pausa = si; bPausa.textContent = si ? "▶" : "⏸"; if (!si) programma(1200); else clearTimeout(G.tm); }
     var Vi = vista(t, S, {
       extra: [bPausa],
       onEsci: function () { pausa(true); t.conferma("Uscire dall'Arena?", "La partita finisce qui.", "Esci", function () { salvaUsate(usate); t.esci(); }); },
-      onTocca: function () { if (!G.fine && !G.foglio) avanti(); },
-      onLeggi: function (aperto) { G.leggo = aperto; if (aperto) clearTimeout(G.tm); else programma(900); }
+      onLeggi: function (aperto) { G.leggo = aperto; if (aperto) clearTimeout(G.tm); else programma(900); },
+      // ◀ ▶: chi ha il telefono va avanti (o col dito); guardando indietro la partita aspetta, e riparte quando si torna al punto
+      nav: { avanti: function () { if (!G.fine && !G.foglio) avanti(); },
+        cambia: function (dietro) { G.dietro = dietro; if (dietro) clearTimeout(G.tm); else programma(G.q ? G.q.ms : 2500); } }
     });
-    function programma(ms) { clearTimeout(G.tm); if (G.pausa || G.fine || G.leggo || G.foglio) return; G.tm = setTimeout(function () { if (!document.body.contains(Vi.sc)) return; avanti(); }, ms); }
+    function programma(ms) { clearTimeout(G.tm); if (G.pausa || G.fine || G.leggo || G.foglio || G.dietro) return; G.tm = setTimeout(function () { if (!document.body.contains(Vi.sc)) return; avanti(); }, ms); }
     function avanti() {
       clearTimeout(G.tm);
       if (G.fine || G.foglio || !document.body.contains(Vi.sc)) return;
@@ -1481,6 +1586,10 @@
   //   4 · ONLINE: ognuno dal suo telefono (dal modello del gioco online: ripresa, host di riserva, chi guarda)
   // =====================================================================
   var MIN = 2, MAX = 12, RESPIRO = 5, T_COPPIE = 150, T_PUNTA = 25, T_DONO = 20, T_VINCE = 20;
+  // Online va avanti chi tiene la partita (▶ o col dito). Se non tocca, il momento resta FERMO_X volte il tempo per leggerlo,
+  // tra FERMO_MIN e FERMO_MAX secondi, poi si va avanti da soli (nessuna schermata resta ferma).
+  var FERMO_X = 1.7, FERMO_MIN = 9, FERMO_MAX = 18;
+  function fermo(ms) { return Math.round(Math.min(FERMO_MAX * 1000, Math.max(FERMO_MIN * 1000, ms * FERMO_X))); }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   // quello che questo telefono sa della partita (le coppie, gli sfidanti con le foto, il diario): per gid, uguale su tutti
   var ON = { gid: null };
@@ -1643,8 +1752,8 @@
         H.dono = { chi: chi, fatti: [] }; q.ms = T_DONO * 1000;
       }
       if (q.k === "vince") { q.ms = T_VINCE * 1000; salvaUsate(usate); if (H.punta) q.presi = H.punte.filter(function (p) { return p.i === q.w; }).map(function (p) { return p.nome; }); }
-      var dur = q.ms / ((window.__ARENA_PROVA || {}).veloce || 1);   // (solo le prove corrono più in fretta)
-      H.item = q; H.scade = Date.now() + dur;
+      var dur = (NAVIGA[q.k] ? fermo(q.ms) : q.ms) / ((window.__ARENA_PROVA || {}).veloce || 1);   // (solo le prove corrono più in fretta)
+      H.item = q; H.scade = Date.now() + dur; H.da = Date.now();
       if (q.k === "intro") t.aCheSiamo((q.tipo === "via" ? "Il via" : (q.tipo === "giorno" ? "Giorno " : "Notte ") + q.g) + " · in gara " + q.n);
       bd();
       to = setTimeout(q.k === "vince" ? fine : passo, dur);
@@ -1689,7 +1798,7 @@
         guarda: H.guarda.map(function (x) { return { id: x.id, nome: x.nome }; }) };
       if (H.fase === "coppie") { v.cv = H.cv; v.pronti = H.pronti; }
       if (H.fase === "punta") v.puntati = H.punte.map(function (x) { return x.k; });
-      if (H.fase === "gioco") { v.item = H.item; v.dono = H.dono; }
+      if (H.fase === "gioco") { v.item = H.item; v.dono = H.dono; v.rm = Math.max(0, H.scade - Date.now()); }
       if (H.fase === "fine") { v.cl = H.cl; v.vq = H.vq || null; }
       return v;
     }
@@ -1710,6 +1819,8 @@
       coppie: function (ui) { uiC = ui; },
       onComincia: comincia, onNuova: nuova,
       onAvanti: function () { if (H.fase === "gioco" && H.item && H.item.k === "vince") fine(); },
+      // ▶ di chi tiene la partita: il momento dopo, per tutti (id = il momento che vede: un tocco vecchio non salta niente)
+      onPasso: function (id) { if (H.fase === "gioco" && H.item && H.item.id === id && NAVIGA[H.item.k] && Date.now() - (H.da || 0) > 600) passo(); },
       onSlot: function (i, k) { if (H.fase === "coppie") cambiato(i, k); },
       onVia: inizia,
       onPunta: function (i) { punta(IO, i); },
@@ -1821,10 +1932,12 @@
     if (!o.S) { cb.chiedi("sf"); return attesaOn(t, o, "🏟️ Arrivano gli sfidanti…"); }
     if (!o.vi || !document.body.contains(o.vi.sc)) {
       if (!cb.sonoHost && !o.diario.length) cb.chiedi("dr");
-      o.vi = vista(t, o.S, { onEsci: cb.onEsci, targa: !!t.guarda && !t.eliminazione, diario: o.diario });
+      o.vi = vista(t, o.S, { onEsci: cb.onEsci, targa: !!t.guarda && !t.eliminazione, diario: o.diario,
+        nav: { avanti: cb.onPasso ? function (id) { cb.onPasso(id); } : null,
+          chi: function () { var v = o.vm, p = v && v.players.filter(function (x) { return x.id === v.tiene; })[0]; return p ? p.nome : "chi tiene la partita"; } } });
       o.n = -1; o.kp = null;
     }
-    var vi = o.vi;
+    var vi = o.vi; o.vm = vm;
     if (vm.fase === "punta") {
       var chi = vm.players.filter(function (p) { return !p.via; }).length + (vm.guarda || []).length, n = (vm.puntati || []).length;
       var ho = (vm.puntati || []).indexOf(cb.myId) >= 0, posso = !t.guarda && (gioco || guardo);
@@ -1856,6 +1969,7 @@
           };
         }
         vi.mostra(q, ex);
+        vi.tempo(NAVIGA[q.k] ? Math.max(0, +vm.rm || 0) : 0);
         if (q.k === "sponsor") { var cx = vi.sponsorConto(); if (cx) { cx.appendChild(t.el("span", { class: "ar-cx-n" })); cx.appendChild(t.el("span", { class: "ar-cx-c" })); t.contoAvanti(cx.lastChild, vm.resta || T_DONO, null, "sp|" + vm.gid + "|" + q.id + "|" + (vm.rip || 0), "Arrivano tra "); } }
       }
       if (q.k === "sponsor" && vm.dono) {
