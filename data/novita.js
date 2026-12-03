@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 503,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: la foto da Google 🌐",
+    descrizione: [
+      "🌐 Quando fai uno sfidante, «Su Google» apre Google Immagini col suo nome: tieni premuta la foto che ti piace, scegli «Copia immagine», torna nell'app e tocca «📋 Incolla la foto»."
+    ]
+  },
+  {
     v: 502,
     data: "3 dicembre 2026",
     titolo: "Gioco nuovo: L'Arena 🏟️",
