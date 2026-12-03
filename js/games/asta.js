@@ -2649,15 +2649,23 @@
   // i 150 KB); null = lo stadio disegnato di sempre (js/asta-stadio-arte.js). Il file si scarica solo quando si apre lo stadio: finché non è
   // arrivato (o se non arriva) resta il disegno, poi prende il suo posto una volta sola; dopo, subito il file.
   var STADIO_IMG = null, STADIO_OK = false, STADIO_VA = null;
+  // STADIO_TAGLIO = quanto cielo si taglia in alto (0 = l'immagine intera, coperta come sempre): l'immagine si ingrandisce e resta appoggiata in basso,
+  // così la fascia della tribuna sale nella striscia tra il maxischermo e i campetti. Per le foto: window.__stadioTaglio.
+  var STADIO_TAGLIO = 0;
+  function fondoStadio(s) {
+    s.style.backgroundImage = "url(\"" + STADIO_IMG + "\")";
+    var tg = window.__stadioTaglio != null ? window.__stadioTaglio : STADIO_TAGLIO;
+    if (tg > 0) { s.style.backgroundSize = "auto " + (100 / (1 - tg)).toFixed(1) + "%"; s.style.backgroundPosition = "center bottom"; }
+  }
   function mettiStadio(sfondo) {
-    if (STADIO_IMG && STADIO_OK) { sfondo.style.backgroundImage = "url(\"" + STADIO_IMG + "\")"; return; }
+    if (STADIO_IMG && STADIO_OK) { fondoStadio(sfondo); return; }
     var quadro = arte("stadio", "");
     if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
     if (!STADIO_IMG) return;
     (STADIO_VA = STADIO_VA || []).push(sfondo);
     if (STADIO_VA.length > 1) return;   // (sta già arrivando)
     var im = new Image();
-    im.onload = function () { STADIO_OK = true; (STADIO_VA || []).forEach(function (s) { if (document.body.contains(s)) s.style.backgroundImage = "url(\"" + STADIO_IMG + "\")"; }); STADIO_VA = null; };
+    im.onload = function () { STADIO_OK = true; (STADIO_VA || []).forEach(function (s) { if (document.body.contains(s)) fondoStadio(s); }); STADIO_VA = null; };
     im.onerror = function () { STADIO_VA = null; };   // (non arriva: resta il disegno; ci riprova la prossima volta)
     im.src = STADIO_IMG;
   }
