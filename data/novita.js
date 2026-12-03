@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 509,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: avanti e indietro nel racconto ◀ ▶",
+    descrizione: [
+      "◀ ▶ Sotto ogni momento ci sono i tasti per andare avanti e tornare indietro, e si può anche scorrere col dito: a sinistra avanti, a destra indietro. Con «▶ Torna al punto» si torna dove è arrivata la partita.",
+      "👑 Online va avanti chi tiene la partita, per tutti nello stesso momento: nessuno legge una notizia prima degli altri. Ognuno può tornare indietro sul suo telefono quanto vuole; se intanto la partita va avanti compare «Nuovo ▶». Se chi tiene la partita non tocca per un po', si va avanti da soli.",
+      "⚡ All'inizio, quando sono in tanti in gara, i momenti sono più corti e quasi senza battute; man mano che restano in pochi le battute tornano sempre più spesso."
+    ]
+  },
+  {
     v: 508,
     data: "3 dicembre 2026",
     titolo: "Mini Asta: niente più battute del banditore 🤐",
