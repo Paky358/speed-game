@@ -70,7 +70,7 @@
     var g = await caricaGioco("asta.js");
     var r0 = g.riassunto({ tema: (window.SG_ASTA_TEMI || [])[0].id, crediti: 15 }), r1 = g.riassunto({ crediti: 20, maledetta: true }), r2 = g.riassunto({ formato: "fanta", maledetta: true });
     if (/🧨/.test(r0) || !/🧨 carta maledetta/.test(r1) || /🧨/.test(r2)) no("riassunti: «" + r0 + "» / «" + r1 + "» / «" + r2 + "»");
-    if (!g.regole.some(function (s) { return /carta maledetta/.test(s) && /−0,5 ⭐/.test(s) && /primo che se la prende/.test(s); })) no("le regole non spiegano la carta maledetta");
+    if (!g.regole.some(function (s) { return /carta maledetta/.test(s) && /(−0,5 ⭐|attira gli zombie)/.test(s) && /primo che se la prende/.test(s); })) no("le regole non spiegano la carta maledetta");
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = {};

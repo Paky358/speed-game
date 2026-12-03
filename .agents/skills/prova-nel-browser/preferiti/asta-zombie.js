@@ -9,7 +9,9 @@
 //     gli ospiti non hanno ▶ che manda avanti, Giulia ricarica e ritrova il racconto al passo giusto, ▶ dell'host va avanti
 //     per tutti; nella foto il racconto solo durante il racconto; poi la classifica uguale per tutti.
 // zb3 Online in 3: chi tiene la partita sparisce a metà racconto: il vice lo porta avanti dal passo dove era, fino alla classifica.
-// zb4 Gli altri temi restano col voto (la passerella), stesso telefono.
+// zb4 Gli altri temi restano col voto (la passerella), stesso telefono (le prove li vedono tutti: w.__astaTuttiTemi, vedi la spia).
+// zb5 Un tema alla volta (3 dic 2026): chi gioca vede solo Zombie. Nel ⚙️ niente scelta del tema, il riassunto dice Zombie, una regola
+//     ricordata col tema della pizza (o un link vecchio) gioca Zombie, sullo stesso telefono e online; IL PAPPONE vede ancora tutti i temi.
 // Uso: await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-zombie.js"); await COPIONE.prova("zb1")
 // =========================================================================================================================
 (function () {
@@ -311,6 +313,69 @@
   } });
 
   // ===================================================================== zb4
+  // ===================================================================== zb5
+  COPIONE.aggiungi("zb5", { nome: "🧟 Un tema alla volta: per tutti solo Zombie (niente scelta del tema, la regola vecchia della pizza gioca Zombie), IL PAPPONE li vede tutti", fai: async function () {
+    var x = [], IMPP = { formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false };
+    function chipTemi(w) {   // i temi che si possono scegliere nel ⚙️ (le chip coi nomi dei temi)
+      var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
+      return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); }).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); });
+    }
+    async function alleRegole(w, nomi) {   // la tessera, «Su questo telefono», i nomi, «Avanti ▶»: le regole (crediti, round, tema)
+      var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
+      tess.click(); await W.dorme(400);
+      if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("non c'è «Su questo telefono»");
+      if (!await W.aspetta(function () { return q(w, ".sala-riga input") && (w.SG_ASTA_TEMI || []).length; }, 4000)) no("la sala dell'Asta non si apre");
+      while (qa(w, ".sala-riga input").length < nomi.length) { if (!W.clicca(w, /Aggiungi giocatore/)) break; await W.dorme(80); }
+      qa(w, ".sala-riga input").forEach(function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new w.Event("input", { bubbles: true })); });
+      await W.dorme(150);
+      var av = qa(w, ".schermata .piede button").filter(function (x) { return /Avanti/.test(x.textContent) && !x.disabled; })[0];
+      if (!av) no("nella sala non c'è «Avanti ▶»"); av.click();
+      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(w)); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
+      await W.dorme(200);
+    }
+    // 1) Paky (non è IL PAPPONE), stesso telefono, con la regola ricordata della pizza
+    var P = await W.apriTel("Paky", { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMPP; w.__astaZombieSeme = 4242; } });
+    senzaAnimazioni(P);
+    var nomi = ["Paky", "Giulia", "Luca"];
+    await alleRegole(P, nomi);
+    if ((P.SG_ASTA_TEMI || []).length < 2) no("le prove non hanno caricato gli altri temi (" + (P.SG_ASTA_TEMI || []).length + ")");
+    var ch = chipTemi(P); if (ch.length) no("nel ⚙️ di Paky c'è ancora la scelta del tema: " + ch.join(", "));
+    if (/\bTema\b/.test(T(P))) no("nel ⚙️ di Paky c'è ancora la riga del tema: «" + T(P).replace(/\s+/g, " ").slice(0, 160) + "»");
+    var ga = P.__giochiAsta && P.__giochiAsta.asta; if (!ga) no("non trovo la registrazione dell'Asta sul telefono");
+    var ri = ga.riassunto(IMPP); if (!/^🧟 Sopravvivenza Zombie · 15 crediti/.test(ri) || /Temi classici/.test(ri)) no("il riassunto con la regola vecchia della pizza: «" + ri + "»");
+    if (!/zombie/i.test(ga.descrizione) || /voteranno/.test(ga.descrizione)) no("la descrizione parla ancora del voto: «" + ga.descrizione + "»");
+    var reg = ga.regole.join(" "); if (/passerella|da 1 a 5 ⭐|Nel tema Sopravvivenza/.test(reg) || !/racconto di sopravvivenza/.test(reg)) no("le regole parlano ancora del voto o degli altri temi");
+    x.push("⚙️ senza scelta del tema; «" + ri.slice(0, 50) + "…»");
+    for (var k = 0; k < 10 && !P.__t; k++) {
+      await W.dorme(300); if (P.__t) break;
+      var b = qa(P, ".schermata .piede button").filter(function (x) { return /Avanti|Comincia|Gioca|Inizia|Via|▶/.test(x.textContent) && !x.disabled; })[0];
+      if (b) b.click();
+    }
+    if (!await W.aspetta(function () { return P.__t; }, 3000)) no("l'Asta non parte");
+    if (P.__t.impostazioni.tema !== "pizza") no("la prova non ha messo la regola della pizza (" + P.__t.impostazioni.tema + ")");
+    if (!await W.aspetta(function () { return /L'Arma/.test(T(P)); }, 8000)) no("con la regola della pizza non si gioca Zombie: «" + T(P).replace(/\s+/g, " ").slice(0, 160) + "»");
+    x.push("stesso telefono: si gioca Zombie (L'Arma)");
+    // 2) online, con la regola ricordata della pizza: la stanza gioca Zombie e la foto ha solo Zombie
+    P = await W.apriTel("Paky", { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMPP; w.__astaZombieSeme = 777; } });
+    senzaAnimazioni(P);
+    var C = await W.apriStanza(P, "L'Asta");
+    await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra");
+    var temiFoto = (vm(C).temi || []).map(function (t) { return t.id; }).join(",");
+    if (temiFoto !== "zombie") no("nella foto della stanza ci sono i temi: " + temiFoto);
+    W.clicca(P, /Comincia/);
+    if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
+    if (vm(C).temaId !== "zombie") no("online con la regola della pizza si gioca «" + vm(C).temaId + "»");
+    x.push("online: si gioca Zombie, nella foto solo Zombie");
+    // 3) IL PAPPONE vede ancora tutti i temi
+    var K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true });
+    senzaAnimazioni(K);
+    await alleRegole(K, ["IL PAPPONE", "Giulia"]);
+    var chK = chipTemi(K); if (chK.length < 2) no("IL PAPPONE non vede la scelta dei temi (" + chK.length + "; è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ", temi " + (K.SG_ASTA_TEMI || []).length + ", chip " + qa(K, ".cat-chip").length + ": «" + T(K).replace(/\s+/g, " ").slice(0, 200) + "»)");
+    x.push("IL PAPPONE: " + chK.length + " temi da scegliere");
+    return x.join(" · ");
+  } });
+
   COPIONE.aggiungi("zb4", { nome: "🧟 Gli altri temi restano col voto (passerella), stesso telefono", fai: async function () {
     var P = await apriLocale({ formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false }, ["Paky", "Giulia", "Luca"]);
     if (!await astaLocale(P)) no("l'asta della pizza non arriva alla fine");

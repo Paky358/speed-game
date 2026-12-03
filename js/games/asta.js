@@ -1818,14 +1818,13 @@
   // lo stesso (la foto dell'host dice il formato)
   var REGOLE_TEMI = [
       "Un solo telefono <b>appoggiato al tavolo</b>: tutti vedono le carte e ognuno tocca il proprio tasto.",
-      "Si giocano <b>4 round</b> a tema. In ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
+      "Si costruisce il kit per <b>sopravvivere agli zombie</b>: <b>4 round</b>, 🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto e 🤝 il compagno. In ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
       "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo avatar).",
       "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo il vincitore.</b> Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
-      "Alla fine esce la <b>carta-scenario</b> (per esempio «Gli zombie sfondano la porta: chi arriva vivo a domani?»): poi i kit sfilano in <b>passerella</b>, uno alla volta in grande, e tutti gli altri gli danno <b>da 1 a 5 ⭐</b> (al proprio kit no). Vince la <b>media più alta</b>; a pari media il kit che <b>vale di più</b> (le fasce svelate: A 3, B 2, C 1), poi chi ha <b>più crediti avanzati</b>.",
-      "<b>🧟 Nel tema Sopravvivenza Zombie</b> niente voto: alla fine c'è il <b>racconto di sopravvivenza</b>. Giorni e notti, a ogni fase un'emergenza mette alla prova un pezzo del kit (🔪 arma, 🏠 rifugio, 🚗 trasporto, 🤝 compagno): chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. <b>Vince l'ultimo che resta in piedi</b>; la 🧨 carta maledetta attira gli zombie.",
-      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel voto finale chi ce l'ha perde <b>mezza stella</b> (🧨 −0,5 ⭐).",
+      "<b>🧟 Alla fine il racconto di sopravvivenza</b>: giorni e notti, a ogni fase un'emergenza mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma. <b>Vince l'ultimo che resta in piedi.</b>",
+      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b>.",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
@@ -1843,12 +1842,25 @@
       "<b>🏆 3 giornate</b> (si sceglie nel ⚙️): le stesse rose giocano tre giornate di fila, ognuna con partite sorteggiate da capo. Le prime due si vedono <b>veloci</b> (solo i momenti dei vostri calciatori), con la classifica dopo ognuna; la terza si gioca <b>intera</b>, partendo dai punti delle prime due. Vince chi fa <b>più fantapunti sommati</b>.",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto della tua rosa nel gruppo."
   ];
+  // 🧟 UN TEMA ALLA VOLTA (3 dic 2026, il proprietario: «conviene far sparire gli altri argomenti dell'asta e farne uno alla volta fatto
+  // benissimo come abbiamo fatto questo»): si vedono solo i temi di TEMI_VISIBILI (null = tutti, come prima). Gli altri restano nel codice
+  // e nei dati: IL PAPPONE li vede ancora per provarli (TEMI_AL_PROPRIETARIO). Una regola ricordata, la saletta ripresa o un link vecchio
+  // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
+  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi)
+  var TEMI_VISIBILI = ["zombie"], TEMI_AL_PROPRIETARIO = true;
+  function temiVisibili() {
+    var tt = window.SG_ASTA_TEMI || [];
+    if (!TEMI_VISIBILI || window.__astaTuttiTemi || (TEMI_AL_PROPRIETARIO && eIlProprietario())) return tt;
+    var v = tt.filter(function (x) { return TEMI_VISIBILI.indexOf(x.id) >= 0; });
+    return v.length ? v : tt;
+  }
+  function temaVisibile(id) { var v = temiVisibili(); return v.filter(function (x) { return x.id === id; })[0] || v[0] || null; }
   function giocoAsta(f) { return {
     id: f === "fanta" ? "astafanta" : "asta",
     nome: f === "fanta" ? "Mini Asta del Fanta" : "L'Asta",
     icona: f === "fanta" ? "⚽" : "🔨",
     descrizione: f === "fanta" ? "Compra all'asta 5 calciatori veri di Serie A, poi gioca la giornata: vince chi fa più fantapunti."
-      : "Compra all'asta le carte migliori e costruisci il kit che gli altri voteranno.",
+      : "Compra all'asta il kit per sopravvivere agli zombie: vince l'ultimo che resta in piedi.",
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca la sua faccina" : "Vi passate il telefono per rilanciare", amici: true }],
@@ -1871,8 +1883,8 @@
         for (var ci = 0; rr.length > 90 && ci < corte.length; ci++) { rf = rf.map(function (x) { return x === corte[ci][0] ? corte[ci][1] : x; }).filter(Boolean); rr = rf.join(" · "); }
         return rr;
       }
-      var temi = window.SG_ASTA_TEMI || [], tm = temi.filter(function (x) { return x.id === imp.tema; })[0] || temi[0];
-      return "🎁 Temi classici" + (tm ? " · " + tm.icona + " " + tm.nome : "") + " · " + (imp.crediti || 15) + " crediti" +
+      var tm = temaVisibile(imp.tema);   // (🧟 un tema alla volta: il nome del tema al posto di «Temi classici»)
+      return (tm ? tm.icona + " " + tm.nome : "🎁 Temi classici") + " · " + (imp.crediti || 15) + " crediti" +
         (imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
     },
     difficolta: 3,   // Difficile — vale di più nel torneo (1 facile, 2 media, 3 difficile)
@@ -1950,7 +1962,7 @@
       box.appendChild(wrapCrediti);
 
       // --- Tema (solo Temi classici) ---
-      var temi = window.SG_ASTA_TEMI || [];
+      var temi = temiVisibili();   // (🧟 un tema alla volta: con un tema solo niente scelta, si gioca quello)
       dove.tema = temi.length ? temi[0].id : null;
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
@@ -1964,8 +1976,6 @@
           g.appendChild(chip);
         });
         wrapTema.appendChild(g);
-      } else if (temi.length === 1) {
-        wrapTema.appendChild(el("div", { class: "link-avviso", text: "Tema: " + temi[0].icona + " " + temi[0].nome + " — " + temi[0].sottotitolo }));
       }
       box.appendChild(wrapTema);
 
@@ -2250,10 +2260,8 @@
           return avviaFanta(t);
         });
       }
-      var temi = window.SG_ASTA_TEMI || [];
-      if (!temi.length) return niente(t, "Mancano le carte del gioco.");
-      var idT = (t.impostazioni && t.impostazioni.tema) || temi[0].id;
-      var tema = temi.filter(function (x) { return x.id === idT; })[0] || temi[0];
+      var tema = temaVisibile(t.impostazioni && t.impostazioni.tema);   // (🧟 un tema nascosto, da una regola ricordata o da un link vecchio: il primo visibile)
+      if (!tema) return niente(t, "Mancano le carte del gioco.");
       var crediti = (t.impostazioni && t.impostazioni.crediti) || 15;
       if (t.impostazioni && t.impostazioni.modo === "online") return hostAsta(t, tema, crediti);
 
@@ -10887,7 +10895,7 @@
     return {
       fase: st.fase, codice: st.codice, sessione: st.sessione, formato: "temi",
       temaNome: st.tema.nome, temaIcona: st.tema.icona, temaId: st.tema.id,
-      temi: (window.SG_ASTA_TEMI || []).map(function (x) { return { id: x.id, nome: x.nome, icona: x.icona }; }),
+      temi: temiVisibili().map(function (x) { return { id: x.id, nome: x.nome, icona: x.icona }; }),
       roundIdx: st.roundIdx, roundNome: r.nome, roundIcona: r.icona, totRound: TOT_ROUND,
       rounds: (st.tema.round || []).map(function (x) { return { nome: x.nome, icona: x.icona }; }),
       tipi: st.tipi.slice(), tipo: tipoDi(st.tipi, st.roundIdx), budget: st.crediti,   // 🎭 i round diversi; i crediti di partenza (per il banditore)
@@ -11069,7 +11077,7 @@
     var R0 = prendiRipresa(t, "temi"), ripresa = !!R0, attesi = {}, tAttesi = null;
     if (ripresa) {
       ripristina(st, R0);
-      st.tema = (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] || st.tema;
+      st.tema = (st.iniziata ? (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] : temaVisibile(R0.temaId)) || st.tema;   // (🧟 in saletta un tema nascosto diventa quello visibile; una partita già cominciata finisce col suo)
       st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via) attesi[g.id] = 1; });
     }
     var TM = timerHost(st, function () { return !cb._uscito && !st.morto; });
@@ -11078,8 +11086,7 @@
     t.onRegole = function (im) {
       if (st.iniziata) return;
       if (formatoDi(t, im) === "fanta") { st.morto = true; TM.smetti(); return avviaAsta(t); }
-      var temi = window.SG_ASTA_TEMI || [];
-      st.tema = temi.filter(function (x) { return x.id === im.tema; })[0] || st.tema;
+      st.tema = temaVisibile(im.tema) || st.tema;
       st.crediti = im.crediti || 15;
       st.maledetta = !!im.maledetta;
       st.tipi = tipiPartita(im);
@@ -11482,7 +11489,7 @@
 
     function scegliTema(idx) {  // l'host cambia argomento in lobby
       if (st.iniziata) return;
-      var temi = window.SG_ASTA_TEMI || [];
+      var temi = temiVisibili();
       if (temi[idx]) { st.tema = temi[idx]; bd(); }
     }
     function nuovaInLobby() {   // "Nuova partita": tutti tornano in lobby, stessi giocatori
@@ -11987,7 +11994,7 @@
     // i tasti di fine uguali per tutti (Rivincita, Cambia gioco, Ci sto…) li mette il core; se no quelli di sempre
     else if (t.tastiFine && t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { /* fatto dal core */ }
     else if (cb.sonoHost) {
-      s._piede.appendChild(el("button", { class: "btn btn-primario", text: vm.formato === "fanta" ? "🔄 Nuova partita" : "🔄 Nuova partita (cambia argomento)", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }));
+      s._piede.appendChild(el("button", { class: "btn btn-primario", text: vm.formato === "fanta" || (vm.temi || []).length < 2 ? "🔄 Nuova partita" : "🔄 Nuova partita (cambia argomento)", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }));
       s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     } else {
       s._piede.appendChild(el("p", { class: "as-msg", text: "In attesa dell'host per un'altra partita…" }));

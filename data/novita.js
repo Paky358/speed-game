@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 512,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: un argomento alla volta, fatto benissimo 🧟",
+    descrizione: [
+      "🧟 L'Asta ora ha un argomento solo: Sopravvivenza Zombie. Gli altri argomenti spariscono per un po': li rifaremo uno alla volta, con la stessa cura, e torneranno quando saranno pronti.",
+      "⚡ Una scelta in meno: nelle regole non c'è più da scegliere l'argomento.",
+      "🔁 Se avevate giocato con un altro argomento, la prossima partita è comunque a Sopravvivenza Zombie: non si rompe niente."
+    ]
+  },
+  {
     v: 511,
     data: "3 dicembre 2026",
     titolo: "Sopravvivenza Zombie: il racconto si legge con calma 🎒",

@@ -45,12 +45,14 @@
     W.preparaFinestra = function (w, nome, opz) {
       W.__prepPA(w, nome, opz);
       if (!opz || !opz.pa) return;
+      if (!opz.soloVisibili) w.__astaTuttiTemi = true;   // 🧟 (3 dic 2026) le prove giocano anche i temi nascosti (un tema alla volta); soloVisibili: come chi gioca davvero
       var d = Object.getOwnPropertyDescriptor(w, "SG");
       Object.defineProperty(w, "SG", { configurable: true, get: d.get, set: function (v) {
         d.set(v);
         var reg = v.registra;
         v.registra = function (g) {
           if (g && (g.id === "asta" || g.id === "astafanta")) {   // (dal 29 ott 2026 la Mini Asta Fantacalcio è un gioco a sé, con lo stesso motore)
+            (w.__giochiAsta = w.__giochiAsta || {})[g.id] = g;   // (le registrazioni, per le prove che leggono il riassunto sul telefono)
             var av = g.avvia;
             g.avvia = function (t) {
               w.__t = t;
@@ -144,7 +146,7 @@
     var r0 = g.riassunto({ crediti: 15 }), r1 = g.riassunto({ crediti: 15, round: "normali" }), r2 = g.riassunto({ formato: "fanta" });
     if (!/🎭 round ✉️ 📦 🎁/.test(r0) || !/🔨 round tutti normali/.test(r1) || !/^⚽ 20 crediti · rosa da 5/.test(r2)) no("riassunti: «" + r0 + "» / «" + r1 + "» / «" + r2 + "»");
     var reg = g.regole.join(" ");
-    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /carta-scenario/, /rialzare da solo/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
+    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /racconto di sopravvivenza/, /rialzare da solo/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = {};
