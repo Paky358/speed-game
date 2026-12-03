@@ -81,6 +81,10 @@
       ".zb-chi .zb-o{width:60px;height:60px;font-size:1.95rem;}",
       ".zb-chi .zb-o svg{width:60%;height:60%;}",
       ".zb-chi .zb-con{font-size:1.2rem;color:var(--o-tenue);}",
+      // 🙈 (3 dic 2026 notte) il duello: tutti e due, ognuno col suo oggetto, nell'ordine del racconto (mai prima chi vince)
+      ".zb-chi.duo{gap:8px;}.zb-chi.duo .zb-g,.zb-chi.duo .zb-o{width:48px;height:48px;font-size:1.6rem;}.zb-chi.duo .zb-con{font-size:1rem;}",
+      // 🙈 l'esito (e la riga della riserva) compaiono DOPO che si è cominciata a leggere la frase: l'occhio non li vede prima (--poi dalla lunghezza)
+      ".zb-poi{animation:zbPoi .45s ease-out both;animation-delay:var(--poi,1.4s);}@keyframes zbPoi{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:none;}}",
       ".zb-ogg{margin-top:-4px;text-align:center;font-size:.8rem;font-weight:800;color:var(--o-tenue);}",
       ".zb-frase{font-size:1.14rem;line-height:1.35;font-weight:600;min-height:3.9em;}",
       ".zb-frase b{font-weight:900;color:#fff;}",
@@ -132,6 +136,7 @@
       var m = r.momenti[j];
       if (S[0].ogg && m.cambi) m.cambi.forEach(function (c) { var x = S[c.chi]; if (!x) return; x.ogg[c.posto] = c.ora || null; if (c.via) x.via[c.posto] = c.via; x.ris[c.posto] = c.ris || []; });
       if (m.k === "fine" && m.elic) m.elic.forEach(function (q) { if (S[q]) S[q].fuori = true; });   // (all'alba chi resta a terra è fuori)
+      if (m.k === "duel" && m.fase === "scaletta" && S[m.altro]) S[m.altro].fuori = true;   // (giù dalla scaletta: è fuori, lo si vede alla slide dopo)
       if (m.k !== "m") continue;
       var s = S[m.chi];
       if (m.fuori) s.fuori = true;
@@ -270,6 +275,8 @@
     var passi = passiDi(r), tot = passi.length, NV = { i: 0, live: 0, nuovo: 0, da: Date.now(), tm: null, misura: "" };
     function guardoDietro() { return NV.i < NV.live; }
     // la carta del momento (anche per misurare la più alta: misura())
+    // 🙈 quello che dice come è andata (l'esito, la riserva) arriva un attimo dopo la frase: prima si legge, poi si vede
+    function poi(n, frase) { n.classList.add("zb-poi"); n.style.setProperty("--poi", Math.min(2.4, 0.8 + (frase || "").length * 0.016).toFixed(2) + "s"); return n; }
     function disegnaCarta(p) {
       var P = passi[p], m = r.momenti[P.i];
       carta.className = "zb-carta"; corpo.innerHTML = "";
@@ -296,29 +303,42 @@
         var fr = el("div", "zb-frase"); fr.appendChild(nomeB(mm.fatto, nomi[mm.chi]));
         if (mm.battuta) { var bt = el("span", "bt"); bt.appendChild(nomeB(mm.battuta, nomi[mm.chi])); fr.appendChild(bt); }
         corpo.appendChild(fr);
-        var es = esito(mm, nomi[mm.chi]); corpo.appendChild(el("div", "zb-es " + es[0], es[1]));
-        if (mm.resta) corpo.appendChild(el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome));
+        var es = esito(mm, nomi[mm.chi]), lg = mm.fatto + (mm.battuta || "");
+        if (P.k === "deciso") corpo.appendChild(el("div", "zb-es " + es[0], es[1]));   // (il momento che ha deciso: si sa già)
+        else corpo.appendChild(poi(el("div", "zb-es " + es[0], es[1]), lg));
+        if (mm.resta) corpo.appendChild(P.k === "deciso" ? el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome) : poi(el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome), lg));
       } else if (DUE[P.k]) {
         // 🛒 l'incontro e 🚁 l'elicottero: le due persone (e quello che fa gola, o il mezzo e l'arma del duello)
         carta.classList.add("due");
         var ce = el("div", "zb-c-testa"), d1 = m.k === "duel";
         ce.appendChild(el("span", "zb-chip" + (d1 ? "" : " ev"), d1 ? NOMI_POSTO[m.posto] : m.k === "elic" ? "🚁 L'elicottero" : "🛒 L'incontro"));
         ce.appendChild(el("span", "zb-num", (p + 1) + " / " + tot)); corpo.appendChild(ce);
-        var dc = el("div", "zb-chi"), i1 = d1 ? m.chi : m.a, i2 = d1 ? m.altro : m.b, due = [nomi[i1], nomi[i2]];
-        dc.appendChild(gettone(G, i1));
-        if (d1) { dc.appendChild(el("span", "zb-con", "+")); dc.appendChild(medaglione(m.ogg, m.ogg ? "" : "vuoto")); }
-        else if (m.k === "elic" || !m.ogg || m.es === "allea") dc.appendChild(el("span", "zb-con", m.k === "elic" ? "🆚" : m.k === "inc" ? "👀" : "🤝"));
-        else { if (m.es === "ruba") dc.appendChild(el("span", "zb-con", "→")); dc.appendChild(medaglione(m.ogg)); if (m.es === "ruba") dc.appendChild(el("span", "zb-con", "→")); }
-        if (!d1) dc.appendChild(gettone(G, i2));
-        corpo.appendChild(dc);
-        if (d1) corpo.appendChild(el("div", "zb-ogg", m.ogg ? m.ogg.nome : m.posto === "trasporto" ? "A piedi" : "A mani nude"));
-        else if (m.ogg && m.es !== "allea" && m.k !== "elic") corpo.appendChild(el("div", "zb-ogg", (m.k === "inc" ? "Fa gola: " : "") + m.ogg.nome));
+        // 🙈 (3 dic 2026 notte) la riga delle facce è uguale qualunque cosa succeda: nel duello tutti e due coi loro oggetti, nell'ordine
+        // del numero (mai prima chi vince); nell'incontro chi ha la cosa che fa gola, la cosa e l'altro (niente frecce del furto né 🤝)
+        var dc = el("div", "zb-chi"), i1 = d1 ? Math.min(m.chi, m.altro) : m.a, i2 = d1 ? Math.max(m.chi, m.altro) : m.b, due = [nomi[i1], nomi[i2]];
+        if (d1) {
+          var S0 = statoAl(r, P.i - 1, N), oDi = function (i) { return i === m.chi ? m.ogg || null : S0[i] && S0[i].ogg ? S0[i].ogg[m.posto] || null : null; };
+          var a1 = oDi(i1), a2 = oDi(i2), senza = m.posto === "trasporto" ? "A piedi" : "A mani nude";
+          dc.classList.add("duo");
+          dc.appendChild(gettone(G, i1)); dc.appendChild(medaglione(a1, a1 ? "" : "vuoto"));
+          dc.appendChild(el("span", "zb-con", "🆚"));
+          dc.appendChild(medaglione(a2, a2 ? "" : "vuoto")); dc.appendChild(gettone(G, i2));
+          corpo.appendChild(dc);
+          corpo.appendChild(el("div", "zb-ogg", (a1 ? a1.nome : senza) + " 🆚 " + (a2 ? a2.nome : senza)));
+        } else {
+          dc.appendChild(gettone(G, i1));
+          if (m.k === "elic" || !m.ogg) dc.appendChild(el("span", "zb-con", m.k === "elic" ? "🆚" : "👀"));
+          else dc.appendChild(medaglione(m.ogg));
+          dc.appendChild(gettone(G, i2));
+          corpo.appendChild(dc);
+          if (m.ogg && m.k !== "elic") corpo.appendChild(el("div", "zb-ogg", "Fa gola: " + m.ogg.nome));
+        }
         var fe = el("div", "zb-frase"); fe.appendChild(nomeB(m.fatto, due));
         if (m.battuta) { var be = el("span", "bt"); be.appendChild(nomeB(m.battuta, due)); fe.appendChild(be); }
         corpo.appendChild(fe);
-        var ee = esitoEv(m, nomi); if (ee) corpo.appendChild(el("div", "zb-es " + ee[0], ee[1]));
-        if (m.k === "incE" && m.tiene) corpo.appendChild(el("div", "zb-ris", "🎒 " + nomi[m.b] + " tiene di riserva: " + m.tiene.nome));
-        if (m.k === "incE" && m.resta) corpo.appendChild(el("div", "zb-ris", "🎒 A " + nomi[m.a] + " resta la riserva: " + m.resta.nome));
+        var ee = esitoEv(m, nomi), lE = m.fatto + (m.battuta || ""); if (ee) corpo.appendChild(poi(el("div", "zb-es " + ee[0], ee[1]), lE));
+        if (m.k === "incE" && m.tiene) corpo.appendChild(poi(el("div", "zb-ris", "🎒 " + nomi[m.b] + " tiene di riserva: " + m.tiene.nome), lE));
+        if (m.k === "incE" && m.resta) corpo.appendChild(poi(el("div", "zb-ris", "🎒 A " + nomi[m.a] + " resta la riserva: " + m.resta.nome), lE));
       } else if (P.k === "fine") {
         carta.classList.add("fine");
         corpo.appendChild(gettone(G, m.chi));
@@ -329,36 +349,54 @@
         corpo.appendChild(ff);
       }
     }
+    // 🙈 (3 dic 2026 notte, il proprietario: «appena switcha da una slide dove muore qualcuno si vede già che sopra uno viene eliminato, quindi fai
+    // che muore alla slide dopo») in alto (zaini, oggetti sbarrati, 🩹, chi diventa riga piccola, «in piedi») c'è lo stato di PRIMA del fatto della
+    // slide: il cambio arriva alla slide dopo, con un piccolo movimento (solo transform e opacity), anche tornando indietro col ◀. Il momento che ha
+    // deciso (dopo l'alba) mostra com'è finita. statoQui(p) = lo stato che si vede alla slide p
+    function statoQui(p) { var P = passi[p]; return statoAl(r, P.k === "deciso" ? r.momenti.length : P.i - 1, N); }
+    function anim(n, kf, ms) { if (n && n.animate) try { n.animate(kf, { duration: ms, easing: "cubic-bezier(.2,.8,.2,1)" }); } catch (e) {} }
     function disegna(p) {
-      var P = passi[p], m = r.momenti[P.i], S = statoAl(r, P.k === "deciso" ? r.momenti.length : P.i, N), faseOra = null;
+      var P = passi[p], m = r.momenti[P.i], S = statoQui(p), faseOra = null;
+      var muovi = NV.ult != null && p === NV.ult + 1; NV.ult = p;   // (il movimento solo andando avanti di una slide: il cambio che arriva)
+      root.setAttribute("data-p", p);   // (la slide che si vede, per le prove)
+      var tops = muovi ? righe.map(function (R0) { return R0.riga.offsetTop; }) : null, nvPrima = vivi.textContent;
       for (var q = P.i; q >= 0; q--) if (r.momenti[q].k === "fase") { faseOra = r.momenti[q]; break; }
       fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? "🌅 L'alba" : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
       var nv = S.filter(function (s) { return !s.fuori; }).length;
       vivi.innerHTML = ""; vivi.appendChild(document.createTextNode("🧍 " + nv + " ")); vivi.appendChild(el("small", null, "in piedi"));
+      if (muovi && nvPrima && vivi.textContent !== nvPrima) anim(vivi, [{ transform: "scale(1.18)", opacity: 0.5 }, { transform: "none", opacity: 1 }], 520);
       var oraR = null;
       righe.forEach(function (R0, i) {
         var s = S[i], ora = !!(m && m.k === "m" && m.chi === i && P.k !== "deciso") || (P.k === "fine" && m.chi === i) ||
           !!(m && DUE[m.k] && (m.k === "duel" ? m.chi === i || m.altro === i : m.a === i || m.b === i));
+        var eraFuori = R0.riga.classList.contains("fuori"), eraFer = R0.fer.textContent;
         R0.riga.classList.toggle("fuori", s.fuori);
+        if (muovi && s.fuori && !eraFuori) anim(R0.riga, [{ opacity: 1 }, { opacity: 0.42 }], 750);   // (lo zaino si spegne e diventa una riga piccola)
         R0.riga.classList.toggle("ora", ora); if (ora && !oraR) oraR = R0.riga;   // (negli eventi rari sono due: si scorre fino al primo)
         var tx = (s.fuori ? "💀 " : "") + nomi[i]; if (R0.nt.data !== tx) R0.nt.data = tx;
         R0.fer.textContent = s.ferito && !s.fuori ? "🩹" : "";
+        if (muovi && R0.fer.textContent && !eraFer) { R0.fer.style.display = "inline-block"; anim(R0.fer, [{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1.25)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 520); }
         R0.slot.forEach(function (sl, k) {   // (si rifà solo la scheda che cambia: niente lampeggio)
           var posto = POSTI[k], via, o;
           if (s.ogg) { o = s.ogg[posto] || s.via[posto] || null; via = !s.ogg[posto] && !!s.via[posto]; }   // (adesso: l'oggetto di oggi, se no l'ultimo perso sbarrato)
           else { var persi = s.persi[posto] || 0; via = persi >= sl.l.length && sl.l.length > 0; o = via ? sl.l[sl.l.length - 1] : sl.l[persi]; }
           var usa = m && m.k === "m" && m.chi === i && m.posto === posto && P.k !== "deciso";
-          if (m && m.k === "duel") usa = m.chi === i && m.posto === posto;
+          if (m && m.k === "duel") usa = (m.chi === i || m.altro === i) && m.posto === posto;   // 🙈 (tutti e due: mai solo chi vince)
           else if (m && m.k === "inc") usa = m.a === i && m.posto === posto;
-          else if (m && m.k === "incE" && m.posto) usa = m.es === "ruba" ? m.b === i && m.posto === posto :
-            m.es === "difende" && m.a === i && posto === (m.come === "compagno" ? "compagno" : m.come === "arma" ? "arma" : m.posto);
+          else if (m && m.k === "incE") usa = !!m.posto && m.a === i && m.posto === posto;   // 🙈 (la cosa che fa gola, qualunque cosa succeda)
           var ris = s.ris && !via ? s.ris[posto] || [] : [], da = o && !via && o.da != null && o.da !== i ? nomi[o.da] : null;
           var key = (o ? o.nome + (o.da != null ? "@" + o.da : "") : "") + "|" + via + "|" + usa + "|" + ris.map(function (x) { return x.nome; }).join(",");
           if (key === sl.k) return;
-          var nuovoN = scheda(o, (via ? "perso" : "") + (usa ? " usa" : ""), ris, da);
+          var nuovoN = scheda(o, (via ? "perso" : "") + (usa ? " usa" : ""), ris, da), cosa = (o ? o.nome + (o.da != null ? "@" + o.da : "") : "") + "|" + via + "|" + ris.map(function (x) { return x.nome; }).join(",");
           sl.n.replaceWith(nuovoN); sl.n = nuovoN; sl.k = key;
+          if (muovi && sl.c != null && cosa !== sl.c) {   // (l'oggetto che si sbarra, o quello nuovo che arriva)
+            if (via) anim(nuovoN, [{ opacity: 1, transform: "scale(1.06)" }, { opacity: 0.5, transform: "none" }], 650);
+            else anim(nuovoN, [{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], 480);
+          }
+          sl.c = cosa;
         });
       });
+      if (tops) righe.forEach(function (R0, i) { var d = tops[i] - R0.riga.offsetTop; if (Math.abs(d) > 1) anim(R0.riga, [{ transform: "translateY(" + d + "px)" }, { transform: "none" }], 460); });
       disegnaCarta(p);
       pl.innerHTML = "";
       var np = Math.min(tot, 30), on = Math.round(p / Math.max(1, tot - 1) * (np - 1));

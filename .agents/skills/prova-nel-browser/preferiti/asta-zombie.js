@@ -18,7 +18,15 @@
 //     coi lotti doppi, disegnati dalla vista vera passo per passo: all'inizio ogni oggetto di riserva si legge nello zaino («di riserva: …»);
 //     un oggetto non cambia MAI nello zaino senza che la carta di quel passo lo dica (la riserva che prende il posto, l'oggetto rubato «era di …»,
 //     la cosa di prima di chi ruba che diventa di riserva). Dal 3 dic 2026 notte l'asta non fa più lotti doppi (niente round speciali): la riserva
-//     nasce solo dall'incontro, ma la prova li dà lo stesso al racconto (una partita ripresa può averli).
+//     nasce solo dall'incontro, ma la prova li dà lo stesso al racconto (una partita ripresa può averli). Dalla v516 il cambio si vede nello zaino
+//     alla slide DOPO quella che lo racconta (niente spoiler): lo deve dire la carta della slide prima.
+// zb7 Niente spoiler in alto (3 dic 2026 notte, il proprietario: «appena switcha da una slide dove muore qualcuno si vede già che sopra uno viene
+//     eliminato, quindi fai che muore alla slide dopo»), senza telefoni: 200 racconti (2, 3, 4, 6 giocatori) disegnati dalla vista vera, avanti e
+//     poi indietro col ◀: a ogni slide in alto (zaini fuori, 🩹, oggetti e sbarrati, «in piedi») lo stato di PRIMA del suo fatto; chi esce lo
+//     diventa alla slide dopo; la riga delle facce del duello e dell'incontro uguale qualunque cosa succeda; l'esito arriva dopo la frase (zb-poi).
+// zb8 Lo stesso sullo stesso telefono in 3 (avanti col ▶, indietro col ◀, «Torna al punto»).
+// zb9 Lo stesso online in 3 su tutti i telefoni (va avanti chi tiene la partita; Giulia torna indietro), e la vibrazione di chi esce arriva sul
+//     suo telefono alla slide DOPO quella che lo racconta, mai prima.
 // Uso: await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-zombie.js"); await COPIONE.prova("zb1")
 // =========================================================================================================================
 (function () {
@@ -72,9 +80,12 @@
         M.live(0);
         var prima = schede();
         r.riserve.forEach(function (rr, i) { rr.forEach(function (l, q) { l.forEach(function (o) { conta.riserve++; if (prima[i][q].tx.indexOf("di riserva: " + o.nome) < 0) x.push("racconto " + g + ": all'inizio lo zaino di " + r.nomi[i] + " non mostra la riserva «" + o.nome + "» (" + prima[i][q].tx + ")"); }); }); });
+        var cartaPrima = (box.querySelector(".zb-corpo") || {}).textContent || "";
         for (var j = 1; j < passi.length; j++) {
           M.live(j);
-          var ora = schede(), m = r.momenti[passi[j].i], carta = (box.querySelector(".zb-corpo") || {}).textContent || "";
+          // 🙈 (3 dic 2026 notte, niente spoiler) il cambio si vede nello zaino alla slide DOPO quella che lo racconta: il momento e la carta sono quelli della slide di prima
+          var ora = schede(), m = r.momenti[passi[j - 1].i], carta = cartaPrima;
+          cartaPrima = (box.querySelector(".zb-corpo") || {}).textContent || "";
           for (var i = 0; i < ora.length; i++) for (var q = 0; q < 4; q++) {
             if (passi[j].k !== "deciso") ora[i][q].ris.forEach(function (n) { if (prima[i][q].ris.indexOf(n) < 0) { conta.nuoveRis++; if (carta.indexOf(n) < 0) x.push("racconto " + g + " passo " + j + ": nello zaino di " + r.nomi[i] + " compare «" + n + "» di riserva ma la carta non lo dice"); } });
             if (ora[i][q].nm === prima[i][q].nm) continue;
@@ -93,6 +104,155 @@
     if (conta.daRiserva < 20) x.push("troppo poche riserve usate (" + conta.daRiserva + ")");
     if (x.length) no(x.slice(0, 6).join(" · "));
     return conta.racconti + " racconti: " + conta.riserve + " oggetti di riserva tutti visibili nello zaino; " + conta.cambi + " cambi nello zaino, tutti detti dalla carta (" + conta.daRiserva + " riserve che prendono il posto, " + conta.rubati + " oggetti rubati con «era di», " + conta.nuoveRis + " cose che passano di riserva, tutte dette)";
+  } });
+
+  // ===================================================================== zb7, zb8, zb9 (niente spoiler in alto)
+  var POSTI_Z = ["arma", "rifugio", "trasporto", "compagno"];
+  // lo stato che DEVE vedersi alla slide p (scritto qui, non preso dalla vista): i momenti PRIMA del suo (il momento che ha deciso: tutti)
+  function attesoZ(r, passi, p) {
+    var P = passi[p], fino = P.k === "deciso" ? r.momenti.length : P.i, n = r.nomi.length, S = [];
+    for (var k = 0; k < n; k++) S.push({ fuori: false, ferito: false, ogg: POSTI_Z.map(function (x, q) { var o = (r.inizio[k] || [])[q]; return o ? o.nome : null; }), via: POSTI_Z.map(function () { return null; }) });
+    for (var j = 0; j < fino; j++) {
+      var m = r.momenti[j];
+      (m.cambi || []).forEach(function (c) { var x = S[c.chi], q = POSTI_Z.indexOf(c.posto); x.ogg[q] = c.ora ? c.ora.nome : null; if (c.via) x.via[q] = c.via.nome; });
+      if (m.k === "m") { if (m.fuori) S[m.chi].fuori = true; if (m.eff === "ferito") S[m.chi].ferito = true; if (m.cura) S[m.chi].ferito = false; }
+      if (m.k === "duel" && m.fase === "scaletta") S[m.altro].fuori = true;
+      if (m.k === "fine" && m.elic) m.elic.forEach(function (q) { S[q].fuori = true; });
+    }
+    return S;
+  }
+  // quello che si vede in alto (nel nodo della vista)
+  function lettoZ(root) {
+    var vv = root.querySelector(".zb-vivi");
+    return { vivi: vv ? parseInt(vv.textContent.replace(/\D+/g, " ").trim(), 10) : null, righe: [].map.call(root.querySelectorAll(".zb-z"), function (z) {
+      var fer = z.querySelector(".zb-n i");
+      return { fuori: z.classList.contains("fuori"), ferito: !!(fer && fer.textContent === "🩹"), slot: [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", perso: t.classList.contains("perso") }; }) };
+    }) };
+  }
+  // le differenze tra quello che si vede e quello che deve vedersi alla slide p
+  function confrontaZ(root, r, passi, p) {
+    var E = attesoZ(r, passi, p), L = lettoZ(root), x = [], vivi = E.filter(function (z) { return !z.fuori; }).length;
+    if (L.vivi !== vivi) x.push("«in piedi» " + L.vivi + " invece di " + vivi);
+    E.forEach(function (z, i) {
+      var l = L.righe[i]; if (!l) { x.push("manca lo zaino " + i); return; }
+      if (l.fuori !== z.fuori) x.push(r.nomi[i] + (z.fuori ? " non è ancora fuori" : " è già fuori"));
+      if (!z.fuori && l.ferito !== z.ferito) x.push(r.nomi[i] + (z.ferito ? ": manca il 🩹" : ": il 🩹 c'è già"));
+      z.ogg.forEach(function (o, q) {
+        var nm = o || z.via[q] || "—", perso = !o && !!z.via[q], ls = l.slot[q] || {};
+        if (ls.nm !== nm) x.push(r.nomi[i] + " " + POSTI_Z[q] + ": «" + ls.nm + "» invece di «" + nm + "»");
+        else if (ls.perso !== perso) x.push(r.nomi[i] + " " + POSTI_Z[q] + (perso ? ": non è ancora sbarrato" : ": è già sbarrato"));
+      });
+    });
+    return x.length ? "slide " + (p + 1) + " (" + passi[p].k + "): " + x.slice(0, 3).join(", ") : "";
+  }
+  // la carta della slide non dice come va a finire prima della frase
+  function cartaNeutraZ(root, r, passi, p) {
+    var P = passi[p], m = r.momenti[P.i], x = [], chi = root.querySelector(".zb-chi");
+    if (P.k !== "deciso") [].forEach.call(root.querySelectorAll(".zb-es, .zb-ris"), function (e) { if (!e.classList.contains("zb-poi")) x.push("l'esito non arriva dopo la frase"); });
+    if (P.k === "incE" && chi && /→|🤝/.test(chi.textContent)) x.push("la riga delle facce dell'incontro dice com'è finita («" + chi.textContent + "»)");
+    if (P.k === "duel") {
+      var g = [].map.call(root.querySelectorAll(".zb-chi .zb-g .e"), function (e) { return e.textContent; }), voluto = [Math.min(m.chi, m.altro), Math.max(m.chi, m.altro)].map(function (i) { return String.fromCharCode(65 + i); });
+      if (g.join() !== voluto.join()) x.push("il duello mostra " + g.join() + " invece di " + voluto.join() + " (prima chi vince?)");
+    }
+    var usa = [].map.call(root.querySelectorAll(".zb-z"), function (z, i) { return z.querySelector(".zb-t.usa") ? i : -1; }).filter(function (i) { return i >= 0; });
+    if (P.k === "incE" && m.posto && usa.join() !== String(m.a)) x.push("nell'incontro si accende lo zaino " + usa.join() + " invece di " + m.a);
+    if (P.k === "duel" && usa.join() !== [Math.min(m.chi, m.altro), Math.max(m.chi, m.altro)].join()) x.push("nel duello si accendono gli zaini " + usa.join());
+    return x.length ? "slide " + (p + 1) + " (" + P.k + "): " + x.join(", ") : "";
+  }
+
+  COPIONE.aggiungi("zb7", { nome: "🧟🙈 Niente spoiler in alto: 200 racconti, avanti e indietro, lo stato di prima del fatto di ogni slide; chi esce lo diventa alla slide dopo", fai: async function () {
+    var X = await datiGioco(), tm = X.tema, salvaV = W.SGAstaZombieVista;
+    (0, eval)(await (await fetch("/js/asta-zombie-vista.js?" + Date.now())).text());
+    var V = W.SGAstaZombieVista; W.SGAstaZombieVista = salvaV;
+    var box = document.createElement("div"); box.style.cssText = "position:fixed;left:-2000px;top:0;width:360px;height:780px;"; document.body.appendChild(box);
+    var R = 4321, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; }, pesca = function (l) { return l[Math.floor(rnd() * l.length)]; };
+    var x = [], conta = { racconti: 0, slide: 0, morti: 0, duelli: 0, incontri: 0 };
+    try {
+      for (var g = 0; g < 200 && x.length < 8; g++) {
+        var N = [2, 3, 4, 6][g % 4], gio = [];
+        for (var k = 0; k < N; k++) gio.push({ id: "g" + k, nome: "Nome" + k, kit: tm.round.map(function (rr) { var c = pesca(rr[pesca(["A", "B", "C"])]); return { nome: c.nome, emoji: c.emoji, tier: "?" }; }) });
+        var r = X.Z.gioca(gio, { seme: 11 + g * 6007, tema: tm, frasi: X.F });
+        box.innerHTML = "";
+        var M = V.monta(box, r, { faccia: function (i) { return { e: String.fromCharCode(65 + i), col: "#fff" }; }, avanti: function () {} }), passi = M.passi, e;
+        conta.racconti++;
+        for (var p = 0; p < passi.length; p++) {
+          M.live(p); conta.slide++;
+          e = confrontaZ(box, r, passi, p) || cartaNeutraZ(box, r, passi, p); if (e) { x.push("racconto " + g + " (avanti), " + e); break; }
+          var m = r.momenti[passi[p].i];
+          if (passi[p].k === "m" && m.fuori) conta.morti++;
+          if (passi[p].k === "duel") conta.duelli++;
+          if (passi[p].k === "incE") conta.incontri++;
+        }
+        for (var b = passi.length - 1; b >= 0 && !e; b--) { M.vai(b); e = confrontaZ(box, r, passi, b); if (e) x.push("racconto " + g + " (indietro col ◀), " + e); }
+      }
+    } finally { box.remove(); }
+    if (conta.morti < 100 || conta.duelli < 4 || conta.incontri < 10) x.push("troppo pochi casi: " + JSON.stringify(conta));
+    if (x.length) no(x.slice(0, 5).join(" · "));
+    return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.morti + " uscite viste alla slide dopo, " + conta.duelli + " slide del duello e " + conta.incontri + " incontri con la riga delle facce neutra, l'esito dopo la frase)";
+  } });
+
+  // (zb8, zb9) il racconto che la vista riceve, preso sul telefono (stesso telefono: non c'è nella foto)
+  async function spiaRacconto(w) {
+    if (!await W.aspetta(function () { return w.SGAstaZombieVista; }, 20000)) no("la vista del racconto non arriva");
+    var V = w.SGAstaZombieVista, mo = V.monta;
+    V.monta = function (bx, r) { w.__zbR = r; return mo.apply(this, arguments); };
+  }
+  function spiaVibra(w) { try { Object.defineProperty(w.navigator, "vibrate", { configurable: true, value: function (pat) { (w.__vib = w.__vib || []).push(JSON.stringify(pat)); return true; } }); } catch (e) {} }
+  function slideZ(w) { var z = w.document.querySelector(".zb"); return z && z.dataset.p != null ? +z.dataset.p : -1; }   // (la slide che si vede: data-p della vista)
+
+  COPIONE.aggiungi("zb8", { nome: "🧟🙈 Niente spoiler in alto sullo stesso telefono in 3: avanti col ▶, indietro col ◀ e «Torna al punto»", fai: async function () {
+    var P = await apriLocale(IMP, ["Paky", "Giulia", "Luca"]), x = [];
+    await spiaRacconto(P);
+    if (!await astaLocale(P)) no("l'asta non arriva alla fine («" + T(P).slice(0, 120) + "»)");
+    if (!await W.aspetta(function () { return faseZ(P) && P.__zbR; }, 4000)) no("il racconto non si vede");
+    var r = P.__zbR, passi = P.SGAstaZombieVista.passiDi(r), root = q(P, ".zb"), viste = 0, indietro = 0, e;
+    for (var p = 0; p < passi.length; p++) {
+      if (!await W.aspetta(function () { return slideZ(P) === p; }, 3000)) no("non arrivo alla slide " + (p + 1) + " (vedo la " + (slideZ(P) + 1) + ")");
+      e = confrontaZ(root, r, passi, p) || cartaNeutraZ(root, r, passi, p); if (e) no(e);
+      viste++;
+      if (p === 3 || p === passi.length - 2) {   // (due volte indietro col ◀, poi «Torna al punto»)
+        for (var b = 1; b <= 2 && p - b >= 0; b++) { qa(P, ".zb-nav")[0].click(); await W.dorme(150); e = confrontaZ(root, r, passi, p - b); if (e) no("indietro col ◀: " + e); indietro++; }
+        var torna = bott(P, ".zb-torna", /Torna al punto/); if (!torna) no("guardando indietro non c'è «Torna al punto»"); torna.click(); await W.dorme(150);
+        e = confrontaZ(root, r, passi, p); if (e) no("dopo «Torna al punto»: " + e);
+      }
+      if (p < passi.length - 1) { await W.dorme(500); qa(P, ".zb-nav")[1].click(); }
+    }
+    x.push(viste + " slide avanti e " + indietro + " indietro, in alto sempre lo stato di prima del fatto");
+    return x.join(" · ");
+  } });
+
+  COPIONE.aggiungi("zb9", { nome: "🧟🙈 Niente spoiler in alto online in 3: tutti i telefoni, Giulia torna indietro, la vibrazione di chi esce alla slide dopo", fai: async function () {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoniOnline(IMP, NOMI), P = o.P, C = o.C, x = [];
+    var TEL = NOMI.map(function (n) { return W.finestra(n); }); TEL.forEach(spiaVibra);
+    if (!await astaOnline(C, NOMI)) no("non si arriva al racconto (fase " + vm(C).fase + ")");
+    var r = vm(C).racconto.r, passi = P.SGAstaZombieVista.passiDi(r), io = NOMI.map(function (n) { return r.ids.indexOf(idDi(n)); }), vib = 0, e;
+    TEL.forEach(function (w) { w.__vib = []; });
+    for (var p = 0; p < passi.length; p++) {
+      if (!await W.aspetta(function () { return TEL.every(function (w) { return slideZ(w) === p; }); }, 4000)) no("i telefoni non sono tutti alla slide " + (p + 1) + ": " + TEL.map(function (w) { return slideZ(w) + 1; }).join(", "));
+      await W.dorme(200);
+      TEL.forEach(function (w, k) {
+        var ee = confrontaZ(q(w, ".zb"), r, passi, p) || cartaNeutraZ(q(w, ".zb"), r, passi, p); if (ee) no(NOMI[k] + ", " + ee);
+        // la vibrazione di chi esce: alla slide dopo quella che lo racconta
+        (w.__vib || []).forEach(function (v) {
+          if (v !== "[120,60,220]") return;
+          var Q = passi[p - 1], m = Q && r.momenti[Q.i], giusto = Q && (Q.k === "m" && m.fuori && m.chi === io[k] || Q.k === "duel" && m.fase === "scaletta" && m.altro === io[k]);
+          if (!giusto) no(NOMI[k] + " vibra «sei fuori» alla slide " + (p + 1) + " (" + passi[p].k + "), che non viene dopo la sua uscita");
+          vib++;
+        });
+        w.__vib = [];
+      });
+      if (p === 4) {   // Giulia torna indietro due volte, poi «Torna al punto»
+        var G = TEL[1];
+        for (var b = 1; b <= 2; b++) { qa(G, ".zb-nav")[0].click(); await W.dorme(150); e = confrontaZ(q(G, ".zb"), r, passi, p - b); if (e) no("Giulia indietro col ◀: " + e); }
+        var torna = bott(G, ".zb-torna", /Torna al punto/); if (torna) { torna.click(); await W.dorme(150); }
+        x.push("Giulia indietro di 2 e di nuovo al punto");
+      }
+      if (p < passi.length - 1) { await W.dorme(500); qa(P, ".zb-nav")[1].click(); }
+    }
+    var morti = passi.filter(function (P2, p2) { var m2 = r.momenti[P2.i]; return p2 < passi.length - 1 && (P2.k === "m" && m2.fuori || P2.k === "duel" && m2.fase === "scaletta"); }).length;
+    if (vib < morti) no("le vibrazioni di chi esce sono " + vib + " su " + morti + " uscite");
+    x.unshift(passi.length + " slide su 3 telefoni, in alto sempre lo stato di prima del fatto; " + vib + " vibrazioni «sei fuori», tutte alla slide dopo");
+    return x.join(" · ");
   } });
 
   // ===================================================================== zb0

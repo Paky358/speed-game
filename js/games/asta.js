@@ -10703,17 +10703,24 @@
     return function (i) { var g = giocatore(i) || {}; return { nodo: imgAv(el, "", cfgDi(g.nome, g.omino)), col: gtColore(g.omino) || COLORI_PERSONE[i % COLORI_PERSONE.length] }; };
   }
   // i suoni e la vibrazione di un passo (solo quando il racconto ci arriva, mai quando si torna indietro o si recupera; io: il mio posto)
-  function effettiZombie(r, P, io) {
+  // 🙈 (3 dic 2026 notte, regola anti-spoiler del proprietario) i suoni e la vibrazione dell'esito (fuori, derubato, giù dalla scaletta) arrivano
+  // alla slide DOPO quella che lo racconta, insieme al cambio degli zaini: al cambio di slide si sente solo quello che non dice come va a finire
+  // (giorno, notte, elicottero, incontro). passi = i passi del racconto, p = la slide che arriva
+  function effettiZombie(r, passi, p, io) {
     if (document.hidden) return;
-    if (P.k === "fase") { var f = r.momenti[P.i]; if (f.tipo === "elicottero") FX.zElic(); else if (f.notte) FX.zNotte(); else FX.zGiorno(); return; }
-    if (P.k === "fine") { FX.fine(); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
-    var m = r.momenti[P.i];
-    // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
-    if (P.k === "inc") { FX.zIncontro(); return; }
-    if (P.k === "incE") { if (m.es === "ruba") { FX.zRuba(); if (io != null && m.a === io) vibra([90, 50, 90]); } return; }
-    if (P.k === "duel" && m.fase === "scaletta") { FX.zFuori(); if (io != null && m.altro === io) vibra([120, 60, 220]); return; }
-    if (P.k !== "m") return;
-    if (m.fuori) { FX.zFuori(); if (io != null && m.chi === io) vibra([120, 60, 220]); }
+    var Q = passi[p - 1], P = passi[p], esito = false;
+    if (Q && Q.k !== "deciso") {
+      var q = r.momenti[Q.i];
+      // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
+      if (Q.k === "incE" && q.es === "ruba") { FX.zRuba(); if (io != null && q.a === io) vibra([90, 50, 90]); esito = true; }
+      else if (Q.k === "duel" && q.fase === "scaletta") { FX.zFuori(); if (io != null && q.altro === io) vibra([120, 60, 220]); esito = true; }
+      else if (Q.k === "m" && q.fuori) { FX.zFuori(); if (io != null && q.chi === io) vibra([120, 60, 220]); esito = true; }
+    }
+    if (!P) return;
+    function suona(fn) { if (esito) setTimeout(function () { if (!document.hidden) fn(); }, 650); else fn(); }   // (dopo l'esito di prima, un attimo dopo)
+    if (P.k === "fase") { var f = r.momenti[P.i]; suona(f.tipo === "elicottero" ? FX.zElic : f.notte ? FX.zNotte : FX.zGiorno); return; }
+    if (P.k === "fine") { suona(FX.fine); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
+    if (P.k === "inc") suona(FX.zIncontro);
   }
   // (stesso telefono) il racconto va avanti solo col tocco: ▶ (o il dito) di chi ha il telefono, mai da solo
   function raccontoLocale(t, st) {
@@ -10728,7 +10735,7 @@
       if (!document.body.contains(V.root)) return;
       if (p >= passi.length) return finePartita(t, st);
       ora = st.zp = p;
-      V.live(p); effettiZombie(r, passi[p], null);
+      V.live(p); effettiZombie(r, passi, p, null);
     }
     t.mostra(s);
     passo(st.zp || 0);
@@ -10753,7 +10760,7 @@
     if (C.p === Z.p) return;
     var prima = C.p; C.p = Z.p;
     C.V.live(Z.p);
-    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi[Z.p], C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
+    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi, Z.p, C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
   }
 
   // (classifica finale dei temi) gli oggetti di un kit in una riga di emoji, sotto il nome

@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 517,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: niente spoiler prima della frase 🙈",
+    descrizione: [
+      "🙈 Nel racconto, in alto, gli zaini non dicono più chi esce prima di leggerlo: quando arriva la frase dove qualcuno viene eliminato, si ferisce, perde un oggetto o se lo fa rubare, sopra è ancora tutto com'era.",
+      "🎬 Il cambio arriva alla slide dopo, con un piccolo movimento: lo zaino di chi è uscito si spegne e diventa una riga piccola, l'oggetto perso si sbarra, compare il 🩹. Anche tornando indietro col ◀ ogni slide mostra com'era prima.",
+      "💬 La scritta che dice come è andata («💀 Paky è fuori», «🎒 … passa a Luca») arriva un attimo dopo la frase: prima si legge, poi si vede.",
+      "🚁 Nel duello dell'elicottero si vedono tutti e due con le loro cose (prima compariva per primo chi vinceva), e nell'incontro niente frecce che svelano il furto.",
+      "📳 Il suono e la vibrazione di chi esce arrivano alla slide dopo, insieme al cambio in alto: mai prima della frase."
+    ]
+  },
+  {
     v: 515,
     data: "3 dicembre 2026",
     titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",
