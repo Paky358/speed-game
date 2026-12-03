@@ -1441,7 +1441,10 @@
     gong: function () { beep([110, 220, 165], 0.5, "sine"); },                          // ⏳ il 75': la Zona Cesarini
     sorpasso: function () { beep([520, 660, 990], 0.1, "triangle"); },                  // 🔁 chi passa in testa
     radio: function () { beep([1800, 1500], 0.05, "square"); },                         // 📻 «Interrompo!»
-    recupero: function () { beep([1200, 1200], 0.09, "square"); }                       // ⏱️ il cartello del recupero
+    recupero: function () { beep([1200, 1200], 0.09, "square"); },                      // ⏱️ il cartello del recupero
+    zNotte: function () { beep([294, 220], 0.2, "sine"); },                              // 🧟 (il racconto) cala la notte
+    zGiorno: function () { beep([523, 659], 0.14, "sine"); },                            // 🧟 sorge il giorno
+    zFuori: function () { beep([330, 247, 185], 0.22, "sawtooth"); }                     // 🧟 qualcuno è fuori
   };
 
   // ⚽ i suoni dello stadio, creati al momento (niente file da scaricare): il colpo al pallone, il palo, la rete che si gonfia,
@@ -1821,6 +1824,7 @@
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
       "Alla fine esce la <b>carta-scenario</b> (per esempio «Gli zombie sfondano la porta: chi arriva vivo a domani?»): poi i kit sfilano in <b>passerella</b>, uno alla volta in grande, e tutti gli altri gli danno <b>da 1 a 5 ⭐</b> (al proprio kit no). Vince la <b>media più alta</b>; a pari media il kit che <b>vale di più</b> (le fasce svelate: A 3, B 2, C 1), poi chi ha <b>più crediti avanzati</b>.",
+      "<b>🧟 Nel tema Sopravvivenza Zombie</b> niente voto: alla fine c'è il <b>racconto di sopravvivenza</b>. Giorni e notti, a ogni fase un'emergenza mette alla prova un pezzo del kit (🔪 arma, 🏠 rifugio, 🚗 trasporto, 🤝 compagno): chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. <b>Vince l'ultimo che resta in piedi</b>; la 🧨 carta maledetta attira gli zombie.",
       "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel voto finale chi ce l'ha perde <b>mezza stella</b> (🧨 −0,5 ⭐).",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
@@ -2387,7 +2391,7 @@
     clearTimeout(st.malTo);
     st.malTo = setTimeout(function () { if (st.malA === M && !st.finita) prendeMal(t, st, k, true); }, ms);   // tempo scaduto: se la prende
     var persone = st.giocatori.map(function (g, i) { return { id: i, nome: g.nome, offerta: M.offerte[i] || 0, crediti: g.crediti }; });
-    salaMal(t, { chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: zombieOn(st.tema), chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
       persone: persone, turnoId: k, forzato: forz, giro: M.giro, resta: ms, durata: ms, io: null,
       onPaga: function (i) { pagaMal(t, st, i); }, onPrendo: function (i) { prendeMal(t, st, i, false); }, onIndietro: function () { esciAsta(t, st); } });
   }
@@ -2407,7 +2411,7 @@
     var el = t.el, s = schermataTemi(t, {}, st.roundIdx);
     s._contenuto.appendChild(intestazioneRound(el, st));
     s._contenuto.appendChild(strisciaCrediti(el, st, k));
-    nodiEsitoMal(el, { chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
+    nodiEsitoMal(el, { zombie: zombieOn(st.tema), chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
     FX.aggiudicato(); vibra([40, 60, 40]);   // un momento che conta
     var vai = autoAvanti(st, s, function () { prossimaAsta(t, st); }, AUTO_MAL_MS);
     s._piede.appendChild(tastoAuto(el, "Avanti ▶", AUTO_MAL_MS, vai));
@@ -2913,7 +2917,7 @@
     M.info = el("span");
     s._contenuto.appendChild(el("div", { class: "as-mal-testa" }, [ el("span", { text: "🧨 Carta maledetta" }), M.info ]));
     s._contenuto.appendChild(el("div", { class: "as-mal-carta" }, [ el("span", icoAttr("em", d.carta.emoji)),
-      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
+      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto attira gli zombie" : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
     s._contenuto.appendChild(el("p", { class: "as-mal-regola", text: "A turno: paghi per scansarla o te la prendi. Chi se la prende non paga niente: gli altri pagano quello che hanno offerto." }));
     M.prezzo = el("b");
     s._contenuto.appendChild(el("div", { class: "as-mal-prezzo" }, [ el("small", { text: "Per scansarla ora si paga" }), M.prezzo ]));
@@ -2990,7 +2994,7 @@
     return [
       el("div", { style: "text-align:center;font-size:1.2rem;font-weight:900;margin-top:0", text: tu ? "😩 Te la prendi tu!" : "😩 " + e.chiNome + " se la prende!" }),
       el("div", { class: "as-big as-maled", style: "margin:6px 0" }, [ el("div", icoAttr("em", e.carta.emoji)), el("div", { class: "nm", text: e.carta.nome }),
-        el("div", { class: "as-fascia-x", text: "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
+        el("div", { class: "as-fascia-x", text: e.zombie ? "🧨 Va nel kit · nel racconto attira gli zombie" : "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
       righe
     ];
   }
@@ -10374,7 +10378,7 @@
   }
 
   // ---- dopo l'ultimo round (stesso telefono): esce la carta-scenario e i kit sfilano uno alla volta (⭐ la passerella, più sotto) ----
-  function riepilogo(t, st) { passerella(t, st); }
+  function riepilogo(t, st) { if (zombieOn(st.tema)) return raccontoLocale(t, st); passerella(t, st); }   // 🧟 (il tema zombie: il racconto)
   // la carta-scenario del tema (una a caso tra quelle del tema; se il tema non ne ha, una uguale per tutti)
   function scenarioDi(tema) {
     var l = (tema && tema.scenari) || [];
@@ -10504,6 +10508,84 @@
     });
     st.giocatori.forEach(function (g, i) { mediaVoti(g, voti[i] || []); });
   }
+  // =========================================================
+  //  🧟 IL RACCONTO DI SOPRAVVIVENZA (3 dic 2026; il proprietario: nel tema «Sopravvivenza Zombie» al posto del voto «un racconto come
+  //  l'Arena»). Le regole e le frasi stanno in js/asta-zombie.js e data/asta-zombie.js, il disegno in js/asta-zombie-vista.js. Chi tiene
+  //  la partita (sullo stesso telefono: il telefono) calcola tutto il racconto col seme e lo manda avanti un passo alla volta: tutti vedono
+  //  lo stesso momento allo stesso tempo, e ognuno può guardare indietro sul suo telefono (mai avanti). Gli altri temi restano col voto.
+  //  ZOMBIE_RACCONTO = false: anche qui il voto, come prima.
+  // =========================================================
+  var ZOMBIE_RACCONTO = true;
+  function zombieOn(tema) { return !!(ZOMBIE_RACCONTO && tema && tema.id === "zombie" && window.SGAstaZombie && window.SGAstaZombieVista && window.SG_ASTA_ZOMBIE); }
+  function raccontoZombie(giocatori, tema, conId) {
+    var seme = window.__astaZombieSeme || Math.floor(Math.random() * 4294967295) + 1;   // (__astaZombieSeme: solo per le prove e le foto)
+    return SGAstaZombie.gioca(giocatori.map(function (g, i) { return { id: conId ? g.id : i, nome: g.nome, kit: g.kit || [] }; }),
+      { seme: seme, tema: tema, frasi: window.SG_ASTA_ZOMBIE });
+  }
+  // la classifica: chi resta in piedi vince, gli altri da chi è uscito per ultimo (chi resta a terra quando arriva l'elicottero: secondo)
+  function classificaZombie(r) {
+    return r.classifica.map(function (c) {
+      return { id: c.id, nome: c.nome, pos: c.pos, quando: c.quando || null,
+        punti: c.pos === 1 ? "🌅 Sopravvive" : c.quando === "alba" ? "🚁 Resta a terra" : "💀 Fuori · " + (c.quando || "") };
+    });
+  }
+  // la faccia e il colore di ognuno nel racconto (i: il posto nel racconto; giocatore(i) → { nome, omino })
+  function facciaZombie(el, giocatore) {
+    return function (i) { var g = giocatore(i) || {}; return { nodo: imgAv(el, "", cfgDi(g.nome, g.omino)), col: gtColore(g.omino) || COLORI_PERSONE[i % COLORI_PERSONE.length] }; };
+  }
+  // i suoni e la vibrazione di un passo (solo quando il racconto ci arriva, mai quando si torna indietro o si recupera; io: il mio posto)
+  function effettiZombie(r, P, io) {
+    if (document.hidden) return;
+    if (P.k === "fase") { var f = r.momenti[P.i]; if (f.notte) FX.zNotte(); else FX.zGiorno(); return; }
+    if (P.k === "fine") { FX.fine(); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
+    if (P.k !== "m") return;
+    var m = r.momenti[P.i];
+    if (m.fuori) { FX.zFuori(); if (io != null && m.chi === io) vibra([120, 60, 220]); }
+  }
+  // (stesso telefono) il racconto va avanti da solo; ▶ (o il dito) lo manda avanti prima
+  function raccontoLocale(t, st) {
+    if (!st.zombie) { st.zombie = raccontoZombie(st.giocatori, st.tema, false); st.zp = 0; FX.round(); }
+    st.giocatori.forEach(function (g) { g.votiDa = null; });   // (niente voti: niente riga «5 ⭐ da» nelle fasce svelate)
+    var r = st.zombie, ZV = SGAstaZombieVista, passi = ZV.passiDi(r), tm = null, ora = -1;
+    var s = schermataTemi(t, {});
+    s.classList.add("as-zb");
+    var V = ZV.monta(s._contenuto, r, { faccia: facciaZombie(t.el, function (i) { return st.giocatori[i]; }),
+      avanti: function (p) { if (p === ora) passo(p + 1); }, onEsci: function () { clearTimeout(tm); esciAsta(t, st); } });
+    function passo(p) {
+      clearTimeout(tm);
+      if (!document.body.contains(V.root)) return;
+      if (p >= passi.length) return finePartita(t, st);
+      ora = st.zp = p;
+      var ms = ZV.passoMs(r, passi[p]);
+      V.live(p, ms, ms); effettiZombie(r, passi[p], null);
+      tm = setTimeout(function () { passo(p + 1); }, ms);
+    }
+    t.mostra(s);
+    passo(st.zp || 0);
+  }
+  // (online) il racconto in una foto: vm.racconto = { r, p (il passo dove è arrivato), resta, durata, capo (chi lo manda avanti) }
+  function raccontoVM(t, vm, cb) {
+    var Z = vm.racconto; if (!Z || !Z.r) return;
+    var k = "zb|" + (vm.codice || "") + "|" + vm.sessione, C = cb._rz;
+    if (!(C && C.k === k && document.body.contains(C.V.root))) {
+      var r = Z.r, s = schermataTemi(t, {});
+      s.classList.add("as-zb");
+      if (t.guarda) s.classList.add("as-targa");   // chi guarda col link: in basso il posto della targhetta del core
+      var V = SGAstaZombieVista.monta(s._contenuto, r, {
+        faccia: facciaZombie(t.el, function (i) { return trova(vm.giocatori, r.ids[i]) || { nome: r.nomi[i] }; }),
+        avanti: cb.sonoHost && cb.onPassoZ ? function (p) { cb.onPassoZ(p); } : null,
+        chi: function () { return (cb._rz && cb._rz.capo) || "chi tiene la partita"; },
+        onEsci: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
+      C = cb._rz = { k: k, V: V, p: -1, r: r, io: r.ids.indexOf(cb.myId) };
+      t.mostra(s);
+    }
+    C.capo = Z.capo;
+    if (C.p === Z.p) return;
+    var prima = C.p; C.p = Z.p;
+    C.V.live(Z.p, Z.resta, Z.durata);
+    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi[Z.p], C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
+  }
+
   // (classifica finale dei temi) gli oggetti di un kit in una riga di emoji, sotto il nome
   function kitInBreve(el, g) {
     if (!g || !g.kit || !g.kit.length) return null;
@@ -10574,7 +10656,7 @@
   function classificaFinale(t, st, righe) {
     var classifica = st.formato === "fanta" && righe
       ? righe.map(function (r) { return { nome: r.nome, punti: (r.gio ? numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " in 3 giornate" : "") + " · " + valoreRosa(r) : valoreRosa(r) + " · " + r.crediti + " 💰"), pos: r.pos }; })
-      : classificaStelle(st.giocatori);
+      : st.zombie ? classificaZombie(st.zombie) : classificaStelle(st.giocatori);   // 🧟 (il racconto: chi sopravvive)
     var profilo = window.SGNube && SGNube.profilo ? SGNube.profilo() : null;
     var me = profilo && st.giocatori.filter(function (g) { return String(g.nome).trim().toLowerCase() === String(profilo.nome || "").trim().toLowerCase(); })[0];
     if (me) salvaTrofeiAsta(t, { fase: "fine", sessione: st.sessione, formato: st.formato,
@@ -10815,7 +10897,7 @@
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, creditiSpesi: st.crediti - g.crediti, max: maxPuntataG(st, g),
           asteVinte: g.asteVinte || 0, stelle: g.stelle || 0, cinque: g.cinque || 0, nVoti: g.nVoti || 0, malus: g.malus || 0, haCarta: st.senzaCarta.indexOf(g.id) < 0, via: !!g.via, kit: g.kit.slice(),
-          votiDa: st.fase === "fine" ? (g.votiDa || []) : undefined };
+          votiDa: st.fase === "fine" && g.votiDa !== null ? (g.votiDa || []) : undefined };   // (🧟 il racconto: null = niente voti, niente riga «5 ⭐ da»)
       }),
       maledetta: !!st.maledetta,   // 🧨 la regola (per la saletta)
       round: st.tipi.some(function (x) { return x !== "normale"; }) ? "misti" : "normali",
@@ -10842,7 +10924,8 @@
       voto: st.fase === "voto" && st.voto ? { k: st.voto.k, n: st.voto.ordine.length, per: st.voto.ordine[st.voto.k], resta: Math.max(0, (st.voto.fine || 0) - ora), durata: st.voto.durata || KIT_MS,
         hanno: st.giocatori.filter(function (g) { return (st.voti[g.id] || {})[st.voto.ordine[st.voto.k]]; }).map(function (g) { return g.id; }) } : null,
       classifica: st.classifica || null,
-      titoli: st.fase === "fine" ? (st.titoli || []) : null
+      titoli: st.fase === "fine" ? (st.titoli || []) : null,
+      racconto: st.fase === "racconto" && st.zombie ? { r: st.zombie, p: st.zp, resta: Math.max(0, (st.zFine || 0) - ora), durata: st.zDur || 0, capo: nomeDi(st, st.capoZ) } : null   // 🧟 (il tema zombie)
     };
   }
 
@@ -11066,6 +11149,7 @@
       rete.invia({ t: "vm", vm: vmAsta(st) }); ricorda();
       if (t.aCheSiamo && st.iniziata && ["round", "scelta", "asta", "esito", "busta", "maledetta", "malEsito"].indexOf(st.fase) >= 0) t.aCheSiamo("round " + (st.roundIdx + 1) + " di " + TOT_ROUND);   // (nella Sala, per chi è fuori)
       else if (t.aCheSiamo && st.iniziata && st.fase === "voto") t.aCheSiamo("si votano i kit");
+      else if (t.aCheSiamo && st.iniziata && st.fase === "racconto") t.aCheSiamo("🧟 il racconto: chi sopravvive?");
     }
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
     function ricorda() { if (!st.morto && t.ricorda) t.ricorda(st.iniziata && st.fase !== "lobby" ? statoDaRicordare(st, "temi") : null); }
@@ -11081,6 +11165,7 @@
       st.scadenza = null;
       if (f === "round" || f === "esito" || f === "malEsito") { avantiDaSolo(ms); return bd(); }
       if (f === "scelta") { tempoScelta(Math.max(8000, ms)); return bd(); }
+      if (f === "racconto" && st.zombie) return passoRacconto(st.zp || 0, Math.max(5000, ms));   // 🧟 il racconto riparte dal passo dove era
       if (f === "voto") { if (!st.voto) st.voto = { ordine: st.giocatori.map(function (g) { return g.id; }), k: 0 }; if (!st.voti || typeof st.voti !== "object") st.voti = {}; return apriKit(Math.max(5000, ms)); }   // ⭐ il kit in passerella riparte coi secondi che mancano
       if (f === "maledetta" && st.mal) return turnoMalO();
       if (f === "busta" && st.busta) {
@@ -11318,9 +11403,34 @@
       st.roundIdx++;
       if (st.roundIdx < TOT_ROUND) return nuovoRound();
       stopTo(); st.fineAuto = null;
+      if (zombieOn(st.tema)) return apriRacconto();   // 🧟 (3 dic 2026) il racconto di sopravvivenza al posto del voto
       st.scenario = scenarioDi(st.tema);
       st.fase = "voto"; st.voti = {}; st.voto = { ordine: mischia(st.giocatori.map(function (g) { return g.id; })), k: 0 };   // ⭐ la passerella: i kit in un ordine a caso
       FX.round(); apriKit();
+    }
+    // 🧟 il racconto: chi tiene la partita lo calcola tutto e lo manda avanti un passo alla volta (ogni passo ha il suo tempo: più tempo
+    // alle frasi lunghe); ▶ o il dito di chi tiene la partita lo manda avanti prima. Finito: la classifica (chi sopravvive vince)
+    function apriRacconto() {
+      st.fase = "racconto"; st.scenario = null; st.zombie = raccontoZombie(st.giocatori, st.tema, true); st.capoZ = IO;
+      FX.round(); passoRacconto(0);
+    }
+    function passoRacconto(p, ms) {
+      if (st.fase !== "racconto" || !st.zombie) return;
+      var passi = SGAstaZombieVista.passiDi(st.zombie);
+      if (p >= passi.length) return chiudiRacconto();
+      stopTo(); st.capoZ = IO;   // (dopo un subentro il racconto lo manda avanti il vice)
+      var dur = SGAstaZombieVista.passoMs(st.zombie, passi[p]);
+      st.zp = p; st.zDur = dur; st.zFine = Date.now() + (ms || dur);
+      TM.dopo(function () { passoRacconto(p + 1); }, ms || dur);
+      bd();
+    }
+    function chiudiRacconto() {
+      stopTo(); st.zFine = null;
+      st.giocatori.forEach(function (g) { g.stelle = 0; g.nVoti = 0; g.cinque = 0; g.votiDa = null; g.malus = 0; });
+      st.classifica = classificaZombie(st.zombie);
+      st.titoli = titoliFine(st.giocatori, st.crediti, null);
+      st.zombie = null; st.fase = "fine"; FX.fine(); bd();
+      if (t.risultato) t.risultato(st.classifica);   // per il torneo online
     }
     // ⭐ (11 nov 2026) un kit in passerella: KIT_MS al massimo, si va avanti 1,5 s dopo che hanno votato tutti quelli che ci sono
     function apriKit(ms) {
@@ -11382,7 +11492,7 @@
       st.iniziata = false; st.fase = "lobby"; st.sessione = null; st.roundIdx = 0; st.chooserPtr = 0;
       st.tavolo = []; st.senzaCarta = []; st.asta = null; st.esito = null; st.classifica = null; st.voti = {}; st.scadenza = null;
       st.fineScelta = null; st.fineAuto = null; st.fineVoto = null; st.busta = null; st.scenario = null; st.titoli = null;
-      st.mal = null; st.malEsito = null; st.malPiano = null;
+      st.mal = null; st.malEsito = null; st.malPiano = null; st.zombie = null; st.zp = 0; st.zFine = null;
       st.giocatori = st.giocatori.filter(function (g) { return !g.via; });   // chi non c'è più esce dalla stanza
       st.giocatori.sort(function (a, b) { return (b.id === IO) - (a.id === IO); });   // (chi tiene la partita è il primo: in saletta ha la corona)
       st.giocatori.forEach(function (g) { g.crediti = st.crediti; g.kit = []; g.stelle = 0; g.asteVinte = 0; g.malus = 0; g.votiDa = []; g.st = statNuove(); });
@@ -11402,6 +11512,7 @@
       onVoto: function (x) { voto(IO, { per: x.per, v: x.v, s: st.sessione }); },
       onMal: function (x) { malMossa(IO, x); },
       onChiudiVoti: function () { if (st.fase === "voto") verificaVoti(true); },   // ⭐ (chi tiene la partita) il prossimo kit subito
+      onPassoZ: function (p) { if (st.fase === "racconto" && p === st.zp) passoRacconto(p + 1); },   // 🧟 (chi tiene la partita) il passo dopo del racconto
       onEsci: function () { stopTo(); clearTimeout(tAttesi); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); t.esci(); }
     };
     function disegna() { if (!st.morto && !cb._uscito) disegnaAstaVM(t, vmAsta(st), cb); }
@@ -11582,6 +11693,8 @@
     if (vm.fase === "asta") return salaAstaVM(t, vm, cb);
     if (vm.fase === "voto") return votoVM(t, vm, cb);                     // ⭐ il voto a un tocco
     cb._voto = null;
+    if (vm.fase === "racconto") return raccontoVM(t, vm, cb);             // 🧟 il racconto di sopravvivenza
+    cb._rz = null;
     if (vm.fase === "esito" && vm.esito && vm.esito.carta && SALA && SALA.chiave === chiaveVM(vm, vistaCarta(vm.esito.carta))) {
       var e0 = vm.esito, m = cb._martello = { k: chiaveVM(vm, vistaCarta(e0.carta)), fino: Date.now() + 1600, vm: vm };
       return aggiudica(battutaAggiudica(e0.chiNome, e0.prezzo, vm.budget), function () { cb._martello = null; if (cb._ver === ver && !cb._uscito) disegnaAstaVM(t, m.vm, cb); }, "AGGIUDICATO!");
@@ -11625,7 +11738,7 @@
 
     else if (vm.fase === "malEsito" && vm.malEsito) {   // 🧨 chi si è presa la carta maledetta e chi ha pagato
       var em = vm.malEsito; s.classList.add("as-esito");
-      nodiEsitoMal(el, em, myId).forEach(function (n) { s._contenuto.appendChild(n); });
+      nodiEsitoMal(el, Object.assign({ zombie: ZOMBIE_RACCONTO && vm.temaId === "zombie" }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
       if (em.chiId === myId && cb._vibMal !== vm.sessione + "|" + em.n) { cb._vibMal = vm.sessione + "|" + em.n; vibra([40, 60, 40]); }   // è toccata a te: un momento che conta
       piedeAuto(t, s, vm, cb, "Avanti ▶", "Si va avanti da soli…");
     }
@@ -11658,7 +11771,7 @@
   // (online) 🧨 l'asta al contrario della carta maledetta vista da questo telefono: i tasti solo a chi è di turno
   function salaMalVM(t, vm, cb) {
     var M = vm.mal, myId = cb.myId, io = trova(vm.giocatori, myId);
-    salaMal(t, { chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: ZOMBIE_RACCONTO && vm.temaId === "zombie", chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
       persone: vm.giocatori.map(function (g) { return { id: g.id, nome: g.nome, offerta: (M.offerte || {})[g.id] || 0, crediti: g.crediti, via: !!g.via }; }),
       turnoId: M.turnoId, forzato: M.forzato, giro: M.giro, resta: M.resta, durata: M.durata, io: io ? myId : "—",
       onPaga: function () { cb.onMal({ n: M.n, a: "paga", prezzo: M.prezzo + 1 }); },
@@ -11817,6 +11930,7 @@
     if (vm.fase === "scambi") return "🔄 Scambi a fine asta";
     if (vm.fase === "esito") return vm.esito && vm.esito.buste ? "✉️ Buste aperte!" : "Aggiudicata!";
     if (vm.fase === "voto") return "I kit in passerella";
+    if (vm.fase === "racconto") return "🧟 Chi sopravvive?";
     return "L'Asta";
   }
 

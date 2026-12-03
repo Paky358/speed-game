@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 510,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta, Sopravvivenza Zombie: il racconto di chi sopravvive 🧟",
+    descrizione: [
+      "🧟 Nel tema «Sopravvivenza Zombie» alla fine non si vota più: parte il racconto, giorno dopo giorno e notte dopo notte. A ogni fase arriva un'emergenza (l'orda, la fuga, la fame, il buio, l'assedio, la ferita, il panico) e mette alla prova un pezzo del vostro kit: 🔪 arma, 🏠 rifugio, 🚗 trasporto o 🤝 compagno. Vince l'ultimo che resta in piedi.",
+      "🎒 In alto gli zaini di tutti: chi perde l'arma, chi resta ferito 🩹, chi è fuori 💀. Le carte migliori ti salvano più spesso, ma con un trucco furbo anche un cucchiaio può bastare: le frasi sono 2.340, scritte apposta per ognuno dei 264 oggetti.",
+      "◀ ▶ Si va avanti da soli, oppure col tasto o col dito; online va avanti chi tiene la partita, per tutti insieme, e ognuno può tornare indietro sul suo telefono. Alla fine «🎬 Il momento che ha deciso», le fasce svelate e la classifica: chi sopravvive e quando sono usciti gli altri.",
+      "🧨 Qui la carta maledetta non toglie mezza stella: attira gli zombie. Gli altri temi restano col voto ⭐ di sempre."
+    ]
+  },
+  {
     v: 509,
     data: "3 dicembre 2026",
     titolo: "L'Arena: avanti e indietro nel racconto ◀ ▶",

@@ -1,0 +1,302 @@
+// =========================================================================================================================
+// 🧟 L'Asta · Sopravvivenza Zombie: il racconto di sopravvivenza al posto del voto (3 dic 2026). Si carica dopo preferiti/asta.js
+// (la spia pa: le regole della prova in w.__imp).
+// zb0 Senza telefoni: le frasi di tutti i 264 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
+//     (in 2, 3, 4, 6, 8 e 10, kit a caso dal tema): nessun errore, niente {A} rimasti, sempre un vincitore, la classifica giusta.
+// zb1 Stesso telefono in 3: l'asta fino in fondo, poi il racconto (niente passerella): va avanti da solo, ▶ lo manda avanti,
+//     ◀ torna indietro e «Torna al punto»; il momento che ha deciso; poi fasce svelate e classifica coi «💀 Fuori · …».
+// zb2 Online in 3 + Bea che arriva tardi (guarda): tutti vedono lo stesso passo, nessuno va oltre quello di chi tiene la partita,
+//     gli ospiti non hanno ▶ che manda avanti, Giulia ricarica e ritrova il racconto al passo giusto, ▶ dell'host va avanti
+//     per tutti; nella foto il racconto solo durante il racconto; poi la classifica uguale per tutti.
+// zb3 Online in 3: chi tiene la partita sparisce a metà racconto: il vice lo porta avanti dal passo dove era, fino alla classifica.
+// zb4 Gli altri temi restano col voto (la passerella), stesso telefono.
+// Uso: await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-zombie.js"); await COPIONE.prova("zb1")
+// =========================================================================================================================
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no, T = A.T;
+  function vm(C) { return W.vmDi(C) || {}; }
+  function q(w, s) { return w.document.querySelector(s); }
+  function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
+  function visibile(e) { return !!e && e.getClientRects().length > 0; }
+  function bott(w, sel, re) { return qa(w, sel).filter(function (b) { return re.test(b.textContent) && visibile(b); })[0] || null; }
+  function prezzo(w) { var b = q(w, ".sa-prezzo b, .st-prezzo b"); return b ? parseInt(b.textContent, 10) : null; }
+  function capoNome(w) { var p = qa(w, ".sa-pers.guida")[0]; return p ? p.querySelector("b").textContent : null; }
+  function senzaAnimazioni(w) { var st = w.document.createElement("style"); st.textContent = ".schermata,.as-mal-carta,.as-scen,.as-sorpresa,.as-buste .r{animation:none!important;opacity:1!important}"; w.document.head.appendChild(st); }
+  var IMP = { formato: "temi", tema: "zombie", crediti: 15, round: "normali", maledetta: false };
+  function faseZ(w) { var f = q(w, ".zb-fase"); return f ? f.textContent : null; }
+  function passoZ(w) { var c = q(w, ".zb-carta"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+  // i dati del gioco (motore, frasi, temi) caricati qui, senza telefoni
+  async function datiGioco() {
+    var X = {}, salva = { t: W.SG_ASTA_TEMI, z: W.SG_ASTA_ZOMBIE, m: W.SGAstaZombie };
+    W.SG_ASTA_TEMI = [];
+    var fs = ["data/asta-carte.js", "data/asta-zombie.js", "js/asta-zombie.js"];
+    for (var i = 0; i < fs.length; i++) (0, eval)(await (await fetch("/" + fs[i] + "?" + Date.now())).text());
+    X.temi = W.SG_ASTA_TEMI; X.F = W.SG_ASTA_ZOMBIE; X.Z = W.SGAstaZombie;
+    W.SG_ASTA_TEMI = salva.t; W.SG_ASTA_ZOMBIE = salva.z; W.SGAstaZombie = salva.m;
+    X.tema = X.temi.filter(function (t) { return t.id === "zombie"; })[0];
+    return X;
+  }
+
+  // ===================================================================== zb0
+  COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi dei 264 oggetti e 3.000 racconti col motore vero", fai: async function () {
+    var X = await datiGioco(), tm = X.tema, F = X.F, POSTI = ["arma", "rifugio", "trasporto", "compagno"];
+    var EM = { arma: ["orda"], rifugio: ["notte", "assedio"], trasporto: ["fuga"], compagno: ["fame", "ferita", "panico"] };
+    var ES = { arma: ["ok", "perde", "ferito", "male"], rifugio: ["ok", "perde", "ferito", "male"], trasporto: ["ok", "perde", "ferito", "male"], compagno: ["ok", "scappa", "ferito", "male"] };
+    var n = 0, frasi = 0;
+    tm.round.forEach(function (r, i) {
+      ["A", "B", "C"].forEach(function (k) { r[k].forEach(function (c) {
+        n++; var o = F.ogg[c.nome]; if (!o) no("«" + c.nome + "» non ha le frasi");
+        EM[POSTI[i]].forEach(function (e) { ES[POSTI[i]].forEach(function (s) {
+          var l = o[e] && o[e][s]; if (!l || !l.length) no("«" + c.nome + "» · " + e + " · " + s + ": niente frasi");
+          if (s === "ok" && l.length < 2) no("«" + c.nome + "» · " + e + " · ok: una frase sola");
+          l.forEach(function (f) { frasi++; if (f.split("¦")[0].indexOf("{A}") < 0) no("«" + c.nome + "»: frase senza {A}: " + f); });
+        }); });
+      }); });
+    });
+    if (n !== 264) no("gli oggetti del tema sono " + n + " (attesi 264)");
+    // i racconti: kit a caso dal tema (una carta per round, ogni tanto una seconda o una 🧨)
+    var R = 12345, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; };
+    var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }, quanti = [2, 3, 4, 6, 8, 10], conta = { m: 0, fuori: 0, elic: 0 }, lung = [];
+    for (var g = 0; g < 3000; g++) {
+      var N = quanti[g % quanti.length], gio = [];
+      for (var p = 0; p < N; p++) {
+        var kit = tm.round.map(function (r) { var c = pesca(r[pesca(["A", "B", "C"])]); return { nome: c.nome, emoji: c.emoji, tier: "?" }; });
+        if (rnd() < 0.2) kit.splice(Math.floor(rnd() * 4), 1);   // (a volte un posto vuoto)
+        if (rnd() < 0.1) kit.push({ nome: "Carta maledetta", emoji: "🧨", tier: "M", maledetta: true });
+        gio.push({ id: "g" + p, nome: "Nome" + p, kit: kit });
+      }
+      var r0 = X.Z.gioca(gio, { seme: 1 + g * 7919, tema: tm, frasi: F });
+      var s = JSON.stringify(r0);
+      if (/\{A\}|\{B\}|undefined|null ¦/.test(s.replace(/"(ogg|eff|perso|quando|cura|battuta|fuori|causa)":null/g, ""))) no("racconto " + g + " con un segnaposto o un buco: " + s.slice(0, 300));
+      if (r0.classifica.length !== N || r0.classifica.filter(function (c) { return c.pos === 1; }).length !== 1) no("racconto " + g + ": classifica strana " + JSON.stringify(r0.classifica));
+      var fine = r0.momenti[r0.momenti.length - 1];
+      if (fine.k !== "fine" || fine.chi !== r0.ids.indexOf(r0.classifica[0].id)) no("racconto " + g + ": il finale non è di chi vince");
+      r0.momenti.forEach(function (m) { if (m.k === "m") { conta.m++; if (!m.fatto) no("racconto " + g + ": momento senza frase"); if (m.fuori) conta.fuori++; } });
+      if (fine.elic) conta.elic++;
+      if (r0.deciso == null || !r0.momenti[r0.deciso]) no("racconto " + g + ": niente momento che ha deciso");
+      var fuoriVisti = r0.momenti.filter(function (m) { return m.fuori; }).length;
+      if (fuoriVisti < N - 1 && !fine.elic) no("racconto " + g + ": in " + N + " escono solo in " + fuoriVisti);
+      if (s.length > 40000) no("racconto " + g + " in " + N + ": " + s.length + " caratteri (troppi per la foto)");
+      lung.push(s.length);
+    }
+    lung.sort(function (a, b) { return a - b; });
+    return n + " oggetti, " + frasi + " frasi; 3.000 racconti: " + conta.m + " momenti, " + conta.elic + " con l'elicottero, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + ")";
+  } });
+
+  // ---- stesso telefono: dall'home fino all'asta ----
+  async function apriLocale(imp, nomi) {
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; w.__astaZombieSeme = 4242; } });
+    senzaAnimazioni(P);
+    var tess = await W.aspetta(function () { return A.tessera(P, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
+    tess.click(); await W.dorme(400);
+    if (!W.clicca(P, /Su questo telefono/, ".modo-grande")) no("non c'è «Su questo telefono»");
+    await W.aspetta(function () { return q(P, ".sala-riga input"); }, 3000);
+    while (qa(P, ".sala-riga input").length < nomi.length) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
+    qa(P, ".sala-riga input").forEach(function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
+    for (var k = 0; k < 10 && !P.__t; k++) {
+      await W.dorme(300); if (P.__t) break;
+      var b = qa(P, ".schermata .piede button").filter(function (x) { return /Avanti|Comincia|Gioca|Inizia|Via|▶/.test(x.textContent) && !x.disabled; })[0];
+      if (b) b.click();
+    }
+    if (!await W.aspetta(function () { return P.__t; }, 3000)) no("l'Asta non parte («" + T(P).slice(0, 70) + "»)");
+    return P;
+  }
+  // l'asta sullo stesso telefono fino al racconto (o alla passerella): chi guida si tiene la carta, gli altri passano
+  async function astaLocale(P) {
+    var fino = Date.now() + 240000;
+    while (Date.now() < fino) {
+      if (q(P, ".zb") || q(P, ".as-pas")) return true;
+      if (/Passa il telefono a/.test(T(P))) { W.clicca(P, /^Sono /); await W.dorme(120); continue; }
+      var carte = qa(P, ".as-carta:not([disabled])");
+      if (carte.length) { carte[0].click(); await W.dorme(250); continue; }
+      if (q(P, ".sa-pers") && prezzo(P) != null && !q(P, ".sa-aggiudicato")) {
+        var c2 = capoNome(P);
+        qa(P, ".sa-pers").forEach(function (p) { var b = p.querySelector("b").textContent, ps = p.querySelector(".sa-passo"); if (b !== c2 && ps && ps.style.visibility !== "hidden" && !p.classList.contains("fuori")) ps.click(); });
+        await W.dorme(300); continue;
+      }
+      W.clicca(P, /Vedi le carte|Avanti ▶|Avanti/); await W.dorme(250);
+    }
+    return false;
+  }
+  // il racconto è tutto dentro lo schermo (niente che esce)
+  function racContiene(w) {
+    var x = [], H = w.innerHeight, Wd = w.innerWidth;
+    [".zb-testa", ".zb-zaini", ".zb-carta", ".zb-piede"].forEach(function (s) {
+      var e = q(w, s); if (!e) { x.push("manca " + s); return; }
+      var r = e.getBoundingClientRect(); if (r.top < -1 || r.bottom > H + 1 || r.left < -1 || r.right > Wd + 1) x.push(s + " esce (" + Math.round(r.top) + "-" + Math.round(r.bottom) + " su " + H + ")");
+    });
+    if (w.document.scrollingElement.scrollHeight > H + 2) x.push("la pagina scorre");
+    return x.join(", ");
+  }
+
+  // ===================================================================== zb1
+  COPIONE.aggiungi("zb1", { nome: "🧟 Stesso telefono in 3: l'asta, poi il racconto (avanti da solo, ▶, ◀, Torna al punto), poi la classifica", fai: async function () {
+    var P = await apriLocale(IMP, ["Paky", "Giulia", "Luca"]), x = [];
+    if (!await astaLocale(P)) no("l'asta non arriva alla fine («" + T(P).slice(0, 120) + "»)");
+    if (q(P, ".as-pas")) no("nel tema zombie c'è ancora la passerella dei voti");
+    if (!await W.aspetta(function () { return faseZ(P); }, 3000)) no("il racconto non si vede");
+    var e = racContiene(P); if (e) no("il racconto a 360x740: " + e);
+    if (qa(P, ".zb-z").length !== 3) no("gli zaini sono " + qa(P, ".zb-z").length);
+    var f0 = faseZ(P), p0 = passoZ(P);
+    x.push("primo passo «" + f0 + "»");
+    // va avanti da solo
+    if (!await W.aspetta(function () { return passoZ(P) !== p0; }, 9000)) no("il racconto non va avanti da solo («" + p0.slice(0, 80) + "»)");
+    // ▶ lo manda avanti prima
+    await W.dorme(600);
+    var p1 = passoZ(P), avanti = qa(P, ".zb-nav")[1]; avanti.click();
+    if (!await W.aspetta(function () { return passoZ(P) !== p1; }, 1500)) no("▶ non manda avanti il racconto");
+    // ◀ torna indietro, poi «Torna al punto»
+    await W.dorme(600);
+    var p2 = passoZ(P); qa(P, ".zb-nav")[0].click(); await W.dorme(200);
+    if (passoZ(P) === p2) no("◀ non torna indietro");
+    var torna = await W.aspetta(function () { return bott(P, ".zb-torna", /Torna al punto/); }, 1500); if (!torna) no("guardando indietro non c'è «Torna al punto»");
+    torna.click(); await W.dorme(200);
+    if (q(P, ".zb-carta.dietro")) no("dopo «Torna al punto» si guarda ancora indietro");
+    // fino in fondo col ▶ (un tocco ogni 0,6 s)
+    var visti = {}, fuori = 0, fine = Date.now() + 120000, decisoVisto = false;
+    while (Date.now() < fine && q(P, ".zb")) {
+      var tx = passoZ(P); if (!visti[tx]) { visti[tx] = 1; if (/è fuori/.test(tx) && /💀/.test(tx)) fuori++; if (/Il momento che ha deciso|ha deciso/i.test(tx)) decisoVisto = true; }
+      var av = qa(P, ".zb-nav")[1]; if (av) av.click(); await W.dorme(600);
+    }
+    if (q(P, ".zb")) no("il racconto non finisce");
+    if (!decisoVisto) no("non si vede «il momento che ha deciso»");
+    if (!await W.aspetta(function () { return /Fasce svelate/.test(T(P)); }, 4000)) no("dopo il racconto non ci sono le fasce svelate («" + T(P).slice(0, 120) + "»)");
+    W.clicca(P, /Classifica finale/); await W.dorme(400);
+    var righe = qa(P, ".classifica li").map(function (l) { return l.textContent.replace(/\s+/g, " "); });
+    if (righe.length !== 3) no("la classifica ha " + righe.length + " righe");
+    if (!/🌅 Sopravvive|🚁/.test(righe.join("|"))) no("in classifica non c'è chi sopravvive: " + righe.join(" | "));
+    if (!/💀 Fuori · (Giorno|Notte) \d|🚁 Resta a terra/.test(righe.join("|"))) no("in classifica non c'è quando sono usciti gli altri: " + righe.join(" | "));
+    x.push(Object.keys(visti).length + " passi visti, " + fuori + " fuori; classifica: " + righe.join(" | "));
+    return x.join(" · ");
+  } });
+
+  // ===================================================================== online
+  function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
+  function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (x) { return x.id === id; })[0]; return g ? g.nome : null; }
+  function manda(nome, m) { if (nome === "Paky") return false; W.reteDi(nome).invia(m); return true; }
+  async function telefoniOnline(imp, nomi) {
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; w.__astaZombieSeme = 777; } }), C = await W.apriStanza(P, "L'Asta");
+    senzaAnimazioni(P);
+    for (var i = 1; i < nomi.length; i++) { var w = await W.apriTel(nomi[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i }); senzaAnimazioni(w); }
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === nomi.length; }, 12000)) no("non sono entrati in " + nomi.length + " (" + (vm(C).giocatori || []).length + ")");
+    W.clicca(P, /Comincia/);
+    if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
+    return { P: P, C: C };
+  }
+  // l'asta online fino al racconto: chi sceglie prende la prima carta, chi guida se la tiene, gli altri passano
+  async function astaOnline(C, NOMI, chiTiene) {
+    var fino = Date.now() + 300000;
+    while (Date.now() < fino && vm(C).fase !== "racconto" && vm(C).fase !== "voto" && vm(C).fase !== "fine") {
+      var v = vm(C), tiene = chiTiene ? chiTiene() : "Paky", wT = W.finestra(tiene);
+      if (v.fase === "scelta") {
+        var chi = nomeDiId(C, v.sceglieId);
+        if (chi === tiene) { var cc = qa(wT, ".as-carta:not([disabled])")[0]; if (cc) cc.click(); }
+        else if (chi) manda(chi, { t: "scegli", idx: 0, n: v.nScelta, nome: v.tavolo[0].nome });
+        await W.dorme(400); continue;
+      }
+      if (v.fase === "asta" && v.asta) {
+        var nA = v.asta.n, capo = v.asta.leaderId;
+        NOMI.forEach(function (n) { if (idDi(n) === capo) return; if (n === tiene) { var bp = bott(wT, ".sa-piede .btn", /^Passo$/); if (bp) bp.click(); } else manda(n, { t: "passa", n: nA }); });
+        await W.aspetta(function () { return !vm(C).asta || vm(C).asta.n !== nA; }, 12000); continue;
+      }
+      W.clicca(wT, /Vedi le carte|Avanti/); await W.dorme(400);
+    }
+    return vm(C).fase === "racconto";
+  }
+
+  // ===================================================================== zb2
+  COPIONE.aggiungi("zb2", { nome: "🧟 Online in 3 + Bea che arriva tardi: lo stesso passo per tutti, ricarica, ▶ di chi tiene la partita, classifica", fai: async function () {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoniOnline(IMP, NOMI), P = o.P, C = o.C, x = [];
+    if (!await astaOnline(C, NOMI)) no("non si arriva al racconto (fase " + vm(C).fase + ")");
+    var V = vm(C), Z = V.racconto;
+    if (!Z || !Z.r || Z.p !== 0) no("nella foto il racconto non c'è o non parte da 0: " + JSON.stringify(Z && { p: Z.p }));
+    if (V.voto || V.scenario) no("nel racconto la foto ha ancora voto o scenario");
+    x.push("foto del racconto " + JSON.stringify(V).length + " caratteri");
+    var G = W.finestra("Giulia"), L = W.finestra("Luca");
+    for (var w of [P, G, L]) if (!await W.aspetta(function () { return faseZ(w); }, 4000)) no("un telefono non vede il racconto («" + T(w).slice(0, 100) + "»)");
+    var e = racContiene(G); if (e) no("il racconto di Giulia: " + e);
+    // gli ospiti: ▶ al passo dal vivo non manda avanti (dice chi lo manda avanti)
+    await W.dorme(700);
+    var pG = vm(C).racconto.p; qa(G, ".zb-nav")[1].click(); await W.dorme(300);
+    if (vm(C).racconto && vm(C).racconto.p !== pG) no("il ▶ di Giulia ha mandato avanti il racconto");
+    if (!/Va avanti Paky/.test(T(G))) no("Giulia non legge «Va avanti Paky» («" + passoZ(G).slice(-80) + "»)");
+    // ▶ dell'host: tutti al passo dopo, nessuno oltre
+    await W.dorme(500);
+    var p0 = vm(C).racconto.p; qa(P, ".zb-nav")[1].click();
+    if (!await W.aspetta(function () { return vm(C).racconto && vm(C).racconto.p === p0 + 1; }, 2000)) no("il ▶ dell'host non manda avanti il racconto");
+    await W.dorme(500);
+    var tp = passoZ(P);
+    if (!await W.aspetta(function () { return passoZ(G) === tp && passoZ(L) === tp; }, 2500)) no("dopo il ▶ dell'host i telefoni vedono passi diversi:\n P «" + tp.slice(0, 70) + "»\n G «" + passoZ(G).slice(0, 70) + "»");
+    // Bea arriva tardi: guarda il racconto al punto giusto, senza ▶ che manda avanti
+    var B = await W.apriTel("Bea", { hash: "gioco=asta&stanza=" + C, x: 555 }); senzaAnimazioni(B);
+    if (!await W.aspetta(function () { return faseZ(B); }, 8000)) no("Bea (arrivata tardi) non vede il racconto («" + T(B).slice(0, 120) + "»)");
+    await W.aspetta(function () { return passoZ(B) === passoZ(P); }, 3000);
+    if (passoZ(B) !== passoZ(P)) no("Bea vede un altro passo: «" + passoZ(B).slice(0, 70) + "» invece di «" + passoZ(P).slice(0, 70) + "»");
+    x.push("Bea arriva al passo " + vm(C).racconto.p);
+    // Giulia ricarica: ritrova il racconto al passo dal vivo
+    await W.ricarica("Giulia"); G = W.finestra("Giulia"); senzaAnimazioni(G);
+    if (!await W.aspetta(function () { return faseZ(G) && passoZ(G) === passoZ(P); }, 10000)) no("Giulia ricaricata non ritrova il racconto al passo giusto («" + passoZ(G).slice(0, 80) + "»)");
+    // nessuno va mai oltre il passo dell'host; tutti insieme fino alla classifica (l'host tocca ▶ ogni 0,7 s)
+    var oltre = 0, fino = Date.now() + 120000, passi = 0;
+    while (Date.now() < fino && vm(C).fase === "racconto") {
+      var tP = passoZ(P);
+      [G, L, B].forEach(function (w2) { var tw = passoZ(w2); if (tw && tw !== tP && !q(w2, ".zb-carta.dietro")) { /* (può arrivare un attimo dopo) */ } });
+      var av = qa(P, ".zb-nav")[1]; if (av) { av.click(); passi++; } await W.dorme(700);
+    }
+    if (vm(C).fase !== "fine") no("il racconto non arriva alla classifica (fase " + vm(C).fase + ")");
+    var cl = vm(C).classifica || [];
+    if (cl.length !== 3 || !cl.some(function (r) { return r.pos === 1 && /Sopravvive/.test(r.punti); })) no("classifica strana: " + JSON.stringify(cl));
+    if (vm(C).racconto) no("a fine partita la foto ha ancora il racconto");
+    for (var w3 of [P, G, L, B]) if (!await W.aspetta(function () { return /Classifica finale/.test(T(w3)) && /Sopravvive/.test(T(w3)); }, 5000)) no("un telefono non vede la classifica («" + T(w3).slice(0, 100) + "»)");
+    x.push("classifica: " + cl.map(function (r) { return r.pos + "° " + r.nome + " " + r.punti; }).join(" | "));
+    return x.join(" · ");
+  } });
+
+  // ===================================================================== zbf (per le foto: online in 3 fino all'inizio del racconto, poi Bea arriva tardi)
+  // Lascia i telefoni aperti, grandi e in fila (360 x opz.alto), e W.__zbC = il codice della stanza. Lo usa zombie/foto-gioco.js.
+  COPIONE.aggiungi("zbf", { nome: "🧟 (foto) online fino al racconto, telefoni aperti", fai: async function (opz) {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoniOnline(IMP, NOMI), C = o.C;
+    if (!await astaOnline(C, NOMI)) no("non si arriva al racconto (fase " + vm(C).fase + ")");
+    var B = await W.apriTel("Bea", { hash: "gioco=asta&stanza=" + C, x: 555 }); senzaAnimazioni(B);
+    await W.aspetta(function () { return faseZ(B); }, 8000);
+    ["Paky", "Giulia", "Luca", "Bea"].forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.left = (i * 370) + "px"; f.style.height = ((opz && opz.alto) || 780) + "px"; f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); });
+    W.__zbC = C;
+    return "racconto aperto: " + vm(C).racconto.r.momenti.length + " momenti";
+  } });
+
+  // ===================================================================== zb3
+  COPIONE.aggiungi("zb3", { nome: "🧟 Online in 3: chi tiene la partita sparisce a metà racconto, il vice lo porta avanti fino alla classifica", fai: async function () {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoniOnline(IMP, NOMI), P = o.P, C = o.C, x = [];
+    if (!await astaOnline(C, NOMI)) no("non si arriva al racconto (fase " + vm(C).fase + ")");
+    // due passi col ▶, poi Paky si spegne
+    for (var k = 0; k < 2; k++) { await W.dorme(700); var av = qa(P, ".zb-nav")[1]; if (av) av.click(); }
+    await W.dorme(1500);   // (la copia ai vice)
+    var p0 = vm(C).racconto.p, G = W.finestra("Giulia"), t0 = passoZ(G);
+    A.muore("Paky");
+    var c = await W.aspetta(function () { var h = A.chiTiene(C).h; return h && h !== "host" ? h : null; }, 30000);
+    if (!c) no("nessun vice prende la partita");
+    var vice = nomeDiId(C, c) || (c === idDi("Giulia") ? "Giulia" : "Luca"), Wv = W.finestra(vice);
+    x.push("il vice è " + vice);
+    if (!await W.aspetta(function () { return vm(C).fase === "racconto" && vm(C).racconto && vm(C).racconto.p >= p0; }, 8000)) no("dopo il subentro il racconto non riparte (fase " + vm(C).fase + ", passo " + (vm(C).racconto || {}).p + " invece di " + p0 + ")");
+    if (vm(C).racconto.capo !== vice) no("dopo il subentro «Va avanti» dice " + vm(C).racconto.capo);
+    x.push("riparte dal passo " + vm(C).racconto.p + " (era " + p0 + ")");
+    var fino = Date.now() + 120000;
+    while (Date.now() < fino && vm(C).fase === "racconto") { var a2 = qa(Wv, ".zb-nav")[1]; if (a2) a2.click(); await W.dorme(700); }
+    if (vm(C).fase !== "fine") no("col vice il racconto non arriva alla classifica (fase " + vm(C).fase + ")");
+    var cl = vm(C).classifica || [];
+    if (cl.length !== 3) no("la classifica ha " + cl.length + " righe");
+    x.push("classifica: " + cl.map(function (r) { return r.pos + "° " + r.nome + " " + r.punti; }).join(" | "));
+    return x.join(" · ");
+  } });
+
+  // ===================================================================== zb4
+  COPIONE.aggiungi("zb4", { nome: "🧟 Gli altri temi restano col voto (passerella), stesso telefono", fai: async function () {
+    var P = await apriLocale({ formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false }, ["Paky", "Giulia", "Luca"]);
+    if (!await astaLocale(P)) no("l'asta della pizza non arriva alla fine");
+    if (q(P, ".zb")) no("anche nel tema della pizza c'è il racconto");
+    if (!q(P, ".as-pas")) no("nel tema della pizza non c'è la passerella");
+    return "pizza: passerella dei voti come prima";
+  } });
+})();

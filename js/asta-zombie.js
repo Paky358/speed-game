@@ -41,6 +41,7 @@
     pesoBase: 0.5, pesoForza: 0.08, pesoAtt: 0.45,   // chi viene messo alla prova: chi ha poco passa inosservato
     quanti: 0.85,          // quanti vengono messi alla prova a ogni fase (sui vivi)
     grazia: 2,             // nelle prime fasi nessuno è fuori (al massimo si salva per un pelo)
+    maledetta: 1,          // 🧨 chi ha la carta maledetta: un po' di attenzione in più, sempre
     fasi: 10               // al massimo 5 giorni e 5 notti; poi l'elicottero
   };
 
@@ -93,7 +94,7 @@
     var F = opz.frasi, R = caso(opz.seme || 1), ctx = { usate: {}, b: 0 }, momenti = [], usciti = [];
     var S = giocatori.map(function (g, i) {
       var kk = kitDi(g, opz.tema, F);
-      return { i: i, id: g.id, nome: g.nome, kit: kk.kit, mal: kk.mal, vivo: true, ferito: 0, att: 0, saltato: 0, persi: [], causa: null };
+      return { i: i, id: g.id, nome: g.nome, kit: kk.kit, mal: kk.mal, vivo: true, ferito: 0, att: kk.mal.length ? N.maledetta : 0, saltato: 0, persi: [], causa: null };
     });
     function vivi() { return S.filter(function (s) { return s.vivo; }); }
     var ultimi = [null, null];
@@ -131,7 +132,7 @@
           if (ogg && fr.perde && fr.perde.length) modi.push("perde");
           if (ogg && fr.scappa && fr.scappa.length) modi.push("scappa");
           if (!s.ferito && fr.ferito && fr.ferito.length) modi.push("ferito");
-          if (!modi.length) es = vivi().length > 1 ? "male" : "ok";
+          if (!modi.length) es = vivi().length > 1 && f >= N.grazia ? "male" : "ok";   // (nelle fasi di grazia si salva comunque)
           else eff = pesca(R, modi);
         }
         var chiave = es === "cava" ? eff : es, testo = frase(R, ctx, fr[chiave], s);
@@ -139,11 +140,12 @@
         var m = { k: "m", chi: s.i, tipo: tipo, posto: E.posto, ogg: ogg ? { nome: ogg.nome, emoji: ogg.emoji, tier: ogg.tier } : null,
           es: es, eff: eff, fatto: testo.fatto, battuta: testo.battuta, att: s.att >= 1 && s.causa ? s.causa : null };
         // le conseguenze: l'oggetto perso (o il compagno scappato) non torna; la ferita si ricorda (e si cura col compagno giusto)
-        if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; }
+        if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = (notte ? "Notte " : "Giorno ") + g; }
         else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null; }   // (perso quello che faceva rumore: non è più lui ad attirarli)
         else if (eff === "ferito") s.ferito = 1;
         if (es === "ok" && tipo === "ferita" && s.ferito) { s.ferito = 0; m.cura = 1; }
         s.att *= N.attSceso;
+        if (s.mal.length) s.att = Math.max(s.att, N.maledetta);   // 🧨 la carta maledetta attira gli zombie per tutto il racconto
         if (ogg && /r/.test(ogg.tag)) { s.att += N.rumore; s.causa = eff === "perde" || eff === "scappa" ? null : ogg.nome; }
         momenti.push(m);
       });
@@ -155,7 +157,7 @@
       for (; j2 < V2.length - 1; j2++) { r2 -= w2[j2]; if (r2 < 0) break; }
       vince = V2[j2];
       elic = V2.filter(function (s) { return s !== vince; }).map(function (s) { return s.i; });
-      V2.forEach(function (s) { if (s !== vince) { s.vivo = false; usciti.push(s.i); } });
+      V2.forEach(function (s) { if (s !== vince) { s.vivo = false; usciti.push(s.i); s.quando = "alba"; } });
     } else vince = V2[0];
     var fin = frase(R, ctx, elic ? (F.finale || {}).elicottero : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
     momenti.push({ k: "fine", chi: vince.i, elic: elic, fatto: fin.fatto.replace(/\{B\}/g, elic ? elic.map(function (i) { return S[i].nome; }).join(" e ") : ""), battuta: fin.battuta });
@@ -165,7 +167,7 @@
     if (deciso < 0) deciso = momenti.length - 1;
     // la classifica: chi è uscito dopo sta più in alto
     var ordine = [vince.i].concat(usciti.slice().reverse().filter(function (i) { return i !== vince.i; }));
-    var classifica = ordine.map(function (i, p) { return { id: S[i].id, nome: S[i].nome, pos: p + 1 }; });
+    var classifica = ordine.map(function (i, p) { return { id: S[i].id, nome: S[i].nome, pos: p + 1, quando: S[i] === vince ? null : S[i].quando || null }; });
     if (elic) classifica.forEach(function (c, p) { if (p > 0 && p <= elic.length) c.pos = 2; });   // (i rimasti a terra pari merito)
     var zaini = S.map(function (s) {
       return { chi: s.i, nome: s.nome, vivo: s === vince, ferito: s.ferito, posti: POSTI.map(function (p) {
@@ -173,7 +175,7 @@
         return { posto: p, ogg: x ? { nome: x.nome, emoji: x.emoji, tier: x.tier } : null, perso: persi.length ? { nome: persi[0].nome, emoji: persi[0].emoji, tier: persi[0].tier } : null };
       }) };
     });
-    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, nomi: S.map(function (s) { return s.nome; }) };
+    return { momenti: momenti, classifica: classifica, deciso: deciso, zaini: zaini, nomi: S.map(function (s) { return s.nome; }), ids: S.map(function (s) { return s.id; }) };
   }
 
   var API = { gioca: gioca, kitDi: kitDi, POSTI: POSTI, EMERGENZE: EMERGENZE, N: N, caso: caso };
