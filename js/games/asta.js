@@ -7294,7 +7294,7 @@
       tira = att("A", et.tira, kR === "corta" ? [[0, 0.475, 0.7], [0.34, 0.475, 0.7], [0.42, 0.494, 0.741]] : kR === "lunga" ? [[0, 0.4, 0.6], [0.28, 0.42, 0.63], [0.42, 0.494, 0.741]]
         : kR === "pausa" ? [[0, 0.44, 0.66], [0.3, 0.47, 0.71], [0.35, 0.482, 0.727], [0.39, 0.482, 0.727], [0.42, 0.494, 0.741]] : [[0, 0.44, 0.66], [0.3, 0.45, 0.68], [0.42, 0.494, 0.741]]);
       sc.variante = kR;
-      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]], [[0, { cade: -0.8 }], [0.17, { cade: -0.8 }], [0.29, {}]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), ancora a terra, si rialza prima del tiro, poi entra con gli altri (uguale in ogni esito)
+      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), IN PIEDI fin dall'inizio, poi entra con gli altri (uguale in ogni esito). 3 dic 2026 (il proprietario: «resta a terra mentre si batte il rigore e si alza solo dopo»): prima partiva a terra, e sulla scritta «🎯 RIGORE» la scena sta ferma al suo inizio, quindi lo si vedeva steso per tutta la scritta (e di nuovo nel rigore da ripetere); la caduta si vede già nell'azione del fallo (frig)
       att("arb", null, [[0, 0.3, 0.74]]); sc.fischi = [0.3];   // (l'arbitro fischia: si può tirare)
       palla([[0, 0.5, 0.75, 0], [0.42, 0.5, 0.75, 0]]);
       var qR = rnd() < 0.3 ? 1.9 : 0.3, lR = rnd() < 0.5 ? 1 : -1;   // (14 nov 2026 sera: i numeri a caso sempre gli stessi, con la ribattuta o senza: fino al calcio identico)

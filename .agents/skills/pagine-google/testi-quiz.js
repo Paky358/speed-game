@@ -79,14 +79,36 @@ module.exports = {
     ]
   },
   asta: {
-    titolo: "L'Asta online: carte all'asta con gli amici",
-    descr: "Gioca a L'Asta online con gli amici, gratis dal telefono: rilancia per le carte migliori, costruisci il tuo kit e fatelo votare. Da 2 a 10 giocatori.",
-    h1: "L'Asta: compra le carte migliori e costruisci il kit perfetto",
-    intro: "Tutti hanno gli stessi crediti e davanti ci sono delle carte da conquistare: rilancia, bluffa, passa al momento giusto. Alla fine il tuo kit sfila e gli amici lo votano.",
-    sezioni: [
-      { t: "Come si gioca", p: ["Si giocano 4 round a tema. In ogni round ci sono tante carte quanti i giocatori, e ognuno se ne aggiudica una. A turno uno sceglie la carta da mettere all'asta: si parte da 1 credito, e gli altri rilanciano di 1 o di 3, oppure passano."], li: ["Dopo ogni rilancio partono 10 secondi: allo scadere vince l'offerta più alta.", "Paga solo il vincitore.", "Tieni almeno 1 credito per ogni round che resta, o rimani a piedi.", "Puoi anche rialzare la tua stessa offerta."] },
-      { t: "Round diversi e voto finale", p: ["I quattro round possono essere diversi: asta normale, busta chiusa (si scrive in segreto l'offerta), lotto doppio con due carte, pacco a sorpresa con una carta coperta. In più si può accendere una carta maledetta che nessuno vuole.", "Alla fine esce una carta-scenario, tipo una situazione assurda da affrontare, e i kit sfilano uno alla volta. Tutti danno da 1 a 5 stelle, e vince la media più alta."] },
-      { t: "Online o su un telefono", p: ["Si gioca da 2 a 10, online ognuno dal suo telefono, oppure con un telefono solo appoggiato al tavolo. I crediti sono finti, solo del gioco. Gratis e senza pubblicità, perfetto per le serate."] }
+    "titolo": "L'Asta online: sopravvivi agli zombie con gli amici",
+    "descr": "L'Asta online con gli amici, gratis: compra all'asta arma, rifugio, mezzo e compagno, poi sopravvivi all'apocalisse zombie. Vince l'ultimo in piedi.",
+    "h1": "L'Asta: compra il kit e sopravvivi all'apocalisse zombie",
+    "intro": "Un'apocalisse zombie e quattro cose per salvarsi: un'arma, un rifugio, un mezzo e un compagno. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta. Chi resta in piedi?",
+    "sezioni": [
+      {
+        "t": "Come funziona l'asta",
+        "p": [
+          "Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
+        ],
+        "li": [
+          "Dopo ogni rilancio parte il conto alla rovescia: allo scadere vince l'offerta più alta.",
+          "Paga solo chi vince.",
+          "Puoi rialzare anche la tua stessa offerta.",
+          "Chi resta senza crediti prende d'ufficio quello che avanza."
+        ]
+      },
+      {
+        "t": "Poi il racconto: chi sopravvive?",
+        "p": [
+          "Finita l'asta parte un racconto di sopravvivenza, un giorno e una notte dopo l'altra. A ogni momento arriva un pericolo (l'orda, il buio, l'assedio, la fuga, la fame, una ferita, il panico) che mette alla prova una delle cose che hai comprato: te la cavi, ti salvi per un pelo perdendo qualcosa, oppure sei fuori.",
+          "Occhio a come spendi: chi ha comprato solo cose potenti fa rumore e attira gli zombie, chi ha poco passa inosservato. Ogni tanto due sopravvissuti si incontrano, e alla fine può arrivare un elicottero con un posto solo. Vince l'ultimo che resta in piedi."
+        ]
+      },
+      {
+        "t": "Online o su un telefono",
+        "p": [
+          "Si gioca da 2 a 10, online ognuno dal suo telefono, oppure con un telefono solo che passa di mano per rilanciare. Chi tiene la partita fa andare avanti il racconto per tutti. I crediti sono finti, solo del gioco: gratis e senza pubblicità, perfetto per le serate."
+        ]
+      }
     ]
   },
   scalinata: {

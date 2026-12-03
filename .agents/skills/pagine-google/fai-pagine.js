@@ -19,7 +19,8 @@ function scrivi(f, s) { var p = path.join(R, f); fs.mkdirSync(path.dirname(p), {
 
 var T = require("./sito-testi.js"), SITO = T.sito;
 // i giochi SENZA pagina oltre ai nascosti: Lanterne è di Mario (non si tocca); Palla a Pendolo e Taboo stanno per essere nascosti
-var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1 };
+// arena: gioco nuovo (dic 2026), la sua pagina non è ancora scritta: quando ci sarà il testo, via da qui e un posto in PAGINE
+var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1, arena: 1 };
 // 🕓 le pagine IN ATTESA: si preparano in sito-in-attesa/ (la costruzione NON la copia), fuori dalla mappa, dagli elenchi e dai link.
 // Per pubblicarne una: via da qui, rifai le pagine e la costruzione. Mini Asta, Ruota e Prezzo hanno aspettato i nomi nuovi
 // fino al 27 nov 2026 (il proprietario li ha scelti: ora sono accese).

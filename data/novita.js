@@ -21,6 +21,15 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 516,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: chi subisce il rigore si rialza subito 🤕",
+    descrizione: [
+      "🤕 Nella giornata, quando a un calciatore fanno fallo in area, lo vedi cadere nell'azione del fallo; poi, mentre si prepara il rigore, è già in piedi fuori dall'area con gli altri. Prima restava steso per tutta la scritta «🎯 RIGORE» e si rialzava solo mentre partiva la rincorsa.",
+      "🔁 Lo stesso nel rigore da ripetere. Come sempre non svela niente: è uguale che il rigore finisca in gol o no."
+    ]
+  },
+  {
     v: 515,
     data: "3 dicembre 2026",
     titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",
