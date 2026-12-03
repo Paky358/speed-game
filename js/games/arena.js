@@ -199,9 +199,15 @@
       ".ar-f-et{font-size:.7rem;font-weight:850;letter-spacing:.08em;color:#a6acc8;margin-top:2px}",
       ".ar-caso{width:100%}",
       ".ar-foto-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}",
-      ".ar-incolla{min-height:58px;margin:0 0 8px;border-radius:14px;border:1.5px dashed rgba(255,46,136,.7);background:rgba(224,34,90,.08);outline:0;display:flex;align-items:center;justify-content:center;color:#a6acc8;font-weight:700;font-size:.9rem;caret-color:transparent;overflow:hidden;max-height:58px}",
+      ".ar-incolla{min-height:58px;margin:8px 0 0;border-radius:14px;border:1.5px dashed rgba(255,46,136,.7);background:rgba(224,34,90,.08);outline:0;display:flex;align-items:center;justify-content:center;color:#a6acc8;font-weight:700;font-size:.9rem;caret-color:transparent;overflow:hidden;max-height:58px}",
       ".ar-incolla:empty::before{content:\"📋 Tieni premuto qui\"}",
-      "@media (max-height:700px){.ar-f-foto .ar-chip{height:30px;padding:0 10px;font-size:.8rem}.ar-incolla{min-height:48px;max-height:48px}}",
+      "@media (max-height:700px){.ar-incolla{min-height:48px;max-height:48px}}",
+      ".ar-gbox{margin-top:8px}.ar-gbox:empty{display:none}",
+      ".ar-gcerca{width:100%;border:0;border-radius:16px;padding:11px 14px;font:inherit;color:#f4f5fb;background:rgba(30,36,62,.8);box-shadow:inset 0 0 0 1.5px rgba(79,216,255,.5);display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;cursor:pointer}",
+      ".ar-gcerca b{font-size:1rem;font-weight:850}.ar-gcerca span{font-size:.84rem;color:#a6acc8;font-weight:650;line-height:1.3}",
+      ".ar-gincolla{width:100%;box-shadow:inset 0 0 0 1.5px #ff2e88!important}",
+      ".ar-gnota{font-size:.84rem;color:#a6acc8;font-weight:650;line-height:1.35;text-align:center;margin:8px 4px 0}",
+      ".ar-glink{border:0;background:none;color:#ff7aa8;font:inherit;font-weight:800;padding:0;cursor:pointer;text-decoration:underline}",
       ".ar-foto-g button{position:relative;aspect-ratio:1;border:0;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;background:#20243e}",
       ".ar-foto-g img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}",
       ".ar-foto-g span{position:absolute;left:0;right:0;bottom:0;padding:10px 4px 3px;font-size:.62rem;font-weight:750;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -426,13 +432,27 @@
       var file = el("input", { type: "file", accept: "image/*", style: "display:none" });
       file.addEventListener("change", function () { var f = file.files && file.files[0]; if (f) fotoDaFile(f, function (u) { if (u) { bozza.foto = u; bozza.em = ""; rifaiAnteprima(); } }, on ? 96 : 240); file.value = ""; });
       // 🌐 la foto da Google (3 dic 2026, il proprietario: «un tasto che mi porta su Google, copio la foto, torno e la incollo»)
-      var zona = null, bIncolla = el("button", { class: "ar-chip", text: "📋 Incolla la foto", onclick: function () { incolla(); } });
-      var NON_FOTO = "Copia la foto: su Google tienila premuta e scegli «Copia immagine», poi torna qui e tocca «Incolla la foto».";
+      // (scelta B del proprietario: Google sta in fondo alle foto trovate, «Nessuna va bene? Cerca su Google», poi «Incolla la foto copiata»)
+      var zona = null, gbox = el("div", { class: "ar-gbox" });
+      var NON_FOTO = "Non hai copiato una foto: su Google tienila premuta, tocca «Copia immagine» e torna qui.";
+      function boxGoogle(trovate) {
+        gbox.innerHTML = ""; togliZona();
+        gbox.appendChild(el("button", { class: "ar-gcerca", onclick: apriGoogle }, [
+          el("b", { text: trovate ? "🌐 Nessuna va bene? Cerca su Google" : "🌐 Cercala su Google" }),
+          el("span", { text: "Tieni premuta la foto, tocca «Copia immagine» e torna qui." }) ]));
+      }
+      function apriGoogle() {
+        var q = (campo.value || "").trim(); if (!q) { msg.textContent = "Scrivi prima il nome."; campo.focus(); return; }
+        window.open("https://www.google.com/search?udm=2&q=" + encodeURIComponent(q), "_blank");
+        gbox.innerHTML = ""; togliZona();
+        gbox.appendChild(el("button", { class: "ar-btn vetro ar-gincolla", text: "📋 Incolla la foto copiata", onclick: function () { incolla(); } }));
+        gbox.appendChild(el("div", { class: "ar-gnota" }, ["Su Google tieni premuta la foto e tocca «Copia immagine». ", el("button", { class: "ar-glink", text: "Riapri Google", onclick: apriGoogle })]));
+      }
       function togliZona() { if (zona && zona.parentNode) zona.parentNode.removeChild(zona); zona = null; }
       function presa(u) {
         if (!document.body.contains(fg)) return;
         if (!u) { msg.textContent = NON_FOTO; return; }
-        bozza.foto = u; bozza.em = ""; rifaiAnteprima(); griglia.innerHTML = ""; togliZona(); bIncolla.className = "ar-chip"; msg.textContent = "✓ Foto incollata";
+        bozza.foto = u; bozza.em = ""; rifaiAnteprima(); griglia.innerHTML = ""; gbox.innerHTML = ""; togliZona(); msg.textContent = "✓ Foto incollata";
       }
       function daBlob(b) { if (!b || !/^image\//.test(b.type || "image/")) return presa(null); fotoDaFile(b, presa, on ? 96 : 240); }
       // un indirizzo copiato («Copia indirizzo immagine»): prima come file; se il sito non lo lascia leggere, la foto col suo indirizzo
@@ -446,7 +466,7 @@
       }
       // dove il telefono non lascia leggere gli appunti dal tasto: un riquadro dove tenere premuto e scegliere «Incolla»
       function chiediZona() {
-        if (!zona) { zona = el("div", { class: "ar-incolla", contenteditable: "true", inputmode: "none", text: "" }); msg.parentNode.insertBefore(zona, griglia); }
+        if (!zona) { zona = el("div", { class: "ar-incolla", contenteditable: "true", inputmode: "none", text: "" }); gbox.appendChild(zona); }
         msg.textContent = "Tieni premuto nel riquadro qui sotto e scegli «Incolla».";
         try { zona.focus(); } catch (e) {}
       }
@@ -479,20 +499,15 @@
       var riga = el("div", { class: "ar-f-riga ar-f-foto" }, [
         el("button", { class: "ar-chip", text: "🔍 Cerca la foto", onclick: function () {
           var q = (campo.value || "").trim(); if (!q) { msg.textContent = "Scrivi prima il nome, poi cerca la foto."; campo.focus(); return; }
-          msg.textContent = "🔍 Cerco «" + q + "» su Wikipedia…"; griglia.innerHTML = "";
+          msg.textContent = "🔍 Cerco «" + q + "» su Wikipedia…"; griglia.innerHTML = ""; gbox.innerHTML = ""; togliZona();
           F.cercaFoto(q, function (l) {
             if (!document.body.contains(fg)) return;
             msg.textContent = l.length ? "Tocca la foto giusta:" : "📶 Nessuna foto trovata per «" + q + "».";
+            boxGoogle(l.length > 0);
             l.forEach(function (x) { griglia.appendChild(el("button", { html: '<img alt="" loading="lazy" src="' + esc(x.src) + '">' + (x.nome ? "<span>" + esc(x.nome) + "</span>" : ""), onclick: function () { bozza.foto = x.src; bozza.em = ""; rifaiAnteprima(); msg.textContent = "✓ Foto scelta"; } })); });
           });
         } }),
-        el("button", { class: "ar-chip", text: "🌐 Su Google", onclick: function () {
-          var q = (campo.value || "").trim(); if (!q) { msg.textContent = "Scrivi prima il nome, poi cerca su Google."; campo.focus(); return; }
-          griglia.innerHTML = ""; togliZona(); bIncolla.className = "ar-chip si"; msg.textContent = NON_FOTO;
-          window.open("https://www.google.com/search?udm=2&q=" + encodeURIComponent(q), "_blank");
-        } }),
-        bIncolla,
-        el("button", { class: "ar-chip", text: "📷 Dal telefono", onclick: function () { file.click(); } }),
+        el("button", { class: "ar-chip", text: "📷 Dalla galleria", onclick: function () { file.click(); } }),
         el("button", { class: "ar-chip", text: "🙂 Emoji", onclick: function () {
           var l = window.SGGettone ? SGGettone.lista() : [{ e: "🙂" }]; bozza.em = l[Math.floor(Math.random() * l.length)].e; bozza.foto = ""; rifaiAnteprima();
         } }),
@@ -506,7 +521,7 @@
       ]);
       fg.appendChild(riga);
       var msg = el("div", { class: "ar-msg" }), griglia = el("div", { class: "ar-foto-g" });
-      fg.appendChild(msg); fg.appendChild(griglia);
+      fg.appendChild(msg); fg.appendChild(griglia); fg.appendChild(gbox);
       fg.appendChild(el("button", { class: "ar-btn", text: "✓ Fatto", onclick: function () {
         bozza.nome = (campo.value || "").replace(/\s+/g, " ").trim().slice(0, 20);
         if (!bozza.nome) { msg.textContent = "Scrivi un nome o tocca «🎲 Un famoso a caso»."; return; }

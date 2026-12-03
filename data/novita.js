@@ -13,7 +13,8 @@ window.SG_NOVITA = [
     data: "3 dicembre 2026",
     titolo: "L'Arena: la foto da Google 🌐",
     descrizione: [
-      "🌐 Quando fai uno sfidante, «Su Google» apre Google Immagini col suo nome: tieni premuta la foto che ti piace, scegli «Copia immagine», torna nell'app e tocca «📋 Incolla la foto»."
+      "🌐 Quando fai uno sfidante e tocchi «Cerca la foto», in fondo alle foto c'è «Nessuna va bene? Cerca su Google»: si apre Google Immagini col suo nome, tieni premuta la foto che ti piace, tocca «Copia immagine», torna nell'app e tocca «📋 Incolla la foto copiata».",
+      "📷 «Dal telefono» ora si chiama «Dalla galleria»."
     ]
   },
   {
