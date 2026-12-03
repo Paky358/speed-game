@@ -9,6 +9,76 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 506,
+    data: "3 dicembre 2026",
+    titolo: "Niente più pagina ricaricata per sbaglio 🔄",
+    descrizione: [
+      "🔄 Nel browser del telefono bastava trascinare il dito dall'alto in basso per sbaglio e la pagina si ricaricava, anche a metà partita. Ora non succede più.",
+      "👇 Se volete ricaricare davvero, tirate giù dalla cima: scende una freccina e, quando diventa rossa, lasciate andare. L'app chiede «Vuoi ricaricare la pagina?»: «Ricarica» o «Annulla».",
+      "🎮 Nei giochi dove si usa il dito (ruote, dischi, disegni, campo) la freccina non c'è, così non dà fastidio mentre giocate."
+    ]
+  },
+  {
+    v: 505,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: il racconto si legge al volo ⚡",
+    descrizione: [
+      "⚡ Ogni momento del racconto ora dice solo il fatto: chi fa cosa a chi, con che arma e come va a finire, in una o due righe.",
+      "😂 Le battute ci sono ancora, ma escono una volta ogni tanto (circa una su quattro, mai due di fila). Chi vince ha sempre la sua.",
+      "⏱️ Una partita dura circa 9 minuti invece di quasi 12."
+    ]
+  },
+  {
+    v: 504,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: frasi più divertenti 😂",
+    descrizione: [
+      "😂 Riscritte 1.157 frasi del racconto, soprattutto quelle che escono più spesso: la corsa al via, gli scontri, i momenti di chi non si vede da un po', le alleanze e i tradimenti. Ora sono più corte e quasi tutte chiudono con una battuta.",
+      "🎭 Il tono non cambia: «Crudo» con la battuta nera, «Leggero» da cartone animato, dove nessuno si fa male davvero."
+    ]
+  },
+  {
+    v: 503,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: la foto da Google 🌐",
+    descrizione: [
+      "🌐 Quando fai uno sfidante e tocchi «Cerca la foto», in fondo alle foto c'è «Nessuna va bene? Cerca su Google»: si apre Google Immagini col suo nome, tieni premuta la foto che ti piace, tocca «Copia immagine», torna nell'app e tocca «📋 Incolla la foto copiata».",
+      "📷 «Dal telefono» ora si chiama «Dalla galleria».",
+      "🤖 «Un Bot» ora sta accanto a «Un famoso a caso»: tutti e due scelgono chi è lo sfidante; sotto «La foto» restano le cose che cambiano solo la faccia."
+    ]
+  },
+  {
+    v: 502,
+    data: "3 dicembre 2026",
+    titolo: "Gioco nuovo: L'Arena 🏟️",
+    descrizione: [
+      "🏟️ 24 sfidanti su un'isola e uno solo ne esce: ognuno di voi fa la sua coppia (un amico, un personaggio famoso, chi volete; o «🎲 Un famoso a caso»), le altre le completa il gioco.",
+      "📖 Poi si guarda: l'Arena va avanti da sola, giorno e notte, e racconta tutto. La corsa al Forziere, le alleanze, i tradimenti, le trappole, i duelli, fino a chi vince a tutto schermo.",
+      "🩸 Due toni nelle regole: Crudo (di partenza) o 😅 Leggero.",
+      "🎯 Prima del via si punta su chi vince; 🪂 chi ha già i suoi due sfidanti fuori può mandare regali dal cielo a chi è ancora dentro; 📜 «Rileggi» per rivedere tutto quello che è successo.",
+      "📱 Si gioca su un telefono solo o online, ognuno dal suo, anche nella Sala della serata. A fine partita 📸 la foto per WhatsApp con chi ha vinto."
+    ]
+  },
+  {
+    v: 501,
+    data: "2 dicembre 2026",
+    titolo: "Mini Asta: il lancio lungo del portiere 🧤",
+    descrizione: [
+      "🧤 Nuova azione: il portiere rinvia lungo dalla sua area e l'attaccante parte verso la porta. Capita a tutte le squadre, e di più a chi gioca così, come il Napoli.",
+      "🤫 Vedere il portiere che lancia non dice più come finisce: a volte è gol, più spesso no, come le altre azioni.",
+      "🙈 Il portiere che segna di testa nel recupero non diventa più un tiro da centrocampo."
+    ]
+  },
+  {
+    v: 500,
+    data: "2 dicembre 2026",
+    titolo: "Mini Asta: il portiere non fa più azioni da attaccante 🧤",
+    descrizione: [
+      "🧤 Quando il tuo portiere fa un assist si vede il suo lancio lungo dalla sua metà campo, mai più lui che dribbla, crossa o fa l'uno-due in area.",
+      "⚽ In avanti il portiere ci va solo nell'ultimo assalto dall'85' e nel raro gol di testa: i punti della giornata restano gli stessi."
+    ]
+  },
+  {
     v: 499,
     data: "2 dicembre 2026",
     titolo: "Memata: le categorie dei meme 🗂️",
