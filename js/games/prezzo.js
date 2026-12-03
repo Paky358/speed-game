@@ -227,7 +227,8 @@
     var cats = (imp.categorie || []).filter(function (c) { return Z().CAT[c]; });
     if (cats.length < 3) cats = Z().ORDINE_CAT.slice();
     return { formato: imp.formato === "solo" ? "solo" : "tv", durata: N_GIRI[imp.durata] ? imp.durata : "puntata",
-      offerte: imp.offerte === "segrete" || imp.offerte === "vista" ? imp.offerte : (modo === "telefono" ? "segrete" : "vista"),
+      // (3 dic 2026, il proprietario: «quando c'è scritto offerte, rimanga "segrete" e non "a vista"»: di partenza segrete in ogni modo)
+      offerte: imp.offerte === "segrete" || imp.offerte === "vista" ? imp.offerte : "segrete",
       sforare: imp.sforare === true, cats: cats, liv: ERR[imp.liv] ? imp.liv : "medio", nBot: [1, 3, 5].indexOf(imp.nBot) >= 0 ? imp.nBot : 3 };
   }
 
@@ -2473,13 +2474,13 @@
     modi: [
       { modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Da 2 a 8, a turno", amici: true, min: 2 },
       // diretto: si parte subito (due tocchi dalla home) con le regole di partenza di impostazioni(): 📺 Come in TV, Puntata,
-      // 3 Bot medi, offerte a vista, tutte le categorie
+      // 3 Bot medi, offerte segrete, tutte le categorie
       { modo: "bot", icona: "🤖", nome: "Contro il Bot", sotto: "Tu contro 3 Bot, come in TV", min: 1, diretto: true }
     ],
     regole: [
       "Si indovina il <b>prezzo</b> di cose vere: la spesa, il caffè al bar, lo smartphone, la Vespa, una settimana al mare… Sono prezzi medi in Italia.",
       "📺 <b>Come in TV</b>: si apre il sipario, compare un prodotto e avete <b>20 secondi</b> per scrivere il prezzo. Vince chi ci va <b>più vicino senza superarlo</b> (se superi di pochissimo, entro il 2%, vale ancora).",
-      "👀 Con le offerte <b>a vista</b> si vedono arrivare: un prezzo già detto non si può ridire, e chi offre dopo può offrire <b>1 € più di un altro</b> (10 centesimi sui prezzi sotto i 20 €), per rubargli il posto. Con le offerte <b>segrete</b> si scoprono tutte alla fine.",
+      "🤫 Di solito le offerte sono <b>segrete</b>: si scoprono tutte alla fine. Se chi ospita sceglie le offerte <b>a vista</b>, si vedono arrivare: un prezzo già detto non si può ridire, e chi offre dopo può offrire <b>1 € più di un altro</b> (10 centesimi sui prezzi sotto i 20 €), per rubargli il posto.",
       "Se <b>sforate tutti</b>, si rifà una volta sola, tutti sotto l'offerta più bassa.",
       "Punti: <b>300</b> al primo, <b>150</b> al secondo, <b>75</b> al terzo (con almeno 4 giocatori). <b>PREZZO GIUSTO!</b> (praticamente preciso): <b>+500</b>.",
       "Chi vince l'Offerta sceglie il <b>gioco a premi</b>, e si gioca tutti insieme.",
@@ -2493,7 +2494,7 @@
       var el = aiuti.el, modo = aiuti.modo;
       if (["tv", "solo"].indexOf(dove.formato) < 0) dove.formato = "tv";
       if (!N_GIRI[dove.durata]) dove.durata = "puntata";
-      if (["vista", "segrete"].indexOf(dove.offerte) < 0) dove.offerte = modo === "telefono" ? "segrete" : "vista";
+      if (["vista", "segrete"].indexOf(dove.offerte) < 0) dove.offerte = "segrete";   // (3 dic 2026: di partenza segrete, anche online e col Bot)
       if (typeof dove.sforare !== "boolean") dove.sforare = false;
       if (!ERR[dove.liv]) dove.liv = "medio";
       if ([1, 3, 5].indexOf(dove.nBot) < 0) dove.nBot = 3;
@@ -2544,7 +2545,7 @@
       var solo = imp.formato === "solo", d = imp.durata || "puntata";
       var nCat = Array.isArray(imp.categorie) && imp.categorie.length >= 3 && imp.categorie.length < 10 ? imp.categorie.length + " categorie su 10" : "tutte le categorie";
       return (solo ? "🎯 Solo il prezzo · " + (N_OGG[d] || 10) + " oggetti · " + (imp.sforare ? "senza sforare" : "sopra o sotto") :
-        "📺 Come in TV · " + ({ veloce: "⚡ Veloce", lunga: "🌙 Serata lunga" }[d] || "📺 Puntata")) + " · offerte " + (imp.offerte === "segrete" ? "segrete" : "a vista") + " · " + nCat;
+        "📺 Come in TV · " + ({ veloce: "⚡ Veloce", lunga: "🌙 Serata lunga" }[d] || "📺 Puntata")) + " · offerte " + (imp.offerte === "vista" ? "a vista" : "segrete") + " · " + nCat;
     },
     avvia: function (t) {
       Z().stile();

@@ -9,6 +9,33 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 508,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: niente più battute del banditore 🤐",
+    descrizione: [
+      "🤐 Durante l'asta il fumetto del banditore con le battute non compare più: lo schermo resta libero per il calciatore, il tempo e le squadre."
+    ]
+  },
+  {
+    v: 507,
+    data: "3 dicembre 2026",
+    titolo: "Indovina il prezzo: offerte segrete di partenza 🤫",
+    descrizione: [
+      "🤫 Le offerte ora partono «segrete»: ognuno scrive il suo prezzo senza vedere quello degli altri, e si scoprono tutte alla fine. Vale online, contro il Bot e sullo stesso telefono.",
+      "👀 Se preferite le offerte «a vista», chi ospita le sceglie nelle regole come sempre."
+    ]
+  },
+  {
+    v: 506,
+    data: "3 dicembre 2026",
+    titolo: "Niente più pagina ricaricata per sbaglio 🔄",
+    descrizione: [
+      "🔄 Nel browser del telefono bastava trascinare il dito dall'alto in basso per sbaglio e la pagina si ricaricava, anche a metà partita. Ora non succede più.",
+      "👇 Se volete ricaricare davvero, tirate giù dalla cima: scende una freccina e, quando diventa rossa, lasciate andare. L'app chiede «Vuoi ricaricare la pagina?»: «Ricarica» o «Annulla».",
+      "🎮 Nei giochi dove si usa il dito (ruote, dischi, disegni, campo) la freccina non c'è, così non dà fastidio mentre giocate."
+    ]
+  },
+  {
     v: 505,
     data: "3 dicembre 2026",
     titolo: "L'Arena: il racconto si legge al volo ⚡",
