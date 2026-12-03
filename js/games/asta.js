@@ -1395,7 +1395,59 @@
     ".sa-sala:not(.st-stadio) .sa-foglio .as-palio .ph,.sa-sala:not(.st-stadio) .sa-foglio .as-rose-nome{color:#fff;}",
     ".sa-sala:not(.st-stadio) .sa-foglio .etichetta,.sa-sala:not(.st-stadio) .sa-foglio .as-rose-vuota{color:var(--o-tenue);}.sa-sala:not(.st-stadio) .sa-foglio .as-rose{border-top-color:var(--o-filo);}",
     // 🔤 (25 nov 2026, il proprietario: «la g di Rigoni è tagliata») le scritte che tagliano da sole quello che esce (overflow nascosto, per i «…») lasciano lo spazio per la coda di g, j, p, q, y: padding sotto e margine negativo uguale, così niente si sposta. Prova lg1 (preferiti/asta-lettere.js)
-    ".st-nome,.st-sq-nomi b,.st-sq-nomi small,.mc-rosa-t b,.mc-rose.alta .mc-sq,.st-gio-nome,.st-pf-nome b,.st-pf-nome small,.st-bar-in span,.st-pag-testa span,.st-pv>span,.st-tv-nome,.st-tv-altri,.st-tv-tit,.st-rivela.zona .st-gio-zona,.mc-p>span{padding-bottom:.24em;margin-bottom:-.24em;}"
+    ".st-nome,.st-sq-nomi b,.st-sq-nomi small,.mc-rosa-t b,.mc-rose.alta .mc-sq,.st-gio-nome,.st-pf-nome b,.st-pf-nome small,.st-bar-in span,.st-pag-testa span,.st-pv>span,.st-tv-nome,.st-tv-altri,.st-tv-tit,.st-rivela.zona .st-gio-zona,.mc-p>span{padding-bottom:.24em;margin-bottom:-.24em;}",
+    // 🔨 L'ASTA DEI TEMI SENZA LA SALA (3 dic 2026 sera, il proprietario: «voglio che torni come era una volta, con l'oggetto all'asta, senza la sala
+    // dove uno alza il cartellino… con le emoticon non ha senso, e preferisco uno sfondo più pulito… magari uno personalizzato per ogni tema»):
+    // al centro l'oggetto grande con l'offerta, sotto il tempo e i gettoni di chi gioca, in basso i tasti. Niente banditore, sedie né palette.
+    // Lo sfondo: l'immagine ferma del tema (carte/asta/sfondi/<tema>.webp, la fa il proprietario con Gemini: SFONDI_TEMI); finché manca, il fondo scuro qui sotto
+    ".schermata.sa-sala.ab{background:radial-gradient(120% 70% at 50% 34%,#1c2246 0%,#121633 46%,#0a0c1c 100%);--ab-em:clamp(60px,calc(var(--alt,100dvh)*.18),150px);--ab-gt:clamp(40px,calc(var(--alt,100dvh)*.082),70px);}",
+    ".schermata.sa-sala.ab::before{display:none;}",
+    ".schermata.sa-sala.ab::after{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 56%,rgba(4,6,16,.5) 100%);}",
+    ".schermata.sa-sala.ab .ab-sfondo{filter:none;}",
+    ".schermata.sa-sala.ab .ab-sfondo.img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,24,.4) 0%,rgba(8,10,24,0) 20%,rgba(8,10,24,0) 52%,rgba(8,10,24,.75) 100%);}",
+    // l'oggetto al centro: il riquadro di vetro con il medaglione grande, il nome, e sotto l'offerta
+    ".schermata.sa-sala.ab .ab-centro{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 16px 0;}",
+    ".schermata.sa-sala.ab .ab-pannello{flex:none;margin:0;width:100%;max-width:400px;flex-direction:column;align-items:stretch;gap:10px;padding:16px 14px 12px;border-radius:26px;}",
+    ".schermata.sa-sala.ab .sa-lotto{flex:none;background:none;box-shadow:none;padding:0;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em{width:var(--ab-em);height:var(--ab-em);font-size:calc(var(--ab-em)*.5);margin:0 auto 10px;line-height:1;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em svg{width:60%;height:60%;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em.as-em2 .b{font-size:.42em;right:-2%;bottom:-2%;}",
+    ".schermata.sa-sala.ab .sa-carta-in .nm{font-size:1.4rem;line-height:1.14;}",
+    ".schermata.sa-sala.ab .sa-sotto{font-size:.8rem;margin-top:4px;}",
+    ".schermata.sa-sala.ab .sa-prezzo{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);}",
+    ".schermata.sa-sala.ab .sa-prezzo small{width:100%;}",
+    ".schermata.sa-sala.ab .sa-prezzo b{display:inline-block;font-size:2.5rem;line-height:1.05;}",
+    ".schermata.sa-sala.ab .sa-prezzo b.su{animation:abSu .45s cubic-bezier(.3,1.6,.5,1);}",
+    "@keyframes abSu{0%{transform:scale(1.32)}100%{transform:scale(1)}}",
+    ".schermata.sa-sala.ab .sa-prezzo span{margin-top:0;padding:4px 13px;font-size:.86rem;max-width:60%;}",
+    ".schermata.sa-sala.ab .sa-prezzo span.vuoto{background:rgba(255,255,255,.1);color:var(--o-tenue);box-shadow:none;}",
+    // la riga delle battute e del conto alla rovescia («5 e uno…»): solo scritta, al posto del fumetto del banditore
+    ".schermata.sa-sala.ab .ab-voce-riga{flex:none;height:40px;max-width:100%;display:flex;align-items:center;justify-content:center;}",
+    ".schermata.sa-sala.ab .ab-voce{max-width:100%;padding:5px 14px;border-radius:16px;background:rgba(21,26,46,.9);color:var(--o-testo);font-weight:800;font-size:.84rem;line-height:1.15;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.45);opacity:0;}",
+    ".schermata.sa-sala.ab .ab-voce.conta{background:var(--n-lampone);color:#fff;font-size:1.02rem;box-shadow:0 6px 16px rgba(224,34,90,.5);}",
+    ".schermata.sa-sala.ab .ab-voce.via{animation:abVoce 2.8s ease-out forwards;}",
+    ".schermata.sa-sala.ab .ab-voce.fisso{animation:abVoceF .25s ease-out forwards;}",
+    "@keyframes abVoce{0%{opacity:0;transform:translateY(6px)}8%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}",
+    "@keyframes abVoceF{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}",
+    // chi gioca: i gettoni in fila (si va a capo con tanti), il nome e i crediti; chi ha l'offerta ha la luce d'oro e la corona
+    ".schermata.sa-sala.ab .ab-gente{position:relative;z-index:2;flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 6px;padding:12px 10px 0;}",
+    ".schermata.sa-sala.ab .sa-pers{width:calc((100% - (var(--c) - 1) * 6px) / var(--c));max-width:116px;}",
+    ".schermata.sa-sala.ab .ab-tondo{position:relative;width:min(var(--ab-gt),100%);aspect-ratio:1;border-radius:50%;transition:box-shadow .2s;}",
+    ".schermata.sa-sala.ab .ab-av{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none;}",
+    ".schermata.sa-sala.ab .sa-pers.puo .ab-tondo{box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 14px rgba(255,255,255,.18);}",
+    ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo{box-shadow:0 0 0 3px var(--n-monete),0 0 22px 3px rgba(255,194,71,.55);}",
+    ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo::after{content:'👑';position:absolute;right:-8%;top:-14%;font-size:calc(var(--ab-gt)*.34);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}",
+    ".schermata.sa-sala.ab .sa-pers.salta .ab-tondo{animation:saSalta .45s ease-out;}",
+    ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;font-size:.8rem;}",
+    ".schermata.sa-sala.ab .sa-pers small{max-width:100%;white-space:normal;text-align:center;line-height:1.12;margin-top:1px;}",
+    ".schermata.sa-sala.ab .sa-manca:empty{display:none;}",
+    ".schermata.sa-sala.ab .sa-nuvola{top:-4%;}",
+    ".schermata.sa-sala.ab .sa-basso{margin-top:8px;}",
+    ".schermata.sa-sala.ab .sa-piede{padding-left:12px;}",
+    // se non ci sta (telefono basso, tanti giocatori) tutto si stringe un poco: mai niente sopra un'altra cosa, mai si scorre (adattaBanco)
+    ".schermata.sa-sala.ab.s1{--ab-em:clamp(52px,calc(var(--alt,100dvh)*.13),116px);}.schermata.sa-sala.ab.s1 .ab-pannello{padding:12px 12px 10px;gap:8px;}.schermata.sa-sala.ab.s1 .sa-carta-in .nm{font-size:1.2rem;}",
+    ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
+    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}"
   ].join("");
   document.head.appendChild(stile);
 
@@ -1424,6 +1476,17 @@
     round: function () { beep([520, 780], 0.14, "sine"); },
     fine: function () { beep([660, 880, 1046, 1318], 0.2, "triangle"); },
     conta: function (i) { beep([i === 2 ? 1175 : 880], 0.08, "square"); },          // "5 e uno… 5 e due… 5 e tre…"
+    colpo: function () {   // 🔨 il martelletto che batte due volte sul banco (3 dic 2026: il banditore disegnato non c'è più, resta il suono)
+      var c = ctx(); if (!c || document.hidden) return;
+      try {
+        [0, 0.2].forEach(function (dt) {
+          var o = c.createOscillator(), g = c.createGain(), s = c.currentTime + dt;
+          o.type = "triangle"; o.frequency.setValueAtTime(260, s); o.frequency.exponentialRampToValueAtTime(70, s + 0.09);
+          g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.5, s + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.12);
+          o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + 0.13);
+        });
+      } catch (e) {}
+    },
     tic: function (p) { beep([520 + Math.round(p * 700)], 0.035, "square"); },      // il contatore del valore delle rose (sale di tono)
     pop: function () { beep([880, 1320], 0.08, "triangle"); },                       // la maglia arriva nel campetto (solo suono: niente vibrazione senza tocco)
     // 🃏 (10 nov 2026, il proprietario: «un suono per ogni carta che ti esce, magari un suono più forte all'ultimo giocatore») la figurina che si gira:
@@ -2763,7 +2826,7 @@
     var h = box.clientHeight, c = f.offsetHeight;
     if (h > 0 && c > h) f.style.transform = "scale(" + Math.max(0.5, (h - 2) / c).toFixed(3) + ")";
   }
-  window.addEventListener("resize", function () { if (SALA) adattaPubblico(SALA.pubblico); if (STADIO) { adattaPubblico(STADIO.pubblico); misuraGriglia(STADIO); vsAdatta(STADIO); } if (MERC) adattaMerc(MERC); if (RIVELA) { misuraPalco(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); if (RIVELA.gr) Object.keys(RIVELA.gr).forEach(function (k) { evAdatta(RIVELA.gr[k].ev); }); if (RIVELA.pag && RIVELA.pag.classList.contains("on")) misuraPv(RIVELA.pag); } });
+  window.addEventListener("resize", function () { if (SALA) { if (SALA.banco) adattaBanco(SALA); else adattaPubblico(SALA.pubblico); } if (STADIO) { adattaPubblico(STADIO.pubblico); misuraGriglia(STADIO); vsAdatta(STADIO); } if (MERC) adattaMerc(MERC); if (RIVELA) { misuraPalco(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); if (RIVELA.gr) Object.keys(RIVELA.gr).forEach(function (k) { evAdatta(RIVELA.gr[k].ev); }); if (RIVELA.pag && RIVELA.pag.classList.contains("on")) misuraPv(RIVELA.pag); } });
   function pulisciCache() { Object.keys(CACHE_AV).forEach(function (k) { if (k.indexOf("arte|") !== 0) delete CACHE_AV[k]; }); }   // le pose degli avatar della partita prima (i disegni fissi restano)
   function fermaTutto() { fermaConta(SALA); fermaConta(STADIO); fermaRivela(RIVELA); fermaMal(); fermaBus(); SALA = null; STADIO = null; RIVELA = null; }   // si esce dalla partita: niente più timer che ridisegnano
   function testaAsta(el, S, d) {
@@ -2850,8 +2913,14 @@
   // dati: { chiave, info, carta (nodo), sotto, prezzo, leader (id o null), persone: [{ id, nome, omino, num, stato: "gara"|"passato"|"fuori", via, nota, puo }],
   //         io (online: il mio id; null = stesso telefono, tutti toccabili), giro + resta (il conto alla rovescia: riparte quando cambia giro), durata,
   //         avviso, nota, mie (i miei tasti, online), puoPassare, onRilancia(id), onPassa(id), onIndietro, extra: { testo, apri } }
+  // 🔨 (3 dic 2026 sera) l'asta dei temi senza la sala: l'oggetto grande al centro con l'offerta, la riga delle battute, il tempo, i gettoni di
+  // chi gioca e i tasti. ASTA_BANCO = false rimette la sala col banditore (il codice c'è ancora). Lo sfondo di ogni tema è un'immagine ferma
+  // fatta col Gemini dal proprietario (regola del 3 dic 2026): carte/asta/sfondi/<tema>.webp; si accende scrivendo il tema in SFONDI_TEMI
+  // (es. { zombie: 1 }). Finché manca, sotto c'è il fondo scuro della schermata. Il testo da dare a Gemini: D:/SG-asta-prove/asta-banco/gemini-sfondo-zombie.md
+  var ASTA_BANCO = true, SFONDI_TEMI = {};
   function salaAsta(t, d) {
     if (SALA && SALA.chiave === d.chiave && document.body.contains(SALA.radice)) return aggiornaSala(d);
+    if (ASTA_BANCO) return bancoAsta(t, d);
     fermaConta(SALA);
     var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [] }, sfondo = el("div", { class: "sa-sfondo" }), quadro = arte("sala", "");
     if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
@@ -2874,6 +2943,65 @@
     aggiornaSala(d);
     adattaPubblico(S.pubblico);   // (dopo aver scritto nomi e crediti: così so quanto è alto davvero)
   }
+  function bancoAsta(t, d) {
+    fermaConta(SALA);
+    var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [], banco: true }, sfondo = el("div", { class: "sa-sfondo ab-sfondo" });
+    if (d.tema && SFONDI_TEMI[d.tema]) { sfondo.style.backgroundImage = "url(\"carte/asta/sfondi/" + d.tema + ".webp\")"; sfondo.classList.add("img"); }
+    S.dice = function (testo, conta) { parlaBanco(S, testo, conta); };
+    S.voce = el("div", { class: "ab-voce" });
+    S.pannello = el("div", { class: "sa-pannello ab-pannello" }, [
+      el("div", { class: "sa-lotto" }, [ d.carta, el("div", { class: "sa-sotto", text: d.sotto || "" }) ]),
+      el("div", { class: "sa-prezzo" }, [ el("small", { text: "Offerta" }), S.prezzoN = el("b"), S.chi = el("span") ])
+    ]);
+    S.centro = el("div", { class: "ab-centro" }, [ S.pannello, el("div", { class: "ab-voce-riga" }, [ S.voce ]) ]);
+    S.avviso = el("div", { class: "sa-avviso" });
+    S.tempo = el("i");
+    S.piede = el("div", { class: "sa-piede" });
+    var n = d.persone.length, col = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5;
+    S.gente = el("div", { class: "ab-gente", style: "--c:" + Math.max(1, col) });
+    d.persone.forEach(function (p) { S.gente.appendChild(gettoneAsta(el, S, p)); });
+    S.radice = el("div", { class: "schermata sa-sala ab" + (t.guarda ? " as-targa" : "") }, [ sfondo, testaAsta(el, S, d), S.centro, S.avviso, el("div", { class: "sa-tempo" }, [ S.tempo ]),
+      S.gente, el("div", { class: "sa-basso" }, [ S.piede ]) ]);
+    S.ultimiDati = d; SALA = S;
+    t.mostra(S.radice);
+    aggiornaSala(d);
+    adattaBanco(S);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (SALA === S) adattaBanco(S); });
+  }
+  function gettoneAsta(el, S, p) {   // chi gioca: il gettone (si tocca per offrire sullo stesso telefono), la nuvoletta dell'offerta, il nome, i crediti, «passo»
+    var cfg = cfgDi(p.nome, p.omino), nuvola = el("div", { class: "sa-nuvola" }), nota = el("small"), manca = el("i", { class: "sa-manca" }), passo = tastoPasso(el, S, p);
+    var nodo = el("div", { class: "sa-pers", role: "button", onclick: function () { toccaPersona(S, p.id); } }, [
+      el("div", { class: "ab-tondo" }, [ el("img", { class: "ab-av", src: srcAv(cfg, { quadrato: true }), alt: "" }), nuvola ]),
+      el("b", { text: p.nome }), nota, manca, passo ]);
+    S.pers[p.id] = { nodo: nodo, nota: nota, manca: manca, passo: passo, nuvola: nuvola, puo: false };
+    return nodo;
+  }
+  // se non ci sta tutto (telefono basso, tanti giocatori, la riga d'aiuto lunga) la schermata si stringe un passo alla volta: mai niente
+  // sopra un'altra cosa e mai si scorre. Si misura solo quando cambia qualcosa di grosso (non a ogni rilancio: «lagga durante i rilanci»)
+  function adattaBanco(S) {
+    var r = S && S.radice; if (!r || !document.body.contains(r)) return;
+    r.classList.remove("s1", "s2", "s3");
+    var troppo = function () { return S.centro.scrollHeight > S.centro.clientHeight + 1 || r.scrollHeight > r.clientHeight + 1; };
+    for (var i = 1; i <= 3 && troppo(); i++) r.classList.add("s" + i);
+  }
+  function offertaBanco(S, d) {   // chi ha appena rilanciato salta con la nuvoletta, l'offerta pulsa; la battuta solo quando c'è (rialzo da solo, salto grosso, follia)
+    if (S.prezzo !== undefined && d.leader != null && (d.leader !== S.leader || d.prezzo !== S.prezzo)) {
+      var q = S.pers[d.leader], capo = trova(d.persone, d.leader);
+      if (q) { rianima(q.nuvola, "via", (S.prezzo != null && d.prezzo - S.prezzo > 1 ? "+" + (d.prezzo - S.prezzo) + " → " : "") + d.prezzo + "!"); rianima(q.nodo, "salta"); }
+      rianima(S.prezzoN, "su");
+      var b = S.leader != null && capo ? battutaOfferta(capo.nome, d.prezzo, S.prezzo, d.leader === S.leader, d.budget, d.grosso || 3) : null;
+      if (b) parlaBanco(S, b);
+      else if (S.voce.classList.contains("conta")) S.voce.classList.remove("conta", "fisso");   // (il conto alla rovescia riparte: «5 e due…» va via)
+    }
+    S.leader = d.leader; S.prezzo = d.prezzo;
+  }
+  function parlaBanco(S, testo, conta, fisso) {   // la riga sotto l'oggetto: le battute vanno via da sole, il conto alla rovescia e «Aggiudicato» restano
+    if (!S || !S.voce) return;
+    var resta = !!(conta || fisso);
+    S.voce.classList.toggle("conta", !!conta);
+    S.voce.classList.remove(resta ? "via" : "fisso");
+    rianima(S.voce, resta ? "fisso" : "via", testo);
+  }
   function aggiornaSala(d) {
     var S = SALA; if (!S) return; S.ultimiDati = d;
     S.info.textContent = d.info || "";
@@ -2882,6 +3010,14 @@
     S.chi.textContent = capo ? (d.io != null && capo.id === d.io ? "👑 è tua" : "di " + capo.nome) : "nessuna offerta";
     S.avviso.textContent = d.avviso || ""; S.avviso.style.display = d.avviso ? "" : "none";
     aggiornaPubblico(S, d);
+    if (S.banco) {
+      S.chi.classList.toggle("vuoto", !capo);
+      offertaBanco(S, d); tempoDa(S, d, S.dice); piedeAsta(S, d);
+      var k = [d.avviso ? 1 : 0, d.kPiede, d.nota || ""].join("|");
+      if (S.kAdatta !== undefined && S.kAdatta !== k) adattaBanco(S);
+      S.kAdatta = k;
+      return;
+    }
     nuovaOfferta(S, d, parlaBanditore);
     tempoDa(S, d, parlaBanditore);
     piedeAsta(S, d);
@@ -2902,8 +3038,14 @@
   }
   function aggiudica(testo, poi, scritta) {   // il martello batte: "Aggiudicato!" (o un'altra scritta), poi si va avanti
     var S = SALA; if (!S || !document.body.contains(S.radice)) { SALA = null; return poi(); }   // (sala non a vista: niente martello, e niente giro senza fine)
-    fermaConta(S); S.martello.classList.add("batte"); rianima(S.ban, "batte"); parlaBanditore(testo);
-    S.radice.appendChild(timbro(scritta || "AGGIUDICATO!")); S.radice.classList.add("chiusa");
+    fermaConta(S);
+    if (S.banco) {   // (senza la sala) il martelletto si sente, la riga dice a chi va, e «AGGIUDICATO!» si stampa sopra l'oggetto
+      FX.colpo(); parlaBanco(S, testo, false, true);
+      var tb = timbro(scritta || "AGGIUDICATO!"), pr = S.pannello.getBoundingClientRect(), rr = S.radice.getBoundingClientRect();
+      if (pr.height) tb.style.top = Math.round(pr.top - rr.top + pr.height * 0.4) + "px";
+      S.radice.appendChild(tb);
+    } else { S.martello.classList.add("batte"); rianima(S.ban, "batte"); parlaBanditore(testo); S.radice.appendChild(timbro(scritta || "AGGIUDICATO!")); }
+    S.radice.classList.add("chiusa");
     SALA = null;
     setTimeout(poi, 1500);
   }
@@ -3760,7 +3902,7 @@
     });
     salaAsta(t, {
       chiave: chiaveVM(vm, a.carta), info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound + " · stanza " + (vm.codice || ""),
-      carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3,
+      carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3, tema: vm.temaId,
       prezzo: v.offerta, leader: v.leader, persone: persone, io: myId || "—", mie: mie,
       kPiede: [a.n, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|"),   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       giro: a.giro, resta: a.resta, durata: SECONDI * 1000,
@@ -10219,7 +10361,7 @@
         puo: inGara && !pass && max >= a.offerta + 1 };
     });
     salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND,
-      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3,
+      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
       persone: persone, io: null, giro: a.giro, resta: a.scadenza - Date.now(), durata: SECONDI * 1000,
       nota: "Scegli il salto e tocca il tuo avatar per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
       sel: selettoreSalti(el, st, SALTI_TEMI), kPiede: "sel",

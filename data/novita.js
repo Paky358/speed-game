@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 514,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: l'oggetto al centro, niente più sala 🔨",
+    descrizione: [
+      "🔨 Nell'Asta dei temi non c'è più la sala col banditore e i cartellini alzati: al centro c'è l'oggetto in grande, con l'offerta e chi l'ha fatta, sotto il tempo e i gettoni di chi gioca.",
+      "👑 Chi ha l'offerta più alta ha la luce d'oro e la corona; chi rilancia fa un saltello con la nuvoletta dell'offerta.",
+      "💬 Le battute («Boom! +3 da Luca: 5!») e il conto alla rovescia («5 e uno… 5 e due…») stanno in una riga sotto l'oggetto. Alla fine si sente il martelletto e compare «AGGIUDICATO!».",
+      "🌃 Lo sfondo è più pulito e scuro, e ogni tema potrà avere il suo, disegnato apposta: mai sopra l'oggetto.",
+      "Le regole non cambiano: offerte, buste, lotto doppio, pacco e rialzo da soli sono come prima. La Mini Asta del Fanta è uguale a prima."
+    ]
+  },
+  {
     v: 513,
     data: "3 dicembre 2026",
     titolo: "Sopravvivenza Zombie: l'incontro e l'elicottero 🛒🚁",
