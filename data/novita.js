@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 506,
+    data: "3 dicembre 2026",
+    titolo: "Niente più pagina ricaricata per sbaglio 🔄",
+    descrizione: [
+      "🔄 Nel browser del telefono bastava trascinare il dito dall'alto in basso per sbaglio e la pagina si ricaricava, anche a metà partita. Ora non succede più.",
+      "👇 Se volete ricaricare davvero, tirate giù dalla cima: scende una freccina e, quando diventa rossa, lasciate andare. L'app chiede «Vuoi ricaricare la pagina?»: «Ricarica» o «Annulla».",
+      "🎮 Nei giochi dove si usa il dito (ruote, dischi, disegni, campo) la freccina non c'è, così non dà fastidio mentre giocate."
+    ]
+  },
+  {
     v: 505,
     data: "3 dicembre 2026",
     titolo: "L'Arena: il racconto si legge al volo ⚡",
