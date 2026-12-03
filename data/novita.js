@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 504,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: frasi più divertenti 😂",
+    descrizione: [
+      "😂 Riscritte 1.157 frasi del racconto, soprattutto quelle che escono più spesso: la corsa al via, gli scontri, i momenti di chi non si vede da un po', le alleanze e i tradimenti. Ora sono più corte e quasi tutte chiudono con una battuta.",
+      "🎭 Il tono non cambia: «Crudo» con la battuta nera, «Leggero» da cartone animato, dove nessuno si fa male davvero."
+    ]
+  },
+  {
     v: 503,
     data: "3 dicembre 2026",
     titolo: "L'Arena: la foto da Google 🌐",
