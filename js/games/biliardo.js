@@ -670,7 +670,7 @@
     var hid = vm.gara + ":" + vm.n + ":" + vm.partitaN, hint = "";
     var miaVolta = vm.fase === "gioco" && mio(ui) === vm.turno && !cb.guarda && !cb.spettatore && !botDiTurno(ui);
     if (miaVolta && ui.hintVisto !== hid) {
-      if (vm.apertura) hint = giocoVm(vm) === "8" ? "🎱 Apri il gioco: tira forte contro il triangolo" : "🎱 Apri il gioco: tira forte contro la 1";
+      if (vm.apertura) hint = giocoVm(vm) === "8" ? "🎱 Apri il gioco: tira forte contro il triangolo" : "💥 Apri il gioco: tira forte contro la 1";
       else if (vm.mano) hint = "✋ Palla in mano: sposta la bianca col dito" + (vm.mano === "linea" ? " (sotto la linea)" : "");
       else if (vm.libero) hint = "✌️ Tiro libero: puoi colpire prima qualunque palla";
       else if (chiamaBuca(vm, ui.b)) hint = giocoVm(vm) === "10" ? "🔟 Tocca la buca dove la mandi: vale solo lì" : "🎱 Ora la nera: tocca la buca dove la tiri";
