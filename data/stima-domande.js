@@ -269,4 +269,128 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/Uno_(card_game) · https://shop.mattel.com/products/uno-retro-dhw43
   { id: "1na0mco", c: "spettacolo", d: "Quante carte ha un mazzo completo di tarocchi?", r: 78, u: "carte", x: "22 arcani maggiori più 56 minori." },
   // https://www.britannica.com/topic/tarot · https://www.rsi.ch/cultura/societa/I-Tarocchi--1782186.html
+  { id: "v81579", c: "italia", d: "Quanti chilometri quadrati è grande, circa, la Sicilia, la regione italiana più estesa?", r: 25832, u: "km²", x: "Da sola è circa l'8,6% di tutta l'Italia." },
+  // https://www.istat.it/it/archivio/156224 · https://it.wikipedia.org/wiki/Regioni_d%27Italia
+  { id: "ycx9h2", c: "italia", d: "Quanti chilometri quadrati è grande, circa, il comune di Roma, il più esteso d'Italia?", r: 1287, u: "km²", x: "Da solo è circa lo 0,4% di tutta l'Italia." },
+  // https://www.istat.it/comunicato-stampa/la-superficie-dei-comuni-delle-province-e-delle-regioni-italiane-dati-al-9-ottobre-2011/ · https://it.wikipedia.org/wiki/Comuni_d%27Italia_per_superficie
+  { id: "bjddlo", c: "italia", d: "Quanti chilometri quadrati è grande, circa, la Valle d'Aosta, la regione più piccola d'Italia?", r: 3260, u: "km²", x: "Starebbe quasi 8 volte dentro la sola Sicilia." },
+  // https://www.istat.it/comunicato-stampa/la-superficie-dei-comuni-delle-province-e-delle-regioni-italiane-dati-al-9-ottobre-2011/ · https://it.wikipedia.org/wiki/Regioni_d%27Italia
+  { id: "1e23qet", c: "spazio", d: "A che altezza dalla Terra, in chilometri, orbitano circa i satelliti del GPS?", r: 20200, u: "km", x: "Ogni satellite GPS fa due giri completi della Terra al giorno." },
+  // https://www.gps.gov/systems/gps/space · https://en.wikipedia.org/wiki/Global_Positioning_System
+  { id: "1o77d5m", c: "natura", d: "Quanti chilometri quadrati copre, circa, il Parco Marino della Grande Barriera Corallina, in Australia?", r: 344400, u: "km²", x: "È più grande dello stato di Victoria e della Tasmania messi insieme." },
+  // https://www.gbrmpa.gov.au/learn/reef-facts · https://en.wikipedia.org/wiki/Great_Barrier_Reef
+  { id: "6mhas7", c: "natura", d: "Quanti chilometri è lunga, circa, la dorsale medio-oceanica, la catena di montagne che corre quasi tutta sott'acqua?", r: 65000, u: "km", x: "È più lunga di una volta e mezza la circonferenza della Terra." },
+  // https://oceanexplorer.noaa.gov/?p=1785 · https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/seafloor-below/mid-ocean-ridges/
+  { id: "14wt48i", c: "spazio", d: "Quanti chilometri misura il diametro di Plutone?", r: 2377, u: "km", x: "Plutone è più piccolo della nostra Luna di quasi 1.100 km." },
+  // https://science.nasa.gov/dwarf-planets/pluto/facts · https://technav.ieee.org/topic/pluto/
+  { id: "1xfri0j", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Ganimede, la luna di Giove più grande del sistema solare?", r: 5268, u: "km", x: "Ganimede è più grande del pianeta Mercurio." },
+  // https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/ · https://www.britannica.com/place/Ganymede-satellite-of-Jupiter
+  { id: "13ue6vz", c: "scienza", d: "Quanti metri è profondo il pozzo di Kola, in Russia, il buco più profondo mai scavato dall'uomo?", r: 12262, u: "metri", x: "Si trova nella penisola di Kola, in Russia artica, vicino a Zapolyarny." },
+  // https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole · https://www.guinnessworldrecords.com/world-records/66177-deepest-penetration-into-the-earths-crust
+  { id: "6g1osx", c: "scienza", d: "Quanti segmenti esagonali comporranno lo specchio principale da 39 metri dell'Extremely Large Telescope, in Cile?", r: 798, u: "segmenti", x: "Ogni segmento è largo circa 1,45 metri." },
+  // https://elt.eso.org/mirror/M1/ · https://en.wikipedia.org/wiki/Extremely_Large_Telescope
+  { id: "khpm5w", c: "scienza", d: "Quante volte al secondo un protone fa il giro completo dell'anello da 27 km dell'LHC del CERN?", r: 11245, u: "volte", x: "I protoni viaggiano al 99,9999991% della velocità della luce." },
+  // https://public-archive.web.cern.ch/en/LHC/Facts-en.html · https://en.wikipedia.org/wiki/Large_Hadron_Collider
+  { id: "ipily7", c: "spazio", d: "Quanti chilometri misura il diametro medio di Giove, il pianeta più grande?", r: 139822, u: "km", x: "Nel suo disco potrebbero stare più di mille Terre." },
+  // https://science.nasa.gov/resource/solar-system-sizes · https://www.universetoday.com/articles/planets-fact-sheet
+  { id: "1m7khxd", c: "natura", d: "Quanti ettari misura il Parco Nazionale del Pollino, il più grande parco d'Italia, tra Basilicata e Calabria?", r: 192565, u: "ettari", x: "Si estende tra Basilicata e Calabria, quasi 1.926 km²." },
+  // https://www.meteoweb.eu/2016/01/viaggio-nel-parco-nazionale-del-pollino-la-piu-grande-area-protetta-ditalia/616751/ · https://en.wikipedia.org/wiki/Pollino_National_Park
+  { id: "1m1ad5m", c: "spazio", d: "A quanti chilometri all'ora corre, circa, la Terra lungo la sua orbita intorno al Sole?", r: 107200, u: "km/h", x: "Fa quasi 30 chilometri ogni secondo, e noi non ce ne accorgiamo." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html · https://en.wikipedia.org/wiki/Orbital_speed
+  { id: "t03m7g", c: "natura", d: "Quanti metri sotto la superficie arriva il punto più profondo delle Grotte di Castellana?", r: 122, u: "metri", x: "In tutto le grotte si sviluppano per 3.348 metri." },
+  // https://www.grottedicastellana.it/en/ · https://en.wikipedia.org/wiki/Castellana_Caves
+  { id: "aqmvpw", c: "natura", d: "Quanti ettari misura il Parco Nazionale del Cilento, Vallo di Diano e Alburni, in Campania?", r: 181048, u: "ettari", x: "In chilometri quadrati sono più di 1.800." },
+  // https://www.parks.it/parco.nazionale.cilento/Epar.php · https://en.wikipedia.org/wiki/Cilento,_Vallo_di_Diano_and_Alburni_National_Park
+  { id: "1h4gjut", c: "natura", d: "Quanti metri è alto il Cervino, la celebre montagna a piramide al confine tra Italia e Svizzera?", r: 4478, u: "metri", x: "Nel 1868 una misura con il barometro ne diede 4.505." },
+  // https://peakvisor.com/peak/matterhorn.html · https://en.wikipedia.org/wiki/Matterhorn
+  { id: "u85qf5", c: "natura", d: "Quanti metri è alto il Monviso, la montagna da cui nasce il fiume Po?", r: 3841, u: "metri", x: "In piedi sono 12.602." },
+  // https://peakvisor.com/peak/monviso.html · https://en.wikipedia.org/wiki/Monviso
+  { id: "reg0bx", c: "natura", d: "Quanti metri è profondo al massimo, circa, il lago Maggiore?", r: 372, u: "metri", x: "È il secondo lago più grande d'Italia." },
+  // https://en.wikipedia.org/wiki/Lake_Maggiore · https://www.universalis.fr/encyclopedie/lac-majeur/
+  { id: "1gw1roq", c: "scienza", d: "Da quanti pezzi di ferro è formata la struttura della Torre Eiffel?", r: 18038, u: "pezzi", x: "Per unirli ci sono voluti 2,5 milioni di rivetti." },
+  // https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower · https://en.wikipedia.org/wiki/Eiffel_Tower
+  { id: "sppsqa", c: "arte", d: "Da quanti componimenti (sonetti, canzoni, ballate…) è fatto il Canzoniere di Petrarca?", r: 366, u: "componimenti", x: "Di questi 317 sono sonetti: gli altri sono canzoni, sestine, ballate e madrigali." },
+  // https://it.wikipedia.org/wiki/Canzoniere_(Petrarca) · https://www.treccani.it/enciclopedia/canzoniere/
+  { id: "i10134", c: "arte", d: "Quanti versi ha in tutto l'Iliade di Omero, il poema della guerra di Troia?", r: 15696, u: "versi", x: "Sono divisi in 24 libri, uno per ogni lettera dell'alfabeto greco." },
+  // https://it.wikipedia.org/wiki/Iliade · https://www.treccani.it/enciclopedia/iliade/
+  { id: "ttgw4r", c: "arte", d: "Quante sinfonie ha composto in tutto Joseph Haydn, il «papà della sinfonia»?", r: 104, u: "sinfonie", x: "Haydn visse in Austria e lavorò a lungo per la famiglia Esterházy." },
+  // https://it.wikipedia.org/wiki/Joseph_Haydn · https://www.treccani.it/enciclopedia/franz-joseph-haydn/
+  { id: "fwnsxe", c: "storia", d: "Quanti articoli ha la Dichiarazione universale dei diritti umani, firmata all'ONU nel 1948, senza contare il preambolo?", r: 30, u: "articoli", x: "Prima degli articoli c'è un preambolo che spiega perché è stata scritta." },
+  // https://it.wikipedia.org/wiki/Dichiarazione_universale_dei_diritti_umani · https://www.focus.it/cultura/storia/dichiarazione-universale-diritti-umani
+  { id: "h89iei", c: "storia", d: "Quanti articoli numerati ha il Codice civile italiano del 1942, da 1 all'ultimo (senza i «bis», «ter»)?", r: 2969, u: "articoli", x: "Il Libro sesto si chiude con la prescrizione e la decadenza." },
+  // https://it.wikipedia.org/wiki/Codice_civile_italiano · https://www.studiocataldi.it/codicecivile/
+  { id: "nat1hu", c: "record", d: "Quanti chilometri era lungo in totale il primo Tour de France, corso in sei tappe nel 1903?", r: 2428, u: "km", x: "Ad arrivare fino in fondo furono in 21 su 60 partiti." },
+  // https://en.wikipedia.org/wiki/1903_Tour_de_France · https://bikeraceinfo.com/tdf/tdf1903.html
+  { id: "q2de9p", c: "sport", d: "Quante persone hanno finito la maratona di New York del 2024, la più grande fino ad allora?", r: 55646, u: "persone", x: "Ne erano partite 56.012." },
+  // https://en.wikipedia.org/wiki/2024_New_York_City_Marathon · https://www.runningusa.org/industry-news/2024-tcs-new-york-city-marathon-is-worlds-largest-marathon-ever-with-55000-finishers/
+  { id: "za4vzi", c: "spettacolo", d: "Quanti fan assistettero al concerto dei Beatles allo Shea Stadium di New York nel 1965?", r: 55600, u: "fan", x: "Il concerto si tenne il 15 agosto 1965, nello stadio dei Mets." },
+  // https://en.wikipedia.org/wiki/The_Beatles_at_Shea_Stadium · https://beatlesbible.com/1965/08/15/live-shea-stadium-new-york
+  { id: "13v4g0g", c: "sport", d: "Quanti game in tutto ha avuto Isner contro Mahut a Wimbledon 2010, la partita di tennis più lunga di sempre?", r: 183, u: "game", x: "Durò 11 ore e 5 minuti, spalmate su tre giorni." },
+  // https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships · https://www.dawn.com/news/900657
+  { id: "pt1sor", c: "sport", d: "Quanti minuti è durata la finale di Wimbledon 2019 tra Djokovic e Federer, la più lunga della storia del torneo?", r: 297, u: "minuti", x: "Fu la prima finale decisa dal nuovo tie-break sul 12 pari nel quinto set." },
+  // https://en.wikipedia.org/wiki/2019_Wimbledon_Championships_%E2%80%93_Men%27s_singles_final · http://www.guinnessworldrecords.com/world-records/88769-longest-tennis-wimbledon-singles-final-male
+  { id: "13ln30h", c: "spettacolo", d: "Quanti episodi ha avuto in tutto l'anime Naruto Shippuden, andato in onda in Giappone dal 2007 al 2017?", r: 500, u: "episodi", x: "La serie originale, Naruto, ne aveva 220." },
+  // https://en.wikipedia.org/wiki/Naruto_(TV_series) · https://myanimelist.net/anime/1735
+  { id: "qziq61", c: "spettacolo", d: "Quanti episodi ha avuto in tutto l'anime Bleach, andato in onda in Giappone dal 2004 al 2012?", r: 366, u: "episodi", x: "Uno per ogni giorno di un anno bisestile." },
+  // https://en.wikipedia.org/wiki/Bleach_(TV_series) · https://myanimelist.net/anime/269
+  { id: "q2x59g", c: "spettacolo", d: "Quanti episodi ha avuto in tutto l'anime Dragon Ball (quello con Goku bambino), andato in onda dal 1986 al 1989?", r: 153, u: "episodi", x: "La storia di Goku continua poi in Dragon Ball Z." },
+  // https://en.wikipedia.org/wiki/Dragon_Ball_(TV_series) · https://myanimelist.net/anime/223
+  { id: "oxk1bz", c: "spettacolo", d: "Quanti episodi ha avuto in tutto la serie TV Happy Days, andata in onda negli Stati Uniti dal 1974 al 1984?", r: 255, u: "episodi", x: "La serie con Fonzie durò 11 stagioni." },
+  // https://en.wikipedia.org/wiki/Happy_Days · https://epguides.com/HappyDays/
+  { id: "66xyq", c: "spettacolo", d: "Quanti episodi ha avuto in tutto la serie italiana Distretto di Polizia, andata in onda su Canale 5 dal 2000 al 2012?", r: 282, u: "episodi", x: "Durò 11 stagioni." },
+  // https://it.wikipedia.org/wiki/Distretto_di_Polizia · https://www.sorrisi.com/tv/serie-tv/distretto-di-polizia-20-anni-fa-iniziavano-le-indagini-al-x-tuscolano/
+  { id: "1o8q96c", c: "sport", d: "Quanti gol ha segnato Roberto Baggio in Serie A, in tutta la carriera?", r: 205, u: "gol", x: "Li ha segnati con sei maglie diverse, da Fiorentina a Brescia." },
+  // https://en.wikipedia.org/wiki/Roberto_Baggio · https://rsssf.org/tablesi/italtops-allt.html
+  { id: "bjoeu5", c: "sport", d: "Quanti gol ha segnato Alessandro Del Piero in Serie A con la maglia della Juventus?", r: 188, u: "gol", x: "Li ha segnati in 478 partite di campionato, tutte con la stessa maglia." },
+  // https://en.wikipedia.org/wiki/Alessandro_Del_Piero · https://rsssf.org/tablesi/italtops-allt.html
+  { id: "137vtl1", c: "record", d: "Quante partite di Serie A ha giocato in tutta la carriera il portiere Gigi Buffon?", r: 657, u: "partite", x: "Le ha giocate con due sole squadre: Parma e Juventus." },
+  // https://www.guinnessworldrecords.com/world-records/603855-most-appearances-in-the-italian-football-soccer-serie-a · https://en.wikipedia.org/wiki/Gianluigi_Buffon
+  { id: "11j6cbi", c: "sport", d: "Quanti spettatori c'erano allo stadio di Lusail per la finale dei Mondiali 2022, Argentina-Francia?", r: 88966, u: "spettatori", x: "Finì 3-3 dopo i supplementari e l'Argentina vinse ai rigori." },
+  // https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final · https://www.espn.com/soccer/match/_/gameId/633850/france-argentina
+  { id: "azsmn2", c: "record", d: "Quanti spettatori c'erano al Camp Nou per Barcellona-Wolfsburg, la semifinale di Champions League femminile del 2022?", r: 91648, u: "spettatori", x: "Fu il record mondiale di pubblico per una partita di calcio femminile, finché non fu battuto." },
+  // https://en.wikipedia.org/wiki/2021%E2%80%9322_UEFA_Women%27s_Champions_League_knockout_phase · https://www.fcbarcelona.com/en/news/2585994/camp-nou-does-it-again-and-beats-the-world-record-for-attendance-with-91648-fans
+  { id: "gs697b", c: "sport", d: "Quanti spettatori c'erano a Wembley per la finale degli Europei femminili del 2022, Inghilterra-Germania?", r: 87192, u: "spettatori", x: "Fu il pubblico più numeroso mai visto in una partita di un Europeo, maschile o femminile." },
+  // https://en.wikipedia.org/wiki/UEFA_Women%27s_Euro_2022_final · https://www.uefa.com/womenseuro/news/0277-15bc1fabe849-d90dccf51c60-1000--women-s-euro-2022-all-the-records-set-in-england/
+  { id: "kkigxt", c: "sport", d: "Quanti spettatori in tutto hanno assistito alle 64 partite dei Mondiali di calcio in Qatar nel 2022?", r: 3404252, u: "spettatori", x: "In media sono 53.191 a partita." },
+  // https://en.wikipedia.org/wiki/2022_FIFA_World_Cup · https://www.qna.org.qa/en/News-Area/Special-News/2022-12/18/0089-qatar-2022-record-breaking-fan-attendance-registered-in-fifa-world-cup-qatar-2022
+  { id: "1fb6m89", c: "sport", d: "Quanti spettatori c'erano allo Stadio Olimpico di Roma per la partita inaugurale degli Europei 2021, Turchia-Italia?", r: 12916, u: "spettatori", x: "Lo stadio poteva riempirsi solo in parte: c'erano ancora dei limiti." },
+  // https://en.wikipedia.org/wiki/UEFA_Euro_2020_Group_A · https://www.espn.com/soccer/match/_/gameId/560344/italy-turkiye
+  { id: "msze41", c: "sport", d: "Circa quanti spettatori c'erano all'Olympiastadion di Berlino per la finale dei Mondiali 2006, vinta dall'Italia ai rigori?", r: 69000, u: "spettatori", x: "Finì 1-1 dopo i supplementari e l'Italia vinse ai rigori." },
+  // https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final · https://www.espn.com/soccer/match/_/gameId/191983/france-italy
+  { id: "19jk8od", c: "record", d: "Quanti metri, arrotondati, era lunga la pizza da record Guinness fatta sul lungomare di Napoli nel 2016?", r: 1854, u: "metri", x: "Per cuocerla furono usati cinque forni, spostati di 100 metri ogni mezz'ora." },
+  // https://www.scattidigusto.it/record-pizza-piu-lunga-mondo-napoli · https://www.panorama.it/attualita/a-napoli-la-pizza-piu-lunga-del-mondo
+  { id: "1xap6ou", c: "record", d: "Quanti chili pesava il tiramisù da record Guinness preparato a Gemona del Friuli nel maggio 2015?", r: 3015, u: "chili", x: "Lo prepararono circa 200 persone, tra cui 30 pasticceri della zona." },
+  // https://www.guinnessworldrecords.com/news/2015/5/video-world-record-for-worlds-largest-tiramisu-returns-to-italy-379872 · https://www.thelocal.com/20150526/italian-town-sets-new-tiramisu-record
+  { id: "3176cp", c: "record", d: "Quanti metri è lungo il Golden Gate Bridge di San Francisco, da un'estremità all'altra compresi gli accessi?", r: 2737, u: "metri", x: "I fili d'acciaio dei suoi due cavi, messi in fila, misurerebbero circa 129.000 km." },
+  // https://en.wikipedia.org/wiki/Golden_Gate_Bridge · https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/
+  { id: "mrjusc", c: "record", d: "Quanti metri è lungo il ponte dell'Øresund, tra Danimarca e Svezia, fino all'isola artificiale di Peberholm?", r: 7845, u: "metri", x: "Dopo l'isola il collegamento prosegue in un tunnel sottomarino lungo circa 4 km." },
+  // https://en.wikipedia.org/wiki/%C3%98resund_Bridge · https://oresundsbron.com/en/info/a-bridge-at-one-sea
+  { id: "1wwp085", c: "record", d: "Quanti metri è lungo circa il tunnel sotto la Manica, tra Inghilterra e Francia?", r: 50450, u: "metri", x: "Più di 37 km si trovano sotto il mare: è il tratto sottomarino più lungo di tutti i tunnel." },
+  // https://www.eurostar.com/uk-en/travel-info/the-channel-tunnel · https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel
+  { id: "67fluf", c: "record", d: "Quanti metri è lungo il tunnel di Lærdal, in Norvegia, il più lungo tunnel stradale del mondo?", r: 24509, u: "metri", x: "Si trova lungo la strada E16, tra Oslo e Bergen." },
+  // https://www.vegvesen.no/en/road-projects/project/e16lardalstunnelen/ · https://en.wikipedia.org/wiki/L%C3%A6rdal_Tunnel
+  { id: "lwaulr", c: "record", d: "Quanti metri è lungo il canale di Corinto, in Grecia, scavato nella roccia per unire due mari?", r: 6343, u: "metri", x: "È largo meno di 25 metri: le navi moderne più grandi non ci passano." },
+  // https://en.wikipedia.org/wiki/Corinth_Canal · https://corinthcanal.com/the-canal/specifications/?lang=en
+  { id: "11stg8", c: "record", d: "Quanti chilometri è lunga la Grande Muraglia cinese secondo il rilievo ufficiale del 2012, contando tutti i suoi rami?", r: 21196, u: "km", x: "Prima del rilievo si pensava fosse lunga circa 8.850 km: ne è risultata più del doppio." },
+  // https://www.cbc.ca/news/world/great-wall-of-china-even-longer-than-previously-thought-1.1263111 · https://www.bloomberg.com/news/2012-06-05/china-s-great-wall-found-to-measure-more-than-20-000-kilometers.html
+  { id: "cjgfvt", c: "record", d: "Quanti metri è alta la diga di Hoover, tra Nevada e Arizona, dalla roccia di fondazione alla cima?", r: 221, u: "metri", x: "In cima è larga circa 14 metri, alla base circa 200." },
+  // https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html · https://structurae.net/en/structures/hoover-dam
+  { id: "yubpx", c: "sport", d: "Quanti metri è lungo un giro del circuito di Imola, dove si corre il Gran Premio dell'Emilia-Romagna di Formula 1?", r: 4909, u: "metri", x: "Il Gran Premio si corre su 63 giri." },
+  // https://www.formula1.com/en/racing/2024/EmiliaRomagna/Circuit.html · https://en.wikipedia.org/wiki/Imola_Circuit
+  { id: "1kp0fwm", c: "sport", d: "Quanti metri è lungo, circa, un giro della Nordschleife, il vecchio anello del Nürburgring, in Germania?", r: 20832, u: "metri", x: "Ha 73 curve ed è soprannominato «l'Inferno Verde»." },
+  // https://www.redbull.com/au-en/nurburgring-10-iconic-corners · https://www.nuerburgring-langstrecken-serie.de/language/en/the-nurburgring/
+  { id: "9176cd", c: "record", d: "Quanti gradini ci sono per arrivare fino alla cella campanaria dove sta Big Ben, nella torre del Parlamento di Londra?", r: 334, u: "gradini", x: "Per arrivare ai quadranti dell'orologio i gradini sono 292." },
+  // https://en.wikipedia.org/wiki/Big_Ben · https://webtest.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures
+  { id: "1ipvc4i", c: "italia", d: "Quanti gradini bisogna salire per arrivare in cima al Campanile di Giotto, a Firenze?", r: 414, u: "gradini", x: "La torre è alta circa 85 metri e non ha l'ascensore." },
+  // https://en.wikipedia.org/wiki/Giotto%27s_Campanile · https://www.visittuscany.com/en/attractions/the-bell-tower-by-giotto-in-florence/
+  { id: "zk0qg2", c: "natura", d: "Quanti chilometri quadrati è grande il Lussemburgo, il piccolo Stato tra Belgio, Francia e Germania?", r: 2586, u: "km²", x: "Confina con tre soli Paesi: Belgio, Francia e Germania." },
+  // https://statistiques.public.lu/en/donnees/themes/territoire-environnement/territoire.html · https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area
+  { id: "bahr9k", c: "natura", d: "Quanti metri è profondo al massimo il lago di Ginevra (lago Lemano), tra Svizzera e Francia?", r: 310, u: "metri", x: "In francese si chiama lac Léman." },
+  // https://en.wikipedia.org/wiki/Lake_Geneva · https://iaglr.org/lakes/profile/geneva/
+  { id: "qmgc05", c: "natura", d: "Quanti metri è alto, circa, il Kilimangiaro, la vetta più alta dell'Africa?", r: 5895, u: "metri", x: "La quota ufficiale viene da un rilievo britannico del 1952." },
+  // https://en.wikipedia.org/wiki/Kilimanjaro · https://www.britannica.com/place/Kilimanjaro
+  { id: "6xvwjn", c: "natura", d: "Quanti metri è alto il Grossglockner, la montagna più alta dell'Austria?", r: 3798, u: "metri", x: "Sorge nel Parco Nazionale degli Alti Tauri (Hohe Tauern)." },
+  // https://hohetauern.at/en/nature/national-park.html · https://en.wikipedia.org/wiki/High_Tauern
+  { id: "h5osf5", c: "natura", d: "Quanti metri è alta, circa, la Zugspitze, la montagna più alta della Germania?", r: 2962, u: "metri", x: "La sua cima sta sul confine tra Germania e Austria." },
+  // https://zugspitze.de/de/Zugspitze/Winter · https://de.wikipedia.org/wiki/Zugspitze
 ];
