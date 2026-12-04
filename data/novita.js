@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 518,
+    data: "4 dicembre 2026",
+    titolo: "I simbolini dei modi sulle tessere 🌐📱⚔️🤖",
+    descrizione: [
+      "🧩 In fondo a ogni tessera dei giochi, a sinistra c'è quanti possono giocare (per esempio «2–12») e a destra i simbolini di come si può giocare.",
+      "🌐 Online, ognuno dal suo telefono · 📱 Sullo stesso telefono, passandoselo · ⚔️ Torneo a eliminazione · 🤖 Contro il Bot.",
+      "👀 Sopra le tessere una riga piccola spiega cosa vuol dire ogni simbolino. La trovi anche quando scegli il gioco nella Sala e nella Serata a punti."
+    ]
+  },
+  {
     v: 517,
     data: "3 dicembre 2026",
     titolo: "Sopravvivenza Zombie: niente spoiler prima della frase 🙈",
