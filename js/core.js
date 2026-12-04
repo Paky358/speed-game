@@ -98,6 +98,7 @@
     timeline: "parole", nomicose: "parole", patata: "parole", taboo: "parole", balla: "parole", prezzo: "parole", unaparola: "parole", dadoveviene: "parole", muro: "parole"
   };
   var catAttiva = "tutti";
+  var filtriModi = {};   // 🔎 i filtri dei modi accesi in home ({ online: true, bot: true }): solo finché l'app è aperta, mai salvati
   function catDi(g) { return CAT_GIOCO[g.id] || null; }
   // Giochi che hanno la modalità "ognuno dal suo telefono" (usabili nella Sala online).
   var GIOCHI_ONLINE = { arena: 1, lanterne: 1, asta: 1, astafanta: 1, blackjack: 1, poker: 1, ruota: 1, ordine: 1, drop4: 1, horto: 1, navale: 1, nomicose: 1, patata: 1, pendolo: 1, scalinata: 1, scopa: 1, scopa2v2: 1, sipero: 1, timeline: 1, tris: 1, trisgigante: 1, scarabocchio: 1, taboo: 1, calciobiliardo: 1, biliardo: 1, pallamatta: 1, garapesca: 1, balla: 1, lunghezza: 1, chidinoi: 1, scopone: 1, impostore: 1, prezzo: 1, unaparola: 1, dadoveviene: 1, memata: 1, muro: 1, pecoranera: 1, tombola: 1 };
@@ -308,6 +309,38 @@
     return r;
   }
   cuore.legendaModi = legendaModi;
+  // 🔎 I FILTRI DEI MODI (4 dic 2026, il proprietario: «Le scritte "online" ecc non mi fanno impazzire, però giustamente servono a
+  // far capire le persone... ma almeno possiamo farle diventare dei filtri? Che si possono anche combinare insieme?»): in home la
+  // riga che spiega i simbolini è fatta di quattro tasti che si accendono e si spengono col tocco. Accesi insieme valgono tutti
+  // (Online + Bot = i giochi che hanno sia l'online sia il Bot), insieme alla categoria scelta sopra; spenti = tutti i giochi.
+  // Non si ricordano tra un'apertura e l'altra (filtriModi). Nella scelta del gioco della Sala resta la riga che spiega (legendaModi).
+  function rigaFiltriModi(lista, cambia) {
+    var c = {}; (lista || []).forEach(function (g) { modiTessera(g).forEach(function (m) { c[m.k] = 1; }); });
+    var r = el("div", { class: "tm-filtri", role: "group", "aria-label": "Filtra i giochi" });
+    var tasti = MODI_TESSERA.filter(function (m) { return c[m.k]; }).map(function (m) {
+      var b = el("button", { type: "button", class: "tm-voce tm-filtro", "data-modo": m.k, onclick: function () {
+        if (filtriModi[m.k]) delete filtriModi[m.k]; else filtriModi[m.k] = true;
+        r.aggiorna(); cambia();
+      } }, [ simboloModo(m), el("span", { text: m.t }) ]);
+      r.appendChild(b);
+      return { k: m.k, b: b };
+    });
+    r.aggiorna = function () {
+      tasti.forEach(function (t) { var on = !!filtriModi[t.k]; t.b.classList.toggle("acceso", on); t.b.setAttribute("aria-pressed", String(on)); });
+    };
+    r.aggiorna();
+    r.hidden = !tasti.length;
+    return r;
+  }
+  // nessun gioco con quei filtri: una riga gentile col tocco che li toglie (mai la pagina vuota)
+  function rigaNessunGioco(togli) {
+    var r = el("div", { class: "tm-nessuno", role: "status" }, [
+      el("span", { text: "🔎 Nessun gioco così:" }),
+      el("button", { type: "button", class: "tm-togli", text: "togli i filtri", onclick: togli })
+    ]);
+    r.hidden = true;
+    return r;
+  }
   // una tessera-gioco, usata sia in home sia in "cambia gioco"
   // compatta (la home, dal 29 ott 2026): niente descrizione, solo foto, nome, categoria e giocatori (il proprietario: «la gente si scoccia di scorrere»)
   function tesseraGioco(g, onclick, compatta) {
@@ -886,17 +919,28 @@
       ])
     ]);
     var padrone = eProprietario();   // (solo IL PAPPONE: tenendo premuta una tessera si apre «🧩 Ordine dei giochi»)
+    // 🔎 (4 dic 2026) le tessere si fanno UNA volta: la categoria e i filtri dei modi mostrano e nascondono solo quelle che entrano
+    // ed escono (prima la griglia si rifaceva a ogni tocco di categoria: foto e bagliori da capo)
+    var tessere = giochi.map(function (g) {
+      var tess = tesseraGioco(g, function () { cuore.apriGioco(g); }, true);
+      if (padrone) tienPremuto(tess, schermataOrdineGiochi);
+      griglia.appendChild(tess);
+      return { g: g, nodo: tess, modi: modiTessera(g).map(function (m) { return m.k; }) };
+    });
+    griglia.appendChild(presto);
+    var nessuno = rigaNessunGioco(function () { filtriModi = {}; filtri.aggiorna(); riempiGriglia(); });
     function riempiGriglia() {
-      griglia.innerHTML = "";
-      giochi.forEach(function (g) {
-        if (catAttiva === "tutti" || catDi(g) === catAttiva) {
-          var tess = tesseraGioco(g, function () { cuore.apriGioco(g); }, true);
-          if (padrone) tienPremuto(tess, schermataOrdineGiochi);
-          griglia.appendChild(tess);
-        }
+      var accesi = MODI_TESSERA.filter(function (m) { return filtriModi[m.k]; }).map(function (m) { return m.k; }), quanti = 0;
+      tessere.forEach(function (t) {
+        var vede = (catAttiva === "tutti" || catDi(t.g) === catAttiva) && accesi.every(function (k) { return t.modi.indexOf(k) >= 0; });
+        if (vede) quanti++;
+        if ((t.nodo.style.display !== "none") !== vede) t.nodo.style.display = vede ? "" : "none";
       });
-      if (catAttiva === "tutti") griglia.appendChild(presto); // il segnaposto solo in "Tutti"
+      var pr = catAttiva === "tutti" && !accesi.length;   // il segnaposto solo in "Tutti" e senza filtri
+      if ((presto.style.display !== "none") !== pr) presto.style.display = pr ? "" : "none";
+      if (nessuno.hidden !== !!quanti) nessuno.hidden = !!quanti;   // mai la pagina vuota
     }
+    var filtri = rigaFiltriModi(giochi, riempiGriglia);
     CATEGORIE.forEach(function (c) {
       // salto una categoria (tranne "Tutti") se per ora non ha giochi
       if (c.id !== "tutti" && !giochi.some(function (g) { return catDi(g) === c.id; })) return;
@@ -911,8 +955,9 @@
     riempiGriglia();
 
     s._contenuto.appendChild(barra);
-    s._contenuto.appendChild(legendaModi(giochi));   // (🌐 📱 ⚔️: cosa vogliono dire i simbolini in fondo alle tessere)
+    s._contenuto.appendChild(filtri);   // (🌐 📱 ⚔️ 🤖: dicono cosa vogliono dire i simbolini in fondo alle tessere, e filtrano)
     s._contenuto.appendChild(griglia);
+    s._contenuto.appendChild(nessuno);
 
     // Riga di tasti piccoli: Proposte · Bug (Novità è accanto al nome utente, in alto)
     var azioni = el("div", { class: "home-azioni" });

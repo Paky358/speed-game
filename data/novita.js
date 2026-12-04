@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 523,
+    data: "4 dicembre 2026",
+    titolo: "In home i giochi si filtrano: Online, Stesso telefono, Torneo, Bot",
+    descrizione: [
+      "🔎 Le scritte sopra i giochi (🌐 Online · 📱 Stesso telefono · ⚔️ Torneo · 🤖 Bot) ora sono filtri: toccane una e vedi solo i giochi che si possono fare così.",
+      "➕ Si possono accendere insieme: Online + Bot ti mostra i giochi che hanno sia l'online sia il Bot. Valgono anche con la categoria scelta sopra.",
+      "↩️ Un altro tocco li spegne; se con quei filtri non c'è nessun gioco, «togli i filtri» li spegne tutti. Quando riapri l'app vedi di nuovo tutti i giochi."
+    ]
+  },
+  {
     v: 522,
     data: "4 dicembre 2026",
     titolo: "La prima schermata si apre e scorre più liscia, anche la prima volta",
