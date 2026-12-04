@@ -8,10 +8,11 @@ description: Usala quando devi creare un nuovo gioco in SPeeD GAME (o portare un
    `"C:\Program Files\nodejs\node.exe" .agents/skills/nuovo-gioco/crea-gioco.js <id> "<Nome>" --giocatori 2-10 --categoria festa --modi online,locale --icona 🎲 --descrizione "…" --frase "…" --durata "10 min"`
    In un colpo: `js/games/<id>.js` (lo scheletro: online e sullo stesso telefono, una schermata vuota con «🏁 Fine»), il pezzo e la frase in
    `js/elenco-giochi.js` con le schede rifatte, `CAT_GIOCO`, `GIOCHI_ONLINE` e `GIOCHI_NASCOSTI` in `js/core.js` (**si nasce nascosti**: lo vede
-   solo IL PAPPONE), le prove di base (`.agents/skills/prova-nel-browser/<id>/prove.js`, già verdi), `D:/SG-<id>-prove/LEGGIMI.md` col testo
-   per Gemini della copertina, e stampa cosa resta da fare. Sbagliato nome o opzioni? `crea-gioco.js --togli <id>` (solo se non è ancora salvato).
+   solo IL PAPPONE), le prove di base (`.agents/skills/prova-nel-browser/<id>/prove.js`, già verdi), `docs/giochi/<id>.md` (il file delle
+   decisioni del gioco), `D:/SG-<id>-prove/LEGGIMI.md` (il lavoro, col testo per Gemini della copertina), e stampa cosa resta da fare.
+   Sbagliato nome o opzioni? `crea-gioco.js --togli <id>` (solo se non è ancora salvato).
 2. **Prima studia l'originale** e scrivilo nel LEGGIMI (regole, cosa piaceva, cosa criticavano): si prende il gioco originale e lo si migliora.
-   Le scelte che cambiano il gioco le decide il proprietario (proposte A, B, C con le foto).
+   Le scelte che cambiano il gioco le decide il proprietario (proposte A, B, C con le foto) e si scrivono in `docs/giochi/<id>.md`, MAI in AGENTS.md.
 3. **Scrivi solo nelle parti «QUI»** di `js/games/<id>.js`. Il resto è il contratto dell'online, già provato: saletta (`t.lobby`), "join" con
    gli id nella foto, chi guarda (`t.guarda`), chi arriva tardi (`ritardatari`), ripresa (`riprende`, `t.ricorda`, `t.ripresa`), host di
    riserva (`riserva`), fine (`t.tastiFine`, `t.onRivincita`). **Non riscriverlo a modo tuo.** Esempio di gioco completo (giri, conto, segreti):
@@ -44,6 +45,8 @@ description: Usala quando devi creare un nuovo gioco in SPeeD GAME (o portare un
 
 # I dettagli
 
+> 📒 Le decisioni su un gioco (regole, scelte del proprietario, prove nuove) si scrivono nel suo file `docs/giochi/<id>.md`, non in AGENTS.md: in AGENTS.md solo le regole che valgono per tutti (vedi la tabella in fondo ad AGENTS.md).
+
 ## Parti SEMPRE dal kit (o dal modello)
 Il kit (`crea-gioco.js`, punto 1 della carta) copia in `js/games/<id>.js` lo **scheletro** (`scheletro-gioco.js`, fatto dal modello col gioco tolto e il modo sullo stesso telefono in più) e fa da solo i passi di «File da toccare» qui sotto (tranne la novità, che si scrive quando il gioco esce). A mano, senza il kit: copia `.agents/skills/nuovo-gioco/modello-gioco-online.js` in `js/games/<id>.js` e cambia **solo le parti segnate con "QUI"**.
 È un gioco vero e già provato ("Il più veloce"). Saletta, ingresso col profilo, segreti a un telefono solo, "⚙️ Regole", uscite con `t.conferma`, chi ricarica o riaccende il telefono, chi arriva tardi e guarda, chi non è stato scelto in "Chi gioca?" e guarda (`t.puoSedersi`), "Prossimo giro" che va avanti da solo (`t.contoAvanti`), "Riprova" se il primo collegamento non riesce, fine partita con faccine, medaglie a pari merito e i tasti di fine del core (`t.tastiFine`: Rivincita col 3-2-1, Cambia gioco, Ci sto), torneo e "Nuova partita" (`t.onRivincita`), **l'host che ricarica e ritrova la partita** (`riprende`, `t.ricorda`, `t.ripresa`) e **l'amico che la porta avanti se l'host sparisce** (`riserva`, `t.mioId`) sono già fatti giusti: **non riscriverli a modo tuo**.
@@ -52,7 +55,7 @@ Se il gioco ha anche un modo sullo stesso telefono (o contro il Bot), aggiungilo
 **Online = la Sala della serata.** "Online" da un gioco apre la Sala (un codice per tutta la serata; interruttore `SALA_SEMPRE` in js/cuore/sala.js). Il gioco non deve fare niente di speciale: apre la sua stanza come nel modello, e il core gli passa nel tavolo `t` chi gioca, i tasti di fine e la rivincita. Chi entra arriva da solo nella saletta del gioco, con lo stesso id che ha nella Sala.
 Il profilo è obbligatorio per tutti (nome e avatar): `t.nomeProfilo()` c'è sempre; la schermata del nome nel modello resta solo come riserva.
 
-Leggi anche `AGENTS.md` e `docs/COME-SI-AGGIUNGE-UN-GIOCO.md`. Copia lo stile di un gioco simile già fatto (carte: `js/games/scopa.js`; a turni con domande: `js/games/timeline.js`; online in tempo reale: `js/games/horto.js`; disegno: `js/games/scarabocchio.js`).
+Leggi anche `AGENTS.md`, `docs/online.md` e `docs/COME-SI-AGGIUNGE-UN-GIOCO.md`. Copia lo stile di un gioco simile già fatto (carte: `js/games/scopa.js`; a turni con domande: `js/games/timeline.js`; online in tempo reale: `js/games/horto.js`; disegno: `js/games/scarabocchio.js`).
 
 ## File da toccare (tutti)
 (Col kit `crea-gioco.js` i punti 1, 2 e 3 sono già fatti, coi dati del gioco aggiunti a mano dopo; il 4 si scrive quando il gioco esce dai nascosti.

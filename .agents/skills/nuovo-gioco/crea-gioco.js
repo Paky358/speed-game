@@ -19,7 +19,8 @@
 //   2. js/elenco-giochi.js: il pezzo del gioco e la sua riga in SG.presenta; poi rifà le schede (elenco-giochi.js);
 //   3. js/core.js: l'id in CAT_GIOCO, in GIOCHI_ONLINE (se si gioca online) e in GIOCHI_NASCOSTI (si nasce nascosti:
 //      lo vede solo IL PAPPONE finché non lo approva);
-//   4. le prove di base: .agents/skills/prova-nel-browser/<id>/prove.js (passano già sul gioco vuoto);
+//   4. le prove di base: .agents/skills/prova-nel-browser/<id>/prove.js (passano già sul gioco vuoto) e docs/giochi/<id>.md (il file
+//      delle decisioni del gioco, come vuole AGENTS.md);
 //   5. la cartella di lavoro col LEGGIMI (originale, scelte, prove, foto, il testo per Gemini della copertina);
 //   6. stampa la lista corta di quello che resta da fare a mano.
 // Se qualcosa va storto a metà rimette tutto com'era. Niente npm: solo quello che c'è già in Node.
@@ -90,6 +91,7 @@ function giaUsato(id) {
   const dove = [];
   if (fs.existsSync(path.join(ROOT, "js/games", id + ".js"))) dove.push("js/games/" + id + ".js");
   if (fs.existsSync(path.join(ROOT, ".agents/skills/prova-nel-browser", id))) dove.push("la cartella delle prove .agents/skills/prova-nel-browser/" + id);
+  if (fs.existsSync(path.join(ROOT, "docs/giochi", id + ".md"))) dove.push("docs/giochi/" + id + ".md");
   const el = leggi(F.elenco), co = leggi(F.core);
   if (new RegExp("pezzo\\(\"" + id + "\"").test(el)) dove.push("un pezzo in js/elenco-giochi.js");
   if (new RegExp("scheda\\(\"" + id + "\"").test(el)) dove.push("una scheda in js/elenco-giochi.js");
@@ -130,11 +132,13 @@ if (opz.togli) {
     }
     scrivi(F.core, unisci(co));
     togliFile(gioco);
+    const doc = path.join(ROOT, "docs/giochi", id + ".md");
+    if (fs.existsSync(doc) && leggi(doc).indexOf(MARCA) >= 0 && cp.spawnSync("git", ["ls-files", "--error-unmatch", "docs/giochi/" + id + ".md"], { cwd: ROOT }).status !== 0) togliFile(doc);
     const pr = path.join(ROOT, ".agents/skills/prova-nel-browser", id, "prove.js");
     if (fs.existsSync(pr) && leggi(pr).indexOf("crea-gioco.js") >= 0) { togliFile(pr); try { fs.rmdirSync(path.dirname(pr)); } catch (e) {} }
     const s = rifaiSchede();
     if (!s.ok) throw new Error("le schede non si rifanno:\n" + s.testo);
-    console.log("✅ Tolto «" + id + "»: js/games/" + id + ".js, il pezzo e la frase in js/elenco-giochi.js, le voci in js/core.js, le prove. " + s.testo.replace(/^✅ /, ""));
+    console.log("✅ Tolto «" + id + "»: js/games/" + id + ".js, il pezzo e la frase in js/elenco-giochi.js, le voci in js/core.js, le prove e docs/giochi/" + id + ".md. " + s.testo.replace(/^✅ /, ""));
     const cart = opz.cartella || ("D:/SG-" + id + "-prove");
     if (fs.existsSync(cart)) console.log("   (la cartella di lavoro " + cart + " resta: se non serve, cancellala a mano)");
     process.exit(0);
@@ -222,6 +226,17 @@ try {
   if (fs.existsSync(filePr)) throw new Error(".agents/skills/prova-nel-browser/" + id + "/prove.js c'è già");
   scrivi(filePr, pv);
 
+  // ---- 4b. il file delle decisioni del gioco (AGENTS.md: le decisioni di ogni gioco stanno in docs/giochi/<id>.md) ----
+  scrivi(path.join(ROOT, "docs/giochi", id + ".md"), [
+    "# " + icona + " " + nome + " (id `" + id + "`)",
+    "",
+    MARCA + " " + data + " con `.agents/skills/nuovo-gioco/crea-gioco.js`: " + MIN + (MAX !== MIN ? "-" + MAX : "") + " giocatori, categoria «" + cat + "», " + (ONLINE && LOCALE ? "online e sullo stesso telefono" : ONLINE ? "solo online" : "solo sullo stesso telefono") + ", chi arriva tardi «" + rit + "». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).",
+    "Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dell'originale, foto, copertina) sta in `" + cartella + "/LEGGIMI.md`.",
+    "",
+    "- Il gioco: `js/games/" + id + ".js` (si scrive nelle parti «QUI»). Le prove: `.agents/skills/prova-nel-browser/" + id + "/prove.js` (`" + lista + "`).",
+    ""
+  ].join("\n"));
+
   // ---- 5. la cartella di lavoro col LEGGIMI (fuori dal progetto: non va in git) ----
   let leggimi = "";
   try {
@@ -235,7 +250,7 @@ try {
   console.log([
     "✅ Creato «" + nome + "» (" + id + "): " + MIN + (MAX !== MIN ? "-" + MAX : "") + " giocatori, " + cat + ", " + (ONLINE && LOCALE ? "online e sullo stesso telefono" : ONLINE ? "solo online" : "solo sullo stesso telefono") + ", nascosto (lo vede solo IL PAPPONE).",
     "   js/games/" + id + ".js · js/elenco-giochi.js (pezzo, frase, scheda) · js/core.js (CAT_GIOCO" + (ONLINE ? ", GIOCHI_ONLINE" : "") + ", GIOCHI_NASCOSTI)",
-    "   prove: .agents/skills/prova-nel-browser/" + id + "/prove.js (" + lista + ") · cartella di lavoro: " + cartella + "/LEGGIMI.md " + leggimi,
+    "   prove: .agents/skills/prova-nel-browser/" + id + "/prove.js (" + lista + ") · docs/giochi/" + id + ".md · cartella di lavoro: " + cartella + "/LEGGIMI.md " + leggimi,
     "",
     "DA FARE A MANO:",
     " 1. Studia il gioco originale e scrivilo nel LEGGIMI (§1): regole, round, cosa piaceva, cosa criticavano.",
@@ -248,7 +263,8 @@ try {
     aDue ? " 7. Gioco a due: per il torneo a eliminazione GIOCHI_ELIMINAZIONE (core.js), chi guarda (t.linkParams.guarda) e la partita col Bot trasmessa (t.trasmetti)." :
            " 7. Se serve: il Bot (SG.bot.prendi, nei tasti solo «Bot»), «Prova da solo» per IL PAPPONE (provaDaSolo: true), il «tira giù» (GIOCHI_SI in js/cuore/ricarica.js, solo se il gioco non trascina col dito).",
     " 8. Quando il proprietario lo approva: via da GIOCHI_NASCOSTI, la novità in cima a data/novita.js, la pagina per Google (.agents/skills/pagine-google), i trofei se li chiede.",
-    " 9. A ogni salvataggio la riga nel diario di docs/cervello.md (nello stesso commit)."
+    " 9. Le decisioni del gioco in docs/giochi/" + id + ".md (e la sua riga nella tabella «Dove sono le decisioni di ogni gioco» in fondo ad AGENTS.md).",
+    "10. A ogni salvataggio la riga nel diario di docs/cervello.md (nello stesso commit)."
   ].join("\n"));
 } catch (e) {
   rimetti();

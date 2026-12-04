@@ -5,6 +5,8 @@ description: Usala quando devi aggiungere o cambiare i trofei di un gioco di SPe
 
 # Trofei
 
+> 📒 Le decisioni su un gioco (regole, scelte del proprietario, prove nuove) si scrivono nel suo file `docs/giochi/<id>.md`, non in AGENTS.md: in AGENTS.md solo le regole che valgono per tutti (vedi la tabella in fondo ad AGENTS.md).
+
 Sono in stile PlayStation: Bronzo, Argento, Oro e Diamante, più il Platino, che arriva da solo quando hai tutti gli altri trofei del gioco.
 
 ## Dove stanno
