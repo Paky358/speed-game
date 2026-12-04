@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 527,
+    data: "4 dicembre 2026",
+    titolo: "Il tasto «indietro» del telefono torna alla schermata di prima",
+    descrizione: [
+      "◀ Su Android il tasto (o il gesto) «indietro» non chiude più l'app: torna alla schermata di prima, come il ‹ in alto.",
+      "🪟 Se c'è una finestra o un foglio aperto, «indietro» lo chiude e basta.",
+      "🎮 In partita apre l'uscita del gioco, con la sua domanda: una partita non si perde mai per un tocco sbagliato.",
+      "🏠 Da Novità, Trofei, Classifica e Profilo si torna ai giochi; dalla prima schermata «indietro» esce dall'app, come nelle altre app.",
+      "🍏 Su iPhone fa lo stesso il gesto dal bordo sinistro di Safari (non nei giochi dove si trascina il dito, per non disturbare chi gioca)."
+    ]
+  },
+  {
     v: 526,
     data: "4 dicembre 2026",
     titolo: "La copertina del gioco sempre intera, e durate più vere",
