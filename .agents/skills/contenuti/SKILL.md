@@ -5,6 +5,8 @@ description: Usala quando devi scrivere o allungare liste di contenuti per i gio
 
 # Liste di contenuti
 
+> 📒 Le decisioni su un gioco (regole, scelte del proprietario, prove nuove) si scrivono nel suo file `docs/giochi/<id>.md`, non in AGENTS.md: in AGENTS.md solo le regole che valgono per tutti (vedi la tabella in fondo ad AGENTS.md).
+
 ## Regole di qualità (sempre)
 - In **italiano** corretto, adatto a tutti (si gioca anche con i bambini): niente volgarità, niente doppi sensi spinti.
 - **Nessun doppione**: controllalo con uno script prima di consegnare.
