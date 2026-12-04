@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 523,
+    v: 524,
     data: "4 dicembre 2026",
     titolo: "Ogni gioco ha la sua pagina, con la copertina",
     descrizione: [
@@ -17,6 +17,16 @@ window.SG_NOVITA = [
       "🖼️ In alto c'è la copertina del gioco, intera. Sotto trovi il nome, quanti si gioca, quanto dura una partita e una frase che dice cosa si fa.",
       "👉 Il modo che hai usato l'ultima volta (o «Online») è il tasto colorato: un tocco e si parte.",
       "🔑 «Ho un codice» adesso è una scritta accanto a «📖 Come si gioca»: c'è un riquadro in meno da scorrere."
+    ]
+  },
+  {
+    v: 523,
+    data: "4 dicembre 2026",
+    titolo: "In home i giochi si filtrano: Online, Stesso telefono, Torneo, Bot",
+    descrizione: [
+      "🔎 Le scritte sopra i giochi (🌐 Online · 📱 Stesso telefono · ⚔️ Torneo · 🤖 Bot) ora sono filtri: toccane una e vedi solo i giochi che si possono fare così.",
+      "➕ Si possono accendere insieme: Online + Bot ti mostra i giochi che hanno sia l'online sia il Bot. Valgono anche con la categoria scelta sopra.",
+      "↩️ Un altro tocco li spegne; se con quei filtri non c'è nessun gioco, «togli i filtri» li spegne tutti. Quando riapri l'app vedi di nuovo tutti i giochi."
     ]
   },
   {
