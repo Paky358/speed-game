@@ -78,8 +78,54 @@
   pezzo("memata", "data/memata.js js/games/memata.js");
   pezzo("muro", "data/muro-domande.js js/games/muro.js");   // 🧱 Il Muro (10 nov 2026)
   pezzo("pecoranera", "data/pecoranera-domande.js js/games/pecoranera.js");   // 🐑 Pecora Nera (26 nov 2026)
-  pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js js/games/tombola.js");   // 🎱 Tombola (4 dic 2026)
+  pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
+
+  // ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026): la frase corta e la durata di ogni gioco, sotto la copertina di «Come giocate?» ----
+  // Scritte a mano (non sono nelle SCHEDE: le schede le rifà il programma). La frase: una riga o due, cosa si fa, per chi gioca,
+  // mai nomi di giochi o marchi di altri. La durata: quanto dura di solito una partita («⏱ 15 min»). Un gioco senza riga qui
+  // mostra la sua descrizione e niente durata. Un gioco nuovo: aggiungi la sua riga.
+  SG.presenta({
+    timeline:        ["Metti ogni carta al suo posto nella storia: prima o dopo?", "10 min"],
+    asta:            ["Compra all'asta il tuo kit: poi il racconto dice chi ce la fa.", "15 min"],
+    astafanta:       ["Compra 5 calciatori veri all'asta, poi guardate la giornata insieme.", "15 min"],
+    nomicose:        ["Esce una lettera: riempi le categorie, poi votate quali valgono.", "10 min"],
+    impostore:       ["Tutti hanno la stessa parola, tranne uno: scoprite chi bluffa.", "10 min"],
+    sipero:          ["Costruisci la vita perfetta coi Bonus e rovina quella degli altri.", "15 min"],
+    scalinata:       ["Scegli in segreto quanti gradini salire: avanza solo chi è da solo.", "5 min"],
+    horto:           ["Frusta a ritmo e dosa l'energia: primo al traguardo.", "2 min"],
+    pendolo:         ["Lancia la palla e butta in acqua chi sta sulla trave.", "5 min"],
+    patata:          ["Di' una parola e passa la bomba prima che esploda.", "10 min"],
+    hockey:          ["Disco al neon: difendi la tua porta e segna in quella di fronte.", "3 min"],
+    tris:            ["Allinea tre simboli prima dell'altro.", "2 min"],
+    trisgigante:     ["Nove tris in uno: la tua mossa decide dove gioca l'altro.", "5 min"],
+    drop4:           ["Fai cadere le pedine e allinea quattro del tuo colore.", "5 min"],
+    navale:          ["Nascondi la flotta e affonda quella dell'altro.", "10 min"],
+    scopa:           ["Prendi le carte dal tavolo e fai scopa.", "10 min"],
+    scopa2v2:        ["La scopa in quattro: tu e il compagno contro due.", "15 min"],
+    scopone:         ["Lo scopone a coppie, scientifico o classico.", "15 min"],
+    blackjack:       ["Arriva a 21 senza sballare e batti il banco.", "10 min"],
+    poker:           ["Texas Hold'em o all'italiana, con le tue Speed Coins.", "15 min"],
+    ruota:           ["Gira la ruota, chiama le lettere e indovina la frase.", "15 min"],
+    ordine:          ["Il capo dà un indizio, la squadra trova le sue parole.", "10 min"],
+    scarabocchio:    ["Uno disegna, gli altri indovinano: più in fretta, più punti.", "10 min"],
+    taboo:           ["Spiega la parola senza dire quelle vietate.", "15 min"],
+    balla:           ["Inventa una balla credibile e scova la notizia vera.", "15 min"],
+    calciobiliardo:  ["Tira il disco come una fionda, colpisci la palla e fai gol.", "5 min"],
+    pallamatta:      ["Spara la pallina sui pioli e fai scoppiare gli arancioni.", "5 min"],
+    biliardo:        ["Mira col dito, dosa la forza e manda le palle in buca.", "10 min"],
+    garapesca:       ["Tutti nello stesso laghetto: vince chi pesca più chili.", "5 min"],
+    lunghezza:       ["Trova il bersaglio sulla scala: indovina cosa pensano gli amici.", "10 min"],
+    chidinoi:        ["A turno uno è sotto torchio: vince chi la pensa come gli amici.", "15 min"],
+    prezzo:          ["Quanto costa? Chi ci va più vicino vince, come in TV.", "15 min"],
+    unaparola:       ["Un indizio di una parola sola a testa: quelli uguali si cancellano.", "10 min"],
+    dadoveviene:     ["Da che paese viene questo piatto? Hai tre tentativi.", "10 min"],
+    memata:          ["Scrivi la battuta sul meme: vince chi fa ridere di più.", "10 min"],
+    muro:            ["Uno risponde, il compagno scommette le palline sul muro.", "15 min"],
+    pecoranera:      ["Scrivi la risposta più scontata: vince chi la pensa come il gregge.", "10 min"],
+    tombola:         ["Le cartelle sul telefono, il cartellone e la smorfia.", "15 min"],
+    arena:           ["24 sfidanti su un'isola: fate le coppie e guardate chi resta.", "10 min"]
+  });
 
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
   // La tessera la vedono solo questi account; gli altri entrano lo stesso se invitati (link, codice, Sala).
@@ -135,7 +181,7 @@
   scheda("memata", "memata", {"nome":"Memata","icona":"😂","descrizione":"Esce un meme famoso coi riquadri vuoti: scrivi il tuo testo, votate i meme degli altri e scoprite chi li ha fatti.","giocatoriMin":2,"giocatoriMax":10,"difficolta":1,"tema":"oro","modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("muro", "muro", {"nome":"Il Muro","icona":"🧱","descrizione":"A squadre: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.","giocatoriMin":4,"giocatoriMax":10,"difficolta":2,"tema":"oro","modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("pecoranera", "pecoranera", {"nome":"Tutti d'Accordo","icona":"🐑","tema":"oro","descrizione":"Tutti rispondono alla stessa domanda: vince chi scrive la cosa più scontata, come il resto del gregge!","giocatoriMin":3,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno scrive di nascosto","amici":true,"min":3}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
-  scheda("tombola", "tombola", {"nome":"Tombola","icona":"🎱","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
+  scheda("tombola", "tombola", {"nome":"Tombola","icona":"🧺","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("arena", "arena", {"nome":"L'Arena","icona":"🏟️","tema":"oro","descrizione":"24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Ognuno fa la sua coppia, poi si guarda tutti insieme","amici":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   // <<< SCHEDE
 })();

@@ -6,6 +6,12 @@
 //      mai sopra 96: non si allungano per riempire); titolo e frase della stessa misura dappertutto; dove ci stanno, il blocco
 //      sta al centro dello spazio (sopra e sotto lo stesso vuoto, ±12 px) e niente scorre; dove non ci stanno (360x640 da 5
 //      modi) si scorre; «📖 Come si gioca» (col libro) sta subito sotto l'ultima tessera, al centro, e non c'è più niente in fondo; ogni riquadro ha il testo intero (niente tagliato).
+// 🎬 (4 dic 2026, la pagina del gioco) cg1 rifatta: la copertina in alto larga quanto lo schermo, nome, pillole con la durata, la
+//      frase; i riquadri 72-100 px con le scritte di sempre; uno solo lampone pieno (.primo); «🔑 Ho un codice» è una scritta sulla
+//      riga di «Come si gioca» (mai un riquadro), la riga al centro subito sotto le tessere; il blocco dei riquadri al centro dello
+//      spazio sotto la frase (±12 px) dove non si scorre.
+// cg2: il volo. Dalla tessera: la copertina vola (.pg-volo) e dopo 0,7 s non resta niente; un riquadro si tocca a metà volo; ‹ la
+//      riporta nella tessera; con «riduci movimento» e tornando dalle regole niente volo.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no;
@@ -39,7 +45,16 @@
     return { tess: tess, avatar: !!d.querySelector(".modo-avatar"), sopra: Math.round(rg.top - rc.top + c.scrollTop), sotto: Math.round(c.scrollHeight - (fine - rc.top + c.scrollTop)),
       scorre: scorre, come: rk ? { testo: come.innerText.trim(), libro: /📖/.test(come.textContent), sotto: Math.round(rk.top - ult.bottom),
         centro: Math.round((rk.left + rk.right) / 2 - (rg.left + rg.right) / 2), h: Math.round(rk.height), font: w.getComputedStyle(come).fontSize, vede: vede, inVista: !scorre ? rk.bottom <= H + 1 : null } : null,
-      piedeVuoto: !(d.querySelector(".schermata .piede") || { textContent: "" }).textContent.trim(), H: H };
+      piedeVuoto: !(d.querySelector(".schermata .piede") || { textContent: "" }).textContent.trim(), H: H,
+      pg: (function () {   // 🎬 la pagina del gioco
+        var h = d.querySelector(".pg-hero"), inf = d.querySelector(".pg-info"), lk = d.querySelector(".pg-link"); if (!h || !inf) return null;
+        var rh = h.getBoundingClientRect(), ri = inf.getBoundingClientRect(), rl = lk ? lk.getBoundingClientRect() : null;
+        return { heroL: Math.round(rh.width), heroA: Math.round(rh.height), W: w.innerWidth, nome: (d.querySelector(".pg-nome") || {}).textContent || "",
+          pillole: (d.querySelector(".pg-pillole") || {}).textContent || "", frase: ((d.querySelector(".pg-frase") || {}).textContent || "").length,
+          primi: gr.querySelectorAll(".modo-grande.primo").length, codiceTessera: [].some.call(gr.querySelectorAll(".modo-grande"), function (b) { return /ho un codice/i.test(b.textContent); }),
+          codice: !!d.querySelector(".pg-link .pg-codice"), lkCentro: rl ? Math.round((rl.left + rl.right) / 2 - w.innerWidth / 2) : null,
+          lkSotto: rl ? Math.round(rl.top - ult.bottom) : null, vuotoSopra: Math.round(rc.top - ri.bottom), vuotoSotto: Math.round(H - rc.bottom) };
+      })() };
   }
   async function giro(fai) {
     var dati = [];
@@ -72,18 +87,26 @@
       if (m.avatar) err.push(chi + ": c'è ancora l'avatar");
       m.tess.forEach(function (t) {
         hs[t.h] = 1; tit[t.tit] = 1; if (t.sot) sot[t.sot] = 1;
-        if (t.h < 84 || t.h > 96) err.push(chi + ": riquadro alto " + t.h + " px («" + t.testo.slice(0, 30) + "»)");
+        if (t.h < 72 || t.h > 100) err.push(chi + ": riquadro alto " + t.h + " px («" + t.testo.slice(0, 30) + "»)");
         if (t.tagliato) err.push(chi + ": testo tagliato in «" + t.testo.slice(0, 30) + "»");
       });
-      var puoScorrere = m.tel === "360x640" && m.tess.length >= 5;   // (sul telefono basso da 5 modi in su si scorre: meglio che rimpicciolire)
+      var puoScorrere = m.tel === "360x640" && m.tess.length >= (m.pg ? 4 : 5) || m.pg && m.tel === "360x780" && m.tess.length >= 5;   // (🎬 con la copertina in alto, sempre intera: da 4 modi in su sul telefono basso, da 5 su quello medio)   // (sul telefono basso da 5 modi in su si scorre: meglio che rimpicciolire)
       if (!puoScorrere && m.scorre) err.push(chi + ": scorre (" + m.tess.length + " riquadri)");
-      if (!m.scorre && Math.abs(m.sopra - m.sotto) > 12) err.push(chi + ": non è al centro (sopra " + m.sopra + ", sotto " + m.sotto + ")");
+      var p = m.pg;
+      if (!p) err.push(chi + ": non c'è la pagina del gioco (copertina e nome)");
+      else {
+        if (Math.abs(p.heroL - p.W) > 1 || p.heroA < 128) err.push(chi + ": copertina " + p.heroL + "x" + p.heroA + " (schermo " + p.W + ")");
+        if (!p.nome || !/⏱/.test(p.pillole) || !/\d/.test(p.pillole) || p.frase < 10) err.push(chi + ": nome/pillole/frase: «" + p.nome + "» «" + p.pillole + "» " + p.frase);
+        if (p.primi !== 1) err.push(chi + ": riquadri lampone pieni: " + p.primi);
+        if (p.codiceTessera || !p.codice) err.push(chi + ": «Ho un codice» " + (p.codiceTessera ? "è ancora un riquadro" : "non c'è"));
+        if (Math.abs(p.lkCentro) > 3) err.push(chi + ": la riga «Ho un codice · Come si gioca» non è al centro (" + p.lkCentro + " px)");
+        if (p.lkSotto < 0 || p.lkSotto > 24) err.push(chi + ": la riga di «Come si gioca» non è subito sotto le tessere (" + p.lkSotto + " px)");
+        if (!m.scorre && Math.abs(p.vuotoSopra - p.vuotoSotto) > 12) err.push(chi + ": i riquadri non sono al centro dello spazio (sopra " + p.vuotoSopra + ", sotto " + p.vuotoSotto + ")");
+      }
       var k = m.come;
       if (!k) err.push(chi + ": non c'è «📖 Come si gioca»");
       else {
         if (!/Come si gioca/.test(k.testo) || !k.libro) err.push(chi + ": la scritta è «" + k.testo + "» (senza libro?)");
-        if (k.sotto < 0 || k.sotto > 24) err.push(chi + ": «Come si gioca» non è subito sotto le tessere (" + k.sotto + " px)");
-        if (Math.abs(k.centro) > 3) err.push(chi + ": «Come si gioca» non è al centro (" + k.centro + " px)");
         if (k.h < 44) err.push(chi + ": «Come si gioca» troppo basso per il dito (" + k.h + " px)");
         if (!k.vede) err.push(chi + ": «Come si gioca» non si raggiunge scorrendo");
         if (k.inVista === false) err.push(chi + ": «Come si gioca» fuori dallo schermo");
@@ -95,5 +118,92 @@
     if (Object.keys(sot).length > 1) err.push("frasi di misure diverse: " + Object.keys(sot).join(", "));
     if (err.length) no(err.join(" · "));
     return dati.length + " schermate · «Come si gioca» " + dati[0].come.font + ", " + dati.map(function (m) { return m.come.sotto; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join("/") + " px sotto · riquadri " + Object.keys(hs).join("/") + " px · titolo " + Object.keys(tit).join("/") + " · frase " + Object.keys(sot).join("/");
+  } });
+
+  COPIONE.aggiungi("cg2", { nome: "La pagina del gioco: il volo dalla tessera, a metà volo, indietro, riduci movimento", fai: async function () {
+    var err = [], P = await W.apriTel("V1", { x: 0, salaSempre: true });
+    W.misuraTel("V1", 360, 780, 1150); await W.dorme(700);
+    var t = await W.aspetta(function () { return A.tessera(P, "La linea del tempo"); }, 8000); if (!t) no("non trovo la Linea del tempo");
+    t.scrollIntoView({ block: "center" }); await W.dorme(300);
+    var y0 = P.scrollY; t.click();
+    if (!P.document.querySelector(".pg-volo")) err.push("toccata la tessera, la copertina non vola");
+    if (!P.document.querySelector(".pg-fantasma")) err.push("la home non resta sotto a sfumare");
+    if (!P.document.querySelector(".pg-hero")) err.push("la pagina non c'è subito");
+    await W.dorme(800);
+    if (P.document.querySelector(".pg-volo, .pg-fantasma")) err.push("dopo 0,8 s il volo è ancora sullo schermo");
+    if (P.getComputedStyle(P.document.querySelector(".pg-hero")).opacity !== "1") err.push("la copertina della pagina resta nascosta");
+    // ‹: la copertina rientra nella sua tessera, la lista torna dov'era
+    P.document.querySelector(".schermata.modo-fissa .testa .btn").click();
+    if (!P.document.querySelector(".home")) err.push("‹ non torna in home");
+    if (!P.document.querySelector(".pg-volo")) err.push("tornando, la copertina non rientra nella tessera");
+    if (Math.abs(P.scrollY - y0) > 2) err.push("tornando, la lista non è dov'era (" + P.scrollY + " invece di " + y0 + ")");
+    await W.dorme(700);
+    if (P.document.querySelector(".pg-volo, .pg-fantasma")) err.push("tornati, il volo resta sullo schermo");
+    var ic = P.document.querySelector('.home .tessera[data-gioco="timeline"] .illustr') || P.document.querySelector('.home .tessera[data-gioco="timeline"] .icona');
+    if (ic && ic.style.opacity === "0") err.push("la copertina della tessera resta nascosta");
+    // a metà volo un riquadro si tocca subito
+    t = A.tessera(P, "La linea del tempo"); t.click(); await W.dorme(150);
+    if (!W.clicca(P, /Su questo telefono/, ".modo-grande")) err.push("a metà volo «Su questo telefono» non si tocca");
+    await W.dorme(100);
+    if (P.document.querySelector(".pg-volo, .pg-fantasma")) err.push("toccato un riquadro a metà volo, il volo resta sullo schermo");
+    if (P.document.querySelector(".pg-hero")) err.push("toccato un riquadro a metà volo, si resta sulla pagina");
+    // dalle regole: la pagina e basta
+    var Q = await W.apriTel("V2", { x: 0, salaSempre: true }); W.misuraTel("V2", 360, 780, 1150); await W.dorme(700);
+    t = await W.aspetta(function () { return A.tessera(Q, "La linea del tempo"); }, 8000); t.click(); await W.dorme(800);
+    W.clicca(Q, /Come si gioca/, ".mg-come"); await W.dorme(300); W.clicca(Q, /Ho capito/); await W.dorme(50);
+    if (!Q.document.querySelector(".pg-hero")) err.push("dalle regole non si torna alla pagina del gioco");
+    if (Q.document.querySelector(".pg-volo")) err.push("tornando dalle regole la copertina vola");
+    // «riduci movimento»: niente volo
+    Q.document.querySelector(".schermata.modo-fissa .testa .btn").click(); await W.dorme(700);
+    var mm = Q.matchMedia; Q.matchMedia = function (q) { return /reduced-motion/.test(q) ? { matches: true, addEventListener: function () {}, addListener: function () {} } : mm.call(Q, q); };
+    A.tessera(Q, "La linea del tempo").click();
+    if (Q.document.querySelector(".pg-volo, .pg-fantasma")) err.push("con «riduci movimento» la copertina vola");
+    if (!Q.document.querySelector(".pg-hero")) err.push("con «riduci movimento» non c'è la pagina");
+    ["V1", "V2"].forEach(function (n) { var f = document.getElementById("tel-" + n); if (f) f.remove(); });
+    if (err.length) no(err.join(" · "));
+    return "volo andata e ritorno, a metà volo, dalle regole, riduci movimento: tutto a posto";
+  } });
+
+  // cg3 (4 dic 2026 sera, il proprietario dal Samsung: «dopo mezzo secondo tipo fa che si ricarica, passa quello schemino nero»):
+  // fotogramma per fotogramma, dal tocco della tessera a 1,5 s dopo, la pagina non sparisce MAI: la schermata resta piena (nessuna
+  // dissolvenza che riparte), la copertina c'è sempre (quella che vola o quella vera), e non si ridisegna (stesso nodo).
+  COPIONE.aggiungi("cg3", { nome: "La pagina del gioco: niente lampo nero dopo il volo (fotogramma per fotogramma)", fai: async function () {
+    var err = [], righe = [], P = await W.apriTel("V3", { x: 0, salaSempre: true });
+    W.misuraTel("V3", 360, 780, 1150); await W.dorme(700);
+    var GG = [["Mini Asta del Fanta", "astafanta"], ["Indovina il prezzo", "prezzo"], ["Air Hockey", "hockey"], ["L'Arena", "arena"]];
+    for (var k = 0; k < GG.length; k++) {
+      var t = await W.aspetta(function () { return A.tessera(P, GG[k][0]); }, 8000); if (!t) { err.push("non trovo " + GG[k][0]); continue; }
+      t.scrollIntoView({ block: "center" }); await W.dorme(400);
+      var dati = await new Promise(function (fatto) {
+        var fr = [], t0 = P.performance.now(), s0 = null;
+        function foto() {
+          var d = P.document, s = d.querySelector(".schermata.pg"), h = s && s.querySelector(".pg-hero"), c = d.querySelector(".pg-volo");
+          var op = s ? +P.getComputedStyle(s).opacity : 0, oh = h ? +P.getComputedStyle(h).opacity : 0, oc = c ? +P.getComputedStyle(c).opacity : 0;
+          if (s && !s0) s0 = s;
+          fr.push({ t: Math.round(P.performance.now() - t0), op: op, copertina: Math.max(oh, oc), stesso: !s || s === s0, entra: s ? s.getAnimations().some(function (a) { return a.animationName === "entra"; }) : false });
+          if (P.performance.now() - t0 < 1500) P.requestAnimationFrame(foto); else fatto(fr);
+        }
+        t.click(); P.requestAnimationFrame(foto);
+      });
+      var brutti = dati.filter(function (f) { return f.t > 60 && (f.op < .97 || f.copertina < .97 || !f.stesso || f.entra); });
+      righe.push(GG[k][1] + " " + dati.length + " fotogrammi");
+      if (brutti.length) err.push(GG[k][1] + ": " + brutti.length + " fotogrammi con la pagina che sparisce o si rifà (il primo a " + brutti[0].t + " ms: " + JSON.stringify(brutti[0]) + ")");
+      // il ritorno con ‹: la home sotto è subito piena (niente dissolvenza della home mentre la pagina sopra sfuma)
+      var dietro = await new Promise(function (fatto) {
+        var fr = [], t0 = P.performance.now();
+        function foto() {
+          var h = P.document.querySelector("#app > .schermata.home");
+          fr.push({ t: Math.round(P.performance.now() - t0), op: h ? +P.getComputedStyle(h).opacity : 0 });
+          if (P.performance.now() - t0 < 700) P.requestAnimationFrame(foto); else fatto(fr);
+        }
+        var b = P.document.querySelector(".schermata.modo-fissa .testa .btn"); if (b) b.click(); P.requestAnimationFrame(foto);
+      });
+      var giu = dietro.filter(function (f) { return f.op < .97; });
+      if (giu.length) err.push(GG[k][1] + ", tornando: la home non è piena in " + giu.length + " fotogrammi (il primo a " + giu[0].t + " ms, " + giu[0].op + ")");
+      await W.dorme(300);
+    }
+    var f = document.getElementById("tel-V3"); if (f) f.remove();
+    if (err.length) no(err.join(" · "));
+    return righe.join(" · ") + ": la pagina sempre piena, la copertina sempre in vista; tornando la home subito piena";
   } });
 })();

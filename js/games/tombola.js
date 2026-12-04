@@ -1,5 +1,5 @@
 /* =========================================================
-   🎱 TOMBOLA — la tombola di Natale, fatta dal modello dei giochi online (4 dic 2026, lavoro della notte).
+   🧺 TOMBOLA — la tombola di Natale, fatta dal modello dei giochi online (4 dic 2026, lavoro della notte).
    La tombola vera, migliorata:
    - 90 numeri nel panariello; cartelle da 15 numeri (3 righe × 9 colonne, 5 per riga, ogni colonna la sua decina),
      fatte a «serie» come quelle di carta: 6 cartelle usano tutti i 90 numeri una volta sola.
@@ -501,7 +501,7 @@
       } };
     if (t.nomeProfilo()) { S.nome = t.nomeProfilo(); collega(); } else chiediNome();
     function chiediNome() {
-      var s = t.schermata({ icona: "🎱", titolo: "Entra nella tombola", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
+      var s = t.schermata({ icona: "🧺", titolo: "Entra nella tombola", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
       var input = t.el("input", { type: "text", placeholder: "Il tuo nome", maxlength: "16", class: "link-campo" });
       s._contenuto.appendChild(input);
       s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: function () {
@@ -526,7 +526,7 @@
       if (!S.rete) senzaRete(t);
     }
     function attesa() {
-      var s = t.schermata({ icona: "🎱", titolo: "Entro nella tombola…", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
+      var s = t.schermata({ icona: "🧺", titolo: "Entro nella tombola…", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
       s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" }));
       t.mostra(s);
     }
@@ -960,7 +960,7 @@
     var cl = vm.classifica || [], primi = cl.filter(function (r) { return r.pos === 1; });
     var tomb = null; (vm.premi || []).forEach(function (p) { if (p.t === "tombola" && p.w) tomb = p; });
     var sotto = tomb ? "🎉 Tombola di " + elenco(uniche(tomb.w.map(function (w) { return nomeDi(vm, w.id, cb); }))) + "!" : "🏁 Tombola finita";
-    var s = t.schermata({ icona: "🎱", titolo: "Classifica dei castagne", sotto: sotto });
+    var s = t.schermata({ icona: "🧺", titolo: "Classifica delle castagne", sotto: sotto });
     var targa = !!t.guarda && !t.eliminazione, fac = targa ? null : t.faccine();
     if (targa) s.classList.add("tb-fine-targa");
     var fitta = cl.length > 6 || cl.length * 71 + 380 + (fac ? 56 : 0) > (window.innerHeight || 640);
@@ -1261,7 +1261,7 @@
   }
 
   SG.registra({
-    id: ID, nome: "Tombola", icona: "🎱", tema: "oro",
+    id: ID, nome: "Tombola", icona: "🧺", tema: "oro",
     descrizione: "La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!",
     giocatoriMin: 1, giocatoriMax: MAX, difficolta: 1,
     modi: [{ modo: "cartellone", icona: "📺", nome: "Il cartellone", sotto: "Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta", diretto: true, min: 1 }],

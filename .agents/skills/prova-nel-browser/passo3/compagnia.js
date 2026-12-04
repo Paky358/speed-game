@@ -1071,7 +1071,7 @@
     if (!bm) no("in «Come giocate?» non c'è la compagnia (" + mv.join(" / ") + ")");
     var iO = -1, iC = -1, iK = -1;
     mv.forEach(function (t, k) { if (/Online con gli amici/.test(t)) iO = k; if (/Online con «Quelli del giovedì»/.test(t)) iC = k; if (/ho un codice/.test(t)) iK = k; });
-    if (iC !== iO + 1 || iK !== iC + 1) no("ordine dei modi: " + mv.join(" / "));
+    if (iC !== iO + 1 || iK >= 0 || !P.document.querySelector(".pg-link .pg-codice")) no("ordine dei modi: " + mv.join(" / ") + " (🔑 Ho un codice: " + !!P.document.querySelector(".pg-link .pg-codice") + ")");   // (🎬 4 dic 2026: «Ho un codice» è una scritta accanto a «Come si gioca»)
     if (!/La apri tu|Entri nella Sala/.test(mv[iC])) no("sotto la compagnia: «" + mv[iC] + "»");
     if (bm.querySelector(".mg-ico").textContent !== "🍻") no("l'icona della compagnia è " + bm.querySelector(".mg-ico").textContent);
     var spia = A.spiaTesto(P, /Apri la stanza|Comincia per tutti|impostazioni/);

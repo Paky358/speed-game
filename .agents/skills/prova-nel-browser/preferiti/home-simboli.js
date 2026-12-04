@@ -85,12 +85,12 @@
         if (P.getComputedStyle(x).visibility === "hidden" || +P.getComputedStyle(x).opacity < 0.5) err.push(id + ": simbolo nascosto");
       });
     });
-    var leg = d.querySelector(dove + " .tm-legenda");
+    var leg = d.querySelector(dove + " .tm-legenda, " + dove + " .tm-filtri");   // (in home dal 4 dic 2026 la riga è fatta di filtri: home-filtri.js)
     if (!leg || leg.hidden || !leg.getBoundingClientRect().height) err.push(dove + ": manca la riga che spiega i simboli");
     else {
       var lr = leg.getBoundingClientRect();
       if (lr.left < 0 || lr.right > P.innerWidth) err.push(dove + ": la riga dei simboli esce dallo schermo");
-      if (lr.height > 24) err.push(dove + ": la riga dei simboli va a capo (" + Math.round(lr.height) + " px)");
+      if (lr.height > (leg.classList.contains("tm-filtri") ? 34 : 24)) err.push(dove + ": la riga dei simboli va a capo (" + Math.round(lr.height) + " px)");
     }
     return tt.length;
   }

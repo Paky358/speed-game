@@ -1501,21 +1501,33 @@
       campi[0].value = "Pino"; campi[1].value = "segreto1"; W.clicca(X, /^Avanti/);
       if (!await W.aspetta(function () { return /Serve internet/.test(T(X)); }, 2000)) no("rete giù mentre crea: nessun avviso chiaro");
       X.__reteGiu = false; W.clicca(X, /^Avanti/);
-      if (!await W.aspetta(function () { return X.document.querySelector(".primo-avatar, .editor-avatar"); }, 3000)) no("tornata la rete, Avanti non crea il profilo");
-      // chi ha già il profilo (il telefono lo ricorda), senza rete: entra lo stesso, col suo nome
-      var R = await W.apriTel("Rita", { x: 185, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Rita", omino: null })); } });
+      // (dal 13 nov 2026, coi gettoni, dopo il profilo nuovo si sceglie l'emoji: .gt-scelta; prima l'avatar)
+      if (!await W.aspetta(function () { return X.document.querySelector(".primo-avatar, .editor-avatar, .gt-scelta"); }, 3000)) no("tornata la rete, Avanti non crea il profilo («" + T(X).slice(0, 60) + "»)");
+      if (!(W.BR.conti && W.BR.conti.pino)) no("tornata la rete, il profilo di Pino non c'è");
+      // chi ha già il profilo (il telefono lo ricorda), senza rete: entra lo stesso, col suo nome. (😀 dal 13 nov 2026 il telefono
+      //  ricorda col profilo anche il gettone, .omino; quello di Rita è stato scelto su un altro telefono: in sg-gettone non c'è.
+      //  Fino al 4 dic 2026 qui si richiedeva «Scegli la tua emoji»)
+      var GT_RITA = { g: 1, e: "🦊", c: ["arancio", "oro"] };
+      var R = await W.apriTel("Rita", { x: 185, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Rita", omino: GT_RITA })); } });
       if (!await W.aspetta(function () { return home(R); }, 3000)) no("chi ha il profilo, senza rete, non entra («" + T(R).slice(0, 60) + "»)");
       // (dal 29 ott, v278, la home non scrive più il nome: c'è la sua faccina nel menu in basso. Senza rete il Profilo
       //  chiede di accedere, ma si gioca col nome e l'avatar ricordati: basta che la home ci sia, col tasto del profilo)
       if (!/Rita/.test(T(R)) && !R.document.querySelector(".ms-io")) no("senza rete nella home non c'è né il suo nome né il tasto del profilo");
-      return "«Serve internet» (" + mis + "), Riprova, avviso se la rete cade; Rita senza rete entra lo stesso";
+      var gR = R.SGCuore.mioGettone && R.SGCuore.mioGettone();
+      if (!gR || gR.e !== "🦊") no("senza rete Rita non ha il suo gettone ricordato (" + JSON.stringify(gR) + ")");
+      // chi è ricordato ma l'emoji non l'ha mai scelta (profilo di prima dei gettoni): la sceglie, anche senza rete (mai a caso)
+      var V = await W.apriTel("Vito", { x: 370, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Vito", omino: null })); } });
+      if (!await W.aspetta(function () { return V.document.querySelector(".gt-scelta"); }, 3000)) no("chi non ha mai scelto l'emoji, senza rete, non la sceglie («" + T(V).slice(0, 60) + "»)");
+      return "«Serve internet» (" + mis + "), Riprova, avviso se la rete cade; Rita senza rete entra lo stesso col suo gettone; Vito (mai scelto) sceglie l'emoji";
     } },
 
     // 97. (controllo del passo 0) Sessione sparita e niente rete, ma il telefono ricorda il profilo: si entra col nome
     //     ricordato e i giochi si aprono (prima "Gioca lo stesso" riportava sempre a «Bentornato»)
     97: { nome: "Sessione sparita e senza rete: si gioca col profilo ricordato", fai: async function () {
       var O = await W.apriTel("Olga", { x: 0, profilo: false, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Olga", omino: null })); w.__reteGiu = true; } });
-      if (!await W.aspetta(function () { return home(O) && /Olga/.test(T(O)); }, 3000)) no("senza rete non entra col nome ricordato («" + T(O).slice(0, 60) + "»)");
+      // (dal 29 ott 2026, v278, la home non scrive più il nome: c'è la sua faccina nel menu in basso. Si guarda il profilo in uso)
+      var chi = function (w) { var p = w.SGCuore && w.SGCuore.profiloAttivo && w.SGCuore.profiloAttivo(); return p && p.nome; };
+      if (!await W.aspetta(function () { return home(O) && chi(O) === "Olga" && O.document.querySelector(".ms-io"); }, 3000)) no("senza rete non entra col nome ricordato (profilo «" + chi(O) + "», «" + T(O).slice(0, 60) + "»)");
       W.clicca(O, /Tris/);
       if (!await W.aspetta(function () { return /Come giocate/.test(T(O)); }, 2000)) no("senza rete il Tris chiede il profilo («" + T(O).slice(0, 60) + "»)");
       W.contoFinto("Pia", "segreto1");
@@ -1542,7 +1554,7 @@
       mg.forEach(function (t, k) { if (/Online con gli amici/.test(t)) iO = k; });
       if (iO < 0) no("in «Come giocate?» non c'è «Online con gli amici» (" + mg.join(" / ") + ")");
       if (!/Si apre la Sala: un codice per tutta la serata/.test(mg[iO])) no("sotto «Online con gli amici»: «" + mg[iO] + "»");
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«Online: ho un codice» non è subito sotto «Online» (" + mg.join(" / ") + ")");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca» (" + mg.join(" / ") + ")");   // (🎬 4 dic 2026: la pagina del gioco, una scritta e non un riquadro)
       if (mg.some(function (t) { return /apro io la stanza/.test(t); })) no("c'è ancora «Online: apro io la stanza»");
       var spia = spiaTesto(P, /Apri la stanza|Comincia per tutti|impostazioni/);
       var A = await (async function () { W.clicca(P, /Online con gli amici/, ".modo-grande"); var C = await W.aspetta(function () { return P.document.querySelector(".saletta-schermo") && codiceSaletta(P); }, 5000); return C; })();
@@ -1610,7 +1622,7 @@
       var tess = await W.aspetta(function () { return tessera(P, "Tris"); }, 5000); tess.click(); await W.dorme(200);
       var mg = modiVisti(P), iO = -1; mg.forEach(function (t, k) { if (/apro io la stanza/.test(t)) iO = k; });
       if (iO < 0 || mg.some(function (t) { return /Online con gli amici/.test(t); })) no("spento, «Come giocate?» dice: " + mg.join(" / "));
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«ho un codice» non è subito sotto «Online»");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca»");   // (🎬 4 dic 2026: una scritta, non un riquadro)
       W.clicca(P, /apro io/); await W.dorme(250);
       if (!/Apri la stanza/.test(T(P))) no("niente schermata delle impostazioni con «Apri la stanza» («" + T(P).slice(0, 60) + "»)");
       W.clicca(P, /Apri la stanza/);
