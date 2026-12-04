@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 519,
+    data: "4 dicembre 2026",
+    titolo: "Mini Asta: le facce dei nuovi arrivati 🧑",
+    descrizione: [
+      "🧑 Törnqvist del Monza, Leite della Lazio, Cömert del Torino e Sierro del Parma, arrivati all'asta il 1° dicembre, ora hanno la loro faccia (pelle, capelli e barba presi dalle loro foto) sulla figurina e in campo, al posto di una faccia a caso."
+    ]
+  },
+  {
     v: 518,
     data: "4 dicembre 2026",
     titolo: "I simbolini dei modi sulle tessere 🌐📱⚔️🤖",

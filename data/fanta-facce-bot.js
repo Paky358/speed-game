@@ -633,7 +633,12 @@ window.SG_FANTA_FACCE_BOT = {
   "fc1895": {"p":3,"c":"castano scuro","t":"lunghi mossi","b":"corta","f":"ovale","foto":"Google Immagini (solo guardata)"},
   "fc73": {"p":2,"c":"biondo scuro","t":"corti col ciuffo","b":"corta","f":"squadrato","foto":"Google Immagini (solo guardata)"},
   "fc5867": {"p":5,"c":"castano scuro","t":"ricci","b":"niente","f":"ovale","foto":"Google Immagini (solo guardata)"},
-  "fc2285": {"p":3,"c":"castano scuro","t":"corti","b":"corta","f":"squadrato","foto":"Mattia Bani.jpg"}
+  "fc2285": {"p":3,"c":"castano scuro","t":"corti","b":"corta","f":"squadrato","foto":"Mattia Bani.jpg"},
+  // (4 dic 2026) i calciatori entrati all'asta il 1 dic senza nessuna faccia (né vera, né fatta a mano il 18 nov): D:/SG-asta-prove/facce-nuove
+  "fc7301": {"p":2,"c":"biondo platino / tinto","t":"corti col ciuffo","b":"corta","cb":"biondo","f":"ovale","foto":"Sweden – Moldova (U21), 13 October 2023 20 (Noel Törnqvist).jpg"},
+  "fc6319": {"p":3,"c":"nero","t":"sfumati alti","b":"niente","f":"ovale","foto":"Diogo Leite.jpg"},
+  "fc7526": {"p":3,"c":"nero","t":"sfumati alti","b":"corta","f":"ovale","foto":"Eray Cömert (28-10-2023).jpg"},
+  "fc7628": {"p":2,"c":"castano scuro","t":"corti col ciuffo","b":"accennata","f":"ovale","foto":"Sierro asse tfc 2425.png"}
 };
 /* 📷 (29 nov 2026) i calciatori per cui gli aiutanti NON hanno trovato una foto libera sicura: nell'editor, nel filtro «❓ A caso», hanno
    «📷 nessuna foto libera» (il proprietario sa che deve guardarli lui). Chi non trova la foto si aggiunge qui. */
@@ -682,5 +687,7 @@ window.SG_FANTA_SENZA_FOTO = {
   "fc7472": "Calo",
   "fc7551": "Schmid",
   "fc7556": "Mora",
-  "fc81": "Di Gaudio"
+  "fc81": "Di Gaudio",
+  "fc7175": "Joao Mario",
+  "fc6925": "Palma"
 };
