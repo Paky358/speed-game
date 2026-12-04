@@ -393,4 +393,108 @@ window.SG_STIMA_DOMANDE = [
   // https://hohetauern.at/en/nature/national-park.html · https://en.wikipedia.org/wiki/High_Tauern
   { id: "h5osf5", c: "natura", d: "Quanti metri è alta, circa, la Zugspitze, la montagna più alta della Germania?", r: 2962, u: "metri", x: "La sua cima sta sul confine tra Germania e Austria." },
   // https://zugspitze.de/de/Zugspitze/Winter · https://de.wikipedia.org/wiki/Zugspitze
+  { id: "q3nter", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Titano, la luna gigante di Saturno?", r: 5150, u: "km", x: "È più largo di Mercurio, che misura 4.879 km." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html · https://en.wikipedia.org/wiki/Titan_(moon)
+  { id: "1a3oee8", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Tritone, la luna più grande di Nettuno?", r: 2707, u: "km", x: "Gira intorno a Nettuno al contrario: ha un'orbita retrograda." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html · https://en.wikipedia.org/wiki/Triton_(moon)
+  { id: "hhqnzf", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Urano all'equatore?", r: 51118, u: "km", x: "È quasi quattro volte più largo della Terra." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html · https://science.nasa.gov/uranus/facts/
+  { id: "17e9mlx", c: "spazio", d: "Quanti chilometri dista, in media, Io, una luna di Giove, dal centro del pianeta?", r: 421800, u: "km", x: "Fa un giro intorno a Giove in meno di due giorni." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html · https://en.wikipedia.org/wiki/Io_(moon)
+  { id: "1r4s048", c: "spazio", d: "Quanti chilometri dista, circa, Caronte dal centro di Plutone?", r: 19596, u: "km", x: "Caronte fa un giro intorno a Plutone in poco più di 6 giorni." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html · https://en.wikipedia.org/wiki/Charon_(moon)
+  { id: "1ulta57", c: "spazio", d: "Quanti chilometri dista, in media, Deimos, la luna più lontana di Marte, dal centro del pianeta?", r: 23459, u: "km", x: "Phobos, l'altra luna, è molto più vicina: 9.378 km." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html · https://en.wikipedia.org/wiki/Deimos_(moon)
+  { id: "12ymdr1", c: "spazio", d: "Quanti anni terrestri dura un giro completo di Urano intorno al Sole?", r: 84, u: "anni", x: "Sono circa 30.687 giorni terrestri." },
+  // https://science.nasa.gov/uranus/facts/ · https://en.wikipedia.org/wiki/Uranus
+  { id: "d2sr5r", c: "spazio", d: "Quanti anni terrestri dura un giro completo di Plutone intorno al Sole?", r: 248, u: "anni", x: "Sono circa 90.560 giorni terrestri." },
+  // https://science.nasa.gov/dwarf-planets/pluto/facts/ · https://en.wikipedia.org/wiki/Pluto
+  { id: "1cqzz29", c: "spazio", d: "A quanti chilometri all'ora corre, circa, Mercurio lungo la sua orbita intorno al Sole?", r: 170500, u: "km/h", x: "Gira intorno al Sole in soli 88 giorni, il più veloce di tutti i pianeti." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html · https://en.wikipedia.org/wiki/Mercury_(planet)
+  { id: "111hfhf", c: "spazio", d: "A quanti chilometri all'ora corre, circa, Giove lungo la sua orbita intorno al Sole?", r: 47000, u: "km/h", x: "Il suo giro intorno al Sole dura quasi 12 anni terrestri." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html · https://en.wikipedia.org/wiki/Jupiter
+  { id: "qqwly4", c: "spazio", d: "A quanti chilometri all'ora, circa, deve partire un razzo per sfuggire alla gravità di Marte, dalla sua superficie?", r: 18100, u: "km/h", x: "Per lasciare la Terra servono 11,2 km al secondo, per Marte 5,03." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html · https://en.wikipedia.org/wiki/Mars
+  { id: "8ryb98", c: "spazio", d: "A quanti chilometri all'ora, circa, deve partire un razzo per sfuggire alla gravità di Venere, dalla sua superficie?", r: 37300, u: "km/h", x: "Per la Terra servono 11,2 km al secondo, per Venere 10,36." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html · https://en.wikipedia.org/wiki/Venus
+  { id: "1ggl29d", c: "spazio", d: "Quante Terre ci starebbero dentro il Sole, contando il volume, circa?", r: 1300000, u: "Terre", x: "Il Sole è largo circa 109 volte la Terra." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html · https://en.wikipedia.org/wiki/Sun
+  { id: "qzkjqg", c: "spazio", d: "Quanti gradi Celsius ci sono in media sulla superficie di Venere?", r: 464, u: "°C", x: "Su Mercurio, molto più vicino al Sole, in media sono solo 167 °C." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html · https://en.wikipedia.org/wiki/Venus
+  { id: "10xs6pw", c: "spazio", d: "Quanti chilometri è largo, circa, il bacino Caloris, il grande cratere di Mercurio?", r: 1550, u: "km", x: "Mercurio intero misura 4.879 km di diametro." },
+  // https://science.nasa.gov/photojournal/mercurys-caloris-basin-one-of-the-largest-impact-basins-in-the-solar-system/ · https://en.wikipedia.org/wiki/Mercury_(planet)
+  { id: "4mssdj", c: "spazio", d: "Quanti chilometri è largo il cratere Gale su Marte, dove è atterrato il rover Curiosity?", r: 154, u: "km", x: "Il monte al centro sale per 4,5-5,5 km sopra il fondo del cratere." },
+  // https://www.jpl.nasa.gov/images/pia14294-context-of-curiosity-landing-site-in-gale-crater/ · https://en.wikipedia.org/wiki/Gale_(crater)
+  { id: "r84ije", c: "spazio", d: "Quanti chilometri ha percorso in tutto il rover Opportunity su Marte, prima di fermarsi?", r: 45, u: "km", x: "Doveva durare 90 giorni marziani: è andato avanti circa 60 volte tanto." },
+  // https://science.nasa.gov/mission/mer-opportunity/ · https://en.wikipedia.org/wiki/Opportunity_(rover)
+  { id: "1ylpite", c: "cibo", d: "A quanti gradi circa deve arrivare il piano del forno a legna per cuocere una pizza napoletana STG?", r: 485, u: "gradi", x: "La volta del forno è più fredda: circa 430 gradi." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "6hgfuf", c: "cibo", d: "Quanti secondi può durare al massimo la cottura di una pizza napoletana STG nel forno a legna?", r: 90, u: "secondi", x: "Il disciplinare chiede una cottura tra 60 e 90 secondi." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "gev5od", c: "cibo", d: "Quanti millimetri può essere spesso al massimo il centro di una pizza napoletana STG?", r: 4, u: "millimetri", x: "Il bordo, il cornicione, è alto 1-2 centimetri." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "4p9cl1", c: "cibo", d: "Quanti chili pesa al minimo una forma di Pecorino Romano DOP?", r: 20, u: "chili", x: "Una forma arriva fino a 35 chili." },
+  // https://www.pecorinoromano.com/pecorino-romano/caratteristiche · https://it.wikipedia.org/wiki/Pecorino_romano
+  { id: "160uahd", c: "cibo", d: "Quanti giorni deve stagionare al minimo il Gorgonzola DOP piccante?", r: 80, u: "giorni", x: "Quello dolce ne richiede almeno 50." },
+  // https://www.gorgonzola.com/il-gorgonzola/ · https://it.wikipedia.org/wiki/Gorgonzola_(formaggio)
+  { id: "ymsc3d", c: "cibo", d: "Quante settimane dura in media la stagionatura dello Speck Alto Adige IGP?", r: 22, u: "settimane", x: "Le cosce stagionano all'aria, con pochissimo sale." },
+  // https://www.speck.it/en/speck-alto-adige-pgi · https://it.wikipedia.org/wiki/Speck_Alto_Adige
+  { id: "1tuyra0", c: "cibo", d: "Quanti chili di tuorli d'uovo sono serviti per il panettone più grande del mondo, fatto a Milano nel 2018?", r: 18, u: "chili", x: "Il panettone pesava 332 chili." },
+  // https://www.guinnessworldrecords.com/world-records/374214-the-biggest-panetone-of-the-world · https://www.dissapore.com/notizie/milano-il-panettone-piu-grande-del-mondo-e-questo/
+  { id: "1sly1kk", c: "cibo", d: "Quanti chili circa di burro sono serviti per il panettone più grande del mondo, fatto a Milano nel 2018?", r: 38, u: "chili", x: "Lo hanno preparato sei pasticceri in circa 100 ore di lavoro." },
+  // https://www.guinnessworldrecords.com/world-records/374214-the-biggest-panetone-of-the-world · https://www.dissapore.com/notizie/milano-il-panettone-piu-grande-del-mondo-e-questo/
+  { id: "uq9y06", c: "cibo", d: "Quanti savoiardi sono serviti per il tiramisù lungo 273 metri fatto a Milano nel 2019?", r: 50000, u: "savoiardi", x: "Il tiramisù era lungo 273,5 metri." },
+  // https://www.guinnessworldrecords.com/news/commercial/2019/4/galbani-produces-worlds-longest-tiramisu-before-giving-portions-to-childrens-ho · https://www.ladige.it/salute-e-benessere/a-milano-tiramisu-da-record-con-50-mila-savoiardi-entra-nel-guinness-dei-primati-bqyh9pzn
+  { id: "s1f1d6", c: "cibo", d: "Quanti litri di caffè sono serviti per il tiramisù lungo 273 metri fatto a Milano nel 2019?", r: 300, u: "litri", x: "Per farlo servirono anche 500 chili di mascarpone." },
+  // https://www.guinnessworldrecords.com/news/commercial/2019/4/galbani-produces-worlds-longest-tiramisu-before-giving-portions-to-childrens-ho · https://www.ladige.it/salute-e-benessere/a-milano-tiramisu-da-record-con-50-mila-savoiardi-entra-nel-guinness-dei-primati-bqyh9pzn
+  { id: "m968j4", c: "sport", d: "Quanti metri percorse Francesco Moser nel record dell'ora in bicicletta del 23 gennaio 1984 a Città del Messico?", r: 51151, u: "metri", x: "Quattro giorni prima aveva fatto 50.808 metri, il primo record dell'ora sopra i 50 chilometri." },
+  // https://en.wikipedia.org/wiki/Hour_record · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "s60ce", c: "sport", d: "Quanti metri percorse Miguel Induráin nel suo record dell'ora a Bordeaux, il 2 settembre 1994?", r: 53040, u: "metri", x: "Aveva già vinto quattro Tour de France di fila." },
+  // https://www.cyclingweekly.com/hour-record-timeline-recent-history · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "1mlh8e0", c: "sport", d: "Quanti metri ha percorso Filippo Ganna nel suo record dell'ora in bicicletta, in Svizzera nell'ottobre 2022?", r: 56792, u: "metri", x: "Ha pedalato per un'ora a più di 56 chilometri all'ora di media." },
+  // https://www.cyclingweekly.com/hour-record-timeline-recent-history · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "o9o9n3", c: "sport", d: "Quanti punti ha segnato in carriera nella NBA, in stagione regolare, Michael Jordan?", r: 32292, u: "punti", x: "Wilt Chamberlain ne ha segnati 31.419, 873 meno di lui." },
+  // https://www.basketball-reference.com/leaders/pts_career.html · https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders
+  { id: "1ptwu7y", c: "sport", d: "Quanti rimbalzi ha preso in carriera il centro NBA Wilt Chamberlain, record assoluto di sempre?", r: 23924, u: "rimbalzi", x: "Bill Russell, secondo in questa classifica, ne ha presi 21.620." },
+  // https://www.basketball-reference.com/leaders/trb_career.html · https://en.wikipedia.org/wiki/Wilt_Chamberlain
+  { id: "1y3t5n9", c: "sport", d: "Quante corse (run) ha segnato in carriera nel cricket internazionale l'indiano Sachin Tendulkar, tra Test, ODI e T20?", r: 34357, u: "corse", x: "Ha anche segnato 100 centuries: 51 nei Test e 49 negli ODI." },
+  // https://www.guinnessworldrecords.com/world-records/115369-most-runs-scored-in-an-international-career-male · https://en.wikipedia.org/wiki/Sachin_Tendulkar
+  { id: "5nz5u1", c: "sport", d: "Quanti centimetri saltò Bob Beamon in lungo alle Olimpiadi di Città del Messico 1968?", r: 890, u: "centimetri", x: "Il record mondiale durò 23 anni: nel 1991 Mike Powell saltò 8,95 metri." },
+  // https://en.wikipedia.org/wiki/Bob_Beamon · https://worldathletics.org/competitions/heritage/news/bob-beamon-890m-long-jump-world-record-50th-a
+  { id: "137b9zc", c: "sport", d: "Quanti centimetri è il record mondiale di salto in alto di Javier Sotomayor, ottenuto a Salamanca nel 1993?", r: 245, u: "centimetri", x: "Quel salto è in cima alla lista mondiale dal 27 luglio 1993." },
+  // https://www.guinnessworldrecords.com/world-records/highest-high-jump-male · https://worldathletics.org/records/by-discipline/jumps/high-jump/outdoor/men
+  { id: "8udj3h", c: "sport", d: "Quanti gol segnò Gonzalo Higuaín nel campionato di Serie A 2015-16, con la maglia del Napoli?", r: 36, u: "gol", x: "Superò i 35 gol di Gunnar Nordahl, in piedi dal 1949-50; Immobile lo ha poi eguagliato nel 2019-20." },
+  // https://www.guinnessworldrecords.com/world-records/457514-most-football-soccer-serie-a-goals-scored-in-a-single-season-by-an-individual · https://global.espn.com/football/napoli/story/2872870/napolis-gonzalo-higuain-breaks-serie-a-goals-record-with-36-in-a-season
+  { id: "vd6yri", c: "sport", d: "Per quante partite di Serie A consecutive il Milan non ha perso, tra il 1991 e il 1993?", r: 58, u: "partite", x: "La serie finì a Parma, nel marzo 1993; il Milan di Capello fu detto «gli Invincibili»." },
+  // https://www.guinnessworldrecords.com/world-records/772344-longest-football-soccer-unbeaten-streak-by-a-serie-a-team · https://www.goal.com/it/notizie/storico-record-imbattibilita-milan-salvo-porto-perde-dopo-58/blt1bd6298e1baa3cd5
+  { id: "1l2xx7", c: "sport", d: "Quanti gol segnò Messi nel 2012, tra Barcellona e Argentina, record per un anno solare?", r: 91, u: "gol", x: "Superò gli 85 gol segnati da Gerd Müller nel 1972." },
+  // https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year · https://www.fcbarcelona.com/en/football/first-team/news/1670444/stat-of-the-day-91-messis-goals-in-a-calendar-year
+  { id: "12b24jc", c: "sport", d: "Quanti chilometri, arrotondati, percorse l'Audi vincitrice della 24 Ore di Le Mans 2010, record di distanza della corsa?", r: 5411, u: "chilometri", x: "Fece 397 giri e batté il vecchio record del 1971, di 5.335 chilometri." },
+  // https://www.audi.com/en/press-releases/flashback-le-mans-2010-and-the-distance-record-3550 · https://www.autosport.com/wec/feature/10306/audi-forgotten-winner-that-still-holds-a-le-mans-record
+  { id: "11y8pbm", c: "sport", d: "Quante gare di Coppa del Mondo di sci alpino ha vinto in carriera Alberto Tomba, detto «la Bomba»?", r: 50, u: "gare", x: "35 vittorie in slalom speciale e 15 in gigante." },
+  // https://www.oasport.it/2018/12/sci-alpino-la-classifica-degli-italiani-vincitori-in-coppa-del-mondo-paris-a-1-da-giorgio-rocca-e-3-da-ghedina-primo-tomba-con-50/ · https://sport.sky.it/altri-sport/sci/sci-vittorie-sciatori-italiani-coppa-del-mondo
+  { id: "1afisk1", c: "sport", d: "Quanti millimetri è largo, circa, il buco su un green da golf, secondo il regolamento ufficiale?", r: 108, u: "millimetri", x: "Deve essere profondo almeno 101,6 millimetri (4 pollici)." },
+  // https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html · https://www.golfmonthly.com/features/what-size-is-the-golf-hole-and-why
+  { id: "6xjylh", c: "natura", d: "Quanti chilometri percorre in un anno, circa e in media, una sterna artica tra Groenlandia e Antartide, andata e ritorno?", r: 70900, u: "km", x: "Nello studio il giro più lungo di un singolo uccello è arrivato a 81.600 km." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/ · https://www.nationalgeographic.com/animals/article/100111-worlds-longest-migration-arctic-tern-bird
+  { id: "9uouw9", c: "natura", d: "Quanti metri è alta, in totale, la cascata più alta d'Italia, le Cascate del Serio a Valbondione, sommando i suoi tre salti?", r: 315, u: "metri", x: "I tre salti misurano 166, 74 e 75 metri. Si aprono solo cinque volte l'anno." },
+  // https://fondoambiente.it/luoghi/cascate-del-serio · https://it.wikipedia.org/wiki/Cascate_del_Serio
+  { id: "11t38yq", c: "natura", d: "Quanti metri è alto sul livello del mare lo Stromboli, il vulcano sempre in attività nelle Isole Eolie?", r: 926, u: "metri", x: "L'isola di Stromboli è grande solo 12,6 chilometri quadrati." },
+  // https://www.treccani.it/enciclopedia/stromboli/ · https://it.wikipedia.org/wiki/Stromboli_(vulcano)
+  { id: "1mp4nnb", c: "natura", d: "Quanti metri è alto il Vesuvio, il vulcano che domina il golfo di Napoli, secondo la misura del 2010?", r: 1281, u: "metri", x: "Il suo cratere è largo circa 450 metri." },
+  // https://www.treccani.it/enciclopedia/vesuvio/ · https://it.wikipedia.org/wiki/Vesuvio
+  { id: "16q42pg", c: "natura", d: "Quanti metri è alto il Gran Paradiso, la grande montagna che sta tutta in territorio italiano, in Valle d'Aosta?", r: 4061, u: "metri", x: "Fu scalato per la prima volta il 4 settembre 1860." },
+  // https://www.treccani.it/enciclopedia/gran-paradiso/ · https://it.wikipedia.org/wiki/Gran_Paradiso
+  { id: "1hfj7xd", c: "natura", d: "Quanti chilometri quadrati è grande, circa, l'isola di Lampedusa?", r: 20, u: "km²", x: "Il punto più alto, l'Albero Sole, è a soli 133 metri sul mare." },
+  // https://www.treccani.it/enciclopedia/lampedusa/ · https://it.wikipedia.org/wiki/Lampedusa
+  { id: "8ltbpb", c: "natura", d: "Quanti chilometri quadrati è grande, circa, l'isola d'Elba, la più grande dell'Arcipelago Toscano?", r: 223, u: "km²", x: "Il suo punto più alto, il Monte Capanne, supera i 1.000 metri." },
+  // https://www.treccani.it/enciclopedia/elba/ · https://it.wikipedia.org/wiki/Isola_d%27Elba
+  { id: "1llaw6q", c: "natura", d: "Quanti chilometri ha volato, circa, senza mai posarsi una giovane pittima minore dall'Alaska alla Tasmania nel 2022?", r: 13560, u: "km", x: "Il volo è durato 11 giorni e un'ora, senza mangiare né riposare." },
+  // https://www.guinnessworldrecords.com/world-records/86385-longest-non-stop-migration-by-a-bird · https://earthsky.org/earth/longest-nonstop-bird-flight-world-record-bar-tailed-godwit-2022/
+  { id: "340sa1", c: "arte", d: "Quanti fogli ha il Codice Atlantico di Leonardo da Vinci, conservato alla Biblioteca Ambrosiana di Milano?", r: 1119, u: "fogli", x: "Raccolgono disegni e appunti scritti in oltre quarant'anni, dal 1478 al 1519." },
+  // https://artsandculture.google.com/story/ten-key-facts-about-leonardo-da-vinci-s-codex-atlanticus/_AWx3jZHwWiyJA · https://it.wikipedia.org/wiki/Codice_Atlantico
+  { id: "15jcc0x", c: "storia", d: "Quanto è durato, in secondi, il volo più lungo dei fratelli Wright il 17 dicembre 1903, il quarto di quel giorno?", r: 59, u: "secondi", x: "Il primo volo di quel giorno durò solo 12 secondi." },
+  // https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000 · https://en.wikipedia.org/wiki/Wright_Flyer
+  { id: "168fppc", c: "arte", d: "Quanti fogli (pagine scritte sui due lati) ha il Libro di Kells, il manoscritto miniato medievale conservato a Dublino?", r: 340, u: "fogli", x: "Dal 1953 è rilegato in quattro volumi: ne sono esposti due alla volta." },
+  // https://www.tcd.ie/library/research-collections/book-of-kells.php · https://en.wikipedia.org/wiki/Book_of_Kells
 ];
