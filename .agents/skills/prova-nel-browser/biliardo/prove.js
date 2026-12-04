@@ -380,6 +380,67 @@
     return "fallo → il Bot mette la bianca sotto la linea · " + (r.s.fase === "fine" ? "finita" : "tiri " + (r.tiri.io + r.tiri.bot));
   } });
 
+  // ---------- bi11: la mira riparte da dov'era (4 dic 2026, il proprietario: «la stecca riparte da dov'era e non da dove tocchi») ----------
+  aggiungi("bi11", { nome: "Biliardo: il dito appoggiato ovunque gira la stecca da dov'era, come una manopola (niente salti)", fai: async function () {
+    var P = await W.apriTel(PAP, { x: 0 });
+    await bilBot(P, []);
+    var righe = [];
+    function giro(d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
+    function a() { return BI(P).ui().ctrl.a; }
+    function dove() { var ui = BI(P).ui(), g = ui.geo, r = ui.scena.getBoundingClientRect(); return { ui: ui, cv: ui.cvV, bx: r.left + g.OX + ui.ctrl.cx * g.W, by: r.top + g.OY + ui.ctrl.cy * g.W, rr: Math.min(160, g.W * 0.55) }; }
+    function ev(q, tipo, x, y) { q.cv.dispatchEvent(new P.PointerEvent(tipo, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7, pointerType: "touch", isPrimary: true })); }
+    function pt(q, r, t) { return [q.bx + r * Math.cos(t), q.by + r * Math.sin(t)]; }
+    // giù in un punto, fermo, poi un arco di «passi» × «di» radianti, poi su: quanto ha girato la stecca
+    async function arco(q, r, t0, passi, di, nota) {
+      var p = pt(q, r, t0), a0 = a(); ev(q, "pointerdown", p[0], p[1]); await W.dorme(60);
+      if (Math.abs(giro(a() - a0)) > 1e-6) no(nota + ": appoggiando il dito la stecca salta di " + giro(a() - a0).toFixed(3));
+      for (var i = 1; i <= passi; i++) { p = pt(q, r, t0 + di * i); ev(q, "pointermove", p[0], p[1]); await W.dorme(16); }
+      ev(q, "pointerup", p[0], p[1]); await W.dorme(30);
+      var d = giro(a() - a0); if (Math.abs(d - passi * di) > 0.01) no(nota + ": il dito gira di " + (passi * di).toFixed(2) + ", la stecca di " + d.toFixed(3));
+      return d;
+    }
+    async function mioTurno(senzaMano) {
+      return await W.aspetta(function () { var s = st(P); return s && s.fase === "gioco" && !s.anim && !s.attesa && puo(P) && (!senzaMano || !BI(P).ui().vm.mano); }, 2000);
+    }
+    if (!await W.aspetta(function () { var s = st(P); return s && !s.anim && puo(P); }, 30000)) no("non tocca mai a IL PAPPONE");
+    await W.dorme(400);
+    // 1. all'apertura (bianca in mano): lontano dalla bianca, lontano dalla direzione della mira
+    var q = dove(), a0 = a();
+    await arco(q, q.rr, a0 + 1.9, 10, 0.03, "dito lontano");
+    // 2. alzato e riappoggiato dall'altra parte: riparte da dov'era
+    await arco(q, q.rr * 0.9, a0 - 2.2, 10, -0.02, "dito riappoggiato altrove");
+    // 3. un tocco senza muovere il dito
+    var a2 = a(), p = pt(q, q.rr, a0 + 3); ev(q, "pointerdown", p[0], p[1]); await W.dorme(120); ev(q, "pointerup", p[0], p[1]); await W.dorme(30);
+    if (a() !== a2) no("un tocco senza muovere il dito cambia la mira");
+    righe.push("apertura: nessun salto, gira quanto il dito");
+    // 4. la rotella c'è ancora
+    var ui = BI(P).ui(), rb = ui.rot.getBoundingClientRect(), a3 = a(), rev = function (t, x) { ui.rot.dispatchEvent(new P.PointerEvent(t, { bubbles: true, cancelable: true, clientX: x, clientY: rb.top + rb.height / 2, pointerId: 8 })); };
+    rev("pointerdown", rb.left + rb.width / 2); rev("pointermove", rb.left + rb.width / 2 + 40); rev("pointerup", rb.left + rb.width / 2 + 40);
+    if (Math.abs(giro(a() - a3) - 40 * 0.0011) > 1e-4) no("la rotella non ritocca più la mira (" + giro(a() - a3).toFixed(4) + ")");
+    // 5. a metà partita (senza bianca in mano): il dito sopra la bianca non la fa girare, e uscendo non salta
+    var fino = Date.now() + 150000, fatto = false;
+    while (Date.now() < fino && !fatto) {
+      var s = st(P); if (s && s.fase !== "gioco") break;
+      if (await mioTurno(true)) { fatto = true; break; }
+      if (await mioTurno(false)) { var c = await pensa(P, "difficile"); var n0 = st(P).n; BI(P).tira(c); await W.aspetta(function () { var x = st(P); return x && x.n !== n0; }, 40000); }
+    }
+    if (fatto) {
+      await W.dorme(300); q = dove(); var a4 = a();
+      ev(q, "pointerdown", q.bx + 4, q.by - 3); await W.dorme(20);
+      ev(q, "pointermove", q.bx - 6, q.by + 7); await W.dorme(20); ev(q, "pointermove", q.bx + 9, q.by + 3); await W.dorme(20);
+      if (Math.abs(giro(a() - a4)) > 1e-6) no("col dito sopra la bianca la stecca gira (" + giro(a() - a4).toFixed(3) + ")");
+      var t5 = a4 + 2.5; p = pt(q, 60, t5); ev(q, "pointermove", p[0], p[1]); await W.dorme(20);
+      if (Math.abs(giro(a() - a4)) > 1e-6) no("uscendo da sopra la bianca la stecca salta (" + giro(a() - a4).toFixed(3) + ")");
+      for (var i = 1; i <= 8; i++) { p = pt(q, 60, t5 + 0.025 * i); ev(q, "pointermove", p[0], p[1]); await W.dorme(16); }
+      ev(q, "pointerup", p[0], p[1]); await W.dorme(30);
+      if (Math.abs(giro(a() - a4) - 0.2) > 0.01) no("vicino alla bianca il dito gira di 0,20, la stecca di " + giro(a() - a4).toFixed(3));
+      await arco(q, q.rr, a4 + 1.2, 10, 0.02, "a metà partita");
+      righe.push("a metà partita: sopra la bianca ferma, uscendo niente salti");
+    } else righe.push("(a metà partita non è toccato a IL PAPPONE senza la bianca in mano)");
+    var er = errori(P); if (er.length) no("errori: " + er.slice(0, 2).join(" / "));
+    return righe.join(" · ");
+  } });
+
   // ---------- bi5: stesso telefono ----------
   aggiungi("bi5", { nome: "Biliardo sullo stesso telefono in 2: si passa il telefono", fai: async function () {
     var P = await W.apriTel(PAP, { x: 0 });

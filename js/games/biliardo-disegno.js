@@ -170,17 +170,16 @@
     var W = geo.W; function X(u) { return geo.OX + u * W; } function Y(v) { return geo.OY + v * W; }
     var bb = { x: b.x.slice(), y: b.y.slice(), on: b.on.slice() }; bb.on[0] = false;
     var dx = Math.cos(m.a), dy = Math.sin(m.a), mi = B.mira(bb, m.cx, m.cy, m.a);
-    var lw = Math.max(1.4, W * 0.006);
+    var lw = opz.lw || Math.max(1, W * 0.0038);   // linee sottili e un po' trasparenti: si vedono sul panno ma non «tagliano» il tavolo (4 dic 2026)
     g.save(); g.lineCap = "round";
-    g.shadowColor = "rgba(255,255,255,.6)"; g.shadowBlur = 4; g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = lw;
+    g.strokeStyle = "rgba(255,255,255,.58)"; g.lineWidth = lw;
     var t0 = R * 1.1, t1 = Math.max(t0, mi.t - R);
     if (t1 > t0) { g.beginPath(); g.moveTo(X(m.cx + dx * t0), Y(m.cy + dy * t0)); g.lineTo(X(m.cx + dx * t1), Y(m.cy + dy * t1)); g.stroke(); }
-    g.beginPath(); g.arc(X(mi.gx), Y(mi.gy), R * W, 0, 7); g.lineWidth = lw * 0.9; g.stroke();
-    g.shadowBlur = 0;
+    g.beginPath(); g.arc(X(mi.gx), Y(mi.gy), R * W, 0, 7); g.strokeStyle = "rgba(255,255,255,.72)"; g.lineWidth = lw * 0.9; g.stroke();
     if (mi.palla < 0 && m.linea !== "corta" && mi.sponda) {   // contro la sponda: il rimbalzo, corto
       var sx = mi.gx, sy = mi.gy, rx = dx, ry = dy;
       if (sx <= R + 1e-3 || sx >= 1 - R - 1e-3) rx = -rx; if (sy <= R + 1e-3 || sy >= 2 - R - 1e-3) ry = -ry;
-      g.setLineDash([3, 4]); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = lw * 0.8;
+      g.setLineDash([3, 4]); g.strokeStyle = "rgba(255,255,255,.32)"; g.lineWidth = lw * 0.8;
       g.beginPath(); g.moveTo(X(sx), Y(sy)); g.lineTo(X(sx + rx * 0.16), Y(sy + ry * 0.16)); g.stroke(); g.setLineDash([]);
     }
     if (mi.palla >= 0 && m.linea !== "corta") {
@@ -188,13 +187,13 @@
       var s = B.strada(bb, mi.palla, ox, oy, mi.ox, mi.oy);
       if (m.linea === "lunga") { ex = s.x; ey = s.y; }
       else { var dS = Math.hypot(s.x - ox, s.y - oy); if (dS < R + L) { ex = s.x; ey = s.y; } }   // (mai oltre la sponda o la buca)
-      var colP = mi.palla === 8 ? "rgba(255,210,74,.95)" : "rgba(255,255,255,.95)";
-      g.strokeStyle = colP; g.lineWidth = lw * 1.15;
+      var colP = mi.palla === 8 ? "rgba(255,210,74,.8)" : "rgba(255,255,255,.68)";
+      g.strokeStyle = colP; g.lineWidth = lw;
       g.beginPath(); g.moveTo(X(ox + mi.ox * R), Y(oy + mi.oy * R)); g.lineTo(X(ex), Y(ey)); g.stroke();
-      var ax = X(ex), ay = Y(ey), an = Math.atan2(mi.oy, mi.ox), fr = Math.max(5, W * 0.022);
+      var ax = X(ex), ay = Y(ey), an = Math.atan2(mi.oy, mi.ox), fr = Math.max(4, W * 0.016);
       g.fillStyle = colP; g.beginPath(); g.moveTo(ax + Math.cos(an) * fr, ay + Math.sin(an) * fr); g.lineTo(ax + Math.cos(an + 2.5) * fr, ay + Math.sin(an + 2.5) * fr); g.lineTo(ax + Math.cos(an - 2.5) * fr, ay + Math.sin(an - 2.5) * fr); g.closePath(); g.fill();
       var Lc = 0.24 * Math.max(0.15, mi.taglio);
-      g.setLineDash([4, 4]); g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = lw * 0.85;
+      g.setLineDash([4, 4]); g.strokeStyle = "rgba(255,255,255,.32)"; g.lineWidth = lw * 0.8;
       g.beginPath(); g.moveTo(X(mi.gx), Y(mi.gy)); g.lineTo(X(mi.gx + mi.px * Lc), Y(mi.gy + mi.py * Lc)); g.stroke(); g.setLineDash([]);
     }
     g.restore();
