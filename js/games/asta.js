@@ -1899,13 +1899,13 @@
   // lo stesso (la foto dell'host dice il formato)
   var REGOLE_TEMI = [
       "Un solo telefono <b>appoggiato al tavolo</b>: tutti vedono le carte e ognuno tocca il proprio tasto.",
-      "Si costruisce il kit per <b>sopravvivere agli zombie</b>: <b>4 round</b>, 🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto e 🤝 il compagno. In ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
+      "Due temi, si sceglie nel ⚙️: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno), e <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
       "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo avatar).",
       "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo il vincitore.</b> Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
-      "<b>🧟 Alla fine il racconto di sopravvivenza</b>: giorni e notti, a ogni fase un'emergenza mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma. <b>Vince l'ultimo che resta in piedi.</b>",
-      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b>.",
+      "<b>📖 Alla fine il racconto</b>: giorni e notti, e a ogni fase un imprevisto mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. 🧟 Con gli zombie <b>vince l'ultimo che resta in piedi</b>. 🏦 Nel colpo in banca la prima notte si apre il caveau, poi arriva la polizia: chi finisce dentro (🚔) è fuori e <b>vince chi la fa franca</b>. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma.",
+      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>).",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
   function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
@@ -1926,14 +1926,18 @@
   ];
   // 🧟 UN TEMA ALLA VOLTA (3 dic 2026, il proprietario: «conviene far sparire gli altri argomenti dell'asta e farne uno alla volta fatto
   // benissimo come abbiamo fatto questo»): si vedono solo i temi di TEMI_VISIBILI (null = tutti, come prima). Gli altri restano nel codice
-  // e nei dati: IL PAPPONE li vede ancora per provarli (TEMI_AL_PROPRIETARIO). Una regola ricordata, la saletta ripresa o un link vecchio
+  // e nei dati, nascosti a tutti, anche a IL PAPPONE (3 dic 2026 notte, il proprietario: «nascondi tutte le altre categorie… quando si apre
+  // l'asta si vede solo quella zombie… meglio poche cose fatte bene che tante fatte a cazzo»): lui vede in più solo i temi IN LAVORAZIONE,
+  // TEMI_IN_PROVA (il prossimo tema lo prova solo lui finché non è pronto; poi passa in TEMI_VISIBILI). Una regola ricordata, la saletta ripresa o un link vecchio
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
-  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi)
-  var TEMI_VISIBILI = ["zombie"], TEMI_AL_PROPRIETARIO = true;
+  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
+  // di TEMI_IN_PROVA)
+  var TEMI_VISIBILI = ["zombie", "rapina"], TEMI_IN_PROVA = [];   // (🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
   function temiVisibili() {
     var tt = window.SG_ASTA_TEMI || [];
-    if (!TEMI_VISIBILI || window.__astaTuttiTemi || (TEMI_AL_PROPRIETARIO && eIlProprietario())) return tt;
-    var v = tt.filter(function (x) { return TEMI_VISIBILI.indexOf(x.id) >= 0; });
+    if (!TEMI_VISIBILI || window.__astaTuttiTemi) return tt;
+    var ids = TEMI_VISIBILI.concat(eIlProprietario() ? window.__astaTemiInProva || TEMI_IN_PROVA : []);
+    var v = tt.filter(function (x) { return ids.indexOf(x.id) >= 0; });
     return v.length ? v : tt;
   }
   function temaVisibile(id) { var v = temiVisibili(); return v.filter(function (x) { return x.id === id; })[0] || v[0] || null; }
@@ -1942,7 +1946,7 @@
     nome: f === "fanta" ? "Mini Asta del Fanta" : "L'Asta",
     icona: f === "fanta" ? "⚽" : "🔨",
     descrizione: f === "fanta" ? "Compra all'asta 5 calciatori veri di Serie A, poi gioca la giornata: vince chi fa più fantapunti."
-      : "Compra all'asta il kit per sopravvivere agli zombie: vince l'ultimo che resta in piedi.",
+      : "Compra all'asta il kit contro gli zombie o la banda per il colpo in banca: il racconto dirà chi ce la fa.",
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca la sua faccina" : "Vi passate il telefono per rilanciare", amici: true }],
@@ -2045,7 +2049,7 @@
 
       // --- Tema (solo Temi classici) ---
       var temi = temiVisibili();   // (🧟 un tema alla volta: con un tema solo niente scelta, si gioca quello)
-      dove.tema = temi.length ? temi[0].id : null;
+      dove.tema = temi.length ? (temaVisibile(dove.tema) || temi[0]).id : null;   // (riaprendo «⚙️ Regole» resta il tema scelto)
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
         var g = el("div", { class: "cat-griglia" });
@@ -2481,7 +2485,7 @@
     clearTimeout(st.malTo);
     st.malTo = setTimeout(function () { if (st.malA === M && !st.finita) prendeMal(t, st, k, true); }, ms);   // tempo scaduto: se la prende
     var persone = st.giocatori.map(function (g, i) { return { id: i, nome: g.nome, offerta: M.offerte[i] || 0, crediti: g.crediti }; });
-    salaMal(t, { zombie: zombieOn(st.tema), chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: malRacconto(st.tema && st.tema.id), chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
       persone: persone, turnoId: k, forzato: forz, giro: M.giro, resta: ms, durata: ms, io: null,
       onPaga: function (i) { pagaMal(t, st, i); }, onPrendo: function (i) { prendeMal(t, st, i, false); }, onIndietro: function () { esciAsta(t, st); } });
   }
@@ -2501,7 +2505,7 @@
     var el = t.el, s = schermataTemi(t, {}, st.roundIdx);
     s._contenuto.appendChild(intestazioneRound(el, st));
     s._contenuto.appendChild(strisciaCrediti(el, st, k));
-    nodiEsitoMal(el, { zombie: zombieOn(st.tema), chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
+    nodiEsitoMal(el, { zombie: malRacconto(st.tema && st.tema.id), chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
     FX.aggiudicato(); vibra([40, 60, 40]);   // un momento che conta
     var vai = autoAvanti(st, s, function () { prossimaAsta(t, st); }, AUTO_MAL_MS);
     s._piede.appendChild(tastoAuto(el, "Avanti ▶", AUTO_MAL_MS, vai));
@@ -2933,7 +2937,8 @@
   // chi gioca e i tasti. ASTA_BANCO = false rimette la sala col banditore (il codice c'è ancora). Lo sfondo di ogni tema è un'immagine ferma
   // fatta col Gemini dal proprietario (regola del 3 dic 2026): carte/asta/sfondi/<tema>.webp; si accende scrivendo il tema in SFONDI_TEMI
   // (es. { zombie: 1 }). Finché manca, sotto c'è il fondo scuro della schermata. Il testo da dare a Gemini: D:/SG-asta-prove/asta-banco/gemini-sfondo-zombie.md
-  var ASTA_BANCO = true, SFONDI_TEMI = {};
+  // e (🏦 Il Colpo in Banca, 3 dic 2026 notte) D:/SG-asta-prove/rapina/gemini-sfondo-rapina.md: quando arriva, carte/asta/sfondi/rapina.webp e qui rapina: 1
+  var ASTA_BANCO = true, SFONDI_TEMI = { zombie: 1, rapina: 1 };   // (🧟 e 🏦 gli sfondi di Gemini sono arrivati il 4 dic 2026)
   function salaAsta(t, d) {
     if (SALA && SALA.chiave === d.chiave && document.body.contains(SALA.radice)) return aggiornaSala(d);
     if (ASTA_BANCO) return bancoAsta(t, d);
@@ -3086,7 +3091,7 @@
     M.info = el("span");
     s._contenuto.appendChild(el("div", { class: "as-mal-testa" }, [ el("span", { text: "🧨 Carta maledetta" }), M.info ]));
     s._contenuto.appendChild(el("div", { class: "as-mal-carta" }, [ el("span", icoAttr("em", d.carta.emoji)),
-      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto attira gli zombie" : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
+      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto " + d.zombie : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
     s._contenuto.appendChild(el("p", { class: "as-mal-regola", text: "A turno: paghi per scansarla o te la prendi. Chi se la prende non paga niente: gli altri pagano quello che hanno offerto." }));
     M.prezzo = el("b");
     s._contenuto.appendChild(el("div", { class: "as-mal-prezzo" }, [ el("small", { text: "Per scansarla ora si paga" }), M.prezzo ]));
@@ -3163,7 +3168,7 @@
     return [
       el("div", { style: "text-align:center;font-size:1.2rem;font-weight:900;margin-top:0", text: tu ? "😩 Te la prendi tu!" : "😩 " + e.chiNome + " se la prende!" }),
       el("div", { class: "as-big as-maled", style: "margin:6px 0" }, [ el("div", icoAttr("em", e.carta.emoji)), el("div", { class: "nm", text: e.carta.nome }),
-        el("div", { class: "as-fascia-x", text: e.zombie ? "🧨 Va nel kit · nel racconto attira gli zombie" : "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
+        el("div", { class: "as-fascia-x", text: e.zombie ? "🧨 Va nel kit · nel racconto " + e.zombie : "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
       righe
     ];
   }
@@ -7294,7 +7299,7 @@
       tira = att("A", et.tira, kR === "corta" ? [[0, 0.475, 0.7], [0.34, 0.475, 0.7], [0.42, 0.494, 0.741]] : kR === "lunga" ? [[0, 0.4, 0.6], [0.28, 0.42, 0.63], [0.42, 0.494, 0.741]]
         : kR === "pausa" ? [[0, 0.44, 0.66], [0.3, 0.47, 0.71], [0.35, 0.482, 0.727], [0.39, 0.482, 0.727], [0.42, 0.494, 0.741]] : [[0, 0.44, 0.66], [0.3, 0.45, 0.68], [0.42, 0.494, 0.741]]);
       sc.variante = kR;
-      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]], [[0, { cade: -0.8 }], [0.17, { cade: -0.8 }], [0.29, {}]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), ancora a terra, si rialza prima del tiro, poi entra con gli altri (uguale in ogni esito)
+      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), IN PIEDI fin dall'inizio, poi entra con gli altri (uguale in ogni esito). 3 dic 2026 (il proprietario: «resta a terra mentre si batte il rigore e si alza solo dopo»): prima partiva a terra, e sulla scritta «🎯 RIGORE» la scena sta ferma al suo inizio, quindi lo si vedeva steso per tutta la scritta (e di nuovo nel rigore da ripetere); la caduta si vede già nell'azione del fallo (frig)
       att("arb", null, [[0, 0.3, 0.74]]); sc.fischi = [0.3];   // (l'arbitro fischia: si può tirare)
       palla([[0, 0.5, 0.75, 0], [0.42, 0.5, 0.75, 0]]);
       var qR = rnd() < 0.3 ? 1.9 : 0.3, lR = rnd() < 0.5 ? 1 : -1;   // (14 nov 2026 sera: i numeri a caso sempre gli stessi, con la ribattuta o senza: fino al calcio identico)
@@ -10685,17 +10690,27 @@
   //  ZOMBIE_RACCONTO = false: anche qui il voto, come prima.
   // =========================================================
   var ZOMBIE_RACCONTO = true;
-  function zombieOn(tema) { return !!(ZOMBIE_RACCONTO && tema && tema.id === "zombie" && window.SGAstaZombie && window.SGAstaZombieVista && window.SG_ASTA_ZOMBIE); }
+  // 🏦 (3 dic 2026 notte) i temi col racconto: lo zombie (il mondo di partenza del motore) e quelli coi dati del loro mondo
+  // (window.SG_ASTA_MONDI[id], con le sue frasi in .frasi: data/asta-rapina-frasi.js). Un motore e un disegno soli per tutti
+  function raccontoDi(id) {
+    if (id === "zombie") return window.SG_ASTA_ZOMBIE ? { mondo: null, frasi: window.SG_ASTA_ZOMBIE } : null;
+    var M = id && window.SG_ASTA_MONDI && window.SG_ASTA_MONDI[id];
+    return M && M.frasi ? { mondo: M, frasi: M.frasi } : null;
+  }
+  function zombieOn(tema) { return !!(ZOMBIE_RACCONTO && tema && raccontoDi(tema.id) && window.SGAstaZombie && window.SGAstaZombieVista); }   // (il racconto al posto del voto: lo zombie e gli altri temi col racconto)
+  function testiRacconto(id) { return window.SGAstaZombie ? SGAstaZombie.mondo(id === "zombie" ? null : id).testi : {}; }
+  function malRacconto(id) { return ZOMBIE_RACCONTO && raccontoDi(id) && window.SGAstaZombie ? testiRacconto(id).maledetta : false; }   // 🧨 la carta maledetta nel racconto: cosa fa («attira gli zombie»)
   function raccontoZombie(giocatori, tema, conId) {
-    var seme = window.__astaZombieSeme || Math.floor(Math.random() * 4294967295) + 1;   // (__astaZombieSeme: solo per le prove e le foto)
+    var seme = window.__astaZombieSeme || Math.floor(Math.random() * 4294967295) + 1, RC = raccontoDi(tema.id);   // (__astaZombieSeme: solo per le prove e le foto)
     return SGAstaZombie.gioca(giocatori.map(function (g, i) { return { id: conId ? g.id : i, nome: g.nome, kit: g.kit || [] }; }),
-      { seme: seme, tema: tema, frasi: window.SG_ASTA_ZOMBIE });
+      { seme: seme, tema: tema, frasi: RC.frasi, mondo: RC.mondo || undefined });
   }
   // la classifica: chi resta in piedi vince, gli altri da chi è uscito per ultimo (chi resta a terra quando arriva l'elicottero: secondo)
   function classificaZombie(r) {
+    var K = SGAstaZombie.mondo(r.mondo).testi.classifica;   // (le scritte del mondo del racconto)
     return r.classifica.map(function (c) {
       return { id: c.id, nome: c.nome, pos: c.pos, quando: c.quando || null,
-        punti: c.pos === 1 ? "🌅 Sopravvive" : c.quando === "alba" ? "🚁 Resta a terra" : "💀 Fuori · " + (c.quando || "") };
+        punti: c.pos === 1 ? K.vince : c.quando === "alba" ? K.terra : K.fuori + (c.quando || "").replace(/ (\d)/, "\u00a0$1") };   // («Notte 2» non si spezza a capo)
     });
   }
   // la faccia e il colore di ognuno nel racconto (i: il posto nel racconto; giocatore(i) → { nome, omino })
@@ -10703,17 +10718,24 @@
     return function (i) { var g = giocatore(i) || {}; return { nodo: imgAv(el, "", cfgDi(g.nome, g.omino)), col: gtColore(g.omino) || COLORI_PERSONE[i % COLORI_PERSONE.length] }; };
   }
   // i suoni e la vibrazione di un passo (solo quando il racconto ci arriva, mai quando si torna indietro o si recupera; io: il mio posto)
-  function effettiZombie(r, P, io) {
+  // 🙈 (3 dic 2026 notte, regola anti-spoiler del proprietario) i suoni e la vibrazione dell'esito (fuori, derubato, giù dalla scaletta) arrivano
+  // alla slide DOPO quella che lo racconta, insieme al cambio degli zaini: al cambio di slide si sente solo quello che non dice come va a finire
+  // (giorno, notte, elicottero, incontro). passi = i passi del racconto, p = la slide che arriva
+  function effettiZombie(r, passi, p, io) {
     if (document.hidden) return;
-    if (P.k === "fase") { var f = r.momenti[P.i]; if (f.tipo === "elicottero") FX.zElic(); else if (f.notte) FX.zNotte(); else FX.zGiorno(); return; }
-    if (P.k === "fine") { FX.fine(); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
-    var m = r.momenti[P.i];
-    // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
-    if (P.k === "inc") { FX.zIncontro(); return; }
-    if (P.k === "incE") { if (m.es === "ruba") { FX.zRuba(); if (io != null && m.a === io) vibra([90, 50, 90]); } return; }
-    if (P.k === "duel" && m.fase === "scaletta") { FX.zFuori(); if (io != null && m.altro === io) vibra([120, 60, 220]); return; }
-    if (P.k !== "m") return;
-    if (m.fuori) { FX.zFuori(); if (io != null && m.chi === io) vibra([120, 60, 220]); }
+    var Q = passi[p - 1], P = passi[p], esito = false;
+    if (Q && Q.k !== "deciso") {
+      var q = r.momenti[Q.i];
+      // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
+      if (Q.k === "incE" && q.es === "ruba") { FX.zRuba(); if (io != null && q.a === io) vibra([90, 50, 90]); esito = true; }
+      else if (Q.k === "duel" && q.fase === "scaletta") { FX.zFuori(); if (io != null && q.altro === io) vibra([120, 60, 220]); esito = true; }
+      else if (Q.k === "m" && q.fuori) { FX.zFuori(); if (io != null && q.chi === io) vibra([120, 60, 220]); esito = true; }
+    }
+    if (!P) return;
+    function suona(fn) { if (esito) setTimeout(function () { if (!document.hidden) fn(); }, 650); else fn(); }   // (dopo l'esito di prima, un attimo dopo)
+    if (P.k === "fase") { var f = r.momenti[P.i]; suona(f.tipo === SGAstaZombie.mondo(r.mondo).duello.tipo ? FX.zElic : f.notte ? FX.zNotte : FX.zGiorno); return; }
+    if (P.k === "fine") { suona(FX.fine); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
+    if (P.k === "inc") suona(FX.zIncontro);
   }
   // (stesso telefono) il racconto va avanti solo col tocco: ▶ (o il dito) di chi ha il telefono, mai da solo
   function raccontoLocale(t, st) {
@@ -10728,7 +10750,7 @@
       if (!document.body.contains(V.root)) return;
       if (p >= passi.length) return finePartita(t, st);
       ora = st.zp = p;
-      V.live(p); effettiZombie(r, passi[p], null);
+      V.live(p); effettiZombie(r, passi, p, null);
     }
     t.mostra(s);
     passo(st.zp || 0);
@@ -10753,7 +10775,7 @@
     if (C.p === Z.p) return;
     var prima = C.p; C.p = Z.p;
     C.V.live(Z.p);
-    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi[Z.p], C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
+    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi, Z.p, C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
   }
 
   // (classifica finale dei temi) gli oggetti di un kit in una riga di emoji, sotto il nome
@@ -11319,7 +11341,7 @@
       rete.invia({ t: "vm", vm: vmAsta(st) }); ricorda();
       if (t.aCheSiamo && st.iniziata && ["round", "scelta", "asta", "esito", "busta", "maledetta", "malEsito"].indexOf(st.fase) >= 0) t.aCheSiamo("round " + (st.roundIdx + 1) + " di " + TOT_ROUND);   // (nella Sala, per chi è fuori)
       else if (t.aCheSiamo && st.iniziata && st.fase === "voto") t.aCheSiamo("si votano i kit");
-      else if (t.aCheSiamo && st.iniziata && st.fase === "racconto") t.aCheSiamo("🧟 il racconto: chi sopravvive?");
+      else if (t.aCheSiamo && st.iniziata && st.fase === "racconto") t.aCheSiamo(testiRacconto(st.tema && st.tema.id).aCheSiamo || "🧟 il racconto: chi sopravvive?");
     }
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
     function ricorda() { if (!st.morto && t.ricorda) t.ricorda(st.iniziata && st.fase !== "lobby" ? statoDaRicordare(st, "temi") : null); }
@@ -11914,7 +11936,7 @@
 
     else if (vm.fase === "malEsito" && vm.malEsito) {   // 🧨 chi si è presa la carta maledetta e chi ha pagato
       var em = vm.malEsito; s.classList.add("as-esito");
-      nodiEsitoMal(el, Object.assign({ zombie: ZOMBIE_RACCONTO && vm.temaId === "zombie" }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
+      nodiEsitoMal(el, Object.assign({ zombie: malRacconto(vm.temaId) }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
       if (em.chiId === myId && cb._vibMal !== vm.sessione + "|" + em.n) { cb._vibMal = vm.sessione + "|" + em.n; vibra([40, 60, 40]); }   // è toccata a te: un momento che conta
       piedeAuto(t, s, vm, cb, "Avanti ▶", "Si va avanti da soli…");
     }
@@ -11947,7 +11969,7 @@
   // (online) 🧨 l'asta al contrario della carta maledetta vista da questo telefono: i tasti solo a chi è di turno
   function salaMalVM(t, vm, cb) {
     var M = vm.mal, myId = cb.myId, io = trova(vm.giocatori, myId);
-    salaMal(t, { zombie: ZOMBIE_RACCONTO && vm.temaId === "zombie", chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: malRacconto(vm.temaId), chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
       persone: vm.giocatori.map(function (g) { return { id: g.id, nome: g.nome, offerta: (M.offerte || {})[g.id] || 0, crediti: g.crediti, via: !!g.via }; }),
       turnoId: M.turnoId, forzato: M.forzato, giro: M.giro, resta: M.resta, durata: M.durata, io: io ? myId : "—",
       onPaga: function () { cb.onMal({ n: M.n, a: "paga", prezzo: M.prezzo + 1 }); },
@@ -12106,7 +12128,7 @@
     if (vm.fase === "scambi") return "🔄 Scambi a fine asta";
     if (vm.fase === "esito") return vm.esito && vm.esito.buste ? "✉️ Buste aperte!" : "Aggiudicata!";
     if (vm.fase === "voto") return "I kit in passerella";
-    if (vm.fase === "racconto") return "🧟 Chi sopravvive?";
+    if (vm.fase === "racconto") return testiRacconto(vm.temaId).chi || "🧟 Chi sopravvive?";
     return "L'Asta";
   }
 

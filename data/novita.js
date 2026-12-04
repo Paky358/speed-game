@@ -9,6 +9,58 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 520,
+    data: "4 dicembre 2026",
+    titolo: "L'Asta: arriva «🏦 Il Colpo in Banca»",
+    descrizione: [
+      "🏦 All'Asta c'è un tema nuovo: si compra la banda per il colpo, 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Chi apre la partita lo sceglie nel ⚙️, accanto a 🧟 Sopravvivenza Zombie.",
+      "🔐 Finita l'asta parte il racconto: la prima notte la banda apre il caveau, poi arriva la polizia, con inseguimenti, retate, posti di blocco, l'identikit al telegiornale e le perquisizioni.",
+      "🚔 Chi finisce dentro è fuori, chi lascia una traccia diventa 🔎 ricercato, e vince chi la fa franca 🌴.",
+      "🍻 Ogni tanto la banda si ritrova al bar dei ladri e qualcuno prova a soffiare un pezzo a un altro; ✈️ alla fine può restare un solo posto sull'ultimo volo.",
+      "🖼️ Mentre si fanno le offerte, dietro l'oggetto c'è il corridoio della banca di notte, col caveau aperto in fondo. E anche lo Zombie ha il suo sfondo: la città in rovina sotto la luna.",
+      "😄 È una commedia: niente armi e nessuno si fa male, solo ladri pasticcioni e poliziotti svegli."
+    ]
+  },
+  {
+    v: 519,
+    data: "4 dicembre 2026",
+    titolo: "Mini Asta: le facce dei nuovi arrivati 🧑",
+    descrizione: [
+      "🧑 Törnqvist del Monza, Leite della Lazio, Cömert del Torino e Sierro del Parma, arrivati all'asta il 1° dicembre, ora hanno la loro faccia (pelle, capelli e barba presi dalle loro foto) sulla figurina e in campo, al posto di una faccia a caso."
+    ]
+  },
+  {
+    v: 518,
+    data: "4 dicembre 2026",
+    titolo: "I simbolini dei modi sulle tessere 🌐📱⚔️🤖",
+    descrizione: [
+      "🧩 In fondo a ogni tessera dei giochi, a sinistra c'è quanti possono giocare (per esempio «2–12») e a destra i simbolini di come si può giocare.",
+      "🌐 Online, ognuno dal suo telefono · 📱 Sullo stesso telefono, passandoselo · ⚔️ Torneo a eliminazione · 🤖 Contro il Bot.",
+      "👀 Sopra le tessere una riga piccola spiega cosa vuol dire ogni simbolino. La trovi anche quando scegli il gioco nella Sala e nella Serata a punti."
+    ]
+  },
+  {
+    v: 517,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: niente spoiler prima della frase 🙈",
+    descrizione: [
+      "🙈 Nel racconto, in alto, gli zaini non dicono più chi esce prima di leggerlo: quando arriva la frase dove qualcuno viene eliminato, si ferisce, perde un oggetto o se lo fa rubare, sopra è ancora tutto com'era.",
+      "🎬 Il cambio arriva alla slide dopo, con un piccolo movimento: lo zaino di chi è uscito si spegne e diventa una riga piccola, l'oggetto perso si sbarra, compare il 🩹. Anche tornando indietro col ◀ ogni slide mostra com'era prima.",
+      "💬 La scritta che dice come è andata («💀 Paky è fuori», «🎒 … passa a Luca») arriva un attimo dopo la frase: prima si legge, poi si vede.",
+      "🚁 Nel duello dell'elicottero si vedono tutti e due con le loro cose (prima compariva per primo chi vinceva), e nell'incontro niente frecce che svelano il furto.",
+      "📳 Il suono e la vibrazione di chi esce arrivano alla slide dopo, insieme al cambio in alto: mai prima della frase."
+    ]
+  },
+  {
+    v: 516,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: chi subisce il rigore si rialza subito 🤕",
+    descrizione: [
+      "🤕 Nella giornata, quando a un calciatore fanno fallo in area, lo vedi cadere nell'azione del fallo; poi, mentre si prepara il rigore, è già in piedi fuori dall'area con gli altri. Prima restava steso per tutta la scritta «🎯 RIGORE» e si rialzava solo mentre partiva la rincorsa.",
+      "🔁 Lo stesso nel rigore da ripetere. Come sempre non svela niente: è uguale che il rigore finisca in gol o no."
+    ]
+  },
+  {
     v: 515,
     data: "3 dicembre 2026",
     titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",

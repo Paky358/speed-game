@@ -261,6 +261,53 @@
         el("small", { text: "Profilo" }) ])
     ]));
   }
+  // 🌐 I SIMBOLINI DEI MODI (2 dic 2026, il proprietario: «dei simbolini da mettere a destra per far capire che i giochi si possono
+  // fare online, sullo stesso dispositivo o per il torneo a eliminazione… a sinistra va solamente da quanti a quanti si può giocare»).
+  // In fondo a ogni tessera compatta (home, scelta del gioco nella Sala e nel torneo): a sinistra «👥 2–12», a destra i simboli dei
+  // modi che il gioco ha DAVVERO, presi dai dati (mai scritti a mano gioco per gioco): 🌐 online (GIOCHI_ONLINE), 📱 sullo stesso
+  // telefono (un modo con amici), ⚔️ torneo a eliminazione (GIOCHI_ELIMINAZIONE), 🤖 contro il Bot (un modo «bot…»: L'Asta no).
+  // Disegni a linea nostri (24×24, come quelli dei tasti), del colore della categoria. Sopra la griglia la riga che li spiega (legendaModi).
+  var SIMBOLI_BOT = true;   // (confermato dal proprietario il 2 dic 2026: «solo sui giochi che hanno davvero la partita contro il Bot»)
+  var MODI_TESSERA = [
+    { k: "online", e: "🌐", t: "Online", d: '<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.5 2.4 3.7 5.4 3.7 8.8s-1.2 6.4-3.7 8.8c-2.5-2.4-3.7-5.4-3.7-8.8S9.5 5.6 12 3.2z"/>' },
+    { k: "telefono", e: "📱", t: "Stesso telefono", d: '<rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.6"/><path d="M10.6 18.1h2.8"/>' },
+    { k: "torneo", e: "⚔️", t: "Torneo", d: '<path d="M4.5 4.5 15 15M19.5 4.5 9 15M12.6 17.4l4.8-4.8M6.6 12.6l4.8 4.8M15.3 15.3l3.6 3.6M8.7 15.3l-3.6 3.6"/><circle cx="19.6" cy="19.6" r=".9"/><circle cx="4.4" cy="19.6" r=".9"/>' },
+    { k: "bot", e: "🤖", t: "Bot", d: '<rect x="4.6" y="7.6" width="14.8" height="11.6" rx="3.2"/><path d="M12 7.6V4.4"/><circle cx="12" cy="3.6" r=".9"/><path d="M9.3 12.6v1.2M14.7 12.6v1.2M2.6 12v3M21.4 12v3"/>' }
+  ];
+  function modiTessera(g) {
+    var modi = Array.isArray(g.modi) ? g.modi.filter(function (m) { return m && !m.soloPer; }) : [];
+    var ha = { online: giocoOnline(g), telefono: modi.some(function (m) { return m.amici; }), torneo: !!GIOCHI_ELIMINAZIONE[g.id],
+      bot: SIMBOLI_BOT && modi.some(function (m) { return /^bot/.test(m.modo || ""); }) };
+    return MODI_TESSERA.filter(function (m) { return ha[m.k]; });
+  }
+  function simboloModo(m) {
+    return el("i", { class: "tm", "data-modo": m.k, title: m.t, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.d + "</svg>" });
+  }
+  // «👥 2–12»: solo da quanti a quanti (i numeri della scritta del gioco se li ha, se no il minimo e il massimo)
+  function soloGiocatori(g) {
+    var et = g.etichettaGiocatori || "", n = /(\d+)\s*[–-]\s*(\d+)/.exec(et), min, max;
+    if (n) { min = +n[1]; max = +n[2]; }
+    else if (et) { min = g.giocatoriMin || 1; max = g.giocatoriMax || min; }   // (Air Hockey: «Contro il Bot · in due» = 1–2)
+    else { min = g.giocatoriMin || 2; max = g.giocatoriMax || 8; }
+    return min === max ? (max === 1 ? "👤 1" : "👥 " + max) : "👥 " + min + "–" + max;
+  }
+  function rigaModi(g) {
+    var modi = modiTessera(g);
+    return el("div", { class: "meta con-modi" }, [
+      el("span", { class: "tm-gioc", text: soloGiocatori(g) }),
+      modi.length ? el("span", { class: "tess-modi n" + modi.length, role: "img", "aria-label": modi.map(function (m) { return m.t; }).join(", ") }, modi.map(simboloModo)) : null
+    ]);
+  }
+  // la riga che spiega i simboli, sopra la griglia: solo quelli che ci sono nelle tessere che si vedono
+  function legendaModi(lista) {
+    var c = {}; (lista || []).forEach(function (g) { modiTessera(g).forEach(function (m) { c[m.k] = 1; }); });
+    var usati = MODI_TESSERA.filter(function (m) { return c[m.k]; });
+    var r = el("div", { class: "tm-legenda", "aria-hidden": "true" }, usati.map(function (m) { return el("span", { class: "tm-voce" }, [ simboloModo(m), el("span", { text: m.t }) ]); }));
+    r.hidden = !usati.length;
+    r.aggiorna = function (l) { var n = legendaModi(l); r.innerHTML = ""; [].slice.call(n.childNodes).forEach(function (x) { r.appendChild(x); }); r.hidden = n.hidden; };
+    return r;
+  }
+  cuore.legendaModi = legendaModi;
   // una tessera-gioco, usata sia in home sia in "cambia gioco"
   // compatta (la home, dal 29 ott 2026): niente descrizione, solo foto, nome, categoria e giocatori (il proprietario: «la gente si scoccia di scorrere»)
   function tesseraGioco(g, onclick, compatta) {
@@ -280,7 +327,7 @@
       el("div", { class: "info" }, compatta ? [
         catDi(g) ? el("span", { class: "tess-cat", text: (CATEGORIE.filter(function (c) { return c.id === catDi(g); })[0] || {}).nome || "" }) : null,
         el("h2", { text: g.nome }),
-        el("div", { class: "meta", text: rangeGiocatori(g) })
+        rigaModi(g)
       ] : [
         el("h2", { text: g.nome }),
         el("p", { text: g.descrizione || "" }),
@@ -862,6 +909,7 @@
     riempiGriglia();
 
     s._contenuto.appendChild(barra);
+    s._contenuto.appendChild(legendaModi(giochi));   // (🌐 📱 ⚔️: cosa vogliono dire i simbolini in fondo alle tessere)
     s._contenuto.appendChild(griglia);
 
     // Riga di tasti piccoli: Proposte · Bug (Novità è accanto al nome utente, in alto)
@@ -1591,6 +1639,7 @@
     s.classList.add("scelta-giochi");   // (📱 le tessere come in home: due per riga, senza descrizione)
     var griglia = el("div", { class: "griglia-giochi compatta tess-due" });
     giochi.forEach(function (g) { if (!g.soloOnline) griglia.appendChild(tesseraGioco(g, function () { schermataPreGioco(g); }, true)); });
+    s._contenuto.appendChild(legendaModi(giochi.filter(function (g) { return !g.soloOnline; })));
     s._contenuto.appendChild(griglia);
     mostra(s);
   }

@@ -42,3 +42,7 @@
   .gc-gioca{ width:auto; max-width:360px; margin-left:auto; margin-right:auto; }
 }
 @media (max-width:380px){ .gc h1{ font-size:1.6rem; } }
+
+/* 1 dic 2026: sotto «Gioca ora» la frase del telefono solo sul telefono; col mouse o lo schermo largo quella del computer */
+.gc-pc{display:none}
+@media (hover:hover) and (pointer:fine), (min-width:900px){.gc-tel{display:none}.gc-pc{display:inline}}

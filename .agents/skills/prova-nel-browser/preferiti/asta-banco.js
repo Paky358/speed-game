@@ -25,6 +25,7 @@
   // la foto di un telefono a misura vera
   async function scatta(nome, cosa, misure) {
     if (!W.__scatta) return;
+    if (!misure && W.__abMisure) misure = W.__abMisure;   // (le misure scelte da chi fa le foto, es. anche 412x915)
     var f = document.getElementById("tel-" + nome), w = W.finestra(nome), vecchio = f.style.cssText;
     for (var i = 0; i < (misure || MISURE).length; i++) {
       var m = (misure || MISURE)[i];
@@ -155,7 +156,8 @@
           x = x.concat(await aMisure(giri[gi][0], giri[gi][1]));
         }
         if (q(W.finestra("Bea"), ".sa-piede .btn")) x.push("Bea (guarda) ha i tasti per offrire");
-        var sf = q(P, ".ab-sfondo"); if (sf && sf.style.backgroundImage) x.push("c'è un'immagine di sfondo che non esiste ancora: " + sf.style.backgroundImage);
+        var sf = q(P, ".ab-sfondo"), su = sf && /url\("?([^")]+)"?\)/.exec(sf.style.backgroundImage || "");   // (4 dic 2026: gli sfondi di Gemini ci sono, ma il file deve esistere)
+        if (su) { var rs = await P.fetch(su[1], { cache: "no-store" }).catch(function () { return null; }); if (!rs || !rs.ok) x.push("l'immagine di sfondo non arriva: " + su[1]); }
       }
       passanoTutti(P, C, NOMI);
       if (!await W.aspetta(function () { return q(W.finestra("Giulia"), ".sa-aggiudicato") && q(W.finestra("Bea"), ".sa-aggiudicato"); }, 9000)) x.push("niente «AGGIUDICATO!» (asta " + (aste + 1) + ")");
@@ -199,7 +201,7 @@
   // ===================================================================== abf (le foto)
   COPIONE.aggiungi("abf", { nome: "🔨 (foto) l'asta dei temi: online e stesso telefono, a 360x780 e 360x640", fai: async function (opz) {
     opz = opz || {}; var n = opz.n || 3, x = [];
-    var NOMI = ["Paky", "Giulia", "Luca", "Marta", "Sara", "Tommi"].slice(0, n), IMP = { formato: "temi", tema: "zombie", crediti: 15, round: opz.round || "normali", maledetta: false };
+    var NOMI = ["Paky", "Giulia", "Luca", "Marta", "Sara", "Tommi"].slice(0, n), IMP = { formato: "temi", tema: opz.tema || "zombie", crediti: 15, round: opz.round || "normali", maledetta: false };   // (opz.tema: le foto di un altro tema, es. "rapina")
     if (!opz.solo || opz.solo === "online") {
       var o = await online(NOMI, IMP), P = o.P, C = o.C, fino = Date.now() + 120000;
       var v = await finoAllAsta(P, C, fino); if (!v) no("online: non arrivo all'asta");
