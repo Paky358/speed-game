@@ -92,7 +92,7 @@
   ];
   var CAT_GIOCO = {
     scopa: "carte", scopa2v2: "carte", scopone: "carte", blackjack: "carte", poker: "carte", ruota: "parole", ordine: "parole",
-    tris: "sfida", trisgigante: "sfida", drop4: "sfida", hockey: "sfida", navale: "sfida", calciobiliardo: "sfida",
+    tris: "sfida", trisgigante: "sfida", drop4: "sfida", hockey: "sfida", navale: "sfida", calciobiliardo: "sfida", biliardo: "sfida",
     asta: "festa", astafanta: "festa", lanterne: "festa", impostore: "festa", sipero: "festa", scarabocchio: "festa", lunghezza: "festa", chidinoi: "festa", memata: "festa", pecoranera: "festa", tombola: "festa", arena: "festa",
     scalinata: "mini", horto: "mini", pendolo: "mini", pallamatta: "mini", garapesca: "mini",
     timeline: "parole", nomicose: "parole", patata: "parole", taboo: "parole", balla: "parole", prezzo: "parole", unaparola: "parole", dadoveviene: "parole", muro: "parole"
@@ -100,7 +100,7 @@
   var catAttiva = "tutti";
   function catDi(g) { return CAT_GIOCO[g.id] || null; }
   // Giochi che hanno la modalità "ognuno dal suo telefono" (usabili nella Sala online).
-  var GIOCHI_ONLINE = { arena: 1, lanterne: 1, asta: 1, astafanta: 1, blackjack: 1, poker: 1, ruota: 1, ordine: 1, drop4: 1, horto: 1, navale: 1, nomicose: 1, patata: 1, pendolo: 1, scalinata: 1, scopa: 1, scopa2v2: 1, sipero: 1, timeline: 1, tris: 1, trisgigante: 1, scarabocchio: 1, taboo: 1, calciobiliardo: 1, pallamatta: 1, garapesca: 1, balla: 1, lunghezza: 1, chidinoi: 1, scopone: 1, impostore: 1, prezzo: 1, unaparola: 1, dadoveviene: 1, memata: 1, muro: 1, pecoranera: 1, tombola: 1 };
+  var GIOCHI_ONLINE = { arena: 1, lanterne: 1, asta: 1, astafanta: 1, blackjack: 1, poker: 1, ruota: 1, ordine: 1, drop4: 1, horto: 1, navale: 1, nomicose: 1, patata: 1, pendolo: 1, scalinata: 1, scopa: 1, scopa2v2: 1, sipero: 1, timeline: 1, tris: 1, trisgigante: 1, scarabocchio: 1, taboo: 1, calciobiliardo: 1, biliardo: 1, pallamatta: 1, garapesca: 1, balla: 1, lunghezza: 1, chidinoi: 1, scopone: 1, impostore: 1, prezzo: 1, unaparola: 1, dadoveviene: 1, memata: 1, muro: 1, pecoranera: 1, tombola: 1 };
   function giocoOnline(g) { return !!(g && (GIOCHI_ONLINE[g.id] || g.provaOnline)); }   // (provaOnline: solo i giochi finti delle prove, es. il Contatore)
   var app;                    // contenitore radice (#app)
   var linkParams = {};        // impostazioni arrivate da un link condiviso
@@ -1100,7 +1100,7 @@
   //   «Scegliamo insieme», né nelle pagine dei trofei. Il codice NON è cancellato: per riaccenderlo basta togliere il suo nome da qui.
   //   Chi apre un link vecchio di una sua stanza, o segue la Sala di qualcuno che lo fa partire, ci entra lo stesso (giocoDa li trova tutti).
   //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
-  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, tombola: 1 };   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)
+  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, biliardo: 1, tombola: 1 };   // 🎱 biliardo: nascosto finché IL PAPPONE non lo approva (4 dic 2026)   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)
   var NASCOSTI_AL_PROPRIETARIO = false;
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {
@@ -1656,7 +1656,7 @@
     if (S0.pausa) { S0.pausa = null; S0._bcast(true); }
   });
   // ---- ⚔️ I TORNEI (a eliminazione coi gironi, il torneino nella Sala, il torneo a punti sullo stesso telefono): in js/cuore/tornei.js. Qui restano GIOCHI_ELIMINAZIONE, MAX_ELIM e giocoDa ----
-  var GIOCHI_ELIMINAZIONE = { tris: 1, trisgigante: 1, drop4: 1, navale: 1, scopa: 1, calciobiliardo: 1 };
+  var GIOCHI_ELIMINAZIONE = { tris: 1, trisgigante: 1, drop4: 1, navale: 1, scopa: 1, calciobiliardo: 1, biliardo: 1 };
   var MAX_ELIM = 10;   // giocano i primi 10 entrati in sala; gli altri guardano
   function giocoDa(id) { return giochi.filter(function (g) { return g.id === id; })[0] || giochiReg.filter(function (g) { return g.id === id; })[0] || null; }   // (🙈 anche i nascosti: un link vecchio o la Sala di un amico ci portano lo stesso)
 

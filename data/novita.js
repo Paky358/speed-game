@@ -9,6 +9,27 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 520,
+    data: "4 dicembre 2026",
+    titolo: "L'Asta: arriva «🏦 Il Colpo in Banca»",
+    descrizione: [
+      "🏦 All'Asta c'è un tema nuovo: si compra la banda per il colpo, 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Chi apre la partita lo sceglie nel ⚙️, accanto a 🧟 Sopravvivenza Zombie.",
+      "🔐 Finita l'asta parte il racconto: la prima notte la banda apre il caveau, poi arriva la polizia, con inseguimenti, retate, posti di blocco, l'identikit al telegiornale e le perquisizioni.",
+      "🚔 Chi finisce dentro è fuori, chi lascia una traccia diventa 🔎 ricercato, e vince chi la fa franca 🌴.",
+      "🍻 Ogni tanto la banda si ritrova al bar dei ladri e qualcuno prova a soffiare un pezzo a un altro; ✈️ alla fine può restare un solo posto sull'ultimo volo.",
+      "🖼️ Mentre si fanno le offerte, dietro l'oggetto c'è il corridoio della banca di notte, col caveau aperto in fondo. E anche lo Zombie ha il suo sfondo: la città in rovina sotto la luna.",
+      "😄 È una commedia: niente armi e nessuno si fa male, solo ladri pasticcioni e poliziotti svegli."
+    ]
+  },
+  {
+    v: 519,
+    data: "4 dicembre 2026",
+    titolo: "Mini Asta: le facce dei nuovi arrivati 🧑",
+    descrizione: [
+      "🧑 Törnqvist del Monza, Leite della Lazio, Cömert del Torino e Sierro del Parma, arrivati all'asta il 1° dicembre, ora hanno la loro faccia (pelle, capelli e barba presi dalle loro foto) sulla figurina e in campo, al posto di una faccia a caso."
+    ]
+  },
+  {
     v: 518,
     data: "4 dicembre 2026",
     titolo: "I simbolini dei modi sulle tessere 🌐📱⚔️🤖",
