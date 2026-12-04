@@ -120,7 +120,7 @@
     var mie = L.imbucate.filter(function (x) { return x[0] !== 8; });
     if (mie.length >= 2) return nome + ": " + mie.length + " palle in un colpo";
     var x = mie[0]; if (!x) return nome;
-    return nome + ": la " + x[0] + (x[2] ? " di sponda" : x[3] ? " di rimpallo" : "");
+    return nome + ": " + (x[0] === 11 ? "l'" : "la ") + x[0] + (x[2] ? " di sponda" : x[3] ? " di rimpallo" : "");
   }
   // la foto della partita (uguale per tutti i modi; online ci sono anche i campi della stanza)
   function vmDa(G, o) {

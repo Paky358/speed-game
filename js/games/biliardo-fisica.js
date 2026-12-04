@@ -413,7 +413,8 @@
             st.imbucate += mie.length; st.serie += mie.length; st.serieMax = Math.max(st.serieMax, st.serie);
             mie.forEach(function (x) { if (x[2]) st.sponde++; if (x[3]) st.combo++; });
             var nomiP = mie.map(function (x) { return x[0]; });
-            testo = (gruppoNuovo ? "🎯 " + nome + " prende le " + nomeGruppo(gruppoNuovo) + "! " : "") + "Dentro " + (nomiP.length > 1 ? "la " + nomiP.slice(0, -1).join(", la ") + " e la " + nomiP[nomiP.length - 1] : "la " + nomiP[0]) + "! " +
+            var la = function (n) { return (n === 11 ? "l'" : "la ") + n; };   // (l'11, la 3)
+            testo = (gruppoNuovo ? "🎯 " + nome + " prende le " + nomeGruppo(gruppoNuovo) + "! " : "") + "Dentro " + (nomiP.length > 1 ? nomiP.slice(0, -1).map(la).join(", ") + " e " + la(nomiP[nomiP.length - 1]) : la(nomiP[0])) + "! " +
               (tocca8(P, q) ? "Ora la nera" : nome + " tira ancora");
             tipo = "dentro";
           } else {
