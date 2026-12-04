@@ -69,7 +69,7 @@
               // 🔄 (13 nov 2026) gli scambi a fine asta: le prove di prima vanno dritte alla classifica delle rose; li accendono solo le prove degli scambi (scambi: true)
               if (t.impostazioni && !(w.__imp && w.__imp.scambi === true)) t.impostazioni.scambi = false;
               // 🧟 (3 dic 2026) il primo tema della lista è «Sopravvivenza Zombie», che finisce col racconto e non col voto: le prove senza un tema scelto giocano la pizza
-              if (g.id === "asta") { if (t.impostazioni && (t.impostazioni.formato || "temi") === "temi" && !(w.__imp && w.__imp.tema)) t.impostazioni.tema = "pizza"; }
+              if (g.id === "asta") { if (t.impostazioni && (t.impostazioni.formato || "temi") === "temi" && !(w.__imp && w.__imp.tema) && !w.__temaDalGioco) t.impostazioni.tema = "pizza"; }   // (w.__temaDalGioco: resta il tema scelto nel ⚙️)
               // la ripresa di Passo 5 finta (questo core non ha ancora t.ricorda / t.ripresa): la copia va in W.__ricordo
               // (col core di Passo 5 la copia si legge lo stesso, e il t.ricorda vero continua a lavorare)
               if (w.__ricordaSpia) { var ric0 = t.ricorda; t.ricorda = function (s) { W.__ricordo = s ? JSON.parse(JSON.stringify(s)) : null; if (ric0) return ric0.apply(t, arguments); }; }
@@ -159,7 +159,7 @@
     var r0 = g.riassunto({ crediti: 15 }), r1 = g.riassunto({ crediti: 15, round: "normali" }), r2 = g.riassunto({ formato: "fanta" });
     if (!/🎭 round ✉️ 📦 🎁/.test(r0) || !/🔨 round tutti normali/.test(r1) || !/^⚽ 20 crediti · rosa da 5/.test(r2)) no("riassunti: «" + r0 + "» / «" + r1 + "» / «" + r2 + "»");
     var reg = g.regole.join(" ");
-    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /racconto di sopravvivenza/, /rialzare da solo/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
+    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Alla fine il racconto/, /Il Colpo in Banca/, /rialzare da solo/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = {};
@@ -824,7 +824,7 @@
     if (!/^(🧟 Sopravvivenza Zombie|🎁 Temi classici) · 15 crediti$/.test(r2)) no("il riassunto dello Zombie: «" + r2 + "»");
     var reg = g.regole.join(" ");
     [/busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Quattro round diversi/].forEach(function (re) { if (re.test(reg)) no("le regole dicono ancora " + re); });
-    [/<b>\+1<\/b> o <b>\+3<\/b>/, /rialzare da solo/, /racconto di sopravvivenza/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono più " + re); });
+    [/<b>\+1<\/b> o <b>\+3<\/b>/, /rialzare da solo/, /Alla fine il racconto/, /Il Colpo in Banca/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono più " + re); });
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = { round: "misti" };

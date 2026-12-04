@@ -12,8 +12,8 @@
 // cb1 Stesso telefono in 3: l'asta della rapina, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🚔 Dentro · …».
 // cb2 Online in 3 + Bea che arriva tardi: lo stesso passo per tutti, Giulia ricarica, ▶ di chi tiene la partita, la classifica.
 // cb3 Online in 3: chi tiene la partita sparisce a metà racconto, il vice lo porta avanti fino alla classifica.
-// cb5 Il tema in prova: IL PAPPONE vede Zombie e il Colpo in Banca, Paky e Bea solo Zombie; una regola ricordata della rapina gioca Zombie
-//     per chi non è il proprietario.
+// cb5 Il Colpo in Banca per tutti (dal 4 dic 2026): Bea (non è il proprietario) vede Zombie e il Colpo in Banca nel ⚙️ e lo gioca toccandolo;
+//     la regola ricordata della rapina gioca la rapina; online la stanza gioca la rapina e chi entra legge «🏦 Il Colpo in Banca» nella saletta.
 // Uso: await COPIONE.carica("preferiti/asta.js"); await COPIONE.carica("preferiti/asta-rapina.js"); await COPIONE.prova("cb1")
 // =========================================================================================================================
 (function () {
@@ -472,12 +472,13 @@
   } });
 
   // ===================================================================== cb5
-  COPIONE.aggiungi("cb5", { nome: "🏦 Il tema in prova: IL PAPPONE vede Zombie e il Colpo in Banca, gli altri solo Zombie (anche con la regola ricordata della rapina)", fai: async function () {
+  COPIONE.aggiungi("cb5", { nome: "🏦 Il Colpo in Banca per tutti: la scelta nel ⚙️ (Zombie di partenza), toccandolo si gioca; la regola ricordata e l'online giocano la rapina", fai: async function () {
     var x = [];
     function chipTemi(w) {
       var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
-      return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); }).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); });
+      return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); });
     }
+    function nomiChip(w) { return chipTemi(w).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }); }
     async function alleRegole(w, nomi) {
       var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
       tess.click(); await W.dorme(400);
@@ -499,30 +500,44 @@
       }
       if (!await W.aspetta(function () { return w.__t; }, 3000)) no("l'Asta non parte");
     }
-    // 1) IL PAPPONE (col tema in prova di adesso: TEMI_IN_PROVA = ["rapina"]) vede la scelta: Zombie e il Colpo in Banca
-    var K = await W.apriTel("IL PAPPONE", { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = 4242; } });
-    senzaAnimazioni(K);
-    await alleRegole(K, ["IL PAPPONE", "Giulia", "Luca"]);
-    if (!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario())) no("il telefono di IL PAPPONE non lo riconosce come proprietario");
-    var chK = chipTemi(K);
-    if (chK.length !== 2 || !chK.some(function (c) { return /Zombie/.test(c); }) || !chK.some(function (c) { return /Colpo in Banca/.test(c); })) no("IL PAPPONE vede i temi: " + chK.join(", ") + " (attesi Zombie e il Colpo in Banca)");
-    var ga = K.__giochiAsta && K.__giochiAsta.asta; if (!ga) no("non trovo la registrazione dell'Asta");
-    var ri = ga.riassunto(IMP); if (!/^🏦 Il Colpo in Banca · 15 crediti/.test(ri)) no("il riassunto della rapina per IL PAPPONE: «" + ri + "»");
-    x.push("IL PAPPONE: " + chK.join(" e ") + "; «" + ri.slice(0, 40) + "…»");
-    await parte(K);
-    if (K.__t.impostazioni.tema !== "rapina") no("IL PAPPONE con la regola della rapina gioca «" + K.__t.impostazioni.tema + "»");
-    if (!await W.aspetta(function () { return /La Mente/.test(T(K)); }, 8000)) no("IL PAPPONE non gioca la rapina: «" + T(K).replace(/\s+/g, " ").slice(0, 160) + "»");
-    x.push("IL PAPPONE gioca la rapina (La Mente)");
-    // 2) Bea (non è IL PAPPONE) con la regola ricordata della rapina: niente scelta, si gioca Zombie
-    var B = await W.apriTel("Bea", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = 4242; } });
+    function dueTemi(ch) { return ch.length === 2 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]); }
+    // 1) Bea (non è IL PAPPONE), nessuna regola ricordata del tema: Zombie di partenza, tocca il Colpo in Banca e lo gioca
+    var B = await W.apriTel("Bea", { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = { formato: "temi", crediti: 15, round: "normali", maledetta: false }; w.__temaDalGioco = true; w.__astaZombieSeme = 4242; } });
     senzaAnimazioni(B);
     await alleRegole(B, ["Bea", "Giulia", "Luca"]);
-    var chB = chipTemi(B); if (chB.length) no("Bea vede la scelta dei temi: " + chB.join(", "));
-    if (/Colpo in Banca/.test(T(B))) no("Bea vede il Colpo in Banca");
-    var gb = B.__giochiAsta && B.__giochiAsta.asta, rb = gb.riassunto(IMP); if (!/^🧟 Sopravvivenza Zombie/.test(rb)) no("il riassunto di Bea con la regola della rapina: «" + rb + "»");
+    var chB = nomiChip(B); if (!dueTemi(chB)) no("Bea vede i temi: " + (chB.join(", ") || "nessuno") + " (attesi Zombie e il Colpo in Banca)");
+    var att = qa(B, ".cat-chip.attiva").map(function (c) { return c.textContent; }).join(" "); if (!/Zombie/.test(att)) no("di partenza non è scelto lo Zombie: «" + att + "»");
+    var cc = chipTemi(B).filter(function (c) { return /Colpo in Banca/.test(c.textContent); })[0]; cc.click(); await W.dorme(150);
+    if (!/attiva/.test(cc.className)) no("toccato il Colpo in Banca non si accende");
+    var gb = B.__giochiAsta && B.__giochiAsta.asta; if (!gb) no("non trovo la registrazione dell'Asta");
+    var IMP0 = { formato: "temi", tema: "rapina", crediti: 15, round: "normali", maledetta: false };
+    var rb = gb.riassunto(IMP0); if (!/^🏦 Il Colpo in Banca · 15 crediti/.test(rb)) no("il riassunto della rapina: «" + rb + "»");
+    x.push("Bea: " + chB.join(" e ") + ", Zombie di partenza; «" + rb.slice(0, 40) + "…»");
     await parte(B);
-    if (!await W.aspetta(function () { return /L'Arma/.test(T(B)); }, 8000)) no("con la regola della rapina Bea non gioca Zombie: «" + T(B).replace(/\s+/g, " ").slice(0, 160) + "»");
-    x.push("Bea: solo Zombie, la regola della rapina gioca Zombie");
+    if (B.__t.impostazioni.tema !== "rapina") no("Bea ha toccato il Colpo in Banca ma gioca «" + B.__t.impostazioni.tema + "»");
+    if (!await W.aspetta(function () { return /La Mente/.test(T(B)); }, 8000)) no("Bea non gioca la rapina: «" + T(B).replace(/\s+/g, " ").slice(0, 160) + "»");
+    x.push("toccandolo si gioca la rapina (La Mente)");
+    // 2) Luca con la regola ricordata della rapina: si gioca la rapina
+    var L = await W.apriTel("Luca", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = 4242; } });
+    senzaAnimazioni(L);
+    await alleRegole(L, ["Luca", "Giulia"]);
+    await parte(L);
+    if (!await W.aspetta(function () { return /La Mente/.test(T(L)); }, 8000)) no("con la regola della rapina Luca non gioca la rapina: «" + T(L).replace(/\s+/g, " ").slice(0, 160) + "»");
+    x.push("la regola ricordata: rapina");
+    // 3) online: Paky (non è IL PAPPONE) apre la stanza con la rapina, Giulia la legge nella saletta, si gioca la rapina
+    var P = await W.apriTel("Paky", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = 777; } });
+    senzaAnimazioni(P);
+    var C = await W.apriStanza(P, "L'Asta");
+    var G = await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 740, soloVisibili: true });
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra");
+    var temiFoto = (vm(C).temi || []).map(function (t) { return t.id; }).join(",");
+    if (temiFoto !== "zombie,rapina") no("nella foto della stanza ci sono i temi: " + temiFoto);
+    if (!await W.aspetta(function () { return /Il Colpo in Banca/.test(T(G)); }, 6000)) no("nella saletta di Giulia non si legge il Colpo in Banca: «" + T(G).replace(/\s+/g, " ").slice(0, 200) + "»");
+    W.clicca(P, /Comincia/);
+    if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
+    if (vm(C).temaId !== "rapina") no("online si gioca «" + vm(C).temaId + "»");
+    if (!await W.aspetta(function () { return /La Mente/.test(T(G)); }, 8000)) no("Giulia non vede la rapina: «" + T(G).replace(/\s+/g, " ").slice(0, 160) + "»");
+    x.push("online: la stanza gioca la rapina, Giulia lo legge in saletta");
     return x.join(" · ");
   } });
 })();

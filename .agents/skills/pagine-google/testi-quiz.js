@@ -79,15 +79,15 @@ module.exports = {
     ]
   },
   asta: {
-    "titolo": "L'Asta online: sopravvivi agli zombie con gli amici",
-    "descr": "L'Asta online con gli amici, gratis: compra all'asta arma, rifugio, mezzo e compagno, poi sopravvivi all'apocalisse zombie. Vince l'ultimo in piedi.",
-    "h1": "L'Asta: compra il kit e sopravvivi all'apocalisse zombie",
-    "intro": "Un'apocalisse zombie e quattro cose per salvarsi: un'arma, un rifugio, un mezzo e un compagno. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta. Chi resta in piedi?",
+    "titolo": "L'Asta online: zombie o colpo in banca con gli amici",
+    "descr": "L'Asta online con gli amici, gratis: compra all'asta il kit contro gli zombie o la banda per il colpo in banca, poi un racconto dice chi ce la fa.",
+    "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
+    "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
       {
         "t": "Come funziona l'asta",
         "p": [
-          "Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
+          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
         ],
         "li": [
           "Dopo ogni rilancio parte il conto alla rovescia: allo scadere vince l'offerta più alta.",
@@ -97,10 +97,17 @@ module.exports = {
         ]
       },
       {
-        "t": "Poi il racconto: chi sopravvive?",
+        "t": "🧟 Sopravvivenza Zombie: chi resta in piedi?",
         "p": [
-          "Finita l'asta parte un racconto di sopravvivenza, un giorno e una notte dopo l'altra. A ogni momento arriva un pericolo (l'orda, il buio, l'assedio, la fuga, la fame, una ferita, il panico) che mette alla prova una delle cose che hai comprato: te la cavi, ti salvi per un pelo perdendo qualcosa, oppure sei fuori.",
-          "Occhio a come spendi: chi ha comprato solo cose potenti fa rumore e attira gli zombie, chi ha poco passa inosservato. Ogni tanto due sopravvissuti si incontrano, e alla fine può arrivare un elicottero con un posto solo. Vince l'ultimo che resta in piedi."
+          "Finita l'asta parte un racconto di sopravvivenza, un giorno e una notte dopo l'altra. A ogni momento arriva un pericolo (l'orda, il buio, l'assedio, la fuga, la fame, una ferita) che mette alla prova una delle cose che hai comprato: te la cavi, ti salvi per un pelo perdendo qualcosa, oppure sei fuori.",
+          "Chi ha comprato solo cose potenti fa rumore e attira gli zombie. Ogni tanto due sopravvissuti si incontrano, e alla fine può arrivare un elicottero con un posto solo. Vince l'ultimo che resta in piedi."
+        ]
+      },
+      {
+        "t": "🏦 Il Colpo in Banca: chi la fa franca?",
+        "p": [
+          "La prima notte la banda apre il caveau. Poi arriva la polizia, una notte e un giorno dopo l'altro: inseguimenti, retate, posti di blocco, l'identikit al telegiornale, la perquisizione. Ogni volta tocca a una delle cose che hai comprato: te la cavi, diventi ricercato, oppure finisci dentro.",
+          "Nessuno si fa male: è una commedia di ladri pasticcioni e di poliziotti svegli. Ogni tanto la banda si ritrova al bar e qualcuno prova a soffiare un pezzo a un altro, e alla fine può restare un solo posto sull'ultimo volo. Vince chi la fa franca."
         ]
       },
       {
