@@ -33,6 +33,9 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
   percentuali come risposta, niente morti, guerre, politica, religione, soldi di persone vere. Regole per chi le scrive:
   `D:/SG-stima-prove/domande/ISTRUZIONI.md`. Memoria delle uscite sul telefono di chi tiene la partita (`sg-stima-uscite`): prima le
   mai uscite, mai due della stessa categoria di fila; quando finiscono, le uscite da più tempo.
+- Quante (5 dic 2026): **303 vere** e 137 sul gruppo. Scritte da aiutanti Sonnet con le ricerche, ognuna con due fonti, rilette da un critico
+  Sonnet (tiene da 4 a 7 su 10) e da me a campione; massimo 3 domande dello stesso tipo. Tutte quelle nel gioco stanno in
+  `D:/SG-stima-prove/domande/critica/vere-tutte.jsonl` (da lì `node fai-dati.js critica/vere-tutte.jsonl`), l’elenco corto in `gia-usate.txt`.
 - Sul gruppo: «Che percentuale di noi…?», divertenti, mai imbarazzanti per uno solo (critico: `D:/SG-stima-prove/domande/critica/`).
 
 ## Online

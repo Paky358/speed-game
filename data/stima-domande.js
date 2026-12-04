@@ -569,4 +569,42 @@ window.SG_STIMA_DOMANDE = [
   // https://www.iflscience.com/how-many-eyes-do-bees-have-76910 · https://pmc.ncbi.nlm.nih.gov/articles/PMC3928595
   { id: "1iy7a6y", c: "italia", d: "Da quanti sistemi montuosi separati è formato il sito UNESCO delle Dolomiti?", r: 9, u: "sistemi", x: "L'UNESCO le ha riconosciute nel 2009; sono divise da valli e fiumi." },
   // https://www.provincia.tn.it/en/News/Insights/The-Dolomites-a-World-Heritage-Site · https://www.dolomiti.it/en/passes-and-mountains/dolomites-unesco-world-heritage
+  { id: "1cc7s9x", c: "cibo", d: "Quanti chili pesava l'arancino gigante da record Guinness fatto a Messina nel 2023? (arrotonda al chilo)", r: 56, u: "chili", x: "Era alto 60 cm e largo 55 cm, ed è stato fatto in piazza Duomo." },
+  // https://www.guinnessworldrecords.com/news/commercial/2023/11/worlds-largest-arancino-fed-hundreds-of-people-after-being-unveiled-in-italy-761240 · https://www.balarm.it/news/in-sicilia-c-e-l-arancino-piu-grande-al-mondo-il-nuovo-record-supera-i-56-chili-di-bonta-139766
+  { id: "60tz5b", c: "cibo", d: "Quanti chili deve pesare al minimo una forma di Grana Padano DOP?", r: 24, u: "chili", x: "Il peso massimo permesso è 40 chili." },
+  // https://www.granapadano.it/it-it/larte-del-saper-fare/il-prodotto-iconico/le-caratteristiche-di-grana-padano/ · https://it.wikipedia.org/wiki/Grana_Padano
+  { id: "12wj2tv", c: "cibo", d: "Quanti grammi di Parmigiano Reggiano nel ripieno del tortellino depositato a Bologna (per circa 1.000 tortellini)?", r: 450, u: "grammi", x: "Con 300 g ciascuno di lombo di maiale, prosciutto crudo e mortadella." },
+  // https://www.bolognawelcome.com/home/vivi/food-drink/tradizione-culinaria/le-ricette-tradizionali/tortellini-in-brodo · https://www.ilrestodelcarlino.it/bologna/cronaca/tortellini-vera-ricetta-28454b7e
+  { id: "npx6jd", c: "arte", d: "Quanti bassorilievi decorano la Fontana Maggiore di Perugia, costruita nel Duecento?", r: 50, u: "bassorilievi", x: "Oltre ai bassorilievi la fontana ha 24 statue." },
+  // https://www.comune.perugia.it/?p=2716 · https://museionline.info/perugia-musei-e-monumenti/fontana-maggiore-perugia
+  { id: "1dy3ii5", c: "arte", d: "Quanti palchi, compresi quelli di proscenio, prevedeva il progetto originale del Teatro San Carlo di Napoli?", r: 184, u: "palchi", x: "Erano disposti in sei ordini, più un grande palco reale." },
+  // https://cultura.gov.it/luogo/teatro-san-carlo · https://en.wikipedia.org/wiki/Teatro_di_San_Carlo
+  { id: "12vmxmb", c: "italia", d: "Quanti metri è lungo il Ponte di Rialto, a Venezia, da una riva all'altra del Canal Grande?", r: 48, u: "metri", x: "È largo 22 metri e ha tre passaggi: quello centrale è pieno di botteghe." },
+  // https://www.italia.it/it/veneto/venezia/ponte-di-rialto · https://travel.thewom.it/italia/veneto/venezia/ponte-rialto.html
+  { id: "c5nsbo", c: "arte", d: "Quanti metri misura il diametro massimo del Teatro antico di Taormina?", r: 109, u: "metri", x: "La cavea è divisa in nove settori." },
+  // https://www.balarm.it/luoghi/teatro-antico-di-taormina-taormina-1870 · https://www.museionline.info/sicilia-musei-monumenti/teatro-antico-di-taormina
+  { id: "bbn87v", c: "storia", d: "Quanti ordini di gradini aveva in origine la cavea del Teatro Greco di Siracusa?", r: 67, u: "ordini", x: "Oggi ne restano solo 46." },
+  // https://www.italia.it/it/sicilia/trapani/teatro-greco-di-siracusa · https://it.wikipedia.org/wiki/Teatro_greco_(Siracusa)
+  { id: "6f4f49", c: "sport", d: "Quanti millimetri è largo il bersaglio delle freccette da gara, dal bordo esterno del doppio all’altro?", r: 340, u: "mm", x: "Tutta la tavola, con il bordo, è larga 451 mm." },
+  // https://site.dartswdf.com/rules/approved-by-wdf/ · https://en.wikipedia.org/wiki/Darts
+  { id: "13gzxyy", c: "sport", d: "Quanti centimetri è largo il bersaglio del tiro con l’arco olimpico, quello dei 70 metri?", r: 122, u: "cm", x: "Il 10 al centro è largo appena 12,2 cm." },
+  // https://worldarchery.org/Target-Archery · https://en.wikipedia.org/wiki/Target_archery
+  { id: "vqhhl5", c: "spettacolo", d: "Circa quante canne ha il grande organo del Duomo di Milano?", r: 15800, u: "canne", x: "La più alta supera i 9 metri, la più piccola misura pochi centimetri." },
+  // https://www.fondazionebracco.com/wp-content/uploads/Comunicato-Stampa-15.800-note-per-il-Duomo-di-Milano.pdf · https://www.milanofree.it/tradizioni/storia/organi-storici-nelle-chiese-di-milano.html
+  { id: "1xcrftg", c: "spettacolo", d: "Quante corde ha un'arpa da concerto moderna, quella a pedali che si vede in orchestra?", r: 47, u: "corde", x: "Ha sette pedali, uno per ogni nota: ognuno cambia tutte le corde di quella nota." },
+  // https://philharmonia.co.uk/explore/instruments/harp · https://en.wikipedia.org/wiki/Pedal_harp
+  { id: "1ad7wf8", c: "sport", d: "Quanti millimetri è lungo il piano di gioco di un tavolo da snooker ufficiale, misurato dentro le sponde?", r: 3569, u: "mm", x: "Il piano di gioco è largo 1.778 millimetri." },
+  // https://wpbsa.com/wp-content/uploads/Rulebook-Website-Updated-May-2022.pdf · https://club-snooker.web.cern.ch/rules.html
+  { id: "al7b3a", c: "sport", d: "Quanti centimetri è lungo un campo da tennis, da una linea di fondo all'altra?", r: 2377, u: "cm", x: "La rete è alta 91,4 cm al centro, dove è tenuta ferma da una fascia." },
+  // https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf · https://en.wikipedia.org/wiki/Tennis_court
+  { id: "yi5qv8", c: "sport", d: "Quanti grammi può pesare al massimo un pallone da calcio all'inizio di una partita, secondo le regole internazionali?", r: 450, u: "grammi", x: "Il minimo è 410 g. La circonferenza deve stare tra 68 e 70 cm." },
+  // https://www.theifab.com/laws/chapter/22/section/32 · https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball
+  { id: "148z49u", c: "sport", d: "Quanti centimetri è lungo il tavolo da ping pong da gara?", r: 274, u: "cm", x: "È largo 152,5 cm e il piano sta a 76 cm da terra." },
+  // https://tabletennisengland.co.uk/content/uploads/2024/07/Laws-2023-24-July-24.pdf · https://dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/table-tennis
+  { id: "1ns4wd5", c: "spettacolo", d: "Quanti territori ci sono sulla mappa del mondo del gioco da tavolo Risiko (Risk) classico?", r: 42, u: "territori", x: "Sono divisi in sei continenti, e il mazzo ha una carta per ogni territorio." },
+  // https://consumercare.hasbro.com/api/download/B7404_en-us · https://en.wikipedia.org/wiki/Risk_(game)
+  { id: "qg0zxn", c: "spettacolo", d: "Quanti blocchi di legno ci sono nella torre del Jenga classico?", r: 54, u: "blocchi", x: "Si montano in 18 piani da tre blocchi ciascuno." },
+  // https://consumercare.hasbro.com/en-ca/product/classic-jenga/2622533E-5056-9047-F5C4-A77AA2A86686 · https://en.wikipedia.org/wiki/Jenga
+  { id: "13asmuq", c: "sport", d: "Quanti metri è lungo un campo da basket secondo le regole della FIBA, usate alle Olimpiadi?", r: 28, u: "metri", x: "È largo 15 metri. Tutto misurato dall'interno delle linee." },
+  // https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10.pdf · https://en.wikipedia.org/wiki/Basketball_court
 ];
