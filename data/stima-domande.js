@@ -355,7 +355,7 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/2022_FIFA_World_Cup · https://www.qna.org.qa/en/News-Area/Special-News/2022-12/18/0089-qatar-2022-record-breaking-fan-attendance-registered-in-fifa-world-cup-qatar-2022
   { id: "1fb6m89", c: "sport", d: "Quanti spettatori c'erano allo Stadio Olimpico di Roma per la partita inaugurale degli Europei 2021, Turchia-Italia?", r: 12916, u: "spettatori", x: "Lo stadio poteva riempirsi solo in parte: c'erano ancora dei limiti." },
   // https://en.wikipedia.org/wiki/UEFA_Euro_2020_Group_A · https://www.espn.com/soccer/match/_/gameId/560344/italy-turkiye
-  { id: "msze41", c: "sport", d: "Circa quanti spettatori c'erano all'Olympiastadion di Berlino per la finale dei Mondiali 2006, vinta dall'Italia ai rigori?", r: 69000, u: "spettatori", x: "Finì 1-1 dopo i supplementari e l'Italia vinse ai rigori." },
+  { id: "1nhfzaz", c: "sport", d: "Quanti spettatori, circa, c’erano a Berlino per la finale dei Mondiali 2006, vinta dall’Italia ai rigori?", r: 69000, u: "spettatori", x: "Finì 1-1 dopo i supplementari e l'Italia vinse ai rigori." },
   // https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final · https://www.espn.com/soccer/match/_/gameId/191983/france-italy
   { id: "19jk8od", c: "record", d: "Quanti metri, arrotondati, era lunga la pizza da record Guinness fatta sul lungomare di Napoli nel 2016?", r: 1854, u: "metri", x: "Per cuocerla furono usati cinque forni, spostati di 100 metri ogni mezz'ora." },
   // https://www.scattidigusto.it/record-pizza-piu-lunga-mondo-napoli · https://www.panorama.it/attualita/a-napoli-la-pizza-piu-lunga-del-mondo
@@ -475,9 +475,9 @@ window.SG_STIMA_DOMANDE = [
   // https://www.oasport.it/2018/12/sci-alpino-la-classifica-degli-italiani-vincitori-in-coppa-del-mondo-paris-a-1-da-giorgio-rocca-e-3-da-ghedina-primo-tomba-con-50/ · https://sport.sky.it/altri-sport/sci/sci-vittorie-sciatori-italiani-coppa-del-mondo
   { id: "1afisk1", c: "sport", d: "Quanti millimetri è largo, circa, il buco su un green da golf, secondo il regolamento ufficiale?", r: 108, u: "millimetri", x: "Deve essere profondo almeno 101,6 millimetri (4 pollici)." },
   // https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html · https://www.golfmonthly.com/features/what-size-is-the-golf-hole-and-why
-  { id: "6xjylh", c: "natura", d: "Quanti chilometri percorre in un anno, circa e in media, una sterna artica tra Groenlandia e Antartide, andata e ritorno?", r: 70900, u: "km", x: "Nello studio il giro più lungo di un singolo uccello è arrivato a 81.600 km." },
+  { id: "hbwjwf", c: "natura", d: "Quanti km percorre in un anno, circa e in media, una sterna artica tra Groenlandia e Antartide, andata e ritorno?", r: 70900, u: "km", x: "Nello studio il giro più lungo di un singolo uccello è arrivato a 81.600 km." },
   // https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/ · https://www.nationalgeographic.com/animals/article/100111-worlds-longest-migration-arctic-tern-bird
-  { id: "9uouw9", c: "natura", d: "Quanti metri è alta, in totale, la cascata più alta d'Italia, le Cascate del Serio a Valbondione, sommando i suoi tre salti?", r: 315, u: "metri", x: "I tre salti misurano 166, 74 e 75 metri. Si aprono solo cinque volte l'anno." },
+  { id: "1jce3g9", c: "natura", d: "Quanti metri è alta in tutto la cascata più alta d’Italia, quella del Serio a Valbondione, coi suoi tre salti?", r: 315, u: "metri", x: "I tre salti misurano 166, 74 e 75 metri. Si aprono solo cinque volte l'anno." },
   // https://fondoambiente.it/luoghi/cascate-del-serio · https://it.wikipedia.org/wiki/Cascate_del_Serio
   { id: "11t38yq", c: "natura", d: "Quanti metri è alto sul livello del mare lo Stromboli, il vulcano sempre in attività nelle Isole Eolie?", r: 926, u: "metri", x: "L'isola di Stromboli è grande solo 12,6 chilometri quadrati." },
   // https://www.treccani.it/enciclopedia/stromboli/ · https://it.wikipedia.org/wiki/Stromboli_(vulcano)
@@ -497,4 +497,76 @@ window.SG_STIMA_DOMANDE = [
   // https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000 · https://en.wikipedia.org/wiki/Wright_Flyer
   { id: "168fppc", c: "arte", d: "Quanti fogli (pagine scritte sui due lati) ha il Libro di Kells, il manoscritto miniato medievale conservato a Dublino?", r: 340, u: "fogli", x: "Dal 1953 è rilegato in quattro volumi: ne sono esposti due alla volta." },
   // https://www.tcd.ie/library/research-collections/book-of-kells.php · https://en.wikipedia.org/wiki/Book_of_Kells
+  { id: "rgnam3", c: "sport", d: "Quante tappe del Giro d'Italia ha vinto in carriera Mario Cipollini, il record assoluto della corsa?", r: 42, u: "tappe", x: "Nel 2003 superò le 41 tappe di Alfredo Binda, un record che durava da circa 70 anni." },
+  // https://en.wikipedia.org/wiki/Mario_Cipollini · https://www.tntsports.co.uk/cycling/giro-d-italia/2021/giro-d-italia-2021-re-cycle-when-mario-cipollini-broke-alfredo-bindas-giro-stage-record_sto8304486/story.shtml
+  { id: "5d1xd8", c: "sport", d: "Quante medaglie olimpiche in tutto ha vinto il nuotatore Michael Phelps in carriera, tra ori, argenti e bronzi?", r: 28, u: "medaglie", x: "23 di queste sono d’oro." },
+  // https://www.olympedia.org/athletes/93860f · https://www.britannica.com/biography/Michael-Phelps
+  { id: "1xhggc5", c: "sport", d: "Quante pole position ha ottenuto in carriera in Formula 1 Ayrton Senna?", r: 65, u: "pole position", x: "Ne ottenne 13 in una sola stagione, sia nel 1988 sia nel 1989." },
+  // https://www.formula1.com/en/latest/features/2014/5/Vital-Statistics---Ayrton-Senna-edition.html · https://en.wikipedia.org/wiki/Ayrton_Senna
+  { id: "17sfuz2", c: "sport", d: "Quanti Gran Premi di Formula 1 ha vinto in carriera Michael Schumacher, tra il 1991 e il 2012?", r: 91, u: "vittorie", x: "Ha vinto anche sette titoli mondiali e ottenuto 68 pole position." },
+  // https://en.wikipedia.org/wiki/Michael_Schumacher · https://www.motorsportmagazine.com/database/drivers/michael-schumacher/
+  { id: "1tfe1ds", c: "sport", d: "Quanti Gran Premi ha vinto in tutta la carriera il motociclista italiano Giacomo Agostini?", r: 122, u: "vittorie", x: "Ha vinto anche 15 titoli mondiali, tra la classe 350 e la 500." },
+  // https://en.wikipedia.org/wiki/Giacomo_Agostini · https://www.motogp.com/en/news/2024/06/18/el-rey-agostini/501274
+  { id: "kp250a", c: "sport", d: "Quante medaglie olimpiche, in tutto, ha vinto lo schermidore italiano Edoardo Mangiarotti tra il 1936 e il 1960?", r: 13, u: "medaglie", x: "6 ori, 5 argenti e 2 bronzi, tutti nella scherma, in cinque edizioni dei Giochi." },
+  // https://www.olympedia.org/athletes/22677 · https://en.wikipedia.org/wiki/Edoardo_Mangiarotti
+  { id: "bn9wt6", c: "record", d: "Quanti esemplari di Concorde, l'aereo supersonico, sono stati costruiti in tutto, compresi prototipi e collaudi?", r: 20, u: "aerei", x: "Solo 14 volarono in servizio con Air France e British Airways, 7 a testa." },
+  // https://en.wikipedia.org/wiki/List_of_Concorde_aircraft · https://www.theregister.com/2023/10/24/20_years_concorde
+  { id: "1ia9lye", c: "storia", d: "Quante gare (specialità) c'erano ai primi Giochi olimpici moderni, ad Atene nel 1896?", r: 43, u: "gare", x: "Gareggiarono solo uomini." },
+  // https://www.guinnessworldrecords.com/world-records/first-modern-olympic-games · https://en.wikipedia.org/wiki/1896_Summer_Olympics
+  { id: "1lf30r9", c: "sport", d: "Quante partite di Coppa Davis ha giocato in carriera Nicola Pietrangeli, record assoluto della competizione?", r: 164, u: "partite", x: "Ne ha vinte 120, anche questo un record." },
+  // https://en.wikipedia.org/wiki/Nicola_Pietrangeli · https://www.guinnessworldrecords.com/world-records/78485-most-davis-cup-appearances
+  { id: "1ek9xv", c: "sport", d: "Quante volte il saltatore con l'asta Sergej Bubka ha migliorato il record del mondo, tra gara all'aperto e al coperto?", r: 35, u: "volte", x: "17 all'aperto e 18 al coperto; il primo salto sopra i 6 metri è del 1985." },
+  // https://en.wikipedia.org/wiki/Sergey_Bubka · https://worldathletics.org/news/news/hall-of-fame-profile-sergey-bubka-soviet-un
+  { id: "vommo9", c: "sport", d: "Quante tappe su 15 vinse Alfredo Binda al Giro d'Italia del 1927?", r: 12, u: "tappe", x: "Quell’anno vinse anche la classifica finale del Giro." },
+  // https://www.ilfoglio.it/sport/2017/02/08/news/alfredo-binda-dominio-al-giro-d-italia-1927-meno-86-al-giro100-119157/ · https://en.wikipedia.org/wiki/1927_Giro_d%27Italia
+  { id: "1nldb6q", c: "scienza", d: "Quanti metri è lungo il traforo ferroviario del Sempione, tra Svizzera e Italia (la prima galleria, aperta nel 1906)?", r: 19803, u: "metri", x: "Per molti anni fu la galleria ferroviaria più lunga del mondo." },
+  // https://www.swissinfo.ch/eng/stately-simplon-celebrates-centenary/5202362 · https://en.wikipedia.org/wiki/Simplon_Tunnel
+  { id: "cspze4", c: "scienza", d: "Quanti centimetri cubi (cc) era la cilindrata del motore della Fiat 500 «Topolino» del 1936?", r: 569, u: "cc", x: "Aveva quattro cilindri raffreddati ad acqua." },
+  // https://en.wikipedia.org/wiki/Fiat_500_%22Topolino%22 · https://it.motor1.com/news/611793/fiat-500-topolino-motore/
+  { id: "1473ks4", c: "sport", d: "Quanti Gran Premi ha vinto la Ferrari nella stagione 2004 di Formula 1, su 18 gare disputate?", r: 15, u: "vittorie", x: "13 furono di Schumacher, un record per una stagione di allora, e 2 di Barrichello." },
+  // https://www.autosport.com/f1/news/dream-season-says-brawn-5067385/5067385/ · https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship
+  { id: "owy33w", c: "italia", d: "Quante finestre ha la Reggia di Caserta, con tutte le sue facciate e i suoi cortili?", r: 1742, u: "finestre", x: "Dentro ci sono circa 1.200 stanze e 34 scale." },
+  // https://cultura.gov.it/luogo/reggia-di-caserta-palazzo-reale · https://it.wikipedia.org/wiki/Reggia_di_Caserta
+  { id: "12js804", c: "arte", d: "Quante colonne esterne circondano il Tempio della Concordia, nella Valle dei Templi di Agrigento?", r: 34, u: "colonne", x: "Le colonne sono alte 6,75 metri e sono sei sui lati corti e tredici sui lunghi." },
+  // https://www.italia.it/it/sicilia/agrigento/valle-dei-templi · https://www.lavalledeitempli.it/en/itineraries/temples-valley/concordia-temple/
+  { id: "xhkqr4", c: "italia", d: "Quante campane ci sono nella cella campanaria della Torre pendente di Pisa?", r: 7, u: "campane", x: "Ognuna ha un nome proprio: la più piccola si chiama Vespruccio." },
+  // https://tg24.sky.it/cronaca/approfondimenti/torre-di-pisa · https://it.wikipedia.org/wiki/Torre_di_Pisa
+  { id: "1w2xd9h", c: "italia", d: "Quanti metri è alto il Pirellone, il grattacielo Pirelli di Milano progettato da Gio Ponti?", r: 127, u: "metri", x: "Fu costruito tra il 1956 e il 1960 ed è in cemento armato." },
+  // https://www.webuildvalue.com/it/curiosita/pirellone.html · https://it.wikipedia.org/wiki/Grattacielo_Pirelli
+  { id: "1bt3m9y", c: "arte", d: "Quante arcate in tutto ha il Palazzo della Civiltà Italiana, il Colosseo Quadrato dell'EUR a Roma?", r: 216, u: "arcate", x: "Su ogni facciata ci sono 54 arcate: nove in fila e sei in altezza." },
+  // https://www.turismoroma.it/it/luoghi/palazzo-della-civilt%C3%A0-italiana · https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
+  { id: "qng4h8", c: "italia", d: "Quanti gradini ha la scalinata di Santa Maria del Monte a Caltagirone, decorata con le maioliche?", r: 142, u: "gradini", x: "Il 24 e 25 luglio la illuminano circa 4.000 lumini a olio; la scala è lunga circa 130 metri." },
+  // https://www.italia.it/it/sicilia/chiesa-di-s-maria-del-monte · https://en.wikipedia.org/wiki/Staircase_of_Santa_Maria_del_Monte
+  { id: "uyxx1o", c: "italia", d: "Quante colonne ha il grande tempio dorico di Segesta, in Sicilia, rimasto incompiuto?", r: 36, u: "colonne", x: "Non fu mai finito: dentro non c'è nemmeno la cella." },
+  // https://travel.thewom.it/italia/sicilia/tempio-di-segesta.html · https://www.italia.it/it/sicilia/calatafimi/luoghi-della-cultura/parco-archeologico-di-segesta
+  { id: "kli0lh", c: "italia", d: "Quanti baluardi (bastioni) ha la cinta di mura rinascimentali di Lucca?", r: 11, u: "baluardi", x: "Le mura sono lunghe circa 4,2 km e in cima ci sono viali alberati." },
+  // https://www.visittuscany.com/it/attrazioni/le-mura-di-lucca/ · https://en.wikipedia.org/wiki/Walls_of_Lucca
+  { id: "1rqyxex", c: "record", d: "Quante stanze ha in tutto Buckingham Palace, la residenza reale di Londra, bagni e uffici compresi?", r: 775, u: "stanze", x: "Di queste, 78 sono bagni, 92 uffici e 188 camere per il personale." },
+  // https://www.royal.uk/royal-residences-buckingham-palace · https://en.wikipedia.org/wiki/Buckingham_Palace
+  { id: "rfb82m", c: "storia", d: "In quanti giorni, secondo l'iscrizione sul monumento, doveva essere finita la Piramide Cestia di Roma?", r: 330, u: "giorni", x: "Lo dice la sua iscrizione in latino: «diebus CCCXXX». La piramide è alta più di 36 metri." },
+  // https://turismoroma.it/en/places/pyramid-caius-cestius · https://it.wikipedia.org/wiki/Piramide_Cestia
+  { id: "jqxmqb", c: "arte", d: "Quanti centimetri è alta la Maestà di Ognissanti di Giotto, il grande dipinto su tavola agli Uffizi?", r: 325, u: "centimetri", x: "È larga 204 centimetri: una tavola alta più di tre metri." },
+  // https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta · https://en.wikipedia.org/wiki/Ognissanti_Madonna
+  { id: "jm49pq", c: "natura", d: "Quanti mesi dura la gravidanza di un'elefantessa africana, tra le più lunghe dei mammiferi di terra?", r: 22, u: "mesi", x: "Per l'elefante asiatico si va da 18 a 22 mesi." },
+  // https://en.wikipedia.org/wiki/African_elephant · https://www.ifaw.org/journal/animals-with-long-gestations
+  { id: "10qpjpw", c: "natura", d: "Quanti cromosomi ha un mulo, figlio di una cavalla e di un asino?", r: 63, u: "cromosomi", x: "32 vengono dalla cavalla e 31 dall'asino." },
+  // https://en.wikipedia.org/wiki/Mule · https://horses.extension.org/why-can-mules-not-reproduce/
+  { id: "1r7kixz", c: "natura", d: "Quanti cuori ha un polpo?", r: 3, u: "cuori", x: "Uno porta il sangue al corpo, gli altri due alle branchie." },
+  // https://en.wikipedia.org/wiki/Common_octopus · https://www.discoverwildlife.com/animal-facts/marine-animals/why-octopuses-have-three-hearts-when-three-are-better-than-one
+  { id: "1l9mf06", c: "corpo", d: "Quanti denti da latte ha un bambino quando ha messo tutta la prima dentatura?", r: 20, u: "denti", x: "Sono già tutti nelle gengive alla nascita; verso i 6 anni cominciano a lasciare il posto a quelli nuovi." },
+  // https://www.mouthhealthy.org/all-topics-a-z/baby-teeth · https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=ug3196
+  { id: "uht8c3", c: "corpo", d: "Quanti muscoli fanno muovere ogni singolo occhio?", r: 6, u: "muscoli", x: "Quattro dritti e due obliqui." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC4330271 · https://en.wikipedia.org/wiki/Extraocular_muscles
+  { id: "16wqk35", c: "italia", d: "Quanti metri è alto il salto della Cascata del Toce, in Piemonte?", r: 143, u: "metri", x: "Si vede in piena solo d'estate, da giugno a settembre: nel resto dell'anno l'acqua serve per produrre elettricità." },
+  // https://it.wikipedia.org/wiki/Cascata_del_Toce · https://www.italia.it/it/piemonte/verbania/cascata-del-toce
+  { id: "qjacrp", c: "natura", d: "Quanti giorni deve covare una gallina un uovo fecondato prima che si schiuda il pulcino?", r: 21, u: "giorni", x: "Per un'anatra servono 28 giorni, per una quaglia 17-18." },
+  // https://extension.umd.edu/resource/hatching-eggs-home-fs-1114 · https://lancaster.unl.edu/4h/embryology/candling
+  { id: "jh12nx", c: "natura", d: "Quanti denti ha in bocca un coniglio adulto?", r: 28, u: "denti", x: "I loro denti non smettono mai di crescere, per questo i conigli rosicchiano sempre." },
+  // https://rabbit.org/?p=3484 · https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-check-your-rabbits-teeth
+  { id: "2c5v2y", c: "corpo", d: "Quante paia di nervi escono direttamente dal cervello di una persona (i nervi cranici)?", r: 12, u: "paia", x: "Il primo è quello dell’olfatto, il secondo quello della vista." },
+  // https://medlineplus.gov/ency/imagepages/20013.htm · https://en.wikipedia.org/wiki/Cranial_nerves
+  { id: "7bkj4z", c: "natura", d: "Quanti occhi ha in tutto un'ape mellifera, contando anche quelli piccolini sopra la testa?", r: 5, u: "occhi", x: "Due sono grandi ai lati, tre piccoli in cima alla testa che sentono la luce." },
+  // https://www.iflscience.com/how-many-eyes-do-bees-have-76910 · https://pmc.ncbi.nlm.nih.gov/articles/PMC3928595
+  { id: "1iy7a6y", c: "italia", d: "Da quanti sistemi montuosi separati è formato il sito UNESCO delle Dolomiti?", r: 9, u: "sistemi", x: "L'UNESCO le ha riconosciute nel 2009; sono divise da valli e fiumi." },
+  // https://www.provincia.tn.it/en/News/Insights/The-Dolomites-a-World-Heritage-Site · https://www.dolomiti.it/en/passes-and-mountains/dolomites-unesco-world-heritage
 ];
