@@ -4632,9 +4632,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .tessera .info .meta.con-modi{ display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap; }
 .tessera .meta .tm-gioc{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:clip; }
 .tessera .tess-modi{ display:flex; align-items:center; gap:5px; flex:0 0 auto; margin-left:auto; }
-.tm{ display:inline-block; width:17px; height:17px; flex:0 0 auto; font-style:normal; }
+.tm{ display:inline-block; width:14.5px; height:14.5px; flex:0 0 auto; font-style:normal; }
 .tm svg{ display:block; width:100%; height:100%; overflow:visible; }
-.tessera .tess-modi{ color:rgba(244,245,251,.82); }   /* (chiari e non del colore della categoria: provati tutti e due, così si leggono su ogni foto) */
+.tessera .tess-modi{ color:var(--c, rgba(244,245,251,.82)); }   /* (4 dic 2026, il proprietario: «con il colore in base al gioco»: quello della categoria, come «👥 2–12») */
+.tessera .tess-modi svg{ filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55)); }   /* (un filo d'ombra: si leggono anche sulle copertine chiare) */
 .tm-legenda{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:3px 11px; margin:-10px 0 9px; font-size:.74rem; font-weight:600; line-height:1.2; color:var(--o-tenue, #a6acc8); }
 .tm-legenda[hidden]{ display:none; }
 .tm-voce{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
@@ -4642,5 +4643,5 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .tm-legenda .tm{ width:15px; height:15px; color:var(--o-testo, #f4f5fb); opacity:.85; }
 /* (con 4 simboli, Tris e Calcio Biliardo, un filo più piccoli e più vicini: i giocatori restano interi) */
 .tessera .tess-modi.n4{ gap:3px; }
-.tessera .tess-modi.n4 .tm{ width:16px; height:16px; }
-@media (max-width:340px){ .tessera .tess-modi .tm{ width:15px; height:15px; } .tessera .tess-modi{ gap:3px; } .tessera .tess-modi.n4 .tm{ width:14px; height:14px; } .tessera .tess-modi.n4{ gap:2px; } }
+.tessera .tess-modi.n4 .tm{ width:13.5px; height:13.5px; }
+@media (max-width:340px){ .tessera .tess-modi .tm{ width:13px; height:13px; } .tessera .tess-modi{ gap:3px; } .tessera .tess-modi.n4 .tm{ width:12px; height:12px; } .tessera .tess-modi.n4{ gap:2px; } }
