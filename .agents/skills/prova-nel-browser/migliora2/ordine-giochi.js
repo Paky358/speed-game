@@ -222,11 +222,17 @@
 
   COPIONE.aggiungi("og4", { nome: "Ordine dei giochi: «↩️ Ordine di partenza» per tutti, «Annulla» non salva", fai: async function () {
     var R = await diPartenza();
+    // (dal 26 nov 2026 IL PAPPONE vede anche i giochi nascosti a tutti: nella sua home e nella sua lista ci sono in più. Qui si
+    //  confrontano i giochi che vedono tutti; quelli in più sono solo suoi e, con un ordine che non li nomina, stanno in fondo)
+    function comuni(w, l) { return (l || tessere(w)).filter(function (id) { return R.indexOf(id) >= 0; }); }
     var ord = ["ordine", "balla"].concat(R.filter(function (id) { return id !== "ordine" && id !== "balla"; }));
     W.BR.pubblici[PAPPONE] = { nome: PAPPONE, ordineGiochi: ord };
     W.__ogRitardo = 0;
     var P = await W.apriTel(PAPPONE, { x: 0, prima: schedaLenta }); await home(P);
-    if (!await W.aspetta(function () { return tessere(P).join() === ord.join(); }, 3000)) no("il proprietario non vede l'ordine della sua scheda");
+    if (!await W.aspetta(function () { return comuni(P).join() === ord.join(); }, 3000)) no("il proprietario non vede l'ordine della sua scheda (" + tessere(P).slice(0, 3).join() + ")");
+    var tP = tessere(P), nasc = tP.filter(function (id) { return R.indexOf(id) < 0; });
+    if (nasc.length && tP.slice(-nasc.length).join() !== nasc.join()) no("i giochi che vede solo il proprietario non sono in fondo alla sua home (" + nasc.join() + ")");
+    if (nasc.length > 8) no("il proprietario vede " + nasc.length + " giochi in più degli altri");
     // 1) «Annulla» dopo un cambio: chiede (e il telefono finto dice sì) e non salva niente
     await apriOrdine(P, "tris");
     riga(P, "tris").querySelector(".og-cima").click(); await W.dorme(80);
@@ -234,19 +240,19 @@
     if (!await W.aspetta(function () { return P.document.querySelector(".conferma-sfondo"); }, 1500)) no("«Annulla» dopo un cambio non chiede «Uscire senza salvare?»");
     if (!/Uscire senza salvare/.test(T(P))) no("la domanda non è «Uscire senza salvare?»");
     if (!await W.aspetta(function () { return inHome(P); }, 3000)) no("dopo il sì non si torna in home");
-    if (tessere(P).join() !== ord.join()) no("«Annulla» ha cambiato l'ordine della home");
+    if (comuni(P).join() !== ord.join()) no("«Annulla» ha cambiato l'ordine della home");
     if ((W.BR.pubblici[PAPPONE].ordineGiochi || []).join() !== ord.join()) no("«Annulla» ha cambiato la scheda pubblica");
     // 2) «↩️ Ordine di partenza» (con la domanda) + Salva
     await apriOrdine(P, "tris");
     var bp = tasto(P, /Ordine di partenza/); if (!bp || bp.disabled) no("«↩️ Ordine di partenza» non c'è o è spento");
     bp.click();
-    if (!await W.aspetta(function () { return righe(P).join() === R.join(); }, 3000)) no("«Ordine di partenza» non rimette l'ordine di sempre (" + righe(P).slice(0, 3).join() + ")");
+    if (!await W.aspetta(function () { return comuni(P, righe(P)).join() === R.join(); }, 3000)) no("«Ordine di partenza» non rimette l'ordine di sempre (" + righe(P).slice(0, 3).join() + ")");
     if (!bp.disabled) no("con l'ordine di partenza il tasto resta acceso");
     // Luca ha ancora la copia vecchia sul telefono (prima di salvare)
     var L = await W.apriTel("Luca", { x: 185, prima: schedaLenta }); await home(L);
     if (tessere(L).join() !== ord.join()) no("Luca non parte dall'ordine del proprietario");
     await salva(P);
-    if (tessere(P).join() !== R.join()) no("dopo il salvataggio la home non ha l'ordine di sempre");
+    if (comuni(P).join() !== R.join()) no("dopo il salvataggio la home non ha l'ordine di sempre");
     var pub = W.BR.pubblici[PAPPONE].ordineGiochi;
     if (!Array.isArray(pub) || pub.length) no("nella scheda pubblica l'ordine di partenza non è [] (" + JSON.stringify(pub).slice(0, 60) + ")");
     if (ordineDi(P) !== null) no("sul telefono resta una copia dell'ordine vecchio");
@@ -256,7 +262,7 @@
     if (!await W.aspetta(function () { return tessere(L).join() === R.join(); }, 3000)) no("Luca non torna all'ordine di sempre (" + tessere(L).slice(0, 3).join() + ")");
     if (ordineDi(L) !== null) no("sul telefono di Luca resta la copia vecchia");
     errori();
-    return "«Annulla» chiede e non salva; «↩️ Ordine di partenza» + Salva: scheda [] e copie tolte, Luca torna a " + R.slice(0, 3).join(", ") + "…";
+    return (nasc.length ? "(il proprietario vede in più " + nasc.length + " giochi nascosti, in fondo) " : "") + "«Annulla» chiede e non salva; «↩️ Ordine di partenza» + Salva: scheda [] e copie tolte, Luca torna a " + R.slice(0, 3).join(", ") + "…";
   } });
 
   COPIONE.aggiungi("og5", { nome: "Ordine dei giochi: misure 360x640 e 412x915 (scorre solo la lista), trascinata lunga col bordo che scorre", fai: async function () {

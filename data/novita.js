@@ -9,12 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 525,
+    v: 526,
     data: "4 dicembre 2026",
     titolo: "La copertina del gioco sempre intera, e durate più vere",
     descrizione: [
       "🖼️ Nella pagina del gioco la copertina si vede tutta: nome, durata e frase stanno sotto, non la coprono più. Sui telefoni piccoli diventa un po' più piccola, ma sempre intera.",
       "⏱ Le durate dicono quanto dura davvero una partita normale con 4 amici: la Mini Asta del Fanta è 15 minuti, non mezz'ora."
+    ]
+  },
+  {
+    v: 525,
+    data: "4 dicembre 2026",
+    titolo: "Senza rete entri col tuo profilo, senza riscegliere l'emoji",
+    descrizione: [
+      "🔑 Se apri l'app senza rete e il telefono ricorda il tuo profilo, entri subito con la tua emoji, anche se l'avevi scelta su un altro telefono (prima a volte te la faceva scegliere di nuovo)."
     ]
   },
   {

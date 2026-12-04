@@ -26,7 +26,15 @@
     var G = window.SGGettone; if (!G) return null;
     try { var p = window.SGNube && SGNube.profilo && SGNube.profilo(); if (p && G.eGettone(p.gettone)) return G.norm(p.gettone); } catch (e) {}
     var l = (leggiL(K_GETTONE, null) || {})[chiaveNome()];
-    return G.eGettone(l) && (l.c || []).length ? G.norm(l) : null;
+    if (G.eGettone(l) && (l.c || []).length) return G.norm(l);
+    // 🔑 (4 dic 2026) senza rete e col profilo ricordato: l'emoji scelta su un ALTRO telefono non sta in sg-gettone, ma il telefono la
+    // ricorda insieme al profilo (sg-ultimo-profilo, .omino = il gettone). Prima qui si richiedeva «Scegli la tua emoji» a chi l'aveva
+    // già scelta (la regola fissa «L'accesso non si perde»: chi ha il profilo entra). Chi non l'ha mai scelta ha .omino vuoto: sceglie.
+    try {
+      var r = cuore.profiloRicordato && cuore.profiloRicordato();
+      if (r && G.eGettone(r.omino) && (r.omino.c || []).length && String(r.nome || "").trim().toLowerCase() === chiaveNome()) return G.norm(r.omino);
+    } catch (e) {}
+    return null;
   }
   function haScelto() { var g = mioGettone(); return !!(g && g.c && g.c.length >= 1); }
   function salvaMio(g) {
