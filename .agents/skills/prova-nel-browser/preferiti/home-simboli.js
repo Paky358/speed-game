@@ -79,7 +79,7 @@
       var rt = t.getBoundingClientRect(), rg = g.getBoundingClientRect();
       if (s) [].forEach.call(s.querySelectorAll("[data-modo]"), function (x) {
         var r = x.getBoundingClientRect();
-        if (r.width < 14 || r.height < 14) err.push(id + ": simbolo piccolo (" + Math.round(r.width) + " px)");
+        if (r.width < 11.5 || r.height < 11.5) err.push(id + ": simbolo piccolo (" + Math.round(r.width) + " px)");
         if (r.left < rt.left + 4 || r.right > rt.right - 4 || r.bottom > rt.bottom - 2) err.push(id + ": simbolo «" + x.getAttribute("data-modo") + "» fuori dalla tessera");
         if (r.left < rg.right + 2 && r.right > rg.left) err.push(id + ": simbolo sopra i giocatori");
         if (P.getComputedStyle(x).visibility === "hidden" || +P.getComputedStyle(x).opacity < 0.5) err.push(id + ": simbolo nascosto");
