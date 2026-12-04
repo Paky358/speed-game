@@ -535,7 +535,9 @@
   }
   // la parte uguale per tutti i giochi: la bianca che torna, il voto del colpo, la fine della partita, la scritta
   function chiudiTiro(P, q, L, fallo, fine, continua, testo, tipo, gruppoNuovo, nomi, belle) {
-    if (!P.b.on[0] && !fine) { P.b.x[0] = 0.5; P.b.y[0] = 1.62; P.b.on[0] = true; if (!P.mano) P.mano = "ovunque"; }   // la bianca torna (la mette chi tira)
+    if (!P.b.on[0] && !fine) {   // la bianca torna (la mette chi tira): intanto nel posto libero più vicino al suo punto, mai sopra un'altra palla
+      var pv = postoVicino(P.b, 0.5, 1.62, "linea"); P.b.x[0] = pv[0]; P.b.y[0] = pv[1]; P.b.on[0] = true; if (!P.mano) P.mano = "ovunque";
+    }
     if (continua && !fallo) P.mano = null;
     var esito = { fallo: fallo, continua: continua, gruppo: gruppoNuovo, imbucate: L.imbucate.map(function (x) { return x[0]; }), bianca: L.bianca, fine: null };
     // il colpo più bello della partita (per il replay alla fine)

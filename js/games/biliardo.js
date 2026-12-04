@@ -144,6 +144,7 @@
       if (P.mano && !postoOk(P.b, b0.x[0], b0.y[0], P.mano)) { var pv = B.postoVicino(P.b, c.cx, c.cy, P.mano); b0.x[0] = pv[0]; b0.y[0] = pv[1]; b0 = B.decStato(B.codStato(b0)); }
       c.cx = b0.x[0]; c.cy = b0.y[0];
       if (!B.serveChiamata(P, P.turno)) c.buca = null;
+      else if (c.buca == null) c.buca = bucaVerso(null, b0, c);   // (anche il Bot dice la buca: quella dove va la palla mirata)
       var rec = B.simula(b0, c, { reg: true });
       fatto(c, impacchetta(rec, b0));
     });
