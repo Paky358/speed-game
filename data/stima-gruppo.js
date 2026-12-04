@@ -1,4 +1,4 @@
-/* Le domande di «A Occhio e Croce» (id stima). FATTO DA D:/SG-stima-prove/domande/fai-dati.js: non cambiarlo a mano,
+/* Le domande di «Indovina il Numero» (id stima). FATTO DA D:/SG-stima-prove/domande/fai-dati.js: non cambiarlo a mano,
    rifallo da lì. Domande sul gruppo: «Che percentuale di noi…?». id = dal testo (memoria delle uscite). */
 window.SG_STIMA_GRUPPO = [
   { id: "1qafmor", d: "Che percentuale di noi sopravviverebbe a un'apocalisse zombie?" },

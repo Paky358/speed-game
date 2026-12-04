@@ -1,11 +1,11 @@
-# 🎯 A Occhio e Croce (id `stima`)
+# 🎯 Indovina il Numero (id `stima`)
 
 🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori, categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dell'originale, foto, copertina) sta in `D:/SG-stima-prove/LEGGIMI.md`.
 
 - Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
   fatte da `D:/SG-stima-prove/domande/fai-dati.js` (non si cambiano a mano). Le prove: `.agents/skills/prova-nel-browser/stima/prove.js`
-  (`stima-b1,stima-b2,stima-b3`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
+  (`stima-b1,stima-b2,stima-b3,stima-b4`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
 
 ## Come si gioca (4 dic 2026, chiesto dal proprietario tramite il Cervello: «costruisci direttamente»)
 1. **La stima segreta**: tutti la domanda, ognuno dà il suo NUMERO in segreto (45 s online; sullo stesso telefono ci si passa il telefono).
@@ -39,5 +39,19 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
 Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi
 entra alla domanda dopo con 0 punti (`prossimi`), chi guarda col link vede tutto senza scala (targhetta del core). Il proprietario prova
 da solo (`provaDaSolo` e `PROVA_PROP`). Niente Bot: il gioco sono le stime degli amici e le fiche sulle loro stime (deciso 4 dic 2026).
-Niente trofei per ora: la lista la manda il proprietario (proposta nel resoconto del 4 dic).
+I trofei: vedi «Il nome e i trofei» qui sotto.
 Prove: `window.__stimaDomande` (quante domande) e `window.__stimaForza` (quali, per testo) sul telefono di chi tiene la partita.
+
+## Il nome e i trofei (4 dic 2026, sera)
+- **«Indovina il Numero»** (il proprietario: «un nome banale e riconoscibile, tipo quiz»; scelto dal Cervello, nella famiglia di
+  «Indovina il prezzo» e «Indovina il Paese»; TMview «Contiene», 4 dic 2026: nessun marchio). Cambia solo quello che si legge: id, file e chiavi restano `stima`. «a Indovina il Numero» lo fa `cuore.aGioco`.
+- **I trofei** (i quattro proposti nel resoconto, approvati dal proprietario tramite il Cervello; 16 righe in `js/cuore/trofei.js`, `gioco: "stima"`):
+  🎯 Centro! (`centri`: la stima entro l'1%, 1/5/15/40) · 🪙 Scommettitore (`ficheGiuste`: fiche sulla stima più vicina, 5/25/100/300) ·
+  🦅 Occhio di Falco (`vittorie`, 1/5/20/50; il 🏆 della proposta è diventato 🦅: la coppa è già il segno delle vittorie in tante pagine) ·
+  👥 Ci Conosco Bene (`primiGruppo`: primo nelle domande su di voi, 1/5/20/50). Contano SOLO le partite finite con almeno 3 persone
+  (`statDellaFine`, mai le prove da solo del proprietario), si salvano a fine partita una volta sola (`salvaTrofei`: `trofeiSalvati[pid]`
+  e `ultimaPartitaTrofei`), mai per chi guarda né nelle prove. Online i conti li fa chi tiene la partita e li manda nella foto della fine
+  (`vm.stat`, `vm.pid`): ognuno salva i suoi; sullo stesso telefono si salva solo chi ha il nome del profilo. Finché il gioco è nascosto i
+  trofei non si vedono: le pagine dei trofei leggono `cuore.giochi`, che non ha i giochi nascosti (solo IL PAPPONE li vede).
+  Anche i totali per livello in cima alla pagina dei trofei (🥉 🥈 🥇 💎) contano solo i giochi che uno vede (`vedo` in
+  `js/cuore/trofei.js`, 4 dic 2026): prima contavano anche i trofei dei giochi nascosti. Prova stima-b4.

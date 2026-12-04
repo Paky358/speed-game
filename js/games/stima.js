@@ -1,5 +1,5 @@
 /* =========================================================
-   🎯 A Occhio e Croce (id «stima») — 🧰 creato il 4 dic 2026 con .agents/skills/nuovo-gioco/crea-gioco.js
+   🎯 Indovina il Numero (id «stima») — 🧰 creato il 4 dic 2026 con .agents/skills/nuovo-gioco/crea-gioco.js
    Il gioco delle stime: a ogni domanda tutti danno un NUMERO in segreto (la freccia sulla scala, la lente, ‹ ›),
    poi le stime in fila, ognuno punta 2 fiche sulla stima che crede più vicina, il numero vero sale con suspense:
    vince la stima più vicina (🎯 Centro! entro l'1%). Le domande sul gruppo («Che percentuale di noi…?»): vince chi
@@ -216,6 +216,7 @@
         tiene: IO, rip: H.rip, loc: LOC, n: H.n, gruppo: H.gruppo, qi: H.qi, mano: H.mano, presa: H.presa,
         resta: H.scad ? Math.max(0, Math.ceil((H.scad - Date.now()) / 1000)) : 0,
         q: q ? { k: q.k, id: q.id, c: q.c, d: q.d, u: q.u } : null,
+        stat: H.fase === "fine" ? H.statFine : null, pid: H.fase === "fine" ? H.pid : null,
         fattiS: H.fattiS, fattiF: H.fattiF,
         linea: H.passo === "fiche" || riv || (H.passo === "ripresa" && H.linea) ? H.linea : null,
         esito: riv ? H.esito : null, da: riv ? Date.now() - H.rivT : 0,
@@ -263,6 +264,7 @@
       if (H.fase !== "lobby" && !LOC) return;
       if (!LOC && presenti().length < MINIMO) return;
       H.fase = "gioco"; H.partita++; H.classifica = null; H.qi = 0;
+      H.stat = {}; H.statFine = null; H.pid = (H.codice || "loc") + "|" + H.partita + "|" + Date.now();
       if (+window.__stimaDomande) H.n = +window.__stimaDomande;   // (solo le prove: quante domande)
       H.players.forEach(function (p) { p.punti = 0; });
       H.lista = scegliDomande(H.n, H.gruppo); H.n = H.lista.length;
@@ -308,6 +310,7 @@
       H.players.forEach(function (p) { prima[p.id] = p.punti; });
       H.esito = q.k === "g" ? esitoGruppo(H.stime, H.players, doppia) : esitoVero(q, H.linea || [], H.fiche, doppia);
       H.esito.prima = prima;
+      contaTrofei(H.esito);
       H.players.forEach(function (p) { p.punti += H.esito.punti[p.id] || 0; });
       H.passo = "rivela"; H.rivT = Date.now(); H.mano = H.presa = null;
       H.scad = LOC ? 0 : Date.now() + ANIM + T_AVANTI * 1000;
@@ -343,10 +346,32 @@
         if (m.ok) bd(); else ricorda();
       }
     }
+    // i contatori dei trofei, domanda per domanda (chi tiene la partita): centri, fiche sulla stima vincente, primo nelle domande su di noi
+    function contaTrofei(es) {
+      H.stat = H.stat || {};
+      function piu(id, k, n) { if (!n) return; var s = H.stat[id] = H.stat[id] || {}; s[k] = (s[k] || 0) + n; }
+      if (es.k === "v") {
+        es.centro.forEach(function (id) { piu(id, "centri", 1); });
+        var vinte = es.vinti.map(function (i) { return (H.linea || [])[i] && H.linea[i].v; });
+        Object.keys(es.fiche || {}).forEach(function (id) { piu(id, "ficheGiuste", (es.fiche[id] || []).filter(function (v) { return vinte.indexOf(v) >= 0; }).length); });
+      } else (es.ord || []).forEach(function (o) { if (o.pos === 1) piu(o.id, "primiGruppo", 1); });
+    }
+    // a fine partita: i numeri di ognuno (solo se si è giocato in almeno 3: da soli o in due i trofei non valgono)
+    function statDellaFine() {
+      if (H.players.length < MIN) return null;
+      var out = {};
+      H.classifica.forEach(function (c) { var s = H.stat && H.stat[c.id] || {}; out[c.id] = { centri: s.centri || 0, ficheGiuste: s.ficheGiuste || 0, primiGruppo: s.primiGruppo || 0, vittorie: c.pos === 1 ? 1 : 0 }; });
+      return out;
+    }
     function fine() {
       if (H.fase !== "gioco") return;
       ferma();
       H.classifica = classificaDa(H.players);
+      H.statFine = statDellaFine();
+      if (LOC) {
+        var io = String(t.nomeProfilo() || "").trim().toLowerCase(), mio = H.players.filter(function (p) { return p.nome.trim().toLowerCase() === io; })[0];
+        if (mio && H.statFine) salvaTrofei(t, H.pid, H.statFine[mio.id]);
+      }
       if (LOC) { H.fase = "fine"; return t.fine(H.classifica.map(function (r) { return { nome: r.nome, pos: r.pos, punti: r.punti }; })); }
       H.fase = "fine"; bd();
       if (t.risultato) t.risultato(H.classifica.map(function (r) { return { nome: r.nome, pos: r.pos }; }));
@@ -429,6 +454,7 @@
       var kf = "fine|" + vm.partita;
       if (FIN && FIN.k === kf && FIN.t === t && document.body.contains(FIN.s)) return;
       FIN = { k: kf, t: t, s: finale(t, vm, cb) };
+      if (!t.guarda && vm.stat && vm.stat[cb.myId]) salvaTrofei(t, vm.pid, vm.stat[cb.myId]);
       return;
     }
     FIN = null;
@@ -940,6 +966,20 @@
       via: function () { I.morto = true; clearTimeout(I.fermoT); if (ro) try { ro.disconnect(); } catch (e) {} } };
   }
 
+  // 🏆 i trofei (js/cuore/trofei.js, gioco «stima»): ognuno salva i SUOI numeri a fine partita, una volta sola (anche se ricarica);
+  // mai chi guarda, mai la prova, mai le partite con meno di 3 persone (la foto della fine non ha i numeri)
+  var trofeiSalvati = {};
+  function salvaTrofei(t, pid, x) {
+    if (!pid || !x || trofeiSalvati[pid]) return;
+    trofeiSalvati[pid] = true;
+    if ((t.linkParams && (t.linkParams.prova || t.linkParams.guarda)) || (t.impostazioni && t.impostazioni.prova)) return;
+    if (!(window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo && SGNube.profilo() && SGNube.salvaProgressi)) return;
+    var s0 = SGNube.statGioco ? (SGNube.statGioco(ID) || {}) : {};
+    if (s0.ultimaPartitaTrofei === pid) return;
+    var incr = [["partite", 1]];
+    ["centri", "ficheGiuste", "primiGruppo", "vittorie"].forEach(function (k) { if (x[k] > 0) incr.push([k, x[k]]); });
+    try { SGNube.salvaProgressi(null, ID, incr, [], [["ultimaPartitaTrofei", pid]]); } catch (e) {}
+  }
   // medaglie per POSTO (come il core): 1° oro, 2° argento, 3° bronzo, poi «4°»; a pari merito lo stesso posto
   function medaglie(posti) { return posti.map(function (p) { return ["🥇", "🥈", "🥉"][p - 1] || p + "°"; }); }
   function finale(t, vm, cb) {
@@ -1078,7 +1118,7 @@
   }
 
   SG.registra({
-    id: ID, nome: "A Occhio e Croce", icona: "🎯", tema: "oro",
+    id: ID, nome: "Indovina il Numero", icona: "🎯", tema: "oro",
     descrizione: "Quanti gradini ha il Torrazzo di Cremona? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova anche da solo: sullo stesso telefono (minDi del core) e online (MINIMO)

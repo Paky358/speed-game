@@ -1,4 +1,4 @@
-/* Le domande di «A Occhio e Croce» (id stima). FATTO DA D:/SG-stima-prove/domande/fai-dati.js: non cambiarlo a mano,
+/* Le domande di «Indovina il Numero» (id stima). FATTO DA D:/SG-stima-prove/domande/fai-dati.js: non cambiarlo a mano,
    rifallo da lì. Ogni domanda vera ha DUE fonti d'accordo (scritte nel commento sotto). id = dal testo (memoria delle uscite). */
 window.SG_STIMA_DOMANDE = [
   { id: "8xtkrt", c: "cibo", d: "Quanti litri di vino contiene una bottiglia gigante chiamata Nabucodonosor?", r: 15, u: "litri", x: "Equivale a venti bottiglie normali da 75 cl." },
