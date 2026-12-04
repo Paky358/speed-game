@@ -4625,6 +4625,62 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
   text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:rgba(255,109,151,.45); cursor:pointer; }
 .schermata.modo-fissa .mg-come:active{ opacity:.7; }
 
+/* ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026, chat «🎮 Come giocate?»; il proprietario ha scelto la proposta A «copertina in alto»).
+   In alto la copertina intera del gioco (larga quanto lo schermo, sfumata in fondo) con dietro la sua luce sfocata (un'immagine
+   ferma: niente backdrop-filter), sopra il bordo il nome, le pillole e la frase; poi «Come giocate?», i riquadri dei modi (le
+   scritte di sempre della .modo-fissa, appena più bassi) col principale lampone pieno, e «🔑 Ho un codice · 📖 Come si gioca»
+   su una riga. Il volo dalla tessera: .pg-volo (la copertina che vola), .pg-fantasma (la schermata di prima che sfuma).
+   js/core.js vestiPagina, vola, tornaDallaPagina ---- */
+.schermata.pg{ position:relative; z-index:1; overflow:hidden; padding:0 0 calc(10px + env(safe-area-inset-bottom)); }
+.schermata.pg.pg-vola{ animation:none; }
+.schermata.pg > .testa{ position:absolute; z-index:6; top:10px; left:max(10px, env(safe-area-inset-left)); margin:0; }
+.schermata.pg > .testa > :not(.btn){ display:none; }
+.oro.schermata.pg > .testa > .btn{ width:44px; height:44px; min-height:0; padding:0 0 3px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,12,24,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); color:#fff; font:700 1.7rem/1 var(--o-tit); }
+.schermata.pg > .contenuto{ flex:0 1 auto; margin:auto 0; padding:8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); position:relative; z-index:2; }
+.pg[data-cat="festa"]{ --c:var(--n-festa); } .pg[data-cat="parole"]{ --c:var(--n-parole); } .pg[data-cat="sfida"]{ --c:var(--n-sfida); }
+.pg[data-cat="carte"]{ --c:var(--n-carte); } .pg[data-cat="mini"]{ --c:var(--n-mini); }
+/* la copertina e la sua luce */
+.pg-amb{ position:absolute; z-index:0; left:-40px; right:-40px; top:-40px; height:75%; pointer-events:none; transform-origin:50% 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent); mask-image:linear-gradient(180deg,#000 30%,transparent); }
+.pg-amb > img, .pg-amb > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(28px) saturate(1.4); opacity:.42; }
+.pg-hero{ position:relative; z-index:1; flex:1 2000 min(56.25vw, 337px); min-height:130px; max-height:min(78vw, 468px); overflow:hidden; }
+.pg-hero > img, .pg-hero > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+.pg-hero > img{ display:block; }
+.pg-segnaposto{ display:flex; align-items:center; justify-content:center; font-size:4.4rem; line-height:1;
+  background:radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--c, #ff9a4a) 55%, #1a1f3a), #12162e 70%); }
+.pg-luccica{ position:absolute; z-index:2; top:0; bottom:0; left:0; width:38%; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,210,.32), rgba(255,255,255,0)); }
+/* nome, pillole, frase */
+.pg-info{ position:relative; z-index:3; flex:0 0 auto; margin-top:-44px; padding:0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); display:flex; flex-direction:column; gap:8px; }
+.pg-nome{ margin:0; font:800 1.62rem/1.08 var(--o-tit); letter-spacing:-.01em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.65); }
+.pg-pillole{ display:flex; flex-wrap:wrap; gap:6px; }
+.pg-pil{ display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:99px; font-size:.84rem; font-weight:700; white-space:nowrap;
+  color:var(--o-testo); background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
+.pg-pil.cat{ color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+.pg-frase{ margin:0; font-size:.98rem; line-height:1.32; color:var(--o-tenue); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.pg-etich{ margin:2px 0 -2px; font-size:.9rem; font-weight:800; letter-spacing:.02em; color:var(--o-tenue); }   /* (niente maiuscole fatte dallo stile: le prove leggono «Come giocate?») */
+/* i riquadri: le scritte di sempre, appena più bassi; il principale lampone pieno (uno solo per schermata) */
+.schermata.pg .modo-scelta{ margin:0; padding:6px 0 0; gap:10px; }
+.schermata.pg .modo-grande{ min-height:84px; padding:10px 14px 10px 12px; }
+.oro.schermata.pg .modo-grande.primo{ background:var(--o-tasto); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 30px -10px rgba(224,34,90,.75); }
+.oro.schermata.pg .modo-grande.primo .mg-sotto{ color:rgba(255,255,255,.88); }
+.oro.schermata.pg .modo-grande.primo .mg-freccia, .oro.schermata.pg .modo-grande.primo .mg-ico, .oro.schermata.pg .modo-grande.primo .mg-ico *{ color:#fff; }
+/* «🔑 Ho un codice · 📖 Come si gioca» su una riga */
+.pg-link{ display:flex; align-items:center; justify-content:center; gap:2px 6px; flex-wrap:wrap; margin:4px 0 6px; }
+.schermata.pg .pg-link > .mg-come{ margin:0; padding:8px 8px; font-size:1.06rem; }
+.pg-codice{ min-height:var(--tocco, 52px); padding:8px 8px; background:transparent; border:0; font:inherit; font-size:1.06rem; font-weight:700; color:var(--o-tenue); cursor:pointer;
+  text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:rgba(166,172,200,.4); }
+.pg-codice:active{ opacity:.7; }
+/* il volo */
+.pg-volo{ position:fixed; z-index:50; left:0; top:0; overflow:hidden; transform-origin:0 0; will-change:transform; pointer-events:none; }
+.pg-volo > img{ display:block; will-change:transform; }
+.pg-volo > .pg-segnaposto{ will-change:transform; }
+.pg-fantasma{ position:fixed; top:0; bottom:0; z-index:0; overflow:hidden; pointer-events:none; will-change:transform, opacity; }
+.pg-fantasma.sopra{ z-index:40; }
+.pg-fantasma > .schermata{ animation:none; }
+
 /* ---- 📒 (27 nov 2026) l'album delle figurine della Mini Asta: le linguette «🏆 Trofei · 📒 Album» in cima ai Trofei e la riga
    «Il tuo album» nella prima schermata della Mini Asta (js/cuore/trofei.js); il resto dell'album lo disegna js/games/asta.js ---- */
 .alb-tab{display:flex;gap:6px;margin:0 0 12px}

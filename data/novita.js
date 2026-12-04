@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 523,
+    data: "4 dicembre 2026",
+    titolo: "Ogni gioco ha la sua pagina, con la copertina",
+    descrizione: [
+      "🎬 Tocca un gioco: la sua copertina si stacca dalla tessera e vola in alto, poi arrivano le scelte una dopo l'altra. Con ‹ torna al suo posto nella lista.",
+      "🖼️ In alto c'è la copertina del gioco, intera. Sotto trovi il nome, quanti si gioca, quanto dura una partita e una frase che dice cosa si fa.",
+      "👉 Il modo che hai usato l'ultima volta (o «Online») è il tasto colorato: un tocco e si parte.",
+      "🔑 «Ho un codice» adesso è una scritta accanto a «📖 Come si gioca»: c'è un riquadro in meno da scorrere."
+    ]
+  },
+  {
     v: 522,
     data: "4 dicembre 2026",
     titolo: "La prima schermata si apre e scorre più liscia, anche la prima volta",

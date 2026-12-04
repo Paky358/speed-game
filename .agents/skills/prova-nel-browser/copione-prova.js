@@ -1542,7 +1542,7 @@
       mg.forEach(function (t, k) { if (/Online con gli amici/.test(t)) iO = k; });
       if (iO < 0) no("in «Come giocate?» non c'è «Online con gli amici» (" + mg.join(" / ") + ")");
       if (!/Si apre la Sala: un codice per tutta la serata/.test(mg[iO])) no("sotto «Online con gli amici»: «" + mg[iO] + "»");
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«Online: ho un codice» non è subito sotto «Online» (" + mg.join(" / ") + ")");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca» (" + mg.join(" / ") + ")");   // (🎬 4 dic 2026: la pagina del gioco, una scritta e non un riquadro)
       if (mg.some(function (t) { return /apro io la stanza/.test(t); })) no("c'è ancora «Online: apro io la stanza»");
       var spia = spiaTesto(P, /Apri la stanza|Comincia per tutti|impostazioni/);
       var A = await (async function () { W.clicca(P, /Online con gli amici/, ".modo-grande"); var C = await W.aspetta(function () { return P.document.querySelector(".saletta-schermo") && codiceSaletta(P); }, 5000); return C; })();
@@ -1610,7 +1610,7 @@
       var tess = await W.aspetta(function () { return tessera(P, "Tris"); }, 5000); tess.click(); await W.dorme(200);
       var mg = modiVisti(P), iO = -1; mg.forEach(function (t, k) { if (/apro io la stanza/.test(t)) iO = k; });
       if (iO < 0 || mg.some(function (t) { return /Online con gli amici/.test(t); })) no("spento, «Come giocate?» dice: " + mg.join(" / "));
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«ho un codice» non è subito sotto «Online»");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca»");   // (🎬 4 dic 2026: una scritta, non un riquadro)
       W.clicca(P, /apro io/); await W.dorme(250);
       if (!/Apri la stanza/.test(T(P))) no("niente schermata delle impostazioni con «Apri la stanza» («" + T(P).slice(0, 60) + "»)");
       W.clicca(P, /Apri la stanza/);

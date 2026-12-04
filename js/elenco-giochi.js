@@ -81,6 +81,52 @@
   pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
 
+  // ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026): la frase corta e la durata di ogni gioco, sotto la copertina di «Come giocate?» ----
+  // Scritte a mano (non sono nelle SCHEDE: le schede le rifà il programma). La frase: una riga o due, cosa si fa, per chi gioca,
+  // mai nomi di giochi o marchi di altri. La durata: quanto dura di solito una partita («⏱ 15 min»). Un gioco senza riga qui
+  // mostra la sua descrizione e niente durata. Un gioco nuovo: aggiungi la sua riga.
+  SG.presenta({
+    timeline:        ["Metti ogni carta al suo posto nella storia: prima o dopo?", "15 min"],
+    asta:            ["Compra all'asta il tuo kit: poi il racconto dice chi ce la fa.", "20 min"],
+    astafanta:       ["Compra 5 calciatori veri all'asta, poi guardate la giornata insieme.", "30 min"],
+    nomicose:        ["Esce una lettera: riempi le categorie, poi votate quali valgono.", "15 min"],
+    impostore:       ["Tutti hanno la stessa parola, tranne uno: scoprite chi bluffa.", "10 min"],
+    sipero:          ["Costruisci la vita perfetta coi Bonus e rovina quella degli altri.", "20 min"],
+    scalinata:       ["Scegli in segreto quanti gradini salire: avanza solo chi è da solo.", "5 min"],
+    horto:           ["Frusta a ritmo e dosa l'energia: primo al traguardo.", "2 min"],
+    pendolo:         ["Lancia la palla e butta in acqua chi sta sulla trave.", "5 min"],
+    patata:          ["Di' una parola e passa la bomba prima che esploda.", "10 min"],
+    hockey:          ["Disco al neon: difendi la tua porta e segna in quella di fronte.", "3 min"],
+    tris:            ["Allinea tre simboli prima dell'altro.", "2 min"],
+    trisgigante:     ["Nove tris in uno: la tua mossa decide dove gioca l'altro.", "10 min"],
+    drop4:           ["Fai cadere le pedine e allinea quattro del tuo colore.", "5 min"],
+    navale:          ["Nascondi la flotta e affonda quella dell'altro.", "15 min"],
+    scopa:           ["Prendi le carte dal tavolo e fai scopa.", "15 min"],
+    scopa2v2:        ["La scopa in quattro: tu e il compagno contro due.", "20 min"],
+    scopone:         ["Lo scopone a coppie, scientifico o classico.", "25 min"],
+    blackjack:       ["Arriva a 21 senza sballare e batti il banco.", "10 min"],
+    poker:           ["Texas Hold'em o all'italiana, con le tue Speed Coins.", "20 min"],
+    ruota:           ["Gira la ruota, chiama le lettere e indovina la frase.", "25 min"],
+    ordine:          ["Il capo dà un indizio, la squadra trova le sue parole.", "20 min"],
+    scarabocchio:    ["Uno disegna, gli altri indovinano: più in fretta, più punti.", "15 min"],
+    taboo:           ["Spiega la parola senza dire quelle vietate.", "20 min"],
+    balla:           ["Inventa una balla credibile e scova la notizia vera.", "20 min"],
+    calciobiliardo:  ["Tira il disco come una fionda, colpisci la palla e fai gol.", "5 min"],
+    pallamatta:      ["Spara la pallina sui pioli e fai scoppiare gli arancioni.", "5 min"],
+    biliardo:        ["Mira col dito, dosa la forza e manda le palle in buca.", "10 min"],
+    garapesca:       ["Tutti nello stesso laghetto: vince chi pesca più chili.", "5 min"],
+    lunghezza:       ["Trova il bersaglio sulla scala: indovina cosa pensano gli amici.", "15 min"],
+    chidinoi:        ["A turno uno è sotto torchio: vince chi la pensa come gli amici.", "20 min"],
+    prezzo:          ["Quanto costa? Chi ci va più vicino vince, come in TV.", "25 min"],
+    unaparola:       ["Un indizio di una parola sola a testa: quelli uguali si cancellano.", "15 min"],
+    dadoveviene:     ["Da che paese viene questo piatto? Hai tre tentativi.", "10 min"],
+    memata:          ["Scrivi la battuta sul meme: vince chi fa ridere di più.", "15 min"],
+    muro:            ["Uno risponde, il compagno scommette le palline sul muro.", "20 min"],
+    pecoranera:      ["Scrivi la risposta più scontata: vince chi la pensa come il gregge.", "15 min"],
+    tombola:         ["Le cartelle sul telefono, il cartellone e la smorfia.", "30 min"],
+    arena:           ["24 sfidanti su un'isola: fate le coppie e guardate chi resta.", "10 min"]
+  });
+
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
   // La tessera la vedono solo questi account; gli altri entrano lo stesso se invitati (link, codice, Sala).
   // Sta qui e non nel gioco perché il codice del gioco arriva solo al primo tocco: prima la tessera si vedeva a tutti
