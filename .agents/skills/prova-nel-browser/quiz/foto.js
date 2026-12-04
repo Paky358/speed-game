@@ -213,7 +213,7 @@ async function turno() {
     await due("Ugo", "c2-ugo-entra-vota", true);
     for (const n of NOMI.concat(["Ugo"])) await vota(n, n === "Marco" ? 2 : 1);
     await finoA(v => v.passo === "argomento", 8000); await dorme(300);
-    scriviD("🎯 Marco → Paky specchio: " + ((await tira("Marco", "specchio", "Paky")) || "ok") + " · Luca → Paky tarlo: " + ((await tira("Luca", "tarlo", "Paky")) || "ok"));
+    scriviD("🎯 Marco → Paky specchio: " + ((await tira("Marco", "specchio", "IL PAPPONE")) || "ok") + " · Luca → Paky tarlo: " + ((await tira("Luca", "tarlo", "IL PAPPONE")) || "ok"));
     await due("Marco", "c2-argomento-marco-tira", true);
     await finoA(v => v.passo === "domanda" && v.dom, 10000); await dorme(900);
     await due("Paky", "c2-paky-specchio-tarlo");

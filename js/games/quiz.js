@@ -742,6 +742,8 @@
     })(i);
     v.fx = el("div", { class: "quiz-fx" });   // le bombe e il fumo: sopra a tutto
     [v.testa, v.colpi, v.q, v.riga, v.esito, v.tiri, v.risp, v.fx].forEach(function (n) { box.appendChild(n); });
+    // se lo schermo cambia misura a metà domanda (la barra del browser che sparisce, il telefono girato) si rimisura tutto
+    if (window.ResizeObserver) new ResizeObserver(function () { rimisura(ui); }).observe(box);
     return v;
   }
   function rosicchia(tx, seed, q) {   // 🐛 il tarlo: si mangia circa q delle lettere (mai la prima)
@@ -783,8 +785,8 @@
       });
       v.colpi.classList.toggle("on", miei.length > 0);
       if (miei.length) {
-        avviso(miei.length === 1 ? MALUS[miei[0].m].e + " " + nomeIn(vm, miei[0].da, cb.myId) + " ti ha tirato " + MALUS[miei[0].m].nome.toLowerCase() + "!" :
-          "Ti hanno colpito: " + miei.map(function (c) { return MALUS[c.m].e + " " + nomeIn(vm, c.da, cb.myId); }).join(" · "));
+        // (chi e cosa lo dicono già le etichette sopra la domanda: qui solo il colpo; niente emoji del telefono, 🪞 sui telefoni vecchi non c'è)
+        avviso(miei.length === 1 ? "💥 Ti hanno colpito!" : "💥 Ti hanno colpito " + miei.length + " volte!");
         suona("colpo"); vibra([60, 40, 60]);
       }
       // dopo una ricarica il mio telefono non sa quale avevo toccato: la risposta c'è già (e niente malus)
@@ -794,6 +796,7 @@
       requestAnimationFrame(function () {
         if (ui.D !== D) return;
         adattaDom(ui);
+        D.misW = v.box.clientWidth; D.misH = v.box.clientHeight;
         if (vm.passo === "domanda" && !ui.guardo && D.risposto == null) mettiEffetti(ui);
       });
     }
@@ -802,7 +805,24 @@
   function adattaDom(ui) {
     var b = ui.vDom.box; if (!b.classList.contains("on")) return;
     b.classList.remove("stretta", "strettissima");
-    if (b.scrollHeight > b.clientHeight + 1) { b.classList.add("stretta"); if (b.scrollHeight > b.clientHeight + 1) { b.classList.remove("stretta"); b.classList.add("strettissima"); } }
+    // (+4: il bordo del ghiaccio esce di 3 px dalle risposte, non conta)
+    if (b.scrollHeight > b.clientHeight + 4) { b.classList.add("stretta"); if (b.scrollHeight > b.clientHeight + 4) { b.classList.remove("stretta"); b.classList.add("strettissima"); } }
+  }
+  // lo schermo ha cambiato misura: le scritte si rifanno, la melma torna sopra domanda e risposte, le bombe restano dentro
+  function rimisura(ui) {
+    var D = ui.D, v = ui.vDom; if (!D || !v.box.classList.contains("on")) return;
+    var W = v.box.clientWidth, Hh = v.box.clientHeight;
+    if (!W || (D.misW === W && D.misH === Hh)) return;
+    D.misW = W; D.misH = Hh;
+    var m = D.melma && D.melma.c;
+    if (m) m.style.display = "none";
+    adattaDom(ui);
+    if (m) {
+      m.style.display = "";
+      var br = v.box.getBoundingClientRect(), qr = v.q.getBoundingClientRect(), rr = v.risp.getBoundingClientRect();
+      m.style.top = Math.round(qr.top - br.top) + "px"; m.style.height = Math.max(40, Math.round(rr.bottom - qr.top)) + "px";
+    }
+    if (D.bombe) { D.bombe.W = W; D.bombe.Hh = Hh; D.bombe.top = Math.max(0, v.q.offsetTop - 10); }
   }
   function mettiEffetti(ui) {
     var D = ui.D; if (!D) return;
