@@ -126,6 +126,7 @@ HN=$(impronta data/novita.js); cp data/novita.js "dist/novita.$HN.js"
   echo "<link rel=\"stylesheet\" href=\"stile.$HS.css\">"
   # 🌙 (30 nov 2026) il body nasce già Notte vivace (tema-oro): prima, finché il cuore non partiva, si vedeva il blu di SPeeD GAME con la trama
   echo '<body class="tema-oro">'
+  echo '<script>/* 🪶 (4 dic 2026) il carattere dell app comincia ad arrivare subito, mentre si scarica il resto: così la home nasce già col carattere giusto (js/core.js, aspettaCarattere) */try{document.fonts.load("1em \"SG Testo\"")}catch(e){}</script>'
   echo '<div id="app"></div>'
   # 🔎 (26 nov 2026) il testo per Google: chi apre l'app non lo vede (si nasconde prima di arrivare). Lo fa .agents/skills/pagine-google/fai-pagine.js
   if [ -e app/ingresso.html ]; then tr -d '\r' < app/ingresso.html; fi
@@ -135,12 +136,15 @@ HN=$(impronta data/novita.js); cp data/novita.js "dist/novita.$HN.js"
   # 📦 dove sta online ogni pezzo dei giochi (js/cuore/scarica.js lo scarica quando serve)
   echo "<script>window.SG_PEZZI_URL = {${PEZZI_URL%,}};</script>"
   echo '<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>'
-  echo '<script src="https://cdn.ably.com/lib/ably.min-2.js"></script>'
+  # (Ably, solo per Air Hockey online, la scarica js/net-ably.js quando serve: 4 dic 2026)
   echo '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>'
   echo '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>'
   echo '<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>'
   echo "<script src=\"cuore.$HC.js\"></script>"
-  echo "<script src=\"novita.$HN.js\"></script>"
+  # 🪶 (4 dic 2026) le novità non si scaricano all'apertura (oltre 400 KB, cambiano a ogni pubblicazione): la pagina sa solo il numero
+  # dell'ultima (per il pallino) e dove sta la lista, che il cuore scarica quando si apre la pagina delle novità
+  VN=$(grep -m1 -oE "v: *[0-9]+" data/novita.js | grep -oE "[0-9]+")
+  echo "<script>window.SG_NOVITA_V = ${VN:-0}; window.SG_NOVITA_URL = \"novita.$HN.js\";</script>"
   echo '<script>SG.avviaApp();</script>'
 } > "$OUT"
 rm -rf "$TMP"

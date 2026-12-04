@@ -56,12 +56,12 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="tema-oro">   <!-- 🌙 (30 nov 2026) già Notte vivace al primo disegno: prima, finché il cuore non partiva, si vedeva lo sfondo blu di SPeeD GAME con la trama a nido d api -->
+  <script>/* 🪶 (4 dic 2026) il carattere dell'app comincia ad arrivare subito, mentre si scarica il resto: così la home nasce già col carattere giusto (js/core.js, aspettaCarattere) */try{document.fonts.load("1em \"SG Testo\"")}catch(e){}</script>
   <div id="app"><!-- le schermate vengono disegnate qui --></div>
 
   <!-- Collegamento tra telefoni (modalità "ognuno dal suo telefono") -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>
-  <!-- Realtime a bassa latenza (Ably) — usato da Glow Hockey -->
-  <script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+  <!-- Realtime a bassa latenza (Ably), solo per Air Hockey online: la libreria la scarica js/net-ably.js quando serve (4 dic 2026) -->
   <!-- Profili e dati in cloud (Firebase) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

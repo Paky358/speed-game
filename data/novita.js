@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 522,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata si apre e scorre più liscia, anche la prima volta",
+    descrizione: [
+      "🪶 Quando apri l'app (anche la prima volta, o dopo un aggiornamento) si scarica meno roba e la prima schermata scorre più liscia, senza piccoli scatti.",
+      "✍️ Le scritte nascono già col carattere giusto: niente più lettere che cambiano forma un attimo dopo l'apertura.",
+      "🆕 Le novità si scaricano quando apri la loro pagina (per un attimo vedi «⏳ Arrivano le novità…»)."
+    ]
+  },
+  {
     v: 521,
     data: "4 dicembre 2026",
     titolo: "La prima schermata scorre più liscia",

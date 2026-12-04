@@ -253,7 +253,7 @@
     s.classList.add("con-menu");
     s.appendChild(el("nav", { class: "menu-sotto" }, [
       tab("giochi", "🎮 Giochi", schermataHome),
-      (window.SG_NOVITA || []).length ? tab("novita", "🆕 Novità", novitaLista, null, [ el("span", { text: "🆕 Novità" }), novitaTutteViste() ? null : el("span", { class: "pallino" }) ]) : null,
+      haNovita() ? tab("novita", "🆕 Novità", novitaLista, null, [ el("span", { text: "🆕 Novità" }), novitaTutteViste() ? null : el("span", { class: "pallino" }) ]) : null,
       tab("trofei", "🏆 Trofei", cuore.schermataSfide),
       tab("classifica", "👥 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "👥 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
@@ -322,6 +322,8 @@
     }
     // 🌙 la categoria (il suo colore e la targhetta sulla foto) e la foto per il bagliore sotto le scritte
     // (indirizzo intero: dentro una variabile del CSS un indirizzo corto si leggerebbe dalla cartella css/)
+    // ⚠️ (4 dic 2026, misurato) il bagliore prende la foto SUBITO: accenderlo quando arriva la foto della tessera (per scaricare meno
+    // all'apertura) faceva scattare lo scorrimento (ogni foto arrivata mentre si scorre faceva rifare gli strati di tutta la pagina)
     return el("button", { class: "tessera", "data-gioco": g.id, "data-cat": catDi(g) || "", style: conFoto ? "--img:url(" + new URL("carte/giochi/" + g.id + ".jpg", document.baseURI).href + ")" : null, onclick: onclick }, [
       icona,
       el("div", { class: "info" }, compatta ? [
@@ -794,7 +796,7 @@
             el("span", { class: "modifica", text: "cambia" })]
          : [el("span", { text: "👤" }), el("span", { text: "Crea il tuo profilo" })]);
     var rigaProfilo = el("div", { class: "home-profilo" }, [profiloChip]);
-    if ((window.SG_NOVITA || []).length) {
+    if (haNovita()) {
       var bNov = el("button", { class: "home-novita", onclick: function () { novitaLista(); } });   // dal menu: la lista semplice (la bacheca è in città)
       bNov.appendChild(el("span", { text: "🆕 Novità" }));
       if (!novitaTutteViste()) bNov.appendChild(el("span", { class: "pallino" }));
@@ -1324,7 +1326,33 @@
   var CHIAVE_NOVITA = "sg_novita_vista";
   function ultimaVersioneNovita() {
     var n = window.SG_NOVITA || [];
-    return n.length ? n[0].v : 0;
+    return n.length ? n[0].v : (+window.SG_NOVITA_V || 0);
+  }
+  // 🪶 (4 dic 2026) nella versione online le novità (oltre 400 KB, cambiano a ogni pubblicazione) non si scaricano più all'apertura:
+  // la pagina sa solo il numero dell'ultima (SG_NOVITA_V, per il pallino) e la lista arriva quando si apre la pagina delle novità
+  function haNovita() { return !!((window.SG_NOVITA || []).length || window.SG_NOVITA_V); }
+  var novitaInArrivo = null;
+  function caricaNovita(fatto) {   // fatto(true) = la lista c'è
+    if ((window.SG_NOVITA || []).length || !window.SG_NOVITA_URL) return fatto(!!(window.SG_NOVITA || []).length);
+    if (novitaInArrivo) return novitaInArrivo.push(fatto);
+    novitaInArrivo = [fatto];
+    var sc = document.createElement("script"); sc.src = window.SG_NOVITA_URL; sc.async = true;
+    var fine = function () { var l = novitaInArrivo || []; novitaInArrivo = null; if (sc.parentNode) sc.parentNode.removeChild(sc); l.forEach(function (f) { f(!!(window.SG_NOVITA || []).length); }); };
+    sc.onload = fine;
+    // (una versione nuova pubblicata mentre l'app era aperta: il file vecchio non c'è più, si ricarica la pagina come per i giochi)
+    sc.onerror = function () { if (cuore.ricaricaSeNuova) cuore.ricaricaSeNuova({ src: sc.src }); fine(); };
+    (document.head || document.documentElement).appendChild(sc);
+  }
+  // la pagina delle novità senza la lista: si apre subito con «⏳» e si riempie quando arriva (fn = la pagina da rifare)
+  function novitaInAttesa(s, fn) {
+    if ((window.SG_NOVITA || []).length || !window.SG_NOVITA_URL) return false;
+    var riga = el("p", { class: "novita-attesa", text: "⏳ Arrivano le novità…" });
+    s._contenuto.appendChild(riga);
+    caricaNovita(function (ok) {
+      if (!s.isConnected) return;
+      if (ok) fn(); else riga.textContent = "📶 Le novità non arrivano: controlla la rete e riprova";
+    });
+    return true;
   }
   function novitaTutteViste() {
     try { return Number(localStorage.getItem(CHIAVE_NOVITA)) >= ultimaVersioneNovita(); }
@@ -1352,9 +1380,10 @@
       }
       if (messe < tutte.length) s._contenuto.appendChild(el("button", { class: "btn btn-fantasma novita-altre", text: "📜 Le novità più vecchie", onclick: function () { altre(25); } }));
     }
-    altre(25);
+    var aspetta = novitaInAttesa(s, novitaLista);   // (la versione online: la lista arriva adesso, poi la pagina si rifà)
+    if (!aspetta) altre(25);
     s._piede.appendChild(el("button", { class: "btn btn-primario", text: "Ho capito", onclick: tornaHome }));
-    segnaNovitaViste();   // aperto = visto
+    if (!aspetta) segnaNovitaViste();   // aperto = visto (quando la lista c'è: se no i «NUOVO» sparirebbero prima di vederli)
     mostra(s);
   }
   function cittaSfocata(src) {   // la città sfocata, fatta una volta sola: rimpicciolita e ringrandita (niente filtri da ricalcolare mentre si anima)
@@ -1365,6 +1394,9 @@
     return b;
   }
   function schermataNovita() {   // le novità si leggono sulla bacheca della piazza, da vicino, con la città sfocata dietro
+    if (!(window.SG_NOVITA || []).length && window.SG_NOVITA_URL) {   // 🪶 (la versione online: prima arriva la lista)
+      var args = arguments; return caricaNovita(function (ok) { if (ok) schermataNovita.apply(null, args); else pillola("novita", "📶 Le novità non arrivano: controlla la rete", "blu", 3000); });
+    }
     var f = cuore.fotoCitta && Date.now() - cuore.fotoCitta.t < 8000 ? cuore.fotoCitta : null; cuore.fotoCitta = null;
     var fase = window.SGCitta ? SGCitta.fase(new Date()) : "giorno", visto = 0;
     try { visto = Number(localStorage.getItem(CHIAVE_NOVITA)) || 0; } catch (e) {}
@@ -2476,6 +2508,23 @@
     }, true);
   })();
 
+  // 🪶 (4 dic 2026) la home si disegna una volta sola, già col carattere dell'app («SG Testo», dentro lo stile). Prima si disegnava
+  // col carattere di riserva e, quando arrivava il nostro (un attimo dopo), il telefono rifaceva tutti i calcoli del testo
+  // (e le scritte cambiavano forma sotto gli occhi). Si aspetta il carattere al massimo 0,4 s, una volta sola all'apertura.
+  var carattereAtteso = false;
+  function aspettaCarattere(fn, self, args) {
+    if (carattereAtteso) return false;
+    carattereAtteso = true;
+    try {
+      var F = document.fonts, FONT = '1em "SG Testo"';
+      if (!F || !F.load || !F.check || F.check(FONT)) return false;
+      var fatto = false, via = function () { if (fatto) return; fatto = true; fn.apply(self, args); };
+      F.load(FONT).then(via, via);
+      setTimeout(via, 400);
+      return true;
+    } catch (e) { return false; }
+  }
+
   window.SG = {
     registra: function (gioco) { if (cuore.unisciScheda && cuore.unisciScheda(gioco)) return; giochiReg.push(gioco); ordinaGiochi(); },   // (va al suo posto nell'ordine del proprietario: se non c'è, in fondo. 📦 Il gioco che arriva dopo la sua scheda si copia dentro la scheda: js/cuore/scarica.js)
     audioCtx: audioCtx,
@@ -2483,7 +2532,8 @@
     // 🤖 i bot fissi, uguali in tutti i giochi: { id, nome, omino, frase, livello: "facile"|"medio"|"difficile", bot: true }
     // prendi(n, { livello, escludi: [nomi o id], caso }) = n bot diversi (stessi nello stesso ordine, se no a sorte con caso: true)
     bot: { tutti: function () { return cuore.botTutti().map(cuore.copiaBot); }, prendi: function (n, o) { return cuore.botPrendi(n, o); }, daId: function (id) { return cuore.botDaId(id); }, livelli: BOT_LIVELLI.slice() },
-    avviaApp: function () {
+    avviaApp: function avviaAppVero() {
+      if (aspettaCarattere(avviaAppVero, this, arguments)) return;   // 🪶 prima il carattere dell'app (vedi aspettaCarattere)
       if (window.SGTrasloco && SGTrasloco.inCorso()) return;   // 🏠📦 arrivano le cose del trasloco: la pagina si riapre da sola
       ordineAttivo = ordineSalvato(); ordinaGiochi();   // 🧩 l'ordine dei giochi visto l'ultima volta (subito: la home non salta)
       // 🙈 i giochi nascosti dipendono da chi è entrato (IL PAPPONE li può vedere): quando arriva o cambia il profilo si rifà la lista,
