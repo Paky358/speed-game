@@ -79,7 +79,7 @@ async function turno() {
     fs.writeFileSync(DIARIO, "Tombola · " + new Date().toISOString() + "\n");
     const vm = () => ev(() => COPIONE.aiuti.vm(window.__C) || {});
     const finoA = async (cond, ms) => { const t = Date.now() + (ms || 60000); while (Date.now() < t) { const v = await vm(); if (cond(v)) return v; await dorme(150); } return null; };
-    const PR = { ms: 1600, scuoti: 1100 };
+    const PR = { ms: 1600, scuoti: 1100, chiama: 2600 };
     await ev(p => (async () => { const Z = await TB.stanza(["Giulia", "Luca", "Marco"], { fermo: true, nc: { Paky: 2, Giulia: 6, Luca: 1, Marco: 3 }, prova: p }); window.__C = Z.C; })(), PR);
     await dorme(1200);
     await due("Paky", "saletta-host");
@@ -96,6 +96,19 @@ async function turno() {
     await ev(() => window.clicca(window.finestra("Giulia"), /Tabellone/)); await dorme(400);
     await due("Giulia", "tabellone");
     await ev(() => window.clicca(window.finestra("Giulia"), /Cartelle/));
+    // chi chiama a voce: il suo telefono (numero e smorfia in grande, «Detto!») e quello di un altro (aspetta)
+    const vc = await finoA(v => v.chiama && (v.detto || 0) < v.chiama.n, 30000);
+    if (vc) {
+      const chi = (vc.players.filter(p => p.id === vc.chiama.id)[0] || {}).nome, tel = chi === "IL PAPPONE" ? "Paky" : chi;
+      const altro = ["Giulia", "Luca", "Marco", "Paky"].filter(n => n !== tel)[0];
+      await dorme(PR.scuoti + 150);
+      await scatta(tel, PRE + "chiama-chi-dice-il-numero-412x915", 412, 915);
+      await scatta(altro, PRE + "chiama-gli-altri-aspettano-360x640", 360, 640);
+    }
+    // sbirciare le cartelle degli amici
+    await ev(() => { const b = window.finestra("Giulia").document.querySelector(".tb-vicino"); if (b) b.click(); }); await dorme(500);
+    await due("Giulia", "sbircia-amici");
+    await ev(() => { const x = window.finestra("Giulia").document.querySelector(".tb-spia .tb-esci"); if (x) x.click(); });
     // arrivano Tom (tardi) e Dina (guarda col link)
     const C = await ev(() => window.__C);
     await ev(([c, p]) => window.apriTel("Tom", { hash: "gioco=tombola&stanza=" + c, x: 1500, prima: TB.prima(p) }), [C, PR]);

@@ -26,6 +26,8 @@
   var COSTO = 10;                     // castagne per cartella
   var SCUOTI = PROVA.scuoti != null ? PROVA.scuoti : 1100;   // ms del panariello prima che si veda il numero
   var RITMI = { mano: 0, lento: 9000, normale: 6000, veloce: 4000 };
+  var T_CHIAMA = PROVA.chiama != null ? PROVA.chiama : 5000;   // chi chiama ha al massimo 5 s per dirlo a voce (poi il numero esce per tutti)
+  var AUTOSEGNA = PROVA.autosegna || 8000;   // se ti dimentichi di segnare un tuo numero, dopo 8 s si segna da solo
   var T_MANO = PROVA.mano || 20;      // a mano: se chi estrae si distrae, dopo 20 s il numero esce da solo (nessuna schermata ferma)
   var PAUSA_PREMIO = 2600;            // dopo un premio un attimo in più, per la festa
   var PREMI = ["ambo", "terno", "quaterna", "cinquina", "tombola", "tombolino"];
@@ -45,8 +47,18 @@
   function mescola(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function vibra(p) { try { if (navigator.vibrate) navigator.vibrate(p || 25); } catch (e) {} }
   function setTx(n, s) { if (n && n.textContent !== s) n.textContent = s; }
+  // «il 47», ma «l'89», «l'8», «l'11», «l'1»
+  function art(x) { return x === 1 || x === 8 || x === 11 || (x >= 80 && x <= 89) ? "l'" + x : "il " + x; }
   function elenco(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
-  function smorfia(n) { var a = window.SG_TOMBOLA_SMORFIA; return a && a[n] ? a[n] : null; }
+  // le smorfie (data/tombola-smorfia-*.js): [{ id, nome, icona, vera, nota, n: [null, [testo, sotto], …] }]. La napoletana vera
+  // di partenza; poi le altre tradizioni vere (se ci sono) e quelle scritte da noi. "no" = niente smorfia
+  function smorfie() {
+    var l = (window.SG_TOMBOLA_SMORFIE || []).filter(function (x) { return x && x.id && x.n && x.n.length >= 91; });
+    return l.sort(function (a, b) { return (a.id === "napoletana" ? 0 : a.vera ? 1 : 2) - (b.id === "napoletana" ? 0 : b.vera ? 1 : 2); });
+  }
+  function catSmorfia(id) { if (id === "no" || id === false) return null; var l = smorfie(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return l[0] || null; }
+  function smorfia(cat, n) { var c = catSmorfia(cat); var e = c && c.n[n]; return e ? { t: e[0], s: e[1], vera: !!c.vera } : null; }
+  function idSmorfia(v) { if (v === false || v === "no") return "no"; if (v === true || !v) return "napoletana"; return String(v); }
 
   // =========================================================
   //  I SUONI: il panariello (il sacchetto che si scuote), il numero, i premi. Tutti fatti al momento.
@@ -232,15 +244,16 @@
     var IO = t.mioId || "host";
     var PROVA_PROP = String(nomeHost).trim().toUpperCase() === "IL PAPPONE";
     var MINIMO = PROVA_PROP ? 1 : MIN, VIVI = 1;
-    function regole(im) { im = im || {}; return { ritmo: RITMI.hasOwnProperty(im.ritmo) ? im.ritmo : "normale", segna: im.segna === "solo" ? "solo" : "dito", tombolino: im.tombolino !== false, smorfia: im.smorfia !== false }; }
+    function regole(im) { im = im || {}; return { ritmo: RITMI.hasOwnProperty(im.ritmo) ? im.ritmo : "normale", segna: im.segna === "solo" ? "solo" : "dito", tombolino: im.tombolino !== false, smorfia: idSmorfia(im.smorfia), chiama: im.chiama === "no" || im.chiama === "host" ? im.chiama : "turno" }; }
     var H = { fase: "lobby", codice: "…", pronta: false, partita: 0, rip: 0, imp: regole(imp), mazzo: [], estr: [], premi: [], piatto: 0,
-      pausa: false, prossimo: 0, classifica: null, fineAlle: 0,
+      pausa: false, prossimo: 0, classifica: null, fineAlle: 0, chiama: null, detto: 0, giro: [], vintiOra: 0,
       players: [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), nc: 2, saldo: 0 }], guarda: [] };
     var carte = {};   // id → [cartelle]: il vice le ha nella copia (non sono segrete, ma vanno solo a chi le gioca)
     var to = null;
     var R = t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), attesi = [];
     if (riprendo) {
-      H = R.stato; H.pronta = false; H.rip = (H.rip || 0) + 1; H.guarda = H.guarda || [];
+      H = R.stato; H.pronta = false; H.rip = (H.rip || 0) + 1; H.guarda = H.guarda || []; H.giro = H.giro || [];
+      if (H.estr && H.detto < H.estr.length) H.detto = H.estr.length;   // (il numero che si stava chiamando: dopo la ripresa lo vedono tutti)
       carte = H.carte || {}; delete H.carte;
       H.players.forEach(function (p) {
         if (p.id !== IO && !p.via && p.id !== (R.daRiserva && R.vecchioHost)) attesi.push(p.id);
@@ -294,6 +307,7 @@
         var q = pById(id);
         if (!q) return;
         if (m.t === "nc" && H.fase === "lobby") { q.nc = Math.max(1, Math.min(6, +m.n || 1)); bd(); }
+        else if (m.t === "detto" && H.chiama && H.chiama.id === id) dichiara(+m.n);
       }
     }, { ripresa: riprendo });
     if (!rete) return senzaRete(t);
@@ -306,8 +320,13 @@
         // i secondi che mancano (non l'ora): il prossimo numero, a mano
         resta: H.fase === "gioco" && H.prossimo ? Math.max(0, Math.ceil((H.prossimo - adesso) / 1000)) : 0,
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, nc: p.nc, saldo: p.saldo, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : piccolo(p.omino) }; }),
+        // chi chiama a voce il numero appena uscito (gli altri lo vedono quando l'ha detto: detto = quanti numeri vedono tutti)
+        chiama: H.fase === "gioco" ? H.chiama : null, detto: H.fase === "lobby" ? 0 : H.detto,
+        // le cartelle di tutti (non sono segrete: alla tombola vera si vedono sul tavolo), per «🔥 Chi è vicino» e per sbirciare
+        carte: H.fase === "lobby" ? null : corte(),
         guarda: H.guarda };
     }
+    function corte() { var o = {}; Object.keys(carte).forEach(function (id) { o[id] = carte[id].map(function (c) { return c.join(","); }); }); return o; }
     function privato(id, m) {
       if (id === IO) { cbHost.cart = { k: m.k, c: m.c }; return; }
       m.to = id; rete.inviaVeloce(m);
@@ -326,7 +345,7 @@
     function comincia() {
       if (H.fase !== "lobby" || presenti().length < MINIMO) return;
       H.players = presenti();
-      H.fase = "gioco"; H.partita++; H.classifica = null; H.estr = []; H.pausa = false; H.respiro = 0;
+      H.fase = "gioco"; H.partita++; H.classifica = null; H.estr = []; H.pausa = false; H.respiro = 0; H.chiama = null; H.detto = 0; H.giro = [];
       H.mazzo = mescola(colonna(0).concat(colonna(1), colonna(2), colonna(3), colonna(4), colonna(5), colonna(6), colonna(7), colonna(8)));
       carte = {}; H.piatto = 0;
       H.players.forEach(function (p) { p.nc = Math.max(1, Math.min(6, p.nc || 1)); carte[p.id] = cartellePer(p.nc); p.saldo = -p.nc * COSTO; H.piatto += p.nc * COSTO; });
@@ -346,30 +365,70 @@
       H.prossimo = 0;
       to = setTimeout(estrai, ms != null ? ms : r);
     }
+    // chi chiama il prossimo numero: sempre chi tiene la partita, oppure a turno (mai la stessa persona finché non hanno
+    // chiamato tutti, poi il giro ricomincia mescolato; chi è uscito salta il turno)
+    function chiChiama() {
+      var m = H.imp.chiama;
+      if (m === "host") return IO;
+      if (m !== "turno") return null;
+      var vivi = presenti().filter(function (p) { return !p.forse; }).map(function (p) { return p.id; });
+      if (!vivi.length) return null;
+      for (var g = 0; g < 2; g++) {
+        while (H.giro.length) { var id = H.giro.shift(); if (vivi.indexOf(id) >= 0) return id; }
+        var ultimo = H.chiama && H.chiama.id;
+        H.giro = mescola(vivi);
+        // (il primo del giro nuovo non è chi ha chiamato per ultimo)
+        if (H.giro.length > 1 && H.giro[0] === ultimo) { H.giro.push(H.giro.shift()); }
+      }
+      return null;
+    }
     function estrai() {
       ferma();
       if (H.fase !== "gioco" || !H.mazzo.length) return;
+      if (H.chiama && H.detto < H.estr.length) return;   // (si sta ancora chiamando il numero di prima)
       var x = H.mazzo.shift();
       H.estr.push(x);
       var vinti = controllaPremi(H.premi, carte, H.estr, x);
       vinti.forEach(function (p) { var pt = parti(p); Object.keys(pt).forEach(function (id) { var q = pById(id); if (q) q.saldo += pt[id]; }); });
+      H.vintiOra = vinti.length;
       if (t.aCheSiamo) t.aCheSiamo("Estratti " + H.estr.length + " su 90");
+      var chi = chiChiama();
+      H.chiama = chi ? { id: chi, n: H.estr.length } : null;
+      if (chi) {
+        // il numero esce PRIMA sul telefono di chi chiama: lo dice a voce, tocca «Detto!» (o passa il tempo) e lo vedono tutti
+        H.detto = H.estr.length - 1;
+        bd();
+        to = setTimeout(function () { dichiara(H.estr.length); }, SCUOTI + T_CHIAMA);
+        return;
+      }
+      H.detto = H.estr.length;
+      dopoUscita(false);
+    }
+    function dichiara(n) {
+      if (H.fase !== "gioco" || !H.chiama || n !== H.estr.length || H.detto >= n) return;
+      ferma(); H.detto = n;
+      dopoUscita(true);
+    }
+    // il numero lo vedono tutti: la festa, poi il prossimo (o la classifica)
+    function dopoUscita(chiamato) {
+      var vinti = H.vintiOra;
+      var scuoti = chiamato ? 0 : SCUOTI;
       if (finito(H.premi) || !H.mazzo.length) {
         // l'ultimo premio: si vede la festa, poi la classifica
-        H.fineAlle = Date.now() + SCUOTI + 4200;
+        H.fineAlle = Date.now() + scuoti + 4200;
         bd();
-        to = setTimeout(fine, SCUOTI + 4200);
+        to = setTimeout(fine, scuoti + 4200);
         return;
       }
       var r = PROVA.ms || RITMI[H.imp.ritmo];
       bd();
-      programma((r || 0) + SCUOTI + (vinti.length ? PAUSA_PREMIO : 0) - (r ? 0 : SCUOTI));
-      if (!r) { H.prossimo = Date.now() + SCUOTI + (vinti.length ? PAUSA_PREMIO : 0) + T_MANO * 1000; bd(); }
+      programma((r || 0) + scuoti + (vinti ? PAUSA_PREMIO : 0) - (r ? 0 : scuoti));
+      if (!r) { H.prossimo = Date.now() + scuoti + (vinti ? PAUSA_PREMIO : 0) + T_MANO * 1000; bd(); }
     }
     // a mano: il tasto di chi estrae (non prima che il numero di prima si sia visto)
     var ultimoTocco = 0;
     function estraiAMano() {
-      if (H.fase !== "gioco" || H.pausa) return;
+      if (H.fase !== "gioco" || H.pausa || (H.chiama && H.detto < H.estr.length)) return;
       if (Date.now() - ultimoTocco < SCUOTI + 300) return;
       ultimoTocco = Date.now(); estrai();
     }
@@ -413,6 +472,7 @@
     }
 
     var cbHost = { sonoHost: true, myId: IO, cart: null, minimo: MINIMO, onComincia: comincia, onNuova: nuova, onEstrai: estraiAMano, onPausa: pausa,
+      onDetto: function (n) { if (H.chiama && H.chiama.id === IO) dichiara(n); },
       onCartelle: function (n) { var p = pById(IO); if (p && H.fase === "lobby") { p.nc = Math.max(1, Math.min(6, n)); bd(); } },
       onEsci: function () {
         function via() { ferma(); t.ricorda(null); rete.chiudi(); t.esci(); }
@@ -432,6 +492,7 @@
     function manda(m) { if (S.rete) S.rete.invia(m); }
     var cb = { sonoHost: false, myId: null, cart: null,
       onCartelle: function (n) { manda({ t: "nc", n: n }); },
+      onDetto: function (n) { manda({ t: "detto", n: n }); },
       onEsci: function () {
         function via() { if (S.rete) S.rete.chiudi(); t.esci(); }
         if (t.guarda) return t.conferma("Smetti di guardare?", null, "Esci", via);
@@ -521,18 +582,33 @@
   function fermaTimer(ui) { (ui.timer || []).forEach(function (x) { clearTimeout(x); clearInterval(x); }); ui.timer = []; }
   function nomeDi(vm, id, cb) { var p = null; (vm.players || []).forEach(function (x) { if (x.id === id) p = x; }); return !p ? "Qualcuno" : id === cb.myId ? "Tu" : p.nome; }
 
-  // ---- i pezzi comuni (online e cartellone): la pallina col numero, il tabellone 1-90, una cartella ----
+  // quanti numeri vede questo telefono: chi chiama vede subito l'ultimo, gli altri quando l'ha detto (vm.detto)
+  function visibili(vm, cb) {
+    var n = (vm.estr || []).length;
+    if (vm.chiama && vm.chiama.n === n && (vm.detto || 0) < n && cb.myId !== vm.chiama.id) return n - 1;
+    return n;
+  }
+  function staChiamando(vm, cb) { var n = (vm.estr || []).length; return !!(vm.chiama && vm.chiama.n === n && (vm.detto || 0) < n && cb.myId === vm.chiama.id); }
+  // le cartelle dalla foto (stringhe «3,0,21,…») o dal messaggio privato
+  function leggiCarte(l) { return (l || []).map(function (s) { return String(s).split(",").map(function (x) { return +x || 0; }); }); }
+  function mieCarte(vm, cb) { if (cb.cart && cb.cart.c && cb.cart.k === vm.partita) return cb.cart.c; return vm.carte && vm.carte[cb.myId] ? leggiCarte(vm.carte[cb.myId]) : null; }
+
+  // ---- i pezzi comuni (online e cartellone): la pallina col numero e la smorfia, il tabellone 1-90, una cartella ----
   function pallina(el) {
-    var num = el("b", { class: "tb-num" }), sm = el("div", { class: "tb-sm" }), sms = el("div", { class: "tb-sms" });
-    var box = el("div", { class: "tb-palco" }, [el("div", { class: "tb-ball" }, [el("span", { class: "tb-ball-luce" }), num]), el("div", { class: "tb-palco-tx" }, [sm, sms])]);
-    return { box: box, num: num, sm: sm, sms: sms, n: null,
-      // il panariello che si scuote, poi il numero (ms = quanto manca all'uscita)
-      scuoti: function (ms) { box.classList.remove("esce"); box.classList.add("scuote"); setTx(num, ""); setTx(sm, "🧺 Si scuote il panariello…"); setTx(sms, ""); },
-      mostra: function (x, conSmorfia, festa) {
+    var num = el("b", { class: "tb-num" }), sm = el("div", { class: "tb-sm" }), smt = el("div", { class: "tb-smt" }), sms = el("div", { class: "tb-sms" });
+    var box = el("div", { class: "tb-palco" }, [el("div", { class: "tb-ball" }, [el("span", { class: "tb-ball-luce" }), num]), el("div", { class: "tb-palco-tx" }, [sm, smt, sms])]);
+    return { box: box, num: num, sm: sm, smt: smt, sms: sms, n: null,
+      // il panariello che si scuote (testo: «🗣️ Luca chiama il numero…» mentre un altro lo sta dicendo)
+      scuoti: function (testo) { box.classList.remove("esce"); box.classList.add("scuote"); setTx(num, ""); setTx(sm, testo || "🧺 Si scuote il panariello…"); setTx(smt, ""); setTx(sms, ""); },
+      mostra: function (x, cat, festa, chiamo) {
         box.classList.remove("scuote"); box.classList.remove("esce"); void box.offsetWidth; if (festa !== false) box.classList.add("esce");
+        box.classList.toggle("chiamo", !!chiamo);
         setTx(num, x ? String(x) : "");
-        var f = x && conSmorfia ? smorfia(x) : null;
-        setTx(sm, x ? "È uscito… il " + x + "!" : "Si comincia!"); setTx(sms, f ? f.s + " · " + f.f : "");
+        var f = x ? smorfia(cat, x) : null;
+        setTx(sm, x ? (chiamo ? "🗣️ Dillo a voce: " + art(x) + "!" : "È uscito… " + art(x) + "!") : "Si comincia!");
+        setTx(smt, f ? (f.vera ? "«" + f.t + "»" : f.t) : "");
+        setTx(sms, f ? f.s : "");
+        box.classList.toggle("con-smorfia", !!f);
       } };
   }
   function tabellone(el) {
@@ -550,12 +626,12 @@
       var l = estr[estr.length - 1]; if (l) celle[l].classList.add("ult");
     } };
   }
-  // una cartella da toccare: 27 caselle (0 = vuota), coi segni
+  // una cartella: 27 caselle (0 = vuota); onTocca null = solo da guardare (le cartelle degli amici)
   function cartella(el, cell, ci, onTocca) {
-    var g = el("div", { class: "tb-cart" }), celle = [];
+    var g = el("div", { class: "tb-cart" + (onTocca ? "" : " sola") }), celle = [];
     cell.forEach(function (n, i) {
       var d = el("div", { class: "tb-cc" + (n ? "" : " vuota"), text: n ? String(n) : "" });
-      if (n) d.onclick = function () { onTocca(n, ci, d); };
+      if (n && onTocca) d.onclick = function () { onTocca(n, ci, d); };
       celle.push(d); g.appendChild(d);
     });
     return { box: g, celle: celle, cell: cell };
@@ -564,7 +640,7 @@
   function creaSchermo(t, cb) {
     stile();
     var el = t.el, s = t.schermata({}); s.classList.add("tb-piena");
-    var ui = { t: t, s: s, cb: cb, timer: [], k: null, kCart: null, nVisti: -1, premiVisti: {}, segni: {}, chiaveSegni: null, tabAperto: false };
+    var ui = { t: t, s: s, cb: cb, timer: [], k: null, kCart: null, nVisti: -1, premiVisti: {}, segni: {}, quando: {}, chiaveSegni: null, tabAperto: false, spio: null };
     var esci = el("button", { class: "tb-esci", "aria-label": "Esci", text: "‹", onclick: cb.onEsci });
     ui.info = el("div", { class: "tb-info" });
     ui.btTab = el("button", { class: "tb-mini", text: "🔢 Tabellone", onclick: function () { ui.tabAperto = !ui.tabAperto; ui.wrap.classList.toggle("tab-su", ui.tabAperto); setTx(ui.btTab, ui.tabAperto ? "🎟️ Cartelle" : "🔢 Tabellone"); adatta(ui); } });
@@ -572,22 +648,24 @@
     ui.pal = pallina(el);
     ui.ultimi = el("div", { class: "tb-ultimi" });
     ui.premi = el("div", { class: "tb-premi" });
+    // «🔥 Chi è vicino»: chi sta per fare il prossimo premio; si tocca per sbirciare le cartelle degli amici
+    ui.vicino = el("button", { class: "tb-vicino", onclick: function () { apriSpia(ui, null); } });
     ui.cartBox = el("div", { class: "tb-carte" });
     ui.tab = tabellone(el);
     ui.tabBox = el("div", { class: "tb-tabbox" }, [ui.tab.box]);
     ui.mezzo = el("div", { class: "tb-mezzo" }, [ui.cartBox, ui.tabBox]);
     ui.piede = el("div", { class: "tb-piede" });
     ui.festa = el("div", { class: "tb-festa" });
+    ui.spia = el("div", { class: "tb-spia" });
     ui.targa = !!t.guarda && !t.eliminazione;
     ui.wrap = el("div", { class: "tb-scena" + (ui.targa ? " tb-con-targa" : "") }, [
       el("div", { class: "tb-barra" }, [esci, ui.info, ui.btTab, ui.btPausa]),
       el("div", { class: "tb-alto" }, [ui.pal.box, ui.ultimi]),
-      ui.premi, ui.mezzo, ui.piede, ui.festa ]);
+      ui.premi, ui.vicino, ui.mezzo, ui.piede, ui.festa, ui.spia ]);
     s._contenuto.appendChild(ui.wrap);
     t.mostra(s);
-    var ro = function () { adatta(ui); };
-    window.addEventListener("resize", ro); ui.timer.push({ fermo: true });
-    ui.togli = function () { window.removeEventListener("resize", ro); };
+    var ro = function () { if (!document.body.contains(s)) { window.removeEventListener("resize", ro); return; } adatta(ui); };
+    window.addEventListener("resize", ro);
     return ui;
   }
   // i segni sulle cartelle: su questo telefono (si ricordano se si ricarica)
@@ -596,18 +674,22 @@
     var el = ui.t.el, im = vm.imp || {}, io = null;
     vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
     ui.guardo = !io;
-    var n = (vm.estr || []).length, ult = vm.estr[n - 1];
+    ui.vm = vm;
+    var tot = (vm.estr || []).length, n = visibili(vm, cb), ult = vm.estr[n - 1];
+    var chiamo = staChiamando(vm, cb), aspetto = tot > n;
     setTx(ui.info, (ui.guardo ? "👀 Guardi · " : "") + n + "/90 · 🌰 " + fmtN(vm.piatto));
     ui.btPausa.style.display = cb.sonoHost ? "" : "none";
     setTx(ui.btPausa, vm.pausa ? "▶" : "⏸");
-    // le cartelle (quando arrivano o cambia la partita)
-    var kc = vm.partita + "|" + (cb.cart ? JSON.stringify(cb.cart.c).length + "|" + cb.cart.k : "-");
+    // le mie cartelle (quando arrivano o cambia la partita)
+    var mie = ui.guardo ? null : mieCarte(vm, cb);
+    var kc = vm.partita + "|" + (mie ? JSON.stringify(mie) : "-");
     if (kc !== ui.kCart) {
       ui.kCart = kc; svuota(ui.cartBox); ui.carte = [];
       var ks = chiaveSegni(vm);
-      if (ui.chiaveSegni !== ks) { ui.chiaveSegni = ks; ui.segni = leggi(ks) || {}; }
-      if (cb.cart && cb.cart.c && !ui.guardo) {
-        cb.cart.c.forEach(function (cell, ci) {
+      if (ui.chiaveSegni !== ks) { ui.chiaveSegni = ks; ui.segni = leggi(ks) || {}; ui.quando = {}; }
+      if (mie) {
+        ui.wrap.classList.remove("solo-tab"); ui.btTab.style.display = "";
+        mie.forEach(function (cell, ci) {
           var c = cartella(el, cell, ci, function (num, ci2, d) {
             if (im.segna === "solo") return;
             if ((ui.vm.estr || []).slice(0, ui.mostrati || 0).indexOf(num) < 0 && !ui.segni[num]) { d.classList.remove("no"); void d.offsetWidth; d.classList.add("no"); return; }   // non è ancora uscito
@@ -617,71 +699,97 @@
         });
       } else {
         // chi guarda: al posto delle cartelle il tabellone
-                ui.wrap.classList.add("tab-su"); ui.tabAperto = true; ui.btTab.style.display = "none";
+        ui.wrap.classList.add("tab-su"); ui.wrap.classList.add("solo-tab"); ui.tabAperto = true; ui.btTab.style.display = "none";
       }
       ui.cartBox.setAttribute("data-n", String(ui.carte.length));
       ui.nVisti = -1;
       adatta(ui);
     }
-    ui.vm = vm;
+    // un altro sta chiamando il numero: il panariello si scuote finché non l'ha detto
+    var ka = aspetto ? vm.partita + "|" + tot : null;
+    if (ka && ui.kAspetto !== ka) {
+      ui.kAspetto = ka;
+      if (ui.tUscita) { clearTimeout(ui.tUscita); ui.tUscita = null; }
+      ui.pal.scuoti("🗣️ " + nomeDi(vm, vm.chiama.id, cb) + " chiama il numero…"); FX.panariello(SCUOTI);
+    }
     // il numero nuovo: il panariello, poi il numero (chi arriva o ricarica lo vede subito, senza scuotere)
     if (n !== ui.nVisti) {
-      var primo = ui.nVisti < 0;
+      var primo = ui.nVisti < 0, dopoAttesa = ui.kAspetto === vm.partita + "|" + n;
       ui.nVisti = n;
-      if (ui.tUscita) clearTimeout(ui.tUscita);
-      if (!n) ui.pal.mostra(null, false, false);
-      else if (primo) { ui.pal.mostra(ult, im.smorfia, false); mostraUscito(ui, vm, true); }
+      if (ui.tUscita) { clearTimeout(ui.tUscita); ui.tUscita = null; }
+      if (!n) { if (!aspetto) ui.pal.mostra(null, null, false); }
+      else if (primo) { if (!aspetto) ui.pal.mostra(ult, im.smorfia, false, chiamo); mostraUscito(ui, vm, true, n); }
+      else if (dopoAttesa) { ui.kAspetto = null; ui.pal.mostra(ult, im.smorfia, true, false); FX.esce(); mostraUscito(ui, vm, false, n); }
       else {
         ui.pal.scuoti(); FX.panariello(SCUOTI);
-        ui.tUscita = setTimeout(function () { ui.tUscita = null; if (!document.body.contains(ui.s)) return; ui.pal.mostra(ult, im.smorfia); FX.esce(); mostraUscito(ui, ui.vm, false); }, SCUOTI);
+        ui.tUscita = setTimeout(function () {
+          ui.tUscita = null; if (!document.body.contains(ui.s)) return;
+          ui.pal.mostra(ult, im.smorfia, true, staChiamando(ui.vm, ui.cb)); FX.esce();
+          if (staChiamando(ui.vm, ui.cb)) vibra([30, 40, 30]);
+          mostraUscito(ui, ui.vm, false, n);
+        }, SCUOTI);
         ui.timer.push(ui.tUscita);
       }
-    } else if (!ui.tUscita) mostraUscito(ui, vm, true);
+    } else if (!ui.tUscita && !aspetto) { ui.pal.box.classList.toggle("chiamo", chiamo); mostraUscito(ui, vm, true, n); }
     premi(ui, vm, cb);
+    vicino(ui, vm, cb);
     piede(ui, vm, cb);
+    if (ui.spio) disegnaSpia(ui);
   }
   function t_guardo(ui, vm, cb) { return ui.t.guarda ? "👀 Guardi la tombola" : "👀 Questa tombola la guardi: giochi dalla prossima"; }
   // dopo che il numero si è visto: tabellone, ultimi numeri, segni, premi nuovi (con la festa)
-  function mostraUscito(ui, vm, silenzio) {
-    var estr = vm.estr || [];
+  function mostraUscito(ui, vm, silenzio, n) {
+    var estr = (vm.estr || []).slice(0, n);
     ui.tab.agg(estr);
     var u = estr.slice(-6, -1).reverse();
     var ku = u.join(",");
     if (ui.kUlt !== ku) { ui.kUlt = ku; svuota(ui.ultimi); u.forEach(function (x) { ui.ultimi.appendChild(ui.t.el("span", { class: "tb-u", text: String(x) })); }); }
-    ui.mostrati = estr.length;
+    ui.mostrati = n;
     segna(ui, vm);
     premi(ui, vm, ui.cb);
+    vicino(ui, vm, ui.cb);
+    if (ui.spio) disegnaSpia(ui);
     // la festa: i premi vinti con l'ultimo numero (una volta sola, mai a chi arriva dopo)
     (vm.premi || []).forEach(function (p) {
       var k = vm.partita + "|" + p.t;
-      if (!p.w || ui.premiVisti[k]) return;
+      if (!p.w || p.n > n || ui.premiVisti[k]) return;
       ui.premiVisti[k] = 1;
-      if (silenzio || p.n !== estr.length) return;
+      if (silenzio || p.n !== n) return;
       festa(ui, vm, p);
     });
   }
+  // i segni: col dito (il numero uscito sulla mia cartella luccica; se mi dimentico, dopo qualche secondo si segna da solo)
+  // o tutti da soli (⚙️)
   function segna(ui, vm) {
     if (!ui.carte) return;
     var usciti = {}; (vm.estr || []).slice(0, ui.mostrati == null ? 0 : ui.mostrati).forEach(function (x) { usciti[x] = 1; });
-    var solo = (vm.imp || {}).segna === "solo", ult = vm.estr[(ui.mostrati || 0) - 1];
+    var solo = (vm.imp || {}).segna === "solo", ult = vm.estr[(ui.mostrati || 0) - 1], ora = Date.now(), aspetta = 0, cambiato = false;
     ui.carte.forEach(function (c) {
       c.cell.forEach(function (n, i) {
         if (!n) return;
+        if (!solo && usciti[n] && !ui.segni[n]) {
+          if (!ui.quando[n]) ui.quando[n] = ora;
+          if (ora - ui.quando[n] >= AUTOSEGNA) { ui.segni[n] = "auto"; cambiato = true; }
+          else aspetta = Math.max(aspetta, AUTOSEGNA - (ora - ui.quando[n]));
+        }
         var d = c.celle[i], fatto = solo ? !!usciti[n] : !!ui.segni[n] && !!usciti[n];
         d.classList.toggle("segnato", fatto);
+        d.classList.toggle("auto", fatto && ui.segni[n] === "auto");
         d.classList.toggle("da", !solo && !!usciti[n] && !ui.segni[n]);   // uscito ma non ancora segnato: luccica
         d.classList.toggle("ult", n === ult);
       });
     });
+    if (cambiato) scrivi(ui.chiaveSegni, ui.segni);
+    if (aspetta && !ui.tAuto) { ui.tAuto = setTimeout(function () { ui.tAuto = null; if (document.body.contains(ui.s)) segna(ui, ui.vm); }, aspetta + 80); ui.timer.push(ui.tAuto); }
   }
   // la striscia dei premi: in palio la quota, vinti i nomi
   function premi(ui, vm, cb) {
-    var el = ui.t.el, l = vm.premi || [], k = JSON.stringify(l.map(function (p) { return [p.t, p.q, (p.w || []).map(function (w) { return w.id; }), ui.mostrati != null && p.n <= ui.mostrati]; }));
+    var el = ui.t.el, l = vm.premi || [], m = ui.mostrati || 0, k = JSON.stringify(l.map(function (p) { return [p.t, p.q, p.w && p.n <= m ? p.w.map(function (w) { return w.id; }) : 0]; }));
     if (ui.kPremi === k) return; ui.kPremi = k;
     svuota(ui.premi);
     var prossimo = null;
     l.forEach(function (p) {
-      var visto = p.w && p.n <= (ui.mostrati || 0);
+      var visto = p.w && p.n <= m;
       if (!visto && !prossimo) prossimo = p.t;
       var nomi = visto ? uniche(p.w.map(function (w) { return nomeDi(vm, w.id, cb); })) : null;
       var mio = visto && p.w.some(function (w) { return w.id === cb.myId; });
@@ -691,6 +799,69 @@
     });
   }
   function uniche(l) { var o = []; l.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
+  // chi è più vicino al prossimo premio, coi soli numeri che si vedono (mai quello che si sta ancora chiamando)
+  function vicinanza(vm, n) {
+    var usc = {}; (vm.estr || []).slice(0, n).forEach(function (x) { usc[x] = 1; });
+    var p = null; (vm.premi || []).forEach(function (q) { if (!p && !(q.w && q.n <= n)) p = q; });
+    if (!p || !vm.carte) return null;
+    var k = QUANTI[p.t], tomb = null; (vm.premi || []).forEach(function (q) { if (q.t === "tombola" && q.w && q.n <= n) tomb = q; });
+    var out = [];
+    Object.keys(vm.carte).forEach(function (id) {
+      var best = 99;
+      leggiCarte(vm.carte[id]).forEach(function (cell, ci) {
+        if (p.t === "tombolino" && tomb && tomb.w.some(function (w) { return w.id === id && w.c === ci; })) return;
+        if (k <= 5) for (var r = 0; r < 3; r++) { var c = cell.slice(r * 9, r * 9 + 9).filter(function (v) { return v && usc[v]; }).length; best = Math.min(best, Math.max(1, k - c)); }
+        else best = Math.min(best, Math.max(1, cell.filter(function (v) { return v && !usc[v]; }).length));
+      });
+      if (best < 99) out.push({ id: id, manca: best });
+    });
+    out.sort(function (a, b) { return a.manca - b.manca; });
+    return { premio: p.t, l: out };
+  }
+  function vicino(ui, vm, cb) {
+    var v = vicinanza(vm, ui.mostrati == null ? visibili(vm, cb) : ui.mostrati), tx = "👀 Le cartelle degli amici";
+    if (v && v.l.length) {
+      var min = v.l[0].manca, chi = v.l.filter(function (x) { return x.manca === min; });
+      if (min <= 2) {
+        var nomi = chi.slice(0, 3).map(function (x) { return nomeDi(vm, x.id, cb); }), solo = chi.length === 1;
+        var io = solo && chi[0].id === cb.myId;
+        tx = "🔥 " + elenco(nomi) + (chi.length > 3 ? " e altri" : "") + ": " + (io ? "ti manca " : solo ? "gli manca " : "manca ") + min + " per " + (v.premio === "ambo" ? "l'ambo" : v.premio === "terno" ? "il terno" : "la " + NOME_PREMIO[v.premio].toLowerCase()).replace("la tombolino", "il tombolino").replace("la tombola", "la tombola") + " · 👀";
+      }
+    }
+    setTx(ui.vicino, tx);
+    ui.vicino.style.display = vm.carte && Object.keys(vm.carte).length ? "" : "none";
+  }
+  // sbirciare le cartelle degli amici (senza toccarle): un nome alla volta, coi numeri usciti segnati
+  function apriSpia(ui, id) {
+    var vm = ui.vm; if (!vm || !vm.carte) return;
+    var v = vicinanza(vm, ui.mostrati || 0), ord = v ? v.l.map(function (x) { return x.id; }) : Object.keys(vm.carte);
+    var primo = ord.filter(function (x) { return x !== ui.cb.myId; })[0] || ord[0];
+    ui.spio = id || primo; FX.tocco();
+    disegnaSpia(ui);
+  }
+  function disegnaSpia(ui) {
+    var el = ui.t.el, vm = ui.vm, cb = ui.cb, box = ui.spia;
+    if (!ui.spio || !vm || !vm.carte || !vm.carte[ui.spio]) { ui.spio = null; box.classList.remove("su"); svuota(box); return; }
+    var usc = {}; (vm.estr || []).slice(0, ui.mostrati || 0).forEach(function (x) { usc[x] = 1; });
+    var v = vicinanza(vm, ui.mostrati || 0), manca = {}; if (v) v.l.forEach(function (x) { manca[x.id] = x.manca; });
+    var ord = v ? v.l.map(function (x) { return x.id; }) : Object.keys(vm.carte);
+    var k = ui.spio + "|" + (ui.mostrati || 0) + "|" + vm.partita;
+    if (box.__k === k) return; box.__k = k;
+    svuota(box); box.classList.add("su");
+    var nomi = el("div", { class: "tb-spia-nomi" });
+    ord.forEach(function (id) {
+      nomi.appendChild(el("button", { class: "tb-chip" + (id === ui.spio ? " attiva" : ""), text: nomeDi(vm, id, cb) + (manca[id] ? " · " + manca[id] : ""), onclick: function () { ui.spio = id; box.__k = null; disegnaSpia(ui); } }));
+    });
+    var carte = el("div", { class: "tb-spia-carte" });
+    leggiCarte(vm.carte[ui.spio]).forEach(function (cell, ci) {
+      var c = cartella(el, cell, ci, null);
+      c.cell.forEach(function (n, i) { if (n && usc[n]) c.celle[i].classList.add("segnato"); });
+      carte.appendChild(c.box);
+    });
+    box.appendChild(el("div", { class: "tb-spia-in" }, [
+      el("div", { class: "tb-spia-testa" }, [el("b", { text: "👀 Le cartelle di " + nomeDi(vm, ui.spio, cb).replace(/^Tu$/, "te") }), el("button", { class: "tb-esci", "aria-label": "Chiudi", text: "✕", onclick: function () { ui.spio = null; box.__k = null; disegnaSpia(ui); } })]),
+      nomi, carte ]));
+  }
   function festa(ui, vm, p) {
     var el = ui.t.el, cb = ui.cb;
     var mio = p.w.some(function (w) { return w.id === cb.myId; });
@@ -712,8 +883,8 @@
     var tt = setTimeout(function () { ui.festa.classList.remove("su"); }, PAUSA_PREMIO + 600); ui.timer.push(tt);
   }
   function piede(ui, vm, cb) {
-    var el = ui.t.el, im = vm.imp || {};
-    var k = [ui.guardo ? "g" : "", vm.partita, vm.rip, vm.pausa, im.ritmo, vm.respiro ? 1 : 0, cb.sonoHost, vm.fase === "gioco" && !RITMI[im.ritmo] && !PROVA.ms ? (vm.estr || []).length : ""].join("|");
+    var el = ui.t.el, im = vm.imp || {}, tot = (vm.estr || []).length, chiamo = staChiamando(vm, cb);
+    var k = [ui.guardo ? "g" : "", vm.partita, vm.rip, vm.pausa, im.ritmo, vm.respiro ? 1 : 0, cb.sonoHost, chiamo ? "c" + tot : "", vm.fase === "gioco" && !RITMI[im.ritmo] && !PROVA.ms ? tot + "|" + (vm.detto || 0) : ""].join("|");
     if (ui.kPiede === k) return; ui.kPiede = k;
     svuota(ui.piede);
     if (vm.respiro) {
@@ -721,17 +892,23 @@
       ui.t.contoAvanti(c, RESPIRO, null, "tbr|" + vm.partita + "|" + vm.rip, "🔁 Si riprende tra ");
       return;
     }
+    // tocca a me chiamare: lo dico a voce, poi «Detto!» (se non lo tocco, dopo qualche secondo il numero esce per tutti)
+    if (chiamo) {
+      ui.piede.appendChild(el("button", { class: "btn btn-primario tb-estrai tb-detto", text: "✅ Detto!", onclick: function () { if (cb.onDetto) cb.onDetto(tot); } }));
+      return;
+    }
     if (vm.pausa) { ui.piede.appendChild(el("p", { class: "tb-aspetta", text: cb.sonoHost ? "⏸ In pausa: tocca ▶ per ripartire" : "⏸ L'host ha messo in pausa" })); return; }
     var aMano = !RITMI[im.ritmo] && !PROVA.ms;
     if (aMano && cb.sonoHost) {
       var b = el("button", { class: "btn btn-primario tb-estrai", text: "🧺 Estrai", onclick: function () { if (cb.onEstrai) cb.onEstrai(); } });
       ui.piede.appendChild(b);
-      ui.t.contoAvanti(b, Math.max(3, vm.resta || T_MANO), null, "tbm|" + vm.partita + "|" + (vm.estr || []).length + "|" + vm.rip);
+      ui.t.contoAvanti(b, Math.max(3, vm.resta || T_MANO), null, "tbm|" + vm.partita + "|" + tot + "|" + vm.rip);
       return;
     }
     if (ui.guardo) { ui.piede.appendChild(el("p", { class: "tb-aspetta", text: t_guardo(ui, vm, cb) })); return; }
     var host = null; vm.players.forEach(function (p) { if (p.id === vm.tiene) host = p; });
-    ui.piede.appendChild(el("p", { class: "tb-aspetta", text: aMano ? "🧺 " + (host ? host.nome : "L'host") + " estrae i numeri" : "🧺 I numeri escono da soli · " + ({ lento: "con calma", normale: "ritmo normale", veloce: "ritmo veloce" }[im.ritmo] || "") }));
+    var voce = im.chiama === "turno" ? " · 🗣️ si chiama a turno" : im.chiama === "host" ? " · 🗣️ chiama " + (host ? host.nome : "l'host") : "";
+    ui.piede.appendChild(el("p", { class: "tb-aspetta", text: (aMano ? "🧺 " + (host ? host.nome : "L'host") + " estrae" : "🧺 I numeri escono da soli") + voce }));
   }
   // le cartelle grandi quanto c'è posto: 1-2 in colonna, da 3 in su due per riga
   function adatta(ui) {
@@ -821,10 +998,11 @@
     var salvato = leggi(CHIAVE_CART);
     var C = salvato && Array.isArray(salvato.mazzo) && Array.isArray(salvato.estr) && salvato.estr.length < 90 ? salvato : null;
     if (!C) C = nuovoC();
+    if (!C.cat) C.cat = C.smorfia === false ? "no" : "napoletana";
     function nuovoC(vecchio) {
       var v = vecchio || C || {};
       return { mazzo: mescola(colonna(0).concat(colonna(1), colonna(2), colonna(3), colonna(4), colonna(5), colonna(6), colonna(7), colonna(8))),
-        estr: [], premi: {}, ritmo: v.ritmo || "mano", smorfia: v.smorfia !== false, voce: v.voce !== false, tombolino: v.tombolino !== false };
+        estr: [], premi: {}, ritmo: v.ritmo || "mano", cat: v.cat || "napoletana", voce: v.voce !== false, tombolino: v.tombolino !== false };
     }
     function salva() { scrivi(CHIAVE_CART, C); }
     var to = null, viva = true, occupato = false;
@@ -873,7 +1051,11 @@
     }
     function disegnaOpz() {
       svuota(opzBox);
-      opzBox.appendChild(el("button", { class: "tb-chip" + (C.smorfia ? " attiva" : ""), text: "📜 Smorfia", onclick: function () { C.smorfia = !C.smorfia; salva(); disegnaOpz(); pal.mostra(C.estr[C.estr.length - 1] || null, C.smorfia, false); } }));
+      // la smorfia: si passa da una all'altra (napoletana, le altre, niente)
+      var cats = smorfie().map(function (x) { return x.id; }).concat(["no"]), cc = catSmorfia(C.cat);
+      opzBox.appendChild(el("button", { class: "tb-chip" + (cc ? " attiva" : ""), text: cc ? (cc.icona || "📜") + " Smorfia: " + cc.nome : "📜 Niente smorfia", onclick: function () {
+        var i = cats.indexOf(cc ? cc.id : "no"); C.cat = cats[(i + 1) % cats.length]; salva(); disegnaOpz(); pal.mostra(C.estr[C.estr.length - 1] || null, C.cat, false);
+      } }));
       opzBox.appendChild(el("button", { class: "tb-chip" + (C.voce ? " attiva" : ""), text: "🔊 Voce", onclick: function () { C.voce = !C.voce; salva(); if (!C.voce) zitto(); disegnaOpz(); } }));
       opzBox.appendChild(el("button", { class: "tb-chip", text: "↺ Nuova", onclick: function () {
         t.conferma("Ricominciare la tombola?", "Il tabellone si svuota e i numeri tornano nel panariello.", "Ricomincia", function () { ferma(); C = nuovoC(C); salva(); tutto(); programma(); });
@@ -904,7 +1086,7 @@
     function infoTx() { setTx(info, C.estr.length + "/90 numeri usciti" + (C.mazzo.length ? "" : " · finiti!")); }
     function tutto() {
       var u = C.estr[C.estr.length - 1] || null;
-      pal.mostra(u, C.smorfia, false); tab.agg(C.estr); ultimiTx(); infoTx(); disegnaRitmi(); disegnaOpz(); disegnaPremi();
+      pal.mostra(u, C.cat, false); tab.agg(C.estr); ultimiTx(); infoTx(); disegnaRitmi(); disegnaOpz(); disegnaPremi();
       btEstrai.disabled = !C.mazzo.length;
     }
     function ultimiTx() { svuota(ultimi); C.estr.slice(-6, -1).reverse().forEach(function (x) { ultimi.appendChild(el("span", { class: "tb-u", text: String(x) })); }); }
@@ -916,9 +1098,9 @@
       setTimeout(function () {
         if (!viva) return;
         occupato = false;
-        pal.mostra(x, C.smorfia); FX.esce(); tab.agg(C.estr); ultimiTx(); infoTx(); disegnaPremi();
+        pal.mostra(x, C.cat); FX.esce(); tab.agg(C.estr); ultimiTx(); infoTx(); disegnaPremi();
         btEstrai.disabled = !C.mazzo.length;
-        if (C.voce) { var f = smorfia(x); parla(x + (C.smorfia && f ? ". " + f.s : "")); }
+        if (C.voce) { var f = smorfia(C.cat, x); parla(x + (f ? ". " + f.t : "")); }
         programma();
       }, SCUOTI);
     }
@@ -963,6 +1145,22 @@
       ".tb-palco-tx{min-width:0;display:flex;flex-direction:column;gap:3px}",
       ".tb-sm{font-weight:900;font-size:1.08rem;line-height:1.15;color:#ffd27a}",
       ".tb-sms{font-size:.84rem;font-weight:700;line-height:1.25;color:var(--o-testo,#f4f5fb);opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}",
+      ".tb-smt{font-weight:900;font-size:1rem;line-height:1.15;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      ".tb-smt:empty,.tb-sms:empty{display:none}",
+      ".tb-palco.chiamo{border-color:#ffc247;box-shadow:0 0 0 2px rgba(255,194,71,.6),0 0 30px rgba(255,194,71,.3)}",
+      ".tb-palco.chiamo .tb-smt{font-size:1.2rem;color:#ffd27a}",
+      ".tb-detto{background:linear-gradient(160deg,#3ee0a8,#1c9b72)!important;color:#08251b!important}",
+      ".tb-vicino{flex:none;height:30px;border:0;border-radius:99px;padding:0 12px;background:rgba(255,194,71,.1);color:#ffd27a;font:inherit;font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}",
+      ".tb-cc.auto{background:#b31a48}",
+      ".tb-cart.sola .tb-cc{cursor:default}",
+      ".tb-spia{position:absolute;inset:0;z-index:7;display:none;background:rgba(8,10,20,.96);padding:calc(10px + env(safe-area-inset-top)) 10px 10px}",
+      ".tb-spia.su{display:flex}",
+      ".tb-spia-in{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}",
+      ".tb-spia-testa{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.05rem}",
+      ".tb-spia-nomi{display:flex;flex-wrap:wrap;gap:5px;flex:none}",
+      ".tb-spia-carte{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;align-content:start;--tb-cw:16px;--tb-ch:20px;--tb-cf:11px}",
+      ".tb-spia-carte .tb-cart{justify-content:center}",
+      ".tb-cartellone .tb-smt{font-size:clamp(1.1rem,3vh,2.2rem)}",
       ".tb-ultimi{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}",
       ".tb-ultimi:empty{display:none}",
       ".tb-u{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;color:#5a1626;background:radial-gradient(circle at 35% 30%,#fff7e6,#e6c690);opacity:.9}",
@@ -1052,17 +1250,19 @@
     riserva: true,
     riassunto: function (imp) {
       var r = { mano: "estrae l'host", lento: "numeri lenti", normale: "numeri a ritmo normale", veloce: "numeri veloci" }[imp.ritmo] || "numeri a ritmo normale";
-      return r + " · " + (imp.segna === "solo" ? "si segna da solo" : "si segna col dito") + (imp.tombolino === false ? "" : " · c'è il tombolino");
+      var c = catSmorfia(idSmorfia(imp.smorfia)), v = { no: "", host: " · 🗣️ chiama l'host", turno: " · 🗣️ si chiama a turno" }[imp.chiama || "turno"];
+      return r + v + " · smorfia " + (c ? c.nome.toLowerCase() : "spenta") + (imp.tombolino === false ? "" : " · tombolino");
     },
     regole: [
       "Dal panariello escono i numeri da <b>1 a 90</b>. Ognuno ha da <b>1 a 6 cartelle</b>: si segnano i numeri usciti.",
       "<b>Ambo</b>, <b>terno</b>, <b>quaterna</b> e <b>cinquina</b>: 2, 3, 4 o 5 numeri sulla <b>stessa riga</b> di una cartella. <b>Tombola</b>: tutti e 15. Il <b>tombolino</b> è la seconda tombola.",
       "Ogni cartella costa <b>10 castagne</b>: vanno nel piatto, che si divide tra i premi. A pari merito sullo stesso numero il premio <b>si divide</b>.",
-      "I premi li controlla il gioco: vince chi finisce con <b>più castagne</b>. Col <b>📺 cartellone</b> giocate con le cartelle di carta."
+      "I premi li controlla il gioco: vince chi finisce con <b>più castagne</b>. Il numero esce prima sul telefono di <b>chi chiama</b>, che lo dice a voce con la sua <b>smorfia</b>.",
+      "Col <b>📺 cartellone</b> giocate con le cartelle di carta: il telefono (o la TV) estrae, legge il numero e accende il tabellone."
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
-      dove.ritmo = "normale"; dove.segna = "dito"; dove.tombolino = true; dove.smorfia = true;
+      dove.ritmo = "normale"; dove.segna = "dito"; dove.tombolino = true; dove.smorfia = "napoletana"; dove.chiama = "turno";
       function gruppo(titolo, chiave, scelte) {
         box.appendChild(el("div", { class: "etichetta", text: titolo }));
         var g = el("div", { class: "modo-griglia", style: "grid-template-columns:repeat(" + Math.min(scelte.length, 4) + ",1fr)" });
@@ -1076,8 +1276,9 @@
       }
       gruppo("🧺 Come escono i numeri", "ritmo", [["mano", "✋ A mano", "estrae l'host"], ["lento", "🐢 Lento", "ogni 9 s"], ["normale", "▶ Normale", "ogni 6 s"], ["veloce", "⚡ Veloce", "ogni 4 s"]]);
       gruppo("✍️ Come si segnano", "segna", [["dito", "👆 Col dito", "tocchi tu i numeri"], ["solo", "✨ Da soli", "si segnano da soli"]]);
+      gruppo("🗣️ Chiama a voce", "chiama", [["turno", "🔄 A turno", "ognuno a sua volta"], ["host", "👑 Sempre lo stesso", "chi tiene la partita"], ["no", "🔇 Nessuno", "escono e basta"]]);
       gruppo("🎉 Il tombolino", "tombolino", [[true, "Sì", "la seconda tombola"], [false, "No", "finisce alla tombola"]]);
-      gruppo("📜 La smorfia", "smorfia", [[true, "Sì", "una frase a ogni numero"], [false, "No", "solo i numeri"]]);
+      gruppo("📜 La smorfia", "smorfia", smorfie().map(function (c) { return [c.id, (c.icona || "📜") + " " + c.nome, c.vera ? "quella vera" : "scritta da noi"]; }).concat([["no", "🚫 Niente", "solo i numeri"]]));
     },
     avvia: function (t) {
       if (t.linkParams && t.linkParams.stanza) return ospite(t, t.linkParams.stanza);

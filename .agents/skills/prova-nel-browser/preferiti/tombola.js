@@ -18,7 +18,7 @@
   var TB = W.TB = {};
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
   function vib(w) { w.__vib = []; try { Object.defineProperty(w.navigator, "vibrate", { configurable: true, value: function (p) { w.__vib.push(p); return true; } }); } catch (e) {} }
-  function prima(extra) { return function (w) { w.__TB_PROVA = Object.assign({ ms: 260, scuoti: 140, mano: 4 }, extra || {}); vib(w); }; }
+  function prima(extra) { return function (w) { w.__TB_PROVA = Object.assign({ ms: 260, scuoti: 140, mano: 4, chiama: 150 }, extra || {}); vib(w); }; }
   TB.prima = prima;
   function F(n) { return W.finestra(n); }
   function giocatore(C, nome) { return (vm(C).players || []).filter(function (p) { return p.nome === nome || (nome === "Paky" && p.nome === "IL PAPPONE"); })[0] || null; }
@@ -72,8 +72,9 @@
     // le cartelle: 15 numeri, 5 per riga, nessun numero ripetuto tra le cartelle di Giulia (una serie intera = 1-90)
     var nums = [].concat.apply([], [].map.call(carte(G), function (c) { return [].map.call(c.querySelectorAll(".tb-cc:not(.vuota)"), function (d) { return +d.textContent; }); }));
     if (nums.length !== 90 || new Set(nums).size !== 90) no("le 6 cartelle di Giulia non sono una serie completa (" + nums.length + " numeri, " + new Set(nums).size + " diversi)");
-    // le cartelle non passano mai nella foto
-    var spia = [], iv = setInterval(function () { var s = JSON.stringify(vm(C)); if (/"cart"|"carte"/.test(s)) spia.push(1); }, 200);
+    // le cartelle di tutti sono nella foto (si vedono come sul tavolo: «🔥 Chi è vicino» e sbirciare), giuste per ognuno
+    var vc = vm(C).carte || {}, quante = {}; Object.keys(vc).forEach(function (id) { quante[(vm(C).players.filter(function (p) { return p.id === id; })[0] || {}).nome] = vc[id].length; });
+    if (quante.Giulia !== 6 || quante.Luca !== 1 || quante["IL PAPPONE"] !== 2) no("le cartelle nella foto non tornano (" + JSON.stringify(quante) + ")");
     // Luca segna col dito i numeri usciti
     var segnati = 0;
     for (var k = 0; k < 30 && vm(C).fase === "gioco"; k++) {
@@ -81,8 +82,6 @@
       [].forEach.call(L.document.querySelectorAll(".tb-cc.da"), function (d) { d.click(); segnati++; });
     }
     await TB.fine(C);
-    clearInterval(iv);
-    if (spia.length) no("le cartelle sono passate nella foto");
     var v = TB.conti(C);
     if (!segnati) no("Luca non ha mai avuto un numero da segnare (luccicante) in 15 secondi");
     if (!await W.aspetta(function () { return /Classifica dei castagne/.test(T(G)) && /🌰/.test(T(G)); }, 6000)) no("Giulia non vede la classifica («" + T(G).slice(0, 120) + "»)");
@@ -163,7 +162,7 @@
       var n = i + 1;
       if (!await W.aspetta(function () { return accesi(P) === n; }, 4000)) no("dopo " + n + " estrazioni il tabellone ha " + accesi(P) + " numeri accesi");
     }
-    if (!/È uscito… il \d+!/.test(T(P))) no("manca «È uscito… il N!»");
+    if (!/È uscito… (il |l')\d+!/.test(T(P))) no("manca «È uscito… il N!»");
     var amb = [].find.call(P.document.querySelectorAll(".tb-pr"), function (x) { return /Ambo/.test(x.textContent); });
     if (!amb) no("non c'è il premio Ambo da segnare"); amb.click();
     if (!await W.aspetta(function () { return [].some.call(P.document.querySelectorAll(".tb-pr.vinto"), function (x) { return /Ambo/.test(x.textContent); }); }, 3000)) no("l'Ambo non si segna");
@@ -237,11 +236,59 @@
     if (vm(C).imp.ritmo !== "mano") no("il ritmo non è «a mano» (" + vm(C).imp.ritmo + ")");
     var b = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tb-estrai"), function (x) { return x.offsetParent; }); }, 6000);
     if (!b) no("l'host non ha «🧺 Estrai»");
-    if (!/estrae i numeri/.test(T(G))) no("Giulia non legge chi estrae («" + T(G).slice(0, 120) + "»)");
+    if (!/estrae/.test(T(G))) no("Giulia non legge chi estrae («" + T(G).slice(0, 120) + "»)");
     b.click();
     if (!await W.aspetta(function () { return (vm(C).estr || []).length === 1; }, 4000)) no("il tasto non estrae");
     // se l'host si distrae: dopo il tempo il numero esce da solo
     if (!await W.aspetta(function () { return (vm(C).estr || []).length >= 2; }, 12000)) no("a mano, se l'host non tocca, il numero non esce da solo");
     return "a mano: il tasto estrae, Giulia legge chi estrae, da solo dopo il tempo";
+  } });
+
+  COPIONE.aggiungi("tb8", { nome: "Tombola: chi chiama a voce (a turno, mai due volte finché non hanno chiamato tutti), «Detto!»", fai: async function () {
+    var Z = await TB.stanza(["Giulia", "Luca"], { prova: { ms: 5000, chiama: 4000 } }), C = Z.C;
+    var chiamanti = [];
+    for (var k = 0; k < 6; k++) {
+      var n0 = (vm(C).estr || []).length;
+      if (!await W.aspetta(function () { var v = vm(C); return v.chiama && v.chiama.n === n0 + 1 && (v.detto || 0) < v.chiama.n; }, 12000)) no("non c'è chi chiama il numero " + (n0 + 1));
+      var v = vm(C), chi = v.players.filter(function (p) { return p.id === v.chiama.id; })[0].nome, tel = chi === "IL PAPPONE" ? "Paky" : chi;
+      chiamanti.push(chi);
+      var altro = ["Paky", "Giulia", "Luca"].filter(function (x) { return x !== tel; })[0], x = v.estr[v.estr.length - 1];
+      // chi chiama vede il numero e «Detto!»; gli altri no (vedono chi sta chiamando)
+      if (!await W.aspetta(function () { return F(tel).document.querySelector(".tb-detto") && new RegExp("Dillo a voce: (il |l')" + x + "!").test(T(F(tel))); }, 4000)) no(chi + " non vede il numero da dire («" + T(F(tel)).slice(0, 140) + "»)");
+      if (!/chiama il numero/.test(T(F(altro)))) no(altro + " non legge chi sta chiamando («" + T(F(altro)).slice(0, 120) + "»)");
+      if (new RegExp("(il |l')" + x + "!").test(T(F(altro)))) no(altro + " vede il " + x + " prima che " + chi + " lo dica");
+      F(tel).document.querySelector(".tb-detto").click();
+      if (!await W.aspetta(function () { return new RegExp("È uscito… (il |l')" + x + "!").test(T(F(altro))); }, 3000)) no("dopo «Detto!» " + altro + " non vede il " + x);
+    }
+    // a turno: nei primi 3 numeri tre persone diverse, e così nei 3 dopo
+    var a = chiamanti.slice(0, 3), b = chiamanti.slice(3, 6);
+    if (new Set(a).size !== 3 || new Set(b).size !== 3) no("a turno qualcuno ha chiamato due volte prima degli altri: " + chiamanti.join(", "));
+    var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
+    return "chiamano: " + chiamanti.join(", ") + " · gli altri vedono il numero solo dopo «Detto!»";
+  } });
+
+  COPIONE.aggiungi("tb9", { nome: "Tombola: chi è vicino, sbirciare le cartelle degli amici (anche chi guarda), il segno da solo se ti dimentichi", fai: async function () {
+    var Z = await TB.stanza(["Giulia", "Luca"], { nc: { Luca: 3 }, prova: { ms: 500, autosegna: 1500 } }), C = Z.C, G = F("Giulia"), L = F("Luca");
+    if (!await W.aspetta(function () { return (vm(C).estr || []).length >= 8; }, 20000)) no("i numeri non escono");
+    var b = G.document.querySelector(".tb-vicino");
+    if (!b || !b.offsetParent) no("Giulia non ha la riga «Chi è vicino»");
+    if (!await W.aspetta(function () { return /🔥|👀/.test(b.textContent); }, 4000)) no("la riga «Chi è vicino» è vuota");
+    var riga = b.textContent;
+    b.click();
+    if (!await W.aspetta(function () { return G.document.querySelector(".tb-spia.su .tb-cart"); }, 3000)) no("toccando la riga non si vedono le cartelle degli amici");
+    var luca = [].find.call(G.document.querySelectorAll(".tb-spia-nomi button"), function (x) { return /^Luca/.test(x.textContent); });
+    if (!luca) no("tra i nomi da sbirciare manca Luca"); luca.click(); await W.dorme(300);
+    if (G.document.querySelectorAll(".tb-spia .tb-cart").length !== 3) no("le cartelle di Luca sbirciate sono " + G.document.querySelectorAll(".tb-spia .tb-cart").length + " (dovevano essere 3)");
+    if (G.document.querySelector(".tb-spia .tb-cc").onclick) no("le cartelle degli amici si possono toccare");
+    // il numero si segna da solo se non lo tocco (qui dopo 1,5 s)
+    if (!await W.aspetta(function () { return L.document.querySelector(".tb-cc.segnato.auto"); }, 8000)) no("i numeri di Luca non si segnano da soli dopo un po'");
+    // chi guarda col link sbircia tutti
+    await W.apriTel("Dina", { hash: "gioco=tombola&stanza=" + C + "&guarda=1", x: 740, prima: TB.prima({ ms: 500 }) });
+    var D = F("Dina");
+    var bd = await W.aspetta(function () { var x = D.document.querySelector(".tb-vicino"); return x && x.offsetParent ? x : null; }, 8000);
+    if (!bd) no("Dina non ha la riga per sbirciare"); bd.click();
+    if (!await W.aspetta(function () { return D.document.querySelectorAll(".tb-spia-nomi button").length === 3; }, 3000)) no("Dina non può sbirciare tutti e 3");
+    var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
+    return "«" + riga + "» · Giulia sbircia le 3 cartelle di Luca, Dina sbircia tutti, i numeri dimenticati si segnano da soli";
   } });
 })();
