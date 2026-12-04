@@ -63,7 +63,7 @@
   // il triangolo: la 1 davanti sul punto, la nera al centro della terza fila, una piena e una spezzata negli angoli dietro.
   // Le altre a caso (col seme: uguale su tutti i telefoni)
   function triangolo(seme) {
-    var rnd = semeRnd(seme || 1), resto = [2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15];
+    var rnd = semeRnd(seme || 1), resto = [2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15];
     for (var i = resto.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = resto[i]; resto[i] = resto[j]; resto[j] = t; }
     // gli angoli dietro: una piena e una spezzata (prese dal mescolato)
     var pieneR = resto.filter(function (n) { return n < 8; }), righeR = resto.filter(function (n) { return n > 8; });

@@ -256,9 +256,9 @@
       ".bi-info{min-width:0;display:flex;flex-direction:column;gap:3px}",
       ".bi-info b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".bi-info small{font-size:11.5px;color:#a6acc8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".bi-palle{display:flex;gap:2px;align-items:center}",
+      ".bi-palle{display:flex;gap:2px;align-items:center;min-width:0;overflow:hidden}",
       ".bi-pl.lui .bi-palle{flex-direction:row-reverse}",
-      ".bi-mb{width:12px;height:12px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(0,0,0,.35)),var(--b)}",
+      ".bi-mb{width:var(--mb,11px);height:var(--mb,11px);border-radius:50%;flex:0 0 auto;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(0,0,0,.35)),var(--b)}",
       ".bi-mb.r{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(0,0,0,.3)),linear-gradient(#f3f1ea 0 27%,var(--b) 27% 73%,#f3f1ea 73%)}",
       ".bi-mb.via{opacity:.25;filter:grayscale(1) brightness(.7)}",
       ".bi-pl small.nera{color:#ffd24a}",
@@ -272,8 +272,9 @@
       ".bi-banner.on{opacity:1;transform:translate(-50%,0)}",
       ".bi-banner .sotto{display:block;font-size:12.5px;color:#ffd27a;font-weight:700}",
       ".bi-banner .rossa{color:#ff6b78}",
+      ".bi-banner:not(.on) .riv{pointer-events:none}",
       ".bi-banner .oro{color:#ffd24a}",
-      ".bi-banner .riv{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;color:#ff6d97;border:1px solid rgba(255,77,134,.5);border-radius:999px;padding:3px 10px;background:none;font-family:inherit;cursor:pointer;pointer-events:auto}",
+      ".bi-banner .riv{display:block;margin:6px auto 0;font-size:12px;font-weight:800;color:#ff6d97;border:1px solid rgba(255,77,134,.5);border-radius:999px;padding:3px 10px;background:none;font-family:inherit;cursor:pointer;pointer-events:auto}",
       ".bi-pan{position:absolute;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:5;border-radius:18px;background:rgba(21,26,46,.9);border:1px solid rgba(255,255,255,.09);",
       "box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 -8px 22px -14px rgba(0,0,0,.8)}",
       ".bi-pan.via{display:none}",
@@ -325,11 +326,11 @@
       ".bi-big::before{left:50%;top:6%;bottom:6%;width:1px}.bi-big::after{top:50%;left:6%;right:6%;height:1px}",
       ".bi-big b{position:absolute;inset:12.5%;border-radius:50%;border:1.5px dashed rgba(0,0,0,.18)}",
       ".bi-big i{position:absolute;width:22px;height:22px;border-radius:50%;background:#e0225a;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 12px #e0225a;left:calc(50% + var(--ex,0) * var(--d) * .75 - 11px);top:calc(50% + var(--ey,0) * var(--d) * .75 - 11px)}",
-      ".bi-velo .tasti{display:flex;gap:10px}",
-      ".bi-velo .btn{margin:0;min-width:120px}",
+      ".bi-velo .tasti{display:flex;gap:10px;width:min(320px,86%)}",
+      ".bi-velo .tasti .btn{flex:1 1 0;min-width:0;width:auto;margin:0;white-space:nowrap;padding:12px 8px;font-size:1rem}",
       ".bi-attesa{font-size:1.1rem;line-height:1.5;text-align:center;margin:30vh 0 0}",
       "@media (max-height:700px){.bi-hud{height:48px}.bi-pl{height:48px}.bi-gt{width:32px;height:32px}.bi-gt.tempo::after{-webkit-mask:radial-gradient(circle,transparent 18px,#000 18.5px);mask:radial-gradient(circle,transparent 18px,#000 18.5px)}",
-      ".bi-info b{font-size:13.5px}.bi-mb{width:10px;height:10px}.bi-esci{height:40px}}"
+      ".bi-info b{font-size:13.5px}.bi-palle{gap:1.5px;--mb:10px}.bi-esci{height:40px}}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -504,21 +505,33 @@
     if (om && window.SGOmino) { try { return SGOmino.svg(om, { quadrato: true }); } catch (e) {} }
     return "🙂";
   }
+  // una scritta che non ci sta si rimpicciolisce (mai tagliata coi puntini, se basta)
+  function stringi(x, min) {
+    x.style.fontSize = ""; if (x.scrollWidth <= x.clientWidth + 0.5) return;
+    var fs = parseFloat(getComputedStyle(x).fontSize) || 14;
+    while (fs > min && x.scrollWidth > x.clientWidth + 0.5) { fs -= 0.5; x.style.fontSize = fs + "px"; }
+  }
+  function stringiPalle(x) {   // le palline del gruppo: tutte e 7 sempre dentro il riquadro
+    x.style.removeProperty("--mb"); if (x.scrollWidth <= x.clientWidth + 0.5) return;
+    for (var mb = 10; mb >= 6; mb -= 0.5) { x.style.setProperty("--mb", mb + "px"); if (x.scrollWidth <= x.clientWidth + 0.5) return; }
+  }
   function mini(lista, b) { return lista.map(function (n) { return "<i class='bi-mb" + (n > 8 ? " r" : "") + (b.on[n] ? "" : " via") + "' style='--b:" + D.colore(n) + "'></i>"; }).join(""); }
   function hud(ui) {
     var vm = ui.vm, b = ui.b, cb = ui.cb;
     [0, 1].forEach(function (q) {
       var p = ui.pl[q], om = vm.omini && vm.omini[q], f = (typeof om === "string" ? om : JSON.stringify(om || null));
       if (p.fOm !== f) { p.fOm = f; p.gt.innerHTML = gettoneHtml(om); }
-      var nome = vm.nomi[q] || "…"; if (p.nome.textContent !== nome) p.nome.textContent = nome;
+      var nome = vm.nomi[q] || "…"; if (p.nome.textContent !== nome) { p.nome.textContent = nome; p.fFit = null; }
       var g = vm.gruppi && vm.gruppi[q], h;
       if (!g) h = "<small>" + (vm.apertura ? (vm.turno === q ? "Apre" : "Tavolo aperto") : "Tavolo aperto") + "</small>";
       else {
         var lista = B.gruppo(g), finite = lista.every(function (n) { return !b.on[n]; });
-        h = finite ? mini([8], b) + "<small class='nera' style='margin:0 4px'>Ora la nera</small>" : mini(lista, b);
+        h = finite ? mini([8], b) + "<small class='nera' style='margin:0 4px'>La nera</small>" : mini(lista, b);
       }
+      if (vm.fase === "fine" && vm.vincitore === q) h = "<small class='nera'>🏆 Ha vinto</small>";
       if (vm.dorme && q === 1) h += "<small> 📱</small>";
-      if (p.fH !== h) { p.fH = h; p.sotto.innerHTML = h; }
+      if (p.fH !== h) { p.fH = h; p.sotto.innerHTML = h; p.fFit = null; }
+      if (p.fFit !== ui.firme.misura) { p.fFit = ui.firme.misura; stringi(p.nome, 10); [].forEach.call(p.sotto.querySelectorAll("small"), function (x) { stringi(x, 9); }); stringiPalle(p.sotto); }
       var att = vm.fase === "gioco" && vm.turno === q || (vm.fase === "fine" && vm.vincitore === q);
       if (p.box.classList.contains("attivo") !== att) p.box.classList.toggle("attivo", att);
       var tempo = att && vm.fase === "gioco" && !!ui.restaArrivo;
@@ -611,7 +624,7 @@
   function banner(ui, html, ms, riv) {
     clearTimeout(ui.tBanner);
     ui.banner.innerHTML = html;
-    if (riv) { var b = ui.t.el("button", { class: "riv", text: "🎬 Rivedi il tiro", onclick: function () { rivedi(ui, riv, false); } }); ui.banner.appendChild(document.createElement("br")); ui.banner.appendChild(b); }
+    if (riv) { var b = ui.t.el("button", { class: "riv", text: "🎬 Rivedi il tiro", onclick: function () { rivedi(ui, riv, false); } }); ui.banner.appendChild(b); }
     ui.banner.classList.add("on");
     ui.tBanner = setTimeout(function () { ui.banner.classList.remove("on"); }, ms || 3600);
   }
@@ -650,6 +663,7 @@
     var cv = ui.cvV, tocco = null;
     cv.addEventListener("pointerdown", function (e) {
       if (!puoi(ui) || ui.velo.classList.contains("on")) return;
+      if (ui.banner.classList.contains("on")) { clearTimeout(ui.tBanner); ui.banner.classList.remove("on"); }   // (mentre si mira la scritta non copre le palle)
       var p = daSchermo(ui, e), c = ui.ctrl, vm = ui.vm, b = ui.b;
       // la buca della nera
       if (chiamaNera(vm, b)) for (var k = 0; k < 6; k++) {

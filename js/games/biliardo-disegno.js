@@ -151,6 +151,7 @@
       else {
         g.beginPath(); g.arc(0, 0, r * 0.47, 0, 7); g.fillStyle = "#f6f4ee"; g.fill();
         g.fillStyle = "#111"; g.font = "800 " + (r * (n > 9 ? 0.56 : 0.66)).toFixed(2) + "px 'SG Testo',system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), 0, r * 0.05);
+        if (n === 6 || n === 9) g.fillRect(-r * 0.15, r * 0.33, r * 0.3, r * 0.065);   // la lineetta sotto, come sulle palle vere: il 6 e il 9 non si confondono
       }
       g.restore();
     }
@@ -183,7 +184,9 @@
     }
     if (mi.palla >= 0 && m.linea !== "corta") {
       var ox = b.x[mi.palla], oy = b.y[mi.palla], L = 0.3, ex = ox + mi.ox * (R + L), ey = oy + mi.oy * (R + L);
-      if (m.linea === "lunga") { var s = B.strada(bb, mi.palla, ox, oy, mi.ox, mi.oy); ex = s.x; ey = s.y; }
+      var s = B.strada(bb, mi.palla, ox, oy, mi.ox, mi.oy);
+      if (m.linea === "lunga") { ex = s.x; ey = s.y; }
+      else { var dS = Math.hypot(s.x - ox, s.y - oy); if (dS < R + L) { ex = s.x; ey = s.y; } }   // (mai oltre la sponda o la buca)
       var colP = mi.palla === 8 ? "rgba(255,210,74,.95)" : "rgba(255,255,255,.95)";
       g.strokeStyle = colP; g.lineWidth = lw * 1.15;
       g.beginPath(); g.moveTo(X(ox + mi.ox * R), Y(oy + mi.oy * R)); g.lineTo(X(ex), Y(ey)); g.stroke();
