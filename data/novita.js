@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 528,
+    data: "4 dicembre 2026",
+    titolo: "La pagina del gioco si apre senza lampi",
+    descrizione: [
+      "✨ Aprendo un gioco, dopo che la copertina è arrivata in alto, la pagina non sparisce più per un attimo (quel lampo nero come se si ricaricasse). Anche tornando con ‹ la lista resta ferma."
+    ]
+  },
+  {
     v: 527,
     data: "4 dicembre 2026",
     titolo: "Il tasto «indietro» del telefono torna alla schermata di prima",
