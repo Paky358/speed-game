@@ -1,4 +1,4 @@
-// LE FOTO E IL VIDEO DI «💡 LO SAPEVO!» (4 dic 2026 sera: il voto, i punti col meno, i malus prima della domanda). Edge invisibile,
+// LE FOTO E IL VIDEO DI «💡 IL QUIZ» (4 dic 2026 sera: il voto, i punti col meno, i malus prima della domanda). Edge invisibile,
 // uno strumento alla volta (stessa fila di prova.js).
 // Uso: "C:\Program Files\nodejs\node.exe" .agents\skills\prova-nel-browser\quiz\foto.js --porta 8993 --dove D:\SG-quiz-prove\partita [--video]
 // (il server della copia acceso sulla porta). Partita online in 4 (Paky tiene la partita, Giulia, Luca, Marco), Dina che guarda col link,
@@ -78,13 +78,13 @@ async function turno() {
       await scatta(n, k + "-" + f + "-780", 360, 780);
       if (!solo) await scatta(n, k + "-" + f + "-640", 360, 640);
     }
-    fs.writeFileSync(DIARIO, "Lo Sapevo! in 4 + chi guarda + chi arriva tardi · " + new Date().toISOString() + (arg.video ? " · VIDEO" : "") + "\n");
+    fs.writeFileSync(DIARIO, "Il Quiz in 4 + chi guarda + chi arriva tardi · " + new Date().toISOString() + (arg.video ? " · VIDEO" : "") + "\n");
     const AMICI = ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
     const OPZ = [["musica", "diritto", "spazio"], ["cucina", "fumetti", "miti"]];
     await ev(([a, opz]) => (async () => {
       const prima = w => { w.__QUIZ_GIRI = 2; w.__quizOpz = JSON.parse(JSON.stringify(opz)); };
       const P = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" }, prima });
-      const C = await window.apriStanza(P, "Lo Sapevo!"); window.__C = C;
+      const C = await window.apriStanza(P, "Il Quiz"); window.__C = C;
       for (let i = 0; i < a.length; i++) await window.apriTel(a[i], { hash: "gioco=quiz&stanza=" + C, x: 380 * (i + 1), prima });
     })(), [AMICI, OPZ]);
     const vm = () => ev(() => COPIONE.aiuti.vm(window.__C) || {});

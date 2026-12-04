@@ -1,4 +1,4 @@
-// PROVE di «Lo Sapevo!» (id quiz), 4 dic 2026 sera (le regole nuove: il voto delle categorie, i punti che si perdono, i malus).
+// PROVE di «Il Quiz» (id quiz), 4 dic 2026 sera (le regole nuove: il voto delle categorie, i punti che si perdono, i malus).
 //   (la cartella del progetto servita da un server statico, poi)
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8993 --carica quiz/prove.js --prova quiz-b1,quiz-b2
 // quiz-b1 online in 4 (Paky, Giulia, Luca, Marco): la tessera la vede solo IL PAPPONE (nascosto); 4 malus a testa, diversi; il voto
@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
-  var ID = "quiz", NOME = "Lo Sapevo!";
+  var ID = "quiz", NOME = "Il Quiz";
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
   // i tempi della prova (il gioco vero: 8 s per votare, 500 fermo per 6 s e poi giù in 12 s…)
   var TEMPI = { voto: 4000, tutti: 300, luce: 900, vince: 500, arg: 2600, arg1: 900, fermo: 4000, scende: 8000, fermoF: 2000, scendeF: 4000, grazia: 700, ris: 6000, ris3: 900, fumo: 1200 };

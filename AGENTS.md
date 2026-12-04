@@ -121,7 +121,7 @@ Ogni gioco ha (o avrà) il suo file `docs/giochi/<id>.md`, con l'id di `js/elenc
 | 🐑 Tutti d'Accordo | `pecoranera` | `docs/giochi/pecoranera.md` |
 | 🎱 Biliardo (nascosto) | `biliardo` | `docs/giochi/biliardo.md` |
 | 🎯 Indovina il Numero (nascosto) | `stima` | `docs/giochi/stima.md` |
-| 💡 Lo Sapevo! (nascosto, nome di lavoro) | `quiz` | `docs/giochi/quiz.md` |
+| 💡 Il Quiz (nascosto) | `quiz` | `docs/giochi/quiz.md` |
 | ⚽ Calcio a Dischi | `calciobiliardo` | `docs/giochi/calciobiliardo.md` |
 | 🎨 Disegna e Indovina | `scarabocchio` | `docs/giochi/scarabocchio.md` |
 | 🧱 Il Muro | `muro` | `docs/muro/` |

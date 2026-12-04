@@ -1,6 +1,6 @@
-# 💡 Lo Sapevo! (id `quiz`)
+# 💡 Il Quiz (id `quiz`)
 
-🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 2-10 giocatori, categoria «parole», solo online, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE; niente novità finché è nascosto). «Lo Sapevo!» è il nome di lavoro.
+🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 2-10 giocatori, categoria «parole», solo online, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE; niente novità finché è nascosto). Il nome: «Lo Sapevo!» fino al 4 dic 2026 sera, poi **«Il Quiz»** (il proprietario: «Lo Sapevo mi piace, ma il quiz è più chiaro anche per i nuovi»); cambia solo quello che si legge, id e file restano `quiz`; «Si gioca al Quiz» lo fa `cuore.aGioco`.
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dei quiz di partenza, foto, video, copertina) sta in `D:/SG-quiz-prove/` (LEGGIMI.md lì e in `gioco/`).
 
 - Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 24 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).

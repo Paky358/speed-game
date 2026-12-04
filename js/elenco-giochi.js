@@ -81,7 +81,7 @@
   pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
   pezzo("stima", "data/stima-domande.js data/stima-gruppo.js js/games/stima.js");   // 🎯 Indovina il Numero (4 dic 2026, crea-gioco.js)
-  pezzo("quiz", "data/quiz-domande.js js/games/quiz.js");   // 💡 Lo Sapevo! (4 dic 2026, crea-gioco.js)
+  pezzo("quiz", "data/quiz-domande.js js/games/quiz.js");   // 💡 Il Quiz (4 dic 2026, crea-gioco.js)
 
   // ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026): la frase corta e la durata di ogni gioco, sotto la copertina di «Come giocate?» ----
   // Scritte a mano (non sono nelle SCHEDE: le schede le rifà il programma). La frase: una riga o due, cosa si fa, per chi gioca,
@@ -188,6 +188,6 @@
   scheda("tombola", "tombola", {"nome":"Tombola","icona":"🧺","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("arena", "arena", {"nome":"L'Arena","icona":"🏟️","tema":"oro","descrizione":"24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Ognuno fa la sua coppia, poi si guarda tutti insieme","amici":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("stima", "stima", {"nome":"Indovina il Numero","icona":"🎯","tema":"oro","descrizione":"Quanti gradini ha il Torrazzo di Cremona? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.","giocatoriMin":3,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno dà il suo numero di nascosto","amici":true,"min":3}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
-  scheda("quiz", "quiz", {"nome":"Lo Sapevo!","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto tirate i malus agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
+  scheda("quiz", "quiz", {"nome":"Il Quiz","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto tirate i malus agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   // <<< SCHEDE
 })();

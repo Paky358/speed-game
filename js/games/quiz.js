@@ -1,5 +1,5 @@
 /* =========================================================
-   💡 Lo Sapevo! (id «quiz») — 🧰 nato il 4 dic 2026 con .agents/skills/nuovo-gioco/crea-gioco.js, poi il gioco vero
+   💡 Il Quiz (id «quiz»; fino al 4 dic 2026 sera «Lo Sapevo!») — 🧰 nato il 4 dic 2026 con .agents/skills/nuovo-gioco/crea-gioco.js, poi il gioco vero
    (le decisioni: docs/giochi/quiz.md). Solo online, 2-10, niente Bot.
    - Prima di ogni giro escono 3 CATEGORIE e tutti votano (8 s): vince la più votata (a pari voti la luce salta e sceglie).
      Una categoria giocata non torna nella partita. (La versione con la ruota è messa da parte: D:/SG-quiz-prove/gioco/quiz-con-ruota.js)
@@ -1370,7 +1370,7 @@
   }
 
   SG.registra({
-    id: ID, nome: "Lo Sapevo!", icona: "💡", tema: "oro",
+    id: ID, nome: "Il Quiz", icona: "💡", tema: "oro",
     descrizione: "Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto tirate i malus agli amici!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 2,
     modi: [],
