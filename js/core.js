@@ -1913,7 +1913,9 @@
       if (finito) return; finito = true; voloVia = null; clearTimeout(timer);
       if (fantasma && fantasma.parentNode) fantasma.parentNode.removeChild(fantasma);
       if (cover && cover.parentNode) cover.parentNode.removeChild(cover);
-      hero.style.opacity = ""; s.classList.remove("pg-vola");
+      hero.style.opacity = "";
+      // ⚠️ (4 dic 2026 sera, il proprietario: «dopo mezzo secondo… passa quello schemino nero») la classe pg-vola RESTA: toglierla
+      // rimetteva l'«entra» della schermata (da trasparente a piena in 0,25 s) a volo finito, e la pagina spariva per un attimo
     }
     voloVia = via;
     s.classList.add("pg-vola");   // (niente «entra» della schermata: entrano i pezzi, uno dopo l'altro)
@@ -1948,8 +1950,12 @@
       // 5) arrivata: un riflesso di luce le passa sopra una volta (come sulle figurine d'oro)
       var lu = hero.querySelector(".pg-luccica");
       if (lu) lu.animate([{ transform: "translateX(-110%) skewX(-18deg)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "translateX(260%) skewX(-18deg)", opacity: 0 }], { duration: 300, easing: "ease-out" });
-      if (cover) cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
-      timer = setTimeout(via, 150);
+      // la copertina che vola sfuma solo dopo due fotogrammi: intanto quella vera (che era nascosta) si è già disegnata sotto
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (finito) return;
+        if (cover) cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+        timer = setTimeout(via, 150);
+      }); });
     }, 470);
   }
   // la copertina che vola: un riquadro grande come la copertina della pagina (r1), spostato e rimpicciolito sopra la tessera (r0).
@@ -1994,6 +2000,7 @@
     var box = (foto && t.querySelector(".illustr")) || t.querySelector(".icona"), r0 = box && box.getBoundingClientRect(), buco = t.querySelector(".icona") || box;
     if (!r0 || !r0.width || r0.bottom < 0 || r0.top > (window.innerHeight || 0)) return;
     var v = { id: g.id, r: r0, foto: foto, iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0 };
+    var homeS = t.closest(".schermata"); if (homeS) homeS.style.animation = "none";   // (la home sotto è già piena: la pagina sopra sfuma, mai tutte e due a metà sul fondo)
     // la pagina resta sopra un attimo e sfuma; intanto la copertina rientra
     var ra = app.getBoundingClientRect(), fantasma = el("div", { class: "pg-fantasma sopra", "aria-hidden": "true", style: "left:" + ra.left + "px;width:" + ra.width + "px" });
     fantasma.inert = true; s.style.animation = "none"; hero.style.opacity = "0";

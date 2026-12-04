@@ -163,4 +163,47 @@
     if (err.length) no(err.join(" · "));
     return "volo andata e ritorno, a metà volo, dalle regole, riduci movimento: tutto a posto";
   } });
+
+  // cg3 (4 dic 2026 sera, il proprietario dal Samsung: «dopo mezzo secondo tipo fa che si ricarica, passa quello schemino nero»):
+  // fotogramma per fotogramma, dal tocco della tessera a 1,5 s dopo, la pagina non sparisce MAI: la schermata resta piena (nessuna
+  // dissolvenza che riparte), la copertina c'è sempre (quella che vola o quella vera), e non si ridisegna (stesso nodo).
+  COPIONE.aggiungi("cg3", { nome: "La pagina del gioco: niente lampo nero dopo il volo (fotogramma per fotogramma)", fai: async function () {
+    var err = [], righe = [], P = await W.apriTel("V3", { x: 0, salaSempre: true });
+    W.misuraTel("V3", 360, 780, 1150); await W.dorme(700);
+    var GG = [["Mini Asta del Fanta", "astafanta"], ["Indovina il prezzo", "prezzo"], ["Air Hockey", "hockey"], ["L'Arena", "arena"]];
+    for (var k = 0; k < GG.length; k++) {
+      var t = await W.aspetta(function () { return A.tessera(P, GG[k][0]); }, 8000); if (!t) { err.push("non trovo " + GG[k][0]); continue; }
+      t.scrollIntoView({ block: "center" }); await W.dorme(400);
+      var dati = await new Promise(function (fatto) {
+        var fr = [], t0 = P.performance.now(), s0 = null;
+        function foto() {
+          var d = P.document, s = d.querySelector(".schermata.pg"), h = s && s.querySelector(".pg-hero"), c = d.querySelector(".pg-volo");
+          var op = s ? +P.getComputedStyle(s).opacity : 0, oh = h ? +P.getComputedStyle(h).opacity : 0, oc = c ? +P.getComputedStyle(c).opacity : 0;
+          if (s && !s0) s0 = s;
+          fr.push({ t: Math.round(P.performance.now() - t0), op: op, copertina: Math.max(oh, oc), stesso: !s || s === s0, entra: s ? s.getAnimations().some(function (a) { return a.animationName === "entra"; }) : false });
+          if (P.performance.now() - t0 < 1500) P.requestAnimationFrame(foto); else fatto(fr);
+        }
+        t.click(); P.requestAnimationFrame(foto);
+      });
+      var brutti = dati.filter(function (f) { return f.t > 60 && (f.op < .97 || f.copertina < .97 || !f.stesso || f.entra); });
+      righe.push(GG[k][1] + " " + dati.length + " fotogrammi");
+      if (brutti.length) err.push(GG[k][1] + ": " + brutti.length + " fotogrammi con la pagina che sparisce o si rifà (il primo a " + brutti[0].t + " ms: " + JSON.stringify(brutti[0]) + ")");
+      // il ritorno con ‹: la home sotto è subito piena (niente dissolvenza della home mentre la pagina sopra sfuma)
+      var dietro = await new Promise(function (fatto) {
+        var fr = [], t0 = P.performance.now();
+        function foto() {
+          var h = P.document.querySelector("#app > .schermata.home");
+          fr.push({ t: Math.round(P.performance.now() - t0), op: h ? +P.getComputedStyle(h).opacity : 0 });
+          if (P.performance.now() - t0 < 700) P.requestAnimationFrame(foto); else fatto(fr);
+        }
+        var b = P.document.querySelector(".schermata.modo-fissa .testa .btn"); if (b) b.click(); P.requestAnimationFrame(foto);
+      });
+      var giu = dietro.filter(function (f) { return f.op < .97; });
+      if (giu.length) err.push(GG[k][1] + ", tornando: la home non è piena in " + giu.length + " fotogrammi (il primo a " + giu[0].t + " ms, " + giu[0].op + ")");
+      await W.dorme(300);
+    }
+    var f = document.getElementById("tel-V3"); if (f) f.remove();
+    if (err.length) no(err.join(" · "));
+    return righe.join(" · ") + ": la pagina sempre piena, la copertina sempre in vista; tornando la home subito piena";
+  } });
 })();
