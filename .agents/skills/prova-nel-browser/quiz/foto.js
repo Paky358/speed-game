@@ -80,7 +80,7 @@ async function turno() {
     }
     fs.writeFileSync(DIARIO, "Il Quiz in 4 + chi guarda + chi arriva tardi · " + new Date().toISOString() + (arg.video ? " · VIDEO" : "") + "\n");
     const AMICI = ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
-    const OPZ = [["musica", "diritto", "spazio"], ["cucina", "fumetti", "miti"]];
+    const OPZ = [["musicaita", "corpo", "serietv"], ["cucina", "musicamondo", "miti"]];
     await ev(([a, opz]) => (async () => {
       const prima = w => { w.__QUIZ_GIRI = 2; w.__quizOpz = JSON.parse(JSON.stringify(opz)); };
       const P = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" }, prima });
