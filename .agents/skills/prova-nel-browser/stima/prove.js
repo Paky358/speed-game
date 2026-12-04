@@ -1,6 +1,6 @@
 // PROVE di «Indovina il Numero» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
 //   (la cartella del progetto servita da un server statico sulla porta 8991, poi)
-//   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3
+//   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3,stima-b4
 // stima-b1 online: la tessera la vede solo IL PAPPONE (nascosto); saletta, «Comincia», partita intera in 3 domande (una sul
 //          gruppo): la stima segreta (mai nella foto), le stime in fila con le quote, le fiche, il numero vero, i punti giusti
 //          (+300 al più vicino, 🎯 Centro, fiche × quota, ultima doppia); Dina guarda col link (niente scala, targhetta del
@@ -8,7 +8,7 @@
 // stima-b2 online: l'host ricarica mentre si stima (la stima già data resta, nessuno torna in saletta), poi si spegne: un
 //          amico porta avanti la partita fino alla classifica.
 // stima-b3 sullo stesso telefono: in 3 passandosi il telefono, dalla tessera alla classifica del core.
-// stima-b4 i conti (senza rete): le quote, chi è più vicino, i pari, il Centro, la media del gruppo.
+// stima-b4 i trofei del gioco nascosto: chi non vede il gioco non li vede, nemmeno nei totali per livello; IL PAPPONE sì.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
@@ -216,5 +216,21 @@
     if (avanti < 2) no("«Avanti» toccato " + avanti + " volte");
     errori();
     return "in 3 sullo stesso telefono: " + stime + " stime, " + fiche + " puntate, " + passaggi + " passaggi di mano, fino alla classifica del core";
+  } });
+
+  // stima-b4 (4 dic 2026 sera): i trofei di un gioco nascosto non si vedono a chi non vede il gioco, nemmeno nei totali per livello
+  // in cima alla pagina dei trofei; IL PAPPONE (Paky) li vede.
+  COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": i trofei nascosti non contano nei totali di chi non vede il gioco", fai: async function () {
+    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(/\/\s*([\d.]+)/) || [])[1] || "").replace(/\./g, "") : NaN; }
+    var U = await W.apriTel("Ugo", { x: 740 }), P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    await W.aspetta(function () { return U.SGCuore && U.SGCuore.schermataSfide && P.SGCuore && P.SGCuore.schermataSfide; }, 8000);
+    U.SGCuore.schermataSfide(); P.SGCuore.schermataSfide(); await W.dorme(500);
+    var tu = tot(U), tp = tot(P), sU = U.SGCuore.trofeiDi(ID).length;
+    if (!(tu > 0) || !(tp > 0)) no("non trovo i totali del bronzo (Ugo " + tu + ", Paky " + tp + ")");
+    if (/Indovina il Numero/.test(U.document.body.textContent)) no("Ugo vede «" + NOME + "» nella pagina dei trofei");
+    if (!/Indovina il Numero/.test(P.document.body.textContent)) no("Paky (IL PAPPONE) non vede «" + NOME + "» nella pagina dei trofei (vede: " + [].map.call(P.document.querySelectorAll(".sg-nome"), function (e) { return e.textContent; }).join(", ") + " · giochi " + P.SGCuore.giochi.map(function (g) { return g.id; }).join(",") + ")");
+    if (tp - tu < 4) no("il bronzo di Ugo (" + tu + ") conta ancora i trofei nascosti (Paky " + tp + ")");
+    errori();
+    return "bronzo: Ugo " + tu + ", Paky " + tp + " · i " + sU + " trofei di «" + NOME + "» solo per IL PAPPONE";
   } });
 })();

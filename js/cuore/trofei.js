@@ -736,7 +736,8 @@
     }
     var totFatti = 0, totTrofei = 0, platini = 0, conPlatino = 0, perLiv = {};
     ["bronzo", "argento", "oro", "diamante"].forEach(function (l) { perLiv[l] = { fatti: 0, tot: 0 }; });
-    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
+    var vedo = {}; giochi.forEach(function (g) { vedo[g.id] = 1; });   // (4 dic 2026: i trofei dei giochi nascosti non contano nei totali di chi non li vede)
+    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p || !vedo[t.gioco]) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
     giochi.forEach(function (g) { var c = contaTrofei(prof, g.id); totFatti += c.fatti; totTrofei += c.tot; if (c.tot) conPlatino++; if (platinato(prof, g.id)) platini++; });
     var pctTot = Math.floor(totFatti * 100 / Math.max(1, totTrofei));
     function cella(cls, ico, nome, f, t) {

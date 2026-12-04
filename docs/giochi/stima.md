@@ -5,7 +5,7 @@ Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si s
 
 - Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
   fatte da `D:/SG-stima-prove/domande/fai-dati.js` (non si cambiano a mano). Le prove: `.agents/skills/prova-nel-browser/stima/prove.js`
-  (`stima-b1,stima-b2,stima-b3`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
+  (`stima-b1,stima-b2,stima-b3,stima-b4`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
 
 ## Come si gioca (4 dic 2026, chiesto dal proprietario tramite il Cervello: «costruisci direttamente»)
 1. **La stima segreta**: tutti la domanda, ognuno dà il suo NUMERO in segreto (45 s online; sullo stesso telefono ci si passa il telefono).
@@ -53,3 +53,5 @@ Prove: `window.__stimaDomande` (quante domande) e `window.__stimaForza` (quali, 
   e `ultimaPartitaTrofei`), mai per chi guarda né nelle prove. Online i conti li fa chi tiene la partita e li manda nella foto della fine
   (`vm.stat`, `vm.pid`): ognuno salva i suoi; sullo stesso telefono si salva solo chi ha il nome del profilo. Finché il gioco è nascosto i
   trofei non si vedono: le pagine dei trofei leggono `cuore.giochi`, che non ha i giochi nascosti (solo IL PAPPONE li vede).
+  Anche i totali per livello in cima alla pagina dei trofei (🥉 🥈 🥇 💎) contano solo i giochi che uno vede (`vedo` in
+  `js/cuore/trofei.js`, 4 dic 2026): prima contavano anche i trofei dei giochi nascosti. Prova stima-b4.
