@@ -1,0 +1,56 @@
+# 💡 Il Quiz (id `quiz`)
+
+🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 2-10 giocatori, categoria «parole», solo online, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE; niente novità finché è nascosto). Il nome: «Lo Sapevo!» fino al 4 dic 2026 sera, poi **«Il Quiz»** (il proprietario: «Lo Sapevo mi piace, ma il quiz è più chiaro anche per i nuovi»); cambia solo quello che si legge, id e file restano `quiz`; «Si gioca al Quiz» lo fa `cuore.aGioco`.
+Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dei quiz di partenza, foto, video, copertina) sta in `D:/SG-quiz-prove/` (LEGGIMI.md lì e in `gioco/`).
+
+- Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 24 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).
+- Le prove: `.agents/skills/prova-nel-browser/quiz/prove.js` (`quiz-b1,quiz-b2`). Foto e video di una partita: `quiz/foto.js --porta 8991 --dove … [--video]`.
+
+## Come si gioca (4 dic 2026 sera: le decisioni del Cervello col proprietario, al posto di quelle del mattino)
+Riassunto completo in D:/SG-quiz-prove/DECISIONI.md. La versione con la RUOTA (spinta col dito, 8 spicchi) è messa da parte, non buttata: D:/SG-quiz-prove/gioco/quiz-con-ruota.js (e il commit f7537e2f del ramo `quiz`).
+1. **Il voto della categoria** (`votazione`, `vota`, `scegli`): prima di ogni giro escono 3 categorie (`OPZ`) e tutti votano dal telefono (8 s, `T_BASE.voto`; se votano tutti si va avanti subito). Vince la più votata; a pari voti (o nessun voto) una a caso, con la luce che salta tra le pari 1-2 s (`H.luce`: `seq` e `dur`, uguale su tutti i telefoni). Le 3 categorie cambiano ogni volta (prima quelle mai proposte nella partita, `H.offerte`) e una categoria già giocata non torna (`H.usate`). Chi guarda vede il voto ma non vota.
+2. **3 domande per categoria** (`DOM_GIRO`), prima più facile, poi media, poi difficile (`ORDINE_D`), mai una già uscita nella partita; memoria delle uscite sul telefono di chi tiene la partita (`sg-quiz-uscite`, 5.000). Corta 4 categorie (12 domande), Normale 5 (15, di partenza), Lunga 7 (21).
+3. **Rispondono TUTTI**, ognuno dal suo telefono, un tocco solo. Domanda, risposte e malus arrivano insieme. Quando hanno risposto tutti si va subito al risultato.
+4. **I punti** (`valore`): il valore resta FERMO a 500 per i primi 6 s (`T_BASE.fermo`), poi scende fino a 0 in 12 s (`scende`), a passi di 10. Giusta = + il valore in quel momento; SBAGLIATA = − il valore in quel momento (sbagliata subito = −500); nessuna risposta = 0. Il totale può andare sotto zero. Il tempo lo misura il telefono di chi risponde.
+5. **Il risultato**: «✅ Giusta! +420» (verde), «❌ Sbagliata: −380» (rosso), «⏰ Nessuna risposta: 0 punti»; sotto ogni risposta chi l'ha data coi punti col segno; i fumetti sui punteggi in alto (rossi quelli in meno). Si vede anche chi ha tirato cosa a chi.
+6. Classifica: punti e giuste.
+
+## I malus (4 dic 2026 sera)
+- **4 a testa per tutta la partita** (3 nella Corta, `MANO_L`), uguali per tutti, NIENTE extra a chi è ultimo. Si hanno in mano dall'inizio (`daiMano`), a caso e di tipi diversi. Chi arriva tardi riceve i suoi quando entra. Nella foto della partita MAI le mani: ognuno riceve la sua con un messaggio privato (`mano`).
+- **Quando si tirano** (`puoTirare`): PRIMA della domanda, durante l'annuncio della categoria (5 s, per la domanda 1 del giro) e durante il risultato della domanda prima (per la 2 e la 3). Alla PRIMA domanda della partita nessuno lancia malus (all'annuncio della prima categoria il vassoio è spento: «Alla prima domanda niente malus»). UNO a testa per domanda (`tirato`).
+- **I limiti**: sulla stessa persona al massimo 3 malus insieme (`COLPI_MAX`), tutti diversi; ognuno può colpire la stessa persona UNA volta sola per categoria (`colpitiCat`, si azzera a ogni categoria nuova): il bersaglio è spento, «già colpito: alla prossima categoria». L'host lo controlla anche se un telefono manda la mossa lo stesso.
+- **Ogni malus porta il nome di chi l'ha lanciato** («🟢 Melma da Paky», `.quiz-colpi`).
+- **I malus coprono anche la domanda**, ma non fanno MAI toccare una risposta per sbaglio:
+  - 🟢 **Melma**: copre domanda e risposte, si toglie strofinando col dito (un tocco fermo dove è già pulito passa sotto);
+  - 💣 **Bombe**: tre bombe camminano sullo schermo; il tocco prende la bomba, MAI la risposta sotto: esplosione e fumo per 2 s (`T_BASE.fumo`), poi un attimo di blocco;
+  - 🧊 **Ghiaccio**: le risposte si leggono, ma il ghiaccio si rompe con 4 tocchi (dopo la rottura un attimo di blocco);
+  - 🌀 **Giostra**: le risposte cambiano posto due volte (dopo ogni scambio un attimo di blocco, così il dito non prende quella arrivata al suo posto);
+  - 🐛 **Tarlo**: si mangia un po' di lettere della domanda e delle risposte;
+  - 🪞 **Specchio**: domanda e risposte allo specchio;
+  - ⏱️ **Fretta**: metà del tempo (3 s fermo, poi giù in 6 s).
+- Un malus tirato a chi esce torna a chi l'aveva tirato.
+
+## Online
+Host-autoritativo dal kit: `riprende` e `riserva`. Se chi tiene la partita ricarica, la partita riprende dal passo di prima (`riparti`): il voto si rifà; una domanda a metà si rifà con una domanda NUOVA e i suoi malus tornano in arrivo (mai punti dati due volte). Chi arriva tardi entra dalla categoria dopo con 0 punti e la sua mano di malus (`prossimi`). Chi guarda col link vede tutto (niente vassoio, niente tocchi, targhetta del core).
+Solo online, 2-10, niente Bot e niente «stesso telefono» (rispondono tutti insieme, ognuno dal suo).
+Per le prove: `window.__QUIZ_TEMPI` (tempi più corti), `window.__QUIZ_GIRI` (quante categorie), `window.__quizForza` (le domande per testo), `window.__quizOpz` (le 3 categorie del voto), `window.__quizH()`, `window.__quizMani(id, tipi)` e `window.__quizMossa(id, mossa)` sul telefono di chi tiene la partita.
+
+## Le domande (4 dic 2026 sera)
+24 categorie (`SG_QUIZ_ARG`): Calcio, Altri sport, Storia, Geografia, Cinema e TV, Musica, Scienza e corpo umano, Animali e natura, Cucina, Italia e tradizioni, Tecnologia e invenzioni, Arte libri e parole, Videogiochi e cartoni, Anni 80 90 e 2000, Personaggi famosi, Motori e viaggi e le 8 nuove Diritto e leggi, Spazio e astronomia, Miti e leggende, Fumetti e supereroi, Moda e stile, Numeri e matematica, Modi di dire e proverbi, Giochi e passatempi. 1.401 domande, almeno 52 per categoria.
+- Le prime 12 vengono dal Muro (`data/muro-domande.js`) con le risposte sbagliate che mancavano aggiunte da aiutanti; le altre 12 sono nuove (con la fonte).
+- Tutte rilette da controllori (D:/SG-quiz-prove/domande/critica: `via-*.json` tolte, `correggi-*.json` corrette, col perché); le 8 nuove con una seconda fonte cercata sul web (D:/SG-quiz-prove/domande/CRITICA-NUOVE.md). Nel gioco una sbagliata TOGLIE punti: nel dubbio la domanda si toglie. I doppioni tra categorie si tolgono da quella che ne ha di più (`critica/via-doppi.json`).
+- Regole per chi scrive e controlla: `D:/SG-quiz-prove/domande/ISTRUZIONI.md` e `CATEGORIE-NUOVE.md` (vera e sicura, 3 sbagliate sicuramente sbagliate dello stesso tipo, non invecchia, corta, niente politica di oggi né religione).
+- Una domanda nuova si aggiunge nei file di `D:/SG-quiz-prove/domande/` e si rifà il file con `fai-dati.js`.
+
+## I conti (partite finte, D:/SG-quiz-prove/sim/sim.js, risultati in risultati.txt)
+- Chi tocca una risposta a caso appena vede la domanda perde: in media −3.742 a partita, sotto zero 98 volte su 100.
+- Il più bravo non vince sempre: in un gruppo vero (sanno 62%, 56%, 50%, 44% delle domande) vince il 46% in 4 e il 31% in 8.
+- I malus pesano poco sui punti (al più bravo tolgono circa 100 punti a partita, quasi niente sulla vittoria), perché il valore resta fermo a 500 per 6 s: sono soprattutto divertimento.
+
+## Le prove
+```
+"C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica quiz/prove.js --prova quiz-b1,quiz-b2
+```
+- quiz-b1: online in 4 + Dina che guarda + Ugo che arriva a metà: nascosto agli altri, il voto della prima categoria in parità (la luce), niente malus alla prima domanda, sbagliata subito = −500, TRE malus su Luca (🟢 💣 🧊) che coprono anche la domanda e non fanno mai toccare una risposta per sbaglio, il nome di chi li ha tirati, la stessa persona colpita due volte nella stessa categoria NON passa («già colpito»), alla categoria dopo sì; la categoria più votata; mai una categoria ripetuta; classifica sotto zero e nuova partita.
+- quiz-b2: chi tiene la partita ricarica mentre si risponde (domanda rifatta, il malus resta), poi si spegne: un amico porta avanti fino alla classifica.
+- Niente `--veloce` necessario: le prove usano già tempi corti.
