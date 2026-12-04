@@ -664,7 +664,7 @@
       ui.premi, ui.vicino, ui.mezzo, ui.piede, ui.festa, ui.spia ]);
     s._contenuto.appendChild(ui.wrap);
     t.mostra(s);
-    var ro = function () { if (!document.body.contains(s)) { window.removeEventListener("resize", ro); return; } adatta(ui); };
+    var ro = function () { if (!document.body.contains(s)) { window.removeEventListener("resize", ro); return; } adatta(ui); stringiPremi(ui.premi); if (ui.spio) { ui.spia.__k = null; disegnaSpia(ui); } };
     window.addEventListener("resize", ro);
     return ui;
   }
@@ -797,6 +797,25 @@
         el("b", { text: NOME_PREMIO[p.t] }),
         el("span", { text: visto ? elenco(nomi) : "🌰 " + fmtN(p.q) }) ]));
     });
+    stringiPremi(ui.premi);
+  }
+  // mai «…»: prima si rimpicciolisce la scritta (fino a 8 px), poi i premi vanno su due righe, i nomi vanno a capo
+  function stringiPremi(box) {
+    if (!box || !box.offsetParent) { if (box) requestAnimationFrame(function () { if (box.offsetParent) stringiPremi(box); }); return; }
+    box.classList.remove("due");
+    for (var giro = 0; giro < 2; giro++) {
+      var largo = true;
+      [].forEach.call(box.children, function (pr) {
+        [].forEach.call(pr.children, function (x) {
+          var f = x.tagName === "B" ? 11.2 : 11;
+          x.style.fontSize = f + "px";
+          while (f > 8 && (x.scrollWidth > pr.clientWidth - 4 || (x.tagName === "SPAN" && x.scrollHeight > f * 2.6))) { f -= 0.5; x.style.fontSize = f + "px"; }
+          if (x.scrollWidth > pr.clientWidth - 4) largo = false;   // (anche un nome lungo che non ci sta: due righe di premi)
+        });
+      });
+      if (largo || giro) break;
+      box.classList.add("due");
+    }
   }
   function uniche(l) { var o = []; l.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
   // chi è più vicino al prossimo premio, coi soli numeri che si vedono (mai quello che si sta ancora chiamando)
@@ -853,6 +872,8 @@
       nomi.appendChild(el("button", { class: "tb-chip" + (id === ui.spio ? " attiva" : ""), text: nomeDi(vm, id, cb) + (manca[id] ? " · " + manca[id] : ""), onclick: function () { ui.spio = id; box.__k = null; disegnaSpia(ui); } }));
     });
     var carte = el("div", { class: "tb-spia-carte" });
+    var W = (ui.wrap.clientWidth || 360) - 20, cw = Math.max(14, Math.min(46, Math.floor((W - 6 - 16) / 9)));
+    carte.style.setProperty("--tb-cw", cw + "px"); carte.style.setProperty("--tb-ch", Math.round(cw * 1.05) + "px"); carte.style.setProperty("--tb-cf", Math.round(cw * 0.6) + "px");
     leggiCarte(vm.carte[ui.spio]).forEach(function (cell, ci) {
       var c = cartella(el, cell, ci, null);
       c.cell.forEach(function (n, i) { if (n && usc[n]) c.celle[i].classList.add("segnato"); });
@@ -1150,26 +1171,26 @@
       ".tb-palco.chiamo{border-color:#ffc247;box-shadow:0 0 0 2px rgba(255,194,71,.6),0 0 30px rgba(255,194,71,.3)}",
       ".tb-palco.chiamo .tb-smt{font-size:1.2rem;color:#ffd27a}",
       ".tb-detto{background:linear-gradient(160deg,#3ee0a8,#1c9b72)!important;color:#08251b!important}",
-      ".tb-vicino{flex:none;height:30px;border:0;border-radius:99px;padding:0 12px;background:rgba(255,194,71,.1);color:#ffd27a;font:inherit;font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}",
+      ".tb-vicino{flex:none;min-height:30px;border:0;border-radius:16px;padding:5px 12px;line-height:1.2;background:rgba(255,194,71,.1);color:#ffd27a;font:inherit;font-size:.82rem;font-weight:800;white-space:normal;cursor:pointer}",
       ".tb-cc.auto{background:#b31a48}",
       ".tb-cart.sola .tb-cc{cursor:default}",
       ".tb-spia{position:absolute;inset:0;z-index:7;display:none;background:rgba(8,10,20,.96);padding:calc(10px + env(safe-area-inset-top)) 10px 10px}",
       ".tb-spia.su{display:flex}",
       ".tb-spia-in{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}",
       ".tb-spia-testa{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.05rem}",
-      ".tb-spia-nomi{display:flex;flex-wrap:wrap;gap:5px;flex:none}",
-      ".tb-spia-carte{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;align-content:start;--tb-cw:16px;--tb-ch:20px;--tb-cf:11px}",
-      ".tb-spia-carte .tb-cart{justify-content:center}",
+      ".tb-spia-nomi{display:flex;flex-wrap:wrap;gap:5px;flex:none}",".tb-spia-nomi .tb-chip{height:auto;min-height:32px;white-space:normal}",
+      ".tb-spia-carte{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:10px}",
+      ".tb-spia-carte .tb-cart{flex:none}",
       ".tb-cartellone .tb-smt{font-size:clamp(1.1rem,3vh,2.2rem)}",
       ".tb-ultimi{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}",
       ".tb-ultimi:empty{display:none}",
       ".tb-u{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;color:#5a1626;background:radial-gradient(circle at 35% 30%,#fff7e6,#e6c690);opacity:.9}",
       ".tb-u:nth-child(n+4){display:none}",
       // i premi
-      ".tb-premi{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}",
+      ".tb-premi{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}",".tb-premi.due{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}",
       ".tb-pr{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 3px;border-radius:12px;background:var(--o-carta,rgba(30,36,62,.58));border:1px solid var(--o-filo,rgba(255,255,255,.09));color:inherit;font:inherit;text-align:center}",
-      ".tb-pr b{font-size:.7rem;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb-pr span{font-size:.68rem;font-weight:700;color:var(--o-testo-2,#a6acc8);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      "@media (max-width:390px){.tb-pr b{font-size:.6rem;letter-spacing:-.02em}.tb-pr span{font-size:.62rem}}",".tb-pr.palio{border-color:#ffc247;box-shadow:0 0 0 1px rgba(255,194,71,.5),0 0 14px rgba(255,194,71,.25)}",
+      ".tb-pr b{font-size:.7rem;font-weight:900;max-width:100%;white-space:nowrap;letter-spacing:-.01em}.tb-pr span{font-size:.68rem;font-weight:700;color:var(--o-testo-2,#a6acc8);max-width:100%;white-space:normal;line-height:1.15;overflow-wrap:normal;word-break:normal;hyphens:none}",
+      ".tb-pr.palio{border-color:#ffc247;box-shadow:0 0 0 1px rgba(255,194,71,.5),0 0 14px rgba(255,194,71,.25)}",
       ".tb-pr.vinto{background:rgba(62,224,168,.12);border-color:rgba(62,224,168,.45)}.tb-pr.vinto span{color:#9ff3d4}",
       ".tb-pr.mio{background:rgba(255,194,71,.18);border-color:#ffc247}.tb-pr.mio span{color:#ffd27a}",
       // le cartelle
