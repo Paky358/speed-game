@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 521,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata scorre più liscia",
+    descrizione: [
+      "🏠 Scorrendo i giochi nella prima schermata il telefono fa molta meno fatica: prima ridisegnava tutto il fondo blu notte a ogni movimento del dito, ora no. L'aspetto è lo stesso."
+    ]
+  },
+  {
     v: 520,
     data: "4 dicembre 2026",
     titolo: "L'Asta: arriva «🏦 Il Colpo in Banca»",

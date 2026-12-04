@@ -351,8 +351,13 @@ img{ max-width:100%; }
    ========================================================= */
 
 /* --- Sfondo blu profondo + trama esagonale (nido d'ape) sottile --- */
+/* (4 dic 2026) la sfumatura sta nel pezzo fisso body::after, non più «fixed» sul body (vedi «tema-oro» più giù); come prima copre il nido d'ape */
 body{
-  background:radial-gradient(125% 95% at 50% -12%, #26386f 0%, #16234f 46%, #0c1636 100%) fixed, #0c1636;
+  background:transparent;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(125% 95% at 50% -12%, #26386f 0%, #16234f 46%, #0c1636 100%);
 }
 body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
@@ -2463,8 +2468,14 @@ input, textarea, [contenteditable="true"]{ -webkit-user-select:text; user-select
 }
 .schermata.oro{ background:transparent; }
 /* la pagina dietro le schermate .oro: blu notte coi bordi più scuri (sopra ci sono le luci di js/sfondo.js), senza il nido d'ape */
-html body.tema-oro{ background:radial-gradient(130% 70% at 50% 0%, #131733 0%, var(--o-fondo) 55%, #080a15 100%) fixed, var(--o-fondo); color:var(--o-testo); }
+/* (4 dic 2026, la home che «lagga» scorrendo) la sfumatura sta in body::after, fisso e a tutto schermo, e NON più come
+   «background-attachment:fixed» sul body: col fondo fisso il telefono ridisegnava tutta la pagina a ogni fotogramma mentre si
+   scorre. Stesso disegno di prima: il pezzo fisso è grande quanto lo schermo come il fondo fisso, e sta SOPRA lo sfondo animato
+   e il nido d'ape (dal 30 nov, col colore di html nella testa della pagina, il fondo del body li copriva: oggi non si vedono).
+   MAI rimettere «fixed» su un fondo del body o di html */
+html body.tema-oro{ background:transparent; color:var(--o-testo); }
 html body.tema-oro::before{ display:none; }
+html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #131733 0%, var(--o-fondo) 55%, #080a15 100%); }
 
 /* ---- i simboli puliti al posto delle emoji (js/stile.js) ---- */
 .oro .emo{ display:inline-block; position:relative; width:1.18em; height:1.18em; vertical-align:-.22em; overflow:hidden; text-indent:-99em; white-space:nowrap; line-height:1; flex:0 0 auto; }
