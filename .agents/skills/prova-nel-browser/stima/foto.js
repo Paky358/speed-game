@@ -81,13 +81,13 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
       await scatta(n, k + "-" + f + "-780", 360, 780);
       if (!solo) await scatta(n, k + "-" + f + "-640", 360, 640);
     }
-    fs.writeFileSync(DIARIO, "A Occhio e Croce in 4 + chi guarda · " + new Date().toISOString() + "\n");
+    fs.writeFileSync(DIARIO, "Indovina il Numero in 4 + chi guarda · " + new Date().toISOString() + "\n");
     const AMICI = ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
     // la stanza
     await ev(([a, dom]) => (async () => {
       const P = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" } });
       P.__stimaForza = dom;
-      const C = await window.apriStanza(P, "A Occhio e Croce"); window.__C = C;
+      const C = await window.apriStanza(P, "Indovina il Numero"); window.__C = C;
       for (let i = 0; i < a.length; i++) await window.apriTel(a[i], { hash: "gioco=stima&stanza=" + C, x: 380 * (i + 1) });
     })(), [AMICI, DOMANDE]);
     const vm = () => ev(() => COPIONE.aiuti.vm(window.__C) || {});

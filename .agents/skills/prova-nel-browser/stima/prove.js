@@ -1,4 +1,4 @@
-// PROVE di «A Occhio e Croce» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
+// PROVE di «Indovina il Numero» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
 //   (la cartella del progetto servita da un server statico sulla porta 8991, poi)
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3
 // stima-b1 online: la tessera la vede solo IL PAPPONE (nascosto); saletta, «Comincia», partita intera in 3 domande (una sul
@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
-  var ID = "stima", NOME = "A Occhio e Croce", MIN = 3, MAX = 10;
+  var ID = "stima", NOME = "Indovina il Numero", MIN = 3, MAX = 10;
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
   var X = W["PROVE_" + ID] = {};
   function F(n) { return W.finestra(n); }
@@ -108,7 +108,9 @@
     if (!await W.aspetta(function () { return (vm(C).prossimi || []).some(function (p) { return p.nome === "Ugo"; }); }, 8000)) no("Ugo arrivato a metà non aspetta la domanda dopo");
     if (chi(C, "Ugo")) no("Ugo arrivato a metà è entrato subito in partita");
     if (!await W.aspetta(function () { return /Entri alla prossima/.test(T(F("Ugo"))); }, 6000)) no("Ugo non legge «Entri alla prossima» («" + T(F("Ugo")).slice(0, 120) + "»)");
-    var prima = {}, rivelazioni = 0, gruppo = 0, entrato = false, spoiler = [];
+    var prima = {}, rivelazioni = 0, gruppo = 0, entrato = false, spoiler = [], salvati = [];
+    // 🏆 i trofei: si salvano solo a fine partita, una volta, mai per chi guarda (Dina)
+    W.__spiaProgressi = function (nome, a) { if (a && a[1] === ID) salvati.push({ nome: nome, incr: a[2] || [], set: a[4] || [], fase: vm(C).fase }); };
     await X.gioca(C, {
       ogni: function (v) {
         var s = JSON.stringify(v);
@@ -128,14 +130,29 @@
     if (gruppo !== 1) no("domande sul gruppo: " + gruppo + " invece di 1");
     if (!entrato) no("Ugo non è entrato alla domanda dopo");
     if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
+    var prestoT = salvati.filter(function (x) { return x.fase !== "fine"; });
+    if (prestoT.length) no("trofei salvati prima della fine: " + prestoT.map(function (x) { return x.nome; }).join(", "));
+    if (!await W.aspetta(function () { return tutti.concat(["Ugo"]).every(function (n) { return salvati.some(function (x) { return x.nome === n; }); }); }, 6000))
+      no("i trofei non li salvano tutti a fine partita (salvati: " + salvati.map(function (x) { return x.nome; }).join(", ") + ")");
+    if (salvati.some(function (x) { return x.nome === "Dina"; })) no("Dina che guarda ha salvato i trofei");
+    var vinc = (vm(C).classifica || []).filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
+    tutti.concat(["Ugo"]).forEach(function (n) {
+      var mie = salvati.filter(function (x) { return x.nome === n; }); if (mie.length !== 1) no(n + " ha salvato i trofei " + mie.length + " volte");
+      var inc = {}; (mie[0] ? mie[0].incr : []).forEach(function (p) { inc[p[0]] = p[1]; });
+      if (inc.partite !== 1) no(n + ": «partite» non è +1");
+      if ((inc.vittorie || 0) !== (vinc.indexOf(n) >= 0 ? 1 : 0)) no(n + ": la vittoria contata male (" + (inc.vittorie || 0) + ")");
+    });
+    var nTrofei = salvati.length;
     if (!await W.aspetta(function () { var b = P.document.querySelector(".fine-tasti"); return b && b.querySelectorAll("button").length; }, 6000)) no("l'host non ha i tasti di fine del core");
     var b = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll("button"), function (x) { return /Nuova partita|Rivincita/.test(x.textContent) && x.offsetParent; }); }, 6000);
     if (!b) no("l'host non ha «Nuova partita»");
     b.click();
     if (!await W.aspetta(function () { return vm(C).fase === "lobby" && amici.concat(["Ugo"]).every(function (n) { return chi(C, n); }); }, 12000))
       no("alla nuova partita non sono tutti in saletta (dentro: " + (vm(C).players || []).map(function (p) { return p.nome; }).join(", ") + ")");
+    if (salvati.length !== nTrofei) no("i trofei si sono salvati di nuovo con la nuova partita");
+    W.__spiaProgressi = null;
     errori();
-    return "in 3 + Ugo arrivato a metà + Dina che guarda · 3 domande (1 sul gruppo) · conti giusti · niente segreti nella foto · nuova partita";
+    return "in 3 + Ugo arrivato a metà + Dina che guarda · 3 domande (1 sul gruppo) · conti giusti · niente segreti nella foto · trofei salvati una volta a fine partita (non da Dina) · nuova partita";
   } });
 
   COPIONE.aggiungi(ID + "-b2", { nome: NOME + ": l'host ricarica mentre si stima, poi si spegne (un amico porta avanti)", fai: async function () {
