@@ -27,7 +27,7 @@ niente promesse false; gli indirizzi delle pagine NON cambiano.
 | La Patata Bollente | patata bollente gioco online | gioco della bomba · gioco di parole veloce | suggerito da Google |
 | Indovina il Paese | indovina il paese dal piatto | indovina il piatto · indovina il paese gioco | «dal cibo» e «dal piatto» sono suggeriti |
 | Il Muro | il muro gioco online | quiz a squadre online · gioco a squadre di domande | il nome del programma TV non si scrive |
-| L'Asta | gioco dell'asta online | asta con gli amici · gioco di carte all'asta | poche ricerche |
+| L'Asta | gioco dell'asta online | gioco zombie online con amici · sopravvivenza zombie · chi sopravvive | dal 3 dic 2026 l'Asta è la «Sopravvivenza Zombie» (un tema solo, racconto al posto del voto): poche ricerche sul nome, «zombie» e «sopravvivere» descrivono il gioco |
 | La Scalinata | gioco di bluff online | gioco dei numeri · gioco di intuito | poche ricerche |
 | Al Galoppo! | corsa dei cavalli online | corsa dei cavalli gioco online · gioco cavalli gratis | suggerito da Google; il nome viene dopo nel titolo |
 | Palla Matta | gioco dei pioli online | gioco della pallina che rimbalza | il nome dell'originale non si scrive |

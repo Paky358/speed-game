@@ -26,6 +26,13 @@
   var SALTI_TEMI = [1, 3], SALTI_FANTA = [1, 2, 5];
   // i 4 round dei temi, uno diverso dall'altro (come in Modern Art): si spengono nel ⚙️ con «🔨 Tutti normali»
   var TIPI_ROUND = ["normale", "busta", "doppio", "pacco"];
+  // 🔨 (3 dic 2026 notte, il proprietario: «quelle regole le toglierei, sia quella della busta chiusa che dell'oggetto in sé. Voglio un'asta normale
+  // senza complicazioni») i round speciali dei temi sono SPENTI per tutti: i 4 round sono l'asta normale, un oggetto alla volta (il RIALZO DA SOLI resta).
+  // Niente scelta «🎭 I round» nel ⚙️, niente round nel riassunto e nelle regole; una regola ricordata coi round speciali e una partita ripresa a metà
+  // diventano l'asta normale (senzaRoundSpeciali). true = tornano come prima. La Mini Asta del Fanta non c'entra: le sue buste restano.
+  // (window.__astaRoundSpeciali: solo per le prove di prima, che provano ancora i round speciali)
+  var ROUND_SPECIALI = false;
+  function roundSpeciali() { return ROUND_SPECIALI || !!window.__astaRoundSpeciali; }
   var INFO_TIPO = {
     normale: { icona: "🔨", nome: "Asta normale", spiega: "Si rilancia a voce alta: allo scadere del tempo vince chi offre di più." },
     busta: { icona: "✉️", nome: "Busta chiusa", spiega: "Ognuno scrive in segreto quanto offre: si aprono le buste insieme e vince l'offerta più alta (a pari offerta, chi ha chiuso prima)." },
@@ -1395,7 +1402,59 @@
     ".sa-sala:not(.st-stadio) .sa-foglio .as-palio .ph,.sa-sala:not(.st-stadio) .sa-foglio .as-rose-nome{color:#fff;}",
     ".sa-sala:not(.st-stadio) .sa-foglio .etichetta,.sa-sala:not(.st-stadio) .sa-foglio .as-rose-vuota{color:var(--o-tenue);}.sa-sala:not(.st-stadio) .sa-foglio .as-rose{border-top-color:var(--o-filo);}",
     // 🔤 (25 nov 2026, il proprietario: «la g di Rigoni è tagliata») le scritte che tagliano da sole quello che esce (overflow nascosto, per i «…») lasciano lo spazio per la coda di g, j, p, q, y: padding sotto e margine negativo uguale, così niente si sposta. Prova lg1 (preferiti/asta-lettere.js)
-    ".st-nome,.st-sq-nomi b,.st-sq-nomi small,.mc-rosa-t b,.mc-rose.alta .mc-sq,.st-gio-nome,.st-pf-nome b,.st-pf-nome small,.st-bar-in span,.st-pag-testa span,.st-pv>span,.st-tv-nome,.st-tv-altri,.st-tv-tit,.st-rivela.zona .st-gio-zona,.mc-p>span{padding-bottom:.24em;margin-bottom:-.24em;}"
+    ".st-nome,.st-sq-nomi b,.st-sq-nomi small,.mc-rosa-t b,.mc-rose.alta .mc-sq,.st-gio-nome,.st-pf-nome b,.st-pf-nome small,.st-bar-in span,.st-pag-testa span,.st-pv>span,.st-tv-nome,.st-tv-altri,.st-tv-tit,.st-rivela.zona .st-gio-zona,.mc-p>span{padding-bottom:.24em;margin-bottom:-.24em;}",
+    // 🔨 L'ASTA DEI TEMI SENZA LA SALA (3 dic 2026 sera, il proprietario: «voglio che torni come era una volta, con l'oggetto all'asta, senza la sala
+    // dove uno alza il cartellino… con le emoticon non ha senso, e preferisco uno sfondo più pulito… magari uno personalizzato per ogni tema»):
+    // al centro l'oggetto grande con l'offerta, sotto il tempo e i gettoni di chi gioca, in basso i tasti. Niente banditore, sedie né palette.
+    // Lo sfondo: l'immagine ferma del tema (carte/asta/sfondi/<tema>.webp, la fa il proprietario con Gemini: SFONDI_TEMI); finché manca, il fondo scuro qui sotto
+    ".schermata.sa-sala.ab{background:radial-gradient(120% 70% at 50% 34%,#1c2246 0%,#121633 46%,#0a0c1c 100%);--ab-em:clamp(60px,calc(var(--alt,100dvh)*.18),150px);--ab-gt:clamp(40px,calc(var(--alt,100dvh)*.082),70px);}",
+    ".schermata.sa-sala.ab::before{display:none;}",
+    ".schermata.sa-sala.ab::after{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 56%,rgba(4,6,16,.5) 100%);}",
+    ".schermata.sa-sala.ab .ab-sfondo{filter:none;}",
+    ".schermata.sa-sala.ab .ab-sfondo.img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,24,.4) 0%,rgba(8,10,24,0) 20%,rgba(8,10,24,0) 52%,rgba(8,10,24,.75) 100%);}",
+    // l'oggetto al centro: il riquadro di vetro con il medaglione grande, il nome, e sotto l'offerta
+    ".schermata.sa-sala.ab .ab-centro{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 16px 0;}",
+    ".schermata.sa-sala.ab .ab-pannello{flex:none;margin:0;width:100%;max-width:400px;flex-direction:column;align-items:stretch;gap:10px;padding:16px 14px 12px;border-radius:26px;}",
+    ".schermata.sa-sala.ab .sa-lotto{flex:none;background:none;box-shadow:none;padding:0;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em{width:var(--ab-em);height:var(--ab-em);font-size:calc(var(--ab-em)*.5);margin:0 auto 10px;line-height:1;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em svg{width:60%;height:60%;}",
+    ".schermata.sa-sala.ab .sa-carta-in .em.as-em2 .b{font-size:.42em;right:-2%;bottom:-2%;}",
+    ".schermata.sa-sala.ab .sa-carta-in .nm{font-size:1.4rem;line-height:1.14;}",
+    ".schermata.sa-sala.ab .sa-sotto{font-size:.8rem;margin-top:4px;}",
+    ".schermata.sa-sala.ab .sa-prezzo{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);}",
+    ".schermata.sa-sala.ab .sa-prezzo small{width:100%;}",
+    ".schermata.sa-sala.ab .sa-prezzo b{display:inline-block;font-size:2.5rem;line-height:1.05;}",
+    ".schermata.sa-sala.ab .sa-prezzo b.su{animation:abSu .45s cubic-bezier(.3,1.6,.5,1);}",
+    "@keyframes abSu{0%{transform:scale(1.32)}100%{transform:scale(1)}}",
+    ".schermata.sa-sala.ab .sa-prezzo span{margin-top:0;padding:4px 13px;font-size:.86rem;max-width:60%;}",
+    ".schermata.sa-sala.ab .sa-prezzo span.vuoto{background:rgba(255,255,255,.1);color:var(--o-tenue);box-shadow:none;}",
+    // la riga delle battute e del conto alla rovescia («5 e uno…»): solo scritta, al posto del fumetto del banditore
+    ".schermata.sa-sala.ab .ab-voce-riga{flex:none;height:40px;max-width:100%;display:flex;align-items:center;justify-content:center;}",
+    ".schermata.sa-sala.ab .ab-voce{max-width:100%;padding:5px 14px;border-radius:16px;background:rgba(21,26,46,.9);color:var(--o-testo);font-weight:800;font-size:.84rem;line-height:1.15;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.45);opacity:0;}",
+    ".schermata.sa-sala.ab .ab-voce.conta{background:var(--n-lampone);color:#fff;font-size:1.02rem;box-shadow:0 6px 16px rgba(224,34,90,.5);}",
+    ".schermata.sa-sala.ab .ab-voce.via{animation:abVoce 2.8s ease-out forwards;}",
+    ".schermata.sa-sala.ab .ab-voce.fisso{animation:abVoceF .25s ease-out forwards;}",
+    "@keyframes abVoce{0%{opacity:0;transform:translateY(6px)}8%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}",
+    "@keyframes abVoceF{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}",
+    // chi gioca: i gettoni in fila (si va a capo con tanti), il nome e i crediti; chi ha l'offerta ha la luce d'oro e la corona
+    ".schermata.sa-sala.ab .ab-gente{position:relative;z-index:2;flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 6px;padding:12px 10px 0;}",
+    ".schermata.sa-sala.ab .sa-pers{width:calc((100% - (var(--c) - 1) * 6px) / var(--c));max-width:116px;}",
+    ".schermata.sa-sala.ab .ab-tondo{position:relative;width:min(var(--ab-gt),100%);aspect-ratio:1;border-radius:50%;transition:box-shadow .2s;}",
+    ".schermata.sa-sala.ab .ab-av{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none;}",
+    ".schermata.sa-sala.ab .sa-pers.puo .ab-tondo{box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 14px rgba(255,255,255,.18);}",
+    ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo{box-shadow:0 0 0 3px var(--n-monete),0 0 22px 3px rgba(255,194,71,.55);}",
+    ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo::after{content:'👑';position:absolute;right:-8%;top:-14%;font-size:calc(var(--ab-gt)*.34);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}",
+    ".schermata.sa-sala.ab .sa-pers.salta .ab-tondo{animation:saSalta .45s ease-out;}",
+    ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;font-size:.8rem;}",
+    ".schermata.sa-sala.ab .sa-pers small{max-width:100%;white-space:normal;text-align:center;line-height:1.12;margin-top:1px;}",
+    ".schermata.sa-sala.ab .sa-manca:empty{display:none;}",
+    ".schermata.sa-sala.ab .sa-nuvola{top:-4%;}",
+    ".schermata.sa-sala.ab .sa-basso{margin-top:8px;}",
+    ".schermata.sa-sala.ab .sa-piede{padding-left:12px;}",
+    // se non ci sta (telefono basso, tanti giocatori) tutto si stringe un poco: mai niente sopra un'altra cosa, mai si scorre (adattaBanco)
+    ".schermata.sa-sala.ab.s1{--ab-em:clamp(52px,calc(var(--alt,100dvh)*.13),116px);}.schermata.sa-sala.ab.s1 .ab-pannello{padding:12px 12px 10px;gap:8px;}.schermata.sa-sala.ab.s1 .sa-carta-in .nm{font-size:1.2rem;}",
+    ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
+    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}"
   ].join("");
   document.head.appendChild(stile);
 
@@ -1424,6 +1483,17 @@
     round: function () { beep([520, 780], 0.14, "sine"); },
     fine: function () { beep([660, 880, 1046, 1318], 0.2, "triangle"); },
     conta: function (i) { beep([i === 2 ? 1175 : 880], 0.08, "square"); },          // "5 e uno… 5 e due… 5 e tre…"
+    colpo: function () {   // 🔨 il martelletto che batte due volte sul banco (3 dic 2026: il banditore disegnato non c'è più, resta il suono)
+      var c = ctx(); if (!c || document.hidden) return;
+      try {
+        [0, 0.2].forEach(function (dt) {
+          var o = c.createOscillator(), g = c.createGain(), s = c.currentTime + dt;
+          o.type = "triangle"; o.frequency.setValueAtTime(260, s); o.frequency.exponentialRampToValueAtTime(70, s + 0.09);
+          g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.5, s + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.12);
+          o.connect(g); g.connect(c.destination); o.start(s); o.stop(s + 0.13);
+        });
+      } catch (e) {}
+    },
     tic: function (p) { beep([520 + Math.round(p * 700)], 0.035, "square"); },      // il contatore del valore delle rose (sale di tono)
     pop: function () { beep([880, 1320], 0.08, "triangle"); },                       // la maglia arriva nel campetto (solo suono: niente vibrazione senza tocco)
     // 🃏 (10 nov 2026, il proprietario: «un suono per ogni carta che ti esce, magari un suono più forte all'ultimo giocatore») la figurina che si gira:
@@ -1441,7 +1511,13 @@
     gong: function () { beep([110, 220, 165], 0.5, "sine"); },                          // ⏳ il 75': la Zona Cesarini
     sorpasso: function () { beep([520, 660, 990], 0.1, "triangle"); },                  // 🔁 chi passa in testa
     radio: function () { beep([1800, 1500], 0.05, "square"); },                         // 📻 «Interrompo!»
-    recupero: function () { beep([1200, 1200], 0.09, "square"); }                       // ⏱️ il cartello del recupero
+    recupero: function () { beep([1200, 1200], 0.09, "square"); },                      // ⏱️ il cartello del recupero
+    zNotte: function () { beep([294, 220], 0.2, "sine"); },                              // 🧟 (il racconto) cala la notte
+    zGiorno: function () { beep([523, 659], 0.14, "sine"); },                            // 🧟 sorge il giorno
+    zFuori: function () { beep([330, 247, 185], 0.22, "sawtooth"); },                    // 🧟 qualcuno è fuori
+    zIncontro: function () { beep([196, 233], 0.18, "triangle"); },                      // 🛒 l'incontro: due nello stesso posto
+    zRuba: function () { beep([660, 440], 0.09, "square"); },                            // 🫳 l'oggetto cambia zaino
+    zElic: function () { beep([98, 110, 98, 110], 0.07, "sawtooth"); }                   // 🚁 le pale dell'elicottero
   };
 
   // ⚽ i suoni dello stadio, creati al momento (niente file da scaricare): il colpo al pallone, il palo, la rete che si gonfia,
@@ -1672,7 +1748,15 @@
 
   // ---- i round diversi dei temi: 📦 lotto doppio e 🎁 pacco a sorpresa (la ✉️ busta chiusa cambia solo come si offre) ----
   function tipoDi(tipi, r) { return (tipi && tipi[r]) || "normale"; }
-  function tipiPartita(imp) { return imp && imp.round === "normali" ? ["normale", "normale", "normale", "normale"] : TIPI_ROUND.slice(); }
+  function tipiPartita(imp) { return !roundSpeciali() || imp && imp.round === "normali" ? ["normale", "normale", "normale", "normale"] : TIPI_ROUND.slice(); }
+  // 🔨 una partita ripresa (l'host ricarica, il vice) cominciata coi round speciali: senza round speciali si continua con l'asta normale
+  // (le carte ancora sul tavolo tornano carte normali; quelle già vinte restano come sono)
+  function senzaRoundSpeciali(st) {
+    if (roundSpeciali() || !st) return;
+    st.tipi = tipiPartita(null);
+    (st.tavolo || []).forEach(function (c) { if (c) { delete c.bonus; delete c.pacco; } });
+    if (st.asta && st.asta.carta) { delete st.asta.carta.bonus; delete st.asta.carta.pacco; }
+  }
   function tavoloRound(r, n, temaId, tipo) {
     var carte = carteDelRound(r, n + (tipo === "doppio" && n >= 2 ? 1 : 0), temaId);
     if (tipo === "doppio" && carte.length > n) {   // una carta in più, attaccata a un'altra: il lotto doppio
@@ -1815,15 +1899,16 @@
   // lo stesso (la foto dell'host dice il formato)
   var REGOLE_TEMI = [
       "Un solo telefono <b>appoggiato al tavolo</b>: tutti vedono le carte e ognuno tocca il proprio tasto.",
-      "Si giocano <b>4 round</b> a tema. In ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
+      "Si costruisce il kit per <b>sopravvivere agli zombie</b>: <b>4 round</b>, 🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto e 🤝 il compagno. In ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
       "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo avatar).",
       "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo il vincitore.</b> Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
-      "Alla fine esce la <b>carta-scenario</b> (per esempio «Gli zombie sfondano la porta: chi arriva vivo a domani?»): poi i kit sfilano in <b>passerella</b>, uno alla volta in grande, e tutti gli altri gli danno <b>da 1 a 5 ⭐</b> (al proprio kit no). Vince la <b>media più alta</b>; a pari media il kit che <b>vale di più</b> (le fasce svelate: A 3, B 2, C 1), poi chi ha <b>più crediti avanzati</b>.",
-      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel voto finale chi ce l'ha perde <b>mezza stella</b> (🧨 −0,5 ⭐).",
+      "<b>🧟 Alla fine il racconto di sopravvivenza</b>: giorni e notti, a ogni fase un'emergenza mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma. <b>Vince l'ultimo che resta in piedi.</b>",
+      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b>.",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
+  function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
@@ -1839,12 +1924,29 @@
       "<b>🏆 3 giornate</b> (si sceglie nel ⚙️): le stesse rose giocano tre giornate di fila, ognuna con partite sorteggiate da capo. Le prime due si vedono <b>veloci</b> (solo i momenti dei vostri calciatori), con la classifica dopo ognuna; la terza si gioca <b>intera</b>, partendo dai punti delle prime due. Vince chi fa <b>più fantapunti sommati</b>.",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto della tua rosa nel gruppo."
   ];
+  // 🧟 UN TEMA ALLA VOLTA (3 dic 2026, il proprietario: «conviene far sparire gli altri argomenti dell'asta e farne uno alla volta fatto
+  // benissimo come abbiamo fatto questo»): si vedono solo i temi di TEMI_VISIBILI (null = tutti, come prima). Gli altri restano nel codice
+  // e nei dati, nascosti a tutti, anche a IL PAPPONE (3 dic 2026 notte, il proprietario: «nascondi tutte le altre categorie… quando si apre
+  // l'asta si vede solo quella zombie… meglio poche cose fatte bene che tante fatte a cazzo»): lui vede in più solo i temi IN LAVORAZIONE,
+  // TEMI_IN_PROVA (il prossimo tema lo prova solo lui finché non è pronto; poi passa in TEMI_VISIBILI). Una regola ricordata, la saletta ripresa o un link vecchio
+  // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
+  // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
+  // di TEMI_IN_PROVA)
+  var TEMI_VISIBILI = ["zombie"], TEMI_IN_PROVA = ["rapina"];   // (🏦 Il Colpo in Banca: lo vede solo IL PAPPONE finché non lo approva)
+  function temiVisibili() {
+    var tt = window.SG_ASTA_TEMI || [];
+    if (!TEMI_VISIBILI || window.__astaTuttiTemi) return tt;
+    var ids = TEMI_VISIBILI.concat(eIlProprietario() ? window.__astaTemiInProva || TEMI_IN_PROVA : []);
+    var v = tt.filter(function (x) { return ids.indexOf(x.id) >= 0; });
+    return v.length ? v : tt;
+  }
+  function temaVisibile(id) { var v = temiVisibili(); return v.filter(function (x) { return x.id === id; })[0] || v[0] || null; }
   function giocoAsta(f) { return {
     id: f === "fanta" ? "astafanta" : "asta",
     nome: f === "fanta" ? "Mini Asta del Fanta" : "L'Asta",
     icona: f === "fanta" ? "⚽" : "🔨",
     descrizione: f === "fanta" ? "Compra all'asta 5 calciatori veri di Serie A, poi gioca la giornata: vince chi fa più fantapunti."
-      : "Compra all'asta le carte migliori e costruisci il kit che gli altri voteranno.",
+      : "Compra all'asta il kit per sopravvivere agli zombie: vince l'ultimo che resta in piedi.",
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca la sua faccina" : "Vi passate il telefono per rilanciare", amici: true }],
@@ -1867,13 +1969,13 @@
         for (var ci = 0; rr.length > 90 && ci < corte.length; ci++) { rf = rf.map(function (x) { return x === corte[ci][0] ? corte[ci][1] : x; }).filter(Boolean); rr = rf.join(" · "); }
         return rr;
       }
-      var temi = window.SG_ASTA_TEMI || [], tm = temi.filter(function (x) { return x.id === imp.tema; })[0] || temi[0];
-      return "🎁 Temi classici" + (tm ? " · " + tm.icona + " " + tm.nome : "") + " · " + (imp.crediti || 15) + " crediti" +
-        (imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
+      var tm = temaVisibile(imp.tema);   // (🧟 un tema alla volta: il nome del tema al posto di «Temi classici»)
+      return (tm ? tm.icona + " " + tm.nome : "🎁 Temi classici") + " · " + (imp.crediti || 15) + " crediti" +
+        (!roundSpeciali() ? "" : imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
     },
     difficolta: 3,   // Difficile — vale di più nel torneo (1 facile, 2 media, 3 difficile)
 
-    regole: f === "fanta" ? REGOLE_FANTA : REGOLE_TEMI,
+    regole: f === "fanta" ? REGOLE_FANTA : regoleTemi(),
 
     impostazioni: function (box, dove, aiuti) {   // (f: "temi" per L'Asta, "fanta" per la Mini Asta Fantacalcio)
       var el = aiuti.el;
@@ -1898,7 +2000,7 @@
         wrapCrediti.hidden = (f !== "temi");
         wrapTema.hidden = (f !== "temi");
         wrapMal.hidden = (f !== "temi");
-        wrapRound.hidden = (f !== "temi");
+        wrapRound.hidden = (f !== "temi") || !roundSpeciali();   // 🔨 (3 dic 2026 notte) niente round speciali: niente scelta
         wrapFanta.hidden = (f !== "fanta");
       }
 
@@ -1946,7 +2048,7 @@
       box.appendChild(wrapCrediti);
 
       // --- Tema (solo Temi classici) ---
-      var temi = window.SG_ASTA_TEMI || [];
+      var temi = temiVisibili();   // (🧟 un tema alla volta: con un tema solo niente scelta, si gioca quello)
       dove.tema = temi.length ? temi[0].id : null;
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
@@ -1960,8 +2062,6 @@
           g.appendChild(chip);
         });
         wrapTema.appendChild(g);
-      } else if (temi.length === 1) {
-        wrapTema.appendChild(el("div", { class: "link-avviso", text: "Tema: " + temi[0].icona + " " + temi[0].nome + " — " + temi[0].sottotitolo }));
       }
       box.appendChild(wrapTema);
 
@@ -2084,9 +2184,11 @@
       bBanSi = el("button", { class: "modo-chip", onclick: function () { scegliBan(true); } }, [ el("span", { class: "mi", text: "🎙️" }), el("div", {}, [ el("div", { class: "mt", text: "Sì" }), el("div", { class: "ms", text: "Ogni tanto il banditore sfotte chi offre" }) ]) ]);
       bBanNo = el("button", { class: "modo-chip", onclick: function () { scegliBan(false); } }, [ el("span", { class: "mi", text: "🤐" }), el("div", {}, [ el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Il banditore sta zitto" }) ]) ]);
       wrapFanta.appendChild(wrapG3);
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
-      wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bBanSi, bBanNo]));
-      scegliBan(dove.ban !== false);
+      if (BATTUTE_ON) {   // 🤐 (3 dic 2026: spente, niente voce nel ⚙️)
+        wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
+        wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bBanSi, bBanNo]));
+        scegliBan(dove.ban !== false);
+      }
       if (puoFacce()) {   // 🎨 (8 nov 2026) solo IL PAPPONE (dal 17 nov anche chi lo aiuta, Sery): l aspetto dei calciatori
         wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎨 Solo per te" }));
         wrapFanta.appendChild(el("div", { class: "modo-griglia" }, [ el("button", { class: "modo-chip", onclick: function () { apriPersonalizza(); } }, [ el("span", { class: "mi", text: "🎨" }), el("div", {}, [ el("div", { class: "mt", text: "Personalizza i calciatori" }), el("div", { class: "ms", text: "Pelle, capelli e barba (li vedono tutti)" }) ]) ]) ]));
@@ -2244,10 +2346,8 @@
           return avviaFanta(t);
         });
       }
-      var temi = window.SG_ASTA_TEMI || [];
-      if (!temi.length) return niente(t, "Mancano le carte del gioco.");
-      var idT = (t.impostazioni && t.impostazioni.tema) || temi[0].id;
-      var tema = temi.filter(function (x) { return x.id === idT; })[0] || temi[0];
+      var tema = temaVisibile(t.impostazioni && t.impostazioni.tema);   // (🧟 un tema nascosto, da una regola ricordata o da un link vecchio: il primo visibile)
+      if (!tema) return niente(t, "Mancano le carte del gioco.");
       var crediti = (t.impostazioni && t.impostazioni.crediti) || 15;
       if (t.impostazioni && t.impostazioni.modo === "online") return hostAsta(t, tema, crediti);
 
@@ -2385,7 +2485,7 @@
     clearTimeout(st.malTo);
     st.malTo = setTimeout(function () { if (st.malA === M && !st.finita) prendeMal(t, st, k, true); }, ms);   // tempo scaduto: se la prende
     var persone = st.giocatori.map(function (g, i) { return { id: i, nome: g.nome, offerta: M.offerte[i] || 0, crediti: g.crediti }; });
-    salaMal(t, { chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: malRacconto(st.tema && st.tema.id), chiave: "tm|" + st.sessione, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, carta: M.carta, prezzo: M.prezzo,
       persone: persone, turnoId: k, forzato: forz, giro: M.giro, resta: ms, durata: ms, io: null,
       onPaga: function (i) { pagaMal(t, st, i); }, onPrendo: function (i) { prendeMal(t, st, i, false); }, onIndietro: function () { esciAsta(t, st); } });
   }
@@ -2405,7 +2505,7 @@
     var el = t.el, s = schermataTemi(t, {}, st.roundIdx);
     s._contenuto.appendChild(intestazioneRound(el, st));
     s._contenuto.appendChild(strisciaCrediti(el, st, k));
-    nodiEsitoMal(el, { chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
+    nodiEsitoMal(el, { zombie: malRacconto(st.tema && st.tema.id), chiNome: st.giocatori[k].nome, carta: M.carta, paga: paga, ripresa: M.offerte[k] || 0, scaduto: scaduto }, null).forEach(function (n) { s._contenuto.appendChild(n); });
     FX.aggiudicato(); vibra([40, 60, 40]);   // un momento che conta
     var vai = autoAvanti(st, s, function () { prossimaAsta(t, st); }, AUTO_MAL_MS);
     s._piede.appendChild(tastoAuto(el, "Avanti ▶", AUTO_MAL_MS, vai));
@@ -2746,7 +2846,7 @@
     var h = box.clientHeight, c = f.offsetHeight;
     if (h > 0 && c > h) f.style.transform = "scale(" + Math.max(0.5, (h - 2) / c).toFixed(3) + ")";
   }
-  window.addEventListener("resize", function () { if (SALA) adattaPubblico(SALA.pubblico); if (STADIO) { adattaPubblico(STADIO.pubblico); misuraGriglia(STADIO); vsAdatta(STADIO); } if (MERC) adattaMerc(MERC); if (RIVELA) { misuraPalco(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); if (RIVELA.gr) Object.keys(RIVELA.gr).forEach(function (k) { evAdatta(RIVELA.gr[k].ev); }); if (RIVELA.pag && RIVELA.pag.classList.contains("on")) misuraPv(RIVELA.pag); } });
+  window.addEventListener("resize", function () { if (SALA) { if (SALA.banco) adattaBanco(SALA); else adattaPubblico(SALA.pubblico); } if (STADIO) { adattaPubblico(STADIO.pubblico); misuraGriglia(STADIO); vsAdatta(STADIO); } if (MERC) adattaMerc(MERC); if (RIVELA) { misuraPalco(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); if (RIVELA.gr) Object.keys(RIVELA.gr).forEach(function (k) { evAdatta(RIVELA.gr[k].ev); }); if (RIVELA.pag && RIVELA.pag.classList.contains("on")) misuraPv(RIVELA.pag); } });
   function pulisciCache() { Object.keys(CACHE_AV).forEach(function (k) { if (k.indexOf("arte|") !== 0) delete CACHE_AV[k]; }); }   // le pose degli avatar della partita prima (i disegni fissi restano)
   function fermaTutto() { fermaConta(SALA); fermaConta(STADIO); fermaRivela(RIVELA); fermaMal(); fermaBus(); SALA = null; STADIO = null; RIVELA = null; }   // si esce dalla partita: niente più timer che ridisegnano
   function testaAsta(el, S, d) {
@@ -2833,8 +2933,15 @@
   // dati: { chiave, info, carta (nodo), sotto, prezzo, leader (id o null), persone: [{ id, nome, omino, num, stato: "gara"|"passato"|"fuori", via, nota, puo }],
   //         io (online: il mio id; null = stesso telefono, tutti toccabili), giro + resta (il conto alla rovescia: riparte quando cambia giro), durata,
   //         avviso, nota, mie (i miei tasti, online), puoPassare, onRilancia(id), onPassa(id), onIndietro, extra: { testo, apri } }
+  // 🔨 (3 dic 2026 sera) l'asta dei temi senza la sala: l'oggetto grande al centro con l'offerta, la riga delle battute, il tempo, i gettoni di
+  // chi gioca e i tasti. ASTA_BANCO = false rimette la sala col banditore (il codice c'è ancora). Lo sfondo di ogni tema è un'immagine ferma
+  // fatta col Gemini dal proprietario (regola del 3 dic 2026): carte/asta/sfondi/<tema>.webp; si accende scrivendo il tema in SFONDI_TEMI
+  // (es. { zombie: 1 }). Finché manca, sotto c'è il fondo scuro della schermata. Il testo da dare a Gemini: D:/SG-asta-prove/asta-banco/gemini-sfondo-zombie.md
+  // e (🏦 Il Colpo in Banca, 3 dic 2026 notte) D:/SG-asta-prove/rapina/gemini-sfondo-rapina.md: quando arriva, carte/asta/sfondi/rapina.webp e qui rapina: 1
+  var ASTA_BANCO = true, SFONDI_TEMI = {};
   function salaAsta(t, d) {
     if (SALA && SALA.chiave === d.chiave && document.body.contains(SALA.radice)) return aggiornaSala(d);
+    if (ASTA_BANCO) return bancoAsta(t, d);
     fermaConta(SALA);
     var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [] }, sfondo = el("div", { class: "sa-sfondo" }), quadro = arte("sala", "");
     if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
@@ -2857,6 +2964,65 @@
     aggiornaSala(d);
     adattaPubblico(S.pubblico);   // (dopo aver scritto nomi e crediti: così so quanto è alto davvero)
   }
+  function bancoAsta(t, d) {
+    fermaConta(SALA);
+    var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [], banco: true }, sfondo = el("div", { class: "sa-sfondo ab-sfondo" });
+    if (d.tema && SFONDI_TEMI[d.tema]) { sfondo.style.backgroundImage = "url(\"carte/asta/sfondi/" + d.tema + ".webp\")"; sfondo.classList.add("img"); }
+    S.dice = function (testo, conta) { parlaBanco(S, testo, conta); };
+    S.voce = el("div", { class: "ab-voce" });
+    S.pannello = el("div", { class: "sa-pannello ab-pannello" }, [
+      el("div", { class: "sa-lotto" }, [ d.carta, el("div", { class: "sa-sotto", text: d.sotto || "" }) ]),
+      el("div", { class: "sa-prezzo" }, [ el("small", { text: "Offerta" }), S.prezzoN = el("b"), S.chi = el("span") ])
+    ]);
+    S.centro = el("div", { class: "ab-centro" }, [ S.pannello, el("div", { class: "ab-voce-riga" }, [ S.voce ]) ]);
+    S.avviso = el("div", { class: "sa-avviso" });
+    S.tempo = el("i");
+    S.piede = el("div", { class: "sa-piede" });
+    var n = d.persone.length, col = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5;
+    S.gente = el("div", { class: "ab-gente", style: "--c:" + Math.max(1, col) });
+    d.persone.forEach(function (p) { S.gente.appendChild(gettoneAsta(el, S, p)); });
+    S.radice = el("div", { class: "schermata sa-sala ab" + (t.guarda ? " as-targa" : "") }, [ sfondo, testaAsta(el, S, d), S.centro, S.avviso, el("div", { class: "sa-tempo" }, [ S.tempo ]),
+      S.gente, el("div", { class: "sa-basso" }, [ S.piede ]) ]);
+    S.ultimiDati = d; SALA = S;
+    t.mostra(S.radice);
+    aggiornaSala(d);
+    adattaBanco(S);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (SALA === S) adattaBanco(S); });
+  }
+  function gettoneAsta(el, S, p) {   // chi gioca: il gettone (si tocca per offrire sullo stesso telefono), la nuvoletta dell'offerta, il nome, i crediti, «passo»
+    var cfg = cfgDi(p.nome, p.omino), nuvola = el("div", { class: "sa-nuvola" }), nota = el("small"), manca = el("i", { class: "sa-manca" }), passo = tastoPasso(el, S, p);
+    var nodo = el("div", { class: "sa-pers", role: "button", onclick: function () { toccaPersona(S, p.id); } }, [
+      el("div", { class: "ab-tondo" }, [ el("img", { class: "ab-av", src: srcAv(cfg, { quadrato: true }), alt: "" }), nuvola ]),
+      el("b", { text: p.nome }), nota, manca, passo ]);
+    S.pers[p.id] = { nodo: nodo, nota: nota, manca: manca, passo: passo, nuvola: nuvola, puo: false };
+    return nodo;
+  }
+  // se non ci sta tutto (telefono basso, tanti giocatori, la riga d'aiuto lunga) la schermata si stringe un passo alla volta: mai niente
+  // sopra un'altra cosa e mai si scorre. Si misura solo quando cambia qualcosa di grosso (non a ogni rilancio: «lagga durante i rilanci»)
+  function adattaBanco(S) {
+    var r = S && S.radice; if (!r || !document.body.contains(r)) return;
+    r.classList.remove("s1", "s2", "s3");
+    var troppo = function () { return S.centro.scrollHeight > S.centro.clientHeight + 1 || r.scrollHeight > r.clientHeight + 1; };
+    for (var i = 1; i <= 3 && troppo(); i++) r.classList.add("s" + i);
+  }
+  function offertaBanco(S, d) {   // chi ha appena rilanciato salta con la nuvoletta, l'offerta pulsa; la battuta solo quando c'è (rialzo da solo, salto grosso, follia)
+    if (S.prezzo !== undefined && d.leader != null && (d.leader !== S.leader || d.prezzo !== S.prezzo)) {
+      var q = S.pers[d.leader], capo = trova(d.persone, d.leader);
+      if (q) { rianima(q.nuvola, "via", (S.prezzo != null && d.prezzo - S.prezzo > 1 ? "+" + (d.prezzo - S.prezzo) + " → " : "") + d.prezzo + "!"); rianima(q.nodo, "salta"); }
+      rianima(S.prezzoN, "su");
+      var b = S.leader != null && capo ? battutaOfferta(capo.nome, d.prezzo, S.prezzo, d.leader === S.leader, d.budget, d.grosso || 3) : null;
+      if (b) parlaBanco(S, b);
+      else if (S.voce.classList.contains("conta")) S.voce.classList.remove("conta", "fisso");   // (il conto alla rovescia riparte: «5 e due…» va via)
+    }
+    S.leader = d.leader; S.prezzo = d.prezzo;
+  }
+  function parlaBanco(S, testo, conta, fisso) {   // la riga sotto l'oggetto: le battute vanno via da sole, il conto alla rovescia e «Aggiudicato» restano
+    if (!S || !S.voce) return;
+    var resta = !!(conta || fisso);
+    S.voce.classList.toggle("conta", !!conta);
+    S.voce.classList.remove(resta ? "via" : "fisso");
+    rianima(S.voce, resta ? "fisso" : "via", testo);
+  }
   function aggiornaSala(d) {
     var S = SALA; if (!S) return; S.ultimiDati = d;
     S.info.textContent = d.info || "";
@@ -2865,6 +3031,14 @@
     S.chi.textContent = capo ? (d.io != null && capo.id === d.io ? "👑 è tua" : "di " + capo.nome) : "nessuna offerta";
     S.avviso.textContent = d.avviso || ""; S.avviso.style.display = d.avviso ? "" : "none";
     aggiornaPubblico(S, d);
+    if (S.banco) {
+      S.chi.classList.toggle("vuoto", !capo);
+      offertaBanco(S, d); tempoDa(S, d, S.dice); piedeAsta(S, d);
+      var k = [d.avviso ? 1 : 0, d.kPiede, d.nota || ""].join("|");
+      if (S.kAdatta !== undefined && S.kAdatta !== k) adattaBanco(S);
+      S.kAdatta = k;
+      return;
+    }
     nuovaOfferta(S, d, parlaBanditore);
     tempoDa(S, d, parlaBanditore);
     piedeAsta(S, d);
@@ -2885,8 +3059,14 @@
   }
   function aggiudica(testo, poi, scritta) {   // il martello batte: "Aggiudicato!" (o un'altra scritta), poi si va avanti
     var S = SALA; if (!S || !document.body.contains(S.radice)) { SALA = null; return poi(); }   // (sala non a vista: niente martello, e niente giro senza fine)
-    fermaConta(S); S.martello.classList.add("batte"); rianima(S.ban, "batte"); parlaBanditore(testo);
-    S.radice.appendChild(timbro(scritta || "AGGIUDICATO!")); S.radice.classList.add("chiusa");
+    fermaConta(S);
+    if (S.banco) {   // (senza la sala) il martelletto si sente, la riga dice a chi va, e «AGGIUDICATO!» si stampa sopra l'oggetto
+      FX.colpo(); parlaBanco(S, testo, false, true);
+      var tb = timbro(scritta || "AGGIUDICATO!"), pr = S.pannello.getBoundingClientRect(), rr = S.radice.getBoundingClientRect();
+      if (pr.height) tb.style.top = Math.round(pr.top - rr.top + pr.height * 0.4) + "px";
+      S.radice.appendChild(tb);
+    } else { S.martello.classList.add("batte"); rianima(S.ban, "batte"); parlaBanditore(testo); S.radice.appendChild(timbro(scritta || "AGGIUDICATO!")); }
+    S.radice.classList.add("chiusa");
     SALA = null;
     setTimeout(poi, 1500);
   }
@@ -2911,7 +3091,7 @@
     M.info = el("span");
     s._contenuto.appendChild(el("div", { class: "as-mal-testa" }, [ el("span", { text: "🧨 Carta maledetta" }), M.info ]));
     s._contenuto.appendChild(el("div", { class: "as-mal-carta" }, [ el("span", icoAttr("em", d.carta.emoji)),
-      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
+      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto " + d.zombie : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
     s._contenuto.appendChild(el("p", { class: "as-mal-regola", text: "A turno: paghi per scansarla o te la prendi. Chi se la prende non paga niente: gli altri pagano quello che hanno offerto." }));
     M.prezzo = el("b");
     s._contenuto.appendChild(el("div", { class: "as-mal-prezzo" }, [ el("small", { text: "Per scansarla ora si paga" }), M.prezzo ]));
@@ -2988,7 +3168,7 @@
     return [
       el("div", { style: "text-align:center;font-size:1.2rem;font-weight:900;margin-top:0", text: tu ? "😩 Te la prendi tu!" : "😩 " + e.chiNome + " se la prende!" }),
       el("div", { class: "as-big as-maled", style: "margin:6px 0" }, [ el("div", icoAttr("em", e.carta.emoji)), el("div", { class: "nm", text: e.carta.nome }),
-        el("div", { class: "as-fascia-x", text: "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
+        el("div", { class: "as-fascia-x", text: e.zombie ? "🧨 Va nel kit · nel racconto " + e.zombie : "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
       righe
     ];
   }
@@ -3459,6 +3639,10 @@
   // (resta segreto fino alla fine). Una battuta per calciatore al massimo, e di solito non due calciatori di fila; scelta col «seme» del calciatore e
   // dell'offerta: uguale su tutti i telefoni. Regola del ⚙️ «🎙️ Battute del banditore», accesa di partenza (st.ban, nella foto ban)
   var BANDITORE = true;
+  // 🤐 (3 dic 2026, il proprietario: «vengano rimosse le battute del banditore. Non fanno ridere, non lo legge nessuno e occupano solo schermo, danno
+  // fastidio. Rimuoviamole del tutto»): SPENTE per tutti, anche con le regole ricordate di prima o nella ripresa (st.ban acceso); la voce del ⚙️ non c'è più.
+  // Il codice resta: BATTUTE_ON = true le riaccende (e rimette la voce nel ⚙️)
+  var BATTUTE_ON = false;
   var DEL_SQ = { Atalanta: "dell'Atalanta", Inter: "dell'Inter", Udinese: "dell'Udinese", Fiorentina: "della Fiorentina", Juventus: "della Juventus", Lazio: "della Lazio", Roma: "della Roma" };
   function delSq(sq) { return DEL_SQ[sq] || "del " + sq; }
   var BATTUTE_BAN = {
@@ -3473,7 +3657,7 @@
   };
   var BAN_SEMPRE = { guerra: 1, follia: 1, nessuno: 1 };   // (questi passano anche se c'è appena stata un'altra battuta)
   function battutaBan(S, ev, x) {
-    if (!BANDITORE || !S || !S.radice) return;
+    if (!BATTUTE_ON || !BANDITORE || !S || !S.radice) return;
     var fc = S.fum || (S.fum = { ultima: -9 });
     if (fc.carta === S.carta) return;   // (una per calciatore)
     if (!BAN_SEMPRE[ev] && (S.nCarte || 0) - fc.ultima < 2) return;
@@ -3739,7 +3923,7 @@
     });
     salaAsta(t, {
       chiave: chiaveVM(vm, a.carta), info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound + " · stanza " + (vm.codice || ""),
-      carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3,
+      carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3, tema: vm.temaId,
       prezzo: v.offerta, leader: v.leader, persone: persone, io: myId || "—", mie: mie,
       kPiede: [a.n, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|"),   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       giro: a.giro, resta: a.resta, durata: SECONDI * 1000,
@@ -3965,6 +4149,11 @@
   // 🧱 (15 nov 2026, il proprietario: «i difensori segnano un po' di più, non di tanto ma comunque sono da aumentare») D da 0,09 a 0.15: prima
   // i difensori facevano circa 6 gol su 100, ora circa 9 (in Serie A sono un po' di più: si resta un po' sotto). Tra difensori decide la quotazione
   var PESO_GOL = { A: 1, C: 0.32, D: 0.15, P: 0 }, PESO_ASS = { A: 0.55, C: 1, D: 0.35, P: 0.02 };
+  // 🧤 IL LANCIO LUNGO DEL PORTIERE (2 dic 2026, il proprietario: «il lancio lungo del portiere potrebbe essere anche un'altra azione, dato che ci sono
+  // squadre che giocano così, ad esempio il Napoli»): una parte dei tiri senza assist da fuori, a giro, al volo e degli slalom comincia col rinvio
+  // lungo del portiere della squadra che attacca (la fuga con lui che lancia dalla sua area: varietaGiornata, numeri fissi del momento, mai l'esito né
+  // il tipo). LANCIO_SQ: le squadre che giocano più così. Anche l'assist vero di un portiere si vede così: vedere il portiere che lancia non dice come finisce
+  var LANCIO_P = 0.18, LANCIO_SQ = { Napoli: 2.5 };
   // 📏 (15 nov 2026, il proprietario: «i gol in più dei difensori soprattutto ai difensori alti, di testa sull'angolo: il gol alla Bremer») il peso
   // di un difensore tra chi segna è 0,09 (com'era) + 0,06 solo per i centimetri sopra i 180: fino a 180 cm 0,09, 183 cm 0,118, 186 cm 0,145,
   // 188 cm 0,163, 190 cm 0,182, 193 cm 0,209, 196 cm 0,237 (in media 0,15, PESO_GOL.D: i difensori fanno circa 9 gol su 100 e quelli da
@@ -4089,16 +4278,17 @@
         // 16 la sponda e il tiro al volo: dai cross dove chi passa è una punta e chi segna non è alto (di testa ci vanno gli alti)
         if (az && e.v === "cross" && e.ass && e.chi && ruoloK(e.ass) === "A" && cmDi(e.chi) < ALT_MEDIA && h01(chiaveEv(P, e, "sponda")) < VARIETA.sponda) e.v = "sponda";
         // 19 la porta vuota da centrocampo: solo in fondo al recupero, se la squadra che attacca è avanti di un gol (gli altri hanno mandato su anche il portiere). Dal risultato di PRIMA, mai dall'esito
-        if (az && !fgE && e.m >= 92) { var rv0 = ei > 0 ? P.ev[ei - 1].r || [0, 0] : [0, 0], mioV = rv0[e.s === "c" ? 0 : 1], suoV = rv0[e.s === "c" ? 1 : 0]; if (mioV - suoV === 1 && h01(chiaveEv(P, e, "vuota")) < VARIETA.vuota) e.v = "centrovuota"; }
+        if (az && !fgE && e.m >= 92) { var rv0 = ei > 0 ? P.ev[ei - 1].r || [0, 0] : [0, 0], mioV = rv0[e.s === "c" ? 0 : 1], suoV = rv0[e.s === "c" ? 1 : 0]; if (mioV - suoV === 1 && !(e.chi && ruoloK(e.chi) === "P") && h01(chiaveEv(P, e, "vuota")) < VARIETA.vuota) e.v = "centrovuota"; }   // 🧤 (2 dic 2026: mai il portiere che segna)
         // 20 il gol lampo: tutto quello che succede al primo minuto parte dal calcio d'inizio
-        if (az && !fgE && e.m === 1) e.v = "lampo";
+        if (az && !fgE && e.m === 1 && !(e.chi && ruoloK(e.chi) === "P")) e.v = "lampo";
         // 🧤 IL PORTIERE FA SOLO IL PORTIERE (2 dic 2026, il proprietario: «il mio portiere, Thiam del Monza, ha fatto lui l'azione: è entrato in
         // area, ha scartato la gente e ha provato a fare assist crossandola… il portiere non deve fare l'azione»). Nel fanta il portiere fa qualche
         // assist (PESO_ASS.P): la giornata e i punti restano quelli (questa riga non usa numeri a caso), ma quando chi passa è un portiere si vede
         // SEMPRE il suo lancio lungo dalla sua metà campo, la «🏃 FUGA DA CENTROCAMPO»: mai cross, uno-due, dribbling, scene dalla fascia, anche dopo
         // le scene da finale, il gol lampo, la porta vuota e le varianti di qui sopra. Decide solo chi passa, che si sa prima: uguale per gol,
         // occasioni e gol annullati (anti-spoiler). In avanti il portiere va solo da attore pA (ultimo assalto, il portiere che segna). Prova po1
-        if (az && e.ass && ruoloK(e.ass) === "P") e.v = "fuga";
+        if (az && e.ass && ruoloK(e.ass) === "P") { e.v = "fuga"; e.lancio = 1; }
+        else if (az && !e.ass && !fgE && e.chi && comprati[e.chi] && /^(fuori|giro|volee|slalom)$/.test(e.v || "") && h01(chiaveEv(P, e, "lancio")) < LANCIO_P * (LANCIO_SQ[e.s === "c" ? P.c : P.f] || 1)) { e.v = "fuga"; e.lancio = 1; }   // (e per tutti: dai tiri senza assist dei vostri, che hanno anche i tiri sbagliati; i gol di chi non è di nessuno non hanno occasioni, sarebbero quasi sempre gol)
         // 31 la gomitata e il VAR: alcuni rossi, gialli e falli senza cartellino di difensori e punte diventano un duello aereo rivisto al monitor
         if ((e.t === "esp" || e.t === "amm" || (e.t === "rec" && e.nv)) && !e.dg && e.chi) {
           var y = (rose[e.s === "c" ? P.c : P.f] || []).filter(function (x) { return x.k === e.chi; })[0], rf = y ? ruoloFine(y) : "";
@@ -4608,6 +4798,7 @@
         else if (e.t === "rigN") { dai(e.chi, e.m, "rigN", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "rigN", 0, pi, ei); }); }   // (📺 il rigore negato: niente punti)
         else if (e.t === "ann") { dai(e.chi, e.m, "ann", 0, pi, ei); dai(e.ass, e.m, "ann", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "ann", 0, pi, ei); }); }
         else if (e.t === "occ") { var pa = e.esito === "parata"; dai(e.chi, e.m, "occ", 0, pi, ei, pa ? null : VOTO_SBAGLIA); if (CON_PASSA[e.v]) dai(e.ass, e.m, "occ", 0, pi, ei); por[avv].forEach(function (y) { dai(y.k, e.m, "occ", 0, pi, ei, pa ? VOTO_PARATA : null); }); }   // (anche il portiere che difende vede il momento: se para, il voto sale)
+        if (e.lancio && (e.t === "gol" || e.t === "occ" || e.t === "ann")) por[e.s].forEach(function (y) { if (y.k !== e.ass) dai(y.k, e.m, "occ", 0, pi, ei, 0); });   // 🧤 (2 dic 2026) il lancio lungo del vostro portiere lo vedete anche quando non è l'assist: niente punti, voto fermo
       });
       ["c", "f"].forEach(function (s) { if (!presi[s]) por[s].forEach(function (y) { dai(y.k, 90, "inv", 1, pi, -1); }); });   // (🔒 nei punti dal vivo il +1 c'è dal fischio d'inizio: portaIniziale)
     });
@@ -5495,7 +5686,8 @@
     // il rallentatore prima del tiro: MAI deciso da come finisce (prima partiva solo sui non-gol: era uno spoiler). ⏱️ (27 nov 2026) su OGNI tiro
     // e sempre lungo uguale (prima sui rigori, dal 75' e un tiro su tre: «veloci, poi lente»)
     if (e.v === "assedio" || e.v === "ultimo") T = [T[0], T[1], T[2] * 1.3, T[3]];
-    var op = { verso: versoDi(P, R.gk, sqAtt, e.m), lato: seme % 2 ? 1 : -1, seme: seme, rib: e.rib, ribGol: e.ribGol, come: comeV, noAng: e.noAng, difesa: difesa, lento: true };   // (⚽ la porta che si attacca: la squadra e il tempo, versoDi)
+    var op = { verso: versoDi(P, R.gk, sqAtt, e.m), lato: seme % 2 ? 1 : -1, seme: seme, rib: e.rib, ribGol: e.ribGol, come: comeV, noAng: e.noAng, difesa: difesa, lento: true, lancio: !!e.lancio && v === "fuga" };
+    if (op.lancio) ann = ["🧤 LANCIO LUNGO DEL PORTIERE", ann[1]];   // (2 dic 2026: la fuga che parte dal rinvio del portiere)   // (⚽ la porta che si attacca: la squadra e il tempo, versoDi)
     var lD = e.ass && SC_LATO[v] ? latoDifK(e.ass) : null;   // 🏃 (il terzino destro arriva dalla destra di chi attacca, il sinistro dalla sinistra)
     if (lD === "d" || lD === "s") op.lato = (lD === "d" ? 1 : -1) * (op.verso || 1) * SC_LATO[v];
     if ((t === "ann" && e.perche === "fuorigioco") || (t === "gol" && e.varOk === "fuorigioco")) { op.bandiera = true; op.fgOltre = t === "ann"; }   // 🚩 (gol annullato o convalidato: uguali fino alla decisione)
@@ -6421,9 +6613,9 @@
         tg = tiro(0.47, [0.53, 0.7], 0.2, { dur: 0.12 });
       } else if (v === "fuga") {   // 🏃 (15 nov 2026, il proprietario) la fuga da centrocampo: la difesa è alta, in linea appena oltre la metà campo; un compagno
         // lancia dalla sua metà, lui parte in linea coi difensori, la prende e va da solo verso la porta coi difensori alle spalle; l'arbitro segue
-        var pF2 = att("A", et.passa, [[0, 0.38, -0.2], [0.1, 0.4, -0.15], [0.6, 0.43, 0.05]]); calcia(pF2, 0.1);
+        var pF2 = op.lancio ? att("pA", null, [[0, 0.47, -0.66], [0.1, 0.47, -0.64], [0.6, 0.48, -0.66]]) : att("A", et.passa, [[0, 0.38, -0.2], [0.1, 0.4, -0.15], [0.6, 0.43, 0.05]]); calcia(pF2, 0.1);   // 🧤 (2 dic 2026) col lancio lungo lancia il portiere dalla sua area
         tira = att("A", et.tira, [[0, 0.6, 0.04], [0.1, 0.58, 0.08], [0.27, 0.6, 0.33], [0.45, 0.575, 0.62], [0.57, 0.55, 0.805]]);
-        palla([[0, 0.39, -0.19, 0], [0.1, 0.4, -0.145, 0], [0.19, 0.5, 0.1, 9], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]]);
+        palla(op.lancio ? [[0, 0.47, -0.65, 0], [0.1, 0.47, -0.63, 0], [0.19, 0.53, -0.1, 16], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]] : [[0, 0.39, -0.19, 0], [0.1, 0.4, -0.145, 0], [0.19, 0.5, 0.1, 9], [0.27, 0.6, 0.335, 0], [0.45, 0.578, 0.625, 0], [0.57, 0.553, 0.81, 0]]);
         var dF1 = att("D", null, [[0, 0.66, 0.05], [0.1, 0.66, 0.08], [0.27, 0.64, 0.29], [0.45, 0.605, 0.575], [0.57, 0.57, 0.775]]);   // (gli corre dietro, a un passo)
         att("D", null, [[0, 0.48, 0.05], [0.1, 0.48, 0.08], [0.3, 0.51, 0.27], [0.57, 0.52, 0.6]]);
         att("D", null, [[0, 0.33, 0.05], [0.1, 0.33, 0.08], [0.57, 0.4, 0.44]]);
@@ -6437,7 +6629,7 @@
         } else if (esito === "linea") { muovi(por, 0.5, 0.52, 0.9); if (op.lento) rallenta(0.57, 0.8); calcia(tira, 0.57); palla([[0.57, 0.553, 0.81, 0], [0.59, 0.56, 0.83, 0.2], [0.72, 0.68, 0.82, 1.4], [1, 0.76, 0.8, 0]]); muovi(dF1, 0.59, 0.556, 0.825); posa(dF1, 0.57, {}); posa(dF1, 0.59, { cade: -0.6, salto: 0.1 }); posa(dF1, 0.71, { cade: -0.6 }); posa(dF1, 0.83, {}); scritta(0.59, "SALVATAGGIO!", "#69db7c"); tg = sc.dunque = 0.59; }
         else { muovi(por, 0.5, 0.52, 0.9); tg = tiro(0.57, [0.553, 0.81], 0.3, { dur: 0.09 }); }
         sc.segui = 0.3;   // (gli altri vanno un po' di più dietro al pallone: la difesa rincorre)
-        if (pF2 && et.passa && (tipo === "gol" || tipo === "ann") && ruoloK(et.passa.k) !== "P") festa(pF2, tg + 0.06);   // 🧤 (2 dic 2026: il portiere che ha lanciato resta nella sua metà campo, non corre a esultare dall'altra parte)
+        if (pF2 && et.passa && !op.lancio && (tipo === "gol" || tipo === "ann") && ruoloK(et.passa.k) !== "P") festa(pF2, tg + 0.06);   // 🧤 (2 dic 2026: il portiere che ha lanciato resta nella sua metà campo, non corre a esultare dall'altra parte)
       } else if (v === "contro") {
         if (kv === "dopoangolo") {   // 🎬 (22 nov 2026, n. 18) IL CONTROPIEDE DOPO L'ANGOLO DEGLI ALTRI: la respinta di testa nella nostra area, chi passa la raccoglie
           // nella sua metà campo e lancia subito: chi tira parte da lontanissimo, gli altri sono ancora tutti nell'area di là e rincorrono
@@ -7107,7 +7299,7 @@
       tira = att("A", et.tira, kR === "corta" ? [[0, 0.475, 0.7], [0.34, 0.475, 0.7], [0.42, 0.494, 0.741]] : kR === "lunga" ? [[0, 0.4, 0.6], [0.28, 0.42, 0.63], [0.42, 0.494, 0.741]]
         : kR === "pausa" ? [[0, 0.44, 0.66], [0.3, 0.47, 0.71], [0.35, 0.482, 0.727], [0.39, 0.482, 0.727], [0.42, 0.494, 0.741]] : [[0, 0.44, 0.66], [0.3, 0.45, 0.68], [0.42, 0.494, 0.741]]);
       sc.variante = kR;
-      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]], [[0, { cade: -0.8 }], [0.17, { cade: -0.8 }], [0.29, {}]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), ancora a terra, si rialza prima del tiro, poi entra con gli altri (uguale in ogni esito)
+      if (et.sub !== undefined) att("A", et.sub, [[0, 0.545, 0.6], [0.43, 0.545, 0.6], [0.6, 0.56, 0.66]]);   // 🤕 chi ha subito il fallo: nella lunetta (fuori dall'area, dove sul rigore non c'è nessuno: i posti degli altri sono BASE_RIG_*), IN PIEDI fin dall'inizio, poi entra con gli altri (uguale in ogni esito). 3 dic 2026 (il proprietario: «resta a terra mentre si batte il rigore e si alza solo dopo»): prima partiva a terra, e sulla scritta «🎯 RIGORE» la scena sta ferma al suo inizio, quindi lo si vedeva steso per tutta la scritta (e di nuovo nel rigore da ripetere); la caduta si vede già nell'azione del fallo (frig)
       att("arb", null, [[0, 0.3, 0.74]]); sc.fischi = [0.3];   // (l'arbitro fischia: si può tirare)
       palla([[0, 0.5, 0.75, 0], [0.42, 0.5, 0.75, 0]]);
       var qR = rnd() < 0.3 ? 1.9 : 0.3, lR = rnd() < 0.5 ? 1 : -1;   // (14 nov 2026 sera: i numeri a caso sempre gli stessi, con la ribattuta o senza: fino al calcio identico)
@@ -10190,7 +10382,7 @@
         puo: inGara && !pass && max >= a.offerta + 1 };
     });
     salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND,
-      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3,
+      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
       persone: persone, io: null, giro: a.giro, resta: a.scadenza - Date.now(), durata: SECONDI * 1000,
       nota: "Scegli il salto e tocca il tuo avatar per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
       sel: selettoreSalti(el, st, SALTI_TEMI), kPiede: "sel",
@@ -10360,7 +10552,7 @@
   }
 
   // ---- dopo l'ultimo round (stesso telefono): esce la carta-scenario e i kit sfilano uno alla volta (⭐ la passerella, più sotto) ----
-  function riepilogo(t, st) { passerella(t, st); }
+  function riepilogo(t, st) { if (zombieOn(st.tema)) return raccontoLocale(t, st); passerella(t, st); }   // 🧟 (il tema zombie: il racconto)
   // la carta-scenario del tema (una a caso tra quelle del tema; se il tema non ne ha, una uguale per tutti)
   function scenarioDi(tema) {
     var l = (tema && tema.scenari) || [];
@@ -10490,6 +10682,102 @@
     });
     st.giocatori.forEach(function (g, i) { mediaVoti(g, voti[i] || []); });
   }
+  // =========================================================
+  //  🧟 IL RACCONTO DI SOPRAVVIVENZA (3 dic 2026; il proprietario: nel tema «Sopravvivenza Zombie» al posto del voto «un racconto come
+  //  l'Arena»). Le regole e le frasi stanno in js/asta-zombie.js e data/asta-zombie.js, il disegno in js/asta-zombie-vista.js. Chi tiene
+  //  la partita (sullo stesso telefono: il telefono) calcola tutto il racconto col seme e lo manda avanti un passo alla volta: tutti vedono
+  //  lo stesso momento allo stesso tempo, e ognuno può guardare indietro sul suo telefono (mai avanti). Gli altri temi restano col voto.
+  //  ZOMBIE_RACCONTO = false: anche qui il voto, come prima.
+  // =========================================================
+  var ZOMBIE_RACCONTO = true;
+  // 🏦 (3 dic 2026 notte) i temi col racconto: lo zombie (il mondo di partenza del motore) e quelli coi dati del loro mondo
+  // (window.SG_ASTA_MONDI[id], con le sue frasi in .frasi: data/asta-rapina-frasi.js). Un motore e un disegno soli per tutti
+  function raccontoDi(id) {
+    if (id === "zombie") return window.SG_ASTA_ZOMBIE ? { mondo: null, frasi: window.SG_ASTA_ZOMBIE } : null;
+    var M = id && window.SG_ASTA_MONDI && window.SG_ASTA_MONDI[id];
+    return M && M.frasi ? { mondo: M, frasi: M.frasi } : null;
+  }
+  function zombieOn(tema) { return !!(ZOMBIE_RACCONTO && tema && raccontoDi(tema.id) && window.SGAstaZombie && window.SGAstaZombieVista); }   // (il racconto al posto del voto: lo zombie e gli altri temi col racconto)
+  function testiRacconto(id) { return window.SGAstaZombie ? SGAstaZombie.mondo(id === "zombie" ? null : id).testi : {}; }
+  function malRacconto(id) { return ZOMBIE_RACCONTO && raccontoDi(id) && window.SGAstaZombie ? testiRacconto(id).maledetta : false; }   // 🧨 la carta maledetta nel racconto: cosa fa («attira gli zombie»)
+  function raccontoZombie(giocatori, tema, conId) {
+    var seme = window.__astaZombieSeme || Math.floor(Math.random() * 4294967295) + 1, RC = raccontoDi(tema.id);   // (__astaZombieSeme: solo per le prove e le foto)
+    return SGAstaZombie.gioca(giocatori.map(function (g, i) { return { id: conId ? g.id : i, nome: g.nome, kit: g.kit || [] }; }),
+      { seme: seme, tema: tema, frasi: RC.frasi, mondo: RC.mondo || undefined });
+  }
+  // la classifica: chi resta in piedi vince, gli altri da chi è uscito per ultimo (chi resta a terra quando arriva l'elicottero: secondo)
+  function classificaZombie(r) {
+    var K = SGAstaZombie.mondo(r.mondo).testi.classifica;   // (le scritte del mondo del racconto)
+    return r.classifica.map(function (c) {
+      return { id: c.id, nome: c.nome, pos: c.pos, quando: c.quando || null,
+        punti: c.pos === 1 ? K.vince : c.quando === "alba" ? K.terra : K.fuori + (c.quando || "").replace(/ (\d)/, "\u00a0$1") };   // («Notte 2» non si spezza a capo)
+    });
+  }
+  // la faccia e il colore di ognuno nel racconto (i: il posto nel racconto; giocatore(i) → { nome, omino })
+  function facciaZombie(el, giocatore) {
+    return function (i) { var g = giocatore(i) || {}; return { nodo: imgAv(el, "", cfgDi(g.nome, g.omino)), col: gtColore(g.omino) || COLORI_PERSONE[i % COLORI_PERSONE.length] }; };
+  }
+  // i suoni e la vibrazione di un passo (solo quando il racconto ci arriva, mai quando si torna indietro o si recupera; io: il mio posto)
+  // 🙈 (3 dic 2026 notte, regola anti-spoiler del proprietario) i suoni e la vibrazione dell'esito (fuori, derubato, giù dalla scaletta) arrivano
+  // alla slide DOPO quella che lo racconta, insieme al cambio degli zaini: al cambio di slide si sente solo quello che non dice come va a finire
+  // (giorno, notte, elicottero, incontro). passi = i passi del racconto, p = la slide che arriva
+  function effettiZombie(r, passi, p, io) {
+    if (document.hidden) return;
+    var Q = passi[p - 1], P = passi[p], esito = false;
+    if (Q && Q.k !== "deciso") {
+      var q = r.momenti[Q.i];
+      // 🛒🚁 (3 dic 2026 sera) gli eventi rari: vibra solo per chi c'entra, quando conta (derubato, o giù dalla scaletta)
+      if (Q.k === "incE" && q.es === "ruba") { FX.zRuba(); if (io != null && q.a === io) vibra([90, 50, 90]); esito = true; }
+      else if (Q.k === "duel" && q.fase === "scaletta") { FX.zFuori(); if (io != null && q.altro === io) vibra([120, 60, 220]); esito = true; }
+      else if (Q.k === "m" && q.fuori) { FX.zFuori(); if (io != null && q.chi === io) vibra([120, 60, 220]); esito = true; }
+    }
+    if (!P) return;
+    function suona(fn) { if (esito) setTimeout(function () { if (!document.hidden) fn(); }, 650); else fn(); }   // (dopo l'esito di prima, un attimo dopo)
+    if (P.k === "fase") { var f = r.momenti[P.i]; suona(f.tipo === SGAstaZombie.mondo(r.mondo).duello.tipo ? FX.zElic : f.notte ? FX.zNotte : FX.zGiorno); return; }
+    if (P.k === "fine") { suona(FX.fine); if (io != null && r.momenti[P.i].chi === io) vibra([60, 50, 60, 50, 160]); return; }
+    if (P.k === "inc") suona(FX.zIncontro);
+  }
+  // (stesso telefono) il racconto va avanti solo col tocco: ▶ (o il dito) di chi ha il telefono, mai da solo
+  function raccontoLocale(t, st) {
+    if (!st.zombie) { st.zombie = raccontoZombie(st.giocatori, st.tema, false); st.zp = 0; FX.round(); }
+    st.giocatori.forEach(function (g) { g.votiDa = null; });   // (niente voti: niente riga «5 ⭐ da» nelle fasce svelate)
+    var r = st.zombie, ZV = SGAstaZombieVista, passi = ZV.passiDi(r), ora = -1;
+    var s = schermataTemi(t, {});
+    s.classList.add("as-zb");
+    var V = ZV.monta(s._contenuto, r, { faccia: facciaZombie(t.el, function (i) { return st.giocatori[i]; }),
+      avanti: function (p) { if (p === ora) passo(p + 1); }, onEsci: function () { esciAsta(t, st); } });
+    function passo(p) {
+      if (!document.body.contains(V.root)) return;
+      if (p >= passi.length) return finePartita(t, st);
+      ora = st.zp = p;
+      V.live(p); effettiZombie(r, passi, p, null);
+    }
+    t.mostra(s);
+    passo(st.zp || 0);
+  }
+  // (online) il racconto in una foto: vm.racconto = { r, p (il passo dove è arrivato), resta, durata, capo (chi lo manda avanti) }
+  function raccontoVM(t, vm, cb) {
+    var Z = vm.racconto; if (!Z || !Z.r) return;
+    var k = "zb|" + (vm.codice || "") + "|" + vm.sessione, C = cb._rz;
+    if (!(C && C.k === k && document.body.contains(C.V.root))) {
+      var r = Z.r, s = schermataTemi(t, {});
+      s.classList.add("as-zb");
+      if (t.guarda) s.classList.add("as-targa");   // chi guarda col link: in basso il posto della targhetta del core
+      var V = SGAstaZombieVista.monta(s._contenuto, r, {
+        faccia: facciaZombie(t.el, function (i) { return trova(vm.giocatori, r.ids[i]) || { nome: r.nomi[i] }; }),
+        avanti: cb.sonoHost && cb.onPassoZ ? function (p) { cb.onPassoZ(p); } : null,
+        chi: function () { return (cb._rz && cb._rz.capo) || "chi tiene la partita"; },
+        onEsci: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
+      C = cb._rz = { k: k, V: V, p: -1, r: r, io: r.ids.indexOf(cb.myId) };
+      t.mostra(s);
+    }
+    C.capo = Z.capo;
+    if (C.p === Z.p) return;
+    var prima = C.p; C.p = Z.p;
+    C.V.live(Z.p);
+    if (prima >= 0 && Z.p === prima + 1) effettiZombie(C.r, C.V.passi, Z.p, C.io < 0 ? null : C.io);   // (suoni solo dal vivo: chi rientra o arriva tardi no)
+  }
+
   // (classifica finale dei temi) gli oggetti di un kit in una riga di emoji, sotto il nome
   function kitInBreve(el, g) {
     if (!g || !g.kit || !g.kit.length) return null;
@@ -10560,7 +10848,7 @@
   function classificaFinale(t, st, righe) {
     var classifica = st.formato === "fanta" && righe
       ? righe.map(function (r) { return { nome: r.nome, punti: (r.gio ? numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " in 3 giornate" : "") + " · " + valoreRosa(r) : valoreRosa(r) + " · " + r.crediti + " 💰"), pos: r.pos }; })
-      : classificaStelle(st.giocatori);
+      : st.zombie ? classificaZombie(st.zombie) : classificaStelle(st.giocatori);   // 🧟 (il racconto: chi sopravvive)
     var profilo = window.SGNube && SGNube.profilo ? SGNube.profilo() : null;
     var me = profilo && st.giocatori.filter(function (g) { return String(g.nome).trim().toLowerCase() === String(profilo.nome || "").trim().toLowerCase(); })[0];
     if (me) salvaTrofeiAsta(t, { fase: "fine", sessione: st.sessione, formato: st.formato,
@@ -10794,14 +11082,14 @@
     return {
       fase: st.fase, codice: st.codice, sessione: st.sessione, formato: "temi",
       temaNome: st.tema.nome, temaIcona: st.tema.icona, temaId: st.tema.id,
-      temi: (window.SG_ASTA_TEMI || []).map(function (x) { return { id: x.id, nome: x.nome, icona: x.icona }; }),
+      temi: temiVisibili().map(function (x) { return { id: x.id, nome: x.nome, icona: x.icona }; }),
       roundIdx: st.roundIdx, roundNome: r.nome, roundIcona: r.icona, totRound: TOT_ROUND,
       rounds: (st.tema.round || []).map(function (x) { return { nome: x.nome, icona: x.icona }; }),
       tipi: st.tipi.slice(), tipo: tipoDi(st.tipi, st.roundIdx), budget: st.crediti,   // 🎭 i round diversi; i crediti di partenza (per il banditore)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, creditiSpesi: st.crediti - g.crediti, max: maxPuntataG(st, g),
           asteVinte: g.asteVinte || 0, stelle: g.stelle || 0, cinque: g.cinque || 0, nVoti: g.nVoti || 0, malus: g.malus || 0, haCarta: st.senzaCarta.indexOf(g.id) < 0, via: !!g.via, kit: g.kit.slice(),
-          votiDa: st.fase === "fine" ? (g.votiDa || []) : undefined };
+          votiDa: st.fase === "fine" && g.votiDa !== null ? (g.votiDa || []) : undefined };   // (🧟 il racconto: null = niente voti, niente riga «5 ⭐ da»)
       }),
       maledetta: !!st.maledetta,   // 🧨 la regola (per la saletta)
       round: st.tipi.some(function (x) { return x !== "normale"; }) ? "misti" : "normali",
@@ -10828,7 +11116,8 @@
       voto: st.fase === "voto" && st.voto ? { k: st.voto.k, n: st.voto.ordine.length, per: st.voto.ordine[st.voto.k], resta: Math.max(0, (st.voto.fine || 0) - ora), durata: st.voto.durata || KIT_MS,
         hanno: st.giocatori.filter(function (g) { return (st.voti[g.id] || {})[st.voto.ordine[st.voto.k]]; }).map(function (g) { return g.id; }) } : null,
       classifica: st.classifica || null,
-      titoli: st.fase === "fine" ? (st.titoli || []) : null
+      titoli: st.fase === "fine" ? (st.titoli || []) : null,
+      racconto: st.fase === "racconto" && st.zombie ? { r: st.zombie, p: st.zp, capo: nomeDi(st, st.capoZ) } : null   // 🧟 (il tema zombie)
     };
   }
 
@@ -10975,8 +11264,9 @@
     var R0 = prendiRipresa(t, "temi"), ripresa = !!R0, attesi = {}, tAttesi = null;
     if (ripresa) {
       ripristina(st, R0);
-      st.tema = (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] || st.tema;
+      st.tema = (st.iniziata ? (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] : temaVisibile(R0.temaId)) || st.tema;   // (🧟 in saletta un tema nascosto diventa quello visibile; una partita già cominciata finisce col suo)
       st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via) attesi[g.id] = 1; });
+      senzaRoundSpeciali(st);   // 🔨 (3 dic 2026 notte)
     }
     var TM = timerHost(st, function () { return !cb._uscito && !st.morto; });
     function stopTo() { TM.ferma(); }
@@ -10984,8 +11274,7 @@
     t.onRegole = function (im) {
       if (st.iniziata) return;
       if (formatoDi(t, im) === "fanta") { st.morto = true; TM.smetti(); return avviaAsta(t); }
-      var temi = window.SG_ASTA_TEMI || [];
-      st.tema = temi.filter(function (x) { return x.id === im.tema; })[0] || st.tema;
+      st.tema = temaVisibile(im.tema) || st.tema;
       st.crediti = im.crediti || 15;
       st.maledetta = !!im.maledetta;
       st.tipi = tipiPartita(im);
@@ -11052,6 +11341,7 @@
       rete.invia({ t: "vm", vm: vmAsta(st) }); ricorda();
       if (t.aCheSiamo && st.iniziata && ["round", "scelta", "asta", "esito", "busta", "maledetta", "malEsito"].indexOf(st.fase) >= 0) t.aCheSiamo("round " + (st.roundIdx + 1) + " di " + TOT_ROUND);   // (nella Sala, per chi è fuori)
       else if (t.aCheSiamo && st.iniziata && st.fase === "voto") t.aCheSiamo("si votano i kit");
+      else if (t.aCheSiamo && st.iniziata && st.fase === "racconto") t.aCheSiamo(testiRacconto(st.tema && st.tema.id).aCheSiamo || "🧟 il racconto: chi sopravvive?");
     }
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
     function ricorda() { if (!st.morto && t.ricorda) t.ricorda(st.iniziata && st.fase !== "lobby" ? statoDaRicordare(st, "temi") : null); }
@@ -11067,12 +11357,18 @@
       st.scadenza = null;
       if (f === "round" || f === "esito" || f === "malEsito") { avantiDaSolo(ms); return bd(); }
       if (f === "scelta") { tempoScelta(Math.max(8000, ms)); return bd(); }
+      if (f === "racconto" && st.zombie) return passoRacconto(st.zp || 0);   // 🧟 il racconto riparte dal passo dove era
       if (f === "voto") { if (!st.voto) st.voto = { ordine: st.giocatori.map(function (g) { return g.id; }), k: 0 }; if (!st.voti || typeof st.voti !== "object") st.voti = {}; return apriKit(Math.max(5000, ms)); }   // ⭐ il kit in passerella riparte coi secondi che mancano
       if (f === "maledetta" && st.mal) return turnoMalO();
       if (f === "busta" && st.busta) {
         var B = st.busta, idx = -1;
         st.tavolo.forEach(function (c, i) { if (idx < 0 && c.nome === B.carta.nome) idx = i; });
         st.busta = null; st.fase = "scelta";
+        if (idx >= 0 && tipoDi(st.tipi, st.roundIdx) !== "busta") {   // 🔨 (3 dic 2026 notte) senza i round speciali: la stessa carta all'asta normale
+          st.nAsta++; st.asta = { carta: st.tavolo[idx], idx: idx, offerta: 1, leader: B.chooser, passati: {} }; st.fase = "asta";
+          if (!verificaPassati()) riparti();
+          return;
+        }
         return idx >= 0 ? apriBusta(B.chooser, idx) : prossima();
       }
       if (f === "asta" && st.asta) {
@@ -11304,9 +11600,35 @@
       st.roundIdx++;
       if (st.roundIdx < TOT_ROUND) return nuovoRound();
       stopTo(); st.fineAuto = null;
+      if (zombieOn(st.tema)) return apriRacconto();   // 🧟 (3 dic 2026) il racconto di sopravvivenza al posto del voto
       st.scenario = scenarioDi(st.tema);
       st.fase = "voto"; st.voti = {}; st.voto = { ordine: mischia(st.giocatori.map(function (g) { return g.id; })), k: 0 };   // ⭐ la passerella: i kit in un ordine a caso
       FX.round(); apriKit();
+    }
+    // 🧟 il racconto: chi tiene la partita lo calcola tutto e lo manda avanti un passo alla volta (ogni passo ha il suo tempo: più tempo
+    // alle frasi lunghe); ▶ o il dito di chi tiene la partita lo manda avanti prima. Finito: la classifica (chi sopravvive vince)
+    function apriRacconto() {
+      st.fase = "racconto"; st.scenario = null; st.zombie = raccontoZombie(st.giocatori, st.tema, true); st.capoZ = IO;
+      FX.round(); passoRacconto(0);
+    }
+    // (3 dic 2026 sera, il proprietario: «non ci deve essere il tempo che le schede si switchano da sole: è sempre l'host a switcharle quando
+    //  clicca… uno deve potersi fermare un attimo»): niente tempo, il passo dopo arriva SOLO col tocco di chi tiene la partita (cb.onPassoZ).
+    //  Eccezione voluta alla regola «nessuna schermata resta ferma»; se chi tiene la partita sparisce, la porta avanti il vice.
+    function passoRacconto(p) {
+      if (st.fase !== "racconto" || !st.zombie) return;
+      var passi = SGAstaZombieVista.passiDi(st.zombie);
+      if (p >= passi.length) return chiudiRacconto();
+      stopTo(); st.capoZ = IO;   // (dopo un subentro il racconto lo manda avanti il vice)
+      st.zp = p; st.zDur = 0; st.zFine = null;
+      bd();
+    }
+    function chiudiRacconto() {
+      stopTo(); st.zFine = null;
+      st.giocatori.forEach(function (g) { g.stelle = 0; g.nVoti = 0; g.cinque = 0; g.votiDa = null; g.malus = 0; });
+      st.classifica = classificaZombie(st.zombie);
+      st.titoli = titoliFine(st.giocatori, st.crediti, null);
+      st.zombie = null; st.fase = "fine"; FX.fine(); bd();
+      if (t.risultato) t.risultato(st.classifica);   // per il torneo online
     }
     // ⭐ (11 nov 2026) un kit in passerella: KIT_MS al massimo, si va avanti 1,5 s dopo che hanno votato tutti quelli che ci sono
     function apriKit(ms) {
@@ -11360,7 +11682,7 @@
 
     function scegliTema(idx) {  // l'host cambia argomento in lobby
       if (st.iniziata) return;
-      var temi = window.SG_ASTA_TEMI || [];
+      var temi = temiVisibili();
       if (temi[idx]) { st.tema = temi[idx]; bd(); }
     }
     function nuovaInLobby() {   // "Nuova partita": tutti tornano in lobby, stessi giocatori
@@ -11368,7 +11690,7 @@
       st.iniziata = false; st.fase = "lobby"; st.sessione = null; st.roundIdx = 0; st.chooserPtr = 0;
       st.tavolo = []; st.senzaCarta = []; st.asta = null; st.esito = null; st.classifica = null; st.voti = {}; st.scadenza = null;
       st.fineScelta = null; st.fineAuto = null; st.fineVoto = null; st.busta = null; st.scenario = null; st.titoli = null;
-      st.mal = null; st.malEsito = null; st.malPiano = null;
+      st.mal = null; st.malEsito = null; st.malPiano = null; st.zombie = null; st.zp = 0; st.zFine = null;
       st.giocatori = st.giocatori.filter(function (g) { return !g.via; });   // chi non c'è più esce dalla stanza
       st.giocatori.sort(function (a, b) { return (b.id === IO) - (a.id === IO); });   // (chi tiene la partita è il primo: in saletta ha la corona)
       st.giocatori.forEach(function (g) { g.crediti = st.crediti; g.kit = []; g.stelle = 0; g.asteVinte = 0; g.malus = 0; g.votiDa = []; g.st = statNuove(); });
@@ -11388,6 +11710,7 @@
       onVoto: function (x) { voto(IO, { per: x.per, v: x.v, s: st.sessione }); },
       onMal: function (x) { malMossa(IO, x); },
       onChiudiVoti: function () { if (st.fase === "voto") verificaVoti(true); },   // ⭐ (chi tiene la partita) il prossimo kit subito
+      onPassoZ: function (p) { if (st.fase === "racconto" && p === st.zp) passoRacconto(p + 1); },   // 🧟 (chi tiene la partita) il passo dopo del racconto
       onEsci: function () { stopTo(); clearTimeout(tAttesi); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); t.esci(); }
     };
     function disegna() { if (!st.morto && !cb._uscito) disegnaAstaVM(t, vmAsta(st), cb); }
@@ -11568,6 +11891,8 @@
     if (vm.fase === "asta") return salaAstaVM(t, vm, cb);
     if (vm.fase === "voto") return votoVM(t, vm, cb);                     // ⭐ il voto a un tocco
     cb._voto = null;
+    if (vm.fase === "racconto") return raccontoVM(t, vm, cb);             // 🧟 il racconto di sopravvivenza
+    cb._rz = null;
     if (vm.fase === "esito" && vm.esito && vm.esito.carta && SALA && SALA.chiave === chiaveVM(vm, vistaCarta(vm.esito.carta))) {
       var e0 = vm.esito, m = cb._martello = { k: chiaveVM(vm, vistaCarta(e0.carta)), fino: Date.now() + 1600, vm: vm };
       return aggiudica(battutaAggiudica(e0.chiNome, e0.prezzo, vm.budget), function () { cb._martello = null; if (cb._ver === ver && !cb._uscito) disegnaAstaVM(t, m.vm, cb); }, "AGGIUDICATO!");
@@ -11611,7 +11936,7 @@
 
     else if (vm.fase === "malEsito" && vm.malEsito) {   // 🧨 chi si è presa la carta maledetta e chi ha pagato
       var em = vm.malEsito; s.classList.add("as-esito");
-      nodiEsitoMal(el, em, myId).forEach(function (n) { s._contenuto.appendChild(n); });
+      nodiEsitoMal(el, Object.assign({ zombie: malRacconto(vm.temaId) }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
       if (em.chiId === myId && cb._vibMal !== vm.sessione + "|" + em.n) { cb._vibMal = vm.sessione + "|" + em.n; vibra([40, 60, 40]); }   // è toccata a te: un momento che conta
       piedeAuto(t, s, vm, cb, "Avanti ▶", "Si va avanti da soli…");
     }
@@ -11644,7 +11969,7 @@
   // (online) 🧨 l'asta al contrario della carta maledetta vista da questo telefono: i tasti solo a chi è di turno
   function salaMalVM(t, vm, cb) {
     var M = vm.mal, myId = cb.myId, io = trova(vm.giocatori, myId);
-    salaMal(t, { chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: malRacconto(vm.temaId), chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
       persone: vm.giocatori.map(function (g) { return { id: g.id, nome: g.nome, offerta: (M.offerte || {})[g.id] || 0, crediti: g.crediti, via: !!g.via }; }),
       turnoId: M.turnoId, forzato: M.forzato, giro: M.giro, resta: M.resta, durata: M.durata, io: io ? myId : "—",
       onPaga: function () { cb.onMal({ n: M.n, a: "paga", prezzo: M.prezzo + 1 }); },
@@ -11803,6 +12128,7 @@
     if (vm.fase === "scambi") return "🔄 Scambi a fine asta";
     if (vm.fase === "esito") return vm.esito && vm.esito.buste ? "✉️ Buste aperte!" : "Aggiudicata!";
     if (vm.fase === "voto") return "I kit in passerella";
+    if (vm.fase === "racconto") return testiRacconto(vm.temaId).chi || "🧟 Chi sopravvive?";
     return "L'Asta";
   }
 
@@ -11861,7 +12187,7 @@
     // i tasti di fine uguali per tutti (Rivincita, Cambia gioco, Ci sto…) li mette il core; se no quelli di sempre
     else if (t.tastiFine && t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { /* fatto dal core */ }
     else if (cb.sonoHost) {
-      s._piede.appendChild(el("button", { class: "btn btn-primario", text: vm.formato === "fanta" ? "🔄 Nuova partita" : "🔄 Nuova partita (cambia argomento)", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }));
+      s._piede.appendChild(el("button", { class: "btn btn-primario", text: vm.formato === "fanta" || (vm.temi || []).length < 2 ? "🔄 Nuova partita" : "🔄 Nuova partita (cambia argomento)", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }));
       s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     } else {
       s._piede.appendChild(el("p", { class: "as-msg", text: "In attesa dell'host per un'altra partita…" }));

@@ -9,6 +9,181 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 517,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: niente spoiler prima della frase 🙈",
+    descrizione: [
+      "🙈 Nel racconto, in alto, gli zaini non dicono più chi esce prima di leggerlo: quando arriva la frase dove qualcuno viene eliminato, si ferisce, perde un oggetto o se lo fa rubare, sopra è ancora tutto com'era.",
+      "🎬 Il cambio arriva alla slide dopo, con un piccolo movimento: lo zaino di chi è uscito si spegne e diventa una riga piccola, l'oggetto perso si sbarra, compare il 🩹. Anche tornando indietro col ◀ ogni slide mostra com'era prima.",
+      "💬 La scritta che dice come è andata («💀 Paky è fuori», «🎒 … passa a Luca») arriva un attimo dopo la frase: prima si legge, poi si vede.",
+      "🚁 Nel duello dell'elicottero si vedono tutti e due con le loro cose (prima compariva per primo chi vinceva), e nell'incontro niente frecce che svelano il furto.",
+      "📳 Il suono e la vibrazione di chi esce arrivano alla slide dopo, insieme al cambio in alto: mai prima della frase."
+    ]
+  },
+  {
+    v: 516,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: chi subisce il rigore si rialza subito 🤕",
+    descrizione: [
+      "🤕 Nella giornata, quando a un calciatore fanno fallo in area, lo vedi cadere nell'azione del fallo; poi, mentre si prepara il rigore, è già in piedi fuori dall'area con gli altri. Prima restava steso per tutta la scritta «🎯 RIGORE» e si rialzava solo mentre partiva la rincorsa.",
+      "🔁 Lo stesso nel rigore da ripetere. Come sempre non svela niente: è uguale che il rigore finisca in gol o no."
+    ]
+  },
+  {
+    v: 515,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",
+    descrizione: [
+      "🔨 L'Asta dei temi è un'asta normale in tutti e 4 i round: un oggetto alla volta, chi offre di più lo prende. Niente più busta chiusa, lotto doppio e pacco a sorpresa. Chi ha l'offerta più alta può sempre rialzare da solo.",
+      "🎒 Nel racconto ogni posto dello zaino ha una cosa sola. Se nell'incontro qualcuno ruba una cosa migliore della sua, la usa da lì in poi e la sua resta sotto, più piccola, con scritto «di riserva»: il racconto lo dice («Luca tiene di riserva: Machete»), e la cosa rubata dice da dove arriva («era di Paky»).",
+      "🛒 Se una cosa si perde e c'è quella di riserva, si legge: «Per fortuna c'è la riserva: …». Nessun oggetto cambia più nello zaino senza che si legga perché.",
+      "💥 Esplosivi, fuoco, armi da fuoco, motoseghe, veicoli e animali si usano solo a distanza o preparati prima: mai una carica che scoppia addosso a chi gioca. Le frasi che non andavano sono state riscritte.",
+      "⚽ La Mini Asta del Fanta è uguale a prima, con le sue buste."
+    ]
+  },
+  {
+    v: 514,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: l'oggetto al centro, niente più sala 🔨",
+    descrizione: [
+      "🔨 Nell'Asta dei temi non c'è più la sala col banditore e i cartellini alzati: al centro c'è l'oggetto in grande, con l'offerta e chi l'ha fatta, sotto il tempo e i gettoni di chi gioca.",
+      "👑 Chi ha l'offerta più alta ha la luce d'oro e la corona; chi rilancia fa un saltello con la nuvoletta dell'offerta.",
+      "💬 Le battute («Boom! +3 da Luca: 5!») e il conto alla rovescia («5 e uno… 5 e due…») stanno in una riga sotto l'oggetto. Alla fine si sente il martelletto e compare «AGGIUDICATO!».",
+      "🌃 Lo sfondo è più pulito e scuro, e ogni tema potrà avere il suo, disegnato apposta: mai sopra l'oggetto.",
+      "Le regole non cambiano: offerte, buste, lotto doppio, pacco e rialzo da soli sono come prima. La Mini Asta del Fanta è uguale a prima."
+    ]
+  },
+  {
+    v: 513,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: l'incontro e l'elicottero 🛒🚁",
+    descrizione: [
+      "🛒 Ogni tanto (circa una partita su 3) due sopravvissuti si incontrano nello stesso posto, come davanti all'ultima scatoletta del supermercato. Chi ha le cose migliori fa gola: l'altro prova a rubargliele. L'arma e un buon compagno lo difendono, un compagno scarso combina guai, e a volte i due fanno squadra per una notte.",
+      "🎒 Quello che viene rubato passa DAVVERO nello zaino dell'altro: da lì in poi lo usa lui, e il racconto se lo ricorda («era di Luca»). Chi ha lo zaino tutto d'oro rischia di più, ed è giusto così.",
+      "🚁 Ogni tanto (circa una partita su 4), quando ne restano due, arriva un elicottero con un posto solo: una corsa fino al tetto (conta il mezzo) e poi la scaletta da difendere dall'orda (conta l'arma). Le altre volte il finale resta come prima.",
+      "🧠 Le frasi rispettano le regole del mondo: il rumore e la luce attirano gli zombie, la polizia e i soldati sono una speranza (mai qualcosa da cui scappare), gli zombie non ragionano e non si spaventano. Le frasi che non le rispettavano sono state riscritte."
+    ]
+  },
+  {
+    v: 512,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: un argomento alla volta, fatto benissimo 🧟",
+    descrizione: [
+      "🧟 L'Asta ora ha un argomento solo: Sopravvivenza Zombie. Gli altri argomenti spariscono per un po': li rifaremo uno alla volta, con la stessa cura, e torneranno quando saranno pronti.",
+      "⚡ Una scelta in meno: nelle regole non c'è più da scegliere l'argomento.",
+      "🔁 Se avevate giocato con un altro argomento, la prossima partita è comunque a Sopravvivenza Zombie: non si rompe niente."
+    ]
+  },
+  {
+    v: 511,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: il racconto si legge con calma 🎒",
+    descrizione: [
+      "⏸️ Il racconto non va più avanti da solo: il momento dopo arriva solo quando chi tiene la partita tocca ▶ (sullo stesso telefono, chi ha il telefono in mano). Così si legge con calma, e ci si può fermare a commentare.",
+      "🎒 Gli zaini si leggono: in alto il nome di ognuno e sotto le sue 4 schede, con la figura e il NOME di ogni oggetto (prima c'erano solo le figure). L'oggetto che si usa in quel momento si accende, quello perso è barrato.",
+      "📜 Se siete in tanti gli zaini scorrono, e chi gioca in quel momento resta sempre in vista; chi è fuori diventa una riga piccola."
+    ]
+  },
+  {
+    v: 510,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta, Sopravvivenza Zombie: il racconto di chi sopravvive 🧟",
+    descrizione: [
+      "🧟 Nel tema «Sopravvivenza Zombie» alla fine non si vota più: parte il racconto, giorno dopo giorno e notte dopo notte. A ogni fase arriva un'emergenza (l'orda, la fuga, la fame, il buio, l'assedio, la ferita, il panico) e mette alla prova un pezzo del vostro kit: 🔪 arma, 🏠 rifugio, 🚗 trasporto o 🤝 compagno. Vince l'ultimo che resta in piedi.",
+      "🎒 In alto gli zaini di tutti: chi perde l'arma, chi resta ferito 🩹, chi è fuori 💀. Le carte migliori ti salvano più spesso, ma con un trucco furbo anche un cucchiaio può bastare: le frasi sono 2.340, scritte apposta per ognuno dei 264 oggetti.",
+      "◀ ▶ Si va avanti col tasto o col dito; online va avanti chi tiene la partita, per tutti insieme, e ognuno può tornare indietro sul suo telefono. Alla fine «🎬 Il momento che ha deciso», le fasce svelate e la classifica: chi sopravvive e quando sono usciti gli altri.",
+      "🧨 Qui la carta maledetta non toglie mezza stella: attira gli zombie. Gli altri temi restano col voto ⭐ di sempre."
+    ]
+  },
+  {
+    v: 509,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: avanti e indietro nel racconto ◀ ▶",
+    descrizione: [
+      "◀ ▶ Sotto ogni momento ci sono i tasti per andare avanti e tornare indietro, e si può anche scorrere col dito: a sinistra avanti, a destra indietro. Con «▶ Torna al punto» si torna dove è arrivata la partita.",
+      "👑 Online va avanti chi tiene la partita, per tutti nello stesso momento: nessuno legge una notizia prima degli altri. Ognuno può tornare indietro sul suo telefono quanto vuole; se intanto la partita va avanti compare «Nuovo ▶». Se chi tiene la partita non tocca per un po', si va avanti da soli.",
+      "⚡ All'inizio, quando sono in tanti in gara, i momenti sono più corti e quasi senza battute; man mano che restano in pochi le battute tornano sempre più spesso."
+    ]
+  },
+  {
+    v: 508,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: niente più battute del banditore 🤐",
+    descrizione: [
+      "🤐 Durante l'asta il fumetto del banditore con le battute non compare più: lo schermo resta libero per il calciatore, il tempo e le squadre."
+    ]
+  },
+  {
+    v: 507,
+    data: "3 dicembre 2026",
+    titolo: "Indovina il prezzo: offerte segrete di partenza 🤫",
+    descrizione: [
+      "🤫 Le offerte ora partono «segrete»: ognuno scrive il suo prezzo senza vedere quello degli altri, e si scoprono tutte alla fine. Vale online, contro il Bot e sullo stesso telefono.",
+      "👀 Se preferite le offerte «a vista», chi ospita le sceglie nelle regole come sempre."
+    ]
+  },
+  {
+    v: 506,
+    data: "3 dicembre 2026",
+    titolo: "Niente più pagina ricaricata per sbaglio 🔄",
+    descrizione: [
+      "🔄 Nel browser del telefono bastava trascinare il dito dall'alto in basso per sbaglio e la pagina si ricaricava, anche a metà partita. Ora non succede più.",
+      "👇 Se volete ricaricare davvero, tirate giù dalla cima: scende una freccina e, quando diventa rossa, lasciate andare. L'app chiede «Vuoi ricaricare la pagina?»: «Ricarica» o «Annulla».",
+      "🎮 Nei giochi dove si usa il dito (ruote, dischi, disegni, campo) la freccina non c'è, così non dà fastidio mentre giocate."
+    ]
+  },
+  {
+    v: 505,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: il racconto si legge al volo ⚡",
+    descrizione: [
+      "⚡ Ogni momento del racconto ora dice solo il fatto: chi fa cosa a chi, con che arma e come va a finire, in una o due righe.",
+      "😂 Le battute ci sono ancora, ma escono una volta ogni tanto (circa una su quattro, mai due di fila). Chi vince ha sempre la sua.",
+      "⏱️ Una partita dura circa 9 minuti invece di quasi 12."
+    ]
+  },
+  {
+    v: 504,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: frasi più divertenti 😂",
+    descrizione: [
+      "😂 Riscritte 1.157 frasi del racconto, soprattutto quelle che escono più spesso: la corsa al via, gli scontri, i momenti di chi non si vede da un po', le alleanze e i tradimenti. Ora sono più corte e quasi tutte chiudono con una battuta.",
+      "🎭 Il tono non cambia: «Crudo» con la battuta nera, «Leggero» da cartone animato, dove nessuno si fa male davvero."
+    ]
+  },
+  {
+    v: 503,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: la foto da Google 🌐",
+    descrizione: [
+      "🌐 Quando fai uno sfidante e tocchi «Cerca la foto», in fondo alle foto c'è «Nessuna va bene? Cerca su Google»: si apre Google Immagini col suo nome, tieni premuta la foto che ti piace, tocca «Copia immagine», torna nell'app e tocca «📋 Incolla la foto copiata».",
+      "📷 «Dal telefono» ora si chiama «Dalla galleria».",
+      "🤖 «Un Bot» ora sta accanto a «Un famoso a caso»: tutti e due scelgono chi è lo sfidante; sotto «La foto» restano le cose che cambiano solo la faccia."
+    ]
+  },
+  {
+    v: 502,
+    data: "3 dicembre 2026",
+    titolo: "Gioco nuovo: L'Arena 🏟️",
+    descrizione: [
+      "🏟️ 24 sfidanti su un'isola e uno solo ne esce: ognuno di voi fa la sua coppia (un amico, un personaggio famoso, chi volete; o «🎲 Un famoso a caso»), le altre le completa il gioco.",
+      "📖 Poi si guarda: l'Arena va avanti da sola, giorno e notte, e racconta tutto. La corsa al Forziere, le alleanze, i tradimenti, le trappole, i duelli, fino a chi vince a tutto schermo.",
+      "🩸 Due toni nelle regole: Crudo (di partenza) o 😅 Leggero.",
+      "🎯 Prima del via si punta su chi vince; 🪂 chi ha già i suoi due sfidanti fuori può mandare regali dal cielo a chi è ancora dentro; 📜 «Rileggi» per rivedere tutto quello che è successo.",
+      "📱 Si gioca su un telefono solo o online, ognuno dal suo, anche nella Sala della serata. A fine partita 📸 la foto per WhatsApp con chi ha vinto."
+    ]
+  },
+  {
+    v: 501,
+    data: "2 dicembre 2026",
+    titolo: "Mini Asta: il lancio lungo del portiere 🧤",
+    descrizione: [
+      "🧤 Nuova azione: il portiere rinvia lungo dalla sua area e l'attaccante parte verso la porta. Capita a tutte le squadre, e di più a chi gioca così, come il Napoli.",
+      "🤫 Vedere il portiere che lancia non dice più come finisce: a volte è gol, più spesso no, come le altre azioni.",
+      "🙈 Il portiere che segna di testa nel recupero non diventa più un tiro da centrocampo."
+    ]
+  },
+  {
     v: 500,
     data: "2 dicembre 2026",
     titolo: "Mini Asta: il portiere non fa più azioni da attaccante 🧤",

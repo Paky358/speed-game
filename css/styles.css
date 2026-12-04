@@ -23,6 +23,8 @@
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 
 html,body{ margin:0; padding:0; touch-action:manipulation; }
+/* ↻ (3 dic 2026) niente «tira giù per ricaricare» del telefono: al suo posto il nostro, con la conferma (js/cuore/ricarica.js; su iPhone Safari ignora questa regola e lo ferma il codice) */
+html,body{ overscroll-behavior-y:none; }
 
 body{
   font-family:var(--font);

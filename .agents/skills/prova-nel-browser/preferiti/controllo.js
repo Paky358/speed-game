@@ -54,6 +54,7 @@
     W.preparaFinestra = function (w, nome, opz) {
       W.__prepCP(w, nome, opz);
       if (!opz || !opz.cp) return;
+      if (opz.cp === "asta") w.__astaRoundSpeciali = true;   // 🔨 (3 dic 2026 notte) i round speciali dei temi sono spenti per tutti: cpa1 prova ancora la busta chiusa
       var d = Object.getOwnPropertyDescriptor(w, "SG");
       Object.defineProperty(w, "SG", { configurable: true, get: d.get, set: function (v) {
         d.set(v);
