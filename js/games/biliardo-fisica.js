@@ -13,32 +13,47 @@
   // ---------- il tavolo ----------
   var R = 0.03;                        // raggio della palla (57 mm su 96,5 cm, un filo più grande: si vede meglio sul telefono)
   var CU = 0.034, LE = 0.052;          // spessore della sponda di gomma e del legno (per il disegno)
-  var BOCCA_A = 0.084, BOCCA_C = 0.066; // dove finisce la sponda accanto alle buche: d'angolo (bocca ~2 palle) e di centro (~2,2)
+  // dove finisce la sponda accanto alle buche: d'angolo (bocca = BOCCA_A × √2) e di centro (bocca = 2 × BOCCA_C).
+  // «normali» = d'angolo ~2 palle, di centro ~2,2 (come prima); «strette» (da torneo) = ~1,8 e 2 palle
+  var TAVOLI = { normali: { A: 0.084, C: 0.066 }, strette: { A: 0.0764, C: 0.06 } };
+  var BOCCA_A = 0.084, BOCCA_C = 0.066, TAV = "";
   var LINEA = 1.5;                     // la linea di partenza (dietro si apre e si rimette la bianca dopo un fallo in apertura)
   var PUNTO = { x: 0.5, y: 0.5 };      // il punto del triangolo (dove sta la prima palla)
   // le buche: 0 alto sinistra, 1 alto destra, 2 centro sinistra, 3 centro destra, 4 basso sinistra, 5 basso destra.
-  // r = il buco: la palla cade quando il suo centro ci entra. m = dove si mira (dentro la bocca)
-  var BUCHE = [
-    { x: -0.014, y: -0.014, r: 0.056, m: [0.012, 0.012] }, { x: 1.014, y: -0.014, r: 0.056, m: [0.988, 0.012] },
-    { x: -0.035, y: 1, r: 0.052, m: [-0.004, 1] }, { x: 1.035, y: 1, r: 0.052, m: [1.004, 1] },
-    { x: -0.014, y: 2.014, r: 0.056, m: [0.012, 1.988] }, { x: 1.014, y: 2.014, r: 0.056, m: [0.988, 1.988] }
-  ];
+  // r = il buco: la palla cade quando il suo centro ci entra (il nero disegnato è proprio questo). m = dove si mira (dentro la bocca)
   // le sponde: [inizio del naso, fine del naso, dietro (fine), dietro (inizio)]: il naso è la riga dove la palla rimbalza,
   // i due lati corti sono le ganasce che portano alla buca (la palla ci può «ballare» sopra e restare fuori)
-  var SPONDE = (function () {
-    var A = BOCCA_A, B = BOCCA_C, c = CU;
-    return [
+  // SEG = i segmenti contro cui si rimbalza: per ogni sponda la ganascia, il naso, l'altra ganascia.
+  // (Gli elenchi si riempiono di nuovo quando cambia il tavolo: chi li tiene li vede sempre aggiornati.)
+  var BUCHE = [], SPONDE = [], SEG = [];
+  function costruisci(A, C) {
+    var sA = A / 0.084, sC = C / 0.066, c = CU;   // le buche strette: tutta la buca più piccola, nello stesso rapporto
+    var bu = [
+      { x: -0.014 * sA, y: -0.014 * sA, r: 0.056 * sA, m: [0.012 * sA, 0.012 * sA] }, { x: 1 + 0.014 * sA, y: -0.014 * sA, r: 0.056 * sA, m: [1 - 0.012 * sA, 0.012 * sA] },
+      { x: -0.035 * sC, y: 1, r: 0.052 * sC, m: [-0.004 * sC, 1] }, { x: 1 + 0.035 * sC, y: 1, r: 0.052 * sC, m: [1 + 0.004 * sC, 1] },
+      { x: -0.014 * sA, y: 2 + 0.014 * sA, r: 0.056 * sA, m: [0.012 * sA, 2 - 0.012 * sA] }, { x: 1 + 0.014 * sA, y: 2 + 0.014 * sA, r: 0.056 * sA, m: [1 - 0.012 * sA, 2 - 0.012 * sA] }
+    ];
+    var sp = [
       [[A, 0], [1 - A, 0], [1 - A + c * 0.7, -c], [A - c * 0.7, -c]],
       [[A, 2], [1 - A, 2], [1 - A + c * 0.7, 2 + c], [A - c * 0.7, 2 + c]],
-      [[0, A], [0, 1 - B], [-c, 1 - B + c * 0.3], [-c, A - c * 0.7]],
-      [[0, 1 + B], [0, 2 - A], [-c, 2 - A + c * 0.7], [-c, 1 + B - c * 0.3]],
-      [[1, A], [1, 1 - B], [1 + c, 1 - B + c * 0.3], [1 + c, A - c * 0.7]],
-      [[1, 1 + B], [1, 2 - A], [1 + c, 2 - A + c * 0.7], [1 + c, 1 + B - c * 0.3]]
+      [[0, A], [0, 1 - C], [-c, 1 - C + c * 0.3], [-c, A - c * 0.7]],
+      [[0, 1 + C], [0, 2 - A], [-c, 2 - A + c * 0.7], [-c, 1 + C - c * 0.3]],
+      [[1, A], [1, 1 - C], [1 + c, 1 - C + c * 0.3], [1 + c, A - c * 0.7]],
+      [[1, 1 + C], [1, 2 - A], [1 + c, 2 - A + c * 0.7], [1 + c, 1 + C - c * 0.3]]
     ];
-  })();
-  // i segmenti contro cui si rimbalza: per ogni sponda la ganascia, il naso, l'altra ganascia
-  var SEG = [];
-  SPONDE.forEach(function (q) { SEG.push([q[3], q[0]], [q[0], q[1]], [q[1], q[2]]); });
+    BUCHE.length = 0; bu.forEach(function (x) { BUCHE.push(x); });
+    SPONDE.length = 0; sp.forEach(function (x) { SPONDE.push(x); });
+    SEG.length = 0; SPONDE.forEach(function (q) { SEG.push([q[3], q[0]], [q[0], q[1]], [q[1], q[2]]); });
+    BOCCA_A = A; BOCCA_C = C;
+  }
+  // il tavolo della partita: "normali" (di partenza) o "strette". Torna true se è cambiato (allora si ridisegna)
+  function usaTavolo(t) {
+    t = t === "strette" ? "strette" : "normali";
+    if (t === TAV) return false;
+    TAV = t; costruisci(TAVOLI[t].A, TAVOLI[t].C); return true;
+  }
+  function tavoloOra() { return TAV; }
+  usaTavolo("normali");
 
   // ---------- la fisica (unità del tavolo, secondi) ----------
   var GR = 10.17;                      // la gravità (9,81 m/s² in unità del tavolo)
@@ -78,6 +93,22 @@
     b.x[0] = 0.5; b.y[0] = 1.62; b.on[0] = true;
     return b;
   }
+  // la palla 9: il rombo (1-2-3-2-1) con la 1 davanti sul punto e la 9 al centro; la palla 10: il triangolo di 4 file
+  // con la 1 davanti e la 10 al centro della terza fila. Le altre a caso (col seme)
+  function rombo(gioco, seme) {
+    var N = gioco === "10" ? 10 : 9, rnd = semeRnd(seme || 1), resto = [];
+    for (var n = 2; n < N; n++) resto.push(n);
+    for (var i = resto.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = resto[i]; resto[i] = resto[j]; resto[j] = t; }
+    var file = N === 9 ? [[1], [resto[0], resto[1]], [resto[2], 9, resto[3]], [resto[4], resto[5]], [resto[6]]]
+      : [[1], [resto[0], resto[1]], [resto[2], 10, resto[3]], [resto[4], resto[5], resto[6], resto[7]]];
+    var b = vuoto(), passo = 2 * R + 0.00008;
+    file.forEach(function (riga, k) {
+      riga.forEach(function (n, i) { b.x[n] = PUNTO.x + (i - (riga.length - 1) / 2) * passo; b.y[n] = PUNTO.y - k * passo * Math.sqrt(3) / 2; b.on[n] = true; });
+    });
+    b.x[0] = 0.5; b.y[0] = 1.62; b.on[0] = true;
+    return b;
+  }
+  function rack(reg, seme) { var g = reg && reg.gioco; return g === "9" || g === "10" ? rombo(g, seme) : triangolo(seme); }
   function semeRnd(s) { s = (Math.abs(Math.floor(s)) % 2147483646) + 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
   // ---- la registrazione: 4 lettere per punto (x e y a passi di 1/1500 di panno) ----
@@ -314,43 +345,69 @@
     }
     return [0.5, 1.6];
   }
-  // la nera sul suo punto (se è occupato, un po' più su, verso la sponda di fondo)
-  function rimettiNera(b) {
-    b.on[8] = true;
+  // una palla sul punto del triangolo (se è occupato, un po' più su, verso la sponda di fondo):
+  // la nera in apertura, la 9 o la 10 che entrano e non valgono
+  function rimettiSulPunto(b, n) {
+    b.on[n] = true;
     for (var d = 0; d < 0.45; d += 0.004) {
       var py = PUNTO.y - d, ok = true;
-      for (var i = 0; i < 16; i++) if (i !== 8 && b.on[i] && Math.hypot(b.x[i] - PUNTO.x, b.y[i] - py) < 2 * R + 0.001) { ok = false; break; }
-      if (ok) { b.x[8] = PUNTO.x; b.y[8] = py; return; }
+      for (var i = 0; i < 16; i++) if (i !== n && b.on[i] && Math.hypot(b.x[i] - PUNTO.x, b.y[i] - py) < 2 * R + 0.001) { ok = false; break; }
+      if (ok) { b.x[n] = PUNTO.x; b.y[n] = py; return; }
     }
-    var p = postoVicino(b, PUNTO.x, PUNTO.y + 0.1, "ovunque"); b.x[8] = p[0]; b.y[8] = p[1];
+    var p = postoVicino(b, PUNTO.x, PUNTO.y + 0.1, "ovunque"); b.x[n] = p[0]; b.y[n] = p[1];
   }
+  function rimettiNera(b) { rimettiSulPunto(b, 8); }
 
   // =========================================================
-  //  LE REGOLE (palla 8 come la federazione mondiale, rese semplici)
+  //  LE REGOLE: palla 8 (ufficiale come la federazione mondiale, da bar, all'inglese), palla 9, palla 10. Rese semplici
   // =========================================================
-  // reg = { nera: "chiamata" | "libera", sponda: true/false, partite: 1 | 3, linea, tempo }
+  // reg = { gioco: "8" | "9" | "10", stile: "ufficiale" | "bar" | "inglese" (solo palla 8), buche: "normali" | "strette",
+  //         nera: "chiamata" | "libera", sponda: true/false, partite: 1 | 3, linea, tempo }
   function regoleDa(imp) {
     imp = imp || {};
-    return { nera: imp.nera === "libera" ? "libera" : "chiamata", sponda: imp.sponda !== false, partite: +imp.partite === 3 ? 3 : 1,
+    var gioco = String(imp.gioco) === "9" || String(imp.gioco) === "10" ? String(imp.gioco) : "8";
+    var stile = gioco === "8" && (imp.stile === "bar" || imp.stile === "inglese") ? imp.stile : "ufficiale";
+    var r = { gioco: gioco, stile: stile, buche: imp.buche === "strette" ? "strette" : "normali",
+      nera: imp.nera === "libera" ? "libera" : "chiamata", sponda: imp.sponda !== false, partite: +imp.partite === 3 ? 3 : 1,
       linea: imp.linea === "lunga" || imp.linea === "corta" ? imp.linea : "normale", tempo: [0, 30, 45, 60].indexOf(+imp.tempo) >= 0 ? +imp.tempo : 45 };
+    if (stile === "bar") { r.nera = "libera"; r.sponda = false; }   // al bar: la nera in qualsiasi buca, niente regola della sponda
+    if (stile === "inglese") r.sponda = false;                       // all'inglese: niente regola della sponda
+    return r;
   }
+  function giocoDi(P) { var g = P && P.reg && P.reg.gioco; return g === "9" || g === "10" ? g : "8"; }
+  function stileDi(P) { var s = P && P.reg && P.reg.stile; return giocoDi(P) === "8" && (s === "bar" || s === "inglese") ? s : "ufficiale"; }
+  function ultimaDi(P) { var g = giocoDi(P); return g === "10" ? 10 : g === "9" ? 9 : 8; }   // la palla che fa vincere
   var PIENE = [1, 2, 3, 4, 5, 6, 7], RIGHE = [9, 10, 11, 12, 13, 14, 15];
   function gruppo(g) { return g === "p" ? PIENE : g === "s" ? RIGHE : []; }
   function nomeGruppo(g) { return g === "p" ? "piene" : g === "s" ? "spezzate" : ""; }
+  function piuBassa(b) { for (var n = 1; n < 16; n++) if (b.on[n]) return n; return 0; }
   function nuovaPartita(reg, apre, seme) {
-    return { b: triangolo(seme), turno: apre, apre: apre, gruppi: [null, null], mano: "linea", apertura: true, fase: "gioco", vincitore: null, motivo: "",
-      n: 0, msg: { k: 0, testo: "", tipo: "" }, vinte: [0, 0], partitaN: 1, reg: reg, seme: seme || 1, stat: [statVuota(), statVuota()], colpo: null };
+    return { b: rack(reg, seme), turno: apre, apre: apre, gruppi: [null, null], mano: "linea", apertura: true, fase: "gioco", vincitore: null, motivo: "",
+      n: 0, msg: { k: 0, testo: "", tipo: "" }, vinte: [0, 0], partitaN: 1, reg: reg, seme: seme || 1, stat: [statVuota(), statVuota()], colpo: null, tiri: 1, libero: false };
   }
   function statVuota() { return { imbucate: 0, sponde: 0, combo: 0, falli: 0, serie: 0, serieMax: 0, aperturaDentro: 0 }; }
-  // le palle che si possono colpire per prime (prima del tiro)
-  function legali(P, q) {
-    if (P.apertura) return null;   // in apertura qualunque
+  // palla 8: le palle che ha da imbucare (il suo gruppo; col tavolo aperto tutte tranne la nera; finite le sue, la nera)
+  function mie(P, q) {
     var g = P.gruppi[q];
     if (!g) return [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].filter(function (n) { return P.b.on[n]; });
     var r = gruppo(g).filter(function (n) { return P.b.on[n]; });
     return r.length ? r : [8];
   }
-  function tocca8(P, q) { var l = legali(P, q); return !!l && l.length === 1 && l[0] === 8; }
+  // le palle che si possono colpire per prime (prima del tiro)
+  function legali(P, q) {
+    if (giocoDi(P) !== "8") { var low = piuBassa(P.b); return low ? [low] : []; }   // palla 9 e 10: sempre la più bassa (anche in apertura)
+    if (P.apertura) return null;   // in apertura qualunque
+    if (P.libero) { var tutte = []; for (var n = 1; n < 16; n++) if (P.b.on[n]) tutte.push(n); return tutte; }   // all'inglese, il tiro libero
+    return mie(P, q);
+  }
+  function tocca8(P, q) { if (giocoDi(P) !== "8" || P.apertura) return false; var l = mie(P, q); return l.length === 1 && l[0] === 8; }
+  // bisogna dire la buca? (la nera chiamata; nella palla 10 ogni tiro dopo l'apertura)
+  function serveChiamata(P, q) {
+    var g = giocoDi(P);
+    if (g === "10") return !P.apertura;
+    if (g === "8") return !!(P.reg && P.reg.nera === "chiamata" && tocca8(P, q));
+    return false;
+  }
   // cosa è successo nel tiro, dagli eventi
   function leggi(ev) {
     var primo = null, iPrimo = -1, imbucate = [], sponda = false, bianca = false, nera = null, toccate = {}, sponde = {}, daAltra = {};
@@ -371,12 +428,25 @@
     var spondaAp = 0; for (var s in sponde) if (+s !== 0) spondaAp++;
     return { primo: primo, imbucate: imbucate, sponda: sponda || imbucate.length > 0, bianca: bianca, nera: nera, spondeApertura: spondaAp };
   }
+  function la(n) { return (n === 8 || n === 11 ? "l'" : "la ") + n; }   // (l'8, l'11, la 3)
+  function elenco(l) { return l.length > 1 ? l.slice(0, -1).map(la).join(", ") + " e " + la(l[l.length - 1]) : la(l[0]); }
+  // dopo un fallo: a chi tocca, dove va la bianca e, all'inglese, i due tiri
+  function dopoFallo(P, altro, bianca, apertura) {
+    var st = stileDi(P); P.turno = altro;
+    if (st === "inglese") { P.tiri = 2; P.libero = true; P.mano = bianca || apertura ? "linea" : null; }
+    else { P.tiri = 1; P.libero = false; P.mano = apertura || st === "bar" ? "linea" : "ovunque"; }
+  }
+  function testoFallo(P, nomeA) {
+    if (P.tiri === 2) return "✌️ Due tiri a " + nomeA + (P.mano === "linea" ? ", la bianca sotto la linea" : "");
+    return P.mano === "linea" ? "✋ " + nomeA + " mette la bianca sotto la linea" : "✋ Palla in mano a " + nomeA;
+  }
   // applica il tiro alla partita: P cambia. Torna cosa è successo (per le scritte e i suoni)
-  // colpo = { buca: la buca chiamata per la nera }; nomi = [nome 0, nome 1]
-  function applica(P, rec, colpo, nomi) {
+  // colpo = { buca: la buca chiamata (la nera, o nella palla 10 ogni tiro) }; nomi = [nome 0, nome 1]
+  function applica(P, rec, colpo, nomi) { return giocoDi(P) === "8" ? applica8(P, rec, colpo, nomi) : applicaN(P, rec, colpo, nomi); }
+  function applica8(P, rec, colpo, nomi) {
     var q = P.turno, altro = 1 - q, L = leggi(rec.ev), nome = nomi[q], nomeA = nomi[altro];
     var prima = legali(P, q), eraApertura = P.apertura, era8 = tocca8(P, q), st = P.stat[q];
-    P.b = copiaB(rec.b); P.n++;
+    P.b = copiaB(rec.b); P.n++; P.libero = false;   // (il tiro libero vale solo per il primo dei due tiri)
     var fallo = null, continua = false, fine = null, testo = "", tipo = "info", gruppoNuovo = null;
     var mieImb = L.imbucate.filter(function (x) { return x[0] !== 8; });
     if (eraApertura) {
@@ -385,9 +455,9 @@
       else if (L.primo == null) fallo = "la bianca non ha toccato il triangolo";
       if (L.nera != null) rimettiNera(P.b);   // la nera in apertura torna sul suo punto: non si vince e non si perde
       if (!fallo && L.imbucate.length) { continua = true; st.aperturaDentro++; }
-      if (fallo) { P.mano = "linea"; P.turno = altro; testo = "🟥 Fallo in apertura: " + fallo + " · ✋ " + nomeA + " mette la bianca sotto la linea"; tipo = "fallo"; }
+      if (fallo) { dopoFallo(P, altro, L.bianca, true); testo = "🟥 Fallo in apertura: " + fallo + " · " + testoFallo(P, nomeA); tipo = "fallo"; }
       else if (continua) testo = (L.nera != null ? "🎱 La nera in apertura torna al suo posto · " : "") + "Dentro in apertura! " + nome + " tira ancora (il tavolo è aperto)";
-      else { P.turno = altro; P.mano = null; testo = "Niente in buca: tocca a " + nomeA; }
+      else { P.turno = altro; P.mano = null; P.tiri = 1; testo = "Niente in buca: tocca a " + nomeA; }
     } else {
       if (L.bianca) fallo = "la bianca è in buca";
       else if (L.primo == null) fallo = "la bianca non ha toccato nessuna palla";
@@ -401,39 +471,79 @@
       }
       if (!fine) {
         if (fallo) {
-          P.turno = altro; P.mano = "ovunque"; st.falli++; st.serie = 0;
-          testo = "🟥 Fallo di " + nome + ": " + fallo + " · ✋ Palla in mano a " + nomeA; tipo = "fallo";
+          st.falli++; st.serie = 0; dopoFallo(P, altro, L.bianca, false);
+          testo = "🟥 Fallo di " + nome + ": " + fallo + " · " + testoFallo(P, nomeA); tipo = "fallo";
         } else {
           if (!P.gruppi[q] && mieImb.length) {   // il tavolo aperto: la prima palla imbucata decide
             var g = mieImb[0][0] < 8 ? "p" : "s"; P.gruppi[q] = g; P.gruppi[altro] = g === "p" ? "s" : "p"; gruppoNuovo = g;
           }
-          var mie = P.gruppi[q] ? mieImb.filter(function (x) { return gruppo(P.gruppi[q]).indexOf(x[0]) >= 0; }) : [];
-          continua = mie.length > 0;
+          var mieP = P.gruppi[q] ? mieImb.filter(function (x) { return gruppo(P.gruppi[q]).indexOf(x[0]) >= 0; }) : [];
+          continua = mieP.length > 0;
           if (continua) {
-            st.imbucate += mie.length; st.serie += mie.length; st.serieMax = Math.max(st.serieMax, st.serie);
-            mie.forEach(function (x) { if (x[2]) st.sponde++; if (x[3]) st.combo++; });
-            var nomiP = mie.map(function (x) { return x[0]; });
-            var la = function (n) { return (n === 11 ? "l'" : "la ") + n; };   // (l'11, la 3)
-            testo = (gruppoNuovo ? "🎯 " + nome + " prende le " + nomeGruppo(gruppoNuovo) + "! " : "") + "Dentro " + (nomiP.length > 1 ? nomiP.slice(0, -1).map(la).join(", ") + " e " + la(nomiP[nomiP.length - 1]) : la(nomiP[0])) + "! " +
+            st.imbucate += mieP.length; st.serie += mieP.length; st.serieMax = Math.max(st.serieMax, st.serie);
+            mieP.forEach(function (x) { if (x[2]) st.sponde++; if (x[3]) st.combo++; });
+            testo = (gruppoNuovo ? "🎯 " + nome + " prende le " + nomeGruppo(gruppoNuovo) + "! " : "") + "Dentro " + elenco(mieP.map(function (x) { return x[0]; })) + "! " +
               (tocca8(P, q) ? "Ora la nera" : nome + " tira ancora");
             tipo = "dentro";
           } else {
-            st.serie = 0;
-            P.turno = altro; P.mano = null;
-            testo = mieImb.length ? "Dentro solo palle di " + nomeA + ": tocca a " + nomeA : "Niente in buca: tocca a " + nomeA;
+            st.serie = 0; P.mano = null;
+            var nulla = mieImb.length ? "Dentro solo palle di " + nomeA : "Niente in buca";
+            if ((P.tiri || 1) > 1) { P.tiri = 1; testo = nulla + " · ✌️ " + nome + " ha ancora un tiro"; }   // all'inglese: il secondo dei due tiri
+            else { P.turno = altro; P.tiri = 1; testo = nulla + ": tocca a " + nomeA; }
           }
         }
       }
     }
+    return chiudiTiro(P, q, L, fallo, fine, continua, testo, tipo, gruppoNuovo, nomi, L.imbucate);
+  }
+  // palla 9 e palla 10: si colpisce sempre prima la più bassa; vince chi imbuca bene la 9 (o la 10, nella buca chiamata)
+  function applicaN(P, rec, colpo, nomi) {
+    var gi = giocoDi(P), N = gi === "10" ? 10 : 9, q = P.turno, altro = 1 - q, L = leggi(rec.ev), nome = nomi[q], nomeA = nomi[altro];
+    var basso = piuBassa(P.b), eraApertura = P.apertura, st = P.stat[q];
+    P.b = copiaB(rec.b); P.n++; P.apertura = false; P.libero = false; P.tiri = 1;
+    var fallo = null, continua = false, fine = null, testo = "", tipo = "info", torna = false;
+    if (L.bianca) fallo = "la bianca è in buca";
+    else if (L.primo == null) fallo = eraApertura ? "la bianca non ha toccato " + (N === 9 ? "il rombo" : "il triangolo") : "la bianca non ha toccato nessuna palla";
+    else if (L.primo !== basso) fallo = "ha colpito prima " + la(L.primo) + " e non " + la(basso);
+    else if (!eraApertura && P.reg.sponda && !L.sponda) fallo = "dopo il colpo nessuna palla ha toccato una sponda";
+    // le palle che valgono: tutte (palla 9, e l'apertura della 10); nella palla 10 solo quelle nella buca chiamata
+    var chiamata = gi === "10" && !eraApertura ? (colpo && colpo.buca != null ? +colpo.buca : -1) : null;
+    var dentro = L.imbucate.map(function (x) { return x[0]; });
+    var buoneX = chiamata == null ? L.imbucate : L.imbucate.filter(function (x) { return x[1] === chiamata; });
+    var buone = buoneX.map(function (x) { return x[0]; });
+    if (dentro.indexOf(N) >= 0) {
+      if (!fallo && buone.indexOf(N) >= 0 && !(gi === "10" && eraApertura)) fine = { vince: q, motivo: nome + " imbuca la " + N };
+      else { rimettiSulPunto(P.b, N); torna = true; }   // la 9 col fallo, la 10 in apertura o fuori dalla buca chiamata: torna sul punto
+    }
+    var valide = buoneX.filter(function (x) { return x[0] !== N; });
+    if (!fine) {
+      if (fallo) {
+        st.falli++; st.serie = 0; P.turno = altro; P.mano = "ovunque";
+        testo = "🟥 " + (eraApertura ? "Fallo in apertura" : "Fallo di " + nome) + ": " + fallo + " · ✋ Palla in mano a " + nomeA; tipo = "fallo";
+      } else if (valide.length) {
+        continua = true; if (eraApertura) st.aperturaDentro++;
+        st.imbucate += valide.length; st.serie += valide.length; st.serieMax = Math.max(st.serieMax, st.serie);
+        valide.forEach(function (x) { if (x[2]) st.sponde++; if (x[3]) st.combo++; });
+        testo = "Dentro " + elenco(valide.map(function (x) { return x[0]; })) + "! " + nome + " tira ancora"; tipo = "dentro";
+      } else {
+        st.serie = 0; P.turno = altro; P.mano = null;
+        testo = (dentro.length && chiamata != null ? "Dentro, ma non nella buca chiamata" : "Niente in buca") + ": tocca a " + nomeA;
+      }
+      if (torna) testo += " · " + (N === 9 ? "🟡" : "🔵") + " La " + N + " torna al suo posto";
+    }
+    return chiudiTiro(P, q, L, fallo, fine, continua, testo, tipo, null, nomi, fine ? L.imbucate : valide);
+  }
+  // la parte uguale per tutti i giochi: la bianca che torna, il voto del colpo, la fine della partita, la scritta
+  function chiudiTiro(P, q, L, fallo, fine, continua, testo, tipo, gruppoNuovo, nomi, belle) {
     if (!P.b.on[0] && !fine) { P.b.x[0] = 0.5; P.b.y[0] = 1.62; P.b.on[0] = true; if (!P.mano) P.mano = "ovunque"; }   // la bianca torna (la mette chi tira)
     if (continua && !fallo) P.mano = null;
     var esito = { fallo: fallo, continua: continua, gruppo: gruppoNuovo, imbucate: L.imbucate.map(function (x) { return x[0]; }), bianca: L.bianca, fine: null };
     // il colpo più bello della partita (per il replay alla fine)
     var voto = 0;
     if (!fallo && (!fine || fine.vince === q)) {
-      L.imbucate.forEach(function (x) { voto += 3; if (x[2]) voto += 4; if (x[3]) voto += 3; });
+      belle.forEach(function (x) { voto += 3; if (x[2]) voto += 4; if (x[3]) voto += 3; });
       if (fine) voto += 4;
-      if (L.imbucate.length >= 2) voto += 3;
+      if (belle.length >= 2) voto += 3;
     }
     esito.voto = voto;
     if (fine) {
@@ -451,26 +561,30 @@
   }
   // la partita dopo (al meglio di 3): nuovo triangolo, apre l'altro
   function prossimaPartita(P) {
-    P.partitaN++; P.apre = 1 - P.apre; P.turno = P.apre; P.b = triangolo(P.seme + P.partitaN * 7919);
-    P.gruppi = [null, null]; P.mano = "linea"; P.apertura = true; P.fase = "gioco"; P.motivo = ""; P.vincePausa = null;
+    P.partitaN++; P.apre = 1 - P.apre; P.turno = P.apre; P.b = rack(P.reg, P.seme + P.partitaN * 7919);
+    P.gruppi = [null, null]; P.mano = "linea"; P.apertura = true; P.fase = "gioco"; P.motivo = ""; P.vincePausa = null; P.tiri = 1; P.libero = false;
     P.msg = { k: P.n, testo: "🎱 Partita " + P.partitaN + " · apre l'altro", tipo: "info" };
   }
-  // tempo scaduto: è fallo, palla in mano all'altro
+  // tempo scaduto: è fallo
   function tempoScaduto(P, nomi) {
-    var q = P.turno; P.turno = 1 - q; P.mano = P.apertura ? "linea" : "ovunque"; P.n++; P.stat[q].serie = 0;
-    P.msg = { k: P.n, testo: "⏰ Tempo scaduto per " + nomi[q] + " · ✋ Palla in mano a " + nomi[1 - q], tipo: "fallo" };
+    var q = P.turno; P.n++; P.stat[q].serie = 0;
+    if (P.apertura) { P.turno = 1 - q; P.mano = "linea"; P.tiri = 1; P.libero = false; }
+    else if (giocoDi(P) !== "8") { P.turno = 1 - q; P.mano = "ovunque"; P.tiri = 1; P.libero = false; }
+    else dopoFallo(P, 1 - q, false, false);
+    P.msg = { k: P.n, testo: "⏰ Tempo scaduto per " + nomi[q] + " · " + testoFallo(P, nomi[1 - q]), tipo: "fallo" };
   }
 
   // ---- la partita in breve (per la ripresa e per la copia) ----
   function esporta(P) {
     return { b: codStato(P.b), turno: P.turno, apre: P.apre, gruppi: P.gruppi, mano: P.mano, apertura: P.apertura, fase: P.fase, vincitore: P.vincitore, motivo: P.motivo,
-      n: P.n, msg: P.msg, vinte: P.vinte, partitaN: P.partitaN, reg: P.reg, seme: P.seme, stat: P.stat, vincePausa: P.vincePausa == null ? null : P.vincePausa };
+      n: P.n, msg: P.msg, vinte: P.vinte, partitaN: P.partitaN, reg: P.reg, seme: P.seme, stat: P.stat, vincePausa: P.vincePausa == null ? null : P.vincePausa, tiri: P.tiri || 1, libero: !!P.libero };
   }
   function importa(o) {
-    var b = decStato(o.b) || triangolo(1);
+    var reg = o.reg || regoleDa({}), b = decStato(o.b) || rack(reg, 1);
     return { b: b, turno: o.turno | 0, apre: o.apre | 0, gruppi: o.gruppi || [null, null], mano: o.mano || null, apertura: !!o.apertura, fase: o.fase || "gioco",
       vincitore: o.vincitore == null ? null : o.vincitore, motivo: o.motivo || "", n: o.n | 0, msg: o.msg || { k: 0, testo: "", tipo: "" },
-      vinte: o.vinte || [0, 0], partitaN: o.partitaN || 1, reg: o.reg || regoleDa({}), seme: o.seme || 1, stat: o.stat || [statVuota(), statVuota()], colpo: null, vincePausa: o.vincePausa == null ? null : o.vincePausa };
+      vinte: o.vinte || [0, 0], partitaN: o.partitaN || 1, reg: reg, seme: o.seme || 1, stat: o.stat || [statVuota(), statVuota()], colpo: null, vincePausa: o.vincePausa == null ? null : o.vincePausa,
+      tiri: o.tiri === 2 ? 2 : 1, libero: !!o.libero };
   }
 
   // =========================================================
@@ -520,8 +634,10 @@
     var c = candidati(b, cx, cy, palle); return c.length ? c[0].diff : 6;
   }
   function sceltaBot(P, q, liv, fatto, nomi) {
-    var L = LIV[liv] || LIV.medio, b = P.b, mano = P.mano, lav = [], best = null, finito = false;
+    usaTavolo(P.reg && P.reg.buche);   // (le buche della partita: normali o strette)
+    var gi = giocoDi(P), N = ultimaDi(P), L = LIV[liv] || LIV.medio, b = P.b, mano = P.mano, lav = [], best = null, finito = false;
     var pal = legali(P, q), mie8 = tocca8(P, q);
+    var bersagli = gi === "8" ? mie(P, q) : pal;   // dove si prova a imbucare (col tiro libero all'inglese si colpisce di tutto, ma si imbucano le proprie)
     var altro = 1 - q, suoi = P.gruppi[altro] ? gruppo(P.gruppi[altro]) : null;
     function tieni(c, voto) { if (!best || voto > best.voto) best = { c: c, voto: voto }; }
     // apertura: dalla linea, contro la prima palla, forte
@@ -532,9 +648,8 @@
     // dove mettere la bianca (palla in mano): dietro un tiro dritto e facile
     var posti = [];
     if (mano) {
-      var tutti = candidati(b, 0.5, 1.5, pal).concat([]);
       var visti = {};
-      pal.forEach(function (n) {
+      bersagli.forEach(function (n) {
         if (!b.on[n]) return;
         for (var k = 0; k < 6; k++) {
           var M = BUCHE[k].m, ux = M[0] - b.x[n], uy = M[1] - b.y[n], ul = Math.hypot(ux, uy); ux /= ul; uy /= ul;
@@ -557,7 +672,7 @@
     // i tiri da provare
     posti.forEach(function (pp) {
       var b1 = copiaB(b); b1.x[0] = pp[0]; b1.y[0] = pp[1]; b1.on[0] = true;
-      candidati(b1, pp[0], pp[1], pal).slice(0, mano ? 2 : L.cand).forEach(function (c) {
+      candidati(b1, pp[0], pp[1], bersagli).slice(0, mano ? 2 : L.cand).forEach(function (c) {
         var forze = forzePer(c, L.tiri), effetti = L.spin ? [[0, 0], [0, 0.3], [0, -0.3]] : [[0, 0]];
         forze.forEach(function (f) { effetti.forEach(function (e) { lav.push({ b: b1, c: { a: c.a, p: f, ex: e[0], ey: e[1], cx: pp[0], cy: pp[1], buca: c.k }, cand: c }); }); });
       });
@@ -566,7 +681,7 @@
     var difesa = [];
     function aggiungiDifese() {
       var cx = mano ? posti[0][0] : b.x[0], cy = mano ? posti[0][1] : b.y[0];
-      pal.forEach(function (n) {
+      (gi === "8" ? bersagli : pal).forEach(function (n) {
         if (!b.on[n]) return;
         var a0 = angolo(b.x[n] - cx, b.y[n] - cy);
         [-0.04, 0, 0.04].forEach(function (da) { [0.25, 0.45, 0.7].forEach(function (f) { difesa.push({ b: b, c: { a: a0 + da, p: f, ex: 0, ey: 0, cx: cx, cy: cy }, cand: null }); }); });
@@ -579,18 +694,29 @@
       var b1 = copiaB(w.b); b1.x[0] = w.c.cx; b1.y[0] = w.c.cy; b1.on[0] = true;
       var r = simula(b1, w.c), Lx = leggi(r.ev), voto = 0;
       var fallo = Lx.bianca || Lx.primo == null || pal.indexOf(Lx.primo) < 0 || (P.reg.sponda && !Lx.sponda);
+      if (gi !== "8") {   // palla 9 e 10
+        var buone = (gi === "10" ? Lx.imbucate.filter(function (x) { return x[1] === w.c.buca; }) : Lx.imbucate).map(function (x) { return x[0]; });
+        if (!fallo && buone.indexOf(N) >= 0) return 10000;
+        if (fallo) return -300 - (Lx.bianca ? 20 : 0);
+        var val = buone.filter(function (n) { return n !== N; });
+        var b2 = copiaB(r.b); if (!b2.on[N]) { b2.on[N] = true; b2.x[N] = PUNTO.x; b2.y[N] = PUNTO.y; }   // (la 9 o la 10 che non vale torna sul punto)
+        var dopo = piuBassa(b2) || N;
+        if (val.length) { voto += 200 + 40 * val.length; if (L.pos) voto -= L.pos * 25 * facilita(b2, b2.x[0], b2.y[0], [dopo]); }
+        else voto -= 18 * (6 - Math.min(6, facilita(b2, b2.x[0], b2.y[0], [dopo])));   // niente dentro: almeno lasciare difficile
+        return voto;
+      }
       if (Lx.nera != null) {
         if (!mie8 || fallo || (P.reg.nera === "chiamata" && w.c.buca != null && Lx.nera !== w.c.buca)) return -10000;
         return 10000;
       }
       if (fallo) voto -= 300;
-      var mieImb = Lx.imbucate.filter(function (x) { return pal.indexOf(x[0]) >= 0 || (!P.gruppi[q] && x[0] !== 8); });
+      var mieImb = Lx.imbucate.filter(function (x) { return x[0] !== 8 && (!P.gruppi[q] || gruppo(P.gruppi[q]).indexOf(x[0]) >= 0); });
       if (!fallo && mieImb.length) {
         voto += 200 + 40 * mieImb.length;
         if (L.pos) {   // la posizione per il tiro dopo
           var P2 = { b: r.b, gruppi: P.gruppi.slice(), apertura: false };
           if (!P2.gruppi[q]) P2.gruppi[q] = mieImb[0][0] < 8 ? "p" : "s";
-          var rest = legali(P2, q); voto -= L.pos * 25 * facilita(r.b, r.b.x[0], r.b.y[0], rest);
+          var rest = mie(P2, q); voto -= L.pos * 25 * facilita(r.b, r.b.x[0], r.b.y[0], rest);
         }
       } else if (!fallo) {   // non è entrata niente: almeno lasciare difficile
         if (suoi) voto -= 18 * (6 - Math.min(6, facilita(r.b, r.b.x[0], r.b.y[0], suoi.filter(function (n) { return r.b.on[n]; }).length ? suoi.filter(function (n) { return r.b.on[n]; }) : [8])));
@@ -623,7 +749,8 @@
   function gauss() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
   G.SGBiliardo = {
-    R: R, CU: CU, LE: LE, BOCCA_A: BOCCA_A, BOCCA_C: BOCCA_C, LINEA: LINEA, PUNTO: PUNTO, BUCHE: BUCHE, SPONDE: SPONDE, V_MAX: V_MAX, EFF_MAX: EFF_MAX, FPS: FPS,
+    R: R, CU: CU, LE: LE, LINEA: LINEA, PUNTO: PUNTO, BUCHE: BUCHE, SPONDE: SPONDE, V_MAX: V_MAX, EFF_MAX: EFF_MAX, FPS: FPS, TAVOLI: TAVOLI,
+    usaTavolo: usaTavolo, tavoloOra: tavoloOra, rack: rack, giocoDi: giocoDi, stileDi: stileDi, ultimaDi: ultimaDi, piuBassa: piuBassa, mie: mie, serveChiamata: serveChiamata,
     vuoto: vuoto, copiaB: copiaB, triangolo: triangolo, semeRnd: semeRnd, simula: simula, posizioniAl: posizioniAl, codStato: codStato, decStato: decStato, decPunto: decPunto,
     mira: mira, strada: strada, sponda: sponda, postoBuono: postoBuono, postoVicino: postoVicino, velocita: velocita,
     regoleDa: regoleDa, nuovaPartita: nuovaPartita, prossimaPartita: prossimaPartita, legali: legali, tocca8: tocca8, leggi: leggi, applica: applica, tempoScaduto: tempoScaduto,

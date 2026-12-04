@@ -111,21 +111,22 @@
     var c = colpoPulito(colpo);
     var es = B.applica(P, rec, c, nomi); quantizza(P);
     G.ult = { id: id, c: c, r: pk, q: q };
-    if (es.voto > 0 && (!G.best || es.voto >= G.best.v)) G.best = { v: es.voto, r: pk, c: c, q: q, testo: testoBello(L, es, nomi[q]) };
+    if (es.voto > 0 && (!G.best || es.voto >= G.best.v)) G.best = { v: es.voto, r: pk, c: c, q: q, testo: testoBello(L, es, nomi[q], P) };
     G.mira = null;
     return { es: es, ms: Math.round(rec.fr * 1000 / B.FPS) + 550, q: q };
   }
-  function testoBello(L, es, nome) {
-    if (es.fine) return nome + ": la nera, e vince";
-    var mie = L.imbucate.filter(function (x) { return x[0] !== 8; });
+  function testoBello(L, es, nome, G0) {
+    var gi = B.giocoDi(G0), N = B.ultimaDi(G0);
+    if (es.fine) return nome + ": " + (gi === "8" ? "la nera" : "la " + N) + ", e vince";
+    var mie = L.imbucate.filter(function (x) { return gi !== "8" || x[0] !== 8; });
     if (mie.length >= 2) return nome + ": " + mie.length + " palle in un colpo";
     var x = mie[0]; if (!x) return nome;
-    return nome + ": " + (x[0] === 11 ? "l'" : "la ") + x[0] + (x[2] ? " di sponda" : x[3] ? " di rimpallo" : "");
+    return nome + ": " + (x[0] === 11 || x[0] === 8 ? "l'" : "la ") + x[0] + (x[2] ? " di sponda" : x[3] ? " di rimpallo" : "");
   }
   // la foto della partita (uguale per tutti i modi; online ci sono anche i campi della stanza)
   function vmDa(G, o) {
     var P = G.P, v = { fase: P.fase, gara: G.gara, n: P.n, b: B.codStato(P.b), turno: P.turno, apre: P.apre, gruppi: P.gruppi, mano: P.mano, apertura: P.apertura,
-      vinte: P.vinte, partitaN: P.partitaN, reg: P.reg, msg: P.msg, vincitore: P.vincitore, motivo: P.motivo, vincePausa: P.vincePausa == null ? null : P.vincePausa, ult: G.ult, mira: G.mira || null };
+      vinte: P.vinte, partitaN: P.partitaN, reg: P.reg, msg: P.msg, vincitore: P.vincitore, motivo: P.motivo, vincePausa: P.vincePausa == null ? null : P.vincePausa, ult: G.ult, mira: G.mira || null, tiri: P.tiri || 1, libero: !!P.libero };
     if (P.fase === "fine") { v.best = G.best ? { r: G.best.r, c: G.best.c, q: G.best.q, testo: G.best.testo, id: "best" } : null; v.stat = P.stat; }
     for (var k in o) v[k] = o[k];
     return v;
@@ -142,7 +143,7 @@
       b0 = B.decStato(B.codStato(b0));
       if (P.mano && !postoOk(P.b, b0.x[0], b0.y[0], P.mano)) { var pv = B.postoVicino(P.b, c.cx, c.cy, P.mano); b0.x[0] = pv[0]; b0.y[0] = pv[1]; b0 = B.decStato(B.codStato(b0)); }
       c.cx = b0.x[0]; c.cy = b0.y[0];
-      if (P.apertura || !B.tocca8(P, P.turno) || P.reg.nera !== "chiamata") c.buca = null;
+      if (!B.serveChiamata(P, P.turno)) c.buca = null;
       var rec = B.simula(b0, c, { reg: true });
       fatto(c, impacchetta(rec, b0));
     });
@@ -168,7 +169,7 @@
     tema: "oro",
     nome: "Biliardo",
     icona: "🎱",
-    descrizione: "La palla 8 sul tavolo viola: mira col dito, dosa la forza, metti l'effetto. Contro il Bot, in due sullo stesso telefono o online.",
+    descrizione: "Palla 8, 9 o 10 sul tavolo viola: mira col dito, dosa la forza, metti l'effetto. Contro il Bot, in due sullo stesso telefono o online.",
     giocatoriMin: 1, giocatoriMax: 8, difficolta: 2,
     postiOnline: 2,
     riprende: true,
@@ -181,11 +182,18 @@
       "Se imbuchi una tua palla <b>tiri ancora</b>. Se no tocca all'altro.",
       "<b>Fallo</b> (la bianca in buca, nessuna palla toccata, toccata prima una palla dell'altro o la nera, nessuna palla sulla sponda dopo il colpo): l'altro ha la <b>palla in mano</b> e mette la bianca dove vuole.",
       "Finite le tue palle tocca alla <b>nera</b>: tocchi la buca dove la tiri e la imbuchi lì. Vince chi la imbuca bene. Perde chi la imbuca prima del tempo, in un'altra buca, o insieme alla bianca.",
-      "In apertura la nera che entra torna al suo posto: non si vince e non si perde."
+      "In apertura la nera che entra torna al suo posto: non si vince e non si perde.",
+      "<b>Il regolamento (⚙️).</b> <b>Ufficiale</b>: come sopra. <b>Da bar</b>: dopo un fallo la bianca riparte da sotto la linea, la nera va in qualsiasi buca e non c'è la regola della sponda. <b>All'inglese</b>: dopo un fallo l'altro ha <b>due tiri</b> e il primo è libero (può colpire prima qualunque palla); la bianca resta dov'è, o va sotto la linea se era in buca.",
+      "<b>9️⃣ Palla 9.</b> Nove palle a rombo. Si colpisce sempre prima la palla <b>più bassa</b> che c'è sul tavolo; qualunque palla entri, si tira ancora. Vince chi imbuca la <b>9</b> senza fallo, anche in apertura o di rimpallo. Dopo un fallo l'altro ha la palla in mano (e se era entrata la 9, torna sul punto).",
+      "<b>🔟 Palla 10.</b> Come la 9, con dieci palle, ma a ogni tiro si dice la <b>buca</b>: la tocchi, o vale quella dove va la palla mirata. Vale solo la palla che entra lì; se no tocca all'altro. La 10 fa vincere solo nella buca detta.",
+      "<b>🎯 Buche strette (⚙️):</b> la bocca delle buche è più stretta, come nei tornei. Entra solo il tiro preciso."
     ],
     riassunto: function (imp) {
       imp = imp || {};
-      var r = ["🎱 Palla 8", imp.nera === "libera" ? "nera in qualsiasi buca" : "nera chiamata"];
+      var reg = B.regoleDa(imp), r = [];
+      if (reg.gioco === "9") r.push("9️⃣ Palla 9"); else if (reg.gioco === "10") r.push("🔟 Palla 10");
+      else { r.push("🎱 Palla 8"); r.push(reg.stile === "bar" ? "da bar" : reg.stile === "inglese" ? "all'inglese" : reg.nera === "libera" ? "nera in qualsiasi buca" : "nera chiamata"); }
+      if (reg.buche === "strette") r.push("🎯 buche strette");
       if (+imp.partite === 3) r.push("al meglio di 3");
       if (imp.tempo === 0 || imp.tempo === "0") r.push("senza tempo"); else r.push((+imp.tempo || 45) + " s a tiro");
       return r.join(" · ");
@@ -195,28 +203,42 @@
       dove.modo = aiuti.torneo ? "telefono" : (aiuti.modo || (aiuti.sala ? "online" : "bot"));
       dove.torneo = !!aiuti.torneo;
       dove.difficolta = LIV[dove.difficolta] ? dove.difficolta : "medio";
+      dove.gioco = String(dove.gioco) === "9" || String(dove.gioco) === "10" ? String(dove.gioco) : "8";
+      dove.stile = dove.stile === "bar" || dove.stile === "inglese" ? dove.stile : "ufficiale";
+      dove.buche = dove.buche === "strette" ? "strette" : "normali";
       dove.linea = dove.linea === "lunga" || dove.linea === "corta" ? dove.linea : "normale";
       dove.nera = dove.nera === "libera" ? "libera" : "chiamata";
       dove.sponda = dove.sponda !== false;
       dove.tempo = [0, 30, 45, 60].indexOf(+dove.tempo) >= 0 && dove.tempo !== "" && dove.tempo != null ? +dove.tempo : 45;
       dove.partite = +dove.partite === 3 ? 3 : 1;
+      var righe = {};
+      function mostra(k, si) { var r = righe[k]; if (!r) return; r[0].style.display = si ? "" : "none"; r[1].style.display = si ? "grid" : "none"; }   // (la griglia resta a colonne)
+      function vedi() {   // le scelte che servono solo in certi giochi
+        var g8 = dove.gioco === "8";
+        mostra("stile", g8); mostra("nera", g8 && dove.stile !== "bar"); mostra("sponda", !g8 || dove.stile === "ufficiale");
+      }
       function scelta(titolo, chiave, voci, colonne) {
-        box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
+        var et = el("div", { class: "etichetta", style: "margin-top:10px", text: titolo });
+        box.appendChild(et);
         var g = el("div", { class: "modo-griglia", style: "display:grid;gap:8px;grid-template-columns:repeat(" + colonne + ",minmax(0,1fr))" });
         voci.forEach(function (v) {
           var b = el("button", { class: "modo-chip" + (dove[chiave] === v[0] ? " attiva" : ""), style: "flex-direction:column;gap:2px;padding:10px 6px;justify-content:center;text-align:center;min-width:0",
-            onclick: function () { dove[chiave] = v[0]; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva"); } },
+            onclick: function () { dove[chiave] = v[0]; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva"); vedi(); } },
             [el("span", { class: "mi", style: "font-size:1.4rem", text: v[1] }), el("div", { class: "mt", style: "font-size:.95rem", text: v[2] }), v[3] ? el("div", { class: "ms", style: "font-size:.76rem", text: v[3] }) : null]);
           g.appendChild(b);
         });
-        box.appendChild(g);
+        box.appendChild(g); righe[chiave] = [et, g];
       }
       if (dove.modo === "bot") scelta("Bravura del Bot", "difficolta", [["facile", "🙂", "Facile"], ["medio", "😐", "Medio"], ["difficile", "😠", "Difficile"]], 3);
+      scelta("Gioco", "gioco", [["8", "🎱", "Palla 8", "Piene e spezzate"], ["9", "9️⃣", "Palla 9", "Vince la 9"], ["10", "🔟", "Palla 10", "Si dice la buca"]], 3);
+      scelta("Regolamento", "stile", [["ufficiale", "⚖️", "Ufficiale", "Palla in mano ovunque"], ["bar", "🍺", "Da bar", "Bianca sotto la linea"], ["inglese", "🎩", "All'inglese", "Due tiri dopo un fallo"]], 3);
       scelta("Linea di mira", "linea", [["lunga", "📏", "Lunga", "Fino in buca"], ["normale", "🎯", "Normale"], ["corta", "🤏", "Corta", "Per esperti"]], 3);
       scelta("La nera", "nera", [["chiamata", "👆", "Tocca la buca", "Dici dove va"], ["libera", "🎱", "Qualsiasi buca"]], 2);
       scelta("Regola della sponda", "sponda", [[true, "↩️", "Sì", "Dopo il colpo una palla tocca la sponda"], [false, "🚫", "No"]], 2);
+      scelta("Buche", "buche", [["normali", "🕳️", "Normali"], ["strette", "🎯", "Strette", "Come nei tornei"]], 2);
       if (dove.modo === "online") scelta("Tempo per tiro", "tempo", [[30, "⚡", "30 s"], [45, "⏱️", "45 s"], [60, "🐢", "60 s"], [0, "♾️", "Senza"]], 4);
       if (!aiuti.torneo) scelta("Partite", "partite", [[1, "1️⃣", "Una"], [3, "🏆", "Al meglio di 3"]], 2);
+      vedi();
       if (dove.modo === "online" && !aiuti.sala) box.appendChild(el("div", { class: "link-avviso", text: (window.SGNet && SGNet.disponibile()) ? "Apri la stanza e invita l'altro col tasto 📤: entra dal suo telefono (gli altri guardano)." : "Qui il collegamento non è disponibile: funziona quando il gioco è aperto dal sito pubblicato online." }));
     },
     avvia: function (t) {
@@ -264,6 +286,7 @@
       ".bi-pl small.nera{color:#ffd24a}",
       ".bi-centro{flex:0 0 44px;display:flex;flex-direction:column;align-items:center;gap:2px}",
       ".bi-otto{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),#111;display:grid;place-items:center;box-shadow:0 3px 8px -2px rgba(0,0,0,.8)}",
+      ".bi-otto.r{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),linear-gradient(#f3f1ea 0 24%,var(--b) 24% 76%,#f3f1ea 76%)}",
       ".bi-otto i{width:12px;height:12px;border-radius:50%;background:#f4f2ea;color:#111;font:800 9px/12px 'SG Testo',system-ui;font-style:normal;text-align:center}",
       ".bi-centro small{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}",
       ".bi-centro small.poco{color:#ff6b78}",
@@ -410,7 +433,7 @@
     var dpr = Math.min(3, window.devicePixelRatio || 1);
     var OX = Math.round((VW - W) / 2), OY = Math.round(HUD + (basso ? 3 : 7) + (spazio - (2 + 2 * bordo) * W) / 2 + bordo * W);
     var geo = { VW: VW, VH: VH, W: W, OX: OX, OY: OY, dpr: dpr, HUD: HUD, PAN: PAN };
-    var k = [VW, VH, W, dpr].join("|");
+    var k = [VW, VH, W, dpr, B.tavoloOra()].join("|");
     ui.pan.style.height = (PAN - 12) + "px";
     if (ui.firme.misura === k) { ui.geo = geo; return; }
     ui.firme.misura = k; ui.geo = geo;
@@ -440,9 +463,10 @@
     if (ui.scadenza && ora() > ui.scadenza) return false;
     return true;
   }
-  function pseudoP(vm, b) { return { b: b, apertura: vm.apertura, gruppi: vm.gruppi }; }
+  function pseudoP(vm, b) { return { b: b, apertura: vm.apertura, gruppi: vm.gruppi, reg: vm.reg, libero: vm.libero }; }
   function tocca8(vm, b) { return !vm.apertura && B.tocca8(pseudoP(vm, b), vm.turno); }
-  function chiamaNera(vm, b) { return vm.reg && vm.reg.nera === "chiamata" && tocca8(vm, b); }
+  function chiamaBuca(vm, b) { return !!vm.reg && B.serveChiamata(pseudoP(vm, b), vm.turno); }   // bisogna dire la buca (la nera, o ogni tiro nella palla 10)
+  function giocoVm(vm) { var g = vm && vm.reg && vm.reg.gioco; return g === "9" || g === "10" ? g : "8"; }
 
   // =========================================================
   //  AGGIORNARE: la foto arrivata. Se c'è un tiro nuovo, prima lo si guarda, poi la foto
@@ -463,6 +487,7 @@
   function aggiornaPiccole(ui, vm) { if (vm.resta != null) ui.restaArrivo = { r: vm.resta, t: vm.__t || ora() }; }
   function applica(ui, vm) {
     var prima = ui.vm, cb = ui.cb; ui.vm = vm; ui.inAttesa = null;
+    if (B.usaTavolo(vm.reg && vm.reg.buche)) { ui.firme.misura = null; misura(ui); }   // (buche normali o strette: il tavolo si ridisegna)
     var b = B.decStato(vm.b) || B.vuoto();
     var nuovoTavolo = !prima || prima.gara !== vm.gara || prima.partitaN !== vm.partitaN;
     for (var i = 0; i < 16; i++) { ui.st.x[i] = b.x[i]; ui.st.y[i] = b.y[i]; ui.st.on[i] = b.on[i]; if (nuovoTavolo) ui.st.M[i] = D.orientamento(i, (vm.gara || 1) * 13 + (vm.partitaN || 1)); }
@@ -522,12 +547,17 @@
       var p = ui.pl[q], om = vm.omini && vm.omini[q], f = (typeof om === "string" ? om : JSON.stringify(om || null));
       if (p.fOm !== f) { p.fOm = f; p.gt.innerHTML = gettoneHtml(om); }
       var nome = vm.nomi[q] || "…"; if (p.nome.textContent !== nome) { p.nome.textContent = nome; p.fFit = null; }
-      var g = vm.gruppi && vm.gruppi[q], h;
-      if (!g) h = "<small>" + (vm.apertura ? (vm.turno === q ? "Apre" : "Tavolo aperto") : "Tavolo aperto") + "</small>";
+      var g = vm.gruppi && vm.gruppi[q], h, gi = giocoVm(vm);
+      if (gi !== "8") {   // palla 9 e 10: chi tira vede la palla da colpire
+        var low = B.piuBassa(b);
+        h = vm.apertura ? "<small>" + (vm.turno === q ? "Apre" : "Aspetta") + "</small>"
+          : vm.turno === q && vm.fase === "gioco" && low ? "<small class='nera'>Colpisci " + (low === 8 ? "l'8" : "la " + low) + "</small>" : "<small>Aspetta</small>";   // (senza pallina: così il numero non si taglia mai)
+      } else if (!g) h = "<small>" + (vm.apertura ? (vm.turno === q ? "Apre" : "Tavolo aperto") : "Tavolo aperto") + "</small>";
       else {
         var lista = B.gruppo(g), finite = lista.every(function (n) { return !b.on[n]; });
         h = finite ? mini([8], b) + "<small class='nera' style='margin:0 4px'>La nera</small>" : mini(lista, b);
       }
+      if (vm.tiri === 2 && vm.turno === q && vm.fase === "gioco") h += "<small class='nera' style='margin-left:4px'>✌️ 2 tiri</small>";
       if (vm.fase === "fine" && vm.vincitore === q) h = "<small class='nera'>🏆 Ha vinto</small>";
       if (vm.dorme && q === 1) h += "<small> 📱</small>";
       if (p.fH !== h) { p.fH = h; p.sotto.innerHTML = h; p.fFit = null; }
@@ -537,6 +567,10 @@
       var tempo = att && vm.fase === "gioco" && !!ui.restaArrivo;
       if (p.gt.classList.contains("tempo") !== tempo) p.gt.classList.toggle("tempo", tempo);
     });
+    var gC = giocoVm(vm); if (ui.fCentro !== gC) {
+      ui.fCentro = gC; var ot = ui.centro.firstChild, N = gC === "10" ? 10 : gC === "9" ? 9 : 8;
+      ot.classList.toggle("r", N !== 8); ot.style.setProperty("--b", D.colore(N)); ot.innerHTML = "<i>" + N + "</i>";
+    }
     orologio(ui);
   }
   function orologio(ui) {
@@ -635,9 +669,11 @@
     var hid = vm.gara + ":" + vm.n + ":" + vm.partitaN, hint = "";
     var miaVolta = vm.fase === "gioco" && mio(ui) === vm.turno && !cb.guarda && !cb.spettatore && !botDiTurno(ui);
     if (miaVolta && ui.hintVisto !== hid) {
-      if (vm.apertura) hint = "🎱 Apri il gioco: tira forte contro il triangolo";
+      if (vm.apertura) hint = giocoVm(vm) === "8" ? "🎱 Apri il gioco: tira forte contro il triangolo" : "🎱 Apri il gioco: tira forte contro la 1";
       else if (vm.mano) hint = "✋ Palla in mano: sposta la bianca col dito" + (vm.mano === "linea" ? " (sotto la linea)" : "");
-      else if (chiamaNera(vm, ui.b)) hint = "🎱 Ora la nera: tocca la buca dove la tiri";
+      else if (vm.libero) hint = "✌️ Tiro libero: puoi colpire prima qualunque palla";
+      else if (chiamaBuca(vm, ui.b)) hint = giocoVm(vm) === "10" ? "🔟 Tocca la buca dove la mandi: vale solo lì" : "🎱 Ora la nera: tocca la buca dove la tiri";
+      else if (giocoVm(vm) !== "8" && ui.hintGioco !== vm.gara) { ui.hintGioco = vm.gara; var lw = B.piuBassa(ui.b); hint = "👉 Colpisci sempre prima la palla più bassa: ora " + (lw === 8 ? "l'8" : "la " + lw); }
       ui.hintVisto = hid;
     }
     if (!nuovo && !hint) return;
@@ -666,7 +702,7 @@
       if (ui.banner.classList.contains("on")) { clearTimeout(ui.tBanner); ui.banner.classList.remove("on"); }   // (mentre si mira la scritta non copre le palle)
       var p = daSchermo(ui, e), c = ui.ctrl, vm = ui.vm, b = ui.b;
       // la buca della nera
-      if (chiamaNera(vm, b)) for (var k = 0; k < 6; k++) {
+      if (chiamaBuca(vm, b)) for (var k = 0; k < 6; k++) {
         var B0 = B.BUCHE[k], d = Math.hypot(X(ui, B0.x) - p.px, Y(ui, B0.y) - p.py);
         if (d < B0.r * ui.geo.W + 18) { c.buca = k; c.bucaFissa = true; mandaMira(ui); sporca(ui); return; }
       }
@@ -760,7 +796,7 @@
   function spara(ui) {
     var vm = ui.vm, c = ui.ctrl, b0 = B.copiaB(ui.b);
     b0.x[0] = c.cx; b0.y[0] = c.cy; b0.on[0] = true; b0 = B.decStato(B.codStato(b0));
-    var nera = chiamaNera(vm, ui.b);
+    var nera = chiamaBuca(vm, ui.b);
     if (nera && c.buca == null) c.buca = bucaVerso(ui, b0, c);
     var colpo = { a: c.a, p: c.p, ex: c.ex || 0, ey: c.ey || 0, buca: nera ? c.buca : null, cx: b0.x[0], cy: b0.y[0] };
     var rec = B.simula(b0, colpo, { reg: true }), pk = impacchetta(rec, b0), id = vm.gara + ":" + vm.n;
@@ -865,10 +901,11 @@
     var cueX = ui.st.x[0], cueY = ui.st.y[0];
     if (mira && (vm.mano || mia)) { cueX = mira.cx; cueY = mira.cy; }
     // le buche della nera
-    if (!a && vm && vm.fase === "gioco" && chiamaNera(vm, ui.b)) {
+    if (!a && vm && vm.fase === "gioco" && chiamaBuca(vm, ui.b)) {
       var kk = mira ? (mira.buca != null ? mira.buca : mira.k) : null;
       if (mia && !ui.ctrl.bucaFissa) { var bb = B.copiaB(ui.b); bb.x[0] = cueX; bb.y[0] = cueY; kk = bucaVerso(ui, bb, ui.ctrl); ui.ctrl.buca = kk; }
       D.buche(g, geo, kk, mia);
+      var etx = giocoVm(vm) === "10" ? "🔟 Qui" : "🎱 Qui"; if (ui.etic.textContent !== etx) ui.etic.textContent = etx;
       if (kk != null) { var BU = B.BUCHE[kk]; ui.etic.style.left = Math.max(30, Math.min(geo.VW - 30, X(ui, BU.x) + (BU.x < 0.5 ? 34 : -34))) + "px"; ui.etic.style.top = (Y(ui, BU.y) + (BU.y < 0.2 ? 24 : BU.y > 1.8 ? -24 : 0)) + "px"; ui.etic.classList.add("on"); }
       else ui.etic.classList.remove("on");
     } else ui.etic.classList.remove("on");
@@ -1311,6 +1348,7 @@
   // per le prove
   window.__BI = { B: B, D: D, spacchetta: spacchetta, impacchetta: impacchetta, tiroValido: tiroValido, eseguiTiro: eseguiTiro, nuovaGara: nuovaGara, vmDa: vmDa, tiroBot: tiroBot,
     ui: function () { return UIORA; },
+    ridisegna: function () { var ui = UIORA; if (ui && vivo(ui)) { ui.firme.misura = null; misura(ui); sporca(ui); } },   // (per le foto: dopo aver spostato le palle a mano)
     puoi: function () { return !!(UIORA && vivo(UIORA) && puoi(UIORA)); },
     // tira come farebbe il dito: c = { a, p, ex, ey, cx, cy, buca } (quello che manca resta com'è)
     tira: function (c) {

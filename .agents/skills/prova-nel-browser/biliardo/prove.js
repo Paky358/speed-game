@@ -10,6 +10,12 @@
 //     (anche per chi guarda, con la targhetta).
 // bi4 Online: l'host ricarica a metà partita e la partita riprende dove era (stesse palle, stesso turno) per tutti.
 // bi5 Sullo stesso telefono in 2: «passa il telefono», chi tira cambia, il tiro sbagliato passa il turno.
+// bi7 Il ⚙️: le scelte Gioco, Regolamento, Buche; le righe che non servono spariscono; Palla 9 con le buche strette contro il Bot
+//     fino alla fine (9 palle a rombo, la 9 al centro in alto, le buche strette disegnate e nella fisica, si colpisce la più bassa).
+// bi8 Palla 10 contro il Bot: 10 palle, la buca si dice a ogni tiro (l'etichetta «🔟 Qui»), fino alla fine.
+// bi9 Online all'inglese con le buche strette in 2 + Bea che guarda: il riassunto della saletta lo dice, stesse palle e stesse buche
+//     su tutti; un fallo apposta dà «✌️ 2 tiri» all'altro (lo vedono tutti), poi si gioca uguale.
+// bi10 Da bar contro il Bot: dopo un fallo apposta il Bot ha la bianca sotto la linea e la mette davvero lì.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, vm = A.vm, no = A.no;
@@ -40,8 +46,16 @@
     }
     if (!await W.aspetta(function () { return w.document.querySelector(".bi-scena") && st(w); }, 8000)) no("la partita non parte («" + T(w).slice(0, 100) + "») errori: " + (w.__err || []).slice(0, 4).join(" / "));
   }
-  async function apriStanza(w) {
+  // tocca una scelta del ⚙️ (il titolo grande del riquadro)
+  function chip(w, testo) {
+    var c = [].find.call(w.document.querySelectorAll(".modo-chip"), function (b) { var t = b.querySelector(".mt"); return t && t.textContent.trim() === testo && b.offsetParent; });
+    if (!c) no("nel ⚙️ non c'è la scelta «" + testo + "»");
+    c.click(); return c;
+  }
+  function riga(w, titolo) { var e = [].find.call(w.document.querySelectorAll(".etichetta"), function (x) { return x.textContent.trim() === titolo; }); return e && e.style.display !== "none" ? e : null; }
+  async function apriStanza(w, scelte) {
     await apriGioco(w, /apro io/);
+    if (scelte) { await W.aspetta(function () { return w.document.querySelector(".modo-chip"); }, 5000); scelte.forEach(function (t) { chip(w, t); }); }
     if (!await W.aspetta(function () { return W.clicca(w, /Apri la stanza/); }, 5000)) no("non trovo «Apri la stanza» («" + T(w).slice(0, 100) + "»)");
     var C = await W.aspetta(function () { var b = w.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 8000);
     if (!C) no("la stanza non ha il codice");
@@ -243,6 +257,127 @@
     if (!Ef.campione) no("il torneo non ha il campione");
     [P, G, L].forEach(function (w, k) { var e = errori(w); if (e.length) no(["IL PAPPONE", "Giulia", "Luca"][k] + ", errori: " + e.slice(0, 2).join(" / ")); });
     return "partita vera " + A.nomeTn(E, pv.a) + "–" + A.nomeTn(E, pv.b) + ", " + chiB + " col Bot " + E.bot.nome + "; " + tiri + " tiri; campione " + A.nomeTn(Ef, Ef.campione);
+  } });
+
+  // gioca contro il Bot fino alla fine (o a max tiri): IL PAPPONE tira col colpo del Bot bravo. ogni(s) a ogni turno suo
+  async function controBot(P, max, ogni) {
+    var fino = Date.now() + 540000, tiri = { io: 0, bot: 0 }, ultimo = -1, s;
+    while (Date.now() < fino && tiri.io + tiri.bot < max) {
+      s = st(P); if (!s) no("il tavolo è sparito");
+      if (s.fase === "fine") break;
+      if (s.fase !== "gioco" || s.anim || s.attesa || s.n === ultimo) { await W.dorme(150); continue; }
+      if (s.turno === 0) {
+        await W.dorme(250); s = st(P); if (s.anim || s.turno !== 0 || s.n === ultimo) continue;
+        if (!puo(P)) no("tocca a IL PAPPONE ma non può tirare (tiro " + s.n + ")");
+        var c = ogni ? await ogni(s) : null; if (!c) c = await pensa(P, "difficile");
+        ultimo = s.n; if (!BI(P).tira(c)) no("tira() rifiutato"); tiri.io++;
+      } else { if (puo(P)) no("tocca al Bot ma IL PAPPONE può tirare"); ultimo = s.n; tiri.bot++; }
+      if (!await W.aspetta(function () { var x = st(P); return x && (x.n !== ultimo || x.fase !== "gioco"); }, 40000)) no("il tiro " + ultimo + " non finisce (turno " + s.turno + ")");
+    }
+    s = st(P); var er = errori(P); if (er.length) no("errori: " + er.slice(0, 3).join(" / "));
+    if (s.fase === "fine") { await W.dorme(2500); if (!/vinto|vince|Vince|Hai perso/i.test(T(P))) no("la fine non dice chi ha vinto («" + T(P).slice(0, 120) + "»)"); }
+    return { s: s, tiri: tiri };
+  }
+  function contaPalle(s) { var b = W.__biB.decStato(s.b), n = 0; for (var i = 1; i < 16; i++) if (b.on[i]) n++; return n; }
+  // un colpo apposta sbagliato: piano, dalla parte opposta alla palla più vicina (non tocca niente: fallo)
+  function falloApposta(w) {
+    var s = st(w), B = BI(w).B, b = B.decStato(s.b), ui = BI(w).ui(), cx = ui.ctrl.cx, cy = ui.ctrl.cy, best = 9, a = 0;
+    for (var i = 1; i < 16; i++) if (b.on[i]) { var d = Math.hypot(b.x[i] - cx, b.y[i] - cy); if (d < best) { best = d; a = Math.atan2(cy - b.y[i], cx - b.x[i]); } }
+    return { a: a, p: 0.02, ex: 0, ey: 0 };
+  }
+  async function bilBot(P, scelte) {
+    await apriGioco(P, /Contro il Bot/);
+    await W.aspetta(function () { return P.document.querySelector(".modo-chip"); }, 5000);
+    (scelte || []).forEach(function (t) { chip(P, t); });
+    await comincia(P);
+    W.__biB = BI(P).B;
+  }
+
+  // ---------- bi7: il ⚙️ e la palla 9 con le buche strette ----------
+  aggiungi("bi7", { nome: "Biliardo: il ⚙️ (gioco, regolamento, buche) e la Palla 9 con le buche strette contro il Bot", fai: async function () {
+    var P = await W.apriTel(PAP, { x: 0 });
+    await apriGioco(P, /Contro il Bot/);
+    await W.aspetta(function () { return P.document.querySelector(".modo-chip"); }, 5000);
+    ["Gioco", "Regolamento", "Buche", "La nera", "Regola della sponda"].forEach(function (t) { if (!riga(P, t)) no("nel ⚙️ manca la riga «" + t + "»"); });
+    chip(P, "Da bar"); await W.dorme(100);
+    if (riga(P, "La nera") || riga(P, "Regola della sponda")) no("con «Da bar» si vedono ancora «La nera» o «La sponda»");
+    chip(P, "All'inglese"); await W.dorme(100);
+    if (!riga(P, "La nera") || riga(P, "Regola della sponda")) no("con «All'inglese»: la nera sì, la sponda no");
+    chip(P, "Palla 9"); await W.dorme(100);
+    if (riga(P, "Regolamento") || riga(P, "La nera") || !riga(P, "Regola della sponda")) no("con la Palla 9 si vedono il regolamento o la nera (o manca la sponda)");
+    chip(P, "Strette");
+    await comincia(P); W.__biB = BI(P).B;
+    var s = st(P), B = BI(P).B;
+    if (contaPalle(s) !== 9) no("nel rombo " + contaPalle(s) + " palle");
+    if (B.tavoloOra() !== "strette" || !(B.BUCHE[0].r < 0.055)) no("le buche non sono strette (" + B.tavoloOra() + ")");
+    var centro = BI(P).ui().centro.textContent.trim(); if (centro.indexOf("9") !== 0) no("in alto al centro non c'è la 9 («" + centro + "»)");
+    var colpi = 0;
+    var r = await controBot(P, 70, async function (s2) {
+      if (!s2.apertura) { var l = B.legali({ b: B.decStato(s2.b), reg: BI(P).ui().vm.reg }, 0); if (l.length !== 1 || l[0] !== B.piuBassa(B.decStato(s2.b))) no("si può colpire prima: " + l); colpi++;
+        if (colpi === 1 && !/Colpisci (la |l')\d/.test(T(P))) no("in alto non dice quale palla colpire («" + T(P).slice(0, 120) + "»)"); }
+      return null;
+    });
+    return (r.s.fase === "fine" ? "finita: «" + r.s.motivo + "»" : "non finita") + " · tiri IL PAPPONE " + r.tiri.io + ", Bot " + r.tiri.bot;
+  } });
+
+  // ---------- bi8: palla 10 ----------
+  aggiungi("bi8", { nome: "Biliardo: Palla 10 contro il Bot, la buca a ogni tiro", fai: async function () {
+    var P = await W.apriTel(PAP, { x: 0 });
+    await bilBot(P, ["Palla 10"]);
+    var s = st(P); if (contaPalle(s) !== 10) no("nel triangolo " + contaPalle(s) + " palle");
+    var etichette = 0;
+    var r = await controBot(P, 70, async function (s2) {
+      if (!s2.apertura) { await W.dorme(300); var e = P.document.querySelector(".bi-etic.on"); if (e && /🔟 Qui/.test(e.textContent)) etichette++; }
+      return null;
+    });
+    if (!etichette) no("l'etichetta della buca «🔟 Qui» non compare mai");
+    return (r.s.fase === "fine" ? "finita: «" + r.s.motivo + "»" : "non finita") + " · etichetta della buca vista " + etichette + " volte · tiri " + (r.tiri.io + r.tiri.bot);
+  } });
+
+  // ---------- bi9: online all'inglese, buche strette ----------
+  aggiungi("bi9", { nome: "Biliardo online all'inglese con le buche strette: riassunto, stesse buche, i due tiri dopo il fallo", fai: async function () {
+    var P = await W.apriTel(PAP, { x: 0 }), C = await apriStanza(P, ["All'inglese", "Strette"]);
+    var G = await W.apriTel("Giulia", { x: 185, hash: "gioco=biliardo&stanza=" + C });
+    if (!await W.aspetta(function () { return vm(C).avvId || (vm(C).players || []).length === 2; }, 10000)) no("Giulia non entra");
+    var Bea = await W.apriTel("Bea", { x: 370, hash: "gioco=biliardo&stanza=" + C + "&guarda=1" });
+    await W.dorme(1200);
+    if (!/all'inglese/.test(T(G)) || !/buche strette/.test(T(G))) no("nella saletta di Giulia il riassunto non dice «all'inglese» e «buche strette» («" + T(G).slice(0, 200) + "»)");
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go") || W.clicca(P, /Comincia/); }, 8000)) no("non trovo «Comincia»");
+    if (!await W.aspetta(function () { return [P, G, Bea].every(function (w) { return st(w) && st(w).fase === "gioco"; }); }, 12000)) no("il tavolo non c'è su tutti");
+    [[P, PAP], [G, "Giulia"], [Bea, "Bea"]].forEach(function (x) { var B = BI(x[0]).B; if (B.tavoloOra() !== "strette") no(x[1] + ": le buche non sono strette"); });
+    var tiri = await giocaOnline(C, [P, G], [Bea], 2);
+    // finché non tocca all'host
+    for (var k = 0; k < 8 && vm(C).fase === "gioco" && vm(C).turno !== 0; k++) tiri = tiri.concat(await giocaOnline(C, [P, G], [Bea], 1));
+    if (vm(C).fase !== "gioco") return "finita prima del fallo (" + tiri.length + " tiri)";
+    var v0 = vm(C); await W.aspetta(function () { return puo(P); }, 10000);
+    if (!BI(P).tira(falloApposta(P))) no("il fallo apposta non parte");
+    if (!await W.aspetta(function () { return vm(C).n !== v0.n; }, 20000)) no("il fallo non arriva");
+    var v1 = vm(C); if (v1.turno !== 1 || v1.tiri !== 2) no("dopo il fallo: turno " + v1.turno + ", tiri " + v1.tiri + " («" + (v1.msg && v1.msg.testo) + "»)");
+    if (!await W.aspetta(function () { return [P, G, Bea].every(function (w) { return fermo(w, v1.n) && /2 tiri/.test(T(w)); }); }, 20000)) no("«2 tiri» non si legge su tutti: " + [P, G, Bea].map(function (w) { return /2 tiri/.test(T(w)); }));
+    var dopo = await giocaOnline(C, [P, G], [Bea], 3);
+    return "riassunto ok, buche strette su tutti, fallo → «✌️ 2 tiri a Giulia», poi " + dopo.length + " tiri uguali (prima " + tiri.length + ")";
+  } });
+
+  // ---------- bi10: da bar ----------
+  aggiungi("bi10", { nome: "Biliardo da bar contro il Bot: dopo il fallo la bianca sotto la linea", fai: async function () {
+    var P = await W.apriTel(PAP, { x: 0 });
+    await bilBot(P, ["Da bar"]);
+    var B = BI(P).B, fatto = false, visto = null;
+    var r = await controBot(P, 40, async function (s) {
+      if (s.apertura || fatto) return null;
+      fatto = true;
+      // dopo il fallo guardo dove il Bot mette la bianca: la prima immagine del suo tiro
+      (async function () {
+        var n0 = s.n + 1; await W.aspetta(function () { var x = st(P); return x && x.n === n0 && x.turno === 1; }, 20000);
+        var x = st(P); if (x.mano !== "linea") visto = "dopo il fallo la mano è «" + x.mano + "»";
+        await W.aspetta(function () { var y = st(P); return y && y.anim; }, 30000);
+        var y = st(P), b = B.decStato(y.b); if (!visto) visto = b.y[0] >= B.LINEA - 0.001 ? "ok" : "il Bot ha messo la bianca sopra la linea (y " + b.y[0].toFixed(3) + ")";
+      })();
+      return falloApposta(P);
+    });
+    await W.aspetta(function () { return visto; }, 20000);
+    if (visto !== "ok") no(visto || "non ho visto il tiro del Bot dopo il fallo");
+    return "fallo → il Bot mette la bianca sotto la linea · " + (r.s.fase === "fine" ? "finita" : "tiri " + (r.tiri.io + r.tiri.bot));
   } });
 
   // ---------- bi5: stesso telefono ----------

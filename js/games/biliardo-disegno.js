@@ -40,16 +40,17 @@
     rg.addColorStop(0, ST.panno[0]); rg.addColorStop(0.55, ST.panno[1]); rg.addColorStop(1, ST.panno[2]); g.fillStyle = rg; g.fillRect(px, py, pw, ph);
     var r2 = rnd(11), punti = Math.round(pw * ph / 26);
     for (var k = 0; k < punti; k++) { g.fillStyle = r2() < 0.5 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.05)"; g.fillRect(px + r2() * pw, py + r2() * ph, 1, 1); }
-    // le buche: agli angoli il bordo d'ottone
+    // le buche: il nero è proprio il cerchio dove la palla cade (né più grande né più piccolo); intorno, sul legno,
+    // un filo d'ottone (più largo agli angoli). Le buche strette sono più piccole: il disegno segue la fisica
     B.BUCHE.forEach(function (b, n) {
-      var bx = X(b.x), by = Y(b.y), br = b.r * W;
-      if (n !== 2 && n !== 3) {
-        g.beginPath(); g.arc(bx, by, br + l * 0.75, 0, 7);
-        var og = g.createRadialGradient(bx - br * 0.4, by - br * 0.4, 1, bx, by, br + l); og.addColorStop(0, "#ffe7a2"); og.addColorStop(0.5, "#c99a3c"); og.addColorStop(1, "#7a5a1c"); g.fillStyle = og; g.fill();
-      }
-      g.beginPath(); g.arc(bx, by, br * 1.12, 0, 7); g.fillStyle = "#2a1608"; g.fill();
+      var bx = X(b.x), by = Y(b.y), br = b.r * W, ang = n !== 2 && n !== 3, ot = Math.max(1.6, l * (ang ? 0.3 : 0.17));
+      g.save(); g.beginPath(); g.rect(0, 0, geo.VW || 4000, geo.VH || 4000); g.rect(OX - c, OY - c, W + 2 * c, H + 2 * c); g.clip("evenodd");   // (l'ottone solo sul legno, non sul panno della bocca)
+      g.beginPath(); g.arc(bx, by, br + ot, 0, 7);
+      var og = g.createLinearGradient(bx - br, by - br, bx + br, by + br); og.addColorStop(0, "#ffe7a2"); og.addColorStop(0.5, "#c99a3c"); og.addColorStop(1, "#7a5a1c"); g.fillStyle = og; g.fill();
+      g.restore();
       g.beginPath(); g.arc(bx, by, br, 0, 7);
-      var bg = g.createRadialGradient(bx, by, br * 0.15, bx, by, br); bg.addColorStop(0, "#000"); bg.addColorStop(0.75, "#050508"); bg.addColorStop(1, "#1a1a22"); g.fillStyle = bg; g.fill();
+      var bg = g.createRadialGradient(bx, by, br * 0.15, bx, by, br); bg.addColorStop(0, "#000"); bg.addColorStop(0.8, "#050508"); bg.addColorStop(1, "#16161e"); g.fillStyle = bg; g.fill();
+      g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 1; g.stroke();
     });
     // le sponde di gomma col panno sopra (e le ganasce che portano alle buche)
     B.SPONDE.forEach(function (q, i) {
