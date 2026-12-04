@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 525,
+    data: "4 dicembre 2026",
+    titolo: "Senza rete entri col tuo profilo, senza riscegliere l'emoji",
+    descrizione: [
+      "🔑 Se apri l'app senza rete e il telefono ricorda il tuo profilo, entri subito con la tua emoji, anche se l'avevi scelta su un altro telefono (prima a volte te la faceva scegliere di nuovo)."
+    ]
+  },
+  {
     v: 524,
     data: "4 dicembre 2026",
     titolo: "Ogni gioco ha la sua pagina, con la copertina",
