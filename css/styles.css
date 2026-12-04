@@ -4644,17 +4644,18 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pg-amb{ position:absolute; z-index:0; left:-40px; right:-40px; top:-40px; height:75%; pointer-events:none; transform-origin:50% 0;
   -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent); mask-image:linear-gradient(180deg,#000 30%,transparent); }
 .pg-amb > img, .pg-amb > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(28px) saturate(1.4); opacity:.42; }
-.pg-hero{ position:relative; z-index:1; flex:1 2000 min(56.25vw, 337px); min-height:130px; max-height:min(78vw, 468px); overflow:hidden; }
-.pg-hero > img, .pg-hero > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%); }
+/* (4 dic 2026 sera, il proprietario: «la parte sotto del disegno viene tagliata») la copertina è SEMPRE intera: alta quanto la sua
+   forma (800x447) e mai coperta dalle scritte (stanno sotto); se non c'è posto si rimpicciolisce tutta (contain), mai tagliata */
+.pg-hero{ position:relative; z-index:1; width:100%; aspect-ratio:800 / 447; flex:0 2000 auto; min-height:130px; overflow:hidden; }
+.pg-hero > img, .pg-hero > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .pg-hero > img{ display:block; }
 .pg-segnaposto{ display:flex; align-items:center; justify-content:center; font-size:4.4rem; line-height:1;
   background:radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--c, #ff9a4a) 55%, #1a1f3a), #12162e 70%); }
 .pg-luccica{ position:absolute; z-index:2; top:0; bottom:0; left:0; width:38%; pointer-events:none; opacity:0;
   background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,210,.32), rgba(255,255,255,0)); }
 /* nome, pillole, frase */
-.pg-info{ position:relative; z-index:3; flex:0 0 auto; margin-top:-44px; padding:0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); display:flex; flex-direction:column; gap:8px; }
-.pg-nome{ margin:0; font:800 1.62rem/1.08 var(--o-tit); letter-spacing:-.01em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.65); }
+.pg-info{ position:relative; z-index:3; flex:0 0 auto; margin-top:10px; padding:0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); display:flex; flex-direction:column; gap:8px; }
+.pg-nome{ margin:0; font:800 1.62rem/1.08 var(--o-tit); letter-spacing:-.01em; color:#fff; }
 .pg-pillole{ display:flex; flex-wrap:wrap; gap:6px; }
 .pg-pil{ display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:99px; font-size:.84rem; font-weight:700; white-space:nowrap;
   color:var(--o-testo); background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }

@@ -90,7 +90,7 @@
         if (t.h < 72 || t.h > 100) err.push(chi + ": riquadro alto " + t.h + " px («" + t.testo.slice(0, 30) + "»)");
         if (t.tagliato) err.push(chi + ": testo tagliato in «" + t.testo.slice(0, 30) + "»");
       });
-      var puoScorrere = m.tel === "360x640" && m.tess.length >= (m.pg ? 4 : 5);   // (🎬 con la copertina in alto: da 4 modi in su sul telefono basso)   // (sul telefono basso da 5 modi in su si scorre: meglio che rimpicciolire)
+      var puoScorrere = m.tel === "360x640" && m.tess.length >= (m.pg ? 4 : 5) || m.pg && m.tel === "360x780" && m.tess.length >= 5;   // (🎬 con la copertina in alto, sempre intera: da 4 modi in su sul telefono basso, da 5 su quello medio)   // (sul telefono basso da 5 modi in su si scorre: meglio che rimpicciolire)
       if (!puoScorrere && m.scorre) err.push(chi + ": scorre (" + m.tess.length + " riquadri)");
       var p = m.pg;
       if (!p) err.push(chi + ": non c'è la pagina del gioco (copertina e nome)");

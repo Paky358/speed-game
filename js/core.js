@@ -1895,12 +1895,18 @@
     if (!box) return;
     var r = box.getBoundingClientRect();
     voloDa = { id: g.id, r: { left: r.left, top: r.top, width: r.width, height: r.height }, foto: foto ? (im.currentSrc || im.src) : null,
-      iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0, box: box, home: tess.closest(".schermata"), y: window.scrollY || window.pageYOffset || 0, t: Date.now() };
+      iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0, box: tess.querySelector(".icona") || box, home: tess.closest(".schermata"), y: window.scrollY || window.pageYOffset || 0, t: Date.now() };
   }
   function prendiVolo(g) { var v = voloDa; voloDa = null; return v && v.id === g.id && Date.now() - v.t < 1500 && !fermo() && v.r.width > 4 ? v : null; }
   // il volo vero e proprio: chi lo chiama ha già mostrato la pagina (i tasti si toccano subito)
+  // dove sta davvero la copertina dentro il suo spazio (intera: se lo spazio è più basso, si rimpicciolisce al centro)
+  function rettoCopertina(hero, iw, ih) {
+    var r = hero.getBoundingClientRect(); if (!iw || !ih) return r;
+    var k = Math.min(r.width / iw, r.height / ih), w = iw * k, h = ih * k;
+    return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
+  }
   function vola(s, v) {
-    var hero = s._hero, r1 = hero.getBoundingClientRect();
+    var hero = s._hero, r1 = rettoCopertina(hero, v.foto ? v.iw : 0, v.ih);
     if (!r1.width || !r1.height || !document.body.contains(hero)) return;
     var finito = false, timer = 0, fantasma = null, cover = null;
     function via() {   // (anche se a metà volo si tocca un riquadro: mostra() chiama questa)
@@ -1977,14 +1983,15 @@
   }
   // ‹ dalla pagina del gioco: la copertina torna nella sua tessera (se la tessera si vede), la pagina sfuma
   function tornaDallaPagina(s, g) {
-    var hero = s._hero, im = hero && hero.querySelector("img"), r1 = hero ? hero.getBoundingClientRect() : null, y = s._daHomeY;
+    var hero = s._hero, im = hero && hero.querySelector("img"), y = s._daHomeY;
+    var r1 = hero ? rettoCopertina(hero, im && im.naturalWidth, im && im.naturalHeight) : null;
     if (voloVia) voloVia();
     var foto = im && im.complete && im.naturalWidth ? (im.currentSrc || im.src) : null;
     tornaHome();
     if (y && app.querySelector(".home")) window.scrollTo(0, y);   // (si torna dove si era nella lista)
     if (!r1 || !r1.width || fermo() || s.isConnected) return;
     var t = app.querySelector('.home .tessera[data-gioco="' + g.id + '"]'); if (!t) return;
-    var box = (foto && t.querySelector(".illustr")) || t.querySelector(".icona"), r0 = box && box.getBoundingClientRect();
+    var box = (foto && t.querySelector(".illustr")) || t.querySelector(".icona"), r0 = box && box.getBoundingClientRect(), buco = t.querySelector(".icona") || box;
     if (!r0 || !r0.width || r0.bottom < 0 || r0.top > (window.innerHeight || 0)) return;
     var v = { id: g.id, r: r0, foto: foto, iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0 };
     // la pagina resta sopra un attimo e sfuma; intanto la copertina rientra
@@ -1992,9 +1999,9 @@
     fantasma.inert = true; s.style.animation = "none"; hero.style.opacity = "0";
     fantasma.appendChild(s); document.body.appendChild(fantasma);
     fantasma.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" });
-    box.style.opacity = "0";
+    buco.style.opacity = "0";   // (tutta la foto della tessera: sotto c'è l'emoji di riserva)
     var cover = coverVolante(s, v, r1, true), fatto = false;
-    function via() { if (fatto) return; fatto = true; voloVia = null; box.style.opacity = ""; [fantasma, cover].forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }
+    function via() { if (fatto) return; fatto = true; voloVia = null; buco.style.opacity = ""; [fantasma, cover].forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }
     voloVia = via; setTimeout(via, 380);
   }
   // l'ultimo modo scelto per ogni gioco (su questo telefono): nella prima schermata ha la scritta "l'ultima volta"

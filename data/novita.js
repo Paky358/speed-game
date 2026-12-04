@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 525,
+    data: "4 dicembre 2026",
+    titolo: "La copertina del gioco sempre intera, e durate più vere",
+    descrizione: [
+      "🖼️ Nella pagina del gioco la copertina si vede tutta: nome, durata e frase stanno sotto, non la coprono più. Sui telefoni piccoli diventa un po' più piccola, ma sempre intera.",
+      "⏱ Le durate dicono quanto dura davvero una partita normale con 4 amici: la Mini Asta del Fanta è 15 minuti, non mezz'ora."
+    ]
+  },
+  {
     v: 524,
     data: "4 dicembre 2026",
     titolo: "Ogni gioco ha la sua pagina, con la copertina",
