@@ -1,0 +1,43 @@
+# 🎯 A Occhio e Croce (id `stima`)
+
+🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori, categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).
+Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dell'originale, foto, copertina) sta in `D:/SG-stima-prove/LEGGIMI.md`.
+
+- Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
+  fatte da `D:/SG-stima-prove/domande/fai-dati.js` (non si cambiano a mano). Le prove: `.agents/skills/prova-nel-browser/stima/prove.js`
+  (`stima-b1,stima-b2,stima-b3`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
+
+## Come si gioca (4 dic 2026, chiesto dal proprietario tramite il Cervello: «costruisci direttamente»)
+1. **La stima segreta**: tutti la domanda, ognuno dà il suo NUMERO in segreto (45 s online; sullo stesso telefono ci si passa il telefono).
+   Nella foto della partita solo CHI ha fatto (`fattiS`), mai i numeri.
+2. **Le stime in fila** (`lineaDa`): dalla più alta alla più bassa, stime uguali = una riga sola coi nomi. Quote ×2 in mezzo, ×3, ×4 verso i capi (`quote`).
+3. **Le fiche**: ognuno ne punta 2 (anche la sua, anche tutte e due sulla stessa; un tocco ne mette una, la terza sposta la prima), 25 s.
+   Quelle degli altri si vedono solo alla rivelazione.
+4. **Il numero vero sale** (5,6 s, `ANIM`): una linea azzurra sale tra le stime a passo di logaritmo, la stima più vicina PER ORA si accende
+   (tic), poi si ferma: la più vicina d'oro, chi è entro l'1% ha «🎯 Centro!». Sotto i punti e «💡 Lo sapevi?». I punti in alto cambiano
+   solo quando il numero si ferma (`rivFatta`).
+5. **Punti** (`esitoVero`): la stima più vicina +300 (a pari distanza tutti), 🎯 Centro entro l'1% +200, ogni fiche sulla stima vincente
+   100 × la quota. **Domande sul gruppo** (`esitoGruppo`, interruttore «Domande su di noi» nelle regole, acceso di partenza): «Che
+   percentuale di noi…?», una percentuale in segreto, niente fiche, vince chi va più vicino alla MEDIA: +300, +150, +50 (a pari distanza
+   lo stesso posto). **L'ultima domanda vale doppio** (×2 in alto).
+6. 5, 7 (di partenza) o 10 domande; con le domande sul gruppo 1 su 7 (2 da 7 giocatori, 3 da 10: `quanteGruppo`), mai l'ultima.
+
+## Il numero (4 dic 2026; misurato coi video in D:/SG-stima-prove/video, foglio 5)
+La freccia sulla scala che va da 1 a 10.000.000 (`creaInput`): si trascina, si ferma sulla 2ª cifra che conta; **fermi un attimo
+(0,26 s) la scala si ingrandisce** (lente ×10, poi ×100: `LENTI`), dove i segni sono larghi la 3ª cifra; **‹ ›** muovono la 3ª cifra
+(tenute premute corrono sempre più in fretta, come i tasti della Linea del tempo). La 3ª cifra è lampone nel numero. Per le percentuali
+la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che c'è (se si è toccata la scala).
+
+## Le domande
+- Vere: domanda, risposta INTERA, unità, curiosità «Lo sapevi?», DUE fonti indipendenti d'accordo (Wikipedia conta una), mai anni né
+  percentuali come risposta, niente morti, guerre, politica, religione, soldi di persone vere. Regole per chi le scrive:
+  `D:/SG-stima-prove/domande/ISTRUZIONI.md`. Memoria delle uscite sul telefono di chi tiene la partita (`sg-stima-uscite`): prima le
+  mai uscite, mai due della stessa categoria di fila; quando finiscono, le uscite da più tempo.
+- Sul gruppo: «Che percentuale di noi…?», divertenti, mai imbarazzanti per uno solo (critico: `D:/SG-stima-prove/domande/critica/`).
+
+## Online
+Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi
+entra alla domanda dopo con 0 punti (`prossimi`), chi guarda col link vede tutto senza scala (targhetta del core). Il proprietario prova
+da solo (`provaDaSolo` e `PROVA_PROP`). Niente Bot: il gioco sono le stime degli amici e le fiche sulle loro stime (deciso 4 dic 2026).
+Niente trofei per ora: la lista la manda il proprietario (proposta nel resoconto del 4 dic).
+Prove: `window.__stimaDomande` (quante domande) e `window.__stimaForza` (quali, per testo) sul telefono di chi tiene la partita.
