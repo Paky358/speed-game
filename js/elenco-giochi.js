@@ -77,6 +77,7 @@
   pezzo("memata", "data/memata.js js/games/memata.js");
   pezzo("muro", "data/muro-domande.js js/games/muro.js");   // 🧱 Il Muro (10 nov 2026)
   pezzo("pecoranera", "data/pecoranera-domande.js js/games/pecoranera.js");   // 🐑 Pecora Nera (26 nov 2026)
+  pezzo("tombola", "data/tombola-smorfia.js js/games/tombola.js");   // 🎱 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
 
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
@@ -132,6 +133,7 @@
   scheda("memata", "memata", {"nome":"Memata","icona":"😂","descrizione":"Esce un meme famoso coi riquadri vuoti: scrivi il tuo testo, votate i meme degli altri e scoprite chi li ha fatti.","giocatoriMin":2,"giocatoriMax":10,"difficolta":1,"tema":"oro","modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("muro", "muro", {"nome":"Il Muro","icona":"🧱","descrizione":"A squadre: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.","giocatoriMin":4,"giocatoriMax":10,"difficolta":2,"tema":"oro","modi":[],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("pecoranera", "pecoranera", {"nome":"Tutti d'Accordo","icona":"🐑","tema":"oro","descrizione":"Tutti rispondono alla stessa domanda: vince chi scrive la cosa più scontata, come il resto del gregge!","giocatoriMin":3,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno scrive di nascosto","amici":true,"min":3}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
+  scheda("tombola", "tombola", {"nome":"Tombola","icona":"🎱","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("arena", "arena", {"nome":"L'Arena","icona":"🏟️","tema":"oro","descrizione":"24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Ognuno fa la sua coppia, poi si guarda tutti insieme","amici":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   // <<< SCHEDE
 })();
