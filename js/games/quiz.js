@@ -693,7 +693,7 @@
         if (c.kb !== kb) {
           c.kb = kb; var n = vm.ris.presi[p.id];
           c.bolla.textContent = conSegno(n); c.bolla.classList.toggle("neg", n < 0);
-          c.bolla.style.minWidth = (c.pt.offsetWidth + 10) + "px";   // (copre tutto il numero dei punti)
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";   // (copre tutto il numero dei punti)
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -1327,9 +1327,9 @@
       ".quiz-chip .mal{display:flex;gap:1px}.quiz-chip .mal:empty{display:none}.quiz-chip .mal img,.quiz-chip .mal .quiz-emo{width:16px;height:16px;font-size:14px}",
       // (5 dic 2026: il «+500 / −380» sta SOPRA il numero dei punti, dentro il riquadro, poi svanisce e lascia il totale nuovo;
       //  prima saliva fin sopra la riga in alto e sui nomi vicini)
-      ".quiz-bolla{position:absolute;right:4px;top:50%;box-sizing:border-box;padding:3px 5px;border-radius:8px;background:#1c2033;font-weight:900;color:#3ee0a8;font-size:.82rem;line-height:1.1;text-align:right;opacity:0;pointer-events:none;white-space:nowrap;transform:translateY(-50%)}.quiz-bolla.neg{color:#ff6b86}",
+      ".quiz-bolla{position:absolute;right:6px;top:50%;box-sizing:border-box;padding:3px 5px;border-radius:8px;background:#1c2033;font-weight:900;color:#3ee0a8;font-size:.82rem;line-height:1.1;text-align:right;opacity:0;pointer-events:none;white-space:nowrap;transform:translateY(-50%)}.quiz-bolla.neg{color:#ff6b86}",
       ".quiz-bolla.su{animation:quizBolla 1.9s ease-out}",
-      "@keyframes quizBolla{0%{opacity:0;transform:translateY(-50%) scale(1)}12%{opacity:1;transform:translateY(-50%) scale(1.12)}24%{transform:translateY(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}",
+      "@keyframes quizBolla{0%{opacity:0;transform:translateY(-50%) scale(1)}12%{opacity:1;transform:translateY(-50%) scale(1.06)}24%{transform:translateY(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}",
       ".quiz-centro{position:relative;flex:1 1 auto;min-height:0}",
       ".quiz-v{position:absolute;inset:0;display:none;flex-direction:column;align-items:center}.quiz-v.on{display:flex}",
       "@keyframes quizPop{0%{transform:scale(.6)}100%{transform:scale(1)}}",
