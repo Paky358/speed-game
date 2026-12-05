@@ -46,7 +46,7 @@
   var MALUS = {
     melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
     bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", desc: "Tre bombe camminano sulle risposte: se ne tocchi una, fumo per 2 secondi." },
-    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", desc: "Ogni risposta è chiusa nel ghiaccio: 4 tocchi per romperlo, poi rispondi." },
+    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
     giostra: { e: "🌀", f: "1f300", art: "la", nome: "Giostra", desc: "Le risposte cambiano posto due volte." },
     tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", desc: "Si mangia un po' di lettere delle risposte." },
     specchio: { e: "🪞", f: "1fa9e", art: "lo", nome: "Specchio", desc: "Le risposte scritte allo specchio." },
@@ -1058,31 +1058,64 @@
     suona("tocco");
   }
   // 🧊 il ghiaccio (5 dic 2026 sera, il proprietario: «solo i rettangoli delle domande devono avere il ghiaccio»): una lastra DENTRO ogni
-  //   riquadro delle risposte (niente sopra il resto dello schermo); si leggono, ma ognuna si rompe con 4 tocchi, solo quella che tocchi, poi
-  //   si risponde. I tocchi li prende la lastra, mai la risposta (anche il click dopo il tocco si ferma lì).
+  //   riquadro delle risposte (niente sopra il resto dello schermo); ognuna si rompe con 4 tocchi, solo quella che tocchi (le altre restano
+  //   chiuse, ognuna col suo conto), poi si risponde. I tocchi li prende la lastra, mai la risposta (anche il click dopo il tocco si ferma lì).
+  //   Dal 5 dic 2026 sera (il proprietario: «il ghiaccio deve coprire un po' la risposta, non essere così visibile») la lastra COPRE:
+  //   ghiaccio smerigliato fitto e la scritta sotto sfocata (classe «gelo» sul riquadro), si intuisce la forma delle parole ma non si legge.
+  //   Ferma non si muove niente; a ogni tocco il colpo (un lampo dove tocchi e la lastra che trema) e le crepe; alla rottura i cocci
+  //   cadono e svaniscono dentro il riquadro (solo spostamenti e dissolvenze) e la scritta torna nitida.
+  var COCCI = [   // i pezzi della lastra (in % del riquadro) intorno al punto della rottura
+    [[0, 0], [38, 0], [46, 52], [0, 40]], [[38, 0], [72, 0], [46, 52]], [[72, 0], [100, 0], [100, 45], [46, 52]],
+    [[100, 45], [100, 100], [64, 100], [46, 52]], [[64, 100], [28, 100], [46, 52]], [[28, 100], [0, 100], [0, 40], [46, 52]]];
   function mettiGhiaccio(ui) {
     var D = ui.D, v = ui.vDom, el = ui.el;
     D.gelo = v.btn.map(function (b, i) {
       var badge = el("span", { class: "quiz-gb" }, [ico(el, "1f9ca", "🧊"), el("b", { text: "4" })]);
-      var g = el("div", { class: "quiz-ghiaccio c0", "data-i": String(i) }, [badge]);
-      g.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); colpoGhiaccio(ui, i); });
+      var lampo = el("span", { class: "quiz-gfl" });
+      var g = el("div", { class: "quiz-ghiaccio c0", "data-i": String(i) }, [lampo, badge]);
+      g.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); colpoGhiaccio(ui, i, e.clientX, e.clientY); });
       g.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
-      b.appendChild(g);
-      return { el: g, b: badge.querySelector("b") || badge, n: 4 };
+      b.appendChild(g); b.classList.add("gelo");
+      return { el: g, bt: b, fl: lampo, b: badge.querySelector("b") || badge, n: 4, cz: null };
     });
   }
-  function colpoGhiaccio(ui, i) {
+  function colpoGhiaccio(ui, i, x, y) {
     var D = ui.D, G = D && D.gelo && D.gelo[i]; if (!G || G.n <= 0 || D.fumo || D.risposto != null) return;
     G.n--;
     suona(G.n > 0 ? "crack" : "rompi"); vibra(12);
     if (G.n <= 0) {
-      G.el.className = "quiz-ghiaccio rotto";
+      cocciGhiaccio(ui, G, x, y);
+      G.el.className = "quiz-ghiaccio rotto"; G.bt.classList.remove("gelo");
+      var tx = G.bt.querySelector(".tx"); if (tx && tx.animate) tx.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
       D.blocco = Date.now() + 320;   // il tocco che lo rompe non diventa una risposta
-      setTimeout(function () { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); }, 300);
+      setTimeout(function () { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); }, 60);
       return;
     }
     G.el.className = "quiz-ghiaccio c" + (4 - G.n);
     if (G.b) G.b.textContent = String(G.n);
+    // il colpo: un lampo bianco dove tocchi, che svanisce
+    var r = G.el.getBoundingClientRect();
+    var px = x != null && r.width ? Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) : 50, py = y != null && r.height ? Math.max(0, Math.min(100, (y - r.top) / r.height * 100)) : 50;
+    G.fl.style.setProperty("--x", px.toFixed(1) + "%"); G.fl.style.setProperty("--y", py.toFixed(1) + "%");
+    if (G.fl.animate) G.fl.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 260, easing: "ease-out" });
+  }
+  // i cocci: sei pezzi della lastra (stessa tinta, ognuno ritagliato fermo) che si staccano, cadono e svaniscono DENTRO il riquadro
+  function cocciGhiaccio(ui, G, x, y) {
+    var el = ui.el, wrap = el("div", { class: "quiz-gcocci" });
+    COCCI.forEach(function (p, k) {
+      var cx = 0, cy = 0; p.forEach(function (q) { cx += q[0]; cy += q[1]; }); cx /= p.length; cy /= p.length;
+      var pz = el("i", { class: "quiz-gpz" });
+      pz.style.clipPath = "polygon(" + p.map(function (q) { return q[0] + "% " + q[1] + "%"; }).join(",") + ")";
+      pz.style.transformOrigin = cx.toFixed(1) + "% " + cy.toFixed(1) + "%";
+      wrap.appendChild(pz);
+      if (pz.animate) {
+        var dx = (cx - 46) * 0.28, rot = (k % 2 ? 1 : -1) * (8 + k * 3);
+        pz.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx.toFixed(1) + "px," + (34 + k * 4) + "px) rotate(" + rot + "deg)", opacity: 0 }],
+          { duration: 480 + k * 25, easing: "cubic-bezier(.45,0,.85,.55)", fill: "forwards" });
+      }
+    });
+    G.bt.appendChild(wrap); G.cz = wrap;
+    setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); if (G.cz === wrap) G.cz = null; }, 700);
   }
   // 🌀 la giostra: le risposte cambiano posto (il tocco segue la risposta; un attimo dopo il cambio niente tocchi)
   function giostra(ui) {
@@ -1339,7 +1372,7 @@
   }
   function togliEffetti(ui, D) {
     if (D.melma) togliMelma(D);
-    if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); });
+    if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); if (G.cz && G.cz.parentNode) G.cz.parentNode.removeChild(G.cz); if (G.bt) G.bt.classList.remove("gelo"); });
     D.gelo = null;
     if (D.bombe) { D.bombe.b.forEach(function (B) { B.vivo = false; if (B.el.parentNode) B.el.parentNode.removeChild(B.el); }); D.bombe = null; }
     if (D.fumo) { var F = D.fumo; D.fumo = null; if (F.el.parentNode) F.el.parentNode.removeChild(F.el); if (F.boom.parentNode) F.boom.parentNode.removeChild(F.boom); }
@@ -1812,15 +1845,20 @@
       ".quiz-r.sbagliata{border-color:#ff5c7a;background:rgba(255,92,122,.22);opacity:1!important}",
       ".quiz-r .tx{display:inline-block}.tx.specchio{transform:scaleX(-1)}",
       ".quiz-chi{font-size:.74rem;font-weight:700;color:#d6d9ea;margin-top:2px;line-height:1.15}.quiz-chi:empty{display:none}",
-      // 🧊 il ghiaccio sopra le risposte: si legge attraverso, 4 tocchi
-      ".quiz-ghiaccio{position:absolute;inset:0;z-index:4;border-radius:12px;border:2px solid rgba(220,244,255,.95);background:linear-gradient(160deg,rgba(214,240,255,.42),rgba(150,205,240,.3) 45%,rgba(214,240,255,.42));box-shadow:inset 0 0 26px rgba(255,255,255,.55),0 0 18px rgba(150,210,255,.35);touch-action:manipulation;cursor:pointer;transition:opacity .28s,transform .28s}",
-      ".quiz-ghiaccio::before{content:'';position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.22) 34px 36px,transparent 36px 70px);pointer-events:none}",
-      ".quiz-ghiaccio.c1::after,.quiz-ghiaccio.c2::after,.quiz-ghiaccio.c3::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(32deg,transparent 47%,rgba(255,255,255,.95) 48%,transparent 50%),linear-gradient(-58deg,transparent 58%,rgba(255,255,255,.9) 59%,transparent 60.5%)}",
-      ".quiz-ghiaccio.c2::after{background:linear-gradient(32deg,transparent 47%,rgba(255,255,255,.95) 48%,transparent 50%),linear-gradient(-58deg,transparent 58%,rgba(255,255,255,.9) 59%,transparent 60.5%),linear-gradient(80deg,transparent 30%,rgba(255,255,255,.9) 31%,transparent 32.5%),linear-gradient(150deg,transparent 66%,rgba(255,255,255,.9) 67%,transparent 68.5%)}",
-      ".quiz-ghiaccio.c3::after{background:linear-gradient(32deg,transparent 47%,#fff 48%,transparent 50%),linear-gradient(-58deg,transparent 58%,#fff 59%,transparent 60.5%),linear-gradient(80deg,transparent 30%,#fff 31%,transparent 32.5%),linear-gradient(150deg,transparent 66%,#fff 67%,transparent 68.5%),linear-gradient(10deg,transparent 18%,#fff 19%,transparent 20.5%),linear-gradient(-20deg,transparent 80%,#fff 81%,transparent 82.5%)}",
+      // 🧊 il ghiaccio dentro ogni risposta: smerigliato fitto, la scritta sotto sfocata (si intuisce, non si legge), 4 tocchi
+      ".quiz-r.gelo .tx,.quiz-r.gelo .quiz-chi{filter:blur(2.6px)}",
+      ".quiz-ghiaccio,.quiz-gpz{background-color:rgba(182,220,245,.74);background-image:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.2),transparent 62%),radial-gradient(ellipse at 50% 50%,rgba(96,158,206,.13),transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.13),transparent 58%),radial-gradient(rgba(255,255,255,.34) .7px,transparent 1.3px),radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.5px),radial-gradient(rgba(70,135,185,.16) .9px,transparent 1.6px),linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(120,180,225,.22) 70%,rgba(255,255,255,.26));background-size:41px 27px,29px 43px,23px 17px,5px 6px,13px 11px,17px 19px,100% 100%;background-position:0 0,13px 9px,7px 4px,0 0,4px 7px,9px 3px,0 0}",
+      ".quiz-ghiaccio{position:absolute;inset:0;z-index:4;border-radius:12px;border:2px solid rgba(232,248,255,.95);box-shadow:inset 0 0 18px rgba(255,255,255,.6),inset 0 -3px 0 rgba(90,150,200,.25),0 0 14px rgba(150,210,255,.3);touch-action:manipulation;cursor:pointer}",
+      ".quiz-ghiaccio::before{content:'';position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(115deg,transparent 0 30px,rgba(255,255,255,.26) 30px 33px,transparent 33px 64px);pointer-events:none}",
+      ".quiz-ghiaccio.c1::after,.quiz-ghiaccio.c2::after,.quiz-ghiaccio.c3::after{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none;background:linear-gradient(32deg,transparent 46.5%,rgba(28,86,128,.9) 47.1%,rgba(255,255,255,.95) 47.9%,transparent 48.9%),linear-gradient(-58deg,transparent 57.5%,rgba(28,86,128,.9) 58.1%,rgba(255,255,255,.95) 58.9%,transparent 59.9%)}",
+      ".quiz-ghiaccio.c2::after{background:linear-gradient(32deg,transparent 46.5%,rgba(28,86,128,.9) 47.1%,rgba(255,255,255,.95) 47.9%,transparent 48.9%),linear-gradient(-58deg,transparent 57.5%,rgba(28,86,128,.9) 58.1%,rgba(255,255,255,.95) 58.9%,transparent 59.9%),linear-gradient(80deg,transparent 29.5%,rgba(28,86,128,.9) 30.1%,rgba(255,255,255,.95) 30.9%,transparent 31.9%),linear-gradient(150deg,transparent 65.5%,rgba(28,86,128,.9) 66.1%,rgba(255,255,255,.95) 66.9%,transparent 67.9%)}",
+      ".quiz-ghiaccio.c3::after{background:linear-gradient(32deg,transparent 46.5%,rgba(28,86,128,.9) 47.1%,rgba(255,255,255,.95) 47.9%,transparent 48.9%),linear-gradient(-58deg,transparent 57.5%,rgba(28,86,128,.9) 58.1%,rgba(255,255,255,.95) 58.9%,transparent 59.9%),linear-gradient(80deg,transparent 29.5%,rgba(28,86,128,.9) 30.1%,rgba(255,255,255,.95) 30.9%,transparent 31.9%),linear-gradient(150deg,transparent 65.5%,rgba(28,86,128,.9) 66.1%,rgba(255,255,255,.95) 66.9%,transparent 67.9%),linear-gradient(10deg,transparent 17.5%,rgba(28,86,128,.9) 18.1%,rgba(255,255,255,.95) 18.9%,transparent 19.9%),linear-gradient(-20deg,transparent 79.5%,rgba(28,86,128,.9) 80.1%,rgba(255,255,255,.95) 80.9%,transparent 81.9%)}",
       ".quiz-ghiaccio.c1{animation:quizTrema .18s}.quiz-ghiaccio.c2{animation:quizTrema2 .18s}.quiz-ghiaccio.c3{animation:quizTrema .18s}",
       "@keyframes quizTrema{0%,100%{transform:none}50%{transform:translateX(3px)}}@keyframes quizTrema2{0%,100%{transform:none}50%{transform:translateX(-3px)}}",
-      ".quiz-ghiaccio.rotto{opacity:0;transform:scale(1.06)}",
+      ".quiz-ghiaccio.rotto{opacity:0;pointer-events:none}",
+      ".quiz-gfl{position:absolute;inset:0;border-radius:11px;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.95),rgba(255,255,255,.35) 28%,transparent 55%)}",
+      ".quiz-gcocci{position:absolute;inset:0;z-index:4;border-radius:12px;overflow:hidden;pointer-events:none}",
+      ".quiz-gpz{position:absolute;inset:0;display:block;will-change:transform,opacity}",
       ".quiz-gb{position:absolute;right:5px;top:4px;display:flex;align-items:center;gap:3px;padding:1px 7px 1px 3px;border-radius:99px;background:#dff3ff;color:#1f5f88;font-weight:900;font-size:.78rem;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}",
       ".quiz-gb img,.quiz-gb .quiz-emo{width:15px;height:15px;font-size:12px}",
       // 🟢 la melma

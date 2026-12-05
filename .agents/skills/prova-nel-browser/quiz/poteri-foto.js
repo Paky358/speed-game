@@ -5,6 +5,8 @@
 // Uso: node .agents/skills/prova-nel-browser/quiz/poteri-foto.js --porta 8996 --dove D:/SG-quiz-prove/poteri/dopo --giro solo|online|immagini|malus
 //   immagini = le immagini dei poteri che non arrivano (Melma e Giostra appese, la Fretta in errore): al loro posto l emoji del telefono.
 //   malus    = online in 2, i 7 malus uno alla volta su Luca, una foto a 360x780 ciascuno, col controllo X.malusFuori (niente fuori dai riquadri).
+//   ghiaccio = come malus ma solo il ghiaccio su Luca: la lastra ferma, 2 tocchi sulla 1ª risposta, i cocci mentre cade, la 1ª aperta e le
+//              altre 3 ancora chiuse (ognuna col suo 4), a 360x780; nel diario quante lastre restano e i loro conti.
 //   solo   = la prova da solo di IL PAPPONE coi 3 Bot: l'annuncio della 1ª categoria, la domanda a 500 fermo, che scende, risposto,
 //            il momento dei poteri (i Bot gli tirano Melma e Fretta), «a chi lo mandi?», il tiro fatto, la 2ª domanda con Melma e Fretta.
 //   online = online in 3 (Paky tiene la partita, Giulia, Luca) + Dina che guarda col link: al momento dei poteri Paky (le carte, a chi,
@@ -89,7 +91,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       const im = c.querySelector("img,.quiz-emo"); if (!im || !(im.offsetWidth > 0)) return true;
       return im.tagName === "IMG" ? !(im.complete && im.naturalWidth > 0) : !im.textContent.trim();
     }).map(c => c.textContent.trim()), sel);
-    if (GIRO === "malus") {   // 📐 i 7 malus uno alla volta su Luca, a 360x780: si deve vedere che fuori dai riquadri delle risposte non c'è niente
+    if (GIRO === "malus" || GIRO === "ghiaccio") {   // 📐 i 7 malus uno alla volta su Luca, a 360x780: si deve vedere che fuori dai riquadri delle risposte non c'è niente
       const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000, fermoF: 9000, scendeF: 20000 });
       await ev(async (TFM) => {
         const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
@@ -106,7 +108,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       }, g);
       await vota();
       h = await finoA(h => h.passo === "domanda", 20000, "domanda 1"); await rispondono(h.g);
-      for (const m of ["melma", "bombe", "ghiaccio", "giostra", "tarlo", "specchio", "fretta"]) {
+      for (const m of (GIRO === "ghiaccio" ? ["ghiaccio"] : ["melma", "bombe", "ghiaccio", "giostra", "tarlo", "specchio", "fretta"])) {
         h = await finoA(h => h.passo === "poteri" || h.passo === "voto", 30000, "schermata dei poteri");
         if (h.passo === "voto") { await vota(); h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri"); }
         await ev(([m, idP, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: m, da: idP, a: idL }); }, [m, idP, idL]);
@@ -117,6 +119,24 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         scriviD((fuori ? "❌ " : "✅ ") + m + ": " + (fuori || "niente fuori dai riquadri delle risposte"));
         await page.screenshot({ path: path.join(DOVE, "m-" + m + "-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
         scriviD("📸 m-" + m);
+        if (GIRO === "ghiaccio") {   // 🧊 i tocchi sulla 1ª risposta (quella in cima): crepe, cocci, le altre restano chiuse
+          const tocca = () => ev(() => { const L = window.finestra("Luca"), b = [].slice.call(L.document.querySelectorAll(".quiz-r")).sort((a, c) => a.getBoundingClientRect().top - c.getBoundingClientRect().top)[0];
+            const g = b && b.querySelector(".quiz-ghiaccio"); if (!g) return "niente lastra"; const r = g.getBoundingClientRect();
+            g.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 1, isPrimary: true })); return ""; });
+          const stato = () => ev(() => { const L = window.finestra("Luca"); return [].slice.call(L.document.querySelectorAll(".quiz-r")).sort((a, c) => a.getBoundingClientRect().top - c.getBoundingClientRect().top)
+            .map(b => { const g = b.querySelector(".quiz-ghiaccio:not(.rotto)"); return g ? (g.querySelector(".quiz-gb b") || {}).textContent || "?" : "aperta"; }).join(" · "); });
+          scriviD("🧊 ferma: " + await stato());
+          await tocca(); await page.waitForTimeout(160); await tocca(); await page.waitForTimeout(450);
+          await page.screenshot({ path: path.join(DOVE, "g2-due-tocchi-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
+          scriviD("📸 g2-due-tocchi · " + await stato());
+          await tocca(); await page.waitForTimeout(160); await tocca(); await page.waitForTimeout(130);
+          await page.screenshot({ path: path.join(DOVE, "g3-cocci-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
+          scriviD("📸 g3-cocci");
+          await page.waitForTimeout(900);
+          await page.screenshot({ path: path.join(DOVE, "g4-una-aperta-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
+          const fuori2 = await ev(() => window.PROVE_quiz.malusFuori(window.finestra("Luca")));
+          scriviD("📸 g4-una-aperta · " + await stato() + (fuori2 ? " · ❌ " + fuori2 : " · ✅ niente fuori"));
+        }
         await rispondono(h.g);
       }
     } else if (GIRO === "immagini") {

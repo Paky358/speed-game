@@ -969,7 +969,8 @@
   // quiz-b8 📐 (5 dic 2026 sera, il proprietario: «solo i rettangoli… devono avere il ghiaccio… le bombe devono girare solo attorno alle
   //   domande»): TUTTI e 7 i malus solo dentro i 4 riquadri delle risposte. Online in 2 (Paky tiene la partita, Luca), 3 domande con i
   //   malus su Luca: 🟢💣🧊 insieme, poi 🐛🪞🌀, poi ⏱️ da solo (messi direttamente nella partita, per averli tutti). Per ogni domanda, guardata
-  //   ogni 80 ms per qualche secondo e con lo schermo che cambia misura (360x740 → 360x620): lastre di ghiaccio dentro il loro riquadro (una
+  //   ogni 80 ms per qualche secondo e con lo schermo che cambia misura (360x740 → 360x620): lastre di ghiaccio dentro il loro riquadro (fitte, la
+  //   scritta sotto sfocata, ognuna col suo conto: 2 tocchi su una non toccano le altre, rotta una le altre restano chiuse e sfocate; una
   //   per riquadro, si rompe solo quella che tocchi), bombe, botto e fumo dentro il blocco delle risposte, la melma dipinta mai sulla
   //   domanda, sul numero o sui punteggi e mai lontana dalle risposte (al massimo il bordo che si gonfia e le gocce), la domanda intera e
   //   dritta, il numero dei punti mai coperto; tarlo e specchio solo sulle risposte; la giostra le cambia di posto; la Fretta non mette niente.
@@ -1063,13 +1064,32 @@
           await W.aspetta(function () { return !box.querySelector(".quiz-fumo:not(.via)"); }, 4000); await W.dorme(400);
           // il ghiaccio: si rompe solo la lastra toccata, poi si risponde (prima si pulisce la melma)
           X.strofina(L); await W.dorme(300);
-          var bg = box.querySelectorAll(".quiz-r")[g], lg = bg.querySelector(".quiz-ghiaccio");
-          for (var k = 0; k < 4 && lg; k++) { lg.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 4 })); await W.dorme(90); }
+          // 🧊 (5 dic 2026 sera, il proprietario: «il ghiaccio deve coprire un po' la risposta») la lastra COPRE: fitta e la scritta sotto sfocata
+          var rr = [].slice.call(box.querySelectorAll(".quiz-r"));
+          function alfa(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ""); if (!m) return 0; var p = m[1].split(","); return p.length > 3 ? +p[3] : 1; }
+          function sfocata(b) { return /blur\(/.test(L.getComputedStyle(b.querySelector(".tx")).filter); }
+          function conto(b) { var x = b.querySelector(".quiz-ghiaccio:not(.rotto) .quiz-gb b"); return x ? x.textContent : "aperta"; }
+          rr.forEach(function (b, j) {
+            var gl = b.querySelector(".quiz-ghiaccio"), a = gl ? alfa(L.getComputedStyle(gl).backgroundColor) : 0;
+            if (a < 0.7) no("il ghiaccio della risposta " + (j + 1) + " è troppo trasparente (" + a + ")");
+            if (!sfocata(b)) no("sotto il ghiaccio la risposta " + (j + 1) + " si legge nitida");
+          });
+          // ognuna col suo conto: 2 tocchi su un'altra risposta, poi 4 su quella giusta
+          var bg = rr[g], lg = bg.querySelector(".quiz-ghiaccio"), ba = rr[(g + 1) % 4], la = ba.querySelector(".quiz-ghiaccio");
+          for (var k = 0; k < 2; k++) { la.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 4 })); await W.dorme(90); }
+          if (risposto(C, idL)) no("il primo tocco sul ghiaccio è diventato una risposta");
+          if (conto(ba) !== "2" || rr.filter(function (b) { return b !== ba; }).some(function (b) { return conto(b) !== "4"; }))
+            no("2 tocchi su una lastra hanno toccato anche le altre (" + rr.map(conto).join(" · ") + ")");
+          for (k = 0; k < 4 && lg; k++) { lg.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 4 })); await W.dorme(90); }
           await W.dorme(150);
           if (bg.querySelector(".quiz-ghiaccio:not(.rotto)")) no("4 tocchi e il ghiaccio della risposta non si rompe");
           var intere = box.querySelectorAll(".quiz-ghiaccio:not(.rotto)").length; if (intere !== 3) no("rotta una lastra, le lastre intere sono " + intere + " (dovevano essere 3)");
+          if (sfocata(bg)) no("rotto il ghiaccio, la risposta resta sfocata");
+          if (!sfocata(ba) || conto(ba) !== "2") no("rotta una lastra, quella toccata 2 volte non è più com'era (" + conto(ba) + ")");
+          if (rr.filter(function (b) { return b !== ba && b !== bg; }).some(function (b) { return conto(b) !== "4" || !sfocata(b); })) no("rotta una lastra, si sono aperte anche le altre (" + rr.map(conto).join(" · ") + ")");
           if (risposto(C, idL)) no("rompendo il ghiaccio è partita una risposta");
-          out.push("🟢💣🧊 guardati " + n1 + " volte, anche a 360x620 e col fumo: tutto nei riquadri; una lastra per riquadro");
+          var cocci = await guarda(500, "i cocci");
+          out.push("🟢💣🧊 guardati " + n1 + " volte, anche a 360x620 e col fumo: tutto nei riquadri; una lastra per riquadro, fitta e con la scritta sfocata, ognuna col suo conto (" + rr.map(conto).join(" · ") + ")");
         } else if (m.indexOf("tarlo") >= 0) {
           var tx = [].map.call(box.querySelectorAll(".quiz-r .tx"), function (t) { return t; });
           if (!tx.some(function (t) { return /•/.test(t.textContent); })) no("il tarlo non mangia le risposte");
