@@ -72,5 +72,6 @@ Partite intere fotografate (in 3, 4 e 8, con una domanda sul gruppo; chi guarda 
   (`adattaNomi`, `adattaRighe`, anche quando lo schermo cambia misura);
 - nella domanda sul gruppo le scritte coi nomi («Luca 52%», «IL PAPPONE 71%») non finiscono più una sopra l'altra: le file si
   decidono misurando le scritte in pixel (`fileScritte`), mai fuori dallo schermo; la linea tratteggiata della media passa sotto le scritte.
+- sulla scala del numero l'«1» in fondo finiva sulla scritta «Trascina sulla scala…»: la scala finisce 9 px più su (`YB`).
 Prova nuova **stima-b5** (online in 3 + Dina che guarda + Ugo che arriva a metà; Philae, una domanda sul gruppo, i Mondiali);
 stima-b1 aggiornata (la scritta di chi arriva tardi).

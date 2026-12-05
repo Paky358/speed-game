@@ -906,7 +906,7 @@
     var riga = el("div", { class: "stima-valore" }, [meno, el("div", { class: "stima-numbox" }, [num, un]), piu]);
     var I = { val: PCT ? 50 : 1, tocc: false, attivo: true, drag: false, lente: null, zv: 0, fermoT: null, fermoY: 0, uy: 0, W: 0, H: 0, raf: 0, morto: false };
     var cx = cv.getContext("2d"), DPR = Math.min(3, window.devicePixelRatio || 1), L0 = 0, L1 = 7, YT = 18;
-    function YB() { return I.H - 18; }
+    function YB() { return I.H - 27; }   // (5 dic 2026: più su di 9 px, prima l'«1» in fondo finiva sulla scritta «Trascina sulla scala…»)
     function lScala(y) { return Math.min(L1, Math.max(L0, L0 + (YB() - y) / (YB() - YT) * (L1 - L0))); }
     function yDi(v) { return PCT ? YB() - v / 100 * (YB() - YT) : YB() - (Math.log10(Math.max(1, v)) - L0) / (L1 - L0) * (YB() - YT); }
     function vDi(y) { if (PCT) return Math.max(0, Math.min(100, Math.round((YB() - y) / (YB() - YT) * 100))); return Math.min(MAXV, Math.max(1, sig(Math.pow(10, lScala(y)), 2))); }
@@ -1117,7 +1117,7 @@
       ".stima-zona.spenta{opacity:.45;pointer-events:none}.stima-valore.spenta{opacity:.6}.stima-valore.spenta .stima-fr{visibility:hidden}",
       ".stima-cv{position:absolute;left:0;top:0;width:100%;height:100%}",
       ".stima-lente{position:absolute;right:9px;top:7px;font-size:.74rem;font-weight:800;color:#4fd8ff;background:rgba(79,216,255,.12);border:1px solid rgba(79,216,255,.45);border-radius:999px;padding:2px 9px;opacity:0;transition:opacity .2s;pointer-events:none}.stima-lente.su{opacity:1}",
-      ".stima-aiuto{position:absolute;left:10px;right:10px;bottom:6px;text-align:center;font-size:.74rem;font-weight:700;color:#a6acc8;transition:opacity .3s;pointer-events:none}",
+      ".stima-aiuto{position:absolute;left:10px;right:10px;bottom:3px;text-align:center;font-size:.74rem;font-weight:700;color:#a6acc8;transition:opacity .3s;pointer-events:none}",
       ".stima-valore{display:flex;align-items:center;gap:8px;flex:none}",
       ".stima-fr{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(48,56,92,.62);color:#f4f5fb;font:800 1.9rem 'SG Testo',system-ui;display:flex;align-items:center;justify-content:center;flex:none;touch-action:manipulation;transition:transform .08s,background .08s}",
       ".stima-fr.giu{background:rgba(224,34,90,.45);transform:scale(.94)}",

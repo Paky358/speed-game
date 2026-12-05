@@ -296,7 +296,17 @@
     }
     var corse = [];
     await X.gioca(C, {
-      ogni: function (v) { if (v.passo === "fiche") guarda("domanda " + (v.qi + 1) + ", fiche"); },
+      ogni: function (v, n) {
+        if (v.passo === "fiche") guarda("domanda " + (v.qi + 1) + ", fiche");
+        // la scala (prima di toccarla): niente di disegnato (l'«1» in fondo, la linea) all'altezza della scritta «Trascina sulla scala…»
+        var d = F(n).document, cv = d.querySelector(".stima-cv"), a = d.querySelector(".stima-aiuto");
+        if (v.passo === "stima" && cv && a && a.offsetParent && cv.height) {
+          var rc = cv.getBoundingClientRect(), ra = a.getBoundingClientRect(), k = cv.height / rc.height, y0 = Math.max(0, Math.floor((ra.top - rc.top) * k)), x0 = Math.max(0, Math.floor((ra.left - rc.left) * k));
+          var px = cv.height > y0 ? cv.getContext("2d").getImageData(x0, y0, Math.max(1, Math.min(cv.width - x0, Math.ceil(ra.width * k))), cv.height - y0).data : [], tocca = false;
+          for (var j = 3; j < px.length; j += 4) if (px[j] > 60) { tocca = true; break; }
+          if (tocca) segna("la scala disegna sopra la scritta «Trascina sulla scala…» (" + n + ", domanda " + (v.qi + 1) + ")");
+        }
+      },
       rivela: function (v) { corse.push(salita(v)); }
     });
     await Promise.all(corse);
