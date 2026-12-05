@@ -563,6 +563,34 @@
     { gioco: "stima", livello: "argento",  icona: "👥", nome: "Lettore di Menti",   desc: "Vai più vicino di tutti alla media 5 volte",           stat: "primiGruppo",  meta: 5 },
     { gioco: "stima", livello: "oro",      icona: "👥", nome: "Anima del Gruppo",   desc: "Vai più vicino di tutti alla media 20 volte",          stat: "primiGruppo",  meta: 20 },
     { gioco: "stima", livello: "diamante", icona: "👥", nome: "So Tutto di Voi",    desc: "Vai più vicino di tutti alla media 50 volte",          stat: "primiGruppo",  meta: 50 },
+    // 💡 Il Quiz (id quiz, 5 dic 2026: per adesso quelli della proposta, D:/SG-quiz-prove/trofei-proposta.md; il proprietario: «poi li
+    // facciamo bene, per il momento metti quelli che hai pensato»). Contano solo le partite online finite (mai la prova da solo, mai chi
+    // guarda); le vittorie solo con almeno 3 persone. I numeri li conta chi tiene la partita e ognuno salva i suoi SOLO sulla classifica
+    // (salvaTrofei in js/games/quiz.js): niente spoiler. «a500» = giusta mentre la domanda vale ancora 500 (i primi 4 s).
+    { gioco: "quiz", livello: "bronzo", icona: "🧠", nome: "Testa Fina", desc: "Rispondi giusto a 10 domande", stat: "giuste", meta: 10 },
+    { gioco: "quiz", livello: "argento", icona: "🧠", nome: "Secchione", desc: "Rispondi giusto a 100 domande", stat: "giuste", meta: 100 },
+    { gioco: "quiz", livello: "oro", icona: "🧠", nome: "Enciclopedia Vivente", desc: "Rispondi giusto a 400 domande", stat: "giuste", meta: 400 },
+    { gioco: "quiz", livello: "diamante", icona: "🧠", nome: "Il Professore", desc: "Rispondi giusto a 1.200 domande", stat: "giuste", meta: 1200 },
+    { gioco: "quiz", livello: "bronzo", icona: "⚡", nome: "Prontissimo", desc: "Rispondi giusto quando la domanda vale ancora 500", stat: "a500", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "⚡", nome: "Fulmine", desc: "Rispondi giusto 10 volte quando la domanda vale ancora 500", stat: "a500", meta: 10 },
+    { gioco: "quiz", livello: "oro", icona: "⚡", nome: "Saetta", desc: "Rispondi giusto 40 volte quando la domanda vale ancora 500", stat: "a500", meta: 40 },
+    { gioco: "quiz", livello: "diamante", icona: "⚡", nome: "Più Veloce della Luce", desc: "Rispondi giusto 120 volte quando la domanda vale ancora 500", stat: "a500", meta: 120 },
+    { gioco: "quiz", livello: "bronzo", icona: "💣", nome: "Dispettoso", desc: "Tira 5 malus", stat: "tiri", meta: 5 },
+    { gioco: "quiz", livello: "argento", icona: "💣", nome: "Rompiscatole", desc: "Tira 50 malus", stat: "tiri", meta: 50 },
+    { gioco: "quiz", livello: "oro", icona: "💣", nome: "Sabotatore", desc: "Tira 200 malus", stat: "tiri", meta: 200 },
+    { gioco: "quiz", livello: "diamante", icona: "💣", nome: "Il Flagello", desc: "Tira 500 malus", stat: "tiri", meta: 500 },
+    { gioco: "quiz", livello: "bronzo", icona: "🏆", nome: "Primo della Classe", desc: "Vinci la tua prima partita (almeno in 3)", stat: "vittorie", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🏆", nome: "Campione del Quiz", desc: "Vinci 5 partite (almeno in 3)", stat: "vittorie", meta: 5 },
+    { gioco: "quiz", livello: "oro", icona: "🏆", nome: "Re del Quiz", desc: "Vinci 15 partite (almeno in 3)", stat: "vittorie", meta: 15 },
+    { gioco: "quiz", livello: "diamante", icona: "🏆", nome: "Leggenda del Quiz", desc: "Vinci 30 partite (almeno in 3)", stat: "vittorie", meta: 30 },
+    { gioco: "quiz", livello: "bronzo", icona: "🎯", nome: "Tre su Tre", desc: "Fai 3 giuste su 3 in una categoria", stat: "catPerfette", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🎯", nome: "Specialista", desc: "Fai 3 giuste su 3 in una categoria 10 volte", stat: "catPerfette", meta: 10 },
+    { gioco: "quiz", livello: "oro", icona: "🎯", nome: "Esperto di Tutto", desc: "Fai 3 giuste su 3 in una categoria 40 volte", stat: "catPerfette", meta: 40 },
+    { gioco: "quiz", livello: "diamante", icona: "🎯", nome: "So Tutto Io", desc: "Fai 3 giuste su 3 in una categoria 120 volte", stat: "catPerfette", meta: 120 },
+    { gioco: "quiz", livello: "bronzo", icona: "🛡️", nome: "Nervi Saldi", desc: "Rispondi giusto con un malus addosso", stat: "sottoMalus", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🛡️", nome: "Mente Fredda", desc: "Rispondi giusto 15 volte con un malus addosso", stat: "sottoMalus", meta: 15 },
+    { gioco: "quiz", livello: "oro", icona: "🛡️", nome: "Impassibile", desc: "Rispondi giusto 60 volte con un malus addosso", stat: "sottoMalus", meta: 60 },
+    { gioco: "quiz", livello: "diamante", icona: "🛡️", nome: "Inossidabile", desc: "Rispondi giusto 180 volte con un malus addosso", stat: "sottoMalus", meta: 180 },
   ];
 
   // ---- 🏆 LA MINI ASTA FANTACALCIO (24 nov 2026, la lista del proprietario: le idee di Gemini controllate sul gioco vero con le

@@ -9,7 +9,9 @@
 //          4 tocchi al ghiaccio (nessuno diventa una risposta) e Luca risponde giusto in tempo; Paky non può colpire Luca di nuovo
 //          nella stessa categoria («già colpito»), né col tasto né con una mossa diretta; alla categoria dopo sì; Dina guarda col
 //          link (niente voto, niente malus); Ugo arriva a metà ed entra alla categoria dopo con 0 punti e 4 malus; classifica (anche
-//          sotto zero), tasti di fine, nuova partita con tutti in saletta.
+//          sotto zero), tasti di fine, nuova partita con tutti in saletta. 👀 (5 dic 2026) Dina che guarda vede la ✓ di chi ha già
+//          risposto (mai cosa: le risposte solo al risultato) e, all'inizio della domanda, chi ha tirato i malus a chi
+//          («IL PAPPONE → Luca»…); chi gioca non vede né la ✓ né quella riga.
 // quiz-b2 online: l'host ricarica mentre si risponde (la partita riprende, nessuno torna in saletta, il malus resta), poi si
 //          spegne: un amico porta avanti la partita fino alla classifica.
 // quiz-b3 🧪 «Prova da solo» (5 dic 2026): la vede solo IL PAPPONE (Giulia no, nemmeno dal link); parte subito, senza saletta, con
@@ -22,12 +24,16 @@
 //          risposta si legge; la giostra e lo schermo che cambia misura: ogni chiazza resta sulla sua risposta; il 2° tocco fermo dove
 //          era già pulito risponde (giusto); alla 3ª domanda la melma di Luca su Paky, che tiene la partita.
 //          (melma-foto.js qui accanto fa le foto della melma prima/dopo.)
+// quiz-b6 🏆 i trofei (5 dic 2026): online in 3 + Dina che guarda; niente si salva prima della classifica; sulla classifica ognuno
+//          salva UNA volta i suoi numeri (partite, giuste, giuste a 500, malus tirati, 3 su 3, giuste con un malus addosso, vittoria
+//          solo per il primo e solo in almeno 3), uguali a quelli contati da chi tiene la partita; Dina niente; Giulia ricarica sulla
+//          classifica e non salva di nuovo. (Nella prova da solo, quiz-b3, niente trofei.)
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
   var ID = "quiz", NOME = "Il Quiz";
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
-  // i tempi della prova (il gioco vero: 8 s per votare, 500 fermo per 6 s e poi giù in 12 s…)
+  // i tempi della prova (il gioco vero: 8 s per votare, 500 fermo per 4 s e poi giù in 12 s…)
   var TEMPI = { voto: 4000, tutti: 300, luce: 900, vince: 500, arg: 2600, arg1: 900, fermo: 4000, scende: 8000, fermoF: 2000, scendeF: 4000, grazia: 700, ris: 6000, ris3: 900, fumo: 1200 };
   var X = W["PROVE_" + ID] = {};
   function F(n) { return W.finestra(n); }
@@ -41,6 +47,8 @@
   function tiene(C) { return F(nomeDi(C, vm(C).tiene)); }
   function H(C) { var w = tiene(C); return w && w.__quizH ? w.__quizH() : null; }
   function risposto(C, id) { return (vm(C).risposto || []).indexOf(id) >= 0; }
+  function chipDi(w, re) { return w && [].find.call(w.document.querySelectorAll(".quiz-chip"), function (x) { return re.test((x.querySelector(".nm") || {}).textContent || ""); }) || null; }
+  function okVista(w, re) { var c = chipDi(w, re), o = c && c.querySelector(".ok"); return !!(o && o.offsetParent); }
   X.TEMPI = TEMPI;
 
   X.stanza = async function (amici, giri) {
@@ -257,7 +265,7 @@
     var h0 = H(C);
     Object.keys(h0.mani).forEach(function (id) { var m = h0.mani[id]; if (m.length !== 4 || new Set(m).size !== 4) no(nomeDi(C, id) + " non ha 4 malus diversi (" + m.join(",") + ")"); });
     var idL = chi(C, "Luca").id, idG = chi(C, "Giulia").id, idP = chi(C, "Paky").id, cat1 = null, opz1 = null, cat2 = null;
-    var luceVista = false, tre = null, giaColpito = "", nuovaCat = "", ugoMani = null;
+    var luceVista = false, tre = null, giaColpito = "", nuovaCat = "", ugoMani = null, tiriDina = "", okDina = false;
     // Dina guarda col link
     await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima(2) });
     var D = F("Dina");
@@ -315,6 +323,19 @@
           if (miei.length !== 3) return no("alla domanda 2 Luca ha " + miei.length + " malus, non 3");
           ["Paky", "Giulia", "Dina"].forEach(function (n) { var w = F(n), c = [].find.call(w.document.querySelectorAll(".quiz-chip"), function (x) { return /Luca/.test(x.textContent); }); if (!c || c.querySelectorAll(".mal img,.mal .quiz-emo").length !== 3) no(n + " non vede i 3 malus sulla targhetta di Luca"); });
           if (D.document.querySelector(".quiz-melma,.quiz-bomba,.quiz-ghiaccio")) no("Dina che guarda ha i malus di Luca sullo schermo");
+          // 👀 Dina che guarda: chi ha tirato a chi (i 3 su Luca e il tarlo di Luca a Giulia), breve (chi gioca no)
+          var avD = await W.aspetta(function () { var s = D.document.querySelector(".quiz-avviso span.tiri"); return s && s.querySelectorAll(".quiz-tiro").length === 4 ? s : null; }, 2500);
+          if (!avD) no("Dina che guarda non vede chi ha tirato i malus («" + ((D.document.querySelector(".quiz-avviso") || {}).textContent || "") + "»)");
+          else { tiriDina = avD.textContent; if (!/IL PAPPONE → Luca/.test(tiriDina) || !/Giulia → Luca/.test(tiriDina) || !/Marco → Luca/.test(tiriDina) || !/Luca → Giulia/.test(tiriDina)) no("Dina legge male chi ha tirato a chi («" + tiriDina + "»)"); }
+          if (avD) { var t0 = avD.querySelector(".quiz-tiro"), cs = t0 && D.getComputedStyle(t0); if (!cs || cs.opacity !== "1" || cs.backgroundColor !== "rgba(0, 0, 0, 0)") no("le scritte di chi tira a chi non si vedono (opacità " + (cs && cs.opacity) + ")"); var hA = avD.getBoundingClientRect().height; if (hA > 110) no("il riquadro di chi tira a chi è alto " + Math.round(hA) + " px"); }
+          ["Paky", "Giulia", "Luca", "Marco"].forEach(function (n) { if (F(n).document.querySelector(".quiz-avviso span.tiri")) no(n + " che gioca vede la riga dei tiri di chi guarda"); });
+          // la ✓ di chi ha già risposto: Paky sì, Luca (non ancora) no; chi gioca non ha la ✓; le risposte degli altri mai prima del tempo
+          okDina = !!await W.aspetta(function () { return okVista(D, /IL PAPPONE/); }, 3000);
+          if (!okDina) no("Dina non vede la ✓ di Paky, che ha già risposto");
+          if (okVista(D, /Luca/)) no("Dina vede la ✓ su Luca, che non ha ancora risposto");
+          if (okVista(F("Giulia"), /IL PAPPONE/) || okVista(P, /Giulia/)) no("chi gioca vede la ✓ sui punteggi");
+          if (vm(C).ris) no("durante la domanda la foto ha già le risposte");
+          if (D.document.querySelector(".quiz-vdom.on .quiz-r.scelta,.quiz-vdom.on .quiz-r.giusta,.quiz-vdom.on .quiz-r.sbagliata")) no("Dina vede le risposte degli altri prima del tempo");
           tre = await X.treMalus(C, F("Luca"), g, idL, ["Melma da IL PAPPONE", "Bombe da Giulia", "Ghiaccio da Marco"]);
           if (tre && tre.ms != null && tre.ms >= tre.lim) no("Luca coi 3 malus risponde fuori tempo (" + tre.ms + " ms)");
         }
@@ -369,7 +390,7 @@
       no("alla nuova partita non sono tutti in saletta (dentro: " + (vm(C).players || []).map(function (p) { return p.nome; }).join(", ") + ")");
     errori();
     return "voto pari → luce (" + cat1 + "), poi la più votata (" + cat2 + ") · Giulia −500 · Luca coi 3 malus risponde dopo " + (tre ? (tre.ms / 1000).toFixed(1) + " s (prova " + (tre.test / 1000).toFixed(1) + " s)" : "?") +
-      " · già colpito: «" + giaColpito + "» · Ugo dentro con " + ugoMani + " malus · " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ");
+      " · già colpito: «" + giaColpito + "» · Dina vede la ✓ (" + (okDina ? "sì" : "no") + ") e «" + tiriDina + "» · Ugo dentro con " + ugoMani + " malus · " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ");
   } });
 
   COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": 🧪 Prova da solo di IL PAPPONE coi Bot, fino alla classifica", fai: async function () {
@@ -380,7 +401,8 @@
     if (/Prova da solo/.test(T(G))) no("Giulia vede «Prova da solo» (" + A.modiVisti(G).join(" / ") + ")");
     W.spegni("Giulia");
     var w = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: function (x) { x.__QUIZ_TEMPI = TS; } });
-    var xp = 0, conti = 0;
+    var xp = 0, conti = 0, trofeiProva = [];
+    W.__spiaProgressi = function (nome, a) { if (a[1] === ID) trofeiProva.push([nome, a[2]]); };
     var tess = await W.aspetta(function () { return tessera(w); }, 6000); if (!tess) no("IL PAPPONE non ha la tessera del Quiz");
     tess.click();
     if (!await W.aspetta(function () { return W.clicca(w, /Prova da solo/, ".modo-grande"); }, 8000)) no("IL PAPPONE non vede «Prova da solo» (" + A.modiVisti(w).join(" / ") + ")");
@@ -440,6 +462,8 @@
     if (!await W.aspetta(function () { return /Classifica/.test(T(w)); }, 6000)) no("Paky non vede la classifica");
     await W.dorme(800);
     if (xp || conti) no("la prova da solo ha dato XP o statistiche (XP " + xp + ", partite contate " + conti + ")");
+    if (trofeiProva.length) no("la prova da solo ha salvato i trofei (" + JSON.stringify(trofeiProva[0]) + ")");
+    W.__spiaProgressi = null;
     if (w.document.querySelector(".fine-tasti")) no("nella prova ci sono i tasti di fine dell'online");
     var cl = w.__quizH().classifica || [];
     if (cl.length !== 4) no("la classifica ha " + cl.length + " righe, non 4");
@@ -661,5 +685,70 @@
     if (!await W.aspetta(function () { return vm(C).fase === "fine"; }, 40000)) no("la partita non arriva alla classifica");
     errori();
     return "4 chiazze sulle risposte, la domanda libera, bordo e gocce · tocco fermo sulla melma: niente · strofinato il centro: splat e si legge, le altre restano · la giostra e lo schermo che cambia: le chiazze seguono · 2° tocco dove era pulito: risponde giusto (" + msL + " ms) · anche su chi tiene la partita";
+  } });
+  // quiz-b6 🏆 i trofei: niente prima della classifica, una volta, coi numeri giusti, mai per chi guarda
+  COPIONE.aggiungi(ID + "-b6", { nome: NOME + ": 🏆 i trofei salvati solo sulla classifica, una volta, coi numeri giusti", fai: async function () {
+    var salvati = [], statF = {}, C = null;
+    W.__statFinte = function (nome, g) { return g === ID ? (statF[nome] || {}) : {}; };
+    W.__spiaProgressi = function (nome, a) {
+      if (a[1] !== ID) return;
+      salvati.push({ nome: nome, incr: a[2], val: a[4], fase: C ? vm(C).fase : "?" });
+      var s = statF[nome] = statF[nome] || {}; (a[4] || []).forEach(function (kv) { s[kv[0]] = kv[1]; });
+    };
+    try {
+      var r = await X.stanza(["Giulia", "Luca"], 2), P = r.P; C = r.C;
+      await X.comincia(C, P);
+      await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima(2) });
+      var D = F("Dina");
+      if (!await W.aspetta(function () { return scena(D) && D.document.querySelector(".sg-guardo"); }, 8000)) no("Dina che guarda non vede la partita");
+      var idP = chi(C, "Paky").id, idG = chi(C, "Giulia").id, idL = chi(C, "Luca").id;
+      // i numeri attesi, contati dalla prova guardando la partita (mai dal gioco)
+      var att = {}, perCat = {}, colpiti = {};
+      [idP, idG, idL].forEach(function (id) { att[id] = { giuste: 0, a500: 0, tiri: 0, catPerfette: 0, sottoMalus: 0, vittorie: 0 }; });
+      function presto(what) { if (salvati.length) no("i trofei si salvano prima della classifica (" + what + ", " + salvati[0].nome + ")"); }
+      await X.gioca(C, {
+        scegli: function (n, v, g) { if (n === "Luca") return (g + 1) % 4; if (n === "Giulia" && v.nq === 4) return (g + 2) % 4; return g; },
+        domanda: async function (v) {
+          presto("domanda " + v.nq);
+          colpiti = {}; (v.colpi || []).forEach(function (c) { colpiti[c.a] = 1; att[c.da] && att[c.da].tiri++; });
+        },
+        risultato: async function (v) {
+          presto("risultato " + v.nq);
+          if (vm(C).stat || vm(C).pid) no("nella foto ci sono i numeri dei trofei prima della classifica");
+          Object.keys(v.ris.presi).forEach(function (id) {
+            var p = v.ris.presi[id]; if (!(p > 0) || !att[id]) return;
+            att[id].giuste++; if (p === 500) att[id].a500++; if (colpiti[id]) att[id].sottoMalus++;
+            var k = v.giro + "|" + id; perCat[k] = (perCat[k] || 0) + 1; if (perCat[k] === 3) att[id].catPerfette++;
+          });
+          if (v.nq === 1) { tiene(C).__quizMani(idP, ["melma"]); var e = await X.tira(P, "melma", "Giulia"); if (e) no("Paky non tira la melma a Giulia: " + e); }
+        }
+      });
+      (vm(C).classifica || []).forEach(function (c) { if (c.pos === 1 && att[c.id]) att[c.id].vittorie = 1; });
+      if (!await W.aspetta(function () { return ["Paky", "Giulia", "Luca"].every(function (n) { return salvati.some(function (s) { return s.nome === n; }); }); }, 8000))
+        no("sulla classifica non salvano tutti (salvati: " + salvati.map(function (s) { return s.nome; }).join(", ") + ")");
+      await W.dorme(1500);
+      var pid = vm(C).pid; if (!pid) no("nella foto della classifica non c'è il numero della partita");
+      var nomi = { Paky: idP, Giulia: idG, Luca: idL }, riass = [];
+      Object.keys(nomi).forEach(function (n) {
+        var mie = salvati.filter(function (s) { return s.nome === n; });
+        if (mie.length !== 1) return no(n + " salva i trofei " + mie.length + " volte");
+        var s = mie[0], x = {}; (s.incr || []).forEach(function (kv) { x[kv[0]] = kv[1]; });
+        if (s.fase !== "fine") no(n + " salva i trofei con la partita in fase «" + s.fase + "»");
+        if (x.partite !== 1) no(n + ": partite " + x.partite);
+        var a = att[nomi[n]];
+        Object.keys(a).forEach(function (k) { if ((x[k] || 0) !== a[k]) no(n + ": " + k + " salvato " + (x[k] || 0) + ", ma nella partita è " + a[k]); });
+        if (!(s.val || []).some(function (kv) { return kv[0] === "ultimaPartitaTrofei" && kv[1] === pid; })) no(n + " non segna la partita (ultimaPartitaTrofei)");
+        riass.push(n + " " + JSON.stringify(x));
+      });
+      if (salvati.some(function (s) { return s.nome === "Dina"; })) no("Dina che guarda salva i trofei");
+      if (att[idG].sottoMalus !== 1 || att[idP].tiri !== 1) no("la partita della prova non è andata come previsto (Giulia sotto malus " + att[idG].sottoMalus + ", tiri di Paky " + att[idP].tiri + ")");
+      // Giulia ricarica sulla classifica: non salva di nuovo
+      await W.ricarica("Giulia", { hash: "gioco=" + ID + "&stanza=" + C, prima: prima(2) });
+      if (!await W.aspetta(function () { return /Classifica/.test(T(F("Giulia"))); }, 10000)) no("Giulia ricarica e non rivede la classifica («" + T(F("Giulia")).slice(0, 120) + "»)");
+      await W.dorme(2000);
+      var nG = salvati.filter(function (s) { return s.nome === "Giulia"; }).length; if (nG !== 1) no("Giulia ricarica e salva i trofei di nuovo (" + nG + " volte)");
+      errori();
+      return "niente prima della classifica · " + riass.join(" · ") + " · Dina niente · Giulia ricarica: niente di nuovo";
+    } finally { W.__spiaProgressi = null; W.__statFinte = null; }
   } });
 })();

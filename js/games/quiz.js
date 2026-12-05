@@ -30,7 +30,7 @@
   var NOMI_L = { corta: "Corta", normale: "Normale", lunga: "Lunga" };
   // i tempi in ms (le prove li accorciano con window.__QUIZ_TEMPI sul telefono di chi tiene la partita)
   //   fermo = i secondi in cui la domanda vale 500 (il tempo di leggere), scende = poi da 500 a 0; F = con la Fretta
-  var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 5000, arg1: 3200, fermo: 6000, scende: 12000, fermoF: 3000, scendeF: 6000,
+  var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 5000, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 6000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026)
     grazia: 1200, ris: 6500, ris3: 4500, fumo: 2000 };
   function tempi() { var o = {}, x = window.__QUIZ_TEMPI || {}; Object.keys(T_BASE).forEach(function (k) { o[k] = x[k] != null ? +x[k] : T_BASE[k]; }); return o; }
   var MALUS = {
@@ -201,6 +201,7 @@
         pieni: pieni, tipiIn: tipiIn, puo: puoTirare(), mano: MANO_L[H.lung] || 4,
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
         guarda: H.guarda,
+        stat: H.fase === "fine" ? H.statFine : null, pid: H.fase === "fine" ? H.pid : null,
         prossimi: H.prossimi.map(function (x) { return { id: x.id, nome: x.nome }; }) };
     }
     // un messaggio per un telefono solo (i malus in mano, un avviso): inviaVeloce con "to", così non resta in stanza
@@ -315,6 +316,7 @@
       H.players.forEach(function (p) { p.punti = 0; p.giuste = 0; });
       H.usate = []; H.offerte = []; H.cat = null; H.luce = null; H.opz = []; H.voti = {};
       H.qui = []; H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null; H.risp = {};
+      H.stat = {}; H.gCat = {}; H.statFine = null; H.pid = (H.codice || "q") + "-" + H.partita + "-" + Date.now().toString(36);   // 🏆 i numeri dei trofei
       presenti().forEach(function (p) { daiMano(p.id); });   // 4 malus a testa (3 nella Corta), a caso e diversi, per tutta la partita
       nuovoGiro();
     }
@@ -323,6 +325,7 @@
       H.giro++; H.nd = 0;
       entrano(true);
       H.colpitiCat = {};   // ognuno può colpire di nuovo tutti
+      H.gCat = {};         // (le giuste della categoria, per «3 su 3»)
       votazione();
     }
     // le 3 categorie: mai una già giocata in questa partita, e meglio una mai proposta prima (cambiano ogni volta)
@@ -412,6 +415,7 @@
         else { (H.mani[c.da] = H.mani[c.da] || []).push(c.m); rimandati[c.da] = 1; }
       });
       H.colpiOra = ok; H.colpi = []; H.tirato = {};
+      ok.forEach(function (c) { piu(c.da, "tiri", 1); });   // 🏆 un malus conta quando arriva davvero
       H.risp = {}; H.ris = null; H.avvio = Date.now(); H.passo = "domanda";
       H.scadenza = H.avvio + limDi(TM, false);
       bd();
@@ -440,9 +444,15 @@
         var r = H.risp[p.id]; if (!r) return;
         sc[p.id] = r.i;
         var v = valore(r.ms, TM, haFretta(p.id));
-        if (r.i === H.dom.g) { pr[p.id] = v; p.punti += v; p.giuste = (p.giuste || 0) + 1; }
+        if (r.i === H.dom.g) {
+          pr[p.id] = v; p.punti += v; p.giuste = (p.giuste || 0) + 1;
+          piu(p.id, "giuste", 1); if (v === PUNTI) piu(p.id, "a500", 1);   // 🏆
+          if (H.colpiOra.some(function (c) { return c.a === p.id; })) piu(p.id, "sottoMalus", 1);
+          H.gCat = H.gCat || {}; H.gCat[p.id] = (H.gCat[p.id] || 0) + 1;
+        }
         else { pr[p.id] = v ? -v : 0; p.punti -= v; }
       });
+      if (H.nd === DOM_GIRO) Object.keys(H.gCat || {}).forEach(function (id) { if (H.gCat[id] >= DOM_GIRO) piu(id, "catPerfette", 1); });
       H.ris = { g: H.dom.g, scelte: sc, presi: pr };
       memSegna(H.dom.k);
       H.passo = "risultato";
@@ -483,9 +493,22 @@
       if (H.fase !== "gioco") return;
       ferma();
       H.classifica = classificaDa(H.players);
+      H.statFine = prova ? null : statDellaFine();
       H.fase = "fine"; bd();
       if (prova) return;   // 🧪 la prova da solo non conta: niente classifica della serata, XP né trofei
       if (t.risultato) t.risultato(H.classifica.map(function (r) { return { nome: r.nome, pos: r.pos }; }));
+    }
+    // 🏆 i numeri dei trofei, contati da chi tiene la partita; nella foto SOLO a fine partita (ognuno salva i suoi sulla classifica)
+    function piu(id, k, n) { if (!n || !id) return; H.stat = H.stat || {}; var s = H.stat[id] = H.stat[id] || {}; s[k] = (s[k] || 0) + n; }
+    function statDellaFine() {
+      if (H.players.length < MIN) return null;
+      var out = {};
+      H.classifica.forEach(function (c) {
+        var s = H.stat && H.stat[c.id] || {};
+        out[c.id] = { giuste: s.giuste || 0, a500: s.a500 || 0, tiri: s.tiri || 0, catPerfette: s.catPerfette || 0, sottoMalus: s.sottoMalus || 0,
+          vittorie: c.pos === 1 && H.players.length >= 3 ? 1 : 0 };   // (vincere in due non conta)
+      });
+      return out;
     }
     function nuova() {
       if (H.fase !== "fine") return;
@@ -668,13 +691,14 @@
   // ----- i punteggi in alto: nome, punti, ✓ chi ha votato o risposto, i malus ricevuti in questa domanda -----
   function chips(ui, vm, cb) {
     ui.punti.classList.toggle("tanti", vm.players.length > 6);
+    ui.punti.classList.toggle("guardo", !!ui.guardo);   // 👀 chi guarda vede la ✓ di chi ha già risposto (mai cosa: le risposte solo al risultato)
     var kc = vm.dom ? vm.dom.k : "";
     var fatti = vm.passo === "domanda" ? (vm.risposto || []) : vm.passo === "voto" ? Object.keys(vm.voti || {}) : [];
     vm.players.forEach(function (p) {
       var c = ui.chip[p.id];
       if (!c) {
-        c = ui.chip[p.id] = { box: ui.el("div", { class: "quiz-chip" }), mal: ui.el("span", { class: "mal" }), nome: ui.el("span", { class: "nm" }), pt: ui.el("b"), bolla: ui.el("span", { class: "quiz-bolla" }), km: null, kb: null };
-        c.box.appendChild(c.mal); c.box.appendChild(c.nome); c.box.appendChild(c.pt); c.box.appendChild(c.bolla);
+        c = ui.chip[p.id] = { box: ui.el("div", { class: "quiz-chip" }), mal: ui.el("span", { class: "mal" }), ok: ui.el("i", { class: "ok", text: "✓" }), nome: ui.el("span", { class: "nm" }), pt: ui.el("b"), bolla: ui.el("span", { class: "quiz-bolla" }), km: null, kb: null };
+        c.box.appendChild(c.ok); c.box.appendChild(c.mal); c.box.appendChild(c.nome); c.box.appendChild(c.pt); c.box.appendChild(c.bolla);
         ui.punti.appendChild(c.box);
       }
       var nm = (p.forse ? "📶 " : "") + p.nome;
@@ -859,6 +883,12 @@
         v.colpi.appendChild(ui.el("span", { class: "quiz-colpo" }, [ico(ui.el, MALUS[c.m].f, MALUS[c.m].e), ui.el("span", { text: MALUS[c.m].nome + " da " + nomeIn(vm, c.da, cb.myId) })]));
       });
       v.colpi.classList.toggle("on", miei.length > 0);
+      // 👀 (5 dic 2026, il Cervello) chi guarda vede anche il gioco dei malus: chi li ha tirati a chi, per 2,6 s sopra i punteggi
+      if (ui.guardo && vm.passo === "domanda" && (vm.colpi || []).length) {
+        avviso(null, (vm.colpi || []).map(function (c) {
+          return ui.el("span", { class: "quiz-tiro" }, [ico(ui.el, MALUS[c.m].f, MALUS[c.m].e), ui.el("span", { text: nomeIn(vm, c.da, null) + " → " + nomeIn(vm, c.a, null) })]);
+        }));
+      }
       if (miei.length) {
         // (chi e cosa lo dicono già le etichette sopra la domanda: qui solo il colpo; niente emoji del telefono, 🪞 sui telefoni vecchi non c'è)
         avviso(miei.length === 1 ? "💥 Ti hanno colpito!" : "💥 Ti hanno colpito " + miei.length + " volte!");
@@ -1337,10 +1367,10 @@
     return row;
   }
 
-  function avviso(testo) {
-    if (!UI || !testo) return;
+  function avviso(testo, nodi) {   // (nodi: al posto del testo, pezzi coi disegni dei malus)
+    if (!UI || !(testo || nodi && nodi.length)) return;
     vuota(UI.avviso);
-    var s = UI.el("span", { class: "su", text: testo }); UI.avviso.appendChild(s);
+    var s = UI.el("span", nodi ? { class: "su tiri" } : { class: "su", text: testo }, nodi || undefined); UI.avviso.appendChild(s);
   }
   function suona(tipo) {
     try {
@@ -1373,8 +1403,23 @@
   function vibra(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 
   function medaglie(posti) { return posti.map(function (p) { return ["🥇", "🥈", "🥉"][p - 1] || p + "°"; }); }
+  // 🏆 i trofei (js/cuore/trofei.js, gioco «quiz»): ognuno salva i SUOI numeri sulla classifica, una volta sola (anche se ricarica);
+  //    mai nella prova da solo (lì i numeri non ci sono), mai per chi guarda, solo col profilo
+  var trofeiSalvati = {};
+  function salvaTrofei(t, pid, x) {
+    if (!pid || !x || trofeiSalvati[pid]) return;
+    trofeiSalvati[pid] = true;
+    if ((t.linkParams && (t.linkParams.prova || t.linkParams.guarda)) || t.guarda || (t.impostazioni && t.impostazioni.modo === "prova")) return;
+    if (!(window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo && SGNube.profilo() && SGNube.salvaProgressi)) return;
+    var s0 = SGNube.statGioco ? (SGNube.statGioco(ID) || {}) : {};
+    if (s0.ultimaPartitaTrofei === pid) return;
+    var incr = [["partite", 1]];
+    ["giuste", "a500", "tiri", "catPerfette", "sottoMalus", "vittorie"].forEach(function (k) { if (x[k] > 0) incr.push([k, x[k]]); });
+    try { SGNube.salvaProgressi(null, ID, incr, [], [["ultimaPartitaTrofei", pid]]); } catch (e) {}
+  }
   function finale(t, vm, cb) {
     stile();
+    if (!cb.prova && vm.stat && vm.stat[cb.myId]) salvaTrofei(t, vm.pid, vm.stat[cb.myId]);
     var s = t.schermata({ icona: "🏆", titolo: "Classifica finale" }); s.classList.add("quiz-fine");
     var targa = !!t.guarda && !t.eliminazione, cl = vm.classifica || [], fac = targa ? null : t.faccine();
     if (targa) s.classList.add("quiz-fine-targa");
@@ -1440,6 +1485,7 @@
       ".quiz-chip b{color:#ffc247;font-weight:900}.quiz-chip b.neg{color:#ff8fa3}",
       ".quiz-chip.fatto{border-color:#3ee0a8;background:rgba(62,224,168,.15)}",
       ".quiz-chip.colpito{box-shadow:0 0 0 1.5px rgba(255,92,122,.75)}",
+      ".quiz-chip .ok{display:none;font-style:normal;font-weight:900;color:#3ee0a8}.quiz-punti.guardo .quiz-chip.fatto .ok{display:inline}",
       ".quiz-chip.via{opacity:.4}",
       ".quiz-chip .mal{display:flex;gap:1px}.quiz-chip .mal:empty{display:none}.quiz-chip .mal img,.quiz-chip .mal .quiz-emo{width:16px;height:16px;font-size:14px}",
       // (5 dic 2026: il «+500 / −380» sta SOPRA il numero dei punti, dentro il riquadro, poi svanisce e lascia il totale nuovo;
@@ -1548,8 +1594,9 @@
       ".quiz-vnota{font-size:.88rem;font-weight:700;color:#cdd1e6;text-align:center;line-height:1.3}.quiz-vnota.ok{color:#3ee0a8}.quiz-vnota.piccola{font-size:.76rem;color:#a6acc8}",
       // l'avviso: sopra a tutto, non sposta niente
       ".quiz-avviso{position:absolute;left:14px;right:14px;top:calc(52px + env(safe-area-inset-top));z-index:12;display:flex;justify-content:center;pointer-events:none}",
-      ".quiz-avviso span{background:rgba(21,26,46,.97);border:1.5px solid rgba(255,194,71,.65);border-radius:14px;padding:8px 14px;font-weight:900;font-size:.95rem;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0}",
-      ".quiz-avviso span.su{animation:quizAvviso 2.6s ease forwards}",
+      ".quiz-avviso>span{background:rgba(21,26,46,.97);border:1.5px solid rgba(255,194,71,.65);border-radius:14px;padding:8px 14px;font-weight:900;font-size:.95rem;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0}",
+      ".quiz-avviso>span.su{animation:quizAvviso 2.6s ease forwards}",
+      ".quiz-avviso>span.tiri{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;border-color:rgba(255,92,122,.7)}.quiz-tiro{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.quiz-tiro img,.quiz-tiro .quiz-emo{width:18px;height:18px;font-size:15px}",
       "@keyframes quizAvviso{0%{opacity:0;transform:translateY(-6px) scale(.94)}10%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}",
       ".quiz-vattesa{justify-content:center;gap:10px}.quiz-big{font-size:4rem}.quiz-conto{margin:0;font-weight:800;opacity:.85}",
       ".quiz-scena>.sl-faccine{align-self:center;flex:none}",
@@ -1581,7 +1628,7 @@
     riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " malus a testa"; },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>.",
-      "Rispondete <b>tutti insieme</b>, un tocco solo. La domanda vale <b>500</b> per i primi secondi, poi scende fino a 0.",
+      "Rispondete <b>tutti insieme</b>, un tocco solo. La domanda vale <b>500</b> per i primi <b>4 secondi</b>, poi scende fino a 0.",
       "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti.",
       "Hai <b>4 malus</b> per tutta la partita: tirali prima della domanda, quando esce la categoria o al risultato. Uno a domanda.",
       "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🌀 Giostra · 🐛 Tarlo · 🪞 Specchio · ⏱️ Fretta. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria."

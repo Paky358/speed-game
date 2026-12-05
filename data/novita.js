@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 529,
+    data: "5 dicembre 2026",
+    titolo: "Tutti d'Accordo: le torri del gregge",
+    descrizione: [
+      "✍️ Mentre si scrive la domanda è grande e sotto ci sono i gettoni di tutti: la ✓ su chi ha già risposto, i tre puntini su chi ci sta ancora pensando.",
+      "🗼 Ogni risposta data da almeno due persone diventa una torre di gettoni: più è alta, più punti vale. Sopra ogni torre «+3 a testa», sulla più alta la 👑.",
+      "🥁 Nella rivelazione una risposta nuova va prima nella fila «Da soli» in basso: quando arriva la seconda uguale i due gettoni volano su e nasce la torre. Avrà un compagno?",
+      "🔗 Due risposte sono la stessa cosa? Tocca la base delle torri o i nomi nella fila e si uniscono; ✂️ le separa.",
+      "📱 Tutto sta nello schermo anche in 10, senza mai scorrere."
+    ]
+  },
+  {
     v: 528,
     data: "4 dicembre 2026",
     titolo: "La pagina del gioco si apre senza lampi",

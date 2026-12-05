@@ -5,7 +5,7 @@ Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si s
 
 - Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
   fatte da `D:/SG-stima-prove/domande/fai-dati.js` (non si cambiano a mano). Le prove: `.agents/skills/prova-nel-browser/stima/prove.js`
-  (`stima-b1,stima-b2,stima-b3,stima-b4`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--video]`.
+  (`stima-b1` … `stima-b6`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--mis 360x780,360x640,412x915] [--video]`.
 
 ## Come si gioca (4 dic 2026, chiesto dal proprietario tramite il Cervello: «costruisci direttamente»)
 1. **La stima segreta**: tutti la domanda, ognuno dà il suo NUMERO in segreto (45 s online; sullo stesso telefono ci si passa il telefono).
@@ -22,7 +22,7 @@ Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si s
    lo stesso posto). **L'ultima domanda vale doppio** (×2 in alto).
 6. 5, 7 (di partenza) o 10 domande; con le domande sul gruppo 1 su 7 (2 da 7 giocatori, 3 da 10: `quanteGruppo`), mai l'ultima.
 
-## Il numero (4 dic 2026; misurato coi video in D:/SG-stima-prove/video, foglio 5)
+## Il numero (4 dic 2026; misurato coi video in D:/SG-stima-prove/video, foglio 5) — fino al 5 dic 2026: ora c'è la colonna, vedi in fondo
 La freccia sulla scala che va da 1 a 10.000.000 (`creaInput`): si trascina, si ferma sulla 2ª cifra che conta; **fermi un attimo
 (0,26 s) la scala si ingrandisce** (lente ×10, poi ×100: `LENTI`), dove i segni sono larghi la 3ª cifra; **‹ ›** muovono la 3ª cifra
 (tenute premute corrono sempre più in fretta, come i tasti della Linea del tempo). La 3ª cifra è lampone nel numero. Per le percentuali
@@ -75,3 +75,42 @@ Partite intere fotografate (in 3, 4 e 8, con una domanda sul gruppo; chi guarda 
 - sulla scala del numero l'«1» in fondo finiva sulla scritta «Trascina sulla scala…»: la scala finisce 9 px più su (`YB`).
 Prova nuova **stima-b5** (online in 3 + Dina che guarda + Ugo che arriva a metà; Philae, una domanda sul gruppo, i Mondiali);
 stima-b1 aggiornata (la scritta di chi arriva tardi).
+
+## La colonna (5 dic 2026, chat «🎯 La colonna di Indovina il Numero», chiesta dal Cervello; NON per tutti: il gioco resta nascosto)
+Il proprietario ha scelto la proposta A sui fogli (D:/SG-stima-prove/grafica/fogli): «mi piace A la colonna, senza le figure di C,
+facciamo solo una colonna. E che comunque sia bella, soddisfacente da riempire… vibrazioni quando la fai salire e la fai scendere, un
+suono carino che ti dia soddisfazione». Al posto della freccia sulla scala e della lente (`creaInput`, tolto):
+- **La scala di ogni domanda** (`scalaDi`): da 1 al numero più ASSURDO che una persona potrebbe dire per quella domanda: il campo `m` dei
+  dati, scritto da `fai-dati.js` (scelto col seme tra metà, lo stesso e il doppio del massimo di buon senso di
+  D:/SG-stima-prove/grafica/massimi-303.md, sempre un numero tondo e almeno 1,25 volte la risposta). La curva è UNA per tutte le domande
+  (`NODI`, da D:/SG-stima-prove/grafica/curva-finale.json) e dipende solo dal massimo, mai dalla risposta: su tutte le domande la risposta
+  cade a ogni altezza (dal 10 al 90%), quindi la colonna non dice dov'è. Il massimo viaggia nella foto (`vm.q.mx`): tutti i telefoni hanno la
+  stessa scala di chi tiene la partita. Le domande su di noi: la colonna da 0 a 100% (lineare). Una domanda senza `m`: la scala di prima.
+- **Le tacche** (`taccheDi`): solo dalla scala; le scritte 1, il massimo, poi i numeri tondi che ci stanno (mai due a meno di 2,2 volte la
+  loro altezza), le tacche piccole a 9 px almeno. Forti (il colpo pieno): 1, 10, 100, 1.000… e il massimo; nelle percentuali le decine.
+- **Il dito** (`creaColonna`): conta solo l'altezza; la colonna si riempie di lampone fin lì e accanto c'è il numero grande alla stessa
+  altezza (la 3ª cifra accesa); 3 cifre dove un passo della 3ª è largo almeno 4 px, se no 2. **Fermo un attimo** (0,26 s) arriva «🔍
+  Precisione» (solo dove la 3ª cifra è stretta): il dito sposta la 3ª cifra, un passo ogni 10 px (`PX_FINE`). **‹ ›** spostano la 3ª cifra
+  (1% nelle percentuali), tenute premute corrono; dal tocco vuoto partono da 1 (o da 50%), mai dal mezzo della scala.
+- **La soddisfazione** (`tacca`, `scatto`, `toc`): un tic di vibrazione a ogni tacca passata, su e giù, MAI due a meno di 70 ms
+  (`VIB_MS`): leggero 8 ms, pieno 24 ms sulle tacche forti (se arriva troppo presto si rimanda, non si perde); il suono a scatti come un
+  cricchetto (al massimo uno ogni 38 ms), più acuto più è alta la colonna; quando si lascia il «toc». Niente quando il dito si appoggia
+  soltanto; al primo tocco di ‹ › vibra solo il tasto (il cuore). **Su iPhone il browser non vibra: lì c'è solo il suono.**
+- **Le fiche e la rivelazione** (`creaLinea`): la stessa colonna stretta con la scala della domanda; ogni stima è un puntino alla sua altezza
+  vera, la sua riga accanto (spostata solo quanto serve perché non si tocchino: `sistema`, col filo). Il numero vero RIEMPIE la colonna
+  d'azzurro (5,6 s), col cricchetto piano mentre sale; la scritta della scala vicina al numero sparisce (prima sbucava dietro); i puntini
+  sotto il pieno si accendono (nelle domande su di noi solo quelli di chi vince, alla fine: vince chi è più vicino alla media, sopra o sotto).
+- **Le scelte C e D** (5 dic 2026, decise dal Cervello sulla caccia ai difetti): C, sulle righe il nome sta SOTTO il numero, sempre intero
+  (le righe un po' più alte: fino a 46 px; si rimpicciolisce un poco e, con tanti nomi sulla stessa stima, va su due righe: `adattaRighe`);
+  il numero non finisce mai sotto le fiche (prima si accavallano le fiche, poi si stringe). D, mentre il numero o la media sale sotto non resta
+  uno spazio vuoto: la colonna prende tutta l'altezza (uguale per ogni esito: il riquadro nascosto di prima è chiuso) e quando si ferma
+  arriva il riquadro dei punti e la colonna si accorcia in 0,3 s.
+- **La copertina** (5 dic 2026): quella di Gemini fatta dal proprietario col testo della colonna, coi numeri sui cartellini scritti col
+  carattere dell'app e la finestra spostata perché la colonna non tocchi la pillola della categoria (D:/SG-copertine/stima, `numeri.js`,
+  LEGGIMI di D:/SG-copertine): `carte/giochi/stima.jpg`.
+- Corretto per strada: dalla 2ª domanda le righe delle fiche non si toccavano più su un telefono vero (`bloccato` restava sulla
+  schermata: le prove non se ne accorgevano perché `.click()` passa lo stesso).
+Prova nuova **stima-b6** (la colonna: scala della domanda anche nella foto, tacche forti, il dito zitto, vibrazioni mai a meno di 60 ms e
+forti sui tondi, il suono che sale e scende, il «toc», la precisione, ‹ ›, la domanda su di noi 0-100%, la rivelazione, e su tutte le
+domande il massimo e dove cade la risposta); stima-b5 controlla le righe accanto alla colonna e la scritta «Trascina su e giù».
+Foto prima/dopo (online in 4 + chi guarda, 360x780, 360x640, 412x915): D:/SG-stima-prove/colonna (`prima/`, `dopo/`, i fogli prima-dopo).

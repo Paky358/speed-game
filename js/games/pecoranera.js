@@ -592,7 +592,7 @@
     stile();
     var el = t.el, s = t.schermata({}); s.classList.add("pn-piena");
     var ui = { t: t, s: s, cb: cb, info: el("div", { class: "pn-info" }), chips: el("div", { class: "pn-chips" }), corpo: el("div", { class: "pn-corpo" }),
-      chip: {}, kCorpo: null, fase: null, sel: null, timer: [] };
+      chip: {}, kCorpo: null, fase: null, sel: null, timer: [], oss: [] };
     var esci = el("button", { class: "pn-esci", "aria-label": "Esci", text: "‹", onclick: cb.onEsci });
     ui.targa = !!t.guarda && !t.eliminazione;
     s._contenuto.appendChild(el("div", { class: "pn-scena" + (ui.targa ? " pn-con-targa" : "") }, [el("div", { class: "pn-barra" }, [esci, ui.info]), ui.chips, ui.corpo]));
@@ -600,7 +600,7 @@
     return ui;
   }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
-  function fermaTimer(ui) { ui.timer.forEach(function (x) { clearTimeout(x); clearInterval(x); }); ui.timer = []; }
+  function fermaTimer(ui) { ui.timer.forEach(function (x) { clearTimeout(x); clearInterval(x); }); ui.timer = []; (ui.oss || []).forEach(function (o) { try { o.disconnect(); } catch (e) {} }); ui.oss = []; }
   function aggiorna(ui, vm, cb) {
     var io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
     ui.guardo = !cb.locale && (!io || io.via);
@@ -684,8 +684,10 @@
       ui.corpo.appendChild(el("p", { class: "pn-pari", text: "⚔️ Pari a " + vm.pari.punti + ": " + elenco(nomi) + ". Un'altra domanda!" }));
     }
     var zona = el("div", { class: "pn-zona" }), stato = el("p", { class: "pn-stato" }), conto = el("div", { class: "pn-tempo" });
-    ui.corpo.appendChild(zona); ui.corpo.appendChild(stato);
+    ui.corpo.appendChild(zona);
     if (!cb.locale) ui.corpo.appendChild(conto);
+    ui.corpo.appendChild(stato);
+    var gente = genteScrivi(ui, cb); ui.corpo.appendChild(gente.box);
     var gioco = cb.locale ? !!cb.myId : !ui.guardo && !ui.aspetto;
     var modifica = false, kz = null, mieT = 0, rimandata = false, orologio = null;
     function mia() { return cb.mia && cb.mia.k === vm.k && (cb.mia.id == null || cb.mia.id === cb.myId) ? cb.mia.testo : null; }
@@ -723,6 +725,7 @@
     function agg(v) {
       vm = v;
       zonaAgg();
+      gente.agg(v);
       var sc = v.scritto || {}, chi = v.players.filter(function (p) { return !p.via; }), fatti = chi.filter(function (p) { return sc[p.id]; }).length;
       setTx(stato, cb.locale ? !cb.myId ? "" : "✍️ Scrive " + nomeDi(v, cb.myId, cb) + " · gli altri non guardano!" : gioco ? (mia() ? "Hanno scritto in " + fatti + " su " + chi.length + "…" : "Scrivi la risposta che daranno gli altri") : "Hanno scritto in " + fatti + " su " + chi.length);
       if (!cb.locale && gioco && mia()) {
@@ -738,68 +741,195 @@
     return { agg: agg };
   };
 
-  // le carte dei gruppi: una griglia che riempie lo spazio, mai da scorrere. Se le carte non ci stanno si stringono da sole
-  // (via i nomi, poi via anche le faccine)
-  function griglia(ui, n) {
-    var g = ui.t.el("div", { class: "pn-griglia" }), col = n <= 3 ? 1 : 2, righe = Math.max(1, Math.ceil(n / col));
-    g.style.gridTemplateColumns = "repeat(" + col + ",minmax(0,1fr))";
-    g.style.gridTemplateRows = "repeat(" + righe + ",minmax(0,1fr))";
-    g.style.setProperty("--pn-gf", righe >= 5 ? ".74" : righe >= 4 ? ".84" : righe >= 3 ? ".92" : "1");
-    if (righe >= 4) g.classList.add("fitta");
+  // =========================================================
+  //  ✍️ mentre si scrive: i gettoni grandi di tutti, ✓ su chi ha risposto, «• • •» su chi ci pensa
+  // =========================================================
+  function osserva(ui, nodo, fn) {
+    var q = false;
+    function via() { if (q) return; q = true; requestAnimationFrame(function () { q = false; if (document.body.contains(nodo)) fn(); }); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(via); ro.observe(nodo); ui.oss.push(ro); }
+    else { window.addEventListener("resize", via); ui.oss.push({ disconnect: function () { window.removeEventListener("resize", via); } }); }
+    return via;
+  }
+  function genteScrivi(ui, cb) {
+    var el = ui.t.el, G = { box: el("div", { class: "pn-gente" }), g: el("div", { class: "pn-gente-g" }), it: {}, kk: null };
+    G.box.appendChild(G.g);
+    G.misura = function () {
+      var W = G.box.clientWidth, H = G.box.clientHeight, n = G.g.children.length, best = 0, bc = 1;
+      if (!n || !W) return;
+      for (var c = 1; c <= 5; c++) {
+        var r = Math.ceil(n / c), s = Math.min(76, (W - 10 * (c - 1)) / c * 0.78, ((H - 6 * (r - 1)) / r - 22) / 1.26);   // (sotto il gettone: nome, puntini, la ✓ che sporge)
+        if (s > best + 0.5) { best = s; bc = c; }
+      }
+      G.box.classList.toggle("via", best < 26);
+      G.g.style.gridTemplateColumns = "repeat(" + bc + ",minmax(0,1fr))";
+      G.box.style.setProperty("--gs", Math.floor(Math.max(26, best)) + "px");
+    };
+    var rimisura = osserva(ui, G.box, G.misura);
+    G.agg = function (vm) {
+      var sc = vm.scritto || {}, chi = vm.players.filter(function (p) { return !p.via; });
+      var kk = chi.map(function (p) { return p.id + "|" + nomeDi(vm, p.id, cb) + "|" + JSON.stringify(p.omino || p.nome); }).join(",");
+      if (kk !== G.kk) {
+        G.kk = kk; svuota(G.g); var nuovi = {};
+        chi.forEach(function (p) {
+          var x = G.it[p.id] || el("div", { class: "pn-gi" }, [el("span", { class: "pn-gif" }), el("span", { class: "pn-gin" }), el("i", { class: "pn-gid" })]);
+          x.children[0].innerHTML = figura(p); setTx(x.children[1], nomeDi(vm, p.id, cb));
+          nuovi[p.id] = x; G.g.appendChild(x);
+        });
+        G.it = nuovi; rimisura();
+      }
+      chi.forEach(function (p) {
+        var x = G.it[p.id], f = !!sc[p.id];
+        if (x.classList.contains("fatto") !== f) { x.classList.toggle("fatto", f); if (f) { x.classList.remove("ok"); void x.offsetWidth; x.classList.add("ok"); } }
+        x.classList.toggle("tu", p.id === cb.myId && !cb.locale);
+      });
+    };
+    return G;
+  }
+
+  // =========================================================
+  //  🗼 LE TORRI: ogni risposta data da almeno 2 persone è una torre di gettoni (alta quanto vale);
+  //  chi è da solo sta nella fila «Da soli» in basso. Niente si scorre mai: i gettoni si rimpiccioliscono.
+  //  Nella rivelazione una risposta nuova va prima nella fila; quando arriva la seconda uguale i due gettoni volano su
+  //  insieme e nasce la torre. La disposizione dipende SOLO da quello che è già stato svelato.
+  // =========================================================
+  function gettone(ui, vm, cb, id) {
+    var p = null; vm.players.forEach(function (x) { if (x.id === id) p = x; });
+    var g = ui.t.el("div", { class: "pn-tg" + (id === cb.myId && !cb.locale ? " tu" : "") }, [
+      ui.t.el("span", { class: "pn-tgf", html: p ? figura(p) : "" }), ui.t.el("span", { class: "pn-tgn", text: nomeDi(vm, id, cb) })]);
+    g.__id = id;
     return g;
   }
-  function adatta(g) {
-    function troppo() { return [].some.call(g.children, function (c) { return c.offsetParent && c.scrollHeight > c.clientHeight + 1; }); }
-    requestAnimationFrame(function () {
-      if (!g.offsetParent) return;
-      if (troppo()) g.classList.add("fitta");
-      if (troppo()) g.classList.add("fittissima");
-    });
+  function palco(ui, vm, cb, gruppi) {
+    var el = ui.t.el;
+    var P = { torri: el("div", { class: "pn-torri" }), soli: el("div", { class: "pn-soli" }), lista: el("div", { class: "pn-soli-l" }),
+      vuoto: el("div", { class: "pn-torri-vuoto", text: "🐑 Due risposte uguali fanno una torre" }), T: [], S: [], gruppi: gruppi };
+    P.st = el("div", { class: "pn-soli-t", text: gruppi ? "Da soli · 0 punti" : "Da soli" });
+    P.soli.appendChild(P.st); P.soli.appendChild(P.lista);
+    P.torri.appendChild(P.vuoto);
+    P.box = el("div", { class: "pn-palco" + (gruppi ? " gruppi" : "") }, [P.torri, P.soli]);
+    // le misure: gettoni il più grandi possibile, colonne nella torre solo se servono; i nomi mai tagliati
+    P.misura = function () {
+      var box = P.torri, k = P.T.length;
+      P.vuoto.style.display = k || gruppi ? "none" : "";
+      P.soli.classList.toggle("vuota", !P.S.length);
+      P.box.classList.toggle("senza-torri", !k && gruppi); P.lista.classList.toggle("uno", P.S.length <= 3);
+      if (!k) {
+        // senza torri la fila prende tutto lo spazio: se non ci sta si stringe (mai sopra il tasto, mai da scorrere)
+        P.lista.classList.remove("fitta", "fittissima");
+        if (gruppi && P.soli.scrollHeight > P.soli.clientHeight + 1) P.lista.classList.add("fitta");
+        if (gruppi && P.soli.scrollHeight > P.soli.clientHeight + 1) P.lista.classList.add("fittissima");
+        return;
+      }
+      var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+      var gap = k > 3 ? 6 : 10, tw = Math.min(220, (W - gap * (k - 1)) / k), hmax = 0;
+      P.T.forEach(function (t) { hmax = Math.max(hmax, t.ids.length); });
+      box.style.setProperty("--tw", tw + "px"); box.style.setProperty("--tgap", gap + "px"); box.classList.toggle("stretta", tw < 100);
+      var bf = Math.max(11, Math.min(19, tw * 0.17)); box.style.setProperty("--bf", bf + "px");
+      // la risposta sulla base: la parola più lunga ci deve stare intera (mai spezzata a metà)
+      P.T.forEach(function (t) {
+        var g = t.base.querySelector(".pn-gt"); if (!g) return;
+        var lunga = 0; String(g.textContent).split(/\s+/).forEach(function (w) { lunga = Math.max(lunga, w.length); });
+        var f = Math.min(bf, (tw - 10) / Math.max(1, lunga * 0.62));
+        g.style.fontSize = f < bf ? Math.max(9, f) + "px" : "";
+      });
+      var baseH = 0, cimaH = 0;
+      P.T.forEach(function (t) { baseH = Math.max(baseH, t.base.offsetHeight); cimaH = Math.max(cimaH, t.cima.offsetHeight); });
+      var libero = H - baseH - cimaH - 8, best = { s: 0, c: 1 };
+      for (var c = 1; c <= 4; c++) {
+        var r = Math.ceil(hmax / c), cw = (tw - 4 * (c - 1)) / c, s = Math.min(84, cw * 0.86);
+        while (s > 14 && r * (s + Math.max(9, Math.min(14, s * 0.22)) * 1.3 + 4) > libero) s--;
+        if (c === 1 && s >= 40) { best = { s: s, c: 1, cw: cw }; break; }   // una colonna sola finché i gettoni restano grandi: è una torre
+        if (s > best.s * 1.15) best = { s: s, c: c, cw: cw };   // una colonna in più solo se i gettoni crescono davvero
+      }
+      var nf = Math.max(9, Math.min(14, best.s * 0.22));
+      box.style.setProperty("--s", Math.floor(best.s) + "px"); box.style.setProperty("--cw", Math.floor(best.cw) + "px"); box.style.setProperty("--nf", nf + "px");
+      // un nome più largo della sua colonna si rimpicciolisce, e se non basta va a capo: mai «…»
+      [].forEach.call(box.querySelectorAll(".pn-tgn"), function (n) {
+        n.style.fontSize = ""; n.style.whiteSpace = "";
+        var w = n.scrollWidth, cw = best.cw + 2;
+        if (w > cw) { n.style.fontSize = Math.max(8, nf * cw / w) + "px"; if (n.scrollWidth > cw) n.style.whiteSpace = "normal"; }
+      });
+    };
+    P.rimisura = osserva(ui, P.box, P.misura);
+    // la base della torre (o la pastiglia della fila): la risposta, le altre scritte uguali, chi l'ha unita
+    P.base = function (m, mia) {
+      var b = el("div", { class: "pn-g gregge pn-base" + (mia ? " mia" : "") }, [el("div", { class: "pn-gt", text: m.t }),
+        m.alt && m.alt.length ? el("div", { class: "pn-ga", text: "= " + m.alt.join(" = ") }) : null].filter(Boolean));
+      return b;
+    };
+    P.torre = function (m, ids, alla) {
+      var t = { ids: ids.slice(), m: m, pila: el("div", { class: "pn-pila" }), cor: el("span", { class: "pn-cor" }), pt: el("b", { class: "pn-tp" }) };
+      t.cima = el("div", { class: "pn-cima" }, [t.cor, t.pt]);
+      t.base = P.base(m, ids.indexOf(cb.myId) >= 0 && !cb.locale);
+      ids.forEach(function (id) { t.pila.appendChild(gettone(ui, vm, cb, id)); });
+      t.el = el("div", { class: "pn-torre" }, [t.cima, t.pila, t.base]);
+      if (alla == null || alla >= P.T.length) { P.torri.appendChild(t.el); P.T.push(t); }
+      else { P.torri.insertBefore(t.el, P.T[alla].el); P.T.splice(alla, 0, t); }
+      return t;
+    };
+    P.solo = function (m, id) {
+      var s = { id: id, m: m, g: el("span", { class: "pn-sf", html: "" }) };
+      var p = null; vm.players.forEach(function (x) { if (x.id === id) p = x; });
+      s.g.innerHTML = p ? figura(p) : "";
+      s.el = el("div", { class: "pn-g solo" + (id === cb.myId && !cb.locale ? " mia" : "") }, [s.g, el("span", { class: "pn-st" }, [el("span", { class: "pn-gt", text: m.t }), el("span", { class: "pn-gn", text: nomeDi(vm, id, cb) })])]);
+      P.lista.appendChild(s.el); P.S.push(s);
+      return s;
+    };
+    return P;
   }
-  function faccina(ui, vm, id) {
-    var p = null; vm.players.forEach(function (x) { if (x.id === id) p = x; });
-    return ui.t.el("span", { class: "pn-gfi", title: p ? p.nome : "", html: p ? figura(p) : "" });
+  // FLIP: il nodo parte da dove era (rettangolo r) e arriva al suo posto nuovo (solo transform)
+  function vola(nodo, r, ms) {
+    var n = nodo.getBoundingClientRect(); if (!r || !n.width) return;
+    var dx = r.left + r.width / 2 - (n.left + n.width / 2), dy = r.top + r.height / 2 - (n.top + n.height / 2), k = Math.max(0.3, Math.min(2, r.width / n.width));
+    nodo.style.transition = "none"; nodo.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + k + ")";
+    void nodo.offsetWidth;
+    nodo.style.transition = "transform " + (ms || 560) + "ms cubic-bezier(.3,1.25,.5,1)"; nodo.style.transform = "";
   }
-  // una carta: la risposta, le faccine di chi l'ha scritta, i nomi, quanti sono (o i punti)
-  function cartaGruppo(ui, vm, cb, m, ids, opz) {
-    var el = ui.t.el, n = ids.length, mia = ids.indexOf(cb.myId) >= 0 && !cb.locale;
-    var figs = el("div", { class: "pn-gf" });
-    ids.forEach(function (id) { figs.appendChild(faccina(ui, vm, id)); });
-    var c = el("div", { class: "pn-g" + (mia ? " mia" : "") + (n < 2 ? " solo" : " gregge") + (opz.su ? " su" : "") }, [
-      el("div", { class: "pn-gt", text: m.t }),
-      m.alt && m.alt.length ? el("div", { class: "pn-ga", text: "= " + m.alt.join(" = ") }) : null,
-      figs,
-      el("div", { class: "pn-gn", text: ids.map(function (id) { return nomeDi(vm, id, cb); }).join(", ") }),
-      el("div", { class: "pn-gp", text: opz.punti ? (n >= 2 ? "+" + n + " a testa" : "da solo · 0") : n >= 2 ? "×" + n : "da solo" })
-    ].filter(Boolean));
-    return c;
-  }
-  // 🥁 la rivelazione: una persona alla volta, IN ORDINE A CASO, tutte con lo stesso tempo. Se la sua risposta è già uscita
-  // la sua faccina salta dentro quella carta (×2, ×3…), se no nasce una carta nuova nel posto libero dopo. La griglia ha un
-  // posto per ogni risposta: dalla misura delle carte non si capisce quante risposte diverse ci sono
+  // l'ordine di chi è svelato: il posto di ognuno nella rivelazione
+  function posti(ord) { var o = {}; (ord || []).forEach(function (id, i) { o[id] = i; }); return o; }
+
+  // 🥁 la rivelazione: una persona alla volta, IN ORDINE A CASO, tutte con lo stesso tempo
   FASI.rivela = function (ui, vm, cb) {
     var el = ui.t.el, ord = vm.ordine || [], ms = mucchi(vm.gruppi, vm.unioni);
     cartaDomanda(ui, vm, true);
     var tit = el("p", { class: "pn-tit", text: ord.length ? "🥁 Ecco le risposte…" : "😶 Nessuno ha risposto!" });
     ui.corpo.appendChild(tit);
-    var g = griglia(ui, ord.length), posti = ord.map(function () { var x = el("div", { class: "pn-posto" }); g.appendChild(x); return x; });
-    ui.corpo.appendChild(g);
+    var P = palco(ui, vm, cb, false);
+    if (ord.length) ui.corpo.appendChild(P.box);
     var di = {}, tx = {}; ms.forEach(function (m, i) { m.ids.forEach(function (id) { di[id] = i; }); });
     (vm.gruppi || []).forEach(function (gr) { gr.ids.forEach(function (id) { tx[id] = gr.t; }); });
-    var stato = { visti: {}, carta: {}, libero: 0 }, bat = battito(ord.length), tot = durataRivela(ord.length), timer = [];
+    var visti = {}, torre = {}, solo = {}, bat = battito(ord.length), tot = durataRivela(ord.length), timer = [];
     var inizio = Date.now() - Math.max(0, tot - (vm.restaMs || 0));
+    function testiDi(ids) { var t = []; ids.forEach(function (x) { if (t.indexOf(tx[x]) < 0) t.push(tx[x]); }); return { t: t[0], alt: t.slice(1) }; }
     function passo(i, suoni) {
       var id = ord[i], mi = di[id]; if (mi == null) return;
-      var visti = stato.visti[mi] = (stato.visti[mi] || []).concat([id]), testi = [];
-      visti.forEach(function (x) { if (testi.indexOf(tx[x]) < 0) testi.push(tx[x]); });   // (solo le scritte già uscite)
-      var nuova = cartaGruppo(ui, vm, cb, { t: testi[0], alt: testi.slice(1) }, visti, { su: true });
-      if (stato.carta[mi]) { nuova.classList.add("salta"); stato.carta[mi].parentNode.replaceChild(nuova, stato.carta[mi]); }
-      else { var p = posti[stato.libero++]; if (!p) return; p.appendChild(nuova); nuova.classList.add("nasce"); }
-      stato.carta[mi] = nuova;
-      if (!suoni || !document.body.contains(nuova)) return;
-      FX.pop(visti.length);
-      if (id === cb.myId && !cb.locale) vibra(visti.length >= 2 ? [20, 40, 20] : 40);
-      else if (visti.indexOf(cb.myId) >= 0 && !cb.locale) vibra(25);   // qualcuno ha scritto come me
+      var v = visti[mi] = (visti[mi] || []).concat([id]), m = testiDi(v), mia = v.indexOf(cb.myId) >= 0 && !cb.locale, nodo = null;
+      if (v.length === 1) {
+        // una risposta nuova: nella fila «Da soli» (avrà un compagno?)
+        solo[mi] = P.solo(m, id); nodo = solo[mi].el; if (suoni) nodo.classList.add("nasce");
+        P.misura();
+      } else if (v.length === 2) {
+        // la seconda uguale: i due gettoni volano su insieme e nasce la torre
+        var s = solo[mi], r = s ? s.g.getBoundingClientRect() : null;
+        if (s) { s.el.parentNode.removeChild(s.el); P.S.splice(P.S.indexOf(s), 1); delete solo[mi]; }
+        torre[mi] = P.torre(m, v);
+        P.misura();
+        var gs = torre[mi].pila.children;
+        if (suoni) { vola(gs[0], r); gs[1].classList.add("nasce"); torre[mi].base.classList.add("nasce"); }
+        nodo = torre[mi].el;
+      } else {
+        var t = torre[mi], g = gettone(ui, vm, cb, id);
+        t.ids.push(id); t.pila.appendChild(g);
+        var nb = P.base(m, mia); t.el.replaceChild(nb, t.base); t.base = nb;
+        P.misura();
+        if (suoni) g.classList.add("cade");
+        nodo = t.el;
+      }
+      if (!suoni || !document.body.contains(nodo)) return;
+      FX.pop(v.length);
+      if (id === cb.myId && !cb.locale) vibra(v.length >= 2 ? [20, 40, 20] : 40);
+      else if (mia) vibra(25);   // qualcuno ha scritto come me
     }
     var fatti = 0;
     function programma(suoni) {
@@ -820,15 +950,16 @@
       if (v.restaMs && i2 < inizio - 400) { inizio = i2; programma(false); }
     } };
   };
-  // 🔗 i gruppi: chi gioca unisce due carte che sono la stessa cosa (o le separa); va avanti chi tiene la partita
+  // 🔗 i gruppi: chi gioca unisce due risposte che sono la stessa cosa (le basi delle torri, i nomi della fila) o le separa (✂️);
+  // va avanti chi tiene la partita
   FASI.gruppi = function (ui, vm, cb) {
     var el = ui.t.el;
     cartaDomanda(ui, vm, true);
     var tit = el("p", { class: "pn-tit" }), box = el("div", { class: "pn-gbox" }), muti = el("p", { class: "pn-muti" }), piede = el("div", { class: "pn-piede" });
     ui.corpo.appendChild(tit); ui.corpo.appendChild(box); ui.corpo.appendChild(muti); ui.corpo.appendChild(piede);
-    var puo = cb.locale || !ui.guardo, kg = null, carte = [];
+    var puo = cb.locale || !ui.guardo, kg = null, carte = [], P = null;
     function scritta() {
-      setTx(tit, !carte.length ? "😶 Nessuno ha risposto!" : !puo ? "🔗 Le risposte uguali stanno insieme" : ui.sel !== null ? "👆 Tocca l'altra carta da unire (o di nuovo questa per lasciarla)" : "🔗 Due risposte sono la stessa cosa? Tocca tutte e due le carte");
+      setTx(tit, !carte.length ? "😶 Nessuno ha risposto!" : !puo ? "🔗 Le risposte uguali stanno insieme" : ui.sel !== null ? "👆 Tocca l'altra risposta da unire (o di nuovo questa per lasciarla)" : "🔗 Due risposte sono la stessa cosa? Toccale tutte e due");
     }
     function segna() { carte.forEach(function (x) { x.c.classList.toggle("sel", ui.sel !== null && x.m.g.indexOf(ui.sel) >= 0); }); scritta(); }
     // un tocco sceglie (solo la classe: niente ridisegno), il secondo unisce
@@ -845,21 +976,31 @@
       var kk = JSON.stringify(ms.map(function (m) { return [m.g, m.chi]; }));
       if (kk === kg) return;
       kg = kk; svuota(box); carte = [];
-      if (ui.sel !== null && !ms.some(function (m) { return m.g.length === 1 && m.g[0] === ui.sel; })) ui.sel = null;
-      var g = griglia(ui, ms.length);
-      ms.forEach(function (m) {
-        var c = cartaGruppo(ui, vm, cb, m, m.ids, { su: true, punti: true });
-        if (puo) { c.classList.add("tocca"); c.addEventListener("click", function () { tocca(m); }); }
+      if (ui.sel !== null && !ms.some(function (m) { return m.g.indexOf(ui.sel) >= 0; })) ui.sel = null;
+      if (!ms.length) return segna();
+      P = palco(ui, vm, cb, true);
+      // le torri nell'ordine in cui sono nate nella rivelazione (il 2° svelato), la fila nell'ordine in cui sono usciti
+      var pos = posti(vm.ordine), dopo = function (id) { return pos[id] == null ? 1e6 : pos[id]; };
+      function nascita(m) { var o = m.ids.map(dopo).sort(function (a, b) { return a - b; }); return m.ids.length >= 2 ? o[1] : o[0]; }
+      var torri = ms.filter(function (m) { return m.ids.length >= 2; }).sort(function (a, b) { return nascita(a) - nascita(b); });
+      var soli = ms.filter(function (m) { return m.ids.length < 2; }).sort(function (a, b) { return nascita(a) - nascita(b); });
+      var alta = 0, bassa = 99; torri.forEach(function (m) { alta = Math.max(alta, m.ids.length); bassa = Math.min(bassa, m.ids.length); });
+      if (torri.length > 1 && alta === bassa) alta = 0;   // tutte alte uguali: nessuna è «la più alta», niente 👑
+      torri.forEach(function (m) {
+        var ids = m.ids.slice().sort(function (a, b) { return dopo(a) - dopo(b); }), t = P.torre(m, ids);
+        t.pt.textContent = "+" + m.ids.length; t.pt.appendChild(el("small", { text: " a testa" }));
+        if (m.ids.length === alta) { setTx(t.cor, "👑"); t.el.classList.add("alta"); }
         if (m.g.length > 1) {
-          c.classList.add("unito");
-          c.appendChild(el("div", { class: "pn-gu", text: "🔗 " + (m.chi === "gioco" ? "unite dal gioco" : m.chi && !cb.locale ? "unite da " + nomeDi(vm, m.chi, cb, "te") : "unite") }));
-          if (puo) c.appendChild(el("button", { class: "pn-sep", type: "button", "aria-label": "Separa", text: "✂️", onclick: function (e) { e.stopPropagation(); ui.sel = null; FX.separa(); cb.onSepara(m.g[0], vm.k); } }));
+          t.base.classList.add("unito");
+          t.base.appendChild(el("div", { class: "pn-gu", text: "🔗 " + (m.chi === "gioco" ? "unite dal gioco" : m.chi && !cb.locale ? "unite da " + nomeDi(vm, m.chi, cb, "te") : "unite") }));
+          if (puo) t.base.appendChild(el("button", { class: "pn-sep", type: "button", "aria-label": "Separa", text: "✂️", onclick: function (e) { e.stopPropagation(); ui.sel = null; FX.separa(); cb.onSepara(m.g[0], vm.k); } }));
         }
-        carte.push({ c: c, m: m });
-        g.appendChild(c);
+        carte.push({ c: t.base, m: m });
       });
-      box.appendChild(g);
-      adatta(g);
+      soli.forEach(function (m) { var s = P.solo(m, m.ids[0]); carte.push({ c: s.el, m: m }); });
+      if (puo) carte.forEach(function (x) { x.c.classList.add("tocca"); x.c.addEventListener("click", function () { tocca(x.m); }); });
+      box.appendChild(P.box);
+      P.misura();
       segna();
     }
     function agg(v) {
@@ -981,33 +1122,61 @@
       ".pn-barra-t{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}",
       ".pn-barra-t i{display:block;height:100%;background:linear-gradient(90deg,#e0225a,#ff6d97);transform-origin:left center}",
       ".pn-tempo b{min-width:48px;text-align:right;font-weight:900}.pn-tempo b.poco{color:#ff6d97}",
-      // le carte dei gruppi
+      // ✍️ mentre si scrive: i gettoni di tutti
+      ".pn-gente{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.pn-gente.via{visibility:hidden}",
+      ".pn-gente-g{display:grid;gap:6px 10px;width:100%;justify-items:center;align-content:center;padding-top:4px}",
+      ".pn-gi{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;opacity:.42;transition:opacity .3s}.pn-gi.fatto{opacity:1}",
+      ".pn-gif{position:relative;display:block;width:var(--gs,56px);height:var(--gs,56px)}.pn-gif svg{width:100%;height:100%;display:block}",
+      ".pn-gi.fatto .pn-gif:after{content:'✓';position:absolute;right:-2px;top:-2px;width:calc(var(--gs,56px) * .36);height:calc(var(--gs,56px) * .36);border-radius:50%;background:#2fd39a;color:#0d1020;font-weight:900;font-size:calc(var(--gs,56px) * .24);display:grid;place-items:center;box-shadow:0 0 0 2px #0d1020}",
+      ".pn-gi.ok .pn-gif{animation:pnSalta .45s ease-out}",
+      ".pn-gin{font-weight:800;font-size:clamp(11px,calc(var(--gs,56px) * .22),16px);white-space:nowrap;line-height:1.15}.pn-gi.tu .pn-gin{color:#ff6d97}",
+      ".pn-gid{display:block;height:12px;font-style:normal;font-size:11px;line-height:12px;letter-spacing:2px;color:var(--o-testo-2,#a6acc8)}.pn-gid:before{content:'• • •'}.pn-gi.fatto .pn-gid{visibility:hidden}",
+      // le torri e la fila «Da soli»
       ".pn-tit{margin:0;text-align:center;font-weight:800;font-size:.95rem;flex:none}",
       ".pn-gbox{flex:1 1 auto;min-height:0;display:flex}",
-      ".pn-griglia{flex:1 1 auto;min-height:0;display:grid;gap:7px}",
-      ".pn-corpo>.pn-griglia{flex:1 1 auto}",
-      ".pn-g{position:relative;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 8px;border-radius:16px;text-align:center;background:var(--o-carta,rgba(30,36,62,.58));border:1px solid var(--o-filo,rgba(255,255,255,.09));box-shadow:var(--o-ombra,0 10px 26px -12px rgba(0,0,0,.75));opacity:0;transform:scale(.6)}",
-      ".pn-g.su{opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}",
-      ".pn-g.gregge{background:linear-gradient(160deg,rgba(62,224,168,.16),rgba(30,36,62,.6));border-color:rgba(62,224,168,.4)}",
-      ".pn-g.solo{background:linear-gradient(160deg,rgba(10,12,24,.9),rgba(30,36,62,.5))}",
-      ".pn-g.mia{box-shadow:0 0 0 2px #e0225a,var(--o-ombra,0 10px 26px -12px rgba(0,0,0,.75))}",
-      ".pn-g.tocca{cursor:pointer}.pn-g.sel{box-shadow:0 0 0 3px #ffc247;transform:scale(1.02)}",
+      ".pn-palco{flex:1 1 auto;min-height:0;min-width:0;width:100%;display:flex;flex-direction:column;gap:8px}",
+      ".pn-torri{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:var(--tgap,10px);padding:4px 2px 0;border-bottom:2px solid rgba(255,255,255,.14);background:linear-gradient(180deg,transparent 35%,rgba(255,255,255,.035))}",
+      ".pn-palco.senza-torri .pn-torri{display:none}",
+      ".pn-torri-vuoto{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px;text-align:center;font-weight:700;font-size:.9rem;color:var(--o-testo-2,#a6acc8);opacity:.6}",
+      ".pn-torre{flex:0 0 var(--tw,90px);width:var(--tw,90px);min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end}",
+      ".pn-cima{display:flex;flex-direction:column;align-items:center;line-height:1.05}.pn-cor{font-size:24px;line-height:1.1}.pn-cor:empty,.pn-tp:empty{display:none}",
+      ".pn-tp{font-weight:900;font-size:clamp(14px,calc(var(--tw,90px) * .2),21px);color:#7ff0c6;text-shadow:0 0 12px rgba(62,224,168,.55);white-space:nowrap;text-align:center}.pn-tp small{font-size:.62em;font-weight:800}",
+      ".pn-torri.stretta .pn-tp small{display:block}",
+      ".pn-pila{display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:4px;padding:2px 0 5px}",
+      ".pn-tg{width:var(--cw,60px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}",
+      ".pn-tgf{display:block;width:var(--s,56px);height:var(--s,56px);border-radius:50%}.pn-tgf svg{width:100%;height:100%;display:block}.pn-tg.tu .pn-tgf{box-shadow:0 0 0 2px #e0225a}",
+      ".pn-tgn{font-size:var(--nf,12px);font-weight:800;line-height:1.15;white-space:nowrap;text-align:center;word-break:break-word}.pn-tg.tu .pn-tgn{color:#ff6d97}",
+      ".pn-g{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border-radius:16px;background:var(--o-carta,rgba(30,36,62,.58));border:1px solid var(--o-filo,rgba(255,255,255,.09));box-shadow:var(--o-ombra,0 10px 26px -12px rgba(0,0,0,.75))}",
+      ".pn-g.pn-base{min-height:46px;padding:6px 4px 7px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(62,224,168,.2),rgba(30,36,62,.7));border-color:rgba(62,224,168,.42)}",
+      ".pn-torre.alta .pn-g.pn-base{background:linear-gradient(180deg,rgba(62,224,168,.36),rgba(62,224,168,.12));border-color:rgba(62,224,168,.7);box-shadow:0 0 22px -4px rgba(62,224,168,.55)}",
+      ".pn-gt{font-weight:900;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;word-break:break-word}",
+      ".pn-base .pn-gt{font-size:var(--bf,17px);-webkit-line-clamp:3}",
+      ".pn-ga{font-size:10px;color:var(--o-testo-2,#a6acc8);font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".pn-gu{font-size:10px;font-weight:700;color:#ffc247;line-height:1.1}",
       ".pn-g.unito{border-style:dashed}",
-      ".pn-gt{font-weight:900;font-size:calc(1.3rem * var(--pn-gf,1));line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}",
-      ".pn-ga{font-size:calc(.78rem * var(--pn-gf,1));color:var(--o-testo-2,#a6acc8);font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".pn-gf{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-height:calc(30px * var(--pn-gf,1));overflow:hidden}",
-      ".pn-gfi{width:calc(26px * var(--pn-gf,1));height:calc(26px * var(--pn-gf,1))}.pn-gfi svg{width:100%;height:100%;display:block}",
-      ".pn-gn{font-size:calc(.72rem * var(--pn-gf,1));font-weight:700;color:var(--o-testo-2,#a6acc8);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".pn-gp{font-weight:900;font-size:calc(.86rem * var(--pn-gf,1));padding:1px 9px;border-radius:99px;background:rgba(255,255,255,.08)}",
-      ".pn-g.gregge .pn-gp{background:rgba(62,224,168,.2);color:#7ff0c6}",
-      ".pn-gu{font-size:calc(.68rem * var(--pn-gf,1));font-weight:700;color:#ffc247}",
-      ".pn-sep{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:inherit;font-size:.95rem;cursor:pointer}",
-      ".pn-griglia.fitta .pn-gn,.pn-griglia.fitta .pn-ga{display:none}",
-      ".pn-griglia.fittissima .pn-gf{display:none}.pn-griglia.fittissima .pn-g{gap:1px;padding:3px 6px}",
-      ".pn-posto{min-height:0;min-width:0;display:flex}.pn-posto>.pn-g{flex:1}",
-      ".pn-g.nasce{animation:pnNasce .45s cubic-bezier(.2,1.4,.4,1)}.pn-g.salta{animation:pnSalta .4s ease-out}",
-      "@keyframes pnNasce{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}",
-      "@keyframes pnSalta{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}",
+      ".pn-sep{position:absolute;top:-14px;right:-6px;z-index:2;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:#262c4a;color:inherit;font-size:.85rem;cursor:pointer}",
+      ".pn-soli{flex:none;display:flex;flex-direction:column;gap:4px}.pn-soli.vuota{display:none}",
+      ".pn-soli-t{text-align:center;font-size:.74rem;font-weight:800;color:var(--o-testo-2,#a6acc8);letter-spacing:.02em}",
+      ".pn-soli-l{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px}",
+      ".pn-g.solo{flex-direction:row;justify-content:flex-start;gap:6px;max-width:100%;padding:3px 10px 3px 3px;border-radius:99px;background:rgba(10,12,24,.78);text-align:left}",
+      ".pn-sf{flex:none;display:block;width:26px;height:26px}.pn-sf svg{width:100%;height:100%;display:block}",
+      ".pn-st{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.12}",
+      ".pn-g.solo .pn-gt{font-size:.86rem;max-width:118px;-webkit-line-clamp:1}",
+      ".pn-gn{font-size:.7rem;font-weight:700;color:var(--o-testo-2,#a6acc8);white-space:nowrap}",
+      ".pn-palco.senza-torri .pn-soli{flex:1 1 auto;justify-content:center;gap:10px}",
+      ".pn-palco.senza-torri .pn-soli-t{font-size:.9rem}",
+      ".pn-palco.senza-torri .pn-soli-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pn-palco.senza-torri .pn-soli-l.uno{grid-template-columns:minmax(0,1fr)}",
+      ".pn-palco.senza-torri .pn-g.solo{border-radius:16px;padding:7px 10px 7px 7px;gap:9px}",
+      ".pn-palco.senza-torri .pn-soli{min-height:0;overflow:hidden}",
+      ".pn-palco.senza-torri .pn-soli-l.fitta{gap:5px}.pn-palco.senza-torri .fitta .pn-g.solo{padding:4px 8px 4px 4px}.pn-palco.senza-torri .fitta .pn-sf{width:30px;height:30px}.pn-palco.senza-torri .fitta .pn-g.solo .pn-gt{font-size:.92rem}",
+      ".pn-palco.senza-torri .fittissima .pn-g.solo .pn-gt{-webkit-line-clamp:1;font-size:.86rem}.pn-palco.senza-torri .fittissima .pn-sf{width:24px;height:24px}.pn-palco.senza-torri .fittissima .pn-gn{font-size:.7rem}",
+      ".pn-palco.senza-torri .pn-sf{width:38px;height:38px}.pn-palco.senza-torri .pn-g.solo .pn-gt{font-size:1.02rem;max-width:none;-webkit-line-clamp:2}.pn-palco.senza-torri .pn-gn{font-size:.8rem}",
+      ".pn-g.mia{box-shadow:0 0 0 2px #e0225a,var(--o-ombra,0 10px 26px -12px rgba(0,0,0,.75))}",
+      ".pn-g.tocca{cursor:pointer}.pn-g.sel{box-shadow:0 0 0 3px #ffc247;transform:scale(1.03)}",
+      ".nasce{animation:pnNasce .45s cubic-bezier(.2,1.4,.4,1)}.pn-tg.cade{animation:pnCade .55s cubic-bezier(.3,1.3,.5,1)}",
+      "@keyframes pnNasce{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:none}}",
+      "@keyframes pnCade{0%{opacity:0;transform:translateY(-70px) scale(.8)}60%{opacity:1}100%{opacity:1;transform:none}}",
+      "@keyframes pnSalta{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}",
       ".pn-muti{margin:0;text-align:center;font-size:.82rem;font-weight:700;color:var(--o-testo-2,#a6acc8);flex:none}.pn-muti:empty{display:none}",
       ".pn-piede{flex:none;min-height:48px;display:flex;align-items:center;justify-content:center}",
       ".pn-vai{width:auto!important;min-width:70%;margin:0!important}",
