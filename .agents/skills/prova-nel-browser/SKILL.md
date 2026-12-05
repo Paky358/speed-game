@@ -5,6 +5,8 @@ description: Usala per provare una modifica a SPeeD GAME prima di consegnarla. S
 
 # Provare nel browser
 
+> 📒 Le decisioni su un gioco (regole, scelte del proprietario, prove nuove) si scrivono nel suo file `docs/giochi/<id>.md`, non in AGENTS.md: in AGENTS.md solo le regole che valgono per tutti (vedi la tabella in fondo ad AGENTS.md).
+
 Non ci sono test automatici: si prova l'app vera in un browser, anche senza schermo (Playwright o simili).
 
 ## Aprire l'app

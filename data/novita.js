@@ -9,6 +9,82 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 528,
+    data: "4 dicembre 2026",
+    titolo: "La pagina del gioco si apre senza lampi",
+    descrizione: [
+      "✨ Aprendo un gioco, dopo che la copertina è arrivata in alto, la pagina non sparisce più per un attimo (quel lampo nero come se si ricaricasse). Anche tornando con ‹ la lista resta ferma."
+    ]
+  },
+  {
+    v: 527,
+    data: "4 dicembre 2026",
+    titolo: "Il tasto «indietro» del telefono torna alla schermata di prima",
+    descrizione: [
+      "◀ Su Android il tasto (o il gesto) «indietro» non chiude più l'app: torna alla schermata di prima, come il ‹ in alto.",
+      "🪟 Se c'è una finestra o un foglio aperto, «indietro» lo chiude e basta.",
+      "🎮 In partita apre l'uscita del gioco, con la sua domanda: una partita non si perde mai per un tocco sbagliato.",
+      "🏠 Da Novità, Trofei, Classifica e Profilo si torna ai giochi; dalla prima schermata «indietro» esce dall'app, come nelle altre app.",
+      "🍏 Su iPhone fa lo stesso il gesto dal bordo sinistro di Safari (non nei giochi dove si trascina il dito, per non disturbare chi gioca)."
+    ]
+  },
+  {
+    v: 526,
+    data: "4 dicembre 2026",
+    titolo: "La copertina del gioco sempre intera, e durate più vere",
+    descrizione: [
+      "🖼️ Nella pagina del gioco la copertina si vede tutta: nome, durata e frase stanno sotto, non la coprono più. Sui telefoni piccoli diventa un po' più piccola, ma sempre intera.",
+      "⏱ Le durate dicono quanto dura davvero una partita normale con 4 amici: la Mini Asta del Fanta è 15 minuti, non mezz'ora."
+    ]
+  },
+  {
+    v: 525,
+    data: "4 dicembre 2026",
+    titolo: "Senza rete entri col tuo profilo, senza riscegliere l'emoji",
+    descrizione: [
+      "🔑 Se apri l'app senza rete e il telefono ricorda il tuo profilo, entri subito con la tua emoji, anche se l'avevi scelta su un altro telefono (prima a volte te la faceva scegliere di nuovo)."
+    ]
+  },
+  {
+    v: 524,
+    data: "4 dicembre 2026",
+    titolo: "Ogni gioco ha la sua pagina, con la copertina",
+    descrizione: [
+      "🎬 Tocca un gioco: la sua copertina si stacca dalla tessera e vola in alto, poi arrivano le scelte una dopo l'altra. Con ‹ torna al suo posto nella lista.",
+      "🖼️ In alto c'è la copertina del gioco, intera. Sotto trovi il nome, quanti si gioca, quanto dura una partita e una frase che dice cosa si fa.",
+      "👉 Il modo che hai usato l'ultima volta (o «Online») è il tasto colorato: un tocco e si parte.",
+      "🔑 «Ho un codice» adesso è una scritta accanto a «📖 Come si gioca»: c'è un riquadro in meno da scorrere."
+    ]
+  },
+  {
+    v: 523,
+    data: "4 dicembre 2026",
+    titolo: "In home i giochi si filtrano: Online, Stesso telefono, Torneo, Bot",
+    descrizione: [
+      "🔎 Le scritte sopra i giochi (🌐 Online · 📱 Stesso telefono · ⚔️ Torneo · 🤖 Bot) ora sono filtri: toccane una e vedi solo i giochi che si possono fare così.",
+      "➕ Si possono accendere insieme: Online + Bot ti mostra i giochi che hanno sia l'online sia il Bot. Valgono anche con la categoria scelta sopra.",
+      "↩️ Un altro tocco li spegne; se con quei filtri non c'è nessun gioco, «togli i filtri» li spegne tutti. Quando riapri l'app vedi di nuovo tutti i giochi."
+    ]
+  },
+  {
+    v: 522,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata si apre e scorre più liscia, anche la prima volta",
+    descrizione: [
+      "🪶 Quando apri l'app (anche la prima volta, o dopo un aggiornamento) si scarica meno roba e la prima schermata scorre più liscia, senza piccoli scatti.",
+      "✍️ Le scritte nascono già col carattere giusto: niente più lettere che cambiano forma un attimo dopo l'apertura.",
+      "🆕 Le novità si scaricano quando apri la loro pagina (per un attimo vedi «⏳ Arrivano le novità…»)."
+    ]
+  },
+  {
+    v: 521,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata scorre più liscia",
+    descrizione: [
+      "🏠 Scorrendo i giochi nella prima schermata il telefono fa molta meno fatica: prima ridisegnava tutto il fondo blu notte a ogni movimento del dito, ora no. L'aspetto è lo stesso."
+    ]
+  },
+  {
     v: 520,
     data: "4 dicembre 2026",
     titolo: "L'Asta: arriva «🏦 Il Colpo in Banca»",

@@ -5,7 +5,7 @@
    Il tiro si calcola UNA volta, sul telefono di chi tira (o, per il Bot, su chi tiene la partita): diventa una
    registrazione (biliardo-fisica.js) che tutti rivedono uguale. Chi tiene la partita controlla che parta dalle palle
    giuste, applica le regole e la manda a tutti.
-   La mira: si trascina il dito sul tavolo (la stecca segue il dito), la rotella in basso la ritocca di poco, la barra
+   La mira: il dito appoggiato ovunque sul tavolo gira la stecca da dov'era, come una manopola intorno alla bianca, la rotella in basso la ritocca di poco, la barra
    della forza si tira e si lascia per tirare. La pallina bianca in basso a sinistra è l'effetto; la lente ingrandisce
    il punto dove la bianca tocca la palla.
    ========================================================= */
@@ -179,7 +179,7 @@
       { modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "In due (o di più: chi vince resta)", amici: true }],
     regole: [
       "<b>🎱 Palla 8.</b> Ci sono le <b>piene</b> (1-7), le <b>spezzate</b> (9-15) e la <b>nera</b> (8). Chi imbuca per primo una palla prende quel gruppo; l'altro ha l'altro.",
-      "<b>Come si tira:</b> trascina il dito sul tavolo per mirare (la rotella in basso ritocca di poco), poi tira la barra della <b>forza</b> e lascia. La pallina bianca in basso è l'<b>effetto</b>: colpo sopra la bianca va avanti, sotto torna indietro, di lato cambia il rimbalzo sulle sponde.",
+      "<b>Come si tira:</b> appoggia il dito dove vuoi sul tavolo e giralo intorno alla bianca: la stecca gira con lui, da dov'era (la rotella in basso ritocca di poco), poi tira la barra della <b>forza</b> e lascia. La pallina bianca in basso è l'<b>effetto</b>: colpo sopra la bianca va avanti, sotto torna indietro, di lato cambia il rimbalzo sulle sponde.",
       "Se imbuchi una tua palla <b>tiri ancora</b>. Se no tocca all'altro.",
       "<b>Fallo</b> (la bianca in buca, nessuna palla toccata, toccata prima una palla dell'altro o la nera, nessuna palla sulla sponda dopo il colpo): l'altro ha la <b>palla in mano</b> e mette la bianca dove vuole.",
       "Finite le tue palle tocca alla <b>nera</b>: tocchi la buca dove la tiri e la imbuchi lì. Vince chi la imbuca bene. Perde chi la imbuca prima del tempo, in un'altra buca, o insieme alla bianca.",
@@ -710,10 +710,11 @@
       // la bianca in mano: la si sposta
       if (vm.mano && Math.hypot(X(ui, c.cx) - p.px, Y(ui, c.cy) - p.py) < Math.max(26, R * ui.geo.W * 2.6)) {
         tocco = { tipo: "mano", dx: c.cx - p.x, dy: c.cy - p.y };
-      } else tocco = { tipo: "mira" };
+      } else tocco = { tipo: "mira", ang: null };   // la mira: si parte da quella che c'è (un tocco senza muovere il dito non la cambia)
       try { cv.setPointerCapture(e.pointerId); } catch (er) {}
       muovi(p); e.preventDefault();
     });
+    var VICINO = 22;   // px: col dito sopra la bianca la stecca sta ferma (lì un niente la farebbe girare tutta)
     function muovi(p) {
       var c = ui.ctrl;
       if (!tocco) return;
@@ -721,8 +722,14 @@
         var pv = B.postoVicino(ui.b, p.x + tocco.dx, p.y + tocco.dy, ui.vm.mano);
         c.cx = pv[0]; c.cy = pv[1];
       } else {
-        var dx = p.x - c.cx, dy = p.y - c.cy; if (Math.hypot(dx, dy) < R * 1.6) return;
-        c.a = Math.atan2(dy, dx);
+        // come una manopola: la stecca gira di quanto gira il dito intorno alla bianca (lontano = preciso, vicino = veloce)
+        if (Math.hypot(p.px - X(ui, c.cx), p.py - Y(ui, c.cy)) < VICINO) { tocco.ang = null; return; }
+        var ang = Math.atan2(p.y - c.cy, p.x - c.cx);
+        if (tocco.ang == null) { tocco.ang = ang; return; }
+        var da = ang - tocco.ang; tocco.ang = ang;
+        while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+        if (!da) return;
+        c.a += da; if (c.a > Math.PI) c.a -= 2 * Math.PI; else if (c.a < -Math.PI) c.a += 2 * Math.PI;
       }
       mandaMira(ui); sporca(ui);
     }
@@ -961,7 +968,7 @@
     D.fondoLente(g, gl, mx, my, Lz);
     var bm = B.copiaB(ui.b); bm.x[0] = cueX; bm.y[0] = cueY;
     for (var n = 0; n < 16; n++) if (bm.on[n] && Math.hypot(bm.x[n] - mx, bm.y[n] - my) < Lz / gl.W + 2 * R) D.palla(g, gl, bm.x[n], bm.y[n], n, { M: ui.st.M[n], st: ui.fL[n] || (ui.fL[n] = {}) });
-    D.mira(g, gl, bm, { a: mira.a, cx: cueX, cy: cueY, linea: "normale" });
+    D.mira(g, gl, bm, { a: mira.a, cx: cueX, cy: cueY, linea: "normale" }, { lw: Math.max(1.3, geo.W * 0.0038 * 1.5) });   // nella lente le linee sottili come sul tavolo, non ingrandite
   }
   function indietro(ui) {
     var cb = ui.cb; if (!cb) return;

@@ -95,12 +95,13 @@
     tris: "sfida", trisgigante: "sfida", drop4: "sfida", hockey: "sfida", navale: "sfida", calciobiliardo: "sfida", biliardo: "sfida",
     asta: "festa", astafanta: "festa", lanterne: "festa", impostore: "festa", sipero: "festa", scarabocchio: "festa", lunghezza: "festa", chidinoi: "festa", memata: "festa", pecoranera: "festa", tombola: "festa", arena: "festa",
     scalinata: "mini", horto: "mini", pendolo: "mini", pallamatta: "mini", garapesca: "mini",
-    timeline: "parole", nomicose: "parole", patata: "parole", taboo: "parole", balla: "parole", prezzo: "parole", unaparola: "parole", dadoveviene: "parole", muro: "parole"
+    timeline: "parole", nomicose: "parole", patata: "parole", taboo: "parole", balla: "parole", prezzo: "parole", unaparola: "parole", dadoveviene: "parole", muro: "parole", stima: "parole", quiz: "parole"
   };
   var catAttiva = "tutti";
+  var filtriModi = {};   // 🔎 i filtri dei modi accesi in home ({ online: true, bot: true }): solo finché l'app è aperta, mai salvati
   function catDi(g) { return CAT_GIOCO[g.id] || null; }
   // Giochi che hanno la modalità "ognuno dal suo telefono" (usabili nella Sala online).
-  var GIOCHI_ONLINE = { arena: 1, lanterne: 1, asta: 1, astafanta: 1, blackjack: 1, poker: 1, ruota: 1, ordine: 1, drop4: 1, horto: 1, navale: 1, nomicose: 1, patata: 1, pendolo: 1, scalinata: 1, scopa: 1, scopa2v2: 1, sipero: 1, timeline: 1, tris: 1, trisgigante: 1, scarabocchio: 1, taboo: 1, calciobiliardo: 1, biliardo: 1, pallamatta: 1, garapesca: 1, balla: 1, lunghezza: 1, chidinoi: 1, scopone: 1, impostore: 1, prezzo: 1, unaparola: 1, dadoveviene: 1, memata: 1, muro: 1, pecoranera: 1, tombola: 1 };
+  var GIOCHI_ONLINE = { arena: 1, lanterne: 1, asta: 1, astafanta: 1, blackjack: 1, poker: 1, ruota: 1, ordine: 1, drop4: 1, horto: 1, navale: 1, nomicose: 1, patata: 1, pendolo: 1, scalinata: 1, scopa: 1, scopa2v2: 1, sipero: 1, timeline: 1, tris: 1, trisgigante: 1, scarabocchio: 1, taboo: 1, calciobiliardo: 1, biliardo: 1, pallamatta: 1, garapesca: 1, balla: 1, lunghezza: 1, chidinoi: 1, scopone: 1, impostore: 1, prezzo: 1, unaparola: 1, dadoveviene: 1, memata: 1, muro: 1, pecoranera: 1, tombola: 1, stima: 1, quiz: 1 };
   function giocoOnline(g) { return !!(g && (GIOCHI_ONLINE[g.id] || g.provaOnline)); }   // (provaOnline: solo i giochi finti delle prove, es. il Contatore)
   var app;                    // contenitore radice (#app)
   var linkParams = {};        // impostazioni arrivate da un link condiviso
@@ -224,6 +225,7 @@
   // 🤍 le schermate del mondo (città, casa, casinò, negozio, bacheca, edifici) hanno i loro disegni: restano come sono
   var SCENE_MONDO = /\b(citta-vista|casino-sale|casa-vista|ne-vista|nb-vista|edificio|carica-extra|pe-vista|sv-vista|gd-vista)\b/;
   function mostra(schermo) {
+    if (voloVia) voloVia();   // 🎬 un volo a metà (la pagina del gioco) si chiude subito
     svuota(app);
     if (schermo._menu && HOME_MENU_SOTTO && !schermo.querySelector(".menu-sotto")) menuSotto(schermo, schermo._menu);   // 📱 il menu sotto (prima di marca: i simboli si fanno anche nel menu)
     // 🤍 Bianco e oro: ogni schermata del core è chiara (anche quelle fatte a mano), tranne quelle dei giochi e del mondo
@@ -253,7 +255,7 @@
     s.classList.add("con-menu");
     s.appendChild(el("nav", { class: "menu-sotto" }, [
       tab("giochi", "🎮 Giochi", schermataHome),
-      (window.SG_NOVITA || []).length ? tab("novita", "🆕 Novità", novitaLista, null, [ el("span", { text: "🆕 Novità" }), novitaTutteViste() ? null : el("span", { class: "pallino" }) ]) : null,
+      haNovita() ? tab("novita", "🆕 Novità", novitaLista, null, [ el("span", { text: "🆕 Novità" }), novitaTutteViste() ? null : el("span", { class: "pallino" }) ]) : null,
       tab("trofei", "🏆 Trofei", cuore.schermataSfide),
       tab("classifica", "👥 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "👥 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
@@ -308,6 +310,38 @@
     return r;
   }
   cuore.legendaModi = legendaModi;
+  // 🔎 I FILTRI DEI MODI (4 dic 2026, il proprietario: «Le scritte "online" ecc non mi fanno impazzire, però giustamente servono a
+  // far capire le persone... ma almeno possiamo farle diventare dei filtri? Che si possono anche combinare insieme?»): in home la
+  // riga che spiega i simbolini è fatta di quattro tasti che si accendono e si spengono col tocco. Accesi insieme valgono tutti
+  // (Online + Bot = i giochi che hanno sia l'online sia il Bot), insieme alla categoria scelta sopra; spenti = tutti i giochi.
+  // Non si ricordano tra un'apertura e l'altra (filtriModi). Nella scelta del gioco della Sala resta la riga che spiega (legendaModi).
+  function rigaFiltriModi(lista, cambia) {
+    var c = {}; (lista || []).forEach(function (g) { modiTessera(g).forEach(function (m) { c[m.k] = 1; }); });
+    var r = el("div", { class: "tm-filtri", role: "group", "aria-label": "Filtra i giochi" });
+    var tasti = MODI_TESSERA.filter(function (m) { return c[m.k]; }).map(function (m) {
+      var b = el("button", { type: "button", class: "tm-voce tm-filtro", "data-modo": m.k, onclick: function () {
+        if (filtriModi[m.k]) delete filtriModi[m.k]; else filtriModi[m.k] = true;
+        r.aggiorna(); cambia();
+      } }, [ simboloModo(m), el("span", { text: m.t }) ]);
+      r.appendChild(b);
+      return { k: m.k, b: b };
+    });
+    r.aggiorna = function () {
+      tasti.forEach(function (t) { var on = !!filtriModi[t.k]; t.b.classList.toggle("acceso", on); t.b.setAttribute("aria-pressed", String(on)); });
+    };
+    r.aggiorna();
+    r.hidden = !tasti.length;
+    return r;
+  }
+  // nessun gioco con quei filtri: una riga gentile col tocco che li toglie (mai la pagina vuota)
+  function rigaNessunGioco(togli) {
+    var r = el("div", { class: "tm-nessuno", role: "status" }, [
+      el("span", { text: "🔎 Nessun gioco così:" }),
+      el("button", { type: "button", class: "tm-togli", text: "togli i filtri", onclick: togli })
+    ]);
+    r.hidden = true;
+    return r;
+  }
   // una tessera-gioco, usata sia in home sia in "cambia gioco"
   // compatta (la home, dal 29 ott 2026): niente descrizione, solo foto, nome, categoria e giocatori (il proprietario: «la gente si scoccia di scorrere»)
   function tesseraGioco(g, onclick, compatta) {
@@ -322,6 +356,8 @@
     }
     // 🌙 la categoria (il suo colore e la targhetta sulla foto) e la foto per il bagliore sotto le scritte
     // (indirizzo intero: dentro una variabile del CSS un indirizzo corto si leggerebbe dalla cartella css/)
+    // ⚠️ (4 dic 2026, misurato) il bagliore prende la foto SUBITO: accenderlo quando arriva la foto della tessera (per scaricare meno
+    // all'apertura) faceva scattare lo scorrimento (ogni foto arrivata mentre si scorre faceva rifare gli strati di tutta la pagina)
     return el("button", { class: "tessera", "data-gioco": g.id, "data-cat": catDi(g) || "", style: conFoto ? "--img:url(" + new URL("carte/giochi/" + g.id + ".jpg", document.baseURI).href + ")" : null, onclick: onclick }, [
       icona,
       el("div", { class: "info" }, compatta ? [
@@ -794,7 +830,7 @@
             el("span", { class: "modifica", text: "cambia" })]
          : [el("span", { text: "👤" }), el("span", { text: "Crea il tuo profilo" })]);
     var rigaProfilo = el("div", { class: "home-profilo" }, [profiloChip]);
-    if ((window.SG_NOVITA || []).length) {
+    if (haNovita()) {
       var bNov = el("button", { class: "home-novita", onclick: function () { novitaLista(); } });   // dal menu: la lista semplice (la bacheca è in città)
       bNov.appendChild(el("span", { text: "🆕 Novità" }));
       if (!novitaTutteViste()) bNov.appendChild(el("span", { class: "pallino" }));
@@ -884,17 +920,28 @@
       ])
     ]);
     var padrone = eProprietario();   // (solo IL PAPPONE: tenendo premuta una tessera si apre «🧩 Ordine dei giochi»)
+    // 🔎 (4 dic 2026) le tessere si fanno UNA volta: la categoria e i filtri dei modi mostrano e nascondono solo quelle che entrano
+    // ed escono (prima la griglia si rifaceva a ogni tocco di categoria: foto e bagliori da capo)
+    var tessere = giochi.map(function (g) {
+      var tess = tesseraGioco(g, function () { preparaVolo(g, tess); cuore.apriGioco(g); }, true);   // (🎬 la copertina vola da qui)
+      if (padrone) tienPremuto(tess, schermataOrdineGiochi);
+      griglia.appendChild(tess);
+      return { g: g, nodo: tess, modi: modiTessera(g).map(function (m) { return m.k; }) };
+    });
+    griglia.appendChild(presto);
+    var nessuno = rigaNessunGioco(function () { filtriModi = {}; filtri.aggiorna(); riempiGriglia(); });
     function riempiGriglia() {
-      griglia.innerHTML = "";
-      giochi.forEach(function (g) {
-        if (catAttiva === "tutti" || catDi(g) === catAttiva) {
-          var tess = tesseraGioco(g, function () { cuore.apriGioco(g); }, true);
-          if (padrone) tienPremuto(tess, schermataOrdineGiochi);
-          griglia.appendChild(tess);
-        }
+      var accesi = MODI_TESSERA.filter(function (m) { return filtriModi[m.k]; }).map(function (m) { return m.k; }), quanti = 0;
+      tessere.forEach(function (t) {
+        var vede = (catAttiva === "tutti" || catDi(t.g) === catAttiva) && accesi.every(function (k) { return t.modi.indexOf(k) >= 0; });
+        if (vede) quanti++;
+        if ((t.nodo.style.display !== "none") !== vede) t.nodo.style.display = vede ? "" : "none";
       });
-      if (catAttiva === "tutti") griglia.appendChild(presto); // il segnaposto solo in "Tutti"
+      var pr = catAttiva === "tutti" && !accesi.length;   // il segnaposto solo in "Tutti" e senza filtri
+      if ((presto.style.display !== "none") !== pr) presto.style.display = pr ? "" : "none";
+      if (nessuno.hidden !== !!quanti) nessuno.hidden = !!quanti;   // mai la pagina vuota
     }
+    var filtri = rigaFiltriModi(giochi, riempiGriglia);
     CATEGORIE.forEach(function (c) {
       // salto una categoria (tranne "Tutti") se per ora non ha giochi
       if (c.id !== "tutti" && !giochi.some(function (g) { return catDi(g) === c.id; })) return;
@@ -909,8 +956,9 @@
     riempiGriglia();
 
     s._contenuto.appendChild(barra);
-    s._contenuto.appendChild(legendaModi(giochi));   // (🌐 📱 ⚔️: cosa vogliono dire i simbolini in fondo alle tessere)
+    s._contenuto.appendChild(filtri);   // (🌐 📱 ⚔️ 🤖: dicono cosa vogliono dire i simbolini in fondo alle tessere, e filtrano)
     s._contenuto.appendChild(griglia);
+    s._contenuto.appendChild(nessuno);
 
     // Riga di tasti piccoli: Proposte · Bug (Novità è accanto al nome utente, in alto)
     var azioni = el("div", { class: "home-azioni" });
@@ -1100,7 +1148,7 @@
   //   «Scegliamo insieme», né nelle pagine dei trofei. Il codice NON è cancellato: per riaccenderlo basta togliere il suo nome da qui.
   //   Chi apre un link vecchio di una sua stanza, o segue la Sala di qualcuno che lo fa partire, ci entra lo stesso (giocoDa li trova tutti).
   //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
-  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, biliardo: 1, tombola: 1 };   // 🎱 biliardo: nascosto finché IL PAPPONE non lo approva (4 dic 2026)   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)
+  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, biliardo: 1, tombola: 1, stima: 1, quiz: 1 };   // 🎱 biliardo: nascosto finché IL PAPPONE non lo approva (4 dic 2026)   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // stima: nato nascosto (crea-gioco.js, 4 dic 2026)   // quiz: nato nascosto (crea-gioco.js, 4 dic 2026)
   var NASCOSTI_AL_PROPRIETARIO = false;
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {
@@ -1324,7 +1372,33 @@
   var CHIAVE_NOVITA = "sg_novita_vista";
   function ultimaVersioneNovita() {
     var n = window.SG_NOVITA || [];
-    return n.length ? n[0].v : 0;
+    return n.length ? n[0].v : (+window.SG_NOVITA_V || 0);
+  }
+  // 🪶 (4 dic 2026) nella versione online le novità (oltre 400 KB, cambiano a ogni pubblicazione) non si scaricano più all'apertura:
+  // la pagina sa solo il numero dell'ultima (SG_NOVITA_V, per il pallino) e la lista arriva quando si apre la pagina delle novità
+  function haNovita() { return !!((window.SG_NOVITA || []).length || window.SG_NOVITA_V); }
+  var novitaInArrivo = null;
+  function caricaNovita(fatto) {   // fatto(true) = la lista c'è
+    if ((window.SG_NOVITA || []).length || !window.SG_NOVITA_URL) return fatto(!!(window.SG_NOVITA || []).length);
+    if (novitaInArrivo) return novitaInArrivo.push(fatto);
+    novitaInArrivo = [fatto];
+    var sc = document.createElement("script"); sc.src = window.SG_NOVITA_URL; sc.async = true;
+    var fine = function () { var l = novitaInArrivo || []; novitaInArrivo = null; if (sc.parentNode) sc.parentNode.removeChild(sc); l.forEach(function (f) { f(!!(window.SG_NOVITA || []).length); }); };
+    sc.onload = fine;
+    // (una versione nuova pubblicata mentre l'app era aperta: il file vecchio non c'è più, si ricarica la pagina come per i giochi)
+    sc.onerror = function () { if (cuore.ricaricaSeNuova) cuore.ricaricaSeNuova({ src: sc.src }); fine(); };
+    (document.head || document.documentElement).appendChild(sc);
+  }
+  // la pagina delle novità senza la lista: si apre subito con «⏳» e si riempie quando arriva (fn = la pagina da rifare)
+  function novitaInAttesa(s, fn) {
+    if ((window.SG_NOVITA || []).length || !window.SG_NOVITA_URL) return false;
+    var riga = el("p", { class: "novita-attesa", text: "⏳ Arrivano le novità…" });
+    s._contenuto.appendChild(riga);
+    caricaNovita(function (ok) {
+      if (!s.isConnected) return;
+      if (ok) fn(); else riga.textContent = "📶 Le novità non arrivano: controlla la rete e riprova";
+    });
+    return true;
   }
   function novitaTutteViste() {
     try { return Number(localStorage.getItem(CHIAVE_NOVITA)) >= ultimaVersioneNovita(); }
@@ -1352,9 +1426,10 @@
       }
       if (messe < tutte.length) s._contenuto.appendChild(el("button", { class: "btn btn-fantasma novita-altre", text: "📜 Le novità più vecchie", onclick: function () { altre(25); } }));
     }
-    altre(25);
+    var aspetta = novitaInAttesa(s, novitaLista);   // (la versione online: la lista arriva adesso, poi la pagina si rifà)
+    if (!aspetta) altre(25);
     s._piede.appendChild(el("button", { class: "btn btn-primario", text: "Ho capito", onclick: tornaHome }));
-    segnaNovitaViste();   // aperto = visto
+    if (!aspetta) segnaNovitaViste();   // aperto = visto (quando la lista c'è: se no i «NUOVO» sparirebbero prima di vederli)
     mostra(s);
   }
   function cittaSfocata(src) {   // la città sfocata, fatta una volta sola: rimpicciolita e ringrandita (niente filtri da ricalcolare mentre si anima)
@@ -1365,6 +1440,9 @@
     return b;
   }
   function schermataNovita() {   // le novità si leggono sulla bacheca della piazza, da vicino, con la città sfocata dietro
+    if (!(window.SG_NOVITA || []).length && window.SG_NOVITA_URL) {   // 🪶 (la versione online: prima arriva la lista)
+      var args = arguments; return caricaNovita(function (ok) { if (ok) schermataNovita.apply(null, args); else pillola("novita", "📶 Le novità non arrivano: controlla la rete", "blu", 3000); });
+    }
     var f = cuore.fotoCitta && Date.now() - cuore.fotoCitta.t < 8000 ? cuore.fotoCitta : null; cuore.fotoCitta = null;
     var fase = window.SGCitta ? SGCitta.fase(new Date()) : "giorno", visto = 0;
     try { visto = Number(localStorage.getItem(CHIAVE_NOVITA)) || 0; } catch (e) {}
@@ -1720,19 +1798,21 @@
   }
   function modoDi(g, modo) { return modiDi(g).filter(function (m) { return m.modo === modo; })[0] || null; }
   function schermataModo(g) {
-    var s = schermata({ icona: g.icona, titolo: g.nome, sotto: "Come giocate?", indietro: tornaHome });
+    var pagina = PAGINA_GIOCO, s;
+    s = schermata({ icona: g.icona, titolo: g.nome, sotto: "Come giocate?", indietro: pagina ? function () { tornaDallaPagina(s, g); } : tornaHome });
     // (26 nov 2026, il proprietario: «non le voglio giganti, però così le vedo troppo piccole… togliamo l'avatar») i riquadri hanno
     // la STESSA misura in tutti i giochi (.modo-fissa in css/styles.css), non si allungano: il blocco sta al centro dello spazio e,
     // se non ci sta, scorre solo il centro. Niente avatar sotto.
     s.classList.add("prima-fissa", "modo-fissa");
     var griglia = el("div", { class: "modo-scelta" });
     var modi = modiDi(g), ultimo = ultimoModo(g);
-    if (giocoOnline(g)) conCodice(modi);   // subito sotto "Online": chi è invitato entra col codice
+    if (giocoOnline(g) && !pagina) conCodice(modi);   // subito sotto "Online": chi è invitato entra col codice (con la pagina del gioco è una scritta: vedi sotto)
+    var primo = pagina ? modoPrimo(modi, ultimo) : null;   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
     modi.forEach(function (m) {
       var tit = el("div", { class: "mg-tit", text: m.nome });
       if (m.modo === ultimo && modi.length > 1) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
       var sotto = el("div", { class: "mg-sotto", text: m.sotto || "" });
-      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
+      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         el("div", { class: "mg-ico", text: m.icona }),
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
         el("div", { class: "mg-freccia", text: "›" })
@@ -1745,10 +1825,191 @@
     s._contenuto.appendChild(griglia);
     // (27 nov 2026, il proprietario: «serve "Come si gioca" con un libro… appena sotto le tessere») una scritta da toccare, col
     // libro, subito SOTTO l'ultima tessera (non in fondo allo schermo): sta al centro insieme alle tessere e, se si scorre, le segue
-    s._contenuto.appendChild(el("button", { class: "mg-come", text: "📖 Come si gioca", onclick: function () { schermataRegole(g, function () { schermataModo(g); }); } }));
+    var come = el("button", { class: "mg-come", text: "📖 Come si gioca", onclick: function () { schermataRegole(g, function () { schermataModo(g); }); } });
+    // 🎬 con la pagina del gioco «Online: ho un codice» non è un riquadro ma una scritta accanto a «Come si gioca» (un riquadro in meno)
+    if (pagina) s._contenuto.appendChild(el("div", { class: "pg-link" }, [
+      giocoOnline(g) ? el("button", { class: "pg-codice", text: "🔑 Ho un codice", onclick: function () { sceltoModo(g, MODO_CODICE); } }) : null, come ]));
+    else s._contenuto.appendChild(come);
     var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
+    if (pagina) vestiPagina(s, g);
+    var volo = pagina ? prendiVolo(g) : null;
+    if (volo) s._daHomeY = volo.y;
     mostra(s);
     segnaAltroSotto(s);   // (se scorre: la sfumatura in fondo, come nelle impostazioni)
+    if (volo) vola(s, volo);
+  }
+
+  // =========================================================
+  //  🎬 LA PAGINA DEL GIOCO (4 dic 2026, chat «🎮 Come giocate?»; il proprietario ha scelto la proposta A «copertina in alto»
+  //  tra le foto di D:/SG-pagina-gioco-prove: «Mi piace molto "copertina in alto"… sarebbe bello mettere un'animazione quando
+  //  clicchi sul gioco che si apre, tipo che si ingrandisce la foto e va sopra»).
+  //  «Come giocate?» con in alto la copertina intera del gioco (dietro la sua luce sfocata: un'immagine ferma, niente
+  //  backdrop-filter), poi il nome, le pillole (👥 giocatori · ⏱ durata · categoria) e una frase corta (SG.presenta in
+  //  js/elenco-giochi.js), poi i riquadri dei modi (le scritte di sempre: .modo-fissa) col principale lampone pieno e
+  //  «🔑 Ho un codice» come scritta accanto a «📖 Come si gioca». PAGINA_GIOCO = false = com'era prima.
+  //  IL VOLO: toccando la tessera in home la copertina si stacca, vola al suo posto in alto allargandosi, la home sotto sfuma
+  //  e si allontana, la luce si allarga, un riflesso passa sulla copertina, le scritte e i riquadri salgono a cascata; con ‹
+  //  la copertina torna nella sua tessera. Solo transform e opacity, tutto sotto i 0,7 s, i tasti si toccano subito; niente
+  //  volo con «riduci movimento», da un link o tornando indietro da un'altra schermata (la pagina e basta).
+  // =========================================================
+  var PAGINA_GIOCO = true;
+  var PRESENTA = {};   // id → [frase corta, durata] (SG.presenta, scritte in js/elenco-giochi.js)
+  function modoPrimo(modi, ultimo) {   // l'ultimo modo usato, se no «Online», se no il primo
+    return modi.filter(function (m) { return m.modo === ultimo; })[0] || modi.filter(function (m) { return m.modo === "online"; })[0] || modi[0] || null;
+  }
+  function fotoGioco(g) { return !window.SG_FOTO || SG_FOTO[g.id] ? "carte/giochi/" + g.id + ".jpg" : null; }
+  function segnaposto(g) { return el("div", { class: "pg-segnaposto sg-dal-gioco", text: g.icona || "🎲" }); }
+  function copertina(g) {
+    var f = fotoGioco(g); if (!f) return segnaposto(g);
+    var img = el("img", { src: f, alt: "", decoding: "async" });
+    img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(segnaposto(g), img); };
+    return img;
+  }
+  function vestiPagina(s, g) {
+    var p = PRESENTA[g.id] || [], cat = catDi(g), catN = cat ? ((CATEGORIE.filter(function (c) { return c.id === cat; })[0] || {}).nome || "") : "";
+    s.classList.add("pg");
+    if (cat) s.setAttribute("data-cat", cat);
+    var amb = el("div", { class: "pg-amb", "aria-hidden": "true" }, [ copertina(g) ]);
+    var hero = el("div", { class: "pg-hero" }, [ copertina(g), el("div", { class: "pg-luccica", "aria-hidden": "true" }) ]);
+    var info = el("div", { class: "pg-info" }, [
+      el("h2", { class: "pg-nome", text: g.nome }),
+      el("div", { class: "pg-pillole" }, [
+        el("span", { class: "pg-pil", text: soloGiocatori(g) }),
+        p[1] ? el("span", { class: "pg-pil", text: "⏱ " + p[1] }) : null,
+        catN ? el("span", { class: "pg-pil cat", text: catN }) : null
+      ]),
+      el("p", { class: "pg-frase", text: p[0] || g.descrizione || "" })
+    ]);
+    s.insertBefore(amb, s.firstChild);
+    s.insertBefore(hero, s._contenuto); s.insertBefore(info, s._contenuto);
+    s._contenuto.insertBefore(el("p", { class: "pg-etich", text: "Come giocate?" }), s._contenuto.firstChild);
+    s._hero = hero; s._amb = amb; s._info = info;
+  }
+  function fermo() { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+  // il tocco sulla tessera della home: dove sta la sua copertina (il volo parte da lì)
+  var voloDa = null, voloVia = null;
+  function preparaVolo(g, tess) {
+    voloDa = null;
+    if (!PAGINA_GIOCO || !tess || !tess.isConnected) return;
+    var im = tess.querySelector(".illustr"), foto = !!(im && im.complete && im.naturalWidth), box = foto ? im : tess.querySelector(".icona");
+    if (!box) return;
+    var r = box.getBoundingClientRect();
+    voloDa = { id: g.id, r: { left: r.left, top: r.top, width: r.width, height: r.height }, foto: foto ? (im.currentSrc || im.src) : null,
+      iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0, box: tess.querySelector(".icona") || box, home: tess.closest(".schermata"), y: window.scrollY || window.pageYOffset || 0, t: Date.now() };
+  }
+  function prendiVolo(g) { var v = voloDa; voloDa = null; return v && v.id === g.id && Date.now() - v.t < 1500 && !fermo() && v.r.width > 4 ? v : null; }
+  // il volo vero e proprio: chi lo chiama ha già mostrato la pagina (i tasti si toccano subito)
+  // dove sta davvero la copertina dentro il suo spazio (intera: se lo spazio è più basso, si rimpicciolisce al centro)
+  function rettoCopertina(hero, iw, ih) {
+    var r = hero.getBoundingClientRect(); if (!iw || !ih) return r;
+    var k = Math.min(r.width / iw, r.height / ih), w = iw * k, h = ih * k;
+    return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
+  }
+  function vola(s, v) {
+    var hero = s._hero, r1 = rettoCopertina(hero, v.foto ? v.iw : 0, v.ih);
+    if (!r1.width || !r1.height || !document.body.contains(hero)) return;
+    var finito = false, timer = 0, fantasma = null, cover = null;
+    function via() {   // (anche se a metà volo si tocca un riquadro: mostra() chiama questa)
+      if (finito) return; finito = true; voloVia = null; clearTimeout(timer);
+      if (fantasma && fantasma.parentNode) fantasma.parentNode.removeChild(fantasma);
+      if (cover && cover.parentNode) cover.parentNode.removeChild(cover);
+      hero.style.opacity = "";
+      // ⚠️ (4 dic 2026 sera, il proprietario: «dopo mezzo secondo… passa quello schemino nero») la classe pg-vola RESTA: toglierla
+      // rimetteva l'«entra» della schermata (da trasparente a piena in 0,25 s) a volo finito, e la pagina spariva per un attimo
+    }
+    voloVia = via;
+    s.classList.add("pg-vola");   // (niente «entra» della schermata: entrano i pezzi, uno dopo l'altro)
+    // 1) la home resta sotto un attimo, senza la copertina toccata, e si allontana sfumando
+    var home = v.home;
+    if (home && !home.isConnected) {
+      var ra = app.getBoundingClientRect();
+      fantasma = el("div", { class: "pg-fantasma", "aria-hidden": "true", style: "left:" + ra.left + "px;width:" + ra.width + "px" });
+      fantasma.inert = true;
+      home.style.position = "relative"; home.style.top = -v.y + "px"; home.style.animation = "none";
+      if (v.box) v.box.style.opacity = "0";
+      fantasma.appendChild(home);
+      document.body.insertBefore(fantasma, document.body.firstChild);
+      var cx = v.r.left + v.r.width / 2 - ra.left, cy = v.r.top + v.r.height / 2;
+      fantasma.style.transformOrigin = cx + "px " + cy + "px";
+      fantasma.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.93)" }], { duration: 300, delay: 40, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+    }
+    // 2) la copertina vola (prima si «preme» appena, poi si allarga fino al suo posto e rallenta alla fine)
+    cover = coverVolante(s, v, r1, false);
+    // 3) la luce della copertina si allarga su tutta la pagina
+    if (s._amb) s._amb.animate([{ opacity: 0, transform: "scale(.55)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 60, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+    // 4) le scritte e i riquadri salgono uno dopo l'altro
+    var pezzi = [].slice.call(s._info.children).concat([].slice.call(s._contenuto.children).reduce(function (a, c) {
+      return a.concat(c.classList.contains("modo-scelta") ? [].slice.call(c.children) : [c]); }, []));
+    pezzi.forEach(function (p, k) {
+      p.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 140 + Math.min(k, 9) * 25, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    });
+    hero.style.opacity = "0";
+    timer = setTimeout(function () {
+      if (finito) return;
+      hero.style.opacity = "";
+      // 5) arrivata: un riflesso di luce le passa sopra una volta (come sulle figurine d'oro)
+      var lu = hero.querySelector(".pg-luccica");
+      if (lu) lu.animate([{ transform: "translateX(-110%) skewX(-18deg)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "translateX(260%) skewX(-18deg)", opacity: 0 }], { duration: 300, easing: "ease-out" });
+      // la copertina che vola sfuma solo dopo due fotogrammi: intanto quella vera (che era nascosta) si è già disegnata sotto
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (finito) return;
+        if (cover) cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+        timer = setTimeout(via, 150);
+      }); });
+    }, 470);
+  }
+  // la copertina che vola: un riquadro grande come la copertina della pagina (r1), spostato e rimpicciolito sopra la tessera (r0).
+  // Dentro, la foto si rimpicciolisce al contrario quanto serve perché non si deformi mai (si scopre come si scopre la pagina).
+  // indietro = dalla pagina alla tessera
+  function coverVolante(s, v, r1, indietro) {
+    var W = r1.width, H = r1.height, iw = v.iw || W, ih = v.ih || H, k1 = Math.max(W / iw, H / ih);
+    var w1 = iw * k1, h1 = ih * k1, l1 = (W - w1) / 2, t1 = (H - h1) / 2;
+    var dentro = v.foto ? el("img", { src: v.foto, alt: "", style: "position:absolute;left:" + l1 + "px;top:" + t1 + "px;width:" + w1 + "px;height:" + h1 + "px;max-width:none" }) : segnaposto(giocoDa(v.id) || {});
+    if (!v.foto) dentro.style.cssText = "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px";
+    dentro.style.transformOrigin = (W / 2 - (v.foto ? l1 : 0)) + "px " + (H / 2 - (v.foto ? t1 : 0)) + "px";
+    var c = el("div", { class: "pg-volo", "aria-hidden": "true", style: "width:" + W + "px;height:" + H + "px" }, [ dentro ]);
+    document.body.appendChild(c);
+    var r0 = v.r, P = 0.96, PRESS = indietro ? 0 : 80, DUR = indietro ? 360 : 390, N = 14, fuori = [], dent = [];
+    function passo(q, sc) {   // q = 0 sulla tessera, 1 sulla pagina; sc = la «pressione» della tessera
+      var w = (r0.width + (W - r0.width) * q) * sc, h = (r0.height + (H - r0.height) * q) * sc;
+      var x = r0.left + (r1.left - r0.left) * q + (r0.width + (W - r0.width) * q - w) / 2, y = r0.top + (r1.top - r0.top) * q + (r0.height + (H - r0.height) * q - h) / 2;
+      var sx = w / W, sy = h / H, kk = Math.max(w / iw, h / ih) / k1;
+      return [ "translate(" + x + "px," + y + "px) scale(" + sx + "," + sy + ")", "scale(" + (kk / sx) + "," + (kk / sy) + ")" ];
+    }
+    var tot = PRESS + DUR;
+    if (PRESS) { var a = passo(0, 1); fuori.push({ transform: a[0], offset: 0 }); dent.push({ transform: a[1], offset: 0 }); }
+    for (var i = 0; i <= N; i++) {
+      var p = i / N, e = 1 - Math.pow(1 - p, 3), q = indietro ? 1 - e : e, b = passo(q, i === 0 && PRESS ? P : 1), off = (PRESS + DUR * p) / tot;
+      fuori.push({ transform: b[0], offset: off }); dent.push({ transform: b[1], offset: off });
+    }
+    if (PRESS) { fuori[0].easing = dent[0].easing = "ease-out"; }   // (la «pressione»)
+    c.animate(fuori, { duration: tot, fill: "forwards" });
+    dentro.animate(dent, { duration: tot, fill: "forwards" });
+    return c;
+  }
+  // ‹ dalla pagina del gioco: la copertina torna nella sua tessera (se la tessera si vede), la pagina sfuma
+  function tornaDallaPagina(s, g) {
+    var hero = s._hero, im = hero && hero.querySelector("img"), y = s._daHomeY;
+    var r1 = hero ? rettoCopertina(hero, im && im.naturalWidth, im && im.naturalHeight) : null;
+    if (voloVia) voloVia();
+    var foto = im && im.complete && im.naturalWidth ? (im.currentSrc || im.src) : null;
+    tornaHome();
+    if (y && app.querySelector(".home")) window.scrollTo(0, y);   // (si torna dove si era nella lista)
+    if (!r1 || !r1.width || fermo() || s.isConnected) return;
+    var t = app.querySelector('.home .tessera[data-gioco="' + g.id + '"]'); if (!t) return;
+    var box = (foto && t.querySelector(".illustr")) || t.querySelector(".icona"), r0 = box && box.getBoundingClientRect(), buco = t.querySelector(".icona") || box;
+    if (!r0 || !r0.width || r0.bottom < 0 || r0.top > (window.innerHeight || 0)) return;
+    var v = { id: g.id, r: r0, foto: foto, iw: foto ? im.naturalWidth : 0, ih: foto ? im.naturalHeight : 0 };
+    var homeS = t.closest(".schermata"); if (homeS) homeS.style.animation = "none";   // (la home sotto è già piena: la pagina sopra sfuma, mai tutte e due a metà sul fondo)
+    // la pagina resta sopra un attimo e sfuma; intanto la copertina rientra
+    var ra = app.getBoundingClientRect(), fantasma = el("div", { class: "pg-fantasma sopra", "aria-hidden": "true", style: "left:" + ra.left + "px;width:" + ra.width + "px" });
+    fantasma.inert = true; s.style.animation = "none"; hero.style.opacity = "0";
+    fantasma.appendChild(s); document.body.appendChild(fantasma);
+    fantasma.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" });
+    buco.style.opacity = "0";   // (tutta la foto della tessera: sotto c'è l'emoji di riserva)
+    var cover = coverVolante(s, v, r1, true), fatto = false;
+    function via() { if (fatto) return; fatto = true; voloVia = null; buco.style.opacity = ""; [fantasma, cover].forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }
+    voloVia = via; setTimeout(via, 380);
   }
   // l'ultimo modo scelto per ogni gioco (su questo telefono): nella prima schermata ha la scritta "l'ultima volta"
   function ultimoModo(g) { var o = leggiL("sg-ultimo-modo", {}); return (o && typeof o === "object" && o[g.id]) || null; }
@@ -2476,14 +2737,33 @@
     }, true);
   })();
 
+  // 🪶 (4 dic 2026) la home si disegna una volta sola, già col carattere dell'app («SG Testo», dentro lo stile). Prima si disegnava
+  // col carattere di riserva e, quando arrivava il nostro (un attimo dopo), il telefono rifaceva tutti i calcoli del testo
+  // (e le scritte cambiavano forma sotto gli occhi). Si aspetta il carattere al massimo 0,4 s, una volta sola all'apertura.
+  var carattereAtteso = false;
+  function aspettaCarattere(fn, self, args) {
+    if (carattereAtteso) return false;
+    carattereAtteso = true;
+    try {
+      var F = document.fonts, FONT = '1em "SG Testo"';
+      if (!F || !F.load || !F.check || F.check(FONT)) return false;
+      var fatto = false, via = function () { if (fatto) return; fatto = true; fn.apply(self, args); };
+      F.load(FONT).then(via, via);
+      setTimeout(via, 400);
+      return true;
+    } catch (e) { return false; }
+  }
+
   window.SG = {
+    presenta: function (o) { Object.keys(o || {}).forEach(function (id) { PRESENTA[id] = o[id]; }); },   // 🎬 la frase corta e la durata di ogni gioco (js/elenco-giochi.js)
     registra: function (gioco) { if (cuore.unisciScheda && cuore.unisciScheda(gioco)) return; giochiReg.push(gioco); ordinaGiochi(); },   // (va al suo posto nell'ordine del proprietario: se non c'è, in fondo. 📦 Il gioco che arriva dopo la sua scheda si copia dentro la scheda: js/cuore/scarica.js)
     audioCtx: audioCtx,
     listaProfilo: listaProfilo, salvaListaProfilo: salvaListaProfilo,   // liste salvate sul profilo di chi gioca
     // 🤖 i bot fissi, uguali in tutti i giochi: { id, nome, omino, frase, livello: "facile"|"medio"|"difficile", bot: true }
     // prendi(n, { livello, escludi: [nomi o id], caso }) = n bot diversi (stessi nello stesso ordine, se no a sorte con caso: true)
     bot: { tutti: function () { return cuore.botTutti().map(cuore.copiaBot); }, prendi: function (n, o) { return cuore.botPrendi(n, o); }, daId: function (id) { return cuore.botDaId(id); }, livelli: BOT_LIVELLI.slice() },
-    avviaApp: function () {
+    avviaApp: function avviaAppVero() {
+      if (aspettaCarattere(avviaAppVero, this, arguments)) return;   // 🪶 prima il carattere dell'app (vedi aspettaCarattere)
       if (window.SGTrasloco && SGTrasloco.inCorso()) return;   // 🏠📦 arrivano le cose del trasloco: la pagina si riapre da sola
       ordineAttivo = ordineSalvato(); ordinaGiochi();   // 🧩 l'ordine dei giochi visto l'ultima volta (subito: la home non salta)
       // 🙈 i giochi nascosti dipendono da chi è entrato (IL PAPPONE li può vedere): quando arriva o cambia il profilo si rifà la lista,

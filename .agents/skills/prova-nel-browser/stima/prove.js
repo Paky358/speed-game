@@ -1,0 +1,319 @@
+// PROVE di «Indovina il Numero» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
+//   (la cartella del progetto servita da un server statico sulla porta 8991, poi)
+//   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3,stima-b4
+// stima-b1 online: la tessera la vede solo IL PAPPONE (nascosto); saletta, «Comincia», partita intera in 3 domande (una sul
+//          gruppo): la stima segreta (mai nella foto), le stime in fila con le quote, le fiche, il numero vero, i punti giusti
+//          (+300 al più vicino, 🎯 Centro, fiche × quota, ultima doppia); Dina guarda col link (niente scala, targhetta del
+//          core); Ugo arriva a metà ed entra alla domanda dopo con 0 punti; classifica, tasti di fine, nuova partita.
+// stima-b2 online: l'host ricarica mentre si stima (la stima già data resta, nessuno torna in saletta), poi si spegne: un
+//          amico porta avanti la partita fino alla classifica.
+// stima-b3 sullo stesso telefono: in 3 passandosi il telefono, dalla tessera alla classifica del core.
+// stima-b4 i trofei del gioco nascosto: chi non vede il gioco non li vede, nemmeno nei totali per livello; IL PAPPONE sì.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
+  var ID = "stima", NOME = "Indovina il Numero", MIN = 3, MAX = 10;
+  var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
+  var X = W["PROVE_" + ID] = {};
+  function F(n) { return W.finestra(n); }
+  function chi(C, nome) { return (vm(C).players || []).filter(function (p) { return p.nome === nome || (nome === "Paky" && p.nome === "IL PAPPONE"); })[0] || null; }
+  function nomeDi(C, id) { var p = (vm(C).players || []).filter(function (x) { return x.id === id; })[0]; return p ? (p.nome === "IL PAPPONE" ? "Paky" : p.nome) : null; }
+  function tessera(w) { return [].find.call(w.document.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === NOME; }) || null; }
+  function scena(w) { return w && w.document.querySelector("." + ID + "-scena"); }
+  function errori() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" / ")); }
+  function vis(w, sel) { var x = w && w.document.querySelector(sel); return x && x.offsetParent ? x : null; }
+  // il dito sulla scala: un tocco all'altezza frac (0 = in cima) e «✅ Fatto»
+  X.stima = function (w, frac) {
+    var z = vis(w, ".stima-zona"); if (!z) return false;
+    var r = z.getBoundingClientRect(), y = r.top + r.height * frac, x = r.left + r.width / 2;
+    ["pointerdown", "pointerup"].forEach(function (t) { z.dispatchEvent(new w.PointerEvent(t, { clientX: x, clientY: y, pointerId: 7, bubbles: true, isPrimary: true, button: 0 })); });
+    var b = vis(w, ".stima-fatto"); if (!b) return false; b.click(); return true;
+  };
+  X.fiche = function (w, k) {
+    var righe = w.document.querySelectorAll(".stima-riga"); if (!righe.length || !vis(w, ".stima-fatto")) return false;
+    righe[k % righe.length].click(); righe[(k + 1) % righe.length].click();
+    w.document.querySelector(".stima-fatto").click(); return true;
+  };
+  X.avanti = function (w) { var b = vis(w, ".stima-fatto"); if (b && /Avanti|classifica/.test(b.textContent)) { b.click(); return true; } return false; };
+  // una partita online fino alla classifica: ogni domanda tutti stimano (frazioni diverse), puntano, poi chi tiene la partita va avanti
+  X.gioca = async function (C, opz) {
+    opz = opz || {};
+    var visti = {}, giri = 0;
+    while (vm(C).fase === "gioco" && giri++ < 400) {
+      var v = vm(C), k = v.qi + "|" + v.passo;
+      if (v.passo === "stima" || v.passo === "fiche") {
+        (v.players || []).forEach(function (p, i) {
+          if (p.via) return;
+          var n = p.nome === "IL PAPPONE" ? "Paky" : p.nome, w = F(n), fatti = v.passo === "stima" ? v.fattiS : v.fattiF;
+          if (!w || fatti.indexOf(p.id) >= 0 || visti[k + "|" + n]) return;
+          if (opz.ogni) opz.ogni(v, n);
+          if (v.passo === "stima" ? X.stima(w, 0.15 + 0.11 * i) : X.fiche(w, i)) visti[k + "|" + n] = 1;
+        });
+      } else if (v.passo === "rivela") {
+        if (opz.rivela && !visti[k]) { visti[k] = 1; opz.rivela(v); }
+        var h = F(nomeDi(C, v.tiene));
+        if (h) X.avanti(h);
+      }
+      await W.dorme(250);
+    }
+    if (vm(C).fase !== "fine") no("la partita non arriva alla classifica (domanda " + (vm(C).qi + 1) + ", passo " + vm(C).passo + ")");
+  };
+  X.stanza = async function (amici) {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    P.__stimaDomande = 3;
+    var C = await W.apriStanza(P, NOME);
+    for (var i = 0; i < amici.length; i++) {
+      await W.apriTel(amici[i], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * ((i + 1) % 6) });
+      var n = amici[i];
+      if (!await W.aspetta(function () { return !!chi(C, n); }, 8000)) no(n + " non entra in saletta");
+    }
+    return { C: C, P: P };
+  };
+  X.comincia = async function (C, P) {
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/); }, 5000)) no("l'host non ha «Comincia» («" + T(P).slice(0, 120) + "»)");
+    if (!await W.aspetta(function () { return vm(C).fase === "gioco"; }, 9000)) no("la partita non comincia (fase " + vm(C).fase + ")");
+  };
+  // i conti di una rivelazione, rifatti qui da capo e confrontati con quelli del gioco
+  function controllaConti(v, prima) {
+    var es = v.esito; if (!es) return no("rivelazione senza esito");
+    var k = es.doppia ? 2 : 1, atteso = {};
+    function dai(id, n) { atteso[id] = (atteso[id] || 0) + n * k; }
+    if (es.k === "v") {
+      var best = Math.min.apply(null, v.linea.map(function (s) { return Math.abs(s.v - es.r); }));
+      v.linea.forEach(function (s, i) {
+        if (Math.abs(s.v - es.r) === best) { s.ids.forEach(function (id) { dai(id, 300); }); Object.keys(es.fiche).forEach(function (id) { es.fiche[id].forEach(function (x) { if (x === s.v) dai(id, 100 * s.q); }); }); }
+        if (Math.abs(s.v - es.r) <= es.r * 0.01) s.ids.forEach(function (id) { dai(id, 200); });
+      });
+    } else es.ord.forEach(function (o) { if (o.pos <= 3) dai(o.id, [300, 150, 50][o.pos - 1]); });
+    (v.players || []).forEach(function (p) {
+      var a = (prima[p.id] || 0) + (atteso[p.id] || 0);
+      if (p.punti !== a) no(p.nome + " ha " + p.punti + " punti, dovevano essere " + a + " (domanda " + (v.qi + 1) + ")");
+    });
+  }
+
+  COPIONE.aggiungi(ID + "-b1", { nome: NOME + ": online in 3, Dina guarda, Ugo arriva a metà, conti, fine e nuova partita", fai: async function () {
+    var U = await W.apriTel("Ugo", { x: 740 });
+    if (!await W.aspetta(function () { return U.document.querySelectorAll(".tessera").length > 5; }, 8000)) no("la home di Ugo non ha le tessere");
+    if (tessera(U)) no("Ugo vede la tessera di «" + NOME + "»: il gioco deve nascere nascosto");
+    var amici = ["Giulia", "Luca"], Z = await X.stanza(amici), C = Z.C, P = Z.P;
+    await X.comincia(C, P);
+    var tutti = ["Paky"].concat(amici);
+    if (!await W.aspetta(function () { return tutti.every(function (n) { return vis(F(n), ".stima-zona"); }); }, 8000)) no("non tutti vedono la scala (" + tutti.filter(function (n) { return !vis(F(n), ".stima-zona"); }).join(", ") + ")");
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555 });
+    var D = F("Dina");
+    if (!await W.aspetta(function () { return scena(D) && /Guardi/.test(T(D)) && D.document.querySelector(".sg-guardo"); }, 8000)) no("Dina che guarda non vede la partita con la targhetta del core («" + T(D).slice(0, 140) + "»)");
+    if (vis(D, ".stima-zona")) no("Dina che guarda ha la scala per stimare");
+    if (chi(C, "Dina")) no("Dina che guarda è tra i giocatori");
+    await W.apriTel("Ugo", { hash: "gioco=" + ID + "&stanza=" + C, x: 740 });
+    if (!await W.aspetta(function () { return (vm(C).prossimi || []).some(function (p) { return p.nome === "Ugo"; }); }, 8000)) no("Ugo arrivato a metà non aspetta la domanda dopo");
+    if (chi(C, "Ugo")) no("Ugo arrivato a metà è entrato subito in partita");
+    if (!await W.aspetta(function () { return /Entri alla (domanda \d|prossima)/.test(T(F("Ugo"))); }, 6000)) no("Ugo non legge quando entra («" + T(F("Ugo")).slice(0, 120) + "»)");
+    var prima = {}, rivelazioni = 0, gruppo = 0, entrato = false, spoiler = [], salvati = [];
+    // 🏆 i trofei: si salvano solo a fine partita, una volta, mai per chi guarda (Dina)
+    W.__spiaProgressi = function (nome, a) { if (a && a[1] === ID) salvati.push({ nome: nome, incr: a[2] || [], set: a[4] || [], fase: vm(C).fase }); };
+    await X.gioca(C, {
+      ogni: function (v) {
+        var s = JSON.stringify(v);
+        if (v.esito || /"r":/.test(s) || /"stime"/.test(s)) spoiler.push("domanda " + (v.qi + 1) + " " + v.passo);
+        if (v.passo === "stima" && v.linea) spoiler.push("le stime in fila mentre si stima");
+        if (v.qi >= 1 && chi(C, "Ugo")) entrato = true;
+      },
+      rivela: function (v) {
+        rivelazioni++; if (v.q.k === "g") gruppo++;
+        controllaConti(v, v.esito.prima);
+        if (v.qi === v.n - 1 && !v.esito.doppia) no("l'ultima domanda non vale doppio");
+        if (v.q.k === "v" && v.linea.some(function (s, i) { return i && s.v > v.linea[i - 1].v; })) no("le stime non sono in fila dalla più alta");
+      }
+    });
+    if (spoiler.length) no("nella foto della partita c'erano cose segrete: " + spoiler.slice(0, 3).join(", "));
+    if (rivelazioni !== 3) no("le domande rivelate sono " + rivelazioni + " invece di 3");
+    if (gruppo !== 1) no("domande sul gruppo: " + gruppo + " invece di 1");
+    if (!entrato) no("Ugo non è entrato alla domanda dopo");
+    if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
+    var prestoT = salvati.filter(function (x) { return x.fase !== "fine"; });
+    if (prestoT.length) no("trofei salvati prima della fine: " + prestoT.map(function (x) { return x.nome; }).join(", "));
+    if (!await W.aspetta(function () { return tutti.concat(["Ugo"]).every(function (n) { return salvati.some(function (x) { return x.nome === n; }); }); }, 6000))
+      no("i trofei non li salvano tutti a fine partita (salvati: " + salvati.map(function (x) { return x.nome; }).join(", ") + ")");
+    if (salvati.some(function (x) { return x.nome === "Dina"; })) no("Dina che guarda ha salvato i trofei");
+    var vinc = (vm(C).classifica || []).filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
+    tutti.concat(["Ugo"]).forEach(function (n) {
+      var mie = salvati.filter(function (x) { return x.nome === n; }); if (mie.length !== 1) no(n + " ha salvato i trofei " + mie.length + " volte");
+      var inc = {}; (mie[0] ? mie[0].incr : []).forEach(function (p) { inc[p[0]] = p[1]; });
+      if (inc.partite !== 1) no(n + ": «partite» non è +1");
+      if ((inc.vittorie || 0) !== (vinc.indexOf(n) >= 0 ? 1 : 0)) no(n + ": la vittoria contata male (" + (inc.vittorie || 0) + ")");
+    });
+    var nTrofei = salvati.length;
+    if (!await W.aspetta(function () { var b = P.document.querySelector(".fine-tasti"); return b && b.querySelectorAll("button").length; }, 6000)) no("l'host non ha i tasti di fine del core");
+    var b = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll("button"), function (x) { return /Nuova partita|Rivincita/.test(x.textContent) && x.offsetParent; }); }, 6000);
+    if (!b) no("l'host non ha «Nuova partita»");
+    b.click();
+    if (!await W.aspetta(function () { return vm(C).fase === "lobby" && amici.concat(["Ugo"]).every(function (n) { return chi(C, n); }); }, 12000))
+      no("alla nuova partita non sono tutti in saletta (dentro: " + (vm(C).players || []).map(function (p) { return p.nome; }).join(", ") + ")");
+    if (salvati.length !== nTrofei) no("i trofei si sono salvati di nuovo con la nuova partita");
+    W.__spiaProgressi = null;
+    errori();
+    return "in 3 + Ugo arrivato a metà + Dina che guarda · 3 domande (1 sul gruppo) · conti giusti · niente segreti nella foto · trofei salvati una volta a fine partita (non da Dina) · nuova partita";
+  } });
+
+  COPIONE.aggiungi(ID + "-b2", { nome: NOME + ": l'host ricarica mentre si stima, poi si spegne (un amico porta avanti)", fai: async function () {
+    var amici = ["Giulia", "Luca", "Marco"], Z = await X.stanza(amici), C = Z.C;
+    await X.comincia(C, Z.P);
+    if (!await W.aspetta(function () { return vis(F("Giulia"), ".stima-zona"); }, 8000)) no("Giulia non vede la scala");
+    X.stima(F("Giulia"), 0.4);
+    if (!await W.aspetta(function () { return (vm(C).fattiS || []).length === 1; }, 6000)) no("la stima di Giulia non arriva");
+    await W.dorme(900);
+    var s0 = (W.statoStanza(C) || {})._s, saletta = {};
+    await W.ricarica("Paky");
+    var ok = await W.aspetta(function () {
+      amici.forEach(function (n) { var f = F(n); if (f && f.document.querySelector(".saletta-schermo")) saletta[n] = 1; });
+      var s = W.statoStanza(C) || {};
+      return s._s && s._s !== s0 && s._r && vm(C).fase === "gioco";
+    }, 12000);
+    if (!ok) no("dopo la ricarica dell'host la partita non riprende (fase " + vm(C).fase + ")");
+    if (!await W.aspetta(function () { return vm(C).passo === "stima"; }, 30000)) no("dopo il respiro non si torna a stimare (passo " + vm(C).passo + ")");
+    if ((vm(C).fattiS || []).length !== 1) no("dopo la ripresa la stima di Giulia non c'è più");
+    if (!await W.aspetta(function () { return /aspettiamo gli altri/.test(T(F("Giulia"))); }, 6000)) no("Giulia non ritrova la sua stima fatta («" + T(F("Giulia")).slice(0, 120) + "»)");
+    var ns = Object.keys(saletta); if (ns.length) no(ns.join(", ") + " è passato dalla saletta");
+    await W.dorme(900);
+    W.spegni("Paky");
+    if (!await W.aspetta(function () { var v = vm(C); return v.tiene && v.tiene !== "host" && v.fase === "gioco"; }, 45000)) no("l'host si è spento e nessuno porta avanti la partita");
+    var vice = nomeDi(C, vm(C).tiene);
+    if (!vice || amici.indexOf(vice) < 0) no("la partita la tiene «" + vice + "», che non è uno degli amici");
+    await X.gioca(C);
+    if (!await W.aspetta(function () { return amici.every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
+    errori();
+    return "ripresa con la stima di Giulia ancora lì · l'host si spegne e " + vice + " porta avanti fino alla classifica";
+  } });
+
+  COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": sullo stesso telefono in 3, dalla tessera alla classifica", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    P.__stimaDomande = 3;
+    var tess = await W.aspetta(function () { return tessera(P); }, 8000);
+    if (!tess) no("IL PAPPONE non trova la tessera di «" + NOME + "»"); tess.click();
+    var bm = await W.aspetta(function () { return P.document.querySelector(".sala-riga input") || [].find.call(P.document.querySelectorAll("button"), function (b) { return /Su questo telefono/.test(b.textContent) && b.offsetParent; }); }, 6000);
+    if (!bm) no("non c'è «Su questo telefono» («" + T(P).slice(0, 140) + "»)"); if (bm.tagName === "BUTTON") bm.click();
+    var nomi = ["Paky", "Giulia", "Luca"];
+    if (!await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 5000)) no("non si scrivono i nomi di chi gioca");
+    while (P.document.querySelectorAll(".sala-riga input").length < 3) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
+    [].forEach.call(P.document.querySelectorAll(".sala-riga input"), function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
+    for (var k = 0; k < 8 && !scena(P) && !/Passa il telefono/.test(T(P)); k++) {
+      await W.dorme(300);
+      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Inizia|Via|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
+      if (b) b.click();
+    }
+    var passaggi = 0, stime = 0, fiche = 0, avanti = 0, i = 0;
+    for (var g = 0; g < 300 && !/Fine partita/.test(T(P)); g++) {
+      await W.dorme(200);
+      var sono = [].find.call(P.document.querySelectorAll("button"), function (x) { return /^Sono .+▶/.test(x.textContent) && x.offsetParent; });
+      if (sono) { sono.click(); passaggi++; continue; }
+      if (vis(P, ".stima-zona") && X.stima(P, 0.2 + 0.2 * (i++ % 3))) { stime++; continue; }
+      if (vis(P, ".stima-riga") && vis(P, ".stima-fatto") && !/Avanti|classifica/.test(P.document.querySelector(".stima-fatto").textContent) && X.fiche(P, i++)) { fiche++; continue; }
+      if (X.avanti(P)) avanti++;
+    }
+    if (!/Fine partita/.test(T(P))) no("non arriva la classifica del core («" + T(P).slice(0, 160) + "»)");
+    if (stime < 9) no("le stime fatte sono " + stime + " invece di 9");
+    if (passaggi < 6) no("il telefono è passato di mano " + passaggi + " volte");
+    if (avanti < 2) no("«Avanti» toccato " + avanti + " volte");
+    errori();
+    return "in 3 sullo stesso telefono: " + stime + " stime, " + fiche + " puntate, " + passaggi + " passaggi di mano, fino alla classifica del core";
+  } });
+
+  // stima-b4 (4 dic 2026 sera): i trofei di un gioco nascosto non si vedono a chi non vede il gioco, nemmeno nei totali per livello
+  // in cima alla pagina dei trofei; IL PAPPONE (Paky) li vede.
+  COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": i trofei nascosti non contano nei totali di chi non vede il gioco", fai: async function () {
+    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(/\/\s*([\d.]+)/) || [])[1] || "").replace(/\./g, "") : NaN; }
+    var U = await W.apriTel("Ugo", { x: 740 }), P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    await W.aspetta(function () { return U.SGCuore && U.SGCuore.schermataSfide && P.SGCuore && P.SGCuore.schermataSfide; }, 8000);
+    U.SGCuore.schermataSfide(); P.SGCuore.schermataSfide(); await W.dorme(500);
+    var tu = tot(U), tp = tot(P), sU = U.SGCuore.trofeiDi(ID).length;
+    if (!(tu > 0) || !(tp > 0)) no("non trovo i totali del bronzo (Ugo " + tu + ", Paky " + tp + ")");
+    if (/Indovina il Numero/.test(U.document.body.textContent)) no("Ugo vede «" + NOME + "» nella pagina dei trofei");
+    if (!/Indovina il Numero/.test(P.document.body.textContent)) no("Paky (IL PAPPONE) non vede «" + NOME + "» nella pagina dei trofei (vede: " + [].map.call(P.document.querySelectorAll(".sg-nome"), function (e) { return e.textContent; }).join(", ") + " · giochi " + P.SGCuore.giochi.map(function (g) { return g.id; }).join(",") + ")");
+    if (tp - tu < 4) no("il bronzo di Ugo (" + tu + ") conta ancora i trofei nascosti (Paky " + tp + ")");
+    errori();
+    return "bronzo: Ugo " + tu + ", Paky " + tp + " · i " + sU + " trofei di «" + NOME + "» solo per IL PAPPONE";
+  } });
+
+  // stima-b5 (5 dic 2026, la caccia ai difetti): online in 3 (IL PAPPONE, Giulia, Luca), Dina guarda col link, Ugo arriva a metà;
+  //          Philae, una domanda sul gruppo, i Mondiali. Ugo legge «✋ Entri alla domanda 2» intero (prima «Entri alla prossima ·
+  //          Do…» tagliato); Dina non legge «Guardi» in alto (c'è la targhetta); i nomi nei punteggi e sulle righe delle stime mai
+  //          tagliati («IL PAPPO…», «IL / PAPPO»); mentre il numero (o la media) sale, sotto c'è solo il riquadro nascosto uguale per
+  //          ogni esito, mai quello vero (prima, nascosto ma alto quanto i vincitori, stringeva le stime prima del tempo); nella domanda
+  //          sul gruppo le scritte coi nomi non si toccano e non escono dallo schermo.
+  COPIONE.aggiungi(ID + "-b5", { nome: NOME + ": la caccia ai difetti (chi arriva tardi, nomi interi, niente indizi mentre il numero sale, scritte che non si toccano)", fai: async function () {
+    var DOM = ["Quanti chili pesava Philae", "Che percentuale di noi riuscirebbe a non ridere", "Quanti spettatori in tutto hanno assistito alle 64 partite"];
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: function (w) { w.__stimaForza = DOM.slice(); w.__stimaDomande = 3; } });
+    P.__stimaForza = DOM.slice(); P.__stimaDomande = 3;
+    var C = await W.apriStanza(P, NOME), amici = ["Giulia", "Luca"], tutti = ["Paky"].concat(amici), visti = {};
+    for (var i = 0; i < amici.length; i++) {
+      await W.apriTel(amici[i], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * (i + 1) });
+      var nn = amici[i]; if (!await W.aspetta(function () { return !!chi(C, nn); }, 8000)) no(nn + " non entra in saletta");
+    }
+    await X.comincia(C, P);
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555 });
+    await W.apriTel("Ugo", { hash: "gioco=" + ID + "&stanza=" + C, x: 740 });
+    var D = F("Dina"), U = F("Ugo");
+    if (!await W.aspetta(function () { return scena(D) && D.document.querySelector(".sg-guardo"); }, 8000)) no("Dina che guarda non vede la partita con la targhetta");
+    var tit = await W.aspetta(function () { var t = U.document.querySelector(".stima-tit"); return t && /Entri/.test(t.textContent) ? t : null; }, 8000);
+    if (!tit) no("Ugo arrivato a metà non legge quando entra");
+    if (tit.textContent !== "✋ Entri alla domanda 2") no("Ugo legge «" + tit.textContent + "» invece di «✋ Entri alla domanda 2»");
+    if (tit.scrollWidth > tit.clientWidth + 1) no("il titolo di Ugo si taglia («" + tit.textContent + "»)");
+    if (/Guardi/.test((D.document.querySelector(".stima-tit") || {}).textContent || "")) no("Dina che guarda col link legge «Guardi» in alto e nella targhetta");
+    function segna(k) { visti[k] = (visti[k] || 0) + 1; }
+    // i nomi interi e le scritte della domanda sul gruppo, su tutti i telefoni
+    function guarda(quando) {
+      tutti.concat(["Dina", "Ugo"]).forEach(function (n) {
+        var w = F(n), d = w.document;
+        [].forEach.call(d.querySelectorAll(".stima-chip b"), function (b) { if (b.scrollWidth > b.clientWidth + 1) segna("il nome «" + b.textContent + "» si taglia nei punteggi (" + n + ", " + quando + ")"); });
+        [].forEach.call(d.querySelectorAll(".stima-rv small"), function (s) { if (s.offsetParent && (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 1)) segna("il nome «" + s.textContent + "» si taglia sulla riga della stima (" + n + ", " + quando + ")"); });
+        var sp = [].slice.call(d.querySelectorAll(".stima-pg span")).map(function (s) { return { t: s.textContent, r: s.getBoundingClientRect() }; });
+        sp.forEach(function (a, i) {
+          if (a.r.left < -0.5 || a.r.right > w.innerWidth + 0.5) segna("«" + a.t + "» esce dallo schermo (" + n + ")");
+          sp.slice(i + 1).forEach(function (b) { if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1) segna("«" + a.t + "» e «" + b.t + "» una sopra l'altra (" + n + ")"); });
+        });
+      });
+    }
+    // mentre il numero sale: sotto solo il riquadro nascosto uguale per tutti; quando si ferma, quello vero
+    var salite = 0, arrivi = 0;
+    async function salita(v) {
+      var fine = Date.now() + 7000, q = v.qi;
+      while (Date.now() < fine && vm(C).qi === q && vm(C).passo === "rivela") {
+        tutti.concat(["Dina", "Ugo"]).forEach(function (n) {
+          var d = F(n).document, so = d.querySelector(".stima-sotto-riv"); if (!so) return;
+          var fermo = d.querySelector(".stima-segno.fermo, .stima-media.fermo");
+          if (!fermo) {
+            salite++;
+            if (so.querySelector(".stima-esito:not(.finto)")) segna("mentre sale c'è già il riquadro vero dei punti (" + n + ", domanda " + (q + 1) + ")");
+            if (/Fiche giuste|Centro!|Più vicin[oi]: [^—]|🥈|🥉/.test(so.textContent)) segna("mentre sale si legge già chi vince nel riquadro nascosto (" + n + ")");
+          } else {
+            arrivi++;
+            if (so.querySelector(".finto") || !so.querySelector(".stima-esito.su")) segna("a numero fermo il riquadro dei punti non è quello vero (" + n + ")");
+          }
+        });
+        guarda("domanda " + (q + 1) + ", rivelazione");
+        await W.dorme(150);
+      }
+    }
+    var corse = [];
+    await X.gioca(C, {
+      ogni: function (v, n) {
+        if (v.passo === "fiche") guarda("domanda " + (v.qi + 1) + ", fiche");
+        // la scala (prima di toccarla): niente di disegnato (l'«1» in fondo, la linea) all'altezza della scritta «Trascina sulla scala…»
+        var d = F(n).document, cv = d.querySelector(".stima-cv"), a = d.querySelector(".stima-aiuto");
+        if (v.passo === "stima" && cv && a && a.offsetParent && cv.height) {
+          var rc = cv.getBoundingClientRect(), ra = a.getBoundingClientRect(), k = cv.height / rc.height, y0 = Math.max(0, Math.floor((ra.top - rc.top) * k)), x0 = Math.max(0, Math.floor((ra.left - rc.left) * k));
+          var px = cv.height > y0 ? cv.getContext("2d").getImageData(x0, y0, Math.max(1, Math.min(cv.width - x0, Math.ceil(ra.width * k))), cv.height - y0).data : [], tocca = false;
+          for (var j = 3; j < px.length; j += 4) if (px[j] > 60) { tocca = true; break; }
+          if (tocca) segna("la scala disegna sopra la scritta «Trascina sulla scala…» (" + n + ", domanda " + (v.qi + 1) + ")");
+        }
+      },
+      rivela: function (v) { corse.push(salita(v)); }
+    });
+    await Promise.all(corse);
+    Object.keys(visti).forEach(function (k) { no(k + (visti[k] > 1 ? " ×" + visti[k] : "")); });
+    if (!salite || !arrivi) no("non ho visto il numero salire (" + salite + ") e fermarsi (" + arrivi + ")");
+    if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
+    errori();
+    return "Ugo legge «✋ Entri alla domanda 2» · nomi interi · mentre sale solo il riquadro uguale per tutti (" + salite + " controlli), poi quello vero (" + arrivi + ") · le scritte della domanda sul gruppo non si toccano";
+  } });
+})();

@@ -545,6 +545,24 @@
     { gioco: "lunghezza", livello: "argento", icona: "📶", nome: "Stessa Frequenza",   desc: "Finisci 10 partite",                                  stat: "partite",         meta: 10 },
     { gioco: "lunghezza", livello: "oro",     icona: "🏆", nome: "Campioni d'Onda",    desc: "Vinci 15 partite",                                    stat: "vittorie",        meta: 15 },
     { gioco: "lunghezza", livello: "oro",     icona: "🔭", nome: "Occhio di Lince",    desc: "Fai centro 40 volte",                                 stat: "centri",          meta: 40 },
+    // 🎯 Indovina il Numero (id stima, 4 dic 2026: i quattro scelti dal Cervello col proprietario). Contano solo le partite finite
+    // con almeno 3 persone, mai per chi guarda; si salvano a fine partita (salvaTrofei in js/games/stima.js)
+    { gioco: "stima", livello: "bronzo",   icona: "🎯", nome: "Centro!",            desc: "Fai centro: la tua stima entro l'1% del numero vero",  stat: "centri",       meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "🎯", nome: "Mira Sicura",        desc: "Fai centro 5 volte",                                  stat: "centri",       meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "🎯", nome: "Cecchino",           desc: "Fai centro 15 volte",                                 stat: "centri",       meta: 15 },
+    { gioco: "stima", livello: "diamante", icona: "🎯", nome: "Occhio Bionico",     desc: "Fai centro 40 volte",                                 stat: "centri",       meta: 40 },
+    { gioco: "stima", livello: "bronzo",   icona: "🪙", nome: "Scommettitore",      desc: "Punta 5 fiche sulla stima più vicina",                stat: "ficheGiuste",  meta: 5 },
+    { gioco: "stima", livello: "argento",  icona: "🪙", nome: "Puntata Furba",      desc: "Punta 25 fiche sulla stima più vicina",               stat: "ficheGiuste",  meta: 25 },
+    { gioco: "stima", livello: "oro",      icona: "🪙", nome: "Banco Battuto",      desc: "Punta 100 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 100 },
+    { gioco: "stima", livello: "diamante", icona: "🪙", nome: "Re delle Fiche",     desc: "Punta 300 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 300 },
+    { gioco: "stima", livello: "bronzo",   icona: "🦅", nome: "Occhio di Falco",    desc: "Vinci la tua prima partita",                          stat: "vittorie",     meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "🦅", nome: "Stimatore",          desc: "Vinci 5 partite",                                     stat: "vittorie",     meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "🦅", nome: "Calcolatrice Umana", desc: "Vinci 20 partite",                                    stat: "vittorie",     meta: 20 },
+    { gioco: "stima", livello: "diamante", icona: "🦅", nome: "Oracolo dei Numeri", desc: "Vinci 50 partite",                                    stat: "vittorie",     meta: 50 },
+    { gioco: "stima", livello: "bronzo",   icona: "👥", nome: "Ci Conosco Bene",    desc: "Vai più vicino di tutti alla media in una domanda su di voi", stat: "primiGruppo", meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "👥", nome: "Lettore di Menti",   desc: "Vai più vicino di tutti alla media 5 volte",           stat: "primiGruppo",  meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "👥", nome: "Anima del Gruppo",   desc: "Vai più vicino di tutti alla media 20 volte",          stat: "primiGruppo",  meta: 20 },
+    { gioco: "stima", livello: "diamante", icona: "👥", nome: "So Tutto di Voi",    desc: "Vai più vicino di tutti alla media 50 volte",          stat: "primiGruppo",  meta: 50 },
   ];
 
   // ---- 🏆 LA MINI ASTA FANTACALCIO (24 nov 2026, la lista del proprietario: le idee di Gemini controllate sul gioco vero con le
@@ -718,7 +736,8 @@
     }
     var totFatti = 0, totTrofei = 0, platini = 0, conPlatino = 0, perLiv = {};
     ["bronzo", "argento", "oro", "diamante"].forEach(function (l) { perLiv[l] = { fatti: 0, tot: 0 }; });
-    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
+    var vedo = {}; giochi.forEach(function (g) { vedo[g.id] = 1; });   // (4 dic 2026: i trofei dei giochi nascosti non contano nei totali di chi non li vede)
+    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p || !vedo[t.gioco]) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
     giochi.forEach(function (g) { var c = contaTrofei(prof, g.id); totFatti += c.fatti; totTrofei += c.tot; if (c.tot) conPlatino++; if (platinato(prof, g.id)) platini++; });
     var pctTot = Math.floor(totFatti * 100 / Math.max(1, totTrofei));
     function cella(cls, ico, nome, f, t) {
