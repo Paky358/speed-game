@@ -128,7 +128,7 @@
     tombola:         ["Le cartelle sul telefono, il cartellone e la smorfia.", "15 min"],
     arena:           ["24 sfidanti su un'isola: fate le coppie e guardate chi resta.", "10 min"],
     stima:           ["Spara il tuo numero, punta sul più vicino.", "10 min"],
-    quiz:            ["Rispondi in fretta e tira i malus agli amici.", "10 min"]
+    quiz:            ["Rispondi in fretta e manda i poteri agli amici.", "10 min"]
   });
 
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
@@ -188,6 +188,6 @@
   scheda("tombola", "tombola", {"nome":"Tombola","icona":"🧺","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("arena", "arena", {"nome":"L'Arena","icona":"🏟️","tema":"oro","descrizione":"24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Ognuno fa la sua coppia, poi si guarda tutti insieme","amici":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("stima", "stima", {"nome":"Indovina il Numero","icona":"🎯","tema":"oro","descrizione":"Quanti gradini ha il Torrazzo di Cremona? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.","giocatoriMin":3,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno dà il suo numero di nascosto","amici":true,"min":3}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
-  scheda("quiz", "quiz", {"nome":"Il Quiz","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto tirate i malus agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[{"modo":"prova","icona":"🧪","nome":"Prova da solo","sotto":"Solo per te: tu contro 3 Bot, 15 domande","soloPer":"IL PAPPONE","diretto":true}],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
+  scheda("quiz", "quiz", {"nome":"Il Quiz","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto mandate i poteri agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[{"modo":"prova","icona":"🧪","nome":"Prova da solo","sotto":"Solo per te: tu contro 3 Bot, 15 domande","soloPer":"IL PAPPONE","diretto":true}],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   // <<< SCHEDE
 })();
