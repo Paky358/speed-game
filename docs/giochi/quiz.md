@@ -11,7 +11,7 @@ Riassunto completo in D:/SG-quiz-prove/DECISIONI.md. La versione con la RUOTA (s
 1. **Il voto della categoria** (`votazione`, `vota`, `scegli`): prima di ogni giro escono 3 categorie (`OPZ`) e tutti votano dal telefono (8 s, `T_BASE.voto`; se votano tutti si va avanti subito). Vince la più votata; a pari voti (o nessun voto) una a caso, con la luce che salta tra le pari 1-2 s (`H.luce`: `seq` e `dur`, uguale su tutti i telefoni). Le 3 categorie cambiano ogni volta (prima quelle mai proposte nella partita, `H.offerte`) e una categoria già giocata non torna (`H.usate`). Chi guarda vede il voto ma non vota.
 2. **3 domande per categoria** (`DOM_GIRO`), prima più facile, poi media, poi difficile (`ORDINE_D`), mai una già uscita nella partita; memoria delle uscite sul telefono di chi tiene la partita (`sg-quiz-uscite`, 5.000). Corta 4 categorie (12 domande), Normale 5 (15, di partenza), Lunga 7 (21).
 3. **Rispondono TUTTI**, ognuno dal suo telefono, un tocco solo. Domanda, risposte e malus arrivano insieme. Quando hanno risposto tutti si va subito al risultato.
-4. **I punti** (`valore`): il valore resta FERMO a 500 per i primi 6 s (`T_BASE.fermo`), poi scende fino a 0 in 12 s (`scende`), a passi di 10. Giusta = + il valore in quel momento; SBAGLIATA = − il valore in quel momento (sbagliata subito = −500); nessuna risposta = 0. Il totale può andare sotto zero. Il tempo lo misura il telefono di chi risponde.
+4. **I punti** (`valore`): il valore resta FERMO a 500 per i primi 4 s (`T_BASE.fermo`; erano 6 fino al 5 dic 2026, il proprietario: «500 fermi per 4 secondi»), poi scende fino a 0 in 12 s (`scende`), a passi di 10. Giusta = + il valore in quel momento; SBAGLIATA = − il valore in quel momento (sbagliata subito = −500); nessuna risposta = 0. Il totale può andare sotto zero. Il tempo lo misura il telefono di chi risponde.
 5. **Il risultato**: «✅ Giusta! +420» (verde), «❌ Sbagliata: −380» (rosso), «⏰ Nessuna risposta: 0 punti»; sotto ogni risposta chi l'ha data coi punti col segno; i fumetti sui punteggi in alto (rossi quelli in meno). Si vede anche chi ha tirato cosa a chi.
 6. Classifica: punti e giuste.
 
@@ -27,7 +27,7 @@ Riassunto completo in D:/SG-quiz-prove/DECISIONI.md. La versione con la RUOTA (s
   - 🌀 **Giostra**: le risposte cambiano posto due volte (dopo ogni scambio un attimo di blocco, così il dito non prende quella arrivata al suo posto);
   - 🐛 **Tarlo**: si mangia un po' di lettere della domanda e delle risposte;
   - 🪞 **Specchio**: domanda e risposte allo specchio;
-  - ⏱️ **Fretta**: metà del tempo (3 s fermo, poi giù in 6 s).
+  - ⏱️ **Fretta**: metà del tempo (2 s fermo, poi giù in 6 s).
 - Un malus tirato a chi esce torna a chi l'aveva tirato.
 
 ## Online
