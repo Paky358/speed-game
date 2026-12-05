@@ -110,7 +110,88 @@
       speechSynthesis.speak(u);
     } catch (e) {}
   }
-  function zitto() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  function zitto() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} zittoNonno(); }
+
+  // 🗣️ LA VOCE DEL NONNO (5 dic 2026): i 90 numeri e i modi di dire della smorfia napoletana registrati da una persona vera,
+  // al posto della voce del telefono. L'elenco è data/tombola-nonno.js (lo scrive il programma del taglio,
+  // D:/SG-tombola-prove/voce/taglia.mjs): n/d dicono se c'è il file del numero (suoni/tombola/nonno/nNN.mp3) e del modo di dire
+  // (dNN.mp3), p i premi (p-ambo.mp3…). Finché non c'è (null) tutto resta come prima.
+  // MP3 mono: suona su Android, iPhone e computer. I file si scaricano SOLO nel cartellone con la voce del nonno accesa
+  // (i numeri sempre, i modi di dire solo con la smorfia napoletana): si tengono compressi (circa 1 MB) e si aprono uno alla volta.
+  // 🎙️ Sul telefono di IL PAPPONE ci sono anche le voci registrate con lo strumento «Voce della Tombola» (js/games/tombola-voce.js,
+  // NN.loc = { k: 1 }): il cartellone le usa subito, prima ancora che diventino file del sito, e al posto di quelle del sito.
+  var NN = { raw: {}, prom: {}, src: [], fine: 0, coda: [], vivi: 0, gen: 0, pg: 0, loc: null };   // gen: cambia a ogni «zitto»; pg: a ogni uscita (ferma lo scaricare)
+  function nonno() { var x = window.SG_TOMBOLA_NONNO; return x && x.dir && typeof x.n === "string" && x.n.indexOf("1") >= 0 ? x : null; }
+  function locale(k) { return !!(NN.loc && NN.loc[k] && window.SGTombolaVoce); }
+  function voceNonno() { return !!nonno() || (!!NN.loc && !!window.SGTombolaVoce && Object.keys(NN.loc).some(function (k) { return k.charAt(0) === "n"; })); }
+  function haNonno(k) {   // k = "n12", "d12", "p-ambo"
+    if (locale(k)) return true;
+    var x = nonno(); if (!x) return false;
+    if (k.charAt(0) === "p") return !!(x.p && x.p[k.slice(2)]);
+    var n = +k.slice(1); return n >= 1 && n <= 90 && (k.charAt(0) === "n" ? x.n : x.d).charAt(n - 1) === "1";
+  }
+  function dueC(n) { return n < 10 ? "0" + n : String(n); }
+  function prendiNonno(k) {   // scarica un file (una volta sola): la promessa dà l'ArrayBuffer o null
+    if (NN.raw[k]) return Promise.resolve(NN.raw[k]);
+    if (NN.prom[k]) return NN.prom[k];
+    var x = nonno(); if (!x || !haNonno(k) || !window.fetch) return Promise.resolve(null);
+    NN.prom[k] = fetch(x.dir + k + ".mp3?v=" + x.v).then(function (r) { if (!r.ok) throw new Error("manca"); return r.arrayBuffer(); })
+      .then(function (b) { NN.raw[k] = b; return b; })
+      .catch(function () { delete NN.prom[k]; return null; });
+    return NN.prom[k];
+  }
+  // scarica in sottofondo, 3 alla volta, prima quelli che usciranno presto (l'ordine del panariello)
+  function precaricaNonno(lista) {
+    var g = ++NN.pg;
+    NN.coda = lista.filter(function (k) { return haNonno(k) && !locale(k) && !NN.raw[k]; });
+    NN.avanti = function () {
+      if (g !== NN.pg) return;
+      while (NN.vivi < 3 && NN.coda.length) {
+        var k = NN.coda.shift(); if (NN.raw[k]) continue;
+        NN.vivi++;
+        prendiNonno(k).then(function () { NN.vivi--; if (NN.avanti) NN.avanti(); });
+      }
+    };
+    NN.avanti();
+  }
+  function fermaScarico() { NN.pg++; NN.avanti = null; NN.coda = []; }
+  function apriNonno(c, k) {   // ArrayBuffer → AudioBuffer (una copia: decodeAudioData si «mangia» il buffer)
+    if (locale(k)) return SGTombolaVoce.buffer(c, k);
+    return prendiNonno(k).then(function (b) {
+      if (!b) return null;
+      return new Promise(function (ok) { try { c.decodeAudioData(b.slice(0), ok, function () { ok(null); }); } catch (e) { ok(null); } });
+    });
+  }
+  function zittoNonno() {
+    NN.gen++;
+    NN.src.forEach(function (s) { try { s.stop(); } catch (e) {} });
+    NN.src = []; NN.fine = 0;
+  }
+  // dice in fila i pezzi (es. ["n47", "d47"]), con una piccola pausa tra numero e modo di dire. Se il primo pezzo non arriva
+  // entro 1,5 s (rete lenta), dice tutto la voce del telefono (riserva). Torna quando finirà (ms da adesso), nella promessa.
+  function diciNonno(pezzi, riserva) {
+    zitto();
+    var c = SG.audioCtx && SG.audioCtx(), g = NN.gen;
+    if (!c) { if (riserva) parla(riserva); return; }
+    var scaduto = false, tR = setTimeout(function () { scaduto = true; if (g === NN.gen && riserva) parla(riserva); }, 1500);
+    NN.fine = Date.now() + 1500;   // finché non parte, conta come «sta parlando»
+    // (il primo pezzo è il numero: se manca quello, meglio la voce del telefono intera che il solo modo di dire)
+    Promise.all(pezzi.map(function (k) { return haNonno(k) ? apriNonno(c, k) : null; })).then(function (bufs) {
+      clearTimeout(tR);
+      if (g !== NN.gen || scaduto) return;
+      if (!bufs[0]) { if (riserva) parla(riserva); NN.fine = 0; return; }
+      bufs = bufs.filter(Boolean);
+      var t = c.currentTime + 0.2;   // dopo il «din» del numero che esce
+      bufs.forEach(function (b, i) {
+        var s = c.createBufferSource(); s.buffer = b; s.connect(c.destination);
+        try { s.start(t); } catch (e) {}
+        NN.src.push(s);
+        t += b.duration + (i < bufs.length - 1 ? 0.35 : 0);
+      });
+      NN.fine = Date.now() + Math.round((t - c.currentTime) * 1000);
+    });
+  }
+  function parlaNonno() { return NN.fine > Date.now() ? NN.fine - Date.now() : 0; }   // ms che mancano alla fine della voce
 
   // =========================================================
   //  LE REGOLE (senza grafica): le cartelle a serie, i premi, il piatto
@@ -1023,10 +1104,23 @@
     function nuovoC(vecchio) {
       var v = vecchio || C || {};
       return { mazzo: mescola(colonna(0).concat(colonna(1), colonna(2), colonna(3), colonna(4), colonna(5), colonna(6), colonna(7), colonna(8))),
-        estr: [], premi: {}, ritmo: v.ritmo || "mano", cat: v.cat || "napoletana", voce: v.voce !== false, tombolino: v.tombolino !== false };
+        estr: [], premi: {}, ritmo: v.ritmo || "mano", cat: v.cat || "napoletana", voce: v.voce !== false, chi: v.chi || "", tombolino: v.tombolino !== false };
     }
     function salva() { scrivi(CHIAVE_CART, C); }
+    // 🗣️ chi parla: la voce del nonno (di partenza quando c'è) o quella del telefono
+    function colNonno() { return C.voce && voceNonno() && C.chi !== "telefono"; }
+    function scaricaNonno() {   // solo con la voce del nonno accesa: prima i numeri che usciranno presto, poi i premi
+      if (!colNonno()) { fermaScarico(); return; }
+      var l = [];
+      C.mazzo.forEach(function (x) { l.push("n" + dueC(x)); if (C.cat === "napoletana") l.push("d" + dueC(x)); });
+      PREMI.forEach(function (p) { if (p !== "tombolino" || C.tombolino) l.push("p-" + p); });
+      precaricaNonno(l);
+    }
     var to = null, viva = true, occupato = false;
+    function vociLocali() {   // le voci registrate su questo telefono (solo chi ha lo strumento)
+      if (!(window.SGTombolaVoce && SGTombolaVoce.puo())) return;
+      SGTombolaVoce.indice().then(function (ix) { NN.loc = ix; if (viva) { disegnaOpz(); scaricaNonno(); } });
+    }
     function ferma() { if (to) { clearTimeout(to); to = null; } }
 
     var pal = pallina(el), tab = tabellone(el);
@@ -1036,7 +1130,7 @@
       if (!C.estr.length) return via();
       t.conferma("Uscire dal cartellone?", "La tombola resta qui: se rientri, riprende da dove era.", "Esci", via);
     } });
-    function via() { viva = false; ferma(); zitto(); window.removeEventListener("resize", forma); document.documentElement.classList.remove("tb-tv"); t.esci(); }
+    function via() { viva = false; ferma(); zitto(); fermaScarico(); window.removeEventListener("resize", forma); document.documentElement.classList.remove("tb-tv"); t.esci(); }
     var premiBox = el("div", { class: "tb-premi tb-premi-mano" });
     var btEstrai = el("button", { class: "btn btn-primario tb-estrai", text: "🧺 Estrai", onclick: function () { estrai(); } });
     var ritmoBox = el("div", { class: "tb-ritmi" });
@@ -1075,11 +1169,22 @@
       // la smorfia: si passa da una all'altra (napoletana, le altre, niente)
       var cats = smorfie().map(function (x) { return x.id; }).concat(["no"]), cc = catSmorfia(C.cat);
       opzBox.appendChild(el("button", { class: "tb-chip" + (cc ? " attiva" : ""), text: cc ? (cc.icona || "📜") + " Smorfia: " + cc.nome : "📜 Niente smorfia", onclick: function () {
-        var i = cats.indexOf(cc ? cc.id : "no"); C.cat = cats[(i + 1) % cats.length]; salva(); disegnaOpz(); pal.mostra(C.estr[C.estr.length - 1] || null, C.cat, false);
+        var i = cats.indexOf(cc ? cc.id : "no"); C.cat = cats[(i + 1) % cats.length]; salva(); disegnaOpz(); pal.mostra(C.estr[C.estr.length - 1] || null, C.cat, false); scaricaNonno();
       } }));
-      opzBox.appendChild(el("button", { class: "tb-chip" + (C.voce ? " attiva" : ""), text: "🔊 Voce", onclick: function () { C.voce = !C.voce; salva(); if (!C.voce) zitto(); disegnaOpz(); } }));
+      if (voceNonno()) {   // con la voce del nonno: nonno → telefono → senza voce → nonno
+        var stato = !C.voce ? "no" : C.chi === "telefono" ? "telefono" : "nonno";
+        opzBox.appendChild(el("button", { class: "tb-chip tb-voce" + (C.voce ? " attiva" : ""), text: stato === "nonno" ? "🗣️ Voce del nonno" : stato === "telefono" ? "🔊 Voce del telefono" : "🔇 Senza voce", onclick: function () {
+          if (stato === "nonno") { C.voce = true; C.chi = "telefono"; } else if (stato === "telefono") { C.voce = false; } else { C.voce = true; C.chi = "nonno"; }
+          salva(); zitto(); disegnaOpz(); scaricaNonno();
+        } }));
+      } else opzBox.appendChild(el("button", { class: "tb-chip" + (C.voce ? " attiva" : ""), text: "🔊 Voce", onclick: function () { C.voce = !C.voce; salva(); if (!C.voce) zitto(); disegnaOpz(); } }));
+      // 🎙️ solo IL PAPPONE: lo strumento per registrare la voce (si apre sopra il cartellone; uscendo, le voci nuove si usano subito)
+      if (window.SGTombolaVoce && SGTombolaVoce.puo()) opzBox.appendChild(el("button", { class: "tb-chip tb-registra", text: "🎙️ Registra la voce", onclick: function () {
+        ferma(); zitto();
+        SGTombolaVoce.apri(function () { if (!viva) return; vociLocali(); programma(); });
+      } }));
       opzBox.appendChild(el("button", { class: "tb-chip", text: "↺ Nuova", onclick: function () {
-        t.conferma("Ricominciare la tombola?", "Il tabellone si svuota e i numeri tornano nel panariello.", "Ricomincia", function () { ferma(); C = nuovoC(C); salva(); tutto(); programma(); });
+        t.conferma("Ricominciare la tombola?", "Il tabellone si svuota e i numeri tornano nel panariello.", "Ricomincia", function () { ferma(); zitto(); C = nuovoC(C); salva(); tutto(); programma(); scaricaNonno(); });
       } }));
     }
     // i premi da segnare a mano (le cartelle sono di carta): tocca quando qualcuno grida «Ambo!»
@@ -1101,7 +1206,7 @@
       festaBox.appendChild(el("div", { class: "tb-festa-in mia" }, [el("div", { class: "tb-festa-t", text: (p === "tombola" || p === "tombolino" ? "🎉 " : "✨ ") + NOME_PREMIO[p].toUpperCase() + "!" })]));
       festaBox.classList.remove("su"); void festaBox.offsetWidth; festaBox.classList.add("su");
       if (p === "tombola" || p === "tombolino") FX.tombola(); else FX.premio();
-      if (C.voce) parla(NOME_PREMIO[p] + "!");
+      if (colNonno() && haNonno("p-" + p)) diciNonno(["p-" + p], NOME_PREMIO[p] + "!"); else if (C.voce) parla(NOME_PREMIO[p] + "!");
       setTimeout(function () { festaBox.classList.remove("su"); }, 2400);
     }
     function infoTx() { setTx(info, C.estr.length + "/90 numeri usciti" + (C.mazzo.length ? "" : " · finiti!")); }
@@ -1121,7 +1226,11 @@
         occupato = false;
         pal.mostra(x, C.cat); FX.esce(); tab.agg(C.estr); ultimiTx(); infoTx(); disegnaPremi();
         btEstrai.disabled = !C.mazzo.length;
-        if (C.voce) { var f = smorfia(C.cat, x); parla(x + (f ? ". " + f.t : "")); }
+        if (C.voce) {
+          var f = smorfia(C.cat, x), riserva = x + (f ? ". " + f.t : "");
+          // il nonno: il numero, poi il modo di dire solo con la smorfia napoletana (con le altre, o senza, solo il numero)
+          if (colNonno() && haNonno("n" + dueC(x))) diciNonno(["n" + dueC(x)].concat(C.cat === "napoletana" ? ["d" + dueC(x)] : []), riserva); else parla(riserva);
+        }
         programma();
       }, SCUOTI);
     }
@@ -1129,10 +1238,16 @@
       ferma();
       var r = PROVA.ms || RITMI[C.ritmo];
       if (!viva || !r || !C.mazzo.length) return;
-      to = setTimeout(function () { if (document.body.contains(wrap)) estrai(); else via(); }, r + (C.voce ? 1200 : 0));
+      to = setTimeout(function giro() {
+        if (!document.body.contains(wrap)) return via();
+        var ancora = parlaNonno(); if (ancora > 0) { to = setTimeout(giro, ancora + 700); return; }   // il nonno sta ancora parlando: si aspetta
+        estrai();
+      }, r + (C.voce ? 1200 : 0));
     }
     tutto();
     programma();
+    scaricaNonno();
+    vociLocali();
   }
 
   var cssFatto = false;

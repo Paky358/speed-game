@@ -11,6 +11,9 @@
 //     riprende da dove era, il ritmo veloce estrae da solo.
 // tb6 le misure: 6 cartelle a 360x640 e 412x915 (niente scorre, le cartelle dentro, caselle leggibili), il tabellone, il
 //     cartellone in verticale e sulla TV (960x540).
+// tb10 🗣️ la voce del nonno nel cartellone (elenco e file finti: toni): si scarica solo lì, numero + modo di dire con la
+//     napoletana, solo il numero con le altre, voce del telefono, senza voce, «Ambo!» del nonno. tb11 col ritmo il numero dopo
+//     aspetta che il nonno abbia finito. tb12 se i file non arrivano parla la voce del telefono.
 // tb7 a mano: l'host tocca «🧺 Estrai», gli altri leggono chi estrae; se l'host si distrae il numero esce da solo.
 (function () {
   "use strict";
@@ -18,7 +21,7 @@
   var TB = W.TB = {};
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
   function vib(w) { w.__vib = []; try { Object.defineProperty(w.navigator, "vibrate", { configurable: true, value: function (p) { w.__vib.push(p); return true; } }); } catch (e) {} }
-  function prima(extra) { return function (w) { w.__TB_PROVA = Object.assign({ ms: 260, scuoti: 140, mano: 4, chiama: 150 }, extra || {}); vib(w); }; }
+  function prima(extra) { return function (w) { w.__TB_PROVA = Object.assign({ ms: 260, scuoti: 140, mano: 4, chiama: 150 }, extra || {}); if (!w.__TV_PROVA) w.__TV_PROVA = { db: "sg-tv-prove-vuoto" }; vib(w); }; }   // (__TV_PROVA: le voci registrate nelle prove dello strumento non finiscono nel cartellone di IL PAPPONE)
   TB.prima = prima;
   function F(n) { return W.finestra(n); }
   function giocatore(C, nome) { return (vm(C).players || []).filter(function (p) { return p.nome === nome || (nome === "Paky" && p.nome === "IL PAPPONE"); })[0] || null; }
@@ -291,4 +294,122 @@
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
     return "«" + riga + "» · Giulia sbircia le 3 cartelle di Luca, Dina sbircia tutti, i numeri dimenticati si segnano da soli";
   } });
+  // 🗣️ la voce del nonno (5 dic 2026): un elenco finto (la voce vera non c'è ancora) e i file finti fatti al momento (un tono)
+  function voceFinta(w, opz) {
+    opz = opz || {};
+    var tutti = new Array(91).join("1"), dmanca = tutti.slice(0, 6) + "0" + tutti.slice(7);   // il 7 senza modo di dire
+    var man = { v: "prova", dir: "suoni/tombola/nonno/", n: tutti, d: opz.dTutti ? tutti : dmanca, dn: [], dd: [], p: { ambo: 600, terno: 600, quaterna: 600, cinquina: 600, tombola: 600, tombolino: 600 } };
+    try { Object.defineProperty(w, "SG_TOMBOLA_NONNO", { configurable: true, get: function () { return man; }, set: function () {} }); } catch (e) {}
+    w.__nn = []; w.__suona = []; w.__robot = []; w.__nnRotto = false;
+    function wav(sec) {   // un tono da 330 Hz, 16 bit, 22.050 Hz
+      var sr = 22050, n = Math.round(sec * sr), b = new ArrayBuffer(44 + n * 2), d = new DataView(b);
+      function s(o, t) { for (var i = 0; i < t.length; i++) d.setUint8(o + i, t.charCodeAt(i)); }
+      s(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); s(8, "WAVE"); s(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+      d.setUint32(24, sr, true); d.setUint32(28, sr * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); s(36, "data"); d.setUint32(40, n * 2, true);
+      for (var i = 0; i < n; i++) d.setInt16(44 + i * 2, Math.round(8000 * Math.sin(2 * Math.PI * 330 * i / sr)), true);
+      return b;
+    }
+    var vero = w.fetch.bind(w);
+    w.fetch = function (u, o) {
+      var url = String(u && u.url || u);
+      if (url.indexOf("suoni/tombola/nonno/") >= 0) {
+        var k = url.replace(/^.*nonno\//, "").replace(/\.mp3.*$/, "");
+        w.__nn.push(k);
+        if (w.__nnRotto && k.charAt(0) === "n") return Promise.resolve(new w.Response("", { status: 404 }));
+        return new Promise(function (ok) { setTimeout(function () { ok(new w.Response(wav(opz.sec || 0.4), { status: 200 })); }, 20); });
+      }
+      return vero(u, o);
+    };
+    var avvia = w.AudioBufferSourceNode.prototype.start;
+    w.AudioBufferSourceNode.prototype.start = function () { if (this.buffer && Math.abs(this.buffer.duration - (opz.sec || 0.4)) < 0.05) w.__suona.push({ ora: Date.now(), dur: this.buffer.duration }); return avvia.apply(this, arguments); };
+    if (w.speechSynthesis) { var parla = w.speechSynthesis.speak.bind(w.speechSynthesis); w.speechSynthesis.speak = function (u) { w.__robot.push(u.text); try { return parla(u); } catch (e) {} }; }
+  }
+  // l'ultimo «gruppo» suonato (i pezzi che partono insieme dopo un'estrazione)
+  function ultimoGruppo(w, dopo) { return w.__suona.filter(function (x) { return x.ora >= dopo; }).length; }
+  async function estraiUno(P) {
+    var b = await W.aspetta(function () { var x = P.document.querySelector(".tb-estrai"); return x && !x.disabled ? x : null; }, 5000);
+    if (!b) no("il tasto «Estrai» non torna"); var n0 = accesi(P), t0 = Date.now(); b.click();
+    if (!await W.aspetta(function () { return accesi(P) === n0 + 1; }, 4000)) no("il numero non esce");
+    return t0;
+  }
+  function chipVoce(P) { return P.document.querySelector(".tb-voce"); }
+  COPIONE.aggiungi("tb10", { nome: "La voce del nonno nel cartellone: si scarica solo lì, numero e modo di dire, telefono, senza voce, premi, riserva, aspetta", fai: async function () {
+    var P = await W.apriTel("Nonno1", { x: 0, profilo: PAPPONE, prima: function (w) { TB.prima({ ms: 300 })(w); voceFinta(w); } });
+    var tess = await W.aspetta(function () { return A.tessera(P, "Tombola"); }, 6000); if (!tess) no("non trovo la tessera Tombola");
+    await W.dorme(800);
+    if (P.__nn.length) no("i file del nonno si scaricano già nella prima schermata (" + P.__nn.length + ")");
+    tess.click(); await W.dorme(500);
+    var bm = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".modo-grande, button"), function (b) { return /Il cartellone/.test(b.textContent) && b.offsetParent; }); }, 5000);
+    if (P.__nn.length) no("i file del nonno si scaricano già in «Come giocate?»");
+    bm.click();
+    if (!await W.aspetta(function () { return P.document.querySelector(".tb-cartellone"); }, 5000)) no("il cartellone non si apre");
+    var c = chipVoce(P); if (!c || !/Voce del nonno/.test(c.textContent)) no("di partenza non c'è «🗣️ Voce del nonno» (" + (c ? c.textContent : "nessun tasto") + ")");
+    if (!await W.aspetta(function () { return P.__nn.length >= 185; }, 15000)) no("i file del nonno non si scaricano tutti (" + P.__nn.length + ")");
+    var nN = P.__nn.filter(function (k) { return k.charAt(0) === "n"; }).length, nD = P.__nn.filter(function (k) { return k.charAt(0) === "d"; }).length, nP = P.__nn.filter(function (k) { return k.charAt(0) === "p"; }).length;
+    if (nN !== 90 || nD !== 89 || nP !== 6) no("scaricati " + nN + " numeri, " + nD + " modi di dire, " + nP + " premi (dovevano essere 90, 89, 6)");
+    var doppi = P.__nn.length - new Set(P.__nn).size; if (doppi) no(doppi + " file scaricati due volte");
+    // 1. smorfia napoletana: numero + modo di dire (o solo il numero per il 7, che non ha il modo di dire)
+    var t0 = await estraiUno(P), x = P.document.querySelectorAll(".tb-tc.on").length;
+    if (!await W.aspetta(function () { return ultimoGruppo(P, t0) >= 1; }, 4000)) no("il nonno non dice il numero");
+    await W.dorme(600);
+    var stC = JSON.parse(P.localStorage.getItem("sg-tombola-cartellone") || "{}"), ult = (stC.estr || []).slice(-1)[0];
+    var g1 = ultimoGruppo(P, t0);
+    if (g1 !== 2 && !(g1 === 1 && ult === 7)) no("con la napoletana il nonno dice " + g1 + " pezzi (dovevano essere 2: numero e modo di dire)");
+    if (P.__robot.length) no("parla anche la voce del telefono: «" + P.__robot[0] + "»");
+    // 2. un'altra smorfia: solo il numero
+    W.clicca(P, /Smorfia: /); await W.dorme(300);
+    t0 = await estraiUno(P);
+    await W.aspetta(function () { return ultimoGruppo(P, t0) >= 1; }, 4000); await W.dorme(700);
+    if (ultimoGruppo(P, t0) !== 1) no("con un'altra smorfia il nonno dice " + ultimoGruppo(P, t0) + " pezzi (doveva dire solo il numero)");
+    // 3. la voce del telefono
+    chipVoce(P).click(); await W.dorme(300);
+    if (!/Voce del telefono/.test(chipVoce(P).textContent)) no("dopo un tocco il tasto dice «" + chipVoce(P).textContent + "»");
+    var r0 = P.__robot.length; t0 = await estraiUno(P); await W.dorme(900);
+    if (P.__robot.length !== r0 + 1) no("con la voce del telefono non parla il telefono");
+    if (ultimoGruppo(P, t0)) no("con la voce del telefono parla anche il nonno");
+    // 4. senza voce
+    chipVoce(P).click(); await W.dorme(300);
+    if (!/Senza voce/.test(chipVoce(P).textContent)) no("dopo due tocchi il tasto dice «" + chipVoce(P).textContent + "»");
+    r0 = P.__robot.length; t0 = await estraiUno(P); await W.dorme(900);
+    if (P.__robot.length !== r0 || ultimoGruppo(P, t0)) no("senza voce qualcuno parla");
+    // 5. di nuovo il nonno: il premio
+    chipVoce(P).click(); await W.dorme(300);
+    if (!/Voce del nonno/.test(chipVoce(P).textContent)) no("dopo tre tocchi non torna «Voce del nonno»");
+    t0 = Date.now();
+    var amb = [].find.call(P.document.querySelectorAll(".tb-pr"), function (q) { return /Ambo/.test(q.textContent); }); amb.click();
+    if (!await W.aspetta(function () { return ultimoGruppo(P, t0) === 1; }, 4000)) no("il nonno non dice «Ambo!»");
+    var err = (P.__err || []); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
+    return "si scarica solo nel cartellone (" + nN + " numeri, " + nD + " modi di dire, " + nP + " premi) · napoletana " + g1 + " pezzi, altra smorfia 1, telefono, senza voce, «Ambo!» del nonno";
+  } });
+  COPIONE.aggiungi("tb11", { nome: "La voce del nonno col ritmo: il numero dopo aspetta che il nonno abbia finito; senza elenco tutto come prima", fai: async function () {
+    var P = await W.apriTel("Nonno2", { x: 0, profilo: PAPPONE, prima: function (w) { TB.prima({ ms: 300 })(w); voceFinta(w, { sec: 1.2, dTutti: true }); } });
+    var tess = await W.aspetta(function () { return A.tessera(P, "Tombola"); }, 6000); tess.click(); await W.dorme(500);
+    var bm = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".modo-grande, button"), function (b) { return /Il cartellone/.test(b.textContent) && b.offsetParent; }); }, 5000); bm.click();
+    if (!await W.aspetta(function () { return P.document.querySelector(".tb-cartellone"); }, 5000)) no("il cartellone non si apre");
+    await W.aspetta(function () { return P.__nn.length >= 150; }, 15000);
+    var ore = [], n0 = accesi(P);
+    W.clicca(P, /Veloce/);
+    var oss = setInterval(function () { var n = accesi(P); if (n > n0 + ore.length) ore.push(Date.now()); }, 50);
+    await W.aspetta(function () { return ore.length >= 4; }, 30000);
+    clearInterval(oss); W.clicca(P, /A mano/);
+    if (ore.length < 4) no("col ritmo i numeri non escono (" + ore.length + ")");
+    // numero + modo di dire = 1,2 + 0,35 + 1,2 s: il numero dopo non prima di 2,9 s (prima della voce del nonno: 1,5 s)
+    var passi = []; for (var i = 1; i < ore.length; i++) passi.push(ore[i] - ore[i - 1]);
+    if (passi.some(function (p) { return p < 2800; })) no("il numero dopo esce mentre il nonno parla ancora (" + passi.join(", ") + " ms)");
+    var err = (P.__err || []); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
+    return "un numero ogni " + passi.map(function (p) { return (p / 1000).toFixed(1); }).join(" / ") + " s (il nonno finisce prima)";
+  } });
+  COPIONE.aggiungi("tb12", { nome: "La voce del nonno: se i file non arrivano (rete giù) parla la voce del telefono", fai: async function () {
+    var P = await W.apriTel("Nonno3", { x: 0, profilo: PAPPONE, prima: function (w) { TB.prima({ ms: 300 })(w); voceFinta(w); w.__nnRotto = true; } });
+    var tess = await W.aspetta(function () { return A.tessera(P, "Tombola"); }, 6000); tess.click(); await W.dorme(500);
+    var bm = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".modo-grande, button"), function (b) { return /Il cartellone/.test(b.textContent) && b.offsetParent; }); }, 5000); bm.click();
+    if (!await W.aspetta(function () { return P.document.querySelector(".tb-cartellone"); }, 5000)) no("il cartellone non si apre");
+    await W.dorme(1500);
+    var r0 = P.__robot.length, t0 = await estraiUno(P);
+    if (!await W.aspetta(function () { return P.__robot.length > r0; }, 3000)) no("senza i file del nonno non parla nessuno");
+    if (ultimoGruppo(P, t0)) no("parla il nonno senza file");
+    var err = (P.__err || []); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
+    return "rete giù: parla il telefono («" + P.__robot[P.__robot.length - 1] + "»)";
+  } });
+
 })();

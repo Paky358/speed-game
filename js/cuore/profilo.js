@@ -159,6 +159,16 @@
         el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Facce dei calciatori" }), el("small", { text: "Tutti i calciatori della Mini Asta, di oggi e di tutte le stagioni" }) ]),
         el("span", { class: "st-tasto-va", text: "›" })
       ]));
+      // 🎙️ (5 dic 2026) solo il proprietario: la voce della Tombola, numero per numero (lo strumento sta nel gioco: si scarica)
+      if (eProprietario()) sp._contenuto.appendChild(el("button", { class: "st-tasto st-voce-tombola", onclick: function () {
+        var g = cuore.giocoDa && cuore.giocoDa("tombola"), torna = function () { schermataAccessoCloud(dopo); };
+        var apri = function () { if (window.SGTombolaVoce) SGTombolaVoce.apri(torna); };
+        if (!cuore.aspettaGioco(g, apri, { indietro: torna })) apri();
+      } }, [
+        el("span", { class: "st-tasto-ico", text: "🎙️" }),
+        el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Voce della Tombola" }), el("small", { text: "I 90 numeri e la smorfia, registrati uno per uno" }) ]),
+        el("span", { class: "st-tasto-va", text: "›" })
+      ]));
 
       // 🎨 gli avatar «illustrati» (strada A): solo gli account di prova (IL PAPPONE e MARIO), finché li provano loro (l'app si riapre, così ogni gioco li ridisegna)
       if (AVATAR_A === "proprietario" && avatarAAmmesso() && window.SGOmino) sp._contenuto.appendChild(el("button", { class: "st-tasto st-avnuovi st-ava", onclick: function () {

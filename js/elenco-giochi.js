@@ -78,7 +78,7 @@
   pezzo("memata", "data/memata.js js/games/memata.js");
   pezzo("muro", "data/muro-domande.js js/games/muro.js");   // 🧱 Il Muro (10 nov 2026)
   pezzo("pecoranera", "data/pecoranera-domande.js js/games/pecoranera.js");   // 🐑 Pecora Nera (26 nov 2026)
-  pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
+  pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js data/tombola-nonno.js js/games/tombola-voce.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
 
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
