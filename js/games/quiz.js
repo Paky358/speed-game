@@ -10,6 +10,10 @@
      categoria e al risultato della domanda prima), uno a domanda; alla prima domanda della partita niente malus. Sulla stessa persona
      al massimo 3 insieme, e ognuno può colpire la stessa persona UNA volta per categoria. Possono coprire anche la domanda
      (melma, bombe, ghiaccio…), ma un malus non fa MAI toccare una risposta per sbaglio.
+   - 🧪 PROVA DA SOLO (5 dic 2026, il proprietario: «l'account IL PAPPONE può giocare anche da solo, così lo provo»): solo IL PAPPONE
+     vede «Prova da solo» (modi, soloPer). Si gioca sul suo telefono, senza rete, contro 3 Bot di SG.bot con le regole vere e 15 domande
+     (la Normale): i Bot votano, rispondono (a volte giusto, a volte no, con tempi diversi) e tirano i malus, soprattutto a lui (melma,
+     bombe e ghiaccio per primi); lui li tira a loro. Niente classifica della serata, XP, trofei né ripresa.
    Le domande: data/quiz-domande.js (SG_QUIZ_ARG, SG_QUIZ_DOM), fatte da D:/SG-quiz-prove/domande/fai-dati.js.
    Prove: .agents/skills/prova-nel-browser/quiz/prove.js. Per le prove: window.__QUIZ_TEMPI (tempi più corti), __QUIZ_GIRI, __quizOpz, __quizForza.
    ========================================================= */
@@ -39,6 +43,8 @@
     fretta: { e: "⏱️", f: "23f1", nome: "Fretta", desc: "Metà del tempo: i punti scendono il doppio più in fretta." }
   };
   var TIPI = Object.keys(MALUS);
+  // 🧪 la prova da solo: quanti Bot, quanto sanno (uno a testa), i malus che il proprietario deve vedere su di sé per primi
+  var BOT_N = 3, BOT_BRAVI = [0.72, 0.6, 0.48], BOT_VISTOSI = ["melma", "bombe", "ghiaccio"], BOT_TIRA = 0.45, BOT_A_TE = 0.7;
 
   function fmtN(n) { var s = String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }   // 1.000, −380
   function conSegno(n) { return n > 0 ? "+" + fmtN(n) : n < 0 ? fmtN(n) : "0"; }
@@ -71,12 +77,13 @@
   //  HOST: tiene la partita vera e manda a tutti la "foto" (vm)
   // =========================================================
   function host(t) {
-    if (!(window.SGNet && SGNet.disponibile())) return senzaRete(t);
+    var imp = t.impostazioni || {}, prova = imp.modo === "prova";   // 🧪 prova da solo (solo IL PAPPONE): coi Bot, senza rete
+    if (!prova && !(window.SGNet && SGNet.disponibile())) return senzaRete(t);
     if (!window.SG_QUIZ_DOM || !ARG().length) return errore(t, "Le domande non sono arrivate: riprova tra un attimo.");
-    var imp = t.impostazioni || {}, TM = tempi();
+    var TM = tempi();
     var nomeHost = (t.giocatori && t.giocatori[0]) || t.nomeProfilo() || "Host";
     var IO = t.mioId || "host";   // chi tiene la partita (dopo un subentro è il vice, col suo id da amico): MAI "host" fisso
-    var lung0 = LUNGHEZZE[imp.lung] ? imp.lung : "normale";
+    var lung0 = !prova && LUNGHEZZE[imp.lung] ? imp.lung : "normale";   // (la prova: 15 domande, come la Normale)
     var H = { fase: "lobby", codice: "…", pronta: false, lung: lung0, giri: LUNGHEZZE[lung0], giro: 0, nd: 0, nq: 0, partita: 0, passo: "voto", prima: null,
       classifica: null, scadenza: 0, avvio: 0, to: null, rip: 0,
       players: [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), punti: 0, giuste: 0 }],
@@ -84,7 +91,7 @@
       opz: [], voti: {}, offerte: [], usate: [], luce: null, luceFine: 0, cat: null,
       dom: null, qui: [], risp: {}, ris: null,
       mani: {}, colpi: [], colpiOra: [], tirato: {}, colpitiCat: {} };
-    var R = t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), respiroMs = 0, attesi = [];
+    var R = prova ? null : t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), respiroMs = 0, attesi = [];
     if (riprendo) {
       H = R.stato;
       H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
@@ -96,6 +103,13 @@
       });
       // si riprende dal passo di prima (riparti): la domanda a metà si rifà con una domanda nuova, MAI punti dati due volte
       if (H.fase === "gioco") { if (H.passo !== "ripresa") H.prima = H.passo; H.passo = "ripresa"; respiroMs = RESPIRO * 1000; }
+    }
+    if (prova) {   // i Bot fissi del gruppo (SG.bot), ognuno con quanto sa
+      var cast = window.SG && SG.bot && SG.bot.prendi ? SG.bot.prendi(BOT_N, { escludi: [nomeHost] }) : [];
+      for (var bi = 0; bi < BOT_N; bi++) {
+        var bb = cast[bi] || { nome: "Bot " + (bi + 1), omino: null };
+        H.players.push({ id: "bot" + (bi + 1), nome: String(bb.nome || "Bot").slice(0, 16), omino: avatarValido(bb.omino), punti: 0, giuste: 0, bot: true, sa: BOT_BRAVI[bi % BOT_BRAVI.length] });
+      }
     }
     function pById(id) { for (var i = 0; i < H.players.length; i++) if (H.players[i].id === id) return H.players[i]; return null; }
     function presenti() { return H.players.filter(function (p) { return !p.via; }); }
@@ -113,7 +127,7 @@
 
     t.onRegole = function (im) { if (H.fase !== "lobby") return; H.lung = LUNGHEZZE[im.lung] ? im.lung : "normale"; H.giri = LUNGHEZZE[H.lung]; bd(); };
 
-    var rete = SGNet.ospita(ID, {
+    var rete = prova ? { invia: function () {}, inviaVeloce: function () {}, chiudi: function () {}, codice: null } : SGNet.ospita(ID, {
       onCodice: function (c) { H.codice = c; bd(); },
       onConnesso: function () { H.pronta = true; bd(); },
       onErrore: function () {
@@ -199,15 +213,72 @@
       return { t: "mano", mano: (H.mani[id] || []).slice(), per: chi && puoTirare() ? H.nq + 1 : 0, chi: chi ? nomeDi(chi) : null,
         colpiti: (H.colpitiCat[id] || []).slice(), giro: H.giro, partita: H.partita };
     }
-    function daiMano(id) { H.mani[id] = mescola(TIPI).slice(0, MANO_L[H.lung] || 4); privato(id, manoMsg(id)); }
+    function daiMano(id) {
+      var n = MANO_L[H.lung] || 4, m = mescola(TIPI).slice(0, n), b = pById(id);
+      if (b && b.bot) {   // 🧪 ogni Bot ha uno dei malus che si vedono di più (melma, bombe, ghiaccio), così tra tutti ci sono tutti e tre
+        var forte = BOT_VISTOSI[(+String(id).slice(3) - 1) % BOT_VISTOSI.length] || BOT_VISTOSI[0];
+        m = [forte].concat(mescola(TIPI.filter(function (x) { return x !== forte; })).slice(0, n - 1));
+      }
+      H.mani[id] = m; privato(id, manoMsg(id));
+    }
     function ricorda() {
+      if (prova) return;   // (la prova da solo non riprende)
       if (H.fase === "lobby") return t.ricorda(null);
       var s = {};
       Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi") s[k] = H[k]; });
       s.players = H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via }; });
       t.ricorda(s);
     }
-    function bd() { var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); }
+    function bd() { var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); if (prova) pianificaBot(); }
+
+    // ----- 🧪 i Bot della prova da solo: votano, rispondono e tirano i malus (decide il loro telefono finto, qui) -----
+    var TB = [], kBot = "", uscito = false;
+    function fermaBot() { TB.forEach(function (x) { clearTimeout(x); }); TB = []; }
+    function dopo(ms, fn) { TB.push(setTimeout(function () { if (H.fase === "gioco" && !spento()) fn(); }, Math.max(150, ms))); }
+    function spento() { return uscito; }
+    function pianificaBot() {
+      var k = H.fase + "|" + H.partita + "|" + H.giro + "|" + H.nd + "|" + H.nq + "|" + H.passo;
+      if (k === kBot) return;
+      kBot = k; fermaBot();
+      if (H.fase !== "gioco") return;
+      var bots = presenti().filter(function (p) { return p.bot; }), resta = Math.max(0, H.scadenza - Date.now());
+      if (H.passo === "voto") bots.forEach(function (b) {
+        dopo(700 + Math.random() * Math.max(300, Math.min(5000, resta - 1500)), function () {
+          if (H.passo === "voto" && H.opz.length) vota(b, H.opz[Math.floor(Math.random() * H.opz.length)]);
+        });
+      });
+      else if (H.passo === "domanda" && H.dom) bots.forEach(function (b) { botRisponde(b, H.dom); });
+      else if (puoTirare()) bots.forEach(function (b) {
+        if (Math.random() < BOT_TIRA) dopo(600 + Math.random() * Math.max(300, resta - 1600), function () { botTira(b); });
+      });
+    }
+    // sa giusto più o meno spesso (BOT_BRAVI); a volte non risponde; i malus lo rallentano un po'
+    function botRisponde(b, D) {
+      if (Math.random() < 0.1) return;
+      var lim = limDi(TM, haFretta(b.id)), colpito = H.colpiOra.some(function (c) { return c.a === b.id; });
+      var ms = 1400 + Math.random() * (TM.fermo + 4000) + (colpito ? 1500 + Math.random() * 2500 : 0);
+      ms = Math.max(300, Math.min(ms, lim - 500));
+      var giusta = Math.random() < (b.sa || 0.6), altre = [0, 1, 2, 3].filter(function (x) { return x !== D.g; });
+      var i = giusta ? D.g : altre[Math.floor(Math.random() * altre.length)];
+      dopo(ms, function () { if (H.passo === "domanda" && H.dom === D) risponde(b, { k: D.k, i: i, ms: ms }); });
+    }
+    // il malus per q: con lui prima quelli che si vedono (melma, bombe, ghiaccio); mai uno che q ha già in arrivo
+    function tipoPer(b, q) {
+      var su = H.colpi.filter(function (c) { return c.a === q.id; }).map(function (c) { return c.m; });
+      var ok = (H.mani[b.id] || []).filter(function (m) { return su.indexOf(m) < 0; });
+      if (!ok.length) return null;
+      var v = ok.filter(function (m) { return BOT_VISTOSI.indexOf(m) >= 0; });
+      return q.id === IO && v.length ? v[0] : ok[Math.floor(Math.random() * ok.length)];
+    }
+    function botTira(b) {
+      if (!puoTirare() || H.tirato[b.id] || !(H.mani[b.id] || []).length) return;
+      var gia = H.colpitiCat[b.id] || [];
+      var cand = presenti().filter(function (q) { return q.id !== b.id && gia.indexOf(q.id) < 0 && H.colpi.filter(function (c) { return c.a === q.id; }).length < COLPI_MAX && tipoPer(b, q); });
+      if (!cand.length) return;
+      var io = cand.filter(function (q) { return q.id === IO; })[0];
+      var q = io && Math.random() < BOT_A_TE ? io : cand[Math.floor(Math.random() * cand.length)];
+      tira(b, tipoPer(b, q), q.id);
+    }
 
     // ----- la ripresa -----
     var nRespiri = 0;
@@ -413,6 +484,7 @@
       ferma();
       H.classifica = classificaDa(H.players);
       H.fase = "fine"; bd();
+      if (prova) return;   // 🧪 la prova da solo non conta: niente classifica della serata, XP né trofei
       if (t.risultato) t.risultato(H.classifica.map(function (r) { return { nome: r.nome, pos: r.pos }; }));
     }
     function nuova() {
@@ -420,6 +492,7 @@
       ferma(); H.fase = "lobby"; H.passo = "voto"; H.classifica = null; H.players = presenti(); entrano(false);
       H.players.forEach(function (p) { p.punti = 0; p.giuste = 0; });
       H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null;
+      if (prova) return comincia();   // 🧪 «Un'altra prova»: si ricomincia subito, coi stessi Bot
       bd();
     }
     t.onRivincita = nuova;
@@ -428,14 +501,15 @@
     window.__quizMani = function (id, tipi) { H.mani[id] = tipi.slice(); privato(id, manoMsg(id)); bd(); };
     window.__quizMossa = function (id, m) { var p = pById(id); if (p && !p.via && H.fase === "gioco") mossa(p, m); };   // (una mossa come se arrivasse da quel telefono)
 
-    var cbHost = { sonoHost: true, myId: IO, onComincia: comincia, onNuova: nuova,
+    var cbHost = { sonoHost: true, myId: IO, prova: prova, onComincia: comincia, onNuova: nuova,
       onMossa: function (m) { var p = pById(IO); if (p && !p.via && H.fase === "gioco" && H.passo !== "ripresa") mossa(p, m); },
       onEsci: function () {
-        function via() { ferma(); t.ricorda(null); rete.chiudi(); t.esci(); }
-        if (H.fase === "gioco") return t.conferma("Chiudere la partita per tutti?", "Gli amici tornano alla home.", "Chiudi", via);
+        function via() { uscito = true; ferma(); fermaBot(); if (!prova) t.ricorda(null); rete.chiudi(); t.esci(); }
+        if (H.fase === "gioco") return prova ? t.conferma("Uscire dalla prova?", null, "Esci", via) : t.conferma("Chiudere la partita per tutti?", "Gli amici tornano alla home.", "Chiudi", via);
         via();
       } };
-    if (riprendo) { if (H.fase === "gioco") respiro(respiroMs); else bd(); } else bd();
+    if (prova) { H.codice = "PROVA"; H.pronta = true; comincia(); }   // 🧪 niente saletta: si comincia subito
+    else if (riprendo) { if (H.fase === "gioco") respiro(respiroMs); else bd(); } else bd();
   }
 
   // =========================================================
@@ -1200,8 +1274,8 @@
     s._contenuto.appendChild(ol);
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
     if (!cl.some(function (r) { return r.id === cb.myId; })) s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:10px", text: "Questa partita l'hai guardata." }));
-    if (!t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) {
-      if (cb.sonoHost) s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Nuova partita (stessi amici)", onclick: cb.onNuova }));
+    if (cb.prova || !t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) {
+      if (cb.sonoHost) s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: cb.prova ? "↻ Un'altra prova" : "↻ Nuova partita (stessi amici)", onclick: cb.onNuova }));
       else s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:10px", text: targa ? "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." : "Se l'host fa un'altra partita, torni da solo nella saletta." }));
       if (!targa) s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     }
@@ -1379,7 +1453,8 @@
     id: ID, nome: "Il Quiz", icona: "💡", tema: "oro",
     descrizione: "Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto tirate i malus agli amici!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 2,
-    modi: [],
+    // 🧪 «Prova da solo» la vede solo il proprietario (account IL PAPPONE): lui contro 3 Bot, le regole vere, 15 domande
+    modi: [ { modo: "prova", icona: "🧪", nome: "Prova da solo", sotto: "Solo per te: tu contro 3 Bot, 15 domande", soloPer: "IL PAPPONE", diretto: true } ],
     soloOnline: true,
     postiOnline: 10,
     ritardatari: RITARDATARI,
@@ -1408,7 +1483,8 @@
     },
     avvia: function (t) {
       if (t.linkParams && t.linkParams.stanza) return ospite(t, t.linkParams.stanza);
-      if ((t.impostazioni || {}).modo === "online") return host(t);
+      var modo = (t.impostazioni || {}).modo;
+      if (modo === "online" || modo === "prova") return host(t);
       return senzaRete(t);   // (si gioca solo online)
     }
   });

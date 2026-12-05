@@ -3,8 +3,8 @@
 🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 2-10 giocatori, categoria «parole», solo online, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE; niente novità finché è nascosto). Il nome: «Lo Sapevo!» fino al 4 dic 2026 sera, poi **«Il Quiz»** (il proprietario: «Lo Sapevo mi piace, ma il quiz è più chiaro anche per i nuovi»); cambia solo quello che si legge, id e file restano `quiz`; «Si gioca al Quiz» lo fa `cuore.aGioco`.
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dei quiz di partenza, foto, video, copertina) sta in `D:/SG-quiz-prove/` (LEGGIMI.md lì e in `gioco/`).
 
-- Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 27 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).
-- Le prove: `.agents/skills/prova-nel-browser/quiz/prove.js` (`quiz-b1,quiz-b2`). Foto e video di una partita: `quiz/foto.js --porta 8991 --dove … [--video]`.
+- Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 29 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).
+- Le prove: `.agents/skills/prova-nel-browser/quiz/prove.js` (`quiz-b1,quiz-b2,quiz-b3`). Foto e video di una partita: `quiz/foto.js --porta 8991 --dove … [--video]`.
 
 ## Come si gioca (4 dic 2026 sera: le decisioni del Cervello col proprietario, al posto di quelle del mattino)
 Riassunto completo in D:/SG-quiz-prove/DECISIONI.md. La versione con la RUOTA (spinta col dito, 8 spicchi) è messa da parte, non buttata: D:/SG-quiz-prove/gioco/quiz-con-ruota.js (e il commit f7537e2f del ramo `quiz`).
@@ -32,7 +32,12 @@ Riassunto completo in D:/SG-quiz-prove/DECISIONI.md. La versione con la RUOTA (s
 
 ## Online
 Host-autoritativo dal kit: `riprende` e `riserva`. Se chi tiene la partita ricarica, la partita riprende dal passo di prima (`riparti`): il voto si rifà; una domanda a metà si rifà con una domanda NUOVA e i suoi malus tornano in arrivo (mai punti dati due volte). Chi arriva tardi entra dalla categoria dopo con 0 punti e la sua mano di malus (`prossimi`). Chi guarda col link vede tutto (niente vassoio, niente tocchi, targhetta del core).
-Solo online, 2-10, niente Bot e niente «stesso telefono» (rispondono tutti insieme, ognuno dal suo).
+Solo online, 2-10, niente Bot e niente «stesso telefono» (rispondono tutti insieme, ognuno dal suo). Unica eccezione: la prova da solo di IL PAPPONE, qui sotto.
+
+## 🧪 Prova da solo (5 dic 2026, il proprietario: «metti che a Quiz l'account IL PAPPONE può giocare anche da solo, così lo provo»)
+- In «Come giocate?» solo IL PAPPONE vede «🧪 Prova da solo» (`modi` con `soloPer` e `diretto`, come in Parole in Codice; per gli altri il gioco resta solo online da 2 a 10). Si parte subito, senza saletta né rete (`imp.modo === "prova"` in `host`: la rete è finta, niente `t.ricorda`).
+- Lui contro 3 Bot del gruppo fisso (`SG.bot.prendi`), con le regole vere e 15 domande (la Normale, fissa). I Bot (`pianificaBot`, una volta per passo): votano una categoria a caso; rispondono con tempi diversi, una volta su 10 per niente, giusto il 72%, 60% e 48% delle volte (`BOT_BRAVI`), più lenti se colpiti; ai momenti dei malus ne tirano uno il 45% delle volte (`BOT_TIRA`), a lui 7 volte su 10 (`BOT_A_TE`) e, su di lui, prima melma, bombe o ghiaccio (ogni Bot ne ha uno in mano: `BOT_VISTOSI`). Lui li tira a loro come agli amici. Le regole dei malus (una volta per categoria, al massimo 3) valgono anche per i Bot.
+- Niente classifica della serata, XP, statistiche né trofei (`fine` non chiama `t.risultato`). A fine prova «↻ Un'altra prova» (ricomincia subito coi stessi Bot) e «🏠 Esci»; ‹ chiede «Uscire dalla prova?».
 Per le prove: `window.__QUIZ_TEMPI` (tempi più corti), `window.__QUIZ_GIRI` (quante categorie), `window.__quizForza` (le domande per testo), `window.__quizOpz` (le 3 categorie del voto), `window.__quizH()`, `window.__quizMani(id, tipi)` e `window.__quizMossa(id, mossa)` sul telefono di chi tiene la partita.
 
 ## Le domande (4 dic 2026 notte: 2.935 in 29 categorie)
@@ -51,10 +56,11 @@ Per le prove: `window.__QUIZ_TEMPI` (tempi più corti), `window.__QUIZ_GIRI` (qu
 
 ## Le prove
 ```
-"C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica quiz/prove.js --prova quiz-b1,quiz-b2
+"C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica quiz/prove.js --prova quiz-b1,quiz-b2,quiz-b3
 ```
 - quiz-b1: online in 4 + Dina che guarda + Ugo che arriva a metà: nascosto agli altri, il voto della prima categoria in parità (la luce), niente malus alla prima domanda, sbagliata subito = −500, TRE malus su Luca (🟢 💣 🧊) che coprono anche la domanda e non fanno mai toccare una risposta per sbaglio, il nome di chi li ha tirati, la stessa persona colpita due volte nella stessa categoria NON passa («già colpito»), alla categoria dopo sì; la categoria più votata; mai una categoria ripetuta; classifica sotto zero e nuova partita.
 - quiz-b2: chi tiene la partita ricarica mentre si risponde (domanda rifatta, il malus resta), poi si spegne: un amico porta avanti fino alla classifica.
+- quiz-b3: la prova da solo. Giulia non la vede; IL PAPPONE contro Matt, Angela e Rosa fino alla classifica (15 domande): i Bot votano, rispondono giusto e sbagliato, gli tirano i malus (melma, bombe o ghiaccio compresi), lui ne tira uno a un Bot; niente XP né statistiche; «Un'altra prova» ricomincia; ‹ esce.
 - Niente `--veloce` necessario: le prove usano già tempi corti.
 
 ## La caccia ai difetti (5 dic 2026, chat «🔎 Caccia ai difetti dei giochi nuovi», chiesta dal Cervello)
