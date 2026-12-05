@@ -9,6 +9,8 @@
 //          amico porta avanti la partita fino alla classifica.
 // stima-b3 sullo stesso telefono: in 3 passandosi il telefono, dalla tessera alla classifica del core.
 // stima-b4 i trofei del gioco nascosto: chi non vede il gioco non li vede, nemmeno nei totali per livello; IL PAPPONE sì.
+// stima-b5 la caccia ai difetti (vedi sotto); stima-b6 la colonna (5 dic 2026): la scala di ogni domanda, le tacche, la vibrazione
+//          col suo limite, il suono, la precisione e ‹ ›, la rivelazione; e su tutte le 303 domande il massimo e dove cade la risposta.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
@@ -22,6 +24,28 @@
   function scena(w) { return w && w.document.querySelector("." + ID + "-scena"); }
   function errori() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" / ")); }
   function vis(w, sel) { var x = w && w.document.querySelector(sel); return x && x.offsetParent ? x : null; }
+  function sovrapposti(a, b) { return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }
+  // (5 dic 2026, la colonna) le righe delle stime accanto alla colonna: dentro lo schermo, mai una sopra l'altra, il numero mai
+  // sotto le fiche, il nome intero; le scritte della scala mai sopra una riga
+  function controllaRighe(w, n, segna) {
+    var d = w.document, rr = [].slice.call(d.querySelectorAll(".stima-colstime .stima-riga")).map(function (r) { return { t: (r.querySelector(".stima-rv b") || {}).textContent, n: r, r: r.getBoundingClientRect() }; });
+    rr.forEach(function (a, i) {
+      if (a.r.left < -0.5 || a.r.right > w.innerWidth + 0.5 || a.r.top < -0.5 || a.r.bottom > w.innerHeight + 0.5) segna("la riga «" + a.t + "» esce dallo schermo (" + n + ")");
+      rr.slice(i + 1).forEach(function (b) { if (sovrapposti(a.r, b.r)) segna("le righe «" + a.t + "» e «" + b.t + "» una sopra l'altra (" + n + ")"); });
+      var b = a.n.querySelector(".stima-rv b"), f1 = a.n.querySelector(".stima-fi .stima-fiche");
+      if (b && f1 && b.getBoundingClientRect().right > f1.getBoundingClientRect().left + 1) segna("sulla riga «" + a.t + "» il numero finisce sotto le fiche (" + n + ")");
+      var s = a.n.querySelector(".stima-rv small");
+      if (s && (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 1)) segna("sulla riga «" + a.t + "» il nome «" + s.textContent + "» si taglia (" + n + ")");
+    });
+    [].forEach.call(d.querySelectorAll(".stima-colstime .stima-et"), function (e) {
+      if (+w.getComputedStyle(e).opacity < 0.5) return;
+      var re = e.getBoundingClientRect(); rr.forEach(function (a) { if (sovrapposti(re, a.r)) segna("la scritta «" + e.textContent + "» della scala tocca la riga «" + a.t + "» (" + n + ")"); });
+    });
+  }
+  function numero(w) { var b = w.document.querySelector(".stima-num"); return b ? +b.textContent.replace(/[.%\s]/g, "") : NaN; }
+  var PXF = 10;   // (come PX_FINE del gioco: un passo della 3ª cifra con la precisione)
+  function passo3(v) { return Math.max(1, Math.pow(10, Math.floor(Math.log10(Math.max(1, v))) - 2)); }
+  function conPunto(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   // il dito sulla scala: un tocco all'altezza frac (0 = in cima) e «✅ Fatto»
   X.stima = function (w, frac) {
     var z = vis(w, ".stima-zona"); if (!z) return false;
@@ -266,11 +290,7 @@
         var w = F(n), d = w.document;
         [].forEach.call(d.querySelectorAll(".stima-chip b"), function (b) { if (b.scrollWidth > b.clientWidth + 1) segna("il nome «" + b.textContent + "» si taglia nei punteggi (" + n + ", " + quando + ")"); });
         [].forEach.call(d.querySelectorAll(".stima-rv small"), function (s) { if (s.offsetParent && (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 1)) segna("il nome «" + s.textContent + "» si taglia sulla riga della stima (" + n + ", " + quando + ")"); });
-        var sp = [].slice.call(d.querySelectorAll(".stima-pg span")).map(function (s) { return { t: s.textContent, r: s.getBoundingClientRect() }; });
-        sp.forEach(function (a, i) {
-          if (a.r.left < -0.5 || a.r.right > w.innerWidth + 0.5) segna("«" + a.t + "» esce dallo schermo (" + n + ")");
-          sp.slice(i + 1).forEach(function (b) { if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1) segna("«" + a.t + "» e «" + b.t + "» una sopra l'altra (" + n + ")"); });
-        });
+        controllaRighe(w, n, segna);
       });
     }
     // mentre il numero sale: sotto solo il riquadro nascosto uguale per tutti; quando si ferma, quello vero
@@ -298,13 +318,13 @@
     await X.gioca(C, {
       ogni: function (v, n) {
         if (v.passo === "fiche") guarda("domanda " + (v.qi + 1) + ", fiche");
-        // la scala (prima di toccarla): niente di disegnato (l'«1» in fondo, la linea) all'altezza della scritta «Trascina sulla scala…»
-        var d = F(n).document, cv = d.querySelector(".stima-cv"), a = d.querySelector(".stima-aiuto");
-        if (v.passo === "stima" && cv && a && a.offsetParent && cv.height) {
-          var rc = cv.getBoundingClientRect(), ra = a.getBoundingClientRect(), k = cv.height / rc.height, y0 = Math.max(0, Math.floor((ra.top - rc.top) * k)), x0 = Math.max(0, Math.floor((ra.left - rc.left) * k));
-          var px = cv.height > y0 ? cv.getContext("2d").getImageData(x0, y0, Math.max(1, Math.min(cv.width - x0, Math.ceil(ra.width * k))), cv.height - y0).data : [], tocca = false;
-          for (var j = 3; j < px.length; j += 4) if (px[j] > 60) { tocca = true; break; }
-          if (tocca) segna("la scala disegna sopra la scritta «Trascina sulla scala…» (" + n + ", domanda " + (v.qi + 1) + ")");
+        // la colonna (prima di toccarla): la scritta «👆 Trascina su e giù» non tocca la colonna né le scritte della scala, ed è
+        // dentro lo schermo
+        var w = F(n), a = vis(w, ".stima-aiuto");
+        if (v.passo === "stima" && a && +w.getComputedStyle(a).opacity > 0.5) {
+          var ra = a.getBoundingClientRect(), z = w.document.querySelector(".stima-colzona");
+          [].forEach.call(z.querySelectorAll(".stima-col, .stima-et"), function (x) { if (sovrapposti(ra, x.getBoundingClientRect())) segna("la scritta «Trascina su e giù» tocca " + (x.classList.contains("stima-col") ? "la colonna" : "«" + x.textContent + "»") + " (" + n + ", domanda " + (v.qi + 1) + ")"); });
+          if (ra.right > w.innerWidth + 0.5 || ra.bottom > z.getBoundingClientRect().bottom + 0.5) segna("la scritta «Trascina su e giù» esce (" + n + ")");
         }
       },
       rivela: function (v) { corse.push(salita(v)); }
@@ -315,5 +335,160 @@
     if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
     errori();
     return "Ugo legge «✋ Entri alla domanda 2» · nomi interi · mentre sale solo il riquadro uguale per tutti (" + salite + " controlli), poi quello vero (" + arrivi + ") · le scritte della domanda sul gruppo non si toccano";
+  } });
+
+  // stima-b6 (5 dic 2026, la colonna scelta dal proprietario): online in 3 (IL PAPPONE, Giulia, Luca), tre domande scelte (il
+  //          Torrazzo, l'Opera House, una su di noi). Sul telefono di Giulia: la colonna va da 1 al massimo della domanda (il campo m
+  //          dei dati, lo stesso nella foto); le tacche forti sono 1, 10, 100… e il massimo; il dito appoggiato non fa niente;
+  //          trascinando su e giù vibra a ogni tacca ma mai due volte a meno di 60 ms, forte (24 ms) passando i numeri tondi; il
+  //          cricchetto sale con la colonna e scende con lei, il «toc» quando si lascia; fermo un attimo arriva la precisione (un
+  //          passo della 3ª cifra ogni 10 px); ‹ › spostano la 3ª cifra senza una seconda vibrazione oltre a quella del tasto; la
+  //          domanda su di noi va da 0 a 100% (‹ › di 1%). Nella rivelazione le scritte della scala non sbucano dietro il numero, le
+  //          righe stanno a posto, e nella domanda su di noi si accendono solo i puntini di chi vince. In più, su tutte le domande:
+  //          il massimo c'è, è tondo, sta sopra la risposta, e la risposta non cade sempre alla stessa altezza della colonna.
+  COPIONE.aggiungi(ID + "-b6", { nome: NOME + ": la colonna (scala della domanda, tacche, vibrazione col limite, suono, precisione, ‹ ›, rivelazione)", fai: async function () {
+    var DOM = ["Quanti gradini bisogna salire per arrivare in cima al Torrazzo", "Quante piastrelle di ceramica coprono il tetto dell'Opera House", "Che percentuale di noi sopravviverebbe a un'apocalisse zombie"];
+    var visti = {}; function segna(k) { visti[k] = (visti[k] || 0) + 1; }
+    function spia(w) {
+      w.__vib = []; w.__stimaSpiaSuoni = [];
+      var fv = function (p) { w.__vib.push({ t: w.performance.now(), p: p }); return true; };
+      try { Object.defineProperty(w.navigator, "vibrate", { configurable: true, writable: true, value: fv }); } catch (e) { w.navigator.vibrate = fv; }
+    }
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: function (w) { w.__stimaForza = DOM.slice(); w.__stimaDomande = 3; } });
+    P.__stimaForza = DOM.slice(); P.__stimaDomande = 3;
+    var C = await W.apriStanza(P, NOME), amici = ["Giulia", "Luca"];
+    for (var i = 0; i < amici.length; i++) {
+      await W.apriTel(amici[i], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * (i + 1), prima: spia });
+      var nn = amici[i]; if (!await W.aspetta(function () { return !!chi(C, nn); }, 8000)) no(nn + " non entra in saletta");
+    }
+    await X.comincia(C, P);
+    var G = F("Giulia"), z = await W.aspetta(function () { var x = vis(G, ".stima-zona"); return x && x.__tacche && x.__tacche().length ? x : null; }, 8000);
+    if (!z) no("Giulia non vede la colonna");
+    // 1) la scala della domanda
+    var dati = (G.SG_STIMA_DOMANDE || []).filter(function (q) { return q.d.indexOf(DOM[0]) === 0; })[0];
+    if (!dati || !(dati.m > dati.r)) no("la domanda del Torrazzo non ha il massimo nei dati");
+    if (vm(C).q.mx !== dati.m) no("nella foto il massimo è " + vm(C).q.mx + " invece di " + dati.m);
+    var S = z.__scala; if (S.pct || S.lo !== 1 || S.hi !== dati.m) no("la colonna va da " + S.lo + " a " + S.hi + " invece che da 1 a " + dati.m);
+    var ets = [].map.call(z.querySelectorAll(".stima-et"), function (e) { return e.textContent; });
+    if (ets.indexOf("1") < 0 || ets.indexOf(conPunto(dati.m)) < 0) no("le scritte della colonna non vanno da «1» a «" + conPunto(dati.m) + "» (" + ets.join(" ") + ")");
+    var tk = z.__tacche(), ty = tk.map(function (x) { return z.__y(x.v); });
+    tk.forEach(function (x, j) {
+      var tondo = Math.abs(Math.log10(x.v) - Math.round(Math.log10(x.v))) < 1e-9 || x.v === dati.m;
+      if (!!x.forte !== tondo) segna("la tacca del " + x.v + (x.forte ? " è forte" : " non è forte"));
+      if (j && Math.abs(ty[j] - ty[j - 1]) < 8.9) segna("due tacche a " + Math.abs(ty[j] - ty[j - 1]).toFixed(1) + " px (" + tk[j - 1].v + ", " + x.v + ")");
+    });
+    // 2) il dito: appoggiato zitto, poi su fino in cima e giù fino a 100, poi si lascia
+    function ev(tipo, y) { var r = z.getBoundingClientRect(); z.dispatchEvent(new G.PointerEvent(tipo, { clientX: r.left + r.width * 0.5, clientY: r.top + y, pointerId: 9, bubbles: true, isPrimary: true, button: 0, buttons: tipo === "pointerup" ? 0 : 1 })); }
+    spia(G);
+    var y1 = z.__y(1), yTop = z.__y(dati.m), y100 = z.__y(100), y;
+    ev("pointerdown", y1); await W.dorme(150);
+    if (G.__vib.length || G.__stimaSpiaSuoni.length) segna("il dito appena appoggiato fa già vibrare o suonare");
+    for (y = y1 - 4; y >= yTop; y -= 4) { ev("pointermove", y); await W.dorme(16); }
+    var tGiu = G.performance.now();
+    for (y = yTop + 4; y <= y100; y += 4) { ev("pointermove", y); await W.dorme(16); }
+    ev("pointerup", y100); await W.dorme(120);
+    var vib = G.__vib.slice(), suoni = G.__stimaSpiaSuoni.slice();
+    if (vib.length < 5) segna("trascinando la colonna vibra solo " + vib.length + " volte");
+    vib.forEach(function (x, j) {
+      if (x.p !== 8 && x.p !== 24) segna("una vibrazione di " + JSON.stringify(x.p) + " ms (solo 8 o 24)");
+      if (j && x.t - vib[j - 1].t < 60) segna("due vibrazioni a " + Math.round(x.t - vib[j - 1].t) + " ms (raffica)");
+    });
+    if (!vib.some(function (x) { return x.p === 24; })) segna("nessuna vibrazione forte passando 10, 100, 1.000");
+    if (!vib.some(function (x) { return x.p === 8; })) segna("nessuna vibrazione leggera sulle tacche");
+    var sc = suoni.filter(function (s) { return s.tipo === "scatto"; }), suS = sc.filter(function (s) { return s.t < tGiu; }), giuS = sc.filter(function (s) { return s.t >= tGiu; });
+    if (suS.length < 5 || giuS.length < 2) segna("pochi scatti del cricchetto (" + suS.length + " salendo, " + giuS.length + " scendendo)");
+    suS.forEach(function (s, j) { if (j && s.p < suS[j - 1].p - 1e-6) segna("il suono scende mentre la colonna sale"); });
+    giuS.forEach(function (s, j) { if (j && s.p > giuS[j - 1].p + 1e-6) segna("il suono sale mentre la colonna scende"); });
+    if (suS.length > 1 && suS[suS.length - 1].p - suS[0].p < 0.5) segna("il suono non sale con la colonna (" + suS[0].p.toFixed(2) + " → " + suS[suS.length - 1].p.toFixed(2) + ")");
+    sc.forEach(function (s, j) { if (j && s.t - sc[j - 1].t < 30) segna("due scatti del suono a " + Math.round(s.t - sc[j - 1].t) + " ms"); });
+    if (!suoni.length || suoni[suoni.length - 1].tipo !== "toc") segna("lasciando la colonna non c'è il «toc»");
+    var vN = numero(G); if (!(vN >= 85 && vN <= 120)) segna("lasciata all'altezza del 100 la colonna dice " + vN);
+    // 3) la precisione: fermo un attimo sul 2.000, poi 10 px = un passo della 3ª cifra
+    spia(G);
+    var y2 = z.__y(2000); ev("pointerdown", y2); await W.dorme(500);
+    if (!G.document.querySelector(".stima-lente.su")) segna("fermo col dito sul 2.000 non arriva la precisione");
+    var v0 = numero(G), p = passo3(v0);
+    ev("pointermove", y2 - PXF); await W.dorme(60);
+    if (numero(G) !== v0 + p) segna("con la precisione 10 px più su non è la 3ª cifra +1 (" + v0 + " → " + numero(G) + ")");
+    ev("pointermove", y2 - 3 * PXF); await W.dorme(60);
+    if (numero(G) !== v0 + 3 * p) segna("con la precisione 30 px più su non è la 3ª cifra +3 (" + v0 + " → " + numero(G) + ")");
+    ev("pointerup", y2 - 3 * PXF); await W.dorme(100);
+    if (G.document.querySelector(".stima-lente.su")) segna("lasciato il dito la precisione resta accesa");
+    if (G.__vib.some(function (x, j) { return j && x.t - G.__vib[j - 1].t < 60; })) segna("con la precisione due vibrazioni a meno di 60 ms");
+    // 4) ‹ ›: la 3ª cifra, il tic, e nessuna vibrazione oltre a quella del tasto (il cuore)
+    spia(G);
+    var vA = numero(G), piu = G.document.querySelector(".stima-fr[aria-label='Più']"), meno = G.document.querySelector(".stima-fr[aria-label='Meno']");
+    if (!piu || !meno) no("non ci sono ‹ ›");
+    piu.click(); await W.dorme(80);
+    if (numero(G) !== vA + passo3(vA)) segna("› non sposta la 3ª cifra (" + vA + " → " + numero(G) + ")");
+    meno.click(); await W.dorme(80);
+    if (numero(G) !== vA) segna("‹ non torna indietro di un passo (" + numero(G) + " invece di " + vA + ")");
+    if (G.__vib.some(function (x) { return x.p !== 10; })) segna("‹ › fanno vibrare due volte (" + G.__vib.map(function (x) { return x.p; }).join(", ") + ")");
+    if (G.__stimaSpiaSuoni.filter(function (s) { return s.tipo === "scatto"; }).length < 2) segna("‹ › non fanno il tic");
+    var fatto = vis(G, ".stima-fatto"); if (!fatto) no("Giulia non ha «Fatto»"); fatto.click();
+    // 5) il resto della partita: la domanda su di noi da 0 a 100%, e le rivelazioni
+    var corse = [], gruppo = 0, rivG = 0;
+    async function rivela(v) {
+      var q = v.qi, g = v.q.k === "g", visto = false, d = G.document;
+      // (il numero fermo lo guarda un osservatore: chi tiene la partita va avanti appena può, il momento è corto)
+      function guardaFermo() {
+        if (visto || !d.querySelector(".stima-segno.fermo")) return;
+        visto = true;
+        if (g) {
+          rivG++;
+          var accesi = d.querySelectorAll(".stima-punto.preso").length, vinte = d.querySelectorAll(".stima-riga.vinta").length;
+          if (!vinte || accesi !== vinte) segna("nella domanda su di noi a media ferma " + accesi + " puntini accesi e " + vinte + " righe vinte");
+        }
+      }
+      var mo = new G.MutationObserver(guardaFermo); mo.observe(d.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+      var fine = Date.now() + 9000;
+      while (Date.now() < fine && vm(C).qi === q && vm(C).passo === "rivela") {
+        var seg = d.querySelector(".stima-segno"), pill = seg && seg.querySelector(".stima-pill");
+        if (pill && !visto) {
+          var rp = pill.getBoundingClientRect();
+          [].forEach.call(d.querySelectorAll(".stima-colstime .stima-et"), function (e) { if (+G.getComputedStyle(e).opacity > 0.9 && sovrapposti(rp, e.getBoundingClientRect())) segna("la scritta «" + e.textContent + "» della scala sbuca dietro il numero che sale (domanda " + (q + 1) + ")"); });
+          if (g && !seg.classList.contains("fermo") && d.querySelectorAll(".stima-punto.preso").length) segna("nella domanda su di noi i puntini si accendono mentre la media sale");
+        }
+        controllaRighe(G, "Giulia", segna);
+        await W.dorme(100);
+      }
+      mo.disconnect(); guardaFermo();
+      if (!visto) segna("il numero della domanda " + (q + 1) + " non si ferma");
+    }
+    await X.gioca(C, {
+      ogni: function (v, n) {
+        if (n !== "Giulia" || v.passo !== "stima" || v.q.k !== "g") return;
+        gruppo++;
+        var zg = vis(G, ".stima-zona"), Sg = zg && zg.__scala;
+        if (!Sg || !Sg.pct || Sg.lo !== 0 || Sg.hi !== 100) return segna("la domanda su di noi non va da 0 a 100%");
+        var e2 = [].map.call(zg.querySelectorAll(".stima-et"), function (e) { return e.textContent; });
+        if (e2.indexOf("0%") < 0 || e2.indexOf("100%") < 0) segna("le scritte della domanda su di noi non vanno da 0% a 100% (" + e2.join(" ") + ")");
+        G.document.querySelector(".stima-fr[aria-label='Più']").click();
+        if (G.document.querySelector(".stima-num").textContent !== "51%") segna("nella domanda su di noi › dal tocco vuoto non dà 51% («" + G.document.querySelector(".stima-num").textContent + "»)");
+      },
+      rivela: function (v) { corse.push(rivela(v)); }
+    });
+    await Promise.all(corse);
+    if (!gruppo) segna("la domanda su di noi non è arrivata a Giulia");
+    if (!rivG) segna("non ho visto ferma la media della domanda su di noi");
+    // 6) tutte le domande: il massimo c'è, è tondo, sta sopra la risposta; la risposta cade a tutte le altezze (fasce del 10%)
+    var gg = G.SGCuore.giocoDa && G.SGCuore.giocoDa(ID), scala = gg && gg._scala, Q = G.SG_STIMA_DOMANDE || [], fasce = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    if (!scala) no("la scala del gioco non si trova (_scala)");
+    Q.forEach(function (q) {
+      if (!(q.m > 0)) return segna("«" + q.d.slice(0, 40) + "…» senza massimo");
+      if (q.m < 1.25 * q.r) segna("«" + q.d.slice(0, 40) + "…»: il massimo " + q.m + " è troppo vicino alla risposta " + q.r);
+      var k = q.m / Math.pow(10, Math.floor(Math.log10(q.m) + 1e-9));
+      if (![1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5].some(function (s) { return Math.abs(s - k) < 1e-9; })) segna("«" + q.d.slice(0, 40) + "…»: il massimo " + q.m + " non è tondo");
+      var Sq = scala({ k: "v", mx: q.m }), pq = Sq.pos(q.r); fasce[Math.min(9, Math.floor(pq * 10))]++;
+      if (Math.abs(Sq.val(pq) - q.r) > Math.max(1, q.r * 0.01)) segna("«" + q.d.slice(0, 40) + "…»: la colonna non torna sul numero giusto");
+    });
+    var nq = Q.length, quattro = [fasce[1] + fasce[2], fasce[3] + fasce[4], fasce[5] + fasce[6], fasce[7] + fasce[8]];
+    if (nq < 250) no("solo " + nq + " domande");
+    if (quattro.some(function (c) { return c < nq * 0.15; }) || Math.max.apply(null, fasce) > nq * 0.25) segna("la risposta cade troppo spesso alla stessa altezza (fasce del 10%: " + fasce.join(" ") + ")");
+    var Sg2 = scala({ k: "g" }); if (!Sg2.pct || Sg2.hi !== 100) segna("la scala delle domande su di noi non è da 0 a 100%");
+    Object.keys(visti).forEach(function (k) { no(k + (visti[k] > 1 ? " ×" + visti[k] : "")); });
+    if (!await W.aspetta(function () { return ["Paky", "Giulia", "Luca"].every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
+    errori();
+    return "colonna da 1 a " + conPunto(dati.m) + " (anche nella foto) · " + vib.length + " vibrazioni salendo e scendendo, mai a meno di 60 ms, forti sui tondi · " + suS.length + " scatti che salgono, " + giuS.length + " che scendono, il «toc» · precisione e ‹ › sulla 3ª cifra · su di noi 0-100% · rivelazioni a posto · " + nq + " domande col massimo, risposte per fasce: " + fasce.join(" ");
   } });
 })();
