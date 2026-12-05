@@ -758,7 +758,7 @@
       var W = G.box.clientWidth, H = G.box.clientHeight, n = G.g.children.length, best = 0, bc = 1;
       if (!n || !W) return;
       for (var c = 1; c <= 5; c++) {
-        var r = Math.ceil(n / c), s = Math.min(76, (W - 10 * (c - 1)) / c * 0.78, (H - 6 * (r - 1)) / r - 30);
+        var r = Math.ceil(n / c), s = Math.min(76, (W - 10 * (c - 1)) / c * 0.78, ((H - 6 * (r - 1)) / r - 22) / 1.26);   // (sotto il gettone: nome, puntini, la ✓ che sporge)
         if (s > best + 0.5) { best = s; bc = c; }
       }
       G.box.classList.toggle("via", best < 26);
@@ -814,12 +814,25 @@
       P.vuoto.style.display = k || gruppi ? "none" : "";
       P.soli.classList.toggle("vuota", !P.S.length);
       P.box.classList.toggle("senza-torri", !k && gruppi); P.lista.classList.toggle("uno", P.S.length <= 3);
-      if (!k) return;
+      if (!k) {
+        // senza torri la fila prende tutto lo spazio: se non ci sta si stringe (mai sopra il tasto, mai da scorrere)
+        P.lista.classList.remove("fitta", "fittissima");
+        if (gruppi && P.soli.scrollHeight > P.soli.clientHeight + 1) P.lista.classList.add("fitta");
+        if (gruppi && P.soli.scrollHeight > P.soli.clientHeight + 1) P.lista.classList.add("fittissima");
+        return;
+      }
       var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
       var gap = k > 3 ? 6 : 10, tw = Math.min(220, (W - gap * (k - 1)) / k), hmax = 0;
       P.T.forEach(function (t) { hmax = Math.max(hmax, t.ids.length); });
       box.style.setProperty("--tw", tw + "px"); box.style.setProperty("--tgap", gap + "px"); box.classList.toggle("stretta", tw < 100);
-      box.style.setProperty("--bf", Math.max(11, Math.min(19, tw * 0.17)) + "px");
+      var bf = Math.max(11, Math.min(19, tw * 0.17)); box.style.setProperty("--bf", bf + "px");
+      // la risposta sulla base: la parola più lunga ci deve stare intera (mai spezzata a metà)
+      P.T.forEach(function (t) {
+        var g = t.base.querySelector(".pn-gt"); if (!g) return;
+        var lunga = 0; String(g.textContent).split(/\s+/).forEach(function (w) { lunga = Math.max(lunga, w.length); });
+        var f = Math.min(bf, (tw - 10) / Math.max(1, lunga * 0.62));
+        g.style.fontSize = f < bf ? Math.max(9, f) + "px" : "";
+      });
       var baseH = 0, cimaH = 0;
       P.T.forEach(function (t) { baseH = Math.max(baseH, t.base.offsetHeight); cimaH = Math.max(cimaH, t.cima.offsetHeight); });
       var libero = H - baseH - cimaH - 8, best = { s: 0, c: 1 };
@@ -838,7 +851,7 @@
         if (w > cw) { n.style.fontSize = Math.max(8, nf * cw / w) + "px"; if (n.scrollWidth > cw) n.style.whiteSpace = "normal"; }
       });
     };
-    P.rimisura = osserva(ui, P.torri, P.misura);
+    P.rimisura = osserva(ui, P.box, P.misura);
     // la base della torre (o la pastiglia della fila): la risposta, le altre scritte uguali, chi l'ha unita
     P.base = function (m, mia) {
       var b = el("div", { class: "pn-g gregge pn-base" + (mia ? " mia" : "") }, [el("div", { class: "pn-gt", text: m.t }),
@@ -971,7 +984,8 @@
       function nascita(m) { var o = m.ids.map(dopo).sort(function (a, b) { return a - b; }); return m.ids.length >= 2 ? o[1] : o[0]; }
       var torri = ms.filter(function (m) { return m.ids.length >= 2; }).sort(function (a, b) { return nascita(a) - nascita(b); });
       var soli = ms.filter(function (m) { return m.ids.length < 2; }).sort(function (a, b) { return nascita(a) - nascita(b); });
-      var alta = 0; torri.forEach(function (m) { alta = Math.max(alta, m.ids.length); });
+      var alta = 0, bassa = 99; torri.forEach(function (m) { alta = Math.max(alta, m.ids.length); bassa = Math.min(bassa, m.ids.length); });
+      if (torri.length > 1 && alta === bassa) alta = 0;   // tutte alte uguali: nessuna è «la più alta», niente 👑
       torri.forEach(function (m) {
         var ids = m.ids.slice().sort(function (a, b) { return dopo(a) - dopo(b); }), t = P.torre(m, ids);
         t.pt.textContent = "+" + m.ids.length; t.pt.appendChild(el("small", { text: " a testa" }));
@@ -1110,7 +1124,7 @@
       ".pn-tempo b{min-width:48px;text-align:right;font-weight:900}.pn-tempo b.poco{color:#ff6d97}",
       // ✍️ mentre si scrive: i gettoni di tutti
       ".pn-gente{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.pn-gente.via{visibility:hidden}",
-      ".pn-gente-g{display:grid;gap:6px 10px;width:100%;justify-items:center;align-content:center}",
+      ".pn-gente-g{display:grid;gap:6px 10px;width:100%;justify-items:center;align-content:center;padding-top:4px}",
       ".pn-gi{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;opacity:.42;transition:opacity .3s}.pn-gi.fatto{opacity:1}",
       ".pn-gif{position:relative;display:block;width:var(--gs,56px);height:var(--gs,56px)}.pn-gif svg{width:100%;height:100%;display:block}",
       ".pn-gi.fatto .pn-gif:after{content:'✓';position:absolute;right:-2px;top:-2px;width:calc(var(--gs,56px) * .36);height:calc(var(--gs,56px) * .36);border-radius:50%;background:#2fd39a;color:#0d1020;font-weight:900;font-size:calc(var(--gs,56px) * .24);display:grid;place-items:center;box-shadow:0 0 0 2px #0d1020}",
@@ -1153,6 +1167,9 @@
       ".pn-palco.senza-torri .pn-soli-t{font-size:.9rem}",
       ".pn-palco.senza-torri .pn-soli-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pn-palco.senza-torri .pn-soli-l.uno{grid-template-columns:minmax(0,1fr)}",
       ".pn-palco.senza-torri .pn-g.solo{border-radius:16px;padding:7px 10px 7px 7px;gap:9px}",
+      ".pn-palco.senza-torri .pn-soli{min-height:0;overflow:hidden}",
+      ".pn-palco.senza-torri .pn-soli-l.fitta{gap:5px}.pn-palco.senza-torri .fitta .pn-g.solo{padding:4px 8px 4px 4px}.pn-palco.senza-torri .fitta .pn-sf{width:30px;height:30px}.pn-palco.senza-torri .fitta .pn-g.solo .pn-gt{font-size:.92rem}",
+      ".pn-palco.senza-torri .fittissima .pn-g.solo .pn-gt{-webkit-line-clamp:1;font-size:.86rem}.pn-palco.senza-torri .fittissima .pn-sf{width:24px;height:24px}.pn-palco.senza-torri .fittissima .pn-gn{font-size:.7rem}",
       ".pn-palco.senza-torri .pn-sf{width:38px;height:38px}.pn-palco.senza-torri .pn-g.solo .pn-gt{font-size:1.02rem;max-width:none;-webkit-line-clamp:2}.pn-palco.senza-torri .pn-gn{font-size:.8rem}",
       ".pn-g.mia{box-shadow:0 0 0 2px #e0225a,var(--o-ombra,0 10px 26px -12px rgba(0,0,0,.75))}",
       ".pn-g.tocca{cursor:pointer}.pn-g.sel{box-shadow:0 0 0 3px #ffc247;transform:scale(1.03)}",

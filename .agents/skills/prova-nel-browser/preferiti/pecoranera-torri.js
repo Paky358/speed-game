@@ -67,6 +67,12 @@
       var a = tg[i], b = tg[j], ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       if (ox > 2 && oy > 2) out.push("due gettoni uno sopra l'altro");
     }
+    // niente sopra il tasto, la domanda o la scritta in alto
+    var fermi = [].filter.call(d.querySelectorAll(".pn-vai, .pn-domanda, .pn-tit, .pn-aspetta"), vis).map(function (x) { return x.getBoundingClientRect(); });
+    [].forEach.call(d.querySelectorAll(".pn-g, .pn-tg, .pn-gi"), function (e) {
+      if (!vis(e)) return; var a = e.getBoundingClientRect();
+      fermi.forEach(function (b) { if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) out.push("«" + e.textContent.trim().slice(0, 14) + "» sopra il tasto o le scritte"); });
+    });
     return out;
   }
   async function guarda(nome, dove, probl) {
@@ -127,7 +133,7 @@
     if (s.torri.length !== 5 || s.soli.length) no("sui gruppi " + s.torri.length + " torri e " + s.soli.length + " nella fila");
     if (s.torri.map(function (t) { return t.t; }).join(",") !== ordRiv.join(",")) no("sui gruppi le torri cambiano ordine: " + s.torri.map(function (t) { return t.t; }).join(",") + " / " + ordRiv.join(","));
     if ((T(P).match(/\+2 a testa/g) || []).length !== 5) no("i «+2 a testa» non sono 5");
-    if (P.document.querySelectorAll(".pn-torre.alta").length !== 5) no("le torri più alte (pari) non hanno tutte la 👑");
+    if (P.document.querySelectorAll(".pn-torre.alta").length) no("le 5 torri sono alte uguali ma c'è la 👑");
     await guarda("Paky", "gruppi", probl); await guarda("Giulia", "gruppi", probl);
     if (probl.length) no(probl.slice(0, 6).join(" | "));
     // una torre più alta delle altre: la 👑 solo lì
