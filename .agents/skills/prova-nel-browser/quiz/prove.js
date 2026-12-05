@@ -16,6 +16,12 @@
 //          3 Bot di SG.bot; tutte le 15 domande (5 categorie): i Bot votano, rispondono (giuste e sbagliate), gli tirano i malus
 //          (melma, bombe o ghiaccio compresi) e lui li tira a loro; arriva alla classifica con «↻ Un'altra prova» e senza XP né
 //          statistiche; «Un'altra prova» ricomincia subito.
+// quiz-b5 🟢 la melma a chiazze (5 dic 2026, il proprietario: «copre solamente i riquadri»): online in 3, Paky tira la melma e Marco
+//          la giostra a Luca: 4 chiazze esattamente sui riquadri delle risposte, la domanda libera, il bordo che non è dritto e le gocce;
+//          un tocco fermo sulla melma non risponde; strofinato il centro di una risposta la sua chiazza va via (le altre restano) e la
+//          risposta si legge; la giostra e lo schermo che cambia misura: ogni chiazza resta sulla sua risposta; il 2° tocco fermo dove
+//          era già pulito risponde (giusto); alla 3ª domanda la melma di Luca su Paky, che tiene la partita.
+//          (melma-foto.js qui accanto fa le foto della melma prima/dopo.)
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
@@ -83,15 +89,50 @@
     if (!await W.aspetta(function () { return /Malus tirato a/.test((w.document.querySelector(".quiz-vassoio") || {}).textContent || ""); }, 4000)) return "il tiro non arriva («" + ((w.document.querySelector(".quiz-vassoio") || {}).textContent || "") + "»)";
     return "";
   };
-  // la melma si toglie strofinando a zig-zag
+  // la melma (dal 5 dic 2026 una chiazza per risposta) si toglie strofinando il centro di ogni riquadro, avanti e indietro
   X.strofina = function (w) {
-    var c = w.document.querySelector(".quiz-melma"); if (!c || c.style.opacity === "0") return false;
-    var r = c.getBoundingClientRect();
-    function ev(t, x, y) { c.dispatchEvent(new w.PointerEvent(t, { clientX: x, clientY: y, pointerId: 9, bubbles: true, isPrimary: true, button: 0 })); }
-    ev("pointerdown", r.left + 4, r.top + 4);
-    for (var y = r.top + 6; y < r.bottom; y += 30) { ev("pointermove", r.left + 4, y); ev("pointermove", r.right - 4, y); }
-    ev("pointerup", r.right - 4, r.bottom - 4);
+    var cc = [].slice.call(w.document.querySelectorAll(".quiz-vdom.on .quiz-melma:not(.via)")); if (!cc.length) return false;
+    cc.forEach(function (c) { X.strofinaUna(w, c, 0.08, 0.92); });
     return true;
+  };
+  // un colpo di dito su una chiazza c: da (da) a (a) della sua larghezza, a metà altezza, andata e ritorno
+  X.strofinaUna = function (w, c, da, a) {
+    var r = c.getBoundingClientRect(), y = r.top + r.height / 2;
+    function ev(t, x, yy) { c.dispatchEvent(new w.PointerEvent(t, { clientX: x, clientY: yy, pointerId: 9, bubbles: true, cancelable: true, isPrimary: true, button: 0 })); }
+    var x0 = r.left + r.width * da, x1 = r.left + r.width * a;
+    ev("pointerdown", x0, y);
+    for (var k = 1; k <= 10; k++) ev("pointermove", x0 + (x1 - x0) * k / 10, y);
+    for (k = 9; k >= 0; k--) ev("pointermove", x0 + (x1 - x0) * k / 10, y);
+    ev("pointerup", x0, y);
+  };
+  // 🟢 com'è la melma su un telefono: una chiazza per risposta, esattamente sopra il suo riquadro, la domanda libera,
+  //    il bordo che non è un rettangolo e le gocce che colano sotto. Torna "" se va bene, se no cosa non va
+  X.controllaMelma = function (w, quante) {
+    var box = w.document.querySelector(".quiz-vdom.on"); if (!box) return "niente domanda";
+    var cc = [].slice.call(box.querySelectorAll(".quiz-melma:not(.via)")), rs = [].slice.call(box.querySelectorAll(".quiz-r"));
+    if (cc.length !== (quante == null ? 4 : quante)) return "le chiazze sono " + cc.length;
+    var q = box.querySelector(".quiz-q"), rq = q.getBoundingClientRect(), sopra = w.document.elementFromPoint(rq.left + rq.width / 2, rq.top + rq.height / 2);
+    if (!sopra || !q.contains(sopra)) return "la domanda è coperta («" + (sopra && (sopra.className || sopra.tagName)) + "»)";
+    var usati = {};
+    for (var i = 0; i < cc.length; i++) {
+      var r = cc[i].getBoundingClientRect(), j = rs.findIndex(function (b) { var rb = b.getBoundingClientRect(); return Math.abs(rb.left - r.left) < 2.5 && Math.abs(rb.top - r.top) < 2.5 && Math.abs(rb.width - r.width) < 2.5 && Math.abs(rb.height - r.height) < 2.5; });
+      if (j < 0) return "una chiazza non sta sopra un riquadro (" + Math.round(r.top) + "," + Math.round(r.height) + ")";
+      if (usati[j]) return "due chiazze sullo stesso riquadro"; usati[j] = 1;
+      var cv = cc[i].querySelector("canvas"), x = cv.getContext("2d"), W2 = cv.width, H2 = cv.height, sx = W2 / parseFloat(cv.style.width), sy = H2 / parseFloat(cv.style.height), F = -parseFloat(cv.style.left) * sx, Fy = -parseFloat(cv.style.top) * sy;
+      var bh = r.height * sy, bw = r.width * sx;
+      function a(px, py) { return x.getImageData(Math.max(0, Math.min(W2 - 1, Math.round(px))), Math.max(0, Math.min(H2 - 1, Math.round(py))), 1, 1).data[3]; }
+      // il bordo: tutto intorno ci sono punti pieni e punti vuoti fuori dal riquadro (non è un rettangolo)
+      var pieni = 0, vuoti = 0;
+      for (var t = 0.05; t < 0.95; t += 0.05) { var v1 = a(F + bw * t, Fy * 0.5); if (v1 > 128) pieni++; else if (v1 < 20) vuoti++; }
+      if (!pieni || !vuoti) return "il bordo di sopra della chiazza è dritto (pieni " + pieni + ", vuoti " + vuoti + ")";
+      // le gocce: sotto il riquadro qualcosa cola, ma non tutto
+      var gp = 0, gv = 0;
+      for (var t2 = 0.02; t2 < 0.98; t2 += 0.01) { var v2 = a(F + bw * t2, Fy + bh + 10.5 * sy); if (v2 > 128) gp++; else if (v2 < 20) gv++; }
+      if (!gp || !gv) return "niente gocce che colano (piene " + gp + ", vuote " + gv + ")";
+      // la scritta della risposta è coperta (la melma è piena al centro)
+      if (quante == null && a(F + bw / 2, Fy + bh / 2) < 200) return "il centro di una chiazza è già trasparente";   // (appena arrivata)
+    }
+    return "";
   };
   // una risposta col dito (si toglie quello che c'è sopra); torna true quando il tocco sulla risposta è partito
   X.rispondi = function (w, i) {
@@ -156,8 +197,9 @@
       return no("Luca non ha melma, 3 bombe e ghiaccio («" + box.className + "»)");
     var tc = (box.querySelector(".quiz-colpi") || {}).textContent || "";
     nomi.forEach(function (s) { if (tc.indexOf(s) < 0) no("Luca non legge «" + s + "» («" + tc + "»)"); });
-    var q = box.querySelector(".quiz-q"), rq = q.getBoundingClientRect(), sopra = d.elementFromPoint(rq.left + rq.width * 0.5, rq.top + rq.height * 0.5);
-    if (!sopra || q.contains(sopra)) no("la melma non copre la domanda");
+    // la melma (dal 5 dic 2026): una chiazza per risposta, la domanda si legge (le bombe possono passarci sopra: si guarda quando c'è posto)
+    var em = ""; await W.aspetta(function () { em = X.controllaMelma(L); return !em || !/coperta/.test(em); }, 3000);
+    if (em) no("melma di Luca: " + em);
     // una bomba passa sopra una risposta: il dito prende la bomba
     var colpo = await W.aspetta(function () {
       var rs = [].slice.call(box.querySelectorAll(".quiz-r"));
@@ -177,7 +219,8 @@
     }
     // la melma: si strofina
     X.strofina(L);
-    if (!await W.aspetta(function () { var m = box.querySelector(".quiz-melma"); return !m || m.style.opacity === "0"; }, 1500)) no("la melma non va via strofinando");
+    if (!await W.aspetta(function () { return !box.querySelector(".quiz-melma:not(.via)"); }, 1500)) no("la melma non va via strofinando");
+    if (risposto(C, idL)) no("strofinando la melma è partita una risposta");
     // il ghiaccio: 4 tocchi veri sul punto della risposta giusta; li prende il ghiaccio, non la risposta
     var bg = box.querySelectorAll(".quiz-r")[g], colpi = 0;
     for (var prova = 0; prova < 30 && colpi < 4; prova++) {
@@ -351,7 +394,7 @@
     if (bots.some(function (b) { return /^Bot \d/.test(b.nome); })) no("i Bot non hanno i nomi del gruppo fisso (" + bots.map(function (b) { return b.nome; }).join(", ") + ")");
     if (h.giri !== 5) no("la prova non è di 5 categorie (15 domande): " + h.giri);
     var nomiB = bots.map(function (b) { return b.nome; }), idB = bots.map(function (b) { return b.id; });
-    var votiBot = 0, rispBot = 0, giusteBot = 0, sbagliateBot = 0, suDiMe = {}, mioTiro = "", vistoSuBot = false, nd = 0, viste = {};
+    var votiBot = 0, rispBot = 0, giusteBot = 0, sbagliateBot = 0, suDiMe = {}, mioTiro = "", vistoSuBot = false, nd = 0, viste = {}, melmaOk = 0;
     var fino = Date.now() + 420000;
     while (Date.now() < fino) {
       h = w.__quizH();
@@ -362,6 +405,12 @@
       }
       if (h.passo === "domanda" && h.dom) {
         if (!viste["d" + h.nq]) { viste["d" + h.nq] = 1; nd++; h.colpiOra.forEach(function (c) { if (c.a === IO && idB.indexOf(c.da) >= 0) suDiMe[c.m] = (suDiMe[c.m] || 0) + 1; if (idB.indexOf(c.a) >= 0 && c.da === IO) vistoSuBot = true; }); }
+        // la melma dei Bot su Paky: una chiazza per risposta, come online
+        if (!viste["m" + h.nq] && h.colpiOra.some(function (c) { return c.a === IO && c.m === "melma"; })) {
+          viste["m" + h.nq] = 1;
+          var em3 = ""; await W.aspetta(function () { em3 = X.controllaMelma(w); return !em3; }, 2500);
+          if (em3) no("melma dei Bot su Paky: " + em3); else melmaOk++;
+        }
         if (!h.risp[IO]) X.rispondi(w, h.dom.g);
       }
       if (h.passo === "risultato" && h.ris && !viste["r" + h.nq]) {
@@ -404,7 +453,7 @@
     await W.dorme(300); W.clicca(w, /^Esci$/);
     if (!await W.aspetta(function () { return !w.document.querySelector(".quiz-scena"); }, 5000)) no("‹ non fa uscire dalla prova");
     errori();
-    return "Giulia non la vede · Paky contro " + nomiB.join(", ") + " · 15 domande · Bot: " + votiBot + " voti, " + giusteBot + " giuste e " + sbagliateBot + " sbagliate · su Paky " + JSON.stringify(suDiMe) + " · Paky tira " + mioTiro + " · classifica " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ") + " · niente XP · un'altra prova riparte";
+    return "Giulia non la vede · Paky contro " + nomiB.join(", ") + " · 15 domande · Bot: " + votiBot + " voti, " + giusteBot + " giuste e " + sbagliateBot + " sbagliate · su Paky " + JSON.stringify(suDiMe) + (melmaOk ? " (melma a chiazze vista " + melmaOk + " volte)" : "") + " · Paky tira " + mioTiro + " · classifica " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ") + " · niente XP · un'altra prova riparte";
   } });
   function BOT_VISTI_OK(su) { return !!(su.melma || su.bombe || su.ghiaccio); }
 
@@ -522,5 +571,95 @@
     });
     errori();
     return "bolle dei punti guardate " + nBolle + " volte, sempre nel loro riquadro · carte di Paky ferme quando tirano gli altri · niente «Tirato a…» · classifica stretta intera";
+  } });
+
+  // 🟢 quiz-b5 (5 dic 2026) la melma a chiazze: una per risposta, la domanda libera; strofinando il centro di un riquadro la sua chiazza
+  //    va via; un tocco fermo su melma vera non risponde mai; dove era già pulito sì; le chiazze seguono la giostra e lo schermo che cambia
+  //    misura; anche sul telefono di chi tiene la partita.
+  COPIONE.aggiungi(ID + "-b5", { nome: NOME + ": la melma a chiazze sui riquadri delle risposte (pulire il centro, tocco fermo, giostra, schermo che cambia)", fai: async function () {
+    var TL = Object.assign({}, TEMPI, { fermo: 12000, scende: 12000 });   // la domanda dura 24 s: la giostra arriva a 7,2 s
+    function primaL(w) { w.__QUIZ_TEMPI = TL; w.__QUIZ_GIRI = 1; }
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: primaL }), C = await W.apriStanza(P, NOME);
+    for (var a0 = 0, am = ["Luca", "Marco"]; a0 < am.length; a0++) {
+      await W.apriTel(am[a0], { hash: "gioco=" + ID + "&stanza=" + C, x: 370 * (a0 + 1), prima: primaL });
+      var n0 = am[a0]; if (!await W.aspetta(function () { return !!chi(C, n0); }, 8000)) no(n0 + " non entra in saletta");
+    }
+    var L = F("Luca"), idL = chi(C, "Luca").id, idP = chi(C, "Paky").id;
+    await X.comincia(C, P);   // (le carte si danno all'inizio: si cambiano dopo)
+    P.__quizMani(idP, ["melma", "tarlo", "fretta", "specchio"]); P.__quizMani(chi(C, "Marco").id, ["giostra", "tarlo", "fretta", "specchio"]); P.__quizMani(idL, ["melma", "tarlo", "fretta", "specchio"]);
+    ["Paky", "Luca", "Marco"].forEach(function (n) { X.vota(F(n), 0); });
+    if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).dom && vm(C).nd === 1; }, 20000)) no("non arriva la 1ª domanda");
+    var g = H(C).dom.g;
+    ["Paky", "Luca", "Marco"].forEach(function (n) { X.rispondi(F(n), g); });
+    if (!await W.aspetta(function () { return vm(C).passo === "risultato"; }, 30000)) no("non arriva il risultato della 1ª domanda");
+    var e1 = await X.tira(P, "melma", "Luca"); if (e1) no("Paky non tira la melma a Luca: " + e1);
+    var e2 = await X.tira(F("Marco"), "giostra", "Luca"); if (e2) no("Marco non tira la giostra a Luca: " + e2);
+    if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).dom && vm(C).nd === 2; }, 20000)) no("non arriva la 2ª domanda");
+    g = H(C).dom.g;
+    var d = L.document, box = d.querySelector(".quiz-vdom.on"), t0 = Date.now();
+    if (!await W.aspetta(function () { return box.querySelectorAll(".quiz-melma").length === 4; }, 3000)) no("Luca non ha 4 chiazze («" + box.querySelectorAll(".quiz-melma").length + "»)");
+    var em = X.controllaMelma(L); if (em) no("melma di Luca: " + em);
+    if (F("Paky").document.querySelector(".quiz-vdom.on .quiz-melma") || F("Marco").document.querySelector(".quiz-vdom.on .quiz-melma")) no("la melma è anche sui telefoni di chi non è stato colpito");
+    var rs = [].slice.call(box.querySelectorAll(".quiz-r"));
+    function chiazzaDi(i) { var rb = rs[i].getBoundingClientRect(); return [].find.call(box.querySelectorAll(".quiz-melma:not(.via)"), function (c) { var r = c.getBoundingClientRect(); return Math.abs(r.top - rb.top) < 2.5 && Math.abs(r.left - rb.left) < 2.5; }) || null; }
+    function centro(i) { var r = rs[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+    var s1 = (g + 1) % 4, s2 = (g + 2) % 4;
+    // 1) un tocco fermo sulla melma vera di una risposta sbagliata: niente risposta (il tocco pulisce un poco)
+    var c1 = centro(s1), el1 = X.tocca(L, c1.x, c1.y);
+    if (!el1 || !el1.closest(".quiz-melma")) no("sulla risposta coperta il dito non tocca la melma («" + (el1 && (el1.className || el1.tagName)) + "»)");
+    await W.dorme(300);
+    if (risposto(C, idL)) no("un tocco fermo sulla melma è diventato una risposta");
+    // 2) strofinare il centro di un'altra risposta sbagliata: quella chiazza va via (splat), le altre restano, nessuna risposta
+    var k2 = chiazzaDi(s2); if (!k2) no("niente chiazza sulla risposta " + (s2 + 1));
+    else {
+      X.strofinaUna(L, k2, 0.1, 0.9);
+      if (!await W.aspetta(function () { return k2.classList.contains("via") || !k2.parentNode; }, 1500)) no("strofinando il centro la chiazza non va via");
+      var c2 = centro(s2), sotto2 = d.elementFromPoint(c2.x, c2.y);
+      await W.dorme(450);
+      sotto2 = d.elementFromPoint(c2.x, c2.y);
+      if (!sotto2 || !rs[s2].contains(sotto2)) no("pulito il centro, la risposta " + (s2 + 1) + " non si vede («" + (sotto2 && (sotto2.className || sotto2.tagName)) + "»)");
+      if (box.querySelectorAll(".quiz-melma:not(.via)").length !== 3) no("strofinandone una sono andate via anche le altre (" + box.querySelectorAll(".quiz-melma:not(.via)").length + " restano)");
+      if (risposto(C, idL)) no("strofinando è partita una risposta");
+    }
+    // 3) la giostra: le risposte cambiano posto e le chiazze le seguono (ognuna resta sulla sua risposta)
+    var testi = {}; [0, 1, 2, 3].forEach(function (i) { var k = chiazzaDi(i); if (k) testi[i] = k; });
+    var ord0 = rs.map(function (b) { return b.style.order; }).join(",");
+    if (!await W.aspetta(function () { return rs.map(function (b) { return b.style.order; }).join(",") !== ord0; }, 12000)) no("la giostra non arriva");
+    await W.dorme(700);
+    Object.keys(testi).forEach(function (i) { if (chiazzaDi(+i) !== testi[i]) no("dopo la giostra la chiazza della risposta " + (+i + 1) + " non è più sopra di lei"); });
+    em = X.controllaMelma(L, 3); if (em) no("dopo la giostra: " + em);
+    // 4) lo schermo cambia misura: le chiazze tornano sopra i loro riquadri
+    var fr = W.document.getElementById("tel-Luca"), h0 = fr.style.height, w0 = fr.style.width;
+    fr.style.height = (fr.clientHeight - 110) + "px"; fr.style.width = (fr.clientWidth - 30) + "px";
+    await W.dorme(600);
+    Object.keys(testi).forEach(function (i) { if (chiazzaDi(+i) !== testi[i]) no("con lo schermo più piccolo la chiazza della risposta " + (+i + 1) + " non è sopra di lei"); });
+    em = X.controllaMelma(L, 3); if (em) no("con lo schermo più piccolo: " + em);
+    fr.style.height = h0; fr.style.width = w0;
+    await W.dorme(600);
+    em = X.controllaMelma(L, 3); if (em) no("con lo schermo di nuovo grande: " + em);
+    // 5) la risposta giusta: il primo tocco fermo pulisce (niente risposta), il secondo nello stesso punto risponde (lì era già pulito)
+    var cg = centro(g);
+    X.tocca(L, cg.x, cg.y); await W.dorme(300);
+    if (risposto(C, idL)) no("il primo tocco fermo sulla melma della risposta giusta ha risposto");
+    X.tocca(L, cg.x, cg.y);
+    if (!await W.aspetta(function () { return risposto(C, idL); }, 2000)) no("un tocco fermo dove era già pulito non risponde");
+    if (!await W.aspetta(function () { return !box.querySelector(".quiz-melma:not(.via)"); }, 1200)) no("dopo la risposta resta la melma");
+    var msL = (H(C).risp[idL] || {}).ms;
+    // 6) la 3ª domanda: la melma di Luca sul telefono di chi tiene la partita
+    if (!await W.aspetta(function () { return vm(C).passo === "risultato"; }, 30000)) no("non arriva il risultato della 2ª domanda");
+    var rL = vm(C).ris; if (rL.scelte[idL] !== rL.g) no("Luca ha risposto " + rL.scelte[idL] + " e non la giusta " + rL.g);
+    var e3 = await X.tira(L, "melma", "IL PAPPONE"); if (e3) no("Luca non tira la melma a Paky: " + e3);
+    if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).dom && vm(C).nd === 3; }, 20000)) no("non arriva la 3ª domanda");
+    g = H(C).dom.g;
+    var bp = P.document.querySelector(".quiz-vdom.on");
+    if (!await W.aspetta(function () { return bp.querySelectorAll(".quiz-melma").length === 4; }, 3000)) no("Paky (chi tiene la partita) non ha 4 chiazze");
+    em = X.controllaMelma(P); if (em) no("melma di Paky: " + em);
+    X.strofina(P);
+    if (!await W.aspetta(function () { return !bp.querySelector(".quiz-melma:not(.via)"); }, 1500)) no("Paky strofina e la melma resta");
+    if (risposto(C, idP)) no("strofinando Paky ha risposto");
+    ["Paky", "Luca", "Marco"].forEach(function (n) { X.rispondi(F(n), g); });
+    if (!await W.aspetta(function () { return vm(C).fase === "fine"; }, 40000)) no("la partita non arriva alla classifica");
+    errori();
+    return "4 chiazze sulle risposte, la domanda libera, bordo e gocce · tocco fermo sulla melma: niente · strofinato il centro: splat e si legge, le altre restano · la giostra e lo schermo che cambia: le chiazze seguono · 2° tocco dove era pulito: risponde giusto (" + msL + " ms) · anche su chi tiene la partita";
   } });
 })();

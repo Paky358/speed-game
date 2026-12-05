@@ -34,7 +34,7 @@
     grazia: 1200, ris: 6500, ris3: 4500, fumo: 2000 };
   function tempi() { var o = {}, x = window.__QUIZ_TEMPI || {}; Object.keys(T_BASE).forEach(function (k) { o[k] = x[k] != null ? +x[k] : T_BASE[k]; }); return o; }
   var MALUS = {
-    melma: { e: "🟢", f: "1f7e2", nome: "Melma", desc: "Copre domanda e risposte: va tolta strofinando col dito." },
+    melma: { e: "🟢", f: "1f7e2", nome: "Melma", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
     bombe: { e: "💣", f: "1f4a3", nome: "Bombe", desc: "Tre bombe camminano sullo schermo: se ne tocchi una, fumo per 2 secondi." },
     ghiaccio: { e: "🧊", f: "1f9ca", nome: "Ghiaccio", desc: "Le risposte si leggono, ma il ghiaccio si rompe con 4 tocchi." },
     giostra: { e: "🌀", f: "1f300", nome: "Giostra", desc: "Le risposte cambiano posto due volte." },
@@ -883,20 +883,16 @@
     // (+4: il bordo del ghiaccio esce di 3 px dalle risposte, non conta)
     if (b.scrollHeight > b.clientHeight + 4) { b.classList.add("stretta"); if (b.scrollHeight > b.clientHeight + 4) { b.classList.remove("stretta"); b.classList.add("strettissima"); } }
   }
-  // lo schermo ha cambiato misura: le scritte si rifanno, la melma torna sopra domanda e risposte, le bombe restano dentro
+  // lo schermo ha cambiato misura: le scritte si rifanno, le chiazze di melma tornano sopra i loro riquadri, le bombe restano dentro
   function rimisura(ui) {
     var D = ui.D, v = ui.vDom; if (!D || !v.box.classList.contains("on")) return;
     var W = v.box.clientWidth, Hh = v.box.clientHeight;
     if (!W || (D.misW === W && D.misH === Hh)) return;
     D.misW = W; D.misH = Hh;
-    var m = D.melma && D.melma.c;
-    if (m) m.style.display = "none";
+    var M = D.melma;   // (le gocce escono sotto il riquadro: mentre si misura non ci sono)
+    if (M) M.ch.forEach(function (K) { K.box.style.display = "none"; });
     adattaDom(ui);
-    if (m) {
-      m.style.display = "";
-      var br = v.box.getBoundingClientRect(), qr = v.q.getBoundingClientRect(), rr = v.risp.getBoundingClientRect();
-      m.style.top = Math.round(qr.top - br.top) + "px"; m.style.height = Math.max(40, Math.round(rr.bottom - qr.top)) + "px";
-    }
+    if (M) { M.ch.forEach(function (K) { K.box.style.display = ""; }); posMelma(ui); }
     if (D.bombe) { D.bombe.W = W; D.bombe.Hh = Hh; D.bombe.top = Math.max(0, v.q.offsetTop - 10); }
   }
   function mettiEffetti(ui) {
@@ -976,6 +972,7 @@
     while (nuova.some(function (p, i) { return p === D.pos[i]; }));
     var prima = v.btn.map(function (b) { return b.getBoundingClientRect().top; });
     D.pos = nuova; v.btn.forEach(function (b, i) { b.style.order = nuova[i]; });
+    posMelma(ui, prima);   // le chiazze di melma scivolano coi loro riquadri
     v.btn.forEach(function (b, i) {
       var dy = prima[i] - b.getBoundingClientRect().top;
       if (dy && b.animate) b.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 430, easing: "cubic-bezier(.3,.8,.3,1)" });
@@ -983,65 +980,185 @@
     D.blocco = Math.max(D.blocco, Date.now() + 480);
     suona("giostra");
   }
-  // 🟢 la melma: copre domanda e risposte; si toglie strofinando. Un tocco fermo dove è già pulito vale come tocco lì sotto
+  // 🟢 la melma (5 dic 2026, il proprietario: «non vorrei che la melma coprisse tutto lo schermo… copre solamente i riquadri, così
+  //   puoi pulire la parte centrale per vedere subito le risposte»): UNA CHIAZZA PER RISPOSTA, col bordo irregolare e qualche goccia
+  //   che cola; la domanda si legge. Si toglie strofinando: quando il centro di un riquadro (dove c'è la scritta) è pulito, quella
+  //   chiazza se ne va con lo «splat». Un tocco fermo dove ERA già pulito vale come tocco lì sotto (sul ghiaccio o sulla risposta):
+  //   mai un tocco per sbaglio. Le chiazze stanno sopra i riquadri (anche quando la giostra li sposta o lo schermo cambia misura).
+  var MELMA = { fuori: 10, gocce: 22, pennello: 24, cella: 9, basta: 0.8 };
   function mettiMelma(ui) {
-    var D = ui.D, v = ui.vDom, br = v.box.getBoundingClientRect(), qr = v.q.getBoundingClientRect(), rr = v.risp.getBoundingClientRect();
-    var top = Math.round(qr.top - br.top), w = Math.round(br.width), h = Math.round(rr.bottom - qr.top);
-    if (!w || h < 40) return;
-    var c = document.createElement("canvas"); c.className = "quiz-melma";
-    c.width = w; c.height = h; c.style.top = top + "px"; c.style.height = h + "px";
-    var x = c.getContext("2d"), rnd = rndDa(semeDi(D.k + "|melma"));
-    var g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#63d43c"); g.addColorStop(0.55, "#38a826"); g.addColorStop(1, "#1f7d18");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    for (var i = 0; i < 70; i++) {   // chiazze più chiare e più scure
-      var bx = rnd() * w, by = rnd() * h, bw = 14 + rnd() * 46;
-      x.beginPath(); x.ellipse(bx, by, bw, bw * (0.5 + rnd() * 0.5), rnd() * 3, 0, Math.PI * 2);
-      x.fillStyle = rnd() < 0.5 ? "rgba(150,240,90," + (0.25 + rnd() * 0.35).toFixed(2) + ")" : "rgba(20,90,20," + (0.2 + rnd() * 0.3).toFixed(2) + ")";
+    var D = ui.D, v = ui.vDom, M = { ch: [] };
+    v.btn.forEach(function (b, i) { var K = chiazza(ui, b, i); if (K) M.ch.push(K); });
+    if (M.ch.length) D.melma = M;
+  }
+  function chiazza(ui, b, i) {
+    var D = ui.D, v = ui.vDom, bw = b.offsetWidth, bh = b.offsetHeight;
+    if (!bw || bh < 20) return null;
+    var F = MELMA.fuori, G = MELMA.gocce, W = bw + 2 * F, H = bh + F + G, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var box = document.createElement("div"); box.className = "quiz-melma";
+    var c = document.createElement("canvas"); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    box.appendChild(c);
+    var x = c.getContext("2d"); x.scale(dpr, dpr);
+    disegnaChiazza(x, F, bw, bh, G, rndDa(semeDi(D.k + "|melma|" + i)));
+    // il centro da pulire: dove c'è la scritta (un po' più largo), almeno metà del riquadro per lungo e per largo
+    var br = b.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(v.tx[i]);
+    var tr = rg.getBoundingClientRect(); if (!tr.width) tr = { left: br.left + bw * 0.25, right: br.left + bw * 0.75, top: br.top + bh * 0.3, bottom: br.top + bh * 0.7 };
+    var x0 = Math.max(4, Math.min(tr.left - br.left - 6, bw * 0.25)), x1 = Math.min(bw - 4, Math.max(tr.right - br.left + 6, bw * 0.75));
+    var y0 = Math.max(3, Math.min(tr.top - br.top - 3, bh * 0.25)), y1 = Math.min(bh - 3, Math.max(tr.bottom - br.top + 3, bh * 0.75));
+    var nx = Math.max(2, Math.ceil((x1 - x0) / MELMA.cella)), ny = Math.max(2, Math.ceil((y1 - y0) / MELMA.cella));
+    var K = { i: i, box: box, c: c, x: x, dpr: dpr, bw: bw, bh: bh, F: F, G: G, z: { x0: x0 + F, y0: y0 + F, cw: (x1 - x0) / nx, ch: (y1 - y0) / ny, nx: nx, ny: ny },
+      puliti: {}, n: 0, d: null, via: false };
+    v.risp.appendChild(box);
+    posChiazza(ui, K);
+    function pos(e) { var r = box.getBoundingClientRect(); return { x: (e.clientX - r.left) * (bw / (r.width || bw)) + F, y: (e.clientY - r.top) * (bh / (r.height || bh)) + F }; }
+    box.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (D.fumo || K.via || D.risposto != null) return;
+      var p = pos(e);
+      K.d = { p: p, mosso: 0, era: pulitoIn(K, p) };   // se lì era GIÀ pulito il tocco fermo passa sotto (si guarda prima di pulire)
+      pulisci(ui, K, p);
+      try { box.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!K.d || K.via) return;
+      var p = pos(e), dx = p.x - K.d.p.x, dy = p.y - K.d.p.y, d = Math.hypot(dx, dy), passi = Math.max(1, Math.ceil(d / 8));
+      for (var k = 1; k <= passi && !K.via; k++) pulisci(ui, K, { x: K.d.p.x + dx * k / passi, y: K.d.p.y + dy * k / passi });
+      if (K.d) { K.d.mosso += d; K.d.p = p; }   // (se la chiazza è appena andata via col suo «splat», il dito non c'è più)
+    });
+    function su(e) {
+      var d = K.d; K.d = null;
+      if (!d || d.mosso > 10 || !d.era || K.via || e.type !== "pointerup") return;
+      // un tocco fermo dove si vedeva già sotto: vale come tocco lì (sul ghiaccio o sulla risposta)
+      box.style.pointerEvents = "none";
+      var sotto = document.elementFromPoint(e.clientX, e.clientY);
+      box.style.pointerEvents = "";
+      if (!sotto || !sotto.closest) return;
+      if (sotto.closest(".quiz-ghiaccio")) return colpoGhiaccio(ui);
+      var bt = sotto.closest(".quiz-r"); if (bt) { var j = ui.vDom.btn.indexOf(bt); if (j >= 0) rispondi(ui, j); }
+    }
+    box.addEventListener("pointerup", su); box.addEventListener("pointercancel", su);
+    return K;
+  }
+  // il disegno: la chiazza intorno al riquadro (bordo che si gonfia e rientra), le gocce che colano sotto, macchie, bolle e un filo di luce
+  function disegnaChiazza(x, F, bw, bh, G, rnd) {
+    var r = Math.min(20, bh / 2 - 1), ox = F, oy = F;
+    var lati = [[bw - 2 * r, 0], [Math.PI * r / 2, 1], [bh - 2 * r, 0], [Math.PI * r / 2, 1], [bw - 2 * r, 0], [Math.PI * r / 2, 1], [bh - 2 * r, 0], [Math.PI * r / 2, 1]];
+    var P = lati.reduce(function (s, l) { return s + Math.max(0, l[0]); }, 0);
+    function base(s) {   // il punto del riquadro (angoli tondi) a distanza s lungo il bordo, e la sua normale verso fuori
+      var cx = [ox + bw - r, ox + bw - r, ox + r, ox + r], cy = [oy + r, oy + bh - r, oy + bh - r, oy + r];
+      for (var k = 0; k < 8; k++) {
+        var L = Math.max(0, lati[k][0]);
+        if (s <= L || k === 7) {
+          var t = L ? Math.min(1, s / L) : 0, q = k >> 1;
+          if (!lati[k][1]) {
+            if (q === 0) return [ox + r + t * (bw - 2 * r), oy, 0, -1];
+            if (q === 1) return [ox + bw, oy + r + t * (bh - 2 * r), 1, 0];
+            if (q === 2) return [ox + bw - r - t * (bw - 2 * r), oy + bh, 0, 1];
+            return [ox, oy + bh - r - t * (bh - 2 * r), -1, 0];
+          }
+          var a = -Math.PI / 2 + (q * Math.PI / 2) + t * Math.PI / 2;
+          return [cx[q] + Math.cos(a) * r, cy[q] + Math.sin(a) * r, Math.cos(a), Math.sin(a)];
+        }
+        s -= L;
+      }
+    }
+    // il bordo: onde grandi e lente (bozzi e rientri) più onde piccole; rientra al massimo di 4 px (si vede un pezzo di riquadro, mai la scritta)
+    var n = Math.max(28, Math.round(P / 7)), k1 = 2 + Math.floor(rnd() * 3), k2 = 6 + Math.floor(rnd() * 4), f1 = rnd() * 6.3, f2 = rnd() * 6.3, pts = [];
+    for (var j = 0; j < n; j++) {
+      var p = base(j / n * P), t = j / n;
+      var o = 3 + 3.6 * Math.sin(t * 6.283 * k1 + f1) + 1.7 * Math.sin(t * 6.283 * k2 + f2) + (rnd() - 0.5) * 1.6;
+      o = Math.max(-4, Math.min(F - 1, o));
+      pts.push([p[0] + p[2] * o, p[1] + p[3] * o]);
+    }
+    function bordo() {   // la curva morbida che passa per i punti
+      x.beginPath();
+      var m0 = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2]; x.moveTo(m0[0], m0[1]);
+      for (var j = 0; j < n; j++) { var a = pts[j], b = pts[(j + 1) % n]; x.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+      x.closePath();
+    }
+    var g = x.createLinearGradient(0, oy - F, 0, oy + bh + G);
+    g.addColorStop(0, "#7ee352"); g.addColorStop(0.5, "#43b02c"); g.addColorStop(1, "#227f18");
+    x.fillStyle = g;
+    // le gocce che colano dal bordo di sotto (2 o 3, mai negli angoli)
+    var ng = bw > 220 ? 3 : 2, yb = oy + bh;
+    for (var d = 0; d < ng; d++) {
+      var xd = ox + r + 12 + (bw - 2 * r - 24) * ((d + 0.2 + rnd() * 0.6) / ng), w = 4 + rnd() * 4, L = 9 + rnd() * (G - 12), rb = w * 0.6;
+      x.beginPath(); x.moveTo(xd - w - 3, yb - 3);
+      x.bezierCurveTo(xd - w * 0.5, yb + 1, xd - rb, yb + L * 0.45, xd - rb, yb + L);
+      x.arc(xd, yb + L, rb, Math.PI, 0, true);
+      x.bezierCurveTo(xd + rb, yb + L * 0.45, xd + w * 0.5, yb + 1, xd + w + 3, yb - 3);
+      x.closePath(); x.fill();
+      x.beginPath(); x.arc(xd - rb * 0.35, yb + L - rb * 0.2, rb * 0.3, 0, Math.PI * 2); x.fillStyle = "rgba(230,255,210,.7)"; x.fill(); x.fillStyle = g;
+    }
+    bordo(); x.fill();
+    for (var e = 0, ne = 2 + Math.floor(rnd() * 3); e < ne; e++) {   // qualche schizzo staccato, sopra e ai lati
+      var lato = rnd(), ex, ey, er = 1.5 + rnd() * 2;
+      if (lato < 0.6) { ex = ox + r + rnd() * (bw - 2 * r); ey = 2 + er + rnd() * 2; }
+      else { ex = lato < 0.8 ? 2 + er : ox + bw + F - 2 - er; ey = oy + r + rnd() * Math.max(1, bh - 2 * r); }
+      x.beginPath(); x.arc(ex, ey, er, 0, Math.PI * 2); x.fill();
+    }
+    x.save(); bordo(); x.clip();
+    var area = bw * bh;
+    for (var s = 0, ns = Math.round(area / 900); s < ns; s++) {   // macchie più chiare e più scure
+      var sx = ox + rnd() * bw, sy = oy + rnd() * bh, sw = 8 + rnd() * Math.min(34, bh * 0.6);
+      x.beginPath(); x.ellipse(sx, sy, sw, sw * (0.45 + rnd() * 0.45), rnd() * 3, 0, Math.PI * 2);
+      x.fillStyle = rnd() < 0.5 ? "rgba(160,245,100," + (0.22 + rnd() * 0.3).toFixed(2) + ")" : "rgba(20,90,20," + (0.18 + rnd() * 0.25).toFixed(2) + ")";
       x.fill();
     }
-    for (var j = 0; j < 46; j++) {   // le bolle
-      var ox = rnd() * w, oy = rnd() * h, orr = 3 + rnd() * 9;
-      x.beginPath(); x.arc(ox, oy, orr, 0, Math.PI * 2); x.fillStyle = "rgba(190,255,150,.35)"; x.fill();
-      x.lineWidth = 1.2; x.strokeStyle = "rgba(225,255,200,.7)"; x.stroke();
-      x.beginPath(); x.arc(ox - orr * 0.35, oy - orr * 0.35, orr * 0.25, 0, Math.PI * 2); x.fillStyle = "rgba(255,255,255,.85)"; x.fill();
+    for (var u = 0, nu = Math.round(area / 1400); u < nu; u++) {   // le bolle
+      var ux = ox + rnd() * bw, uy = oy + rnd() * bh, ur = 2 + rnd() * Math.min(6, bh * 0.08);
+      x.beginPath(); x.arc(ux, uy, ur, 0, Math.PI * 2); x.fillStyle = "rgba(190,255,150,.35)"; x.fill();
+      x.lineWidth = 1; x.strokeStyle = "rgba(225,255,200,.7)"; x.stroke();
+      x.beginPath(); x.arc(ux - ur * 0.35, uy - ur * 0.35, ur * 0.28, 0, Math.PI * 2); x.fillStyle = "rgba(255,255,255,.85)"; x.fill();
     }
-    v.box.appendChild(c);
-    var S = D.melma = { c: c, x: x, w: w, h: h, col: 8, row: 12, puliti: {}, n: 0, d: null };
-    function pos(e) { var cr = c.getBoundingClientRect(); return { x: (e.clientX - cr.left) * (w / cr.width), y: (e.clientY - cr.top) * (h / cr.height) }; }
-    function cancella(p) {
-      x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(p.x, p.y, 30, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = "source-over";
-      var cw = w / S.col, ch = h / S.row;
-      for (var cx = Math.floor((p.x - 30) / cw); cx <= Math.floor((p.x + 30) / cw); cx++) for (var cy = Math.floor((p.y - 30) / ch); cy <= Math.floor((p.y + 30) / ch); cy++) {
-        if (cx < 0 || cy < 0 || cx >= S.col || cy >= S.row) continue;
-        var mx = (cx + 0.5) * cw, my = (cy + 0.5) * ch;
-        if (Math.hypot(mx - p.x, my - p.y) < 32 && !S.puliti[cx + "," + cy]) { S.puliti[cx + "," + cy] = 1; S.n++; }
+    bordo(); x.lineWidth = 6; x.strokeStyle = "rgba(205,255,170,.28)"; x.stroke();   // la luce appena dentro il bordo
+    x.restore();
+    bordo(); x.lineWidth = 1.6; x.strokeStyle = "rgba(18,80,16,.6)"; x.stroke();
+  }
+  // la chiazza sopra il suo riquadro (stessa misura; la tela esce un po' ai lati e sotto per il bordo e le gocce)
+  function posChiazza(ui, K) {
+    var b = ui.vDom.btn[K.i], bw = b.offsetWidth, bh = b.offsetHeight, sx = bw / K.bw, sy = bh / K.bh, s = K.box.style, cs = K.c.style;
+    s.left = b.offsetLeft + "px"; s.top = b.offsetTop + "px"; s.width = bw + "px"; s.height = bh + "px";
+    s.zIndex = 7 - (ui.D.pos[K.i] || 0);   // quella più in alto sopra: le sue gocce colano sulla chiazza di sotto
+    cs.left = (-K.F * sx).toFixed(1) + "px"; cs.top = (-K.F * sy).toFixed(1) + "px";
+    cs.width = ((K.bw + 2 * K.F) * sx).toFixed(1) + "px"; cs.height = ((K.bh + K.F + K.G) * sy).toFixed(1) + "px";
+  }
+  // tutte le chiazze al loro posto; con prima (le altezze di prima, per riquadro) scivolano come i riquadri della giostra
+  function posMelma(ui, prima) {
+    var M = ui.D && ui.D.melma; if (!M) return;
+    M.ch.forEach(function (K) {
+      if (K.via) return;
+      posChiazza(ui, K);
+      if (prima && K.box.animate) {
+        var dy = prima[K.i] - K.box.getBoundingClientRect().top;
+        if (dy) K.box.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 430, easing: "cubic-bezier(.3,.8,.3,1)" });
       }
-      if (S.n >= S.col * S.row * 0.6) { togliMelma(D); suona("splat"); }
-    }
-    c.addEventListener("pointerdown", function (e) { if (D.fumo) return; S.d = { p: pos(e), mosso: 0 }; cancella(S.d.p); try { c.setPointerCapture(e.pointerId); } catch (er) {} });
-    c.addEventListener("pointermove", function (e) {
-      if (!S.d || S.via) return;
-      var p = pos(e), dx = p.x - S.d.p.x, dy = p.y - S.d.p.y, d = Math.hypot(dx, dy), passi = Math.max(1, Math.ceil(d / 8));
-      for (var k = 1; k <= passi; k++) cancella({ x: S.d.p.x + dx * k / passi, y: S.d.p.y + dy * k / passi });
-      S.d.mosso += d; S.d.p = p;
-    });
-    c.addEventListener("pointerup", function (e) {
-      var d = S.d; S.d = null; if (!d || d.mosso > 10 || S.via) return;
-      // un tocco fermo: se lì sotto la melma è già tolta, vale come tocco lì (sul ghiaccio o sulla risposta)
-      var p = pos(e), k = Math.floor(p.x / (w / S.col)) + "," + Math.floor(p.y / (h / S.row));
-      if (!S.puliti[k]) return;
-      c.style.pointerEvents = "none";
-      var sotto = document.elementFromPoint(e.clientX, e.clientY);
-      c.style.pointerEvents = "";
-      if (!sotto) return;
-      if (sotto.closest && sotto.closest(".quiz-ghiaccio")) return colpoGhiaccio(ui);
-      var bt = sotto.closest && sotto.closest(".quiz-r"); if (bt) { var i = ui.vDom.btn.indexOf(bt); if (i >= 0) rispondi(ui, i); }
     });
   }
+  function pulitoIn(K, p) {   // in quel punto la melma è già tolta?
+    if (p.x < 0 || p.y < 0 || p.x >= K.bw + 2 * K.F || p.y >= K.bh + K.F + K.G) return true;
+    try { return K.x.getImageData(Math.floor(p.x * K.dpr), Math.floor(p.y * K.dpr), 1, 1).data[3] < 60; } catch (e) { return false; }
+  }
+  function pulisci(ui, K, p) {
+    if (K.via) return;
+    var R = MELMA.pennello, x = K.x, z = K.z;
+    x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(p.x, p.y, R, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = "source-over";
+    var c0 = Math.max(0, Math.floor((p.x - R - z.x0) / z.cw)), c1 = Math.min(z.nx - 1, Math.floor((p.x + R - z.x0) / z.cw));
+    var r0 = Math.max(0, Math.floor((p.y - R - z.y0) / z.ch)), r1 = Math.min(z.ny - 1, Math.floor((p.y + R - z.y0) / z.ch));
+    for (var cx = c0; cx <= c1; cx++) for (var cy = r0; cy <= r1; cy++) {
+      var mx = z.x0 + (cx + 0.5) * z.cw, my = z.y0 + (cy + 0.5) * z.ch;
+      if (Math.hypot(mx - p.x, my - p.y) < R && !K.puliti[cx + "," + cy]) { K.puliti[cx + "," + cy] = 1; K.n++; }
+    }
+    if (K.n >= z.nx * z.ny * MELMA.basta) { togliChiazza(K); suona("splat"); }
+  }
+  function togliChiazza(K) {
+    if (K.via) return; K.via = true; K.d = null;
+    K.box.classList.add("via");
+    setTimeout(function () { if (K.box.parentNode) K.box.parentNode.removeChild(K.box); }, 360);
+  }
   function togliMelma(D) {
-    var S = D.melma; if (!S || S.via) return; S.via = true;
-    S.c.style.opacity = "0"; S.c.style.pointerEvents = "none";
-    setTimeout(function () { if (S.c.parentNode) S.c.parentNode.removeChild(S.c); }, 380);
+    var M = D.melma; if (!M) return; D.melma = null;
+    M.ch.forEach(togliChiazza);
   }
   // 💣 le bombe che camminano: sopra a tutto; il tocco prende la bomba (mai la risposta sotto): esplosione e fumo per 2 s
   function mettiBombe(ui) {
@@ -1404,7 +1521,8 @@
       ".quiz-gb{position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:2px 10px 2px 5px;border-radius:99px;background:#dff3ff;color:#1f5f88;font-weight:900;font-size:.95rem;box-shadow:0 3px 10px rgba(0,0,0,.35);pointer-events:none}",
       ".quiz-gb img,.quiz-gb .quiz-emo{width:20px;height:20px;font-size:16px}",
       // 🟢 la melma
-      ".quiz-melma{position:absolute;left:0;width:100%;z-index:5;border-radius:16px;touch-action:none;transition:opacity .35s;box-shadow:0 6px 18px rgba(0,0,0,.35)}",
+      ".quiz-melma{position:absolute;z-index:4;touch-action:none;transition:opacity .3s,transform .3s}.quiz-melma>canvas{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}",
+      ".quiz-melma.via{opacity:0;transform:scale(1.07);pointer-events:none}",
       // 💣 le bombe e il fumo
       ".quiz-fx{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}",
       ".quiz-bomba{position:absolute;left:0;top:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;will-change:transform;cursor:pointer}",
