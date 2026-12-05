@@ -323,10 +323,10 @@
           if (miei.length !== 3) return no("alla domanda 2 Luca ha " + miei.length + " malus, non 3");
           ["Paky", "Giulia", "Dina"].forEach(function (n) { var w = F(n), c = [].find.call(w.document.querySelectorAll(".quiz-chip"), function (x) { return /Luca/.test(x.textContent); }); if (!c || c.querySelectorAll(".mal img,.mal .quiz-emo").length !== 3) no(n + " non vede i 3 malus sulla targhetta di Luca"); });
           if (D.document.querySelector(".quiz-melma,.quiz-bomba,.quiz-ghiaccio")) no("Dina che guarda ha i malus di Luca sullo schermo");
-          // 👀 Dina che guarda: chi ha tirato a chi, breve (chi gioca no)
-          var avD = await W.aspetta(function () { var s = D.document.querySelector(".quiz-avviso span.tiri"); return s && s.querySelectorAll(".quiz-tiro").length === 3 ? s : null; }, 2500);
+          // 👀 Dina che guarda: chi ha tirato a chi (i 3 su Luca e il tarlo di Luca a Giulia), breve (chi gioca no)
+          var avD = await W.aspetta(function () { var s = D.document.querySelector(".quiz-avviso span.tiri"); return s && s.querySelectorAll(".quiz-tiro").length === 4 ? s : null; }, 2500);
           if (!avD) no("Dina che guarda non vede chi ha tirato i malus («" + ((D.document.querySelector(".quiz-avviso") || {}).textContent || "") + "»)");
-          else { tiriDina = avD.textContent; if (!/IL PAPPONE → Luca/.test(tiriDina) || !/Giulia → Luca/.test(tiriDina) || !/Marco → Luca/.test(tiriDina)) no("Dina legge male chi ha tirato a chi («" + tiriDina + "»)"); }
+          else { tiriDina = avD.textContent; if (!/IL PAPPONE → Luca/.test(tiriDina) || !/Giulia → Luca/.test(tiriDina) || !/Marco → Luca/.test(tiriDina) || !/Luca → Giulia/.test(tiriDina)) no("Dina legge male chi ha tirato a chi («" + tiriDina + "»)"); }
           if (avD) { var t0 = avD.querySelector(".quiz-tiro"), cs = t0 && D.getComputedStyle(t0); if (!cs || cs.opacity !== "1" || cs.backgroundColor !== "rgba(0, 0, 0, 0)") no("le scritte di chi tira a chi non si vedono (opacità " + (cs && cs.opacity) + ")"); var hA = avD.getBoundingClientRect().height; if (hA > 110) no("il riquadro di chi tira a chi è alto " + Math.round(hA) + " px"); }
           ["Paky", "Giulia", "Luca", "Marco"].forEach(function (n) { if (F(n).document.querySelector(".quiz-avviso span.tiri")) no(n + " che gioca vede la riga dei tiri di chi guarda"); });
           // la ✓ di chi ha già risposto: Paky sì, Luca (non ancora) no; chi gioca non ha la ✓; le risposte degli altri mai prima del tempo
