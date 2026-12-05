@@ -355,7 +355,7 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/2022_FIFA_World_Cup · https://www.qna.org.qa/en/News-Area/Special-News/2022-12/18/0089-qatar-2022-record-breaking-fan-attendance-registered-in-fifa-world-cup-qatar-2022
   { id: "1fb6m89", c: "sport", d: "Quanti spettatori c'erano allo Stadio Olimpico di Roma per la partita inaugurale degli Europei 2021, Turchia-Italia?", r: 12916, u: "spettatori", x: "Lo stadio poteva riempirsi solo in parte: c'erano ancora dei limiti." },
   // https://en.wikipedia.org/wiki/UEFA_Euro_2020_Group_A · https://www.espn.com/soccer/match/_/gameId/560344/italy-turkiye
-  { id: "msze41", c: "sport", d: "Circa quanti spettatori c'erano all'Olympiastadion di Berlino per la finale dei Mondiali 2006, vinta dall'Italia ai rigori?", r: 69000, u: "spettatori", x: "Finì 1-1 dopo i supplementari e l'Italia vinse ai rigori." },
+  { id: "1nhfzaz", c: "sport", d: "Quanti spettatori, circa, c’erano a Berlino per la finale dei Mondiali 2006, vinta dall’Italia ai rigori?", r: 69000, u: "spettatori", x: "Finì 1-1 dopo i supplementari e l'Italia vinse ai rigori." },
   // https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final · https://www.espn.com/soccer/match/_/gameId/191983/france-italy
   { id: "19jk8od", c: "record", d: "Quanti metri, arrotondati, era lunga la pizza da record Guinness fatta sul lungomare di Napoli nel 2016?", r: 1854, u: "metri", x: "Per cuocerla furono usati cinque forni, spostati di 100 metri ogni mezz'ora." },
   // https://www.scattidigusto.it/record-pizza-piu-lunga-mondo-napoli · https://www.panorama.it/attualita/a-napoli-la-pizza-piu-lunga-del-mondo
@@ -393,4 +393,218 @@ window.SG_STIMA_DOMANDE = [
   // https://hohetauern.at/en/nature/national-park.html · https://en.wikipedia.org/wiki/High_Tauern
   { id: "h5osf5", c: "natura", d: "Quanti metri è alta, circa, la Zugspitze, la montagna più alta della Germania?", r: 2962, u: "metri", x: "La sua cima sta sul confine tra Germania e Austria." },
   // https://zugspitze.de/de/Zugspitze/Winter · https://de.wikipedia.org/wiki/Zugspitze
+  { id: "q3nter", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Titano, la luna gigante di Saturno?", r: 5150, u: "km", x: "È più largo di Mercurio, che misura 4.879 km." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html · https://en.wikipedia.org/wiki/Titan_(moon)
+  { id: "1a3oee8", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Tritone, la luna più grande di Nettuno?", r: 2707, u: "km", x: "Gira intorno a Nettuno al contrario: ha un'orbita retrograda." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html · https://en.wikipedia.org/wiki/Triton_(moon)
+  { id: "hhqnzf", c: "spazio", d: "Quanti chilometri misura, circa, il diametro di Urano all'equatore?", r: 51118, u: "km", x: "È quasi quattro volte più largo della Terra." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html · https://science.nasa.gov/uranus/facts/
+  { id: "17e9mlx", c: "spazio", d: "Quanti chilometri dista, in media, Io, una luna di Giove, dal centro del pianeta?", r: 421800, u: "km", x: "Fa un giro intorno a Giove in meno di due giorni." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html · https://en.wikipedia.org/wiki/Io_(moon)
+  { id: "1r4s048", c: "spazio", d: "Quanti chilometri dista, circa, Caronte dal centro di Plutone?", r: 19596, u: "km", x: "Caronte fa un giro intorno a Plutone in poco più di 6 giorni." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html · https://en.wikipedia.org/wiki/Charon_(moon)
+  { id: "1ulta57", c: "spazio", d: "Quanti chilometri dista, in media, Deimos, la luna più lontana di Marte, dal centro del pianeta?", r: 23459, u: "km", x: "Phobos, l'altra luna, è molto più vicina: 9.378 km." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html · https://en.wikipedia.org/wiki/Deimos_(moon)
+  { id: "12ymdr1", c: "spazio", d: "Quanti anni terrestri dura un giro completo di Urano intorno al Sole?", r: 84, u: "anni", x: "Sono circa 30.687 giorni terrestri." },
+  // https://science.nasa.gov/uranus/facts/ · https://en.wikipedia.org/wiki/Uranus
+  { id: "d2sr5r", c: "spazio", d: "Quanti anni terrestri dura un giro completo di Plutone intorno al Sole?", r: 248, u: "anni", x: "Sono circa 90.560 giorni terrestri." },
+  // https://science.nasa.gov/dwarf-planets/pluto/facts/ · https://en.wikipedia.org/wiki/Pluto
+  { id: "1cqzz29", c: "spazio", d: "A quanti chilometri all'ora corre, circa, Mercurio lungo la sua orbita intorno al Sole?", r: 170500, u: "km/h", x: "Gira intorno al Sole in soli 88 giorni, il più veloce di tutti i pianeti." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html · https://en.wikipedia.org/wiki/Mercury_(planet)
+  { id: "111hfhf", c: "spazio", d: "A quanti chilometri all'ora corre, circa, Giove lungo la sua orbita intorno al Sole?", r: 47000, u: "km/h", x: "Il suo giro intorno al Sole dura quasi 12 anni terrestri." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html · https://en.wikipedia.org/wiki/Jupiter
+  { id: "qqwly4", c: "spazio", d: "A quanti chilometri all'ora, circa, deve partire un razzo per sfuggire alla gravità di Marte, dalla sua superficie?", r: 18100, u: "km/h", x: "Per lasciare la Terra servono 11,2 km al secondo, per Marte 5,03." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html · https://en.wikipedia.org/wiki/Mars
+  { id: "8ryb98", c: "spazio", d: "A quanti chilometri all'ora, circa, deve partire un razzo per sfuggire alla gravità di Venere, dalla sua superficie?", r: 37300, u: "km/h", x: "Per la Terra servono 11,2 km al secondo, per Venere 10,36." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html · https://en.wikipedia.org/wiki/Venus
+  { id: "1ggl29d", c: "spazio", d: "Quante Terre ci starebbero dentro il Sole, contando il volume, circa?", r: 1300000, u: "Terre", x: "Il Sole è largo circa 109 volte la Terra." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html · https://en.wikipedia.org/wiki/Sun
+  { id: "qzkjqg", c: "spazio", d: "Quanti gradi Celsius ci sono in media sulla superficie di Venere?", r: 464, u: "°C", x: "Su Mercurio, molto più vicino al Sole, in media sono solo 167 °C." },
+  // https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html · https://en.wikipedia.org/wiki/Venus
+  { id: "10xs6pw", c: "spazio", d: "Quanti chilometri è largo, circa, il bacino Caloris, il grande cratere di Mercurio?", r: 1550, u: "km", x: "Mercurio intero misura 4.879 km di diametro." },
+  // https://science.nasa.gov/photojournal/mercurys-caloris-basin-one-of-the-largest-impact-basins-in-the-solar-system/ · https://en.wikipedia.org/wiki/Mercury_(planet)
+  { id: "4mssdj", c: "spazio", d: "Quanti chilometri è largo il cratere Gale su Marte, dove è atterrato il rover Curiosity?", r: 154, u: "km", x: "Il monte al centro sale per 4,5-5,5 km sopra il fondo del cratere." },
+  // https://www.jpl.nasa.gov/images/pia14294-context-of-curiosity-landing-site-in-gale-crater/ · https://en.wikipedia.org/wiki/Gale_(crater)
+  { id: "r84ije", c: "spazio", d: "Quanti chilometri ha percorso in tutto il rover Opportunity su Marte, prima di fermarsi?", r: 45, u: "km", x: "Doveva durare 90 giorni marziani: è andato avanti circa 60 volte tanto." },
+  // https://science.nasa.gov/mission/mer-opportunity/ · https://en.wikipedia.org/wiki/Opportunity_(rover)
+  { id: "1ylpite", c: "cibo", d: "A quanti gradi circa deve arrivare il piano del forno a legna per cuocere una pizza napoletana STG?", r: 485, u: "gradi", x: "La volta del forno è più fredda: circa 430 gradi." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "6hgfuf", c: "cibo", d: "Quanti secondi può durare al massimo la cottura di una pizza napoletana STG nel forno a legna?", r: 90, u: "secondi", x: "Il disciplinare chiede una cottura tra 60 e 90 secondi." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "gev5od", c: "cibo", d: "Quanti millimetri può essere spesso al massimo il centro di una pizza napoletana STG?", r: 4, u: "millimetri", x: "Il bordo, il cornicione, è alto 1-2 centimetri." },
+  // https://eur-lex.europa.eu/eli/reg/2010/97/oj · https://ilfattoalimentare.it/pizza-napoletana-disciplinare.html
+  { id: "4p9cl1", c: "cibo", d: "Quanti chili pesa al minimo una forma di Pecorino Romano DOP?", r: 20, u: "chili", x: "Una forma arriva fino a 35 chili." },
+  // https://www.pecorinoromano.com/pecorino-romano/caratteristiche · https://it.wikipedia.org/wiki/Pecorino_romano
+  { id: "160uahd", c: "cibo", d: "Quanti giorni deve stagionare al minimo il Gorgonzola DOP piccante?", r: 80, u: "giorni", x: "Quello dolce ne richiede almeno 50." },
+  // https://www.gorgonzola.com/il-gorgonzola/ · https://it.wikipedia.org/wiki/Gorgonzola_(formaggio)
+  { id: "ymsc3d", c: "cibo", d: "Quante settimane dura in media la stagionatura dello Speck Alto Adige IGP?", r: 22, u: "settimane", x: "Le cosce stagionano all'aria, con pochissimo sale." },
+  // https://www.speck.it/en/speck-alto-adige-pgi · https://it.wikipedia.org/wiki/Speck_Alto_Adige
+  { id: "1tuyra0", c: "cibo", d: "Quanti chili di tuorli d'uovo sono serviti per il panettone più grande del mondo, fatto a Milano nel 2018?", r: 18, u: "chili", x: "Il panettone pesava 332 chili." },
+  // https://www.guinnessworldrecords.com/world-records/374214-the-biggest-panetone-of-the-world · https://www.dissapore.com/notizie/milano-il-panettone-piu-grande-del-mondo-e-questo/
+  { id: "1sly1kk", c: "cibo", d: "Quanti chili circa di burro sono serviti per il panettone più grande del mondo, fatto a Milano nel 2018?", r: 38, u: "chili", x: "Lo hanno preparato sei pasticceri in circa 100 ore di lavoro." },
+  // https://www.guinnessworldrecords.com/world-records/374214-the-biggest-panetone-of-the-world · https://www.dissapore.com/notizie/milano-il-panettone-piu-grande-del-mondo-e-questo/
+  { id: "uq9y06", c: "cibo", d: "Quanti savoiardi sono serviti per il tiramisù lungo 273 metri fatto a Milano nel 2019?", r: 50000, u: "savoiardi", x: "Il tiramisù era lungo 273,5 metri." },
+  // https://www.guinnessworldrecords.com/news/commercial/2019/4/galbani-produces-worlds-longest-tiramisu-before-giving-portions-to-childrens-ho · https://www.ladige.it/salute-e-benessere/a-milano-tiramisu-da-record-con-50-mila-savoiardi-entra-nel-guinness-dei-primati-bqyh9pzn
+  { id: "s1f1d6", c: "cibo", d: "Quanti litri di caffè sono serviti per il tiramisù lungo 273 metri fatto a Milano nel 2019?", r: 300, u: "litri", x: "Per farlo servirono anche 500 chili di mascarpone." },
+  // https://www.guinnessworldrecords.com/news/commercial/2019/4/galbani-produces-worlds-longest-tiramisu-before-giving-portions-to-childrens-ho · https://www.ladige.it/salute-e-benessere/a-milano-tiramisu-da-record-con-50-mila-savoiardi-entra-nel-guinness-dei-primati-bqyh9pzn
+  { id: "m968j4", c: "sport", d: "Quanti metri percorse Francesco Moser nel record dell'ora in bicicletta del 23 gennaio 1984 a Città del Messico?", r: 51151, u: "metri", x: "Quattro giorni prima aveva fatto 50.808 metri, il primo record dell'ora sopra i 50 chilometri." },
+  // https://en.wikipedia.org/wiki/Hour_record · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "s60ce", c: "sport", d: "Quanti metri percorse Miguel Induráin nel suo record dell'ora a Bordeaux, il 2 settembre 1994?", r: 53040, u: "metri", x: "Aveva già vinto quattro Tour de France di fila." },
+  // https://www.cyclingweekly.com/hour-record-timeline-recent-history · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "1mlh8e0", c: "sport", d: "Quanti metri ha percorso Filippo Ganna nel suo record dell'ora in bicicletta, in Svizzera nell'ottobre 2022?", r: 56792, u: "metri", x: "Ha pedalato per un'ora a più di 56 chilometri all'ora di media." },
+  // https://www.cyclingweekly.com/hour-record-timeline-recent-history · https://bikeraceinfo.com/records/wrldhour.html
+  { id: "o9o9n3", c: "sport", d: "Quanti punti ha segnato in carriera nella NBA, in stagione regolare, Michael Jordan?", r: 32292, u: "punti", x: "Wilt Chamberlain ne ha segnati 31.419, 873 meno di lui." },
+  // https://www.basketball-reference.com/leaders/pts_career.html · https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders
+  { id: "1ptwu7y", c: "sport", d: "Quanti rimbalzi ha preso in carriera il centro NBA Wilt Chamberlain, record assoluto di sempre?", r: 23924, u: "rimbalzi", x: "Bill Russell, secondo in questa classifica, ne ha presi 21.620." },
+  // https://www.basketball-reference.com/leaders/trb_career.html · https://en.wikipedia.org/wiki/Wilt_Chamberlain
+  { id: "1y3t5n9", c: "sport", d: "Quante corse (run) ha segnato in carriera nel cricket internazionale l'indiano Sachin Tendulkar, tra Test, ODI e T20?", r: 34357, u: "corse", x: "Ha anche segnato 100 centuries: 51 nei Test e 49 negli ODI." },
+  // https://www.guinnessworldrecords.com/world-records/115369-most-runs-scored-in-an-international-career-male · https://en.wikipedia.org/wiki/Sachin_Tendulkar
+  { id: "5nz5u1", c: "sport", d: "Quanti centimetri saltò Bob Beamon in lungo alle Olimpiadi di Città del Messico 1968?", r: 890, u: "centimetri", x: "Il record mondiale durò 23 anni: nel 1991 Mike Powell saltò 8,95 metri." },
+  // https://en.wikipedia.org/wiki/Bob_Beamon · https://worldathletics.org/competitions/heritage/news/bob-beamon-890m-long-jump-world-record-50th-a
+  { id: "137b9zc", c: "sport", d: "Quanti centimetri è il record mondiale di salto in alto di Javier Sotomayor, ottenuto a Salamanca nel 1993?", r: 245, u: "centimetri", x: "Quel salto è in cima alla lista mondiale dal 27 luglio 1993." },
+  // https://www.guinnessworldrecords.com/world-records/highest-high-jump-male · https://worldathletics.org/records/by-discipline/jumps/high-jump/outdoor/men
+  { id: "8udj3h", c: "sport", d: "Quanti gol segnò Gonzalo Higuaín nel campionato di Serie A 2015-16, con la maglia del Napoli?", r: 36, u: "gol", x: "Superò i 35 gol di Gunnar Nordahl, in piedi dal 1949-50; Immobile lo ha poi eguagliato nel 2019-20." },
+  // https://www.guinnessworldrecords.com/world-records/457514-most-football-soccer-serie-a-goals-scored-in-a-single-season-by-an-individual · https://global.espn.com/football/napoli/story/2872870/napolis-gonzalo-higuain-breaks-serie-a-goals-record-with-36-in-a-season
+  { id: "vd6yri", c: "sport", d: "Per quante partite di Serie A consecutive il Milan non ha perso, tra il 1991 e il 1993?", r: 58, u: "partite", x: "La serie finì a Parma, nel marzo 1993; il Milan di Capello fu detto «gli Invincibili»." },
+  // https://www.guinnessworldrecords.com/world-records/772344-longest-football-soccer-unbeaten-streak-by-a-serie-a-team · https://www.goal.com/it/notizie/storico-record-imbattibilita-milan-salvo-porto-perde-dopo-58/blt1bd6298e1baa3cd5
+  { id: "1l2xx7", c: "sport", d: "Quanti gol segnò Messi nel 2012, tra Barcellona e Argentina, record per un anno solare?", r: 91, u: "gol", x: "Superò gli 85 gol segnati da Gerd Müller nel 1972." },
+  // https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year · https://www.fcbarcelona.com/en/football/first-team/news/1670444/stat-of-the-day-91-messis-goals-in-a-calendar-year
+  { id: "12b24jc", c: "sport", d: "Quanti chilometri, arrotondati, percorse l'Audi vincitrice della 24 Ore di Le Mans 2010, record di distanza della corsa?", r: 5411, u: "chilometri", x: "Fece 397 giri e batté il vecchio record del 1971, di 5.335 chilometri." },
+  // https://www.audi.com/en/press-releases/flashback-le-mans-2010-and-the-distance-record-3550 · https://www.autosport.com/wec/feature/10306/audi-forgotten-winner-that-still-holds-a-le-mans-record
+  { id: "11y8pbm", c: "sport", d: "Quante gare di Coppa del Mondo di sci alpino ha vinto in carriera Alberto Tomba, detto «la Bomba»?", r: 50, u: "gare", x: "35 vittorie in slalom speciale e 15 in gigante." },
+  // https://www.oasport.it/2018/12/sci-alpino-la-classifica-degli-italiani-vincitori-in-coppa-del-mondo-paris-a-1-da-giorgio-rocca-e-3-da-ghedina-primo-tomba-con-50/ · https://sport.sky.it/altri-sport/sci/sci-vittorie-sciatori-italiani-coppa-del-mondo
+  { id: "1afisk1", c: "sport", d: "Quanti millimetri è largo, circa, il buco su un green da golf, secondo il regolamento ufficiale?", r: 108, u: "millimetri", x: "Deve essere profondo almeno 101,6 millimetri (4 pollici)." },
+  // https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html · https://www.golfmonthly.com/features/what-size-is-the-golf-hole-and-why
+  { id: "hbwjwf", c: "natura", d: "Quanti km percorre in un anno, circa e in media, una sterna artica tra Groenlandia e Antartide, andata e ritorno?", r: 70900, u: "km", x: "Nello studio il giro più lungo di un singolo uccello è arrivato a 81.600 km." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/ · https://www.nationalgeographic.com/animals/article/100111-worlds-longest-migration-arctic-tern-bird
+  { id: "1jce3g9", c: "natura", d: "Quanti metri è alta in tutto la cascata più alta d’Italia, quella del Serio a Valbondione, coi suoi tre salti?", r: 315, u: "metri", x: "I tre salti misurano 166, 74 e 75 metri. Si aprono solo cinque volte l'anno." },
+  // https://fondoambiente.it/luoghi/cascate-del-serio · https://it.wikipedia.org/wiki/Cascate_del_Serio
+  { id: "11t38yq", c: "natura", d: "Quanti metri è alto sul livello del mare lo Stromboli, il vulcano sempre in attività nelle Isole Eolie?", r: 926, u: "metri", x: "L'isola di Stromboli è grande solo 12,6 chilometri quadrati." },
+  // https://www.treccani.it/enciclopedia/stromboli/ · https://it.wikipedia.org/wiki/Stromboli_(vulcano)
+  { id: "1mp4nnb", c: "natura", d: "Quanti metri è alto il Vesuvio, il vulcano che domina il golfo di Napoli, secondo la misura del 2010?", r: 1281, u: "metri", x: "Il suo cratere è largo circa 450 metri." },
+  // https://www.treccani.it/enciclopedia/vesuvio/ · https://it.wikipedia.org/wiki/Vesuvio
+  { id: "16q42pg", c: "natura", d: "Quanti metri è alto il Gran Paradiso, la grande montagna che sta tutta in territorio italiano, in Valle d'Aosta?", r: 4061, u: "metri", x: "Fu scalato per la prima volta il 4 settembre 1860." },
+  // https://www.treccani.it/enciclopedia/gran-paradiso/ · https://it.wikipedia.org/wiki/Gran_Paradiso
+  { id: "1hfj7xd", c: "natura", d: "Quanti chilometri quadrati è grande, circa, l'isola di Lampedusa?", r: 20, u: "km²", x: "Il punto più alto, l'Albero Sole, è a soli 133 metri sul mare." },
+  // https://www.treccani.it/enciclopedia/lampedusa/ · https://it.wikipedia.org/wiki/Lampedusa
+  { id: "8ltbpb", c: "natura", d: "Quanti chilometri quadrati è grande, circa, l'isola d'Elba, la più grande dell'Arcipelago Toscano?", r: 223, u: "km²", x: "Il suo punto più alto, il Monte Capanne, supera i 1.000 metri." },
+  // https://www.treccani.it/enciclopedia/elba/ · https://it.wikipedia.org/wiki/Isola_d%27Elba
+  { id: "1llaw6q", c: "natura", d: "Quanti chilometri ha volato, circa, senza mai posarsi una giovane pittima minore dall'Alaska alla Tasmania nel 2022?", r: 13560, u: "km", x: "Il volo è durato 11 giorni e un'ora, senza mangiare né riposare." },
+  // https://www.guinnessworldrecords.com/world-records/86385-longest-non-stop-migration-by-a-bird · https://earthsky.org/earth/longest-nonstop-bird-flight-world-record-bar-tailed-godwit-2022/
+  { id: "340sa1", c: "arte", d: "Quanti fogli ha il Codice Atlantico di Leonardo da Vinci, conservato alla Biblioteca Ambrosiana di Milano?", r: 1119, u: "fogli", x: "Raccolgono disegni e appunti scritti in oltre quarant'anni, dal 1478 al 1519." },
+  // https://artsandculture.google.com/story/ten-key-facts-about-leonardo-da-vinci-s-codex-atlanticus/_AWx3jZHwWiyJA · https://it.wikipedia.org/wiki/Codice_Atlantico
+  { id: "15jcc0x", c: "storia", d: "Quanto è durato, in secondi, il volo più lungo dei fratelli Wright il 17 dicembre 1903, il quarto di quel giorno?", r: 59, u: "secondi", x: "Il primo volo di quel giorno durò solo 12 secondi." },
+  // https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000 · https://en.wikipedia.org/wiki/Wright_Flyer
+  { id: "168fppc", c: "arte", d: "Quanti fogli (pagine scritte sui due lati) ha il Libro di Kells, il manoscritto miniato medievale conservato a Dublino?", r: 340, u: "fogli", x: "Dal 1953 è rilegato in quattro volumi: ne sono esposti due alla volta." },
+  // https://www.tcd.ie/library/research-collections/book-of-kells.php · https://en.wikipedia.org/wiki/Book_of_Kells
+  { id: "rgnam3", c: "sport", d: "Quante tappe del Giro d'Italia ha vinto in carriera Mario Cipollini, il record assoluto della corsa?", r: 42, u: "tappe", x: "Nel 2003 superò le 41 tappe di Alfredo Binda, un record che durava da circa 70 anni." },
+  // https://en.wikipedia.org/wiki/Mario_Cipollini · https://www.tntsports.co.uk/cycling/giro-d-italia/2021/giro-d-italia-2021-re-cycle-when-mario-cipollini-broke-alfredo-bindas-giro-stage-record_sto8304486/story.shtml
+  { id: "5d1xd8", c: "sport", d: "Quante medaglie olimpiche in tutto ha vinto il nuotatore Michael Phelps in carriera, tra ori, argenti e bronzi?", r: 28, u: "medaglie", x: "23 di queste sono d’oro." },
+  // https://www.olympedia.org/athletes/93860f · https://www.britannica.com/biography/Michael-Phelps
+  { id: "1xhggc5", c: "sport", d: "Quante pole position ha ottenuto in carriera in Formula 1 Ayrton Senna?", r: 65, u: "pole position", x: "Ne ottenne 13 in una sola stagione, sia nel 1988 sia nel 1989." },
+  // https://www.formula1.com/en/latest/features/2014/5/Vital-Statistics---Ayrton-Senna-edition.html · https://en.wikipedia.org/wiki/Ayrton_Senna
+  { id: "17sfuz2", c: "sport", d: "Quanti Gran Premi di Formula 1 ha vinto in carriera Michael Schumacher, tra il 1991 e il 2012?", r: 91, u: "vittorie", x: "Ha vinto anche sette titoli mondiali e ottenuto 68 pole position." },
+  // https://en.wikipedia.org/wiki/Michael_Schumacher · https://www.motorsportmagazine.com/database/drivers/michael-schumacher/
+  { id: "1tfe1ds", c: "sport", d: "Quanti Gran Premi ha vinto in tutta la carriera il motociclista italiano Giacomo Agostini?", r: 122, u: "vittorie", x: "Ha vinto anche 15 titoli mondiali, tra la classe 350 e la 500." },
+  // https://en.wikipedia.org/wiki/Giacomo_Agostini · https://www.motogp.com/en/news/2024/06/18/el-rey-agostini/501274
+  { id: "kp250a", c: "sport", d: "Quante medaglie olimpiche, in tutto, ha vinto lo schermidore italiano Edoardo Mangiarotti tra il 1936 e il 1960?", r: 13, u: "medaglie", x: "6 ori, 5 argenti e 2 bronzi, tutti nella scherma, in cinque edizioni dei Giochi." },
+  // https://www.olympedia.org/athletes/22677 · https://en.wikipedia.org/wiki/Edoardo_Mangiarotti
+  { id: "bn9wt6", c: "record", d: "Quanti esemplari di Concorde, l'aereo supersonico, sono stati costruiti in tutto, compresi prototipi e collaudi?", r: 20, u: "aerei", x: "Solo 14 volarono in servizio con Air France e British Airways, 7 a testa." },
+  // https://en.wikipedia.org/wiki/List_of_Concorde_aircraft · https://www.theregister.com/2023/10/24/20_years_concorde
+  { id: "1ia9lye", c: "storia", d: "Quante gare (specialità) c'erano ai primi Giochi olimpici moderni, ad Atene nel 1896?", r: 43, u: "gare", x: "Gareggiarono solo uomini." },
+  // https://www.guinnessworldrecords.com/world-records/first-modern-olympic-games · https://en.wikipedia.org/wiki/1896_Summer_Olympics
+  { id: "1lf30r9", c: "sport", d: "Quante partite di Coppa Davis ha giocato in carriera Nicola Pietrangeli, record assoluto della competizione?", r: 164, u: "partite", x: "Ne ha vinte 120, anche questo un record." },
+  // https://en.wikipedia.org/wiki/Nicola_Pietrangeli · https://www.guinnessworldrecords.com/world-records/78485-most-davis-cup-appearances
+  { id: "1ek9xv", c: "sport", d: "Quante volte il saltatore con l'asta Sergej Bubka ha migliorato il record del mondo, tra gara all'aperto e al coperto?", r: 35, u: "volte", x: "17 all'aperto e 18 al coperto; il primo salto sopra i 6 metri è del 1985." },
+  // https://en.wikipedia.org/wiki/Sergey_Bubka · https://worldathletics.org/news/news/hall-of-fame-profile-sergey-bubka-soviet-un
+  { id: "vommo9", c: "sport", d: "Quante tappe su 15 vinse Alfredo Binda al Giro d'Italia del 1927?", r: 12, u: "tappe", x: "Quell’anno vinse anche la classifica finale del Giro." },
+  // https://www.ilfoglio.it/sport/2017/02/08/news/alfredo-binda-dominio-al-giro-d-italia-1927-meno-86-al-giro100-119157/ · https://en.wikipedia.org/wiki/1927_Giro_d%27Italia
+  { id: "1nldb6q", c: "scienza", d: "Quanti metri è lungo il traforo ferroviario del Sempione, tra Svizzera e Italia (la prima galleria, aperta nel 1906)?", r: 19803, u: "metri", x: "Per molti anni fu la galleria ferroviaria più lunga del mondo." },
+  // https://www.swissinfo.ch/eng/stately-simplon-celebrates-centenary/5202362 · https://en.wikipedia.org/wiki/Simplon_Tunnel
+  { id: "cspze4", c: "scienza", d: "Quanti centimetri cubi (cc) era la cilindrata del motore della Fiat 500 «Topolino» del 1936?", r: 569, u: "cc", x: "Aveva quattro cilindri raffreddati ad acqua." },
+  // https://en.wikipedia.org/wiki/Fiat_500_%22Topolino%22 · https://it.motor1.com/news/611793/fiat-500-topolino-motore/
+  { id: "1473ks4", c: "sport", d: "Quanti Gran Premi ha vinto la Ferrari nella stagione 2004 di Formula 1, su 18 gare disputate?", r: 15, u: "vittorie", x: "13 furono di Schumacher, un record per una stagione di allora, e 2 di Barrichello." },
+  // https://www.autosport.com/f1/news/dream-season-says-brawn-5067385/5067385/ · https://en.wikipedia.org/wiki/2004_Formula_One_World_Championship
+  { id: "owy33w", c: "italia", d: "Quante finestre ha la Reggia di Caserta, con tutte le sue facciate e i suoi cortili?", r: 1742, u: "finestre", x: "Dentro ci sono circa 1.200 stanze e 34 scale." },
+  // https://cultura.gov.it/luogo/reggia-di-caserta-palazzo-reale · https://it.wikipedia.org/wiki/Reggia_di_Caserta
+  { id: "12js804", c: "arte", d: "Quante colonne esterne circondano il Tempio della Concordia, nella Valle dei Templi di Agrigento?", r: 34, u: "colonne", x: "Le colonne sono alte 6,75 metri e sono sei sui lati corti e tredici sui lunghi." },
+  // https://www.italia.it/it/sicilia/agrigento/valle-dei-templi · https://www.lavalledeitempli.it/en/itineraries/temples-valley/concordia-temple/
+  { id: "xhkqr4", c: "italia", d: "Quante campane ci sono nella cella campanaria della Torre pendente di Pisa?", r: 7, u: "campane", x: "Ognuna ha un nome proprio: la più piccola si chiama Vespruccio." },
+  // https://tg24.sky.it/cronaca/approfondimenti/torre-di-pisa · https://it.wikipedia.org/wiki/Torre_di_Pisa
+  { id: "1w2xd9h", c: "italia", d: "Quanti metri è alto il Pirellone, il grattacielo Pirelli di Milano progettato da Gio Ponti?", r: 127, u: "metri", x: "Fu costruito tra il 1956 e il 1960 ed è in cemento armato." },
+  // https://www.webuildvalue.com/it/curiosita/pirellone.html · https://it.wikipedia.org/wiki/Grattacielo_Pirelli
+  { id: "1bt3m9y", c: "arte", d: "Quante arcate in tutto ha il Palazzo della Civiltà Italiana, il Colosseo Quadrato dell'EUR a Roma?", r: 216, u: "arcate", x: "Su ogni facciata ci sono 54 arcate: nove in fila e sei in altezza." },
+  // https://www.turismoroma.it/it/luoghi/palazzo-della-civilt%C3%A0-italiana · https://it.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana
+  { id: "qng4h8", c: "italia", d: "Quanti gradini ha la scalinata di Santa Maria del Monte a Caltagirone, decorata con le maioliche?", r: 142, u: "gradini", x: "Il 24 e 25 luglio la illuminano circa 4.000 lumini a olio; la scala è lunga circa 130 metri." },
+  // https://www.italia.it/it/sicilia/chiesa-di-s-maria-del-monte · https://en.wikipedia.org/wiki/Staircase_of_Santa_Maria_del_Monte
+  { id: "uyxx1o", c: "italia", d: "Quante colonne ha il grande tempio dorico di Segesta, in Sicilia, rimasto incompiuto?", r: 36, u: "colonne", x: "Non fu mai finito: dentro non c'è nemmeno la cella." },
+  // https://travel.thewom.it/italia/sicilia/tempio-di-segesta.html · https://www.italia.it/it/sicilia/calatafimi/luoghi-della-cultura/parco-archeologico-di-segesta
+  { id: "kli0lh", c: "italia", d: "Quanti baluardi (bastioni) ha la cinta di mura rinascimentali di Lucca?", r: 11, u: "baluardi", x: "Le mura sono lunghe circa 4,2 km e in cima ci sono viali alberati." },
+  // https://www.visittuscany.com/it/attrazioni/le-mura-di-lucca/ · https://en.wikipedia.org/wiki/Walls_of_Lucca
+  { id: "1rqyxex", c: "record", d: "Quante stanze ha in tutto Buckingham Palace, la residenza reale di Londra, bagni e uffici compresi?", r: 775, u: "stanze", x: "Di queste, 78 sono bagni, 92 uffici e 188 camere per il personale." },
+  // https://www.royal.uk/royal-residences-buckingham-palace · https://en.wikipedia.org/wiki/Buckingham_Palace
+  { id: "rfb82m", c: "storia", d: "In quanti giorni, secondo l'iscrizione sul monumento, doveva essere finita la Piramide Cestia di Roma?", r: 330, u: "giorni", x: "Lo dice la sua iscrizione in latino: «diebus CCCXXX». La piramide è alta più di 36 metri." },
+  // https://turismoroma.it/en/places/pyramid-caius-cestius · https://it.wikipedia.org/wiki/Piramide_Cestia
+  { id: "jqxmqb", c: "arte", d: "Quanti centimetri è alta la Maestà di Ognissanti di Giotto, il grande dipinto su tavola agli Uffizi?", r: 325, u: "centimetri", x: "È larga 204 centimetri: una tavola alta più di tre metri." },
+  // https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta · https://en.wikipedia.org/wiki/Ognissanti_Madonna
+  { id: "jm49pq", c: "natura", d: "Quanti mesi dura la gravidanza di un'elefantessa africana, tra le più lunghe dei mammiferi di terra?", r: 22, u: "mesi", x: "Per l'elefante asiatico si va da 18 a 22 mesi." },
+  // https://en.wikipedia.org/wiki/African_elephant · https://www.ifaw.org/journal/animals-with-long-gestations
+  { id: "10qpjpw", c: "natura", d: "Quanti cromosomi ha un mulo, figlio di una cavalla e di un asino?", r: 63, u: "cromosomi", x: "32 vengono dalla cavalla e 31 dall'asino." },
+  // https://en.wikipedia.org/wiki/Mule · https://horses.extension.org/why-can-mules-not-reproduce/
+  { id: "1r7kixz", c: "natura", d: "Quanti cuori ha un polpo?", r: 3, u: "cuori", x: "Uno porta il sangue al corpo, gli altri due alle branchie." },
+  // https://en.wikipedia.org/wiki/Common_octopus · https://www.discoverwildlife.com/animal-facts/marine-animals/why-octopuses-have-three-hearts-when-three-are-better-than-one
+  { id: "1l9mf06", c: "corpo", d: "Quanti denti da latte ha un bambino quando ha messo tutta la prima dentatura?", r: 20, u: "denti", x: "Sono già tutti nelle gengive alla nascita; verso i 6 anni cominciano a lasciare il posto a quelli nuovi." },
+  // https://www.mouthhealthy.org/all-topics-a-z/baby-teeth · https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=ug3196
+  { id: "uht8c3", c: "corpo", d: "Quanti muscoli fanno muovere ogni singolo occhio?", r: 6, u: "muscoli", x: "Quattro dritti e due obliqui." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC4330271 · https://en.wikipedia.org/wiki/Extraocular_muscles
+  { id: "16wqk35", c: "italia", d: "Quanti metri è alto il salto della Cascata del Toce, in Piemonte?", r: 143, u: "metri", x: "Si vede in piena solo d'estate, da giugno a settembre: nel resto dell'anno l'acqua serve per produrre elettricità." },
+  // https://it.wikipedia.org/wiki/Cascata_del_Toce · https://www.italia.it/it/piemonte/verbania/cascata-del-toce
+  { id: "qjacrp", c: "natura", d: "Quanti giorni deve covare una gallina un uovo fecondato prima che si schiuda il pulcino?", r: 21, u: "giorni", x: "Per un'anatra servono 28 giorni, per una quaglia 17-18." },
+  // https://extension.umd.edu/resource/hatching-eggs-home-fs-1114 · https://lancaster.unl.edu/4h/embryology/candling
+  { id: "jh12nx", c: "natura", d: "Quanti denti ha in bocca un coniglio adulto?", r: 28, u: "denti", x: "I loro denti non smettono mai di crescere, per questo i conigli rosicchiano sempre." },
+  // https://rabbit.org/?p=3484 · https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-check-your-rabbits-teeth
+  { id: "2c5v2y", c: "corpo", d: "Quante paia di nervi escono direttamente dal cervello di una persona (i nervi cranici)?", r: 12, u: "paia", x: "Il primo è quello dell’olfatto, il secondo quello della vista." },
+  // https://medlineplus.gov/ency/imagepages/20013.htm · https://en.wikipedia.org/wiki/Cranial_nerves
+  { id: "7bkj4z", c: "natura", d: "Quanti occhi ha in tutto un'ape mellifera, contando anche quelli piccolini sopra la testa?", r: 5, u: "occhi", x: "Due sono grandi ai lati, tre piccoli in cima alla testa che sentono la luce." },
+  // https://www.iflscience.com/how-many-eyes-do-bees-have-76910 · https://pmc.ncbi.nlm.nih.gov/articles/PMC3928595
+  { id: "1iy7a6y", c: "italia", d: "Da quanti sistemi montuosi separati è formato il sito UNESCO delle Dolomiti?", r: 9, u: "sistemi", x: "L'UNESCO le ha riconosciute nel 2009; sono divise da valli e fiumi." },
+  // https://www.provincia.tn.it/en/News/Insights/The-Dolomites-a-World-Heritage-Site · https://www.dolomiti.it/en/passes-and-mountains/dolomites-unesco-world-heritage
+  { id: "1cc7s9x", c: "cibo", d: "Quanti chili pesava l'arancino gigante da record Guinness fatto a Messina nel 2023? (arrotonda al chilo)", r: 56, u: "chili", x: "Era alto 60 cm e largo 55 cm, ed è stato fatto in piazza Duomo." },
+  // https://www.guinnessworldrecords.com/news/commercial/2023/11/worlds-largest-arancino-fed-hundreds-of-people-after-being-unveiled-in-italy-761240 · https://www.balarm.it/news/in-sicilia-c-e-l-arancino-piu-grande-al-mondo-il-nuovo-record-supera-i-56-chili-di-bonta-139766
+  { id: "60tz5b", c: "cibo", d: "Quanti chili deve pesare al minimo una forma di Grana Padano DOP?", r: 24, u: "chili", x: "Il peso massimo permesso è 40 chili." },
+  // https://www.granapadano.it/it-it/larte-del-saper-fare/il-prodotto-iconico/le-caratteristiche-di-grana-padano/ · https://it.wikipedia.org/wiki/Grana_Padano
+  { id: "12wj2tv", c: "cibo", d: "Quanti grammi di Parmigiano Reggiano nel ripieno del tortellino depositato a Bologna (per circa 1.000 tortellini)?", r: 450, u: "grammi", x: "Con 300 g ciascuno di lombo di maiale, prosciutto crudo e mortadella." },
+  // https://www.bolognawelcome.com/home/vivi/food-drink/tradizione-culinaria/le-ricette-tradizionali/tortellini-in-brodo · https://www.ilrestodelcarlino.it/bologna/cronaca/tortellini-vera-ricetta-28454b7e
+  { id: "npx6jd", c: "arte", d: "Quanti bassorilievi decorano la Fontana Maggiore di Perugia, costruita nel Duecento?", r: 50, u: "bassorilievi", x: "Oltre ai bassorilievi la fontana ha 24 statue." },
+  // https://www.comune.perugia.it/?p=2716 · https://museionline.info/perugia-musei-e-monumenti/fontana-maggiore-perugia
+  { id: "1dy3ii5", c: "arte", d: "Quanti palchi, compresi quelli di proscenio, prevedeva il progetto originale del Teatro San Carlo di Napoli?", r: 184, u: "palchi", x: "Erano disposti in sei ordini, più un grande palco reale." },
+  // https://cultura.gov.it/luogo/teatro-san-carlo · https://en.wikipedia.org/wiki/Teatro_di_San_Carlo
+  { id: "12vmxmb", c: "italia", d: "Quanti metri è lungo il Ponte di Rialto, a Venezia, da una riva all'altra del Canal Grande?", r: 48, u: "metri", x: "È largo 22 metri e ha tre passaggi: quello centrale è pieno di botteghe." },
+  // https://www.italia.it/it/veneto/venezia/ponte-di-rialto · https://travel.thewom.it/italia/veneto/venezia/ponte-rialto.html
+  { id: "c5nsbo", c: "arte", d: "Quanti metri misura il diametro massimo del Teatro antico di Taormina?", r: 109, u: "metri", x: "La cavea è divisa in nove settori." },
+  // https://www.balarm.it/luoghi/teatro-antico-di-taormina-taormina-1870 · https://www.museionline.info/sicilia-musei-monumenti/teatro-antico-di-taormina
+  { id: "bbn87v", c: "storia", d: "Quanti ordini di gradini aveva in origine la cavea del Teatro Greco di Siracusa?", r: 67, u: "ordini", x: "Oggi ne restano solo 46." },
+  // https://www.italia.it/it/sicilia/trapani/teatro-greco-di-siracusa · https://it.wikipedia.org/wiki/Teatro_greco_(Siracusa)
+  { id: "6f4f49", c: "sport", d: "Quanti millimetri è largo il bersaglio delle freccette da gara, dal bordo esterno del doppio all’altro?", r: 340, u: "mm", x: "Tutta la tavola, con il bordo, è larga 451 mm." },
+  // https://site.dartswdf.com/rules/approved-by-wdf/ · https://en.wikipedia.org/wiki/Darts
+  { id: "13gzxyy", c: "sport", d: "Quanti centimetri è largo il bersaglio del tiro con l’arco olimpico, quello dei 70 metri?", r: 122, u: "cm", x: "Il 10 al centro è largo appena 12,2 cm." },
+  // https://worldarchery.org/Target-Archery · https://en.wikipedia.org/wiki/Target_archery
+  { id: "vqhhl5", c: "spettacolo", d: "Circa quante canne ha il grande organo del Duomo di Milano?", r: 15800, u: "canne", x: "La più alta supera i 9 metri, la più piccola misura pochi centimetri." },
+  // https://www.fondazionebracco.com/wp-content/uploads/Comunicato-Stampa-15.800-note-per-il-Duomo-di-Milano.pdf · https://www.milanofree.it/tradizioni/storia/organi-storici-nelle-chiese-di-milano.html
+  { id: "1xcrftg", c: "spettacolo", d: "Quante corde ha un'arpa da concerto moderna, quella a pedali che si vede in orchestra?", r: 47, u: "corde", x: "Ha sette pedali, uno per ogni nota: ognuno cambia tutte le corde di quella nota." },
+  // https://philharmonia.co.uk/explore/instruments/harp · https://en.wikipedia.org/wiki/Pedal_harp
+  { id: "1ad7wf8", c: "sport", d: "Quanti millimetri è lungo il piano di gioco di un tavolo da snooker ufficiale, misurato dentro le sponde?", r: 3569, u: "mm", x: "Il piano di gioco è largo 1.778 millimetri." },
+  // https://wpbsa.com/wp-content/uploads/Rulebook-Website-Updated-May-2022.pdf · https://club-snooker.web.cern.ch/rules.html
+  { id: "al7b3a", c: "sport", d: "Quanti centimetri è lungo un campo da tennis, da una linea di fondo all'altra?", r: 2377, u: "cm", x: "La rete è alta 91,4 cm al centro, dove è tenuta ferma da una fascia." },
+  // https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf · https://en.wikipedia.org/wiki/Tennis_court
+  { id: "yi5qv8", c: "sport", d: "Quanti grammi può pesare al massimo un pallone da calcio all'inizio di una partita, secondo le regole internazionali?", r: 450, u: "grammi", x: "Il minimo è 410 g. La circonferenza deve stare tra 68 e 70 cm." },
+  // https://www.theifab.com/laws/chapter/22/section/32 · https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-2---the-ball
+  { id: "148z49u", c: "sport", d: "Quanti centimetri è lungo il tavolo da ping pong da gara?", r: 274, u: "cm", x: "È largo 152,5 cm e il piano sta a 76 cm da terra." },
+  // https://tabletennisengland.co.uk/content/uploads/2024/07/Laws-2023-24-July-24.pdf · https://dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/table-tennis
+  { id: "1ns4wd5", c: "spettacolo", d: "Quanti territori ci sono sulla mappa del mondo del gioco da tavolo Risiko (Risk) classico?", r: 42, u: "territori", x: "Sono divisi in sei continenti, e il mazzo ha una carta per ogni territorio." },
+  // https://consumercare.hasbro.com/api/download/B7404_en-us · https://en.wikipedia.org/wiki/Risk_(game)
+  { id: "qg0zxn", c: "spettacolo", d: "Quanti blocchi di legno ci sono nella torre del Jenga classico?", r: 54, u: "blocchi", x: "Si montano in 18 piani da tre blocchi ciascuno." },
+  // https://consumercare.hasbro.com/en-ca/product/classic-jenga/2622533E-5056-9047-F5C4-A77AA2A86686 · https://en.wikipedia.org/wiki/Jenga
+  { id: "13asmuq", c: "sport", d: "Quanti metri è lungo un campo da basket secondo le regole della FIBA, usate alle Olimpiadi?", r: 28, u: "metri", x: "È largo 15 metri. Tutto misurato dall'interno delle linee." },
+  // https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10.pdf · https://en.wikipedia.org/wiki/Basketball_court
 ];
