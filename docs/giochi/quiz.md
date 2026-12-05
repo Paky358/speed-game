@@ -63,7 +63,7 @@ Per le prove: `window.__QUIZ_TEMPI` (tempi più corti), `window.__QUIZ_GIRI` (qu
 - quiz-b3: la prova da solo. Giulia non la vede; IL PAPPONE contro Matt, Angela e Rosa fino alla classifica (15 domande): i Bot votano, rispondono giusto e sbagliato, gli tirano i malus (melma, bombe o ghiaccio compresi), lui ne tira uno a un Bot; niente XP né statistiche; «Un'altra prova» ricomincia; ‹ esce.
 - Niente `--veloce` necessario: le prove usano già tempi corti.
 
-## La caccia ai difetti (5 dic 2026, chat «🔎 Caccia ai difetti dei giochi nuovi», chiesta dal Cervello)
+## La caccia ai difetti (5 dic 2026, chat «🔍 Il Quiz e Indovina il Numero, caccia ai difetti», chiesta dal Cervello)
 Partite intere fotografate (in 2, 4 e 8; chi guarda col link, chi arriva tardi, l'host che ricarica; 360x640, 360x780, 412x915) con
 `D:/SG-difetti-nuovi/caccia-quiz.js`; foto, diario e fogli prima/dopo in `D:/SG-difetti-nuovi` (LEGGIMI lì). Corretti solo i difetti oggettivi:
 - il «+500 / −380» del risultato sta SOPRA il numero dei punti, dentro il suo riquadro (`.quiz-bolla`, largo almeno quanto il numero, mai più

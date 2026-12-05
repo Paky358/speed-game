@@ -59,7 +59,7 @@ Prove: `window.__stimaDomande` (quante domande) e `window.__stimaForza` (quali, 
   Anche i totali per livello in cima alla pagina dei trofei (🥉 🥈 🥇 💎) contano solo i giochi che uno vede (`vedo` in
   `js/cuore/trofei.js`, 4 dic 2026): prima contavano anche i trofei dei giochi nascosti. Prova stima-b4.
 
-## La caccia ai difetti (5 dic 2026, chat «🔎 Caccia ai difetti dei giochi nuovi», chiesta dal Cervello)
+## La caccia ai difetti (5 dic 2026, chat «🔍 Il Quiz e Indovina il Numero, caccia ai difetti», chiesta dal Cervello)
 Partite intere fotografate (in 3, 4 e 8, con una domanda sul gruppo; chi guarda col link, chi arriva tardi, l'host che ricarica; 360x640,
 360x780, 412x915) con `D:/SG-difetti-nuovi/caccia-stima.js`; foto e fogli prima/dopo in `D:/SG-difetti-nuovi` (LEGGIMI lì). Corretti:
 - **indizio prima del tempo**: mentre il numero (o la media) sale, sotto c'era già il riquadro VERO dei punti, nascosto ma alto quanto
