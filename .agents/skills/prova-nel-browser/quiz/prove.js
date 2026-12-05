@@ -12,6 +12,10 @@
 //          sotto zero), tasti di fine, nuova partita con tutti in saletta.
 // quiz-b2 online: l'host ricarica mentre si risponde (la partita riprende, nessuno torna in saletta, il malus resta), poi si
 //          spegne: un amico porta avanti la partita fino alla classifica.
+// quiz-b3 🧪 «Prova da solo» (5 dic 2026): la vede solo IL PAPPONE (Giulia no, nemmeno dal link); parte subito, senza saletta, con
+//          3 Bot di SG.bot; tutte le 15 domande (5 categorie): i Bot votano, rispondono (giuste e sbagliate), gli tirano i malus
+//          (melma, bombe o ghiaccio compresi) e lui li tira a loro; arriva alla classifica con «↻ Un'altra prova» e senza XP né
+//          statistiche; «Un'altra prova» ricomincia subito.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, vm = A.vm, no = A.no, T = A.T;
@@ -324,6 +328,85 @@
     return "voto pari → luce (" + cat1 + "), poi la più votata (" + cat2 + ") · Giulia −500 · Luca coi 3 malus risponde dopo " + (tre ? (tre.ms / 1000).toFixed(1) + " s (prova " + (tre.test / 1000).toFixed(1) + " s)" : "?") +
       " · già colpito: «" + giaColpito + "» · Ugo dentro con " + ugoMani + " malus · " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ");
   } });
+
+  COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": 🧪 Prova da solo di IL PAPPONE coi Bot, fino alla classifica", fai: async function () {
+    var TS = { voto: 3000, tutti: 300, luce: 800, vince: 400, arg: 2200, arg1: 700, fermo: 2500, scende: 5000, fermoF: 1500, scendeF: 2500, grazia: 500, ris: 3500, ris3: 700, fumo: 900 };
+    // Giulia (un profilo qualunque) dal link del gioco: niente «Prova da solo»
+    var G = await W.apriTel("Giulia", { x: 370, hash: "gioco=" + ID });
+    await W.dorme(1500);
+    if (/Prova da solo/.test(T(G))) no("Giulia vede «Prova da solo» (" + A.modiVisti(G).join(" / ") + ")");
+    W.spegni("Giulia");
+    var w = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: function (x) { x.__QUIZ_TEMPI = TS; } });
+    var xp = 0, conti = 0;
+    var tess = await W.aspetta(function () { return tessera(w); }, 6000); if (!tess) no("IL PAPPONE non ha la tessera del Quiz");
+    tess.click();
+    if (!await W.aspetta(function () { return W.clicca(w, /Prova da solo/, ".modo-grande"); }, 8000)) no("IL PAPPONE non vede «Prova da solo» (" + A.modiVisti(w).join(" / ") + ")");
+    if (!await W.aspetta(function () { return w.__quizH && w.__quizH() && w.__quizH().fase === "gioco"; }, 10000)) no("la prova non parte («" + T(w).slice(0, 140) + "»)");
+    if (w.document.querySelector(".saletta-schermo")) no("la prova passa dalla saletta");
+    var aggXp = w.SGNube.aggiungiXp, contaP = w.SGNube.contaPartita;
+    w.SGNube.aggiungiXp = function () { xp++; return aggXp.apply(this, arguments); };
+    if (contaP) w.SGNube.contaPartita = function () { conti++; return contaP.apply(this, arguments); };
+    var h = w.__quizH(), IO = h.players[0].id, bots = h.players.filter(function (p) { return p.bot; });
+    if (bots.length !== 3) no("i Bot sono " + bots.length + ", non 3");
+    if (bots.some(function (b) { return /^Bot \d/.test(b.nome); })) no("i Bot non hanno i nomi del gruppo fisso (" + bots.map(function (b) { return b.nome; }).join(", ") + ")");
+    if (h.giri !== 5) no("la prova non è di 5 categorie (15 domande): " + h.giri);
+    var nomiB = bots.map(function (b) { return b.nome; }), idB = bots.map(function (b) { return b.id; });
+    var votiBot = 0, rispBot = 0, giusteBot = 0, sbagliateBot = 0, suDiMe = {}, mioTiro = "", vistoSuBot = false, nd = 0, viste = {};
+    var fino = Date.now() + 420000;
+    while (Date.now() < fino) {
+      h = w.__quizH();
+      if (h.fase === "fine") break;
+      if (h.passo === "voto") {
+        idB.forEach(function (id) { if (h.voti[id] && !viste["v" + h.giro + id]) { viste["v" + h.giro + id] = 1; votiBot++; } });
+        if (!h.voti[IO]) X.vota(w, 0);
+      }
+      if (h.passo === "domanda" && h.dom) {
+        if (!viste["d" + h.nq]) { viste["d" + h.nq] = 1; nd++; h.colpiOra.forEach(function (c) { if (c.a === IO && idB.indexOf(c.da) >= 0) suDiMe[c.m] = (suDiMe[c.m] || 0) + 1; if (idB.indexOf(c.a) >= 0 && c.da === IO) vistoSuBot = true; }); }
+        if (!h.risp[IO]) X.rispondi(w, h.dom.g);
+      }
+      if (h.passo === "risultato" && h.ris && !viste["r" + h.nq]) {
+        viste["r" + h.nq] = 1;
+        idB.forEach(function (id) { if (h.ris.scelte[id] == null) return; rispBot++; if (h.ris.scelte[id] === h.ris.g) giusteBot++; else sbagliateBot++; });
+        // al primo risultato utile Paky tira un malus a un Bot (col dito: la carta, poi il nome)
+        if (!mioTiro && h.nd < 3 && (h.mani[IO] || []).length) {
+          // il Bot con meno malus in arrivo, e un malus che non ha già
+          var ord = bots.slice().sort(function (x, y) { return h.colpi.filter(function (c) { return c.a === x.id; }).length - h.colpi.filter(function (c) { return c.a === y.id; }).length; });
+          var bers = ord[0], su = h.colpi.filter(function (c) { return c.a === bers.id; }).map(function (c) { return c.m; });
+          var tipo = (h.mani[IO] || []).filter(function (m) { return su.indexOf(m) < 0; })[0];
+          var e = tipo ? await X.tira(w, tipo, bers.nome) : "niente malus da tirare";
+          mioTiro = e ? "ERR " + e : tipo + " a " + bers.nome;
+        }
+      }
+      await W.dorme(150);
+    }
+    if (w.__quizH().fase !== "fine") no("la prova non arriva alla classifica (categoria " + w.__quizH().giro + ", passo " + w.__quizH().passo + ")");
+    if (nd !== 15) no("le domande sono " + nd + ", non 15");
+    if (votiBot < 10) no("i Bot hanno votato solo " + votiBot + " volte su 15");
+    if (!giusteBot || !sbagliateBot) no("i Bot rispondono solo giusto o solo sbagliato (giuste " + giusteBot + ", sbagliate " + sbagliateBot + ")");
+    var tiriSuDiMe = Object.keys(suDiMe).reduce(function (a, k) { return a + suDiMe[k]; }, 0);
+    if (tiriSuDiMe < 2) no("i Bot hanno tirato a Paky solo " + tiriSuDiMe + " malus");
+    if (!BOT_VISTI_OK(suDiMe)) no("su Paky non è arrivato nessuno tra melma, bombe e ghiaccio (" + JSON.stringify(suDiMe) + ")");
+    if (/^ERR/.test(mioTiro) || !mioTiro) no("Paky non riesce a tirare un malus a un Bot: " + mioTiro);
+    if (!vistoSuBot) no("il malus di Paky non arriva sul Bot alla domanda dopo");
+    if (!await W.aspetta(function () { return /Classifica/.test(T(w)); }, 6000)) no("Paky non vede la classifica");
+    await W.dorme(800);
+    if (xp || conti) no("la prova da solo ha dato XP o statistiche (XP " + xp + ", partite contate " + conti + ")");
+    if (w.document.querySelector(".fine-tasti")) no("nella prova ci sono i tasti di fine dell'online");
+    var cl = w.__quizH().classifica || [];
+    if (cl.length !== 4) no("la classifica ha " + cl.length + " righe, non 4");
+    var b = await W.aspetta(function () { return [].find.call(w.document.querySelectorAll("button"), function (x) { return /Un'altra prova/.test(x.textContent) && x.offsetParent; }); }, 5000);
+    if (!b) no("niente «↻ Un'altra prova»");
+    var p0 = w.__quizH().partita;
+    b.click();
+    if (!await W.aspetta(function () { var hh = w.__quizH(); return hh.fase === "gioco" && hh.partita === p0 + 1 && hh.passo === "voto"; }, 8000)) no("«Un'altra prova» non ricomincia");
+    // ‹ esce dalla prova (con la domanda)
+    var esci = w.document.querySelector(".quiz-esci"); if (esci) esci.click();
+    await W.dorme(300); W.clicca(w, /^Esci$/);
+    if (!await W.aspetta(function () { return !w.document.querySelector(".quiz-scena"); }, 5000)) no("‹ non fa uscire dalla prova");
+    errori();
+    return "Giulia non la vede · Paky contro " + nomiB.join(", ") + " · 15 domande · Bot: " + votiBot + " voti, " + giusteBot + " giuste e " + sbagliateBot + " sbagliate · su Paky " + JSON.stringify(suDiMe) + " · Paky tira " + mioTiro + " · classifica " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ") + " · niente XP · un'altra prova riparte";
+  } });
+  function BOT_VISTI_OK(su) { return !!(su.melma || su.bombe || su.ghiaccio); }
 
   COPIONE.aggiungi(ID + "-b2", { nome: NOME + ": l'host ricarica mentre si risponde e poi si spegne (un amico porta avanti)", fai: async function () {
     var amici = ["Giulia", "Luca", "Marco"], Z = await X.stanza(amici, 2), C = Z.C, P = Z.P;
