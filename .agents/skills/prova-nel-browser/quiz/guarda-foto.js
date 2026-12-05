@@ -63,7 +63,7 @@ async function turno() {
     });
     await dorme(1500);
     await ev(() => window.PROVE_quiz.comincia(window.__C, window.finestra("Paky")));
-    for (const [n, t] of [["Paky", ["melma", "tarlo", "giostra", "fretta"]], ["Giulia", ["bombe", "tarlo", "giostra", "specchio"]], ["Luca", ["tarlo", "fretta", "giostra", "specchio"]]]) {
+    for (const [n, t] of [["Paky", ["melma", "tarlo", "giostra", "fretta"]], ["Giulia", ["bombe", "tarlo", "giostra", "bombe"]], ["Luca", ["tarlo", "fretta", "giostra", "bombe"]]]) {
       const id = await idDi(n); await ev(([id, t]) => window.finestra("Paky").__quizMani(id, t), [id, t]);
     }
     await dorme(600);
