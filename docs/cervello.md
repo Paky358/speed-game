@@ -176,6 +176,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+$LINEA
 - 5 dic 2026 03:40 · 🧠 Cervello · registro · riga 69: Tutti d’Accordo da rendere più bello (metà schermo vuoto), dopo quiz e stime; i mostriciattoli prima si ragionano col proprietario (brainstorming).
 - 5 dic 2026 03:36 · 💡 Il quiz (chat del quiz, dal Cervello) · PUBBLICATO NASCOSTO · **🧪 Prova da solo** per IL PAPPONE (come in Parole in Codice: la vede solo lui, per gli altri il gioco resta solo online da 2 a 10): lui contro 3 Bot del gruppo fisso, le regole vere e 15 domande. I Bot votano, rispondono (giusto il 72%, 60% e 48% delle volte, con tempi diversi) e gli tirano i malus, melma, bombe o ghiaccio per primi; lui li tira a loro. Niente XP, trofei né statistiche; «↻ Un'altra prova». Prove quiz-b3 (fino alla classifica), quiz-b1, quiz-b2, el1 verdi. Niente novità · ramo quiz
 - 5 dic 2026 03:20 · 🧠 Cervello · notte · avviate due chat: 🐾 Mostriciattoli, lo studio (local_05eedef3: tre strade coi fogli in D:/SG-mostri-prove, niente codice) e 🔍 Il Quiz e Indovina il Numero, caccia ai difetti (local_d6708205: difetti oggettivi, poi le vecchie prove gt3-gt5 e tr1-tr6, pubblica nascosto); spegnimento di sicurezza del PC alle 12:20 (lo spengo prima se finiscono).
