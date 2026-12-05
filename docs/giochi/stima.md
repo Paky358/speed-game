@@ -58,3 +58,19 @@ Prove: `window.__stimaDomande` (quante domande) e `window.__stimaForza` (quali, 
   trofei non si vedono: le pagine dei trofei leggono `cuore.giochi`, che non ha i giochi nascosti (solo IL PAPPONE li vede).
   Anche i totali per livello in cima alla pagina dei trofei (🥉 🥈 🥇 💎) contano solo i giochi che uno vede (`vedo` in
   `js/cuore/trofei.js`, 4 dic 2026): prima contavano anche i trofei dei giochi nascosti. Prova stima-b4.
+
+## La caccia ai difetti (5 dic 2026, chat «🔎 Caccia ai difetti dei giochi nuovi», chiesta dal Cervello)
+Partite intere fotografate (in 3, 4 e 8, con una domanda sul gruppo; chi guarda col link, chi arriva tardi, l'host che ricarica; 360x640,
+360x780, 412x915) con `D:/SG-difetti-nuovi/caccia-stima.js`; foto e fogli prima/dopo in `D:/SG-difetti-nuovi` (LEGGIMI lì). Corretti:
+- **indizio prima del tempo**: mentre il numero (o la media) sale, sotto c'era già il riquadro VERO dei punti, nascosto ma alto quanto
+  le sue righe («🎯 Centro!», una riga per ogni fiche giusta…): le stime si stringevano di più quando c'erano tanti vincitori. Ora sotto c'è
+  un riquadro nascosto UGUALE per ogni esito (`segnaposto`: la risposta, un vincitore, «Lo sapevi?»; sul gruppo la media e fino a 3 medaglie)
+  e quando il numero si ferma arriva quello vero (`scopri`: lo spazio si allarga o si stringe in 0,3 s);
+- chi arriva tardi legge «✋ Entri alla domanda 2» (o «alla prossima partita» all'ultima), prima «✋ Entri alla prossima · Do…» tagliato;
+  chi guarda col link non legge «Guardi» in alto (c'è la targhetta);
+- i nomi nei punteggi in alto e sulle righe delle stime non si tagliano più («IL PAPPO…», «IL / PAPPO»): si rimpiccioliscono
+  (`adattaNomi`, `adattaRighe`, anche quando lo schermo cambia misura);
+- nella domanda sul gruppo le scritte coi nomi («Luca 52%», «IL PAPPONE 71%») non finiscono più una sopra l'altra: le file si
+  decidono misurando le scritte in pixel (`fileScritte`), mai fuori dallo schermo; la linea tratteggiata della media passa sotto le scritte.
+Prova nuova **stima-b5** (online in 3 + Dina che guarda + Ugo che arriva a metà; Philae, una domanda sul gruppo, i Mondiali);
+stima-b1 aggiornata (la scritta di chi arriva tardi).

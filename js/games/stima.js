@@ -502,6 +502,9 @@
     s._contenuto.appendChild(el("div", { class: "stima-scena" + (ui.targa ? " stima-con-targa" : "") }, [
       el("div", { class: "stima-barra" }, [esci, ui.titolo, ui.doppia, ui.tempo]), ui.barraT, ui.punti, ui.centro, ui.piede, ui.avviso]));
     t.mostra(s);
+    // (5 dic 2026) se lo schermo cambia misura i nomi si rimisurano
+    var alGiro = function () { if (ui.morto || !document.body.contains(s)) { window.removeEventListener("resize", alGiro); return; } adattaNomi(ui); if (ui.linea) adattaRighe(ui.linea); };
+    window.addEventListener("resize", alGiro);
     // il conto alla rovescia in alto (solo online, mentre si stima e si punta)
     (function tic() {
       if (ui.morto || !document.body.contains(s)) { ui.morto = true; return; }
@@ -521,7 +524,10 @@
     vm.players.forEach(function (p) { if (p.id === me) io = p; });
     ui.guardo = !cb.locale && (!io || io.via);
     ui.aspetto = !cb.locale && (vm.prossimi || []).some(function (p) { return p.id === cb.myId; });
-    var tt = (ui.aspetto ? "✋ Entri alla prossima · " : ui.guardo ? "👀 Guardi · " : "") + "Domanda " + (vm.qi + 1) + " di " + vm.n;
+    // (5 dic 2026) chi arriva tardi legge quando entra (prima «✋ Entri alla prossima · Domanda 1 di 4» si tagliava); chi guarda col link
+    // ha già la targhetta «Guardi» in basso
+    var tt = ui.aspetto ? (vm.qi + 1 < vm.n ? "✋ Entri alla domanda " + (vm.qi + 2) : "✋ Entri alla prossima partita")
+      : (ui.guardo && !ui.targa ? "👀 Guardi · " : "") + "Domanda " + (vm.qi + 1) + " di " + vm.n;
     if (ui.titolo.textContent !== tt) ui.titolo.textContent = tt;
     ui.doppia.style.display = vm.qi === vm.n - 1 ? "" : "none";
     // il tempo: solo online, mentre si stima e si punta
@@ -536,7 +542,7 @@
     // la vista: si rifà solo quando cambia il passo (o chi ha il telefono), poi si aggiornano i pezzi
     var k = vm.partita + "|" + vm.qi + "|" + vm.passo + "|" + (vm.rip || 0) + "|" + (cb.locale ? me : "") + "|" + (ui.guardo ? 1 : 0);
     if (k !== ui.vistaK) {
-      ui.vistaK = k; if (ui.vista && ui.vista.via) ui.vista.via();
+      ui.vistaK = k; if (ui.vista && ui.vista.via) ui.vista.via(); ui.linea = null;
       while (ui.centro.firstChild) ui.centro.removeChild(ui.centro.firstChild);
       while (ui.piede.firstChild) ui.piede.removeChild(ui.piede.firstChild);
       ui.vista = vm.passo === "ripresa" ? vistaRipresa(ui, vm) : vm.passo === "stima" ? vistaStima(ui, vm, cb, me) : vm.passo === "fiche" ? vistaFiche(ui, vm, cb, me)
@@ -560,6 +566,23 @@
       c.nodo.classList.toggle("via", !!p.via || !!p.forse);
       c.nodo.classList.toggle("io", p.id === me);
       c.nodo.classList.toggle("fatto", fatto);
+    });
+    var kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|");
+    if (ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
+  }
+  // (5 dic 2026) il nome intero nei punteggi in alto: si rimpicciolisce prima di tagliarsi (prima «IL PAPPO…» già in 4)
+  function adattaNomi(ui) {
+    Object.keys(ui.chip).forEach(function (id) {
+      var b = ui.chip[id].n; b.style.fontSize = "";
+      for (var f = 0.76; b.scrollWidth > b.clientWidth + 1 && f > 0.59; f -= 0.04) b.style.fontSize = f.toFixed(2) + "rem";
+    });
+  }
+  // (5 dic 2026) i nomi sulle righe delle stime: si rimpiccioliscono prima di tagliarsi (prima «IL / PAPPO» in 3, «IL…» in 8)
+  function adattaRighe(L) {
+    L.righe.forEach(function (x) {
+      var s = x.nodo.querySelector(".stima-rv small"); if (!s) return;
+      s.style.fontSize = "";
+      for (var f = 0.72; (s.scrollWidth > s.clientWidth + 1 || s.scrollHeight > s.clientHeight + 1) && f > 0.57; f -= 0.04) s.style.fontSize = f.toFixed(2) + "rem";
     });
   }
   function avviso(testo) {
@@ -659,7 +682,7 @@
       vibra(10);
     } : null);
     ui.centro.appendChild(el("p", { class: "stima-guida", text: gioco ? "Punta le tue 2 fiche sulla stima che va più vicino" : "Si puntano le fiche sulla stima che va più vicino" }));
-    ui.centro.appendChild(L.box);
+    ui.centro.appendChild(L.box); ui.linea = L; adattaRighe(L);
     var palle = el("div", { class: "stima-mie" }), fatto = el("button", { class: "btn btn-primario stima-fatto", text: "✅ Fatto" }), stato = el("p", { class: "stima-stato" });
     if (gioco) { ui.piede.appendChild(palle); ui.piede.appendChild(fatto); }
     ui.piede.appendChild(stato);
@@ -674,6 +697,7 @@
       while (palle.firstChild) palle.removeChild(palle.firstChild);
       for (var i = 0; i < 2; i++) { var d = el("i", { class: "stima-fiche" + (i < 2 - mie.length ? "" : " usata") }); d.style.setProperty("--c", colMio); palle.appendChild(d); }
       fatto.textContent = mie.length ? "✅ Fatto" : "Non punto";
+      adattaRighe(L);
     }
     function chiudi() {
       if (inviata) return; inviata = true;
@@ -726,6 +750,28 @@
     if (es.x) box.appendChild(el("p", { class: "stima-sapevi" }, [el("b", { text: "💡 Lo sapevi? " }), document.createTextNode(es.x)]));
     return box;
   }
+  // (5 dic 2026) mentre il numero sale, al posto dei punti un riquadro nascosto UGUALE per ogni esito (la risposta, un vincitore,
+  // «Lo sapevi?»): prima c'era già quello vero nascosto, più alto con «Centro!» o con tante fiche giuste, e le stime si stringevano
+  // di più prima del tempo. Quando il numero si ferma arriva quello vero e lo spazio si allarga o si stringe piano.
+  function segnaposto(ui, vm, es) {
+    var el = ui.el, box = el("div", { class: "stima-esito velato finto" }), righe = [];
+    if (es.k === "v") righe = [["🎯", "Risposta: 0"], ["🏆", "Più vicino: —"]];
+    else { righe = [["📊", "Media: 0%"]]; var n = Math.min(3, (es.ord || []).length); for (var i = 0; i < Math.max(1, n); i++) righe.push(["🥇", "—"]); }
+    righe.forEach(function (r) { box.appendChild(el("div", { class: "stima-er" }, [el("span", { text: r[0] }), el("span", { class: "tx", text: r[1] }), el("b", { text: "+300" })])); });
+    if (es.x) box.appendChild(el("p", { class: "stima-sapevi" }, [el("b", { text: "💡 Lo sapevi? " }), document.createTextNode(es.x)]));
+    return box;
+  }
+  function scopri(sotto, finto, vero) {
+    var h0 = sotto.offsetHeight;
+    if (finto.parentNode === sotto) sotto.replaceChild(vero, finto); else if (vero.parentNode !== sotto) sotto.appendChild(vero);
+    vero.classList.add("su");
+    var h1 = sotto.offsetHeight;
+    if (Math.abs(h1 - h0) > 1 && sotto.animate) {
+      sotto.style.overflow = "hidden";
+      var a = sotto.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 300, easing: "ease-out" });
+      a.onfinish = a.oncancel = function () { sotto.style.overflow = ""; };
+    }
+  }
   function vistaRivela(ui, vm, cb, me) {
     var el = ui.el, es = vm.esito, r = es.r;
     ui.centro.appendChild(cartaDomanda(ui, vm, true));
@@ -740,7 +786,8 @@
     var segno = el("div", { class: "stima-segno" }, [el("span", { class: "stima-pill" })]);
     L.box.appendChild(segno);
     ui.centro.appendChild(L.box);
-    var sotto = el("div", { class: "stima-sotto-riv" }), esBox = righePunti(ui, vm, me, es); esBox.classList.add("velato"); sotto.appendChild(esBox); ui.centro.appendChild(sotto);
+    var sotto = el("div", { class: "stima-sotto-riv" }), esBox = righePunti(ui, vm, me, es), finto = segnaposto(ui, vm, es); sotto.appendChild(finto); ui.centro.appendChild(sotto);
+    ui.linea = L; adattaRighe(L);
     var t0 = performance.now() - Math.min(ANIM, vm.da || 0), ultimaVic = -1, finito = false, pill = segno.firstChild, ys = null;
     function y(v) {   // dove sta il numero sulla fila (le righe sono alla stessa distanza: in mezzo si va a logaritmo)
       var rs = L.righe, bx = L.box.getBoundingClientRect();
@@ -779,7 +826,7 @@
       es.vinti.forEach(function (i) { if (L.righe[i]) L.righe[i].nodo.classList.add("vinta"); });
       L.righe.forEach(function (x) { if (Math.abs(x.s.v - r) <= r * CENTRO) x.nodo.classList.add("centro"); });
       segno.classList.add("fermo"); pill.textContent = fmtN(r);
-      esBox.classList.remove("velato"); esBox.classList.add("su");
+      scopri(sotto, finto, esBox);
       chips(ui, vm, me);
       if ((vm.da || 0) < ANIM) {
         suona("fine");
@@ -796,20 +843,34 @@
     var pista = el("div", { class: "stima-pista" }), asse = el("div", { class: "stima-asse" });
     pista.appendChild(asse);
     [0, 25, 50, 75, 100].forEach(function (x) { pista.appendChild(el("span", { class: "stima-tacca", style: "left:" + x + "%", text: x + "%" })); });
-    // i puntini di ognuno, su file diverse se sono vicini
-    var ord = (es.ord || []).slice().sort(function (a, b) { return a.v - b.v; }), file = [];
+    // i puntini di ognuno, su file diverse se le scritte si toccherebbero (5 dic 2026: misurate in pixel; prima a occhio, «Luca 52%» e
+    // «IL PAPPONE 71%» finivano una sopra l'altra)
+    var ord = (es.ord || []).slice().sort(function (a, b) { return a.v - b.v; });
     ord.forEach(function (o) {
-      var f = 0; while (file[f] != null && o.v - file[f] < 17) f++; file[f] = o.v;
       var p = vm.players.filter(function (x) { return x.id === o.id; })[0] || {};
-      var d = el("div", { class: "stima-pg", style: "left:" + o.v + "%;top:" + (12 + f * 30) + "px" }, [el("i"), el("span", { text: (o.id === me ? "tu" : p.nome || "?") + " " + o.v + "%" })]);
-      d.style.setProperty("--c", p.col || "#fff");
+      var d = el("div", { class: "stima-pg", style: "left:" + o.v + "%;top:12px" }, [el("i"), el("span", { text: (o.id === me ? "tu" : p.nome || "?") + " " + o.v + "%" })]);
+      d.style.setProperty("--c", p.col || "#fff"); d.__v = o.v;
       pista.appendChild(d); punti.push(d);
     });
     var media = el("div", { class: "stima-media" }, [el("span", { text: "Media" })]);
     pista.appendChild(media);
-    pista.style.height = Math.max(120, 56 + file.length * 30) + "px";
-    ui.centro.appendChild(el("div", { class: "stima-pistabox" }, [pista]));
-    var sotto = el("div", { class: "stima-sotto-riv" }), esBox = righePunti(ui, vm, me, es); esBox.classList.add("velato"); sotto.appendChild(esBox); ui.centro.appendChild(sotto);
+    var pbox = el("div", { class: "stima-pistabox" }, [pista]);
+    ui.centro.appendChild(pbox);
+    function fileScritte() {
+      var W = pista.clientWidth || 1, file = [];
+      punti.forEach(function (d) {
+        var sp = d.lastChild, w = sp.offsetWidth, x = d.__v / 100 * W, a = x - w / 2, sh = 0;
+        if (a < -16) sh = -16 - a; else if (a + w > W + 16) sh = W + 16 - (a + w);   // mai fuori dai bordi
+        sp.style.transform = sh ? "translateX(" + sh.toFixed(1) + "px)" : ""; a += sh;
+        var f = 0; while (file[f] != null && a < file[f] + 5) f++; file[f] = a + w;
+        d.style.top = (12 + f * 30) + "px";
+      });
+      pista.style.height = Math.max(120, 56 + file.length * 30) + "px";
+    }
+    fileScritte();
+    var sotto = el("div", { class: "stima-sotto-riv" }), esBox = righePunti(ui, vm, me, es), finto = segnaposto(ui, vm, es); sotto.appendChild(finto); ui.centro.appendChild(sotto);
+    var alGiro = function () { if (ui.morto || !document.body.contains(pista)) { window.removeEventListener("resize", alGiro); return; } fileScritte(); };
+    window.addEventListener("resize", alGiro);
     var t0 = performance.now() - Math.min(ANIM, vm.da || 0), m = es.media == null ? 50 : es.media, finito = false;
     function passo() {
       if (ui.morto || finito) return;
@@ -818,7 +879,7 @@
       if (k >= 1) {
         finito = true; ui.rivFatta = vm.partita + "|" + vm.qi; media.classList.add("fermo");
         es.ord.forEach(function (o) { if (o.pos === 1) punti.forEach(function (d) { if (d.lastChild.textContent.indexOf(o.v + "%") >= 0) d.classList.add("vinta"); }); });
-        esBox.classList.remove("velato"); esBox.classList.add("su");
+        scopri(sotto, finto, esBox);
         chips(ui, vm, me);
         if ((vm.da || 0) < ANIM) { suona("fine"); if (me && es.punti[me]) vibra([30, 60, 30]); }
         return;
@@ -1101,9 +1162,9 @@
       ".stima-pista{position:relative;width:calc(100% - 40px);margin:0 20px}",
       ".stima-asse{position:absolute;left:0;right:0;bottom:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}",
       ".stima-tacca{position:absolute;bottom:0;transform:translateX(-50%);font-size:.7rem;font-weight:800;color:#a6acc8}",
-      ".stima-pg{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px}.stima-pg i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff}",
+      ".stima-pg{position:absolute;z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px}.stima-pg i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff}",
       ".stima-pg span{font-size:.7rem;font-weight:800;white-space:nowrap;background:rgba(13,16,32,.8);border-radius:6px;padding:0 4px}.stima-pg.vinta span{background:#ffc247;color:#2a1600}",
-      ".stima-media{position:absolute;top:0;bottom:18px;width:0;border-left:2px dashed #4fd8ff;will-change:left}.stima-media span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;background:#0b2a3a;border:1px solid #4fd8ff;color:#dff7ff;font-weight:900;font-size:.8rem;border-radius:999px;padding:1px 8px}",
+      ".stima-media{position:absolute;z-index:1;top:0;bottom:18px;width:0;border-left:2px dashed #4fd8ff;will-change:left}.stima-media span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;background:#0b2a3a;border:1px solid #4fd8ff;color:#dff7ff;font-weight:900;font-size:.8rem;border-radius:999px;padding:1px 8px}",
       ".stima-media.fermo span{background:#4fd8ff;color:#06202c}",
       ".stima-avviso{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;font-weight:900;color:#ffd9a8;background:rgba(21,26,46,.96);border:1px solid rgba(255,154,74,.6);border-radius:14px;padding:8px 14px;opacity:0;pointer-events:none;z-index:5;max-width:86%}",
       ".stima-avviso.su{animation:stimaAvviso 1.8s ease}",

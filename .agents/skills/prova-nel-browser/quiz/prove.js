@@ -360,4 +360,84 @@
     errori();
     return "ripresa dopo la ricarica (domanda rifatta, lo specchio resta su Luca) · l'host si spegne e " + vice + " porta avanti fino alla classifica";
   } });
+
+  // quiz-b4 (5 dic 2026, la caccia ai difetti): online in 7 + Dina che guarda col link. Il «+500 / −380» resta sopra il numero dei punti, dentro il
+  //          suo riquadro (prima saliva sopra la riga in alto e sui nomi vicini); in alto mai «Domanda 1 di 3» (lo dice la riga della categoria) e,
+  //          per chi guarda col link, mai «Guardi» (lo dice la targhetta); all'annuncio della categoria chi gioca legge solo «3 domande» (i malus
+  //          li spiega il vassoio); quando gli ALTRI tirano un malus le mie carte non si rifanno; dopo il tiro niente avviso «Tirato a…» (il vassoio
+  //          dice già «Malus tirato a…»); nella classifica stretta il nome non si taglia e le giuste stanno accanto ai punti.
+  COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": la caccia ai difetti (il +500 nel suo riquadro, niente scritte doppie, le carte ferme, la classifica stretta)", fai: async function () {
+    var amici = ["Giulia", "Luca", "Marco", "Sara", "Tom", "Bea"], Z = await X.stanza(amici, 1), C = Z.C, P = Z.P, tutti = ["Paky"].concat(amici), viste = {};
+    await X.comincia(C, P);
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima(1) });
+    var D = F("Dina");
+    if (!await W.aspetta(function () { return scena(D) && D.document.querySelector(".sg-guardo"); }, 8000)) no("Dina che guarda non vede la partita con la targhetta del core");
+    var idL = chi(C, "Luca").id;
+    function info(w) { return ((w.document.querySelector(".quiz-info") || {}).textContent || ""); }
+    // la bolla dei punti dentro il suo riquadro, mai sulla riga in alto: guardata ogni 60 ms per tutta l'animazione
+    async function bolle() {
+      var fine = Date.now() + 2200, n = 0;
+      while (Date.now() < fine) {
+        tutti.concat(["Dina"]).forEach(function (nm) {
+          var w = F(nm), ri = w.document.querySelector(".quiz-info"), rI = ri && ri.getBoundingClientRect();
+          [].forEach.call(w.document.querySelectorAll(".quiz-bolla.su"), function (b) {
+            if (+w.getComputedStyle(b).opacity < 0.05) return;
+            var c = b.closest(".quiz-chip"), rb = b.getBoundingClientRect(), rc = c.getBoundingClientRect(), rp = c.querySelector("b").getBoundingClientRect(); n++;
+            if (rb.top < rc.top - 1.5 || rb.bottom > rc.bottom + 1.5 || rb.right > rc.right + 1.5) viste["fuori dal riquadro (" + nm + ", " + b.textContent + ")"] = 1;
+            if (rI && rb.bottom > rI.top && rb.top < rI.bottom && rb.left < rI.right && rb.right > rI.left) viste["sopra la riga in alto (" + nm + ")"] = 1;
+            if (rb.left > rp.left + 1 || rb.right < rp.right - 1) viste["non copre tutto il numero dei punti (" + nm + ", " + b.textContent + ")"] = 1;
+          });
+        });
+        await W.dorme(60);
+      }
+      return n;
+    }
+    var nBolle = 0, cartePrima = null, carteStesse = null, avvisoTiro = null;
+    await X.gioca(C, {
+      voto: async function (v) { tutti.forEach(function (n) { X.vota(F(n), 0); }); },
+      argomento: async function (v) {
+        await W.dorme(250);
+        tutti.forEach(function (n) { var t = (F(n).document.querySelector(".quiz-adn") || {}).textContent; if (t !== "3 domande") no(n + " all'annuncio della categoria legge «" + t + "» (doveva essere solo «3 domande»)"); });
+        if (!/niente malus/.test((D.document.querySelector(".quiz-adn") || {}).textContent || "")) no("Dina che guarda non legge che alla prima domanda niente malus");
+      },
+      scegli: function (n, v, g, i) { return i % 3 === 1 ? (g + 1) % 4 : g; },
+      domanda: async function (v) {
+        function lato(n) { return (F(n).document.querySelector(".quiz-dlato") || {}).textContent || ""; }
+        await W.aspetta(function () { return tutti.every(function (n) { return /Domanda \d di 3/.test(lato(n)); }); }, 3000);
+        tutti.forEach(function (n) { if (/Domanda/.test(info(F(n)))) no(n + " legge la domanda due volte: in alto «" + info(F(n)) + "»"); if (!/Domanda \d di 3/.test(lato(n))) no(n + " non legge «Domanda N di 3» accanto alla categoria («" + lato(n) + "»)"); });
+        if (/Guardi/.test(info(D))) no("Dina che guarda col link legge «Guardi» in alto e nella targhetta («" + info(D) + "»)");
+      },
+      risultato: async function (v) {
+        if (v.nq !== 1) return;
+        nBolle = await bolle();
+        // le carte di Paky non si rifanno quando tirano gli altri; dopo il suo tiro niente avviso «Tirato a…»
+        cartePrima = await W.aspetta(function () { return P.document.querySelector(".quiz-vassoio .quiz-carte"); }, 3000);
+        P.__quizMani(chi(C, "Giulia").id, ["bombe", "tarlo"]); P.__quizMani(chi(C, "Marco").id, ["ghiaccio", "tarlo"]); P.__quizMani(chi(C, "Paky").id, ["melma", "tarlo"]);
+        cartePrima = await W.aspetta(function () { return P.document.querySelector(".quiz-vassoio .quiz-carte"); }, 3000);
+        var e1 = await X.tira(F("Giulia"), "bombe", "Luca"), e2 = await X.tira(F("Marco"), "ghiaccio", "Luca");
+        if (e1 || e2) no("i malus degli altri non partono: " + e1 + " " + e2);
+        await W.dorme(300);
+        carteStesse = P.document.querySelector(".quiz-vassoio .quiz-carte") === cartePrima;
+        if (!carteStesse) no("quando Giulia e Marco tirano un malus, le carte di Paky si rifanno tutte (lampeggio)");
+        var e3 = await X.tira(P, "melma", "Luca"); if (e3) no("Paky non tira la melma: " + e3);
+        await W.dorme(200);
+        avvisoTiro = ((P.document.querySelector(".quiz-avviso") || {}).textContent || "");
+        if (/Tirato a/.test(avvisoTiro)) no("dopo il tiro Paky legge due volte la stessa cosa: «" + avvisoTiro + "» e il vassoio");
+        if (!/Malus tirato a Luca/.test((P.document.querySelector(".quiz-vassoio") || {}).textContent || "")) no("il vassoio di Paky non dice «Malus tirato a Luca»");
+      }
+    });
+    Object.keys(viste).forEach(function (k) { no("il +500 / −380 dei punti: " + k); });
+    if (!nBolle) no("al risultato non si è vista nessuna bolla dei punti");
+    if (!await W.aspetta(function () { return tutti.every(function (n) { return F(n).document.querySelector(".classifica"); }); }, 8000)) no("non tutti vedono la classifica");
+    tutti.forEach(function (n) {
+      var ol = F(n).document.querySelector(".classifica"); if (!ol.classList.contains("fitta")) no(n + ": in 7 la classifica non è quella stretta");
+      [].forEach.call(ol.querySelectorAll("li"), function (li) {
+        var nm = li.querySelector(".nome"), pt = li.querySelector(".punti");
+        if (nm.scrollWidth > nm.clientWidth + 1) no(n + ": nella classifica il nome si taglia («" + nm.textContent + "»)");
+        if (!/giust/.test(pt.textContent)) no(n + ": nella classifica le giuste non stanno accanto ai punti («" + pt.textContent + "»)");
+      });
+    });
+    errori();
+    return "bolle dei punti guardate " + nBolle + " volte, sempre nel loro riquadro · carte di Paky ferme quando tirano gli altri · niente «Tirato a…» · classifica stretta intera";
+  } });
 })();

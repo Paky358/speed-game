@@ -56,3 +56,17 @@ Per le prove: `window.__QUIZ_TEMPI` (tempi più corti), `window.__QUIZ_GIRI` (qu
 - quiz-b1: online in 4 + Dina che guarda + Ugo che arriva a metà: nascosto agli altri, il voto della prima categoria in parità (la luce), niente malus alla prima domanda, sbagliata subito = −500, TRE malus su Luca (🟢 💣 🧊) che coprono anche la domanda e non fanno mai toccare una risposta per sbaglio, il nome di chi li ha tirati, la stessa persona colpita due volte nella stessa categoria NON passa («già colpito»), alla categoria dopo sì; la categoria più votata; mai una categoria ripetuta; classifica sotto zero e nuova partita.
 - quiz-b2: chi tiene la partita ricarica mentre si risponde (domanda rifatta, il malus resta), poi si spegne: un amico porta avanti fino alla classifica.
 - Niente `--veloce` necessario: le prove usano già tempi corti.
+
+## La caccia ai difetti (5 dic 2026, chat «🔎 Caccia ai difetti dei giochi nuovi», chiesta dal Cervello)
+Partite intere fotografate (in 2, 4 e 8; chi guarda col link, chi arriva tardi, l'host che ricarica; 360x640, 360x780, 412x915) con
+`D:/SG-difetti-nuovi/caccia-quiz.js`; foto, diario e fogli prima/dopo in `D:/SG-difetti-nuovi` (LEGGIMI lì). Corretti solo i difetti oggettivi:
+- il «+500 / −380» del risultato sta SOPRA il numero dei punti, dentro il suo riquadro (`.quiz-bolla`, largo almeno quanto il numero, mai più
+  piccolo durante l'animazione): prima saliva sulla riga in alto e sui nomi vicini;
+- in alto mai «Domanda 1 di 3» (lo dice già la riga accanto alla categoria) e, per chi guarda col link, mai «Guardi» (c'è la targhetta);
+- all'annuncio della categoria chi gioca legge solo «3 domande» (i malus li spiega il vassoio); chi guarda legge anche dei malus;
+- quando tirano un malus gli ALTRI le mie carte non si rifanno (il vassoio si ridisegna solo quando cambia qualcosa che vedo);
+- dopo il mio tiro niente avviso «🎯 Tirato a…» sopra i punteggi: il vassoio dice già «✅ Malus tirato a…»;
+- nella classifica stretta (da 7 in su, due colonne) il nome non si taglia: le giuste stanno accanto ai punti.
+Restano da scegliere (non toccati): i «6 secondi a 500», gli avvisi «💥 Ti hanno colpito!» sopra i punteggi per 1,8 s, le risposte di chi guarda
+in fondo allo schermo. Della parte comune (non del gioco): le pillole «🎉 Sei dentro!» e «… è tornato» coprono la riga in alto per 5 s.
+Prova nuova **quiz-b4** (online in 7 + Dina che guarda): il +500 nel suo riquadro, niente scritte doppie, le carte ferme, la classifica stretta.

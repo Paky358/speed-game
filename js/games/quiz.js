@@ -496,7 +496,7 @@
       colpiti: Array.isArray(m.colpiti) ? m.colpiti : [], giro: +m.giro || 0, partita: m.partita };
     if (UI) {
       UI.inviando = false;
-      if (MIA.chi && MIA.per && !(prima.chi && prima.per === MIA.per)) { avviso("🎯 Tirato a " + MIA.chi + "!"); suona("tira"); UI.sel = null; }
+      if (MIA.chi && MIA.per && !(prima.chi && prima.per === MIA.per)) { suona("tira"); UI.sel = null; }   // (niente avviso: il vassoio dice già «✅ Malus tirato a …», 5 dic 2026)
       if (UI.sel && MIA.mano.indexOf(UI.sel) < 0) UI.sel = null;
       UI.kVas = null; vassoio(UI);
     }
@@ -567,10 +567,9 @@
     ui.aspetto = (vm.prossimi || []).some(function (p) { return p.id === cb.myId; });
     if (MIA.partita !== vm.partita) { MIA = { mano: [], per: 0, chi: null, colpiti: [], giro: 0, partita: vm.partita }; ui.sel = null; }
     ui.fine = Date.now() + (vm.resta || 0);
-    // la riga in alto
+    // la riga in alto (5 dic 2026: la domanda la dice già la riga della categoria, «Domanda 1 di 3»; «Guardi» la targhetta di chi guarda col link)
     var base = "Categoria " + vm.giro + " di " + vm.giri;
-    if (vm.passo === "domanda" || vm.passo === "risultato") base += " · Domanda " + vm.nd + " di " + DOM_GIRO;
-    var info = vm.passo === "ripresa" ? "🔁 Si riprende" : (ui.aspetto ? "✋ Entri alla prossima categoria · " : ui.guardo ? "👀 Guardi · " : "") + base;
+    var info = vm.passo === "ripresa" ? "🔁 Si riprende" : (ui.aspetto ? "✋ Entri alla prossima categoria · " : ui.guardo && !ui.targa ? "👀 Guardi · " : "") + base;
     if (ui.info.textContent !== info) ui.info.textContent = info;
     chips(ui, vm, cb);
     var vista = vm.passo === "ripresa" ? "attesa" : (vm.passo === "voto" || vm.passo === "scelta") ? "voto" : vm.passo === "argomento" ? "arg" : "dom";
@@ -620,6 +619,7 @@
         if (c.kb !== kb) {
           c.kb = kb; var n = vm.ris.presi[p.id];
           c.bolla.textContent = conSegno(n); c.bolla.classList.toggle("neg", n < 0);
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 10) + "px";   // (copre tutto il numero dei punti)
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -704,12 +704,13 @@
     return v;
   }
   function aggiornaArg(ui, vm) {
-    var v = ui.vArg, a = argDi(vm.cat), k = vm.partita + "|" + vm.giro + "|" + (vm.rip || 0);
+    var v = ui.vArg, a = argDi(vm.cat), k = vm.partita + "|" + vm.giro + "|" + (vm.rip || 0) + "|" + ui.guardo;
     if (v.k === k) return;
     v.k = k;
     vuota(v.ico); v.ico.appendChild(ico(ui.el, a.em, a.icona, "", true));
     v.nome.textContent = a.nome; v.box.style.setProperty("--qc", a.colore);
-    v.dn.textContent = vm.giro === 1 ? "3 domande · alla prima niente malus" : "3 domande · tira i malus adesso!";
+    // (chi gioca ha il vassoio, che dice già dei malus: qui solo «3 domande», 5 dic 2026)
+    v.dn.textContent = !ui.guardo ? "3 domande" : vm.giro === 1 ? "3 domande · alla prima niente malus" : "3 domande · si tirano i malus";
     v.ultimo = null;
     v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
     if (!ui.guardo) suona("arg");
@@ -1090,8 +1091,9 @@
     var colpiti = MIA.giro === vm.giro ? MIA.colpiti : [];
     if (!puo) ui.sel = null;
     var bers = vm.players.filter(function (p) { return !p.via && p.id !== ui.cb.myId; });
-    var k = [vm.passo, vm.giro, vm.nq, puo, gia, MIA.chi, MIA.mano.join(","), colpiti.join(","), ui.sel, ui.inviando, (vm.pieni || []).join(","), JSON.stringify(vm.tipiIn || {}),
-      bers.map(function (p) { return p.id + p.nome; }).join(",")].join("|");
+    // (5 dic 2026: «pieno», «ha già» e chi c'è contano solo mentre si sceglie a chi tirare: prima, a ogni malus tirato dagli altri, le carte si rifacevano tutte)
+    var k = [vm.passo, vm.giro, vm.nq, puo, gia, MIA.chi, MIA.mano.join(","), colpiti.join(","), ui.sel, ui.inviando,
+      ui.sel ? (vm.pieni || []).join(",") + "|" + JSON.stringify(vm.tipiIn || {}) + "|" + bers.map(function (p) { return p.id + p.nome; }).join(",") : ""].join("|");
     if (ui.kVas === k) return;
     ui.kVas = k;
     var box = ui.vas; vuota(box);
@@ -1187,11 +1189,13 @@
     if (targa) s.classList.add("quiz-fine-targa");
     var fitta = cl.length > 6 || cl.length * 71 + 300 + (fac ? 56 : 0) > (window.innerHeight || 640);
     var ol = t.el("ol", { class: "classifica" + (fitta ? " fitta" : "") }), med = medaglie(cl.map(function (r) { return r.pos; }));
+    function giuste(r) { return t.el("small", { class: "quiz-giuste", text: " · " + r.giuste + (r.giuste === 1 ? " giusta" : " giuste") }); }
     cl.forEach(function (r, i) {
       ol.appendChild(t.el("li", { class: r.pos === 1 ? "vincitore" : "" }, [
         t.el("span", { class: "pos", text: med[i] }),
-        t.el("span", { class: "nome" }, [document.createTextNode(r.id === cb.myId ? r.nome + " (tu)" : r.nome), t.el("small", { class: "quiz-giuste", text: " · " + r.giuste + (r.giuste === 1 ? " giusta" : " giuste") })]),
-        t.el("span", { class: "punti" + (r.punti < 0 ? " quiz-neg" : ""), text: fmtN(r.punti) }) ]));
+        // (5 dic 2026: nella classifica stretta, a due colonne, le giuste vanno accanto ai punti: nel nome si tagliavano, «IL PAPPONE · 6…»)
+        t.el("span", { class: "nome" }, [document.createTextNode(r.id === cb.myId ? r.nome + " (tu)" : r.nome)].concat(fitta ? [] : [giuste(r)])),
+        t.el("span", { class: "punti" + (r.punti < 0 ? " quiz-neg" : "") }, [document.createTextNode(fmtN(r.punti))].concat(fitta ? [giuste(r)] : [])) ]));
     });
     s._contenuto.appendChild(ol);
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
@@ -1247,9 +1251,11 @@
       ".quiz-chip.colpito{box-shadow:0 0 0 1.5px rgba(255,92,122,.75)}",
       ".quiz-chip.via{opacity:.4}",
       ".quiz-chip .mal{display:flex;gap:1px}.quiz-chip .mal:empty{display:none}.quiz-chip .mal img,.quiz-chip .mal .quiz-emo{width:16px;height:16px;font-size:14px}",
-      ".quiz-bolla{position:absolute;left:50%;top:-6px;font-weight:900;color:#3ee0a8;font-size:.9rem;opacity:0;pointer-events:none;white-space:nowrap;transform:translate(-50%,0)}.quiz-bolla.neg{color:#ff6b86}",
-      ".quiz-bolla.su{animation:quizBolla 1.7s ease-out}",
-      "@keyframes quizBolla{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px)}}",
+      // (5 dic 2026: il «+500 / −380» sta SOPRA il numero dei punti, dentro il riquadro, poi svanisce e lascia il totale nuovo;
+      //  prima saliva fin sopra la riga in alto e sui nomi vicini)
+      ".quiz-bolla{position:absolute;right:4px;top:50%;box-sizing:border-box;padding:3px 5px;border-radius:8px;background:#1c2033;font-weight:900;color:#3ee0a8;font-size:.82rem;line-height:1.1;text-align:right;opacity:0;pointer-events:none;white-space:nowrap;transform:translateY(-50%)}.quiz-bolla.neg{color:#ff6b86}",
+      ".quiz-bolla.su{animation:quizBolla 1.9s ease-out}",
+      "@keyframes quizBolla{0%{opacity:0;transform:translateY(-50%) scale(1)}12%{opacity:1;transform:translateY(-50%) scale(1.12)}24%{transform:translateY(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-50%)}}",
       ".quiz-centro{position:relative;flex:1 1 auto;min-height:0}",
       ".quiz-v{position:absolute;inset:0;display:none;flex-direction:column;align-items:center}.quiz-v.on{display:flex}",
       "@keyframes quizPop{0%{transform:scale(.6)}100%{transform:scale(1)}}",
