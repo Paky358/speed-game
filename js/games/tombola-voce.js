@@ -80,7 +80,7 @@
     if (INDICE) return Promise.resolve(INDICE);
     if (indiceP) return indiceP;
     indiceP = tx("readonly", function (s) { return s.getAllKeys(); }).then(function (l) {
-      INDICE = {}; (l || []).forEach(function (k) { INDICE[k] = 1; }); indiceP = null; return INDICE;
+      INDICE = {}; (l || []).forEach(function (k) { INDICE[k] = 1; }); indiceP = null; ROTTO = false; return INDICE;
     }).catch(function () { indiceP = null; ROTTO = true; INDICE = {}; return INDICE; });
     return indiceP;
   }
@@ -124,13 +124,15 @@
       if (MIC !== M) { stream.getTracks().forEach(function (t) { t.stop(); }); throw new Error("chiuso"); }
       M.stream = stream;
       try { if (ctx.state !== "running") ctx.resume(); } catch (e) {}   // (iPhone: dopo la finestra del permesso il contesto può essere fermo)
-      M.src = ctx.createMediaStreamSource(stream);
-      M.zero = ctx.createGain(); M.zero.gain.value = 0; M.zero.connect(ctx.destination);
       function arriva(x) {
         M.pre.push(x); M.preN += x.length;
         while (M.pre.length > 1 && M.preN - M.pre[0].length >= PRE * M.sr) M.preN -= M.pre.shift().length;
         if (M.su) M.su(x);
       }
+      // (solo per le prove: il computer delle prove non ha l'audio acceso, i pezzi li manda la prova)
+      if (PROVA.cattura) { M.fermaProva = PROVA.cattura(M.sr, arriva); return M; }
+      M.src = ctx.createMediaStreamSource(stream);
+      M.zero = ctx.createGain(); M.zero.gain.value = 0; M.zero.connect(ctx.destination);
       function conProcessor() {
         var p = ctx.createScriptProcessor(2048, 1, 1);
         p.onaudioprocess = function (e) { arriva(new Float32Array(e.inputBuffer.getChannelData(0))); };
@@ -151,6 +153,7 @@
   }
   function chiudiMic() {
     var M = MIC; MIC = null; if (!M) return;
+    try { if (M.fermaProva) M.fermaProva(); } catch (e) {}
     try { if (M.nodo) { if (M.nodo.port) M.nodo.port.onmessage = null; M.nodo.disconnect(); } } catch (e) {}
     try { if (M.src) M.src.disconnect(); } catch (e) {}
     try { if (M.stream) M.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
@@ -293,14 +296,15 @@
     var tutto = bordi(e, so, 0, N), m;
     if (!tutto) return { vuota: true, avvisi: ["🤫 Non ho sentito la voce: riprova"] };
     if (segno != null) m = taglioVicino(e, so.thr, Math.round(segno / FR), tutto.ini, N);
-    else { m = taglioDaSolo(e, so.thr, tutto); if (m < 0) avvisi.push("✂️ Non ho trovato la pausa tra numero e modo di dire: rifallo toccando «Ora il modo di dire»"); else avvisi.push("✂️ Tagliato da solo tra numero e modo di dire: ascolta se va bene"); }
+    else { m = taglioDaSolo(e, so.thr, tutto); if (m >= 0) avvisi.push("✂️ Tagliato da solo tra numero e modo di dire: ascolta se va bene"); }
     if (m >= 0) m = Math.max(1, Math.min(N - 1, m));
     var A = m > 0 ? pezzo(y, e, so, 0, m) : pezzo(y, e, so, 0, N), B = m > 0 ? pezzo(y, e, so, m, N) : null;
     if (!A && B) { A = B; B = null; }
     if (!A) return { vuota: true, avvisi: ["🤫 Non ho sentito la voce: riprova"] };
-    if (!B) avvisi.push("🤔 Ho sentito solo il numero, senza il modo di dire");
+    // (un avviso solo: se la voce è lunga, dentro c'è probabilmente anche il modo di dire senza la pausa)
+    if (!B) avvisi.push(A.ms > 1800 ? "✂️ Non ho trovato la pausa tra numero e modo di dire: tocca «Rifai» e, detto il numero, «Ora il modo di dire»" : "🤔 Ho sentito solo il numero, senza il modo di dire: se c'era, tocca «Rifai»");
     if ((A && A.piano) || (B && B.piano)) avvisi.push("🔈 Molto piano: avvicina il telefono alla bocca");
-    if (A && A.ms > 2600) avvisi.push("⏱ Il numero dura " + sec(A.ms / 1000) + ": ascolta se dentro c'è anche il modo di dire");
+    if (B && A.ms > 2600) avvisi.push("⏱ Il numero dura " + sec(A.ms / 1000) + ": ascolta se dentro c'è anche il modo di dire");
     return { pezzi: [A, B], avvisi: avvisi };
   }
 
@@ -467,6 +471,7 @@
     // (un tocco nei primi 0,45 s dopo che i tasti sono cambiati non vale: il secondo tocco di un doppio tocco cadrebbe sul tasto nuovo)
     function tasto(txt, cls, fn) { var b = nd("button", "tv-b" + (cls ? " " + cls : ""), txt); b.onclick = function () { if (!viva || Date.now() - fermoDa < 450) return; vibra(15); fn(); }; return b; }
     function avviso(t) {
+      if (PROVA.avvisi) PROVA.avvisi.push(t);   // (solo per le prove)
       var v = root.querySelector(".tv-avviso"); if (v) v.parentNode.removeChild(v);
       v = nd("div", "tv-avviso", t); root.appendChild(v); setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 4200);
     }
@@ -549,7 +554,8 @@
       var gia = MIC && MIC.stream && MIC.stream.getTracks().every(function (t) { return t.readyState !== "ended"; }), mio = {};
       stato = gia ? "rec1" : "mic"; disegna();
       clearTimeout(tAtt); tAtt = setTimeout(function () {   // il permesso o il microfono non rispondono
-        if (stato !== "mic") return; chiudiMic(); stato = "fermo"; disegna(); avviso("🎤 Il microfono non risponde: riprova (se non va, chiudi e riapri lo strumento)");
+        // (la finestra del permesso può essere ancora aperta: non si chiude niente, si spiega soltanto)
+        if (stato === "mic" && viva) statoP.textContent = "🎤 Tocca «Consenti» per usare il microfono (se non compare niente, chiudi con ✕ e riapri)";
       }, 12000);
       var tocco = Date.now();
       apriMic().then(function (M) {
@@ -661,8 +667,8 @@
       if (!subito && indietro) try { indietro(); } catch (e) {}
     }
     bx.onclick = function () {
-      if (stato === "rec1" || stato === "rec2") {
-        if (Date.now() - xArmato > 3000) { xArmato = Date.now(); avviso("Stai registrando: tocca ✕ di nuovo per buttare la registrazione e uscire"); return; }
+      if (stato === "rec1" || stato === "rec2" || stato === "pulisco") {
+        if (Date.now() - xArmato > 3000) { xArmato = Date.now(); avviso(stato === "pulisco" ? "Sto salvando: tocca ✕ di nuovo per uscire senza salvare" : "Stai registrando: tocca ✕ di nuovo per buttare la registrazione e uscire"); return; }
         rec = null;
       }
       chiudi(false);
@@ -680,6 +686,7 @@
     });
     APERTO = { chiudi: chiudi, vai: vai, stato: function () { return stato; }, attuale: function () { return attuale; } };
     disegna();
+    if (ROTTO) INDICE = null;   // (riaprendo lo strumento si riprova a leggere il cassetto)
     indice().then(function () { if (!viva) return; if (stato === "fermo") { var p = primoDaFare(-1); attuale = p >= 0 ? p : 0; } disegna(); });
     requestAnimationFrame(adatta);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(adatta); });

@@ -73,22 +73,22 @@ async function turno() {
     fs.writeFileSync(DIARIO, "Voce della Tombola · " + new Date().toISOString() + "\n");
     await ev(() => (async () => {
       window.__wav = null;
-      const P = await W.apriTel("Voce", { x: 0, profilo: TV.PAPPONE, prima: TV.prima("sg-tv-foto", { scarica: function (w, fine) { window.__wav = w; fine(); } }) });
-      await W.aspetta(() => COPIONE.aiuti.tessera(P, "Tombola"), 6000);
+      const P = await window.apriTel("Voce", { x: 0, profilo: TV.PAPPONE, prima: TV.prima("sg-tv-foto", { scarica: function (w, fine) { window.__wav = w; fine(); } }) });
+      await window.aspetta(() => COPIONE.aiuti.tessera(P, "Tombola"), 6000);
       await TV.apriDalProfilo(P);
     })());
     await dorme(600);
     await due("scheda-1");
     // mentre registra
-    await ev(() => (async () => { const P = window.finestra("Voce"); await TV.tocca(P, /Registra/); await W.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000); P.__parla(0.9); })());
+    await ev(() => (async () => { const P = window.finestra("Voce"); await TV.tocca(P, /Registra/); await window.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000); P.__parla(0.9); })());
     await dorme(500); await due("registra-numero");
-    await ev(() => (async () => { const P = window.finestra("Voce"); await W.dorme(1100); await TV.tocca(P, /Ora il modo di dire/); P.__parla(1.2, 190); })());
+    await ev(() => (async () => { const P = window.finestra("Voce"); await window.dorme(1100); await TV.tocca(P, /Ora il modo di dire/); P.__parla(1.2, 190); })());
     await dorme(400); await due("registra-detto");
-    await ev(() => (async () => { const P = window.finestra("Voce"); await W.dorme(1300); await TV.tocca(P, /Fatto/); await TV.attendiFermo(P); })());
+    await ev(() => (async () => { const P = window.finestra("Voce"); await window.dorme(1300); await TV.tocca(P, /Fatto/); await TV.attendiFermo(P); })());
     await due("scheda-1-fatta");
     // il 2 solo col numero (avviso), il 90, il tombolino, l'elenco
-    await ev(() => (async () => { const P = window.finestra("Voce"); await TV.tocca(P, /Avanti: 2/); await TV.tocca(P, /Registra/); await W.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000);
-      await W.dorme(250); P.__parla(0.6); await W.dorme(1000); await TV.tocca(P, /Stop/); await TV.attendiFermo(P); })());
+    await ev(() => (async () => { const P = window.finestra("Voce"); await TV.tocca(P, /Avanti: 2/); await TV.tocca(P, /Registra/); await window.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000);
+      await window.dorme(250); P.__parla(0.6); await window.dorme(1000); await TV.tocca(P, /Stop/); await TV.attendiFermo(P); })());
     await due("solo-numero");
     for (const [i, nome] of [[89, "scheda-90"], [76, "scheda-77"], [95, "tombolino"]]) { await ev(i => window.finestra("Voce").SGTombolaVoce._aperto().vai(i), i); await dorme(300); await due(nome); }
     await ev(() => window.finestra("Voce").document.querySelector(".tv-conto").click()); await dorme(300); await due("elenco");
@@ -96,11 +96,11 @@ async function turno() {
     // il giro intero: altre due schede (3 e l'Ambo), poi il file per il computer
     await ev(() => (async () => {
       const P = window.finestra("Voce"), V = P.SGTombolaVoce;
-      V._aperto().vai(2); await W.dorme(300); await TV.registraNumero(P, 0.7, 600, 1.3);
-      V._aperto().vai(90); await W.dorme(300); await TV.tocca(P, /Registra/); await W.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000);
-      await W.dorme(250); P.__parla(0.5, 220); await W.dorme(900); await TV.tocca(P, /Fatto/); await TV.attendiFermo(P);
-      P.document.querySelector(".tv-conto").click(); await W.dorme(300); await TV.tocca(P, /Manda al computer/);
-      await W.aspetta(() => window.__wav, 5000);
+      V._aperto().vai(2); await window.dorme(300); await TV.registraNumero(P, 0.7, 600, 1.3);
+      V._aperto().vai(90); await window.dorme(300); await TV.tocca(P, /Registra/); await window.aspetta(() => /Registro/.test(TV.statoTx(P)), 5000);
+      await window.dorme(250); P.__parla(0.5, 220); await window.dorme(900); await TV.tocca(P, /Fatto/); await TV.attendiFermo(P);
+      P.document.querySelector(".tv-conto").click(); await window.dorme(300); await TV.tocca(P, /Manda al computer/);
+      await window.aspetta(() => window.__wav, 5000);
     })());
     const wav = await ev(async () => { const w = window.__wav; if (!w) return null; const b = new Uint8Array(await w.blob.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return { nome: w.nome, b64: btoa(s), quante: w.quante }; });
     if (!wav) throw new Error("il file per il computer non c'è");

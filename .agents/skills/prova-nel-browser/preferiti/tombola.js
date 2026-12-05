@@ -87,7 +87,7 @@
     await TB.fine(C);
     var v = TB.conti(C);
     if (!segnati) no("Luca non ha mai avuto un numero da segnare (luccicante) in 15 secondi");
-    if (!await W.aspetta(function () { return /Classifica dei castagne/.test(T(G)) && /🌰/.test(T(G)); }, 6000)) no("Giulia non vede la classifica («" + T(G).slice(0, 120) + "»)");
+    if (!await W.aspetta(function () { return /Classifica de(lle|i) castagne/.test(T(G)) && /🌰/.test(T(G)); }, 6000)) no("Giulia non vede la classifica («" + T(G).slice(0, 120) + "»)");
     if (!await W.aspetta(function () { var b = P.document.querySelector(".fine-tasti"); return b && b.querySelectorAll("button").length; }, 5000)) no("l'host non ha i tasti di fine («" + T(P).slice(0, 160) + "»)");
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
     return "in 3 · " + v.estr.length + " numeri · premi: " + v.premi.map(function (p) { return p.t + "→" + p.w.map(function (w) { return (giocatore(C, "x") || {}).nome || w.id; }).length; }).join(", ") + " · Luca ha segnato " + segnati + " numeri · conti a zero";
@@ -377,7 +377,7 @@
     if (!/Voce del nonno/.test(chipVoce(P).textContent)) no("dopo tre tocchi non torna «Voce del nonno»");
     t0 = Date.now();
     var amb = [].find.call(P.document.querySelectorAll(".tb-pr"), function (q) { return /Ambo/.test(q.textContent); }); amb.click();
-    if (!await W.aspetta(function () { return ultimoGruppo(P, t0) === 1; }, 4000)) no("il nonno non dice «Ambo!»");
+    if (!await W.aspetta(function () { return ultimoGruppo(P, t0) === 1; }, 4000)) no("il nonno non dice «Ambo!» (pezzi dopo il tocco: " + ultimoGruppo(P, t0) + ", telefono: " + P.__robot.slice(-2).join(" / ") + ", tasto: " + (amb ? amb.className + " «" + amb.textContent + "»" : "nessuno") + ", file: " + P.__nn.filter(function (k) { return k.charAt(0) === "p"; }).join(",") + ")");
     var err = (P.__err || []); if (err.length) no("errori: " + err.slice(0, 3).join(" / "));
     return "si scarica solo nel cartellone (" + nN + " numeri, " + nD + " modi di dire, " + nP + " premi) · napoletana " + g1 + " pezzi, altra smorfia 1, telefono, senza voce, «Ambo!» del nonno";
   } });

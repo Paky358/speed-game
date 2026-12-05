@@ -17,26 +17,36 @@
   // 🎤 il microfono finto: w.__parla(sec) = una «sillaba» lunga sec secondi (toni armonici con un po' di vibrato), sopra un
   // fruscio fisso (−55 dB). w.__micTracce = le tracce date (per vedere se si chiudono)
   function micFinto(w) {
+    // (il computer delle prove non ha l'audio acceso: i contesti audio restano fermi. Il «microfono» dà una traccia vera,
+    // da chiudere, e i pezzi li manda la prova con __TV_PROVA.cattura, a tempo vero: fruscio + le «sillabe» di __parla)
     w.__micTracce = []; w.__micAperture = 0;
     var md = w.navigator.mediaDevices;
     if (!md) { md = {}; try { Object.defineProperty(w.navigator, "mediaDevices", { configurable: true, value: md }); } catch (e) {} }
+    var voci = [], fatti = 0, sr0 = 44100, t0 = 0;
+    w.__parla = function (sec, f0) { voci.push({ da: Math.round((performance.now() - t0) / 1000 * sr0), sec: sec, f: f0 || 150 }); };
+    function campione(i, sr) {
+      var v = (Math.random() * 2 - 1) * 0.003;
+      voci.forEach(function (o) {
+        var j = i - o.da, L = Math.round(o.sec * sr); if (j < 0 || j >= L) return;
+        var t = j / sr, env = Math.min(1, t / 0.03, (o.sec - t) / 0.05) * (0.6 + 0.4 * Math.abs(Math.sin(Math.PI * t * 4)));
+        var ff = o.f * (1 + 0.04 * Math.sin(2 * Math.PI * 5 * t)), x = 0;
+        for (var h = 1; h <= 6; h++) x += Math.sin(2 * Math.PI * ff * h * t) / h;
+        v += 0.12 * env * x;
+      });
+      return v;
+    }
+    w.__TV_PROVA = w.__TV_PROVA || {};
+    w.__TV_PROVA.cattura = function (sr, arriva) {
+      sr0 = sr; t0 = performance.now(); fatti = 0; voci = [];
+      var id = setInterval(function () {
+        var deve = Math.floor((performance.now() - t0) / 1000 * sr);
+        while (deve - fatti >= 2048) { var x = new Float32Array(2048); for (var k = 0; k < 2048; k++) x[k] = campione(fatti + k, sr); fatti += 2048; arriva(x); }
+      }, 20);
+      return function () { clearInterval(id); };
+    };
     var finto = function () {
       w.__micAperture++;
       var c = w.__micCtx || (w.__micCtx = new w.AudioContext()), dst = c.createMediaStreamDestination();
-      try { c.resume(); } catch (e) {}
-      var n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.003;
-      var ns = c.createBufferSource(); ns.buffer = n; ns.loop = true; ns.connect(dst); ns.start();
-      w.__parla = function (sec, f0) {
-        var sr = c.sampleRate, L = Math.round(sec * sr), b = c.createBuffer(1, L, sr), y = b.getChannelData(0), f = f0 || 150;
-        for (var i = 0; i < L; i++) {
-          var t = i / sr, env = Math.min(1, t / 0.03, (sec - t) / 0.05) * (0.6 + 0.4 * Math.abs(Math.sin(Math.PI * t * 4)));
-          var ff = f * (1 + 0.04 * Math.sin(2 * Math.PI * 5 * t)), v = 0;
-          for (var h = 1; h <= 6; h++) v += Math.sin(2 * Math.PI * ff * h * t) / h;
-          y[i] = 0.12 * env * v;
-        }
-        var s = c.createBufferSource(); s.buffer = b; s.connect(dst); s.start();
-      };
       w.__micTracce = w.__micTracce.concat(dst.stream.getTracks());
       return Promise.resolve(dst.stream);
     };
@@ -51,14 +61,14 @@
   function prima(db, extra) {
     return function (w) {
       TB.prima({ ms: 300 })(w);
-      w.__TV_PROVA = Object.assign({ db: db, ultima: function (r) { w.__ultima = r; } }, extra || {});
+      w.__TV_PROVA = Object.assign({ db: db, avvisi: [], ultima: function (r) { w.__ultima = r; } }, extra || {});
       try { w.indexedDB.deleteDatabase(db); } catch (e) {}
       micFinto(w); spiaSuoni(w);
     };
   }
   function tv(w) { return w.document.querySelector(".tv"); }
   function tasto(w, re) { return [].find.call(w.document.querySelectorAll(".tv button"), function (b) { return re.test(b.textContent) && b.offsetParent && !b.disabled; }); }
-  async function tocca(w, re, ms) { var b = await W.aspetta(function () { return tasto(w, re); }, ms || 5000); if (!b) no("non trovo il tasto " + re + " («" + (tv(w) ? tv(w).innerText.replace(/\s+/g, " ").slice(0, 160) : T(w).slice(0, 120)) + "»)"); await W.dorme(500); b.click(); return b; }   // (mezzo secondo come una persona: un tocco subito dopo che i tasti cambiano non vale)
+  async function tocca(w, re, ms) { var b = await W.aspetta(function () { return tasto(w, re); }, ms || 5000); if (!b) no("non trovo il tasto " + re + " («" + (tv(w) ? tv(w).innerText.replace(/\s+/g, " ").slice(0, 160) : T(w).slice(0, 120)) + "»" + (w.__TV_PROVA && w.__TV_PROVA.avvisi && w.__TV_PROVA.avvisi.length ? "; avvisi: " + w.__TV_PROVA.avvisi.join(" / ") : "") + ")"); await W.dorme(500); b.click(); return b; }   // (mezzo secondo come una persona: un tocco subito dopo che i tasti cambiano non vale)
   function statoTx(w) { var p = w.document.querySelector(".tv-stato"); return p ? p.innerText.replace(/\s+/g, " ") : ""; }
   function numero(w) { var b = w.document.querySelector(".tv-num b"); return b ? b.textContent : ""; }
   async function attendiFermo(w) { if (!await W.aspetta(function () { return /✅|Tocca «Registra»|Non ho sentito/.test(statoTx(w)) && !/Registro|Un attimo/.test(statoTx(w)); }, 8000)) no("non finisce di salvare («" + statoTx(w) + "»)"); await W.dorme(300); }
