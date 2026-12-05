@@ -12,9 +12,12 @@
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
   function vm(C) { return W.vmDi(C) || {}; }
   function gettoneNelProfilo(w) { try { return w.SGNube.profilo().gettone || null; } catch (e) { return null; } }
+  // il gettone dentro un posto della saletta o della Sala: dal 15 nov 2026 (v352) è sul piedistallo di vetro (`.gtp`, `--gt` = il suo
+  // colore); prima era un `svg.gettone` (5 dic 2026: gt3-gt5 cercavano ancora quello e non lo trovavano più)
+  function gettoneIn(av) { return av ? av.querySelector(".gtp:not(.gtp-libero)") || av.querySelector("svg.gettone") : null; }
   // il colore (chiave) con cui un telefono disegna il gettone di «nome» nella saletta
   function coloreSaletta(w, nome) {
-    var av = A.avatarDi(w, nome), s = av && av.querySelector("svg.gettone");
+    var av = A.avatarDi(w, nome), s = gettoneIn(av);
     if (!s) return null;
     var c = (s.getAttribute("style") || "").replace(/^.*--gt:\s*/, "").replace(/;.*$/, "").trim();
     var k = (w.SGGettone.COLORI.filter(function (x) { return x.c === c; })[0] || {}).k;
@@ -74,7 +77,7 @@
     var gL = (vm(C).giocatori || []).filter(function (x) { return x.nome === "Luca"; })[0];
     var om = gL && (gL.omino || null);
     if (!om || om.g !== 1 || !om.r || !om.k) no("nella foto dell'host Luca non ha un gettone di riserva col colore: " + JSON.stringify(om).slice(0, 120));
-    if (!await W.aspetta(function () { var a = A.avatarDi(P, "Luca"); return a && a.querySelector("svg.gettone"); }, 4000)) no("nella saletta dell'host Luca non è un gettone");
+    if (!await W.aspetta(function () { return gettoneIn(A.avatarDi(P, "Luca")); }, 4000)) no("nella saletta dell'host Luca non è un gettone");
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     return "Luca manda l'avatar di prima: l'host lo mette in partita col gettone di riserva " + om.e + " (" + om.k + "), niente errori";
   } });
@@ -108,13 +111,15 @@
     var r = await A.salaConAmici(["Giulia", "Luca", "Sara", "Marco", "Anna", "Pino", "Ugo"]), P = r.w.Paky;
     await W.dorme(1500);
     var st = P.document.querySelector(".sl-stanza"); if (!st) no("non vedo la stanza della Sala");
-    var rs = st.getBoundingClientRect(), g = [].slice.call(P.document.querySelectorAll(".sl-av:not(.sl-vuoto) svg.gettone"));
+    var rs = st.getBoundingClientRect(), g = [].slice.call(P.document.querySelectorAll(".sl-av:not(.sl-vuoto)")).map(gettoneIn).filter(Boolean);
     if (g.length < 8) no("nella Sala dell'host ci sono " + g.length + " gettoni su 8");
+    // il disco col gettone (sul piedistallo), o il cerchio del gettone di prima
+    function disco(s) { return (s.querySelector(".gtp-disco") || s.querySelector("circle") || s).getBoundingClientRect(); }
     var piccoli = [], fuori = [];
-    g.forEach(function (s) { var b = (s.querySelector("circle") || s).getBoundingClientRect(), d = Math.min(b.width, b.height); if (d < 24) piccoli.push(Math.round(d)); if (b.left < rs.left - 2 || b.right > rs.right + 2) fuori.push(Math.round(b.left)); });
+    g.forEach(function (s) { var b = disco(s), d = Math.min(b.width, b.height); if (d < 24) piccoli.push(Math.round(d)); if (b.left < rs.left - 2 || b.right > rs.right + 2) fuori.push(Math.round(b.left)); });
     if (piccoli.length) no("gettoni troppo piccoli: " + piccoli.join(", ") + " px");
     if (fuori.length) no("gettoni fuori dalla stanza");
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
-    return "8 gettoni a vista nella Sala, il più piccolo " + Math.round(Math.min.apply(null, g.map(function (s) { return s.getBoundingClientRect().width; }))) + " px";
+    return "8 gettoni a vista nella Sala, il più piccolo " + Math.round(Math.min.apply(null, g.map(function (s) { return disco(s).width; }))) + " px";
   } });
 })();
