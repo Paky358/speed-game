@@ -2,7 +2,7 @@
 // Uso: "C:\Program Files\nodejs\node.exe" .agents\skills\prova-nel-browser\stima\foto.js --porta 8991 --dove D:\SG-stima-prove\partita [--video]
 // (il server della copia acceso sulla porta). Partita online in 4 (Paky tiene la partita, Giulia, Luca, Marco) e Dina che guarda
 // col link; 4 domande scelte (una sul gruppo, l'ultima doppia). Le foto sono di Giulia (e di Dina e Paky quando serve) a 360x780 e
-// 360x640; con --video la 2ª domanda di Giulia diventa un video (la lente, le fiche, il numero che sale): video-giulia.webm.
+// 360x640 (--mis 360x780,360x640,412x915 per scegliere le misure); con --video la 2ª domanda di Giulia diventa un video (la colonna, le fiche, il numero che sale): video-giulia.webm.
 // Scrive diario.txt con le cose che escono dallo schermo, la pagina che scorre e i numeri senza il punto.
 const path = require("path"), fs = require("fs");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
@@ -76,10 +76,11 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
       await dorme(200);
       scriviD("📸 " + file + " · " + nome + " · " + info);
     }
+    // le misure delle foto: --mis 360x780,360x640,412x915 (la prima anche per le foto «sole»)
+    const MIS = (arg.mis || "360x780,360x640").split(",").map(m => m.split("x").map(Number));
     async function due(n, f, solo) {
       const k = String(++nf).padStart(2, "0");
-      await scatta(n, k + "-" + f + "-780", 360, 780);
-      if (!solo) await scatta(n, k + "-" + f + "-640", 360, 640);
+      for (const [L, H] of (solo ? MIS.slice(0, 1) : MIS)) await scatta(n, k + "-" + f + "-" + (L === 360 ? H : L + "x" + H), L, H);
     }
     fs.writeFileSync(DIARIO, "Indovina il Numero in 4 + chi guarda · " + new Date().toISOString() + "\n");
     const AMICI = ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
@@ -103,7 +104,7 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
     await ev(() => {
       window.__metti = function (w, v, pct) {
         const z = w.document.querySelector(".stima-zona"); if (!z || !z.offsetParent) return false;
-        const r = z.getBoundingClientRect(), YT = 18, YB = r.height - 18, y = r.top + (pct ? YB - v / 100 * (YB - YT) : YB - Math.log10(v) / 7 * (YB - YT)), x = r.left + r.width / 2;
+        const r = z.getBoundingClientRect(), y = r.top + z.__y(v), x = r.left + r.width / 2;   // (5 dic 2026: la colonna dice dove sta ogni numero)
         ["pointerdown", "pointerup"].forEach(t => z.dispatchEvent(new w.PointerEvent(t, { clientX: x, clientY: y, pointerId: 7, bubbles: true, isPrimary: true, button: 0 })));
         return true;
       };
