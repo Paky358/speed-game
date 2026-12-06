@@ -373,6 +373,7 @@
     };
     Cl.tapMano = function (id) {
       var vm = Cl.vm; if (!vm || vm.spett || vm.turno !== vm.io || vm.fase !== "gioco" || vm.presa) return;
+      if (C().aspettaCarta(function () { Cl.tapMano(id); })) return;   // (una carta sta ancora arrivando sul tavolo)
       var carta = trova(vm.mano, id); if (!carta) return;
       vibra(10);
       var opts = C().catture(carta.v, vm.tavolo);
@@ -412,12 +413,12 @@
         var v2 = {}; for (var k in vm) v2[k] = vm[k];
         v2.fase = "gioco"; v2.turno = -1; v2.mano = [];
         if (!vm.presa) { v2.tavolo = vm.resti ? vm.resti.carte : []; }
-        Cl._fino = Date.now() + (vm.presa ? (vm.presa.scopa ? 1500 : 1150) : 900);
+        Cl._fino = Date.now() + (vm.presa ? C().presaMs(vm.presa) + 100 : C().TEMPI.cade + 300);   // (7 dic 2026, più calma: prima 1.500, 1.150 e 900)
         Cl.vm = v2; Cl.disegna();
         Cl._pend = setTimeout(function () { Cl._pend = null; Cl.vm = vm; Cl.disegna(); }, Cl._fino - Date.now());
         return;
       }
-      if (vm.presa) { Cl._fino = Date.now() + 1050; Cl.vm = vm; Cl.disegna(); return; }
+      if (vm.presa) { Cl._fino = Date.now() + C().presaMs(vm.presa); Cl.vm = vm; Cl.disegna(); return; }
       if (Cl.vm && Date.now() < Cl._fino) {
         Cl._pend = setTimeout(function () { Cl._pend = null; Cl.vm = vm; Cl.disegna(); }, Cl._fino - Date.now());
         return;
@@ -896,7 +897,7 @@
       for (var i = 0; i < mont.posti.length; i++) if (mont.posti[i].seat === seat) return K.centro(mont.posti[i].fig);
       return K.centro(mont.mazzino);
     }
-    if (cade) { var da = daDove((vm.turno + 3) % 4); K.arrivaDa(cade, da.x, da.y, 360); }
+    if (cade) { var da = daDove((vm.turno + 3) % 4); K.giocaDa(cade, da.x, da.y); }
     // la carta giocata che va a prendere (una volta per presa), poi tutte nel mazzetto della squadra
     var pKey = vm.presa ? vm.presa.seat + ":" + vm.presa.carta.id : null;
     if (pKey !== mont.presaKey) {
@@ -977,7 +978,7 @@
 
   // 🧮 finita la mano, sul tavolo piatto prima il conto a passi (contoMano in scopa.js), poi il riepilogo di sempre.
   // Torna true finché il conto è in corso. Online il tocco dell'host lo fa correre per tutti (contoVia nella vista)
-  var CONTO_S = 9;   // online: i secondi del conto, che l'host aggiunge al riepilogo
+  var CONTO_S = 17;   // online: i secondi dell'ultima giocata e del conto, che l'host aggiunge al riepilogo (7 dic 2026, più calma: prima 9)
   function contoPiatto2(t, Cl, cb) {
     var vm = Cl.vm, r = vm.ultimoRound, K = C(), k = vm.pid + ":" + vm.nMano;
     if (memo.contoFatto === k) return false;
@@ -1165,7 +1166,7 @@
       aggiorna();
       if (ev.presa && st.fase === "gioco") {
         attesa = true;
-        setTimeout(function () { attesa = false; if (finita) return; st.presa = null; aggiorna(); giro(); }, ev.scopa ? 1600 : 1050);
+        setTimeout(function () { attesa = false; if (finita) return; st.presa = null; aggiorna(); giro(); }, ev.scopa ? C().TEMPI.dopoScopa : C().TEMPI.dopoPresa);   // (7 dic 2026: prima 1.600 e 1.050)
       } else { st.presa = null; giro(); }
     }
     function passaA(s) {   // torneo: tocca a un'altra persona, le si passa il telefono (le carte restano coperte)
@@ -1182,7 +1183,7 @@
         giroT = null;
         if (finita || attesa || st.fase !== "gioco" || umano(st.turno)) return;
         var m = mossaBot(st, st.turno, diff); if (!m) return; gioco(st.turno, m.carta, m.presa);
-      }, Math.max(700 + Math.random() * 350, (Cl._dealFino || 0) - Date.now() + 250));   // i bot aspettano la fine della distribuzione
+      }, Math.max(C().pensaBot(), (Cl._dealFino || 0) - Date.now() + 250));   // i bot aspettano la fine della distribuzione
     }
     giro();
   }
@@ -1333,7 +1334,7 @@
       bcast();
       if (ev.presa && st.fase === "gioco") {
         attesa = true;
-        setTimeout(function () { attesa = false; if (chiuso || !st) return; st.presa = null; bcast(); giro(); }, ev.scopa ? 1600 : 1050);
+        setTimeout(function () { attesa = false; if (chiuso || !st) return; st.presa = null; bcast(); giro(); }, ev.scopa ? C().TEMPI.dopoScopa : C().TEMPI.dopoPresa);   // (7 dic 2026: prima 1.600 e 1.050)
       } else { st.presa = null; giro(); }
     }
     function giro() {
@@ -1345,7 +1346,7 @@
         giroT = null;
         if (chiuso || !st || attesa || st.fase !== "gioco" || !botSeat[st.turno]) return;
         var m = mossaBot(st, st.turno, diff); if (!m) return; passo(st.turno, m.carta, m.presa);
-      }, Math.max(700 + Math.random() * 350, (Cl._dealFino || 0) - Date.now() + 250, respiroFino - Date.now()));   // i bot aspettano la fine della distribuzione
+      }, Math.max(C().pensaBot(), (Cl._dealFino || 0) - Date.now() + 250, respiroFino - Date.now()));   // i bot aspettano la fine della distribuzione
     }
     function rientra(s) {   // chi era uscito a partita in corso torna al suo posto (al posto del bot)
       var v = via[s]; delete via[s];

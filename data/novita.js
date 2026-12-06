@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 531,
+    data: "7 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: più calma al tavolo",
+    descrizione: [
+      "🐢 Le carte non corrono più. La carta che giochi, e quella degli altri (anche dei Bot), parte dal posto di chi la gioca e si posa sul tavolo con calma: si vede bene cosa è stato giocato.",
+      "✋ Quando una carta prende, prima si posa sopra le carte che prende, che si accendono di verde; solo dopo un attimo volano tutte nel mazzetto.",
+      "🧹 La scopa si gode di più: la scopa passa sul tavolo mentre le carte volano via e «SCOPA!» resta in grande più a lungo.",
+      "🧮 Il conto a fine mano va più piano: ogni voce resta il tempo di leggerla e i punti si contano con calma. Tocca il tavolo se lo vuoi far correre.",
+      "🤖 I Bot ci pensano un attimo in più prima di giocare.",
+      "🃏 La distribuzione delle carte resta veloce come prima."
+    ]
+  },
+  {
     v: 530,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: il tavolo nuovo",

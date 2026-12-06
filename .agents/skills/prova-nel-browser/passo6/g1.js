@@ -291,7 +291,7 @@
     var altri = logDa("Bea", C).filter(function (l) { return !/"t":"__/.test(l); });
     if (altri.length) no("dal telefono di Bea passano mosse del gioco: " + altri.slice(0, 2).join(" / "));
     await finoAllaFine(gid, C, "Paky", "Giulia");   // (la Scopa, dal 6 dic 2026: prima della classifica il conto a passi sul tavolo, circa 9 s)
-    if (!await W.aspetta(function () { return /Aspettiamo la prossima partita/.test(T(B)); }, gid === "scopa" ? 18000 : 6000)) no("a fine partita Bea non legge «👀 Aspettiamo la prossima partita…» («" + T(B).slice(-120) + "»)");
+    if (!await W.aspetta(function () { return /Aspettiamo la prossima partita/.test(T(B)); }, gid === "scopa" ? 28000 : 6000)) no("a fine partita Bea non legge «👀 Aspettiamo la prossima partita…» («" + T(B).slice(-120) + "»)");
     if (/tabellone/.test(T(B))) no("fuori dal torneo Bea legge «si torna al tabellone»");
     controllaGuarda(gid, B, "Bea", "a fine partita");
     if (gid !== "calciobiliardo" && /Tocca a te|\(tu\)/.test(T(M))) no("Marco (in più) a fine partita legge «Tocca a te» o «(tu)»");

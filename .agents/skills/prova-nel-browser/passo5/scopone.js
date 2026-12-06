@@ -127,7 +127,7 @@
     if (!await giocaFinche(persone, function () { var s = stDi("Paky"); return s && s.fase !== "gioco"; }, 200000)) no("la prima mano non finisce");
     var st1 = stDi("Paky");
     if (st1.fase === "fine") return note.concat(["(la prima mano ha già chiuso la partita a 21: rifai la prova) " + st1.punti.noi + "-" + st1.punti.loro]).join(" · ");
-    if (!await W.aspetta(function () { return persone.every(function (n) { return stato(W.finestra(n)) === "mano"; }); }, 18000)) no("non tutti vedono il riepilogo della mano");   // (dal 6 dic 2026 prima del riepilogo c'è il conto a passi sul tavolo: circa 9 s)
+    if (!await W.aspetta(function () { return persone.every(function (n) { return stato(W.finestra(n)) === "mano"; }); }, 28000)) no("non tutti vedono il riepilogo della mano");   // (dal 6 dic 2026 prima del riepilogo c'è il conto a passi sul tavolo: dal 7 dic circa 13-15 s)
     await W.dorme(1000);
     var punti1 = JSON.stringify(stDi("Paky").punti), mano1 = stDi("Paky").manoN, s0 = (W.statoStanza(C) || {})._s, t0 = Date.now();
     // ---- 2ª ricarica: sul riepilogo ----
@@ -182,7 +182,7 @@
     note.push("ricarica durante una presa: ripresa in " + r.dt + " s, la presa resta fatta, stesse carte e stesso turno");
     // fino alla classifica
     if (!await giocaFinche(persone, function () { var s = stDi("Paky"); return s && s.fase === "fine"; }, 240000)) no("la mano non arriva alla classifica");
-    if (!await W.aspetta(function () { return persone.every(function (n) { return stato(W.finestra(n)) === "fine"; }) && W.__partite.Paky === 1 && W.__partite.Giulia === 1; }, 20000))   // (prima della classifica il conto a passi: circa 9 s)
+    if (!await W.aspetta(function () { return persone.every(function (n) { return stato(W.finestra(n)) === "fine"; }) && W.__partite.Paky === 1 && W.__partite.Giulia === 1; }, 30000))   // (prima della classifica il conto a passi: dal 7 dic 2026 circa 13-15 s)
       no("a fine partita le partite date non sono 1 e 1 (" + JSON.stringify(W.__partite) + ")");
     if (A.contaStoria(C, '"__esito"') !== 1) no("a fine partita gli __esito sono " + A.contaStoria(C, '"__esito"'));
     var punti = JSON.stringify(stDi("Paky").punti);
