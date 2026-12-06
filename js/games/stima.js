@@ -312,7 +312,7 @@
         fattiS: H.fattiS, fattiF: H.fattiF,
         linea: H.passo === "fiche" || riv || (H.passo === "ripresa" && H.linea) ? H.linea : null,
         esito: riv ? H.esito : null, da: riv ? Date.now() - H.rivT : 0,
-        players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, col: p.col, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
+        players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, col: p.col, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" || H.fase === "fine" ? (p.omino || null) : undefined }; }),
         guarda: H.guarda,
         prossimi: H.prossimi.map(function (x) { return { id: x.id, nome: x.nome }; }) };
     }
@@ -567,6 +567,7 @@
     aggiorna(UI, vm, cb);
   }
   function lobby(t, vm, cb) {
+    vm.players.forEach(function (p) { if (p.omino) OMINI[p.id] = p.omino; });   // (i gettoni per il podio della fine: nella foto ci sono solo in saletta)
     var dentro = vm.players.some(function (p) { return p.id === cb.myId; });
     var guardano = vm.guarda || [], guardo = guardano.some(function (p) { return p.id === cb.myId; });
     var extra = [];
@@ -594,8 +595,11 @@
     ui.avviso = el("div", { class: "stima-avviso" });
     var esci = el("button", { class: "stima-esci", "aria-label": "Esci", text: "‹", onclick: cb.onEsci });
     ui.targa = !!t.guarda && !t.eliminazione;
-    s._contenuto.appendChild(el("div", { class: "stima-scena" + (ui.targa ? " stima-con-targa" : "") }, [
-      el("div", { class: "stima-barra" }, [esci, ui.titolo, ui.doppia, ui.tempo]), ui.barraT, ui.punti, ui.centro, ui.piede, ui.avviso]));
+    ui.G = grafica();   // (le proposte grafiche A/B/C: spente, «oggi» = com'era)
+    ui.scena = el("div", { class: "stima-scena" + (ui.targa ? " stima-con-targa" : "") + (ui.G ? " stima-g stima-g" + ui.G : "") }, [
+      el("div", { class: "stima-barra" }, [esci, ui.titolo, ui.doppia, ui.tempo]), ui.barraT, ui.punti, ui.centro, ui.piede, ui.avviso]);
+    if (ui.G) { ui.fondo = el("div", { class: "stima-fondi" }); ui.scena.insertBefore(ui.fondo, ui.scena.firstChild); }
+    s._contenuto.appendChild(ui.scena);
     t.mostra(s);
     // (5 dic 2026) se lo schermo cambia misura i nomi si rimisurano
     var alGiro = function () { if (ui.morto || !document.body.contains(s)) { window.removeEventListener("resize", alGiro); return; } adattaNomi(ui); if (ui.linea) adattaRighe(ui.linea); };
@@ -631,13 +635,14 @@
     if (conTempo && ui.kTempo !== kT) { ui.kTempo = kT; ui.durata = (vm.passo === "stima" ? T_STIMA : T_FICHE) * 1000; ui.fine = Date.now() + vm.resta * 1000; }
     if (!conTempo) { ui.fine = 0; ui.kTempo = null; }
     ui.tempo.style.visibility = conTempo ? "" : "hidden"; ui.barraT.style.visibility = conTempo ? "" : "hidden";
+    if (ui.G) tingi(ui, vm.passo === "ripresa" ? null : catDi(vm.q));
     chips(ui, vm, me);
     if (ui.guardo && !ui.targa && !ui.faccine) { ui.faccine = ui.t.faccine(); if (ui.faccine) ui.piede.parentNode.insertBefore(ui.faccine, ui.avviso); }
     if (ui.faccine) ui.faccine.style.display = ui.guardo ? "" : "none";
     // la vista: si rifà solo quando cambia il passo (o chi ha il telefono), poi si aggiornano i pezzi
     var k = vm.partita + "|" + vm.qi + "|" + vm.passo + "|" + (vm.rip || 0) + "|" + (cb.locale ? me : "") + "|" + (ui.guardo ? 1 : 0);
     if (k !== ui.vistaK) {
-      ui.vistaK = k; if (ui.vista && ui.vista.via) ui.vista.via(); ui.linea = null;
+      ui.vistaK = k; if (ui.vista && ui.vista.via) ui.vista.via(); ui.linea = null; if (ui.G) ui.scena.classList.remove("attesa3d");
       while (ui.centro.firstChild) ui.centro.removeChild(ui.centro.firstChild);
       while (ui.piede.firstChild) ui.piede.removeChild(ui.piede.firstChild);
       ui.piede.className = "stima-piede"; ui.centro.className = "stima-centro";   // (5 dic 2026: prima «bloccato» restava e dalla 2ª domanda le stime non si toccavano più)
@@ -663,14 +668,18 @@
       c.nodo.classList.toggle("io", p.id === me);
       c.nodo.classList.toggle("fatto", fatto);
     });
-    var kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|");
-    if (ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
+    if (ui.G) {   // (le proposte: da 5 in su due righe, tutti in vista; in 5 e 6 nome e punti affiancati, da 7 il nome sopra e i punti sotto: affiancati in 4 colonne i nomi lunghi si tagliavano)
+      var nP = vm.players.length, pc = Math.min(5, Math.ceil(nP / 2));
+      ui.punti.style.setProperty("--pc", pc); ui.punti.classList.toggle("riga1", nP > 4 && pc <= 3);
+    }
+    var lw = ui.punti.clientWidth, kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|") + "#" + lw + "#" + (ui.punti.style.getPropertyValue("--pc") || "");
+    if (lw && ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
   }
   // (5 dic 2026) il nome intero nei punteggi in alto: si rimpicciolisce prima di tagliarsi (prima «IL PAPPO…» già in 4)
   function adattaNomi(ui) {
     Object.keys(ui.chip).forEach(function (id) {
       var b = ui.chip[id].n; b.style.fontSize = "";
-      for (var f = 0.76; b.scrollWidth > b.clientWidth + 1 && f > 0.59; f -= 0.04) b.style.fontSize = f.toFixed(2) + "rem";
+      for (var f = 0.76, fMin = ui.G ? 0.44 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth + 1 && f > fMin; f -= dF) b.style.fontSize = f.toFixed(2) + "rem";
     });
   }
   // (5 dic 2026) i nomi sulle righe delle stime: si rimpiccioliscono prima di tagliarsi (prima «IL / PAPPO» in 3, «IL…» in 8)
@@ -684,12 +693,14 @@
       function stringi(f0, fMin) { for (var f = f0; corto() && f > fMin; f -= 0.04) s.style.fontSize = f.toFixed(2) + "rem"; }
       s.style.fontSize = ""; b.style.fontSize = ""; s.classList.remove("due");
       if (x.fi) {
-        var nf = x.fi.children.length, stretto = function () { return b.offsetWidth > rv.clientWidth; };
+        var nf = x.fi.children.length, fitta = L.box.classList.contains("fitta");
+        var stretto = function () { return fitta ? s.scrollWidth > s.clientWidth + 1 : b.offsetWidth > rv.clientWidth; };   // (nelle righe fitte: il nome che non ci sta)
         x.fi.classList.toggle("fitte", nf > 3 || (nf > 1 && stretto()));
         for (var fb = parseFloat(getComputedStyle(b).fontSize) / 16 - 0.04; stretto() && fb > 0.79; fb -= 0.04) b.style.fontSize = fb.toFixed(2) + "rem";
       }
       stringi(parseFloat(getComputedStyle(s).fontSize) / 16 - 0.04, 0.59);
-      if (corto()) { s.classList.add("due"); s.style.fontSize = ""; stringi(0.68, 0.55); }
+      if (corto() && !L.box.classList.contains("fitta")) { s.classList.add("due"); s.style.fontSize = ""; stringi(0.68, 0.55); }
+      else if (corto()) stringi(parseFloat(getComputedStyle(s).fontSize) / 16 - 0.03, 0.5);   // (nelle righe fitte niente seconda riga)
     });
   }
   function avviso(testo) {
@@ -698,6 +709,12 @@
   }
   function cartaDomanda(ui, vm, piccola) {
     var q = vm.q || {}, g = q.k === "g";
+    if (ui.G) {   // (le proposte) la categoria con la sua emoji 3D; nella C anche l'adesivo grande sull'angolo
+      var ca = catDi(q), et = ui.el("small", { class: "stima-dcat" }, [emo3d(ui.el, ca, "stima-dico"), ui.el("span", { text: g ? "Su di noi · vince chi va più vicino alla media" : ca.nome })]);
+      var figli = [et, ui.el("p", { text: q.d || "" })];
+      if (ui.G === "C") figli.unshift(emo3d(ui.el, ca, "stima-adesivo"));   // (prima di tutto: galleggia nell'angolo e il testo ci gira intorno)
+      return ui.el("div", { class: "stima-dom" + (g ? " gruppo" : "") + (piccola ? " piccola" : "") }, figli);
+    }
     return ui.el("div", { class: "stima-dom" + (g ? " gruppo" : "") + (piccola ? " piccola" : "") }, [
       ui.el("small", { text: g ? "👥 Su di noi · vince chi va più vicino alla media" : (CAT[q.c] || "🎯 Domanda") }),
       ui.el("p", { text: q.d || "" })]);
@@ -785,12 +802,13 @@
     var el = ui.el, g = vm.q && vm.q.k === "g";
     ui.centro.appendChild(cartaDomanda(ui, vm, false));
     if (ui.guardo || ui.aspetto) {
+      if (ui.G) ui.scena.classList.add("attesa3d");
       var conta = el("p", { class: "stima-sotto" });
-      ui.centro.appendChild(el("div", { class: "stima-attesa" }, [el("div", { class: "stima-big", text: "🤔" }), el("p", { text: g ? "Tutti mettono una percentuale…" : "Tutti pensano a un numero…" }), conta]));
+      ui.centro.appendChild(el("div", { class: "stima-attesa" }, [ui.G ? el("div", { class: "stima-big3d" }, [emo3d(el, catDi(vm.q), "stima-bigemo")]) : el("div", { class: "stima-big", text: "🤔" }), el("p", { text: g ? "Tutti mettono una percentuale…" : "Tutti pensano a un numero…" }), conta]));
       return { agg: function (v) { var n = v.players.filter(function (p) { return !p.via; }).length; conta.textContent = "✓ " + v.fattiS.length + " su " + n; } };
     }
     // (5 dic 2026) la colonna che si riempie col dito, sulla scala di questa domanda; sotto ‹ ✅ Fatto ›
-    var inp = creaColonna(el, scalaDi(vm.q), { u: g ? "" : (vm.q.u || "") });
+    var inp = creaColonna(el, scalaDi(vm.q), { u: g ? "" : (vm.q.u || ""), G: ui.G, ca: ui.G ? catDi(vm.q) : null });
     ui.centro.appendChild(inp.zona);
     var fatto = el("button", { class: "btn btn-primario stima-fatto", text: "✅ Fatto" });
     var stato = el("p", { class: "stima-stato" });
@@ -831,7 +849,7 @@
   var SVGNS = "http://www.w3.org/2000/svg";
   function creaLinea(ui, vm, me, tocca, S, dati) {
     var el = ui.el, tac = el("div", { class: "stima-tacche" });
-    var riempi = el("div", { class: "stima-riempi blu" }, [el("i", { class: "stima-bolle" })]), col = el("div", { class: "stima-col stretta" }, [riempi]);
+    var riempi = el("div", { class: "stima-riempi blu" + (ui.G === "B" || ui.G === "C" ? " oro" : "") }, [el("i", { class: "stima-bolle" })]), col = el("div", { class: "stima-col stretta" }, [riempi]);
     var svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("class", "stima-fili");
     var box = el("div", { class: "stima-linea stima-colstime" + (dati.length > 6 ? " tante" : "") }, [tac, col, svg]), righe = [];
     dati.forEach(function (s, i) {
@@ -865,8 +883,11 @@
         if (t.et) { var e = el("span", { class: "stima-et", text: etichetta(S, t.v) }); e.style.right = (W - colX + 18) + "px"; e.style.top = y.toFixed(1) + "px"; e.style.fontSize = fsE + "px"; tac.appendChild(e); L.ets.push({ n: e, y: y, via: false }); }
       });
       col.style.left = colX + "px"; col.style.width = colW + "px"; col.style.top = colT + "px"; col.style.height = colH + "px";
-      var n = righe.length, rowH = Math.max(28, Math.min(46, Math.floor(H / Math.max(1, n)) - 3));
-      var y0 = righe.map(function (r) { return L.y(r.s.v); }), ys = sistema(y0, rowH + 4, rowH / 2 + 1, H - rowH / 2 - 1);
+      // (6 dic 2026) se le righe da 28 px non ci stanno (in 9-10 sul telefono basso, col riquadro della risposta) diventano «fitte»: il
+      // numero e il nome sulla stessa riga, più basse, così non si coprono e il nome resta in vista
+      var n = righe.length, fitta = n > 1 && H < 32 * n - 4, rowH = fitta ? Math.max(16, Math.floor(H / n) - 2) : Math.max(28, Math.min(46, Math.floor(H / Math.max(1, n)) - 3));
+      if (box.classList.contains("fitta") !== fitta) { box.classList.toggle("fitta", fitta); if (L.dopoFitta) L.dopoFitta(); }
+      var y0 = righe.map(function (r) { return L.y(r.s.v); }), ys = sistema(y0, rowH + (fitta ? 2 : 4), rowH / 2 + 1, H - rowH / 2 - 1);
       righe.forEach(function (r, i) {
         r.y0 = y0[i];
         r.nodo.style.left = rowX + "px"; r.nodo.style.top = (ys[i] - rowH / 2).toFixed(1) + "px"; r.nodo.style.height = rowH + "px";
@@ -877,6 +898,7 @@
       if (L.dopo) L.dopo();
     }
     L.layout = layout;
+    L.dopoFitta = function () { setTimeout(function () { adattaRighe(L); }, 0); };
     try { L.ro = new ResizeObserver(function () { layout(); adattaRighe(L); }); L.ro.observe(box); } catch (e) { setTimeout(layout, 60); }
     return L;
   }
@@ -942,7 +964,7 @@
   function righePunti(ui, vm, me, es) {
     var el = ui.el, box = el("div", { class: "stima-esito" }), nome = function (id) { return nomiDi(vm, [id], me); }, righe = [];
     if (es.k === "v") {
-      righe.push(["🎯", "Risposta: " + fmtN(es.r) + (es.u ? " " + es.u : ""), ""]);
+      righe.push(["🎯", "Risposta: " + fmtN(es.r) + (es.u ? " " + es.u : ""), "", "risp"]);
       if (es.vinc.length) righe.push(["🏆", (es.vinc.length > 1 ? "Più vicini: " : "Più vicino: ") + es.vinc.map(nome).join(", "), "+" + fmtN(P_VICINO * (es.doppia ? 2 : 1))]);
       else righe.push(["🤷", "Nessuno ha dato un numero", ""]);
       if (es.centro.length) righe.push(["🎯", "Centro! " + es.centro.map(nome).join(", "), "+" + fmtN(P_CENTRO * (es.doppia ? 2 : 1))]);
@@ -951,11 +973,11 @@
         righe.push([d, "Fiche giuste: " + nome(id), "+" + fmtN(es.fichePt[id])]);
       });
     } else {
-      if (es.media != null) righe.push(["📊", "Media: " + String(es.media).replace(".", ",") + "%", ""]);
+      if (es.media != null) righe.push(["📊", "Media: " + String(es.media).replace(".", ",") + "%", "", "risp"]);
       es.ord.forEach(function (o) { if (o.pt) righe.push([["🥇", "🥈", "🥉"][o.pos - 1] || "", nome(o.id) + " · " + o.v + "%", "+" + fmtN(o.pt)]); });
       if (!es.ord.length) righe.push(["🤷", "Nessuno ha risposto", ""]);
     }
-    righe.forEach(function (r) { box.appendChild(el("div", { class: "stima-er" }, [typeof r[0] === "string" ? el("span", { text: r[0] }) : r[0], el("span", { class: "tx", text: r[1] }), el("b", { text: r[2] })])); });
+    righe.forEach(function (r) { box.appendChild(el("div", { class: "stima-er" + (r[3] ? " " + r[3] : "") }, [typeof r[0] === "string" ? el("span", { text: r[0] }) : r[0], el("span", { class: "tx", text: r[1] }), el("b", { text: r[2] })])); });
     if (es.x) box.appendChild(el("p", { class: "stima-sapevi" }, [el("b", { text: "💡 Lo sapevi? " }), document.createTextNode(es.x)]));
     return box;
   }
@@ -964,9 +986,9 @@
   // di più prima del tempo. Quando il numero si ferma arriva quello vero e lo spazio si allarga o si stringe piano.
   function segnaposto(ui, vm, es) {
     var el = ui.el, box = el("div", { class: "stima-esito velato finto" }), righe = [];
-    if (es.k === "v") righe = [["🎯", "Risposta: 0"], ["🏆", "Più vicino: —"]];
-    else { righe = [["📊", "Media: 0%"]]; var n = Math.min(3, (es.ord || []).length); for (var i = 0; i < Math.max(1, n); i++) righe.push(["🥇", "—"]); }
-    righe.forEach(function (r) { box.appendChild(el("div", { class: "stima-er" }, [el("span", { text: r[0] }), el("span", { class: "tx", text: r[1] }), el("b", { text: "+300" })])); });
+    if (es.k === "v") righe = [["🎯", "Risposta: 0", "risp"], ["🏆", "Più vicino: —"]];
+    else { righe = [["📊", "Media: 0%", "risp"]]; var n = Math.min(3, (es.ord || []).length); for (var i = 0; i < Math.max(1, n); i++) righe.push(["🥇", "—"]); }
+    righe.forEach(function (r) { box.appendChild(el("div", { class: "stima-er" + (r[2] ? " " + r[2] : "") }, [el("span", { text: r[0] }), el("span", { class: "tx", text: r[1] }), el("b", { text: "+300" })])); });
     if (es.x) box.appendChild(el("p", { class: "stima-sapevi" }, [el("b", { text: "💡 Lo sapevi? " }), document.createTextNode(es.x)]));
     return box;
   }
@@ -1081,7 +1103,9 @@
     var tac = el("div", { class: "stima-tacche" });
     var riempi = el("div", { class: "stima-riempi" }, [el("i", { class: "stima-bolle" })]), col = el("div", { class: "stima-col" }, [riempi]);
     var num = el("b", { class: "stima-num" }), un = el("small", { class: "stima-unita", text: opz.u || "" });
-    var grande = el("div", { class: "stima-grande" }, [num, un]), filo = el("i", { class: "stima-filo" });
+    var grande = el("div", { class: "stima-grande" + (opz.G ? " disp" : "") }, [num, un]), filo = el("i", { class: "stima-filo" });
+    if (opz.G === "B" && opz.ca) riempi.appendChild(emo3d(el, opz.ca, "stima-boa"));   // (la proposta B: l'emoji della categoria galleggia sul pieno)
+    var PAD = opz.G ? { w: 34, t: 7 } : { w: 0, t: 0 };   // (le proposte: il numero sta dentro un display, che ha il suo bordo)
     var lente = el("div", { class: "stima-lente", text: "🔍 Precisione" });
     var aiuto = el("div", { class: "stima-aiuto" }, [el("b", { text: "👆 Trascina su e giù" }), el("span", { text: PCT ? "e riempi la colonna" : "e riempi la colonna · fermati un attimo per la precisione" })]);
     var zona = el("div", { class: "stima-zona stima-colzona" }, [tac, col, filo, grande, lente, aiuto]);
@@ -1112,7 +1136,7 @@
       var y = ySu(I.val), ny = tra(G.top + G.fs * 0.5, y, G.bot - G.fs * 0.5 - G.unH);
       riempi.style.transform = "translateY(" + (y - G.colT).toFixed(1) + "px)";
       filo.style.transform = "translateY(" + y.toFixed(1) + "px)";
-      grande.style.transform = "translateY(" + (ny - G.fs * 0.55).toFixed(1) + "px)";
+      grande.style.transform = "translateY(" + (ny - G.fs * 0.55 - PAD.t).toFixed(1) + "px)";
     }
     function misura() {
       var r = zona.getBoundingClientRect(); if (!r.width || !r.height) return false;
@@ -1126,7 +1150,7 @@
       var numX = colX + colW + 22, avail = Math.max(40, W - numX - 4);
       // il numero grande: la stessa misura per tutta la domanda (ci sta il numero più lungo della scala)
       var prima = num.innerHTML; num.style.fontSize = "64px"; num.textContent = largo;
-      var wl = num.scrollWidth || 1, fs = tra(20, 64 * avail / wl, 68);
+      var wl = num.scrollWidth || 1, fs = tra(20, 64 * (avail - PAD.w) / wl, 68);
       num.style.fontSize = fs.toFixed(1) + "px"; num.innerHTML = prima;
       grande.style.left = numX + "px"; grande.style.width = avail + "px";
       var unH = un.textContent ? un.offsetHeight + 6 : 0;
@@ -1230,19 +1254,24 @@
   // medaglie per POSTO (come il core): 1° oro, 2° argento, 3° bronzo, poi «4°»; a pari merito lo stesso posto
   function medaglie(posti) { return posti.map(function (p) { return ["🥇", "🥈", "🥉"][p - 1] || p + "°"; }); }
   function finale(t, vm, cb) {
-    var s = t.schermata({ icona: "🏆", titolo: "Classifica finale" });
+    stile(); var s = t.schermata({ icona: "🏆", titolo: "Classifica finale" });
     var targa = !!t.guarda && !t.eliminazione, cl = vm.classifica || [], fac = targa ? null : t.faccine();
     s.classList.add("stima-fine");
     if (targa) s.classList.add("stima-fine-targa");
-    var fitta = cl.length > 6 || cl.length * 71 + 300 + (fac ? 56 : 0) > (window.innerHeight || 640);
+    (vm.players || []).forEach(function (p) { if (p.omino) OMINI[p.id] = p.omino; });   // (i gettoni del podio: anche per chi è arrivato dopo la saletta)
+    var G = grafica(), conPodio = !!G && cl.length >= 2;   // (le proposte A/B/C: i primi tre sul podio, gli altri sotto)
+    if (G) { s.classList.add("stima-gfin", "stima-gfin" + G); s.style.background = fondoDi(G, null); }
+    if (conPodio) s._contenuto.appendChild(podio(t, vm, cb, cl));
+    var fitta = conPodio ? cl.length > 6 : cl.length > 6 || cl.length * 71 + 300 + (fac ? 56 : 0) > (window.innerHeight || 640);
     var ol = t.el("ol", { class: "classifica" + (fitta ? " fitta" : "") }), med = medaglie(cl.map(function (r) { return r.pos; }));
     cl.forEach(function (r, i) {
+      if (conPodio && i < 3) return;
       ol.appendChild(t.el("li", { class: r.pos === 1 ? "vincitore" : "" }, [
         t.el("span", { class: "pos", text: med[i] }),
         t.el("span", { class: "nome", text: r.id === cb.myId ? r.nome + " (tu)" : r.nome }),
         t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
     });
-    s._contenuto.appendChild(ol);
+    if (ol.firstChild) s._contenuto.appendChild(ol);
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
     if (!cl.some(function (r) { return r.id === cb.myId; })) s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:10px", text: "Questa partita l'hai guardata." }));
     if (!t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) {
@@ -1272,6 +1301,238 @@
     s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "Ok", onclick: t.esci }));
     t.mostra(s);
   }
+  // =========================================================
+  //  🎨 LE PROPOSTE GRAFICHE A/B/C (6 dic 2026, la notte; il Cervello: «meno buie e più nostre», col Quiz grafica C come
+  //  riferimento: scena tinta dal colore, emoji grande, tasti in rilievo, display d'oro dei numeri). Dal 6 dic 2026 la B è ACCESA per tutti:
+  //  GRAFICA = "oggi" è com'era; per le foto window.__stimaGrafica = "A" | "B" | "C" (letta anche dalla pagina che contiene i
+  //  telefoni finti). Foto, fogli e LEGGIMI: D:/SG-stima-grafica-prove.
+  //   A «Gemello del Quiz»: la scena prende il colore della categoria con la sua emoji 3D grande e leggera di lato, la domanda col
+  //     bordo del colore, punteggi, tasti e stime in rilievo, il numero in un display d'oro (come il 500 del Quiz).
+  //   B «La colonna a colori»: la colonna si riempie col colore della categoria e la sua emoji 3D galleggia sul pieno; il numero
+  //     su un tabellone a led d'oro; la risposta vera sale d'oro. Dietro, uno sfondo fermo di Gemini (carte/stima/fondo.webp, che
+  //     il gioco colora con la categoria; finché non c'è, solo il colore).
+  //   C «Carta e colori»: il più luminoso: la scena è il colore pieno della categoria, domanda, punteggi e stime su cartoncini
+  //     crema con le scritte scure, l'emoji come un bollino, ombre da gioco in scatola, il numero su un cartellino d'oro.
+  //  In tutte e tre: chi aspetta vede l'emoji della categoria grande, la risposta è un display d'oro, la classifica un podio.
+  // =========================================================
+  var GRAFICA = "B";   // (6 dic 2026: il proprietario ha scelto la B «La colonna a colori»; "oggi" = com'era)
+  function grafica() {
+    var g = null;
+    try { g = window.__stimaGrafica || (window.parent && window.parent !== window ? window.parent.__stimaGrafica : null); } catch (e) {}
+    g = g || GRAFICA;
+    return /^[ABC]$/.test(g) ? g : null;
+  }
+  // le categorie: nome, emoji 3D (carte/emoji-grandi), emoji, colore (12 colori lontani tra loro)
+  var CATG = {
+    cibo: ["Cibo", "1f35d", "🍝", "#ff7a2f"], record: ["Record", "1f3c6", "🏆", "#e6b422"], natura: ["Natura", "1f981", "🦁", "#7cbf3a"],
+    sport: ["Sport", "26bd", "⚽", "#22b35a"], scienza: ["Scienza", "1f52c", "🔬", "#1fb59a"], gruppo: ["Su di noi", "1f4ca", "📊", "#3fc7f0"],
+    italia: ["Italia", "1f3db", "🏛️", "#3a6bff"], spazio: ["Spazio", "1f680", "🚀", "#7a5be0"], arte: ["Arte", "1f3a8", "🎨", "#c04bd6"],
+    spettacolo: ["Spettacolo", "1f3ac", "🎬", "#ff5fa2"], corpo: ["Corpo umano", "1fac0", "🫀", "#e8434a"], storia: ["Storia", "1f4dc", "📜", "#b07a4a"]
+  };
+  function catDi(q) {
+    if (!q) return null;
+    var k = q.k === "g" ? "gruppo" : q.c, c = CATG[k];
+    return c ? { id: k, nome: c[0], f: c[1], ch: c[2], colore: c[3] } : { id: "?", nome: "Domanda", f: "1f3af", ch: "🎯", colore: "#7a5be0" };
+  }
+  // un'emoji 3D (carte/emoji-grandi); se l'immagine non arriva, l'emoji del telefono
+  function emo3d(el, ca, cls) {
+    var im = el("img", { class: cls, alt: "", draggable: "false" });
+    im.onerror = function () { var s = el("span", { class: cls + " stima-emo", text: ca.ch }); if (im.parentNode) im.parentNode.replaceChild(s, im); };
+    im.src = "carte/emoji-grandi/" + ca.f + ".webp";
+    return im;
+  }
+  // i colori (come Il Quiz: niente color-mix, i telefoni vecchi non lo conoscono; il fondo dietro le scritte bianche resta sotto la
+  // luminanza 0,18, così si leggono almeno 4,5:1)
+  var NOTTE = [17, 20, 46], COL = {}, NEUTRO = "#7a5be0";
+  function rgbDi(h) { h = String(h || NEUTRO).replace("#", ""); var n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function aLin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function daLin(x) { x = x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(x * 255))); }
+  function lumDi(c) { return 0.2126 * aLin(c[0]) + 0.7152 * aLin(c[1]) + 0.0722 * aLin(c[2]); }
+  function aLum(c, L) { var l = lumDi(c) || 0.001; return c.map(function (x) { return daLin(aLin(x) * L / l); }); }
+  function mescolaC(a, b, t) { return a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }); }
+  function rgbaC(c, a) { return a == null ? "rgb(" + c.join(",") + ")" : "rgba(" + c.join(",") + "," + a + ")"; }
+  function colori(hex) {
+    if (COL[hex]) return COL[hex];
+    var c = rgbDi(hex), tx = c, l = lumDi(c), i;
+    for (i = 0; i < 20 && lumDi(tx) < 0.5; i++) tx = mescolaC(tx, [255, 255, 255], 0.12);   // (il nome sul fondo scuro: schiarito finché si legge)
+    var sc = c; for (i = 0; i < 20 && lumDi(sc) > 0.09; i++) sc = mescolaC(sc, [20, 12, 40], 0.1);   // (la tinta scura per le scritte sul crema)
+    return (COL[hex] = { c: c, tx: tx, sc: sc,
+      s1: aLum(c, Math.min(0.125, 0.045 + 0.1 * Math.pow(l, 0.75))), s2: aLum(mescolaC(NOTTE, c, 0.5), Math.min(0.045, 0.018 + 0.03 * Math.pow(l, 0.75))),
+      v1: aLum(c, 0.105), v2: aLum(c, 0.165), v0: aLum(mescolaC(c, [20, 12, 40], 0.35), 0.06), f0: aLum(c, 0.03) });
+  }
+  var FONDO_A0 = "radial-gradient(110% 55% at 88% 4%,rgba(122,91,224,.34),rgba(122,91,224,0) 70%),radial-gradient(90% 45% at 0% 104%,rgba(224,34,90,.2),rgba(224,34,90,0) 72%),linear-gradient(180deg,#1c1942 0%,#11142e 78%)";
+  function fondoDi(G, hex) {
+    if (G === "A" && !hex) return FONDO_A0;
+    var k = colori(hex || NEUTRO);
+    if (G === "A") return "radial-gradient(110% 55% at 88% 4%," + rgbaC(k.s1, 0.95) + "," + rgbaC(k.s1, 0) + " 70%),radial-gradient(90% 45% at 0% 104%," + rgbaC(k.s1, 0.4) + "," + rgbaC(k.s1, 0) + " 72%),linear-gradient(180deg," + rgbaC(k.s2) + " 0%,#11142e 78%)";
+    if (G === "B") return "radial-gradient(80% 45% at 30% 62%," + rgbaC(k.v1, 0.9) + "," + rgbaC(k.v1, 0) + " 72%),radial-gradient(110% 50% at 90% 0%," + rgbaC(k.s1) + "," + rgbaC(k.s1, 0) + " 70%),linear-gradient(180deg," + rgbaC(k.s1) + " 0%," + rgbaC(k.s2) + " 100%)";
+    return "radial-gradient(120% 60% at 50% 0%," + rgbaC(k.v2) + "," + rgbaC(k.v2, 0) + " 75%),linear-gradient(180deg," + rgbaC(k.v1) + " 0%," + rgbaC(k.v1) + " 55%," + rgbaC(k.v0) + " 100%)";
+  }
+  // B: lo sfondo fermo di Gemini (testo per Gemini: D:/SG-stima-grafica-prove/gemini-fondo.md); finché non c'è, solo il colore
+  var FONDO_IMG = null;
+  function fondoImg(fn) {
+    if (FONDO_IMG !== null) return fn(FONDO_IMG);
+    var im = new Image();
+    im.onload = function () { FONDO_IMG = "url(carte/stima/fondo.webp)"; fn(FONDO_IMG); };
+    im.onerror = function () { FONDO_IMG = ""; fn(""); };
+    im.src = "carte/stima/fondo.webp";
+  }
+  function varsCat(n, hex) {
+    var k = colori(hex || NEUTRO);
+    [["--sc", rgbaC(k.c)], ["--stx", rgbaC(k.tx)], ["--ssc", rgbaC(k.sc)], ["--sa", rgbaC(k.c, 0.34)], ["--sb", rgbaC(k.c, 0.72)], ["--sg", rgbaC(k.c, 0.45)],
+      ["--sf0", rgbaC(k.f0)], ["--sf2", rgbaC(k.tx)]].forEach(function (x) { n.style.setProperty(x[0], x[1]); });
+  }
+  // la scena della categoria: un fondo nuovo sale sopra il vecchio (0,6 s, solo opacity), mai un lampo
+  function tingi(ui, ca) {
+    var k = ca ? ca.id : "";
+    if (ui.tinta === k) return;
+    var primo = ui.tinta == null; ui.tinta = k;
+    varsCat(ui.scena, ca && ca.colore);
+    var L = ui.el("div", { class: "stima-fl" + (primo ? " su" : "") });
+    L.style.background = fondoDi(ui.G, ca && ca.colore);
+    if (ui.G === "B") fondoImg(function (u) { if (!u) return; var im = ui.el("div", { class: "stima-fimg" }); im.style.backgroundImage = u; L.appendChild(im); });
+    if (ui.G === "A" && ca) L.appendChild(emo3d(ui.el, ca, "stima-wm"));
+    ui.fondo.appendChild(L);
+    if (!primo) { void L.offsetWidth; L.classList.add("su"); }
+    setTimeout(function () { while (ui.fondo.firstChild && ui.fondo.firstChild !== L) ui.fondo.removeChild(ui.fondo.firstChild); }, primo ? 0 : 700);
+  }
+  // 🏆 il podio della classifica finale (online): 2° · 1° · 3°, i gettoni il più grandi possibile nello spazio che c'è
+  var OMINI = {}, FIGG = {};
+  function gettone(id) {
+    var cfg = OMINI[id]; if (!cfg || !window.SGOmino) return "";
+    var kk = id + "|" + JSON.stringify(cfg);
+    if (FIGG[kk] == null) { try { FIGG[kk] = SGOmino.svg(cfg, { quadrato: true }) || ""; } catch (e) { FIGG[kk] = ""; } }
+    return FIGG[kk];
+  }
+  function podio(t, vm, cb, cl) {
+    var el = t.el, box = el("div", { class: "stima-podio" });
+    [1, 0, 2].forEach(function (i) {
+      var r = cl[i]; if (!r) return;
+      var p = null; (vm.players || []).forEach(function (x) { if (x.id === r.id) p = x; });
+      var pos = Math.max(1, Math.min(3, r.pos || i + 1)), tu = r.id === cb.myId, svg = gettone(r.id), fig = el("div", { class: "stima-ppf" });
+      if (svg) fig.innerHTML = svg;
+      else { fig.classList.add("disco"); fig.style.setProperty("--c", (p && p.col) || "#b39bff"); fig.textContent = String(r.nome || "?").trim().charAt(0).toUpperCase(); }
+      box.appendChild(el("div", { class: "stima-pp p" + pos + (tu ? " tu" : "") }, [
+        el("div", { class: "stima-ppc", text: pos === 1 ? "👑" : "" }), fig,
+        el("div", { class: "stima-ppn", text: tu ? r.nome + " (tu)" : r.nome }),
+        el("div", { class: "stima-ppg" }, [el("span", { class: "stima-ppm", text: ["🥇", "🥈", "🥉"][pos - 1] }), el("b", { text: fmtN(r.punti) }), el("small", { text: "punti" })])
+      ]));
+    });
+    function misura() {
+      if (!document.body.contains(box)) return;
+      var h = box.clientHeight, w = box.clientWidth; if (!h || !w) return;
+      var f = Math.max(40, Math.min(w / 3 * 0.66, (h - 54 - Math.max(112, h * 0.4)) / 1.36, 128));   // (corona, gettone, nome su due righe e il gradino più alto: ci stanno sempre)
+      box.style.setProperty("--pf", Math.floor(f) + "px"); box.style.setProperty("--ph", Math.floor(h) + "px");
+    }
+    if (window.ResizeObserver) new ResizeObserver(misura).observe(box); else window.addEventListener("resize", misura);
+    setTimeout(misura, 0);
+    return box;
+  }
+  function cssProposte() {
+    var cartone = "#1f1b33", crema = "#fff6e8";
+    var rilievo = "inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.3)";
+    var display = "background:linear-gradient(180deg,#0b0620,#1a0f3c);border:2px solid rgba(255,194,71,.65);box-shadow:inset 0 0 14px rgba(0,0,0,.7),0 0 16px rgba(255,194,71,.22),0 4px 0 rgba(0,0,0,.4)";
+    var oro = "color:#ffc247;text-shadow:0 0 12px rgba(255,190,60,.8),0 2px 0 #5a3500";
+    return [
+      // — in comune: il fondo in un livello suo, la categoria sopra la domanda, l'emoji grande di chi aspetta, il display, il podio
+      ".stima-scena.stima-g{isolation:isolate;color:#f4f5fb}",
+      ".stima-fondi{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#11142e}",
+      ".stima-fl{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}.stima-fl.su{opacity:1}",
+      ".stima-fimg{position:absolute;inset:0;background-position:center bottom;background-size:cover;background-repeat:no-repeat;mix-blend-mode:luminosity;opacity:.5}",
+      ".stima-wm{position:absolute;right:-48px;top:42%;width:230px;height:230px;opacity:.17;transform:rotate(-12deg);object-fit:contain;font-size:180px;line-height:230px;text-align:center}",
+      ".stima-emo{display:inline-block;line-height:1}",
+      ".stima-g .stima-dom small.stima-dcat{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.8rem;color:var(--stx,#fff);transition:color .6s}",
+      ".stima-g .stima-dcat span{min-width:0}.stima-dico{width:22px;height:22px;object-fit:contain;flex:none;font-size:18px}",
+      ".stima-big3d{width:min(40vw,150px);height:min(40vw,150px);animation:stimaGalla 3.2s ease-in-out infinite}",
+      ".stima-bigemo{display:block;width:100%;height:100%;object-fit:contain;font-size:min(30vw,116px);line-height:min(40vw,150px);text-align:center}",
+      "@keyframes stimaGalla{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(5deg)}}",
+      ".stima-g .stima-attesa p{text-shadow:0 1px 3px rgba(0,0,0,.4)}.stima-g.attesa3d .stima-wm{opacity:0}",   // (chi aspetta ha già l'emoji grande in mezzo)
+      ".stima-g .stima-et{color:#e6e8f5}.stima-g .stima-guida{color:#dfe2f3}",
+      ".stima-g .stima-grande.disp{box-sizing:border-box;padding:6px 15px 8px;border-radius:18px;text-align:center}",
+      ".stima-g .stima-grande.disp .stima-unita{margin-top:3px;font-size:.84rem}",
+      ".stima-g .stima-fatto{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 5px 0 #6e0a2a,0 9px 16px rgba(0,0,0,.3)!important;transition:transform .1s}",
+      ".stima-g .stima-fatto:active{transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25),0 2px 0 #6e0a2a!important}",
+      ".stima-g .stima-fr.giu{transform:translateY(3px)}",
+      ".stima-g .stima-er.risp{align-self:center;justify-content:center;gap:6px;margin:1px 0 4px;padding:4px 16px;border-radius:999px}",
+      ".stima-g .stima-er.risp .tx{flex:none;font-size:1.12rem;font-weight:900}.stima-g .stima-er.risp b{display:none}",
+      ".stima-g .stima-segno.fermo .stima-pill{background:linear-gradient(180deg,#ffe08a,#ffc247);color:#2a1600;text-shadow:none;border-color:#fff3c4}",
+      ".stima-riempi.blu.oro{background:linear-gradient(0deg,#a8700a 0%,#ffb020 55%,#ffe08a 100%);box-shadow:0 0 30px rgba(255,194,71,.55)}.stima-riempi.blu.oro::after{box-shadow:0 0 14px 5px rgba(255,220,130,.9)}",
+      ".schermata.stima-gfin>.contenuto{display:flex;flex-direction:column;min-height:0}",
+      ".stima-podio{flex:none;height:clamp(200px,44vh,330px);display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-top:4px;margin-bottom:10px}",
+      ".stima-pp{flex:1 1 0;min-width:0;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px}",
+      ".stima-ppc{font-size:calc(var(--pf,80px) * .32);line-height:1;height:calc(var(--pf,80px) * .34)}",
+      ".stima-ppf{width:var(--pf,80px);height:var(--pf,80px)}.stima-ppf svg{width:100%;height:100%;display:block}",
+      ".stima-pp.p2 .stima-ppf,.stima-pp.p3 .stima-ppf{width:calc(var(--pf,80px) * .82);height:calc(var(--pf,80px) * .82)}",
+      ".stima-ppf.disco{border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--pf,80px) * .42);color:#1f1b33;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 0 0 3px rgba(255,255,255,.85)}",
+      ".stima-ppn{font-weight:900;font-size:clamp(.84rem,4.2vw,1.05rem);max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}.stima-pp.tu .stima-ppn{color:#ff8fae}",
+      ".stima-ppg{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:7px;border-radius:14px 14px 0 0;overflow:hidden}",
+      ".stima-pp.p1 .stima-ppg{height:max(112px,calc(var(--ph,300px) * .4))}.stima-pp.p2 .stima-ppg{height:max(96px,calc(var(--ph,300px) * .3))}.stima-pp.p3 .stima-ppg{height:max(82px,calc(var(--ph,300px) * .25))}",
+      ".stima-ppm{font-size:1.2rem;line-height:1.1}.stima-ppg b{font-size:clamp(1.2rem,6.5vw,1.8rem);font-weight:900;line-height:1}.stima-ppg small{font-size:.68rem;font-weight:800;opacity:.75}",
+      // — A e B: vetro scuro in rilievo, il bordo del colore della categoria, l'oro nei numeri
+      ".stima-gA .stima-esci,.stima-gB .stima-esci{background:rgba(6,7,18,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}",
+      ".stima-gA .stima-chip,.stima-gB .stima-chip{background:rgba(6,7,18,.5);border:1.5px solid var(--sb,rgba(255,255,255,.18));border-left:4px solid var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:border-color .6s}",
+      ".stima-gA .stima-chip i,.stima-gB .stima-chip i{color:#ffc247}.stima-gA .stima-chip.io,.stima-gB .stima-chip.io{border-color:rgba(255,194,71,.85);border-left-color:var(--c)}",
+      ".stima-gA .stima-chip.fatto,.stima-gB .stima-chip.fatto{background:rgba(62,224,168,.14)}",
+      ".stima-gA .stima-dom{background:linear-gradient(180deg,rgba(6,7,18,.5),rgba(6,7,18,.64));border:2px solid var(--sc,#e0225a);border-radius:18px;box-shadow:0 0 14px var(--sg,rgba(224,34,90,.32)),inset 0 1px 0 rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.35);transition:border-color .6s,box-shadow .6s}",
+      ".stima-gA .stima-dom p{text-align:center}.stima-gA .stima-dom small.stima-dcat{justify-content:center}",
+      ".stima-gB .stima-dom{background:linear-gradient(180deg,rgba(6,7,18,.44),rgba(6,7,18,.6));border:0;border-top:5px solid var(--sc,#e0225a);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.35)}",
+      ".stima-gA .stima-col{border:2px solid var(--sb);background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),rgba(6,7,18,.35)}",
+      ".stima-gB .stima-col{border:2.5px solid rgba(240,242,255,.86);background:rgba(6,7,18,.42);box-shadow:0 0 0 3px rgba(6,7,18,.5),inset 0 0 24px rgba(0,0,0,.6)}",   // (il bordo chiaro: la colonna si stacca sempre dal fondo, anche quando ha il suo stesso colore, come l'Italia blu sul blu)
+      ".stima-gB .stima-colzona .stima-riempi{background:linear-gradient(0deg,var(--sf0) 0%,var(--sc) 52%,var(--sf2) 100%);box-shadow:0 0 30px var(--sg)}",
+      ".stima-gB .stima-colzona .stima-riempi::after{opacity:.6}",
+      ".stima-boa{position:absolute;left:50%;top:0;width:54px;height:54px;margin:-36px 0 0 -27px;object-fit:contain;z-index:2;font-size:44px;line-height:54px;text-align:center;animation:stimaBoa 2.6s ease-in-out infinite}",
+      "@keyframes stimaBoa{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-4px) rotate(9deg)}}",
+      ".stima-gA .stima-grande.disp{" + display + "}",
+      ".stima-gB .stima-grande.disp{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(180deg,#07060f,#160c28);border:2px solid #c9962b;border-radius:10px;box-shadow:inset 0 0 16px rgba(0,0,0,.8),0 0 18px rgba(255,194,71,.25),0 4px 0 rgba(0,0,0,.45)}",
+      ".stima-gA .stima-num,.stima-gB .stima-num{" + oro + "}.stima-gA .stima-num .c,.stima-gB .stima-num .c{color:#ff6d97;text-shadow:0 0 12px rgba(255,79,134,.7)}",
+      ".stima-gB .stima-num{letter-spacing:.03em}.stima-gA .stima-unita,.stima-gB .stima-unita{color:#cdd1e6}",
+      ".stima-gA .stima-fr,.stima-gB .stima-fr{border:0;background:linear-gradient(180deg,#2f3354,#1a1c33);box-shadow:" + rilievo + "}",
+      ".stima-gA .stima-riga,.stima-gB .stima-riga{border:0;border-left:5px solid var(--sc,#e0225a);background:linear-gradient(90deg,var(--sa),rgba(43,46,76,0) 55%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a,0 7px 12px rgba(0,0,0,.28)}",
+      ".stima-gA .stima-riga.mia,.stima-gB .stima-riga.mia{box-shadow:0 0 0 2px rgba(255,109,151,.75),inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a}",
+      ".stima-gA .stima-riga.scelta,.stima-gB .stima-riga.scelta,.stima-gA .stima-riga.vicina,.stima-gB .stima-riga.vicina{border-left-color:#ffc247;background:linear-gradient(180deg,#6e5414,#47340a);box-shadow:0 0 0 2px #ffc247,inset 0 1.5px 0 rgba(255,255,255,.3),0 4px 0 #241a03}",
+      ".stima-gA .stima-riga.vinta,.stima-gB .stima-riga.vinta{border-left-color:#ffc247;background:linear-gradient(180deg,#8a6a12,#523c08);box-shadow:0 0 0 2.5px #ffc247,0 0 18px rgba(255,194,71,.45),inset 0 1.5px 0 rgba(255,255,255,.3),0 4px 0 #241a03}",
+      ".stima-gA .stima-pill,.stima-gB .stima-pill{background:linear-gradient(180deg,#0b0620,#1a0f3c);border:1.5px solid rgba(255,194,71,.8);color:#ffc247;box-shadow:0 0 12px rgba(255,194,71,.35);text-shadow:0 0 8px rgba(255,190,60,.6)}",
+      ".stima-gA .stima-esito,.stima-gB .stima-esito{background:linear-gradient(180deg,#2b2e4c,#1a1c33);border:1.5px solid var(--sb);border-radius:16px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 5px 0 #0b0c1a}",
+      ".stima-gA .stima-er.risp,.stima-gB .stima-er.risp{" + display + "}.stima-gA .stima-er.risp .tx,.stima-gB .stima-er.risp .tx{" + oro + "}",
+      ".stima-gfinA .stima-ppg,.stima-gfinB .stima-ppg{background:linear-gradient(180deg,#2b2e4c,#1a1c33);border-top:5px solid #d98a4e;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22)}",
+      ".stima-gfinA .p2 .stima-ppg,.stima-gfinB .p2 .stima-ppg{border-top-color:#c9d1e6}.stima-gfinA .p1 .stima-ppg,.stima-gfinB .p1 .stima-ppg{border-top-color:#ffc247;box-shadow:0 0 24px rgba(255,194,71,.3),inset 0 1.5px 0 rgba(255,255,255,.22)}",
+      ".stima-gfinA .p1 .stima-ppg b,.stima-gfinB .p1 .stima-ppg b{" + oro + "}",
+      // — C: carta e colori (cartoncini crema, scritte scure, bordo scuro, ombre da gioco in scatola)
+      ".stima-gC .stima-tit,.stima-gC .stima-attesa p,.stima-gC .stima-conto,.stima-gC .stima-stato{text-shadow:0 1px 2px rgba(0,0,0,.45)}",
+      ".stima-gC .stima-esci{background:" + crema + ";color:" + cartone + ";border:2px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-tempo{background:" + crema + ";color:" + cartone + ";border:2px solid " + cartone + "}.stima-gC .stima-tempo.poco{color:#c8174f}",
+      ".stima-gC .stima-barrat{background:rgba(0,0,0,.22)}",
+      ".stima-gC .stima-chip{background:" + crema + ";color:" + cartone + ";border:2px solid " + cartone + ";border-left:5px solid var(--c);box-shadow:0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-chip i{color:#5b4a2a}.stima-gC .stima-chip em{color:#0f8a50}.stima-gC .stima-chip.io{background:#ffe7a0;border-left-color:var(--c)}",
+      ".stima-gC .stima-dom{position:relative;background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-dom small.stima-dcat{color:var(--ssc,#3a2a6a)}",
+      ".stima-adesivo{float:right;position:relative;margin:-16px -15px 2px 8px;width:58px;height:58px;box-sizing:border-box;padding:6px;border-radius:50%;background:#fff;border:3px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.28);transform:rotate(10deg);object-fit:contain;font-size:36px;line-height:42px;text-align:center}",
+      ".stima-gC .stima-dom.piccola .stima-adesivo{width:46px;height:46px;padding:5px;margin:-12px -12px 0 6px;font-size:28px;line-height:30px}",
+      ".stima-gC .stima-col{background:rgba(255,255,255,.2);border:3px solid " + crema + ";box-shadow:inset 0 0 18px rgba(0,0,0,.25),0 5px 0 rgba(0,0,0,.25)}",
+      ".stima-gC .stima-tk{background:rgba(255,255,255,.75)}.stima-gC .stima-tk.picc{background:rgba(255,255,255,.42)}.stima-gC .stima-et{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}",
+      ".stima-gC .stima-aiuto,.stima-gC .stima-guida{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}",
+      ".stima-gC .stima-grande.disp{background:linear-gradient(180deg,#ffe08a,#ffc247 55%,#f0a21c);border:3px solid " + cartone + ";box-shadow:0 5px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.55)}",
+      ".stima-gC .stima-num{color:#2a1600;text-shadow:0 1px 0 rgba(255,255,255,.45)}.stima-gC .stima-num .c{color:#c8174f;text-shadow:none}.stima-gC .stima-unita{color:#5a3a00}",
+      ".stima-gC .stima-fr{background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";box-shadow:0 5px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-fatto{border:3px solid " + cartone + "!important;box-shadow:0 5px 0 rgba(0,0,0,.32)!important}",
+      ".stima-gC .stima-riga{background:" + crema + ";color:" + cartone + ";border:2px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-rv small{color:#5b5570}.stima-gC .stima-q{background:" + cartone + ";color:#ffd24a}",
+      ".stima-gC .stima-riga.mia{border-color:#c8174f;box-shadow:0 0 0 2px #c8174f,0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-riga.scelta,.stima-gC .stima-riga.vicina{background:#ffe7a0;box-shadow:0 0 0 3px #ffc247,0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-riga.vinta{background:#ffd24a;border-color:" + cartone + ";box-shadow:0 0 0 3px #fff6c4,0 0 18px rgba(255,224,120,.6),0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-punto{box-shadow:0 0 0 3px " + cartone + "}.stima-gC .stima-punto.preso{box-shadow:0 0 0 3px " + cartone + ",0 0 12px 3px var(--c)}",
+      ".stima-gC .stima-pill{background:" + crema + ";border:2px solid " + cartone + ";color:" + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-esito{background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.3)}",
+      ".stima-gC .stima-er b{color:#0f8a50}.stima-gC .stima-sapevi{color:#4a4360}.stima-gC .stima-sapevi b{color:#a8640a}",
+      ".stima-gC .stima-er.risp{background:linear-gradient(180deg,#ffe08a,#ffc247);border:2px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.25)}.stima-gC .stima-er.risp .tx{color:#2a1600}",
+      ".stima-gfinC .stima-ppg{background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-bottom:0}.stima-gfinC .p1 .stima-ppg{background:#ffd24a}",
+      ".stima-gfinC .stima-ppn{text-shadow:0 1px 2px rgba(0,0,0,.45)}.stima-gfinC .stima-pp.tu .stima-ppn{color:#ffe08a}",
+      ".stima-gC .stima-dico{display:none}",
+      ".stima-g .stima-punti.riga1 .stima-chip{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:5px;padding:4px 7px}.stima-g .stima-punti.riga1 .stima-chip b{grid-column:1;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip i{grid-column:2;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip em{display:none}.stima-gC .stima-chip.fatto{background:#d3f4e2}",
+      ".stima-g .stima-punti.molti{display:grid;grid-template-columns:repeat(var(--pc,3),minmax(0,1fr));overflow:visible;padding-bottom:3px}.stima-g .stima-punti.molti .stima-chip{max-width:none;min-width:0;padding:3px 4px 3px 5px}"   // (nella C c'è già il bollino grande)
+    ].join("");
+  }
+
   var cssFatto = false;
   function stile() {
     if (cssFatto) return; cssFatto = true;
@@ -1335,6 +1596,9 @@
       ".stima-punto.preso{transform:scale(1.25);box-shadow:0 0 0 3px #0d1020,0 0 12px 3px var(--c)}",
       ".stima-colstime .stima-rv{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}.stima-colstime .stima-rv b{font-size:1.02rem;line-height:1.05}.stima-colstime .stima-rv small{display:block;white-space:nowrap;font-size:.78rem;line-height:1.12;max-width:100%}",
       ".stima-colstime .stima-rv small.due{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.stima-linea.tante.stima-colstime .stima-rv b{font-size:.9rem}.stima-linea.tante.stima-colstime .stima-rv small{font-size:.68rem}",
+      ".stima-linea.stima-colstime.fitta .stima-riga{gap:5px;padding:0 6px;border-radius:7px}.stima-linea.stima-colstime.fitta .stima-rv{flex-direction:row;align-items:baseline;gap:6px}",
+      ".stima-linea.stima-colstime.fitta .stima-rv b{flex:none;font-size:.84rem;line-height:1}.stima-linea.stima-colstime.fitta .stima-rv small{flex:1 1 auto;min-width:0;font-size:.68rem;line-height:1.1}",
+      ".stima-linea.stima-colstime.fitta .stima-q{font-size:.66rem;padding:1px 4px;min-width:24px;border-radius:6px}.stima-linea.stima-colstime.fitta .stima-fiche{width:11px;height:11px;border-width:1.5px}",
       ".stima-fi.fitte .stima-fiche+.stima-fiche{margin-left:-9px}.stima-colstime .stima-et{transition:opacity .15s}.stima-colstime .stima-et.via{opacity:0;transition:none}",
       ".stima-riga{position:relative;display:flex;align-items:center;gap:9px;flex:1 1 0;max-height:62px;min-height:30px;background:rgba(30,36,62,.6);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:0 10px;transition:background .15s,border-color .15s,transform .15s}",
       ".stima-riga.mia{border-color:rgba(255,79,134,.45)}.stima-riga.scelta{background:rgba(255,194,71,.1);border-color:rgba(255,194,71,.55)}",
@@ -1365,7 +1629,7 @@
       ".schermata.stima-fine>.contenuto{padding-bottom:6px}",   // (il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
       ".schermata.stima-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}",
       "@media (max-height:700px){.stima-dom p{font-size:1rem}.stima-fr{width:50px;height:50px}.stima-scena{gap:5px}}"
-    ].join("");
+    ].join("") + cssProposte();   // (le proposte A/B/C: valgono solo dentro .stima-g, quindi spente non cambiano niente)
     document.head.appendChild(st);
   }
 
