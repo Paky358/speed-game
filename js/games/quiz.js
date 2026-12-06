@@ -27,11 +27,22 @@
   var RESPIRO = 5;                     // i secondi di respiro quando la partita riprende (gli amici intanto rientrano)
   var RITARDATARI = "turno";           // chi arriva tardi entra alla categoria dopo, con 0 punti
   var DOM_GIRO = 3, PUNTI = 500, COLPI_MAX = 3, OPZ = 3;
+  // ⭐ FACILE, MEDIA, DIFFICILE (6 dic 2026, il proprietario tramite il Cervello: «cerchiamo di renderlo un po' competitivo, se no scoccia»):
+  //    in ogni categoria la 1ª domanda è facile, la 2ª media, la 3ª difficile (il primo campo di ogni domanda, 1-3: pesca). Valgono 400, 500 e
+  //    600; il valore scende SEMPRE alla stessa velocità (500 in T.scende), quindi la difficile ha più tempo per pensare e la facile meno:
+  //    ferma 3, 4 o 5 s, poi giù in 9,6, 12 o 14,4 s (tDom). La Fretta resta com'è per qualunque domanda (2 s ferma, poi a 0 in 8 s).
+  //    Sbagliata = meno il valore di quel momento, come sempre. Le stelline sulla categoria e sulla domanda (stelle).
+  var PUNTI_D = { 1: 400, 2: 500, 3: 600 };
+  function livDi(d) { d = +d; return d === 1 || d === 3 ? d : 2; }   // (una domanda senza livello, o un host con l'app di prima: media)
+  function tDom(T, d) {
+    d = livDi(d); var max = PUNTI_D[d];
+    return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * max / PUNTI), fermoF: T.fermoF, scendeF: T.scendeF, fumo: T.fumo, max: max, d: d };
+  }
   var LUNGHEZZE = { corta: 4, normale: 5, lunga: 7 };   // quante categorie (da 3 domande)
   var MANO_L = { corta: 3, normale: 4, lunga: 4 };       // i malus a testa per tutta la partita
   var NOMI_L = { corta: "Corta", normale: "Normale", lunga: "Lunga" };
   // i tempi in ms (le prove li accorciano con window.__QUIZ_TEMPI sul telefono di chi tiene la partita)
-  //   fermo = i secondi in cui la domanda vale 500 (il tempo di leggere), scende = poi da 500 a 0; F = con la Fretta
+  //   fermo = i secondi in cui la domanda MEDIA vale 500 (il tempo di leggere), scende = poi da 500 a 0 (la facile e la difficile: tDom); F = con la Fretta
   // ✍️ LA DOMANDA CHE SI SCRIVE (5 dic 2026 sera, il proprietario: «la domanda non compare subito insieme alle risposte e il tempo, ma si
   //    scrive pian piano; appena finisce la domanda escono le 4 risposte e parte il tempo»; «diamo un tempo fisso di lettere»): ogni carattere,
   //    spazi compresi, esce ogni SCRIVI_MS, uguale per tutte le domande. Le risposte escono a inizio + lunghezza × SCRIVI_MS: lo calcola chi
@@ -72,12 +83,12 @@
     var ord = lista.slice().sort(function (a, b) { return b.punti - a.punti; });
     return ord.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, pos: 1 + ord.filter(function (q) { return q.punti > p.punti; }).length }; });
   }
-  // quanto vale la domanda dopo ms: 500 fermo per i primi secondi, poi giù fino a 0 a passi di 10
+  // quanto vale la domanda dopo ms: fermo al suo valore (T.max: 400, 500 o 600) per i primi secondi, poi giù fino a 0 a passi di 10
   function valore(ms, T, fretta) {
-    var f = fretta ? T.fermoF : T.fermo, s = fretta ? T.scendeF : T.scende;
+    var f = fretta ? T.fermoF : T.fermo, s = fretta ? T.scendeF : T.scende, M = T.max || PUNTI;
     if (!(ms >= 0)) ms = f + s;
-    if (ms <= f) return PUNTI;
-    return Math.max(0, Math.ceil(PUNTI / 10 * (1 - Math.min(ms - f, s) / s)) * 10);
+    if (ms <= f) return M;
+    return Math.max(0, Math.ceil(M / 10 * (1 - Math.min(ms - f, s) / s)) * 10);
   }
   function limDi(T, fretta) { return fretta ? T.fermoF + T.scendeF : T.fermo + T.scende; }
   function rivFine(R) { return R.parte + (R.ord || []).length * R.passo + R.pausa + R.punti; }   // 👀 quando la rivelazione arriva ai punti (ora di chi tiene la partita)
@@ -246,7 +257,7 @@
         opz: inVoto ? H.opz : [], voti: inVoto ? H.voti : {},
         luce: H.passo === "scelta" && H.luce ? { seq: H.luce.seq, dur: H.luce.dur, resta: Math.max(0, H.luceFine - ora) } : null,
         usate: H.usate, cat: inVoto ? null : H.cat,
-        dom: inDom && H.dom ? { k: H.dom.k, q: H.dom.q, r: H.dom.r } : null,
+        dom: inDom && H.dom ? { k: H.dom.k, q: H.dom.q, r: H.dom.r, d: livDi(H.dom.d) } : null,   // (⭐ d: il livello)
         dopo: H.passo === "domanda" ? ora - H.esce : 0,   // da quanti ms sono uscite le risposte (negativo: la domanda si sta scrivendo; per l'app di prima)
         // ✍️ quando ha cominciato a scriversi la domanda e quando escono le risposte, sull'orologio di chi tiene la partita, e l'ora di questa foto
         //    (ogni telefono le mostra all'ora di chi tiene la partita: oraH)
@@ -319,10 +330,10 @@
     // sa giusto più o meno spesso (BOT_BRAVI); a volte non risponde; i malus lo rallentano un po'
     function botRisponde(b, D) {
       if (Math.random() < 0.1) return;
-      var lim = limDi(TM, haFretta(b.id)), colpito = H.colpiOra.some(function (c) { return c.a === b.id; });
-      var ms = 1400 + Math.random() * (TM.fermo + 4000) + (colpito ? 1500 + Math.random() * 2500 : 0);
+      var td = TD(), lim = limDi(td, haFretta(b.id)), colpito = H.colpiOra.some(function (c) { return c.a === b.id; });
+      var ms = 1400 + Math.random() * (td.fermo + 4000) + (colpito ? 1500 + Math.random() * 2500 : 0);
       ms = Math.max(300, Math.min(ms, lim - 500));   // (dall'uscita delle risposte: prima i Bot leggono la domanda come tutti)
-      var giusta = Math.random() < (b.sa || 0.6), altre = [0, 1, 2, 3].filter(function (x) { return x !== D.g; });
+      var giusta = Math.random() < (b.sa || 0.6) + (2 - td.d) * 0.12, altre = [0, 1, 2, 3].filter(function (x) { return x !== D.g; });
       var i = giusta ? D.g : altre[Math.floor(Math.random() * altre.length)];
       dopo(Math.max(0, H.esce - Date.now()) + ms, function () { if (H.passo === "domanda" && H.dom === D) risponde(b, { k: D.k, i: i, ms: ms }); });
     }
@@ -449,7 +460,9 @@
       bd();
       H.to = setTimeout(function () { H.to = null; if (H.giro > 1) vaiPoteri(1); else domanda(1); }, ms);   // (alla prima della partita niente poteri)
     }
-    // una domanda della categoria: mai uscita in questa partita, prima le mai uscite su questo telefono, le facili all'inizio
+    // una domanda della categoria: mai uscita in questa partita, del livello della domanda (⭐ la 1ª, ⭐⭐ la 2ª, ⭐⭐⭐ la 3ª); dentro il livello
+    //   prima le mai uscite su questo telefono, se no quella uscita da più tempo (la memoria vale per ogni livello); se nella categoria quel
+    //   livello non c'è più, il livello più vicino (la partita non si ferma mai)
     var ORDINE_D = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] };
     function pesca(cat, nd) {
       var lista = (window.SG_QUIZ_DOM || {})[cat] || [], mem = memLeggi(), pos = {};
@@ -458,8 +471,11 @@
       if (!pool.length) pool = lista.map(function (q) { return { q: q, k: cat + "|" + hashQ(q[1]) }; });
       var scelta = null, ord = ORDINE_D[nd] || ORDINE_D[2];
       for (var j = 0; j < ord.length && !scelta; j++) {
-        var c = pool.filter(function (x) { return x.q[0] === ord[j] && pos[x.k] == null; });
-        if (c.length) scelta = c[Math.floor(Math.random() * c.length)];
+        var c = pool.filter(function (x) { return livDi(x.q[0]) === ord[j]; });
+        if (!c.length) continue;
+        var mai = c.filter(function (x) { return pos[x.k] == null; });
+        if (mai.length) scelta = mai[Math.floor(Math.random() * mai.length)];
+        else { c.sort(function (a, b) { return pos[a.k] - pos[b.k]; }); scelta = c[0]; }   // (tutte già uscite: la uscita da più tempo, dello stesso livello)
       }
       if (!scelta) { pool.sort(function (a, b) { return (pos[a.k] || 0) - (pos[b.k] || 0); }); scelta = pool[0]; }   // la uscita da più tempo
       if (window.__quizForza && window.__quizForza.length) {   // (prove e foto: le domande scelte per testo)
@@ -468,9 +484,10 @@
       }
       H.qui.push(scelta.k);
       var r = mescola([0, 1, 2, 3]);
-      return { k: scelta.k, q: scelta.q[1], r: r.map(function (j2) { return scelta.q[2 + j2]; }), g: r.indexOf(0) };
+      return { k: scelta.k, q: scelta.q[1], r: r.map(function (j2) { return scelta.q[2 + j2]; }), g: r.indexOf(0), d: livDi(scelta.q[0]) };
     }
     // ✍️ la domanda si scrive (SCRIVI_MS a carattere), poi arrivano risposte e malus insieme e parte il 500
+    function TD() { return tDom(TM, H.dom && H.dom.d); }   // ⭐ i tempi e il valore della domanda di adesso (una copia di prima senza livello: media)
     function domanda(nd) {
       ferma();
       H.nd = nd; H.nq++;
@@ -486,16 +503,16 @@
       ok.forEach(function (c) { piu(c.da, "tiri", 1); });   // 🏆 un malus conta quando arriva davvero
       H.risp = {}; H.ris = null; H.avvio = Date.now(); H.passo = "domanda";
       H.esce = H.avvio + String(H.dom.q || "").length * TM.scrivi;   // ✍️ quando escono le risposte (uguale per tutti: lo dice la foto)
-      H.scadenza = H.esce + limDi(TM, false);
+      H.scadenza = H.esce + limDi(TD(), false);
       bd();
       Object.keys(rimandati).forEach(function (id) { if (pById(id) && !pById(id).via) privato(id, manoMsg(id)); });
-      H.to = setTimeout(function () { H.to = null; risultato(); }, Math.max(0, H.esce - Date.now()) + limDi(TM, false) + TM.grazia);
+      H.to = setTimeout(function () { H.to = null; risultato(); }, Math.max(0, H.esce - Date.now()) + limDi(TD(), false) + TM.grazia);
     }
     function risponde(p, m) {
       if (H.passo !== "domanda" || !H.dom || m.k !== H.dom.k || H.risp[p.id]) return;
       if (Date.now() < H.esce - 250) return;   // ✍️ un tocco arrivato prima che escano le risposte non vale (250 ms per gli orologi stimati)
       var i = +m.i; if (!(i >= 0 && i < 4)) return;
-      var lim = limDi(TM, haFretta(p.id));
+      var lim = limDi(TD(), haFretta(p.id));
       H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)) };   // il tempo lo misura il suo telefono (la rete non pesa)
       bd();
       controllaTutti();
@@ -509,14 +526,14 @@
     function risultato() {
       if (H.passo !== "domanda") return;
       ferma();
-      var sc = {}, pr = {};
+      var sc = {}, pr = {}, td = TD();
       H.players.forEach(function (p) {
         var r = H.risp[p.id]; if (!r) return;
         sc[p.id] = r.i;
-        var v = valore(r.ms, TM, haFretta(p.id));
+        var v = valore(r.ms, td, haFretta(p.id));
         if (r.i === H.dom.g) {
           pr[p.id] = v; p.punti += v; p.giuste = (p.giuste || 0) + 1;
-          piu(p.id, "giuste", 1); if (v === PUNTI) piu(p.id, "a500", 1);   // 🏆
+          piu(p.id, "giuste", 1); if (v === td.max) piu(p.id, "a500", 1);   // 🏆 (giusta quando vale ancora tutti i suoi punti: 400, 500 o 600)
           if (H.colpiOra.some(function (c) { return c.a === p.id; })) piu(p.id, "sottoMalus", 1);
           H.gCat = H.gCat || {}; H.gCat[p.id] = (H.gCat[p.id] || 0) + 1;
         }
@@ -1032,7 +1049,9 @@
     vuota(v.ico); v.ico.appendChild(ico(ui.el, a.em, a.icona, "", true));
     v.nome.textContent = a.nome; v.box.style.setProperty("--qc", a.colore);
     // (chi gioca ha il vassoio, che dice già dei malus: qui solo «3 domande», 5 dic 2026)
-    v.dn.textContent = "3 domande";   // (i poteri hanno la loro schermata: qui non si dice niente)
+    // ⭐ (6 dic 2026) al posto di «3 domande» la scala delle tre: ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600 (i poteri hanno la loro schermata: qui non si dice niente)
+    vuota(v.dn);
+    [1, 2, 3].forEach(function (d) { var c = ui.el("span", { class: "quiz-ascala" }); stelle(ui.el, c, d); c.appendChild(ui.el("b", { text: fmtN(PUNTI_D[d]) })); c.setAttribute("aria-label", NOMI_D[d] + " " + PUNTI_D[d]); v.dn.appendChild(c); });
     v.ultimo = null;
     v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
     if (!ui.guardo) suona("arg");
@@ -1047,8 +1066,8 @@
   function vistaDom(ui) {
     var el = ui.el, box = el("div", { class: "quiz-v quiz-vdom" });
     var v = { box: box };
-    v.cat = el("span", { class: "quiz-dcat" }); v.lato = el("span", { class: "quiz-dlato" });
-    v.testa = el("div", { class: "quiz-dtesta" }, [v.cat, el("span", { class: "sp" }), v.lato]);
+    v.cat = el("span", { class: "quiz-dcat" }); v.lato = el("span", { class: "quiz-dlato" }); v.stelle = el("span", { class: "quiz-dstelle" });
+    v.testa = el("div", { class: "quiz-dtesta" }, [v.cat, el("span", { class: "sp" }), v.stelle, v.lato]);
     v.colpi = el("div", { class: "quiz-colpi" });
     // ✍️ la domanda che si scrive: la parte scritta e il resto invisibile (occupa già il suo posto: il riquadro ha subito l'altezza giusta)
     v.qa = el("span"); v.qb = el("span", { class: "qb" });
@@ -1080,7 +1099,7 @@
       if (D) togliEffetti(ui, D);
       var miei = vm.passo === "domanda" && !ui.guardo ? (vm.colpi || []).filter(function (c) { return c.a === cb.myId; }) : [];
       var tipi = {}; miei.forEach(function (c) { tipi[c.m] = c; });
-      var T = vm.T || T_BASE, fr = !!tipi.fretta;
+      var T = tDom(vm.T || T_BASE, vm.dom.d), fr = !!tipi.fretta;   // ⭐ i tempi e il valore del suo livello (un host con l'app di prima: media)
       // ✍️ quando ha cominciato a scriversi e quando escono le risposte, sull'orologio di chi tiene la partita (un host con l'app di prima: subito)
       var esce = vm.esce > 0 ? +vm.esce : oraH(cb) - (vm.dopo || 0), h0 = vm.h0 > 0 && vm.h0 <= esce ? +vm.h0 : esce;
       D = ui.D = { k: vm.dom.k, r: vm.dom.r.slice(), q: vm.dom.q, tipi: tipi, miei: miei, h0: h0, esce: esce, scrive: true, pronto: false, nScr: -1, tick: 0, T: T, fretta: fr, lim: limDi(T, fr),
@@ -1098,7 +1117,8 @@
       v.risp.className = "quiz-risp" + (ui.guardo ? " guardo" : "");
       v.box.classList.remove("ris", "stretta", "strettissima", "ra", "rb", "rc", "rd");
       v.riga.className = "quiz-riga" + (fr ? " fretta" : ""); D.liv = ""; D.corre = false;
-      v.pt.textContent = fmtN(PUNTI);
+      v.pt.textContent = fmtN(T.max);
+      stelle(ui.el, v.stelle, T.d); v.stelle.setAttribute("aria-label", NOMI_D[T.d]);
       vuota(v.tiri); v.esito.textContent = "";
       // chi mi ha colpito, coi nomi: «🟢 Melma · Paky» (il posto c'è da subito, così la domanda non si sposta; si vede quando escono le risposte)
       vuota(v.colpi);
@@ -1228,7 +1248,7 @@
       var pt = valore(el, D.T, D.fretta);
       if (pt !== D.ultimoPt) {
         D.ultimoPt = pt; v.pt.textContent = fmtN(pt);
-        var liv = pt >= 300 ? "" : pt >= 120 ? "medio" : "basso";
+        var liv = pt >= D.T.max * 0.6 ? "" : pt >= D.T.max * 0.24 ? "medio" : "basso";   // (come prima con 500: 300 e 120)
         if (liv !== D.liv) { D.liv = liv; v.riga.classList.toggle("medio", liv === "medio"); v.riga.classList.toggle("basso", liv === "basso"); }
       }
       var corre = el > f && pt > 0;
@@ -1852,6 +1872,14 @@
     var M = MALUS[tipo];
     return POTERI_IMG[tipo] ? immagine(el, "carte/quiz/poteri/" + tipo + ".webp", M.e, cls) : ico(el, M.f, M.e, cls, true);
   }
+  // ⭐ le stelline (disegnate: d'oro come il numero dei punti, uguali su ogni telefono)
+  var NOMI_D = { 1: "Facile", 2: "Media", 3: "Difficile" };
+  var STELLA = "M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.2l-6.2 3.5 1.4-6.9L2 9l7-.8z";
+  function stelle(el, box, d) {
+    vuota(box); d = livDi(d);
+    for (var i = 0; i < d; i++) box.insertAdjacentHTML("beforeend", '<svg class="quiz-stella" viewBox="0 0 24 24" aria-hidden="true"><path d="' + STELLA + '"/></svg>');
+    box.className = box.className.replace(/ ?quiz-d[123]/g, "") + " quiz-d" + d;
+  }
   function icoP(el, tipo, cls) {   // il potere piccolo
     var M = MALUS[tipo];
     return POTERI_IMG[tipo] ? immagine(el, "carte/quiz/poteri/" + tipo + ".webp", M.e, cls) : ico(el, M.f, M.e, cls);
@@ -2230,7 +2258,12 @@
       ".quiz-aico img,.quiz-aico .quiz-emo{width:min(34vw,128px);height:min(34vw,128px);font-size:96px}",
       ".quiz-varg.entra .quiz-aico{animation:quizPop .5s cubic-bezier(.3,1.6,.5,1)}",
       ".quiz-anome{font-size:1.9rem;font-weight:900;color:var(--qtx,#fff);text-shadow:0 2px 0 rgba(0,0,0,.45);line-height:1.15}",
-      ".quiz-adn{font-size:1.05rem;font-weight:800;color:#e6e8f5}",
+      ".quiz-adn{font-size:1.05rem;font-weight:800;color:#e6e8f5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}",
+      // ⭐ la scala delle tre domande (sotto il nome della categoria) e le stelline sulla domanda
+      ".quiz-stella{display:block;width:1em;height:1em;flex:none;fill:#ffc247;stroke:#5a3500;stroke-width:1.2px;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,190,60,.45))}",
+      ".quiz-ascala{display:inline-flex;align-items:center;gap:2px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid rgba(255,194,71,.42);font-size:.95rem;white-space:nowrap}",
+      ".quiz-ascala b{margin-left:5px;color:#ffc247;font-weight:900;font-variant-numeric:tabular-nums}",
+      ".quiz-dstelle{display:inline-flex;align-items:center;gap:1px;flex:none;font-size:15px;margin-right:-2px}",
       ".quiz-aconto{font-size:3.2rem;font-weight:900;color:#ffc247;line-height:1;min-height:1em;font-variant-numeric:tabular-nums}",
       // la domanda
       ".quiz-vdom{justify-content:flex-start;gap:8px;align-items:stretch}",
@@ -2437,8 +2470,8 @@
     riserva: true,
     riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa"; },
     regole: [
-      "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>.",
-      "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo: vale <b>500</b> per i primi <b>4 secondi</b>, poi scende fino a 0.",
+      "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>: ⭐ facile, ⭐⭐ media, ⭐⭐⭐ difficile.",
+      "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende fino a 0.",
       "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti.",
       "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
       "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria."
