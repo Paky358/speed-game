@@ -2060,11 +2060,12 @@
       var contaAvv = null;
       if (aiuti.modo !== "online") {   // contro il computer: quanti bot al tavolo
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Quanti avversari" }));
-        contaAvv = el("b", { text: String(dove.avversari), style: "min-width:2em;text-align:center;font-size:1.2rem" });
-        box.appendChild(el("div", { style: "display:flex;align-items:center;gap:10px" }, [
-          el("button", { class: "modo-chip", style: "flex:1;justify-content:center", onclick: function () { dove.avversari = Math.max(1, dove.avversari - 1); contaAvv.textContent = dove.avversari; } }, [ el("div", { class: "mt", text: "−" }) ]),
+        // (6 dic 2026) il contatore comune (− N +), come nelle altre regole
+        contaAvv = el("span", { class: "valore", text: String(dove.avversari) });
+        box.appendChild(el("div", { class: "stepper" }, [
+          el("button", { type: "button", text: "−", "aria-label": "Un avversario in meno", onclick: function () { dove.avversari = Math.max(1, dove.avversari - 1); contaAvv.textContent = dove.avversari; } }),
           contaAvv,
-          el("button", { class: "modo-chip", style: "flex:1;justify-content:center", onclick: function () { dove.avversari = Math.min(MAX[dove.variante] - 1, dove.avversari + 1); contaAvv.textContent = dove.avversari; } }, [ el("div", { class: "mt", text: "+" }) ]) ]));
+          el("button", { type: "button", text: "+", "aria-label": "Un avversario in più", onclick: function () { dove.avversari = Math.min(MAX[dove.variante] - 1, dove.avversari + 1); contaAvv.textContent = dove.avversari; } }) ]));
       }
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Bravura dei Bot" }));
       var dg = el("div", { style: "display:flex;gap:8px" });
@@ -2115,6 +2116,7 @@
         og.appendChild(b);
       });
       box.appendChild(og);
+      if (aiuti.prepara) box.appendChild(notaM);   // (🧩 nei riquadri la nota va col torneo; il saldo in «Altre regole»)
       // «💣 Mano bomba» (solo nel torneo): tutti dentro con la stessa puntata, niente puntate prima
       var rigaBomba = el("div", {}, [
         el("div", { class: "etichetta", style: "margin-top:10px", text: "💣 Mano bomba" }),
@@ -2123,8 +2125,8 @@
       box.appendChild(rigaBomba);
       box.appendChild(rigaPerc);
       var bonus = null;
-      if (conProfilo() && BJ() && BJ().riquadroBonus) { bonus = BJ().riquadroBonus(el); bonus.style.marginTop = "12px"; box.appendChild(bonus); }
-      box.appendChild(notaM);
+      if (conProfilo() && BJ() && BJ().riquadroBonus) { bonus = BJ().riquadroBonus(el, null, !!aiuti.prepara); if (!aiuti.prepara) bonus.style.marginTop = "12px"; box.appendChild(bonus); }
+      if (!aiuti.prepara) box.appendChild(notaM);
       selT(false);
     },
     avvia: function (t) {

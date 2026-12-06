@@ -758,7 +758,10 @@
   "use strict";
   var BJ = window.__BJ;
   // il saldo fiches col tasto del bonus serve anche al Poker (stesse fiches)
-  BJ.riquadroBonus = function (el, dopo) { return riquadroBonus(el, dopo); };
+  BJ.riquadroBonus = function (el, dopo, prepara) { return prepara ? bonusPiatto(riquadroBonus(el, dopo, true)) : riquadroBonus(el, dopo); };
+  // 🧩 «Prepariamo la partita»: il saldo e la ruota del giorno dentro il riquadro di vetro (niente seconda carta, il tasto non lampone:
+  // il tasto pieno della schermata è «Comincia»)
+  function bonusPiatto(rb) { rb.style.background = "none"; rb.style.boxShadow = "none"; rb.style.padding = "0"; rb.style.marginTop = "0"; var b = rb.querySelector(".btn"); if (b) b.className = "btn btn-fantasma"; return rb; }
   // l'ultima puntata di ognuno: la mano dopo riparte da lì (non da 100)
   var ultimePuntate = {};
   function chiavePuntata(g) { return (g.id || "") + "|" + (g.nome || ""); }
@@ -3247,7 +3250,7 @@
       if (aiuti.torneo) dove.torneo = true;
       dove.min = 10; dove.mani = (aiuti.torneo || aiuti.sala) ? 10 : 0; dove.tempo = 25; dove.consigli = true;
       // il saldo e la ruota del giorno (online li trovi già nella saletta)
-      if (!online && !aiuti.torneo && window.SGNube && SGNube.disponibile() && SGNube.profilo()) box.appendChild(riquadroBonus(el));
+      if (!online && !aiuti.torneo && window.SGNube && SGNube.disponibile() && SGNube.profilo()) box.appendChild(aiuti.prepara ? bonusPiatto(riquadroBonus(el, null, true)) : riquadroBonus(el));
       function gruppo(titolo, chiave, scelte, dopo) {
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
         var riga = el("div", { style: "display:flex;gap:8px" });
@@ -3290,13 +3293,17 @@
       // 🎰 le regole da esperti: chiuse in una sezione che si apre con un tocco (chi non le conosce non vede un muro di opzioni)
       dove.coppia = true; dove.h17 = false; dove.mazzi = 6; dove.r911 = false; dove.das = true; dove.rsa = false; dove.resa = true; dove.charlie = false;
       dove.t213 = false; dove.buster = false; dove.royal = false;
-      var sez = el("div", { style: "display:none" }), apri = el("button", { class: "modo-chip", style: "margin-top:12px;width:100%;justify-content:center", onclick: function () {
+      // (🧩 con «Prepariamo la partita» le regole da esperti stanno in «⚙️ Altre regole» del core: niente tasto, tutto aperto)
+      var sez = el("div", aiuti.prepara ? {} : { style: "display:none" }), apri = el("button", { class: "modo-chip", style: "margin-top:12px;width:100%;justify-content:center", onclick: function () {
         var on = sez.style.display === "none"; sez.style.display = on ? "" : "none"; apri.firstChild.textContent = on ? "🎰 Regole da esperti ▾" : "🎰 Regole da esperti ›";
       } }, [ el("div", { class: "mt", text: "🎰 Regole da esperti ›" }) ]);
-      box.appendChild(apri); box.appendChild(sez);
+      if (!aiuti.prepara) box.appendChild(apri);
+      box.appendChild(sez);
       var boxFuori = box; box = sez;   // (i gruppi qui sotto finiscono nella sezione)
-      box.appendChild(el("p", { class: "modulo-nota", style: "margin-top:6px", text: "Le scommesse extra valgono la puntata minima e si accendono con l'interruttore accanto alla puntata." }));
+      var notaExtra = el("p", { class: "modulo-nota", style: "margin-top:6px", text: "Le scommesse extra valgono la puntata minima e si accendono con l'interruttore accanto alla puntata." });
+      if (!aiuti.prepara) box.appendChild(notaExtra);
       gruppo("👯 Scommessa «Coppia»", "coppia", [[true, "Sì"], [false, "No"]]);
+      if (aiuti.prepara) box.appendChild(notaExtra);   // (nei riquadri la nota va con la prima scommessa)
       gruppo("🃏 Scommessa «21+3»", "t213", [[false, "No"], [true, "Sì"]]);
       gruppo("👑 Scommessa «Stesso seme»", "royal", [[false, "No"], [true, "Sì"]]);
       gruppo("💥 Scommessa «Il banco sballa»", "buster", [[false, "No"], [true, "Sì"]]);

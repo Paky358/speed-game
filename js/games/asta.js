@@ -1978,6 +1978,7 @@
     regole: f === "fanta" ? REGOLE_FANTA : regoleTemi(),
 
     impostazioni: function (box, dove, aiuti) {   // (f: "temi" per L'Asta, "fanta" per la Mini Asta Fantacalcio)
+      var COPPIA = aiuti.prepara ? "modo-griglia" : "modo-griglia as-coppia";   // (🧩 «Prepariamo la partita»: le scelte affiancate le fa il metodo comune)
       var el = aiuti.el;
       dove.modo = "telefono";
       dove.formato = f;
@@ -2112,7 +2113,7 @@
         bS[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliStagione(o[0] === "oggi" ? null : o[0]); } }, [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
       });
       wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));
-      wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
+      wrapFanta.appendChild(el("div", { class: COPPIA, "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
 
       scegliStagione(dove.stagione);
       // 💰 come si compra (2 nov 2026, il proprietario): l'asta di sempre, tutta a buste chiuse, o le buste solo per i più forti
@@ -2130,7 +2131,7 @@
         bOvrNo = el("button", { class: "modo-chip", onclick: function () { scegliOvr(false); } }, [ el("span", { class: "mi", text: "🤫" }), el("div", {}, [ el("div", { class: "mt", text: "Segreto" }), el("div", { class: "ms", text: "Si scopre alla fine" }) ]) ]);
         bOvrSi = el("button", { class: "modo-chip", onclick: function () { scegliOvr(true); } }, [ el("span", { class: "mi", text: "⭐" }), el("div", {}, [ el("div", { class: "mt", text: "Visibile" }), el("div", { class: "ms", text: "All'asta e nella rosa" }) ]) ]);
         wrapFanta.appendChild(el("div", { class: "etichetta", text: "⭐ L'overall all'asta" }));
-        wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bOvrNo, bOvrSi]));
+        wrapFanta.appendChild(el("div", { class: COPPIA }, [bOvrNo, bOvrSi]));
         scegliOvr(dove.ovrAsta === true);
       }
       wrapFanta.appendChild(el("div", { class: "etichetta", text: "⚽ La giornata dopo l'asta" }));
@@ -2148,7 +2149,7 @@
       bGioNo = el("button", { class: "modo-chip", onclick: function () { scegliGio(false); } }, [
         el("span", { class: "mi", text: "💎" }), el("div", {}, [
           el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Vince la rosa che vale di più" })])]);
-      wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bGioSi, bGioNo]));
+      wrapFanta.appendChild(el("div", { class: COPPIA }, [bGioSi, bGioNo]));
       // 🏆 una giornata sola o tre di fila (le prime due veloci, la terza intera): vince chi fa più fantapunti sommati
       function scegliG3(v) {
         dove.giornate = v;
@@ -2163,21 +2164,21 @@
           el("div", { class: "mt", text: "3 giornate" }), el("div", { class: "ms", text: "Due veloci, la terza intera: contano i punti sommati" })])]);
       if (TRE_GIORNATE) {   // (🏆 spente dal 16 nov 2026: la scelta non si vede)
         wrapG3.appendChild(el("div", { class: "etichetta", text: "🏆 Quante giornate" }));
-        wrapG3.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bG1, bG3]));
+        wrapG3.appendChild(el("div", { class: COPPIA }, [bG1, bG3]));
       }
       var bVsSi, bVsNo;
       function scegliVs(v, tocco) { dove.vs = v; if (tocco) dove.vsScelto = true; bVsSi.className = "modo-chip" + (v ? " attiva" : ""); bVsNo.className = "modo-chip" + (!v ? " attiva" : ""); }
       bVsNo = el("button", { class: "modo-chip", onclick: function () { scegliVs(false, true); } }, [ el("span", { class: "mi", text: "🤫" }), el("div", {}, [ el("div", { class: "mt", text: "Sorpresa" }), el("div", { class: "ms", text: "Le partite si scoprono dopo l'asta" }) ]) ]);
       bVsSi = el("button", { class: "modo-chip", onclick: function () { scegliVs(true, true); } }, [ el("span", { class: "mi", text: "🆚" }), el("div", {}, [ el("div", { class: "mt", text: "Già all'asta" }), el("div", { class: "ms", text: "Sotto il calciatore: «vs Torino»" }) ]) ]);
       wrapG3.appendChild(el("div", { class: "etichetta", text: "🆚 Contro chi giocano" }));
-      wrapG3.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bVsNo, bVsSi]));
+      wrapG3.appendChild(el("div", { class: COPPIA }, [bVsNo, bVsSi]));
       scegliVs(dove.vs);
       var bScSi, bScNo;   // 🔄 gli scambi a fine asta (accesi di partenza)
       function scegliSc(v) { dove.scambi = v; bScSi.className = "modo-chip" + (v ? " attiva" : ""); bScNo.className = "modo-chip" + (!v ? " attiva" : ""); }
       bScSi = el("button", { class: "modo-chip", onclick: function () { scegliSc(true); } }, [ el("span", { class: "mi", text: "🔄" }), el("div", {}, [ el("div", { class: "mt", text: "Sì" }), el("div", { class: "ms", text: "«Dammelo, ti do questo»" }) ]) ]);
       bScNo = el("button", { class: "modo-chip", onclick: function () { scegliSc(false); } }, [ el("span", { class: "mi", text: "🔒" }), el("div", {}, [ el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Le rose dell'asta restano quelle" }) ]) ]);
       wrapFanta.appendChild(el("div", { class: "etichetta", text: "🔄 Scambi a fine asta" }));
-      wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bScSi, bScNo]));
+      wrapFanta.appendChild(el("div", { class: COPPIA }, [bScSi, bScNo]));
       scegliSc(dove.scambi !== false);
       var bBanSi, bBanNo;   // 🎙️ le battute del banditore (accese di partenza)
       function scegliBan(v) { dove.ban = v; bBanSi.className = "modo-chip" + (v ? " attiva" : ""); bBanNo.className = "modo-chip" + (!v ? " attiva" : ""); }
@@ -2186,7 +2187,7 @@
       wrapFanta.appendChild(wrapG3);
       if (BATTUTE_ON) {   // 🤐 (3 dic 2026: spente, niente voce nel ⚙️)
         wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
-        wrapFanta.appendChild(el("div", { class: "modo-griglia as-coppia" }, [bBanSi, bBanNo]));
+        wrapFanta.appendChild(el("div", { class: COPPIA }, [bBanSi, bBanNo]));
         scegliBan(dove.ban !== false);
       }
       if (puoFacce()) {   // 🎨 (8 nov 2026) solo IL PAPPONE (dal 17 nov anche chi lo aiuta, Sery): l aspetto dei calciatori

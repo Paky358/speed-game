@@ -246,7 +246,8 @@
         v.textContent = testo; clearTimeout(avvisoMax.to);
         avvisoMax.to = setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 2600);
       }
-      function tastiDi(lista) { var g = el("div", { class: "cat-griglia" }); lista.forEach(function (c) { g.appendChild(chipDi(c)); }); return g; }
+      function tastiDi(lista) { var g = el("div", { class: "cat-griglia", "data-pp-tutte": "no" });   // (al massimo 8 categorie: niente «Tutte»)
+      lista.forEach(function (c) { g.appendChild(chipDi(c)); }); return g; }
       function griglia(titolo, lista) {
         box.appendChild(el("div", { class: "etichetta", text: titolo }));
         box.appendChild(tastiDi(lista));

@@ -1,6 +1,8 @@
 // 🧩 «PREPARIAMO LA PARTITA»: le sezioni delle regole di ogni gioco (per decidere cosa resta in vista e cosa va in «⚙️ Altre regole»).
 // Edge invisibile nella fila di prova.js. Server della copia acceso (D:/SG-prepara-prove/server.js).
 // Uso: node .agents/skills/prova-nel-browser/prepara/sezioni.js --porta 8971 [--giochi a,b,c] [--mis 360x780] [--esce D:/SG-prepara-prove/sezioni.txt]
+//      [--foto D:/SG-prepara-prove/sezioni-foto]  (una foto per gioco e modo: «Altre regole» chiuse e aperte)
+// «parte aperto» = «⚙️ Altre regole» aperte da sole all'apertura (aperte non si scorre).
 // Per ogni gioco, sullo stesso telefono in 4 (o online se il gioco è solo online), con window.__prepara = "tutti": ogni riquadro
 // (titolino, altezza, se sta in vista o in «Altre regole»), quanto si scorre con «Altre regole» chiuse e aperte.
 const path = require("path"), fs = require("fs");
@@ -60,12 +62,15 @@ function scrivi(r) { righe.push(r); console.log(r); }
       const come = M;
       const ok = await ev(() => window.aspetta(() => window.finestra("Luca").document.querySelector(".schermata .sg-dal-gioco:not(.vecchio)"), 20000));
       if (!ok) { scrivi("NO " + G + " " + M + ": le regole non arrivano · " + (await ev(() => window.testo(window.finestra("Luca")).slice(0, 200)))); continue; }
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(1500);   // (le categorie fitte si misurano quando il carattere è arrivato)
       const d = await ev(() => {
         const D = window.finestra("Luca").document, S = D.querySelector(".schermata.pp") || D.querySelector(".schermata"), C = S.querySelector(".contenuto");
         const box = S.querySelector(".sg-dal-gioco"), A = box && box.querySelector(":scope > .pp-altre");
-        const tit = r => { const e = r.querySelector(":scope > .etichetta"); return e ? e.textContent.replace(/\s+/g, " ").trim() : "(senza titolino)"; };
+        const tit = r => { const e = r.querySelector(":scope > .etichetta, :scope > details > summary.etichetta"); return e ? e.textContent.replace(/\s+/g, " ").trim() : "(senza titolino)"; };
         const misura = () => ({ h: C.scrollHeight, c: C.clientHeight });
+        const parte = !!(A && A.classList.contains("aperta"));
+        if (parte) A.querySelector(".pp-altre-t").click();
+        C.scrollTop = 0;
         const chiuso = misura();
         let aperto = null, nA = A ? A.querySelector(".pp-altre-n").textContent : "";
         if (A) { A.querySelector(".pp-altre-t").click(); aperto = misura(); }
@@ -75,9 +80,17 @@ function scrivi(r) { righe.push(r); console.log(r); }
           return { t: tit(r), h: r.offsetHeight, a: !!r.closest(".pp-altre"), via: r.hidden || cs.display === "none" };
         }).filter(Boolean);
         if (A) A.querySelector(".pp-altre-t").click();
-        return { sez, chiuso, aperto, nA, gente: !!S.querySelector(".pp-gente") };
+        return { sez, chiuso, aperto, nA, parte, gente: !!S.querySelector(".pp-gente") };
       });
-      scrivi("\n## " + G + " (" + come + ")  · chiuso " + d.chiuso.h + "/" + d.chiuso.c + (d.chiuso.h > d.chiuso.c + 6 ? " SCORRE ×" + (d.chiuso.h / d.chiuso.c).toFixed(2) : " sta") + (d.aperto ? " · aperto " + d.aperto.h : " · niente Altre regole") + (d.nA ? " · «" + d.nA.trim() + "»" : ""));
+      if (arg.foto) {
+        fs.mkdirSync(arg.foto, { recursive: true });
+        const tel = await page.$("#tel-Luca");
+        await ev(() => { const S = window.finestra("Luca").document.querySelector(".schermata.pp") || window.finestra("Luca").document.querySelector(".schermata"); const C = S.querySelector(".contenuto"); C.scrollTop = 0; });
+        await page.waitForTimeout(250); await tel.screenshot({ path: path.join(arg.foto, G + "-" + M + "-chiuso.png") });
+        const haA = await ev(() => { const D = window.finestra("Luca").document, A = D.querySelector(".sg-dal-gioco:not(.vecchio) > .pp-altre"); if (!A) return false; A.querySelector(".pp-altre-t").click(); return true; });
+        if (haA) { await page.waitForTimeout(400); await tel.screenshot({ path: path.join(arg.foto, G + "-" + M + "-aperto.png") }); }
+      }
+      scrivi("\n## " + G + " (" + come + ")  · chiuso " + d.chiuso.h + "/" + d.chiuso.c + (d.chiuso.h > d.chiuso.c + 6 ? " SCORRE ×" + (d.chiuso.h / d.chiuso.c).toFixed(2) : " sta") + (d.parte ? " · PARTE APERTO" : "") + (d.aperto ? " · aperto " + d.aperto.h : " · niente Altre regole") + (d.nA ? " · «" + d.nA.trim() + "»" : ""));
       d.sez.forEach(s => scrivi("   " + (s.a ? "  ⚙️ " : "👁 ") + (s.via ? "(nascosta) " : "") + s.t + " · " + s.h + " px"));
       }
     }

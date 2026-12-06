@@ -4785,6 +4785,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-regole .pp-due > .modo-chip.attiva{ background:linear-gradient(180deg, rgba(255,79,134,.30), rgba(224,34,90,.18)); }
 .oro .pp-regole .pp-col3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
 .oro .pp-regole .pp-col2{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.oro .pp-regole .pp-col4{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; }
+.oro .pp-regole .pp-col4 > .modo-chip{ padding:7px 2px; }
+.oro .pp-regole .pp-col4.pp-senza-icona > .modo-chip .mi{ display:none; }
+.oro .pp-regole .pp-col4 > .modo-chip .mt{ font-size:.84rem; }
 .oro .pp-regole .pp-alti > .modo-chip{ flex-direction:column; gap:3px; padding:7px 4px; }
 .oro .pp-regole .pp-alti > .modo-chip .mt{ font-size:.82rem; }
 .oro .pp-regole .pp-col2 > .modo-chip{ justify-content:flex-start; text-align:left; }
@@ -4800,6 +4804,43 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-regole .pp-cat.pp-radio > .cat-chip{ opacity:1; }
 .oro .pp-regole .pp-cat.pp-due{ grid-template-columns:1fr 1fr; padding:4px; border-radius:14px; background:rgba(5,7,18,.45); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); gap:4px; }
 .oro .pp-regole .pp-cat.pp-due > .cat-chip:not(.attiva){ background:transparent; border-color:transparent; }
+/* tante categorie (da 10): gettoni bassi, il disegno accanto al nome */
+.oro .pp-regole .pp-cat.pp-fitto{ gap:4px; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip){ flex-direction:row; justify-content:flex-start; align-items:center; gap:4px; min-height:35px; padding:3px 4px 3px 5px;
+  text-align:left; font-size:.7rem; line-height:1.06; overflow-wrap:normal; word-break:normal; hyphens:auto; -webkit-hyphens:auto; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) :is(.ci, .mi){ flex:none; font-size:.95rem; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) > span:not(.ci):not(.spunta){ min-width:0; overflow-wrap:normal; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) > span:not(.ci):not(.spunta) ~ span:not(.spunta){ flex:none; margin-left:auto; padding-left:2px; font-size:.6rem; opacity:.8; }   /* (un numero accanto al nome, es. le domande del Muro) */
+.oro .pp-regole .pp-cat.pp-fitto > .pp-stretto{ font-size:.62rem; letter-spacing:-.01em; }
+.oro .pp-regole .pp-cat.pp-fitto > .pp-senza-ci > .ci{ display:none; }
+.oro .pp-regole .pp-cat.pp-fitto > .pp-spezza > span:not(.ci):not(.spunta){ overflow-wrap:anywhere; }
+.oro .pp-regole .pp-cat.pp-fitto > .modo-chip .mt{ font-size:.7rem; }
+/* le categorie vostre con la ✕ (Nomi, Cose e Città): due per riga, piccole come le altre */
+.oro .pp-regole .cat-griglia:not(.pp-cat){ display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) > div{ gap:4px !important; min-width:0; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip{ flex:1 1 auto; min-width:0; min-height:38px; margin:0; padding:4px 8px; gap:5px; border-radius:12px; border-width:1px;
+  font-size:.74rem; line-height:1.12; text-align:left; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border-color:rgba(255,255,255,.07); opacity:.62; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip .ci{ font-size:.95rem; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip .spunta{ display:none; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .togli{ width:32px; height:auto; min-height:38px; font-size:1.05rem; border-radius:12px; }
+/* un titolino col solo «− 5 +»: su una riga */
+.oro .pp-regole .pp-riq.pp-in-riga{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:6px; padding-bottom:6px; }
+.oro .pp-regole .pp-riq.pp-in-riga > .etichetta{ margin:0; flex:1 1 auto; min-width:0; }
+.oro .pp-regole .pp-riq.pp-in-riga > .stepper{ flex:none; margin:0; padding:4px 6px; gap:10px; }
+.oro .pp-regole .pp-riq.pp-in-riga > .stepper button{ width:38px; height:38px; font-size:1.25rem; }
+.oro .pp-regole .pp-riq.pp-in-riga > [hidden]{ display:none; }
+/* un gruppo che si apre toccando il titolo (<details>) */
+.oro .pp-regole .pp-dett > details{ margin:0 !important; }
+.oro .pp-regole .pp-dett > details > summary.etichetta{ list-style:none; display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; }
+.oro .pp-regole .pp-dett > details > summary.etichetta::-webkit-details-marker{ display:none; }
+.oro .pp-regole .pp-dett > details > summary.etichetta::after{ content:"⌄"; margin-left:auto; font-size:1rem; line-height:1; letter-spacing:0; color:var(--o-tenue); transition:transform .2s; }
+.oro .pp-regole .pp-dett > details[open] > summary.etichetta{ margin-bottom:7px; }
+.oro .pp-regole .pp-dett > details[open] > summary.etichetta::after{ transform:rotate(180deg); }
+.oro .pp-regole .pp-dett > details > .btn{ margin-top:7px; }
+/* il tasto pieno per aggiungere le parole vostre: dentro le regole è leggero (il tasto pieno è uno solo, «Comincia») */
+.oro .pp-regole .btn-primario.btn-piccolo{ background:transparent; color:var(--o-oro-testo); box-shadow:inset 0 0 0 1px rgba(255,79,134,.55); }
+.oro .pp-sottotit{ margin:9px 2px 5px; font-size:.7rem; font-weight:700; color:var(--o-tenue); }
 .oro .pp-tutte{ position:absolute; top:6px; right:8px; z-index:1; font:inherit; font-size:.74rem; font-weight:800; line-height:1; padding:6px 11px; border-radius:99px; cursor:pointer;
   color:var(--o-oro-testo); background:transparent; border:1px solid rgba(255,79,134,.55); }
 .oro .pp-tutte.si{ color:var(--o-testo); background:rgba(255,79,134,.2); border-color:rgba(255,79,134,.8); }
@@ -4863,8 +4904,8 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pp-altre.aperta .pp-chev{ transform:rotate(180deg); }
 .pp-altre:not(.aperta) > .pp-altre-c{ display:none; }
 .oro .pp-altre-c{ padding:0 10px 3px; }
-.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:10px 0 9px; margin:0; }
-.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:8px; right:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:8px 0 7px; margin:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:6px; right:0; }
 /* i gruppi di scelte che si accendono una per una (data-pp="multi", es. i round speciali della Ruota): come le categorie */
 .oro .pp-regole .pp-cat > .modo-chip{ width:auto; flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px; border-radius:12px;
   text-align:center; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }

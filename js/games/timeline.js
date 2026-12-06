@@ -1856,14 +1856,16 @@
       nascondiL.push(riga2("📅 Dimmi l'anno", "anno", [[true, "📅", "Sì", "Anno esatto +100, a 1-2 anni +30"], [false, "🚫", "No", "Conta solo il posto"]]));
       // «📸 I nostri ricordi»: le carte del gruppo, mescolate alle altre
       dove.ricordi = "mix";
-      nascondiL.push(riga2("📸 I nostri ricordi", "ricordi", [["mix", "📸", "Mescolati", "I fatti vostri tra le carte"], ["no", "🚫", "Senza", "Solo le carte del gioco"]]));
+      var wrapRic = riga2("📸 I nostri ricordi", "ricordi", [["mix", "📸", "Mescolati", "I fatti vostri tra le carte"], ["no", "🚫", "Senza", "Solo le carte del gioco"]]);
+      nascondiL.push(wrapRic);
       // sullo stesso telefono si scrivono qui (online ognuno li scrive dalla sua saletta)
       if (dove.modo !== "online") {
         var bRic = el("button", { class: "btn btn-fantasma tl-ric-btn", type: "button", onclick: function () {
           foglioRicordi(el, { telefono: true, dopo: function (l) { bRic.textContent = testoBtnRicordi(l.length, null); } });
         } });
         bRic.textContent = testoBtnRicordi(mieiRicordi().length, null);
-        box.appendChild(bRic); nascondiL.push(bRic);
+        // (nella schermata nuova il tasto sta nel riquadro dei ricordi, con la scelta: insieme vanno in «⚙️ Altre regole»)
+        if (aiuti.prepara) wrapRic.appendChild(bRic); else { box.appendChild(bRic); nascondiL.push(bRic); }
       }
       aggiornaL();
     },

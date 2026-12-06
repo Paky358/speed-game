@@ -1985,6 +1985,22 @@
           if (bBot) bBot.hidden = !sq.some(function (l) { return l.indexOf(BOT) >= 0; });
         };
         disegnaSq();
+        // 🧩 chi gioca cambia (nella schermata nuova, senza ridisegnare le regole): chi c'è resta nella sua squadra, chi arriva va
+        // nella più piccola (al posto di un Bot se è piena), chi esce si toglie; una squadra vuota prende un Bot
+        if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(function (l) {
+          var nuovi = (l || []).slice(0, 2 * SQ_MAX); if (!nuovi.length) return;
+          var resta = nuovi.slice(), sq2 = sq.map(function (lq) { return lq.filter(function (x) { if (x === BOT) return true; var k = resta.indexOf(x); if (k < 0) return false; resta.splice(k, 1); return true; }); });
+          function umani(lq) { return lq.filter(function (x) { return x !== BOT; }).length; }
+          resta.forEach(function (n) {
+            var q = umani(sq2[0]) <= umani(sq2[1]) ? 0 : 1, j = sq2[q].indexOf(BOT);
+            // (una squadra di soli Bot era l'avversario di chi gioca da solo: chi arriva prende il posto del Bot)
+            if (j >= 0 && (!umani(sq2[q]) || sq2[q].length >= SQ_MAX)) sq2[q].splice(j, 1);
+            if (sq2[q].length >= SQ_MAX) q = 1 - q;
+            if (sq2[q].length < SQ_MAX) sq2[q].push(n);
+          });
+          [0, 1].forEach(function (q) { if (!sq2[q].length) { var o = sq2[1 - q], j = -1; o.forEach(function (x, k) { if (x !== BOT) j = k; }); if (o.length > 1 && j >= 0) sq2[q].push(o.splice(j, 1)[0]); else sq2[q].push(BOT); } });
+          sq = sq2; disegnaSq();
+        });
       }
       var aGol, aTempo;
       chips("Come si vince", [["gol", "⚽ A gol", function () { aGol.hidden = false; aTempo.hidden = true; }], ["tempo", "⏱ A tempo", function () { aGol.hidden = true; aTempo.hidden = false; }]], "vince", "gol");

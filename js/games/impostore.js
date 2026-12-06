@@ -296,7 +296,8 @@
       box.appendChild(nota);
 
       // il resto (mani, tempo e categorie) sta in una parte che si apre: in alto restano le scelte principali
-      var altro = el("div", { hidden: "hidden" }), riassunto = el("span", { class: "imp-altro-r" });
+      // (🧩 con «Prepariamo la partita» la parte che si apre è «⚙️ Altre regole» del core: qui niente tasto, tutto aperto)
+      var altro = el("div", aiuti.prepara ? {} : { hidden: "hidden" }), riassunto = el("span", { class: "imp-altro-r" });
       var apri = el("button", { class: "imp-altro", type: "button", "aria-expanded": "false", onclick: function () {
         var su = altro.hidden; altro.hidden = !su; apri.setAttribute("aria-expanded", su ? "true" : "false");
         freccia.textContent = su ? "▴" : "▾";
@@ -307,7 +308,7 @@
       apri.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:14px;" +
         "background:var(--carta);color:inherit;font:inherit;text-align:left;cursor:pointer";
       riassunto.style.cssText = "flex:1;min-width:0;font-size:.85rem;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-      box.appendChild(apri);
+      if (!aiuti.prepara) box.appendChild(apri);
       box.appendChild(altro);
       riga("Mani", "mani", [{ v: 1, t: "1 mano" }, { v: 3, t: "3 mani" }, { v: 5, t: "5 mani" }], altro);
       var boxGiri = el("div");
@@ -376,6 +377,8 @@
           (nc ? nc + (nc === 1 ? " categoria" : " categorie") : "tutte le categorie");
       }
       aggiorna();
+      // 🧩 chi gioca cambia (sullo stesso telefono, nella schermata nuova): i 2 impostori da 7 in su, senza ridisegnare (le scelte restano)
+      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(function (l) { nGioc = l.length; puoDue = online || !nGioc || nGioc >= 7; aggiorna(); });
     },
 
     avvia: function (t) {

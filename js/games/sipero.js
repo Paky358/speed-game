@@ -1057,7 +1057,7 @@
         });
         return row;
       }
-      if (online) box.appendChild(el("p", { class: "modulo-nota", text: "Queste regole le ritrovi nella saletta (⚙️ Regole): puoi cambiarle anche con gli amici già dentro." }));
+      if (online && !aiuti.prepara) box.appendChild(el("p", { class: "modulo-nota", text: "Queste regole le ritrovi nella saletta (⚙️ Regole): puoi cambiarle anche con gli amici già dentro." }));
 
       // --- si gioca: a squadre o ognuno per sé ---
       var soloNo = el("div"), squadreBox = el("div");   // (le fasi e le squadre valgono solo a squadre)
@@ -1077,6 +1077,8 @@
       ], function () { return dove.modalita; }, function (v) { dove.modalita = v; pannello.hidden = (v !== "custom"); }));
 
       var nuovo = { tipo: "bonus", n: 2, bers: "se" };
+      // (nella schermata nuova i titolini dentro la sequenza sono piccoli: tutta la sequenza resta un riquadro solo)
+      var sottoT = aiuti.prepara ? "pp-sottotit" : "etichetta";
       pannello.appendChild(el("div", { class: "etichetta", text: "La tua sequenza di fasi" }));
       var listaFasi = el("div", { style: "display:flex;flex-direction:column;gap:6px;margin-bottom:8px" });
       pannello.appendChild(listaFasi);
@@ -1092,11 +1094,11 @@
           ]));
         });
       }
-      pannello.appendChild(el("div", { class: "etichetta", style: "margin:6px 0 4px", text: "Tipo di carta" }));
+      pannello.appendChild(el("div", { class: sottoT, style: "margin:6px 0 4px", text: "Tipo di carta" }));
       pannello.appendChild(rigaChip([{ val: "bonus", txt: "Bonus" }, { val: "malus", txt: "Malus" }], function () { return nuovo.tipo; }, function (v) { nuovo.tipo = v; }));
-      pannello.appendChild(el("div", { class: "etichetta", style: "margin:6px 0 4px", text: "Quante carte" }));
+      pannello.appendChild(el("div", { class: sottoT, style: "margin:6px 0 4px", text: "Quante carte" }));
       pannello.appendChild(rigaChip([{ val: 1, txt: "1" }, { val: 2, txt: "2" }, { val: 3, txt: "3" }], function () { return nuovo.n; }, function (v) { nuovo.n = v; }, 3));
-      pannello.appendChild(el("div", { class: "etichetta", style: "margin:6px 0 4px", text: "Su chi" }));
+      pannello.appendChild(el("div", { class: sottoT, style: "margin:6px 0 4px", text: "Su chi" }));
       pannello.appendChild(rigaChip([{ val: "se", txt: "Su di sé" }, { val: "avv", txt: "Agli avversari" }], function () { return nuovo.bers; }, function (v) { nuovo.bers = v; }));
       pannello.appendChild(el("div", { style: "display:flex;gap:8px;margin-top:8px" }, [
         el("button", { class: "btn btn-fantasma", style: "flex:1", text: "＋ Aggiungi", onclick: function () {

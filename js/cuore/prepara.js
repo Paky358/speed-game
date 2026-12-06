@@ -25,7 +25,11 @@
   var GIOCHI = [
     // gruppo 1 (6 dic 2026): solo i mattoncini comuni
     "arena", "balla", "biliardo", "chidinoi", "dadoveviene", "drop4", "garapesca", "hockey", "horto", "navale", "pallamatta", "patata",
-    "pecoranera", "prezzo", "quiz", "scalinata", "scopa2v2", "scopone", "stima", "taboo", "tombola", "tris", "trisgigante", "unaparola"
+    "pecoranera", "prezzo", "quiz", "scalinata", "scopa2v2", "scopone", "stima", "taboo", "tombola", "tris", "trisgigante", "unaparola",
+    // gruppo 2 (6 dic 2026): ritoccati nel gioco (aiuti.prepara, data-pp)
+    "asta", "astafanta", "blackjack", "poker", "calciobiliardo", "impostore", "memata", "ruota", "muro", "pendolo", "scopa",
+    // gruppo 3 (6 dic 2026): rifatti a mano (categorie fitte, gruppi che si aprono, le parole vostre)
+    "timeline", "sipero", "nomicose", "ordine", "scarabocchio", "lunghezza"
   ];
   // 👁️ cosa resta in vista (il resto va in «⚙️ Altre regole»): le parole dei titolini delle scelte che cambiano di più la partita
   // (il modo, le categorie o il tema, la durata o il numero di carte e di round). Un gioco senza riga qui: tutto in vista.
@@ -36,7 +40,18 @@
     hockey: { re: /./ }, horto: { re: /./ }, navale: { re: /bot/i }, pallamatta: { re: /./ }, patata: { re: /categorie/i },
     pecoranera: { re: /./ }, prezzo: { re: /formato|quanto dura/i }, quiz: { re: /./ }, scalinata: { re: /./ },
     scopa2v2: { re: /bot|punti/i }, scopone: { re: /^bravura dei bot$|variante|punti/i }, stima: { re: /./ }, taboo: { re: /^partita|giri|^carte$/i },
-    tombola: { re: /escono|segnano/i }, tris: { re: /bot|variante/i }, trisgigante: { re: /bot|modalit/i }, unaparola: { re: /./ }
+    tombola: { re: /escono|segnano/i }, tris: { re: /bot|variante/i }, trisgigante: { re: /bot|modalit/i }, unaparola: { re: /./ },
+    // (gruppo 2)
+    asta: { re: /crediti|^tema$|stagione|come si compra|giornata dopo/i }, astafanta: { re: /crediti|^tema$|stagione|come si compra/i, senza: true },
+    blackjack: { re: /puntata minima|quante mani|gara della serata|quota/i }, poker: { re: /che poker|avversari|bravura|torneo della serata/i, senza: true },
+    calciobiliardo: { re: /squadre|come si vince|fino a|quanto dura|bravura/i }, impostore: { re: /^mani$|impostori|si conoscono|cosa sa|la spia|come si vota/i },
+    memata: { re: /round|categorie/i }, ruota: { re: /frasi|manche|avversari|bravura/i }, muro: { re: /argomenti|quante domande/i },
+    pendolo: { re: /come giocare|ruolo|chi lancia|bravura/i }, scopa: { re: /come giocare|bravura|quanti al tavolo|punti/i },
+    // (gruppo 3)
+    timeline: { re: /che partita|carte per vincere|categorie|carte da piazzare|carte in tutto/i },
+    sipero: { re: /^si gioca$|quanto si gioca|quanti round/i }, nomicose: { re: /come si gioca|categorie classiche|quanti giri/i },
+    ordine: { re: /quante squadre|quante parole sul|mazzo|capo è/i }, scarabocchio: { re: /quanti giri|parole in partita/i },
+    lunghezza: { re: /come si gioca|temi delle scale/i }
   };
   function forzato() { var v = window.__prepara; if (!v) try { v = localStorage.getItem("sg-prepara"); } catch (e) {} return v || ""; }
   function variante(g) {
@@ -133,6 +148,8 @@
       if (n.classList.contains("pp-riq")) { riq = n; return; }
       if (n.classList.contains("pp-dentro")) { raggruppa(n); riq = null; return; }
       if (n.classList.contains("etichetta")) { riq = el("div", { class: "pp-riq" }); C.insertBefore(riq, n); riq.appendChild(n); return; }
+      // un gruppo che si apre toccando il titolo (<details> col titolino nel <summary>, es. i pacchetti di Nomi, Cose e Città): un riquadro intero
+      if (n.tagName === "DETAILS" && n.querySelector(":scope > summary.etichetta")) { riq = el("div", { class: "pp-riq pp-dett" }); C.insertBefore(riq, n); riq.appendChild(n); riq = null; return; }
       if (contiene(n, ".etichetta")) { n.classList.add("pp-dentro"); raggruppa(n); riq = null; return; }
       if (!riq) { riq = el("div", { class: "pp-riq pp-senza" }); C.insertBefore(riq, n); }
       riq.appendChild(n);
@@ -154,7 +171,10 @@
       if (chips.length < 2) return;
       G.classList.add("pp-scelte"); pulisci(G); chips.forEach(pulisci);
       var corti = chips.every(function (c) { return testoMt(c).length <= 11; });
-      if (chips.length === 2) G.classList.add("pp-due");
+      var quattro = chips.length === 4 && chips.every(function (c) { return testoMt(c).length <= (c.querySelector(".mi") ? 4 : 8); });   // (4 scelte cortissime: una riga, es. i punti della Scopa)
+      if (G.getAttribute("data-pp-col") === "4") G.classList.add("pp-col4", "pp-senza-icona");   // (il gioco chiede 4 per riga: tante scelte corte, es. le stagioni della Mini Asta)
+      else if (quattro) G.classList.add("pp-col4");
+      else if (chips.length === 2) G.classList.add("pp-due");
       else if (corti) G.classList.add("pp-col3");
       else if (chips.length === 3) G.classList.add("pp-col3", "pp-alti");
       else G.classList.add("pp-col2");
@@ -183,10 +203,13 @@
       var multi = G.getAttribute("data-pp") === "multi";
       var chips = [].filter.call(G.children, function (c) { return c.classList && (c.classList.contains("cat-chip") || multi && c.classList.contains("modo-chip")); });
       if (!chips.length) return;
+      if (chips.length < 2 && !G.classList.contains("cat-griglia")) return;   // (una categoria da sola in una riga del gioco, es. le tue categorie con la ✕: resta com'è)
       G.classList.add("pp-cat"); pulisci(G); chips.forEach(pulisci);
       var accese = chips.filter(function (c) { return c.classList.contains("attiva"); }).length;
       // una sola accesa = si sceglie UNA cosa (es. L'Infiltrato): come le scelte, da due un interruttore largo
       if (accese === 1 && !multi) { G.classList.add("pp-radio"); if (chips.length === 2) G.classList.add("pp-due"); else if (chips.length > 3) G.classList.add("pp-col3"); }
+      // tante (da 10): gettoni bassi col disegno accanto al nome, così stanno in meno spazio (es. i 16 temi delle scale)
+      else if (chips.length >= 10) { G.classList.add("pp-fitto"); fitto(G); }
       var riq = G.closest(".pp-riq");
       if (chips.length < 4 || (accese < 2 && !multi) || !riq || G.getAttribute("data-pp-tutte") === "no") return;   // (una sola accesa = si sceglie UNA cosa: niente «Tutte»)
       var b = el("button", { class: "pp-tutte", type: "button", onclick: function () {
@@ -207,7 +230,7 @@
     if (!variante(g) || !box) return box;
     box.__ppG = g;
     box.classList.add("pp-regole");
-    function tutto() { raggruppa(box); scelte(box); categorie(box); altre(box, g); vuoti(box); }
+    function tutto() { raggruppa(box); scelte(box); categorie(box); inRiga(box); altre(box, g); vuoti(box); }
     tutto();
     // un riquadro che il gioco svuota (titolino e scelte nascosti, es. «Si può sforare?» solo col formato giusto) sparisce
     if (!box.__ppVuoti && window.MutationObserver) {
@@ -230,7 +253,7 @@
   // Da chiuso dice quante sono cambiate da quelle di partenza: le regole di partenza le disegna il gioco una volta, prima,
   // in un riquadro che non si vede, senza leggere la memoria del telefono (crea). Le «firme» dei riquadri si confrontano.
   var VISTA_BASE = /modo|si gioca|come gioc|categor|argoment|tem[ai]\b|mazz|stagion|round|giri\b|turni|mani\b|carte|durat|quant[ei] |lunghezz|traguardo|partita|squadr|livell|epoca|bot\b/i;
-  function titolo(r) { var e = r.querySelector(":scope > .etichetta"); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function titolo(r) { var e = r.querySelector(":scope > .etichetta, :scope > details > summary.etichetta"); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
   function chiave(r) { return titolo(r).replace(/[\d.,]+/g, "#").replace(/[^\wÀ-ÿ# ]+/g, "").trim() || "·"; }
   function inVista(g, r) {
     if (r.classList.contains("pp-gente")) return true;
@@ -286,6 +309,37 @@
     g.impostazioni(box, imp, aiuti);
     return box;
   }
+  // 🔠 le categorie fitte: una parola che non sta nel gettone (es. «Videogiochi») mai spezzata a metà: quel gettone ha la scritta
+  // un filo più piccola («pp-stretto»), poi senza il disegno («pp-senza-ci»), e solo se non basta ancora la parola va a capo dove capita. Si misura quando si vede e
+  // quando cambia la misura dello schermo, mai a ogni tocco.
+  function fitto(G) {
+    function misura() {
+      if (!G.isConnected || !G.offsetWidth) return;
+      [].forEach.call(G.children, function (c) {
+        var t = [].filter.call(c.children, function (x) { return x.tagName === "SPAN" && !/\b(ci|spunta)\b/.test(x.className); })[0];
+        if (!t) return;
+        c.classList.remove("pp-stretto", "pp-senza-ci", "pp-spezza");
+        ["pp-stretto", "pp-senza-ci", "pp-spezza"].some(function (k) { if (t.scrollWidth <= t.clientWidth + 1) return true; c.classList.add(k); });
+      });
+    }
+    requestAnimationFrame(misura); setTimeout(misura, 450); setTimeout(misura, 1300);
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(misura); }); } catch (e) {}   // (il carattere arrivato dopo cambia le misure)
+    if (!G.__ppFitto) {
+      G.__ppFitto = true;
+      var w = 0;
+      var su = function () { if (!G.isConnected) { window.removeEventListener("resize", su); return; } if (G.offsetWidth && G.offsetWidth !== w) { w = G.offsetWidth; requestAnimationFrame(misura); } };   // (mai dentro l'avviso della misura: cambia l'altezza)
+      window.addEventListener("resize", su);
+      if (window.ResizeObserver) new ResizeObserver(su).observe(G);
+    }
+  }
+  // un titolino col solo «− 5 +» (es. le carte da piazzare): su una riga, il titolino a sinistra e i tasti a destra
+  function inRiga(box) {
+    [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) {
+      if (/\bpp-(in-riga|altre|gente|senza|dett)\b/.test(r.className)) return;
+      var k = [].filter.call(r.children, function (c) { return !c.classList.contains("pp-spiega"); });
+      if (k.length === 2 && k[0].classList.contains("etichetta") && k[1].classList.contains("stepper")) r.classList.add("pp-in-riga");
+    });
+  }
   function vuoti(box) {
     [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) {
       if (/\bpp-(altre|gente)\b/.test(r.className)) return;
@@ -299,7 +353,9 @@
     var tutti = [].filter.call(box.querySelectorAll(".pp-riq"), function (r) { return !/\bpp-(altre|gente)\b/.test(r.className) && !r.closest(".pp-altre"); });
     var via = tutti.filter(function (r) { return !inVista(g, r); });
     // (una regola sola: resta in vista, non vale un tocco in più; e se in vista non resterebbe niente, tutto in vista)
-    if (!A && (via.length < 2 || via.length === tutti.filter(function (r) { return titolo(r); }).length)) return;
+    // (si contano le regole che si vedono adesso: un riquadro nascosto dal gioco, es. i round speciali spenti dell'Asta, non vale un tocco in più)
+    var viaVive = via.filter(function (r) { return vivo(r) && !nascostoFino(r, box); });
+    if (!A && (viaVive.length < 2 || via.length === tutti.filter(function (r) { return titolo(r); }).length)) return;
     if (!A) {
       var n = el("span", { class: "pp-altre-n" }), chev = el("span", { class: "pp-chev", "aria-hidden": "true", text: "⌄" });
       var t = el("button", { class: "pp-altre-t", type: "button", "aria-expanded": "false" }, [ el("span", { class: "pp-altre-tt", text: "⚙️ Altre regole" }), n, chev ]);
@@ -308,6 +364,7 @@
       A._n = n; A._c = C;
       t.onclick = function () {
         var su = !A.classList.contains("aperta");
+        box.__ppTocco = true;   // (il tocco del giocatore vale per questa volta: da qui niente più aperto o chiuso da solo)
         A.classList.toggle("aperta", su); box.__ppAperta = su; t.setAttribute("aria-expanded", su ? "true" : "false");
         if (su) requestAnimationFrame(function () { try { A.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} });
       };
@@ -342,6 +399,39 @@
     });
     if (A.parentNode !== box || A !== box.lastElementChild) box.appendChild(A);
     A._agg();
+    seStaApri(box);
+  }
+  // «⚙️ Altre regole» parte APERTO se, aperto, sul telefono non si scorre (il Cervello, 6 dic 2026: nella Patata a 360x780 restava mezzo
+  // schermo vuoto). Si misura all'apertura (subito e quando la pagina si è sistemata) e quando cambia la misura dello schermo, mai a ogni
+  // tocco; un tocco del giocatore su «Altre regole» vale per quella volta (box.__ppTocco).
+  function scatola(n) {
+    for (var p = n && n.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      var o = getComputedStyle(p).overflowY;
+      if (o === "auto" || o === "scroll") return p;
+    }
+    return null;
+  }
+  function misuraAltre(box) {
+    var A = [].filter.call(box.children, function (n) { return n.classList.contains("pp-altre"); })[0];
+    if (box.__ppTocco || !A || A.hidden || !box.isConnected) return;
+    var S = scatola(box); if (!S || !S.clientHeight) return;
+    function metti(su) { if (A.classList.contains("aperta") === su) return; A.classList.toggle("aperta", su); A.querySelector(".pp-altre-t").setAttribute("aria-expanded", su ? "true" : "false"); box.__ppAperta = su; }
+    metti(true);
+    if (S.scrollHeight > S.clientHeight + 1) metti(false);   // (aperto si scorrerebbe: chiuso)
+  }
+  function seStaApri(box) {
+    if (box.__ppAuto) return;
+    box.__ppAuto = true;
+    function ora() { if (box.isConnected) misuraAltre(box); else fine(); }
+    function fine() { window.removeEventListener("resize", ora); if (ro) ro.disconnect(); }
+    requestAnimationFrame(ora); setTimeout(ora, 450);   // (all'apertura: subito, e quando copertina e caratteri sono arrivati)
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(ora); }); } catch (e) {}
+    window.addEventListener("resize", ora);
+    var ro = null;
+    requestAnimationFrame(function () {
+      var S = scatola(box);
+      if (S && window.ResizeObserver) { var h0 = S.clientHeight, w0 = S.clientWidth; ro = new ResizeObserver(function () { if (S.clientHeight !== h0 || S.clientWidth !== w0) { h0 = S.clientHeight; w0 = S.clientWidth; requestAnimationFrame(ora); } }); ro.observe(S); }
+    });
   }
 
   // ---- 👥 sullo stesso telefono: chi gioca, gettoni in fila col «+» ----

@@ -4518,7 +4518,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       }
       // i round speciali del programma vero: si accendono e si spengono uno per uno (accesi di base)
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Round speciali, come in TV" }));
-      var gs = el("div", { style: "display:grid;grid-template-columns:1fr 1fr;gap:8px" });
+      var gs = el("div", { "data-pp": "multi", style: "display:grid;grid-template-columns:1fr 1fr;gap:8px" });   // (data-pp: per «Prepariamo la partita» si accendono una per una, come le categorie)
       [["prenota", "🔔 Giochi veloci"], ["express", "🚂 Express"], ["veloce", "⚡ Giro finale"], ["finale", "🏆 Finale"], ["mistero", "❓ Mistero"]].forEach(function (r) {
         dove[r[0]] = true;
         if (r[0] === "finale" && aiuti.modo === "telefono") return;   // (la finale per tutti si gioca ognuno sul suo telefono: sullo stesso telefono non c'è)
