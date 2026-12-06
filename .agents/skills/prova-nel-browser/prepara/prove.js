@@ -1,5 +1,5 @@
 // 🧩 «PREPARIAMO LA PARTITA» (6 dic 2026, dal Cervello: il proprietario ha visto i fogli e ha detto «vai»). Si carica dopo copione-prova.js:
-//   prova.js --porta 8971 --carica prepara/prove.js --prova pp1,pp2,pp3,pp4,pp5,pp6
+//   prova.js --porta 8971 --carica prepara/prove.js --prova pp1,pp2,pp3,pp4,pp5,pp6,pp7
 // pp1: sullo stesso telefono (La Patata Bollente, dalla tessera della home): una schermata sola, la testata (nome, «Prepariamo la partita»),
 //      niente «La sala», chi gioca in fila col «+», l'amico nuovo col gettone dell'animaletto, «Comincia» spento finché manca qualcuno,
 //      le regole fini in «⚙️ Altre regole» (aperte da sole se ci stanno), il conto delle cambiate (anche quelle nascoste da un'altra scelta), tutto senza scorrere
@@ -8,11 +8,14 @@
 //      scelta fatta, la stima si rifà (aiuti.alCambioGiocatori, aiuti.giocatori vivo); le regole di partenza senza la memoria del telefono.
 // pp3: online nella Sala (La Patata Bollente): la saletta con la testata e il codice della Sala GRANDE (lo stesso del codice vero), anche
 //      sul telefono dell'amico; la finestra «⚙️ Regole» a tutto schermo coi riquadri e «Altre regole»; una regola cambiata resta contata.
-// pp4: «Contro il Bot» (Tris) con la testata e le regole nei riquadri; un gioco non ancora passato resta com'era (La sala di prima).
+// pp4: «Contro il Bot» (Tris) con la testata e le regole nei riquadri; con l'interruttore spento (window.__prepara = "no") un gioco torna com'era (La sala di prima).
 // pp5: Indovina il prezzo sullo stesso telefono in 3: formato e durata in vista, le categorie (10 riquadri) in «Altre regole»; «Si può sforare?» (solo col formato «Solo il prezzo»)
 //      sparisce tutto quando il gioco lo nasconde, anche la sua frase, e ricompare cambiando formato.
 // pp6: «⚙️ Altre regole» APERTE da sole se aperte ci stanno senza scorrere (Patata a 360x780), chiuse se no (360x600, Indovina il
 //      prezzo); si rimisura quando cambia la misura dello schermo, mai a un tocco; chiuse a mano restano chiuse.
+// pp7: il gruppo 3 a 360x780 in 4: Nomi, Cose e Città (categorie fitte in vista, niente «Tutte», i pacchetti nei loro gruppi che si aprono
+//      in «Altre regole»), Lunghezza d'Onda (i temi fitti in vista, «Si vince a» in «Altre regole»), La linea del tempo («Carte da piazzare»
+//      su una riga, Epoca e ricordi col loro tasto in «Altre regole»): nessuna parola che esce dal gettone, una schermata sola.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -199,7 +202,7 @@
     return "codice " + cod + " grande (" + fs + " px) per tutti e due, la finestra nuova, «1 cambiata» resta";
   } });
 
-  COPIONE.aggiungi("pp4", { nome: "Prepariamo la partita: Contro il Bot (Tris) e un gioco non ancora passato", fai: async function () {
+  COPIONE.aggiungi("pp4", { nome: "Prepariamo la partita: Contro il Bot (Tris) e l'interruttore spento", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
     misura("Paky", 360, 780); await W.dorme(300);
     var C = P.SGCuore;
@@ -209,14 +212,17 @@
     if (!/Regole/.test(tx(q(P, ".pp-passo")))) no("la testata contro il Bot non dice «Regole»: «" + tx(q(P, ".pp-passo")) + "»");
     if (!chip(P, ".pp-regole", "Difficile") && !chip(P, ".pp-regole", "Medio")) no("la bravura del Bot non si vede");
     sta(P, "Tris contro il Bot");
-    // un gioco non ancora passato: «La sala» di prima (la Linea del tempo, gruppo 3)
+    // l'interruttore spento: «La sala» di prima (la Linea del tempo; dal gruppo 3 tutti i giochi sono passati, tranne Lanterne)
     var tl = C.giocoDa("timeline");
-    if (C.prepara.on(tl)) return "(la Linea del tempo è già passata: niente da controllare)";
+    if (!C.prepara.on(tl)) no("la Linea del tempo doveva essere passata (gruppo 3)");
+    P.__prepara = "no";
+    if (C.prepara.on(tl)) no("con window.__prepara = no la Linea del tempo resta nuova");
     C.gruppo.splice(0, C.gruppo.length); C.gruppo.push({ nome: "Paky", emoji: "🙂" });
     C.schermataSala(tl, { modo: "telefono" });
     if (!await W.aspetta(function () { return q(P, ".sala-riga input"); }, 6000)) no("la Linea del tempo doveva avere «La sala» di prima");
     if (q(P, ".schermata.pp")) no("la Linea del tempo ha la testata nuova");
-    return "Tris contro il Bot nuovo, la Linea del tempo com'era";
+    P.__prepara = "";
+    return "Tris contro il Bot nuovo, la Linea del tempo passata e, con l'interruttore spento, com'era";
   } });
   COPIONE.aggiungi("pp5", { nome: "Prepariamo la partita: Indovina il prezzo, formato in vista e niente riquadri vuoti", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
@@ -287,5 +293,59 @@
     await W.dorme(700);
     if (q(P, ".schermata.pp .pp-altre").classList.contains("aperta")) no("Indovina il prezzo a 360x780: aperte si scorre, dovevano restare chiuse");
     return "Patata aperte a 360x780 e chiuse a 360x600 (anche cambiando misura), il tocco del giocatore resta; Indovina il prezzo chiuse";
+  } });
+  COPIONE.aggiungi("pp7", { nome: "Prepariamo la partita: il gruppo 3 (categorie fitte, gruppi che si aprono, «− 5 +» su una riga)", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var C = P.SGCuore, fatti = [];
+    async function apri(id) {
+      C.gruppo.splice(0, C.gruppo.length); [["Paky", "🙂"], ["Giulia", "🦊"], ["Marco", "🐯"], ["Sara", "🦄"]].forEach(function (p) { C.gruppo.push({ nome: p[0], emoji: p[1] }); });
+      [].forEach.call(P.document.querySelectorAll(".schermata.pp"), function (s) { s.classList.add("vecchia-pp7"); });
+      C.schermataPreGioco(C.giocoDa(id), { modo: "telefono" });
+      if (!await W.aspetta(function () { return q(P, ".schermata.pp:not(.vecchia-pp7) .pp-regole .pp-altre"); }, 10000)) no(id + ": niente schermata nuova con «Altre regole» («" + T(P).slice(0, 160) + "»)");
+      await W.dorme(1500);   // (le parole lunghe si misurano quando il carattere è arrivato)
+      return q(P, ".schermata.pp:not(.vecchia-pp7) .pp-regole");
+    }
+    function riqDi(box, re) { return [].filter.call(box.querySelectorAll(".pp-riq"), function (r) { var e = r.querySelector(":scope > .etichetta, :scope > details > summary.etichetta"); return e && re.test(tx(e)); })[0]; }
+    function senzaParoleRotte(box, cosa) {
+      [].forEach.call(box.querySelectorAll(".pp-fitto > .cat-chip"), function (c) {
+        var t = [].filter.call(c.children, function (x) { return x.tagName === "SPAN" && !/\b(ci|spunta)\b/.test(x.className); })[0];
+        if (t && t.scrollWidth > t.clientWidth + 1) no(cosa + ": «" + tx(t) + "» esce dal suo gettone (" + t.scrollWidth + " px in " + t.clientWidth + ", " + c.className + ")");
+      });
+    }
+    // Nomi, Cose e Città: le categorie classiche fitte e in vista, niente «Tutte» (massimo 8), i pacchetti nei loro <details> interi
+    var B = await apri("nomicose");
+    var cl = riqDi(B, /categorie classiche/i);
+    if (!cl || cl.closest(".pp-altre")) no("Nomi, Cose e Città: le categorie classiche dovevano restare in vista");
+    if (!cl.querySelector(".pp-fitto")) no("Nomi, Cose e Città: 16 categorie, dovevano essere gettoni fitti");
+    if (cl.querySelector(".pp-tutte")) no("Nomi, Cose e Città: «Tutte» con al massimo 8 categorie non ha senso");
+    var dd = [].slice.call(B.querySelectorAll("details"));
+    if (dd.length < 4) no("Nomi, Cose e Città: i pacchetti dovevano essere gruppi che si aprono (" + dd.length + ")");
+    dd.forEach(function (d) { var s = d.firstElementChild; if (!s || s.tagName !== "SUMMARY" || !s.classList.contains("etichetta")) no("Nomi, Cose e Città: un pacchetto ha perso il suo titolo (si legge «Dettagli»)"); if (!d.closest(".pp-dett")) no("Nomi, Cose e Città: un pacchetto fuori dal suo riquadro"); });
+    if (!dd[0].closest(".pp-altre")) no("Nomi, Cose e Città: i pacchetti dovevano stare in «Altre regole»");
+    senzaParoleRotte(B, "Nomi, Cose e Città");
+    sta(P, "Nomi, Cose e Città in 4");
+    fatti.push("Nomi, Cose e Città");
+    // Lunghezza d'Onda: i 16 temi fitti in vista, «Si vince a» in «Altre regole», una schermata sola
+    B = await apri("lunghezza");
+    var te = riqDi(B, /temi delle scale/i);
+    if (!te || te.closest(".pp-altre") || !te.querySelector(".pp-fitto")) no("Lunghezza d'Onda: i temi dovevano restare in vista, fitti");
+    var sv = riqDi(B, /si vince/i);
+    if (!sv || !sv.closest(".pp-altre")) no("Lunghezza d'Onda: «Si vince a» doveva stare in «Altre regole»");
+    senzaParoleRotte(B, "Lunghezza d'Onda");
+    sta(P, "Lunghezza d'Onda in 4");
+    fatti.push("Lunghezza d'Onda");
+    // La linea del tempo: «Carte da piazzare» su una riga col «− 5 +», l'Epoca e i ricordi (col tasto per scriverli) in «Altre regole»
+    B = await apri("timeline");
+    var ca = riqDi(B, /carte da piazzare/i);
+    if (!ca || ca.closest(".pp-altre") || !ca.classList.contains("pp-in-riga")) no("La linea del tempo: «Carte da piazzare» doveva restare in vista su una riga");
+    var ep = riqDi(B, /epoca/i);
+    if (!ep || !ep.closest(".pp-altre")) no("La linea del tempo: l'Epoca doveva stare in «Altre regole»");
+    var ri = riqDi(B, /nostri ricordi/i);
+    if (!ri || !ri.closest(".pp-altre") || !ri.querySelector(".tl-ric-btn")) no("La linea del tempo: il tasto dei ricordi doveva stare nel riquadro dei ricordi");
+    senzaParoleRotte(B, "La linea del tempo");
+    sta(P, "La linea del tempo in 4");
+    fatti.push("La linea del tempo");
+    return fatti.join(", ") + ": in una schermata, ognuno com'è giusto";
   } });
 })();

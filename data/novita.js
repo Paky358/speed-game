@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 540,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita in tutti i giochi",
+    descrizione: [
+      "🧩 La schermata sola prima di giocare arriva anche nella Linea del tempo, Una Vita Perfetta… Quasi, Nomi, Cose e Città, Parole in Codice, Disegna e Indovina e Stessa Lunghezza d'Onda.",
+      "🏷️ Quando le categorie sono tante (i temi della Lunghezza d'Onda, le categorie di Nomi, Cose e Città) i gettoni sono più bassi, col disegno accanto al nome: stanno tutte in vista senza scorrere.",
+      "📦 In Nomi, Cose e Città i pacchetti (Calcio, Cartoni animati, Videogiochi…) sono in «Altre regole»: tocca il nome di un pacchetto per aprirlo."
+    ]
+  },
+  {
     v: 539,
     data: "6 dicembre 2026",
     titolo: "Prepariamo la partita in altri 11 giochi",

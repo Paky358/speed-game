@@ -62,11 +62,11 @@ function scrivi(r) { righe.push(r); console.log(r); }
       const come = M;
       const ok = await ev(() => window.aspetta(() => window.finestra("Luca").document.querySelector(".schermata .sg-dal-gioco:not(.vecchio)"), 20000));
       if (!ok) { scrivi("NO " + G + " " + M + ": le regole non arrivano · " + (await ev(() => window.testo(window.finestra("Luca")).slice(0, 200)))); continue; }
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(1500);   // (le categorie fitte si misurano quando il carattere è arrivato)
       const d = await ev(() => {
         const D = window.finestra("Luca").document, S = D.querySelector(".schermata.pp") || D.querySelector(".schermata"), C = S.querySelector(".contenuto");
         const box = S.querySelector(".sg-dal-gioco"), A = box && box.querySelector(":scope > .pp-altre");
-        const tit = r => { const e = r.querySelector(":scope > .etichetta"); return e ? e.textContent.replace(/\s+/g, " ").trim() : "(senza titolino)"; };
+        const tit = r => { const e = r.querySelector(":scope > .etichetta, :scope > details > summary.etichetta"); return e ? e.textContent.replace(/\s+/g, " ").trim() : "(senza titolino)"; };
         const misura = () => ({ h: C.scrollHeight, c: C.clientHeight });
         const parte = !!(A && A.classList.contains("aperta"));
         if (parte) A.querySelector(".pp-altre-t").click();
