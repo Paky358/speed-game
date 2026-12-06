@@ -607,4 +607,34 @@ window.SG_STIMA_DOMANDE = [
   // https://consumercare.hasbro.com/en-ca/product/classic-jenga/2622533E-5056-9047-F5C4-A77AA2A86686 · https://en.wikipedia.org/wiki/Jenga
   { id: "13asmuq", c: "sport", d: "Quanti metri è lungo un campo da basket secondo le regole della FIBA, usate alle Olimpiadi?", r: 28, m: 500, u: "metri", x: "È largo 15 metri. Tutto misurato dall'interno delle linee." },
   // https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10.pdf · https://en.wikipedia.org/wiki/Basketball_court
+  { id: "u7qfdx", c: "storia", d: "Quanti giorni impiegò la giornalista Nellie Bly a fare il giro del mondo, nel 1889-1890?", r: 72, m: 2000, u: "giorni", x: "Il suo viaggio fu ispirato dal romanzo di Jules Verne: il suo eroe ce ne metteva 80." },
+  // https://en.wikipedia.org/wiki/Nellie_Bly · https://www.mentalfloss.com/history/nellie-blys-72-day-trip-around-world
+  { id: "1cgebm0", c: "storia", d: "Quanti chili pesa il Codex Gigas, il più grande manoscritto medievale arrivato fino a noi?", r: 75, m: 1000, u: "kg", x: "Secondo la tradizione servì la pelle di 160 animali per fare le sue pagine." },
+  // https://en.wikipedia.org/wiki/Codex_Gigas · https://bookriot.com/2015/07/15/10-things-know-devils-bible/
+  { id: "9maehv", c: "cibo", d: "Quanti millilitri contiene la bottiglietta ufficiale, di Giugiaro, dell'Aceto Balsamico Tradizionale di Modena?", r: 100, m: 500, u: "millilitri", x: "Ricorda il vecchio fiasco dal corpo tondo usato dagli assaggiatori di aceto." },
+  // https://it.wikipedia.org/wiki/Aceto_balsamico_tradizionale_di_Modena · https://www.emiliadelizia.com/the-giugiaro-bottle-a-symbol-of-tradition-for-aceto-balsamico-tradizionale-di-modena/
+  { id: "efgqum", c: "arte", d: "Quanti capitoli ha «Le avventure di Pinocchio» di Collodi nell'edizione in volume del 1883?", r: 36, m: 1000, u: "capitoli", x: "Il libro uscì in volume nel febbraio 1883, dopo la pubblicazione a puntate." },
+  // https://it.wikipedia.org/wiki/Le_avventure_di_Pinocchio._Storia_di_un_burattino · https://www.libraccio.it/riassunti-libri/le-avventure-di-pinocchio-carlo-collodi
+  { id: "i44lpk", c: "arte", d: "Quanti versi ha in tutto l'Orlando furioso di Ariosto nell'edizione del 1532?", r: 38736, m: 500000, u: "versi", x: "È scritto in ottave: strofe di otto endecasillabi." },
+  // https://it.wikipedia.org/wiki/Orlando_furioso · https://swh.princeton.edu/~graphicarts/2008/12/one_of_the_longest_poems_in_eu.html
+  { id: "wzwaje", c: "corpo", d: "Quanti millimetri era alto Chandra Bahadur Dangi, l'uomo adulto più basso mai misurato?", r: 546, m: 20000, u: "mm", x: "Per il record fu misurato tre volte in 24 ore." },
+  // https://it.wikipedia.org/wiki/Chandra_Bahadur_Dangi · https://www.guinnessworldrecords.com/news/2012/2/shortest-man-world-record-its-official%21-chandra-bahadur-dangi-is-smallest-adult-of-all-time
+  { id: "pv7c78", c: "corpo", d: "Quanti millimetri misurava la lingua di Nick Stoeberl nel 2012, dalla punta al centro del labbro superiore chiuso?", r: 101, m: 2000, u: "mm", x: "Era la lingua più lunga di un uomo; il record prima era del britannico Stephen Taylor." },
+  // http://www.guinnessworldrecords.com/world-records/longest-tongue · https://nbcbayarea.com/news/local/nick-stoeberl-of-santa-cruz-has-longest-tongue-in-recorded-history-guinness-book-of-world-records/126223
+  { id: "1ftvu25", c: "corpo", d: "Quanti millimetri misuravano i capelli di Xie Qiuping, la donna con i capelli più lunghi mai misurati?", r: 5627, m: 50000, u: "mm", x: "Li faceva crescere dal 1973, da quando aveva 13 anni." },
+  // https://www.guinnessworldrecords.com/world-records/longest-hair-(female) · https://en.wikipedia.org/wiki/Xie_Qiuping
+  { id: "aybty5", c: "corpo", d: "Da quante ossa è formato il viso, senza contare il cranio?", r: 14, m: 100, u: "ossa", x: "La mandibola è l'unico osso mobile della testa, a parte gli ossicini dell'orecchio." },
+  // https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton · https://www.kenhub.com/en/library/anatomy/the-viscerocranium
+  { id: "k3jqph", c: "scienza", d: "Quanti rivetti, cioè chiodi di ferro, tengono insieme i pezzi della Torre Eiffel (circa)?", r: 2500000, m: 50000000, u: "rivetti", x: "Solo un terzo di questi rivetti fu messo direttamente sul posto." },
+  // https://en.wikipedia.org/wiki/Eiffel_Tower · https://artsandculture.google.com/exhibit/AQIqOkVv
+  { id: "1d4p7hx", c: "scienza", d: "Quanti byte di RAM aveva in tutto la console Atari 2600, uscita nel 1977?", r: 128, m: 20000, u: "byte", x: "Alcune cartucce di gioco aggiungevano altra RAM." },
+  // https://en.wikipedia.org/wiki/Atari_2600_hardware · https://carleton.ca/scs/vintage-computing/item/vin156/
+  { id: "x8scy5", c: "scienza", d: "Quanti milligrammi pesa un carato, l'unità con cui si pesano diamanti e pietre preziose?", r: 200, m: 20000, u: "mg", x: "La definizione attuale fu approvata a Parigi nel 1907, a una conferenza internazionale sui pesi e le misure." },
+  // https://en.wikipedia.org/wiki/Carat_(mass) · https://www.gia.edu/gia-about/4Cs-carat
+  { id: "1d7ig8h", c: "scienza", d: "Quanti litri contiene, circa, un barile di petrolio?", r: 159, m: 4000, u: "litri", x: "Il barile è fissato a 42 galloni americani." },
+  // https://en.wikipedia.org/wiki/Barrel_(unit) · https://www.capp.ca/en/glossary/barrel/
+  { id: "1tq4tx2", c: "scienza", d: "Quanti chili (circa) pesava il computer di guida delle navicelle Apollo che portarono l'uomo sulla Luna?", r: 32, m: 4000, u: "kg", x: "Aveva circa 2.000 parole di memoria di lavoro e 36.000 di memoria fissa." },
+  // https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html · https://en.wikipedia.org/wiki/Apollo_Guidance_Computer
+  { id: "1a5sjxy", c: "scienza", d: "Quanti dischi da 61 cm (24 pollici) c'erano nel primo disco rigido commerciale, l'IBM RAMAC del 1956?", r: 50, m: 2000, u: "dischi", x: "Teneva circa 5 milioni di caratteri." },
+  // https://en.wikipedia.org/wiki/IBM_305_RAMAC · https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/
 ];

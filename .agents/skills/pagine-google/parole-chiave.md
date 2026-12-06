@@ -34,6 +34,7 @@ niente promesse false; gli indirizzi delle pagine NON cambiano.
 | Al Galoppo! | corsa dei cavalli online | corsa dei cavalli gioco online · gioco cavalli gratis | suggerito da Google; il nome viene dopo nel titolo |
 | Palla Matta | gioco dei pioli online | gioco della pallina che rimbalza | il nome dell'originale non si scrive |
 | Calcio a Dischi | calcio con le pedine online | gioco di calcio con le pedine | suggerito da Google |
+| Biliardo | biliardo online con amici | gioco del biliardo · palla 8 online · biliardo gratis | 6 dic 2026: il nome del gioco è già la parola cercata; mai nomi di app di biliardo |
 | Scopa · Scopa 2 contro 2 · Scopone | scopa / scopone online | con amici · gratis · a coppie · scientifico | cercatissimi, i titoli c'erano già |
 | Black Jack | blackjack online gratis | blackjack online gratis con amici · senza soldi | la gente scrive «blackjack» attaccato |
 | Poker | poker online con amici | poker online con amici gratis · senza soldi | suggerito da Google; le monete sono finte |

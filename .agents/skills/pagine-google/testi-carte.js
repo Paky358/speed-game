@@ -123,5 +123,16 @@ module.exports = {
       { t: "Chi gioca e come", p: ["Si gioca in 1 contro 1, in 2 contro 1 o in 2 contro 2, con persone e Bot mescolati come volete. Si vince arrivando per primi ai gol scelti, oppure con più gol allo scadere nella partita a tempo. Se finisce pari ci sono i rigori.", "Potete giocare contro il Bot, sullo stesso telefono, oppure online in due. Chi apre la partita manda il codice o il link su WhatsApp. Online avete 30 secondi per tirare."] },
       { t: "Un gioco di strategia", p: ["Prima di cominciare scegliete la formazione: Classica, Catenaccio, All'attacco, Rombo o Muro. Nelle partite a squadre c'è anche il passaggio: se l'ultima a toccare la palla è una pedina del vostro stesso team, tirate ancora entro 5 secondi.", "È un gioco dove un'idea fa la differenza: mira, forza, rimbalzo e un pizzico di fortuna."] }
     ]
+  },
+  biliardo: {
+    titolo: "Biliardo online con gli amici: palla 8, 9 e 10",
+    descr: "Gioca a biliardo online con gli amici, gratis dal telefono: mira col dito, dosa la forza e metti l'effetto. Palla 8, 9 e 10, anche contro il Bot.",
+    h1: "Biliardo: mira, forza ed effetto, dal telefono",
+    intro: "Un tavolo vero, con le palle che rotolano e rimbalzano sulle sponde come al bar. Giri la stecca col dito, scegli la forza, metti l'effetto e mandi le palle in buca. Contro il Bot, con un amico sullo stesso telefono o online. Gratis.",
+    sezioni: [
+      { t: "Come si tira", p: ["Appoggia il dito sul tavolo e giralo intorno alla bianca: la stecca gira con lui. Per i ritocchi piccoli c'è la rotella. Poi tiri indietro la barra della forza e la lasci: più la tiri, più forte parte il colpo.", "Toccando la bianca grande scegli dove colpirla: sopra la fai andare avanti, sotto la fai tornare indietro, di lato curva dopo la sponda. Mentre miri, una lente ingrandisce il punto dove la bianca toccherà la palla."] },
+      { t: "Palla 8, 9 e 10", p: ["Nella palla 8 uno prende le piene e l'altro le spezzate: chi le manda tutte in buca e poi mette la nera nella buca che ha detto, vince.", "Nella palla 9 e nella palla 10 si colpisce sempre per prima la palla col numero più basso, e vince chi mette in buca l'ultima. Potete scegliere anche il regolamento (ufficiale, da bar o all'inglese) e le buche più strette."] },
+      { t: "Chi gioca e come", p: ["Da soli contro il Bot, che ha diversi livelli di bravura, oppure in due passandovi il telefono: se siete di più, chi vince resta al tavolo. Online in due, ognuno dal suo telefono: chi apre la partita manda il codice o il link su WhatsApp e gli altri amici possono guardare.", "C'è anche il torneo a eliminazione per la serata, e alla fine si rivede il colpo più bello della partita."] }
+    ]
   }
 };

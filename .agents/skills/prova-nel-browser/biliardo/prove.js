@@ -1,7 +1,7 @@
 // 🎱 BILIARDO, palla 8 (4 dic 2026, ramo biliardo). Le prove nel browser coi telefoni finti (profili finti, mai account veri).
 // Uso (Edge invisibile, il server della copia acceso sulla porta):
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8987 --carica biliardo/prove.js --prova bi0,bi1,bi2,bi3,bi4,bi5 --rifai
-// bi0 Nascosto: la tessera «Biliardo» c'è solo per IL PAPPONE (GIOCHI_NASCOSTI), Giulia non la vede.
+// bi0 Visibile a tutti (dal 6 dic 2026 sera): la tessera «Biliardo» c'è per IL PAPPONE e per Giulia (prima era nascosta: GIOCHI_NASCOSTI).
 // bi1 Contro il Bot: IL PAPPONE tira col dito finto (il colpo che sceglierebbe un Bot bravo), il Bot tira da solo; mai due che tirano;
 //     si arriva alla fine (o a 60 tiri) senza errori, la fine dice chi ha vinto.
 // bi2 Online in 2 + Bea che guarda col link: a ogni tiro può tirare solo chi tocca; dopo ogni tiro le palle sono nello STESSO posto
@@ -115,13 +115,12 @@
     return misureOk(w, nome + " " + L + "x" + H);
   }
 
-  // ---------- bi0: nascosto ----------
-  aggiungi("bi0", { nome: "Biliardo nascosto: la tessera c'è solo per IL PAPPONE", fai: async function () {
+  // ---------- bi0: visibile a tutti (dal 6 dic 2026 sera; prima nascosto) ----------
+  aggiungi("bi0", { nome: "Biliardo visibile a tutti: la tessera c'è per IL PAPPONE e per Giulia", fai: async function () {
     var P = await W.apriTel(PAP, { x: 0 }), G = await W.apriTel("Giulia", { x: 185 });
     if (!await W.aspetta(function () { return A.tessera(P, "Biliardo"); }, 8000)) no("IL PAPPONE non vede la tessera");
-    await W.aspetta(function () { return G.document.querySelectorAll(".tessera").length > 5; }, 8000);
-    if (A.tessera(G, "Biliardo")) no("Giulia vede la tessera del Biliardo");
-    return "solo IL PAPPONE";
+    if (!await W.aspetta(function () { return A.tessera(G, "Biliardo"); }, 8000)) no("Giulia non vede la tessera del Biliardo");
+    return "la vedono tutti";
   } });
 
   // ---------- bi1: contro il Bot ----------

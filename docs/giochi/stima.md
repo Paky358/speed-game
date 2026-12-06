@@ -37,6 +37,13 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
   Sonnet (tiene da 4 a 7 su 10) e da me a campione; massimo 3 domande dello stesso tipo. Tutte quelle nel gioco stanno in
   `D:/SG-stima-prove/domande/critica/vere-tutte.jsonl` (da lì `node fai-dati.js critica/vere-tutte.jsonl`), l’elenco corto in `gia-usate.txt`.
 - Sul gruppo: «Che percentuale di noi…?», divertenti, mai imbarazzanti per uno solo (critico: `D:/SG-stima-prove/domande/critica/`).
+- **Il giro 2 delle domande** (dal 6 dic 2026 sera, chiesto dal proprietario tramite il Cervello: «dobbiamo aggiungere più domande»). Tutto in
+  `D:/SG-stima-prove/domande/giro2/` (LEGGIMI): scrittori e critici Sonnet coi modelli (`MODELLO-scrittore.md`, `MODELLO-critico.md`), poi le
+  scelte di Claude in `scelte/` e `approvate.txt`; `node unisci.js` le mette in `vere-tutte.jsonl` e nel gioco. **Il tono** (il proprietario: «domande
+  un po' più chill, divertenti, curiosità interessanti… quante api in un alveare»): curiosità che fanno dire «davvero?!» (animali, corpo,
+  cibo, vita di tutti i giorni, record buffi), al massimo una misura secca su dieci. **Il massimo della colonna** lo scrive un aiutante che
+  NON vede la risposta (`MODELLO-massimi.md`), poi Claude toglie quelli ridicoli: quelli scritti da chi conosce la risposta erano troppo
+  stretti (le risposte finivano tutte in cima). Pezzo 1 (6 dic 2026 sera): 318 vere e 206 sul gruppo.
 
 ## Online
 Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi

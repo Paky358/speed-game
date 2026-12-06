@@ -8,6 +8,11 @@
 // qv2 la Sala (IL PAPPONE, Luca e Giulia): in «Scegli un gioco» le due tessere con la copertina e la riga dei posti; «Chi gioca?» col
 //     nome del gioco; il voto «Scegliamo insieme» coi due giochi (anche sui telefoni degli amici); il Quiz scelto dalla Sala porta
 //     tutti nella sua saletta.
+// qv3 il Biliardo visibile a tutti (6 dic 2026 sera): Luca, non IL PAPPONE, vede la tessera con la copertina; «Come giocate?» con
+//     «Contro il Bot», «Su questo telefono» e «Online»; «Contro il Bot» apre «Prepariamo la partita»; i trofei si aprono (il Biliardo
+//     per ora non ne ha: la lista la manda il proprietario).
+// qv4 il Biliardo nella Sala (IL PAPPONE, Luca e Giulia): la tessera con la copertina e la riga dei posti; in 3 «Si gioca in 2: come
+//     fate?» con «Torneo» e «Una sfida»; «Chi gioca?» con «👑 Chi vince resta»; il voto «Scegliamo insieme» col Biliardo su tutti.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, T = A.T, vm = A.vm;
@@ -94,5 +99,56 @@
     if (!await W.aspetta(function () { return ((vm(Cq) || {}).players || []).length === 3; }, 15000)) no("nella saletta del Quiz non arrivano tutti e 3 (" + JSON.stringify(((vm(Cq) || {}).players || []).map(function (p) { return p.nome; })) + ")");
     [P, L, G].forEach(function (w, k) { var e = errori(w); if (e.length) no(["IL PAPPONE", "Luca", "Giulia"][k] + ", errori: " + e.slice(0, 2).join(" / ")); });
     return righe.join(" · ") + " · «Chi gioca?» e il voto coi nomi giusti · tutti e 3 nella saletta del Quiz";
+  } });
+  var BIL = { id: "biliardo", nome: "Biliardo" };
+  COPIONE.aggiungi("qv3", { nome: "Il Biliardo visibile a tutti: home con la copertina, «Come giocate?», «Prepariamo la partita», trofei", fai: async function () {
+    var L = await W.apriTel("Luca", { x: 0 }), C;
+    if (!await W.aspetta(function () { return L.document.querySelectorAll(".home [data-gioco]").length > 5; }, 15000)) no("la home di Luca non ha le tessere");
+    C = L.SGCuore;
+    if (C.eProprietario && C.eProprietario()) no("Luca risulta IL PAPPONE: la prova non vale");
+    if (!C.giochi.some(function (x) { return x.id === BIL.id; })) no("il Biliardo non è nella lista dei giochi di Luca (Sala, torneo, voto, trofei)");
+    var t = await tesseraBuona(L, ".home [data-gioco='biliardo']", BIL, "home");
+    if (t.getAttribute("data-cat") !== "sfida") no("la tessera del Biliardo ha la categoria «" + t.getAttribute("data-cat") + "»");
+    t.click();
+    var modi = await W.aspetta(function () { var m = A.modiVisti(L); return m.length ? m : null; }, 10000);
+    if (!modi) no("dopo la tessera del Biliardo niente «Come giocate?» («" + T(L).slice(0, 120) + "»)");
+    var tm = modi.join(" / ");
+    [/Contro il Bot/, /Su questo telefono/, /Online/].forEach(function (re) { if (!re.test(tm)) no("Biliardo: in «Come giocate?» manca " + re + " (" + tm + ")"); });
+    // «Contro il Bot»: la schermata nuova (testata col nome, «Regole»); «Su questo telefono»: anche la fila di chi gioca
+    if (!W.clicca(L, /Contro il Bot/, ".modo-grande")) no("non riesco a toccare «Contro il Bot»");
+    if (!await W.aspetta(function () { return L.document.querySelector(".schermata.pp .pp-nome"); }, 15000)) no("«Contro il Bot» non apre la schermata nuova («" + T(L).slice(0, 160) + "»)");
+    var nome = L.document.querySelector(".pp-nome"); if (!nome || nome.textContent !== "Biliardo") no("la testata della schermata nuova dice «" + (nome && nome.textContent) + "»");
+    if (L.document.documentElement.scrollHeight > L.innerHeight + 1) no("la schermata del Biliardo contro il Bot scorre");
+    C.tornaHome(); await W.dorme(500);
+    t = await tesseraBuona(L, ".home [data-gioco='biliardo']", BIL, "home"); t.click();
+    if (!await W.aspetta(function () { return W.clicca(L, /Su questo telefono/, ".modo-grande"); }, 8000)) no("non riesco a toccare «Su questo telefono»");
+    if (!await W.aspetta(function () { return L.document.querySelector(".schermata.pp .pp-gente"); }, 15000)) no("«Su questo telefono» non apre «Prepariamo la partita» («" + T(L).slice(0, 160) + "»)");
+    if (!/Prepariamo la partita/i.test((L.document.querySelector(".pp-passo") || {}).textContent || "")) no("la testata non dice «Prepariamo la partita»");
+    if (L.document.documentElement.scrollHeight > L.innerHeight + 1) no("«Prepariamo la partita» del Biliardo scorre");
+    C.tornaHome(); await W.dorme(500);
+    C.schermataSfide(); await W.dorme(600);
+    var nt = C.trofeiDi(BIL.id).length;
+    var e = errori(L); if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
+    return "Come giocate?: " + tm + " · Prepariamo la partita ok · trofei del Biliardo: " + nt;
+  } });
+
+  COPIONE.aggiungi("qv4", { nome: "Il Biliardo nella Sala: la tessera, torneo e sfida, «Chi gioca?», il voto «Scegliamo insieme»", fai: async function () {
+    var Z = await A.salaConAmici(["Luca", "Giulia"]), P = Z.w.Paky, L = Z.w.Luca, G = Z.w.Giulia, C = P.SGCuore;
+    if (!await W.aspetta(function () { return W.clicca(P, /Scegli (un|il primo) gioco|Prossimo gioco/); }, 5000)) no("non trovo «Scegli un gioco» nella Sala");
+    if (!await W.aspetta(function () { return P.document.querySelector(".griglia-giochi .tessera"); }, 5000)) no("«Scegli un gioco» non ha le tessere");
+    var t = await tesseraBuona(P, ".griglia-giochi .tessera[data-gioco='biliardo']", BIL, "Sala");
+    var et = t.querySelector(".tess-adue"), riga = et ? et.textContent : "(nessuna)";
+    t.click();
+    if (!await W.aspetta(function () { return /Si gioca in 2/.test(T(P)); }, 8000)) no("il Biliardo in 3 non chiede «Si gioca in 2: come fate?» («" + T(P).slice(0, 140) + "»)");
+    if (!/Torneo/.test(T(P)) || !/Una sfida/.test(T(P))) no("in «Biliardo in 3» mancano «Torneo» o «Una sfida» («" + T(P).slice(0, 200) + "»)");
+    var gb = C.giochi.filter(function (x) { return x.id === BIL.id; })[0];
+    C.schermataChiGioca(gb, function () {}, { resta: function () {} }); await W.dorme(500);
+    if (!/Chi gioca/.test(T(P)) || !/Biliardo/.test(T(P))) no("«Chi gioca?» non dice il Biliardo («" + T(P).slice(0, 140) + "»)");
+    if (!P.document.querySelector(".cg-resta")) no("in «Chi gioca?» manca «👑 Chi vince resta»");
+    C.salaVotoApri(["biliardo", "quiz", "tris"]);
+    var voti = await W.aspetta(function () { return [P, L, G].every(function (w) { var x = w.document.querySelector(".sala-voto"); return x && x.textContent.indexOf("Biliardo") >= 0; }); }, 8000);
+    if (!voti) no("il voto non mostra il Biliardo a tutti (Paky «" + T(P).slice(0, 80) + "», Luca «" + T(L).slice(0, 80) + "», Giulia «" + T(G).slice(0, 80) + "»)");
+    [P, L, G].forEach(function (w, k) { var e = errori(w); if (e.length) no(["IL PAPPONE", "Luca", "Giulia"][k] + ", errori: " + e.slice(0, 2).join(" / ")); });
+    return "Sala «" + riga + "» · torneo e sfida · «Chi gioca?» con Chi vince resta · il voto su tutti e 3";
   } });
 })();

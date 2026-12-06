@@ -38,14 +38,14 @@ var PAGINE = [
   ["ordine", "parole-in-codice"], ["scarabocchio", "disegna-e-indovina"], ["lunghezza", "stessa-lunghezza-d-onda"], ["balla", "balla-colossale"],
   ["memata", "memata"], ["sipero", "una-vita-perfetta"], ["chidinoi", "chi-di-noi"], ["nomicose", "nomi-cose-citta"], ["unaparola", "una-parola-sola"],
   ["patata", "patata-bollente"], ["dadoveviene", "indovina-il-paese"], ["quiz", "quiz"], ["stima", "indovina-il-numero"], ["muro", "il-muro"], ["prezzo", "prezzo"], ["ruota", "ruota"],
-  ["asta", "asta"], ["scalinata", "scalinata"], ["horto", "al-galoppo"], ["pallamatta", "palla-matta"], ["calciobiliardo", "calcio-a-dischi"],
+  ["asta", "asta"], ["scalinata", "scalinata"], ["horto", "al-galoppo"], ["pallamatta", "palla-matta"], ["calciobiliardo", "calcio-a-dischi"], ["biliardo", "biliardo"],
   ["scopa", "scopa"], ["scopa2v2", "scopa-a-coppie"], ["scopone", "scopone"], ["blackjack", "blackjack"], ["poker", "poker"],
   ["tris", "tris"], ["trisgigante", "tris-gigante"], ["drop4", "quattro-in-fila"], ["hockey", "air-hockey"]
 ];
 // quanti giocatori, scritto a mano dove il conto delle schede direbbe una cosa strana (i giochi a due, le coppie)
 var GIOCATORI = {
   tris: "In due, o contro il Bot", trisgigante: "In due, o contro il Bot", drop4: "In due, o contro il Bot", hockey: "In due, o contro il Bot",
-  calciobiliardo: "Da 2 a 4, anche coi Bot", scopa: "In 2 o in 3, anche contro il Bot", scopa2v2: "In 4 a coppie: i posti vuoti li fanno i Bot",
+  calciobiliardo: "Da 2 a 4, anche coi Bot", biliardo: "In due, o contro il Bot", scopa: "In 2 o in 3, anche contro il Bot", scopa2v2: "In 4 a coppie: i posti vuoti li fanno i Bot",
   scopone: "In 4 a coppie: i posti vuoti li fanno i Bot", poker: "Da 2 a 10, anche contro i Bot"
 };
 

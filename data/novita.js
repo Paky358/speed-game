@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 541,
+    data: "6 dicembre 2026",
+    titolo: "🎱 Il Biliardo è arrivato",
+    descrizione: [
+      "🎱 Un tavolo vero, con le palle che rotolano e rimbalzano sulle sponde: giri la stecca col dito intorno alla bianca, tiri indietro la barra della forza e lasci. Toccando la bianca grande metti l'effetto, e mentre miri una lente ti fa vedere dove la colpirai.",
+      "9️⃣ Palla 8, ma anche Palla 9 e Palla 10, col regolamento che preferite (ufficiale, da bar o all'inglese) e, se volete, le buche più strette.",
+      "🤖 Contro il Bot, in due passandovi il telefono (se siete di più, chi vince resta al tavolo) oppure online, ognuno dal suo telefono, con gli amici che guardano. C'è anche nel torneo a eliminazione della serata."
+    ]
+  },
+  {
     v: 540,
     data: "6 dicembre 2026",
     titolo: "Prepariamo la partita in tutti i giochi",
