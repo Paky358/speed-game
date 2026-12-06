@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 533,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: scegli la carta col dito",
+    descrizione: [
+      "👆 Fai scorrere il dito sulle tue carte: quella sotto il dito sale e sul tavolo si accendono le carte che prenderebbe. Passi da una carta all'altra senza staccare il dito.",
+      "✋ Quando stacchi il dito la carta resta su: toccala ancora e la giochi. Se tocchi da un'altra parte torna giù, se tocchi un'altra carta sale quella.",
+      "📳 Mentre scorri la pagina sta ferma e il telefono non vibra: vibra solo quando la carta parte."
+    ]
+  },
+  {
     v: 532,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: i tempi giusti",

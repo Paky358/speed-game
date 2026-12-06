@@ -937,10 +937,10 @@
       var cel = mont.mano[c.id];
       if (!cel) {
         cel = K.cartaEl(el, c, G.wH, "", function () { Cl.tapMano(c.id); }); mont.mano[c.id] = cel; mont.manoW.appendChild(cel); nuoveMano.push(cel);
-        K.anteprimaPresa(cel, function () {   // 👀 col dito sopra: si accendono le carte che prenderebbe
+        K.anteprimaPresa(cel, function () {   // 👀 ✋ col dito sopra: si accendono le carte che prenderebbe
           var v = Cl.vm; if (!v || v.spett || v.turno !== v.io || v.fase !== "gioco" || v.presa || Cl.sel.carta || !mont) return null;
           var cc = trova(v.mano, c.id); return cc ? K.daAccendere(cc, v.tavolo, mont.tav) : null;
-        });
+        }, function () { Cl.tapMano(c.id); });
       }
       ordine.push(cel);
       cel.classList.toggle("sel", Cl.sel.carta === c.id);
@@ -954,6 +954,7 @@
       ordine = ordine.concat(mont.dorsiMano);
     }
     K.manoPiatta(ordine, G);
+    if (K.rinfrescaAnteprima) K.rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
     var nome0 = vm.spett ? escH(String(vm.nomi[io] || "").slice(0, 12)) : "";
     var testoPrese = vm.spett && Cl.notaGuardo
       ? "👀 " + Cl.notaGuardo + " · " + (tocca0 ? "tocca a <b>" + nome0 + "</b>" : "prese: <b>" + vm.preseMia + "</b>")

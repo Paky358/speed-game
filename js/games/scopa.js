@@ -960,7 +960,8 @@
       ".sc-pf .sc-mano-riga .sc-carta{position:absolute;transform-origin:50% 100%;transition:transform .2s,opacity .2s,left .3s,top .3s,rotate .3s;box-shadow:0 4px 12px rgba(0,0,0,.5)}",
       ".sc-pf.tuo .sc-mano-riga .sc-carta{transform:translateY(-5px)}",
       ".sc-pf .sc-mano-riga .sc-carta.sp-puo{box-shadow:0 0 0 3px rgba(105,219,124,.9),0 4px 12px rgba(0,0,0,.5)}",   // (lo Scopone: la carta che può prendere, col suo alone verde)
-      ".sc-pf .sc-mano-riga .sc-carta.sel,.sc-pf .sc-mano-riga .sc-carta.guardo{transform:translateY(-16px);z-index:30!important}",   // (la carta toccata sale e passa davanti: nello Scopone le carte si coprono)
+      ".sc-pf .sc-mano-riga .sc-carta.sel,.sc-pf .sc-mano-riga .sc-carta.guardo{transform:translateY(-16px);z-index:30!important}",
+      ".sc-pf .sc-mano-riga .sc-carta.guardo{transition:transform .12s,opacity .2s,left .3s,top .3s,rotate .3s}",   // (✋ scorrere il dito: la carta sale subito)   // (la carta toccata sale e passa davanti: nello Scopone le carte si coprono)
       ".sc-pf .sc-mano-riga .sc-carta.inviata{transform:translateY(-24px) scale(.94);opacity:.5}",
       ".sc-pf .sc-mano-riga .sc-dorso{position:absolute}",
       ".sc-pf .sc-prese{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}",   // (le prese si vedono nel mazzetto; la scritta resta solo per chi legge lo schermo)
@@ -1257,8 +1258,8 @@
   }
   // ⏱️ I TEMPI DEL TAVOLO (6 dic 2026, il proprietario dopo averci giocato: «va tutto troppo veloce, da quando lanci la carta,
   // a quando si prende, quando vengono visti i punteggi; l'unica cosa che terrei così veloce è quando vengono distribuite…
-  // per il resto voglio più calma»; poi, rigiocando: le mosse «solo di poco», circa +30%, il conto a fine mano «di un po' di
-  // più», vedi CONTO_PASSO). Valgono per la Scopa (a due e in tre), la Scopa a coppie e lo Scopone, in tutti i modi
+  // per il resto voglio più calma»; poi, rigiocando: le mosse «solo di poco», il conto a fine mano «di più», vedi CONTO_PASSO).
+  // Valgono per la Scopa (a due e in tre), la Scopa a coppie e lo Scopone, in tutti i modi
   // (online, contro i Bot, sullo stesso telefono). La distribuzione ha i suoi tempi, veloce come prima. In millisecondi.
   // Online sono uguali su tutti i telefoni: ognuno li fa partire quando arriva la mossa, e chi tiene la partita aspetta che
   // finiscano prima di andare avanti (dopoPresa, dopoScopa, dopoResto; i Bot pensano almeno «pensa»).
@@ -1329,35 +1330,97 @@
     }
   }
 
-  // 👀 COSA PRENDI, PRIMA DI GIOCARE (6 dic 2026, il proprietario tramite il Cervello): col dito appoggiato su una carta della
-  // mano (col mouse: passandoci sopra) la carta sale e in tavola si accendono quelle che prenderebbe (tutte le prese possibili;
-  // con una carta uguale in tavola solo quella, la regola la sa già catture). Niente da prendere: niente luce.
-  // Si gioca come sempre, alzando il dito sulla carta; con più prese possibili si sceglie poi col tocco, come prima.
-  // quali() → null (non è il momento) o la lista delle carte in tavola da accendere (anche vuota: sale solo la carta)
-  var ANTE = null;
-  function anteprimaPresa(cel, quali) {
-    function on() {
-      if (ANTE && ANTE.cel === cel) return;
-      spegniAnteprima();
-      var l = null; try { l = quali(); } catch (e) { l = null; }
-      if (!l) return;
-      ANTE = { cel: cel, l: l };
-      cel.classList.add("guardo");
-      l.forEach(function (e) { e.classList.add("vedi"); });
-      document.addEventListener("pointerup", spegniAnteprima, true);
-      document.addEventListener("pointercancel", spegniAnteprima, true);
+  // 👀 COSA PRENDI, PRIMA DI GIOCARE (6 dic 2026, il proprietario tramite il Cervello) e ✋ SCORRERE IL DITO SULLA MANO
+  // (6 dic 2026, il proprietario): col dito che scorre sulla mano la carta sotto il dito sale e in tavola si accendono quelle che
+  // prenderebbe (tutte le prese possibili; con una carta uguale in tavola solo quella: lo sa già catture). Si passa da una carta
+  // all'altra senza staccare il dito (nello Scopone anche da una fila all'altra). Staccato il dito, l'ultima carta resta su e il
+  // tavolo resta acceso: un altro tocco su quella carta la gioca (con più prese possibili si sceglie poi col tocco, come prima);
+  // un tocco da un'altra parte la fa tornare giù; toccare un'altra carta la alza al suo posto. Col mouse: passandoci sopra sale,
+  // il clic la gioca. Resta tutto su questo telefono (niente in rete finché la carta non parte) e non vibra mai: vibra solo
+  // la carta che parte (lo fa il gioco). Il clic «da solo», senza dito (le prove, la tastiera), gioca subito come prima.
+  // anteprimaPresa(cel, quali, gioca): quali() → null (non è il momento) o le carte in tavola da accendere (anche nessuna:
+  // sale solo la carta); gioca() = quello che fa il tocco (giocarla, o con più prese cominciare a scegliere)
+  var ANTE = null, DITO = null, DITO_PRONTO = false;
+  function accendi(cel) {
+    if (ANTE && ANTE.cel === cel) return true;
+    var l = null; try { l = cel._quali ? cel._quali() : null; } catch (e) { l = null; }
+    if (!l) return false;
+    spegniAnteprima();
+    ANTE = { cel: cel, l: l };
+    cel.classList.add("guardo");
+    l.forEach(function (e) { e.classList.add("vedi"); });
+    if (DITO && DITO.da !== cel) DITO.cambiato = true;
+    return true;
+  }
+  function cartaSotto(x, y) {   // la carta della mano sotto il dito (o null)
+    var n = document.elementFromPoint(x, y);
+    while (n && n.nodeType === 1) { if (n._quali) return n; n = n.parentNode; }
+    return null;
+  }
+  function anteprimaPresa(cel, quali, gioca) {
+    cel._quali = quali; cel._gioca = gioca || null;
+    cel.style.touchAction = "none";   // (il dito resta nostro: la pagina non scorre e il «tira giù» non parte)
+    prontoDito();
+    cel.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var era = !!(ANTE && ANTE.cel === cel);
+      DITO = { id: e.pointerId, da: cel, era: era, cambiato: false, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, raf: 0 };
+      if (!accendi(cel)) DITO.spento = true;   // (non è il momento: il dito non fa niente, il clic decide il gioco)
+    });
+    cel.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !DITO) accendi(cel); });
+  }
+  function prontoDito() {
+    if (DITO_PRONTO) return; DITO_PRONTO = true;
+    document.addEventListener("pointermove", function (e) {
+      if (!DITO || e.pointerId !== DITO.id || DITO.spento) return;
+      DITO.x = e.clientX; DITO.y = e.clientY;
+      if (DITO.raf) return;
+      DITO.raf = requestAnimationFrame(function () {   // (una volta per fotogramma: scorrevole anche sui telefoni lenti)
+        if (!DITO) return; DITO.raf = 0;
+        var c = cartaSotto(DITO.x, DITO.y); if (c) accendi(c);
+      });
+    }, true);
+    function giu(e) {
+      if (!DITO || e.pointerId !== DITO.id) return;
+      var d = DITO; DITO = null; if (d.raf) cancelAnimationFrame(d.raf);
+      if (d.spento) return;   // (non era il momento: il clic che segue fa quello che faceva prima, es. «aspetta il tuo turno» o la scelta)
+      d.da._salta = Date.now();   // (il clic che segue l'ha già deciso il dito)
+      if (e.type !== "pointerup") return;
+      var c = cartaSotto(e.clientX, e.clientY);
+      if (c && (!ANTE || c !== ANTE.cel)) { if (accendi(c)) d.cambiato = true; }
+      // un tocco su una carta che era già su (il dito non è andato su altre carte e si stacca lì): parte
+      var fermo = Math.abs(e.clientX - d.x0) < 14 && Math.abs(e.clientY - d.y0) < 14;
+      if (d.era && !d.cambiato && ANTE && ANTE.cel === d.da && (c === d.da || (!c && fermo))) {
+        var g = d.da._gioca; spegniAnteprima(); if (g) g();
+      }
     }
-    cel.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button === 0) on(); });
-    cel.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") on(); });
-    cel.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && ANTE && ANTE.cel === cel) spegniAnteprima(); });
+    document.addEventListener("pointerup", giu, true);
+    document.addEventListener("pointercancel", giu, true);
+    document.addEventListener("pointerdown", function (e) {   // un tocco da un'altra parte: la carta torna giù
+      if (!ANTE) return;
+      var t = e.target; while (t && t.nodeType === 1) { if (t._quali) return; t = t.parentNode; }
+      spegniAnteprima();
+    }, true);
+    document.addEventListener("click", function (e) {   // il clic dopo il dito: niente da rifare
+      var t = e.target; while (t && t.nodeType === 1) { if (t._quali) { if (t._salta && Date.now() - t._salta < 900) { t._salta = 0; e.stopPropagation(); e.preventDefault(); } return; } t = t.parentNode; }
+    }, true);
   }
   function spegniAnteprima() {
-    document.removeEventListener("pointerup", spegniAnteprima, true);
-    document.removeEventListener("pointercancel", spegniAnteprima, true);
     if (!ANTE) return;
     ANTE.cel.classList.remove("guardo");
     ANTE.l.forEach(function (e) { e.classList.remove("vedi"); });
     ANTE = null;
+  }
+  // a ogni disegno: la carta su è ancora della mano e tocca ancora a me? Le carte accese restano quelle giuste (o giù)
+  function rinfrescaAnteprima() {
+    if (!ANTE) return;
+    var cel = ANTE.cel, l = null;
+    if (document.body.contains(cel)) { try { l = cel._quali(); } catch (e) { l = null; } }
+    if (!l) { spegniAnteprima(); return; }
+    ANTE.l.forEach(function (e) { if (l.indexOf(e) < 0) e.classList.remove("vedi"); });
+    l.forEach(function (e) { e.classList.add("vedi"); });
+    ANTE.l = l;
+    if (!cel.classList.contains("guardo")) cel.classList.add("guardo");
   }
   // le carte in tavola che prenderebbe questa carta (tutte quelle di ogni presa possibile)
   function daAccendere(carta, tavolo, elDi) {
@@ -1400,8 +1463,8 @@
     return { d: d, p: SEMI.filter(function (s) { return best[s]; }).map(function (s) { return [best[s].id, PRIM[best[s].v]]; }) };
   }
   // 🧮 IL CONTO A FINE MANO COME UNO SPETTACOLO (6 dic 2026, il proprietario tramite il Cervello: «a passi, usando gli stessi
-  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (6 dic 2026, più calma, poi «il conto un po'
-  // più lento»: da 2,8 a 3,7 s l'uno, tutto sotto i 20 s; prima 1,5 s l'uno e sotto i 10 s):
+  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (6 dic 2026, più calma, poi «il conto più
+  // lento»: da 2,8 a 3,7 s l'uno, tutto sotto i 20 s; prima 1,5 s l'uno e sotto i 10 s):
   // Carte (il numero sale, chi vince si accende), Denari (escono solo i denari, contati), Settebello (salta fuori da chi ce l'ha),
   // Primiera (la carta migliore di ogni seme col suo valore, poi la somma), Scope (le carte di traverso), le regole in più
   // (lo Scopone: la Napola), poi i punti della mano volano sul punteggio. La stessa carta può uscire più volte (il settebello:
@@ -2436,11 +2499,12 @@
       var cel = m.mano[c.id];
       if (!cel) {
         cel = cartaEl(el, c, G.wH);
-        cel.addEventListener("click", function () { var mm = scMount; if (!mm || mm.C !== C || C.uscito) return; if (mm.mioTurno) C.tapMano(c.id); else mm.aspetta(); });
-        anteprimaPresa(cel, function () {   // 👀 col dito sopra: si accendono le carte che prenderebbe
+        var tocca = function () { var mm = scMount; if (!mm || mm.C !== C || C.uscito) return; if (mm.mioTurno) C.tapMano(c.id); else mm.aspetta(); };
+        cel.addEventListener("click", tocca);
+        anteprimaPresa(cel, function () {   // 👀 ✋ col dito sopra: si accendono le carte che prenderebbe
           var mm = scMount; if (!mm || mm.C !== C || C.uscito || !mm.mioTurno || C.sel.carta) return null;
           var cc = trova(C.vm.mano, c.id); return cc ? daAccendere(cc, C.vm.tavolo, mm.tav) : null;
-        });
+        }, tocca);
         m.mano[c.id] = cel; m.manoRiga.appendChild(cel); nuoveMano.push(cel);
       }
       ordine.push(cel);
@@ -2449,6 +2513,7 @@
     });
     for (var mid in m.mano) if (!viviM[mid]) { m.mano[mid].remove(); delete m.mano[mid]; }
     manoPiatta(ordine, G);
+    rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
     var prTxt = (cb.guarda ? "le carte di " + esc(corto(vm.nomi.io, 14)) + " · prese" : "le tue prese") + " <b>" + vm.preseIo + "</b>" + (vm.settebelloIo ? " · settebello" : "") + (vm.scopeIo ? " · scope " + vm.scopeIo : "");
     if (m.prTxt !== prTxt) { m.prTxt = prTxt; m.prese.innerHTML = prTxt; }
 
@@ -4224,7 +4289,7 @@
     // 🟣 il tavolo piatto (Scopa a coppie)
     piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
-    sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
+    sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
     TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,
     // i punti da raggiungere (anche Scopa 2 vs 2 e Scopone)
     traguardoDa: traguardoDa, testoTraguardo: testoTraguardo, partitaFinita: partitaFinita, sceltaTraguardo: sceltaTraguardo

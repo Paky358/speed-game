@@ -1875,10 +1875,10 @@
         var e = mont.mano[c.id];
         if (!e) {
           e = C().cartaEl(el, c, G.wH, "", function () { cb.onCella(c.id); }); mont.manoW.appendChild(e); mont.mano[c.id] = e; nuoveMano.push(e);
-          if (K.anteprimaPresa) K.anteprimaPresa(e, function () {   // 👀 col dito sopra: si accendono le carte che prenderebbe
+          if (K.anteprimaPresa) K.anteprimaPresa(e, function () {   // 👀 ✋ col dito sopra: si accendono le carte che prenderebbe
             var u = ultimo, s0 = u && u.st; if (!s0 || !mont || s0.guardo || s0.turno !== 0 || s0.fase !== "gioco" || s0.presa || s0.resto || (u.sel && u.sel.carta)) return null;
             var cc = trova(s0.mani[0], c.id); return cc ? K.daAccendere(cc, s0.tavolo, mont.tav) : null;
-          });
+          }, function () { cb.onCella(c.id); });
         }
         ordine.push(e);
         e.classList.toggle("sel", sel.carta === c.id);
@@ -1886,6 +1886,7 @@
         e.style.cursor = mioTurno ? "pointer" : "";
       });
       K.manoPiatta(ordine, G);
+      if (K.rinfrescaAnteprima) K.rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
       var scNoi = st.scope[0] + st.scope[2], preseTxt;
       if (guardo) preseTxt = "👀 Guardi le carte di <b>" + escP(st.nomi[0]) + "</b>" + (turno0 ? " · è il suo turno" : "") + " · 🔄 cambia";
       else preseTxt = (mioTurno && opz.online ? "<span class='sp-tocca'>👉 Tocca a te!</span>" : "") + "prese coppia: <b>" + mie.length + "</b>" + (trova(mie, "D7") ? " · 7💰" : "") + (scNoi ? " · scope " + scNoi : "") + (mioTurno && !opz.online ? " · <b style='color:var(--n-mini)'>tocca a te</b>" : "");
