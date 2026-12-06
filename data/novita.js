@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 539,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita in altri 11 giochi",
+    descrizione: [
+      "🧩 La schermata sola prima di giocare arriva anche in L'Asta, Mini Asta del Fanta, Black Jack, Poker, Calcio a Dischi, L'Infiltrato, Memata, La Ruota Fortunata, Il Muro e Scopa.",
+      "⚙️ «Altre regole» si apre da solo quando le regole ci stanno tutte nello schermo: niente più spazio vuoto. Se lo apri o lo chiudi tu, resta come l'hai lasciato.",
+      "📅 Nella Mini Asta del Fanta le stagioni stanno 4 per riga, e tutto entra senza scorrere."
+    ]
+  },
+  {
     v: 538,
     data: "6 dicembre 2026",
     titolo: "Prepariamo la partita: una schermata sola prima di giocare",

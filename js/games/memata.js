@@ -1345,7 +1345,7 @@
       scelta("Meme da cambiare (in tutta la partita)", "cambi", [1, 3, 5, 10, 50, 0], function (n) { return n ? String(n) : "∞ Senza limite"; }, dove.cambi);
       // 🗂️ le categorie: «🎲 A sorte a ogni giro» (di partenza) oppure una o più categorie fisse (a ogni round una di quelle)
       box.appendChild(el("div", { class: "etichetta", text: "Categorie dei meme" }));
-      var gc = el("div", { class: "modo-griglia", style: "display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))" });
+      var gc = el("div", { class: "modo-griglia", "data-pp": "multi", "data-pp-tutte": "no", style: "display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))" });   // (data-pp: per «Prepariamo la partita» sono categorie, «A sorte» fa da «Tutte»)
       var bSorte = el("button", { class: "modo-chip", style: "justify-content:center;grid-column:1/-1", onclick: function () { dove.cat = []; salva(); ridisegna(); } }, [el("div", { class: "mt", text: "🎲 A sorte a ogni giro" })]);
       gc.appendChild(bSorte);
       var bCat = CATEGORIE.map(function (c) {

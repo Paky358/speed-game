@@ -1,8 +1,8 @@
 // 🧩 «PREPARIAMO LA PARTITA» (6 dic 2026, dal Cervello: il proprietario ha visto i fogli e ha detto «vai»). Si carica dopo copione-prova.js:
-//   prova.js --porta 8971 --carica prepara/prove.js --prova pp1,pp2,pp3,pp4,pp5
+//   prova.js --porta 8971 --carica prepara/prove.js --prova pp1,pp2,pp3,pp4,pp5,pp6
 // pp1: sullo stesso telefono (La Patata Bollente, dalla tessera della home): una schermata sola, la testata (nome, «Prepariamo la partita»),
 //      niente «La sala», chi gioca in fila col «+», l'amico nuovo col gettone dell'animaletto, «Comincia» spento finché manca qualcuno,
-//      le regole fini in «⚙️ Altre regole» chiuse, il conto delle cambiate (anche quelle nascoste da un'altra scelta), tutto senza scorrere
+//      le regole fini in «⚙️ Altre regole» (aperte da sole se ci stanno), il conto delle cambiate (anche quelle nascoste da un'altra scelta), tutto senza scorrere
 //      a 360x780, la partita parte.
 // pp2: i giochi che guardano quanti siete: un gioco finto con una scelta e la stima «In N»: aggiungere e togliere qualcuno NON cancella la
 //      scelta fatta, la stima si rifà (aiuti.alCambioGiocatori, aiuti.giocatori vivo); le regole di partenza senza la memoria del telefono.
@@ -11,6 +11,8 @@
 // pp4: «Contro il Bot» (Tris) con la testata e le regole nei riquadri; un gioco non ancora passato resta com'era (La sala di prima).
 // pp5: Indovina il prezzo sullo stesso telefono in 3: formato e durata in vista, le categorie (10 riquadri) in «Altre regole»; «Si può sforare?» (solo col formato «Solo il prezzo»)
 //      sparisce tutto quando il gioco lo nasconde, anche la sua frase, e ricompare cambiando formato.
+// pp6: «⚙️ Altre regole» APERTE da sole se aperte ci stanno senza scorrere (Patata a 360x780), chiuse se no (360x600, Indovina il
+//      prezzo); si rimisura quando cambia la misura dello schermo, mai a un tocco; chiuse a mano restano chiuse.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -29,6 +31,13 @@
   async function conto(P, atteso, cosa) {
     var ok = await W.aspetta(function () { var n = q(P, ".pp-altre-n"); return n && tx(n) === atteso; }, 3000);
     if (!ok) no(cosa + ": «Altre regole» dice «" + tx(q(P, ".pp-altre-n")) + "», doveva dire «" + atteso + "»");
+  }
+  // «⚙️ Altre regole»: aperte o chiuse col tocco del giocatore (se il gioco le ha già aperte da solo, niente tocco)
+  async function altre(P, su, dentro) {
+    var Ar = q(P, (dentro || "") + " .pp-altre"); if (!Ar) no("niente «Altre regole»");
+    if (Ar.classList.contains("aperta") !== su) { Ar.querySelector(".pp-altre-t").click(); await W.dorme(150); }
+    if (Ar.classList.contains("aperta") !== su) no("«Altre regole» non si " + (su ? "aprono" : "chiudono"));
+    return Ar;
   }
   function sta(P, cosa) {
     var C = q(P, ".schermata.pp > .contenuto"); if (!C) no(cosa + ": niente schermata nuova");
@@ -65,17 +74,14 @@
     var em = P.SGCuore.gruppo[1] && P.SGCuore.gruppo[1].emoji;
     if (P.SGCuore.prepara.EMO.indexOf(em) < 0) no("Giulia non ha un animaletto (" + em + ")");
     if (com.disabled) no("«Comincia» doveva accendersi in due");
-    // «Altre regole»: chiuse, nessuna cambiata, tutto senza scorrere
+    // «Altre regole»: a 360x780 ci stanno, quindi sono APERTE da sole; nessuna cambiata, tutto senza scorrere
     var Ar = q(P, ".pp-altre");
     if (!Ar) no("niente «Altre regole»");
-    if (Ar.classList.contains("aperta")) no("«Altre regole» dovevano essere chiuse");
-    if (P.getComputedStyle(Ar.querySelector(".pp-altre-c")).display !== "none") no("le regole fini si vedono da chiuse");
+    if (!await W.aspetta(function () { return Ar.classList.contains("aperta"); }, 2000)) no("a 360x780 «Altre regole» ci stanno: dovevano essere aperte da sole");
     if (!chip(P, ".pp-regole > .pp-riq", "Anche difficili")) no("le categorie dovevano restare in vista");
     await conto(P, "", "all'inizio");
     sta(P, "360x780");
-    // si apre, si cambia, si conta
-    Ar.querySelector(".pp-altre-t").click(); await W.dorme(150);
-    if (!Ar.classList.contains("aperta")) no("«Altre regole» non si aprono");
+    // si cambia, si conta
     var vite3 = chip(P, ".pp-altre-c", "3"); if (!vite3) no("niente «3» nelle vite"); vite3.click();
     await conto(P, "· 1 cambiata", "le vite a 3");
     var seg = chip(P, ".pp-altre-c", "Segreta"); if (!seg) no("niente «Segreta»"); seg.click();
@@ -87,8 +93,8 @@
     chip(P, ".pp-altre-c", "A vista").click();
     await conto(P, "· 1 cambiata", "la miccia di nuovo a vista");
     if (!await W.aspetta(function () { return !tempo.hidden; }, 2000)) no("con la miccia a vista il tempo doveva tornare");
-    Ar.querySelector(".pp-altre-t").click(); await W.dorme(150);
-    if (Ar.classList.contains("aperta")) no("«Altre regole» non si chiudono");
+    await altre(P, false);
+    if (P.getComputedStyle(Ar.querySelector(".pp-altre-c")).display !== "none") no("le regole fini si vedono da chiuse");
     await conto(P, "· 1 cambiata", "da chiuse");
     // si parte
     com.click();
@@ -153,7 +159,7 @@
     // «Altre regole» (Bonus e Malus): conta le cambiate rispetto alle regole di partenza
     var Ar = q(P, ".pp-altre"); if (!Ar) no("niente «Altre regole» (Bonus e Malus)");
     await conto(P, "", "all'inizio");
-    Ar.querySelector(".pp-altre-t").click(); await W.dorme(100);
+    await altre(P, true);
     chip(P, ".pp-altre-c", "Sì").click();
     await conto(P, "· 1 cambiata", "Bonus sì");
     return "la scelta resta (5) con 3 e con 2, la stima si rifà, la memoria non si tocca, il conto delle cambiate";
@@ -180,7 +186,7 @@
     if (!F) no("la finestra delle regole non è quella nuova");
     var Ar = q(P, ".pp-finestra .pp-altre"); if (!Ar) no("niente «Altre regole» nella finestra");
     await conto(P, "", "nella finestra");
-    Ar.querySelector(".pp-altre-t").click(); await W.dorme(100);
+    await altre(P, true, ".pp-finestra");
     chip(P, ".pp-finestra .pp-altre-c", "2").click();
     await conto(P, "· 1 cambiata", "due vite");
     W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(300);
@@ -229,7 +235,8 @@
     // il formato «Come in TV» nasconde «Si può sforare?»: il riquadro sparisce tutto (anche la sua frase)
     if (sf.offsetHeight > 0 || P.getComputedStyle(sf).display !== "none") no("«Si può sforare?» col formato «Come in TV»: il riquadro si vede ancora (" + tx(sf) + ")");
     sta(P, "Indovina il prezzo in 3");
-    var t = q(P, ".pp-altre-t"); t.click(); await W.dorme(300);
+    if (q(P, ".pp-altre").classList.contains("aperta")) no("Indovina il prezzo aperto si scorre: «Altre regole» dovevano restare chiuse");
+    await altre(P, true); await W.dorme(150);
     if (sf.offsetHeight > 0) no("aperte le Altre regole, «Si può sforare?» si vede col formato «Come in TV»");
     // «Solo il prezzo»: ricompare, e il conto dice 1 cambiata
     var solo = chip(P, ".pp-regole", "🎯 Solo il prezzo"); if (!solo) no("niente «Solo il prezzo»");
@@ -239,5 +246,46 @@
     solo = chip(P, ".pp-regole", "📺 Come in TV"); if (solo) solo.click(); await W.dorme(300);
     if (sf.offsetHeight > 0) no("tornati a «Come in TV», «Si può sforare?» si vede ancora");
     return "formato in vista, categorie in Altre regole; «Si può sforare?» sparisce e torna col formato";
+  } });
+  COPIONE.aggiungi("pp6", { nome: "Prepariamo la partita: «Altre regole» aperte se ci stanno, chiuse se si scorre, il tocco vale per quella volta", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
+    var C = P.SGCuore, g = C.giocoDa("patata");
+    async function apri(L, H) {
+      misura("Paky", L, H); await W.dorme(300);
+      C.gruppo.splice(0, C.gruppo.length); [["Paky", "🙂"], ["Giulia", "🦊"], ["Marco", "🐯"]].forEach(function (p) { C.gruppo.push({ nome: p[0], emoji: p[1] }); });
+      C.schermataPreGioco(g, { modo: "telefono" });
+      if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-altre"); }, 8000)) no("niente «Altre regole» (" + L + "x" + H + ")");
+      await W.dorme(700);
+      return q(P, ".schermata.pp .pp-altre");
+    }
+    // 360x780: ci stanno, aperte da sole e niente si scorre
+    var Ar = await apri(360, 780);
+    if (!Ar.classList.contains("aperta")) no("a 360x780 «Altre regole» dovevano essere aperte");
+    sta(P, "360x780 con «Altre regole» aperte");
+    // lo schermo diventa basso (senza toccare niente): si chiudono da sole
+    misura("Paky", 360, 600); await W.dorme(700);
+    if (Ar.classList.contains("aperta")) no("a 360x600 aperte si scorrerebbe: dovevano chiudersi da sole");
+    misura("Paky", 360, 780); await W.dorme(700);
+    if (!Ar.classList.contains("aperta")) no("tornato a 360x780, dovevano riaprirsi da sole");
+    // un tocco su un'altra scelta non le muove
+    var vite = chip(P, ".pp-altre-c", "2"); if (vite) { vite.click(); await W.dorme(500); }
+    if (!Ar.classList.contains("aperta")) no("un tocco su una regola le ha chiuse");
+    // il tocco del giocatore vale per quella volta: chiuse a mano restano chiuse anche se lo schermo cambia
+    await altre(P, false);
+    misura("Paky", 360, 800); await W.dorme(700);
+    if (Ar.classList.contains("aperta")) no("chiuse a mano, si sono riaperte da sole");
+    // 360x640: la schermata nuova parte chiusa (aperte si scorrerebbe)
+    var A2 = await apri(360, 600);
+    if (A2.classList.contains("aperta")) no("a 360x600 «Altre regole» dovevano partire chiuse");
+    sta(P, "360x600 con «Altre regole» chiuse");
+    // Indovina il prezzo (categorie in Altre regole): a 360x780 chiuse
+    C.gruppo.splice(1);
+    misura("Paky", 360, 780); await W.dorme(300);
+    C.gruppo.push({ nome: "Giulia", emoji: "🦊" });
+    C.schermataPreGioco(C.giocoDa("prezzo"), { modo: "telefono" });
+    if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-altre"); }, 8000)) no("Indovina il prezzo: niente «Altre regole»");
+    await W.dorme(700);
+    if (q(P, ".schermata.pp .pp-altre").classList.contains("aperta")) no("Indovina il prezzo a 360x780: aperte si scorre, dovevano restare chiuse");
+    return "Patata aperte a 360x780 e chiuse a 360x600 (anche cambiando misura), il tocco del giocatore resta; Indovina il prezzo chiuse";
   } });
 })();

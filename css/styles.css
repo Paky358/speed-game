@@ -4785,6 +4785,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-regole .pp-due > .modo-chip.attiva{ background:linear-gradient(180deg, rgba(255,79,134,.30), rgba(224,34,90,.18)); }
 .oro .pp-regole .pp-col3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
 .oro .pp-regole .pp-col2{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.oro .pp-regole .pp-col4{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; }
+.oro .pp-regole .pp-col4 > .modo-chip{ padding:7px 2px; }
+.oro .pp-regole .pp-col4.pp-senza-icona > .modo-chip .mi{ display:none; }
+.oro .pp-regole .pp-col4 > .modo-chip .mt{ font-size:.84rem; }
 .oro .pp-regole .pp-alti > .modo-chip{ flex-direction:column; gap:3px; padding:7px 4px; }
 .oro .pp-regole .pp-alti > .modo-chip .mt{ font-size:.82rem; }
 .oro .pp-regole .pp-col2 > .modo-chip{ justify-content:flex-start; text-align:left; }
@@ -4863,8 +4867,8 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pp-altre.aperta .pp-chev{ transform:rotate(180deg); }
 .pp-altre:not(.aperta) > .pp-altre-c{ display:none; }
 .oro .pp-altre-c{ padding:0 10px 3px; }
-.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:10px 0 9px; margin:0; }
-.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:8px; right:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:8px 0 7px; margin:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:6px; right:0; }
 /* i gruppi di scelte che si accendono una per una (data-pp="multi", es. i round speciali della Ruota): come le categorie */
 .oro .pp-regole .pp-cat > .modo-chip{ width:auto; flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px; border-radius:12px;
   text-align:center; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }
