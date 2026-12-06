@@ -1205,7 +1205,7 @@
       var imp = {}, box = null;
       if (typeof g.impostazioni === "function") {
         box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
-        try { g.impostazioni(box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
+        try { cuore.faiRegole(g, box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
         catch (e) { setTimeout(function () { throw e; }, 0); }   // (si gioca lo stesso; l'errore resta in console)
       }
       R = sala.regole[g.id] = { box: box, imp: imp };
@@ -1294,7 +1294,7 @@
     var imp = {}, box = null;
     if (typeof g.impostazioni === "function") {
       box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
-      try { g.impostazioni(box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
+      try { cuore.faiRegole(g, box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
       catch (e) { setTimeout(function () { throw e; }, 0); }
     }
     Object.keys(impPrima || {}).forEach(function (k) { imp[k] = impPrima[k]; });

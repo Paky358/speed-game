@@ -9,6 +9,27 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 538,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita: una schermata sola prima di giocare",
+    descrizione: [
+      "🧩 In 24 giochi, prima di cominciare, c'è una schermata sola: in alto il gioco con la sua copertina, sotto chi gioca e le regole. Gli altri giochi arrivano presto.",
+      "👥 Sullo stesso telefono chi gioca sta in fila: tocca «+» per aggiungere un amico (nome e animaletto), tocca un gettone per cambiarlo o toglierlo. Se aggiungi qualcuno, le scelte che avevi fatto restano.",
+      "⚙️ In vista solo le scelte che cambiano di più la partita; le altre stanno in «Altre regole», che ti dice quante ne hai cambiate.",
+      "🔑 Online il codice della Sala è grande in alto, facile da leggere agli amici."
+    ]
+  },
+  {
+    v: 537,
+    data: "6 dicembre 2026",
+    titolo: "Due giochi nuovi: Il Quiz e Indovina il Numero",
+    descrizione: [
+      "💡 Il Quiz: votate la categoria e rispondete tutti insieme, ognuno dal suo telefono. La facile vale 400, la media 500, la difficile 600: giusta prendi i punti, sbagliata li perdi. E prima di ogni domanda mandate i poteri agli amici: melma, bombe, ghiaccio, giostra, tarlo e fretta. Solo online, da 2 a 10.",
+      "🎯 Indovina il Numero: quanti gradini ha il Torrazzo di Cremona? Ognuno dà il suo numero in segreto, poi puntate le fiche sulla stima che vi convince di più e guardate salire il numero vero. Online o passandovi il telefono, da 2 a 10.",
+      "📶 Nel Quiz, se il telefono si distrae un attimo, ritrovi subito il voto della categoria con le scelte di tutti, e il tuo voto o la tua risposta arrivano lo stesso."
+    ]
+  },
+  {
     v: 536,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: la fine della smazzata nuova",

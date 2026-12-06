@@ -566,15 +566,16 @@
     // 💡 Il Quiz (id quiz, 5 dic 2026: per adesso quelli della proposta, D:/SG-quiz-prove/trofei-proposta.md; il proprietario: «poi li
     // facciamo bene, per il momento metti quelli che hai pensato»). Contano solo le partite online finite (mai la prova da solo, mai chi
     // guarda); le vittorie solo con almeno 3 persone. I numeri li conta chi tiene la partita e ognuno salva i suoi SOLO sulla classifica
-    // (salvaTrofei in js/games/quiz.js): niente spoiler. «a500» = giusta mentre la domanda vale ancora 500 (i primi 4 s).
+    // (salvaTrofei in js/games/quiz.js): niente spoiler. «a500» = giusta mentre la domanda vale ancora tutti i suoi punti (400, 500 o 600: i primi 3, 4 o 5 s, con la Fretta 2 s), prima che il
+    // numero d’oro cominci a scendere (6 dic 2026: le domande valgono 400, 500 o 600, il nome del campo resta «a500»).
     { gioco: "quiz", livello: "bronzo", icona: "🧠", nome: "Testa Fina", desc: "Rispondi giusto a 10 domande", stat: "giuste", meta: 10 },
     { gioco: "quiz", livello: "argento", icona: "🧠", nome: "Secchione", desc: "Rispondi giusto a 100 domande", stat: "giuste", meta: 100 },
     { gioco: "quiz", livello: "oro", icona: "🧠", nome: "Enciclopedia Vivente", desc: "Rispondi giusto a 400 domande", stat: "giuste", meta: 400 },
     { gioco: "quiz", livello: "diamante", icona: "🧠", nome: "Il Professore", desc: "Rispondi giusto a 1.200 domande", stat: "giuste", meta: 1200 },
-    { gioco: "quiz", livello: "bronzo", icona: "⚡", nome: "Prontissimo", desc: "Rispondi giusto quando la domanda vale ancora 500", stat: "a500", meta: 1 },
-    { gioco: "quiz", livello: "argento", icona: "⚡", nome: "Fulmine", desc: "Rispondi giusto 10 volte quando la domanda vale ancora 500", stat: "a500", meta: 10 },
-    { gioco: "quiz", livello: "oro", icona: "⚡", nome: "Saetta", desc: "Rispondi giusto 40 volte quando la domanda vale ancora 500", stat: "a500", meta: 40 },
-    { gioco: "quiz", livello: "diamante", icona: "⚡", nome: "Più Veloce della Luce", desc: "Rispondi giusto 120 volte quando la domanda vale ancora 500", stat: "a500", meta: 120 },
+    { gioco: "quiz", livello: "bronzo", icona: "⚡", nome: "Prontissimo", desc: "Rispondi giusto prima che i punti comincino a scendere", stat: "a500", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "⚡", nome: "Fulmine", desc: "Rispondi giusto 10 volte prima che i punti comincino a scendere", stat: "a500", meta: 10 },
+    { gioco: "quiz", livello: "oro", icona: "⚡", nome: "Saetta", desc: "Rispondi giusto 40 volte prima che i punti comincino a scendere", stat: "a500", meta: 40 },
+    { gioco: "quiz", livello: "diamante", icona: "⚡", nome: "Più Veloce della Luce", desc: "Rispondi giusto 120 volte prima che i punti comincino a scendere", stat: "a500", meta: 120 },
     { gioco: "quiz", livello: "bronzo", icona: "💣", nome: "Dispettoso", desc: "Tira 5 malus", stat: "tiri", meta: 5 },
     { gioco: "quiz", livello: "argento", icona: "💣", nome: "Rompiscatole", desc: "Tira 50 malus", stat: "tiri", meta: 50 },
     { gioco: "quiz", livello: "oro", icona: "💣", nome: "Sabotatore", desc: "Tira 200 malus", stat: "tiri", meta: 200 },

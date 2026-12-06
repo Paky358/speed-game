@@ -2681,9 +2681,10 @@
       }
       gruppo("Quanti posti (un round per posto)", [[3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [10, "10"]], "nPosti");
       gruppo("Domande per posto", [[3, "3"], [4, "4"], [5, "5"]], "nDom");
+      box.appendChild(stima); aggStima();   // (la durata sotto le scelte che la cambiano di più: con «Prepariamo la partita» le altre stanno in «Altre regole»)
+      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(aggStima);   // (chi gioca cambia: la stima si rifà, le scelte restano)
       gruppo("Tempi", [["calma", "🐢 Con calma"], ["normali", "Normali"], ["veloci", "⚡ Veloci"]], "tempi");
       gruppo("Le facce", [[true, "📸 Foto vere"], [false, "🙂 Solo avatar"]], "foto");
-      box.appendChild(stima); aggStima();
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Posti accesi (escono a caso tra questi)" }));
       var gP = el("div", { class: "cat-griglia" });
       var notaP = el("div", { class: "link-avviso", hidden: "hidden", text: "Lasciane accesi almeno 3." });

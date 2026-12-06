@@ -323,10 +323,49 @@ window.apriTel = async function (nome, opz) {
   // 🎡 la Ruota della Fortuna (27 nov 2026): le finestre che spiegano (la partita aspetta 5-9 s) solo con opz.spiega; le prove scritte prima non le aspettano
   if (!opz.spiega) w.__RUOTA_SPIEGA = false;
   if (opz.prima) opz.prima(w);   // (per le prove: es. un gioco finto registrato prima che parta l'app)
+  if (!opz.senzaVecchiaSala) vecchiaSala(w);
+  if (window.__preparaTel && w.__prepara == null) w.__prepara = window.__preparaTel;   // (per confrontare: «no» = tutti i giochi con le schermate di prima)
   w.__permesso = true; w.SG.avviaApp();
   await dorme(300);
   return w;
 };
+// 🧩 «Prepariamo la partita» (6 dic 2026): sullo stesso telefono «La sala» non c'è più per i giochi passati alla schermata nuova (chi
+// gioca sta in fila, coi gettoni, nella stessa schermata delle regole). Le prove scritte prima scrivono i nomi in «.sala-riga input»,
+// toccano «＋ Aggiungi giocatore», «.sala-riga .togli» e «Avanti ▶»: qui la lista di prima, invisibile ma vera, dentro la fila nuova
+// (gli stessi nomi del core: cambia uno, cambia l'altro). «Avanti ▶» non fa niente (le regole sono già sotto). E «⚙️ Altre regole»
+// si apre da solo, così le prove ritrovano le regole dove le cercavano. Per le prove nuove: apriTel(nome, { senzaVecchiaSala: true }).
+function vecchiaSala(w) {
+  const d = w.document;
+  function monta(G) {
+    const C = w.SGCuore, gr = C.gruppo, EMO = (C.prepara && C.prepara.EMO) || ["🦊"], NASCOSTO = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+    const sr = d.createElement("div"); sr.className = "pp-vecchia-sala"; sr.style.cssText = NASCOSTO;
+    const lista = d.createElement("div"); sr.appendChild(lista);
+    const piu = d.createElement("button"); piu.type = "button"; piu.className = "btn btn-fantasma"; piu.textContent = "＋ Aggiungi giocatore";
+    piu.onclick = () => { const p = G.querySelector(".pp-piu"); if (p && !p.hidden) { gr.push({ nome: "", emoji: EMO[gr.length % EMO.length] }); G._disegna(); } };
+    sr.appendChild(piu); G.appendChild(sr);
+    function rifai() {
+      if (lista.children.length === gr.length) { [].forEach.call(lista.querySelectorAll("input"), (c, i) => { const v = (gr[i] && gr[i].nome) || ""; if (d.activeElement !== c && c.value !== v) c.value = v; }); return; }
+      lista.textContent = "";
+      gr.forEach((p, i) => {
+        const r = d.createElement("div"); r.className = "sala-riga";
+        const c = d.createElement("input"); c.type = "text"; c.value = p.nome || ""; c.placeholder = "Giocatore " + (i + 1);
+        c.oninput = () => { if (gr[i]) { gr[i].nome = c.value; G._disegna(); } };
+        const x = d.createElement("button"); x.type = "button"; x.className = "togli"; x.textContent = "×";
+        x.onclick = () => { if (gr.length > 1) { gr.splice(i, 1); G._disegna(); } };
+        r.appendChild(c); r.appendChild(x); lista.appendChild(r);
+      });
+    }
+    rifai();
+    new w.MutationObserver(rifai).observe(G.querySelector(".pp-fila"), { childList: true, subtree: true, characterData: true });
+    const S = G.closest(".schermata"), P = S && S.querySelector(".piede");
+    if (P && !P.querySelector(".pp-vecchio-avanti")) { const a = d.createElement("button"); a.type = "button"; a.className = "btn pp-vecchio-avanti"; a.textContent = "Avanti ▶"; a.style.cssText = NASCOSTO; P.appendChild(a); }
+  }
+  new w.MutationObserver(() => {
+    [].forEach.call(d.querySelectorAll(".pp-gente:not([data-vs])"), G => { G.setAttribute("data-vs", "1"); try { monta(G); } catch (e) { console.error(e); } });
+    [].forEach.call(d.querySelectorAll(".pp-altre:not([data-vs])"), A => { A.setAttribute("data-vs", "1"); const t = A.querySelector(".pp-altre-t"); if (t && !A.classList.contains("aperta")) t.click(); });
+  })
+    .observe(d.documentElement, { childList: true, subtree: true });
+}
 // l'ultimo collegamento da ospite (non la Sala) ancora aperto di un telefono
 window.reteDi = nome => { const w = finestra(nome); return ((w && w.__reti) || []).filter(h => !h.__sala && !(h.stato && h.stato().chiusa)).pop() || null; };
 window.vmDi = cod => { const s = statoStanza(cod); return s && (s.vm || s); };
