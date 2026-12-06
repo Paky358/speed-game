@@ -198,7 +198,9 @@
       },
       onMsg: function (id, m) {
         if (!m || !m.t) return;
-        if (m.t === "ora") { rete.inviaVeloce({ t: "ora", to: id, c: m.c, h: Date.now() }); return; }   // ✍️⏱️ il botta e risposta dell'orologio
+        if (m.t === "ora") { rete.inviaVeloce({ t: "ora", to: id, c: m.c, h: Date.now(), nf: H.nf || 0 }); return; }   // ✍️⏱️ il botta e risposta dell'orologio (📸 col numero dell'ultima foto)
+        // 📸 (6 dic 2026) un ospite ha perso una foto (rete che singhiozza, app un attimo in secondo piano): gliela rimando, solo a lui, coi suoi poteri
+        if (m.t === "foto") { if (H.fase !== "lobby") { rete.inviaVeloce({ t: "vm", vm: vm(), to: id }); if (H.fase === "gioco" && pById(id)) privato(id, manoMsg(id)); } return; }
         if (m.t === "join") {
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (!p && !t.puoSedersi(id, nome)) {
@@ -252,7 +254,7 @@
       if (puoTirare()) H.colpi.forEach(function (c) { (tipiIn[c.a] = tipiIn[c.a] || []).push(c.m); });
       Object.keys(tipiIn).forEach(function (id) { if (tipiIn[id].length >= COLPI_MAX) pieni.push(id); });
       return { fase: H.fase, codice: H.codice, pronta: H.pronta, lung: H.lung, giri: H.giri, giro: H.giro, nd: H.nd, nq: H.nq, partita: H.partita,
-        passo: H.passo, classifica: H.classifica, tiene: IO, rip: H.rip,
+        passo: H.passo, classifica: H.classifica, tiene: IO, rip: H.rip, nf: H.nf || 0,
         resta: Math.max(0, H.scadenza - ora),   // i ms che mancano (mai l'ora: gli orologi dei telefoni sono diversi)
         opz: inVoto ? H.opz : [], voti: inVoto ? H.voti : {},
         luce: H.passo === "scelta" && H.luce ? { seq: H.luce.seq, dur: H.luce.dur, resta: Math.max(0, H.luceFine - ora) } : null,
@@ -300,7 +302,8 @@
       s.players = H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via }; });
       t.ricorda(s);
     }
-    function bd() { var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); if (prova) pianificaBot(); }
+    // 📸 (6 dic 2026) ogni foto ha il suo numero (nf): l'ospite che ne ha persa una se ne accorge dalla risposta all'ora e la richiede (foto)
+    function bd() { H.nf = (H.nf || 0) + 1; var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); if (prova) pianificaBot(); }
 
     // ----- 🧪 i Bot della prova da solo: votano, rispondono e tirano i malus (decide il loro telefono finto, qui) -----
     var TB = [], kBot = "", uscito = false;
@@ -699,7 +702,21 @@
     }, 4000);
     function sveglia() { if (!document.hidden && !S.chiuso) { saltoQO(); chiediOra(3); } }
     document.addEventListener("visibilitychange", sveglia);
-    function chiusa() { S.chiuso = true; clearInterval(ivOra); document.removeEventListener("visibilitychange", sveglia); if (QO.ping === chiediOra) QO.ping = null; }
+    // 📸 (6 dic 2026, il proprietario: «dal 2° giro l'ospite non vedeva più il voto dell'host») una foto persa per strada (la rete che
+    //    singhiozza, l'app un attimo in secondo piano proprio quando si apre il voto) NON si aspetta più fino alla foto dopo, che nel voto può
+    //    non arrivare mai: la risposta all'ora (ogni 4 s, e 3 volte appena si torna nell'app) dice il numero dell'ultima foto di chi tiene la
+    //    partita; se è più avanti della mia, la chiedo (foto, solo a me). E un mio voto o una mia risposta che non risulta nella foto dopo
+    //    1,5 s si rimanda uguale (chi tiene la partita tiene il primo e scarta i doppioni): prima il tasto restava acceso ma non contava.
+    function chiediFoto() { var ora = Date.now(); if (S.chiuso || !S.rete || !S.myId || t.guarda || ora - (S.chiesta || 0) < 1500) return; S.chiesta = ora; S.rete.invia({ t: "foto" }); }
+    var ivRim = setInterval(function () {
+      if (S.chiuso) return clearInterval(ivRim);
+      var v = S.vm, ora = Date.now(); if (!v || v.fase !== "gioco" || !UI || !S.myId || t.guarda) return;
+      var vv = UI.vVoto;
+      if (v.passo === "voto" && vv && vv.mio && !(v.voti || {})[S.myId] && ora - (vv.mioT || 0) > 1500 && ora - (S.rimV || 0) > 1500) { S.rimV = ora; cb.onMossa({ a: "voto", c: vv.mio }); }
+      var D = UI.D;
+      if (v.passo === "domanda" && D && D.risposto != null && v.dom && D.k === v.dom.k && (v.risposto || []).indexOf(S.myId) < 0 && ora - (D.rispT || 0) > 1500 && ora - (S.rimR || 0) > 1500) { S.rimR = ora; cb.onMossa({ a: "risp", k: D.k, i: D.risposto, ms: Math.round(D.ms) }); }
+    }, 1500);
+    function chiusa() { S.chiuso = true; clearInterval(ivOra); clearInterval(ivRim); document.removeEventListener("visibilitychange", sveglia); if (QO.ping === chiediOra) QO.ping = null; }
     var cb = { sonoHost: false, myId: null,
       onMossa: function (m) { if (S.rete) S.rete.invia(Object.assign({ t: "mossa" }, m)); },
       onEsci: function () {
@@ -726,10 +743,12 @@
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
-          if (m.t === "ora") return campioneQO(+m.c, +m.h);
+          if (m.t === "ora") { if (+m.nf > (S.nf || 0)) chiediFoto(); return campioneQO(+m.c, +m.h); }   // (📸 chi tiene la partita ha mandato una foto che non ho visto)
           if (m.t === "vm") {
             if (m.vm && m.vm.tiene !== QO.di) { azzeraQO(m.vm.tiene); chiediOra(5); }   // (chi tiene la partita è cambiato: un altro orologio)
             if (m.vm) stimaQO(+m.vm.ora);
+            if (m.vm && m.vm.tiene !== S.nfDi) S.nf = 0;   // (📸 un altro tiene la partita: contano i suoi numeri)
+            if (m.vm) { S.nfDi = m.vm.tiene; if (+m.vm.nf > (S.nf || 0)) S.nf = +m.vm.nf; }
             S.vm = m.vm; disegna(t, m.vm, cb);
           }
           else riceviPriv(m);
@@ -982,7 +1001,7 @@
         var n = ui.el("b", { class: "n" }), vt = ui.el("span", { class: "vt" });
         var b = ui.el("button", { class: "quiz-opz", onclick: function () {
           if (ui.guardo || !ui.vm || ui.vm.passo !== "voto" || v.mio === id) return;
-          v.mio = id; segnaVoto(ui);
+          v.mio = id; v.mioT = Date.now(); segnaVoto(ui);
           ui.cb.onMossa({ a: "voto", c: id });
           suona("voto");
         } }, [ico(ui.el, a.em, a.icona, "", true), ui.el("span", { class: "tt" }, [ui.el("span", { class: "nm", text: a.nome }), vt]), n]);
@@ -1271,7 +1290,7 @@
     if (el < 0 || el > D.lim) return;
     // un malus non fa MAI toccare una risposta per sbaglio: col fumo, col ghiaccio o un attimo dopo un cambio niente risposte
     if (D.fumo || ora < D.blocco || (D.gelo && D.gelo[i] && D.gelo[i].n > 0)) return;
-    D.risposto = i; D.ms = el;
+    D.risposto = i; D.ms = el; D.rispT = Date.now();
     v.btn[i].classList.add("scelta"); chiudi(ui);
     v.pt.textContent = fmtN(valore(el, D.T, D.fretta)); v.riga.classList.remove("corre"); v.riga.classList.add("preso");   // (si ferma sul valore preso)
     togliEffetti(ui, D);

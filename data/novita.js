@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 537,
+    data: "6 dicembre 2026",
+    titolo: "Due giochi nuovi: Il Quiz e Indovina il Numero",
+    descrizione: [
+      "💡 Il Quiz: votate la categoria e rispondete tutti insieme, ognuno dal suo telefono. La facile vale 400, la media 500, la difficile 600: giusta prendi i punti, sbagliata li perdi. E prima di ogni domanda mandate i poteri agli amici: melma, bombe, ghiaccio, giostra, tarlo e fretta. Solo online, da 2 a 10.",
+      "🎯 Indovina il Numero: quanti gradini ha il Torrazzo di Cremona? Ognuno dà il suo numero in segreto, poi puntate le fiche sulla stima che vi convince di più e guardate salire il numero vero. Online o passandovi il telefono, da 2 a 10.",
+      "📶 Nel Quiz, se il telefono si distrae un attimo, ritrovi subito il voto della categoria con le scelte di tutti, e il tuo voto o la tua risposta arrivano lo stesso."
+    ]
+  },
+  {
     v: 536,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: la fine della smazzata nuova",
