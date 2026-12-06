@@ -13,11 +13,14 @@ window.SG_NOVITA = [
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: il tavolo nuovo",
     descrizione: [
-      "🟣 Si gioca sul panno viola del Biliardo, visto dall'alto e a tutto schermo: niente più stanza in prospettiva.",
-      "🃏 Le carte in tavola stanno in una fila al centro, né giganti né piccole; ogni carta resta dove arriva finché qualcuno non la prende.",
-      "✋ La tua mano in basso, appena a ventaglio. Nello Scopone le dieci carte stanno su una fila sola e ognuna ha il suo numerino colorato nell'angolo: si legge anche quando si coprono, e quella che tocchi sale davanti.",
-      "👥 In alto chi gioca contro (o il compagno), a coppie gli avversari ai lati: il gettone, il nome e le carte coperte che spuntano per far vedere quante ne restano. Nello Scopone sotto c'è anche l'ultima carta che ha giocato.",
-      "🧹 Le prese sono mazzetti piccoli sul bordo, le tue in basso a sinistra e quelle degli altri a destra, col numero delle carte, le scope e il settebello. Sopra la mano «Mazzo 30».",
+      "🟣 Si gioca su un panno viola vero, visto dall'alto e a tutto schermo, con la luce calda di una lampada al centro. In basso la sponda di noce col filo d'ottone: le tue carte ci stanno appoggiate sopra.",
+      "🃏 Le carte in tavola stanno in una fila al centro e ognuna resta dove arriva finché qualcuno non la prende.",
+      "✋ La tua mano in basso, appena a ventaglio. Nello Scopone le dieci carte stanno su due file, 6 dietro e 4 davanti, come quando le tieni in mano; da 5 carte in giù tornano su una fila.",
+      "👀 Tieni il dito su una carta della mano: sale e si accendono di verde le carte che prenderebbe. Se lasci il dito sulla stessa carta la giochi, come prima.",
+      "🎴 La carta che giochi parte dal posto di chi la gioca e le carte prese volano nel suo mazzetto con un piccolo arco.",
+      "🧹 La scopa è un momento: una scopa passa sul tavolo, «SCOPA!» in grande, e la carta della scopa resta di traverso sotto il mazzetto di chi l'ha fatta, come al tavolo vero.",
+      "🧮 A fine mano il conto si fa sul tavolo, un passo alla volta: Carte, Denari, Settebello, Primiera (la carta migliore di ogni seme col suo valore), Scope e, nello Scopone, la Napola; poi i punti volano sul punteggio. Dura meno di 10 secondi e un tocco lo fa correre (online lo fa correre per tutti chi tiene la partita).",
+      "👥 In alto chi gioca contro (o il compagno), a coppie gli avversari ai lati: il gettone, il nome e le carte coperte che spuntano per far vedere quante ne restano. Nello Scopone anche l'ultima carta che hanno giocato.",
       "📏 I nomi nel punteggio in alto non si tagliano più a metà."
     ]
   },
