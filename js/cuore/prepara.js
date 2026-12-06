@@ -1,8 +1,9 @@
 /* =========================================================
-   🧩 PREPARIAMO LA PARTITA (6 dic 2026, PROPOSTA per il proprietario dal Cervello; ramo prepara-partita, NON pubblicato)
-   Il proprietario: le schermate prima della partita sono «fatte male» e diverse da gioco a gioco: un metodo solo per tutti.
-   Acceso SOLO con window.__prepara = "A" | "B" (o localStorage sg-prepara): A = copertina appena accennata, B = più presente.
-   Spento = tutto com'era.
+   🧩 PREPARIAMO LA PARTITA (6 dic 2026, chat «🎯 La colonna di Indovina il Numero» per il Cervello). Il proprietario: le schermate
+   prima della partita sono «fatte male» e diverse da gioco a gioco: un metodo solo per tutti. Scelto sulle foto (D:/SG-prepara-prove):
+   lo sfondo B (la copertina più presente), il codice della Sala grande nella testata, «⚙️ Altre regole» chiuse.
+   GIOCHI = i giochi già passati alla schermata nuova (gli altri restano com'erano: mai un gioco a metà). Per le prove e le foto:
+   window.__prepara = "tutti" (tutti i giochi; "A" = lo sfondo della proposta A) o "no" (nessuno).
 
    Cosa fa, per tutte le schermate dopo la pagina del gioco e fino alla partita:
    - testata(s, g, passo): la stessa testata (‹, la copertina del gioco in piccolo, il nome, il passo: «Prepariamo la partita»,
@@ -20,10 +21,30 @@
   var cuore = window.SGCuore;
   var el = cuore.el, svuota = cuore.svuota;
 
-  function variante() {
-    var v = window.__prepara;
-    if (!v) try { v = localStorage.getItem("sg-prepara"); } catch (e) {}
-    return v === "A" || v === "B" ? v : null;
+  // 🎚️ i giochi passati alla schermata nuova (id di SG.registra), a gruppi: prima quelli che usano solo i mattoncini comuni
+  var GIOCHI = [
+    // gruppo 1 (6 dic 2026): solo i mattoncini comuni
+    "arena", "balla", "biliardo", "chidinoi", "dadoveviene", "drop4", "garapesca", "hockey", "horto", "navale", "pallamatta", "patata",
+    "pecoranera", "prezzo", "quiz", "scalinata", "scopa2v2", "scopone", "stima", "taboo", "tombola", "tris", "trisgigante", "unaparola"
+  ];
+  // 👁️ cosa resta in vista (il resto va in «⚙️ Altre regole»): le parole dei titolini delle scelte che cambiano di più la partita
+  // (il modo, le categorie o il tema, la durata o il numero di carte e di round). Un gioco senza riga qui: tutto in vista.
+  // "-" in fondo = anche i riquadri senza titolino (le note del gioco) vanno in «Altre regole».
+  var VISTA = {
+    arena: { re: /racconta/i }, balla: { re: /round|di cosa/i }, biliardo: { re: /bot|^gioco|partite/i },
+    chidinoi: { re: /quanti posti|domande per posto/i }, dadoveviene: { re: /./ }, drop4: { re: /bot/i }, garapesca: { re: /./ },
+    hockey: { re: /./ }, horto: { re: /./ }, navale: { re: /bot/i }, pallamatta: { re: /./ }, patata: { re: /categorie/i },
+    pecoranera: { re: /./ }, prezzo: { re: /formato|quanto dura/i }, quiz: { re: /./ }, scalinata: { re: /./ },
+    scopa2v2: { re: /bot|punti/i }, scopone: { re: /^bravura dei bot$|variante|punti/i }, stima: { re: /./ }, taboo: { re: /^partita|giri|^carte$/i },
+    tombola: { re: /escono|segnano/i }, tris: { re: /bot|variante/i }, trisgigante: { re: /bot|modalit/i }, unaparola: { re: /./ }
+  };
+  function forzato() { var v = window.__prepara; if (!v) try { v = localStorage.getItem("sg-prepara"); } catch (e) {} return v || ""; }
+  function variante(g) {
+    var o = forzato();
+    if (o === "no") return null;
+    if (o === "A" || o === "B" || o === "tutti") return o === "A" ? "A" : "B";
+    var id = g && (typeof g === "string" ? g : g.id);
+    return id && GIOCHI.indexOf(id) >= 0 ? "B" : null;
   }
   function foto(g) { return g && g.id && (!window.SG_FOTO || SG_FOTO[g.id]) ? "carte/giochi/" + g.id + ".jpg" : null; }
 
@@ -75,7 +96,7 @@
   // ---- 🧢 la testata uguale per tutti: ‹, la copertina piccola, il nome, il passo ----
   // (la testa di prima resta nella pagina, nascosta: la saletta ci scrive lo stato e il nome del gioco)
   function testata(s, g, passo, o) {
-    var v = variante(); if (!v || !s) return null;
+    var v = variante(g); if (!v || !s) return null;
     o = o || {};
     var testa = s.querySelector(".testa"); if (!testa) return null;
     s.classList.add("pp", "pp-" + v);
@@ -87,9 +108,10 @@
     var pas = el("span", { class: "pp-passo" });
     function scrivi(t) {
       svuota(pas);
+      // la Sala col suo codice: grande, da leggere a voce agli amici
       var m = /^(Sala|Stanza) ([A-Z0-9]{4,6})$/.exec(t || "");
-      if (m) { pas.appendChild(document.createTextNode(m[1] + " ")); pas.appendChild(el("b", { class: "pp-cod", text: m[2] })); }
-      else pas.textContent = t || "";
+      if (m) { pas.classList.add("con-cod"); pas.appendChild(el("span", { text: m[1] })); pas.appendChild(el("b", { class: "pp-cod", text: m[2] })); }
+      else { pas.classList.remove("con-cod"); pas.textContent = t || ""; }
     }
     scrivi(passo);
     testa.classList.add("pp-testa");
@@ -107,6 +129,7 @@
   function raggruppa(C) {
     var riq = null;
     [].slice.call(C.children).forEach(function (n) {
+      if (n.classList.contains("pp-altre")) { riq = null; return; }
       if (n.classList.contains("pp-riq")) { riq = n; return; }
       if (n.classList.contains("pp-dentro")) { raggruppa(n); riq = null; return; }
       if (n.classList.contains("etichetta")) { riq = el("div", { class: "pp-riq" }); C.insertBefore(riq, n); riq.appendChild(n); return; }
@@ -126,7 +149,7 @@
     var gruppi = [];
     [].forEach.call(box.querySelectorAll(".modo-chip"), function (c) { var p = c.parentNode; if (p && gruppi.indexOf(p) < 0) gruppi.push(p); });
     gruppi.forEach(function (G) {
-      if (G.classList.contains("pp-scelte")) return;
+      if (G.classList.contains("pp-scelte") || G.getAttribute("data-pp") === "multi") return;   // (data-pp="multi": se ne accendono tanti = categorie)
       var chips = [].filter.call(G.children, function (c) { return c.classList && c.classList.contains("modo-chip"); });
       if (chips.length < 2) return;
       G.classList.add("pp-scelte"); pulisci(G); chips.forEach(pulisci);
@@ -143,26 +166,29 @@
         var a = chips.filter(function (c) { return c.classList.contains("attiva"); })[0], m = a && a.querySelector(".ms, .md");
         var t = m ? m.textContent.trim() : "";
         if (sp.textContent !== t) sp.textContent = t;
-        sp.hidden = !t || !!G.hidden;
+        sp.hidden = !t || !!G.hidden || G.style.display === "none";   // (il gioco nasconde la scelta: anche la sua frase)
       }
       agg();
-      if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(agg); }).observe(G, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"], childList: true, characterData: true });
+      if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(agg); }).observe(G, { subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"], childList: true, characterData: true });
     });
   }
-  // le categorie: gettoni piccoli, 3 per riga, tutte in vista; «Tutte» nell'angolo del riquadro (se se ne possono scegliere tante)
+  // le categorie: gettoni piccoli, 3 per riga, tutte in vista; «Tutte» nell'angolo del riquadro (se se ne possono scegliere tante).
+  // Anche i gruppi di scelte che il gioco segna data-pp="multi" (si accendono e si spengono una per una, es. i round speciali della Ruota);
+  // data-pp-tutte="no" = niente «Tutte» (il gioco ha già la sua, es. «🎲 A sorte» di Memata)
   function categorie(box) {
     var gruppi = [];
-    [].forEach.call(box.querySelectorAll(".cat-chip"), function (c) { var p = c.parentNode; if (p && gruppi.indexOf(p) < 0) gruppi.push(p); });
+    [].forEach.call(box.querySelectorAll(".cat-chip, [data-pp=multi] > .modo-chip"), function (c) { var p = c.parentNode; if (p && gruppi.indexOf(p) < 0) gruppi.push(p); });
     gruppi.forEach(function (G) {
       if (G.classList.contains("pp-cat")) return;
-      var chips = [].filter.call(G.children, function (c) { return c.classList && c.classList.contains("cat-chip"); });
+      var multi = G.getAttribute("data-pp") === "multi";
+      var chips = [].filter.call(G.children, function (c) { return c.classList && (c.classList.contains("cat-chip") || multi && c.classList.contains("modo-chip")); });
       if (!chips.length) return;
       G.classList.add("pp-cat"); pulisci(G); chips.forEach(pulisci);
       var accese = chips.filter(function (c) { return c.classList.contains("attiva"); }).length;
       // una sola accesa = si sceglie UNA cosa (es. L'Infiltrato): come le scelte, da due un interruttore largo
-      if (accese === 1) { G.classList.add("pp-radio"); if (chips.length === 2) G.classList.add("pp-due"); else if (chips.length > 3) G.classList.add("pp-col3"); }
+      if (accese === 1 && !multi) { G.classList.add("pp-radio"); if (chips.length === 2) G.classList.add("pp-due"); else if (chips.length > 3) G.classList.add("pp-col3"); }
       var riq = G.closest(".pp-riq");
-      if (chips.length < 4 || accese < 2 || !riq) return;   // (una sola accesa = si sceglie UNA cosa: niente «Tutte»)
+      if (chips.length < 4 || (accese < 2 && !multi) || !riq || G.getAttribute("data-pp-tutte") === "no") return;   // (una sola accesa = si sceglie UNA cosa: niente «Tutte»)
       var b = el("button", { class: "pp-tutte", type: "button", onclick: function () {
         chips.forEach(function (c) { if (!c.classList.contains("attiva") && !c.hidden) c.click(); });
         requestAnimationFrame(agg);
@@ -176,19 +202,146 @@
       if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(agg); }).observe(G, { subtree: true, attributes: true, attributeFilter: ["class"] });
     });
   }
-  function regole(box) {
-    if (!variante() || !box) return box;
+  function regole(box, g) {
+    g = g || box && box.__ppG;
+    if (!variante(g) || !box) return box;
+    box.__ppG = g;
     box.classList.add("pp-regole");
-    raggruppa(box); scelte(box); categorie(box);
+    function tutto() { raggruppa(box); scelte(box); categorie(box); altre(box, g); vuoti(box); }
+    tutto();
+    // un riquadro che il gioco svuota (titolino e scelte nascosti, es. «Si può sforare?» solo col formato giusto) sparisce
+    if (!box.__ppVuoti && window.MutationObserver) {
+      var tv = 0;
+      box.__ppVuoti = new MutationObserver(function () { if (!tv) tv = requestAnimationFrame(function () { tv = 0; vuoti(box); }); });
+      box.__ppVuoti.observe(box, { subtree: true, attributes: true, attributeFilter: ["hidden", "style"] });
+    }
     // il gioco che aggiunge pezzi dopo (es. una sezione che compare): si rimettono nei riquadri
     if (!box.__ppOss && window.MutationObserver) {
       box.__ppOss = new MutationObserver(function (l) {
-        var nuovi = l.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeType === 1 && !n.classList.contains("pp-riq") && !n.classList.contains("pp-spiega") && !n.classList.contains("pp-tutte"); }); });
-        if (nuovi) requestAnimationFrame(function () { raggruppa(box); scelte(box); categorie(box); });
+        var nuovi = l.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeType === 1 && !/\bpp-(riq|spiega|tutte|altre)\b/.test(n.className || ""); }); });
+        if (nuovi) requestAnimationFrame(tutto);
       });
       box.__ppOss.observe(box, { childList: true });
     }
     return box;
+  }
+
+  // ---- ⚙️ «Altre regole»: in vista solo le scelte che cambiano di più la partita, le regole fini in un riquadro chiuso ----
+  // Da chiuso dice quante sono cambiate da quelle di partenza: le regole di partenza le disegna il gioco una volta, prima,
+  // in un riquadro che non si vede, senza leggere la memoria del telefono (crea). Le «firme» dei riquadri si confrontano.
+  var VISTA_BASE = /modo|si gioca|come gioc|categor|argoment|tem[ai]\b|mazz|stagion|round|giri\b|turni|mani\b|carte|durat|quant[ei] |lunghezz|traguardo|partita|squadr|livell|epoca|bot\b/i;
+  function titolo(r) { var e = r.querySelector(":scope > .etichetta"); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function chiave(r) { return titolo(r).replace(/[\d.,]+/g, "#").replace(/[^\wÀ-ÿ# ]+/g, "").trim() || "·"; }
+  function inVista(g, r) {
+    if (r.classList.contains("pp-gente")) return true;
+    var V = g && VISTA[g.id], t = titolo(r);
+    if (!t) return !(V && V.senza);   // (i riquadri senza titolino: le note del gioco)
+    return (V ? V.re : VISTA_BASE).test(t);
+  }
+  function nascostoFino(n, fino) { for (; n && n !== fino; n = n.parentNode) if (n.hidden || (n.style && n.style.display === "none")) return true; return false; }
+  function firma(r) {
+    var p = [];
+    [].forEach.call(r.querySelectorAll(".attiva, input, select, textarea, .valore, [aria-pressed], [aria-checked]"), function (x) {
+      if (x.closest(".pp-tutte, .pp-spiega") || nascostoFino(x, r)) return;
+      var tg = x.tagName;
+      if (tg === "INPUT") p.push(x.type === "checkbox" || x.type === "radio" ? (x.checked ? "1" : "0") : x.value);
+      else if (tg === "SELECT" || tg === "TEXTAREA") p.push(x.value);
+      else if (x.hasAttribute("aria-pressed")) p.push(x.getAttribute("aria-pressed"));
+      else if (x.hasAttribute("aria-checked")) p.push(x.getAttribute("aria-checked"));
+      else p.push((x.textContent || "").replace(/\s+/g, " ").trim());
+    });
+    return p.join("|");
+  }
+  function firme(C) {
+    var o = {};
+    [].forEach.call(C.querySelectorAll(".pp-riq"), function (r) { if (!/\bpp-(altre|gente)\b/.test(r.className)) o[chiave(r)] = firma(r); });
+    return o;
+  }
+  // la memoria del telefono spenta per un attimo: le regole di partenza (e niente si scrive)
+  function senzaMemoria(fn) {
+    var giu = [];
+    function zitto(o, k, v) { var prima = o[k]; o[k] = v; giu.push(function () { o[k] = prima; }); }
+    try {
+      var ls = window.localStorage, vero = window.Storage && ls instanceof window.Storage;
+      var su = vero ? window.Storage.prototype : ls;
+      if (su) { zitto(su, "getItem", function () { return null; }); zitto(su, "setItem", function () {}); zitto(su, "removeItem", function () {}); }
+    } catch (e) {}
+    try { fn(); } finally { giu.reverse().forEach(function (f) { try { f(); } catch (e) {} }); }
+  }
+  // al posto di g.impostazioni(box, imp, aiuti): prima le regole di partenza (per il conto delle cambiate), poi quelle vere
+  function crea(g, box, imp, aiuti) {
+    aiuti = aiuti || {};
+    if (!aiuti.alCambioGiocatori) aiuti.alCambioGiocatori = function () {};
+    // aiuti.prepara: il gioco sa che le sue regole finiscono nei riquadri (es. niente sua parte che si apre: c'è «Altre regole»)
+    if (variante(g)) aiuti.prepara = true;
+    if (variante(g) && box) {
+      try {
+        var d = el("div", { class: "sg-dal-gioco" }), a2 = {};
+        Object.keys(aiuti).forEach(function (k) { a2[k] = aiuti[k]; });
+        a2.giocatori = (aiuti.giocatori || []).slice(); a2.alCambioGiocatori = function () {};
+        senzaMemoria(function () { g.impostazioni(d, {}, a2); });
+        raggruppa(d); box.__ppDflt = firme(d); box.__ppG = g;
+      } catch (e) { box.__ppDflt = null; }
+    }
+    g.impostazioni(box, imp, aiuti);
+    return box;
+  }
+  function vuoti(box) {
+    [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) {
+      if (/\bpp-(altre|gente)\b/.test(r.className)) return;
+      var pieno = [].some.call(r.children, function (c) { return !c.hidden && !(c.style && c.style.display === "none") && !/\b(etichetta|pp-spiega|pp-tutte)\b/.test(c.className || ""); });
+      if (r.classList.contains("pp-vuoto") === pieno) r.classList.toggle("pp-vuoto", !pieno);
+    });
+  }
+  function vivo(r) { return !r.hidden && [].some.call(r.children, function (c) { return !c.hidden && !(c.style && c.style.display === "none") && !c.classList.contains("pp-spiega"); }); }
+  function altre(box, g) {
+    var A = [].filter.call(box.children, function (n) { return n.classList.contains("pp-altre"); })[0];
+    var tutti = [].filter.call(box.querySelectorAll(".pp-riq"), function (r) { return !/\bpp-(altre|gente)\b/.test(r.className) && !r.closest(".pp-altre"); });
+    var via = tutti.filter(function (r) { return !inVista(g, r); });
+    // (una regola sola: resta in vista, non vale un tocco in più; e se in vista non resterebbe niente, tutto in vista)
+    if (!A && (via.length < 2 || via.length === tutti.filter(function (r) { return titolo(r); }).length)) return;
+    if (!A) {
+      var n = el("span", { class: "pp-altre-n" }), chev = el("span", { class: "pp-chev", "aria-hidden": "true", text: "⌄" });
+      var t = el("button", { class: "pp-altre-t", type: "button", "aria-expanded": "false" }, [ el("span", { class: "pp-altre-tt", text: "⚙️ Altre regole" }), n, chev ]);
+      var C = el("div", { class: "pp-altre-c" });
+      A = el("div", { class: "pp-riq pp-altre" }, [ t, C ]);
+      A._n = n; A._c = C;
+      t.onclick = function () {
+        var su = !A.classList.contains("aperta");
+        A.classList.toggle("aperta", su); box.__ppAperta = su; t.setAttribute("aria-expanded", su ? "true" : "false");
+        if (su) requestAnimationFrame(function () { try { A.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} });
+      };
+      if (box.__ppAperta) { A.classList.add("aperta"); t.setAttribute("aria-expanded", "true"); }
+      // il conto delle cambiate e i riquadri presi dai contenitori del gioco (se il contenitore si nasconde, anche loro)
+      var tic = 0;
+      A._agg = function () {
+        tic = 0;
+        if (!A.isConnected && !box.contains(A)) return;
+        var D = box.__ppDflt, quante = 0, vivi = 0;
+        [].forEach.call(A._c.children, function (r) {
+          if (r.__ppDa) { var na = nascostoFino(r.__ppDa, box) || !box.contains(r.__ppDa); if (r.hidden !== na) r.hidden = na; }
+          if (!vivo(r)) return;
+          vivi++;
+          var k = chiave(r);
+          if (D && D.hasOwnProperty(k) && D[k] !== firma(r)) quante++;
+        });
+        var tx = quante ? " · " + quante + (quante === 1 ? " cambiata" : " cambiate") : "";
+        if (A._n.textContent !== tx) A._n.textContent = tx;
+        A.classList.toggle("cambiate", quante > 0);
+        if (A.hidden !== !vivi) A.hidden = !vivi;
+      };
+      A._presto = function () { if (!tic) tic = requestAnimationFrame(A._agg); };
+      if (window.MutationObserver) new MutationObserver(A._presto).observe(box, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden", "style", "aria-pressed", "aria-checked", "value"] });
+      box.addEventListener("input", A._presto); box.addEventListener("change", A._presto); box.addEventListener("click", A._presto);
+    }
+    via.forEach(function (r) {
+      var su = r.parentNode;
+      if (su !== box && su && su.classList.contains("pp-dentro")) r.__ppDa = su;
+      r.classList.add("pp-in");
+      A._c.appendChild(r);
+    });
+    if (A.parentNode !== box || A !== box.lastElementChild) box.appendChild(A);
+    A._agg();
   }
 
   // ---- 👥 sullo stesso telefono: chi gioca, gettoni in fila col «+» ----
@@ -275,17 +428,17 @@
   // ---- 🪟 la finestra delle regole della saletta: a tutto schermo, con la stessa testata ----
   // o = { g, passo, corpo (nodi), fatto: testo del tasto, chiudi() }
   function finestra(o) {
-    var v = variante(); if (!v) return null;
+    var v = variante(o.g); if (!v) return null;
     var indietro = el("button", { class: "btn btn-fantasma btn-piccolo", type: "button", text: "‹", "aria-label": "Indietro", onclick: function () { o.chiudi(); } });
     var testa = el("div", { class: "testa" }, [ indietro, el("div", {}, [ el("h1", { text: o.g.nome }) ]) ]);
     var contenuto = el("div", { class: "contenuto" }, o.corpo || []);
     var piede = el("div", { class: "piede" }, [ el("button", { class: "btn btn-primario", type: "button", text: o.fatto || "✅ Fatto", onclick: function () { o.chiudi(); } }) ]);
-    var s = el("div", { class: "schermata oro prima-fissa pp-finestra" }, [ testa, contenuto, piede ]);
+    var s = el("div", { class: "schermata oro prima-fissa pp-finestra sl-foglio" }, [ testa, contenuto, piede ]);   // (sl-foglio: il nome del foglio di prima, lo cercano le prove)
     s._contenuto = contenuto; s._piede = piede;
     testata(s, o.g, o.passo || "Regole");
     var velo = el("div", { class: "sl-velo pp-velo-pieno oro" }, [ s ]);
     return velo;
   }
 
-  cuore.prepara = { on: variante, testata: testata, regole: regole, gente: gente, finestra: finestra, sfondo: sfondo };
+  cuore.prepara = { on: variante, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
 })();

@@ -1,0 +1,243 @@
+// 🧩 «PREPARIAMO LA PARTITA» (6 dic 2026, dal Cervello: il proprietario ha visto i fogli e ha detto «vai»). Si carica dopo copione-prova.js:
+//   prova.js --porta 8971 --carica prepara/prove.js --prova pp1,pp2,pp3,pp4,pp5
+// pp1: sullo stesso telefono (La Patata Bollente, dalla tessera della home): una schermata sola, la testata (nome, «Prepariamo la partita»),
+//      niente «La sala», chi gioca in fila col «+», l'amico nuovo col gettone dell'animaletto, «Comincia» spento finché manca qualcuno,
+//      le regole fini in «⚙️ Altre regole» chiuse, il conto delle cambiate (anche quelle nascoste da un'altra scelta), tutto senza scorrere
+//      a 360x780, la partita parte.
+// pp2: i giochi che guardano quanti siete: un gioco finto con una scelta e la stima «In N»: aggiungere e togliere qualcuno NON cancella la
+//      scelta fatta, la stima si rifà (aiuti.alCambioGiocatori, aiuti.giocatori vivo); le regole di partenza senza la memoria del telefono.
+// pp3: online nella Sala (La Patata Bollente): la saletta con la testata e il codice della Sala GRANDE (lo stesso del codice vero), anche
+//      sul telefono dell'amico; la finestra «⚙️ Regole» a tutto schermo coi riquadri e «Altre regole»; una regola cambiata resta contata.
+// pp4: «Contro il Bot» (Tris) con la testata e le regole nei riquadri; un gioco non ancora passato resta com'era (La sala di prima).
+// pp5: Indovina il prezzo sullo stesso telefono in 3: formato e durata in vista, le categorie (10 riquadri) in «Altre regole»; «Si può sforare?» (solo col formato «Solo il prezzo»)
+//      sparisce tutto quando il gioco lo nasconde, anche la sua frase, e ricompare cambiando formato.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
+  function misura(nome, L, H) {
+    var f = document.getElementById("tel-" + nome); if (!f) return;
+    f.style.transform = "none"; f.style.width = L + "px"; f.style.height = H + "px";
+    try { f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); } catch (e) {}
+  }
+  function q(P, s) { return P.document.querySelector(s); }
+  function qa(P, s) { return [].slice.call(P.document.querySelectorAll(s)); }
+  function tx(n) { return n ? (n.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function chip(P, dentro, testo) {
+    var l = qa(P, dentro + " .modo-chip, " + dentro + " .cat-chip");
+    return l.filter(function (c) { return tx(c.querySelector(".mt") || c) === testo; })[0] || l.filter(function (c) { return tx(c).indexOf(testo) >= 0; })[0];
+  }
+  async function conto(P, atteso, cosa) {
+    var ok = await W.aspetta(function () { var n = q(P, ".pp-altre-n"); return n && tx(n) === atteso; }, 3000);
+    if (!ok) no(cosa + ": «Altre regole» dice «" + tx(q(P, ".pp-altre-n")) + "», doveva dire «" + atteso + "»");
+  }
+  function sta(P, cosa) {
+    var C = q(P, ".schermata.pp > .contenuto"); if (!C) no(cosa + ": niente schermata nuova");
+    if (C.scrollHeight > C.clientHeight + 2) no(cosa + ": si scorre (" + C.scrollHeight + " px in " + C.clientHeight + ")");
+  }
+
+  COPIONE.aggiungi("pp1", { nome: "Prepariamo la partita: sullo stesso telefono, una schermata sola (Patata)", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var g = P.SGCuore.giocoDa("patata");
+    var tess = await W.aspetta(function () { return qa(P, ".tessera").filter(function (t) { return tx(t.querySelector("h2")) === g.nome; })[0]; }, 6000);
+    if (!tess) no("non trovo la tessera della Patata");
+    tess.click();
+    // «Come giocate?» → «Su questo telefono»
+    if (!await W.aspetta(function () { return W.clicca(P, /Su questo telefono/); }, 6000)) no("niente «Su questo telefono»");
+    if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-gente"); }, 15000)) no("niente schermata nuova («" + T(P).slice(0, 160) + "»)");
+    if (/La sala/.test(tx(q(P, ".schermata .testa")))) no("c'è ancora «La sala»");
+    if (tx(q(P, ".pp-nome")) !== g.nome) no("la testata non dice il nome del gioco: «" + tx(q(P, ".pp-nome")) + "»");
+    if (!/Prepariamo la partita/i.test(tx(q(P, ".pp-passo")))) no("la testata non dice «Prepariamo la partita»");
+    if (!q(P, ".pp-amb")) no("niente sfondo dalla copertina");
+    if (qa(P, ".pp-g").length !== 1) no("all'inizio in fila doveva esserci solo il profilo (" + qa(P, ".pp-g").length + ")");
+    var com = qa(P, ".piede .btn-primario").filter(function (b) { return /Comincia/.test(tx(b)); })[0];
+    if (!com || !com.disabled) no("«Comincia» doveva essere spento con un giocatore solo");
+    // l'amico nuovo dal «+»
+    q(P, ".pp-piu").click();
+    var campo = await W.aspetta(function () { return q(P, ".pp-foglio input[type=text]"); }, 3000);
+    if (!campo) no("il «+» non apre il foglio");
+    campo.value = "Giulia"; campo.dispatchEvent(new P.Event("input", { bubbles: true }));
+    if (!W.clicca(P, /^Aggiungi$/, ".pp-foglio button")) no("niente «Aggiungi» nel foglio");
+    await W.dorme(200);
+    var gg = qa(P, ".pp-g");
+    if (gg.length !== 2 || tx(gg[1].querySelector(".pp-n")) !== "Giulia") no("Giulia non è in fila (" + gg.map(tx).join(", ") + ")");
+    if (!gg[1].querySelector(".pp-disco svg")) no("il gettone di Giulia non c'è");
+    var em = P.SGCuore.gruppo[1] && P.SGCuore.gruppo[1].emoji;
+    if (P.SGCuore.prepara.EMO.indexOf(em) < 0) no("Giulia non ha un animaletto (" + em + ")");
+    if (com.disabled) no("«Comincia» doveva accendersi in due");
+    // «Altre regole»: chiuse, nessuna cambiata, tutto senza scorrere
+    var Ar = q(P, ".pp-altre");
+    if (!Ar) no("niente «Altre regole»");
+    if (Ar.classList.contains("aperta")) no("«Altre regole» dovevano essere chiuse");
+    if (P.getComputedStyle(Ar.querySelector(".pp-altre-c")).display !== "none") no("le regole fini si vedono da chiuse");
+    if (!chip(P, ".pp-regole > .pp-riq", "Anche difficili")) no("le categorie dovevano restare in vista");
+    await conto(P, "", "all'inizio");
+    sta(P, "360x780");
+    // si apre, si cambia, si conta
+    Ar.querySelector(".pp-altre-t").click(); await W.dorme(150);
+    if (!Ar.classList.contains("aperta")) no("«Altre regole» non si aprono");
+    var vite3 = chip(P, ".pp-altre-c", "3"); if (!vite3) no("niente «3» nelle vite"); vite3.click();
+    await conto(P, "· 1 cambiata", "le vite a 3");
+    var seg = chip(P, ".pp-altre-c", "Segreta"); if (!seg) no("niente «Segreta»"); seg.click();
+    await conto(P, "· 2 cambiate", "la miccia segreta");
+    // con la miccia segreta il tempo non serve: si nasconde (e non si conta)
+    var tempo = qa(P, ".pp-altre-c > .pp-riq").filter(function (r) { return /Tempo per passarla/.test(tx(r.querySelector(".etichetta"))); })[0];
+    if (!tempo) no("il tempo per passarla non è in «Altre regole»");
+    if (!await W.aspetta(function () { return tempo.hidden; }, 2000)) no("con la miccia segreta il tempo doveva sparire");
+    chip(P, ".pp-altre-c", "A vista").click();
+    await conto(P, "· 1 cambiata", "la miccia di nuovo a vista");
+    if (!await W.aspetta(function () { return !tempo.hidden; }, 2000)) no("con la miccia a vista il tempo doveva tornare");
+    Ar.querySelector(".pp-altre-t").click(); await W.dorme(150);
+    if (Ar.classList.contains("aperta")) no("«Altre regole» non si chiudono");
+    await conto(P, "· 1 cambiata", "da chiuse");
+    // si parte
+    com.click();
+    if (!await W.aspetta(function () { return !q(P, ".pp-gente"); }, 8000)) no("«Comincia» non fa partire la partita");
+    var imp = P.SGCuore.ultimaPartita ? P.SGCuore.ultimaPartita.impostazioni : null;
+    return "una schermata, Giulia col gettone, «Altre regole · 1 cambiata», la partita parte" + (imp ? " (vite " + imp.vite + ")" : "");
+  } });
+
+  COPIONE.aggiungi("pp2", { nome: "Prepariamo la partita: aggiungere qualcuno non cancella le scelte", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true, prima: function (w) {
+      w.__prepara = "tutti";
+      try { w.localStorage.setItem("sg-finto-pp-round", "7"); } catch (e) {}
+      w.SG.registra({ id: "finto-pp", nome: "Gioco finto", icona: "🧪", categoria: "festa", giocatoriMin: 2, giocatoriMax: 8,
+        modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "prova", amici: true }],
+        impostazioni: function (box, dove, a) {
+          var el = a.el, mem = null; try { mem = w.localStorage.getItem("sg-finto-pp-round"); } catch (e) {}
+          dove.round = mem ? +mem : 3; dove.extra = false;
+          var stima = el("p", { class: "modulo-nota pp-stima" });
+          function agg() { stima.textContent = "In " + a.giocatori.length + " circa " + (a.giocatori.length * dove.round) + " minuti"; }
+          box.appendChild(el("div", { class: "etichetta", text: "Quanti round" }));
+          var gr = el("div", { class: "modo-griglia" });
+          [3, 5, 7].forEach(function (n) {
+            var b = el("button", { class: "modo-chip" + (dove.round === n ? " attiva" : ""), onclick: function () { dove.round = n; [].forEach.call(gr.children, function (c) { c.classList.toggle("attiva", c === b); }); agg(); } }, [ el("div", { class: "mt", text: String(n) }) ]);
+            gr.appendChild(b);
+          });
+          box.appendChild(gr); box.appendChild(stima); agg();
+          if (a.alCambioGiocatori) a.alCambioGiocatori(agg);
+          [["Bonus", "extra"], ["Malus", "malus"]].forEach(function (x) {
+            box.appendChild(el("div", { class: "etichetta", text: x[0] }));
+            var g2 = el("div", { class: "modo-griglia" });
+            [["Sì", true], ["No", false]].forEach(function (v) { var b = el("button", { class: "modo-chip" + (v[1] === !!dove[x[1]] ? " attiva" : ""), onclick: function () { dove[x[1]] = v[1]; [].forEach.call(g2.children, function (c) { c.classList.toggle("attiva", c === b); }); } }, [ el("div", { class: "mt", text: v[0] }) ]); g2.appendChild(b); });
+            box.appendChild(g2);
+          });
+        },
+        avvia: function (t) { t.schermata({ titolo: "Gioco finto" }); }
+      });
+    } });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var C = P.SGCuore, g = C.giocoDa("finto-pp");
+    C.gruppo.splice(0, C.gruppo.length); C.gruppo.push({ nome: "Paky", emoji: "🙂" }, { nome: "Giulia", emoji: "🦊" });
+    C.schermataSala(g, { modo: "telefono" });
+    if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-stima"); }, 8000)) no("niente schermata nuova del gioco finto");
+    // la memoria del telefono diceva 7: in vista il 7, e «Altre regole» non c'è (ce n'è una sola fine... anzi due: Bonus e Malus)
+    var attivo = function () { return tx(q(P, ".pp-scelte .modo-chip.attiva")); };
+    if (attivo() !== "7") no("la regola ricordata (7) non c'è: «" + attivo() + "»");
+    if (!/In 2 circa 14/.test(tx(q(P, ".pp-stima")))) no("la stima di partenza è sbagliata: «" + tx(q(P, ".pp-stima")) + "»");
+    chip(P, ".pp-scelte", "5").click(); await W.dorme(100);
+    // un amico in più dal «+»
+    q(P, ".pp-piu").click();
+    var campo = await W.aspetta(function () { return q(P, ".pp-foglio input[type=text]"); }, 3000);
+    campo.value = "Luca"; W.clicca(P, /^Aggiungi$/, ".pp-foglio button"); await W.dorme(200);
+    if (attivo() !== "5") no("aggiungendo Luca la scelta è cambiata: «" + attivo() + "»");
+    if (!/In 3 circa 15/.test(tx(q(P, ".pp-stima")))) no("la stima non si è rifatta: «" + tx(q(P, ".pp-stima")) + "»");
+    // e uno in meno
+    qa(P, ".pp-g")[1].click();
+    if (!await W.aspetta(function () { return W.clicca(P, /^Togli$/, ".pp-foglio button"); }, 3000)) no("niente «Togli»");
+    await W.dorme(200);
+    if (attivo() !== "5") no("togliendo Giulia la scelta è cambiata: «" + attivo() + "»");
+    if (!/In 2 circa 10/.test(tx(q(P, ".pp-stima")))) no("la stima non si è rifatta dopo «Togli»: «" + tx(q(P, ".pp-stima")) + "»");
+    // la memoria: ancora 7 (le regole di partenza si disegnano senza leggerla e senza scriverla)
+    if (P.localStorage.getItem("sg-finto-pp-round") !== "7") no("la memoria del telefono è cambiata");
+    // «Altre regole» (Bonus e Malus): conta le cambiate rispetto alle regole di partenza
+    var Ar = q(P, ".pp-altre"); if (!Ar) no("niente «Altre regole» (Bonus e Malus)");
+    await conto(P, "", "all'inizio");
+    Ar.querySelector(".pp-altre-t").click(); await W.dorme(100);
+    chip(P, ".pp-altre-c", "Sì").click();
+    await conto(P, "· 1 cambiata", "Bonus sì");
+    return "la scelta resta (5) con 3 e con 2, la stima si rifà, la memoria non si tocca, il conto delle cambiate";
+  } });
+
+  COPIONE.aggiungi("pp3", { nome: "Prepariamo la partita: online, la saletta col codice grande e la finestra delle regole", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, salaSempre: true, senzaVecchiaSala: true });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var C = P.SGCuore, g = C.giocoDa("patata");
+    C.sceltoModo(g, { modo: "online" });
+    var cod = await W.aspetta(function () { var c = C.sala && C.sala.codice; return c && /^[A-Z0-9]{4}$/.test(c) ? c : null; }, 15000);
+    if (!cod) no("la Sala non si apre");
+    if (!await W.aspetta(function () { return q(P, ".saletta-schermo.pp .pp-cod"); }, 5000)) { C.salaPreparaGioco(g); }
+    var cd = await W.aspetta(function () { return q(P, ".saletta-schermo.pp .pp-cod"); }, 8000);
+    if (!cd) no("la saletta non ha il codice nella testata («" + T(P).slice(0, 160) + "»)");
+    if (tx(cd) !== cod) no("il codice nella testata («" + tx(cd) + "») non è quello della Sala (" + cod + ")");
+    var fs = parseFloat(P.getComputedStyle(cd).fontSize); if (fs < 24) no("il codice non è grande (" + fs + " px)");
+    var G = await W.apriTel("Giulia", { x: 200, hash: "sala=" + cod, salaSempre: true, senzaVecchiaSala: true });
+    var cg = await W.aspetta(function () { return q(G, ".saletta-schermo.pp .pp-cod"); }, 15000);
+    if (!cg || tx(cg) !== cod) no("l'amica non vede il codice nella testata (" + tx(cg) + ")");
+    // la finestra delle regole
+    if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole"); }, 5000)) no("niente «⚙️ Regole»");
+    var F = await W.aspetta(function () { return q(P, ".pp-finestra .pp-regole"); }, 5000);
+    if (!F) no("la finestra delle regole non è quella nuova");
+    var Ar = q(P, ".pp-finestra .pp-altre"); if (!Ar) no("niente «Altre regole» nella finestra");
+    await conto(P, "", "nella finestra");
+    Ar.querySelector(".pp-altre-t").click(); await W.dorme(100);
+    chip(P, ".pp-finestra .pp-altre-c", "2").click();
+    await conto(P, "· 1 cambiata", "due vite");
+    W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(300);
+    if (q(P, ".pp-finestra")) no("«Fatto» non chiude la finestra");
+    // (dopo «Fatto» il tasto dice «✅ Fatto» per un secondo e mezzo)
+    if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole"); }, 5000)) no("niente «⚙️ Regole» dopo «Fatto»");
+    if (!await W.aspetta(function () { return q(P, ".pp-finestra .pp-altre"); }, 5000)) no("la finestra non si riapre");
+    await conto(P, "· 1 cambiata", "riaperta");
+    W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(200);
+    return "codice " + cod + " grande (" + fs + " px) per tutti e due, la finestra nuova, «1 cambiata» resta";
+  } });
+
+  COPIONE.aggiungi("pp4", { nome: "Prepariamo la partita: Contro il Bot (Tris) e un gioco non ancora passato", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var C = P.SGCuore;
+    C.sceltoModo(C.giocoDa("tris"), { modo: "bot" });
+    if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-regole"); }, 10000)) no("Contro il Bot: niente schermata nuova («" + T(P).slice(0, 160) + "»)");
+    if (q(P, ".pp-gente")) no("contro il Bot non serve la fila di chi gioca");
+    if (!/Regole/.test(tx(q(P, ".pp-passo")))) no("la testata contro il Bot non dice «Regole»: «" + tx(q(P, ".pp-passo")) + "»");
+    if (!chip(P, ".pp-regole", "Difficile") && !chip(P, ".pp-regole", "Medio")) no("la bravura del Bot non si vede");
+    sta(P, "Tris contro il Bot");
+    // un gioco non ancora passato: «La sala» di prima (la Linea del tempo, gruppo 3)
+    var tl = C.giocoDa("timeline");
+    if (C.prepara.on(tl)) return "(la Linea del tempo è già passata: niente da controllare)";
+    C.gruppo.splice(0, C.gruppo.length); C.gruppo.push({ nome: "Paky", emoji: "🙂" });
+    C.schermataSala(tl, { modo: "telefono" });
+    if (!await W.aspetta(function () { return q(P, ".sala-riga input"); }, 6000)) no("la Linea del tempo doveva avere «La sala» di prima");
+    if (q(P, ".schermata.pp")) no("la Linea del tempo ha la testata nuova");
+    return "Tris contro il Bot nuovo, la Linea del tempo com'era";
+  } });
+  COPIONE.aggiungi("pp5", { nome: "Prepariamo la partita: Indovina il prezzo, formato in vista e niente riquadri vuoti", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true });
+    misura("Paky", 360, 780); await W.dorme(300);
+    var C = P.SGCuore, g = C.giocoDa("prezzo");
+    C.gruppo.splice(0, C.gruppo.length); [["Paky", "🙂"], ["Giulia", "🦊"], ["Marco", "🐯"]].forEach(function (p) { C.gruppo.push({ nome: p[0], emoji: p[1] }); });
+    C.schermataPreGioco(g, { modo: "telefono" });
+    if (!await W.aspetta(function () { return q(P, ".schermata.pp .pp-regole .pp-altre"); }, 10000)) no("niente schermata nuova con «Altre regole» («" + T(P).slice(0, 160) + "»)");
+    await W.dorme(400);
+    var riq = qa(P, ".pp-regole .pp-riq").filter(function (r) { return !r.classList.contains("pp-altre"); });
+    function di(re) { return riq.filter(function (r) { return re.test(tx(r.querySelector(":scope > .etichetta"))); })[0]; }
+    var cat = di(/categorie/i), form = di(/^formato/i), sf = di(/sforare/i);
+    if (!cat || !cat.closest(".pp-altre")) no("le categorie (10 riquadri) dovevano stare in «Altre regole», se no si scorre");
+    if (!form || form.closest(".pp-altre")) no("il formato doveva restare in vista");
+    if (!sf) no("non trovo «Si può sforare?»");
+    // il formato «Come in TV» nasconde «Si può sforare?»: il riquadro sparisce tutto (anche la sua frase)
+    if (sf.offsetHeight > 0 || P.getComputedStyle(sf).display !== "none") no("«Si può sforare?» col formato «Come in TV»: il riquadro si vede ancora (" + tx(sf) + ")");
+    sta(P, "Indovina il prezzo in 3");
+    var t = q(P, ".pp-altre-t"); t.click(); await W.dorme(300);
+    if (sf.offsetHeight > 0) no("aperte le Altre regole, «Si può sforare?» si vede col formato «Come in TV»");
+    // «Solo il prezzo»: ricompare, e il conto dice 1 cambiata
+    var solo = chip(P, ".pp-regole", "🎯 Solo il prezzo"); if (!solo) no("niente «Solo il prezzo»");
+    solo.click(); await W.dorme(300);
+    if (!(sf.offsetHeight > 0)) no("con «Solo il prezzo» «Si può sforare?» doveva ricomparire");
+    if (/sopra o sotto/.test(tx(q(P, ".pp-regole")).split("Altre regole")[0] || "")) no("la frase di «Si può sforare?» sta fuori dal suo riquadro");
+    solo = chip(P, ".pp-regole", "📺 Come in TV"); if (solo) solo.click(); await W.dorme(300);
+    if (sf.offsetHeight > 0) no("tornati a «Come in TV», «Si può sforare?» si vede ancora");
+    return "formato in vista, categorie in Altre regole; «Si può sforare?» sparisce e torna col formato";
+  } });
+})();

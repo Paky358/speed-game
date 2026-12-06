@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 538,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita: una schermata sola prima di giocare",
+    descrizione: [
+      "🧩 In 24 giochi, prima di cominciare, c'è una schermata sola: in alto il gioco con la sua copertina, sotto chi gioca e le regole. Gli altri giochi arrivano presto.",
+      "👥 Sullo stesso telefono chi gioca sta in fila: tocca «+» per aggiungere un amico (nome e animaletto), tocca un gettone per cambiarlo o toglierlo. Se aggiungi qualcuno, le scelte che avevi fatto restano.",
+      "⚙️ In vista solo le scelte che cambiano di più la partita; le altre stanno in «Altre regole», che ti dice quante ne hai cambiate.",
+      "🔑 Online il codice della Sala è grande in alto, facile da leggere agli amici."
+    ]
+  },
+  {
     v: 537,
     data: "6 dicembre 2026",
     titolo: "Due giochi nuovi: Il Quiz e Indovina il Numero",

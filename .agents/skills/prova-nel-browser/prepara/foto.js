@@ -48,7 +48,7 @@ const AMICI = [["Giulia", "🦊"], ["Marco", "🐯"], ["Sara", "🦄"]];
       const foto = async (nome) => { await page.waitForTimeout(650); const f = path.join(DOVE, V + "-" + LH + "-" + nome + ".png"); await page.screenshot({ path: f, clip: { x: 0, y: 0, width: LW, height: LH } }); };
       // apre (o riapre) un telefono a misura vera, in alto a sinistra
       const tel = async (nome, x, opz) => {
-        await ev(([n, x, V, o]) => window.apriTel(n, Object.assign({ x: x, salaSempre: true, prima: w => { if (V !== "prima") w.__prepara = V; } }, o || {})), [nome, x, V, opz || null]);
+        await ev(([n, x, V, o]) => window.apriTel(n, Object.assign({ x: x, salaSempre: true, senzaVecchiaSala: true, prima: w => { w.__prepara = V === "prima" ? "no" : V; } }, o || {})), [nome, x, V, opz || null]);
         if (!await ev(([n, sel]) => window.aspetta(() => { const w = window.finestra(n); return w && w.document.querySelector(sel); }, 20000), [nome, (opz && opz.hash) ? ".saletta-schermo, .schermata" : ".home [data-gioco]"])) throw new Error("la home di " + nome + " non arriva");
         await ev(([n, w0, h0, x]) => { const f = document.getElementById("tel-" + n); f.style.transform = x ? "scale(.5)" : "none"; f.style.width = w0 + "px"; f.style.height = h0 + "px"; f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); }, [nome, LW, LH, x]);
         await page.waitForTimeout(300);
@@ -78,6 +78,13 @@ const AMICI = [["Giulia", "🦊"], ["Marco", "🐯"], ["Sara", "🦄"]];
           await ev(() => { const C = window.finestra("Luca").document.querySelector(".schermata > .contenuto"); C.scrollTop = C.scrollHeight; });
           await foto(G + (V === "prima" ? "-3-regole-fondo" : "-2-prepara-fondo"));
         } else scriviD(V + " " + LH + " " + G + ": le regole stanno tutte nello schermo");
+        // «⚙️ Altre regole» aperte (la proposta, dopo il «vai»)
+        if (V !== "prima" && await ev(() => { const b = window.finestra("Luca").document.querySelector(".schermata.pp .pp-altre-t"); if (b) b.click(); return !!b; })) {
+          await page.waitForTimeout(500);
+          await ev(() => { const C = window.finestra("Luca").document.querySelector(".schermata > .contenuto"); C.scrollTop = C.scrollHeight; });
+          await foto(G + "-1c-altre-aperte");
+          await ev(() => { const d = window.finestra("Luca").document, b = d.querySelector(".schermata.pp .pp-altre-t"); if (b) b.click(); d.querySelector(".schermata > .contenuto").scrollTop = 0; });
+        }
         // il costo dello sfondo, col computer rallentato ×4 (3 s fermi: lo sfondo animato gira sotto)
         if (arg.misura && G === GIOCHI[0]) {
           await ev(() => { const C = window.finestra("Luca").document.querySelector(".schermata > .contenuto"); C.scrollTop = 0; });

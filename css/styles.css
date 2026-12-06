@@ -4736,7 +4736,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 @media (max-width:340px){ .tessera .tess-modi .tm{ width:13px; height:13px; } .tessera .tess-modi{ gap:3px; } .tessera .tess-modi.n4 .tm{ width:12px; height:12px; } .tessera .tess-modi.n4{ gap:2px; } }
 
 /* =========================================================
-   🧩 PREPARIAMO LA PARTITA (6 dic 2026, PROPOSTA; js/cuore/prepara.js, acceso solo con window.__prepara = "A" | "B")
+   🧩 PREPARIAMO LA PARTITA (6 dic 2026; js/cuore/prepara.js, accesa per i giochi della lista GIOCHI)
    La stessa testata in tutte le schermate dopo la pagina del gioco (‹, copertina piccola, nome, passo), dietro la copertina
    sfumata solo in alto (una tela ferma), le regole del gioco in riquadri di vetro, chi gioca in fila col «+».
    ========================================================= */
@@ -4754,10 +4754,14 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pp-tt{ min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; }
 .oro .pp-nome{ font-family:var(--o-tit); font-weight:800; font-size:1.14rem; line-height:1.12; color:var(--o-testo); letter-spacing:-.005em; }
 .oro .pp-passo{ font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--o-oro-testo); line-height:1.2; }
-.oro .pp-passo .pp-cod{ font-size:1.02rem; letter-spacing:.16em; color:var(--o-testo); margin-left:2px; }
+/* la Sala col codice: grande, da leggere a voce agli amici */
+.oro .pp-passo.con-cod{ display:flex; align-items:baseline; gap:8px; margin-top:1px; }
+.oro .pp-passo .pp-cod{ font-family:var(--o-tit); font-size:1.62rem; font-weight:900; letter-spacing:.2em; line-height:1; color:var(--o-testo); text-transform:none; }
 /* i riquadri di vetro */
 .oro .pp-riq{ position:relative; background:linear-gradient(180deg, rgba(40,46,80,.62), rgba(24,29,52,.58)); border:1px solid rgba(255,255,255,.085);
   border-radius:16px; padding:9px 10px 10px; margin:0 0 8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 8px 22px -14px rgba(0,0,0,.8); }
+/* (un riquadro che il gioco ha svuotato: titolino e scelte nascosti) */
+.pp-regole .pp-riq.pp-vuoto{ display:none; }
 .oro .pp-riq.pp-senza{ background:none; border:0; box-shadow:none; padding:0 2px; }
 .oro .pp-regole .pp-riq > .etichetta, .oro .pp-regole .pp-riq > * > .etichetta:first-child, .oro .pp-gente > .etichetta{
   margin:0 0 7px; padding:0 2px; font-size:.66rem; letter-spacing:.14em; line-height:1.25; }
@@ -4839,9 +4843,32 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 /* 🪟 la finestra delle regole della saletta: a tutto schermo */
 .sl-velo.pp-velo-pieno{ align-items:stretch; background:var(--o-fondo); }
 .pp-velo-pieno > .schermata.pp-finestra{ width:100%; max-width:560px; margin:0 auto; height:var(--alt, 100dvh); max-height:var(--alt, 100dvh); min-height:0; background:var(--o-fondo); }
+/* (la finestra ha anche la classe del foglio di prima, sl-foglio: qui niente del foglio dal basso) */
+.sl-velo.pp-velo-pieno > .schermata.pp-finestra.sl-foglio{ max-width:560px; max-height:var(--alt, 100dvh); gap:0; border-radius:0; box-shadow:none; background:var(--o-fondo);
+  padding:calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 .pp-finestra .sl-foglio-corpo{ overflow:visible; max-height:none; padding:0; }
 .oro .pp-finestra .sl-viva-opz.pp-riq{ margin-top:0; }
 /* nella saletta: il codice sta nella testata, il riquadro del codice di prima non serve (Invita prende la riga) */
 .pp.saletta-schermo .sl-cod{ display:none; }
 .pp.saletta-schermo .sl-invito{ grid-template-columns:1fr; }
 .pp.saletta-schermo .sl-link{ width:100%; }
+/* ⚙️ «Altre regole»: chiuse, da chiuse dicono quante sono cambiate */
+.oro .pp-regole .pp-riq.pp-altre{ padding:0; }
+.oro .pp-altre-t{ width:100%; display:flex; align-items:center; gap:5px; min-height:48px; padding:10px 12px; margin:0; background:none; border:0; border-radius:16px;
+  font:inherit; color:var(--o-testo); cursor:pointer; text-align:left; }
+.oro .pp-altre-tt{ font-weight:800; font-size:.94rem; }
+.oro .pp-altre-n{ font-size:.84rem; font-weight:700; color:var(--o-tenue); }
+.oro .pp-altre.cambiate .pp-altre-n{ color:var(--o-oro-testo); }
+.oro .pp-chev{ margin-left:auto; font-size:1.05rem; line-height:1; color:var(--o-tenue); transition:transform .2s ease; }
+.pp-altre.aperta .pp-chev{ transform:rotate(180deg); }
+.pp-altre:not(.aperta) > .pp-altre-c{ display:none; }
+.oro .pp-altre-c{ padding:0 10px 3px; }
+.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:10px 0 9px; margin:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:8px; right:0; }
+/* i gruppi di scelte che si accendono una per una (data-pp="multi", es. i round speciali della Ruota): come le categorie */
+.oro .pp-regole .pp-cat > .modo-chip{ width:auto; flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px; border-radius:12px;
+  text-align:center; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }
+.oro .pp-regole .pp-cat > .modo-chip .mt{ font-size:.76rem; font-weight:700; line-height:1.12; color:inherit; }
+.oro .pp-regole .pp-cat > .modo-chip .mi{ font-size:1.18rem; line-height:1.05; }
+.oro .pp-regole .pp-cat > .modo-chip :is(.ms, .md){ display:none; }
+.oro .pp-regole .pp-cat > .modo-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); box-shadow:inset 0 0 0 1px rgba(255,79,134,.3); }
