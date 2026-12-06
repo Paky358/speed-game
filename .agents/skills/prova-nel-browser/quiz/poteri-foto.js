@@ -2,7 +2,7 @@
 // facciamo vedere bene in grande i poteri con una descrizione… se lo clicchi dice a chi mandarlo»). Edge invisibile, uno strumento alla
 // volta (stessa fila di prova.js). Va bene anche col gioco di prima (il momento dei poteri era il risultato col vassoio): così si fanno
 // le foto prima/dopo con lo stesso giro.
-// Uso: node .agents/skills/prova-nel-browser/quiz/poteri-foto.js --porta 8996 --dove D:/SG-quiz-prove/poteri/dopo --giro solo|online|immagini|malus
+// Uso: node .agents/skills/prova-nel-browser/quiz/poteri-foto.js --porta 8996 --dove D:/SG-quiz-prove/poteri/dopo --giro solo|online|immagini|malus|stelle
 //   immagini = le immagini dei poteri che non arrivano (Melma e Giostra appese, la Fretta in errore): al loro posto l emoji del telefono.
 //   malus    = online in 2, i 7 malus uno alla volta su Luca, una foto a 360x780 ciascuno, col controllo X.malusFuori (niente fuori dai riquadri).
 //   grafica  = online in 3 + Dina che guarda, 1 categoria fino alla classifica: tutte le schermate di Paky (voto, annuncio, domanda,
@@ -302,6 +302,24 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       await una(["Giulia", "Luca", "Marco", "Ugo"], { Paky: 1, Giulia: 2, Luca: 3, Marco: 0, Ugo: 1 }, ["Luca", "Marco"]);
       SUB = path.join(DOVE, "in3"); fs.mkdirSync(SUB, { recursive: true });
       await una(["Giulia", "Luca"], { Paky: 0, Giulia: 0, Luca: 0 }, ["Luca"]);
+    } else if (GIRO === "stelle") {   // ⭐ (6 dic 2026) facile, media e difficile: online Paky + Giulia + Luca, 1 categoria; Luca all'annuncio (la scala
+      //   ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600) e alle 3 domande (le stelline e il numero d'oro che parte dal suo valore), a 360x780 e 360x640.
+      //   Col gioco di prima (--quiz): «3 domande» e il 500.
+      const TFS = Object.assign({}, TF, { voto: 2500, arg: 6000, arg1: 6000, fermo: 12000, scende: 20000, grazia: 700, ris: 2500, ris3: 2500, poteri: 4000, poteriTutti: 300 });
+      await ev(async (TFS) => { window.COPIONE.aiuti.pulisci(); const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFS); const r = await X.stanza(["Giulia", "Luca"], 1); window.__C = r.C; await X.comincia(r.C, r.P); }, TFS);
+      await finoA(h => h.passo === "voto", 25000, "voto");
+      await ev(() => [].forEach.call(document.querySelectorAll("iframe"), f => window.PROVE_quiz.vota(f.contentWindow, 0)));
+      await finoA(h => h.passo === "argomento", 25000, "annuncio");
+      await dorme(700); await due("Luca", "0-annuncio");
+      for (let nd = 1; nd <= 3; nd++) {
+        const h = await finoA(h => h.passo === "domanda" && h.nd === nd, 40000, "domanda " + nd);
+        await nella(h, 900);
+        const d = await ev(() => { const x = window.finestra("Paky").__quizH(); return x.dom.d || 0; });
+        scriviD("⭐ domanda " + nd + ": livello " + d);
+        await due("Luca", nd + "-domanda");
+        await ev(g => ["Paky", "Giulia", "Luca"].forEach(n => window.PROVE_quiz.rispondi(window.finestra(n), g)), h.g);
+        if (nd < 3) { await finoA(h => h.passo === "poteri", 30000, "poteri"); await dorme(300); await ev(() => ["Paky", "Giulia", "Luca"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n)))); }
+      }
     } else if (GIRO === "scrive") {   // ✍️ (5 dic 2026 sera) la domanda che si scrive su Luca a 360x780: a metà, quasi finita, le risposte
       //   che entrano, uscite; alla 2ª domanda Luca ha la melma (escono già coperte). Una lettera ogni 60 ms, come nel gioco.
       const TFM = Object.assign({}, TF, { scrivi: 60, voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000 });

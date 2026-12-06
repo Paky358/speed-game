@@ -3,7 +3,7 @@
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8993 --carica quiz/prove.js --prova quiz-b1,quiz-b2
 // quiz-b1 online in 4 (Paky, Giulia, Luca, Marco): la tessera la vede solo IL PAPPONE (nascosto); 4 malus a testa, diversi; il voto
 //          delle 3 categorie (pari → la luce salta e sceglie; poi la più votata; una categoria giocata non torna); alla prima
-//          domanda niente malus; i punti (giusta = + il valore, sbagliata subito = −500, nessuna risposta = 0); nella schermata dei poteri dopo la
+//          domanda niente malus; i punti (giusta = + il valore, sbagliata subito = − il valore pieno, 400 alla facile, nessuna risposta = 0); nella schermata dei poteri dopo la
 //          1ª TRE malus su Luca (🟢 melma da Paky, 💣 bombe da Giulia, 🧊 ghiaccio da Marco), coi nomi; la melma copre la domanda;
 //          una bomba sopra una risposta: il tocco prende la bomba (fumo), mai la risposta, e col fumo non si risponde; si strofina,
 //          4 tocchi al ghiaccio (nessuno diventa una risposta) e Luca risponde giusto in tempo; Paky non può colpire Luca di nuovo
@@ -34,6 +34,7 @@
 // quiz-b10 👀 (6 dic 2026) a ogni categoria tutti vedono le scelte di tutti, chi tiene la partita compreso (sotto, accanto alla prova).
 // quiz-b11 👀 (6 dic 2026) la rivelazione a passi: prima le sbagliate una alla volta, poi la giusta, poi i punti, uguale su tutti (NON con --veloce).
 // quiz-b12 👀 (6 dic 2026) chi tiene la partita va via un attimo, un amico la prende, lui torna da giocatore: tutti vedono ancora le sue scelte.
+// quiz-b13 ⭐ (6 dic 2026) facile, media e difficile: 400, 500 e 600, più tempo alla difficile, le stelline, la Fretta uguale, la memoria per livello.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
 //    partita: le prove li tirano lì (X.tira: il potere, poi la persona) e X.gioca tocca «Non tiro» per chi non ha un compito (opz.poteri
 //    per fare qualcosa in quella schermata). Al risultato e all'annuncio non si tira più.
@@ -55,6 +56,12 @@
   function prima(giri) { return function (w) { w.__QUIZ_TEMPI = TEMPI; w.__QUIZ_GIRI = giri; }; }
   function tiene(C) { return F(nomeDi(C, vm(C).tiene)); }
   function H(C) { var w = tiene(C); return w && w.__quizH ? w.__quizH() : null; }
+  // ⭐ (6 dic 2026) ogni domanda vale 400, 500 o 600 (facile, media, difficile) e il tempo cresce col valore, come tDom nel gioco
+  var PUNTI_D = { 1: 400, 2: 500, 3: 600 };
+  function livD(d) { d = +d; return d === 1 || d === 3 ? d : 2; }
+  function maxD(d) { return PUNTI_D[livD(d)]; }
+  function tD(T, d) { d = livD(d); return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * PUNTI_D[d] / 500), max: PUNTI_D[d], d: d }; }
+  function domD(C) { var h = H(C); return h && h.dom ? livD(h.dom.d) : 2; }
   function risposto(C, id) { return (vm(C).risposto || []).indexOf(id) >= 0; }
   function chipDi(w, re) { return w && [].find.call(w.document.querySelectorAll(".quiz-chip"), function (x) { return re.test((x.querySelector(".nm") || {}).textContent || ""); }) || null; }
   function okVista(w, re) { var c = chipDi(w, re), o = c && c.querySelector(".ok"); return !!(o && o.offsetParent); }
@@ -219,11 +226,11 @@
     if (vm(C).fase !== "fine") no("la partita non arriva alla classifica (categoria " + vm(C).giro + ", passo " + vm(C).passo + ")");
     return saldo;
   };
-  // i punti: giusta = da 0 a +500 a passi di 10, sbagliata = da 0 a −500, nessuna risposta = niente; il totale torna
+  // i punti: giusta = da 0 a +600 a passi di 10 (⭐ 400, ⭐⭐ 500, ⭐⭐⭐ 600), sbagliata = da 0 a −600, nessuna risposta = niente; il totale torna
   function controllaPunti(C, v, saldo) {
     Object.keys(v.ris.scelte).forEach(function (id) {
       var pt = v.ris.presi[id] || 0, giusta = v.ris.scelte[id] === v.ris.g;
-      if (pt % 10 !== 0 || Math.abs(pt) > 500) no("punti strani a " + nomeDi(C, id) + ": " + pt);
+      if (pt % 10 !== 0 || Math.abs(pt) > 600) no("punti strani a " + nomeDi(C, id) + ": " + pt);
       if (giusta && pt < 0) no(nomeDi(C, id) + " ha risposto giusto ma perde " + pt);
       if (!giusta && pt > 0) no(nomeDi(C, id) + " ha sbagliato ma prende " + pt);
       saldo[id] = (saldo[id] || 0) + pt;
@@ -286,7 +293,8 @@
     }
     if (!fatto || !await W.aspetta(function () { return risposto(C, idL); }, 2000)) return no("Luca coi 3 malus non riesce a rispondere");
     var h = H(C), r = h && h.risp[idL];
-    return { ms: r ? r.ms : null, test: Date.now() - t0, lim: TEMPI.fermo + TEMPI.scende };
+    var td = tD(TEMPI, h && h.dom && h.dom.d);
+    return { ms: r ? r.ms : null, test: Date.now() - t0, lim: td.fermo + td.scende };
   };
 
   COPIONE.aggiungi(ID + "-b1", { nome: NOME + ": online in 4, il voto, i punti col meno, 3 malus sulla stessa persona, una volta per categoria, chi guarda, chi arriva tardi", fai: async function () {
@@ -410,9 +418,10 @@
       },
       risultato: async function (v) {
         if (v.nq === 1) {
-          if (v.ris.presi[idG] !== -500) no("Giulia ha sbagliato subito ma prende " + v.ris.presi[idG] + " (non −500)");
+          var m1 = maxD(domD(C)), m1t = "−" + m1;   // (⭐ la 1ª domanda: di solito la facile, 400)
+          if (v.ris.presi[idG] !== -m1) no("Giulia ha sbagliato subito ma prende " + v.ris.presi[idG] + " (non " + m1t + ")");
           if (v.ris.scelte[idL] != null || v.ris.presi[idL]) no("Luca non ha risposto ma ha " + v.ris.presi[idL]);
-          if (!await W.aspetta(function () { return /−500/.test((F("Giulia").document.querySelector(".quiz-esito") || {}).textContent || ""); }, 4000)) no("Giulia non legge «−500»");
+          if (!await W.aspetta(function () { return (F("Giulia").document.querySelector(".quiz-esito") || {}).textContent.indexOf(m1t) >= 0; }, 4000)) no("Giulia non legge «" + m1t + "»");
           if (vm(C).puo) no("al risultato della 1ª domanda si possono ancora mandare poteri (si mandano nella loro schermata)");
         }
         if (v.nq === 2) {
@@ -437,7 +446,7 @@
     if (!await W.aspetta(function () { return vm(C).fase === "lobby" && amici.concat(["Ugo"]).every(function (n) { return chi(C, n); }); }, 12000))
       no("alla nuova partita non sono tutti in saletta (dentro: " + (vm(C).players || []).map(function (p) { return p.nome; }).join(", ") + ")");
     errori();
-    return "voto pari → luce (" + cat1 + "), poi la più votata (" + cat2 + ") · Giulia −500 · Luca coi 3 malus risponde dopo " + (tre ? (tre.ms / 1000).toFixed(1) + " s (prova " + (tre.test / 1000).toFixed(1) + " s)" : "?") +
+    return "voto pari → luce (" + cat1 + "), poi la più votata (" + cat2 + ") · Giulia perde il valore pieno · Luca coi 3 malus risponde dopo " + (tre ? (tre.ms / 1000).toFixed(1) + " s (prova " + (tre.test / 1000).toFixed(1) + " s)" : "?") +
       " · già colpito: «" + giaColpito + "» · Dina vede la ✓ (" + (okDina ? "sì" : "no") + ") e «" + tiriDina + "» · Ugo dentro con " + ugoMani + " malus · " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ");
   } });
 
@@ -616,8 +625,9 @@
       voto: async function (v) { tutti.forEach(function (n) { X.vota(F(n), 0); }); },
       argomento: async function (v) {
         await W.dorme(250);
-        tutti.forEach(function (n) { var t = (F(n).document.querySelector(".quiz-adn") || {}).textContent; if (t !== "3 domande") no(n + " all'annuncio della categoria legge «" + t + "» (doveva essere solo «3 domande»)"); });
-        var tD = (D.document.querySelector(".quiz-adn") || {}).textContent; if (tD !== "3 domande") no("Dina che guarda all'annuncio della categoria legge «" + tD + "» (doveva essere solo «3 domande»)");
+        // ⭐ (6 dic 2026) all'annuncio solo la scala delle tre domande: ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600
+        function scala(w) { return [].map.call(w.document.querySelectorAll(".quiz-varg.on .quiz-adn .quiz-ascala"), function (c) { return c.querySelectorAll(".quiz-stella").length + "|" + c.textContent; }).join(" "); }
+        tutti.concat(["Dina"]).forEach(function (n) { var t = scala(F(n)), tx = (F(n).document.querySelector(".quiz-varg.on .quiz-adn") || {}).textContent; if (t !== "1|400 2|500 3|600" || tx !== "400500600") no(n + " all'annuncio della categoria legge «" + t + "» / «" + tx + "» (doveva essere solo ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600)"); });
       },
       scegli: function (n, v, g, i) { return i % 3 === 1 ? (g + 1) % 4 : g; },
       domanda: async function (v) {
@@ -790,7 +800,7 @@
           if (vm(C).stat || vm(C).pid) no("nella foto ci sono i numeri dei trofei prima della classifica");
           Object.keys(v.ris.presi).forEach(function (id) {
             var p = v.ris.presi[id]; if (!(p > 0) || !att[id]) return;
-            att[id].giuste++; if (p === 500) att[id].a500++; if (colpiti[id]) att[id].sottoMalus++;
+            att[id].giuste++; if (p === maxD(v.dom && v.dom.d)) att[id].a500++; if (colpiti[id]) att[id].sottoMalus++;
             var k = v.giro + "|" + id; perCat[k] = (perCat[k] || 0) + 1; if (perCat[k] === 3) att[id].catPerfette++;
           });
         },
@@ -854,13 +864,13 @@
     function riga(w) { return w.document.querySelector(".quiz-vdom.on .quiz-riga"); }
     // 1) la 1ª domanda: il numero d'oro, 500 fermo per 4 s, poi giù a passi di 10, mai su
     if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).nd === 1 && H(C).dom; }, 20000)) return no("non arriva la 1ª domanda");
-    var h = H(C), t0 = h.esce || h.avvio, g = h.dom.g, prec = null, nCamp = 0, fermoNo = "", suNo = "", passoNo = "";
+    var h = H(C), t0 = h.esce || h.avvio, g = h.dom.g, prec = null, nCamp = 0, fermoNo = "", suNo = "", passoNo = "", td1 = tD(T7, h.dom.d);   // (⭐ la 1ª: di solito la facile, 400 fermo 3 s)
     if (vis(P, ".quiz-vdom.on .quiz-barra") || vis(P, ".quiz-vdom.on .quiz-barrat")) no("c'è ancora la lineetta del tempo");
-    while (Date.now() - t0 < T7.fermo + 1300) {
+    while (Date.now() - t0 < td1.fermo + 1300) {
       var e = Date.now() - t0, n = num(P);
       if (n != null) {
         nCamp++;
-        if (e < T7.fermo - 250 && n !== 500 && !fermoNo) fermoNo = n + " dopo " + e + " ms";
+        if (e < td1.fermo - 250 && n !== td1.max && !fermoNo) fermoNo = n + " dopo " + e + " ms";
         if (n % 10 && !passoNo) passoNo = String(n);
         if (prec != null && n > prec && !suNo) suNo = prec + " → " + n;
         prec = n;
@@ -868,11 +878,11 @@
       await W.dorme(80);
     }
     if (!nCamp) no("Paky non vede il numero dei punti sulla domanda");
-    if (fermoNo) no("il 500 non resta fermo per i primi 4 s (" + fermoNo + ")");
+    if (fermoNo) no("il " + td1.max + " non resta fermo per i primi " + td1.fermo + " ms (" + fermoNo + ")");
     if (suNo) no("il numero sale (" + suNo + ")");
     if (passoNo) no("il numero non scende a passi di 10 (" + passoNo + ")");
-    if (!(prec < 500 && prec > 0)) no("dopo 5,3 s il numero non è sceso («" + prec + "»)");
-    var nG = num(G); if (!(nG < 500)) no("sul telefono di Giulia il numero non scende («" + nG + "»)");
+    if (!(prec < td1.max && prec > 0)) no("dopo " + (td1.fermo + 1300) + " ms il numero non è sceso («" + prec + "»)");
+    var nG = num(G); if (!(nG < td1.max)) no("sul telefono di Giulia il numero non scende («" + nG + "»)");
     // Paky risponde giusto: il numero si ferma sul valore con la ✓, uguale ai punti presi
     X.rispondi(P, g);
     await W.dorme(250);
@@ -884,7 +894,7 @@
     if (!await W.aspetta(function () { return vm(C).passo === "risultato"; }, 6000)) return no("non arriva il risultato della 1ª domanda");
     var presi = vm(C).ris.presi[idP];
     if (!(Math.abs(presi - preso) <= 10)) no("il numero fermo di Paky dice " + preso + " ma i punti presi sono " + presi);
-    out.push("500 fermo, poi giù fino a " + preso + " (presi " + presi + ")");
+    out.push(td1.max + " fermo (" + "⭐⭐⭐".slice(0, td1.d) + "), poi giù fino a " + preso + " (presi " + presi + ")");
     // 2) la schermata dei poteri prima della 2ª domanda
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 9000)) return no("dopo la 1ª domanda non arriva la schermata dei poteri");
     P.__quizMani(idP, ["melma", "giostra", "tarlo", "bombe"]); P.__quizMani(idG, ["melma", "fretta"]); P.__quizMani(idL, ["tarlo"]);
@@ -945,7 +955,7 @@
     if (dt > T7.poteriTutti + 1800) no("decisi tutti, la 2ª domanda arriva dopo " + dt + " ms");
     out.push("schermata dei poteri: Paky Melma a Luca (Indietro ok), Giulia Fretta a Luca (Melma spenta), Luca «Non tiro» → domanda dopo " + (dt / 1000).toFixed(1) + " s");
     // 3) la 2ª domanda: Luca ha Fretta e Melma; il suo numero è rosso, scende prima ed è sempre sopra la melma
-    h = H(C); t0 = h.esce || h.avvio; g = h.dom.g;
+    h = H(C); t0 = h.esce || h.avvio; g = h.dom.g; var td2 = tD(T7, h.dom.d);
     P.__quizMani(idP, []); P.__quizMani(idL, []); P.__quizMani(idG, ["tarlo"]);
     var rL = await W.aspetta(function () { var r = riga(L); return r && r.classList.contains("fretta") ? r : null; }, 2500);
     if (!rL) no("la riga del numero di Luca non è quella della Fretta");
@@ -955,8 +965,8 @@
     }
     while (Date.now() - t0 < T7.fermoF + 900) await W.dorme(60);
     var nL = num(L), nP = num(P);
-    if (!(nL < 500)) no("con la Fretta il numero di Luca non scende prima («" + nL + "»)");
-    if (nP !== 500) no("senza Fretta il numero di Paky doveva essere ancora 500 («" + nP + "»)");
+    if (!(nL < td2.max)) no("con la Fretta il numero di Luca non scende prima («" + nL + "»)");
+    if (nP !== td2.max) no("senza Fretta il numero di Paky doveva essere ancora " + td2.max + " («" + nP + "»)");
     if (rL && !rL.classList.contains("corre")) no("il numero di Luca che scende non corre");
     var ptL = L.document.querySelector(".quiz-vdom.on .quiz-pt").getBoundingClientRect(), sopra = [].filter.call(L.document.querySelectorAll(".quiz-vdom.on .quiz-melma:not(.via)"), function (m) { var r = m.getBoundingClientRect(); return r.left < ptL.right && r.right > ptL.left && r.top < ptL.bottom && r.bottom > ptL.top; });
     if (!L.document.querySelector(".quiz-vdom.on .quiz-melma")) no("Luca non ha la Melma");
@@ -964,7 +974,7 @@
     if (!(+L.getComputedStyle(rL).zIndex > 0)) no("la riga del numero non sta sopra i poteri (z-index " + L.getComputedStyle(rL).zIndex + ")");
     X.rispondi(P, g); X.rispondi(G, g);
     if (!await W.aspetta(function () { X.rispondi(L, g); return risposto(C, idL); }, 5000)) no("Luca con Fretta e Melma non riesce a rispondere");
-    out.push("Fretta: numero di Luca rosso e già sotto 500 (" + nL + ") quando Paky è a 500, sopra la melma");
+    out.push("Fretta: numero di Luca rosso e già sotto " + td2.max + " (" + nL + ") quando Paky è a " + td2.max + ", sopra la melma");
     // 4) prima della 3ª domanda Paky e Luca non hanno più poteri: guardano, in grande, Giulia che manda il Tarlo
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 12000)) return no("prima della 3ª domanda niente schermata dei poteri (Giulia ha ancora il Tarlo)");
     for (var w4 of [P, L]) {
@@ -1633,5 +1643,100 @@
     if (visti.ris < 6) no("risultati guardati dopo il cambio solo " + visti.ris + " volte");
     errori();
     return "il telefono di Paky si ferma alla 2ª domanda, la partita la prende " + vice + (pill ? " (Paky legge «" + pill + "»)" : "") + "; dopo: voti guardati " + visti.voti + " volte e risultati " + visti.ris + " volte su 4 telefoni: tutti vedono le scelte di tutti, Paky compreso";
+  } });
+  // ⭐ quiz-b13 (6 dic 2026, il proprietario tramite il Cervello: «cerchiamo di renderlo un po' competitivo»): online in 3 + Dina che guarda,
+  //   2 categorie. In ogni categoria la 1ª domanda facile (400), la 2ª media (500), la 3ª difficile (600): il valore parte da lì, resta fermo
+  //   3, 4 o 5 s (qui in proporzione) e scende SEMPRE alla stessa velocità, quindi la difficile dura di più. Su tutti e 4 i telefoni: la scala
+  //   ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600 all'annuncio, le stelline della domanda, il numero che parte dal suo valore e a metà discesa vale la metà.
+  //   Paky risponde giusto ancora fermo (tutti i punti), Giulia giusta a metà discesa (i punti di quel momento), Luca sbagliata subito (meno
+  //   tutti i punti). 1ª categoria: le facili sono tutte già uscite su questo telefono → la facile uscita da più tempo (la memoria per livello).
+  //   2ª categoria: le facili non ci sono più → il livello più vicino (media, media, difficile). Alla difficile della 2ª Luca ha la Fretta:
+  //   600 fermo come tutti i malus di Fretta (2 s), poi a 0 nel tempo della Fretta.
+  COPIONE.aggiungi(ID + "-b13", { nome: NOME + ": ⭐ facile, media e difficile: 400, 500 e 600, più tempo alla difficile, le stelline, la Fretta uguale, la memoria per livello, il livello vicino", fai: async function () {
+    var T13 = Object.assign({}, TEMPI, { arg: 2600, arg1: 2600, fermo: 4000, scende: 6000, fermoF: 1500, scendeF: 3000, grazia: 700 });
+    function prima13(w) { w.__QUIZ_TEMPI = T13; w.__QUIZ_GIRI = 2; }
+    function hq(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+    function valT(ms, td, fr) { var f = fr ? T13.fermoF : td.fermo, s = fr ? T13.scendeF : td.scende; if (ms <= f) return td.max; return Math.max(0, Math.ceil(td.max / 10 * (1 - Math.min(ms - f, s) / s)) * 10); }
+    function num(w) { var p = w.document.querySelector(".quiz-vdom.on .quiz-pt"); if (!p || !p.offsetParent || !p.textContent) return null; return +p.textContent.replace(/\./g, "").replace("−", "-"); }
+    function stelleDi(w) { var s = w.document.querySelector(".quiz-vdom.on .quiz-dstelle"); return s && s.offsetParent ? s.querySelectorAll(".quiz-stella").length : -1; }
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima13 }), C = await W.apriStanza(P, NOME);
+    for (var a0 = 0, am = ["Giulia", "Luca"]; a0 < am.length; a0++) {
+      await W.apriTel(am[a0], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * (a0 + 1), prima: prima13 });
+      var n0 = am[a0]; if (!await W.aspetta(function () { return !!chi(C, n0); }, 8000)) no(n0 + " non entra in saletta");
+    }
+    await X.comincia(C, P);
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima13 });
+    if (!await W.aspetta(function () { return scena(F("Dina")) && F("Dina").document.querySelector(".sg-guardo"); }, 8000)) no("Dina che guarda non vede la partita");
+    var TEL = ["Paky", "Giulia", "Luca", "Dina"], idP = chi(C, "Paky").id, idG = chi(C, "Giulia").id, idL = chi(C, "Luca").id;
+    var seq = [], vecchia = null, cat2 = null, attesi = {}, out = [], fr6 = false;
+    await X.gioca(C, {
+      argomento: async function (v) {
+        var w = tiene(C), cat = v.cat, dom = w.SG_QUIZ_DOM[cat];
+        if (v.giro === 1) {   // la memoria: tutte le facili di questa categoria già uscite su questo telefono, la prima della lista è la più vecchia
+          var fac = dom.filter(function (q) { return q[0] === 1; }).map(function (q) { return cat + "|" + hq(q[1]); });
+          w.localStorage.setItem("sg-quiz-uscite", JSON.stringify(fac)); vecchia = fac[0];
+        } else { w.SG_QUIZ_DOM[cat] = dom.filter(function (q) { return q[0] !== 1; }); cat2 = cat; }   // le facili finite: il livello vicino
+        await W.dorme(250);
+        TEL.forEach(function (n) {
+          var t = [].map.call(F(n).document.querySelectorAll(".quiz-varg.on .quiz-adn .quiz-ascala"), function (c) { return c.querySelectorAll(".quiz-stella").length + "|" + c.textContent; }).join(" ");
+          if (t !== "1|400 2|500 3|600") no(n + " all'annuncio della categoria " + v.giro + " non vede ⭐ 400 · ⭐⭐ 500 · ⭐⭐⭐ 600 («" + t + "»)");
+        });
+      },
+      scegli: function () { return null; },   // (rispondono nella domanda, ai momenti giusti)
+      poteri: async function (v) {
+        if (v.nq === 5) {   // prima della difficile della 2ª categoria: Giulia manda la Fretta a Luca
+          tiene(C).__quizMani(idG, ["fretta"]);
+          var e = await X.tira(F("Giulia"), "fretta", "Luca"); if (e) no("Giulia non manda la Fretta a Luca: " + e); else fr6 = true;
+        }
+        ["Paky", "Giulia", "Luca"].forEach(function (n) { X.nonTiro(F(n)); });
+      },
+      domanda: async function (v, g) {
+        var h = H(C), d = livD(h.dom.d), td = tD(T13, d), atteso = v.giro === 1 ? v.nd : v.nd === 3 ? 3 : 2, frL = v.nq === 6 && fr6;
+        seq.push(d);
+        if (d !== atteso) no("categoria " + v.giro + ", domanda " + v.nd + ": livello " + d + " (doveva essere " + atteso + ")");
+        if (v.dom.d !== d) no("nella foto la domanda " + v.nq + " ha il livello " + v.dom.d + " invece di " + d);
+        if (v.giro === 2 && h.dom.k.indexOf(cat2 + "|") !== 0) no("la 2ª categoria non è quella senza facili");
+        if (v.nq === 1 && h.dom.k !== vecchia) no("con le facili tutte già uscite non prende la facile uscita da più tempo (" + h.dom.k + " invece di " + vecchia + ")");
+        if (Math.abs((h.scadenza - h.esce) - (td.fermo + td.scende)) > 3) no("domanda " + v.nq + " (livello " + d + "): dura " + (h.scadenza - h.esce) + " ms invece di " + (td.fermo + td.scende));
+        while (Date.now() < h.esce + 250) await W.dorme(30);
+        await W.dorme(150);
+        TEL.forEach(function (n) {
+          var st = stelleDi(F(n)), nm = num(F(n));
+          if (st !== d) no(n + " alla domanda " + v.nq + " vede " + st + " stelline invece di " + d);
+          if (nm !== td.max) no(n + " alla domanda " + v.nq + " (livello " + d + ") vede partire il numero da " + nm + " invece di " + td.max);
+        });
+        // Paky: giusta ancora ferma (tutti i punti); Luca: sbagliata subito (meno tutti i punti), o con la Fretta giusta a metà della sua discesa
+        X.rispondi(F("Paky"), g);
+        if (!frL) X.rispondi(F("Luca"), (g + 1) % 4);
+        else {
+          if (!F("Luca").document.querySelector(".quiz-vdom.on .quiz-riga.fretta")) no("alla difficile Luca non ha la Fretta");
+          var tL = h.esce + T13.fermoF + T13.scendeF / 2; while (Date.now() < tL) await W.dorme(20);
+          var nL = num(F("Luca")); if (!(Math.abs(nL - 300) <= 40)) no("con la Fretta a metà della sua discesa il numero di Luca dice " + nL + " (circa 300)");
+          X.rispondi(F("Luca"), g);
+        }
+        // Giulia: guarda il numero a metà discesa (la metà del valore), poi risponde giusto
+        var tG = h.esce + td.fermo + td.scende / 2; while (Date.now() < tG) await W.dorme(20);
+        var nG = num(F("Giulia"));
+        if (!(Math.abs(nG - td.max / 2) <= 30)) no("domanda " + v.nq + ": a metà discesa il numero di Giulia dice " + nG + " (circa " + td.max / 2 + ")");
+        X.rispondi(F("Giulia"), g);
+        attesi[v.nq] = { d: d, td: td, frL: frL, nG: nG };
+      },
+      risultato: async function (v) {
+        var a = attesi[v.nq]; if (!a) return no("domanda " + v.nq + ": la prova non l'ha vista");
+        var h = H(C), rG = h.risp[idG], rL = h.risp[idL];
+        if (v.ris.presi[idP] !== a.td.max) no("domanda " + v.nq + ": Paky giusta ancora ferma prende " + v.ris.presi[idP] + " invece di " + a.td.max);
+        if (!rG || v.ris.presi[idG] !== valT(rG.ms, a.td, false)) no("domanda " + v.nq + ": Giulia giusta a " + (rG && rG.ms) + " ms prende " + v.ris.presi[idG] + " invece di " + (rG && valT(rG.ms, a.td, false)));
+        if (rG && Math.abs(rG.ms - (a.td.fermo + a.td.scende / 2)) > 400) no("domanda " + v.nq + ": Giulia ha risposto a " + rG.ms + " ms, lontano dalla metà discesa");
+        if (!a.frL && v.ris.presi[idL] !== -a.td.max) no("domanda " + v.nq + ": Luca sbagliata subito prende " + v.ris.presi[idL] + " invece di −" + a.td.max);
+        if (a.frL && (!rL || v.ris.presi[idL] !== valT(rL.ms, a.td, true) || !(v.ris.presi[idL] < a.td.max))) no("domanda " + v.nq + ": Luca con la Fretta prende " + v.ris.presi[idL] + " a " + (rL && rL.ms) + " ms");
+        if (a.frL) out.push("Fretta sulla difficile: Luca " + v.ris.presi[idL] + " a " + rL.ms + " ms");
+        TEL.forEach(function (n) { var st = stelleDi(F(n)); if (st !== a.d) no(n + " al risultato della domanda " + v.nq + " vede " + st + " stelline invece di " + a.d); });
+        out.push("d" + v.nq + " " + "⭐⭐⭐".slice(0, a.d) + " Giulia " + v.ris.presi[idG]);
+      }
+    });
+    if (seq.join("") !== "123223") no("i livelli delle domande: " + seq.join(" ") + " (dovevano essere 1 2 3, poi 2 2 3)");
+    if (!fr6) no("la Fretta alla difficile della 2ª categoria non è partita");
+    errori();
+    return "livelli " + seq.join(" ") + " · la 1ª è la facile uscita da più tempo · " + out.join(" · ");
   } });
 })();
