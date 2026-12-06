@@ -775,4 +775,86 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/Colossus_of_Rhodes · https://www.nationalgeographic.com/history/history-magazine/article/colossus-of-rhodes-ancient-greece-statue
   { id: "unq9d9", c: "storia", d: "Quanti giorni aveva la settimana nel calendario della Rivoluzione francese?", r: 10, m: 200, u: "giorni", x: "I giorni si chiamavano primidi, duodi, tridi... fino al decadi, il decimo." },
   // https://en.wikipedia.org/wiki/French_Republican_calendar · https://www.napoleon.org/histoire-des-2-empires/calendrier-republicain
+  { id: "umx1v", c: "scienza", d: "Quante volte, nel 2002, la studentessa Britney Gallivan è riuscita a piegare a metà un unico foglio di carta?", r: 12, m: 100, u: "volte", x: "Usò una striscia lunga più di un chilometro: prima si credeva fosse impossibile oltre otto." },
+  // https://www.guinnessworldrecords.com/news/2025/10/how-many-times-can-you-actually-fold-a-piece-of-paper-student-busts-myth · https://en.wikipedia.org/wiki/Britney_Gallivan
+  { id: "1wvwd1s", c: "scienza", d: "Quanti fulmini (lampi) cadono in media ogni secondo su tutta la Terra?", r: 44, m: 250, u: "fulmini", x: "Circa il 90% dei lampi si scatena sulle terre emerse, non sugli oceani." },
+  // https://svs.gsfc.nasa.gov/hyperwall/index/data/events/2012/2012-ams/lightning.txt.html · https://en.wikipedia.org/wiki/Lightning
+  { id: "1hsb4g2", c: "natura", d: "A quanti chilometri all'ora soffiò la raffica di vento più forte mai misurata, nel 1996 a Barrow Island, in Australia?", r: 408, m: 2500, u: "km/h", x: "Durò solo pochi secondi, dentro il ciclone tropicale Olivia." },
+  // https://www.theweathernetwork.com/en/news/weather/severe/april-10-1996-408-km-h-barrow-island-australia-saw-the-worlds-strongest-wind-gust · https://wmo.int/asu-map?map=Wind_028
+  { id: "z172m3", c: "natura", d: "Quanti grammi pesava il chicco di grandine più pesante mai registrato, caduto in Bangladesh nel 1986?", r: 1020, m: 4000, u: "grammi", x: "Era più pesante di un pacco di zucchero da un chilo." },
+  // https://wmo.int/asu-map?map=Hail_026 · https://www.guinnessworldrecords.com/world-records/heaviest-hailstones
+  { id: "1rib81i", c: "natura", d: "Quanti centimetri, circa, misurava il chicco di grandine più largo mai trovato negli Stati Uniti, nel 2010?", r: 20, m: 75, u: "centimetri", x: "Pesava quasi un chilo, un record anche per il peso negli Stati Uniti." },
+  // https://www.weather.gov/abr/vivianhailstone · https://en.wikipedia.org/wiki/Hail
+  { id: "74oij5", c: "natura", d: "Quanti gradi, arrotondati, misurò nel 1913 la Valle della Morte, la temperatura più alta riconosciuta dall'OMM?", r: 57, m: 500, u: "°C", x: "Il termometro era a Furnace Creek, in California; qualche esperto dubita della misura." },
+  // https://wmo.int/asu-map?map=Temp_001 · https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth
+  { id: "hcogaf", c: "natura", d: "Quanti gradi sotto zero, arrotondati, misurò nel 1983 Vostok, in Antartide, il freddo più grande mai registrato?", r: 89, m: 300, u: "°C sotto zero", x: "Era il 21 luglio: in Antartide è pieno inverno." },
+  // https://wmo.int/asu-map?map=Temp_020 · https://www.guinnessworldrecords.com/world-records/66137-lowest-temperature-recorded-on-earth
+  { id: "1r4dpme", c: "natura", d: "Quanti centimetri era largo, secondo il racconto di un allevatore del Montana nel 1887, il più grande fiocco di neve?", r: 38, m: 150, u: "centimetri" },
+  // https://www.guinnessworldrecords.com/world-records/737227-largest-snow-crystal · https://en.wikipedia.org/wiki/Snowflake
+  { id: "kzm5k1", c: "natura", d: "Quanti minuti è durato l'arcobaleno più lungo mai osservato, a Taipei, in Taiwan, il 30 novembre 2017?", r: 538, m: 10000, u: "minuti", x: "Durò dalle 6:57 del mattino alle 15:55, osservato da un'università di Taipei." },
+  // https://www.guinnessworldrecords.com/world-records/66553-longest-lasting-rainbow · https://www.taipeitimes.com/News/taiwan/archives/2018/03/18/2003689535
+  { id: "bchyq7", c: "scienza", d: "Quanti sacchetti di rifiuti degli astronauti sono rimasti sulla Luna dopo le missioni Apollo?", r: 96, m: 1500, u: "sacchetti", x: "Li lasciarono per pesare meno al decollo, e portarono via più rocce lunari." },
+  // https://www.sciencefocus.com/space/why-is-there-poo-on-the-moon/ · https://gizmodo.com/theres-poop-on-the-moon-1679070982
+  { id: "13s9v6h", c: "scienza", d: "Quante volte fu colpito da un fulmine, tra il 1942 e il 1977, il guardaparco americano Roy Sullivan?", r: 7, m: 50, u: "volte", x: "Per questo è nel Guinness dei primati: nessuno è stato colpito più volte." },
+  // https://en.wikipedia.org/wiki/Roy_Sullivan · https://www.guinnessworldrecords.com/world-records/most-lightning-strikes-survived
+  { id: "tl2grw", c: "natura", d: "Quanti piedini (tubolari) ha sotto il corpo, circa, la stella marina girasole adulta per camminare?", r: 15000, m: 40000, u: "piedini", x: "Con quei piedini cammina a circa un metro al minuto." },
+  // https://oceanservice.noaa.gov/facts/starfish.html · https://en.wikipedia.org/wiki/Sunflower_sea_star
+  { id: "yi3kgg", c: "natura", d: "Quanti bracci può avere al massimo una stella marina girasole adulta?", r: 24, m: 1000, u: "bracci", x: "Da piccola ne ha solo cinque." },
+  // https://www.nps.gov/chis/learn/nature/sunflower-star.htm · https://en.wikipedia.org/wiki/Sunflower_sea_star
+  { id: "12nqv56", c: "record", d: "Quanti hot dog (col panino) ha mangiato Joey Chestnut in 10 minuti alla gara di Coney Island del 2021?", r: 76, m: 1000, u: "hot dog", x: "Il campione l'anno prima si era fermato a 75: ha migliorato il suo stesso record di uno." },
+  // https://en.wikipedia.org/wiki/Nathan%27s_Hot_Dog_Eating_Contest · https://www.nbcnews.com/news/us-news/joey-chestnut-eats-76-hot-dogs-10-minutes-setting-new-n1273076
+  { id: "iwlmpq", c: "record", d: "Quanti chili pesava l'anguria più pesante mai coltivata, cresciuta in Tennessee nel 2013?", r: 159, m: 3000, u: "chili" },
+  // https://en.wikipedia.org/wiki/Watermelon · http://www.guinnessworldrecords.com/world-records/heaviest-watermelon
+  { id: "18qkrtm", c: "cibo", d: "Circa quanti anni fa si faceva già il vino in Georgia, secondo le tracce più vecchie conosciute?", r: 8000, m: 150000, u: "anni", x: "Su una delle giare c'erano segni che forse raffiguravano grappoli d'uva." },
+  // https://en.wikipedia.org/wiki/History_of_wine · https://archaeology.org/news/2017/11/13/171113-georgia-oldest-wine/
+  { id: "i209nr", c: "cibo", d: "Quante bottiglie hanno recuperato nel 2010 i sub dal relitto di una goletta nel mar Baltico, quasi tutte di champagne?", r: 168, m: 1500, u: "bottiglie", x: "Due bottiglie furono stappate e assaggiate: uno champagne rimasto in fondo al mare quasi 200 anni." },
+  // https://en.wikipedia.org/wiki/F%c3%b6gl%c3%b6_wreck · https://phys.org/news/2010-11-world-oldest-champagne-uncorked.html
+  { id: "9gu3b", c: "spettacolo", d: "Quante macchie nere sono state disegnate in tutto nel cartone «La carica dei 101» del 1961?", r: 6469952, m: 100000000, u: "macchie", x: "Pongo ne porta 72 sul mantello e Perdita 68." },
+  // https://d23.com/?p=16777 · https://cartoonresearch.com/?p=85620
+  { id: "hq3yrd", c: "spettacolo", d: "Quanti peli ha il mostro Sulley di «Monsters & Co.»?", r: 2320413, m: 15000000, u: "peli", x: "Per il film servì un'intera «fattoria» di 3.500 processori." },
+  // https://en.wikipedia.org/wiki/Monsters,_Inc. · https://theweek.com/articles/474500/brave-pixars-other-incredibly-detailoriented-movies-by-numbers
+  { id: "15x54sd", c: "spettacolo", d: "Quanti fili di capelli, creati al computer, ha Elsa nel film «Frozen»?", r: 420000, m: 5000000, u: "capelli", x: "Gli effetti speciali crearono anche 2.000 fiocchi di neve tutti diversi." },
+  // https://en.wikipedia.org/wiki/Frozen_(2013_film) · https://www.motionpictures.org/2013/11/a-tale-of-two-sisters-meet-the-creators-of-walt-disney-animation-studios-frozen/
+  { id: "1r7tr8s", c: "spettacolo", d: "Quanti palloncini servirono nel film «Up» per far decollare la casa di Carl?", r: 20622, m: 250000, u: "palloncini", x: "Per farla volare davvero ne servirebbero oltre venti milioni, calcolò un tecnico." },
+  // https://en.wikipedia.org/wiki/Up_(2009_film) · https://theweek.com/articles/474500/brave-pixars-other-incredibly-detailoriented-movies-by-numbers
+  { id: "14jpzwt", c: "spettacolo", d: "Quante registrazioni di voce sovrapposte servirono per la parte «operistica» di «Bohemian Rhapsody»?", r: 180, m: 1000, u: "registrazioni", x: "Per registrare tutto il brano ci vollero tre settimane." },
+  // https://en.wikipedia.org/wiki/Bohemian_Rhapsody · https://www.mentalfloss.com/entertainment/music/10-operatic-facts-about-bohemian-rhapsody
+  { id: "1lrfgf5", c: "spettacolo", d: "Quante ore di lavoro dei computer servirono per fare «Toy Story», il primo film tutto al computer?", r: 800000, m: 15000000, u: "ore", x: "I computer riuscivano a completare meno di 30 secondi di film al giorno." },
+  // https://en.wikipedia.org/wiki/Toy_Story · https://www.encyclopedia.com/history/culture-magazines/toy-story
+  { id: "1ww0mgp", c: "spettacolo", d: "Quante mele è alta Hello Kitty, secondo la sua scheda ufficiale?", r: 5, m: 50, u: "mele", x: "E pesa quanto tre mele." },
+  // https://en.wikipedia.org/wiki/Hello_Kitty · https://corporate.sanrio.co.jp/en/business-info/brands/hello_kity/
+  { id: "dvaau8", c: "spettacolo", d: "Quante soluzioni possibili del delitto ci sono all'inizio di una partita a Cluedo?", r: 324, m: 2500, u: "soluzioni", x: "In ogni partita la busta nasconde un sospettato, un'arma e una stanza." },
+  // https://en.wikipedia.org/wiki/Cluedo · https://cluedofan.com/faq.htm
+  { id: "ewfcwn", c: "spettacolo", d: "Quanti premi Oscar ha ricevuto in tutto Walt Disney, compresi quelli onorari?", r: 26, m: 500, u: "Oscar", x: "Nessuno ne ha vinti più di lui, ed è stato candidato ben 59 volte." },
+  // https://en.wikipedia.org/wiki/Walt_Disney · https://www.cbsnews.com/news/who-has-the-most-oscars
+  { id: "hozyru", c: "spettacolo", d: "Quanti suoni diversi ha registrato il sound designer per dare vita a WALL-E?", r: 2500, m: 7500, u: "suoni", x: "Sono il doppio di quelli che servono in media a un film di Star Wars." },
+  // https://en.wikipedia.org/wiki/WALL-E · https://theweek.com/articles/474500/brave-pixars-other-incredibly-detailoriented-movies-by-numbers
+  { id: "1ssr6l4", c: "spettacolo", d: "Quanti peli, circa, ha la giraffa del film Disney «Zootropolis»?", r: 9000000, m: 100000000, u: "peli", x: "Un topolino dello stesso film ne ha 480.000." },
+  // https://en.wikipedia.org/wiki/Zootopia · https://gizmodo.com/one-animal-in-zootopia-has-more-individual-hairs-than-e-1761542252
+  { id: "1qs9w53", c: "spettacolo", d: "Quante volte Pavarotti fu richiamato in scena dagli applausi a Berlino nel 1988, dopo «L'elisir d'amore»?", r: 165, m: 3000, u: "chiamate", x: "Gli applausi durarono 1 ora e 7 minuti." },
+  // https://www.guinnessworldrecords.com/world-records/69661-most-curtain-calls · https://en.wikipedia.org/wiki/Luciano_Pavarotti
+  { id: "1l9daer", c: "spettacolo", d: "Quante canzoni gareggiarono nel primo Festival di Sanremo, nel 1951?", r: 20, m: 1000, u: "canzoni", x: "Le cantavano solo tre interpreti: Nilla Pizzi, Achille Togliani e il Duo Fasano." },
+  // https://en.wikipedia.org/wiki/Sanremo_Music_Festival · https://www.ilpost.it/2021/01/29/primo-festival-sanremo-1951/
+  { id: "14ijgc6", c: "italia", d: "Quanti obelischi antichi ci sono a Roma?", r: 13, m: 400, u: "obelischi", x: "Otto sono egizi e cinque furono costruiti dai Romani." },
+  // https://en.wikipedia.org/wiki/Obelisks_in_Rome · https://turismoroma.it/it/node/61
+  { id: "1gm8d9c", c: "italia", d: "Quante lire italiane valeva circa 1 euro, al cambio fissato per sempre prima dell'arrivo dell'euro?", r: 1936, m: 75000, u: "lire", x: "La banconota più alta, da 500.000 lire, valeva circa 258 euro." },
+  // https://en.wikipedia.org/wiki/Italian_lira · https://www.ecb.europa.eu/euro/exchange/it/html/index.it.html
+  { id: "3u9yjt", c: "record", d: "Quante ore intere durò il bacio senza pause di una coppia thailandese a Pattaya, nel febbraio 2013?", r: 58, m: 750, u: "ore", x: "Il Guinness ha poi chiuso questa categoria: era diventata troppo pericolosa." },
+  // https://www.nbcnews.com/news/photo/smooooooooooch-thai-couple-kisses-58-hours-sets-new-world-record-flna1c8380649 · https://www.guinnessworldrecords.com/news/2023/7/why-did-we-deactivate-the-longest-kiss-world-record-754853
+  { id: "1thif89", c: "record", d: "Quanti centimetri misurava il baffo più lungo del mondo, quello dell'indiano Ram Singh Chauhan, nel 2010?", r: 429, m: 10000, u: "cm", x: "Lo hanno misurato a Roma, sul set di un programma tv italiano dedicato ai record." },
+  // https://kids.guinnessworldrecords.com/news/2019/9/10-of-the-worlds-biggest-hair-records-589939 · https://www.ibtimes.com/worlds-largest-mustache-ram-singh-chauhan-hasnt-cut-his-14-foot-long-stache-32-years-photos-1449602
+  { id: "y4jj7p", c: "record", d: "Quante tessere del domino sono cadute nel record del Domino Day 2009, a Leeuwarden, nei Paesi Bassi?", r: 4491863, m: 100000000, u: "tessere", x: "In 89 costruttori ne avevano montate circa 4,8 milioni." },
+  // https://www.guinnessworldrecords.com/world-records/most-dominoes-toppled-by-a-group · https://en.wikipedia.org/wiki/Domino_Day
+  { id: "1tlcnvm", c: "record", d: "Quanti hula hoop riuscì a far girare insieme intorno al corpo Marawa Ibrahim nel suo record del 2015?", r: 200, m: 2500, u: "hula hoop", x: "Era la quarta volta che batteva questo record." },
+  // https://www.guinnessworldrecords.com/world-records/23744-most-hula-hoops-spun-simultaneously · https://en.wikipedia.org/wiki/Marawa_Ibrahim
+  { id: "un7zfz", c: "corpo", d: "Di quanti millimetri riesce ad allungare la pelle della pancia l'inglese Garry Turner, record del mondo?", r: 158, m: 4000, u: "mm", x: "La sua pelle è così elastica per una rara condizione, la sindrome di Ehlers-Danlos." },
+  // https://en.wikipedia.org/wiki/Garry_Turner · https://www.guinnessworldrecords.com/news/2024/8/long-unclaimed-iconic-human-body-records-wed-love-someone-to-break
+  { id: "1cqkvcq", c: "record", d: "Quante persone formavano la fila di conga più lunga della storia, a Miami nel 1988?", r: 119986, m: 6000000, u: "persone", x: "Ballarono durante la Calle Ocho, la grande festa del quartiere cubano di Miami." },
+  // https://www.guinnessworldrecords.com/world-records/69605-longest-conga-line · https://en.wikipedia.org/wiki/Calle_Ocho_Festival
+  { id: "90q2x3", c: "record", d: "Quanti chilometri camminò all'indietro, circa, l'americano Plennie Wingo tra il 1931 e il 1932?", r: 12875, m: 300000, u: "km", x: "Si dice che consumò 13 paia di scarpe e che usasse occhiali con specchietto per vedere dietro." },
+  // https://www.guinnessworldrecords.com/world-records/64745-longest-journey-walking-backwards · https://en.wikipedia.org/wiki/Plennie_L._Wingo
+  { id: "9anys8", c: "record", d: "Quante magliette indossò tutte insieme il canadese Ted Hastings per il suo record del 2019?", r: 260, m: 1000, u: "magliette", x: "Lo fece per raccogliere fondi per la scuola dei suoi figli." },
+  // http://www.guinnessworldrecords.com/world-records/most-t-shirts-worn-at-once · https://www.upi.com/Ontario-man-puts-on-260-shirts-for-Guinness-World-Record/8391550764295/
+  { id: "1wqrjq2", c: "record", d: "Quanti bastoncini cinesi (chopsticks) è riuscito a infilare nella barba l'americano Joel Strasser nel record del 2019?", r: 520, m: 2000, u: "bastoncini", x: "Ha anche un record con 3.500 stuzzicadenti nella barba." },
+  // http://www.guinnessworldrecords.com/news/2025/12/all-the-wild-things-one-man-has-put-in-his-beard-to-break-world-records · https://www.denofgeek.com/?p=1014513
 ];
