@@ -297,7 +297,7 @@
         fattiS: H.fattiS, fattiF: H.fattiF,
         linea: H.passo === "fiche" || riv || (H.passo === "ripresa" && H.linea) ? H.linea : null,
         esito: riv ? H.esito : null, da: riv ? Date.now() - H.rivT : 0,
-        players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, col: p.col, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
+        players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, col: p.col, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" || H.fase === "fine" ? (p.omino || null) : undefined }; }),
         guarda: H.guarda,
         prossimi: H.prossimi.map(function (x) { return { id: x.id, nome: x.nome }; }) };
     }
@@ -650,6 +650,10 @@
       c.nodo.classList.toggle("io", p.id === me);
       c.nodo.classList.toggle("fatto", fatto);
     });
+    if (ui.G) {   // (le proposte: da 5 in su due righe, tutti in vista; fino a 8 ogni punteggio su una riga sola, nome e punti affiancati)
+      var nP = vm.players.length, pc = Math.min(5, Math.ceil(nP / 2));
+      ui.punti.style.setProperty("--pc", pc); ui.punti.classList.toggle("riga1", nP > 4 && pc <= 4);
+    }
     var kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|");
     if (ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
   }
@@ -657,7 +661,7 @@
   function adattaNomi(ui) {
     Object.keys(ui.chip).forEach(function (id) {
       var b = ui.chip[id].n; b.style.fontSize = "";
-      for (var f = 0.76; b.scrollWidth > b.clientWidth + 1 && f > 0.59; f -= 0.04) b.style.fontSize = f.toFixed(2) + "rem";
+      for (var f = 0.76, fMin = ui.G ? 0.49 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth + 1 && f > fMin; f -= dF) b.style.fontSize = f.toFixed(2) + "rem";
     });
   }
   // (5 dic 2026) i nomi sulle righe delle stime: si rimpiccioliscono prima di tagliarsi (prima «IL / PAPPO» in 3, «IL…» in 8)
@@ -688,7 +692,7 @@
     if (ui.G) {   // (le proposte) la categoria con la sua emoji 3D; nella C anche l'adesivo grande sull'angolo
       var ca = catDi(q), et = ui.el("small", { class: "stima-dcat" }, [emo3d(ui.el, ca, "stima-dico"), ui.el("span", { text: g ? "Su di noi · vince chi va più vicino alla media" : ca.nome })]);
       var figli = [et, ui.el("p", { text: q.d || "" })];
-      if (ui.G === "C") figli.push(emo3d(ui.el, ca, "stima-adesivo"));
+      if (ui.G === "C") figli.unshift(emo3d(ui.el, ca, "stima-adesivo"));   // (prima di tutto: galleggia nell'angolo e il testo ci gira intorno)
       return ui.el("div", { class: "stima-dom" + (g ? " gruppo" : "") + (piccola ? " piccola" : "") }, figli);
     }
     return ui.el("div", { class: "stima-dom" + (g ? " gruppo" : "") + (piccola ? " piccola" : "") }, [
@@ -1230,6 +1234,7 @@
     var targa = !!t.guarda && !t.eliminazione, cl = vm.classifica || [], fac = targa ? null : t.faccine();
     s.classList.add("stima-fine");
     if (targa) s.classList.add("stima-fine-targa");
+    (vm.players || []).forEach(function (p) { if (p.omino) OMINI[p.id] = p.omino; });   // (i gettoni del podio: anche per chi è arrivato dopo la saletta)
     var G = grafica(), conPodio = !!G && cl.length >= 2;   // (le proposte A/B/C: i primi tre sul podio, gli altri sotto)
     if (G) { s.classList.add("stima-gfin", "stima-gfin" + G); s.style.background = fondoDi(G, null); }
     if (conPodio) s._contenuto.appendChild(podio(t, vm, cb, cl));
@@ -1475,10 +1480,10 @@
       ".stima-gC .stima-barrat{background:rgba(0,0,0,.22)}",
       ".stima-gC .stima-chip{background:" + crema + ";color:" + cartone + ";border:2px solid " + cartone + ";border-left:5px solid var(--c);box-shadow:0 3px 0 rgba(0,0,0,.3)}",
       ".stima-gC .stima-chip i{color:#5b4a2a}.stima-gC .stima-chip em{color:#0f8a50}.stima-gC .stima-chip.io{background:#ffe7a0;border-left-color:var(--c)}",
-      ".stima-gC .stima-dom{position:relative;background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.3);padding-right:62px}",
+      ".stima-gC .stima-dom{position:relative;background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.3)}",
       ".stima-gC .stima-dom small.stima-dcat{color:var(--ssc,#3a2a6a)}",
-      ".stima-adesivo{position:absolute;right:-7px;top:-9px;width:60px;height:60px;box-sizing:border-box;padding:6px;border-radius:50%;background:#fff;border:3px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.28);transform:rotate(10deg);object-fit:contain;font-size:36px;line-height:42px;text-align:center}",
-      ".stima-gC .stima-dom.piccola{padding-right:52px}.stima-gC .stima-dom.piccola .stima-adesivo{width:48px;height:48px;padding:5px;top:-6px;font-size:28px;line-height:32px}",
+      ".stima-adesivo{float:right;position:relative;margin:-16px -15px 2px 8px;width:58px;height:58px;box-sizing:border-box;padding:6px;border-radius:50%;background:#fff;border:3px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.28);transform:rotate(10deg);object-fit:contain;font-size:36px;line-height:42px;text-align:center}",
+      ".stima-gC .stima-dom.piccola .stima-adesivo{width:46px;height:46px;padding:5px;margin:-12px -12px 0 6px;font-size:28px;line-height:30px}",
       ".stima-gC .stima-col{background:rgba(255,255,255,.2);border:3px solid " + crema + ";box-shadow:inset 0 0 18px rgba(0,0,0,.25),0 5px 0 rgba(0,0,0,.25)}",
       ".stima-gC .stima-tk{background:rgba(255,255,255,.75)}.stima-gC .stima-tk.picc{background:rgba(255,255,255,.42)}.stima-gC .stima-et{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}",
       ".stima-gC .stima-aiuto,.stima-gC .stima-guida{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}",
@@ -1498,7 +1503,9 @@
       ".stima-gC .stima-er.risp{background:linear-gradient(180deg,#ffe08a,#ffc247);border:2px solid " + cartone + ";box-shadow:0 3px 0 rgba(0,0,0,.25)}.stima-gC .stima-er.risp .tx{color:#2a1600}",
       ".stima-gfinC .stima-ppg{background:" + crema + ";color:" + cartone + ";border:3px solid " + cartone + ";border-bottom:0}.stima-gfinC .p1 .stima-ppg{background:#ffd24a}",
       ".stima-gfinC .stima-ppn{text-shadow:0 1px 2px rgba(0,0,0,.45)}.stima-gfinC .stima-pp.tu .stima-ppn{color:#ffe08a}",
-      ".stima-gC .stima-dico{display:none}"   // (nella C c'è già il bollino grande)
+      ".stima-gC .stima-dico{display:none}",
+      ".stima-g .stima-punti.riga1 .stima-chip{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:5px;padding:4px 7px}.stima-g .stima-punti.riga1 .stima-chip b{grid-column:1;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip i{grid-column:2;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip em{display:none}.stima-gC .stima-chip.fatto{background:#d3f4e2}",
+      ".stima-g .stima-punti.molti{display:grid;grid-template-columns:repeat(var(--pc,3),minmax(0,1fr));overflow:visible;padding-bottom:3px}.stima-g .stima-punti.molti .stima-chip{max-width:none;min-width:0;padding:3px 5px}"   // (nella C c'è già il bollino grande)
     ].join("");
   }
 
