@@ -650,9 +650,9 @@
       c.nodo.classList.toggle("io", p.id === me);
       c.nodo.classList.toggle("fatto", fatto);
     });
-    if (ui.G) {   // (le proposte: da 5 in su due righe, tutti in vista; fino a 8 ogni punteggio su una riga sola, nome e punti affiancati)
+    if (ui.G) {   // (le proposte: da 5 in su due righe, tutti in vista; in 5 e 6 nome e punti affiancati, da 7 il nome sopra e i punti sotto: affiancati in 4 colonne i nomi lunghi si tagliavano)
       var nP = vm.players.length, pc = Math.min(5, Math.ceil(nP / 2));
-      ui.punti.style.setProperty("--pc", pc); ui.punti.classList.toggle("riga1", nP > 4 && pc <= 4);
+      ui.punti.style.setProperty("--pc", pc); ui.punti.classList.toggle("riga1", nP > 4 && pc <= 3);
     }
     var kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|");
     if (ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
