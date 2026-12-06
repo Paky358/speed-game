@@ -51,6 +51,7 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
   risposta con un rapporto preso a giro da quelli delle domande di prima, e dice dove cadono le risposte. Pezzo 2 (6 dic 2026 sera): 387 vere.
   Pezzo 3 (6 dic 2026 sera): 428 vere (scienza e meteo, record buffi di cibo e di persone, spettacolo e Italia).
   Pezzo 4 (6 dic 2026 sera): 460 vere (giochi e arte, storia, scienza e corpo).
+  Pezzo 5 (6 dic 2026 notte): 522 vere (lotti grandi misti; massimi calcolati col codice da massimi/auto.js, con lo stesso andamento delle domande di prima, e quelli di età e altezze ritoccati a mano).
 
 ## Online
 Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi

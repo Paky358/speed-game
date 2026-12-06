@@ -921,4 +921,128 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/Ravens_of_the_Tower_of_London · https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Tower-Ravens/
   { id: "1mdjcx9", c: "storia", d: "Quanti bicchieri di Coca-Cola si vendevano in media al giorno nel primo anno, il 1886?", r: 9, m: 500, u: "bicchieri", x: "All'inizio un bicchiere costava cinque centesimi di dollaro." },
   // https://www.coca-colacompany.com/about-us/history/the-birth-of-a-refreshing-idea · https://www.ebsco.com/research-starters/history/pemberton-introduces-coca-cola
+  { id: "p6zaun", c: "corpo", d: "Quanti anni compiuti ha vissuto Jiroemon Kimura, l'uomo più longevo mai documentato?", r: 116, m: 600, u: "anni", x: "Era giapponese e morì nel 2013, a 116 anni e 54 giorni." },
+  // https://en.wikipedia.org/wiki/Jir%C5%8Demon_Kimura · https://www.guinnessworldrecords.com/news/2013/6/world%e2%80%99s-oldest-man-ever-passes-away-aged-116-49080
+  { id: "tcjg2c", c: "corpo", d: "Quante volte ha donato sangue e plasma l'australiano James Harrison, detto «l'uomo dal braccio d'oro»?", r: 1173, m: 7500, u: "volte", x: "Ha donato dai 18 agli 81 anni, e il suo plasma ha aiutato tantissimi neonati." },
+  // https://www.lifeblood.com.au/news-and-stories/vital-reads/james-harrison-world-record-holder · https://www.nbcnews.com/news/world/prolific-blood-donor-saved-24-million-babies-dies-88-rcna194459
+  { id: "nuuyqz", c: "corpo", d: "Quante dita in tutto, tra mani e piedi, aveva il falegname indiano Devendra Suthar, record Guinness del 2014?", r: 28, m: 75, u: "dita", x: "Per lui le dita in più portano fortuna, ma quando lavora con seghe e martelli deve stare molto attento." },
+  // https://www.guinnessworldrecords.com/world-records/most-fingers-and-toes-polydactylism-living-person · https://www.newsofbahrain.com/world/13593.html
+  { id: "z1rjlw", c: "corpo", d: "Quanti millimetri misurava il ciglio più lungo del mondo, quello della cinese You Jianxia nel 2021?", r: 205, m: 2000, u: "mm", x: "È un solo ciglio, sulla palpebra sinistra: nel 2016 misurava 124 mm, poi è cresciuto ancora." },
+  // http://www.guinnessworldrecords.com/world-records/longest-eyelash · https://www.standardmedia.co.ke/business/entertainment/article/2001543629/meet-the-woman-with-the-worlds-longest-eyelash-at-205cm
+  { id: "8q7sdm", c: "corpo", d: "Per quanti minuti interi è rimasto in posizione di plank il ceco Josef Šálek nel suo record Guinness del 2023?", r: 578, m: 10000, u: "minuti", x: "Sono quasi 9 ore e 39 minuti: ha battuto il record precedente di 9 ore e 30 minuti." },
+  // https://www.guinnessworldrecords.com/world-records/longest-time-in-an-abdominal-plank-position · https://uk.style.yahoo.com/watch-man-set-world-record-090300422.html
+  { id: "8funcr", c: "corpo", d: "Quanti millimetri è alta Jyoti Amge, la donna adulta più bassa al mondo, secondo la misura del 2011?", r: 628, m: 6000, u: "mm", x: "Aveva appena compiuto 18 anni e l'hanno misurata tre volte in 24 ore." },
+  // https://en.wikipedia.org/wiki/Jyoti_Amge · https://www.guinnessworldrecords.com/news/2011/12/new-worlds-shortest-woman-its-official-jyoti-amge-from-india-is-new-record-holder
+  { id: "983v48", c: "corpo", d: "Quante maratone di fila, una al giorno, corse l'inglese Ben Smith tra il 2015 e il 2016?", r: 401, m: 5000, u: "maratone", x: "Ha cominciato il 1° settembre 2015 e ha finito a Bristol il 5 ottobre 2016, contro il bullismo." },
+  // https://athleticsweekly.com/?p=54164 · https://www.euronews.com/2016/10/05/uk-marathon-man-completes-anti-bullying-awareness-quest
+  { id: "1q1nsxf", c: "corpo", d: "Quanti millimetri misura dal ponte alla punta il naso più lungo mai misurato su una persona, quello di Mehmet Özyürek?", r: 88, m: 1000, u: "mm", x: "Misurato nel 2001, nel 2010 e nel 2021: sempre uguale, quindi il naso non cresce con l'età." },
+  // https://en.wikipedia.org/wiki/Mehmet_%C3%96zy%C3%BCrek · https://www.guinnessworldrecords.com/news/2021/11/i-have-been-blessed-mehmet-ozyurek-on-his-record-breaking-nose-683648
+  { id: "13lw61q", c: "corpo", d: "Quanti tatuaggi aveva sul corpo Ötzi, l'uomo del ghiaccio trovato sulle Alpi, vissuto circa 5.000 anni fa?", r: 61, m: 300, u: "tatuaggi", x: "Sono righette e croci, soprattutto su schiena e gambe, vicino alle articolazioni." },
+  // https://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery · https://en.wikipedia.org/wiki/%C3%96tzi
+  { id: "lbl5qc", c: "corpo", d: "Per quante ore di fila ha abbracciato un albero la keniana Truphena Muthoni nel dicembre 2025, record Guinness?", r: 72, m: 750, u: "ore", x: "Il record precedente era suo: 48 ore, all'inizio del 2025." },
+  // https://www.guinnessworldrecords.com/world-records/118275-longest-time-to-hug-a-tree · https://news.mongabay.com/2025/12/kenyan-woman-hugs-tree-for-72-hours-in-protest-against-loss-of-beloved-trees/
+  { id: "13emy7o", c: "corpo", d: "Che numero di scarpe europeo portava, circa, Robert Wadlow, l'uomo più alto della storia?", r: 75, m: 500, u: "numero", x: "Secondo il sistema americano era un 37, contro il 12 di un uomo alto." },
+  // https://en.wikipedia.org/wiki/Robert_Wadlow · https://www.guinnessworldrecords.com/world-records/largest-feet-ever
+  { id: "539vby", c: "corpo", d: "Quanti denti ha in bocca il malese Prathab Muniandy, record Guinness del 2023 per la bocca più piena?", r: 42, m: 150, u: "denti", x: "Un adulto di solito ne ha 32: lui se n'è accorto a un pranzo di famiglia nel 2021." },
+  // https://www.guinnessworldrecords.com/world-records/most-teeth-in-a-mouth · https://www.thestar.com.my/news/nation/2026/03/18/malaysian-man-sets-guinness-world-record-for-most-teeth-in-mouth
+  { id: "1voby1d", c: "scienza", d: "Quante tonnellate pesa, circa, il meteorite di Hoba in Namibia, il più grande mai trovato tutto intero?", r: 60, m: 1000, u: "tonnellate", x: "Lo scoprì nel 1920 un contadino con l'aratro, e non ha lasciato nessun cratere." },
+  // https://en.wikipedia.org/wiki/Hoba_meteorite · https://www.guinnessworldrecords.com/world-records/largest-meteorite
+  { id: "dr4305", c: "scienza", d: "Quanti carati pesava il Cullinan, il diamante più grande mai trovato, scoperto in Sudafrica nel 1905?", r: 3106, m: 100000, u: "carati", x: "Il governo lo comprò nel 1907 per 150.000 sterline e lo spedì in Inghilterra in una semplice scatola, per posta raccomandata." },
+  // https://en.wikipedia.org/wiki/Cullinan_Diamond · https://www.guinnessworldrecords.com/world-records/66759-largest-diamond
+  { id: "es4cjs", c: "scienza", d: "Circa quante piante, quasi tutte di pisello, coltivò Gregor Mendel per i suoi famosi esperimenti sull'ereditarietà?", r: 28000, m: 300000, u: "piante", x: "Il lavoro durò circa otto anni, tra il 1856 e il 1863." },
+  // https://en.wikipedia.org/wiki/Gregor_Mendel · https://www.jic.ac.uk/research-impact/molecules-from-nature/impact/peas/the-history-of-pea-research-at-the-john-innes-centre/gregor-mendel-the-father-of-genetics/
+  { id: "tj7cqo", c: "scienza", d: "Quanti lati aveva il poligono più grande che Archimede usò per avvicinarsi al valore del pi greco?", r: 96, m: 1500, u: "lati", x: "Partì da un esagono e raddoppiò i lati a ogni passo: 12, 24, 48." },
+  // https://en.wikipedia.org/wiki/Approximations_of_%CF%80 · https://www.pbs.org/wgbh/nova/physics/approximating-pi.html
+  { id: "1k2m3bx", c: "scienza", d: "Quanti minuti durò il primo volo libero di esseri umani in mongolfiera, sopra Parigi nel 1783?", r: 25, m: 400, u: "minuti", x: "A bordo c'erano due uomini: Pilâtre de Rozier e il marchese d'Arlandes." },
+  // https://en.wikipedia.org/wiki/Montgolfier_brothers · https://www.sciencehistory.org/discover/media/magazine/articles/27-2-artificial-clouds-and-inflammable-air.aspx?page=1
+  { id: "93x4su", c: "scienza", d: "Quanti anni aveva Frank Epperson quando inventò per caso il ghiacciolo, lasciando fuori una bibita una notte d'inverno?", r: 11, m: 200, u: "anni", x: "Lo brevettò nel 1923, da adulto." },
+  // https://en.wikipedia.org/wiki/Ice_pop · https://lemelson.mit.edu/resources/frank-epperson
+  { id: "ugblp2", c: "scienza", d: "In una stanza, quante persone servono perché sia più probabile che due di loro compiano gli anni lo stesso giorno?", r: 23, m: 400, u: "persone", x: "Con 70 persone la probabilità che due compiano gli anni insieme sale al 99,9%." },
+  // https://en.wikipedia.org/wiki/Birthday_problem · https://math.hmc.edu/funfacts/?p=206
+  { id: "1kawsf7", c: "natura", d: "Quante vertebre ha nel collo una giraffa, il collo più lungo di tutti?", r: 7, m: 75, u: "vertebre", x: "Quante ne ha una persona: ogni osso della giraffa è però enorme." },
+  // https://en.wikipedia.org/wiki/Cervical_vertebrae · https://www.nationalgeographic.com/science/article/how-giraffes-became-winners-by-a-neck
+  { id: "1dnq4m5", c: "spettacolo", d: "Qual è il punteggio massimo possibile in una partita al Pac-Man originale da sala giochi?", r: 3333360, m: 50000000, u: "punti", x: "Per arrivarci bisogna finire 255 labirinti senza sbagliare e poi sfruttare quello «rotto», il 256." },
+  // https://en.wikipedia.org/wiki/Pac-Man · http://www.guinnessworldrecords.com/world-records/first-highest-score-for-pac-man
+  { id: "1u7t2tx", c: "spettacolo", d: "Quante caselle ha il percorso a spirale del classico Gioco dell'oca?", r: 63, m: 200, u: "caselle", x: "Il 63 era considerato un numero speciale; le prime tavole stampate in Italia sono del Cinquecento." },
+  // https://it.wikipedia.org/wiki/Gioco_dell%27oca · https://www.magd.cam.ac.uk/library-news/game-goose
+  { id: "6rcxq8", c: "spettacolo", d: "Quanti livelli in tutto ha il primo Super Mario Bros. del 1985, dal mondo 1-1 fino a Bowser?", r: 32, m: 750, u: "livelli", x: "Sono otto mondi da quattro livelli: l'ultimo di ogni mondo si svolge in un castello." },
+  // https://en.wikipedia.org/wiki/Super_Mario_Bros. · https://www.mariowiki.com/Super_Mario_Bros.
+  { id: "1qs2av5", c: "natura", d: "Quanti bulbi di fiori, circa, fioriscono ogni primavera nel parco di Keukenhof, in Olanda?", r: 7000000, m: 200000000, u: "bulbi", x: "Li piantano a mano 40 giardinieri, e il parco apre al pubblico soltanto per circa otto settimane." },
+  // https://en.wikipedia.org/wiki/Keukenhof · https://keukenhof.nl/en/about-keukenhof/
+  { id: "jongnv", c: "arte", d: "Quanti anni aveva Mozart quando scrisse la sua prima sinfonia?", r: 8, m: 75, u: "anni", x: "La scrisse a Londra, nel 1764, durante una lunga tournée europea con la famiglia." },
+  // https://en.wikipedia.org/wiki/Symphony_No._1_(Mozart) · https://www.lso.co.uk/news-and-stories/composer-guide/wolfgang-amadeus-mozart/
+  { id: "1ftyxyy", c: "record", d: "A quanti metri di profondità si è immerso il pinguino imperatore, l'uccello che è sceso più in fondo di tutti?", r: 564, m: 15000, u: "metri", x: "Per un'immersione così profonda i pinguini imperatori possono restare sott'acqua oltre 20 minuti." },
+  // https://www.guinnessworldrecords.com/world-records/deepest-dive-by-a-bird · https://en.wikipedia.org/wiki/Emperor_penguin
+  { id: "11gg1ae", c: "record", d: "Quanti anni visse Bluey, il cane australiano considerato il più longevo mai verificato (anni compiuti)?", r: 29, m: 50, u: "anni", x: "Si dice che abbia lavorato circa 20 anni tra mucche e pecore." },
+  // https://en.wikipedia.org/wiki/Bluey_(long-lived_dog) · https://www.sbs.com.au/news/article/bobi-lost-his-oldest-dog-ever-title-that-gives-a-chance-to-bluey-an-australian-cattle-dog/doro254b0
+  { id: "1eow6u0", c: "record", d: "Quante lettere ha l'alfabeto rotokas, usato in Papua Nuova Guinea e considerato il più corto del mondo?", r: 12, m: 150, u: "lettere", x: "Sono tutte lettere del nostro alfabeto, senza accenti: A, E, G, I, K, O, P, R, S, T, U e V." },
+  // https://en.wikipedia.org/wiki/Rotokas_alphabet · https://onzetaal.nl/educatie/ik-zit-op-de/basisschool/taalrecords-waar-je-mond-van-openvalt/het-langste-en-kortste-alfabet
+  { id: "xuwk7l", c: "natura", d: "Quanti gruppi di molari (denti masticatori) usa un elefante, uno dopo l'altro, nel corso di tutta la sua vita?", r: 6, m: 100, u: "gruppi", x: "L'ultimo gruppo deve durare fino alla fine della vita: poi non ne crescono altri." },
+  // https://en.wikipedia.org/wiki/Elephant · https://www.krugerpark.co.za/krugerpark-times-3-16-elephant-teeth-23461.html
+  { id: "hkslgh", c: "scienza", d: "Quanti anni aveva Chester Greenwood quando inventò i paraorecchie, mentre pattinava sul ghiaccio nel Maine?", r: 15, m: 50, u: "anni", x: "Ottenne il brevetto a 18 anni e la sua fabbrica ne produsse a migliaia." },
+  // https://en.wikipedia.org/wiki/Chester_Greenwood · https://lemelson.mit.edu/resources/chester-greenwood
+  { id: "mi3ee3", c: "arte", d: "Quanti romanzi gialli ha scritto Agatha Christie in tutta la sua carriera?", r: 66, m: 1500, u: "romanzi", x: "Ha scritto anche 14 raccolte di racconti e la commedia teatrale «La trappola per topi»." },
+  // https://en.wikipedia.org/wiki/Agatha_Christie · https://www.hachette.com.au/agatha-christie-ltd
+  { id: "13d8o62", c: "scienza", d: "Quanti chili d'acqua pesa, circa, una nuvola cumulo grande come un cubo di un chilometro per lato?", r: 500000, m: 5000000, u: "chili", x: "Resta in aria perché le gocce sono minuscole e leggerissime, sostenute dall'aria che sale." },
+  // https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh · https://www.globe.gov/explore-science/scientists-blog/archived-posts/sciblog/index.html_p=121.html
+  { id: "1k9174o", c: "storia", d: "Per quanti anni regnò il faraone Ramses II, uno dei regni più lunghi dell'antico Egitto?", r: 66, m: 100, u: "anni", x: "Al suo regno si aggiungono anche 74 giorni; fece costruire templi giganti come quello di Abu Simbel." },
+  // https://en.wikipedia.org/wiki/Ramesses_II · https://www.nationalgeographic.com/culture/article/ramses-ii
+  { id: "s5mimv", c: "storia", d: "Quanti figli ebbe in tutto, con le sue due mogli, Josiah Franklin, il padre di Benjamin Franklin?", r: 17, m: 75, u: "figli", x: "Benjamin era il quindicesimo figlio e il più giovane dei maschi." },
+  // https://en.wikipedia.org/wiki/Josiah_Franklin · https://fi.edu/benjamin-franklin-faq
+  { id: "12sq48n", c: "arte", d: "Quanti dipinti di Ninfee (Nymphéas) ha fatto Claude Monet nel suo giardino di Giverny, circa?", r: 250, m: 5000, u: "dipinti", x: "Le grandi tele delle Ninfee sono esposte a Parigi, al museo dell'Orangerie." },
+  // https://en.wikipedia.org/wiki/Water_Lilies · https://www.thecollector.com/gallery/monet-water-lilies/
+  { id: "jysvk0", c: "corpo", d: "Quanti watt di potenza consuma, circa, il cervello umano? Come una piccola lampadina.", r: 20, m: 300, u: "watt", x: "Pesa il 2% del corpo ma usa circa un quinto dell'energia che consumiamo." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC2816633 · https://www.scientificamerican.com/article/could-brain-inspired-computers-run-on-the-same-amount-of-power-as-a-human-brain/
+  { id: "11809a6", c: "scienza", d: "Quanti anni passarono tra la colla debole di Spencer Silver (1968) e il lancio dei Post-it in tutti gli USA?", r: 12, m: 200, u: "anni", x: "Silver cercava una colla fortissima e ne trovò una che si stacca facilmente." },
+  // https://en.wikipedia.org/wiki/Post-it_note · https://lemelson.mit.edu/resources/art-fry-spencer-silver
+  { id: "jxv6on", c: "corpo", d: "Quanti peli (follicoli) ha in tutto il corpo di una persona, circa?", r: 5000000, m: 40000000, u: "peli", x: "I follicoli si formano già prima della nascita, quando il corpo è ancora quello di un feto." },
+  // https://my.clevelandclinic.org/health/body/body-hair · https://healthline.com/health/how-many-hairs-on-a-human-head
+  { id: "1o1dmt2", c: "arte", d: "Quanti romanzi su Maigret, il commissario con la pipa, ha scritto Georges Simenon?", r: 75, m: 750, u: "romanzi", x: "Ha scritto anche 28 racconti su Maigret, tra il 1931 e il 1972." },
+  // https://en.wikipedia.org/wiki/Georges_Simenon · https://www.rte.ie/culture/2018/0222/942400-george-simenon-investigating-the-legendary-crime-author
+  { id: "1v9xny5", c: "natura", d: "Quanti anni è vissuto Lin Wang, l'elefante asiatico dello zoo di Taipei, famoso per la sua lunghissima vita?", r: 86, m: 150, u: "anni", x: "Un elefante asiatico vive di solito circa 70 anni: lui ne visse molti di più." },
+  // https://en.wikipedia.org/wiki/Lin_Wang · https://www.taipeitimes.com/News/front/archives/2003/02/27/0000196067
+  { id: "wqjj7m", c: "natura", d: "Quanti anni è vissuto Cookie, il cacatoo dello zoo di Brookfield, vicino a Chicago, famoso per la sua lunga vita?", r: 83, m: 250, u: "anni", x: "Aveva un anno quando arrivò allo zoo, nel 1934: era l'ultimo animale rimasto di quando aprì." },
+  // https://en.wikipedia.org/wiki/Cookie_(cockatoo) · https://abc7chicago.com/post/cookie-an-83-year-old-cockatoo-at-brookfield-zoo-has-died/1489870/
+  { id: "19cy5p5", c: "record", d: "Quanti gol ha segnato da solo Archie Thompson in una sola partita internazionale, Australia-Samoa Americane del 2001?", r: 13, m: 75, u: "gol", x: "L'Australia vinse 31-0: è la vittoria più larga della storia delle nazionali." },
+  // https://en.wikipedia.org/wiki/Australia_31%E2%80%930_American_Samoa · https://inside.fifa.com/en/news/the-story-behind-an-unlikely-world-record
+  { id: "1eyittx", c: "spettacolo", d: "Quanti anni aveva Shirley Temple quando ricevette un Oscar speciale per bambini, nel 1935?", r: 6, m: 200, u: "anni", x: "Il premio era una statuetta in formato ridotto, fatta apposta per lei." },
+  // https://en.wikipedia.org/wiki/Shirley_Temple · https://www.guinnessworldrecords.com/world-records/74359-youngest-oscar-recipient-as-a-performer
+  { id: "1hxjqfi", c: "spettacolo", d: "Quanti anni aveva Tatum O'Neal quando vinse l'Oscar come miglior attrice non protagonista per «Paper Moon»?", r: 10, m: 200, u: "anni", x: "È ancora la più giovane persona ad aver vinto un Oscar competitivo, in gara con le adulte." },
+  // https://en.wikipedia.org/wiki/Tatum_O%27Neal · https://www.guinnessworldrecords.com/world-records/69827-youngest-oscar-winner-for-best-supporting-actress
+  { id: "3tozpy", c: "spazio", d: "Quante persone in tutto hanno camminato sulla Luna?", r: 12, m: 150, u: "persone", x: "Sono state due per ogni missione di sbarco, tra il 1969 e il 1972; la terza restava in orbita." },
+  // https://en.wikipedia.org/wiki/List_of_Apollo_astronauts · https://www.space.com/how-many-people-have-walked-on-the-moon
+  { id: "1sff8ir", c: "spazio", d: "Quanti giorni terrestri dura un anno su Mercurio, il pianeta più vicino al Sole?", r: 88, m: 750, u: "giorni", x: "Ma un giorno su Mercurio, da una alba all'altra, dura molto di più dei suoi anni." },
+  // https://science.nasa.gov/mercury/facts/ · https://en.wikipedia.org/wiki/Mercury_(planet)
+  { id: "1srr0zh", c: "record", d: "Quanti centimetri era alto Robert Wadlow, l'uomo più alto di cui si hanno prove sicure, misurato nel 1940?", r: 272, m: 750, u: "cm", x: "Fu misurato il 27 giugno 1940: più alto di lui non è mai stato misurato nessuno con prove sicure." },
+  // https://en.wikipedia.org/wiki/Robert_Wadlow · https://www.guinnessworldrecords.com/world-records/tallest-man-ever
+  { id: "o038cd", c: "spazio", d: "Quanti anni (arrotondati) passarono dal lancio della Voyager 2, nel 1977, al suo passaggio vicino a Nettuno?", r: 12, m: 50, u: "anni", x: "È ancora l'unica sonda che abbia visitato Nettuno: l'incontro fu il 25 agosto 1989." },
+  // https://en.wikipedia.org/wiki/Voyager_2 · https://science.nasa.gov/mission/voyager/voyager-2/
+  { id: "1drr1mj", c: "spazio", d: "Per quanti anni interi viaggiò la sonda europea Rosetta, dal lancio all'arrivo vicino alla cometa 67P?", r: 10, m: 200, u: "anni", x: "Poi mandò sulla cometa il piccolo robot Philae, il 12 novembre 2014." },
+  // https://en.wikipedia.org/wiki/Rosetta_(spacecraft) · https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_arrives_at_comet_destination
+  { id: "146duo3", c: "spazio", d: "Quanti anni aveva John Glenn quando tornò nello spazio con lo Space Shuttle, nel 1998?", r: 77, m: 200, u: "anni", x: "Il suo primo volo, il primo di un americano in orbita, era stato più di 36 anni prima." },
+  // https://en.wikipedia.org/wiki/John_Glenn · https://www.nasa.gov/people/john-glenn/
+  { id: "1ps657l", c: "natura", d: "Quanti volt di scossa può dare al massimo l'anguilla elettrica Electrophorus voltai, la più elettrica che si conosca?", r: 860, m: 20000, u: "volt", x: "Il suo nome onora Alessandro Volta, che inventò la pila." },
+  // https://en.wikipedia.org/wiki/Electric_eel · https://sciences.ucf.edu/news/?p=25194
+  { id: "19hhek9", c: "natura", d: "Di quanti gradi circa può ruotare la testa un gufo, guardando da una spalla fin quasi all'altra?", r: 270, m: 1000, u: "gradi", x: "Ha gli occhi fissi nel cranio: non potendoli muovere, muove tutta la testa." },
+  // https://en.wikipedia.org/wiki/Owl · https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees
+  { id: "9iws2l", c: "spettacolo", d: "Quante volte è andato in scena a Broadway «Il fantasma dell'opera», prima di chiudere nel 2023 dopo 35 anni?", r: 13981, m: 100000, u: "repliche", x: "Debuttò al Majestic Theatre il 26 gennaio 1988 e chiuse il 16 aprile 2023." },
+  // https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(musical) · https://playbill.com/article/reflections-on-the-final-phantom-of-the-opera-performance
+  { id: "oxofez", c: "natura", d: "Quanti denti ha in bocca, circa, uno squalo bianco adulto?", r: 300, m: 4000, u: "denti", x: "Sono a punta e seghettati, e quando uno si stacca ne cresce subito un altro." },
+  // https://en.wikipedia.org/wiki/Great_white_shark · https://www.nationalgeographic.com/animals/fish/facts/great-white-shark
+  { id: "8vi39l", c: "record", d: "Quanti anni aveva Nadia Comăneci quando ottenne il primo 10 della storia nella ginnastica olimpica, nel 1976?", r: 14, m: 50, u: "anni", x: "Il tabellone non poteva scrivere 10,00 e mostrò 1,00: nessuno aveva previsto un punteggio perfetto." },
+  // https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci · https://www.history.com/this-day-in-history/nadia-comaneci-first-perfect-10-gymnastics-montreal-olympics
+  { id: "1os02sn", c: "spettacolo", d: "Quanti cani labrador diversi hanno recitato la parte di Marley nel film «Io & Marley»?", r: 22, m: 150, u: "cani", x: "Il film racconta 14 anni di vita del cane, da cucciolo a vecchio: per questo ne servivano tanti." },
+  // https://en.wikipedia.org/wiki/Marley_%26_Me_(film) · https://www.ajc.com/entertainment/movies/jennifer-aniston-owen-wilson-and-clyde/9seJlQoP4Q3W2lRyF3QUbP
+  { id: "4p297z", c: "spazio", d: "Quanti voli ha fatto in tutto sul pianeta Marte il piccolo elicottero della NASA Ingenuity?", r: 72, m: 3000, u: "voli", x: "Ne erano previsti al massimo cinque, in 30 giorni: invece ha volato per quasi tre anni." },
+  // https://en.wikipedia.org/wiki/Ingenuity_(helicopter) · https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/
+  { id: "1rktahl", c: "spazio", d: "Quanti giorni durò in tutto la missione Apollo 11, dal lancio alla caduta in mare della capsula?", r: 8, m: 300, u: "giorni", x: "Gli astronauti stettero sulla Luna più di 21 ore; la passeggiata durò circa due ore e mezza." },
+  // https://en.wikipedia.org/wiki/Apollo_11 · https://www.nasa.gov/mission/apollo-11/
+  { id: "vofn6o", c: "spettacolo", d: "Quanti giri di fila (fouettés) fa la ballerina nel celebre assolo del Cigno Nero ne «Il lago dei cigni»?", r: 32, m: 75, u: "giri", x: "La prima a farli fu Pierina Legnani nel 1893, nel balletto «Cenerentola»." },
+  // https://simple.wikipedia.org/wiki/32_fouett%C3%A9s_en_tournant · https://www.brb.org.uk/stories/exploring-ballets-hardest-moves-the-32-fouettés-from-swan-lake
+  { id: "1v77jp6", c: "spazio", d: "Quante palline da golf ha colpito l'astronauta Alan Shepard sulla Luna, durante la missione Apollo 14 del 1971?", r: 2, m: 75, u: "palline", x: "La seconda, disse, andò «per miglia e miglia»: in realtà fece molta meno strada." },
+  // https://en.wikipedia.org/wiki/Alan_Shepard · https://www.space.com/17465-apollo-14-facts.html
+  { id: "17pxqeo", c: "natura", d: "Per quanti mesi ha vegliato le sue uova una femmina di polpo di profondità osservata dai ricercatori nel Pacifico?", r: 53, m: 150, u: "mesi", x: "Stava a circa 1.400 metri sott'acqua, a circa 3 gradi: il freddo rallenta tutto, anche lo sviluppo dei piccoli." },
+  // https://en.wikipedia.org/wiki/Graneledone_boreopacifica · https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies
+  { id: "3ehx5t", c: "italia", d: "Quanti anni è durato il lunghissimo restauro dell'Ultima Cena di Leonardo a Milano?", r: 21, m: 50, u: "anni", x: "Dal 1978 al 1999: un lavoro paziente, centimetro dopo centimetro, sul dipinto del refettorio." },
+  // https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo) · https://www.arte.it/guida-arte/milano/itinerario/leonardo-da-vinci-e-milano-42/tappa-2
 ];
