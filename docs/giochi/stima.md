@@ -44,6 +44,11 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
   cibo, vita di tutti i giorni, record buffi), al massimo una misura secca su dieci. **Il massimo della colonna** lo scrive un aiutante che
   NON vede la risposta (`MODELLO-massimi.md`), poi Claude toglie quelli ridicoli: quelli scritti da chi conosce la risposta erano troppo
   stretti (le risposte finivano tutte in cima). Pezzo 1 (6 dic 2026 sera): 318 vere e 206 sul gruppo.
+  **Il controllo di ogni pezzo** (il Cervello, 6 dic): «fa dire "davvero?!" o fa sorridere?», se no fuori. Fuori sempre: misure di edifici
+  e oggetti, capitoli e versi, unità di misura, numeri tecnici (8 del pezzo 1 tolte dai dati, tenute in `giro2/tolte/tono.jsonl`). I record di
+  animali, natura e persone vanno sempre bene; nel dubbio si tiene. **I massimi alla cieca** mettevano la risposta quasi sempre in fondo
+  (31 nuove su 69 nel 10% più basso): `massimi/correggi-p2.js <pN-massimi.cieca.txt> <pN-massimi.txt>` cambia quelli fuori da 4-25 volte la
+  risposta con un rapporto preso a giro da quelli delle domande di prima, e dice dove cadono le risposte. Pezzo 2 (6 dic 2026 sera): 387 vere.
 
 ## Online
 Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi

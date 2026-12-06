@@ -611,12 +611,6 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/Nellie_Bly · https://www.mentalfloss.com/history/nellie-blys-72-day-trip-around-world
   { id: "1cgebm0", c: "storia", d: "Quanti chili pesa il Codex Gigas, il più grande manoscritto medievale arrivato fino a noi?", r: 75, m: 1000, u: "kg", x: "Secondo la tradizione servì la pelle di 160 animali per fare le sue pagine." },
   // https://en.wikipedia.org/wiki/Codex_Gigas · https://bookriot.com/2015/07/15/10-things-know-devils-bible/
-  { id: "9maehv", c: "cibo", d: "Quanti millilitri contiene la bottiglietta ufficiale, di Giugiaro, dell'Aceto Balsamico Tradizionale di Modena?", r: 100, m: 500, u: "millilitri", x: "Ricorda il vecchio fiasco dal corpo tondo usato dagli assaggiatori di aceto." },
-  // https://it.wikipedia.org/wiki/Aceto_balsamico_tradizionale_di_Modena · https://www.emiliadelizia.com/the-giugiaro-bottle-a-symbol-of-tradition-for-aceto-balsamico-tradizionale-di-modena/
-  { id: "efgqum", c: "arte", d: "Quanti capitoli ha «Le avventure di Pinocchio» di Collodi nell'edizione in volume del 1883?", r: 36, m: 1000, u: "capitoli", x: "Il libro uscì in volume nel febbraio 1883, dopo la pubblicazione a puntate." },
-  // https://it.wikipedia.org/wiki/Le_avventure_di_Pinocchio._Storia_di_un_burattino · https://www.libraccio.it/riassunti-libri/le-avventure-di-pinocchio-carlo-collodi
-  { id: "i44lpk", c: "arte", d: "Quanti versi ha in tutto l'Orlando furioso di Ariosto nell'edizione del 1532?", r: 38736, m: 500000, u: "versi", x: "È scritto in ottave: strofe di otto endecasillabi." },
-  // https://it.wikipedia.org/wiki/Orlando_furioso · https://swh.princeton.edu/~graphicarts/2008/12/one_of_the_longest_poems_in_eu.html
   { id: "wzwaje", c: "corpo", d: "Quanti millimetri era alto Chandra Bahadur Dangi, l'uomo adulto più basso mai misurato?", r: 546, m: 20000, u: "mm", x: "Per il record fu misurato tre volte in 24 ore." },
   // https://it.wikipedia.org/wiki/Chandra_Bahadur_Dangi · https://www.guinnessworldrecords.com/news/2012/2/shortest-man-world-record-its-official%21-chandra-bahadur-dangi-is-smallest-adult-of-all-time
   { id: "pv7c78", c: "corpo", d: "Quanti millimetri misurava la lingua di Nick Stoeberl nel 2012, dalla punta al centro del labbro superiore chiuso?", r: 101, m: 2000, u: "mm", x: "Era la lingua più lunga di un uomo; il record prima era del britannico Stephen Taylor." },
@@ -627,14 +621,158 @@ window.SG_STIMA_DOMANDE = [
   // https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton · https://www.kenhub.com/en/library/anatomy/the-viscerocranium
   { id: "k3jqph", c: "scienza", d: "Quanti rivetti, cioè chiodi di ferro, tengono insieme i pezzi della Torre Eiffel (circa)?", r: 2500000, m: 50000000, u: "rivetti", x: "Solo un terzo di questi rivetti fu messo direttamente sul posto." },
   // https://en.wikipedia.org/wiki/Eiffel_Tower · https://artsandculture.google.com/exhibit/AQIqOkVv
-  { id: "1d4p7hx", c: "scienza", d: "Quanti byte di RAM aveva in tutto la console Atari 2600, uscita nel 1977?", r: 128, m: 20000, u: "byte", x: "Alcune cartucce di gioco aggiungevano altra RAM." },
-  // https://en.wikipedia.org/wiki/Atari_2600_hardware · https://carleton.ca/scs/vintage-computing/item/vin156/
-  { id: "x8scy5", c: "scienza", d: "Quanti milligrammi pesa un carato, l'unità con cui si pesano diamanti e pietre preziose?", r: 200, m: 20000, u: "mg", x: "La definizione attuale fu approvata a Parigi nel 1907, a una conferenza internazionale sui pesi e le misure." },
-  // https://en.wikipedia.org/wiki/Carat_(mass) · https://www.gia.edu/gia-about/4Cs-carat
-  { id: "1d7ig8h", c: "scienza", d: "Quanti litri contiene, circa, un barile di petrolio?", r: 159, m: 4000, u: "litri", x: "Il barile è fissato a 42 galloni americani." },
-  // https://en.wikipedia.org/wiki/Barrel_(unit) · https://www.capp.ca/en/glossary/barrel/
-  { id: "1tq4tx2", c: "scienza", d: "Quanti chili (circa) pesava il computer di guida delle navicelle Apollo che portarono l'uomo sulla Luna?", r: 32, m: 4000, u: "kg", x: "Aveva circa 2.000 parole di memoria di lavoro e 36.000 di memoria fissa." },
-  // https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html · https://en.wikipedia.org/wiki/Apollo_Guidance_Computer
-  { id: "1a5sjxy", c: "scienza", d: "Quanti dischi da 61 cm (24 pollici) c'erano nel primo disco rigido commerciale, l'IBM RAMAC del 1956?", r: 50, m: 2000, u: "dischi", x: "Teneva circa 5 milioni di caratteri." },
-  // https://en.wikipedia.org/wiki/IBM_305_RAMAC · https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/
+  { id: "1c2kudx", c: "corpo", d: "Quante vertebre mobili (cervicali, toraciche e lombari) ha di solito la colonna vertebrale di un adulto?", r: 24, m: 600, u: "vertebre", x: "Sotto ci sono il sacro e il coccige: nell'adulto 9 vertebre unite fra loro." },
+  // https://en.wikipedia.org/wiki/Vertebral_column · https://humananatomy.host.dartmouth.edu/BHA/public_html/part_7/chapter_39.html
+  { id: "17opi4x", c: "corpo", d: "Quanti molari ha una persona adulta con la dentatura permanente completa, denti del giudizio compresi?", r: 12, m: 50, u: "molari", x: "I denti permanenti completi sono 32." },
+  // https://starbene.it/medicina-a-z/denti · https://www.my-personaltrainer.it/dentizione.html
+  { id: "1x8ybdn", c: "arte", d: "Per quanti anni è stata programmata l'esecuzione di un brano di John Cage con un organo in una chiesa tedesca?", r: 639, m: 2500, u: "anni", x: "È cominciata nel 2001: ogni tanto un accordo cambia e la gente va a sentire la nota nuova." },
+  // https://en.wikipedia.org/wiki/As_Slow_as_Possible · https://www.halberstadt.de/en/john-cage-organ-project.html
+  { id: "atbhx9", c: "arte", d: "Quante volte, secondo la scritta sulla partitura, va suonato di fila il breve motivo di «Vexations» di Satie?", r: 840, m: 2500, u: "volte", x: "Eseguirlo tutto di fila a New York nel 1963 richiese più di 18 ore e una squadra di pianisti." },
+  // https://en.wikipedia.org/wiki/Vexations · https://www.euronews.com/culture/2025/01/29/840-encores-igor-levit-and-marina-abramovic-plan-a-mammoth-20-hour-erik-satie-performance
+  { id: "phovf2", c: "arte", d: "In quanti giorni Handel scrisse tutta la musica del «Messiah», quello del celebre «Alleluia»?", r: 24, m: 750, u: "giorni", x: "Lavorò quasi senza pause: circa una settimana per ciascuna delle tre parti." },
+  // https://en.wikipedia.org/wiki/Messiah_(Handel) · https://theconversation.com/decoding-the-music-masterpieces-handels-messiah-oratorio-composed-in-just-24-days-151092
+  { id: "1x4lbp9", c: "arte", d: "Quante parole diverse usa Dr. Seuss in «Green Eggs and Ham», scritto per vincere una scommessa?", r: 50, m: 2000, u: "parole", x: "Il suo editore pensava che non ce l'avrebbe fatta: il libro prima aveva usato 236 parole diverse." },
+  // https://en.wikipedia.org/wiki/Green_Eggs_and_Ham · https://www.pbs.org/newshour/arts/8-things-didnt-know-dr-seuss
+  { id: "aawjx", c: "arte", d: "Quanti figli ebbe in tutto Johann Sebastian Bach, con le sue due mogli?", r: 20, m: 200, u: "figli", x: "Diversi diventarono musicisti famosi, come Carl Philipp Emanuel e Johann Christian." },
+  // https://en.wikipedia.org/wiki/Johann_Sebastian_Bach · https://www.classicfm.com/composers/bach/guides/bach-facts/bach-children/
+  { id: "173i9n6", c: "arte", d: "Quanti anni, circa, ci mise Richard Wagner a comporre il suo ciclo dell'Anello?", r: 26, m: 500, u: "anni", x: "Tutto il ciclo, ascoltato per intero, dura circa 15 ore." },
+  // https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen · https://www.rbo.org.uk/creative-spotlight-richard-wagner
+  { id: "1621qz0", c: "arte", d: "Quante stampe contiene la serie «Trentasei vedute del monte Fuji» di Hokusai, quella con la Grande Onda?", r: 46, m: 500, u: "stampe", x: "Dopo il grande successo ne furono aggiunte altre dieci, ma il titolo restò lo stesso." },
+  // https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji · https://www.ebsco.com/research-starters/history/thirty-six-views-mount-fuji
+  { id: "ks2n67", c: "arte", d: "Quante tele formano la serie delle lattine di zuppa Campbell's, dipinta da Andy Warhol nel 1962?", r: 32, m: 1000, u: "tele", x: "Ognuna mostra un gusto diverso, tanti quanti ne vendeva allora l'azienda." },
+  // https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans · https://origins.osu.edu/index.php/milestones/november-2012-andy-warhol-s-campbell-s-soup-cans-1962
+  { id: "ypff7c", c: "arte", d: "In quanti giorni Stendhal dettò «La Certosa di Parma», uno dei grandi romanzi dell'Ottocento?", r: 52, m: 500, u: "giorni", x: "Lo dettò senza fermarsi, dal 4 novembre al 26 dicembre 1838." },
+  // https://en.wikipedia.org/wiki/The_Charterhouse_of_Parma · https://www.napoleon-empire.org/en/personalities/stendhal.php
+  { id: "1pltgl2", c: "arte", d: "Quante strisce di Peanuts, quelle di Snoopy, ha disegnato Charles Schulz in cinquant'anni?", r: 17897, m: 200000, u: "strisce", x: "Le fece tutte da solo, anche scritte e colori, senza mai un aiutante." },
+  // https://en.wikipedia.org/wiki/Peanuts · https://www.mentalfloss.com/entertainment/good-grief-18-beloved-facts-about-peanuts
+  { id: "195kks0", c: "arte", d: "Quanti anni ci sono voluti per costruire il Duomo di Colonia, dalla prima pietra al giorno della fine?", r: 632, m: 10000, u: "anni", x: "Per secoli i lavori restarono fermi: la parte finale fu fatta con tecniche moderne." },
+  // https://en.wikipedia.org/wiki/Cologne_Cathedral · https://www.koeln.de/tourismus/sehenswertes/geschichte-des-koelner-doms/
+  { id: "1escxj0", c: "storia", d: "Quanti giorni furono «saltati» nel calendario quando nel 1582 si passò al calendario gregoriano, quello che usiamo oggi?", r: 10, m: 60, u: "giorni", x: "Al giovedì 4 ottobre 1582 seguì direttamente il venerdì 15 ottobre." },
+  // https://en.wikipedia.org/wiki/Gregorian_calendar · https://www.timeanddate.com/calendar/julian-gregorian-switch.html
+  { id: "430xm9", c: "storia", d: "Quanti minuti durò nel 1783 il primo volo in mongolfiera con a bordo una pecora, un'anatra e un gallo?", r: 8, m: 75, u: "minuti", x: "Alzarsi in volo davanti al re e alla corte fu il debutto dei passeggeri a quattro zampe e con le ali." },
+  // https://en.wikipedia.org/wiki/Montgolfier_brothers · https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight
+  { id: "72tq7", c: "storia", d: "Per quanti anni restò lontano da Venezia Marco Polo, tra la partenza per l'Oriente e il ritorno a casa?", r: 24, m: 1000, u: "anni", x: "Solo il viaggio per arrivare in Cina durò più di tre anni." },
+  // https://en.wikipedia.org/wiki/Marco_Polo · https://www.focus.it/cultura/storia/marco-polo-viaggiatore-in-oriente
+  { id: "dr4yv0", c: "storia", d: "Quanti giorni durò l'anno 46 a.C., quando Giulio Cesare rimise in ordine il calendario aggiungendo mesi in più?", r: 445, m: 20000, u: "giorni", x: "Fu chiamato «anno della confusione»: il nuovo calendario partì solo l'anno dopo." },
+  // https://en.wikipedia.org/wiki/Year_of_Confusion · https://robinfo.oma.be/en/astro-info/calendar/the-roman-and-julian-calendars/
+  { id: "c40zgm", c: "storia", d: "Quanti figli diede alla luce in tutto l'imperatrice Maria Teresa d'Austria, madre di Maria Antonietta?", r: 16, m: 50, u: "figli", x: "Tra loro anche Maria Antonietta, la futura regina di Francia." },
+  // https://en.wikipedia.org/wiki/Maria_Theresa · https://www.habsburger.net/en/chapter/maria-theresas-children
+  { id: "ojsqfj", c: "storia", d: "Quanti giorni impiegava una lettera a viaggiare dal Missouri alla California con i cavalieri del Pony Express, nel 1860?", r: 10, m: 300, u: "giorni", x: "Spedire mezza oncia di posta costava all'inizio 5 dollari: una fortuna per l'epoca." },
+  // https://en.wikipedia.org/wiki/Pony_Express · https://www.nps.gov/poex/learn/historyculture/index.htm
+  { id: "1i28cnv", c: "cibo", d: "Quante varietà diverse di mele esistono nel mondo?", r: 7500, m: 75000, u: "varietà" },
+  // https://en.wikipedia.org/wiki/Apple · https://www.uvm.edu/extension/news/all-about-apples
+  { id: "1w0ozxf", c: "cibo", d: "Quante bollicine ci sono circa in una flûte, con 100 ml di champagne versati dritti?", r: 1000000, m: 20000000, u: "bollicine", x: "Per anni si è detto 15 milioni: un conto più attento ha corretto la cifra." },
+  // https://www.sciencedaily.com/releases/2014/04/140402110004.htm · https://physicsworld.com/a/six-secrets-of-champagne/
+  { id: "142mz", c: "cibo", d: "Quanti litri di birra sono stati bevuti all'Oktoberfest di Monaco nel 2019?", r: 7300000, m: 200000000, u: "litri", x: "Nello stesso anno sono stati mangiati 124 buoi arrosto." },
+  // https://www.t-online.de/leben/aktuelles/id_84469098/oktoberfest-2019-alle-zahlen-zum-abschluss-der-wiesn-in-muenchen.html · https://www.iamexpat.ch/lifestyle/lifestyle-news/oktoberfest-2019-review-numbers
+  { id: "cmjgql", c: "cibo", d: "Quante erbe, piante e fiori ci sono nella ricetta segreta dello Chartreuse, il liquore dei monaci?", r: 130, m: 1500, u: "piante", x: "La ricetta esatta la conoscono solo due monaci alla volta." },
+  // https://en.wikipedia.org/wiki/Chartreuse_(liqueur) · https://www.chartreuse.fr/en/histoire/how-chartreuse-is-made-today/
+  { id: "1mcufe4", c: "cibo", d: "Quanti litri d'acqua servono circa per far crescere i chicchi di una sola tazza di caffè?", r: 140, m: 1500, u: "litri", x: "Per un hamburger se ne contano circa 2.400 litri." },
+  // https://en.wikipedia.org/wiki/Water_footprint · https://www.scientificamerican.com/article/how-big-is-your-water-footprint/
+  { id: "1gbqzqc", c: "corpo", d: "Quante volte batte il cuore di una persona in un solo giorno (circa)?", r: 100000, m: 750000, u: "battiti" },
+  // https://www.bhf.org.uk/informationsupport/how-a-healthy-heart-works · https://www.texasheart.org/heart-health/heart-information-center/topics/heart-anatomy/
+  { id: "1vbsjml", c: "corpo", d: "Quanti globuli rossi produce il corpo umano in ogni singolo secondo (circa)?", r: 2000000, m: 15000000, u: "globuli rossi", x: "Nascono nel midollo osseo e poi viaggiano per tutti i vasi sanguigni." },
+  // https://medlineplus.gov/ency/anatomyvideos/000104.htm · https://stanfordbloodcenter.org/red_blood_cells-2/
+  { id: "qa5f97", c: "corpo", d: "Quanti centimetri misurava in tutto la barba di Hans Langseth, la più lunga mai misurata?", r: 533, m: 20000, u: "cm", x: "Nel 1967 la barba fu donata allo Smithsonian, il grande museo di Washington." },
+  // https://www.guinnessworldrecords.com/world-records/longest-beard-male · https://en.wikipedia.org/wiki/Hans_Langseth
+  { id: "nfo8qa", c: "corpo", d: "Quanti millimetri misuravano in tutto le cinque unghie della mano sinistra di Shridhar Chillal, un record?", r: 9096, m: 500000, u: "mm", x: "Non le tagliava dal 1952: le ha tagliate nel 2018 e il solo pollice era lungo quasi 2 metri." },
+  // https://www.guinnessworldrecords.com/world-records/67701-longest-fingernails-single-hand-ever · https://en.wikipedia.org/wiki/Shridhar_Chillal
+  { id: "11nwrlh", c: "corpo", d: "Quanti metri sarebbe lungo il DNA di una sola cellula umana se lo stendessi tutto in fila (circa)?", r: 2, m: 15, u: "metri" },
+  // https://sciencenews.org/article/art-dna-folding · https://www.salk.edu/news-release/salk-scientists-solve-longstanding-biologica
+  { id: "icocat", c: "corpo", d: "Per quante ore di fila rimase sveglio lo studente americano Randy Gardner nel 1964, per il suo record (circa)?", r: 264, m: 1000, u: "ore", x: "Poi dormì 14 ore filate; al decimo giorno batté a flipper il ricercatore del sonno William Dement." },
+  // https://en.wikipedia.org/wiki/Randy_Gardner_(record_holder) · https://laist.com/news/npr-news/lessons-from-sleeplessness-the-60th-anniversary-of-randy-gardners-world-record
+  { id: "gfwt75", c: "corpo", d: "Quanti litri di sangue pompa il cuore di una persona in un solo giorno (circa)?", r: 7500, m: 60000, u: "litri" },
+  // https://www.texasheart.org/heart-health/heart-information-center/topics/heart-anatomy/ · https://my.clevelandclinic.org/health/body/circulatory-and-cardiovascular-system
+  { id: "tig12b", c: "corpo", d: "Quanti anni ha vissuto Jeanne Calment, la persona più longeva mai documentata (anni compiuti)?", r: 122, m: 2000, u: "anni", x: "Nel 1996 incise anche un CD in cui parla sopra basi musicali, rap compreso." },
+  // http://www.guinnessworldrecords.com/world-records/oldest-person · https://en.wikipedia.org/wiki/Jeanne_Calment
+  { id: "gqmz81", c: "corpo", d: "Quanti passi fa in un'ora un bimbo di 12-19 mesi che impara a camminare, secondo uno studio di New York?", r: 2368, m: 75000, u: "passi", x: "In quell'ora percorre circa 700 metri." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC3591461 · https://www.bps.org.uk/research-digest/why-do-toddlers-bother-learning-walk
+  { id: "e5q0k5", c: "corpo", d: "Quante volte cade in un'ora un bimbo di 12-19 mesi che impara a camminare, secondo uno studio di New York?", r: 17, m: 150, u: "cadute", x: "In un'ora i piccoli restano in movimento solo per circa un terzo del tempo." },
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC3591461 · https://www.bps.org.uk/research-digest/why-do-toddlers-bother-learning-walk
+  { id: "rhlhpv", c: "corpo", d: "Quanti volti diversi conosce in media una persona, tra amici, parenti e personaggi famosi, secondo uno studio?", r: 5000, m: 50000, u: "volti", x: "Da persona a persona si va da circa 1.000 a circa 10.000 volti." },
+  // https://www.york.ac.uk/news-and-events/news/2018/research/never-forget-a-face/ · https://eprints.whiterose.ac.uk/id/eprint/137103/
+  { id: "148wtt0", c: "corpo", d: "Quanti metri sarebbe lungo l'intero apparato digerente di un adulto, se lo si potesse stendere (circa)?", r: 9, m: 300, u: "metri", x: "Sta tutto arrotolato nella pancia: la parte più lunga è l'intestino tenue." },
+  // https://my.clevelandclinic.org/health/body/7041-digestive-system · https://kidshealth.org/en/parents/digestive-system.html
+  { id: "achbzd", c: "corpo", d: "Quanti chilometri sarebbero lunghi tutti i vasi sanguigni di una persona, messi in fila uno dopo l'altro (circa)?", r: 96000, m: 1500000, u: "km", x: "Basterebbero per fare più di due volte il giro della Terra." },
+  // https://www.texasheart.org/heart-health/heart-information-center/topics/cardiovascular-system/ · https://health.clevelandclinic.org/facts-about-the-heart
+  { id: "z166bz", c: "corpo", d: "Quante espressioni del viso, comprese quelle «miste» come «felicemente sorpreso», trovò uno studio del 2014?", r: 21, m: 500, u: "espressioni", x: "Prima se ne contavano solo 6: felice, triste, impaurito, arrabbiato, sorpreso e disgustato." },
+  // https://news.osu.edu/computer-maps-21-distinct-emotional-expressions--even-happily-disgusted/ · https://time.com/43758/human-faces-can-express-at-least-21-distinct-emotions/
+  { id: "8b4qvo", c: "natura", d: "Quanti centimetri può crescere al massimo in un solo giorno il bambù, la pianta più veloce del mondo?", r: 91, m: 2500, u: "cm" },
+  // https://www.guinnessworldrecords.com/world-records/fastest-growing-plant · https://www.discoverwildlife.com/plant-facts/whats-the-fastest-growing-plant
+  { id: "8c5fz5", c: "natura", d: "Quanti fiori devono visitare, circa, le api di un alveare per fare una libbra (454 g) di miele?", r: 2000000, m: 50000000, u: "fiori" },
+  // https://news.cals.wisc.edu/?p=10419 · https://www.usgs.gov/media/images/honey-straight-hive
+  { id: "12h1xps", c: "natura", d: "Quante volte al minuto può battere, al massimo, il cuore di un colibrì in piena attività?", r: 1200, m: 7500, u: "battiti", x: "Il cuore di un piccione in volo ne fa circa la metà." },
+  // https://www.audubon.org/news/hummingbird-hearts-beat-10-times-faster-yours · https://www.sciencefocus.com/nature/how-the-hummingbird-evolved-the-animal-kingdoms-most-remarkable-flying-abilities
+  { id: "3uip2c", c: "natura", d: "Quanti anni aveva, circa, il tessuto di semi siberiani con cui nel 2012 i russi hanno fatto rinascere una pianta?", r: 32000, m: 150000, u: "anni", x: "Era sepolto a 38 metri sotto il permafrost e la nuova pianta ha fatto fiori e semi." },
+  // https://www.guinnessworldrecords.com/world-records/102261-oldest-regenerated-plant · https://www.nationalgeographic.com/science/article/120221-oldest-seeds-regenerated-plants-science
+  { id: "1wqb7ux", c: "natura", d: "Quanti anni aveva circa il seme di palma da dattero trovato a Masada che nel 2005 è germogliato?", r: 2000, m: 30000, u: "anni", x: "La pianta è stata chiamata Matusalemme, dal nome del personaggio più longevo della Bibbia." },
+  // https://www.nationalgeographic.com/science/article/051122-old-plant-seed-food · https://www.sciencefriday.com/articles/a-date-palm-named-methuselah/
+  { id: "kgb27a", c: "natura", d: "Quanti minuscoli dentini ha, circa, la bocca di uno squalo balena, il pesce più grande del mondo?", r: 3000, m: 30000, u: "dentini", x: "Ne ha di minuscoli anche attorno agli occhi." },
+  // https://kids.nationalgeographic.com/animals/fish/facts/whale-sharks · https://www.ifaw.org/animals/whale-sharks
+  { id: "18o50wv", c: "natura", d: "Quanti oggetti diversi sapeva chiamare per nome Chaser, la cagna border collie più brava a imparare le parole?", r: 1022, m: 10000, u: "oggetti", x: "Gli studiosi si fermarono dopo tre anni di addestramento solo per mancanza di tempo, non perché non ne imparasse altri." },
+  // https://www.sciencedaily.com/releases/2011/01/110106144252.htm · https://en.wikipedia.org/wiki/Chaser_(dog)
+  { id: "ztpatz", c: "natura", d: "Quanti fusti (alberi) ha circa Pando, il bosco di pioppi dello Utah che in realtà è un unico essere vivente?", r: 47000, m: 1500000, u: "fusti", x: "È considerato l'essere vivente più pesante del mondo." },
+  // https://qanr.usu.edu/western-aspen-alliance/pando/sizing-up · https://en.wikipedia.org/wiki/Pando_(tree)
+  { id: "ssuaou", c: "natura", d: "Quanti anni è vissuta Ming, la vongola islandese più vecchia mai trovata?", r: 507, m: 2000, u: "anni", x: "Secondo National Geographic aveva 52 anni quando Elisabetta I salì al trono d'Inghilterra." },
+  // https://www.guinnessworldrecords.com/world-records/oldest-mollusc · https://www.nationalgeographic.com/news/2013/11/131116-oldest-clam-dead-ming-science-ocean-507/
+  { id: "2qx3wb", c: "natura", d: "Quanti minuti è rimasto sott'acqua lo zifio che nel 2020 ha fatto l'immersione più lunga mai misurata per un mammifero?", r: 222, m: 2500, u: "minuti", x: "Il record precedente era di 137 minuti e mezzo: due ore e un quarto." },
+  // https://www.guinnessworldrecords.com/world-records/341455-longest-dive-by-a-mammal · https://www.sciencenews.org/article/cuviers-beaked-whale-longest-record-dive
+  { id: "12ja73x", c: "natura", d: "Un grifone di Rüppell fu urtato da un aereo sopra l'Africa nel 1973: a quanti metri di quota volava?", r: 11300, m: 75000, u: "metri", x: "Il record non è mai stato battuto da un uccello." },
+  // https://www.guinnessworldrecords.com/world-records/70927-highest-flying-birds · https://www.discoverwildlife.com/animal-facts/birds/how-high-birds-fly
+  { id: "13jwpmu", c: "natura", d: "Quanti chilometri ha nuotato in 172 giorni, andata e ritorno tra Russia e Messico, la balena grigia Varvara?", r: 22511, m: 600000, u: "km", x: "È la migrazione di andata e ritorno più lunga mai registrata per un mammifero." },
+  // https://www.nationalgeographic.com/animals/article/150414-gray-whale-pacific-migration-endangered-ocean-animal-science · https://phys.org/news/2015-04-migrating-whale-distance.html
+  { id: "ypp0rk", c: "natura", d: "Quanti anni è vissuta Creme Puff, la gatta più longeva del mondo secondo il Guinness?", r: 38, m: 500, u: "anni", x: "Il suo padrone aveva trasformato il garage in un cinema con documentari sulla natura." },
+  // https://www.guinnessworldrecords.com/world-records/oldest-cat-ever · https://en.wikipedia.org/wiki/Creme_Puff_(cat)
+  { id: "1h74fnl", c: "natura", d: "Quanti anni è vissuto Tish, il pesce rosso più longevo mai registrato?", r: 43, m: 2000, u: "anni", x: "Lo vinse a sette anni a una bancarella di fiera, nel 1956, nel nord dell'Inghilterra." },
+  // https://www.guinnessworldrecords.com/world-records/70745-oldest-goldfish-ever · https://www.odditycentral.com/news/oldest-goldfish-ever-was-so-old-its-scales-turned-silver.html
+  { id: "kgg3ne", c: "natura", d: "Quante volte il proprio peso riesce a trascinare lo scarabeo stercorario Onthophagus taurus, l'insetto più forte?", r: 1141, m: 10000, u: "volte", x: "Per un essere umano di 70 kg sarebbe come trascinare circa 80 tonnellate, il peso di sei autobus a due piani." },
+  // https://www.abc.net.au/science/articles/2010/03/25/2855697.htm · https://www.discovermagazine.com/the-mightiest-mite-dung-beetle-is-crowned-worlds-strongest-bug-1403
+  { id: "t78x3y", c: "natura", d: "Quanti anni aveva nel 2018 Italus, il pino loricato del Pollino considerato l'albero datato più vecchio d'Europa?", r: 1230, m: 20000, u: "anni", x: "Il suo anello più antico risale al 789 d.C. e il centro del tronco è vuoto." },
+  // https://www.nationalgeographic.com/science/article/oldest-tree-europe-italy-pine-climate-science · https://www.discovermagazine.com/this-is-the-oldest-tree-in-europe-12392
+  { id: "1p8n02c", c: "natura", d: "Quante parole conosceva, secondo il Guinness, Puck, il pappagallino con il vocabolario più grande tra gli uccelli?", r: 1728, m: 7500, u: "parole", x: "Il record fu riconosciuto da Guinness nel 1995: Puck era morto l'anno prima." },
+  // https://www.guinnessworldrecords.com/world-records/70967-largest-vocabulary-for-a-bird-ever · https://en.wikipedia.org/wiki/Talking_bird
+  { id: "v92ram", c: "natura", d: "A quanti metri di profondità è stato filmato nel 2022 il pesce più profondo mai ripreso, un pesce lumaca in Giappone?", r: 8336, m: 75000, u: "metri", x: "Nella stessa spedizione due pesci lumaca sono stati catturati con trappole a 8.022 metri." },
+  // https://nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html · https://www.iflscience.com/the-deepest-fish-ever-filmed-was-found-8336-meters-below-the-surface-in-a-vast-ocean-trench-81379
+  { id: "13z951r", c: "natura", d: "Su quanti km² si estende, circa, in Brasile la più grande città sotterranea costruita da animali, opera di termiti?", r: 230000, m: 2000000, u: "km²", x: "I cumuli hanno da circa 700 a quasi 4.000 anni." },
+  // https://www.guinnessworldrecords.com/world-records/632388-largest-underground-animal-city · https://researchconnect.buffalo.edu/en/publications/a-vast-4000-year-old-spatial-pattern-of-termite-mounds/
+  { id: "1p85alz", c: "natura", d: "Quanti chilogrammi di latte ha prodotto in tutta la sua vita Smurf, la mucca canadese che detiene il record mondiale?", r: 216891, m: 3000000, u: "kg", x: "Smurf è morta nel 2014, a 18 anni." },
+  // https://www.guinnessworldrecords.com/news/2023/8/udderly-amazing-smurf-the-cow-produced-record-amount-of-milk-756175 · https://www.farmersjournal.ie/news/dealer/new-record-for-cow-s-lifetime-lactation-778111
+  { id: "o4ezzs", c: "natura", d: "Fino a quanti giorni di fila può restare in volo, senza mai posarsi, un rondone alpino?", r: 200, m: 10000, u: "giorni" },
+  // https://phys.org/news/2013-10-alpine-swift-aloft-days.html · https://www.ibtimes.com/alpine-swift-fly-nonstop-200-days-migrating-birds-did-not-rest-trees-or-cliffs-1419628
+  { id: "cp65oq", c: "natura", d: "Quanti minuscoli organi del tatto (di Eimer) ci sono, circa, sul naso a stella della talpa dal naso stellato?", r: 25000, m: 300000, u: "organi", x: "Grazie a questi organi la talpa può riconoscere e mangiare una preda in appena 120 millisecondi." },
+  // https://as.vanderbilt.edu/catanialab/research/star-nosed-mole/ · https://en.wikipedia.org/wiki/Star-nosed_mole
+  { id: "1z1175s", c: "natura", d: "Quanti m² copre, circa, la chioma di Thimmamma Marrimanu, il banyan indiano con la chioma più grande del mondo?", r: 19107, m: 500000, u: "m²", x: "Dalle sue radici aeree sono nati oltre mille tronchi, tutti collegati all'albero madre." },
+  // https://en.wikipedia.org/wiki/Thimmamma_Marrimanu · https://www.deccanchronicle.com/southern-states/andhra-pradesh/worlds-largest-historic-thimmamma-banyan-tree-to-get-bt-road-1860451
+  { id: "1q0oo37", c: "natura", d: "Quanti anni è vissuto Old Billy, il cavallo più longevo della storia, che trainava barconi in Inghilterra?", r: 62, m: 2000, u: "anni", x: "Il suo teschio è ancora conservato in un museo di Manchester." },
+  // https://www.guinnessworldrecords.com/world-records/70449-oldest-horse-ever · https://en.wikipedia.org/wiki/Old_Billy
+  { id: "zlza6x", c: "storia", d: "Quanti giorni durò il viaggio della Mayflower da Plymouth a Cape Cod, nel 1620?", r: 66, m: 400, u: "giorni", x: "Viaggiavano 102 passeggeri, più un equipaggio di circa 30 persone." },
+  // https://en.wikipedia.org/wiki/Mayflower · https://www.pilgrimhall.org/the-voyage-of-the-mayflower-speedwell/
+  { id: "lwldyi", c: "storia", d: "Quanti giorni ci volevano, circa, per la mummificazione completa di un antico egizio?", r: 70, m: 500, u: "giorni", x: "Per 40 di quei giorni il corpo restava coperto di natron, un sale che lo asciugava." },
+  // https://australian.museum/how-were-ancient-egyptians-mummified · https://www.sydney.edu.au/museum/education/learning-resources/mummification.html
+  { id: "63r2jw", c: "storia", d: "Quanti soldati di terracotta, circa, si pensa siano sepolti vicino alla tomba del primo imperatore cinese?", r: 8000, m: 100000, u: "soldati", x: "Ne è stata scavata solo una parte: gli archeologi pensano che esistano altre fosse." },
+  // https://en.wikipedia.org/wiki/Terracotta_Army · https://www.nationalgeographic.com/history/history-magazine/article/china-terra-cotta-warriors-made-by-army-artisans
+  { id: "1anvro3", c: "storia", d: "Quanti bagnanti, secondo un antico storico, potevano sedersi insieme nelle terme di Caracalla a Roma?", r: 1600, m: 10000, u: "bagnanti", x: "In un'intera giornata si stima che ne passassero tra 6.000 e 8.000." },
+  // https://en.wikipedia.org/wiki/Baths_of_Caracalla · https://penelope.uchicago.edu/~grout/encyclopaedia_romana/romanurbs/bathscaracalla.html
+  { id: "o1pqjy", c: "storia", d: "Quanti anni durò la guerra dei Cent'anni, dal 1337 alla sua fine?", r: 116, m: 500, u: "anni", x: "Non si combatté di continuo: ci furono lunghe pause e tregue." },
+  // https://en.wikipedia.org/wiki/Hundred_Years%27_War · https://www.worldatlas.com/articles/how-long-was-the-hundred-years-war.html
+  { id: "1taanfo", c: "storia", d: "Per quanti giorni, circa, durarono le feste per l'inaugurazione del Colosseo, nell'80 d.C.?", r: 100, m: 1000, u: "giorni", x: "Il poeta Marziale le raccontò in versi: è la testimonianza più completa che abbiamo." },
+  // https://en.wikipedia.org/wiki/Inaugural_games_of_the_Colosseum · https://colosseo.it/en/?p=1886
+  { id: "mwkddj", c: "storia", d: "Quante Bibbie di Gutenberg, tra le circa 180 stampate, esistono ancora almeno in gran parte?", r: 49, m: 200, u: "Bibbie", x: "Fu stampata a Magonza intorno al 1455: le copie complete oggi sono solo 21." },
+  // https://en.wikipedia.org/wiki/Gutenberg_Bible · https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html
+  { id: "1h4y1ak", c: "storia", d: "Per quanti anni regnò Luigi XIV di Francia, il «Re Sole», uno dei regni più lunghi della storia?", r: 72, m: 500, u: "anni", x: "Regnò dal 1643 al 1715, senza interruzioni." },
+  // https://en.wikipedia.org/wiki/Louis_XIV · https://www.guinnessworldrecords.com/world-records/longest-ever-reigns
+  { id: "4xkwne", c: "storia", d: "Quanti blocchi di pietra, circa, compongono la Grande Piramide di Cheope?", r: 2300000, m: 10000000, u: "blocchi", x: "Per costruirla lavorarono, in media, circa 13.000 persone." },
+  // https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza · https://www.nationalgeographic.com/history/article/giza-pyramids
+  { id: "1czbxvp", c: "storia", d: "Quanti giorni navigò sull'oceano la zattera Kon-Tiki di Thor Heyerdahl, nel 1947?", r: 101, m: 2000, u: "giorni", x: "A bordo c'erano sei uomini e un pappagallo." },
+  // https://en.wikipedia.org/wiki/Kon-Tiki_expedition · https://www.kon-tiki.no/en/heyerdahls-expeditions/kon-tiki
+  { id: "litlfy", c: "storia", d: "Quanti giorni aveva l'anno del primo calendario romano, quello attribuito a Romolo?", r: 304, m: 1500, u: "giorni", x: "Aveva solo dieci mesi: l'inverno restava fuori dal conto dei giorni." },
+  // https://en.wikipedia.org/wiki/Roman_calendar · https://robinfo.oma.be/en/astro-info/calendar/the-roman-and-julian-calendars/
+  { id: "l2hn4r", c: "storia", d: "Quanti anni, come minimo, dovevano servire le Vestali, le sacerdotesse di Vesta, nell'antica Roma?", r: 30, m: 200, u: "anni", x: "Venivano scelte da bambine, tra i 6 e i 10 anni." },
+  // https://en.wikipedia.org/wiki/Vestal_Virgin · https://www.nationalgeographic.com/history/history-magazine/article/vestal-virgins-of-ancient-rome
+  { id: "fioawy", c: "storia", d: "Quanti mattoni, circa, furono usati per la cupola del Duomo di Firenze costruita da Brunelleschi?", r: 4000000, m: 100000000, u: "mattoni", x: "I lavori della cupola andarono dal 1420 al 1436." },
+  // https://en.wikipedia.org/wiki/Florence_Cathedral · https://brunelleschi.imss.fi.it/itineraries/place/TheDomeOfSantaMariaFiore.html
+  { id: "iyade0", c: "storia", d: "Quanti anni ci vollero per costruire il Colosso di Rodi, la gigantesca statua del dio Sole?", r: 12, m: 400, u: "anni", x: "Restò in piedi poco più di cinquant'anni, poi cadde per un terremoto." },
+  // https://en.wikipedia.org/wiki/Colossus_of_Rhodes · https://www.nationalgeographic.com/history/history-magazine/article/colossus-of-rhodes-ancient-greece-statue
+  { id: "unq9d9", c: "storia", d: "Quanti giorni aveva la settimana nel calendario della Rivoluzione francese?", r: 10, m: 200, u: "giorni", x: "I giorni si chiamavano primidi, duodi, tridi... fino al decadi, il decimo." },
+  // https://en.wikipedia.org/wiki/French_Republican_calendar · https://www.napoleon.org/histoire-des-2-empires/calendrier-republicain
 ];
