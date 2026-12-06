@@ -25,7 +25,7 @@
   var ID = "scopone";                                    // (le prove lo cambiano per provarlo nella Sala)
   var TARGET = 11;
   function T() { return C().TEMPI; }                     // ⏱️ i tempi del tavolo (scopa.js, 7 dic 2026: più calma)
-  var CONTO_S = 16;                                      // online: i secondi del conto a passi (tavolo piatto), che l'host aggiunge al riepilogo (7 dic 2026, più calma: prima 9)
+  var CONTO_S = 21;                                      // online: i secondi del conto a passi (tavolo piatto), che l'host aggiunge al riepilogo (6 dic 2026, più calma: prima 9)
   var PAUSA_MANO = 15;                                   // online: secondi del riepilogo di fine mano
   var TEMPO_TURNO = 60;                                  // online: chi non gioca per tanto, gioca il Bot al posto suo
   // i tre bot (1 e 3 rivali, 2 il tuo compagno) sono i bot fissi uguali in tutti i giochi (SG.bot), scelti dalla bravura

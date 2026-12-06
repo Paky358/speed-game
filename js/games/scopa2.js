@@ -978,7 +978,7 @@
 
   // 🧮 finita la mano, sul tavolo piatto prima il conto a passi (contoMano in scopa.js), poi il riepilogo di sempre.
   // Torna true finché il conto è in corso. Online il tocco dell'host lo fa correre per tutti (contoVia nella vista)
-  var CONTO_S = 17;   // online: i secondi dell'ultima giocata e del conto, che l'host aggiunge al riepilogo (7 dic 2026, più calma: prima 9)
+  var CONTO_S = 23;   // online: i secondi dell'ultima giocata e del conto, che l'host aggiunge al riepilogo (6 dic 2026, più calma: prima 9)
   function contoPiatto2(t, Cl, cb) {
     var vm = Cl.vm, r = vm.ultimoRound, K = C(), k = vm.pid + ":" + vm.nMano;
     if (memo.contoFatto === k) return false;

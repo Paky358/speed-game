@@ -1255,26 +1255,27 @@
     }
     nodo._adW = nodo.clientWidth;
   }
-  // ⏱️ I TEMPI DEL TAVOLO (7 dic 2026, il proprietario dopo averci giocato: «va tutto troppo veloce, da quando lanci la carta,
+  // ⏱️ I TEMPI DEL TAVOLO (6 dic 2026, il proprietario dopo averci giocato: «va tutto troppo veloce, da quando lanci la carta,
   // a quando si prende, quando vengono visti i punteggi; l'unica cosa che terrei così veloce è quando vengono distribuite…
-  // per il resto voglio più calma»). Valgono per la Scopa (a due e in tre), la Scopa a coppie e lo Scopone, in tutti i modi
+  // per il resto voglio più calma»; poi, rigiocando: le mosse «solo di poco», circa +30%, il conto a fine mano «di un po' di
+  // più», vedi CONTO_PASSO). Valgono per la Scopa (a due e in tre), la Scopa a coppie e lo Scopone, in tutti i modi
   // (online, contro i Bot, sullo stesso telefono). La distribuzione ha i suoi tempi, veloce come prima. In millisecondi.
   // Online sono uguali su tutti i telefoni: ognuno li fa partire quando arriva la mossa, e chi tiene la partita aspetta che
   // finiscano prima di andare avanti (dopoPresa, dopoScopa, dopoResto; i Bot pensano almeno «pensa»).
   var TEMPI = {
-    cade: 620,             // la carta messa giù senza prendere: dal posto di chi la gioca al tavolo (prima 360)
-    arriva: 560,           // la presa: la carta giocata arriva sopra quelle che prende (prima 290)
-    ferma: 600,            // … e resta ferma lì, con le carte prese accese (prima 95)
-    vola: 780,             // … poi tutte insieme nel mazzetto, con l'arco (prima 570)
-    scopa: 1700,           // «SCOPA!» grande, con la scopa che passa: comincia quando le carte volano nel mazzetto (prima 1.200)
-    pensa: [1000, 1500]    // quanto ci pensa un Bot prima di giocare (prima da 650 a 1.150)
+    cade: 470,             // la carta messa giù senza prendere: dal posto di chi la gioca al tavolo (prima 360)
+    arriva: 380,           // la presa: la carta giocata arriva sopra quelle che prende (prima 290)
+    ferma: 300,            // … e resta ferma lì, con le carte prese accese (prima 95)
+    vola: 570,             // … poi tutte insieme nel mazzetto, con l'arco (come prima)
+    scopa: 1270,           // «SCOPA!» grande, con la scopa che passa: comincia quando le carte volano nel mazzetto (prima 1.200)
+    pensa: [850, 1500]     // quanto ci pensa un Bot prima di giocare (prima da 650 a 1.150)
   };
-  TEMPI.presa = TEMPI.arriva + TEMPI.ferma + TEMPI.vola;             // tutta la presa: 1.940 (prima 950)
-  TEMPI.presaScopa = TEMPI.arriva + TEMPI.ferma + TEMPI.scopa;       // la presa con la scopa: 2.860
-  TEMPI.resto = TEMPI.ferma + TEMPI.vola;                            // le carte rimaste a fine mano: si accendono, poi volano (1.380)
-  TEMPI.dopoPresa = TEMPI.presa + 300;                               // quando si pulisce il tavolo e si va avanti (prima 1.000-1.200)
-  TEMPI.dopoScopa = TEMPI.presaScopa + 300;                          // (prima 1.500-1.800)
-  TEMPI.dopoResto = TEMPI.resto + 400;                               // (prima 1.600-1.900)
+  TEMPI.presa = TEMPI.arriva + TEMPI.ferma + TEMPI.vola;             // tutta la presa: 1.250 (prima 950)
+  TEMPI.presaScopa = TEMPI.arriva + TEMPI.ferma + TEMPI.scopa;       // la presa con la scopa: 1.950
+  TEMPI.resto = TEMPI.ferma + TEMPI.vola;                            // le carte rimaste a fine mano: si accendono, poi volano (870)
+  TEMPI.dopoPresa = TEMPI.presa + 150;                               // quando si pulisce il tavolo e si va avanti: 1.400 (prima 1.000-1.200)
+  TEMPI.dopoScopa = TEMPI.presaScopa + 150;                          // 2.100 (prima 1.500-1.800)
+  TEMPI.dopoResto = TEMPI.resto + 700;                               // 1.570 (prima 1.600-1.900)
   function pensaBot() { return TEMPI.pensa[0] + Math.random() * (TEMPI.pensa[1] - TEMPI.pensa[0]); }
   // quanto dura sullo schermo la presa di questa foto (chi la riceve non ridisegna prima: vedi _presaFino)
   function presaMs(p) { return (p && p.scopa ? TEMPI.presaScopa : p && !p.carta ? TEMPI.resto : TEMPI.presa) + 120; }
@@ -1382,10 +1383,10 @@
     var tx = el("div", { class: "sc-scopa-tx" }, [document.createTextNode("SCOPA!")].concat(chi ? [el("small", { text: chi })] : []));
     sc.style.top = Math.round(y - 72) + "px"; scia.style.top = Math.round(y + 26) + "px"; tx.style.top = Math.round(y) + "px";
     box.appendChild(scia); box.appendChild(sc); box.appendChild(tx);
-    var d0 = TEMPI.arriva + TEMPI.ferma;   // (7 dic 2026) quando le carte volano nel mazzetto: prima si vede la presa
+    var d0 = TEMPI.arriva + TEMPI.ferma;   // (6 dic 2026) quando le carte volano nel mazzetto: prima si vede la presa
     sc.animate([{ transform: "translateX(-80px) rotate(-16deg)", opacity: 1 }, { transform: "translateX(" + Math.round(W / 2 - 32) + "px) rotate(8deg)", offset: 0.5 },
-      { transform: "translateX(" + (W + 30) + "px) rotate(-10deg)", opacity: 1 }], { duration: 1000, delay: d0, easing: "ease-in-out", fill: "both" });
-    scia.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(.55)", opacity: 0.9, offset: 0.5 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 1100, delay: d0, easing: "ease-out", fill: "both" });
+      { transform: "translateX(" + (W + 30) + "px) rotate(-10deg)", opacity: 1 }], { duration: 850, delay: d0, easing: "ease-in-out", fill: "both" });
+    scia.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(.55)", opacity: 0.9, offset: 0.5 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 950, delay: d0, easing: "ease-out", fill: "both" });
     tx.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.14 },
       { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.24 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.84 },
       { transform: "translate(-50%,-62%) scale(1.04)", opacity: 0 }], { duration: TEMPI.scopa - 100, delay: d0 + 100, easing: "ease-out", fill: "both" });
@@ -1399,8 +1400,8 @@
     return { d: d, p: SEMI.filter(function (s) { return best[s]; }).map(function (s) { return [best[s].id, PRIM[best[s].v]]; }) };
   }
   // 🧮 IL CONTO A FINE MANO COME UNO SPETTACOLO (6 dic 2026, il proprietario tramite il Cervello: «a passi, usando gli stessi
-  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (7 dic 2026, più calma: da 2 a 2,7 s l'uno,
-  // tutto sotto i 15 s; prima 1,5 s l'uno e sotto i 10 s):
+  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (6 dic 2026, più calma, poi «il conto un po'
+  // più lento»: da 2,8 a 3,7 s l'uno, tutto sotto i 20 s; prima 1,5 s l'uno e sotto i 10 s):
   // Carte (il numero sale, chi vince si accende), Denari (escono solo i denari, contati), Settebello (salta fuori da chi ce l'ha),
   // Primiera (la carta migliore di ogni seme col suo valore, poi la somma), Scope (le carte di traverso), le regole in più
   // (lo Scopone: la Napola), poi i punti della mano volano sul punteggio. La stessa carta può uscire più volte (il settebello:
@@ -1412,9 +1413,9 @@
   // o = { mu: [mucchio mio, mucchio altro], punti: il nodo del punteggio, poi: fn (scrive il punteggio nuovo), fine: fn, tocco: fn }
   // quanto dura il conto (ms): scope = ci sono scope, extra = quante regole in più hanno punti (la Napola); senza «vero»: col
   // tetto dei 15 s (lo usa chi tiene la partita per il tempo del riepilogo)
-  var CONTO_MAX = 15000;
+  var CONTO_MAX = 20000, CONTO_PASSO = 1.35;   // (CONTO_PASSO: le pause e i conteggi di ogni voce, una volta e un terzo)
   function durataConto(scope, extra, vero) {
-    var l = 700 + 2250 + 2350 + 2050 + 2750 + 2600 + (scope ? 2100 : 0) + (extra || 0) * 1900;
+    var l = 700 + CONTO_PASSO * (2250 + 2350 + 2050 + 2750 + 2600 + (scope ? 2100 : 0) + (extra || 0) * 1900);
     return vero ? l : Math.min(l, CONTO_MAX);
   }
   function contoMano(el, box, G, D, o) {
@@ -1450,7 +1451,7 @@
       an(velo, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, fill: "both" });
       if (da) an(S.pila, [{ transform: "translate(" + Math.round(da.x - a.x) + "px," + Math.round(da.y - a.y) + "px) scale(.75)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,.8,.3,1)", fill: "both" });
     });
-    function fra(ms, fn) { coda.push({ at: base + ms, fn: fn }); }
+    function fra(ms, fn) { coda.push({ at: base + ms * CONTO_PASSO, fn: fn }); }
     function titolo(t, s) {
       tit.textContent = t; sot.textContent = s || "";
       an(tit, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1.08)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 280, fill: "both" });
@@ -1459,7 +1460,7 @@
     function numero(S, v, ms, piccolo) {
       S.num.classList.toggle("piccolo", !!piccolo);
       if (typeof v !== "number" || !ms) { S.num.textContent = String(v); an(S.num, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 220, fill: "both" }); return; }
-      S.num.textContent = "0"; an(S.num, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 150, fill: "both" }); conte.push({ e: S.num, a: v, t0: vt, ms: ms });
+      S.num.textContent = "0"; an(S.num, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 150, fill: "both" }); conte.push({ e: S.num, a: v, t0: vt, ms: ms * CONTO_PASSO });
     }
     function punto(S, n, testo) {   // chi prende il punto: si accende, «+1» che sale, i punti della mano
       S.pti += n;
@@ -1567,18 +1568,18 @@
       });
       return 2600;
     });
-    // il ritmo: sotto i 15 secondi anche con le regole in più (7 dic 2026; prima sotto i 10)
+    // il ritmo: sotto i 20 secondi anche con le regole in più (6 dic 2026; prima sotto i 10)
     var k = -1;
     function prossimo() {
       k++;
       if (k >= passi.length) return chiudi();
       base = vt;
-      var d = 1500; try { d = passi[k](); } catch (e) { return chiudi(); }
+      var d = 1500; try { d = passi[k]() * CONTO_PASSO; } catch (e) { return chiudi(); }
       coda.push({ at: base + d, fn: prossimo });
     }
     coda.push({ at: 700, fn: prossimo });
     var lungo = durataConto(L[0].la.scope || L[1].la.scope, (D.extra || []).filter(function (x) { return x.v[0] || x.v[1]; }).length, true);
-    var ritmo = lungo > CONTO_MAX ? lungo / CONTO_MAX : 1;   // (più passi: un poco più svelti, mai sopra i 15 s)
+    var ritmo = lungo > CONTO_MAX ? lungo / CONTO_MAX : 1;   // (più passi: un poco più svelti, mai sopra i 20 s)
     vel = ritmo;
     var tic = setInterval(function () {
       if (finito) return;
