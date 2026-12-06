@@ -1,4 +1,4 @@
-// 💡 IL QUIZ — le domande (3426), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
+// 💡 IL QUIZ — le domande (3468), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
 // NON modificarlo a mano. Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata, sbagliata]; il gioco mescola le risposte.
 // Le prime vengono dal Muro (data/muro-domande.js, con le sbagliate che mancavano aggiunte), le altre sono nuove con la fonte
 // (D:/SG-quiz-prove/domande/nuove), tutte rilette da un critico (D:/SG-quiz-prove/domande/critica).
@@ -2405,7 +2405,24 @@ window.SG_QUIZ_DOM = {
     [2,"Chi vinse i Mondiali di calcio del 1986?","Argentina","Germania Ovest","Francia","Brasile"],
     [1,"Quale gioco colorato fu inventato nel 1974 da Ernő Rubik?","Il cubo di Rubik","Il cubo di Soma","Il tangram","Il gioco del 15"],
     [3,"In quale anno debuttò Le Iene su Italia 1?","1997","1993","2000","2003"],
-    [1,"Quale film del 1982 di Spielberg ha come protagonista un alieno amico di un bambino?","E.T. l'extra-terrestre","Incontri ravvicinati","Alien","Starman"]
+    [1,"Quale film del 1982 di Spielberg ha come protagonista un alieno amico di un bambino?","E.T. l'extra-terrestre","Incontri ravvicinati","Alien","Starman"],
+    [3,"In quanti Paesi circolò l'euro in contanti dal 1° gennaio 2002?","Dodici","Undici","Quindici","Dieci"],
+    [2,"Di quale nazionalità è Aleksej Pažitnov, il creatore di Tetris?","Russa","Giapponese","Americana","Polacca"],
+    [2,"Quale giovanissima presentatrice di «Non è la Rai» riceveva le battute da un auricolare?","Ambra Angiolini","Lorella Cuccarini","Antonella Elia","Heather Parisi"],
+    [3,"Quale celebre disc jockey e talent scout cantò «Gioca Jouer»?","Claudio Cecchetto","Jovanotti","Fiorello","Amadeus"],
+    [3,"Di quale nazionalità è Lou Bega, il cantante di «Mambo No. 5»?","Tedesca","Cubana","Messicana","Americana"],
+    [3,"Come si chiama in Giappone il protagonista del manga che in Italia è «Holly»?","Tsubasa Ozora","Genzo Wakabayashi","Kojiro Hyuga","Taro Misaki"],
+    [2,"In quale anno uscì al cinema il primo Jurassic Park di Spielberg?","1993","1991","1995","1997"],
+    [2,"Quale attrice del film «Ghost - Fantasma» vinse un Oscar nel 1991?","Whoopi Goldberg","Demi Moore","Julia Roberts","Sigourney Weaver"],
+    [2,"Chi condusse «La ruota della fortuna» su Canale 5 a partire dal 1989?","Mike Bongiorno","Pippo Baudo","Corrado","Raimondo Vianello"],
+    [2,"In quale Paese fu clonata la pecora Dolly, nel 1996?","Scozia","Stati Uniti","Giappone","Australia"],
+    [2,"Chi cantò con Edoardo Bennato «Un'estate italiana», la canzone di Italia '90?","Gianna Nannini","Giorgia","Fiorella Mannoia","Loredana Bertè"],
+    [2,"Quale duo cantava «L'estate sta finendo»?","Righeira","Jalisse","Paola e Chiara","Zero Assoluto"],
+    [2,"Chi vinse la prima edizione del Grande Fratello italiano, nel 2000?","Cristina Plevani","Pietro Taricone","Marina La Rosa","Salvo Veneziano"],
+    [3,"Quale animale compare nel primo video caricato su YouTube, nel 2005?","Gli elefanti","Le giraffe","I leoni","Le scimmie"],
+    [3,"In che anno uscì nel Regno Unito il primo libro di Harry Potter?","1997","1995","1999","2001"],
+    [2,"Quale fu il primo lungometraggio d'animazione interamente in computer grafica?","Toy Story","Shrek","A Bug's Life","Alla ricerca di Nemo"],
+    [2,"Chi condusse «Karaoke» su Italia 1 a partire dal 1992?","Fiorello","Gerry Scotti","Jovanotti","Amadeus"]
   ],
   famosi: [
     [1,"Chi dipinse la Gioconda?","Leonardo da Vinci","Michelangelo","Raffaello Sanzio","Sandro Botticelli"],
@@ -2988,7 +3005,32 @@ window.SG_QUIZ_DOM = {
     [2,"Chi era la madre di Enea?","Venere","Giunone","Minerva","Diana"],
     [2,"Chi è il re dei venti che donò a Ulisse un otre nell'Odissea?","Eolo","Zefiro","Borea","Nettuno"],
     [2,"Come si chiamano le tre dee del destino nella mitologia romana?","Parche","Muse","Furie","Grazie"],
-    [2,"Come si chiama l'animale che Ercole catturò vivo sul monte Erimanto?","Un cinghiale","Un cervo","Un toro","Un leone"]
+    [2,"Come si chiama l'animale che Ercole catturò vivo sul monte Erimanto?","Un cinghiale","Un cervo","Un toro","Un leone"],
+    [2,"Da quale parte del corpo di Zeus nacque Dioniso?","Dalla coscia","Dalla testa","Dal braccio","Dal petto"],
+    [2,"Quale dea romana corrisponde alla greca Persefone?","Proserpina","Cerere","Giunone","Diana"],
+    [3,"Quale eroe romano difese da solo un ponte sul Tevere contro l'esercito etrusco?","Orazio Coclite","Muzio Scevola","Lucio Bruto","Furio Camillo"],
+    [2,"Cosa stava facendo Cincinnato quando i senatori lo chiamarono a salvare Roma?","Arava il suo campo","Pascolava le pecore","Pescava nel Tevere","Forgiava delle spade"],
+    [1,"Quali animali diedero l'allarme ai Romani durante l'assalto notturno dei Galli al Campidoglio?","Le oche","I cani","I cavalli","Le civette"],
+    [3,"Quanti occhi aveva il gigante Argo Panoptes, secondo la versione più nota?","Cento","Cinquanta","Mille","Sette"],
+    [2,"Quale personaggio mitico era condannato a fame e sete eterne, pur immerso in un lago?","Tantalo","Sisifo","Issione","Prometeo"],
+    [3,"Quale città greca fu fondata, secondo il mito, da Cadmo?","Tebe","Atene","Micene","Corinto"],
+    [3,"Come si chiama il serpente gigante che avvolge il mondo nella mitologia nordica?","Jörmungandr","Nidhogg","Fafnir","Ladon"],
+    [3,"In inglese «Wednesday» deriva dal nome di quale dio?","Odino","Thor","Tyr","Loki"],
+    [3,"Quale dio nordico perse la mano nelle fauci del lupo Fenrir?","Tyr","Thor","Heimdall","Bragi"],
+    [3,"Quale dio nordico, il più amato, fu ucciso da un dardo di vischio?","Baldr","Thor","Heimdall","Bragi"],
+    [2,"Quale animale rappresentava il dio egizio Khepri, il sole che sorge?","Lo scarabeo","L'ibis","Il gatto","Lo sciacallo"],
+    [2,"Quale uccello sacro rappresentava Thot, dio egizio della scrittura?","L'ibis","Il falco","L'oca","L'avvoltoio"],
+    [3,"Cosa porta in testa la dea egizia Maat, simbolo di verità e giustizia?","Una piuma","Un disco solare","Un cobra","Un fiore di loto"],
+    [2,"Chi ferì mortalmente Re Artù nell'ultima battaglia di Camlann?","Mordred","Lancillotto","Galvano","Merlino"],
+    [2,"Dove si trovava l'isola di Atlantide, secondo Platone?","Oltre le Colonne d'Ercole","Nel Mar Egeo","Vicino a Creta","Nel Mar Rosso"],
+    [3,"Quale mostro leggendario nasce da un uovo di gallo covato da un rospo e uccide con lo sguardo?","Il basilisco","La viverna","La chimera","Il grifone"],
+    [2,"Quale creatura del folklore irlandese annuncia con un lamento una morte vicina?","La banshee","Il leprecauno","Il kelpie","Il puca"],
+    [2,"Come si chiamava la madre di Romolo e Remo, sacerdotessa di Vesta?","Rea Silvia","Lavinia","Creusa","Ersilia"],
+    [3,"Quale re di Alba Longa fece gettare nel Tevere i gemelli Romolo e Remo?","Amulio","Numitore","Tarquinio","Evandro"],
+    [2,"Quale padre di Teseo si gettò in mare credendolo morto, dando il nome a un mare greco?","Egeo","Minosse","Cecrope","Laerte"],
+    [2,"In quale pianta si trasformò Dafne per sfuggire ad Apollo?","Alloro","Ulivo","Mirto","Cipresso"],
+    [2,"Quale dio greco inventò la lira con un guscio di tartaruga il giorno stesso della nascita?","Ermes","Apollo","Pan","Dioniso"],
+    [1,"Quale principessa troiana aveva il dono della profezia, ma nessuno le credeva?","Cassandra","Andromaca","Ecuba","Polissena"]
   ],
   fumetti: [
     [1,"Nei fumetti Disney, di chi sono nipoti Qui, Quo e Qua?","Paperino","Topolino","Pippo","Gastone"],
