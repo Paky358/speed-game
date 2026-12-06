@@ -50,6 +50,7 @@ la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che 
   (31 nuove su 69 nel 10% più basso): `massimi/correggi-p2.js <pN-massimi.cieca.txt> <pN-massimi.txt>` cambia quelli fuori da 4-25 volte la
   risposta con un rapporto preso a giro da quelli delle domande di prima, e dice dove cadono le risposte. Pezzo 2 (6 dic 2026 sera): 387 vere.
   Pezzo 3 (6 dic 2026 sera): 428 vere (scienza e meteo, record buffi di cibo e di persone, spettacolo e Italia).
+  Pezzo 4 (6 dic 2026 sera): 460 vere (giochi e arte, storia, scienza e corpo).
 
 ## Online
 Host-autoritativo dal modello: `riprende` e `riserva` (la stima e le fiche già date restano: a chi rientra le rimanda `mia`), chi arriva tardi

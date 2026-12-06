@@ -857,4 +857,68 @@ window.SG_STIMA_DOMANDE = [
   // http://www.guinnessworldrecords.com/world-records/most-t-shirts-worn-at-once · https://www.upi.com/Ontario-man-puts-on-260-shirts-for-Guinness-World-Record/8391550764295/
   { id: "1wqrjq2", c: "record", d: "Quanti bastoncini cinesi (chopsticks) è riuscito a infilare nella barba l'americano Joel Strasser nel record del 2019?", r: 520, m: 2000, u: "bastoncini", x: "Ha anche un record con 3.500 stuzzicadenti nella barba." },
   // http://www.guinnessworldrecords.com/news/2025/12/all-the-wild-things-one-man-has-put-in-his-beard-to-break-world-records · https://www.denofgeek.com/?p=1014513
+  { id: "1g30e56", c: "scienza", d: "Quante gocce di pece sono cadute, dal 1927 al 2014, nel più lungo esperimento di laboratorio del mondo, in Australia?", r: 9, m: 100, u: "gocce", x: "Ne sta già formando una decima, dal 2014." },
+  // https://en.wikipedia.org/wiki/Pitch_drop_experiment · https://smp.uq.edu.au/content/pitch-drop-experiment
+  { id: "1abvxuk", c: "spazio", d: "A quanti anni luce da noi si trova, circa, la galassia di Andromeda, la più vicina delle grandi?", r: 2500000, m: 25000000, u: "anni luce", x: "Ha circa mille miliardi di stelle." },
+  // https://en.wikipedia.org/wiki/Andromeda_Galaxy · https://science.nasa.gov/universe/galaxies/andromeda/
+  { id: "uk8f07", c: "scienza", d: "Quanti prototipi costruì James Dyson in cinque anni prima di arrivare al suo primo aspirapolvere senza sacco?", r: 5127, m: 50000, u: "prototipi", x: "Il primo modello, il G-Force, uscì nel 1983." },
+  // https://en.wikipedia.org/wiki/James_Dyson · https://en.ara.cat/business/more-than-5-000-prototypes-the-price-dyson-paid-to-create-the-bagless-vacuum-cleaner_1_5595613.html
+  { id: "1cxqdb7", c: "scienza", d: "Quante cifre di pi greco ha recitato a memoria, bendato, Rajveer Meena nel 2015, record Guinness?", r: 70000, m: 500000, u: "cifre", x: "Per recitarle ci mise 9 ore e 27 minuti." },
+  // http://www.guinnessworldrecords.com/world-records/most-pi-places-memorised · https://en.wikipedia.org/wiki/Piphilology
+  { id: "8sh5za", c: "spazio", d: "Quanti giorni di fila restò nello spazio, sulla stazione Mir, Valeri Polyakov nel 1994-95, il record di sempre?", r: 437, m: 2500, u: "giorni", x: "Restò a bordo oltre 14 mesi, dall'8 gennaio 1994 al 22 marzo 1995." },
+  // https://en.wikipedia.org/wiki/Valeri_Polyakov · https://www.esa.int/ESA_Multimedia/Images/2020/02/ESA_human_spaceflight_statistics
+  { id: "12568p1", c: "spazio", d: "Quanti chili di rocce, sabbia e polvere lunari portarono sulla Terra, in tutto, le missioni Apollo?", r: 382, m: 2500, u: "chili", x: "Sono circa 2.200 campioni, presi in sei posti diversi della Luna." },
+  // https://en.wikipedia.org/wiki/Apollo_program · https://curator.jsc.nasa.gov/lunar/
+  { id: "3qepf1", c: "corpo", d: "Quanti bicchieri ha tenuto in equilibrio su un bastoncino tenuto in bocca David Rush nel 2021, record Guinness?", r: 19, m: 75, u: "bicchieri", x: "Dovevano restare in piedi per più di 10 secondi." },
+  // https://www.guinnessworldrecords.com/world-records/529541-most-glasses-balanced-on-a-stick-held-in-the-mouth · https://www.upi.com/Odd_News/2021/08/02/Guinness-World-Records-David-Rush-most-glasses-balanced-wooden-stick-mouth/8831627922824/
+  { id: "1pncavy", c: "spettacolo", d: "Quante case di plastica ci sono nella scatola di Monopoly? Se finiscono, nessuno può più costruire.", r: 32, m: 250, u: "case", x: "Ci sono anche 12 alberghi." },
+  // https://en.wikipedia.org/wiki/Monopoly_(game) · https://instructions.hasbro.com/en-us/instruction/monopoly-board-game-classic-game-with-storage-tray-and-larger-tokens-family-games-8
+  { id: "1fxfhbo", c: "spettacolo", d: "Quanti puntini, compresi i quattro grandi, deve mangiare Pac-Man per ripulire un labirinto?", r: 244, m: 2500, u: "puntini", x: "I puntini piccoli valgono 10 punti l'uno, i quattro grandi 50 ciascuno." },
+  // https://www.gamedeveloper.com/design/the-pac-man-dossier · https://perfectpacman.com/?p=19
+  { id: "wzdsg5", c: "spettacolo", d: "In quanti modi si possono scegliere 5 carte da un mazzo francese da 52, come a poker?", r: 2598960, m: 30000000, u: "mani", x: "Se non contano i semi, le mani davvero diverse per il poker sono solo 7.462." },
+  // https://en.wikipedia.org/wiki/Poker_probability · https://mathworld.wolfram.com/Poker.html
+  { id: "1dli2fx", c: "spettacolo", d: "Quante posizioni diverse possono comparire sulla scacchiera dopo che bianco e nero hanno mosso una volta a testa?", r: 400, m: 7500, u: "posizioni", x: "Il bianco ha 20 prime mosse possibili e il nero ha 20 risposte a ognuna." },
+  // https://en.wikipedia.org/wiki/Shannon_number · https://www.chessprogramming.org/Perft_Results
+  { id: "1v7zcpr", c: "spettacolo", d: "Quante cifre devono essere già scritte, come minimo, in una griglia di Sudoku perché abbia una sola soluzione?", r: 17, m: 50, u: "cifre", x: "Nel 2012 un matematico dell'University College Dublin mostrò che con 16 non si può: servirono 700 milioni di ore di calcolo." },
+  // https://en.wikipedia.org/wiki/Mathematics_of_Sudoku · https://www.scientificamerican.com/article/mathematician-claims-breakthrough/
+  { id: "tggetm", c: "arte", d: "Quante volte, di fila, il tamburo suona lo stesso identico ritmo nel «Boléro» di Ravel?", r: 169, m: 1000, u: "volte", x: "Il pezzo dura circa un quarto d'ora e cresce piano piano, senza mai cambiare ritmo." },
+  // https://en.wikipedia.org/wiki/Bol%C3%A9ro · https://www.tucsonsymphony.org/program-notes/ravel/bolero/
+  { id: "1xu6e25", c: "spettacolo", d: "Quante mosse, al massimo, bastano per rimettere in ordine un cubo di Rubik, da qualunque disordine parta?", r: 20, m: 1000, u: "mosse", x: "Il risultato è del 2010 e si è trovato con molti computer: per anni nessuno lo sapeva." },
+  // https://en.wikipedia.org/wiki/Optimal_solutions_for_the_Rubik%27s_Cube · https://www.cube20.org/
+  { id: "1tgmutl", c: "arte", d: "Quante donne conquistate da Don Giovanni elenca Leporello nell'aria del catalogo, nell'opera di Mozart?", r: 2065, m: 75000, u: "donne", x: "Solo in Spagna ne conta 1.003." },
+  // https://en.wikipedia.org/wiki/Don_Giovanni · https://interlude.hk/little-list-don-giovanni-great-lover/
+  { id: "1kfwgk5", c: "arte", d: "Quanti «Do» acuti pieni cantò Pavarotti in una sola aria della «Figlia del reggimento»?", r: 9, m: 400, u: "Do acuti", x: "Dopo la serata al Metropolitan di New York nel 1972 lo chiamarono «il re dei Do»." },
+  // https://en.wikipedia.org/wiki/Luciano_Pavarotti · https://www.classicfm.com/artists/luciano-pavarotti/pictures/pavarottis-greatest-moments-gallery-highlights/high-cs/
+  { id: "1swxoqa", c: "arte", d: "Quante scatole di cose varie, lettere, foto e oggetti di ogni giorno riempì Andy Warhol per le sue «Time Capsules»?", r: 610, m: 5000, u: "scatole", x: "Le riempì dal 1974 al 1987: oggi le conserva il museo Andy Warhol di Pittsburgh." },
+  // https://en.wikipedia.org/wiki/Andy_Warhol · https://warhol.org/?p=270
+  { id: "capcsr", c: "arte", d: "Quanti quadri dipinse Picasso nel 1957, tra agosto e dicembre, su «Las Meninas» di Velázquez e dintorni?", r: 58, m: 400, u: "quadri", x: "Picasso li regalò al museo di Barcellona nel 1968, per tenerli sempre tutti insieme." },
+  // https://en.wikipedia.org/wiki/Las_Meninas · https://museupicassobcn.cat/en/whats-on/news/why-and-how-new-presentation-las-meninas
+  { id: "dp9r32", c: "arte", d: "Quante versioni dell'«Urlo» dipinse e disegnò Edvard Munch, tra quadri e pastelli (senza contare le stampe)?", r: 4, m: 50, u: "versioni", x: "Due versioni sono al museo Munch di Oslo, una al museo nazionale e una è di un privato." },
+  // https://en.wikipedia.org/wiki/The_Scream · https://munch.no/en/The-Scream/
+  { id: "9zemjj", c: "arte", d: "Quante volte Elvis Presley rifece la canzone «Hound Dog» in studio nel 1956, finché non fu contento?", r: 31, m: 200, u: "registrazioni", x: "Alla fine scelse la numero 28 e disse: «Questa è quella giusta»." },
+  // https://en.wikipedia.org/wiki/Hound_Dog_(song) · https://elvispresleymusic.com.au/pictures/1956-july-2.html
+  { id: "1v0q44u", c: "arte", d: "Quante sedute di posa, secondo il suo amico mercante Vollard, pretese Cézanne per fargli il ritratto del 1899?", r: 115, m: 400, u: "sedute", x: "Il ritratto restò incompiuto: sulla mano si vedono ancora due piccoli pezzi di tela nuda." },
+  // https://en.wikipedia.org/wiki/Portrait_of_Ambroise_Vollard_(C%C3%A9zanne) · https://nationalartsprogram.org/node/22522
+  { id: "d96g1x", c: "storia", d: "Quanti marinai tornarono in Spagna a bordo della Victoria, l'unica nave a finire il primo giro del mondo di Magellano?", r: 18, m: 150, u: "marinai", x: "A bordo c'era anche il cronista Pigafetta, che raccontò il viaggio." },
+  // https://en.wikipedia.org/wiki/Magellan%E2%80%93Elcano_circumnavigation · https://www.nationalgeographic.com/history/history-magazine/article/240-men-started-magellan-voyage-around-world-only-18-finished-it
+  { id: "7lfe0u", c: "storia", d: "Quanti brevetti, in tutto il mondo, aveva ottenuto Alfred Nobel, l'inventore della dinamite, quando morì?", r: 355, m: 10000, u: "brevetti", x: "Con i suoi soldi nacquero i premi Nobel, che portano il suo nome." },
+  // https://en.wikipedia.org/wiki/Alfred_Nobel · https://lex.dk/Alfred_Nobel
+  { id: "wqcrnb", c: "storia", d: "Quanti anni, circa, è durata la Repubblica di Venezia, la «Serenissima», dalla nascita tradizionale alla fine?", r: 1100, m: 3000, u: "anni", x: "Finì nel 1797: l'ultimo doge, Ludovico Manin, lasciò il posto dopo l'arrivo di Napoleone." },
+  // https://en.wikipedia.org/wiki/Doge_of_Venice · https://www.reidsitaly.com/destinations/veneto/venice/sights/doge.html
+  { id: "1rwv4de", c: "storia", d: "Quanti figli ebbe in tutto la regina Vittoria con il principe Alberto?", r: 9, m: 100, u: "figli", x: "I suoi figli si sposarono in famiglie reali e nobili di tutta Europa." },
+  // https://en.wikipedia.org/wiki/Queen_Victoria · https://www.royal.uk/queen-victoria
+  { id: "pxm3lr", c: "storia", d: "Quanti corgi, come minimo, ha avuto in vita la regina Elisabetta II, dal 1952 fino alla morte?", r: 30, m: 150, u: "corgi", x: "Il primo, Susan, le fu regalato per i suoi 18 anni, nel 1944." },
+  // https://en.wikipedia.org/wiki/Royal_corgis · https://www.countryfile.com/people/royals/queen-elizabeth-and-corgis-gallery
+  { id: "1yc54kk", c: "storia", d: "Quanti anni compiuti aveva Luigi XIV di Francia, il «Re Sole», quando diventò re alla morte di suo padre?", r: 4, m: 200, u: "anni", x: "Fu dichiarato maggiorenne solo nel 1651, quando di anni ne aveva 13." },
+  // https://en.wikipedia.org/wiki/Louis_XIV · https://www.chateauversailles.fr/decouvrir/histoire/grands-personnages/louis-xiv
+  { id: "e5vx16", c: "storia", d: "Quanti elefanti sfilarono sul ponte di Brooklyn nel 1884, con il circo di Barnum?", r: 21, m: 1000, u: "elefanti", x: "Barnum voleva dimostrare che il ponte, aperto l'anno prima, era solido." },
+  // https://en.wikipedia.org/wiki/Brooklyn_Bridge · https://laughingsquid.com/21-elephants-tested-brooklyn-bridge/
+  { id: "axcyqz", c: "storia", d: "Per quanti anni, in origine, la Torre Eiffel doveva restare in piedi prima di essere smontata?", r: 20, m: 400, u: "anni", x: "Si salvò perché serviva per la radiotelegrafia: diventò troppo utile." },
+  // https://en.wikipedia.org/wiki/Eiffel_Tower · https://artsandculture.google.com/story/8-things-you-never-knew-about-the-eiffel-tower/1wUh9aeRGfNFJQ
+  { id: "1b0uy6d", c: "storia", d: "Quanti anni ci vollero per scolpire i quattro grandi volti sul Monte Rushmore, nel Sud Dakota?", r: 14, m: 100, u: "anni", x: "Ci lavorarono quasi 400 persone, uomini e donne." },
+  // https://en.wikipedia.org/wiki/Mount_Rushmore · https://www.nps.gov/moru/learn/historyculture/the-workers.htm
+  { id: "h6zx15", c: "storia", d: "Quanti corvi, secondo la tradizione, devono sempre vivere alla Torre di Londra perché il regno non cada?", r: 6, m: 40, u: "corvi", x: "Di solito ne tengono qualcuno in più, di riserva." },
+  // https://en.wikipedia.org/wiki/Ravens_of_the_Tower_of_London · https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Tower-Ravens/
+  { id: "1mdjcx9", c: "storia", d: "Quanti bicchieri di Coca-Cola si vendevano in media al giorno nel primo anno, il 1886?", r: 9, m: 500, u: "bicchieri", x: "All'inizio un bicchiere costava cinque centesimi di dollaro." },
+  // https://www.coca-colacompany.com/about-us/history/the-birth-of-a-refreshing-idea · https://www.ebsco.com/research-starters/history/pemberton-introduces-coca-cola
 ];
