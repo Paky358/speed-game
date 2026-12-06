@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 530,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: il tavolo nuovo",
+    descrizione: [
+      "🟣 Si gioca sul panno viola del Biliardo, visto dall'alto e a tutto schermo: niente più stanza in prospettiva.",
+      "🃏 Le carte in tavola stanno in una fila al centro, né giganti né piccole; ogni carta resta dove arriva finché qualcuno non la prende.",
+      "✋ La tua mano in basso, appena a ventaglio. Nello Scopone le dieci carte stanno su una fila sola e ognuna ha il suo numerino colorato nell'angolo: si legge anche quando si coprono, e quella che tocchi sale davanti.",
+      "👥 In alto chi gioca contro (o il compagno), a coppie gli avversari ai lati: il gettone, il nome e le carte coperte che spuntano per far vedere quante ne restano. Nello Scopone sotto c'è anche l'ultima carta che ha giocato.",
+      "🧹 Le prese sono mazzetti piccoli sul bordo, le tue in basso a sinistra e quelle degli altri a destra, col numero delle carte, le scope e il settebello. Sopra la mano «Mazzo 30».",
+      "📏 I nomi nel punteggio in alto non si tagliano più a metà."
+    ]
+  },
+  {
     v: 529,
     data: "5 dicembre 2026",
     titolo: "Tutti d'Accordo: le torri del gregge",
