@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 542,
+    data: "6 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: 219 domande nuove",
+    descrizione: [
+      "🎯 Le domande vere sono più del doppio: 522, tutte controllate su due fonti diverse.",
+      "🐙 Tante curiosità che fanno dire «davvero?!»: il polpo che veglia le uova per più di quattro anni, quanto pesa una nuvola, i cani che hanno fatto Marley, le palline da golf colpite sulla Luna.",
+      "🧠 Più domande sul corpo, sugli animali, sulla scienza e sulla storia, e meno sullo sport."
+    ]
+  },
+  {
     v: 541,
     data: "6 dicembre 2026",
     titolo: "🎱 Il Biliardo è arrivato",
