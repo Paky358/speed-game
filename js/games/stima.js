@@ -11,7 +11,10 @@
   "use strict";
 
   var ID = "stima";
-  var MIN = 3, MAX = 10;
+  var MIN = 2, MAX = 10;
+  // (6 dic 2026) si gioca da 2. I trofei restano da 3 in su; le domande su di noi pure: in 2 la media è sempre a metà strada tra
+  // le due stime, quindi sarebbero SEMPRE pari (al loro posto una domanda vera, `unaVera`)
+  var MIN_TROFEI = 3, MIN_GRUPPO = 3;
   var RESPIRO = 5;                     // i secondi di respiro quando la partita riprende (gli amici intanto rientrano)
   var RITARDATARI = "turno";           // chi arriva a partita cominciata entra alla domanda dopo, con 0 punti
   // i tempi (online)
@@ -194,7 +197,9 @@
     if (!ids.length) return { k: "g", media: null, ord: [], punti: {}, doppia: !!doppia };
     var media = ids.reduce(function (a, id) { return a + stime[id]; }, 0) / ids.length, k = doppia ? 2 : 1, punti = {};
     var ord = ids.map(function (id) { return { id: id, v: stime[id], d: Math.abs(stime[id] - media) }; }).sort(function (a, b) { return a.d - b.d; });
-    ord.forEach(function (o) { o.pos = 1 + ord.filter(function (x) { return x.d < o.d - 1e-9; }).length; o.pt = (P_GRUPPO[o.pos - 1] || 0) * k; if (o.pt) punti[o.id] = o.pt; });
+    // in 2 il secondo prende 0 (come in Indovina il prezzo): conta chi gioca la domanda (presente, o che ha dato il numero)
+    var quanti = players.filter(function (p) { return !p.via || stime[p.id] != null; }).length, tab = quanti < 3 ? P_GRUPPO.slice(0, 1) : P_GRUPPO;
+    ord.forEach(function (o) { o.pos = 1 + ord.filter(function (x) { return x.d < o.d - 1e-9; }).length; o.pt = (tab[o.pos - 1] || 0) * k; if (o.pt) punti[o.id] = o.pt; });
     return { k: "g", media: Math.round(media * 10) / 10, ord: ord, punti: punti, doppia: !!doppia };
   }
 
@@ -236,6 +241,16 @@
     }
     function ferma() { if (H.to) { clearTimeout(H.to); H.to = null; } }
     function dom() { return trova(H.lista[H.qi]); }
+    // una domanda vera che non c'è già nella partita (prima quelle mai uscite su questo telefono), segnata come uscita
+    function unaVera() {
+      var gia = H.lista.map(function (x) { return x && x.k === "v" ? x.id : null; }), mem = leggiMem();
+      var V = vere().filter(function (d) { return gia.indexOf(d.id) < 0; }), nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0; });
+      var l = nuove.length ? nuove : V, d = l[Math.floor(Math.random() * l.length)];
+      if (!d) return null;
+      mem.v = mem.v.filter(function (id) { return id !== d.id; }).concat(d.id);
+      try { localStorage.setItem(MEM, JSON.stringify(mem)); } catch (e) {}
+      return { k: "v", id: d.id };
+    }
 
     t.onRegole = function (im) { if (H.fase !== "lobby") return; H.n = +im.domande || 7; H.gruppo = im.gruppo !== false; bd(); };
 
@@ -344,11 +359,13 @@
       H.stat = {}; H.statFine = null; H.pid = (H.codice || "loc") + "|" + H.partita + "|" + Date.now();
       if (+window.__stimaDomande) H.n = +window.__stimaDomande;   // (solo le prove: quante domande)
       H.players.forEach(function (p) { p.punti = 0; });
-      H.lista = scegliDomande(H.n, H.gruppo); H.n = H.lista.length;
+      H.lista = scegliDomande(H.n, H.gruppo && presenti().length >= MIN_GRUPPO); H.n = H.lista.length;
       iniziaDomanda();
     }
     function iniziaDomanda() {
       entrano();
+      // in meno di 3 una domanda su di noi sarebbe sempre pari: al suo posto una domanda vera (anche se uno è uscito a metà partita)
+      if (H.lista[H.qi] && H.lista[H.qi].k === "g" && presenti().length < MIN_GRUPPO) { var nv = unaVera(); if (nv) H.lista[H.qi] = nv; }
       H.passo = "stima"; H.stime = {}; H.fattiS = []; H.fiche = {}; H.fattiF = []; H.linea = null; H.esito = null;
       H.scad = LOC ? 0 : Date.now() + T_STIMA * 1000;
       if (LOC) passaA(primoSenza(H.fattiS));
@@ -375,7 +392,8 @@
       var q = dom();
       if (q.k === "g") return rivela();
       H.linea = lineaDa(H.stime, H.players);
-      if (!H.linea.length) return rivela();
+      // con una stima sola in fila (tutti lo stesso numero, o uno solo l'ha dato) non c'è niente da scegliere: si va dritti al numero vero
+      if (H.linea.length < 2) return rivela();
       H.passo = "fiche"; H.fiche = {}; H.fattiF = [];
       H.scad = LOC ? 0 : Date.now() + T_FICHE * 1000;
       if (LOC) passaA(primoSenza(H.fattiF));
@@ -435,7 +453,7 @@
     }
     // a fine partita: i numeri di ognuno (solo se si è giocato in almeno 3: da soli o in due i trofei non valgono)
     function statDellaFine() {
-      if (H.players.length < MIN) return null;
+      if (H.players.length < MIN_TROFEI) return null;
       var out = {};
       H.classifica.forEach(function (c) { var s = H.stat && H.stat[c.id] || {}; out[c.id] = { centri: s.centri || 0, ficheGiuste: s.ficheGiuste || 0, primiGruppo: s.primiGruppo || 0, vittorie: c.pos === 1 ? 1 : 0 }; });
       return out;
@@ -1356,7 +1374,7 @@
     descrizione: "Quanti gradini ha il Torrazzo di Cremona? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova anche da solo: sullo stesso telefono (minDi del core) e online (MINIMO)
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: ognuno dà il suo numero di nascosto", amici: true, min: 3 }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: ognuno dà il suo numero di nascosto", amici: true, min: 2 }],
     postiOnline: 10,
     ritardatari: RITARDATARI,
     riprende: true,
@@ -1367,7 +1385,7 @@
       "A ogni domanda c'è un <b>numero</b> da indovinare. Ognuno dà il suo <b>in segreto</b>: <b>riempi la colonna</b> col dito (va da 1 a un numero assurdo per quella domanda); fermati un attimo per la <b>precisione</b>, e con ‹ › sistemi l'ultima cifra.",
       "Poi le stime si mettono <b>in fila</b> e ognuno punta <b>2 fiche</b> su quella che secondo lui va più vicino (anche la sua). Le stime ai lati pagano di più: <b>×3</b> e <b>×4</b>.",
       "Il numero vero <b>sale</b> tra le stime: la più vicina prende <b>+300</b>, e chi ci va entro l'1% fa <b>🎯 Centro! +200</b>. Ogni fiche giusta vale <b>100 × la quota</b>.",
-      "<b>Domande su di noi</b>: «Che percentuale di noi…?». Vince chi va più vicino alla <b>media</b> di tutti: +300, +150, +50.",
+      "<b>Domande su di noi</b>: «Che percentuale di noi…?». Vince chi va più vicino alla <b>media</b> di tutti: +300, +150, +50. In due non ci sono: sareste sempre pari.",
       "L'<b>ultima domanda vale doppio</b>."
     ],
     impostazioni: function (box, dove, aiuti) {
@@ -1382,7 +1400,7 @@
         g.appendChild(b);
       });
       box.appendChild(g);
-      box.appendChild(el("div", { class: "etichetta", text: "Domande su di noi" }));
+      box.appendChild(el("div", { class: "etichetta", text: "Domande su di noi (da 3 giocatori)" }));
       var g2 = el("div", { class: "modo-griglia", style: "grid-template-columns:repeat(2,1fr)" });
       [[true, "👥 Sì, mescolate"], [false, "🚫 Solo domande vere"]].forEach(function (o) {
         var b = el("button", { class: "modo-chip" + (o[0] ? " attiva" : ""), style: "justify-content:center", onclick: function () {

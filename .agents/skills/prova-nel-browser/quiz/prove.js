@@ -29,7 +29,11 @@
 //          solo per il primo e solo in almeno 3), uguali a quelli contati da chi tiene la partita; Dina niente; Giulia ricarica sulla
 //          classifica e non salva di nuovo. (Nella prova da solo, quiz-b3, niente trofei.)
 // quiz-b7 ⚡ (5 dic 2026 sera) il 500 che scende e la schermata dei poteri (sotto, accanto alla prova).
-// quiz-b8 📐 (5 dic 2026 sera) tutti e 7 i malus SOLO dentro i riquadri delle risposte (sotto, accanto alla prova).
+// quiz-b8 📐 (5 dic 2026 sera) tutti e 6 i malus SOLO dentro i riquadri delle risposte (sotto, accanto alla prova).
+// quiz-b9 ✍️ (5 dic 2026 sera) la domanda che si scrive e le risposte che escono insieme (sotto, accanto alla prova).
+// quiz-b10 👀 (6 dic 2026) a ogni categoria tutti vedono le scelte di tutti, chi tiene la partita compreso (sotto, accanto alla prova).
+// quiz-b11 👀 (6 dic 2026) la rivelazione a passi: prima le sbagliate una alla volta, poi la giusta, poi i punti, uguale su tutti (NON con --veloce).
+// quiz-b12 👀 (6 dic 2026) chi tiene la partita va via un attimo, un amico la prende, lui torna da giocatore: tutti vedono ancora le sue scelte.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
 //    partita: le prove li tirano lì (X.tira: il potere, poi la persona) e X.gioca tocca «Non tiro» per chi non ha un compito (opz.poteri
 //    per fare qualcosa in quella schermata). Al risultato e all'annuncio non si tira più.
@@ -39,7 +43,7 @@
   var ID = "quiz", NOME = "Il Quiz";
   var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
   // i tempi della prova (il gioco vero: 8 s per votare, 500 fermo per 4 s e poi giù in 12 s…)
-  var TEMPI = { voto: 4000, tutti: 300, luce: 900, vince: 500, arg: 2600, arg1: 900, fermo: 4000, scende: 8000, fermoF: 2000, scendeF: 4000, grazia: 700, ris: 3500, ris3: 900, fumo: 1200, poteri: 9000, poteriTutti: 300 };
+  var TEMPI = { voto: 4000, tutti: 300, luce: 900, vince: 500, arg: 2600, arg1: 900, fermo: 4000, scende: 8000, fermoF: 2000, scendeF: 4000, grazia: 700, ris: 3500, ris3: 900, fumo: 1200, poteri: 9000, poteriTutti: 300, scrivi: 4, rivVia: 200, rivPasso: 250, rivPausa: 150, rivPunti: 150 };   // (✍️ la domanda si scrive in fretta: 4 ms a lettera; la b9 la prova vera)
   var X = W["PROVE_" + ID] = {};
   function F(n) { return W.finestra(n); }
   function chi(C, nome) { return (vm(C).players || []).filter(function (p) { return p.nome === nome || (nome === "Paky" && p.nome === "IL PAPPONE"); })[0] || null; }
@@ -89,7 +93,8 @@
     return null;
   };
   // ⚡ mandare un potere col dito, nella schermata dei poteri: il potere, poi la persona (bersaglio = il nome scritto sotto il gettone)
-  var NOMI_M = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", specchio: "Specchio", fretta: "Fretta" };
+  var NOMI_M = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta" };   // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera)
+  var BOMBE = 5;   // 💣 quante bombe (5 dic 2026 sera: 5, prima 3)
   function potDi(w) { return w && w.document.querySelector(".quiz-vpot.on"); }
   function testoPot(w) { var p = potDi(w); return p ? p.textContent.replace(/\s+/g, " ") : "(niente schermata dei poteri: «" + T(w).slice(0, 100) + "»)"; }
   X.tira = async function (w, tipo, bersaglio) {
@@ -147,7 +152,7 @@
     var usati = {};
     for (var i = 0; i < cc.length; i++) {
       var r = cc[i].getBoundingClientRect(), j = rs.findIndex(function (b) { var rb = b.getBoundingClientRect(); return Math.abs(rb.left - r.left) < 2.5 && Math.abs(rb.top - r.top) < 2.5 && Math.abs(rb.width - r.width) < 2.5 && Math.abs(rb.height - r.height) < 2.5; });
-      if (j < 0) return "una chiazza non sta sopra un riquadro (" + Math.round(r.top) + "," + Math.round(r.height) + ")";
+      if (j < 0) return "una chiazza non sta sopra un riquadro (" + Math.round(r.top) + "," + Math.round(r.height) + "; i riquadri " + rs.map(function (x) { var q = x.getBoundingClientRect(); return Math.round(q.top) + "," + Math.round(q.height) + (x.getAnimations && x.getAnimations().length ? "↕" : ""); }).join(" ") + "; " + box.className + ")";
       if (usati[j]) return "due chiazze sullo stesso riquadro"; usati[j] = 1;
       var cv = cc[i].querySelector("canvas"), x = cv.getContext("2d"), W2 = cv.width, H2 = cv.height, sx = W2 / parseFloat(cv.style.width), sy = H2 / parseFloat(cv.style.height), F = -parseFloat(cv.style.left) * sx, Fy = -parseFloat(cv.style.top) * sy;
       var bh = r.height * sy, bw = r.width * sx;
@@ -168,6 +173,7 @@
   // una risposta col dito (si toglie quello che c'è sopra); torna true quando il tocco sulla risposta è partito
   X.rispondi = function (w, i) {
     var box = w.document.querySelector(".quiz-vdom.on"); if (!box) return false;
+    if (box.classList.contains("scrive")) return false;   // (✍️ la domanda si sta ancora scrivendo: le risposte non ci sono)
     var risp = box.querySelector(".quiz-risp"); if (!risp || risp.classList.contains("chiuse")) return false;
     if (box.querySelector(".quiz-fumo:not(.via)")) return false;
     X.strofina(w);
@@ -228,8 +234,8 @@
   // 🟢💣🧊 i tre malus insieme sul telefono di Luca: nessun tocco finisce su una risposta per sbaglio, e si risponde in tempo
   X.treMalus = async function (C, L, g, idL, nomi) {
     var d = L.document, box = d.querySelector(".quiz-vdom.on"), t0 = Date.now();
-    if (!await W.aspetta(function () { return box.querySelector(".quiz-melma") && box.querySelectorAll(".quiz-bomba").length === 3 && box.querySelector(".quiz-ghiaccio"); }, 3000))
-      return no("Luca non ha melma, 3 bombe e ghiaccio («" + box.className + "»)");
+    if (!await W.aspetta(function () { return box.querySelector(".quiz-melma") && box.querySelectorAll(".quiz-bomba").length === BOMBE && box.querySelector(".quiz-ghiaccio"); }, 3000))
+      return no("Luca non ha melma, " + BOMBE + " bombe e ghiaccio («" + box.className + "»)");
     var tc = (box.querySelector(".quiz-colpi") || {}).textContent || "";
     nomi.forEach(function (s) { if (tc.indexOf(s) < 0) no("Luca non legge «" + s + "» («" + tc + "»)"); });
     // la melma (dal 5 dic 2026): una chiazza per risposta, la domanda si legge (le bombe possono passarci sopra: si guarda quando c'è posto)
@@ -346,7 +352,7 @@
           var eL = await X.tira(F("Luca"), "tarlo", "Giulia"); if (eL) no("Luca non manda il tarlo a Giulia: " + eL);
         }
         if (v.giro === 1 && v.ndP === 3) {   // stessa categoria: Paky ha già colpito Luca → spento col perché, «‹ Indietro»
-          tiene(C).__quizMani(idP, ["giostra"]); tiene(C).__quizMani(idG, ["specchio"]);
+          tiene(C).__quizMani(idP, ["giostra"]); tiene(C).__quizMani(idG, ["tarlo"]);
           giaColpito = await X.tira(P, "giostra", "Luca");
           if (!/^spento/.test(giaColpito) || !/Già colpito/.test(giaColpito) || !/alla prossima categoria/.test(giaColpito)) no("Paky può colpire Luca due volte nella stessa categoria («" + giaColpito + "»)");
           var ind = P.document.querySelector(".quiz-vpot.on .quiz-pindietro"); if (ind) ind.click(); else no("Paky non ha «‹ Indietro»");
@@ -354,7 +360,7 @@
           if (vis(P, ".quiz-vpot.on .quiz-ptok") || !vis(P, ".quiz-vpot.on .quiz-pcarta")) no("«‹ Indietro» non torna ai poteri di Paky");
           // anche una mossa diretta (dal telefono di Giulia, che ha già colpito Luca con le bombe) non passa
           var prima0 = H(C).colpi.length;
-          tiene(C).__quizMossa(idG, { a: "tira", m: "specchio", chi: idL });
+          tiene(C).__quizMossa(idG, { a: "tira", m: "tarlo", chi: idL });
           if (H(C).colpi.length !== prima0) no("Giulia colpisce Luca due volte nella stessa categoria con una mossa diretta");
           var e3 = await X.tira(P, "giostra", "Giulia"); if (e3) no("Paky non manda la giostra a Giulia: " + e3);
         }
@@ -379,14 +385,17 @@
         if (v.nq === 2) {
           var miei = (v.colpi || []).filter(function (c) { return c.a === idL; });
           if (miei.length !== 3) return no("alla domanda 2 Luca ha " + miei.length + " malus, non 3");
+          // (✍️ i poteri sui punteggi si vedono quando escono le risposte)
+          await W.aspetta(function () { return ["Paky", "Giulia", "Dina"].every(function (n) { var b = F(n).document.querySelector(".quiz-vdom.on"); return b && !b.classList.contains("scrive"); }); }, 4000);
+          if (!await W.aspetta(function () { X.rispondi(P, g); return risposto(C, chi(C, "Paky").id); }, 3000)) no("Paky non riesce a rispondere");   // (prima delle risposte uscite il giro qui sopra non ha potuto)
           ["Paky", "Giulia", "Dina"].forEach(function (n) { var w = F(n), c = [].find.call(w.document.querySelectorAll(".quiz-chip"), function (x) { return /Luca/.test(x.textContent); }); if (!c || c.querySelectorAll(".mal img,.mal .quiz-emo").length !== 3) no(n + " non vede i 3 malus sulla targhetta di Luca"); });
           if (D.document.querySelector(".quiz-melma,.quiz-bomba,.quiz-ghiaccio")) no("Dina che guarda ha i malus di Luca sullo schermo");
           // 👀 Dina che guarda: chi ha tirato a chi (i 3 su Luca e il tarlo di Luca a Giulia), breve (chi gioca no)
-          var avD = await W.aspetta(function () { var s = D.document.querySelector(".quiz-avviso span.tiri"); return s && s.querySelectorAll(".quiz-tiro").length === 4 ? s : null; }, 2500);
-          if (!avD) no("Dina che guarda non vede chi ha tirato i malus («" + ((D.document.querySelector(".quiz-avviso") || {}).textContent || "") + "»)");
+          var avD = await W.aspetta(function () { var s = D.document.querySelector(".quiz-vdom.on .quiz-colpi.guarda.on"); return s && s.offsetParent && s.querySelectorAll(".quiz-colpo").length === 4 ? s : null; }, 2500);
+          if (!avD) no("Dina che guarda non vede chi ha tirato i malus nella riga dei poteri («" + ((D.document.querySelector(".quiz-vdom.on .quiz-colpi") || {}).textContent || "") + "»)");
           else { tiriDina = avD.textContent; if (!/IL PAPPONE → Luca/.test(tiriDina) || !/Giulia → Luca/.test(tiriDina) || !/Marco → Luca/.test(tiriDina) || !/Luca → Giulia/.test(tiriDina)) no("Dina legge male chi ha tirato a chi («" + tiriDina + "»)"); }
-          if (avD) { var t0 = avD.querySelector(".quiz-tiro"), cs = t0 && D.getComputedStyle(t0); if (!cs || cs.opacity !== "1" || cs.backgroundColor !== "rgba(0, 0, 0, 0)") no("le scritte di chi tira a chi non si vedono (opacità " + (cs && cs.opacity) + ")"); var hA = avD.getBoundingClientRect().height; if (hA > 110) no("il riquadro di chi tira a chi è alto " + Math.round(hA) + " px"); }
-          ["Paky", "Giulia", "Luca", "Marco"].forEach(function (n) { if (F(n).document.querySelector(".quiz-avviso span.tiri")) no(n + " che gioca vede la riga dei tiri di chi guarda"); });
+          if (avD) { var t0 = avD.querySelector(".quiz-colpo"), cs = t0 && D.getComputedStyle(t0), csR = D.getComputedStyle(avD); if (!cs || +cs.opacity < 0.99 || +csR.opacity < 0.99 || cs.visibility === "hidden" || csR.visibility === "hidden") no("le scritte di chi tira a chi non si vedono (opacità " + (cs && cs.opacity) + ", riga " + csR.opacity + ")"); var hA = avD.getBoundingClientRect().height; if (hA > 110) no("il riquadro di chi tira a chi è alto " + Math.round(hA) + " px"); }
+          ["Paky", "Giulia", "Luca", "Marco"].forEach(function (n) { if (F(n).document.querySelector(".quiz-colpi.guarda")) no(n + " che gioca vede la riga dei tiri di chi guarda"); });
           // la ✓ di chi ha già risposto: Paky sì, Luca (non ancora) no; chi gioca non ha la ✓; le risposte degli altri mai prima del tempo
           okDina = !!await W.aspetta(function () { return okVista(D, /IL PAPPONE/); }, 3000);
           if (!okDina) no("Dina non vede la ✓ di Paky, che ha già risposto");
@@ -403,7 +412,7 @@
         if (v.nq === 1) {
           if (v.ris.presi[idG] !== -500) no("Giulia ha sbagliato subito ma prende " + v.ris.presi[idG] + " (non −500)");
           if (v.ris.scelte[idL] != null || v.ris.presi[idL]) no("Luca non ha risposto ma ha " + v.ris.presi[idL]);
-          if (!await W.aspetta(function () { return /−500/.test((F("Giulia").document.querySelector(".quiz-esito") || {}).textContent || ""); }, 1500)) no("Giulia non legge «−500»");
+          if (!await W.aspetta(function () { return /−500/.test((F("Giulia").document.querySelector(".quiz-esito") || {}).textContent || ""); }, 4000)) no("Giulia non legge «−500»");
           if (vm(C).puo) no("al risultato della 1ª domanda si possono ancora mandare poteri (si mandano nella loro schermata)");
         }
         if (v.nq === 2) {
@@ -433,7 +442,7 @@
   } });
 
   COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": 🧪 Prova da solo di IL PAPPONE coi Bot, fino alla classifica", fai: async function () {
-    var TS = { voto: 3000, tutti: 300, luce: 800, vince: 400, arg: 2200, arg1: 700, fermo: 2500, scende: 5000, fermoF: 1500, scendeF: 2500, grazia: 500, ris: 3500, ris3: 700, fumo: 900, poteri: 4000, poteriTutti: 300 };
+    var TS = { scrivi: 30, voto: 3000, tutti: 300, luce: 800, vince: 400, arg: 2200, arg1: 700, fermo: 2500, scende: 5000, fermoF: 1500, scendeF: 2500, grazia: 500, ris: 3500, ris3: 700, fumo: 900, poteri: 4000, poteriTutti: 300, rivVia: 200, rivPasso: 300, rivPausa: 200, rivPunti: 200 };
     // Giulia (un profilo qualunque) dal link del gioco: niente «Prova da solo»
     var G = await W.apriTel("Giulia", { x: 370, hash: "gioco=" + ID });
     await W.dorme(1500);
@@ -455,7 +464,7 @@
     if (bots.some(function (b) { return /^Bot \d/.test(b.nome); })) no("i Bot non hanno i nomi del gruppo fisso (" + bots.map(function (b) { return b.nome; }).join(", ") + ")");
     if (h.giri !== 5) no("la prova non è di 5 categorie (15 domande): " + h.giri);
     var nomiB = bots.map(function (b) { return b.nome; }), idB = bots.map(function (b) { return b.id; });
-    var votiBot = 0, rispBot = 0, giusteBot = 0, sbagliateBot = 0, suDiMe = {}, mioTiro = "", vistoSuBot = false, nd = 0, viste = {}, melmaOk = 0;
+    var scrittiB = 0, votiBot = 0, rispBot = 0, giusteBot = 0, sbagliateBot = 0, suDiMe = {}, mioTiro = "", vistoSuBot = false, nd = 0, viste = {}, melmaOk = 0;
     var fino = Date.now() + 420000;
     while (Date.now() < fino) {
       h = w.__quizH();
@@ -472,6 +481,8 @@
           var em3 = ""; await W.aspetta(function () { em3 = X.controllaMelma(w); return !em3; }, 2500);
           if (em3) no("melma dei Bot su Paky: " + em3); else melmaOk++;
         }
+        // ✍️ i Bot rispondono solo dopo che sono uscite le risposte
+        if (Date.now() < h.esce) { scrittiB++; if (idB.some(function (id) { return h.risp[id]; })) no("un Bot ha risposto mentre la domanda si scriveva"); }
         if (!h.risp[IO]) X.rispondi(w, h.dom.g);
       }
       if (h.passo === "risultato" && h.ris && !viste["r" + h.nq]) {
@@ -519,7 +530,8 @@
     await W.dorme(300); W.clicca(w, /^Esci$/);
     if (!await W.aspetta(function () { return !w.document.querySelector(".quiz-scena"); }, 5000)) no("‹ non fa uscire dalla prova");
     errori();
-    return "Giulia non la vede · Paky contro " + nomiB.join(", ") + " · 15 domande · Bot: " + votiBot + " voti, " + giusteBot + " giuste e " + sbagliateBot + " sbagliate · su Paky " + JSON.stringify(suDiMe) + (melmaOk ? " (melma a chiazze vista " + melmaOk + " volte)" : "") + " · Paky tira " + mioTiro + " · classifica " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ") + " · niente XP · un'altra prova riparte";
+    if (scrittiB < 5) no("la domanda che si scrive vista solo " + scrittiB + " volte coi Bot");
+    return "Giulia non la vede · ✍️ i Bot aspettano le risposte (" + scrittiB + " sguardi mentre si scrive) · Paky contro " + nomiB.join(", ") + " · 15 domande · Bot: " + votiBot + " voti, " + giusteBot + " giuste e " + sbagliateBot + " sbagliate · su Paky " + JSON.stringify(suDiMe) + (melmaOk ? " (melma a chiazze vista " + melmaOk + " volte)" : "") + " · Paky tira " + mioTiro + " · classifica " + cl.map(function (r) { return r.nome + " " + r.punti; }).join(", ") + " · niente XP · un'altra prova riparte";
   } });
   function BOT_VISTI_OK(su) { return !!(su.melma || su.bombe || su.ghiaccio); }
 
@@ -528,14 +540,16 @@
     await X.comincia(C, P);
     var idL = chi(C, "Luca").id;
     ["Paky", "Giulia", "Luca", "Marco"].forEach(function (n) { X.vota(F(n), 0); });
-    // nella schermata dei poteri prima della 2ª domanda Giulia manda lo specchio a Luca; gli altri «Non tiro»
+    // nella schermata dei poteri prima della 2ª domanda Giulia manda il tarlo a Luca; gli altri «Non tiro»
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 40000)) no("non si arriva alla schermata dei poteri prima della 2ª domanda");
-    P.__quizMani(chi(C, "Giulia").id, ["specchio"]);
-    var e = await X.tira(F("Giulia"), "specchio", "Luca"); if (e) no("Giulia non manda lo specchio: " + e);
+    P.__quizMani(chi(C, "Giulia").id, ["tarlo"]);
+    var e = await X.tira(F("Giulia"), "tarlo", "Luca"); if (e) no("Giulia non manda il tarlo: " + e);
     for (var n2 of ["Paky", "Luca", "Marco"]) await W.aspetta(function () { return X.nonTiro(F(n2)) || vm(C).passo !== "poteri"; }, 3000);
     // alla 2ª domanda, mentre si risponde, Paky ricarica la pagina
     if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).nq === 2; }, 15000)) no("non si arriva alla 2ª domanda");
-    await W.dorme(700);
+    // 🪞 una partita «di prima»: Marco ha ancora lo Specchio in mano e uno Specchio è in arrivo su Paky (lo Specchio non c'è più)
+    var idM = chi(C, "Marco").id, h0 = H(C); h0.colpiOra.push({ m: "specchio", da: idM, a: h0.players[0].id }); P.__quizMani(idM, ["specchio", "melma"]);
+    await W.dorme(900);
     var s0 = (W.statoStanza(C) || {})._s, saletta = {};
     await W.ricarica("Paky");
     var ok = await W.aspetta(function () {
@@ -546,8 +560,14 @@
     if (!ok) no("dopo la ricarica dell'host la partita non riprende (fase " + vm(C).fase + ")");
     var pill = await A.pilloleDi(amici, /riprende da dove era/, 8000);
     amici.forEach(function (n) { if (!pill[n]) no(n + " non legge «… la partita riprende da dove era»"); });
-    if (!await W.aspetta(function () { return vm(C).passo === "domanda" && (vm(C).colpi || []).some(function (c) { return c.a === idL && c.m === "specchio"; }); }, 30000)) no("dopo la ripresa la domanda non si rifà con lo specchio su Luca (passo " + vm(C).passo + ")");
+    if (!await W.aspetta(function () { return vm(C).passo === "domanda" && (vm(C).colpi || []).some(function (c) { return c.a === idL && c.m === "tarlo"; }); }, 30000)) no("dopo la ripresa la domanda non si rifà col tarlo su Luca (passo " + vm(C).passo + ")");
     var ns = Object.keys(saletta); if (ns.length) no(ns.join(", ") + " è passato dalla saletta");
+    var hR = H(C), manoM = hR && (hR.mani[idM] || []);
+    if (!hR) no("dopo la ripresa non trovo la partita");
+    else {
+      if ((vm(C).colpi || []).some(function (c) { return c.m === "specchio"; }) || hR.colpiOra.concat(hR.colpi).some(function (c) { return c.m === "specchio"; })) no("dopo la ripresa lo Specchio in arrivo c'è ancora");
+      if (manoM.indexOf("specchio") >= 0 || manoM.length !== 2 || manoM.indexOf("melma") < 0) no("dopo la ripresa la mano di Marco è «" + manoM.join(", ") + "» (doveva essere la melma e un altro potere al posto dello Specchio)");
+    }
     await W.dorme(600);
     W.spegni("Paky");
     if (!await W.aspetta(function () { var v = vm(C); return v.tiene && v.tiene !== "host" && v.fase === "gioco"; }, 45000)) no("l'host si è spento e nessuno porta avanti la partita");
@@ -557,7 +577,7 @@
     if (vm(C).fase === "gioco") await X.gioca(C, { scegli: function (n, v, g) { return g; } });
     if (!await W.aspetta(function () { return /Classifica/.test(T(F(amici[amici.length - 1]))); }, 8000)) no(amici[amici.length - 1] + " non vede la classifica");
     errori();
-    return "ripresa dopo la ricarica (domanda rifatta, lo specchio resta su Luca) · l'host si spegne e " + vice + " porta avanti fino alla classifica";
+    return "ripresa dopo la ricarica (domanda rifatta, il tarlo resta su Luca; lo Specchio di una copia di prima: in arrivo sparisce, in mano diventa «" + (manoM || []).join(", ") + "») · l'host si spegne e " + vice + " porta avanti fino alla classifica";
   } });
 
   // quiz-b4 (5 dic 2026, la caccia ai difetti): online in 7 + Dina che guarda col link. Il «+500 / −380» resta sopra il numero dei punti, dentro il
@@ -648,7 +668,7 @@
   //    va via; un tocco fermo su melma vera non risponde mai; dove era già pulito sì; le chiazze seguono la giostra e lo schermo che cambia
   //    misura; anche sul telefono di chi tiene la partita.
   COPIONE.aggiungi(ID + "-b5", { nome: NOME + ": la melma a chiazze sui riquadri delle risposte (pulire il centro, tocco fermo, giostra, schermo che cambia)", fai: async function () {
-    var TL = Object.assign({}, TEMPI, { fermo: 12000, scende: 12000 });   // la domanda dura 24 s: la giostra arriva a 7,2 s
+    var TL = Object.assign({}, TEMPI, { fermo: 12000, scende: 12000 });   // la domanda dura 24 s: la giostra gira ogni 2 s
     function primaL(w) { w.__QUIZ_TEMPI = TL; w.__QUIZ_GIRI = 1; }
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: primaL }), C = await W.apriStanza(P, NOME);
     for (var a0 = 0, am = ["Luca", "Marco"]; a0 < am.length; a0++) {
@@ -657,7 +677,7 @@
     }
     var L = F("Luca"), idL = chi(C, "Luca").id, idP = chi(C, "Paky").id;
     await X.comincia(C, P);   // (le carte si danno all'inizio: si cambiano dopo)
-    P.__quizMani(idP, ["melma", "tarlo", "fretta", "specchio"]); P.__quizMani(chi(C, "Marco").id, ["giostra", "tarlo", "fretta", "specchio"]); P.__quizMani(idL, ["melma", "tarlo", "fretta", "specchio"]);
+    P.__quizMani(idP, ["melma", "tarlo", "fretta", "bombe"]); P.__quizMani(chi(C, "Marco").id, ["giostra", "tarlo", "fretta", "bombe"]); P.__quizMani(idL, ["melma", "tarlo", "fretta", "bombe"]);
     ["Paky", "Luca", "Marco"].forEach(function (n) { X.vota(F(n), 0); });
     if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).dom && vm(C).nd === 1; }, 20000)) no("non arriva la 1ª domanda");
     var g = H(C).dom.g;
@@ -673,6 +693,10 @@
     var em = X.controllaMelma(L); if (em) no("melma di Luca: " + em);
     if (F("Paky").document.querySelector(".quiz-vdom.on .quiz-melma") || F("Marco").document.querySelector(".quiz-vdom.on .quiz-melma")) no("la melma è anche sui telefoni di chi non è stato colpito");
     var rs = [].slice.call(box.querySelectorAll(".quiz-r"));
+    // 🎠 la giostra gira ogni 2 s: ogni passo che misura e tocca si fa subito dopo un giro (1,5 s di calma)
+    function ordine() { return rs.map(function (b) { return b.style.order; }).join(","); }
+    async function dopoGiro() { var o = ordine(); if (!await W.aspetta(function () { return ordine() !== o; }, 4000)) no("la giostra non gira"); await W.dorme(520); }
+    await dopoGiro();
     function chiazzaDi(i) { var rb = rs[i].getBoundingClientRect(); return [].find.call(box.querySelectorAll(".quiz-melma:not(.via)"), function (c) { var r = c.getBoundingClientRect(); return Math.abs(r.top - rb.top) < 2.5 && Math.abs(r.left - rb.left) < 2.5; }) || null; }
     function centro(i) { var r = rs[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
     var s1 = (g + 1) % 4, s2 = (g + 2) % 4;
@@ -695,9 +719,7 @@
     }
     // 3) la giostra: le risposte cambiano posto e le chiazze le seguono (ognuna resta sulla sua risposta)
     var testi = {}; [0, 1, 2, 3].forEach(function (i) { var k = chiazzaDi(i); if (k) testi[i] = k; });
-    var ord0 = rs.map(function (b) { return b.style.order; }).join(",");
-    if (!await W.aspetta(function () { return rs.map(function (b) { return b.style.order; }).join(",") !== ord0; }, 12000)) no("la giostra non arriva");
-    await W.dorme(700);
+    await dopoGiro();
     Object.keys(testi).forEach(function (i) { if (chiazzaDi(+i) !== testi[i]) no("dopo la giostra la chiazza della risposta " + (+i + 1) + " non è più sopra di lei"); });
     em = X.controllaMelma(L, 3); if (em) no("dopo la giostra: " + em);
     // 4) lo schermo cambia misura: le chiazze tornano sopra i loro riquadri
@@ -710,6 +732,7 @@
     await W.dorme(600);
     em = X.controllaMelma(L, 3); if (em) no("con lo schermo di nuovo grande: " + em);
     // 5) la risposta giusta: il primo tocco fermo pulisce (niente risposta), il secondo nello stesso punto risponde (lì era già pulito)
+    await dopoGiro();
     var cg = centro(g);
     X.tocca(L, cg.x, cg.y); await W.dorme(300);
     if (risposto(C, idL)) no("il primo tocco fermo sulla melma della risposta giusta ha risposto");
@@ -831,7 +854,7 @@
     function riga(w) { return w.document.querySelector(".quiz-vdom.on .quiz-riga"); }
     // 1) la 1ª domanda: il numero d'oro, 500 fermo per 4 s, poi giù a passi di 10, mai su
     if (!await W.aspetta(function () { return vm(C).passo === "domanda" && vm(C).nd === 1 && H(C).dom; }, 20000)) return no("non arriva la 1ª domanda");
-    var h = H(C), t0 = h.avvio, g = h.dom.g, prec = null, nCamp = 0, fermoNo = "", suNo = "", passoNo = "";
+    var h = H(C), t0 = h.esce || h.avvio, g = h.dom.g, prec = null, nCamp = 0, fermoNo = "", suNo = "", passoNo = "";
     if (vis(P, ".quiz-vdom.on .quiz-barra") || vis(P, ".quiz-vdom.on .quiz-barrat")) no("c'è ancora la lineetta del tempo");
     while (Date.now() - t0 < T7.fermo + 1300) {
       var e = Date.now() - t0, n = num(P);
@@ -864,7 +887,7 @@
     out.push("500 fermo, poi giù fino a " + preso + " (presi " + presi + ")");
     // 2) la schermata dei poteri prima della 2ª domanda
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 9000)) return no("dopo la 1ª domanda non arriva la schermata dei poteri");
-    P.__quizMani(idP, ["melma", "giostra", "tarlo", "specchio"]); P.__quizMani(idG, ["melma", "fretta"]); P.__quizMani(idL, ["tarlo"]);
+    P.__quizMani(idP, ["melma", "giostra", "tarlo", "bombe"]); P.__quizMani(idG, ["melma", "fretta"]); P.__quizMani(idL, ["tarlo"]);
     var pc = await W.aspetta(function () { var cc = P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta"); return cc.length === 4 && [].every.call(cc, function (c) { return c.offsetParent && piena(c.querySelector(".quiz-pimg")); }) ? cc : null; }, 3000);
     if (!pc) no("Paky non vede i suoi 4 poteri con l'immagine («" + testoPot(P).slice(0, 160) + "»)");
     else [].forEach.call(pc, function (c) {
@@ -922,7 +945,7 @@
     if (dt > T7.poteriTutti + 1800) no("decisi tutti, la 2ª domanda arriva dopo " + dt + " ms");
     out.push("schermata dei poteri: Paky Melma a Luca (Indietro ok), Giulia Fretta a Luca (Melma spenta), Luca «Non tiro» → domanda dopo " + (dt / 1000).toFixed(1) + " s");
     // 3) la 2ª domanda: Luca ha Fretta e Melma; il suo numero è rosso, scende prima ed è sempre sopra la melma
-    h = H(C); t0 = h.avvio; g = h.dom.g;
+    h = H(C); t0 = h.esce || h.avvio; g = h.dom.g;
     P.__quizMani(idP, []); P.__quizMani(idL, []); P.__quizMani(idG, ["tarlo"]);
     var rL = await W.aspetta(function () { var r = riga(L); return r && r.classList.contains("fretta") ? r : null; }, 2500);
     if (!rL) no("la riga del numero di Luca non è quella della Fretta");
@@ -973,7 +996,9 @@
   //   scritta sotto sfocata, ognuna col suo conto: 2 tocchi su una non toccano le altre, rotta una le altre restano chiuse e sfocate; una
   //   per riquadro, si rompe solo quella che tocchi), bombe, botto e fumo dentro il blocco delle risposte, la melma dipinta mai sulla
   //   domanda, sul numero o sui punteggi e mai lontana dalle risposte (al massimo il bordo che si gonfia e le gocce), la domanda intera e
-  //   dritta, il numero dei punti mai coperto; tarlo e specchio solo sulle risposte; la giostra le cambia di posto; la Fretta non mette niente.
+  //   dritta, il numero dei punti mai coperto; i morsi del tarlo solo sulle risposte (le lettere restano scritte, 1-3 morsi secondo la
+  //   lunghezza, mai sulla prima lettera, mai attaccati); la giostra le cambia di posto ogni 2 s e un tocco mentre scivolano vale per la
+  //   risposta che è davvero sotto il dito; la Fretta non mette niente. (Dal 5 dic 2026 sera: niente Specchio, 5 bombe.)
   function rt(e) { return e.getBoundingClientRect(); }
   function dentro(a, b, t) { return a.left >= b.left - t && a.right <= b.right + t && a.top >= b.top - t && a.bottom <= b.bottom + t; }
   function incrocia(a, b) { return a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
@@ -999,6 +1024,8 @@
       else if (!dentro(r, rt(b), 4)) out.push("il ghiaccio esce dal suo riquadro");
       var gb = g.querySelector(".quiz-gb"); if (gb && b && !dentro(rt(gb), rt(b), 1)) out.push("il bollino del ghiaccio esce dal riquadro");
     });
+    // 🐛 ogni morso dentro il suo riquadro
+    [].forEach.call(box.querySelectorAll(".quiz-morso"), function (m) { var b = m.closest(".quiz-r"); if (!b) out.push("un morso non sta in un riquadro delle risposte"); else if (!dentro(rt(m), rt(b), 1)) out.push("un morso esce dal suo riquadro"); });
     // 💣 le bombe (il disegno), il botto e il fumo dentro il blocco delle risposte
     [].forEach.call(box.querySelectorAll(".quiz-bomba img,.quiz-bomba .quiz-emo"), function (b) { var r = rt(b); if (!dentro(r, R, 1.5)) out.push("una bomba fuori dalle risposte (" + Math.round(r.top) + "," + Math.round(r.bottom) + " ↔ " + Math.round(R.top) + "," + Math.round(R.bottom) + ")"); vieta("una bomba", r); });
     [].forEach.call(box.querySelectorAll(".quiz-boom,.quiz-fumo:not(.via)"), function (b) { var r = rt(b); if (+w.getComputedStyle(b).opacity < 0.05) return; if (!dentro(r, R, 1.5)) out.push((b.classList.contains("quiz-boom") ? "il botto" : "il fumo") + " fuori dalle risposte"); });
@@ -1016,7 +1043,7 @@
     });
     return out.filter(function (x, i) { return out.indexOf(x) === i; }).join(" · ");
   };
-  COPIONE.aggiungi(ID + "-b8", { nome: NOME + ": 📐 tutti e 7 i malus solo dentro i riquadri delle risposte", fai: async function () {
+  COPIONE.aggiungi(ID + "-b8", { nome: NOME + ": 📐 tutti e 6 i malus solo dentro i riquadri delle risposte (5 bombe, i morsi del tarlo, la giostra ogni 2 s)", fai: async function () {
     var T8 = Object.assign({}, TEMPI, { fermo: 9000, scende: 9000, fermoF: 6000, scendeF: 6000 });
     function prima8(w) { w.__QUIZ_TEMPI = T8; w.__QUIZ_GIRI = 2; }
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima8 }), C = await W.apriStanza(P, NOME);
@@ -1035,7 +1062,7 @@
       await guarda(1200, cosa + " (schermo 360x620)");
       fr.style.height = h0; await W.dorme(450);
     }
-    var mettere = { 1: ["melma", "bombe", "ghiaccio"], 2: ["tarlo", "specchio", "giostra"], 3: ["fretta"] };
+    var mettere = { 1: ["melma", "bombe", "ghiaccio"], 2: ["tarlo", "giostra"], 3: ["fretta"] };
     await X.gioca(C, {
       poteri: async function (v) {
         var m = mettere[v.nq]; if (!m) return;
@@ -1050,9 +1077,10 @@
         var cosa = m.join("+"), qtx = box.querySelector(".quiz-q .tx");
         // la domanda intera e dritta, sempre
         if (qtx.textContent !== H(C).dom.q) no(cosa + ": la domanda di Luca non è intera («" + qtx.textContent + "»)");
-        if (qtx.classList.contains("specchio") || L.getComputedStyle(qtx).transform !== "none") no(cosa + ": la domanda di Luca è allo specchio");
+        if (L.getComputedStyle(qtx).transform !== "none") no(cosa + ": la domanda di Luca non è dritta");
+        if (box.querySelector(".quiz-q .quiz-morso")) no(cosa + ": il tarlo morde la domanda");
         if (m.indexOf("melma") >= 0) {
-          if (box.querySelectorAll(".quiz-melma").length !== 4 || box.querySelectorAll(".quiz-bomba").length !== 3) no("Luca non ha 4 chiazze e 3 bombe");
+          if (box.querySelectorAll(".quiz-melma").length !== 4 || box.querySelectorAll(".quiz-bomba").length !== BOMBE) no("Luca non ha 4 chiazze e " + BOMBE + " bombe");
           var lastre = box.querySelectorAll(".quiz-r .quiz-ghiaccio");
           if (lastre.length !== 4) no("il ghiaccio non è una lastra per riquadro (" + lastre.length + ")");
           if (box.querySelector(".quiz-risp > .quiz-ghiaccio")) no("c'è ancora la lastra di ghiaccio su tutte le risposte");
@@ -1091,15 +1119,62 @@
           var cocci = await guarda(500, "i cocci");
           out.push("🟢💣🧊 guardati " + n1 + " volte, anche a 360x620 e col fumo: tutto nei riquadri; una lastra per riquadro, fitta e con la scritta sfocata, ognuna col suo conto (" + rr.map(conto).join(" · ") + ")");
         } else if (m.indexOf("tarlo") >= 0) {
-          var tx = [].map.call(box.querySelectorAll(".quiz-r .tx"), function (t) { return t; });
-          if (!tx.some(function (t) { return /•/.test(t.textContent); })) no("il tarlo non mangia le risposte");
-          if (!tx.every(function (t) { return t.classList.contains("specchio"); })) no("lo specchio non è sulle risposte");
-          var ord0 = [].map.call(box.querySelectorAll(".quiz-r"), function (b) { return b.style.order; }).join(",");
-          var n2 = await guarda(1800, cosa);
-          if (!await W.aspetta(function () { return [].map.call(box.querySelectorAll(".quiz-r"), function (b) { return b.style.order; }).join(",") !== ord0; }, 8000)) no("la giostra non cambia di posto le risposte");
-          await guarda(800, cosa + " (dopo la giostra)");
+          // 🐛 i morsi: le lettere restano scritte (niente pallini), 1 morso fino a 6 lettere, 2 fino a 16, 3 oltre (meno solo se la
+          //    risposta non ha posto: parole corte), dentro il riquadro, mai sulla prima lettera, mai attaccati, non prendono il dito
+          await W.aspetta(function () { return box.querySelector(".quiz-morso"); }, 2000);
+          var rr8 = [].slice.call(box.querySelectorAll(".quiz-r")), dom8 = H(C).dom, cnt = [];
+          rr8.forEach(function (b, j) {
+            var tx = b.querySelector(".tx"), s = tx.textContent, morsi = [].slice.call(b.querySelectorAll(".quiz-morso"));
+            if (/•/.test(s)) no("il tarlo mette ancora i pallini («" + s + "»)");
+            if (dom8 && dom8.r && dom8.r.indexOf(s) < 0) no("il tarlo ha cambiato le lettere della risposta («" + s + "»)");
+            var lettere = (s.match(/[A-Za-zÀ-ÿ0-9]/g) || []).length, atteso = lettere <= 6 ? 1 : lettere <= 16 ? 2 : 3;
+            var parole = s.split(/[^A-Za-zÀ-ÿ0-9]+/).filter(function (p) { return p.length >= 3; }).length;
+            if (morsi.length > atteso || (!morsi.length && parole)) no("«" + s + "» (" + lettere + " lettere) ha " + morsi.length + " morsi (dovevano essere " + atteso + ")");
+            cnt.push(lettere + "→" + morsi.length);
+            var rb = rt(b), nodo = tx.firstChild, rg = L.document.createRange();
+            rg.setStart(nodo, 0); rg.setEnd(nodo, 1); var r0 = rg.getBoundingClientRect();
+            morsi.forEach(function (m, k) {
+              var r = rt(m);
+              if (!dentro(r, rb, 1)) no("un morso esce dal riquadro della risposta «" + s + "»");
+              if (r.left < r0.right - 0.5 && r.right > r0.left && r.top < r0.bottom && r.bottom > r0.top) no("un morso copre la prima lettera di «" + s + "»");
+              if (L.getComputedStyle(m).pointerEvents !== "none") no("il morso prende il dito");
+              morsi.slice(k + 1).forEach(function (m2) { var q = rt(m2); if (q.left < r.right + 2 && q.right > r.left - 2 && q.top < r.bottom && q.bottom > r.top) no("due morsi attaccati su «" + s + "»"); });
+            });
+          });
+          // toccare un morso è toccare la risposta (si guarda solo cosa c'è sotto il dito: niente risposta qui)
+          var m8 = box.querySelector(".quiz-morso"); if (m8) { var q8 = rt(m8), sotto = L.document.elementFromPoint(q8.left + q8.width / 2, q8.top + q8.height / 2); if (!sotto || !sotto.closest(".quiz-r") || sotto.closest(".quiz-morso")) no("sotto il dito, sul morso, non c'è la risposta («" + (sotto && sotto.className) + "»)"); }
+          // 🎠 la giostra: ogni 2 s tutte fanno UN passo in giro (ognuna scende di un posto, l'ultima torna in cima passando dietro);
+          //    un tocco mentre girano vale per quella sotto il dito
+          function ordine() { return rr8.map(function (b) { return b.style.order; }).join(","); }
+          var ord0 = ordine(), cambi = 0, ultimo = ord0, t8 = Date.now(), dietro = 0;
+          var n2 = 0; while (Date.now() - t8 < 6600) {
+            var o8 = ordine();
+            if (o8 !== ultimo) {
+              cambi++;
+              var a8 = ultimo.split(",").map(Number), b8 = o8.split(",").map(Number);
+              if (a8.some(function (x, j) { return b8[j] !== (x + 1) % 4; })) no("la giostra non fa un passo in giro: da " + ultimo + " a " + o8);
+              var su8 = rr8[b8.indexOf(0)], z8 = +L.getComputedStyle(su8).zIndex || 0, zz = rr8.filter(function (b) { return b !== su8; }).map(function (b) { return +L.getComputedStyle(b).zIndex || 0; });
+              if (su8.getAnimations && su8.getAnimations().length) { if (zz.some(function (z) { return z <= z8; })) no("quella che torna in cima non passa dietro le altre (z " + z8 + " contro " + zz.join(",") + ")"); else dietro++; }
+              ultimo = o8;
+            }
+            var e8 = X.malusFuori(L); n2++; if (e8) no(cosa + ": " + e8); await W.dorme(70);
+          }
+          if (cambi < 3) no("in 6,6 s la giostra ha cambiato posto alle risposte " + cambi + " volte (doveva ogni 2 s)");
           await piccolo(cosa);
-          out.push("🐛🪞🌀 la domanda intera e dritta, le risposte mangiate, allo specchio e girate (" + n2 + " sguardi)");
+          // il tocco mentre scivolano: appena cambia l'ordine si tocca il centro di dove si VEDE la risposta giusta
+          var prima8 = ordine();
+          if (!await W.aspetta(function () { return ordine() !== prima8; }, 3000)) no("la giostra si è fermata");
+          if (rr8[g].style.order === "0") {   // (quella giusta è quella che passa dietro: si aspetta il giro dopo, così si vede)
+            prima8 = ordine();
+            if (!await W.aspetta(function () { return ordine() !== prima8; }, 3000)) no("la giostra si è fermata");
+          }
+          await W.dorme(90);
+          var bg8 = rr8[g], rg8 = rt(bg8), anim = bg8.getAnimations ? bg8.getAnimations().length : 1;
+          var toc = X.tocca(L, rg8.left + rg8.width / 2, rg8.top + rg8.height / 2);
+          if (!toc || toc.closest(".quiz-r") !== bg8) no("mentre scivola, sotto il dito c'era «" + (toc && toc.textContent) + "» e non la risposta che si vedeva lì");
+          if (!await W.aspetta(function () { return risposto(C, idL); }, 2000)) no("il tocco mentre la giostra scivola non vale");
+          else if (!bg8.classList.contains("scelta") || rr8.some(function (b) { return b !== bg8 && b.classList.contains("scelta"); })) no("il tocco mentre la giostra scivola ha scelto un'altra risposta");
+          out.push("🐛🌀 la domanda intera e dritta; i morsi giusti (" + cnt.join(" · ") + "), dentro i riquadri, il dito passa sotto; la giostra ha fatto " + cambi + " passi in giro in 6,6 s (" + dietro + " volte vista tornare in cima dietro le altre), il tocco mentre scivola" + (anim ? "" : " (finito lo scivolamento)") + " vale per quella sotto il dito (" + n2 + " sguardi)");
         } else {
           var rg = box.querySelector(".quiz-riga"); if (!rg || !rg.classList.contains("fretta")) no("la Fretta non si vede sul numero");
           if (box.querySelector(".quiz-melma,.quiz-ghiaccio,.quiz-bomba,.quiz-fumo")) no("la Fretta mette qualcosa sulle risposte");
@@ -1113,5 +1188,450 @@
     if (!await W.aspetta(function () { return /Classifica/.test(T(L)); }, 8000)) no("Luca non vede la classifica");
     errori();
     return out.join(" · ");
+  } });
+  // ✍️ quiz-b9 (5 dic 2026 sera, il proprietario tramite il Cervello: «la domanda non compare subito insieme alle risposte e il tempo, ma
+  //    si scrive pian piano; appena finisce la domanda escono le 4 risposte e parte il tempo»). Online in 3 + Dina che guarda, con la rete
+  //    lenta (ogni messaggio 250 ms) e gli orologi sfasati (Luca +3,5 s, Marco −2,7 s, Dina +1,8 s), una lettera ogni 60 ms:
+  //    - mentre si scrive la domanda cresce, il riquadro ha già la sua altezza, niente risposte, niente 500, niente malus (Luca ha la
+  //      melma), un tocco sulla risposta non vale e una risposta arrivata prima che escano non conta;
+  //    - le risposte escono nello stesso momento su tutti i telefoni (al centesimo; chi guarda col link al massimo il viaggio della rete
+  //      dopo) e quando dice chi tiene la partita (inizio + lettere × 60 ms);
+  //    - Marco ricarica a risposte uscite: trova la domanda già scritta.
+  //    NON con --veloce: misura i millisecondi.
+  COPIONE.aggiungi(ID + "-b9", { nome: NOME + ": ✍️ la domanda che si scrive, poi le risposte insieme su tutti i telefoni (rete lenta, orologi sfasati, chi guarda, chi ricarica)", fai: async function () {
+    var T9 = Object.assign({}, TEMPI, { scrivi: 60, fermo: 2500, scende: 2500, grazia: 700, ris: 1500, ris3: 900, poteri: 6000 });
+    function prima9(w) { w.__QUIZ_TEMPI = T9; w.__QUIZ_GIRI = 1; }
+    var rit0 = W.BR.ritardo, out = [];
+    W.BR.ritardo = 250;   // 🐢 ogni messaggio ci mette 250 ms
+    try {
+      var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima9 }), C = await W.apriStanza(P, NOME);
+      var amici = [["Luca", 3500], ["Marco", -2700]];
+      for (var a0 = 0; a0 < amici.length; a0++) {
+        await W.apriTel(amici[a0][0], { hash: "gioco=" + ID + "&stanza=" + C, x: 370 * (a0 + 1), prima: prima9, orologio: amici[a0][1] });
+        var n0 = amici[a0][0]; if (!await W.aspetta(function () { return !!chi(C, n0); }, 10000)) no(n0 + " non entra in saletta");
+      }
+      await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 1110, prima: prima9, orologio: 1800 });
+      var idL = chi(C, "Luca").id, idM = chi(C, "Marco").id, idP = chi(C, "Paky").id;
+      await X.comincia(C, P);
+      P.__quizMani(idP, ["melma", "tarlo", "fretta", "bombe"]);
+      // 🕵️ in ogni telefono: quando la domanda comincia a scriversi e quando escono le risposte (sull'orologio vero, quello della pagina delle prove)
+      var log = {};
+      async function spia(nome) {
+        var w = F(nome), box = await W.aspetta(function () { return w.document.querySelector(".quiz-vdom"); }, 15000);
+        if (!box) return no(nome + " non ha la schermata della domanda");
+        var st = box.classList.contains("scrive"); log[nome] = log[nome] || [];
+        new w.MutationObserver(function () {
+          var s = box.classList.contains("scrive"); if (s === st) return; st = s;
+          var h = H(C), qa = box.querySelector(".quiz-q .tx > span");
+          log[nome].push({ s: s, t: W.performance.now(), dn: w.Date.now(), nq: h ? h.nq : 0, esce: h ? h.esce : 0, n: qa ? qa.textContent.length : -1 });
+        }).observe(box, { attributes: true, attributeFilter: ["class"] });
+      }
+      if (!await W.aspetta(function () { return vm(C).passo === "argomento" || vm(C).passo === "voto"; }, 5000)) no("la partita non comincia");
+      var gioco = X.gioca(C, { scegli: function (n, v, g, i) { return n === "Marco" && v.nd === 2 && !ricaricato ? null : n === "Paky" ? g : (g + i) % 4; },   // (Marco aspetta: ricarica a risposte uscite)
+        voto: async function () { ["Paky", "Luca", "Marco"].forEach(function (n) { X.vota(F(n), 0); }); },
+        poteri: async function (v) {
+          if (v.ndP === 2) { var e = await X.tira(P, "melma", "Luca"); if (e) no("Paky non manda la melma a Luca: " + e); }
+          ["Paky", "Luca", "Marco"].forEach(function (n) { X.nonTiro(F(n)); });
+        } });
+      await W.aspetta(function () { return F("Luca").document.querySelector(".quiz-vdom"); }, 15000);
+      for (var nm of ["Paky", "Luca", "Marco", "Dina"]) await spia(nm);
+      // mentre si scrive (sul telefono di Luca)
+      var cresce = {}, finti = 0, ricaricato = false, ricOk = "";
+      while (vm(C).fase === "gioco") {
+        var h = H(C);
+        if (h && h.passo === "domanda" && h.dom) {
+          var nq = h.nq, L = F("Luca"), bl = L.document.querySelector(".quiz-vdom.on");
+          if (bl && bl.classList.contains("scrive")) {
+            var qa = bl.querySelector(".quiz-q .tx > span"), n = qa ? qa.textContent.length : -1, c = cresce[nq] = cresce[nq] || { n: [], alt: [] };
+            c.n.push(n); c.alt.push(bl.querySelector(".quiz-q").offsetHeight); c.tot = h.dom.q.length;
+            var b0 = bl.querySelectorAll(".quiz-r")[h.dom.g];
+            if (L.getComputedStyle(b0.querySelector(".tx")).visibility !== "hidden") no("mentre si scrive la domanda si legge una risposta");
+            if (+L.getComputedStyle(b0).opacity > 0.3) no("mentre si scrive i riquadri delle risposte non sono spenti (" + L.getComputedStyle(b0).opacity + ")");
+            if (L.getComputedStyle(bl.querySelector(".quiz-riga")).visibility !== "hidden") no("mentre si scrive la domanda si vede il 500");
+            if (bl.querySelector(".quiz-melma,.quiz-ghiaccio,.quiz-bomba,.quiz-morso")) no("mentre si scrive la domanda ci sono i malus");
+            if (!c.tocco && n > 5) {
+              c.tocco = 1;
+              var e0 = L.document.elementFromPoint(b0.getBoundingClientRect().left + 20, b0.getBoundingClientRect().top + b0.offsetHeight / 2);
+              b0.click();
+              if (Date.now() < h.esce - 400) { P.__quizMossa(idM, { a: "risp", k: h.dom.k, i: h.dom.g, ms: 80 }); finti++; if (H(C).risp[idM]) no("una risposta di Marco arrivata prima che escano le risposte vale"); }
+              if (e0 && e0.closest && e0.closest(".quiz-risp") && L.getComputedStyle(bl.querySelector(".quiz-risp")).pointerEvents !== "none") no("mentre si scrive le risposte prendono il dito");
+            }
+            if (risposto(C, idL)) no("Luca ha risposto mentre la domanda si scriveva");
+          }
+          // Marco ricarica alla 2ª domanda, a risposte uscite: trova la domanda già scritta
+          if (!ricaricato && h.nd === 2 && Date.now() > h.esce + 300) {
+            ricaricato = true;
+            await W.ricarica("Marco", { hash: "gioco=" + ID + "&stanza=" + C, prima: prima9 });
+            var M = F("Marco"), bm = await W.aspetta(function () { var b = M.document.querySelector(".quiz-vdom.on"); return b && b.querySelector(".quiz-q .tx > span") ? b : null; }, 8000);
+            var hm = H(C);
+            if (!bm) no("Marco ricaricato non torna alla domanda");
+            else if (hm.passo === "domanda" && hm.nd === 2) {
+              var qm = bm.querySelector(".quiz-q .tx > span").textContent;
+              if (qm !== hm.dom.q) no("Marco ricaricato non trova la domanda già scritta («" + qm + "»)");
+              await W.dorme(120);
+              if (bm.classList.contains("scrive")) no("Marco ricaricato non vede le risposte (già uscite per tutti)");
+              ricOk = "Marco ricarica e la trova già scritta";
+            }
+            await spia("Marco");   // (la pagina nuova: si guarda di nuovo)
+          }
+        }
+        await W.dorme(30);
+      }
+      await gioco;
+      // 📏 i conti
+      var Q = Object.keys(cresce);
+      if (Q.length < 3) no("la domanda che si scrive guardata solo " + Q.length + " volte su 3");
+      Q.forEach(function (q) {
+        var c = cresce[q];
+        if (c.n.some(function (x, i) { return i && x < c.n[i - 1]; })) no("domanda " + q + ": le lettere tornano indietro (" + c.n.join(",") + ")");
+        if (c.n.length > 4 && c.n[c.n.length - 1] <= c.n[0]) no("domanda " + q + ": la domanda non cresce (" + c.n.slice(0, 6).join(",") + "…)");
+        var alt = c.alt.slice(2); if (alt.length && alt.some(function (x) { return Math.abs(x - alt[0]) > 0.5; })) no("domanda " + q + ": il riquadro della domanda cambia altezza mentre si scrive (" + alt.join(",") + ")");
+      });
+      var spar = [], dina = [], ora = [];
+      [1, 2, 3].forEach(function (q) {
+        var ev = {}; Object.keys(log).forEach(function (n) { var e = log[n].filter(function (x) { return !x.s && x.nq === q; })[0]; if (e) ev[n] = e; });
+        if (!ev.Paky || !ev.Luca || !ev.Marco) { if (!(q === 2 && ricaricato && ev.Paky && ev.Luca)) no("domanda " + q + ": le risposte non escono per tutti (" + Object.keys(ev).join(", ") + ")"); }
+        var gioc = ["Paky", "Luca", "Marco"].filter(function (n) { return ev[n] && !(q === 2 && n === "Marco"); }), tt = gioc.map(function (n) { return ev[n].t; });
+        var d = Math.max.apply(null, tt) - Math.min.apply(null, tt); spar.push(Math.round(d));
+        if (d > 80) no("domanda " + q + ": le risposte escono a " + Math.round(d) + " ms di distanza tra chi gioca (" + gioc.map(function (n) { return n + " " + Math.round(ev[n].t - ev.Paky.t); }).join(", ") + ")");
+        if (ev.Dina && ev.Paky) { var dd = ev.Dina.t - ev.Paky.t; dina.push(Math.round(dd)); if (dd < -60 || dd > W.BR.ritardo + 140) no("domanda " + q + ": Dina che guarda le vede uscire a " + Math.round(dd) + " ms da Paky"); }
+        if (ev.Paky) { var dp = ev.Paky.dn - ev.Paky.esce; ora.push(Math.round(dp)); if (dp < -5 || dp > 90) no("domanda " + q + ": su chi tiene la partita le risposte escono a " + Math.round(dp) + " ms dal momento giusto (inizio + lettere × 60 ms)"); }
+      });
+      // l'ora giusta: su chi tiene la partita escono a inizio + lettere × 60 ms (entro un fotogramma o due)
+      out.push("su chi tiene la partita escono " + ora.join(" · ") + " ms dopo inizio + lettere × 60 ms");
+      out.push("le risposte escono insieme: tra chi gioca " + spar.join(" · ") + " ms, Dina che guarda dopo " + dina.join(" · ") + " ms (rete a 250 ms)");
+      out.push("la domanda cresce e il riquadro non cambia altezza (" + Q.map(function (q) { return cresce[q].n.length + " sguardi"; }).join(", ") + ")");
+      out.push(finti + " risposte arrivate prima: nessuna vale");
+      if (ricOk) out.push(ricOk); else no("Marco non ha ricaricato alla 2ª domanda");
+      errori();
+    } finally { W.BR.ritardo = rit0; }
+    return out.join(" · ");
+  } });
+  // 👀 quiz-b10 (6 dic 2026, il proprietario dopo una partita online: «all'ospite non faceva manco più vedere cosa avevo votato io a partire
+  //   dal secondo giro»): online in 3 (Paky tiene la partita, Giulia, Luca) + Dina che guarda col link, 4 categorie da 3 domande. A OGNI
+  //   voto e a OGNI risultato, su tutti e 4 i telefoni: chi ha votato quale categoria e chi ha scelto quale risposta, Paky compreso («tu»
+  //   sul proprio). Le scelte cambiano a ogni domanda (Paky a volte sbaglia). Alla 2ª categoria Giulia ricarica a metà domanda; alla 3ª
+  //   Paky, che tiene la partita, ricarica a metà domanda (la partita riprende).
+  //   I telefoni hanno misure diverse (Giulia 375x560 come un iPhone con le barre di Safari): un nome tagliato dal riquadro della
+  //   risposta conta come NON visto («✂»). (Va bene anche col gioco di prima: legge i gettoni della rivelazione se ci sono, se no la riga dei nomi.)
+  // un nome tagliato da un riquadro che non fa uscire niente (overflow non visibile: la risposta taglia quello che non ci sta) o fuori
+  //   dallo schermo non si vede: lo segno «✂»
+  function fuori(r, rb) { return r.bottom > rb.bottom + 0.5 || r.top < rb.top - 0.5 || r.right > rb.right + 0.5 || r.left < rb.left - 0.5; }
+  function tagliato(w, x, r) {
+    if (!r.width) return true;
+    if (r.bottom > w.innerHeight + 0.5 || r.top < -0.5 || r.right > w.innerWidth + 0.5 || r.left < -0.5) return true;
+    for (var a = x.parentElement; a && a !== w.document.documentElement; a = a.parentElement) {
+      var cs = w.getComputedStyle(a);
+      if ((cs.overflowX !== "visible" || cs.overflowY !== "visible") && fuori(r, a.getBoundingClientRect())) return true;
+    }
+    return false;
+  }
+  function nomiTesto(w, box, c, sep, pulisci) {   // i nomi di una riga di testo, ognuno col suo pezzo misurato davvero
+    var s = c ? c.textContent || "" : "", out = [], da = 0, tn = c && c.firstChild;
+    if (!s.trim()) return out;
+    s.split(sep).forEach(function (pz) {
+      var i = s.indexOf(pz, da); da = i + pz.length;
+      var nome = pulisci(pz), tag = "";
+      if (tn && tn.nodeType === 3 && i >= 0 && c.childNodes.length === 1) {
+        var rg = w.document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + pz.length);
+        if ([].some.call(rg.getClientRects(), function (r) { return r.width > 1 && tagliato(w, c, r); })) tag = "✂";
+      } else if (tagliato(w, c, c.getBoundingClientRect())) tag = "✂";
+      if (nome) out.push(nome + tag);
+    });
+    return out;
+  }
+  function nomiSu(w, i) {   // i nomi che si vedono DAVVERO sulla risposta i (in ordine di pagina: la giostra cambia solo il posto)
+    var b = w && w.document.querySelectorAll(".quiz-vdom.on .quiz-r")[i]; if (!b) return null;
+    var tk = b.querySelectorAll(".quiz-tk");
+    if (tk.length) return [].filter.call(tk, function (x) { var cs = w.getComputedStyle(x); return x.offsetWidth && cs.visibility !== "hidden" && +cs.opacity > 0.5; })
+      .map(function (x) { var n = x.querySelector(".n") || x; return (n.textContent || "").trim() + (tagliato(w, n, n.getBoundingClientRect()) ? "✂" : ""); });
+    return nomiTesto(w, b, b.querySelector(".quiz-chi"), " · ", function (x) { return x.replace(/\s*[+−-]?[\d.]+\s*$/, "").trim(); });
+  }
+  function nomiVoto(w) {   // categoria (in ordine) → i nomi di chi l'ha votata (anche qui «✂» se non si vedono)
+    return [].map.call(w.document.querySelectorAll(".quiz-vvoto.on .quiz-opz"), function (b) { return nomiTesto(w, b, b.querySelector(".vt"), ", ", function (x) { return x.trim(); }); });
+  }
+  COPIONE.aggiungi(ID + "-b10", { nome: NOME + ": 👀 a ogni categoria tutti vedono le scelte di tutti, chi tiene la partita compreso (online in 3 + chi guarda, 4 categorie, due ricariche)", fai: async function () {
+    var r = await X.stanza(["Giulia", "Luca"], 4), C = r.C, P = r.P;
+    await X.comincia(C, P);
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima(4) });
+    if (!await W.aspetta(function () { return scena(F("Dina")); }, 8000)) no("Dina che guarda non vede la partita");
+    // 📱 telefoni di misure diverse: Giulia un iPhone con le barre di Safari aperte (375x560), Luca 360x640, Dina 360x700, Paky 360x740
+    var misura = function (n, L, A) { var fr = W.document.getElementById("tel-" + n); if (!fr) return; fr.style.width = L + "px"; fr.style.height = A + "px"; fr.contentWindow.dispatchEvent(new fr.contentWindow.Event("resize")); };
+    var MIS = { Giulia: [375, 560], Luca: [360, 640], Dina: [360, 700] };
+    Object.keys(MIS).forEach(function (n) { misura(n, MIS[n][0], MIS[n][1]); });
+    var TEL0 = ["Paky", "Giulia", "Luca", "Dina"], visti = { voti: 0, ris: 0 }, ric = [], vuoti = [], marco = "";
+    var TEL = TEL0;
+    function telDi() { var m = chi(C, "Marco"); TEL = m && !m.via && F("Marco") ? TEL0.concat(["Marco"]) : TEL0; return TEL; }
+    var nomeVisto = function (tel, n) { return tel === n ? "tu" : n === "Paky" ? "IL PAPPONE" : n; };
+    // 🗳️ il voto: Paky la 1ª categoria, Giulia la 2ª, Luca la 3ª (a giro), poi su ogni telefono chi ha votato cosa
+    async function voto(v) {
+      var ultimo = "", chiVota = { Paky: (v.giro) % 3, Giulia: (v.giro + 1) % 3, Luca: (v.giro + 2) % 3 };
+      telDi();
+      await W.aspetta(function () { return ["Paky", "Giulia", "Luca"].every(function (n) { return F(n).document.querySelectorAll(".quiz-vvoto.on .quiz-opz").length === 3; }); }, 6000);
+      ["Paky", "Giulia", "Luca"].forEach(function (n) { X.vota(F(n), chiVota[n]); });
+      var atteso = function (tel) { return [0, 1, 2].map(function (j) { return ["Paky", "Giulia", "Luca"].filter(function (n) { return chiVota[n] === j; }).map(function (n) { return nomeVisto(tel, n); }).sort().join(","); }); };
+      var ok = await W.aspetta(function () {
+        var hv = (H(C) || {}).voti || {};   // (un voto che non è arrivato a chi tiene la partita si ritocca: qui si guarda cosa si VEDE)
+        ["Paky", "Giulia", "Luca"].forEach(function (n) { var p = chi(C, n); if (p && !hv[p.id]) X.vota(F(n), chiVota[n]); });
+        if (nomiVoto(F("Paky")).length) ultimo = TEL.map(function (tel) { return tel + " vede «" + nomiVoto(F(tel)).map(function (a) { return a.join(",") || "—"; }).join(" | ") + "»"; }).join("; ");
+        return TEL.every(function (tel) { var vis = nomiVoto(F(tel)).map(function (a) { return a.slice().sort().join(","); }); return atteso(tel).join("|") === vis.join("|"); });
+      }, 4000);
+      if (!ok) no("categoria " + v.giro + ": al voto non tutti vedono chi ha votato cosa (l ultima volta: " + ultimo + "; dovevano: " + TEL.map(function (tel) { return tel + " «" + atteso(tel).join(" | ") + "»"; }).join("; ") + ")");
+      visti.voti++;
+    }
+    // ✅ il risultato: su ogni telefono, sulla risposta scelta da ognuno il suo nome (e solo lì), anche a chi tiene la partita
+    async function risultato(v) {
+      var sc = v.ris.scelte, chiHa = {};
+      telDi(); if (TEL.indexOf("Marco") >= 0 && !marco) marco = "Marco (arrivato alla 1ª categoria) gioca dalla categoria " + v.giro;
+      (v.players || []).forEach(function (p) { if (sc[p.id] != null) chiHa[p.nome === "IL PAPPONE" ? "Paky" : p.nome] = sc[p.id]; });
+      if (!("Paky" in chiHa)) vuoti.push(v.giro + "." + v.nd);
+      var atteso = function (tel) { return [0, 1, 2, 3].map(function (i) { return Object.keys(chiHa).filter(function (n) { return chiHa[n] === i; }).map(function (n) { return nomeVisto(tel, n); }).sort().join(","); }); };
+      var vede = function (tel) { return [0, 1, 2, 3].map(function (i) { return (nomiSu(F(tel), i) || []).slice().sort().join(","); }); };
+      var ok = await W.aspetta(function () { return vm(C).passo !== "risultato" || TEL.every(function (tel) { return F(tel) && atteso(tel).join("|") === vede(tel).join("|"); }); }, 9000);
+      if (!ok || vm(C).passo !== "risultato") no("categoria " + v.giro + ", domanda " + v.nd + ": al risultato non tutti vedono chi ha scelto cosa (" + TEL.map(function (tel) { return tel + " vede «" + vede(tel).map(function (x) { return x || "—"; }).join(" | ") + "», doveva «" + atteso(tel).join(" | ") + "»"; }).join("; ") + ")");
+      visti.ris++;
+    }
+    // ⚡ come in una serata vera: a ogni schermata dei poteri chi ne ha ancora ne manda uno (Paky e Luca a Giulia, Giulia a Paky; se il
+    //   bersaglio è già colpito in questa categoria, all altro), così dal secondo giro ci sono i malus e la riga di chi ha tirato cosa a chi
+    var tiri = [];
+    async function poteri(v) {
+      var h = H(C); if (!h) return;
+      var BERS = { Paky: ["Giulia", "Luca"], Giulia: ["Paky", "Luca"], Luca: ["Giulia", "Paky"] };
+      for (var n of ["Paky", "Giulia", "Luca"]) {
+        h = H(C); if (!h || h.passo !== "poteri") break;
+        var me = chi(C, n), mano = (h.mani && h.mani[me.id]) || [], fatto = false;
+        if (mano.length && !(h.tirato || {})[me.id]) for (var b of BERS[n]) {
+          var bid = chi(C, b).id, su = h.colpi.filter(function (c) { return c.a === bid; }).map(function (c) { return c.m; });
+          var tipo = mano.filter(function (m) { return su.indexOf(m) < 0; })[0]; if (!tipo) continue;
+          var e = await X.tira(F(n), tipo, b === "Paky" ? "IL PAPPONE" : b);
+          if (!e) { tiri.push(n + "→" + b + " " + tipo + " (" + v.giro + "." + (v.ndP || v.nd) + ")"); fatto = true; break; }
+          if (!/spento/.test(e)) break;
+        }
+        if (!fatto) X.nonTiro(F(n));
+      }
+      if (F("Marco")) await W.aspetta(function () { return X.nonTiro(F("Marco")) || vm(C).passo !== "poteri"; }, 2000);   // (Marco, arrivato tardi: «Non tiro»)
+    }
+    await X.gioca(C, {
+      voto: voto,
+      poteri: poteri,
+      scegli: function (n, v, g) {
+        var q = v.nq || 0;
+        if (n === "Paky") return q % 3 === 0 ? (g + 1) % 4 : g;
+        if (n === "Giulia") return q % 2 ? (g + 2) % 4 : g;
+        return q % 3 === 1 ? g : (g + 3) % 4;
+      },
+      domanda: async function (v) {
+        // alla 2ª domanda della 1ª categoria arriva Marco (gioca dalla categoria dopo); alla 2ª della 2ª Giulia ricarica; alla 2ª della 3ª Paky
+        if (v.giro === 1 && v.nd === 2 && !F("Marco")) {
+          await W.apriTel("Marco", { hash: "gioco=" + ID + "&stanza=" + C, x: 740, prima: prima(4) });
+          if (!await W.aspetta(function () { return scena(F("Marco")); }, 8000)) no("Marco arrivato tardi non vede la partita");
+          return;
+        }
+        if (v.nd !== 2 || (v.giro !== 2 && v.giro !== 3)) return;
+        var n = v.giro === 2 ? "Giulia" : "Paky";
+        await W.dorme(300);
+        if (n === "Giulia") { await W.ricarica("Giulia", { hash: "gioco=" + ID + "&stanza=" + C, prima: prima(4) }); misura("Giulia", MIS.Giulia[0], MIS.Giulia[1]); }
+        else {
+          var s0 = (W.statoStanza(C) || {})._s;
+          await W.ricarica("Paky");
+          if (!await W.aspetta(function () { var s = W.statoStanza(C) || {}; return s._s && s._s !== s0 && vm(C).fase === "gioco"; }, 15000)) no("dopo la ricarica di Paky la partita non riprende");
+        }
+        if (!await W.aspetta(function () { return scena(F(n)); }, 10000)) no(n + " dopo la ricarica non torna in partita");
+        ric.push(n + " alla categoria " + v.giro);
+      },
+      risultato: risultato
+    });
+    if (visti.voti < 4) no("voti guardati solo " + visti.voti + " volte su 4");
+    if (visti.ris < 11) no("risultati guardati solo " + visti.ris + " volte (dovevano essere almeno 11 su 12)");
+    if (!marco) no("Marco, arrivato tardi, non è mai entrato a giocare");
+    errori();
+    if (tiri.length < 4) no("poteri tirati solo " + tiri.length + " volte (" + tiri.join(", ") + ")");
+    return "voti guardati " + visti.voti + " volte e risultati " + visti.ris + " volte su 4 telefoni (Paky, Giulia 375x560, Luca 360x640, Dina che guarda 360x700): ognuno vede le scelte di tutti, Paky compreso · " + marco + " e vede anche lui le scelte di tutti · poteri: " + tiri.join(", ") + " · ricariche: " + ric.join(", ") +
+      (vuoti.length ? " · Paky senza risposta alle domande " + vuoti.join(", ") : "");
+  } });
+  // 👀 quiz-b11 (6 dic 2026, il proprietario: «escono i puntini di quello che le persone hanno risposto, a partire da chi ha sbagliato fino
+  //   a chi ha fatto giusto… non tutto insieme»): online in 5 (Paky tiene la partita, Giulia, Luca, Marco, Ugo) + Dina che guarda col
+  //   link, con la rete lenta (150 ms a messaggio) e gli orologi sfasati (Giulia +1,2 s, Luca −1,5 s, Ugo +2,5 s, Dina +0,8 s); i tempi
+  //   veri della rivelazione (partenza 0,6 s, un passo ogni 0,9 s, pausa 0,6 s, punti dopo 0,8 s). Tre domande:
+  //   1ª tutti diversi (Paky, Giulia e Luca su tre sbagliate, Ugo con Paky, Marco giusta); 2ª tutti giusti tranne Ugo che non risponde;
+  //   3ª Paky e Giulia sulla stessa sbagliata. Su ogni telefono: le sbagliate scelte una alla volta nell'ordine della foto, poi la
+  //   giusta, poi i punti; i momenti all'ora di chi tiene la partita (tra chi gioca al massimo 100 ms di differenza, Dina un viaggio di
+  //   rete dopo); i passi lunghi uguali; le sbagliate che nessuno ha scelto spente subito; i gettoni nascosti finché la loro risposta non
+  //   esce (poi i nomi giusti); i punti in alto fermi fino ai punti; i riquadri che non si spostano; «Senza risposta: Ugo» solo ai punti.
+  //   NON con --veloce: misura i millisecondi.
+  COPIONE.aggiungi(ID + "-b11", { nome: NOME + ": 👀 la rivelazione a passi (in 5 + chi guarda, rete lenta, orologi sfasati): prima le sbagliate una alla volta, poi la giusta, poi i punti, uguale su tutti", fai: async function () {
+    var T11 = Object.assign({}, TEMPI, { fermo: 2500, scende: 2500, ris: 1500, ris3: 900, rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800 });
+    function prima11(w) { w.__QUIZ_TEMPI = T11; w.__QUIZ_GIRI = 1; }
+    var rit0 = W.BR.ritardo, out = [];
+    W.BR.ritardo = 150;   // 🐢 ogni messaggio ci mette 150 ms
+    try {
+      var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima11 }), C = await W.apriStanza(P, NOME);
+      var amici = [["Giulia", 1200], ["Luca", -1500], ["Marco", 0], ["Ugo", 2500]];
+      for (var a0 = 0; a0 < amici.length; a0++) {
+        await W.apriTel(amici[a0][0], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * (a0 + 1), prima: prima11, orologio: amici[a0][1] });
+        var n0 = amici[a0][0]; if (!await W.aspetta(function () { return !!chi(C, n0); }, 10000)) no(n0 + " non entra in saletta");
+      }
+      await X.comincia(C, P);
+      await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 1110, prima: prima11, orologio: 800 });
+      var GIOC = ["Paky", "Giulia", "Luca", "Marco", "Ugo"], TUTTI = GIOC.concat(["Dina"]), log = {}, RIS = {}, PUNTI = {}, spiati = {};
+      // 🕵️ in ogni telefono, a ogni cambio delle risposte: chi è rossa/verde/spenta, quanti gettoni si vedono, i punti in alto, i posti
+      function stato(w) {
+        var box = w.document.querySelector(".quiz-vdom.on"); if (!box || !box.classList.contains("ris")) return null;
+        var b = [].slice.call(box.querySelectorAll(".quiz-r")), r = box.querySelector(".quiz-risp");
+        var sz = [].find.call(box.querySelectorAll(".quiz-tiri .t"), function (x) { return /Senza risposta/.test(x.textContent); });
+        return { cl: b.map(function (x) { return x.classList.contains("giusta") ? "G" : x.classList.contains("rossa") || x.classList.contains("sbagliata") ? "R" : x.classList.contains("spenta") ? "s" : "-"; }).join(""),
+          vis: b.map(function (x) { var c = x.querySelector(".quiz-chi"); return !c || c.classList.contains("nasc") ? 0 : c.querySelectorAll(".quiz-tk").length; }),
+          nomi: b.map(function (x) { return [].map.call(x.querySelectorAll(".quiz-tk .n"), function (n) { return n.textContent; }).sort().join(","); }),
+          punti: !!(r && r.classList.contains("punti")),
+          chips: [].map.call(w.document.querySelectorAll(".quiz-chip"), function (c) { return ((c.querySelector(".nm") || {}).textContent || "") + "=" + ((c.querySelector("b") || {}).textContent || ""); }).join(" "),
+          top: b.map(function (x) { return Math.round(x.getBoundingClientRect().top * 2) / 2; }).join(","),
+          senza: sz ? (sz.classList.contains("nasc") ? "nascosto" : "visto") + ": " + sz.textContent : "" };
+      }
+      function spia(nome) {
+        var w = F(nome), box = w.document.querySelector(".quiz-vdom"); if (!box || spiati[nome] === box) return; spiati[nome] = box;
+        var ult = "";
+        var f = function () {
+          var s = stato(w); if (!s) { ult = ""; return; }
+          var k = s.cl + "|" + s.vis.join(",") + "|" + s.punti; if (k === ult) return; ult = k;
+          var h = H(C); (log[nome] = log[nome] || []).push(Object.assign({ t: W.performance.now(), dn: w.Date.now(), nq: h ? h.nq : 0 }, s));
+        };
+        new w.MutationObserver(f).observe(box, { attributes: true, subtree: true, attributeFilter: ["class"] });
+      }
+      await X.gioca(C, {
+        voto: async function () { GIOC.forEach(function (n) { X.vota(F(n), 0); }); },
+        scegli: function (n, v, g) {
+          if (v.nd === 1) return { Paky: (g + 1) % 4, Giulia: (g + 2) % 4, Luca: (g + 3) % 4, Marco: g, Ugo: (g + 1) % 4 }[n];
+          if (v.nd === 2) return n === "Ugo" ? null : g;
+          return n === "Paky" || n === "Giulia" ? (g + 2) % 4 : g;
+        },
+        domanda: async function () { TUTTI.forEach(spia); },
+        risultato: async function (v) {
+          var h = H(C); RIS[v.nq] = JSON.parse(JSON.stringify(h.ris));
+          PUNTI[v.nq] = {}; h.players.forEach(function (p) { PUNTI[v.nq][p.nome] = p.punti; });
+        }
+      });
+      // 📏 i conti, domanda per domanda
+      var offP = (log.Paky || []).map(function (e) { return e.dn - e.t; }).sort(function (a, b) { return a - b; });
+      offP = offP[Math.floor(offP.length / 2)];   // (l'ora di Paky, che tiene la partita, sull'orologio delle prove)
+      var scarti = [], dinaS = [], passi = [];
+      Object.keys(RIS).forEach(function (q) {
+        var R = RIS[q], n = R.ord.length, parte = R.parte - offP, cosa = "domanda " + q;
+        var sc = R.scelte, scelte = {}; Object.keys(sc).forEach(function (id) { scelte[sc[id]] = (scelte[sc[id]] || 0) + 1; });
+        var voluto = R.ord.map(function (i, k) { return { i: i, t: parte + k * R.passo, c: "R" }; }).concat([{ i: R.g, t: parte + n * R.passo + R.pausa, c: "G" }]);
+        var tPunti = parte + n * R.passo + R.pausa + R.punti;
+        var giuste = [0, 1, 2, 3].filter(function (i) { return i !== R.g && !scelte[i]; });
+        TUTTI.forEach(function (tel) {
+          var L = (log[tel] || []).filter(function (e) { return e.nq === +q; });
+          if (!L.length) return no(cosa + ": " + tel + " non ha visto il risultato");
+          var e0 = L[0];
+          // all'inizio: spente le sbagliate di nessuno, niente gettoni, niente punti
+          giuste.forEach(function (i) { if (e0.cl[i] !== "s") no(cosa + ": " + tel + " non vede spenta subito la sbagliata che nessuno ha scelto (" + e0.cl + ")"); });
+          if (e0.vis.some(function (x) { return x; }) && e0.t < parte - 50) no(cosa + ": " + tel + " vede i gettoni prima della rivelazione (" + e0.vis.join(",") + ")");
+          // i passi: in ordine, all'ora giusta
+          var tempi = [];
+          voluto.forEach(function (x, k) {
+            var e = L.filter(function (e) { return e.cl[x.i] === x.c; })[0];
+            if (!e) return no(cosa + ": " + tel + " non vede mai la risposta " + (x.i + 1) + " diventare " + (x.c === "G" ? "verde" : "rossa"));
+            var d = e.t - x.t; tempi.push(e.t);
+            if (tel === "Dina") dinaS.push(Math.round(d)); else scarti.push(Math.round(d));
+            if (tel !== "Dina" && (d < -40 || d > 120)) no(cosa + ": " + tel + " vede il passo " + (k + 1) + " a " + Math.round(d) + " ms dall'ora di chi tiene la partita");
+            if (tel === "Dina" && (d < -40 || d > W.BR.ritardo + 200)) no(cosa + ": Dina che guarda vede il passo " + (k + 1) + " a " + Math.round(d) + " ms");
+            if (e.vis[x.i] !== (scelte[x.i] || 0)) no(cosa + ": " + tel + " al passo " + (k + 1) + " vede " + e.vis[x.i] + " gettoni sulla risposta " + (x.i + 1) + " (dovevano essere " + (scelte[x.i] || 0) + ")");
+            // le risposte che escono dopo: ancora senza gettoni
+            voluto.slice(k + 1).forEach(function (y) { if (e.vis[y.i]) no(cosa + ": " + tel + " vede i gettoni della risposta " + (y.i + 1) + " prima del suo passo"); if (e.cl[y.i] === "R" || e.cl[y.i] === "G") no(cosa + ": " + tel + " vede la risposta " + (y.i + 1) + " prima del suo passo"); });
+            if (x.c === "G" && e.punti) no(cosa + ": " + tel + " vede i punti insieme alla giusta");
+            if (x.c === "G" && tel !== "Dina") {   // i punti in alto: ancora quelli di prima
+              GIOC.forEach(function (n2) { var nm = n2 === "Paky" ? "IL PAPPONE" : n2, idn = chi(C, n2).id, pr = PUNTI[q][nm] - (R.presi[idn] || 0);
+                var re = new RegExp("(^| )(📶 )?" + nm + "=([^ ]+)"), m = e.chips.match(re), vale = m ? m[3].replace(/\./g, "").replace("−", "-") : null;
+                if (vale !== null && +vale !== pr) no(cosa + ": " + tel + " vede i punti di " + nm + " già cambiati prima dei punti (" + m[3] + " invece di " + pr + ")"); });
+            }
+          });
+          if (tel === "Paky") for (var k2 = 1; k2 < n; k2++) passi.push(Math.round(tempi[k2] - tempi[k2 - 1]));
+          var eP = L.filter(function (e) { return e.punti; })[0];
+          if (!eP) no(cosa + ": " + tel + " non arriva ai punti");
+          else {
+            var dP = eP.t - tPunti; if (tel !== "Dina" && (dP < -40 || dP > 120)) no(cosa + ": " + tel + " vede i punti a " + Math.round(dP) + " ms dall'ora giusta");
+            if (L.some(function (e) { return e.top !== e0.top; })) no(cosa + ": " + tel + ": i riquadri delle risposte si spostano durante la rivelazione (" + e0.top + " → " + L.filter(function (e) { return e.top !== e0.top; })[0].top + ")");
+            // i nomi sui gettoni: tutti quelli che hanno scelto quella risposta
+            var attesi = [0, 1, 2, 3].map(function (i) { return GIOC.filter(function (n2) { return sc[chi(C, n2).id] === i; }).map(function (n2) { return n2 === tel ? "tu" : n2 === "Paky" ? "IL PAPPONE" : n2; }).sort().join(","); });
+            if (eP.nomi.join("|") !== attesi.join("|")) no(cosa + ": " + tel + " legge sui gettoni «" + eP.nomi.join(" | ") + "» (dovevano «" + attesi.join(" | ") + "»)");
+            if (+q === 2 && tel !== "Ugo") {
+              var prima2 = L.filter(function (e) { return !e.punti; }).map(function (e) { return e.senza; });
+              if (prima2.some(function (s) { return /visto/.test(s); })) no(cosa + ": " + tel + " legge «Senza risposta» prima dei punti");
+              if (!/visto: .*Senza risposta: Ugo/.test(eP.senza)) no(cosa + ": " + tel + " non legge «Senza risposta: Ugo» ai punti («" + eP.senza + "»)");
+            }
+            if (+q === 2 && tel === "Ugo" && /Senza risposta/.test(eP.senza)) no("Ugo legge «Senza risposta» su sé stesso: lo dice già la sua riga");
+          }
+        });
+        out.push(cosa + ": " + n + " sbagliate scelte (" + R.ord.map(function (i) { return i + 1; }).join(", ") + "), poi la " + (R.g + 1));
+      });
+      if (Object.keys(RIS).length < 3) no("risultati visti solo " + Object.keys(RIS).length + " volte su 3");
+      if (passi.some(function (p) { return Math.abs(p - 900) > 40; })) no("i passi non sono lunghi uguali (" + passi.join(", ") + " ms invece di 900)");
+      scarti.sort(function (a, b) { return a - b; }); dinaS.sort(function (a, b) { return a - b; });
+      out.push("tra chi gioca i passi arrivano da " + scarti[0] + " a " + scarti[scarti.length - 1] + " ms dall'ora di chi tiene la partita, Dina che guarda da " + dinaS[0] + " a " + dinaS[dinaS.length - 1] + " ms (rete a 150 ms)");
+      out.push("passi di " + passi.join(", ") + " ms");
+      errori();
+    } finally { W.BR.ritardo = rit0; }
+    return out.join(" · ");
+  } });
+  // 👀 quiz-b12 (6 dic 2026, il difetto dell'ospite: un'altra strada) online in 3 + Dina che guarda. Alla 2ª domanda della 1ª categoria il
+  //   telefono di Paky, che tiene la partita, perde la rete (come l'app ferma in un'altra app): dopo pochi secondi la partita la
+  //   porta avanti un amico; poi il telefono di Paky torna e rientra da giocatore. Da lì a OGNI voto e a OGNI risultato, su tutti e 4 i
+  //   telefoni, chi ha votato e scelto cosa, Paky compreso («tu» sul suo).
+  COPIONE.aggiungi(ID + "-b12", { nome: NOME + ": 👀 chi tiene la partita va via un attimo, un amico la prende, lui torna da giocatore: tutti vedono ancora le sue scelte", fai: async function () {
+    var r = await X.stanza(["Giulia", "Luca"], 3), C = r.C, P = r.P;
+    await X.comincia(C, P);
+    await W.apriTel("Dina", { hash: "gioco=" + ID + "&stanza=" + C + "&guarda=1", x: 555, prima: prima(3) });
+    if (!await W.aspetta(function () { return scena(F("Dina")); }, 8000)) no("Dina che guarda non vede la partita");
+    var TEL = ["Paky", "Giulia", "Luca", "Dina"], GIOC = ["Paky", "Giulia", "Luca"], visti = { voti: 0, ris: 0 }, fatto = false, vice = null, dopo = false, pill = "";
+    var nomeVisto = function (tel, n) { return tel === n ? "tu" : n === "Paky" ? "IL PAPPONE" : n; };
+    async function voto(v) {
+      var chiVota = { Paky: (v.giro) % 3, Giulia: (v.giro + 1) % 3, Luca: (v.giro + 2) % 3 }, ultimo = "";
+      await W.aspetta(function () { return GIOC.every(function (n) { return F(n).document.querySelectorAll(".quiz-vvoto.on .quiz-opz").length === 3; }); }, 6000);
+      GIOC.forEach(function (n) { X.vota(F(n), chiVota[n]); });
+      if (!dopo) return;
+      var atteso = function (tel) { return [0, 1, 2].map(function (j) { return GIOC.filter(function (n) { return chiVota[n] === j; }).map(function (n) { return nomeVisto(tel, n); }).sort().join(","); }); };
+      var ok = await W.aspetta(function () {
+        if (nomiVoto(F("Paky")).length) ultimo = TEL.map(function (tel) { return tel + " vede «" + nomiVoto(F(tel)).map(function (a) { return a.join(",") || "—"; }).join(" | ") + "»"; }).join("; ");
+        return TEL.every(function (tel) { return atteso(tel).join("|") === nomiVoto(F(tel)).map(function (a) { return a.slice().sort().join(","); }).join("|"); });
+      }, 4000);
+      if (!ok) no("categoria " + v.giro + " (dopo il cambio): al voto non tutti vedono chi ha votato cosa (l ultima volta: " + ultimo + ")");
+      visti.voti++;
+    }
+    async function risultato(v) {
+      if (!dopo) return;
+      var sc = v.ris.scelte, chiHa = {};
+      (v.players || []).forEach(function (p) { if (sc[p.id] != null) chiHa[p.nome === "IL PAPPONE" ? "Paky" : p.nome] = sc[p.id]; });
+      if (!("Paky" in chiHa)) no("categoria " + v.giro + ", domanda " + v.nd + ": la risposta di Paky non è arrivata a chi tiene la partita (" + vice + ")");
+      var atteso = function (tel) { return [0, 1, 2, 3].map(function (i) { return Object.keys(chiHa).filter(function (n) { return chiHa[n] === i; }).map(function (n) { return nomeVisto(tel, n); }).sort().join(","); }); };
+      var vede = function (tel) { return [0, 1, 2, 3].map(function (i) { return (nomiSu(F(tel), i) || []).slice().sort().join(","); }); };
+      var ok = await W.aspetta(function () { return vm(C).passo !== "risultato" || TEL.every(function (tel) { return F(tel) && atteso(tel).join("|") === vede(tel).join("|"); }); }, 9000);
+      if (!ok || vm(C).passo !== "risultato") no("categoria " + v.giro + ", domanda " + v.nd + " (dopo il cambio): al risultato non tutti vedono chi ha scelto cosa (" + TEL.map(function (tel) { return tel + " vede «" + vede(tel).map(function (x) { return x || "—"; }).join(" | ") + "», doveva «" + atteso(tel).join(" | ") + "»"; }).join("; ") + ")");
+      visti.ris++;
+    }
+    await X.gioca(C, {
+      voto: voto,
+      scegli: function (n, v, g) { var q = v.nq || 0; if (n === "Paky") return q % 2 ? g : (g + 1) % 4; if (n === "Giulia") return q % 3 ? g : (g + 2) % 4; return (g + 3) % 4; },
+      domanda: async function (v) {
+        if (fatto || v.giro !== 1 || v.nd !== 2) return;
+        fatto = true;
+        await W.dorme(300);
+        W.spegni("Paky");   // 📵 il telefono di Paky perde la rete (come l app che resta in un altra app e il telefono la ferma)
+        if (!await W.aspetta(function () { var t = vm(C).tiene; return t && t !== "host" && vm(C).fase === "gioco"; }, 25000)) no("il telefono di Paky si è fermato e nessuno porta avanti la partita");
+        vice = nomeDi(C, vm(C).tiene);
+        await W.dorme(1500);
+        W.riaccendi("Paky");   // 📱 torna
+        if (!await W.aspetta(function () { var p = chi(C, "Paky"); return p && !p.via && vm(C).tiene !== "host"; }, 20000)) no("Paky tornato non rientra da giocatore (" + JSON.stringify((vm(C).players || []).map(function (p) { return p.nome + (p.via ? " via" : ""); })) + ")");
+        if (!await W.aspetta(function () { return scena(F("Paky")); }, 8000)) no("Paky tornato non vede la partita");
+        pill = ((F("Paky").document.querySelector(".pillola,.sg-pillola,[class*=pillol]") || {}).textContent || "").trim().slice(0, 80);
+        dopo = true;
+      },
+      risultato: risultato
+    });
+    if (!vice) no("nessun cambio di chi tiene la partita");
+    if (visti.voti < 2) no("voti guardati dopo il cambio solo " + visti.voti + " volte");
+    if (visti.ris < 6) no("risultati guardati dopo il cambio solo " + visti.ris + " volte");
+    errori();
+    return "il telefono di Paky si ferma alla 2ª domanda, la partita la prende " + vice + (pill ? " (Paky legge «" + pill + "»)" : "") + "; dopo: voti guardati " + visti.voti + " volte e risultati " + visti.ris + " volte su 4 telefoni: tutti vedono le scelte di tutti, Paky compreso";
   } });
 })();

@@ -1,11 +1,11 @@
 # 🎯 Indovina il Numero (id `stima`)
 
-🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori, categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).
+🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori (da 2 dal 6 dic 2026, vedi in fondo), categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dell'originale, foto, copertina) sta in `D:/SG-stima-prove/LEGGIMI.md`.
 
 - Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
   fatte da `D:/SG-stima-prove/domande/fai-dati.js` (non si cambiano a mano). Le prove: `.agents/skills/prova-nel-browser/stima/prove.js`
-  (`stima-b1` … `stima-b6`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--mis 360x780,360x640,412x915] [--video]`.
+  (`stima-b1` … `stima-b9`). Foto e video di una partita: `stima/foto.js --porta 8991 --dove … [--mis 360x780,360x640,412x915] [--video]`.
 
 ## Come si gioca (4 dic 2026, chiesto dal proprietario tramite il Cervello: «costruisci direttamente»)
 1. **La stima segreta**: tutti la domanda, ognuno dà il suo NUMERO in segreto (45 s online; sullo stesso telefono ci si passa il telefono).
@@ -114,3 +114,20 @@ Prova nuova **stima-b6** (la colonna: scala della domanda anche nella foto, tacc
 forti sui tondi, il suono che sale e scende, il «toc», la precisione, ‹ ›, la domanda su di noi 0-100%, la rivelazione, e su tutte le
 domande il massimo e dove cade la risposta); stima-b5 controlla le righe accanto alla colonna e la scritta «Trascina su e giù».
 Foto prima/dopo (online in 4 + chi guarda, 360x780, 360x640, 412x915): D:/SG-stima-prove/colonna (`prima/`, `dopo/`, i fogli prima-dopo).
+
+## Si gioca da 2 (6 dic 2026, il proprietario tramite il Cervello: «fallo aprire a 2 il più in fretta possibile perché lo volevo provare»)
+- **Da 2 a 10**, online e sullo stesso telefono (`MIN` 2, il modo «Su questo telefono» `min: 2`; schede rifatte: la tessera dice 2–10, la
+  Sala e «Chi gioca?» partono in 2). Se in 2 uno esce del tutto la partita finisce, come prima (`VIVI` 2).
+- **Le fiche in 2**: due stime in fila, tutte e due ×2 (`quote`): «mi fido del mio numero o del suo?».
+- **Una stima sola in fila** (le stime uguali, o uno solo ha dato il numero; anche in 3 o più): niente fiche, non c'è niente da scegliere,
+  si va dritti al numero vero (`chiudiStima`). La riga ha i due nomi e chi l'ha data prende +300 (e il Centro se c'è).
+- **Le domande su di noi solo da 3**: in 2 la media è sempre a metà strada tra le due stime, quindi sarebbero SEMPRE pari (+300 a
+  tutti e due). Per questo in 2 non escono: la partita che comincia in 2 non le sceglie (`MIN_GRUPPO` 3) e una che arriva quando in
+  partita si è in 2 (uno è uscito) diventa una domanda vera (`unaVera`). Nelle regole «Domande su di noi (da 3 giocatori)» e la riga
+  «In due non ci sono: sareste sempre pari». La regola dei punti, se mai si giocasse in 2 (es. in 3 con uno solo che non risponde):
+  il secondo prende 0, come in Indovina il prezzo (`esitoGruppo`: conta chi gioca la domanda, presente o che ha dato il numero);
+  da 3 in su come prima (+300, +150, +50).
+- **I trofei solo da 3 in su** (`MIN_TROFEI` 3, `statDellaFine`): in 2 non si salva niente.
+Prove nuove **stima-b7** (online in 2: la domanda su di noi che diventa vera, le stime uguali senza fiche, le stime diverse ×2 e ×2,
+Dina guarda, Ugo arriva a metà e in 3 la domanda su di noi resta), **stima-b8** (online in 2: l'host ricarica, niente domande su di noi,
+niente trofei), **stima-b9** (sullo stesso telefono in 2, la tessera 2–10).

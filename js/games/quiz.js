@@ -32,27 +32,36 @@
   var NOMI_L = { corta: "Corta", normale: "Normale", lunga: "Lunga" };
   // i tempi in ms (le prove li accorciano con window.__QUIZ_TEMPI sul telefono di chi tiene la partita)
   //   fermo = i secondi in cui la domanda vale 500 (il tempo di leggere), scende = poi da 500 a 0; F = con la Fretta
-  var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 3200, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 6000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026)
-    grazia: 1200, ris: 4500, ris3: 4500, fumo: 2000,
-    poteri: 8000, poteriTutti: 1200 };   // ⚡ la schermata dei poteri (8 s; quando hanno deciso tutti, ancora 1,2 s per vedere l'ultimo tiro)
-  function tempi() { var o = {}, x = window.__QUIZ_TEMPI || {}; Object.keys(T_BASE).forEach(function (k) { o[k] = x[k] != null ? +x[k] : T_BASE[k]; }); return o; }
+  // ✍️ LA DOMANDA CHE SI SCRIVE (5 dic 2026 sera, il proprietario: «la domanda non compare subito insieme alle risposte e il tempo, ma si
+  //    scrive pian piano; appena finisce la domanda escono le 4 risposte e parte il tempo»; «diamo un tempo fisso di lettere»): ogni carattere,
+  //    spazi compresi, esce ogni SCRIVI_MS, uguale per tutte le domande. Le risposte escono a inizio + lunghezza × SCRIVI_MS: lo calcola chi
+  //    tiene la partita, lo mette nella foto e ogni telefono lo mostra all’orologio di chi tiene la partita (come la Mini Asta). Prima: niente
+  //    risposte, niente 500, niente malus, e i tocchi non valgono.
+  var SCRIVI_MS = 60;
+  var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 3200, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 8000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026; con la Fretta 2 + 8, non più 2 + 6: «la metà del tempo mi sembra eccessivo», 5 dic sera)
+    grazia: 1200, ris: 3500, ris3: 3500, fumo: 2000,   // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
+    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800,   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
+    poteri: 8000, poteriTutti: 1200,
+    scrivi: 0 };   // ✍️ ogni quanto esce una lettera della domanda (0 = SCRIVI_MS; le prove la accorciano)   // ⚡ la schermata dei poteri (8 s; quando hanno deciso tutti, ancora 1,2 s per vedere l'ultimo tiro)
+  function tempi() { var o = {}, x = window.__QUIZ_TEMPI || {}; Object.keys(T_BASE).forEach(function (k) { o[k] = x[k] != null ? +x[k] : T_BASE[k]; }); if (!(o.scrivi > 0)) o.scrivi = SCRIVI_MS; return o; }
   // 📐 LA REGOLA DEI MALUS (5 dic 2026 sera, il proprietario: «solo i rettangoli… devono avere il ghiaccio… le bombe devono girare solo
-  //    attorno alle domande, non pure sopra, sotto… se no che senso ha? Perché dovrei cliccare sopra?»). Vale per tutti e 7 e per ogni malus nuovo:
-  //    - un malus agisce SOLO dentro i 4 riquadri delle risposte (la melma, il ghiaccio, le bombe e il loro fumo, il tarlo, lo specchio, la giostra);
+  //    attorno alle domande, non pure sopra, sotto… se no che senso ha? Perché dovrei cliccare sopra?»). Vale per tutti e 6 e per ogni malus nuovo:
+  //    - un malus agisce SOLO dentro i 4 riquadri delle risposte (la melma, il ghiaccio, le bombe e il loro fumo, i morsi del tarlo, la giostra);
   //    - non tocca MAI le parti vuote dello schermo, la domanda, i punteggi o il numero dei punti (il 500);
-  //    - la domanda resta sempre pulita e leggibile (niente tarlo né specchio sulla domanda);
+  //    - la domanda resta sempre pulita e leggibile (niente tarlo sulla domanda);
   //    - un malus non fa MAI toccare una risposta per sbaglio.
   //    (La Fretta non ha un posto: cambia solo il tempo e il colore del numero.) Prova quiz-b8.
   var MALUS = {
     melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
-    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", desc: "Tre bombe camminano sulle risposte: se ne tocchi una, fumo per 2 secondi." },
+    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", desc: "Cinque bombe camminano piano sulle risposte: se ne tocchi una, fumo per 2 secondi." },
     ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
-    giostra: { e: "🌀", f: "1f300", art: "la", nome: "Giostra", desc: "Le risposte cambiano posto due volte." },
-    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", desc: "Si mangia un po' di lettere delle risposte." },
-    specchio: { e: "🪞", f: "1fa9e", art: "lo", nome: "Specchio", desc: "Le risposte scritte allo specchio." },
-    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", desc: "Metà del tempo: i punti scendono il doppio più in fretta." }
+    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
+    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
+    // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera, il proprietario: «l'unica cosa che toglierei è lo specchio»)
+    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" }
   };
   var TIPI = Object.keys(MALUS);
+  var BOMBE_N = 5, GIOSTRA_OGNI = 2000;   // 💣 quante bombe; 🎠 ogni quanto la giostra cambia di posto le risposte (5 dic 2026 sera: più cattivi)
   // 🧪 la prova da solo: quanti Bot, quanto sanno (uno a testa), i malus che il proprietario deve vedere su di sé per primi
   var BOT_N = 3, BOT_BRAVI = [0.72, 0.6, 0.48], BOT_VISTOSI = ["melma", "bombe", "ghiaccio"], BOT_TIRA = 0.45, BOT_A_TE = 0.7;
 
@@ -71,12 +80,20 @@
     return Math.max(0, Math.ceil(PUNTI / 10 * (1 - Math.min(ms - f, s) / s)) * 10);
   }
   function limDi(T, fretta) { return fretta ? T.fermoF + T.scendeF : T.fermo + T.scende; }
+  function rivFine(R) { return R.parte + (R.ord || []).length * R.passo + R.pausa + R.punti; }   // 👀 quando la rivelazione arriva ai punti (ora di chi tiene la partita)
   function mescola(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   // un caso col seme: gli effetti dei malus (lettere mangiate, giostra, bombe, melma)
   function semeDi(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rndDa(seed) { var a = seed || 1; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function ARG() { return window.SG_QUIZ_ARG || []; }
   function argDi(id) { var a = ARG(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return { id: id, nome: String(id || "?"), corto: String(id || "?"), icona: "💡", em: "1f4a1", colore: "#7a5be0" }; }
+  // 🎨 (5 dic 2026 sera) le coppie di categorie coi colori più simili (colore pieno, luce della scena o tasto: D:/SG-quiz-prove/grafica-c/vicini-nuovi.js):
+  //    nel voto non escono mai insieme, così le tre carte non si somigliano mai. Se cambia un colore in data/quiz-domande.js, si rifà la lista.
+  var VICINI = ("calcio-musicaita motori-libri sport-cucina sport-storia cucina-cartoni cucina-famosi musicamondo-natura musicamondo-miti " +
+    "natura-videogiochi natura-italia natura-geografia natura-miti geografia-numeri geografia-videogiochi geografia-italia numeri-scienza " +
+    "numeri-parole numeri-anni80 scienza-tecnologia tecnologia-spazio tecnologia-serietv spazio-cinema cinema-arte cinema-giochi " +
+    "videogiochi-parole videogiochi-italia arte-musicaita cartoni-storia parole-anni80 diritto-serietv giochi-moda storia-libri").split(" ");
+  function vicini(a, b) { return VICINI.indexOf(a + "-" + b) >= 0 || VICINI.indexOf(b + "-" + a) >= 0; }
   function hashQ(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   // la memoria delle domande uscite, sul telefono di chi tiene la partita (prima le mai uscite, poi quelle uscite da più tempo)
   var MEM_K = "sg-quiz-uscite";
@@ -95,7 +112,7 @@
     var IO = t.mioId || "host";   // chi tiene la partita (dopo un subentro è il vice, col suo id da amico): MAI "host" fisso
     var lung0 = !prova && LUNGHEZZE[imp.lung] ? imp.lung : "normale";   // (la prova: 15 domande, come la Normale)
     var H = { fase: "lobby", codice: "…", pronta: false, lung: lung0, giri: LUNGHEZZE[lung0], giro: 0, nd: 0, nq: 0, partita: 0, passo: "voto", prima: null,
-      classifica: null, scadenza: 0, avvio: 0, to: null, rip: 0,
+      classifica: null, scadenza: 0, avvio: 0, esce: 0, to: null, rip: 0,
       players: [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), punti: 0, giuste: 0 }],
       guarda: [], prossimi: [],
       opz: [], voti: {}, offerte: [], usate: [], luce: null, luceFine: 0, cat: null,
@@ -107,6 +124,14 @@
       H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
       ["opz", "offerte", "usate", "qui", "colpi", "colpiOra"].forEach(function (k) { if (!Array.isArray(H[k])) H[k] = []; });
       ["voti", "mani", "risp", "tirato", "colpitiCat", "passa", "mani0"].forEach(function (k) { if (!H[k] || typeof H[k] !== "object") H[k] = {}; });
+      // 🪞 (5 dic 2026 sera) lo Specchio non c'è più: chi l'aveva in mano (una copia di prima) ne ha un altro che non aveva, quello in arrivo sparisce
+      Object.keys(H.mani).concat(Object.keys(H.mani0)).forEach(function (id) {
+        var m = Array.isArray(H.mani[id]) ? H.mani[id] : [], m0 = Array.isArray(H.mani0[id]) ? H.mani0[id] : [];
+        var altro = TIPI.filter(function (x) { return m.indexOf(x) < 0 && m0.indexOf(x) < 0; })[0];
+        function pulisci(l) { return l.map(function (x) { return MALUS[x] ? x : altro; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
+        H.mani[id] = pulisci(m); H.mani0[id] = pulisci(m0);
+      });
+      H.colpi = H.colpi.filter(function (c) { return c && MALUS[c.m]; }); H.colpiOra = H.colpiOra.filter(function (c) { return c && MALUS[c.m]; });
       H.players.forEach(function (p) {
         if (p.id !== IO && !p.via && p.id !== (R.daRiserva && R.vecchioHost)) attesi.push(p.id);
         p.forse = false; p.via = p.id !== IO; p.giuste = p.giuste || 0; if (p.id === IO) p.omino = t.mioOmino(p.nome);
@@ -162,6 +187,7 @@
       },
       onMsg: function (id, m) {
         if (!m || !m.t) return;
+        if (m.t === "ora") { rete.inviaVeloce({ t: "ora", to: id, c: m.c, h: Date.now() }); return; }   // ✍️⏱️ il botta e risposta dell'orologio
         if (m.t === "join") {
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (!p && !t.puoSedersi(id, nome)) {
@@ -221,14 +247,17 @@
         luce: H.passo === "scelta" && H.luce ? { seq: H.luce.seq, dur: H.luce.dur, resta: Math.max(0, H.luceFine - ora) } : null,
         usate: H.usate, cat: inVoto ? null : H.cat,
         dom: inDom && H.dom ? { k: H.dom.k, q: H.dom.q, r: H.dom.r } : null,
-        dopo: H.passo === "domanda" ? ora - H.avvio : 0,   // da quanti ms la domanda è partita
+        dopo: H.passo === "domanda" ? ora - H.esce : 0,   // da quanti ms sono uscite le risposte (negativo: la domanda si sta scrivendo; per l'app di prima)
+        // ✍️ quando ha cominciato a scriversi la domanda e quando escono le risposte, sull'orologio di chi tiene la partita, e l'ora di questa foto
+        //    (ogni telefono le mostra all'ora di chi tiene la partita: oraH)
+        h0: H.passo === "domanda" || H.passo === "risultato" ? H.avvio : 0, esce: H.passo === "domanda" || H.passo === "risultato" ? H.esce : 0, ora: ora,
         T: { fermo: TM.fermo, scende: TM.scende, fermoF: TM.fermoF, scendeF: TM.scendeF, fumo: TM.fumo },
         risposto: H.passo === "domanda" ? Object.keys(H.risp) : [],
         ris: H.passo === "risultato" ? H.ris : null,
         colpi: inDom ? H.colpiOra : inPot ? H.colpi : [],
         pieni: pieni, tipiIn: tipiIn, puo: puoTirare(), mano: MANO_L[H.lung] || 4,
         ndP: inPot ? H.ndP : 0, tirato: inPot ? Object.keys(H.tirato) : [], passa: inPot ? Object.keys(H.passa) : [],
-        scelgono: inPot ? chiSceglie().map(function (p) { return p.id; }) : [], om: inPot ? ominiPiccoli() : null,
+        scelgono: inPot ? chiSceglie().map(function (p) { return p.id; }) : [], om: inPot || H.passo === "risultato" ? ominiPiccoli() : null,   // (👀 al risultato i gettoni sulle risposte)
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
         guarda: H.guarda,
         stat: H.fase === "fine" ? H.statFine : null, pid: H.fase === "fine" ? H.pid : null,
@@ -292,10 +321,10 @@
       if (Math.random() < 0.1) return;
       var lim = limDi(TM, haFretta(b.id)), colpito = H.colpiOra.some(function (c) { return c.a === b.id; });
       var ms = 1400 + Math.random() * (TM.fermo + 4000) + (colpito ? 1500 + Math.random() * 2500 : 0);
-      ms = Math.max(300, Math.min(ms, lim - 500));
+      ms = Math.max(300, Math.min(ms, lim - 500));   // (dall'uscita delle risposte: prima i Bot leggono la domanda come tutti)
       var giusta = Math.random() < (b.sa || 0.6), altre = [0, 1, 2, 3].filter(function (x) { return x !== D.g; });
       var i = giusta ? D.g : altre[Math.floor(Math.random() * altre.length)];
-      dopo(ms, function () { if (H.passo === "domanda" && H.dom === D) risponde(b, { k: D.k, i: i, ms: ms }); });
+      dopo(Math.max(0, H.esce - Date.now()) + ms, function () { if (H.passo === "domanda" && H.dom === D) risponde(b, { k: D.k, i: i, ms: ms }); });
     }
     // il malus per q: con lui prima quelli che si vedono (melma, bombe, ghiaccio); mai uno che q ha già in arrivo
     function tipoPer(b, q) {
@@ -370,8 +399,10 @@
       ferma();
       var tutte = ARG().map(function (a) { return a.id; }).filter(function (id) { return H.usate.indexOf(id) < 0; });
       if (tutte.length < OPZ) tutte = ARG().map(function (a) { return a.id; });
-      var opz = mescola(tutte.filter(function (id) { return H.offerte.indexOf(id) < 0; })).slice(0, OPZ);
-      if (opz.length < OPZ) opz = opz.concat(mescola(tutte.filter(function (id) { return opz.indexOf(id) < 0; })).slice(0, OPZ - opz.length));
+      // (🎨 mai due categorie coi colori simili tra le tre: prima le mai proposte, poi le altre; se proprio non basta, come capita)
+      var prendi3 = function (lista, gia, regola) { lista.forEach(function (id) { if (gia.length < OPZ && gia.indexOf(id) < 0 && (!regola || !gia.some(function (g) { return vicini(g, id); }))) gia.push(id); }); return gia; };
+      var nuove = mescola(tutte.filter(function (id) { return H.offerte.indexOf(id) < 0; })), altre = mescola(tutte.filter(function (id) { return H.offerte.indexOf(id) >= 0; }));
+      var opz = prendi3(nuove, [], true); prendi3(altre, opz, true); prendi3(nuove.concat(altre), opz, false);
       if (window.__quizOpz && window.__quizOpz.length) opz = window.__quizOpz.shift().slice(0, OPZ);   // (prove e foto)
       H.opz = opz; opz.forEach(function (id) { if (H.offerte.indexOf(id) < 0) H.offerte.push(id); });
       H.voti = {}; H.cat = null; H.luce = null; H.ris = null; H.dom = null;
@@ -439,7 +470,7 @@
       var r = mescola([0, 1, 2, 3]);
       return { k: scelta.k, q: scelta.q[1], r: r.map(function (j2) { return scelta.q[2 + j2]; }), g: r.indexOf(0) };
     }
-    // domanda, risposte e malus arrivano insieme
+    // ✍️ la domanda si scrive (SCRIVI_MS a carattere), poi arrivano risposte e malus insieme e parte il 500
     function domanda(nd) {
       ferma();
       H.nd = nd; H.nq++;
@@ -454,13 +485,15 @@
       H.colpiOra = ok; H.colpi = []; H.tirato = {}; H.passa = {};
       ok.forEach(function (c) { piu(c.da, "tiri", 1); });   // 🏆 un malus conta quando arriva davvero
       H.risp = {}; H.ris = null; H.avvio = Date.now(); H.passo = "domanda";
-      H.scadenza = H.avvio + limDi(TM, false);
+      H.esce = H.avvio + String(H.dom.q || "").length * TM.scrivi;   // ✍️ quando escono le risposte (uguale per tutti: lo dice la foto)
+      H.scadenza = H.esce + limDi(TM, false);
       bd();
       Object.keys(rimandati).forEach(function (id) { if (pById(id) && !pById(id).via) privato(id, manoMsg(id)); });
-      H.to = setTimeout(function () { H.to = null; risultato(); }, limDi(TM, false) + TM.grazia);
+      H.to = setTimeout(function () { H.to = null; risultato(); }, Math.max(0, H.esce - Date.now()) + limDi(TM, false) + TM.grazia);
     }
     function risponde(p, m) {
       if (H.passo !== "domanda" || !H.dom || m.k !== H.dom.k || H.risp[p.id]) return;
+      if (Date.now() < H.esce - 250) return;   // ✍️ un tocco arrivato prima che escano le risposte non vale (250 ms per gli orologi stimati)
       var i = +m.i; if (!(i >= 0 && i < 4)) return;
       var lim = limDi(TM, haFretta(p.id));
       H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)) };   // il tempo lo misura il suo telefono (la rete non pesa)
@@ -490,13 +523,19 @@
         else { pr[p.id] = v ? -v : 0; p.punti -= v; }
       });
       if (H.nd === DOM_GIRO) Object.keys(H.gCat || {}).forEach(function (id) { if (H.gCat[id] >= DOM_GIRO) piu(id, "catPerfette", 1); });
-      H.ris = { g: H.dom.g, scelte: sc, presi: pr };
+      // 👀 la rivelazione a passi (6 dic 2026, il proprietario: «escono i puntini di quello che le persone hanno risposto, a partire da chi
+      //   ha sbagliato fino a chi ha fatto giusto… non tutto insieme»): le sbagliate scelte da qualcuno una alla volta, in ordine a caso
+      //   (mai dalla più votata: lo decide chi tiene la partita e va nella foto, uguale per tutti), poi la giusta, poi i punti. I tempi
+      //   dipendono SOLO da quante sbagliate sono state scelte (il ritmo non svela niente); l'ora di partenza è quella di chi tiene la partita.
+      var sbagl = [];
+      Object.keys(sc).forEach(function (id) { if (sc[id] !== H.dom.g && sbagl.indexOf(sc[id]) < 0) sbagl.push(sc[id]); });
+      sbagl.sort();
+      H.ris = { g: H.dom.g, scelte: sc, presi: pr, ord: mescola(sbagl), parte: Date.now() + TM.rivVia, passo: TM.rivPasso, pausa: TM.rivPausa, punti: TM.rivPunti };
       memSegna(H.dom.k);
       H.passo = "risultato";
-      var ms = H.nd < DOM_GIRO ? TM.ris : TM.ris3;
-      H.scadenza = Date.now() + ms;
+      H.scadenza = rivFine(H.ris) + (H.nd < DOM_GIRO ? TM.ris : TM.ris3);
       bd();
-      H.to = setTimeout(function () { H.to = null; dopoRis(); }, ms);
+      H.to = setTimeout(function () { H.to = null; dopoRis(); }, Math.max(0, H.scadenza - Date.now()));
     }
     function dopoRis() {
       if (H.nd < DOM_GIRO) return vaiPoteri(H.nd + 1);
@@ -594,15 +633,60 @@
   }
 
   // =========================================================
+  //  ⏱️ L'OROLOGIO DI CHI TIENE LA PARTITA (5 dic 2026 sera, per la domanda che si scrive: le risposte escono nello stesso momento
+  //  su tutti i telefoni). Come la Mini Asta: ogni ospite chiede l'ora a chi tiene la partita ({ t: "ora", c } → { t: "ora", to, c, h })
+  //  e tiene il viaggio più corto (il più preciso); in più ogni foto porta la sua ora (vm.ora): chi la riceve sa che l'ora di chi tiene
+  //  la partita è almeno quella (chi guarda soltanto non può chiedere: usa solo questa). Si rifà tutto quando cambia chi tiene la
+  //  partita e quando l'orologio del telefono salta (Date.now confrontato con performance.now, che non salta). MAI l'ora del
+  //  telefono presa così com'è.
+  // =========================================================
+  var QO = { off: 0, cam: [], stima: null, di: null, base: null, ping: null };
+  function oraH(cb) { if (!cb || cb.sonoHost) return Date.now(); saltoQO(); return Date.now() + QO.off; }
+  function azzeraQO(di) { QO.cam = []; QO.stima = null; QO.off = 0; QO.di = di; QO.base = window.performance && performance.now ? Date.now() - performance.now() : null; }
+  function contaQO() {
+    var b = null; QO.cam.forEach(function (c) { if (!b || c.rtt < b.rtt) b = c; });
+    var o = b ? b.off : null;
+    if (QO.stima != null && (o == null || QO.stima > o)) o = QO.stima;   // (la foto dice che l'ora di là è ALMENO quella)
+    QO.off = o == null ? 0 : o;
+  }
+  function campioneQO(c, h) {
+    var adesso = Date.now(), rtt = adesso - c;
+    if (!(rtt >= 0 && rtt < 20000) || !(h > 0)) return;
+    QO.cam.push({ rtt: rtt, off: h + rtt / 2 - adesso }); if (QO.cam.length > 16) QO.cam.shift();
+    contaQO();
+  }
+  function stimaQO(h) { if (!(h > 0)) return; var x = h - Date.now(); if (QO.stima == null || x > QO.stima) { QO.stima = x; contaQO(); } }
+  function saltoQO() {
+    if (!(window.performance && performance.now)) return;
+    var b = Date.now() - performance.now();
+    if (QO.base == null) { QO.base = b; return; }
+    if (Math.abs(b - QO.base) > 300) { azzeraQO(QO.di); if (QO.ping) QO.ping(5); }   // l'orologio del telefono è saltato: si rimisura
+  }
+
+  // =========================================================
   //  OSPITE: disegna le foto dell'host e manda solo le sue mosse
   // =========================================================
   function ospite(t, codice) {
     if (!(window.SGNet && SGNet.disponibile())) return senzaRete(t);
-    var S = { rete: null, myId: null, nome: "", vm: null };
+    var S = { rete: null, myId: null, nome: "", vm: null, chiuso: false };
+    azzeraQO(null);
+    // ⏱️ l'ora a chi tiene la partita: 5 subito (e quando cambia chi la tiene), una ogni 4 s durante la partita, 3 al ritorno in primo piano
+    function chiediOra(n) {
+      if (t.guarda) return;   // (chi guarda soltanto non può mandare niente: usa l'ora delle foto)
+      for (var k = 0; k < n; k++) setTimeout(function () { if (!S.chiuso && S.rete && S.myId) S.rete.invia({ t: "ora", c: Date.now() }); }, k * 150);
+    }
+    QO.ping = chiediOra;
+    var ivOra = setInterval(function () {
+      if (S.chiuso) return clearInterval(ivOra);
+      if (S.vm && S.vm.fase === "gioco" && UI && UI.s && document.body.contains(UI.s)) chiediOra(1);
+    }, 4000);
+    function sveglia() { if (!document.hidden && !S.chiuso) { saltoQO(); chiediOra(3); } }
+    document.addEventListener("visibilitychange", sveglia);
+    function chiusa() { S.chiuso = true; clearInterval(ivOra); document.removeEventListener("visibilitychange", sveglia); if (QO.ping === chiediOra) QO.ping = null; }
     var cb = { sonoHost: false, myId: null,
       onMossa: function (m) { if (S.rete) S.rete.invia(Object.assign({ t: "mossa" }, m)); },
       onEsci: function () {
-        function via() { if (S.rete) S.rete.chiudi(); t.esci(); }
+        function via() { chiusa(); if (S.rete) S.rete.chiudi(); t.esci(); }
         if (t.guarda) return t.conferma("Smetti di guardare?", null, "Esci", via);
         if (S.vm && S.vm.fase === "gioco") return t.conferma("Uscire dalla partita?", null, "Esci", via);
         via();
@@ -621,14 +705,19 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); chiediOra(5); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
-          if (m.t === "vm") { S.vm = m.vm; disegna(t, m.vm, cb); }
+          if (m.t === "ora") return campioneQO(+m.c, +m.h);
+          if (m.t === "vm") {
+            if (m.vm && m.vm.tiene !== QO.di) { azzeraQO(m.vm.tiene); chiediOra(5); }   // (chi tiene la partita è cambiato: un altro orologio)
+            if (m.vm) stimaQO(+m.vm.ora);
+            S.vm = m.vm; disegna(t, m.vm, cb);
+          }
           else riceviPriv(m);
         },
-        onChiuso: function (perche) { errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },
+        onChiuso: function (perche) { chiusa(); errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },
         onErrore: function () { if (S.rete) S.rete.chiudi(); erroreRete(t, "Non riesco a entrare nella stanza.", collega); }
       });
       if (!S.rete) senzaRete(t);
@@ -714,6 +803,48 @@
   }
   function vuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function nomeIn(vm, id, myId) { if (id === myId) return "te"; var p = vm.players.filter(function (x) { return x.id === id; })[0]; return p ? p.nome : "?"; }
+  
+  // ─── 🎨 LA GRAFICA C (5 dic 2026 sera, il proprietario: «la C con le risposte in rilievo della B e il display della A… vogliamo fare
+  //     che c'è un colore per ogni categoria?»). La scena prende il colore della categoria (29 colori diversi in data/quiz-domande.js) con
+  //     la sua emoji 3D grande e leggera nell'angolo; il voto, l'attesa e la classifica hanno la scena neutra (nel voto ogni carta ha già
+  //     il suo colore). I colori si calcolano qui (niente color-mix: i telefoni vecchi non lo conoscono); il fondo dietro le scritte resta
+  //     scuro abbastanza perché si leggano (bianco almeno 4,5:1: luminanza del fondo fino a 0,12). Il cambio di categoria è una
+  //     dissolvenza: il fondo nuovo sale sopra il vecchio in 0,6 s (solo opacity), mai un lampo.
+  var NOTTE = [17, 20, 46], COLORI_CAT = {};
+  function rgbDi(h) { h = String(h || "#7a5be0").replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); var n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function aLin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function daLin(x) { x = x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(x * 255))); }
+  function lumDi(c) { return 0.2126 * aLin(c[0]) + 0.7152 * aLin(c[1]) + 0.0722 * aLin(c[2]); }
+  function aLum(c, L) { var l = lumDi(c) || 0.001; return c.map(function (x) { return daLin(aLin(x) * L / l); }); }   // la stessa tinta alla luminanza L
+  function mescolaC(a, b, t) { return a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }); }
+  function rgbaC(c, a) { return a == null ? "rgb(" + c.join(",") + ")" : "rgba(" + c.join(",") + "," + a + ")"; }
+  function coloriCat(hex) {
+    if (COLORI_CAT[hex]) return COLORI_CAT[hex];
+    var c = rgbDi(hex), tx = c, l = lumDi(c);   // (la luce della scena tiene un po' della chiarezza del colore: le 29 si distinguono anche scurite, grafica-c/scene.js)
+    for (var i = 0; i < 20 && lumDi(tx) < 0.5; i++) tx = mescolaC(tx, [255, 255, 255], 0.12);   // (il nome sul fondo scuro: schiarito finché si legge)
+    return (COLORI_CAT[hex] = { qc: rgbaC(c), qtx: rgbaC(tx), qa: rgbaC(c, 0.36), qb: rgbaC(c, 0.72), qg: rgbaC(c, 0.32),
+      s1: aLum(c, Math.min(0.125, 0.045 + 0.1 * Math.pow(l, 0.75))), s2: aLum(mescolaC(NOTTE, c, 0.5), Math.min(0.045, 0.018 + 0.03 * Math.pow(l, 0.75))) });
+  }
+  function varsCat(n, hex) { var k = coloriCat(hex); ["qc", "qtx", "qa", "qb", "qg"].forEach(function (x) { n.style.setProperty("--" + x, k[x]); }); }
+  var FONDO_NEUTRO = "radial-gradient(110% 55% at 88% 4%,rgba(122,91,224,.34),rgba(122,91,224,0) 70%),radial-gradient(90% 45% at 0% 104%,rgba(224,34,90,.2),rgba(224,34,90,0) 72%),linear-gradient(180deg,#1c1942 0%,#11142e 78%)";
+  function fondoCat(hex) {
+    if (!hex) return FONDO_NEUTRO;
+    var k = coloriCat(hex);
+    return "radial-gradient(110% 55% at 88% 4%," + rgbaC(k.s1, 0.95) + "," + rgbaC(k.s1, 0) + " 70%),radial-gradient(90% 45% at 0% 104%," + rgbaC(k.s1, 0.4) + "," + rgbaC(k.s1, 0) + " 72%),linear-gradient(180deg," + rgbaC(k.s2) + " 0%,#11142e 78%)";
+  }
+  // la scena della categoria a (null = neutra): un fondo nuovo che sale sopra il vecchio; i vecchi si tolgono quando è arrivato
+  function tingi(ui, a, subito) {
+    var k = a ? String(a.id) : "";
+    if (ui.tinta === k) return;
+    ui.tinta = k;
+    var L = ui.el("div", { class: "quiz-fl" + (subito ? " su" : "") });
+    L.style.background = fondoCat(a && a.colore);
+    if (a) L.appendChild(ico(ui.el, a.em, a.icona, "quiz-wm", true));
+    varsCat(ui.scena, a ? a.colore : "#7a5be0");
+    ui.fondo.appendChild(L);
+    if (!subito) { void L.offsetWidth; L.classList.add("su"); }
+    setTimeout(function () { while (ui.fondo.firstChild && ui.fondo.firstChild !== L) ui.fondo.removeChild(ui.fondo.firstChild); }, subito ? 0 : 700);
+  }
 
   function creaSchermo(t, cb) {
     stile();
@@ -730,13 +861,16 @@
     ui.vas = el("div", { class: "quiz-vassoio via" });
     ui.avviso = el("div", { class: "quiz-avviso" });
     ui.targa = !!t.guarda && !t.eliminazione;
-    ui.scena = el("div", { class: "quiz-scena" + (ui.targa ? " quiz-con-targa" : "") }, [el("div", { class: "quiz-barra" }, [esci, ui.info]), ui.punti, ui.centro, ui.vas, ui.avviso]);
+    ui.fondo = el("div", { class: "quiz-fondi" });   // 🎨 il fondo della scena (la grafica C)
+    ui.scena = el("div", { class: "quiz-scena" + (ui.targa ? " quiz-con-targa" : "") }, [ui.fondo, el("div", { class: "quiz-barra" }, [esci, ui.info]), ui.punti, ui.centro, ui.vas, ui.avviso]);
+    tingi(ui, null, true);
     s._contenuto.appendChild(ui.scena);
     t.mostra(s);
     return ui;
   }
 
   function aggiorna(ui, vm, cb) {
+    if (vm.colpi) vm.colpi = vm.colpi.filter(function (c) { return c && MALUS[c.m]; });   // (🪞 un potere che non c'è più, da chi ha ancora l'app di prima)
     ui.vm = vm; ui.cb = cb;
     var io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
     ui.guardo = !io || io.via;
@@ -750,7 +884,7 @@
     chips(ui, vm, cb);
     var vista = vm.passo === "ripresa" ? "attesa" : (vm.passo === "voto" || vm.passo === "scelta") ? "voto" : vm.passo === "argomento" ? "arg" : vm.passo === "poteri" ? "pot" : "dom";
     if (ui.vista !== vista) {
-      ui.vista = vista;
+      ui.vista = vista; ui.scena.setAttribute("data-v", vista);
       ui.vVoto.box.classList.toggle("on", vista === "voto");
       ui.vArg.box.classList.toggle("on", vista === "arg");
       ui.vDom.box.classList.toggle("on", vista === "dom");
@@ -758,6 +892,8 @@
       ui.vAttesa.box.classList.toggle("on", vista === "attesa");
       if (vista !== "dom" && ui.D) { togliEffetti(ui, ui.D); ui.D = null; }
     }
+    // 🎨 la scena: neutra nel voto (finché la luce non ha scelto) e nell'attesa, del colore della categoria nel resto
+    tingi(ui, vista === "attesa" ? null : vista === "voto" ? (vm.passo === "scelta" && ui.vVoto.vinto && ui.vVoto.vintoId ? argDi(ui.vVoto.vintoId) : null) : argDi(vm.cat));
     if (vista === "voto") aggiornaVoto(ui, vm, cb);
     else if (vista === "arg") aggiornaArg(ui, vm);
     else if (vista === "dom") aggiornaDom(ui, vm, cb);
@@ -774,7 +910,11 @@
     ui.punti.classList.toggle("tanti", vm.players.length > 6);
     ui.punti.classList.toggle("guardo", !!ui.guardo);   // 👀 chi guarda vede la ✓ di chi ha già risposto (mai cosa: le risposte solo al risultato)
     var kc = vm.dom ? vm.dom.k : "";
+    var scriveOra = vm.passo === "domanda" && vm.dom && (!ui.D || ui.D.k !== vm.dom.k || ui.D.scrive);   // ✍️ mentre si scrive la domanda i poteri non si vedono
     var fatti = vm.passo === "domanda" ? (vm.risposto || []) : vm.passo === "voto" ? Object.keys(vm.voti || {}) : vm.passo === "poteri" ? (vm.tirato || []).concat(vm.passa || []) : [];
+    // 👀 al risultato i punti in alto cambiano solo quando la rivelazione arriva ai punti (prima si vedrebbe chi ha fatto giusto)
+    var Dr = ui.D, rivOk = !!(Dr && Dr.riv && Dr.riv.pOk && vm.dom && Dr.k === vm.dom.k && Dr.kRis === Dr.k + "|" + vm.nq);
+    var primaDeiPunti = vm.passo === "risultato" && !!vm.ris && !rivOk;
     vm.players.forEach(function (p) {
       var c = ui.chip[p.id];
       if (!c) {
@@ -784,16 +924,17 @@
       }
       var nm = (p.forse ? "📶 " : "") + p.nome;
       if (c.nome.textContent !== nm) c.nome.textContent = nm;
-      var pt = fmtN(p.punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
-      c.pt.classList.toggle("neg", p.punti < 0);
+      var punti = primaDeiPunti ? p.punti - (vm.ris.presi[p.id] || 0) : p.punti;
+      var pt = fmtN(punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
+      c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
       c.box.classList.toggle("via", !!p.via || !!p.forse);
       c.box.classList.toggle("fatto", fatti.indexOf(p.id) >= 0);
-      var miei = (vm.colpi || []).filter(function (x) { return x.a === p.id; });
+      var miei = scriveOra ? [] : (vm.colpi || []).filter(function (x) { return x.a === p.id; });
       var km = kc + "|" + miei.map(function (x) { return x.m; }).join(",");
-      if (c.km !== km) { c.km = km; vuota(c.mal); miei.forEach(function (x) { c.mal.appendChild(ico(ui.el, MALUS[x.m].f, MALUS[x.m].e)); }); c.box.classList.toggle("colpito", miei.length > 0); }
+      if (c.km !== km) { c.km = km; vuota(c.mal); miei.forEach(function (x) { c.mal.appendChild(icoP(ui.el, x.m)); }); c.box.classList.toggle("colpito", miei.length > 0); }
       // a risultato: «+420» verde o «−380» rosso che sale
-      if (vm.passo === "risultato" && vm.ris && vm.ris.presi[p.id]) {
+      if (vm.passo === "risultato" && vm.ris && vm.ris.presi[p.id] && !primaDeiPunti) {
         var kb = kc + "|" + vm.nq;
         if (c.kb !== kb) {
           c.kb = kb; var n = vm.ris.presi[p.id];
@@ -828,7 +969,7 @@
           ui.cb.onMossa({ a: "voto", c: id });
           suona("voto");
         } }, [ico(ui.el, a.em, a.icona, "", true), ui.el("span", { class: "tt" }, [ui.el("span", { class: "nm", text: a.nome }), vt]), n]);
-        b.style.setProperty("--qc", a.colore);
+        varsCat(b, a.colore);   // (🎨 ogni carta col colore della sua categoria)
         v.opz.appendChild(b); v.card.push({ b: b, n: n, vt: vt, id: id });
       });
       v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
@@ -870,6 +1011,8 @@
     }
     v.vinto = true;
     var w = L.seq[n - 1];
+    v.vintoId = v.card[w] ? v.card[w].id : null;
+    if (v.vintoId) tingi(ui, argDi(v.vintoId));   // (🎨 la scena prende il colore della categoria che ha vinto)
     v.card.forEach(function (c, j) { c.b.classList.remove("luce"); c.b.classList.toggle("vince", j === w); c.b.classList.toggle("spenta", j !== w); });
     suona("vince");
     return false;
@@ -907,12 +1050,14 @@
     v.cat = el("span", { class: "quiz-dcat" }); v.lato = el("span", { class: "quiz-dlato" });
     v.testa = el("div", { class: "quiz-dtesta" }, [v.cat, el("span", { class: "sp" }), v.lato]);
     v.colpi = el("div", { class: "quiz-colpi" });
-    v.qtx = el("span", { class: "tx" });
+    // ✍️ la domanda che si scrive: la parte scritta e il resto invisibile (occupa già il suo posto: il riquadro ha subito l'altezza giusta)
+    v.qa = el("span"); v.qb = el("span", { class: "qb" });
+    v.qtx = el("span", { class: "tx" }, [v.qa, v.qb]);
     v.q = el("div", { class: "quiz-q" }, [v.qtx]);
     // 🪙 (5 dic 2026 sera, il proprietario: «non voglio la lineetta, voglio il 500 che parte e scorre»): il numero d'oro grande, fermo a 500,
     //    poi giù a passi di 10 come dice valore(); con la Fretta rosso e di corsa; quando rispondi si ferma col ✓; sopra i malus (si legge sempre)
     v.pt = el("span", { class: "quiz-pt" }); v.rok = el("span", { class: "quiz-rok", text: "✓" });
-    v.riga = el("div", { class: "quiz-riga" }, [ico(el, MALUS.fretta.f, MALUS.fretta.e, "quiz-rfr"), v.rok, v.pt, el("span", { class: "quiz-ptu", text: "punti" })]);
+    v.riga = el("div", { class: "quiz-riga" }, [icoP(el, "fretta", "quiz-rfr"), v.rok, v.pt, el("span", { class: "quiz-ptu", text: "punti" })]);
     v.esito = el("div", { class: "quiz-esito" });
     v.tiri = el("div", { class: "quiz-tiri" });
     v.risp = el("div", { class: "quiz-risp" });
@@ -928,11 +1073,6 @@
     if (window.ResizeObserver) new ResizeObserver(function () { rimisura(ui); }).observe(box);
     return v;
   }
-  function rosicchia(tx, seed, q) {   // 🐛 il tarlo: si mangia circa q delle lettere (mai la prima)
-    var r = rndDa(seed), out = "";
-    for (var i = 0; i < tx.length; i++) { var c = tx[i]; out += (i > 0 && /[A-Za-zÀ-ÿ0-9]/.test(c) && r() < q) ? "•" : c; }
-    return out;
-  }
   function aggiornaDom(ui, vm, cb) {
     var v = ui.vDom; if (!vm.dom) return;
     var D = ui.D;
@@ -941,57 +1081,114 @@
       var miei = vm.passo === "domanda" && !ui.guardo ? (vm.colpi || []).filter(function (c) { return c.a === cb.myId; }) : [];
       var tipi = {}; miei.forEach(function (c) { tipi[c.m] = c; });
       var T = vm.T || T_BASE, fr = !!tipi.fretta;
-      D = ui.D = { k: vm.dom.k, r: vm.dom.r.slice(), q: vm.dom.q, tipi: tipi, miei: miei, t0: Date.now() - (vm.dopo || 0), T: T, fretta: fr, lim: limDi(T, fr),
-        risposto: null, ms: 0, scaduto: false, pos: [0, 1, 2, 3], giostraN: 0, gelo: null, melma: null, bombe: null, fumo: null, blocco: 0, kRis: null, ultimoPt: null, ultimoLato: null };
+      // ✍️ quando ha cominciato a scriversi e quando escono le risposte, sull'orologio di chi tiene la partita (un host con l'app di prima: subito)
+      var esce = vm.esce > 0 ? +vm.esce : oraH(cb) - (vm.dopo || 0), h0 = vm.h0 > 0 && vm.h0 <= esce ? +vm.h0 : esce;
+      D = ui.D = { k: vm.dom.k, r: vm.dom.r.slice(), q: vm.dom.q, tipi: tipi, miei: miei, h0: h0, esce: esce, scrive: true, pronto: false, nScr: -1, tick: 0, T: T, fretta: fr, lim: limDi(T, fr),
+        risposto: null, ms: 0, scaduto: false, pos: [0, 1, 2, 3], giostraN: 0, gelo: null, melma: null, bombe: null, fumo: null, morsi: null, blocco: 0, kRis: null, ultimoPt: null, ultimoLato: null };
       var a = argDi(vm.cat);
       vuota(v.cat); v.cat.appendChild(ico(ui.el, a.em, a.icona)); v.cat.appendChild(ui.el("span", { text: a.nome }));
       v.box.style.setProperty("--qc", a.colore);
-      v.qtx.textContent = vm.dom.q; v.qtx.className = "tx";   // (la domanda è sempre pulita: tarlo e specchio solo sulle risposte)
+      v.qa.textContent = ""; v.qb.textContent = vm.dom.q;   // (la domanda è sempre pulita: il tarlo morde solo le risposte)
+      v.box.classList.add("scrive");
       v.btn.forEach(function (b, i) {
         b.className = "quiz-r"; b.disabled = false; b.style.order = i;
-        var t0 = D.r[i]; if (tipi.tarlo) t0 = rosicchia(t0, semeDi(D.k + "|" + i + "|" + cb.myId), 0.36);
-        v.tx[i].textContent = t0; v.tx[i].className = "tx" + (tipi.specchio ? " specchio" : "");
+        v.tx[i].textContent = D.r[i]; v.tx[i].className = "tx";   // (🐛 il tarlo non cambia le lettere: ci mette sopra i morsi, mettiMorsi)
         v.chi[i].textContent = "";
       });
       v.risp.className = "quiz-risp" + (ui.guardo ? " guardo" : "");
-      v.box.classList.remove("ris", "stretta", "strettissima");
+      v.box.classList.remove("ris", "stretta", "strettissima", "ra", "rb", "rc", "rd");
       v.riga.className = "quiz-riga" + (fr ? " fretta" : ""); D.liv = ""; D.corre = false;
       v.pt.textContent = fmtN(PUNTI);
       vuota(v.tiri); v.esito.textContent = "";
-      // chi mi ha colpito, coi nomi: «🟢 Melma · Paky»
+      // chi mi ha colpito, coi nomi: «🟢 Melma · Paky» (il posto c'è da subito, così la domanda non si sposta; si vede quando escono le risposte)
       vuota(v.colpi);
-      miei.forEach(function (c) {
-        v.colpi.appendChild(ui.el("span", { class: "quiz-colpo" }, [ico(ui.el, MALUS[c.m].f, MALUS[c.m].e), ui.el("span", { text: MALUS[c.m].nome + " da " + nomeIn(vm, c.da, cb.myId) })]));
+      if (ui.guardo && vm.passo === "domanda") tiriGuarda(ui, vm).forEach(function (n) { v.colpi.appendChild(n); });
+      else miei.forEach(function (c) {
+        v.colpi.appendChild(ui.el("span", { class: "quiz-colpo" }, [icoP(ui.el, c.m), ui.el("span", { text: MALUS[c.m].nome + " da " + nomeIn(vm, c.da, cb.myId) })]));
       });
-      v.colpi.classList.toggle("on", miei.length > 0);
-      // 👀 (5 dic 2026, il Cervello) chi guarda vede anche il gioco dei malus: chi li ha tirati a chi, per 2,6 s sopra i punteggi
-      if (ui.guardo && vm.passo === "domanda" && (vm.colpi || []).length) {
-        avviso(null, (vm.colpi || []).map(function (c) {
-          return ui.el("span", { class: "quiz-tiro" }, [ico(ui.el, MALUS[c.m].f, MALUS[c.m].e), ui.el("span", { text: nomeIn(vm, c.da, null) + " → " + nomeIn(vm, c.a, null) })]);
-        }));
-      }
-      if (miei.length) {
-        // (chi e cosa lo dicono già le etichette sopra la domanda: qui solo il colpo; niente emoji del telefono, 🪞 sui telefoni vecchi non c'è)
-        avviso(miei.length === 1 ? "💥 Ti hanno colpito!" : "💥 Ti hanno colpito " + miei.length + " volte!");
-        suona("colpo"); vibra([60, 40, 60]);
-      }
-      // dopo una ricarica il mio telefono non sa quale avevo toccato: la risposta c'è già (e niente malus)
-      var giaRisposto = vm.passo === "domanda" && !ui.guardo && (vm.risposto || []).indexOf(cb.myId) >= 0;
-      if (giaRisposto) { D.risposto = -1; chiudi(ui); v.riga.classList.add("preso"); v.pt.textContent = ""; }
-      if (vm.passo === "domanda" && !ui.guardo && !giaRisposto) suona("via");
+      v.colpi.classList.toggle("guarda", !!ui.guardo);
+      v.colpi.classList.toggle("on", v.colpi.childNodes.length > 0);
+      scriviDom(ui);   // ✍️ subito la parte già scritta (chi arriva tardi o ricarica la vede già scritta)
       requestAnimationFrame(function () {
         if (ui.D !== D) return;
         adattaDom(ui);
         D.misW = v.box.clientWidth; D.misH = v.box.clientHeight;
-        if (vm.passo === "domanda" && !ui.guardo && D.risposto == null) mettiEffetti(ui);
+        D.pronto = true; scriviDom(ui);   // (se il momento è già passato le risposte escono adesso, coi malus)
       });
     }
+    else if (D.scrive && D.pronto) scriviDom(ui);
     if (vm.passo === "risultato" && vm.ris) mostraRisultato(ui, vm, cb);
+  }
+  // ✍️ la domanda che si scrive: ogni carattere al suo momento (a ogni fotogramma), un tic leggero ogni 4 lettere; al momento giusto
+  //    escono le risposte. Chi arriva in ritardo (più di 0,4 s) le trova già fuori, senza animazione né suoni.
+  function scriviDom(ui) {
+    var D = ui.D, v = ui.vDom, vm = ui.vm; if (!D || !D.scrive || !vm) return;
+    var ora = oraH(ui.cb), L = D.q.length;
+    if (D.pronto && (ora >= D.esce || vm.passo !== "domanda")) return esciRisposte(ui, vm.passo === "domanda" && ora - D.esce < 400);
+    var per = L ? (D.esce - D.h0) / L : 0, n = per > 0 ? Math.max(0, Math.min(L, Math.floor((ora - D.h0) / per))) : L;
+    if (n === D.nScr) return;
+    if (D.nScr < 0) D.tick = n;   // (la prima volta: niente tic per le lettere già scritte)
+    else if (n >= D.tick + 4 && !ui.guardo) { D.tick = n; suona("scrivi"); }
+    D.nScr = n; v.qa.textContent = D.q.slice(0, n); v.qb.textContent = D.q.slice(n);
+  }
+  function esciRisposte(ui, anima) {
+    var D = ui.D, v = ui.vDom, vm = ui.vm, cb = ui.cb; if (!D || !D.scrive) return;
+    D.scrive = false; D.nScr = D.q.length;
+    v.qa.textContent = D.q; v.qb.textContent = "";
+    v.box.classList.remove("scrive");
+    chips(ui, vm, cb);   // (i poteri sui punteggi escono con le risposte)
+    var inDom = vm.passo === "domanda", miei = D.miei;
+    // (👀 chi guarda: chi ha tirato cosa a chi sta nella riga dei poteri sopra la domanda, per tutta la domanda: aggiornaDom, tiriGuarda)
+    v.colpi.classList.toggle("on", inDom && v.colpi.childNodes.length > 0);
+    // dopo una ricarica il mio telefono non sa quale avevo toccato: la risposta c'è già (e niente malus)
+    var giaRisposto = inDom && !ui.guardo && (vm.risposto || []).indexOf(cb.myId) >= 0;
+    if (giaRisposto && D.risposto == null) { D.risposto = -1; chiudi(ui); v.riga.classList.add("preso"); v.pt.textContent = ""; }
+    if (inDom && !ui.guardo && !giaRisposto && anima) suona("tac");
+    // i malus si mettono coi riquadri già al loro posto (le misure giuste), poi i riquadri si accendono uno dopo l'altro (il riquadro solo
+    //   opacità: così i malus, i morsi e il ghiaccio restano esattamente sopra le loro scritte)
+    adattaDom(ui); D.misW = v.box.clientWidth; D.misH = v.box.clientHeight;   // (le etichette dei colpi sono appena comparse: si rimisura prima dei malus)
+    if (inDom && miei.length && !giaRisposto && !ui.guardo) {
+      // (chi e cosa lo dicono già le etichette sopra la domanda: qui solo il colpo; niente emoji del telefono, sui telefoni vecchi certe non ci sono)
+      //  💥 (6 dic 2026) dopo adattaDom: l'avviso si mette sulla riga della categoria, coi posti già giusti (posAvviso)
+      avviso(miei.length === 1 ? "💥 Ti hanno colpito!" : "💥 Ti hanno colpito " + miei.length + " volte!");
+      setTimeout(function () { if (ui.D === D) { suona("colpo"); vibra([60, 40, 60]); } }, anima ? 140 : 0);
+    }
+    if (inDom && !ui.guardo && D.risposto == null) mettiEffetti(ui);
+    if (anima && v.btn[0].animate) {
+      v.btn.forEach(function (b, i) {
+        var o = { duration: 190, delay: (D.pos[i] || 0) * 45, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" };
+        b.animate([{ opacity: 0.16 }, { opacity: 1 }], o);
+        if (v.tx[i].animate) v.tx[i].animate([{ opacity: 0 }, { opacity: 1 }], o);
+      });
+      // (la melma NO: c'è già piena, se no per un attimo si leggerebbero le risposte sotto)
+      if (v.fx.animate) v.fx.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120, fill: "backwards" });
+      v.riga.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], { duration: 230, easing: "cubic-bezier(.2,.9,.3,1.25)" });
+    }
   }
   function adattaDom(ui) {
     var b = ui.vDom.box; if (!b.classList.contains("on")) return;
-    b.classList.remove("stretta", "strettissima");
+    b.classList.remove("stretta", "strettissima", "ra", "rb", "rc", "rd");
     if (b.scrollHeight > b.clientHeight + 4) { b.classList.add("stretta"); if (b.scrollHeight > b.clientHeight + 4) { b.classList.remove("stretta"); b.classList.add("strettissima"); } }
+    if (b.classList.contains("ris")) adattaRis(ui);
+  }
+  // 👀 (6 dic 2026, il proprietario: dal secondo giro l ospite non vedeva più cosa aveva scelto lui) al risultato i nomi sulle risposte
+  //   devono vedersi SEMPRE interi: il riquadro della risposta taglia quello che non ci sta, e dal secondo giro la riga di chi ha tirato
+  //   cosa a chi toglie spazio. Se un nome non ci sta: le risposte si dividono lo spazio secondo quello che hanno dentro (ra), poi
+  //   scritte e gettoni più piccoli (rb), poi via la riga dei tiri e la domanda più piccola (rc), poi i nomi senza gettone (rd). Si
+  //   misura all inizio del risultato, quando i nomi ci sono già ma nascosti: durante la rivelazione niente si sposta.
+  var LIV_RIS = ["ra", "rb", "rc", "rd"];
+  function risTaglia(ui) {
+    var v = ui.vDom, b = v.box;
+    if (b.scrollHeight > b.clientHeight + 2 || v.risp.scrollHeight > v.risp.clientHeight + 2) return true;
+    return v.btn.some(function (x, i) {
+      var c = v.chi[i]; if (!c.firstChild) return false;
+      var cs = getComputedStyle(x), dentro = x.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      return v.tx[i].offsetHeight + c.offsetHeight + 2 > dentro + 1 || c.scrollWidth > c.clientWidth + 1;
+    });
+  }
+  function adattaRis(ui) {
+    var b = ui.vDom.box;
+    for (var k = 0; k < LIV_RIS.length && risTaglia(ui); k++) b.classList.add(LIV_RIS[k]);
   }
   // lo schermo ha cambiato misura: le scritte si rifanno, le chiazze di melma tornano sopra i loro riquadri, le bombe restano dentro
   function rimisura(ui) {
@@ -1004,6 +1201,7 @@
     adattaDom(ui);
     if (M) { M.ch.forEach(function (K) { K.box.style.display = ""; }); posMelma(ui); }
     if (D.bombe) D.bombe.Z = zonaBombe(ui);
+    if (D.morsi) mettiMorsi(ui, true);   // (i morsi tornano sulle loro lettere, senza il crunch)
     if (D.fumo) { var Zf = zonaBombe(ui), fs = D.fumo.el.style; fs.left = Zf.x0 + "px"; fs.top = Zf.y0 + "px"; fs.width = (Zf.x1 - Zf.x0) + "px"; fs.height = (Zf.y1 - Zf.y0) + "px"; }
   }
   function mettiEffetti(ui) {
@@ -1011,17 +1209,20 @@
     if (D.tipi.ghiaccio) mettiGhiaccio(ui);
     if (D.tipi.melma) mettiMelma(ui);
     if (D.tipi.bombe) mettiBombe(ui);
+    if (D.tipi.tarlo) mettiMorsi(ui);
   }
   function tempoDom(ui) {
     var D = ui.D, v = ui.vDom, vm = ui.vm; if (!D || !vm) return false;
     if (vm.passo === "risultato") {   // (dopo il risultato vengono i poteri: niente conto alla domanda dopo)
       var lato = vm.nd < DOM_GIRO ? "Domanda " + vm.nd + " di " + DOM_GIRO : vm.giro >= vm.giri ? "Ultima domanda" : "Fine categoria";
       if (lato !== D.ultimoLato) { D.ultimoLato = lato; v.lato.textContent = lato; }
-      return false;
+      return rivela(ui);   // 👀 i passi della rivelazione
     }
     if (vm.passo !== "domanda") return false;
-    var ora = Date.now(), el = ora - D.t0, dt = D.ultimoT ? Math.min(60, ora - D.ultimoT) : 16; D.ultimoT = ora;
+    var ora = Date.now(), dt = D.ultimoT ? Math.min(60, ora - D.ultimoT) : 16; D.ultimoT = ora;
     var lato2 = "Domanda " + vm.nd + " di " + DOM_GIRO; if (lato2 !== D.ultimoLato) { D.ultimoLato = lato2; v.lato.textContent = lato2; }
+    if (D.scrive) { scriviDom(ui); if (D.scrive) return true; }   // ✍️ la domanda si sta scrivendo: niente 500, niente malus
+    var el = oraH(ui.cb) - D.esce;   // (dall'uscita delle risposte, sull'orologio di chi tiene la partita)
     var f = D.fretta ? D.T.fermoF : D.T.fermo, sc = D.fretta ? D.T.scendeF : D.T.scende;
     if (D.risposto == null && !D.scaduto) {   // (si cambia solo il numero, e i colori quando passa una soglia)
       var pt = valore(el, D.T, D.fretta);
@@ -1037,7 +1238,7 @@
         if (!ui.guardo) { chiudi(ui); togliEffetti(ui, D); }
       }
     }
-    if (D.tipi.giostra && D.risposto == null && !D.scaduto && D.giostraN < 2 && el >= D.lim * (D.giostraN ? 0.6 : 0.3)) giostra(ui);
+    if (D.tipi.giostra && D.risposto == null && !D.scaduto && el >= GIOSTRA_OGNI * (D.giostraN + 1)) giostra(ui);
     if (D.bombe && !D.scaduto && D.risposto == null) muoviBombe(ui, dt);
     if (D.fumo && ora >= D.fumo.fine) togliFumo(ui);
     return !D.scaduto || !!D.fumo;
@@ -1045,8 +1246,8 @@
   function chiudi(ui) { ui.vDom.risp.classList.add("chiuse"); ui.vDom.btn.forEach(function (b) { b.disabled = true; }); }
   function rispondi(ui, i) {
     var D = ui.D, v = ui.vDom;
-    if (!D || D.risposto != null || ui.guardo || !ui.vm || ui.vm.passo !== "domanda") return;
-    var ora = Date.now(), el = ora - D.t0;
+    if (!D || D.scrive || D.risposto != null || ui.guardo || !ui.vm || ui.vm.passo !== "domanda") return;   // (✍️ prima che escano le risposte niente)
+    var ora = Date.now(), el = oraH(ui.cb) - D.esce;
     if (el < 0 || el > D.lim) return;
     // un malus non fa MAI toccare una risposta per sbaglio: col fumo, col ghiaccio o un attimo dopo un cambio niente risposte
     if (D.fumo || ora < D.blocco || (D.gelo && D.gelo[i] && D.gelo[i].n > 0)) return;
@@ -1070,7 +1271,7 @@
   function mettiGhiaccio(ui) {
     var D = ui.D, v = ui.vDom, el = ui.el;
     D.gelo = v.btn.map(function (b, i) {
-      var badge = el("span", { class: "quiz-gb" }, [ico(el, "1f9ca", "🧊"), el("b", { text: "4" })]);
+      var badge = el("span", { class: "quiz-gb" }, [icoP(el, "ghiaccio"), el("b", { text: "4" })]);
       var lampo = el("span", { class: "quiz-gfl" });
       var g = el("div", { class: "quiz-ghiaccio c0", "data-i": String(i) }, [lampo, badge]);
       g.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); colpoGhiaccio(ui, i, e.clientX, e.clientY); });
@@ -1117,22 +1318,119 @@
     G.bt.appendChild(wrap); G.cz = wrap;
     setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); if (G.cz === wrap) G.cz = null; }, 700);
   }
-  // 🌀 la giostra: le risposte cambiano posto (il tocco segue la risposta; un attimo dopo il cambio niente tocchi)
+  // 🐛 il tarlo (5 dic 2026 sera, il proprietario: «non riusciamo a mettere tipo una spaccatura in mezzo alla parola, che magari una
+  //   sola spaccatura ti spezza 2 lettere, però non del tutto… fai tipo 2 tarli per risposta… a seconda della lunghezza»): le lettere
+  //   restano scritte; sopra ci sono i MORSI, buchi irregolari col bordo di legno scuro e qualche briciola, ognuno a cavallo di 2 lettere
+  //   della stessa parola, che restano mezze visibili (la parte di fuori e quella sopra o sotto). 1 morso fino a 6 lettere, 2 fino a 16,
+  //   3 oltre; mai sulla prima lettera della risposta, mai due attaccati, mai una parola coperta tutta. Dove cadono lo decide il seme
+  //   (uguale su tutti i telefoni). Ognuno arriva col suo «crunch» (il tarlo spunta dal buco e rientra: spostamenti e dissolvenze), poi
+  //   fermo, sempre quelli. I morsi non prendono il dito (pointer-events:none): toccarli è toccare la risposta.
+  var LETTERA = /[A-Za-zÀ-ÿ0-9]/;
+  function quantiMorsi(s) { var n = (String(s).match(/[A-Za-zÀ-ÿ0-9]/g) || []).length; return n <= 6 ? 1 : n <= 16 ? 2 : 3; }
+  function postiMorsi(s, seme) {
+    var parole = [], w = null, cand = [];
+    for (var i = 0; i < s.length; i++) { if (LETTERA.test(s[i])) { if (!w) { w = { a: i, b: i }; parole.push(w); } w.b = i; } else w = null; }
+    // le coppie di lettere (j, j+1) della stessa parola da almeno 3 lettere; mai la prima della risposta; nelle parole lunghe mai la prima della parola
+    parole.forEach(function (p) { var n = p.b - p.a + 1; if (n < 3) return; for (var j = Math.max(1, p.a + (n >= 4 ? 1 : 0)); j < p.b; j++) cand.push(j); });
+    var n = Math.min(quantiMorsi(s), cand.length), r = rndDa(seme), scelti = [];
+    for (var k = 0; k < n; k++) {   // uno in ogni pezzo della risposta, mai attaccati (almeno una lettera intera in mezzo)
+      var pezzo = cand.slice(Math.floor(cand.length * k / n), Math.floor(cand.length * (k + 1) / n)).filter(function (j) { return scelti.every(function (x) { return Math.abs(x - j) >= 3; }); });
+      if (pezzo.length) scelti.push(pezzo[Math.floor(r() * pezzo.length)]);
+    }
+    return scelti;
+  }
+  // 🐛 un buco mangiato (fatto di numeri): il bordo seghettato dai denti del tarlo, sottile e di legno chiaro; dentro scuro ma trasparente
+  //   (6 dic 2026, il Cervello: «le lettere sotto si intravedono a metà»), più scuro verso il fondo, e qualche briciola intorno
+  function svgMorso(r) {
+    var k, pt = function (a, R) { return (50 + Math.cos(a) * R).toFixed(1) + " " + (50 + Math.sin(a) * R).toFixed(1); };
+    var o = [], n = 18, a0 = r() * 6.3;
+    for (k = 0; k < n; k++) o.push(pt(a0 + k / n * Math.PI * 2, (k % 2 ? 41 : 48) * (0.92 + r() * 0.1)));   // il bordo seghettato
+    var b = [], m = 10;
+    for (k = 0; k < m; k++) b.push(pt(a0 + k / m * Math.PI * 2, 27 * (0.82 + r() * 0.26)));
+    var c = [];
+    for (k = 0; k < m; k++) c.push(pt(a0 + (k + 0.5) / m * Math.PI * 2, 13 * (0.8 + r() * 0.35)));
+    var br = "";
+    for (k = 0; k < 4; k++) { var a2 = (k / 4 + r() * 0.18) * Math.PI * 2, R = 56 + r() * 8, z = 4 + r() * 3.5;
+      br += "<path d=\"M" + pt(a2, R + z) + "L" + pt(a2 + z / R * 1.4, R - z * 0.6) + "L" + pt(a2 - z / R * 1.4, R - z * 0.4) + "Z\"/>"; }
+    return "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"o\" d=\"M" + o.join("L") + "Z\"/><path class=\"b\" d=\"M" + b.join("L") +
+      "Z\"/><path class=\"f\" d=\"M" + c.join("L") + "Z\"/><g class=\"c\">" + br + "</g></svg>";
+  }
+  function togliMorsi(D) { if (D && D.morsi) { D.morsi.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); }); D.morsi = null; } }
+  function mettiMorsi(ui, subito) {
+    var D = ui.D, v = ui.vDom, el = ui.el; if (!D) return;
+    togliMorsi(D); D.morsi = [];
+    var rg = document.createRange(), dopo = 0;
+    v.btn.forEach(function (b, i) {
+      var nodo = v.tx[i].firstChild; if (!nodo || nodo.nodeType !== 3) return;
+      var s = nodo.data, posti = postiMorsi(s, semeDi(D.k + "|tarlo|" + i + "|" + s)); if (!posti.length) return;
+      var strato = el("div", { class: "quiz-morsi" }); b.appendChild(strato); D.morsi.push(strato);
+      var rb = strato.getBoundingClientRect(), r = rndDa(semeDi(D.k + "|morsi|" + i)), prec = null;
+      rg.setStart(nodo, 0); rg.setEnd(nodo, 1); var p0 = rg.getBoundingClientRect();   // (la prima lettera: un morso non la tocca MAI)
+      posti.forEach(function (j) {
+        rg.setStart(nodo, j); rg.setEnd(nodo, j + 1); var a = rg.getBoundingClientRect();
+        rg.setStart(nodo, j + 1); rg.setEnd(nodo, j + 2); var c = rg.getBoundingClientRect();
+        var su = r() < 0.5 ? -1 : 1, forma = svgMorso(r);
+        if (!a.width || !c.width || Math.abs(a.top - c.top) > 2) return;   // (le due lettere su due righe: niente morso lì)
+        // 🐛 (6 dic 2026, il Cervello: «sembrano anellini sopra le lettere… il morso copre circa 2 lettere per l'altezza della scritta e le
+        //    lettere sotto si intravedono a metà»): largo quanto le 2 lettere, alto quanto la scritta; dentro il buco le lettere si intravedono
+        var h = Math.max(a.height, c.height) * 1.04, w = Math.max((a.width + c.width) * 1.02, h * 0.72);   // (sulle lettere strette, «ll» o «rr», resta un morso vero)
+        var x0 = a.right - rb.left - w / 2;
+        if (Math.abs(a.top - p0.top) < 2) x0 = Math.max(x0, p0.right - rb.left + 0.8);   // (sulla riga della prima lettera: il morso si sposta a destra, mai sopra di lei)
+        if (prec && Math.abs(prec.top - a.top) < 2 && x0 < prec.right + 3) { var dx = prec.right + 3 - x0; x0 += dx; w -= dx; }   // (mai due morsi attaccati)
+        if (x0 + w > rb.width - 1) w = rb.width - 1 - x0;
+        if (w < h * 0.45) return;
+        prec = { top: a.top, right: x0 + w };
+        var m = el("div", { class: "quiz-morso" });
+        m.style.left = x0.toFixed(1) + "px"; m.style.top = ((a.top + a.bottom) / 2 - rb.top - h / 2 + su * h * 0.04).toFixed(1) + "px";
+        m.style.width = w.toFixed(1) + "px"; m.style.height = h.toFixed(1) + "px";
+        m.innerHTML = forma;
+        strato.appendChild(m);
+        if (subito || !m.animate) return;
+        // il crunch: il buco si apre e il tarlo spunta dal buco e rientra (solo transform e opacity)
+        var t = ico(el, MALUS.tarlo.f, MALUS.tarlo.e, "quiz-tarlo-su"), th = Math.round(h * 1.25);
+        t.style.width = t.style.height = th + "px"; t.style.fontSize = Math.round(th * 0.8) + "px";
+        t.style.left = (a.right - rb.left - th / 2).toFixed(1) + "px"; t.style.top = ((a.top + a.bottom) / 2 - rb.top - th / 2).toFixed(1) + "px";
+        strato.appendChild(t);
+        m.animate([{ transform: "scale(.15)", opacity: 0 }, { transform: "scale(1.18)", opacity: 1, offset: 0.6 }, { transform: "none", opacity: 1 }], { duration: 280, delay: dopo, easing: "ease-out", fill: "backwards" });
+        var ta = t.animate([{ transform: "translateY(35%) scale(.6)", opacity: 0 }, { transform: "translateY(-55%) scale(1)", opacity: 1, offset: 0.45 }, { transform: "translateY(-45%) scale(1)", opacity: 1, offset: 0.7 }, { transform: "translateY(30%) scale(.6)", opacity: 0 }],
+          { duration: 620, delay: dopo, easing: "ease-in-out", fill: "both" });
+        ta.onfinish = function () { if (t.parentNode) t.parentNode.removeChild(t); };
+        (function (ms) { setTimeout(function () { if (ui.D === D && D.morsi) suona("morso"); }, ms); })(dopo);
+        dopo += 150;
+      });
+    });
+  }
+  // 🎠 la giostra (5 dic 2026 sera, il proprietario tramite il Cervello: «il movimento deve essere da giostra»): ogni 2 secondi
+  //   (GIOSTRA_OGNI), per tutta la domanda, tutte e 4 le risposte fanno UN passo in giro: ognuna scende di un posto e l'ultima torna in
+  //   cima passando DIETRO le altre (più piccola e velata). Solo transform e opacity. Il tocco vale per la risposta che si vede davvero
+  //   sotto il dito anche mentre gira (il telefono guarda dove si vede il riquadro, e quella che passa dietro sta sotto le altre); se il
+  //   dito si appoggia su una e si alza su un'altra non vale niente: mai una per sbaglio.
+  var GIRO_MS = 430;
   function giostra(ui) {
     var D = ui.D, v = ui.vDom;
     D.giostraN++;
-    var r = rndDa(semeDi(D.k + "|giostra|" + D.giostraN)), nuova;
-    do { nuova = D.pos.slice(); for (var i = 3; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = nuova[i]; nuova[i] = nuova[j]; nuova[j] = x; } }
-    while (nuova.some(function (p, i) { return p === D.pos[i]; }));
+    var nuova = D.pos.map(function (p) { return (p + 1) % 4; });
     var prima = v.btn.map(function (b) { return b.getBoundingClientRect().top; });
     D.pos = nuova; v.btn.forEach(function (b, i) { b.style.order = nuova[i]; });
-    posMelma(ui, prima);   // le chiazze di melma scivolano coi loro riquadri
+    posMelma(ui, prima);   // le chiazze di melma girano coi loro riquadri
     v.btn.forEach(function (b, i) {
       var dy = prima[i] - b.getBoundingClientRect().top;
-      if (dy && b.animate) b.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 430, easing: "cubic-bezier(.3,.8,.3,1)" });
+      if (!dy || !b.animate) return;
+      if (nuova[i] === 0) {   // l'ultima torna in cima dietro le altre
+        b.style.zIndex = "1";
+        var a = b.animate(giroDietro(dy), { duration: GIRO_MS, easing: "cubic-bezier(.45,.05,.4,1)" });
+        a.onfinish = a.oncancel = function () { b.style.zIndex = ""; };
+      } else {
+        b.style.zIndex = "2";
+        var a2 = b.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: GIRO_MS, easing: "cubic-bezier(.3,.8,.3,1)" });
+        a2.onfinish = a2.oncancel = function () { b.style.zIndex = ""; };
+      }
     });
-    D.blocco = Math.max(D.blocco, Date.now() + 480);
     suona("giostra");
+  }
+  function giroDietro(dy) {
+    return [{ transform: "translateY(" + dy + "px)", opacity: 1 }, { transform: "translateY(" + (dy * 0.82) + "px) scale(.88)", opacity: 0.5, offset: 0.18 },
+      { transform: "translateY(" + (dy * 0.18) + "px) scale(.88)", opacity: 0.5, offset: 0.82 }, { transform: "none", opacity: 1 }];
   }
   // 🟢 la melma (5 dic 2026, il proprietario: «non vorrei che la melma coprisse tutto lo schermo… copre solamente i riquadri, così
   //   puoi pulire la parte centrale per vedere subito le risposte»): UNA CHIAZZA PER RISPOSTA, col bordo irregolare e qualche goccia
@@ -1285,7 +1583,12 @@
       posChiazza(ui, K);
       if (prima && K.box.animate) {
         var dy = prima[K.i] - K.box.getBoundingClientRect().top;
-        if (dy) K.box.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 430, easing: "cubic-bezier(.3,.8,.3,1)" });
+        if (!dy) return;
+        if (ui.D.pos[K.i] === 0 && dy > 0) {   // torna in cima dietro le altre, come il suo riquadro
+          var z = K.box.style.zIndex; K.box.style.zIndex = "3";
+          var a = K.box.animate(giroDietro(dy), { duration: GIRO_MS, easing: "cubic-bezier(.45,.05,.4,1)" });
+          a.onfinish = a.oncancel = function () { K.box.style.zIndex = z; };
+        } else K.box.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: GIRO_MS, easing: "cubic-bezier(.3,.8,.3,1)" });
       }
     });
   }
@@ -1316,33 +1619,40 @@
   }
   // 💣 le bombe che camminano (5 dic 2026 sera, il proprietario: «devono girare solo attorno alle domande, non pure sopra, sotto»): SOLO
   //   sopra e tra i 4 riquadri delle risposte, mai sulla domanda, sul numero o sotto l'ultima risposta; il tocco prende la bomba (mai la
-  //   risposta sotto): botto e fumo per 2 s, anche loro solo sulle risposte
+  //   risposta sotto): botto e fumo per 2 s, anche loro solo sulle risposte. Dal 5 dic 2026 sera più cattive: 5 (BOMBE_N), grandi più di
+  //   metà riquadro, camminano piano avanti e indietro lungo le righe delle risposte, proprio sopra le scritte (una riga ne ha due)
   function zonaBombe(ui) {   // il rettangolo delle 4 risposte, nelle misure dello strato delle bombe (.quiz-fx)
-    var v = ui.vDom, rr = v.risp.getBoundingClientRect(), rf = v.fx.getBoundingClientRect(), y0 = Infinity, y1 = -Infinity;
-    v.btn.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.height) { y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); } });
+    var v = ui.vDom, rr = v.risp.getBoundingClientRect(), rf = v.fx.getBoundingClientRect(), y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity, cy = [];
+    v.btn.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.height) { y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); cy.push((r.top + r.bottom) / 2 - rf.top); } });
     if (!(y1 > y0)) { y0 = rr.top; y1 = rr.bottom; }
-    return { x0: rr.left - rf.left, x1: rr.right - rf.left, y0: y0 - rf.top, y1: y1 - rf.top };
+    if (!(x1 > x0)) { x0 = rr.left; x1 = rr.right; }   // (i lati dei riquadri, non della loro scatola: il botto vicino al bordo resta sopra un riquadro)
+    cy.sort(function (a, b) { return a - b; });
+    var bh = cy.length > 1 ? (cy[cy.length - 1] - cy[0]) / (cy.length - 1) - 8 : (y1 - y0) / 4;   // (quanto è alto un riquadro)
+    return { x0: x0 - rf.left, x1: x1 - rf.left, y0: y0 - rf.top, y1: y1 - rf.top, cy: cy, bh: bh };
   }
   function mettiBombe(ui) {
     var D = ui.D, v = ui.vDom, el = ui.el, Z = zonaBombe(ui);
-    var rnd = rndDa(semeDi(D.k + "|bombe")), L = Math.max(36, Math.min(60, Math.round((Z.y1 - Z.y0) / 4.2)));
+    var rnd = rndDa(semeDi(D.k + "|bombe")), L = Math.round(Math.max(40, Math.min(82, Z.bh * 0.82)));   // (la bomba disegnata è il 77%: circa 2/3 del riquadro)
     D.bombe = { L: L, Z: Z, b: [] };
-    for (var k = 0; k < 3; k++) {
-      var a = rnd() * Math.PI * 2, sp = 58 + rnd() * 30;
-      var B = { x: Z.x0 + rnd() * Math.max(1, Z.x1 - Z.x0 - L), y: Z.y0 + (k + rnd() * 0.8) / 3 * Math.max(1, Z.y1 - Z.y0 - L), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, f: rnd() * 6, vivo: true };
-      B.el = el("div", { class: "quiz-bomba" }, [ico(el, "1f4a3", "💣")]); B.el.style.width = B.el.style.height = L + "px";
+    var doppia = Math.floor(rnd() * 4), righe = [0, 1, 2, 3, doppia];
+    for (var k = 0; k < BOMBE_N; k++) {
+      var gemella = k >= 4 ? D.bombe.b[righe[k] % 4] : null, sp = 26 + rnd() * 12;   // (px al secondo: piano)
+      var B = { riga: righe[k % righe.length], u: gemella ? (gemella.u + 0.5) % 1 : 0.1 + rnd() * 0.8, vx: (gemella ? -gemella.vx / Math.abs(gemella.vx) : (rnd() < 0.5 ? -1 : 1)) * sp, x: 0, y: 0, f: rnd() * 6, vivo: true };
+      B.el = el("div", { class: "quiz-bomba" }, [icoP(el, "bombe")]); B.el.style.width = B.el.style.height = L + "px";
       (function (B) { B.el.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); scoppia(ui, B); }); })(B);
       v.fx.appendChild(B.el); D.bombe.b.push(B);
     }
     muoviBombe(ui, 0);
   }
   function muoviBombe(ui, dt) {
-    var Q = ui.D.bombe, Z = Q.Z, s = dt / 1000;
+    var Q = ui.D.bombe, Z = Q.Z, s = dt / 1000, W = Z.x1 - Z.x0;
+    var xa = Z.x0 + W * 0.08, xb = Z.x1 - W * 0.08 - Q.L; if (xb <= xa) { xa = Z.x0; xb = Math.max(Z.x0, Z.x1 - Q.L); }   // (avanti e indietro dove ci sono le scritte)
     Q.b.forEach(function (B) {
       if (!B.vivo) return;
-      B.x += B.vx * s; B.y += B.vy * s; B.f += s * 9;
-      if (B.x < Z.x0) { B.x = Z.x0; B.vx = Math.abs(B.vx); } if (B.x > Z.x1 - Q.L) { B.x = Math.max(Z.x0, Z.x1 - Q.L); B.vx = -Math.abs(B.vx); }
-      if (B.y < Z.y0) { B.y = Z.y0; B.vy = Math.abs(B.vy); } if (B.y > Z.y1 - Q.L) { B.y = Math.max(Z.y0, Z.y1 - Q.L); B.vy = -Math.abs(B.vy); }
+      B.u += B.vx * s / Math.max(1, xb - xa); B.f += s * 6;
+      if (B.u < 0) { B.u = -B.u; B.vx = Math.abs(B.vx); } if (B.u > 1) { B.u = 2 - B.u; B.vx = -Math.abs(B.vx); }
+      var cy = Z.cy[B.riga] != null ? Z.cy[B.riga] : Z.y0 + (Z.y1 - Z.y0) * (B.riga + 0.5) / 4;
+      B.x = xa + B.u * (xb - xa); B.y = Math.max(Z.y0, Math.min(Z.y1 - Q.L, cy - Q.L / 2 + Math.sin(B.f) * 3));
       B.el.style.transform = "translate(" + B.x.toFixed(1) + "px," + B.y.toFixed(1) + "px) rotate(" + (Math.sin(B.f) * 9).toFixed(1) + "deg)" + (B.vx < 0 ? " scaleX(-1)" : "");
     });
   }
@@ -1354,7 +1664,7 @@
     var boom = ui.el("div", { class: "quiz-boom" }, [ico(ui.el, "1f4a5", "💥", "", true)]);   // (il botto resta dentro le risposte)
     boom.style.width = boom.style.height = bs + "px";
     var bx = Math.max(Z.x0, Math.min(Z.x1 - bs, B.x + L / 2 - bs / 2)), by = Math.max(Z.y0, Math.min(Z.y1 - bs, B.y + L / 2 - bs / 2));
-    boom.style.transform = "translate(" + bx.toFixed(0) + "px," + by.toFixed(0) + "px)";
+    boom.style.left = bx.toFixed(0) + "px"; boom.style.top = by.toFixed(0) + "px";   // (il posto con left/top: l’ingrandimento del botto, «scale», si fa intorno al suo centro, lì)
     var fumo = ui.el("div", { class: "quiz-fumo" }, [ui.el("span", { text: "💨 Bum! Aspetta il fumo…" })]);   // il fumo copre solo le risposte
     fumo.style.left = Z.x0 + "px"; fumo.style.top = Z.y0 + "px"; fumo.style.width = (Z.x1 - Z.x0) + "px"; fumo.style.height = (Z.y1 - Z.y0) + "px";
     v.fx.appendChild(fumo); v.fx.appendChild(boom);
@@ -1375,47 +1685,117 @@
     if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); if (G.cz && G.cz.parentNode) G.cz.parentNode.removeChild(G.cz); if (G.bt) G.bt.classList.remove("gelo"); });
     D.gelo = null;
     if (D.bombe) { D.bombe.b.forEach(function (B) { B.vivo = false; if (B.el.parentNode) B.el.parentNode.removeChild(B.el); }); D.bombe = null; }
+    togliMorsi(D);
     if (D.fumo) { var F = D.fumo; D.fumo = null; if (F.el.parentNode) F.el.parentNode.removeChild(F.el); if (F.boom.parentNode) F.boom.parentNode.removeChild(F.boom); }
     vuota(ui.vDom.fx);
   }
+  // 👀 IL RISULTATO A PASSI (6 dic 2026, il proprietario: «escono i puntini di quello che le persone hanno risposto, a partire da chi ha
+  //   sbagliato fino a chi ha fatto giusto… se siamo in 5 e tutti votano una cosa diversa, si vede chi ha votato cosa e infine chi ha votato
+  //   la risposta giusta. Non tutto insieme»). Sotto ogni risposta i gettoni di chi l'ha scelta, col nome (e i punti, nascosti fino alla fine):
+  //   sono già al loro posto, nascosti, così quando escono non si sposta niente. Le sbagliate che nessuno ha scelto si spengono subito;
+  //   poi le sbagliate scelte da qualcuno, una alla volta nell'ordine deciso da chi tiene la partita (a caso), si spengono rosse coi loro
+  //   gettoni; per ultima la giusta, verde, coi suoi gettoni e la festa; poi i punti (sui gettoni, in alto e nella riga dell'esito) e chi
+  //   non ha risposto. Ogni passo all'ora di chi tiene la partita (oraH): tutti vedono lo stesso momento; chi arriva dopo trova i passi già
+  //   fatti, senza suoni. Un host con l'app di prima (niente ora nella foto): tutto insieme, come prima.
   function mostraRisultato(ui, vm, cb) {
-    var D = ui.D, v = ui.vDom, kr = D.k + "|" + vm.nq;
+    var D = ui.D, v = ui.vDom, kr = D.k + "|" + vm.nq, el = ui.el;
     if (D.kRis === kr) return;
     D.kRis = kr;
     togliEffetti(ui, D);
-    var ris = vm.ris, mia = ris.scelte[cb.myId];
-    // a risultato domanda e risposte si leggono pulite, al loro posto; sotto ogni risposta chi l'ha data e i suoi punti
-    v.qtx.textContent = D.q; v.qtx.className = "tx";
+    var ris = vm.ris, mia = ris.scelte[cb.myId], om = vm.om || {};
+    if (D.scrive) esciRisposte(ui, false);   // (✍️ non succede, ma la domanda dev'essere scritta tutta)
+    v.qa.textContent = D.q; v.qb.textContent = "";
+    var per = [[], [], [], []], senza = [];
+    vm.players.forEach(function (p) { var i = ris.scelte[p.id]; if (i >= 0 && i < 4) per[i].push(p); else if (!p.via && p.id !== cb.myId) senza.push(p.nome); });
     v.btn.forEach(function (b, i) {
       v.tx[i].textContent = D.r[i]; v.tx[i].className = "tx";
-      b.disabled = true; b.classList.toggle("giusta", i === ris.g); b.classList.toggle("sbagliata", i === mia && i !== ris.g);
-      var nomi = vm.players.filter(function (p) { return ris.scelte[p.id] === i; }).map(function (p) { return (p.id === cb.myId ? "tu" : p.nome) + " " + conSegno(ris.presi[p.id] || 0); });
-      v.chi[i].textContent = nomi.join(" · ");
+      b.disabled = true; b.classList.remove("giusta", "sbagliata", "rossa", "spenta", "festa");
+      vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length ? " nasc" : "");
+      per[i].forEach(function (p) {
+        var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
+        v.chi[i].appendChild(el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), el("b", { class: "p" + ((ris.presi[p.id] || 0) < 0 ? " neg" : ""), text: conSegno(ris.presi[p.id] || 0) })]));
+      });
+      if (i !== ris.g && !per[i].length) b.classList.add("spenta");   // (le sbagliate che nessuno ha scelto: subito, insieme)
     });
-    v.risp.classList.add("chiuse");
+    v.risp.classList.add("chiuse"); v.risp.classList.remove("punti");
     v.box.classList.add("ris");
     v.colpi.classList.remove("on");
-    var es, n = ris.presi[cb.myId] || 0;
-    if (ui.guardo) {
-      var giusti = vm.players.filter(function (p) { return !p.via && ris.scelte[p.id] === ris.g; }).length, tot = vm.players.filter(function (p) { return !p.via; }).length;
-      es = giusti ? "✅ Giusta per " + giusti + " su " + tot : "❌ Nessuno l'ha indovinata";
-      v.esito.className = "quiz-esito " + (giusti ? "si" : "no");
-    } else if (mia == null) { es = "⏰ Nessuna risposta: 0 punti"; v.esito.className = "quiz-esito zero"; suona("sbagliata"); }
-    else if (mia === ris.g) { es = "✅ Giusta! " + conSegno(n); v.esito.className = "quiz-esito si"; suona("giusta"); vibra(35); }
-    else { es = "❌ Sbagliata: " + conSegno(n); v.esito.className = "quiz-esito no"; suona("sbagliata"); vibra([20, 40, 20]); }
-    v.esito.textContent = es;
-    // chi ha tirato cosa a chi
+    v.esito.textContent = ""; v.esito.className = "quiz-esito";
+    // chi ha tirato cosa a chi; chi non ha risposto (al suo posto ma nascosto fino ai punti)
     vuota(v.tiri);
     var colpi = vm.colpi || [];
     if (colpi.length) {
       var max = 4;
       colpi.slice(0, max).forEach(function (c) {
-        v.tiri.appendChild(ui.el("span", { class: "t" }, [ico(ui.el, MALUS[c.m].f, MALUS[c.m].e), ui.el("span", { text: nomeIn(vm, c.da, cb.myId) + " → " + nomeIn(vm, c.a, cb.myId) })]));
+        v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: nomeIn(vm, c.da, cb.myId) + " → " + nomeIn(vm, c.a, cb.myId) })]));
       });
-      if (colpi.length > max) v.tiri.appendChild(ui.el("span", { class: "t", text: "e altri " + (colpi.length - max) }));
+      if (colpi.length > max) v.tiri.appendChild(el("span", { class: "t", text: "e altri " + (colpi.length - max) }));
     }
+    D.senza = senza.length ? el("span", { class: "t nasc", text: "⏰ Senza risposta: " + senza.join(", ") }) : null;
+    if (D.senza) v.tiri.appendChild(D.senza);
+    var ord = Array.isArray(ris.ord) ? ris.ord.filter(function (i) { return i !== ris.g && per[i] && per[i].length; }) : [0, 1, 2, 3].filter(function (i) { return i !== ris.g && per[i].length; });
+    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false };
+    D.riv.subito = !D.riv.parte;
     D.ultimoLato = null;
+    adattaDom(ui);   // (prima di svelare: i nomi nascosti ci sono già, così durante la rivelazione niente si sposta)
+    rivela(ui);
     requestAnimationFrame(function () { adattaDom(ui); });
+  }
+  // a ogni fotogramma: i passi arrivati a quest'ora (vero = c'è ancora qualcosa da svelare)
+  function rivela(ui) {
+    var D = ui.D, R = D && D.riv; if (!R || R.pOk) return false;
+    var t = R.subito ? 1e15 : oraH(ui.cb) - R.parte, n = R.ord.length, tG = n * R.passo + R.pausa, tP = tG + R.punti;
+    while (R.n < n && t >= R.n * R.passo) { rivSbagliata(ui, R.ord[R.n], R.subito || t - R.n * R.passo < 400); R.n++; }
+    if (!R.gOk && t >= tG) { R.gOk = true; rivGiusta(ui, R.subito || t - tG < 400); }
+    if (!R.pOk && t >= tP) { R.pOk = true; rivPunti(ui, R.subito || t - tP < 600); }
+    return !R.pOk;
+  }
+  function rivSbagliata(ui, i, fresco) {
+    var D = ui.D, v = ui.vDom, b = v.btn[i], mia = D.riv.mia === i && !ui.guardo;
+    b.classList.add(mia ? "sbagliata" : "rossa");
+    v.chi[i].classList.remove("nasc");
+    if (!fresco) return;
+    if (v.chi[i].animate) v.chi[i].animate([{ opacity: 0, transform: "translateY(5px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    if (mia) { suona("sbagliata"); vibra([20, 40, 20]); } else suona("passo");
+  }
+  function rivGiusta(ui, fresco) {
+    var D = ui.D, v = ui.vDom, g = D.riv.ris.g, b = v.btn[g], io = D.riv.mia === g && !ui.guardo;
+    b.classList.add("giusta");
+    v.chi[g].classList.remove("nasc");
+    if (!fresco) return;
+    b.classList.add("festa");
+    if (b.animate) b.animate([{ transform: "none" }, { transform: "scale(1.05)", offset: 0.35 }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    if (v.chi[g].animate) v.chi[g].animate([{ opacity: 0, transform: "translateY(5px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    scintille(ui, b);
+    suona(io ? "giusta" : "rivela"); if (io) vibra(35);
+  }
+  // 🎉 la festa sulla giusta: qualche scintilla verde e oro che vola via dal riquadro (solo spostamenti e dissolvenze)
+  function scintille(ui, b) {
+    var fx = ui.vDom.fx; if (!fx || !b.getBoundingClientRect) return;
+    var rf = fx.getBoundingClientRect(), rb = b.getBoundingClientRect(), cx = rb.left + rb.width / 2 - rf.left, cy = rb.top + rb.height / 2 - rf.top;
+    for (var k = 0; k < 12; k++) {
+      var s = ui.el("i", { class: "quiz-sc" + (k % 3 ? "" : " oro") }), a = k / 12 * Math.PI * 2 + 0.3, dx = Math.cos(a) * rb.width * 0.55, dy = Math.sin(a) * (rb.height * 0.5 + 26);
+      s.style.left = (cx + Math.cos(a) * rb.width * 0.3).toFixed(1) + "px"; s.style.top = (cy + Math.sin(a) * rb.height * 0.3).toFixed(1) + "px";
+      fx.appendChild(s);
+      if (!s.animate) { s.remove(); continue; }
+      (function (s) { s.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px),calc(-50% + " + dy.toFixed(1) + "px)) scale(1)", opacity: 0 }],
+        { duration: 700 + (k % 4) * 90, easing: "cubic-bezier(.15,.7,.3,1)" }).onfinish = function () { if (s.parentNode) s.parentNode.removeChild(s); }; })(s);
+    }
+  }
+  function rivPunti(ui, fresco) {
+    var D = ui.D, v = ui.vDom, vm = ui.vm, cb = ui.cb, ris = D.riv.ris, mia = D.riv.mia;
+    v.risp.classList.add("punti");
+    if (D.senza) D.senza.classList.remove("nasc");
+    var es, n = ris.presi[cb.myId] || 0;
+    if (ui.guardo) {
+      var giusti = vm.players.filter(function (p) { return !p.via && ris.scelte[p.id] === ris.g; }).length, tot = vm.players.filter(function (p) { return !p.via; }).length;
+      es = giusti ? "✅ Giusta per " + giusti + " su " + tot : "❌ Nessuno l'ha indovinata";
+      v.esito.className = "quiz-esito " + (giusti ? "si" : "no");
+    } else if (mia == null) { es = "⏰ Nessuna risposta: 0 punti"; v.esito.className = "quiz-esito zero"; if (fresco) suona("sbagliata"); }
+    else if (mia === ris.g) { es = "✅ Giusta! " + conSegno(n); v.esito.className = "quiz-esito si"; }
+    else { es = "❌ Sbagliata: " + conSegno(n); v.esito.className = "quiz-esito no"; }
+    v.esito.textContent = es;
+    chips(ui, vm, cb);   // (adesso i punti in alto cambiano, con la bolla)
   }
   function attesaRipresa(ui, vm) {
     var b = ui.vAttesa.box, k = "r|" + vm.partita + "|" + (vm.rip || 0);
@@ -1456,7 +1836,7 @@
   }
   function manoMuta(ui) {
     var el = ui.el, row = el("div", { class: "quiz-carte muta" });
-    MIA.mano.forEach(function (tp) { row.appendChild(el("span", { class: "quiz-carta" }, [ico(el, MALUS[tp].f, MALUS[tp].e), el("span", { text: MALUS[tp].nome })])); });
+    MIA.mano.forEach(function (tp) { row.appendChild(el("span", { class: "quiz-carta" }, [icoP(el, tp), el("span", { text: MALUS[tp].nome })])); });
     return row;
   }
 
@@ -1465,10 +1845,16 @@
   //       grandi (immagine, nome, cosa fa; quelli usati spenti); tocca un potere → «A chi lo mandi?» coi gettoni degli altri (spenti col
   //       perché); tocca la persona → il potere vola sul suo punteggio. «‹ Indietro» prima di scegliere la persona; «Non tiro»; uno a
   //       domanda. Tutti vedono chi ha già tirato a chi; chi guarda o ha finito i poteri vede solo quello, in grande.
-  var POTERI_IMG = {};   // 🎨 i poteri disegnati da Gemini già nel gioco (carte/quiz/poteri/<nome>.webp), es. { melma: 1 }; gli altri: l'emoji 3D grande
+  // 🎨 i poteri disegnati da Gemini (carte/quiz/poteri/<nome>.webp: fondo tolto, 192 px, trasparenti; 5 dic 2026 sera). Ci sono tutti e 6;
+  //    un potere nuovo senza immagine usa l'emoji 3D. Le stesse immagini, piccole, ovunque c'è il potere (punteggi, colpi, tiri, bombe).
+  var POTERI_IMG = { melma: 1, bombe: 1, ghiaccio: 1, giostra: 1, tarlo: 1, fretta: 1 };
   function immPotere(el, tipo, cls) {
     var M = MALUS[tipo];
     return POTERI_IMG[tipo] ? immagine(el, "carte/quiz/poteri/" + tipo + ".webp", M.e, cls) : ico(el, M.f, M.e, cls, true);
+  }
+  function icoP(el, tipo, cls) {   // il potere piccolo
+    var M = MALUS[tipo];
+    return POTERI_IMG[tipo] ? immagine(el, "carte/quiz/poteri/" + tipo + ".webp", M.e, cls) : ico(el, M.f, M.e, cls);
   }
   function vistaPot(ui) {
     var el = ui.el, box = el("div", { class: "quiz-v quiz-vpot" });
@@ -1586,14 +1972,14 @@
     ui.inviando = true; ui.selP = null;
     ui.cb.onMossa({ a: "tira", m: tp, chi: id });
     suona("tira");
-    aggiornaPot(ui, vm, ui.cb);
+    aggiornaPot(ui, ui.vm, ui.cb);   // (ui.vm: per chi tiene la partita il tiro è già nella foto nuova, quella di prima direbbe «Potere mandato»)
     setTimeout(function () { if (ui.inviando) { ui.inviando = false; potRidisegna(ui); } }, 3000);
   }
   function nonTiro(ui) {
     var vm = ui.vm; if (!vm || vm.passo !== "poteri" || statoPot(ui, vm) !== "scegli") return;
     ui.passato = vm.partita + "|" + vm.nq; ui.selP = null;
     ui.cb.onMossa({ a: "passo" });
-    aggiornaPot(ui, vm, ui.cb);
+    aggiornaPot(ui, ui.vm, ui.cb);   // (ui.vm: per chi tiene la partita il tiro è già nella foto nuova, quella di prima direbbe «Potere mandato»)
   }
   // chi ha tirato a chi: una riga sotto (chi gioca) o in grande al centro (chi guarda, chi ha finito i poteri); i tiri nuovi volano
   function tiriPot(ui, vm, guarda) {
@@ -1616,7 +2002,7 @@
       return;
     }
     colpi.filter(function (c) { return c.da !== my; }).forEach(function (c) {   // (il mio lo dice già la riga sopra)
-      v.tiri.appendChild(el("span", { class: "t" }, [ico(el, MALUS[c.m].f, MALUS[c.m].e), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })]));
+      v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })]));
     });
   }
   // il potere che vola: dal punto da (un rettangolo dello schermo) al punteggio di chi lo riceve; solo transform e opacità
@@ -1650,10 +2036,38 @@
     if (trabocca()) { b.classList.add("stretta"); if (trabocca()) { b.classList.remove("stretta"); b.classList.add("strettissima"); } }
   }
 
+  // 👀 chi guarda: chi ha tirato cosa a chi, nella riga dei poteri sopra la domanda (6 dic 2026: prima era un avviso di 2,6 s sopra i
+  //   punteggi). Una pastiglia per ogni coppia «chi → a chi» coi suoi poteri; al massimo 4, poi «e altri N».
+  function tiriGuarda(ui, vm) {
+    var g = [], per = {};
+    (vm.colpi || []).forEach(function (c) { var k = c.da + ">" + c.a; if (!per[k]) { per[k] = { da: c.da, a: c.a, m: [] }; g.push(per[k]); } per[k].m.push(c.m); });
+    var max = 4, out = g.slice(0, max).map(function (x) {
+      return ui.el("span", { class: "quiz-colpo" }, x.m.map(function (m) { return icoP(ui.el, m); }).concat([ui.el("span", { text: nomeIn(vm, x.da, null) + " → " + nomeIn(vm, x.a, null) })]));
+    });
+    if (g.length > max) out.push(ui.el("span", { class: "quiz-colpo", text: "e altri " + (g.length - max) }));
+    return out;
+  }
+  // 💥 l'avviso (6 dic 2026, il Cervello: «"Ti hanno colpito!" copre i punteggi in alto… spostalo dove non copre i punti, le risposte né la
+  //   domanda»): MAI sopra i punteggi, la domanda, il 500 o le risposte. Nella domanda sta sulla riga della categoria («Diritto e leggi ·
+  //   Domanda 2 di 3»), tra i punteggi e le etichette dei poteri (più piccolo se lì non ci sta); nelle altre schermate subito sotto i punteggi.
   function avviso(testo, nodi) {   // (nodi: al posto del testo, pezzi coi disegni dei malus)
     if (!UI || !(testo || nodi && nodi.length)) return;
     vuota(UI.avviso);
     var s = UI.el("span", nodi ? { class: "su tiri" } : { class: "su", text: testo }, nodi || undefined); UI.avviso.appendChild(s);
+    posAvviso(UI, s);
+  }
+  function posAvviso(ui, s) {
+    var a = ui.avviso, v = ui.vDom, rs = ui.scena.getBoundingClientRect(), rp = ui.punti.getBoundingClientRect();
+    var su = (rp.height ? rp.bottom : rs.top + 52) + 2, giu = null, centro = null;
+    if (ui.vista === "dom" && v.box.classList.contains("on")) {
+      var rt = v.testa.getBoundingClientRect(), sotto = (v.colpi.classList.contains("on") ? v.colpi : v.q).getBoundingClientRect();
+      giu = sotto.top - 2; centro = (rt.top + rt.bottom) / 2;
+    }
+    s.classList.remove("corto");
+    var h = s.offsetHeight;
+    if (giu != null && h > giu - su) { s.classList.add("corto"); h = s.offsetHeight; }
+    var y = centro == null ? su : Math.max(su, Math.min(giu - h, centro - h / 2));
+    a.style.top = (y - rs.top).toFixed(1) + "px";
   }
   function suona(tipo) {
     try {
@@ -1669,6 +2083,10 @@
       else if (tipo === "vince") { nota(523, 0, 0.12, 0.08); nota(784, 0.1, 0.12, 0.08); nota(1047, 0.2, 0.3, 0.09); }
       else if (tipo === "voto") nota(880, 0, 0.08, 0.05, "triangle", 1320);
       else if (tipo === "conto") nota(880, 0, 0.09, 0.06, "triangle");
+      else if (tipo === "scrivi") nota(1500, 0, 0.025, 0.018, "sine");   // ✍️ il tic leggero mentre si scrive la domanda
+      else if (tipo === "tac") { nota(1100, 0, 0.045, 0.06, "triangle", 700); nota(1650, 0.03, 0.08, 0.05, "triangle"); }   // ✍️ escono le risposte
+      else if (tipo === "passo") { nota(330, 0, 0.11, 0.07, "triangle", 220); nota(660, 0, 0.05, 0.025, "sine"); }   // 👀 una sbagliata che si svela
+      else if (tipo === "rivela") { nota(659, 0, 0.1, 0.06, "triangle"); nota(988, 0.08, 0.16, 0.07, "triangle"); nota(1319, 0.16, 0.24, 0.05, "sine"); }   // 👀 la giusta (per chi non l'ha presa)
       else if (tipo === "via") { nota(660, 0, 0.1, 0.07, "triangle"); nota(990, 0.08, 0.18, 0.07, "triangle"); }
       else if (tipo === "tocco") nota(700, 0, 0.06, 0.05, "triangle");
       else if (tipo === "giusta") { nota(784, 0, 0.12, 0.1); nota(1047, 0.1, 0.26, 0.1); }
@@ -1678,6 +2096,7 @@
       else if (tipo === "tira") nota(420, 0, 0.22, 0.07, "sine", 1400);
       else if (tipo === "poteri") { nota(392, 0, 0.1, 0.06, "triangle"); nota(587, 0.08, 0.18, 0.07, "triangle", 784); }
       else if (tipo === "giostra") nota(500, 0, 0.3, 0.05, "triangle", 900);
+      else if (tipo === "morso") { nota(1700, 0, 0.03, 0.05, "square", 500); nota(1200, 0.035, 0.04, 0.045, "square", 400); }   // (🐛 il crunch)
       else if (tipo === "crack") nota(2400, 0, 0.05, 0.06, "square", 900);
       else if (tipo === "rompi") { nota(2600, 0, 0.06, 0.07, "square", 700); nota(1800, 0.05, 0.12, 0.05, "triangle", 500); }
       else if (tipo === "splat") nota(260, 0, 0.18, 0.06, "sine", 90);
@@ -1755,16 +2174,21 @@
       ".schermata.quiz-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden}",
       ".schermata.quiz-piena>.testa,.schermata.quiz-piena>.piede{display:none}",
       ".schermata.quiz-piena>.contenuto{height:100%;margin:0;padding:0}",
-      ".quiz-scena{position:relative;height:var(--alt,100dvh);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));overflow:hidden;user-select:none;-webkit-user-select:none;color:#f4f5fb}",
+      ".quiz-scena{position:relative;isolation:isolate;height:var(--alt,100dvh);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));overflow:hidden;user-select:none;-webkit-user-select:none;color:#f4f5fb}",
+      // 🎨 la grafica C: il fondo della categoria (uno sopra l'altro durante la dissolvenza) e la sua emoji grande e leggera nell'angolo
+      ".quiz-fondi{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#11142e}",
+      ".quiz-fl{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}.quiz-fl.su{opacity:1}",
+      ".quiz-wm{position:absolute;right:-34px;top:96px;width:200px;height:200px;opacity:.2;transform:rotate(-12deg);object-fit:contain;font-size:160px;line-height:200px;text-align:center;transition:opacity .6s}",
+      ".quiz-scena[data-v=arg] .quiz-wm{opacity:0}",   // (nell'annuncio l'emoji è già grande in mezzo)
       ".quiz-emo{display:inline-block;line-height:1}",
       ".quiz-barra{display:flex;align-items:center;gap:10px;flex:none}",
-      ".quiz-esci{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer}",
-      ".quiz-info{flex:1 1 auto;min-width:0;font-weight:800;font-size:.9rem;line-height:1.2;color:#a6acc8}",
+      ".quiz-esci{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(6,7,18,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer}",
+      ".quiz-info{flex:1 1 auto;min-width:0;font-weight:800;font-size:.9rem;line-height:1.2;color:#e6e8f5}",
       // i punteggi: una o due righe; da 7 in su una riga che scorre di lato
       ".quiz-punti{flex:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}",
       ".quiz-punti.tanti{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 0 2px}",
       ".quiz-punti.tanti::-webkit-scrollbar{display:none}",
-      ".quiz-chip{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);font-weight:800;font-size:.82rem;line-height:1.1}",
+      ".quiz-chip{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:rgba(6,7,18,.5);border:1.5px solid var(--qb,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-weight:800;font-size:.82rem;line-height:1.1;transition:border-color .6s}",
       ".quiz-chip.io{border-color:rgba(255,194,71,.75)}",
       ".quiz-chip b{color:#ffc247;font-weight:900}.quiz-chip b.neg{color:#ff8fa3}",
       ".quiz-chip.fatto{border-color:#3ee0a8;background:rgba(62,224,168,.15)}",
@@ -1786,41 +2210,45 @@
       ".quiz-vbar{flex:none;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}",
       ".quiz-vbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0225a,#ffc247);transform-origin:left center}",
       ".quiz-opzs{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}",
-      ".quiz-opz{position:relative;flex:1 1 0;min-height:62px;max-height:124px;display:flex;align-items:center;gap:14px;padding:8px 16px 8px 12px;border-radius:18px;border:2px solid rgba(255,255,255,.14);border-left:7px solid var(--qc,#e0225a);background:rgba(255,255,255,.07);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,opacity .3s,box-shadow .15s}",
+      ".quiz-opz{position:relative;flex:1 1 0;min-height:62px;max-height:124px;display:flex;align-items:center;gap:14px;padding:8px 16px 8px 12px;border-radius:18px;border:0;border-left:8px solid var(--qc,#e0225a);background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 60%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.34);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,opacity .3s}",
       ".quiz-opz img,.quiz-opz .quiz-emo{flex:none;width:54px;height:54px;font-size:44px}",
       ".quiz-opz .tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
       ".quiz-opz .nm{font-weight:900;font-size:1.25rem;line-height:1.12}",
       ".quiz-opz .vt{font-weight:700;font-size:.8rem;color:#cdd1e6;margin-top:3px;line-height:1.2}.quiz-opz .vt:empty{display:none}",
       ".quiz-opz .n{flex:none;min-width:1.2em;text-align:center;font-weight:900;font-size:1.45rem;color:#ffc247}",
       ".quiz-opz:disabled{cursor:default;color:#fff}",
-      ".quiz-opz.mio{border-color:#ffc247;border-left-color:var(--qc,#e0225a);background:rgba(255,194,71,.14)}",
-      ".quiz-opz.luce{border-color:#fff2c4;box-shadow:0 0 0 3px rgba(255,194,71,.7),0 0 28px rgba(255,194,71,.5);transform:scale(1.025)}",
-      ".quiz-opz.vince{border-color:#ffc247;box-shadow:0 0 0 3px rgba(255,194,71,.85),0 0 32px rgba(255,194,71,.45);animation:quizPop .45s cubic-bezier(.3,1.6,.5,1)}",
+      ".quiz-opz.mio{box-shadow:0 0 0 3px #ffc247,inset 0 1.5px 0 rgba(255,255,255,.28),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.34)}",
+      ".quiz-opz:active:not(:disabled){transform:translateY(2px)}",
+      ".quiz-opz.luce{box-shadow:0 0 0 3px #fff2c4,0 0 28px rgba(255,194,71,.55),inset 0 1.5px 0 rgba(255,255,255,.28),0 5px 0 #0b0c1a;transform:scale(1.025)}",
+      ".quiz-opz.vince{box-shadow:0 0 0 3px #ffc247,0 0 32px rgba(255,194,71,.5),inset 0 1.5px 0 rgba(255,255,255,.28),0 5px 0 #0b0c1a;animation:quizPop .45s cubic-bezier(.3,1.6,.5,1)}",
       ".quiz-opz.spenta{opacity:.3}",
       ".quiz-vvoto.entra .quiz-opz{animation:quizEntra .4s ease both}.quiz-vvoto.entra .quiz-opz:nth-child(2){animation-delay:.07s}.quiz-vvoto.entra .quiz-opz:nth-child(3){animation-delay:.14s}",
       "@keyframes quizEntra{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}",
-      ".quiz-vsotto{flex:none;text-align:center;font-weight:700;color:#a6acc8;font-size:.95rem;min-height:1.25em}",
+      ".quiz-vsotto{flex:none;text-align:center;font-weight:700;color:#cdd1e6;font-size:.95rem;min-height:1.25em}",
       // l'annuncio e il conto
       ".quiz-varg{justify-content:center;gap:8px;text-align:center}",
       ".quiz-aico img,.quiz-aico .quiz-emo{width:min(34vw,128px);height:min(34vw,128px);font-size:96px}",
       ".quiz-varg.entra .quiz-aico{animation:quizPop .5s cubic-bezier(.3,1.6,.5,1)}",
-      ".quiz-anome{font-size:1.9rem;font-weight:900;color:var(--qc,#fff);filter:brightness(1.35);line-height:1.15}",
-      ".quiz-adn{font-size:1.05rem;font-weight:800;color:#a6acc8}",
+      ".quiz-anome{font-size:1.9rem;font-weight:900;color:var(--qtx,#fff);text-shadow:0 2px 0 rgba(0,0,0,.45);line-height:1.15}",
+      ".quiz-adn{font-size:1.05rem;font-weight:800;color:#e6e8f5}",
       ".quiz-aconto{font-size:3.2rem;font-weight:900;color:#ffc247;line-height:1;min-height:1em;font-variant-numeric:tabular-nums}",
       // la domanda
       ".quiz-vdom{justify-content:flex-start;gap:8px;align-items:stretch}",
-      ".quiz-dtesta{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:#a6acc8;flex:none;min-height:26px}",
+      ".quiz-dtesta{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:#f4f5fb;text-shadow:0 1px 2px rgba(0,0,0,.5);flex:none;min-height:26px}",
       ".quiz-dcat{display:flex;align-items:center;gap:6px;min-width:0}.quiz-dcat img,.quiz-dcat .quiz-emo{width:22px;height:22px;font-size:18px;flex:none}",
       ".quiz-dtesta .sp{flex:1}.quiz-dlato{flex:none}",
       ".quiz-colpi{flex:none;display:none;flex-wrap:wrap;gap:5px;justify-content:center}.quiz-colpi.on{display:flex}",
       ".quiz-colpo{display:flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;border-radius:99px;background:rgba(255,92,122,.2);border:1.5px solid rgba(255,92,122,.75);font-size:.8rem;font-weight:900}",
+      ".quiz-colpi.guarda .quiz-colpo{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}",   // (👀 chi guarda: chi ha tirato a chi)
       ".quiz-colpo img,.quiz-colpo .quiz-emo{width:18px;height:18px;font-size:15px}",
-      ".quiz-q{flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--qc,#e0225a);border-radius:16px;padding:12px 14px;font-weight:800;font-size:1.22rem;line-height:1.3;text-align:center}",
-      ".quiz-q .tx{display:inline-block}",
+      ".quiz-q{flex:none;background:linear-gradient(180deg,rgba(6,7,18,.5),rgba(6,7,18,.64));border:2px solid var(--qc,#e0225a);border-radius:18px;box-shadow:0 0 14px var(--qg,rgba(224,34,90,.32)),inset 0 1px 0 rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.35);padding:12px 14px;font-weight:800;font-size:1.22rem;line-height:1.3;text-align:center}",
+      ".quiz-q .tx{display:inline-block}.quiz-q .qb{visibility:hidden}",
+      // ✍️ mentre si scrive la domanda: i 4 riquadri vuoti e spenti, niente 500, niente malus, niente tocchi
+      ".quiz-vdom.scrive .quiz-risp{pointer-events:none}.quiz-vdom.scrive .quiz-r{opacity:.16}.quiz-vdom.scrive .quiz-r>*{visibility:hidden}.quiz-vdom.scrive .quiz-riga,.quiz-vdom.scrive .quiz-colpi{visibility:hidden}",
       // 🪙 il 500 che scende: sopra le bombe e il fumo (z-index 9 > 8), il dito passa sotto (pointer-events:none)
-      ".quiz-riga{position:relative;z-index:9;flex:none;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;pointer-events:none}",
-      ".quiz-pt{font-weight:900;font-size:2.55rem;line-height:1;color:#ffc247;font-variant-numeric:tabular-nums;letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 16px rgba(255,194,71,.35)}",
-      ".quiz-ptu{align-self:flex-end;margin-bottom:7px;font-size:.82rem;font-weight:800;color:#a6acc8}",
+      ".quiz-riga{position:relative;z-index:9;flex:none;align-self:center;min-width:148px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#0b0620,#1a0f3c);border:2px solid rgba(255,194,71,.65);box-shadow:inset 0 0 14px rgba(0,0,0,.7),0 0 16px rgba(255,194,71,.22),0 4px 0 rgba(0,0,0,.4);pointer-events:none}",
+      ".quiz-pt{font-weight:900;font-size:2.35rem;line-height:1;color:#ffc247;font-variant-numeric:tabular-nums;letter-spacing:.01em;text-shadow:0 0 12px rgba(255,190,60,.8),0 2px 0 #5a3500}",
+      ".quiz-ptu{align-self:flex-end;margin-bottom:8px;font-size:.82rem;font-weight:800;color:#cdd1e6}",
       ".quiz-rfr,.quiz-rok{display:none}.quiz-riga img.quiz-rfr,.quiz-riga .quiz-rfr.quiz-emo{width:28px;height:28px;font-size:23px}",
       ".quiz-riga.medio .quiz-pt{color:#ffa04a;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 16px rgba(255,160,74,.3)}",
       ".quiz-riga.basso .quiz-pt{color:#ff6b86;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 16px rgba(255,107,134,.3)}",
@@ -1829,22 +2257,41 @@
       "@keyframes quizCorre{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}",
       ".quiz-riga.preso .quiz-pt{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}.quiz-riga.preso .quiz-rok{display:block;font-weight:900;font-size:1.7rem;color:#3ee0a8}.quiz-riga.preso .quiz-rfr{display:none}",
       ".quiz-riga.zero .quiz-pt{color:#8a90ad;text-shadow:none}",
+      ".quiz-riga.fretta{border-color:rgba(255,59,92,.85);box-shadow:inset 0 0 14px rgba(0,0,0,.7),0 0 18px rgba(255,59,92,.35),0 4px 0 rgba(0,0,0,.4)}.quiz-riga.preso{border-color:rgba(62,224,168,.8)}.quiz-riga.zero{border-color:rgba(160,166,196,.45)}",
       ".quiz-esito{flex:none;height:28px;display:none;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem}",
       ".quiz-esito.si{color:#3ee0a8}.quiz-esito.no{color:#ff6b86}.quiz-esito.zero{color:#cdd1e6}",
       ".quiz-tiri{flex:none;display:none;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:.76rem;font-weight:800;color:#d6d9ea}",
       ".quiz-tiri .t{display:inline-flex;align-items:center;gap:4px}.quiz-tiri img,.quiz-tiri .quiz-emo{width:16px;height:16px;font-size:13px}",
       ".quiz-vdom.ris .quiz-riga{display:none}.quiz-vdom.ris .quiz-esito{display:flex}.quiz-vdom.ris .quiz-tiri:not(:empty){display:flex}",
       ".quiz-risp{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}",
-      ".quiz-r{position:relative;flex:1 1 0;min-height:46px;max-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#f4f5fb;font:inherit;font-weight:800;font-size:1.1rem;line-height:1.15;padding:6px 12px;cursor:pointer;transition:background .2s,border-color .2s,opacity .25s;overflow:hidden}",
-      ".quiz-r:active:not(:disabled){background:rgba(255,255,255,.16)}",
+      ".quiz-r{position:relative;flex:1 1 0;min-height:46px;max-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;border:0;border-left:7px solid var(--qc,#e0225a);background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 60%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.32);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;line-height:1.15;padding:6px 17px 6px 10px;cursor:pointer;transition:transform .12s,opacity .25s;overflow:hidden}",
+      ".quiz-r:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 2px 0 #0b0c1a,0 4px 8px rgba(0,0,0,.3)}",
       ".quiz-risp.guardo .quiz-r{pointer-events:none}",
-      ".quiz-r:disabled{cursor:default;color:#f4f5fb}",
+      ".quiz-r:disabled{cursor:default;color:#fff}",
       ".quiz-risp.chiuse .quiz-r{opacity:.5}",
-      ".quiz-r.scelta{border-color:#ffc247;background:rgba(255,194,71,.2);opacity:1!important}",
-      ".quiz-r.giusta{border-color:#3ee0a8;background:rgba(62,224,168,.24);opacity:1!important}",
-      ".quiz-r.sbagliata{border-color:#ff5c7a;background:rgba(255,92,122,.22);opacity:1!important}",
-      ".quiz-r .tx{display:inline-block}.tx.specchio{transform:scaleX(-1)}",
-      ".quiz-chi{font-size:.74rem;font-weight:700;color:#d6d9ea;margin-top:2px;line-height:1.15}.quiz-chi:empty{display:none}",
+      ".quiz-r.scelta{border-left-color:#ffc247;background:linear-gradient(180deg,#6e5414,#47340a);box-shadow:0 0 0 2.5px #ffc247,inset 0 1.5px 0 rgba(255,255,255,.3),0 5px 0 #241a03,0 9px 16px rgba(0,0,0,.32);opacity:1!important}",
+      ".quiz-r.giusta{border-left-color:#3ee0a8;background:linear-gradient(180deg,#127552,#0a4c35);box-shadow:0 0 0 2.5px #3ee0a8,0 0 18px rgba(62,224,168,.45),inset 0 1.5px 0 rgba(255,255,255,.3),0 5px 0 #042418;opacity:1!important}",
+      ".quiz-r.sbagliata{border-left-color:#ff5c7a;background:linear-gradient(180deg,#9c1f3b,#6a1226);box-shadow:0 0 0 2.5px #ff5c7a,inset 0 1.5px 0 rgba(255,255,255,.25),0 5px 0 #2e0711,0 9px 16px rgba(0,0,0,.32);opacity:1!important}",
+      ".quiz-r .tx{display:inline-block}",
+      // 🐛 i morsi del tarlo: sopra la scritta, dentro il riquadro, non prendono il dito
+      ".quiz-morsi{position:absolute;inset:0;z-index:2;pointer-events:none}",
+      ".quiz-morso{position:absolute;pointer-events:none}.quiz-morso svg{display:block;width:100%;height:100%;overflow:visible}",
+      // 🐛 (6 dic 2026) il legno morso pieno sul bordo; il buco scuro ma trasparente: le lettere sotto si intravedono a metà
+      ".quiz-morso .o{fill:rgba(64,34,12,.5);stroke:#e2aa6a;stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}",
+      ".quiz-morso .b{fill:rgba(26,12,4,.3);stroke:rgba(40,20,6,.55);stroke-width:1px;vector-effect:non-scaling-stroke}.quiz-morso .f{fill:rgba(0,0,0,.2)}.quiz-morso .c{fill:#d9a062}",
+      ".quiz-tarlo-su{position:absolute;pointer-events:none;object-fit:contain;text-align:center;line-height:1}",
+      ".quiz-chi{font-size:.74rem;font-weight:700;color:#eef0f8;margin-top:2px;line-height:1.15}.quiz-chi:empty{display:none}",
+      // 👀 la rivelazione a passi: i gettoni di chi ha scelto ogni risposta (al loro posto da subito, nascosti), i punti nascosti fino alla fine
+      ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}",
+      ".quiz-tk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800}.quiz-tk .g{flex:none;width:18px;height:18px;display:inline-flex;font-style:normal}.quiz-tk .g svg{width:100%;height:100%}",
+      ".quiz-tk .g.ini{align-items:center;justify-content:center;border-radius:50%;background:#3a3e66;color:#fff;font-size:.62rem;font-weight:900}",
+      ".quiz-tk.io .n{color:#ffd77a}.quiz-tk .p{visibility:hidden;font-weight:900;color:#7df0c5}.quiz-tk .p.neg{color:#ffb3c2}.quiz-risp.punti .quiz-tk .p{visibility:visible}",
+      ".quiz-r.spenta{opacity:.28!important}",
+      ".quiz-r.rossa{border-left-color:#ff5c7a;background:linear-gradient(180deg,#5c1626,#3c0c18);box-shadow:0 0 0 2px rgba(255,92,122,.8),inset 0 1.5px 0 rgba(255,255,255,.14),0 5px 0 #24060d;color:#ffd5dd;opacity:1!important}",
+      ".quiz-r.festa::after{content:\"\";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 26px 6px rgba(160,255,210,.75);opacity:0;pointer-events:none;animation:quizFesta 1.1s ease-out}",
+      "@keyframes quizFesta{0%{opacity:0}18%{opacity:1}100%{opacity:0}}",
+      ".quiz-sc{position:absolute;width:8px;height:8px;border-radius:50%;background:#3ee0a8;box-shadow:0 0 8px #3ee0a8;pointer-events:none;will-change:transform,opacity}.quiz-sc.oro{background:#ffc247;box-shadow:0 0 8px #ffc247}",
+      ".quiz-tiri .t.nasc{visibility:hidden}",
       // 🧊 il ghiaccio dentro ogni risposta: smerigliato fitto, la scritta sotto sfocata (si intuisce, non si legge), 4 tocchi
       ".quiz-r.gelo .tx,.quiz-r.gelo .quiz-chi{filter:blur(2.6px)}",
       ".quiz-ghiaccio,.quiz-gpz{background-color:rgba(182,220,245,.74);background-image:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.2),transparent 62%),radial-gradient(ellipse at 50% 50%,rgba(96,158,206,.13),transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.13),transparent 58%),radial-gradient(rgba(255,255,255,.34) .7px,transparent 1.3px),radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.5px),radial-gradient(rgba(70,135,185,.16) .9px,transparent 1.6px),linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(120,180,225,.22) 70%,rgba(255,255,255,.26));background-size:41px 27px,29px 43px,23px 17px,5px 6px,13px 11px,17px 19px,100% 100%;background-position:0 0,13px 9px,7px 4px,0 0,4px 7px,9px 3px,0 0}",
@@ -1886,53 +2333,53 @@
       ".quiz-ber{padding:8px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}",
       ".quiz-ber.no{padding:8px 12px;color:#cdd1e6}",
       ".quiz-ber:disabled{opacity:.4;cursor:default}",
-      ".quiz-vnota{font-size:.88rem;font-weight:700;color:#cdd1e6;text-align:center;line-height:1.3}.quiz-vnota.ok{color:#3ee0a8}.quiz-vnota.piccola{font-size:.76rem;color:#a6acc8}",
+      ".quiz-vnota{font-size:.88rem;font-weight:700;color:#e6e8f5;text-align:center;line-height:1.3}.quiz-vnota.ok{color:#3ee0a8}.quiz-vnota.piccola{font-size:.76rem;color:#cdd1e6}",
       // ⚡ la schermata dei poteri
       ".quiz-vpot{justify-content:flex-start;align-items:stretch;gap:8px}",
       ".quiz-vpot.entra .quiz-pcorpo{animation:quizSale .35s ease-out}",
       "@keyframes quizSale{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}",
       ".quiz-ptesta{flex:none;display:flex;align-items:center;gap:10px}",
       ".quiz-ptit{flex:1;min-width:0;font-weight:900;font-size:1.45rem;line-height:1.15}",
-      ".quiz-pconto{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;color:#ffc247;background:rgba(255,194,71,.12);border:2px solid rgba(255,194,71,.55);font-variant-numeric:tabular-nums}",
-      ".quiz-pconto.poco{color:#ff6b86;border-color:rgba(255,107,134,.7);background:rgba(255,107,134,.12)}",
-      ".quiz-psotto{flex:none;font-size:.9rem;font-weight:700;color:#cdd1e6;line-height:1.3}.quiz-psotto:empty{display:none}",
+      ".quiz-pconto{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;color:#ffc247;background:rgba(6,7,18,.55);border:2px solid rgba(255,194,71,.6);font-variant-numeric:tabular-nums}",
+      ".quiz-pconto.poco{color:#ff6b86;border-color:rgba(255,107,134,.75)}",
+      ".quiz-psotto{flex:none;font-size:.9rem;font-weight:700;color:#e6e8f5;line-height:1.3}.quiz-psotto:empty{display:none}",
       ".quiz-pcorpo{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}",
       ".quiz-pcarte{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}",
       ".quiz-pcarte.n1>.quiz-pcarta,.quiz-pcarte.n3>.quiz-pcarta:last-child{grid-column:1/3;justify-self:center;width:calc(50% - 4px)}",
-      ".quiz-pcarta{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 8px 10px;border-radius:18px;border:2px solid rgba(224,34,90,.75);background:linear-gradient(180deg,rgba(224,34,90,.24),rgba(122,91,224,.18));color:#fff;font:inherit;text-align:center;cursor:pointer;overflow:hidden}",
+      ".quiz-pcarta{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 8px 10px;border-radius:18px;border:2px solid var(--qb,rgba(224,34,90,.72));background:linear-gradient(180deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.26),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.32);color:#fff;font:inherit;text-align:center;cursor:pointer;overflow:hidden}",
       ".quiz-pcarta .quiz-pimg{width:70px;height:70px;font-size:56px;flex:none}",
       ".quiz-pcarta b{font-weight:900;font-size:1.12rem;line-height:1.1}",
       ".quiz-pcarta .d{font-size:.78rem;font-weight:600;color:#e2e4f2;line-height:1.25}",
       ".quiz-pcarta.spenta{opacity:.5;cursor:default}",
-      ".quiz-pcarta.usata{opacity:.3;cursor:default;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}",
+      ".quiz-pcarta.usata{opacity:.3;cursor:default;border-color:rgba(255,255,255,.18);background:rgba(6,7,18,.45);box-shadow:none}",
       ".quiz-pcorpo.sceglie>.quiz-pcarte{visibility:hidden}",
       ".quiz-pscelta{position:absolute;inset:0;display:none;flex-direction:column;align-items:stretch;gap:8px;animation:quizSale .25s ease-out}",
       ".quiz-pcorpo.sceglie>.quiz-pscelta{display:flex}",
-      ".quiz-pscelto{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:rgba(224,34,90,.18);border:1.5px solid rgba(224,34,90,.65)}",
+      ".quiz-pscelto{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33);border:2px solid var(--qb,rgba(224,34,90,.72));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a}",
       ".quiz-pscelto .quiz-pimg{width:56px;height:56px;font-size:44px;flex:none}",
       ".quiz-pscelto b{display:block;font-weight:900;font-size:1.1rem}.quiz-pscelto .d{display:block;font-size:.8rem;font-weight:600;color:#e2e4f2;line-height:1.25}",
       ".quiz-pmezzo{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}",
       ".quiz-pchi{flex:none;font-weight:900;font-size:1.3rem;text-align:center}",
-      ".quiz-ptoks{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}",
+      ".quiz-ptoks{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:6px}",
       ".quiz-ptoks.n1{grid-template-columns:minmax(0,150px);justify-content:center}.quiz-ptoks.n2{grid-template-columns:repeat(2,minmax(0,150px));justify-content:center}",
       ".quiz-ptoks.tanti{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
-      ".quiz-ptok{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer}",
+      ".quiz-ptok{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--qb,rgba(255,255,255,.25));background:linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 4px 0 #0b0c1a,0 8px 14px rgba(0,0,0,.3);color:#fff;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer}",
       ".quiz-ptok .nm{max-width:100%;overflow-wrap:anywhere;line-height:1.15}",
       ".quiz-ptok .pc{font-size:.68rem;font-weight:700;color:#ffb3c2;line-height:1.15}",
       ".quiz-ptok:disabled{opacity:.45;cursor:default}",
       ".quiz-pgt{width:60px;height:60px;flex:none}.quiz-pgt svg{width:100%;height:100%;display:block}",
       ".quiz-pgt.ini{border-radius:50%;background:#7a5be0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.6rem}",
       ".quiz-ptoks.tanti .quiz-pgt{width:44px;height:44px}.quiz-ptoks.tanti .quiz-ptok{font-size:.82rem;padding:7px 2px}",
-      ".quiz-pindietro{flex:none;align-self:center;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}",
+      ".quiz-pindietro{flex:none;align-self:center;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}",
       ".quiz-pvetrina{display:none;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}",
       ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta,.quiz-vpot.guarda .quiz-ptiri{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
-      ".quiz-pvetrina .t{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:900;padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,92,122,.55)}",
+      ".quiz-pvetrina .t{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:900;padding:8px 16px;border-radius:16px;background:rgba(6,7,18,.55);border:1.5px solid var(--qb,rgba(255,92,122,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
       ".quiz-pvetrina .t .quiz-pimg{width:44px;height:44px;font-size:36px;flex:none}",
-      ".quiz-pvetrina .vuoto{font-size:1.05rem;font-weight:800;color:#a6acc8}.quiz-pvetrina .att{font-size:.92rem;font-weight:700;color:#a6acc8}",
+      ".quiz-pvetrina .vuoto{font-size:1.05rem;font-weight:800;color:#e6e8f5}.quiz-pvetrina .att{font-size:.92rem;font-weight:700;color:#cdd1e6}",
       ".quiz-pstato{flex:none;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.3}.quiz-pstato:empty{display:none}.quiz-pstato.ok{color:#3ee0a8}",
       ".quiz-ptiri{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.88rem;font-weight:800;color:#d6d9ea}.quiz-ptiri:empty{display:none}",
       ".quiz-ptiri .t{display:inline-flex;align-items:center;gap:5px}.quiz-ptiri img,.quiz-ptiri .quiz-emo{width:20px;height:20px;font-size:16px}",
-      ".quiz-pno{flex:none;align-self:center;min-width:170px;padding:12px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}",
+      ".quiz-pno{flex:none;align-self:center;min-width:170px;padding:12px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}",
       ".quiz-pno.via{display:none}",
       ".quiz-vola{position:absolute;left:0;top:0;width:56px;height:56px;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;will-change:transform}",
       ".quiz-vola .quiz-pimg{width:56px;height:56px;font-size:44px}",
@@ -1942,10 +2389,11 @@
       "@media (max-height:700px){.quiz-pcarta .quiz-pimg{width:56px;height:56px;font-size:44px}.quiz-ptit{font-size:1.25rem}.quiz-riga{height:40px}.quiz-pt{font-size:2.2rem}.quiz-ptu{margin-bottom:5px}}",
       ".quiz-vpot.stretta .quiz-pcarta{gap:3px;padding:6px 6px 8px}.quiz-vpot.stretta .quiz-pcarta .quiz-pimg{width:46px;height:46px;font-size:36px}.quiz-vpot.stretta .quiz-pcarta .d{font-size:.72rem}.quiz-vpot.stretta .quiz-pcarta b{font-size:1rem}",
       ".quiz-vpot.strettissima{gap:5px}.quiz-vpot.strettissima .quiz-pcarta{gap:2px;padding:4px 5px 6px}.quiz-vpot.strettissima .quiz-pcarta .quiz-pimg{width:36px;height:36px;font-size:28px}.quiz-vpot.strettissima .quiz-pcarta .d{font-size:.68rem;line-height:1.18}.quiz-vpot.strettissima .quiz-pcarta b{font-size:.94rem}.quiz-vpot.strettissima .quiz-ptit{font-size:1.1rem}.quiz-vpot.strettissima .quiz-psotto{font-size:.8rem}.quiz-vpot.strettissima .quiz-pno{padding:9px 20px}",
-      // l'avviso: sopra a tutto, non sposta niente
+      // l'avviso: sopra a tutto, non sposta niente (il posto lo decide posAvviso: mai sopra punteggi, domanda, 500 o risposte)
       ".quiz-avviso{position:absolute;left:14px;right:14px;top:calc(52px + env(safe-area-inset-top));z-index:12;display:flex;justify-content:center;pointer-events:none}",
       ".quiz-avviso>span{background:rgba(21,26,46,.97);border:1.5px solid rgba(255,194,71,.65);border-radius:14px;padding:8px 14px;font-weight:900;font-size:.95rem;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0}",
       ".quiz-avviso>span.su{animation:quizAvviso 2.6s ease forwards}",
+      ".quiz-avviso>span.corto{padding:4px 12px;font-size:.86rem;border-radius:11px;line-height:1.15}",   // (💥 sulla riga della categoria, se non ci sta)
       ".quiz-avviso>span.tiri{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;border-color:rgba(255,92,122,.7)}.quiz-tiro{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.quiz-tiro img,.quiz-tiro .quiz-emo{width:18px;height:18px;font-size:15px}",
       "@keyframes quizAvviso{0%{opacity:0;transform:translateY(-6px) scale(.94)}10%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}",
       ".quiz-vattesa{justify-content:center;gap:10px}.quiz-big{font-size:4rem}.quiz-conto{margin:0;font-weight:800;opacity:.85}",
@@ -1953,17 +2401,28 @@
       ".quiz-giuste{font-weight:700;opacity:.7;font-size:.8em}",
       ".classifica .punti.quiz-neg{color:#ff8fa3}",
       ".schermata.quiz-fine>.contenuto{padding-bottom:6px}",   // (il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
+      ".schermata.quiz-fine{background:radial-gradient(110% 45% at 88% 0%,rgba(122,91,224,.34),rgba(122,91,224,0) 70%),radial-gradient(90% 40% at 0% 104%,rgba(224,34,90,.2),rgba(224,34,90,0) 72%),linear-gradient(180deg,#1c1942 0%,#11142e 70%)}",
+      ".schermata.quiz-fine .classifica li:not(.vincitore){box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1.5px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
+      ".schermata.quiz-fine .classifica li.vincitore{box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.75),inset 0 1.5px 0 rgba(255,255,255,.2),0 4px 0 rgba(70,48,0,.6),0 12px 26px -10px rgba(255,194,71,.4)}",
       // telefono alto, poi basso, poi la domanda che non ci sta: tutto un po' più stretto
       "@media (min-height:760px){.quiz-q{font-size:1.32rem;padding:14px 16px}.quiz-r{font-size:1.2rem}.quiz-risp{gap:10px}.quiz-opz .nm{font-size:1.35rem}.quiz-opz img{width:62px;height:62px}}",
       "@media (max-height:700px){.quiz-q{font-size:1.1rem;padding:10px 12px}.quiz-r{font-size:1.02rem;min-height:42px}.quiz-scena{gap:6px}.quiz-vtitolo{font-size:1.25rem}.quiz-opz{min-height:56px}.quiz-opz img{width:46px;height:46px}.quiz-aico img{width:min(28vw,104px);height:min(28vw,104px)}.quiz-anome{font-size:1.65rem}}",
       ".quiz-vdom.stretta .quiz-riga{height:38px}.quiz-vdom.stretta .quiz-pt{font-size:2rem}.quiz-vdom.strettissima .quiz-riga{height:34px}.quiz-vdom.strettissima .quiz-pt{font-size:1.8rem}.quiz-vdom.strettissima .quiz-ptu{margin-bottom:4px}",
       ".quiz-vdom.stretta .quiz-q{font-size:1.02rem;padding:8px 10px}.quiz-vdom.stretta .quiz-r{min-height:38px;font-size:.98rem;padding:4px 10px}.quiz-vdom.stretta .quiz-risp{gap:6px}",
       ".quiz-vdom.strettissima .quiz-q{font-size:.95rem;padding:6px 10px;line-height:1.22}.quiz-vdom.strettissima .quiz-r{min-height:34px;font-size:.92rem;padding:3px 8px}.quiz-vdom.strettissima .quiz-risp{gap:5px}.quiz-vdom.strettissima .quiz-chi{font-size:.68rem}.quiz-vdom.strettissima .quiz-tiri{display:none!important}",
+      // 👀 al risultato i nomi sulle risposte sempre interi (adattaRis): ra = le risposte secondo quello che hanno dentro, rb = più piccole,
+      //   rc = via la riga dei tiri e la domanda più piccola, rd = i nomi senza gettone
+      ".quiz-vdom.ra .quiz-r{flex:1 0 auto;min-height:0;max-height:none;padding-top:4px;padding-bottom:4px}",
+      ".quiz-vdom.rb .quiz-r{font-size:.9rem;line-height:1.1;padding:3px 9px}.quiz-vdom.rb .quiz-risp{gap:5px}.quiz-vdom.rb .quiz-chi{font-size:.68rem;gap:1px 7px;margin-top:1px}.quiz-vdom.rb .quiz-tk .g{width:15px;height:15px}",
+      ".quiz-vdom.rc .quiz-tiri{display:none!important}.quiz-vdom.rc .quiz-q{font-size:.9rem;padding:5px 9px;line-height:1.2}.quiz-vdom.rc .quiz-esito{height:24px;font-size:1rem}",
+      ".quiz-vdom.rd .quiz-tk .g{display:none}.quiz-vdom.rd .quiz-r{font-size:.84rem;line-height:1.05;padding:2px 8px}.quiz-vdom.rd .quiz-risp{gap:4px}.quiz-vdom.rd .quiz-tk{gap:2px}",
       ".quiz-scena.quiz-con-targa{padding-bottom:calc(62px + env(safe-area-inset-bottom))}",
       ".schermata.quiz-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}"
     ].join("");
     document.head.appendChild(st);
   }
+
+  window.SG_QUIZ_GRAFICA = { stile: stile, fondoCat: fondoCat, varsCat: varsCat };   // (🎨 per il foglio dei 29 colori delle prove: quiz/foglio-colori.html)
 
   SG.registra({
     id: ID, nome: "Il Quiz", icona: "💡", tema: "oro",
@@ -1979,10 +2438,10 @@
     riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa"; },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>.",
-      "Rispondete <b>tutti insieme</b>, un tocco solo. La domanda vale <b>500</b> per i primi <b>4 secondi</b>, poi scende fino a 0.",
+      "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo: vale <b>500</b> per i primi <b>4 secondi</b>, poi scende fino a 0.",
       "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti.",
       "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
-      "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🌀 Giostra · 🐛 Tarlo · 🪞 Specchio · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria."
+      "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria."
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;

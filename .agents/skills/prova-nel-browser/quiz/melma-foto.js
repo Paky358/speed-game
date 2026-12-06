@@ -64,7 +64,7 @@ async function turno() {
     });
     await ev(() => window.PROVE_quiz.comincia(window.__C, window.finestra("Paky")));
     // (le carte si danno all'inizio della partita: si cambiano dopo)
-    for (const [n, t] of [["Paky", ["melma", "tarlo", "giostra", "fretta"]], ["Luca", ["tarlo", "fretta", "giostra", "specchio"]], ["Marco", ["tarlo", "fretta", "giostra", "specchio"]]]) {
+    for (const [n, t] of [["Paky", ["melma", "tarlo", "giostra", "fretta"]], ["Luca", ["tarlo", "fretta", "giostra", "bombe"]], ["Marco", ["tarlo", "fretta", "giostra", "bombe"]]]) {
       const id = await idDi(n); await ev(([id, t]) => window.finestra("Paky").__quizMani(id, t), [id, t]);
     }
     await dorme(600);

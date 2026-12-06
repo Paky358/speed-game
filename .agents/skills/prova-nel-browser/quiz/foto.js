@@ -4,7 +4,7 @@
 // (il server della copia acceso sulla porta). Partita online in 4 (Paky tiene la partita, Giulia, Luca, Marco), Dina che guarda col link,
 // Ugo che arriva a metà; 2 categorie coi tempi VERI. Il voto della 1ª categoria finisce pari (la luce). Alla 1ª domanda niente malus; al
 // risultato Paky, Giulia e Marco tirano a Luca 🟢 Melma, 💣 Bombe e 🧊 Ghiaccio: alla 2ª domanda Luca tocca una bomba (fumo), strofina la
-// melma, rompe il ghiaccio e risponde. Alla 2ª categoria Marco e Luca tirano 🪞 Specchio e 🐛 Tarlo a Paky. Foto a 360x780 e 360x640;
+// melma, rompe il ghiaccio e risponde. Alla 2ª categoria Marco e Luca tirano 💣 Bombe e 🐛 Tarlo a Paky. Foto a 360x780 e 360x640;
 // con --video il telefono di Luca dal risultato della 1ª domanda al risultato della 2ª: video-luca.webm (+ il foglio dei fotogrammi).
 // Scrive diario.txt con le cose che escono dallo schermo, la pagina che scorre e i numeri senza il punto.
 const path = require("path"), fs = require("fs");
@@ -101,7 +101,7 @@ async function turno() {
     await finoA(v => v.fase === "gioco" && v.passo === "voto", 10000);
     await ev(c => window.apriTel("Dina", { hash: "gioco=quiz&stanza=" + c + "&guarda=1", x: 1520, prima: w => { w.__QUIZ_GIRI = 2; } }), await ev(() => window.__C));
     // i malus in mano (scelti per le foto)
-    const mani = { Paky: ["melma", "giostra", "fretta", "specchio"], Giulia: ["bombe", "tarlo", "giostra", "fretta"], Marco: ["ghiaccio", "specchio", "tarlo", "melma"], Luca: ["tarlo", "fretta", "giostra", "bombe"] };
+    const mani = { Paky: ["melma", "giostra", "fretta", "bombe"], Giulia: ["bombe", "tarlo", "giostra", "fretta"], Marco: ["ghiaccio", "bombe", "tarlo", "melma"], Luca: ["tarlo", "fretta", "giostra", "bombe"] };
     for (const n of Object.keys(mani)) { const id = await idDi(n); await ev(([id, t]) => window.finestra("Paky").__quizMani(id, t), [id, mani[n]]); }
     // 🗳️ il voto della 1ª categoria: Paky e Luca la prima, Giulia e Marco la seconda (pari: la luce)
     await dorme(900);
@@ -213,10 +213,10 @@ async function turno() {
     await due("Ugo", "c2-ugo-entra-vota", true);
     for (const n of NOMI.concat(["Ugo"])) await vota(n, n === "Marco" ? 2 : 1);
     await finoA(v => v.passo === "argomento", 8000); await dorme(300);
-    scriviD("🎯 Marco → Paky specchio: " + ((await tira("Marco", "specchio", "IL PAPPONE")) || "ok") + " · Luca → Paky tarlo: " + ((await tira("Luca", "tarlo", "IL PAPPONE")) || "ok"));
+    scriviD("🎯 Marco → Paky bombe: " + ((await tira("Marco", "bombe", "IL PAPPONE")) || "ok") + " · Luca → Paky tarlo: " + ((await tira("Luca", "tarlo", "IL PAPPONE")) || "ok"));
     await due("Marco", "c2-argomento-marco-tira", true);
     await finoA(v => v.passo === "domanda" && v.dom, 10000); await dorme(900);
-    await due("Paky", "c2-paky-specchio-tarlo");
+    await due("Paky", "c2-paky-bombe-tarlo");
     // il resto: tutti rispondono (Paky e Luca giusti, Giulia sbaglia)
     let visti = {};
     for (let t = 0; t < 1500; t++) {

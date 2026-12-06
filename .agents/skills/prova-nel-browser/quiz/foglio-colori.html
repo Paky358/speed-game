@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- 🎨 IL FOGLIO DEI 29 COLORI DEL QUIZ (5 dic 2026 sera): per ogni categoria la schermata della domanda col suo colore e la sua
+     emoji, fatta con lo stile vero del gioco (js/games/quiz.js, window.SG_QUIZ_GRAFICA) e i dati veri (data/quiz-domande.js).
+     Si apre dal server di prova (http://localhost:PORTA/.agents/skills/prova-nel-browser/quiz/foglio-colori.html);
+     la foto la fa foglio-colori.js. ?per=6 quante per riga, ?k=0.5 quanto rimpicciolire, ?h=780 l'altezza del telefono. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il Quiz · 29 colori</title>
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+  html, body { margin: 0; background: #07080f; color: #f4f5fb; font-family: "SG Testo", system-ui, sans-serif; }
+  .foglio { padding: 22px 22px 26px; }
+  .titolo { font-weight: 900; font-size: 26px; margin: 0 0 4px; }
+  .sotto { font-weight: 700; font-size: 14px; color: #b8bdd6; margin: 0 0 18px; }
+  .griglia { display: grid; gap: 18px 16px; }
+  .cella { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .vetro { position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.5); }
+  .tel { position: absolute; left: 0; top: 0; width: 360px; transform-origin: 0 0; }
+  .nome { display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 15px; line-height: 1.1; text-align: center; }
+  .nome i { flex: none; width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255,255,255,.5); }
+  .hex { font-weight: 700; font-size: 11px; color: #9aa0bd; }
+</style>
+</head>
+<body>
+<div class="foglio">
+  <p class="titolo">💡 Il Quiz · un colore per ogni categoria (29)</p>
+  <p class="sotto">La schermata della domanda di ogni categoria: il colore sulla scena, l'emoji grande nell'angolo, le risposte in rilievo e il 500 nel display.</p>
+  <div class="griglia" id="g"></div>
+</div>
+<script>window.SG = { registra: function () {} };</script>
+<script src="/data/quiz-domande.js"></script>
+<script src="/js/games/quiz.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), PER = +q.get("per") || 6, K = +q.get("k") || 0.5, H = +q.get("h") || 780;
+  var G = window.SG_QUIZ_GRAFICA; G.stile();
+  var g = document.getElementById("g");
+  g.style.gridTemplateColumns = "repeat(" + PER + "," + Math.round(360 * K) + "px)";
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function img(src, cls) { var i = el("img", cls); i.src = src; i.alt = ""; return i; }
+  function seme(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  window.SG_QUIZ_ARG.forEach(function (a, n) {
+    // una domanda facile e corta di quella categoria, con le risposte in un ordine fisso
+    var lista = (window.SG_QUIZ_DOM[a.id] || []).slice().sort(function (x, y) { return (x[0] - y[0]) || (x[1].length - y[1].length); });
+    var d = lista[Math.min(lista.length - 1, 3)] || [1, "Domanda di prova?", "Giusta", "Sbagliata", "Sbagliata", "Sbagliata"];
+    var r = d.slice(2, 6), s = seme(a.id); for (var i = r.length - 1; i > 0; i--) { s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0; var j = s % (i + 1), t = r[i]; r[i] = r[j]; r[j] = t; }
+    var scena = el("div", "quiz-scena"); scena.setAttribute("data-v", "dom"); scena.style.setProperty("--alt", H + "px");
+    var fondi = el("div", "quiz-fondi"), fl = el("div", "quiz-fl su"); fl.style.background = G.fondoCat(a.colore);
+    fl.appendChild(img("/carte/emoji-grandi/" + a.em + ".webp", "quiz-wm")); fondi.appendChild(fl); scena.appendChild(fondi);
+    G.varsCat(scena, a.colore);
+    var barra = el("div", "quiz-barra"); barra.appendChild(el("button", "quiz-esci", "‹")); barra.appendChild(el("div", "quiz-info", "Categoria 2 di 5")); scena.appendChild(barra);
+    var punti = el("div", "quiz-punti");
+    [["Paky", "1.240", 1], ["Giulia", "860"], ["Luca", "500"]].forEach(function (p) { var c = el("div", "quiz-chip" + (p[2] ? " io" : "")); c.appendChild(el("span", "nm", p[0])); c.appendChild(el("b", null, p[1])); punti.appendChild(c); });
+    scena.appendChild(punti);
+    var centro = el("div", "quiz-centro"), v = el("div", "quiz-v quiz-vdom on"); v.style.setProperty("--qc", a.colore);
+    var testa = el("div", "quiz-dtesta"), cat = el("span", "quiz-dcat"); cat.appendChild(img("/carte/emoji/" + a.em + ".webp")); cat.appendChild(el("span", null, a.nome));
+    testa.appendChild(cat); testa.appendChild(el("span", "sp")); testa.appendChild(el("span", "quiz-dlato", "Domanda 2 di 3")); v.appendChild(testa);
+    var qq = el("div", "quiz-q"); qq.appendChild(el("span", "tx", d[1])); v.appendChild(qq);
+    var riga = el("div", "quiz-riga"); riga.appendChild(el("span", "quiz-rok", "✓")); riga.appendChild(el("span", "quiz-pt", "500")); riga.appendChild(el("span", "quiz-ptu", "punti")); v.appendChild(riga);
+    var risp = el("div", "quiz-risp"); r.forEach(function (x) { var b = el("button", "quiz-r"); b.appendChild(el("span", "tx", x)); risp.appendChild(b); }); v.appendChild(risp);
+    centro.appendChild(v); scena.appendChild(centro);
+    var tel = el("div", "tel"); tel.style.height = H + "px"; tel.style.transform = "scale(" + K + ")"; tel.appendChild(scena);
+    var vetro = el("div", "vetro"); vetro.style.width = Math.round(360 * K) + "px"; vetro.style.height = Math.round(H * K) + "px"; vetro.appendChild(tel);
+    var nome = el("div", "nome"), pal = el("i"); pal.style.background = a.colore; nome.appendChild(pal); nome.appendChild(el("span", null, (n + 1) + ". " + a.nome));
+    var cella = el("div", "cella"); cella.appendChild(vetro); cella.appendChild(nome); cella.appendChild(el("div", "hex", a.colore));
+    g.appendChild(cella);
+  });
+  window.__foglioPronto = true;
+})();
+</script>
+</body>
+</html>

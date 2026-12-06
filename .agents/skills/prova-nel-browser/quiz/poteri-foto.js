@@ -5,6 +5,8 @@
 // Uso: node .agents/skills/prova-nel-browser/quiz/poteri-foto.js --porta 8996 --dove D:/SG-quiz-prove/poteri/dopo --giro solo|online|immagini|malus
 //   immagini = le immagini dei poteri che non arrivano (Melma e Giostra appese, la Fretta in errore): al loro posto l emoji del telefono.
 //   malus    = online in 2, i 7 malus uno alla volta su Luca, una foto a 360x780 ciascuno, col controllo X.malusFuori (niente fuori dai riquadri).
+//   grafica  = online in 3 + Dina che guarda, 1 categoria fino alla classifica: tutte le schermate di Paky (voto, annuncio, domanda,
+//              risultato, poteri, a chi, la melma, il ghiaccio, la classifica) e Dina che guarda (domanda e classifica), a 360x780 e 360x640.
 //   ghiaccio = come malus ma solo il ghiaccio su Luca: la lastra ferma, 2 tocchi sulla 1ª risposta, i cocci mentre cade, la 1ª aperta e le
 //              altre 3 ancora chiuse (ognuna col suo 4), a 360x780; nel diario quante lastre restano e i loro conti.
 //   solo   = la prova da solo di IL PAPPONE coi 3 Bot: l'annuncio della 1ª categoria, la domanda a 500 fermo, che scende, risposto,
@@ -44,9 +46,10 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
     const ctx = await browser.newContext({ viewport: { width: 1900, height: 1000 }, deviceScaleFactor: 2, serviceWorkers: "block" });
     const page = await ctx.newPage();
     if (GIRO === "immagini") {   // 📶 le immagini che non arrivano: Melma e Giostra restano appese per sempre, la Fretta dà errore
-      await page.route(/carte\/emoji(-grandi)?\/(1f7e2|1f300)\.webp/, () => {});
-      await page.route(/carte\/emoji(-grandi)?\/23f1\.webp/, r => r.abort());
+      await page.route(/carte\/(emoji(-grandi)?\/(1f7e2|1f3a0)|quiz\/poteri\/(melma|giostra))\.webp/, () => {});
+      await page.route(/carte\/(emoji(-grandi)?\/23f1|quiz\/poteri\/fretta)\.webp/, r => r.abort());
     }
+    if (arg.quiz) { const vecchio = fs.readFileSync(arg.quiz, "utf8"); await page.route(/\/js\/games\/quiz\.js/, r => r.fulfill({ status: 200, contentType: "application/javascript; charset=utf-8", body: vecchio })); scriviD("🕰️ il gioco di: " + arg.quiz); }
     page.on("pageerror", e => scriviD("❗ errore pagina: " + e.message));
     page.on("console", m => { if (m.type() === "error" && !/vibrate|favicon|404/.test(m.text())) scriviD("❗ console: " + m.text().slice(0, 200)); });
     await page.goto(BASE + "/sw.js", { waitUntil: "load" });
@@ -56,7 +59,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       window.COPIONE.aiuti.pulisci();
       window.__TF = TF;
       // tirare col dito, col gioco di prima (il vassoio: .quiz-carta, .quiz-ber) e con quello nuovo (la schermata dei poteri)
-      const NOMI = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", specchio: "Specchio", fretta: "Fretta" };
+      const NOMI = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta" };
       window.__carta = async (w, tipo) => {
         const c = await window.aspetta(() => [].find.call(w.document.querySelectorAll("button.quiz-carta,button.quiz-pcarta"), b => b.offsetParent && !b.disabled && b.textContent.indexOf(NOMI[tipo]) >= 0), 8000);
         if (!c) return "niente carta " + tipo; c.click(); return "";
@@ -82,16 +85,261 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       scriviD("📸 " + nome);
     }
     // lo stato di chi tiene la partita (prova da solo: il telefono di Paky; online: la foto della stanza)
-    const HH = () => ev(() => { const h = window.finestra("Paky").__quizH(); return { fase: h.fase, passo: h.passo, nd: h.nd, nq: h.nq, giro: h.giro, g: h.dom ? h.dom.g : null, avvio: h.avvio, ora: Date.now(), puo: h.passo === "poteri" || (h.passo === "risultato" && h.nd < 3 && !("ndP" in h)), colpiOra: h.colpiOra, players: h.players.map(p => ({ id: p.id, nome: p.nome, bot: !!p.bot })), mani: h.mani }; });
+    const HH = () => ev(() => { const h = window.finestra("Paky").__quizH(); return { fase: h.fase, passo: h.passo, nd: h.nd, nq: h.nq, giro: h.giro, g: h.dom ? h.dom.g : null, avvio: h.avvio, esce: h.esce || h.avvio, ora: Date.now(), puo: h.passo === "poteri" || (h.passo === "risultato" && h.nd < 3 && !("ndP" in h)), colpiOra: h.colpiOra, players: h.players.map(p => ({ id: p.id, nome: p.nome, bot: !!p.bot })), mani: h.mani }; });
     const finoA = async (f, ms, cosa) => { const t0 = Date.now(); for (;;) { const h = await HH(); if (f(h)) return h; if (Date.now() - t0 > ms) throw new Error("attesa finita (" + cosa + "): " + JSON.stringify({ fase: h.fase, passo: h.passo, nd: h.nd })); await dorme(120); } };
-    const nella = async (h, ms) => { const el = h.ora - h.avvio; if (el < ms) await dorme(ms - el); };
+    const nella = async (h, ms) => { const el = h.ora - h.esce; if (el < ms) await dorme(ms - el); };   // (dall'uscita delle risposte)
 
     // un'immagine dei poteri che si vede: la foto arrivata o l'emoji del telefono (mai un riquadro vuoto)
     const vuote = sel => ev(sel => [].filter.call(window.finestra("Paky").document.querySelectorAll(sel), c => {
       const im = c.querySelector("img,.quiz-emo"); if (!im || !(im.offsetWidth > 0)) return true;
       return im.tagName === "IMG" ? !(im.complete && im.naturalWidth > 0) : !im.textContent.trim();
     }).map(c => c.textContent.trim()), sel);
-    if (GIRO === "malus" || GIRO === "ghiaccio") {   // 📐 i 7 malus uno alla volta su Luca, a 360x780: si deve vedere che fuori dai riquadri delle risposte non c'è niente
+    if (GIRO === "cattivi") {   // 💣🌀🐛 (5 dic 2026 sera) i malus più cattivi su Luca, a 360x780: le bombe, la giostra in 2 momenti, il tarlo che arriva e fermo
+      //   (il tarlo su «il tenente Colombo»: una risposta corta, una media e due lunghe)
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000, fermoF: 9000, scendeF: 20000 });
+      await ev(async (TFM) => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(["Luca"], 3); window.__C = r.C;
+        await X.comincia(r.C, r.P);
+      }, TFM);
+      await metti("Luca", 360, 780);
+      let h = await HH();
+      const idP = h.players.find(p => p.nome === "IL PAPPONE").id, idL = h.players.find(p => p.nome === "Luca").id;
+      const vota = () => ev(() => ["Paky", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      const rispondono = g => ev(async g => {
+        const X = window.PROVE_quiz, P = window.finestra("Paky");
+        await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; ["Paky", "Luca"].forEach(n => X.rispondi(window.finestra(n), g)); return Object.keys(h.risp).length >= 2; }, 25000);
+      }, g);
+      const foto = async nome => { await page.screenshot({ path: path.join(DOVE, nome + "-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } }); const f = await ev(() => window.PROVE_quiz.malusFuori(window.finestra("Luca"))); scriviD("📸 " + nome + (f ? " · ❌ " + f : " · ✅ tutto nei riquadri")); };
+      await vota();
+      h = await finoA(h => h.passo === "domanda", 20000, "domanda 1"); await rispondono(h.g);
+      const SCATTI = { bombe: [[2000, "k1-bombe"], [4400, "k2-bombe-dopo"]], giostra: [[1200, "k3-giostra-prima"], [2170, "k4-giostra-mentre-gira"], [2800, "k5-giostra-dopo-un-giro"]], tarlo: [[430, "k6-tarlo-arriva"], [2000, "k7-tarlo"]] };
+      for (const m of ["bombe", "giostra", "tarlo"]) {
+        h = await finoA(h => h.passo === "poteri" || h.passo === "voto", 30000, "schermata dei poteri");
+        if (h.passo === "voto") { await vota(); h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri"); }
+        await ev(([m, idP, idL]) => { const P = window.finestra("Paky"); P.__quizH().colpi.push({ m: m, da: idP, a: idL }); if (m === "tarlo") P.__quizForza = ["tenente colombo"]; }, [m, idP, idL]);
+        await ev(async () => { await window.aspetta(() => { ["Paky", "Luca"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 10000); });
+        h = await finoA(h => h.passo === "domanda", 15000, "domanda col malus " + m);
+        const t0 = Date.now() - (h.ora - h.esce);   // (i momenti contati dall'uscita delle risposte, anche dopo una foto che ci mette un po')
+        for (const [ms, nome] of SCATTI[m]) { const resta = t0 + ms - Date.now(); if (resta > 0) await dorme(resta); await foto(nome); }
+        if (m === "giostra") scriviD("🎠 l'ordine: " + await ev(() => [].map.call(window.finestra("Luca").document.querySelectorAll(".quiz-r"), b => b.style.order).join(",")));
+        await rispondono(h.g);
+      }
+    } else if (GIRO === "ritocchi") {   // 🐛💥 (6 dic 2026, il Cervello) i morsi del tarlo e l'avviso «Ti hanno colpito!»: online Paky + Luca + Dina che
+      //   guarda col link; a ogni domanda un potere su Luca (melma, bombe, ghiaccio, giostra, tarlo, fretta, poi tre insieme); poco dopo l'uscita
+      //   delle risposte Luca a 360x780 e 360x640 e Dina (chi ha tirato a chi) a 780 e 640; il tarlo anche fermo, a 2,4 s. Nel diario dove sta
+      //   l'avviso e se tocca punteggi, domanda, il 500 o le risposte.
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000, fermoF: 9000, scendeF: 20000 });
+      await ev(async (TFM) => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(["Luca"], 3); window.__C = r.C;
+        await X.comincia(r.C, r.P);
+        await window.apriTel("Dina", { hash: "gioco=quiz&stanza=" + r.C + "&guarda=1", x: 555, prima: w => { w.__QUIZ_TEMPI = X.TEMPI; w.__QUIZ_GIRI = 3; } });
+      }, TFM);
+      await metti("Luca", 360, 780);
+      let h = await HH();
+      const idP = h.players.find(p => p.nome === "IL PAPPONE").id, idL = h.players.find(p => p.nome === "Luca").id;
+      const vota = () => ev(() => ["Paky", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      const rispondono = g => ev(async g => {
+        const X = window.PROVE_quiz, P = window.finestra("Paky");
+        await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; ["Paky", "Luca"].forEach(n => X.rispondi(window.finestra(n), g)); return Object.keys(h.risp).length >= 2; }, 25000);
+      }, g);
+      // dove sta l'avviso (se si vede) e cosa tocca
+      const dove = n => ev(n => {
+        const w = window.finestra(n), d = w.document, s = d.querySelector(".quiz-avviso>span");
+        if (!s || !s.offsetWidth || +w.getComputedStyle(s).opacity < 0.5) return "avviso non visibile";
+        const a = s.getBoundingClientRect(), su = (r, b) => r && b && r.width && b.width && r.left < b.right - 1 && b.left < r.right - 1 && r.top < b.bottom - 1 && b.top < r.bottom - 1;
+        const R = sel => { const x = d.querySelector(sel); return x && x.offsetWidth ? x.getBoundingClientRect() : null; };
+        const tocca = [];
+        [].forEach.call(d.querySelectorAll(".quiz-chip"), c => { if (su(a, c.getBoundingClientRect())) tocca.push("punteggio " + ((c.querySelector(".nm") || {}).textContent || "")); });
+        if (su(a, R(".quiz-vdom.on .quiz-q"))) tocca.push("domanda");
+        if (su(a, R(".quiz-vdom.on .quiz-riga"))) tocca.push("il 500");
+        [].forEach.call(d.querySelectorAll(".quiz-vdom.on .quiz-r"), (b, i) => { if (su(a, b.getBoundingClientRect())) tocca.push("risposta " + (i + 1)); });
+        return "avviso «" + s.textContent.replace(/\s+/g, " ").trim().slice(0, 60) + "» a y " + Math.round(a.top) + "-" + Math.round(a.bottom) + (tocca.length ? " · ❌ tocca: " + tocca.join(", ") : " · ✅ non tocca niente");
+      }, n);
+      const scatta = async (n, nome, H) => {
+        await ev(([n, H]) => {
+          document.querySelectorAll("iframe").forEach(f => { f.style.visibility = f.id === "tel-" + n ? "visible" : "hidden"; });
+          const f = document.getElementById("tel-" + n);
+          f.style.left = "0px"; f.style.top = "0px"; f.style.transform = "none"; f.style.width = "360px"; f.style.height = H + "px"; f.style.zIndex = 9999;
+          f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize"));
+        }, [n, H]);
+        await dorme(220);
+        await page.screenshot({ path: path.join(DOVE, nome + "-" + H + ".png"), clip: { x: 0, y: 0, width: 360, height: H } });
+        scriviD("📸 " + nome + "-" + H + " · " + await dove(n));
+      };
+      await vota();
+      h = await finoA(h => h.passo === "domanda", 20000, "domanda 1"); await rispondono(h.g);
+      const GIRI = [["melma"], ["bombe"], ["ghiaccio"], ["giostra"], ["tarlo"], ["fretta"], ["tarlo", "bombe", "fretta"]];
+      for (const ms of GIRI) {
+        const nome = "r-" + ms.join("-");
+        h = await finoA(h => h.passo === "poteri" || h.passo === "voto", 30000, "schermata dei poteri");
+        if (h.passo === "voto") { await vota(); h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri"); }
+        await ev(([ms, idP, idL]) => { const P = window.finestra("Paky"); ms.forEach(m => P.__quizH().colpi.push({ m: m, da: idP, a: idL })); if (ms.length === 1 && ms[0] === "tarlo") P.__quizForza = ["tenente colombo"]; }, [ms, idP, idL]);
+        await ev(async () => { await window.aspetta(() => { ["Paky", "Luca"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 10000); });
+        h = await finoA(h => h.passo === "domanda", 15000, "domanda col potere " + ms.join("+"));
+        const t0 = Date.now() - (h.ora - h.esce);
+        const resta = t0 + 380 - Date.now(); if (resta > 0) await dorme(resta);
+        await scatta("Luca", nome, 780); await scatta("Luca", nome, 640);
+        await scatta("Dina", nome + "-dina", 780); await scatta("Dina", nome + "-dina", 640);
+        if (ms.indexOf("tarlo") >= 0) {
+          const r2 = t0 + 2600 - Date.now(); if (r2 > 0) await dorme(r2);
+          await scatta("Luca", nome + "-fermo", 780); await scatta("Luca", nome + "-fermo", 640);
+        }
+        await scatta("Luca", nome + "-dopo", 780);   // (Luca torna a 780 prima di rispondere)
+        await rispondono(h.g);
+      }
+    } else if (GIRO === "taglio") {   // ✂️ (6 dic 2026, il difetto dell'ospite: «non faceva vedere cosa avevo votato io dal secondo giro») il caso
+      //   peggiore: online in 5, Luca su un iPhone piccolo con le barre di Safari (375x548), Giulia 360x600; tre domande con le risposte
+      //   lunghe; prima della 2ª e della 3ª tutti tirano un potere (così al risultato c'è la riga di chi ha tirato cosa a chi). A ogni
+      //   risultato, finita la rivelazione: sul telefono di Luca e di Giulia i nomi sotto ogni risposta, «✂» = tagliato (non si vede). Foto di Luca.
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, fermo: 4000, scende: 8000, ris: 4500, ris3: 4500, poteri: 9000, poteriTutti: 300 });
+      const AMICI = ["Giulia", "Luca", "Marco", "Ugo"], TUTTI = ["Paky"].concat(AMICI);
+      await ev(async ([TFM, AMICI]) => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(AMICI, 1); window.__C = r.C;
+        window.finestra("Paky").__quizForza = ["giovane strega che cons", "pesci pagliaccio", "amica geniale"];
+        await X.comincia(r.C, r.P);
+      }, [TFM, AMICI]);
+      const MIS = { Luca: [375, 548], Giulia: [360, 600] };
+      const misura = () => ev(MIS => Object.keys(MIS).forEach(n => { const f = document.getElementById("tel-" + n); f.style.width = MIS[n][0] + "px"; f.style.height = MIS[n][1] + "px"; f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); }), MIS);
+      await misura();
+      const nomi = n => ev(n => {
+        const w = window.finestra(n), d = w.document;
+        const fuori = (r, b) => r.bottom > b.bottom + 0.5 || r.top < b.top - 0.5 || r.right > b.right + 0.5 || r.left < b.left - 0.5;
+        const tagliato = (x, r) => { if (!r.width) return true; for (let a = x.parentElement; a && a !== d.documentElement; a = a.parentElement) { const cs = w.getComputedStyle(a); if ((cs.overflowX !== "visible" || cs.overflowY !== "visible") && fuori(r, a.getBoundingClientRect())) return true; } return r.bottom > w.innerHeight + 0.5; };
+        return [].map.call(d.querySelectorAll(".quiz-vdom.on .quiz-r"), b => {
+          const tk = b.querySelectorAll(".quiz-tk");
+          if (tk.length) return [].filter.call(tk, x => x.offsetWidth && w.getComputedStyle(x).visibility !== "hidden").map(x => { const nn = x.querySelector(".n") || x; return nn.textContent.trim() + (tagliato(nn, nn.getBoundingClientRect()) ? "✂" : ""); }).join(", ");
+          const c = b.querySelector(".quiz-chi"), s = c ? c.textContent : ""; if (!s.trim()) return "";
+          const tn = c.firstChild, rg = d.createRange(); let da = 0;
+          return s.split(" · ").map(pz => { const i = s.indexOf(pz, da); da = i + pz.length; let t = "";
+            if (tn && tn.nodeType === 3) { rg.setStart(tn, i); rg.setEnd(tn, i + pz.length); if ([].some.call(rg.getClientRects(), r => r.width > 1 && tagliato(c, r))) t = "✂"; }
+            return pz.replace(/\s*[+−-]?[\d.]+\s*$/, "").trim() + t; }).join(", ");
+        }).map((s, i) => (i + 1) + ") " + (s || "—")).join("  ") + "  · livello «" + ["stretta", "strettissima", "ra", "rb", "rc", "rd"].filter(k => d.querySelector(".quiz-vdom.on").classList.contains(k)).join(" ") + "»";
+      }, n);
+      const SC = { Paky: 1, Giulia: 0, Luca: 2, Marco: 0, Ugo: 1 };
+      const BERS = { Paky: "Luca", Giulia: "Luca", Luca: "Giulia", Marco: "Luca", Ugo: "Giulia" };
+      let visti = 0, h;
+      for (let nq = 1; nq <= 3; nq++) {
+        h = await finoA(h => h.passo === "voto" || h.passo === "poteri" || h.passo === "domanda", 30000, "domanda " + nq);
+        if (h.passo === "voto") { await ev(T => T.forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)), TUTTI); h = await finoA(h => h.passo === "poteri" || h.passo === "domanda", 30000, "domanda " + nq); }
+        if (h.passo === "poteri") {
+          for (const n of TUTTI) {
+            const e = await ev(async ([n, b]) => { const P = window.finestra("Paky").__quizH(), me = P.players.find(p => p.nome === (n === "Paky" ? "IL PAPPONE" : n)), bid = P.players.find(p => p.nome === b).id;
+              const mano = (P.mani[me.id] || []).filter(m => !P.colpi.some(c => c.a === bid && c.m === m)); if (!mano.length || P.tirato[me.id]) return "niente";
+              return (await window.PROVE_quiz.tira(window.finestra(n), mano[0], b)) || mano[0] + " a " + b; }, [n, BERS[n]]);
+            scriviD("⚡ " + n + ": " + e);
+          }
+          await ev(T => T.forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))), TUTTI);
+          h = await finoA(h => h.passo === "domanda", 20000, "domanda " + nq);
+        }
+        await ev(async ([T, SC]) => { const P = window.finestra("Paky");
+          await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; T.forEach(n => window.PROVE_quiz.rispondi(window.finestra(n), (h.dom.g + SC[n]) % 4)); return Object.keys(h.risp).length >= T.length; }, 30000); }, [TUTTI, SC]);
+        h = await finoA(h => h.passo === "risultato", 30000, "risultato " + nq);
+        await dorme(1800);   // (finita la rivelazione: i nomi ci sono tutti)
+        for (const n of ["Luca", "Giulia"]) scriviD("👀 domanda " + nq + ", " + n + " " + MIS[n].join("x") + ": " + await nomi(n));
+        await ev(() => { document.querySelectorAll("iframe").forEach(f => { f.style.visibility = f.id === "tel-Luca" ? "visible" : "hidden"; }); const f = document.getElementById("tel-Luca"); f.style.left = "0px"; f.style.top = "0px"; f.style.transform = "none"; f.style.zIndex = 9999; });
+        await dorme(150);
+        await page.screenshot({ path: path.join(DOVE, "t" + nq + "-luca-548.png"), clip: { x: 0, y: 0, width: 375, height: 548 } });
+        await ev(() => { const f = document.getElementById("tel-Luca"); f.style.transform = "scale(.5)"; f.style.left = "185px"; f.style.zIndex = ""; document.querySelectorAll("iframe").forEach(x => { x.style.visibility = "visible"; }); });
+        visti++;
+      }
+      scriviD("✅ risultati guardati: " + visti);
+    } else if (GIRO === "rivelazione") {   // 👀 (6 dic 2026, il proprietario: «a partire da chi ha sbagliato fino a chi ha fatto giusto… non tutto
+      //   insieme») la rivelazione a passi, coi passi rallentati per fotografarli a due misure. 1) online in 5 (Paky, Giulia, Luca, Marco, Ugo),
+      //   tutti su risposte diverse (Paky e Ugo sulla stessa sbagliata, Giulia e Luca su altre due, Marco giusta): Luca a ogni passo, Marco alla
+      //   giusta e ai punti. 2) online in 3 (Paky, Giulia, Luca) tutti giusti: Luca prima, alla giusta e ai punti. Col gioco di prima (niente
+      //   passi) due foto: subito e dopo 2,5 s.
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, fermo: 3000, scende: 8000, grazia: 700, ris: 6000, ris3: 6000,
+        rivVia: 1500, rivPasso: 2600, rivPausa: 1600, rivPunti: 1600 });
+      const RIS = () => ev(() => { const h = window.finestra("Paky").__quizH(); return { passo: h.passo, nq: h.nq, ris: h.ris || null, ora: Date.now() }; });
+      let SUB = DOVE;
+      const scattaR = async (n, nome) => {
+        for (const H of [780, 640]) {
+          await ev(([n, H]) => {
+            document.querySelectorAll("iframe").forEach(f => { f.style.visibility = f.id === "tel-" + n ? "visible" : "hidden"; });
+            const f = document.getElementById("tel-" + n);
+            f.style.left = "0px"; f.style.top = "0px"; f.style.transform = "none"; f.style.width = "360px"; f.style.height = H + "px"; f.style.zIndex = 9999;
+            f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize"));
+          }, [n, H]);
+          await dorme(200);
+          await page.screenshot({ path: path.join(SUB, nome + "-" + H + ".png"), clip: { x: 0, y: 0, width: 360, height: H } });
+        }
+        scriviD("📸 " + path.basename(SUB) + "/" + nome + " (" + n + ")");
+      };
+      const allOra = async t => { const r = await RIS(), resta = t - r.ora; if (resta > 0) await dorme(resta); };
+      async function una(nomi, sceglie, foto) {
+        await ev(async ([nomi, TFM]) => {
+          window.COPIONE.aiuti.pulisci();
+          const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+          const r = await X.stanza(nomi, 1); window.__C = r.C;
+          await X.comincia(r.C, r.P);
+        }, [nomi, TFM]);
+        let h = await finoA(h => h.passo === "domanda" || h.passo === "voto", 25000, "voto o domanda");
+        if (h.passo === "voto") { await ev(() => [].forEach.call(document.querySelectorAll("iframe"), f => window.PROVE_quiz.vota(f.contentWindow, 0))); h = await finoA(h => h.passo === "domanda", 25000, "domanda 1"); }
+        await dorme(700);
+        const tutti = ["Paky"].concat(nomi);
+        await ev(async ([tutti, sc, g]) => {
+          const P = window.finestra("Paky"), quanti = tutti.filter(n => sc[n] != null).length;
+          await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; tutti.forEach(n => { if (sc[n] != null) window.PROVE_quiz.rispondi(window.finestra(n), (g + sc[n]) % 4); }); return Object.keys(h.risp || {}).length >= quanti; }, 20000);
+        }, [tutti, sceglie, h.g]);
+        let r = null; const t0 = Date.now();
+        for (;;) { r = await RIS(); if (r.passo === "risultato" && r.ris) break; if (Date.now() - t0 > 30000) throw new Error("niente risultato"); await dorme(60); }
+        if (r.ris.parte == null) {   // 🕰️ il gioco di prima: tutto insieme
+          scriviD("🕰️ il gioco di prima: niente passi");
+          await scattaR(foto[0], "0-subito"); await dorme(1500); await scattaR(foto[0], "1-dopo");
+          return;
+        }
+        const R = r.ris, n = R.ord.length, tG = R.parte + n * R.passo + R.pausa, tP = tG + R.punti;
+        scriviD("👀 sbagliate scelte nell'ordine " + R.ord.map(i => i + 1).join(", ") + ", la giusta è la " + (R.g + 1));
+        await allOra(R.parte - 1200); await scattaR(foto[0], "0-tempo-scaduto");
+        for (let k = 0; k < n; k++) { await allOra(R.parte + k * R.passo + 700); await scattaR(foto[0], (k + 1) + "-sbagliata-" + (k + 1)); }
+        await allOra(tG + 500); await scattaR(foto[0], (n + 1) + "-giusta"); if (foto[1]) await scattaR(foto[1], (n + 1) + "-giusta-" + foto[1].toLowerCase());
+        await allOra(tP + 600); await scattaR(foto[0], (n + 2) + "-punti"); if (foto[1]) await scattaR(foto[1], (n + 2) + "-punti-" + foto[1].toLowerCase());
+      }
+      SUB = path.join(DOVE, "in5"); fs.mkdirSync(SUB, { recursive: true });
+      await una(["Giulia", "Luca", "Marco", "Ugo"], { Paky: 1, Giulia: 2, Luca: 3, Marco: 0, Ugo: 1 }, ["Luca", "Marco"]);
+      SUB = path.join(DOVE, "in3"); fs.mkdirSync(SUB, { recursive: true });
+      await una(["Giulia", "Luca"], { Paky: 0, Giulia: 0, Luca: 0 }, ["Luca"]);
+    } else if (GIRO === "scrive") {   // ✍️ (5 dic 2026 sera) la domanda che si scrive su Luca a 360x780: a metà, quasi finita, le risposte
+      //   che entrano, uscite; alla 2ª domanda Luca ha la melma (escono già coperte). Una lettera ogni 60 ms, come nel gioco.
+      const TFM = Object.assign({}, TF, { scrivi: 60, voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000 });
+      await ev(async (TFM) => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(["Luca"], 1); window.__C = r.C;
+        await X.comincia(r.C, r.P);
+      }, TFM);
+      await metti("Luca", 360, 780);
+      let h = await HH();
+      const idP = h.players.find(p => p.nome === "IL PAPPONE").id, idL = h.players.find(p => p.nome === "Luca").id;
+      await ev(() => ["Paky", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      const rispondono = g => ev(async g => {
+        const X = window.PROVE_quiz, P = window.finestra("Paky");
+        await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; ["Paky", "Luca"].forEach(n => X.rispondi(window.finestra(n), g)); return Object.keys(h.risp).length >= 2; }, 25000);
+      }, g);
+      const foto = async (nome, quando) => {
+        await page.screenshot({ path: path.join(DOVE, nome + "-780.png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
+        const st = await ev(() => { const b = window.finestra("Luca").document.querySelector(".quiz-vdom.on"), qa = b && b.querySelector(".quiz-q .tx > span"); return { scrive: !!(b && b.classList.contains("scrive")), n: qa ? qa.textContent.length : -1 }; });
+        scriviD("📸 " + nome + " (" + quando + ": " + (st.scrive ? "si scrive, " + st.n + " lettere" : "risposte uscite") + ")");
+      };
+      for (const q of [1, 2]) {
+        if (q === 2) {
+          h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri");
+          await ev(([idP, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: "melma", da: idP, a: idL }); }, [idP, idL]);
+          await ev(async () => { await window.aspetta(() => { ["Paky", "Luca"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 10000); });
+        }
+        h = await finoA(h => h.passo === "domanda" && h.nd === q, 20000, "domanda " + q);
+        const lungo = h.esce - h.avvio;
+        scriviD("✍️ domanda " + q + ": " + Math.round(lungo / 60) + " lettere, si scrive in " + (lungo / 1000).toFixed(1).replace(".", ",") + " s");
+        for (const [ms, nome, detto] of [[h.avvio + lungo / 2, "w" + q + "a-a-meta", "a metà"], [h.esce - 150, "w" + q + "b-quasi-finita", "0,15 s prima"],
+          [h.esce + 60, "w" + q + "c-entrano", "0,06 s dopo"], [h.esce + 160, "w" + q + "d-entrano", "0,16 s dopo"], [h.esce + 800, "w" + q + "e-uscite", "0,8 s dopo"]]) {
+          const resta = ms - Date.now(); if (resta > 0) await dorme(resta);
+          await foto(nome, detto + " (" + Math.round(Date.now() - h.esce) + " ms dall'uscita)");
+        }
+        await rispondono(h.g);
+      }
+    } else if (GIRO === "malus" || GIRO === "ghiaccio") {   // 📐 i 7 malus uno alla volta su Luca, a 360x780: si deve vedere che fuori dai riquadri delle risposte non c'è niente
       const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 9000, scende: 20000, fermoF: 9000, scendeF: 20000 });
       await ev(async (TFM) => {
         const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
@@ -108,7 +356,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       }, g);
       await vota();
       h = await finoA(h => h.passo === "domanda", 20000, "domanda 1"); await rispondono(h.g);
-      for (const m of (GIRO === "ghiaccio" ? ["ghiaccio"] : ["melma", "bombe", "ghiaccio", "giostra", "tarlo", "specchio", "fretta"])) {
+      for (const m of (GIRO === "ghiaccio" ? ["ghiaccio"] : ["melma", "bombe", "ghiaccio", "giostra", "tarlo", "fretta"])) {
         h = await finoA(h => h.passo === "poteri" || h.passo === "voto", 30000, "schermata dei poteri");
         if (h.passo === "voto") { await vota(); h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri"); }
         await ev(([m, idP, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: m, da: idP, a: idL }); }, [m, idP, idL]);
@@ -161,6 +409,47 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       const v2 = await vuote(".quiz-vpot.on .quiz-pcarta"), n2 = await ev(() => window.finestra("Paky").document.querySelectorAll(".quiz-vpot.on .quiz-pcarta").length);
       scriviD((v2.length || n2 !== 4 ? "❌" : "✅") + " schermata dei poteri: " + n2 + " poteri, vuoti: " + (v2.join(", ") || "nessuno"));
       await due("Paky", "i2-poteri");
+    } else if (GIRO === "grafica") {   // 🎨 tutte le schermate, per le foto prima/dopo della grafica
+      await ev(async () => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, window.__TF);
+        const r = await X.stanza(["Giulia", "Luca"], 1); window.__C = r.C;
+        await window.apriTel("Dina", { hash: "gioco=quiz&stanza=" + r.C + "&guarda=1", x: 555, prima: w => { w.__QUIZ_TEMPI = X.TEMPI; w.__QUIZ_GIRI = 1; } });
+      });
+      await dorme(1500);
+      await ev(() => window.PROVE_quiz.comincia(window.__C, window.finestra("Paky")));
+      let h = await HH();
+      const id = n => h.players.find(p => p.nome === n || (n === "Paky" && p.nome === "IL PAPPONE")).id;
+      await ev(([a, b, c]) => { const w = window.finestra("Paky"); w.__quizMani(a, ["melma", "bombe", "ghiaccio", "tarlo"]); w.__quizMani(b, ["melma", "giostra", "bombe", "tarlo"]); w.__quizMani(c, ["ghiaccio", "giostra", "specchio", "tarlo"]); }, [id("Paky"), id("Giulia"), id("Luca")]);
+      await dorme(1200); await due("Paky", "c1-voto");
+      await ev(() => ["Paky", "Giulia", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      await finoA(h => h.passo === "argomento", 15000, "annuncio"); await dorme(900); await due("Paky", "c2-annuncio");
+      h = await finoA(h => h.passo === "domanda" && h.nd === 1, 20000, "domanda 1"); await nella(h, 900);
+      await due("Paky", "c3-domanda"); await due("Dina", "c4-dina-guarda");
+      const rispondi = g => ev(g => { const X = window.PROVE_quiz; X.rispondi(window.finestra("Paky"), g); X.rispondi(window.finestra("Giulia"), (g + 1) % 4); X.rispondi(window.finestra("Luca"), g); }, g);
+      await rispondi(h.g);
+      await finoA(h => h.passo === "risultato", 15000, "risultato"); await dorme(900); await due("Paky", "c5-risultato");
+      await finoA(h => h.passo === "poteri", 30000, "poteri"); await dorme(1200); await due("Paky", "c6-poteri");
+      scriviD("🃏 carta: " + ((await ev(() => window.__carta(window.finestra("Paky"), "bombe"))) || "ok"));
+      await dorme(600); await due("Paky", "c7-a-chi");
+      scriviD("🎯 Paky → Luca: " + ((await ev(() => window.__chi(window.finestra("Paky"), "Luca"))) || "ok"));
+      scriviD("🃏 Giulia: " + ((await ev(() => window.__carta(window.finestra("Giulia"), "melma"))) || "ok"));
+      scriviD("🎯 Giulia → Paky: " + ((await ev(() => window.__chi(window.finestra("Giulia"), "IL PAPPONE"))) || "ok"));
+      await ev(() => window.PROVE_quiz.nonTiro(window.finestra("Luca")));
+      h = await finoA(h => h.passo === "domanda" && h.nd === 2, 30000, "domanda 2"); await nella(h, 1600);
+      scriviD("💥 su Paky: " + h.colpiOra.filter(c => c.a === id("Paky")).map(c => c.m).join(", "));
+      await due("Paky", "c8-melma");
+      await rispondi(h.g);
+      await finoA(h => h.passo === "poteri", 30000, "poteri 2"); await dorme(800);
+      scriviD("🃏 Luca: " + ((await ev(() => window.__carta(window.finestra("Luca"), "ghiaccio"))) || "ok"));
+      scriviD("🎯 Luca → Paky: " + ((await ev(() => window.__chi(window.finestra("Luca"), "IL PAPPONE"))) || "ok"));
+      await ev(() => ["Paky", "Giulia"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))));
+      h = await finoA(h => h.passo === "domanda" && h.nd === 3, 30000, "domanda 3"); await nella(h, 1600);
+      scriviD("💥 su Paky: " + h.colpiOra.filter(c => c.a === id("Paky")).map(c => c.m).join(", "));
+      await due("Paky", "c9-ghiaccio");
+      await ev(async () => { const X = window.PROVE_quiz, P = window.finestra("Paky");
+        await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; X.rispondi(window.finestra("Giulia"), 0); X.rispondi(window.finestra("Luca"), 1); X.rispondi(P, h.dom.g); return false; }, 30000); });
+      await finoA(h => h.fase === "fine" || h.passo === "fine", 40000, "classifica"); await dorme(2500);
+      await due("Paky", "c10-classifica"); await due("Dina", "c11-dina-classifica");
     } else if (GIRO === "solo") {
       await ev(async () => {
         const w = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" }, prima: x => { x.__QUIZ_TEMPI = window.__TF; x.__QUIZ_GIRI = 2; } });
@@ -199,7 +488,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       await ev(() => window.PROVE_quiz.comincia(window.__C, window.finestra("Paky")));
       let h = await HH();
       const id = n => h.players.find(p => p.nome === n || (n === "Paky" && p.nome === "IL PAPPONE")).id;
-      await ev(([a, b, c]) => { const w = window.finestra("Paky"); w.__quizMani(a, ["melma", "bombe", "ghiaccio", "tarlo"]); w.__quizMani(b, ["fretta", "giostra", "specchio", "tarlo"]); w.__quizMani(c, ["tarlo", "giostra", "specchio", "ghiaccio"]); }, [id("Paky"), id("Giulia"), id("Luca")]);
+      await ev(([a, b, c]) => { const w = window.finestra("Paky"); w.__quizMani(a, ["melma", "bombe", "ghiaccio", "tarlo"]); w.__quizMani(b, ["fretta", "giostra", "bombe", "tarlo"]); w.__quizMani(c, ["tarlo", "giostra", "specchio", "ghiaccio"]); }, [id("Paky"), id("Giulia"), id("Luca")]);
       await dorme(600);
       await ev(() => ["Paky", "Giulia", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
       h = await finoA(h => h.passo === "domanda" && h.nd === 1, 20000, "domanda 1");
