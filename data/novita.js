@@ -9,8 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 532,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: i tempi giusti",
+    descrizione: [
+      "⏱️ Le carte sul tavolo tornano più svelte: la carta che giochi, la presa e la scopa sono solo un po' più calme di com'erano all'inizio, così si vede tutto senza aspettare.",
+      "🧮 Il conto dei punti a fine mano invece va ancora più piano: ogni voce resta circa tre secondi, per capire bene chi prende cosa. Tocca il tavolo se lo vuoi far correre.",
+      "🤖 I Bot ci pensano un attimo, senza farvi aspettare troppo.",
+      "🃏 La distribuzione delle carte resta veloce come sempre."
+    ]
+  },
+  {
     v: 531,
-    data: "7 dicembre 2026",
+    data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: più calma al tavolo",
     descrizione: [
       "🐢 Le carte non corrono più. La carta che giochi, e quella degli altri (anche dei Bot), parte dal posto di chi la gioca e si posa sul tavolo con calma: si vede bene cosa è stato giocato.",
