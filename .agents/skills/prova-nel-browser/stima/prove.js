@@ -256,7 +256,7 @@
   // stima-b4 (4 dic 2026 sera): i trofei di un gioco nascosto non si vedono a chi non vede il gioco, nemmeno nei totali per livello
   // in cima alla pagina dei trofei; IL PAPPONE (Paky) li vede.
   COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": i trofei visibili a tutti e contati nei totali (dal 6 dic 2026 il gioco non è più nascosto)", fai: async function () {
-    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(//s*([d.]+)/) || [])[1] || "").replace(/./g, "") : NaN; }
+    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(/\/\s*([\d.]+)/) || [])[1] || "").replace(/\./g, "") : NaN; }
     var U = await W.apriTel("Ugo", { x: 740 }), P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
     await W.aspetta(function () { return U.SGCuore && U.SGCuore.schermataSfide && P.SGCuore && P.SGCuore.schermataSfide; }, 8000);
     U.SGCuore.schermataSfide(); P.SGCuore.schermataSfide(); await W.dorme(500);
