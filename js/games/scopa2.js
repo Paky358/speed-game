@@ -1010,6 +1010,7 @@
     memo.avBox = null; memo.avNodo = null;
     var el = t.el, r = vm.ultimoRound, sq = vm.squadre || { mia: ["Noi", ""], altra: ["Loro", ""] };
     function nomiSq(a) { return a.filter(Boolean).join(" e "); }
+    function lato2(x) { return x === "mia" ? 0 : x === "altra" ? 1 : null; }
     var mvp = (r && r.mvp) || [null, null];
     function nomiMvp(a, mv) { return a.filter(Boolean).map(function (n) { return n + (mv && mv.nome === n ? " 🏅" : ""); }).join(" e "); }   // 🏅 accanto al migliore
     var titolo = "Fine mano";
@@ -1029,37 +1030,30 @@
         sotto ? el("div", { class: "tenue", style: "font-size:.75rem;margin-top:2px", text: sotto }) : null ]);
       return d;
     }
+    memo.fs = null;
     if (r) {
-      s._contenuto.appendChild(el("div", { class: "tenue", style: "text-align:center;margin-bottom:6px;font-weight:700",
-        html: "<span style='color:var(--o-verde)'>" + esc(nomiMvp(sq.mia, mvp[0])) + "</span> — <span style='color:var(--o-rosso-testo)'>" + esc(nomiMvp(sq.altra, mvp[1])) + "</span>" }));
+      var sotto = [];
       if (vm.resti && vm.resti.n && vm.resti.nome)
-        s._contenuto.appendChild(el("div", { class: "tenue", style: "text-align:center;font-size:.8rem;margin-bottom:6px",
-          text: (vm.resti.n === 1 ? "L'ultima carta rimasta sul tavolo va" : "Le " + vm.resti.n + " carte rimaste sul tavolo vanno") + " a " + vm.resti.nome + " (ha preso per ultimo)." }));
-      s._contenuto.appendChild(riga("Carte (" + r.carte[0] + " vs " + r.carte[1] + ")", r.carte[0], r.carte[1], r.pCarte));
-      s._contenuto.appendChild(riga("Denari (" + r.den[0] + " vs " + r.den[1] + ")", r.den[0], r.den[1], r.pDen));
-      s._contenuto.appendChild(riga("Settebello 7💰", r.sette === "mia" ? "sì" : "—", r.sette === "altra" ? "sì" : "—", r.sette));
-      s._contenuto.appendChild(riga("Primiera (" + r.prim[0] + " vs " + r.prim[1] + ")", r.prim[0], r.prim[1], r.pPrim));
+        sotto.push(el("div", { text: (vm.resti.n === 1 ? "L'ultima carta rimasta sul tavolo va" : "Le " + vm.resti.n + " carte rimaste sul tavolo vanno") + " a " + vm.resti.nome + " (ha preso per ultimo)." }));
       var chi = r.scopeChi ? [r.scopeChi[0], r.scopeChi[1]].filter(Boolean).join(" · ") : "";
-      s._contenuto.appendChild(riga("Scope 🧹", r.scope[0], r.scope[1], null, chi ? "Le hanno fatte: " + chi : null));
+      if (chi) sotto.push(el("div", { text: "🧹 Le scope: " + chi }));
       // 🏅 Il migliore in campo di ogni coppia: "🏅 Luca: 2 scope e il settebello" (a pari, nessuna medaglia)
       var righeMvp = [0, 1].filter(function (i) { return mvp[i]; }).map(function (i) {
         var x = mvp[i], nome = x.io && !cb.multi ? "Tu" : x.nome;
-        return "<span style='color:" + (i === 0 ? "var(--o-verde)" : "var(--o-rosso-testo)") + "'>🏅 " + esc(nome) + "</span>: " + esc(x.testo);
+        return "<span class='" + (i === 0 ? "c0" : "c1") + "' style='font-weight:800'>🏅 " + esc(nome) + "</span>: " + esc(x.testo);
       });
-      if (righeMvp.length) {
-        var dMvp = nRiga++ * 0.22;
-        s._contenuto.appendChild(el("div", { class: "s2-riga s2-mvp", style: "animation-delay:" + dMvp.toFixed(2) + "s", html: righeMvp.join("<br>") }));
-        if (!cb.multi && ((mvp[0] && mvp[0].io) || (mvp[1] && mvp[1].io))) setTimeout(function () { vibra(30); }, Math.round(dMvp * 1000) + 200);   // la medaglia è tua: breve
-      }
-      var linea = el("div", { class: "s2-riga s2-linea", style: "height:1px;margin:8px 0;animation-delay:" + (nRiga * 0.22).toFixed(2) + "s" });
-      s._contenuto.appendChild(linea);
-      s._contenuto.appendChild(riga("Punti mano", r.punti[0], r.punti[1], null));
-      var conNomi = cb.multi || vm.spett;   // (sullo stesso telefono e per chi guarda: i nomi)
-      s._contenuto.appendChild(el("div", { class: "s2-riga s2-tot", style: "text-align:center;font-size:" + (conNomi ? "1.05rem" : "1.3rem") + ";font-weight:800;margin-top:8px;animation-delay:" + (nRiga * 0.22 + 0.1).toFixed(2) + "s",
-        html: (conNomi ? escH(nomiSq(sq.mia)) : "Noi") + " <span style='color:var(--o-oro-testo)'>" + r.tot[0] + "</span> — " + r.tot[1] + " " + (conNomi ? escH(nomiSq(sq.altra)) : "Loro") }));   // sullo stesso telefono "noi" non vuol dire niente: i nomi
-      // una notina per ogni voce che compare
-      var note = []; for (var i = 0; i < nRiga; i++) note.push([520 + i * 40, i * 0.22]);
-      if (!vm.spett) suonoNote(note, 0.06);   // (chi guarda: niente suoni suoi)
+      if (righeMvp.length) sotto.push(el("div", { class: "s2-mvp", html: righeMvp.join("<br>") }));
+      var vSc = [r.scope[0], r.scope[1]];
+      memo.fs = C().fineSmazzata(el, { nomi: [nomiSq(sq.mia), nomiSq(sq.altra)], muto: !!vm.spett, traguardo: vm.traguardo == null ? 11 : vm.traguardo, sotto: sotto,
+        tot: [r.tot[0], r.tot[1]], mano: [r.punti[0], r.punti[1]], voci: [
+          { k: "carte", nome: "Carte", v: [r.carte[0], r.carte[1]], vince: lato2(r.pCarte) },
+          { k: "denari", nome: "Denari", v: [r.den[0], r.den[1]], vince: lato2(r.pDen) },
+          { k: "sette", nome: "Settebello", v: [r.sette === "mia" ? "sì" : "—", r.sette === "altra" ? "sì" : "—"], vince: lato2(r.sette) },
+          { k: "prim", nome: "Primiera", v: [r.prim[0], r.prim[1]], vince: lato2(r.pPrim) },
+          { k: "scope", nome: "Scope", v: vSc, vince: null, punti: vSc }] });
+      s.classList.add("sc-fs"); s._contenuto.appendChild(memo.fs.nodo);
+      if (vm.fase !== "fine") C().icoVentaglio(el, s);
+      if (!cb.multi && ((mvp[0] && mvp[0].io) || (mvp[1] && mvp[1].io))) setTimeout(function () { vibra(30); }, 1200);   // la medaglia è tua: breve
     }
     // online: la fila delle faccine (il mio avatar le fa sui telefoni di tutti)
     var fa = cb.online && !cb.targa && t.faccine ? t.faccine() : null;   // (chi guarda soltanto le ha nella targhetta del core)

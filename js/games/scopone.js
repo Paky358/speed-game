@@ -1970,42 +1970,33 @@
         chi.forEach(function (x) { avs.appendChild(el("div", { html: figHtml(x[0], x[1] || null, "esulta", true) })); });
         C0.appendChild(avs);
       }
+      FIN.fs = null;
       if (r) {
-        var tab = el("div", { class: "sp-tab" });
-        function cella(txt, cls) { tab.appendChild(el("div", { class: cls || "", html: txt })); }
-        function esc(x) { return String(x || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-        cella("", "th");
-        cella(guardo ? esc(corto(st.nomi[0])) + "<br>" + esc(corto(st.nomi[2])) : "Noi", "th");
-        cella(guardo ? esc(corto(st.nomi[1])) + "<br>" + esc(corto(st.nomi[3])) : "Loro", "th");
-        function riga(nome, a, b, vinc) {
-          cella(nome, "sx");
-          cella(a + (vinc === "noi" ? " ✅" : ""), vinc === "noi" ? "ok" : "");
-          cella(b + (vinc === "loro" ? " ✅" : ""), vinc === "loro" ? "ok" : "");
-        }
-        riga("🃏 Carte", r.carteA, r.carteB, r.pCarte);
-        riga("🪙 Denari", r.denA, r.denB, r.pDen);
-        riga("💰 Settebello", r.sette === "noi" ? "sì" : "—", r.sette === "loro" ? "sì" : "—", r.sette);
-        riga("👑 Primiera", r.primA, r.primB, r.pPrim);
-        if (r.napola) riga("🪙 Napola", r.napA ? "+" + r.napA : "—", r.napB ? "+" + r.napB : "—", r.napA ? "noi" : r.napB ? "loro" : null);
-        riga("🧹 Scope", r.scopeNoi, r.scopeLoro, null);
-        cella("<b>Punti mano</b>", "sx tot"); cella("+" + r.puntiNoi, "tot"); cella("+" + r.puntiLoro, "tot");
-        C0.appendChild(tab);
+        var lato = function (x) { return x === "noi" ? 0 : x === "loro" ? 1 : null; }, sotto = [];
         // chi ha fatto le scope
         var ss = r.scopeSeat || [], chiSc = [];
         [0, 2, 1, 3].forEach(function (seat) { if (ss[seat]) chiSc.push((seat === 0 && !guardo ? "Tu" : st.nomi[seat]) + " " + ss[seat]); });
-        if (chiSc.length) C0.appendChild(el("div", { class: "tenue", style: "text-align:center;font-size:.85rem;margin-top:6px", text: "Scope: " + chiSc.join(" · ") }));
+        if (chiSc.length) sotto.push(el("div", { text: "🧹 Le scope: " + chiSc.join(" · ") }));
         // 🏅 Il migliore in campo di ogni coppia: "🏅 Luca: 2 scope e il settebello" (a pari, nessuna medaglia)
         var mvp = (r.mvp || []).filter(Boolean).sort(function (x, y) { return (x.s % 2) - (y.s % 2); });
         if (mvp.length) {
-          C0.appendChild(el("div", { class: "sp-mvp" }, mvp.map(function (x, i) {
+          sotto.push(el("div", { class: "sp-mvp" }, mvp.map(function (x) {
             var nome = x.s === 0 && !guardo ? "Tu" : st.nomi[x.s];
-            return el("div", {}, [ el("span", { style: "color:" + (squadra(x.s) === "noi" ? "var(--o-verde)" : "var(--o-rosso-testo)"), text: "🏅 " + nome }), document.createTextNode(": " + x.testo) ]);
+            return el("div", {}, [ el("span", { class: squadra(x.s) === "noi" ? "c0" : "c1", style: "font-weight:800", text: "🏅 " + nome }), document.createTextNode(": " + x.testo) ]);
           })));
           if (!guardo && mvp.some(function (x) { return x.s === 0; })) vibra(30);   // la medaglia è tua: breve
         }
-        var tot = r.tot || st.punti;
-        C0.appendChild(el("div", { class: "sp-tot", style: "text-align:center;font-size:1.35rem;font-weight:800;margin-top:8px",
-          html: (guardo ? "" : "Noi ") + "<span style='color:var(--o-oro-testo)'>" + tot.noi + "</span> — " + tot.loro + (guardo ? "" : " Loro") + " <span class='tenue' style='font-size:.85rem;font-weight:600'>(" + C().testoTraguardo(st.traguardo) + ")</span>" }));
+        var tot = r.tot || st.punti, vSc = [r.scopeNoi, r.scopeLoro], voci = [
+          { k: "carte", nome: "Carte", v: [r.carteA, r.carteB], vince: lato(r.pCarte) },
+          { k: "denari", nome: "Denari", v: [r.denA, r.denB], vince: lato(r.pDen) },
+          { k: "sette", nome: "Settebello", v: [r.sette === "noi" ? "sì" : "—", r.sette === "loro" ? "sì" : "—"], vince: lato(r.sette) },
+          { k: "prim", nome: "Primiera", v: [r.primA, r.primB], vince: lato(r.pPrim) }];
+        if (r.napola) voci.push({ k: "napola", nome: "Napola", v: [r.napA ? "+" + r.napA : "—", r.napB ? "+" + r.napB : "—"], vince: r.napA ? 0 : r.napB ? 1 : null, punti: [r.napA || 0, r.napB || 0] });
+        voci.push({ k: "scope", nome: "Scope", v: vSc, vince: null, punti: vSc });
+        FIN.fs = C().fineSmazzata(el, { nomi: [coppia("noi"), coppia("loro")], muto: guardo, traguardo: st.traguardo || 0, sotto: sotto,
+          tot: [tot.noi, tot.loro], mano: [r.puntiNoi, r.puntiLoro], voci: voci });
+        s.classList.add("sc-fs"); C0.appendChild(FIN.fs.nodo);
+        if (!finale) C().icoVentaglio(el, s);
       }
       if (finale && st.storico && st.storico.length) C0.appendChild(el("div", { class: "sp-storico", text: "👫 " + st.storico.join(" · ") }));   // 👫 lo storico delle coppie di oggi
       if (finale) {

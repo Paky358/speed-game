@@ -49,7 +49,7 @@
   function stato(w) {   // "gioco" | "mano" (riepilogo) | "fine" | "lobby" | "?"
     var d = w.document;
     if (d.querySelector(".sc-mensola")) return "gioco";
-    if (d.querySelector(".sp-tab")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
+    if (d.querySelector(".sp-tab") || d.querySelector(".fs-voci")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
     if (d.querySelector(".saletta-schermo")) return "lobby";
     return "?";
   }
@@ -231,10 +231,10 @@
     if (tG !== "👍 Ci sto! | 🏠 Torna in Sala") no("Giulia ha «" + tG + "»");
     if (!/👫 .* e .*: [01] vint/.test(T(P))) no("a fine partita non c'è lo storico delle coppie");   // (dal giro 2: «👫 Paky e Luca: 1 vinta, 0 perse»)
     if (!await W.aspetta(function () { return stato(F) === "fine" && /l'hai guardata/.test(T(F)); }, 4000)) no(fuori + " non legge «Questa partita l'hai guardata»");
-    var clG = G.document.querySelector(".sp-tab");
+    var clG = G.document.querySelector(".sp-tab, .fs");
     W.clicca(G, /Ci sto/, ".fine-tasti button");
     if (!await W.aspetta(function () { return (A.tastiFineDi(P) || [])[0] === "↻ Rivincita · 👍 1"; }, 3000)) no("dopo «Ci sto» Paky non ha «· 👍 1»");
-    if (G.document.querySelector(".sp-tab") !== clG) no("il riepilogo di Giulia è stato ridisegnato");
+    if (G.document.querySelector(".sp-tab, .fs") !== clG) no("il riepilogo di Giulia è stato ridisegnato");
     var vP = A.spiaVia(P);
     W.clicca(P, /Rivincita/, ".fine-tasti button");
     var ok = await W.aspetta(function () { var s = hostSt(P); return s && s.fase === "gioco" && seduti.every(function (x) { return stato(x) === "gioco"; }); }, 15000);

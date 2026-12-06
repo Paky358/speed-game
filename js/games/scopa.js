@@ -861,6 +861,45 @@
       ".sc-barra{height:7px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:0 6px}",
       ".sc-barra b{display:block;height:100%;transform-origin:0 50%;border-radius:99px;transition:transform .8s ease-out .6s}",
       ".sc-detto{text-align:center;font-weight:800;font-size:.9rem;margin-top:8px;animation:scRiga .35s ease-out backwards}",
+      // 🧮 la fine della smazzata (fineSmazzata): il panno viola, i riquadri delle voci, il totale grande e la strada verso il traguardo
+      ".schermata.sc-fs{background:url(carte/tavoli/panno-viola.webp) center/cover no-repeat,radial-gradient(85% 62% at 50% 44%,#5a3460 0%,#3b2354 46%,#2a173e 74%,#140a1f 100%);height:var(--alt,100dvh);max-height:var(--alt,100dvh);min-height:0;overflow:hidden}",
+      ".schermata.sc-fs>.contenuto{display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1 1 auto}",
+      ".sc-fs .fs-ico{position:relative;display:inline-block;width:46px;height:40px;vertical-align:middle}",
+      ".sc-fs .fs-ico img{position:absolute;bottom:0;height:38px;width:auto;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.5);transform-origin:50% 100%}",
+      ".fs{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%;max-width:460px;margin:0 auto}",
+      ".fs-testa,.fs-v,.fs-tot,.fs-strada{display:grid;grid-template-columns:var(--fs-s,44px) minmax(0,1fr) var(--fs-c,25%) var(--fs-c,25%);align-items:center;column-gap:8px}",
+      ".fs-testa{flex:0 0 auto;padding:0 10px;font-size:.88rem;line-height:1.15}",
+      ".fs-testa b{text-align:center;font-weight:800;white-space:nowrap;overflow:hidden;font-size:var(--fs-tf,1em)}",
+      ".fs-testa.a-capo b{white-space:normal;overflow-wrap:normal}",
+      ".fs .c0{color:#8ce99a}.fs .c1{color:#ffa8a8}",
+      ".fs-voci{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:6px}",
+      ".fs-v{flex:0 0 auto;height:var(--fs-h,48px);padding:0 10px;border-radius:14px;background:rgba(18,9,30,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateY(12px)}",
+      ".fs-v.vista{opacity:1;transform:none;transition:opacity .26s ease-out,transform .26s ease-out}",
+      ".fs-v.su0.vista{background:rgba(24,48,30,.62);box-shadow:inset 0 0 0 1.5px rgba(105,219,124,.8),0 0 16px rgba(105,219,124,.22),0 4px 12px rgba(0,0,0,.3)}",
+      ".fs-v.su1.vista{background:rgba(58,20,28,.62);box-shadow:inset 0 0 0 1.5px rgba(255,107,107,.8),0 0 16px rgba(255,107,107,.2),0 4px 12px rgba(0,0,0,.3)}",
+      ".fs-n{font-weight:800;font-size:var(--fs-nf,1.02rem);color:#f4f5fb;white-space:nowrap;overflow:hidden}",
+      ".fs-x{text-align:center;font-weight:800;font-size:1.08rem;color:#e9e6f3;white-space:nowrap;line-height:1.1}",
+      ".fs-x small{font-size:.66rem;font-weight:700;opacity:.8;white-space:normal;display:inline-block;line-height:1.1}",
+      ".fs-x.c0.vinto{color:#8ce99a}.fs-x.c1.vinto{color:#ffa8a8}",
+      ".fs-x em{font-style:normal;display:inline-block;font-size:.74rem;font-weight:900;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px;color:#fff;background:#2b8a3e;box-shadow:0 0 8px rgba(105,219,124,.5)}",
+      ".fs-x.c1 em{background:#c92a2a;box-shadow:0 0 8px rgba(255,107,107,.45)}",
+      ".fs-sim{position:relative;display:block;width:var(--fs-s,44px);height:calc(var(--fs-h,48px) - 10px)}",
+      ".fs-sim img{position:absolute;top:0;height:100%;width:auto;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.55);transform-origin:50% 92%}",
+      ".fs-sim img.uno{left:50%;transform:translateX(-50%)}",
+      ".fs-sim img.v0{left:0;height:88%;top:8%;transform:rotate(-12deg)}.fs-sim img.v1{left:50%;height:88%;top:4%;transform:translateX(-50%)}.fs-sim img.v2{left:auto;right:0;height:88%;top:8%;transform:rotate(12deg)}",
+      ".fs-sim img.emo{left:50%;top:50%;height:118%;border-radius:0;box-shadow:none;transform:translate(-50%,-50%)}",
+      ".fs-sim .sc-dorso{position:absolute;height:100%;width:auto;aspect-ratio:1/1.653;border-radius:3px;border-width:1.5px;background-size:5px 5px}",
+      ".fs-sim .sc-dorso.d0{left:6%;top:12%}.fs-sim .sc-dorso.d1{left:20%;top:6%}.fs-sim .sc-dorso.d2{left:34%;top:0}",
+      ".fs-tot{flex:0 0 auto;padding:6px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(255,194,71,.18),rgba(255,194,71,.06));box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.6),0 4px 14px rgba(0,0,0,.35)}",
+      ".fs-tl{grid-column:1 / 3;font-weight:800;color:#ffd98a;font-size:.98rem}",
+      ".fs-t{display:block;text-align:center;font-size:2.15rem;font-weight:900;line-height:1.05}",
+      ".fs-strada{flex:0 0 auto;padding:2px 10px 0}",
+      ".fs-strada .fs-tl{font-size:.84rem}",
+      ".fs-b{display:block;height:11px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}",
+      ".fs-b i{display:block;height:100%;transform-origin:0 50%;border-radius:99px;transition:transform .9s cubic-bezier(.3,.7,.3,1) .25s}",
+      ".fs-b.c0 i{background:linear-gradient(90deg,#2b8a3e,#69db7c);box-shadow:0 0 8px rgba(105,219,124,.6)}",
+      ".fs-b.c1 i{background:linear-gradient(90deg,#c92a2a,#ff8787);box-shadow:0 0 8px rgba(255,107,107,.55)}",
+      ".fs-sotto{flex:0 0 auto;margin:0!important;text-align:center;font-size:.8rem!important;line-height:1.3;color:#d6d0e6}",
       // ---- Scopa in tre: il riepilogo con tre colonne e l'avviso di passaggio (uno esce, uno torna) ----
       ".sc3-riep .sc-rg{grid-template-columns:1fr 23% 23% 23%;font-size:.86rem;padding:4px 6px}",
       ".sc3-riep .sc-rg.tot{font-size:1.15rem}",
@@ -2597,7 +2636,100 @@
     if (vm.contoVia) ctrl.veloce();
     return true;
   }
-  // riepilogo di fine smazzata / fine partita: le righe arrivano una alla volta, poi il totale e la strada verso il traguardo
+  // 🧮 LA FINE DELLA SMAZZATA (6 dic 2026, il proprietario tramite il Cervello): sul panno viola, ogni voce nel suo riquadro col
+  // suo simbolo fatto di carte vere (Carte = un mazzetto di dorsi, Denari = l'asso di denari, Settebello = il 7 di denari,
+  // Primiera = un ventaglietto di settebelli, Napola = asso, due e tre di denari, Scope = la scopa); chi vince la voce ha il
+  // riquadro acceso e il «+1» (a pari nessuno); il totale grande e la strada verso il traguardo. Le voci le ha già contate il
+  // conto a passi sul tavolo: qui la schermata compare GIÀ PIENA, i riquadri entrano insieme in un attimo (meno di mezzo secondo,
+  // solo transform e opacity) e la barra «Verso 11» si riempie fino al punto nuovo. I riquadri si dividono l'altezza che c'è:
+  // non scorre niente. La usano la Scopa a due, la Scopa a coppie e lo Scopone (ognuno ci mette sotto le sue righe).
+  // d = { nomi: [colonna 0 (io / la mia coppia, verde), colonna 1 (rosso)], voci: [{ k: "carte"|"denari"|"sette"|"prim"|"napola"|"scope",
+  //       nome, v: [a, b], vince: 0|1|null, punti: [a, b] (se no 1 a chi vince) }], tot: [a, b], mano: [a, b], traguardo (0 = una mano),
+  //       sotto: [nodi], muto: chi guarda (niente suoni) }
+  // Restituisce { nodo, misura() }
+  function notina(f) {   // una nota piccola (una voce che arriva)
+    var ctx = SG.audioCtx && SG.audioCtx(); if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.24);
+    } catch (e) {}
+  }
+  function fineSmazzata(el, d) {
+    var n = d.voci.length, prima = [d.tot[0] - d.mano[0], d.tot[1] - d.mano[1]];
+    var box = el("div", { class: "fs" });
+    var testa = el("div", { class: "fs-testa" }, [el("span"), el("span"), el("b", { class: "c0", text: d.nomi[0] }), el("b", { class: "c1", text: d.nomi[1] })]);
+    var voci = el("div", { class: "fs-voci" }), righe = [];
+    d.voci.forEach(function (v) {
+      var x = [0, 1].map(function (i) {
+        var p = v.punti ? v.punti[i] : (v.vince === i ? 1 : 0);
+        return el("span", { class: "fs-x c" + i + (v.vince === i ? " vinto" : ""), html: String(v.v[i]) + (p ? "<em>+" + p + "</em>" : "") });
+      });
+      var r = el("div", { class: "fs-v k-" + v.k + (v.vince != null ? " su" + v.vince : "") }, [simbolo(v.k), el("span", { class: "fs-n", text: v.nome }), x[0], x[1]]);
+      r._x = x; righe.push(r); voci.appendChild(r);
+    });
+    var tots = [0, 1].map(function (i) { return el("b", { class: "fs-t c" + i, text: String(d.tot[i]) }); });
+    var piede = el("div", { class: "fs-tot" }, [el("span", { class: "fs-tl", html: d.traguardo ? "Totale" : "Punti" }), tots[0], tots[1]]);
+    var barre = [], strada = null;
+    if (d.traguardo) {
+      strada = el("div", { class: "fs-strada" }, [el("span", { class: "fs-tl", text: "🏁 Verso " + d.traguardo })].concat([0, 1].map(function (i) {
+        var b = el("i", { style: "transform:scaleX(" + Math.min(1, prima[i] / d.traguardo).toFixed(3) + ")" }); barre.push(b);
+        return el("span", { class: "fs-b c" + i }, [b]);
+      })));
+    }
+    box.appendChild(testa); box.appendChild(voci); box.appendChild(piede); if (strada) box.appendChild(strada);
+    (d.sotto || []).forEach(function (s) { if (s) { s.classList.add("fs-sotto"); box.appendChild(s); } });
+
+    function simbolo(k) {
+      var s = el("i", { class: "fs-sim" });
+      function img(id, cls) { s.appendChild(el("img", { src: "carte/" + id + ".jpg", alt: "", draggable: "false", class: cls || "" })); }
+      if (k === "carte") { for (var i = 0; i < 3; i++) s.appendChild(el("i", { class: "sc-dorso d" + i })); }
+      else if (k === "denari") img("D1", "uno");
+      else if (k === "sette") img("D7", "uno");
+      else if (k === "prim") { img("C7", "v0"); img("S7", "v1"); img("D7", "v2"); }
+      else if (k === "napola") { img("D1", "v0"); img("D2", "v1"); img("D3", "v2"); }
+      else if (k === "scope") s.appendChild(el("img", { src: "carte/emoji/1f9f9.webp", alt: "", draggable: "false", class: "emo" }));
+      return s;
+    }
+    // l'entrata: i riquadri insieme (uno dietro l'altro di 40 ms, tutto sotto il mezzo secondo), poi la barra fino al punto nuovo
+    righe.forEach(function (r, k) { r.style.transitionDelay = (k * 0.04).toFixed(2) + "s"; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      righe.forEach(function (r) { r.classList.add("vista"); });
+      barre.forEach(function (b, i) { b.style.transform = "scaleX(" + Math.min(1, d.tot[i] / d.traguardo).toFixed(3) + ")"; });
+      if (!d.muto) notina(660);
+    }); });
+    // l'altezza: i riquadri si dividono lo spazio che lasciano le altre righe (mai sotto 30 px né sopra 64) e tutto il blocco sta
+    // al centro; il simbolo cresce con loro. I nomi delle voci e delle colonne sempre interi (mai «…»): se non ci stanno si
+    // stringono prima il simbolo, poi le colonne dei numeri, poi la scritta
+    function misura() {
+      if (!box.isConnected) return;
+      var tot = box.clientHeight; if (!tot) return;
+      var altri = 0; [].forEach.call(box.children, function (c) { if (c !== voci) altri += c.offsetHeight; });
+      var H = tot - altri - 6 * (box.children.length - 1);
+      var h = Math.max(30, Math.min(64, Math.floor((H - (n - 1) * 6) / n))), sim = Math.min(Math.round(h * 0.95), 56), col = 25, fnt = 1.02, tf = 1;
+      function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); }
+      function lunga(e) { return e.scrollWidth > e.clientWidth + 1; }
+      testa.classList.remove("a-capo"); metti();
+      for (var g = 0; g < 14 && righe.some(function (r) { return lunga(r.children[1]); }); g++) {
+        if (sim > 34) sim -= 6; else if (col > 21) col -= 1; else if (fnt > 0.8) fnt -= 0.04; else break;
+        metti();
+      }
+      var nomiT = [testa.children[2], testa.children[3]];
+      for (g = 0; g < 4 && nomiT.some(lunga); g++) { tf -= 0.05; metti(); }   // (al massimo un po' più piccoli, poi a capo)
+      if (nomiT.some(lunga)) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
+    }
+    requestAnimationFrame(function () { misura(); requestAnimationFrame(misura); });
+    window.addEventListener("resize", function rz() { if (!box.isConnected) { window.removeEventListener("resize", rz); return; } misura(); });
+    return { nodo: box, misura: misura };
+  }
+  // il ventaglietto di tre carte vere al posto dell'icona del titolo (la fine della smazzata)
+  function icoVentaglio(el, s) {
+    var ic = s.querySelector(".testa > span"); if (!ic) return;
+    ic.textContent = ""; ic.removeAttribute("style"); ic.className = "fs-ico";
+    [["C1", -16, 0], ["D1", 0, 9], ["S1", 16, 18]].forEach(function (x) { ic.appendChild(el("img", { src: "carte/" + x[0] + ".jpg", alt: "", draggable: "false", style: "left:" + x[2] + "px;transform:rotate(" + x[1] + "deg)" })); });
+  }
+  // riepilogo di fine smazzata / fine partita: le voci arrivano una alla volta (fineSmazzata), poi il totale e la strada verso il traguardo
   function renderFine(t, C, cb) {
     if (C.uscito) return;
     var el = t.el, vm = C.vm, r = vm.ultimoRound;
@@ -2608,41 +2740,28 @@
     var titolo = !fine ? "Fine smazzata" : pari ? "Pareggio!" : cb.guarda ? "Ha vinto " + (vm.vincitoreIo ? vm.nomi.io : vm.nomi.opp) : (vm.vincitoreIo ? "Hai vinto!" : "Ha vinto " + vm.nomi.opp);
     function esci() { if (fine || cb.guarda) return cb.onEsci(); chiediEsci(t, cb.onEsci); }
     var s = t.schermata({ icona: fine ? "🏆" : "🧮", titolo: titolo, indietro: esci });
+    var FS = null;
     if (r) {
-      var p = r.p, io = vm.io, opp = altro(io), n = 0, cont = el("div", { class: "sc-riep" });
-      var lato = function (x) { return x === io ? "io" : x === opp ? "opp" : null; };
+      var p = r.p, io = vm.io, opp = altro(io);
+      var lato = function (x) { return x === io ? 0 : x === opp ? 1 : null; };
       var di = function (a, b) { return io === "A" ? [a, b] : [b, a]; };   // [mio, suo]
-      var riga = function (nome, vals, vinc, cls, badge) {
-        var celle = [0, 1].map(function (i) {
-          var mio = (vinc === "io" && i === 0) || (vinc === "opp" && i === 1), b = badge ? badge[i] : (mio ? "+1" : "");
-          return el("span", { class: mio ? "vinto" : "", html: vals[i] + (b ? "<span class='sc-piu'>" + b + "</span>" : "") });
-        });
-        cont.appendChild(el("div", { class: "sc-rg" + (cls ? " " + cls : ""), style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s" }, [el("span", { text: nome }), celle[0], celle[1]]));
-      };
-      cont.appendChild(el("div", { class: "sc-rg testa" }, [el("span"), el("span", { text: vm.nomi.io }), el("span", { text: vm.nomi.opp })]));
-      riga("Carte", di(p.carteA, p.carteB), lato(p.puntoCarte));
-      riga("Denari", di(p.denA, p.denB), lato(p.puntoDenari));
-      riga("Settebello", di(p.settebello === "A" ? "7💰" : "—", p.settebello === "B" ? "7💰" : "—"), lato(p.settebello));
-      var pr = function (x, ok) { return ok === false ? "<span class='manca'>manca un seme</span>" : x; };
-      riga("Primiera", di(pr(p.primA, p.primOkA), pr(p.primB, p.primOkB)), lato(p.puntoPrimiera));
-      var sc = di(r.scope.A, r.scope.B);
-      riga("Scope", sc, null, "", [sc[0] ? "+" + sc[0] : "", sc[1] ? "+" + sc[1] : ""]);
-      var g = di(r.guad.A, r.guad.B), tt = di(r.tot.A, r.tot.B);
-      riga("Punti", ["+" + g[0], "+" + g[1]], null);
-      riga("Totale", tt, fine && !pari ? (vm.vincitoreIo ? "io" : "opp") : null, "tot", ["", ""]);
-      var barre = [];
-      if (vm.traguardo) {   // la strada verso il traguardo
-        var bb = [0, 1].map(function (i) { var b = el("b", { style: "transform:scaleX(0);background:" + (i ? "var(--o-rosso)" : "var(--o-verde)") }); barre.push([b, Math.min(1, tt[i] / vm.traguardo)]); return el("div", { class: "sc-barra" }, [b]); });
-        cont.appendChild(el("div", { class: "sc-rg", style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s;font-size:.8rem" }, [el("span", { text: "Verso " + vm.traguardo }), bb[0], bb[1]]));
-      }
+      var pr = function (x, ok) { return ok === false ? "<small>manca un seme</small>" : x; };
+      var sc = di(r.scope.A, r.scope.B), sotto = [];
       // Bot dice la sua
       if (vm.bot && !cb.guarda) {
         var mom = fine ? (pari ? "pari" : vm.vincitoreIo ? "perde" : "vince") : null;
         var detta = mom ? battuta(mom, chiave) : null;
-        if (detta) cont.appendChild(el("div", { class: "sc-detto", style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s", text: "💬 " + vm.nomi.opp + ": «" + detta + "»" }));
+        if (detta) sotto.push(el("div", { class: "sc-detto", text: "💬 " + vm.nomi.opp + ": «" + detta + "»" }));
       }
-      s._contenuto.appendChild(cont);
-      if (barre.length) setTimeout(function () { barre.forEach(function (x) { x[0].style.transform = "scaleX(" + x[1] + ")"; }); }, 40);
+      FS = fineSmazzata(el, { nomi: [vm.nomi.io, vm.nomi.opp], muto: !!cb.guarda, traguardo: vm.traguardo == null ? TARGET : vm.traguardo, sotto: sotto,
+        tot: di(r.tot.A, r.tot.B), mano: di(r.guad.A, r.guad.B), voci: [
+          { k: "carte", nome: "Carte", v: di(p.carteA, p.carteB), vince: lato(p.puntoCarte) },
+          { k: "denari", nome: "Denari", v: di(p.denA, p.denB), vince: lato(p.puntoDenari) },
+          { k: "sette", nome: "Settebello", v: di(p.settebello === "A" ? "sì" : "—", p.settebello === "B" ? "sì" : "—"), vince: lato(p.settebello) },
+          { k: "prim", nome: "Primiera", v: di(pr(p.primA, p.primOkA), pr(p.primB, p.primOkB)), vince: lato(p.puntoPrimiera) },
+          { k: "scope", nome: "Scope", v: sc, vince: null, punti: sc }] });
+      s.classList.add("sc-fs"); s._contenuto.appendChild(FS.nodo);
+      if (!fine) icoVentaglio(el, s);
     }
     var nota = function (txt) { var p = el("p", { class: "modulo-nota", style: "margin:0 0 6px;text-align:center", text: txt }); s._piede.appendChild(p); return p; };
     // chi guarda soltanto (fuori dal torneo a eliminazione) ha la targhetta del core in basso: faccine e uscita sono lì
@@ -4304,7 +4423,7 @@
     posaFig: posaFig, misureStanza4: misureStanza4, correggiStanza4: correggiStanza4, ricontrollaStanza4: ricontrollaStanza4, postiTavolo: postiTavolo, stanza4: stanza4, animaDistribuzione4: animaDistribuzione4,
     mioAvatar: mioAvatar, avatarValido: avatarValido,
     // 🟣 il tavolo piatto (Scopa a coppie)
-    piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, mettiTav: mettiTav, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
+    fineSmazzata: fineSmazzata, icoVentaglio: icoVentaglio, piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, mettiTav: mettiTav, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
     sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
     TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,

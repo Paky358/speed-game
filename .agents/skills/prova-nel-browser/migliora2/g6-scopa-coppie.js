@@ -52,7 +52,7 @@
   function stato(w) {   // "gioco" | "mano" (riepilogo) | "fine" | "lobby" | "?"
     var d = w.document;
     if (d.querySelector(".sc-mensola")) return "gioco";
-    if (d.querySelector(".sp-tab") || d.querySelector(".s2-riga")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
+    if (d.querySelector(".sp-tab") || d.querySelector(".s2-riga") || d.querySelector(".fs-voci")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
     if (d.querySelector(".saletta-schermo")) return "lobby";
     return "?";
   }

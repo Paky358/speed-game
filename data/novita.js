@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 536,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: la fine della smazzata nuova",
+    descrizione: [
+      "🧮 Dopo il conto sul tavolo arriva la fine della smazzata, sul panno viola e già pronta: ogni voce nel suo riquadro, col simbolo fatto di carte vere.",
+      "🟢 Chi vince una voce ha il riquadro acceso e il suo «+1»; sotto ci sono il totale grande e la barra verso il traguardo, che si riempie fino ai punti nuovi."
+    ]
+  },
+  {
     v: 535,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: le carte al centro e il dorso nuovo",
