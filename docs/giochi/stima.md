@@ -131,3 +131,21 @@ Foto prima/dopo (online in 4 + chi guarda, 360x780, 360x640, 412x915): D:/SG-sti
 Prove nuove **stima-b7** (online in 2: la domanda su di noi che diventa vera, le stime uguali senza fiche, le stime diverse ×2 e ×2,
 Dina guarda, Ugo arriva a metà e in 3 la domanda su di noi resta), **stima-b8** (online in 2: l'host ricarica, niente domande su di noi,
 niente trofei), **stima-b9** (sullo stesso telefono in 2, la tessera 2–10).
+
+## La grafica B «La colonna a colori» (6 dic 2026, scelta dal proprietario tra le proposte A/B/C; il gioco resta nascosto)
+Accesa per tutti: `GRAFICA = "B"` in js/games/stima.js ("oggi" = com'era; per le foto `window.__stimaGrafica` = "oggi" | "A" | "B" | "C").
+- La scena prende il colore della categoria (12 colori in `CATG`, con la sua emoji 3D) e cambia piano a ogni domanda (`tingi`, solo opacity).
+- La colonna si riempie col colore della categoria e l'emoji galleggia sul pieno come una boa (`.stima-boa`); il numero su un tabellone a
+  led d'oro; la risposta vera sale d'oro.
+- **Il bordo chiaro della colonna** (chiesto dal proprietario): 2,5 px quasi bianco più un anello scuro fuori, così la colonna si stacca
+  dal fondo anche quando ha il suo stesso colore (l'Italia blu sul blu). Vale per la colonna da riempire e per quella stretta della
+  risposta. Foto delle 12 categorie prima/dopo: D:/SG-stima-grafica-prove/fogli (colonna-12-riempi, colonna-12-sale, colonna-prima-dopo;
+  programma `colonne.js`).
+- I punteggi tutti in vista (da 5 su due righe; da 7 il nome sopra e i punti sotto), chi aspetta vede l'emoji grande, la classifica è
+  un podio. Lo sfondo di Gemini (`carte/stima/fondo.webp`, testo in D:/SG-stima-grafica-prove/gemini-fondo.md) per ora non c'è: solo il
+  colore. Foto delle partite intere: D:/SG-stima-grafica-prove/finale (`foto-partita.js`).
+- **Le righe «fitte»** (6 dic 2026): accanto alla colonna, quando le righe da 28 px non ci stanno (in 7-10 sul telefono basso, nella
+  schermata della risposta col suo riquadro) il numero e il nome vanno sulla stessa riga, più bassa (`fitta` in `creaLinea`, classe
+  `.fitta`); il nome si rimpicciolisce, le fiche si accavallano, mai la seconda riga. Prima le righe si coprivano e i nomi sparivano.
+- **I nomi in alto** si rifanno anche quando cambiano le colonne o la larghezza (prima solo quando cambiavano i nomi: chi arrivava a
+  partita in corso lasciava «IL PAPPO…»), e scendono fino a 0,44rem prima di tagliarsi.

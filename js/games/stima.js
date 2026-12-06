@@ -672,14 +672,14 @@
       var nP = vm.players.length, pc = Math.min(5, Math.ceil(nP / 2));
       ui.punti.style.setProperty("--pc", pc); ui.punti.classList.toggle("riga1", nP > 4 && pc <= 3);
     }
-    var kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|");
-    if (ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
+    var lw = ui.punti.clientWidth, kn = vm.players.map(function (p) { return (p.forse ? "📶 " : "") + p.nome; }).join("|") + "#" + lw + "#" + (ui.punti.style.getPropertyValue("--pc") || "");
+    if (lw && ui.kNomi !== kn) { ui.kNomi = kn; adattaNomi(ui); }
   }
   // (5 dic 2026) il nome intero nei punteggi in alto: si rimpicciolisce prima di tagliarsi (prima «IL PAPPO…» già in 4)
   function adattaNomi(ui) {
     Object.keys(ui.chip).forEach(function (id) {
       var b = ui.chip[id].n; b.style.fontSize = "";
-      for (var f = 0.76, fMin = ui.G ? 0.49 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth + 1 && f > fMin; f -= dF) b.style.fontSize = f.toFixed(2) + "rem";
+      for (var f = 0.76, fMin = ui.G ? 0.44 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth + 1 && f > fMin; f -= dF) b.style.fontSize = f.toFixed(2) + "rem";
     });
   }
   // (5 dic 2026) i nomi sulle righe delle stime: si rimpiccioliscono prima di tagliarsi (prima «IL / PAPPO» in 3, «IL…» in 8)
@@ -693,12 +693,14 @@
       function stringi(f0, fMin) { for (var f = f0; corto() && f > fMin; f -= 0.04) s.style.fontSize = f.toFixed(2) + "rem"; }
       s.style.fontSize = ""; b.style.fontSize = ""; s.classList.remove("due");
       if (x.fi) {
-        var nf = x.fi.children.length, stretto = function () { return b.offsetWidth > rv.clientWidth; };
+        var nf = x.fi.children.length, fitta = L.box.classList.contains("fitta");
+        var stretto = function () { return fitta ? s.scrollWidth > s.clientWidth + 1 : b.offsetWidth > rv.clientWidth; };   // (nelle righe fitte: il nome che non ci sta)
         x.fi.classList.toggle("fitte", nf > 3 || (nf > 1 && stretto()));
         for (var fb = parseFloat(getComputedStyle(b).fontSize) / 16 - 0.04; stretto() && fb > 0.79; fb -= 0.04) b.style.fontSize = fb.toFixed(2) + "rem";
       }
       stringi(parseFloat(getComputedStyle(s).fontSize) / 16 - 0.04, 0.59);
-      if (corto()) { s.classList.add("due"); s.style.fontSize = ""; stringi(0.68, 0.55); }
+      if (corto() && !L.box.classList.contains("fitta")) { s.classList.add("due"); s.style.fontSize = ""; stringi(0.68, 0.55); }
+      else if (corto()) stringi(parseFloat(getComputedStyle(s).fontSize) / 16 - 0.03, 0.5);   // (nelle righe fitte niente seconda riga)
     });
   }
   function avviso(testo) {
@@ -881,8 +883,11 @@
         if (t.et) { var e = el("span", { class: "stima-et", text: etichetta(S, t.v) }); e.style.right = (W - colX + 18) + "px"; e.style.top = y.toFixed(1) + "px"; e.style.fontSize = fsE + "px"; tac.appendChild(e); L.ets.push({ n: e, y: y, via: false }); }
       });
       col.style.left = colX + "px"; col.style.width = colW + "px"; col.style.top = colT + "px"; col.style.height = colH + "px";
-      var n = righe.length, rowH = Math.max(28, Math.min(46, Math.floor(H / Math.max(1, n)) - 3));
-      var y0 = righe.map(function (r) { return L.y(r.s.v); }), ys = sistema(y0, rowH + 4, rowH / 2 + 1, H - rowH / 2 - 1);
+      // (6 dic 2026) se le righe da 28 px non ci stanno (in 9-10 sul telefono basso, col riquadro della risposta) diventano «fitte»: il
+      // numero e il nome sulla stessa riga, più basse, così non si coprono e il nome resta in vista
+      var n = righe.length, fitta = n > 1 && H < 32 * n - 4, rowH = fitta ? Math.max(16, Math.floor(H / n) - 2) : Math.max(28, Math.min(46, Math.floor(H / Math.max(1, n)) - 3));
+      if (box.classList.contains("fitta") !== fitta) { box.classList.toggle("fitta", fitta); if (L.dopoFitta) L.dopoFitta(); }
+      var y0 = righe.map(function (r) { return L.y(r.s.v); }), ys = sistema(y0, rowH + (fitta ? 2 : 4), rowH / 2 + 1, H - rowH / 2 - 1);
       righe.forEach(function (r, i) {
         r.y0 = y0[i];
         r.nodo.style.left = rowX + "px"; r.nodo.style.top = (ys[i] - rowH / 2).toFixed(1) + "px"; r.nodo.style.height = rowH + "px";
@@ -893,6 +898,7 @@
       if (L.dopo) L.dopo();
     }
     L.layout = layout;
+    L.dopoFitta = function () { setTimeout(function () { adattaRighe(L); }, 0); };
     try { L.ro = new ResizeObserver(function () { layout(); adattaRighe(L); }); L.ro.observe(box); } catch (e) { setTimeout(layout, 60); }
     return L;
   }
@@ -1297,7 +1303,7 @@
   }
   // =========================================================
   //  🎨 LE PROPOSTE GRAFICHE A/B/C (6 dic 2026, la notte; il Cervello: «meno buie e più nostre», col Quiz grafica C come
-  //  riferimento: scena tinta dal colore, emoji grande, tasti in rilievo, display d'oro dei numeri). SPENTE per tutti:
+  //  riferimento: scena tinta dal colore, emoji grande, tasti in rilievo, display d'oro dei numeri). Dal 6 dic 2026 la B è ACCESA per tutti:
   //  GRAFICA = "oggi" è com'era; per le foto window.__stimaGrafica = "A" | "B" | "C" (letta anche dalla pagina che contiene i
   //  telefoni finti). Foto, fogli e LEGGIMI: D:/SG-stima-grafica-prove.
   //   A «Gemello del Quiz»: la scena prende il colore della categoria con la sua emoji 3D grande e leggera di lato, la domanda col
@@ -1309,7 +1315,7 @@
   //     crema con le scritte scure, l'emoji come un bollino, ombre da gioco in scatola, il numero su un cartellino d'oro.
   //  In tutte e tre: chi aspetta vede l'emoji della categoria grande, la risposta è un display d'oro, la classifica un podio.
   // =========================================================
-  var GRAFICA = "oggi";
+  var GRAFICA = "B";   // (6 dic 2026: il proprietario ha scelto la B «La colonna a colori»; "oggi" = com'era)
   function grafica() {
     var g = null;
     try { g = window.__stimaGrafica || (window.parent && window.parent !== window ? window.parent.__stimaGrafica : null); } catch (e) {}
@@ -1471,7 +1477,7 @@
       ".stima-gA .stima-dom p{text-align:center}.stima-gA .stima-dom small.stima-dcat{justify-content:center}",
       ".stima-gB .stima-dom{background:linear-gradient(180deg,rgba(6,7,18,.44),rgba(6,7,18,.6));border:0;border-top:5px solid var(--sc,#e0225a);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px rgba(0,0,0,.35)}",
       ".stima-gA .stima-col{border:2px solid var(--sb);background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),rgba(6,7,18,.35)}",
-      ".stima-gB .stima-col{border:2px solid var(--sb);background:rgba(6,7,18,.42)}",
+      ".stima-gB .stima-col{border:2.5px solid rgba(240,242,255,.86);background:rgba(6,7,18,.42);box-shadow:0 0 0 3px rgba(6,7,18,.5),inset 0 0 24px rgba(0,0,0,.6)}",   // (il bordo chiaro: la colonna si stacca sempre dal fondo, anche quando ha il suo stesso colore, come l'Italia blu sul blu)
       ".stima-gB .stima-colzona .stima-riempi{background:linear-gradient(0deg,var(--sf0) 0%,var(--sc) 52%,var(--sf2) 100%);box-shadow:0 0 30px var(--sg)}",
       ".stima-gB .stima-colzona .stima-riempi::after{opacity:.6}",
       ".stima-boa{position:absolute;left:50%;top:0;width:54px;height:54px;margin:-36px 0 0 -27px;object-fit:contain;z-index:2;font-size:44px;line-height:54px;text-align:center;animation:stimaBoa 2.6s ease-in-out infinite}",
@@ -1523,7 +1529,7 @@
       ".stima-gfinC .stima-ppn{text-shadow:0 1px 2px rgba(0,0,0,.45)}.stima-gfinC .stima-pp.tu .stima-ppn{color:#ffe08a}",
       ".stima-gC .stima-dico{display:none}",
       ".stima-g .stima-punti.riga1 .stima-chip{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:5px;padding:4px 7px}.stima-g .stima-punti.riga1 .stima-chip b{grid-column:1;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip i{grid-column:2;grid-row:1}.stima-g .stima-punti.riga1 .stima-chip em{display:none}.stima-gC .stima-chip.fatto{background:#d3f4e2}",
-      ".stima-g .stima-punti.molti{display:grid;grid-template-columns:repeat(var(--pc,3),minmax(0,1fr));overflow:visible;padding-bottom:3px}.stima-g .stima-punti.molti .stima-chip{max-width:none;min-width:0;padding:3px 5px}"   // (nella C c'è già il bollino grande)
+      ".stima-g .stima-punti.molti{display:grid;grid-template-columns:repeat(var(--pc,3),minmax(0,1fr));overflow:visible;padding-bottom:3px}.stima-g .stima-punti.molti .stima-chip{max-width:none;min-width:0;padding:3px 4px 3px 5px}"   // (nella C c'è già il bollino grande)
     ].join("");
   }
 
@@ -1590,6 +1596,9 @@
       ".stima-punto.preso{transform:scale(1.25);box-shadow:0 0 0 3px #0d1020,0 0 12px 3px var(--c)}",
       ".stima-colstime .stima-rv{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}.stima-colstime .stima-rv b{font-size:1.02rem;line-height:1.05}.stima-colstime .stima-rv small{display:block;white-space:nowrap;font-size:.78rem;line-height:1.12;max-width:100%}",
       ".stima-colstime .stima-rv small.due{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.stima-linea.tante.stima-colstime .stima-rv b{font-size:.9rem}.stima-linea.tante.stima-colstime .stima-rv small{font-size:.68rem}",
+      ".stima-linea.stima-colstime.fitta .stima-riga{gap:5px;padding:0 6px;border-radius:7px}.stima-linea.stima-colstime.fitta .stima-rv{flex-direction:row;align-items:baseline;gap:6px}",
+      ".stima-linea.stima-colstime.fitta .stima-rv b{flex:none;font-size:.84rem;line-height:1}.stima-linea.stima-colstime.fitta .stima-rv small{flex:1 1 auto;min-width:0;font-size:.68rem;line-height:1.1}",
+      ".stima-linea.stima-colstime.fitta .stima-q{font-size:.66rem;padding:1px 4px;min-width:24px;border-radius:6px}.stima-linea.stima-colstime.fitta .stima-fiche{width:11px;height:11px;border-width:1.5px}",
       ".stima-fi.fitte .stima-fiche+.stima-fiche{margin-left:-9px}.stima-colstime .stima-et{transition:opacity .15s}.stima-colstime .stima-et.via{opacity:0;transition:none}",
       ".stima-riga{position:relative;display:flex;align-items:center;gap:9px;flex:1 1 0;max-height:62px;min-height:30px;background:rgba(30,36,62,.6);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:0 10px;transition:background .15s,border-color .15s,transform .15s}",
       ".stima-riga.mia{border-color:rgba(255,79,134,.45)}.stima-riga.scelta{background:rgba(255,194,71,.1);border-color:rgba(255,194,71,.55)}",
