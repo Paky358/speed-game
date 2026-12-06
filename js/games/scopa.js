@@ -738,7 +738,7 @@
       ".sc-carta.sel{outline:3px solid #ffd43b;outline-offset:2px;transform:translateY(-10px)}",
       ".sc-carta.cap{outline:3px solid #69db7c;outline-offset:2px;cursor:pointer}",
       ".sc-carta.presel{outline:3px solid #4dabf7;outline-offset:2px}",
-      ".sc-dorso{border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.45);background:#b3161d;background-image:radial-gradient(circle at 3px 3px,rgba(255,235,180,.35) 1.1px,transparent 1.6px);background-size:8px 8px;border:2px solid #f2e2be;box-sizing:border-box;display:inline-block}",
+      ".sc-dorso{border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.45);background:#141a35 url(carte/tavoli/dorso.webp) center/100% 100% no-repeat;border:1px solid rgba(232,196,128,.6);box-sizing:border-box;display:inline-block}",   // (🂠 il dorso blu notte col sole d'oro, fatto con Gemini, 6 dic 2026: prima rosso a puntini)
       // tasto musichetta di sottofondo
       ".sc-musica{border:0;background:rgba(255,255,255,.10);color:inherit;border-radius:999px;width:34px;height:34px;font-size:1rem;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}",
       ".sc-musica:active{transform:scale(.92)}",
@@ -828,7 +828,7 @@
       ".sc-destra .sgc-tasto{width:34px;height:34px;font-size:1rem}",   // il 💬 grande come la musica
       // il mazzo che resta (e "Ultima mano!" quando è finito)
       ".sc-mazzino{display:flex;align-items:center;gap:5px;background:rgba(10,18,50,.72);border:1.5px solid rgba(255,255,255,.15);border-radius:999px;padding:3px 9px 3px 6px;font-size:.72rem;font-weight:800;color:#eafff1;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}",
-      ".sc-mazzino i{display:inline-block;width:10px;height:16px;border-radius:2px;background:#b3161d;border:1.5px solid #f2e2be;box-sizing:border-box}",
+      ".sc-mazzino i{display:inline-block;width:10px;height:16px;border-radius:2px;background:#141a35 url(carte/tavoli/dorso.webp) center/100% 100% no-repeat;border:1px solid rgba(232,196,128,.7);box-sizing:border-box}",
       ".sc-mazzino.ultima{border-color:#ffd43b;color:#ffd43b}",
       ".sc-mazzino.ultima i{display:none}",
       // tocca a te: la mensola si illumina e le carte salgono un po'
@@ -1064,7 +1064,8 @@
     var fondo2 = riga1 + hT / 2 + 8 + hT;     // dove finisce la seconda fila: mai sulla riga del mazzo
     if (fondo2 > lineaY - 6) riga1 -= Math.round(fondo2 - (lineaY - 6));
     riga1 = Math.max(riga1, 64 + hT / 2 + 40);
-    return { W: W, H: H, wT: wT, hT: hT, wH: wH, hH: hH, gap: gap, K: K, latoW: latoW, manoTop: manoTop, lineaY: lineaY, riga1: riga1, due: due, fila2: fila2, spondaY: spondaY };
+    var tavSu = 116;                          // dove comincia il tavolo: sotto chi sta di fronte, con un po' d'aria sotto il suo nome (le carte in tavola stanno al centro fra qui e la riga del mazzo)
+    return { W: W, H: H, wT: wT, hT: hT, wH: wH, hH: hH, gap: gap, K: K, latoW: latoW, manoTop: manoTop, lineaY: lineaY, riga1: riga1, due: due, fila2: fila2, spondaY: spondaY, tavSu: tavSu };
   }
   // 🪵 la sponda di noce in basso, dove sta la mia mano (come il Biliardo: il legno di Gemini, il filo d'ottone, i rombi di
   // madreperla). Le carte in mano ci si appoggiano sopra a metà; ai lati e in alto niente sponda: la tavola resta alle carte
@@ -1074,29 +1075,46 @@
     s.style.top = G.spondaY + "px";
     return s;
   }
-  // le colonne in ordine dal centro verso i lati: le prime carte stanno al centro e nessuna si sposta quando ne arriva un'altra
-  function ordineCentro(K) {
-    var a = [], c = (K - 1) / 2; for (var i = 0; i < K; i++) a.push(i);
-    return a.sort(function (x, y) { return Math.abs(x - c) - Math.abs(y - c) || x - y; });
-  }
-  // posti fissi: stato = { idCarta: posto } (il gioco lo conserva). Restituisce la misura delle carte e dove sta ognuna (px nel riquadro)
+  // 🃏 LE CARTE IN TAVOLA AL CENTRO (6 dic 2026, il proprietario tramite il Cervello): al massimo 4 per fila e ogni fila al centro;
+  // dalla 5ª carta una seconda fila (5-8), dalla 9ª una terza (anche con una carta sola: al centro). Le carte sono grandi quanto lo
+  // spazio lascia (mai più grandi di quelle in mano) e si rimpiccioliscono solo se le file non ci stanno (dalla 9ª in su). Restano
+  // in fila nell'ordine in cui sono arrivate: quando se ne prende qualcuna, quelle che restano scivolano al posto nuovo (mettiTav).
+  // stato = { idCarta: numero d'arrivo } (il gioco lo conserva). Restituisce la misura delle carte e dove sta ognuna (px nel riquadro)
+  var TAV_FILA = 4, TAV_GAPV = 8;
   function postiPiatti(stato, carte, G) {
-    var ids = {}, k, occ = {};
+    var ids = {}, k, nx = 0;
     carte.forEach(function (c) { ids[c.id] = true; });
-    for (k in stato) if (!ids[k]) delete stato[k];   // chi è andato via libera il posto (gli altri NON si muovono)
-    for (k in stato) occ[stato[k]] = true;
-    carte.forEach(function (c) { if (stato[c.id] != null) return; var p = 0; while (occ[p]) p++; stato[c.id] = p; occ[p] = true; });
-    var maxP = 0; for (k in stato) maxP = Math.max(maxP, stato[k] + 1);
-    var K = G.K, w = G.wT;
-    if (maxP > 2 * K) {   // tantissime carte (succede di rado): più strette, sempre in due file
-      K = Math.ceil(maxP / 2);
-      w = Math.max(28, Math.floor((G.W - 2 * G.latoW - (K - 1) * G.gap) / K));
-    }
-    var h = Math.round(w * ASP_CARTA), ORD = ordineCentro(K), x0 = Math.round((G.W - (K * w + (K - 1) * G.gap)) / 2);
+    for (k in stato) if (!ids[k]) delete stato[k];   // chi è andato via lascia il posto: le altre si ricompongono
+    for (k in stato) nx = Math.max(nx, stato[k] + 1);
+    carte.forEach(function (c) { if (stato[c.id] == null) stato[c.id] = nx++; });
+    var ord = carte.map(function (c) { return c.id; }).sort(function (a, b) { return stato[a] - stato[b]; }), pos = {};
+    ord.forEach(function (id, i) { pos[id] = i; });
+    var n = ord.length, file = Math.max(1, Math.ceil(n / TAV_FILA)), su = G.tavSu, alto = Math.max(60, G.lineaY - 6 - su);
+    // la misura: 4 carte in larghezza, 2 file in altezza (così fino a 8 carte non cambia mai); dalla 9ª le file che servono
+    var w = Math.floor((G.W - 2 * G.latoW - (TAV_FILA - 1) * G.gap) / TAV_FILA), fH = Math.max(2, file);
+    w = Math.max(28, Math.min(w, G.wH, Math.floor((alto - (fH - 1) * TAV_GAPV) / fH / ASP_CARTA)));
+    var h = Math.round(w * ASP_CARTA), blocco = file * h + (file - 1) * TAV_GAPV, y0 = Math.round(su + (alto - blocco) / 2);
     return {
-      w: w, h: h, k: K + "x" + w,
-      dove: function (id) { var p = stato[id] || 0, r = Math.floor(p / K), c = ORD[p % K]; return { x: x0 + c * (w + G.gap), y: Math.round(G.riga1 - h / 2 + r * (h + 8)) }; }
+      w: w, h: h, k: "c" + w,
+      dove: function (id) {
+        var i = pos[id] || 0, r = Math.floor(i / TAV_FILA), m = Math.min(TAV_FILA, n - r * TAV_FILA), c = i - r * TAV_FILA;
+        var x0 = Math.round((G.W - (m * w + (m - 1) * G.gap)) / 2);
+        return { x: x0 + c * (w + G.gap), y: y0 + r * (h + TAV_GAPV) };
+      }
     };
+  }
+  // la carta in tavola al suo posto e della misura giusta: se il posto cambia (una presa, una fila che si ricompone) ci scivola
+  // (solo transform, 0,38 s); la prima volta ci si mette e basta (da dove arriva lo dice giocaDa)
+  function mettiTav(cel, d, w) {
+    if (w && cel._w !== w) { var im = cel.querySelector("img"); if (im) { im.width = w; im.height = Math.round(w * ASP_CARTA); } cel._w = w; }
+    var l = d.x + "px", tp = d.y + "px";
+    if (cel.style.left === l && cel.style.top === tp) return;
+    var ox = parseFloat(cel.style.left), oy = parseFloat(cel.style.top);
+    cel.style.left = l; cel.style.top = tp;
+    if (isNaN(ox) || isNaN(oy) || !cel.animate) return;
+    var dx = Math.round(ox - d.x), dy = Math.round(oy - d.y); if (!dx && !dy) return;
+    try { if (cel._scivola) cel._scivola.cancel(); } catch (e) {}
+    cel._scivola = cel.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "translate(0,0)" }], { duration: 380, easing: "cubic-bezier(.3,.7,.3,1)" });
   }
   // la mano a ventaglio leggero: con poche carte intere una accanto all'altra, con tante si sovrappongono
   // Lo Scopone (G.due): da 6 carte in su due file, come al tavolo vero (dietro, più in alto, le prime, di cui si vede la parte di
@@ -1601,7 +1619,7 @@
         var n = S.la.scope || 0; if (!n) { numero(S, 0); return; }
         var ids = (S.la.sc || []).slice(-n); while (ids.length < n) ids.unshift(null);
         escono(S, ids.map(function (id) { return [id || "D7"]; }).slice(0, 6), true);
-        if (S.la.sc && S.la.sc.length < n) S.fuori.forEach(function (im, k) { if (k < n - S.la.sc.length) { im.removeAttribute("src"); im.style.background = "#b3161d"; } });
+        if (S.la.sc && S.la.sc.length < n) S.fuori.forEach(function (im, k) { if (k < n - S.la.sc.length) { im.removeAttribute("src"); im.style.background = "#141a35 url(carte/tavoli/dorso.webp) center/100% 100% no-repeat"; } });
         numero(S, n, 450);
         fra(950, function () { punto(S, n); });
       });
@@ -2428,7 +2446,6 @@
     // ---- il tavolo: POSTI FISSI, ogni carta resta dove arriva finché non viene presa ----
     var carteTav = (vm.presa && vm.presa.tavoloPrima ? vm.presa.tavoloPrima : vm.tavolo);
     var P = postiPiatti(scSlot, carteTav, G);
-    if (m.pK !== P.k) { for (var k0 in m.tav) m.tav[k0].remove(); m.tav = {}; m.pK = P.k; }   // (cambiata la misura delle carte: tantissime carte in tavola)
     var cartaSel = C.sel.carta ? trova(vm.mano, C.sel.carta) : null;
     var opts = (mioTurno && cartaSel) ? catture(cartaSel.v, vm.tavolo) : [];
     var verdi = {}, cliccabili = {};
@@ -2450,8 +2467,7 @@
         m.tav[c.id] = cel; m.area.appendChild(cel); nuoveTav.push(cel);
         if (c.id === vm.messaGiu && !vm.presa && !nuovo) cel._cade = true;   // appena messa giù: arriva da chi l'ha giocata
       }
-      var d = P.dove(c.id), l = d.x + "px", tp = d.y + "px";
-      if (cel.style.left !== l || cel.style.top !== tp) { cel.style.left = l; cel.style.top = tp; }
+      mettiTav(cel, P.dove(c.id), P.w);   // (🃏 al suo posto; se cambia, ci scivola)
       var preso = !!(vm.presa && vm.presa.presiIds && vm.presa.presiIds.indexOf(c.id) >= 0);
       if (preso) presiEls.push(cel);
       cel.classList.toggle("cap", !!verdi[c.id]);
@@ -3950,6 +3966,7 @@
         t.risultato(a >= b ? [{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: a === b ? 1 : 2, bot: true }] : [{ nome: nomi.B, pos: 1, bot: true }, { nome: nomi.A, pos: 2 }]);   // (la riga del Bot: bot: true)
       }
     }
+    window.__SCOPAloc = { M: function () { return M; }, aggiorna: aggiorna };   // (per le prove) la partita col Bot su questo telefono
     function vivo(m0) { return function () { return !C.uscito && M === m0; }; }
     function mossaUmano(id, presa) {
       var ev = M.gioca("A", id, presa); if (ev.errore) return;
@@ -4287,7 +4304,7 @@
     posaFig: posaFig, misureStanza4: misureStanza4, correggiStanza4: correggiStanza4, ricontrollaStanza4: ricontrollaStanza4, postiTavolo: postiTavolo, stanza4: stanza4, animaDistribuzione4: animaDistribuzione4,
     mioAvatar: mioAvatar, avatarValido: avatarValido,
     // 🟣 il tavolo piatto (Scopa a coppie)
-    piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
+    piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, mettiTav: mettiTav, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
     sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
     TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,

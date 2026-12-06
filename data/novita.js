@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 535,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: le carte al centro e il dorso nuovo",
+    descrizione: [
+      "🃏 Le carte in tavola stanno al centro, in file da quattro: fino a otto restano grandi, dalla nona si fa una terza fila.",
+      "↔️ Quando qualcuno prende, le carte che restano scivolano al loro posto nuovo: niente buchi sul tavolo.",
+      "🌞 Le carte coperte hanno un dorso nuovo: blu notte, con la cornice d'oro e un sole al centro."
+    ]
+  },
+  {
     v: 534,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: scegli la carta col dito",

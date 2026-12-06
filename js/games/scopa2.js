@@ -869,7 +869,6 @@
       .forEach(function (set) { set.forEach(function (id) { if (Cl.sel.presa.indexOf(id) < 0) verdi[id] = true; }); });
     var carteTav = (vm.presa && vm.presa.tavoloPrima) ? vm.presa.tavoloPrima : vm.tavolo;
     var P = K.postiPiatti(s2Posti, carteTav, G);
-    if (mont.pK !== P.k) { for (var k0 in mont.tav) { var e0 = mont.tav[k0]; if (e0.parentNode) e0.parentNode.removeChild(e0); } mont.tav = {}; mont.pK = P.k; }
     var presente = {}, nuoveTav = [], presiEls = [], cade = null;
     carteTav.forEach(function (c) {
       presente[c.id] = true;
@@ -880,8 +879,7 @@
         if (c.id === vm.messaGiu && !vm.presa) { if (!nuovo) cade = cel; }
         else if (!memo.prevTav[c.id] && !vm.presa) nuoveTav.push(cel);
       }
-      var d = P.dove(c.id), l = d.x + "px", tp = d.y + "px";
-      if (cel.style.left !== l || cel.style.top !== tp) { cel.style.left = l; cel.style.top = tp; }
+      K.mettiTav(cel, P.dove(c.id), P.w);   // (🃏 al suo posto; se cambia, ci scivola)
       var presa = !!(vm.presa && vm.presa.presiIds.indexOf(c.id) >= 0);
       var sceglibile = mioTurno && !!cartaSel && !!tutte[c.id];
       cel._tocca = sceglibile;
@@ -1156,6 +1154,7 @@
       onEsci: esci
     });
     function aggiorna() { if (finita) return; Cl.setVm(vistaDa(st, vista)); fineDetta(); }
+    window.__SCOPA2loc = { st: function () { return st; }, aggiorna: aggiorna };   // (per le prove) la partita contro i Bot su questo telefono
     function fineDetta() {   // contro il computer: il risultato (XP con la vittoria); nel torneo lo dà il tasto "Punti del torneo"
       if (st.fase !== "fine" || detto || torneo) return;
       detto = true; if (t.risultato) t.risultato(classifica());
@@ -1488,7 +1487,7 @@
         onEsci: esci
       });
     }
-    window.__SCOPA2host = { st: function () { return st; }, posti: posti, botSeat: botSeat };   // (per le prove) lo stato vero della partita su questo telefono
+    window.__SCOPA2host = { st: function () { return st; }, posti: posti, botSeat: botSeat, bcast: function () { bcast(); } };   // (per le prove) lo stato vero della partita su questo telefono
     if (!st) { disegnaLobby(); return; }
     // (ripresa) il tavolo com'era, a ognuno le sue carte; dopo un attimo di respiro tocca a chi toccava (il Bot riparte dal suo turno)
     if (rete) rete.invia({ t: "inCorso", fase: st.fase === "fine" ? "fine" : "gioco" });

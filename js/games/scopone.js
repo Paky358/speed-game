@@ -552,6 +552,7 @@
     }, aiuto, function () { return finita; });
 
     function render() { if (!finita) V.disegna(st, sel); }
+    window.__SCOPONEloc = { st: function () { return st; }, render: render };   // (per le prove) la partita coi Bot su questo telefono
 
     function tapMano(id) {
       if (finita || st.turno !== 0 || st.fase !== "gioco" || st.presa) return;
@@ -1795,7 +1796,6 @@
       }
       var carteTav = (st.presa && st.presa.tavoloPrima) ? st.presa.tavoloPrima : st.tavolo;
       var P = K.postiPiatti(mont.slot, carteTav, G);
-      if (mont.pK !== P.k) { for (var k0 in mont.tav) { var e0 = mont.tav[k0]; if (e0.parentNode) e0.parentNode.removeChild(e0); } mont.tav = {}; mont.pK = P.k; }
       var presente = {}, nuoveTav = [], cade = null;
       carteTav.forEach(function (c) {
         presente[c.id] = true;
@@ -1806,8 +1806,7 @@
           if (deal) nuoveTav.push(cel);
           else if (c.id === st.messaGiu && !mont.costruendo && !st.presa) cade = cel;
         }
-        var d = P.dove(c.id), l = d.x + "px", tp = d.y + "px";
-        if (cel.style.left !== l || cel.style.top !== tp) { cel.style.left = l; cel.style.top = tp; }
+        K.mettiTav(cel, P.dove(c.id), P.w);   // (🃏 al suo posto; se cambia, ci scivola)
       });
       for (var id in mont.tav) if (!presente[id]) { var ev = mont.tav[id]; if (ev.parentNode) ev.parentNode.removeChild(ev); delete mont.tav[id]; }
       if (mont.vuoto.hidden !== carteTav.length > 0) mont.vuoto.hidden = carteTav.length > 0;
