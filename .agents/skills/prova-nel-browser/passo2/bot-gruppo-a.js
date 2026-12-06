@@ -57,6 +57,8 @@
       Object.keys(a).forEach(function (k) { if (k === "html") d.innerHTML = a[k]; else if (k === "text") d.textContent = a[k]; else if (k === "class") d.className = a[k]; else if (typeof a[k] !== "function") d.setAttribute(k, a[k]); });
       (figli || []).forEach(function (f) { if (f) d.appendChild(f); }); return d;
     };
+    // (sul tavolo piatto, 6 dic 2026, al posto dell'avatar seduto c'è il gettone tondo: SGCarte.facciaTonda)
+    if (fig && P.SGCarte.piatto && P.SGCarte.piatto() && P.SGCarte.facciaTonda && senzaId(P.SGCarte.facciaTonda(el, b.omino).innerHTML) === senzaId(fig.innerHTML)) return true;
     return !!fig && ["normale", "pensa", "esulta", "triste"].some(function (fa) {
       var R = P.SGCarte.stanza4(el, { scH: 300, pianoW: 300, pianoH: 200 }, [{ nome: b.nome, cfg: b.omino, n: 0, faccia: fa }]);
       return senzaId(R.posti[0].fig.innerHTML) === senzaId(fig.innerHTML);
