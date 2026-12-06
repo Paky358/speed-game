@@ -1255,6 +1255,45 @@
     }
     nodo._adW = nodo.clientWidth;
   }
+  // ⏱️ I TEMPI DEL TAVOLO (7 dic 2026, il proprietario dopo averci giocato: «va tutto troppo veloce, da quando lanci la carta,
+  // a quando si prende, quando vengono visti i punteggi; l'unica cosa che terrei così veloce è quando vengono distribuite…
+  // per il resto voglio più calma»). Valgono per la Scopa (a due e in tre), la Scopa a coppie e lo Scopone, in tutti i modi
+  // (online, contro i Bot, sullo stesso telefono). La distribuzione ha i suoi tempi, veloce come prima. In millisecondi.
+  // Online sono uguali su tutti i telefoni: ognuno li fa partire quando arriva la mossa, e chi tiene la partita aspetta che
+  // finiscano prima di andare avanti (dopoPresa, dopoScopa, dopoResto; i Bot pensano almeno «pensa»).
+  var TEMPI = {
+    cade: 620,             // la carta messa giù senza prendere: dal posto di chi la gioca al tavolo (prima 360)
+    arriva: 560,           // la presa: la carta giocata arriva sopra quelle che prende (prima 290)
+    ferma: 600,            // … e resta ferma lì, con le carte prese accese (prima 95)
+    vola: 780,             // … poi tutte insieme nel mazzetto, con l'arco (prima 570)
+    scopa: 1700,           // «SCOPA!» grande, con la scopa che passa: comincia quando le carte volano nel mazzetto (prima 1.200)
+    pensa: [1000, 1500]    // quanto ci pensa un Bot prima di giocare (prima da 650 a 1.150)
+  };
+  TEMPI.presa = TEMPI.arriva + TEMPI.ferma + TEMPI.vola;             // tutta la presa: 1.940 (prima 950)
+  TEMPI.presaScopa = TEMPI.arriva + TEMPI.ferma + TEMPI.scopa;       // la presa con la scopa: 2.860
+  TEMPI.resto = TEMPI.ferma + TEMPI.vola;                            // le carte rimaste a fine mano: si accendono, poi volano (1.380)
+  TEMPI.dopoPresa = TEMPI.presa + 300;                               // quando si pulisce il tavolo e si va avanti (prima 1.000-1.200)
+  TEMPI.dopoScopa = TEMPI.presaScopa + 300;                          // (prima 1.500-1.800)
+  TEMPI.dopoResto = TEMPI.resto + 400;                               // (prima 1.600-1.900)
+  function pensaBot() { return TEMPI.pensa[0] + Math.random() * (TEMPI.pensa[1] - TEMPI.pensa[0]); }
+  // quanto dura sullo schermo la presa di questa foto (chi la riceve non ridisegna prima: vedi _presaFino)
+  function presaMs(p) { return (p && p.scopa ? TEMPI.presaScopa : p && !p.carta ? TEMPI.resto : TEMPI.presa) + 120; }
+  // una carta sta ancora arrivando sul tavolo (giocaDa): il tocco sulla mano arriva quando si è posata, così la mossa dopo
+  // aspetta la fine dell'animazione. Torna true se il tocco è rimandato (fn lo rifà)
+  var CALA_FINO = 0, calaT = null;
+  function aspettaCarta(fn) {
+    var r = CALA_FINO - Date.now(); if (r <= 30) return false;
+    clearTimeout(calaT); calaT = setTimeout(fn, r); return true;
+  }
+  // la carta giocata senza prendere: parte già visibile dal posto di chi la gioca e si posa sul tavolo (TEMPI.cade)
+  function giocaDa(e, x, y) {
+    if (!e || !e.animate) return;
+    var r = e.getBoundingClientRect();
+    CALA_FINO = Date.now() + TEMPI.cade;
+    e.animate([{ translate: Math.round(x - (r.left + r.width / 2)) + "px " + Math.round(y - (r.top + r.height / 2)) + "px", scale: "0.7", opacity: 0.35 },
+      { opacity: 1, offset: 0.18 }, { translate: "0 0", scale: "1.06", opacity: 1, offset: 0.82 }, { translate: "0 0", scale: "1", opacity: 1 }],
+      { duration: TEMPI.cade, easing: "cubic-bezier(.25,.6,.3,1)", fill: "backwards" });
+  }
   // una carta che vola (solo transform e opacity): da un punto dello schermo a dove sta lei adesso
   function arrivaDa(e, x, y, ms, rit) {
     if (!e || !e.animate) return;
@@ -1265,21 +1304,27 @@
   function centro(e) { var r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   // la presa: la carta giocata arriva sopra quelle che prende, si ferma un attimo, poi vanno tutte nel mazzetto di chi ha preso
   // (6 dic 2026) le carte prese volano tutte insieme nel mazzetto con un piccolo arco (la strada passa più in alto della retta)
+  // (7 dic 2026, più calma: TEMPI) la carta giocata arriva (TEMPI.arriva), resta ferma con le carte prese accese (TEMPI.ferma),
+  // poi tutte volano nel mazzetto (TEMPI.vola). Senza carta giocata (le carte rimaste a fine mano) si accendono e volano.
   function animaPresaPiatta(gioc, presiEls, da, mucchioEl) {
     var dest = mucchioEl ? centro(mucchioEl.pila || mucchioEl) : null;
+    var A = gioc ? TEMPI.arriva : 0, tot = A + TEMPI.ferma + TEMPI.vola, h = (A + TEMPI.ferma) / tot;
     function via(e, k0) {
       if (!e.animate || !dest) return;
       var c = centro(e), dx = dest.x - c.x, dy = dest.y - c.y, su = Math.min(70, Math.sqrt(dx * dx + dy * dy) * 0.22), kf = k0.slice();
       for (var i = 1; i <= 6; i++) {
         var f = i / 6, x = 2 * (1 - f) * f * (dx / 2) + f * f * dx, y = 2 * (1 - f) * f * (dy / 2 - su) + f * f * dy;
-        kf.push({ transform: "translate(" + Math.round(x) + "px," + Math.round(y) + "px) scale(" + (1 - 0.68 * f).toFixed(3) + ") rotate(" + Math.round(90 * f) + "deg)", opacity: +(1 - 0.8 * f * f).toFixed(2), offset: +(0.4 + 0.6 * Math.sqrt(f)).toFixed(3) });   // (parte piano e accelera)
+        kf.push({ transform: "translate(" + Math.round(x) + "px," + Math.round(y) + "px) scale(" + (1 - 0.68 * f).toFixed(3) + ") rotate(" + Math.round(90 * f) + "deg)", opacity: +(1 - 0.8 * f * f).toFixed(2), offset: +(h + (1 - h) * Math.sqrt(f)).toFixed(3) });   // (parte piano e accelera)
       }
-      e.animate(kf, { duration: 950, easing: "linear", fill: "forwards" });
+      e.animate(kf, { duration: tot, easing: "linear", fill: "forwards" });
     }
-    presiEls.forEach(function (e) { via(e, [{ transform: "none", opacity: 1, offset: 0 }, { transform: "none", opacity: 1, offset: 0.4 }]); });
+    presiEls.forEach(function (e) { via(e, [{ transform: "none", opacity: 1, offset: 0 }, { transform: "none", opacity: 1, offset: +h.toFixed(3) }]); });
+    // la carta giocata è posata: le carte che prende si accendono (si vede cosa prende, prima che volino via)
+    setTimeout(function () { presiEls.forEach(function (e) { if (e.parentNode) e.classList.add("vedi"); }); }, Math.max(0, A - 60));
     if (gioc && gioc.animate) {
-      var c = centro(gioc), sx = da ? Math.round(da.x - c.x) : 0, sy = da ? Math.round(da.y - c.y) : 0;
-      if (dest) via(gioc, [{ transform: "translate(" + sx + "px," + sy + "px) scale(.9)", opacity: 0, offset: 0 }, { opacity: 1, offset: 0.12 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.4 }]);
+      var c = centro(gioc), sx = da ? Math.round(da.x - c.x) : 0, sy = da ? Math.round(da.y - c.y) : 0, a = A / tot;
+      if (dest) via(gioc, [{ transform: "translate(" + sx + "px," + sy + "px) scale(.8)", opacity: 0.4, offset: 0 }, { opacity: 1, offset: +(a * 0.25).toFixed(3) },
+        { transform: "scale(1.05)", opacity: 1, offset: +(a * 0.85).toFixed(3) }, { transform: "none", opacity: 1, offset: +a.toFixed(3) }, { transform: "none", opacity: 1, offset: +h.toFixed(3) }]);
     }
   }
 
@@ -1337,13 +1382,14 @@
     var tx = el("div", { class: "sc-scopa-tx" }, [document.createTextNode("SCOPA!")].concat(chi ? [el("small", { text: chi })] : []));
     sc.style.top = Math.round(y - 72) + "px"; scia.style.top = Math.round(y + 26) + "px"; tx.style.top = Math.round(y) + "px";
     box.appendChild(scia); box.appendChild(sc); box.appendChild(tx);
+    var d0 = TEMPI.arriva + TEMPI.ferma;   // (7 dic 2026) quando le carte volano nel mazzetto: prima si vede la presa
     sc.animate([{ transform: "translateX(-80px) rotate(-16deg)", opacity: 1 }, { transform: "translateX(" + Math.round(W / 2 - 32) + "px) rotate(8deg)", offset: 0.5 },
-      { transform: "translateX(" + (W + 30) + "px) rotate(-10deg)", opacity: 1 }], { duration: 720, delay: 320, easing: "ease-in-out", fill: "both" });
-    scia.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(.55)", opacity: 0.9, offset: 0.5 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 820, delay: 320, easing: "ease-out", fill: "both" });
-    tx.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.18 },
-      { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.32 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.8 },
-      { transform: "translate(-50%,-62%) scale(1.04)", opacity: 0 }], { duration: 1200, delay: 420, easing: "ease-out", fill: "both" });
-    setTimeout(function () { [sc, scia, tx].forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); }); }, 1700);
+      { transform: "translateX(" + (W + 30) + "px) rotate(-10deg)", opacity: 1 }], { duration: 1000, delay: d0, easing: "ease-in-out", fill: "both" });
+    scia.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(.55)", opacity: 0.9, offset: 0.5 }, { transform: "scaleX(1)", opacity: 0 }], { duration: 1100, delay: d0, easing: "ease-out", fill: "both" });
+    tx.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.14 },
+      { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.24 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.84 },
+      { transform: "translate(-50%,-62%) scale(1.04)", opacity: 0 }], { duration: TEMPI.scopa - 100, delay: d0 + 100, easing: "ease-out", fill: "both" });
+    setTimeout(function () { [sc, scia, tx].forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); }); }, d0 + TEMPI.scopa + 150);
   }
 
   // le carte di un mazzetto che servono al conto: i denari (dal più piccolo) e, per la primiera, la carta migliore di ogni seme
@@ -1353,7 +1399,8 @@
     return { d: d, p: SEMI.filter(function (s) { return best[s]; }).map(function (s) { return [best[s].id, PRIM[best[s].v]]; }) };
   }
   // 🧮 IL CONTO A FINE MANO COME UNO SPETTACOLO (6 dic 2026, il proprietario tramite il Cervello: «a passi, usando gli stessi
-  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (circa 1,5 s l'uno, tutto sotto i 10 s):
+  // mazzetti»). I due mazzetti vanno in mezzo alla tavola e, un passo alla volta (7 dic 2026, più calma: da 2 a 2,7 s l'uno,
+  // tutto sotto i 15 s; prima 1,5 s l'uno e sotto i 10 s):
   // Carte (il numero sale, chi vince si accende), Denari (escono solo i denari, contati), Settebello (salta fuori da chi ce l'ha),
   // Primiera (la carta migliore di ogni seme col suo valore, poi la somma), Scope (le carte di traverso), le regole in più
   // (lo Scopone: la Napola), poi i punti della mano volano sul punteggio. La stessa carta può uscire più volte (il settebello:
@@ -1363,6 +1410,13 @@
   //   lato = { nome, n (carte), d: [id dei denari], p: [[id, valore]] (primiera), ok (false = «manca un seme»), pt (la primiera),
   //            sc: [id delle carte delle scope] | null, scope (quante) }
   // o = { mu: [mucchio mio, mucchio altro], punti: il nodo del punteggio, poi: fn (scrive il punteggio nuovo), fine: fn, tocco: fn }
+  // quanto dura il conto (ms): scope = ci sono scope, extra = quante regole in più hanno punti (la Napola); senza «vero»: col
+  // tetto dei 15 s (lo usa chi tiene la partita per il tempo del riepilogo)
+  var CONTO_MAX = 15000;
+  function durataConto(scope, extra, vero) {
+    var l = 700 + 2250 + 2350 + 2050 + 2750 + 2600 + (scope ? 2100 : 0) + (extra || 0) * 1900;
+    return vero ? l : Math.min(l, CONTO_MAX);
+  }
   function contoMano(el, box, G, D, o) {
     var vel = 1, vt = 0, ultimo = performance.now(), coda = [], anims = [], conte = [], finito = false, base = 0;
     var W = G.W, y0 = Math.round(Math.min(G.riga1 + 46, G.lineaY - 74));
@@ -1410,10 +1464,10 @@
     function punto(S, n, testo) {   // chi prende il punto: si accende, «+1» che sale, i punti della mano
       S.pti += n;
       S.piu.textContent = testo || ("+" + n);
-      an(S.piu, [{ opacity: 0, transform: "translateY(10px) scale(.6)" }, { opacity: 1, transform: "translateY(-6px) scale(1.15)", offset: 0.3 }, { opacity: 1, transform: "translateY(-12px)", offset: 0.75 }, { opacity: 0, transform: "translateY(-22px)" }], { duration: 900, fill: "both" });
-      an(S.luce, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 1000, fill: "both" });
+      an(S.piu, [{ opacity: 0, transform: "translateY(10px) scale(.6)" }, { opacity: 1, transform: "translateY(-6px) scale(1.15)", offset: 0.22 }, { opacity: 1, transform: "translateY(-12px)", offset: 0.8 }, { opacity: 0, transform: "translateY(-22px)" }], { duration: 1300, fill: "both" });
+      an(S.luce, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 1400, fill: "both" });
       S.pt.textContent = S.pti + (S.pti === 1 ? " punto" : " punti");
-      an(S.pt, [{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 300 });
+      an(S.pt, [{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 420 });
     }
     function chiPrende(p, cosa) { if (p === 0 || p === 1) punto(L[p], 1); else sotto("Pari: nessun punto"); }
     // le carte che escono da un mazzetto (a ventaglio sopra) e poi ci tornano: l = [[id, scritta?]], traverso = di traverso (le scope)
@@ -1442,17 +1496,17 @@
     var passi = [];
     passi.push(function () {   // le carte
       titolo("Carte");
-      L.forEach(function (S) { numero(S, S.la.n, 650); });
-      fra(780, function () { chiPrende(D.pC); });
-      fra(1300, function () { an(L[0].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "both" }); an(L[1].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "both" }); });
-      return 1450;
+      L.forEach(function (S) { numero(S, S.la.n, 900); });
+      fra(1050, function () { chiPrende(D.pC); });
+      fra(2000, function () { an(L[0].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); an(L[1].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); });
+      return 2250;
     });
     passi.push(function () {   // i denari
       titolo("Denari");
-      L.forEach(function (S) { if (S.la.d.length) escono(S, S.la.d.map(function (id) { return [id]; })); fra(150, function () { numero(S, S.la.d.length, 450); }); });
-      fra(820, function () { chiPrende(D.pD); });
-      fra(1220, function () { L.forEach(tornano); });
-      return 1550;
+      L.forEach(function (S) { if (S.la.d.length) escono(S, S.la.d.map(function (id) { return [id]; })); fra(200, function () { numero(S, S.la.d.length, 700); }); });
+      fra(1150, function () { chiPrende(D.pD); });
+      fra(2000, function () { L.forEach(tornano); });
+      return 2350;
     });
     passi.push(function () {   // il settebello
       titolo("Settebello");
@@ -1463,19 +1517,19 @@
         ov.appendChild(im); S.fuori.push(im);
         var a = centro(im);
         an(im, [{ transform: "translate(" + Math.round(pc.x - a.x) + "px," + Math.round(pc.y - a.y) + "px) scale(.25) rotate(-20deg)", opacity: 0 },
-          { transform: "translateY(-30px) scale(1.18) rotate(6deg)", opacity: 1, offset: 0.55 }, { transform: "translateY(4px) scale(.97)", offset: 0.8 }, { transform: "none", opacity: 1 }], { duration: 620, easing: "ease-out", fill: "both" });
-        fra(560, function () { punto(S, 1); });
+          { transform: "translateY(-30px) scale(1.18) rotate(6deg)", opacity: 1, offset: 0.55 }, { transform: "translateY(4px) scale(.97)", offset: 0.8 }, { transform: "none", opacity: 1 }], { duration: 800, easing: "ease-out", fill: "both" });
+        fra(750, function () { punto(S, 1); });
       } else sotto("Pari: nessun punto");
-      fra(1050, function () { L.forEach(tornano); });
-      return 1350;
+      fra(1750, function () { L.forEach(tornano); });
+      return 2050;
     });
     passi.push(function () {   // la primiera
       titolo("Primiera");
       L.forEach(function (S) { escono(S, S.la.p); });
-      fra(650, function () { L.forEach(function (S) { if (S.la.ok === false) numero(S, "manca un seme", 0, true); else numero(S, S.la.pt, 380); }); });
-      fra(1150, function () { chiPrende(D.pP); });
-      fra(1550, function () { L.forEach(tornano); });
-      return 1850;
+      fra(800, function () { L.forEach(function (S) { if (S.la.ok === false) numero(S, "manca un seme", 0, true); else numero(S, S.la.pt, 600); }); });
+      fra(1550, function () { chiPrende(D.pP); });
+      fra(2450, function () { L.forEach(tornano); });
+      return 2750;
     });
     if (L[0].la.scope || L[1].la.scope) passi.push(function () {   // le scope: le carte di traverso
       titolo("Scope");
@@ -1484,19 +1538,19 @@
         var ids = (S.la.sc || []).slice(-n); while (ids.length < n) ids.unshift(null);
         escono(S, ids.map(function (id) { return [id || "D7"]; }).slice(0, 6), true);
         if (S.la.sc && S.la.sc.length < n) S.fuori.forEach(function (im, k) { if (k < n - S.la.sc.length) { im.removeAttribute("src"); im.style.background = "#b3161d"; } });
-        numero(S, n, 300);
-        fra(700, function () { punto(S, n); });
+        numero(S, n, 450);
+        fra(950, function () { punto(S, n); });
       });
-      fra(1100, function () { L.forEach(tornano); });
-      return 1350;
+      fra(1800, function () { L.forEach(tornano); });
+      return 2100;
     });
     (D.extra || []).forEach(function (x) {   // le regole in più (la Napola)
       if (!x.v[0] && !x.v[1]) return;
       passi.push(function () {
         titolo(x.nome);
-        L.forEach(function (S, i) { numero(S, x.v[i] || 0, 300); if (x.v[i]) fra(600, function () { punto(S, x.v[i]); }); });
-        fra(1000, function () { L.forEach(function (S) { an(S.num, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" }); }); });
-        return 1200;
+        L.forEach(function (S, i) { numero(S, x.v[i] || 0, 450); if (x.v[i]) fra(850, function () { punto(S, x.v[i]); }); });
+        fra(1650, function () { L.forEach(function (S) { an(S.num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); }); });
+        return 1900;
       });
     });
     passi.push(function () {   // i punti della mano volano sul punteggio
@@ -1504,16 +1558,16 @@
       var dest = o.punti ? centro(o.punti) : null;
       L.forEach(function (S) {
         var t = at(el("div", { class: "sc-cm-tot", text: "+" + S.pti }), S.x, y0 - 50); ov.appendChild(t); S.fuori.push(t);
-        an(t, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "scale(1.12)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 300, fill: "both" });
-        if (dest && S.pti) fra(520, function () { var a = centro(t); an(t, [{ transform: "none", opacity: 1 }, { transform: "translate(" + Math.round(dest.x - a.x) + "px," + Math.round(dest.y - a.y) + "px) scale(.35)", opacity: 0.2 }], { duration: 480, easing: "ease-in", fill: "both" }); });
+        an(t, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "scale(1.12)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 380, fill: "both" });
+        if (dest && S.pti) fra(1150, function () { var a = centro(t); an(t, [{ transform: "none", opacity: 1 }, { transform: "translate(" + Math.round(dest.x - a.x) + "px," + Math.round(dest.y - a.y) + "px) scale(.35)", opacity: 0.2 }], { duration: 600, easing: "ease-in", fill: "both" }); });
       });
-      fra(1000, function () {
+      fra(1750, function () {
         if (o.poi) o.poi();
-        if (o.punti) an(o.punti, [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "none" }], { duration: 320 });
+        if (o.punti) an(o.punti, [{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "none" }], { duration: 450 });
       });
-      return 1450;
+      return 2600;
     });
-    // il ritmo: sotto i 10 secondi anche con le regole in più
+    // il ritmo: sotto i 15 secondi anche con le regole in più (7 dic 2026; prima sotto i 10)
     var k = -1;
     function prossimo() {
       k++;
@@ -1522,11 +1576,9 @@
       var d = 1500; try { d = passi[k](); } catch (e) { return chiudi(); }
       coda.push({ at: base + d, fn: prossimo });
     }
-    coda.push({ at: 520, fn: prossimo });
-    var lungo = 520; // (stima: 1450 + 1550 + 1350 + 1850 + scope 1350 + 1200 a regola + 1450)
-    lungo += 1450 + 1550 + 1350 + 1850 + 1450 + (L[0].la.scope || L[1].la.scope ? 1350 : 0);
-    (D.extra || []).forEach(function (x) { if (x.v[0] || x.v[1]) lungo += 1200; });
-    var ritmo = lungo > 9600 ? lungo / 9600 : 1;   // (più passi: un poco più svelti, mai sopra i 10 s)
+    coda.push({ at: 700, fn: prossimo });
+    var lungo = durataConto(L[0].la.scope || L[1].la.scope, (D.extra || []).filter(function (x) { return x.v[0] || x.v[1]; }).length, true);
+    var ritmo = lungo > CONTO_MAX ? lungo / CONTO_MAX : 1;   // (più passi: un poco più svelti, mai sopra i 15 s)
     vel = ritmo;
     var tic = setInterval(function () {
       if (finito) return;
@@ -2346,7 +2398,7 @@
     nuoveTav.forEach(function (cel) {   // la carta messa giù senza prendere: dalla mano (mia) o da chi gioca contro
       if (!cel._cade) return; cel._cade = false;
       var da = vm.turno === vm.io ? centro(m.targa) : centro(m.manoRiga);
-      arrivaDa(cel, da.x, da.y, 360);
+      giocaDa(cel, da.x, da.y);
     });
     // la presa: la carta giocata va sopra quelle che prende, poi tutte nel mazzetto di chi ha preso
     if (chiavePresa !== m.giocK) {
@@ -2612,6 +2664,7 @@
     var T = { presaKey: null, fase: null, round: { scopeDenari: 0, scopeAsso: 0 }, match: { sette: 0, oppA10: false } };
     C.tapMano = function (id) {
       if (C.uscito || C.inviata || !C.vm) return;
+      if (aspettaCarta(function () { C.tapMano(id); })) return;   // (una carta sta ancora arrivando sul tavolo)
       var carta = trova(C.vm.mano, id); if (!carta) return;
       var opts = catture(carta.v, C.vm.tavolo);
       if (opts.length === 0) { C.sel = { carta: null, presa: [] }; cb.onMossa(id, null); return; }   // niente presa: metti giù subito
@@ -2656,7 +2709,7 @@
       if (!vm || vm.turno !== vm.io || vm.fase !== "gioco" || vm.presa) C.sel = { carta: null, presa: [] };
       if (C._pend) { clearTimeout(C._pend); C._pend = null; }
       if (vm && vm.presa) {                              // arriva una presa: mostra l'animazione (durata minima garantita)
-        C._presaFino = Date.now() + 1050;
+        C._presaFino = Date.now() + presaMs(vm.presa);
         C.vm = vm; C.disegna(); return;
       }
       if (vm && C.vm && C.vm.presa && Date.now() < C._presaFino) {   // il "pulisci" è arrivato troppo presto:
@@ -2889,7 +2942,7 @@
       if (mio && !C._mioPrima && !cb.locale) suonoTurno();
       C._mioPrima = mio;
       if (C._pend) { clearTimeout(C._pend); C._pend = null; }
-      if (vm.presa) { C._presaFino = Date.now() + 1050; C.vm = vm; C.disegna(); return; }   // la presa si vede tutta
+      if (vm.presa) { C._presaFino = Date.now() + presaMs(vm.presa); C.vm = vm; C.disegna(); return; }   // la presa si vede tutta
       if (C.vm && C.vm.presa && Date.now() < C._presaFino) {
         C._pend = setTimeout(function () { C._pend = null; C.vm = vm; C.disegna(); }, C._presaFino - Date.now());
         return;
@@ -3284,7 +3337,7 @@
         if (C.uscito || M !== m0 || M.st.fase !== "gioco" || M.st.presa || !botSeat[M.st.turno]) return;
         var s = M.st.turno, mo = mossaBot3(M.st, s, diff); if (!mo) return;
         var ev = M.gioca(s, mo.carta, mo.presa); if (!ev.errore) dopoGiocata(ev);
-      }, Math.max(650 + Math.random() * 400, (C._dealFino || 0) - Date.now() + 250));   // i bot aspettano la fine della distribuzione
+      }, Math.max(pensaBot(), (C._dealFino || 0) - Date.now() + 250));   // i bot aspettano la fine della distribuzione
     }
     S3.m = null; S3.posti = {}; S3.prevMano = 0; S3.prevTav = {};
     nuova(0); aggiorna(); giro();
@@ -3371,7 +3424,7 @@
         botT = null;
         if (chiuso || M !== m0 || M.st.fase !== "gioco" || M.st.presa || !botSeat[M.st.turno]) return;
         var s = M.st.turno, mo = mossaBot3(M.st, s, diff); if (mo) passo(s, mo.carta, mo.presa);
-      }, Math.max(700 + Math.random() * 350, (C._dealFino || 0) - Date.now() + 250));
+      }, Math.max(pensaBot(), (C._dealFino || 0) - Date.now() + 250));
     }
     // tocca a una persona: se non gioca per un minuto (distratta, telefono in tasca) il Bot gioca UNA carta al posto suo
     // (avviso 15 secondi prima); il posto resta suo. Così la partita non resta mai ferma.
@@ -3382,13 +3435,13 @@
       fermaTurno(); turnoK = k;
       var m0 = M, s = M.st.turno, sec = window.__scopaTurno3 || TEMPO_TURNO3;   // (le prove lo accorciano)
       function ancora() { return !chiuso && M === m0 && M.st.fase === "gioco" && M.st.turno === s && turnoK === k && !botSeat[s] && !M.st.presa; }
-      tTurno.push(setTimeout(function () { if (ancora()) { avviso("⏱️ " + M.st.nomi[s] + ", tra 15 secondi gioca il Bot al posto tuo"); bcast(); } }, Math.max(0, sec - 15) * 1000));
+      tTurno.push(setTimeout(function () { if (ancora()) { avviso("⏱️ " + M.st.nomi[s] + ", tra 15 secondi gioca il Bot al posto tuo"); bcast(); } }, Math.max(0, sec - 15) * 1000 + TEMPI.cade));   // (+ la carta che arriva)
       tTurno.push(setTimeout(function () {
         if (!ancora()) return;
         var mo = mossaBot3(M.st, s, "medio"); if (!mo) return;
         avviso("⏱️ " + M.st.nomi[s] + " ci pensava troppo: il Bot ha giocato al posto suo");
         passo(s, mo.carta, mo.presa);
-      }, sec * 1000));
+      }, sec * 1000 + TEMPI.cade));
     }
     function rientra(s) {   // chi era uscito a partita in corso torna al suo posto (al posto del bot)
       var v = via[s]; delete via[s];
@@ -3787,10 +3840,10 @@
     function passo() {
       if (!vivo()) return;
       var r = M.chiudiPresa(); ridisegna();
-      if (r === "resto") setTimeout(passo, 1900); else pronto();
+      if (r === "resto") setTimeout(passo, TEMPI.dopoResto); else pronto();
     }
-    if (ev.presa) setTimeout(passo, ev.scopa ? 1800 : 1200);
-    else if (ev.chiudere) setTimeout(passo, 550);
+    if (ev.presa) setTimeout(passo, ev.scopa ? TEMPI.dopoScopa : TEMPI.dopoPresa);   // (7 dic 2026: prima 1.800 e 1.200)
+    else if (ev.chiudere) setTimeout(passo, TEMPI.cade + 250);
     else pronto();
   }
 
@@ -3840,7 +3893,7 @@
       if (C.uscito || botT || M.st.fase !== "gioco" || M.st.turno !== "B" || M.st.presa) return;
       var m0 = M;
       botT = setTimeout(function () { botT = null; if (!C.uscito && M === m0) mossaBot(); },
-        Math.max(650 + Math.random() * 400, (C._dealFino || 0) - Date.now() + 250));   // dopo la distribuzione
+        Math.max(pensaBot(), (C._dealFino || 0) - Date.now() + 250));   // dopo la distribuzione
     }
     function mossaBot() {
       if (M.st.fase !== "gioco" || M.st.turno !== "B" || M.st.presa || !M.st.mani.B.length) return;
@@ -4171,6 +4224,7 @@
     piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
     sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
+    TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,
     // i punti da raggiungere (anche Scopa 2 vs 2 e Scopone)
     traguardoDa: traguardoDa, testoTraguardo: testoTraguardo, partitaFinita: partitaFinita, sceltaTraguardo: sceltaTraguardo
   };

@@ -24,7 +24,8 @@
   "use strict";
   var ID = "scopone";                                    // (le prove lo cambiano per provarlo nella Sala)
   var TARGET = 11;
-  var CONTO_S = 9;                                       // online: i secondi del conto a passi (tavolo piatto), che l'host aggiunge al riepilogo
+  function T() { return C().TEMPI; }                     // ⏱️ i tempi del tavolo (scopa.js, 7 dic 2026: più calma)
+  var CONTO_S = 16;                                      // online: i secondi del conto a passi (tavolo piatto), che l'host aggiunge al riepilogo (7 dic 2026, più calma: prima 9)
   var PAUSA_MANO = 15;                                   // online: secondi del riepilogo di fine mano
   var TEMPO_TURNO = 60;                                  // online: chi non gioca per tanto, gioca il Bot al posto suo
   // i tre bot (1 e 3 rivali, 2 il tuo compagno) sono i bot fissi uguali in tutti i giochi (SG.bot), scelti dalla bravura
@@ -554,6 +555,7 @@
 
     function tapMano(id) {
       if (finita || st.turno !== 0 || st.fase !== "gioco" || st.presa) return;
+      if (C().aspettaCarta && C().aspettaCarta(function () { tapMano(id); })) return;   // (una carta sta ancora arrivando sul tavolo)
       var carta = trova(st.mani[0], id); if (!carta) return;
       tocco();
       var opts = C().catture(carta.v, st.tavolo);
@@ -591,12 +593,12 @@
           st.presa = null; st.fumo = null;
           if (st.tavolo.length && st.ultimaPresa != null) {
             st.resto = squadra(st.ultimaPresa); render();
-            dopoMs(chiudiMano, 1600);
+            dopoMs(chiudiMano, T().dopoResto);
           } else chiudiMano();
-        }, ev.presa ? (ev.scopa ? 1500 : 1100) : 800);
+        }, ev.presa ? (ev.scopa ? T().dopoScopa : T().dopoPresa) : T().cade + 300);   // (7 dic 2026, più calma: prima 1.500, 1.100 e 800)
         return;
       }
-      if (ev.presa) dopoMs(function () { st.presa = null; st.fumo = null; render(); giro(); }, ev.scopa ? 1500 : 1000);
+      if (ev.presa) dopoMs(function () { st.presa = null; st.fumo = null; render(); giro(); }, ev.scopa ? T().dopoScopa : T().dopoPresa);   // (prima 1.500 e 1.000)
       else giro();
     }
     function chiudiMano() {
@@ -611,7 +613,7 @@
       dopoMs(function () {
         if (st.fase !== "gioco" || st.turno === 0 || st.presa) { render(); return; }
         var m = mossaBot(st, st.turno, diff); gioco(st.turno, m.carta, m.presa);
-      }, Math.max(750 + Math.random() * 400, V.dealFino() - Date.now() + 250));   // i bot aspettano la fine della distribuzione
+      }, Math.max(C().pensaBot(), V.dealFino() - Date.now() + 250));   // i bot aspettano la fine della distribuzione
     }
     function avviaGiro() { if (st.fase === "gioco" && st.turno !== 0) giro(); }
 
@@ -663,6 +665,7 @@
     function manda(id, presa) { Cl.attesa = { g: Cl.st.giocate, fino: Date.now() + 4000 }; Cl.sel = { carta: null, presa: [] }; o.gioca(id, presa); }
     function tapMano(id) {
       if (!puo()) return;
+      if (C().aspettaCarta && C().aspettaCarta(function () { tapMano(id); })) return;   // (una carta sta ancora arrivando sul tavolo)
       var st = Cl.st, carta = trova(st.mani[0], id); if (!carta) return;
       tocco();
       var opts = C().catture(carta.v, st.tavolo);
@@ -683,6 +686,12 @@
     Cl.setVm = function (st) {
       if (Cl.chiuso || !st) return;
       var prima = Cl.st;
+      // (7 dic 2026) la presa si vede tutta: se il tavolo pulito arriva prima della sua fine, lo si mette dopo
+      if (Cl.pend) { clearTimeout(Cl.pend); Cl.pend = null; }
+      if (!st.presa && prima && prima.presa && Date.now() < (Cl.presaFino || 0)) {
+        Cl.pend = setTimeout(function () { Cl.pend = null; Cl.setVm(st); }, Cl.presaFino - Date.now());
+        return;
+      }
       if (st.turno !== 0 || st.fase !== "gioco" || st.guardo || (prima && prima.manoN !== st.manoN)) Cl.sel = { carta: null, presa: [] };
       if (Cl.attesa && (st.giocate !== Cl.attesa.g || st.fase !== "gioco")) Cl.attesa = null;
       // quando arriva il tuo turno, un piccolo suono
@@ -690,7 +699,7 @@
       if (mio && !Cl.mioPrima) suonoNote([[660, 0], [880, 0.09]], 0.12);
       Cl.mioPrima = mio;
       if (st.presa && st.presa.n !== Cl.presaN) {
-        Cl.presaN = st.presa.n; suonoPresa(st.presa.scopa);
+        Cl.presaN = st.presa.n; suonoPresa(st.presa.scopa); Cl.presaFino = Date.now() + C().presaMs(st.presa);
         if (st.presa.scopa && st.presa.chi % 2 === 0 && !st.guardo) vibra(35);   // scopa della mia coppia
       }
       if (!st.presa) Cl.presaN = null;
@@ -700,7 +709,7 @@
       V.disegna(st, Cl.sel);
     };
     Cl.ridisegna = function () { if (Cl.st && !Cl.chiuso) V.disegna(Cl.st, Cl.sel); };
-    Cl.azzera = function () { Cl.st = null; Cl.sel = { carta: null, presa: [] }; Cl.attesa = null; Cl.presaN = null; Cl.mioPrima = false; clearTimeout(Cl.psstT); V.azzera(); };
+    Cl.azzera = function () { Cl.st = null; Cl.sel = { carta: null, presa: [] }; Cl.attesa = null; Cl.presaN = null; Cl.mioPrima = false; clearTimeout(Cl.psstT); clearTimeout(Cl.pend); Cl.pend = null; Cl.presaFino = 0; V.azzera(); };
     return Cl;
   }
 
@@ -893,7 +902,7 @@
       dopo(function () {
         if (H.st !== st) return;
         st.presa = null; st.fumo = null;
-        if (st.tavolo.length && st.ultimaPresa != null) { st.resto = squadra(st.ultimaPresa); bcast(); dopo(function () { if (H.st === st) chiudiMano(); }, 1600); }
+        if (st.tavolo.length && st.ultimaPresa != null) { st.resto = squadra(st.ultimaPresa); bcast(); dopo(function () { if (H.st === st) chiudiMano(); }, T().dopoResto); }
         else chiudiMano();
       }, ms);
     }
@@ -906,8 +915,8 @@
       else if (ev.sette) st.fumo = { s: seat, txt: pesca(FRASI.sette), forte: true };
       else if (ev.somma && H.bot[seat] && Math.random() < 0.5) st.fumo = { s: seat, txt: pesca(FRASI.somma) };
       bcast();
-      if (maniVuote(st)) { chiudiDopo(st, ev.presa ? (ev.scopa ? 1500 : 1100) : 800); return true; }
-      if (ev.presa) { H.attesa = true; dopo(function () { if (H.st !== st) return; H.attesa = false; st.presa = null; st.fumo = null; bcast(); giro(); }, ev.scopa ? 1500 : 1000); }
+      if (maniVuote(st)) { chiudiDopo(st, ev.presa ? (ev.scopa ? T().dopoScopa : T().dopoPresa) : T().cade + 300); return true; }   // (7 dic 2026, più calma)
+      if (ev.presa) { H.attesa = true; dopo(function () { if (H.st !== st) return; H.attesa = false; st.presa = null; st.fumo = null; bcast(); giro(); }, ev.scopa ? T().dopoScopa : T().dopoPresa); }
       else giro();
       return true;
     }
@@ -919,7 +928,7 @@
         dopo(function () {
           if (H.st !== st || st.fase !== "gioco" || st.turno !== s || st.giocate !== g || H.attesa || !H.bot[s]) return;
           var m = mossaBot(st, s, diff()); if (m) passo(s, m.carta, m.presa);
-        }, Math.max(750 + Math.random() * 400, Cl.V.dealFino() - Date.now() + 250, respiroFino - Date.now()));   // i bot aspettano la fine della distribuzione (e il respiro dopo una ripresa)
+        }, Math.max(C().pensaBot(), Cl.V.dealFino() - Date.now() + 250, respiroFino - Date.now()));   // i bot aspettano la fine della distribuzione (e il respiro dopo una ripresa)
         return;
       }
       // tocca a un amico: se non gioca per tanto (distratto, telefono in tasca) gioca il Bot al posto suo, una carta
@@ -928,14 +937,14 @@
       dopo(function () {
         if (H.st !== st || st.fase !== "gioco" || st.turno !== s || st.giocate !== g || H.bot[s]) return;
         avviso("⏱️ " + st.nomi[s] + ", tra 15 secondi gioca il Bot al posto tuo"); bcast();
-      }, (TEMPO_TURNO - 15) * 1000);
+      }, (TEMPO_TURNO - 15) * 1000 + T().cade);   // (+ la carta che arriva: il tempo del turno non lo mangia)
       dopo(function () {
         if (H.st !== st || st.fase !== "gioco" || st.turno !== s || st.giocate !== g || H.bot[s]) return;
         if (H.attesa) return;
         var m = mossaBot(st, s, "medio"); if (!m) return;
         avviso("⏱️ " + st.nomi[s] + " ci pensava troppo: il Bot ha giocato al posto suo");
         passo(s, m.carta, m.presa);
-      }, TEMPO_TURNO * 1000);
+      }, TEMPO_TURNO * 1000 + T().cade);
     }
     function chiudiMano() {
       var st = H.st; if (!st) return;
@@ -1802,7 +1811,7 @@
       });
       for (var id in mont.tav) if (!presente[id]) { var ev = mont.tav[id]; if (ev.parentNode) ev.parentNode.removeChild(ev); delete mont.tav[id]; }
       if (mont.vuoto.hidden !== carteTav.length > 0) mont.vuoto.hidden = carteTav.length > 0;
-      if (cade) { var da = daDove(st.messaDa || 0); K.arrivaDa(cade, da.x, da.y, 360); }
+      if (cade) { var da = daDove(st.messaDa || 0); K.giocaDa(cade, da.x, da.y); }
       // aiuto alla presa: verdi le carte che puoi prendere, spente quelle che non stanno con quelle già toccate
       var cartaSel = (mioTurno && sel.carta) ? trova(st.mani[0], sel.carta) : null;
       var opts = cartaSel ? C().catture(cartaSel.v, st.tavolo) : [];
@@ -1839,7 +1848,7 @@
         mont.restoVisto = true;
         var resti = Object.keys(mont.tav).map(function (id) { var e = mont.tav[id]; e.classList.remove("cap", "presel", "sp-no"); return e; });
         var muR = st.resto === "noi" ? mont.noiMu : mont.loroMu;
-        setTimeout(function () { if (document.body.contains(muR)) K.animaPresaPiatta(null, resti, null, muR); }, 500);
+        setTimeout(function () { if (document.body.contains(muR)) K.animaPresaPiatta(null, resti, null, muR); }, 80);   // (si accendono, poi volano: TEMPI.resto)
       }
 
       // ---- la scritta d'aiuto sopra la mano (la scopa ha il suo momento: K.momentoScopa) ----
