@@ -45,6 +45,30 @@ module.exports = {
       { t: "Online o sullo stesso telefono", p: ["Si gioca da 1 a 10. Online ognuno ha il suo telefono: a ogni piatto un capitano a turno scrive la risposta e la discussione resta a voce. Sullo stesso telefono lo mettete in mezzo al tavolo e rispondete insieme.", "È gratis, senza pubblicità, e vi fa venire fame."] }
     ]
   },
+  quiz: {
+    titolo: "Quiz online con amici: rispondete tutti insieme",
+    descr: "Il Quiz online con gli amici, gratis dal telefono: votate la categoria, rispondete tutti insieme e mandate i poteri agli altri. Da 2 a 10 giocatori.",
+    h1: "Il Quiz: rispondete tutti insieme, ma chi sbaglia perde punti",
+    intro: "Più di 3.600 domande in 29 categorie, dal calcio ai cartoni animati, e tutti rispondono nello stesso momento, ognuno dal suo telefono. Più sei veloce, più punti prendi; ma se sbagli, li perdi.",
+    sezioni: [
+      { t: "Come si gioca", p: ["Prima di ogni giro escono 3 categorie e tutti votano dal telefono: si gioca la più votata. Poi arrivano 3 domande di quella categoria, dalla più facile alla più difficile."], li: ["Ogni domanda ha 4 risposte e si tocca una volta sola.", "La facile vale 400 punti, la media 500, la difficile 600.", "Per i primi secondi la domanda vale tutti i suoi punti, poi il valore scende.", "Giusta prendi il valore di quel momento, sbagliata lo perdi: meglio non tirare a caso.", "Alla fine vince chi ha più punti."] },
+      { t: "I poteri", p: ["Ognuno ha in mano qualche potere da mandare agli amici prima di una domanda: la melma da strofinare via, le bombe che camminano sopra le risposte, il ghiaccio da rompere, la giostra che fa girare le risposte, il tarlo che morde le lettere e la fretta che fa scendere i punti prima del solito. Toccano solo le risposte: la domanda si legge sempre bene."] },
+      { t: "Solo online, da 2 a 10", p: ["Ognuno gioca dal suo telefono: chi apre la partita manda il codice o il link su WhatsApp e gli amici entrano. Si sceglie quanto dura, 4, 5 o 7 categorie. Chi arriva tardi entra dalla categoria dopo, e chi vuole può anche solo guardare."] },
+      { t: "Perché piace", p: ["Si risponde tutti insieme, quindi nessuno aspetta il suo turno; e con i poteri anche chi sa poco può mettere in difficoltà il più bravo. Gratis, senza pubblicità, perfetto per le serate tra amici."] }
+    ]
+  },
+  stima: {
+    titolo: "Indovina il numero: il gioco delle stime online",
+    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate su quella migliore e scoprite il numero vero. Da 2 a 10 giocatori.",
+    h1: "Indovina il Numero: chi ci va più vicino?",
+    intro: "Quanti gradini ha il Torrazzo di Cremona? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
+    sezioni: [
+      { t: "Come si gioca", p: ["A ogni domanda tutti scrivono un numero di nascosto. Poi le stime si mettono in fila, dalla più alta alla più bassa, e ognuno punta 2 fiche su quelle che pensa siano più vicine al vero, anche sulla sua."], li: ["Le stime in mezzo pagano 2 volte, quelle verso i capi 3 e 4 volte.", "Poi il numero vero sale piano tra le stime e si ferma.", "La stima più vicina prende 300 punti; chi ci va entro l'1% fa centro e ne prende altri 200.", "Ogni fiche sulla stima più vicina vale 100 punti, moltiplicati per quanto paga.", "L'ultima domanda vale doppio."] },
+      { t: "Le domande su di voi", p: ["Ogni tanto la domanda è sul gruppo: «Che percentuale di noi…?». Ognuno scrive una percentuale e vince chi va più vicino alla media di tutti. Chi apre la partita può spegnerle. Dopo ogni numero vero c'è una curiosità da leggere: «Lo sapevi?»."] },
+      { t: "Online o passandosi il telefono", p: ["Si gioca da 2 a 10. Online ognuno usa il suo telefono: chi apre la partita manda il codice o il link su WhatsApp. Se siete insieme potete anche passarvi un telefono solo, e ognuno scrive il suo numero di nascosto. Partite da 5, 7 o 10 domande, su più di 300 numeri veri controllati."] },
+      { t: "Perché piace", p: ["Non serve sapere la risposta: basta ragionarci e puntare bene. Anche chi sbaglia la sua stima può vincere puntando su quella giusta di un amico. Gratis e senza pubblicità."] }
+    ]
+  },
   muro: {
     titolo: "Il Muro online: quiz a squadre con gli amici",
     descr: "Gioca al Muro online con gli amici, gratis dal telefono: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.",

@@ -1,14 +1,14 @@
 // PROVE di «Indovina il Numero» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
 //   (la cartella del progetto servita da un server statico sulla porta 8991, poi)
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3,stima-b4
-// stima-b1 online: la tessera la vede solo IL PAPPONE (nascosto); saletta, «Comincia», partita intera in 3 domande (una sul
+// stima-b1 online: la tessera la vede anche un amico qualunque (visibile a tutti dal 6 dic 2026); saletta, «Comincia», partita intera in 3 domande (una sul
 //          gruppo): la stima segreta (mai nella foto), le stime in fila con le quote, le fiche, il numero vero, i punti giusti
 //          (+300 al più vicino, 🎯 Centro, fiche × quota, ultima doppia); Dina guarda col link (niente scala, targhetta del
 //          core); Ugo arriva a metà ed entra alla domanda dopo con 0 punti; classifica, tasti di fine, nuova partita.
 // stima-b2 online: l'host ricarica mentre si stima (la stima già data resta, nessuno torna in saletta), poi si spegne: un
 //          amico porta avanti la partita fino alla classifica.
 // stima-b3 sullo stesso telefono: in 3 passandosi il telefono, dalla tessera alla classifica del core.
-// stima-b4 i trofei del gioco nascosto: chi non vede il gioco non li vede, nemmeno nei totali per livello; IL PAPPONE sì.
+// stima-b4 i trofei (dal 6 dic 2026 il gioco è visibile a tutti): un amico qualunque li vede e li conta nei totali come IL PAPPONE.
 // stima-b5 la caccia ai difetti (vedi sotto); stima-b6 la colonna (5 dic 2026): la scala di ogni domanda, le tacche, la vibrazione
 //          col suo limite, il suono, la precisione e ‹ ›, la rivelazione; e su tutte le 303 domande il massimo e dove cade la risposta.
 // (6 dic 2026, si gioca da 2) stima-b7 online in 2: la domanda su di noi diventa una vera, le due stime uguali (niente fiche),
@@ -129,7 +129,7 @@
   COPIONE.aggiungi(ID + "-b1", { nome: NOME + ": online in 3, Dina guarda, Ugo arriva a metà, conti, fine e nuova partita", fai: async function () {
     var U = await W.apriTel("Ugo", { x: 740 });
     if (!await W.aspetta(function () { return U.document.querySelectorAll(".tessera").length > 5; }, 8000)) no("la home di Ugo non ha le tessere");
-    if (tessera(U)) no("Ugo vede la tessera di «" + NOME + "»: il gioco deve nascere nascosto");
+    if (!tessera(U)) no("Ugo non vede la tessera di «" + NOME + "»: dal 6 dic 2026 è visibile a tutti");
     var amici = ["Giulia", "Luca"], Z = await X.stanza(amici), C = Z.C, P = Z.P;
     await X.comincia(C, P);
     var tutti = ["Paky"].concat(amici);
@@ -255,18 +255,24 @@
 
   // stima-b4 (4 dic 2026 sera): i trofei di un gioco nascosto non si vedono a chi non vede il gioco, nemmeno nei totali per livello
   // in cima alla pagina dei trofei; IL PAPPONE (Paky) li vede.
-  COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": i trofei nascosti non contano nei totali di chi non vede il gioco", fai: async function () {
-    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(/\/\s*([\d.]+)/) || [])[1] || "").replace(/\./g, "") : NaN; }
+  COPIONE.aggiungi(ID + "-b4", { nome: NOME + ": i trofei visibili a tutti e contati nei totali (dal 6 dic 2026 il gioco non è più nascosto)", fai: async function () {
+    function tot(w) { var c = w.document.querySelector(".tl-bronzo"); return c ? +((c.textContent.match(//s*([d.]+)/) || [])[1] || "").replace(/./g, "") : NaN; }
     var U = await W.apriTel("Ugo", { x: 740 }), P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
     await W.aspetta(function () { return U.SGCuore && U.SGCuore.schermataSfide && P.SGCuore && P.SGCuore.schermataSfide; }, 8000);
     U.SGCuore.schermataSfide(); P.SGCuore.schermataSfide(); await W.dorme(500);
     var tu = tot(U), tp = tot(P), sU = U.SGCuore.trofeiDi(ID).length;
     if (!(tu > 0) || !(tp > 0)) no("non trovo i totali del bronzo (Ugo " + tu + ", Paky " + tp + ")");
-    if (/Indovina il Numero/.test(U.document.body.textContent)) no("Ugo vede «" + NOME + "» nella pagina dei trofei");
-    if (!/Indovina il Numero/.test(P.document.body.textContent)) no("Paky (IL PAPPONE) non vede «" + NOME + "» nella pagina dei trofei (vede: " + [].map.call(P.document.querySelectorAll(".sg-nome"), function (e) { return e.textContent; }).join(", ") + " · giochi " + P.SGCuore.giochi.map(function (g) { return g.id; }).join(",") + ")");
-    if (tp - tu < 4) no("il bronzo di Ugo (" + tu + ") conta ancora i trofei nascosti (Paky " + tp + ")");
+    if (!/Indovina il Numero/.test(U.document.body.textContent)) no("Ugo non vede «" + NOME + "» nella pagina dei trofei");
+    if (!/Indovina il Numero/.test(P.document.body.textContent)) no("Paky (IL PAPPONE) non vede «" + NOME + "» nella pagina dei trofei");
+    if (!(sU >= 4)) no("Ugo ha solo " + sU + " trofei di «" + NOME + "»");
+    // (la differenza tra i due bronzi = solo i giochi che vede IL PAPPONE e Ugo no: i nascosti, mai più questo)
+    var gu = U.SGCuore.giochi.map(function (g) { return g.id; }), soloP = P.SGCuore.giochi.map(function (g) { return g.id; }).filter(function (id) { return gu.indexOf(id) < 0; });
+    if (gu.indexOf(ID) < 0) no("«" + NOME + "» non è tra i giochi di Ugo (Sala, torneo, voto, trofei)");
+    if (soloP.indexOf(ID) >= 0) no("«" + NOME + "» lo vede solo IL PAPPONE");
+    var att = soloP.reduce(function (n, id) { return n + P.SGCuore.trofeiDi(id).filter(function (t) { return t.livello === "bronzo"; }).length; }, 0);
+    if (tp - tu !== att) no("il bronzo di Ugo (" + tu + ") e quello di Paky (" + tp + "): la differenza doveva essere " + att + " (i bronzi dei giochi nascosti: " + soloP.join(",") + ")");
     errori();
-    return "bronzo: Ugo " + tu + ", Paky " + tp + " · i " + sU + " trofei di «" + NOME + "» solo per IL PAPPONE";
+    return "bronzo: Ugo " + tu + ", Paky " + tp + " · i " + sU + " trofei di «" + NOME + "» li vedono tutti";
   } });
 
   // stima-b5 (5 dic 2026, la caccia ai difetti): online in 3 (IL PAPPONE, Giulia, Luca), Dina guarda col link, Ugo arriva a metà;

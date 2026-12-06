@@ -1148,7 +1148,7 @@
   //   «Scegliamo insieme», né nelle pagine dei trofei. Il codice NON è cancellato: per riaccenderlo basta togliere il suo nome da qui.
   //   Chi apre un link vecchio di una sua stanza, o segue la Sala di qualcuno che lo fa partire, ci entra lo stesso (giocoDa li trova tutti).
   //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
-  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, biliardo: 1, tombola: 1, stima: 1, quiz: 1 };   // 🎱 biliardo: nascosto finché IL PAPPONE non lo approva (4 dic 2026)   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // stima: nato nascosto (crea-gioco.js, 4 dic 2026)   // quiz: nato nascosto (crea-gioco.js, 4 dic 2026)
+  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, biliardo: 1, tombola: 1 };   // 🎱 biliardo: nascosto finché IL PAPPONE non lo approva (4 dic 2026)   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // (Il Quiz e Indovina il Numero, nati nascosti il 4 dic 2026, visibili a tutti dal 6 dic 2026: il proprietario tramite il Cervello)
   var NASCOSTI_AL_PROPRIETARIO = false;
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {

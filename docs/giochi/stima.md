@@ -1,6 +1,6 @@
 # 🎯 Indovina il Numero (id `stima`)
 
-🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori (da 2 dal 6 dic 2026, vedi in fondo), categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE).
+🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 3-10 giocatori (da 2 dal 6 dic 2026, vedi in fondo), categoria «parole», online e sullo stesso telefono, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE). **Visibile a tutti dal 6 dic 2026** (novità v537).
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dell'originale, foto, copertina) sta in `D:/SG-stima-prove/LEGGIMI.md`.
 
 - Il gioco: `js/games/stima.js`. Le domande: `data/stima-domande.js` (vere, con le due fonti nel commento sotto ognuna) e `data/stima-gruppo.js`,
@@ -149,3 +149,6 @@ Accesa per tutti: `GRAFICA = "B"` in js/games/stima.js ("oggi" = com'era; per le
   `.fitta`); il nome si rimpicciolisce, le fiche si accavallano, mai la seconda riga. Prima le righe si coprivano e i nomi sparivano.
 - **I nomi in alto** si rifanno anche quando cambiano le colonne o la larghezza (prima solo quando cambiavano i nomi: chi arrivava a
   partita in corso lasciava «IL PAPPO…»), e scendono fino a 0,44rem prima di tagliarsi.
+
+## 👀 Visibile a tutti (6 dic 2026, novità v537, il proprietario tramite il Cervello)
+- Fuori da `GIOCHI_NASCOSTI` (js/core.js) insieme al Quiz; pagina per Google revelhouse.it/giochi/indovina-il-numero/ (testo in `.agents/skills/pagine-google/testi-quiz.js`). Prove: stima-b1 vuole la tessera anche per chi non è IL PAPPONE; stima-b4 riscritta (i trofei si vedono a tutti); qv1 e qv2 in `prova-nel-browser/visibili/prove.js` (tessera, «Come giocate?», Sala, «Chi gioca?», «Scegliamo insieme», trofei).

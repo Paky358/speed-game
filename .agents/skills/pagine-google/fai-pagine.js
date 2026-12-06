@@ -37,7 +37,7 @@ var PAGINE = [
   ["astafanta", "mini-asta"], ["pecoranera", "tutti-d-accordo"], ["impostore", "infiltrato"], ["timeline", "linea-del-tempo"],
   ["ordine", "parole-in-codice"], ["scarabocchio", "disegna-e-indovina"], ["lunghezza", "stessa-lunghezza-d-onda"], ["balla", "balla-colossale"],
   ["memata", "memata"], ["sipero", "una-vita-perfetta"], ["chidinoi", "chi-di-noi"], ["nomicose", "nomi-cose-citta"], ["unaparola", "una-parola-sola"],
-  ["patata", "patata-bollente"], ["dadoveviene", "indovina-il-paese"], ["muro", "il-muro"], ["prezzo", "prezzo"], ["ruota", "ruota"],
+  ["patata", "patata-bollente"], ["dadoveviene", "indovina-il-paese"], ["quiz", "quiz"], ["stima", "indovina-il-numero"], ["muro", "il-muro"], ["prezzo", "prezzo"], ["ruota", "ruota"],
   ["asta", "asta"], ["scalinata", "scalinata"], ["horto", "al-galoppo"], ["pallamatta", "palla-matta"], ["calciobiliardo", "calcio-a-dischi"],
   ["scopa", "scopa"], ["scopa2v2", "scopa-a-coppie"], ["scopone", "scopone"], ["blackjack", "blackjack"], ["poker", "poker"],
   ["tris", "tris"], ["trisgigante", "tris-gigante"], ["drop4", "quattro-in-fila"], ["hockey", "air-hockey"]
