@@ -1580,6 +1580,8 @@
   }
   function schermataSala(g, opts) {
     var torn = !!(opts && opts.torneo);
+    // 🧩 (6 dic 2026, PROPOSTA) «Prepariamo la partita»: chi gioca sta nella stessa schermata delle regole (js/cuore/prepara.js)
+    if (!torn && g && cuore.prepara && cuore.prepara.on()) return schermataPreGioco(g, opts && opts.modo ? { modo: opts.modo } : null);
     var min = g ? minDi(g, opts && opts.modo) : 2;
     var max = g ? (g.giocatoriMax || 10) : 10;
     // (un modo "diretto" parte appena si tocca Avanti: servono già tutti quelli che servono)
@@ -1649,9 +1651,10 @@
     if (cuore.aspettaGioco(g, function () { schermataPreGioco(g, opts); }, { indietro: function () { if (torn) cuore.schermataTorneoHub(); else if (inSala) cuore.salaScegliGioco(); else if (modiDi(g).length > 1) schermataModo(g); else tornaHome(); } })) return;
     var modo = inSala ? "online" : (opts && opts.modo) || null, M = modo ? modoDi(g, modo) : null, online = modo === "online";
     var conAmici = !torn && !inSala && (!modo || (M && M.amici));   // la lista di chi gioca serve solo se si gioca sullo stesso telefono
+    var PP = cuore.prepara && cuore.prepara.on() ? cuore.prepara : null;   // 🧩 (6 dic 2026, PROPOSTA) «Prepariamo la partita»
     var s = schermata({ icona: g.icona, titolo: g.nome,
       sotto: torn ? ("Serata a punti · " + cuore.nomeDifficolta(cuore.pesoGioco(g))) : (inSala ? "Sala · impostazioni" : (M ? M.icona + " " + M.nome + " · impostazioni" : "Impostazioni della partita")),
-      indietro: function () { if (torn) cuore.schermataTorneoHub(); else if (inSala) cuore.salaScegliGioco(); else if (conAmici) schermataSala(g, modo ? { modo: modo } : null); else if (modiDi(g).length > 1) schermataModo(g); else tornaHome(); } });
+      indietro: function () { if (torn) cuore.schermataTorneoHub(); else if (inSala) cuore.salaScegliGioco(); else if (conAmici && !PP) schermataSala(g, modo ? { modo: modo } : null); else if (modiDi(g).length > 1) schermataModo(g); else tornaHome(); } });
     s.classList.add("prima-fissa");   // "Comincia" sempre a vista: se le scelte sono tante scorre solo il centro
     s.classList.add("piede-fila");   // (21 nov 2026: «Come si gioca» accanto a «Comincia», non sopra: più posto alle scelte)
     if (!conAmici && !torn && !inSala) {
@@ -1659,6 +1662,20 @@
     } else if (inSala) {
       s._contenuto.appendChild(el("div", { class: "sala-sommario" }, [
         el("span", { class: "chi", text: "👥 Sala · " + (cuore.sala ? cuore.sala.membri.length : 1) + " in gioco" }) ]));
+    } else if (PP && conAmici) {
+      // 🧩 chi gioca: gettoni in fila col «+», fermi in alto (scorrono solo le regole)
+      if (!gruppo.length) { var io9 = profiloAttivo(); gruppo.push({ nome: (io9 && io9.nome) || "", emoji: (io9 && io9.emoji) || "🙂" }); }
+      var nPrima = gruppo.length, giocatoriNelleRegole = /giocatori/.test(String(g.impostazioni || ""));
+      s.insertBefore(PP.gente(s, gruppo, minDi(g, modo), g.giocatoriMax || 10, function (n) {
+        if (s._comincia) { if (n < minDi(g, modo)) s._comincia.disabled = true; else s._comincia.removeAttribute("disabled"); }
+        // (i giochi che guardano quanti siete nelle regole, es. L'Infiltrato: le regole si rifanno. Nella versione vera: una chiamata del gioco)
+        if (n !== nPrima && giocatoriNelleRegole && box && typeof g.impostazioni === "function") {
+          nPrima = n; var nb = el("div", { class: "sg-dal-gioco" }); impostazioni = {};
+          g.impostazioni(nb, impostazioni, { el: el, torneo: torn, sala: inSala, modo: modo, giocatori: nomiGruppo() });
+          if (modo) impostazioni.modo = modo;
+          if (box.parentNode) box.parentNode.replaceChild(nb, box); box = nb; PP.regole(box);
+        }
+      }), s._contenuto);
     } else {
       s._contenuto.appendChild(el(torn ? "div" : "button", { class: "sala-sommario",
         onclick: torn ? null : function () { schermataSala(g, modo ? { modo: modo } : null); } }, [
@@ -1682,6 +1699,7 @@
       if (modo) impostazioni.modo = modo;   // il modo l'avete scelto prima: qui non si cambia
       s._contenuto.appendChild(box);
     }
+    if (PP && box) PP.regole(box);
     if (inSala) s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "In una sala si gioca sempre online: appena cominci, gli altri entrano da soli." }));
     s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "Come si gioca",
       onclick: function () { schermataRegole(g, function () { mostra(s); }); } }));   // (ripasso X1: al ritorno la STESSA schermata, con le scelte fatte; prima si rifaceva da capo e le scelte si azzeravano)
@@ -1691,11 +1709,12 @@
       // online: le stesse impostazioni restano a portata dell'host nella saletta (tasto "⚙️ Regole")
       if (!conAmici && !torn) { var io = profiloAttivo(), soloIo = [(io && io.nome) || nomiGruppo()[0] || "Giocatore 1"]; ultimaPartita = { gioco: g, impostazioni: impostazioni, box: box, modo: modo }; return avviaPartita(g, soloIo, impostazioni, online ? Object.assign({}, opts, { regole: box }) : opts); }   // online o contro il computer: ci sei solo tu (gli altri entrano dal link o sono bot)
       // online: l'host apre la stanza da solo, gli altri entrano via rete → niente vincolo di minimo qui
-      if (!(impostazioni && impostazioni.modo === "online") && gruppo.length < minDi(g, modo)) return schermataSala(g, opts);
+      if (!(impostazioni && impostazioni.modo === "online") && gruppo.length < minDi(g, modo)) return PP && conAmici ? null : schermataSala(g, opts);
       ultimaPartita = { gioco: g, impostazioni: impostazioni, box: box, modo: modo };
       avviaPartita(g, nomiGruppo(), impostazioni, opts);
     }
-    s._piede.appendChild(el("button", { class: "btn btn-primario", text: inSala ? "Comincia per tutti ▶" : (online ? "🔗 Apri la stanza ▶" : "Comincia ▶"), onclick: comincia }));
+    s._piede.appendChild(s._comincia = el("button", { class: "btn btn-primario", text: inSala ? "Comincia per tutti ▶" : (online ? "🔗 Apri la stanza ▶" : "Comincia ▶"), onclick: comincia }));
+    if (PP) { PP.testata(s, g, conAmici ? "Prepariamo la partita" : (inSala ? "Regole della Sala" : "Regole")); if (conAmici && gruppo.length < minDi(g, modo)) s._comincia.disabled = true; }
     // modi[].diretto: quel modo non ha niente da scegliere qui (es. Palla Matta "Da solo": il livello si sceglie dopo) → si parte subito
     if (M && M.diretto && !torn && !inSala && !online) return comincia();
     mostra(s);
@@ -2891,7 +2910,7 @@
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
-  cuore.GETTONI = GETTONI;
+  cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco;
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
   cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;

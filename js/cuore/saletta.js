@@ -226,6 +226,13 @@
     // (7 nov 2026: «📖 Come si gioca» non sta più qui: c'è il tasto ⓘ accanto a Regole, vedi foglioInfo)
     // la Sala nel torneo a eliminazione: in fondo la Compagnia (spenta: "Si fa tra una partita e l'altra")
     if (U.gid === "__sala" && U.host && cuore.sala && cuore.sala.elim) { var rc = cuore.rigaCompSala(function () { chiudi(); }); if (rc) corpo.appendChild(rc); }
+    // 🧩 (6 dic 2026, PROPOSTA) a tutto schermo, con la testata di «Prepariamo la partita» e le regole nei riquadri di vetro
+    var gPP = U.gid !== "__sala" && cuore.prepara && cuore.prepara.on() ? giocoDa(U.gid) : null;
+    if (gPP) {
+      if (conGioco) cuore.prepara.regole(R.box);
+      [].forEach.call(corpo.querySelectorAll(".sl-viva-opz"), function (x) { x.classList.add("pp-riq"); corpo.appendChild(x); });   // (la scelta della saletta in fondo: prima le regole del gioco)
+      velo = cuore.prepara.finestra({ g: gPP, passo: "Regole", corpo: [corpo], chiudi: function () { chiudi(); } });
+    } else
     velo = el("div", { class: "sl-velo", onclick: function (e) { if (e.target === velo) chiudi(); } }, [
       el("div", { class: "sl-foglio" }, [
         el("div", { class: "sl-foglio-testa" }, [ el("b", { text: conGioco ? (U.gid === "__sala" && cuore.sala && cuore.sala.elim ? "⚙️ Regole del torneo" : "⚙️ Regole della partita") : "⚙️ La saletta" }), el("button", { class: "sl-foglio-x", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
@@ -283,6 +290,8 @@
         chiediConferma((U2 && U2.o && U2.o.confermaEsci) || o.confermaEsci || "Chiudere la stanza per tutti?", null, "Chiudi", function () { if (document.body.contains(s)) esci(); });
       } });
     s.classList.add("saletta-schermo");
+    // 🧩 (6 dic 2026, PROPOSTA) la testata uguale a «Prepariamo la partita»: il passo è «Sala QWMV» (il codice), vedi aggiornaSaletta
+    if (g.id !== "__sala" && cuore.prepara && cuore.prepara.on()) s._pp = cuore.prepara.testata(s, g, "…");
     // il primo tocco nella saletta accende i suoni (i telefoni li tengono spenti finché non si tocca): "pling", musichetta…
     ["pointerup", "touchend", "click"].forEach(function (ev) { s.addEventListener(ev, function () { audioCtx(); }, true); });   // (iPhone: serve un tocco vero)
     var U2 = { gid: g.id, nomeG: g.nome, chiaveG: g.chiave || null, gObj: g, host: !!o.host, s: s, figure: {}, o: o, rete: o._rete || null };
@@ -428,6 +437,7 @@
       var pronto = !!codSt && codSt !== "…", inSala = !!(o.sala && o.sala.codice);
       var codMostra = inSala ? String(o.sala.codice).toUpperCase() : (pronto ? codSt : "…");
       if (U.cod.textContent !== codMostra) U.cod.textContent = codMostra;
+      if (U.s && U.s._pp) U.s._pp.passo(codMostra === "…" ? "Apro la stanza…" : ((inSala || cuore.salaSempre()) ? "Sala " : "Stanza ") + codMostra);
       // il codice di una Compagnia ha 6 lettere: più piccolo, per stare in una riga con "📤 Invita"
       var sei = codMostra.length === 6;
       var et = sei && (inSala || U.gid === "__sala") ? "📌 Compagnia" : (inSala || (U.gid === "__sala" && cuore.salaSempre()) ? "Sala" : "Codice");
