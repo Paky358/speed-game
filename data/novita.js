@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 533,
+    data: "6 dicembre 2026",
+    titolo: "Copertine nuove e Quattro in Fila lampone e azzurro",
+    descrizione: [
+      "🖼️ Copertine nuove in prima pagina per Quattro in Fila, La Patata Bollente, Air Hockey, Palla Matta, La Scalinata, Al Galoppo!, Una parola sola, Chi di Noi?, Scopa a coppie e La Balla Colossale.",
+      "💬 Dove il nome non basta, la copertina spiega il gioco: i numeri della Scalinata, gli indizi uguali che si sbriciolano in Una parola sola, la domanda di Chi di Noi?.",
+      "🔴🔵 Quattro in Fila: le pedine adesso sono lampone e azzurre, sulla griglia viola."
+    ]
+  },
+  {
     v: 532,
     data: "6 dicembre 2026",
     titolo: "Scopa, Scopa a coppie e Scopone: i tempi giusti",
