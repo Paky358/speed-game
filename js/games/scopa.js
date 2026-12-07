@@ -657,7 +657,14 @@
   // larghezza carta perché maxN carte stiano SEMPRE su una riga (tavolo/mano a dimensione fissa,
   // non cambia col numero di carte): si "vede da più lontano" sugli schermi stretti.
   // 🖥️ (7 dic 2026) sul computer la colonna è più larga di 600: i tetti delle carte crescono con lei (sul telefono kPc() = 1, niente cambia)
-  function kPc() { var c = window.SG && SG.colonna ? SG.colonna() : 600; return c > 600 ? c / 600 : 1; }
+  // (col tavolo largo la colonna è larga quanto lo schermo: i tetti seguono l'altezza, come la colonna stretta del computer)
+  function kPc() { var c = window.SG && SG.colonna ? SG.colonna() : 600; if (c > 600) c = Math.min(c, Math.round((window.innerHeight || 768) * 0.78)); return c > 600 ? c / 600 : 1; }
+  // 🖥️ IL TAVOLO LARGO SUL COMPUTER (7 dic 2026, «💻 Tutti i giochi belli sul computer»): sul computer il panno prende tutta la larghezza
+  // dello schermo (Scopa, Scopa 2 vs 2, Scopone) e le carte in tavola stanno fino a 8 per fila. L'interruttore: true = acceso per tutti
+  // sul computer (il telefono non cambia comunque), false = com'era. Per le foto e le prove window.__pcLargo = true prima del gioco
+  var PC_LARGO = false;
+  function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
+  function pcLargo() { return pcLargoAcceso() && !!(window.SG && SG.computer && SG.computer()); }
   function larghezza(maxN, gap, cap, availW) {
     var A = (availW != null ? availW : Math.min(window.innerWidth || 375, (window.SG && SG.colonna ? SG.colonna() : 600)) - 46);
     return Math.max(26, Math.min(Math.round((cap || 70) * (availW != null ? 1 : kPc())), Math.floor((A - (maxN - 1) * gap) / maxN)));
@@ -735,6 +742,8 @@
     var st = document.createElement("style");
     st.id = "sg-scopa-css";
     st.textContent = [
+      // 🖥️ il tavolo largo sul computer (vedi PC_LARGO): la colonna larga quanto lo schermo mentre si gioca (non nelle schermate del core)
+      pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata:is(.g-scopa,.g-scopa2v2,.g-scopone) .sc-pf){max-width:var(--col-largo,1320px)}}" : "",
       ".sc-carta{position:relative;display:inline-block;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.45);line-height:0}",
       ".sc-carta img{display:block;border-radius:8px;-webkit-user-drag:none;user-select:none}",
       ".sc-carta.sel{outline:3px solid #ffd43b;outline-offset:2px;transform:translateY(-10px)}",
@@ -1106,8 +1115,8 @@
     var fondo2 = riga1 + hT / 2 + 8 + hT;     // dove finisce la seconda fila: mai sulla riga del mazzo
     if (fondo2 > lineaY - 6) riga1 -= Math.round(fondo2 - (lineaY - 6));
     riga1 = Math.max(riga1, 64 + hT / 2 + 40);
-    var tavSu = 116;                          // dove comincia il tavolo: sotto chi sta di fronte, con un po' d'aria sotto il suo nome (le carte in tavola stanno al centro fra qui e la riga del mazzo)
-    return { W: W, H: H, wT: wT, hT: hT, wH: wH, hH: hH, gap: gap, K: K, latoW: latoW, manoTop: manoTop, lineaY: lineaY, riga1: riga1, due: due, fila2: fila2, spondaY: spondaY, tavSu: tavSu };
+    var tavSu = 116, largo = pcLargo() && W > H * 1.25;                          // dove comincia il tavolo: sotto chi sta di fronte, con un po' d'aria sotto il suo nome (le carte in tavola stanno al centro fra qui e la riga del mazzo)
+    return { fila: largo ? Math.max(TAV_FILA, Math.min(8, K)) : TAV_FILA, W: W, H: H, wT: wT, hT: hT, wH: wH, hH: hH, gap: gap, K: K, latoW: latoW, manoTop: manoTop, lineaY: lineaY, riga1: riga1, due: due, fila2: fila2, spondaY: spondaY, tavSu: tavSu };
   }
   // 🪵 la sponda di noce in basso, dove sta la mia mano (come il Biliardo: il legno di Gemini, il filo d'ottone, i rombi di
   // madreperla). Le carte in mano ci si appoggiano sopra a metà; ai lati e in alto niente sponda: la tavola resta alle carte
@@ -1124,6 +1133,7 @@
   // stato = { idCarta: numero d'arrivo } (il gioco lo conserva). Restituisce la misura delle carte e dove sta ognuna (px nel riquadro)
   var TAV_FILA = 4, TAV_GAPV = 8;
   function postiPiatti(stato, carte, G) {
+    var F = G.fila || TAV_FILA;   // (4 per fila; col tavolo largo del computer fino a 8)
     var ids = {}, k, nx = 0;
     carte.forEach(function (c) { ids[c.id] = true; });
     for (k in stato) if (!ids[k]) delete stato[k];   // chi è andato via lascia il posto: le altre si ricompongono
@@ -1131,15 +1141,15 @@
     carte.forEach(function (c) { if (stato[c.id] == null) stato[c.id] = nx++; });
     var ord = carte.map(function (c) { return c.id; }).sort(function (a, b) { return stato[a] - stato[b]; }), pos = {};
     ord.forEach(function (id, i) { pos[id] = i; });
-    var n = ord.length, file = Math.max(1, Math.ceil(n / TAV_FILA)), su = G.tavSu, alto = Math.max(60, G.lineaY - 6 - su);
+    var n = ord.length, file = Math.max(1, Math.ceil(n / F)), su = G.tavSu, alto = Math.max(60, G.lineaY - 6 - su);
     // la misura: 4 carte in larghezza, 2 file in altezza (così fino a 8 carte non cambia mai); dalla 9ª le file che servono
-    var w = Math.floor((G.W - 2 * G.latoW - (TAV_FILA - 1) * G.gap) / TAV_FILA), fH = Math.max(2, file);
+    var w = Math.floor((G.W - 2 * G.latoW - (F - 1) * G.gap) / F), fH = Math.max(2, file);
     w = Math.max(28, Math.min(w, G.wH, Math.floor((alto - (fH - 1) * TAV_GAPV) / fH / ASP_CARTA)));
     var h = Math.round(w * ASP_CARTA), blocco = file * h + (file - 1) * TAV_GAPV, y0 = Math.round(su + (alto - blocco) / 2);
     return {
       w: w, h: h, k: "c" + w,
       dove: function (id) {
-        var i = pos[id] || 0, r = Math.floor(i / TAV_FILA), m = Math.min(TAV_FILA, n - r * TAV_FILA), c = i - r * TAV_FILA;
+        var i = pos[id] || 0, r = Math.floor(i / F), m = Math.min(F, n - r * F), c = i - r * F;
         var x0 = Math.round((G.W - (m * w + (m - 1) * G.gap)) / 2);
         return { x: x0 + c * (w + G.gap), y: y0 + r * (h + TAV_GAPV) };
       }

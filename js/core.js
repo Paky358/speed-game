@@ -2803,12 +2803,75 @@
     } catch (e) { return false; }
   }
 
+  // 🖥️ SUL COMPUTER «Clicca», non «Tocca» (7 dic 2026, «💻 Tutti i giochi belli sul computer»): le scritte dei giochi dicono «Tocca la
+  // buca», «tocca il tuo avatar», «col dito»… Sul computer (SG.computer(): mouse e schermo largo) si cambiano mentre compaiono, in
+  // tutta l'app: «Tocca …» → «Clicca …», «tocchi» → «clicchi», «toccare» → «cliccare», «un tocco» → «un clic», «col dito» → «col
+  // mouse». NON si tocca il turno: «Tocca a te», «tocca a Giulia», «tocca all'altro» restano; né «la tocca», «si tocca» (una cosa
+  // che tocca un'altra). Sul telefono non parte niente. (Niente lookbehind nelle espressioni: i Safari vecchi non le leggono.)
+  var CLIC_TURNO = /^\s+((a|ad|al|allo|alla|ai|agli|alle)(\s|$)|all['’])/i, CLIC_PRIMA = /(^|[\s(«"'])(la|lo|li|le|si|ti|mi|ci|vi|ne|gli|che|chi|non|palla|pallina|bianca|disco|pedina|carta|ruota|nessuno)\s+$/i;
+  var CLIC_NUM = /(^|[\s(«])(i|due|tre|quattro|cinque|dei|pochi|tanti|troppi|\d+)\s+$/i;
+  function cliccaTesto(s) {
+    if (!/occ|dito/i.test(s)) return s;
+    s = s.replace(/(^|[^A-Za-zÀ-ÿ])([Tt])occ(a|hi|are|ando|ala|alo|ale|ali|ata)(?![A-Za-zÀ-ÿ])/g, function (m, p, T, f, i, tutto) {
+      var dopo = tutto.slice(i + m.length), prima = tutto.slice(Math.max(0, i - 24), i + p.length);
+      if ((f === "a" || f === "hi") && CLIC_TURNO.test(dopo)) return m;
+      if (/^\s+(la|il|lo|un|una|l['’]|un['’])?\s*(palla|pallina|disco|sponda|bianca|rete|pedina|terra|fondo|traversa|palo)(?![A-Za-zÀ-ÿ])/i.test(dopo)) return m;   // (una palla che tocca la sponda)
+      if (f === "a" && CLIC_PRIMA.test(prima)) return m;
+      if (f === "hi" && (CLIC_PRIMA.test(prima) || CLIC_NUM.test(prima))) return m;
+      if (f === "ata" && !/^\s+(la|il|lo|una|un)\s/i.test(dopo)) return m;   // («toccata» da sola è un'altra cosa)
+      var c = T === "T" ? "C" : "c";
+      return p + c + { a: "licca", hi: "licchi", are: "liccare", ando: "liccando", ala: "liccala", alo: "liccalo", ale: "liccale", ali: "liccali", ata: "liccata" }[f];
+    });
+    s = s.replace(/(^|[^A-Za-zÀ-ÿ])(un|il|al|primo|secondo|doppio|ogni|del|dal|nel|un solo|un altro)\s+tocco(?![A-Za-zÀ-ÿ])/gi, function (m, p, a) { return p + a + " clic"; });
+    s = s.replace(/(^|[^A-Za-zÀ-ÿ])(col|con il|con un|coi)\s+(dito|dita)(?![A-Za-zÀ-ÿ])/gi, function (m, p, a) { return p + (/^coi$/i.test(a) ? "col" : a) + " mouse"; });
+    return s;
+  }
+  function testiComputer() {
+    if (!window.MutationObserver || !document.body) return;
+    var SALTA = /^(INPUT|TEXTAREA|SCRIPT|STYLE|CANVAS|svg|SVG)$/;
+    function uno(n) {
+      var p = n.parentNode; if (!p || SALTA.test(p.nodeName) || p.isContentEditable) return;
+      var v = n.nodeValue; if (!v || !/occ|dito/i.test(v)) return;
+      var w = cliccaTesto(v); if (w !== v) n.nodeValue = w;
+    }
+    function tutto(r) {
+      if (r.nodeType === 3) { uno(r); return; }
+      if (r.nodeType !== 1 || SALTA.test(r.nodeName)) return;
+      var it = document.createTreeWalker(r, NodeFilter.SHOW_TEXT, null), n; while ((n = it.nextNode())) uno(n);
+      if (r.querySelectorAll) [].forEach.call(r.querySelectorAll("[placeholder]"), function (e) { var v = e.getAttribute("placeholder"), w = v && cliccaTesto(v); if (w && w !== v) e.setAttribute("placeholder", w); });
+    }
+    // (sul telefono non parte niente: l'osservatore c'è solo finché lo schermo è quello del computer)
+    var mq = mqComputer(), obs = null;
+    function accendi() {
+      if (obs || !mq || !mq.matches) return;
+      obs = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === "characterData") uno(m.target);
+          else for (var j = 0; j < m.addedNodes.length; j++) tutto(m.addedNodes[j]);
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      tutto(document.body);
+    }
+    function cambia() { if (mq.matches) accendi(); else if (obs) { obs.disconnect(); obs = null; } }
+    if (!mq) return;
+    accendi();
+    try { if (mq.addEventListener) mq.addEventListener("change", cambia); else if (mq.addListener) mq.addListener(cambia); } catch (e) {}
+  }
+  // la domanda «sono sul computer?» (una sola, ricordata): la stessa media del blocco «REVEL HOUSE SUL COMPUTER» di css/styles.css
+  var MQ_PC;
+  function mqComputer() { if (MQ_PC === undefined) { try { MQ_PC = window.matchMedia ? matchMedia("(hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4)") : null; } catch (e) { MQ_PC = null; } } return MQ_PC; }
   window.SG = {
     presenta: function (o) { Object.keys(o || {}).forEach(function (id) { PRESENTA[id] = o[id]; }); },   // 🎬 la frase corta e la durata di ogni gioco (js/elenco-giochi.js)
     registra: function (gioco) { if (cuore.unisciScheda && cuore.unisciScheda(gioco)) return; giochiReg.push(gioco); ordinaGiochi(); },   // (va al suo posto nell'ordine del proprietario: se non c'è, in fondo. 📦 Il gioco che arriva dopo la sua scheda si copia dentro la scheda: js/cuore/scarica.js)
     audioCtx: audioCtx,
     // 🖥️ (7 dic 2026) la larghezza massima della colonna dei giochi: 600 sul telefono e sul tablet, di più sul computer (css/styles.css, «REVEL HOUSE SUL COMPUTER»)
     colonna: function () { var a = document.getElementById("app"), m = a ? parseFloat(getComputedStyle(a).maxWidth) : NaN; return m > 0 ? m : 600; },
+    // 🖥️ sul computer (mouse, schermo largo in orizzontale): la STESSA domanda del blocco «REVEL HOUSE SUL COMPUTER» in fondo a css/styles.css.
+    // Una funzione sola per tutti i giochi (7 dic 2026): sul telefono e sul tablet è sempre falsa.
+    cliccaTesto: cliccaTesto,   // (per le prove)
+    computer: function () { var m = mqComputer(); return !!(m && m.matches); },
     listaProfilo: listaProfilo, salvaListaProfilo: salvaListaProfilo,   // liste salvate sul profilo di chi gioca
     // 🤖 i bot fissi, uguali in tutti i giochi: { id, nome, omino, frase, livello: "facile"|"medio"|"difficile", bot: true }
     // prendi(n, { livello, escludi: [nomi o id], caso }) = n bot diversi (stessi nello stesso ordine, se no a sorte con caso: true)
@@ -2827,6 +2890,7 @@
       // niente menu della pressione lunga (copia, salva immagine…) fuori dai campi dove si scrive
       document.addEventListener("contextmenu", function (e) { if (!(e.target && e.target.closest && e.target.closest("input, textarea, [contenteditable='true']"))) e.preventDefault(); });
       app = document.getElementById("app");
+      testiComputer();   // 🖥️ sul computer «Clicca» al posto di «Tocca» (vedi cliccaTesto)
       // il link si legge una volta sola e si toglie dall'indirizzo (così non resta "attaccato" all'app);
       // quello di una stanza resta segnato solo in questa scheda: se la pagina si ricarica si rientra da soli
       linkParams = leggiParametriLink();

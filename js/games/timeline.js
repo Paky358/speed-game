@@ -35,6 +35,12 @@
   // «📸 I nostri ricordi»: i fatti del gruppo con l'anno (al massimo 12 a testa, sul profilo di chi li scrive)
   var MAX_RICORDI = 12, LUNGO_RICORDO = 60, ANNO_RICORDI = 1900;
 
+  // 🖥️ LA LINEA IN ORIZZONTALE SUL COMPUTER (7 dic 2026, il proprietario: «sul computer la linea al posto di scorrere in verticale
+  // scorre in orizzontale»): l'interruttore. true = accesa per tutti sul computer (sul telefono non cambia niente comunque);
+  // false = com'era. Per le foto e le prove: window.__pcLargo = true prima che arrivi il gioco
+  var PC_LARGO = false;
+  function pcLargo() { return PC_LARGO || window.__pcLargo === true; }
+
   // --- Aspetto (moderno: schermo intero, linea verticale con gli anni, carte colorate per categoria) ---
   var stile = document.createElement("style");
   stile.textContent = [
@@ -417,6 +423,44 @@
       ".tl-mano .ft{left:10px;top:10px;width:52px;height:52px}.tl-mano.con-foto .alto{min-height:52px}.tl-mano.con-foto .desc{margin-left:-62px}" +
       ".tl-mano .tit{font-size:1.02rem;margin-top:3px}.tl-mano.con-desc .desc{font-size:.8rem;line-height:1.25;margin-top:4px}" +
       ".tl-mano .fil{font-size:4.2rem}.tl-anno .sl{display:none}.st-barra .tl-vota .btn{min-height:44px}}",
+    // 🖥️ SUL COMPUTER (7 dic 2026): la linea scorre in ORIZZONTALE, da sinistra a destra, larga quanto lo schermo. Solo col mouse
+    // su uno schermo largo in orizzontale (la stessa domanda di SG.computer() e del blocco «REVEL HOUSE SUL COMPUTER» in fondo a
+    // css/styles.css): il telefono e il tablet non cambiano. Ogni carta in colonna: l'anno sopra, il punto sulla riga, la carta sotto;
+    // tra una carta e l'altra il posto, col + sulla riga e «Tra il 1920 e il 2019» sotto. La carta da mettere e i tasti al centro
+    (pcLargo() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" +
+      "#app:has(> .schermata.g-timeline .st-vista){max-width:var(--col-largo,1320px)}" +
+      ".g-timeline .st-vista{max-width:none}" +
+      ".g-timeline .st-sch-in>.tl-mano,.g-timeline .st-sch-in>.tl-timer{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
+      ".g-timeline .st-barra>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
+      ".g-timeline .tl-scroll{flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:4px 24px 10px;" +
+        "scrollbar-width:thin;scrollbar-color:rgba(255,109,151,.45) transparent;" +
+        "-webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}" +
+      ".g-timeline .tl-scroll>.tl-asse{margin:auto}" +
+      ".g-timeline .tl-asse{flex-direction:row;align-items:flex-start;gap:6px;padding:6px 8px 4px}" +
+      ".g-timeline .tl-asse:before{left:0;right:0;top:49.5px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,109,151,.5) 3%,rgba(255,109,151,.5) 97%,rgba(255,255,255,.04))}" +
+      ".g-timeline .tl-ev,.g-timeline .tl-slot{grid-template-columns:none;grid-template-rows:32px 26px auto;justify-items:center;align-items:center;flex:0 0 auto}" +
+      ".g-timeline .tl-ev{width:214px}" +
+      ".g-timeline .tl-ev .anno{grid-row:1;justify-self:center;max-width:none}" +
+      ".g-timeline .tl-ev .punto{grid-row:2}" +
+      ".g-timeline .tl-ev .card{grid-row:3;width:100%;align-self:start;margin-top:2px}" +
+      ".g-timeline .tl-slot{width:108px;min-height:0;text-align:center}" +
+      ".g-timeline .tl-slot .piu{grid-row:2;grid-column:1}" +
+      ".g-timeline .tl-slot .lab{grid-row:3;grid-column:1;justify-self:center;align-self:start;margin-top:4px;border-radius:12px;padding:6px 9px;font-size:.76rem;line-height:1.2;white-space:normal;max-width:100%}" +
+      ".g-timeline .tl-slot:hover .lab{border-style:solid;border-color:#ff6d97;background:rgba(255,109,151,.16);color:#fff}" +
+      ".g-timeline .tl-slot:hover .piu{background:#ff6d97;color:#fff;border-style:solid;transform:scale(1.15)}" +
+      ".g-timeline .tl-slot.sel{width:214px}.g-timeline .tl-slot .fant{text-align:left}" +
+      ".g-timeline .tl-slot.sel .fant{grid-row:1/-1;grid-column:1;width:214px;align-self:start}" +
+      // (le carte della linea un po' più grandi: sul computer lo spazio c'è; il risultato più grande, al centro)
+      ".g-timeline .tl-ev .tit{font-size:1rem}.g-timeline .tl-ev .desc{font-size:.8rem}.g-timeline .tl-ev .anno{font-size:1rem;padding:4px 10px}" +
+      ".g-timeline .tl-ev .card .ft{width:54px;height:54px}" +
+      ".g-timeline .tl-flip{width:min(400px,86%);height:250px}.g-timeline .tl-flip .grande{font-size:4.2rem}.g-timeline .tl-flip .tit{font-size:1.15rem}" +
+      ".g-timeline .tl-flip.corta{height:180px}.g-timeline .tl-flip.corta .grande{font-size:3.4rem}" +
+      ".g-timeline .tl-verdetto{font-size:1.9rem}.g-timeline .tl-delta{font-size:1.35rem}.g-timeline .tl-desc-es{font-size:.95rem;max-width:46ch}" +
+      ".g-timeline .tl-esito>*{max-width:560px}" +
+      "@media (min-height:900px){.g-timeline .tl-ev,.g-timeline .tl-slot.sel,.g-timeline .tl-slot.sel .fant{width:272px}.g-timeline .tl-slot{width:128px}.g-timeline .tl-ev .card .ft{width:66px;height:66px}" +
+        ".g-timeline .tl-ev .tit{font-size:1.18rem}.g-timeline .tl-ev .desc{font-size:.93rem}.g-timeline .tl-ev .anno{font-size:1.15rem}.g-timeline .tl-slot .lab{font-size:.84rem}" +
+        ".g-timeline .tl-mano .tit{font-size:1.35rem}.g-timeline .tl-mano.con-desc .desc{font-size:.98rem}}" +
+    "}" : ""),
     "@media (prefers-reduced-motion:reduce){.tl-mano,.tl-mano:after{animation:none}}"
   ].join("");
   document.head.appendChild(stile);
@@ -1231,6 +1275,7 @@
     var fai = function () {
       var z = S.sch.querySelector(".tl-scroll"), s = z && z.querySelector(".tl-slot.sel"); if (!s) return;
       var zr = z.getBoundingClientRect(), r = s.getBoundingClientRect();
+      if (orizz()) { if (r.left < zr.left + 24 || r.right > zr.right - 24) centraLinea(z, s, true); return; }
       if (r.bottom > zr.bottom - 10) z.scrollTop += Math.min(r.bottom - zr.bottom + 14, Math.max(0, r.top - zr.top - 16));
     };
     setTimeout(fai, 80); setTimeout(fai, 360);
@@ -1427,6 +1472,23 @@
   // ---------- il gioco sul maxischermo ----------
   // o: { giocatori, turnoId, stato, sotto, rimMs, onScaduto, carta, linea, scegli, sel, tent, tentChi, fantChi, marca, nuovo, chiave }
   // restituisce l'asse della linea (asse.slots: i punti da toccare)
+  // 🖥️ sul computer la linea scorre in ORIZZONTALE, da sinistra a destra (7 dic 2026, il proprietario: «sul computer la linea al
+  // posto di scorrere in verticale scorre in orizzontale»). Il disegno lo fa il blocco «🖥️ SUL COMPUTER» qui sopra (stessa domanda
+  // di SG.computer()); qui solo lo scorrimento: la carta messa portata al centro, e la rotellina del mouse che va a destra e a sinistra
+  function orizz() { return pcLargo() && !!(window.SG && SG.computer && SG.computer()); }
+  function centraLinea(z, e, liscio) {
+    var zr = z.getBoundingClientRect(), r = e.getBoundingClientRect(), x = Math.max(0, z.scrollLeft + (r.left + r.width / 2) - (zr.left + zr.width / 2));
+    if (liscio) { try { z.scrollTo({ left: x, behavior: "smooth" }); return; } catch (er) {} }
+    z.scrollLeft = x;
+  }
+  function rotellaOrizz(z) {
+    z.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || !orizz() || z.scrollWidth <= z.clientWidth + 1) return;
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!d) return;
+      if (e.deltaMode === 1) d *= 40; else if (e.deltaMode === 2) d *= z.clientWidth;
+      e.preventDefault(); z.scrollLeft += d;
+    }, { passive: false });
+  }
   function schermoGioco(S, o) {
     var el = S.t.el, sch = S.sch;
     fermaTimer(S); vuota(sch);
@@ -1441,13 +1503,14 @@
     if (o.pannello) sch.appendChild(o.pannello);
     else if (!sulla) sch.appendChild(nodoCartaMano(el, o.carta || { titolo: "" }, null, o.cambia || null, !!o.doppio));
     var z = el("div", { class: "tl-scroll" }), k = o.chiave;
-    z.addEventListener("scroll", function () { memScroll = { k: k, top: z.scrollTop }; }, { passive: true });
+    z.addEventListener("scroll", function () { memScroll = { k: k, top: z.scrollTop, left: z.scrollLeft }; }, { passive: true });
+    rotellaOrizz(z);
     var asse = nodoLinea(el, o.linea || [], { carta: o.carta, scegli: o.scegli, sel: o.sel, tent: o.tent, tentChi: o.tentChi, fantChi: o.fantChi, marca: o.marca, nuovo: o.nuovo, descTent: sulla });
     z.appendChild(asse); sch.appendChild(z);
-    if (memScroll.k === k) z.scrollTop = memScroll.top;
+    if (memScroll.k === k) { z.scrollTop = memScroll.top; z.scrollLeft = memScroll.left || 0; }
     else {
-      memScroll = { k: k, top: 0 };
-      if (o.tent != null) setTimeout(function () { var e = asse.querySelector(".tl-ev.tent:not(.fant)"); if (e) { z.scrollTop = Math.max(0, e.offsetTop - z.clientHeight / 2 + e.offsetHeight / 2); memScroll = { k: k, top: z.scrollTop }; } }, 60);
+      memScroll = { k: k, top: 0, left: 0 };
+      if (o.tent != null) setTimeout(function () { var e = asse.querySelector(".tl-ev.tent:not(.fant)"); if (e) { if (orizz()) centraLinea(z, e); else z.scrollTop = Math.max(0, e.offsetTop - z.clientHeight / 2 + e.offsetHeight / 2); memScroll = { k: k, top: z.scrollTop, left: z.scrollLeft }; } }, 60);
     }
     return asse;
   }
@@ -1499,7 +1562,8 @@
   function guidaRuba(S) {
     var z = S.sch && S.sch.querySelector(".tl-scroll"); if (!z) return;
     var t = z.querySelector(".tl-ev.tent");
-    if (t) {
+    if (t && orizz()) centraLinea(z, t, true);
+    else if (t) {
       var zr = z.getBoundingClientRect(), r = t.getBoundingClientRect(), d = (r.top + r.height / 2) - (zr.top + zr.height / 2);
       if (Math.abs(d) > 8) { try { z.scrollTo({ top: z.scrollTop + d, behavior: "smooth" }); } catch (e) { z.scrollTop += d; } }
     }
@@ -3587,8 +3651,8 @@
     R.spiaK = k;
     var z = R.spiaZ, asse = nodoLinea(el, lin, { carta: vm.carta, tent: gap, tentChi: gap != null ? "📍 L'ha messa qui " + g.nome : null });
     vuota(z); z.appendChild(asse);
-    if (gap != null) setTimeout(function () { var e = asse.querySelector(".tl-ev.tent"); if (e) z.scrollTop = Math.max(0, e.offsetTop - z.clientHeight / 2 + e.offsetHeight / 2); }, 30);
-    else if (cambiaChi) z.scrollTop = 0;
+    if (gap != null) setTimeout(function () { var e = asse.querySelector(".tl-ev.tent"); if (e) { if (orizz()) centraLinea(z, e); else z.scrollTop = Math.max(0, e.offsetTop - z.clientHeight / 2 + e.offsetHeight / 2); } }, 30);
+    else if (cambiaChi) { z.scrollTop = 0; z.scrollLeft = 0; }
   }
   // il risultato: la carta si gira e svela l'anno, poi chi l'ha messa giusta (sul maxischermo e sui cartellini dei leggii)
   function nodoEsitoTutti(el, vm, myId) {
