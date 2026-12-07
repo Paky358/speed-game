@@ -1,7 +1,7 @@
 module.exports = {
   scopa: {
     titolo: "Scopa online gratis: carte napoletane, anche col Bot",
-    descr: "Gioca a Scopa gratis, senza scaricare niente: carte napoletane, online con gli amici dal telefono o contro il Bot, in due o in tre. Fai scopa!",
+    descr: "Gioca a Scopa gratis, senza scaricare niente: carte napoletane, online con gli amici o contro il Bot, in due o in tre. Uno dei più di {N} giochi di Revel House.",
     h1: "Scopa online: le regole e le carte napoletane, con gli amici",
     intro: "La Scopa è il gioco di carte che conoscono tutti, dalla nonna al cugino. Qui la giocate dal telefono con le 40 carte napoletane, in due o in tre, online con gli amici o contro il Bot. Gratis, e senza mescolare niente.",
     sezioni: [
@@ -18,7 +18,7 @@ module.exports = {
 
   scopa2v2: {
     titolo: "Scopa a coppie online gratis: 2 contro 2 con gli amici",
-    descr: "Scopa in quattro a coppie, gratis e senza scaricare niente: tu e il compagno contro due, online con gli amici o contro i Bot. Con le carte napoletane.",
+    descr: "Scopa in quattro a coppie, gratis e senza scaricare niente: tu e il compagno contro due, online con gli amici o contro i Bot. Tra più di {N} giochi.",
     h1: "Scopa 2 contro 2: la Scopa a coppie da fare in quattro",
     intro: "Quattro al tavolo, due coppie, un solo obiettivo: fare più punti degli avversari. È la Scopa che tutti giocano d'estate, adesso sul telefono con le carte napoletane. Gratis, online con gli amici o contro i Bot.",
     sezioni: [
@@ -34,7 +34,7 @@ module.exports = {
 
   scopone: {
     titolo: "Scopone online gratis: scientifico o classico, a coppie",
-    descr: "Scopone scientifico o classico gratis, senza scaricare niente: a coppie online con gli amici dal telefono o contro i Bot. Carte napoletane, napola e scope.",
+    descr: "Scopone scientifico o classico gratis: a coppie online con gli amici o contro i Bot, con carte napoletane, napola e scope. Tra più di {N} giochi.",
     h1: "Scopone online: scientifico o classico, a coppie con gli amici",
     intro: "Lo Scopone è la Scopa dei veri appassionati: si gioca in quattro, a coppie, e tutte le carte sono già in mano dal primo giro. Qui lo giocate dal telefono con le carte napoletane, gratis, online con gli amici o contro i Bot.",
     sezioni: [
@@ -50,7 +50,7 @@ module.exports = {
 
   blackjack: {
     titolo: "Blackjack online gratis con gli amici",
-    descr: "Gioca a Black Jack online con gli amici dal telefono: chiedi carta, stai, raddoppia e dividi contro il banco. Da 1 a 10, con monete finte. Gratis!",
+    descr: "Gioca a Black Jack online con gli amici dal telefono: chiedi carta, stai, raddoppia e dividi contro il banco. Monete finte, gratis, tra più di {N} giochi.",
     h1: "Black Jack online: il 21 da giocare con gli amici",
     intro: "Avvicinati al 21 più del banco, senza sballare. Il Black Jack che conoscete, da fare tutti insieme dal telefono: gratis e per divertirvi. Le monete sono finte, non ci sono soldi veri.",
     sezioni: [
@@ -63,7 +63,7 @@ module.exports = {
 
   poker: {
     titolo: "Poker online con gli amici, gratis e senza soldi",
-    descr: "Poker online con gli amici dal telefono: Texas Hold'em o all'italiana, contro i Bot o in compagnia. Solo monete finte, gratis e senza soldi veri.",
+    descr: "Poker online con gli amici dal telefono: Texas Hold'em o all'italiana, contro i Bot o in compagnia. Solo monete finte, gratis. Su Revel House più di {N} giochi.",
     h1: "Poker online: Texas Hold'em e Poker all'italiana con gli amici",
     intro: "Un tavolo da Poker sempre pronto, nel telefono. Scegliete il Texas Hold'em o il Poker all'italiana e giocate contro i Bot o con gli amici. Per divertirvi: le monete sono finte, niente soldi veri.",
     sezioni: [
@@ -75,7 +75,7 @@ module.exports = {
 
   tris: {
     titolo: "Tris online per due, con un amico o col Bot",
-    descr: "Gioca a Tris online gratis: contro il Bot, con un amico sullo stesso telefono o online. C'è anche il Tris che sparisce, dove non si pareggia mai!",
+    descr: "Gioca a Tris online gratis: contro il Bot, con un amico sullo stesso telefono o online. C'è anche il Tris che sparisce! Uno dei più di {N} giochi di Revel House.",
     h1: "Tris online: il gioco delle X e delle O da fare con gli amici",
     intro: "Il Tris lo sanno tutti, ma qui ha qualche sorpresa. Una partita dura pochi secondi, quindi è perfetto quando avete un attimo libero. Si gioca gratis dal telefono.",
     sezioni: [
@@ -87,7 +87,7 @@ module.exports = {
 
   trisgigante: {
     titolo: "Tris Gigante online: nove tris in uno, gratis",
-    descr: "Gioca al Tris Gigante online gratis: nove tris dentro un tris, dove la casella che scegli decide dove gioca l'altro. Contro il Bot, con un amico o online.",
+    descr: "Gioca al Tris Gigante online gratis: nove tris dentro un tris, dove la casella che scegli decide dove gioca l'altro. Col Bot o online, tra più di {N} giochi.",
     h1: "Tris Gigante: nove tris in uno, da sfidare con gli amici",
     intro: "Il Tris diventa un gioco di strategia vera. La griglia contiene nove piccoli tris, e ogni mossa decide dove dovrà giocare il tuo avversario. Facile da imparare, difficile da dominare.",
     sezioni: [
@@ -99,7 +99,7 @@ module.exports = {
 
   drop4: {
     titolo: "Quattro in Fila online con gli amici, gratis",
-    descr: "Gioca online a Quattro in Fila, il gioco delle pedine da allineare: contro il Bot, con un amico sullo stesso telefono o online. Gratis, dal telefono.",
+    descr: "Gioca online a Quattro in Fila, il gioco delle pedine da allineare: contro il Bot, con un amico sullo stesso telefono o online. Gratis, tra più di {N} giochi.",
     h1: "Quattro in Fila: allinea quattro pedine, online o sullo stesso telefono",
     intro: "Fai cadere le pedine, allinea quattro dello stesso colore e batti l'amico. Regole semplicissime, partite veloci e tanta voglia di rivincita. Si gioca gratis dal telefono.",
     sezioni: [
@@ -112,7 +112,7 @@ module.exports = {
 
   hockey: {
     titolo: "Air Hockey online gratis, in due su un telefono",
-    descr: "Air hockey online al neon, gratis dal browser: sfida il Bot (Facile, Medio o Difficile) o un amico sullo stesso telefono. Colpisci il disco e segna!",
+    descr: "Air hockey online al neon, gratis dal browser: sfida il Bot (Facile, Medio o Difficile) o un amico sullo stesso telefono. Su Revel House trovi più di {N} giochi.",
     h1: "Air Hockey: il disco al neon contro il Bot o un amico",
     intro: "Un campo da air hockey che brilla al neon, nel telefono. Muovi la racchetta col dito, colpisci il disco e segna nella porta di fronte. Perfetto per le sfide a due.",
     sezioni: [
@@ -125,7 +125,7 @@ module.exports = {
 
   calciobiliardo: {
     titolo: "Calcio a Dischi online: il calcio con le pedine",
-    descr: "Gioca a Calcio a Dischi dal telefono: tira i calciatori come una fionda e fai gol. Da 1 contro 1 a 2 contro 2, anche coi Bot, online o in compagnia.",
+    descr: "Gioca a Calcio a Dischi dal telefono: tira i calciatori come una fionda e fai gol, da 1 contro 1 a 2 contro 2, anche coi Bot. Più di {N} giochi in tutto.",
     h1: "Calcio a Dischi: il calcio con le pedine, da soli o a squadre",
     intro: "Tiri indietro un calciatore come una fionda, colpisci la palla e fai gol. È il calcio con le pedine, da giocare sul telefono: contro il Bot, con un amico o a squadre. Gratis.",
     sezioni: [
@@ -136,7 +136,7 @@ module.exports = {
   },
   biliardo: {
     titolo: "Biliardo online con gli amici: palla 8, 9 e 10",
-    descr: "Gioca a biliardo online con gli amici, gratis dal telefono: mira col dito, dosa la forza e metti l'effetto. Palla 8, 9 e 10, anche contro il Bot.",
+    descr: "Gioca a biliardo online con gli amici, gratis dal telefono: mira col dito, dosa la forza e metti l'effetto. Palla 8, 9 e 10, anche col Bot. Più di {N} giochi.",
     h1: "Biliardo: mira, forza ed effetto, dal telefono",
     intro: "Un tavolo vero, con le palle che rotolano e rimbalzano sulle sponde come al bar. Giri la stecca col dito, scegli la forza, metti l'effetto e mandi le palle in buca. Contro il Bot, con un amico sullo stesso telefono o online. Gratis.",
     sezioni: [

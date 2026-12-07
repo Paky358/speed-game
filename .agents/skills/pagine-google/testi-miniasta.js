@@ -2,7 +2,7 @@
 module.exports = {
   astafanta: {
     titolo: "Mini Asta del Fanta: gioco dell'asta online gratis",
-    descr: "L'asta del fantacalcio online con gli amici, gratis e senza scaricare niente: 5 calciatori veri di Serie A a testa, poi la giornata. Anche su un telefono.",
+    descr: "L'asta del fantacalcio online con gli amici, gratis e senza scaricare niente: 5 calciatori veri di Serie A a testa, poi la giornata. Più di {N} giochi.",
     h1: "Mini Asta del Fanta: l'asta con gli amici, poi la giornata",
     intro: "Tutto il bello dell'asta del fantacalcio, online con gli amici, senza aspettare settembre né la domenica: vi sfidate a colpi di rilanci sui calciatori veri di Serie A, poi la giornata si gioca subito, davanti a voi, e i fantapunti arrivano in diretta.",
     sezioni: [

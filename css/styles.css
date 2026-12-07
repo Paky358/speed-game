@@ -4977,3 +4977,21 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-regole .pp-cat > .modo-chip .mi{ font-size:1.18rem; line-height:1.05; }
 .oro .pp-regole .pp-cat > .modo-chip :is(.ms, .md){ display:none; }
 .oro .pp-regole .pp-cat > .modo-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); box-shadow:inset 0 0 0 1px rgba(255,79,134,.3); }
+
+/* 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» a fine partita, sopra i tasti (contro il Bot e sullo stesso telefono): js/cuore/consigliati.js */
+.prova-anche{ margin:0 0 8px; width:100%; }
+.prova-anche .pa-tit{ margin:0 0 5px; font-size:.8rem; font-weight:700; color:var(--o-tenue); text-align:center; }
+.prova-anche .pa-fila{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+.prova-anche .pa-gioco{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; min-width:0; border-radius:12px; overflow:hidden;
+  background:var(--o-carta); border:1px solid var(--o-filo); -webkit-tap-highlight-color:transparent; }
+.prova-anche .pa-gioco:active{ transform:scale(.97); }
+.prova-anche .pa-foto{ position:relative; display:flex; align-items:center; justify-content:center; height:50px; background:var(--o-fondo-2); overflow:hidden; }
+.prova-anche .pa-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.prova-anche .pa-emoji{ font-size:1.5rem; }
+.prova-anche .pa-nome{ padding:4px 5px 5px; font-size:.72rem; font-weight:700; line-height:1.15; color:var(--o-testo); text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-height:660px){ .prova-anche .pa-foto{ height:40px; } .prova-anche .pa-tit{ margin-bottom:3px; } }
+/* 🔎 (7 dic 2026) arrivati da una pagina di Google: «🎮 Tutti i giochi» in «Come giocate?» */
+.mg-tutti{ width:100%; margin-top:8px; }
+.oro.schermata.pg > .mg-tutti{ position:absolute; z-index:6; top:12px; right:max(10px, env(safe-area-inset-right)); width:auto; height:40px; min-height:0; margin:0; padding:0 14px;
+  border-radius:999px; background:rgba(10,12,24,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); color:#fff; font-weight:800; font-size:.92rem; }

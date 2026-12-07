@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 545,
+    data: "7 dicembre 2026",
+    titolo: "🎮 Finita una partita, prova un gioco vicino",
+    descrizione: [
+      "🎮 A fine partita contro il Bot o sullo stesso telefono c'è «Ti è piaciuta? Prova anche:» con tre giochi che somigliano a quello appena fatto (dopo la Scopa: Scopone, Black Jack e Poker). Un tocco e ci sei. «Rivincita» ed «Esci» restano dove sono.",
+      "▶ Dalle pagine dei giochi su Google ora c'è anche «Gioca subito contro il Bot»: si apre la partita senza passare da «Come giocate?».",
+      "🔎 Chi arriva da Google trova in alto a destra «🎮 Tutti i giochi», per scoprire che su Revel House non c'è solo il gioco che cercava."
+    ]
+  },
+  {
     v: 544,
     data: "7 dicembre 2026",
     titolo: "🚪 Si gioca con un tocco, e il colore si sceglie in saletta",

@@ -1721,6 +1721,7 @@
     if (PP) { PP.testata(s, g, conAmici ? "Prepariamo la partita" : (inSala ? "Regole della Sala" : "Regole")); if (conAmici && gruppo.length < minDi(g, modo)) s._comincia.disabled = true; }
     // modi[].diretto: quel modo non ha niente da scegliere qui (es. Palla Matta "Da solo": il livello si sceglie dopo) → si parte subito
     if (M && M.diretto && !torn && !inSala && !online) return comincia();
+    if (opts && opts.subito && M && !M.amici && !torn && !inSala && !online) return comincia();   // ▶ (7 dic 2026) «Gioca subito contro il Bot» dalle pagine per Google: le regole di sempre, si parte
     mostra(s);
     segnaAltroSotto(s);
   }
@@ -1820,6 +1821,18 @@
     return modi;
   }
   function modoDi(g, modo) { return modiDi(g).filter(function (m) { return m.modo === modo; })[0] || null; }
+  // 🔎 arrivato da una pagina per Google (sessionStorage: vale finché la scheda resta aperta)
+  function daGoogle(si) { try { if (si) sessionStorage.setItem("sg-da-google", "1"); return sessionStorage.getItem("sg-da-google") === "1"; } catch (e) { return !!si; } }
+  // ▶ (7 dic 2026) il link «Gioca subito contro il Bot» delle pagine per Google: salta «Come giocate?» e parte la partita col Bot
+  // con le regole di sempre. Solo un modo del Bot che si gioca da soli (niente amici da aggiungere); se no false = «Come giocate?»
+  function partiSubito(g, modo) {
+    var m = modoDi(g, modo);
+    if (!m || m.amici || !/^bot/.test(m.modo)) return false;
+    linkParams = {};   // (il link vale una volta: la partita non lo riceve)
+    cuore.precarica(g);
+    schermataPreGioco(g, { modo: m.modo, subito: true });
+    return true;
+  }
   function schermataModo(g) {
     var pagina = PAGINA_GIOCO, s;
     s = schermata({ icona: g.icona, titolo: g.nome, sotto: "Come giocate?", indietro: pagina ? function () { tornaDallaPagina(s, g); } : tornaHome });
@@ -1854,6 +1867,10 @@
       giocoOnline(g) ? el("button", { class: "pg-codice", text: "🔑 Ho un codice", onclick: function () { sceltoModo(g, MODO_CODICE); } }) : null, come ]));
     else s._contenuto.appendChild(come);
     var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
+    // 🔎 (7 dic 2026, il proprietario: «se io cerco scopa online, penso che sul sito ci sia solo scopa») chi arriva da una pagina per
+    // Google (#…&da=g) trova in fondo, sempre a vista, «🎮 Tutti i giochi»: porta alla prima schermata coi giochi
+    // (nella pagina del gioco sta in alto a destra, di fronte al ‹: sempre in vista, non toglie posto ai riquadri)
+    if (daGoogle()) (pagina ? s : s._piede).appendChild(el("button", { class: "btn btn-fantasma mg-tutti", type: "button", text: "🎮 Tutti i giochi", onclick: function () { schermataHome(); } }));
     if (pagina) vestiPagina(s, g);
     var volo = pagina ? prendiVolo(g) : null;
     if (volo) s._daHomeY = volo.y;
@@ -2135,6 +2152,7 @@
     s._contenuto.appendChild(ol);
     if (faccine) { faccine.classList.add("fine-faccine"); s._contenuto.appendChild(faccine); }   // partita online: le faccine anche qui
     if (tf && tf(s._piede)) return mostra(s);
+    if (!faccine && !reteXp && cuore.provaAncheIn) cuore.provaAncheIn(s._piede, g);   // 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» (contro il Bot e sullo stesso telefono; mai online)
     // sullo stesso telefono, più giochi di fila con lo stesso gruppo: "🏆 Serata: Paky 1° · Luca 2°" (24 nov 2026: corta come online) (tocco → la classifica)
     if (!faccine && cuore.torneo && cuore.torneo.auto && cuore.torneo._fine === classifica) {
       var clS = cuore.classificaTorneo();
@@ -2438,6 +2456,12 @@
       if (RIP.ult) { RIP.ris = k; inCodaRip(); }   // (solo nei giochi che si fanno ricordare)
       return false;
     }
+    // 🎮 (7 dic 2026) partita sullo stesso telefono o contro il Bot: niente Sala, torneo, online, stanza o chi guarda
+    function tavoloLocale() {
+      if (salaCtx || (opts && opts.torneo) || reteXp) return false;
+      if (impostazioni && impostazioni.modo === "online") return false;
+      return !(lp && (lp.stanza || lp.guarda));
+    }
 
     var tavolo = {
       giocatori: giocatori.slice(),
@@ -2647,6 +2671,7 @@
         premiaPartita(classifica, false);   // questo telefono ha giocato davvero (host o contro il computer): XP anche se il nome è diverso
         if (reteXp && reteXp.inviaVeloce) try { reteXp.inviaVeloce({ t: "__esito", c: classifica.map(function (r) { var x = { nome: r.nome, pos: r.pos }; if (r.bot) x.bot = true; return x; }) }); } catch (e) {}
         if (salaCtx && salaCtx.risultato) salaCtx.risultato(g, classifica);
+        if (tavoloLocale() && cuore.provaAncheDopo) cuore.provaAncheDopo(g, viva);   // 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» sulla fine che disegna il gioco (Bot e stesso telefono)
       },
 
       // il gioco chiama questa quando è finito
@@ -2802,6 +2827,7 @@
       // il link si legge una volta sola e si toglie dall'indirizzo (così non resta "attaccato" all'app);
       // quello di una stanza resta segnato solo in questa scheda: se la pagina si ricarica si rientra da soli
       linkParams = leggiParametriLink();
+      if (linkParams.da === "g") daGoogle(true);   // 🔎 (7 dic 2026) arrivato da una pagina per Google: «🎮 Tutti i giochi» in «Come giocate?»
       // il link fisso di una Compagnia (#gruppo=KFRTPQ&n=…&e=…): codice di 6 lettere, se no non vale
       if (linkParams.gruppo != null) { var cg = cuore.codiceComp(linkParams.gruppo); if (cg) linkParams.gruppo = cg; else delete linkParams.gruppo; }
       var daLink = !!(linkParams.sala || linkParams.gruppo || (linkParams.gioco && linkParams.stanza));
@@ -2858,6 +2884,7 @@
         var g = linkParams.gioco && giocoDa(linkParams.gioco);
         // Con un codice stanza si entra come OSPITE; altrimenti si apre la preparazione
         if (g && linkParams.stanza) avviaPartita(g, [], {});
+        else if (g && linkParams.modo && partiSubito(g, linkParams.modo)) return;   // ▶ «Gioca subito contro il Bot» (#gioco=scopa&modo=bot)
         else if (g) cuore.apriGioco(g);
         else schermataHome();
       }
@@ -2914,7 +2941,7 @@
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
-  cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole;
+  cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
   cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;
