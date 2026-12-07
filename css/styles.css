@@ -4991,6 +4991,11 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .prova-anche .pa-nome{ padding:4px 5px 5px; font-size:.72rem; font-weight:700; line-height:1.15; color:var(--o-testo); text-align:center;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 @media (max-height:660px){ .prova-anche .pa-foto{ height:40px; } .prova-anche .pa-tit{ margin-bottom:3px; } }
+/* (7 dic 2026) nei giochi che disegnano da sé la fine (Tris, Air Hockey, Black Jack…): la riga sopra i loro tasti; se non ci sta, quella piccola (solo i nomi) */
+.prova-anche.pa-gioco-suo{ flex:0 0 auto; align-self:stretch; box-sizing:border-box; max-width:520px; margin-left:auto; margin-right:auto; }
+.prova-anche.pa-piccola .pa-foto{ display:none; }
+.prova-anche.pa-piccola .pa-tit{ margin-bottom:4px; font-size:.76rem; }
+.prova-anche.pa-piccola .pa-nome{ padding:8px 5px; }
 /* 🔎 (7 dic 2026) arrivati da una pagina di Google: «🎮 Tutti i giochi» in «Come giocate?» */
 .mg-tutti{ width:100%; margin-top:8px; }
 .oro.schermata.pg > .mg-tutti{ position:absolute; z-index:6; top:12px; right:max(10px, env(safe-area-inset-right)); width:auto; height:40px; min-height:0; margin:0; padding:0 14px;

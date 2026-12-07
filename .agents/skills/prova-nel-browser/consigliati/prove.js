@@ -164,3 +164,62 @@
     return "ok";
   } });
 })();
+
+// ---- (7 dic 2026, secondo giro: «sistemalo tutto») i giochi che disegnano da sé i tasti di fine ----
+// gc6: Tris contro il Bot (si tocca la prima casella libera finché finisce), a 360x640 e 360x780.
+// gc7: Air Hockey contro il Bot (chi gioca sta fermo: vince il Bot), 360x640.
+// gc8: Al Galoppo! contro i Bot (chi gioca sta fermo), 360x640.
+// Ognuna: c'è «Ti è piaciuta? Prova anche:» coi 3 giochi della tabella; i tasti di fine interi nello schermo, non coperti;
+// il tocco su una copertina apre «Come giocate?» di quel gioco. Foto con prezzo/difetti/foto.js.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
+  var TF = /(Nuova partita|Rivincita|Rigioca|Gioca ancora)/;
+  function riga(w) { return w.document.querySelector(".prova-anche"); }
+  function tastiFine(w) { return [].filter.call(w.document.querySelectorAll("#app button"), function (b) { return (TF.test(b.textContent) || /Esci/.test(b.textContent)) && !b.closest(".prova-anche") && b.getClientRects().length && !/saletta|stessi amici|\?/.test(b.textContent) && b.getAttribute("aria-label") !== "Esci"; }); }
+  function fine(w) { return [].some.call(w.document.querySelectorAll("#app button"), function (b) { return TF.test(b.textContent) && !/\?|saletta|stessi amici/.test(b.textContent) && b.getClientRects().length; }); }
+  function dentro(w, r) { return r.height > 0 && r.top >= -1 && r.bottom <= w.innerHeight + 1 && r.left >= -1 && r.right <= w.innerWidth + 1; }
+  async function finoAllaFine(id, misure, mossa, ms, foto) {
+    for (var i = 0; i < misure.length; i++) {
+      var nm = id + i, P = await W.apriTel(nm, { x: 0, hash: "gioco=" + id + "&modo=bot" });
+      W.misuraTel(nm, misure[i][0], misure[i][1], 1150);
+      var fino = Date.now() + ms;
+      while (Date.now() < fino && !fine(P)) { try { if (mossa) await mossa(P); } catch (e) {} await W.dorme(300); }
+      if (!fine(P)) { no(id + ": la partita non finisce («" + T(P).slice(0, 120) + "»)"); continue; }
+      if (!await W.aspetta(function () { return riga(P); }, 6000)) { no(id + ": a fine partita manca «Prova anche» a " + misure[i].join("x")); await W.scatta(nm, "fine-" + id + "-" + misure[i].join("x") + "-SENZA"); continue; }
+      await W.dorme(1700);   // (dopo il ricontrollo dell'aggancio)
+      if (!riga(P)) { no(id + ": la riga è sparita dopo il ricontrollo a " + misure[i].join("x")); continue; }
+      var ids = [].map.call(riga(P).querySelectorAll(".pa-gioco"), function (b) { return b.getAttribute("data-gioco"); });
+      var att = P.SGCuore.PROVA_ANCHE[id].join(",");
+      if (ids.join(",") !== att) no(id + ": consigliati «" + ids.join(",") + "» invece di «" + att + "»");
+      var rr = riga(P).getBoundingClientRect();
+      if (!dentro(P, rr)) no(id + ": la riga esce dallo schermo");
+      tastiFine(P).forEach(function (b) {
+        var q = b.getBoundingClientRect();
+        if (!dentro(P, q)) no(id + ": «" + b.textContent.trim() + "» fuori dallo schermo a " + misure[i].join("x"));
+        if (q.top < rr.bottom - 1 && q.bottom > rr.top + 1 && q.left < rr.right && q.right > rr.left) no(id + ": la riga copre «" + b.textContent.trim() + "»");
+      });
+      W.__gcLog = (W.__gcLog || []).concat([id + " " + misure[i].join("x") + (riga(P).classList.contains("pa-piccola") ? " (piccola)" : "")]);
+      if (foto) await W.scatta(nm, "fine-" + id + "-" + misure[i].join("x"));
+      if (i === misure.length - 1) {
+        var primo = riga(P).querySelector(".pa-gioco"), dove = primo.getAttribute("data-gioco");
+        primo.click();
+        if (!await W.aspetta(function () { return P.document.querySelector(".modo-scelta"); }, 8000)) no(id + ": il tocco su " + dove + " non apre «Come giocate?»");
+      }
+      var f = document.getElementById("tel-" + nm); if (f) f.remove();
+    }
+    return (W.__gcLog || []).join(" · ");
+  }
+  COPIONE.aggiungi("gc6", { nome: "Tris contro il Bot: «Prova anche» sopra Rivincita ed Esci", fai: async function () {
+    W.__gcLog = [];
+    return await finoAllaFine("tris", [[360, 640], [360, 780]], async function (P) { var c = [].find.call(P.document.querySelectorAll(".tr-cella"), function (b) { return !b.disabled && !b.textContent.trim() && !b.querySelector("svg"); }); if (c) c.click(); }, 90000, true);
+  } });
+  COPIONE.aggiungi("gc7", { nome: "Air Hockey contro il Bot (fermi: vince il Bot): «Prova anche» a fine partita", fai: async function () {
+    W.__gcLog = [];
+    return await finoAllaFine("hockey", [[360, 640]], null, 300000, true);
+  } });
+  COPIONE.aggiungi("gc8", { nome: "Al Galoppo! contro i Bot (fermi): «Prova anche» a fine corsa", fai: async function () {
+    W.__gcLog = [];
+    return await finoAllaFine("horto", [[360, 640]], null, 300000, true);
+  } });
+})();
