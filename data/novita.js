@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 549,
+    data: "7 dicembre 2026",
+    titolo: "🟣 Black Jack e Poker col tavolo viola",
+    descrizione: [
+      "🟣 Al Black Jack e al Poker si gioca sullo stesso tavolo della Scopa: il panno viola, la sponda di legno di noce e il filo d'ottone.",
+      "🃏 Carte, fiches, tasti e scritte restano al loro posto: cambia solo il tavolo."
+    ]
+  },
+  {
     v: 548,
     data: "7 dicembre 2026",
     titolo: "🖥️ Revel House più bella sul computer",
