@@ -355,7 +355,7 @@
   } });
 
   // stima-b6 (5 dic 2026, la colonna scelta dal proprietario): online in 3 (IL PAPPONE, Giulia, Luca), tre domande scelte (il
-  //          la barba di Hans Langseth, l'Opera House, una su di noi). Sul telefono di Giulia: la colonna va da 1 al massimo della domanda (il campo m
+  //          il pesce gatto del Mekong, l'Opera House, una su di noi). Sul telefono di Giulia: la colonna va da 1 al massimo della domanda (il campo m
   //          dei dati, lo stesso nella foto); le tacche forti sono 1, 10, 100… e il massimo; il dito appoggiato non fa niente;
   //          trascinando su e giù vibra a ogni tacca ma mai due volte a meno di 60 ms, forte (24 ms) passando i numeri tondi; il
   //          cricchetto sale con la colonna e scende con lei, il «toc» quando si lascia; fermo un attimo arriva la precisione (un
@@ -364,7 +364,7 @@
   //          righe stanno a posto, e nella domanda su di noi si accendono solo i puntini di chi vince. In più, su tutte le domande:
   //          il massimo c'è, è tondo, sta sopra la risposta, e la risposta non cade sempre alla stessa altezza della colonna.
   COPIONE.aggiungi(ID + "-b6", { nome: NOME + ": la colonna (scala della domanda, tacche, vibrazione col limite, suono, precisione, ‹ ›, rivelazione)", fai: async function () {
-    var DOM = ["Quanti centimetri misurava in tutto la barba di Hans Langseth", "Quante piastrelle di ceramica coprono il tetto dell'Opera House", "Che percentuale di noi sopravviverebbe a un'apocalisse zombie"];
+    var DOM = ["Quanti chili pesava il pesce gatto gigante del Mekong", "Quante piastrelle di ceramica coprono il tetto dell'Opera House", "Che percentuale di noi sopravviverebbe a un'apocalisse zombie"];
     var visti = {}; function segna(k) { visti[k] = (visti[k] || 0) + 1; }
     function spia(w) {
       w.__vib = []; w.__stimaSpiaSuoni = [];
@@ -383,7 +383,7 @@
     if (!z) no("Giulia non vede la colonna");
     // 1) la scala della domanda
     var dati = (G.SG_STIMA_DOMANDE || []).filter(function (q) { return q.d.indexOf(DOM[0]) === 0; })[0];
-    if (!dati || !(dati.m > dati.r)) no("la domanda della barba non ha il massimo nei dati");
+    if (!dati || !(dati.m > dati.r)) no("la domanda del pesce gatto non ha il massimo nei dati");
     if (vm(C).q.mx !== dati.m) no("nella foto il massimo è " + vm(C).q.mx + " invece di " + dati.m);
     var S = z.__scala; if (S.pct || S.lo !== 1 || S.hi !== dati.m) no("la colonna va da " + S.lo + " a " + S.hi + " invece che da 1 a " + dati.m);
     var ets = [].map.call(z.querySelectorAll(".stima-et"), function (e) { return e.textContent; });

@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 543,
+    data: "7 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande più curiose",
+    descrizione: [
+      "🧹 Abbiamo tolto le domande che giocando annoiavano: misure di palazzi e monumenti, date, statistiche, regolamenti, pagine di libri e numeri dello sport da tifosi. Ne restano 284, tutte curiosità.",
+      "✨ 42 domande nuove, tutte controllate su due fonti: il limone più pesante mai coltivato, i giocattoli da bagno caduti in mare da una nave, la maratona più lenta della storia, il cane più alto del mondo, il febbraio più strano di sempre.",
+      "👥 Anche tra le domande sul gruppo abbiamo tolto le più piatte: ne restano 191."
+    ]
+  },
+  {
     v: 542,
     data: "6 dicembre 2026",
     titolo: "🎯 Indovina il Numero: 219 domande nuove",
