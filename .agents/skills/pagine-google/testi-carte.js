@@ -1,7 +1,7 @@
 module.exports = {
   scopa: {
-    titolo: "Scopa online gratis con gli amici",
-    descr: "Gioca a Scopa online gratis: in due o in tre con le carte napoletane, contro il Bot o con gli amici dal telefono. Fai scopa e prendi il settebello!",
+    titolo: "Scopa online gratis: carte napoletane, anche col Bot",
+    descr: "Gioca a Scopa gratis, senza scaricare niente: carte napoletane, online con gli amici dal telefono o contro il Bot, in due o in tre. Fai scopa!",
     h1: "Scopa online: carte napoletane da giocare con gli amici",
     intro: "La Scopa è il gioco di carte che conoscono tutti, dalla nonna al cugino. Qui la giocate dal telefono, con le 40 carte napoletane, in due o in tre. Gratis, e senza mescolare niente.",
     sezioni: [
@@ -13,8 +13,8 @@ module.exports = {
   },
 
   scopa2v2: {
-    titolo: "Scopa 2 contro 2 online, a coppie con gli amici",
-    descr: "Scopa in quattro, a squadre: tu e il compagno contro due avversari. Gioca online con gli amici dal telefono o contro i Bot. Gratis, per le vostre serate.",
+    titolo: "Scopa a coppie online gratis: 2 contro 2 con gli amici",
+    descr: "Scopa in quattro a coppie, gratis e senza scaricare niente: tu e il compagno contro due, online con gli amici o contro i Bot. Con le carte napoletane.",
     h1: "Scopa 2 contro 2: la Scopa a squadre da fare in quattro",
     intro: "Quattro al tavolo, due squadre, un solo obiettivo: fare più punti degli avversari. È la Scopa che tutti giocano d'estate, adesso sul telefono. Si gioca gratis, anche online con gli amici.",
     sezioni: [
@@ -26,8 +26,8 @@ module.exports = {
   },
 
   scopone: {
-    titolo: "Scopone online gratis con gli amici",
-    descr: "Gioca allo Scopone a coppie online: scientifico o classico, con gli amici dal telefono o contro i Bot. Carte napoletane, napola e scope. Gratis!",
+    titolo: "Scopone online gratis: scientifico o classico, a coppie",
+    descr: "Scopone scientifico o classico gratis, senza scaricare niente: a coppie online con gli amici dal telefono o contro i Bot. Carte napoletane, napola e scope.",
     h1: "Scopone online: scientifico o classico, a coppie con gli amici",
     intro: "Lo Scopone è la Scopa dei veri appassionati: si gioca in quattro, a coppie, e tutte le carte sono già in mano. Qui lo giocate dal telefono, gratis, con le carte napoletane.",
     sezioni: [
