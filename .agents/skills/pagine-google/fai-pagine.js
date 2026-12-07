@@ -108,7 +108,9 @@ function scheda(g, piccola) {   // la tessera di un gioco (come in home: foto, n
 function sezioni(l) {
   return l.map(function (s) {
     return '  <section>\n    <h2>' + h(s.t) + "</h2>\n" + (s.p || []).map(function (p) { return "    <p>" + h(p) + "</p>\n"; }).join("") +
-      (s.li && s.li.length ? "    <ul>\n" + s.li.map(function (x) { return "      <li>" + h(x) + "</li>\n"; }).join("") + "    </ul>\n" : "") + "  </section>\n";
+      (s.li && s.li.length ? "    <ul>\n" + s.li.map(function (x) { return "      <li>" + h(x) + "</li>\n"; }).join("") + "    </ul>\n" : "") +
+      // vedi: [[indirizzo, nome, frase]] = i link ad altre pagine (7 dic 2026, le tre Scope si linkano tra loro)
+      (s.vedi && s.vedi.length ? "    <ul>\n" + s.vedi.map(function (v) { return '      <li><a href="' + v[0] + '">' + h(v[1]) + "</a>: " + h(v[2]) + "</li>\n"; }).join("") + "    </ul>\n" : "") + "  </section>\n";
   }).join("");
 }
 function fatti(g) {
