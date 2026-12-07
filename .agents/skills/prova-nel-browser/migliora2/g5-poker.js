@@ -164,7 +164,11 @@
 
   // =================== g5a: il motore ===================
   COPIONE.aggiungi("g5a", { nome: "Poker, motore: forza7 = miglioreMano, percentuali esatte e veloci, Mano bomba nel motore", fai: async function () {
-    var P = await tel("Paky", { x: 0 }), PK = P.__POKER, note = [];
+    var P = await tel("Paky", { x: 0 }), note = [];
+    // (il Poker si scarica quando serve, dal 4 nov 2026: prima di leggere il motore lo si chiama e lo si aspetta, come bjPronto)
+    if (P.SGCuore && P.SGCuore.precarica) P.SGCuore.precarica("poker");
+    await W.aspetta(function () { return P.__POKER && P.__POKER.creaMotore; }, 20000);
+    var PK = P.__POKER;
     if (!PK || !PK.forza7 || !PK.percentuali) no("__POKER non ha forza7 e percentuali");
     function mazzoDa(semi, ranghi) { var m = []; semi.forEach(function (s) { ranghi.forEach(function (v) { m.push({ v: v, s: s }); }); }); for (var i = m.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = m[i]; m[i] = m[j]; m[j] = x; } return m; }
     var tutti = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];

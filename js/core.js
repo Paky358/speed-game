@@ -2806,6 +2806,8 @@
     presenta: function (o) { Object.keys(o || {}).forEach(function (id) { PRESENTA[id] = o[id]; }); },   // 🎬 la frase corta e la durata di ogni gioco (js/elenco-giochi.js)
     registra: function (gioco) { if (cuore.unisciScheda && cuore.unisciScheda(gioco)) return; giochiReg.push(gioco); ordinaGiochi(); },   // (va al suo posto nell'ordine del proprietario: se non c'è, in fondo. 📦 Il gioco che arriva dopo la sua scheda si copia dentro la scheda: js/cuore/scarica.js)
     audioCtx: audioCtx,
+    // 🖥️ (7 dic 2026) la larghezza massima della colonna dei giochi: 600 sul telefono e sul tablet, di più sul computer (css/styles.css, «REVEL HOUSE SUL COMPUTER»)
+    colonna: function () { var a = document.getElementById("app"), m = a ? parseFloat(getComputedStyle(a).maxWidth) : NaN; return m > 0 ? m : 600; },
     listaProfilo: listaProfilo, salvaListaProfilo: salvaListaProfilo,   // liste salvate sul profilo di chi gioca
     // 🤖 i bot fissi, uguali in tutti i giochi: { id, nome, omino, frase, livello: "facile"|"medio"|"difficile", bot: true }
     // prendi(n, { livello, escludi: [nomi o id], caso }) = n bot diversi (stessi nello stesso ordine, se no a sorte con caso: true)

@@ -9,13 +9,41 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 547,
+    v: 550,
     data: "7 dicembre 2026",
     titolo: "🔑 «Ho già un profilo» in grande, e il telefono si ricorda di te",
     descrizione: [
       "🔑 Nella prima schermata e quando apri il link di un amico, sotto «▶ Gioca» c'è «🔑 Ho già un profilo» bello grande: chi ha già il suo profilo lo trova subito.",
       "👋 Se sei uscito con «Esci», lì il telefono ti propone il tuo nome: «🔑 Rientra come Paky» (un tocco, se sei entrato senza password) o «🔑 Entra come Paky» (basta la password).",
       "📱 Anche giocando dal sito, senza installare l'app, il telefono si ricorda di te: chiudi e riapri, ricarichi, apri il link di un amico o torni il giorno dopo e sei già dentro."
+    ]
+  },
+  {
+    v: 549,
+    data: "7 dicembre 2026",
+    titolo: "🟣 Black Jack e Poker col tavolo viola",
+    descrizione: [
+      "🟣 Al Black Jack e al Poker si gioca sullo stesso tavolo della Scopa: il panno viola, la sponda di legno di noce e il filo d'ottone.",
+      "🃏 Carte, fiches, tasti e scritte restano al loro posto: cambia solo il tavolo."
+    ]
+  },
+  {
+    v: 548,
+    data: "7 dicembre 2026",
+    titolo: "🖥️ Revel House più bella sul computer",
+    descrizione: [
+      "🖥️ Sul computer la prima schermata è larga: 4 o 5 giochi per riga, così li vedi quasi tutti subito.",
+      "🃏 Sugli schermi grandi i giochi si allargano con lo schermo: nella Scopa le carte sono molto più grandi.",
+      "🖱️ Col mouse si gioca come col dito: nell'Air Hockey la racchetta va dove clicchi. Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 547,
+    data: "7 dicembre 2026",
+    titolo: "I giochi di carte col tavolo viola",
+    descrizione: [
+      "🟣 Scopa, Scopa a coppie, Scopone, Black Jack e Poker hanno la copertina nuova in prima pagina, tutte col panno viola.",
+      "🂡 Il Poker ha un'immagine tutta nuova: la coppia d'assi scoperta e le fiche spinte al centro."
     ]
   },
   {

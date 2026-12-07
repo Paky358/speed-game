@@ -1402,7 +1402,7 @@
       return cacheFig[k];
     }
     function misure(st) {
-      var A = Math.min(window.innerWidth || 375, 600) - 46, wH = Math.max(40, Math.min(70, Math.floor((A - 4 * 8) / 5)));
+      var A = Math.min(window.innerWidth || 375, (window.SG && SG.colonna ? SG.colonna() : 600)) - 46, wH = Math.max(40, Math.min(70, Math.floor((A - 4 * 8) / 5)));
       var M = C().misureStanza4("scopone", wH, 2);
       // (online la stanza si rifà anche quando cambia chi siede o da che posto si guarda: un amico esce e arriva un Bot)
       var chi = st ? (st.io || 0) + "|" + [1, 2, 3].map(function (s) { return st.nomi[s]; }).join(",") : "";
