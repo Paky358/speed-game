@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 547,
+    data: "7 dicembre 2026",
+    titolo: "I giochi di carte col tavolo viola",
+    descrizione: [
+      "🟣 Scopa, Scopa a coppie, Scopone, Black Jack e Poker hanno la copertina nuova in prima pagina, tutte col panno viola.",
+      "🂡 Il Poker ha un'immagine tutta nuova: la coppia d'assi scoperta e le fiche spinte al centro."
+    ]
+  },
+  {
     v: 546,
     data: "7 dicembre 2026",
     titolo: "🎮 «Prova anche» in tutti i giochi",
