@@ -400,7 +400,10 @@
       ".stp-chip canvas,.stp-punti.due .stp-chip canvas,.stp-punti.grandi .stp-chip canvas{display:none}",
       ".stp-chip{padding-left:9px;gap:0}.stp-chip:before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--col)}",
       ".stp-chip .n{font-size:12.5px;font-weight:800;color:var(--o-testo,#f4f5fb);text-overflow:clip}.stp-punti.due .stp-chip .n{font-size:11.5px}.stp-punti.grandi .stp-chip .n{font-size:15px}",
-      ".stp-punti.grandi .stp-chip{padding-left:12px}.stp-punti.riga .stp-chip .n{max-width:none}.stp-punti.riga .stp-chip{min-width:72px}"
+      ".stp-punti.grandi .stp-chip{padding-left:12px}.stp-punti.riga .stp-chip .n{max-width:none}.stp-punti.riga .stp-chip{min-width:72px}",
+      // 🖥️ sul computer (7 dic 2026, «💻 Tutti i giochi belli sul computer»): la schermata del gioco larga quanto la colonna del computer
+      // (a 1920x1080 circa 840 px), non più ferma a 520 con due fasce scure ai lati. Sul telefono e sul tablet resta 520
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.st-vista{max-width:none}}"
     ].join("");
     document.head.appendChild(st);
   }

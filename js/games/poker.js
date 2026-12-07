@@ -1811,6 +1811,11 @@
     s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "Ok", onclick: t.esci }));
     t.mostra(s);
   }
+  // 🖥️ IL TAVOLO LARGO SUL COMPUTER (7 dic 2026, «💻 Tutti i giochi belli sul computer»): sul computer il tavolo prende tutta la
+  // larghezza dello schermo (l'ovale in orizzontale). L'interruttore: true = acceso per tutti sul computer (il telefono non cambia
+  // comunque), false = com'era. Per le foto e le prove window.__pcLargo = true prima del gioco
+  var PC_LARGO = false;
+  function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
   var cssFatto = false;
   function stile() {
     if (cssFatto) return; cssFatto = true;
@@ -1828,6 +1833,7 @@
       ".pk-tastino{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer;flex:none}",
       ".pk-info{flex:1;min-width:0;font-size:.78rem;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".pk-tavolo{position:relative;flex:1 1 auto;min-height:0}",
+      pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.g-poker .pk-tavolo){max-width:var(--col-largo,1320px)}}" : "",
       // 🟣 (7 dic 2026, il proprietario: «fai viola anche il tavolo di Black Jack e Poker, uguale al panno viola della Scopa») il feltro è
       // il legno di noce della Scopa (la sponda, 9 px tutto intorno) e dentro il panno viola, col filo d'ottone dove si incontrano
       ".pk-feltro{position:absolute;left:3%;right:3%;top:5%;bottom:5%;border-radius:50%;background:" + TV.legno + ";box-shadow:inset 0 2px 0 rgba(255,214,170,.3),inset 0 -3px 6px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}",

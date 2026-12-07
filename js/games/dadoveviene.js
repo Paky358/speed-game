@@ -1277,6 +1277,8 @@
       ".dd-curio{font-size:.78rem;font-weight:700;line-height:1.3;opacity:.92}",
       ".dd-avanti{margin:0}",
       ".dd-scena.dd-scrivo .dd-foto{flex:0 0 76px;min-height:76px}.dd-scena.dd-scrivo .dd-ind{-webkit-line-clamp:1}",
+      // sul computer non c'è la tastiera del telefono: mentre si scrive la foto resta grande
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.dd-scena.dd-scrivo .dd-foto{flex:1 1 auto;min-height:120px}.dd-scena.dd-scrivo .dd-ind{-webkit-line-clamp:2}}",
       ".dd-fac{flex:none;display:flex;justify-content:center}",
       ".dd-avviso{position:absolute;left:12px;right:12px;top:24%;text-align:center;font-weight:900;font-size:1.25rem;color:#ffd43b;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;pointer-events:none}",
       ".dd-avviso.si{color:#8ce99a}.dd-avviso.no{color:#ffe3e3}",

@@ -2808,7 +2808,7 @@
   // tutta l'app: «Tocca …» → «Clicca …», «tocchi» → «clicchi», «toccare» → «cliccare», «un tocco» → «un clic», «col dito» → «col
   // mouse». NON si tocca il turno: «Tocca a te», «tocca a Giulia», «tocca all'altro» restano; né «la tocca», «si tocca» (una cosa
   // che tocca un'altra). Sul telefono non parte niente. (Niente lookbehind nelle espressioni: i Safari vecchi non le leggono.)
-  var CLIC_TURNO = /^\s+((a|ad|al|allo|alla|ai|agli|alle)(\s|$)|all['’])/i, CLIC_PRIMA = /(^|[\s(«"'])(la|lo|li|le|si|ti|mi|ci|vi|ne|gli|che|chi|non|palla|pallina|bianca|disco|pedina|carta|ruota|nessuno)\s+$/i;
+  var CLIC_TURNO = /^\s+((a|ad|al|allo|alla|ai|agli|alle)(\s|$)(?!(ritmo|tempo|raffica)(?![A-Za-zÀ-ÿ]))|all['’])/i, CLIC_PRIMA = /(^|[\s(«"'])(la|lo|li|le|si|ti|mi|ci|vi|ne|gli|che|chi|non|palla|pallina|bianca|disco|pedina|carta|ruota|nessuno)\s+$/i;
   var CLIC_NUM = /(^|[\s(«])(i|due|tre|quattro|cinque|dei|pochi|tanti|troppi|\d+)\s+$/i;
   function cliccaTesto(s) {
     if (!/occ|dito/i.test(s)) return s;
@@ -2831,9 +2831,23 @@
     var SALTA = /^(INPUT|TEXTAREA|SCRIPT|STYLE|CANVAS|svg|SVG)$/;
     function uno(n) {
       var p = n.parentNode; if (!p || SALTA.test(p.nodeName) || p.isContentEditable) return;
-      var v = n.nodeValue; if (!v || !/occ|dito/i.test(v)) return;
-      var w = cliccaTesto(v); if (w !== v) n.nodeValue = w;
+      var v = n.nodeValue; if (!v || !(/occ|dito/i.test(v) || (MON_NO && v.indexOf("🪙") >= 0))) return;
+      var w = cliccaTesto(v); if (MON_NO) w = w.split("🪙").join("💰");
+      if (w !== v) n.nodeValue = w;
     }
+    // 🪙 la moneta è un'emoji del 2020: Windows 10 non la conosce e la mostra come un quadratino vuoto. Lì (solo sul computer) diventa 💰.
+    // Si prova a disegnarla: se non esce niente di colorato, il computer non ce l'ha
+    function monetaNo() {
+      try {
+        var c = document.createElement("canvas"); c.width = c.height = 32;
+        var x = c.getContext("2d"); x.fillStyle = "#000"; x.textBaseline = "top"; x.font = "24px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+        x.fillText("🪙", 2, 2);
+        var d = x.getImageData(0, 0, 32, 32).data;
+        for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 40 && (Math.abs(d[i] - d[i + 1]) > 30 || Math.abs(d[i + 1] - d[i + 2]) > 30)) return false;
+        return true;
+      } catch (e) { return false; }
+    }
+    var MON_NO = false;
     function tutto(r) {
       if (r.nodeType === 3) { uno(r); return; }
       if (r.nodeType !== 1 || SALTA.test(r.nodeName)) return;
@@ -2844,6 +2858,7 @@
     var mq = mqComputer(), obs = null;
     function accendi() {
       if (obs || !mq || !mq.matches) return;
+      MON_NO = monetaNo();
       obs = new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {
           var m = muts[i];

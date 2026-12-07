@@ -343,6 +343,8 @@
       // chi guarda: in basso c'è la targhetta del core (alta 44 px + 10): la si lascia libera
       ".d4-scena.con-targa{padding-bottom:calc(60px + env(safe-area-inset-bottom));--d4w:min(88vw,calc(var(--alt,100dvh) - 282px),500px)}",
       ".d4-scena.con-targa.con-fa{--d4w:min(88vw,calc(var(--alt,100dvh) - 340px),500px)}",
+      // sul computer il tabellone cresce con lo schermo (il telefono non cambia)
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.d4-scena{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 232px),680px)}.d4-scena.con-fa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 290px),680px)}.d4-scena.con-targa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 282px),680px)}.d4-scena.con-targa.con-fa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 340px),680px)}}",
       ".d4-nota{flex:1 1 100%;margin:0;text-align:center;font-weight:700;font-size:.92rem;color:var(--o-tenue)}",
       // «Uscire dalla partita?» sopra la tavola
       ".d4-chiedi{position:absolute;inset:0;z-index:20;background:rgba(9,11,22,.6);display:flex;align-items:center;justify-content:center;padding:20px}",

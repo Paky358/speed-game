@@ -1102,8 +1102,11 @@
   // le misure, da quelle vere del riquadro (W × H): o.lati = a coppie (gli avversari ai lati: la fila del tavolo è più stretta)
   function misurePiatto(W, H, o) {
     var kp = kPc(), wT = Math.max(40, Math.min(Math.round(84 * kp), Math.round(W * 0.145))), hT = Math.round(wT * ASP_CARTA);   // (🖥️ kp: sul computer i tetti crescono con la colonna; sul telefono 1)
-    var due = !!(o && o.dueFile);             // lo Scopone: dieci carte in mano, su due file (6 dietro, 4 davanti)
-    var wH = due ? Math.max(48, Math.min(Math.round(100 * kp), Math.round(W * 0.175))) : Math.max(56, Math.min(Math.round(120 * kp), Math.round(W * 0.21))), hH = Math.round(wH * ASP_CARTA);
+    var largo = pcLargo() && W > H * 1.1;     // (🖥️ il tavolo largo del computer: la colonna stretta è sempre più alta che larga)
+    var due = !!(o && o.dueFile) && !largo;   // lo Scopone: dieci carte in mano, su due file (6 dietro, 4 davanti); sul tavolo largo una fila sola
+    var wH = due ? Math.max(48, Math.min(Math.round(100 * kp), Math.round(W * 0.175))) : Math.max(56, Math.min(Math.round(120 * kp), Math.round(W * 0.21)));
+    if (largo && o && o.dueFile) wH = Math.min(wH, Math.floor((W - 40) / 10.5));   // (le dieci carte dello Scopone su una fila: ci stanno tutte, appena accavallate)
+    var hH = Math.round(wH * ASP_CARTA);
     var gap = Math.max(5, Math.round(W * 0.018));
     var latoW = o && o.lati ? Math.max(62, Math.round(W * 0.175)) : 8;
     var K = Math.max(3, Math.floor((W - 2 * latoW + gap) / (wT + gap)));   // quante carte in una fila
@@ -1115,7 +1118,7 @@
     var fondo2 = riga1 + hT / 2 + 8 + hT;     // dove finisce la seconda fila: mai sulla riga del mazzo
     if (fondo2 > lineaY - 6) riga1 -= Math.round(fondo2 - (lineaY - 6));
     riga1 = Math.max(riga1, 64 + hT / 2 + 40);
-    var tavSu = 116, largo = pcLargo() && W > H * 1.25;                          // dove comincia il tavolo: sotto chi sta di fronte, con un po' d'aria sotto il suo nome (le carte in tavola stanno al centro fra qui e la riga del mazzo)
+    var tavSu = 116;                          // dove comincia il tavolo: sotto chi sta di fronte, con un po' d'aria sotto il suo nome (le carte in tavola stanno al centro fra qui e la riga del mazzo)
     return { fila: largo ? Math.max(TAV_FILA, Math.min(8, K)) : TAV_FILA, W: W, H: H, wT: wT, hT: hT, wH: wH, hH: hH, gap: gap, K: K, latoW: latoW, manoTop: manoTop, lineaY: lineaY, riga1: riga1, due: due, fila2: fila2, spondaY: spondaY, tavSu: tavSu };
   }
   // 🪵 la sponda di noce in basso, dove sta la mia mano (come il Biliardo: il legno di Gemini, il filo d'ottone, i rombi di

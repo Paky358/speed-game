@@ -978,6 +978,8 @@
     ".bj-esiti{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.78rem;color:#ffe58a;max-height:62px;overflow:hidden}.bj-esiti b{color:#fff}",
     // IL BLACK JACK OCCUPA ESATTAMENTE LO SCHERMO: niente da scorrere; sotto altezza fissa, il tavolo prende il resto
     ".bj-wrap{position:fixed;top:0;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;border-radius:0}",
+    // sul computer il tavolo è largo quanto la colonna (prima restava a 560 px e dietro spuntava mezzo titolo)
+    "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.bj-wrap{max-width:var(--col,600px)}}",
     ".bj-sala{flex:1 1 auto;min-height:0;margin:0}",
     ".bj-hero{flex:0 0 150px;height:150px;min-height:0;justify-content:center;overflow:hidden}",
     ".bj-hero.fine{flex:0 0 auto;height:auto;max-height:62%;overflow-y:auto}",
