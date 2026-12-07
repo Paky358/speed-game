@@ -16,7 +16,10 @@ const SIGNIN_OK = { status: 200, contentType: "application/json", body: JSON.str
 let LOOKUP = LOOKUP_OK, TOKEN = TOKEN_OK, SIGNIN = SIGNIN_OK, ACCESSI = 0;
 const FOTO = process.env.FOTO || "D:/SG-revel-prove/accesso"; try { require("fs").mkdirSync(FOTO, { recursive: true }); } catch (e) {}
 const esiti = []; let ok = true;
-function controlla(nome, cond, info) { esiti.push((cond ? "✅ " : "❌ ") + nome + (info ? "  · " + info : "")); if (!cond) ok = false; }
+function controlla(nome, cond, info) { esiti.push((cond ? "✅ " : "❌ ") + nome + (info ? "  · " + info : "")); if (!cond) ok = false; ULTIMO = nome; T_ULTIMO = Date.now(); if (process.env.PASSO) console.log(esiti[esiti.length - 1]); }
+// ⏱ (7 dic 2026) il guardiano: se per 90 s nessun controllo va avanti, dice dov'era e chiude (prima restava appesa per ore)
+let ULTIMO = "(inizio)", T_ULTIMO = Date.now();
+const GUARDIANO = setInterval(() => { if (Date.now() - T_ULTIMO > 90000) { console.log(esiti.join("\n")); console.log("❗ FERMA da 90 s dopo: " + ULTIMO); process.exit(2); } }, 5000);
 async function rispondi(route, r) { if (r === "abort") return route.abort("internetdisconnected"); return route.fulfill(r); }
 async function stato(p) {
   return p.evaluate(() => ({
@@ -175,4 +178,5 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   await b.close();
   console.log(esiti.join("\n"));
   console.log(ok ? "TUTTO OK" : "QUALCOSA NON VA");
+  clearInterval(GUARDIANO);
 })();
