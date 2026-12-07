@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 548,
+    data: "7 dicembre 2026",
+    titolo: "🖥️ Revel House più bella sul computer",
+    descrizione: [
+      "🖥️ Sul computer la prima schermata è larga: 4 o 5 giochi per riga, così li vedi quasi tutti subito.",
+      "🃏 Sugli schermi grandi i giochi si allargano con lo schermo: nella Scopa le carte sono molto più grandi.",
+      "🖱️ Col mouse si gioca come col dito: nell'Air Hockey la racchetta va dove clicchi. Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 547,
     data: "7 dicembre 2026",
     titolo: "I giochi di carte col tavolo viola",
