@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 552,
+    data: "7 dicembre 2026",
+    titolo: "📏 Le tessere dei giochi tutte alte uguali",
+    descrizione: [
+      "📏 Nella prima schermata (e nella scelta del gioco della Sala, del torneo e del voto) le tessere dei giochi sono tutte alte uguali, su ogni telefono e sul computer: prima un nome su due righe, come «La Patata Bollente», allungava tutta la riga.",
+      "✍️ Il nome sta in basso come sempre: se è lungo va su due righe salendo sulla foto, mai tagliato né più piccolo. Giocatori e simbolini sono alla stessa altezza in tutte le tessere."
+    ]
+  },
+  {
     v: 551,
     data: "7 dicembre 2026",
     titolo: "🔒 Ti ricordiamo la password, senza disturbare",

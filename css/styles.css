@@ -3688,6 +3688,18 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .icona{ width:auto; aspect-ratio:auto; font-size:1.3rem; padding:0; }
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .info{ flex:0 1 auto; padding:0; }
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .info h2{ font-size:.95rem; }
+/* 📏 TUTTE ALTE UGUALI (7 dic 2026, il proprietario dal suo Samsung: «tutti i giochi hanno la stessa altezza o alcuni sono più alti
+   e alcuni più bassi?»): prima un nome su due righe («La Patata Bollente») allungava tutta la riga. Ora il nome ha il posto di UNA
+   riga, in basso; se va a capo le righe in più SALGONO sopra la foto (che in basso sfuma già nel buio), mai tagliate né più piccole.
+   La tessera non cresce: foto, nome e «👥 2–12» con i simbolini alla stessa altezza in tutte le tessere (anche sul computer).
+   (justify-content:flex-end in un riquadro più basso del testo: il testo esce dall'alto, non dal basso) */
+.oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera:not(.presto) .info h2{ display:flex; flex-direction:column; justify-content:flex-end;
+  height:1.14em; line-height:1.14; overflow:visible; position:relative; z-index:2;
+  text-shadow:0 1px 2px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.75), 0 0 16px rgba(0,0,0,.5); }
+.oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera:not(.presto) .info .meta{ margin-top:0; }
+/* nella Sala, nel torneo e nel voto sotto c'è una riga in più («Fino a 8», «🏅 … al 1°») che può andare a capo: le righe della
+   griglia sono tutte alte uguali (la più alta) e la riga in più sta sotto, così foto, nome e giocatori restano allineati */
+.oro.scelta-giochi .griglia-giochi.tess-due{ grid-auto-rows:1fr; }
 
 /* ---- in fondo: Proposte, Bug, Serata a punti, Installa l'app ---- */
 .oro .azione{ background:var(--o-carta); color:var(--o-tenue); box-shadow:inset 0 0 0 1px var(--o-filo); }
