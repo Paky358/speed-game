@@ -1,7 +1,7 @@
 module.exports = {
   nomicose: {
     titolo: "Nomi, Cose e Città online con gli amici",
-    descr: "Gioca a Nomi, Cose e Città online con gli amici, gratis dal telefono: esce una lettera, riempi le categorie e votate insieme le parole. Da 2 a 10.",
+    descr: "Gioca a Nomi, Cose e Città online con gli amici, gratis dal telefono: esce una lettera, riempi le categorie e votate le parole. Da 2 a 10. Più di {N} giochi.",
     h1: "Nomi, Cose e Città: il classico della carta e penna, dal telefono",
     intro: "Esce una lettera e tutti si buttano a scrivere: un nome, una cosa, una città, un animale… che comincino proprio con quella lettera. Il gioco di carta e penna delle gite e delle serate, senza più fogli da cercare.",
     sezioni: [
@@ -13,7 +13,7 @@ module.exports = {
   },
   patata: {
     titolo: "La Patata Bollente online: il gioco della bomba",
-    descr: "La Patata Bollente online con gli amici, gratis: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10 giocatori.",
+    descr: "La Patata Bollente online con gli amici, gratis: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10. Più di {N} giochi.",
     h1: "La Patata Bollente: passa la bomba prima che scoppi",
     intro: "Una categoria, una bomba che ticchetta e un telefono da passare di mano in mano. Dì una parola in fretta e lancia la bomba a un amico: a chi scade il tempo, esplode!",
     sezioni: [
@@ -24,7 +24,7 @@ module.exports = {
   },
   unaparola: {
     titolo: "Una parola sola online: il gioco degli indizi",
-    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10 giocatori.",
+    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10. Più di {N} giochi.",
     h1: "Una parola sola: dai l'indizio giusto, ma non uguale agli altri",
     intro: "Uno di voi deve indovinare una parola misteriosa. Tutti gli altri gli danno un aiuto di una sola parola, scritta di nascosto. C'è un trucco: gli indizi uguali si cancellano!",
     sezioni: [
@@ -36,7 +36,7 @@ module.exports = {
   },
   dadoveviene: {
     titolo: "Indovina il Paese dal piatto: gioco online",
-    descr: "Indovina il paese dal piatto, online con gli amici: guarda la foto di un piatto o di un drink e scopri da che paese arriva. Fuoco o ghiaccio? Gratis.",
+    descr: "Indovina il paese dal piatto, online con gli amici: guarda la foto di un piatto o di un drink e scopri da che paese arriva. Gratis. E trovi più di {N} giochi.",
     h1: "Indovina il Paese dal piatto: da dove viene questo piatto o questo drink?",
     intro: "Compare la foto vera di un piatto o di un drink da tutto il mondo. Voi lo guardate, ne discutete e provate a indovinare il paese dal piatto: da dove viene?",
     sezioni: [
@@ -47,7 +47,7 @@ module.exports = {
   },
   quiz: {
     titolo: "Quiz online con amici: rispondete tutti insieme",
-    descr: "Il Quiz online con gli amici, gratis dal telefono: votate la categoria, rispondete tutti insieme e mandate i poteri agli altri. Da 2 a 10 giocatori.",
+    descr: "Il Quiz online con gli amici, gratis dal telefono: votate la categoria, rispondete tutti insieme e mandate i poteri agli altri. Da 2 a 10. Più di {N} giochi.",
     h1: "Il Quiz: rispondete tutti insieme, ma chi sbaglia perde punti",
     intro: "Più di 3.600 domande in 29 categorie, dal calcio ai cartoni animati, e tutti rispondono nello stesso momento, ognuno dal suo telefono. Più sei veloce, più punti prendi; ma se sbagli, li perdi.",
     sezioni: [
@@ -59,7 +59,7 @@ module.exports = {
   },
   stima: {
     titolo: "Indovina il numero: il gioco delle stime online",
-    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate su quella migliore e scoprite il numero vero. Da 2 a 10 giocatori.",
+    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate sulla migliore e scoprite il numero vero. Da 2 a 10. Più di {N} giochi.",
     h1: "Indovina il Numero: chi ci va più vicino?",
     intro: "Quante volte al minuto batte il cuore di un colibrì? E quanti anni è vissuto il cavallo più vecchio della storia? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
     sezioni: [
@@ -71,7 +71,7 @@ module.exports = {
   },
   muro: {
     titolo: "Il Muro online: quiz a squadre con gli amici",
-    descr: "Gioca al Muro online con gli amici, gratis dal telefono: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.",
+    descr: "Il Muro online con gli amici, gratis dal telefono: uno risponde, l'altro scommette le palline sul muro senza vedere la domanda. Più di {N} giochi.",
     h1: "Il Muro: uno risponde, l'altro scommette le palline",
     intro: "Un gioco di squadra pieno di fiducia: uno di voi risponde a una domanda, il suo compagno non la vede e scommette comunque su quanto la sa. Poi le palline cadono sul muro.",
     sezioni: [
@@ -82,7 +82,7 @@ module.exports = {
   },
   prezzo: {
     titolo: "Indovina il prezzo online gratis: il quiz dei prezzi",
-    descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis e senza scaricare niente.",
+    descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis, tra più di {N} giochi.",
     h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
@@ -93,7 +93,7 @@ module.exports = {
   },
   ruota: {
     titolo: "La Ruota Fortunata: il gioco della ruota online gratis",
-    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online con gli amici, sullo stesso telefono o contro i Bot.",
+    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online o sullo stesso telefono, anche coi Bot. Più di {N} giochi.",
     h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
@@ -104,7 +104,7 @@ module.exports = {
   },
   asta: {
     "titolo": "Gioco dell'asta online: zombie o colpo in banca",
-    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Chi ce la fa?",
+    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Più di {N} giochi.",
     "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
     "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
@@ -144,7 +144,7 @@ module.exports = {
   },
   scalinata: {
     titolo: "La Scalinata online: gioco di bluff con i numeri",
-    descr: "La Scalinata online con gli amici, gratis: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8, anche con i Bot.",
+    descr: "La Scalinata online con gli amici, gratis: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8, coi Bot. Più di {N} giochi.",
     h1: "La Scalinata: scegli un numero che nessun altro sceglierà",
     intro: "Una scala, tanti giocatori e una scelta segreta ogni round: 1, 3 o 5 gradini. Se qualcuno sceglie come te, restate fermi. Il primo in cima vince!",
     sezioni: [
@@ -155,7 +155,7 @@ module.exports = {
   },
   horto: {
     titolo: "Corsa dei cavalli online con gli amici: Al Galoppo!",
-    descr: "Al Galoppo! è la corsa dei cavalli dal telefono, gratis: frusta a ritmo per accelerare e gestisci l'energia. Contro i Bot o online fino a 8.",
+    descr: "Al Galoppo! è la corsa dei cavalli dal telefono, gratis: frusta a ritmo per accelerare e gestisci l'energia. Contro i Bot o online fino a 8. Più di {N} giochi.",
     h1: "Al Galoppo! La corsa dei cavalli da fare con gli amici",
     intro: "Cancelletti aperti, si parte! Tocca la frusta a ritmo giusto per dare la spinta al tuo cavallo, ma occhio all'energia: se la finisci, ti fermi sul più bello.",
     sezioni: [
@@ -166,7 +166,7 @@ module.exports = {
   },
   pallamatta: {
     titolo: "Palla Matta online: il gioco dei pioli, gratis",
-    descr: "Palla Matta online gratis: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o in sfida con gli amici fino a 4.",
+    descr: "Palla Matta online gratis: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o con gli amici fino a 4. Più di {N} giochi.",
     h1: "Palla Matta: fai rimbalzare la pallina e fai scoppiare i pioli",
     intro: "Mira, tira e guarda la pallina rimbalzare in mille direzioni. Con 10 palline devi far scoppiare tutti i pioli arancioni: sembra facile, ma non lo è.",
     sezioni: [

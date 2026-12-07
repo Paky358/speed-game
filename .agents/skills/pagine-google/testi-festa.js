@@ -1,7 +1,7 @@
 module.exports = {
   pecoranera: {
     titolo: "Tutti d'Accordo online: pensa come il gruppo",
-    descr: "Tutti d'Accordo: tutti rispondono alla stessa domanda e vince chi scrive la risposta più scontata. Online con gli amici o su un telefono solo, gratis.",
+    descr: "Tutti d'Accordo: tutti rispondono alla stessa domanda e vince chi scrive la risposta più scontata. Online o su un telefono solo, gratis. Più di {N} giochi.",
     h1: "Tutti d'Accordo: vince chi la pensa come il gruppo",
     intro: "Esce una domanda, tutti scrivono di nascosto la prima risposta che viene in mente a tutti. Chi si distingue resta a bocca asciutta: qui vince chi la pensa come tutti gli altri. Si gioca dal telefono, in compagnia, da 3 a 10 persone.",
     sezioni: [
@@ -14,7 +14,7 @@ module.exports = {
 
   impostore: {
     titolo: "Il gioco dell'impostore online: L'Infiltrato",
-    descr: "Il gioco dell'impostore online con gli amici: tutti hanno la stessa parola tranne uno. Indizi, sospetti e voto per scoprire chi bluffa. Gratis.",
+    descr: "Il gioco dell'impostore online con gli amici: tutti hanno la stessa parola tranne uno. Indizi, sospetti e voto per scovare chi bluffa. Gratis. Più di {N} giochi.",
     h1: "L'Infiltrato, il gioco dell'impostore: scoprite chi non conosce la parola",
     intro: "Tutti hanno la stessa parola segreta, tranne uno: l'infiltrato. È il gioco dell'impostore delle serate in compagnia: a turno dite un indizio senza svelare troppo, poi votate. Riuscirete a scoprire chi sta bluffando prima che la faccia franca?",
     sezioni: [
@@ -27,7 +27,7 @@ module.exports = {
 
   timeline: {
     titolo: "Linea del tempo online: in che anno è successo?",
-    descr: "Metti gli avvenimenti nell'ordine giusto sulla linea del tempo e sfida gli amici a punti. Gioco gratis da fare dal telefono, online o su un telefono solo.",
+    descr: "Metti gli avvenimenti nell'ordine giusto sulla linea del tempo e sfida gli amici a punti. Gratis dal telefono, online o su un telefono solo. Più di {N} giochi.",
     h1: "La linea del tempo: in che anno è successo?",
     intro: "Esce un avvenimento senza data: scoperte, canzoni, film, eventi storici. Tocca a te decidere dove va nella linea del tempo. Indovini il posto giusto e prendi punti, sbagli e li perdi. Si gioca con gli amici, da soli o in tanti.",
     sezioni: [
@@ -40,7 +40,7 @@ module.exports = {
 
   ordine: {
     titolo: "Parole in Codice online: gioco di parole a squadre",
-    descr: "Gioco di parole a squadre online con gli amici: il capo dà un indizio e la squadra trova le parole giuste. Attenti alla parola nera! Gratis, dal telefono.",
+    descr: "Gioco di parole a squadre online con gli amici: il capo dà un indizio e la squadra trova le parole giuste. Attenti alla parola nera! Gratis. Più di {N} giochi.",
     h1: "Parole in Codice: un indizio, tante parole da trovare",
     intro: "Un tabellone di parole, due o tre squadre e un capo per squadra che dà un solo indizio. Riuscirete a trovare le vostre parole senza toccare la parola nera, quella che fa perdere? Un gioco di parole da fare in compagnia, online dal telefono.",
     sezioni: [
@@ -53,7 +53,7 @@ module.exports = {
 
   scarabocchio: {
     titolo: "Disegna e Indovina online con gli amici, gratis",
-    descr: "Disegna e Indovina: uno disegna una parola segreta, gli altri indovinano scrivendo in chat. Gioco gratis da fare online con gli amici, da 2 a 10.",
+    descr: "Disegna e Indovina: uno disegna una parola segreta, gli altri indovinano scrivendo in chat. Gratis online con gli amici, da 2 a 10. Più di {N} giochi in tutto.",
     h1: "Disegna e Indovina: fai indovinare la parola agli amici",
     intro: "A turno uno di voi disegna una parola segreta sulla lavagna, tutti gli altri provano a indovinarla scrivendo in chat. Più sei veloce, più punti prendi. Non serve saper disegnare: anzi, i disegni peggiori sono i più divertenti.",
     sezioni: [
@@ -66,7 +66,7 @@ module.exports = {
 
   lunghezza: {
     titolo: "Stessa Lunghezza d'Onda online con gli amici",
-    descr: "Il gioco per capire se siete sulla stessa lunghezza d'onda: muovi la lancetta dove pensi sia il bersaglio. Gratis con gli amici, online o su un telefono.",
+    descr: "Il gioco per capire se siete sulla stessa lunghezza d'onda: muovi la lancetta dove pensi sia il bersaglio. Gratis con gli amici. Più di {N} giochi in tutto.",
     h1: "Stessa Lunghezza d'Onda: leggete nel pensiero degli amici",
     intro: "Una scala con due estremi, per esempio Freddo e Caldo, e un bersaglio nascosto. Solo uno sa dov'è, gli altri devono capirlo da un indizio. Quanto vi conoscete davvero? Un gioco da fare con gli amici, ognuno dal suo telefono o tutti intorno a uno.",
     sezioni: [
@@ -79,7 +79,7 @@ module.exports = {
 
   balla: {
     titolo: "La Balla Colossale online: il gioco delle bugie",
-    descr: "Notizie vere ma incredibili con un pezzo mancante: inventa la balla più credibile e scova quella vera. Gioco gratis con gli amici, online o su un telefono.",
+    descr: "Notizie vere ma incredibili con un pezzo mancante: inventa la balla più credibile e scova quella vera. Gratis con gli amici, tra più di {N} giochi.",
     h1: "La Balla Colossale: la verità sembra la bugia",
     intro: "Compare una notizia vera, ma così incredibile che sembra inventata, con un pezzo che manca. Ognuno scrive una balla per completarla, poi si vota quella che sembra vera. Riuscirete a ingannare gli amici? E a non farvi ingannare?",
     sezioni: [
@@ -92,7 +92,7 @@ module.exports = {
 
   memata: {
     titolo: "Memata: crea il meme online con gli amici",
-    descr: "Memata: ricevi un meme famoso coi riquadri vuoti, scrivi il tuo testo e votate i più divertenti. Gioco gratis online con gli amici, da 2 a 10.",
+    descr: "Memata: ricevi un meme famoso coi riquadri vuoti, scrivi il tuo testo e votate i più divertenti. Gratis online con gli amici, da 2 a 10. Più di {N} giochi.",
     h1: "Memata: scrivi il meme che fa ridere di più",
     intro: "A ogni round ricevi un meme famoso con i riquadri vuoti: tocca, scrivi il tuo testo e guarda subito come viene. Poi i meme passano senza nome e si vota il più divertente. Una sfida di battute da fare con gli amici, dal telefono.",
     sezioni: [
@@ -105,7 +105,7 @@ module.exports = {
 
   sipero: {
     titolo: "Una Vita Perfetta… Quasi: party game online",
-    descr: "Party game online per serate con gli amici: costruite la vita perfetta con i Bonus, rovinate quella degli altri con i Malus. Decide il giudice. Gratis.",
+    descr: "Party game online per serate con gli amici: costruite la vita perfetta con i Bonus, rovinate quella degli altri con i Malus. Gratis, tra più di {N} giochi.",
     h1: "Una Vita Perfetta… Quasi: bonus bellissimi, guai assicurati",
     intro: "Immagina una vita perfetta… quasi. Pregi e difetti: ogni squadra costruisce lo scenario più bello con le carte Bonus e rovina quello degli altri con i Malus. Poi un giudice sceglie la vita che vorrebbe vivere. Si gioca con gli amici, da 3 a 10 persone.",
     sezioni: [
@@ -118,7 +118,7 @@ module.exports = {
 
   chidinoi: {
     titolo: "Chi di Noi? Chi è più probabile che… online",
-    descr: "Chi di Noi?: a turno uno è sotto torchio e gli altri indovinano cosa penseranno gli amici. Gioco gratis da fare online con gli amici, da 3 a 10.",
+    descr: "Chi di Noi?: a turno uno è sotto torchio e gli altri indovinano cosa penseranno gli amici. Gratis online, da 3 a 10. Su Revel House trovi più di {N} giochi.",
     h1: "Chi di Noi? Quanto conoscete i vostri amici",
     intro: "A turno uno di voi è sotto torchio e le domande parlano di lui. Scegliete l'immagine giusta, scrivete la battuta, fate il disegno. Vince chi la pensa come gli amici. Un gioco da serate in compagnia, ognuno dal suo telefono.",
     sezioni: [

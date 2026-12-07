@@ -46,3 +46,26 @@
 /* 1 dic 2026: sotto «Gioca ora» la frase del telefono solo sul telefono; col mouse o lo schermo largo quella del computer */
 .gc-pc{display:none}
 @media (hover:hover) and (pointer:fine), (min-width:900px){.gc-tel{display:none}.gc-pc{display:inline}}
+
+/* ▶ (7 dic 2026) «Gioca ora» e, nei giochi col Bot, «Gioca subito contro il Bot» (un tasto pieno solo: l'altro è di vetro) */
+.gc-due{ display:flex; flex-direction:column; gap:8px; margin:0 0 6px; }
+.gc-due .gc-gioca{ margin:0; }
+.gc-gioca.gc-bot{ min-height:50px; padding:11px 18px; font-size:1.02rem; background:var(--carta); color:var(--testo);
+  border:1.5px solid rgba(255,109,151,.55); box-shadow:none; }
+.gc-gioca.gc-bot:hover{ color:var(--testo); border-color:var(--lampone-testo); }
+/* 🎮 (7 dic 2026) la striscia «più di N giochi» con le copertine che scorrono di lato */
+.gc-vetrina{ margin:0 0 16px; }
+.gc-vetrina-tit{ margin:0 0 9px; font-weight:800; font-size:.98rem; line-height:1.3; color:var(--testo); }
+.gc-scorri{ display:flex; gap:9px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; padding:2px 2px 8px; margin:0 -16px; padding-left:16px; padding-right:16px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.gc-scorri::-webkit-scrollbar{ display:none; }
+.gc-scorri .gc-tessera{ flex:0 0 132px; scroll-snap-align:start; border-radius:14px; }
+.gc-scorri .gc-tessera b{ padding:6px 9px 8px; font-size:.84rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gc-scorri .gc-tessera small{ display:none; }
+.gc-scorri-tutti{ flex:0 0 96px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:14px; border:1.5px dashed rgba(255,109,151,.5);
+  color:var(--lampone-testo); font-weight:800; text-decoration:none; font-size:.92rem; }
+@media (min-width:640px){
+  .gc-due{ flex-direction:row; justify-content:center; }
+  .gc-due .gc-gioca{ flex:0 1 320px; }
+  .gc-scorri{ margin:0; padding-left:2px; padding-right:2px; }
+}
