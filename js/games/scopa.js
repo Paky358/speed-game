@@ -656,9 +656,11 @@
   var ASP_CARTA = 1.653; // proporzioni delle immagini (altezza/larghezza)
   // larghezza carta perché maxN carte stiano SEMPRE su una riga (tavolo/mano a dimensione fissa,
   // non cambia col numero di carte): si "vede da più lontano" sugli schermi stretti.
+  // 🖥️ (7 dic 2026) sul computer la colonna è più larga di 600: i tetti delle carte crescono con lei (sul telefono kPc() = 1, niente cambia)
+  function kPc() { var c = window.SG && SG.colonna ? SG.colonna() : 600; return c > 600 ? c / 600 : 1; }
   function larghezza(maxN, gap, cap, availW) {
-    var A = (availW != null ? availW : Math.min(window.innerWidth || 375, 600) - 46);
-    return Math.max(26, Math.min(cap || 70, Math.floor((A - (maxN - 1) * gap) / maxN)));
+    var A = (availW != null ? availW : Math.min(window.innerWidth || 375, (window.SG && SG.colonna ? SG.colonna() : 600)) - 46);
+    return Math.max(26, Math.min(Math.round((cap || 70) * (availW != null ? 1 : kPc())), Math.floor((A - (maxN - 1) * gap) / maxN)));
   }
   // 🤍 BIANCO E ORO — la stanza col tavolo vero resta com'è; barra, targhe, fumetti, avvisi e riepiloghi diventano avorio e oro.
   // Tutto sotto i cartellini dei tre giochi (.g-scopa, .g-scopa2v2, .g-scopone): La Scalinata e Sì però hanno classi con lo stesso prefisso (.sc-, .sp-).
@@ -1089,9 +1091,9 @@
   function piatto() { try { if (localStorage.getItem("sg-tavolo-piatto") === "0") return false; } catch (e) {} return TAVOLO_PIATTO; }
   // le misure, da quelle vere del riquadro (W × H): o.lati = a coppie (gli avversari ai lati: la fila del tavolo è più stretta)
   function misurePiatto(W, H, o) {
-    var wT = Math.max(40, Math.min(84, Math.round(W * 0.145))), hT = Math.round(wT * ASP_CARTA);
+    var kp = kPc(), wT = Math.max(40, Math.min(Math.round(84 * kp), Math.round(W * 0.145))), hT = Math.round(wT * ASP_CARTA);   // (🖥️ kp: sul computer i tetti crescono con la colonna; sul telefono 1)
     var due = !!(o && o.dueFile);             // lo Scopone: dieci carte in mano, su due file (6 dietro, 4 davanti)
-    var wH = due ? Math.max(48, Math.min(100, Math.round(W * 0.175))) : Math.max(56, Math.min(120, Math.round(W * 0.21))), hH = Math.round(wH * ASP_CARTA);
+    var wH = due ? Math.max(48, Math.min(Math.round(100 * kp), Math.round(W * 0.175))) : Math.max(56, Math.min(Math.round(120 * kp), Math.round(W * 0.21))), hH = Math.round(wH * ASP_CARTA);
     var gap = Math.max(5, Math.round(W * 0.018));
     var latoW = o && o.lati ? Math.max(62, Math.round(W * 0.175)) : 8;
     var K = Math.max(3, Math.floor((W - 2 * latoW + gap) / (wT + gap)));   // quante carte in una fila
@@ -1808,12 +1810,12 @@
     var alt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alt")) || window.innerHeight || 700;
     var k = alt + "x" + (window.innerWidth || 0), c = stanzaCorr[gioco];
     if (!c || c.k !== k) c = stanzaCorr[gioco] = { k: k, v: 0, fatto: false };
-    var scW = Math.min(window.innerWidth || 375, 600);   // la stanza va da bordo a bordo
+    var scW = Math.min(window.innerWidth || 375, (window.SG && SG.colonna ? SG.colonna() : 600));   // la stanza va da bordo a bordo
     var manoH = righeMano * Math.round(wH * ASP_CARTA) + (righeMano - 1) * 6;
     var scH = Math.max(300, Math.min(900, Math.round(alt - (manoH + 52) + c.v)));
     var pianoW = Math.round(scW * 1.14), pianoH = Math.round(scH * (illu() && aProp() ? 0.5 : 0.6));   // (3° tempo giro 3: con gli avatar illustrati il tavolo è meno profondo e meno vuoto, e gli avatar gli stanno più vicini)
     var tavAw = Math.min((pianoW - 24) * 0.94 - 4, scW - 22) * kTav(1), tavAh = (pianoH - 24) * 0.87 * kTav(1);
-    var wT = Math.max(26, Math.min(110, Math.floor((tavAw - 15) / 4), Math.floor((tavAh - 5) / 2 / ASP_CARTA)));
+    var wT = Math.max(26, Math.min(Math.round(110 * kPc()), Math.floor((tavAw - 15) / 4), Math.floor((tavAh - 5) / 2 / ASP_CARTA)));
     return { alt: alt, scW: scW, scH: scH, pianoW: pianoW, pianoH: pianoH, tavAw: tavAw, tavAh: tavAh, wT: wT, corr: c };
   }
   // dopo il montaggio: se avanza o manca spazio sotto la mensola, rifà subito la stanza della misura giusta (una volta per schermo)
@@ -1991,7 +1993,7 @@
   function misureScopa(sotto) {   // sotto: px in più sotto la mensola (la fila delle faccine di chi guarda)
     sotto = sotto || 0;
     var wH = larghezza(3, 10, 104);   // mano max 3
-    var scW = Math.min(window.innerWidth || 375, 600);   // la stanza va da bordo a bordo
+    var scW = Math.min(window.innerWidth || 375, (window.SG && SG.colonna ? SG.colonna() : 600));   // la stanza va da bordo a bordo
     // altezza della stanza: TUTTO lo spazio che resta sullo schermo vero (--alt), poi corretta misurando dopo il montaggio
     var alt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alt")) || window.innerHeight || 700;
     var chiave = alt + "x" + (window.innerWidth || 0) + (sotto ? "f" + sotto : "");
@@ -2193,10 +2195,10 @@
     var maxPosto = 0; for (sid in scSlot) maxPosto = Math.max(maxPosto, scSlot[sid] + 1);
     var nPosti = Math.max(8, maxPosto);
     // carte in tavola: grandezza FISSA (8 posti, 4 per fila, 2 file); solo con 9 o più si rimpiccioliscono quanto basta
-    var wT = Math.min(110, Math.floor((Mi.tavAw - 15) / 4), Math.floor((Mi.tavAh - 5) / 2 / ASP_CARTA));
+    var wT = Math.min(Math.round(110 * kPc()), Math.floor((Mi.tavAw - 15) / 4), Math.floor((Mi.tavAh - 5) / 2 / ASP_CARTA));
     if (carteTav.length > 8) {
       for (var pr = 1, best = 0; pr <= carteTav.length; pr++) {
-        var rr = Math.ceil(carteTav.length / pr), ww = Math.min(110, Math.floor((Mi.tavAw - (pr - 1) * 5) / pr), Math.floor((Mi.tavAh - (rr - 1) * 5) / rr / ASP_CARTA));
+        var rr = Math.ceil(carteTav.length / pr), ww = Math.min(Math.round(110 * kPc()), Math.floor((Mi.tavAw - (pr - 1) * 5) / pr), Math.floor((Mi.tavAh - (rr - 1) * 5) / rr / ASP_CARTA));
         if (ww > best) best = ww;
       }
       wT = Math.min(wT, best);

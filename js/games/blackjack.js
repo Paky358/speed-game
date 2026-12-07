@@ -2399,7 +2399,7 @@
       var gi = vm.giocatori.indexOf(g);
       var box = el("div", { class: "bj-mani" });
       // tutte le mani in fila: stessa misura per tutte le carte; se non ci stanno si sovrappongono un po'
-      var larga = (Math.min(560, window.innerWidth || 375) - 12) * (dove ? 0.46 : 0.62), nm = g.mani.length, tot = 0;
+      var larga = (Math.min((window.SG && SG.colonna ? SG.colonna() : 600) - 40, window.innerWidth || 375) - 12) * (dove ? 0.46 : 0.62), nm = g.mani.length, tot = 0;
       g.mani.forEach(function (m) { tot += m.carte.length; });
       var w = Math.max(30, Math.min(62, Math.floor((larga - nm * 18 - tot * 6) / Math.max(1, tot))));   // piccole: le carte si vedono già in grande nello zoom
       var serve = tot * (w + 6) + nm * 18, sovr = tot > nm && serve > larga ? Math.ceil((serve - larga) / (tot - nm)) : 0;

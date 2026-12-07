@@ -32,9 +32,10 @@
   // sotto). L'online (spento) userebbe 1.7 fisso, uguale per i due telefoni.
   function impostaASP(a) { ASP = a; KH = (1 - 2 * BORDO) * ASP + 2 * BORDO; campoCache = null; }
   // altezza VERA dello schermo (misurata da core.js in --alt): il campo va da bordo a bordo, fino in fondo
+  function colonna() { return window.SG && SG.colonna ? SG.colonna() : 600; }   // 🖥️ 600 sul telefono, di più sul computer
   function altezzaSchermo() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alt")) || window.innerHeight || 640; }
   function aspSchermo() {
-    var w = Math.min(600, window.innerWidth || 360), h = altezzaSchermo();
+    var w = Math.min(colonna(), window.innerWidth || 360), h = altezzaSchermo();
     return clamp(((h / w) - 2 * BORDO) / (1 - 2 * BORDO), 1.4, 2.5);
   }
   function geo(cssW) { var B = cssW * BORDO, F = cssW - 2 * B; return { B: B, F: F, H: F * ASP + 2 * B }; }
@@ -368,7 +369,7 @@
     // il campo deve ENTRARE TUTTO nello schermo (tutte e due le porte visibili senza scorrere):
     // si adatta sia alla larghezza sia all'altezza disponibile, mantenendo le proporzioni (ASP).
     var vw = window.innerWidth || 360;
-    var maxW = Math.min(600, Math.floor(vw));
+    var maxW = Math.min(colonna(), Math.floor(vw));
     var maxH = Math.max(240, Math.floor(altezzaSchermo()));
     var cssW, cssH;
     if (maxW * KH <= maxH) { cssW = maxW; cssH = Math.round(maxW * KH); }     // limita la larghezza
@@ -390,7 +391,7 @@
     var rect = C.cv.getBoundingClientRect();
     var sch = C.cv.closest(".schermata"), topRel = sch ? rect.top - sch.getBoundingClientRect().top : rect.top;   // (misurato rispetto alla schermata: l'animazione d'entrata non conta)
     var disp = altezzaSchermo() - Math.max(0, topRel);          // spazio dall'alto del campo al fondo schermo
-    var maxW = Math.min(600, Math.floor(window.innerWidth || 360));
+    var maxW = Math.min(colonna(), Math.floor(window.innerWidth || 360));
     var maxH = Math.max(200, Math.floor(disp));
     var cssW, cssH;
     if (maxW * KH <= maxH) { cssW = maxW; cssH = Math.round(maxW * KH); }
