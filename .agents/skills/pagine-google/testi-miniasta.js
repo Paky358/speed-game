@@ -1,8 +1,8 @@
 /* La pagina della Mini Asta (scritta a parte: il titolo B scelto dal proprietario il 27 nov 2026, col nome nuovo «Mini Asta del Fanta») */
 module.exports = {
   astafanta: {
-    titolo: "Mini Asta del Fanta: l'asta online, poi la giornata",
-    descr: "L'asta del fantacalcio online con gli amici: 20 crediti, 5 calciatori veri di Serie A a testa, poi la giornata e vince chi fa più fantapunti. Gratis.",
+    titolo: "Mini Asta del Fanta: gioco dell'asta online gratis",
+    descr: "L'asta del fantacalcio online con gli amici, gratis e senza scaricare niente: 5 calciatori veri di Serie A a testa, poi la giornata. Anche su un telefono.",
     h1: "Mini Asta del Fanta: l'asta con gli amici, poi la giornata",
     intro: "Tutto il bello dell'asta del fantacalcio, online con gli amici, senza aspettare settembre né la domenica: vi sfidate a colpi di rilanci sui calciatori veri di Serie A, poi la giornata si gioca subito, davanti a voi, e i fantapunti arrivano in diretta.",
     sezioni: [

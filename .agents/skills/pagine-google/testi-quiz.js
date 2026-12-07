@@ -81,8 +81,8 @@ module.exports = {
     ]
   },
   prezzo: {
-    titolo: "Indovina il prezzo online: il quiz dei prezzi",
-    descr: "Indovina il prezzo online con gli amici: quanto costano le cose vere? L'Offerta, i giochi a premi e la Vetrina finale. Gratis, da 1 a 8 giocatori.",
+    titolo: "Indovina il prezzo online gratis: il quiz dei prezzi",
+    descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis e senza scaricare niente.",
     h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
@@ -92,8 +92,8 @@ module.exports = {
     ]
   },
   ruota: {
-    titolo: "Gioco della ruota online: indovina la frase",
-    descr: "Il gioco della ruota online con gli amici: gira, chiama le consonanti, compra le vocali e indovina la frase prima degli altri. Gratis, anche contro i Bot.",
+    titolo: "La Ruota Fortunata: il gioco della ruota online gratis",
+    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online con gli amici, sullo stesso telefono o contro i Bot.",
     h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
@@ -103,8 +103,8 @@ module.exports = {
     ]
   },
   asta: {
-    "titolo": "L'Asta online: zombie o colpo in banca con gli amici",
-    "descr": "L'Asta online con gli amici, gratis: compra all'asta il kit contro gli zombie o la banda per il colpo in banca, poi un racconto dice chi ce la fa.",
+    "titolo": "Gioco dell'asta online: zombie o colpo in banca",
+    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Chi ce la fa?",
     "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
     "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
