@@ -55,10 +55,11 @@
   pezzo("trisgigante", "js/games/trisgigante.js");
   pezzo("drop4", "js/games/drop4.js", "scopa");
   pezzo("navale", "js/games/navale.js", "scopa");
-  pezzo("scopa", "data/scopa-battute.js js/games/scopa.js");   // (anche le carte, la musica e le frasi per gli altri giochi)
+  pezzo("tavolo", "js/tavolo-viola.js");   // 🟣 il tavolo viola (panno, noce e filo d'ottone) in comune: Scopa, Scopa a coppie, Scopone, Black Jack e Poker
+  pezzo("scopa", "data/scopa-battute.js js/games/scopa.js", "tavolo");   // (anche le carte, la musica e le frasi per gli altri giochi)
   pezzo("scopa2", "js/games/scopa2.js", "scopa");
   pezzo("scopone", "js/games/scopone.js", "scopa");
-  pezzo("blackjack", "js/games/blackjack.js");
+  pezzo("blackjack", "js/games/blackjack.js", "tavolo");
   pezzo("poker", "js/games/poker.js", "blackjack");   // (il tavolo e le fiches del Black Jack)
   pezzo("ruota", "data/ruota-frasi.js data/ruota-nuove-a.js data/ruota-nuove-b.js data/ruota-speciali.js js/games/ruota.js", "studio");
   pezzo("ordine", "data/ordine-parole.js js/games/ordine.js", "studio");

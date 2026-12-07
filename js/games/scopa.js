@@ -862,7 +862,7 @@
       ".sc-barra b{display:block;height:100%;transform-origin:0 50%;border-radius:99px;transition:transform .8s ease-out .6s}",
       ".sc-detto{text-align:center;font-weight:800;font-size:.9rem;margin-top:8px;animation:scRiga .35s ease-out backwards}",
       // 🧮 la fine della smazzata (fineSmazzata): il panno viola, i riquadri delle voci, il totale grande e la strada verso il traguardo
-      ".schermata.sc-fs{background:url(carte/tavoli/panno-viola.webp) center/cover no-repeat,radial-gradient(85% 62% at 50% 44%,#5a3460 0%,#3b2354 46%,#2a173e 74%,#140a1f 100%);height:var(--alt,100dvh);max-height:var(--alt,100dvh);min-height:0;overflow:hidden}",
+      ".schermata.sc-fs{background:" + window.SGTavolo.panno + ";height:var(--alt,100dvh);max-height:var(--alt,100dvh);min-height:0;overflow:hidden}",
       ".schermata.sc-fs>.contenuto{display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1 1 auto}",
       ".sc-fs .fs-ico{position:relative;display:inline-block;width:46px;height:40px;vertical-align:middle}",
       ".sc-fs .fs-ico img{position:absolute;bottom:0;height:38px;width:auto;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.5);transform-origin:50% 100%}",
@@ -912,17 +912,18 @@
   // 🟣 il tavolo piatto (vedi TAVOLO_PIATTO): tutto dentro .sc-pf (il riquadro del panno), dopo lo stile di prima così vince
   function stilePiatto() {
     // il panno: l'immagine di Gemini a tutto schermo (la lampada calda sopra il centro, i bordi che scuriscono). Finché non
-    // arriva (o senza rete) la stessa luce col codice, senza puntini
-    var VIOLA = "radial-gradient(85% 62% at 50% 44%,#5a3460 0%,#3b2354 46%,#2a173e 74%,#140a1f 100%)";
+    // arriva (o senza rete) la stessa luce col codice, senza puntini.
+    // Panno, noce, ottone e madreperla stanno in js/tavolo-viola.js: gli stessi del Black Jack e del Poker
+    var TV = window.SGTavolo;
     return [
       ".schermata.sc-pf-s{flex:0 0 auto;height:var(--alt,100dvh);max-height:var(--alt,100dvh);min-height:0;overflow:hidden;background:#140a1f}",
       ".schermata.sc-pf-s>.contenuto{display:flex;flex-direction:column;min-height:0}",
       ".schermata.sc-pf-s>.piede{display:none}",
-      ".sc-pf{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;margin-bottom:env(safe-area-inset-bottom,0px);background:url(carte/tavoli/panno-viola.webp) center/cover no-repeat," + VIOLA + "}",
+      ".sc-pf{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;margin-bottom:env(safe-area-inset-bottom,0px);background:" + TV.panno + "}",
       // 🪵 la sponda di noce in basso (come il Biliardo): il legno di Gemini, il filo d'ottone, i rombi di madreperla; la mano ci si appoggia a metà
-      ".sc-pf-sponda{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(255,214,170,.16),rgba(0,0,0,0) 28%,rgba(0,0,0,.3)),url(carte/tavoli/noce.webp) center/cover no-repeat,linear-gradient(90deg,#4a2915,#7a4a28 50%,#45260f);box-shadow:0 -7px 16px rgba(0,0,0,.55)}",
-      ".sc-pf-sponda:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(#ffe7a2,#c99a3c 55%,#7a5a1c);box-shadow:0 1px 2px rgba(0,0,0,.55)}",
-      ".sc-pf-sponda i{position:absolute;top:64%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;transform:rotate(45deg);background:linear-gradient(135deg,#fffaf0,#cbbfa8);box-shadow:0 0 0 1px rgba(60,30,10,.4),0 1px 2px rgba(0,0,0,.5)}",
+      ".sc-pf-sponda{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;background:" + TV.noce + ";box-shadow:0 -7px 16px rgba(0,0,0,.55)}",
+      ".sc-pf-sponda:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:" + TV.ottone + ";box-shadow:0 1px 2px rgba(0,0,0,.55)}",
+      ".sc-pf-sponda i{position:absolute;top:64%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;transform:rotate(45deg);background:" + TV.madreperla + ";box-shadow:0 0 0 1px rgba(60,30,10,.4),0 1px 2px rgba(0,0,0,.5)}",
       // in alto: il punteggio piccolo, la musica e il 💬 (il tasto «‹» è del core, a sinistra)
       ".sc-pf .sc-testata{padding:8px 8px 0 54px}",
       ".sc-pf .sc-punti1{font-size:.8rem}",

@@ -1814,6 +1814,7 @@
   var cssFatto = false;
   function stile() {
     if (cssFatto) return; cssFatto = true;
+    var TV = window.SGTavolo || {};   // 🟣 il tavolo viola in comune con la Scopa e il Black Jack (js/tavolo-viola.js)
     var st = document.createElement("style");
     st.textContent = [
       ".schermata.pk-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden;background:#0b1912}",
@@ -1827,7 +1828,10 @@
       ".pk-tastino{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer;flex:none}",
       ".pk-info{flex:1;min-width:0;font-size:.78rem;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".pk-tavolo{position:relative;flex:1 1 auto;min-height:0}",
-      ".pk-feltro{position:absolute;left:3%;right:3%;top:5%;bottom:5%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2e8b57,#1b5e3a 70%,#14472c);box-shadow:inset 0 0 0 6px #6b3e1f,inset 0 0 0 9px #3d220f,0 10px 24px rgba(0,0,0,.5)}",
+      // 🟣 (7 dic 2026, il proprietario: «fai viola anche il tavolo di Black Jack e Poker, uguale al panno viola della Scopa») il feltro è
+      // il legno di noce della Scopa (la sponda, 9 px tutto intorno) e dentro il panno viola, col filo d'ottone dove si incontrano
+      ".pk-feltro{position:absolute;left:3%;right:3%;top:5%;bottom:5%;border-radius:50%;background:" + TV.legno + ";box-shadow:inset 0 2px 0 rgba(255,214,170,.3),inset 0 -3px 6px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.5)}",
+      ".pk-feltro:before{content:'';position:absolute;inset:9px;border-radius:50%;background:" + TV.panno + ";box-shadow:inset 0 0 0 1px " + TV.ottoneScuro + ",inset 0 0 0 2px " + TV.ottoneMedio + ",inset 0 0 0 3px " + TV.ottoneChiaro + ",inset 0 0 40px rgba(0,0,0,.45),0 0 2px 1px rgba(0,0,0,.55)}",
       ".pk-centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}",
       ".pk-comuni{display:flex;gap:3px;justify-content:center}",
       ".pk-cs{width:34px;height:48px;flex:none;border-radius:5px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 4px rgba(0,0,0,.4);animation:pkArriva .25s ease-out}",
@@ -1926,7 +1930,7 @@
       ".pk-g-carte{display:flex;gap:2px}.pk-g-carte .pk-cartina{font-size:.72rem}.pk-g-nota{font-size:.72rem;opacity:.8;text-align:center;margin-top:4px;line-height:1.3}",
 
       // =====================================================================================================
-      // 🌙 NOTTE VIVACE. Il tavolo vero (feltro verde, bordo di legno, carte) resta com'è; la cornice, la barra,
+      // 🌙 NOTTE VIVACE. Il tavolo vero (feltro viola, bordo di legno, carte) resta com'è; la cornice, la barra,
       // i tasti, le nuvolette, gli avvisi, i cartellini e il foglio delle combinazioni usano i colori --o-* del tema.
       // Tutte le regole cominciano con .oro (la schermata col vestito dell'app) e vincono per specificità su quelle di sopra.
       // Solo colori, bordi, ombre: nessuna misura e nessuna animazione cambia.
@@ -1936,8 +1940,8 @@
       // la barra in alto
       ".oro .pk-tastino{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
       ".oro .pk-info{color:var(--o-testo);opacity:1}",
-      // il feltro: legno vero, un filo chiaro fuori e un'ombra morbida
-      ".oro .pk-feltro{box-shadow:inset 0 0 0 6px #6b3e1f,inset 0 0 0 9px #3d220f,0 0 0 1px var(--o-filo-oro),0 10px 26px rgba(0,0,0,.5)}",
+      // il feltro: il legno di noce (vedi .pk-feltro), un bordo scuro fuori e un'ombra morbida
+      ".oro .pk-feltro{box-shadow:inset 0 2px 0 rgba(255,214,170,.3),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.5)}",
       ".oro .pk-centro{color:var(--o-testo)}",
       // il piatto e il messaggio al centro stanno su una targhetta scura (il feltro è chiaro in mezzo: senza, la scritta non si legge)
       ".oro .pk-piatto{color:var(--n-monete)}",
@@ -1945,7 +1949,7 @@
       ".oro .pk-piatto.bomba{color:var(--o-oro-chiaro);text-shadow:none}",
       ".oro .pk-msg{color:var(--o-testo)}",
       ".oro .pk-msg:not(:empty){background:rgba(9,11,22,.62);border-radius:10px;padding:1px 8px}",
-      // chi è seduto: l'avatar col suo anello, nome e fiches su un cartellino scuro (si legge sul verde e sul blu notte)
+      // chi è seduto: l'avatar col suo anello, nome e fiches su un cartellino scuro (si legge sul viola e sul blu notte)
       ".oro .pk-av{background:var(--o-carta-2);box-shadow:0 0 0 2px var(--o-carta-piena),0 0 0 3px var(--o-filo-oro),0 2px 6px rgba(0,0,0,.4)}",
       ".oro .pk-posto.turno .pk-av{box-shadow:0 0 0 2px var(--o-carta-piena),0 0 0 5px var(--o-oro),0 3px 8px rgba(0,0,0,.4)}",
       ".oro .pk-posto.fuori{opacity:1}",   // (chi ha lasciato non diventa trasparente: si vedrebbe il feltro attraverso il cartellino; l'avatar si fa grigio)

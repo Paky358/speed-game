@@ -826,6 +826,8 @@
   }
   function frase(tipo, seme) { var l = FRASI[tipo] || [""]; return l[Math.abs(Math.floor(seme || 0) * 7 + 3) % l.length]; }
 
+  // 🟣 il tavolo viola in comune con la Scopa e il Poker (js/tavolo-viola.js, pezzo «tavolo»: arriva prima del Black Jack)
+  var TV = window.SGTavolo || {};
   var CSS = [
     ".bj-wrap{position:relative;display:flex;flex-direction:column;gap:8px;min-height:78vh}",
     ".bj-svg{display:block;width:100%;height:auto}",
@@ -1146,9 +1148,12 @@
     ".bj-wrap .bjr-matt.pic:not(.ill) .bj-av{width:40px;height:40px}.bj-wrap .bjr-matt.pic:not(.ill) .bjr-matt-nome{display:none}.bj-wrap .bjr-matt.pic:not(.ill)~.bjr-fum{display:none}",
     // 🎰 (23 nov 2026, scelta del proprietario tra le proposte: «B» con le luci della «C») la sala «Gala»: buia, un faro caldo sul tavolo,
     // panno smeraldo profondo, bordo noce col filo d'oro che brilla; le carte di chi gioca col filo d'oro (.tocca)
+    // 🟣 (7 dic 2026, il proprietario: «fai viola anche il tavolo di Black Jack e Poker, uguale al panno viola della Scopa») al posto
+    // dello smeraldo il panno viola e la sponda di noce della Scopa, col filo d'ottone dove il panno incontra il legno (TV, js/tavolo-viola.js);
+    // il faro caldo, la sala buia, le scritte, i tasti, le fiches e lo zoom restano com'erano
     ".bj-wrap.bj-gala{--t-muro:radial-gradient(60% 46% at 50% 66%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),radial-gradient(120% 80% at 50% 120%,#0d1b14 0%,#070a12 60%,#05060c 100%);" +
-      "--t-panno:radial-gradient(70% 60% at 50% 40%,#1f8a5a 0%,#0f5e3c 52%,#073a25 100%);--t-bordo:linear-gradient(#5b3418,#2c170a);--t-bordo-luce:inset 0 2px 0 rgba(255,214,140,.55),inset 0 -6px 12px rgba(0,0,0,.55),0 0 0 2px #c99a3c,0 18px 40px rgba(0,0,0,.7)}",
-    ".bj-wrap.bj-gala .bjr-panno{box-shadow:inset 0 0 0 2px rgba(255,214,140,.35),inset 0 0 60px rgba(0,0,0,.6)}",
+      "--t-panno:" + TV.panno + ";--t-bordo:" + TV.legno + ";--t-bordo-pieno:" + TV.nocePieno + ";--t-bordo-luce:inset 0 2px 0 rgba(255,214,140,.4),inset 0 -6px 12px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.7),0 18px 40px rgba(0,0,0,.7)}",
+    ".bj-wrap.bj-gala .bjr-panno{box-shadow:inset 0 0 0 1px " + TV.ottoneScuro + ",inset 0 0 0 2px " + TV.ottoneMedio + ",inset 0 0 0 3px " + TV.ottoneChiaro + ",inset 0 0 60px rgba(0,0,0,.55)}",
     ".bj-wrap.bj-gala .bjr-gioc{filter:none}.bj-wrap.bj-gala .bjr-nome{background:rgba(5,6,12,.9);border-color:rgba(255,214,140,.45);font-size:.72rem}",
     ".bj-wrap.bj-gala .bjr-carta{border-radius:5px;box-shadow:0 3px 6px rgba(0,0,0,.55)}.bj-wrap .bjr-cc.tocca .bjr-carta{box-shadow:0 0 0 2px #ffc247,0 0 14px rgba(255,194,71,.6)}",
     ".bj-wrap .bjr-matt.ill.pic{width:min(13%,50px);left:4px;bottom:4px}.bj-wrap .bjr-matt.ill.pic .bjr-matt-nome,.bj-wrap .bjr-matt.ill.pic .bjr-fum{display:none}",
@@ -1429,7 +1434,7 @@
     iniettaCSS();
     var el = t.el;
     var s = t.schermata({
-      titolo: "🃏 Black Jack", sotto: drv.sotto || "Banco: Bot", scura: true,   // (il tavolo verde resta scuro: solo tasti, scritte e avvisi hanno l'oro)
+      titolo: "🃏 Black Jack", sotto: drv.sotto || "Banco: Bot", scura: true,   // (il tavolo viola resta scuro: solo tasti, scritte e avvisi hanno l'oro)
       indietro: function () { chiediUscita(); }
     });
     var wrap = el("div", { class: "bj-wrap bj-gala" + (t.guarda ? " bj-targa" : "") });

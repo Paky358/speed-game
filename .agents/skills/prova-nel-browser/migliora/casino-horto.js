@@ -294,6 +294,9 @@
 
   COPIONE.aggiungi("pk3", { nome: "Poker contro i Bot col torneo: fino alla fine, Fai vedere, Un altro torneo", fai: async function () {
     var P = await tel("Paky", { x: 0, monete: 5 });   // (5 monete: senza torneo non potrebbe sedersi)
+    // (il Poker si scarica quando serve, dal 4 nov 2026: prima di leggere il motore lo si chiama e lo si aspetta, come bjPronto)
+    if (P.SGCuore && P.SGCuore.precarica) P.SGCuore.precarica("poker");
+    await W.aspetta(function () { return P.__POKER && P.__POKER.creaMotore; }, 20000);
     // il motore da solo: chi vince perché l'altro lascia può girare le carte una volta sola; chi ha perso no; dopo lo showdown no
     var PK = P.__POKER, M = PK.creaMotore("he");
     M.siedi({ id: "a", nome: "A", stack: 1000 }); M.siedi({ id: "b", nome: "B", stack: 1000 }); M.nuovaMano();
