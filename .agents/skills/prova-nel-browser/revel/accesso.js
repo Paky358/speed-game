@@ -158,7 +158,7 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   ({ ctx, p } = await nuovo(b)); ACCESSI = 0;
   await p.goto(URL0 + "app/testa.html");   // (una pagina ferma: l'app non parte prima che la memoria sia pronta)
   await p.evaluate(() => { localStorage.setItem("sg-profilo-uscito", JSON.stringify({ nome: "Prova" })); localStorage.setItem("sg-accesso-auto", JSON.stringify({ prova: "pw-lunga-del-telefono-123" })); });
-  await p.goto(URL0); await p.waitForTimeout(9000); s = await stato(p);
+  await p.goto(URL0); await p.waitForSelector(".bp-gia-grande", { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500); s = await stato(p);   // (col computer carico Firebase può metterci più di 9 s)
   let tasto = await p.evaluate(() => (document.querySelector(".bp-gia-grande") || {}).textContent || "");
   controlla("dopo «Esci» senza password: «Rientra come Prova» in grande", /Rientra come Prova/.test(tasto), tasto || s.testo);
   await p.click(".bp-gia-grande"); await p.waitForTimeout(10000); s = await stato(p);
@@ -169,7 +169,7 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   ({ ctx, p } = await nuovo(b));
   await p.goto(URL0 + "app/testa.html");   // (una pagina ferma: l'app non parte prima che la memoria sia pronta)
   await p.evaluate(() => { localStorage.setItem("sg-profilo-uscito", JSON.stringify({ nome: "Prova" })); });
-  await p.goto(URL0); await p.waitForTimeout(9000); s = await stato(p);
+  await p.goto(URL0); await p.waitForSelector(".bp-gia-grande", { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500); s = await stato(p);
   tasto = await p.evaluate(() => (document.querySelector(".bp-gia-grande") || {}).textContent || "");
   controlla("dopo «Esci» con la password: «Entra come Prova» in grande", /Entra come Prova/.test(tasto) && !/Rientra/.test(tasto), tasto || s.testo);
   await p.click(".bp-gia-grande"); await p.waitForTimeout(800); s = await stato(p);

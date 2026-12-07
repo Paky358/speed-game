@@ -1072,6 +1072,7 @@
   cuore.apriAlbum = apriAlbum; cuore.rigaAlbum = rigaAlbum; cuore.controllaGiorno = controllaGiorno; cuore.controllaTrofei = controllaTrofei; cuore.fuocoGiorni = fuocoGiorni;
   cuore.prossimoAvviso = prossimoAvviso; cuore.prossimoPremioGiorni = prossimoPremioGiorni; cuore.schermataSfide = schermataSfide;
   cuore.schermataSfideGioco = schermataSfideGioco; cuore.trofeiDi = trofeiDi; cuore.trofeiSbloccati = trofeiSbloccati;
+  cuore.avvisiTrofei = function () { return avvisoAttivo || codaTrofei.length > 0 || !!document.querySelector(".avviso-trofeo"); };   // 🔒 (7 dic 2026) il promemoria della password aspetta che finiscano
   cuore.trofeoFatto = trofeoFatto; cuore.valoreStat = valoreStat;
   Object.defineProperty(cuore, "TROFEI", { get: function () { return TROFEI; }, configurable: true });
   Object.defineProperty(cuore, "codaTrofei", { get: function () { return codaTrofei; }, configurable: true });

@@ -11,6 +11,7 @@
 // gt12: sullo stesso telefono e nei duelli non c'è la fila dei colori; a partita cominciata nemmeno.
 // gt13: il profilo ricordato: chiudi e riapri, ricarica, link di un amico (mai l'ingresso); «Esci» senza password →
 //       «🔑 Rientra come …» (un tocco); «Esci» con la password → «🔑 Entra come …» → Bentornato (basta la password).
+// gt14: il promemoria della password: pallino sul «Profilo», «Metti una password» in cima, la riga con trofei e pacchetti.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -308,5 +309,86 @@
     if (!await W.aspetta(function () { return dentro(Q, "Bea"); }, 8000)) no("Bea non rientra con la password");
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     return nome + ": chiusa, ricaricata e dal link sempre dentro; «Esci» → «Rientra come " + nome + "» (un tocco); Bea: «Esci» → «Entra come Bea» → Bentornato";
+  } });
+
+  // gt14: (7 dic 2026, il proprietario: «noi glielo ricordiamo sempre») il promemoria della password: il pallino sul «Profilo» del menu
+  //       e «Metti una password» in cima al profilo finché la password non c'è; la riga sopra il menu della home quando arriva un
+  //       trofeo o un pacchetto (al massimo una volta al giorno, dopo gli avvisi dei trofei, mai fuori dalla home); con la password
+  //       niente pallino né promemoria; la prima volta anche dopo 3 partite.
+  COPIONE.aggiungi("gt14", { nome: "Il promemoria della password: pallino sul Profilo, in cima al profilo, la riga con trofei e pacchetti (una volta al giorno)", fai: async function () {
+    var P = await W.apriTel("Pw", { x: 0, profilo: false }), statPrima = W.__statFinte, pk = 0;
+    if (!await W.aspetta(function () { return ing(P); }, 8000)) no("non si apre l'ingresso");
+    var nome = nomeIng(P); W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return home(P) && P.document.querySelector(".menu-sotto"); }, 8000)) no("non arriva la home");
+    var C = P.SGCuore, d = function () { return P.document; }, riga = function () { return d().querySelector(".pw-ricorda"); };
+    var pall = function () { return d().querySelector(".menu-sotto .ms-io .pallino-pw"); };
+    if (!pall()) no("senza password non c'è il pallino sul «Profilo»");
+    // il profilo: «Metti una password» in cima
+    W.clicca(P, /Profilo/, ".menu-sotto .ms-io");
+    if (!await W.aspetta(function () { return d().querySelector(".st-password"); }, 5000)) no("il profilo non si apre");
+    var b = d().querySelector(".st-password"), primo = b.parentNode.firstElementChild;
+    if (primo !== b || !b.classList.contains("in-cima") || !/Metti una password/.test(b.textContent)) no("«Metti una password» non è in cima al profilo («" + (primo && primo.textContent || "").slice(0, 40) + "»)");
+    if (!pall()) no("nel profilo non c'è il pallino sul «Profilo»");
+    // niente da perdere: niente riga
+    C.schermataHome(); await W.dorme(2800);
+    if (riga()) no("la riga del promemoria esce anche senza niente da perdere");
+    var conti = JSON.parse(P.localStorage.getItem("sg-pw-conti") || "null");
+    if (!conti || conti.t !== 0 || conti.k !== 0) no("i conti di partenza non sono segnati (" + JSON.stringify(conti) + ")");
+    // un trofeo nuovo, ma gli avvisi dei trofei sono ancora in giro: si aspetta
+    var nT = 2, occupato = true;
+    C.trofeiSbloccati = function () { var o = {}; for (var i = 0; i < nT; i++) o["x|" + i] = { gioco: "tris", livello: "bronzo" }; return o; };
+    C.avvisiTrofei = function () { return occupato; };
+    C.schermataHome(); await W.dorme(3200);
+    if (riga()) no("la riga esce mentre ci sono gli avvisi dei trofei");
+    occupato = false;
+    if (!await W.aspetta(riga, 4000)) no("finiti gli avvisi dei trofei la riga non arriva");
+    var t = riga().textContent, r = riga().getBoundingClientRect(), m = d().querySelector(".menu-sotto").getBoundingClientRect();
+    if (!/Hai 2 trofei: metti una password così non li perdi/.test(t)) no("il testo della riga: «" + t + "»");
+    if (!/Mettila ora/.test(t) || !/Dopo/.test(t)) no("mancano «Mettila ora» o «Dopo»: «" + t + "»");
+    if (r.bottom > m.top + 1 || r.top < 0 || r.right > P.innerWidth + 1) no("la riga non sta sopra il menu (" + Math.round(r.top) + "-" + Math.round(r.bottom) + ", menu da " + Math.round(m.top) + ")");
+    W.clicca(P, /^Dopo$/, ".pw-ricorda button");
+    if (!await W.aspetta(function () { return !riga(); }, 2000)) no("«Dopo» non chiude la riga");
+    // lo stesso giorno, un altro trofeo: niente
+    nT = 3; C.schermataHome(); await W.dorme(3000);
+    if (riga()) no("la riga esce due volte nello stesso giorno");
+    // il giorno dopo, un trofeo nuovo, ma si è già andati via dalla home: mai fuori dalla home; poi in home sì
+    P.localStorage.setItem("sg-pw-giorno", JSON.stringify("2000-1-1")); nT = 4;
+    C.schermataHome(); await W.dorme(200); W.clicca(P, /Profilo/, ".menu-sotto .ms-io"); await W.dorme(3200);
+    if (riga() || d().querySelector(".pw-ricorda")) no("la riga esce fuori dalla home");
+    C.schermataHome();
+    if (!await W.aspetta(riga, 4000)) no("il giorno dopo, col trofeo nuovo, la riga non torna");
+    if (!/Hai 4 trofei/.test(riga().textContent)) no("il giorno dopo: «" + riga().textContent + "»");
+    // un pacchetto della Mini Asta, il giorno dopo ancora
+    P.localStorage.setItem("sg-pw-giorno", JSON.stringify("2000-1-2"));
+    W.__statFinte = function (n, g) { if (n === "Pw" && g === "astafanta") return { pk: { "2026-27": pk } }; return statPrima ? statPrima(n, g) : null; };
+    pk = 1; C.schermataHome();
+    if (!await W.aspetta(function () { return riga() && /pacchetto/.test(riga().textContent); }, 4000)) no("col pacchetto nuovo la riga non arriva («" + (riga() ? riga().textContent : "niente") + "»)");
+    if (!/Hai un pacchetto di figurine: metti una password così non lo perdi/.test(riga().textContent)) no("il testo del pacchetto: «" + riga().textContent + "»");
+    // «Mettila ora» → la password → niente pallino né promemoria
+    W.clicca(P, /Mettila ora/, ".pw-ricorda button");
+    if (!await W.aspetta(function () { return d().querySelector(".bp-password .bp-pwd[name=new-password]"); }, 4000)) no("«Mettila ora» non apre la password");
+    var inp = d().querySelector(".bp-password .bp-pwd[name=new-password]"); inp.value = "segreta99"; inp.dispatchEvent(new P.Event("input", { bubbles: true }));
+    W.clicca(P, /Salva la password/, "button");
+    if (!await W.aspetta(function () { return home(P) && !d().querySelector(".bp-password"); }, 6000)) no("salvata la password non si torna alla home");
+    await W.dorme(300);
+    if (pall()) no("con la password c'è ancora il pallino");
+    P.localStorage.setItem("sg-pw-giorno", JSON.stringify("2000-1-3")); nT = 6; pk = 3; C.schermataHome(); await W.dorme(3000);
+    if (riga()) no("con la password esce ancora la riga");
+    W.clicca(P, /Profilo/, ".menu-sotto .ms-io");
+    if (!await W.aspetta(function () { return d().querySelector(".st-password"); }, 5000)) no("il profilo non si apre (dopo)");
+    if (/Metti una password/.test(d().querySelector(".st-password").textContent) || d().querySelector(".st-password.in-cima")) no("con la password il profilo dice ancora «Metti una password» in cima");
+    W.__statFinte = statPrima;
+    // la prima volta, senza trofei: dopo 3 partite
+    var Q = await W.apriTel("Pw3", { x: 380, profilo: false });
+    if (!await W.aspetta(function () { return ing(Q); }, 8000)) no("Pw3: non si apre l'ingresso");
+    W.clicca(Q, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return home(Q) && Q.document.querySelector(".menu-sotto"); }, 8000)) no("Pw3: non arriva la home");
+    Q.SGCuore.totaliGiocato = function () { return { p: 3, t: 600 }; };
+    Q.SGCuore.schermataHome();
+    if (!await W.aspetta(function () { return Q.document.querySelector(".pw-ricorda"); }, 4000)) no("dopo 3 partite la prima riga non arriva");
+    var tq = Q.document.querySelector(".pw-ricorda").textContent;
+    if (!/Hai già giocato 3 partite: metti una password così non perdi il profilo/.test(tq)) no("il testo delle 3 partite: «" + tq + "»");
+    var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    return nome + ": pallino e «Metti una password» in cima; riga dopo gli avvisi dei trofei («Hai 2 trofei…»), una volta al giorno, mai fuori dalla home; «Hai un pacchetto di figurine…»; con la password niente; Pw3: «Hai già giocato 3 partite…»";
   } });
 })();

@@ -260,7 +260,8 @@
       tab("classifica", "👥 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "👥 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
         io && io.omino && window.SGOmino ? el("span", { class: "ms-faccia", html: SGOmino.svg(io.omino, { busto: true }) }) : el("span", { class: "ms-faccia sg-dal-gioco", text: (io && io.emoji) || "👤" }),
-        el("small", { text: "Profilo" }) ])
+        el("small", { text: "Profilo" }),
+        cuore.senzaPassword && cuore.senzaPassword() ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
     ]));
   }
   // 🌐 I SIMBOLINI DEI MODI (2 dic 2026, il proprietario: «dei simbolini da mettere a destra per far capire che i giochi si possono

@@ -119,6 +119,17 @@
       var gIco = cuore.mioGettone && cuore.mioGettone();   // (coi gettoni in cima la sua emoji, non la faccina gialla del profilo)
       var sp = schermata({ icona: (gIco && gIco.e) || p.emoji || "👤", titolo: p.nome, sotto: "Il tuo profilo", indietro: function () { (dopo || schermataHome)(); } });   // dalla città si torna in città
       if (!dopo || dopo === schermataHome) sp._menu = "profilo";   // 📱 aperto dalla home o dal menu: col menu sotto
+      // 🔒 (7 dic 2026) chi è entrato senza password: la mette qui (per ritrovare il profilo su un altro telefono); chi ce l'ha la cambia.
+      //  Finché la password non c'è il tasto sta IN CIMA, ben visibile (il proprietario: «noi glielo ricordiamo sempre»); poi torna giù.
+      var senzaPw = senzaPassword(p);
+      var bPw = el("button", { class: "st-tasto st-password" + (senzaPw ? " da-fare in-cima" : ""), onclick: function () { schermataPassword(p, function () { schermataAccessoCloud(dopo); }); } }, [
+        el("span", { class: "st-tasto-ico", text: "🔒" }),
+        el("span", { class: "st-tasto-testo" }, senzaPw
+          ? [ el("b", { text: "Metti una password" }), el("small", { text: "Così nessuno entra col tuo profilo e lo ritrovi anche su un altro telefono" }) ]
+          : [ el("b", { text: "Cambia la password" }), el("small", { text: "Quella che usi per entrare col tuo nome" }) ]),
+        el("span", { class: "st-tasto-va", text: "›" })
+      ]);
+      if (senzaPw) sp._contenuto.appendChild(bPw);
       if (cuore.GETTONI && window.SGGettone) {   // 😀 il gettone e il tasto per cambiarlo
         var gP = cuore.mioGettone && cuore.mioGettone();
         sp._contenuto.appendChild(el("div", { class: "omino-profilo gt-profilo" }, [
@@ -142,14 +153,7 @@
         el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Le tue statistiche" }), el("small", { text: tot.p ? cifre(tot.p) + (tot.p === 1 ? " partita" : " partite") + " · " + cuore.tempoGiocato(tot.t) + " giocati" : "Vittorie, sconfitte e tempo di ogni gioco" }) ]),
         el("span", { class: "st-tasto-va", text: "›" })
       ]));
-      // 🔒 (7 dic 2026) chi è entrato senza password: la mette qui (per ritrovare il profilo su un altro telefono); chi ce l'ha la cambia
-      sp._contenuto.appendChild(el("button", { class: "st-tasto st-password" + (senzaPassword(p) ? " da-fare" : ""), onclick: function () { schermataPassword(p, function () { schermataAccessoCloud(dopo); }); } }, [
-        el("span", { class: "st-tasto-ico", text: "🔒" }),
-        el("span", { class: "st-tasto-testo" }, senzaPassword(p)
-          ? [ el("b", { text: "Metti una password" }), el("small", { text: "Così non perdi il profilo e lo usi anche su un altro telefono" }) ]
-          : [ el("b", { text: "Cambia la password" }), el("small", { text: "Quella che usi per entrare col tuo nome" }) ]),
-        el("span", { class: "st-tasto-va", text: "›" })
-      ]));
+      if (!senzaPw) sp._contenuto.appendChild(bPw);   // (🔒 «Cambia la password»: al suo posto di sempre)
       // 🏠📦 (26 nov 2026) il profilo su un altro telefono senza password (o nell'app reinstallata su iPhone)
       if (window.SGTrasloco && SGTrasloco.acceso()) sp._contenuto.appendChild(el("button", { class: "st-tasto st-trasloco", onclick: function () { portaSuAltroTelefono(this); } }, [
         el("span", { class: "st-tasto-ico", text: "📲" }),
@@ -317,18 +321,60 @@
     mostra(s);
     setTimeout(function () { try { (auto ? nuova : vecchia).focus(); } catch (e) {} }, 300);
   }
-  // 🔒 il promemoria gentile, UNA volta sola (su questo telefono), quando c'è qualcosa da perdere: almeno 3 partite, o un trofeo
+  // 🔒 IL PROMEMORIA DELLA PASSWORD (7 dic 2026, il proprietario: «mettono la password quando vogliono, ovviamente noi glielo ricordiamo
+  //  sempre, se no qualcuno può entrare col loro profilo»; «Top idea»). Finché la password vera non c'è: il pallino sul «Profilo» del
+  //  menu in basso (core.js, menuSotto) e «🔒 Metti una password» in cima al profilo; non blocca niente. In più, quando c'è qualcosa da
+  //  perdere, UNA riga sopra il menu della home con «🔒 Mettila ora» e «Dopo»: la prima volta dopo 3 partite o al primo trofeo, poi a
+  //  ogni trofeo nuovo o pacchetto della Mini Asta arrivato. Al massimo una volta al giorno (sg-pw-giorno); solo nella home (mai a
+  //  partita in corso né mentre si apre un pacchetto); dopo gli avvisi dei trofei, mai sopra (cuore.avvisiTrofei). I conti di trofei e
+  //  pacchetti dell'ultima volta stanno in sg-pw-conti (per profilo): «nuovo» = più di allora.
+  var K_PW_CONTI = "sg-pw-conti", K_PW_GIORNO = "sg-pw-giorno";
+  function oggiPw() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function contiPw(p) {
+    var t = 0, k = 0;
+    try { t = cuore.trofeiSbloccati ? Object.keys(cuore.trofeiSbloccati(p)).length : 0; } catch (e) {}
+    try { var pk = ((SGNube.statGioco ? SGNube.statGioco("astafanta") : null) || {}).pk || {}; for (var s in pk) k += Math.max(0, +pk[s] || 0); } catch (e) {}
+    return { t: t, k: k };
+  }
+  function testoPw(cosa, c, partite) {
+    if (cosa === "k") return "🔒 Hai " + (c.k === 1 ? "un pacchetto di figurine" : cifre(c.k) + " pacchetti di figurine") + ": metti una password così non " + (c.k === 1 ? "lo" : "li") + " perdi";
+    if (cosa === "t") return "🔒 Hai " + (c.t === 1 ? "un trofeo" : cifre(c.t) + " trofei") + ": metti una password così non " + (c.t === 1 ? "lo" : "li") + " perdi";
+    return "🔒 Hai già giocato " + cifre(partite) + " partite: metti una password così non perdi il profilo";
+  }
   function promemoriaPassword(home) {
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
-    if (!p || !senzaPassword(p) || !home || !home.isConnected || document.querySelector(".conferma-sfondo")) return;
-    try { if (localStorage.getItem("sg-pw-promemoria")) return; } catch (e) { return; }
-    var tot = cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : { p: 0 };
-    var trofei = 0; try { trofei = cuore.trofeiSbloccati ? Object.keys(cuore.trofeiSbloccati(p)).length : 0; } catch (e) {}
-    if ((tot.p || 0) < 3 && !trofei) return;
-    try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
-    cuore.chiediScelta("🔒 Vuoi tenere il tuo profilo?", (tot.p >= 3 ? "Hai già giocato " + cifre(tot.p) + " partite. " : "") + "Metti una password: ritrovi livello, Speed Coins e trofei anche su un altro telefono.", [
-      { testo: "🔒 Metti una password", classe: "btn-primario", fn: function () { schermataPassword(p, schermataHome); } }
-    ], "Più tardi");
+    if (!p || !senzaPassword(p) || !home || !home.isConnected) return;
+    var c = contiPw(p), prima = leggiL(K_PW_CONTI, null), mai = false;
+    if (prima && prima.u !== (p.uid || p.nome)) prima = null;   // (un altro profilo su questo telefono)
+    try { mai = !localStorage.getItem("sg-pw-promemoria"); } catch (e) { return; }
+    var partite = ((cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : null) || {}).p || 0;
+    var cosa = null;
+    if (prima && c.k > prima.k) cosa = "k";
+    if (prima && c.t > prima.t) cosa = "t";
+    if (!cosa && mai && (c.t || partite >= 3)) cosa = c.t ? "t" : "p";
+    function segna() { scriviL(K_PW_CONTI, { u: p.uid || p.nome, t: c.t, k: c.k }); }
+    if (!cosa || leggiL(K_PW_GIORNO, null) === oggiPw()) return segna();   // niente di nuovo, o già detto oggi
+    var giri = 0;
+    (function prova() {   // (se la home non c'è più non si segna niente: ci riprova la prossima volta)
+      if (!home.isConnected || !senzaPassword(p)) return;
+      if ((cuore.avvisiTrofei && cuore.avvisiTrofei()) || document.querySelector(".conferma-sfondo")) { if (++giri < 60) setTimeout(prova, 1000); return; }
+      segna(); scriviL(K_PW_GIORNO, oggiPw());
+      try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
+      rigaPassword(home, p, testoPw(cosa, c, partite));
+    })();
+  }
+  function rigaPassword(home, p, testo) {
+    var vecchia = home.querySelector(".pw-ricorda"); if (vecchia) vecchia.remove();
+    var box = el("div", { class: "pw-ricorda", role: "status" }, [
+      el("div", { class: "pw-r-testo", text: testo }),
+      el("button", { class: "pw-r-dopo", type: "button", text: "Dopo", onclick: chiudi }),
+      el("button", { class: "pw-r-si", type: "button", text: "🔒 Mettila ora", onclick: function () { box.remove(); schermataPassword(p, schermataHome); } })
+    ]);
+    var m = home.querySelector(".menu-sotto");
+    box.style.bottom = ((m ? m.offsetHeight : 0) + 10) + "px";
+    home.appendChild(box);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("dentro"); }); });
+    function chiudi() { box.classList.remove("dentro"); setTimeout(function () { if (box.parentNode) box.remove(); }, 320); }
   }
 
   function attendiProfilo(cb) {

@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 551,
+    data: "7 dicembre 2026",
+    titolo: "🔒 Ti ricordiamo la password, senza disturbare",
+    descrizione: [
+      "🔒 Se sei entrato senza password, sul «Profilo» del menu in basso c'è un pallino d'oro e nel profilo «Metti una password» sta in cima: così nessuno entra col tuo profilo e lo ritrovi anche su un altro telefono. Messa la password, il pallino sparisce.",
+      "🏆 Quando arriva un trofeo nuovo o un pacchetto di figurine della Mini Asta, nella home compare una riga: «Hai 3 trofei: metti una password così non li perdi», con «🔒 Mettila ora» e «Dopo». Al massimo una volta al giorno, mai durante una partita e sempre dopo gli avvisi dei trofei."
+    ]
+  },
+  {
     v: 550,
     data: "7 dicembre 2026",
     titolo: "🔑 «Ho già un profilo» in grande, e il telefono si ricorda di te",
