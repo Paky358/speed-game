@@ -9,6 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 553,
+    data: "7 dicembre 2026",
+    titolo: "🖥️ Sul computer, i giochi più comodi",
+    descrizione: [
+      "🖱️ Sul computer le scritte parlano del mouse: «Clicca il posto giusto», «con un clic», «col mouse» al posto di «tocca» e «col dito». Il turno resta «Tocca a te».",
+      "⭕ Tris e Quattro in Fila: sullo schermo grande la griglia cresce, non resta piccola in mezzo al vuoto.",
+      "🃏 Black Jack: il tavolo è largo quanto la colonna e dietro non spunta più mezzo titolo.",
+      "🍽️ Indovina il Paese: mentre scrivi la risposta la foto del piatto resta grande (sul computer non c'è la tastiera del telefono).",
+      "🎡 La Ruota Fortunata, Indovina il prezzo, Nomi Cose Città, la Linea del tempo e gli altri giochi senza studio prendono tutta la colonna, senza le due fasce scure ai lati.",
+      "💰 Sui computer con Windows 10, che la moneta 🪙 non la conoscono, al posto del quadratino vuoto c'è 💰.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 552,
     data: "7 dicembre 2026",
     titolo: "📏 Le tessere dei giochi tutte alte uguali",
