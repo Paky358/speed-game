@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 546,
+    data: "7 dicembre 2026",
+    titolo: "🎮 «Prova anche» in tutti i giochi",
+    descrizione: [
+      "🎮 La riga «Ti è piaciuta? Prova anche:» a fine partita ora c'è anche nei giochi coi loro tasti di fine: Tris, Air Hockey, Al Galoppo!, Quattro in Fila, Biliardo e gli altri, contro il Bot o sullo stesso telefono. Dopo il Tris, per esempio: Tris Gigante, Quattro in Fila e Biliardo.",
+      "📏 «Rivincita» ed «Esci» restano interi e mai coperti: sui telefoni piccoli, se le copertine non ci stanno, la riga mostra solo i nomi dei giochi."
+    ]
+  },
+  {
     v: 545,
     data: "7 dicembre 2026",
     titolo: "🎮 Finita una partita, prova un gioco vicino",
