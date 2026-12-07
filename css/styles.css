@@ -5000,3 +5000,22 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .mg-tutti{ width:100%; margin-top:8px; }
 .oro.schermata.pg > .mg-tutti{ position:absolute; z-index:6; top:12px; right:max(10px, env(safe-area-inset-right)); width:auto; height:40px; min-height:0; margin:0; padding:0 14px;
   border-radius:999px; background:rgba(10,12,24,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); color:#fff; font-weight:800; font-size:.92rem; }
+
+/* =========================================================
+   🖥️ REVEL HOUSE SUL COMPUTER (7 dic 2026, dal Cervello: «bella anche sul computer, senza rifare i giochi»)
+   Solo su schermi larghi in orizzontale con il mouse (niente dito): telefoni e tablet NON cambiano di un pixel.
+   - Nei giochi la colonna si allarga con l'altezza dello schermo, con le STESSE proporzioni di oggi sul portatile
+     (600x768 = 0,78): a 1366x768 resta 600, a 1920x1080 diventa circa 840. Niente zoom né ingrandimenti: il mouse
+     colpisce dove clicca. I giochi che avevano 600 scritto dentro leggono la colonna vera con SG.colonna() (core.js).
+   - La prima schermata e le schermate con le tessere (Sala, torneo, voto) sono larghe: 4-5 tessere per riga.
+   ========================================================= */
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){
+  :root{ --col:clamp(600px, calc(var(--alt, 100vh) * .78), 920px); --col-largo:min(calc(100vw - 64px), 1320px); }
+  #app{ max-width:var(--col); }
+  #app:has(> .schermata:is(.home, .scelta-giochi)){ max-width:var(--col-largo); }
+  .oro .menu-sotto{ max-width:var(--col); }
+  .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due{ grid-template-columns:repeat(auto-fill, minmax(212px, 1fr)); gap:14px; }
+  .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-righe{ grid-template-columns:repeat(auto-fill, minmax(380px, 1fr)); }
+  .saletta-schermo .sl-stanza{ max-height:calc((var(--col) - 32px) * 1.6); }
+  .pp-velo-pieno > .schermata.pp-finestra, .sl-velo.pp-velo-pieno > .schermata.pp-finestra.sl-foglio{ max-width:calc(var(--col) - 40px); }
+}
