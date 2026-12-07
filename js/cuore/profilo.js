@@ -110,13 +110,14 @@
   function schermataAccessoCloud(dopo) {
     var p = SGNube.profilo();
     if (p) {   // già dentro: mostra il profilo, le statistiche e il tasto esci
-      var sp = schermata({ icona: p.emoji || "👤", titolo: p.nome, sotto: "Il tuo profilo", indietro: function () { (dopo || schermataHome)(); } });   // dalla città si torna in città
+      var gIco = cuore.mioGettone && cuore.mioGettone();   // (coi gettoni in cima la sua emoji, non la faccina gialla del profilo)
+      var sp = schermata({ icona: (gIco && gIco.e) || p.emoji || "👤", titolo: p.nome, sotto: "Il tuo profilo", indietro: function () { (dopo || schermataHome)(); } });   // dalla città si torna in città
       if (!dopo || dopo === schermataHome) sp._menu = "profilo";   // 📱 aperto dalla home o dal menu: col menu sotto
       if (cuore.GETTONI && window.SGGettone) {   // 😀 il gettone e il tasto per cambiarlo
         var gP = cuore.mioGettone && cuore.mioGettone();
         sp._contenuto.appendChild(el("div", { class: "omino-profilo gt-profilo" }, [
           el("div", { class: "omino-palco gt-palco", html: SGGettone.svg(gP || SGGettone.riserva(p.nome), { quadrato: true }) }),
-          el("button", { class: "btn btn-fantasma", text: "✏️ Cambia emoji e colori", onclick: function () { cuore.schermataGettone(function () { schermataAccessoCloud(dopo); }, function () { schermataAccessoCloud(dopo); }); } })
+          el("button", { class: "btn btn-fantasma", text: "✏️ Cambia emoji e colore", onclick: function () { cuore.schermataGettone(function () { schermataAccessoCloud(dopo); }, function () { schermataAccessoCloud(dopo); }); } })
         ]));
       }
       else if (window.SGOmino) sp._contenuto.appendChild(el("div", { class: "omino-profilo" }, [
@@ -133,6 +134,14 @@
       sp._contenuto.appendChild(el("button", { class: "st-tasto", onclick: function () { cuore.schermataStatistiche(function () { schermataAccessoCloud(dopo); }); } }, [
         el("span", { class: "st-tasto-ico", text: "📊" }),
         el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Le tue statistiche" }), el("small", { text: tot.p ? cifre(tot.p) + (tot.p === 1 ? " partita" : " partite") + " · " + cuore.tempoGiocato(tot.t) + " giocati" : "Vittorie, sconfitte e tempo di ogni gioco" }) ]),
+        el("span", { class: "st-tasto-va", text: "›" })
+      ]));
+      // 🔒 (7 dic 2026) chi è entrato senza password: la mette qui (per ritrovare il profilo su un altro telefono); chi ce l'ha la cambia
+      sp._contenuto.appendChild(el("button", { class: "st-tasto st-password" + (senzaPassword(p) ? " da-fare" : ""), onclick: function () { schermataPassword(p, function () { schermataAccessoCloud(dopo); }); } }, [
+        el("span", { class: "st-tasto-ico", text: "🔒" }),
+        el("span", { class: "st-tasto-testo" }, senzaPassword(p)
+          ? [ el("b", { text: "Metti una password" }), el("small", { text: "Così non perdi il profilo e lo usi anche su un altro telefono" }) ]
+          : [ el("b", { text: "Cambia la password" }), el("small", { text: "Quella che usi per entrare col tuo nome" }) ]),
         el("span", { class: "st-tasto-va", text: "›" })
       ]));
       // 🏠📦 (26 nov 2026) il profilo su un altro telefono senza password (o nell'app reinstallata su iPhone)
@@ -198,10 +207,16 @@
         });
       } }));
       sp._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🚪 Esci dal profilo", onclick: function () {
-        chiediConferma("Sei sicuro di voler uscire dal profilo?", "Se non ricordi la password non potrai più accedere.", "🚪 Esci", function () {
+        var esci = function () {
           dimenticaProfilo();   // uscito apposta: questo telefono non lo ripropone
+          mettiPwAuto(p.nome, null);   // (senza password: il profilo resta dov'è, ma da qui non ci si rientra più)
           SGNube.esci().then(function () { schermataBenvenuto(schermataHome); });   // il profilo serve: si crea o si entra con un altro
-        });
+        };
+        if (senzaPassword(p)) return cuore.chiediScelta("Uscire dal profilo?", "Il tuo profilo non ha ancora una password: se esci non lo ritrovi più (livello, Speed Coins, trofei).", [
+          { testo: "🔒 Prima metto la password", classe: "btn-primario", fn: function () { schermataPassword(p, function () { schermataAccessoCloud(dopo); }); } },
+          { testo: "🚪 Esci lo stesso", classe: "btn-rosso", fn: esci }
+        ]);
+        chiediConferma("Sei sicuro di voler uscire dal profilo?", "Se non ricordi la password non potrai più accedere.", "🚪 Esci", esci);
       } }));
       mostra(sp); return;
     }
@@ -221,17 +236,19 @@
     try { sessionStorage.clear(); } catch (e) {}
   }
   function schermataCancellaProfilo(p, indietro) {
-    var s = schermataProfiloBase("bp-cancella", indietro), c = s._contenuto;
-    c.appendChild(testaProfilo("Cancella il profilo", "Per sicurezza scrivi la password di «" + p.nome + "». Dopo, il profilo non c'è più: né qui né su nessun altro telefono."));
+    var s = schermataProfiloBase("bp-cancella", indietro), c = s._contenuto, auto = pwAuto(p.nome);
+    c.appendChild(testaProfilo("Cancella il profilo", auto ? "Dopo, il profilo «" + p.nome + "» non c'è più: né qui né su nessun altro telefono."
+      : "Per sicurezza scrivi la password di «" + p.nome + "». Dopo, il profilo non c'è più: né qui né su nessun altro telefono."));
     var nome = el("input", { type: "text", autocomplete: "username", value: p.nome, hidden: "hidden", "aria-hidden": "true" });
     var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La tua password", autocomplete: "current-password", enterkeyhint: "go" });
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
-    c.appendChild(nome); c.appendChild(pwd); c.appendChild(avviso);
-    c.appendChild(el("p", { class: "bp-nota", text: "Non ricordi la password? Scrivi a revelhouse.app@gmail.com col nome del profilo: lo cancelliamo noi." }));
+    if (!auto) { c.appendChild(nome); c.appendChild(pwd); }   // (senza password: la sa già il telefono)
+    c.appendChild(avviso);
+    if (!auto) c.appendChild(el("p", { class: "bp-nota", text: "Non ricordi la password? Scrivi a revelhouse.app@gmail.com col nome del profilo: lo cancelliamo noi." }));
     var bVia = el("button", { class: "btn btn-rosso", text: "🗑️ Cancella per sempre", onclick: vai });
     function vai() {
       if (bVia.disabled) return;
-      var pw = pwd.value || "";
+      var pw = auto || pwd.value || "";
       if (!pw) { avviso.textContent = "Scrivi la tua password."; pwd.focus(); return; }
       bVia.disabled = true; avviso.textContent = "Cancello il profilo…";
       SGNube.cancella(pw).then(function () {
@@ -251,7 +268,61 @@
     s._piede.appendChild(bVia);
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ No, tengo il profilo", onclick: indietro }));
     mostra(s);
-    setTimeout(function () { try { pwd.focus(); } catch (e) {} }, 300);
+    if (!auto) setTimeout(function () { try { pwd.focus(); } catch (e) {} }, 300);
+  }
+
+  // 🔒 (7 dic 2026) «Metti una password» (chi è entrato senza: la vecchia la sa il telefono) o «Cambia la password»
+  function schermataPassword(p, indietro) {
+    var auto = pwAuto(p.nome);
+    var s = schermataProfiloBase("bp-password", indietro), c = s._contenuto;
+    c.appendChild(testaProfilo(auto ? "Metti una password" : "Cambia la password", auto
+      ? "Con il tuo nome «" + p.nome + "» e questa password ritrovi il profilo (livello, Speed Coins, trofei) su ogni telefono."
+      : "Scrivi la password di adesso e quella nuova."));
+    var vecchia = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "La password di adesso", name: "password", autocomplete: "current-password", enterkeyhint: "next" });
+    var nuova = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: auto ? "Scegli una password (almeno 6)" : "La password nuova (almeno 6)", name: "new-password", autocomplete: "new-password", enterkeyhint: "go" });
+    var bVedi = el("button", { class: "bp-vedi", type: "button", text: "👁 Mostra", onclick: function () {
+      var t = nuova.type === "password" ? "text" : "password"; nuova.type = t; if (!auto) vecchia.type = t; bVedi.textContent = t === "text" ? "🙈 Nascondi" : "👁 Mostra";
+    } });
+    var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
+    var invia = modulo(c, auto ? [nomeNascosto(p.nome), nuova] : [nomeNascosto(p.nome), vecchia, nuova], salva);
+    c.appendChild(el("div", { class: "bp-vedi-riga" }, [ bVedi ]));
+    c.appendChild(avviso);
+    var bSalva = el("button", { class: "btn btn-primario", text: "🔒 Salva la password", onclick: function () { invia(); } });
+    function salva() {
+      if (bSalva.disabled) return;
+      var v = auto || vecchia.value || "", n = nuova.value || "";
+      if (!auto && !v) { avviso.textContent = "Scrivi la password di adesso."; vecchia.focus(); return; }
+      if (n.length < 6) { avviso.textContent = "La password deve avere almeno 6 caratteri."; nuova.focus(); return; }
+      bSalva.disabled = true; avviso.textContent = "Un attimo…";
+      SGNube.cambiaPassword(v, n).then(function () {
+        if (auto) mettiPwAuto(p.nome, null);   // adesso la password la sa lui (e il suo portachiavi)
+        try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
+        pillola("password", "🔒 Fatto! Ora entri col nome «" + p.nome + "» e la tua password, anche su un altro telefono.", "verde", 4200);
+        indietro();
+      }).catch(function (e) {
+        bSalva.disabled = false;
+        var cod = (e && e.code) || "";
+        avviso.textContent = /wrong-password|invalid-credential|invalid-login/.test(cod) ? (auto ? "Qualcosa è andato storto: riprova." : "La password di adesso è sbagliata.")
+          : cod === "auth/requires-recent-login" ? "Per sicurezza esci e rientra, poi riprova." : erroreProfilo(e, p.nome);
+      });
+    }
+    s._piede.appendChild(bSalva);
+    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Indietro", onclick: indietro }));
+    mostra(s);
+    setTimeout(function () { try { (auto ? nuova : vecchia).focus(); } catch (e) {} }, 300);
+  }
+  // 🔒 il promemoria gentile, UNA volta sola (su questo telefono), quando c'è qualcosa da perdere: almeno 3 partite, o un trofeo
+  function promemoriaPassword(home) {
+    var p = window.SGNube && SGNube.profilo && SGNube.profilo();
+    if (!p || !senzaPassword(p) || !home || !home.isConnected || document.querySelector(".conferma-sfondo")) return;
+    try { if (localStorage.getItem("sg-pw-promemoria")) return; } catch (e) { return; }
+    var tot = cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : { p: 0 };
+    var trofei = 0; try { trofei = cuore.trofeiSbloccati ? Object.keys(cuore.trofeiSbloccati(p)).length : 0; } catch (e) {}
+    if ((tot.p || 0) < 3 && !trofei) return;
+    try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
+    cuore.chiediScelta("🔒 Vuoi tenere il tuo profilo?", (tot.p >= 3 ? "Hai già giocato " + cifre(tot.p) + " partite. " : "") + "Metti una password: ritrovi livello, Speed Coins e trofei anche su un altro telefono.", [
+      { testo: "🔒 Metti una password", classe: "btn-primario", fn: function () { schermataPassword(p, schermataHome); } }
+    ], "Più tardi");
   }
 
   function attendiProfilo(cb) {
@@ -291,6 +362,11 @@
     }
     if (N.utente && N.utente()) return dopo();   // dentro, ma il profilo non arriva (rete): si entra lo stesso, arriverà
     if (N.inRiserva && N.inRiserva() && ric) { senzaRete = true; return dopo(); }   // 🔑 Google ha avuto un guasto: si entra col profilo ricordato (js/nube.js, la copia di riserva)
+    if (ric && pwAuto(ric.nome) && navigator.onLine !== false) {   // 🔒 entrato senza password: la sa il telefono, si rientra da soli
+      schermataCaricamento();
+      return SGNube.accedi(ric.nome, pwAuto(ric.nome)).then(function () { attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
+        .catch(function (e) { if (e && e.code === "auth/network-request-failed") { senzaRete = true; dopo(); } else schermataBentornato(dopo, ric, o); });
+    }
     if (ric) return navigator.onLine === false ? (senzaRete = true, dopo()) : schermataBentornato(dopo, ric, o);   // sessione scaduta: basta la password
     schermataBenvenuto(dopo, o);
   }
@@ -335,13 +411,15 @@
   // 📲 (29 nov 2026) arrivati da un link nel browser (su iPhone i link di WhatsApp si aprono SEMPRE in Safari, che non ha la memoria
   // dell'app): chi ha già l'app la apre e scrive il codice della stanza, senza password. Nell'app installata non serve
   function installata() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
-  function aiutoApp(o) {
+  // corto = una riga sola (l'ingresso: il gettone resta grande; 7 dic 2026 sera, il Cervello)
+  function aiutoApp(o, corto) {
     var cod = o && o.codice ? String(o.codice).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) : "";
     if (!cod || installata()) return null;
-    var b = el("button", { class: "bp-app-copia", type: "button", text: "📋 Copia il codice", onclick: function () {
-      var fatto = function () { b.textContent = "✅ Copiato"; };
+    var b = el("button", { class: "bp-app-copia", type: "button", text: corto ? "Copia" : "📋 Copia il codice", onclick: function () {
+      var fatto = function () { b.textContent = corto ? "✅" : "✅ Copiato"; };
       try { navigator.clipboard.writeText(cod).then(fatto, fatto); } catch (e) { fatto(); }
     } });
+    if (corto) return el("div", { class: "bp-app corto" }, [ el("span", { class: "bp-app-c", text: "📲 Hai già l'app? Aprila e scrivi" }), el("b", { class: "bp-app-cod", text: cod }), b ]);
     return el("div", { class: "bp-app" }, [
       el("div", { class: "bp-app-t", text: "📲 Hai già Revel House sul telefono?" }),
       el("div", { class: "bp-app-s", text: "Aprila dall'icona, tocca «🔑 Ho un codice» e scrivi:" }),
@@ -355,8 +433,163 @@
     b.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); fai(); } });
   }
 
-  // PRIMA VOLTA: "Benvenuto in Revel House!" → nome (col 🎲) + password → l'avatar → dove si doveva andare
-  function schermataBenvenuto(dopo, o) {
+  // =========================================================
+  //  🚪 L'INGRESSO IN UN TOCCO (7 dic 2026, chat «🚪 Ingresso facile», dal Cervello: «chi apre l'app, anche dal link di
+  //  un amico o da un video, gioca SUBITO»). Chi apre l'app la prima volta (anche dal link di un amico o da un video) trova UNA
+  //  schermata già riempita a caso: il gettone grande, il nome (animale o oggetto + aggettivo) col 🎲, l'emoji col 🎲 e
+  //  «Scegli tu», il colore col 🎲, e «▶ Gioca». Un tocco e si entra (dal link di un amico: poi dritti nella stanza).
+  //  NIENTE password: il profilo (nome + password di Firebase, come prima) nasce al tocco di «Gioca» con una password lunga a
+  //  caso tenuta su questo telefono (sg-accesso-auto; va anche col trasloco). Per non perderlo e usarlo su un altro telefono,
+  //  nel profilo «🔒 Metti una password» (e un promemoria gentile UNA volta, dopo qualche partita). Chi ha già il profilo non
+  //  cambia niente: «🔑 Ho già un profilo» (nome e password) e il trasloco come prima.
+  // =========================================================
+  var K_AUTO = "sg-accesso-auto";   // { chiave del nome (come l'email di Firebase): la password messa dall'app }
+  function chiaveN(n) { try { if (window.SGNube && SGNube.chiaveNome) return SGNube.chiaveNome(n); } catch (e) {} return String(n || "").trim().toLowerCase(); }
+  function tutteAuto() { var a = leggiL(K_AUTO, null); return a && typeof a === "object" && !Array.isArray(a) ? a : {}; }
+  function pwAuto(nome) { var a = tutteAuto(), k = chiaveN(nome); return nome && typeof a[k] === "string" && a[k] ? a[k] : null; }
+  function mettiPwAuto(nome, pw) { var a = tutteAuto(), k = chiaveN(nome); if (pw) a[k] = pw; else delete a[k]; scriviL(K_AUTO, a); }
+  function pwCasuale() {
+    var A = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "", r = [];
+    try { var u = new Uint32Array(28); crypto.getRandomValues(u); r = [].slice.call(u); } catch (e) { for (var j = 0; j < 28; j++) r.push(Math.floor(Math.random() * 1e9)); }
+    r.forEach(function (x) { s += A.charAt(x % A.length); });
+    return s;
+  }
+  // il profilo che ho adesso è «senza password» (l'ha messa l'app: solo questo telefono la conosce)?
+  function senzaPassword(p) { p = p || (window.SGNube && SGNube.profilo && SGNube.profilo()); return !!(p && p.nome && pwAuto(p.nome)); }
+
+  // 🎲 il nome a caso: animale o oggetto + aggettivo accordati, che sta intero nei posti più stretti (data/nomi-caso.js)
+  // → { nome, e } (e = l'emoji 3D dell'animale o dell'oggetto). prima = il nome di adesso (mai uguale).
+  // 2 volte su 3 un aggettivo buffo (i primi D.BUFFI: «Giraffa Grassa»), se no uno dei positivi; il dado non ripete le ultime
+  // 60 cose né gli ultimi 30 aggettivi usciti (NC_VISTI), così tocco dopo tocco escono sempre parole nuove
+  var NC_VISTI = { c: [], a: [] };
+  function nomeCaso(prima) {
+    var D = window.SG_NOMI_CASO;
+    if (!D || !D.cose || !D.cose.length || !D.agg || !D.agg.length) return { nome: prima === "Panda Goloso" ? "Gufo Saggio" : "Panda Goloso", e: null };
+    var nB = Math.max(0, Math.min(+D.BUFFI || 0, D.agg.length)), pc = String(prima || "").split(" ")[0];
+    for (var i = 0; i < 400; i++) {
+      var nuove = i < 300, buffo = nB && nB < D.agg.length ? Math.random() < 2 / 3 : !!nB;
+      var c = D.cose[Math.floor(Math.random() * D.cose.length)];
+      var a = buffo ? D.agg[Math.floor(Math.random() * nB)] : D.agg[nB + Math.floor(Math.random() * (D.agg.length - nB))], f = c[1] === "f";
+      var ag = f ? a[1] : a[0], n = c[0] + " " + ag, w = (+c[3] || 0) + (+D.SPAZIO || 0.18) + (+(f ? a[3] : a[2]) || 0);
+      if (ag === c[0] || n.length > 16 || w > (+D.MAX || 7.6) || n === prima) continue;
+      if (nuove && (c[0] === pc || NC_VISTI.c.indexOf(c[0]) >= 0 || NC_VISTI.a.indexOf(a[0]) >= 0)) continue;
+      NC_VISTI.c.push(c[0]); NC_VISTI.a.push(a[0]);
+      if (NC_VISTI.c.length > 60) NC_VISTI.c.shift(); if (NC_VISTI.a.length > 30) NC_VISTI.a.shift();
+      return { nome: n, e: c[2] && window.SGGettone && SGGettone.emojiOk(c[2]) ? c[2] : null };
+    }
+    return { nome: prima === "Panda Goloso" ? "Gufo Saggio" : "Panda Goloso", e: null };
+  }
+  function emojiCaso(prima) {
+    var L = window.SGGettone ? SGGettone.lista().map(function (x) { return x.e; }) : ["⚡"];
+    for (var i = 0; i < 20; i++) { var e = L[Math.floor(Math.random() * L.length)]; if (e !== prima) return e; }
+    return L[0];
+  }
+  function coloreCaso(prima) {
+    var L = window.SGGettone ? SGGettone.COLORI.map(function (x) { return x.k; }) : ["oro"];
+    for (var i = 0; i < 20; i++) { var k = L[Math.floor(Math.random() * L.length)]; if (k !== prima) return k; }
+    return L[0];
+  }
+
+  // l'ingresso: st = com'era (tornando da «Scegli tu»), se no tutto a caso
+  function schermataIngresso(dopo, o, st) {
+    o = o || {};
+    var G = window.SGGettone;
+    if (!G || !cuore.GETTONI) return schermataBenvenutoVecchio(dopo, o);   // (con gli avatar accesi: il benvenuto di prima)
+    if (!st) { var nc = nomeCaso(); st = { nome: o.nome || nc.nome, aCaso: !o.nome, e: (!o.nome && nc.e) || emojiCaso(), eDalNome: !o.nome && !!nc.e, k: coloreCaso() }; }
+    var s = schermataProfiloBase("bp-ingresso"), c = s._contenuto;
+    s.classList.add("gt-ingresso");
+    c.appendChild(el("div", { class: "bp-ing-testa" }, [ el("img", { class: "bp-ing-logo", src: "app/icona.svg", alt: "" }), el("b", { text: "Revel House" }) ]));
+    if (o.invito) { c.appendChild(el("div", { class: "bp-invito", text: o.invito })); s.classList.add("con-invito"); }
+    var app = aiutoApp(o, true); if (app) { c.appendChild(app); s.classList.add("con-app"); }
+    // il gettone grande (sul piedistallo, come nella saletta) e accanto i suoi tasti: 🎲 un'altra emoji, «Scegli tu» (la griglia)
+    var ant = el("div", { class: "bp-ing-gettone", "aria-hidden": "true" });
+    var bEmo = el("button", { class: "bp-ing-tasto", type: "button", "aria-label": "Un'altra emoji a caso", onclick: function () {
+      st.e = emojiCaso(st.e); st.eDalNome = false; rianima(bEmo); agg(true);
+    } }, [ el("span", { class: "bp-ing-dado", text: "🎲" }), el("span", { text: "Emoji" }) ]);
+    var bScegli = el("button", { class: "bp-ing-tasto", type: "button", onclick: function () {
+      var bz = { nome: st.nome, gettone: { g: 1, e: st.e, c: [st.k] } };
+      cuore.schermataGettone(function () {
+        var g = bz.gettone || {}; if (g.e) { st.e = g.e; st.eDalNome = false; } if (g.c && g.c[0]) st.k = g.c[0];
+        schermataIngresso(dopo, o, st);
+      }, function () { schermataIngresso(dopo, o, st); }, { bozza: bz, ingresso: true });
+    } }, [ el("span", { class: "bp-ing-dado", text: "👆" }), el("span", { text: "Scegli tu" }) ]);
+    c.appendChild(el("div", { class: "bp-ing-palco" }, [ bEmo, ant, bScegli ]));   // (i due tasti ai lati del gettone: più posto in altezza)
+    // il nome (col 🎲 alla fine della barra: un altro nome a caso; se l'emoji era quella dell'animale del nome, cambia anche lei)
+    var nome = el("input", { class: "link-campo bp-ing-nome", type: "text", maxlength: "16", placeholder: "Come ti chiami?", name: "username", autocomplete: "off",
+      autocapitalize: "words", spellcheck: "false", enterkeyhint: "go", "aria-label": "Il tuo nome" });
+    nome.value = st.nome;
+    var bDado = el("button", { class: "sl-dado", type: "button", "aria-label": "Un nome a caso", text: "🎲", onclick: function () {
+      var n = nomeCaso(nome.value.trim()); st.nome = n.nome; st.aCaso = true; nome.value = n.nome;
+      if (st.eDalNome && n.e) st.e = n.e; else if (st.eDalNome && !n.e) st.eDalNome = false;
+      rianima(bDado, "gira"); avviso.textContent = ""; agg(true);
+    } });
+    nome.addEventListener("input", function () { st.nome = nome.value; st.aCaso = false; avviso.textContent = ""; });
+    nome.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); try { nome.blur(); } catch (x) {} gioca(); } });
+    c.appendChild(el("div", { class: "sl-nome-campo bp-ing-campo" }, [ nome, bDado ]));
+    // il colore: i 20 pallini (uno solo) e il 🎲
+    var rigaCol = el("div", { class: "bp-ing-colori", role: "group", "aria-label": "Il tuo colore" });
+    var pallini = {};
+    G.VISTA.forEach(function (k) {
+      var b = el("button", { class: "gt-col bp-ing-col", type: "button", style: "--c:" + G.coloreDi(k), "aria-label": G.nomeColore(k), onclick: function () {
+        st.k = k; try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} agg(true);
+      } });
+      pallini[k] = b; rigaCol.appendChild(b);
+    });
+    var bCol = el("button", { class: "bp-ing-coldado", type: "button", "aria-label": "Un colore a caso", text: "🎲", onclick: function () { st.k = coloreCaso(st.k); rianima(bCol, "gira"); agg(true); } });
+    c.appendChild(el("div", { class: "bp-ing-colbox" }, [ el("div", { class: "bp-ing-colt" }, [ el("span", { text: "Il tuo colore" }), bCol ]), rigaCol ]));
+    var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
+    c.appendChild(avviso);
+    var bGioca = el("button", { class: "btn btn-primario bp-gioca", type: "button", text: "▶ Gioca", onclick: function () { gioca(); } });
+    s._piede.appendChild(bGioca);
+    var sotto = el("div", { class: "bp-ing-sotto" }, [ el("button", { class: "bp-ing-link", type: "button", text: "🔑 Ho già un profilo", onclick: function () {
+      schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" }));
+    } }) ]);
+    if (window.SGTrasloco && SGTrasloco.acceso()) sotto.appendChild(el("button", { class: "bp-ing-link bp-trasloco", type: "button", text: "📦 Ho un codice di trasloco", onclick: function () { schermataCodiceTrasloco(dopo, o); } }));
+    s._piede.appendChild(sotto);
+    var firma = "";
+    function agg(salta) {
+      var g = { g: 1, e: st.e, c: [st.k] }, f = st.e + "|" + st.k;
+      if (f !== firma) { firma = f; ant.innerHTML = G.palco(g); if (salta) rianima(ant, "salta"); }
+      Object.keys(pallini).forEach(function (k) { pallini[k].classList.toggle("on", k === st.k); pallini[k].setAttribute("aria-pressed", k === st.k ? "true" : "false"); });
+    }
+    function rianima(n, cls) { cls = cls || "salta"; if (!n) return; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
+    var tentativi = 0;
+    function gioca() {
+      if (bGioca.disabled) return;
+      var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16);
+      if (n.length < 2) { avviso.textContent = "Scrivi il tuo nome (almeno 2 lettere), o tocca 🎲."; nome.focus(); return; }
+      if (!/[a-z0-9]/i.test(n)) { avviso.textContent = "Nel nome serve almeno una lettera o un numero."; nome.focus(); return; }
+      bGioca.disabled = true; avviso.textContent = "Un attimo…";
+      audioCtx();   // (il tocco sblocca i suoni per dopo)
+      var pw = pwCasuale();
+      mettiPwAuto(n, pw);   // (prima di creare: se l'app si chiude a metà, il telefono la conosce già)
+      SGNube.crea(n, pw, "🙂").then(function () {
+        attendiProfilo(function () {
+          if (!SGNube.profilo()) { bGioca.disabled = false; avviso.textContent = "Il profilo è creato ma non arriva: controlla la rete e riprova."; return; }
+          try { if (cuore.salvaMioGettone) cuore.salvaMioGettone({ g: 1, e: st.e, c: G.conRiserva(st.k) }); } catch (e) {}
+          ricordaProfilo();
+          try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
+          dopo();
+          pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 3000);
+        });
+      }).catch(function (e) {
+        mettiPwAuto(n, null);
+        bGioca.disabled = false;
+        // il nome a caso è già di un altro: un altro a caso, senza dirlo (al massimo 6 volte)
+        if (e && e.code === "auth/email-already-in-use" && st.aCaso && tentativi++ < 6) {
+          var nn = nomeCaso(n); st.nome = nn.nome; nome.value = nn.nome; if (st.eDalNome && nn.e) { st.e = nn.e; agg(false); }
+          return gioca();
+        }
+        avviso.textContent = e && e.code === "auth/email-already-in-use"
+          ? "Il nome «" + n + "» è già preso: scegline un altro (tocca 🎲). Se è il tuo, tocca «🔑 Ho già un profilo»."
+          : erroreProfilo(e, n);
+      });
+    }
+    mostra(s); agg(false);
+  }
+  // il benvenuto di prima (nome + password, poi l'avatar): resta solo se gli avatar si riaccendono (GETTONI spento)
+  function schermataBenvenuto(dopo, o) { return schermataIngresso(dopo, o); }
+  function schermataBenvenutoVecchio(dopo, o) {
     o = o || {};
     var s = schermataProfiloBase(), c = s._contenuto;
     c.appendChild(testaProfilo("Benvenuto in Revel House!", "Crea il tuo profilo: scegli un nome, una password e poi il tuo avatar."));
@@ -551,5 +784,6 @@
   cuore.garantisciProfilo = garantisciProfilo; cuore.invitoDi = invitoDi; cuore.profiloRicordato = profiloRicordato;
   cuore.ricordaProfilo = ricordaProfilo; cuore.salvaProfilo = salvaProfilo; cuore.schermataAccesso = schermataAccesso;
   cuore.schermataCaricamento = schermataCaricamento; cuore.schermataProfiloBase = schermataProfiloBase;
+  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
   Object.defineProperty(cuore, "senzaRete", { get: function () { return senzaRete; }, configurable: true });
 })();

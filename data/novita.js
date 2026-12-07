@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 544,
+    data: "7 dicembre 2026",
+    titolo: "🚪 Si gioca con un tocco, e il colore si sceglie in saletta",
+    descrizione: [
+      "▶ La prima volta che apri l'app è tutto già pronto: un nome buffo («Mammut Goffo», «Pancake Matto»), un'emoji e un colore scelti a caso. Li cambi col 🎲 o come vuoi tu, poi un tocco su «Gioca» e sei dentro. Dal link di un amico finisci dritto nella sua stanza.",
+      "🔑 All'inizio niente password. Se vuoi ritrovare il profilo su un altro telefono, nel profilo c'è «🔒 Metti una password» (te lo ricordiamo una volta sola).",
+      "🎨 Ora c'è un colore solo, e i colori sono 20 (8 nuovi: rosa, pesca, caramello, crema, petrolio, menta, salvia, turchese). Si cambia da «✏️ Cambia emoji e colore».",
+      "🟢 Nella saletta e nella Sala c'è la fila dei colori: tocchi un colore libero ed è tuo per tutta la serata. Su quelli già presi vedi l'emoji di chi li ha."
+    ]
+  },
+  {
     v: 543,
     data: "7 dicembre 2026",
     titolo: "🎯 Indovina il Numero: domande più curiose",

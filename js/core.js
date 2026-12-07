@@ -969,6 +969,7 @@
     if (!giaApp && !tInstalla && !HOME_MENU_SOTTO) azioni.appendChild(el("button", { class: "azione", text: "📲 Installa l'app", onclick: installa }));
     s._piede.appendChild(azioni);
     s._piede.appendChild(lineaLegale("home-legale"));   // 📜 privacy, regole e crediti
+    if (cuore.promemoriaPassword) setTimeout(function () { cuore.promemoriaPassword(s); }, 1200);   // 🔒 (7 dic 2026) chi è entrato senza password: una volta sola, quando ha qualcosa da perdere
     if (rec) recInHome(rec, barra);
     if (conSala) return mostra(s);
 

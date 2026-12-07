@@ -171,8 +171,8 @@
   // due con lo stesso nome nella stessa stanza: il secondo diventa "Luca 2". Lo stesso telefono tiene il nome che ha avuto;
   // due profili con lo stesso nome sono la stessa persona (niente numero). true = nome nuovo da ricordare
   // ---- 😀 i colori dei gettoni nella serata (13 nov 2026): li decide chi tiene la Sala o la partita, quando uno entra
-  // (SGGettone.assegna: chi è entrato prima tiene il suo 1° colore, poi il suo 2°, poi il primo libero) e restano per tutta la
-  // serata anche se uno esce e rientra. Una mappa per serata: il codice della Sala (tutti i suoi giochi), se no quello della stanza.
+  // (SGGettone.assegna: chi è entrato prima tiene il suo colore, se no il primo libero; dal 7 dic 2026 un colore solo) e restano per
+  // tutta la serata anche se uno esce e rientra. 🎨 Nella saletta e nella Sala lo si cambia toccando un pallino libero (gtCambia). Una mappa per serata: il codice della Sala (tutti i suoi giochi), se no quello della stanza.
   // Si tiene in sessionStorage (l host che ricarica la ritrova); un host nuovo (vice) la riparte da chi c è già, coi loro colori.
   var GT_MAPPE = {}; try { GT_MAPPE = JSON.parse(localStorage.getItem("sg-gt-mappe") || "{}") || {}; } catch (e) { GT_MAPPE = {}; }
   (function () { var ora = Date.now(); Object.keys(GT_MAPPE).forEach(function (k) { if (!GT_MAPPE[k] || !(ora - (GT_MAPPE[k].t || 0) < 12 * 3600 * 1000)) delete GT_MAPPE[k]; }); })();   // (una serata: 12 ore)
@@ -230,7 +230,7 @@
   function gtSerataOspite() { var S = cuore.salaG; return S && S.codice && S.codice !== "…" ? S.codice : null; }
   function gtNomeMio() { var S = cuore.salaG; return String((S && S.nome) || (profiloAttivo() || {}).nome || "").trim().slice(0, 16); }
   function gtConMio(g, kk) {
-    var k = kk || (cuore.sala && cuore.sala.codice && cuore.sala.codice !== "…" ? cuore.sala.codice : gtSerataOspite()), x = k && GT_MIO[k];
+    var k = kk || (cuore.sala && cuore.sala.codice && cuore.sala.codice !== "…" ? cuore.sala.codice : gtSerataOspite() || GT_STANZA), x = k && GT_MIO[k];
     if (!g || !x || !x.k || !(Date.now() - (x.t || 0) < 12 * 3600 * 1000)) return g;
     var c = {}; for (var p in g) c[p] = g[p]; c.k = x.k; return c;
   }
@@ -246,17 +246,99 @@
   }
   function gtAssegnaJoin(SV, nome, omino) {
     if (!gtOn()) return omino;
-    var ioN = SV && SV.nomi && SV.nomi.__io, M = gtMappa(gtChiave(SV), ioN);
-    var g = gtColore(M, nome, omino); M.t = Date.now(); gtSalva(); try { SGGettone.prepara(g.e); } catch (e) {} return g;   // (la sua immagine arriva già in saletta)
+    var ioN = SV && SV.nomi && SV.nomi.__io, kk = gtChiave(SV), M = gtMappa(kk, ioN);
+    var g = gtColore(M, nome, omino); M.t = Date.now(); gtSalva(); try { SGGettone.prepara(g.e); } catch (e) {}   // (la sua immagine arriva già in saletta)
+    if (SV && SV.gtCambi) delete SV.gtCambi[g.e + "|" + g.k];   // (questo colore adesso è suo: le foto non lo correggono più)
+    return gtRegistra(kk, nome, g);
+  }
+  // 🎨 IL COLORE SCELTO IN SALETTA (7 dic 2026, ingresso facile; come Among Us): si tocca un pallino libero e il colore è tuo per
+  // la serata. Lo decide SOLO chi tiene la Sala o la partita (i messaggi arrivano uno alla volta: due che toccano lo stesso colore,
+  // lo prende il primo). Il colore del profilo non cambia. Solo in saletta e nella Sala, mai a partita cominciata né nei duelli.
+  // I gettoni dati ai giochi (gtAssegnaJoin, gtMio) si ricordano: cambiando colore si cambiano anche loro (i giochi li tengono così
+  // come li hanno avuti); per i giochi che ne fanno una copia, le foto che partono si correggono (SV.gtCambi, gtCorreggi)
+  var GT_REG = {};   // chiave della serata → nome → [gettoni dati]
+  function gtRegistra(kk, nome, g) {
+    if (!g || !kk) return g;
+    var R = GT_REG[kk] = GT_REG[kk] || {}, L = R[nome] = R[nome] || [];
+    if (L.indexOf(g) < 0) { L.push(g); if (L.length > 60) L.splice(20, 1); }   // (i primi restano: sono quelli che i giochi tengono)
+    return g;
+  }
+  // chi c'è adesso nella serata (il colore di chi è andato via si può prendere): l'host, chi è dentro, i Bot, chi è nella Sala
+  function gtPresenti(SV) {
+    var p = {}; if (SV && SV.nomi && SV.nomi.__io) p[SV.nomi.__io] = 1;
+    if (SV) Object.keys(SV.dentro || {}).forEach(function (id) { if (SV.nomi[id] && !(SV.andati || {})[id]) p[SV.nomi[id]] = 1; });
+    var S = cuore.sala; if (S && S.membri && S.codice === gtChiave(SV)) S.membri.forEach(function (m) { if (m && m.nome) p[String(m.nome).trim().slice(0, 16)] = 1; });
+    var M = GT_MAPPE[gtChiave(SV)]; if (M) Object.keys(M.col).forEach(function (n) { if (/^🤖 /.test(n)) p[n] = 1; });
+    return p;
+  }
+  // si può scegliere il colore in questa stanza? Solo nella saletta di chi tiene la serata (mai nei duelli, nel torneo a
+  // eliminazione, in «Chi vince resta», a partita cominciata)
+  function gtSiSceglie(SV) {
+    if (!gtOn() || !SV) return false;
+    var S = cuore.sala || cuore.salaG;
+    if (S && (S.elim || S.resta)) return false;
+    if (SV.sala) return true;
+    if (SV.fase && SV.fase !== "lobby") return false;
+    if (S && S.duello && S.duello.stanza === SV.codice) return false;
+    if (SV.host && cuore.salaG && !cuore.sala) return false;   // (sono un amico della Sala e tengo una stanza: è un duello)
+    return true;
+  }
+  function gtCambia(SV, nome, k) {
+    if (!gtSiSceglie(SV) || !SV.host || !nome || !SGGettone.coloreOk(k)) return false;
+    var kk = gtChiave(SV), M = gtMappa(kk, SV.nomi && SV.nomi.__io), prima = M.col[nome];
+    if (prima === k) return true;
+    if (!SGGettone.scegli(M, nome, k, gtPresenti(SV))) return false;
+    M.t = Date.now(); gtSalva();
+    var io = SV.nomi && SV.nomi.__io === nome, e = io && cuore.mioGettone && cuore.mioGettone() ? cuore.mioGettone().e : null;
+    ((GT_REG[kk] || {})[nome] || []).concat(io ? (GT_REG["?"] || {})[nome] || [] : []).forEach(function (g) { g.k = k; e = e || g.e; });
+    var S = cuore.sala;
+    if (S && S.membri && S.codice === kk) S.membri.forEach(function (m) { if (m && m.nome === nome && SGGettone.eGettone(m.omino)) { m.omino.k = k; e = e || m.omino.e; } });
+    if (e && prima) {   // (le copie dei giochi: «emoji|colore di prima» → il colore nuovo; chi aveva già cambiato da qui segue)
+      SV.gtCambi = SV.gtCambi || {};
+      Object.keys(SV.gtCambi).forEach(function (x) { if (SV.gtCambi[x] === prima && x.split("|")[0] === e) SV.gtCambi[x] = k; });
+      SV.gtCambi[e + "|" + prima] = k; delete SV.gtCambi[e + "|" + k];
+    }
+    // tutti lo vedono subito: il riassunto della saletta (gk), la Sala, la mia saletta
+    cuore.svRiassunto(SV);
+    if (S && S._bcast && S.codice === kk) try { S._bcast(); } catch (x) {}
+    Object.keys(cuore.SVH || {}).forEach(function (c) { var X = cuore.SVH[c]; if (X && X !== SV && X.host && gtChiave(X) === kk) cuore.svRiassunto(X); });
+    if (cuore.gtRinfresca) cuore.gtRinfresca(SV);
+    return true;
+  }
+  // per il riassunto della saletta (__sl, campo gk): i colori cambiati in saletta di chi c'è (nome → colore)
+  function gtScelti(SV) {
+    if (!gtOn() || !SV || !SV.host) return undefined;
+    var M = GT_MAPPE[gtChiave(SV)]; if (!M || !M.scelti) return undefined;
+    var pres = gtPresenti(SV), o = {}, n = 0;
+    Object.keys(M.scelti).forEach(function (x) { if (pres[x] && M.col[x]) { o[x] = M.col[x]; n++; } });
+    return n ? o : undefined;
+  }
+  // le foto che partono: i gettoni copiati dai giochi col colore di prima prendono quello nuovo (al massimo 4.000 pezzi guardati)
+  function gtCorreggi(msg, cambi) {
+    var visti = 0;
+    (function giu(o, d) {
+      if (!o || typeof o !== "object" || d > 7 || ++visti > 4000) return;
+      if (o.g === 1 && typeof o.e === "string") { var x = cambi[o.e + "|" + o.k]; if (x) o.k = x; return; }
+      if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) giu(o[i], d + 1); return; }
+      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) giu(o[k], d + 1);
+    })(msg, 0);
+  }
+  // chi entra: il colore che mi danno in una stanza fuori dalla Sala lo ricordo per quella stanza (così un vice me lo lascia)
+  var GT_STANZA = null;
+  function gtRicordaK(kk, k) {
+    if (!kk || !SGGettone.coloreOk(k) || (GT_MIO[kk] && GT_MIO[kk].k === k)) return;
+    GT_MIO[kk] = { k: k, t: Date.now() };
+    try { sessionStorage.setItem("sg-gt-mio", JSON.stringify(GT_MIO)); } catch (e) {}
   }
   // il mio gettone col colore della serata che tengo (per chi entra: quello che ho scelto, il colore lo decide l host)
   function gtMio(g, nome) {
     if (GT_ATTIVA && cuore.SVH[GT_ATTIVA.codice] !== GT_ATTIVA) GT_ATTIVA = null;   // (la stanza che tenevo è chiusa)
     if (!gtOn() || !g) return g;
-    var kS = gtChiaveMia(); if (!kS) return gtConMio(g);   // (la stanza non ha ancora il codice: niente mappa «?»)
-    var n = String(nome || (profiloAttivo() || {}).nome || "").trim().slice(0, 16), M = gtMappa(kS, nome), prima = M.col[n], r = gtColore(M, n, gtConMio(g));
+    var n = String(nome || (profiloAttivo() || {}).nome || "").trim().slice(0, 16);
+    var kS = gtChiaveMia(); if (!kS) return gtRegistra("?", n, gtConMio(g));   // (la stanza non ha ancora il codice: niente mappa «?»; il gettone si ricorda lo stesso, se cambio colore cambia anche lui)
+    var M = gtMappa(kS, nome), prima = M.col[n], r = gtColore(M, n, gtConMio(g));
     if (M.col[n] !== prima) gtSalva();   // (si legge spesso: si salva solo quando cambia)
-    return r;
+    return gtRegistra(kS, n, r);
   }
   // i Bot nella serata che tengo: il loro colore se è libero, se no il primo libero (mai quello di una persona entrata prima)
   function gtBot(nome, g) {
@@ -593,6 +675,7 @@
       // la saletta viva di questa stanza: chi è dentro, chi è pronto, chi si ricollega, chi è stato fatto uscire, la porta
       var SV = cuore.nuovoSV(true, "", sala); SV.nomi = nomi; SV.porta = portaSeme;
       GT_ATTIVA = SV;   // 😀 (i colori dei gettoni: questa serata la tengo io)
+      if (!sala) GT_STANZA = null;
       if (!sala && cb.onGuarda) SV.onGuardo = function (id, n) { cb.onGuarda(id, n); };   // (chi guarda soltanto: vedi svGuardo)
       Object.keys(nomi).forEach(function (k) { if (k !== "__io") SV.dentro[k] = 1; });   // stanza riaperta: chi c'era rientra anche con la porta chiusa
       var onMsg = cb.onMsg, onAddio = cb.onAddio;
@@ -615,6 +698,7 @@
         }
         else if (SV.fuori[id]) return;   // chi è stato fatto uscire non conta più
         else if (m && (m.t === "__pronto" || m.t === "__faccina" || m.t === "__cisto")) cuore.svDaOspite(SV, id, m);
+        else if (m && m.t === "__colore") { if (SV.dentro[id] && SV.nomi[id]) gtCambia(SV, SV.nomi[id], String(m.k || "")); }   // 🎨 un pallino toccato in saletta
         if (delCore(m)) return;
         return onMsg ? onMsg.apply(this, arguments) : undefined;
       };
@@ -647,6 +731,7 @@
         SV.suFase.push(function (f) { try { h.inviaVeloce({ t: "__fase", f: f }); } catch (e) {} cuore.svRiassunto(SV); });
         var inviaF = h.invia;
         h.invia = function (msg) {
+          if (SV.gtCambi && msg && typeof msg === "object" && !delCore(msg)) for (var gq in SV.gtCambi) { gtCorreggi(msg, SV.gtCambi); break; }   // 🎨 (i gettoni copiati dai giochi)
           var f = faseDaFoto(msg);
           if (f && f !== SV.fase) {
             // dalla saletta si comincia a giocare: i "Ci sto" della partita prima non valgono più
@@ -690,6 +775,7 @@
       var R = { codice: C, P: P, sala: sala, guarda: guarda, h: null,
         // (chi arriva tardi: ero già stato in questa stanza? Chi ricarica a metà partita non legge «🎉 Sei dentro!»)
         giaQui: !sala && !!nomeStanza(C) };
+      if (!sala && !guarda) GT_STANZA = C;   // 🎨 (il colore che mi danno qui lo riporto se la stanza cambia chi la tiene)
       // l'host di riserva (Passo 5): chi tiene la partita (_g, _h), la copia per i vice, la pausa dell'host
       var RR = R.ris = !sala && !guarda && riservaPer(P) ? { gen: 0, hid: null, nome: "", sess: null, copia: null, tVice: null, pausaVista: 0, fatto: false, hq: null, hqT: null } : null;
       var SV = cuore.nuovoSV(false, C, sala);   // la saletta viva vista da qui: chi è pronto, chi si ricollega, i nomi, la porta
@@ -975,6 +1061,8 @@
   cuore.ricordaStanza = ricordaStanza; cuore.rientraStanza = rientraStanza; cuore.ripresaDi = ripresaDi; cuore.ripresaValida = ripresaValida;
   cuore.riservaPer = riservaPer; cuore.salaDiIeri = salaDiIeri; cuore.scordaRipresa = scordaRipresa; cuore.scriviRipresa = scriviRipresa;
   cuore.gtMio = gtMio; cuore.gtBot = gtBot; cuore.gtMappaFoto = gtMappaFoto;   // 😀 il mio gettone col colore della serata che tengo
+  cuore.gtCambia = gtCambia; cuore.gtSiSceglie = gtSiSceglie; cuore.gtScelti = gtScelti;   // 🎨 il colore scelto in saletta
+  cuore.gtRicordaK = function (SV, k) { if (gtOn() && SV) gtRicordaK(gtSerataOspite() || SV.codice, k); };
   cuore.segnaLinkSessione = segnaLinkSessione; cuore.stanzaRecente = stanzaRecente; cuore.tieniAcceso = tieniAcceso; cuore.togliGuardo = togliGuardo;
   Object.defineProperty(cuore, "GUARDO", { get: function () { return GUARDO; }, configurable: true });
   Object.defineProperty(cuore, "NOMI_SEME", { get: function () { return NOMI_SEME; }, set: function (v) { NOMI_SEME = v; }, configurable: true });

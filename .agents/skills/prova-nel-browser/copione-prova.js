@@ -210,9 +210,21 @@
     }).observe(w.document.documentElement, { childList: true, subtree: true });
   }
   // nel benvenuto: scrive nome (se dato) e password, tocca Avanti e poi "✅ Fatto" nell'editor. Restituisce il nome usato
-  async function creaProfilo(w, nome, pwd) {
+  async function creaProfilo(w, nome, pwd, colore) {
     var b = await W.aspetta(function () { return w.document.querySelector(".benvenuto-profilo:not(.bp-entra):not(.bp-bentornato):not(.bp-rete)"); }, 5000);
     if (!b) no("non c'è il benvenuto del profilo («" + T(w).slice(0, 60) + "»)");
+    // 🚪 (7 dic 2026, ingresso facile) l'ingresso in un tocco: nome, emoji e colore già scelti a caso, niente password (pwd non serve:
+    // la mette l'app). Il colore lo tocco io (di partenza Oro), così le prove sanno quale aspettarsi
+    if (b.classList.contains("bp-ingresso")) {
+      var campo = b.querySelector(".bp-ing-nome");
+      if (!campo) no("nell'ingresso non c'è il campo del nome");
+      if (nome != null) { campo.value = nome; campo.dispatchEvent(new w.Event("input", { bubbles: true })); }
+      var usatoI = campo.value.trim();
+      var cc = [].find.call(b.querySelectorAll(".bp-ing-col"), function (x) { return x.getAttribute("aria-label") === (colore || "Oro"); }); if (cc) cc.click();
+      if (!W.clicca(w, /Gioca/, ".bp-gioca")) no("nell'ingresso non c'è «▶ Gioca»");
+      if (!await W.aspetta(function () { return !w.document.querySelector(".bp-ingresso"); }, 6000)) no("toccato «▶ Gioca», l'ingresso resta («" + T(w).slice(0, 80) + "»)");
+      return usatoI;
+    }
     var campi = b.querySelectorAll("input.link-campo");
     if (nome != null) { campi[0].value = nome; campi[0].dispatchEvent(new w.Event("input", { bubbles: true })); }
     campi[1].value = pwd; var usato = campi[0].value.trim();
@@ -248,9 +260,10 @@
     var fatto = [].find.call(d.querySelectorAll(".gt-scelta button"), function (b) { return /Fatto/.test(b.textContent); });
     if (!fatto || !fatto.disabled) no("«▶ Fatto» acceso prima di scegliere");
     var em = d.querySelectorAll(".gt-scelta .gt-em"); em[(n || 0) % em.length].click();
-    if (!fatto.disabled) no("«▶ Fatto» acceso con l'emoji ma senza i colori");
-    (colori || ["Oro", "Blu"]).forEach(function (k) { var b = [].find.call(d.querySelectorAll(".gt-col"), function (x) { return x.getAttribute("aria-label") === k; }); if (b) b.click(); });
-    if (fatto.disabled) no("scelti emoji e 2 colori, «▶ Fatto» resta spento");
+    if (!fatto.disabled) no("«▶ Fatto» acceso con l'emoji ma senza il colore");
+    // (7 dic 2026: un colore solo; il primo dei colori chiesti)
+    (colori || ["Oro"]).slice(0, 1).forEach(function (k) { var b = [].find.call(d.querySelectorAll(".gt-col"), function (x) { return x.getAttribute("aria-label") === k; }); if (b) b.click(); });
+    if (fatto.disabled) no("scelti emoji e colore, «▶ Fatto» resta spento");
     fatto.click();
     if (!await W.aspetta(function () { return !d.querySelector(".gt-scelta"); }, 4000)) no("toccato «Fatto», la scelta resta aperta");
   }
@@ -1282,12 +1295,13 @@
       var L = await W.apriTel("Luca", { hash: "gioco=scalinata&stanza=" + C, x: 185, profilo: false });
       var dado = await W.aspetta(function () { return L.document.querySelector(".benvenuto-profilo .sl-dado"); }, 4000);
       if (!dado) no("nel benvenuto, accanto al nome non c'è il 🎲");
-      var input = L.document.querySelector(".sl-nome-campo input"), ant = L.document.querySelector(".sl-anteprima");
+      var input = L.document.querySelector(".sl-nome-campo input"), ant = L.document.querySelector(".sl-anteprima, .bp-ing-gettone");
       if (!ant) no("manca l'avatar in anteprima");
-      var visti = {}, svg0 = ant.innerHTML;
-      for (var i = 0; i < 6; i++) { dado.click(); var n = input.value; if (!/^[A-Z][a-zà]+ [A-Z][a-zà]+$/.test(n) || n.length > 16) no("nome buffo strano: «" + n + "»"); visti[n] = 1; }
+      var visti = {}, svg0 = ant.innerHTML, ingresso = !!L.document.querySelector(".bp-ingresso");
+      // (7 dic 2026, ingresso facile: i nomi a caso sono un animale o un oggetto e un aggettivo, anche con l'accento: «Colibrì Saggio»)
+      for (var i = 0; i < 6; i++) { dado.click(); var n = input.value; if (!/^[A-Z][a-zàèéìòù]+ [A-Z][a-zàèéìòù]+$/.test(n) || n.length > 16) no("nome buffo strano: «" + n + "»"); visti[n] = 1; }
       if (Object.keys(visti).length < 4) no("il 🎲 propone sempre gli stessi nomi: " + Object.keys(visti).join(", "));
-      if (ant.innerHTML === svg0) no("col 🎲 l'avatar in anteprima non cambia");
+      if (!ingresso && ant.innerHTML === svg0) no("col 🎲 l'avatar in anteprima non cambia");   // (nell'ingresso nuovo l'emoji ha il suo 🎲)
       var nome = input.value;
       await creaProfilo(L, null, "segreto1");
       if (!await W.aspetta(function () { return JSON.stringify(vm(C)).indexOf("\"" + nome + "\"") >= 0; }, 6000)) no("l'host non vede entrare «" + nome + "»");
@@ -1295,7 +1309,7 @@
       var gio = [].concat(vm(C).posti || [], vm(C).giocatori || [], vm(C).players || []).filter(function (g) { return g && g.nome === nome; })[0];
       if (L.SGGettone && L.SGGettone.acceso()) {   // 😀 (13 nov 2026) i gettoni: quello scelto (la prima emoji, oro-blu-verde) è nel profilo e lo vede l'host, col colore della stanza
         var gL = L.__fp.gettone;
-        if (!gL || gL.c.join() !== "oro,blu") no("il gettone del profilo non è quello scelto (" + JSON.stringify(gL) + ")");
+        if (!gL || gL.c[0] !== "oro") no("il gettone del profilo non è quello scelto (" + JSON.stringify(gL) + ")");
         if (!gio || !gio.omino || gio.omino.e !== gL.e || !gio.omino.k) no("il gettone che vede l'host non è quello del profilo (" + JSON.stringify(gio && gio.omino) + ")");
         return "nomi proposti: " + Object.keys(visti).join(", ") + "; è entrato «" + nome + "» col profilo e il gettone scelto (" + gL.e + ", colore " + gio.omino.k + ")";
       }

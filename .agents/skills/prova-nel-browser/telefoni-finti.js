@@ -244,6 +244,14 @@ window.preparaFinestra = function (w, nome, opz) {
       mem.fp = c.profilo; setTimeout(avvisa, 5); return Promise.resolve({ user: { uid: c.profilo.uid } });
     };
     v.esci = () => { mem.fp = null; setTimeout(avvisa, 5); return Promise.resolve(); };
+    // 🔒 (7 dic 2026, ingresso facile) cambia la password del conto finto (serve la vecchia, come il Firebase vero)
+    v.cambiaPassword = (vecchia, nuova) => {
+      if (w.__offline || w.__reteGiu) return errore("auth/network-request-failed");
+      const c = mem.fp && BR.conti[chiave(mem.fp.nome)];
+      if (!c || c.pwd !== String(vecchia)) return errore("auth/invalid-credential");
+      if (String(nuova || "").length < 6) return errore("auth/weak-password");
+      c.pwd = String(nuova); BR.log.push("PASSWORD cambiata da " + nome); return Promise.resolve();
+    };
     v.salvaOmino = (cfg, omini, n) => { if (!mem.fp) return Promise.resolve(); mem.fp.omino = cfg; if (omini) { mem.fp.omini = omini; mem.fp.ominoN = n || 0; } return Promise.resolve(); };
     v.salvaProgressi = (...a) => { if (window.__spiaProgressi) window.__spiaProgressi(nome, a, w); }; v.statGioco = g => (window.__statFinte && window.__statFinte(nome, g)) || ({}); v.salvaFiches = () => {}; v.fiches = () => 1000;   // (24 nov 2026: le prove dei trofei della Mini Asta guardano chi salva e quando)
     v.transazioneStat = (g, fn) => { const st = (window.__statFinte && window.__statFinte(nome, g)) || {}, e = fn(JSON.parse(JSON.stringify(st))); if (e && e.set && window.__spiaProgressi) window.__spiaProgressi(nome, [null, g, [], [], e.set], w); return window.__senzaRete ? Promise.reject(new Error("unavailable")) : Promise.resolve(e); };   // (29 nov 2026: la scrittura sicura dei pacchetti; legge e scrive tutto in un colpo come la transazione vera; __senzaRete = niente rete)

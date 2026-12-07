@@ -4602,6 +4602,70 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bp-codice{ text-align:center; font:800 1.5rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:.14em; text-transform:uppercase; }
 .benvenuto-profilo.stretta .bp-trasloco{ display:none; }   /* (con la tastiera aperta resta lo spazio per scrivere: il tasto torna quando si chiude) */
 
+/* ---- 🚪 L'INGRESSO IN UN TOCCO (7 dic 2026, chat «🚪 Ingresso facile», js/cuore/profilo.js schermataIngresso): tutto già scelto a
+   caso, si cambia coi 🎲, e «▶ Gioca». Il gettone grande sul piedistallo della saletta (SGGettone.palco) prende lo spazio che resta;
+   con la tastiera aperta (.stretta) si stringe lui, mai il tasto. Un solo tasto lampone pieno (Gioca); il resto vetro o scritta ---- */
+.bp-ingresso > .contenuto{ justify-content:flex-start; }
+.bp-ing-testa{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; font-size:1.15rem; font-weight:800; letter-spacing:.01em; }
+.bp-ing-logo{ width:30px; height:30px; border-radius:8px; display:block; }
+.bp-ing-palco{ flex:1 1 150px; min-height:92px; max-height:300px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; margin-top:auto; padding-top:4px; }
+.bp-ing-colbox{ margin-bottom:auto; }   /* (sul telefono alto il blocco sta al centro dello spazio: niente buchi tra il gettone e il nome) */
+.bp-ing-gettone{ flex:0 1 auto; align-self:stretch; min-height:0; min-width:0; display:flex; justify-content:center; align-items:center; }
+.bp-ing-gettone .gtp{ height:100%; width:auto; max-width:190px; }
+.bp-ing-gettone .gtp.salta .gtp-disco, .bp-ing-gettone.salta .gtp-disco{ animation:omSalta .6s cubic-bezier(.3,1.5,.5,1); }
+.bp-ing-tasto{ flex:0 0 auto; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:78px; min-height:64px; padding:8px 4px; border:0; border-radius:18px; font:inherit; font-size:.86rem; font-weight:800; line-height:1.1;
+  color:var(--o-testo, #f4f5fb); background:var(--o-carta-2, rgba(255,255,255,.1)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.08); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.bp-ing-tasto:active{ transform:scale(.96); }
+.bp-ing-dado{ font-size:1.35rem; line-height:1; }
+.bp-ing-campo{ flex:0 0 auto; margin-top:10px; }
+.bp-ing-nome{ font-weight:800; text-align:center; padding-left:60px !important; }
+.bp-ing-colbox{ flex:0 0 auto; margin-top:10px; }
+.bp-ing-colt{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 6px; font-size:.88rem; font-weight:800; color:var(--o-tenue, #a6acc8); }
+.bp-ing-coldado{ width:38px; height:32px; padding:0; border:0; border-radius:10px; background:var(--o-carta-2, rgba(255,255,255,.1)); font-size:1.1rem; line-height:1; cursor:pointer; touch-action:manipulation; }
+.bp-ing-coldado.gira{ animation:slDado .5s cubic-bezier(.3,1.4,.5,1); }
+.bp-ing-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:7px 6px; padding:0 3px; }
+.bp-ing-col{ min-height:24px; }
+.bp-ing-col::before{ content:""; position:absolute; inset:-5px; border-radius:50%; }   /* (più facile da prendere col dito) */
+.bp-gioca{ min-height:56px; font-size:1.25rem !important; }
+.bp-ing-sotto{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin-top:4px; }
+.bp-ing-link{ min-height:40px; padding:6px 8px; border:0; background:none; font:inherit; font-size:.92rem; font-weight:700; color:var(--o-tenue, #a6acc8); cursor:pointer; text-decoration:underline; text-decoration-color:rgba(166,172,200,.35); text-underline-offset:3px; }
+.bp-ing-sotto .bp-trasloco{ min-height:40px; }
+.bp-ingresso .bp-avviso:empty{ min-height:.6em; }
+.benvenuto-profilo.bp-ingresso.stretta .bp-ing-testa{ display:none; }
+.benvenuto-profilo.bp-ingresso.stretta .bp-ing-palco{ min-height:0; flex-basis:0; }
+.benvenuto-profilo.bp-ingresso.strettissima .bp-ing-palco, .benvenuto-profilo.bp-ingresso.strettissima .bp-ing-colbox{ display:none; }
+/* sul telefono basso, col link di un amico, l'invito fa da titolo (via la riga del logo): il gettone resta grande */
+@media (max-height:700px){ .benvenuto-profilo.bp-ingresso.con-invito .bp-ing-testa{ display:none; } .benvenuto-profilo.bp-ingresso.con-invito .bp-invito{ margin-top:0; } }
+/* «Hai già l'app?» su una riga sola (aiutoApp corto): il gettone resta grande come senza link */
+.benvenuto-profilo .bp-app.corto{ display:flex; align-items:center; justify-content:center; gap:7px; margin:8px 0 0; padding:5px 6px 5px 10px; border-radius:12px; white-space:nowrap; }
+.bp-app.corto .bp-app-c{ min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:.84rem; font-weight:700; color:var(--testo-tenue); }
+.bp-app.corto .bp-app-cod{ flex:0 0 auto; font-size:1.02rem; letter-spacing:.08em; }
+.bp-app.corto .bp-app-copia{ flex:0 0 auto; min-height:30px; padding:3px 10px; border-radius:9px; font-size:.82rem; }
+@media (max-height:680px){ .bp-ing-colori{ gap:6px 5px; } .bp-ing-col{ min-height:22px; } .bp-gioca{ min-height:52px; } .bp-ing-sotto .bp-ing-link{ min-height:34px; padding-top:3px; padding-bottom:3px; } .bp-ing-tasto{ min-height:58px; } }
+@media (prefers-reduced-motion: reduce){ .bp-ing-gettone .gtp-disco, .bp-ing-coldado.gira{ animation:none !important; } }
+/* 🔒 la password nel profilo (js/cuore/profilo.js schermataPassword) */
+.bp-vedi-riga{ flex:0 0 auto; display:flex; justify-content:flex-end; margin-top:4px; }
+.bp-vedi{ min-height:36px; padding:4px 10px; border:0; border-radius:10px; background:none; font:inherit; font-size:.88rem; font-weight:700; color:var(--o-tenue, #a6acc8); cursor:pointer; }
+.st-tasto.st-password.da-fare{ box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.55); }
+/* 🎨 IL COLORE IN SALETTA (7 dic 2026, js/cuore/saletta.js coloriSaletta): sotto la stanza 20 pallini su due file; il mio con l'anello
+   bianco, quelli degli altri con la loro emoji dentro (spenti, non si toccano), i liberi si toccano. Niente filtri, solo transform */
+.sl-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:6px 4px; padding:2px 6px; justify-items:center; }
+.sl-colori[hidden]{ display:none; }
+.sl-col{ position:relative; width:100%; max-width:30px; aspect-ratio:1/1; border-radius:50%; border:0; padding:0; background:var(--c); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.22); font-size:14px; line-height:1; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .15s ease; }
+.sl-col::before{ content:""; position:absolute; inset:-4px; border-radius:50%; }   /* (più facile da prendere col dito) */
+.sl-col:not(:disabled):active{ transform:scale(.88); }
+.sl-col.mio{ box-shadow:0 0 0 2.5px var(--o-fondo, #0d1020), 0 0 0 4.5px #fff; cursor:default; }
+.sl-col.preso{ cursor:default; box-shadow:inset 0 0 0 30px rgba(13,16,32,.45); }
+.sl-col.preso img{ width:78%; height:78%; object-fit:contain; pointer-events:none; }
+.sl-col.attesa{ transform:scale(.9); box-shadow:0 0 0 2.5px var(--o-fondo, #0d1020), 0 0 0 4.5px rgba(255,255,255,.5); }
+.sl-col:disabled{ opacity:1; }
+/* 🎨 un colore solo nella scelta del gettone: 20 pallini su due file */
+.gt-testa-sopra.uno{ flex-wrap:wrap; row-gap:10px; }
+.gt-testa-sopra.uno .gt-aiuto{ margin-bottom:0; min-height:0; font-size:.9rem; }
+.gt-colori.uno{ flex:1 0 100%; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:7px 6px; }
+.gt-colori.uno .gt-col{ min-height:0; }
+
 /* ---- 🎮 «COME GIOCATE?» A MISURA FISSA (26 nov 2026, il proprietario: «i rettangoli sono un po' piccoli, devo strizzare gli occhi.
    Non le voglio giganti… togliamo l'avatar»). I riquadri sono UGUALI in tutti i giochi, quanti che siano: un terzo più alti di
    quelli piccoli di prima (66 → 88 px), titolo, frase e icona un po' più grandi, mai giganti; non si allungano per riempire lo

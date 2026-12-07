@@ -106,16 +106,18 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   await p.goto(URL0 + "#sala=ABCD"); await p.waitForTimeout(9000);
   s = await stato(p);
   controlla("link nel browser: riquadro «Hai già l'app?» col codice", s.app === "ABCD", s.app || s.testo);
-  controlla("benvenuto: nome e password in un modulo", await p.evaluate(() => !!document.querySelector("form.bp-modulo input[name=username][autocomplete=username]") && !!document.querySelector("form.bp-modulo input[name=password][autocomplete=new-password]")));
-  const vede = await p.evaluate(() => { const r = document.querySelector(".bp-app").getBoundingClientRect(), pw = document.querySelector("form.bp-modulo input[type=password]").getBoundingClientRect(), pi = document.querySelector(".piede").getBoundingClientRect(), t = document.querySelector(".bp-testa").getBoundingClientRect(); return t.top >= 0 && r.top >= 0 && pw.bottom <= pi.top + 1 && pi.bottom <= innerHeight + 1; });
+  // 🚪 (7 dic 2026, ingresso facile) il primo ingresso non chiede la password: nome già scritto e «▶ Gioca»
+  controlla("ingresso: nome e «▶ Gioca», niente password", await p.evaluate(() => !!document.querySelector(".bp-ingresso input.bp-ing-nome") && !!document.querySelector(".bp-gioca") && ![...document.querySelectorAll("input[type=password]")].some(i => i.offsetParent)));
+  const dentro = () => p.evaluate(() => { const r = document.querySelector(".bp-app").getBoundingClientRect(), nm = document.querySelector(".bp-ing-nome").getBoundingClientRect(), pi = document.querySelector(".piede").getBoundingClientRect(), t = document.querySelector(".bp-ing-testa").getBoundingClientRect(); return t.top >= 0 && r.top >= 0 && nm.bottom <= pi.top + 1 && pi.bottom <= innerHeight + 1; });
+  const vede = await dentro();
   controlla("riquadro e tasto dentro lo schermo (380x760)", vede);
   await p.screenshot({ path: FOTO + "/link-browser.png" });
   await p.setViewportSize({ width: 360, height: 640 }); await p.waitForTimeout(500);
-  const vede2 = await p.evaluate(() => { const r = document.querySelector(".bp-app").getBoundingClientRect(), pw = document.querySelector("form.bp-modulo input[type=password]").getBoundingClientRect(), pi = document.querySelector(".piede").getBoundingClientRect(), t = document.querySelector(".bp-testa").getBoundingClientRect(); return t.top >= 0 && r.top >= 0 && pw.bottom <= pi.top + 1 && pi.bottom <= innerHeight + 1; });
+  const vede2 = await dentro();
   controlla("riquadro e tasto dentro lo schermo (360x640)", vede2);
   await p.screenshot({ path: FOTO + "/link-browser-piccolo.png" });
-  // «Hai già un profilo? Entra»: anche lì il riquadro e il modulo
-  await p.click(".bp-gia"); await p.waitForTimeout(600);
+  // «🔑 Ho già un profilo»: anche lì il riquadro e il modulo
+  await p.click(".bp-ing-link:not(.bp-trasloco)"); await p.waitForTimeout(600);
   s = await stato(p);
   controlla("Entra: riquadro col codice e modulo", s.app === "ABCD" && s.modulo, s.testo);
   await ctx.close();

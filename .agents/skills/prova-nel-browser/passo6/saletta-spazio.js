@@ -20,7 +20,7 @@
   async function lancia() {
     var o = await sala(7), P = o.P;
     if (!await W.aspetta(function () { return W.clicca(P, /Scegli (un|il primo) gioco|Prossimo gioco/); }, 4000)) no("non trovo «Scegli un gioco»");
-    var tess = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === (W.__giocoSpz || "Parola d'ordine"); }); }, 4000);
+    var tess = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === W.nomeOra(W.__giocoSpz || "Parola d'ordine"); }); }, 4000);   // (i nomi nuovi del 27 nov: nomeOra)
     if (!tess) no("non trovo " + (W.__giocoSpz || "Parola d'ordine"));
     tess.click();
     await W.aspetta(function () { var c = A.codiceSaletta(P); return P.document.querySelector(".saletta-schermo") && c && c !== o.S; }, 8000);
