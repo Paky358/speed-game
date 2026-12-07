@@ -16,7 +16,6 @@ window.SG_NOVITA = [
       "📅 Linea del tempo: sul computer la linea corre in orizzontale, da sinistra a destra, con le carte grandi, la foto in alto e le scritte che si leggono da lontano. La rotellina del mouse la fa scorrere di lato.",
       "🃏 Scopa, Scopa a coppie e Scopone: il tavolo è largo come lo schermo, le carte in tavola sono più grandi e nello Scopone la mano sta su una fila sola.",
       "♠️ Poker: il tavolo ovale si stende in orizzontale e i posti stanno tutti intorno.",
-      "🕵️ Parole in Codice: il tabellone è largo come lo schermo, con le carte di traverso come quelle vere e le parole grandi.",
       "📱 Sul telefono non cambia niente."
     ]
   },

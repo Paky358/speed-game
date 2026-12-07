@@ -3200,7 +3200,7 @@
   var cssFatto = false;
   // 🖥️ (8 dic 2026, «💻 Tutti i giochi belli sul computer») sul computer il tabellone largo come lo schermo: carte di traverso come quelle
   // vere e le parole più grandi (adattaScritte arriva a 30 px). Sul telefono niente. false = la colonna di prima
-  var PC_LARGO = true;
+  var PC_LARGO = false;
   function pcLargo() { return (PC_LARGO || window.__pcLargo === true) && !!(window.SG && SG.computer && SG.computer()); }
   function stile() {
     if (cssFatto) return; cssFatto = true;
