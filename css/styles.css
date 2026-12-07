@@ -4627,6 +4627,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bp-ing-col{ min-height:24px; }
 .bp-ing-col::before{ content:""; position:absolute; inset:-5px; border-radius:50%; }   /* (più facile da prendere col dito) */
 .bp-gioca{ min-height:56px; font-size:1.25rem !important; }
+/* 🔑 «Ho già un profilo» grande sotto «Gioca», in vetro (un solo lampone per schermata) */
+.benvenuto-profilo .btn.bp-gia-grande{ width:100%; min-height:52px; margin-top:8px; font-size:1.08rem; font-weight:800; color:var(--o-testo, #f4f5fb);
+  background:var(--o-carta, rgba(255,255,255,.08)); box-shadow:inset 0 0 0 1px var(--o-filo, rgba(255,255,255,.16)), var(--o-ombra, 0 6px 16px rgba(0,0,0,.35)); }
+.benvenuto-profilo .btn.bp-gia-grande:disabled{ opacity:.6; }
 .bp-ing-sotto{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin-top:4px; }
 .bp-ing-link{ min-height:40px; padding:6px 8px; border:0; background:none; font:inherit; font-size:.92rem; font-weight:700; color:var(--o-tenue, #a6acc8); cursor:pointer; text-decoration:underline; text-decoration-color:rgba(166,172,200,.35); text-underline-offset:3px; }
 .bp-ing-sotto .bp-trasloco{ min-height:40px; }
@@ -4641,7 +4645,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bp-app.corto .bp-app-c{ min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:.84rem; font-weight:700; color:var(--testo-tenue); }
 .bp-app.corto .bp-app-cod{ flex:0 0 auto; font-size:1.02rem; letter-spacing:.08em; }
 .bp-app.corto .bp-app-copia{ flex:0 0 auto; min-height:30px; padding:3px 10px; border-radius:9px; font-size:.82rem; }
-@media (max-height:680px){ .bp-ing-colori{ gap:6px 5px; } .bp-ing-col{ min-height:22px; } .bp-gioca{ min-height:52px; } .bp-ing-sotto .bp-ing-link{ min-height:34px; padding-top:3px; padding-bottom:3px; } .bp-ing-tasto{ min-height:58px; } }
+@media (max-height:680px){ .bp-ing-colori{ gap:6px 5px; } .bp-ing-col{ min-height:22px; } .bp-gioca{ min-height:52px; } .benvenuto-profilo .btn.bp-gia-grande{ min-height:48px; margin-top:6px; } .bp-ing-sotto .bp-ing-link{ min-height:34px; padding-top:3px; padding-bottom:3px; } .bp-ing-tasto{ min-height:58px; } }
 @media (prefers-reduced-motion: reduce){ .bp-ing-gettone .gtp-disco, .bp-ing-coldado.gira{ animation:none !important; } }
 /* 🔒 la password nel profilo (js/cuore/profilo.js schermataPassword) */
 .bp-vedi-riga{ flex:0 0 auto; display:flex; justify-content:flex-end; margin-top:4px; }

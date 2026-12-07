@@ -27,8 +27,14 @@
     if (!io || !io.cloud || !io.nome) return;
     var r = { nome: io.nome, omino: io.omino || null };
     if (JSON.stringify(r) !== JSON.stringify(ricordoProfilo())) scriviL(K_ULTIMO, r);
+    if (profiloUscito()) dimenticaUscito();   // (di nuovo dentro: niente più «Entra come…»)
   }
   function dimenticaProfilo() { try { localStorage.removeItem(K_ULTIMO); } catch (e) {} }
+  // 🔑 (7 dic 2026 sera) chi ha toccato «Esci» su questo telefono: { nome, omino } (mai la password). L'ingresso gli propone
+  // «Entra come Paky» (basta la password) o, se il profilo non aveva la password e la sa ancora il telefono, «Rientra come Paky»
+  var K_USCITO = "sg-profilo-uscito";
+  function profiloUscito() { var r = leggiL(K_USCITO, null); return r && r.nome ? r : null; }
+  function dimenticaUscito() { try { localStorage.removeItem(K_USCITO); } catch (e) {} }
   function profiloRicordato() { var r = ricordoProfilo(); return r ? { id: "ricordo", nome: r.nome, emoji: "🙂", omino: r.omino || null, omini: null, ominoN: 0, cloud: false, ricordo: true } : null; }
   function salvaProfilo(p) {
     var lista = profili().filter(function (x) { return x.id !== p.id; });
@@ -208,11 +214,11 @@
       } }));
       sp._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🚪 Esci dal profilo", onclick: function () {
         var esci = function () {
-          dimenticaProfilo();   // uscito apposta: questo telefono non lo ripropone
-          mettiPwAuto(p.nome, null);   // (senza password: il profilo resta dov'è, ma da qui non ci si rientra più)
+          dimenticaProfilo();   // uscito apposta: all'apertura non si rientra da soli…
+          scriviL(K_USCITO, { nome: p.nome, omino: p.omino || null });   // …ma l'ingresso propone «Entra come Paky» (o «Rientra come Paky»: la password nascosta resta su questo telefono)
           SGNube.esci().then(function () { schermataBenvenuto(schermataHome); });   // il profilo serve: si crea o si entra con un altro
         };
-        if (senzaPassword(p)) return cuore.chiediScelta("Uscire dal profilo?", "Il tuo profilo non ha ancora una password: se esci non lo ritrovi più (livello, Speed Coins, trofei).", [
+        if (senzaPassword(p)) return cuore.chiediScelta("Uscire dal profilo?", "Il tuo profilo non ha ancora una password: lo ritrovi solo su questo telefono («Rientra come " + p.nome + "»). Con una password lo ritrovi su ogni telefono.", [
           { testo: "🔒 Prima metto la password", classe: "btn-primario", fn: function () { schermataPassword(p, function () { schermataAccessoCloud(dopo); }); } },
           { testo: "🚪 Esci lo stesso", classe: "btn-rosso", fn: esci }
         ]);
@@ -541,11 +547,27 @@
     c.appendChild(avviso);
     var bGioca = el("button", { class: "btn btn-primario bp-gioca", type: "button", text: "▶ Gioca", onclick: function () { gioca(); } });
     s._piede.appendChild(bGioca);
-    var sotto = el("div", { class: "bp-ing-sotto" }, [ el("button", { class: "bp-ing-link", type: "button", text: "🔑 Ho già un profilo", onclick: function () {
-      schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" }));
-    } }) ]);
+    // 🔑 «Ho già un profilo» GRANDE sotto «Gioca» (7 dic 2026 sera, il proprietario: «mettiamo in grande anche ho già un profilo»),
+    // in vetro (il lampone pieno è solo «Gioca»). Chi è uscito da questo telefono lo trova col suo nome: «Entra come Paky»
+    // (Bentornato, basta la password) o «Rientra come Paky» (senza password: la sa ancora il telefono, un tocco)
+    var usc = profiloUscito(), pwU = usc && pwAuto(usc.nome), qui = function () { schermataIngresso(dopo, o, st); };
+    var bGia = el("button", { class: "btn bp-gia-grande", type: "button", text: usc ? (pwU ? "🔑 Rientra come " : "🔑 Entra come ") + usc.nome : "🔑 Ho già un profilo", onclick: function () {
+      if (bGia.disabled) return;
+      if (!usc) return schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" }));
+      if (!pwU) return schermataBentornato(dopo, usc, Object.assign({}, o, { indietro: qui }));
+      bGia.disabled = bGioca.disabled = true; avviso.textContent = "Un attimo…"; audioCtx();
+      SGNube.accedi(usc.nome, pwU).then(function () { attendiProfilo(function () { ricordaProfilo(); dimenticaUscito(); dopo(); }); })
+        .catch(function (e) {
+          bGia.disabled = bGioca.disabled = false;
+          if (e && e.code === "auth/network-request-failed") { avviso.textContent = erroreProfilo(e, usc.nome); return; }
+          schermataBentornato(dopo, usc, Object.assign({}, o, { indietro: qui }));   // (intanto ha messo la password da un altro telefono)
+        });
+    } });
+    s._piede.appendChild(bGia);
+    var sotto = el("div", { class: "bp-ing-sotto" });
+    if (usc) sotto.appendChild(el("button", { class: "bp-ing-link bp-altro", type: "button", text: "Un altro profilo", onclick: function () { schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" })); } }));
     if (window.SGTrasloco && SGTrasloco.acceso()) sotto.appendChild(el("button", { class: "bp-ing-link bp-trasloco", type: "button", text: "📦 Ho un codice di trasloco", onclick: function () { schermataCodiceTrasloco(dopo, o); } }));
-    s._piede.appendChild(sotto);
+    if (sotto.children.length) s._piede.appendChild(sotto);
     var firma = "";
     function agg(salta) {
       var g = { g: 1, e: st.e, c: [st.k] }, f = st.e + "|" + st.k;
@@ -745,7 +767,7 @@
     s._piede.appendChild(bEntra);
     s._piede.appendChild(bLoStesso);
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "Non sei " + ric.nome + "? Cambia profilo", onclick: function () {
-      dimenticaProfilo(); schermataBenvenuto(dopo, { invito: o.invito, daLink: o.daLink, codice: o.codice });
+      dimenticaProfilo(); dimenticaUscito(); schermataBenvenuto(dopo, { invito: o.invito, daLink: o.daLink, codice: o.codice });
     } }));
     mostra(s);
   }

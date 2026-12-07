@@ -9,6 +9,8 @@
 //       primo, chi ricarica lo tiene, il colore arriva anche nella partita; il colore del profilo non cambia.
 // gt11: il colore nella Sala: si cambia nella Sala, vale anche nel gioco della Sala, e se la Sala passa al vice resta.
 // gt12: sullo stesso telefono e nei duelli non c'è la fila dei colori; a partita cominciata nemmeno.
+// gt13: il profilo ricordato: chiudi e riapri, ricarica, link di un amico (mai l'ingresso); «Esci» senza password →
+//       «🔑 Rientra come …» (un tocco); «Esci» con la password → «🔑 Entra come …» → Bentornato (basta la password).
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -241,5 +243,70 @@
     W.clicca(P, /stesso telefono|Sullo stesso/i); await W.dorme(600);
     if (P.document.querySelector(".sl-colori:not([hidden])")) no("sullo stesso telefono c'è la fila dei colori");
     return "sullo stesso telefono niente fila dei colori";
+  } });
+  COPIONE.aggiungi("gt13", { nome: "Profilo ricordato: chiudi e riapri, ricarica, link di un amico; «Esci» e poi «Rientra come…» / «Entra come…»", fai: async function () {
+    var gt = function (e, c) { return { gettone: { g: 1, e: e, c: [c] } }; };
+    var dentro = function (w, n) { return home(w) && !ing(w) && w.__fp && w.__fp.nome === n; };
+    // 1) entrato senza password: chiudi e riapri, ricarica, link di un amico → mai l'ingresso
+    var P = await W.apriTel("Tel1", { x: 0, profilo: false });
+    if (!await W.aspetta(function () { return ing(P); }, 8000)) no("non si apre l'ingresso");
+    var nome = nomeIng(P);
+    if (!/Ho già un profilo/.test((P.document.querySelector(".bp-gia-grande") || {}).textContent || "")) no("non c'è il tasto grande «🔑 Ho già un profilo»");
+    W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return dentro(P, nome); }, 8000)) no("toccato «Gioca» non si entra");
+    P = await W.chiudiApp("Tel1");
+    if (!await W.aspetta(function () { return dentro(P, nome); }, 8000)) no("chiusa e riaperta l'app non si è dentro («" + T(P).slice(0, 80) + "»)");
+    P = await W.ricarica("Tel1");
+    if (!await W.aspetta(function () { return dentro(P, nome); }, 8000)) no("ricaricando non si è dentro («" + T(P).slice(0, 80) + "»)");
+    // 2) «Esci» senza password: l'avviso dice che lo ritrovi qui, poi «🔑 Rientra come …» (un tocco)
+    fermaSi();
+    try {
+      if (!await W.aspetta(function () { return W.clicca(P, /Profilo/, ".menu-sotto button, nav button, button"); }, 4000)) no("non trovo «Profilo»");
+      await W.aspetta(function () { return P.document.querySelector(".st-password"); }, 4000);
+      if (!W.clicca(P, /Esci dal profilo/)) no("non c'è «Esci dal profilo»");
+      var box = await W.aspetta(function () { return P.document.querySelector(".conferma-sfondo"); }, 3000);
+      if (!box || !/solo su questo telefono/.test(box.textContent) || box.textContent.indexOf("Rientra come " + nome) < 0) no("l'avviso di «Esci» senza password: «" + (box && box.textContent) + "»");
+      await W.dorme(800);
+      if (!W.clicca(P, /Esci lo stesso/)) no("non si tocca «Esci lo stesso»");
+    } finally { riprendiSi(); }
+    if (!await W.aspetta(function () { return ing(P); }, 6000)) no("uscito non si vede l'ingresso");
+    var b = P.document.querySelector(".bp-gia-grande");
+    if (!b || b.textContent.indexOf("Rientra come " + nome) < 0) no("l'ingresso non propone «Rientra come " + nome + "» («" + (b && b.textContent) + "»)");
+    if (!W.clicca(P, /Un altro profilo/, ".bp-ing-link")) no("manca «Un altro profilo»");
+    await W.aspetta(function () { return P.document.querySelector(".bp-entra"); }, 3000);
+    W.clicca(P, /Non ho un profilo/);
+    if (!await W.aspetta(function () { return ing(P); }, 4000)) no("da «Entra» non si torna all'ingresso");
+    P.document.querySelector(".bp-gia-grande").click();
+    if (!await W.aspetta(function () { return dentro(P, nome); }, 8000)) no("«Rientra come " + nome + "» non fa entrare («" + T(P).slice(0, 80) + "»)");
+    if (P.localStorage.getItem("sg-profilo-uscito")) no("rientrato, il telefono ricorda ancora «uscito»");
+    // il link di un amico: dritto nella stanza, mai l'ingresso
+    var H = await W.apriTel("Host", { x: 185, profilo: gt("⚡", "oro") }), C = await W.apriStanza(H, "Tris");
+    P = await W.ricarica("Tel1", { hash: "gioco=tris&stanza=" + C });
+    if (!await W.aspetta(function () { return vm(C).avvId && JSON.stringify(vm(C)).indexOf("\"" + nome + "\"") >= 0; }, 8000)) no("dal link di un amico non entra dritto nella stanza («" + T(P).slice(0, 80) + "»)");
+    if (ing(P)) no("dal link di un amico rivede l'ingresso");
+    // 3) «Esci» col profilo con la password: «🔑 Entra come Bea» → Bentornato col nome, basta la password
+    W.contoFinto("Bea", "segreto1");
+    var Q = await W.apriTel("Tel2", { x: 370, profilo: false });
+    if (!await W.aspetta(function () { return ing(Q); }, 8000)) no("non si apre l'ingresso (2)");
+    Q.document.querySelector(".bp-gia-grande").click();
+    var cc = await W.aspetta(function () { var x = Q.document.querySelectorAll(".bp-entra input.link-campo"); return x.length >= 2 && x; }, 4000);
+    if (!cc) no("«Ho già un profilo» non apre «Entra col tuo profilo»");
+    cc[0].value = "Bea"; cc[1].value = "segreto1"; W.clicca(Q, /^Entra/);
+    if (!await W.aspetta(function () { return dentro(Q, "Bea"); }, 8000)) no("Bea non entra");
+    if (!await W.aspetta(function () { return W.clicca(Q, /Profilo/, ".menu-sotto button, nav button, button"); }, 4000)) no("non trovo «Profilo» (Bea)");
+    await W.aspetta(function () { return Q.document.querySelector(".st-password"); }, 4000);
+    W.clicca(Q, /Esci dal profilo/);   // (la conferma «Sei sicuro?» la tocca il copione)
+    if (!await W.aspetta(function () { return ing(Q); }, 6000)) no("Bea uscita non vede l'ingresso");
+    Q = await W.chiudiApp("Tel2");
+    if (!await W.aspetta(function () { return ing(Q); }, 8000)) no("riaprendo dopo «Esci» non si vede l'ingresso");
+    var bq = Q.document.querySelector(".bp-gia-grande");
+    if (!bq || bq.textContent.indexOf("Entra come Bea") < 0) no("l'ingresso non propone «Entra come Bea» («" + (bq && bq.textContent) + "»)");
+    bq.click();
+    var pw = await W.aspetta(function () { var s = Q.document.querySelector(".bp-bentornato"); return s && /Bentornato, Bea/.test(s.textContent) && s.querySelector("input.bp-pwd"); }, 4000);
+    if (!pw) no("«Entra come Bea» non apre «Bentornato, Bea» con la password");
+    pw.value = "segreto1"; W.clicca(Q, /^Entra/);
+    if (!await W.aspetta(function () { return dentro(Q, "Bea"); }, 8000)) no("Bea non rientra con la password");
+    var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    return nome + ": chiusa, ricaricata e dal link sempre dentro; «Esci» → «Rientra come " + nome + "» (un tocco); Bea: «Esci» → «Entra come Bea» → Bentornato";
   } });
 })();

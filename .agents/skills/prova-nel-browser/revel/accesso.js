@@ -4,6 +4,7 @@
 //   "C:\Program Files\nodejs\node.exe" .agents/skills/prova-nel-browser/revel/accesso.js
 // Controlla: Google 503/500/429 all apertura = niente password (la copia di riserva); password cambiata = fuori davvero;
 // «Esci» = fuori e copia buttata; il modulo per i portachiavi; «Hai già Revel House?» col codice nel browser, mai nell app installata.
+// 10 (7 dic 2026): il giorno dopo, il link di un amico da dentro, il profilo senza password che rientra da solo, «Esci» e poi «Rientra come…» / «Entra come…».
 // Le foto vanno in FOTO (di partenza D:/SG-revel-prove/accesso).
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
 const KEY = "AIzaSyCxCbBMyn8Y_Xjfl2raDwGw-YmfgVeZj4g", FB = "firebase:authUser:" + KEY + ":[DEFAULT]";
@@ -11,7 +12,8 @@ const PORTA = process.env.PORTA || "8977", URL0 = "http://127.0.0.1:" + PORTA + 
 const LOOKUP_OK = { status: 200, contentType: "application/json", body: JSON.stringify({ kind: "identitytoolkit#GetAccountInfoResponse", users: [{ localId: "uidprova", email: "prova@sg.local", providerUserInfo: [{ providerId: "password", email: "prova@sg.local", federatedId: "prova@sg.local", rawId: "prova@sg.local" }], passwordUpdatedAt: 1, validSince: "1", lastLoginAt: "1", createdAt: "1" }] }) };
 const TOKEN_OK = { status: 200, contentType: "application/json", body: JSON.stringify({ access_token: "nuovo", expires_in: "3600", token_type: "Bearer", refresh_token: "finto-refresh", id_token: "nuovo", user_id: "uidprova", project_id: "768605679598" }) };
 const err = (code, msg) => ({ status: code, contentType: "application/json", body: JSON.stringify({ error: { code, message: msg, status: "X", errors: [{ message: msg }] } }) });
-let LOOKUP = LOOKUP_OK, TOKEN = TOKEN_OK;
+const SIGNIN_OK = { status: 200, contentType: "application/json", body: JSON.stringify({ kind: "identitytoolkit#VerifyPasswordResponse", localId: "uidprova", email: "prova@sg.local", displayName: "", idToken: "nuovo", registered: true, refreshToken: "finto-refresh", expiresIn: "3600" }) };
+let LOOKUP = LOOKUP_OK, TOKEN = TOKEN_OK, SIGNIN = SIGNIN_OK, ACCESSI = 0;
 const FOTO = process.env.FOTO || "D:/SG-revel-prove/accesso"; try { require("fs").mkdirSync(FOTO, { recursive: true }); } catch (e) {}
 const esiti = []; let ok = true;
 function controlla(nome, cond, info) { esiti.push((cond ? "✅ " : "❌ ") + nome + (info ? "  · " + info : "")); if (!cond) ok = false; }
@@ -34,7 +36,8 @@ async function nuovo(b, opz) {
   const ctx = await b.newContext(Object.assign({ viewport: { width: 380, height: 760 } }, opz || {}));
   await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:lookup/, r => rispondi(r, LOOKUP));
   await ctx.route(/securetoken\.googleapis\.com/, r => rispondi(r, TOKEN));
-  await ctx.route(/firebaseapp\.com|getProjectConfig|firestore\.googleapis\.com|hivemq|emqx|ably\.(io|com)/, r => r.abort());
+  await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:signInWithPassword/, r => { ACCESSI++; return rispondi(r, SIGNIN); });
+  await ctx.route(/firebaseapp\.com|getProjectConfig|recaptchaConfig|firestore\.googleapis\.com|hivemq|emqx|ably\.(io|com)/, r => r.abort());
   const p = await ctx.newPage(); p.on("pageerror", e => console.log("   ERRORE pagina: " + e.message.slice(0, 160)));
   return { ctx, p };
 }
@@ -117,7 +120,7 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   controlla("riquadro e tasto dentro lo schermo (360x640)", vede2);
   await p.screenshot({ path: FOTO + "/link-browser-piccolo.png" });
   // «🔑 Ho già un profilo»: anche lì il riquadro e il modulo
-  await p.click(".bp-ing-link:not(.bp-trasloco)"); await p.waitForTimeout(600);
+  await p.click(".bp-gia-grande"); await p.waitForTimeout(600);
   s = await stato(p);
   controlla("Entra: riquadro col codice e modulo", s.app === "ABCD" && s.modulo, s.testo);
   await ctx.close();
@@ -127,6 +130,47 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   await p.goto(URL0 + "#sala=ABCD"); await p.waitForTimeout(9000);
   s = await stato(p);
   controlla("nell'app installata: niente riquadro", !s.app, s.testo);
+  await ctx.close();
+  // 10. (7 dic 2026, il profilo ricordato) il giorno dopo, il link di un amico, il profilo senza password, «Esci» e poi «Entra come…»
+  ({ ctx, p } = await nuovo(b)); LOOKUP = LOOKUP_OK; TOKEN = TOKEN_OK;
+  await mettiAccesso(p); s = await apri(p);
+  await p.evaluate(([FB]) => new Promise(ok => { const q = indexedDB.open("firebaseLocalStorageDb", 1); q.onsuccess = () => { const st = q.result.transaction("firebaseLocalStorage", "readwrite").objectStore("firebaseLocalStorage"); const g = st.get(FB); g.onsuccess = () => { const v = g.result; v.value.stsTokenManager.expirationTime = Date.now() - 86400000; st.put(v).onsuccess = () => ok(); }; }; }), [FB]);
+  const ing = () => p.evaluate(() => !!document.querySelector(".bp-ingresso, .benvenuto-profilo"));
+  s = await apri(p, 10000);
+  controlla("il giorno dopo (lasciapassare scaduto da un giorno): dentro, niente ingresso né password", !s.pwd && !await ing(), s.testo);
+  await p.goto(URL0 + "#gioco=tris&stanza=QWER"); await p.waitForTimeout(9000); s = await stato(p);
+  controlla("dentro, dal link di un amico: niente ingresso né password", !s.pwd && !await ing(), s.testo);
+  await ctx.close();
+  // senza password: la sessione non c'è più, ma il telefono ha il nome e la password nascosta → rientra da solo
+  ({ ctx, p } = await nuovo(b)); ACCESSI = 0;
+  await p.goto(URL0 + "app/testa.html");   // (una pagina ferma: l'app non parte prima che la memoria sia pronta)
+  await p.evaluate(() => { localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Prova" })); localStorage.setItem("sg-accesso-auto", JSON.stringify({ prova: "pw-lunga-del-telefono-123" })); });
+  await p.goto(URL0); await p.waitForTimeout(10000); s = await stato(p);
+  controlla("senza password, sessione persa: rientra da solo (niente ingresso né password)", !s.pwd && !await ing() && ACCESSI === 1, s.testo + " · accessi " + ACCESSI);
+  controlla("…e l'accesso è di nuovo sul telefono", await salvato(p));
+  await p.goto(URL0 + "#sala=ZXCV"); await p.waitForTimeout(9000); s = await stato(p);
+  controlla("…e dal link di un amico: niente ingresso né password", !s.pwd && !await ing(), s.testo);
+  await ctx.close();
+  // «Esci» da un profilo senza password: l'ingresso propone «🔑 Rientra come Prova» (un tocco)
+  ({ ctx, p } = await nuovo(b)); ACCESSI = 0;
+  await p.goto(URL0 + "app/testa.html");   // (una pagina ferma: l'app non parte prima che la memoria sia pronta)
+  await p.evaluate(() => { localStorage.setItem("sg-profilo-uscito", JSON.stringify({ nome: "Prova" })); localStorage.setItem("sg-accesso-auto", JSON.stringify({ prova: "pw-lunga-del-telefono-123" })); });
+  await p.goto(URL0); await p.waitForTimeout(9000); s = await stato(p);
+  let tasto = await p.evaluate(() => (document.querySelector(".bp-gia-grande") || {}).textContent || "");
+  controlla("dopo «Esci» senza password: «Rientra come Prova» in grande", /Rientra come Prova/.test(tasto), tasto || s.testo);
+  await p.click(".bp-gia-grande"); await p.waitForTimeout(10000); s = await stato(p);
+  controlla("«Rientra come Prova»: dentro in un tocco", !s.pwd && !await ing() && ACCESSI === 1, s.testo + " · accessi " + ACCESSI);
+  controlla("…e il telefono non ricorda più «uscito»", await p.evaluate(() => !localStorage.getItem("sg-profilo-uscito")));
+  await ctx.close();
+  // «Esci» da un profilo con la password: «🔑 Entra come Prova» → Bentornato, basta la password
+  ({ ctx, p } = await nuovo(b));
+  await p.goto(URL0 + "app/testa.html");   // (una pagina ferma: l'app non parte prima che la memoria sia pronta)
+  await p.evaluate(() => { localStorage.setItem("sg-profilo-uscito", JSON.stringify({ nome: "Prova" })); });
+  await p.goto(URL0); await p.waitForTimeout(9000); s = await stato(p);
+  tasto = await p.evaluate(() => (document.querySelector(".bp-gia-grande") || {}).textContent || "");
+  controlla("dopo «Esci» con la password: «Entra come Prova» in grande", /Entra come Prova/.test(tasto) && !/Rientra/.test(tasto), tasto || s.testo);
+  await p.click(".bp-gia-grande"); await p.waitForTimeout(800); s = await stato(p);
+  controlla("«Entra come Prova»: Bentornato col nome, basta la password", s.pwd && /Prova/.test(s.testo), s.testo);
   await ctx.close();
   await b.close();
   console.log(esiti.join("\n"));
