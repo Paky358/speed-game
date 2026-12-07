@@ -38,7 +38,8 @@
   // 🖥️ LA LINEA IN ORIZZONTALE SUL COMPUTER (7 dic 2026, il proprietario: «sul computer la linea al posto di scorrere in verticale
   // scorre in orizzontale»): l'interruttore. true = accesa per tutti sul computer (sul telefono non cambia niente comunque);
   // false = com'era. Per le foto e le prove: window.__pcLargo = true prima che arrivi il gioco
-  var PC_LARGO = false;
+  var PC_LARGO = true;
+  var SFONDO_PC = "carte/linea/sfondo-computer.webp";   // 🖼️ lo sfondo della linea larga (vedi sfondoPc)
   function pcLargo() { return PC_LARGO || window.__pcLargo === true; }
 
   // --- Aspetto (moderno: schermo intero, linea verticale con gli anni, carte colorate per categoria) ---
@@ -430,35 +431,38 @@
     (pcLargo() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" +
       "#app:has(> .schermata.g-timeline .st-vista){max-width:var(--col-largo,1320px)}" +
       ".g-timeline .st-vista{max-width:none}" +
+      // (lo sfondo di Gemini, quando c'è: dietro tutta la schermata del gioco, con un velo scuro perché le carte si leggano sempre)
+      ".tl-sfondo-pc .g-timeline .st-vista{background:linear-gradient(rgba(8,10,24,.42),rgba(8,10,24,.42)),url(" + SFONDO_PC + ") center/cover no-repeat,#0b0d1c}" +
       ".g-timeline .st-sch-in>.tl-mano,.g-timeline .st-sch-in>.tl-timer{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
       ".g-timeline .st-barra>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
-      ".g-timeline .tl-scroll{flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:4px 24px 10px;" +
+      ".g-timeline .tl-scroll{container-type:size;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:4px 24px 10px;" +
         "scrollbar-width:thin;scrollbar-color:rgba(255,109,151,.45) transparent;" +
         "-webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}" +
       ".g-timeline .tl-scroll>.tl-asse{margin:auto}" +
-      ".g-timeline .tl-asse{flex-direction:row;align-items:flex-start;gap:6px;padding:6px 8px 4px}" +
-      ".g-timeline .tl-asse:before{left:0;right:0;top:49.5px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,109,151,.5) 3%,rgba(255,109,151,.5) 97%,rgba(255,255,255,.04))}" +
-      ".g-timeline .tl-ev,.g-timeline .tl-slot{grid-template-columns:none;grid-template-rows:32px 26px auto;justify-items:center;align-items:center;flex:0 0 auto}" +
-      ".g-timeline .tl-ev{width:214px}" +
+      ".g-timeline .tl-asse{--ra:clamp(32px,6.2cqh,46px);--cw:clamp(214px,56cqh,360px);--sw:clamp(108px,22cqh,150px);flex-direction:row;align-items:flex-start;gap:clamp(6px,1.2cqh,12px);padding:6px 8px 4px}" +
+      ".g-timeline .tl-asse:before{left:0;right:0;top:calc(var(--ra) + 17.5px);bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,109,151,.5) 3%,rgba(255,109,151,.5) 97%,rgba(255,255,255,.04))}" +
+      ".g-timeline .tl-ev,.g-timeline .tl-slot{grid-template-columns:none;grid-template-rows:var(--ra) 26px auto;justify-items:center;align-items:center;flex:0 0 auto}" +
+      ".g-timeline .tl-ev{width:var(--cw)}" +
       ".g-timeline .tl-ev .anno{grid-row:1;justify-self:center;max-width:none}" +
       ".g-timeline .tl-ev .punto{grid-row:2}" +
       ".g-timeline .tl-ev .card{grid-row:3;width:100%;align-self:start;margin-top:2px}" +
-      ".g-timeline .tl-slot{width:108px;min-height:0;text-align:center}" +
+      ".g-timeline .tl-slot{width:var(--sw);min-height:0;text-align:center}" +
       ".g-timeline .tl-slot .piu{grid-row:2;grid-column:1}" +
-      ".g-timeline .tl-slot .lab{grid-row:3;grid-column:1;justify-self:center;align-self:start;margin-top:4px;border-radius:12px;padding:6px 9px;font-size:.76rem;line-height:1.2;white-space:normal;max-width:100%}" +
+      ".g-timeline .tl-slot .lab{grid-row:3;grid-column:1;justify-self:center;align-self:start;margin-top:4px;border-radius:12px;padding:6px 9px;font-size:clamp(12px,2.1cqh,15px);line-height:1.2;white-space:normal;max-width:100%}" +
       ".g-timeline .tl-slot:hover .lab{border-style:solid;border-color:#ff6d97;background:rgba(255,109,151,.16);color:#fff}" +
       ".g-timeline .tl-slot:hover .piu{background:#ff6d97;color:#fff;border-style:solid;transform:scale(1.15)}" +
-      ".g-timeline .tl-slot.sel{width:214px}.g-timeline .tl-slot .fant{text-align:left}" +
-      ".g-timeline .tl-slot.sel .fant{grid-row:1/-1;grid-column:1;width:214px;align-self:start}" +
+      ".g-timeline .tl-slot.sel{width:var(--cw)}.g-timeline .tl-slot .fant{text-align:left}" +
+      ".g-timeline .tl-slot.sel .fant{grid-row:1/-1;grid-column:1;width:var(--cw);align-self:start}" +
       // (le carte della linea un po' più grandi: sul computer lo spazio c'è; il risultato più grande, al centro)
-      ".g-timeline .tl-ev .tit{font-size:1rem}.g-timeline .tl-ev .desc{font-size:.8rem}.g-timeline .tl-ev .anno{font-size:1rem;padding:4px 10px}" +
-      ".g-timeline .tl-ev .card .ft{width:54px;height:54px}" +
+      ".g-timeline .tl-ev .tit{font-size:clamp(15px,3.1cqh,22px);line-height:1.22}.g-timeline .tl-ev .desc{font-size:clamp(12.5px,2.4cqh,17px);line-height:1.32;margin-top:4px}" +
+      ".g-timeline .tl-ev .anno{font-size:clamp(15px,3cqh,22px);padding:4px 12px}" +
+      ".g-timeline .tl-ev .card{padding:clamp(8px,1.5cqh,13px) clamp(9px,1.7cqh,14px)}" +
+      ".g-timeline .tl-ev .card .ft{float:none;display:block;width:100%;height:auto;aspect-ratio:16/10;margin:0 0 clamp(6px,1.2cqh,10px);border-radius:10px}" +
       ".g-timeline .tl-flip{width:min(400px,86%);height:250px}.g-timeline .tl-flip .grande{font-size:4.2rem}.g-timeline .tl-flip .tit{font-size:1.15rem}" +
       ".g-timeline .tl-flip.corta{height:180px}.g-timeline .tl-flip.corta .grande{font-size:3.4rem}" +
       ".g-timeline .tl-verdetto{font-size:1.9rem}.g-timeline .tl-delta{font-size:1.35rem}.g-timeline .tl-desc-es{font-size:.95rem;max-width:46ch}" +
       ".g-timeline .tl-esito>*{max-width:560px}" +
-      "@media (min-height:900px){.g-timeline .tl-ev,.g-timeline .tl-slot.sel,.g-timeline .tl-slot.sel .fant{width:272px}.g-timeline .tl-slot{width:128px}.g-timeline .tl-ev .card .ft{width:66px;height:66px}" +
-        ".g-timeline .tl-ev .tit{font-size:1.18rem}.g-timeline .tl-ev .desc{font-size:.93rem}.g-timeline .tl-ev .anno{font-size:1.15rem}.g-timeline .tl-slot .lab{font-size:.84rem}" +
+      "@media (min-height:900px){" +
         ".g-timeline .tl-mano .tit{font-size:1.35rem}.g-timeline .tl-mano.con-desc .desc{font-size:.98rem}}" +
     "}" : ""),
     "@media (prefers-reduced-motion:reduce){.tl-mano,.tl-mano:after{animation:none}}"
@@ -1476,6 +1480,13 @@
   // posto di scorrere in verticale scorre in orizzontale»). Il disegno lo fa il blocco «🖥️ SUL COMPUTER» qui sopra (stessa domanda
   // di SG.computer()); qui solo lo scorrimento: la carta messa portata al centro, e la rotellina del mouse che va a destra e a sinistra
   function orizz() { return pcLargo() && !!(window.SG && SG.computer && SG.computer()); }
+  // 🖼️ lo sfondo della linea larga sul computer (8 dic 2026: un'immagine ferma fatta con Gemini, carte/linea/sfondo-computer.webp, 1920 di
+  // larghezza, la fascia di luce a metà altezza dove passa la linea). Si accende solo quando il file arriva davvero: finché manca, il fondo di sempre
+  var sfondoProvato = false;   // (SFONDO_PC sta in cima, accanto a PC_LARGO: lo usa anche lo stile)
+  function sfondoPc() {
+    if (sfondoProvato || !orizz()) return; sfondoProvato = true;
+    var im = new Image(); im.onload = function () { document.documentElement.classList.add("tl-sfondo-pc"); }; im.src = SFONDO_PC;
+  }
   function centraLinea(z, e, liscio) {
     var zr = z.getBoundingClientRect(), r = e.getBoundingClientRect(), x = Math.max(0, z.scrollLeft + (r.left + r.width / 2) - (zr.left + zr.width / 2));
     if (liscio) { try { z.scrollTo({ left: x, behavior: "smooth" }); return; } catch (er) {} }
@@ -1491,6 +1502,7 @@
   }
   function schermoGioco(S, o) {
     var el = S.t.el, sch = S.sch;
+    sfondoPc();
     fermaTimer(S); vuota(sch);
     if (!ST.piatto) sch.appendChild(nodoTop(el, o.giocatori, o.turnoId));   // (📺 senza studio i punteggi con le faccine stanno già in alto)
     // (28 nov 2026: la scritta in alto, «Tocca a te!» «Dove va questa carta?», ripeteva quello che si vede già: il punteggio

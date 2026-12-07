@@ -1814,7 +1814,7 @@
   // 🖥️ IL TAVOLO LARGO SUL COMPUTER (7 dic 2026, «💻 Tutti i giochi belli sul computer»): sul computer il tavolo prende tutta la
   // larghezza dello schermo (l'ovale in orizzontale). L'interruttore: true = acceso per tutti sul computer (il telefono non cambia
   // comunque), false = com'era. Per le foto e le prove window.__pcLargo = true prima del gioco
-  var PC_LARGO = false;
+  var PC_LARGO = true;
   function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
   var cssFatto = false;
   function stile() {

@@ -2167,7 +2167,7 @@
     ui.misureScritte = chiave;
     if (!misuratore) misuratore = document.createElement("canvas").getContext("2d");
     misuratore.font = font;
-    var spazio = L - 3, max = Math.max(11, Math.min(17, H * 0.27)), alto = H - 9;
+    var spazio = L - 3, max = Math.max(11, Math.min(pcLargo() ? 30 : 17, H * 0.27)), alto = H - 9;
     // (7 nov 2026, il proprietario: le parole tutte della STESSA grandezza, per chi indovina e per il capo: la misura è quella
     // in cui ci sta la parola più lunga del tabellone. Prima ogni parola aveva la sua e il tabellone sembrava disordinato)
     var misure = ui.carte.map(function (C) {
@@ -3198,6 +3198,10 @@
     t.mostra(s);
   }
   var cssFatto = false;
+  // 🖥️ (8 dic 2026, «💻 Tutti i giochi belli sul computer») sul computer il tabellone largo come lo schermo: carte di traverso come quelle
+  // vere e le parole più grandi (adattaScritte arriva a 30 px). Sul telefono niente. false = la colonna di prima
+  var PC_LARGO = true;
+  function pcLargo() { return (PC_LARGO || window.__pcLargo === true) && !!(window.SG && SG.computer && SG.computer()); }
   function stile() {
     if (cssFatto) return; cssFatto = true;
     var st = document.createElement("style");
@@ -3616,7 +3620,9 @@
       ".or-studio .or-riv-premio{background:rgba(255,194,71,.12);color:var(--on-testo);box-shadow:inset 0 0 0 1px rgba(255,194,71,.45)}",
       ".or-studio .or-tit{background:rgba(255,255,255,.06);box-shadow:inset 4px 0 var(--c,#888),inset 0 0 0 1px var(--on-filo)}",
       ".or-studio .or-tit.mio{background:var(--o-carta-viva,rgba(224,34,90,.16));box-shadow:inset 4px 0 var(--c,#888),0 0 0 2px var(--n-monete,#ffc247)}",
-      ".or-studio .or-tit-nome,.or-studio .or-tit-tx small{color:var(--on-sec)}"
+      ".or-studio .or-tit-nome,.or-studio .or-tit-tx small{color:var(--on-sec)}",
+      // 🖥️ sul computer il tabellone largo (vedi PC_LARGO)
+      (PC_LARGO || window.__pcLargo === true) ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.g-ordine .or-tab){max-width:var(--col-largo,1320px)}}" : ""
     ].join("");
     document.head.appendChild(st);
   }
