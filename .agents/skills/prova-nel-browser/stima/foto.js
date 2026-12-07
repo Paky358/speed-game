@@ -26,7 +26,7 @@ async function turno() {
     await new Promise(r => setTimeout(r, 2000));
   }
 }
-const DOMANDE = ["Quanti gradini bisogna salire per arrivare in cima al Torrazzo di Cremona?", "Quante piastrelle di ceramica coprono il tetto dell'Opera House di Sydney?",
+const DOMANDE = ["Quanti centimetri misurava in tutto la barba di Hans Langseth, la più lunga mai misurata?", "Quante piastrelle di ceramica coprono il tetto dell'Opera House di Sydney?",
   "Che percentuale di noi sopravviverebbe a un'apocalisse zombie?", "Quanti giorni terrestri dura un giorno su Venere"];
 // le stime di ognuno, domanda per domanda (Giulia la 2ª la mette col dito nel video)
 const STIME = [{ Paky: 350, Giulia: 480, Luca: 1200, Marco: 260 }, { Paky: 500000, Giulia: 1050000, Luca: 3000000, Marco: 80000 },

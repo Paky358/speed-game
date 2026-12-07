@@ -9,6 +9,36 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 543,
+    data: "7 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande più curiose",
+    descrizione: [
+      "🧹 Abbiamo tolto le domande che giocando annoiavano: misure di palazzi e monumenti, date, statistiche, regolamenti, pagine di libri e numeri dello sport da tifosi. Ne restano 284, tutte curiosità.",
+      "✨ 42 domande nuove, tutte controllate su due fonti: il limone più pesante mai coltivato, i giocattoli da bagno caduti in mare da una nave, la maratona più lenta della storia, il cane più alto del mondo, il febbraio più strano di sempre.",
+      "👥 Anche tra le domande sul gruppo abbiamo tolto le più piatte: ne restano 191."
+    ]
+  },
+  {
+    v: 542,
+    data: "6 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: 219 domande nuove",
+    descrizione: [
+      "🎯 Le domande vere sono più del doppio: 522, tutte controllate su due fonti diverse.",
+      "🐙 Tante curiosità che fanno dire «davvero?!»: il polpo che veglia le uova per più di quattro anni, quanto pesa una nuvola, i cani che hanno fatto Marley, le palline da golf colpite sulla Luna.",
+      "🧠 Più domande sul corpo, sugli animali, sulla scienza e sulla storia, e meno sullo sport."
+    ]
+  },
+  {
+    v: 541,
+    data: "6 dicembre 2026",
+    titolo: "🎱 Il Biliardo è arrivato",
+    descrizione: [
+      "🎱 Un tavolo vero, con le palle che rotolano e rimbalzano sulle sponde: giri la stecca col dito intorno alla bianca, tiri indietro la barra della forza e lasci. Toccando la bianca grande metti l'effetto, e mentre miri una lente ti fa vedere dove la colpirai.",
+      "9️⃣ Palla 8, ma anche Palla 9 e Palla 10, col regolamento che preferite (ufficiale, da bar o all'inglese) e, se volete, le buche più strette.",
+      "🤖 Contro il Bot, in due passandovi il telefono (se siete di più, chi vince resta al tavolo) oppure online, ognuno dal suo telefono, con gli amici che guardano. C'è anche nel torneo a eliminazione della serata."
+    ]
+  },
+  {
     v: 540,
     data: "6 dicembre 2026",
     titolo: "Prepariamo la partita in tutti i giochi",

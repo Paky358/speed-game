@@ -61,11 +61,11 @@ module.exports = {
     titolo: "Indovina il numero: il gioco delle stime online",
     descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate su quella migliore e scoprite il numero vero. Da 2 a 10 giocatori.",
     h1: "Indovina il Numero: chi ci va più vicino?",
-    intro: "Quanti gradini ha il Torrazzo di Cremona? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
+    intro: "Quante volte al minuto batte il cuore di un colibrì? E quanti anni è vissuto il cavallo più vecchio della storia? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
     sezioni: [
       { t: "Come si gioca", p: ["A ogni domanda tutti scrivono un numero di nascosto. Poi le stime si mettono in fila, dalla più alta alla più bassa, e ognuno punta 2 fiche su quelle che pensa siano più vicine al vero, anche sulla sua."], li: ["Le stime in mezzo pagano 2 volte, quelle verso i capi 3 e 4 volte.", "Poi il numero vero sale piano tra le stime e si ferma.", "La stima più vicina prende 300 punti; chi ci va entro l'1% fa centro e ne prende altri 200.", "Ogni fiche sulla stima più vicina vale 100 punti, moltiplicati per quanto paga.", "L'ultima domanda vale doppio."] },
       { t: "Le domande su di voi", p: ["Ogni tanto la domanda è sul gruppo: «Che percentuale di noi…?». Ognuno scrive una percentuale e vince chi va più vicino alla media di tutti. Chi apre la partita può spegnerle. Dopo ogni numero vero c'è una curiosità da leggere: «Lo sapevi?»."] },
-      { t: "Online o passandosi il telefono", p: ["Si gioca da 2 a 10. Online ognuno usa il suo telefono: chi apre la partita manda il codice o il link su WhatsApp. Se siete insieme potete anche passarvi un telefono solo, e ognuno scrive il suo numero di nascosto. Partite da 5, 7 o 10 domande, su più di 300 numeri veri controllati."] },
+      { t: "Online o passandosi il telefono", p: ["Si gioca da 2 a 10. Online ognuno usa il suo telefono: chi apre la partita manda il codice o il link su WhatsApp. Se siete insieme potete anche passarvi un telefono solo, e ognuno scrive il suo numero di nascosto. Partite da 5, 7 o 10 domande, su centinaia di numeri veri e curiosi, tutti controllati."] },
       { t: "Perché piace", p: ["Non serve sapere la risposta: basta ragionarci e puntare bene. Anche chi sbaglia la sua stima può vincere puntando su quella giusta di un amico. Gratis e senza pubblicità."] }
     ]
   },
@@ -81,8 +81,8 @@ module.exports = {
     ]
   },
   prezzo: {
-    titolo: "Indovina il prezzo online: il quiz dei prezzi",
-    descr: "Indovina il prezzo online con gli amici: quanto costano le cose vere? L'Offerta, i giochi a premi e la Vetrina finale. Gratis, da 1 a 8 giocatori.",
+    titolo: "Indovina il prezzo online gratis: il quiz dei prezzi",
+    descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis e senza scaricare niente.",
     h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
@@ -92,8 +92,8 @@ module.exports = {
     ]
   },
   ruota: {
-    titolo: "Gioco della ruota online: indovina la frase",
-    descr: "Il gioco della ruota online con gli amici: gira, chiama le consonanti, compra le vocali e indovina la frase prima degli altri. Gratis, anche contro i Bot.",
+    titolo: "La Ruota Fortunata: il gioco della ruota online gratis",
+    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online con gli amici, sullo stesso telefono o contro i Bot.",
     h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
@@ -103,8 +103,8 @@ module.exports = {
     ]
   },
   asta: {
-    "titolo": "L'Asta online: zombie o colpo in banca con gli amici",
-    "descr": "L'Asta online con gli amici, gratis: compra all'asta il kit contro gli zombie o la banda per il colpo in banca, poi un racconto dice chi ce la fa.",
+    "titolo": "Gioco dell'asta online: zombie o colpo in banca",
+    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Chi ce la fa?",
     "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
     "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
