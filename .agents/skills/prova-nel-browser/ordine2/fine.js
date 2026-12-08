@@ -472,7 +472,7 @@
     nota(N, "l'host sparisce: " + nVice + " tiene la fine coi titoli e fa la Rivincita");
     // «📋 Copia tutte» senza la finestra del browser
     var wZ = await W.apriTel("Zia", { x: 740 });
-    var tess = await W.aspetta(function () { return [].filter.call(wZ.document.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === "Parola d'ordine"; })[0]; }, 5000);
+    var tess = await W.aspetta(function () { return [].filter.call(wZ.document.querySelectorAll(".tessera"), function (t) { return /^(Parola d'ordine|Parole in Codice)$/.test((t.querySelector("h2") || {}).textContent); })[0]; }, 5000);   // (dal 27 nov 2026 «Parole in Codice»)
     if (!tess) no("Zia non trova la tessera");
     tess.click(); await W.dorme(300);
     if (!W.clicca(wZ, /apro io/)) no("Zia non trova «Online: apro io»");

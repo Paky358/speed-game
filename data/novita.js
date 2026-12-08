@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 562,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente carte e parole ripetute quando cambia chi ospita, in altri 7 giochi",
+    descrizione: [
+      "Anche in Una Vita Perfetta… Quasi, Disegna e Indovina, Parole in Codice, Una parola sola, Indovina il Paese, Il Muro e Indovina il prezzo ognuno ricorda quello che ha già visto, anche da ospite.",
+      "Chi ospita pesca prima le carte, le parole, i piatti e i prodotti che non ha visto nessuno della stanza."
+    ]
+  },
+  {
     v: 561,
     data: "8 dicembre 2026",
     titolo: "👥 Niente domande ripetute quando cambia chi ospita, anche negli altri giochi",

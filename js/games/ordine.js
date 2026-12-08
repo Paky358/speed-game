@@ -106,11 +106,26 @@
       localStorage.setItem(USCITE, JSON.stringify(u));
     } catch (e) {}
   }
-  function primaLeNuove(lista, u, quante) {   // prima quelle mai uscite (a caso), poi le altre
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna le 25 parole del tabellone che vede.
+  var VISTE_AMICI = 600, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var u = leggiUscite(); return Object.keys(u).sort(function (a, b) { return u[b] - u[a]; }).slice(0, VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaTabellone(tab) {
+    if (!Array.isArray(tab) || !tab.length) return;
+    var k = tab.map(function (c) { return c && c.w; }).join("|"); if (k === ULTIMA_VISTA) return; ULTIMA_VISTA = k;
+    var u = leggiUscite(), ora = Date.now(); tab.forEach(function (c) { if (c && typeof c.w === "string") u[norm(c.w)] = ora; }); salvaUscite(u);
+  }
+  function primaLeNuove(lista, u, quante) {   // prima quelle mai uscite (a caso: prima quelle che non ha visto nessuno, poi quelle viste solo dagli amici), poi le altre
     var nuove = [], viste = [];
     lista.forEach(function (w) { (u[norm(w)] ? viste : nuove).push(w); });
     if (nuove.length < quante) { viste.forEach(function (w) { delete u[norm(w)]; }); return mescola(lista); }
-    return mescola(nuove).concat(mescola(viste));
+    var mai = [], amici = [];
+    nuove.forEach(function (w) { (AMICI[impronta(norm(w))] ? amici : mai).push(w); });
+    return mescola(mai).concat(mescola(amici), mescola(viste));
   }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   function mescola(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
@@ -723,6 +738,7 @@
       if (!m || !m.t) return;
       var p = pById(id);
       if (m.t === "join") {
+        prendiViste(m);
         var nuovo = { id: id, nome: String(m.nome || "Amico").slice(0, 16), omino: avatarValido(m.omino) };
         if (m.parole) nuovo.parole = leggiGruppo(m.parole).slice(0, MAX_AMICO);   // 📝 le parole che porta dal suo profilo (le vede solo l'host)
         var gia = (H.prossimi || []).some(function (x) { return x.id === id; });
@@ -1452,7 +1468,7 @@
           S.myId = id; cb.myId = id;
           // 📝 porto le mie parole (quelle del mio profilo, al massimo 30): l'host le mescola a quelle del gruppo
           var mie = []; try { mie = leggiGruppo(window.SG && SG.listaProfilo ? SG.listaProfilo("ordine") : []).slice(0, MAX_AMICO); } catch (e) {}
-          S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), parole: mie.length ? mie : undefined });
+          S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), parole: mie.length ? mie : undefined, viste: vistePerJoin() });
         },
         onMsg: function (m) {
           if (!m || !m.t) return;
@@ -1460,6 +1476,7 @@
           if (m.t === "vm") {
             var faseDi = S.vm ? S.vm.fase : null;
             S.vm = m.vm;
+            if (m.vm && m.vm.fase === "gioco") segnaTabellone(m.vm.tab);
             if (m.vm.fase === "fine" && !t.guarda) salvaProgressiOrdine(m.vm.codice + "|" + m.vm.bid, S.myId, m.vm.progressiFine, m.vm.players, t.guarda);
             // com'è finita, anche da chi gioca senza tenere la stanza (una volta, solo se la fine l'ha vista arrivare: non
             // rientrando a partita finita). Nella Sala, se l'host è sparito e la partita l'ha finita un amico (host di riserva),

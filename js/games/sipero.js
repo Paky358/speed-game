@@ -140,15 +140,29 @@
     if (m.length > MEM_MAX) m.splice(0, m.length - MEM_MAX);
     if (!memTo) memTo = setTimeout(function () { memTo = null; try { localStorage.setItem(MEM_CHIAVE, JSON.stringify(memoria)); } catch (e) {} }, 400);
   }
-  // la pila (si pesca dalla fine): sotto le carte viste di recente, sopra quelle viste da più tempo, in cima le mai viste
-  function pilaFresca(t, carte, tipo) {
-    var m = leggiMemoria()[tipo] || [], quando = Object.create(null);
-    m.forEach(function (h, i) { quando[h] = i + 1; });
-    var mai = [], viste = [];
-    carte.forEach(function (c) { (quando[impronta(c)] ? viste : mai).push(c); });
-    viste.sort(function (a, b) { return quando[impronta(b)] - quando[impronta(a)]; });   // la più recente in fondo alla pila (si pesca per ultima)
-    return viste.concat(t.mischia(mai));
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Qui la memoria è già fatta di impronte: l'ospite segna le carte che gli arrivano in mano. Il mazzo si fa in saletta, prima
+  //   che arrivino tutti: quando comincia la partita la pila si rifà (ricominciaPile).
+  var VISTE_AMICI = 320, AMICI = { bonus: {}, malus: {} };
+  function vistePerJoin() { var m = leggiMemoria(); return { bonus: m.bonus.slice(-VISTE_AMICI), malus: m.malus.slice(-VISTE_AMICI) }; }
+  function prendiViste(m) {
+    var v = m && m.viste; if (!v || typeof v !== "object") return;
+    ["bonus", "malus"].forEach(function (k) { if (Array.isArray(v[k])) v[k].slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[k][h] = 1; }); });
   }
+  function segnaMano(mano) { if (mano) ["bonus", "malus"].forEach(function (k) { (mano[k] || []).forEach(function (c) { if (typeof c === "string") segnaUscita(k, c); }); }); }
+  // la pila (si pesca dalla fine): sotto le carte viste di recente, sopra quelle viste da più tempo, poi quelle viste solo dagli
+  // amici, in cima le mai viste
+  function pilaFresca(t, carte, tipo) {
+    var m = leggiMemoria()[tipo] || [], quando = Object.create(null), am = AMICI[tipo] || {};
+    m.forEach(function (h, i) { quando[h] = i + 1; });
+    var mai = [], viste = [], amici = [];
+    carte.forEach(function (c) { var h = impronta(c); (quando[h] ? viste : am[h] ? amici : mai).push(c); });
+    viste.sort(function (a, b) { return quando[impronta(b)] - quando[impronta(a)]; });   // la più recente in fondo alla pila (si pesca per ultima)
+    return viste.concat(t.mischia(amici), t.mischia(mai));
+  }
+  function ricominciaPile(t, mazzi) { if (mazzi) ["bonus", "malus"].forEach(function (k) { var mz = mazzi[k]; if (mz && mz.tipo && mz.pila) mz.pila = pilaFresca(t, mz.pila, mz.tipo); }); }
   function nuovoMazzo(t, carte, tipo) { return { carte: carte.slice(), pila: tipo ? pilaFresca(t, carte, tipo) : t.mischia(carte), tipo: tipo || null }; }
   function inUsoDa(mani, scen) {
     var u = Object.create(null);
@@ -1679,7 +1693,7 @@
       onAddio: addio,
       onMsg: function (id, m) {
         if (!m || !m.t) return;
-        if (m.t === "join") { delete attesi[id]; return entra(id, m); }   // (dopo una ripresa: è tornato)
+        if (m.t === "join") { prendiViste(m); delete attesi[id]; return entra(id, m); }   // (dopo una ripresa: è tornato)
         if (!pById(id)) return;
         if (m.t === "chiediMano") manoA(id);
         else if (m.t === "gioca") giocaCarte(id, m.carte);
@@ -1977,6 +1991,7 @@
       if (st.fase !== "lobby") return;
       var r = st.regole, pres = presenti();
       if (r.vuota) return;
+      ricominciaPile(t, st.mazzi);   // 👥 le carte viste dagli amici sotto quelle mai viste
       st.solo = r.si === "solo";
       st.manuale = !st.solo && r.squadre === "mano";
       if (st.manuale) { if (!manualeOk()) return; st.totale = 1; }
@@ -2399,7 +2414,7 @@
       S.rete = SGNet.entra(codice, {
         onAperto: function (id) {
           S.myId = id; cb.myId = id;
-          invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null });
+          invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, viste: vistePerJoin() });
           setTimeout(function () { if (!S.vm && S.msg) S.msg.textContent = "Non trovo la partita. Controlla il codice, o chi la organizza non ha ancora aperto la stanza…"; }, 12000);
         },
         onMsg: function (m) {
@@ -2410,9 +2425,9 @@
             (m.vm.giocatori || []).forEach(function (g) { if (g.omino) S.omini[g.id] = avatarOkS(g.omino); });   // (in saletta: gli avatar per dopo)
             disegna();
           }
-          else if (m.t === "mano") { if (m.per && m.per.indexOf(S.myId) >= 0) { S.mano = m.mano; S.manoSq = m.sq; S.manoV = m.v; S.firme = m.firme || {}; disegna(); } }
+          else if (m.t === "mano") { if (m.per && m.per.indexOf(S.myId) >= 0) { segnaMano(m.mano); S.mano = m.mano; S.manoSq = m.sq; S.manoV = m.v; S.firme = m.firme || {}; disegna(); } }
           else if (m.t === "segni") { if (m.per && m.per.indexOf(S.myId) >= 0) { S.segni = { sq: m.sq, r: m.r, s: m.s || {} }; disegna(); } }
-          else if (m.t === "manoS") { if (m.per && m.per.indexOf(S.myId) >= 0) { S.solo = { mano: m.mano, mie: m.mie || {}, firme: m.firme || {}, v: m.v }; disegna(); } }
+          else if (m.t === "manoS") { if (m.per && m.per.indexOf(S.myId) >= 0) { segnaMano(m.mano); S.solo = { mano: m.mano, mie: m.mie || {}, firme: m.firme || {}, v: m.v }; disegna(); } }
           else if (m.t === "omini") { Object.keys(m.o || {}).forEach(function (id) { S.omini[id] = avatarOkS(m.o[id]); }); disegna(); }
           else if (m.t === "piena") { if (S.rete) S.rete.chiudi(); erroreS(t, "La stanza è piena: ci sono già 10 giocatori. Chiedi a chi la organizza di aprirne un'altra."); }
         },

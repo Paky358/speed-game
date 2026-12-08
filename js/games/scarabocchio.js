@@ -125,6 +125,7 @@
     return lista;
   }
   var FACILI = leggiParole(FACILI_TESTO), DIFFICILI = leggiParole(DIFFICILI_TESTO);
+  window.__scaraParole = function () { return FACILI.concat(DIFFICILI); };   // (per le prove: viste/prove.js)
 
   // ---------- «📝 Le nostre parole»: quelle del gruppo (nomi di amici, posti, battute) ----------
   // Le scrive l'host nelle regole e restano sul suo profilo (SG.listaProfilo("scarabocchio")).
@@ -224,6 +225,18 @@
       localStorage.setItem(MEM_USCITE, JSON.stringify(m));
     } catch (e) {}
   }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna la parola che vede a fine turno e, quando disegna, le tre che gli propongono (come chi tiene la partita).
+  var VISTE_AMICI = 900, AMICI = {};   // (tutte le parole: 882, circa 8.000 lettere nel join)
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var m = leggiUscite(); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  var ULTIMA_VISTA = null;
+  function segnaVisteOspite(parole) { parole = (parole || []).filter(function (w) { return typeof w === "string"; }); if (!parole.length || parole.join("|") === ULTIMA_VISTA) return; ULTIMA_VISTA = parole.join("|"); segnaUscite(parole); }
+  // (prima le parole che non ha visto nessuno: se ne restano almeno 3)
+  function senzaAmici(lista) { var l = lista.filter(function (w) { return !AMICI[impronta(w)]; }); return l.length >= 3 ? l : lista; }
   // le parole non uscite negli ultimi 30 giorni; se ne restano poche, quelle uscite da più tempo
   function fresche(lista, mem) {
     var ora = Date.now(), vita = MEM_GIORNI * 86400000;
@@ -1268,6 +1281,7 @@
     }
     // chi entra (o rientra con lo stesso id: pagina ricaricata, telefono riacceso)
     function join(id, m) {
+      prendiViste(m);
       var p = pById(id);
       delete attesi[id];   // (dopo una ripresa: è tornato)
       if (p) {
@@ -1408,6 +1422,7 @@
     function pesca() {
       var mem = leggiUscite();
       var pool = fresche(FACILI.filter(function (w) { return !H.usate[w]; }), mem), dif = fresche(DIFFICILI.filter(function (w) { return !H.usate[w]; }), mem);
+      pool = senzaAmici(pool); dif = senzaAmici(dif);   // 👥
       if (pool.length < 3) { FACILI.concat(DIFFICILI).forEach(function (w) { delete H.usate[w]; }); pool = FACILI.slice(); dif = DIFFICILI.slice(); }
       var scelte = [], daNostre = [], nostre = [];
       if (H.nostreModo !== "no") {
@@ -1707,7 +1722,7 @@
       onProva: function (x) { if (S.rete) S.rete.invia({ t: "prova", x: x }); },
       onLettere: function () { if (S.rete) S.rete.invia({ t: "lettere" }); }
     };
-    function mandaJoin() { S.ultJoin = Date.now(); S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : mioAvatar(S.nome) }); }
+    function mandaJoin() { S.ultJoin = Date.now(); S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : mioAvatar(S.nome), viste: vistePerJoin() }); }
     // sono nella foto? se no (dato per uscito, tolto alla "Nuova partita"…) richiedo di entrare, al massimo ogni 2 secondi
     function ciSono(vm) {
       if (t.guarda) return true;   // guardo soltanto (col link): il "join" non parte (lo toglie il core), niente da ripetere
@@ -1772,6 +1787,7 @@
           if (m.t === "vm") {
             if (S.piena) return;
             S.vm = m.vm;
+            if (m.vm.ultimo && m.vm.ultimo.parola) segnaVisteOspite([m.vm.ultimo.parola]);
             if (m.vm.fase === "lobby") m.vm.players.forEach(function (p) { if (p.omino) S.omini[p.id] = p.omino; });
             if (!ciSono(m.vm) && Date.now() - S.ultJoin > 2000) mandaJoin();
             mostra(m.vm);
@@ -1791,7 +1807,7 @@
           else if (m.t === "sa") S.vista.sa(m);
           else if (m.t === "priv") {
             if (S.priv.turno !== m.n) S.priv = { turno: m.n, parola: null, opzioni: null };
-            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; }
+            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; segnaVisteOspite(m.opzioni); }
             if (m.parola) S.priv.parola = m.parola;
             if (S.vm) S.vista.aggiorna(S.vm, privDi(S.vm));
           }
