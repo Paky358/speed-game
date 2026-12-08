@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 560,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la Linea del tempo con lo sfondo nuovo",
+    descrizione: [
+      "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
+      "👀 Carte, anni e tasti si leggono bene come prima.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 559,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, Indovina il prezzo più grande",
