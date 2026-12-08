@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 561,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente domande ripetute quando cambia chi ospita, anche negli altri giochi",
+    descrizione: [
+      "Come nel Quiz: ognuno ricorda le domande, le carte e le parole che ha già visto, anche quando gioca da ospite, e chi ospita pesca prima quelle che non ha visto nessuno.",
+      "Vale per Tutti d'Accordo, La Balla Colossale, L'Infiltrato, Memata, Stessa Lunghezza d'Onda e La linea del tempo. In Chi di Noi? c'era già: ora valgono anche le missioni del ritratto finale."
+    ]
+  },
+  {
     v: 560,
     data: "8 dicembre 2026",
     titolo: "💡 Il Quiz: il ghiaccio a passi e niente domande ripetute",

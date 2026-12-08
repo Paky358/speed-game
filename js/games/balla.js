@@ -161,6 +161,29 @@
   // ---- quali notizie: mai le stesse finché non le avete viste tutte (ricordate su questo telefono) ----
   var CHIAVE_VISTE = "sg-balla-viste";
   function chiave(d) { return String(d.domanda).slice(0, 60); }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Tre liste: le notizie (n), le domande sugli amici (a, la domanda col «{nome}») e la Balla Finale (f).
+  var VISTE_AMICI = 400, AMICI = { n: {}, a: {}, f: {} }, ULTIMA_VISTA = null;
+  var LISTE_VISTE = { n: "sg-balla-viste", a: "sg-balla-amici-viste", f: "sg-balla-finale-viste" };
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() {
+    var o = {}; Object.keys(LISTE_VISTE).forEach(function (l) { try { o[l] = (JSON.parse(localStorage.getItem(LISTE_VISTE[l]) || "[]") || []).slice(-VISTE_AMICI).map(impronta); } catch (e) { o[l] = []; } });
+    return o;
+  }
+  function prendiViste(m) {
+    var v = m && m.viste; if (!v || typeof v !== "object") return;
+    Object.keys(AMICI).forEach(function (l) { if (Array.isArray(v[l])) v[l].slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[l][h] = 1; }); });
+  }
+  function amiciDi(chiaveLS) { return chiaveLS === LISTE_VISTE.a ? AMICI.a : chiaveLS === LISTE_VISTE.f ? AMICI.f : AMICI.n; }
+  // l'ospite: la notizia che vede (la domanda sugli amici col suo «{nome}», `ak`, la manda chi tiene la partita)
+  function segnaVista(o) {
+    if (!o || !o.domanda || o.fase === "lobby") return;
+    var k = o.amici ? o.ak : String(o.domanda).slice(0, 60), ls = o.amici ? LISTE_VISTE.a : o.doppia ? LISTE_VISTE.f : LISTE_VISTE.n;
+    if (typeof k !== "string" || !k || ls + k === ULTIMA_VISTA) return; ULTIMA_VISTA = ls + k;
+    try { var a = JSON.parse(localStorage.getItem(ls) || "[]") || []; if (a.indexOf(k) >= 0) return; a.push(k); localStorage.setItem(ls, JSON.stringify(a.slice(-1500))); } catch (e) {}
+  }
   // le domande sugli amici (stessa regola: mai le stesse finché non le avete viste tutte)
   function scegliAmici(n) {
     return n > 0 ? scegliDomande(n, (window.SG_BALLA_AMICI || []).filter(function (d) { return d && d.domanda && /\{nome\}/.test(d.domanda); }), "sg-balla-amici-viste") : [];
@@ -169,7 +192,9 @@
     var CHIAVE_VISTE = chiaveLS || "sg-balla-viste";
     var tutte = lista || (window.SG_BALLA || []).filter(function (d) { return d && d.domanda && d.rispostaVera; });
     var viste = {}; try { (JSON.parse(localStorage.getItem(CHIAVE_VISTE) || "[]") || []).forEach(function (k) { viste[k] = 1; }); } catch (e) {}
-    var scelte = mescola(tutte.filter(function (d) { return !viste[chiave(d)]; })).slice(0, n);
+    var am = amiciDi(CHIAVE_VISTE);   // (prima quelle che non ha visto nessuno, poi quelle viste solo dagli amici)
+    var scelte = mescola(tutte.filter(function (d) { return !viste[chiave(d)] && !am[impronta(chiave(d))]; })).slice(0, n);
+    if (scelte.length < n) scelte = scelte.concat(mescola(tutte.filter(function (d) { return !viste[chiave(d)] && scelte.indexOf(d) < 0; })).slice(0, n - scelte.length));
     if (scelte.length < n) {   // finite le nuove: si ricomincia il giro di tutte (di questa lista: le altre restano ricordate)
       tutte.forEach(function (d) { delete viste[chiave(d)]; });
       scelte = scelte.concat(mescola(tutte.filter(function (d) { return scelte.indexOf(d) < 0; })).slice(0, n - scelte.length));
@@ -199,7 +224,9 @@
     var viste = {}; try { (JSON.parse(localStorage.getItem(CHIAVE_VISTE) || "[]") || []).forEach(function (k) { viste[k] = 1; }); } catch (e) {}
     var ok = CATEGORIE.filter(function (c) { return notizieDi(c.k).length; });
     var fresche = ok.filter(function (c) { return notizieDi(c.k).some(function (d) { return !viste[chiave(d)]; }); });
-    var l = mescola(fresche).slice(0, 3);
+    var nuove = fresche.filter(function (c) { return notizieDi(c.k).some(function (d) { return !viste[chiave(d)] && !AMICI.n[impronta(chiave(d))]; }); });
+    var l = mescola(nuove).slice(0, 3);
+    if (l.length < 3) l = l.concat(mescola(fresche.filter(function (c) { return l.indexOf(c) < 0; })).slice(0, 3 - l.length));
     if (l.length < 3) l = l.concat(mescola(ok.filter(function (c) { return l.indexOf(c) < 0; })).slice(0, 3 - l.length));
     return l.map(function (c) { return c.k; });
   }
@@ -1397,6 +1424,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var p0 = pById(id), nomeJ = String(m.nome || "Amico").slice(0, 16);
           // nella Sala gioca solo chi è stato scelto: gli altri guardano
@@ -1430,7 +1458,7 @@
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, omino: p.omino || null, punti: p.punti, via: !!p.via }; }),
         fatti: Object.keys(H.fatti), guarda: H.guarda.slice() };
       if (H.prossimi.length) o.prossimi = H.prossimi.map(function (x) { return x.id; });   // chi gioca dal round dopo
-      if (H.d && f !== "lobby") { o.domanda = H.d.domanda; if (H.d.amici) { o.amici = true; o.prot = H.d.prot; } if (H.d.doppia) o.doppia = true; if (H.d.cat) o.catN = H.d.cat; }
+      if (H.d && f !== "lobby") { o.domanda = H.d.domanda; if (H.d.amici) { o.amici = true; o.prot = H.d.prot; if (H.d.ak) o.ak = H.d.ak; } if (H.d.doppia) o.doppia = true; if (H.d.cat) o.catN = H.d.cat; }
       if (f === "categoria" && H.cat) o.cat = { chi: H.cat.chi, opz: H.cat.opz, k: H.cat.k, perche: H.cat.perche };
       if (f === "notizia" && H.saltato) o.saltato = H.saltato;
       if (f === "scrittura" || f === "voto" || f === "punti" || f === "categoria") o.rimMs = Math.max(0, H.scadenza - Date.now());
@@ -1507,7 +1535,7 @@
         if (!cand.length) { H.giaProt = []; cand = presenti(); }
         var p = cand[Math.floor(Math.random() * cand.length)], tpl = H.amiciQ.shift();
         H.giaProt.push(p.id);
-        return { domanda: riempi(tpl.domanda, p.nome), rispostaVera: "", balleCasa: tpl.balleCasa || [], amici: true, prot: p.id };
+        return { domanda: riempi(tpl.domanda, p.nome), rispostaVera: "", balleCasa: tpl.balleCasa || [], amici: true, prot: p.id, ak: chiave(tpl) };
       }
       if (H.piano[H.giro] === "f") { var fin = scegliFinale(); if (fin) return fin; }   // 🔥 la Balla Finale
       return H.notizie.shift() || scegliDomande(1)[0];
@@ -1717,11 +1745,11 @@
       s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" }));
       t.mostra(s);
       G.rete = SGNet.entra(codice, {
-        onAperto: function (id) { G.myId = id; cb.myId = id; G.rete.invia({ t: "join", nome: G.nome, omino: t.mioOmino(G.nome) }); },
+        onAperto: function (id) { G.myId = id; cb.myId = id; G.rete.invia({ t: "join", nome: G.nome, omino: t.mioOmino(G.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== G.myId) return;   // era per un altro telefono
-          if (m.t === "vm") { G.vm = m.vm; disegnaVM(t, m.vm, cb); }
+          if (m.t === "vm") { G.vm = m.vm; segnaVista(m.vm); disegnaVM(t, m.vm, cb); }
           else if (m.t === "priv") privatoB(m);
         },
         // l'host ha chiuso la stanza apposta (se sparisce e non torna, "La stanza è chiusa" lo dice il core):

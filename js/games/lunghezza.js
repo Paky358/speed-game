@@ -123,6 +123,24 @@
   var LS_SC = "sg-lu-scale", LS_PA = "sg-lu-parole";
   function leggiLS(k) { try { var a = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function scriviLS(k, a, max) { try { localStorage.setItem(k, JSON.stringify(a.slice(-max))); } catch (e) {} }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Due liste: le scale (s, la chiave «sinistra|destra») e le parole (p).
+  var VISTE_AMICI = 600, AMICI = { s: {}, p: {} }, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { return { s: leggiLS(LS_SC).slice(-VISTE_AMICI).map(impronta), p: leggiLS(LS_PA).slice(-VISTE_AMICI).map(impronta) }; }
+  function prendiViste(m) {
+    var v = m && m.viste; if (!v || typeof v !== "object") return;
+    ["s", "p"].forEach(function (l) { if (Array.isArray(v[l])) v[l].slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[l][h] = 1; }); });
+  }
+  // l'ospite: la scala e la parola del turno (le scale «nostre» no: non sono nel mazzo)
+  function segnaVista(vm) {
+    if (!vm || vm.fase !== "gioco") return;
+    var sc = Array.isArray(vm.scala) && vm.scala.length >= 2 && !vm.scalaN ? norm(vm.scala[0]) + "|" + norm(vm.scala[1]) : null, pa = typeof vm.parola === "string" ? vm.parola : null;
+    if ((sc || "") + "#" + (pa || "") === ULTIMA_VISTA) return; ULTIMA_VISTA = (sc || "") + "#" + (pa || "");
+    [[sc, LS_SC], [pa, LS_PA]].forEach(function (x) { if (!x[0]) return; var a = leggiLS(x[1]); if (a.indexOf(x[0]) < 0) { a.push(x[0]); scriviLS(x[1], a, 600); } });
+  }
   function creaMazzo(imp) {
     var D = dati(), accesi = imp.temi && imp.temi.length ? imp.temi : tuttiTemi(), visti = {}, tutte = [];
     (D.temi || []).forEach(function (te) {
@@ -152,6 +170,7 @@
       if (!c.length) { M.usateS = {}; c = tutte.filter(ok); }   // finite (partita lunghissima): si rimescolano
       if (!c.length) return null;
       var nuove = c.filter(function (s) { return M.recS.indexOf(s.k) < 0; });
+      var maiViste = nuove.filter(function (s) { return !AMICI.s[impronta(s.k)]; }); if (maiViste.length) nuove = maiViste;   // (prima quelle che non ha visto nessuno)
       var s = caso(nuove.length ? nuove : c);
       M.usateS[s.k] = 1; M.recS.push(s.k); M.salva();
       return s;
@@ -165,6 +184,7 @@
           if (out.length >= n) return;
           var l = libere(tp).filter(function (w) { return out.indexOf(w) < 0; });
           var nuove = l.filter(function (w) { return M.recP.indexOf(w) < 0; });
+          var maiViste = nuove.filter(function (w) { return !AMICI.p[impronta(w)]; }); if (maiViste.length) nuove = maiViste;
           if (l.length) out.push(caso(nuove.length ? nuove : l));
         });
         if (out.length === prima) break;
@@ -651,6 +671,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var p = pById(id), nome = String(m.nome || "Amico").trim().slice(0, 16) || "Amico";
           // chi rientra (pagina ricaricata, telefono riacceso, partita ripresa) ha lo STESSO id: ritrova il suo posto, la sua squadra e (se è il sensitivo) il bersaglio
@@ -1212,11 +1233,11 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;          // era per un altro telefono
-          if (m.t === "vm") { S.vm = m.vm; disegna(t, m.vm, cb); }
+          if (m.t === "vm") { S.vm = m.vm; segnaVista(m.vm); disegna(t, m.vm, cb); }
           else ricevi(t, m, cb);
         },
         onChiuso: function (perche) { errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },
