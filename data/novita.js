@@ -19,6 +19,18 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 566,
+    data: "8 dicembre 2026",
+    titolo: "🔀 Il Quiz: la sfida a sorpresa",
+    descrizione: [
+      "🔀 A metà partita arriva lo Smistamento: una parola alla volta, la trascini col dito dalla sua parte (per esempio «Calciatore» o «Cantante»).",
+      "✅ Giusta +100, sbagliata −100: in 25 secondi chi è veloce ne fa di più.",
+      "🙈 Le parole sono le stesse per tutti, ma ognuno le vede in un ordine suo: sbirciare il telefono del vicino non serve.",
+      "😈 8 temi pieni di trappole che girano: Sanremo, a nord o a sud di Roma, prima o dopo il 2000, avanti o dopo Cristo…",
+      "🖥️ Sul computer col mouse o con le frecce ← →. Chi ospita può spegnere la sfida nelle regole («🔀 Sfide speciali»)."
+    ]
+  },
+  {
     v: 565,
     data: "8 dicembre 2026",
     titolo: "🖥️ Ruota Fortunata più grande sul computer",
@@ -35,6 +47,7 @@ window.SG_NOVITA = [
     descrizione: [
       "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
       "👀 Carte, anni e tasti si leggono bene come prima.",
+      "🖼️ Sugli schermi grandi lo sfondo riempie tutta la finestra: le piramidi a sinistra e il razzo a destra si vedono sempre.",
       "📱 Sul telefono non cambia niente."
     ]
   },

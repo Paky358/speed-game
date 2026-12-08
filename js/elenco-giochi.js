@@ -82,7 +82,7 @@
   pezzo("tombola", "data/tombola-smorfia-napoletana.js data/tombola-smorfia-bambini.js data/tombola-smorfia-calcio.js data/tombola-smorfia-film.js data/tombola-nonno.js js/games/tombola-voce.js js/games/tombola.js");   // 🧺 Tombola (4 dic 2026)
   pezzo("arena", "js/games/arena-motore.js js/games/arena-racconto.js data/arena-frasi.js js/games/arena-famosi.js js/games/arena.js");   // 🏟️ L'Arena (2 dic 2026, ramo arena)
   pezzo("stima", "data/stima-domande.js data/stima-gruppo.js js/games/stima.js");   // 🎯 Indovina il Numero (4 dic 2026, crea-gioco.js)
-  pezzo("quiz", "data/quiz-domande.js js/games/quiz.js");   // 💡 Il Quiz (4 dic 2026, crea-gioco.js)
+  pezzo("quiz", "data/quiz-domande.js data/quiz-smista.js js/games/quiz.js");   // 💡 Il Quiz (4 dic 2026, crea-gioco.js)
 
   // ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026): la frase corta e la durata di ogni gioco, sotto la copertina di «Come giocate?» ----
   // Scritte a mano (non sono nelle SCHEDE: le schede le rifà il programma). La frase: una riga o due, cosa si fa, per chi gioca,
