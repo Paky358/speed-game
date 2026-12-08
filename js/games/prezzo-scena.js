@@ -172,6 +172,8 @@
 
   // ---------------- la scheda del prodotto ----------------
   // prod = { e, f, nome, desc, dove, cat, prezzo? }; opz = { piccola, conPrezzo, cur, senzaCat }
+  // quanto è ingrandito un pezzo sullo schermo (🖥️ sul computer la partita ha lo zoom; sul telefono 1)
+  function zoomDi(n) { var w = n && n.offsetWidth, z = w ? n.getBoundingClientRect().width / w : 1; return Math.abs(z - 1) < 0.03 || !isFinite(z) ? 1 : z; }
   function scheda(el, prod, opz) {
     opz = opz || {}; prod = prod || {};
     var c = CAT[prod.cat] || null;
@@ -337,7 +339,7 @@
       var prima = scorri && g._solo != null ? posti.slice(0, g._solo).map(function (j) { var t = g.tessere[j], r = t.getBoundingClientRect(); return [t, r.left, r.top]; }) : [];
       g._solo = m == null ? null : m; soloSu(); if (ult) copri();
       prima.forEach(function (x) {
-        var r = x[0].getBoundingClientRect(), dx = x[1] - r.left, dy = x[2] - r.top;
+        var r = x[0].getBoundingClientRect(), dx = x[1] - r.left, dy = x[2] - r.top, zz = zoomDi(x[0]); dx /= zz; dy /= zz;   // (🖥️ sul computer la partita è ingrandita: lo spostamento in punti della pagina)
         if ((Math.abs(dx) > 1 || Math.abs(dy) > 1) && x[0].animate) x[0].animate([ { transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" } ], { duration: 380, easing: "cubic-bezier(.2,.8,.3,1)" });
       });
     };
@@ -556,21 +558,22 @@
     function normalizza(su) { var k = ((pos % SPICCHI.length) + SPICCHI.length) % SPICCHI.length; pos = k + SPICCHI.length * (su ? 2 : GIRI_STRISCIA - 2); }
     disegna();
     // ---- spinta col dito, in giù o in su ----
-    var giu = null, punti = [];
+    var giu = null, punti = [], zz = 1, Y = function (e) { return e.clientY / zz; };   // (🖥️ sul computer la partita è ingrandita: il dito in punti della pagina)
     fin.addEventListener("pointerdown", function (e) {
       if (!attiva || stato !== "fermo") return;
       e.preventDefault(); try { fin.setPointerCapture(e.pointerId); } catch (x) {}
-      giu = { y: e.clientY, p: pos, id: e.pointerId }; punti = [{ y: e.clientY, t: performance.now() }];
+      zz = zoomDi(fin);
+      giu = { y: Y(e), p: pos, id: e.pointerId }; punti = [{ y: Y(e), t: performance.now() }];
     });
     fin.addEventListener("pointermove", function (e) {
       if (!giu || e.pointerId !== giu.id) return;
-      var dy = Math.max(-4 * H, Math.min(4 * H, e.clientY - giu.y));
+      var dy = Math.max(-4 * H, Math.min(4 * H, Y(e) - giu.y));
       pos = giu.p - dy / H; disegna();
-      punti.push({ y: e.clientY, t: performance.now() }); if (punti.length > 8) punti.shift();
+      punti.push({ y: Y(e), t: performance.now() }); if (punti.length > 8) punti.shift();
     });
     function lascia(e) {
       if (!giu || (e && e.pointerId !== giu.id)) return;
-      var tot = (e ? e.clientY : giu.y) - giu.y, a = punti[0], b = punti[punti.length - 1], dt = Math.max(16, b.t - a.t), vs = (b.y - a.y) / dt;   // px/ms (+ giù, − su)
+      var tot = (e ? Y(e) : giu.y) - giu.y, a = punti[0], b = punti[punti.length - 1], dt = Math.max(16, b.t - a.t), vs = (b.y - a.y) / dt;   // px/ms (+ giù, − su)
       if (performance.now() - b.t > 120) vs = 0;   // dito fermo prima di lasciare
       giu = null;
       var dir = vs < 0 ? 1 : -1, v = Math.abs(vs);   // dito in su → la striscia sale (pos cresce)

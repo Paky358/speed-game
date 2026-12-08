@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 559,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, Indovina il prezzo più grande",
+    descrizione: [
+      "🏷️ Sul computer tutta la partita è più grande: la foto e la scheda del prodotto, i riquadri, i numeri per offrire e i giochi a premi si vedono bene anche da lontano.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 558,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, il Black Jack a tavolo intero",

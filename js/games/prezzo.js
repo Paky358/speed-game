@@ -1133,6 +1133,24 @@
   }
   // la barra del pannello, legata al passo in cui si apre (solo quella si accorcia)
   function barraDi(R, tb) { tb._k = R.vm.k; return tb; }
+  // ---------------- 🖥️ sul computer (8 dic 2026, chat «💻 Tutti i giochi belli sul computer», dal Cervello: «i pezzi più grandi») ----------------
+  // La partita è fatta per il telefono: sul computer tutta la schermata del gioco si ingrandisce (zoom) secondo l'altezza dello
+  // schermo, come un telefono grande alto PC_ALT punti: maxischermo, scheda, riquadri, pannello e giochi a premi insieme, con le
+  // stesse regole (riquadri, «riempi», pannello che sale). A 1920x1080 circa ×1,4; a 1366x768 niente (come prima). Sul telefono niente.
+  var PC_LARGO = true, PC_ALT = 760;
+  function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
+  function pcLargo() { return pcLargoAcceso() && !!(window.SG && SG.computer && SG.computer()); }
+  function pcZoom(S) {
+    if (!pcLargoAcceso()) return;
+    var sch = S.vista.closest && S.vista.closest(".schermata"); if (!sch) return;
+    if (!document.getElementById("sg-prezzo-pc")) { var st = document.createElement("style"); st.id = "sg-prezzo-pc"; st.textContent = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.pz-pc{zoom:var(--pz-pcz,1)}.schermata.pz-pc .st-vista{height:calc(var(--alt,100dvh) / var(--pz-pcz,1))}}"; document.head.appendChild(st); }
+    function rifai() {
+      if (!sch.isConnected) { window.removeEventListener("resize", rifai); return; }
+      var z = pcLargo() ? Math.min(1.5, (window.innerHeight || 0) / PC_ALT) : 1; if (z < 1.05) z = 1;
+      sch.classList.toggle("pz-pc", z > 1); sch.style.setProperty("--pz-pcz", z.toFixed(3));
+    }
+    rifai(); window.addEventListener("resize", rifai);
+  }
   function nuovaRegia(t, vm, cb) {
     var S = ST.crea(t, vm.players.map(function (p) { return { nome: p.nome, omino: p.omino }; }), { io: idxDi(vm, cb.myId), esci: function () { cb.onEsci(true); }, titolo: NOME, logo: LOGO,
       punti: "riga" });   // (📺 senza studio: i punteggi su una riga sola, che scorre di lato se si è in tanti: il pannello dell'offerta ha bisogno di posto)
@@ -1143,6 +1161,7 @@
     // (20 nov 2026) lo spazio lasciato sotto lo schermo è quanto è alta davvero la barra in basso: prima era fisso (104 px) e una
     // scritta d'attesa su due righe, il conto e le faccine coprivano l'ultima riga (la fila di chi ha offerto, il totale della vetrina)
     S.vista.classList.add("pz-vista");
+    pcZoom(S);   // 🖥️ (8 dic 2026) sul computer tutta la partita più grande
     try { if (window.ResizeObserver) new ResizeObserver(function () { var h = S.barraEl.offsetHeight; if (h) S.vista.style.setProperty("--pz-barra", h + "px"); }).observe(S.barraEl); } catch (e) {}
     return X;
   }
