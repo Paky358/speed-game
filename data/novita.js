@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 563,
+    data: "8 dicembre 2026",
+    titolo: "🧩 Ruota Fortunata: il CruciRuota come in TV, senza finale",
+    descrizione: [
+      "🎡 Il CruciRuota ora è una manche vera, come nel programma: l'ultima prima del giro finale. Le lettere non escono più da sole: giri la ruota, chiami le consonanti e compri le vocali.",
+      "✍️ Per vincere la manche scrivi TUTTE le parole del cruciverba. Mentre scrivi si va una parola alla volta, anche quelle in verticale.",
+      "⏱️ Online più tempo per scrivere: il cruciverba ha da 60 secondi a 2 minuti, secondo quante caselle mancano. Per risolvere una frase hai 60 secondi, 15 in più di prima. La frase lampo, il GiraMondo e il giro finale ne hanno 35.",
+      "⚙️ Il CruciRuota si spegne dalle regole, come gli altri round speciali.",
+      "🏁 Niente più finale coi 3 tabelloni e niente busta: la partita finisce dopo l'ultima manche e vince chi ha più soldi."
+    ]
+  },
+  {
     v: 559,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, Indovina il prezzo più grande",

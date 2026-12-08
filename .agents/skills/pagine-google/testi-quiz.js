@@ -98,8 +98,8 @@ module.exports = {
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
       { t: "Come si gioca", p: ["Si sa solo la categoria della frase. Nel tuo turno giri la ruota e chiami una consonante: guadagni quello che dice lo spicchio per ogni lettera presente. Se non c'è, il turno passa."], li: ["Bancarotta: perdi i soldi della manche.", "Passa: perdi il turno.", "Raddoppia: i soldi della manche diventano il doppio.", "Con abbastanza soldi puoi comprare una vocale.", "Quando credi di saperla, risolvi."] },
-      { t: "Giochi veloci, Express e finale", p: ["Prima di ogni manche c'è un gioco veloce senza ruota. C'è anche l'Express, per i coraggiosi, e nell'ultima manche il giro finale. Alla fine tutti insieme giocano la finale su tre tabelloni, ognuno sul suo telefono.", "Mentre un altro gioca puoi anche bloccare la soluzione in segreto, ma solo se scoperto poco: se è giusta guadagni, se è sbagliata ne perdi la metà."] },
-      { t: "Con chi giocare", p: ["Da 1 a 4: contro i Bot, sullo stesso telefono (da 2 a 4) o online, ognuno dal suo. Ci sono oltre 3.000 frasi e potete aggiungere le vostre. Chi vince sceglie una busta di Speed Coins: sono monete del gioco, non soldi veri. Gratis e senza pubblicità."] }
+      { t: "Giochi veloci, CruciRuota ed Express", p: ["Prima di ogni manche c'è un gioco veloce senza ruota. C'è anche l'Express, per i coraggiosi, una manche col cruciverba e nell'ultima manche il giro finale. Vince chi alla fine ha più soldi.", "Mentre un altro gioca puoi anche bloccare la soluzione in segreto, ma solo se scoperto poco: se è giusta guadagni, se è sbagliata ne perdi la metà."] },
+      { t: "Con chi giocare", p: ["Da 1 a 4: contro i Bot, sullo stesso telefono (da 2 a 4) o online, ognuno dal suo. Ci sono oltre 3.000 frasi e potete aggiungere le vostre. Gratis e senza pubblicità."] }
     ]
   },
   asta: {

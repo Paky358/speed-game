@@ -25,8 +25,10 @@
   function vis(w, e) { return !!e && e.getClientRects().length > 0 && w.getComputedStyle(e).visibility !== "hidden" && +w.getComputedStyle(e).opacity > 0.05; }
   function lettera(w, L) { return [].find.call(w.document.querySelectorAll(".ru-qwerty .ru-btn.lettera, .ru-azioni .ru-btn.lettera"), function (b) { return b.textContent === L && !b.disabled && vis(w, b); }) || null; }
   function tasto(w, re) { return [].find.call(w.document.querySelectorAll(".ru-azioni button, .ru-spg button, .finestra button, button"), function (b) { return re.test(b.textContent) && !b.disabled && vis(w, b); }) || null; }
+  function ordineCaselle(w, tab) { var R = w.__RUOTA, o = R && R.ordineBuchi ? R.ordineBuchi(tab) : null, b = []; for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") b.push(i); return o ? o.map(function (k) { return b[k]; }) : b; }   // (8 dic 2026: le caselle coperte nell'ordine del cursore: nel cruciverba parola per parola)
   async function scrivi(w, frase, tab) {
-    for (var i = 0; i < tab.length; i++) { if (tab.charAt(i) !== "_") continue; var b = lettera(w, base(frase.charAt(i))); if (!b) return false; tocca(w, b); await W.dorme(50); }
+    var cc = ordineCaselle(w, tab);
+    for (var k = 0; k < cc.length; k++) { var i = cc[k]; var b = lettera(w, base(frase.charAt(i))); if (!b) return false; tocca(w, b); await W.dorme(50); }
     return true;
   }
 
