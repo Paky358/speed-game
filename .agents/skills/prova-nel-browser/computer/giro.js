@@ -3,8 +3,6 @@
 // (contro il Bot, se no sullo stesso telefono; i giochi solo online con 2 amici-telefono), lo fa andare avanti da solo
 // cliccando a caso tra le cose cliccabili (pesando i tasti, mai «Esci»), e fotografa: a-come, b-prepara, c-inizio, d-meta, e-fine.
 // Uso: node giro.js --porta 8982 --dove D:/SG-computer-prove/giro2/prima --mis 1366x768,1920x1080 [--giochi tris,scopa] [--passi 70] [--veloce 2] [--seme 7]
-//   [--quando ".sb-strumenti"]: in più le foto g-quando quando quella cosa si vede sul telefono di chi gioca (es. chi disegna in Disegna e Indovina)
-//   [--css file.css]: regole in prova solo sul computer (dentro la media del computer), senza toccare il gioco
 const path = require("path"), fs = require("fs");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
 const arg = {}; for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith("--")) { const v = process.argv[i + 1]; arg[process.argv[i].slice(2)] = (v === undefined || v.startsWith("--")) ? "1" : v; }
@@ -13,6 +11,8 @@ const MIS = (arg.mis || "1366x768,1920x1080").split(",").map(s => s.split("x").m
 const TUTTI = "timeline,asta,astafanta,nomicose,impostore,sipero,scalinata,horto,patata,hockey,tris,trisgigante,drop4,scopa,scopa2v2,scopone,blackjack,poker,ruota,ordine,scarabocchio,balla,calciobiliardo,pallamatta,biliardo,lunghezza,chidinoi,prezzo,unaparola,dadoveviene,memata,muro,pecoranera,arena,stima,quiz";
 const GIOCHI = (arg.giochi || TUTTI).split(",");
 const ONLINE = { ordine: 1, scarabocchio: 1, chidinoi: 1, memata: 1, muro: 1, quiz: 1 };
+if (arg.online) arg.online.split(",").forEach(g => ONLINE[g] = 1);   // --online blackjack: anche questi giochi online (con gli amici)
+const MISURA = arg.js ? fs.readFileSync(arg.js, "utf8") : null;   // --js file: a ogni foto, il risultato del file (eseguito nel telefono di chi gioca) in un .txt accanto
 const PASSI = +(arg.passi || 70), SEME = +(arg.seme || 7), VEL = +(arg.veloce || 1);
 fs.mkdirSync(DOVE, { recursive: true });
 const DIARIO = path.join(DOVE, "diario.txt");
@@ -75,8 +75,9 @@ const AIUTI = function () {
   await turno();
   const browser = await chromium.launch({ channel: "msedge", headless: !arg.vedi, args: ["--disable-gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"] });
   try {
-    const ctx = await browser.newContext({ viewport: { width: 3060, height: 1100 }, deviceScaleFactor: 1, serviceWorkers: "block" });
+    const ctx = await browser.newContext({ viewport: { width: Math.max(3060, 1940 + (+arg.amici || 0) * 370), height: 1100 }, deviceScaleFactor: 1, serviceWorkers: "block" });
     await ctx.addInitScript({ content: INIT });
+    if (arg.init) await ctx.addInitScript({ content: fs.readFileSync(arg.init, "utf8") });   // --init file: uno script in più in ogni pagina (anche nei telefoni)
     if (VEL > 1) { const V = require("C:/Users/joetr/sg-strumenti/veloce.js"); await ctx.addInitScript({ content: V.testoIniziale(VEL, Date.now()) }); }
     const page = await ctx.newPage();
     let errori = [];
@@ -96,7 +97,7 @@ const AIUTI = function () {
         const nome = "Pc", amici = [];
         errori = [];
         const cartella = path.join(DOVE, g); fs.mkdirSync(cartella, { recursive: true });
-        const foto = async (scena) => { await dorme(700); await page.screenshot({ path: path.join(cartella, scena + "-" + L + "x" + H + ".png"), clip: { x: 0, y: 0, width: L, height: H } }); };
+        const foto = async (scena) => { await dorme(700); await page.screenshot({ path: path.join(cartella, scena + "-" + L + "x" + H + ".png"), clip: { x: 0, y: 0, width: L, height: H } }); if (MISURA) { const r = await ev(([n, src]) => { try { const w = document.getElementById("tel-" + n).contentWindow; return JSON.stringify(w.eval(src), null, 1); } catch (e) { return "ERRORE " + e.message; } }, ["Pc", MISURA]).catch(e => "ERRORE " + e.message); fs.writeFileSync(path.join(cartella, scena + "-" + L + "x" + H + ".txt"), String(r)); } };
         const apri = async (n, opz, l, h, x) => ev(async ([n, opz, l, h, x]) => {
           COPIONE.aiuti.pulisci && n === "Pc" && COPIONE.aiuti.pulisci();
           const w = await apriTel(n, Object.assign({ x: x }, opz)); const f = document.getElementById("tel-" + n);
@@ -125,19 +126,21 @@ const AIUTI = function () {
             scrivi("   " + g + " codice letto: " + cod + " stanze: " + JSON.stringify(codice).slice(0, 80));
             const cc = (codice || []).map(s => (s.match(/([A-Z0-9]{4})$/) || [])[1]).filter(Boolean);
             const COD = cc.length ? cc[cc.length - 1] : cod;
-            for (const [i, a] of ["Luca", "Giulia", "Marta"].slice(0, g === "muro" ? 3 : 2).entries()) {
+            for (const [i, a] of ["Luca", "Giulia", "Marta", "Ciro", "Anna", "Bea"].slice(0, arg.amici ? +arg.amici : g === "muro" ? 3 : 2).entries()) {
               await apri(a, { hash: "gioco=" + g + "&stanza=" + COD }, 360, 740, 1940 + i * 370);
               amici.push(a); await dorme(1800);
             }
+            for (let k = 0; k < 30; k++) { const n = await ev(n => { const m = (document.getElementById("tel-" + n).contentWindow.document.body.innerText || "").match(/(d+) in sala/); return m ? +m[1] : 0; }, nome); if (n >= amici.length + 1) break; await dorme(500); }   // aspetto che tutti siano in saletta
             await dorme(1500);
             await foto("b-prepara");
+            if (arg.amici) for (const [i, a] of amici.entries()) await page.screenshot({ path: path.join(cartella, "b-amico" + (i + 1) + "-" + L + "x" + H + ".png"), clip: { x: 1940 + i * 370, y: 0, width: 360, height: 740 } }).catch(() => {});
             await tocca(nome, /Comincia|Si parte|Gioca|Iniziamo|Via\b/);
           } else {
-            modo = await tocca(nome, /Contro (il|i) Bot|Da solo|col Bot/) || await tocca(nome, /Su questo telefono|stesso telefono|Un telefono/i);
+            modo = (arg.modo ? await tocca(nome, new RegExp(arg.modo, "i")) : null) || await tocca(nome, /Contro (il|i) Bot|Da solo|col Bot/) || await tocca(nome, /Su questo telefono|stesso telefono|Un telefono/i);
             await dorme(2200);
             await foto("b-prepara");
             // sullo stesso telefono: almeno 3 giocatori
-            for (let k = 0; k < 3; k++) { const n = await ev(n => document.getElementById("tel-" + n).contentWindow.document.querySelectorAll(".pp-gente .pp-g, .sala-riga, .pp-fila > *").length, nome); if (n >= 3) break; if (!await tocca(nome, /Aggiungi|＋/)) break; await dorme(500); }
+            for (let k = 0; k < (+arg.quanti || 3); k++) { const n = await ev(n => document.getElementById("tel-" + n).contentWindow.document.querySelectorAll(".pp-gente .pp-g, .sala-riga, .pp-fila > *").length, nome); if (n >= (+arg.quanti || 3)) break; if (!await tocca(nome, /Aggiungi|＋/)) break; await dorme(500); }
             await tocca(nome, /^(▶\s*)?(Gioca|Via|Comincia|Inizia|Si parte|Iniziamo|Pronti)/i) || await tocca(nome, /Gioca|Comincia|Si parte/);
           }
           scrivi("▶ " + g + " " + L + "x" + H + " modo: " + modo);
