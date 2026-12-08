@@ -15,6 +15,7 @@ window.SG_NOVITA = [
     descrizione: [
       "🎡 Sul computer la ruota è grandissima, a sinistra, e resta sempre intera: la giri trascinandola col mouse.",
       "🔤 A destra il tabellone, i punteggi e, quando tocca a te, la tastiera. Nei giochi veloci il tabellone va al centro, grande.",
+      "📱 Sul telefono non cambia niente."
     ]
   },
   {
