@@ -2147,6 +2147,8 @@
     // e la tastiera disegnata quando si scelgono le lettere (la ruota resta piccola sopra, se c'è posto)
     ui.flat = !!ST.piatto;
     if (ui.flat) S.vista.classList.add("ru-flat");
+    ui.pc = ui.flat && pcRuota();   // 🖥️ sul computer le due colonne (la ruota più nitida: tela grande)
+    if (ui.flat && pcLargo()) stilePc(ui);
     S.sopraLibero = 0.6;   // la telecamera può salire sopra lo studio: lassù c'è il tabellone
     S.vista.classList.add("ru-studio");
     if (cb.targa) S.vista.classList.add("ru-targa");   // chi guarda soltanto: la barra in basso lascia il posto alla targhetta del core
@@ -2377,8 +2379,8 @@
     ui.ruotaEl = el("div", { class: "ru-ruota" }, [ ui.ombra, ui.piatto ]);
     if (!ui.flat) S.mondo.appendChild(ui.ruotaEl);   // (senza studio non c'è il pavimento: la ruota è solo quella grande)
     // vista dall'alto: grande, sopra lo studio (sotto il tabellone e la tastiera)
-    ui.canvasA = tela("ru-disco", 600);
-    ui.anello = tela("ru-anello", 600); disegnaAnello(ui.anello);
+    ui.canvasA = tela("ru-disco", ui.pc ? 1200 : 600);
+    ui.anello = tela("ru-anello", ui.pc ? 1200 : 600); disegnaAnello(ui.anello);
     ui.lampA = tela("ru-lamp a", 600); disegnaLampadine(ui.lampA, 0);
     ui.lampB = tela("ru-lamp b", 600); disegnaLampadine(ui.lampB, 1);
     ui.lancetta = el("div", { class: "ru-lancetta", html: SVG_LANCETTA });
@@ -2493,6 +2495,80 @@
     var vs = S.vista.style; vs.setProperty("--ru-mezzo", b.top.toFixed(0) + "px");   // (le scritte di passaggio stanno qui, sotto il tabellone)
   }
   // 📺 senza studio, quando la ruota non c'è: il tabellone si allunga nello spazio libero (caselle più alte, lettere più grandi)
+  // ---- 🖥️ SUL COMPUTER: la Ruota a due colonne (8 dic 2026, il proprietario ha scelto la proposta B della chat del computer) ----
+  // Solo col mouse e lo schermo largo (la stessa media di SG.computer()): a sinistra la ruota grandissima, sempre intera, anche mentre
+  // si sceglie la consonante (ferma sullo spicchio preso); a destra la categoria, il tabellone, i punteggi e, a chi sceglie, la tastiera;
+  // nei giochi veloci niente ruota e il tabellone grande al centro. Niente zoom alla fine del giro: la ruota è già grande.
+  // Le misure dipendono dallo schermo, quindi lo stile si scrive qui e si riscrive quando cambia la finestra; sta tutto dentro la
+  // media del computer: sul telefono e sul tablet non cambia niente. PC_LARGO = false: la colonna di prima.
+  var PC_LARGO = true;
+  var MQ_PC = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){";
+  function pcLargo() { return PC_LARGO || window.__pcLargo === true; }
+  function pcRuota() { return pcLargo() && !!(window.SG && SG.computer && SG.computer()); }
+  // il tabellone con la casella alta FORMA_CELLA volte la sua larghezza (12 colonne, bordo 7, spazio 3), dato il posto
+  function tabPc(maxH, maxW, righe) {
+    righe = righe || RIGHE;
+    var daW = Math.floor((maxW - 14 - 3 * (COL - 1)) / COL), daH = Math.floor((maxH - 14 - 3 * (righe - 1)) / righe / FORMA_CELLA);
+    var cw = Math.max(16, Math.min(daW, daH)), ch = Math.floor(cw * FORMA_CELLA);
+    return { ch: ch, Hb: righe * ch + 3 * (righe - 1) + 14, Wb: cw * COL + 3 * (COL - 1) + 14 };
+  }
+  function cssPc(W, H) {
+    var V = Math.min(W - 64, 1500), pad = 16, Lc = Math.round(V * 0.53);
+    var D = Math.floor(Math.min(Lc - 24, (H - 28) / 1.08));
+    var wx = Math.round((Lc - D) / 2) + 6, wy = Math.round((H - D * 1.08) / 2 + D * 0.06);
+    var Rx = Lc + 14, Rc = V - Rx - pad, t = tabPc(0.36 * H, Rc), kh = Math.round(0.062 * H);
+    var kbH = 8 + 42 + 7 + 4 * kh + 18 + 14 + 6, sopraH = 49 + t.Hb + 6 + 66 + 24;   // la tastiera; categoria, tabellone, punteggi e la riga dei messaggi
+    var T = Math.max(12, Math.round((H - kbH - sopraH - 10) / 2)), barTop = T + sopraH + 10;
+    var pren = Math.round(0.11 * H), larga = Math.min(V - 2 * pad, 1180);
+    var tl = tabPc(0.47 * H, larga), tc = tabPc(H - 46 - 70 - pren - 70, 1180, 9), kbL = Math.min(tl.Wb, 900);
+    var tw = tabPc(Math.min(0.47 * H, H - (3 * kh + 150) - 12 - 49 - 66 - 40), larga);   // (mentre si scrive il tabellone si stringe: il titolo resta in vista)
+    // 🧩 la manche del CruciRuota: il cruciverba (fino a 9 righe) e sotto la tastiera, senza coprire i punteggi
+    // (i tasti un po' più bassi solo in questa manche: più posto al cruciverba)
+    var khc = Math.round(0.052 * H), kbHc = 8 + 42 + 7 + 4 * khc + 18 + 14 + 6;
+    var tcm = tabPc(H - kbHc - (49 + 6 + 66 + 24) - 10 - 24, Rc, 9), sopraC = 49 + tcm.Hb + 6 + 66 + 24;
+    var Tc = Math.max(12, Math.round((H - kbHc - sopraC - 10) / 2)), barTopC = Tc + sopraC + 10;
+    var SENZA_LAMPO = ":not(:has(.ru-sopra.lampo))";   // (la ruota resta sempre al suo posto, anche quando si scrive o finisce la manche; nei giochi veloci no)
+    return [
+      "#app:has(> .schermata.g-ruota){max-width:" + V + "px!important}",
+      ".ru-flat .ru-alto{left:0!important;right:auto!important;width:" + Lc + "px!important;top:0!important;height:100%!important}",
+      ".ru-flat .ru-piatto-alto,.ru-flat .ru-alto.on .ru-piatto-alto,.ru-flat .ru-alto.on.vicino .ru-piatto-alto{width:" + D + "px!important;height:" + D + "px!important;transform:translate(" + wx + "px," + wy + "px)!important;transition:none!important}",
+      ".ru-flat" + SENZA_LAMPO + " .ru-alto,.ru-flat" + SENZA_LAMPO + " .ru-alto.on.nascosta{opacity:1!important;visibility:visible!important}",
+      ".ru-flat .ru-sopra{left:" + Rx + "px!important;right:auto!important;width:" + Rc + "px!important;top:" + T + "px!important;transform:none!important}",
+      ".ru-flat .ru-tab:not(.cruci){--ru-ch:" + t.ch + "px!important;max-width:" + t.Wb + "px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}",
+      ".ru-flat .ru-tab.alta .ru-cella{font-size:calc(var(--ru-ch) * .58)!important}",
+      ".ru-flat .ru-sopra:not(.lampo):has(.ru-tab.cruci){top:" + Tc + "px!important}",
+      ".ru-flat .ru-sopra:not(.lampo) .ru-tab.cruci{--ru-ch:" + tcm.ch + "px!important;max-width:" + tcm.Wb + "px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}",
+      ".ru-flat:has(.ru-sopra:not(.lampo) .ru-tab.cruci) .st-barra{top:" + barTopC + "px}",
+      ".ru-flat:has(.ru-sopra:not(.lampo) .ru-tab.cruci) .ru-qr .ru-btn.lettera{min-height:" + khc + "px!important}",
+      ".ru-flat .ru-chip.tab2 .n{font-size:1.02rem}.ru-flat .ru-chip.tab2 .r b{font-size:1.12rem}.ru-flat .ru-chip.tab2 .r i{font-size:.62rem}",
+      ".ru-flat .ru-striscia,.ru-flat .ru-msg{margin-top:4px!important}",
+      ".ru-flat .st-barra{left:" + Rx + "px!important;right:auto!important;width:" + Rc + "px!important;box-sizing:border-box;top:" + barTop + "px;bottom:auto;background:none}",
+      ".ru-flat .st-terzo{left:" + (Rx + 8) + "px!important;max-width:" + (Rc - 16) + "px;top:auto!important;bottom:14px!important}",
+      ".ru-flat .ru-qr.a .ru-btn.lettera{min-height:" + kh + "px!important}",
+      ".ru-flat .ru-btn.segreta.angolo{left:auto;right:10px}",
+      ".ru-flat .ru-sopra.lampo{left:" + Math.round((V - tl.Wb) / 2) + "px!important;width:" + tl.Wb + "px!important;top:12px!important;bottom:" + (pren + 46) + "px;justify-content:center}",
+      ".ru-flat.ru-m-lettere .ru-sopra.lampo{bottom:" + (3 * kh + 150) + "px}",
+      ".ru-flat .ru-sopra.lampo .ru-tab:not(.cruci){--ru-ch:" + tl.ch + "px!important;max-width:" + tl.Wb + "px!important}",
+      ".ru-flat.ru-m-lettere .ru-sopra.lampo .ru-tab:not(.cruci){--ru-ch:" + tw.ch + "px!important;max-width:" + tw.Wb + "px!important}",
+      ".ru-flat .ru-sopra.lampo .ru-tab.cruci{--ru-ch:" + tc.ch + "px!important;max-width:" + tc.Wb + "px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}",
+      ".ru-flat .ru-sopra.lampo .ru-punti{max-width:" + Math.min(tl.Wb, 900) + "px;width:100%;margin:6px auto 0}",
+      ".ru-flat:has(.ru-sopra.lampo) .st-barra{left:" + Math.round((V - kbL) / 2) + "px!important;width:" + kbL + "px!important;top:auto;bottom:0}",
+      ".ru-flat:has(.ru-sopra.lampo) .ru-qr.q .ru-btn.lettera{min-height:" + kh + "px}",
+      ".ru-flat.ru-m-lampo .ru-btn.prenoto.grande{min-height:" + pren + "px!important;font-size:1.9rem}",
+      ".ru-flat .st-terzo:not(.on){opacity:0!important}"
+    ].join("");
+  }
+  function stilePc(ui) {
+    function scrivi() {
+      var st = document.getElementById("ru-pc");
+      if (!st) { st = document.createElement("style"); st.id = "ru-pc"; document.head.appendChild(st); }
+      var W = window.innerWidth, H = window.innerHeight, k = W + "x" + H;
+      if (st.dataset.k !== k) { st.dataset.k = k; st.textContent = W >= 900 ? MQ_PC + cssPc(W, H) + "}" : ""; }
+    }
+    scrivi();
+    var su = function () { if (!ui.S || !ui.S.vivo()) { window.removeEventListener("resize", su); return; } scrivi(); };
+    window.addEventListener("resize", su);
+  }
   function adattaTab(ui) {
     if (!ui.flat) return;
     // 🎡 (19 nov 2026) una misura sola per tutta la partita: caselle alte una volta e mezza, mai più di un dodicesimo dello schermo
@@ -2593,7 +2669,7 @@
       if (!ohh && vel < 55 && u < 0.985 && qui && qui.s === "bancarotta") { ohh = true; try { ST.FX.ohh(); } catch (e) {} }
       if (!rullo && ms > 2400 && ms * (1 - u) < 2300) { rullo = true; try { ST.FX.rullo(2.1); } catch (e) {} inquadra(ui, "lancetta", null, 1200); }
       // 🔍 lo zoom sulla lancetta: SEMPRE allo stesso punto del giro (mai deciso da dove si ferma), uguale per Bot e online
-      if (ui.flat && !ui.zoomOn && ms > 2400 && u > (window.__RUOTA_ZOOM_DA || ZOOM_DA)) { ui.zoomOn = true; ruotaAlta(ui, true, true); }   // (27 nov 2026: molto prima, così si vedono passare gli spicchi rallentando)
+      if (ui.flat && !ui.zoomOn && !(ui.pc && SG.computer()) && ms > 2400 && u > (window.__RUOTA_ZOOM_DA || ZOOM_DA)) { ui.zoomOn = true; ruotaAlta(ui, true, true); }   // (27 nov 2026: molto prima, così si vedono passare gli spicchi rallentando)
       if (u < 1) ui.rafGiro = requestAnimationFrame(passo); else fine();
     }
     ui.altoEl.classList.add("gira"); ui.ruotaEl.classList.add("gira");
