@@ -15,6 +15,15 @@ window.SG_NOVITA = [
     descrizione: [
       "🎡 Sul computer la ruota è grandissima, a sinistra, e resta sempre intera: la giri trascinandola col mouse.",
       "🔤 A destra il tabellone, i punteggi e, quando tocca a te, la tastiera. Nei giochi veloci il tabellone va al centro, grande.",
+    ]
+  },
+  {
+    v: 564,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la Linea del tempo con lo sfondo nuovo",
+    descrizione: [
+      "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
+      "👀 Carte, anni e tasti si leggono bene come prima.",
       "📱 Sul telefono non cambia niente."
     ]
   },
