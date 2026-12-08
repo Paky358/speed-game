@@ -3,6 +3,8 @@
 // (contro il Bot, se no sullo stesso telefono; i giochi solo online con 2 amici-telefono), lo fa andare avanti da solo
 // cliccando a caso tra le cose cliccabili (pesando i tasti, mai «Esci»), e fotografa: a-come, b-prepara, c-inizio, d-meta, e-fine.
 // Uso: node giro.js --porta 8982 --dove D:/SG-computer-prove/giro2/prima --mis 1366x768,1920x1080 [--giochi tris,scopa] [--passi 70] [--veloce 2] [--seme 7]
+//   [--quando ".sb-strumenti"]: in più le foto g-quando quando quella cosa si vede sul telefono di chi gioca (es. chi disegna in Disegna e Indovina)
+//   [--css file.css]: regole in prova solo sul computer (dentro la media del computer), senza toccare il gioco
 const path = require("path"), fs = require("fs");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
 const arg = {}; for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith("--")) { const v = process.argv[i + 1]; arg[process.argv[i].slice(2)] = (v === undefined || v.startsWith("--")) ? "1" : v; }
@@ -143,6 +145,7 @@ const AIUTI = function () {
           await foto("c-inizio");
           const visti = {}; let prima = "", fermo = 0, fatta = false, metaFatta = false, passi = 0;
           const tel = [nome].concat(amici);
+          let quandoN = 0, quandoP = 0;
           for (passi = 0; passi < PASSI; passi++) {
             for (const n of tel) {
               const st = await ev(n => { const f = document.getElementById("tel-" + n); if (!f) return null; const w = f.contentWindow; return { c: GIRO.cand(w), campo: GIRO.campo(w), imp: GIRO.impronta(w), fine: GIRO.fine(w) }; }, n);
@@ -171,6 +174,10 @@ const AIUTI = function () {
             }
             if (fatta) break;
                         await dorme(450);
+            if (arg.quando && quandoN < 2) {   // --quando SEL: una foto (e una seconda 6 passi dopo) quando SEL si vede sul telefono di chi gioca
+              const vede = await ev((o) => { const f = document.getElementById("tel-" + o.n); const e = f && f.contentWindow.document.querySelector(o.s); return !!(e && e.offsetParent); }, { n: nome, s: arg.quando });
+              if (vede && (quandoN === 0 || passi >= quandoP + 6)) { await foto("g-quando" + (quandoN || "")); quandoN++; quandoP = passi; }
+            }
             if (!metaFatta && passi >= Math.floor(PASSI * 0.35)) { await foto("d-meta"); metaFatta = true; }
           }
           if (!metaFatta) await foto("d-meta");
