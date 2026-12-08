@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 555,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la Mini Asta e Parole in Codice larghe",
+    descrizione: [
+      "⚽ Mini Asta: sul computer le rose di tutti si vedono insieme, una accanto all'altra, anche in tanti, senza cambiare pagina, e il maxischermo e i tasti stanno al centro, con lo stadio intorno.",
+      "🕵️ Parole in Codice: il tabellone è largo come lo schermo, con le carte di traverso come quelle vere e le parole grandi.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 554,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, le carte usano tutto lo schermo",

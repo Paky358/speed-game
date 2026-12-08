@@ -269,6 +269,13 @@
     } catch (e) { if (window.console) console.warn("trofei Mini Asta", e); }
   }
 
+  // 🖥️ LO STADIO LARGO SUL COMPUTER (8 dic 2026, «💻 Tutti i giochi belli sul computer»): sul computer lo stadio della Mini Asta tiene
+  // maxischermo e squadre in una fascia larga quanto la colonna larga (--col-largo; lo stadio dietro resta a tutto schermo) e le rose
+  // di tutti si vedono insieme, affiancate (fino a 4 per fila, 6 da 9 in su: niente pagine). Sul telefono niente.
+  // false = com'era; per le foto e le prove window.__pcLargo = true prima del gioco
+  var PC_LARGO = true;
+  function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
+  function pcLargo() { return pcLargoAcceso() && !!(window.SG && SG.computer && SG.computer()); }
   // --- Aspetto specifico del gioco ---
   var stile = document.createElement("style");
   stile.textContent = [
@@ -1454,7 +1461,9 @@
     // se non ci sta (telefono basso, tanti giocatori) tutto si stringe un poco: mai niente sopra un'altra cosa, mai si scorre (adattaBanco)
     ".schermata.sa-sala.ab.s1{--ab-em:clamp(52px,calc(var(--alt,100dvh)*.13),116px);}.schermata.sa-sala.ab.s1 .ab-pannello{padding:12px 12px 10px;gap:8px;}.schermata.sa-sala.ab.s1 .sa-carta-in .nm{font-size:1.2rem;}",
     ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
-    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}"
+    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}",
+    // 🖥️ lo stadio largo del computer (vedi PC_LARGO): il contenuto in una fascia larga quanto la colonna larga, lo stadio dietro a tutto schermo
+    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio{padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}}" : "",
   ].join("");
   document.head.appendChild(stile);
 
@@ -3493,7 +3502,7 @@
   var PER_PAGINA = 4;
   function griglia(el, S, persone) {
     var n = persone.length;
-    S.pagine = Math.ceil(n / PER_PAGINA); S.pagina = 0; S.sq = {};
+    S.perPag = PER_PAGINA; S.pagine = Math.ceil(n / S.perPag); S.pagina = 0; S.sq = {}; S.tutte = false;
     S.carte = el("div", { class: "st-gr-carte" + (n === 1 ? " uno" : n <= 2 ? " due" : "") }, persone.map(function (p) {
       var palN = el("span"), nota = el("small"), slot = postiCampo(el), campo = el("div", { class: "st-sq-campo" }, slot.map(function (s) { return s.nodo; }));
       var nodo = el("div", { class: "st-sq" }, [
@@ -3508,18 +3517,32 @@
       el("button", { class: "st-freccia", text: "‹", "aria-label": "Le squadre prima", onclick: function () { giraPagina(S, -1); } }), S.pagN,
       el("button", { class: "st-freccia", text: "›", "aria-label": "Le squadre dopo", onclick: function () { giraPagina(S, 1); } }) ]);
     if (S.pagine < 2) S.grTesta.style.display = "none";
+    formaGriglia(S, persone);   // 🖥️ (sul computer largo: tutte insieme)
     if (window.ResizeObserver) { try { var ro = new ResizeObserver(function () { misuraGriglia(S); }); ro.observe(S.carte); for (var k in S.sq) ro.observe(S.sq[k].campo); } catch (e) {} }   // (anche i campetti: si stringono quando arriva la faccina nella testa)
     mostraPagina(S, 0, persone);
     return el("div", { class: "st-griglia" }, [ S.grTesta, S.carte ]);
   }
+  // 🖥️ (8 dic 2026) sul computer largo tutte le squadre insieme, affiancate: fino a 4 per fila, 6 da 9 in su (vedi PC_LARGO); se la
+  // finestra cambia misura (da stretta a larga o al contrario) si torna a 4 per pagina con le frecce. Restituisce true se ha cambiato
+  function formaGriglia(S, persone) {
+    var n = persone.length, tutte = pcLargo() && n > 2;
+    if (tutte === S.tutte) return false;
+    S.tutte = tutte; S.perPag = tutte ? n : PER_PAGINA; S.pagine = Math.ceil(n / S.perPag);
+    var cols = n <= 4 ? n : n <= 8 ? 4 : 6;
+    S.carte.style.gridTemplateColumns = tutte ? "repeat(" + cols + ",minmax(0,1fr))" : "";
+    S.carte.style.gridTemplateRows = tutte ? "repeat(" + Math.ceil(n / cols) + ",minmax(0,1fr))" : "";
+    S.grTesta.style.display = S.pagine < 2 ? "none" : "";
+    mostraPagina(S, tutte ? 0 : Math.min(S.pagina || 0, S.pagine - 1), persone);
+    return true;
+  }
   function disponiGriglia(S, soloNuovi) {   // i posti di ogni campetto che si vede, sul campetto misurato (soloNuovi: cambiando pagina solo quelli mai sistemati: gli altri hanno ancora i loro posti)
     for (var k in S.sq) { var q = S.sq[k]; if (q.nodo.style.display !== "none" && !(soloNuovi && q.disposto)) { q.disposto = true; disponiCampo(q.campo, q.slot.map(function (s) { return s.nodo; })); } }
   }
-  function paginaDi(persone, id) { for (var i = 0; i < persone.length; i++) if (persone[i].id === id) return Math.floor(i / PER_PAGINA); return -1; }
+  function paginaDi(persone, id) { for (var i = 0; i < persone.length; i++) if (persone[i].id === id) return Math.floor(i / ((STADIO && STADIO.perPag) || PER_PAGINA)); return -1; }
   function mostraPagina(S, pg, persone) {
     S.pagina = pg;
-    persone.forEach(function (p, i) { var q = S.sq[p.id]; if (!q) return; var su = Math.floor(i / PER_PAGINA) === pg; if ((q.nodo.style.display !== "none") !== su) q.nodo.style.display = su ? "" : "none"; });
-    var da = pg * PER_PAGINA + 1, a = Math.min(persone.length, da + PER_PAGINA - 1);
+    persone.forEach(function (p, i) { var q = S.sq[p.id]; if (!q) return; var su = Math.floor(i / (S.perPag || PER_PAGINA)) === pg; if ((q.nodo.style.display !== "none") !== su) q.nodo.style.display = su ? "" : "none"; });
+    var da = pg * (S.perPag || PER_PAGINA) + 1, a = Math.min(persone.length, da + (S.perPag || PER_PAGINA) - 1);
     S.pagN.textContent = "Squadre " + (da === a ? da : da + "–" + a) + " di " + persone.length;
     if (S.carte && document.body.contains(S.carte)) disponiGriglia(S, true);
   }
@@ -3532,6 +3555,7 @@
   // le maglie crescono coi campetti; il disegno del campo si rifà con le loro proporzioni (cerchi tondi)
   function misuraGriglia(S) {
     if (!S || !S.carte || !document.body.contains(S.carte)) return;
+    if (S.ultimiDati && S.ultimiDati.persone && formaGriglia(S, S.ultimiDati.persone)) { S.rap = null; }   // 🖥️ (la finestra è cambiata: le squadre si ridispongono e i campetti si rimisurano)
     var c = null; for (var id in S.sq) if (S.sq[id].nodo.style.display !== "none") { c = S.sq[id].campo; break; }
     var w = c ? c.clientWidth : 0, h = c ? c.clientHeight : 0; if (!w || !h) return;
     var mg = 2 * Math.round(Math.max(22, Math.min(w * 0.23, h * 0.19, 84)) / 2);
