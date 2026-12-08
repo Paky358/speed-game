@@ -9,13 +9,52 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 560,
+    v: 564,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, la Linea del tempo con lo sfondo nuovo",
     descrizione: [
       "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
       "👀 Carte, anni e tasti si leggono bene come prima.",
       "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 563,
+    data: "8 dicembre 2026",
+    titolo: "🧩 Ruota Fortunata: il CruciRuota come in TV, senza finale",
+    descrizione: [
+      "🎡 Il CruciRuota ora è una manche vera, come nel programma: l'ultima prima del giro finale. Le lettere non escono più da sole: giri la ruota, chiami le consonanti e compri le vocali.",
+      "✍️ Per vincere la manche scrivi TUTTE le parole del cruciverba. Mentre scrivi si va una parola alla volta, anche quelle in verticale.",
+      "⏱️ Online più tempo per scrivere: il cruciverba ha da 60 secondi a 2 minuti, secondo quante caselle mancano. Per risolvere una frase hai 60 secondi, 15 in più di prima. La frase lampo, il GiraMondo e il giro finale ne hanno 35.",
+      "⚙️ Il CruciRuota si spegne dalle regole, come gli altri round speciali.",
+      "🏁 Niente più finale coi 3 tabelloni e niente busta: la partita finisce dopo l'ultima manche e vince chi ha più soldi."
+    ]
+  },
+  {
+    v: 562,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente carte e parole ripetute quando cambia chi ospita, in altri 7 giochi",
+    descrizione: [
+      "Anche in Una Vita Perfetta… Quasi, Disegna e Indovina, Parole in Codice, Una parola sola, Indovina il Paese, Il Muro e Indovina il prezzo ognuno ricorda quello che ha già visto, anche da ospite.",
+      "Chi ospita pesca prima le carte, le parole, i piatti e i prodotti che non ha visto nessuno della stanza."
+    ]
+  },
+  {
+    v: 561,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente domande ripetute quando cambia chi ospita, anche negli altri giochi",
+    descrizione: [
+      "Come nel Quiz: ognuno ricorda le domande, le carte e le parole che ha già visto, anche quando gioca da ospite, e chi ospita pesca prima quelle che non ha visto nessuno.",
+      "Vale per Tutti d'Accordo, La Balla Colossale, L'Infiltrato, Memata, Stessa Lunghezza d'Onda e La linea del tempo. In Chi di Noi? c'era già: ora valgono anche le missioni del ritratto finale."
+    ]
+  },
+  {
+    v: 560,
+    data: "8 dicembre 2026",
+    titolo: "💡 Il Quiz: il ghiaccio a passi e niente domande ripetute",
+    descrizione: [
+      "🧊 Il ghiaccio si scioglie a passi: appena arriva non si legge niente, a ogni colpo si legge un po' di più e quando manca l'ultimo colpo la risposta si legge, sfocata.",
+      "👥 Niente più domande ripetute quando cambia chi ospita: ognuno ricorda le domande che ha già visto, anche da ospite, e chi ospita le evita tutte. Vale anche per Indovina il Numero."
     ]
   },
   {

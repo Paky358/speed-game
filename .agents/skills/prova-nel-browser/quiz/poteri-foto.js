@@ -405,6 +405,61 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         }
         await rispondono(h.g);
       }
+    } else if (GIRO === "passi") {   // ❄️ (8 dic 2026, il proprietario: «appena messo… illeggibile… con un colpo qualcosina… manca l'ultimo colpo…
+      //   sfocata ma leggibile») il ghiaccio su Luca a ogni colpo, a 360x780 e 360x640: appena messo, 1, 2, 3 colpi sulla 1ª risposta, la scala
+      //   (1ª a 3 colpi, 2ª a 2, 3ª a 1, 4ª appena messa), rotto. Con --misura il computer rallentato ×4 e i fotogrammi dopo ogni colpo.
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 8000, poteriTutti: 300, fermo: 60000, scende: 20000 });
+      await ev(async (TFM) => { const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM); const r = await X.stanza(["Luca"], 3); window.__C = r.C; await X.comincia(r.C, r.P); }, TFM);
+      // le domande (per testo; --forza "a|b"): la 2ª, col ghiaccio, ha risposte lunghe
+      await ev(f => { window.finestra("Paky").__quizForza = f.split("|"); }, arg.forza || "Da quale animale si ricava la seta|Thierry Herm");
+      let h = await HH();
+      const idP = h.players.find(p => p.nome === "IL PAPPONE").id, idL = h.players.find(p => p.nome === "Luca").id;
+      const vota = () => ev(() => ["Paky", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      await vota();
+      h = await finoA(h => h.passo === "domanda", 20000, "domanda 1");
+      await ev(async g => { const P = window.finestra("Paky"); await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; ["Paky", "Luca"].forEach(n => window.PROVE_quiz.rispondi(window.finestra(n), g)); return Object.keys(h.risp).length >= 2; }, 25000); }, h.g);
+      h = await finoA(h => h.passo === "poteri", 30000, "schermata dei poteri");
+      await ev(([idP, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: "ghiaccio", da: idP, a: idL }); }, [idP, idL]);
+      await ev(async () => { await window.aspetta(() => { ["Paky", "Luca"].forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 10000); });
+      h = await finoA(h => h.passo === "domanda", 15000, "domanda col ghiaccio");
+      await nella(h, 1200);
+      await metti("Luca", 360, 780);
+      const cdp = arg.misura ? await ctx.newCDPSession(page) : null;
+      // un colpo sulla lastra della risposta k (dall'alto)
+      const tocca = k => ev(k => { const L = window.finestra("Luca"), b = [].slice.call(L.document.querySelectorAll(".quiz-r")).sort((a, c) => a.getBoundingClientRect().top - c.getBoundingClientRect().top)[k];
+        const g = b && b.querySelector(".quiz-ghiaccio:not(.rotto)"); if (!g) return "niente lastra"; const r = g.getBoundingClientRect();
+        g.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, clientX: r.left + r.width * 0.3, clientY: r.top + r.height / 2, pointerId: 1, isPrimary: true })); return ""; }, k);
+      const stato = () => ev(() => { const L = window.finestra("Luca"); return [].slice.call(L.document.querySelectorAll(".quiz-r")).sort((a, c) => a.getBoundingClientRect().top - c.getBoundingClientRect().top)
+        .map(b => { const g = b.querySelector(".quiz-ghiaccio:not(.rotto)"), v = g && g.querySelector(".quiz-gvel"), m = /blur\(([\d.]+)px\)/.exec(L.getComputedStyle(b.querySelector(".tx")).filter);
+          return g ? ((g.querySelector(".quiz-gb b") || {}).textContent || "?") + " (sfocata " + (m ? m[1] : 0) + "px" + (v ? ", velo " + (+L.getComputedStyle(v).opacity).toFixed(2) : "") + ")" : "aperta"; }).join(" · "); });
+      // i fotogrammi del telefono di Luca per ms dopo un colpo (rallentato ×4 con --misura)
+      const fotogrammi = ms => ev(ms => new Promise(res => { const L = window.finestra("Luca"), t = []; let t0 = L.performance.now(); const f = x => { t.push(x); if (x - t0 < ms) L.requestAnimationFrame(f); else res(t); }; L.requestAnimationFrame(f); }), ms);
+      const colpo = async (k, nome) => {
+        if (cdp) await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+        const pf = cdp ? fotogrammi(1200) : null; await tocca(k);
+        if (pf) { const t = await pf; await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 }); const d = []; for (let i = 1; i < t.length; i++) d.push(t[i] - t[i - 1]); d.sort((a, b) => b - a);
+          scriviD("⏱️ " + nome + " (×4): " + t.length + " fotogrammi in 1,2 s, il più lungo " + d[0].toFixed(0) + " ms, sopra 50 ms: " + d.filter(x => x > 50).length); }
+        else await dorme(420);
+      };
+      if (arg.misura === "12") {   // ⏱️ 12 colpi (3 per risposta, mai il 4°) col computer rallentato ×4: il fotogramma più lungo e quelli sopra 50 ms, colpo per colpo
+        if (arg.fermasfoca) await ev(() => { const L = window.finestra("Luca"), st = L.document.createElement("style"); st.textContent = ".quiz-r.gelo .tx{filter:blur(2.6px)!important}"; L.document.head.appendChild(st); });
+        const lun = [], sopra = [];
+        for (let i = 0; i < 12; i++) {
+          await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 }); const pf = fotogrammi(1200); await tocca(i % 4); const t = await pf;
+          await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 }); const d = []; for (let j = 1; j < t.length; j++) d.push(t[j] - t[j - 1]); d.sort((a, b) => b - a);
+          lun.push(Math.round(d[0])); sopra.push(d.filter(x => x > 50).length); await dorme(300);
+        }
+        const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+        scriviD("⏱️ 12 colpi ×4" + (arg.fermasfoca ? " (sfocatura ferma)" : "") + ": più lungo " + lun.join(" ") + " · mediana " + med(lun) + " ms · sopra 50 ms in tutto " + sopra.reduce((a, b) => a + b, 0) + " · " + await stato());
+        return;
+      }
+      scriviD("🧊 appena messo: " + await stato()); await due("Luca", "0-appena-messo");
+      await colpo(0, "1 colpo"); scriviD("🧊 un colpo sulla 1ª: " + await stato()); await due("Luca", "1-un-colpo");
+      await colpo(0, "2 colpi"); scriviD("🧊 due colpi: " + await stato()); await due("Luca", "2-due-colpi");
+      await colpo(0, "3 colpi"); scriviD("🧊 manca l'ultimo: " + await stato()); await due("Luca", "3-manca-l-ultimo");
+      await tocca(1); await dorme(150); await tocca(1); await dorme(150); await tocca(2); await dorme(450);
+      scriviD("🧊 la scala: " + await stato()); await due("Luca", "4-scala");
+      await colpo(0, "rotto"); await dorme(500); scriviD("🧊 rotto: " + await stato()); await due("Luca", "5-rotto");
     } else if (GIRO === "immagini") {
       await ev(async () => {
         const w = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" }, prima: x => { x.__QUIZ_TEMPI = window.__TF; x.__QUIZ_GIRI = 2; } });

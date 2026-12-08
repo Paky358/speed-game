@@ -31,6 +31,15 @@
   var DURATE = { corta: 6, normale: 10, lunga: 15 };   // quante domande più o meno
   var PESO = 0.3;                // quanto si somigliano di solito le risposte (per il traguardo: punti medi = 1 + (n − 1) × PESO)
   var CHIAVE_USCITE = "sg-pecoranera-uscite";
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  var VISTE_AMICI = 600, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function uscite() { var u = leggi(CHIAVE_USCITE); return Array.isArray(u) ? u : []; }
+  function vistePerJoin() { return uscite().slice(-VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaVista(d) { if (typeof d !== "string" || !d || d === ULTIMA_VISTA) return; ULTIMA_VISTA = d; var u = uscite(); if (u.indexOf(d) >= 0) return; u.push(d); scrivi(CHIAVE_USCITE, u.slice(-3000)); }
 
   function fmtN(n) { var s = String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
@@ -175,8 +184,9 @@
     if (PROVA.domande && PROVA.domande.length) return PROVA.domande[giaQui.length % PROVA.domande.length];
     var tutte = window.SG_PN_DOMANDE || [["Una bibita estiva", "cibo"]];
     var uscite = leggi(CHIAVE_USCITE); if (!Array.isArray(uscite)) uscite = [];
-    var liberi = [];
-    tutte.forEach(function (d, i) { if (uscite.indexOf(d[0]) < 0 && giaQui.indexOf(d[0]) < 0) liberi.push(i); });
+    var liberi = [], soloAmici = [];   // (prima quelle che non ha visto nessuno, poi quelle viste solo dagli amici)
+    tutte.forEach(function (d, i) { if (uscite.indexOf(d[0]) < 0 && giaQui.indexOf(d[0]) < 0) (AMICI[impronta(d[0])] ? soloAmici : liberi).push(i); });
+    if (!liberi.length) liberi = soloAmici;
     if (!liberi.length) {   // finite: si ricomincia (tranne quelle di questa partita)
       uscite = [];
       tutte.forEach(function (d, i) { if (giaQui.indexOf(d[0]) < 0) liberi.push(i); });
@@ -270,6 +280,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (!p && !t.puoSedersi(id, nome)) {
             if (!H.guarda.some(function (x) { return x.id === id; })) H.guarda.push({ id: id, nome: nome });
@@ -508,11 +519,11 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
-          if (m.t === "vm") { S.vm = m.vm; disegna(t, m.vm, cb); }
+          if (m.t === "vm") { S.vm = m.vm; if (m.vm && m.vm.fase === "gioco") segnaVista(m.vm.dom); disegna(t, m.vm, cb); }
           else if (m.t === "tua") { if (!cb.mia || cb.mia.k !== m.k) { cb.mia = { k: m.k, testo: m.testo }; if (S.vm) disegna(t, S.vm, cb); } }
         },
         onChiuso: function (perche) { errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },

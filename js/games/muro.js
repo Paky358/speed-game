@@ -113,6 +113,17 @@
   function segnaUscita(id) {
     try { var v = leggiUscite().filter(function (x) { return x !== id; }); v.push(id); if (v.length > 900) v = v.slice(v.length - 900); localStorage.setItem(USCITE, JSON.stringify(v)); } catch (e) {}
   }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Qui gli id sono già corti («argomento:impronta»): l'ospite segna la domanda quando si svela (la vedono tutti).
+  var VISTE_AMICI = 600, AMICI = {}, ULTIMA_VISTA = null;
+  function vistePerJoin() { return leggiUscite().slice(-VISTE_AMICI); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (id) { if (typeof id === "string" && id.length <= 40) AMICI[id] = 1; }); }
+  function segnaVista(vm) {
+    if (!vm || vm.fase !== "gioco" || !vm.arg || !vm.riv || typeof vm.riv.testo !== "string") return;
+    var id = idDom(vm.arg, vm.riv.testo); if (id === ULTIMA_VISTA) return; ULTIMA_VISTA = id; segnaUscita(id);
+  }
   // n domande dagli argomenti accesi: prima quelle mai uscite (poi le uscite da più tempo); mai lo stesso argomento due volte
   // di fila se si può. Ognuna con l'ordine delle risposte mescolato (ord[i] = la risposta del file al posto i; 0 = la giusta)
   function scegliDomande(args, n, gia) {
@@ -122,7 +133,8 @@
     var D = window.SG_MURO_DOM || {};
     args.forEach(function (a) {
       var l = mischia((D[a] || []).map(function (e) { return idDom(a, e[1]); }).filter(function (id) { return X[id] && !usate[id]; }));
-      l.sort(function (x, y) { return (pos[x] == null ? -1 : pos[x]) - (pos[y] == null ? -1 : pos[y]); });   // (sort stabile: tra le mai uscite resta il caso)
+      // (sort stabile: tra le mai uscite resta il caso; 👥 quelle viste solo dagli amici dopo quelle che non ha visto nessuno)
+      l.sort(function (x, y) { return (pos[x] == null ? (AMICI[x] ? -0.5 : -1) : pos[x]) - (pos[y] == null ? (AMICI[y] ? -0.5 : -1) : pos[y]); });
       pool[a] = l;
     });
     var out = [], prima = null;
@@ -252,6 +264,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           // nella Sala, se siamo più dei posti, l'host ha scelto chi gioca ("Chi gioca?"): gli altri entrano e guardano.
           // (nella foto c'è anche il loro id: così il collegamento sa che sono dentro e smette di ripetere il "join")
@@ -698,11 +711,11 @@
       attesa();
       S.rete = SGNet.entra(codice, {
         // il "join" lo ripete il collegamento finché il mio id non compare nella foto dell'host
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;          // era per un altro telefono
-          if (m.t === "vm") { S.vm = m.vm; disegna(t, m.vm, cb); }
+          if (m.t === "vm") { S.vm = m.vm; segnaVista(m.vm); disegna(t, m.vm, cb); }
           else if (m.t === "dom" || m.t === "opz" || m.t === "tue" || m.t === "omini") riceviPriv(m);
         },
         // la stanza è chiusa: { voluto: true } = l'host l'ha chiusa apposta; { sparito: true } = l'host non è tornato

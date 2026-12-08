@@ -128,20 +128,37 @@
   }
   function leggiMem() { try { var m = JSON.parse(localStorage.getItem(MEM) || "{}"); return { v: m.v || [], g: m.g || [] }; } catch (e) { return { v: [], g: [] }; } }
   function quanteGruppo(n) { return n >= 10 ? 3 : n >= 7 ? 2 : 1; }
+  // 👥 LE DOMANDE GIÀ VISTE DA TUTTI (8 dic 2026, il proprietario sul Quiz: dopo una partita ospitata da lui, in quella ospitata dalla sua
+  //   fidanzata «sono riapparse alcune delle stesse domande»; qui era uguale). Nessun ordine fisso: la memoria stava solo sul telefono di chi
+  //   ospita. Ora ognuno segna le domande che vede (segnaVista, anche da ospite e da chi guarda) e quando entra manda le sue ultime
+  //   VISTE_AMICI a chi tiene la partita, che le evita (scegliDomande, unaVera: prima le mai viste da nessuno, poi quelle viste solo dagli
+  //   amici, poi le sue uscite da più tempo), come la Ruota.
+  var VISTE_AMICI = 600;
+  function vistePerJoin() { var m = leggiMem(); return { v: m.v.slice(-VISTE_AMICI), g: m.g.slice(-VISTE_AMICI) }; }
+  function amiciDa(H) { var a = H && H.visteAmici || {}; return { v: a.v || {}, g: a.g || {} }; }
+  var ULTIMA_VISTA = null;
+  function segnaVista(vm) {
+    var q = vm && vm.q; if (!q || !q.id || vm.loc) return;
+    var k = q.k + "|" + q.id; if (k === ULTIMA_VISTA) return; ULTIMA_VISTA = k;
+    var mem = leggiMem(), l = q.k === "g" ? "g" : "v", tot = (q.k === "g" ? gruppo() : vere()).length, resta = q.k === "g" ? 12 : 25;
+    mem[l] = mem[l].filter(function (id) { return id !== q.id; }).concat(q.id).slice(-Math.max(0, tot - resta));   // (come segna: ne restano sempre «resta» mai uscite)
+    try { localStorage.setItem(MEM, JSON.stringify(mem)); } catch (e) {}
+  }
   // sceglie le domande della partita: prima quelle mai uscite su questo telefono (mescolate, mai due della stessa categoria di fila),
   // poi le uscite da più tempo. Le domande sul gruppo stanno in mezzo, mai l'ultima (che vale doppio)
-  function scegliDomande(n, conGruppo) {
-    var V = vere(), G = gruppo(), mem = leggiMem();
+  function scegliDomande(n, conGruppo, amici) {
+    var V = vere(), G = gruppo(), mem = leggiMem(); amici = amici || { v: {}, g: {} };
     if (window.__stimaForza) return window.__stimaForza.map(function (d) {   // (solo le prove e le foto: le domande scelte, per testo)
       var g = /^Che percentuale/.test(d), l = g ? G : V;
       for (var i = 0; i < l.length; i++) if (l[i].d.indexOf(d) === 0) return { k: g ? "g" : "v", id: l[i].id };
       return null;
     }).filter(Boolean);
     var ng = conGruppo && G.length ? Math.min(quanteGruppo(n), G.length) : 0, nv = n - ng;
-    function pesca(lista, usate, quante, varia) {
-      var nuove = mischia(lista.filter(function (d) { return usate.indexOf(d.id) < 0; }));
+    function pesca(lista, usate, quante, varia, viste) {
+      var nuove = mischia(lista.filter(function (d) { return usate.indexOf(d.id) < 0 && !viste[d.id]; }));
+      var soloAmici = mischia(lista.filter(function (d) { return usate.indexOf(d.id) < 0 && viste[d.id]; }));   // 👥 viste solo dagli amici
       var vecchie = usate.map(function (id) { for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return null; }).filter(Boolean);
-      var tutte = nuove.concat(vecchie), out = [];
+      var tutte = nuove.concat(soloAmici, vecchie), out = [];
       while (out.length < quante && tutte.length) {
         var i = 0;
         if (varia && out.length) { i = -1; for (var k = 0; k < tutte.length; k++) if (tutte[k].c !== out[out.length - 1].c) { i = k; break; } if (i < 0) i = 0; }
@@ -149,7 +166,7 @@
       }
       return out;
     }
-    var vv = pesca(V, mem.v, nv, true), gg = pesca(G, mem.g, ng, true), pos = [];
+    var vv = pesca(V, mem.v, nv, true, amici.v), gg = pesca(G, mem.g, ng, true, amici.g), pos = [];
     for (var j = 0; j < ng; j++) pos.push(Math.floor((j + 1) * (n - 1) / (ng + 1)));
     var lista = [], iv = 0, ig = 0;
     for (var i = 0; i < n; i++) {
@@ -220,11 +237,12 @@
       stime: {}, fattiS: [], fiche: {}, fattiF: [], linea: null, esito: null, rivT: 0, mano: null, presa: null,
       players: LOC ? (t.giocatori || []).map(function (n, i) { return { id: "l" + i, nome: n, col: COLORI[i % COLORI.length], punti: 0 }; })
         : [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), col: colDi(t.mioOmino(nomeHost), 0), punti: 0 }],
-      guarda: [], prossimi: [] };
+      guarda: [], prossimi: [], visteAmici: { v: {}, g: {} } };
     var R = LOC ? null : t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), respiroMs = 0, attesi = [];
     if (riprendo) {
       H = R.stato;
       H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
+      H.visteAmici = amiciDa(R.soloQui && R.soloQui.visteAmici ? R.soloQui : null);   // 👥 (il vice: solo le sue; gli amici che rientrano le rimandano)
       H.players.forEach(function (p) {
         if (p.id !== IO && !p.via && p.id !== (R.daRiserva && R.vecchioHost)) attesi.push(p.id);
         p.forse = false; p.via = p.id !== IO; if (p.id === IO) p.omino = t.mioOmino(p.nome);
@@ -244,7 +262,8 @@
     // una domanda vera che non c'è già nella partita (prima quelle mai uscite su questo telefono), segnata come uscita
     function unaVera() {
       var gia = H.lista.map(function (x) { return x && x.k === "v" ? x.id : null; }), mem = leggiMem();
-      var V = vere().filter(function (d) { return gia.indexOf(d.id) < 0; }), nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0; });
+      var am = amiciDa(H).v, V = vere().filter(function (d) { return gia.indexOf(d.id) < 0; }), nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0 && !am[d.id]; });
+      if (!nuove.length) nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0; });   // (👥 poi quelle viste solo dagli amici)
       var l = nuove.length ? nuove : V, d = l[Math.floor(Math.random() * l.length)];
       if (!d) return null;
       mem.v = mem.v.filter(function (id) { return id !== d.id; }).concat(d.id);
@@ -279,6 +298,9 @@
         if (!m || !m.t) return;
         if (m.t === "join") {
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
+          if (m.viste && typeof m.viste === "object") ["v", "g"].forEach(function (l) {   // 👥 le domande che ha già visto
+            if (Array.isArray(m.viste[l])) m.viste[l].slice(-VISTE_AMICI).forEach(function (x) { if (typeof x === "string" && x.length <= 12) H.visteAmici[l][x] = 1; });
+          });
           if (!p && !t.puoSedersi(id, nome)) {
             if (!H.guarda.some(function (x) { return x.id === id; })) H.guarda.push({ id: id, nome: nome });
             bd(); return;
@@ -324,9 +346,9 @@
       if (LOC) return;
       if (H.fase === "lobby") return t.ricorda(null);
       var s = {};
-      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi") s[k] = H[k]; });
+      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi" && k !== "visteAmici") s[k] = H[k]; });
       s.players = H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, col: p.col, via: !!p.via }; });
-      t.ricorda(s);
+      t.ricorda(s, { visteAmici: H.visteAmici });   // (👥 solo qui: la copia per il vice resta leggera)
     }
     function bd() { var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); }
 
@@ -359,7 +381,7 @@
       H.stat = {}; H.statFine = null; H.pid = (H.codice || "loc") + "|" + H.partita + "|" + Date.now();
       if (+window.__stimaDomande) H.n = +window.__stimaDomande;   // (solo le prove: quante domande)
       H.players.forEach(function (p) { p.punti = 0; });
-      H.lista = scegliDomande(H.n, H.gruppo && presenti().length >= MIN_GRUPPO); H.n = H.lista.length;
+      H.lista = scegliDomande(H.n, H.gruppo && presenti().length >= MIN_GRUPPO, amiciDa(H)); H.n = H.lista.length;
       iniziaDomanda();
     }
     function iniziaDomanda() {
@@ -519,7 +541,7 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },   // (👥 le domande che ho già visto)
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
@@ -543,6 +565,7 @@
   // =========================================================
   var UI = null, FIN = null, PASSA_K = null;
   function disegna(t, vm, cb) {
+    segnaVista(vm);   // 👥 la domanda che vedo: la ricordo anche da ospite e da chi guarda
     if (vm.fase === "lobby") { UI = FIN = null; return lobby(t, vm, cb); }
     if (vm.fase === "fine") {
       if (UI) UI.morto = true; UI = null;

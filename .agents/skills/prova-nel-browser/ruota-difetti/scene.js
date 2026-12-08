@@ -22,10 +22,11 @@
   function Pdi(h) { return h.__RUOTA && h.__RUOTA.ultima; }
   async function foto(nome, cosa) { if (W.__foto && nome) { try { await W.__foto(nome, cosa); } catch (e) {} } }
   // scrive la soluzione con la tastiera del gioco (le lettere coperte, nell'ordine), poi «✓ Risolvi»
+  function ordineCaselle(w, tab) { var R = w.__RUOTA, o = R && R.ordineBuchi ? R.ordineBuchi(tab) : null, b = []; for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") b.push(i); return o ? o.map(function (k) { return b[k]; }) : b; }   // (8 dic 2026: le caselle coperte nell'ordine del cursore: nel cruciverba parola per parola)
   async function scrivi(w, frase, tab, quante) {
-    var n = 0;
-    for (var i = 0; i < tab.length; i++) {
-      if (tab.charAt(i) !== "_") continue;
+    var n = 0, cc = ordineCaselle(w, tab);
+    for (var k = 0; k < cc.length; k++) {
+      var i = cc[k];
       if (quante != null && n >= quante) return true;
       var b = lettera(w, base(frase.charAt(i)));
       if (!b) return false;
