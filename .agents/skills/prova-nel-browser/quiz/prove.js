@@ -54,7 +54,8 @@
   function scena(w) { return w && w.document.querySelector(".quiz-scena"); }
   function errori() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" / ")); }
   function vis(w, sel) { var x = w && w.document.querySelector(sel); return x && x.offsetParent ? x : null; }
-  function prima(giri) { return function (w) { w.__QUIZ_TEMPI = TEMPI; w.__QUIZ_GIRI = giri; }; }
+  function prima(giri, sm) { return function (w) { w.__QUIZ_TEMPI = TEMPI; w.__QUIZ_GIRI = giri; w.__QUIZ_SMISTA = sm == null ? false : sm; }; }   // (🔀 lo Smistamento: spento nelle prove di prima, quiz/smista.js lo accende)
+  X.prima = prima;
   function tiene(C) { return F(nomeDi(C, vm(C).tiene)); }
   function H(C) { var w = tiene(C); return w && w.__quizH ? w.__quizH() : null; }
   // ⭐ (6 dic 2026) ogni domanda vale 400, 500 o 600 (facile, media, difficile) e il tempo cresce col valore, come tDom nel gioco
@@ -68,11 +69,11 @@
   function okVista(w, re) { var c = chipDi(w, re), o = c && c.querySelector(".ok"); return !!(o && o.offsetParent); }
   X.TEMPI = TEMPI;
 
-  X.stanza = async function (amici, giri) {
-    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima(giri) });
+  X.stanza = async function (amici, giri, sm) {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE, prima: prima(giri, sm) });
     var C = await W.apriStanza(P, NOME);
     for (var i = 0; i < amici.length; i++) {
-      await W.apriTel(amici[i], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * ((i + 1) % 6), prima: prima(giri) });
+      await W.apriTel(amici[i], { hash: "gioco=" + ID + "&stanza=" + C, x: 185 * ((i + 1) % 6), prima: prima(giri, sm) });
       var n = amici[i];
       if (!await W.aspetta(function () { return !!chi(C, n); }, 8000)) no(n + " non entra in saletta");
     }
@@ -203,6 +204,7 @@
         else (v.players || []).forEach(function (p) { var n = p.nome === "IL PAPPONE" ? "Paky" : p.nome; if (!p.via) X.vota(F(n), 0); });
       }
       if (v.passo === "argomento" && opz.argomento && !controllati["a" + v.giro]) { controllati["a" + v.giro] = 1; await opz.argomento(v); }
+      if (opz.altro) await opz.altro(v);   // (🔀 per lo Smistamento: quiz/smista.js)
       if (v.passo === "poteri") {   // ⚡ prima il compito della prova, poi «Non tiro» per chi deve ancora decidere
         if (opz.poteri && !controllati["p" + v.nq]) { controllati["p" + v.nq] = 1; await opz.poteri(v); }
         else (v.players || []).forEach(function (p) { if (!p.via && (v.scelgono || []).indexOf(p.id) >= 0) X.nonTiro(F(p.nome === "IL PAPPONE" ? "Paky" : p.nome)); });

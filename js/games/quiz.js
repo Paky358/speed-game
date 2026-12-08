@@ -53,6 +53,7 @@
     grazia: 1200, ris: 3500, ris3: 3500, fumo: 2000,   // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
     rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800,   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
     poteri: 8000, poteriTutti: 1200,
+    smIntro: 7000, smRis: 9000, smSec: 0,   // 🔀 lo stacco della sfida a sorpresa (col 3-2-1) e i suoi risultati; smSec: quanto dura (0 = i secondi del tema; le prove la accorciano)
     scrivi: 0 };   // ✍️ ogni quanto esce una lettera della domanda (0 = SCRIVI_MS; le prove la accorciano)   // ⚡ la schermata dei poteri (8 s; quando hanno deciso tutti, ancora 1,2 s per vedere l'ultimo tiro)
   function tempi() { var o = {}, x = window.__QUIZ_TEMPI || {}; Object.keys(T_BASE).forEach(function (k) { o[k] = x[k] != null ? +x[k] : T_BASE[k]; }); if (!(o.scrivi > 0)) o.scrivi = SCRIVI_MS; return o; }
   // 📐 LA REGOLA DEI MALUS (5 dic 2026 sera, il proprietario: «solo i rettangoli… devono avere il ghiaccio… le bombe devono girare solo
@@ -121,6 +122,30 @@
   function segnaVista(vm) { var k = vm && vm.dom && vm.dom.k; if (k && k !== ULTIMA_VISTA && (vm.passo === "domanda" || vm.passo === "risultato")) { ULTIMA_VISTA = k; memSegna(k); } }
 
   // =========================================================
+  //  🔀 LO SMISTAMENTO (8 dic 2026, il proprietario tramite il Cervello, come in «Sapere è Potere»): la sfida a sorpresa a metà partita.
+  //  Una parola alla volta al centro, le due categorie ai lati, la si butta col dito (swipe vero) dalla sua parte: giusta +100, sbagliata
+  //  −100, niente bonus per la velocità (chi è veloce fa più parole). Il TEMA è uguale per tutti e anche le 20 parole, ma ognuno le vede in
+  //  un ORDINE DIVERSO («se no uno sbircia il telefono dell'altro e vede in che direzione fa lo swipe»). I temi: data/quiz-smista.js
+  //  (SG_QUIZ_SMISTA: { id, nome, icona, em, colore, sx, dx, sec, p: [[parola, 0 = sinistra / 1 = destra, sotto]] }); a ogni sfida se ne
+  //  pescano SM_N, prima quelle che non ha visto nessuno (come le domande: ognuno ricorda le parole che ha visto e le manda nel join).
+  //  Esce SEMPRE, una volta a partita, a metà: Corta dopo la 2ª categoria, Normale dopo la 3ª, Lunga dopo la 4ª (smDopo). Lo stesso gruppo
+  //  non ha due volte di fila lo stesso tema (ognuno ricorda i suoi ultimi temi e li manda nel join). Niente poteri durante la sfida
+  //  (quelli già mandati restano in arrivo). L'ordine di ognuno e i punti li tiene chi tiene la partita (si ricordano con la partita:
+  //  chi ricarica riprende dalla sua parola, la sfida sopravvive a chi tiene la partita che ricarica e al vice).
+  // =========================================================
+  var SM_N = 20, SM_PUNTI = 100, SM_SEC = 25, SM_GRAZIA = 700;   // (SM_GRAZIA: una parola smistata all'ultimo istante arriva lo stesso)
+  var SM_MEM = "sg-quiz-smista-viste", SM_ULT = "sg-quiz-smista-temi", SM_AMICI = 800;
+  function TEMI() { return (window.SG_QUIZ_SMISTA || []).filter(function (x) { return x && x.id && Array.isArray(x.p) && x.p.length >= 8; }); }
+  function temaDi(id) { var a = TEMI(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function smChiave(tema, i) { var w = tema && tema.p[i]; return w ? hashQ(tema.id + "|" + w[0]) : ""; }
+  function smLeggi(k) { try { var a = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function smScrivi(k, a) { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
+  function smSegnaParola(h) { if (!h) return; var a = smLeggi(SM_MEM).filter(function (x) { return x !== h; }); a.push(h); smScrivi(SM_MEM, a.slice(-3000)); }
+  function smSegnaTema(id) { if (!id) return; var a = smLeggi(SM_ULT); if (a[a.length - 1] === id) return; a.push(id); smScrivi(SM_ULT, a.slice(-6)); }
+  function smPerJoin() { return { v: smLeggi(SM_MEM).slice(-SM_AMICI), u: smLeggi(SM_ULT).slice(-3) }; }
+  function smGiusto(tema, i) { var w = tema && tema.p[i]; return w && w[1] ? 1 : 0; }
+
+  // =========================================================
   //  HOST: tiene la partita vera e manda a tutti la "foto" (vm)
   // =========================================================
   function host(t) {
@@ -137,12 +162,14 @@
       guarda: [], prossimi: [],
       opz: [], voti: {}, offerte: [], usate: [], luce: null, luceFine: 0, cat: null,
       dom: null, qui: [], risp: {}, ris: null,
-      mani: {}, colpi: [], colpiOra: [], tirato: {}, colpitiCat: {}, passa: {}, ndP: 0, mani0: {} };
+      mani: {}, colpi: [], colpiOra: [], tirato: {}, colpitiCat: {}, passa: {}, ndP: 0, mani0: {},
+      sm: null, smFatto: false, smAmici: {}, smUlt: {}, sfide: imp.sfide !== false };   // (🔀 sfide: le sfide speciali, accese di partenza: chi ospita le spegne nel ⚙️)   // 🔀 lo Smistamento (smAmici: le parole viste dagli amici; smUlt: i loro ultimi temi)
     var R = prova ? null : t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), respiroMs = 0, attesi = [];
     if (riprendo) {
       H = R.stato;
       H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
-      H.visteAmici = (R.soloQui && R.soloQui.visteAmici) || H.visteAmici || {};   // 👥 (chi porta avanti la partita da vice: solo le sue; gli amici che rientrano le rimandano)
+      H.visteAmici = (R.soloQui && R.soloQui.visteAmici) || H.visteAmici || {};
+      H.smAmici = (R.soloQui && R.soloQui.smAmici) || H.smAmici || {}; if (!H.smUlt || typeof H.smUlt !== "object") H.smUlt = {};   // 🔀   // 👥 (chi porta avanti la partita da vice: solo le sue; gli amici che rientrano le rimandano)
       ["opz", "offerte", "usate", "qui", "colpi", "colpiOra"].forEach(function (k) { if (!Array.isArray(H[k])) H[k] = []; });
       ["voti", "mani", "risp", "tirato", "colpitiCat", "passa", "mani0"].forEach(function (k) { if (!H[k] || typeof H[k] !== "object") H[k] = {}; });
       // 🪞 (5 dic 2026 sera) lo Specchio non c'è più: chi l'aveva in mano (una copia di prima) ne ha un altro che non aveva, quello in arrivo sparisce
@@ -181,7 +208,7 @@
     function ferma() { if (H.to) { clearTimeout(H.to); H.to = null; } }
     function nomeDi(id) { var p = pById(id); return p ? p.nome : "?"; }
 
-    t.onRegole = function (im) { if (H.fase !== "lobby") return; H.lung = LUNGHEZZE[im.lung] ? im.lung : "normale"; H.giri = LUNGHEZZE[H.lung]; bd(); };
+    t.onRegole = function (im) { if (H.fase !== "lobby") return; H.lung = LUNGHEZZE[im.lung] ? im.lung : "normale"; H.giri = LUNGHEZZE[H.lung]; H.sfide = im.sfide !== false; bd(); };
 
     var rete = prova ? { invia: function () {}, inviaVeloce: function () {}, chiudi: function () {}, codice: null } : SGNet.ospita(ID, {
       onCodice: function (c) { H.codice = c; bd(); },
@@ -205,6 +232,7 @@
         if (H.fase === "gioco" && H.passo === "domanda") controllaTutti();   // era l'ultimo che mancava
         if (H.fase === "gioco" && H.passo === "voto") controllaVoti();
         if (H.fase === "gioco" && H.passo === "poteri") controllaPoteri();   // (era l'ultimo che doveva decidere)
+        if (H.fase === "gioco" && H.passo === "smista") smControlla();   // 🔀 (era l'ultimo che smistava)
       },
       onMsg: function (id, m) {
         if (!m || !m.t) return;
@@ -214,6 +242,10 @@
         if (m.t === "join") {
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) H.visteAmici[h] = 1; });   // 👥
+          if (m.sm && typeof m.sm === "object") {   // 🔀 le parole dello Smistamento che ha già visto e i suoi ultimi temi
+            if (Array.isArray(m.sm.v)) m.sm.v.slice(-SM_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) H.smAmici[h] = 1; });
+            if (Array.isArray(m.sm.u)) H.smUlt[id] = m.sm.u.filter(function (x) { return typeof x === "string" && x.length < 30; }).slice(-3);
+          }
           if (!p && !t.puoSedersi(id, nome)) {
             if (!H.guarda.some(function (x) { return x.id === id; })) H.guarda.push({ id: id, nome: nome });
             bd(); return;
@@ -225,6 +257,7 @@
           if (!p && H.fase === "lobby" && H.players.length < MAX)
             H.players.push({ id: id, nome: nome, omino: avatarValido(m.omino), punti: 0, giuste: 0 });
           if (p) { p.forse = false; if (p.via && H.fase !== "lobby") p.via = false; if (!p.omino) p.omino = avatarValido(m.omino); }
+          if (p && H.fase === "gioco" && H.sm && (H.passo === "smIntro" || H.passo === "smista")) smAggiungi(id, true);   // 🔀 (tornato durante la sfida: gioca col tempo che resta)
           bd();
           if (p && H.fase === "gioco") privato(id, manoMsg(id));   // chi rientra ritrova i suoi malus
           return;
@@ -285,6 +318,7 @@
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
         guarda: H.guarda,
         stat: H.fase === "fine" ? H.statFine : null, pid: H.fase === "fine" ? H.pid : null,
+        sm: smVm(),   // 🔀
         prossimi: H.prossimi.map(function (x) { return { id: x.id, nome: x.nome }; }) };
     }
     // un messaggio per un telefono solo (i malus in mano, un avviso): inviaVeloce con "to", così non resta in stanza
@@ -308,10 +342,11 @@
     function ricorda() {
       if (prova) return;   // (la prova da solo non riprende)
       if (H.fase === "lobby") return t.ricorda(null);
+      if (H.passo === "smista" && H.sm) H.sm.resta = Math.max(0, H.sm.fine - Date.now());   // 🔀 (se chi tiene la partita ricarica, la sfida riprende con questo tempo)
       var s = {};
-      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi" && k !== "visteAmici") s[k] = H[k]; });
+      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi" && k !== "visteAmici" && k !== "smAmici") s[k] = H[k]; });
       s.players = H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via }; });
-      t.ricorda(s, { visteAmici: H.visteAmici });   // (👥 le viste degli amici: solo qui, la copia per il vice resta leggera)
+      t.ricorda(s, { visteAmici: H.visteAmici, smAmici: H.smAmici });   // (👥 le viste degli amici: solo qui, la copia per il vice resta leggera)
     }
     // 📸 (6 dic 2026) ogni foto ha il suo numero (nf): l'ospite che ne ha persa una se ne accorge dalla risposta all'ora e la richiede (foto)
     function bd() { H.nf = (H.nf || 0) + 1; var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); if (prova) pianificaBot(); }
@@ -333,6 +368,7 @@
         });
       });
       else if (H.passo === "domanda" && H.dom) bots.forEach(function (b) { botRisponde(b, H.dom); });
+      else if (H.passo === "smista") bots.forEach(function (b) { botSmista(b); });   // 🔀
       else if (H.passo === "poteri") bots.forEach(function (b) {   // ⚡ tira o «Non tiro», tra 0,9 e 4,4 s
         if (H.tirato[b.id] || H.passa[b.id] || !puoColpire(b)) return;
         dopo(900 + Math.random() * Math.min(3500, Math.max(300, resta - 1500)), function () {
@@ -350,6 +386,17 @@
       var giusta = Math.random() < (b.sa || 0.6) + (2 - td.d) * 0.12, altre = [0, 1, 2, 3].filter(function (x) { return x !== D.g; });
       var i = giusta ? D.g : altre[Math.floor(Math.random() * altre.length)];
       dopo(Math.max(0, H.esce - Date.now()) + ms, function () { if (H.passo === "domanda" && H.dom === D) risponde(b, { k: D.k, i: i, ms: ms }); });
+    }
+    // 🔀 il Bot smista: tra 1,2 e 2 s a parola (un po' a caso), giusto più spesso di quanto sa le domande (smistare è più facile; almeno 3 su 4)
+    function botSmista(b) {
+      var S = H.sm, tema = S && temaDi(S.tema); if (!tema || !S.ord[b.id]) return;
+      var vel = 1150 + Math.random() * 850, sa = Math.max(0.75, Math.min(0.95, (b.sa || 0.6) + 0.15)), t0 = Math.max(0, S.fine - Date.now() - S.sec * 1000);
+      S.ord[b.id].forEach(function (pi, n) {
+        t0 += vel + (Math.random() - 0.5) * 700;
+        if (t0 > S.fine - Date.now() - 150) return;
+        var g = smGiusto(tema, S.par[pi]), l = Math.random() < sa ? g : 1 - g;
+        dopo(t0, function () { if (H.passo === "smista") smMossa(b, { n: n, l: l }); });
+      });
     }
     // il malus per q: con lui prima quelli che si vedono (melma, bombe, ghiaccio); mai uno che q ha già in arrivo
     function tipoPer(b, q) {
@@ -393,6 +440,9 @@
         return domanda(H.nd || 1);
       }
       if (pr === "risultato") return dopoRis();
+      if (pr === "smIntro" && H.sm) return smIntroVai();   // 🔀 lo stacco si rifà
+      if (pr === "smista" && H.sm) return smVia(Math.max(8000, H.sm.resta || 0));   // 🔀 la sfida riprende: ognuno dalla sua parola, col tempo che restava (almeno 8 s)
+      if (pr === "smRis") return smPoi();
       votazione();   // il voto (o la luce) si rifà da capo
     }
 
@@ -406,7 +456,7 @@
       H.players.forEach(function (p) { p.punti = 0; p.giuste = 0; });
       H.usate = []; H.offerte = []; H.cat = null; H.luce = null; H.opz = []; H.voti = {};
       H.qui = []; H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null; H.risp = {};
-      H.passa = {}; H.mani0 = {}; H.ndP = 0;
+      H.passa = {}; H.mani0 = {}; H.ndP = 0; H.sm = null; H.smFatto = false;
       H.stat = {}; H.gCat = {}; H.statFine = null; H.pid = (H.codice || "q") + "-" + H.partita + "-" + Date.now().toString(36);   // 🏆 i numeri dei trofei
       presenti().forEach(function (p) { daiMano(p.id); });   // 4 malus a testa (3 nella Corta), a caso e diversi, per tutta la partita
       nuovoGiro();
@@ -576,7 +626,119 @@
     function dopoRis() {
       if (H.nd < DOM_GIRO) return vaiPoteri(H.nd + 1);
       if (H.giro >= H.giri) return fine();
+      if (!H.smFatto && H.giro === smDopo()) return smIntro();   // 🔀 a metà partita, una volta
       nuovoGiro();
+    }
+
+    // ----- 🔀 lo Smistamento -----
+    // dopo quale categoria (0 = mai): Corta (4) dopo la 2ª, Normale (5) dopo la 3ª, Lunga (7) dopo la 4ª. (Prove: window.__QUIZ_SMISTA = numero o false)
+    function smDopo() {
+      var x = window.__QUIZ_SMISTA;
+      if (x === false || H.sfide === false || !TEMI().length) return 0;   // (🔀 le sfide speciali spente nel ⚙️: solo le categorie)
+      if (typeof x === "number") return x;
+      return H.giri >= 3 ? Math.ceil(H.giri / 2) : 0;
+    }
+    // il tema: mai l'ultimo di chi c'è (nessuno ha lo stesso tema due volte di fila); meglio uno che nessuno ha avuto di recente
+    function smTema() {
+      var temi = TEMI(), f = window.__quizSmTema && temaDi(window.__quizSmTema);
+      if (f) return f;
+      var ult = {}, rec = {};
+      [smLeggi(SM_ULT).slice(-3)].concat(presenti().map(function (p) { return p.id === IO ? [] : (H.smUlt[p.id] || []); })).forEach(function (l) {
+        if (l.length) ult[l[l.length - 1]] = 1;
+        l.forEach(function (x) { rec[x] = 1; });
+      });
+      var a = temi.filter(function (x) { return !rec[x.id]; });
+      if (!a.length) a = temi.filter(function (x) { return !ult[x.id]; });
+      if (!a.length) a = temi;
+      return a[Math.floor(Math.random() * a.length)];
+    }
+    // le 20 parole: tra 9 e 11 per parte; prima quelle che non ha visto nessuno, poi quelle viste solo dagli amici, poi le mie più vecchie
+    function smPesca(tema) {
+      var mie = smLeggi(SM_MEM), pos = {}; mie.forEach(function (h, i) { pos[h] = i + 1; });
+      function ordina(l) {
+        return mescola(l).map(function (i) { var h = smChiave(tema, i); return { i: i, v: pos[h] ? 2 + pos[h] / 1e5 : H.smAmici[h] ? 1 : 0 }; })
+          .sort(function (a, b) { return a.v - b.v; }).map(function (x) { return x.i; });
+      }
+      var sx = [], dx = []; tema.p.forEach(function (w, i) { (w[1] ? dx : sx).push(i); });
+      var n = Math.min(SM_N, tema.p.length), nSx = Math.round(n / 2) - 1 + Math.floor(Math.random() * 3);
+      nSx = Math.max(n - dx.length, Math.min(sx.length, nSx));
+      return mescola(ordina(sx).slice(0, nSx).concat(ordina(dx).slice(0, n - nSx)));
+    }
+    function smIntro() {
+      ferma();
+      var tema = smTema(); if (!tema) return nuovoGiro();
+      H.smFatto = true;
+      H.sm = { tema: tema.id, par: smPesca(tema), ord: {}, r: {}, sec: TM.smSec > 0 ? TM.smSec / 1000 : Math.max(10, +tema.sec || SM_SEC), fine: 0, resta: 0, ris: null };
+      presenti().forEach(function (p) { smAggiungi(p.id, true); });
+      smIntroVai();
+    }
+    function smIntroVai() {
+      ferma();
+      H.passo = "smIntro"; H.scadenza = Date.now() + TM.smIntro;
+      t.aCheSiamo("🔀 Sfida a sorpresa");
+      bd();
+      H.to = setTimeout(function () { H.to = null; smVia(H.sm.sec * 1000); }, TM.smIntro);
+    }
+    // l'ordine di ognuno (a caso, diverso per ognuno) e le sue risposte: «.» = non ancora, «0» = a sinistra, «1» = a destra
+    function smAggiungi(id, zitto) {
+      var S = H.sm; if (!S || S.ord[id]) return;
+      var o = []; for (var i = 0; i < S.par.length; i++) o.push(i);
+      S.ord[id] = mescola(o); S.r[id] = new Array(S.par.length + 1).join(".");
+      if (!zitto) bd();
+    }
+    var smT = null;
+    function smVia(ms) {
+      ferma();
+      H.passo = "smista"; H.sm.fine = Date.now() + ms; H.scadenza = H.sm.fine;
+      bd();
+      H.to = setTimeout(function () { H.to = null; smChiudi(); }, ms + SM_GRAZIA);
+    }
+    // una parola smistata { a: "sm", n: il posto nel SUO ordine, l: 0 sinistra / 1 destra }: vale la prima volta, mai dopo il tempo
+    function smMossa(p, m) {
+      var S = H.sm; if (H.passo !== "smista" || !S || !S.r[p.id]) return;
+      if (Date.now() > S.fine + SM_GRAZIA) return;
+      var n = +m.n, l = +m.l, r = S.r[p.id]; if (!(n >= 0 && n < r.length) || (l !== 0 && l !== 1) || r.charAt(n) !== ".") return;
+      S.r[p.id] = r.slice(0, n) + l + r.slice(n + 1);
+      if (!smT) smT = setTimeout(function () { smT = null; if (H.passo === "smista") bd(); }, 350);   // (la foto al massimo ~3 volte al secondo: ognuno vede già le sue)
+      smControlla();
+    }
+    // hanno finito tutti (chi c'è): un attimo e i risultati
+    function smControlla() {
+      var S = H.sm; if (H.passo !== "smista" || !S || H.smTutti) return;
+      var pr = presenti().filter(function (p) { return S.r[p.id]; }); if (!pr.length) return;
+      if (pr.every(function (p) { return S.r[p.id].indexOf(".") < 0; })) { ferma(); H.smTutti = true; H.to = setTimeout(function () { H.to = null; H.smTutti = false; smChiudi(); }, TM.tutti); }
+    }
+    function smChiudi() {
+      if (H.passo !== "smista") return;
+      ferma(); if (smT) { clearTimeout(smT); smT = null; }
+      var S = H.sm, tema = temaDi(S.tema), righe = [], sbagliate = {}, viste = {};
+      Object.keys(S.r).forEach(function (id) {
+        var p = pById(id); if (!p) return;
+        var r = S.r[id], g = 0, f = 0;
+        for (var i = 0; i < r.length; i++) {
+          var c = r.charAt(i); if (c === ".") continue;
+          var pi = S.ord[id][i]; f++; viste[pi] = (viste[pi] || 0) + 1;
+          if (+c === smGiusto(tema, S.par[pi])) g++; else sbagliate[pi] = (sbagliate[pi] || 0) + 1;
+        }
+        var pt = (g - (f - g)) * SM_PUNTI;
+        p.punti += pt;
+        righe.push({ id: id, g: g, f: f, pt: pt });
+      });
+      righe.sort(function (a, b) { return b.pt - a.pt || b.f - a.f; });
+      var top = righe[0] && righe[0].pt > 0 && !(righe[1] && righe[1].pt === righe[0].pt) ? righe[0].id : null;
+      var piuF = righe.slice().sort(function (a, b) { return b.f - a.f; }), veloce = piuF[0] && piuF[0].f > 0 && !(piuF[1] && piuF[1].f === piuF[0].f) ? piuF[0].id : null;
+      var trap = null;   // 😈 la parola sbagliata da più persone (almeno 2)
+      Object.keys(sbagliate).forEach(function (pi) { if (sbagliate[pi] >= 2 && (!trap || sbagliate[pi] > trap.n)) trap = { i: S.par[+pi], n: sbagliate[pi], di: viste[pi] }; });
+      S.ris = { righe: righe, top: top, veloce: veloce !== top ? veloce : null, trap: trap };
+      H.passo = "smRis"; H.scadenza = Date.now() + TM.smRis;
+      bd();
+      H.to = setTimeout(function () { H.to = null; smPoi(); }, TM.smRis);
+    }
+    function smPoi() { ferma(); if (H.giro >= H.giri) return fine(); nuovoGiro(); }
+    // nella foto: il tema, le parole (i numeri del tema), l'ordine e le risposte di ognuno; ai risultati i punti
+    function smVm() {
+      var S = H.sm; if (!S || !(H.passo === "smIntro" || H.passo === "smista" || H.passo === "smRis")) return null;
+      return { tema: S.tema, par: S.par, ord: S.ord, r: S.r, sec: S.sec, ris: H.passo === "smRis" ? S.ris : null };
     }
     function tira(p, tipo, chi) {
       if (!MALUS[tipo]) return;
@@ -621,6 +783,7 @@
       if (m.a === "risp") return risponde(p, m);
       if (m.a === "tira") return tira(p, String(m.m || ""), String(m.chi || ""));
       if (m.a === "passo") return passa(p);
+      if (m.a === "sm") return smMossa(p, m);   // 🔀
     }
     function fine() {
       if (H.fase !== "gioco") return;
@@ -647,7 +810,7 @@
       if (H.fase !== "fine") return;
       ferma(); H.fase = "lobby"; H.passo = "voto"; H.classifica = null; H.players = presenti(); entrano(false);
       H.players.forEach(function (p) { p.punti = 0; p.giuste = 0; });
-      H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null; H.passa = {}; H.mani0 = {};
+      H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null; H.passa = {}; H.mani0 = {}; H.sm = null;
       if (prova) return comincia();   // 🧪 «Un'altra prova»: si ricomincia subito, coi stessi Bot
       bd();
     }
@@ -731,6 +894,8 @@
       if (v.passo === "voto" && vv && vv.mio && !(v.voti || {})[S.myId] && ora - (vv.mioT || 0) > 1500 && ora - (S.rimV || 0) > 1500) { S.rimV = ora; cb.onMossa({ a: "voto", c: vv.mio }); }
       var D = UI.D;
       if (v.passo === "domanda" && D && D.risposto != null && v.dom && D.k === v.dom.k && (v.risposto || []).indexOf(S.myId) < 0 && ora - (D.rispT || 0) > 1500 && ora - (S.rimR || 0) > 1500) { S.rimR = ora; cb.onMossa({ a: "risp", k: D.k, i: D.risposto, ms: Math.round(D.ms) }); }
+      var Vs = UI.vSm, hr = v.passo === "smista" && v.sm && v.sm.r && v.sm.r[S.myId];   // 🔀 una parola smistata che nella foto non c'è dopo 1,5 s si rimanda (chi tiene la partita tiene la prima)
+      if (hr && Vs && Vs.inv) Object.keys(Vs.inv).forEach(function (n) { var x = Vs.inv[n]; if (hr.charAt(+n) !== ".") { delete Vs.inv[n]; return; } if (ora - x.t > 1500) { x.t = ora; cb.onMossa({ a: "sm", n: +n, l: x.l }); } });
     }, 1500);
     function chiusa() { S.chiuso = true; clearInterval(ivOra); clearInterval(ivRim); document.removeEventListener("visibilitychange", sveglia); if (QO.ping === chiediOra) QO.ping = null; }
     var cb = { sonoHost: false, myId: null,
@@ -755,7 +920,7 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); chiediOra(5); },   // (👥 le domande che ho già visto)
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin(), sm: smPerJoin() }); chiediOra(5); },   // (👥 le domande che ho già visto)
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
@@ -908,9 +1073,9 @@
     var esci = el("button", { class: "quiz-esci", "aria-label": "Esci", text: "‹", onclick: function () { if (ui.cb) ui.cb.onEsci(); } });
     ui.punti = el("div", { class: "quiz-punti" });
     ui.centro = el("div", { class: "quiz-centro" });
-    ui.vVoto = vistaVoto(ui); ui.vArg = vistaArg(ui); ui.vDom = vistaDom(ui); ui.vPot = vistaPot(ui);
+    ui.vVoto = vistaVoto(ui); ui.vArg = vistaArg(ui); ui.vDom = vistaDom(ui); ui.vPot = vistaPot(ui); ui.vSm = vistaSm(ui);
     ui.vAttesa = { box: el("div", { class: "quiz-v quiz-vattesa" }) };
-    [ui.vVoto, ui.vArg, ui.vDom, ui.vPot, ui.vAttesa].forEach(function (v) { ui.centro.appendChild(v.box); });
+    [ui.vVoto, ui.vArg, ui.vDom, ui.vPot, ui.vSm, ui.vAttesa].forEach(function (v) { ui.centro.appendChild(v.box); });
     ui.vas = el("div", { class: "quiz-vassoio via" });
     ui.avviso = el("div", { class: "quiz-avviso" });
     ui.targa = !!t.guarda && !t.eliminazione;
@@ -931,26 +1096,30 @@
     if (MIA.partita !== vm.partita) { MIA = { mano: [], tutte: [], per: 0, chi: null, colpiti: [], giro: 0, partita: vm.partita }; ui.selP = null; }
     ui.fine = Date.now() + (vm.resta || 0);
     // la riga in alto (5 dic 2026: la domanda la dice già la riga della categoria, «Domanda 1 di 3»; «Guardi» la targhetta di chi guarda col link)
-    var base = "Categoria " + vm.giro + " di " + vm.giri;
+    var inSm = vm.passo === "smIntro" || vm.passo === "smista" || vm.passo === "smRis";   // 🔀
+    var base = inSm ? "🔀 Sfida a sorpresa" : "Categoria " + vm.giro + " di " + vm.giri;
     var info = vm.passo === "ripresa" ? "🔁 Si riprende" : (ui.aspetto ? "✋ Entri alla prossima categoria · " : ui.guardo && !ui.targa ? "👀 Guardi · " : "") + base;
     if (ui.info.textContent !== info) ui.info.textContent = info;
     chips(ui, vm, cb);
-    var vista = vm.passo === "ripresa" ? "attesa" : (vm.passo === "voto" || vm.passo === "scelta") ? "voto" : vm.passo === "argomento" ? "arg" : vm.passo === "poteri" ? "pot" : "dom";
+    var vista = vm.passo === "ripresa" ? "attesa" : (vm.passo === "voto" || vm.passo === "scelta") ? "voto" : vm.passo === "argomento" ? "arg" : vm.passo === "poteri" ? "pot" : inSm ? "sm" : "dom";
     if (ui.vista !== vista) {
       ui.vista = vista; ui.scena.setAttribute("data-v", vista);
       ui.vVoto.box.classList.toggle("on", vista === "voto");
       ui.vArg.box.classList.toggle("on", vista === "arg");
       ui.vDom.box.classList.toggle("on", vista === "dom");
       ui.vPot.box.classList.toggle("on", vista === "pot");
+      ui.vSm.box.classList.toggle("on", vista === "sm");
       ui.vAttesa.box.classList.toggle("on", vista === "attesa");
       if (vista !== "dom" && ui.D) { togliEffetti(ui, ui.D); ui.D = null; }
     }
     // 🎨 la scena: neutra nel voto (finché la luce non ha scelto) e nell'attesa, del colore della categoria nel resto
-    tingi(ui, vista === "attesa" ? null : vista === "voto" ? (vm.passo === "scelta" && ui.vVoto.vinto && ui.vVoto.vintoId ? argDi(ui.vVoto.vintoId) : null) : argDi(vm.cat));
+    var tSm = inSm && vm.sm && temaDi(vm.sm.tema);
+    tingi(ui, vista === "attesa" ? null : vista === "voto" ? (vm.passo === "scelta" && ui.vVoto.vinto && ui.vVoto.vintoId ? argDi(ui.vVoto.vintoId) : null) : vista === "sm" ? (tSm ? { id: "sm-" + tSm.id, colore: tSm.colore || "#ff9a4a", em: tSm.em, icona: tSm.icona } : null) : argDi(vm.cat));
     if (vista === "voto") aggiornaVoto(ui, vm, cb);
     else if (vista === "arg") aggiornaArg(ui, vm);
     else if (vista === "dom") aggiornaDom(ui, vm, cb);
     else if (vista === "pot") aggiornaPot(ui, vm, cb);
+    else if (vista === "sm") aggiornaSm(ui, vm, cb);
     else attesaRipresa(ui, vm);
     vassoio(ui);
     if (ui.guardo && !ui.targa && !ui.faccine) { ui.faccine = ui.t.faccine(); if (ui.faccine) ui.scena.insertBefore(ui.faccine, ui.avviso); }
@@ -964,7 +1133,8 @@
     ui.punti.classList.toggle("guardo", !!ui.guardo);   // 👀 chi guarda vede la ✓ di chi ha già risposto (mai cosa: le risposte solo al risultato)
     var kc = vm.dom ? vm.dom.k : "";
     var scriveOra = vm.passo === "domanda" && vm.dom && (!ui.D || ui.D.k !== vm.dom.k || ui.D.scrive);   // ✍️ mentre si scrive la domanda i poteri non si vedono
-    var fatti = vm.passo === "domanda" ? (vm.risposto || []) : vm.passo === "voto" ? Object.keys(vm.voti || {}) : vm.passo === "poteri" ? (vm.tirato || []).concat(vm.passa || []) : [];
+    var fatti = vm.passo === "domanda" ? (vm.risposto || []) : vm.passo === "voto" ? Object.keys(vm.voti || {}) : vm.passo === "poteri" ? (vm.tirato || []).concat(vm.passa || []) :
+      vm.passo === "smista" && vm.sm ? Object.keys(vm.sm.r || {}).filter(function (id) { return vm.sm.r[id].indexOf(".") < 0; }) : [];   // (🔀 chi ha smistato tutte le sue parole)
     // 👀 al risultato i punti in alto cambiano solo quando la rivelazione arriva ai punti (prima si vedrebbe chi ha fatto giusto)
     var Dr = ui.D, rivOk = !!(Dr && Dr.riv && Dr.riv.pOk && vm.dom && Dr.k === vm.dom.k && Dr.kRis === Dr.k + "|" + vm.nq);
     var primaDeiPunti = vm.passo === "risultato" && !!vm.ris && !rivOk;
@@ -986,6 +1156,16 @@
       var miei = scriveOra ? [] : (vm.colpi || []).filter(function (x) { return x.a === p.id; });
       var km = kc + "|" + miei.map(function (x) { return x.m; }).join(",");
       if (c.km !== km) { c.km = km; vuota(c.mal); miei.forEach(function (x) { c.mal.appendChild(icoP(ui.el, x.m)); }); c.box.classList.toggle("colpito", miei.length > 0); }
+      // 🔀 ai risultati della sfida: il suo «+700» o «−200»
+      var smx = vm.passo === "smRis" && vm.sm && vm.sm.ris && (vm.sm.ris.righe || []).filter(function (x) { return x.id === p.id; })[0];
+      if (smx && smx.pt) {
+        var kbs = "sm|" + vm.partita + "|" + vm.giro;
+        if (c.kb !== kbs) {
+          c.kb = kbs; c.bolla.textContent = conSegno(smx.pt); c.bolla.classList.toggle("neg", smx.pt < 0);
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";
+          c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
+        }
+      }
       // a risultato: «+420» verde o «−380» rosso che sale
       if (vm.passo === "risultato" && vm.ris && vm.ris.presi[p.id] && !primaDeiPunti) {
         var kb = kc + "|" + vm.nq;
@@ -1867,6 +2047,246 @@
     ui.t.contoAvanti(p, Math.max(1, Math.ceil((vm.resta || RESPIRO * 1000) / 1000)), null, k, "Si riprende tra ");
   }
 
+  // =========================================================
+  //  🔀 LO SMISTAMENTO: lo stacco (col 3-2-1), la sfida col dito, chi guarda (quante parole ha fatto ognuno), i risultati.
+  //  La carta segue il dito e vola via dalla sua parte (solo transform e opacità); la prossima è già lì dietro. Il verde o il rosso e il
+  //  «+100 / −100» li calcola il telefono (il tema è nei dati di tutti), i punti veri li conta chi tiene la partita. Vibra UNA volta, alla
+  //  fine (tempo scaduto o tutte fatte), mai a ogni parola. Sul computer si trascina col mouse o si usano le frecce ← →.
+  // =========================================================
+  function vistaSm(ui) {
+    var el = ui.el, box = el("div", { class: "quiz-v quiz-vsm" });
+    var v = { box: box, k: null, kg: null, modo: null, tema: null, mie: [], r: "", inv: {}, card: null, next: null, fermo: false, vibrato: false, conto: null, gr: {} };
+    v.intro = el("div", { class: "quiz-smintro" }); v.gioco = el("div", { class: "quiz-smgioco" });
+    v.guarda = el("div", { class: "quiz-smguarda" }); v.ris = el("div", { class: "quiz-smris" });
+    [v.intro, v.gioco, v.guarda, v.ris].forEach(function (n) { box.appendChild(n); });
+    function tasto(e) {   // ⌨️ le frecce
+      if (UI && UI !== ui || !document.body.contains(ui.s)) { document.removeEventListener("keydown", tasto); return; }
+      if (ui.vista !== "sm" || v.modo !== "gioco") return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); smButta(ui, e.key === "ArrowRight" ? 1 : 0, true); }
+    }
+    document.addEventListener("keydown", tasto);
+    return v;
+  }
+  function smPuntatore() { try { return window.matchMedia && matchMedia("(pointer:fine)").matches; } catch (e) { return false; } }
+  function smLati(ui, tema) {
+    var el = ui.el;
+    var sx = el("div", { class: "quiz-smlato sx" }, [el("span", { class: "lu" }), el("span", { class: "es" }), el("i", { text: "←" }), el("span", { class: "tx", text: tema.sx })]);
+    var dx = el("div", { class: "quiz-smlato dx" }, [el("span", { class: "lu" }), el("span", { class: "es" }), el("span", { class: "tx", text: tema.dx }), el("i", { text: "→" })]);
+    return { box: el("div", { class: "quiz-smlati" }, [sx, dx]), sx: sx, dx: dx };
+  }
+  function aggiornaSm(ui, vm, cb) {
+    var v = ui.vSm, S = vm.sm, tema = S && temaDi(S.tema);
+    if (!S || !tema) { v.box.setAttribute("data-m", "nessuno"); return; }   // (un tema che questo telefono non ha: un'app di prima)
+    var gioca = !ui.guardo && !ui.aspetto && !!(S.ord && S.ord[cb.myId] && S.r && S.r[cb.myId]);
+    var modo = vm.passo === "smIntro" ? "intro" : vm.passo === "smRis" ? "ris" : gioca ? "gioco" : "guarda";
+    var kg = vm.partita + "|" + vm.giro + "|" + S.tema;
+    if (v.kg !== kg) { v.kg = kg; v.tema = tema; v.mie = []; v.r = ""; v.inv = {}; v.card = v.next = null; v.fermo = v.vibrato = false; smSegnaTema(S.tema); }
+    var k = kg + "|" + modo + "|" + (vm.rip || 0);
+    if (v.k !== k) {
+      v.k = k; v.modo = modo; v.box.setAttribute("data-m", modo);
+      if (modo === "intro") smIntroDisegna(ui, vm, tema);
+      else if (modo === "gioco") smGiocoDisegna(ui, vm, cb, tema);
+      else if (modo === "guarda") smGuardaDisegna(ui, vm, tema);
+      else smRisDisegna(ui, vm, cb, tema);
+    }
+    if (modo === "gioco") { var hr = S.r[cb.myId] || ""; Object.keys(v.inv).forEach(function (n) { if (hr.charAt(+n) !== ".") delete v.inv[n]; }); }
+    if (modo === "guarda") smGuardaAgg(ui, vm);
+  }
+  function smIntroDisegna(ui, vm, tema) {
+    var v = ui.vSm, el = ui.el, b = v.intro, S = vm.sm; vuota(b);
+    b.appendChild(el("div", { class: "quiz-smsorpresa", text: "🔀 Sfida a sorpresa!" }));
+    b.appendChild(el("div", { class: "quiz-smico" }, [ico(el, tema.em, tema.icona, "", true)]));
+    b.appendChild(el("div", { class: "quiz-smnome", text: tema.nome }));
+    b.appendChild(smLati(ui, tema).box);
+    var sp = el("div", { class: "quiz-smspiega" });
+    sp.innerHTML = (smPuntatore() ? "Trascina ogni parola dalla sua parte, o usa le frecce ← →." : "Trascina ogni parola dalla sua parte.") +
+      " Giusta <b>+100</b>, sbagliata <b>−100</b>: " + (S.par || []).length + " parole in " + S.sec + " secondi, chi è veloce ne fa di più!";
+    b.appendChild(sp);
+    v.contoEl = el("div", { class: "quiz-smconto" }); b.appendChild(v.contoEl); v.conto = null;
+    b.classList.remove("entra"); void b.offsetWidth; b.classList.add("entra");
+    if (!ui.guardo) suona("arg");
+  }
+  function smGiocoDisegna(ui, vm, cb, tema) {
+    var v = ui.vSm, S = vm.sm, el = ui.el, g = v.gioco; vuota(g);
+    v.mie = S.ord[cb.myId].map(function (pi) { return S.par[pi]; });
+    var hr = S.r[cb.myId] || "", r = "";   // (le mie parole già smistate: le mie, e quelle che ha chi tiene la partita se ho ricaricato)
+    for (var i = 0; i < v.mie.length; i++) { var a = v.r.charAt(i), b = hr.charAt(i); r += a && a !== "." ? a : b && b !== "." ? b : "."; }
+    v.r = r;
+    v.barra = el("div", { class: "quiz-smbar" }, [v.bar = el("i")]);
+    v.conta = el("span"); v.pt = el("b"); v.piu = el("span", { class: "quiz-smpiu" });
+    v.lati = smLati(ui, tema);
+    v.pila = el("div", { class: "quiz-smpila" }, [v.fermoBox = el("div", { class: "quiz-smfermo" })]);
+    v.aiuto = el("div", { class: "quiz-smaiuto" + (r.indexOf(".") !== 0 ? " via" : ""), text: smPuntatore() ? "🖱️ Trascina col mouse o usa le frecce ← →" : "👆 Trascina la parola dalla sua parte" });
+    [el("div", { class: "quiz-smtesta" }, [ico(el, tema.em, tema.icona), el("span", { text: tema.nome })]), v.barra,
+      el("div", { class: "quiz-smstato" }, [v.conta, v.pt, v.piu]), v.lati.box, v.pila, v.aiuto].forEach(function (n) { g.appendChild(n); });
+    v.card = v.next = null; v.fermo = false;
+    smConta(ui);
+    smAvanti(ui);
+  }
+  function smConta(ui) {
+    var v = ui.vSm, f = 0, pt = 0;
+    for (var i = 0; i < v.r.length; i++) { var c = v.r.charAt(i); if (c === ".") continue; f++; pt += +c === smGiusto(v.tema, v.mie[i]) ? SM_PUNTI : -SM_PUNTI; }
+    v.conta.textContent = "✓ " + f + " / " + v.mie.length;
+    v.pt.textContent = conSegno(pt); v.pt.classList.toggle("neg", pt < 0);
+  }
+  function smDopoDi(r, da) { for (var i = da + 1; i < r.length; i++) if (r.charAt(i) === ".") return i; return -1; }
+  // una carta (dietro, pronta): la parola, e sotto (piccolo) l'aiuto per capire quale (es. l'artista)
+  function smCarta(ui, pos) {
+    var v = ui.vSm, w = v.tema.p[v.mie[pos]], el = ui.el;
+    var kids = [el("div", { class: "w", text: w[0] })]; if (w[2]) kids.push(el("div", { class: "s", text: w[2] }));
+    var c = el("div", { class: "quiz-smcarta dietro" }, kids);
+    c.__pos = pos;
+    v.pila.insertBefore(c, v.fermoBox);
+    smAdatta(c);
+    smTrascina(ui, c);
+    return c;
+  }
+  // la parola il più grande possibile su al massimo 2 righe, mai una parola spezzata
+  function smAdatta(c) {
+    var w = c.firstChild, f = 2.3;
+    w.style.setProperty("--smf", f + "rem");
+    for (var k = 0; k < 9 && (w.scrollWidth > w.clientWidth + 1 || w.scrollHeight > parseFloat(getComputedStyle(w).fontSize) * 2.5); k++) { f -= 0.18; w.style.setProperty("--smf", f.toFixed(2) + "rem"); }
+  }
+  // la prossima: quella che era dietro viene avanti, dietro se ne prepara un'altra
+  function smAvanti(ui) {
+    var v = ui.vSm, pos = smDopoDi(v.r, -1);
+    if (pos < 0) {
+      if (v.next && v.next.parentNode) v.next.parentNode.removeChild(v.next);
+      v.card = v.next = null;
+      return smFermo(ui, "✅ Finite tutte!", "Aspetta gli altri");
+    }
+    var c = v.next && v.next.__pos === pos ? v.next : null;
+    if (!c) { if (v.next && v.next.parentNode) v.next.parentNode.removeChild(v.next); c = smCarta(ui, pos); }
+    v.next = null; v.card = c;
+    c.classList.add("entra"); c.classList.remove("dietro");
+    setTimeout(function () { c.classList.remove("entra"); }, 180);
+    smSegnaParola(smChiave(v.tema, v.mie[pos]));   // 👥 la parola che ho visto
+    var p2 = smDopoDi(v.r, pos);
+    if (p2 >= 0) v.next = smCarta(ui, p2);
+  }
+  function smTrascina(ui, c) {
+    var v = ui.vSm, d = null;
+    c.addEventListener("pointerdown", function (e) {
+      if (v.fermo || c !== v.card || d) return;
+      var ora = performance.now();
+      d = { id: e.pointerId, x0: e.clientX, dx: 0, lx: e.clientX, lt: ora, vx: 0, w: v.pila.offsetWidth || 320 };
+      try { c.setPointerCapture(e.pointerId); } catch (er) {}
+      c.classList.add("presa"); c.classList.remove("entra");
+    });
+    c.addEventListener("pointermove", function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      var ora = performance.now(), dt = Math.max(1, ora - d.lt);
+      d.vx = d.vx * 0.4 + 0.6 * (e.clientX - d.lx) / dt; d.lx = e.clientX; d.lt = ora;
+      d.dx = e.clientX - d.x0;
+      smPosa(v, c, d.dx, d.w);
+    });
+    function lascia(e) {
+      if (!d || e.pointerId !== d.id) return;
+      var dx = d.dx, vx = d.vx, w = d.w; d = null;
+      c.classList.remove("presa");
+      if (v.fermo || c !== v.card) return;
+      if (Math.abs(dx) > w * 0.2 || (Math.abs(dx) > 22 && Math.abs(vx) > 0.4 && (vx > 0) === (dx > 0))) smButta(ui, dx > 0 ? 1 : 0);
+      else { c.classList.add("entra"); c.style.transform = ""; smPosa(v, null, 0, w); setTimeout(function () { c.classList.remove("entra"); }, 180); }
+    }
+    c.addEventListener("pointerup", lascia); c.addEventListener("pointercancel", lascia);
+  }
+  function smPosa(v, c, dx, w) {
+    if (c) c.style.transform = "translate3d(" + dx.toFixed(1) + "px," + (Math.abs(dx) * 0.05).toFixed(1) + "px,0) rotate(" + (dx * 0.05).toFixed(2) + "deg)";
+    var thr = w * 0.2;
+    v.lati.sx.firstChild.style.opacity = dx < 0 ? Math.min(1, -dx / thr).toFixed(2) : "0";
+    v.lati.dx.firstChild.style.opacity = dx > 0 ? Math.min(1, dx / thr).toFixed(2) : "0";
+  }
+  // la parola va da quella parte (l: 0 sinistra, 1 destra): vola via, il lato si accende verde o rosso, +100 o −100
+  function smButta(ui, l, daTasto) {
+    var v = ui.vSm, c = v.card; if (v.fermo || !c || v.modo !== "gioco") return;
+    var n = c.__pos; if (v.r.charAt(n) !== ".") return;
+    var giusta = smGiusto(v.tema, v.mie[n]) === l, w = v.pila.offsetWidth || 320;
+    v.r = v.r.slice(0, n) + l + v.r.slice(n + 1);
+    v.inv[n] = { l: l, t: Date.now() };
+    if (ui.cb) ui.cb.onMossa({ a: "sm", n: n, l: l });
+    v.card = null; c.style.pointerEvents = "none";
+    var da = c.style.transform || "translate3d(0,0,0)", a = "translate3d(" + ((l ? 1 : -1) * (w * 0.75 + 140)).toFixed(0) + "px,30px,0) rotate(" + (l ? 24 : -24) + "deg)";
+    if (c.animate) { var an = c.animate([{ transform: da, opacity: 1 }, { transform: a, opacity: 0 }], { duration: daTasto ? 230 : 190, easing: "ease-in", fill: "forwards" }); an.onfinish = function () { if (c.parentNode) c.parentNode.removeChild(c); }; }
+    else if (c.parentNode) c.parentNode.removeChild(c);
+    smPosa(v, null, 0, w);
+    var lato = l ? v.lati.dx : v.lati.sx;
+    lato.classList.remove("ok", "no"); void lato.offsetWidth; lato.classList.add(giusta ? "ok" : "no");
+    v.piu.textContent = giusta ? "+" + SM_PUNTI : "−" + SM_PUNTI; v.piu.className = "quiz-smpiu " + (giusta ? "ok" : "no"); void v.piu.offsetWidth; v.piu.classList.add("su");
+    suona(giusta ? "smOk" : "smNo");
+    smConta(ui);
+    v.aiuto.classList.add("via");
+    smAvanti(ui);
+  }
+  function smFermo(ui, testo, sotto) {
+    var v = ui.vSm; if (v.fermo && v.fermoTesto === testo) return;
+    v.fermo = true; v.fermoTesto = testo;
+    [v.card, v.next].forEach(function (c) { if (c && c.parentNode) c.parentNode.removeChild(c); }); v.card = v.next = null;
+    vuota(v.fermoBox);
+    v.fermoBox.appendChild(ui.el("div", { text: testo }));
+    v.fermoBox.appendChild(ui.el("small", { text: (sotto ? sotto + " · " : "") + v.pt.textContent + " punti" }));
+    v.fermoBox.classList.remove("on"); void v.fermoBox.offsetWidth; v.fermoBox.classList.add("on");
+    if (!v.vibrato && v.r.replace(/\./g, "").length) { v.vibrato = true; vibra(60); }   // (una volta sola, alla fine)
+  }
+  // il tempo della sfida, il 3-2-1 dello stacco
+  function tempoSm(ui) {
+    var v = ui.vSm, vm = ui.vm, S = vm && vm.sm; if (!S) return false;
+    var resta = ui.fine - Date.now();
+    if (v.modo === "intro") {
+      var s = Math.max(0, Math.ceil(resta / 1000));
+      if (s !== v.conto && v.contoEl) { v.conto = s; v.contoEl.textContent = s > 0 && s <= 3 ? String(s) : s > 0 ? "" : "Via!"; if (s > 0 && s <= 3 && !ui.guardo) suona("conto"); }
+      return resta > -300;
+    }
+    if (v.modo === "gioco" || v.modo === "guarda") {
+      var q = Math.max(0, Math.min(1, resta / (S.sec * 1000))), bar = v.modo === "gioco" ? v.bar : v.gbar, barra = v.modo === "gioco" ? v.barra : v.gbarra;
+      if (bar) bar.style.transform = "scaleX(" + q.toFixed(4) + ")";
+      if (barra) barra.classList.toggle("poco", resta < 5000);
+      if (v.modo === "gioco" && resta <= 0 && !v.fermo) smFermo(ui, "⏰ Tempo!", "");
+      return resta > 0;
+    }
+    return false;
+  }
+  function smGuardaDisegna(ui, vm, tema) {
+    var v = ui.vSm, el = ui.el, b = v.guarda; vuota(b);
+    b.appendChild(el("div", { class: "quiz-smtesta" }, [ico(el, tema.em, tema.icona), el("span", { text: tema.nome })]));
+    b.appendChild(v.gbarra = el("div", { class: "quiz-smbar" }, [v.gbar = el("i")]));
+    b.appendChild(smLati(ui, tema).box);
+    b.appendChild(el("div", { class: "quiz-smaiuto", text: ui.aspetto ? "✋ Tu entri alla prossima categoria: guarda come vanno!" : "👀 Ognuno smista le stesse parole, in un ordine tutto suo" }));
+    b.appendChild(v.gl = el("div", { class: "quiz-smgl" })); v.gr = {};
+  }
+  function smGuardaAgg(ui, vm) {
+    var v = ui.vSm, S = vm.sm, el = ui.el; if (!v.gl) return;
+    vm.players.forEach(function (p) {
+      var r = S.r[p.id]; if (!r) return;
+      var x = v.gr[p.id];
+      if (!x) { x = v.gr[p.id] = { i: el("i"), b: el("b") }; v.gl.appendChild(el("div", { class: "quiz-smgr" }, [el("span", { class: "nm", text: p.nome }), el("span", { class: "br" }, [x.i]), x.b])); }
+      var f = r.length - r.replace(/[01]/g, "").length;
+      x.i.style.transform = "scaleX(" + (f / r.length).toFixed(3) + ")";
+      var tx = f + "/" + r.length; if (x.b.textContent !== tx) x.b.textContent = tx;
+    });
+  }
+  function smRisDisegna(ui, vm, cb, tema) {
+    var v = ui.vSm, el = ui.el, b = v.ris, X = vm.sm.ris || { righe: [] }; vuota(b);
+    function nomeId(id) { var p = vm.players.filter(function (q) { return q.id === id; })[0]; return p ? p.nome : "?"; }
+    b.appendChild(el("div", { class: "quiz-smtit", text: "🔀 " + tema.nome }));
+    var posti = [], ult = null, pos = 0;
+    X.righe.forEach(function (x, i) { if (x.pt !== ult) { pos = i + 1; ult = x.pt; } posti.push(pos); });
+    var med = medaglie(posti), lista = el("div", { class: "quiz-smrighe" });
+    X.righe.forEach(function (x, i) {
+      var pt = el("b", { text: conSegno(x.pt), class: x.pt < 0 ? "neg" : !x.pt ? "zero" : "" });
+      lista.appendChild(el("div", { class: "quiz-smriga" + (x.id === cb.myId ? " io" : "") }, [el("span", { class: "md", text: med[i] }),
+        el("span", { class: "nm", text: nomeId(x.id) }), el("span", { class: "gs", text: x.g + " giuste su " + x.f }), pt]));
+    });
+    b.appendChild(lista);
+    var pr = el("div", { class: "quiz-smpremi" }), riga = function (pezzi) { pr.appendChild(el("span", {}, pezzi.map(function (z) { return typeof z === "string" ? document.createTextNode(z) : z; }))); };
+    if (X.top) riga(["🏆 Smistatore migliore: ", el("em", { text: nomeId(X.top) })]);
+    if (X.veloce) { var fv = (X.righe.filter(function (x) { return x.id === X.veloce; })[0] || {}).f || 0; riga(["⚡ Il più veloce: ", el("em", { text: nomeId(X.veloce) }), " · " + fv + " parole"]); }
+    if (X.trap && tema.p[X.trap.i]) { var wt = tema.p[X.trap.i]; riga(["😈 La trappola: ", el("em", { text: "«" + wt[0] + "»" }), " era «" + (wt[1] ? tema.dx : tema.sx) + "» · sbagliata da " + X.trap.n]); }
+    if (pr.firstChild) b.appendChild(pr);
+    b.classList.remove("entra"); void b.offsetWidth; b.classList.add("entra");
+    var io = X.righe.filter(function (x) { return x.id === cb.myId; })[0];
+    suona(io ? (io.pt > 0 ? "giusta" : io.pt < 0 ? "sbagliata" : "tocco") : "vince");
+  }
+
   // ----- un solo giro di disegno a fotogrammi: la barra del voto e la luce, il conto, il tempo della domanda e le bombe -----
   function avviaLoop(ui) {
     if (ui.loopOn) return; ui.loopOn = true;
@@ -1877,6 +2297,7 @@
       if (ui.vista === "arg" && contoArg(ui)) ancora = true;
       if (ui.vista === "dom" && tempoDom(ui)) ancora = true;
       if (ui.vista === "pot" && contoPot(ui)) ancora = true;
+      if (ui.vista === "sm" && tempoSm(ui)) ancora = true;
       if (ancora) requestAnimationFrame(f); else ui.loopOn = false;
     });
   }
@@ -2158,6 +2579,8 @@
       else if (tipo === "rivela") { nota(659, 0, 0.1, 0.06, "triangle"); nota(988, 0.08, 0.16, 0.07, "triangle"); nota(1319, 0.16, 0.24, 0.05, "sine"); }   // 👀 la giusta (per chi non l'ha presa)
       else if (tipo === "via") { nota(660, 0, 0.1, 0.07, "triangle"); nota(990, 0.08, 0.18, 0.07, "triangle"); }
       else if (tipo === "tocco") nota(700, 0, 0.06, 0.05, "triangle");
+      else if (tipo === "smOk") nota(988, 0, 0.07, 0.045, "triangle", 1318);   // 🔀 una parola giusta (leggero: sono tante)
+      else if (tipo === "smNo") nota(220, 0, 0.1, 0.05, "triangle", 165);
       else if (tipo === "giusta") { nota(784, 0, 0.12, 0.1); nota(1047, 0.1, 0.26, 0.1); }
       else if (tipo === "sbagliata") { nota(240, 0, 0.18, 0.08, "triangle"); nota(170, 0.14, 0.26, 0.08, "triangle"); }
       else if (tipo === "colpo") { nota(330, 0, 0.12, 0.08, "square"); nota(190, 0.09, 0.22, 0.07, "square"); }
@@ -2496,7 +2919,50 @@
       ".quiz-vdom.rc .quiz-tiri{display:none!important}.quiz-vdom.rc .quiz-q{font-size:.9rem;padding:5px 9px;line-height:1.2}.quiz-vdom.rc .quiz-esito{height:24px;font-size:1rem}",
       ".quiz-vdom.rd .quiz-tk .g{display:none}.quiz-vdom.rd .quiz-r{font-size:.84rem;line-height:1.05;padding:2px 8px}.quiz-vdom.rd .quiz-risp{gap:4px}.quiz-vdom.rd .quiz-tk{gap:2px}",
       ".quiz-scena.quiz-con-targa{padding-bottom:calc(62px + env(safe-area-inset-bottom))}",
-      ".schermata.quiz-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}"
+      ".schermata.quiz-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}",
+      // 🔀 lo Smistamento
+      ".quiz-vsm{justify-content:flex-start;align-items:stretch}",
+      ".quiz-smintro,.quiz-smgioco,.quiz-smris,.quiz-smguarda{display:none;flex:1 1 auto;min-height:0;flex-direction:column}",
+      ".quiz-vsm[data-m=intro] .quiz-smintro,.quiz-vsm[data-m=gioco] .quiz-smgioco,.quiz-vsm[data-m=ris] .quiz-smris,.quiz-vsm[data-m=guarda] .quiz-smguarda{display:flex}",
+      ".quiz-smintro{align-items:center;justify-content:center;gap:12px;text-align:center}",
+      ".quiz-smsorpresa{font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#ffc247}",
+      ".quiz-smintro.entra .quiz-smsorpresa{animation:quizPop .5s cubic-bezier(.3,1.6,.5,1)}.quiz-smintro.entra .quiz-smico{animation:quizPop .55s .1s cubic-bezier(.3,1.6,.5,1) both}",
+      ".quiz-smico img,.quiz-smico .quiz-emo{width:min(26vw,100px);height:min(26vw,100px);font-size:80px}",
+      ".quiz-smnome{font-weight:900;font-size:1.7rem;line-height:1.15}",
+      ".quiz-smspiega{font-weight:700;color:#dfe2f2;font-size:1rem;line-height:1.38;max-width:22em}.quiz-smspiega b{color:#ffc247}",
+      ".quiz-smconto{font-weight:900;font-size:3rem;line-height:1.1;color:#ffc247;min-height:1.15em}",
+      ".quiz-smlati{flex:none;display:flex;gap:10px;width:100%}",
+      ".quiz-smlato{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;padding:12px;min-height:60px;box-sizing:border-box;border-radius:16px;font-weight:900;font-size:1.08rem;line-height:1.15;overflow:hidden;background:linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a}",
+      ".quiz-smlato.sx{border-left:6px solid #4fd8ff}.quiz-smlato.dx{border-right:6px solid #ff9a4a;justify-content:flex-end;text-align:right}",
+      ".quiz-smlato i{position:relative;font-style:normal;font-size:1.4rem;flex:none}.quiz-smlato.sx i{color:#4fd8ff}.quiz-smlato.dx i{color:#ff9a4a}.quiz-smlato .tx{position:relative;min-width:0}",
+      ".quiz-smlato .lu,.quiz-smlato .es{position:absolute;inset:0;opacity:0;pointer-events:none}",
+      ".quiz-smlato.sx .lu{background:linear-gradient(90deg,rgba(79,216,255,.6),rgba(79,216,255,.12))}.quiz-smlato.dx .lu{background:linear-gradient(270deg,rgba(255,154,74,.6),rgba(255,154,74,.12))}",
+      ".quiz-smlato.ok .es{background:rgba(62,224,168,.6);animation:quizSmEs .5s ease-out}.quiz-smlato.no .es{background:rgba(255,92,122,.65);animation:quizSmEs .5s ease-out}",
+      "@keyframes quizSmEs{0%{opacity:1}100%{opacity:0}}",
+      ".quiz-smgioco,.quiz-smguarda{gap:8px}",
+      ".quiz-smtesta{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:1.05rem;text-align:center;line-height:1.2}.quiz-smtesta img,.quiz-smtesta .quiz-emo{width:26px;height:26px;font-size:22px;flex:none}",
+      ".quiz-smbar{flex:none;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.quiz-smbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ee0a8,#ffc247);transform-origin:left center}.quiz-smbar.poco i{background:linear-gradient(90deg,#ff5c7a,#ffc247)}",
+      ".quiz-smstato{position:relative;flex:none;display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:.95rem;color:#cdd1e6}.quiz-smstato b{font-size:1.35rem;color:#ffc247;font-weight:900}.quiz-smstato b.neg{color:#ff8fa3}",
+      ".quiz-smpiu{position:absolute;right:0;top:-14px;font-weight:900;font-size:1rem;opacity:0;pointer-events:none}.quiz-smpiu.su{animation:quizSmPiu .7s ease-out}.quiz-smpiu.ok{color:#3ee0a8}.quiz-smpiu.no{color:#ff6b86}",
+      "@keyframes quizSmPiu{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}",
+      ".quiz-smpila{position:relative;flex:1 1 auto;min-height:140px}",
+      ".quiz-smcarta{position:absolute;inset:0;margin:auto;width:min(90%,340px);height:min(84%,230px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 16px;border-radius:24px;background:linear-gradient(180deg,#fffaf0,#f0e6d2);color:#1a1c33;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 -4px 0 rgba(0,0,0,.08);touch-action:none;cursor:grab;z-index:2}",
+      ".quiz-smcarta.dietro{z-index:1;transform:translateY(14px) scale(.93);background:linear-gradient(180deg,#e4d9c3,#cfc2a8);box-shadow:0 6px 16px rgba(0,0,0,.35);pointer-events:none}.quiz-smcarta.dietro>*{visibility:hidden}",   /* (la carta dopo: piena e senza scritta, la parola esce quando viene avanti) */
+      ".quiz-smcarta.entra{transition:transform .16s ease-out,opacity .16s ease-out}.quiz-smcarta.presa{cursor:grabbing}",
+      ".quiz-smcarta .w{max-width:100%;font-weight:900;font-size:var(--smf,2.3rem);line-height:1.12;overflow-wrap:normal;word-break:keep-all}",
+      ".quiz-smcarta .s{font-weight:700;font-size:1rem;color:#5b5f7a}",
+      ".quiz-smfermo{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:900;font-size:1.6rem}.quiz-smfermo.on{display:flex;animation:quizPop .4s cubic-bezier(.3,1.6,.5,1)}.quiz-smfermo small{font-size:1rem;font-weight:700;color:#cdd1e6}",
+      ".quiz-smaiuto{flex:none;text-align:center;font-weight:700;font-size:.92rem;color:#cdd1e6;min-height:1.25em;transition:opacity .4s}.quiz-smaiuto.via{opacity:0}",
+      ".quiz-smgl{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:7px;padding-top:4px}",
+      ".quiz-smgr{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}.quiz-smgr .nm{flex:0 0 32%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quiz-smgr .br{flex:1 1 auto;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.quiz-smgr .br i{display:block;height:100%;width:100%;background:#3ee0a8;transform-origin:left center;transform:scaleX(0);transition:transform .3s}.quiz-smgr b{flex:none;min-width:2.6em;text-align:right;color:#ffc247}",
+      ".quiz-smris{gap:10px;align-items:stretch;justify-content:center}",
+      ".quiz-smtit{flex:none;text-align:center;font-weight:900;font-size:1.3rem;line-height:1.2}",
+      ".quiz-smrighe{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}",
+      ".quiz-smriga{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(6,7,18,.45);font-weight:800}.quiz-smriga.io{box-shadow:0 0 0 2px rgba(255,194,71,.75)}",
+      ".quiz-smriga .md{flex:none;width:1.8em;text-align:center}.quiz-smriga .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quiz-smriga .gs{flex:none;font-size:.82rem;color:#cdd1e6;font-weight:700}",
+      ".quiz-smriga b{flex:none;min-width:3.6em;text-align:right;color:#3ee0a8;font-weight:900}.quiz-smriga b.neg{color:#ff8fa3}.quiz-smriga b.zero{color:#cdd1e6}",
+      ".quiz-smpremi{flex:none;display:flex;flex-direction:column;gap:5px;text-align:center;font-weight:800;font-size:.95rem;line-height:1.3}.quiz-smpremi em{font-style:normal;color:#ffc247}",
+      ".quiz-smris.entra .quiz-smriga{animation:quizEntra .35s ease both}.quiz-smris.entra .quiz-smpremi{animation:quizEntra .4s .3s ease both}",
     ].join("");
     document.head.appendChild(st);
   }
@@ -2514,13 +2980,14 @@
     ritardatari: RITARDATARI,
     riprende: true,
     riserva: true,
-    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa"; },
+    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa" + (imp.sfide === false ? " · niente sfide" : ""); },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>: ⭐ facile, ⭐⭐ media, ⭐⭐⭐ difficile.",
       "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende fino a 0.",
       "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti.",
       "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
-      "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria."
+      "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria.",
+      "🔀 A metà partita arriva una <b>sfida a sorpresa</b>: lo <b>Smistamento</b>. Una parola alla volta: trascinala dalla sua parte (es. Calciatore o Cantante?). Giusta <b>+100</b>, sbagliata <b>−100</b>: chi è veloce ne fa di più. Le parole sono le stesse per tutti, ma ognuno le vede in un ordine diverso. Chi ospita può spegnere le sfide nel ⚙️ («🔀 Sfide speciali»)."
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
@@ -2534,6 +3001,17 @@
         g.appendChild(b);
       });
       box.appendChild(g);
+      // 🔀 le sfide speciali (oggi lo Smistamento): accese di partenza; spente = solo le categorie
+      dove.sfide = true;
+      box.appendChild(el("div", { class: "etichetta", text: "🔀 Sfide speciali" }));
+      var gs = el("div", { class: "modo-griglia", style: "grid-template-columns:repeat(2,1fr)" });
+      [[true, "Sì", "Una sfida a sorpresa a metà partita"], [false, "No", "Solo il quiz"]].forEach(function (x) {
+        var b = el("button", { class: "modo-chip" + (x[0] ? " attiva" : ""), "data-sfide": x[0] ? "si" : "no", style: "justify-content:center;flex-direction:column", onclick: function () {
+          dove.sfide = x[0]; [].forEach.call(gs.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva");
+        } }, [el("div", { class: "mt", text: x[1] }), el("div", { class: "md", text: x[2] })]);
+        gs.appendChild(b);
+      });
+      box.appendChild(gs);
     },
     avvia: function (t) {
       if (t.linkParams && t.linkParams.stanza) return ospite(t, t.linkParams.stanza);
