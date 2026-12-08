@@ -431,8 +431,14 @@
     (pcLargo() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" +
       "#app:has(> .schermata.g-timeline .st-vista){max-width:var(--col-largo,1320px)}" +
       ".g-timeline .st-vista{max-width:none}" +
-      // (lo sfondo di Gemini, quando c'è: dietro tutta la schermata del gioco, con un velo scuro perché le carte si leggano sempre)
-      ".tl-sfondo-pc .g-timeline .st-vista{background:linear-gradient(rgba(8,10,24,.42),rgba(8,10,24,.42)),url(" + SFONDO_PC + ") center/cover no-repeat,#0b0d1c}" +
+      // (lo sfondo di Gemini, quando c'è: dietro TUTTA la finestra, non solo dietro la colonna del gioco, con un velo scuro perché
+      // le carte si leggano sempre. Sta nel fondo fisso della pagina, body::after, grande quanto la finestra; la schermata e la colonna
+      // diventano trasparenti. Ancorato in basso: lo skyline, dalle piramidi al razzo, non si taglia mai. Più largo del 16:9 (2560x1080)
+      // copre tutto e si taglia un po' di cielo in alto; più stretto (1440x1080) resta largo quanto la finestra e sopra continua il cielo)
+      ".tl-sfondo-pc body:has(.schermata.g-timeline .st-vista)::after{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;" +
+        "background:linear-gradient(rgba(8,10,24,.42),rgba(8,10,24,.42)),url(" + SFONDO_PC + ") center bottom/cover no-repeat,#0b0d1c}" +
+      "@media (max-aspect-ratio:16/9){.tl-sfondo-pc body:has(.schermata.g-timeline .st-vista)::after{background-size:auto,100% auto}}" +
+      ".tl-sfondo-pc .schermata.g-timeline,.tl-sfondo-pc .g-timeline .st-vista{background:transparent}" +
       ".g-timeline .st-sch-in>.tl-mano,.g-timeline .st-sch-in>.tl-timer{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
       ".g-timeline .st-barra>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}" +
       ".g-timeline .tl-scroll{container-type:size;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;margin:0 -12px;padding:4px 24px 10px;" +

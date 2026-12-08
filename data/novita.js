@@ -15,6 +15,7 @@ window.SG_NOVITA = [
     descrizione: [
       "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
       "👀 Carte, anni e tasti si leggono bene come prima.",
+      "🖼️ Sugli schermi grandi lo sfondo riempie tutta la finestra: le piramidi a sinistra e il razzo a destra si vedono sempre.",
       "📱 Sul telefono non cambia niente."
     ]
   },
