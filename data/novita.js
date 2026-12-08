@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 556,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la giornata e le pagelle della Mini Asta più grandi",
+    descrizione: [
+      "⚽ La giornata di Serie A usa tutto lo schermo: il campo è largo da un bordo all'altro.",
+      "📋 Le pagelle stanno al centro, con nomi, voti e fantavoti molto più grandi: si leggono anche da lontano.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 555,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, la Mini Asta e Parole in Codice larghe",
