@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 557,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, Disegna e Indovina con la lavagna grande",
+    descrizione: [
+      "✏️ Sul computer la lavagna è alta quanto lo schermo e a destra ci sono colori, strumenti, chat e giocatori, come nei giochi di disegno da computer: si disegna più grande e si legge tutta la chat.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 556,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, la giornata e le pagelle della Mini Asta più grandi",

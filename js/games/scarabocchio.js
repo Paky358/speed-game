@@ -161,6 +161,10 @@
   var COLORI = ["#1d1d27", "#868e96", "#8b5a2b", "#e03131", "#fd7e14", "#fcc419", "#2f9e44", "#3bc9db", "#1971c2", "#7048e8", "#f06595", "#f5c6a0",
     "#a5d8ff", "#b2f2bb", "#fcc2d7", "#fff3bf", "#ffffff", "#ffffff"];   // l'ultimo è il BIANCO vero (29 nov 2026): in fondo, così sui telefoni con l'app di prima diventa la gomma, che è bianca uguale
   var NOMI_COL = ["Nero", "Grigio", "Marrone", "Rosso", "Arancione", "Giallo", "Verde", "Azzurro", "Blu", "Viola", "Rosa", "Pelle", "Cielo", "Erba", "Rosa chiaro", "Crema", "Gomma", "Bianco"];
+  // 🖥️ (8 dic 2026, chat «💻 Tutti i giochi belli sul computer») sul computer la lavagna a sinistra, alta quanto lo schermo, e a destra
+  // strumenti, giocatori e chat (come nei giochi di disegno da computer). false = la colonna di sempre. Sul telefono non cambia niente.
+  var PC_LARGO = true;
+  function pcLargo() { return (PC_LARGO || window.__pcLargo === true) && !!(window.SG && SG.computer && SG.computer()); }
   var GOMMA = 16, BIANCO = 17;                                 // (la gomma resta il 16: i numeri dei colori viaggiano nei tratti)
   var SPESSORI = [4, 10, 18, 32, 56];                          // 5 grandezze, dalla finissima alla grossa (in unità della lavagna), anche per la gomma
   var NOMI_SP = ["Finissimo", "Sottile", "Medio", "Grosso", "Grossissimo"];
@@ -515,7 +519,15 @@
       ".oro.g-scarabocchio .sb-perche{color:var(--o-ambra)}",
       ".oro.g-scarabocchio .sb-gal img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
       ".oro.g-scarabocchio.sb-grande{background:rgba(9,11,22,.94);color:var(--o-testo)}",   // (il disegno ingrandito: velo scuro, come tutto il resto della notte)
-      ".oro.g-scarabocchio.sb-grande img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta)}"
+      ".oro.g-scarabocchio.sb-grande img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta)}",
+      // 🖥️ sul computer (classe «pc», la mette misura() solo con pcLargo()): la lavagna a sinistra, a destra strumenti, giocatori e chat
+      "#app:has(> .schermata .sb-scena.pc){max-width:var(--col-largo,1320px)}",
+      ".sb-scena.pc{max-width:var(--col-largo,1320px);display:grid;grid-template-columns:auto var(--sb-lato,360px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;column-gap:14px;justify-content:center;padding:0 10px 10px}",
+      ".sb-scena.pc>.sb-barra{grid-column:1/-1;grid-row:1}.sb-scena.pc>.sb-lav{grid-column:1;grid-row:2/-1;align-self:start}",
+      ".sb-scena.pc>.sb-riga{grid-column:2;grid-row:2;padding:0 0 8px}.sb-scena.pc>.sb-chat{grid-column:2;grid-row:3;border-radius:14px 14px 0 0;background:rgba(255,255,255,.04);padding:10px 12px}",
+      ".sb-scena.pc>.sb-scrivi{grid-column:2;grid-row:4;border-radius:0 0 14px 14px;padding:8px}.sb-scena.pc>.sb-basso{grid-column:2;grid-row:5;border-radius:0 0 14px 14px}.sb-scena.pc>.sb-posto-targa{grid-column:2;grid-row:6}",
+      ".sb-scena.pc .sb-gente{flex-wrap:wrap;overflow:visible}.sb-scena.pc .sb-msg{font-size:1rem}.sb-scena.pc .sb-tavolozza,.sb-scena.pc .sb-attrezzi{max-width:none}.sb-scena.pc .sb-col{max-width:30px}",
+      ".sb-scena.pc .sb-barra{padding:8px 0}.sb-scena.pc .sb-centro{font-size:1.15rem}.sb-scena.pc .sb-tempo{font-size:1.05rem}.sb-scena.pc .sb-giro{font-size:.85rem}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -797,8 +809,9 @@
     // ----- misure: la lavagna più grande possibile, lasciando spazio alla chat -----
     function misura() {
       if (!document.body.contains(scena)) return;
+      var pc = pcLargo(); scena.classList.toggle("pc", pc);   // 🖥️ (sul computer non c'è la tastiera del telefono: niente «scrive» né «fianco»)
       var W = scena.clientWidth, Ht = scena.clientHeight; if (!W || !Ht) return;
-      var scrive = document.activeElement === inp && !inp.disabled;
+      var scrive = !pc && document.activeElement === inp && !inp.disabled;
       scena.classList.toggle("scrive", scrive);   // tastiera aperta: via le figurine
       scena.classList.remove("fianco");
       if (W !== largoParola) fittaParola();
@@ -806,6 +819,11 @@
       var hMax = Ht - fisso - (scrive ? 66 : (puoi ? 40 : 84)) - 8;   // chi disegna non scrive: a lui basta meno chat; con la tastiera almeno 3 righe di chat
       var cw = Math.min(W - 10, 720), ch = Math.round(cw * LH / LW);
       if (ch > hMax) { ch = Math.max(110, hMax); cw = Math.round(ch * LW / LH); }
+      if (pc) {   // 🖥️ la lavagna alta quanto lo schermo, a destra una colonna di 300-380 px
+        var lato = Math.max(300, Math.min(380, Math.round(W * 0.27))); scena.style.setProperty("--sb-lato", lato + "px");
+        var hP = Ht - barra.offsetHeight - 14, wP = W - lato - 14 - 24;
+        cw = wP; ch = Math.round(cw * LH / LW); if (ch > hP) { ch = hP; cw = Math.round(ch * LW / LH); }
+      }
       if (scrive) {   // ⌨️ con la tastiera: a fianco (chat a destra, larga almeno 136) se la lavagna viene più grande
         var hF = Ht - fisso - 8, wF = W - 10 - 136, chF = Math.round(wF * LH / LW);
         if (chF > hF) { chF = hF; wF = Math.round(chF * LW / LH); }
