@@ -176,6 +176,15 @@
   var CH_VISTI = "sg-prezzo-visti", CH_VETR = "sg-prezzo-vetrine";
   function leggiLS(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function scriviLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Qui sono i prodotti dell'offerta: l'ospite segna quello che vede (vm.prod.id).
+  var VISTE_AMICI = 300, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { return leggiLS(CH_VISTI).slice(-VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaProdotto(id) { if (typeof id !== "string" || !id || id === ULTIMA_VISTA) return; ULTIMA_VISTA = id; scriviLS(CH_VISTI, leggiLS(CH_VISTI).filter(function (x) { return x !== id; }).concat([id]).slice(-300)); }
   // il cesto della partita: i prodotti delle categorie accese, mai due volte nella partita e (finché ce ne sono) mai quelli
   // usciti nelle ultime serate su questo telefono (gli ultimi 300). usati = { id: 1 } dei prodotti già usciti nella partita:
   // sta nello stato della partita (H.usati), così dopo una ripresa non tornano gli stessi
@@ -183,11 +192,12 @@
     usati = usati || {}; var visti = {};
     leggiLS(CH_VISTI).forEach(function (id) { visti[id] = 1; });
     function nuovo(p) { return !visti[p.id]; }
+    function maiVisto(p) { return !visti[p.id] && !AMICI[impronta(p.id)]; }   // 👥 nemmeno dagli amici
     function pesca(filtro, n) {
       n = n || 1;
       var tutti = prodotti().filter(function (p) { return !usati[p.id]; });
       var acc = tutti.filter(function (p) { return cats.indexOf(p.cat) >= 0; });
-      var liste = [acc.filter(nuovo), acc, tutti.filter(nuovo), tutti], out = [];
+      var liste = [acc.filter(maiVisto), acc.filter(nuovo), acc, tutti.filter(maiVisto), tutti.filter(nuovo), tutti], out = [];
       for (var q = 0; q < liste.length && out.length < n; q++) {
         var l = mescola(liste[q].filter(function (p) { return out.indexOf(p) < 0 && (!filtro || filtro(p)); }));
         out = out.concat(l.slice(0, n - out.length));
@@ -313,6 +323,7 @@
         onMsg: function (id, m) {
           if (!m || !m.t) return;
           if (m.t === "join") {
+            prendiViste(m);
             delete attesi[id];   // (dopo una ripresa: è tornato)
             var p0 = pById(id), nomeJ = String(m.nome || "Amico").slice(0, 16);
             if (p0 && !p0.omino) p0.omino = avatarValido(m.omino);
@@ -1038,11 +1049,11 @@
       s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" }));
       t.mostra(s);
       G.rete = SGNet.entra(codice, {
-        onAperto: function (id) { G.myId = id; cb.myId = id; G.rete.invia({ t: "join", nome: G.nome, omino: t.mioOmino(G.nome) }); },
+        onAperto: function (id) { G.myId = id; cb.myId = id; G.rete.invia({ t: "join", nome: G.nome, omino: t.mioOmino(G.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== G.myId) return;   // era per un altro telefono
-          if (m.t === "vm") { G.vm = m.vm; disegnaVM(t, m.vm, cb); }
+          if (m.t === "vm") { G.vm = m.vm; if (m.vm && m.vm.prod && m.vm.prod.id) segnaProdotto(m.vm.prod.id); disegnaVM(t, m.vm, cb); }
           else if (m.t === "priv") privatoR(m);
         },
         // l'host ha chiuso apposta: sulla classifica finale resta la classifica (lo dice il core); altrimenti si esce

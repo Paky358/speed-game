@@ -284,6 +284,20 @@
   // =========================================================
   //  LA SCELTA DEI MEMI (sul telefono di chi tiene la partita)
   // =========================================================
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Qui sono gli id dei meme (corti): l'ospite segna il suo meme e quelli che vota.
+  var VISTE_AMICI = 600, AMICI = {}, N_AMICI = 0;
+  function vistePerJoin() { return leggi(MEM_USCITE, []).slice(0, VISTE_AMICI); }   // (i più recenti sono in cima)
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (id) { if (typeof id === "string" && id.length <= 12 && !AMICI[id]) { AMICI[id] = 1; N_AMICI++; } }); }
+  function segnaVista(id) {
+    if (typeof id !== "string" || !id || id.length > 12) return;
+    var u = leggi(MEM_USCITE, []); if (!Array.isArray(u) || u[0] === id) return;
+    u = u.filter(function (x) { return x !== id; }); u.unshift(id);
+    var ricorda = Math.min(1500, Math.floor(lista().length * 0.7)); if (u.length > ricorda) u.length = ricorda;
+    scrivi(MEM_USCITE, u);
+  }
   function Mazzo() {
     var L = lista(), usciti = leggi(MEM_USCITE, []), rotte = leggi(MEM_ROTTE, {}), oggi = Date.now();
     Object.keys(rotte).forEach(function (k) { if (oggi - rotte[k] > 7 * 864e5) delete rotte[k]; });   // un'immagine rotta si riprova dopo una settimana
@@ -292,13 +306,16 @@
     function libero(m) { return m && !rotte[m[0]] && !M.inPartita[m[0]] && usciti.indexOf(m[0]) < 0; }
     // pesca un meme: i più famosi escono più spesso (peso che scende con la posizione nell'elenco di Imgflip: a memoria vuota
     // circa 6 volte su 10 uno dei primi 300, 3 su 10 uno dei primi 100; poi la memoria li mette da parte e arrivano gli altri)
-    M.pesca = function (cond, tutti) {
+    // (amici: true = vanno bene anche quelli già visti dagli amici; prima si prova senza)
+    M.pesca = function (cond, tutti, amici) {
       var c = [], tot = 0;
       for (var i = 0; i < L.length; i++) {
         var m = L[i]; if (!(tutti ? m && !rotte[m[0]] && !M.inPartita[m[0]] : libero(m)) || (cond && !cond(m, i))) continue;
+        if (!tutti && !amici && N_AMICI && AMICI[m[0]]) continue;
         var w = Math.pow(1 + i / 150, -1.6) * (M.verificati[m[0]] ? 3 : 1); c.push([m, w]); tot += w;
       }
       if (!c.length) {
+        if (!tutti && !amici && N_AMICI) return M.pesca(cond, tutti, true);   // finiti quelli mai visti da nessuno: quelli visti solo dagli amici
         if (cond || tutti) return null;   // finito solo un gruppo (per esempio i famosi): chi chiama ripiega su tutto l'elenco
         usciti = []; scrivi(MEM_USCITE, usciti);   // finito tutto l'elenco: si ricomincia a dimenticare
         for (var j = 0; j < L.length; j++) if (!rotte[L[j][0]] && !M.inPartita[L[j][0]]) { c.push([L[j], 1]); tot += 1; }
@@ -411,6 +428,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (!p && !t.puoSedersi(id, nome)) {
             if (!H.guarda.some(function (x) { return x.id === id; })) H.guarda.push({ id: id, nome: nome });
@@ -711,12 +729,12 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
-          if (m.t === "vm") { S.vm = m.vm; disegna(t, m.vm, cb); }
-          else if (m.t === "tuo" || m.t === "mio") { cb.ultimo = m; cb.onPriv(m); }
+          if (m.t === "vm") { S.vm = m.vm; if (m.vm && m.vm.voto && m.vm.voto.rec) segnaVista(m.vm.voto.rec[0]); disegna(t, m.vm, cb); }
+          else if (m.t === "tuo" || m.t === "mio") { if (m.t === "tuo" && m.rec) segnaVista(m.rec[0]); cb.ultimo = m; cb.onPriv(m); }
         },
         onChiuso: function (perche) { errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },
         onErrore: function () { if (S.rete) S.rete.chiudi(); erroreRete(t, "Non riesco a entrare nella stanza.", collega); }

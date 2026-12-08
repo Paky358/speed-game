@@ -777,6 +777,29 @@
     if (!carta) return;
     var v = leggiViste(); v[chiaveEv(carta)] = Date.now(); scriviViste(v);
   }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   Qui la chiave è «categoria|titolo» (i «📸 ricordi» no: non sono nel mazzo). Il mazzo si fa in saletta, prima che arrivino
+  //   tutti: quando comincia la partita le carte viste solo dagli amici scendono sotto quelle mai viste (riordinaAmici).
+  var VISTE_AMICI = 600, AMICI = {}, N_AMICI = 0, SEGNATE = {};
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var v = leggiViste(); return Object.keys(v).sort(function (a, b) { return v[b] - v[a]; }).slice(0, VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8 && !AMICI[h]) { AMICI[h] = 1; N_AMICI++; } }); }
+  // (l'ospite: la carta in mano e quelle sulla linea, anche quelle di partenza, come le segna chi tiene il mazzo)
+  function segnaVisteOspite(carte) {
+    var nuove = (carte || []).filter(function (c) { return c && !c.autore && c.cat && c.cat !== "noi" && typeof c.titolo === "string" && !SEGNATE[c.cat + "|" + c.titolo]; });
+    if (!nuove.length) return;
+    var v = leggiViste(), ora = Date.now(); nuove.forEach(function (c) { var k = c.cat + "|" + c.titolo; SEGNATE[k] = 1; v[k] = ora; }); scriviViste(v);
+  }
+  // (si pesca dalla fine: sotto quelle già viste qui, poi quelle viste solo dagli amici, in cima quelle mai viste da nessuno)
+  function riordinaAmici(m) {
+    if (!N_AMICI || !m || !m.length) return m;
+    var v = leggiViste(), propri = [], amici = [], nuove = [];
+    m.forEach(function (c) { var k = chiaveEv(c); (v[k] ? propri : AMICI[impronta(k)] ? amici : nuove).push(c); });
+    var r = propri.concat(amici, nuove); for (var i = 0; i < r.length; i++) m[i] = r[i];
+    return m;
+  }
   // il mazzo nuovo: in cima (in fondo all'array: si pesca con pop) quelle mai viste, sotto quelle già viste
   function mazzoNuovo(imp) {
     var tutte = pescaDati(imp), v = leggiViste(), ora = Date.now(), cambiato = false, k;
@@ -2475,6 +2498,7 @@
         if (m.t === "ricordi") { if (!st.iniziata && prendiRicordi(id, g ? g.nome : String(m.nome || "Amico").slice(0, 16), m.l)) bd(); return; }
         if (m.t === "join" && !st.iniziata && m.ricordi) prendiRicordi(id, g ? g.nome : String(m.nome || "Amico").slice(0, 16), m.ricordi);
         if (m.t === "join") {
+          prendiViste(m);
           if (g) { torna(g); return; }   // c'era già (rientra, o si ricollega): stesso posto, rimando la foto
           var nomeJ = String(m.nome || "Amico").slice(0, 16);
           // nella Sala gioca solo chi è stato scelto: gli altri guardano (il loro id nella foto: sanno di essere entrati)
@@ -2592,6 +2616,7 @@
       st.annoDetto = null; st.doppio = false;
       st.carte = st.insieme ? carteInsieme(carteIns, st.mazzo.length) : carteGiuste(st.carte, st.mazzo.length, st.giocatori.length);
       st.giocatori.forEach(function (g) { g.restano = st.carte; g.punti = 0; g.via = false; g.cambio = false; });
+      riordinaAmici(st.mazzo);   // 👥 quelle viste dagli amici sotto
       st.linea = cartePartenza(st.mazzo);
       // «📸 I nostri ricordi» di chi c'è (anche di chi guarda), sparsi tra le carte che si giocheranno
       st.ricPool = [];
@@ -2732,6 +2757,7 @@
       st.insieme = false; st.iniziata = true; st.giro = 0; st.mosse = {}; st.avanti = {}; st.esitoT = null; st.esitoL = null;
       st.spar = null; st.lin = {}; st.linea = []; st.ricPool = []; st.annoOn = false; st.annoDetto = null; st.doppio = false;
       st.vinci = vinciDi(imp); st.carte = st.vinci;
+      riordinaAmici(st.mazzo);   // 👥 quelle viste dagli amici sotto
       // le carte di partenza: due a testa, già girate, diverse per ognuno (non contano per vincere)
       st.giocatori.forEach(function (g) {
         g.ok = 0; g.punti = 0; g.fin = 0; g.restano = 1; g.via = false; g.cambio = false;
@@ -3006,7 +3032,7 @@
       if (t.nomeProfilo && t.nomeProfilo()) { input.value = t.nomeProfilo(); bEntra.click(); }   // entra da solo col nome del profilo di questo telefono
     }
     // chi entra porta i suoi «📸 ricordi» (fatti e anni li vede solo l'host)
-    function entrata() { var r = mieiRicordi(), m = { t: "join", nome: S.nome, omino: mioAvatar(S.nome) }; if (r.length) m.ricordi = r; return m; }
+    function entrata() { var r = mieiRicordi(), m = { t: "join", nome: S.nome, omino: mioAvatar(S.nome), viste: vistePerJoin() }; if (r.length) m.ricordi = r; return m; }
     // se l'host mi vede "scollegato" (il mio rientro si è perso) glielo ripeto ogni 3 secondi finché non torno dentro
     // (in saletta senza di me ci pensa il collegamento: ripete da solo "sono entrato")
     function controllaVia(vm) {
@@ -3033,6 +3059,7 @@
           }
           if (m.t === "vm" && m.vm) {
             var vm = m.vm, primo = !S.vm;
+            if (vm.fase !== "lobby") segnaVisteOspite([vm.carta].concat(vm.linea || []));
             vm._fino = vm.resta != null ? Date.now() + vm.resta : null;   // l'ora di fine col MIO orologio
             vm._spia = S.spia && S.spia.n === vm.n ? S.spia : null;
             tracciaOspite(S, vm, codice); S.vm = vm; controllaVia(vm); disegna();

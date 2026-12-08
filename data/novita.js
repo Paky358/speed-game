@@ -21,6 +21,33 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 562,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente carte e parole ripetute quando cambia chi ospita, in altri 7 giochi",
+    descrizione: [
+      "Anche in Una Vita Perfetta… Quasi, Disegna e Indovina, Parole in Codice, Una parola sola, Indovina il Paese, Il Muro e Indovina il prezzo ognuno ricorda quello che ha già visto, anche da ospite.",
+      "Chi ospita pesca prima le carte, le parole, i piatti e i prodotti che non ha visto nessuno della stanza."
+    ]
+  },
+  {
+    v: 561,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente domande ripetute quando cambia chi ospita, anche negli altri giochi",
+    descrizione: [
+      "Come nel Quiz: ognuno ricorda le domande, le carte e le parole che ha già visto, anche quando gioca da ospite, e chi ospita pesca prima quelle che non ha visto nessuno.",
+      "Vale per Tutti d'Accordo, La Balla Colossale, L'Infiltrato, Memata, Stessa Lunghezza d'Onda e La linea del tempo. In Chi di Noi? c'era già: ora valgono anche le missioni del ritratto finale."
+    ]
+  },
+  {
+    v: 560,
+    data: "8 dicembre 2026",
+    titolo: "💡 Il Quiz: il ghiaccio a passi e niente domande ripetute",
+    descrizione: [
+      "🧊 Il ghiaccio si scioglie a passi: appena arriva non si legge niente, a ogni colpo si legge un po' di più e quando manca l'ultimo colpo la risposta si legge, sfocata.",
+      "👥 Niente più domande ripetute quando cambia chi ospita: ognuno ricorda le domande che ha già visto, anche da ospite, e chi ospita le evita tutte. Vale anche per Indovina il Numero."
+    ]
+  },
+  {
     v: 559,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, Indovina il prezzo più grande",

@@ -184,6 +184,19 @@
   function mazzi() { return (window.SG_UNAPAROLA || []).filter(function (m) { return m && m.id && m.parole; }); }
   function mazzoDi(id) { return mazzi().filter(function (m) { return m.id === id; })[0] || null; }
   function paroleDi(id) { var m = mazzoDi(id); return m ? m.parole.split("|").filter(Boolean) : []; }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna la parola che vede alla fine del turno.
+  var VISTE_AMICI = 300, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var u = leggi(CHIAVE_USATE); return Array.isArray(u) ? u.slice(-VISTE_AMICI).map(impronta) : []; }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaVista(w) {
+    if (typeof w !== "string" || !w || w === ULTIMA_VISTA) return; ULTIMA_VISTA = w;
+    var u = leggi(CHIAVE_USATE); if (!Array.isArray(u)) u = [];
+    u = u.filter(function (x) { return x !== w; }); u.push(w); scrivi(CHIAVE_USATE, u.slice(-300));
+  }
   // pesca una parola dai mazzi scelti: mai una già uscita in questa partita, e quelle uscite di recente su questo telefono no
   function pesca(R, usate) {
     var pool = [];
@@ -192,6 +205,7 @@
     if (!pool.length) pool = ["GATTO"];
     var rec = leggi(CHIAVE_USATE); if (!Array.isArray(rec)) rec = [];
     var l = pool.filter(function (w) { return usate.indexOf(w) < 0 && rec.indexOf(w) < 0; });
+    var mai = l.filter(function (w) { return !AMICI[impronta(w)]; }); if (mai.length) l = mai;   // (prima quelle che non ha visto nessuno)
     if (!l.length) l = pool.filter(function (w) { return usate.indexOf(w) < 0; });
     if (!l.length) l = pool;
     var w = l[rnd(l.length)];
@@ -299,6 +313,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           // nella Sala, se siete più dei posti, gioca chi ha scelto l'host: gli altri guardano (col loro id nella foto)
@@ -652,11 +667,11 @@
       attesa();
       S.rete = SGNet.entra(codice, {
         // il "join" lo ripete il collegamento finché il mio id non compare nella foto dell'host
-        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== cb.myId) return;   // era per un altro telefono
-          if (m.t === "vm") { disegna(t, m.vm, cb); if (serveSeg(m.vm, cb)) cb.chiedi(); }
+          if (m.t === "vm") { if (m.vm && m.vm.parola) segnaVista(m.vm.parola); disegna(t, m.vm, cb); if (serveSeg(m.vm, cb)) cb.chiedi(); }
           else if (m.t === "seg" || m.t === "no") riceviPrivato(cb, m);
         },
         onChiuso: function (perche) { errore(t, perche && perche.sparito ? "L'host non è tornato: la stanza è chiusa." : "L'host ha chiuso la partita."); },

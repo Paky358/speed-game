@@ -35,6 +35,7 @@
 // quiz-b11 👀 (6 dic 2026) la rivelazione a passi: prima le sbagliate una alla volta, poi la giusta, poi i punti, uguale su tutti (NON con --veloce).
 // quiz-b12 👀 (6 dic 2026) chi tiene la partita va via un attimo, un amico la prende, lui torna da giocatore: tutti vedono ancora le sue scelte.
 // quiz-b13 ⭐ (6 dic 2026) facile, media e difficile: 400, 500 e 600, più tempo alla difficile, le stelline, la Fretta uguale, la memoria per livello.
+// quiz-b16 👥 (8 dic 2026) le domande già viste da tutti: ospita Paky, poi Giulia: nessuna domanda ripetuta.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
 //    partita: le prove li tirano lì (X.tira: il potere, poi la persona) e X.gioca tocca «Non tiro» per chi non ha un compito (opz.poteri
 //    per fare qualcosa in quella schermata). Al risultato e all'annuncio non si tira più.
@@ -1108,7 +1109,7 @@
           function sfocata(b) { return /blur\(/.test(L.getComputedStyle(b.querySelector(".tx")).filter); }
           function conto(b) { var x = b.querySelector(".quiz-ghiaccio:not(.rotto) .quiz-gb b"); return x ? x.textContent : "aperta"; }
           rr.forEach(function (b, j) {
-            var gl = b.querySelector(".quiz-ghiaccio"), a = gl ? alfa(L.getComputedStyle(gl).backgroundColor) : 0;
+            var gl = b.querySelector(".quiz-ghiaccio .quiz-gvel") || b.querySelector(".quiz-ghiaccio"), a = gl ? alfa(L.getComputedStyle(gl).backgroundColor) * +L.getComputedStyle(gl).opacity : 0;   // (❄️ dall'8 dic lo smeriglio sta nel velo)
             if (a < 0.7) no("il ghiaccio della risposta " + (j + 1) + " è troppo trasparente (" + a + ")");
             if (!sfocata(b)) no("sotto il ghiaccio la risposta " + (j + 1) + " si legge nitida");
           });
@@ -1126,6 +1127,19 @@
           if (!sfocata(ba) || conto(ba) !== "2") no("rotta una lastra, quella toccata 2 volte non è più com'era (" + conto(ba) + ")");
           if (rr.filter(function (b) { return b !== ba && b !== bg; }).some(function (b) { return conto(b) !== "4" || !sfocata(b); })) no("rotta una lastra, si sono aperte anche le altre (" + rr.map(conto).join(" · ") + ")");
           if (risposto(C, idL)) no("rompendo il ghiaccio è partita una risposta");
+          // ❄️ (8 dic 2026, il proprietario: «con un colpo più o meno riesce a leggere qualcosina… quando manca l'ultimo colpo… sfocata ma
+          //   leggibile») a passi: a ogni colpo il velo più chiaro e la scritta meno sfocata; manca l'ultimo = sfocatura sotto 1 px, velo sotto 0,35
+          function sfoc(b) { var m = /blur\(([\d.]+)px\)/.exec(L.getComputedStyle(b.querySelector(".tx")).filter); return m ? +m[1] : 0; }
+          function velo(b) { var x = b.querySelector(".quiz-ghiaccio:not(.rotto) .quiz-gvel"); return x ? +L.getComputedStyle(x).opacity : 0; }
+          var bc = rr[(g + 2) % 4], passi = [[sfoc(bc), velo(bc)]];
+          for (k = 0; k < 3; k++) { var gc = bc.querySelector(".quiz-ghiaccio:not(.rotto)"); if (gc) gc.dispatchEvent(new L.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 4 })); await W.dorme(380); passi.push([sfoc(bc), velo(bc)]); }
+          var pTxt = passi.map(function (p) { return p[0] + "px/" + p[1].toFixed(2); }).join(" → ");
+          if (conto(bc) !== "1") no("3 colpi e la lastra non dice 1 («" + conto(bc) + "»)");
+          for (k = 1; k < passi.length; k++) if (!(passi[k][0] < passi[k - 1][0] && passi[k][1] < passi[k - 1][1])) no("il ghiaccio non si schiarisce a ogni colpo (" + pTxt + ")");
+          if (!(passi[0][0] >= 3.5 && passi[0][1] > 0.95)) no("appena messo il ghiaccio la scritta non è quasi illeggibile (" + pTxt + ")");
+          if (!(passi[3][0] > 0 && passi[3][0] <= 1 && passi[3][1] <= 0.35)) no("manca l'ultimo colpo ma la scritta non è sfocata e leggibile (" + pTxt + ")");
+          if (risposto(C, idL)) no("i colpi sul ghiaccio sono diventati una risposta");
+          out.push("❄️ a passi: " + pTxt);
           var cocci = await guarda(500, "i cocci");
           out.push("🟢💣🧊 guardati " + n1 + " volte, anche a 360x620 e col fumo: tutto nei riquadri; una lastra per riquadro, fitta e con la scritta sfocata, ognuna col suo conto (" + rr.map(conto).join(" · ") + ")");
         } else if (m.indexOf("tarlo") >= 0) {
@@ -1854,4 +1868,49 @@
   }
   COPIONE.aggiungi(ID + "-b14", { nome: NOME + ": 👀 online in 2, a ogni categoria l'ospite vede il voto e le risposte di chi tiene la partita (rete lenta, orologio sfasato, app in secondo piano, voto cambiato)", fai: function () { return prova14(["Giulia"]); } });
   COPIONE.aggiungi(ID + "-b15", { nome: NOME + ": 👀 online in 3, a ogni categoria tutti vedono il voto e le risposte di chi tiene la partita (rete lenta, orologi sfasati, app in secondo piano, voto cambiato)", fai: function () { return prova14(["Giulia", "Luca"]); } });
+  // 👥 quiz-b16 (8 dic 2026, il proprietario: prima ha ospitato lui, poi la sua fidanzata, «sono riapparse alcune delle stesse domande»):
+  //   due partite di fila, 3 categorie con 2 domande per livello (le stesse nelle due partite). La 1ª la ospita Paky con Giulia; la 2ª la
+  //   ospita Giulia con Paky. Giulia da ospite ricorda le domande che ha visto; Paky entrando manda le sue: nella 2ª nessuna domanda della 1ª.
+  COPIONE.aggiungi(ID + "-b16", { nome: NOME + ": 👥 le domande già viste da tutti: ospita Paky, poi ospita Giulia, nessuna domanda ripetuta", fai: async function () {
+    var CAT = ["calcio", "storia", "cinema"];
+    function prepara(w) {   // 2 domande per livello nelle 3 categorie, sempre le stesse; le 3 categorie in ogni partita
+      CAT.forEach(function (c) { var l = w.SG_QUIZ_DOM[c], out = []; [1, 2, 3].forEach(function (d) { out = out.concat(l.filter(function (q) { return q[0] === d; }).slice(0, 2)); }); w.SG_QUIZ_DOM[c] = out; });
+      w.__quizOpz = [CAT.slice(), CAT.slice(1).concat(CAT[0]), [CAT[2], CAT[0], CAT[1]]];
+    }
+    function mem(w) { try { return JSON.parse(w.localStorage.getItem("sg-quiz-uscite") || "[]"); } catch (e) { return []; } }
+    async function partita(C, host) {
+      var viste = [];
+      await X.gioca(C, { domanda: async function (v) { var h = H(C); if (h && h.dom && viste.indexOf(h.dom.k) < 0) viste.push(h.dom.k); } });
+      return viste;
+    }
+    // 1ª partita: ospita Paky, Giulia entra
+    var r = await X.stanza(["Giulia"], 3), C = r.C, P = r.P;
+    if (!await W.aspetta(function () { return P.SG_QUIZ_DOM && P.SG_QUIZ_DOM[CAT[0]]; }, 8000)) return no("le domande non arrivano sul telefono di Paky");
+    prepara(P);
+    await X.comincia(C, P);
+    var uno = await partita(C);
+    if (uno.length !== 9) no("nella 1ª partita " + uno.length + " domande (dovevano essere 9)");
+    await W.dorme(600);
+    var mG = mem(F("Giulia")), mancano = uno.filter(function (k) { return mG.indexOf(k) < 0; });
+    if (mancano.length) no("Giulia da ospite non ricorda " + mancano.length + " domande che ha visto");
+    // 2ª partita: ospita Giulia, Paky entra (con le domande che ha visto lui)
+    // il giorno dopo: si riapre l'app dalla prima schermata (niente rientro nella stanza di prima)
+    function pulisci(n) { var m = W.BR.mem[n]; if (!m) return; ["sg-ultima-stanza", "sg-mia-stanza", "sg-ripresa", "sg-mia-sala"].forEach(function (k) { delete m.l[k]; }); Object.keys(m.s || {}).forEach(function (k) { delete m.s[k]; }); }
+    pulisci("Giulia"); pulisci("Paky");
+    var G = await W.apriTel("Giulia", { x: 0, prima: prima(3) });
+    var C2 = await W.apriStanza(G, NOME);
+    if (!await W.aspetta(function () { return G.SG_QUIZ_DOM && G.SG_QUIZ_DOM[CAT[0]]; }, 8000)) return no("le domande non arrivano sul telefono di Giulia");
+    prepara(G);
+    await W.apriTel("Paky", { hash: "gioco=" + ID + "&stanza=" + C2, x: 185, prima: prima(3) });
+    if (!await W.aspetta(function () { return !!chi(C2, "Paky"); }, 8000)) return no("Paky non entra nella stanza di Giulia");
+    var hG = G.__quizH && G.__quizH(), nv = hG && hG.visteAmici ? Object.keys(hG.visteAmici).length : 0;
+    if (nv < 9) no("Giulia che ospita ha ricevuto solo " + nv + " domande già viste da Paky");
+    await X.comincia(C2, G);
+    var due = await partita(C2);
+    var ripetute = due.filter(function (k) { return uno.indexOf(k) >= 0; });
+    if (due.length !== 9) no("nella 2ª partita " + due.length + " domande (dovevano essere 9)");
+    if (ripetute.length) no("nella 2ª partita (ospita Giulia) " + ripetute.length + " domande della 1ª: " + ripetute.join(", "));
+    errori();
+    return "1ª partita ospitata da Paky: 9 domande, Giulia da ospite le ricorda tutte · Paky entrando ne manda " + nv + " · 2ª partita ospitata da Giulia: 9 domande, nessuna ripetuta";
+  } });
 })();
