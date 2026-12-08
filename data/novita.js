@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 560,
+    data: "8 dicembre 2026",
+    titolo: "💡 Il Quiz: il ghiaccio a passi e niente domande ripetute",
+    descrizione: [
+      "🧊 Il ghiaccio si scioglie a passi: appena arriva non si legge niente, a ogni colpo si legge un po' di più e quando manca l'ultimo colpo la risposta si legge, sfocata.",
+      "👥 Niente più domande ripetute quando cambia chi ospita: ognuno ricorda le domande che ha già visto, anche da ospite, e chi ospita le evita tutte. Vale anche per Indovina il Numero."
+    ]
+  },
+  {
     v: 559,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, Indovina il prezzo più grande",

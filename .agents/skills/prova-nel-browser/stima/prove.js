@@ -624,4 +624,36 @@
     errori();
     return "in 2 sullo stesso telefono: tessera 2–10, " + stime + " stime, " + fiche + " puntate, " + passaggi + " passaggi di mano, nessuna domanda su di noi, fino alla classifica del core";
   } });
+  // 👥 stima-b10 (8 dic 2026, come nel Quiz: prima ospita uno, poi un altro, e tornavano le stesse domande): due partite di fila in 2 con
+  //   6 domande in tutto (le stesse sui due telefoni), 3 a partita. La 1ª la ospita Paky con Giulia, la 2ª Giulia con Paky: nella 2ª
+  //   nessuna domanda della 1ª (Giulia da ospite le ricorda, Paky entrando manda le sue).
+  COPIONE.aggiungi(ID + "-b10", { nome: NOME + ": 👥 le domande già viste da tutti: ospita Paky, poi ospita Giulia, nessuna domanda ripetuta", fai: async function () {
+    function prepara(w) { w.SG_STIMA_DOMANDE = w.SG_STIMA_DOMANDE.slice(0, 6); w.__stimaDomande = 3; }
+    function mem(w) { try { return (JSON.parse(w.localStorage.getItem("sg-stima-uscite") || "{}").v) || []; } catch (e) { return []; } }
+    async function partita(C) { var viste = []; await X.gioca(C, { giro: function (v) { if (v.q && v.q.id && viste.indexOf(v.q.id) < 0) viste.push(v.q.id); } }); return viste; }
+    var r = await X.stanza(["Giulia"]), C = r.C, P = r.P;
+    if (!await W.aspetta(function () { return P.SG_STIMA_DOMANDE && P.SG_STIMA_DOMANDE.length; }, 8000)) return no("le domande non arrivano sul telefono di Paky");
+    prepara(P);
+    await X.comincia(C, P);
+    var uno = await partita(C);
+    if (uno.length !== 3) no("nella 1ª partita " + uno.length + " domande (dovevano essere 3)");
+    await W.dorme(600);
+    var mG = mem(F("Giulia")), mancano = uno.filter(function (id) { return mG.indexOf(id) < 0; });
+    if (mancano.length) no("Giulia da ospite non ricorda " + mancano.length + " domande che ha visto");
+    // il giorno dopo: si riapre l'app dalla prima schermata (niente rientro nella stanza di prima)
+    function pulisci(n) { var m = W.BR.mem[n]; if (!m) return; ["sg-ultima-stanza", "sg-mia-stanza", "sg-ripresa", "sg-mia-sala"].forEach(function (k) { delete m.l[k]; }); Object.keys(m.s || {}).forEach(function (k) { delete m.s[k]; }); }
+    pulisci("Giulia"); pulisci("Paky");
+    var G = await W.apriTel("Giulia", { x: 0 });
+    var C2 = await W.apriStanza(G, NOME);
+    if (!await W.aspetta(function () { return G.SG_STIMA_DOMANDE && G.SG_STIMA_DOMANDE.length; }, 8000)) return no("le domande non arrivano sul telefono di Giulia");
+    prepara(G);
+    await W.apriTel("Paky", { hash: "gioco=" + ID + "&stanza=" + C2, x: 185 });
+    if (!await W.aspetta(function () { return !!chi(C2, "Paky"); }, 8000)) return no("Paky non entra nella stanza di Giulia");
+    await X.comincia(C2, G);
+    var due = await partita(C2), rip = due.filter(function (id) { return uno.indexOf(id) >= 0; });
+    if (due.length !== 3) no("nella 2ª partita " + due.length + " domande (dovevano essere 3)");
+    if (rip.length) no("nella 2ª partita (ospita Giulia) " + rip.length + " domande della 1ª: " + rip.join(", "));
+    errori();
+    return "1ª partita ospitata da Paky: " + uno.join(", ") + " (Giulia da ospite le ricorda) · 2ª ospitata da Giulia: " + due.join(", ") + ", nessuna ripetuta";
+  } });
 })();

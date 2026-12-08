@@ -110,6 +110,15 @@
   var MEM_K = "sg-quiz-uscite";
   function memLeggi() { try { var a = JSON.parse(localStorage.getItem(MEM_K) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function memSegna(k) { try { var a = memLeggi().filter(function (x) { return x !== k; }); a.push(k); if (a.length > 5000) a = a.slice(-5000); localStorage.setItem(MEM_K, JSON.stringify(a)); } catch (e) {} }
+  // 👥 LE DOMANDE GIÀ VISTE DA TUTTI (8 dic 2026, il proprietario: prima ha ospitato lui, poi la sua fidanzata, «sono riapparse alcune delle
+  //   stesse domande… c'è un ordine fisso?»). Nessun ordine fisso (si pesca a caso): la memoria stava solo sul telefono di chi ospita. Ora
+  //   ognuno segna le domande che vede (anche chi gioca da ospite e chi guarda: segnaVista) e quando entra manda a chi tiene la partita le
+  //   sue ultime VISTE_AMICI (solo l'impronta, memHash); chi tiene la partita le evita tutte (pesca), come la Ruota.
+  var VISTE_AMICI = 800;
+  function memHash(k) { k = String(k); var i = k.indexOf("|"); return i >= 0 ? k.slice(i + 1) : k; }
+  function vistePerJoin() { return memLeggi().slice(-VISTE_AMICI).map(memHash); }
+  var ULTIMA_VISTA = null;
+  function segnaVista(vm) { var k = vm && vm.dom && vm.dom.k; if (k && k !== ULTIMA_VISTA && (vm.passo === "domanda" || vm.passo === "risultato")) { ULTIMA_VISTA = k; memSegna(k); } }
 
   // =========================================================
   //  HOST: tiene la partita vera e manda a tutti la "foto" (vm)
@@ -123,7 +132,7 @@
     var IO = t.mioId || "host";   // chi tiene la partita (dopo un subentro è il vice, col suo id da amico): MAI "host" fisso
     var lung0 = !prova && LUNGHEZZE[imp.lung] ? imp.lung : "normale";   // (la prova: 15 domande, come la Normale)
     var H = { fase: "lobby", codice: "…", pronta: false, lung: lung0, giri: LUNGHEZZE[lung0], giro: 0, nd: 0, nq: 0, partita: 0, passo: "voto", prima: null,
-      classifica: null, scadenza: 0, avvio: 0, esce: 0, to: null, rip: 0,
+      classifica: null, scadenza: 0, avvio: 0, esce: 0, to: null, rip: 0, visteAmici: {},
       players: [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), punti: 0, giuste: 0 }],
       guarda: [], prossimi: [],
       opz: [], voti: {}, offerte: [], usate: [], luce: null, luceFine: 0, cat: null,
@@ -133,6 +142,7 @@
     if (riprendo) {
       H = R.stato;
       H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = [];
+      H.visteAmici = (R.soloQui && R.soloQui.visteAmici) || H.visteAmici || {};   // 👥 (chi porta avanti la partita da vice: solo le sue; gli amici che rientrano le rimandano)
       ["opz", "offerte", "usate", "qui", "colpi", "colpiOra"].forEach(function (k) { if (!Array.isArray(H[k])) H[k] = []; });
       ["voti", "mani", "risp", "tirato", "colpitiCat", "passa", "mani0"].forEach(function (k) { if (!H[k] || typeof H[k] !== "object") H[k] = {}; });
       // 🪞 (5 dic 2026 sera) lo Specchio non c'è più: chi l'aveva in mano (una copia di prima) ne ha un altro che non aveva, quello in arrivo sparisce
@@ -203,6 +213,7 @@
         if (m.t === "foto") { if (H.fase !== "lobby") { rete.inviaVeloce({ t: "vm", vm: vm(), to: id }); if (H.fase === "gioco" && pById(id)) privato(id, manoMsg(id)); } return; }
         if (m.t === "join") {
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
+          if (Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) H.visteAmici[h] = 1; });   // 👥
           if (!p && !t.puoSedersi(id, nome)) {
             if (!H.guarda.some(function (x) { return x.id === id; })) H.guarda.push({ id: id, nome: nome });
             bd(); return;
@@ -298,9 +309,9 @@
       if (prova) return;   // (la prova da solo non riprende)
       if (H.fase === "lobby") return t.ricorda(null);
       var s = {};
-      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi") s[k] = H[k]; });
+      Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "prossimi" && k !== "visteAmici") s[k] = H[k]; });
       s.players = H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via }; });
-      t.ricorda(s);
+      t.ricorda(s, { visteAmici: H.visteAmici });   // (👥 le viste degli amici: solo qui, la copia per il vice resta leggera)
     }
     // 📸 (6 dic 2026) ogni foto ha il suo numero (nf): l'ospite che ne ha persa una se ne accorge dalla risposta all'ora e la richiede (foto)
     function bd() { H.nf = (H.nf || 0) + 1; var v = vm(); rete.invia({ t: "vm", vm: v }); ricorda(); disegna(t, v, cbHost); if (prova) pianificaBot(); }
@@ -468,7 +479,7 @@
     //   livello non c'è più, il livello più vicino (la partita non si ferma mai)
     var ORDINE_D = { 1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1] };
     function pesca(cat, nd) {
-      var lista = (window.SG_QUIZ_DOM || {})[cat] || [], mem = memLeggi(), pos = {};
+      var lista = (window.SG_QUIZ_DOM || {})[cat] || [], mem = memLeggi(), pos = {}, amici = H.visteAmici || {};
       mem.forEach(function (k, i) { pos[k] = i; });
       var pool = lista.map(function (q) { return { q: q, k: cat + "|" + hashQ(q[1]) }; }).filter(function (x) { return H.qui.indexOf(x.k) < 0; });
       if (!pool.length) pool = lista.map(function (q) { return { q: q, k: cat + "|" + hashQ(q[1]) }; });
@@ -476,9 +487,14 @@
       for (var j = 0; j < ord.length && !scelta; j++) {
         var c = pool.filter(function (x) { return livDi(x.q[0]) === ord[j]; });
         if (!c.length) continue;
-        var mai = c.filter(function (x) { return pos[x.k] == null; });
+        // 👥 il «quando»: mai vista da nessuno = null; vista solo da un amico = −1 (come la più vecchia); vista qui = il suo posto nella memoria
+        var quando = function (x) { return pos[x.k] != null ? pos[x.k] : amici[memHash(x.k)] ? -1 : null; };
+        var mai = c.filter(function (x) { return quando(x) == null; });
         if (mai.length) scelta = mai[Math.floor(Math.random() * mai.length)];
-        else { c.sort(function (a, b) { return pos[a.k] - pos[b.k]; }); scelta = c[0]; }   // (tutte già uscite: la uscita da più tempo, dello stesso livello)
+        else {   // (tutte già viste: la vista da più tempo, dello stesso livello; a pari, a caso)
+          var meno = Math.min.apply(null, c.map(quando)), pari = c.filter(function (x) { return quando(x) === meno; });
+          scelta = pari[Math.floor(Math.random() * pari.length)];
+        }
       }
       if (!scelta) { pool.sort(function (a, b) { return (pos[a.k] || 0) - (pos[b.k] || 0); }); scelta = pool[0]; }   // la uscita da più tempo
       if (window.__quizForza && window.__quizForza.length) {   // (prove e foto: le domande scelte per testo)
@@ -739,7 +755,7 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); chiediOra(5); },
+        onAperto: function (id) { S.myId = id; cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); chiediOra(5); },   // (👥 le domande che ho già visto)
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== S.myId) return;
@@ -786,6 +802,7 @@
   // =========================================================
   var UI = null, FIN = null;
   function disegna(t, vm, cb) {
+    segnaVista(vm);   // 👥 la domanda che vedo: la ricordo anche da ospite e da chi guarda
     if (vm.fase === "lobby") { UI = FIN = null; return lobby(t, vm, cb); }
     if (vm.fase === "fine") {
       if (UI) { UI.loopOn = false; if (UI.D) togliEffetti(UI, UI.D); UI = null; }
@@ -1304,6 +1321,10 @@
   //   ghiaccio smerigliato fitto e la scritta sotto sfocata (classe «gelo» sul riquadro), si intuisce la forma delle parole ma non si legge.
   //   Ferma non si muove niente; a ogni tocco il colpo (un lampo dove tocchi e la lastra che trema) e le crepe; alla rottura i cocci
   //   cadono e svaniscono dentro il riquadro (solo spostamenti e dissolvenze) e la scritta torna nitida.
+  //   ❄️ A PASSI (8 dic 2026, il proprietario: «appena messo il ghiaccio renda illeggibile quasi tutte le risposte. Con un colpo più o meno
+  //   riesce a leggere qualcosina. Quando manca l'ultimo colpo da dare, la parola comunque deve essere leggibile, sfocata ma leggibile»):
+  //   lo smeriglio sta in un velo suo (.quiz-gvel) che a ogni colpo si fa più chiaro (solo opacity), e la scritta sotto è un po' meno
+  //   sfocata (classi g0-g3 sul riquadro: la sfocatura cambia una volta per colpo, non si anima). Uguale su ogni telefono (solo CSS).
   var COCCI = [   // i pezzi della lastra (in % del riquadro) intorno al punto della rottura
     [[0, 0], [38, 0], [46, 52], [0, 40]], [[38, 0], [72, 0], [46, 52]], [[72, 0], [100, 0], [100, 45], [46, 52]],
     [[100, 45], [100, 100], [64, 100], [46, 52]], [[64, 100], [28, 100], [46, 52]], [[28, 100], [0, 100], [0, 40], [46, 52]]];
@@ -1312,10 +1333,10 @@
     D.gelo = v.btn.map(function (b, i) {
       var badge = el("span", { class: "quiz-gb" }, [icoP(el, "ghiaccio"), el("b", { text: "4" })]);
       var lampo = el("span", { class: "quiz-gfl" });
-      var g = el("div", { class: "quiz-ghiaccio c0", "data-i": String(i) }, [lampo, badge]);
+      var g = el("div", { class: "quiz-ghiaccio c0", "data-i": String(i) }, [el("span", { class: "quiz-gvel" }), lampo, badge]);
       g.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); colpoGhiaccio(ui, i, e.clientX, e.clientY); });
       g.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
-      b.appendChild(g); b.classList.add("gelo");
+      b.appendChild(g); b.classList.add("gelo", "g0");
       return { el: g, bt: b, fl: lampo, b: badge.querySelector("b") || badge, n: 4, cz: null };
     });
   }
@@ -1325,13 +1346,14 @@
     suona(G.n > 0 ? "crack" : "rompi"); vibra(12);
     if (G.n <= 0) {
       cocciGhiaccio(ui, G, x, y);
-      G.el.className = "quiz-ghiaccio rotto"; G.bt.classList.remove("gelo");
+      G.el.className = "quiz-ghiaccio rotto"; G.bt.classList.remove("gelo", "g0", "g1", "g2", "g3");
       var tx = G.bt.querySelector(".tx"); if (tx && tx.animate) tx.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
       D.blocco = Date.now() + 320;   // il tocco che lo rompe non diventa una risposta
       setTimeout(function () { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); }, 60);
       return;
     }
     G.el.className = "quiz-ghiaccio c" + (4 - G.n);
+    G.bt.classList.remove("g0", "g1", "g2", "g3"); G.bt.classList.add("g" + (4 - G.n));   // ❄️ la scritta un po' meno sfocata a ogni colpo
     if (G.b) G.b.textContent = String(G.n);
     // il colpo: un lampo bianco dove tocchi, che svanisce
     var r = G.el.getBoundingClientRect();
@@ -1721,7 +1743,7 @@
   }
   function togliEffetti(ui, D) {
     if (D.melma) togliMelma(D);
-    if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); if (G.cz && G.cz.parentNode) G.cz.parentNode.removeChild(G.cz); if (G.bt) G.bt.classList.remove("gelo"); });
+    if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); if (G.cz && G.cz.parentNode) G.cz.parentNode.removeChild(G.cz); if (G.bt) G.bt.classList.remove("gelo", "g0", "g1", "g2", "g3"); });
     D.gelo = null;
     if (D.bombe) { D.bombe.b.forEach(function (B) { B.vivo = false; if (B.el.parentNode) B.el.parentNode.removeChild(B.el); }); D.bombe = null; }
     togliMorsi(D);
@@ -2345,9 +2367,14 @@
       ".quiz-sc{position:absolute;width:8px;height:8px;border-radius:50%;background:#3ee0a8;box-shadow:0 0 8px #3ee0a8;pointer-events:none;will-change:transform,opacity}.quiz-sc.oro{background:#ffc247;box-shadow:0 0 8px #ffc247}",
       ".quiz-tiri .t.nasc{visibility:hidden}",
       // 🧊 il ghiaccio dentro ogni risposta: smerigliato fitto, la scritta sotto sfocata (si intuisce, non si legge), 4 tocchi
-      ".quiz-r.gelo .tx,.quiz-r.gelo .quiz-chi{filter:blur(2.6px)}",
-      ".quiz-ghiaccio,.quiz-gpz{background-color:rgba(182,220,245,.74);background-image:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.2),transparent 62%),radial-gradient(ellipse at 50% 50%,rgba(96,158,206,.13),transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.13),transparent 58%),radial-gradient(rgba(255,255,255,.34) .7px,transparent 1.3px),radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.5px),radial-gradient(rgba(70,135,185,.16) .9px,transparent 1.6px),linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(120,180,225,.22) 70%,rgba(255,255,255,.26));background-size:41px 27px,29px 43px,23px 17px,5px 6px,13px 11px,17px 19px,100% 100%;background-position:0 0,13px 9px,7px 4px,0 0,4px 7px,9px 3px,0 0}",
-      ".quiz-ghiaccio{position:absolute;inset:0;z-index:4;border-radius:12px;border:2px solid rgba(232,248,255,.95);box-shadow:inset 0 0 18px rgba(255,255,255,.6),inset 0 -3px 0 rgba(90,150,200,.25),0 0 14px rgba(150,210,255,.3);touch-action:manipulation;cursor:pointer}",
+      // ❄️ a passi: g0 appena messo (non si legge), g1 dopo un colpo (qualcosina), g2, g3 manca l'ultimo colpo (sfocata ma si legge)
+      ".quiz-r.gelo .tx,.quiz-r.gelo .quiz-chi{filter:blur(2.6px)}.quiz-r.gelo.g0 .tx{filter:blur(4.2px)}.quiz-r.gelo.g1 .tx{filter:blur(2.5px)}.quiz-r.gelo.g2 .tx{filter:blur(1.5px)}.quiz-r.gelo.g3 .tx{filter:blur(.8px)}",
+      ".quiz-gvel{position:absolute;inset:0;border-radius:11px;pointer-events:none;transition:opacity .25s ease-out;will-change:opacity}",   // (disegnato una volta: a ogni colpo cambia solo l'opacità)
+      ".quiz-ghiaccio.c0 .quiz-gvel{opacity:1}.quiz-ghiaccio.c1 .quiz-gvel{opacity:.62}.quiz-ghiaccio.c2 .quiz-gvel{opacity:.38}.quiz-ghiaccio.c3 .quiz-gvel{opacity:.18}",
+      ".quiz-ghiaccio.c2::after{opacity:.8}.quiz-ghiaccio.c3::after{opacity:.55}",   // (le crepe non coprono la scritta quando manca l'ultimo colpo)
+      ".quiz-gcocci{opacity:.35}",   // (i cocci partono chiari come l'ultimo passo)
+      ".quiz-gvel,.quiz-gpz{background-color:rgba(182,220,245,.86);background-image:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.2),transparent 62%),radial-gradient(ellipse at 50% 50%,rgba(96,158,206,.13),transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.13),transparent 58%),radial-gradient(rgba(255,255,255,.34) .7px,transparent 1.3px),radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.5px),radial-gradient(rgba(70,135,185,.16) .9px,transparent 1.6px),linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(120,180,225,.22) 70%,rgba(255,255,255,.26));background-size:41px 27px,29px 43px,23px 17px,5px 6px,13px 11px,17px 19px,100% 100%;background-position:0 0,13px 9px,7px 4px,0 0,4px 7px,9px 3px,0 0}",
+      ".quiz-ghiaccio{position:absolute;inset:0;z-index:4;border-radius:12px;isolation:isolate;border:2px solid rgba(232,248,255,.95);box-shadow:inset 0 0 18px rgba(255,255,255,.6),inset 0 -3px 0 rgba(90,150,200,.25),0 0 14px rgba(150,210,255,.3);touch-action:manipulation;cursor:pointer}",
       ".quiz-ghiaccio::before{content:'';position:absolute;inset:0;border-radius:11px;background:repeating-linear-gradient(115deg,transparent 0 30px,rgba(255,255,255,.26) 30px 33px,transparent 33px 64px);pointer-events:none}",
       ".quiz-ghiaccio.c1::after,.quiz-ghiaccio.c2::after,.quiz-ghiaccio.c3::after{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none;background:linear-gradient(32deg,transparent 46.5%,rgba(28,86,128,.9) 47.1%,rgba(255,255,255,.95) 47.9%,transparent 48.9%),linear-gradient(-58deg,transparent 57.5%,rgba(28,86,128,.9) 58.1%,rgba(255,255,255,.95) 58.9%,transparent 59.9%)}",
       ".quiz-ghiaccio.c2::after{background:linear-gradient(32deg,transparent 46.5%,rgba(28,86,128,.9) 47.1%,rgba(255,255,255,.95) 47.9%,transparent 48.9%),linear-gradient(-58deg,transparent 57.5%,rgba(28,86,128,.9) 58.1%,rgba(255,255,255,.95) 58.9%,transparent 59.9%),linear-gradient(80deg,transparent 29.5%,rgba(28,86,128,.9) 30.1%,rgba(255,255,255,.95) 30.9%,transparent 31.9%),linear-gradient(150deg,transparent 65.5%,rgba(28,86,128,.9) 66.1%,rgba(255,255,255,.95) 66.9%,transparent 67.9%)}",
