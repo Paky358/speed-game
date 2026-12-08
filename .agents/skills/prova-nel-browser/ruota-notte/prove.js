@@ -38,7 +38,7 @@
     var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }, { id: "c", nome: "Bea" }];
     for (var k = 0; k < 20; k++) {
       var P = R.creaPartita(gg, 4, { prenota: true, express: true, veloce: true, finale: true, mistero: true });
-      if (P.scaletta[0] !== "classica") no("la prima non è la frase lampo: " + P.scaletta.join(","));
+      if (P.scaletta.indexOf("classica") >= 0) no("la frase lampo è nella scaletta dei giochi a tema: " + P.scaletta.join(","));   // (8 dic 2026, v566: la frase lampo è fissa, la scaletta ha solo quelli a tema)
       if (P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("c'è ancora " + P.scaletta.join(","));
     }
     L.push("scaletta: " + P.scaletta.join(" → "));

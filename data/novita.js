@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 567,
+    data: "8 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata ancora più come in TV",
+    descrizione: [
+      "🚂 Sulla ruota ci sono 3 spicchi Express. Sull'Express chiami consonanti senza girare: se ne sbagli una si scende e perdi il turno, ma i soldi restano. Niente più Bancarotta.",
+      "🔔 Prima di ogni manche due giochi veloci col pulsante: uno a tema e la frase lampo, che decide chi comincia.",
+      "🎪 I giochi a tema: 🌍 GiraMondo, 🐾 Il Regno degli Animali, 🎵 Il round musicale (il titolo di una canzone), 🎄 La Ruota delle feste e 📚 La biblioteca (il titolo di un libro)."
+    ]
+  },
+  {
     v: 565,
     data: "8 dicembre 2026",
     titolo: "🖥️ Ruota Fortunata più grande sul computer",

@@ -47,9 +47,9 @@
     var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }, { id: "c", nome: "Bea" }];
     var P = R.creaPartita(gg, 4, { prenota: true, express: false, veloce: true, finale: true, mistero: false });
     // (27 nov 2026, il proprietario: all'inizio UN solo gioco veloce, la frase lampo; niente Triplete né Ruota del tempo)
-    if (P.scaletta[0] !== "classica" || P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("la scaletta: " + P.scaletta.join(","));
+    if (P.scaletta.indexOf("classica") >= 0 || P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("la scaletta: " + P.scaletta.join(","));
     // 🧩 CruciRuota
-    P.scaletta = ["cruci", "triplete", "tempo", "mondo"]; P.nuovaManche();
+    P.scaletta = ["cruci", "triplete", "tempo", "mondo"]; P.vecchia = true; P.nuovaManche();   // (vecchia: un gioco per manche dalla scaletta, come prima della v566)
     // (28 nov 2026: il CruciRuota è un cruciverba vero: le 4 parole si incrociano in una griglia con le caselle nere «#»)
     var Lp = P.lampo, righe = Lp.par ? Lp.par.map(function (q) { return q.p; }) : [];
     if (Lp.tipo !== "cruci" || !Lp.par || Lp.par.length !== 4 || Lp.frase.indexOf("#") < 0) no("il primo gioco non è il CruciRuota a cruciverba (" + Lp.tipo + ")");
