@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 558,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, il Black Jack a tavolo intero",
+    descrizione: [
+      "🃏 Sul computer si vede sempre tutto il tavolo, senza zoom: il banco in alto con le sue carte, tutti i posti lungo il bordo vicino a voi, ognuno con le sue fiches davanti e le carte grandi.",
+      "👥 Anche in 8 o 10 i posti sono alla stessa distanza e le carte non si coprono.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
     v: 557,
     data: "8 dicembre 2026",
     titolo: "🖥️ Sul computer, Disegna e Indovina con la lavagna grande",
