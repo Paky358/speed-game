@@ -246,12 +246,16 @@
     var R = H().ab.ris, mio = H().players[0].id, righe = R.righe.map(function (x) { var p = H().players.filter(function (q) { return q.id === x.id; })[0]; return (p.bot ? "🤖 " : "") + p.nome + " " + x.g + "✓ " + x.e + "✗ " + (x.pt > 0 ? "+" : "") + x.pt; });
     var io = R.righe.filter(function (x) { return x.id === mio; })[0];
     if (!io || io.g !== 7 || io.e) no("le mie 7 coppie coi tasti non sono 7 giuste (" + JSON.stringify(io) + ")");
+    var gB = 0, eB = 0;
     R.righe.forEach(function (x) {
       var p = H().players.filter(function (q) { return q.id === x.id; })[0]; if (!p.bot) return;
-      if (x.g < 3 || x.g > 12) no("il Bot " + p.nome + " ha unito " + x.g + " coppie giuste in 15 s (dovevano essere tra 3 e 12)");
-      if (x.e > x.g) no("il Bot " + p.nome + " ne ha sbagliate più che giuste (" + x.g + " / " + x.e + ")");
+      gB += x.g; eB += x.e;
+      // (quante ne prova dipende dal suo passo, 1,7-2,7 s: tra 4 e 12 in 15 s; quante ne azzecca dal caso, 3 su 4: almeno 2, se no è un Bot fermo o tutto a caso)
+      if (x.g + x.e < 4 || x.g + x.e > 12 || x.g < 2) no("il Bot " + p.nome + " in 15 s ha provato " + (x.g + x.e) + " coppie (tra 4 e 12) e ne ha unite " + x.g + " giuste (almeno 2)");
     });
-    if (!await W.aspetta(function () { return modo(w) === "ris" && /giust/.test(T(w)); }, 3000)) no("non vedo i risultati della sfida");
+    // (un Bot da solo, in 15 s, ne sbaglia più che giuste una volta su 17: si guardano i tre insieme, simulato 100.000 volte: mai)
+    if (eB > gB) no("i Bot insieme ne hanno sbagliate più che giuste (" + gB + " / " + eB + ")");
+    if (!await W.aspetta(function () { return modo(w) === "ris" && /✓/.test(T(w)); }, 3000)) no("non vedo i risultati della sfida");
     if ((w.__vib || 0) - vib0 > 1) no("nella sfida ho vibrato " + ((w.__vib || 0) - vib0) + " volte");
     if (!await W.aspetta(function () { return H().passo === "voto" && H().giro === 2; }, 15000)) no("dopo la sfida la partita non continua");
     errori();

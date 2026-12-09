@@ -2576,7 +2576,7 @@
     v.tav = el("div", { class: "quiz-abtav" }, [v.fermoBox = el("div", { class: "quiz-smfermo" })]);
     v.aiuto = el("div", { class: "quiz-smaiuto" + (r.indexOf("1") >= 0 || v.e ? " via" : ""), text: smPuntatore() ? "🖱️ Clicca un pezzo e il suo compagno, o usa i tasti 1-5 e A-E" : "👆 Tocca un pezzo, poi il suo compagno" });
     [el("div", { class: "quiz-smtesta" }, [ico(el, tema.em, tema.icona), el("span", { text: tema.nome })]), v.barra,
-      el("div", { class: "quiz-smstato" }, [v.conta, v.pt, v.piu]), abTeste(ui, tema), v.tav, v.aiuto].forEach(function (n) { g.appendChild(n); });
+      el("div", { class: "quiz-smstato" }, [v.conta, v.pt, v.piu]), v.teste = abTeste(ui, tema), v.tav, v.aiuto].forEach(function (n) { g.appendChild(n); });
     v.g = -1; v.sel = null; v.col = null; v.gr = null; v.fermo = false;
     if (window.ResizeObserver) { if (!v.ro) v.ro = new ResizeObserver(function () { abRimisura(v); }); v.ro.disconnect(); v.ro.observe(v.tav); }
     abConta(ui);
@@ -2600,7 +2600,7 @@
     v.col = { sx: os.map(function (x, i) { return abPezzo(ui, cs, x, 0, i); }), dx: od.map(function (x, i) { return abPezzo(ui, cd, x, 1, i); }) };
     gr.appendChild(cs); gr.appendChild(cd);
     v.tav.insertBefore(gr, v.fermoBox); v.gr = gr;
-    abAdatta(v.col.sx.concat(v.col.dx));
+    abAdatta(v.col.sx.concat(v.col.dx)); abTesteGiu(v);
     pos.forEach(function (x) {
       abSegna(abChiave(v.tema, v.mie[x]));   // 👥 le coppie che ho visto
       if (v.r.charAt(x) === "1") abFatta(ui, v.col.sx[os.indexOf(x)], v.col.dx[od.indexOf(x)], false);   // (già unite prima di una ricarica)
@@ -2609,7 +2609,7 @@
   function abPezzo(ui, col, x, lato, i) {
     var v = ui.vAb, w = v.tema.p[v.mie[x]], el = ui.el, tx = String(w[lato]);
     var b = el("div", { class: "quiz-abp " + (lato ? "dx" : "sx") }, [el("span", { class: "tx", text: tx })]);
-    b.style.setProperty("--abf", tx.length <= 10 ? "1.12rem" : tx.length <= 16 ? "1.02rem" : tx.length <= 22 ? ".94rem" : ".86rem");
+    b.__f0 = tx.length <= 10 ? 1 : tx.length <= 16 ? 0.94 : tx.length <= 22 ? 0.88 : 0.82; b.style.setProperty("--abf", b.__f0 + "rem");
     if (smPuntatore()) b.appendChild(el("i", { class: "kb", text: lato ? "ABCDE".charAt(i) : String(i + 1) }));
     b.__x = x; b.__l = lato;
     b.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button !== 0) return; e.preventDefault(); abTocca(ui, b); });
@@ -2617,11 +2617,15 @@
     return b;
   }
   // le scritte che non ci stanno si rimpiccioliscono (prima si legge tutto, poi si scrive: una misura sola per giro)
-  function abAdatta(lista) {
-    for (var giro = 0; giro < 4; giro++) {
-      var troppo = lista.filter(function (b) { var t = b.firstChild; return t.scrollWidth > b.clientWidth - 8 || t.offsetHeight > b.clientHeight - 6; });
+  function abAdatta(lista, daCapo) {
+    if (daCapo) lista.forEach(function (b) { if (b.__f0) b.style.setProperty("--abf", b.__f0 + "rem"); });
+    for (var giro = 0; giro < 9; giro++) {
+      var troppo = lista.filter(function (b) {
+        var t = b.firstChild, fz = parseFloat(b.style.getPropertyValue("--abf")) * 16 || 16;
+        return t.scrollWidth > b.clientWidth - 10 || t.offsetHeight > b.clientHeight - 6 || t.offsetHeight > fz * 1.14 * 2 + 3;   // (più larga della carta, più alta, o su più di due righe)
+      });
       if (!troppo.length) return;
-      troppo.forEach(function (b) { var f = parseFloat(b.style.getPropertyValue("--abf")) || 1; b.style.setProperty("--abf", Math.max(0.66, f - 0.1).toFixed(2) + "rem"); });
+      troppo.forEach(function (b) { var f = parseFloat(b.style.getPropertyValue("--abf")) || 1; b.style.setProperty("--abf", Math.max(0.6, f - 0.05).toFixed(2) + "rem"); });
     }
   }
   function abSel(v, b) { if (v.sel) v.sel.classList.remove("sel"); v.sel = b; if (b) b.classList.add("sel"); }
@@ -2676,8 +2680,15 @@
   // lo schermo cambia misura (telefono girato, la barra del browser): le scritte si riadattano e le linee tornano tra i loro pezzi
   function abRimisura(v) {
     if (!v.gr || !v.col) return;
-    abAdatta(v.col.sx.concat(v.col.dx));
+    abAdatta(v.col.sx.concat(v.col.dx), true);
     [].forEach.call(v.gr.querySelectorAll(".quiz-abl"), function (l) { if (l.__a) abMettiLinea(l); });
+    abTesteGiu(v);
+  }
+  // le scritte delle colonne («SQUADRA», «CITTÀ») scendono fin sopra le carte, che stanno al centro dello spazio (solo transform)
+  function abTesteGiu(v) {
+    if (!v.teste || !v.col || !v.col.sx[0]) return;
+    var giu = Math.max(0, v.col.sx[0].offsetTop - 6);
+    v.teste.style.transform = giu ? "translateY(" + giu + "px)" : "";
   }
   function abFermo(ui, testo, sotto) {
     var v = ui.vAb; if (v.fermo && v.fermoTesto === testo) return;
@@ -3428,14 +3439,14 @@
       ".quiz-vab{justify-content:flex-start;align-items:stretch}",
       ".quiz-vab[data-m=intro] .quiz-smintro,.quiz-vab[data-m=gioco] .quiz-smgioco,.quiz-vab[data-m=ris] .quiz-smris,.quiz-vab[data-m=guarda] .quiz-smguarda{display:flex}",
       ".quiz-abvs{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}.quiz-abvs .sx{color:#4fd8ff}.quiz-abvs .dx{color:#ff9a4a}.quiz-abvs i{font-style:normal}",
-      ".quiz-abteste{flex:none;display:flex;column-gap:30px;font-weight:900;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}.quiz-abteste span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quiz-abteste .sx{color:#4fd8ff}.quiz-abteste .dx{color:#ff9a4a}",
+      ".quiz-abteste{flex:none;display:flex;column-gap:var(--abcorr,30%);font-weight:900;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}.quiz-abteste span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quiz-abteste .sx{color:#4fd8ff}.quiz-abteste .dx{color:#ff9a4a}",
       ".quiz-abtav{position:relative;flex:1 1 auto;min-height:220px}",
-      ".quiz-abgr{position:absolute;inset:0;display:flex;column-gap:30px}.quiz-abgr.entra{animation:quizAbEntra .28s ease-out both}.quiz-abgr.esce{animation:quizAbEsce .25s ease-in both;pointer-events:none}",
+      ".quiz-abgr{position:absolute;inset:0;display:flex;column-gap:var(--abcorr,30%)}.quiz-abgr.entra{animation:quizAbEntra .28s ease-out both}.quiz-abgr.esce{animation:quizAbEsce .25s ease-in both;pointer-events:none}",
       "@keyframes quizAbEntra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes quizAbEsce{to{opacity:0;transform:translateY(-14px)}}",
-      ".quiz-abcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}",
-      ".quiz-abp{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;box-sizing:border-box;border-radius:14px;background:rgba(10,12,28,.62);border:2px solid rgba(255,255,255,.16);color:#f4f5fb;font-weight:800;line-height:1.14;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:transform .12s ease-out,border-color .15s}",
-      ".quiz-abp.sx{border-left:6px solid rgba(79,216,255,.75)}.quiz-abp.dx{border-right:6px solid rgba(255,154,74,.75)}",
-      ".quiz-abp .tx{max-width:100%;font-size:var(--abf,1rem);overflow-wrap:normal;word-break:normal}",
+      ".quiz-abcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.3vh,24px)}",
+      ".quiz-abp{position:relative;flex:0 1 clamp(58px,9.5vh,86px);min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px 7px;box-sizing:border-box;border-radius:14px;background:rgba(10,12,28,.62);border:2px solid rgba(255,255,255,.16);color:#f4f5fb;font-weight:800;line-height:1.14;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:transform .12s ease-out,border-color .15s}",
+      ".quiz-abp.sx{border-left:4px solid rgba(79,216,255,.75)}.quiz-abp.dx{border-right:4px solid rgba(255,154,74,.75)}",
+      ".quiz-abp .tx{max-width:100%;font-size:var(--abf,1rem);line-height:1.14;overflow-wrap:normal;word-break:normal}",
       ".quiz-abp .kb{position:absolute;top:3px;font-style:normal;font-size:.68rem;font-weight:900;color:#a6acc8}.quiz-abp.sx .kb{left:7px}.quiz-abp.dx .kb{right:7px}",
       ".quiz-abp.sel{border-color:#ffc247;background:rgba(255,194,71,.24);transform:scale(1.04);box-shadow:0 0 0 3px rgba(255,194,71,.35)}",
       ".quiz-abp.fatto{cursor:default;border-color:var(--abc,#3ee0a8)}.quiz-abp.fatto .kb{display:none}.quiz-abp.fatto:after{content:'✓';position:absolute;top:2px;right:7px;font-size:.8rem;font-weight:900;color:var(--abc,#3ee0a8)}.quiz-abp.dx.fatto:after{right:auto;left:7px}",
