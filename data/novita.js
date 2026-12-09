@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 573,
+    data: "9 dicembre 2026",
+    titolo: "🎱 Biliardo online: la stecca dell'altro scivola",
+    descrizione: [
+      "🎯 Quando mira l'altro, la sua stecca e la linea di mira non vanno più a scatti: scivolano lisce come si muove il suo dito, un attimo dopo.",
+      "🔄 Gira sempre dalla parte giusta, e il tiro che parte è sempre quello vero."
+    ]
+  },
+  {
     v: 572,
     data: "9 dicembre 2026",
     titolo: "📚 Il Quiz: 494 domande nuove",

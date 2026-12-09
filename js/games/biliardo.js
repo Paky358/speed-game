@@ -498,6 +498,7 @@
     var tid = vm.gara + ":" + vm.n + ":" + vm.partitaN;
     if (ui.ctrl.n !== tid) nuoviComandi(ui, vm, b, tid);
     if (ui.miraLive && ui.miraLive.id !== vm.gara + ":" + vm.n) ui.miraLive = null;
+    if (cb.guarda && vm.mira && vm.fase === "gioco") miraAltrui(ui, vm.gara + ":" + vm.n, vm.mira);
     // il tempo
     ui.restaArrivo = vm.resta != null ? { r: vm.resta, t: vm.__t || ora() } : null;
     ui.scadenza = vm.resta != null && vm.fase === "gioco" ? (vm.__t || ora()) + vm.resta - (cb.sonoHost || cb.locale ? 0 : ANTICIPO) : 0;
@@ -786,19 +787,74 @@
     var t0 = ui.barScr.firstChild, tt = p > 0 ? "Lascia per tirare" : "Forza: tira e lascia";
     if (t0.textContent !== tt) t0.textContent = tt;
   }
-  // la mira agli altri (online: a chi tiene la partita; al massimo ~7 volte al secondo)
+  // la mira agli altri (online: a chi tiene la partita; al massimo 10 volte al secondo, e l'ultima sempre).
+  // tm = l'ora di questo telefono quando la mira era così: chi guarda la rivede con le stesse distanze (vedi miraVista)
+  var MIRA_OGNI = 100;
+  function adessoMs() { return window.performance && performance.now ? performance.now() : Date.now(); }
   function mandaMira(ui) {
     var cb = ui.cb; if (!cb || !cb.onMira) return;
     if (ui.tMira) { ui.miraDopo = true; return; }
     var invia = function () {
-      var c = ui.ctrl; cb.onMira({ a: +c.a.toFixed(4), cx: +c.cx.toFixed(4), cy: +c.cy.toFixed(4), p: +(c.p || 0).toFixed(3), ex: +(c.ex || 0).toFixed(3), ey: +(c.ey || 0).toFixed(3), k: c.buca }, ui.vm.gara + ":" + ui.vm.n);
+      var c = ui.ctrl; cb.onMira({ a: +c.a.toFixed(4), cx: +c.cx.toFixed(4), cy: +c.cy.toFixed(4), p: +(c.p || 0).toFixed(3), ex: +(c.ex || 0).toFixed(3), ey: +(c.ey || 0).toFixed(3), k: c.buca, tm: Math.round(adessoMs()) }, ui.vm.gara + ":" + ui.vm.n);
     };
     invia();
-    ui.tMira = setTimeout(function () { ui.tMira = null; if (ui.miraDopo) { ui.miraDopo = false; mandaMira(ui); } }, 140);
+    ui.tMira = setTimeout(function () { ui.tMira = null; if (ui.miraDopo) { ui.miraDopo = false; mandaMira(ui); } }, MIRA_OGNI);
   }
+  // ---- la mira degli altri, liscia (9 dic 2026: prima la stecca saltava a ogni pezzo arrivato, ~7 volte al secondo) ----
+  // I pezzi arrivano dalla rete a scatti e a gruppetti. Qui si mettono in fila con l'ora di chi mira (tm) e si rivedono
+  // un poco indietro (L.rit, ~0,15-0,45 s: quanto basta perché il pezzo dopo sia già arrivato), passando da uno all'altro
+  // come si muoveva davvero; sopra, un filtro morbido toglie quello che resta. L'angolo va sempre dalla parte più corta
+  // (da 3,1 a −3,1 è un passettino, non un giro). Il tiro vero NON passa di qui: parte sempre dal colpo registrato.
+  var MIRA_RIT = [150, 450], MIRA_TAU = 45;
+  function giroAng(d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
   function miraAltrui(ui, id, m) {
-    if (!ui.vm || id !== ui.vm.gara + ":" + ui.vm.n || puoi(ui)) return;
-    ui.miraLive = { id: id, m: m }; sporca(ui);
+    if (!ui.vm || id !== ui.vm.gara + ":" + ui.vm.n || puoi(ui) || !m) return;
+    var arr = adessoMs(), L = ui.miraLive;
+    if (!L || L.id !== id) L = ui.miraLive = { id: id, m: m, buf: [], late: [], o: null, passo: MIRA_OGNI, base: null, rit: MIRA_RIT[0], vista: null, tv: 0 };
+    L.m = m;
+    var tm = typeof m.tm === "number" ? m.tm : arr, ult = L.buf[L.buf.length - 1];
+    if (ult && tm < ult.t - 2000) { L.buf = []; L.late = []; L.o = null; ult = null; }   // (chi mira ha ricaricato: le sue ore ripartono)
+    if (ult && tm <= ult.t) { sporca(ui); return; }   // (un pezzo vecchio o doppio)
+    // quanto ci ha messo: il più veloce degli ultimi è il viaggio «pulito», il resto è il ritardo della rete
+    var d = arr - tm; L.o = L.o == null ? d : Math.min(L.o, d);
+    L.late.push(d); if (L.late.length > 24) L.late.shift();
+    var o = Math.min.apply(null, L.late); if (o > L.o + 5) L.o = o;   // (il più veloce dei pezzi recenti, se le ore scivolano)
+    var s = { t: tm, a: m.a, cx: m.cx, cy: m.cy, p: m.p || 0, ex: m.ex || 0, ey: m.ey || 0, k: m.k };
+    if (ult) {
+      s.a = ult.a + giroAng(m.a - ult.a);   // (l'angolo senza il salto da π a −π)
+      var gap = tm - ult.t;
+      if (gap > Math.max(400, L.passo * 2.5)) {   // chi mira era fermo: si riparte da fermi, non a metà strada
+        var fermo = {}; for (var q in ult) fermo[q] = ult[q]; fermo.t = tm - Math.min(gap / 2, L.passo); L.buf.push(fermo);
+      } else L.passo += (Math.max(40, gap) - L.passo) * 0.25;   // (ogni quanto arrivano: 0,1 s da chi mira col dito, ~0,25 s la mira del Bot a chi guarda)
+    }
+    L.buf.push(s); if (L.buf.length > 40) L.buf.splice(0, L.buf.length - 40);
+    // quanto stare indietro: un passo + il ritardo più lungo degli ultimi pezzi (cambia piano, mai a scatti)
+    var tardi = 0; L.late.forEach(function (x) { tardi = Math.max(tardi, x - L.o); });
+    L.baseVuole = L.o + Math.max(MIRA_RIT[0], Math.min(MIRA_RIT[1], L.passo + tardi + 30));
+    if (L.base == null) L.base = L.baseVuole;   // (base = quanto si sta indietro rispetto all ora di chi mira: scivola piano, mai a scatti)
+    sporca(ui);
+  }
+  // la mira da disegnare adesso (now = l'ora del fotogramma)
+  function miraVista(ui, now) {
+    var L = ui.miraLive, b = L.buf; if (!b || !b.length) { L.muove = false; return L.m; }
+    L.base += Math.max(-1.5, Math.min(4, (L.baseVuole - L.base) * 0.08)); L.rit = L.base - L.o;   // (indietro si va in fretta: rallenta un attimo; avanti piano)
+    var R = now - L.base, i0 = 0;
+    while (i0 + 1 < b.length && b[i0 + 1].t <= R) i0 += 1;
+    var s0 = b[i0], s1 = b[i0 + 1], f = 0;
+    if (s1 && R > s0.t) f = Math.min(1, (R - s0.t) / Math.max(1, s1.t - s0.t)); else s1 = s0;
+    var tg = { a: s0.a + (s1.a - s0.a) * f, cx: s0.cx + (s1.cx - s0.cx) * f, cy: s0.cy + (s1.cy - s0.cy) * f, p: s0.p + (s1.p - s0.p) * f, ex: s0.ex + (s1.ex - s0.ex) * f, ey: s0.ey + (s1.ey - s0.ey) * f, k: (f < 0.5 ? s0 : s1).k };
+    if (i0 > 2) b.splice(0, i0 - 2);   // (quelli già passati)
+    var v = L.vista;
+    if (!v) v = L.vista = { a: tg.a, cx: tg.cx, cy: tg.cy, p: tg.p, ex: tg.ex, ey: tg.ey, k: tg.k };
+    else {
+      var dt = Math.max(0, Math.min(100, now - (L.tv || now))), z = 1 - Math.exp(-dt / MIRA_TAU);
+      v.a += giroAng(tg.a - v.a) * z; v.cx += (tg.cx - v.cx) * z; v.cy += (tg.cy - v.cy) * z;
+      v.p += (tg.p - v.p) * z; v.ex += (tg.ex - v.ex) * z; v.ey += (tg.ey - v.ey) * z; v.k = tg.k;
+    }
+    L.tv = now;
+    var ultimo = b[b.length - 1];
+    L.muove = R < ultimo.t + 60 || Math.abs(giroAng(tg.a - v.a)) > 1e-4 || Math.abs(tg.cx - v.cx) + Math.abs(tg.cy - v.cy) > 1e-5 || Math.abs(tg.p - v.p) > 1e-4;
+    return v;
   }
   // il tiro: si calcola qui, si guarda subito e si manda
   function spara(ui) {
@@ -903,8 +959,8 @@
     var vm = ui.vm, mira = null, mia = false;
     if (!a && vm && vm.fase === "gioco") {
       if (puoi(ui)) { mira = ui.ctrl; mia = true; }
+      else if (ui.miraLive) { mira = miraVista(ui, now); if (ui.miraLive.muove) ancora = true; }
       else if (vm.mira) mira = vm.mira;
-      else if (ui.miraLive) mira = ui.miraLive.m;
     }
     var cueX = ui.st.x[0], cueY = ui.st.y[0];
     if (mira && (vm.mano || mia)) { cueX = mira.cx; cueY = mira.cy; }
@@ -1053,7 +1109,7 @@
       function liscio(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
       (function giro() {
         if (!vivoL() || mioPensa !== pensa) return;
-        var e = ora() - t0, m = { a: c.a, cx: c.cx, cy: c.cy, p: 0, ex: c.ex || 0, ey: c.ey || 0, k: c.buca };
+        var e = ora() - t0, m = { a: c.a, cx: c.cx, cy: c.cy, p: 0, ex: c.ex || 0, ey: c.ey || 0, k: c.buca, tm: Math.round(adessoMs()) };
         var f1 = liscio(e / Math.max(1, T[0])), f2 = liscio((e - T[0]) / T[1]), f3 = liscio((e - T[0] - T[1]) / T[2]);
         m.cx = cx0 + (c.cx - cx0) * (T[0] ? f1 : 1); m.cy = cy0 + (c.cy - cy0) * (T[0] ? f1 : 1);
         m.a = a0 + da * f2; m.p = c.p * f3;
@@ -1356,6 +1412,7 @@
   // per le prove
   window.__BI = { B: B, D: D, spacchetta: spacchetta, impacchetta: impacchetta, tiroValido: tiroValido, eseguiTiro: eseguiTiro, nuovaGara: nuovaGara, vmDa: vmDa, tiroBot: tiroBot,
     ui: function () { return UIORA; },
+    miraVista: function () { var ui = UIORA; return ui && ui.miraLive ? (ui.miraLive.vista || ui.miraLive.m) : null; },   // (la stecca dell'altro come si vede adesso)
     ridisegna: function () { var ui = UIORA; if (ui && vivo(ui)) { ui.firme.misura = null; misura(ui); sporca(ui); } },   // (per le foto: dopo aver spostato le palle a mano)
     puoi: function () { return !!(UIORA && vivo(UIORA) && puoi(UIORA)); },
     // tira come farebbe il dito: c = { a, p, ex, ey, cx, cy, buca } (quello che manca resta com'è)
