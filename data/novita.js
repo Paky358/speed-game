@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 568,
+    data: "9 dicembre 2026",
+    titolo: "🔗 Il Quiz: arriva l'Abbinamento",
+    descrizione: [
+      "🔗 Una seconda sfida a sorpresa: due colonne, tocchi un pezzo e poi il suo compagno (la squadra e la sua città, la capitale e la sua nazione, il quadro e il suo pittore…).",
+      "✅ Coppia giusta +100, sbagliata −100. Finite 5 coppie ne arrivano altre 5: in 30 secondi chi è veloce ne fa di più.",
+      "🙈 Le coppie sono le stesse per tutti, ma ognuno le vede in un ordine suo.",
+      "😈 9 temi pieni di trappole: Chievo e Verona, Canberra e Ottawa, Monet e Manet, i piatti delle regioni, i film da finire…",
+      "🎲 A metà partita esce una delle due sfide, a caso; nella Lunga tutte e due. Chi ospita può spegnerle una per una nelle regole."
+    ]
+  },
+  {
     v: 567,
     data: "8 dicembre 2026",
     titolo: "🎡 Ruota Fortunata ancora più come in TV",
