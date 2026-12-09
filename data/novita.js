@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 578,
+    data: "9 dicembre 2026",
+    titolo: "🚁 Mini Asta: lo stadio visto dall'alto",
+    descrizione: [
+      "🏟️ Al fischio d'inizio lo stadio si vede dall'alto, vuoto, e si riempie in un attimo.",
+      "⏸️ All'intervallo e nelle pause lo stadio è pieno; a fine partita si svuota piano piano.",
+      "👕 Niente più maglie di tutte le squadre mescolate sugli spalti.",
+      "🏃 Negli stadi con la pista d'atletica, la pista ora fa tutto il giro del campo, anche dietro le porte."
+    ]
+  },
+  {
     v: 577,
     data: "9 dicembre 2026",
     titolo: "🏃 Mini Asta: la pista d'atletica",
