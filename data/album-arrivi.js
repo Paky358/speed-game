@@ -8,17 +8,20 @@
 // Forma: { "<stagione o oggi>": { "<Squadra>": ["C|Nome", …] } }
 window.SG_ALBUM_ARRIVI = {
   oggi: {
-    // 1 dic 2026: i calciatori entrati col listone del 1° dicembre
+    // 1 dic 2026: i calciatori entrati col listone del 1° dicembre; 9 dic 2026: quelli del 9 dicembre, in fondo alla loro squadra
     "Bologna": ["C|Odgaard","D|Darmian"],
     "Cagliari": ["C|Fadera"],
-    "Fiorentina": ["D|Joao Mario"],
+    "Fiorentina": ["D|Joao Mario","C|Brescianini","C|Oulai"],
     "Frosinone": ["C|Zerbin"],
     "Juventus": ["D|Cabal"],
     "Lazio": ["D|Leite"],
-    "Monza": ["P|Tornqvist"],
+    "Monza": ["P|Tornqvist","D|Carboni A."],
     "Parma": ["C|Almqvist","C|Sierro"],
-    "Roma": ["C|De Roon"],
+    "Roma": ["C|De Roon","D|Koulierakis"],
     "Torino": ["C|Gineitis","D|Comert"],
-    "Udinese": ["D|Palma"]
+    "Udinese": ["D|Palma"],
+    // 9 dic 2026: squadre nuove in questa lista
+    "Genoa": ["C|Traorè Hj."],
+    "Inter": ["C|Luis Henrique"]
   }
 };

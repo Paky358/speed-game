@@ -2752,6 +2752,31 @@
     var A = window.SGAstaArte, f = A && typeof A[nome] === "function" ? A[nome] : null;
     return srcSvg("arte|" + nome + "|" + (arg || "") + (f ? "" : "|riserva"), function () { return f ? f(arg) : riserva; });
   }
+  // 🏟️ LO STADIO DIETRO LA MINI ASTA (3 dic 2026, regola del proprietario: «le immagini che non si muovono le fa Gemini, non il codice»): lo sfondo
+  // dell'asta, della classifica delle rose, della giornata e del podio. STADIO_IMG = il file di Gemini (carte/asta/stadio.webp, 1080×2340, sotto
+  // i 150 KB); null = lo stadio disegnato di sempre (js/asta-stadio-arte.js). Il file si scarica solo quando si apre lo stadio: finché non è
+  // arrivato (o se non arriva) resta il disegno, poi prende il suo posto una volta sola; dopo, subito il file.
+  var STADIO_IMG = null, STADIO_OK = false, STADIO_VA = null;
+  // STADIO_TAGLIO = quanto cielo si taglia in alto (0 = l'immagine intera, coperta come sempre): l'immagine si ingrandisce e resta appoggiata in basso,
+  // così la fascia della tribuna sale nella striscia tra il maxischermo e i campetti. Per le foto: window.__stadioTaglio.
+  var STADIO_TAGLIO = 0;
+  function fondoStadio(s) {
+    s.style.backgroundImage = "url(\"" + STADIO_IMG + "\")";
+    var tg = window.__stadioTaglio != null ? window.__stadioTaglio : STADIO_TAGLIO;
+    if (tg > 0) { s.style.backgroundSize = "auto " + (100 / (1 - tg)).toFixed(1) + "%"; s.style.backgroundPosition = "center bottom"; }
+  }
+  function mettiStadio(sfondo) {
+    if (STADIO_IMG && STADIO_OK) { fondoStadio(sfondo); return; }
+    var quadro = arte("stadio", "");
+    if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
+    if (!STADIO_IMG) return;
+    (STADIO_VA = STADIO_VA || []).push(sfondo);
+    if (STADIO_VA.length > 1) return;   // (sta già arrivando)
+    var im = new Image();
+    im.onload = function () { STADIO_OK = true; (STADIO_VA || []).forEach(function (s) { if (document.body.contains(s)) fondoStadio(s); }); STADIO_VA = null; };
+    im.onerror = function () { STADIO_VA = null; };   // (non arriva: resta il disegno; ci riprova la prossima volta)
+    im.src = STADIO_IMG;
+  }
   var SVG0 = "<svg xmlns='http://www.w3.org/2000/svg' ";
   var SEDIA_RIS = SVG0 + "viewBox='0 0 200 264'><rect x='54' y='98' width='92' height='104' rx='22' fill='#9b2335' stroke='#c99a3b' stroke-width='6'/><rect x='44' y='190' width='112' height='16' rx='7' fill='#b02a3e' stroke='#c99a3b' stroke-width='4'/><path d='M56 206v44M144 206v44' stroke='#b8862f' stroke-width='7' stroke-linecap='round'/></svg>";
   var LEGGIO_RIS = SVG0 + "viewBox='0 0 200 150'><path d='M10 20h180l-8 130H18z' fill='#5a2e16' stroke='#2e160a' stroke-width='5'/><rect x='4' y='6' width='192' height='18' rx='5' fill='#7a4423' stroke='#2e160a' stroke-width='4'/><rect x='30' y='44' width='140' height='70' rx='6' fill='#3e1f0e'/></svg>";
@@ -3483,8 +3508,8 @@
   function stadio(t, d) {
     if (STADIO && STADIO.chiave === d.chiave && document.body.contains(STADIO.radice)) return aggiornaStadio(d);
     fermaConta(STADIO);
-    var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [], squadre: {}, vista: null, esitoN: null, carta: null }, sfondo = el("div", { class: "sa-sfondo" }), quadro = arte("stadio", "");
-    if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
+    var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [], squadre: {}, vista: null, esitoN: null, carta: null }, sfondo = el("div", { class: "sa-sfondo" });
+    mettiStadio(sfondo);
     S.avviso = el("div", { class: "sa-avviso" });
     S.tempo = el("i");
     S.piede = el("div", { class: "sa-piede st-piede" + (d.piedeAlto ? " " + d.piedeAlto : "") });
@@ -4872,9 +4897,9 @@
     }
     fermaRivela(RIVELA);
     if (opz.serieA) caricaStadio();   // 🔊 (i suoni veri: solo adesso, quando arriva la giornata)
-    var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" }), quadro = arte("stadio", "");
+    var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
-    if (quadro) sfondo.style.backgroundImage = "url(\"" + quadro + "\")";
+    mettiStadio(sfondo);
     var board = maxischermo(el, R, true), conGio = !!(righe[0] && righe[0].gio);
     R.campoBox = palco(el, R);
     R.gioTab = el("div", { class: "st-gio-tab" });

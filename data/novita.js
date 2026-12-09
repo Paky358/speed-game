@@ -9,6 +9,25 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 570,
+    data: "9 dicembre 2026",
+    titolo: "Mini Asta del Fanta: 6 calciatori nuovi all'asta ⚽",
+    descrizione: [
+      "🆕 Entrano all'asta sei calciatori che stanno giocando e sono saliti di quotazione: Traorè (Genoa), Brescianini e Oulai (Fiorentina), Luis Henrique (Inter), Carboni (Monza) e Koulierakis (Roma).",
+      "👕 Hanno il loro numero di maglia vero e la loro altezza, e nell'album trovano posto nella pagina della loro squadra."
+    ]
+  },
+  {
+    v: 569,
+    data: "9 dicembre 2026",
+    titolo: "Mini Asta del Fanta: quotazioni aggiornate al listone di oggi ⚽",
+    descrizione: [
+      "📈 Le quotazioni dei calciatori sono quelle del listone di Fantacalcio.it di oggi: circa 160 sono cambiate, chi sta giocando bene vale di più, chi gioca poco di meno.",
+      "🔄 Chi è sceso troppo in basso non va più all'asta ma gioca ancora in campo con la sua squadra (come Mina, Zappacosta e Ndour); chi è salito torna all'asta (Siebert, Idzes, Juan Jesus, Casadei).",
+      "🎯 Ogni squadra ha sempre almeno un rigorista all'asta."
+    ]
+  },
+  {
     v: 568,
     data: "9 dicembre 2026",
     titolo: "🔗 Il Quiz: arriva l'Abbinamento",
