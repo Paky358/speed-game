@@ -1563,6 +1563,13 @@
   // una tela a parte (MAI a ogni fotogramma): il bianco diventa il primo colore della squadra di casa, il grigio il secondo, con le loro ombre;
   // pelle, capelli e seggiolini restano. Due settori della curva sono degli ospiti; nel campo intero ogni settore ha i colori di una squadra
   // della giornata. I colori li decide la partita, MAI l'esito. Misure delle file, foto e prove: D:/SG-asta-prove/campo-pieno/spalti
+  // 🏃 (9 dic 2026, il proprietario: le tribune ai lati «sembrano schiacciati per terra i tifosi») gli stadi che hanno davvero la pista d'atletica attorno al campo:
+  // nelle azioni in casa loro, ai lati del campo c'è la pista (stesa per terra, quindi giusta da ogni inquadratura) e la tribuna comincia dopo.
+  // Negli altri stadi la tribuna di lato comincia dopo i cartelloni. In tutti la tribuna di lato è in penombra (SP_OMBRA): si intuiscono teste e colori, niente omini sdraiati
+  // (le piste vere, controllate il 9 dic 2026: Olimpico azzurra (rifatta nel 2024), Maradona azzurra dal 2019 (Universiadi; prima rossa), Bentegodi (Verona, Chievo) e
+  // Via del Mare (Lecce) azzurre, Adriatico (Pescara) rossa. Senza pista: Franchi, Dall'Ara (tolta nel 2015), Arechi, Friuli, Barbera, Sant'Elia (coperta), e gli stadi solo da calcio)
+  var PISTA_SQ = { Roma: "#2f6db0", Lazio: "#2f6db0", Napoli: "#2f86c8", Verona: "#2f6db0", Chievo: "#2f6db0", Lecce: "#2f6db0", Pescara: "#a23d2f" }, PISTA_M = 14, SP_OMBRA = 0.55, SP_SFOCA = 5;
+  function pistaDi(sq) { var c = PISTA_SQ[sq] || null; if (c && sq === "Napoli" && STAG_ATT && parseInt(STAG_ATT, 10) < 2019) c = "#a23d2f"; return c; }
   var SPALTI = { stato: 0, cache: {} }, SP_N = 3.5, SP_OSPITI = [1, 2], SP_FILA = 1.2;   // (SP_N: quante volte la curva ripete l'immagine da una parte all'altra; SP_FILA: metri di una fila di tribuna)
   var SP_SPEC = {
     curva: { file: "carte/asta/curva.webp", W: 1024, y0: 11, y1: 433, righe: [11, 41, 72, 102, 133, 162, 193, 223, 254, 284, 315, 345, 374, 403, 433], blocchi: [[23, 232], [279, 488], [535, 744], [791, 1000]], per: 8, scala: 0.65 },
@@ -1638,7 +1645,8 @@
     var c = telaSpalti(key, T.w * 2, T.h + M), g = c.getContext("2d"), ks = sp.casa ? null : kitSpalti(sp), id = coloraSpalto(T, sp.casa || ks[0]);
     for (k = 0; k < 2; k++) { g.putImageData(id, k * T.w, 0); g.putImageData(id, k * T.w, T.h, 0, 0, T.w, M); }   // (e un pezzetto ripetuto in fondo: la striscia che finisce lì ci appoggia sopra)
     if (ks) T.blocchi.forEach(function (bl, ib) { var kit = ks[(ib + 2) % ks.length]; if (kit === ks[0]) return; var d2 = coloraSpalto(T, kit, bl[0], bl[1]); for (k = 0; k < 2; k++) { g.putImageData(d2, k * T.w, 0, 0, bl[0], T.w, bl[1] - bl[0]); if (bl[0] < M) g.putImageData(d2, k * T.w, T.h, 0, bl[0], T.w, Math.min(M, bl[1]) - bl[0]); } });
-    return (SPALTI.cache[key] = { c: c, t: Date.now(), Vt: T.h, D: T.w * 2, prof: 2 * T.file * SP_FILA, lung: T.h / T.fila * SP_FILA });   // (prof e lung: quanti metri fa la tela in profondità e lungo il campo, con le file vere)
+    var sf = document.createElement("canvas"); sf.width = Math.max(1, Math.round(c.width / SP_SFOCA)); sf.height = Math.max(1, Math.round(c.height / SP_SFOCA)); var gs = sf.getContext("2d"); gs.imageSmoothingQuality = "high"; gs.drawImage(c, 0, 0, sf.width, sf.height);   // (in penombra: la tribuna piccola, che ingrandita diventa sfocata: macchie di colore e teste, niente omini sdraiati)
+    return (SPALTI.cache[key] = { c: c, s: sf, t: Date.now(), Vt: T.h, D: T.w * 2, prof: 2 * T.file * SP_FILA, lung: T.h / T.fila * SP_FILA });   // (prof e lung: quanti metri fa la tela in profondità e lungo il campo, con le file vere)
   }
   // (al massimo VOCI_MAX suoni veri insieme, e il calcio non più di uno ogni 80 ms: a ⏩ in un'azione piena di tocchi si accavallavano;
   // finito un suono i suoi pezzi si staccano subito, così la memoria non cresce)
@@ -5858,6 +5866,7 @@
       sc.kA = K[sqAtt]; sc.kD = K[sqAtt === P.c ? P.f : P.c]; sc.pA = kitPortiere(sc.kA, sc.kD); sc.pD = kitPortiere(sc.kA, sc.kD, sc.pA.a);
       sc.sqN = { A: sqAtt, D: sqAtt === P.c ? P.f : P.c };   // 🧩 (per il modulo di ognuna)
       sc.kCasa = K[P.c]; sc.kFuori = K[P.f];   // 🏟️ (i tifosi: quasi tutti di casa, gli ospiti nell'angolo)
+      sc.pista = pistaDi(P.c);   // 🏃 (lo stadio della squadra di casa ha la pista d'atletica: il suo colore)
       // 🧤 (18 nov 2026, il proprietario: il portiere comprato che sale in area «lo dà come un bot») ogni portiere che si muove nell'azione
       // (l'ultimo assalto, il portiere che segna, le uscite, i cartellini) è il portiere vero: se è di qualcuno ha il suo nome e il suo colore. Solo dai vostri, mai dall'esito
       portieriVeri(sc, noti, sqAtt, sqAtt === P.c ? P.f : P.c);
@@ -9377,33 +9386,46 @@
       var fondoX = function (m) { return 0.5 + sg * (0.47 + m / 111.7); };   // (m metri oltre la linea di fondo)
       function tre(X, Y, H) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0], q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
-      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j;
+      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = (sc && sc.pista) || null;
+      function pistaLato(Yc, sgY, Ys) {   // 🏃 la pista d'atletica di un lato: 8 corsie rosse con le righe bianche, stese per terra tra i cartelloni e la tribuna
+        var Ya = Yc + sgY * 1.2 / 77.27, Yb = Ya + sgY * 8 * 1.22 / 77.27, k, i, z;
+        var r0 = tre(-0.02, Ya, 0), r1 = tre(1.02, Ya, 0), r2 = tre(1.02, Yb, 0), r3 = tre(-0.02, Yb, 0);
+        ctx.beginPath(); ctx.moveTo(r0[0], r0[1]); ctx.lineTo(r1[0], r1[1]); ctx.lineTo(r2[0], r2[1]); ctx.lineTo(r3[0], r3[1]); ctx.closePath(); ctx.fillStyle = pista; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 0.8; ctx.beginPath();
+        for (k = 0; k <= 8; k++) for (i = 0; i <= 8; i++) { z = tre(-0.02 + i * 1.04 / 8, Ya + sgY * k * 1.22 / 77.27, 0); if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }
+        ctx.stroke();
+      }
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
         var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), salta = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5 ? 1 : 0, cima = null, righe = [];
         [[0.958, 1.75], [0.042, -0.75]].forEach(function (q) {   // le tribune ai lati: dal bordo campo in fuori, col cartellone
           var c0 = tre(-0.02, q[0], 0), c1 = tre(1.02, q[0], 0), c2 = tre(1.02, q[1], 0), c3 = tre(-0.02, q[1], 0);
           ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = "#1b2130"; ctx.fill();
+          var sgY = q[1] > q[0] ? 1 : -1, Ys = pista ? q[0] + sgY * PISTA_M / 77.27 : q[0];   // (dove comincia la tribuna)
+          if (pista) pistaLato(q[0], sgY, Ys);
           if (BL) {   // 🏟️ (9 dic 2026, gli spalti di Gemini) la tribuna a strisce sottili lungo il campo: ogni striscia è attaccata ai suoi metri di campo
             // (dalla linea laterale in fuori), con la sua misura e la sua pendenza, quindi si stringe con la distanza e resta ferma sul campo quando la
             // telecamera si muove: da ogni inquadratura è la stessa tribuna. Le file partono dalla linea laterale (la prima fila è vicina al campo)
-            var sgY = q[1] > q[0] ? 1 : -1, Yo = q[0] + sgY * BL.prof / 77.27, LX = BL.lung / 111.7, NS = 12, dX = LX / NS, ns = Math.ceil(1.04 / dX - 1e-9), Vs = BL.Vt / NS;
+            var Yo = Ys + sgY * BL.prof / 77.27, LX = BL.lung / 111.7, NS = 12, dX = LX / NS, ns = Math.ceil(1.04 / dX - 1e-9), Vs = BL.Vt / NS;
+            ctx.globalAlpha = SP_OMBRA;   // (in penombra: si intuiscono teste e colori)
             for (var si = 0; si < ns; si++) {
-              var X0 = -0.02 + si * dX, X1 = Math.min(1.02, X0 + dX), dv = Vs * (X1 - X0) / dX, v0 = (si % NS) * Vs, sa = tre(X0, q[0], 0), sb = tre(X0, Yo, 0), sc2 = tre(X1, q[0], 0);
+              var X0 = -0.02 + si * dX, X1 = Math.min(1.02, X0 + dX), dv = Vs * (X1 - X0) / dX, v0 = (si % NS) * Vs, sa = tre(X0, Ys, 0), sb = tre(X0, Yo, 0), sc2 = tre(X1, Ys, 0);
               var xs = [sa[0], sb[0], sc2[0], sc2[0] + sb[0] - sa[0]], ys = [sa[1], sb[1], sc2[1], sc2[1] + sb[1] - sa[1]];
               if (Math.max.apply(null, xs) < -2 || Math.min.apply(null, xs) > A.w + 2 || Math.max.apply(null, ys) < -2 || Math.min.apply(null, ys) > A.h + 2 || dv < 0.5) continue;   // (fuori dallo schermo: niente)
               var fx = (sc2[0] - sa[0]) / dv, fy = (sc2[1] - sa[1]) / dv, ext = Math.min(30, Math.ceil(1.5 / Math.max(0.05, Math.sqrt(fx * fx + fy * fy))));   // (un filo sopra la striscia dopo: niente righe tra una e l'altra)
               ctx.setTransform(A.d * (sb[0] - sa[0]) / BL.D, A.d * (sb[1] - sa[1]) / BL.D, A.d * fx, A.d * fy, A.d * sa[0], A.d * sa[1]);
-              ctx.drawImage(BL.c, 0, v0, BL.D, dv + ext, 0, 0, BL.D, dv + ext);
+              ctx.drawImage(BL.s, 0, v0 / SP_SFOCA, BL.D / SP_SFOCA, (dv + ext) / SP_SFOCA, 0, 0, BL.D, dv + ext);
             }
-            ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
+            ctx.setTransform(A.d, 0, 0, A.d, 0, 0); ctx.globalAlpha = 1;
           } else {
           // 🏟️ (22 nov 2026, ritocchi: «sulle rimesse sembra che si glitcha gli spettatori sulla destra») la folla era una trama ferma sullo schermo:
           // con la telecamera che si muove scivolava sotto la tribuna. Ora la trama si sposta e si ingrandisce insieme alla tribuna (una sola riempitura, come prima: niente
           // rotazioni, costa uguale), con gli spettatori in piedi e le file lungo la linea laterale
           var patV = ctx.createPattern(tileV, "repeat"), oV = tre(0.5, q[0], 0), bV = tre(0.5, q[0] + (q[1] > q[0] ? 0.0235 : -0.0235), 0), kV = Math.max(0.15, Math.min(3, Math.abs(bV[0] - oV[0]) / 18));   // (3 file della trama = 1,6 m di tribuna, lì dove la tribuna incontra metà campo)
-          if (patV && patV.setTransform) { patV.setTransform(new DOMMatrix([kV, 0, 0, kV, oV[0], oV[1]])); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = patV; ctx.fill(); }
+          var d0 = pista ? tre(-0.02, Ys, 0) : c0, d1 = pista ? tre(1.02, Ys, 0) : c1;   // (con la pista, la tribuna comincia dopo)
+          if (patV && patV.setTransform) { patV.setTransform(new DOMMatrix([kV, 0, 0, kV, oV[0], oV[1]])); ctx.beginPath(); ctx.moveTo(d0[0], d0[1]); ctx.lineTo(d1[0], d1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = patV; ctx.fill(); }
           ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
           }
+          if (pista) { var w0 = tre(-0.02, Ys, 0), w1 = tre(1.02, Ys, 0), w2 = tre(1.02, Ys, 1.1), w3 = tre(-0.02, Ys, 1.1); ctx.beginPath(); ctx.moveTo(w0[0], w0[1]); ctx.lineTo(w1[0], w1[1]); ctx.lineTo(w2[0], w2[1]); ctx.lineTo(w3[0], w3[1]); ctx.closePath(); ctx.fillStyle = "#2a3142"; ctx.fill(); }   // (il muretto davanti alla tribuna)
           var e0 = tre(0.02, q[0], 0), e1 = tre(0.98, q[0], 0), e2 = tre(0.98, q[0], 0.9), e3 = tre(0.02, q[0], 0.9);
           ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
         });

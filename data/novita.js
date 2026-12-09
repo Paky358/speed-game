@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 577,
+    data: "9 dicembre 2026",
+    titolo: "🏃 Mini Asta: la pista d'atletica",
+    descrizione: [
+      "🏟️ Negli stadi che ce l'hanno davvero (Olimpico, Maradona, Bentegodi, Via del Mare…) intorno al campo c'è la pista d'atletica, col suo colore vero.",
+      "🎥 Le tribune ai lati sono in penombra: sulle rimesse la telecamera mette a fuoco il giocatore e dietro c'è la folla sfocata."
+    ]
+  },
+  {
     v: 576,
     data: "9 dicembre 2026",
     titolo: "🏟️ Mini Asta: gli spalti nuovi",
