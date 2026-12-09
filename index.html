@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#0d1020">
   <!-- 🏠 Revel House: le stesse righe di app/testa.html (la versione online prende quelle) -->
   <title>Revel House · giochi da fare con gli amici online</title>
-  <meta name="description" content="Giochi da fare con gli amici online, gratis dal telefono: party game per le serate, ognuno dal suo o passandovelo. L'Infiltrato, La Ruota Fortunata e tanti altri.">
+  <meta name="description" content="Giochi da fare con gli amici online, gratis dal telefono: più di 30 party game per le serate, ognuno dal suo o passandovelo. L'Infiltrato, la Mini Asta e altri.">
   <link rel="canonical" href="https://revelhouse.it/">
   <meta name="application-name" content="Revel House">
   <meta property="og:type" content="website">
@@ -56,12 +56,12 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="tema-oro">   <!-- 🌙 (30 nov 2026) già Notte vivace al primo disegno: prima, finché il cuore non partiva, si vedeva lo sfondo blu di SPeeD GAME con la trama a nido d api -->
+  <script>/* 🪶 (4 dic 2026) il carattere dell'app comincia ad arrivare subito, mentre si scarica il resto: così la home nasce già col carattere giusto (js/core.js, aspettaCarattere) */try{document.fonts.load("1em \"SG Testo\"")}catch(e){}</script>
   <div id="app"><!-- le schermate vengono disegnate qui --></div>
 
   <!-- Collegamento tra telefoni (modalità "ognuno dal suo telefono") -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"></script>
-  <!-- Realtime a bassa latenza (Ably) — usato da Glow Hockey -->
-  <script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+  <!-- Realtime a bassa latenza (Ably), solo per Air Hockey online: la libreria la scarica js/net-ably.js quando serve (4 dic 2026) -->
   <!-- Profili e dati in cloud (Firebase) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -71,6 +71,7 @@
   <script src="js/livelli.js"></script>
   <script src="js/omino.js"></script>
   <script src="js/gettone.js"></script>   <!-- 😀 il gettone al posto dell avatar (GETTONI in core.js) -->
+  <script src="data/nomi-caso.js"></script>   <!-- 🎲 i nomi a caso dell ingresso (animale o oggetto + aggettivo) -->
   <script src="js/citta.js"></script>
   <script src="js/casino.js"></script>
   <script src="js/casa.js"></script>
@@ -111,7 +112,7 @@
   <script src="js/core.js"></script>
   <!-- i pezzi del cuore (js/cuore/): si caricano subito dopo il cuore; la versione online li prende da qui, in quest'ordine -->
   <script src="js/cuore/avatar.js"></script>   <!-- l'editor degli avatar -->
-  <script src="js/cuore/gettone.js"></script>   <!-- 😀 la scelta del gettone: emoji e 3 colori -->
+  <script src="js/cuore/gettone.js"></script>   <!-- 😀 la scelta del gettone: emoji e colore -->
   <script src="js/cuore/trofei.js"></script>   <!-- sfide e trofei, avviso «Trofeo sbloccato!», giorni di fila -->
   <script src="js/cuore/classifica.js"></script>   <!-- amici, classifica dei trofei, proposte e segnalazioni, statistiche -->
   <script src="js/cuore/profilo.js"></script>   <!-- il profilo: accesso, primo ingresso, benvenuto -->
@@ -125,6 +126,9 @@
   <script src="js/cuore/rete.js"></script>   <!-- la rete: rientro, ripresa, strato comune, host di riserva, chi guarda -->
   <script src="js/cuore/scarica.js"></script>   <!-- 📦 i giochi si scaricano quando servono (le schede e i pezzi: js/elenco-giochi.js) -->
   <script src="js/cuore/ricarica.js"></script>   <!-- ↻ tira giù per ricaricare, con la conferma (quello del telefono è spento) -->
+  <script src="js/cuore/indietro.js"></script>   <!-- ◀ il tasto «indietro» del telefono: torna alla schermata di prima (in home esce) -->
+  <script src="js/cuore/prepara.js"></script>   <!-- 🧩 «Prepariamo la partita»: la schermata prima della partita (i giochi della lista GIOCHI) -->
+  <script src="js/cuore/consigliati.js"></script>   <!-- 🎮 «Ti è piaciuta? Prova anche:» a fine partita (contro il Bot e sullo stesso telefono) -->
   <script src="js/net.js"></script>
   <script src="js/ably-key.js"></script>
   <script src="js/net-ably.js"></script>

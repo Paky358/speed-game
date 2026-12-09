@@ -56,3 +56,10 @@ delle pagine»; se va male la pubblicazione va avanti lo stesso. Google NON usa 
   browser, anche dal computer…» (`.gc-tel` / `.gc-pc` in pagine/giochi.css, senza JavaScript).
 - Le foto dell'app aperta dal computer (home, «Come giocate?», la Sala): scenario `pcf` in `pc-foto.js`, con
   `prova-nel-browser/prezzo/difetti/foto.js <porta> <cartella> pcf ../pagine-google/pc-foto.js '{"dsf":1,"timeout":400}'`.
+
+## 🎮 I giochi consigliati (7 dic 2026, novità v545)
+Il proprietario: «se io cerco scopa online, penso che sul sito ci sia solo scopa… dobbiamo farci trovare».
+- **«più di N giochi»**: N lo calcola fai-pagine.js dai giochi visibili (schede meno `GIOCHI_NASCOSTI`, le decine sotto il conto: 37 → 30). Nei testi si scrive `{N}`, MAI il numero a mano. È in tutte le descrizioni, in /giochi/ e nel testo nascosto dell'ingresso.
+- **La striscia** sotto il primo «▶ Gioca ora»: la frase «🎮 Su Revel House ci sono più di N giochi da fare con gli amici», 9 copertine che scorrono (prima i vicini di `PROVA_ANCHE` in js/cuore/consigliati.js, poi la stessa categoria, poi i più amati) e «Vedi tutti ›». La sezione in fondo «Altri giochi» resta.
+- **«▶ Gioca subito contro il Bot»** nelle pagine dei giochi col modo Bot: `/#gioco=<id>&modo=bot&da=g`, l'app salta «Come giocate?» (cuore `partiSubito`). Tutti i link delle pagine hanno `&da=g`: in «Come giocate?» compare «🎮 Tutti i giochi» in alto a destra (per tutta la visita).
+- Prove: `consigliati/prove.js` della skill prova-nel-browser (gc1-gc5).

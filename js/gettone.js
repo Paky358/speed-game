@@ -2,11 +2,13 @@
    😀 IL GETTONE (13 nov 2026, chat «😀 Emoji 3D al posto degli avatar»)
    Al posto degli avatar ognuno ha un gettone: un cerchio col contorno del suo colore e dentro la sua emoji 3D
    (Fluent Emoji 3D di Microsoft, licenza MIT, le immagini in carte/emoji/, la lista in data/emoji-gettone.js).
-   La scelta (emoji + 2 colori in ordine) è di ognuno; in una stanza il colore lo decide chi tiene la Sala o la partita
-   (vedi SGGettone.assegna): chi è entrato prima tiene il suo 1° colore, l'altro prende il suo 2°, se no il primo libero.
+   La scelta (emoji + UN colore, dal 7 dic 2026; prima 2 in ordine) è di ognuno; in una stanza il colore lo decide chi tiene la
+   Sala o la partita (vedi SGGettone.assegna): chi è entrato prima tiene il suo colore, l'altro prende il primo libero. In saletta
+   e nella Sala ognuno lo può cambiare per la serata toccando un pallino libero, alla Among Us (SGGettone.scegli, js/cuore/rete.js).
 
-   Il gettone viaggia come l'avatar di prima, al posto suo: { g: 1, e: "⚡", c: ["oro", "blu", "verde"], k: "oro" }
-     g = è un gettone · e = l'emoji · c = i 2 colori scelti, in ordine · k = il colore deciso nella stanza (se c'è).
+   Il gettone viaggia come l'avatar di prima, al posto suo: { g: 1, e: "⚡", c: ["oro"], k: "oro" }
+     g = è un gettone · e = l'emoji · c = il colore scelto (conta solo c[0]: un 2° c'è nei gettoni di prima del 7 dic 2026 e, per le
+     app vecchie, dopo un colore nuovo: vedi conRiserva) · k = il colore deciso nella stanza (se c'è).
    Con gli avatar spenti (GETTONI in core.js) SGGettone.accendi() fa disegnare a SGOmino.svg il gettone: così TUTTI i giochi,
    che disegnano gli avatar con SGOmino.svg / SGOmino.casuale, mostrano i gettoni senza cambiare niente. Un avatar di prima
    (un amico con l'app vecchia ancora aperta) diventa un gettone «di riserva», sempre lo stesso per lo stesso avatar.
@@ -15,6 +17,10 @@
   "use strict";
 
   // i colori del contorno: della Notte vivace, accesi e ben diversi tra loro (leggibili sul fondo blu notte)
+  // 🎨 (7 dic 2026, «🚪 Ingresso facile») da 12 a 20: i primi 12 con la stessa chiave e lo stesso ordine (i gettoni salvati
+  // non cambiano), gli 8 nuovi IN FONDO. Scelti misurando (D:/SG-ingresso-prove/colori: CIEDE2000, anche con la vista dei colori
+  // ridotta, contrasto almeno 4,5 sul blu notte): ognuno è più lontano dal suo vicino di quanto lo siano Viola e Magenta.
+  // v = il colore di prima più vicino: per un'app vecchia, che non conosce i nuovi (vedi conRiserva)
   var COLORI = [
     { k: "rosso", c: "#ff4d4d", n: "Rosso" },
     { k: "arancio", c: "#ff9a3c", n: "Arancio" },
@@ -27,8 +33,18 @@
     { k: "viola", c: "#9a6bff", n: "Viola" },
     { k: "magenta", c: "#e05cff", n: "Magenta" },
     { k: "lampone", c: "#ff2e88", n: "Lampone" },
-    { k: "bianco", c: "#f2f3fa", n: "Bianco" }
+    { k: "bianco", c: "#f2f3fa", n: "Bianco" },
+    { k: "rosa", c: "#ff96b4", n: "Rosa", v: "lampone" },
+    { k: "pesca", c: "#ffc3a5", n: "Pesca", v: "arancio" },
+    { k: "caramello", c: "#c36900", n: "Caramello", v: "arancio" },
+    { k: "crema", c: "#ffffa5", n: "Crema", v: "oro" },
+    { k: "petrolio", c: "#0096b4", n: "Petrolio", v: "ciano" },
+    { k: "menta", c: "#a5ffd2", n: "Menta", v: "acqua" },
+    { k: "salvia", c: "#69b4a5", n: "Salvia", v: "acqua" },
+    { k: "turchese", c: "#5ae1f0", n: "Turchese", v: "ciano" }
   ];
+  // in fila per tinta, come si vedono nelle scelte (rossi, rosa, viola, blu, verdi, gialli, aranci, bianco)
+  var VISTA = ["rosso", "lampone", "rosa", "magenta", "viola", "blu", "petrolio", "ciano", "turchese", "acqua", "menta", "salvia", "verde", "lime", "crema", "oro", "arancio", "pesca", "caramello", "bianco"];
   var PER_K = Object.create(null); COLORI.forEach(function (x) { PER_K[x.k] = x; });
   var GRIGIO = "#8a90ad";   // (solo se un colore non si riconosce)
 
@@ -62,7 +78,7 @@
   // il gettone di riserva: per chi non ha ancora scelto (o manda l'avatar di prima). Sempre lo stesso per lo stesso «seme»
   function riserva(seme) {
     var h = hash(seme), e = RISERVA[h % RISERVA.length];
-    var c0 = COLORI[(h >>> 8) % COLORI.length].k;
+    var c0 = COLORI[(h >>> 8) % 12].k;   // (i 12 di prima: il gettone di riserva di uno stesso avatar non cambia colore)
     return { g: 1, e: e, c: [c0], r: 1 };
   }
   // un gettone sempre, da qualunque cosa (gettone, avatar di prima, niente)
@@ -228,21 +244,41 @@
   }
   function esc(s) { return String(s).replace(/[&<>'"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", "\"": "&quot;" }[c]; }); }
 
-  // ---- i colori di una stanza: chi entra prima tiene il suo 1°; poi il suo 2°, poi il primo libero ----
-  // mappa = { ordine: [nome, …], col: { nome: chiave } } (chi tiene la Sala o la partita la tiene per tutta la serata)
+  // ---- i colori di una stanza: chi entra prima tiene il suo colore; poi il primo libero ----
+  // mappa = { ordine: [nome, …], col: { nome: chiave }, scelti: { nome: 1 } } (chi tiene la Sala o la partita la tiene per tutta la
+  // serata; scelti = chi l'ha cambiato toccando un pallino in saletta o nella Sala)
   function nuovaMappa() { return { ordine: [], col: {} }; }
   function assegna(mappa, nome, cfg) {
     var g = daQualsiasi(cfg, nome); nome = String(nome || "?");
     if (!mappa) return g;
     if (mappa.col[nome]) { g.k = mappa.col[nome]; return g; }   // deciso una volta: resta per tutta la serata
     var presi = {}; Object.keys(mappa.col).forEach(function (n) { presi[mappa.col[n]] = 1; });
-    var k = null;
-    (g.c || []).some(function (x) { if (!presi[x]) { k = x; return true; } return false; });
+    var mio = g.c && coloreOk(g.c[0]) ? g.c[0] : null, k = mio && !presi[mio] ? mio : null;   // (7 dic 2026: un colore solo, niente più «2° colore»)
     if (!k) COLORI.some(function (x) { if (!presi[x.k]) { k = x.k; return true; } return false; });
-    if (!k) k = (g.c && g.c[0]) || COLORI[mappa.ordine.length % COLORI.length].k;   // più di 12: si ripete
+    if (!k) k = mio || COLORI[mappa.ordine.length % COLORI.length].k;   // più di 20: si ripete
     mappa.col[nome] = k; mappa.ordine.push(nome);
     g.k = k; return g;
   }
+  // 🎨 il pallino toccato in saletta o nella Sala (7 dic 2026): il colore k diventa di «nome» per la serata, se è libero.
+  // presenti = { nome: 1 } chi c'è adesso: il colore di chi è andato via si può prendere (se torna, prende il suo o il primo libero).
+  // true = fatto. Lo chiama SOLO chi tiene la Sala o la partita (i messaggi arrivano uno alla volta: due che vogliono lo stesso
+  // colore insieme, lo prende il primo)
+  function scegli(mappa, nome, k, presenti) {
+    if (!mappa || !coloreOk(k)) return false;
+    nome = String(nome || "?");
+    var chi = null; Object.keys(mappa.col).forEach(function (n) { if (n !== nome && mappa.col[n] === k) chi = n; });
+    if (chi) {
+      if (!presenti || presenti[chi]) return false;
+      delete mappa.col[chi]; mappa.ordine = mappa.ordine.filter(function (x) { return x !== chi; });
+      if (mappa.scelti) delete mappa.scelti[chi];
+    }
+    if (!mappa.col[nome]) mappa.ordine.push(nome);
+    mappa.col[nome] = k; (mappa.scelti = mappa.scelti || {})[nome] = 1;
+    return true;
+  }
+  // il colore da salvare: [k] e, per i colori nuovi, anche quello di prima più vicino: un'app vecchia (che i nuovi non li conosce
+  // e li butta) usa quello al suo posto. Le app di adesso guardano solo c[0]
+  function conRiserva(k) { var x = PER_K[k]; return !x ? [] : x.v ? [k, x.v] : [k]; }
 
   // ---- con gli avatar spenti: SGOmino disegna i gettoni (tutto il resto dell'app e i giochi non cambiano) ----
   var acceso = false;
@@ -263,7 +299,7 @@
   }
 
   window.SGGettone = {
-    COLORI: COLORI, colore: colore, chiaveColore: chiaveColore, coloreDi: function (k) { return PER_K[k] ? PER_K[k].c : GRIGIO; }, nomeColore: function (k) { return PER_K[k] ? PER_K[k].n : ""; },
+    COLORI: COLORI, VISTA: VISTA, coloreOk: coloreOk, conRiserva: conRiserva, scegli: scegli, colore: colore, chiaveColore: chiaveColore, coloreDi: function (k) { return PER_K[k] ? PER_K[k].c : GRIGIO; }, nomeColore: function (k) { return PER_K[k] ? PER_K[k].n : ""; },
     lista: lista, info: infoE, url: url, codice: codice, emojiOk: emojiOk, prepara: prepara, preparaTutte: preparaTutte, preparaGente: preparaGente,
     eGettone: eGettone, norm: norm, riserva: riserva, daQualsiasi: daQualsiasi,
     svg: svg, palco: palco, palcoVuoto: palcoVuoto, urlGrande: urlGrande, nuovaMappa: nuovaMappa, assegna: assegna, accendi: accendi, acceso: function () { return acceso; }

@@ -226,6 +226,13 @@
     // (7 nov 2026: «📖 Come si gioca» non sta più qui: c'è il tasto ⓘ accanto a Regole, vedi foglioInfo)
     // la Sala nel torneo a eliminazione: in fondo la Compagnia (spenta: "Si fa tra una partita e l'altra")
     if (U.gid === "__sala" && U.host && cuore.sala && cuore.sala.elim) { var rc = cuore.rigaCompSala(function () { chiudi(); }); if (rc) corpo.appendChild(rc); }
+    // 🧩 (6 dic 2026) a tutto schermo, con la testata di «Prepariamo la partita» e le regole nei riquadri di vetro (i giochi già passati)
+    var gPP = U.gid !== "__sala" && cuore.prepara && cuore.prepara.on(U.gid) ? giocoDa(U.gid) : null;
+    if (gPP) {
+      if (conGioco) cuore.prepara.regole(R.box, gPP);
+      [].forEach.call(corpo.querySelectorAll(".sl-viva-opz"), function (x) { x.classList.add("pp-riq"); corpo.appendChild(x); });   // (la scelta della saletta in fondo: prima le regole del gioco)
+      velo = cuore.prepara.finestra({ g: gPP, passo: "Regole", corpo: [corpo], chiudi: function () { chiudi(); } });
+    } else
     velo = el("div", { class: "sl-velo", onclick: function (e) { if (e.target === velo) chiudi(); } }, [
       el("div", { class: "sl-foglio" }, [
         el("div", { class: "sl-foglio-testa" }, [ el("b", { text: conGioco ? (U.gid === "__sala" && cuore.sala && cuore.sala.elim ? "⚙️ Regole del torneo" : "⚙️ Regole della partita") : "⚙️ La saletta" }), el("button", { class: "sl-foglio-x", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
@@ -283,6 +290,8 @@
         chiediConferma((U2 && U2.o && U2.o.confermaEsci) || o.confermaEsci || "Chiudere la stanza per tutti?", null, "Chiudi", function () { if (document.body.contains(s)) esci(); });
       } });
     s.classList.add("saletta-schermo");
+    // 🧩 (6 dic 2026) la testata uguale a «Prepariamo la partita» (i giochi già passati): il passo è «Sala QWMV» (il codice, grande), vedi aggiornaSaletta
+    if (g.id !== "__sala" && cuore.prepara && cuore.prepara.on(g)) s._pp = cuore.prepara.testata(s, g, "…");
     // il primo tocco nella saletta accende i suoni (i telefoni li tengono spenti finché non si tocca): "pling", musichetta…
     ["pointerup", "touchend", "click"].forEach(function (ev) { s.addEventListener(ev, function () { audioCtx(); }, true); });   // (iPhone: serve un tocco vero)
     var U2 = { gid: g.id, nomeG: g.nome, chiaveG: g.chiave || null, gObj: g, host: !!o.host, s: s, figure: {}, o: o, rete: o._rete || null };
@@ -439,6 +448,11 @@
       if (U.linkUrl) U.link.removeAttribute("disabled"); else U.link.setAttribute("disabled", "disabled");
       tastoInvita(U, inSala || U.gid === "__sala" ? codMostra : "", inSala || U.gid === "__sala");   // ("➕ Invita gli amici" nella Sala, Passo 6)
     }
+    // 🧩 «Prepariamo la partita»: nella testata il codice della Sala (o della stanza), grande, per tutti (anche chi entra senza il riquadro del codice)
+    if (U.s && U.s._pp) {
+      var cS = String((o.sala && o.sala.codice) || o.codice || (U.rete && U.rete.codice) || "").toUpperCase(), sS = !!(o.sala && o.sala.codice);
+      U.s._pp.passo(!cS || cS === "…" ? (U.host ? "Apro la stanza…" : "Saletta") : ((sS || cuore.salaSempre()) ? "Sala " : "Stanza ") + cS);
+    }
     var sotto = sottoSaletta(o);
     if (U.host) U.sottoBase = sotto;   // (applicaViva lo mette sotto il titolo, se non c'è uno stato da dire)
     else if (U.statoT && U.statoT.textContent !== sotto) U.statoT.textContent = sotto;
@@ -497,8 +511,11 @@
       var gO = U.gObj || {}, maxP = Math.max(gO.postiOnline || gO.giocatoriMax || 99, +gO.aSquadre || 0);   // (a squadre: fino a 4)
       vuoti = Math.max(vuoti, Math.min(4, maxP) - n - attesi.length);
     }
+    var gkO = gkSaletta(U);   // 🎨 (i colori cambiati in saletta: dal riassunto dell'host, o i miei se la tengo io)
     gio.forEach(function (p, i) {
-      var k = chiavePers(p, i), f = U.figure[k], cfg = p.omino || (window.SGOmino ? SGOmino.casuale(p.nome || k) : null), sig = JSON.stringify(cfg) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot;
+      var k = chiavePers(p, i), f = U.figure[k], cfg = p.omino || (window.SGOmino ? SGOmino.casuale(p.nome || k) : null);
+      if (gkO && cfg && cfg.g === 1 && !p.bot && gkO[p.nome] && cfg.k !== gkO[p.nome]) cfg = Object.assign({}, cfg, { k: gkO[p.nome] });
+      var sig = JSON.stringify(cfg) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot;
       if (!f) {
         // l'avatar ha i suoi pezzi fissi: il disegno (con l'anello verde sul pavimento quando è pronto), il nome sotto i piedi,
         // il bollino (✓ o 📶) e "si ricollega…" (nella targa, sopra il nome: non copre i nomi degli altri); quando cambia qualcosa si rifà solo il disegno o il nome
@@ -569,6 +586,7 @@
       setTimeout(function () { togliNodo(x); togliNodo(x._targa); }, 450);
     });
     U.ordine = ordine.concat(attOrd, U.vuoti);
+    coloriSaletta(U, gio, attesi);   // 🎨 i pallini per cambiare colore
     disponiSaletta(U, !nuova);
     // il contatore: "4 in sala"; in un gioco della Sala, finché manca qualcuno, "Arrivano: 3 su 4"
     var veriQui = gio.filter(function (p) { return !p.bot; }).length;
@@ -822,6 +840,61 @@
   }
   // la saletta sullo schermo è quella di questa stanza?
   function vivaDi(SV) { var U = SL.ultimo; return SV && U && U.rete && U.rete._sv === SV && document.body.contains(U.s) ? U : null; }
+  // =========================================================
+  //  🎨 IL COLORE IN SALETTA (7 dic 2026, ingresso facile; come Among Us). Sotto la stanza una fila di pallini: si tocca un colore
+  //  libero ed è tuo per la serata; quelli presi hanno dentro l'emoji di chi li ha e non si toccano. Lo decide chi tiene la Sala o
+  //  la partita (js/cuore/rete.js, gtCambia: messaggio «__colore», i giochi non lo vedono); due insieme sullo stesso colore: vince il
+  //  primo. Solo in saletta e nella Sala (mai a partita cominciata né nei duelli). Il colore del profilo non cambia.
+  // =========================================================
+  function gkSaletta(U) {
+    var SV = U.rete && U.rete._sv; if (!SV) return null;
+    return SV.host ? (cuore.gtScelti ? cuore.gtScelti(SV) || null : null) : SV.gk || null;
+  }
+  function gtEffettivo(U, p) {
+    var cfg = p && p.omino; if (!cfg || cfg.g !== 1) return null;
+    var gk = gkSaletta(U);
+    return gk && !p.bot && gk[p.nome] ? gk[p.nome] : SGGettone.chiaveColore(cfg);
+  }
+  function coloriSaletta(U, gio, attesi) {
+    var SV = U.rete && U.rete._sv, io = gio.filter(function (p) { return p.tu; })[0];
+    var si = gettoniSl() && SGGettone.VISTA && !!SV && !!io && !(U.o && U.o.spettatore) && !!(cuore.gtSiSceglie && cuore.gtSiSceglie(SV));
+    if (!si) { if (U.colori && !U.colori.hidden) { U.colori.hidden = true; disponiSaletta(U, false); } return; }
+    if (!U.colori) {
+      U.colori = el("div", { class: "sl-colori", role: "group", "aria-label": "Il tuo colore stasera" });
+      U.colBtn = {};
+      SGGettone.VISTA.forEach(function (k) {
+        var b = el("button", { class: "sl-col", type: "button", style: "--c:" + SGGettone.coloreDi(k), "aria-label": SGGettone.nomeColore(k), onclick: function () { toccaColoreSl(U, k); } });
+        U.colBtn[k] = b; U.colori.appendChild(b);
+      });
+      U.stanza.parentNode.insertBefore(U.colori, U.stanza.nextSibling);
+    }
+    if (U.colori.hidden) { U.colori.hidden = false; }
+    var chi = {}, mio = gtEffettivo(U, io);
+    gio.concat(attesi || []).forEach(function (p) { if (p === io) return; var k = gtEffettivo(U, p); if (k && !chi[k]) chi[k] = p; });
+    if (U.colAtt && (U.colAtt.k === mio || Date.now() - U.colAtt.t > 2500)) {   // (il tocco: finché l'host non risponde)
+      if (U.colAtt.k !== mio) pillola("colore", chi[U.colAtt.k] ? "🎨 Quel colore l'ha appena preso " + (chi[U.colAtt.k].nome || "un amico") : "🎨 Il colore non è cambiato: riprova", "grigia", 2400);
+      U.colAtt = null;
+    }
+    SGGettone.VISTA.forEach(function (k) {
+      var b = U.colBtn[k], p = chi[k], stato = k === mio ? "mio" : p ? "preso" : "libero", sig = stato + "|" + (p ? (p.omino && p.omino.e) + p.nome : "") + "|" + (U.colAtt && U.colAtt.k === k ? 1 : 0);
+      if (b._sig === sig) return; b._sig = sig;
+      b.className = "sl-col " + stato + (U.colAtt && U.colAtt.k === k ? " attesa" : "");
+      b.disabled = stato !== "libero";
+      b.setAttribute("aria-label", SGGettone.nomeColore(k) + (stato === "mio" ? ": il tuo" : p ? ": di " + p.nome : ": libero"));
+      svuota(b);
+      if (p && p.omino && p.omino.e) { var u = SGGettone.url(p.omino.e); b.appendChild(u ? el("img", { src: u, alt: "", draggable: "false", onerror: function () { this.replaceWith(document.createTextNode(p.omino.e)); } }) : document.createTextNode(p.omino.e)); }
+    });
+  }
+  function toccaColoreSl(U, k) {
+    var SV = U.rete && U.rete._sv; if (!SV) return;
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    if (SV.host) { if (cuore.gtCambia && !cuore.gtCambia(SV, SV.nomi.__io, k)) pillola("colore", "🎨 Quel colore è già preso", "grigia", 2000); return; }
+    U.colAtt = { k: k, t: Date.now() };
+    try { SV.h.invia({ t: "__colore", k: k }); } catch (e) {}
+    aggiornaSaletta(U, U.o, false);
+    setTimeout(function () { if (U.colAtt && document.body.contains(U.s)) aggiornaSaletta(U, U.o, false); }, 2700);
+  }
+  cuore.gtRinfresca = function (SV) { var U = vivaDi(SV); if (U) aggiornaSaletta(U, U.o, false); };
   function aggiornaViva(SV) { var U = vivaDi(SV); if (U) applicaViva(U); }
   function vivaOra() { var U = SL.ultimo; if (U && U.figure && document.body.contains(U.s)) applicaViva(U); }
 
@@ -980,6 +1053,7 @@
     // (Passo 6) chi guarda soltanto: quanti (gu) e i primi 8 nomi (gn); la fase della partita (fa). ("g" è già il giro)
     var pub = Object.keys(SV.pubblico || {});
     return { t: "__sl", p: Object.keys(SV.pronti), f: Object.keys(SV.forse), n: n, porta: SV.porta ? 1 : 0, r: SV.regR || undefined, rv: SV.regR ? SV.rvR : undefined,
+      gk: cuore.gtScelti ? cuore.gtScelti(SV) : undefined,   // 🎨 i colori cambiati in saletta
       c: c.length ? c : undefined, g: SV.giro || 0,
       gu: pub.length || undefined, gn: pub.length ? pub.slice(0, 8).map(function (id) { return SV.pubblico[id].n; }) : undefined, fa: SV.fase || undefined };
   }
@@ -1105,6 +1179,13 @@
     if (m.fine) SV.chiusaFine = true;
     aggiornaFine(SV);
     var U = vivaDi(SV);
+    // 🎨 i colori cambiati in saletta: il mio lo ricordo (se la stanza cambia chi la tiene me lo lasciano), la saletta si ridisegna
+    var gkS = JSON.stringify(m.gk && typeof m.gk === "object" ? m.gk : null);
+    if (gkS !== SV.gkS) {
+      SV.gkS = gkS; SV.gk = m.gk && typeof m.gk === "object" ? m.gk : null;
+      var mioN = SV.nomi[mioIdSV(SV)]; if (SV.gk && mioN && SV.gk[mioN] && cuore.gtRicordaK) cuore.gtRicordaK(SV, SV.gk[mioN]);
+      if (U && U.o) aggiornaSaletta(U, U.o, false);
+    }
     // il mio "pronto" toccato adesso vale finché l'host non lo conferma (o dopo un secondo e mezzo vale il suo)
     if (U && U.mioPronto != null && (!!SV.pronti[mioIdSV(SV)] === U.mioPronto || Date.now() - (U.toccoPronto || 0) > 1500)) U.mioPronto = null;
     // nella saletta di un gioco della Sala chi manca cambia: chi si ricollega nella Sala (📶), chi è già nella stanza
@@ -1758,6 +1839,7 @@
         ["Rapido", "Rapida"], ["Tranquillo", "Tranquilla"], ["Misterioso", "Misteriosa"], ["Dormiglione", "Dormigliona"], ["Pasticcione", "Pasticciona"]]
   };
   function nomeBuffo(prima) {
+    if (cuore.nomeCaso && window.SG_NOMI_CASO) return cuore.nomeCaso(prima).nome;   // 🎲 (7 dic 2026) gli stessi nomi dell'ingresso (data/nomi-caso.js)
     for (var i = 0; i < 40; i++) {
       var fem = Math.random() < 0.45, lista = fem ? NOMI_BUFFI.f : NOMI_BUFFI.m;
       var n = lista[Math.floor(Math.random() * lista.length)] + " " + NOMI_BUFFI.a[Math.floor(Math.random() * NOMI_BUFFI.a.length)][fem ? 1 : 0];

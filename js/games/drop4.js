@@ -1,19 +1,19 @@
 /* =========================================================
    GIOCO — "Drop 4" (quattro in fila / a gravità)
    Griglia 7 colonne × 6 righe (42 caselle), struttura grigia.
-   Giocatore 1 = pedine GIALLE, Giocatore 2 = pedine BIANCHE.
+   Giocatore 1 = pedine LAMPONE, Giocatore 2 = pedine AZZURRE (fino al 5 dic 2026 gialle e bianche).
    Si sceglie una colonna: la pedina CADE in fondo, sul primo posto
    libero. Vince chi allinea 4 pedine (orizzontale, verticale o
    diagonale). Se si riempie tutto senza allineamenti: pareggio.
    Modi: contro il Bot (Facile/Medio/Difficile), in due sullo stesso
-   telefono, oppure online (host=Giallo, ospite=Bianco, gli altri guardano).
+   telefono, oppure online (host=Lampone, ospite=Azzurro, gli altri guardano).
    ========================================================= */
 (function () {
   "use strict";
 
   var COLS = 7, ROWS = 6, N = COLS * ROWS;
-  var CG = "#ffd43b", CB = "#f8f9fa";          // giallo, bianco (le pedine)
-  var TG = "#ffd43b", TB = "#f8f9fa";          // 🌙 gli stessi due colori per le SCRITTE sul fondo scuro (oltre 10:1)
+  var CG = "#e0225a", CB = "#4fd8ff";          // lampone, azzurro (le pedine; fino al 5 dic 2026 giallo e bianco)
+  var TG = "#ff5c8a", TB = "#4fd8ff";          // 🌙 gli stessi due colori per le SCRITTE sul fondo scuro (il lampone più chiaro, come Calcio a Dischi)
   var ORD = [3, 2, 4, 1, 5, 0, 6];              // colonne dal centro (per il bot)
   var ISTANZA = 0;                              // ogni partita aperta ha il suo numero (per i trofei)
 
@@ -222,7 +222,7 @@
     id: "drop4",
     tema: "oro",   // 🤍 Bianco e oro: tutto il gioco è chiaro
     nome: "Quattro in Fila",
-    icona: "🟡",
+    icona: "🔴",
     descrizione: "Quattro in fila a gravità: fai cadere le pedine in colonna e allinea quattro dello stesso colore. Contro il Bot, in due o online.",
     giocatoriMin: 1, giocatoriMax: 2, difficolta: 2,
     postiOnline: 2,   // online si gioca in due: gli altri guardano
@@ -233,7 +233,7 @@
     modi: [{ modo: "bot", icona: "🤖", nome: "Contro il Bot", sotto: "Giochi da solo" },
       { modo: "telefono", icona: "📱", nome: "In due su questo telefono", sotto: "Vi passate il telefono a ogni mossa", amici: true }],
     regole: [
-      "Griglia di <b>7 colonne × 6 righe</b>. Si gioca a turni: <b>Giallo</b> contro <b>Bianco</b>.",
+      "Griglia di <b>7 colonne × 6 righe</b>. Si gioca a turni: <b>Lampone</b> contro <b>Azzurro</b>.",
       "Nel tuo turno tocca una <b>colonna</b> (o tieni il dito e spostalo, poi lascia): la pedina <b>cade in fondo</b>, sul primo posto libero.",
       "Una colonna piena (6 pedine) non si può più usare: scegline un'altra.",
       "Vince chi allinea <b>4 pedine</b> del suo colore: in orizzontale, verticale o diagonale.",
@@ -261,7 +261,7 @@
         box.appendChild(g);
       }
       if (dove.modo === "bot") scelte("Bravura del Bot", [["facile", "Facile"], ["medio", "Medio"], ["difficile", "Difficile"]], "difficolta");
-      else if (dove.modo === "online") scelte("Chi comincia la prima partita", [["host", "🟡 Chi apre"], ["ospite", "⚪ Chi entra"], ["caso", "🎲 A caso"]], "primo");
+      else if (dove.modo === "online") scelte("Chi comincia la prima partita", [["host", "🔴 Chi apre"], ["ospite", "🔵 Chi entra"], ["caso", "🎲 A caso"]], "primo");
       if (dove.modo === "online" && CH()) CH().regola(el, box, dove);   // 💬 faccine e frasi durante la partita (l'host le può spegnere)
     },
 
@@ -283,7 +283,7 @@
     st.id = "sg-drop-css";
     st.textContent = [
       // 🤍 Bianco e oro: tutto il gioco è chiaro (tema: "oro"). Colori solo con le variabili --o-* (css/styles.css);
-      // la tavola resta un oggetto blu scuro, incorniciata d'oro; pedine gialle e bianche come sempre
+      // la tavola resta un oggetto blu scuro, incorniciata d'oro; pedine lampone e azzurre (dal 5 dic 2026)
       ".schermata.d4-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden}",
       ".schermata.d4-piena>.testa,.schermata.d4-piena>.piede{display:none}",
       ".schermata.d4-piena>.contenuto{height:100%;margin:0;padding:0}",
@@ -299,10 +299,10 @@
       ".d4-av svg{width:100%;height:100%;display:block}",
       ".d4-g.G .d4-av{border-color:" + CG + "}.d4-g.B .d4-av{border-color:" + CB + "}",
       ".d4-g.vince .d4-av{box-shadow:0 0 0 2px var(--o-carta),0 0 0 4.5px var(--o-oro)}",
-      // la pedina di ognuno, piccola sull'angolo dell'avatar (il giallo da solo non si legge sul bianco)
+      // la pedina di ognuno, piccola sull'angolo dell'avatar (si legge anche sul fondo chiaro)
       ".d4-g::after{content:'';position:absolute;top:calc(var(--av) + 6px - 20px);left:calc(50% + (var(--av) + 6px) / 2 - 14px);width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--o-carta-piena),0 1px 4px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.14)}",
-      ".d4-g.G::after{background:radial-gradient(circle at 36% 30%,#fff6c4 0,#ffd43b 42%,#e8a800 100%)}",
-      ".d4-g.B::after{background:radial-gradient(circle at 36% 30%,#fff 0,#f1f3f5 45%,#c3c8cf 100%)}",
+      ".d4-g.G::after{background:radial-gradient(circle at 36% 30%,#ff9cbb 0,#e0225a 46%,#97103a 100%)}",
+      ".d4-g.B::after{background:radial-gradient(circle at 36% 30%,#dcf8ff 0,#4fd8ff 46%,#1584ad 100%)}",
       ".d4-nome{font-weight:800;font-size:.88rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--o-testo)}",
       ".d4-serie{flex:0 0 auto;font-family:var(--o-tit);font-weight:700;font-size:2rem;font-variant-numeric:lining-nums tabular-nums;padding-bottom:12px;white-space:nowrap;color:var(--o-testo)}",
       // il «VS» di prima della sfida: una pillola di vetro col filo, scritta tenue (al posto dell'emoji 🆚, che era un riquadro grigio)
@@ -311,19 +311,19 @@
       ".d4-stato.pop{animation:d4Pop .45s ease-out}",
       // il pallino della pedina nel testo («Tocca a te ●»): una pedina vera, col filo, leggibile anche sul bianco
       ".d4-pal{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.06em;box-shadow:inset 0 -.1em 0 rgba(0,0,0,.14),0 0 0 1px rgba(255,255,255,.2)}",
-      ".d4-pal.g{background:radial-gradient(circle at 36% 30%,#fff6c4 0,#ffd43b 42%,#e8a800 100%)}",
-      ".d4-pal.b{background:radial-gradient(circle at 36% 30%,#fff 0,#f1f3f5 45%,#c3c8cf 100%)}",
+      ".d4-pal.g{background:radial-gradient(circle at 36% 30%,#ff9cbb 0,#e0225a 46%,#97103a 100%)}",
+      ".d4-pal.b{background:radial-gradient(circle at 36% 30%,#dcf8ff 0,#4fd8ff 46%,#1584ad 100%)}",
       "@keyframes d4Pop{0%{transform:scale(.7);opacity:.3}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}",
       ".d4-area{width:var(--d4w);touch-action:none;cursor:pointer}",
       ".d4-mano{position:relative;width:100%;height:calc(var(--d4w) / 7)}",
-      // la tavola: blu scuro, con la cornice d'oro e un passe-partout bianco
-      ".d4-tav{position:relative;width:100%;aspect-ratio:7/6;border-radius:14px;overflow:hidden;background:#0f1a3d;box-shadow:0 0 0 2px var(--o-oro),0 0 0 5px var(--o-carta),0 0 0 6px var(--o-filo-oro),var(--o-ombra-alta)}",
+      // la tavola: viola scuro (dal 5 dic 2026), con la cornice d'oro e un passe-partout bianco
+      ".d4-tav{position:relative;width:100%;aspect-ratio:7/6;border-radius:14px;overflow:hidden;background:#160a29;box-shadow:0 0 0 2px var(--o-oro),0 0 0 5px var(--o-carta),0 0 0 6px var(--o-filo-oro),var(--o-ombra-alta)}",
       ".d4-p{position:absolute;width:calc(100% / 7);height:calc(100% / 6);visibility:hidden;will-change:transform}",
       ".d4-mano .d4-p{height:100%;top:0}",
       ".d4-p.g,.d4-p.b{visibility:visible}",
       ".d4-p::before{content:'';position:absolute;inset:5%;border-radius:50%}",
-      ".d4-p.g::before{background:radial-gradient(circle at 36% 30%,#fff6c4 0,#ffd43b 42%,#e8a800 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 5px rgba(0,0,0,.07)}",
-      ".d4-p.b::before{background:radial-gradient(circle at 36% 30%,#fff 0,#f1f3f5 45%,#c3c8cf 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 0 0 5px rgba(0,0,0,.06)}",
+      ".d4-p.g::before{background:radial-gradient(circle at 36% 30%,#ff9cbb 0,#e0225a 46%,#97103a 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 5px rgba(0,0,0,.07)}",
+      ".d4-p.b::before{background:radial-gradient(circle at 36% 30%,#dcf8ff 0,#4fd8ff 46%,#1584ad 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 0 0 5px rgba(0,0,0,.06)}",
       ".d4-mano .d4-p{opacity:.95}",
       // la pedina «in mano» sta sul fondo chiaro: ha bisogno di un filo attorno
       ".d4-mano .d4-p.g::before{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 5px rgba(0,0,0,.07)}",
@@ -343,6 +343,8 @@
       // chi guarda: in basso c'è la targhetta del core (alta 44 px + 10): la si lascia libera
       ".d4-scena.con-targa{padding-bottom:calc(60px + env(safe-area-inset-bottom));--d4w:min(88vw,calc(var(--alt,100dvh) - 282px),500px)}",
       ".d4-scena.con-targa.con-fa{--d4w:min(88vw,calc(var(--alt,100dvh) - 340px),500px)}",
+      // sul computer il tabellone cresce con lo schermo (il telefono non cambia)
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.d4-scena{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 232px),680px)}.d4-scena.con-fa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 290px),680px)}.d4-scena.con-targa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 282px),680px)}.d4-scena.con-targa.con-fa{--d4w:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 340px),680px)}}",
       ".d4-nota{flex:1 1 100%;margin:0;text-align:center;font-weight:700;font-size:.92rem;color:var(--o-tenue)}",
       // «Uscire dalla partita?» sopra la tavola
       ".d4-chiedi{position:absolute;inset:0;z-index:20;background:rgba(9,11,22,.6);display:flex;align-items:center;justify-content:center;padding:20px}",
@@ -361,7 +363,7 @@
     ].join("");
     document.head.appendChild(st);
   }
-  // il telaio grigio coi 42 buchi: sta SOPRA le pedine, così cadono "dentro" la griglia
+  // il telaio viola coi 42 buchi (dal 5 dic 2026; prima blu): sta SOPRA le pedine, così cadono "dentro" la griglia
   function svgTelaio() {
     var d = "M0 0H7V6H0Z", cerchi = "", r, c;
     for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++) {
@@ -369,9 +371,9 @@
       cerchi += "<circle cx='" + (c + 0.5) + "' cy='" + (r + 0.5) + "' r='.4'/>";
     }
     return "<svg class='d4-telaio' viewBox='0 0 7 6' preserveAspectRatio='none' aria-hidden='true'>" +
-      "<defs><linearGradient id='d4lg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#34529f'/><stop offset='1' stop-color='#1f3a85'/></linearGradient></defs>" +
+      "<defs><linearGradient id='d4lg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6b3cae'/><stop offset='1' stop-color='#4a2384'/></linearGradient></defs>" +
       "<path d='" + d + "' fill='url(#d4lg)' fill-rule='evenodd'/>" +
-      "<g fill='none' stroke='rgba(6,12,40,.6)' stroke-width='.05'>" + cerchi + "</g></svg>";
+      "<g fill='none' stroke='rgba(22,6,44,.6)' stroke-width='.05'>" + cerchi + "</g></svg>";
   }
   function posa(nodo, i) { nodo.style.left = ((i % COLS) * 100 / COLS) + "%"; nodo.style.top = (Math.floor(i / COLS) * 100 / ROWS) + "%"; }
   function avatarHtml(om) {
@@ -634,7 +636,7 @@
         g.firma = firma;
         g.nome.textContent = tu && !cb.locale ? nome + " (tu)" : nome;
         var h = avatarHtml(om);   // (il Bot ha il suo avatar: 🤖 solo se manca)
-        if (h) g.av.innerHTML = h; else g.av.textContent = bot ? "🤖" : (k === "G" ? "🟡" : "⚪");
+        if (h) g.av.innerHTML = h; else g.av.textContent = bot ? "🤖" : (k === "G" ? "🔴" : "🔵");
       }
       var w = vm.fine && vm.fine.vincitore;
       g.box.classList.toggle("turno", vm.fase === "gioco" && vm.turno === k);
@@ -842,7 +844,7 @@
   }
 
   // =========================================================
-  //  ONLINE — host = Giallo, ospite = Bianco (host-autoritativo).
+  //  ONLINE — host = Lampone, ospite = Azzurro (host-autoritativo).
   //  Chi entra quando la partita è piena la guarda. Se l'avversario sparisce,
   //  la partita resta lì e riprende quando torna (anche con un id nuovo: si riconosce dal nome).
   // =========================================================
@@ -1033,7 +1035,7 @@
     }
     if (t.nomeProfilo && t.nomeProfilo()) { S.nome = t.nomeProfilo(); collega(); } else schermaNome();   // col profilo si entra da soli
     function schermaNome() {
-      var s = t.schermata({ icona: "🟡", titolo: "Entra nella partita", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
+      var s = t.schermata({ icona: "🔴", titolo: "Entra nella partita", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
       var input = el("input", { type: "text", placeholder: "Il tuo nome", maxlength: "16", class: "link-campo" });
       s._contenuto.appendChild(input);
       s._piede.appendChild(el("button", { class: "btn btn-primario", text: "Entra ▶", onclick: function () {
@@ -1043,7 +1045,7 @@
       t.mostra(s);
     }
     function attesa() {
-      var s = t.schermata({ icona: "🟡", titolo: "Entro nella partita…", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
+      var s = t.schermata({ icona: "🔴", titolo: "Entro nella partita…", sotto: "Stanza " + String(codice).toUpperCase(), indietro: t.esci });
       S.msg = el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" });
       s._contenuto.appendChild(S.msg);
       t.mostra(s);
@@ -1111,13 +1113,13 @@
     var guardo = !o.host && o.myId && (vm.guardano || []).indexOf(o.myId) >= 0;
     var gio = [{ id: "host", nome: vm.nomi.G, omino: om.G || null, host: true, tu: !!o.host }];
     if (vm.avversario) gio.push({ id: vm.avvId, nome: vm.nomi.B, omino: om.B || null, tu: !!io });
-    var righe = [(vm.primoImp === "ospite" ? "Comincia chi entra (pedine bianche)." : (vm.primoImp === "caso" ? "Chi comincia si decide a caso." : "Comincia " + vm.nomi.G + " (pedine gialle).")) + " Con la rivincita si alterna."];
+    var righe = [(vm.primoImp === "ospite" ? "Comincia chi entra (pedine azzurre)." : (vm.primoImp === "caso" ? "Chi comincia si decide a caso." : "Comincia " + vm.nomi.G + " (pedine lampone).")) + " Con la rivincita si alterna."];
     if (vm.nomiGuardano && vm.nomiGuardano.length) righe.push("👀 Guardano: " + vm.nomiGuardano.join(", "));
     var testo = righe.join("\n");
     if (EXTRA.testo !== testo) { EXTRA.testo = testo; EXTRA.nodo = t.el("p", { class: "modulo-nota", style: "text-align:center;white-space:pre-line", text: testo }); }
     t.lobby({ host: !!o.host, codice: vm.codice, pronta: vm.pronta, min: 2, vuoti: vm.avversario ? 0 : 1, giocatori: gio, extra: [EXTRA.nodo],
       nota: o.host ? (vm.avversario ? "✅ Avversario collegato! Quando vuoi, comincia." : "Invita il tuo avversario col tasto 📤.") : null,
-      attesa: io ? "Aspetta che l'host cominci: tu hai le pedine bianche." : (guardo || (vm.avversario && !o.host) ? "👀 Giocano " + vm.nomi.G + " e " + vm.nomi.B + ": tu guardi." : "Entro nella partita…"),
+      attesa: io ? "Aspetta che l'host cominci: tu hai le pedine azzurre." : (guardo || (vm.avversario && !o.host) ? "👀 Giocano " + vm.nomi.G + " e " + vm.nomi.B + ": tu guardi." : "Entro nella partita…"),
       onComincia: o.onComincia, onEsci: o.onEsci });
   }
 

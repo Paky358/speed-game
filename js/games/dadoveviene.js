@@ -142,6 +142,14 @@
     return { stile: imp.stile === "due" ? "due" : "squadra", portate: [5, 8, 10].indexOf(+imp.portate) >= 0 ? +imp.portate : 8,
       mazzi: mz && mz.length ? mz : mazzi().map(function (m) { return m.id; }) };
   }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna la scheda quando è svelata (chi tiene la partita mette l'id nella foto solo allora: prima è un segreto).
+  var VISTE_AMICI = 300, AMICI = {}, ULTIMA_VISTA = null;
+  function vistePerJoin() { var u = leggi(CHIAVE_USATE); return Array.isArray(u) ? u.slice(-VISTE_AMICI) : []; }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (id) { if (typeof id === "string" && id.length <= 60) AMICI[id] = 1; }); }
+  function segnaVista(id) { if (typeof id !== "string" || !id || id === ULTIMA_VISTA) return; ULTIMA_VISTA = id; segnaUsata(id); }
   // pesca un piatto del mazzo: mai uno già uscito in questa partita, né uno con la foto rotta; quelli usciti di
   // recente su questo telefono solo se non c'è altro
   function pesca(mazzo, usate, guaste) {
@@ -149,6 +157,7 @@
     var rec = leggi(CHIAVE_USATE); if (!Array.isArray(rec)) rec = [];
     function libera(c) { return usate.indexOf(c.id) < 0 && !(guaste && guaste[c.id]); }
     var l = pool.filter(function (c) { return libera(c) && rec.indexOf(c.id) < 0; });
+    var mai = l.filter(function (c) { return !AMICI[c.id]; }); if (mai.length) l = mai;   // (prima quelle che non ha visto nessuno)
     if (!l.length) l = pool.filter(libera);
     if (!l.length) return null;
     return l[rnd(l.length)].id;
@@ -301,6 +310,7 @@
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
+          prendiViste(m);
           delete attesi[id];
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           if (!p && (guardaId(id) || !t.puoSedersi(id, nome))) {
@@ -374,7 +384,7 @@
           if (!d2 && gioca && c) { var e = errori(s.tent); if (e >= 1) o.prep = c.s; if (e >= 2) o.nome = c.n; }
           return o;
         }),
-        carta: sv && c ? { n: c.n, p: c.p, e: c.e, d: c.d, c: c.c, s: c.s } : null,
+        carta: sv && c ? { id: H.carta, n: c.n, p: c.p, e: c.e, d: c.d, c: c.c, s: c.s } : null,
         classifica: H.classifica, storia: H.fase === "fine" ? H.storia : null, max: H.R.portate * TENTATIVI,
         players: H.players.map(function (q) { return { id: q.id, nome: q.nome, sq: q.sq, via: !!q.via, forse: !!q.forse, omino: H.fase === "lobby" ? (q.omino || null) : undefined }; }),
         guarda: H.guarda, prossimi: H.prossimi.map(function (x) { return { id: x.id, nome: x.nome }; }) };
@@ -645,11 +655,11 @@
     function collega() {
       attesa();
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== cb.myId) return;   // era per un altro telefono
-          if (m.t === "vm") { disegna(t, m.vm, cb); if (serveSeg(m.vm, cb)) cb.chiedi(); }
+          if (m.t === "vm") { if (m.vm && m.vm.carta && m.vm.carta.id) segnaVista(m.vm.carta.id); disegna(t, m.vm, cb); if (serveSeg(m.vm, cb)) cb.chiedi(); }
           else if (m.t === "sq") riceviPrivato(cb, m);
           else if (m.t === "bz") riceviBozza(cb, m);
         },
@@ -1277,6 +1287,8 @@
       ".dd-curio{font-size:.78rem;font-weight:700;line-height:1.3;opacity:.92}",
       ".dd-avanti{margin:0}",
       ".dd-scena.dd-scrivo .dd-foto{flex:0 0 76px;min-height:76px}.dd-scena.dd-scrivo .dd-ind{-webkit-line-clamp:1}",
+      // sul computer non c'è la tastiera del telefono: mentre si scrive la foto resta grande
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.dd-scena.dd-scrivo .dd-foto{flex:1 1 auto;min-height:120px}.dd-scena.dd-scrivo .dd-ind{-webkit-line-clamp:2}}",
       ".dd-fac{flex:none;display:flex;justify-content:center}",
       ".dd-avviso{position:absolute;left:12px;right:12px;top:24%;text-align:center;font-weight:900;font-size:1.25rem;color:#ffd43b;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;pointer-events:none}",
       ".dd-avviso.si{color:#8ce99a}.dd-avviso.no{color:#ffe3e3}",

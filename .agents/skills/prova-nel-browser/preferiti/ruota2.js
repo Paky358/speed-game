@@ -39,7 +39,7 @@
   }
 
   COPIONE.aggiungi("rv1", { nome: "Ruota giro 2: il motore dei giochi veloci, «La so!», Raddoppia e la finale con 3 tabelloni", fai: async function () {
-    var w = await W.apriTel("Paky", { x: 0 }); if (!w.__RUOTA && w.SGCuore && w.SGCuore.scaricaGioco) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));   // (dal 4 nov i giochi si scaricano quando servono)
+    var w = await W.apriTel("Paky", { x: 0, prima: function (w) { w.__RUOTA_FINALE = true; } }); if (!w.__RUOTA && w.SGCuore && w.SGCuore.scaricaGioco) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));   // (dal 4 nov i giochi si scaricano quando servono)
     var R = w.__RUOTA, L = [];
     if (!R || !w.SG_RUOTA_TEMPO || !w.SG_RUOTA_MONDO || !w.SG_RUOTA_CRUCI) no("mancano i contenuti nuovi (Ruota del tempo, GiraMondo, CruciRuota)");
     var tutte = w.SG_RUOTA_FRASI.length; if (tutte < 3000) no("le frasi sono solo " + tutte);
@@ -47,9 +47,9 @@
     var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }, { id: "c", nome: "Bea" }];
     var P = R.creaPartita(gg, 4, { prenota: true, express: false, veloce: true, finale: true, mistero: false });
     // (27 nov 2026, il proprietario: all'inizio UN solo gioco veloce, la frase lampo; niente Triplete né Ruota del tempo)
-    if (P.scaletta[0] !== "classica" || P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("la scaletta: " + P.scaletta.join(","));
+    if (P.scaletta.indexOf("classica") >= 0 || P.scaletta.indexOf("triplete") >= 0 || P.scaletta.indexOf("tempo") >= 0) no("la scaletta: " + P.scaletta.join(","));
     // 🧩 CruciRuota
-    P.scaletta = ["cruci", "triplete", "tempo", "mondo"]; P.nuovaManche();
+    P.scaletta = ["cruci", "triplete", "tempo", "mondo"]; P.vecchia = true; P.nuovaManche();   // (vecchia: un gioco per manche dalla scaletta, come prima della v566)
     // (28 nov 2026: il CruciRuota è un cruciverba vero: le 4 parole si incrociano in una griglia con le caselle nere «#»)
     var Lp = P.lampo, righe = Lp.par ? Lp.par.map(function (q) { return q.p; }) : [];
     if (Lp.tipo !== "cruci" || !Lp.par || Lp.par.length !== 4 || Lp.frase.indexOf("#") < 0) no("il primo gioco non è il CruciRuota a cruciverba (" + Lp.tipo + ")");
@@ -226,7 +226,7 @@
       if (Q.fase === "lampo" && Q.lampo && !Q.lampo.chi && !Q.lampo.cand.length && W.clicca(P, /PRENOTO/)) return false;
       if (Q.fase === "lampo" && Q.lampo && Q.lampo.chi === "host") {
         var tab = Q.lampoTab();
-        for (var k = 0; k < tab.length; k++) if (tab.charAt(k) === "_") W.clicca(P, new RegExp("^" + Q.lampo.frase.charAt(k) + "$"));
+        ordineCaselle(P, tab).forEach(function (k) { W.clicca(P, new RegExp("^" + Q.lampo.frase.charAt(k) + "$")); });
         W.clicca(P, /✓ Risolvi/);
       }
       return false;
@@ -264,6 +264,8 @@
 
   // =====================================================================
   //  rv3-rv5: la finale PER TUTTI (31 ott 2026) e la busta a chi vince
+  // (8 dic 2026: la finale e la busta sono SPENTE nel gioco, FINALE e BUSTA in ruota.js; queste prove le riaccendono solo per sé con
+  // w.__RUOTA_FINALE = true, così il codice spento resta provato. La partita senza finale: ruota-cruci/prove.js, cr5)
   // =====================================================================
   // la spia per le regole dell'host (come in passo5/g3.js): apriTel(nome, { spiaRv: true }) e w.__impR = le regole della
   // prova (solo l'host le legge); w.__cbR = la stanza dell'host (per mandare le sue mosse senza toccare lo schermo)
@@ -303,9 +305,11 @@
   function azioni(w) { var a = w.document.querySelector(".ru-azioni"); return a ? a.textContent : ""; }
   function senzaAnimazioni(w) { var st = w.document.createElement("style"); st.textContent = ".schermata{animation:none!important}.st-barra,.ru-mist,.ru-form,.ru-sopra{transition:none!important}"; w.document.head.appendChild(st); }
   // scrive la soluzione con la tastiera del gioco (le caselle coperte del SUO tabellone, nell'ordine) e tocca «✓ Risolvi»
+  function ordineCaselle(w, tab) { var R = w.__RUOTA, o = R && R.ordineBuchi ? R.ordineBuchi(tab) : null, b = []; for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") b.push(i); return o ? o.map(function (k) { return b[k]; }) : b; }   // (8 dic 2026: le caselle coperte nell'ordine del cursore: nel cruciverba parola per parola)
   async function scriviUI(w, frase, tab) {
-    for (var i = 0; i < tab.length; i++) {
-      if (tab.charAt(i) !== "_") continue;
+    var cc = ordineCaselle(w, tab);
+    for (var k = 0; k < cc.length; k++) {
+      var i = cc[k];
       var b = lettera(w, base(frase.charAt(i))); if (!b) return false;
       tocca(w, b); await W.dorme(25);
     }
@@ -321,7 +325,7 @@
 
   COPIONE.aggiungi("rv3", { nome: "Ruota online in 3: la finale per tutti (lettere diverse, frase mai nella foto, punti col tempo, l'host ricarica a metà, Rubasecondi solo a chi sbaglia) e la busta al vincitore", fai: async function () {
     var L = [], F = {};
-    var P = F.Paky = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = IMP1; } }); senzaAnimazioni(P);
+    var P = F.Paky = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_FINALE = true; w.__impR = IMP1; } }); senzaAnimazioni(P);
     var C = await W.apriStanza(P, "La Ruota della Fortuna");
     F.Luca = await W.apriTel("Luca", { hash: "gioco=ruota&stanza=" + C, x: 185 }); senzaAnimazioni(F.Luca);
     F.Giulia = await W.apriTel("Giulia", { hash: "gioco=ruota&stanza=" + C, x: 370 }); senzaAnimazioni(F.Giulia);
@@ -459,7 +463,7 @@
 
   // ---- rv4: contro i Bot ----
   COPIONE.aggiungi("rv4", { nome: "Ruota contro i Bot: i Bot giocano la finale e prendono punti; la busta (un decimo) se vince la persona", fai: async function () {
-    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = Object.assign({ difficolta: "difficile", avversari: 2 }, IMP1); } }); senzaAnimazioni(P);
+    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_FINALE = true; w.__impR = Object.assign({ difficolta: "difficile", avversari: 2 }, IMP1); } }); senzaAnimazioni(P);
     var tess = await W.aspetta(function () { return A.tessera(P, "La Ruota della Fortuna"); }, 6000); if (!tess) no("non trovo la Ruota"); tess.click(); await W.dorme(300);
     if (!W.clicca(P, /Contro i Bot/, ".modo-grande")) no("non c'è «Contro i Bot»");
     await W.dorme(300);
@@ -507,7 +511,7 @@
 
   // ---- rv5: sullo stesso telefono ----
   COPIONE.aggiungi("rv5", { nome: "Ruota sullo stesso telefono: niente finale (né il suo tasto), la busta a chi vince", fai: async function () {
-    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = IMP1; } }); senzaAnimazioni(P);
+    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_FINALE = true; w.__impR = IMP1; } }); senzaAnimazioni(P);
     var tess = await W.aspetta(function () { return A.tessera(P, "La Ruota della Fortuna"); }, 6000); if (!tess) no("non trovo la Ruota"); tess.click(); await W.dorme(300);
     if (!W.clicca(P, /Sullo stesso telefono/, ".modo-grande")) no("non c'è «Sullo stesso telefono»");
     if (!await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 3000)) no("non si scrivono i nomi");
@@ -551,7 +555,7 @@
   // la SUA busta sul suo telefono e basta, Giulia niente; in classifica «Pari merito, una busta a testa».
   COPIONE.aggiungi("rv6", { nome: "Ruota: a pari merito al primo posto una busta a testa (motore e online in 3)", fai: async function () {
     var L = [];
-    var w0 = await W.apriTel("Prova", { x: 0 }); if (!w0.__RUOTA && w0.SGCuore && w0.SGCuore.scaricaGioco) await w0.SGCuore.scaricaGioco(w0.SGCuore.giocoDa("ruota"));
+    var w0 = await W.apriTel("Prova", { x: 0, prima: function (w) { w.__RUOTA_FINALE = true; } }); if (!w0.__RUOTA && w0.SGCuore && w0.SGCuore.scaricaGioco) await w0.SGCuore.scaricaGioco(w0.SGCuore.giocoDa("ruota"));
     var R = w0.__RUOTA;
     var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }, { id: "c", nome: "Matt", bot: true }];
     function fine1(tot, prima) {
@@ -585,7 +589,7 @@
 
     // online in 3: Paky e Luca pari
     var F = {};
-    var P = F.Paky = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = { manche: 1, prenota: false, express: false, veloce: false, mistero: false, finale: false }; } }); senzaAnimazioni(P);
+    var P = F.Paky = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_FINALE = true; w.__impR = { manche: 1, prenota: false, express: false, veloce: false, mistero: false, finale: false }; } }); senzaAnimazioni(P);
     var C = await W.apriStanza(P, "La Ruota della Fortuna");
     F.Luca = await W.apriTel("Luca", { hash: "gioco=ruota&stanza=" + C, x: 185 }); senzaAnimazioni(F.Luca);
     F.Giulia = await W.apriTel("Giulia", { hash: "gioco=ruota&stanza=" + C, x: 370 }); senzaAnimazioni(F.Giulia);

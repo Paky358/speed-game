@@ -49,7 +49,7 @@
   function stato(w) {   // "gioco" | "mano" (riepilogo) | "fine" | "lobby" | "?"
     var d = w.document;
     if (d.querySelector(".sc-mensola")) return "gioco";
-    if (d.querySelector(".sp-tab")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
+    if (d.querySelector(".sp-tab") || d.querySelector(".fs-voci")) return /Fine mano/.test(T(w)) ? "mano" : "fine";
     if (d.querySelector(".saletta-schermo")) return "lobby";
     return "?";
   }
@@ -121,7 +121,7 @@
   function rimetti(nome) { var f = document.getElementById("tel-" + nome); if (f) { f.style.width = "360px"; f.style.height = "740px"; } }
 
   // ===== sp1: contro i Bot sullo stesso telefono =====
-  COPIONE.aggiungi("sp1", { nome: "Scopone contro i Bot: una mano con la Napola, riepilogo, Nuova partita, misure", fai: async function () {
+  COPIONE.aggiungi("sp1", { nome: "Scopone contro i Bot: una mano con la Napola, riepilogo, Nuova partita (le regole di prima), misure", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0 });
     var tess = await W.aspetta(function () { return A.tessera(P, "Scopone"); }, 6000); if (!tess) no("non trovo la tessera Scopone");
     tess.click(); await W.dorme(400);
@@ -141,9 +141,17 @@
     var m3 = await misura(P, "Paky", 360, 640, ".piede .btn"); rimetti("Paky");
     if (m3) no("riepilogo: " + m3);
     if (!W.clicca(P, /Nuova partita/)) no("a fine partita non c'è «🔄 Nuova partita»");
-    if (!await W.aspetta(function () { return stato(P) === "gioco" && P.document.querySelectorAll(".sc-mano-riga .sc-carta").length === 10; }, 6000)) no("la nuova partita non riparte con 10 carte");
+    // (22 nov 2026, la regola del proprietario, novità v403: la rivincita contro i Bot riporta alla pagina delle regole con quelle
+    // di prima già scelte; «Comincia» e si riparte)
+    if (!await W.aspetta(function () { return stato(P) === "?" && P.document.querySelector(".modo-chip") && /Comincia|Gioca/.test(T(P)); }, 6000)) no("«Nuova partita» non riporta alle regole («" + T(P).slice(0, 80) + "»)");
+    var attiva = function (riga, re) { return !!riga && [].some.call(riga.querySelectorAll(".modo-chip.attiva"), function (x) { return re.test(x.textContent.trim()); }); };
+    if (!attiva(P.document, /^Una mano$/)) no("nelle regole ripresentate «Una mano» non è più scelta");
+    var etN = [].find.call(P.document.querySelectorAll(".etichetta"), function (x) { return /Napola/.test(x.textContent); });
+    if (!etN || !attiva(etN.nextElementSibling, /^Sì$/)) no("nelle regole ripresentate la Napola non è più «Sì»");
+    if (!W.clicca(P, /Comincia|Gioca/)) no("nelle regole ripresentate non c'è «Comincia»");
+    if (!await W.aspetta(function () { return stato(P) === "gioco" && P.document.querySelectorAll(".sc-mano-riga .sc-carta").length === 10; }, 8000)) no("la nuova partita non riparte con 10 carte");
     var e = errori(); if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
-    return "contro i Bot: una mano con la Napola fino al riepilogo, Nuova partita con 10 carte, misure ok";
+    return "contro i Bot: una mano con la Napola fino al riepilogo, Nuova partita → le regole di prima già scelte → Comincia, 10 carte, misure ok";
   } });
 
   // ===== sp2: online, stanza di un gioco solo =====
@@ -231,10 +239,10 @@
     if (tG !== "👍 Ci sto! | 🏠 Torna in Sala") no("Giulia ha «" + tG + "»");
     if (!/👫 .* e .*: [01] vint/.test(T(P))) no("a fine partita non c'è lo storico delle coppie");   // (dal giro 2: «👫 Paky e Luca: 1 vinta, 0 perse»)
     if (!await W.aspetta(function () { return stato(F) === "fine" && /l'hai guardata/.test(T(F)); }, 4000)) no(fuori + " non legge «Questa partita l'hai guardata»");
-    var clG = G.document.querySelector(".sp-tab");
+    var clG = G.document.querySelector(".sp-tab, .fs");
     W.clicca(G, /Ci sto/, ".fine-tasti button");
     if (!await W.aspetta(function () { return (A.tastiFineDi(P) || [])[0] === "↻ Rivincita · 👍 1"; }, 3000)) no("dopo «Ci sto» Paky non ha «· 👍 1»");
-    if (G.document.querySelector(".sp-tab") !== clG) no("il riepilogo di Giulia è stato ridisegnato");
+    if (G.document.querySelector(".sp-tab, .fs") !== clG) no("il riepilogo di Giulia è stato ridisegnato");
     var vP = A.spiaVia(P);
     W.clicca(P, /Rivincita/, ".fine-tasti button");
     var ok = await W.aspetta(function () { var s = hostSt(P); return s && s.fase === "gioco" && seduti.every(function (x) { return stato(x) === "gioco"; }); }, 15000);

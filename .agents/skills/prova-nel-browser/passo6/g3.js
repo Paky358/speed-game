@@ -268,7 +268,7 @@
     if ([].some.call(B.document.querySelectorAll("button"), function (b) { return /Rilancio|Passo/.test(b.textContent) && visibile(b) && !b.disabled; })) no("Bea (guarda) ha «Rilancio» o «Passo»");
     await faccinaDa(B, "Bea", "Giulia");
     controllaGuarda(B, "Bea", C, "all'asta");
-    var mis = await misure(B, "Bea", ".sa-nota, .sa-pannello, .sa-platea");
+    var mis = await misure(B, "Bea", ".sa-nota, .sa-pannello, .sa-platea, .ab-gente");   // (dal 3 dic 2026 i gettoni dell'asta dei temi stanno in .ab-gente)
     errori();
     return "Bea guarda l'asta: «Stai guardando la partita», niente Rilancio/Passo, 👏 a Giulia col nome, niente di suo, solo «__» (" + mis + ")" + (visto ? "" : "");
   } });

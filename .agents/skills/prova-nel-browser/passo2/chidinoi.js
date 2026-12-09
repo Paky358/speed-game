@@ -194,6 +194,9 @@
     if (tP !== "↻ Rivincita | 🎮 Cambia gioco") no("Paky ha «" + tP + "»");
     senzaErrori();
     W.clicca(P, /Rivincita/, ".fine-tasti button");
+    // (dal 22 nov 2026 la Rivincita torna in saletta e «Comincia» lo tocca chi tiene la partita)
+    if (!await W.aspetta(function () { return vm(C).fase === "lobby" || vm(C).fase === "gioco" && vm(C).partita === 2; }, 12000)) no("la Rivincita non torna in saletta (" + vm(C).fase + ")");
+    if (vm(C).fase === "lobby") await comincia(C);
     if (!await W.aspetta(function () { return vm(C).fase === "gioco" && vm(C).partita === 2; }, 15000)) no("la Rivincita non riparte (" + vm(C).fase + ")");
     // la rivincita: si gioca fino in fondo veloce
     if (!await finoAllaFine(C, 400000, { veloce: true, uguali: true })) no("la rivincita non finisce");

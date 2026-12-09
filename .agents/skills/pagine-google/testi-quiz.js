@@ -1,7 +1,7 @@
 module.exports = {
   nomicose: {
     titolo: "Nomi, Cose e Città online con gli amici",
-    descr: "Gioca a Nomi, Cose e Città online con gli amici, gratis dal telefono: esce una lettera, riempi le categorie e votate insieme le parole. Da 2 a 10.",
+    descr: "Gioca a Nomi, Cose e Città online con gli amici, gratis dal telefono: esce una lettera, riempi le categorie e votate le parole. Da 2 a 10. Più di {N} giochi.",
     h1: "Nomi, Cose e Città: il classico della carta e penna, dal telefono",
     intro: "Esce una lettera e tutti si buttano a scrivere: un nome, una cosa, una città, un animale… che comincino proprio con quella lettera. Il gioco di carta e penna delle gite e delle serate, senza più fogli da cercare.",
     sezioni: [
@@ -13,7 +13,7 @@ module.exports = {
   },
   patata: {
     titolo: "La Patata Bollente online: il gioco della bomba",
-    descr: "La Patata Bollente online con gli amici, gratis: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10 giocatori.",
+    descr: "La Patata Bollente online con gli amici, gratis: dì una parola della categoria e passa la bomba, ma a chi scade il tempo esplode! Da 2 a 10. Più di {N} giochi.",
     h1: "La Patata Bollente: passa la bomba prima che scoppi",
     intro: "Una categoria, una bomba che ticchetta e un telefono da passare di mano in mano. Dì una parola in fretta e lancia la bomba a un amico: a chi scade il tempo, esplode!",
     sezioni: [
@@ -24,7 +24,7 @@ module.exports = {
   },
   unaparola: {
     titolo: "Una parola sola online: il gioco degli indizi",
-    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10 giocatori.",
+    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10. Più di {N} giochi.",
     h1: "Una parola sola: dai l'indizio giusto, ma non uguale agli altri",
     intro: "Uno di voi deve indovinare una parola misteriosa. Tutti gli altri gli danno un aiuto di una sola parola, scritta di nascosto. C'è un trucco: gli indizi uguali si cancellano!",
     sezioni: [
@@ -36,7 +36,7 @@ module.exports = {
   },
   dadoveviene: {
     titolo: "Indovina il Paese dal piatto: gioco online",
-    descr: "Indovina il paese dal piatto, online con gli amici: guarda la foto di un piatto o di un drink e scopri da che paese arriva. Fuoco o ghiaccio? Gratis.",
+    descr: "Indovina il paese dal piatto, online con gli amici: guarda la foto di un piatto o di un drink e scopri da che paese arriva. Gratis. E trovi più di {N} giochi.",
     h1: "Indovina il Paese dal piatto: da dove viene questo piatto o questo drink?",
     intro: "Compare la foto vera di un piatto o di un drink da tutto il mondo. Voi lo guardate, ne discutete e provate a indovinare il paese dal piatto: da dove viene?",
     sezioni: [
@@ -45,9 +45,33 @@ module.exports = {
       { t: "Online o sullo stesso telefono", p: ["Si gioca da 1 a 10. Online ognuno ha il suo telefono: a ogni piatto un capitano a turno scrive la risposta e la discussione resta a voce. Sullo stesso telefono lo mettete in mezzo al tavolo e rispondete insieme.", "È gratis, senza pubblicità, e vi fa venire fame."] }
     ]
   },
+  quiz: {
+    titolo: "Quiz online con amici: rispondete tutti insieme",
+    descr: "Il Quiz online con gli amici, gratis dal telefono: votate la categoria, rispondete tutti insieme e mandate i poteri agli altri. Da 2 a 10. Più di {N} giochi.",
+    h1: "Il Quiz: rispondete tutti insieme, ma chi sbaglia perde punti",
+    intro: "Più di 3.600 domande in 29 categorie, dal calcio ai cartoni animati, e tutti rispondono nello stesso momento, ognuno dal suo telefono. Più sei veloce, più punti prendi; ma se sbagli, li perdi.",
+    sezioni: [
+      { t: "Come si gioca", p: ["Prima di ogni giro escono 3 categorie e tutti votano dal telefono: si gioca la più votata. Poi arrivano 3 domande di quella categoria, dalla più facile alla più difficile."], li: ["Ogni domanda ha 4 risposte e si tocca una volta sola.", "La facile vale 400 punti, la media 500, la difficile 600.", "Per i primi secondi la domanda vale tutti i suoi punti, poi il valore scende.", "Giusta prendi il valore di quel momento, sbagliata lo perdi: meglio non tirare a caso.", "Alla fine vince chi ha più punti."] },
+      { t: "I poteri", p: ["Ognuno ha in mano qualche potere da mandare agli amici prima di una domanda: la melma da strofinare via, le bombe che camminano sopra le risposte, il ghiaccio da rompere, la giostra che fa girare le risposte, il tarlo che morde le lettere e la fretta che fa scendere i punti prima del solito. Toccano solo le risposte: la domanda si legge sempre bene."] },
+      { t: "Solo online, da 2 a 10", p: ["Ognuno gioca dal suo telefono: chi apre la partita manda il codice o il link su WhatsApp e gli amici entrano. Si sceglie quanto dura, 4, 5 o 7 categorie. Chi arriva tardi entra dalla categoria dopo, e chi vuole può anche solo guardare."] },
+      { t: "Perché piace", p: ["Si risponde tutti insieme, quindi nessuno aspetta il suo turno; e con i poteri anche chi sa poco può mettere in difficoltà il più bravo. Gratis, senza pubblicità, perfetto per le serate tra amici."] }
+    ]
+  },
+  stima: {
+    titolo: "Indovina il numero: il gioco delle stime online",
+    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate sulla migliore e scoprite il numero vero. Da 2 a 10. Più di {N} giochi.",
+    h1: "Indovina il Numero: chi ci va più vicino?",
+    intro: "Quante volte al minuto batte il cuore di un colibrì? E quanti anni è vissuto il cavallo più vecchio della storia? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
+    sezioni: [
+      { t: "Come si gioca", p: ["A ogni domanda tutti scrivono un numero di nascosto. Poi le stime si mettono in fila, dalla più alta alla più bassa, e ognuno punta 2 fiche su quelle che pensa siano più vicine al vero, anche sulla sua."], li: ["Le stime in mezzo pagano 2 volte, quelle verso i capi 3 e 4 volte.", "Poi il numero vero sale piano tra le stime e si ferma.", "La stima più vicina prende 300 punti; chi ci va entro l'1% fa centro e ne prende altri 200.", "Ogni fiche sulla stima più vicina vale 100 punti, moltiplicati per quanto paga.", "L'ultima domanda vale doppio."] },
+      { t: "Le domande su di voi", p: ["Ogni tanto la domanda è sul gruppo: «Che percentuale di noi…?». Ognuno scrive una percentuale e vince chi va più vicino alla media di tutti. Chi apre la partita può spegnerle. Dopo ogni numero vero c'è una curiosità da leggere: «Lo sapevi?»."] },
+      { t: "Online o passandosi il telefono", p: ["Si gioca da 2 a 10. Online ognuno usa il suo telefono: chi apre la partita manda il codice o il link su WhatsApp. Se siete insieme potete anche passarvi un telefono solo, e ognuno scrive il suo numero di nascosto. Partite da 5, 7 o 10 domande, su centinaia di numeri veri e curiosi, tutti controllati."] },
+      { t: "Perché piace", p: ["Non serve sapere la risposta: basta ragionarci e puntare bene. Anche chi sbaglia la sua stima può vincere puntando su quella giusta di un amico. Gratis e senza pubblicità."] }
+    ]
+  },
   muro: {
     titolo: "Il Muro online: quiz a squadre con gli amici",
-    descr: "Gioca al Muro online con gli amici, gratis dal telefono: uno risponde nella stanza, l'altro scommette le palline sul muro senza vedere la domanda.",
+    descr: "Il Muro online con gli amici, gratis dal telefono: uno risponde, l'altro scommette le palline sul muro senza vedere la domanda. Più di {N} giochi.",
     h1: "Il Muro: uno risponde, l'altro scommette le palline",
     intro: "Un gioco di squadra pieno di fiducia: uno di voi risponde a una domanda, il suo compagno non la vede e scommette comunque su quanto la sa. Poi le palline cadono sul muro.",
     sezioni: [
@@ -57,8 +81,8 @@ module.exports = {
     ]
   },
   prezzo: {
-    titolo: "Indovina il prezzo online: il quiz dei prezzi",
-    descr: "Indovina il prezzo online con gli amici: quanto costano le cose vere? L'Offerta, i giochi a premi e la Vetrina finale. Gratis, da 1 a 8 giocatori.",
+    titolo: "Indovina il prezzo online gratis: il quiz dei prezzi",
+    descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis, tra più di {N} giochi.",
     h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
@@ -68,30 +92,59 @@ module.exports = {
     ]
   },
   ruota: {
-    titolo: "Gioco della ruota online: indovina la frase",
-    descr: "Il gioco della ruota online con gli amici: gira, chiama le consonanti, compra le vocali e indovina la frase prima degli altri. Gratis, anche contro i Bot.",
+    titolo: "La Ruota Fortunata: il gioco della ruota online gratis",
+    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online o sullo stesso telefono, anche coi Bot. Più di {N} giochi.",
     h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
     intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
     sezioni: [
       { t: "Come si gioca", p: ["Si sa solo la categoria della frase. Nel tuo turno giri la ruota e chiami una consonante: guadagni quello che dice lo spicchio per ogni lettera presente. Se non c'è, il turno passa."], li: ["Bancarotta: perdi i soldi della manche.", "Passa: perdi il turno.", "Raddoppia: i soldi della manche diventano il doppio.", "Con abbastanza soldi puoi comprare una vocale.", "Quando credi di saperla, risolvi."] },
-      { t: "Giochi veloci, Express e finale", p: ["Prima di ogni manche c'è un gioco veloce senza ruota. C'è anche l'Express, per i coraggiosi, e nell'ultima manche il giro finale. Alla fine tutti insieme giocano la finale su tre tabelloni, ognuno sul suo telefono.", "Mentre un altro gioca puoi anche bloccare la soluzione in segreto, ma solo se scoperto poco: se è giusta guadagni, se è sbagliata ne perdi la metà."] },
-      { t: "Con chi giocare", p: ["Da 1 a 4: contro i Bot, sullo stesso telefono (da 2 a 4) o online, ognuno dal suo. Ci sono oltre 3.000 frasi e potete aggiungere le vostre. Chi vince sceglie una busta di Speed Coins: sono monete del gioco, non soldi veri. Gratis e senza pubblicità."] }
+      { t: "Giochi veloci, CruciRuota ed Express", p: ["Si comincia con la frase lampo; poi prima di ogni manche ci sono due giochi veloci senza ruota. Le lettere compaiono da sole e chi la sa prenota. Uno è a tema (una parola straniera, gli animali, il titolo di una canzone, le feste, il titolo di un libro), l'altro è la frase lampo, che decide chi comincia. Sulla ruota ci sono anche 3 spicchi Express, per i coraggiosi: si chiamano consonanti senza girare finché non se ne sbaglia una. Poi una manche col cruciverba e nell'ultima manche il giro finale. Vince chi alla fine ha più soldi.", "Mentre un altro gioca puoi anche bloccare la soluzione in segreto, ma solo se scoperto poco: se è giusta guadagni, se è sbagliata ne perdi la metà."] },
+      { t: "Con chi giocare", p: ["Da 1 a 4: contro i Bot, sullo stesso telefono (da 2 a 4) o online, ognuno dal suo. Ci sono oltre 3.000 frasi e potete aggiungere le vostre. Gratis e senza pubblicità."] }
     ]
   },
   asta: {
-    titolo: "L'Asta online: carte all'asta con gli amici",
-    descr: "Gioca a L'Asta online con gli amici, gratis dal telefono: rilancia per le carte migliori, costruisci il tuo kit e fatelo votare. Da 2 a 10 giocatori.",
-    h1: "L'Asta: compra le carte migliori e costruisci il kit perfetto",
-    intro: "Tutti hanno gli stessi crediti e davanti ci sono delle carte da conquistare: rilancia, bluffa, passa al momento giusto. Alla fine il tuo kit sfila e gli amici lo votano.",
-    sezioni: [
-      { t: "Come si gioca", p: ["Si giocano 4 round a tema. In ogni round ci sono tante carte quanti i giocatori, e ognuno se ne aggiudica una. A turno uno sceglie la carta da mettere all'asta: si parte da 1 credito, e gli altri rilanciano di 1 o di 3, oppure passano."], li: ["Dopo ogni rilancio partono 10 secondi: allo scadere vince l'offerta più alta.", "Paga solo il vincitore.", "Tieni almeno 1 credito per ogni round che resta, o rimani a piedi.", "Puoi anche rialzare la tua stessa offerta."] },
-      { t: "Round diversi e voto finale", p: ["I quattro round possono essere diversi: asta normale, busta chiusa (si scrive in segreto l'offerta), lotto doppio con due carte, pacco a sorpresa con una carta coperta. In più si può accendere una carta maledetta che nessuno vuole.", "Alla fine esce una carta-scenario, tipo una situazione assurda da affrontare, e i kit sfilano uno alla volta. Tutti danno da 1 a 5 stelle, e vince la media più alta."] },
-      { t: "Online o su un telefono", p: ["Si gioca da 2 a 10, online ognuno dal suo telefono, oppure con un telefono solo appoggiato al tavolo. I crediti sono finti, solo del gioco. Gratis e senza pubblicità, perfetto per le serate."] }
+    "titolo": "Gioco dell'asta online: zombie o colpo in banca",
+    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Più di {N} giochi.",
+    "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
+    "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
+    "sezioni": [
+      {
+        "t": "Come funziona l'asta",
+        "p": [
+          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
+        ],
+        "li": [
+          "Dopo ogni rilancio parte il conto alla rovescia: allo scadere vince l'offerta più alta.",
+          "Paga solo chi vince.",
+          "Puoi rialzare anche la tua stessa offerta.",
+          "Chi resta senza crediti prende d'ufficio quello che avanza."
+        ]
+      },
+      {
+        "t": "🧟 Sopravvivenza Zombie: chi resta in piedi?",
+        "p": [
+          "Finita l'asta parte un racconto di sopravvivenza, un giorno e una notte dopo l'altra. A ogni momento arriva un pericolo (l'orda, il buio, l'assedio, la fuga, la fame, una ferita) che mette alla prova una delle cose che hai comprato: te la cavi, ti salvi per un pelo perdendo qualcosa, oppure sei fuori.",
+          "Chi ha comprato solo cose potenti fa rumore e attira gli zombie. Ogni tanto due sopravvissuti si incontrano, e alla fine può arrivare un elicottero con un posto solo. Vince l'ultimo che resta in piedi."
+        ]
+      },
+      {
+        "t": "🏦 Il Colpo in Banca: chi la fa franca?",
+        "p": [
+          "La prima notte la banda apre il caveau. Poi arriva la polizia, una notte e un giorno dopo l'altro: inseguimenti, retate, posti di blocco, l'identikit al telegiornale, la perquisizione. Ogni volta tocca a una delle cose che hai comprato: te la cavi, diventi ricercato, oppure finisci dentro.",
+          "Nessuno si fa male: è una commedia di ladri pasticcioni e di poliziotti svegli. Ogni tanto la banda si ritrova al bar e qualcuno prova a soffiare un pezzo a un altro, e alla fine può restare un solo posto sull'ultimo volo. Vince chi la fa franca."
+        ]
+      },
+      {
+        "t": "Online o su un telefono",
+        "p": [
+          "Si gioca da 2 a 10, online ognuno dal suo telefono, oppure con un telefono solo che passa di mano per rilanciare. Chi tiene la partita fa andare avanti il racconto per tutti. I crediti sono finti, solo del gioco: gratis e senza pubblicità, perfetto per le serate."
+        ]
+      }
     ]
   },
   scalinata: {
     titolo: "La Scalinata online: gioco di bluff con i numeri",
-    descr: "La Scalinata online con gli amici, gratis: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8, anche con i Bot.",
+    descr: "La Scalinata online con gli amici, gratis: scegli in segreto quanti gradini salire, ma avanza solo chi non copia nessuno. Da 1 a 8, coi Bot. Più di {N} giochi.",
     h1: "La Scalinata: scegli un numero che nessun altro sceglierà",
     intro: "Una scala, tanti giocatori e una scelta segreta ogni round: 1, 3 o 5 gradini. Se qualcuno sceglie come te, restate fermi. Il primo in cima vince!",
     sezioni: [
@@ -102,7 +155,7 @@ module.exports = {
   },
   horto: {
     titolo: "Corsa dei cavalli online con gli amici: Al Galoppo!",
-    descr: "Al Galoppo! è la corsa dei cavalli dal telefono, gratis: frusta a ritmo per accelerare e gestisci l'energia. Contro i Bot o online fino a 8.",
+    descr: "Al Galoppo! è la corsa dei cavalli dal telefono, gratis: frusta a ritmo per accelerare e gestisci l'energia. Contro i Bot o online fino a 8. Più di {N} giochi.",
     h1: "Al Galoppo! La corsa dei cavalli da fare con gli amici",
     intro: "Cancelletti aperti, si parte! Tocca la frusta a ritmo giusto per dare la spinta al tuo cavallo, ma occhio all'energia: se la finisci, ti fermi sul più bello.",
     sezioni: [
@@ -113,7 +166,7 @@ module.exports = {
   },
   pallamatta: {
     titolo: "Palla Matta online: il gioco dei pioli, gratis",
-    descr: "Palla Matta online gratis: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o in sfida con gli amici fino a 4.",
+    descr: "Palla Matta online gratis: spara la pallina, falla rimbalzare sui pioli e fai scoppiare tutti gli arancioni. Da solo o con gli amici fino a 4. Più di {N} giochi.",
     h1: "Palla Matta: fai rimbalzare la pallina e fai scoppiare i pioli",
     intro: "Mira, tira e guarda la pallina rimbalzare in mille direzioni. Con 10 palline devi far scoppiare tutti i pioli arancioni: sembra facile, ma non lo è.",
     sezioni: [

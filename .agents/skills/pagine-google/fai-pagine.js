@@ -19,7 +19,8 @@ function scrivi(f, s) { var p = path.join(R, f); fs.mkdirSync(path.dirname(p), {
 
 var T = require("./sito-testi.js"), SITO = T.sito;
 // i giochi SENZA pagina oltre ai nascosti: Lanterne è di Mario (non si tocca); Palla a Pendolo e Taboo stanno per essere nascosti
-var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1 };
+// arena: gioco nuovo (dic 2026), la sua pagina non è ancora scritta: quando ci sarà il testo, via da qui e un posto in PAGINE
+var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1, arena: 1 };
 // 🕓 le pagine IN ATTESA: si preparano in sito-in-attesa/ (la costruzione NON la copia), fuori dalla mappa, dagli elenchi e dai link.
 // Per pubblicarne una: via da qui, rifai le pagine e la costruzione. Mini Asta, Ruota e Prezzo hanno aspettato i nomi nuovi
 // fino al 27 nov 2026 (il proprietario li ha scelti: ora sono accese).
@@ -36,15 +37,15 @@ var PAGINE = [
   ["astafanta", "mini-asta"], ["pecoranera", "tutti-d-accordo"], ["impostore", "infiltrato"], ["timeline", "linea-del-tempo"],
   ["ordine", "parole-in-codice"], ["scarabocchio", "disegna-e-indovina"], ["lunghezza", "stessa-lunghezza-d-onda"], ["balla", "balla-colossale"],
   ["memata", "memata"], ["sipero", "una-vita-perfetta"], ["chidinoi", "chi-di-noi"], ["nomicose", "nomi-cose-citta"], ["unaparola", "una-parola-sola"],
-  ["patata", "patata-bollente"], ["dadoveviene", "indovina-il-paese"], ["muro", "il-muro"], ["prezzo", "prezzo"], ["ruota", "ruota"],
-  ["asta", "asta"], ["scalinata", "scalinata"], ["horto", "al-galoppo"], ["pallamatta", "palla-matta"], ["calciobiliardo", "calcio-a-dischi"],
+  ["patata", "patata-bollente"], ["dadoveviene", "indovina-il-paese"], ["quiz", "quiz"], ["stima", "indovina-il-numero"], ["muro", "il-muro"], ["prezzo", "prezzo"], ["ruota", "ruota"],
+  ["asta", "asta"], ["scalinata", "scalinata"], ["horto", "al-galoppo"], ["pallamatta", "palla-matta"], ["calciobiliardo", "calcio-a-dischi"], ["biliardo", "biliardo"],
   ["scopa", "scopa"], ["scopa2v2", "scopa-a-coppie"], ["scopone", "scopone"], ["blackjack", "blackjack"], ["poker", "poker"],
   ["tris", "tris"], ["trisgigante", "tris-gigante"], ["drop4", "quattro-in-fila"], ["hockey", "air-hockey"]
 ];
 // quanti giocatori, scritto a mano dove il conto delle schede direbbe una cosa strana (i giochi a due, le coppie)
 var GIOCATORI = {
   tris: "In due, o contro il Bot", trisgigante: "In due, o contro il Bot", drop4: "In due, o contro il Bot", hockey: "In due, o contro il Bot",
-  calciobiliardo: "Da 2 a 4, anche coi Bot", scopa: "In 2 o in 3, anche contro il Bot", scopa2v2: "In 4 a coppie: i posti vuoti li fanno i Bot",
+  calciobiliardo: "Da 2 a 4, anche coi Bot", biliardo: "In due, o contro il Bot", scopa: "In 2 o in 3, anche contro il Bot", scopa2v2: "In 4 a coppie: i posti vuoti li fanno i Bot",
   scopone: "In 4 a coppie: i posti vuoti li fanno i Bot", poker: "Da 2 a 10, anche contro i Bot"
 };
 
@@ -73,6 +74,19 @@ var giochi = PAGINE.filter(function (p) { return visibili.indexOf(p[0]) >= 0; })
   return { id: id, url: "/giochi/" + p[1] + "/", s: s, t: t, nome: NOMI[id] || s.nome, icona: s.icona, cat: CAT[id] || "festa", online: online, telefono: telefono, bot: bot,
     soloOnline: !!s.soloOnline, min: min, max: max, gioc: GIOCATORI[id] || (min === max ? "In " + min : "Da " + min + " a " + max) + " giocatori", foto: foto };
 });
+// 🎮 (7 dic 2026) «più di N giochi»: N si calcola dai giochi visibili nell app (le schede meno i nascosti), MAI scritto a mano:
+// le decine sotto il conto (37 → 30, 40 → 30: «più di» dev essere sempre vero). {N} nei testi diventa questo numero.
+var QUANTI = Object.keys(SCHEDE).filter(function (id) { return !NASCOSTI[id]; }).length, PIU_DI = Math.floor((QUANTI - 1) / 10) * 10;
+function conN(s) { return String(s).split("{N}").join(PIU_DI); }
+var FRASE_N = "🎮 Su Revel House ci sono più di " + PIU_DI + " giochi da fare con gli amici";
+// i giochi vicini: gli stessi della riga «Prova anche» a fine partita (PROVA_ANCHE in js/cuore/consigliati.js)
+var VICINI = (function () {
+  var c = leggi("js/cuore/consigliati.js"), a = c.indexOf("var PROVA_ANCHE = {"), b = c.indexOf("};", a);
+  if (a < 0 || b < 0) throw new Error("Non trovo PROVA_ANCHE in js/cuore/consigliati.js");
+  return Function("return " + c.slice(a + "var PROVA_ANCHE = ".length, b + 1))();
+})();
+giochi.forEach(function (g) { g.t.descr = conN(g.t.descr); });
+T.tutti.descr = conN(T.tutti.descr); T.ingresso.descr = conN(T.ingresso.descr);
 var pubblici = giochi.filter(function (g) { return !IN_ATTESA[g.id]; });   // quelli che vanno online (gli altri: sito-in-attesa/)
 visibili.forEach(function (id) { if (!giochi.some(function (g) { return g.id === id; })) throw new Error("Il gioco " + id + " è visibile ma non ha il suo posto in PAGINE (fai-pagine.js)"); });
 
@@ -107,7 +121,9 @@ function scheda(g, piccola) {   // la tessera di un gioco (come in home: foto, n
 function sezioni(l) {
   return l.map(function (s) {
     return '  <section>\n    <h2>' + h(s.t) + "</h2>\n" + (s.p || []).map(function (p) { return "    <p>" + h(p) + "</p>\n"; }).join("") +
-      (s.li && s.li.length ? "    <ul>\n" + s.li.map(function (x) { return "      <li>" + h(x) + "</li>\n"; }).join("") + "    </ul>\n" : "") + "  </section>\n";
+      (s.li && s.li.length ? "    <ul>\n" + s.li.map(function (x) { return "      <li>" + h(x) + "</li>\n"; }).join("") + "    </ul>\n" : "") +
+      // vedi: [[indirizzo, nome, frase]] = i link ad altre pagine (7 dic 2026, le tre Scope si linkano tra loro)
+      (s.vedi && s.vedi.length ? "    <ul>\n" + s.vedi.map(function (v) { return '      <li><a href="' + v[0] + '">' + h(v[1]) + "</a>: " + h(v[2]) + "</li>\n"; }).join("") + "    </ul>\n" : "") + "  </section>\n";
   }).join("");
 }
 function fatti(g) {
@@ -118,7 +134,25 @@ function fatti(g) {
   l.push("🎁 Gratis, senza pubblicità");
   return '  <ul class="gc-fatti">' + l.map(function (x) { return "<li>" + h(x) + "</li>"; }).join("") + "</ul>\n";
 }
-function gioca(g, testo) { return '<a class="gc-gioca" href="/#gioco=' + g.id + '">' + h(testo || "▶ Gioca ora") + "</a>"; }
+// (7 dic 2026) &da=g: l'app sa che si arriva da una pagina per Google e in «Come giocate?» mette «🎮 Tutti i giochi»
+function gioca(g, testo) { return '<a class="gc-gioca" href="/#gioco=' + g.id + '&amp;da=g">' + h(testo || "▶ Gioca ora") + "</a>"; }
+// ▶ (7 dic 2026) «Gioca subito contro il Bot»: il link porta il modo (&modo=bot), l'app salta «Come giocate?» e parte con le regole
+// di sempre (chi apre per la prima volta passa prima dall'ingresso). Solo i giochi col modo Bot (mai Parole in Codice: il suo è «Prova da solo»)
+function modoBot(g) { return g.id === "ordine" ? null : (g.s.modi || []).filter(function (m) { return !m.soloPer && !m.amici && /^bot/.test(m.modo); })[0] || null; }
+function giocaBot(g) {
+  var m = modoBot(g); if (!m) return "";
+  return '<a class="gc-gioca gc-bot" href="/#gioco=' + g.id + "&amp;modo=" + m.modo + '&amp;da=g">▶ Gioca subito ' + (/i Bot/.test(m.nome) ? "contro i Bot" : "contro il Bot") + "</a>";
+}
+// 🎮 (7 dic 2026) la striscia sotto «Gioca ora»: «più di N giochi» e le copertine che scorrono (prima i vicini, poi i più amati), poi «Vedi tutti ›»
+function vetrina(g) {
+  var l = [], dentro = {}; dentro[g.id] = 1;
+  function metti(x) { if (x && !dentro[x.id] && l.length < 9) { l.push(x); dentro[x.id] = 1; } }
+  (VICINI[g.id] || []).forEach(function (id) { metti(pubblici.filter(function (x) { return x.id === id; })[0]); });
+  pubblici.filter(function (x) { return x.cat === g.cat; }).slice(0, 3).forEach(metti);
+  pubblici.forEach(metti);
+  return '  <section class="gc-vetrina" aria-label="Altri giochi di Revel House">\n    <p class="gc-vetrina-tit">' + h(FRASE_N) + "</p>\n" +
+    '    <div class="gc-scorri">' + l.map(function (x) { return scheda(x, false); }).join("") + '<a class="gc-scorri-tutti" href="/giochi/">Vedi tutti ›</a></div>\n  </section>\n';
+}
 
 // ---- la pagina di ogni gioco ----
 ["sito/giochi", "sito-in-attesa"].forEach(function (d) { fs.rmSync(path.join(R, d), { recursive: true, force: true }); });   // (via le pagine vecchie)
@@ -135,12 +169,13 @@ giochi.forEach(function (g, i) {
       { "@type": "ListItem", position: 3, name: g.nome, item: url }] }
   ];
   var html = testa({ titolo: t.titolo + " · Revel House", ogTitolo: g.nome + " · Revel House", descr: t.descr, url: g.url, foto: g.foto, extra: ld(dati) + "\n" }) +
-    '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="/#gioco=' + g.id + '">▶ Gioca</a>\n  </header>\n' +
+    '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="/#gioco=' + g.id + '&amp;da=g">▶ Gioca</a>\n  </header>\n' +
     '  <nav class="gc-briciole" aria-label="Dove sei"><a href="/">Revel House</a> › <a href="/giochi/">Giochi</a> › <span>' + h(g.nome) + "</span></nav>\n" +
     "  <h1>" + h(t.h1) + "</h1>\n" +
     (g.foto ? '  <figure class="gc-foto"><img src="' + g.foto + '" alt="' + h(g.nome) + ': la copertina del gioco" width="800" height="500" fetchpriority="high"></figure>\n'
             : '  <figure class="gc-foto gc-foto-senza"><span aria-hidden="true">' + h(g.icona) + "</span></figure>\n") +
-    "  " + gioca(g) + '\n  <p class="gc-sotto"><span class="gc-tel">Si apre subito sul telefono: niente da scaricare.</span><span class="gc-pc">Si gioca dal browser, anche dal computer: gli amici entrano dal loro telefono.</span></p>\n' +
+    (modoBot(g) ? '  <div class="gc-due">' + gioca(g) + giocaBot(g) + "</div>\n" : "  " + gioca(g) + "\n") + '  <p class="gc-sotto"><span class="gc-tel">Si apre subito sul telefono: niente da scaricare.</span><span class="gc-pc">Si gioca dal browser, anche dal computer: gli amici entrano dal loro telefono.</span></p>\n' +
+    vetrina(g) +
     fatti(g) +
     '  <p class="pg-intro">' + h(t.intro) + "</p>\n" +
     sezioni(t.sezioni) +
@@ -161,7 +196,7 @@ giochi.forEach(function (g, i) {
   }).join("");
   var html = testa({ titolo: t.titolo + " · Revel House", descr: t.descr, url: url, extra: ld(dati) + "\n" }) +
     '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="/">▶ Gioca</a>\n  </header>\n' +
-    "  <h1>" + h(t.h1) + '</h1>\n  <p class="pg-intro">' + h(t.intro) + "</p>\n  " + '<a class="gc-gioca" href="/">▶ Apri Revel House</a>\n' +
+    "  <h1>" + h(t.h1) + '</h1>\n  <p class="pg-intro">' + h(t.intro) + '</p>\n  <p class="gc-vetrina-tit">' + h(FRASE_N) + "</p>\n  " + '<a class="gc-gioca" href="/">▶ Apri Revel House</a>\n' +
     gruppi + sezioni(t.sezioni) + piede() + "</main>\n</body>\n</html>\n";
   scrivi("sito/giochi/index.html", html);
 })();
@@ -178,7 +213,7 @@ giochi.forEach(function (g, i) {
     "     Chi apre l'app non lo vede mai: la riga qui sotto lo nasconde prima che arrivi. Si legge solo senza JavaScript. -->\n" +
     '<script>document.documentElement.classList.add("sg-js")</script>\n' +
     "<style>.sg-js #sito{display:none!important}#sito{max-width:720px;margin:0 auto;padding:24px 16px 40px;color:#f4f5fb;background:#0d1020;font:16px/1.55 system-ui,sans-serif}#sito a{color:#ff6d97}#sito h1{font-size:1.7rem;line-height:1.2}#sito li{margin:0 0 8px}</style>\n" +
-    '<div id="sito">\n  <h1>' + h(I.h1) + "</h1>\n" + I.p.map(function (p) { return "  <p>" + h(p) + "</p>\n"; }).join("") +
+    '<div id="sito">\n  <h1>' + h(I.h1) + "</h1>\n  <p>" + h(FRASE_N) + "</p>\n" + I.p.map(function (p) { return "  <p>" + h(p) + "</p>\n"; }).join("") +
     "  <h2>I giochi</h2>\n  <ul>\n" + pubblici.map(function (g) { return '    <li><a href="' + g.url + '">' + h(g.nome) + "</a> · " + h(g.t.intro.split(/(?<=[.!?])\s/)[0]) + "</li>\n"; }).join("") +
     '  </ul>\n  <p><a href="/giochi/">Tutti i giochi</a> · <a href="/privacy.html">Privacy</a> · <a href="/regole.html">Regole d\'uso</a> · <a href="/crediti.html">Crediti</a></p>\n</div>\n' +
     ld(dati) + "\n";

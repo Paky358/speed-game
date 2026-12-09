@@ -8,7 +8,7 @@ module.exports = {
   // la pagina d'ingresso: <title> e descrizione (stanno in app/testa.html e in index.html: le scrive fai-pagine.js)
   ingresso: {
     titolo: "Revel House · giochi da fare con gli amici online",
-    descr: "Giochi da fare con gli amici online, gratis dal telefono: party game per le serate, ognuno dal suo o passandovelo. L'Infiltrato, La Ruota Fortunata e tanti altri.",
+    descr: "Giochi da fare con gli amici online, gratis dal telefono: più di {N} party game per le serate, ognuno dal suo o passandovelo. L'Infiltrato, la Mini Asta e altri.",
     h1: "Revel House: giochi da fare con gli amici online, dal telefono",
     p: [
       "Revel House è una raccolta di party game online gratis per le serate con gli amici. Si gioca dal telefono, gratis e senza pubblicità: ognuno dal suo, anche da città diverse, oppure tutti intorno a un telefono solo che passa di mano in mano.",
@@ -19,7 +19,7 @@ module.exports = {
   // la pagina di tutti i giochi: revelhouse.it/giochi/
   tutti: {
     titolo: "Giochi da fare con gli amici online, gratis",
-    descr: "Più di 30 giochi da fare con gli amici, gratis dal telefono: online ognuno dal suo o passandovi un telefono solo. Quiz, carte, bluff, disegni, asta e sfide.",
+    descr: "Più di {N} giochi da fare con gli amici, gratis dal telefono: online ognuno dal suo o passandovi un telefono solo. Quiz, carte, bluff, disegni, asta e sfide.",
     h1: "Giochi da fare con gli amici online: party game per le serate",
     intro: "Una serata in casa, una cena che si allunga, un gruppo sparso in città diverse: qui trovi i giochi di Revel House, tutti gratis e senza pubblicità, da fare dal telefono con gli amici.",
     sezioni: [

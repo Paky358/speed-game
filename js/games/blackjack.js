@@ -758,7 +758,10 @@
   "use strict";
   var BJ = window.__BJ;
   // il saldo fiches col tasto del bonus serve anche al Poker (stesse fiches)
-  BJ.riquadroBonus = function (el, dopo) { return riquadroBonus(el, dopo); };
+  BJ.riquadroBonus = function (el, dopo, prepara) { return prepara ? bonusPiatto(riquadroBonus(el, dopo, true)) : riquadroBonus(el, dopo); };
+  // 🧩 «Prepariamo la partita»: il saldo e la ruota del giorno dentro il riquadro di vetro (niente seconda carta, il tasto non lampone:
+  // il tasto pieno della schermata è «Comincia»)
+  function bonusPiatto(rb) { rb.style.background = "none"; rb.style.boxShadow = "none"; rb.style.padding = "0"; rb.style.marginTop = "0"; var b = rb.querySelector(".btn"); if (b) b.className = "btn btn-fantasma"; return rb; }
   // l'ultima puntata di ognuno: la mano dopo riparte da lì (non da 100)
   var ultimePuntate = {};
   function chiavePuntata(g) { return (g.id || "") + "|" + (g.nome || ""); }
@@ -823,6 +826,16 @@
   }
   function frase(tipo, seme) { var l = FRASI[tipo] || [""]; return l[Math.abs(Math.floor(seme || 0) * 7 + 3) % l.length]; }
 
+  // 🟣 il tavolo viola in comune con la Scopa e il Poker (js/tavolo-viola.js, pezzo «tavolo»: arriva prima del Black Jack)
+  var TV = window.SGTavolo || {};
+  // 🖥️ IL TAVOLO LARGO SUL COMPUTER (8 dic 2026, «💻 Tutti i giochi belli sul computer»): sul computer il tavolo prende tutta la
+  // larghezza dello schermo. L'interruttore: true = acceso per tutti sul computer (il telefono non cambia comunque), false = com'era
+  // (largo quanto la colonna). Per le foto e le prove window.__pcLargo = true prima del gioco
+  var PC_LARGO = true;
+  function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
+  // 🖥️ (8 dic 2026, notte) il tavolo largo è un'altra scena: il banco in alto, chi gioca sul bordo vicino a noi, tutto il tavolo sempre in
+  // vista (niente telecamera che segue chi gioca). Solo coi gettoni (gli avatar illustrati restano com'erano) e solo sul computer.
+  function largaBJ() { return pcLargoAcceso() && !ill() && !!(window.SG && SG.computer && SG.computer()); }
   var CSS = [
     ".bj-wrap{position:relative;display:flex;flex-direction:column;gap:8px;min-height:78vh}",
     ".bj-svg{display:block;width:100%;height:auto}",
@@ -973,6 +986,9 @@
     ".bj-esiti{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.78rem;color:#ffe58a;max-height:62px;overflow:hidden}.bj-esiti b{color:#fff}",
     // IL BLACK JACK OCCUPA ESATTAMENTE LO SCHERMO: niente da scorrere; sotto altezza fissa, il tavolo prende il resto
     ".bj-wrap{position:fixed;top:0;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;border-radius:0}",
+    // sul computer il tavolo è largo quanto la colonna (prima restava a 560 px e dietro spuntava mezzo titolo)
+    "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.bj-wrap{max-width:var(--col,600px)}}",
+    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata .bj-wrap){max-width:var(--col-largo,1320px)}.bj-wrap{max-width:var(--col-largo,1320px)}.bj-wrap.bj-larga .bjr-piano{transform:rotateX(42deg)}.bj-wrap.bj-larga .bj-sala .bjr-matt{left:50%;bottom:auto;transform:translateX(-50%);flex-direction:row;align-items:center}.bj-wrap.bj-larga .bjr-matt-nome{margin:0 0 0 -8px}.bj-wrap.bj-larga .bjr-nome{font-size:.8rem}.bj-wrap.bj-larga .bjr-punti{font-size:15px;line-height:22px}}" : "",
     ".bj-sala{flex:1 1 auto;min-height:0;margin:0}",
     ".bj-hero{flex:0 0 150px;height:150px;min-height:0;justify-content:center;overflow:hidden}",
     ".bj-hero.fine{flex:0 0 auto;height:auto;max-height:62%;overflow-y:auto}",
@@ -1143,9 +1159,12 @@
     ".bj-wrap .bjr-matt.pic:not(.ill) .bj-av{width:40px;height:40px}.bj-wrap .bjr-matt.pic:not(.ill) .bjr-matt-nome{display:none}.bj-wrap .bjr-matt.pic:not(.ill)~.bjr-fum{display:none}",
     // 🎰 (23 nov 2026, scelta del proprietario tra le proposte: «B» con le luci della «C») la sala «Gala»: buia, un faro caldo sul tavolo,
     // panno smeraldo profondo, bordo noce col filo d'oro che brilla; le carte di chi gioca col filo d'oro (.tocca)
+    // 🟣 (7 dic 2026, il proprietario: «fai viola anche il tavolo di Black Jack e Poker, uguale al panno viola della Scopa») al posto
+    // dello smeraldo il panno viola e la sponda di noce della Scopa, col filo d'ottone dove il panno incontra il legno (TV, js/tavolo-viola.js);
+    // il faro caldo, la sala buia, le scritte, i tasti, le fiches e lo zoom restano com'erano
     ".bj-wrap.bj-gala{--t-muro:radial-gradient(60% 46% at 50% 66%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),radial-gradient(120% 80% at 50% 120%,#0d1b14 0%,#070a12 60%,#05060c 100%);" +
-      "--t-panno:radial-gradient(70% 60% at 50% 40%,#1f8a5a 0%,#0f5e3c 52%,#073a25 100%);--t-bordo:linear-gradient(#5b3418,#2c170a);--t-bordo-luce:inset 0 2px 0 rgba(255,214,140,.55),inset 0 -6px 12px rgba(0,0,0,.55),0 0 0 2px #c99a3c,0 18px 40px rgba(0,0,0,.7)}",
-    ".bj-wrap.bj-gala .bjr-panno{box-shadow:inset 0 0 0 2px rgba(255,214,140,.35),inset 0 0 60px rgba(0,0,0,.6)}",
+      "--t-panno:" + TV.panno + ";--t-bordo:" + TV.legno + ";--t-bordo-pieno:" + TV.nocePieno + ";--t-bordo-luce:inset 0 2px 0 rgba(255,214,140,.4),inset 0 -6px 12px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.7),0 18px 40px rgba(0,0,0,.7)}",
+    ".bj-wrap.bj-gala .bjr-panno{box-shadow:inset 0 0 0 1px " + TV.ottoneScuro + ",inset 0 0 0 2px " + TV.ottoneMedio + ",inset 0 0 0 3px " + TV.ottoneChiaro + ",inset 0 0 60px rgba(0,0,0,.55)}",
     ".bj-wrap.bj-gala .bjr-gioc{filter:none}.bj-wrap.bj-gala .bjr-nome{background:rgba(5,6,12,.9);border-color:rgba(255,214,140,.45);font-size:.72rem}",
     ".bj-wrap.bj-gala .bjr-carta{border-radius:5px;box-shadow:0 3px 6px rgba(0,0,0,.55)}.bj-wrap .bjr-cc.tocca .bjr-carta{box-shadow:0 0 0 2px #ffc247,0 0 14px rgba(255,194,71,.6)}",
     ".bj-wrap .bjr-matt.ill.pic{width:min(13%,50px);left:4px;bottom:4px}.bj-wrap .bjr-matt.ill.pic .bjr-matt-nome,.bj-wrap .bjr-matt.ill.pic .bjr-fum{display:none}",
@@ -1426,7 +1445,7 @@
     iniettaCSS();
     var el = t.el;
     var s = t.schermata({
-      titolo: "🃏 Black Jack", sotto: drv.sotto || "Banco: Bot", scura: true,   // (il tavolo verde resta scuro: solo tasti, scritte e avvisi hanno l'oro)
+      titolo: "🃏 Black Jack", sotto: drv.sotto || "Banco: Bot", scura: true,   // (il tavolo viola resta scuro: solo tasti, scritte e avvisi hanno l'oro)
       indietro: function () { chiediUscita(); }
     });
     var wrap = el("div", { class: "bj-wrap bj-gala" + (t.guarda ? " bj-targa" : "") });
@@ -1449,6 +1468,8 @@
     // se lo schermo cambia misura (barre del telefono, rotazione) il tavolo si ridisegna sulla misura nuova
     function suResize() { if (vm && !chiuso && document.body.contains(wrap)) disegnaScena(); }
     window.addEventListener("resize", suResize);
+    var roBJ = pcLargoAcceso() && window.ResizeObserver ? new ResizeObserver(function () { if (largaBJ()) suResize(); }) : null;   // 🖥️ (8 dic 2026) sul computer il tavolo si rifà quando la colonna si allarga (prima restava largo quanto la colonna stretta)
+    if (roBJ) roBJ.observe(zBanco);
 
     var vm = null, anim = { ultima: -1, banco: false }, timerPasso = null, daVolare = [], puntSel = null, chiuso = false;
     var bolla = null, bollaId = -1, bollaTimer = null;   // nuvoletta della mossa
@@ -1469,7 +1490,7 @@
       [timerPasso, bollaTimer, scopri.t, bloccoT, eventoT].forEach(function (x) { if (x) clearTimeout(x); });
       if (tempo.int) clearInterval(tempo.int);
       intro.stop = true;
-      window.removeEventListener("resize", suResize);
+      window.removeEventListener("resize", suResize); if (roBJ) roBJ.disconnect();
       document.body.classList.remove("bj-verde");
     }
     // la domanda "ti alzi?" nello stile del tavolo (non la finestrella grigia del telefono)
@@ -1768,28 +1789,31 @@
       wrap.classList.toggle("bj-tanti", N > 6);   // (23 nov 2026: da 7 in su punteggi e «vince/perde» più piccoli, se no si accavallano)
       cam.appendChild(el("div", { class: "bjr-muro" }));
       var strato = el("div", { class: "bjr-strato" + (ill() ? " ill" : "") }), prosp = el("div", { class: "bjr-prosp", style: "perspective:" + Math.round(H * 1.8) + "px" });
-      var PW = Math.round(W * 1.55), PH = Math.round(H * 1.0), PWi = PW - 26, PHi = PH - 26;
-      var piano = el("div", { class: "bjr-piano", style: "width:" + PW + "px;height:" + PH + "px;margin-left:" + (-PW / 2) + "px;bottom:" + Math.round(-PH * 0.1) + "px" });
+      var LARGA = largaBJ(); wrap.classList.toggle("bj-larga", LARGA);
+      var PW = LARGA ? Math.round(Math.min(W * 0.96, H * 2.4)) : Math.round(W * 1.55), PH = LARGA ? Math.round(H * 0.82) : Math.round(H * 1.0), PWi = PW - 26, PHi = PH - 26;
+      var piano = el("div", { class: "bjr-piano", style: "width:" + PW + "px;height:" + PH + "px;margin-left:" + (-PW / 2) + "px;bottom:" + (LARGA ? Math.round(H * 0.145) : Math.round(-PH * 0.1)) + "px" });
       var panno = el("div", { class: "bjr-panno" }), sopra = el("div", { class: "bjr-sopra" }), bracc = el("div", { class: "bjr-bracc" });
       piano.appendChild(panno); prosp.appendChild(piano);
       panno.insertAdjacentHTML("afterbegin", stampaPanno(PWi, PHi));   // le scritte stampate sul panno, come nei casinò
       [strato, prosp, bracc, sopra].forEach(function (z) { cam.appendChild(z); });   // (le braccia illustrate stanno sopra il tavolo: le mani sul panno)
       function su(x, y, nodo) { nodo.style.left = Math.round(x) + "px"; nodo.style.top = Math.round(y) + "px"; panno.appendChild(nodo); return nodo; }
       var cx = PWi / 2, cy = PHi / 2, rx = PWi / 2, ry = PHi / 2;
-      var ampiezza = N === 1 ? 0 : Math.min(98, 40 + N * 11);   // più siete, più l'arco si allarga lungo l'ovale
-      var rCarte = N > 6 ? 0.66 : 0.56, rFiche = N > 6 ? 0.84 : 0.78;
+      var ampiezza = N === 1 ? 0 : (LARGA ? Math.min(150, 46 + N * 13) : Math.min(98, 40 + N * 11));   // più siete, più l'arco si allarga lungo l'ovale
+      var rCarte = N > 6 ? 0.66 : 0.56, rFiche = N > 6 ? 0.84 : 0.78, AL = Math.min(0.9, 0.25 + N * 0.085);
+      if (LARGA) { rCarte = N > 6 ? 0.6 : 0.5; rFiche = 0.87; }   // 🖥️ (8 dic 2026) le fiches davanti a chi gioca, le carte più in là: il punteggio sotto le carte non finisce sotto le fiches
       var spI = 0;   // 🎨 illustrati: ogni mazzetto sta sotto il SUO avatar (prima i raggi del tavolo li avvicinavano e si accavallavano); da 5 in su a due file
       if (ill() && N > 1 && N <= 6) { var tA = (90 + ampiezza / 2) * Math.PI / 180, tB = (90 - ampiezza / 2) * Math.PI / 180; spI = Math.abs(rx * 1.04 * (Math.cos(tB) - Math.cos(tA))) / (N - 1) * 0.94; }
       var seg = vm.giocatori.map(function (g, i) {
         var th = (90 + ampiezza / 2 - (N === 1 ? 0 : i * ampiezza / (N - 1))) * Math.PI / 180;
-        function p(r) { return [cx + rx * r * Math.cos(th), cy - ry * r * Math.sin(th)]; }
+        if (LARGA && N > 1) th = Math.acos(-AL + 2 * AL * i / (N - 1));   // 🖥️ (8 dic 2026) posti alla stessa distanza da sinistra a destra (ad angoli uguali quelli ai lati si stringevano e le carte si coprivano)
+        function p(r) { return [cx + rx * r * Math.cos(th), cy - (LARGA ? -1 : 1) * ry * r * Math.sin(th)]; }   // (largo: sul bordo vicino a noi)
         var b = p(1.04), f = p(rFiche), c = p(rCarte);
         if (spI) { var rc = N >= 5 ? (i % 2 ? 0.86 : 0.5) : 0.6; c = [cx + (b[0] - cx) * 0.94, cy - ry * rc * Math.sin(th)]; }
         return { segno: su(b[0], b[1], el("div", { class: "bjr-segno" })), pila: su(f[0], f[1], el("div", { class: "bjr-pila" })), mf: su(f[0], f[1], el("div", { class: "bjr-segno" })),
                  cc: su(c[0], c[1], el("div", { class: "bjr-cc cascata" })), mira: su(c[0], c[1], el("div", { class: "bjr-segno" })),
-                 spazio: N === 1 ? 999 : (spI ? spI * (N >= 5 ? 2 : 1) / 0.74 * 0.9 : rx * rCarte * (ampiezza / (N - 1)) * Math.PI / 180) };
+                 spazio: N === 1 ? 999 : LARGA ? rx * rCarte * 2 * AL / (N - 1) : (spI ? spI * (N >= 5 ? 2 : 1) / 0.74 * 0.9 : rx * rCarte * (ampiezza / (N - 1)) * Math.PI / 180) };
       });
-      var yBanco = ill() ? (H / W > 1.5 ? 0.62 : 0.68) : (H / W > 1.7 ? 0.64 : 0.8);   // (23 nov 2026: sul telefono alto il banco più vicino ai giocatori)   // (illustrati: più in alto, così non finisce sotto il croupier in basso)
+      var yBanco = LARGA ? 0.14 : ill() ? (H / W > 1.5 ? 0.62 : 0.68) : (H / W > 1.7 ? 0.64 : 0.8);   // (23 nov 2026: sul telefono alto il banco più vicino ai giocatori)   // (illustrati: più in alto, così non finisce sotto il croupier in basso)
       var bancoCC = su(cx, PHi * yBanco, el("div", { class: "bjr-cc" })), bancoMira = su(cx, PHi * yBanco, el("div", { class: "bjr-segno" }));
       // misuro dove sono finiti (telecamera ferma) e siedo le persone dietro al bordo
       var zr = zBanco.getBoundingClientRect();
@@ -1823,7 +1847,8 @@
           }
           testa = Math.round(p.y + w * 0.17 - 1.0926 * w);
         }
-        if (!ill()) { w = Math.round(w * 0.6); testa = Math.round(p.y - w * 0.9); }   // (23 nov 2026) i gettoni piccoli come sedie: il tavolo e le carte prima di tutto
+        if (!ill()) { w = Math.round(w * 0.6); testa = Math.round(p.y - w * 0.9); }
+        if (LARGA) { w = Math.round(Math.max(50, Math.min(84, H * 0.1, vic * 0.6))); testa = Math.round(p.y - w * 0.3); }   // 🖥️ il gettone davanti al bordo, dalla nostra parte   // (23 nov 2026) i gettoni piccoli come sedie: il tavolo e le carte prima di tutto
         s.x = p.x; s.y = p.y; s.w = w; s.testa = testa; s.carte = pt(s.mira); s.fp = pt(s.mf);
         s.fig = el("div", { class: "bjr-gioc", style: "left:" + Math.round(p.x - w / 2) + "px;top:" + testa + "px;width:" + w + "px;z-index:" + Math.round(p.y) });
         s.fig.onclick = function () { sbircia(i); };
@@ -1831,14 +1856,15 @@
         if (ill()) { s.br = el("div", { class: "bjr-gb", style: "left:" + Math.round(p.x - w / 2) + "px;top:" + testa + "px;width:" + w + "px;height:" + Math.round(w * 118 / 108) + "px" }); bracc.appendChild(s.br); }
         // con 7-10 giocatori: solo il nome, largo al massimo quanto lo spazio tra due vicini, e uno su e uno giù
         var largo = N > 6 || (ill() && N > 4) ? "max-width:" + Math.max(34, Math.round(vic * 2 - 6)) + "px;" : "";
-        s.top0 = testa + Math.round(w * (ill() ? -0.02 : 0.06)) - (ill() && A_PROP() ? 6 : 0);   // (illustrati: il cartellino sta SOPRA la testa, mai su cappello e fronte)
+        s.top0 = LARGA ? testa + w + 30 : testa + Math.round(w * (ill() ? -0.02 : 0.06)) - (ill() && A_PROP() ? 6 : 0);   // (largo: il cartellino sotto il gettone)   // (illustrati: il cartellino sta SOPRA la testa, mai su cappello e fronte)
         s.nome = el("div", { class: "bjr-nome" + (N > 6 || (ill() && N > 4) ? " mini" : "") + (ill() ? " ill" : ""), style: largo + "left:" + Math.round(p.x) + "px;top:" + s.top0 + "px" });
         s.fval = el("div", { class: "bjr-fval" + (ill() ? " ill" : ""), style: "left:" + Math.round(s.fp.x) + "px;top:" + Math.round(s.fp.y - (ill() ? 0 : 10)) + "px;opacity:0" });   // il valore sopra la pila
         sopra.appendChild(s.nome); sopra.appendChild(s.fval);
         s.cw = N > 6 ? 22 : (N > 4 ? 31 : 40);
         if (spI) s.cw = N >= 5 ? 36 : (N === 2 ? 56 : 48);   // 🎨 illustrati: carte più grandi, ognuno ha il suo posto sotto l'avatar   // (1 nov 2026: carte più grandi, avatar un po più piccoli: il tavolo prima di tutto)
         var fd = N > 6 ? 22 : 32;
-        if (!ill()) { s.cw = Math.round(s.cw * (N > 6 ? 1.2 : N > 4 ? 1.45 : 1.55)); fd = Math.round(fd * 0.8); }   // (23 nov 2026) carte grandi una volta e mezza
+        if (!ill()) { s.cw = Math.round(s.cw * (N > 6 ? 1.2 : N > 4 ? 1.45 : 1.55)); fd = Math.round(fd * 0.8); }
+        if (LARGA) { s.cw = Math.round(Math.min(H * 0.13, N > 8 ? 50 : N > 6 ? 58 : N > 4 ? 74 : 92)); fd = 34; }   // 🖥️ carte grandi: sul computer non c'è lo zoom   // (23 nov 2026) carte grandi una volta e mezza
         if (ill() && A_PROP()) {   // (3° tempo) carte e fiches in scala con l'avatar: una carta è circa un sesto del suo busto, una fiche meno (sullo schermo, col tavolo in prospettiva)
           var scC = (s.carte && s.carte.sc) || 1, scF = (s.fp && s.fp.sc) || 1;
           s.cw = Math.round(Math.max(26, Math.min(44, w * 0.22)) / scC);   // (carte leggibili: almeno 26 px sullo schermo, e in scala con l'avatar)
@@ -1848,7 +1874,8 @@
         s.k = {};   // cosa è già disegnato (per non rifare niente che non è cambiato)
       });
       var bm = pt(bancoMira), bDisp = 0;
-      {   // 🎨 le carte del banco stanno a destra del croupier (che sta in basso a sinistra), mai sotto di lui (22 nov 2026: anche coi gettoni,
+      if (LARGA) bDisp = Math.round(W * 0.5);
+      else {   // 🎨 le carte del banco stanno a destra del croupier (che sta in basso a sinistra), mai sotto di lui (22 nov 2026: anche coi gettoni,
           // se no con 5 carte la prima finiva sotto il gettone del banco)
         var avB = hud.firstChild.getBoundingClientRect(), zrB = zBanco.getBoundingClientRect();
         var hudR = ill() ? hudLargo(W) + 14 : Math.max(60, Math.round(avB.right - zrB.left + 8)), bsc0 = bm.sc || 1, bdisp = W - hudR - 10;   // spazio per le carte
@@ -1856,7 +1883,12 @@
         if (Math.abs(tx - bm.x) > 1) { var dl = (tx - bm.x) / bsc0; [bancoCC, bancoMira].forEach(function (n) { n.style.left = Math.round(cx + dl) + "px"; }); bm = pt(bancoMira); }
         bDisp = Math.max(60, Math.min(2 * (bm.x - hudR - 6), 2 * (W - bm.x - 6)));   // larghezza utile attorno al centro
       }
-      R = { N: N, W: W, H: H, seg: seg, bancoCC: bancoCC, bx: bm.x, by: bm.y, bsc: bm.sc || 1, bDisp: bDisp, sopra: sopra, k: {} };
+      R = { N: N, W: W, H: H, seg: seg, bancoCC: bancoCC, bx: bm.x, by: bm.y, bsc: bm.sc || 1, bDisp: bDisp, sopra: sopra, k: {}, larga: LARGA };
+      hud.style.top = "";
+      if (LARGA) {   // 🖥️ il banco in alto al centro, appena sopra il bordo lontano del tavolo
+        var lon = su(cx, 0, el("div", { class: "bjr-segno" })), yl = pt(lon).y; lon.remove();
+        hud.style.top = Math.round(Math.max(54, yl - 70)) + "px";   // (misura fissa: nel turno di chi gioca il banco era ancora piccolo e la targhetta finiva sulle carte)
+      }
       requestAnimationFrame(function () { cam.style.transition = ""; });
     }
 
@@ -1882,7 +1914,7 @@
         var kn = g.nome + "|" + attivo + "|" + d + "|" + g.fiches + "|" + !!g.via + "|" + (drv.mioIdx && i === mioIdx());
         // (2 nov 2026) quando la telecamera è su chi gioca, nome e monete li dice la scritta grande in alto: i cartellini sulle teste
         // si nascondono (comparivano due volte, e quello del vicino finiva sotto la scritta); tornano quando la telecamera si allarga
-        s.nome.style.visibility = (vm.fase === "gioca" || (vm.fase === "assic" && !drv.mioIdx) || (ill() && (s.pr || (attivo && vm.fase === "punta" && !drv.mioIdx && N > 1)))) ? "hidden" : "";   // (illustrati: chi ha già la sua scritta grande in alto o la targa della presentazione non ha anche il cartellino: prima il nome compariva due volte)
+        s.nome.style.visibility = !R.larga && (vm.fase === "gioca" || (vm.fase === "assic" && !drv.mioIdx) || (ill() && (s.pr || (attivo && vm.fase === "punta" && !drv.mioIdx && N > 1)))) ? "hidden" : "";   // (illustrati: chi ha già la sua scritta grande in alto o la targa della presentazione non ha anche il cartellino: prima il nome compariva due volte)
         if (s.k.n !== kn) {
           s.k.n = kn; nomiCambiati = true; s.nome.className = "bjr-nome" + (N > 6 || (ill() && N > 4) ? " mini" : "") + (ill() ? " ill" : "") + (attivo ? " attivo" : "") + (g.via ? " via" : "");
           s.nome.innerHTML = "";
@@ -1949,23 +1981,23 @@
         var pr = R.k.nb || 0, gira = R.k.cop && scoperta && pr === vm.banco.length && R.bancoCC.children[1];
         R.k.b = kb; R.k.nb = vm.banco.length; R.k.cop = !scoperta && vm.banco.length > 1;
         if (gira) giraCarta(R.bancoCC.children[1], vm.banco[1]);
-        else { svuota(R.bancoCC); var cwB = 50; if (R.bDisp) cwB = Math.max(A_PROP() ? 26 : 30, Math.min(!ill() ? 50 : A_PROP() ? (vm.giocatori.length <= 4 ? 44 : 40) : (vm.giocatori.length <= 4 ? 58 : 50), Math.floor((R.bDisp / R.bsc - 3 * Math.max(0, vm.banco.length - 1)) / Math.max(1, vm.banco.length)))); vm.banco.forEach(function (c, k) { R.bancoCC.appendChild(cartaR(c, cwB, k >= pr && vm.banco.length > pr, !scoperta && k === 1)); }); }
+        else { svuota(R.bancoCC); var cwB = 50; if (R.larga) cwB = Math.max(40, Math.min(84, Math.floor(R.bDisp / R.bsc / Math.max(2, vm.banco.length)) - 4)); else if (R.bDisp) cwB = Math.max(A_PROP() ? 26 : 30, Math.min(!ill() ? 50 : A_PROP() ? (vm.giocatori.length <= 4 ? 44 : 40) : (vm.giocatori.length <= 4 ? 58 : 50), Math.floor((R.bDisp / R.bsc - 3 * Math.max(0, vm.banco.length - 1)) / Math.max(1, vm.banco.length)))); vm.banco.forEach(function (c, k) { R.bancoCC.appendChild(cartaR(c, cwB, k >= pr && vm.banco.length > pr, !scoperta && k === 1)); }); }
       }
       // Bot nell'angolo con quanto ha il banco (sempre visibile)
       var fm = faccinaMatt(), pB = testoBanco(scoperta);
       // (1 nov 2026) mentre la telecamera è su chi gioca, le carte vere del banco restano in vista accanto alla sua faccia: è la carta che serve per decidere
-      var conCarte = (vm.fase === "gioca" || vm.fase === "assic" || (vm.fase === "esito" && esitoZoom())) && vm.banco.length > 0;
+      var conCarte = !R.larga && (vm.fase === "gioca" || vm.fase === "assic" || (vm.fase === "esito" && esitoZoom())) && vm.banco.length > 0;
       var km = (ill() ? "i" + (R.N > 1 && (vm.fase === "gioca" || vm.fase === "assic") ? "p" : "") : "") + fm.faccia + "|" + fm.fum + "|" + pB + "|" + vm.fase + "|" + nomeBanco(vm) + "|" + (conCarte ? kb : "");
       if (R.k.m !== km) {
         R.k.m = km;
-        hud.className = "bjr-matt" + (vm.fase === "banco" ? " turno" : "") + (ill() ? " ill" : "") + (R.N > 1 && (vm.fase === "gioca" || vm.fase === "assic") ? " pic" : "");   // (illustrati: nello zoom il croupier si fa piccolo, non copre carte e punteggio di chi è a sinistra)
+        hud.className = "bjr-matt" + (vm.fase === "banco" ? " turno" : "") + (ill() ? " ill" : "") + (!R.larga && R.N > 1 && (vm.fase === "gioca" || vm.fase === "assic") ? " pic" : "");   // (illustrati: nello zoom il croupier si fa piccolo, non copre carte e punteggio di chi è a sinistra)
         if (window.SGOmino) hud.firstChild.innerHTML = svgAvatar(avatarBanco(vm), fm.faccia, ill() ? { vita: true, gesto: "tavolo" } : { busto: true });
         var hn = hud.children[1]; hn.innerHTML = ""; hn.appendChild(document.createTextNode(pB ? "🎩 Banco" : "🎩 " + nomeBanco(vm)));
         if (pB) hn.appendChild(el("b", { class: /Sball/.test(pB) ? "bust" : "", text: pB }));
         var mc = zBanco.querySelector(".bjr-matt-carte"); if (mc) mc.remove();   // (in alto a sinistra: nello zoom su chi gioca lì non c'è niente)
         if (conCarte) { mc = el("div", { class: "bjr-matt-carte" }, [ el("span", { text: "🎩" }) ]); vm.banco.forEach(function (c, k) { mc.appendChild(el("div", { class: "bjr-carta", html: BJ.cartaHTML(c, k === 1 && !scoperta) })); }); zBanco.appendChild(mc); }
         if (fumEl) fumEl.remove(); fumEl = null;
-        if (fm.fum) { fumEl = el("div", { class: "bjr-fum" + (fm.oro ? " bj-doro" : "") + (fm.batt ? " batt" : ""), style: ill() ? "" : "left:8px;top:" + (R.H - 96) + "px", text: fm.fum }); (ill() ? hud : zBanco).appendChild(fumEl); if (fm.batt) { var fino = Date.now() + 2500; (function giro() { spostaBatt(); if (Date.now() < fino && fumEl && fumEl.classList.contains("batt")) requestAnimationFrame(giro); })(); } }   // il fumetto sta sopra la testa di Bot, lontano dalle carte
+        if (fm.fum) { fumEl = el("div", { class: "bjr-fum" + (fm.oro ? " bj-doro" : "") + (fm.batt ? " batt" : ""), style: ill() ? "" : R.larga ? "right:calc(50% + " + Math.round(hud.offsetWidth / 2 + 10) + "px);top:" + ((parseFloat(hud.style.top) || 60) + 50) + "px" : "left:8px;top:" + (R.H - 96) + "px", text: fm.fum }); (ill() ? hud : zBanco).appendChild(fumEl); if (fm.batt) { var fino = Date.now() + 2500; (function giro() { spostaBatt(); if (Date.now() < fino && fumEl && fumEl.classList.contains("batt")) requestAnimationFrame(giro); })(); } }   // il fumetto sta sopra la testa di Bot, lontano dalle carte
       }
       // la nuvoletta della mossa sopra la testa di chi l'ha detta
       [].forEach.call(R.sopra.querySelectorAll(".bjr-bolla"), function (b) { if (!bolla || +b.dataset.id !== bollaId) b.remove(); });
@@ -2065,6 +2097,7 @@
     // ---------- LA TELECAMERA ----------
     var camK = "", sbirciaFino = 0;
     function inquadra(box, durata) {
+      if (R && R.larga) box = null;   // 🖥️ (8 dic 2026) sul computer niente zoom: si vede sempre tutto il tavolo
       var W = R.W, H = R.H, tr, s = 1;
       if (!box) tr = "translate(0px,0px) scale(1)";
       else {
@@ -2130,6 +2163,7 @@
     // dove guarda la telecamera, in base a cosa succede
     function telecamera() {
       if (intro.corre || Date.now() < sbirciaFino) return;
+      if (R && R.larga) { inquadra(null); return; }   // 🖥️ sul computer si vede sempre tutto il tavolo
       var f = vm.fase, veloce = vm.giocatori.length > 6;
       if (f === "gioca" && !ill()) inquadra(suCarteDi(vm.turno), vm.giocatori.length >= 9 ? 0.45 : 0.7);   // (da 9 in su più svelta: tanti zoom di fila)
       else if (f === "gioca" || (f === "assic" && !drv.mioIdx)) inquadra(suTurno(vm.turno), veloce ? 0.6 : 0.85);   // online l'assicurazione è di tutti: tavolo intero
@@ -2396,7 +2430,7 @@
       var gi = vm.giocatori.indexOf(g);
       var box = el("div", { class: "bj-mani" });
       // tutte le mani in fila: stessa misura per tutte le carte; se non ci stanno si sovrappongono un po'
-      var larga = (Math.min(560, window.innerWidth || 375) - 12) * (dove ? 0.46 : 0.62), nm = g.mani.length, tot = 0;
+      var larga = (Math.min((window.SG && SG.colonna ? SG.colonna() : 600) - 40, window.innerWidth || 375) - 12) * (dove ? 0.46 : 0.62), nm = g.mani.length, tot = 0;
       g.mani.forEach(function (m) { tot += m.carte.length; });
       var w = Math.max(30, Math.min(62, Math.floor((larga - nm * 18 - tot * 6) / Math.max(1, tot))));   // piccole: le carte si vedono già in grande nello zoom
       var serve = tot * (w + 6) + nm * 18, sovr = tot > nm && serve > larga ? Math.ceil((serve - larga) / (tot - nm)) : 0;
@@ -3247,7 +3281,7 @@
       if (aiuti.torneo) dove.torneo = true;
       dove.min = 10; dove.mani = (aiuti.torneo || aiuti.sala) ? 10 : 0; dove.tempo = 25; dove.consigli = true;
       // il saldo e la ruota del giorno (online li trovi già nella saletta)
-      if (!online && !aiuti.torneo && window.SGNube && SGNube.disponibile() && SGNube.profilo()) box.appendChild(riquadroBonus(el));
+      if (!online && !aiuti.torneo && window.SGNube && SGNube.disponibile() && SGNube.profilo()) box.appendChild(aiuti.prepara ? bonusPiatto(riquadroBonus(el, null, true)) : riquadroBonus(el));
       function gruppo(titolo, chiave, scelte, dopo) {
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
         var riga = el("div", { style: "display:flex;gap:8px" });
@@ -3290,13 +3324,17 @@
       // 🎰 le regole da esperti: chiuse in una sezione che si apre con un tocco (chi non le conosce non vede un muro di opzioni)
       dove.coppia = true; dove.h17 = false; dove.mazzi = 6; dove.r911 = false; dove.das = true; dove.rsa = false; dove.resa = true; dove.charlie = false;
       dove.t213 = false; dove.buster = false; dove.royal = false;
-      var sez = el("div", { style: "display:none" }), apri = el("button", { class: "modo-chip", style: "margin-top:12px;width:100%;justify-content:center", onclick: function () {
+      // (🧩 con «Prepariamo la partita» le regole da esperti stanno in «⚙️ Altre regole» del core: niente tasto, tutto aperto)
+      var sez = el("div", aiuti.prepara ? {} : { style: "display:none" }), apri = el("button", { class: "modo-chip", style: "margin-top:12px;width:100%;justify-content:center", onclick: function () {
         var on = sez.style.display === "none"; sez.style.display = on ? "" : "none"; apri.firstChild.textContent = on ? "🎰 Regole da esperti ▾" : "🎰 Regole da esperti ›";
       } }, [ el("div", { class: "mt", text: "🎰 Regole da esperti ›" }) ]);
-      box.appendChild(apri); box.appendChild(sez);
+      if (!aiuti.prepara) box.appendChild(apri);
+      box.appendChild(sez);
       var boxFuori = box; box = sez;   // (i gruppi qui sotto finiscono nella sezione)
-      box.appendChild(el("p", { class: "modulo-nota", style: "margin-top:6px", text: "Le scommesse extra valgono la puntata minima e si accendono con l'interruttore accanto alla puntata." }));
+      var notaExtra = el("p", { class: "modulo-nota", style: "margin-top:6px", text: "Le scommesse extra valgono la puntata minima e si accendono con l'interruttore accanto alla puntata." });
+      if (!aiuti.prepara) box.appendChild(notaExtra);
       gruppo("👯 Scommessa «Coppia»", "coppia", [[true, "Sì"], [false, "No"]]);
+      if (aiuti.prepara) box.appendChild(notaExtra);   // (nei riquadri la nota va con la prima scommessa)
       gruppo("🃏 Scommessa «21+3»", "t213", [[false, "No"], [true, "Sì"]]);
       gruppo("👑 Scommessa «Stesso seme»", "royal", [[false, "No"], [true, "Sì"]]);
       gruppo("💥 Scommessa «Il banco sballa»", "buster", [[false, "No"], [true, "Sì"]]);

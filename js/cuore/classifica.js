@@ -373,7 +373,7 @@
       bottone: "Invia la segnalazione",
       grazie: "Segnalazione ricevuta: ci aiuta a sistemare il gioco.",
       contesto: function () {
-        var v = (window.SG_NOVITA && window.SG_NOVITA[0] && window.SG_NOVITA[0].v) || "?";
+        var v = (window.SG_NOVITA && window.SG_NOVITA[0] && window.SG_NOVITA[0].v) || window.SG_NOVITA_V || "?";
         return "versione " + v + " · schermo " + window.innerWidth + "x" + window.innerHeight + " · " + navigator.userAgent;
       }
     });

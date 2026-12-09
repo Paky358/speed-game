@@ -125,6 +125,7 @@
     return lista;
   }
   var FACILI = leggiParole(FACILI_TESTO), DIFFICILI = leggiParole(DIFFICILI_TESTO);
+  window.__scaraParole = function () { return FACILI.concat(DIFFICILI); };   // (per le prove: viste/prove.js)
 
   // ---------- «📝 Le nostre parole»: quelle del gruppo (nomi di amici, posti, battute) ----------
   // Le scrive l'host nelle regole e restano sul suo profilo (SG.listaProfilo("scarabocchio")).
@@ -161,6 +162,10 @@
   var COLORI = ["#1d1d27", "#868e96", "#8b5a2b", "#e03131", "#fd7e14", "#fcc419", "#2f9e44", "#3bc9db", "#1971c2", "#7048e8", "#f06595", "#f5c6a0",
     "#a5d8ff", "#b2f2bb", "#fcc2d7", "#fff3bf", "#ffffff", "#ffffff"];   // l'ultimo è il BIANCO vero (29 nov 2026): in fondo, così sui telefoni con l'app di prima diventa la gomma, che è bianca uguale
   var NOMI_COL = ["Nero", "Grigio", "Marrone", "Rosso", "Arancione", "Giallo", "Verde", "Azzurro", "Blu", "Viola", "Rosa", "Pelle", "Cielo", "Erba", "Rosa chiaro", "Crema", "Gomma", "Bianco"];
+  // 🖥️ (8 dic 2026, chat «💻 Tutti i giochi belli sul computer») sul computer la lavagna a sinistra, alta quanto lo schermo, e a destra
+  // strumenti, giocatori e chat (come nei giochi di disegno da computer). false = la colonna di sempre. Sul telefono non cambia niente.
+  var PC_LARGO = true;
+  function pcLargo() { return (PC_LARGO || window.__pcLargo === true) && !!(window.SG && SG.computer && SG.computer()); }
   var GOMMA = 16, BIANCO = 17;                                 // (la gomma resta il 16: i numeri dei colori viaggiano nei tratti)
   var SPESSORI = [4, 10, 18, 32, 56];                          // 5 grandezze, dalla finissima alla grossa (in unità della lavagna), anche per la gomma
   var NOMI_SP = ["Finissimo", "Sottile", "Medio", "Grosso", "Grossissimo"];
@@ -220,6 +225,18 @@
       localStorage.setItem(MEM_USCITE, JSON.stringify(m));
     } catch (e) {}
   }
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna la parola che vede a fine turno e, quando disegna, le tre che gli propongono (come chi tiene la partita).
+  var VISTE_AMICI = 900, AMICI = {};   // (tutte le parole: 882, circa 8.000 lettere nel join)
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var m = leggiUscite(); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  var ULTIMA_VISTA = null;
+  function segnaVisteOspite(parole) { parole = (parole || []).filter(function (w) { return typeof w === "string"; }); if (!parole.length || parole.join("|") === ULTIMA_VISTA) return; ULTIMA_VISTA = parole.join("|"); segnaUscite(parole); }
+  // (prima le parole che non ha visto nessuno: se ne restano almeno 3)
+  function senzaAmici(lista) { var l = lista.filter(function (w) { return !AMICI[impronta(w)]; }); return l.length >= 3 ? l : lista; }
   // le parole non uscite negli ultimi 30 giorni; se ne restano poche, quelle uscite da più tempo
   function fresche(lista, mem) {
     var ora = Date.now(), vita = MEM_GIORNI * 86400000;
@@ -515,7 +532,15 @@
       ".oro.g-scarabocchio .sb-perche{color:var(--o-ambra)}",
       ".oro.g-scarabocchio .sb-gal img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
       ".oro.g-scarabocchio.sb-grande{background:rgba(9,11,22,.94);color:var(--o-testo)}",   // (il disegno ingrandito: velo scuro, come tutto il resto della notte)
-      ".oro.g-scarabocchio.sb-grande img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta)}"
+      ".oro.g-scarabocchio.sb-grande img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta)}",
+      // 🖥️ sul computer (classe «pc», la mette misura() solo con pcLargo()): la lavagna a sinistra, a destra strumenti, giocatori e chat
+      "#app:has(> .schermata .sb-scena.pc){max-width:var(--col-largo,1320px)}",
+      ".sb-scena.pc{max-width:var(--col-largo,1320px);display:grid;grid-template-columns:auto var(--sb-lato,360px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;column-gap:14px;justify-content:center;padding:0 10px 10px}",
+      ".sb-scena.pc>.sb-barra{grid-column:1/-1;grid-row:1}.sb-scena.pc>.sb-lav{grid-column:1;grid-row:2/-1;align-self:start}",
+      ".sb-scena.pc>.sb-riga{grid-column:2;grid-row:2;padding:0 0 8px}.sb-scena.pc>.sb-chat{grid-column:2;grid-row:3;border-radius:14px 14px 0 0;background:rgba(255,255,255,.04);padding:10px 12px}",
+      ".sb-scena.pc>.sb-scrivi{grid-column:2;grid-row:4;border-radius:0 0 14px 14px;padding:8px}.sb-scena.pc>.sb-basso{grid-column:2;grid-row:5;border-radius:0 0 14px 14px}.sb-scena.pc>.sb-posto-targa{grid-column:2;grid-row:6}",
+      ".sb-scena.pc .sb-gente{flex-wrap:wrap;overflow:visible}.sb-scena.pc .sb-msg{font-size:1rem}.sb-scena.pc .sb-tavolozza,.sb-scena.pc .sb-attrezzi{max-width:none}.sb-scena.pc .sb-col{max-width:30px}",
+      ".sb-scena.pc .sb-barra{padding:8px 0}.sb-scena.pc .sb-centro{font-size:1.15rem}.sb-scena.pc .sb-tempo{font-size:1.05rem}.sb-scena.pc .sb-giro{font-size:.85rem}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -797,8 +822,9 @@
     // ----- misure: la lavagna più grande possibile, lasciando spazio alla chat -----
     function misura() {
       if (!document.body.contains(scena)) return;
+      var pc = pcLargo(); scena.classList.toggle("pc", pc);   // 🖥️ (sul computer non c'è la tastiera del telefono: niente «scrive» né «fianco»)
       var W = scena.clientWidth, Ht = scena.clientHeight; if (!W || !Ht) return;
-      var scrive = document.activeElement === inp && !inp.disabled;
+      var scrive = !pc && document.activeElement === inp && !inp.disabled;
       scena.classList.toggle("scrive", scrive);   // tastiera aperta: via le figurine
       scena.classList.remove("fianco");
       if (W !== largoParola) fittaParola();
@@ -806,6 +832,11 @@
       var hMax = Ht - fisso - (scrive ? 66 : (puoi ? 40 : 84)) - 8;   // chi disegna non scrive: a lui basta meno chat; con la tastiera almeno 3 righe di chat
       var cw = Math.min(W - 10, 720), ch = Math.round(cw * LH / LW);
       if (ch > hMax) { ch = Math.max(110, hMax); cw = Math.round(ch * LW / LH); }
+      if (pc) {   // 🖥️ la lavagna alta quanto lo schermo, a destra una colonna di 300-380 px
+        var lato = Math.max(300, Math.min(380, Math.round(W * 0.27))); scena.style.setProperty("--sb-lato", lato + "px");
+        var hP = Ht - barra.offsetHeight - 14, wP = W - lato - 14 - 24;
+        cw = wP; ch = Math.round(cw * LH / LW); if (ch > hP) { ch = hP; cw = Math.round(ch * LW / LH); }
+      }
       if (scrive) {   // ⌨️ con la tastiera: a fianco (chat a destra, larga almeno 136) se la lavagna viene più grande
         var hF = Ht - fisso - 8, wF = W - 10 - 136, chF = Math.round(wF * LH / LW);
         if (chF > hF) { chF = hF; wF = Math.round(chF * LW / LH); }
@@ -1250,6 +1281,7 @@
     }
     // chi entra (o rientra con lo stesso id: pagina ricaricata, telefono riacceso)
     function join(id, m) {
+      prendiViste(m);
       var p = pById(id);
       delete attesi[id];   // (dopo una ripresa: è tornato)
       if (p) {
@@ -1390,6 +1422,7 @@
     function pesca() {
       var mem = leggiUscite();
       var pool = fresche(FACILI.filter(function (w) { return !H.usate[w]; }), mem), dif = fresche(DIFFICILI.filter(function (w) { return !H.usate[w]; }), mem);
+      pool = senzaAmici(pool); dif = senzaAmici(dif);   // 👥
       if (pool.length < 3) { FACILI.concat(DIFFICILI).forEach(function (w) { delete H.usate[w]; }); pool = FACILI.slice(); dif = DIFFICILI.slice(); }
       var scelte = [], daNostre = [], nostre = [];
       if (H.nostreModo !== "no") {
@@ -1689,7 +1722,7 @@
       onProva: function (x) { if (S.rete) S.rete.invia({ t: "prova", x: x }); },
       onLettere: function () { if (S.rete) S.rete.invia({ t: "lettere" }); }
     };
-    function mandaJoin() { S.ultJoin = Date.now(); S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : mioAvatar(S.nome) }); }
+    function mandaJoin() { S.ultJoin = Date.now(); S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : mioAvatar(S.nome), viste: vistePerJoin() }); }
     // sono nella foto? se no (dato per uscito, tolto alla "Nuova partita"…) richiedo di entrare, al massimo ogni 2 secondi
     function ciSono(vm) {
       if (t.guarda) return true;   // guardo soltanto (col link): il "join" non parte (lo toglie il core), niente da ripetere
@@ -1754,6 +1787,7 @@
           if (m.t === "vm") {
             if (S.piena) return;
             S.vm = m.vm;
+            if (m.vm.ultimo && m.vm.ultimo.parola) segnaVisteOspite([m.vm.ultimo.parola]);
             if (m.vm.fase === "lobby") m.vm.players.forEach(function (p) { if (p.omino) S.omini[p.id] = p.omino; });
             if (!ciSono(m.vm) && Date.now() - S.ultJoin > 2000) mandaJoin();
             mostra(m.vm);
@@ -1773,7 +1807,7 @@
           else if (m.t === "sa") S.vista.sa(m);
           else if (m.t === "priv") {
             if (S.priv.turno !== m.n) S.priv = { turno: m.n, parola: null, opzioni: null };
-            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; }
+            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; segnaVisteOspite(m.opzioni); }
             if (m.parola) S.priv.parola = m.parola;
             if (S.vm) S.vista.aggiorna(S.vm, privDi(S.vm));
           }

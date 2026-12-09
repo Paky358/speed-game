@@ -210,9 +210,21 @@
     }).observe(w.document.documentElement, { childList: true, subtree: true });
   }
   // nel benvenuto: scrive nome (se dato) e password, tocca Avanti e poi "✅ Fatto" nell'editor. Restituisce il nome usato
-  async function creaProfilo(w, nome, pwd) {
+  async function creaProfilo(w, nome, pwd, colore) {
     var b = await W.aspetta(function () { return w.document.querySelector(".benvenuto-profilo:not(.bp-entra):not(.bp-bentornato):not(.bp-rete)"); }, 5000);
     if (!b) no("non c'è il benvenuto del profilo («" + T(w).slice(0, 60) + "»)");
+    // 🚪 (7 dic 2026, ingresso facile) l'ingresso in un tocco: nome, emoji e colore già scelti a caso, niente password (pwd non serve:
+    // la mette l'app). Il colore lo tocco io (di partenza Oro), così le prove sanno quale aspettarsi
+    if (b.classList.contains("bp-ingresso")) {
+      var campo = b.querySelector(".bp-ing-nome");
+      if (!campo) no("nell'ingresso non c'è il campo del nome");
+      if (nome != null) { campo.value = nome; campo.dispatchEvent(new w.Event("input", { bubbles: true })); }
+      var usatoI = campo.value.trim();
+      var cc = [].find.call(b.querySelectorAll(".bp-ing-col"), function (x) { return x.getAttribute("aria-label") === (colore || "Oro"); }); if (cc) cc.click();
+      if (!W.clicca(w, /Gioca/, ".bp-gioca")) no("nell'ingresso non c'è «▶ Gioca»");
+      if (!await W.aspetta(function () { return !w.document.querySelector(".bp-ingresso"); }, 6000)) no("toccato «▶ Gioca», l'ingresso resta («" + T(w).slice(0, 80) + "»)");
+      return usatoI;
+    }
     var campi = b.querySelectorAll("input.link-campo");
     if (nome != null) { campi[0].value = nome; campi[0].dispatchEvent(new w.Event("input", { bubbles: true })); }
     campi[1].value = pwd; var usato = campi[0].value.trim();
@@ -248,9 +260,10 @@
     var fatto = [].find.call(d.querySelectorAll(".gt-scelta button"), function (b) { return /Fatto/.test(b.textContent); });
     if (!fatto || !fatto.disabled) no("«▶ Fatto» acceso prima di scegliere");
     var em = d.querySelectorAll(".gt-scelta .gt-em"); em[(n || 0) % em.length].click();
-    if (!fatto.disabled) no("«▶ Fatto» acceso con l'emoji ma senza i colori");
-    (colori || ["Oro", "Blu"]).forEach(function (k) { var b = [].find.call(d.querySelectorAll(".gt-col"), function (x) { return x.getAttribute("aria-label") === k; }); if (b) b.click(); });
-    if (fatto.disabled) no("scelti emoji e 2 colori, «▶ Fatto» resta spento");
+    if (!fatto.disabled) no("«▶ Fatto» acceso con l'emoji ma senza il colore");
+    // (7 dic 2026: un colore solo; il primo dei colori chiesti)
+    (colori || ["Oro"]).slice(0, 1).forEach(function (k) { var b = [].find.call(d.querySelectorAll(".gt-col"), function (x) { return x.getAttribute("aria-label") === k; }); if (b) b.click(); });
+    if (fatto.disabled) no("scelti emoji e colore, «▶ Fatto» resta spento");
     fatto.click();
     if (!await W.aspetta(function () { return !d.querySelector(".gt-scelta"); }, 4000)) no("toccato «Fatto», la scelta resta aperta");
   }
@@ -1282,12 +1295,13 @@
       var L = await W.apriTel("Luca", { hash: "gioco=scalinata&stanza=" + C, x: 185, profilo: false });
       var dado = await W.aspetta(function () { return L.document.querySelector(".benvenuto-profilo .sl-dado"); }, 4000);
       if (!dado) no("nel benvenuto, accanto al nome non c'è il 🎲");
-      var input = L.document.querySelector(".sl-nome-campo input"), ant = L.document.querySelector(".sl-anteprima");
+      var input = L.document.querySelector(".sl-nome-campo input"), ant = L.document.querySelector(".sl-anteprima, .bp-ing-gettone");
       if (!ant) no("manca l'avatar in anteprima");
-      var visti = {}, svg0 = ant.innerHTML;
-      for (var i = 0; i < 6; i++) { dado.click(); var n = input.value; if (!/^[A-Z][a-zà]+ [A-Z][a-zà]+$/.test(n) || n.length > 16) no("nome buffo strano: «" + n + "»"); visti[n] = 1; }
+      var visti = {}, svg0 = ant.innerHTML, ingresso = !!L.document.querySelector(".bp-ingresso");
+      // (7 dic 2026, ingresso facile: i nomi a caso sono un animale o un oggetto e un aggettivo, anche con l'accento: «Colibrì Saggio»)
+      for (var i = 0; i < 6; i++) { dado.click(); var n = input.value; if (!/^[A-Z][a-zàèéìòù]+ [A-Z][a-zàèéìòù]+$/.test(n) || n.length > 16) no("nome buffo strano: «" + n + "»"); visti[n] = 1; }
       if (Object.keys(visti).length < 4) no("il 🎲 propone sempre gli stessi nomi: " + Object.keys(visti).join(", "));
-      if (ant.innerHTML === svg0) no("col 🎲 l'avatar in anteprima non cambia");
+      if (!ingresso && ant.innerHTML === svg0) no("col 🎲 l'avatar in anteprima non cambia");   // (nell'ingresso nuovo l'emoji ha il suo 🎲)
       var nome = input.value;
       await creaProfilo(L, null, "segreto1");
       if (!await W.aspetta(function () { return JSON.stringify(vm(C)).indexOf("\"" + nome + "\"") >= 0; }, 6000)) no("l'host non vede entrare «" + nome + "»");
@@ -1295,7 +1309,7 @@
       var gio = [].concat(vm(C).posti || [], vm(C).giocatori || [], vm(C).players || []).filter(function (g) { return g && g.nome === nome; })[0];
       if (L.SGGettone && L.SGGettone.acceso()) {   // 😀 (13 nov 2026) i gettoni: quello scelto (la prima emoji, oro-blu-verde) è nel profilo e lo vede l'host, col colore della stanza
         var gL = L.__fp.gettone;
-        if (!gL || gL.c.join() !== "oro,blu") no("il gettone del profilo non è quello scelto (" + JSON.stringify(gL) + ")");
+        if (!gL || gL.c[0] !== "oro") no("il gettone del profilo non è quello scelto (" + JSON.stringify(gL) + ")");
         if (!gio || !gio.omino || gio.omino.e !== gL.e || !gio.omino.k) no("il gettone che vede l'host non è quello del profilo (" + JSON.stringify(gio && gio.omino) + ")");
         return "nomi proposti: " + Object.keys(visti).join(", ") + "; è entrato «" + nome + "» col profilo e il gettone scelto (" + gL.e + ", colore " + gio.omino.k + ")";
       }
@@ -1501,21 +1515,33 @@
       campi[0].value = "Pino"; campi[1].value = "segreto1"; W.clicca(X, /^Avanti/);
       if (!await W.aspetta(function () { return /Serve internet/.test(T(X)); }, 2000)) no("rete giù mentre crea: nessun avviso chiaro");
       X.__reteGiu = false; W.clicca(X, /^Avanti/);
-      if (!await W.aspetta(function () { return X.document.querySelector(".primo-avatar, .editor-avatar"); }, 3000)) no("tornata la rete, Avanti non crea il profilo");
-      // chi ha già il profilo (il telefono lo ricorda), senza rete: entra lo stesso, col suo nome
-      var R = await W.apriTel("Rita", { x: 185, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Rita", omino: null })); } });
+      // (dal 13 nov 2026, coi gettoni, dopo il profilo nuovo si sceglie l'emoji: .gt-scelta; prima l'avatar)
+      if (!await W.aspetta(function () { return X.document.querySelector(".primo-avatar, .editor-avatar, .gt-scelta"); }, 3000)) no("tornata la rete, Avanti non crea il profilo («" + T(X).slice(0, 60) + "»)");
+      if (!(W.BR.conti && W.BR.conti.pino)) no("tornata la rete, il profilo di Pino non c'è");
+      // chi ha già il profilo (il telefono lo ricorda), senza rete: entra lo stesso, col suo nome. (😀 dal 13 nov 2026 il telefono
+      //  ricorda col profilo anche il gettone, .omino; quello di Rita è stato scelto su un altro telefono: in sg-gettone non c'è.
+      //  Fino al 4 dic 2026 qui si richiedeva «Scegli la tua emoji»)
+      var GT_RITA = { g: 1, e: "🦊", c: ["arancio", "oro"] };
+      var R = await W.apriTel("Rita", { x: 185, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Rita", omino: GT_RITA })); } });
       if (!await W.aspetta(function () { return home(R); }, 3000)) no("chi ha il profilo, senza rete, non entra («" + T(R).slice(0, 60) + "»)");
       // (dal 29 ott, v278, la home non scrive più il nome: c'è la sua faccina nel menu in basso. Senza rete il Profilo
       //  chiede di accedere, ma si gioca col nome e l'avatar ricordati: basta che la home ci sia, col tasto del profilo)
       if (!/Rita/.test(T(R)) && !R.document.querySelector(".ms-io")) no("senza rete nella home non c'è né il suo nome né il tasto del profilo");
-      return "«Serve internet» (" + mis + "), Riprova, avviso se la rete cade; Rita senza rete entra lo stesso";
+      var gR = R.SGCuore.mioGettone && R.SGCuore.mioGettone();
+      if (!gR || gR.e !== "🦊") no("senza rete Rita non ha il suo gettone ricordato (" + JSON.stringify(gR) + ")");
+      // chi è ricordato ma l'emoji non l'ha mai scelta (profilo di prima dei gettoni): la sceglie, anche senza rete (mai a caso)
+      var V = await W.apriTel("Vito", { x: 370, profilo: false, offline: true, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Vito", omino: null })); } });
+      if (!await W.aspetta(function () { return V.document.querySelector(".gt-scelta"); }, 3000)) no("chi non ha mai scelto l'emoji, senza rete, non la sceglie («" + T(V).slice(0, 60) + "»)");
+      return "«Serve internet» (" + mis + "), Riprova, avviso se la rete cade; Rita senza rete entra lo stesso col suo gettone; Vito (mai scelto) sceglie l'emoji";
     } },
 
     // 97. (controllo del passo 0) Sessione sparita e niente rete, ma il telefono ricorda il profilo: si entra col nome
     //     ricordato e i giochi si aprono (prima "Gioca lo stesso" riportava sempre a «Bentornato»)
     97: { nome: "Sessione sparita e senza rete: si gioca col profilo ricordato", fai: async function () {
       var O = await W.apriTel("Olga", { x: 0, profilo: false, prima: function (w) { w.localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Olga", omino: null })); w.__reteGiu = true; } });
-      if (!await W.aspetta(function () { return home(O) && /Olga/.test(T(O)); }, 3000)) no("senza rete non entra col nome ricordato («" + T(O).slice(0, 60) + "»)");
+      // (dal 29 ott 2026, v278, la home non scrive più il nome: c'è la sua faccina nel menu in basso. Si guarda il profilo in uso)
+      var chi = function (w) { var p = w.SGCuore && w.SGCuore.profiloAttivo && w.SGCuore.profiloAttivo(); return p && p.nome; };
+      if (!await W.aspetta(function () { return home(O) && chi(O) === "Olga" && O.document.querySelector(".ms-io"); }, 3000)) no("senza rete non entra col nome ricordato (profilo «" + chi(O) + "», «" + T(O).slice(0, 60) + "»)");
       W.clicca(O, /Tris/);
       if (!await W.aspetta(function () { return /Come giocate/.test(T(O)); }, 2000)) no("senza rete il Tris chiede il profilo («" + T(O).slice(0, 60) + "»)");
       W.contoFinto("Pia", "segreto1");
@@ -1542,7 +1568,7 @@
       mg.forEach(function (t, k) { if (/Online con gli amici/.test(t)) iO = k; });
       if (iO < 0) no("in «Come giocate?» non c'è «Online con gli amici» (" + mg.join(" / ") + ")");
       if (!/Si apre la Sala: un codice per tutta la serata/.test(mg[iO])) no("sotto «Online con gli amici»: «" + mg[iO] + "»");
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«Online: ho un codice» non è subito sotto «Online» (" + mg.join(" / ") + ")");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca» (" + mg.join(" / ") + ")");   // (🎬 4 dic 2026: la pagina del gioco, una scritta e non un riquadro)
       if (mg.some(function (t) { return /apro io la stanza/.test(t); })) no("c'è ancora «Online: apro io la stanza»");
       var spia = spiaTesto(P, /Apri la stanza|Comincia per tutti|impostazioni/);
       var A = await (async function () { W.clicca(P, /Online con gli amici/, ".modo-grande"); var C = await W.aspetta(function () { return P.document.querySelector(".saletta-schermo") && codiceSaletta(P); }, 5000); return C; })();
@@ -1610,7 +1636,7 @@
       var tess = await W.aspetta(function () { return tessera(P, "Tris"); }, 5000); tess.click(); await W.dorme(200);
       var mg = modiVisti(P), iO = -1; mg.forEach(function (t, k) { if (/apro io la stanza/.test(t)) iO = k; });
       if (iO < 0 || mg.some(function (t) { return /Online con gli amici/.test(t); })) no("spento, «Come giocate?» dice: " + mg.join(" / "));
-      if (!/ho un codice/.test(mg[iO + 1] || "")) no("«ho un codice» non è subito sotto «Online»");
+      if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca»");   // (🎬 4 dic 2026: una scritta, non un riquadro)
       W.clicca(P, /apro io/); await W.dorme(250);
       if (!/Apri la stanza/.test(T(P))) no("niente schermata delle impostazioni con «Apri la stanza» («" + T(P).slice(0, 60) + "»)");
       W.clicca(P, /Apri la stanza/);

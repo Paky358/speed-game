@@ -29,13 +29,13 @@
     // ---- le due registrazioni ----
     var G = await giochi(), a = G.asta, f = G.astafanta;
     if (!a || !f) no("non ci sono tutte e due le registrazioni (" + Object.keys(G).join(", ") + ")");
-    if (a.nome !== "L'Asta" || f.nome !== "Mini Asta Fantacalcio" || f.icona !== "⚽") no("nomi o icone sbagliati: " + a.nome + " / " + f.icona + " " + f.nome);
+    if (a.nome !== "L'Asta" || !/^Mini Asta (Fantacalcio|del Fanta)$/.test(f.nome) || f.icona !== "⚽") no("nomi o icone sbagliati: " + a.nome + " / " + f.icona + " " + f.nome);
     if (!f.provaDaSolo || !f.riprende || !f.riserva || f.postiOnline !== 12 || a.postiOnline !== 10) no("il fanta non ha prova da solo, ripresa, riserva o i suoi 12 posti (L'Asta 10): " + f.postiOnline + "/" + a.postiOnline);   // (13 nov 2026: la Mini Asta fino a 12)
     var pa = prova(a, "telefono"), pf = prova(f, "telefono");
     if (pa.dove.formato !== "temi" || pf.dove.formato !== "fanta" || pf.dove.crediti !== 20) no("formato o crediti: " + JSON.stringify(pa.dove) + " / " + JSON.stringify(pf.dove));
-    if (/Modalità|giornata dopo l'asta/i.test(pa.testo) || !/Crediti a testa/.test(pa.testo) || !/I round/.test(pa.testo) || !/carta maledetta/i.test(pa.testo)) no("le impostazioni dell'Asta: «" + pa.testo.replace(/\s+/g, " ").slice(0, 200) + "»");
+    if (/Modalità|giornata dopo l'asta/i.test(pa.testo) || !/Crediti a testa/.test(pa.testo) || !/carta maledetta/i.test(pa.testo)) no("le impostazioni dell'Asta: «" + pa.testo.replace(/\s+/g, " ").slice(0, 200) + "»");   // (3 dic 2026 notte: niente round speciali, niente «🎭 I round» nel ⚙️)
     if (/Modalità|Crediti a testa|Tema|I round|maledetta/.test(pf.testo) || !/giornata dopo l'asta/i.test(pf.testo)) no("le impostazioni del fanta: «" + pf.testo.replace(/\s+/g, " ").slice(0, 200) + "»");
-    if (!/^🎁 Temi classici/.test(a.riassunto({})) || !/^⚽ \d+ crediti · rosa da 5/.test(f.riassunto({})) || !/^⚽/.test(a.riassunto({ formato: "fanta" }))) no("riassunti: " + a.riassunto({}) + " / " + f.riassunto({}));
+    if (!/^(🎁 Temi classici|🧟 Sopravvivenza Zombie) · /.test(a.riassunto({})) || !/^⚽ \d+ crediti · rosa da 5/.test(f.riassunto({})) || !/^⚽/.test(a.riassunto({ formato: "fanta" }))) no("riassunti: " + a.riassunto({}) + " / " + f.riassunto({}));
     var ra = a.regole.join(" "), rf = f.regole.join(" ");
     if (/Fantacalcio|fantapunti/.test(ra) || !/RIGORISTA/.test(rf) || !/rialzare da solo/.test(rf) || /carta-scenario/.test(rf)) no("le regole non sono divise bene");
     x.push("registrazioni, impostazioni, riassunti e regole a parte");

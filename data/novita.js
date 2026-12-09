@@ -9,6 +9,626 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 568,
+    data: "9 dicembre 2026",
+    titolo: "🔗 Il Quiz: arriva l'Abbinamento",
+    descrizione: [
+      "🔗 Una seconda sfida a sorpresa: due colonne, tocchi un pezzo e poi il suo compagno (la squadra e la sua città, la capitale e la sua nazione, il quadro e il suo pittore…).",
+      "✅ Coppia giusta +100, sbagliata −100. Finite 5 coppie ne arrivano altre 5: in 30 secondi chi è veloce ne fa di più.",
+      "🙈 Le coppie sono le stesse per tutti, ma ognuno le vede in un ordine suo.",
+      "😈 9 temi pieni di trappole: Chievo e Verona, Canberra e Ottawa, Monet e Manet, i piatti delle regioni, i film da finire…",
+      "🎲 A metà partita esce una delle due sfide, a caso; nella Lunga tutte e due. Chi ospita può spegnerle una per una nelle regole.",
+      "📐 Le parole non sono più appiccicate: le carte sono più strette e più staccate, e in mezzo c'è un corridoio largo dove passano le linee, che non coprono mai un'altra carta."
+    ]
+  },
+  {
+    v: 567,
+    data: "8 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata ancora più come in TV",
+    descrizione: [
+      "🚂 Sulla ruota ci sono 3 spicchi Express. Sull'Express chiami consonanti senza girare: se ne sbagli una si scende e perdi il turno, ma i soldi restano. Niente più Bancarotta.",
+      "🔔 Prima di ogni manche due giochi veloci col pulsante: uno a tema e la frase lampo, che decide chi comincia.",
+      "🎪 I giochi a tema: 🌍 GiraMondo, 🐾 Il Regno degli Animali, 🎵 Il round musicale (il titolo di una canzone), 🎄 La Ruota delle feste e 📚 La biblioteca (il titolo di un libro)."
+    ]
+  },
+  {
+    v: 566,
+    data: "8 dicembre 2026",
+    titolo: "🔀 Il Quiz: la sfida a sorpresa",
+    descrizione: [
+      "🔀 A metà partita arriva lo Smistamento: una parola alla volta, la trascini col dito dalla sua parte (per esempio «Calciatore» o «Cantante»).",
+      "✅ Giusta +100, sbagliata −100: in 25 secondi chi è veloce ne fa di più.",
+      "🙈 Le parole sono le stesse per tutti, ma ognuno le vede in un ordine suo: sbirciare il telefono del vicino non serve.",
+      "😈 8 temi pieni di trappole che girano: Sanremo, a nord o a sud di Roma, prima o dopo il 2000, avanti o dopo Cristo…",
+      "🖥️ Sul computer col mouse o con le frecce ← →. Chi ospita può spegnere la sfida nelle regole («🔀 Sfide speciali»)."
+    ]
+  },
+  {
+    v: 565,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Ruota Fortunata più grande sul computer",
+    descrizione: [
+      "🎡 Sul computer la ruota è grandissima, a sinistra, e resta sempre intera: la giri trascinandola col mouse.",
+      "🔤 A destra il tabellone, i punteggi e, quando tocca a te, la tastiera. Nei giochi veloci il tabellone va al centro, grande.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 564,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la Linea del tempo con lo sfondo nuovo",
+    descrizione: [
+      "🌌 Sul computer dietro la linea c'è uno sfondo tutto nuovo: una scia di luce attraversa la storia, dalle piramidi fino al razzo.",
+      "👀 Carte, anni e tasti si leggono bene come prima.",
+      "🖼️ Sugli schermi grandi lo sfondo riempie tutta la finestra: le piramidi a sinistra e il razzo a destra si vedono sempre.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 563,
+    data: "8 dicembre 2026",
+    titolo: "🧩 Ruota Fortunata: il CruciRuota come in TV, senza finale",
+    descrizione: [
+      "🎡 Il CruciRuota ora è una manche vera, come nel programma: l'ultima prima del giro finale. Le lettere non escono più da sole: giri la ruota, chiami le consonanti e compri le vocali.",
+      "✍️ Per vincere la manche scrivi TUTTE le parole del cruciverba. Mentre scrivi si va una parola alla volta, anche quelle in verticale.",
+      "⏱️ Online più tempo per scrivere: il cruciverba ha da 60 secondi a 2 minuti, secondo quante caselle mancano. Per risolvere una frase hai 60 secondi, 15 in più di prima. La frase lampo, il GiraMondo e il giro finale ne hanno 35.",
+      "⚙️ Il CruciRuota si spegne dalle regole, come gli altri round speciali.",
+      "🏁 Niente più finale coi 3 tabelloni e niente busta: la partita finisce dopo l'ultima manche e vince chi ha più soldi."
+    ]
+  },
+  {
+    v: 562,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente carte e parole ripetute quando cambia chi ospita, in altri 7 giochi",
+    descrizione: [
+      "Anche in Una Vita Perfetta… Quasi, Disegna e Indovina, Parole in Codice, Una parola sola, Indovina il Paese, Il Muro e Indovina il prezzo ognuno ricorda quello che ha già visto, anche da ospite.",
+      "Chi ospita pesca prima le carte, le parole, i piatti e i prodotti che non ha visto nessuno della stanza."
+    ]
+  },
+  {
+    v: 561,
+    data: "8 dicembre 2026",
+    titolo: "👥 Niente domande ripetute quando cambia chi ospita, anche negli altri giochi",
+    descrizione: [
+      "Come nel Quiz: ognuno ricorda le domande, le carte e le parole che ha già visto, anche quando gioca da ospite, e chi ospita pesca prima quelle che non ha visto nessuno.",
+      "Vale per Tutti d'Accordo, La Balla Colossale, L'Infiltrato, Memata, Stessa Lunghezza d'Onda e La linea del tempo. In Chi di Noi? c'era già: ora valgono anche le missioni del ritratto finale."
+    ]
+  },
+  {
+    v: 560,
+    data: "8 dicembre 2026",
+    titolo: "💡 Il Quiz: il ghiaccio a passi e niente domande ripetute",
+    descrizione: [
+      "🧊 Il ghiaccio si scioglie a passi: appena arriva non si legge niente, a ogni colpo si legge un po' di più e quando manca l'ultimo colpo la risposta si legge, sfocata.",
+      "👥 Niente più domande ripetute quando cambia chi ospita: ognuno ricorda le domande che ha già visto, anche da ospite, e chi ospita le evita tutte. Vale anche per Indovina il Numero."
+    ]
+  },
+  {
+    v: 559,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, Indovina il prezzo più grande",
+    descrizione: [
+      "🏷️ Sul computer tutta la partita è più grande: la foto e la scheda del prodotto, i riquadri, i numeri per offrire e i giochi a premi si vedono bene anche da lontano.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 558,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, il Black Jack a tavolo intero",
+    descrizione: [
+      "🃏 Sul computer si vede sempre tutto il tavolo, senza zoom: il banco in alto con le sue carte, tutti i posti lungo il bordo vicino a voi, ognuno con le sue fiches davanti e le carte grandi.",
+      "👥 Anche in 8 o 10 i posti sono alla stessa distanza e le carte non si coprono.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 557,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, Disegna e Indovina con la lavagna grande",
+    descrizione: [
+      "✏️ Sul computer la lavagna è alta quanto lo schermo e a destra ci sono colori, strumenti, chat e giocatori, come nei giochi di disegno da computer: si disegna più grande e si legge tutta la chat.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 556,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la giornata e le pagelle della Mini Asta più grandi",
+    descrizione: [
+      "⚽ La giornata di Serie A usa tutto lo schermo: il campo è largo da un bordo all'altro.",
+      "📋 Le pagelle stanno al centro, con nomi, voti e fantavoti molto più grandi: si leggono anche da lontano.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 555,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, la Mini Asta e Parole in Codice larghe",
+    descrizione: [
+      "⚽ Mini Asta: sul computer le rose di tutti si vedono insieme, una accanto all'altra, anche in tanti, senza cambiare pagina, e il maxischermo e i tasti stanno al centro, con lo stadio intorno.",
+      "🕵️ Parole in Codice: il tabellone è largo come lo schermo, con le carte di traverso come quelle vere e le parole grandi.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 554,
+    data: "8 dicembre 2026",
+    titolo: "🖥️ Sul computer, le carte usano tutto lo schermo",
+    descrizione: [
+      "📅 Linea del tempo: sul computer la linea corre in orizzontale, da sinistra a destra, con le carte grandi, la foto in alto e le scritte che si leggono da lontano. La rotellina del mouse la fa scorrere di lato.",
+      "🃏 Scopa, Scopa a coppie e Scopone: il tavolo è largo come lo schermo, le carte in tavola sono più grandi e nello Scopone la mano sta su una fila sola.",
+      "♠️ Poker: il tavolo ovale si stende in orizzontale e i posti stanno tutti intorno.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 553,
+    data: "7 dicembre 2026",
+    titolo: "🖥️ Sul computer, i giochi più comodi",
+    descrizione: [
+      "🖱️ Sul computer le scritte parlano del mouse: «Clicca il posto giusto», «con un clic», «col mouse» al posto di «tocca» e «col dito». Il turno resta «Tocca a te».",
+      "⭕ Tris e Quattro in Fila: sullo schermo grande la griglia cresce, non resta piccola in mezzo al vuoto.",
+      "🃏 Black Jack: il tavolo è largo quanto la colonna e dietro non spunta più mezzo titolo.",
+      "🍽️ Indovina il Paese: mentre scrivi la risposta la foto del piatto resta grande (sul computer non c'è la tastiera del telefono).",
+      "🎡 La Ruota Fortunata, Indovina il prezzo, Nomi Cose Città, la Linea del tempo e gli altri giochi senza studio prendono tutta la colonna, senza le due fasce scure ai lati.",
+      "💰 Sui computer con Windows 10, che la moneta 🪙 non la conoscono, al posto del quadratino vuoto c'è 💰.",
+      "📱 Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 552,
+    data: "7 dicembre 2026",
+    titolo: "📏 Le tessere dei giochi tutte alte uguali",
+    descrizione: [
+      "📏 Nella prima schermata (e nella scelta del gioco della Sala, del torneo e del voto) le tessere dei giochi sono tutte alte uguali, su ogni telefono e sul computer: prima un nome su due righe, come «La Patata Bollente», allungava tutta la riga.",
+      "✍️ Il nome sta in basso come sempre: se è lungo va su due righe salendo sulla foto, mai tagliato né più piccolo. Giocatori e simbolini sono alla stessa altezza in tutte le tessere."
+    ]
+  },
+  {
+    v: 551,
+    data: "7 dicembre 2026",
+    titolo: "🔒 Ti ricordiamo la password, senza disturbare",
+    descrizione: [
+      "🔒 Se sei entrato senza password, sul «Profilo» del menu in basso c'è un pallino d'oro e nel profilo «Metti una password» sta in cima: così nessuno entra col tuo profilo e lo ritrovi anche su un altro telefono. Messa la password, il pallino sparisce.",
+      "🏆 Quando arriva un trofeo nuovo o un pacchetto di figurine della Mini Asta, nella home compare una riga: «Hai 3 trofei: metti una password così non li perdi», con «🔒 Mettila ora» e «Dopo». Al massimo una volta al giorno, mai durante una partita e sempre dopo gli avvisi dei trofei."
+    ]
+  },
+  {
+    v: 550,
+    data: "7 dicembre 2026",
+    titolo: "🔑 «Ho già un profilo» in grande, e il telefono si ricorda di te",
+    descrizione: [
+      "🔑 Nella prima schermata e quando apri il link di un amico, sotto «▶ Gioca» c'è «🔑 Ho già un profilo» bello grande: chi ha già il suo profilo lo trova subito.",
+      "👋 Se sei uscito con «Esci», lì il telefono ti propone il tuo nome: «🔑 Rientra come Paky» (un tocco, se sei entrato senza password) o «🔑 Entra come Paky» (basta la password).",
+      "📱 Anche giocando dal sito, senza installare l'app, il telefono si ricorda di te: chiudi e riapri, ricarichi, apri il link di un amico o torni il giorno dopo e sei già dentro."
+    ]
+  },
+  {
+    v: 549,
+    data: "7 dicembre 2026",
+    titolo: "🟣 Black Jack e Poker col tavolo viola",
+    descrizione: [
+      "🟣 Al Black Jack e al Poker si gioca sullo stesso tavolo della Scopa: il panno viola, la sponda di legno di noce e il filo d'ottone.",
+      "🃏 Carte, fiches, tasti e scritte restano al loro posto: cambia solo il tavolo."
+    ]
+  },
+  {
+    v: 548,
+    data: "7 dicembre 2026",
+    titolo: "🖥️ Revel House più bella sul computer",
+    descrizione: [
+      "🖥️ Sul computer la prima schermata è larga: 4 o 5 giochi per riga, così li vedi quasi tutti subito.",
+      "🃏 Sugli schermi grandi i giochi si allargano con lo schermo: nella Scopa le carte sono molto più grandi.",
+      "🖱️ Col mouse si gioca come col dito: nell'Air Hockey la racchetta va dove clicchi. Sul telefono non cambia niente."
+    ]
+  },
+  {
+    v: 547,
+    data: "7 dicembre 2026",
+    titolo: "I giochi di carte col tavolo viola",
+    descrizione: [
+      "🟣 Scopa, Scopa a coppie, Scopone, Black Jack e Poker hanno la copertina nuova in prima pagina, tutte col panno viola.",
+      "🂡 Il Poker ha un'immagine tutta nuova: la coppia d'assi scoperta e le fiche spinte al centro."
+    ]
+  },
+  {
+    v: 546,
+    data: "7 dicembre 2026",
+    titolo: "🎮 «Prova anche» in tutti i giochi",
+    descrizione: [
+      "🎮 La riga «Ti è piaciuta? Prova anche:» a fine partita ora c'è anche nei giochi coi loro tasti di fine: Tris, Air Hockey, Al Galoppo!, Quattro in Fila, Biliardo e gli altri, contro il Bot o sullo stesso telefono. Dopo il Tris, per esempio: Tris Gigante, Quattro in Fila e Biliardo.",
+      "📏 «Rivincita» ed «Esci» restano interi e mai coperti: sui telefoni piccoli, se le copertine non ci stanno, la riga mostra solo i nomi dei giochi."
+    ]
+  },
+  {
+    v: 545,
+    data: "7 dicembre 2026",
+    titolo: "🎮 Finita una partita, prova un gioco vicino",
+    descrizione: [
+      "🎮 A fine partita contro il Bot o sullo stesso telefono c'è «Ti è piaciuta? Prova anche:» con tre giochi che somigliano a quello appena fatto (dopo la Scopa: Scopone, Black Jack e Poker). Un tocco e ci sei. «Rivincita» ed «Esci» restano dove sono.",
+      "▶ Dalle pagine dei giochi su Google ora c'è anche «Gioca subito contro il Bot»: si apre la partita senza passare da «Come giocate?».",
+      "🔎 Chi arriva da Google trova in alto a destra «🎮 Tutti i giochi», per scoprire che su Revel House non c'è solo il gioco che cercava."
+    ]
+  },
+  {
+    v: 544,
+    data: "7 dicembre 2026",
+    titolo: "🚪 Si gioca con un tocco, e il colore si sceglie in saletta",
+    descrizione: [
+      "▶ La prima volta che apri l'app è tutto già pronto: un nome buffo («Mammut Goffo», «Pancake Matto»), un'emoji e un colore scelti a caso. Li cambi col 🎲 o come vuoi tu, poi un tocco su «Gioca» e sei dentro. Dal link di un amico finisci dritto nella sua stanza.",
+      "🔑 All'inizio niente password. Se vuoi ritrovare il profilo su un altro telefono, nel profilo c'è «🔒 Metti una password» (te lo ricordiamo una volta sola).",
+      "🎨 Ora c'è un colore solo, e i colori sono 20 (8 nuovi: rosa, pesca, caramello, crema, petrolio, menta, salvia, turchese). Si cambia da «✏️ Cambia emoji e colore».",
+      "🟢 Nella saletta e nella Sala c'è la fila dei colori: tocchi un colore libero ed è tuo per tutta la serata. Su quelli già presi vedi l'emoji di chi li ha."
+    ]
+  },
+  {
+    v: 543,
+    data: "7 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande più curiose",
+    descrizione: [
+      "🧹 Abbiamo tolto le domande che giocando annoiavano: misure di palazzi e monumenti, date, statistiche, regolamenti, pagine di libri e numeri dello sport da tifosi. Ne restano 284, tutte curiosità.",
+      "✨ 42 domande nuove, tutte controllate su due fonti: il limone più pesante mai coltivato, i giocattoli da bagno caduti in mare da una nave, la maratona più lenta della storia, il cane più alto del mondo, il febbraio più strano di sempre.",
+      "👥 Anche tra le domande sul gruppo abbiamo tolto le più piatte: ne restano 191."
+    ]
+  },
+  {
+    v: 542,
+    data: "6 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: 219 domande nuove",
+    descrizione: [
+      "🎯 Le domande vere sono più del doppio: 522, tutte controllate su due fonti diverse.",
+      "🐙 Tante curiosità che fanno dire «davvero?!»: il polpo che veglia le uova per più di quattro anni, quanto pesa una nuvola, i cani che hanno fatto Marley, le palline da golf colpite sulla Luna.",
+      "🧠 Più domande sul corpo, sugli animali, sulla scienza e sulla storia, e meno sullo sport."
+    ]
+  },
+  {
+    v: 541,
+    data: "6 dicembre 2026",
+    titolo: "🎱 Il Biliardo è arrivato",
+    descrizione: [
+      "🎱 Un tavolo vero, con le palle che rotolano e rimbalzano sulle sponde: giri la stecca col dito intorno alla bianca, tiri indietro la barra della forza e lasci. Toccando la bianca grande metti l'effetto, e mentre miri una lente ti fa vedere dove la colpirai.",
+      "9️⃣ Palla 8, ma anche Palla 9 e Palla 10, col regolamento che preferite (ufficiale, da bar o all'inglese) e, se volete, le buche più strette.",
+      "🤖 Contro il Bot, in due passandovi il telefono (se siete di più, chi vince resta al tavolo) oppure online, ognuno dal suo telefono, con gli amici che guardano. C'è anche nel torneo a eliminazione della serata."
+    ]
+  },
+  {
+    v: 540,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita in tutti i giochi",
+    descrizione: [
+      "🧩 La schermata sola prima di giocare arriva anche nella Linea del tempo, Una Vita Perfetta… Quasi, Nomi, Cose e Città, Parole in Codice, Disegna e Indovina e Stessa Lunghezza d'Onda.",
+      "🏷️ Quando le categorie sono tante (i temi della Lunghezza d'Onda, le categorie di Nomi, Cose e Città) i gettoni sono più bassi, col disegno accanto al nome: stanno tutte in vista senza scorrere.",
+      "📦 In Nomi, Cose e Città i pacchetti (Calcio, Cartoni animati, Videogiochi…) sono in «Altre regole»: tocca il nome di un pacchetto per aprirlo."
+    ]
+  },
+  {
+    v: 539,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita in altri 11 giochi",
+    descrizione: [
+      "🧩 La schermata sola prima di giocare arriva anche in L'Asta, Mini Asta del Fanta, Black Jack, Poker, Calcio a Dischi, L'Infiltrato, Memata, La Ruota Fortunata, Il Muro e Scopa.",
+      "⚙️ «Altre regole» si apre da solo quando le regole ci stanno tutte nello schermo: niente più spazio vuoto. Se lo apri o lo chiudi tu, resta come l'hai lasciato.",
+      "📅 Nella Mini Asta del Fanta le stagioni stanno 4 per riga, e tutto entra senza scorrere."
+    ]
+  },
+  {
+    v: 538,
+    data: "6 dicembre 2026",
+    titolo: "Prepariamo la partita: una schermata sola prima di giocare",
+    descrizione: [
+      "🧩 In 24 giochi, prima di cominciare, c'è una schermata sola: in alto il gioco con la sua copertina, sotto chi gioca e le regole. Gli altri giochi arrivano presto.",
+      "👥 Sullo stesso telefono chi gioca sta in fila: tocca «+» per aggiungere un amico (nome e animaletto), tocca un gettone per cambiarlo o toglierlo. Se aggiungi qualcuno, le scelte che avevi fatto restano.",
+      "⚙️ In vista solo le scelte che cambiano di più la partita; le altre stanno in «Altre regole», che ti dice quante ne hai cambiate.",
+      "🔑 Online il codice della Sala è grande in alto, facile da leggere agli amici."
+    ]
+  },
+  {
+    v: 537,
+    data: "6 dicembre 2026",
+    titolo: "Due giochi nuovi: Il Quiz e Indovina il Numero",
+    descrizione: [
+      "💡 Il Quiz: votate la categoria e rispondete tutti insieme, ognuno dal suo telefono. La facile vale 400, la media 500, la difficile 600: giusta prendi i punti, sbagliata li perdi. E prima di ogni domanda mandate i poteri agli amici: melma, bombe, ghiaccio, giostra, tarlo e fretta. Solo online, da 2 a 10.",
+      "🎯 Indovina il Numero: quanti gradini ha il Torrazzo di Cremona? Ognuno dà il suo numero in segreto, poi puntate le fiche sulla stima che vi convince di più e guardate salire il numero vero. Online o passandovi il telefono, da 2 a 10.",
+      "📶 Nel Quiz, se il telefono si distrae un attimo, ritrovi subito il voto della categoria con le scelte di tutti, e il tuo voto o la tua risposta arrivano lo stesso."
+    ]
+  },
+  {
+    v: 536,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: la fine della smazzata nuova",
+    descrizione: [
+      "🧮 Dopo il conto sul tavolo arriva la fine della smazzata, sul panno viola e già pronta: ogni voce nel suo riquadro, col simbolo fatto di carte vere.",
+      "🟢 Chi vince una voce ha il riquadro acceso e il suo «+1»; sotto ci sono il totale grande e la barra verso il traguardo, che si riempie fino ai punti nuovi."
+    ]
+  },
+  {
+    v: 535,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: le carte al centro e il dorso nuovo",
+    descrizione: [
+      "🃏 Le carte in tavola stanno al centro, in file da quattro: fino a otto restano grandi, dalla nona si fa una terza fila.",
+      "↔️ Quando qualcuno prende, le carte che restano scivolano al loro posto nuovo: niente buchi sul tavolo.",
+      "🌞 Le carte coperte hanno un dorso nuovo: blu notte, con la cornice d'oro e un sole al centro."
+    ]
+  },
+  {
+    v: 534,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: scegli la carta col dito",
+    descrizione: [
+      "👆 Fai scorrere il dito sulle tue carte: quella sotto il dito sale e sul tavolo si accendono le carte che prenderebbe. Passi da una carta all'altra senza staccare il dito.",
+      "✋ Quando stacchi il dito la carta resta su: toccala ancora e la giochi. Se tocchi da un'altra parte torna giù, se tocchi un'altra carta sale quella.",
+      "📳 Mentre scorri la pagina sta ferma e il telefono non vibra: vibra solo quando la carta parte."
+    ]
+  },
+  {
+    v: 533,
+    data: "6 dicembre 2026",
+    titolo: "Copertine nuove e Quattro in Fila lampone e azzurro",
+    descrizione: [
+      "🖼️ Copertine nuove in prima pagina per Quattro in Fila, La Patata Bollente, Air Hockey, Palla Matta, La Scalinata, Al Galoppo!, Una parola sola, Chi di Noi?, Scopa a coppie e La Balla Colossale.",
+      "💬 Dove il nome non basta, la copertina spiega il gioco: i numeri della Scalinata, gli indizi uguali che si sbriciolano in Una parola sola, la domanda di Chi di Noi?.",
+      "🔴🔵 Quattro in Fila: le pedine adesso sono lampone e azzurre, sulla griglia viola."
+    ]
+  },
+  {
+    v: 532,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: i tempi giusti",
+    descrizione: [
+      "⏱️ Le carte sul tavolo tornano più svelte: la carta che giochi, la presa e la scopa sono solo un po' più calme di com'erano all'inizio, così si vede tutto senza aspettare.",
+      "🧮 Il conto dei punti a fine mano invece va ancora più piano: ogni voce resta circa tre secondi, per capire bene chi prende cosa. Tocca il tavolo se lo vuoi far correre.",
+      "🤖 I Bot ci pensano un attimo, senza farvi aspettare troppo.",
+      "🃏 La distribuzione delle carte resta veloce come sempre."
+    ]
+  },
+  {
+    v: 531,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: più calma al tavolo",
+    descrizione: [
+      "🐢 Le carte non corrono più. La carta che giochi, e quella degli altri (anche dei Bot), parte dal posto di chi la gioca e si posa sul tavolo con calma: si vede bene cosa è stato giocato.",
+      "✋ Quando una carta prende, prima si posa sopra le carte che prende, che si accendono di verde; solo dopo un attimo volano tutte nel mazzetto.",
+      "🧹 La scopa si gode di più: la scopa passa sul tavolo mentre le carte volano via e «SCOPA!» resta in grande più a lungo.",
+      "🧮 Il conto a fine mano va più piano: ogni voce resta il tempo di leggerla e i punti si contano con calma. Tocca il tavolo se lo vuoi far correre.",
+      "🤖 I Bot ci pensano un attimo in più prima di giocare.",
+      "🃏 La distribuzione delle carte resta veloce come prima."
+    ]
+  },
+  {
+    v: 530,
+    data: "6 dicembre 2026",
+    titolo: "Scopa, Scopa a coppie e Scopone: il tavolo nuovo",
+    descrizione: [
+      "🟣 Si gioca su un panno viola vero, visto dall'alto e a tutto schermo, con la luce calda di una lampada al centro. In basso la sponda di noce col filo d'ottone: le tue carte ci stanno appoggiate sopra.",
+      "🃏 Le carte in tavola stanno in una fila al centro e ognuna resta dove arriva finché qualcuno non la prende.",
+      "✋ La tua mano in basso, appena a ventaglio. Nello Scopone le dieci carte stanno su due file, 6 dietro e 4 davanti, come quando le tieni in mano; da 5 carte in giù tornano su una fila.",
+      "👀 Tieni il dito su una carta della mano: sale e si accendono di verde le carte che prenderebbe. Se lasci il dito sulla stessa carta la giochi, come prima.",
+      "🎴 La carta che giochi parte dal posto di chi la gioca e le carte prese volano nel suo mazzetto con un piccolo arco.",
+      "🧹 La scopa è un momento: una scopa passa sul tavolo, «SCOPA!» in grande, e la carta della scopa resta di traverso sotto il mazzetto di chi l'ha fatta, come al tavolo vero.",
+      "🧮 A fine mano il conto si fa sul tavolo, un passo alla volta: Carte, Denari, Settebello, Primiera (la carta migliore di ogni seme col suo valore), Scope e, nello Scopone, la Napola; poi i punti volano sul punteggio. Dura meno di 10 secondi e un tocco lo fa correre (online lo fa correre per tutti chi tiene la partita).",
+      "👥 In alto chi gioca contro (o il compagno), a coppie gli avversari ai lati: il gettone, il nome e le carte coperte che spuntano per far vedere quante ne restano. Nello Scopone anche l'ultima carta che hanno giocato.",
+      "📏 I nomi nel punteggio in alto non si tagliano più a metà."
+    ]
+  },
+  {
+    v: 529,
+    data: "5 dicembre 2026",
+    titolo: "Tutti d'Accordo: le torri del gregge",
+    descrizione: [
+      "✍️ Mentre si scrive la domanda è grande e sotto ci sono i gettoni di tutti: la ✓ su chi ha già risposto, i tre puntini su chi ci sta ancora pensando.",
+      "🗼 Ogni risposta data da almeno due persone diventa una torre di gettoni: più è alta, più punti vale. Sopra ogni torre «+3 a testa», sulla più alta la 👑.",
+      "🥁 Nella rivelazione una risposta nuova va prima nella fila «Da soli» in basso: quando arriva la seconda uguale i due gettoni volano su e nasce la torre. Avrà un compagno?",
+      "🔗 Due risposte sono la stessa cosa? Tocca la base delle torri o i nomi nella fila e si uniscono; ✂️ le separa.",
+      "📱 Tutto sta nello schermo anche in 10, senza mai scorrere."
+    ]
+  },
+  {
+    v: 528,
+    data: "4 dicembre 2026",
+    titolo: "La pagina del gioco si apre senza lampi",
+    descrizione: [
+      "✨ Aprendo un gioco, dopo che la copertina è arrivata in alto, la pagina non sparisce più per un attimo (quel lampo nero come se si ricaricasse). Anche tornando con ‹ la lista resta ferma."
+    ]
+  },
+  {
+    v: 527,
+    data: "4 dicembre 2026",
+    titolo: "Il tasto «indietro» del telefono torna alla schermata di prima",
+    descrizione: [
+      "◀ Su Android il tasto (o il gesto) «indietro» non chiude più l'app: torna alla schermata di prima, come il ‹ in alto.",
+      "🪟 Se c'è una finestra o un foglio aperto, «indietro» lo chiude e basta.",
+      "🎮 In partita apre l'uscita del gioco, con la sua domanda: una partita non si perde mai per un tocco sbagliato.",
+      "🏠 Da Novità, Trofei, Classifica e Profilo si torna ai giochi; dalla prima schermata «indietro» esce dall'app, come nelle altre app.",
+      "🍏 Su iPhone fa lo stesso il gesto dal bordo sinistro di Safari (non nei giochi dove si trascina il dito, per non disturbare chi gioca)."
+    ]
+  },
+  {
+    v: 526,
+    data: "4 dicembre 2026",
+    titolo: "La copertina del gioco sempre intera, e durate più vere",
+    descrizione: [
+      "🖼️ Nella pagina del gioco la copertina si vede tutta: nome, durata e frase stanno sotto, non la coprono più. Sui telefoni piccoli diventa un po' più piccola, ma sempre intera.",
+      "⏱ Le durate dicono quanto dura davvero una partita normale con 4 amici: la Mini Asta del Fanta è 15 minuti, non mezz'ora."
+    ]
+  },
+  {
+    v: 525,
+    data: "4 dicembre 2026",
+    titolo: "Senza rete entri col tuo profilo, senza riscegliere l'emoji",
+    descrizione: [
+      "🔑 Se apri l'app senza rete e il telefono ricorda il tuo profilo, entri subito con la tua emoji, anche se l'avevi scelta su un altro telefono (prima a volte te la faceva scegliere di nuovo)."
+    ]
+  },
+  {
+    v: 524,
+    data: "4 dicembre 2026",
+    titolo: "Ogni gioco ha la sua pagina, con la copertina",
+    descrizione: [
+      "🎬 Tocca un gioco: la sua copertina si stacca dalla tessera e vola in alto, poi arrivano le scelte una dopo l'altra. Con ‹ torna al suo posto nella lista.",
+      "🖼️ In alto c'è la copertina del gioco, intera. Sotto trovi il nome, quanti si gioca, quanto dura una partita e una frase che dice cosa si fa.",
+      "👉 Il modo che hai usato l'ultima volta (o «Online») è il tasto colorato: un tocco e si parte.",
+      "🔑 «Ho un codice» adesso è una scritta accanto a «📖 Come si gioca»: c'è un riquadro in meno da scorrere."
+    ]
+  },
+  {
+    v: 523,
+    data: "4 dicembre 2026",
+    titolo: "In home i giochi si filtrano: Online, Stesso telefono, Torneo, Bot",
+    descrizione: [
+      "🔎 Le scritte sopra i giochi (🌐 Online · 📱 Stesso telefono · ⚔️ Torneo · 🤖 Bot) ora sono filtri: toccane una e vedi solo i giochi che si possono fare così.",
+      "➕ Si possono accendere insieme: Online + Bot ti mostra i giochi che hanno sia l'online sia il Bot. Valgono anche con la categoria scelta sopra.",
+      "↩️ Un altro tocco li spegne; se con quei filtri non c'è nessun gioco, «togli i filtri» li spegne tutti. Quando riapri l'app vedi di nuovo tutti i giochi."
+    ]
+  },
+  {
+    v: 522,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata si apre e scorre più liscia, anche la prima volta",
+    descrizione: [
+      "🪶 Quando apri l'app (anche la prima volta, o dopo un aggiornamento) si scarica meno roba e la prima schermata scorre più liscia, senza piccoli scatti.",
+      "✍️ Le scritte nascono già col carattere giusto: niente più lettere che cambiano forma un attimo dopo l'apertura.",
+      "🆕 Le novità si scaricano quando apri la loro pagina (per un attimo vedi «⏳ Arrivano le novità…»)."
+    ]
+  },
+  {
+    v: 521,
+    data: "4 dicembre 2026",
+    titolo: "La prima schermata scorre più liscia",
+    descrizione: [
+      "🏠 Scorrendo i giochi nella prima schermata il telefono fa molta meno fatica: prima ridisegnava tutto il fondo blu notte a ogni movimento del dito, ora no. L'aspetto è lo stesso."
+    ]
+  },
+  {
+    v: 520,
+    data: "4 dicembre 2026",
+    titolo: "L'Asta: arriva «🏦 Il Colpo in Banca»",
+    descrizione: [
+      "🏦 All'Asta c'è un tema nuovo: si compra la banda per il colpo, 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Chi apre la partita lo sceglie nel ⚙️, accanto a 🧟 Sopravvivenza Zombie.",
+      "🔐 Finita l'asta parte il racconto: la prima notte la banda apre il caveau, poi arriva la polizia, con inseguimenti, retate, posti di blocco, l'identikit al telegiornale e le perquisizioni.",
+      "🚔 Chi finisce dentro è fuori, chi lascia una traccia diventa 🔎 ricercato, e vince chi la fa franca 🌴.",
+      "🍻 Ogni tanto la banda si ritrova al bar dei ladri e qualcuno prova a soffiare un pezzo a un altro; ✈️ alla fine può restare un solo posto sull'ultimo volo.",
+      "🖼️ Mentre si fanno le offerte, dietro l'oggetto c'è il corridoio della banca di notte, col caveau aperto in fondo. E anche lo Zombie ha il suo sfondo: la città in rovina sotto la luna.",
+      "😄 È una commedia: niente armi e nessuno si fa male, solo ladri pasticcioni e poliziotti svegli."
+    ]
+  },
+  {
+    v: 519,
+    data: "4 dicembre 2026",
+    titolo: "Mini Asta: le facce dei nuovi arrivati 🧑",
+    descrizione: [
+      "🧑 Törnqvist del Monza, Leite della Lazio, Cömert del Torino e Sierro del Parma, arrivati all'asta il 1° dicembre, ora hanno la loro faccia (pelle, capelli e barba presi dalle loro foto) sulla figurina e in campo, al posto di una faccia a caso."
+    ]
+  },
+  {
+    v: 518,
+    data: "4 dicembre 2026",
+    titolo: "I simbolini dei modi sulle tessere 🌐📱⚔️🤖",
+    descrizione: [
+      "🧩 In fondo a ogni tessera dei giochi, a sinistra c'è quanti possono giocare (per esempio «2–12») e a destra i simbolini di come si può giocare.",
+      "🌐 Online, ognuno dal suo telefono · 📱 Sullo stesso telefono, passandoselo · ⚔️ Torneo a eliminazione · 🤖 Contro il Bot.",
+      "👀 Sopra le tessere una riga piccola spiega cosa vuol dire ogni simbolino. La trovi anche quando scegli il gioco nella Sala e nella Serata a punti."
+    ]
+  },
+  {
+    v: 517,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: niente spoiler prima della frase 🙈",
+    descrizione: [
+      "🙈 Nel racconto, in alto, gli zaini non dicono più chi esce prima di leggerlo: quando arriva la frase dove qualcuno viene eliminato, si ferisce, perde un oggetto o se lo fa rubare, sopra è ancora tutto com'era.",
+      "🎬 Il cambio arriva alla slide dopo, con un piccolo movimento: lo zaino di chi è uscito si spegne e diventa una riga piccola, l'oggetto perso si sbarra, compare il 🩹. Anche tornando indietro col ◀ ogni slide mostra com'era prima.",
+      "💬 La scritta che dice come è andata («💀 Paky è fuori», «🎒 … passa a Luca») arriva un attimo dopo la frase: prima si legge, poi si vede.",
+      "🚁 Nel duello dell'elicottero si vedono tutti e due con le loro cose (prima compariva per primo chi vinceva), e nell'incontro niente frecce che svelano il furto.",
+      "📳 Il suono e la vibrazione di chi esce arrivano alla slide dopo, insieme al cambio in alto: mai prima della frase."
+    ]
+  },
+  {
+    v: 516,
+    data: "3 dicembre 2026",
+    titolo: "Mini Asta: chi subisce il rigore si rialza subito 🤕",
+    descrizione: [
+      "🤕 Nella giornata, quando a un calciatore fanno fallo in area, lo vedi cadere nell'azione del fallo; poi, mentre si prepara il rigore, è già in piedi fuori dall'area con gli altri. Prima restava steso per tutta la scritta «🎯 RIGORE» e si rialzava solo mentre partiva la rincorsa.",
+      "🔁 Lo stesso nel rigore da ripetere. Come sempre non svela niente: è uguale che il rigore finisca in gol o no."
+    ]
+  },
+  {
+    v: 515,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta più semplice e lo zaino che si spiega 🔨🎒",
+    descrizione: [
+      "🔨 L'Asta dei temi è un'asta normale in tutti e 4 i round: un oggetto alla volta, chi offre di più lo prende. Niente più busta chiusa, lotto doppio e pacco a sorpresa. Chi ha l'offerta più alta può sempre rialzare da solo.",
+      "🎒 Nel racconto ogni posto dello zaino ha una cosa sola. Se nell'incontro qualcuno ruba una cosa migliore della sua, la usa da lì in poi e la sua resta sotto, più piccola, con scritto «di riserva»: il racconto lo dice («Luca tiene di riserva: Machete»), e la cosa rubata dice da dove arriva («era di Paky»).",
+      "🛒 Se una cosa si perde e c'è quella di riserva, si legge: «Per fortuna c'è la riserva: …». Nessun oggetto cambia più nello zaino senza che si legga perché.",
+      "💥 Esplosivi, fuoco, armi da fuoco, motoseghe, veicoli e animali si usano solo a distanza o preparati prima: mai una carica che scoppia addosso a chi gioca. Le frasi che non andavano sono state riscritte.",
+      "⚽ La Mini Asta del Fanta è uguale a prima, con le sue buste."
+    ]
+  },
+  {
+    v: 514,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: l'oggetto al centro, niente più sala 🔨",
+    descrizione: [
+      "🔨 Nell'Asta dei temi non c'è più la sala col banditore e i cartellini alzati: al centro c'è l'oggetto in grande, con l'offerta e chi l'ha fatta, sotto il tempo e i gettoni di chi gioca.",
+      "👑 Chi ha l'offerta più alta ha la luce d'oro e la corona; chi rilancia fa un saltello con la nuvoletta dell'offerta.",
+      "💬 Le battute («Boom! +3 da Luca: 5!») e il conto alla rovescia («5 e uno… 5 e due…») stanno in una riga sotto l'oggetto. Alla fine si sente il martelletto e compare «AGGIUDICATO!».",
+      "🌃 Lo sfondo è più pulito e scuro, e ogni tema potrà avere il suo, disegnato apposta: mai sopra l'oggetto.",
+      "Le regole non cambiano: offerte, buste, lotto doppio, pacco e rialzo da soli sono come prima. La Mini Asta del Fanta è uguale a prima."
+    ]
+  },
+  {
+    v: 513,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: l'incontro e l'elicottero 🛒🚁",
+    descrizione: [
+      "🛒 Ogni tanto (circa una partita su 3) due sopravvissuti si incontrano nello stesso posto, come davanti all'ultima scatoletta del supermercato. Chi ha le cose migliori fa gola: l'altro prova a rubargliele. L'arma e un buon compagno lo difendono, un compagno scarso combina guai, e a volte i due fanno squadra per una notte.",
+      "🎒 Quello che viene rubato passa DAVVERO nello zaino dell'altro: da lì in poi lo usa lui, e il racconto se lo ricorda («era di Luca»). Chi ha lo zaino tutto d'oro rischia di più, ed è giusto così.",
+      "🚁 Ogni tanto (circa una partita su 4), quando ne restano due, arriva un elicottero con un posto solo: una corsa fino al tetto (conta il mezzo) e poi la scaletta da difendere dall'orda (conta l'arma). Le altre volte il finale resta come prima.",
+      "🧠 Le frasi rispettano le regole del mondo: il rumore e la luce attirano gli zombie, la polizia e i soldati sono una speranza (mai qualcosa da cui scappare), gli zombie non ragionano e non si spaventano. Le frasi che non le rispettavano sono state riscritte."
+    ]
+  },
+  {
+    v: 512,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta: un argomento alla volta, fatto benissimo 🧟",
+    descrizione: [
+      "🧟 L'Asta ora ha un argomento solo: Sopravvivenza Zombie. Gli altri argomenti spariscono per un po': li rifaremo uno alla volta, con la stessa cura, e torneranno quando saranno pronti.",
+      "⚡ Una scelta in meno: nelle regole non c'è più da scegliere l'argomento.",
+      "🔁 Se avevate giocato con un altro argomento, la prossima partita è comunque a Sopravvivenza Zombie: non si rompe niente."
+    ]
+  },
+  {
+    v: 511,
+    data: "3 dicembre 2026",
+    titolo: "Sopravvivenza Zombie: il racconto si legge con calma 🎒",
+    descrizione: [
+      "⏸️ Il racconto non va più avanti da solo: il momento dopo arriva solo quando chi tiene la partita tocca ▶ (sullo stesso telefono, chi ha il telefono in mano). Così si legge con calma, e ci si può fermare a commentare.",
+      "🎒 Gli zaini si leggono: in alto il nome di ognuno e sotto le sue 4 schede, con la figura e il NOME di ogni oggetto (prima c'erano solo le figure). L'oggetto che si usa in quel momento si accende, quello perso è barrato.",
+      "📜 Se siete in tanti gli zaini scorrono, e chi gioca in quel momento resta sempre in vista; chi è fuori diventa una riga piccola."
+    ]
+  },
+  {
+    v: 510,
+    data: "3 dicembre 2026",
+    titolo: "L'Asta, Sopravvivenza Zombie: il racconto di chi sopravvive 🧟",
+    descrizione: [
+      "🧟 Nel tema «Sopravvivenza Zombie» alla fine non si vota più: parte il racconto, giorno dopo giorno e notte dopo notte. A ogni fase arriva un'emergenza (l'orda, la fuga, la fame, il buio, l'assedio, la ferita, il panico) e mette alla prova un pezzo del vostro kit: 🔪 arma, 🏠 rifugio, 🚗 trasporto o 🤝 compagno. Vince l'ultimo che resta in piedi.",
+      "🎒 In alto gli zaini di tutti: chi perde l'arma, chi resta ferito 🩹, chi è fuori 💀. Le carte migliori ti salvano più spesso, ma con un trucco furbo anche un cucchiaio può bastare: le frasi sono 2.340, scritte apposta per ognuno dei 264 oggetti.",
+      "◀ ▶ Si va avanti col tasto o col dito; online va avanti chi tiene la partita, per tutti insieme, e ognuno può tornare indietro sul suo telefono. Alla fine «🎬 Il momento che ha deciso», le fasce svelate e la classifica: chi sopravvive e quando sono usciti gli altri.",
+      "🧨 Qui la carta maledetta non toglie mezza stella: attira gli zombie. Gli altri temi restano col voto ⭐ di sempre."
+    ]
+  },
+  {
+    v: 509,
+    data: "3 dicembre 2026",
+    titolo: "L'Arena: avanti e indietro nel racconto ◀ ▶",
+    descrizione: [
+      "◀ ▶ Sotto ogni momento ci sono i tasti per andare avanti e tornare indietro, e si può anche scorrere col dito: a sinistra avanti, a destra indietro. Con «▶ Torna al punto» si torna dove è arrivata la partita.",
+      "👑 Online va avanti chi tiene la partita, per tutti nello stesso momento: nessuno legge una notizia prima degli altri. Ognuno può tornare indietro sul suo telefono quanto vuole; se intanto la partita va avanti compare «Nuovo ▶». Se chi tiene la partita non tocca per un po', si va avanti da soli.",
+      "⚡ All'inizio, quando sono in tanti in gara, i momenti sono più corti e quasi senza battute; man mano che restano in pochi le battute tornano sempre più spesso."
+    ]
+  },
+  {
     v: 508,
     data: "3 dicembre 2026",
     titolo: "Mini Asta: niente più battute del banditore 🤐",

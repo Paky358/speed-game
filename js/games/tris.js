@@ -321,6 +321,8 @@
       // chi guarda: in basso c'è la targhetta del core (alta 44 px + 10): la si lascia libera
       ".tr-scena.con-targa{padding-bottom:calc(62px + env(safe-area-inset-bottom));--trw:min(86vw,calc(var(--alt,100dvh) - 340px),460px)}",
       ".tr-scena.con-targa.con-fa{--trw:min(86vw,calc(var(--alt,100dvh) - 400px),460px)}",
+      // sul computer la griglia cresce con lo schermo (il telefono non cambia)
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.tr-scena{--trw:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 290px),640px)}.tr-scena.con-fa{--trw:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 350px),640px)}.tr-scena.con-targa{--trw:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 340px),640px)}.tr-scena.con-targa.con-fa{--trw:min(calc(var(--col,600px) - 40px),calc(var(--alt,100dvh) - 400px),640px)}}",
       ".tr-nota{flex:1 1 100%;margin:0;text-align:center;font-weight:700;font-size:.9rem;color:var(--o-tenue);line-height:1.3}",
       ".tr-nota.corta{flex:1 1 0;min-width:0}",   // (accanto al tasto 💬)
       ".tr-cor{position:absolute;left:50%;top:45%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:8;will-change:transform,opacity}",

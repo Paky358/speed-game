@@ -4,7 +4,8 @@
 // Firebase vero non si tocca MAI: le chiamate a Google sono finte (il deposito dei traslochi è una lista in memoria,
 // tutto il resto di googleapis si blocca), il profilo è finto (uid, lasciapassare finti).
 // Prima:  bash costruisci-versione-online.sh   (il NUOVO, in dist/)
-//         PORTA_A=http://127.0.0.1:8973/ bash costruisci-porta.sh   (la porta, in dist-porta/)
+//         PORTA_A=http://127.0.0.1:8973/ PORTA_BASE=/ bash costruisci-porta.sh   (la porta, in dist-porta/; senza PORTA_BASE=/ la
+//         porta cerca i suoi file in /speed-game/ come sul sito vero e qui non parte: tr1-tr5 NO, 5 dic 2026)
 //         la vecchia app costruita in D:/SG-revel-prove/vecchio/dist (git archive origin/master + costruisci-versione-online.sh)
 // Poi:    "C:\Program Files\nodejs\node.exe" .agents/skills/prova-nel-browser/revel/trasloco.js [--vedi]
 // tr1 la vecchia app installata (service worker vecchio, file sul telefono) diventa la porta: trasloco col link d'invito,
@@ -114,7 +115,8 @@ const COSE = {
 
 (async () => {
   for (const d of [DIR_NUOVO, DIR_PORTA, DIR_VECCHIO]) if (!fs.existsSync(path.join(d, "index.html"))) { console.log("Manca " + d + "/index.html: costruiscilo prima (vedi in cima)"); process.exit(2); }
-  if (!/127\.0\.0\.1:8973/.test(fs.readFileSync(path.join(DIR_PORTA, "index.html"), "utf8"))) { console.log("La porta non porta a " + NUOVO + ": PORTA_A=" + NUOVO + " bash costruisci-porta.sh"); process.exit(2); }
+  if (!/127\.0\.0\.1:8973/.test(fs.readFileSync(path.join(DIR_PORTA, "index.html"), "utf8"))) { console.log("La porta non porta a " + NUOVO + ": PORTA_A=" + NUOVO + " PORTA_BASE=/ bash costruisci-porta.sh"); process.exit(2); }
+  if (!/<base href="\/">/.test(fs.readFileSync(path.join(DIR_PORTA, "index.html"), "utf8"))) { console.log("La porta è costruita per il sito vero (base /speed-game/): PORTA_A=" + NUOVO + " PORTA_BASE=/ bash costruisci-porta.sh"); process.exit(2); }
   await servi(8974, "localhost", () => radiceVecchio);
   await servi(8973, "127.0.0.1", () => DIR_NUOVO);
   await turno();

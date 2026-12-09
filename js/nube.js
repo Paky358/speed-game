@@ -195,6 +195,14 @@
       if (!auth) return Promise.reject(new Error("offline"));
       return auth.signInWithEmailAndPassword(emailDa(nome), pwd);
     },
+    // 🔒 (7 dic 2026, ingresso facile) cambia la password: Firebase vuole un accesso fresco, quindi prima la vecchia
+    // (per chi è entrato senza password è quella lunga messa dall'app, che il telefono conosce). → Promise
+    cambiaPassword: function (vecchia, nuova) {
+      if (!auth || !utente) return Promise.reject(new Error("offline"));
+      var u = auth.currentUser || utente;
+      var cred = firebase.auth.EmailAuthProvider.credential(u.email || emailDa(profilo && profilo.nome), String(vecchia || ""));
+      return u.reauthenticateWithCredential(cred).then(function () { return u.updatePassword(String(nuova || "")); }).then(function () { salvaRiserva(u); });   // (la copia di riserva col token nuovo)
+    },
     esci: function () { uscitaVoluta = true; togliRiserva(); return auth ? auth.signOut() : Promise.resolve(); },
     inRiserva: function () { return inRiserva && !utente; },   // 🔑 fuori per un guasto di Google: si gioca col profilo ricordato (alla prossima apertura si rientra)
     // 🗑️ (26 nov 2026) cancella il profilo per sempre (diritto alla cancellazione, vedi privacy.html).

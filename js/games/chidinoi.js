@@ -80,9 +80,10 @@
   var LS_VISTI = "sg_chidinoi_visti", LS_POSTI = "sg_chidinoi_posti", LS_TORCHIO = "sg_chidinoi_torchio";
   function leggiJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v && typeof v === "object" ? v : d; } catch (e) { return d; } }
   function scriviJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // (8 dic 2026) anche le missioni del finale, «fin-001»: nel testo «fin:f1.2» (un telefono con l'app di prima legge «fin-f01», che non c'è: niente di male)
   function compatta(ids) {
     var g = {};
-    ids.forEach(function (id) { var m = /^([a-z]{3})-([a-z])(\d+)$/.exec(id); if (!m) return; var p = g[m[1]] || (g[m[1]] = {}); (p[m[2]] || (p[m[2]] = [])).push(+m[3]); });
+    ids.forEach(function (id) { var m = /^([a-z]{3})-([a-z])(\d+)$/.exec(id) || /^(fin)-()(\d+)$/.exec(id); if (!m) return; var t = m[2] || "f", p = g[m[1]] || (g[m[1]] = {}); (p[t] || (p[t] = [])).push(+m[3]); });
     return Object.keys(g).map(function (c) { return c + ":" + Object.keys(g[c]).map(function (t) { return t + g[c][t].sort(function (a, b) { return a - b; }).join("."); }).join(","); }).join("|");
   }
   function scompatta(s) {
@@ -91,7 +92,7 @@
       var a = blocco.split(":"); if (a.length !== 2 || !/^[a-z]{3}$/.test(a[0])) return;
       a[1].split(",").forEach(function (pz) {
         var t = pz.charAt(0); if (!/[a-z]/.test(t)) return;
-        pz.slice(1).split(".").forEach(function (n) { n = parseInt(n, 10); if (n > 0 && n < 1000) out.push(a[0] + "-" + t + (n < 10 ? "0" + n : n) + ""); });
+        pz.slice(1).split(".").forEach(function (n) { n = parseInt(n, 10); if (n > 0 && n < 1000) out.push(a[0] === "fin" ? "fin-" + ("00" + n).slice(-3) : a[0] + "-" + t + (n < 10 ? "0" + n : n) + ""); });
       });
     });
     return out;
@@ -2681,9 +2682,10 @@
       }
       gruppo("Quanti posti (un round per posto)", [[3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"], [10, "10"]], "nPosti");
       gruppo("Domande per posto", [[3, "3"], [4, "4"], [5, "5"]], "nDom");
+      box.appendChild(stima); aggStima();   // (la durata sotto le scelte che la cambiano di più: con «Prepariamo la partita» le altre stanno in «Altre regole»)
+      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(aggStima);   // (chi gioca cambia: la stima si rifà, le scelte restano)
       gruppo("Tempi", [["calma", "🐢 Con calma"], ["normali", "Normali"], ["veloci", "⚡ Veloci"]], "tempi");
       gruppo("Le facce", [[true, "📸 Foto vere"], [false, "🙂 Solo avatar"]], "foto");
-      box.appendChild(stima); aggStima();
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Posti accesi (escono a caso tra questi)" }));
       var gP = el("div", { class: "cat-griglia" });
       var notaP = el("div", { class: "link-avviso", hidden: "hidden", text: "Lasciane accesi almeno 3." });

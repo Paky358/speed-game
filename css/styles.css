@@ -351,8 +351,13 @@ img{ max-width:100%; }
    ========================================================= */
 
 /* --- Sfondo blu profondo + trama esagonale (nido d'ape) sottile --- */
+/* (4 dic 2026) la sfumatura sta nel pezzo fisso body::after, non più «fixed» sul body (vedi «tema-oro» più giù); come prima copre il nido d'ape */
 body{
-  background:radial-gradient(125% 95% at 50% -12%, #26386f 0%, #16234f 46%, #0c1636 100%) fixed, #0c1636;
+  background:transparent;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(125% 95% at 50% -12%, #26386f 0%, #16234f 46%, #0c1636 100%);
 }
 body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
@@ -2463,8 +2468,14 @@ input, textarea, [contenteditable="true"]{ -webkit-user-select:text; user-select
 }
 .schermata.oro{ background:transparent; }
 /* la pagina dietro le schermate .oro: blu notte coi bordi più scuri (sopra ci sono le luci di js/sfondo.js), senza il nido d'ape */
-html body.tema-oro{ background:radial-gradient(130% 70% at 50% 0%, #131733 0%, var(--o-fondo) 55%, #080a15 100%) fixed, var(--o-fondo); color:var(--o-testo); }
+/* (4 dic 2026, la home che «lagga» scorrendo) la sfumatura sta in body::after, fisso e a tutto schermo, e NON più come
+   «background-attachment:fixed» sul body: col fondo fisso il telefono ridisegnava tutta la pagina a ogni fotogramma mentre si
+   scorre. Stesso disegno di prima: il pezzo fisso è grande quanto lo schermo come il fondo fisso, e sta SOPRA lo sfondo animato
+   e il nido d'ape (dal 30 nov, col colore di html nella testa della pagina, il fondo del body li copriva: oggi non si vedono).
+   MAI rimettere «fixed» su un fondo del body o di html */
+html body.tema-oro{ background:transparent; color:var(--o-testo); }
 html body.tema-oro::before{ display:none; }
+html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #131733 0%, var(--o-fondo) 55%, #080a15 100%); }
 
 /* ---- i simboli puliti al posto delle emoji (js/stile.js) ---- */
 .oro .emo{ display:inline-block; position:relative; width:1.18em; height:1.18em; vertical-align:-.22em; overflow:hidden; text-indent:-99em; white-space:nowrap; line-height:1; flex:0 0 auto; }
@@ -3677,6 +3688,18 @@ html body.tema-oro::before{ display:none; }
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .icona{ width:auto; aspect-ratio:auto; font-size:1.3rem; padding:0; }
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .info{ flex:0 1 auto; padding:0; }
 .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera.presto .info h2{ font-size:.95rem; }
+/* 📏 TUTTE ALTE UGUALI (7 dic 2026, il proprietario dal suo Samsung: «tutti i giochi hanno la stessa altezza o alcuni sono più alti
+   e alcuni più bassi?»): prima un nome su due righe («La Patata Bollente») allungava tutta la riga. Ora il nome ha il posto di UNA
+   riga, in basso; se va a capo le righe in più SALGONO sopra la foto (che in basso sfuma già nel buio), mai tagliate né più piccole.
+   La tessera non cresce: foto, nome e «👥 2–12» con i simbolini alla stessa altezza in tutte le tessere (anche sul computer).
+   (justify-content:flex-end in un riquadro più basso del testo: il testo esce dall'alto, non dal basso) */
+.oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera:not(.presto) .info h2{ display:flex; flex-direction:column; justify-content:flex-end;
+  height:1.14em; line-height:1.14; overflow:visible; position:relative; z-index:2;
+  text-shadow:0 1px 2px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.75), 0 0 16px rgba(0,0,0,.5); }
+.oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due .tessera:not(.presto) .info .meta{ margin-top:0; }
+/* nella Sala, nel torneo e nel voto sotto c'è una riga in più («Fino a 8», «🏅 … al 1°») che può andare a capo: le righe della
+   griglia sono tutte alte uguali (la più alta) e la riga in più sta sotto, così foto, nome e giocatori restano allineati */
+.oro.scelta-giochi .griglia-giochi.tess-due{ grid-auto-rows:1fr; }
 
 /* ---- in fondo: Proposte, Bug, Serata a punti, Installa l'app ---- */
 .oro .azione{ background:var(--o-carta); color:var(--o-tenue); box-shadow:inset 0 0 0 1px var(--o-filo); }
@@ -4591,6 +4614,74 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bp-codice{ text-align:center; font:800 1.5rem ui-monospace, Menlo, Consolas, monospace; letter-spacing:.14em; text-transform:uppercase; }
 .benvenuto-profilo.stretta .bp-trasloco{ display:none; }   /* (con la tastiera aperta resta lo spazio per scrivere: il tasto torna quando si chiude) */
 
+/* ---- 🚪 L'INGRESSO IN UN TOCCO (7 dic 2026, chat «🚪 Ingresso facile», js/cuore/profilo.js schermataIngresso): tutto già scelto a
+   caso, si cambia coi 🎲, e «▶ Gioca». Il gettone grande sul piedistallo della saletta (SGGettone.palco) prende lo spazio che resta;
+   con la tastiera aperta (.stretta) si stringe lui, mai il tasto. Un solo tasto lampone pieno (Gioca); il resto vetro o scritta ---- */
+.bp-ingresso > .contenuto{ justify-content:flex-start; }
+.bp-ing-testa{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px; font-size:1.15rem; font-weight:800; letter-spacing:.01em; }
+.bp-ing-logo{ width:30px; height:30px; border-radius:8px; display:block; }
+.bp-ing-palco{ flex:1 1 150px; min-height:92px; max-height:300px; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; margin-top:auto; padding-top:4px; }
+.bp-ing-colbox{ margin-bottom:auto; }   /* (sul telefono alto il blocco sta al centro dello spazio: niente buchi tra il gettone e il nome) */
+.bp-ing-gettone{ flex:0 1 auto; align-self:stretch; min-height:0; min-width:0; display:flex; justify-content:center; align-items:center; }
+.bp-ing-gettone .gtp{ height:100%; width:auto; max-width:190px; }
+.bp-ing-gettone .gtp.salta .gtp-disco, .bp-ing-gettone.salta .gtp-disco{ animation:omSalta .6s cubic-bezier(.3,1.5,.5,1); }
+.bp-ing-tasto{ flex:0 0 auto; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:78px; min-height:64px; padding:8px 4px; border:0; border-radius:18px; font:inherit; font-size:.86rem; font-weight:800; line-height:1.1;
+  color:var(--o-testo, #f4f5fb); background:var(--o-carta-2, rgba(255,255,255,.1)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.08); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.bp-ing-tasto:active{ transform:scale(.96); }
+.bp-ing-dado{ font-size:1.35rem; line-height:1; }
+.bp-ing-campo{ flex:0 0 auto; margin-top:10px; }
+.bp-ing-nome{ font-weight:800; text-align:center; padding-left:60px !important; }
+.bp-ing-colbox{ flex:0 0 auto; margin-top:10px; }
+.bp-ing-colt{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 6px; font-size:.88rem; font-weight:800; color:var(--o-tenue, #a6acc8); }
+.bp-ing-coldado{ width:38px; height:32px; padding:0; border:0; border-radius:10px; background:var(--o-carta-2, rgba(255,255,255,.1)); font-size:1.1rem; line-height:1; cursor:pointer; touch-action:manipulation; }
+.bp-ing-coldado.gira{ animation:slDado .5s cubic-bezier(.3,1.4,.5,1); }
+.bp-ing-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:7px 6px; padding:0 3px; }
+.bp-ing-col{ min-height:24px; }
+.bp-ing-col::before{ content:""; position:absolute; inset:-5px; border-radius:50%; }   /* (più facile da prendere col dito) */
+.bp-gioca{ min-height:56px; font-size:1.25rem !important; }
+/* 🔑 «Ho già un profilo» grande sotto «Gioca», in vetro (un solo lampone per schermata) */
+.benvenuto-profilo .btn.bp-gia-grande{ width:100%; min-height:52px; margin-top:8px; font-size:1.08rem; font-weight:800; color:var(--o-testo, #f4f5fb);
+  background:var(--o-carta, rgba(255,255,255,.08)); box-shadow:inset 0 0 0 1px var(--o-filo, rgba(255,255,255,.16)), var(--o-ombra, 0 6px 16px rgba(0,0,0,.35)); }
+.benvenuto-profilo .btn.bp-gia-grande:disabled{ opacity:.6; }
+.bp-ing-sotto{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin-top:4px; }
+.bp-ing-link{ min-height:40px; padding:6px 8px; border:0; background:none; font:inherit; font-size:.92rem; font-weight:700; color:var(--o-tenue, #a6acc8); cursor:pointer; text-decoration:underline; text-decoration-color:rgba(166,172,200,.35); text-underline-offset:3px; }
+.bp-ing-sotto .bp-trasloco{ min-height:40px; }
+.bp-ingresso .bp-avviso:empty{ min-height:.6em; }
+.benvenuto-profilo.bp-ingresso.stretta .bp-ing-testa{ display:none; }
+.benvenuto-profilo.bp-ingresso.stretta .bp-ing-palco{ min-height:0; flex-basis:0; }
+.benvenuto-profilo.bp-ingresso.strettissima .bp-ing-palco, .benvenuto-profilo.bp-ingresso.strettissima .bp-ing-colbox{ display:none; }
+/* sul telefono basso, col link di un amico, l'invito fa da titolo (via la riga del logo): il gettone resta grande */
+@media (max-height:700px){ .benvenuto-profilo.bp-ingresso.con-invito .bp-ing-testa{ display:none; } .benvenuto-profilo.bp-ingresso.con-invito .bp-invito{ margin-top:0; } }
+/* «Hai già l'app?» su una riga sola (aiutoApp corto): il gettone resta grande come senza link */
+.benvenuto-profilo .bp-app.corto{ display:flex; align-items:center; justify-content:center; gap:7px; margin:8px 0 0; padding:5px 6px 5px 10px; border-radius:12px; white-space:nowrap; }
+.bp-app.corto .bp-app-c{ min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:.84rem; font-weight:700; color:var(--testo-tenue); }
+.bp-app.corto .bp-app-cod{ flex:0 0 auto; font-size:1.02rem; letter-spacing:.08em; }
+.bp-app.corto .bp-app-copia{ flex:0 0 auto; min-height:30px; padding:3px 10px; border-radius:9px; font-size:.82rem; }
+@media (max-height:680px){ .bp-ing-colori{ gap:6px 5px; } .bp-ing-col{ min-height:22px; } .bp-gioca{ min-height:52px; } .benvenuto-profilo .btn.bp-gia-grande{ min-height:48px; margin-top:6px; } .bp-ing-sotto .bp-ing-link{ min-height:34px; padding-top:3px; padding-bottom:3px; } .bp-ing-tasto{ min-height:58px; } }
+@media (prefers-reduced-motion: reduce){ .bp-ing-gettone .gtp-disco, .bp-ing-coldado.gira{ animation:none !important; } }
+/* 🔒 la password nel profilo (js/cuore/profilo.js schermataPassword) */
+.bp-vedi-riga{ flex:0 0 auto; display:flex; justify-content:flex-end; margin-top:4px; }
+.bp-vedi{ min-height:36px; padding:4px 10px; border:0; border-radius:10px; background:none; font:inherit; font-size:.88rem; font-weight:700; color:var(--o-tenue, #a6acc8); cursor:pointer; }
+.st-tasto.st-password.da-fare{ box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.55); }
+/* 🎨 IL COLORE IN SALETTA (7 dic 2026, js/cuore/saletta.js coloriSaletta): sotto la stanza 20 pallini su due file; il mio con l'anello
+   bianco, quelli degli altri con la loro emoji dentro (spenti, non si toccano), i liberi si toccano. Niente filtri, solo transform */
+.sl-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:6px 4px; padding:2px 6px; justify-items:center; }
+.sl-colori[hidden]{ display:none; }
+.sl-col{ position:relative; width:100%; max-width:30px; aspect-ratio:1/1; border-radius:50%; border:0; padding:0; background:var(--c); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.22); font-size:14px; line-height:1; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .15s ease; }
+.sl-col::before{ content:""; position:absolute; inset:-4px; border-radius:50%; }   /* (più facile da prendere col dito) */
+.sl-col:not(:disabled):active{ transform:scale(.88); }
+.sl-col.mio{ box-shadow:0 0 0 2.5px var(--o-fondo, #0d1020), 0 0 0 4.5px #fff; cursor:default; }
+.sl-col.preso{ cursor:default; box-shadow:inset 0 0 0 30px rgba(13,16,32,.45); }
+.sl-col.preso img{ width:78%; height:78%; object-fit:contain; pointer-events:none; }
+.sl-col.attesa{ transform:scale(.9); box-shadow:0 0 0 2.5px var(--o-fondo, #0d1020), 0 0 0 4.5px rgba(255,255,255,.5); }
+.sl-col:disabled{ opacity:1; }
+/* 🎨 un colore solo nella scelta del gettone: 20 pallini su due file */
+.gt-testa-sopra.uno{ flex-wrap:wrap; row-gap:10px; }
+.gt-testa-sopra.uno .gt-aiuto{ margin-bottom:0; min-height:0; font-size:.9rem; }
+.gt-colori.uno{ flex:1 0 100%; grid-template-columns:repeat(10, minmax(0, 1fr)); gap:7px 6px; }
+.gt-colori.uno .gt-col{ min-height:0; }
+
 /* ---- 🎮 «COME GIOCATE?» A MISURA FISSA (26 nov 2026, il proprietario: «i rettangoli sono un po' piccoli, devo strizzare gli occhi.
    Non le voglio giganti… togliamo l'avatar»). I riquadri sono UGUALI in tutti i giochi, quanti che siano: un terzo più alti di
    quelli piccoli di prima (66 → 88 px), titolo, frase e icona un po' più grandi, mai giganti; non si allungano per riempire lo
@@ -4614,6 +4705,63 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
   text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:rgba(255,109,151,.45); cursor:pointer; }
 .schermata.modo-fissa .mg-come:active{ opacity:.7; }
 
+/* ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026, chat «🎮 Come giocate?»; il proprietario ha scelto la proposta A «copertina in alto»).
+   In alto la copertina intera del gioco (larga quanto lo schermo, sfumata in fondo) con dietro la sua luce sfocata (un'immagine
+   ferma: niente backdrop-filter), sopra il bordo il nome, le pillole e la frase; poi «Come giocate?», i riquadri dei modi (le
+   scritte di sempre della .modo-fissa, appena più bassi) col principale lampone pieno, e «🔑 Ho un codice · 📖 Come si gioca»
+   su una riga. Il volo dalla tessera: .pg-volo (la copertina che vola), .pg-fantasma (la schermata di prima che sfuma).
+   js/core.js vestiPagina, vola, tornaDallaPagina ---- */
+.schermata.pg{ position:relative; z-index:1; overflow:hidden; padding:0 0 calc(10px + env(safe-area-inset-bottom)); }
+.schermata.pg.pg-vola{ animation:none; }
+.schermata.pg > .testa{ position:absolute; z-index:6; top:10px; left:max(10px, env(safe-area-inset-left)); margin:0; }
+.schermata.pg > .testa > :not(.btn){ display:none; }
+.oro.schermata.pg > .testa > .btn{ width:44px; height:44px; min-height:0; padding:0 0 3px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,12,24,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); color:#fff; font:700 1.7rem/1 var(--o-tit); }
+.schermata.pg > .contenuto{ flex:0 1 auto; margin:auto 0; padding:8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); position:relative; z-index:2; }
+.pg[data-cat="festa"]{ --c:var(--n-festa); } .pg[data-cat="parole"]{ --c:var(--n-parole); } .pg[data-cat="sfida"]{ --c:var(--n-sfida); }
+.pg[data-cat="carte"]{ --c:var(--n-carte); } .pg[data-cat="mini"]{ --c:var(--n-mini); }
+/* la copertina e la sua luce */
+.pg-amb{ position:absolute; z-index:0; left:-40px; right:-40px; top:-40px; height:75%; pointer-events:none; transform-origin:50% 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent); mask-image:linear-gradient(180deg,#000 30%,transparent); }
+.pg-amb > img, .pg-amb > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(28px) saturate(1.4); opacity:.42; }
+/* (4 dic 2026 sera, il proprietario: «la parte sotto del disegno viene tagliata») la copertina è SEMPRE intera: alta quanto la sua
+   forma (800x447) e mai coperta dalle scritte (stanno sotto); se non c'è posto si rimpicciolisce tutta (contain), mai tagliata */
+.pg-hero{ position:relative; z-index:1; width:100%; aspect-ratio:800 / 447; flex:0 2000 auto; min-height:130px; overflow:hidden; }
+.pg-hero > img, .pg-hero > .pg-segnaposto{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.pg-hero > img{ display:block; }
+.pg-segnaposto{ display:flex; align-items:center; justify-content:center; font-size:4.4rem; line-height:1;
+  background:radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, var(--c, #ff9a4a) 55%, #1a1f3a), #12162e 70%); }
+.pg-luccica{ position:absolute; z-index:2; top:0; bottom:0; left:0; width:38%; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,210,.32), rgba(255,255,255,0)); }
+/* nome, pillole, frase */
+.pg-info{ position:relative; z-index:3; flex:0 0 auto; margin-top:10px; padding:0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); display:flex; flex-direction:column; gap:8px; }
+.pg-nome{ margin:0; font:800 1.62rem/1.08 var(--o-tit); letter-spacing:-.01em; color:#fff; }
+.pg-pillole{ display:flex; flex-wrap:wrap; gap:6px; }
+.pg-pil{ display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:99px; font-size:.84rem; font-weight:700; white-space:nowrap;
+  color:var(--o-testo); background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
+.pg-pil.cat{ color:var(--c); background:color-mix(in srgb, var(--c) 15%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+.pg-frase{ margin:0; font-size:.98rem; line-height:1.32; color:var(--o-tenue); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.pg-etich{ margin:2px 0 -2px; font-size:.9rem; font-weight:800; letter-spacing:.02em; color:var(--o-tenue); }   /* (niente maiuscole fatte dallo stile: le prove leggono «Come giocate?») */
+/* i riquadri: le scritte di sempre, appena più bassi; il principale lampone pieno (uno solo per schermata) */
+.schermata.pg .modo-scelta{ margin:0; padding:6px 0 0; gap:10px; }
+.schermata.pg .modo-grande{ min-height:84px; padding:10px 14px 10px 12px; }
+.oro.schermata.pg .modo-grande.primo{ background:var(--o-tasto); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 30px -10px rgba(224,34,90,.75); }
+.oro.schermata.pg .modo-grande.primo .mg-sotto{ color:rgba(255,255,255,.88); }
+.oro.schermata.pg .modo-grande.primo .mg-freccia, .oro.schermata.pg .modo-grande.primo .mg-ico, .oro.schermata.pg .modo-grande.primo .mg-ico *{ color:#fff; }
+/* «🔑 Ho un codice · 📖 Come si gioca» su una riga */
+.pg-link{ display:flex; align-items:center; justify-content:center; gap:2px 6px; flex-wrap:wrap; margin:4px 0 6px; }
+.schermata.pg .pg-link > .mg-come{ margin:0; padding:8px 8px; font-size:1.06rem; }
+.pg-codice{ min-height:var(--tocco, 52px); padding:8px 8px; background:transparent; border:0; font:inherit; font-size:1.06rem; font-weight:700; color:var(--o-tenue); cursor:pointer;
+  text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:rgba(166,172,200,.4); }
+.pg-codice:active{ opacity:.7; }
+/* il volo */
+.pg-volo{ position:fixed; z-index:50; left:0; top:0; overflow:hidden; transform-origin:0 0; will-change:transform; pointer-events:none; }
+.pg-volo > img{ display:block; will-change:transform; }
+.pg-volo > .pg-segnaposto{ will-change:transform; }
+.pg-fantasma{ position:fixed; top:0; bottom:0; z-index:0; overflow:hidden; pointer-events:none; will-change:transform, opacity; }
+.pg-fantasma.sopra{ z-index:40; }
+.pg-fantasma > .schermata{ animation:none; }
+
 /* ---- 📒 (27 nov 2026) l'album delle figurine della Mini Asta: le linguette «🏆 Trofei · 📒 Album» in cima ai Trofei e la riga
    «Il tuo album» nella prima schermata della Mini Asta (js/cuore/trofei.js); il resto dell'album lo disegna js/games/asta.js ---- */
 .alb-tab{display:flex;gap:6px;margin:0 0 12px}
@@ -4625,3 +4773,279 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 /* 📦 (28 nov 2026) il pallino dei pacchetti da aprire sull'album (linguetta dei Trofei e riga «Il tuo album» della Mini Asta) */
 .alb-tab button{position:relative}.alb-entra .ic{position:relative}
 .alb-pallino{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e0225a;color:#fff;font-size:.72rem;font-weight:900;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--o-fondo,#0d1020)}
+
+/* 🌐 I SIMBOLINI DEI MODI in fondo alle tessere (2 dic 2026, il proprietario: «a destra… online, sullo stesso dispositivo o per il
+   torneo a eliminazione… a sinistra solamente da quanti a quanti»): a sinistra «👥 2–12», a destra 🌐 📱 ⚔️ a linea (core.js,
+   rigaModi), del colore della categoria; mai tagliati: si stringono prima i giocatori. Sopra la griglia la riga che li spiega. */
+.tessera .info .meta.con-modi{ display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap; }
+.tessera .meta .tm-gioc{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:clip; }
+.tessera .tess-modi{ display:flex; align-items:center; gap:5px; flex:0 0 auto; margin-left:auto; }
+.tm{ display:inline-block; width:14.5px; height:14.5px; flex:0 0 auto; font-style:normal; }
+.tm svg{ display:block; width:100%; height:100%; overflow:visible; }
+.tessera .tess-modi{ color:var(--c, rgba(244,245,251,.82)); }   /* (4 dic 2026, il proprietario: «con il colore in base al gioco»: quello della categoria, come «👥 2–12») */
+.tessera .tess-modi svg{ filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55)); }   /* (un filo d'ombra: si leggono anche sulle copertine chiare) */
+.tm-legenda{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:3px 11px; margin:-10px 0 9px; font-size:.74rem; font-weight:600; line-height:1.2; color:var(--o-tenue, #a6acc8); }
+.tm-legenda[hidden]{ display:none; }
+.tm-voce{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+@media (max-width:350px){ .tm-legenda{ font-size:.68rem; gap:3px 8px; } }
+.tm-legenda .tm{ width:15px; height:15px; color:var(--o-testo, #f4f5fb); opacity:.85; }
+/* 🔎 I FILTRI DEI MODI in home (4 dic 2026, il proprietario: «possiamo farle diventare dei filtri? Che si possono anche combinare
+   insieme?»): la stessa riga di prima, ogni voce un tasto leggero col filo sottile (si capisce che si tocca, senza diventare una
+   seconda fila di pillole pesante); acceso = la carta lampone delle scelte dell'app. Una riga sola anche a 320 px (scritte un filo
+   più piccole) e lo stesso spazio della riga di prima: le tessere restano alla stessa altezza. */
+.tm-filtri{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5px; margin:-12px -6px -2px; }
+.tm-filtri[hidden]{ display:none; }
+.tm-filtro{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; min-height:28px; margin:0; padding:0 7px; border:0; border-radius:99px;
+  background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.17); color:#c5c9de; font:inherit; font-size:.72rem; font-weight:600;
+  line-height:1; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .15s, color .15s, box-shadow .15s; }
+.tm-filtro::after{ content:""; position:absolute; inset:-7px 0; }   /* (il dito prende un tasto alto 42 px: il disegno resta sottile) */
+.tm-filtro .tm{ width:14px; height:14px; color:currentColor; }
+.tm-filtro:active{ transform:scale(.96); }
+.tm-filtro.acceso{ color:var(--o-oro-testo, #ff6d97); background:var(--o-carta-viva, rgba(224,34,90,.16)); box-shadow:inset 0 0 0 1.5px var(--n-lampone, #e0225a); }
+@media (max-width:350px){ .tm-filtri{ gap:4px; } .tm-filtro{ padding:0 6px; gap:3px; font-size:.66rem; } .tm-filtro .tm{ width:13px; height:13px; } }
+/* nessun gioco con quei filtri: una riga gentile, il tocco che li toglie */
+.tm-nessuno{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px 6px; margin:4px 0 18px; padding:16px 12px;
+  border-radius:18px; background:var(--o-carta, rgba(30,36,62,.58)); box-shadow:inset 0 0 0 1px var(--o-filo, rgba(255,255,255,.09));
+  color:var(--o-tenue, #a6acc8); font-size:.92rem; font-weight:600; text-align:center; }
+.tm-nessuno[hidden]{ display:none; }
+.tm-togli{ margin:0; padding:6px 4px; border:0; background:none; color:var(--o-oro-testo, #ff6d97); font:inherit; font-weight:800; cursor:pointer;
+  text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px; text-decoration-color:rgba(255,109,151,.5); }
+/* (con 4 simboli, Tris e Calcio Biliardo, un filo più piccoli e più vicini: i giocatori restano interi) */
+.tessera .tess-modi.n4{ gap:3px; }
+.tessera .tess-modi.n4 .tm{ width:13.5px; height:13.5px; }
+@media (max-width:340px){ .tessera .tess-modi .tm{ width:13px; height:13px; } .tessera .tess-modi{ gap:3px; } .tessera .tess-modi.n4 .tm{ width:12px; height:12px; } .tessera .tess-modi.n4{ gap:2px; } }
+
+/* =========================================================
+   🧩 PREPARIAMO LA PARTITA (6 dic 2026; js/cuore/prepara.js, accesa per i giochi della lista GIOCHI)
+   La stessa testata in tutte le schermate dopo la pagina del gioco (‹, copertina piccola, nome, passo), dietro la copertina
+   sfumata solo in alto (una tela ferma), le regole del gioco in riquadri di vetro, chi gioca in fila col «+».
+   ========================================================= */
+.schermata.pp{ position:relative; }
+.pp > .pp-amb{ position:absolute; z-index:0; left:0; right:0; top:0; pointer-events:none; overflow:hidden; }
+.pp > .pp-amb > .pp-tela{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.pp > .testa, .pp > .contenuto, .pp > .piede, .pp > .pp-gente{ position:relative; z-index:1; }
+/* la testata */
+.oro .testa.pp-testa{ display:flex; align-items:center; gap:10px; margin:0 0 12px; min-height:50px; }
+.oro .testa.pp-testa > .btn-piccolo{ flex:0 0 auto; margin-left:-8px; padding:6px 8px 8px; }
+.pp-testa > .pp-vecchi{ display:none !important; }
+.pp-mini{ flex:0 0 auto; width:68px; height:38px; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+  background:#1a1f3a; box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 6px 16px -4px rgba(0,0,0,.7); }
+.pp-mini > img{ width:100%; height:100%; object-fit:cover; display:block; }
+.pp-tt{ min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; }
+.oro .pp-nome{ font-family:var(--o-tit); font-weight:800; font-size:1.14rem; line-height:1.12; color:var(--o-testo); letter-spacing:-.005em; }
+.oro .pp-passo{ font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--o-oro-testo); line-height:1.2; }
+/* la Sala col codice: grande, da leggere a voce agli amici */
+.oro .pp-passo.con-cod{ display:flex; align-items:baseline; gap:8px; margin-top:1px; }
+.oro .pp-passo .pp-cod{ font-family:var(--o-tit); font-size:1.62rem; font-weight:900; letter-spacing:.2em; line-height:1; color:var(--o-testo); text-transform:none; }
+/* i riquadri di vetro */
+.oro .pp-riq{ position:relative; background:linear-gradient(180deg, rgba(40,46,80,.62), rgba(24,29,52,.58)); border:1px solid rgba(255,255,255,.085);
+  border-radius:16px; padding:9px 10px 10px; margin:0 0 8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 8px 22px -14px rgba(0,0,0,.8); }
+/* (un riquadro che il gioco ha svuotato: titolino e scelte nascosti) */
+.pp-regole .pp-riq.pp-vuoto{ display:none; }
+.oro .pp-riq.pp-senza{ background:none; border:0; box-shadow:none; padding:0 2px; }
+.oro .pp-regole .pp-riq > .etichetta, .oro .pp-regole .pp-riq > * > .etichetta:first-child, .oro .pp-gente > .etichetta{
+  margin:0 0 7px; padding:0 2px; font-size:.66rem; letter-spacing:.14em; line-height:1.25; }
+.oro .pp-con-tutte > .etichetta{ padding-right:74px; }
+/* un riquadro senza niente da vedere (il gioco ne ha nascosto il contenuto) non si vede */
+.pp-regole .pp-riq:not(:has(> :not(.etichetta):not([hidden]):not(.pp-tutte))), .pp-regole .pp-riq:has(> .etichetta[hidden]){ display:none; }
+.oro .pp-regole > .pp-riq:last-child{ margin-bottom:2px; }
+.oro .pp-regole :is(.modulo-nota, .link-avviso){ margin:7px 2px 0; font-size:.8rem; }
+/* le scelte da due: un interruttore largo */
+.oro .pp-regole .pp-scelte{ display:grid; gap:5px; margin:0; }
+.oro .pp-regole .pp-due{ grid-template-columns:1fr 1fr; padding:4px; border-radius:14px; background:rgba(5,7,18,.45); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); gap:4px; }
+.oro .pp-regole .pp-scelte > .modo-chip{ width:auto; min-width:0; min-height:46px; margin:0; padding:7px 8px; gap:7px; border-radius:11px; justify-content:center; text-align:center;
+  background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); }
+.oro .pp-regole .pp-due > .modo-chip{ background:transparent; border-color:transparent; }
+.oro .pp-regole .pp-scelte > .modo-chip .mi{ font-size:1.2rem; line-height:1; flex:0 0 auto; }
+.oro .pp-regole .pp-scelte > .modo-chip .mt{ font-size:.9rem; line-height:1.15; font-weight:700; color:inherit; }
+.oro .pp-regole .pp-scelte > .modo-chip :is(.ms, .md){ display:none; }
+.oro .pp-regole .pp-scelte > .modo-chip > div{ min-width:0; }
+.oro .pp-regole .pp-scelte > .modo-chip.attiva{ color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.75);
+  box-shadow:inset 0 0 0 1px rgba(255,79,134,.45), 0 6px 16px -8px rgba(224,34,90,.55); }
+.oro .pp-regole .pp-due > .modo-chip.attiva{ background:linear-gradient(180deg, rgba(255,79,134,.30), rgba(224,34,90,.18)); }
+.oro .pp-regole .pp-col3{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.oro .pp-regole .pp-col2{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.oro .pp-regole .pp-col4{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; }
+.oro .pp-regole .pp-col4 > .modo-chip{ padding:7px 2px; }
+.oro .pp-regole .pp-col4.pp-senza-icona > .modo-chip .mi{ display:none; }
+.oro .pp-regole .pp-col4 > .modo-chip .mt{ font-size:.84rem; }
+.oro .pp-regole .pp-alti > .modo-chip{ flex-direction:column; gap:3px; padding:7px 4px; }
+.oro .pp-regole .pp-alti > .modo-chip .mt{ font-size:.82rem; }
+.oro .pp-regole .pp-col2 > .modo-chip{ justify-content:flex-start; text-align:left; }
+.oro .pp-spiega{ margin:6px 4px 0; font-size:.8rem; line-height:1.3; color:var(--o-tenue); }
+/* le categorie: gettoni piccoli, 3 per riga, tutte in vista */
+.oro .pp-regole .pp-cat{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px; }
+.oro .pp-regole .pp-cat > .cat-chip{ flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px;
+  border-radius:12px; font-size:.72rem; font-weight:700; line-height:1.12; text-align:center; overflow-wrap:anywhere;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }
+.oro .pp-regole .pp-cat > .cat-chip .ci{ font-size:1.18rem; line-height:1.05; }
+.oro .pp-regole .pp-cat > .cat-chip .spunta{ display:none; }
+.oro .pp-regole .pp-cat > .cat-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); box-shadow:inset 0 0 0 1px rgba(255,79,134,.3); }
+.oro .pp-regole .pp-cat.pp-radio > .cat-chip{ opacity:1; }
+.oro .pp-regole .pp-cat.pp-due{ grid-template-columns:1fr 1fr; padding:4px; border-radius:14px; background:rgba(5,7,18,.45); box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); gap:4px; }
+.oro .pp-regole .pp-cat.pp-due > .cat-chip:not(.attiva){ background:transparent; border-color:transparent; }
+/* tante categorie (da 10): gettoni bassi, il disegno accanto al nome */
+.oro .pp-regole .pp-cat.pp-fitto{ gap:4px; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip){ flex-direction:row; justify-content:flex-start; align-items:center; gap:4px; min-height:35px; padding:3px 4px 3px 5px;
+  text-align:left; font-size:.7rem; line-height:1.06; overflow-wrap:normal; word-break:normal; hyphens:auto; -webkit-hyphens:auto; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) :is(.ci, .mi){ flex:none; font-size:.95rem; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) > span:not(.ci):not(.spunta){ min-width:0; overflow-wrap:normal; }
+.oro .pp-regole .pp-cat.pp-fitto > :is(.cat-chip, .modo-chip) > span:not(.ci):not(.spunta) ~ span:not(.spunta){ flex:none; margin-left:auto; padding-left:2px; font-size:.6rem; opacity:.8; }   /* (un numero accanto al nome, es. le domande del Muro) */
+.oro .pp-regole .pp-cat.pp-fitto > .pp-stretto{ font-size:.62rem; letter-spacing:-.01em; }
+.oro .pp-regole .pp-cat.pp-fitto > .pp-senza-ci > .ci{ display:none; }
+.oro .pp-regole .pp-cat.pp-fitto > .pp-spezza > span:not(.ci):not(.spunta){ overflow-wrap:anywhere; }
+.oro .pp-regole .pp-cat.pp-fitto > .modo-chip .mt{ font-size:.7rem; }
+/* le categorie vostre con la ✕ (Nomi, Cose e Città): due per riga, piccole come le altre */
+.oro .pp-regole .cat-griglia:not(.pp-cat){ display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) > div{ gap:4px !important; min-width:0; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip{ flex:1 1 auto; min-width:0; min-height:38px; margin:0; padding:4px 8px; gap:5px; border-radius:12px; border-width:1px;
+  font-size:.74rem; line-height:1.12; text-align:left; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border-color:rgba(255,255,255,.07); opacity:.62; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip .ci{ font-size:.95rem; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .cat-chip .spunta{ display:none; }
+.oro .pp-regole .cat-griglia:not(.pp-cat) .togli{ width:32px; height:auto; min-height:38px; font-size:1.05rem; border-radius:12px; }
+/* un titolino col solo «− 5 +»: su una riga */
+.oro .pp-regole .pp-riq.pp-in-riga{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:6px; padding-bottom:6px; }
+.oro .pp-regole .pp-riq.pp-in-riga > .etichetta{ margin:0; flex:1 1 auto; min-width:0; }
+.oro .pp-regole .pp-riq.pp-in-riga > .stepper{ flex:none; margin:0; padding:4px 6px; gap:10px; }
+.oro .pp-regole .pp-riq.pp-in-riga > .stepper button{ width:38px; height:38px; font-size:1.25rem; }
+.oro .pp-regole .pp-riq.pp-in-riga > [hidden]{ display:none; }
+/* un gruppo che si apre toccando il titolo (<details>) */
+.oro .pp-regole .pp-dett > details{ margin:0 !important; }
+.oro .pp-regole .pp-dett > details > summary.etichetta{ list-style:none; display:flex; align-items:center; gap:6px; margin:0; cursor:pointer; }
+.oro .pp-regole .pp-dett > details > summary.etichetta::-webkit-details-marker{ display:none; }
+.oro .pp-regole .pp-dett > details > summary.etichetta::after{ content:"⌄"; margin-left:auto; font-size:1rem; line-height:1; letter-spacing:0; color:var(--o-tenue); transition:transform .2s; }
+.oro .pp-regole .pp-dett > details[open] > summary.etichetta{ margin-bottom:7px; }
+.oro .pp-regole .pp-dett > details[open] > summary.etichetta::after{ transform:rotate(180deg); }
+.oro .pp-regole .pp-dett > details > .btn{ margin-top:7px; }
+/* il tasto pieno per aggiungere le parole vostre: dentro le regole è leggero (il tasto pieno è uno solo, «Comincia») */
+.oro .pp-regole .btn-primario.btn-piccolo{ background:transparent; color:var(--o-oro-testo); box-shadow:inset 0 0 0 1px rgba(255,79,134,.55); }
+.oro .pp-sottotit{ margin:9px 2px 5px; font-size:.7rem; font-weight:700; color:var(--o-tenue); }
+.oro .pp-tutte{ position:absolute; top:6px; right:8px; z-index:1; font:inherit; font-size:.74rem; font-weight:800; line-height:1; padding:6px 11px; border-radius:99px; cursor:pointer;
+  color:var(--o-oro-testo); background:transparent; border:1px solid rgba(255,79,134,.55); }
+.oro .pp-tutte.si{ color:var(--o-testo); background:rgba(255,79,134,.2); border-color:rgba(255,79,134,.8); }
+/* gli altri pezzi dei giochi dentro i riquadri: solo un po' di respiro */
+.oro .pp-regole .pp-riq > :is(.stepper, input[type=range], .tl-vinci){ margin-top:2px; }
+/* 👥 chi gioca (stesso telefono): fermo in alto */
+.oro .pp-gente{ flex:0 0 auto; margin-bottom:10px; }
+.oro .pp-gente > .etichetta{ display:flex; align-items:baseline; gap:4px; }
+.oro .pp-gente .pp-quanti{ color:var(--o-testo); }
+.oro .pp-gente .pp-lim{ margin-left:auto; letter-spacing:.04em; text-transform:none; font-size:.74rem; font-weight:600; color:var(--o-tenue); }
+.oro .pp-gente .pp-lim.poco{ color:var(--o-oro-testo); font-weight:800; }
+.pp-gente-riga{ display:flex; align-items:flex-start; gap:4px; }
+.pp-fila{ flex:0 1 auto; min-width:0; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; }
+.pp-fila::-webkit-scrollbar{ display:none; }
+.oro .pp-g, .oro .pp-piu{ flex:0 0 auto; width:56px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:2px 0 0; background:none; border:0; font:inherit; color:var(--o-testo); cursor:pointer; }
+.pp-disco{ width:44px; height:44px; display:block; }
+.pp-disco > svg{ width:100%; height:100%; display:block; }
+.oro .pp-g .pp-n{ max-width:56px; font-size:.7rem; font-weight:700; line-height:1.1; text-align:center; overflow-wrap:anywhere; color:var(--o-testo); }
+.oro .pp-piu{ height:44px; width:44px; margin:2px 4px 0 2px; border-radius:50%; font-size:1.7rem; font-weight:300; line-height:1; justify-content:center; padding:0 0 3px;
+  color:var(--o-oro-testo); border:1.5px dashed rgba(255,79,134,.7); background:rgba(255,79,134,.08); }
+.oro .pp-gente.pochi .pp-piu{ background:rgba(255,79,134,.2); border-style:solid; }
+/* il foglio del «+» */
+.pp-velo{ position:fixed; inset:0; z-index:9998; background:rgba(5,6,14,.68); display:flex; align-items:flex-end; justify-content:center; animation:entra .18s ease; }
+.oro .pp-foglio{ width:100%; max-width:520px; display:flex; flex-direction:column; gap:12px; background:var(--o-carta-piena); border-radius:22px 22px 0 0;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -12px 40px rgba(0,0,0,.55); border-top:1px solid rgba(255,255,255,.1); }
+.oro .pp-foglio-testa{ display:flex; align-items:center; justify-content:space-between; font-size:1.1rem; color:var(--o-testo); }
+.oro .pp-x{ width:38px; height:38px; border-radius:50%; border:1px solid var(--o-filo); background:transparent; color:var(--o-testo); font-size:1rem; cursor:pointer; }
+.oro .pp-foglio input[type=text]{ width:100%; box-sizing:border-box; font:inherit; font-size:1.1rem; padding:12px 14px; border-radius:14px; color:var(--o-testo);
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); }
+.pp-emo{ display:grid; grid-template-columns:repeat(8, 1fr); gap:4px; }
+.oro .pp-emo-b{ background:none; border:0; padding:2px; border-radius:50%; cursor:pointer; display:flex; justify-content:center; opacity:.55; }
+.oro .pp-emo-b.si{ opacity:1; box-shadow:0 0 0 2px var(--o-oro); }
+.pp-emo-b .pp-disco{ width:34px; height:34px; }
+.oro .pp-volo{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.oro .pp-volo small{ color:var(--o-tenue); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-right:2px; }
+.oro .pp-volo-b{ font:inherit; font-size:.85rem; font-weight:700; padding:6px 12px; border-radius:99px; color:var(--o-testo); background:rgba(255,255,255,.05); border:1px solid var(--o-filo); cursor:pointer; }
+.pp-foglio-tasti{ display:flex; gap:8px; }
+.pp-foglio-tasti .btn{ margin:0; }
+.pp-foglio-tasti .btn-primario{ flex:1 1 auto; }
+.oro .pp-togli{ color:var(--o-rosso-testo); }
+/* 🪟 la finestra delle regole della saletta: a tutto schermo */
+.sl-velo.pp-velo-pieno{ align-items:stretch; background:var(--o-fondo); }
+.pp-velo-pieno > .schermata.pp-finestra{ width:100%; max-width:560px; margin:0 auto; height:var(--alt, 100dvh); max-height:var(--alt, 100dvh); min-height:0; background:var(--o-fondo); }
+/* (la finestra ha anche la classe del foglio di prima, sl-foglio: qui niente del foglio dal basso) */
+.sl-velo.pp-velo-pieno > .schermata.pp-finestra.sl-foglio{ max-width:560px; max-height:var(--alt, 100dvh); gap:0; border-radius:0; box-shadow:none; background:var(--o-fondo);
+  padding:calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.pp-finestra .sl-foglio-corpo{ overflow:visible; max-height:none; padding:0; }
+.oro .pp-finestra .sl-viva-opz.pp-riq{ margin-top:0; }
+/* nella saletta: il codice sta nella testata, il riquadro del codice di prima non serve (Invita prende la riga) */
+.pp.saletta-schermo .sl-cod{ display:none; }
+.pp.saletta-schermo .sl-invito{ grid-template-columns:1fr; }
+.pp.saletta-schermo .sl-link{ width:100%; }
+/* ⚙️ «Altre regole»: chiuse, da chiuse dicono quante sono cambiate */
+.oro .pp-regole .pp-riq.pp-altre{ padding:0; }
+.oro .pp-altre-t{ width:100%; display:flex; align-items:center; gap:5px; min-height:48px; padding:10px 12px; margin:0; background:none; border:0; border-radius:16px;
+  font:inherit; color:var(--o-testo); cursor:pointer; text-align:left; }
+.oro .pp-altre-tt{ font-weight:800; font-size:.94rem; }
+.oro .pp-altre-n{ font-size:.84rem; font-weight:700; color:var(--o-tenue); }
+.oro .pp-altre.cambiate .pp-altre-n{ color:var(--o-oro-testo); }
+.oro .pp-chev{ margin-left:auto; font-size:1.05rem; line-height:1; color:var(--o-tenue); transition:transform .2s ease; }
+.pp-altre.aperta .pp-chev{ transform:rotate(180deg); }
+.pp-altre:not(.aperta) > .pp-altre-c{ display:none; }
+.oro .pp-altre-c{ padding:0 10px 3px; }
+.oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:8px 0 7px; margin:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:6px; right:0; }
+/* i gruppi di scelte che si accendono una per una (data-pp="multi", es. i round speciali della Ruota): come le categorie */
+.oro .pp-regole .pp-cat > .modo-chip{ width:auto; flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px; border-radius:12px;
+  text-align:center; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }
+.oro .pp-regole .pp-cat > .modo-chip .mt{ font-size:.76rem; font-weight:700; line-height:1.12; color:inherit; }
+.oro .pp-regole .pp-cat > .modo-chip .mi{ font-size:1.18rem; line-height:1.05; }
+.oro .pp-regole .pp-cat > .modo-chip :is(.ms, .md){ display:none; }
+.oro .pp-regole .pp-cat > .modo-chip.attiva{ opacity:1; color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.7); box-shadow:inset 0 0 0 1px rgba(255,79,134,.3); }
+
+/* 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» a fine partita, sopra i tasti (contro il Bot e sullo stesso telefono): js/cuore/consigliati.js */
+.prova-anche{ margin:0 0 8px; width:100%; }
+.prova-anche .pa-tit{ margin:0 0 5px; font-size:.8rem; font-weight:700; color:var(--o-tenue); text-align:center; }
+.prova-anche .pa-fila{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+.prova-anche .pa-gioco{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; min-width:0; border-radius:12px; overflow:hidden;
+  background:var(--o-carta); border:1px solid var(--o-filo); -webkit-tap-highlight-color:transparent; }
+.prova-anche .pa-gioco:active{ transform:scale(.97); }
+.prova-anche .pa-foto{ position:relative; display:flex; align-items:center; justify-content:center; height:50px; background:var(--o-fondo-2); overflow:hidden; }
+.prova-anche .pa-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.prova-anche .pa-emoji{ font-size:1.5rem; }
+.prova-anche .pa-nome{ padding:4px 5px 5px; font-size:.72rem; font-weight:700; line-height:1.15; color:var(--o-testo); text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-height:660px){ .prova-anche .pa-foto{ height:40px; } .prova-anche .pa-tit{ margin-bottom:3px; } }
+/* (7 dic 2026) nei giochi che disegnano da sé la fine (Tris, Air Hockey, Black Jack…): la riga sopra i loro tasti; se non ci sta, quella piccola (solo i nomi) */
+.prova-anche.pa-gioco-suo{ flex:0 0 auto; align-self:stretch; box-sizing:border-box; max-width:520px; margin-left:auto; margin-right:auto; }
+.prova-anche.pa-piccola .pa-foto{ display:none; }
+.prova-anche.pa-piccola .pa-tit{ margin-bottom:4px; font-size:.76rem; }
+.prova-anche.pa-piccola .pa-nome{ padding:8px 5px; }
+/* 🔎 (7 dic 2026) arrivati da una pagina di Google: «🎮 Tutti i giochi» in «Come giocate?» */
+.mg-tutti{ width:100%; margin-top:8px; }
+.oro.schermata.pg > .mg-tutti{ position:absolute; z-index:6; top:12px; right:max(10px, env(safe-area-inset-right)); width:auto; height:40px; min-height:0; margin:0; padding:0 14px;
+  border-radius:999px; background:rgba(10,12,24,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); color:#fff; font-weight:800; font-size:.92rem; }
+
+/* =========================================================
+   🖥️ REVEL HOUSE SUL COMPUTER (7 dic 2026, dal Cervello: «bella anche sul computer, senza rifare i giochi»)
+   Solo su schermi larghi in orizzontale con il mouse (niente dito): telefoni e tablet NON cambiano di un pixel.
+   - Nei giochi la colonna si allarga con l'altezza dello schermo, con le STESSE proporzioni di oggi sul portatile
+     (600x768 = 0,78): a 1366x768 resta 600, a 1920x1080 diventa circa 840. Niente zoom né ingrandimenti: il mouse
+     colpisce dove clicca. I giochi che avevano 600 scritto dentro leggono la colonna vera con SG.colonna() (core.js).
+   - La prima schermata e le schermate con le tessere (Sala, torneo, voto) sono larghe: 4-5 tessere per riga.
+   ========================================================= */
+@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){
+  :root{ --col:clamp(600px, calc(var(--alt, 100vh) * .78), 920px); --col-largo:min(calc(100vw - 64px), 1320px); }
+  #app{ max-width:var(--col); }
+  #app:has(> .schermata:is(.home, .scelta-giochi)){ max-width:var(--col-largo); }
+  .oro .menu-sotto{ max-width:var(--col); }
+  .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-due{ grid-template-columns:repeat(auto-fill, minmax(212px, 1fr)); gap:14px; }
+  .oro:is(.home, .scelta-giochi) .griglia-giochi.tess-righe{ grid-template-columns:repeat(auto-fill, minmax(380px, 1fr)); }
+  .saletta-schermo .sl-stanza{ max-height:calc((var(--col) - 32px) * 1.6); }
+  .pp-velo-pieno > .schermata.pp-finestra, .sl-velo.pp-velo-pieno > .schermata.pp-finestra.sl-foglio{ max-width:calc(var(--col) - 40px); }
+}
+
+/* 🔒 (7 dic 2026) IL PROMEMORIA DELLA PASSWORD, senza dare fastidio: il pallino sul «Profilo» del menu in basso (sopra la faccina),
+   il tasto in cima al profilo e, nella home, una riga sopra il menu con «Dopo» e «🔒 Mettila ora» (js/cuore/profilo.js, promemoriaPassword) */
+.oro .menu-sotto .ms-io .pallino-pw{ top:6px; left:calc(50% + 6px); background:#ffc247; }
+.st-tasto.st-password.in-cima{ margin-top:2px; margin-bottom:14px; }
+.pw-ricorda{ position:fixed; z-index:41; left:50%; width:calc(100% - 20px); max-width:580px; box-sizing:border-box; transform:translate(-50%, 16px); opacity:0; transition:transform .3s ease, opacity .3s ease;
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:10px 10px 10px 14px; border-radius:16px; background:var(--o-carta-piena, #151a2e);
+  box-shadow:inset 0 0 0 1px rgba(255,194,71,.5), 0 10px 28px rgba(0,0,0,.5); color:var(--o-testo, #f4f5fb); }
+.pw-ricorda.dentro{ transform:translate(-50%, 0); opacity:1; }
+.pw-r-testo{ flex:1 1 100%; font-size:.95rem; font-weight:700; line-height:1.3; }
+.pw-ricorda button{ min-height:40px; padding:0 14px; border:0; border-radius:12px; font:inherit; font-size:.92rem; font-weight:800; cursor:pointer; }
+.pw-r-dopo{ margin-left:auto; background:transparent; color:var(--o-tenue, #a6acc8); }
+.pw-r-si{ background:rgba(224,34,90,.16); color:#ff5c8a; box-shadow:inset 0 0 0 1px rgba(224,34,90,.5); }
+.pw-ricorda button:active{ transform:scale(.96); }

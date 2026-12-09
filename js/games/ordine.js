@@ -106,11 +106,26 @@
       localStorage.setItem(USCITE, JSON.stringify(u));
     } catch (e) {}
   }
-  function primaLeNuove(lista, u, quante) {   // prima quelle mai uscite (a caso), poi le altre
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite segna le 25 parole del tabellone che vede.
+  var VISTE_AMICI = 600, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var u = leggiUscite(); return Object.keys(u).sort(function (a, b) { return u[b] - u[a]; }).slice(0, VISTE_AMICI).map(impronta); }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaTabellone(tab) {
+    if (!Array.isArray(tab) || !tab.length) return;
+    var k = tab.map(function (c) { return c && c.w; }).join("|"); if (k === ULTIMA_VISTA) return; ULTIMA_VISTA = k;
+    var u = leggiUscite(), ora = Date.now(); tab.forEach(function (c) { if (c && typeof c.w === "string") u[norm(c.w)] = ora; }); salvaUscite(u);
+  }
+  function primaLeNuove(lista, u, quante) {   // prima quelle mai uscite (a caso: prima quelle che non ha visto nessuno, poi quelle viste solo dagli amici), poi le altre
     var nuove = [], viste = [];
     lista.forEach(function (w) { (u[norm(w)] ? viste : nuove).push(w); });
     if (nuove.length < quante) { viste.forEach(function (w) { delete u[norm(w)]; }); return mescola(lista); }
-    return mescola(nuove).concat(mescola(viste));
+    var mai = [], amici = [];
+    nuove.forEach(function (w) { (AMICI[impronta(norm(w))] ? amici : mai).push(w); });
+    return mescola(mai).concat(mescola(amici), mescola(viste));
   }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   function mescola(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
@@ -723,6 +738,7 @@
       if (!m || !m.t) return;
       var p = pById(id);
       if (m.t === "join") {
+        prendiViste(m);
         var nuovo = { id: id, nome: String(m.nome || "Amico").slice(0, 16), omino: avatarValido(m.omino) };
         if (m.parole) nuovo.parole = leggiGruppo(m.parole).slice(0, MAX_AMICO);   // 📝 le parole che porta dal suo profilo (le vede solo l'host)
         var gia = (H.prossimi || []).some(function (x) { return x.id === id; });
@@ -1452,7 +1468,7 @@
           S.myId = id; cb.myId = id;
           // 📝 porto le mie parole (quelle del mio profilo, al massimo 30): l'host le mescola a quelle del gruppo
           var mie = []; try { mie = leggiGruppo(window.SG && SG.listaProfilo ? SG.listaProfilo("ordine") : []).slice(0, MAX_AMICO); } catch (e) {}
-          S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), parole: mie.length ? mie : undefined });
+          S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), parole: mie.length ? mie : undefined, viste: vistePerJoin() });
         },
         onMsg: function (m) {
           if (!m || !m.t) return;
@@ -1460,6 +1476,7 @@
           if (m.t === "vm") {
             var faseDi = S.vm ? S.vm.fase : null;
             S.vm = m.vm;
+            if (m.vm && m.vm.fase === "gioco") segnaTabellone(m.vm.tab);
             if (m.vm.fase === "fine" && !t.guarda) salvaProgressiOrdine(m.vm.codice + "|" + m.vm.bid, S.myId, m.vm.progressiFine, m.vm.players, t.guarda);
             // com'è finita, anche da chi gioca senza tenere la stanza (una volta, solo se la fine l'ha vista arrivare: non
             // rientrando a partita finita). Nella Sala, se l'host è sparito e la partita l'ha finita un amico (host di riserva),
@@ -2167,7 +2184,7 @@
     ui.misureScritte = chiave;
     if (!misuratore) misuratore = document.createElement("canvas").getContext("2d");
     misuratore.font = font;
-    var spazio = L - 3, max = Math.max(11, Math.min(17, H * 0.27)), alto = H - 9;
+    var spazio = L - 3, max = Math.max(11, Math.min(pcLargo() ? 30 : 17, H * 0.27)), alto = H - 9;
     // (7 nov 2026, il proprietario: le parole tutte della STESSA grandezza, per chi indovina e per il capo: la misura è quella
     // in cui ci sta la parola più lunga del tabellone. Prima ogni parola aveva la sua e il tabellone sembrava disordinato)
     var misure = ui.carte.map(function (C) {
@@ -3198,6 +3215,10 @@
     t.mostra(s);
   }
   var cssFatto = false;
+  // 🖥️ (8 dic 2026, «💻 Tutti i giochi belli sul computer») sul computer il tabellone largo come lo schermo: carte di traverso come quelle
+  // vere e le parole più grandi (adattaScritte arriva a 30 px). Sul telefono niente. false = la colonna di prima
+  var PC_LARGO = true;
+  function pcLargo() { return (PC_LARGO || window.__pcLargo === true) && !!(window.SG && SG.computer && SG.computer()); }
   function stile() {
     if (cssFatto) return; cssFatto = true;
     var st = document.createElement("style");
@@ -3616,7 +3637,9 @@
       ".or-studio .or-riv-premio{background:rgba(255,194,71,.12);color:var(--on-testo);box-shadow:inset 0 0 0 1px rgba(255,194,71,.45)}",
       ".or-studio .or-tit{background:rgba(255,255,255,.06);box-shadow:inset 4px 0 var(--c,#888),inset 0 0 0 1px var(--on-filo)}",
       ".or-studio .or-tit.mio{background:var(--o-carta-viva,rgba(224,34,90,.16));box-shadow:inset 4px 0 var(--c,#888),0 0 0 2px var(--n-monete,#ffc247)}",
-      ".or-studio .or-tit-nome,.or-studio .or-tit-tx small{color:var(--on-sec)}"
+      ".or-studio .or-tit-nome,.or-studio .or-tit-tx small{color:var(--on-sec)}",
+      // 🖥️ sul computer il tabellone largo (vedi PC_LARGO)
+      (PC_LARGO || window.__pcLargo === true) ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.g-ordine .or-tab){max-width:var(--col-largo,1320px)}}" : ""
     ].join("");
     document.head.appendChild(st);
   }

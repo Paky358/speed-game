@@ -1,11 +1,13 @@
 /* =========================================================
    PEZZO DEL CUORE — 😀 LA SCELTA DEL GETTONE (13 nov 2026)
-   Al posto degli avatar ognuno sceglie (per forza, mai a caso) la sua emoji 3D e 2 colori del contorno in ordine:
-   in una stanza, se due hanno lo stesso 1° colore, lo tiene chi è entrato prima e l'altro prende il suo 2°, se no il primo libero
-   (lo decide chi tiene la Sala o la partita: vedi js/cuore/rete.js e SGGettone.assegna).
+   Al posto degli avatar ognuno ha la sua emoji 3D e UN colore del contorno (dal 7 dic 2026, ingresso facile: prima erano 2 in ordine).
+   La prima volta li dà l'ingresso a caso (js/cuore/profilo.js), qui si cambiano. In una stanza, se il colore è già di chi è entrato
+   prima, si prende il primo libero, e nella saletta lo si cambia toccando un pallino libero (js/cuore/rete.js, SGGettone.assegna).
+   Nel profilo il colore si salva con quello «di riserva» dei 12 di prima (SGGettone.conRiserva): l'app vecchia lo capisce.
    Le emoji sono quasi tutte quelle di Fluent Emoji 3D (circa 1.500): l'elenco con le parole italiane per cercarle
    (data/emoji-tutte.js, pezzo «emoji») si scarica SOLO quando si apre la scelta; le immagini solo quando si vedono nella griglia.
-   schermataGettone(dopo, indietro, o): o.benvenuto (primo ingresso: niente «indietro»), o.bozza (i Bot: { gettone, nome })
+   schermataGettone(dopo, indietro, o): o.benvenuto (primo ingresso: niente «indietro»), o.bozza (i Bot: { gettone, nome }),
+   o.ingresso (dall'ingresso, con la bozza: si torna lì con la scelta, qui non si salva niente)
    Pezzo del cuore (js/core.js): prende gli aiuti dal cuore all'inizio («dal cuore»)
    e in fondo gli lascia quello che usano gli altri («al cuore»). Vedi AGENTS.md.
    ========================================================= */
@@ -26,7 +28,15 @@
     var G = window.SGGettone; if (!G) return null;
     try { var p = window.SGNube && SGNube.profilo && SGNube.profilo(); if (p && G.eGettone(p.gettone)) return G.norm(p.gettone); } catch (e) {}
     var l = (leggiL(K_GETTONE, null) || {})[chiaveNome()];
-    return G.eGettone(l) && (l.c || []).length ? G.norm(l) : null;
+    if (G.eGettone(l) && (l.c || []).length) return G.norm(l);
+    // 🔑 (4 dic 2026) senza rete e col profilo ricordato: l'emoji scelta su un ALTRO telefono non sta in sg-gettone, ma il telefono la
+    // ricorda insieme al profilo (sg-ultimo-profilo, .omino = il gettone). Prima qui si richiedeva «Scegli la tua emoji» a chi l'aveva
+    // già scelta (la regola fissa «L'accesso non si perde»: chi ha il profilo entra). Chi non l'ha mai scelta ha .omino vuoto: sceglie.
+    try {
+      var r = cuore.profiloRicordato && cuore.profiloRicordato();
+      if (r && G.eGettone(r.omino) && (r.omino.c || []).length && String(r.nome || "").trim().toLowerCase() === chiaveNome()) return G.norm(r.omino);
+    } catch (e) {}
+    return null;
   }
   function haScelto() { var g = mioGettone(); return !!(g && g.c && g.c.length >= 1); }
   function salvaMio(g) {
@@ -97,23 +107,24 @@
     var G = window.SGGettone; if (!G) return dopo();
     var bozzaBot = o.bozza || null;
     var parti = bozzaBot ? G.daQualsiasi(bozzaBot.gettone, bozzaBot.nome) : mioGettone();
-    var scelta = { e: parti && !parti.r ? parti.e : null, c: parti && !parti.r ? (parti.c || []).slice(0, 2) : [] };
-    var s = schermata({ icona: "⚡", titolo: bozzaBot ? "Emoji di " + bozzaBot.nome : o.benvenuto ? "Scegli la tua emoji" : "La tua emoji",
-      sotto: bozzaBot ? "La vedono tutti, in tutti i giochi" : "Al posto dell'avatar: la vedono gli amici in tutti i giochi",
+    var scelta = { e: parti && !parti.r ? parti.e : null, c: parti && !parti.r ? (parti.c || []).slice(0, 1) : [] };
+    var s = schermata({ icona: "⚡", titolo: bozzaBot && !o.ingresso ? "Emoji di " + bozzaBot.nome : o.benvenuto || o.ingresso ? "Scegli la tua emoji" : "La tua emoji",
+      sotto: bozzaBot && !o.ingresso ? "La vedono tutti, in tutti i giochi" : "Al posto dell'avatar: la vedono gli amici in tutti i giochi",
       indietro: o.benvenuto ? null : indietro });
     s.classList.add("gt-scelta");
     var anteprima = el("div", { class: "gt-anteprima", "aria-hidden": "true" });
     var aiuto = el("div", { class: "gt-aiuto" });
-    var colori = el("div", { class: "gt-colori", role: "group", "aria-label": "I tuoi colori, in ordine" });
-    var bColori = G.COLORI.map(function (x) {
-      var b = el("button", { class: "gt-col", type: "button", style: "--c:" + x.c, "aria-label": x.n, onclick: function () { toccaColore(x.k); } }, [ el("b", { class: "gt-n" }) ]);
+    var colori = el("div", { class: "gt-colori uno", role: "group", "aria-label": "Il tuo colore" });
+    var KS = G.VISTA || G.COLORI.map(function (x) { return x.k; });   // (i 20 colori in fila come l'arcobaleno)
+    var bColori = KS.map(function (k) {
+      var b = el("button", { class: "gt-col", type: "button", style: "--c:" + G.coloreDi(k), "aria-label": G.nomeColore(k), onclick: function () { toccaColore(k); } });
       colori.appendChild(b); return b;
     });
     var cerca = el("input", { class: "link-campo gt-cerca", type: "search", placeholder: "Cerca: razzo, leone, spada…", autocomplete: "off", autocorrect: "off",
       autocapitalize: "none", spellcheck: "false", enterkeyhint: "search", "aria-label": "Cerca un'emoji", disabled: "disabled" });
     var bVia = el("button", { class: "gt-cerca-via", type: "button", "aria-label": "Cancella la ricerca", text: "✕", hidden: "hidden", onclick: function () { cerca.value = ""; aggCerca(); try { cerca.focus(); } catch (e) {} } });
     var testa = el("div", { class: "gt-testa" }, [
-      el("div", { class: "gt-testa-sopra" }, [ anteprima, el("div", { class: "gt-testa-dx" }, [ aiuto, colori ]) ]),
+      el("div", { class: "gt-testa-sopra uno" }, [ anteprima, el("div", { class: "gt-testa-dx" }, [ aiuto ]), colori ]),   // (i 20 colori su una riga loro, larga tutto lo schermo)
       el("div", { class: "gt-cerca-riga" }, [ el("span", { class: "gt-lente", "aria-hidden": "true", text: "🔍" }), cerca, bVia ]) ]);
     s._contenuto.appendChild(testa);
     var risultati = el("div", { class: "gt-risultati", hidden: "hidden" });
@@ -192,10 +203,7 @@
     }
 
     function toccaColore(k) {
-      var i = scelta.c.indexOf(k);
-      if (i >= 0) scelta.c.splice(i, 1);   // toccato di nuovo: si toglie (quelli dopo salgono di un posto)
-      else if (scelta.c.length < 2) scelta.c.push(k);
-      else { scelta.c[1] = k; }   // già 2: cambia il 2°
+      scelta.c = [k];   // (un colore solo: il tocco lo cambia)
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
       aggiorna();
     }
@@ -203,16 +211,13 @@
     function aggiorna() {
       var g = { g: 1, e: scelta.e || "❔", c: scelta.c.length ? scelta.c.slice() : ["bianco"] }, sig = JSON.stringify(g);
       if (sig !== ultimo) { ultimo = sig; anteprima.innerHTML = scelta.e ? G.svg(g, { quadrato: true }) : "<div class='gt-vuoto' style='--c:" + G.coloreDi(scelta.c[0] || "bianco") + "'>?</div>"; }
-      G.COLORI.forEach(function (x, n) {
-        var i = scelta.c.indexOf(x.k), b = bColori[n];
-        b.classList.toggle("on", i >= 0); b.firstChild.textContent = i >= 0 ? String(i + 1) : "";
-      });
-      aiuto.textContent = !scelta.e ? "Tocca la tua emoji qui sotto (o cercala)" : scelta.c.length < 2 ? "Ora tocca 2 colori, in ordine: " + ["il 1°", "il 2°"][scelta.c.length] : "Fatto! Se un amico ha il tuo 1° colore, prendi il 2°";
-      bFatto.disabled = !(scelta.e && scelta.c.length === 2);
+      KS.forEach(function (k, n) { var b = bColori[n], on = scelta.c[0] === k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      aiuto.textContent = !scelta.e ? "Tocca la tua emoji qui sotto (o cercala)" : !scelta.c.length ? "Ora tocca il tuo colore" : "Se un amico ha già il tuo colore, nella saletta ne tocchi un altro";
+      bFatto.disabled = !(scelta.e && scelta.c.length);
     }
     function fatto() {
-      if (!(scelta.e && scelta.c.length === 2)) return;
-      var g = { g: 1, e: scelta.e, c: scelta.c.slice() };
+      if (!(scelta.e && scelta.c.length)) return;
+      var g = { g: 1, e: scelta.e, c: G.conRiserva ? G.conRiserva(scelta.c[0]) : scelta.c.slice(0, 1) };   // (col colore di riserva dei 12 di prima: per l'app vecchia)
       if (bozzaBot) { bozzaBot.gettone = G.norm(g); return dopo(); }
       salvaMio(g);
       try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
@@ -234,6 +239,6 @@
   } catch (e) {}
 
   // ---- al cuore ----
-  cuore.schermataGettone = schermataGettone; cuore.mioGettone = mioGettone; cuore.haGettone = haScelto;
+  cuore.schermataGettone = schermataGettone; cuore.mioGettone = mioGettone; cuore.haGettone = haScelto; cuore.salvaMioGettone = salvaMio;
   cuore.cercaEmoji = function (q) { var E = window.SG_EMOJI_TUTTE; return E ? cercaIn(indice(E), q) : []; };   // (per le prove)
 })();

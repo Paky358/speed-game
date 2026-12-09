@@ -1,28 +1,70 @@
 ---
 name: nuovo-gioco
-description: Usala quando devi creare un nuovo gioco in SPeeD GAME (o portare un gioco all'online). Elenca i file da toccare, il contratto SG.registra, le regole della saletta e dell'online e i controlli finali.
+description: Usala quando devi creare un nuovo gioco in SPeeD GAME (o portare un gioco all'online). Si parte col kit crea-gioco.js (crea il gioco vuoto, le righe, le prove e il LEGGIMI in un colpo); in cima la carta di una pagina coi punti da non dimenticare, sotto i dettagli.
 ---
 
-# Creare un nuovo gioco
+# 🧰 LA CARTA DEL GIOCO NUOVO (leggi questa; il resto della pagina solo quando ti serve)
+1. **Parti dal kit**, dalla cartella del progetto:
+   `"C:\Program Files\nodejs\node.exe" .agents/skills/nuovo-gioco/crea-gioco.js <id> "<Nome>" --giocatori 2-10 --categoria festa --modi online,locale --icona 🎲 --descrizione "…" --frase "…" --durata "10 min"`
+   In un colpo: `js/games/<id>.js` (lo scheletro: online e sullo stesso telefono, una schermata vuota con «🏁 Fine»), il pezzo e la frase in
+   `js/elenco-giochi.js` con le schede rifatte, `CAT_GIOCO`, `GIOCHI_ONLINE` e `GIOCHI_NASCOSTI` in `js/core.js` (**si nasce nascosti**: lo vede
+   solo IL PAPPONE), le prove di base (`.agents/skills/prova-nel-browser/<id>/prove.js`, già verdi), `docs/giochi/<id>.md` (il file delle
+   decisioni del gioco), `D:/SG-<id>-prove/LEGGIMI.md` (il lavoro, col testo per Gemini della copertina), e stampa cosa resta da fare.
+   Sbagliato nome o opzioni? `crea-gioco.js --togli <id>` (solo se non è ancora salvato).
+2. **Prima studia l'originale** e scrivilo nel LEGGIMI (regole, cosa piaceva, cosa criticavano): si prende il gioco originale e lo si migliora.
+   Le scelte che cambiano il gioco le decide il proprietario (proposte A, B, C con le foto) e si scrivono in `docs/giochi/<id>.md`, MAI in AGENTS.md.
+3. **Scrivi solo nelle parti «QUI»** di `js/games/<id>.js`. Il resto è il contratto dell'online, già provato: saletta (`t.lobby`), "join" con
+   gli id nella foto, chi guarda (`t.guarda`), chi arriva tardi (`ritardatari`), ripresa (`riprende`, `t.ricorda`, `t.ripresa`), host di
+   riserva (`riserva`), fine (`t.tastiFine`, `t.onRivincita`). **Non riscriverlo a modo tuo.** Esempio di gioco completo (giri, conto, segreti):
+   `modello-gioco-online.js`.
+4. **Chi tiene la partita è `IO = t.mioId`**, mai "host" scritto fisso. `t.ricorda(stato)` dopo ogni cambiamento: stato semplice, ore come
+   `Date.now() + ms`, niente timer né nodi. Nella foto (vm) sempre `fase`, gli id dei giocatori e i **secondi che mancano** (mai l'ora).
+5. **Segreti a un telefono solo**: `rete.inviaVeloce({ …, to: id })`, mai nella foto. Chi guarda non riceve segreti né tasti.
+6. **Nessuna attesa ferma**: ogni tocco che si aspetta ha un tempo (`t.contoAvanti`). Il «🏁 Fine» dello scheletro serve solo alle prove: via
+   quando c'è il gioco vero. Conferme con `t.conferma`, mai `window.confirm`.
+7. **Fine partita**: online `t.risultato([{ nome, pos }])` coi nomi (pari merito = stesso posto) e la classifica coi tasti di `t.tastiFine`
+   (mai disegnati a mano); sullo stesso telefono `t.fine(classifica)`.
+8. **Schermo**: a tutto schermo con `height: var(--alt)`, niente titolo né scorrimento per giocare; telefono piccolo 360x640 e grande 412x915.
+   **Niente lampeggio**: la schermata si costruisce una volta e si aggiornano solo i pezzi. Classi col prefisso `<id>-`; nelle animazioni solo
+   transform e opacity. Le immagini ferme (sfondi, copertina 800x447 in `carte/giochi/<id>.jpg`) le fa Gemini: tu prepari il testo.
+9. **Le parole**: italiano semplice per chi gioca, «avatar» (mai «omino»), nei tasti «Bot» (in partita i Bot fissi di `SG.bot.prendi`),
+   numeri col punto (1.000), mai nomi o testi di giochi di altri. Vibrazione solo quando si sceglie e nei momenti che contano.
+10. **Le schede**: dopo ogni cambio di nome, icona, descrizione, giocatori o modi rifalle:
+    `"C:\Program Files\nodejs\node.exe" .agents/skills/nuovo-gioco/elenco-giochi.js` (la prova `el1` dice NO se sono vecchie).
+11. **Le prove**: le tre di base `<id>-b1`, `<id>-b2`, `<id>-b3` restano verdi (aggiornale quando il gioco ha le sue mosse: `X.fine` e i «QUI»
+    del file) e aggiungi le tue nello stesso file. Prova solo quello che tocchi, una prova alla volta (`--veloce 3` per le lunghe, non per i tempi
+    misurati): skill `prova-nel-browser`.
+12. **Gioco a due** (`--giocatori 2`): niente riserva (lo fa il kit); per il torneo a eliminazione servono `GIOCHI_ELIMINAZIONE`, la partita per
+    chi guarda e quella col Bot trasmessa (vedi «Online» qui sotto).
+13. **Quando il proprietario lo approva**: via da `GIOCHI_NASCOSTI`, la novità in cima a `data/novita.js` (v +1, parole per chi gioca), la
+    pagina per Google (`.agents/skills/pagine-google`), i trofei se li chiede (skill `trofei`).
+14. **A ogni salvataggio**: messaggio di commit in italiano (cosa cambia per chi gioca) e la riga nel diario di `docs/cervello.md` nello stesso
+    commit; salva solo i tuoi file. Pubblicare = mettere su `master` (vedi `AGENTS.md`).
 
-## Parti SEMPRE dal modello
-Copia `.agents/skills/nuovo-gioco/modello-gioco-online.js` in `js/games/<id>.js` e cambia **solo le parti segnate con "QUI"**.
+---
+
+# I dettagli
+
+> 📒 Le decisioni su un gioco (regole, scelte del proprietario, prove nuove) si scrivono nel suo file `docs/giochi/<id>.md`, non in AGENTS.md: in AGENTS.md solo le regole che valgono per tutti (vedi la tabella in fondo ad AGENTS.md).
+
+## Parti SEMPRE dal kit (o dal modello)
+Il kit (`crea-gioco.js`, punto 1 della carta) copia in `js/games/<id>.js` lo **scheletro** (`scheletro-gioco.js`, fatto dal modello col gioco tolto e il modo sullo stesso telefono in più) e fa da solo i passi di «File da toccare» qui sotto (tranne la novità, che si scrive quando il gioco esce). A mano, senza il kit: copia `.agents/skills/nuovo-gioco/modello-gioco-online.js` in `js/games/<id>.js` e cambia **solo le parti segnate con "QUI"**.
 È un gioco vero e già provato ("Il più veloce"). Saletta, ingresso col profilo, segreti a un telefono solo, "⚙️ Regole", uscite con `t.conferma`, chi ricarica o riaccende il telefono, chi arriva tardi e guarda, chi non è stato scelto in "Chi gioca?" e guarda (`t.puoSedersi`), "Prossimo giro" che va avanti da solo (`t.contoAvanti`), "Riprova" se il primo collegamento non riesce, fine partita con faccine, medaglie a pari merito e i tasti di fine del core (`t.tastiFine`: Rivincita col 3-2-1, Cambia gioco, Ci sto), torneo e "Nuova partita" (`t.onRivincita`), **l'host che ricarica e ritrova la partita** (`riprende`, `t.ricorda`, `t.ripresa`) e **l'amico che la porta avanti se l'host sparisce** (`riserva`, `t.mioId`) sono già fatti giusti: **non riscriverli a modo tuo**.
 Se il gioco ha anche un modo sullo stesso telefono (o contro il Bot), aggiungilo accanto, sempre partendo dal modello.
 
 **Online = la Sala della serata.** "Online" da un gioco apre la Sala (un codice per tutta la serata; interruttore `SALA_SEMPRE` in js/cuore/sala.js). Il gioco non deve fare niente di speciale: apre la sua stanza come nel modello, e il core gli passa nel tavolo `t` chi gioca, i tasti di fine e la rivincita. Chi entra arriva da solo nella saletta del gioco, con lo stesso id che ha nella Sala.
 Il profilo è obbligatorio per tutti (nome e avatar): `t.nomeProfilo()` c'è sempre; la schermata del nome nel modello resta solo come riserva.
 
-Leggi anche `AGENTS.md` e `docs/COME-SI-AGGIUNGE-UN-GIOCO.md`. Copia lo stile di un gioco simile già fatto (carte: `js/games/scopa.js`; a turni con domande: `js/games/timeline.js`; online in tempo reale: `js/games/horto.js`; disegno: `js/games/scarabocchio.js`).
+Leggi anche `AGENTS.md`, `docs/online.md` e `docs/COME-SI-AGGIUNGE-UN-GIOCO.md`. Copia lo stile di un gioco simile già fatto (carte: `js/games/scopa.js`; a turni con domande: `js/games/timeline.js`; online in tempo reale: `js/games/horto.js`; disegno: `js/games/scarabocchio.js`).
 
 ## File da toccare (tutti)
+(Col kit `crea-gioco.js` i punti 1, 2 e 3 sono già fatti, coi dati del gioco aggiunti a mano dopo; il 4 si scrive quando il gioco esce dai nascosti.
+Il kit aggiunge anche la riga della pagina del gioco in `SG.presenta` di `js/elenco-giochi.js`: la frase corta e la durata, da scrivere bene.)
 1. `js/games/<id>.js` — il gioco, in una funzione che si chiama da sola: `(function () { "use strict"; ... SG.registra({...}); })();`
 2. `js/elenco-giochi.js` — 📦 dal 4 nov 2026 i giochi si scaricano quando servono (#31 parte 2): **NIENTE `<script>` in index.html**.
    Aggiungi una riga `pezzo("<id>", "data/<id>-…js js/games/<id>.js", "studio")` (i file nell'ordine, dati prima del gioco; il terzo
    pezzo, facoltativo, sono i pezzi che servono prima: `studio` se usa lo studio TV, `scopa` per le frasi di `SGChiacchiere`…), poi
-   rifai le schede: `"C:Program Files
-odejs
-ode.exe" .agents/skills/nuovo-gioco/elenco-giochi.js` (le scrive da sola, nello stesso
+   rifai le schede: `"C:\Program Files\nodejs\node.exe" .agents/skills/nuovo-gioco/elenco-giochi.js` (le scrive da sola, nello stesso
    ordine di prima; `--controlla` dice solo se vanno rifatte). Le schede vanno rifatte anche quando cambi nome, icona, descrizione,
    giocatori, `modi`, `postiOnline`, `ritardatari`, `riprende`/`riserva`, `tema`, `soloOnline`, `senzaSala`, `provaDaSolo`,
    `etichettaGiocatori`: la home e la Sala disegnano dalla scheda finché il gioco non è arrivato. La prova `el1`
@@ -66,7 +108,7 @@ Aiuti nuovi (14 ott 2026):
 - `t.contoAvanti(nodo, secondi, fn, chiave)`: su un tasto mette il numero che conta e a zero chiama `fn` (l'host); su una scritta mostra "Si va avanti tra N…" (gli altri, `fn = null`). Stessa `chiave` = il conto continua anche se il tasto viene ridisegnato. Toccato il tasto, il conto si ferma.
 - `t.faccine()`: la fila delle faccine della saletta, da mettere dove si aspetta o si guarda. `null` se la partita non è online.
 - `t.conferma(domanda, nota, testoSì, fn)` (o `t.conferma(domanda, fn)`): la finestra di conferma dell'app, al posto di `window.confirm`.
-- In `SG.registra`: `postiOnline` (quanti giocano online; 2 = giochi a due, gli altri guardano), `riassunto(imp)` (facoltativo), `riprende` e `riserva` (vedi sotto; `hostDiRiserva: true` è il vecchio host di riserva fatto in casa di Parola d'ordine: nei giochi nuovi mai), nei `modi` `diretto: true` (parte senza impostazioni) e `min` (minimo di giocatori di quel modo). `impostazioni` riceve anche `aiuti.giocatori` (i nomi).
+- In `SG.registra`: `postiOnline` (quanti giocano online; 2 = giochi a due, gli altri guardano), `riassunto(imp)` (facoltativo), `riprende` e `riserva` (vedi sotto; `hostDiRiserva: true` è il vecchio host di riserva fatto in casa di Parola d'ordine: nei giochi nuovi mai), nei `modi` `diretto: true` (parte senza impostazioni) e `min` (minimo di giocatori di quel modo). `impostazioni` riceve anche `aiuti.giocatori` (i nomi: sullo stesso telefono è una lista VIVA, cambia al suo posto quando si aggiunge qualcuno) e `aiuti.alCambioGiocatori(fn)`: se le regole guardano quanti siete, aggiornale lì, senza ridisegnare (le scelte già fatte devono restare). Le regole usano i mattoncini comuni (`.etichetta`, `.modo-griglia/.modo-chip`, `.cat-griglia/.cat-chip`): «🧩 Prepariamo la partita» (`docs/prepara.md`) li mette nei riquadri e decide cosa va in «Altre regole».
 Il contratto della Sala (15 ott 2026, nel modello sono già usati tutti):
 - `t.onRivincita = function () { … }`: l'host ci mette la sua "Nuova partita" (tutti di nuovo nella STESSA saletta, solo a partita finita). La usa il tasto "↻ Rivincita" del core: se ci sono tutti, la saletta riparte da sola col 3-2-1.
 - `t.tastiFine(piede, { host, nuova, esci })`: nella schermata finale online mette nel `piede` i tasti uguali per tutti (Sala: "↻ Rivincita · 👍 3" e "🎮 Cambia gioco" per l'host, "👍 Ci sto!" e "🏠 Torna in Sala" per gli altri; fuori dalla Sala "↻ Nuova partita (stessi amici)" e "🏠 Esci"). Torna `true` se li ha messi; `false` (sullo stesso telefono, col Bot, torneo a eliminazione, chi guarda la partita di altri) = metti i tasti di sempre. `nuova` = la tua "Nuova partita" (se manca, `t.onRivincita`), `esci` = la tua uscita.

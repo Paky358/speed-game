@@ -392,7 +392,7 @@
     // ---- L'Asta ----
     { gioco: "asta", livello: "bronzo",   icona: "🔨", nome: "Prima Asta",             desc: "Concludi la tua prima partita",                              stat: "partite",         meta: 1 },
     { gioco: "asta", livello: "bronzo",   icona: "🏆", nome: "Al Primo Posto",         desc: "Vinci una partita",                                           stat: "vinte",            meta: 1 },
-    { gioco: "asta", livello: "bronzo",   icona: "🎒", nome: "Kit in Costruzione",     desc: "Gioca una partita dei Temi classici",                         stat: "partiteTemi",      meta: 1 },
+    { gioco: "asta", livello: "bronzo",   icona: "🎒", nome: "Kit in Costruzione",     desc: "Gioca una partita all'Asta",                                    stat: "partiteTemi",      meta: 1 },
     { gioco: "asta", livello: "bronzo",   icona: "⚽", nome: "Rosa al Completo",       desc: "Gioca una partita di Mini Asta del Fanta",                  stat: "partiteFanta",     meta: 1 },
     { gioco: "asta", livello: "bronzo",   icona: "💰", nome: "La Prima Aggiudicazione",desc: "Vinci una carta con un'offerta",                               stat: "asteVinte",        meta: 1 },
     { gioco: "asta", livello: "bronzo",   icona: "⭐", nome: "Pioggia di Stelle",      desc: "Ricevi almeno 5 stelle in totale",                            stat: "stelleRicevute",   meta: 5 },
@@ -401,7 +401,7 @@
     { gioco: "asta", livello: "argento",  icona: "🛎️", nome: "Banco Battuto",          desc: "Aggiudicati 20 carte con le tue offerte",                     stat: "asteVinte",        meta: 20 },
     { gioco: "asta", livello: "argento",  icona: "🌐", nome: "Tavolo Online",          desc: "Concludi 5 partite online",                                   stat: "partiteOnline",    meta: 5 },
     { gioco: "asta", livello: "argento",  icona: "🪙", nome: "Portafoglio Leggero",    desc: "Spendi 100 crediti nelle aste",                               stat: "creditiSpesi",     meta: 100 },
-    { gioco: "asta", livello: "oro",      icona: "🎒", nome: "Maestro dei Temi",       desc: "Vinci 5 partite dei Temi classici",                          stat: "vinteTemi",        meta: 5 },
+    { gioco: "asta", livello: "oro",      icona: "🎒", nome: "Maestro dei Temi",       desc: "Vinci 5 partite all'Asta",                                     stat: "vinteTemi",        meta: 5 },
     { gioco: "asta", livello: "oro",      icona: "⚽", nome: "Re del Fantacalcio",     desc: "Vinci 5 partite di Mini Asta del Fanta",                   stat: "vinteFanta",       meta: 5 },
     { gioco: "asta", livello: "oro",      icona: "🤝", nome: "Compagnia Vincente",     desc: "Vinci 10 partite online",                                    stat: "vinteOnline",      meta: 10 },
     { gioco: "asta", livello: "oro",      icona: "📣", nome: "Rilancio dopo Rilancio", desc: "Aggiudicati 50 carte con le tue offerte",                    stat: "asteVinte",        meta: 50 },
@@ -545,6 +545,53 @@
     { gioco: "lunghezza", livello: "argento", icona: "📶", nome: "Stessa Frequenza",   desc: "Finisci 10 partite",                                  stat: "partite",         meta: 10 },
     { gioco: "lunghezza", livello: "oro",     icona: "🏆", nome: "Campioni d'Onda",    desc: "Vinci 15 partite",                                    stat: "vittorie",        meta: 15 },
     { gioco: "lunghezza", livello: "oro",     icona: "🔭", nome: "Occhio di Lince",    desc: "Fai centro 40 volte",                                 stat: "centri",          meta: 40 },
+    // 🎯 Indovina il Numero (id stima, 4 dic 2026: i quattro scelti dal Cervello col proprietario). Contano solo le partite finite
+    // con almeno 3 persone, mai per chi guarda; si salvano a fine partita (salvaTrofei in js/games/stima.js)
+    { gioco: "stima", livello: "bronzo",   icona: "🎯", nome: "Centro!",            desc: "Fai centro: la tua stima entro l'1% del numero vero",  stat: "centri",       meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "🎯", nome: "Mira Sicura",        desc: "Fai centro 5 volte",                                  stat: "centri",       meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "🎯", nome: "Cecchino",           desc: "Fai centro 15 volte",                                 stat: "centri",       meta: 15 },
+    { gioco: "stima", livello: "diamante", icona: "🎯", nome: "Occhio Bionico",     desc: "Fai centro 40 volte",                                 stat: "centri",       meta: 40 },
+    { gioco: "stima", livello: "bronzo",   icona: "🪙", nome: "Scommettitore",      desc: "Punta 5 fiche sulla stima più vicina",                stat: "ficheGiuste",  meta: 5 },
+    { gioco: "stima", livello: "argento",  icona: "🪙", nome: "Puntata Furba",      desc: "Punta 25 fiche sulla stima più vicina",               stat: "ficheGiuste",  meta: 25 },
+    { gioco: "stima", livello: "oro",      icona: "🪙", nome: "Banco Battuto",      desc: "Punta 100 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 100 },
+    { gioco: "stima", livello: "diamante", icona: "🪙", nome: "Re delle Fiche",     desc: "Punta 300 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 300 },
+    { gioco: "stima", livello: "bronzo",   icona: "🦅", nome: "Occhio di Falco",    desc: "Vinci la tua prima partita",                          stat: "vittorie",     meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "🦅", nome: "Stimatore",          desc: "Vinci 5 partite",                                     stat: "vittorie",     meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "🦅", nome: "Calcolatrice Umana", desc: "Vinci 20 partite",                                    stat: "vittorie",     meta: 20 },
+    { gioco: "stima", livello: "diamante", icona: "🦅", nome: "Oracolo dei Numeri", desc: "Vinci 50 partite",                                    stat: "vittorie",     meta: 50 },
+    { gioco: "stima", livello: "bronzo",   icona: "👥", nome: "Ci Conosco Bene",    desc: "Vai più vicino di tutti alla media in una domanda su di voi", stat: "primiGruppo", meta: 1 },
+    { gioco: "stima", livello: "argento",  icona: "👥", nome: "Lettore di Menti",   desc: "Vai più vicino di tutti alla media 5 volte",           stat: "primiGruppo",  meta: 5 },
+    { gioco: "stima", livello: "oro",      icona: "👥", nome: "Anima del Gruppo",   desc: "Vai più vicino di tutti alla media 20 volte",          stat: "primiGruppo",  meta: 20 },
+    { gioco: "stima", livello: "diamante", icona: "👥", nome: "So Tutto di Voi",    desc: "Vai più vicino di tutti alla media 50 volte",          stat: "primiGruppo",  meta: 50 },
+    // 💡 Il Quiz (id quiz, 5 dic 2026: per adesso quelli della proposta, D:/SG-quiz-prove/trofei-proposta.md; il proprietario: «poi li
+    // facciamo bene, per il momento metti quelli che hai pensato»). Contano solo le partite online finite (mai la prova da solo, mai chi
+    // guarda); le vittorie solo con almeno 3 persone. I numeri li conta chi tiene la partita e ognuno salva i suoi SOLO sulla classifica
+    // (salvaTrofei in js/games/quiz.js): niente spoiler. «a500» = giusta mentre la domanda vale ancora tutti i suoi punti (400, 500 o 600: i primi 3, 4 o 5 s, con la Fretta 2 s), prima che il
+    // numero d’oro cominci a scendere (6 dic 2026: le domande valgono 400, 500 o 600, il nome del campo resta «a500»).
+    { gioco: "quiz", livello: "bronzo", icona: "🧠", nome: "Testa Fina", desc: "Rispondi giusto a 10 domande", stat: "giuste", meta: 10 },
+    { gioco: "quiz", livello: "argento", icona: "🧠", nome: "Secchione", desc: "Rispondi giusto a 100 domande", stat: "giuste", meta: 100 },
+    { gioco: "quiz", livello: "oro", icona: "🧠", nome: "Enciclopedia Vivente", desc: "Rispondi giusto a 400 domande", stat: "giuste", meta: 400 },
+    { gioco: "quiz", livello: "diamante", icona: "🧠", nome: "Il Professore", desc: "Rispondi giusto a 1.200 domande", stat: "giuste", meta: 1200 },
+    { gioco: "quiz", livello: "bronzo", icona: "⚡", nome: "Prontissimo", desc: "Rispondi giusto prima che i punti comincino a scendere", stat: "a500", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "⚡", nome: "Fulmine", desc: "Rispondi giusto 10 volte prima che i punti comincino a scendere", stat: "a500", meta: 10 },
+    { gioco: "quiz", livello: "oro", icona: "⚡", nome: "Saetta", desc: "Rispondi giusto 40 volte prima che i punti comincino a scendere", stat: "a500", meta: 40 },
+    { gioco: "quiz", livello: "diamante", icona: "⚡", nome: "Più Veloce della Luce", desc: "Rispondi giusto 120 volte prima che i punti comincino a scendere", stat: "a500", meta: 120 },
+    { gioco: "quiz", livello: "bronzo", icona: "💣", nome: "Dispettoso", desc: "Tira 5 malus", stat: "tiri", meta: 5 },
+    { gioco: "quiz", livello: "argento", icona: "💣", nome: "Rompiscatole", desc: "Tira 50 malus", stat: "tiri", meta: 50 },
+    { gioco: "quiz", livello: "oro", icona: "💣", nome: "Sabotatore", desc: "Tira 200 malus", stat: "tiri", meta: 200 },
+    { gioco: "quiz", livello: "diamante", icona: "💣", nome: "Il Flagello", desc: "Tira 500 malus", stat: "tiri", meta: 500 },
+    { gioco: "quiz", livello: "bronzo", icona: "🏆", nome: "Primo della Classe", desc: "Vinci la tua prima partita (almeno in 3)", stat: "vittorie", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🏆", nome: "Campione del Quiz", desc: "Vinci 5 partite (almeno in 3)", stat: "vittorie", meta: 5 },
+    { gioco: "quiz", livello: "oro", icona: "🏆", nome: "Re del Quiz", desc: "Vinci 15 partite (almeno in 3)", stat: "vittorie", meta: 15 },
+    { gioco: "quiz", livello: "diamante", icona: "🏆", nome: "Leggenda del Quiz", desc: "Vinci 30 partite (almeno in 3)", stat: "vittorie", meta: 30 },
+    { gioco: "quiz", livello: "bronzo", icona: "🎯", nome: "Tre su Tre", desc: "Fai 3 giuste su 3 in una categoria", stat: "catPerfette", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🎯", nome: "Specialista", desc: "Fai 3 giuste su 3 in una categoria 10 volte", stat: "catPerfette", meta: 10 },
+    { gioco: "quiz", livello: "oro", icona: "🎯", nome: "Esperto di Tutto", desc: "Fai 3 giuste su 3 in una categoria 40 volte", stat: "catPerfette", meta: 40 },
+    { gioco: "quiz", livello: "diamante", icona: "🎯", nome: "So Tutto Io", desc: "Fai 3 giuste su 3 in una categoria 120 volte", stat: "catPerfette", meta: 120 },
+    { gioco: "quiz", livello: "bronzo", icona: "🛡️", nome: "Nervi Saldi", desc: "Rispondi giusto con un malus addosso", stat: "sottoMalus", meta: 1 },
+    { gioco: "quiz", livello: "argento", icona: "🛡️", nome: "Mente Fredda", desc: "Rispondi giusto 15 volte con un malus addosso", stat: "sottoMalus", meta: 15 },
+    { gioco: "quiz", livello: "oro", icona: "🛡️", nome: "Impassibile", desc: "Rispondi giusto 60 volte con un malus addosso", stat: "sottoMalus", meta: 60 },
+    { gioco: "quiz", livello: "diamante", icona: "🛡️", nome: "Inossidabile", desc: "Rispondi giusto 180 volte con un malus addosso", stat: "sottoMalus", meta: 180 },
   ];
 
   // ---- 🏆 LA MINI ASTA FANTACALCIO (24 nov 2026, la lista del proprietario: le idee di Gemini controllate sul gioco vero con le
@@ -718,7 +765,8 @@
     }
     var totFatti = 0, totTrofei = 0, platini = 0, conPlatino = 0, perLiv = {};
     ["bronzo", "argento", "oro", "diamante"].forEach(function (l) { perLiv[l] = { fatti: 0, tot: 0 }; });
-    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
+    var vedo = {}; giochi.forEach(function (g) { vedo[g.id] = 1; });   // (4 dic 2026: i trofei dei giochi nascosti non contano nei totali di chi non li vede)
+    TROFEI.forEach(function (t) { var p = perLiv[t.livello]; if (!p || !vedo[t.gioco]) return; p.tot++; if (trofeoFatto(prof, t)) p.fatti++; });
     giochi.forEach(function (g) { var c = contaTrofei(prof, g.id); totFatti += c.fatti; totTrofei += c.tot; if (c.tot) conPlatino++; if (platinato(prof, g.id)) platini++; });
     var pctTot = Math.floor(totFatti * 100 / Math.max(1, totTrofei));
     function cella(cls, ico, nome, f, t) {
@@ -1024,6 +1072,7 @@
   cuore.apriAlbum = apriAlbum; cuore.rigaAlbum = rigaAlbum; cuore.controllaGiorno = controllaGiorno; cuore.controllaTrofei = controllaTrofei; cuore.fuocoGiorni = fuocoGiorni;
   cuore.prossimoAvviso = prossimoAvviso; cuore.prossimoPremioGiorni = prossimoPremioGiorni; cuore.schermataSfide = schermataSfide;
   cuore.schermataSfideGioco = schermataSfideGioco; cuore.trofeiDi = trofeiDi; cuore.trofeiSbloccati = trofeiSbloccati;
+  cuore.avvisiTrofei = function () { return avvisoAttivo || codaTrofei.length > 0 || !!document.querySelector(".avviso-trofeo"); };   // 🔒 (7 dic 2026) il promemoria della password aspetta che finiscano
   cuore.trofeoFatto = trofeoFatto; cuore.valoreStat = valoreStat;
   Object.defineProperty(cuore, "TROFEI", { get: function () { return TROFEI; }, configurable: true });
   Object.defineProperty(cuore, "codaTrofei", { get: function () { return codaTrofei; }, configurable: true });

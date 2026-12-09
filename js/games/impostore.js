@@ -296,7 +296,8 @@
       box.appendChild(nota);
 
       // il resto (mani, tempo e categorie) sta in una parte che si apre: in alto restano le scelte principali
-      var altro = el("div", { hidden: "hidden" }), riassunto = el("span", { class: "imp-altro-r" });
+      // (🧩 con «Prepariamo la partita» la parte che si apre è «⚙️ Altre regole» del core: qui niente tasto, tutto aperto)
+      var altro = el("div", aiuti.prepara ? {} : { hidden: "hidden" }), riassunto = el("span", { class: "imp-altro-r" });
       var apri = el("button", { class: "imp-altro", type: "button", "aria-expanded": "false", onclick: function () {
         var su = altro.hidden; altro.hidden = !su; apri.setAttribute("aria-expanded", su ? "true" : "false");
         freccia.textContent = su ? "▴" : "▾";
@@ -307,7 +308,7 @@
       apri.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:14px;" +
         "background:var(--carta);color:inherit;font:inherit;text-align:left;cursor:pointer";
       riassunto.style.cssText = "flex:1;min-width:0;font-size:.85rem;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-      box.appendChild(apri);
+      if (!aiuti.prepara) box.appendChild(apri);
       box.appendChild(altro);
       riga("Mani", "mani", [{ v: 1, t: "1 mano" }, { v: 3, t: "3 mani" }, { v: 5, t: "5 mani" }], altro);
       var boxGiri = el("div");
@@ -376,6 +377,8 @@
           (nc ? nc + (nc === 1 ? " categoria" : " categorie") : "tutte le categorie");
       }
       aggiorna();
+      // 🧩 chi gioca cambia (sullo stesso telefono, nella schermata nuova): i 2 impostori da 7 in su, senza ridisegnare (le scelte restano)
+      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(function (l) { nGioc = l.length; puoDue = online || !nGioc || nGioc >= 7; aggiorna(); });
     },
 
     avvia: function (t) {
@@ -401,6 +404,20 @@
     t.mostra(s);
   }
 
+  // 👥 (8 dic 2026, il proprietario: cambiando chi ospita tornavano le stesse domande) la memoria delle uscite la scriveva solo chi
+  //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
+  //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
+  //   L'ospite a fine mano vede le due parole (parola e simile): le segna tutte e due; la coppia è «vista» se lo è una delle due.
+  var VISTE_AMICI = 200, AMICI = {}, ULTIMA_VISTA = null;
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function vistePerJoin() { var u = leggi(CHIAVE_USATE); return Array.isArray(u) ? u.slice(-VISTE_AMICI).map(impronta) : []; }
+  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(-VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  function segnaVista(e) {
+    if (!e || typeof e.parola !== "string" || !e.parola || e.parola + "|" + e.simile === ULTIMA_VISTA) return; ULTIMA_VISTA = e.parola + "|" + e.simile;
+    var u = leggi(CHIAVE_USATE); if (!Array.isArray(u)) u = [];
+    [e.parola, e.simile].forEach(function (w) { if (typeof w === "string" && w) { u = u.filter(function (x) { return x !== w; }); u.push(w); } });
+    scrivi(CHIAVE_USATE, u.slice(-200));
+  }
   // ---- pesca una coppia: dalle categorie scelte, evitando quelle uscite di recente ----
   function pescaCoppia(st) {
     var pool = [];
@@ -409,6 +426,8 @@
     if (!pool.length) st.cats.forEach(function (c) { if (!c.spento) pool = pool.concat(c.coppie); });
     var usate = leggi(CHIAVE_USATE); if (!Array.isArray(usate)) usate = [];
     var nuove = pool.filter(function (p) { return usate.indexOf(p.a) < 0; });
+    var maiViste = nuove.filter(function (p) { return !AMICI[impronta(p.a)] && !AMICI[impronta(p.b)]; });   // (prima quelle che non ha visto nessuno)
+    if (maiViste.length) nuove = maiViste;
     var c = (nuove.length ? nuove : pool)[rnd((nuove.length ? nuove : pool).length)];
     usate = usate.filter(function (x) { return x !== c.a; }); usate.push(c.a);
     scrivi(CHIAVE_USATE, usate.slice(-Math.min(200, Math.max(1, pool.length - 5))));   // le ultime ~200 non tornano
@@ -1108,6 +1127,7 @@
         var ds = pById(id);
         if (ds && ds.dorme) { ds.dorme = false; if (m.t !== "join") { controlla(); bd(); } }   // 📱 ha riaperto il telefono
         if (m.t === "join") {
+          prendiViste(m);
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var p = pById(id), nome = String(m.nome || "Amico").slice(0, 16);
           // nella Sala, se siete più dei posti, gioca chi ha scelto l'host: gli altri guardano (col loro id nella foto)
@@ -1633,11 +1653,12 @@
       attesa();
       S.rete = SGNet.entra(codice, {
         // il "join" lo ripete il collegamento finché il mio id non compare nella foto dell'host
-        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome) }); },
+        onAperto: function (id) { cb.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino(S.nome), viste: vistePerJoin() }); },
         onMsg: function (m) {
           if (!m || !m.t) return;
           if (m.to && m.to !== cb.myId) return;   // era per un altro telefono
           if (m.t === "vm") {
+            if (m.vm && m.vm.passo === "esito") segnaVista(m.vm.esito);
             disegna(t, m.vm, cb);
             if (m.vm.fase === "gioco" && !(cb.seg && cb.seg.k === m.vm.partita + "|" + m.vm.mano)) cb.chiedi();
           }

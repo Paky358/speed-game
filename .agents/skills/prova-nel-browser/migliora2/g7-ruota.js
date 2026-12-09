@@ -63,9 +63,11 @@
     return out;
   }
   // scrive la soluzione con la tastiera del gioco: le lettere coperte, nell'ordine
+  function ordineCaselle(w, tab) { var R = w.__RUOTA, o = R && R.ordineBuchi ? R.ordineBuchi(tab) : null, b = []; for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") b.push(i); return o ? o.map(function (k) { return b[k]; }) : b; }   // (8 dic 2026: le caselle coperte nell'ordine del cursore: nel cruciverba parola per parola)
   async function scrivi(w, frase, tab) {
-    for (var i = 0; i < tab.length; i++) {
-      if (tab.charAt(i) !== "_") continue;
+    var cc = ordineCaselle(w, tab);
+    for (var k = 0; k < cc.length; k++) {
+      var i = cc[k];
       var b = lettera(w, base(frase.charAt(i)));
       if (!b) return false;
       tocca(w, b); await W.dorme(30);
@@ -179,8 +181,8 @@
     casi.forEach(function (k) { var r = c(k[0], k[1]); if (k[2] === true ? !r.ok : !(r.err && k[2].test(r.err))) no("controllo di «" + k[1] + "»: " + JSON.stringify(r)); });
     if (c("Motto", "l’unione fa la forza!").f !== "L'UNIONE FA LA FORZA!") no("l'apostrofo ricurvo non diventa quello del tabellone");
     var r0 = g.riassunto({}), r1 = g.riassunto({ manche: 3, mistero: false, frasi: "nostre" });
-    if (r0 !== "4 manche · 🔔🚂⚡🏆❓") no("riassunto di base: " + r0);
-    if (r1 !== "3 manche · 🔔🚂⚡🏆 · ✍️ anche le vostre frasi") no("riassunto con le frasi: " + r1);
+    if (r0 !== "4 manche · 🔔🚂⚡❓🧩") no("riassunto di base: " + r0);   // (8 dic 2026: anche 🧩, la manche del CruciRuota; niente più 🏆, la finale è spenta)
+    if (r1 !== "3 manche · 🔔🚂⚡🧩 · ✍️ anche le vostre frasi") no("riassunto con le frasi: " + r1);
     if (!g.regole.some(function (x) { return /Mistero/.test(x) && /10\.000/.test(x) && /Bancarotta/.test(x); })) no("le regole non spiegano il Mistero");
     if (!g.regole.some(function (x) { return /Scrivi una frase/.test(x) && /chi guarda/.test(x); })) no("le regole non spiegano le frasi degli amici");
     if (!g.regole.some(function (x) { return /⏩ Avanti/.test(x) && /più di metà/.test(x); })) no("le regole non spiegano «⏩ Avanti»");
@@ -255,6 +257,7 @@
     if (!chip(P, /^Facile$/)) no("non trovo «Facile»");
     if (!chipAcceso(P, /Mistero/)) no("❓ Mistero non è acceso di base");
     if (!chipAcceso(P, /Del gioco/)) no("«Frasi: Del gioco» non è la scelta di base");
+    if (!chipAcceso(P, /CruciRuota/) || !chip(P, /CruciRuota/) || chipAcceso(P, /CruciRuota/)) no("🧩 CruciRuota non è acceso di base o non si spegne");   // (8 dic 2026: qui si provano le frasi nostre una manche su due, senza la manche del cruciverba)
     await scriviNostre(P, [["Il motto di Paky", "chi dorme non piglia pesci"], ["La compagnia", "IL GIOVEDÌ SI GIOCA A CARTE"], ["x", "ciao", "corta"]]);
     if (!W.clicca(P, /Comincia/)) no("non trovo «Comincia»");
     var misure = [], visti = {}, mist = null;
@@ -327,7 +330,7 @@
     await apriRuota(P);
     if (!W.clicca(P, /apro io/, ".modo-grande")) no("non c'è «Online: apro io»");
     await W.dorme(300);
-    chip(P, /^3 manche$/); chip(P, /Giochi veloci/); chip(P, /Finale/); chip(P, /Anche le nostre/);
+    chip(P, /^3 manche$/); chip(P, /Giochi veloci/); chip(P, /Finale/); chip(P, /Anche le nostre/); chip(P, /CruciRuota/);   // (8 dic 2026: senza la manche del cruciverba, che non ha frasi degli amici)
     if (!W.clicca(P, /Apri la stanza/)) no("non c'è «Apri la stanza»");
     var C = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 6000);
     if (!C) no("niente codice");

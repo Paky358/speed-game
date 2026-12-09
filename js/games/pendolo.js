@@ -1232,18 +1232,21 @@
         b.style.flex = "1"; w.appendChild(b);
       });
       box.appendChild(w);
-      box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Regole" }));
-      var bColl = el("button", { class: "btn btn-fantasma", style: "width:100%" });
-      function aggColl() { bColl.textContent = dove.collisioni ? "🧱 Collisioni tra giocatori: SÌ" : "👻 Collisioni tra giocatori: no"; }
-      aggColl();
-      bColl.addEventListener("click", function () { dove.collisioni = !dove.collisioni; aggColl(); });
-      box.appendChild(bColl);
+      // le due regole: scelte Sì / No come le altre (6 dic 2026, prima erano tasti che cambiavano scritta)
+      function siNo(dentro, titolo, chiave, si, no, dopo) {
+        dentro.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
+        var g = el("div", { class: "modo-griglia", style: "grid-template-columns:1fr 1fr" });
+        [[true, si], [false, no]].forEach(function (v) {
+          var b = el("button", { class: "modo-chip" + (!!dove[chiave] === v[0] ? " attiva" : ""), style: "justify-content:center;text-align:center", onclick: function () {
+            dove[chiave] = v[0]; [].forEach.call(g.children, function (c) { c.classList.toggle("attiva", c === b); }); if (dopo) dopo();
+          } }, [el("div", { class: "mt", text: v[1] })]);
+          g.appendChild(b);
+        });
+        dentro.appendChild(g);
+      }
+      siNo(box, "Collisioni tra giocatori", "collisioni", "🧱 Sì", "👻 No");
       box.appendChild(el("p", { class: "modulo-nota", style: "margin-top:4px", text: "Con le collisioni i personaggi non si attraversano: si spingono e non passano l'uno dentro l'altro." }));
-      var bMir = el("button", { class: "btn btn-fantasma", style: "width:100%;margin-top:8px" });
-      function aggMir() { bMir.textContent = dove.mirino ? "👀 Chi è sulla trave vede il mirino: SÌ" : "🙈 Chi è sulla trave vede il mirino: no"; }
-      aggMir();
-      bMir.addEventListener("click", function () { dove.mirino = !dove.mirino; try { localStorage.setItem("sg-pendolo-mirino-trave", dove.mirino ? "1" : "0"); } catch (e) {} aggMir(); });
-      boxMir.appendChild(bMir);
+      siNo(boxMir, "Chi è sulla trave vede il mirino", "mirino", "👀 Sì", "🙈 No", function () { try { localStorage.setItem("sg-pendolo-mirino-trave", dove.mirino ? "1" : "0"); } catch (e) {} });
       boxMir.appendChild(el("p", { class: "modulo-nota", style: "margin-top:4px", text: "Chi lancia vede sempre il suo mirino. Se lo vede anche chi è sulla trave, schivare è più facile." }));
       box.appendChild(boxMir); aggBoxMir();
       notaOnline = el("div", { class: "link-avviso", hidden: "hidden" });
