@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 571,
+    data: "9 dicembre 2026",
+    titolo: "📚 Il Quiz: 659 domande nuove",
+    descrizione: [
+      "📚 Cinque categorie crescono: Anni 80, 90 e 2000 (222 domande), Personaggi famosi (213), Fumetti e supereroi (209), Giochi e passatempi (206) e Moda e stile (206). Prima ne avevano meno di 82.",
+      "⭐ In ognuna ci sono almeno 60 domande facili, 60 medie e 60 difficili: le stesse domande tornano molto più di rado.",
+      "🔎 Ogni domanda nuova è stata controllata su due fonti diverse, e sono state tolte quelle già presenti in un'altra categoria.",
+      "🧩 Qualche esempio: come si chiamavano le Spice Girls prima di diventare famose, che cosa si costruisce sui terreni al Monopoli, di che colore è la giacca di James Dean in «Gioventù bruciata», l'amico di Braccio di Ferro sempre in cerca di hamburger."
+    ]
+  },
+  {
     v: 570,
     data: "9 dicembre 2026",
     titolo: "Mini Asta del Fanta: 6 calciatori nuovi all'asta ⚽",
