@@ -14,8 +14,11 @@
   var R = 0.03;                        // raggio della palla (57 mm su 96,5 cm, un filo più grande: si vede meglio sul telefono)
   var CU = 0.034, LE = 0.052;          // spessore della sponda di gomma e del legno (per il disegno)
   // dove finisce la sponda accanto alle buche: d'angolo (bocca = BOCCA_A × √2) e di centro (bocca = 2 × BOCCA_C).
-  // «normali» = d'angolo ~2 palle, di centro ~2,2 (come prima); «strette» (da torneo) = ~1,8 e 2 palle
-  var TAVOLI = { normali: { A: 0.084, C: 0.066 }, strette: { A: 0.0764, C: 0.06 } };
+  // «normali» = d'angolo ~1,7 palle, di centro ~1,9; «strette» (da torneo) = ~1,55 e 1,7 palle.
+  // 🕳️ (9 dic 2026, «Biliardo più difficile», proposta C scelta dal proprietario: «è troppo facile») buche più vere: tutta la buca (bocca,
+  // buco e punto di mira) più piccola del 15%, sia le normali sia le strette (prima 0,084/0,066 e 0,0764/0,06: un tiro medio mirato bene
+  // entrava 93 volte su 100). Studio: D:/SG-tavoli-prove/biliardo/STUDIO-TROPPO-FACILE.md
+  var TAVOLI = { normali: { A: 0.0714, C: 0.0561 }, strette: { A: 0.0649, C: 0.051 } };
   var BOCCA_A = 0.084, BOCCA_C = 0.066, TAV = "";
   var LINEA = 1.5;                     // la linea di partenza (dietro si apre e si rimette la bianca dopo un fallo in apertura)
   var PUNTO = { x: 0.5, y: 0.5 };      // il punto del triangolo (dove sta la prima palla)
@@ -593,10 +596,11 @@
   //  IL BOT: prova i tiri con la stessa fisica e sceglie. Pensa a pezzetti (lo schermo non si blocca)
   //  liv: "facile" | "medio" | "difficile". fatto({ a, p, ex, ey, cx, cy, buca })
   // =========================================================
+  // 🎯 (9 dic 2026, buche più vere) la mano più ferma: con le buche più piccole del 15% il Bot sbagliava di più (medio da 54 a 43 tiri buoni su 100); la mira è ritarata perché ogni livello resti bravo come prima. Misure: D:/SG-biliardo-prove/difficile/misura-3.txt
   var LIV = {
-    facile: { mira: 0.022, forza: 0.12, cand: 3, tiri: 2, spin: false, pos: 0, sbaglia: 0.3 },
-    medio: { mira: 0.0075, forza: 0.06, cand: 6, tiri: 3, spin: false, pos: 0.4, sbaglia: 0.08 },
-    difficile: { mira: 0.0022, forza: 0.025, cand: 10, tiri: 5, spin: true, pos: 1, sbaglia: 0 }
+    facile: { mira: 0.0135, forza: 0.12, cand: 3, tiri: 2, spin: false, pos: 0, sbaglia: 0.3 },
+    medio: { mira: 0.0045, forza: 0.06, cand: 6, tiri: 3, spin: false, pos: 0.4, sbaglia: 0.08 },
+    difficile: { mira: 0.0012, forza: 0.025, cand: 10, tiri: 5, spin: true, pos: 1, sbaglia: 0 }
   };
   function angolo(dx, dy) { return Math.atan2(dy, dx); }
   function liberoSeg(b, ax, ay, bx2, by2, salta, raggio) {   // nessuna palla vicino al segmento (tranne quelle da saltare)

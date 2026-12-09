@@ -233,7 +233,7 @@
       if (dove.modo === "bot") scelta("Bravura del Bot", "difficolta", [["facile", "🙂", "Facile"], ["medio", "😐", "Medio"], ["difficile", "😠", "Difficile"]], 3);
       scelta("Gioco", "gioco", [["8", "🎱", "Palla 8", "Piene e spezzate"], ["9", "9️⃣", "Palla 9", "Vince la 9"], ["10", "🔟", "Palla 10", "Si dice la buca"]], 3);
       scelta("Regolamento", "stile", [["ufficiale", "⚖️", "Ufficiale", "Palla in mano ovunque"], ["bar", "🍺", "Da bar", "Bianca sotto la linea"], ["inglese", "🎩", "All'inglese", "Due tiri dopo un fallo"]], 3);
-      scelta("Linea di mira", "linea", [["lunga", "📏", "Lunga", "Fino in buca"], ["normale", "🎯", "Normale"], ["corta", "🤏", "Corta", "Per esperti"]], 3);
+      scelta("Linea di mira", "linea", [["lunga", "📏", "Lunga", "Fino in buca"], ["normale", "🎯", "Normale", "Corta da lontano"], ["corta", "🤏", "Corta", "Per esperti"]], 3);
       scelta("La nera", "nera", [["chiamata", "👆", "Tocca la buca", "Dici dove va"], ["libera", "🎱", "Qualsiasi buca"]], 2);
       scelta("Regola della sponda", "sponda", [[true, "↩️", "Sì", "Dopo il colpo una palla tocca la sponda"], [false, "🚫", "No"]], 2);
       scelta("Buche", "buche", [["normali", "🕳️", "Normali"], ["strette", "🎯", "Strette", "Come nei tornei"]], 2);

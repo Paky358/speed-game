@@ -9,6 +9,7 @@
   var ST = { panno: ["#3b2354", "#2a173e", "#13091e"], sponda: ["#352050", "#1b0e2b"] };
   var COL = { 1: "#f5c21b", 2: "#1d5ad6", 3: "#d9262f", 4: "#8f4fe0", 5: "#f2781b", 6: "#14934b", 7: "#8b1f22", 8: "#121212" };
   var AVORIO = "#f3f1ea";
+  var LINEA_TOT = 0.8;   // 📏 (9 dic 2026) quanto è lunga in tutto la linea di mira «normale», dalla bianca (tavoli): vedi mira()
   function colore(n) { return n === 0 ? AVORIO : COL[n > 8 ? n - 8 : n]; }
   function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function rnd(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -176,14 +177,19 @@
     var t0 = R * 1.1, t1 = Math.max(t0, mi.t - R);
     if (t1 > t0) { g.beginPath(); g.moveTo(X(m.cx + dx * t0), Y(m.cy + dy * t0)); g.lineTo(X(m.cx + dx * t1), Y(m.cy + dy * t1)); g.stroke(); }
     g.beginPath(); g.arc(X(mi.gx), Y(mi.gy), R * W, 0, 7); g.strokeStyle = "rgba(255,255,255,.72)"; g.lineWidth = lw * 0.9; g.stroke();
-    if (mi.palla < 0 && m.linea !== "corta" && mi.sponda) {   // contro la sponda: il rimbalzo, corto
-      var sx = mi.gx, sy = mi.gy, rx = dx, ry = dy;
+    // 📏 (9 dic 2026, «Biliardo più difficile», proposta B scelta dal proprietario) la linea «normale» ha una lunghezza IN TUTTO, come la
+    // statistica «Aim» dei biliardi famosi: dalla bianca LINEA_TOT tavoli (0,8: circa 77 cm). La bianca arriva sempre alla palla fantasma;
+    // quello che resta (al massimo 0,3) è per la palla colpita, la bianca dopo il colpo e il rimbalzo. Da vicino la linea c'è tutta, da
+    // lontano si accorcia, e con la palla a più di 0,8 dalla bianca sparisce: si mira con la palla fantasma (e la lente)
+    var resto = m.linea === "normale" ? Math.max(0, LINEA_TOT - mi.t) : 9;
+    if (mi.palla < 0 && m.linea !== "corta" && mi.sponda && resto > 0.02) {   // contro la sponda: il rimbalzo, corto
+      var sx = mi.gx, sy = mi.gy, rx = dx, ry = dy, Ls = Math.min(0.16, resto);
       if (sx <= R + 1e-3 || sx >= 1 - R - 1e-3) rx = -rx; if (sy <= R + 1e-3 || sy >= 2 - R - 1e-3) ry = -ry;
       g.setLineDash([3, 4]); g.strokeStyle = "rgba(255,255,255,.32)"; g.lineWidth = lw * 0.8;
-      g.beginPath(); g.moveTo(X(sx), Y(sy)); g.lineTo(X(sx + rx * 0.16), Y(sy + ry * 0.16)); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(X(sx), Y(sy)); g.lineTo(X(sx + rx * Ls), Y(sy + ry * Ls)); g.stroke(); g.setLineDash([]);
     }
-    if (mi.palla >= 0 && m.linea !== "corta") {
-      var ox = b.x[mi.palla], oy = b.y[mi.palla], L = 0.3, ex = ox + mi.ox * (R + L), ey = oy + mi.oy * (R + L);
+    if (mi.palla >= 0 && m.linea !== "corta" && resto > 0.02) {
+      var ox = b.x[mi.palla], oy = b.y[mi.palla], L = Math.min(0.3, resto), ex = ox + mi.ox * (R + L), ey = oy + mi.oy * (R + L);
       var s = B.strada(bb, mi.palla, ox, oy, mi.ox, mi.oy);
       if (m.linea === "lunga") { ex = s.x; ey = s.y; }
       else { var dS = Math.hypot(s.x - ox, s.y - oy); if (dS < R + L) { ex = s.x; ey = s.y; } }   // (mai oltre la sponda o la buca)
@@ -192,7 +198,7 @@
       g.beginPath(); g.moveTo(X(ox + mi.ox * R), Y(oy + mi.oy * R)); g.lineTo(X(ex), Y(ey)); g.stroke();
       var ax = X(ex), ay = Y(ey), an = Math.atan2(mi.oy, mi.ox), fr = Math.max(4, W * 0.016);
       g.fillStyle = colP; g.beginPath(); g.moveTo(ax + Math.cos(an) * fr, ay + Math.sin(an) * fr); g.lineTo(ax + Math.cos(an + 2.5) * fr, ay + Math.sin(an + 2.5) * fr); g.lineTo(ax + Math.cos(an - 2.5) * fr, ay + Math.sin(an - 2.5) * fr); g.closePath(); g.fill();
-      var Lc = 0.24 * Math.max(0.15, mi.taglio);
+      var Lc = Math.min(resto, 0.24 * Math.max(0.15, mi.taglio));
       g.setLineDash([4, 4]); g.strokeStyle = "rgba(255,255,255,.32)"; g.lineWidth = lw * 0.8;
       g.beginPath(); g.moveTo(X(mi.gx), Y(mi.gy)); g.lineTo(X(mi.gx + mi.px * Lc), Y(mi.gy + mi.py * Lc)); g.stroke(); g.setLineDash([]);
     }

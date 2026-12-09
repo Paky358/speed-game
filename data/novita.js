@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 575,
+    data: "9 dicembre 2026",
+    titolo: "🎱 Biliardo: più difficile, come quello vero",
+    descrizione: [
+      "🕳️ Le buche sono più piccole, come quelle di un biliardo vero: per mandare dentro le palle serve più precisione.",
+      "🎯 Con la linea di mira «Normale» le righe dopo il colpo si accorciano quando la palla da colpire è lontana, e da molto lontano spariscono: si mira con la palla fantasma. Da vicino la linea c'è tutta.",
+      "📏 Nel ⚙️ restano «Lunga» (fino in buca) e «Corta» (per esperti).",
+      "🤖 Il Bot ha la mano più ferma: con le buche nuove è bravo come prima, a ogni livello."
+    ]
+  },
+  {
     v: 574,
     data: "9 dicembre 2026",
     titolo: "⚽ Mini Asta: il campo a tutto schermo",
