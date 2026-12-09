@@ -339,6 +339,13 @@ window.SG_FANTA_QUOTAZIONI = {
     "Darmian (Bologna)": 7,
     "Comert (Torino)": 4,
     "Palma (Udinese)": 5,
-    "Tornqvist (Monza)": 5
+    "Tornqvist (Monza)": 5,
+    // 9 dic 2026: entrano i calciatori del listone saliti sopra la soglia dell'asta che giocano (il proprietario: «se hanno la soglia, mettili»)
+    "Traorè Hj. (Genoa)": 8,
+    "Brescianini (Fiorentina)": 6,
+    "Oulai (Fiorentina)": 6,
+    "Luis Henrique (Inter)": 6,
+    "Carboni A. (Monza)": 5,
+    "Koulierakis (Roma)": 5
   }
 };

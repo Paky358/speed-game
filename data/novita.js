@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 570,
+    data: "9 dicembre 2026",
+    titolo: "Mini Asta del Fanta: 6 calciatori nuovi all'asta ⚽",
+    descrizione: [
+      "🆕 Entrano all'asta sei calciatori che stanno giocando e sono saliti di quotazione: Traorè (Genoa), Brescianini e Oulai (Fiorentina), Luis Henrique (Inter), Carboni (Monza) e Koulierakis (Roma).",
+      "👕 Hanno il loro numero di maglia vero e la loro altezza, e nell'album trovano posto nella pagina della loro squadra."
+    ]
+  },
+  {
     v: 569,
     data: "9 dicembre 2026",
     titolo: "Mini Asta del Fanta: quotazioni aggiornate al listone di oggi ⚽",

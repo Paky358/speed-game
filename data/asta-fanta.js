@@ -71,7 +71,7 @@ window.SG_FANTA_CALCIATORI = {
       "Kolasinac (Atalanta)", "Lucumi (Juventus)", "Marin R. (Napoli)",
       "Mazzocchi (Venezia)", "Cinquegrano (Sassuolo)", "Valdepenas (Fiorentina)",
       "Beukema (Napoli)", "Palma (Udinese)", "Juan Jesus (Venezia)",
-      "Idzes (Sassuolo)"
+      "Idzes (Sassuolo)", "Carboni A. (Monza)", "Koulierakis (Roma)"
     ],
     // X = SOLO IN CAMPO (10 nov 2026, il proprietario): fuori dall'asta per la quotazione bassa (da 4 in giù), ma giocano nella giornata
     // con la loro squadra, con faccia e numero. Il mazzo dell'asta pesca solo da A, B e C
@@ -126,12 +126,14 @@ window.SG_FANTA_CALCIATORI = {
       "Cichella (Frosinone)", "Colpani (Monza)", "Douglas Luiz (Juventus)",
       "Perez K. (Venezia)", "Zambo Anguissa (Napoli)", "Milla (Como)",
       "Musah (Milan)", "Piotrowski (Udinese)", "Basic (Venezia)",
-      "Jones C. (Inter)", "Sierro (Parma)", "Frendrup (Genoa)",
-      "Volpato (Sassuolo)", "Fagioli (Fiorentina)", "Mkhitaryan (Inter)",
-      "Almqvist (Parma)", "Thorstvedt (Sassuolo)", "Winks (Cagliari)",
-      "Rowe (Atalanta)", "Monteiro J. (Lecce)", "Busio (Venezia)",
-      "Locatelli (Juventus)", "De Roon (Roma)", "Odgaard (Bologna)",
-      "Fadera (Cagliari)", "Gineitis (Torino)", "Casadei (Torino)"
+      "Jones C. (Inter)", "Sierro (Parma)", "Traorè Hj. (Genoa)",
+      "Frendrup (Genoa)", "Volpato (Sassuolo)", "Fagioli (Fiorentina)",
+      "Mkhitaryan (Inter)", "Almqvist (Parma)", "Thorstvedt (Sassuolo)",
+      "Winks (Cagliari)", "Rowe (Atalanta)", "Monteiro J. (Lecce)",
+      "Busio (Venezia)", "Locatelli (Juventus)", "De Roon (Roma)",
+      "Odgaard (Bologna)", "Fadera (Cagliari)", "Gineitis (Torino)",
+      "Casadei (Torino)", "Brescianini (Fiorentina)", "Oulai (Fiorentina)",
+      "Luis Henrique (Inter)"
     ],
     // X = SOLO IN CAMPO (10 nov 2026, il proprietario): fuori dall'asta per la quotazione bassa (da 5 in giù), ma giocano nella giornata
     // con la loro squadra, con faccia e numero. Il mazzo dell'asta pesca solo da A, B e C

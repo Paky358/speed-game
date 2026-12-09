@@ -285,9 +285,11 @@
         bis.click(); await W.dorme(200); if (!/Solo nei pacchetti/.test(testo(P, ".lb-fum"))) no("il fumetto di Bisseck non dice «Solo nei pacchetti»");
         var mar = carta(P, "Inter", "Martinez L."); if (!mar || !mar.querySelector(".lb-fig") || !mar.__c.esce) no("Martinez L. (uscito, preso) non resta al suo posto con la figurina");
         var si = sezione(P, "Inter"), bar = carta(P, "Inter", "Barella");
-        if (!bar || !bar.__c.arrivo || bar.__c.num !== 245) no("Barella (arrivato dopo) non ha il n. 245 (" + (bar && bar.__c.num) + ")");
+        // 9 dic 2026: il primo posto libero dell'Inter è il 245, ma prima di Barella passano gli arrivi veri scritti in data/album-arrivi.js
+        var arrInter = ((P.SG_ALBUM_ARRIVI || {}).oggi || {}).Inter || [], nBar = 245 + arrInter.length;
+        if (!bar || !bar.__c.arrivo || bar.__c.num !== nBar) no("Barella (arrivato dopo) non ha il n. " + nBar + " (" + (bar && bar.__c.num) + ")");
         var l = si.__lista, ib = l.indexOf(bar.__c); if (ib < 0 || l.slice(0, ib).some(function (c) { return "PDCA".indexOf(c.ruolo) > 2; }) || l.slice(ib + 1).some(function (c) { return "PDCA".indexOf(c.ruolo) < 2; })) no("Barella non è tra i centrocampisti dell'Inter");
-        x.push("Inter «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»: Barella arrivato dopo tra i centrocampisti (n. 245), Martinez L. al suo posto, Bisseck con la 📦");
+        x.push("Inter «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»: Barella arrivato dopo tra i centrocampisti (n. " + nBar + "), Martinez L. al suo posto, Bisseck con la 📦");
       } finally { var D0 = JSON.parse(salvaD), F0 = JSON.parse(salvaF); Object.keys(D0).forEach(function (k) { DAT[k] = D0[k]; }); Object.keys(F0).forEach(function (k) { FIS[k] = F0[k]; }); }
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; }
