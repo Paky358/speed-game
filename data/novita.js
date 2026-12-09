@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 581,
+    data: "10 dicembre 2026",
+    titolo: "⏱️ Mini Asta: il cartellone del recupero",
+    descrizione: [
+      "🧑‍⚖️ Al 90' il quarto uomo alza il cartellone luminoso e i minuti di recupero si accendono."
+    ]
+  },
+  {
     v: 580,
     data: "10 dicembre 2026",
     titolo: "🚁 Mini Asta: lo stadio dall'alto nei momenti giusti",

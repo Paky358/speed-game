@@ -1576,6 +1576,18 @@
   // inquadratura, vuoto e pieno (la folla scura, nessuna squadra). Si scaricano con gli spalti, quando arriva la giornata; finché non ci sono, il campo di
   // sempre, coi tifosi vestiti scuri (NEUTRI: nessuna maglia di squadra, il campo intero è tutta la giornata, non una partita)
   var ALTO = { stato: 0 }, ALTO_C = 0.53, NEUTRI = [{ a: "#2b3346", b: "#5c6680" }, { a: "#22262f", b: "#8a5a44" }, { a: "#3a3f4b", b: "#4f7aa8" }, { a: "#2e3a2f", b: "#b08d57" }];   // (ALTO_C: dove sta il centro del campo nella foto, dall'alto)
+  var REC = { stato: 0 }, REC_SCH = [232, 526, 850, 856];   // ⏱️ (10 dic 2026) il quarto uomo col cartellone del recupero (Gemini): REC_SCH lo schermo del cartellone, in pixel della foto
+  var LED = { "+": ["00000", "00100", "00100", "11111", "00100", "00100", "00000"], 0: ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], 1: ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"], 3: ["11110", "00001", "00001", "01110", "00001", "00001", "11110"], 4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    5: ["11111", "10000", "11110", "00001", "00001", "10001", "01110"], 6: ["00110", "01000", "10000", "11110", "10001", "10001", "01110"], 7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    8: ["01110", "10001", "10001", "01110", "10001", "10001", "01110"], 9: ["01110", "10001", "10001", "01111", "00001", "00010", "01100"] };   // (le cifre a lucine, 5×7, come sul cartellone vero)
+  function caricaRec() {
+    if (REC.stato || !window.Image) return; REC.stato = 1;
+    var url = "carte/asta/recupero.webp", ok = function (im) { REC.im = im; REC.stato = 2; }, no = function () { REC.stato = -1; };
+    var img = function () { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = url; };
+    if (window.fetch && window.createImageBitmap) fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }).then(ok, img);
+    else img();
+  }
   function caricaAlto() {
     if (ALTO.stato || !window.Image) return; ALTO.stato = 1; var n = 0;
     ["vuoto", "pieno"].forEach(function (k) {
@@ -5005,7 +5017,7 @@
       nuoviPassi(RIVELA); if (RIVELA.finito) { piedeRivela(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); } return;
     }
     fermaRivela(RIVELA);
-    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
+    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo);
@@ -6230,9 +6242,9 @@
     R.minBat = Math.max(R.minBat || 75, 90);
     if (R.g() > R.pt + dur + 250) { orologio(R, 90); return R.dopo(dur + 200, poi); }
     provaPiano(R, "recupero"); R.provaM = "recupero";
-    R.az.umore("pieno", null, true); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // 🚁 (10 dic 2026, il proprietario: lo stadio dall'alto solo all'inizio, all'intervallo e alla fine)
+    var scena = R.az.recupero(R.rec); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // ⏱️ (10 dic 2026: il quarto uomo col cartellone; se la foto non c'è, il campo di sempre)
     barraTesto(R, "90'", "⏱️ Recupero: +" + R.rec + "'"); orologio(R, 90);
-    avvisoCampo(R, 50, ["⏱️ RECUPERO", "+" + R.rec + " minuti"]);
+    if (!scena) avvisoCampo(R, 50, ["⏱️ RECUPERO", "+" + R.rec + " minuti"]);   // (con la scena i minuti sono già sul cartellone)
     if (!inRitardo(R)) FX.recupero();
     R.dopo(dur, function () { if (!vivoRivela(R)) return; viaAvviso(R); R.dopo(200, poi); });
   }
@@ -9349,7 +9361,7 @@
     // squadra). Niente omini grandi e niente tifosi sul campo. I tifosi sono un'immagine fatta una volta sola per partita (tifoTile) e
     // ogni gradinata la disegna stirata: pochi disegni a fotogramma. Dopo il gol saltano un poco. lato: "su" (la curva in alto, intera)
     // o "giu" (in basso, vicino alla telecamera: solo i cartelloni)
-    A.umore = function (m, misti, soloCampo) { A.umoreM = m; A.umoreT0 = Date.now(); if (misti) A.misti = misti; A.noAlto = !!soloCampo; };   // (soloCampo: il campo intero di sempre, senza lo stadio dall'alto)   // 🏟️ il campo intero: "inizio" (si riempie), "pieno", "fine" (si svuota)
+    A.umore = function (m, misti, soloCampo) { A.umoreM = m; A.umoreT0 = Date.now(); if (misti) A.misti = misti; A.noAlto = !!soloCampo; A.recN = 0; };   // (soloCampo: il campo intero di sempre, senza lo stadio dall'alto)   // 🏟️ il campo intero: "inizio" (si riempie), "pieno", "fine" (si svuota)
     function specTifo(sc) {   // di che colori sono i tifosi e quanti posti sono pieni (dalla partita e dal momento: MAI dall'esito)
       if (sc) return { casa: sc.kCasa || sc.kA, ospiti: sc.kFuori || sc.kD, dens: 1 };   // (in partita: il 90% di casa, gli ospiti nell'angolo)
       var m = A.umoreM || "pieno", t = (Date.now() - (A.umoreT0 || 0)) / 1000;
@@ -9626,6 +9638,21 @@
       if (f < 1) ctx.drawImage(C.vuoto, 0, 0);
       if (f > 0) { ctx.globalAlpha = f; ctx.drawImage(C.pieno, 0, 0); ctx.globalAlpha = 1; }
       ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function scenaRecupero() {   // ⏱️ la foto del quarto uomo, ritagliata al riquadro col cartellone un po' sopra la metà, e sullo schermo del cartellone «+N» a lucine rosse
+      var w = A.w, h = A.h, d = A.d, im = REC.im, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.max(w / iw, h / ih), dw = iw * k, dh = ih * k, dx = (w - dw) / 2;
+      var dy = Math.min(0, Math.max(h - dh, h * 0.4 - (REC_SCH[1] + REC_SCH[3]) / 2 * k)), key = w + "|" + h + "|" + d, C = A.recC;
+      if (!C || C.key !== key) { C = A.recC = { key: key, c: document.createElement("canvas") }; C.c.width = Math.round(w * d); C.c.height = Math.round(h * d); C.c.getContext("2d").drawImage(im, dx * d, dy * d, dw * d, dh * d); }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(C.c, 0, 0); ctx.setTransform(d, 0, 0, d, 0, 0);
+      var t = Date.now() - (A.recT0 || 0), acceso = t >= 300 && !(t >= 420 && t < 540) && !(t >= 660 && t < 780), tx = "+" + A.recN, nc = tx.length * 6 - 1;
+      var sx = dx + REC_SCH[0] * k, sy = dy + REC_SCH[1] * k, sw = (REC_SCH[2] - REC_SCH[0]) * k, sh = (REC_SCH[3] - REC_SCH[1]) * k, pp = Math.min(sw * 0.86 / nc, sh * 0.78 / 7), x0 = sx + (sw - nc * pp) / 2 + pp / 2, y0 = sy + (sh - 7 * pp) / 2 + pp / 2;
+      [0, 1].forEach(function (luce) {   // (prima tutte le lucine spente, poi quelle accese col bagliore)
+        if (luce && !acceso) return;
+        ctx.save(); ctx.fillStyle = luce ? "#ff5a36" : "rgba(255,80,50,.1)"; if (luce) { ctx.shadowColor = "rgba(255,70,40,.95)"; ctx.shadowBlur = pp * 0.7; }
+        ctx.beginPath();
+        for (var c = 0; c < tx.length; c++) for (var r = 0; r < 7; r++) for (var q = 0; q < 5; q++) { if (luce && LED[tx[c]][r][q] !== "1") continue; var cx = x0 + (c * 6 + q) * pp, cy = y0 + r * pp; ctx.moveTo(cx + pp * 0.38, cy); ctx.arc(cx, cy, pp * 0.38, 0, Math.PI * 2); }
+        ctx.fill(); ctx.restore();
+      });
     }
     ALTO.dopo = function () { if (!A.sc && !A.raf && A.w && document.body.contains(cv)) disegna(null, 0); };   // (le foto arrivano mentre si guarda il campo intero: subito)
     function camera(sc, p) {
@@ -9999,6 +10026,7 @@
       A.p = p;
       A.pv = !!A.ps && A.vert; A.kx = A.pv ? PROSP_KX : 1; A.zl = A.pv ? PROSP_ZL : 1; A.pj = false; A.portaBox = null;   // 📐 (la prospettiva)
       if (cv.__pv !== A.pv) { cv.__pv = A.pv; cv.setAttribute("data-prosp", A.pv ? "1" : "0"); }   // (per le prove)
+      if (!sc && A.pv && A.recN && REC.stato === 2) { A.cam = CAM = camera(null, p); scenaRecupero(); return; }   // ⏱️ (il cartellone del recupero)
       if (!sc && A.pv && ALTO.stato === 2 && !A.noAlto) { A.cam = CAM = camera(null, p); stadioAlto(); return; }   // 🚁 (il campo intero: lo stadio visto dall'alto)
       var cam = camera(sc, p), u = A.u * 1.12; CAM = cam; UU = u; A.cam = cam;   // (🧍 6 nov 2026: gli omini un filo più grandi)
       ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -10299,6 +10327,13 @@
       A.raf = requestAnimationFrame(passo);
     };
     A.ferma = function () { if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; };
+    A.recupero = function (n) {   // ⏱️ (10 dic 2026, il proprietario: una scena apposta per i minuti di recupero) il quarto uomo alza il cartellone e i minuti si accendono
+      // (lampeggiano due volte e restano: pochi disegni, a tempo). true se c'è la scena (se no il campo di sempre)
+      A.umore("pieno", null, true); if (!(REC.stato === 2 && A.ps && A.vert)) { A.fermo(null); return false; }
+      A.recN = n; A.recT0 = Date.now(); A.fermo(null);
+      [300, 420, 540, 660, 780].forEach(function (ms) { setTimeout(function () { if (A.recN && A.sc === null && !A.raf && document.body.contains(cv)) disegna(null, 0); }, ms + 5); });
+      return true;
+    };
     A.fermo = function (sc) { A.ferma(); A.sc = sc; if (sc && !sc.folla) sc.folla = comparse(sc); disegna(sc, sc ? sc.parti || 0 : 0);
       if (!sc && A.ps && A.vert && (A.umoreM === "inizio" || A.umoreM === "fine")) { var ult = 0, t0 = Date.now(); (function vivo(t) {   // 🏟️ (lo stadio che si riempie o si svuota: per 20 secondi, al massimo 30 disegni al secondo)
         if (!document.body.contains(cv) || A.sc !== null || Date.now() - t0 > 20000) { A.raf = 0; return; }
