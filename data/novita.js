@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 580,
+    data: "10 dicembre 2026",
+    titolo: "🚁 Mini Asta: lo stadio dall'alto nei momenti giusti",
+    descrizione: [
+      "🏟️ Lo stadio visto dall'alto si vede solo al fischio d'inizio, all'intervallo e alla fine della partita.",
+      "⏳ Alla Zona Cesarini e al recupero resta il campo di sempre."
+    ]
+  },
+  {
     v: 579,
     data: "10 dicembre 2026",
     titolo: "🏟️ Mini Asta: torna la curva dietro la porta",

@@ -6208,7 +6208,7 @@
     var dur = 2600;
     if (R.g() > R.pt + dur + 250) { riordinaGiornata(R, null, true); orologio(R, 75); return R.dopo(dur + 200, poi); }   // (chi recupera: solo lo stato, e lo stesso tempo)
     provaPiano(R, "zona");
-    R.az.umore("pieno"); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });
+    R.az.umore("pieno", null, true); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // 🚁 (10 dic 2026, il proprietario: lo stadio dall'alto solo all'inizio, all'intervallo e alla fine)
     barraTesto(R, "75'", "⏳ Zona Cesarini"); orologio(R, 75);
     avvisoCampo(R, 50, ["⏳ ZONA CESARINI", "dal 75' ogni momento può cambiare tutto", "📌 in testa · 🔥 vi serve 1 gol · 💪 2 · 🙏 un miracolo"]);
     if (!inRitardo(R)) FX.gong();
@@ -6230,7 +6230,7 @@
     R.minBat = Math.max(R.minBat || 75, 90);
     if (R.g() > R.pt + dur + 250) { orologio(R, 90); return R.dopo(dur + 200, poi); }
     provaPiano(R, "recupero"); R.provaM = "recupero";
-    R.az.umore("pieno"); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });
+    R.az.umore("pieno", null, true); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // 🚁 (10 dic 2026, il proprietario: lo stadio dall'alto solo all'inizio, all'intervallo e alla fine)
     barraTesto(R, "90'", "⏱️ Recupero: +" + R.rec + "'"); orologio(R, 90);
     avvisoCampo(R, 50, ["⏱️ RECUPERO", "+" + R.rec + " minuti"]);
     if (!inRitardo(R)) FX.recupero();
@@ -6249,7 +6249,7 @@
     R.fischiato = true;
     if (R.g() > R.pt + dur + 250) { R.zona = false; R.zitto = false; R.radice.classList.remove("zona"); follaVolume(0); orologio(R, 90 + R.rec); votiFinali(R, true); return R.dopo(dur, poi); }
     provaPiano(R, "fischio"); R.provaM = "fischio finale";
-    R.az.umore("pieno"); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });
+    R.az.umore("pieno", null, true); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // 🚁 (10 dic 2026, il proprietario: lo stadio dall'alto solo all'inizio, all'intervallo e alla fine)
     barraTesto(R, minTxt(90 + R.rec), "⏱️ Ultimi secondi…"); orologio(R, 90 + R.rec); R.azBox.classList.add("attesa"); R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true);   // (lo stadio trattiene il fiato: resta il battito)
     R.dopo(1400, function () {
       if (!vivoRivela(R)) return;
@@ -9349,7 +9349,7 @@
     // squadra). Niente omini grandi e niente tifosi sul campo. I tifosi sono un'immagine fatta una volta sola per partita (tifoTile) e
     // ogni gradinata la disegna stirata: pochi disegni a fotogramma. Dopo il gol saltano un poco. lato: "su" (la curva in alto, intera)
     // o "giu" (in basso, vicino alla telecamera: solo i cartelloni)
-    A.umore = function (m, misti) { A.umoreM = m; A.umoreT0 = Date.now(); if (misti) A.misti = misti; };   // 🏟️ il campo intero: "inizio" (si riempie), "pieno", "fine" (si svuota)
+    A.umore = function (m, misti, soloCampo) { A.umoreM = m; A.umoreT0 = Date.now(); if (misti) A.misti = misti; A.noAlto = !!soloCampo; };   // (soloCampo: il campo intero di sempre, senza lo stadio dall'alto)   // 🏟️ il campo intero: "inizio" (si riempie), "pieno", "fine" (si svuota)
     function specTifo(sc) {   // di che colori sono i tifosi e quanti posti sono pieni (dalla partita e dal momento: MAI dall'esito)
       if (sc) return { casa: sc.kCasa || sc.kA, ospiti: sc.kFuori || sc.kD, dens: 1 };   // (in partita: il 90% di casa, gli ospiti nell'angolo)
       var m = A.umoreM || "pieno", t = (Date.now() - (A.umoreT0 || 0)) / 1000;
@@ -9999,7 +9999,7 @@
       A.p = p;
       A.pv = !!A.ps && A.vert; A.kx = A.pv ? PROSP_KX : 1; A.zl = A.pv ? PROSP_ZL : 1; A.pj = false; A.portaBox = null;   // 📐 (la prospettiva)
       if (cv.__pv !== A.pv) { cv.__pv = A.pv; cv.setAttribute("data-prosp", A.pv ? "1" : "0"); }   // (per le prove)
-      if (!sc && A.pv && ALTO.stato === 2) { A.cam = CAM = camera(null, p); stadioAlto(); return; }   // 🚁 (il campo intero: lo stadio visto dall'alto)
+      if (!sc && A.pv && ALTO.stato === 2 && !A.noAlto) { A.cam = CAM = camera(null, p); stadioAlto(); return; }   // 🚁 (il campo intero: lo stadio visto dall'alto)
       var cam = camera(sc, p), u = A.u * 1.12; CAM = cam; UU = u; A.cam = cam;   // (🧍 6 nov 2026: gli omini un filo più grandi)
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy);
