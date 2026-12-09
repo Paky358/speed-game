@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 579,
+    data: "10 dicembre 2026",
+    titolo: "🏟️ Mini Asta: torna la curva dietro la porta",
+    descrizione: [
+      "🏃 Tolta la pista d'atletica: per essere tonda doveva passare lontano dalla porta, e nei gol dietro la porta si vedeva solo prato.",
+      "📣 In tutti gli stadi, dietro la porta, c'è di nuovo la curva piena di tifosi."
+    ]
+  },
+  {
     v: 578,
     data: "9 dicembre 2026",
     titolo: "🚁 Mini Asta: lo stadio visto dall'alto",

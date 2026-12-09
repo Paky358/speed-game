@@ -1568,8 +1568,9 @@
   // Negli altri stadi la tribuna di lato comincia dopo i cartelloni. In tutti la tribuna di lato è in penombra (SP_OMBRA): si intuiscono teste e colori, niente omini sdraiati
   // (le piste vere, controllate il 9 dic 2026: Olimpico azzurra (rifatta nel 2024), Maradona azzurra dal 2019 (Universiadi; prima rossa), Bentegodi (Verona, Chievo) e
   // Via del Mare (Lecce) azzurre, Adriatico (Pescara) rossa. Senza pista: Franchi, Dall'Ara (tolta nel 2015), Arechi, Friuli, Barbera, Sant'Elia (coperta), e gli stadi solo da calcio)
-  var PISTA_SQ = { Roma: "#2f6db0", Lazio: "#2f6db0", Napoli: "#2f86c8", Verona: "#2f6db0", Chievo: "#2f6db0", Lecce: "#2f6db0", Pescara: "#a23d2f" }, PISTA_M = 14, PISTA_F = 12, SP_OMBRA = 0.55, SP_SFOCA = 5;   // (PISTA_M: di quanto si allontana la tribuna di lato; PISTA_F: di quanto va indietro la curva)
-  function pistaDi(sq) { var c = PISTA_SQ[sq] || null; if (c && sq === "Napoli" && STAG_ATT && parseInt(STAG_ATT, 10) < 2019) c = "#a23d2f"; return c; }
+  var PISTA_SQ = { Roma: "#2f6db0", Lazio: "#2f6db0", Napoli: "#2f86c8", Verona: "#2f6db0", Chievo: "#2f6db0", Lecce: "#2f6db0", Pescara: "#a23d2f" }, PISTA_M = 14, SP_OMBRA = 0.55, SP_SFOCA = 5;   // (PISTA_M: di quanto si allontanano le tribune dai cartelloni di lato)
+  var PISTA_ACCESA = false;   // 🏃 (10 dic 2026: SPENTA. La pista tonda vera passa 26 m dietro la porta: nel gol e nelle parate dietro la porta restava solo prato, senza la curva coi tifosi. Il proprietario: «se deve venire brutta è meglio non farla». Per le foto: window.__pista = true)
+  function pistaDi(sq) { if (!PISTA_ACCESA && !window.__pista) return null; var c = PISTA_SQ[sq] || null; if (c && sq === "Napoli" && STAG_ATT && parseInt(STAG_ATT, 10) < 2019) c = "#a23d2f"; return c; }
   // 🚁 (9 dic 2026, il proprietario: «mi dà un po' fastidio che all'intervallo o appena si inizia la partita sugli spalti ci sono maglie casuali… una visuale
   // dall'alto che prende tutto lo stadio vuoto all'inizio») il campo intero della giornata è lo stadio visto dall'alto: due foto di Gemini con la stessa
   // inquadratura, vuoto e pieno (la folla scura, nessuna squadra). Si scaricano con gli spalti, quando arriva la giornata; finché non ci sono, il campo di
@@ -9400,35 +9401,78 @@
       var fondoX = function (m) { return 0.5 + sg * (0.47 + m / 111.7); };   // (m metri oltre la linea di fondo)
       function tre(X, Y, H) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0], q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
-      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = (sc && sc.pista) || null;
-      var off = pista ? PISTA_F : 0, XS0 = -0.02 - off / 111.7, XS1 = 1.02 + off / 111.7;   // 🏃 (con la pista: la curva più indietro, le tribune di lato fino agli angoli)
-      function pistaGiro() {   // 🏃 (9 dic 2026, il proprietario: «la pista d'atletica copre tutto il campo, non solo destra e sinistra») la pista fa tutto il giro:
-        // 8 corsie su un rettangolo con gli angoli tondi, stesa per terra, 1 m dopo i cartelloni (ai lati e dietro le porte); in metri dal centro del campo
-        var ai = 59, bi = 36.6, R = 10, L = 8 * 1.22, k;
-        function giro(o) {   // il bordo a o metri dal bordo interno, tutto il giro (i tratti dritti in più pezzi: in prospettiva restano attaccati al campo)
-          var a = ai + o, b = bi + o, r = R + o, cx = a - R, cy = b - R, pts = [], C = [[cx, cy, 0], [-cx, cy, 1], [-cx, -cy, 2], [cx, -cy, 3]];
-          C.forEach(function (c, i) {
-            for (var t = 0; t <= 6; t++) { var an = (c[2] + t / 6) * Math.PI / 2; pts.push([c[0] + r * Math.cos(an), c[1] + r * Math.sin(an)]); }
-            var n2 = C[(i + 1) % 4], e = pts[pts.length - 1], an2 = n2[2] * Math.PI / 2, s2 = [n2[0] + r * Math.cos(an2), n2[1] + r * Math.sin(an2)];
-            for (t = 1; t < 10; t++) pts.push([e[0] + (s2[0] - e[0]) * t / 10, e[1] + (s2[1] - e[1]) * t / 10]);
-          });
-          return pts.map(function (q) { return tre(0.5 + q[0] / 111.7, 0.5 + q[1] / 77.27, 0); });
+      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = sc && sc.pista && SPALTI.stato === 2 ? sc.pista : null;   // (la pista solo con gli spalti di Gemini)
+      var XS0 = -0.02, XS1 = 1.02;
+      function ovale(BC, BL, salta) {   // 🏃 (10 dic 2026, il proprietario: «sta anche davanti e dietro… deve effettivamente sembrare tonda. Se no… è meglio non farla»)
+        // la pista vera: l'anello dei 400 metri (due rettilinei di 84,39 m e due curve col raggio di 36,5 m: il campo ci sta dentro, la bandierina a un metro
+        // dalla prima corsia), 8 corsie. Le tribune la seguono tutto intorno a 3 m (di lato in penombra, come negli altri stadi) e dietro la porta lontana
+        // la curva dei tifosi è TONDA: ogni gradinata segue l'anello a spicchi, coi tifosi sempre in piedi, e ai fianchi sfuma nella penombra delle tribune.
+        // In metri dal centro del campo (x: verso la porta lontana è negativo)
+        var SX = 42.195, RI = 36.5, RO = RI + 8 * 1.22, RS = (0.958 - 0.5) * 77.27 + PISTA_M, R0 = RS + 0.6, k, i, j;
+        function G(x, y, H) { return tre(0.5 + x / 111.7, 0.5 + y / 77.27, H || 0); }
+        function anello(R, s) {   // il punto a s metri lungo l'anello di raggio R (partendo dal fianco sinistro della curva lontana), con la direzione verso fuori
+          var L1 = Math.PI * R, L2 = 2 * SX, T = 2 * (L1 + L2), a; s = ((s % T) + T) % T;
+          if (s < L1) { a = Math.PI / 2 + s / R; return [-SX + R * Math.cos(a), R * Math.sin(a), Math.cos(a), Math.sin(a)]; }
+          s -= L1; if (s < L2) return [-SX + s, -R, 0, -1];
+          s -= L2; if (s < L1) { a = -Math.PI / 2 + s / R; return [SX + R * Math.cos(a), R * Math.sin(a), Math.cos(a), Math.sin(a)]; }
+          s -= L1; return [SX - s, R, 0, 1];
         }
-        function via(pts, verso) { var i, n = pts.length; for (i = 0; i < n; i++) { var z = pts[verso < 0 ? n - 1 - i : i]; if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); } ctx.closePath(); }
-        var dentro = giro(0), fuori = giro(L);
-        ctx.beginPath(); via(giro(L + 3), 1); via(fuori, -1); ctx.fillStyle = "#1b2130"; ctx.fill();   // (fuori dalla pista: il buio dello stadio)
-        ctx.beginPath(); via(fuori, 1); via(dentro, -1); ctx.fillStyle = pista; ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 0.8; ctx.beginPath(); via(dentro, 1);
-        for (k = 1; k <= 8; k++) via(k === 8 ? fuori : giro(k * 1.22), 1);
-        ctx.stroke();
+        function giro(R, H) {   // l'anello sullo schermo (le curve in 48 pezzi, i rettilinei in 12: in prospettiva restano attaccati al campo)
+          var L1 = Math.PI * R, L2 = 2 * SX, pts = [];
+          [[0, L1, 48], [L1, L2, 12], [L1 + L2, L1, 48], [2 * L1 + L2, L2, 12]].forEach(function (g) { for (var n = 0; n < g[2]; n++) { var q = anello(R, g[0] + g[1] * n / g[2]); pts.push(G(q[0], q[1], H)); } });
+          return pts;
+        }
+        function via(pts) { pts.forEach(function (z, n) { if (n) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); }
+        var fuori = giro(RO), dentro = giro(RI);
+        ctx.beginPath(); ctx.rect(-5, -5, A.w + 10, A.h + 10); via(fuori); ctx.fillStyle = "#1b2130"; ctx.fill("evenodd");   // (fuori dalla pista: il buio dello stadio)
+        ctx.beginPath(); via(fuori); via(dentro); ctx.fillStyle = pista; ctx.fill("evenodd");
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 0.8; ctx.beginPath(); for (k = 0; k <= 8; k++) via(k === 0 ? dentro : k === 8 ? fuori : giro(RI + k * 1.22)); ctx.stroke();
+        // le tribune tutto intorno: strisce attaccate ai metri dell'anello (come le tribune di lato degli altri stadi), nelle curve più fitte
+        var prof = BL.prof, L1 = Math.PI * RS, L2 = 2 * SX;
+        [[0, L1, 36], [L1, L2, 12], [L1 + L2, L1, 36], [2 * L1 + L2, L2, 12]].forEach(function (pz) {
+          var NS = pz[2], dS = BL.lung / NS, Vs = BL.Vt / NS, n = Math.ceil(pz[1] / dS - 1e-9), cu = NS > 12 ? Math.ceil(Vs * prof / RS) : 0;   // (cu: nelle curve la striscia sborda un poco: fuori l'anello è più lungo)
+          for (var si = 0; si < n; si++) {
+            var s0 = pz[0] + si * dS, s1 = pz[0] + Math.min(pz[1], (si + 1) * dS), dv = Vs * (s1 - s0) / dS, v0 = (si % NS) * Vs, P0 = anello(RS, s0), P1 = anello(RS, s1);
+            var sa = G(P0[0], P0[1]), sb = G(P0[0] + P0[2] * prof, P0[1] + P0[3] * prof), sc2 = G(P1[0], P1[1]);
+            var xs = [sa[0], sb[0], sc2[0], sc2[0] + sb[0] - sa[0]], ys = [sa[1], sb[1], sc2[1], sc2[1] + sb[1] - sa[1]];
+            if (Math.max.apply(null, xs) < -2 || Math.min.apply(null, xs) > A.w + 2 || Math.max.apply(null, ys) < -2 || Math.min.apply(null, ys) > A.h + 2 || dv < 0.5) continue;
+            var fx = (sc2[0] - sa[0]) / dv, fy = (sc2[1] - sa[1]) / dv, ext = Math.min(30, Math.ceil(1.5 / Math.max(0.05, Math.sqrt(fx * fx + fy * fy))) + cu);
+            ctx.setTransform(A.d * (sb[0] - sa[0]) / BL.D, A.d * (sb[1] - sa[1]) / BL.D, A.d * fx, A.d * fy, A.d * sa[0], A.d * sa[1]);
+            ctx.drawImage(BL.s, 0, v0 / SP_SFOCA, BL.D / SP_SFOCA, (dv + ext) / SP_SFOCA, 0, 0, BL.D, dv + ext);
+          }
+        });
+        ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
+        ctx.globalAlpha = 1 - SP_OMBRA; ctx.beginPath(); via(giro(RS)); via(giro(RS + prof)); ctx.fillStyle = "#1b2130"; ctx.fill("evenodd"); ctx.globalAlpha = 1;   // (in penombra, come negli altri stadi)
+        // la curva lontana, tonda: 14 gradinate che seguono l'anello, a spicchi; ogni spicchio coi tifosi in piedi (dritti sullo schermo)
+        var NA = 24, du = BC.c.width / NA;
+        for (j = 13; j >= 0; j--) {
+          var Ra = R0 + j * 0.8, Rb = Ra + 0.8, Ha = 1.3 + j * 0.55, Hb = Ha + 0.55, rI = 13 - j, sy0 = BC.righe[rI], sh = BC.righe[rI + 1] - sy0;
+          for (i = 0; i < NA; i++) {
+            var f0 = Math.PI / 2 + Math.PI * i / NA, f1 = f0 + Math.PI / NA, dl = Math.abs(f0 + Math.PI / NA / 2 - Math.PI) * 180 / Math.PI, al = Math.min(1, (85 - dl) / 35);   // (ai fianchi sfuma)
+            if (al <= 0) continue;
+            var a0 = G(-SX + Ra * Math.cos(f0), Ra * Math.sin(f0), Ha), a1 = G(-SX + Ra * Math.cos(f1), Ra * Math.sin(f1), Ha), b0 = G(-SX + Rb * Math.cos(f0), Rb * Math.sin(f0), Hb), hR = a0[1] - b0[1];
+            if (hR < 0.4 || Math.max(a0[0], a1[0]) < -2 || Math.min(a0[0], a1[0]) > A.w + 2 || Math.max(a0[1], a1[1]) < -2 || Math.min(a0[1], a1[1]) - hR > A.h + 2) continue;
+            var dy = salta ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
+            ctx.globalAlpha = al; ctx.setTransform(A.d * (a1[0] - a0[0]) / du, A.d * (a1[1] - a0[1]) / du, 0, A.d * (hR + 0.6) / sh, A.d * a0[0], A.d * (a0[1] - hR + dy));
+            ctx.drawImage(BC.c, du * i, sy0, du, sh, 0, 0, du, sh);
+          }
+        }
+        ctx.globalAlpha = 1; ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
+        var cz = G(-SX - R0 - 14 * 0.8, 0, 1.3 + 14 * 0.55);
+        if (cz[1] > 0) { var gS = ctx.createLinearGradient(0, 0, 0, cz[1]); gS.addColorStop(0, "#0b0f1c"); gS.addColorStop(1, "#141a2c"); ctx.fillStyle = gS; ctx.fillRect(0, 0, A.w, cz[1] + 0.5); }   // (sopra la curva: il buio dello stadio)
+        ctx.beginPath(); via(giro(RS, 0)); via(giro(R0, 1.3)); ctx.fillStyle = "#2a3142"; ctx.fill("evenodd");   // (il muretto davanti alle tribune, tutto intorno)
+        [0.958, 0.042].forEach(function (yq) {   // i cartelloni di lato (più corti: agli angoli passa la pista)
+          var e0 = tre(0.05, yq, 0), e1 = tre(0.95, yq, 0), e2 = tre(0.95, yq, 0.9), e3 = tre(0.05, yq, 0.9);
+          ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
+        });
       }
       function buioLato(q) { var c0 = tre(XS0, q[0], 0), c1 = tre(XS1, q[0], 0), c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = "#1b2130"; ctx.fill(); return [c0, c1]; }
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
         var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), salta = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5 ? 1 : 0, cima = null, righe = [];
-        if (pista) { buioLato([0.958, 1.75]); buioLato([0.042, -0.75]); pistaGiro(); }   // 🏃 (prima il buio dei due lati, poi la pista intera sopra)
+        if (pista) ovale(BC, BL, salta); else {   // 🏃 (gli stadi con la pista: l'anello tondo; gli altri come prima)
         [[0.958, 1.75], [0.042, -0.75]].forEach(function (q) {   // le tribune ai lati: dal bordo campo in fuori, col cartellone
-          var cc = pista ? [tre(XS0, q[0], 0), tre(XS1, q[0], 0)] : buioLato(q), c0 = cc[0], c1 = cc[1], c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0);
-          var sgY = q[1] > q[0] ? 1 : -1, Ys = pista ? q[0] + sgY * PISTA_M / 77.27 : q[0];   // (dove comincia la tribuna)
+          var cc = buioLato(q), c0 = cc[0], c1 = cc[1], c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0);
+          var sgY = q[1] > q[0] ? 1 : -1, Ys = q[0];   // (dove comincia la tribuna)
           if (BL) {   // 🏟️ (9 dic 2026, gli spalti di Gemini) la tribuna a strisce sottili lungo il campo: ogni striscia è attaccata ai suoi metri di campo
             // (dalla linea laterale in fuori), con la sua misura e la sua pendenza, quindi si stringe con la distanza e resta ferma sul campo quando la
             // telecamera si muove: da ogni inquadratura è la stessa tribuna. Le file partono dalla linea laterale (la prima fila è vicina al campo)
@@ -9448,17 +9492,16 @@
           // con la telecamera che si muove scivolava sotto la tribuna. Ora la trama si sposta e si ingrandisce insieme alla tribuna (una sola riempitura, come prima: niente
           // rotazioni, costa uguale), con gli spettatori in piedi e le file lungo la linea laterale
           var patV = ctx.createPattern(tileV, "repeat"), oV = tre(0.5, q[0], 0), bV = tre(0.5, q[0] + (q[1] > q[0] ? 0.0235 : -0.0235), 0), kV = Math.max(0.15, Math.min(3, Math.abs(bV[0] - oV[0]) / 18));   // (3 file della trama = 1,6 m di tribuna, lì dove la tribuna incontra metà campo)
-          var d0 = pista ? tre(XS0, Ys, 0) : c0, d1 = pista ? tre(XS1, Ys, 0) : c1;   // (con la pista, la tribuna comincia dopo)
+          var d0 = c0, d1 = c1;
           if (patV && patV.setTransform) { patV.setTransform(new DOMMatrix([kV, 0, 0, kV, oV[0], oV[1]])); ctx.beginPath(); ctx.moveTo(d0[0], d0[1]); ctx.lineTo(d1[0], d1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = patV; ctx.fill(); }
           ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
           }
-          if (pista) { var w0 = tre(XS0, Ys, 0), w1 = tre(XS1, Ys, 0), w2 = tre(XS1, Ys, 1.1), w3 = tre(XS0, Ys, 1.1); ctx.beginPath(); ctx.moveTo(w0[0], w0[1]); ctx.lineTo(w1[0], w1[1]); ctx.lineTo(w2[0], w2[1]); ctx.lineTo(w3[0], w3[1]); ctx.closePath(); ctx.fillStyle = "#2a3142"; ctx.fill(); }   // (il muretto davanti alla tribuna)
           var e0 = tre(0.02, q[0], 0), e1 = tre(0.98, q[0], 0), e2 = tre(0.98, q[0], 0.9), e3 = tre(0.02, q[0], 0.9);
           ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
         });
-        if (BC) { var fB = tre(fondoX(7.5 + off), Y0, 1.3), fB2 = tre(fondoX(7.5 + off), Y1, 1.3), fT = tre(fondoX(7.5 + off + 14 * 0.8), Y0, 1.3 + 14 * 0.55); ctx.fillStyle = "#1b2130"; ctx.fillRect(Math.min(fB[0], fB2[0]), fT[1] - 3, Math.abs(fB[0] - fB2[0]), fB[1] - fT[1] + 3); }   // (dietro le file il buio: quando saltano non si vede il prato)
+        if (BC) { var fB = tre(fondoX(7.5), Y0, 1.3), fB2 = tre(fondoX(7.5), Y1, 1.3), fT = tre(fondoX(7.5 + 14 * 0.8), Y0, 1.3 + 14 * 0.55); ctx.fillStyle = "#1b2130"; ctx.fillRect(Math.min(fB[0], fB2[0]), fT[1] - 3, Math.abs(fB[0] - fB2[0]), fB[1] - fT[1] + 3); }   // (dietro le file il buio: quando saltano non si vede il prato)
         for (j = 13; j >= 0; j--) {
-          var Xa = fondoX(7.5 + off + j * 0.8), Xb = fondoX(7.5 + off + (j + 1) * 0.8), a0 = tre(Xa, Y0, 1.3 + j * 0.55), a1 = tre(Xa, Y1, 1.3 + j * 0.55), b0 = tre(Xb, Y0, 1.3 + (j + 1) * 0.55);
+          var Xa = fondoX(7.5 + j * 0.8), Xb = fondoX(7.5 + (j + 1) * 0.8), a0 = tre(Xa, Y0, 1.3 + j * 0.55), a1 = tre(Xa, Y1, 1.3 + j * 0.55), b0 = tre(Xb, Y0, 1.3 + (j + 1) * 0.55);
           var hR = a0[1] - b0[1], dy = salta ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
           var xl = Math.min(a0[0], a1[0]), xr = Math.max(a0[0], a1[0]); righe[j] = { xl: xl, xr: xr, top: b0[1], bot: a0[1] };
           if (hR > 0.4) { if (BC) { var rI = 13 - j; ctx.drawImage(BC.c, 0, BC.righe[rI], BC.c.width, BC.righe[rI + 1] - BC.righe[rI], xl, b0[1] + dy, xr - xl, hR + 0.6); }   // 🏟️ (gli spalti di Gemini: ogni gradinata è UNA fila di tifosi della foto, intera, così dopo il gol saltano tutti insieme)
@@ -9474,8 +9517,9 @@
             ctx.fillStyle = kw.a || "#888"; ctx.fillRect(xw - sz * 0.45, yw - sz, sz * 0.9, sz); ctx.fillStyle = "#f1c27d"; ctx.beginPath(); ctx.arc(xw, yw - sz * 1.3, sz * 0.38, 0, Math.PI * 2); ctx.fill();
           }
         }
-        var m0 = tre(fondoX(5.6 + off), Y0, 0), m1 = tre(fondoX(7.5 + off), Y0, 1.3), m2 = tre(fondoX(5.6 + off), Y1, 0);   // (il muretto sotto la curva)
+        var m0 = tre(fondoX(5.6), Y0, 0), m1 = tre(fondoX(7.5), Y0, 1.3), m2 = tre(fondoX(5.6), Y1, 0);   // (il muretto sotto la curva)
         ctx.fillStyle = "#2a3142"; ctx.fillRect(m0[0], m1[1], m2[0] - m0[0], m0[1] - m1[1]);
+        }
       }
       // i cartelloni a bordo campo: pannelli luminosi coi colori di chi attacca, uno sì e uno no
       for (j = 0; j < 17; j++) {
