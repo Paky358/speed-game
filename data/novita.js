@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 572,
+    data: "9 dicembre 2026",
+    titolo: "📚 Il Quiz: 494 domande nuove",
+    descrizione: [
+      "📚 Altre cinque categorie crescono: Serie e programmi TV (219 domande), Corpo umano e biologia (205), Scienza (204), Arte (202) e Cinema (202).",
+      "⭐ Anche qui almeno 60 domande facili, 60 medie e 60 difficili per ogni categoria: le stesse domande tornano molto più di rado.",
+      "🔎 Ogni domanda nuova è stata controllata su due fonti diverse, e sono state tolte quelle già presenti in un'altra categoria.",
+      "🧩 Qualche esempio: di che colore è la pelle sotto il pelo dell'orso polare, perché in auto si è al riparo da un fulmine, quale cocktail beve il Drugo ne «Il grande Lebowski», su quale isola delle Hawaii è stato girato «Lost»."
+    ]
+  },
+  {
     v: 571,
     data: "9 dicembre 2026",
     titolo: "📚 Il Quiz: 659 domande nuove",
