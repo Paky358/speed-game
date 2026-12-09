@@ -59,7 +59,8 @@
       var rr = R(r), b = r.querySelector(".st-pf-nome b"), sq = r.querySelector(".st-pf-sq"), v = r.querySelector(".st-pf-v b"), fv = r.querySelector(".st-pf-fv b");
       if (rr.height < 29) no("su " + nome + " la riga " + (i + 1) + " è alta solo " + Math.round(rr.height) + " px");
       if (i && rr.top < R(righe[i - 1]).bottom - 0.5) no("su " + nome + " la riga " + (i + 1) + " sta sopra quella prima");
-      if (R(b).bottom > R(sq).top + 1) no("su " + nome + " il nome «" + b.textContent + "» tocca la squadra");
+      var bPad = parseFloat(w.getComputedStyle(b).paddingBottom) || 0;   // (dal 25 nov, v431, il nome ha sotto uno spazio vuoto per la coda di g, j, p col margine negativo uguale: le lettere finiscono prima)
+      if (R(b).bottom - bPad > R(sq).top + 1) no("su " + nome + " il nome «" + b.textContent + "» tocca la squadra");
       [b, sq, v, fv].forEach(function (e) { var er = R(e); if (er.top < rr.top - 1 || er.bottom > rr.bottom + 1) no("su " + nome + " nella riga " + (i + 1) + " «" + e.textContent + "» esce dalla riga"); });
       var fg = r.querySelector(".st-pf-busto"); if (fg) { var fr = R(fg); if (fr.top < rr.top - 1 || fr.bottom > rr.bottom + 1 || fr.right > R(b).left + 1) no("su " + nome + " nella riga " + (i + 1) + " la figurina esce dalla riga o copre il nome"); }
       if (r.querySelector(".st-pf-v small, .st-pf-fv small")) no("su " + nome + " la riga " + (i + 1) + " ripete «voto» sopra i numeri");
