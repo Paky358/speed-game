@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 574,
+    data: "9 dicembre 2026",
+    titolo: "⚽ Mini Asta: il campo a tutto schermo",
+    descrizione: [
+      "📱 Nella giornata di Serie A il campo va da un bordo all'altro del telefono, con gli angoli dritti: più grande, niente più sfondo ai lati.",
+      "🏷️ I nomi dei calciatori restano sempre dentro lo schermo."
+    ]
+  },
+  {
     v: 573,
     data: "9 dicembre 2026",
     titolo: "🎱 Biliardo online: la stecca dell'altro scivola",

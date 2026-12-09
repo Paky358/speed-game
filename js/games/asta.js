@@ -768,6 +768,7 @@
     ".st-gio{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;margin:10px 8px 10px;padding:8px;border-radius:16px;background:rgba(4,8,22,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}",
     ".st-gio-tab{position:relative;width:100%;flex:none;margin-bottom:6px;}",
     ".st-az-box{position:relative;flex:none;margin-bottom:8px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.45);}",
+    ".st-az-box.pieno{border-radius:0;box-shadow:0 6px 16px rgba(0,0,0,.45);}.st-rivela.zona .st-az-box.pieno::before{border-radius:0;}",   // 📐 (9 dic 2026) il campo a tutto schermo: angoli dritti
     ".st-az{position:absolute;left:0;top:0;width:100%;height:100%;}",
     ".st-ris{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:6px;}",
     ".st-ris-p{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 0 2px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1.1;white-space:nowrap;overflow:hidden;}",
@@ -4987,7 +4988,7 @@
   // uguali su tutti i telefoni, anche per chi arriva dopo
   // 📐 (15 nov 2026, il proprietario: «il campo serve grande») il campo della giornata può essere alto fino a 1,8 volte la sua larghezza (prima 1,6: sui
   // telefoni alti avanzava spazio sotto le partite); a circa 1,68 il campo disegnato ha le proporzioni vere
-  var CAMPO_ALTO = 1.8;
+  var CAMPO_ALTO = 1.8, CAMPO_PIENO = true;   // 📐 (CAMPO_PIENO: il campo della giornata da un bordo all'altro dello schermo; false = dentro il riquadro, come prima del 9 dic 2026)
   var CR_PRIMA = 700, CR_PASSO = 1300, CR_SALE = 800, CR_FINE = 2200;
   function classificaRose(R, ordine, poi) {
     var el = R.el, n = ordine.length, righe = Math.max(1, Math.ceil(n / 2)), vis = Math.min(2, righe), GAP = 8;
@@ -5163,8 +5164,16 @@
     R.gioTab.classList.toggle("basso", basso);
     hc = Math.max(140, hc);
     var lc = hc < w * 1.2 && hc >= w * 0.84 ? Math.round(hc / 1.2) : 0;   // (poca altezza, telefono piccolo e tanti: il campo un po' più stretto, ma sempre in verticale)
-    R.azBox.style.height = hc + "px"; R.azBox.style.width = lc ? lc + "px" : ""; R.azBox.style.margin = lc ? "0 auto 8px" : "";
-    R.az = R.az || campoAzioni(el, R.azBox); R.az.ps = !!R.prosp;   // 📐 (la prospettiva: solo per chi ce l'ha)
+    // 📐 IL CAMPO A TUTTO SCHERMO (9 dic 2026, il proprietario: «perché non prende tutto il telefono il campo?»): largo da un bordo all'altro
+    // dello schermo, con gli angoli dritti (classe «pieno»), finché resta in verticale (alto almeno 1,06 volte la larghezza: il campo è in verticale da 1,05; sotto, come
+    // prima). L'altezza non cambia. I nomi sul campo restano a 6 pixel dal bordo (R.az.bordo): non escono mai dallo schermo
+    var gR = R.gio.getBoundingClientRect(), rR = R.radice.getBoundingClientRect(), gS = getComputedStyle(R.gio);
+    var mL = Math.max(0, Math.round(gR.left - rR.left + (parseFloat(gS.paddingLeft) || 0))), mR = Math.max(0, Math.round(rR.right - gR.right + (parseFloat(gS.paddingRight) || 0)));
+    var pieno = CAMPO_PIENO && rR.width > 0 && hc >= (w + mL + mR) * 1.06;
+    R.azBox.classList.toggle("pieno", pieno); R.azBox.style.height = hc + "px";
+    if (pieno) { R.azBox.style.width = ""; R.azBox.style.margin = "0 " + (-mR) + "px 8px " + (-mL) + "px"; }
+    else { R.azBox.style.width = lc ? lc + "px" : ""; R.azBox.style.margin = lc ? "0 auto 8px" : ""; }
+    R.az = R.az || campoAzioni(el, R.azBox); R.az.ps = !!R.prosp; R.az.bordo = pieno ? 6 : 2;   // 📐 (la prospettiva: solo per chi ce l'ha)
     var misti = []; A.partite.forEach(function (P2) { misti.push(kitDi(P2.c, false), kitDi(P2.f, false)); }); R.az.umore("inizio", misti);   // 🏟️ (lo stadio si riempie, coi colori di tutta la giornata)
     R.az.misura(); if (R.az.ps) R.az.fermo(null);   // 🏟️ (in prospettiva: lo stadio che si riempie, finché parte la prima azione)
     if (!gia) svuotaNodo(R.gioTab);
@@ -9563,7 +9572,7 @@
       if (chi && NOME_CHI) return etichetta2(testo, chi, x, ybasso, col, fs);
       ctx.font = "900 " + fs + "px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       var w = ctx.measureText(testo).width + fs * 0.9, h = fs * 1.45, k = h / 2, y = ybasso - k, punta = x;
-      x = Math.max(w / 2 + 2, Math.min(A.w - w / 2 - 2, x)); y = Math.max(k + 2, y);
+      var bo = A.bordo || 2; x = Math.max(w / 2 + bo, Math.min(A.w - w / 2 - bo, x)); y = Math.max(k + 2, y);
       ctx.beginPath(); ctx.moveTo(x - w / 2 + k, y - k); ctx.lineTo(x + w / 2 - k, y - k); ctx.arc(x + w / 2 - k, y, k, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x - w / 2 + k, y + k); ctx.arc(x - w / 2 + k, y, k, Math.PI / 2, Math.PI * 1.5); ctx.closePath();
       ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.stroke();
       var pp = Math.max(x - w / 2 + k, Math.min(x + w / 2 - k, punta)); ctx.beginPath(); ctx.moveTo(pp - 4, y + k - 0.5); ctx.lineTo(pp + 4, y + k - 0.5); ctx.lineTo(pp, y + k + 4); ctx.closePath(); ctx.fill();
@@ -9573,7 +9582,7 @@
       var f2 = Math.max(7.5, Math.round(fs * 0.74 * 2) / 2);
       ctx.font = "900 " + fs + "px system-ui,sans-serif"; var w1 = ctx.measureText(testo).width; ctx.font = "800 " + f2 + "px system-ui,sans-serif"; var w2 = ctx.measureText(chi).width;
       var w = Math.max(w1, w2) + fs * 0.9, h = fs * 1.15 + f2 * 1.2 + fs * 0.25, r = Math.min(h / 2, fs * 0.72), y = ybasso - h, punta = x;
-      x = Math.max(w / 2 + 2, Math.min(A.w - w / 2 - 2, x)); y = Math.max(2, y);
+      var bo = A.bordo || 2; x = Math.max(w / 2 + bo, Math.min(A.w - w / 2 - bo, x)); y = Math.max(2, y);
       ctx.beginPath(); ctx.moveTo(x - w / 2 + r, y); ctx.arcTo(x + w / 2, y, x + w / 2, y + h, r); ctx.arcTo(x + w / 2, y + h, x - w / 2, y + h, r); ctx.arcTo(x - w / 2, y + h, x - w / 2, y, r); ctx.arcTo(x - w / 2, y, x + w / 2, y, r); ctx.closePath();
       ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.stroke();
       var pp = Math.max(x - w / 2 + r, Math.min(x + w / 2 - r, punta)); ctx.beginPath(); ctx.moveTo(pp - 4, y + h - 0.5); ctx.lineTo(pp + 4, y + h - 0.5); ctx.lineTo(pp, y + h + 4); ctx.closePath(); ctx.fill();
