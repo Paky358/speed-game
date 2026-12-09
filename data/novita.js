@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 576,
+    data: "9 dicembre 2026",
+    titolo: "🏟️ Mini Asta: gli spalti nuovi",
+    descrizione: [
+      "👥 Nella giornata di Serie A la curva e le tribune sono piene di tifosi disegnati bene, coi colori della squadra di casa e un settore per gli ospiti.",
+      "🎥 Sulle rimesse le tribune ai lati restano attaccate al campo mentre la telecamera si muove.",
+      "🎉 Dopo il gol la curva salta tutta insieme, fila per fila."
+    ]
+  },
+  {
     v: 575,
     data: "9 dicembre 2026",
     titolo: "🎱 Biliardo: più difficile, come quello vero",
