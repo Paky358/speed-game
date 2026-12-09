@@ -102,7 +102,7 @@
           var fuori = CONS.split("").filter(function (ch) { return !P.chiamate[ch] && dentro.indexOf(ch) < 0 && "JKWXY".indexOf(ch) < 0; });
           var sb = !sbaglio[P.manche] && P.manche % 2 === 0 && fuori.length;   // nelle manche pari una consonante che non c'è
           var c = sb ? fuori[0] : dentro[0];
-          if (f === "express" && Object.keys(P.chiamate).length > 7) { var bf = tasto(w, /Mi fermo/); if (bf) { tocca(w, bf); c = null; } }
+          if (f === "express" && (Object.keys(P.chiamate).length > 7 || !dentro.length)) {   /* (anche a consonanti finite: 8 dic 2026, 3 spicchi Express) */ var bf = tasto(w, /Mi fermo/); if (bf) { tocca(w, bf); c = null; } }
           if (c && lettera(w, c)) { if (sb) sbaglio[P.manche] = 1; tocca(w, lettera(w, c)); await W.dorme(700); var b2 = lettera(w, c); if (b2 && P.fase === f) tocca(w, b2); }
         }
         else if (f === "vocale") { var vv = P.frase.split("").map(base).filter(function (ch) { return VOC.indexOf(ch) >= 0 && !P.chiamate[ch]; })[0]; if (vv) { tocca(w, lettera(w, vv)); await W.dorme(600); var b3 = lettera(w, vv); if (b3 && P.fase === f) tocca(w, b3); } }

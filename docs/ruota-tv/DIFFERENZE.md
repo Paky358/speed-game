@@ -1,12 +1,12 @@
 # La nostra Ruota e quella di Gerry Scotti: cosa è diverso
 
-Scritto l'8 dicembre 2026, aggiornato dopo che il proprietario ha tolto la finale e la busta.
+Scritto l'8 dicembre 2026, aggiornato dopo che il proprietario ha tolto la finale e la busta e (stesso giorno, novità v567) ha scelto l'Express e i giochi veloci come in TV.
 Queste cose NON le ho cambiate: le sceglie il proprietario. Le fonti sono in REGOLE.md.
 Una riga per differenza: prima cosa fa il programma, poi cosa facciamo noi.
 
-1. **Giochi veloci.** In TV: 5 manche normali e 5 giochi veloci col pulsante. Da noi: una frase lampo all'inizio e un gioco veloce prima di ogni manche; le manche sono 3, 4 o 5.
-2. **Giochi veloci a tema.** In TV: tanti (GiraMondo, musica, animali, Triplete…). Da noi: solo la frase lampo e il GiraMondo.
-3. **Express.** In TV: 3 spicchi Express; chi chiama una lettera che non c'è finisce l'Express (le fonti non parlano di Bancarotta). Da noi: 1 spicchio, e chi sbaglia va in Bancarotta (come nella versione americana).
+1. **Giochi veloci.** In TV: 5 manche normali e 5 giochi veloci col pulsante. Da noi (dalla v567): una frase lampo all'inizio, poi due giochi veloci prima di ogni manche (uno a tema e la frase lampo); le manche sono 3, 4 o 5. ✅ Scelto dal proprietario.
+2. **Giochi veloci a tema.** In TV: tanti (GiraMondo, musica, animali, Triplete…). Da noi (dalla v567): GiraMondo, Il Regno degli Animali, Il round musicale, La Ruota delle feste, La biblioteca; il Triplete no (scelta del proprietario). ✅
+3. **Express.** In TV: 3 spicchi Express; chi chiama una lettera che non c'è finisce l'Express. Da noi (dalla v567) uguale: 3 spicchi, un errore e si scende, si perde il turno ma i soldi restano, niente Bancarotta. ✅ Scelto dal proprietario.
 4. **Mistero.** In TV: gli spicchi del Mistero nella 3ª e nella 4ª manche. Da noi: uno spicchio solo, in una delle ultime manche (l'altra è il CruciRuota).
 5. **Giro finale veloce.** In TV: le fonti italiane non lo descrivono. Da noi: l'ultima manche la ruota gira una volta sola, una lettera a testa e 5 secondi per decidere (viene dalla versione americana).
 6. **Finale.** In TV: chi vince la puntata gioca da solo la «Ruota delle Meraviglie» per un premio in euro. Da noi: dall'8 dicembre niente finale e niente busta, vince chi ha il totale più alto.

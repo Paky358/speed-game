@@ -5,7 +5,7 @@
    Vince chi accumula di più in tutte le manche.
    I round speciali del programma vero (si accendono e si spengono nelle regole, accesi di base):
    - "Prenota", la frase lampo in apertura di ogni manche: le lettere compaiono da sole, chi la sa prenota;
-   - lo spicchio "Express": niente più giri, 1.000 a consonante, ma un errore è Bancarotta;
+   - 3 spicchi "Express": niente più giri, 1.000 a consonante; un errore e l'Express finisce (perdi il turno, i soldi restano);
    - l'ultimo round veloce: la ruota gira una volta sola, una lettera a testa e 5 secondi per risolvere;
    - (SPENTE dall'8 dic 2026: FINALE e BUSTA) la finale per tutti, 3 tabelloni ognuno sul suo telefono, poi la busta di chi vince;
    - ❓ lo spicchio Mistero nelle ultime due manche normali (+10.000 o Bancarotta, lo decide l'host solo quando si apre).
@@ -38,7 +38,16 @@
   var T_LAMPO_RISOLVI = 35000, LAMPO_ULTIMA = 5000;   // tempo per scriverla (8 dic 2026: +15 s, era 20); uscite tutte le lettere, quanto si aspetta ancora
   var TRI_BONUS = 2000, CRUCI_PAROLA = 500;           // il Triplete (tutte e 3 alla stessa persona) e ogni parola del CruciRuota
   var LAMPO_PRIMA_TEMA = 3400, CRUCI_PASSO = 1100;  // i giochi a tema: un attimo in più per leggere cosa sono; il CruciRuota ha tante lettere
-  var SCALETTA = ["mondo", "classica"];   // 🔔 (27 nov 2026, il proprietario) all'inizio SOLO la frase lampo; tra una manche e l'altra uno di questi. Il CruciRuota dall'8 dic 2026 è una manche vera (come in TV: vedi cruciManche), non più un gioco veloce. Il Triplete (3 di fila) e la Ruota del tempo non ci sono più: le frasi della Ruota del tempo sono una categoria delle manche («ANNO 79»)
+  // 🎪 (8 dic 2026, il proprietario: «più giochi veloci col pulsante tra le manche», come in TV) i giochi veloci a tema: frasi lampo
+  // di una categoria sola. Prima della manche 1 la frase lampo; prima di ogni altra manche DUE giochi veloci: uno a tema (a turno,
+  // in ordine sparso: GiraMondo o uno di questi) e poi la frase lampo, che decide chi comincia la manche
+  var TEMI = {
+    animali: { c: ["Animali"], ico: "🐾", tit: "IL REGNO DEGLI ANIMALI", nome: "Il Regno degli Animali!", sotto: "Una frase sugli animali. Chi la sa prenota", spiega: "Una frase sul mondo degli animali." },
+    musica: { c: ["Canzoni italiane"], ico: "🎵", tit: "IL ROUND MUSICALE", nome: "Il round musicale!", sotto: "Il titolo di una canzone italiana. Chi la sa prenota", spiega: "Il titolo di una canzone italiana famosa." },
+    feste: { c: ["Feste e tradizioni"], ico: "🎄", tit: "LA RUOTA DELLE FESTE", nome: "La Ruota delle feste!", sotto: "Feste e tradizioni. Chi la sa prenota", spiega: "Una festa, una tradizione, un momento da festeggiare." },
+    libri: { c: ["Libri e romanzi"], ico: "📚", tit: "LA BIBLIOTECA", nome: "La biblioteca!", sotto: "Il titolo di un libro famoso. Chi la sa prenota", spiega: "Il titolo di un libro o di un romanzo famoso." }
+  };
+  var SCALETTA = ["mondo", "animali", "musica", "feste", "libri"];   // 🔔 (27 nov 2026, il proprietario) all'inizio SOLO la frase lampo. Il CruciRuota dall'8 dic 2026 è una manche vera (come in TV: vedi cruciManche), non più un gioco veloce. Il Triplete (3 di fila) e la Ruota del tempo non ci sono più: le frasi della Ruota del tempo sono una categoria delle manche («ANNO 79»)
   var EXPRESS_V = 1000;                            // l'Express: ogni consonante vale 1.000
   var BONUS_VELOCE = 1000;                         // il round veloce: lo spicchio + 1.000 a consonante
   var T_VEL_LETTERA = 12000, T_VEL_DECIDI = 5000, T_VEL_RISOLVI = 35000;   // (8 dic 2026: per scrivere la frase +15 s, era 20)
@@ -80,21 +89,21 @@
   }
   var COL = 12, RIGHE = 4;
   var PARTITE_SALVATE = {}, INCASSI = {};
-  // la ruota: 24 spicchi (valori, 2 Bancarotta, 1 Passa, 1 Jolly, 1 Raddoppia (i soldi della manche × 2); con l'Express uno dei 300 diventa "Express")
+  // la ruota: 24 spicchi (valori, 2 Bancarotta, 1 Passa, 1 Jolly, 1 Raddoppia (i soldi della manche × 2); con l'Express tre spicchi, un 300 e due 400, diventano "Express")
   var SPICCHI = [
     { v: 500 }, { s: "raddoppia" }, { s: "bancarotta" }, { v: 700 }, { v: 400 }, { v: 250 },
     { v: 800 }, { s: "passa" }, { v: 350 }, { v: 600 }, { v: 1000 }, { v: 300 },
     { s: "jolly" }, { v: 450 }, { v: 200 }, { v: 900 }, { s: "bancarotta" }, { v: 500 },
     { v: 650 }, { v: 2000 }, { v: 400 }, { v: 550 }, { v: 300 }, { v: 750 }
   ];
-  var POSTO_EXPRESS = 11;
+  var POSTI_EXPRESS = [4, 11, 20];   // 🚂 (8 dic 2026, il proprietario: «come in TV») 3 spicchi Express, lontani tra loro
   // ❓ lo spicchio Mistero (nelle ultime due manche normali): un 300 diventa Mistero; si gioca come un 1.000 e,
   // se la consonante c'è, si può aprire: metà delle volte +10.000, metà Bancarotta. Aperto, torna un 1.000 normale.
   var POSTO_MISTERO = 22, MIST_V = 1000, MIST_PREMIO = 10000;
   // 🔒 «La so!»: chi aspetta il suo turno blocca in segreto la soluzione (una volta per manche, mai nei giochi veloci).
   // Si può solo finché è scoperto meno del 40% delle lettere; vale 500 a tabellone vuoto e giù dritto fino a 0 al 40%
   // (lo decide il momento in cui la blocchi). A fine manche: giusta = + il valore; sbagliata = − metà del valore (31 ott 2026)
-  var SPIEGA_MS = { "lampo:classica": 6000, "lampo:mondo": 6500, "lampo:cruci": 7000, manche: 4500, cruci: 7500, veloce: 6500, express: 7000, buste: 5000 };   // 📖 quanto resta aperta la finestra
+  var SPIEGA_MS = { "lampo:classica": 6000, "lampo:mondo": 6500, "lampo:animali": 6000, "lampo:musica": 6000, "lampo:feste": 6000, "lampo:libri": 6000, "lampo:cruci": 7000, manche: 4500, cruci: 7500, veloce: 6500, express: 7000, buste: 5000 };   // 📖 quanto resta aperta la finestra
   var SPIEGA_PRIMA = { manche: 3000 };   // (la prima manche spiega anche come si gioca: un po' di più)
   var SEG_MAX = 500, SEG_QUOTA = 0.4, SEG_GRAZIA = 20000;   // (SEG_GRAZIA: un «La so!» toccato poco prima di una lettera nuova vale ancora quanto diceva il tasto)
   // quanto vale bloccarla adesso (q = parte delle lettere già scoperte, da 0 a 1); 0 = non si può più
@@ -108,7 +117,7 @@
   // mist: null (niente Mistero), "on" (da aprire), "aperto" (già aperto: vale 1.000)
   function spicchiDi(express, mist) {
     return SPICCHI.map(function (s, i) {
-      if (express && i === POSTO_EXPRESS) return { s: "express", v: EXPRESS_V };
+      if (express && POSTI_EXPRESS.indexOf(i) >= 0) return { s: "express", v: EXPRESS_V };
       if (mist && i === POSTO_MISTERO) return mist === "aperto" ? { v: MIST_V } : { s: "mistero", v: MIST_V };
       return s;
     });
@@ -232,6 +241,8 @@
   function lampoOk(x) { return !!x.l || media(x); }   // le frasi lampo: quelle medie, più le famose e corte (l: 1) che nelle manche si indovinerebbero subito
   // i contenuti dei giochi a tema (data/ruota-speciali.js) e la frase che finisce sul tabellone
   function listaSp(tipo) { var l = tipo === "tempo" ? window.SG_RUOTA_TEMPO : tipo === "mondo" ? window.SG_RUOTA_MONDO : tipo === "cruci" ? window.SG_RUOTA_CRUCI : null; return Array.isArray(l) ? l : []; }
+  // un gioco veloce si può fare se ci sono i suoi contenuti (quelli a tema: almeno una frase lampo della categoria)
+  function temaOk(t) { return TEMI[t] ? frasi().some(function (x) { return TEMI[t].c.indexOf(x.c) >= 0 && lampoOk(x); }) : listaSp(t).length > 0; }
   function chiaveSp(tipo, it) { return tipo === "cruci" ? it.p.join("|").toUpperCase() : String(it.f).toUpperCase(); }
   function annoTesto(a) { a = Math.round(+a || 0); return a < 0 ? -a + " a.C." : String(a); }   // (gli anni senza il punto delle migliaia)
   // 🧩 (28 nov 2026, il proprietario: «le parole si devono incastrare tra di loro… una lettera posizionata in un punto preciso
@@ -318,7 +329,7 @@
       lampo: null, exp: false, expTot: 0, veloce: false, velValore: 0, fin: null,
       mist: null, mres: null, firma: null, ultimaAmica: false, amiche: 0, segrete: {},
       // la scaletta dei giochi veloci: in ordine sparso, solo quelli che hanno i contenuti
-      scaletta: window.__RUOTA_SCALETTA ? window.__RUOTA_SCALETTA.slice() : ["classica"].concat(mischiaArr(SCALETTA.filter(function (t) { return t === "classica" || listaSp(t).length; }))) };
+      scaletta: window.__RUOTA_SCALETTA ? window.__RUOTA_SCALETTA.slice() : mischiaArr(SCALETTA.filter(temaOk)), vecchia: !!window.__RUOTA_SCALETTA, lampoCoda: [] };   // (vecchia: le prove di prima, un gioco veloce per manche)
     // il Mistero: chi lo apre vince o va in Bancarotta, a sorte (lo decide l'host solo quando viene aperto). Per le prove si può forzare.
     P.sorteMistero = function () { return Math.random() < 0.5; };
     function g() { return P.giocatori[P.turno]; }
@@ -377,6 +388,7 @@
       if (tipo === "tempo" && (it = pescaSp("tempo"))) { fr = String(it.f).toUpperCase(); cat = annoTesto(it.anno); }
       else if (tipo === "mondo" && (it = pescaSp("mondo"))) { fr = String(it.f).toUpperCase(); cat = it.paese + ": " + String(it.parola).toUpperCase(); }
       else if (tipo === "cruci" && (it = pescaSp("cruci")) && it.s) { fr = griglia(it); cat = it.c; }   // 🧩 il cruciverba
+      else if (TEMI[tipo]) { x = pesca(function (y) { return lampoOk(y) && TEMI[tipo].c.indexOf(y.c) >= 0; }); if (TEMI[tipo].c.indexOf(x.c) >= 0) { fr = x.f; cat = x.c; } }   // 🎪 a tema
       else if (tipo === "triplete") {
         var c = tri ? tri.c : catTriplete();
         if (c) { x = pesca(function (y) { return lampoOk(y) && y.c === c; }); fr = x.f; cat = x.c; tri = tri || { n: 0, di: 3, c: c, vinti: {}, ultimo: null }; tri.n++; }
@@ -386,6 +398,7 @@
       fr.split("").forEach(function (ch, k) { if (eLettera(ch)) pos.push(k); });
       var L = { tipo: tipo, frase: fr, cat: cat, pos: mischiaArr(pos), n: 0, T: [Date.now()], fuori: {}, chi: null, cand: [], prove: 0, vince: null };
       if (tri) L.tri = tri;
+      if (P.lampoCoda && P.lampoCoda.length) L.poi = 1;   // (dopo c'è un altro gioco veloce: chi vince questo non comincia la manche)
       if (tipo === "cruci") { L.ok = it.p.map(function () { return 0; }); L.parole = {}; L.par = it.p.map(function (w, i) { return { p: String(w).toUpperCase(), celle: celleParola(it, i) }; }); }
       return L;
     }
@@ -393,6 +406,7 @@
       P.lampo = L; P.fase = "lampo";
       P.msg = L.tipo === "tempo" ? "⏳ La ruota del tempo! Cosa è successo nel " + L.cat + "? Vale " + fmtN(PREMIO_LAMPO) :
         L.tipo === "mondo" ? "🌍 GiraMondo! Cosa vuol dire " + L.cat.split(": ")[1] + "? Vale " + fmtN(PREMIO_LAMPO) :
+        TEMI[L.tipo] ? TEMI[L.tipo].ico + " " + TEMI[L.tipo].nome + " Chi la sa prenota: vale " + fmtN(PREMIO_LAMPO) :
         L.tipo === "cruci" ? "🧩 CruciRuota! Un cruciverba di quattro parole sul tema: " + fmtN(CRUCI_PAROLA) + " l'una" :
         L.tipo === "triplete" ? "🎯 Triplete, frase " + L.tri.n + " di 3: " + fmtN(PREMIO_LAMPO) + (L.tri.n === 1 ? " l'una, tutte e 3 alla stessa persona +" + fmtN(TRI_BONUS) : "") :
         "🔔 Frase lampo! Chi la sa prenota: vale " + fmtN(PREMIO_LAMPO) + " e comincia la manche";
@@ -408,11 +422,12 @@
       if (p.jolly > 0 && !P.veloce) { p.jolly--; P.msg = msg + " Ma c'è il Jolly: " + p.nome + " gioca ancora!"; P.fase = "gira"; return; }
       P.msg = msg; prossimo();
     }
-    // l'Express è finito male: Bancarotta (il Jolly non salva)
-    function bancarottaExpress(msg) {
-      var p = g(); p.soldi = 0; p.stat.bancarotte++;
-      ev("bancarotta", p.id);
-      P.msg = msg + " 💥 Bancarotta per " + p.nome + ": via i soldi di questa manche!"; prossimo();
+    // 🚂 (8 dic 2026, il proprietario: «come in TV… senza Bancarotta») l'Express finito male: si scende e si perde il turno, i soldi
+    // della manche restano. Lettera o soluzione sbagliata: il Jolly fa giocare ancora (come sempre); tempo scaduto o rinuncia no
+    function fineExpress(msg, errore) {
+      var p = g(); P.exp = false;
+      msg += " 🚂 Fine dell'Express (i soldi restano): " + p.nome + " perde il turno.";
+      if (errore) { ev("no", p.id); perdeTurno(msg); } else { P.msg = msg; prossimo(); }
     }
     function giraVerso(i) {   // (il giro finale: la ruota la gira il gioco e si ferma su una cifra)
       var meta = (360 - ((i + 0.5) * 15 + (Math.random() * 9 - 4.5)) % 360) % 360;   // lo spicchio i sotto la freccia (in alto)
@@ -470,7 +485,11 @@
       P.spicchi = spicchiDi(RG.express, P.mist);
       P.giocatori.forEach(function (x) { x.soldi = 0; x.jolly = 0; });
       P.turno = (P.manche - 1) % P.giocatori.length; if (P.giocatori[P.turno].via) avantiTurno();
-      if (RG.prenota) { apriLampo(nuovoLampo(P.scaletta[(P.manche - 1) % P.scaletta.length], null)); spiega("lampo:" + (P.lampo.tipo || "classica"), "lampo"); }
+      if (RG.prenota) {   // 🎪 prima della manche 1 la frase lampo; poi un gioco a tema e la frase lampo (quella decide chi comincia)
+        var tipo = P.vecchia ? P.scaletta[(P.manche - 1) % P.scaletta.length] : P.manche > 1 && P.scaletta.length ? P.scaletta[(P.manche - 2) % P.scaletta.length] : "classica";
+        P.lampoCoda = !P.vecchia && tipo !== "classica" ? ["classica"] : [];
+        apriLampo(nuovoLampo(tipo, null)); spiega("lampo:" + (P.lampo.tipo || "classica"), "lampo");
+      }
       else iniziaManche();
     };
     function iniziaManche() {
@@ -541,7 +560,7 @@
       var L = P.lampo; if (P.fase !== "lampo" || !L || L.chi !== id) return false;
       var p = trova(id);
       if (L.tipo === "cruci") { cruciSoluzione(p, testo); return true; }
-      if (solo(testo) === solo(L.frase)) lampoChiudi(p, "🎉 " + p.nome + (L.tri ? " indovina la frase " + L.tri.n + " del Triplete! +" : L.tipo === "tempo" || L.tipo === "mondo" ? " indovina! +" : " indovina la frase lampo! +") + fmtN(PREMIO_LAMPO) + (L.tri && L.tri.n < L.tri.di ? "" : " e comincia la manche"));
+      if (solo(testo) === solo(L.frase)) lampoChiudi(p, "🎉 " + p.nome + (L.tri ? " indovina la frase " + L.tri.n + " del Triplete! +" : L.tipo === "tempo" || L.tipo === "mondo" || TEMI[L.tipo] ? " indovina! +" : " indovina la frase lampo! +") + fmtN(PREMIO_LAMPO) + (L.tri && L.tri.n < L.tri.di || L.poi ? "" : " e comincia la manche"));
       else lampoFuori(id, "❌ Sbagliato!");
       return true;
     };
@@ -603,6 +622,9 @@
       if (P.fase !== "lampofine") return;
       var L = P.lampo;
       if (L && L.tri && L.tri.n < L.tri.di) return apriLampo(nuovoLampo("triplete", L.tri));   // 🎯 la prossima frase del Triplete
+      if (P.lampoCoda && P.lampoCoda.length) {   // 🎪 il secondo gioco veloce prima della manche
+        var Ln = nuovoLampo(P.lampoCoda.shift(), null); Ln.bis = 1; apriLampo(Ln); spiega("lampo:" + (Ln.tipo || "classica"), "lampo"); return;
+      }
       iniziaManche();
     };
 
@@ -654,7 +676,7 @@
       var p = g();
       if (si) {
         P.exp = true; P.expTot = 0; P.fase = "express"; ev("express", p.id);
-        P.msg = "🚂 " + p.nome + " sale sull'Express! " + fmtN(EXPRESS_V) + " a consonante senza girare. Un errore: Bancarotta!";
+        P.msg = "🚂 " + p.nome + " sale sull'Express! " + fmtN(EXPRESS_V) + " a consonante senza girare. Un errore e si scende!";
       } else { P.fase = "consonante"; P.msg = p.nome + ": " + fmtN(EXPRESS_V) + " a lettera, scegli una consonante"; }
       return true;
     };
@@ -699,7 +721,7 @@
         if (!inExp && (P.spicchi[P.spicchio] || {}).s === "mistero") {   // ❓ ora può aprire il Mistero
           P.fase = "mistero"; P.msg += " · ❓ Ti tieni i soldi o apri il Mistero?";
         }
-      } else if (inExp) bancarottaExpress("Nessuna " + L + "!");
+      } else if (inExp) fineExpress("Nessuna " + L + "!", true);
       else { ev("no", p.id); perdeTurno("Nessuna " + L + " per " + p.nome + "."); }
       return true;
     };
@@ -714,7 +736,7 @@
         P.msg = p.nome + ": " + (n === 1 ? "c'è una " + V : "ci sono " + n + " " + V) + "!";
         if (P.tutteFuori()) return vinceManche(p), true;
         P.fase = P.exp ? "express" : "gira";
-      } else if (P.exp) bancarottaExpress("Nessuna " + V + "!");
+      } else if (P.exp) fineExpress("Nessuna " + V + "!", true);
       else { ev("no", p.id); perdeTurno("Nessuna " + V + " per " + p.nome + "."); }
       return true;
     };
@@ -723,7 +745,7 @@
       if (P.fase !== "risolvi") return false;
       var p = g();
       if (solo(testo) === solo(P.frase)) { if (P.modo !== "bot" || P.difficolta !== "facile") p.stat.frasiRisolte++; vinceManche(p); }
-      else if (P.exp) bancarottaExpress("❌ Soluzione sbagliata!");
+      else if (P.exp) fineExpress("❌ Soluzione sbagliata!", true);
       else if (P.veloce) { ev("no", p.id); P.msg = "❌ " + p.nome + " sbaglia la soluzione."; prossimo(); }
       else { ev("no", p.id); perdeTurno("❌ " + p.nome + " sbaglia la soluzione."); }
       return true;
@@ -733,11 +755,11 @@
       if (P.fase !== "risolvi" || P.annullato || P.veloce) return false;
       P.annullato = true; P.fase = P.exp ? "express" : "gira"; P.msg = g().nome + " ci ripensa."; return true;
     };
-    P.rinuncia = function (tempo) {   // tempo scaduto o rinuncia: perde il turno (sull'Express: Bancarotta)
+    P.rinuncia = function (tempo) {   // tempo scaduto o rinuncia: perde il turno (anche sull'Express)
       var f = P.fase, p = g();
       if (f === "sceltaexp") return P.sceltaExpress(false);   // nessuna scelta: si gioca lo spicchio normale
       if (f === "mistero") return P.mistero(false);           // nessuna scelta: si tiene i soldi
-      if (P.exp && ["express", "vocale", "risolvi"].indexOf(f) >= 0) { bancarottaExpress(tempo ? "⏰ Tempo scaduto sull'Express!" : "🏳️ " + p.nome + " scende dall'Express."); return true; }
+      if (P.exp && ["express", "vocale", "risolvi"].indexOf(f) >= 0) { fineExpress(tempo ? "⏰ Tempo scaduto sull'Express!" : "🏳️ " + p.nome + " scende dall'Express.", false); return true; }
       if (P.veloce && ["vlettera", "vdecidi", "risolvi"].indexOf(f) >= 0) { P.msg = (tempo ? "⏰ Tempo scaduto: " : "🏳️ ") + p.nome + " passa la mano."; prossimo(); return true; }
       if (["gira", "consonante", "vocale", "risolvi"].indexOf(f) < 0) return false;
       P.msg = (tempo ? "⏰ Tempo scaduto: " : "🏳️ ") + p.nome + " perde il turno."; prossimo(); return true;
@@ -1136,7 +1158,7 @@
         mist: P.mist || undefined, mres: f === "mrivela" && P.mres ? { id: P.mres.id, vinto: P.mres.vinto } : undefined, firma: inLampo || P.firma == null ? undefined : P.firma,
         giocatori: P.giocatori.map(function (x) { return { id: x.id, nome: x.nome, bot: x.bot, totale: x.totale, soldi: x.soldi, jolly: x.jolly, via: x.via || undefined }; }) };
       if (spg) v.spg = { t: spg.t, n: spg.n, ms: spg.ms, prima: spg.prima || undefined, chi: spg.chi, poi: spg.poi, mist: P.mist ? 1 : undefined, firma: P.firma != null ? P.firma : undefined, busta: P.busta ? P.busta.nome : undefined };
-      if (inLampo) v.lampo = { n: L.n, tot: L.pos.length, chi: L.chi, fuori: Object.keys(L.fuori), vince: L.vince, prove: L.prove, k: P.manche + (L.tri ? "t" + L.tri.n : ""),
+      if (inLampo) v.lampo = { n: L.n, tot: L.pos.length, chi: L.chi, fuori: Object.keys(L.fuori), vince: L.vince, prove: L.prove, k: P.manche + (L.tri ? "t" + L.tri.n : "") + (L.bis ? "b" : ""), poi: L.poi || undefined,
         tipo: L.tipo || "classica", tri: L.tri ? { n: L.tri.n, di: L.tri.di } : undefined, ok: L.ok ? L.ok.slice() : undefined, parole: L.parole || undefined };
       if (P.fin) {
         // per ognuno: il SUO tabellone (solo le sue lettere; chi ha risolto non lo vede scoperto qui: la frase la sa solo lui),
@@ -1561,7 +1583,7 @@
       }
       var ms = tempoPer();
       if (!ms) { fermaTempo(); return; }
-      var kt = f === "lampo" ? "l:" + P.manche + ":" + chi + ":" + P.lampo.prove : P.manche + ":" + f + ":" + chi + ":" + H.mosse;
+      var kt = f === "lampo" ? "l:" + P.manche + (P.lampo.bis ? "b" : "") + ":" + chi + ":" + P.lampo.prove : P.manche + ":" + f + ":" + chi + ":" + H.mosse;
       if (H.kTempo === kt && tTempo) return;   // stesso momento: il tempo non riparte da capo
       clearTimeout(tTempo); H.kTempo = kt;
       H.tempoTot = ms; H.scade = Date.now() + ms;
@@ -1606,7 +1628,7 @@
     function cicloLampo() {
       var L = P.lampo;
       if (L.cand.length) return;   // la finestra è aperta: decide lei
-      var kl = P.manche + ":" + L.n + ":" + L.prove;
+      var kl = P.manche + (L.bis ? "b" : "") + ":" + L.n + ":" + L.prove;
       if (H.kLampo === kl && tLampo) return;
       clearTimeout(tLampo); H.kLampo = kl;
       // (i giochi a tema aspettano un attimo in più all'inizio: si legge cosa sono; il CruciRuota va più svelto, ha tante lettere)
@@ -2809,9 +2831,11 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     triplete: { ico: "🎯", tit: "TRIPLETE", nome: "Triplete!", sotto: "3 frasi sullo stesso tema: " + fmtN(PREMIO_LAMPO) + " l'una, tutte e 3 +" + fmtN(TRI_BONUS) },
     cruci: { ico: "🧩", tit: "CRUCIRUOTA", nome: "CruciRuota!", sotto: "un cruciverba di 4 parole sul tema, " + fmtN(CRUCI_PAROLA) + " l'una: prenota e scrivi quelle che sai" }
   };
+  Object.keys(TEMI).forEach(function (t) { var x = TEMI[t]; GIOCHI_VELOCI[t] = { ico: x.ico, tit: x.tit, nome: x.nome, sotto: x.sotto + ": " + fmtN(PREMIO_LAMPO) }; });   // 🎪 quelli a tema
   // la riga sopra il tabellone nei giochi veloci
   function titoloLampo(L, cat) {
     var t = L && L.tipo;
+    if (TEMI[t]) return TEMI[t].ico + " " + TEMI[t].tit;
     if (t === "tempo") return "⏳ LA RUOTA DEL TEMPO · " + cat;
     if (t === "mondo") return "🌍 " + cat + " VUOL DIRE…";
     if (t === "cruci") return "🧩 CRUCIRUOTA · " + cat;
@@ -3693,6 +3717,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     }
     if (f === "lampofine" && L && L.tri && L.tri.n < L.tri.di) return aspetta((L.vince ? "🎉 " + nomeDi(vm, cb, L.vince, true) + " la indovina! " : "Nessuno l'ha indovinata. ") + "Ora la frase " + (L.tri.n + 1) + " di " + L.tri.di + " del Triplete…");
     if (f === "lampofine" && ui.flat) { if (ui.facc) ui.azioni.appendChild(ui.facc); return; }   // (27 nov 2026: lo dice già la riga sopra)
+    if (f === "lampofine" && L && L.poi) return aspetta((L.vince ? "🎉 " + nomeDi(vm, cb, L.vince, true) + " la indovina! " : "Nessuno l'ha indovinata. ") + "Ora la frase lampo…");
     if (f === "lampofine") return aspetta(L && L.vince ? "🎉 " + nomeDi(vm, cb, L.vince, true) + " comincia la manche!" : "Si gioca senza premio: comincia la manche…");
     // ---- PRENOTA ----
     if (f === "lampo" && L && !L.chi) {
@@ -3808,7 +3833,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       return;
     }
     if (f === "sceltaexp") {   // "Mi fermo o rischio?" comincia qui
-      stato(chi + "🚂 Express! Niente più giri: " + fmtN(EXPRESS_V) + " a consonante. Ma un errore è Bancarotta!", "piccolo");
+      stato(chi + "🚂 Express! Niente più giri: " + fmtN(EXPRESS_V) + " a consonante. Un errore e si scende: perdi il turno, i soldi restano.", "piccolo");
       var bn = btn("vocale", "🎡 Gioco " + fmtN(EXPRESS_V) + " e basta", function () { cb.onAzione("express", false); });
       riga([ btn("express", "🚂 Prendo l'Express!", function () { cb.onAzione("express", true); }), bn ]);
       contoSu(ui, vm, bn);
@@ -3822,7 +3847,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       return;
     }
     if (f === "express") {
-      stato(chi + "🚂 Express: +" + fmtN(vm.expTot || 0) + " finora. Sbagli una lettera: Bancarotta!", "piccolo rosso");
+      stato(chi + "🚂 Express: +" + fmtN(vm.expTot || 0) + " finora. Sbagli una lettera: si scende e perdi il turno", "piccolo rosso");
       if (!vm.cons) stato("Consonanti finite: compra una vocale o risolvi", "piccolo");
       var bf = btn("risolvi", "✋ Mi fermo e risolvo", function () { cb.onAzione("risolvi"); });
       riga([ sl ? btn("gira", (VOCALI.indexOf(sl) >= 0 ? "✓ Compro la " : "✓ Chiama la ") + sl, function () { chiamaSel(ui); }) : null, bf ].filter(Boolean));
@@ -3834,7 +3859,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       // toccata la lettera, al suo posto il tasto «✓ Chiama la R» (anche toccarla di nuovo la chiama)
       var spV = f === "consonante" && vm.spicchio >= 0 ? (spicchiDi(vm.regole && vm.regole.express, vm.mist)[vm.spicchio] || {}).v : 0;
       if (sl) riga([ btn("gira chiama", (f !== "vlettera" && VOCALI.indexOf(sl) >= 0 ? "✓ Compro la " : "✓ Chiama la ") + sl, function () { chiamaSel(ui); }) ]);
-      else stato(chi + (f === "vocale" ? "Scegli una vocale" + (vm.exp ? " · se non c'è: Bancarotta!" : "") :
+      else stato(chi + (f === "vocale" ? "Scegli una vocale" + (vm.exp ? " · se non c'è, l'Express finisce" : "") :
         f === "vlettera" ? "Scegli una lettera · consonante " + fmtN(vm.velValore || 0) + ", vocale gratis" : "Scegli una consonante" + (spV ? " · " + fmtN(spV) + " a lettera" : "")), "aiuto");
       return;
     }
@@ -3926,7 +3951,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     ui.okBtn.disabled = cruci ? !intere : pieni < buchi;
     if (!ui.annBtn) return;
     // senza aver scritto niente si torna indietro (una volta per turno); se no si rinuncia e si perde il turno
-    var tb = !pieni && ui.vm.indietro ? "↩ Indietro" : ui.vm.exp ? "🏳️ Scendo (Bancarotta)" : "🏳️ Rinuncio";
+    var tb = !pieni && ui.vm.indietro ? "↩ Indietro" : ui.vm.exp ? "🏳️ Scendo dall'Express" : "🏳️ Rinuncio";
     if (ui.annBtn.textContent !== tb) ui.annBtn.textContent = tb;
     if (pieni) ui.haScritto = true;
     if (ui.annBtn.hidden !== !!ui.haScritto) ui.annBtn.hidden = !!ui.haScritto;
@@ -3951,7 +3976,9 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     if (t === "lampo:classica" || t === "lampo:triplete" || t === "lampo:tempo") return { ico: "🔔", tit: vm.manche <= 1 ? "Si comincia: frase lampo!" : "Frase lampo!", righe: [
       "Le lettere della frase compaiono una alla volta.", "Chi la sa " + prenota + " e scrive tutta la frase: se sbaglia, è fuori.",
       "Vale " + fmtN(PREMIO_LAMPO) + " punti e " + (vm.manche <= 1 ? "gira per primo la ruota nella prima manche." : "comincia la manche.") ] };
-    if (t === "lampo:mondo") return { ico: "🌍", tit: "GiraMondo!", righe: [ "In alto c'è una parola straniera: cosa vuol dire?", "Le lettere della risposta compaiono una alla volta: chi la sa " + prenota + " e la scrive.", "Vale " + fmtN(PREMIO_LAMPO) + " punti e comincia la manche." ] };
+    if (t === "lampo:mondo") return { ico: "🌍", tit: "GiraMondo!", righe: [ "In alto c'è una parola straniera: cosa vuol dire?", "Le lettere della risposta compaiono una alla volta: chi la sa " + prenota + " e la scrive.", "Vale " + fmtN(PREMIO_LAMPO) + " punti" + (vm.lampo && vm.lampo.poi ? ". Poi la frase lampo, che decide chi comincia la manche." : " e comincia la manche.") ] };
+    if (t.indexOf("lampo:") === 0 && TEMI[t.slice(6)]) { var tm = TEMI[t.slice(6)]; return { ico: tm.ico, tit: tm.nome, righe: [ tm.spiega, "Le lettere compaiono una alla volta: chi la sa " + prenota + " e la scrive. Se sbaglia, è fuori.",
+      "Vale " + fmtN(PREMIO_LAMPO) + " punti" + (vm.lampo && vm.lampo.poi ? ". Poi la frase lampo, che decide chi comincia la manche." : " e comincia la manche.") ] }; }
     if (t === "lampo:cruci") return { ico: "🧩", tit: "CruciRuota!", righe: [ "Un piccolo cruciverba: quattro parole sullo stesso tema che si incrociano, in orizzontale e in verticale. Una lettera in un incrocio aiuta due parole.", "Le lettere compaiono piano: chi ne sa una " + prenota + " e scrive quelle che sa.", fmtN(CRUCI_PAROLA) + " punti a parola. Comincia la manche chi ne trova di più." ] };
     if (t === "manche") {
       var r = [ "Categoria: " + String(vm.cat || "").toUpperCase() + (S0.firma != null ? " · " + firmaTesto(S0.firma) : ""), (tu ? "Cominci tu" : "Comincia " + chi) + ": gira la ruota col dito." ];
@@ -3964,7 +3991,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "Si gioca come sempre: " + (tu ? "cominci tu" : "comincia " + chi) + ", gira la ruota e chiama le consonanti; le vocali si comprano.",
       "Per risolvere scrivi TUTTE le parole: chi ci riesce si tiene i soldi della manche." ] };
     if (t === "veloce") return { ico: "⚡", tit: "Ultimo round, veloce!", righe: [ "La ruota gira una volta sola: ogni consonante vale quella cifra + " + fmtN(BONUS_VELOCE) + ".", "Una lettera a testa (le vocali sono gratis), poi 5 secondi per risolvere." ] };
-    if (t === "express") return { ico: "🚂", tit: "Express!", righe: [ chi + " sceglie: prenderlo o giocare " + fmtN(EXPRESS_V) + " a lettera.", "Sull'Express si chiamano consonanti senza girare: " + fmtN(EXPRESS_V) + " l'una.", "Ma una lettera sbagliata è Bancarotta!" ] };
+    if (t === "express") return { ico: "🚂", tit: "Express!", righe: [ chi + " sceglie: prenderlo o giocare " + fmtN(EXPRESS_V) + " a lettera.", "Sull'Express si chiamano consonanti senza girare: " + fmtN(EXPRESS_V) + " l'una.", "Una lettera sbagliata e si scende: perdi il turno, ma i soldi restano." ] };
     if (t === "buste") return { ico: "✉️", tit: "La busta!", righe: [ (S0.busta || chi) + " ha vinto e sceglie una busta tra 5.", "Dentro ci sono Speed Coins: da " + fmtN(vm.decimo ? 50 : 500) + " a " + fmtN(vm.decimo ? PREMIO_MAX / 10 : PREMIO_MAX) + "." ] };
     if (t === "finale") return { ico: "🏆", tit: "La finale!", righe: [ "Tutti insieme, ognuno sul suo telefono: 3 tabelloni con la stessa frase.", "Chi risolve prima prende più punti: la classifica può ancora cambiare." ] };
     return { ico: "🎡", tit: "", righe: [] };
@@ -4583,7 +4610,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
 
   SG.registra({
     id: ID, nome: "La Ruota Fortunata", icona: "🎡",
-    descrizione: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase! Come in TV: si comincia con la frase lampo, tra una manche e l'altra un gioco veloce (frase lampo, GiraMondo), la manche del CruciRuota, Raddoppia, Express, Mistero, e il giro finale: vince chi alla fine ha più soldi. Mentre aspetti puoi bloccare la soluzione in segreto. Più di 3.000 frasi, e potete metterci le vostre!",
+    descrizione: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase! Come in TV: si comincia con la frase lampo, prima di ogni manche due giochi veloci (uno a tema: GiraMondo, animali, canzoni, feste, libri; poi la frase lampo), la manche del CruciRuota, Raddoppia, 3 spicchi Express, Mistero, e il giro finale: vince chi alla fine ha più soldi. Mentre aspetti puoi bloccare la soluzione in segreto. Più di 3.000 frasi, e potete metterci le vostre!",
     giocatoriMin: 1, giocatoriMax: MAX, difficolta: 2, etichettaGiocatori: "👥 1–4 giocatori",
     postiOnline: MAX,   // 4 alla ruota: nella Sala, se siete di più, gioca chi sceglie l'host e gli altri guardano
     riprende: true,     // online: se l'host ricarica a metà partita, la partita riprende (stessa frase, tocca a chi toccava)
@@ -4599,11 +4626,11 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "<b>Bancarotta</b>: perdi i soldi della manche. <b>Passa</b>: perdi il turno. <b>Raddoppia</b>: i soldi della manche diventano il doppio e giri ancora. <b>Jolly</b>: lo tieni (lo vedi sul tuo leggio); se chiami una lettera che non c'è, sbagli la soluzione o esce Passa, ti fa giocare ancora.",
       "Con almeno " + COSTO_VOCALE + " puoi <b>comprare una vocale</b>. Quando pensi di saperla, <b>risolvi</b>: scrivi le lettere che mancano (tocca una casella per scriverci).",
       "Chi risolve si tiene i soldi della manche (almeno " + fmtN(MINIMO_RISOLVI) + "). Vince chi alla fine ne ha di più.",
-      "🔔 <b>Giochi veloci</b>: la partita comincia con la frase lampo (chi la vince prende " + fmtN(PREMIO_LAMPO) + " e gira per primo); poi ogni manche si apre con un gioco senza ruota. Le lettere compaiono da sole: chi la sa tocca <b>Prenoto!</b> e la scrive; chi sbaglia è fuori da quel gioco. Online vince chi ha i riflessi più pronti, non chi ha internet più veloce.",
-      "I giochi veloci: 🔔 <b>Frase lampo</b> (vale " + fmtN(PREMIO_LAMPO) + "); 🌍 <b>GiraMondo</b> (una parola straniera curiosa: cosa vuol dire?). Comincia la manche chi ha vinto il gioco veloce. Nelle manche la categoria può essere anche un anno («ANNO 79»): cosa è successo quell'anno?",
+      "🔔 <b>Giochi veloci</b>: la partita comincia con la frase lampo (chi la vince prende " + fmtN(PREMIO_LAMPO) + " e gira per primo); poi prima di ogni manche ci sono due giochi senza ruota: uno a tema e la frase lampo. Le lettere compaiono da sole: chi la sa tocca <b>Prenoto!</b> e la scrive; chi sbaglia è fuori da quel gioco. Online vince chi ha i riflessi più pronti, non chi ha internet più veloce.",
+      "I giochi veloci valgono " + fmtN(PREMIO_LAMPO) + " l'uno. 🔔 <b>Frase lampo</b>: chi la vince comincia la manche. Quelli a tema, a turno: 🌍 <b>GiraMondo</b> (una parola straniera curiosa: cosa vuol dire?), 🐾 <b>Il Regno degli Animali</b>, 🎵 <b>Il round musicale</b> (il titolo di una canzone italiana), 🎄 <b>La Ruota delle feste</b>, 📚 <b>La biblioteca</b> (il titolo di un libro famoso). Nelle manche la categoria può essere anche un anno («ANNO 79»): cosa è successo quell'anno?",
       "🧩 <b>CruciRuota</b>: come in TV, l'ultima manche prima del giro finale è un cruciverba. 4 parole sul tema che si incrociano in orizzontale e in verticale, ognuna col suo numero. Si gioca come una manche normale: giri, chiami le consonanti, compri le vocali. Per risolvere scrivi TUTTE le parole (il cursore va una parola alla volta); online hai più tempo, secondo quante caselle mancano.",
       "🔒 <b>La so!</b> Mentre gioca un altro puoi scrivere la soluzione in segreto e bloccarla (una volta per manche), ma solo all'inizio: finché è scoperto meno del 40% delle lettere. Il tasto ti dice quanto vale adesso: " + fmtN(SEG_MAX) + " a tabellone vuoto, poi sempre meno. Nessuno la vede: a fine manche, se era giusta prendi quei punti, se era sbagliata ne perdi metà. Si può solo se hai almeno i punti che perderesti. Online e contro i Bot, non sullo stesso telefono.",
-      "🚂 <b>Express</b>: se la ruota si ferma lì, puoi salire sull'Express. Chiami consonanti senza girare (" + fmtN(EXPRESS_V) + " l'una), compri vocali e quando vuoi ti fermi e risolvi. Ma se sbagli una lettera o la soluzione: <b>Bancarotta</b>! Oppure giochi lo spicchio come uno normale.",
+      "🚂 <b>Express</b>: sulla ruota ci sono 3 spicchi Express. Se la ruota si ferma lì, puoi salire: chiami consonanti senza girare (" + fmtN(EXPRESS_V) + " l'una), compri vocali e quando vuoi ti fermi e risolvi. Se sbagli una lettera o la soluzione l'Express finisce: perdi il turno, ma i soldi restano. Oppure giochi lo spicchio come uno normale.",
       "🔔 <b>Giro finale</b>: nell'ultima manche la ruota gira una volta sola. Ogni consonante vale quella cifra più " + fmtN(BONUS_VELOCE) + ", le vocali sono gratis ma non valgono niente. A turno si chiama una lettera e, se c'è, hai 5 secondi per decidere se risolvere.",
       FINALE && "🏆 <b>Finale</b>: dopo l'ultima manche giocano tutti insieme, ognuno sul suo telefono, Bot compresi: 3 tabelloni con la stessa frase per tutti. 1) <b>Le tue lettere</b>: vedi R S T L N E e scegli in segreto 3 consonanti e una vocale (10 secondi), poi hai 30 secondi; 2) <b>Testacoda</b>: vedi la prima e l'ultima lettera di ogni parola, 30 secondi; 3) <b>Rubasecondi</b>: chiami le lettere che vuoi (una vocale sola), ma ogni lettera che non c'è ti toglie 3 secondi, 40 secondi. Ogni tabellone risolto vale da " + fmtN(FIN_BASE) + " a " + fmtN(FIN_BASE + FIN_BONUS) + ": più tempo ti restava, più prendi. Se sbagli riprovi; puoi anche passare. I punti vanno nel totale e possono cambiare chi vince. Online e contro i Bot (sullo stesso telefono non c'è).",
       BUSTA && "✉️ <b>La busta</b>: alla fine chi vince la partita (se non è un Bot) sceglie una busta tra cinque: da 500 a 5.000 Speed Coins. A pari merito al primo posto, una busta a testa (uno dopo l'altro). Le Speed Coins vanno a chi ha un profilo; contro i Bot e sullo stesso telefono le buste valgono un decimo.",
@@ -4675,5 +4702,5 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   });
 
   // per le prove
-  window.__RUOTA = { ui: function () { return R; }, fitCat: function () { if (R) catInDueRighe(R); }, creaPartita: creaPartita, controllaFrase: controllaFrase, spicchiDi: spicchiDi, apreMistero: apreMistero, leggiNostre: leggiNostre, righe: righe, righeIdx: righeIdx, coperta: coperta, solo: solo, corta: corta, valoreSeg: valoreSeg, quotaTab: quotaTab, decidiBot: decidiBot, letteraBot: letteraBot, SPICCHI: SPICCHI, BUSTE: BUSTE, INCASSI: INCASSI, frasi: frasi, durataGiro: durataGiro, GIRO_MIN: GIRO_MIN, GIRO_MAX: GIRO_MAX, griglia: griglia, paroleDi: paroleDi, celleParola: celleParola, tempoCruci: tempoCruci, ordineBuchi: ordineBuchi, eCruci: eCruci, T_RISOLVI: T_RISOLVI };
+  window.__RUOTA = { ui: function () { return R; }, fitCat: function () { if (R) catInDueRighe(R); }, creaPartita: creaPartita, controllaFrase: controllaFrase, spicchiDi: spicchiDi, apreMistero: apreMistero, leggiNostre: leggiNostre, righe: righe, righeIdx: righeIdx, coperta: coperta, solo: solo, corta: corta, valoreSeg: valoreSeg, quotaTab: quotaTab, decidiBot: decidiBot, letteraBot: letteraBot, SPICCHI: SPICCHI, BUSTE: BUSTE, INCASSI: INCASSI, frasi: frasi, durataGiro: durataGiro, GIRO_MIN: GIRO_MIN, GIRO_MAX: GIRO_MAX, griglia: griglia, paroleDi: paroleDi, celleParola: celleParola, tempoCruci: tempoCruci, ordineBuchi: ordineBuchi, eCruci: eCruci, T_RISOLVI: T_RISOLVI, TEMI: TEMI, SCALETTA: SCALETTA, testoSpiega: testoSpiega };
 })();
