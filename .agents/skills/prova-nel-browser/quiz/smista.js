@@ -14,7 +14,7 @@
 //          ogni 1,2 s, Giulia ogni 2 s, Luca ogni 3 s: quante ne fanno (il proprietario: «quelli lenti non devono poter finire la categoria»).
 // quiz-sm5 👥 le parole già viste: Giulia ha già visto tutte le parole del tema tranne 11 per parte; Paky ospita e pesca solo tra quelle;
 //          Giulia, da ospite, si segna quelle che vede.
-// quiz-sm7 🔀 le sfide speciali nel ⚙️: accese di partenza, spente = «niente sfide» nel riassunto e niente sfida.
+// quiz-sm7 🔀 le sfide nel ⚙️ (una riga per sfida dal 9 dic 2026): accese di partenza, spente tutte e due = «niente sfide» e niente sfida.
 // quiz-sm6 👥 i temi: tra tutti hanno già avuto di recente tutti i temi tranne uno: esce l'unico che nessuno ha avuto; Giulia se lo segna.
 (function () {
   "use strict";
@@ -335,11 +335,11 @@
     function riga(w) { var r = w && w.document.querySelector(".sl-regole-riga"); return r && !r.hidden ? (r.querySelector(".sl-rr-testo") || r).textContent : ""; }
     if (/sfide/.test(riga(G))) no("con le regole di partenza la saletta parla già di sfide («" + riga(G) + "»)");
     if (!await W.aspetta(function () { return W.clicca(P, /Regole/); }, 4000)) no("l'host non ha «⚙️ Regole» in saletta");
-    var si = await W.aspetta(function () { return P.document.querySelector("[data-sfide=si]"); }, 3000);
-    if (!si) no("nelle regole non c'è «🔀 Sfide speciali»");
+    var si = await W.aspetta(function () { return P.document.querySelector("[data-sfida=sm-si]"); }, 3000);   // (9 dic 2026: una riga per sfida)
+    if (!si) no("nelle regole non c'è «🔀 Smistamento»");
     if (!si.classList.contains("attiva")) no("le sfide speciali non sono accese di partenza");
-    if (!/Sfide speciali/i.test(T(P))) no("nelle regole non si legge «🔀 Sfide speciali»");
-    P.document.querySelector("[data-sfide=no]").click(); await W.dorme(150);
+    if (!/Smistamento/i.test(T(P))) no("nelle regole non si legge «🔀 Smistamento»");
+    P.document.querySelector("[data-sfida=sm-no]").click(); P.document.querySelector("[data-sfida=ab-no]").click(); await W.dorme(150);
     if (!W.clicca(P, /Fatto/)) no("non trovo «✅ Fatto» nelle regole");
     if (!await W.aspetta(function () { return /niente sfide/.test(riga(G)); }, 5000)) no("nel riassunto della saletta di Giulia non c'è «niente sfide» («" + riga(G) + "»)");
     var rr = riga(G).trim();
