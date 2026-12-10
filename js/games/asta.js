@@ -1581,6 +1581,63 @@
     2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"], 3: ["11110", "00001", "00001", "01110", "00001", "00001", "11110"], 4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
     5: ["11111", "10000", "11110", "00001", "00001", "10001", "01110"], 6: ["00110", "01000", "10000", "11110", "10001", "10001", "01110"], 7: ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
     8: ["01110", "10001", "10001", "01110", "10001", "10001", "01110"], 9: ["01110", "10001", "10001", "01111", "00001", "00010", "01100"] };   // (le cifre a lucine, 5×7, come sul cartellone vero)
+  var LATO = { stato: 0, cache: {} }, LATO_LUCE = 0.86, LATO_HH = 155, LATO_CORPO = 137, LATO_SP = [[1,99,149],[102,86,147],[190,102,148],[294,60,137],[356,93,151],[451,88,151],[541,101,152],[644,84,136],[730,94,153],[826,75,153],[903,104,152],[1009,97,136]];
+  // 🧍 (10 dic 2026) i tifosi di profilo di Gemini per le tribune di lato (carte/asta/tifosi-lato.webp): in alto i 12 ritagli appoggiati in basso, sotto la loro
+  // maschera (rosso = maglietta, verde = sciarpa: si colorano con la squadra). LATO_SP: [x, larghezza, altezza] di ognuno; LATO_CORPO: i pixel di 1,25 m di tifoso
+  function caricaLato() {
+    if (LATO.stato || !window.Image) return; LATO.stato = 1;
+    var im = new Image(); im.onload = function () {
+      try { var W = im.naturalWidth, c = document.createElement("canvas"); c.width = W; c.height = LATO_HH * 2; var g = c.getContext("2d"); g.drawImage(im, 0, 0);
+        LATO.w = W; LATO.d = g.getImageData(0, 0, W, LATO_HH); LATO.m = g.getImageData(0, LATO_HH, W, LATO_HH); LATO.stato = 2; } catch (e) { LATO.stato = -1; }
+    };
+    im.onerror = function () { LATO.stato = -1; }; im.src = "carte/asta/tifosi-lato.webp";
+  }
+  function tifosiLato(kit) {   // i ritagli coi colori di una squadra: una volta per squadra, al massimo 4 squadre tenute
+    var key = (kit && kit.a) + "|" + (kit && kit.b), B = LATO.cache[key]; if (B) { B.t = Date.now(); return B; }
+    var ks = Object.keys(LATO.cache); if (ks.length >= 4) { ks.sort(function (a, b) { return LATO.cache[a].t - LATO.cache[b].t; }); delete LATO.cache[ks[0]]; }
+    var W = LATO.w, H = LATO_HH, id = new ImageData(W, H), d = id.data, o = LATO.d.data, m = LATO.m.data, CA = rgbDi(kit && kit.a), CB = rgbDi(kit && (kit.b || kit.a)), i, k;
+    for (i = 0; i < W * H * 4; i++) d[i] = (i & 3) === 3 ? o[i] : o[i] * LATO_LUCE;
+    for (i = 0; i < W * H; i++) {
+      k = i * 4; var r = m[k], v = m[k + 1]; if ((r < 70 && v < 70) || m[k + 3] < 100) continue;
+      var L = 0.3 * o[k] + 0.59 * o[k + 1] + 0.11 * o[k + 2], C = r >= v ? CA : CB, q = r >= v ? Math.min(1.06, L / 236) : Math.min(1.1, L / 150), a = Math.max(r, v) / 255;
+      q *= LATO_LUCE; d[k] = d[k] * (1 - a) + C[0] * q * a; d[k + 1] = d[k + 1] * (1 - a) + C[1] * q * a; d[k + 2] = d[k + 2] * (1 - a) + C[2] * q * a;
+    }
+    var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").putImageData(id, 0, 0);
+    // (5 grandezze, ognuna metà della prima: chi è lontano si prende da quella giusta, così i colori restano veri e il disegno costa meno)
+    var R = LATO_SP.map(function (S) { return [S[0], H - 1 - S[2], S[1], S[2]]; }), lv = [{ c: c, r: R }], src = c, l;
+    for (l = 1; l <= 4; l++) {
+      var fz = 1 / (1 << l), hh = Math.ceil(H * fz) + 2, X = 1, R2 = [];
+      LATO_SP.forEach(function (S) { var w = Math.max(1, Math.ceil(S[1] * fz)), h = Math.max(1, Math.ceil(S[2] * fz)); R2.push([X, hh - 1 - h, w, h]); X += w + 2; });
+      var cl = document.createElement("canvas"); cl.width = X; cl.height = hh; var gl = cl.getContext("2d"); gl.imageSmoothingQuality = "high";
+      R2.forEach(function (r, i) { var o = R[i]; gl.drawImage(src, o[0], o[1], o[2], o[3], r[0], r[1], r[2], r[3]); });
+      lv.push({ c: cl, r: R2 }); src = cl; R = R2;
+    }
+    return (LATO.cache[key] = { lv: lv, t: Date.now() });
+  }
+  var LATO_NR = 6, LATO_NG = 6, LATO_RIS = 1, LATO_SFUMA = [1, 1, 0.94, 0.8, 0.6, 0.38];
+  function gruppiLato(kit, l, RX, RS) {   // 🧍 i «gruppetti»: un posto della tribuna con le sue 6 file di tifosi, dalla fila di dietro a quella davanti, già messe come le vede
+    // la telecamera (ogni fila più in fuori di RX e più in alto di 0,44 altezze di tifoso; quelle dispari mezzo posto più in là). Visto che tutta la colonna è alla
+    // stessa distanza dalla telecamera, sullo schermo è solo più grande o più piccola: si disegna con UN disegno solo invece di 6. LATO_NG gruppetti diversi per
+    // squadra e grandezza, fatti la prima volta che servono; le file di dietro più trasparenti (LATO_SFUMA), così si perdono nella tribuna in penombra
+    var T = tifosiLato(kit), key = RX + "|" + RS; if (T.grKey !== key) { T.grKey = key; T.gr = {}; } if (T.gr[l]) return T.gr[l];
+    var L = T.lv[l], FH = LATO_CORPO / (1 << l), gi, j, lay = [], W = 1, HH = 1;
+    for (gi = 0; gi < LATO_NG; gi++) {
+      var rnd = semeRnd(gi * 7919 + 17), fz = [], x0 = 1e9, x1 = -1e9, y0 = 1e9, prima = -1;
+      for (j = LATO_NR - 1; j >= 0; j--) {
+        var ix; do { ix = Math.floor(rnd() * LATO_SP.length); } while (ix === prima); prima = ix;   // (mai lo stesso tifoso in due file di fila)
+        var r = L.r[ix], fx = Math.round(-j * RX * FH), fy = Math.round(-(j * 0.44 + (j % 2) * RS) * FH);
+        fz.push([r, fx - Math.round(r[2] / 2), fy - r[3], j]); x0 = Math.min(x0, fx - Math.round(r[2] / 2)); x1 = Math.max(x1, fx - Math.round(r[2] / 2) + r[2]); y0 = Math.min(y0, fy - r[3]);
+      }
+      lay.push({ fz: fz, x0: x0, y0: y0, w: x1 - x0, h: -y0, x: W }); W += x1 - x0 + 2; HH = Math.max(HH, -y0 + 2);
+    }
+    var c = document.createElement("canvas"); c.width = W; c.height = HH; var g = c.getContext("2d"), out = [];
+    lay.forEach(function (G) {
+      var oy = HH - 1 - G.h;
+      G.fz.forEach(function (z) { g.globalAlpha = LATO_SFUMA[z[3]]; g.drawImage(L.c, z[0][0], z[0][1], z[0][2], z[0][3], G.x + z[1] - G.x0, oy + z[2] - G.y0, z[0][2], z[0][3]); });
+      out.push([G.x, oy, G.w, G.h, -G.x0, -G.y0]);   // (dove sta nel foglio, quanto è grande, e dove sono i piedi del tifoso davanti)
+    });
+    return (T.gr[l] = { c: c, r: out, fh: FH });
+  }
   function caricaRec() {
     if (REC.stato || !window.Image) return; REC.stato = 1;
     var url = "carte/asta/recupero.webp", ok = function (im) { REC.im = im; REC.stato = 2; }, no = function () { REC.stato = -1; };
@@ -5017,7 +5074,7 @@
       nuoviPassi(RIVELA); if (RIVELA.finito) { piedeRivela(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); } return;
     }
     fermaRivela(RIVELA);
-    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
+    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo);
@@ -9478,6 +9535,38 @@
           ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
         });
       }
+      function tifosiInFila(q, sgY, sp) {   // 🧍 (10 dic 2026, il proprietario: «fa ancora schifo… un'immagine fatta da Gemini con gli omini… disegnati di lato…
+        // li specchi e li metti sia a destra che a sinistra») la tribuna di lato coi tifosi di profilo, uno per uno, in piedi sui gradoni e girati verso il campo:
+        // dal fondo verso la telecamera, un posto alla volta col suo gruppetto di 6 file (gruppiLato: un disegno solo per posto, leggero). Quelli più piccoli di
+        // 3,5 pixel non si disegnano (lì resta la tribuna in penombra)
+        var kits = (sp.casa ? [sp.casa] : kitSpalti(sp)).slice(0, 2), PASSO = 1 / 111.7, n = Math.ceil(1.04 / PASSO), kz = 1.25 * ZKU() * UU * CAM.z, Y0 = q[0] + sgY * 0.9 / 77.27, k, kk;
+        var g0 = tre(0.5, Y0, 0.2), g1 = tre(0.5, Y0 + sgY * 0.85 / 77.27, 0.2);
+        var ku = 1.25 * ZKU() * UU, RX = Math.round(0.85 / 77.27 * A.kx * A.w / ku * 50) / 50, RS = Math.round(0.8 * 0.5 * PASSO * 0.92 * A.h / ku * 50) / 50;   // (dalla prospettiva: uguali in ogni punto della tribuna e per ogni telecamera, RS come a q 0,8; cambiano solo se cambia lo schermo)
+        var sin = g1[0] < g0[0], suGiu = tre(0, Y0, 0)[1] > tre(1, Y0, 0)[1], fuori = (LATO_NR - 1) * RX + 0.8, alto = (LATO_NR - 1) * 0.44 + RS + 1.3;
+        // (i tifosi si coprono molto uno con l'altro: si disegnano su un foglio a parte a risoluzione più bassa, LS, e si incollano in un colpo solo; costa
+        // un quarto o meno, e la tribuna viene appena morbida, come in TV)
+        var LS = Math.min(A.d, LATO_RIS), lc = A.latoC || (A.latoC = document.createElement("canvas")), lw = Math.ceil(A.w * LS) + 2, lh = Math.ceil(A.h * LS) + 2;
+        if (lc.width !== lw || lc.height !== lh) { lc.width = lw; lc.height = lh; }
+        var lx = lc.getContext("2d"), bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
+        lx.setTransform(sin ? LS : -LS, 0, 0, LS, 0, 0);   // (la tribuna di destra: gli stessi gruppetti girati, così guardano il campo)
+        for (kk = 0; kk < n; kk++) {   // (prima i posti più lontani dalla telecamera)
+          k = suGiu ? n - 1 - kk : kk;
+          var b = tre(-0.02 + k * PASSO, Y0, 0.2), hp = kz * b[2];
+          if (hp < 3.5 || b[1] < -2 || b[1] - hp * alto > A.h + 2) continue;
+          if (sin ? (b[0] + hp * 0.8 < -2 || b[0] - hp * fuori > A.w + 2) : (b[0] + hp * fuori < -2 || b[0] - hp * 0.8 > A.w + 2)) continue;
+          var hs = ((k * 73856093) ^ (sgY > 0 ? 0 : 83492791)) >>> 0; if (sp.dens < 0.99 && ((hs >>> 4) % 100) / 100 >= sp.dens) continue;   // (stadio mezzo vuoto: anche qui meno gente)
+          var lz = Math.max(1, Math.min(4, Math.floor(Math.log2(LATO_CORPO / (hp * LS)))));
+          var G = gruppiLato(kits[(hs >>> 8) % kits.length], lz, RX, RS), r = G.r[hs % LATO_NG], f = hp / G.fh, dw = r[2] * f, dh = r[3] * f;
+          var top = b[1] - r[5] * f + (salta ? Math.sin(p * 70 + k * 1.7) * Math.min(2, hp * 0.12) : 0);
+          var x0 = sin ? b[0] - r[4] * f : b[0] + r[4] * f - dw;   // (dove sta sullo schermo il bordo sinistro del gruppetto)
+          lx.drawImage(G.c, r[0], r[1], r[2], r[3], sin ? x0 : -(x0 + dw), top, dw, dh);
+          if (x0 < bx0) bx0 = x0; if (x0 + dw > bx1) bx1 = x0 + dw; if (top < by0) by0 = top; if (top + dh > by1) by1 = top + dh;
+        }
+        if (bx1 < bx0) return;
+        bx0 = Math.max(0, Math.floor(bx0) - 1); by0 = Math.max(0, Math.floor(by0) - 1); bx1 = Math.min(A.w, Math.ceil(bx1) + 1); by1 = Math.min(A.h, Math.ceil(by1) + 1);
+        if (bx1 > bx0 && by1 > by0) ctx.drawImage(lc, bx0 * LS, by0 * LS, (bx1 - bx0) * LS, (by1 - by0) * LS, bx0, by0, bx1 - bx0, by1 - by0);
+        lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(bx0 * LS - 2, by0 * LS - 2, (bx1 - bx0) * LS + 4, (by1 - by0) * LS + 4);   // (il foglio torna pulito per la prossima volta)
+      }
       function buioLato(q) { var c0 = tre(XS0, q[0], 0), c1 = tre(XS1, q[0], 0), c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = "#1b2130"; ctx.fill(); return [c0, c1]; }
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
         var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), salta = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5 ? 1 : 0, cima = null, righe = [];
@@ -9508,6 +9597,7 @@
           if (patV && patV.setTransform) { patV.setTransform(new DOMMatrix([kV, 0, 0, kV, oV[0], oV[1]])); ctx.beginPath(); ctx.moveTo(d0[0], d0[1]); ctx.lineTo(d1[0], d1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = patV; ctx.fill(); }
           ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
           }
+          if (BL && LATO.stato === 2) tifosiInFila(q, sgY, spT);   // 🧍 (i tifosi di profilo)
           var e0 = tre(0.02, q[0], 0), e1 = tre(0.98, q[0], 0), e2 = tre(0.98, q[0], 0.9), e3 = tre(0.02, q[0], 0.9);
           ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
         });

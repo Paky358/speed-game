@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 582,
+    data: "10 dicembre 2026",
+    titolo: "📣 Mini Asta: le tribune di lato piene di tifosi",
+    descrizione: [
+      "🧍 Nelle tribune lungo il campo ora ci sono tifosi veri, girati verso il campo, con le maglie e le sciarpe della squadra di casa.",
+      "🎉 Al gol saltano anche loro."
+    ]
+  },
+  {
     v: 581,
     data: "10 dicembre 2026",
     titolo: "⏱️ Mini Asta: il cartellone del recupero",
