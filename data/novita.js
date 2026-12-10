@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 583,
+    data: "10 dicembre 2026",
+    titolo: "🏟️ Mini Asta: le pagelle con lo stadio sotto",
+    descrizione: [
+      "📋 Le pagelle dell'intervallo e del fischio finale sono alte solo quanto serve: sotto si vede lo stadio dall'alto."
+    ]
+  },
+  {
     v: 582,
     data: "10 dicembre 2026",
     titolo: "📣 Mini Asta: le tribune di lato piene di tifosi",

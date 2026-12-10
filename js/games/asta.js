@@ -1028,7 +1028,8 @@
     ".st-gio.pag-int .st-gio-tab{visibility:hidden;}",
     // 📋 (15 nov 2026 sera) le pagelle finali come quelle del primo tempo: i calciatori escono uno alla volta, il posto accanto al totale
     ".st-pag.fin .st-pv{transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1);}.st-pag.fin .st-pv.nasc{opacity:0;transform:scale(.85);}",
-    ".st-pag.fin{background:#151a2e;}.st-gio.pag-fin .st-az-box,.st-gio.pag-fin .st-ris{visibility:hidden;}",   // (sotto le pagelle finali niente campo né risultati: il fondo è pieno)
+    ".st-pag.fin{background:#151a2e;}.st-gio.pag-fin .st-ris{visibility:hidden;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
+    ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
     ".st-pag-p .st-pf-tot{font-size:1.1rem;}.st-pf-pos{flex:none;font-style:normal;font-weight:900;font-size:.85rem;color:#ffe066;}.st-pf-pos:empty{display:none;}",
     // 🏆 (15 nov 2026) le rose a figurine, dalla più scarsa
     ".cr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;padding:2px 10px 8px;position:relative;z-index:2;}.cr-tit{flex:none;text-align:center;font-weight:900;font-size:.92rem;color:#ffe066;}",
@@ -6543,7 +6544,7 @@
     function mostra() {
       if (!vivoRivela(R)) return;
       if (k >= pagine.length) { pag.classList.remove("on"); R.dopo(450, function () { pag.style.top = ""; if (R.gio) R.gio.classList.remove("pag-int"); poi(); }); return; }   // (poi le pagelle tornano come prima)
-      var pg = pagine[k++]; svuotaNodo(pag); pag.className = "st-pag" + (R.livInt ? " " + R.livInt : "");
+      var pg = pagine[k++]; svuotaNodo(pag); pag.className = "st-pag corta" + (R.livInt ? " " + R.livInt : "");
       pag.appendChild(el("div", { class: "st-pag-tit", text: titolo + (pagine.length > 1 ? " · " + k + "/" + pagine.length : "") }));
       pg.forEach(function (g, j) { pag.appendChild(blocco(g, j)); });
       // «Avanti ▶» di chi tiene la partita (al massimo dopo 25 secondi si va avanti da soli)
@@ -10560,7 +10561,7 @@
       if (!per) per = misura();
       var g = ordine[j++], r = g.r, ultima = j === ordine.length, somma = 0, k = 0, mia = R.carta = (R.carta || 0) + 1;
       if ((j - 1) % per === 0) {   // una pagina nuova
-        nPag++; svuotaNodo(pag); pag.className = "st-pag fin" + (R.livFin ? " " + R.livFin : "");
+        nPag++; svuotaNodo(pag); pag.className = "st-pag fin corta" + (R.livFin ? " " + R.livFin : "");
         pag.appendChild(el("div", { class: "st-pag-tit", text: (R.gk != null ? "📋 La pagella della 3ª giornata" : "📋 La pagella") + (totPag > 1 ? " · " + nPag + "/" + totPag : "") }));
       } else [].slice.call(pag.querySelectorAll(".st-pag-av,.st-pag-attesa")).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });   // (la rosa nuova va sotto: via il tasto di quella di prima)
       var B = blocco(g), righe = B.tiles, tot = B.tot; pag.appendChild(B.nodo); misuraPv(pag);
