@@ -1639,6 +1639,52 @@
     });
     return (T.gr[l] = { c: c, r: out, fh: FH });
   }
+  // 🪑 LE PANCHINE (10 dic 2026, il proprietario: «vogliamo mettere le due panchine al lato destro del campo?… una figurina come abbiamo i calciatori che fa
+  // da allenatore… nel secondo tempo dei giocatori che si riscaldano… di quella squadra»; poi: «la panchina che ha i colori, uno della squadra di casa e uno di
+  // quella ospite, e i sedili invece sono uguali tutti a quelli della squadra di casa… un telo sopra la panchina»; «l'allenatore… giacca e cravatta normale,
+  // magari qualcuno con la tuta, altri con un maglioncino… il Napoli… in tuta… Juve, Milano, Inter… giacca e cravatta… la Fiorentina… un maglioncino»;
+  // «i giocatori che si stanno allenando devono essere uguali agli uomini che stanno in campo e non alle persone in tribuna»). Quella di Gemini non era nello
+  // stile del campo: le disegna il gioco, in 3D come le porte (panchine() in stadioFondo). In metri: PAN_V0 e PAN_V1 da dove a dove stanno oltre la linea
+  // laterale, PAN_L quanto sono lunghe, PAN_DX quanto è lontano dalla metà campo il loro centro; PAN_Y dove comincia la tribuna di destra (più indietro, per fare posto)
+  var PANCHINE = true, PAN_V0 = 2.6, PAN_V1 = 4.8, PAN_L = 7, PAN_DX = 9, PAN_Y = 0.06 - 6.8 / 77.27;
+  // 🧥 come si veste l'allenatore di ogni squadra (abito = giacca e cravatta, tuta, maglione): chi non è nella lista, in giacca e cravatta. Le facce vere: dopo
+  var ALLENATORI = { Juventus: "abito", Inter: "abito", Milan: "abito", Roma: "abito", Lazio: "abito", Atalanta: "abito", Bologna: "abito",
+    Napoli: "tuta", Torino: "tuta", Udinese: "tuta", Sassuolo: "tuta", Lecce: "tuta", Frosinone: "tuta", Cagliari: "tuta",
+    Fiorentina: "maglione", Como: "maglione", Genoa: "maglione", Parma: "maglione", Venezia: "maglione", Monza: "maglione" };
+  function hexMix(c, t, f) { var a = parseInt(String(c).slice(1), 16) || 0, b = parseInt(String(t).slice(1), 16) || 0, m = function (s) { return Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * f); }; return "#" + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1); }
+  function lumi(c) { var n = parseInt(String(c).slice(1), 16) || 0; return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255); }
+  function vestitoAllenatore(sq) {   // la «maglia» e i pezzi in più dell'omino allenatore (tutti colori #rrggbb: omino() li scurisce)
+    var c = coloriSquadra(sq) || ["#2b3550", "#9aa5bd"], tipo = ALLENATORI[sq] || "abito", h = hashNome("all|" + sq) >>> 0, c0 = c[0], c1 = c[1];
+    if (tipo === "tuta") {   // la tuta della squadra: la giacca del primo colore, i pantaloni scuri, la zip e il colletto del secondo
+      var tr = lumi(c1) < lumi(c0) ? hexMix(c1, "#000000", 0.25) : hexMix(c0, "#000000", 0.55), zip = Math.abs(lumi(c1) - lumi(c0)) > 40 ? c1 : (lumi(c0) > 128 ? "#1b1b1b" : "#ffffff");
+      return { tipo: tipo, kit: { a: c0, b: zip, righe: false, pant: tr, calz: tr, coll: zip }, o: { lunghi: tr, maniche: c0, tuta: zip, scarpe: "#f4f4f4" } };
+    }
+    if (tipo === "maglione") {   // il maglioncino del colore della squadra sulla camicia bianca, i pantaloni scuri
+      var mg = lumi(c0) > 200 ? hexMix(c1, "#000000", 0.1) : c0, pt = "#2e323c";
+      return { tipo: tipo, kit: { a: mg, b: mg, righe: false, pant: pt, calz: pt, coll: "#f4f4f4" }, o: { lunghi: pt, maniche: mg, maglione: "#f4f4f4", scarpe: "#4a3020" } };
+    }
+    var gi = ["#1e2740", "#202226", "#2a2e38"][h % 3], cr = lumi(c0) > 170 ? c1 : c0;   // giacca e cravatta: l'abito scuro, la camicia bianca, la cravatta del colore della squadra
+    return { tipo: "abito", kit: { a: gi, b: gi, righe: false, pant: gi, calz: gi, coll: gi }, o: { lunghi: gi, maniche: gi, abito: cr, scarpe: "#141414" } };
+  }
+  function riserveScena(sc) {   // 🏃 chi si scalda: per squadra 3 calciatori veri che nessuno ha comprato e che non sono titolari né in campo in questa azione
+    // (un centrocampista, un attaccante, un difensore: gli ultimi dell'ordine fisso della partita, così non sono mai quelli che riempiono i posti in campo, che
+    // si prendono dall'inizio). Si guardano solo i posti in campo e i vostri, che sono gli stessi comunque finisca l'azione: chi si scalda non dice MAI l'esito
+    if (sc.risc) return sc.risc;
+    var usati = {}, out = { A: [], D: [] };
+    (sc.folla || []).forEach(function (o) { if (o.id) usati[o.id] = 1; });
+    (sc.noti || []).forEach(function (y) { if (y.k) usati[y.k] = 1; });
+    ["A", "D"].forEach(function (s) {
+      var al = sc.altri && sc.altri[s], sq = sc.sqN && sc.sqN[s], xi = {};
+      if (!al || !sq) { out[s] = [null, null, null]; return; }   // (senza la squadra vera, per le prove: tre qualsiasi)
+      undiciPiuForti(sq).forEach(function (x) { xi[x.k] = 1; });
+      ["C", "A", "D"].forEach(function (ru) { var l = al[ru] || []; for (var i = l.length - 1; i >= 0; i--) if (!xi[l[i].k] && !usati[l[i].k]) { out[s].push(l[i]); usati[l[i].k] = 1; return; } });
+    });
+    return (sc.risc = out);
+  }
+  function facciaAllenatore(sq) {   // (per ora una faccia qualsiasi, sempre la stessa per ogni squadra: le facce vere degli allenatori arrivano dopo)
+    var h = hashNome("faccia|" + sq) >>> 0, cap = ["#9c9a98", "#6e4627", "#c9c6c2", "#8a6a4a"][h % 4];
+    return { pelle: ["#e8b896", "#d9a47c", "#f0c8a8", "#c98e66"][(h >>> 3) % 4], capelli: cap, taglio: ["riga di lato", "corti"][(h >>> 5) % 2], barba: "niente", colBarba: cap };   // (senza barba: piccola com'è, la faccia si scurisce tutta)
+  }
   function caricaRec() {
     if (REC.stato || !window.Image) return; REC.stato = 1;
     var url = "carte/asta/recupero.webp", ok = function (im) { REC.im = im; REC.stato = 2; }, no = function () { REC.stato = -1; };
@@ -5951,6 +5997,7 @@
       sc.kA = K[sqAtt]; sc.kD = K[sqAtt === P.c ? P.f : P.c]; sc.pA = kitPortiere(sc.kA, sc.kD); sc.pD = kitPortiere(sc.kA, sc.kD, sc.pA.a);
       sc.sqN = { A: sqAtt, D: sqAtt === P.c ? P.f : P.c };   // 🧩 (per il modulo di ognuna)
       sc.kCasa = K[P.c]; sc.kFuori = K[P.f];   // 🏟️ (i tifosi: quasi tutti di casa, gli ospiti nell'angolo)
+      sc.sqCasa = P.c; sc.sqFuori = P.f; sc.min = e.m; sc.secondo = e.m >= FINE_PRIMO;   // 🪑 (le panchine: i colori delle due squadre, gli allenatori, chi si scalda nel secondo tempo)
       sc.pista = pistaDi(P.c);   // 🏃 (lo stadio della squadra di casa ha la pista d'atletica: il suo colore)
       // 🧤 (18 nov 2026, il proprietario: il portiere comprato che sale in area «lo dà come un bot») ogni portiere che si muove nell'azione
       // (l'ultimo assalto, il portiere che segna, le uscite, i cartellini) è il portiere vero: se è di qualcuno ha il suo nome e il suo colore. Solo dai vostri, mai dall'esito
@@ -9471,7 +9518,8 @@
       var fondoX = function (m) { return 0.5 + sg * (0.47 + m / 111.7); };   // (m metri oltre la linea di fondo)
       function tre(X, Y, H) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0], q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0);
-      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = sc && sc.pista && SPALTI.stato === 2 ? sc.pista : null;   // (la pista solo con gli spalti di Gemini)
+      var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = sc && sc.pista && SPALTI.stato === 2 ? sc.pista : null;
+      var T0 = sc ? (sc.min || 0) * 13.1 + p * 6 : 0;   // 🪑 (i secondi di chi è in panchina: dal minuto e dall'azione, MAI dall'ora del telefono: uguali per tutti)   // (la pista solo con gli spalti di Gemini)
       var XS0 = -0.02, XS1 = 1.02;
       function ovale(BC, BL, salta) {   // 🏃 (10 dic 2026, il proprietario: «sta anche davanti e dietro… deve effettivamente sembrare tonda. Se no… è meglio non farla»)
         // la pista vera: l'anello dei 400 metri (due rettilinei di 84,39 m e due curve col raggio di 36,5 m: il campo ci sta dentro, la bandierina a un metro
@@ -9531,9 +9579,118 @@
         var cz = G(-SX - R0 - 14 * 0.8, 0, 1.3 + 14 * 0.55);
         if (cz[1] > 0) { var gS = ctx.createLinearGradient(0, 0, 0, cz[1]); gS.addColorStop(0, "#0b0f1c"); gS.addColorStop(1, "#141a2c"); ctx.fillStyle = gS; ctx.fillRect(0, 0, A.w, cz[1] + 0.5); }   // (sopra la curva: il buio dello stadio)
         ctx.beginPath(); via(giro(RS, 0)); via(giro(R0, 1.3)); ctx.fillStyle = "#2a3142"; ctx.fill("evenodd");   // (il muretto davanti alle tribune, tutto intorno)
-        [0.958, 0.042].forEach(function (yq) {   // i cartelloni di lato (più corti: agli angoli passa la pista)
+        [0.958, PANCHINE ? PAN_Y : 0.042].forEach(function (yq) {   // i cartelloni di lato (più corti: agli angoli passa la pista; 🪑 a destra dietro le panchine)
           var e0 = tre(0.05, yq, 0), e1 = tre(0.95, yq, 0), e2 = tre(0.95, yq, 0.9), e3 = tre(0.05, yq, 0.9);
           ctx.beginPath(); ctx.moveTo(e0[0], e0[1]); ctx.lineTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.lineTo(e3[0], e3[1]); ctx.closePath(); ctx.fillStyle = "#10131d"; ctx.fill(); ctx.strokeStyle = ka.a; ctx.lineWidth = 1.2; ctx.stroke();
+        });
+      }
+      function panchine(sc, p) {   // 🪑 le due panchine sul lato destro (vedi PANCHINE): quella di casa più vicina alla telecamera, a PAN_DX metri dalla metà campo
+        // Ogni pezzo è una scatola in 3D (come la porta): se ne disegnano solo le facce girate verso la telecamera, quindi da ogni inquadratura è la stessa panchina.
+        // Il pavimento, la parete di fondo, il gradino della seconda fila, i sedili (2 file, del colore della squadra di casa), i due pali davanti e il tetto
+        // curvo col telo del colore della squadra della panchina (la striscia e la mantovana del secondo colore). Davanti l'area tecnica tratteggiata,
+        // l'allenatore che cammina e dà indicazioni (al gol: esulta, o le mani nei capelli) e nel secondo tempo 3 riserve vere per squadra che si scaldano
+        var cC = coloriSquadra(sc.sqCasa) || [(sc.kCasa || ka).a, (sc.kCasa || ka).b], cF = coloriSquadra(sc.sqFuori) || [(sc.kFuori || kd).a, (sc.kFuori || kd).b];
+        var V0 = PAN_V0, V1 = PAN_V1, L2 = PAN_L / 2, kM = ZKU() * UU * CAM.z, PS = 0.68, NS = Math.round((PAN_L - 0.8) / PS) + 1;
+        var SED = cC[0], sedT = hexMix(SED, "#ffffff", 0.18), sedN = hexMix(SED, "#000000", 0.3), sedD = hexMix(SED, "#000000", 0.12);
+        var ST = ["#3d424e", "#30343e", "#23262e"], MU = ["#3a3f4b", "#2b2f39", "#1e2128"], PA = ["#4a4f5b", "#3a3e48", "#2a2d35"];   // (antracite: sopra, verso il campo, verso la telecamera)
+        var lista = [{ s: "c", X: 0.5 + PAN_DX / 111.7, c: cC }, { s: "f", X: 0.5 - PAN_DX / 111.7, c: cF }];
+        function Q(X, u, v, h) { return tre(X + u / 111.7, 0.06 - v / 77.27, h); }
+        function area(pt) { var s = 0, i, a, b; for (i = 0; i < pt.length; i++) { a = pt[i]; b = pt[(i + 1) % pt.length]; s += a[0] * b[1] - b[0] * a[1]; } return s; }
+        function riempi(pt, col) { ctx.beginPath(); ctx.moveTo(pt[0][0], pt[0][1]); for (var i = 1; i < pt.length; i++) ctx.lineTo(pt[i][0], pt[i][1]); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
+        var sT = 0, dentro = true;   // (sT: il verso delle facce girate verso di noi, quello del pavimento visto da sopra; dentro: si vede il lato verso il campo)
+        function scatola(X, u0, u1, v0, v1, h0, h1, c) {   // c: [sopra, verso il campo, verso la telecamera, verso la tribuna]: si vedono sempre il sopra e
+          // la faccia verso la telecamera, e una delle due di lato (quella lontana mai): 7 angoli e 3 facce
+          var a = Q(X, u0, v0, h1), b = Q(X, u1, v0, h1), cc = Q(X, u1, v1, h1), d = Q(X, u0, v1, h1), e = Q(X, u1, v0, h0), f = Q(X, u1, v1, h0);
+          riempi([a, b, cc, d], c[0]);
+          if (dentro) riempi([Q(X, u0, v0, h0), e, b, a], c[1]); else riempi([Q(X, u0, v1, h0), d, cc, f], c[3] || c[2]);
+          riempi([e, f, cc, b], c[2]);
+        }
+        var gente = [];
+        lista.forEach(function (b) {
+          var X = b.X, g0 = Q(X, -L2 - 1.2, 0, 0), g1 = Q(X, L2 + 1.2, 0, 0), g2 = Q(X, L2 + 1.2, V1 + 0.3, 3), g3 = Q(X, -L2 - 1.2, V1 + 0.3, 3);
+          var xs = [g0[0], g1[0], g2[0], g3[0]], ys = [g0[1], g1[1], g2[1], g3[1]];
+          b.vista = !(Math.max.apply(null, xs) < -4 || Math.min.apply(null, xs) > A.w + 4 || Math.max.apply(null, ys) < -4 || Math.min.apply(null, ys) > A.h + 4);
+          if (!b.vista) return;
+          sT = area([Q(X, -L2, V0, 0), Q(X, L2, V0, 0), Q(X, L2, V1, 0), Q(X, -L2, V1, 0)]) > 0 ? 1 : -1;
+          dentro = area([Q(X, -L2, V0, 0), Q(X, L2, V0, 0), Q(X, L2, V0, 2), Q(X, -L2, V0, 2)]) * sT > 0;   // (si vede il lato verso il campo: si disegna da dietro in avanti)
+          var z0 = Q(X, 0, V0, 0), rap = (z0[1] - Q(X, 0, V0, 1)[1]) / Math.max(0.01, Q(X, 1, V0, 0)[1] - z0[1]);   // (quanti metri verso la telecamera vale un metro di altezza: i sedili più in là sono sotto il tetto, non si disegnano)
+          // l'area tecnica: la riga tratteggiata bianca a un metro dalla linea laterale e ai due lati
+          var lw = Math.max(0.7, 0.07 * kM * Q(X, 0, 1, 0)[2]), a1 = Q(X, -L2 - 1, V0 - 0.3, 0), a2 = Q(X, -L2 - 1, 1, 0), a3 = Q(X, L2 + 1, 1, 0), a4 = Q(X, L2 + 1, V0 - 0.3, 0);
+          ctx.save(); ctx.strokeStyle = "rgba(246,250,242,.75)"; ctx.lineWidth = lw; ctx.setLineDash([lw * 3, lw * 2.5]); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(a3[0], a3[1]); ctx.lineTo(a4[0], a4[1]); ctx.stroke(); ctx.restore();
+          scatola(X, -L2, L2, V0 - 0.35, V1, 0, 0.12, PA);   // il pavimento
+          scatola(X, -L2, L2, V1 - 0.14, V1, 0.12, 2.3, MU);   // la parete di fondo
+          scatola(X, -L2 + 0.05, L2 - 0.05, V0 + 0.95, V1 - 0.14, 0.12, 0.42, ST);   // il gradino della seconda fila
+          var file = dentro ? [[V0 + 1.5, 0.42], [V0 + 0.45, 0.12]] : [[V0 + 0.45, 0.12], [V0 + 1.5, 0.42]], piccola = (Q(X, 1, V0, 0)[1] - z0[1]) * 0.5 < 3;   // (piccola: un sedile più stretto di 3 pixel)
+          if (piccola) file.forEach(function (f) {   // da lontano ogni fila è un pezzo solo: la seduta e lo schienale lunghi
+            var c = f[0], h = f[1], s = function () { scatola(X, -L2 + 0.15, L2 - 0.15, c - 0.3, c + 0.22, h + 0.3, h + 0.46, [sedT, SED, sedN, SED]); }, r = function () { scatola(X, -L2 + 0.15, L2 - 0.15, c + 0.2, c + 0.34, h, h + 1.3, [sedT, sedD, sedN, sedN]); };
+            if (dentro) { r(); s(); } else { s(); r(); }
+          });
+          else for (var i = 0; i < NS; i++) {   // i sedili, dal fondo verso la telecamera: la seduta e lo schienale (la gamba solo nell'ultimo, l'unica che si vede)
+            var ui = -L2 + 0.4 + i * PS;
+            file.forEach(function (f) {
+              var c = f[0], h = f[1];
+              if (ui + 0.25 + (1.95 - h) * rap < L2 - 0.1) return;   // (coperto dal tetto: anche il punto più basso e più vicino del sedile sta sotto il telo)
+              if (i === NS - 1) scatola(X, ui - 0.1, ui + 0.1, c - 0.12, c + 0.1, h, h + 0.3, ST);
+              var seduta = function () { scatola(X, ui - 0.25, ui + 0.25, c - 0.3, c + 0.22, h + 0.3, h + 0.46, [sedT, SED, sedN, SED]); };
+              var schiena = function () { scatola(X, ui - 0.25, ui + 0.25, c + 0.2, c + 0.34, h + 0.42, h + 1.3, [sedT, sedD, sedN, sedN]); };
+              if (dentro) { schiena(); seduta(); } else { seduta(); schiena(); }
+            });
+          }
+          [-L2 + 0.08, L2 - 0.08].forEach(function (up) { scatola(X, up - 0.06, up + 0.06, V0 - 0.32, V0 - 0.2, 0.12, 2.0, MU); });   // i due pali davanti
+          // il tetto: la curva dalla parete verso il campo, col telo (le strisce del tetto, da dietro in avanti; più chiare quelle girate verso il campo)
+          var T = b.c[0], T2 = b.c[1], R = [[V1, 2.3], [V1 - 0.75, 2.37], [V1 - 1.45, 2.33], [V1 - 2.05, 2.2], [V0 - 0.4, 2.0]], k;
+          var ordine = dentro ? [0, 1, 2, 3] : [3, 2, 1, 0];
+          ordine.forEach(function (k) {
+            var r0 = R[k], r1 = R[k + 1], pt = [Q(X, -L2 - 0.05, r1[0], r1[1]), Q(X, L2 + 0.05, r1[0], r1[1]), Q(X, L2 + 0.05, r0[0], r0[1]), Q(X, -L2 - 0.05, r0[0], r0[1])];
+            if (area(pt) * sT > 0) riempi(pt, hexMix(T, k >= 2 ? "#ffffff" : "#000000", k >= 2 ? 0.1 + (k - 2) * 0.06 : 0.08 - k * 0.04));
+          });
+          var hS = function (v) { var r0 = R[3], r1 = R[4]; return r0[1] + (r1[1] - r0[1]) * (r0[0] - v) / (r0[0] - r1[0]); }, s0 = V0 - 0.1, s1 = V0 + 0.15;   // (la striscia del secondo colore sul davanti del tetto)
+          riempi([Q(X, -L2 - 0.05, s0, hS(s0) + 0.005), Q(X, L2 + 0.05, s0, hS(s0) + 0.005), Q(X, L2 + 0.05, s1, hS(s1) + 0.005), Q(X, -L2 - 0.05, s1, hS(s1) + 0.005)], T2);
+          var mv = [Q(X, -L2 - 0.05, V0 - 0.4, 1.78), Q(X, L2 + 0.05, V0 - 0.4, 1.78), Q(X, L2 + 0.05, V0 - 0.4, 2.0), Q(X, -L2 - 0.05, V0 - 0.4, 2.0)];   // la mantovana davanti
+          if (area(mv) * sT > 0) { riempi(mv, hexMix(T, "#000000", 0.18)); riempi([Q(X, -L2 - 0.05, V0 - 0.4, 1.82), Q(X, L2 + 0.05, V0 - 0.4, 1.82), Q(X, L2 + 0.05, V0 - 0.4, 1.88), Q(X, -L2 - 0.05, V0 - 0.4, 1.88)], T2); }
+          // la fine del tetto verso la telecamera: il telo visto di taglio (sopra la curva, sotto lo spessore, davanti la mantovana che scende)
+          var uN = L2 + 0.05, sez = R.map(function (r) { return Q(X, uN, r[0], r[1]); }).concat([Q(X, uN, V0 - 0.4, 1.78), Q(X, uN, V0 - 0.3, 1.78)]).concat(R.slice().reverse().map(function (r) { return Q(X, uN, Math.max(r[0], V0 - 0.3), r[1] - 0.1); }));
+          riempi(sez, hexMix(T, "#000000", 0.32));
+          gente.push({ X: X + (0.5 + 1.6 * Math.sin((T0 + (b.s === "c" ? 0 : 7)) * 0.33)) / 111.7, v: 1.45, s: b.s, all: true });
+        });
+        if (!lista[0].vista && !lista[1].vista && !sc.secondo) return;
+        persone(gente);
+      }
+      function persone(gente) {   // 🧍 l'allenatore e chi si scalda: omini come quelli in campo, dal più lontano al più vicino
+        var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, fe = sc.fest, festa = fe && sc.festT && sc.rete != null && p >= sc.festT[0] ? fe.sq : null;
+        if (sc.secondo) {   // 🏃 nel secondo tempo: 3 riserve vere per squadra, avanti e indietro lungo la linea laterale (corsa, allungamenti, skip)
+          var RS = riserveScena(sc);
+          ["c", "f"].forEach(function (s) {
+            var l = RS[(s === "c") === casaA ? "A" : "D"] || [], xa = s === "c" ? 0.645 : 0.205, xb = xa + 0.15;
+            l.forEach(function (r, i) {
+              var tt = (T0 + i * 6.1 + (s === "c" ? 0 : 3.3)) % 18, x, mov = 0, o = {}, ph = T0 * Math.PI * 2 * 1.4 + i;
+              if (tt < 6.5) { x = xa + (xb - xa) * liscio(tt / 6.5); mov = 1; }
+              else if (tt < 9) { x = xb; o.piega = 0.45; o.braccia = 0.85 + 0.15 * Math.sin(tt * 3); }
+              else if (tt < 15.5) { x = xb + (xa - xb) * liscio((tt - 9) / 6.5); mov = -1; }
+              else { x = xa; var sk = tt * Math.PI * 2 * 2.2; o.sw = Math.sin(sk) * 0.3; o.sv = Math.cos(sk); o.salto = 0.15 * Math.abs(Math.sin(sk)); }
+              if (mov) { o.sw = Math.sin(ph) * 0.42; o.sv = Math.cos(ph) * 0.9; o.vr = 0.9; o.salto = 0.03 * Math.abs(Math.sin(ph)); }
+              gente.push({ X: x, v: 2.1 + 0.8 * i, s: s, r: r, o: o, dir: mov > 0 ? 1 : -1, n: 60 + i + (s === "c" ? 0 : 5) });
+            });
+          });
+        }
+        gente.sort(function (a, b) { return a.X - b.X; });
+        gente.forEach(function (g) {
+          var Y = 0.06 - g.v / 77.27, bs = base(g.X, Y), q = campoSchermo(bs[0], bs[1]);
+          if (q[0] < -60 || q[0] > A.w + 60 || q[1] < -10 || q[1] > A.h + 140) return;
+          var kit, o, uk = UU;
+          if (g.all) {   // l'allenatore: cammina piano davanti alla panchina, ogni tanto indica o alza le braccia; al gol esulta, o le mani nei capelli
+            var sq = g.s === "c" ? sc.sqCasa : sc.sqFuori, ve = vestitoAllenatore(sq || "?"), f0 = g.s === "c" ? 0 : 7, vel = Math.abs(Math.cos((T0 + f0) * 0.33)), ge = (T0 + f0 * 3) % 9, mioA = (g.s === "c") === casaA;
+            var ph2 = T0 * Math.PI * 2 * 0.9 + f0; kit = ve.kit; o = { lunghi: ve.o.lunghi, maniche: ve.o.maniche, abito: ve.o.abito, tuta: ve.o.tuta, maglione: ve.o.maglione, scarpe: ve.o.scarpe, asp: facciaAllenatore(sq || "?") };
+            o.pelle = o.asp.pelle; o.sw = Math.sin(ph2) * 0.25 * vel; o.sv = Math.cos(ph2) * 0.6 * vel; o.vr = 0.9;
+            if (ge < 2.2) { if (Math.floor((T0 + f0 * 3) / 9) % 2) o.punta = Math.min(1, ge * 3, (2.2 - ge) * 3); else o.braccia = 0.45 * Math.min(1, ge * 3, (2.2 - ge) * 3); }
+            if (festa) { o.sw = 0; o.sv = 0; o.punta = 0; if (festa === (mioA ? "A" : "D")) { o.braccia = 0.85 + 0.15 * Math.abs(Math.sin(p * 50)); o.salto = 0.2 * Math.abs(Math.sin(p * 38 + f0)); } else { o.braccia = 0; o.capo = 1; } }
+            g.dir = -1;
+          } else {
+            var as = g.r && g.r.asp, ap = aspetto(g.n); kit = (g.s === "c" ? sc.kCasa : sc.kFuori) || (g.s === "c" ? ka : kd); o = g.o;
+            o.asp = as || null; o.pelle = as ? as.pelle : ap.pelle; o.capelli = ap.capelli; o.stile = ap.stile; o.scarpe = ap.scarpe; if (g.r && g.r.num != null) o.num = g.r.num;
+            if (as && as.alt) uk = UU * as.alt;
+          }
+          bb(bs[0], bs[1]); omino(bs[0], bs[1], uk, g.dir, kit, o); ctx.restore();
         });
       }
       function tifosiInFila(q, sgY, sp) {   // 🧍 (10 dic 2026, il proprietario: «fa ancora schifo… un'immagine fatta da Gemini con gli omini… disegnati di lato…
@@ -9572,7 +9729,7 @@
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
         var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), salta = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5 ? 1 : 0, cima = null, righe = [];
         if (pista) ovale(BC, BL, salta); else {   // 🏃 (gli stadi con la pista: l'anello tondo; gli altri come prima)
-        [[0.958, 1.75], [0.042, -0.75]].forEach(function (q) {   // le tribune ai lati: dal bordo campo in fuori, col cartellone
+        [[0.958, 1.75], [PANCHINE ? PAN_Y : 0.042, -0.75]].forEach(function (q) {   // le tribune ai lati: dal bordo campo in fuori, col cartellone (🪑 a destra più indietro: davanti ci sono le panchine)
           var cc = buioLato(q), c0 = cc[0], c1 = cc[1], c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0);
           var sgY = q[1] > q[0] ? 1 : -1, Ys = q[0];   // (dove comincia la tribuna)
           if (BL) {   // 🏟️ (9 dic 2026, gli spalti di Gemini) la tribuna a strisce sottili lungo il campo: ogni striscia è attaccata ai suoi metri di campo
@@ -9623,6 +9780,7 @@
         var m0 = tre(fondoX(5.6), Y0, 0), m1 = tre(fondoX(7.5), Y0, 1.3), m2 = tre(fondoX(5.6), Y1, 0);   // (il muretto sotto la curva)
         ctx.fillStyle = "#2a3142"; ctx.fillRect(m0[0], m1[1], m2[0] - m0[0], m0[1] - m1[1]);
         }
+        if (sc && PANCHINE) panchine(sc, p);   // 🪑 le panchine, l'allenatore e chi si scalda
       }
       // i cartelloni a bordo campo: pannelli luminosi coi colori di chi attacca, uno sì e uno no
       for (j = 0; j < 17; j++) {
@@ -9796,9 +9954,9 @@
         if (al) { fx += a * u * 0.28 * al; fy -= u * 0.06 * al * (a < 0 ? 1 : 0); }   // 🧤 (in volo: le gambe a forbice, la spinta dietro)
         if (gk) { var kY = -u * 0.55; mx += (u * (0.32 + a * 0.05) - mx) * gk; my += (kY - my) * gk; fx += (u * (-0.42 + a * 0.05) - fx) * gk; fy += (kY - u * 0.01 - fy) * gk; }   // (in ginocchio: le ginocchia a terra, i piedi dietro)
         if (GRAF2.on) { ctx.strokeStyle = "rgba(10,14,22,.5)"; ctx.lineWidth = u * 0.33; ctx.beginPath(); ctx.moveTo(a * 0.14 * u, -u * 0.9); ctx.lineTo(mx, my); ctx.lineTo(fx, fy); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.ellipse(fx + u * 0.08, fy + u * 0.02, u * 0.22, u * 0.14, 0, 0, Math.PI * 2); ctx.fill(); }   // ✨ (il contorno che stacca dal prato)
-        ctx.strokeStyle = a > 0 ? scuro(pelle, 0.86) : pelle; ctx.lineWidth = u * 0.2; ctx.beginPath(); ctx.moveTo(a * 0.14 * u, -u * 0.9); ctx.lineTo(mx, my); ctx.stroke();
+        ctx.strokeStyle = o.lunghi ? (a > 0 ? scuro(o.lunghi, 0.8) : o.lunghi) : a > 0 ? scuro(pelle, 0.86) : pelle; ctx.lineWidth = u * (o.lunghi ? 0.25 : 0.2); ctx.beginPath(); ctx.moveTo(a * 0.14 * u, -u * 0.9); ctx.lineTo(mx, my); ctx.stroke();   // (🪑 l'allenatore: i pantaloni lunghi)
         ctx.strokeStyle = g[1]; ctx.lineWidth = u * 0.24; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(fx, fy); ctx.stroke();
-        { var bk = 0.3; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = u * 0.07; ctx.beginPath(); ctx.moveTo(mx + (fx - mx) * bk - u * 0.1, my + (fy - my) * bk); ctx.lineTo(mx + (fx - mx) * bk + u * 0.1, my + (fy - my) * bk); ctx.stroke(); }   // (la striscia in cima al calzettone)
+        if (!o.lunghi) { var bk = 0.3; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = u * 0.07; ctx.beginPath(); ctx.moveTo(mx + (fx - mx) * bk - u * 0.1, my + (fy - my) * bk); ctx.lineTo(mx + (fx - mx) * bk + u * 0.1, my + (fy - my) * bk); ctx.stroke(); }   // (la striscia in cima al calzettone)
         ctx.fillStyle = a > 0 ? scuro(scarpa, 0.8) : scarpa; ctx.beginPath(); ctx.ellipse(fx + u * 0.08, fy + u * 0.02, u * 0.17, u * 0.09, 0, 0, Math.PI * 2); ctx.fill();
         if (scarpa !== "#141414") { ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(fx - u * 0.06, fy + u * 0.07, u * 0.3, u * 0.04); }   // (la suola)
       });
@@ -9815,10 +9973,13 @@
         if (al) { hx += (a * u * 0.17 - hx) * al; hy += (-u * 2.62 - hy) * al; }   // 🧤 in volo: le braccia tese verso il pallone, le mani vicine
         if (pr) { hx += (a * 0.62 * u - hx) * pr * (1 - kb); hy += (-u * 1.5 - hy) * pr * (1 - kb); }   // (le mani avanti, aperte)
         if (o.punta && a > 0) { hx += (a * u * 1.18 - hx) * o.punta; hy += (-u * 1.38 - hy) * o.punta; }   // 🤕 (l'arbitro indica il dischetto: un braccio teso, in avanti e un po' in giù)
+        if (o.capo) { hx += (a * u * 0.4 - hx) * o.capo; hy += (-u * 2.4 - hy) * o.capo; }   // 🪑 (l'allenatore che prende gol: le mani nei capelli)
         var ex = a * (sp0 + 0.03) * u + (hx - a * (sp0 + 0.03) * u) * 0.35, ey = -u * 1.72 + (hy + u * 1.72) * 0.35;
+        if (o.capo) { ex += (a * u * 0.7 - ex) * o.capo; ey += (-u * 2.0 - ey) * o.capo; }
         if (GRAF2.on) { ctx.strokeStyle = "rgba(10,14,22,.5)"; ctx.lineWidth = u * 0.29; ctx.beginPath(); ctx.moveTo(a * sp0 * u, -u * 1.72); ctx.lineTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); }   // ✨
         ctx.strokeStyle = o.nudo ? pelle : a > 0 ? scuro(kit.a, 0.8) : kit.a; ctx.lineWidth = u * 0.2; ctx.beginPath(); ctx.moveTo(a * sp0 * u, -u * 1.72); ctx.lineTo(ex, ey); ctx.stroke();   // (👕 senza maglia: le braccia nude)
-        ctx.strokeStyle = pelle; ctx.lineWidth = u * 0.17; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke();
+        if (o.maniche) { ctx.strokeStyle = a > 0 ? scuro(o.maniche, 0.8) : o.maniche; ctx.lineWidth = u * 0.19; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + (hx - ex) * 0.84, ey + (hy - ey) * 0.84); ctx.stroke(); ctx.fillStyle = pelle; ctx.beginPath(); ctx.arc(hx, hy, u * 0.085, 0, Math.PI * 2); ctx.fill(); }   // 🪑 (le maniche lunghe: giacca, tuta, maglione)
+        else { ctx.strokeStyle = pelle; ctx.lineWidth = u * 0.17; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); }
         if (o.guanti && A.misuraCb) { var mT = ctx.getTransform(); A.misuraCb("mano", (mT.a * hx + mT.c * hy + mT.e) / A.d, (mT.b * hx + mT.d * hy + mT.f) / A.d, u * 0.15 * Math.hypot(mT.a, mT.b) / A.d, o.chiP, u * Math.hypot(mT.a, mT.b) / A.d); }   // (solo per le prove: dove sono i guanti, disegnati)
         if (o.nudo && a > 0) { ctx.fillStyle = kit.a; ctx.beginPath(); ctx.ellipse(hx, hy - u * 0.22, u * 0.34, u * 0.2, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = u * 0.05; ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.stroke(); }   // 👕 (la maglia che gira in mano)
         if (o.guanti) { ctx.fillStyle = "#f4f4f4"; ctx.beginPath(); ctx.arc(hx, hy, u * (0.14 + 0.06 * al), 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = u * 0.04; ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.stroke(); }
@@ -9849,6 +10010,13 @@
         ctx.lineWidth = u * 0.09; ctx.strokeStyle = chiara ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.6)"; ctx.strokeText(o.num, 0, -u * 1.43);
         ctx.fillStyle = chiara ? "#16161a" : "#ffffff"; ctx.fillText(o.num, 0, -u * 1.43); ctx.textBaseline = "alphabetic"; ctx.restore();
       }
+      if (o.abito) {   // 👔 giacca e cravatta: la camicia bianca a V, la cravatta, i risvolti della giacca
+        ctx.fillStyle = "#f4f4f4"; ctx.beginPath(); ctx.moveTo(-u * 0.19, -u * 1.92); ctx.lineTo(u * 0.19, -u * 1.92); ctx.lineTo(0, -u * 1.4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = o.abito; ctx.beginPath(); ctx.moveTo(-u * 0.05, -u * 1.88); ctx.lineTo(u * 0.05, -u * 1.88); ctx.lineTo(u * 0.075, -u * 1.52); ctx.lineTo(0, -u * 1.42); ctx.lineTo(-u * 0.075, -u * 1.52); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = u * 0.045; ctx.beginPath(); ctx.moveTo(-u * 0.21, -u * 1.9); ctx.lineTo(0, -u * 1.38); ctx.lineTo(u * 0.21, -u * 1.9); ctx.stroke();
+      }
+      if (o.maglione) { ctx.fillStyle = o.maglione; ctx.beginPath(); ctx.moveTo(-u * 0.14, -u * 1.92); ctx.lineTo(u * 0.14, -u * 1.92); ctx.lineTo(0, -u * 1.64); ctx.closePath(); ctx.fill(); }   // (il colletto della camicia sotto il maglioncino)
+      if (o.tuta) { ctx.strokeStyle = o.tuta; ctx.lineWidth = u * 0.05; ctx.beginPath(); ctx.moveTo(0, -u * 1.9); ctx.lineTo(0, -u * 1.08); ctx.moveTo(-u * 0.37, -u * 1.84); ctx.lineTo(-u * 0.31, -u * 1.25); ctx.moveTo(u * 0.37, -u * 1.84); ctx.lineTo(u * 0.31, -u * 1.25); ctx.stroke(); }   // (la zip e le strisce ai lati della tuta)
       ctx.restore(); busto(); ctx.lineWidth = u * 0.07; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.stroke();
       if (!o.testa && !o.nudo) { ctx.strokeStyle = kit.coll || kit.b; ctx.lineWidth = u * 0.08; ctx.beginPath(); ctx.moveTo(-u * 0.15, -u * 1.86); ctx.lineTo(0, -u * 1.75); ctx.lineTo(u * 0.15, -u * 1.86); ctx.stroke(); }   // il colletto
       braccio(-1, pelle);

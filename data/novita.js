@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 584,
+    data: "10 dicembre 2026",
+    titolo: "🪑 Mini Asta: le panchine a bordo campo",
+    descrizione: [
+      "🏟️ Sul lato destro del campo, vicino alla metà campo, ci sono le due panchine: il telo sul tetto ha i colori della sua squadra, i sedili quelli della squadra di casa.",
+      "🧥 Davanti a ogni panchina c'è l'allenatore: chi in giacca e cravatta, chi in tuta, chi col maglioncino. Cammina, dà indicazioni e al gol esulta o si mette le mani nei capelli.",
+      "🏃 Nel secondo tempo le riserve vere della squadra si scaldano lungo la linea laterale, con la loro faccia e il loro numero."
+    ]
+  },
+  {
     v: 583,
     data: "10 dicembre 2026",
     titolo: "🏟️ Mini Asta: le pagelle con lo stadio sotto",
