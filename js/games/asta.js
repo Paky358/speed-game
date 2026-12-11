@@ -1647,10 +1647,36 @@
   // stile del campo: le disegna il gioco, in 3D come le porte (panchine() in stadioFondo). In metri: PAN_V0 e PAN_V1 da dove a dove stanno oltre la linea
   // laterale, PAN_L quanto sono lunghe, PAN_DX quanto è lontano dalla metà campo il loro centro; PAN_Y dove comincia la tribuna di destra (più indietro, per fare posto)
   var PANCHINE = true, PAN_V0 = 2.6, PAN_V1 = 4.8, PAN_L = 7, PAN_DX = 9, PAN_Y = 0.06 - 6.8 / 77.27;
-  // 🧥 come si veste l'allenatore di ogni squadra (abito = giacca e cravatta, tuta, maglione): chi non è nella lista, in giacca e cravatta. Le facce vere: dopo
-  var ALLENATORI = { Juventus: "abito", Inter: "abito", Milan: "abito", Roma: "abito", Lazio: "abito", Atalanta: "abito", Bologna: "abito",
-    Napoli: "tuta", Torino: "tuta", Udinese: "tuta", Sassuolo: "tuta", Lecce: "tuta", Frosinone: "tuta", Cagliari: "tuta",
-    Fiorentina: "maglione", Como: "maglione", Genoa: "maglione", Parma: "maglione", Venezia: "maglione", Monza: "maglione" };
+  // 🧔 GLI ALLENATORI VERI (11 dic 2026, il proprietario: «la panchina con le facce degli allenatori giuste, anche se si vedranno poco»): chi allena
+  // oggi ogni squadra (Wikipedia «Serie A 2026-2027» e un giornale di dicembre, d'accordo) e il suo aspetto dalle foto libere di Wikipedia e Commons.
+  // Come le facce dei calciatori: p pelle 1-7, c capelli, t taglio, b barba, cb colore della barba, f viso; in più occ = occhiali in panchina,
+  // corp = corporatura (robusto un po' più largo, magro un po' più stretto) e v = come si veste in panchina (abito = giacca e cravatta, tuta, maglione).
+  // Chi non è nella lista (o non ha una foto libera: Alvini del Frosinone) ha una faccia qualsiasi, sempre la stessa. Quando cambia un allenatore: si
+  // cambia la sua riga qui (due fonti d'accordo, solo foto libere). → docs/giochi/astafanta-facce.md
+  var ALL_VERI = {
+    Napoli: { n: "Massimiliano Allegri", p: 3, c: "castano scuro", t: "tirati indietro", b: "niente", f: "ovale", v: "abito" },
+    Juventus: { n: "Luciano Spalletti", p: 3, c: "nessuno", t: "calvo", b: "corta", cb: "grigio", f: "ovale", corp: "magro", v: "abito" },
+    Inter: { n: "Cristian Chivu", p: 3, c: "castano scuro", t: "corti", b: "accennata", f: "squadrato", v: "abito" },
+    Atalanta: { n: "Maurizio Sarri", p: 3, c: "grigio", t: "corti", b: "accennata", cb: "grigio", f: "tondo", occ: 1, v: "tuta" },
+    Roma: { n: "Gian Piero Gasperini", p: 2, c: "grigio", t: "tirati indietro", b: "niente", f: "squadrato", v: "tuta" },
+    Milan: { n: "Ruben Amorim", p: 3, c: "nero", t: "corti", b: "piena", f: "ovale", v: "abito" },
+    Como: { n: "Cesc Fàbregas", p: 3, c: "castano scuro", t: "corti col ciuffo", b: "corta", f: "ovale", v: "maglione" },
+    Lazio: { n: "Gennaro Gattuso", p: 3, c: "castano scuro", t: "corti", b: "piena", f: "squadrato", corp: "robusto", v: "tuta" },
+    Torino: { n: "Ignazio Abate", p: 2, c: "biondo scuro", t: "corti", b: "accennata", f: "ovale", corp: "magro", v: "tuta" },
+    Sassuolo: { n: "Roberto D'Aversa", p: 3, c: "castano scuro", t: "stempiati", b: "accennata", f: "tondo", v: "tuta" },
+    Fiorentina: { n: "Paolo Vanoli", p: 3, c: "castano scuro", t: "mossi", b: "corta", cb: "grigio", f: "squadrato", occ: 1, v: "maglione" },
+    Bologna: { n: "Raffaele Palladino", p: 3, c: "nero", t: "sfumati alti", b: "accennata", f: "ovale", corp: "magro", v: "abito" },
+    Cagliari: { n: "Fabio Pisacane", p: 3, c: "nero", t: "corti", b: "accennata", f: "ovale", corp: "magro", v: "tuta" },
+    Parma: { n: "Alberto Gilardino", p: 3, c: "castano scuro", t: "corti", b: "corta", f: "ovale", corp: "magro", v: "maglione" },
+    Venezia: { n: "Davide Nicola", p: 3, c: "castano", t: "tirati indietro", b: "niente", f: "ovale", corp: "magro", v: "tuta" },
+    Udinese: { n: "Paolo Zanetti", p: 3, c: "castano scuro", t: "corti", b: "piena", f: "squadrato", corp: "robusto", v: "tuta" },
+    Monza: { n: "Ivan Jurić", p: 3, c: "nero", t: "tirati indietro", b: "accennata", f: "ovale", v: "maglione" },
+    Genoa: { n: "Daniele De Rossi", p: 3, c: "castano", t: "corti", b: "corta", f: "squadrato", v: "maglione" },
+    Lecce: { n: "Eusebio Di Francesco", p: 3, c: "castano scuro", t: "corti", b: "accennata", cb: "grigio", f: "ovale", corp: "magro", v: "tuta" }
+  };
+  // 🧥 come si veste l'allenatore di ogni squadra (abito = giacca e cravatta, tuta, maglione): chi non è nella lista, in giacca e cravatta
+  var ALLENATORI = { Frosinone: "tuta" };
+  Object.keys(ALL_VERI).forEach(function (s) { ALLENATORI[s] = ALL_VERI[s].v; });
   function hexMix(c, t, f) { var a = parseInt(String(c).slice(1), 16) || 0, b = parseInt(String(t).slice(1), 16) || 0, m = function (s) { return Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * f); }; return "#" + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1); }
   function lumi(c) { var n = parseInt(String(c).slice(1), 16) || 0; return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255); }
   function vestitoAllenatore(sq) {   // la «maglia» e i pezzi in più dell'omino allenatore (tutti colori #rrggbb: omino() li scurisce)
@@ -1681,7 +1707,8 @@
     });
     return (sc.risc = out);
   }
-  function facciaAllenatore(sq) {   // (per ora una faccia qualsiasi, sempre la stessa per ogni squadra: le facce vere degli allenatori arrivano dopo)
+  function facciaAllenatore(sq) {   // la faccia vera dell'allenatore (ALL_VERI); chi non c'è, una faccia qualsiasi, sempre la stessa per ogni squadra
+    var d = ALL_VERI[sq]; if (d) { var a = coloriAspetto(d); if (d.occ) a.occhiali = 1; return a; }
     var h = hashNome("faccia|" + sq) >>> 0, cap = ["#9c9a98", "#6e4627", "#c9c6c2", "#8a6a4a"][h % 4];
     return { pelle: ["#e8b896", "#d9a47c", "#f0c8a8", "#c98e66"][(h >>> 3) % 4], capelli: cap, taglio: ["riga di lato", "corti"][(h >>> 5) % 2], barba: "niente", colBarba: cap };   // (senza barba: piccola com'è, la faccia si scurisce tutta)
   }
@@ -8713,6 +8740,7 @@
       }
     }
     var U = tela(S, S), u = U.getContext("2d"); u.drawImage(hb, 0, 0); u.drawImage(vi, 0, 0); u.drawImage(ht, 0, 0);
+    if (ca.occhiali) occhiali(u, X, Y, R, ca, fronte);   // 👓 (11 dic 2026: gli allenatori che in panchina portano gli occhiali, Sarri e Vanoli)
     var F = tela(S, S), f = F.getContext("2d"), sg = sagoma(U, "#0b0e16"), sp2 = ricco ? Math.max(0.8, R * 0.03) : Math.max(1, R * 0.055);   // il contorno leggero
     f.globalAlpha = ricco ? 0.4 : 0.6; for (var j = 0; j < 8; j++) f.drawImage(sg, Math.cos(j * PI / 4) * sp2, Math.sin(j * PI / 4) * sp2); f.globalAlpha = 1; f.drawImage(U, 0, 0);
     return { c: F, ox: X, oy: Y, S: S };
@@ -8751,11 +8779,19 @@
   }
   function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
-    var q = Math.exp(Math.round(Math.log(R) / 0.07) * 0.07), k = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + "|" + q.toFixed(2);
+    var q = Math.exp(Math.round(Math.log(R) / 0.07) * 0.07), k = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + "|" + q.toFixed(2);
     var T = TESTE_CACHE[k];
     if (!T) { if (TESTE_N > 400) { TESTE_CACHE = {}; TESTE_N = 0; } T = TESTE_CACHE[k] = testaStrati(q, ca, lo, fronte, ricco); TESTE_N++; }
     var f = r / q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
     return true;
+  }
+  function occhiali(u, X, Y, R, ca, fronte) {   // 👓 la montatura scura sopra la testa finita (di profilo: la lente davanti all'occhio e la stanghetta fino all'orecchio)
+    var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, ey = Y - R * 0.1 * sy;
+    u.save(); u.lineJoin = "round"; u.lineCap = "round"; u.strokeStyle = "#16181e"; u.lineWidth = Math.max(0.9, R * 0.08);
+    function lente(cx, w) { var h = R * 0.22 * sy; u.beginPath(); if (u.roundRect) u.roundRect(cx - w / 2, ey - h / 2, w, h, h * 0.35); else u.rect(cx - w / 2, ey - h / 2, w, h); u.fillStyle = "rgba(205,225,240,.28)"; u.fill(); u.stroke(); }
+    if (fronte) { [-1, 1].forEach(function (k) { lente(X + k * R * 0.36 * sx, R * 0.34 * sx); }); u.beginPath(); u.moveTo(X - R * 0.19 * sx, ey); u.lineTo(X + R * 0.19 * sx, ey); u.stroke(); }
+    else { lente(X + R * 0.6 * sx, R * 0.3 * sx); u.beginPath(); u.moveTo(X + R * 0.45 * sx, ey - R * 0.03); u.lineTo(X - R * 0.02 * sx, Y - R * 0.04 * sy); u.stroke(); }
+    u.restore();
   }
   function testaVecchia(o, pelle) {   // (gli omini senza aspetto vero, l'arbitro compreso: la stessa pelle, gli stessi capelli e lo stesso taglio di prima)
     var cap = o.capelli || "#3b2a1e";
@@ -9690,7 +9726,10 @@
             o.asp = as || null; o.pelle = as ? as.pelle : ap.pelle; o.capelli = ap.capelli; o.stile = ap.stile; o.scarpe = ap.scarpe; if (g.r && g.r.num != null) o.num = g.r.num;
             if (as && as.alt) uk = UU * as.alt;
           }
-          bb(bs[0], bs[1]); omino(bs[0], bs[1], uk, g.dir, kit, o); ctx.restore();
+          bb(bs[0], bs[1]);
+          var cp = g.all && ALL_VERI[g.s === "c" ? sc.sqCasa : sc.sqFuori], lg = cp ? (cp.corp === "robusto" ? 1.1 : cp.corp === "magro" ? 0.94 : 1) : 1;   // (robusto un po' più largo, magro un po' più stretto)
+          if (lg !== 1) { ctx.translate(bs[0], bs[1]); ctx.scale(lg, 1); ctx.translate(-bs[0], -bs[1]); }
+          omino(bs[0], bs[1], uk, g.dir, kit, o); ctx.restore();
         });
       }
       function tifosiInFila(q, sgY, sp) {   // 🧍 (10 dic 2026, il proprietario: «fa ancora schifo… un'immagine fatta da Gemini con gli omini… disegnati di lato…

@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 585,
+    data: "11 dicembre 2026",
+    titolo: "🧔 Mini Asta: in panchina gli allenatori veri",
+    descrizione: [
+      "🪑 Davanti a ogni panchina adesso c'è il vero allenatore di quella squadra, con i suoi capelli, la sua barba e la sua corporatura: la pelata e la barba grigia di Spalletti, i capelli bianchi di Gasperini, la barba nera di Amorim…",
+      "👓 Chi in panchina porta gli occhiali li ha anche qui: Sarri e Vanoli.",
+      "🧥 E si vestono come fanno davvero: Sarri, Gasperini, Gattuso e Nicola in tuta, Allegri in giacca e cravatta."
+    ]
+  },
+  {
     v: 584,
     data: "10 dicembre 2026",
     titolo: "🪑 Mini Asta: le panchine a bordo campo",
