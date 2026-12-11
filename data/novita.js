@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 588,
+    data: "11 dicembre 2026",
+    titolo: "🧑 Mini Asta: il finale coi calciatori a mezzo busto",
+    descrizione: [
+      "🏁 Al fischio finale non c'è più la pagella: le rose arrivano una alla volta, dall'ultimo in classifica al primo, e i 5 calciatori compaiono uno a uno, a mezzo busto con la loro faccia e la loro maglia, col voto subito sotto.",
+      "🏆 Il vincitore arriva per ultimo, più grande e in oro, con lo stadio che esulta.",
+      "⏩ Chi tiene la partita ha «Avanti ▶» (finisce la rosa e passa alla prossima) e «⏭ Alla fine» (dritti al vincitore): con tanti amici non si aspetta.",
+      "📋 Le pagelle di prima, coi voti e i bonus di tutti, restano a un tocco dal podio.",
+      "📸 La foto da mandare su WhatsApp è nuova: la rosa di chi vince in grande, le altre sotto, tutte coi calciatori e i loro voti."
+    ]
+  },
+  {
     v: 587,
     data: "11 dicembre 2026",
     titolo: "🧤 Mini Asta: lo stadio esulta anche per le parate e il VAR",

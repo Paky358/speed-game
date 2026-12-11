@@ -1028,7 +1028,26 @@
     ".st-gio.pag-int .st-gio-tab{visibility:hidden;}",
     // 📋 (15 nov 2026 sera) le pagelle finali come quelle del primo tempo: i calciatori escono uno alla volta, il posto accanto al totale
     ".st-pag.fin .st-pv{transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1);}.st-pag.fin .st-pv.nasc{opacity:0;transform:scale(.85);}",
-    ".st-pag.fin{background:#151a2e;}.st-gio.pag-fin .st-ris{visibility:hidden;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
+    ".st-pag.fin{background:#151a2e;}.st-gio.pag-fin .st-ris{visibility:hidden;}",
+    // 🧑 il finale a mezzi busti (11 dic 2026): una rosa alla volta, i busti in due file (3 e 2), il voto subito sotto il taglio del busto
+    ".st-pag.st-bf{justify-content:center;align-items:center;gap:10px;padding:12px 10px;background:#10142a;}",
+    ".st-bf-in{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;animation:stBfIn .35s ease-out;}@keyframes stBfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
+    ".st-bf-pos{font-weight:900;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:#a5b4d8;}",
+    ".st-bf-busti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;width:100%;max-width:430px;}",
+    ".st-bf-c{flex:none;width:calc((100% - 12px) / 3);max-width:136px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .3s,transform .42s cubic-bezier(.2,1.3,.4,1);}",
+    ".st-bf-c.on{opacity:1;transform:none;}.st-bf-c img{display:block;width:100%;aspect-ratio:1;}",
+    ".st-bf-v{position:relative;margin-top:-3px;min-width:62%;padding:3px 8px 2px;border-radius:10px;background:#1d2440;box-shadow:0 0 0 2px rgba(255,255,255,.14);text-align:center;font-size:1.5rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;}",
+    ".st-bf-v.v7{color:#69db7c;}.st-bf-v.v65{color:#b2f2bb;}.st-bf-v.v55{color:#ffc078;}.st-bf-v.v5{color:#ff8787;}",
+    ".st-bf-ic{display:flex;justify-content:center;flex-wrap:wrap;gap:1px;min-height:4px;margin-top:3px;font-size:.78rem;line-height:1.15;font-style:normal;}",
+    ".st-bf-n{max-width:100%;margin-top:1px;font-size:.7rem;font-weight:800;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    ".st-bf-piede{display:flex;flex-direction:column;align-items:center;}.st-bf-tot{font-size:2.5rem;font-weight:900;line-height:1;color:#ffe066;font-variant-numeric:tabular-nums;}.st-bf-tot.batte{animation:stPal .3s ease-out;}",
+    ".st-bf-tot small{margin-left:5px;font-size:.8rem;opacity:.8;}.st-bf-nome{max-width:100%;font-size:1.3rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.st-bf-g3{margin-top:2px;font-size:.74rem;font-weight:800;opacity:.8;}",
+    ".st-bf-tasti{display:flex;justify-content:center;gap:8px;width:100%;}.st-bf-tasti .btn{margin:0;white-space:nowrap;}.st-bf-tasti .st-pag-av{min-width:0;flex:1 1 auto;max-width:260px;}.st-bf-tasti .st-bf-fine{flex:none;width:auto;padding-left:12px;padding-right:12px;}",
+    ".st-pag.st-bf.vince{background:radial-gradient(ellipse at 50% 32%,rgba(255,194,71,.24),rgba(255,194,71,0) 72%),#10142a;box-shadow:0 0 0 2px #ffc247,0 0 26px rgba(255,194,71,.35);}",
+    ".st-pag.st-bf.vince .st-bf-pos{font-size:1.15rem;color:#ffc247;}.st-pag.st-bf.vince .st-bf-tot{font-size:3.2rem;}.st-pag.st-bf.vince .st-bf-nome{font-size:1.75rem;}.st-pag.st-bf.vince .st-bf-v{box-shadow:0 0 0 2px #ffc247;}",
+    ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}.st-pag.st-bf.pc .st-bf-v{font-size:2rem;}.st-pag.st-bf.pc .st-bf-n{font-size:.9rem;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
+    // 📋 le pagelle di prima in un foglio, dal podio
+    ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 22px;}.st-podio-tasti .st-premi-tasto{margin:0;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
     ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
     ".st-pag-p .st-pf-tot{font-size:1.1rem;}.st-pf-pos{flex:none;font-style:normal;font-weight:900;font-size:.85rem;color:#ffe066;}.st-pf-pos:empty{display:none;}",
     // 🏆 (15 nov 2026) le rose a figurine, dalla più scarsa
@@ -10769,6 +10788,15 @@
     void pag.offsetWidth; pag.classList.add("on");
     R.timer.push(setTimeout(function () { chiudiLive(R, tok); }, 9000));
   }
+  // 🧑 IL FINALE A MEZZI BUSTI (11 dic 2026, il proprietario: «mezzo busto, appena finisce il busto c'è il voto del calciatore»; «non deve sembrare che
+  // stanno tutti sul campo come se fosse un podio»; «cliccando su avanti ti porta direttamente alla fine di quel giocatore e ti passa al prossimo»; «servirebbe
+  // anche uno skip alla fine»). Al posto della pagella nel percorso: una rosa alla volta, dall'ultimo al primo (l'ordine di prima: la classifica la sa già
+  // ogni telefono, uguale per tutti), i 5 calciatori uno a uno, a mezzo busto (lo stesso della formazione, in foto) col fantavoto sotto; sotto il totale e
+  // il nome. Va avanti da sola (circa 3 secondi a rosa); il vincitore per ultimo, più grande, con lo stadio che esulta. «Avanti ▶» chiude la rosa e passa
+  // alla prossima, «⏭ Alla fine» va al vincitore: per tutti alla stessa ora (passi "bf" e "bfF" di chi tiene la partita). Le pagelle di prima restano a un
+  // tocco dal podio («📋 Le pagelle»). FINALE_BUSTI = false: si torna alla pagella di prima (anche window.__finaleVecchio = true, per le prove)
+  var FINALE_BUSTI = true, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
+  function bustiFin() { return FINALE_BUSTI && !window.__finaleVecchio; }
   function fischioFinale(R) {   // 90': le pagelle vere, una rosa alla volta, da chi ha fatto meno a chi ha fatto di più; poi il podio
     if (!vivoRivela(R)) return;
     gufoVia(R); R.az.umore("fine"); if (R.opz.onFischio) try { R.opz.onFischio(); } catch (e) { if (window.console) console.error(e); }   // (🦉 chi tiene la partita manda la foto col gufo della serata)
@@ -10806,8 +10834,75 @@
     }
     R.dopo(1700, function () {   // (prima il gol della giornata, poi le pagelle)
       if (!vivoRivela(R)) return; viaAvviso(R);
-      golDellaGiornata(R, function () { barraTesto(R, "90'", "🏁 Fischio finale"); R.az.umore("fine"); R.az.fermo(null); R.dopo(300, prossima); });
+      golDellaGiornata(R, function () { barraTesto(R, "90'", "🏁 Fischio finale"); R.az.umore("fine"); R.az.fermo(null); R.dopo(300, bustiFin() ? finaleBusti : prossima); });
     });
+    // 📋 le pagelle di prima, a un tocco dal podio: tutte le rose, coi voti, i fantavoti e i bonus, dal primo all'ultimo, in un foglio che si scorre
+    R.apriPagelle = function () {
+      var vecchio = R.radice.querySelector(".st-pagf"); if (vecchio) vecchio.parentNode.removeChild(vecchio);
+      var lista = ordine.slice().reverse().map(function (g) {
+        var B = blocco(g), s0 = 0; B.tiles.forEach(function (t) { t.classList.remove("nasc"); }); g.r.gio.cal.forEach(function (c) { s0 += c.fv; });
+        B.tot.textContent = numFanta(s0); B.pos.textContent = g.r.pos + "°" + (g.r.pos === 1 ? " 🏆" : "");
+        if (g.r.prima) B.nodo.appendChild(el("div", { class: "st-pag-g3" }, [ el("span", { text: tre(g.r).map(function (x, i) { return (i + 1) + "ª " + x; }).join(" + ") }), el("b", { text: "= " + numFanta(puntiFin(g.r)) }) ]));
+        return B.nodo;
+      });
+      var corpo = el("div", { class: "st-pag fin on" }, [ el("div", { class: "st-pag-tit", text: R.gk != null ? "📋 La pagella della 3ª giornata" : "📋 La pagella" }) ].concat(lista));
+      var foglio = el("div", { class: "st-premi st-pagf" }, [ el("div", { class: "st-premi-in st-pagf-box" }, [ corpo, el("div", { class: "st-premi-tasti" }, [ el("button", { class: "btn btn-fantasma", "aria-label": "Chiudi", text: "Chiudi", onclick: function () { if (foglio.parentNode) foglio.parentNode.removeChild(foglio); } }) ]) ]) ]);
+      foglio.addEventListener("click", function (e) { if (e.target === foglio && foglio.parentNode) foglio.parentNode.removeChild(foglio); });
+      R.radice.appendChild(foglio); misuraPv(corpo);
+    };
+    function finaleBusti() {   // 🧑 (vedi FINALE_BUSTI) una rosa alla volta, a mezzi busti
+      if (!vivoRivela(R)) return;
+      var N = ordine.length, capo = guidoIo(R), BW = pcLargo() ? 176 : 136, primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
+      R.bfI = -1; pag.style.top = "8px"; pagLibera(pag); svuotaNodo(pag); pag.className = "st-pag fin st-bf" + (pcLargo() ? " pc" : ""); if (R.gio) { R.gio.classList.add("pag-int"); R.gio.classList.add("pag-fin"); }
+      if (R.opz.cron) {   // (online: «Avanti ▶» e «⏭ Alla fine» di chi tiene la partita, all'ora sua; anche per lui dopo una ricarica)
+        for (var n0 = 1; n0 <= N; n0++) (function (n) { R.attese["bf|" + n] = function () { vai(n); }; })(n0);
+        R.attese["bfF|1"] = function () { vai(N - 1); }; nuoviPassi(R);
+      }
+      function chiedi(quale, n, fn) { var h = R.opz.cron && R.opz.onPasso && !(R.opz.passi || {}).libero ? R.opz.onPasso(quale, n) : null; R.alleOra(h != null ? h : R.ora(), fn); R.tic(); }
+      function prepara(i) { var g = ordine[i]; if (g) setTimeout(function () { if (vivoRivela(R)) g.r.kit.forEach(function (c) { bustoURL(c, BW); }); }, 80); }   // (i busti della rosa dopo: pronti prima che servano)
+      function vai(i) {   // la rosa i (0 = l'ultima in classifica); se è già passata, niente (lo stesso su tutti i telefoni: tutto va col piano)
+        if (!vivoRivela(R) || i <= R.bfI) return;
+        R.bfI = i; var mia = R.carta = (R.carta || 0) + 1;
+        if (i >= N) return fine();
+        var g = ordine[i], r = g.r, ultima = i === N - 1, vince = r.pos === 1, somma = 0, k = 0;
+        R.provaM = "busti " + (i + 1) + "/" + N;
+        var celle = r.gio.cal.map(function (c, kk) {
+          var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join(""), src = bustoURL(cp, BW);   // 🧾 (il secondo giallo: solo 🟥)
+          return el("div", { class: "st-bf-c" }, [ src ? el("img", { src: src, alt: "" }) : null, el("b", { class: "st-bf-v " + classeVoto(c.fv), text: numFanta(c.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(cp.nome) }) ]);
+        });
+        var tot = el("b", { class: "st-bf-tot", text: "0" }), g3 = r.prima ? el("div", { class: "st-bf-g3", text: tre(r).map(function (x, q) { return (q + 1) + "ª " + x; }).join(" + ") + " = " + numFanta(puntiFin(r)), style: "visibility:hidden" }) : null;
+        var bA = null, bF = null, tasti = null;
+        if (capo) {
+          bA = el("button", { class: "btn st-pag-av", text: "Avanti ▶", onclick: function () { if (bA.disabled) return; bA.disabled = true; if (bF) bF.disabled = true; chiedi("bf", i + 1, function () { vai(i + 1); }); } });
+          if (i < N - 2) bF = el("button", { class: "btn btn-fantasma st-bf-fine", text: "⏭ Alla fine", onclick: function () { if (bF.disabled) return; bF.disabled = true; bA.disabled = true; chiedi("bfF", 1, function () { vai(N - 1); }); } });
+          tasti = el("div", { class: "st-bf-tasti" }, [ bA, bF ]);
+        }
+        svuotaNodo(pag); pag.className = "st-pag fin st-bf on" + (vince ? " vince" : "") + (pcLargo() ? " pc" : "");
+        pag.appendChild(el("div", { class: "st-bf-in" }, [ el("div", { class: "st-bf-pos", text: vince ? (primi > 1 ? "🏆 1° posto, pari merito" : ultima ? "🏆 Vince la giornata" : "🏆 1° posto") : r.pos + "° posto" }), el("div", { class: "st-bf-busti" }, celle),
+          el("div", { class: "st-bf-piede" }, [ tot, el("div", { class: "st-bf-nome", text: r.nome, style: "color:" + (R.colP[r.id] || "#fff") }), g3 ]), tasti ]));
+        function uno() {   // un calciatore alla volta: il busto, il fantavoto, il totale che sale
+          if (!vivoRivela(R) || mia !== R.carta) return;
+          if (k >= celle.length) return finita();
+          celle[k].classList.add("on"); somma += r.gio.cal[k].fv; tot.textContent = numFanta(somma); rianima(tot, "batte");
+          if (!inRitardo(R)) FX.tic(0.3 + k * 0.12);
+          k++; R.dopo(ultima ? BF_TV : BF_T, uno);
+        }
+        function finita() {
+          if (g3) g3.style.visibility = "";
+          if (!inRitardo(R)) { if (ultima) { FX.festa(); SUONI.boato(1.25); vibra(30); } else if (vince) FX.posto(); else FX.tic(0.9); }   // (il vincitore: lo stadio che esulta)
+          R.dopo(ultima ? BF_FERMO_V : BF_FERMO, function () { if (mia === R.carta) vai(i + 1); });
+        }
+        R.dopo(ultima ? 500 : 220, uno); prepara(i + 1);
+      }
+      function fine() {   // tutte le rose viste (o saltate): i punteggi veri nei quadretti, poi il podio
+        ordine.forEach(function (g) { g.r.gio.cal.forEach(function (c, kk) { g.vv[kk] = c.v; g.bon[kk] = c.fv - c.v; }); g.pt.textContent = numFanta((g.base || 0) + g.r.gio.punti); });
+        pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin");
+        ordinaGiornata(R, function (a, b) { return (a.r.pos - b.r.pos) || (a.ord - b.ord); });
+        listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });
+        R.dopo(450, function () { podioRivela(R); });
+      }
+      prepara(0); vai(0);
+    }
     function prossima() {
       if (!vivoRivela(R)) return;
       if (j >= ordine.length) {
@@ -10899,8 +10994,10 @@
       R.podio.appendChild(altri);
     }
     if (gio) {   // 🏅 i premi della giornata (6 nov 2026, foto 10 scelta dal proprietario): un tasto sotto il podio apre il foglio
-      var pr = premiGiornata(R.righe);
-      if (pr.length) { var bp = el("button"); bp.className = "btn btn-fantasma st-premi-tasto"; bp.textContent = "🏅 I premi della giornata"; bp.onclick = function () { apriPremi(R, pr); }; R.podio.appendChild(bp); }
+      var pr = premiGiornata(R.righe), rTa = el("div"); rTa.className = "st-podio-tasti";
+      if (R.apriPagelle) { var bpg = el("button"); bpg.className = "btn btn-fantasma st-pagelle-tasto"; bpg.textContent = "📋 Le pagelle"; bpg.onclick = function () { R.apriPagelle(); }; rTa.appendChild(bpg); }   // 📋 (11 dic 2026) le pagelle di prima, a un tocco
+      if (pr.length) { var bp = el("button"); bp.className = "btn btn-fantasma st-premi-tasto"; bp.textContent = "🏅 I premi della giornata"; bp.onclick = function () { apriPremi(R, pr); }; rTa.appendChild(bp); }
+      if (rTa.firstChild) R.podio.appendChild(rTa);
       R.fotoC = preparaFotoCampione(R.righe);   // 📸 la foto del campione (foto 11): le immagini si caricano adesso, al tocco si disegna subito
     }
     FX.festa();
@@ -11626,7 +11723,52 @@
     return h;
   }
   // righe: [{ nome, kit (con valore), totale, pos, crediti }]; mio: il nome della rosa da mettere in grande (null = tutte)
+  // 📸 LA FOTO DELLA GIORNATA COI MEZZI BUSTI (11 dic 2026, lavoro D; il proprietario: la foto di prima «è relativamente inutile»): in alto la rosa di chi
+  // vince, grande, col suo nome e i fantapunti; sotto le rose degli altri, più piccole, coi loro calciatori e i fantavoti; in un angolo il sito. Busti su
+  // cartellini (lo stesso mezzo busto della formazione), niente figure in piedi sul prato. Tutto si disegna subito: la condivisione parte dentro il tocco
+  function coloreVoto(v) { return v >= 7 ? "#69db7c" : v >= 6.5 ? "#b2f2bb" : v >= 6 ? "#ffffff" : v >= 5.5 ? "#ffc078" : "#ff8787"; }
+  function fotoBusti(righe, soloTela) {
+    try {
+      var rr = (righe || []).filter(function (r) { return r && r.gio && r.kit; }).sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
+      if (!rr.length) return null;
+      var w = rr[0], primi = rr.filter(function (r) { return r.pos === 1; }), altri = rr.slice(1), W = 1080, col = altri.length > 1 ? 2 : 1;
+      var BW = 178, GAPB = 14, cardW = W - 80, cardH = 40 + BW + 104, cw = col === 2 ? (W - 80 - 24) / 2 : 640, bw = Math.floor((cw - 28 - 4 * 6) / 5), ch = 58 + bw + 62, righeA = Math.ceil(altri.length / col);
+      var yW = 270, yA = yW + cardH + 52, H = Math.max(1350, yA + (altri.length ? righeA * (ch + 20) + 20 : 0) + 110);
+      var cv = tela(W, H), ctx = cv.getContext("2d");
+      var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1020"); bg.addColorStop(0.4, "#1a1440"); bg.addColorStop(1, "#0d1020"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      var luce = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 560); luce.addColorStop(0, "rgba(255,194,71,.28)"); luce.addColorStop(1, "rgba(255,194,71,0)"); ctx.fillStyle = luce; ctx.fillRect(0, 0, W, 900);
+      function fv(r, k) { var x = r.gio.cal[k], v = x ? x.fv : 0; if (x && r.prima) r.prima.forEach(function (gi) { v += (gi.cal[k] || {}).fv || 0; }); return v; }
+      function busti(r, x0, y0, b, gap, fs) {   // i 5 mezzi busti in fila, col fantavoto sotto (con 3 giornate: sommato, colore dalla media)
+        (r.kit || []).forEach(function (c, k) {
+          var x = x0 + k * (b + gap), bc = null; try { bc = bustoCanvas(c, b); } catch (e) {}
+          if (bc) ctx.drawImage(bc, x, y0, b, b);
+          var v = fv(r, k), vw = Math.min(b * 0.86, fs * 3.4), vh = fs * 1.45, vy = y0 + b - 4;
+          rett(ctx, x + (b - vw) / 2, vy, vw, vh, vh * 0.3); ctx.fillStyle = "#1d2440"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = r.pos === 1 ? "#ffc247" : "rgba(255,255,255,.2)"; ctx.stroke();
+          ctx.textAlign = "center"; ctx.fillStyle = coloreVoto(r.prima ? v / 3 : v); ctx.font = "900 " + fs + "px " + FONT; ctx.fillText(numFanta(v), x + b / 2, vy + vh * 0.76);
+          ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = "800 " + Math.round(fs * 0.5) + "px " + FONT; ctx.fillText(testoCorto(ctx, nomeCampo(c.nome), b - 2), x + b / 2, vy + vh + fs * 0.62);
+        });
+      }
+      ctx.textAlign = "center"; ctx.fillStyle = "#ffc247"; ctx.font = "900 44px " + FONT; ctx.fillText(w.prima ? "🏆 CAMPIONE DELLE 3 GIORNATE" : "🏆 CAMPIONE DELLA GIORNATA", W / 2, 86);
+      ctx.fillStyle = "#fff"; ctx.font = "900 86px " + FONT; ctx.fillText(testoCorto(ctx, primi.map(function (x) { return x.nome; }).join(" e "), W - 80), W / 2, 186);
+      ctx.fillStyle = "#ffe066"; ctx.font = "800 40px " + FONT; ctx.fillText(numFanta(puntiFin(w)) + " fantapunti" + (primi.length > 1 ? " · pari merito" : ""), W / 2, 240);
+      rett(ctx, 40, yW, cardW, cardH, 30); ctx.fillStyle = "rgba(16,20,42,.92)"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#ffc247"; ctx.stroke();
+      busti(w, (W - (5 * BW + 4 * GAPB)) / 2, yW + 26, BW, GAPB, 46);
+      altri.forEach(function (r, i) {
+        var cx = col === 2 ? 40 + (i % 2) * (cw + 24) : (W - cw) / 2, cy = yA + Math.floor(i / col) * (ch + 20);
+        rett(ctx, cx, cy, cw, ch, 22); ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.fill();
+        ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.font = "900 32px " + FONT; ctx.fillText(testoCorto(ctx, r.pos + "° " + r.nome, cw - 200), cx + 18, cy + 42);
+        ctx.textAlign = "right"; ctx.fillStyle = "#ffe066"; ctx.fillText(numFanta(puntiFin(r)), cx + cw - 18, cy + 42);
+        busti(r, cx + 14, cy + 56, bw, 6, Math.max(22, Math.round(bw * 0.3)));
+      });
+      ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "800 28px " + FONT; ctx.fillText("⚽ Mini Asta · Revel House", 40, H - 40);
+      ctx.textAlign = "right"; ctx.fillStyle = "#ffc247"; ctx.font = "900 34px " + FONT; ctx.fillText(SITO, W - 40, H - 40);
+      if (soloTela) return cv;
+      condividiTela(cv, "mini-asta.png", "La giornata della Mini Asta ⚽");
+    } catch (e) { if (soloTela) throw e; }
+    return null;
+  }
   function fotoRose(righe, mio) {
+    if (bustiFin() && (righe || []).some(function (r) { return r && r.gio; })) return fotoBusti(righe);   // 📸 (11 dic 2026) dopo la giornata: la foto coi mezzi busti
     try {
       var una = mio ? righe.filter(function (r) { return r.nome === mio; })[0] : (righe.length === 1 ? righe[0] : null);
       var W = 1080, H = 1350, cv = tela(W, H), ctx = cv.getContext("2d");
@@ -11719,7 +11861,7 @@
     } catch (e) {}
     try { var a = document.createElement("a"); a.href = url; a.download = nomeFile; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); } catch (e2) {}
   }
-  window.__astaFoto = { rose: fotoRose, kit: fotoKit };   // (per le prove nel browser)
+  window.__astaFoto = { rose: fotoRose, kit: fotoKit, busti: fotoBusti };   // (per le prove nel browser)
 
 
 

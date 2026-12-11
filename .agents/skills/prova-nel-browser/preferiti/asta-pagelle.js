@@ -6,7 +6,8 @@
 // pg1 Online fantacalcio in 3 (Paky tiene la partita, Giulia e Luca): asta veloce, poi la giornata (col ⏩ su tutti i telefoni).
 //     All'intervallo Paky ha «Avanti ▶ (…)», Luca e Giulia «⏳ Aspettiamo Paky…» e restano fermi finché Paky non tocca; poi
 //     vanno avanti anche loro. Al fischio finale lo stesso, pagella per pagella: Luca aspetta Paky, e quando Paky va avanti
-//     anche Luca passa alla pagella dopo; alla fine il podio per tutti.
+//     anche Luca passa alla pagella dopo; alla fine il podio per tutti. (11 dic 2026) Al fischio finale il finale a mezzi busti: Luca senza
+//     tasti, al tocco di «Avanti ▶» di Paky anche Luca passa alla rosa dopo; dal podio «📋 Le pagelle» con i bonus che tornano.
 // pg2 (12 nov 2026, il proprietario: «nessuno deve vedere chi ha vinto prima degli altri») Online in 3: nella giornata chi tiene la
 //     partita NON ha più «Salta ⏭» (nascosto; anche toccato apposta non porta al podio né libera gli amici); col ⏩ e i suoi «Avanti ▶»
 //     Paky arriva al podio insieme a Luca e Giulia, mai prima.
@@ -82,23 +83,24 @@
     avP.click();
     if (!await W.aspetta(function () { return !pagelle(L) || titoloPag(L) !== pagP; }, 10000)) no("Paky va avanti ma Luca resta alle pagelle del primo tempo");   // (chi aspetta ha almeno qualche secondo per leggere la sua pagina: fino a 8 s)
     x.push("intervallo: Paky «" + avP.textContent.trim() + "», Luca «" + attL.textContent.trim() + "», poi tutti avanti al tocco di Paky");
-    // 🏁 il fischio finale: pagella per pagella, Luca aspetta Paky
-    if (!await W.aspetta(function () { return pagelle(P) && pagelle(P).classList.contains("fin") && pagelle(L) && pagelle(L).classList.contains("fin"); }, 150000)) no("le pagelle finali non arrivano su Paky e Luca");
-    var carte = 0;
-    for (var giro = 0; giro < 6; giro++) {
-      var av = await W.aspetta(function () { return bott(P, ".st-pag-av", /Avanti/); }, 15000);   // (dopo che i voti sono usciti tutti)
-      if (!av) { if (q(P, ".st-gradini")) break; no("nelle pagelle finali Paky non ha «Avanti ▶»"); }
-      if (!await W.aspetta(function () { return q(L, ".st-pag-attesa"); }, 12000)) no("nelle pagelle finali Luca non aspetta Paky");
-      nBon += bonusOk(P, "pagelle finali (Paky)") + bonusOk(L, "pagelle finali (Luca)");
-      var prima = titoloPag(L);
-      await W.dorme(2000);
-      if (titoloPag(L) !== prima) no("Luca è andato avanti da solo nelle pagelle finali");
-      av.click(); carte++;
-      if (!await W.aspetta(function () { return titoloPag(L) !== prima || q(L, ".st-gradini"); }, 5000)) no("Paky va avanti ma Luca resta sulla stessa pagella (" + prima + ")");
-      if (await W.aspetta(function () { return q(P, ".st-gradini"); }, 4500)) break;
+    // 🏁 il fischio finale (11 dic 2026: il finale a mezzi busti, una rosa alla volta; le pagelle di prima a un tocco dal podio): va avanti da solo,
+    // la stessa rosa su Paky e Luca; solo Paky ha «Avanti ▶», e al suo tocco anche Luca passa alla rosa dopo; poi il podio e «📋 Le pagelle»
+    function bf(w) { var p = q(w, ".st-pag.st-bf.on"), n = p && p.querySelector(".st-bf-nome"); return n ? n.textContent : null; }
+    if (!await W.aspetta(function () { return bf(P) && bf(L); }, 150000)) no("il finale a mezzi busti non arriva su Paky e Luca");
+    if (qa(L, ".st-bf-tasti .btn").length) no("nel finale Luca ha dei tasti");
+    var carte = 0, rose = [bf(L)];
+    var av = bott(P, ".st-bf-tasti .btn", /Avanti/);
+    if (!av) no("nel finale Paky non ha «Avanti ▶»");
+    if (!q(P, ".st-pag.st-bf.vince")) {
+      var prima = bf(L); av.click(); carte++;
+      if (!await W.aspetta(function () { return bf(L) !== prima || q(L, ".st-gradini"); }, 5000)) no("Paky va avanti ma Luca resta sulla stessa rosa (" + prima + ")");
+      rose.push(bf(L));
     }
-    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 15000)) no("alla fine il podio non arriva per tutti");
-    x.push("fischio finale: " + carte + " pagelle, ognuna aspettata da Luca e passata al tocco di Paky; podio per tutti");
+    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 20000)) no("alla fine il podio non arriva per tutti");
+    var bpg = q(P, ".st-pagelle-tasto"); if (!bpg) no("sul podio non c'è «📋 Le pagelle»");
+    bpg.click(); if (!await W.aspetta(function () { return q(P, ".st-pagf"); }, 3000)) no("«📋 Le pagelle» non si aprono");
+    nBon += bonusOk(P, "pagelle dal podio (Paky)");
+    x.push("fischio finale: le rose una alla volta (" + rose.join(" → ") + "), Luca senza tasti e avanti al tocco di Paky (" + carte + "); podio per tutti, «📋 Le pagelle» dal podio");
     x.push("bonus e malus: " + nBon + " calciatori controllati, ogni simbolo visibile e il conto torna (" + Object.keys(simboliVisti).map(function (k) { return k + " " + simboliVisti[k]; }).join(", ") + ")");
     return x.join(" · ");
   } });
