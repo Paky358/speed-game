@@ -1781,6 +1781,22 @@
     SP_OSPITI.forEach(function (k) { var bl = T.blocchi[k % n], x = Math.floor(k / n) * T.w; a = Math.min(a, x + bl[0]); b = Math.max(b, x + bl[1]); });
     return b > a ? [a, b] : null;
   }
+  // 📣 (11 dic 2026, lavoro C: il rigore parato, il gol annullato dal VAR, le riserve) CHI ESULTA E QUANDO, per tifosi, allenatori e riserve: sq "A" (chi
+  // attacca: chi segna, anche nell'autogol) o "D" (chi difende: il rigore parato o sbagliato, dalla parata, sc.dunque: l'esito si è appena visto); dopo la decisione
+  // del VAR (sc.dopoVar, A.festaDopo) chi l'ha avuta vinta. Prima dell'esito MAI niente: fino al tiro tutto uguale in ogni esito. ph: il passo dei salti
+  function festaTifo(sc, p) {   // la curva e le tribune: per mezza azione
+    if (!sc) return null;
+    if (sc.dopoVar) return sc.dopoVar.ph < 1.5 ? { sq: sc.dopoVar.sq, ph: sc.dopoVar.ph } : null;
+    var t = sc.rete != null ? sc.rete : sc.tipo === "rig" && sc.sqN ? sc.dunque : null;
+    return t != null && p > t && p < t + 0.5 ? { sq: sc.rete != null ? "A" : "D", ph: p } : null;
+  }
+  function festaPanchina(sc, p) {   // l'allenatore e chi si scalda: dalla festa in poi (p0: da quando; chi correva si ferma lì dov'era)
+    if (!sc) return null;
+    var t = sc.rete != null ? (sc.festT ? sc.festT[0] : sc.rete + 0.02) : sc.tipo === "rig" && sc.sqN ? sc.dunque + 0.02 : null, f = t != null && p >= t ? { sq: sc.rete != null ? "A" : "D", ph: p, p0: t } : null;
+    if (sc.dopoVar) return { sq: sc.dopoVar.sq, ph: sc.dopoVar.ph, p0: f ? f.p0 : sc.dopoVar.p };
+    return f;
+  }
+  function festaCasa(sc, f) { return !sc || !sc.sqN || !sc.sqCasa || sc.sqN[f.sq] === sc.sqCasa; }   // chi esulta è la squadra di casa?
   function segnaCasa(sc) { return !sc || !sc.sqN || !sc.sqCasa || sc.sqN.A === sc.sqCasa; }   // 📣 chi segna è la squadra di casa? (sc.sqN.A: chi attacca, anche nell'autogol; si sa dall'annuncio)
   function bandaCurva(sp) {   // la curva intera: SP_N volte l'immagine, colorata una volta per partita; i posti vuoti (solo nel campo intero) su una seconda tela
     var T = SPALTI.curva, key = "C" + chiaveSpalti(sp), B = SPALTI.cache[key], b, bl, x;
@@ -6049,8 +6065,14 @@
     // del dischetto l'azione del fallo: la stessa in ogni esito e anche nel rigore che il VAR non dà (dipende solo da come è nato, da chi lo subisce e dal seme)
     if (t === "rig") { var scF = prepara(scena("frig", null, null, null, et, { verso: op.verso, lato: op.lato, seme: seme + 9, come: e.come, lento: true })); scF.frig = true; passi.push({ sc: scF, dur: T_FALLO_RIG }); }
     if (t === "rig" && (e.come === "var" || e.come === "tratt" || e.come === "dato")) passi.push({ avviso: ["📺 IL VAR RICHIAMA L'ARBITRO…", e.come === "dato" ? "va a rivedere il rigore al monitor" : "va a rivedere l'azione al monitor"], ms: 2600, fermo: scF, fermoP: 0.6 });   // 🎬 (22 nov 2026: anche la trattenuta sull'angolo e il rigore dato dall'arbitro e rivisto)   // 🤕 (fermo sul contatto appena visto, non sul dischetto)
+    function festaVar(sq, dopo, scX, pX) {   // 📣 (11 dic 2026) dopo la decisione del VAR esulta chi l'ha avuta vinta, col suo boato (gol annullato e rigore tolto: chi difendeva;
+      // gol convalidato: chi ha segnato). La scritta resta un attimo da sola, poi la festa sull'istante fermo
+      if (inRitardo(R)) return;
+      var s0 = R.az.sc;
+      R.dopo(dopo * vv, function () { if (!vivoRivela(R) || inRitardo(R) || R.az.sc !== s0) return; R.az.festaDopo(scX || sc, sq, R, pX); SUONI.boato(R.zona ? 1.1 : 0.85, !festaCasa(scX || sc, { sq: sq })); });
+    }
     if (nega) {   // (fino a qui uguale al rigore dato dal VAR)
-      passi.push({ avviso: e.come === "dato" ? ["❌ RIGORE TOLTO!", "il VAR cambia la decisione: si gioca"] : ["❌ NIENTE RIGORE!", "il VAR non lo concede: si gioca"], ms: T[0] + T[3], fermo: scF, fermoP: 0.6, resta: true });
+      passi.push({ avviso: e.come === "dato" ? ["❌ RIGORE TOLTO!", "il VAR cambia la decisione: si gioca"] : ["❌ NIENTE RIGORE!", "il VAR non lo concede: si gioca"], ms: T[0] + T[3], fermo: scF, fermoP: 0.6, resta: true, fai: function () { festaVar("D", 1100, scF, 0.6); } });
       passi.push({ ms: 0, fai: function () { if (R.zitto && (R.zona || R.brusio)) { R.zitto = false; if (!inRitardo(R)) follaVolume(R.zona ? 0.06 : 0.018); } } });   // (lo stadio torna a farsi sentire)
     }
     else {
@@ -6063,15 +6085,17 @@
       passi.push({ avviso: ["🔁 SI RIPETE!", "il portiere si era mosso prima"], ms: 2400, fermo: sc, gufoApri: 300 });   // (🦉 si può gufare di nuovo)
       passi.push({ ms: 400 });
     }
-    var varOk = t === "gol" && !!e.varOk;   // 📺 un gol buono che passa dal VAR: fino alla decisione come il gol annullato
+    var varOk = t === "gol" && !!e.varOk;   // 📺 un gol buono che passa dal VAR: fino alla decisione come il gol annullato   // 📣 (11 dic 2026) dopo la decisione del VAR esulta chi l'ha avuta vinta, col suo boato (annullato: chi il gol lo aveva subito; convalidato: chi ha segnato)
+      if (inRitardo(R)) return;
+      var s0 = R.az.sc;
     passi.push({ sc: sc, dur: T[2], dunque: function () { if (R.zitto && (R.zona || R.brusio)) { R.zitto = false; if (!inRitardo(R)) follaVolume(R.zona ? 0.06 : 0.018); } dunqueSerieA(R, x, t, esito, sqA, pos, seme); } });
     if (t === "ann" || varOk) {
       passi.push({ ms: 900, resta: true });
       passi.push({ avviso: ["📺 IL VAR CONTROLLA…", (e.perche || e.varOk) === "fuorigioco" ? "tracciano le linee del fuorigioco" : "un attimo di attesa"], ms: 2600, varFg: (e.perche || e.varOk) === "fuorigioco" });   // (📺 sul fuorigioco: il fermo immagine)
-      if (t === "ann") passi.push({ avviso: ["❌ GOL ANNULLATO!", { fuorigioco: "per fuorigioco", fallo: "c'era un fallo in attacco", mano: "per un tocco di mano" }[e.perche] || "dal VAR", "niente punti"], ms: T[3], resta: true, gufoEsito: true });
+      if (t === "ann") passi.push({ avviso: ["❌ GOL ANNULLATO!", { fuorigioco: "per fuorigioco", fallo: "c'era un fallo in attacco", mano: "per un tocco di mano" }[e.perche] || "dal VAR", "niente punti"], ms: T[3], resta: true, gufoEsito: true, fai: function () { festaVar("D", 1100); } });
       else {   // ✅ convalidato: la scritta, poi la festa e i punti di sempre
         passi.push({ avviso: ["✅ GOL CONVALIDATO!", { fuorigioco: "posizione regolare", fallo: "nessun fallo in attacco", mano: "nessun tocco di mano" }[e.varOk] || "il VAR conferma"], ms: 1100, resta: true });
-        passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); }, ms: T[3], resta: true, gufoEsito: true });
+        passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); festaVar("A", 0); }, ms: T[3], resta: true, gufoEsito: true });
       }
     } else passi.push({ ms: T[3], resta: true });   // (l'esito resta un po')
     }
@@ -9614,7 +9638,7 @@
             var a0 = G(-SX + Ra * Math.cos(f0), Ra * Math.sin(f0), Ha), a1 = G(-SX + Ra * Math.cos(f1), Ra * Math.sin(f1), Ha), b0 = G(-SX + Rb * Math.cos(f0), Rb * Math.sin(f0), Hb), hR = a0[1] - b0[1];
             if (hR < 0.4 || Math.max(a0[0], a1[0]) < -2 || Math.min(a0[0], a1[0]) > A.w + 2 || Math.max(a0[1], a1[1]) < -2 || Math.min(a0[1], a1[1]) - hR > A.h + 2) continue;
             var cI = du * (i + 0.5), sj = OSP && cI >= OSP[0] && cI < OSP[1] ? saltaO : salta;   // 📣 (lo spicchio del settore ospiti salta solo al gol degli ospiti)
-            var dy = sj ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
+            var dy = sj ? Math.sin(pf * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
             ctx.globalAlpha = al; ctx.setTransform(A.d * (a1[0] - a0[0]) / du, A.d * (a1[1] - a0[1]) / du, 0, A.d * (hR + 0.6) / sh, A.d * a0[0], A.d * (a0[1] - hR + dy));
             ctx.drawImage(BC.c, du * i, sy0, du, sh, 0, 0, du, sh);
           }
@@ -9701,19 +9725,22 @@
         persone(gente);
       }
       function persone(gente) {   // 🧍 l'allenatore e chi si scalda: omini come quelli in campo, dal più lontano al più vicino
-        var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, festa = sc.rete != null && p >= (sc.festT ? sc.festT[0] : sc.rete + 0.02) ? "A" : null;   // 📣 (segna sempre chi attacca, sqN.A: autogol compreso)
+        var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, FP = festaPanchina(sc, p), festa = FP ? FP.sq : null, fph = FP ? FP.ph : p;   // 📣 (festaPanchina: chi segna, sqN.A, autogol compreso; nel rigore parato o sbagliato chi difende; dopo il VAR chi l'ha avuta vinta)
         if (sc.secondo) {   // 🏃 nel secondo tempo: 3 riserve vere per squadra, avanti e indietro lungo la linea laterale (corsa, allungamenti, skip)
           var RS = riserveScena(sc);
           ["c", "f"].forEach(function (s) {
-            var l = RS[(s === "c") === casaA ? "A" : "D"] || [], xa = s === "c" ? 0.645 : 0.205, xb = xa + 0.15;
+            var lr = (s === "c") === casaA ? "A" : "D", l = RS[lr] || [], xa = s === "c" ? 0.645 : 0.205, xb = xa + 0.15, T1 = FP ? (sc.min || 0) * 13.1 + FP.p0 * 6 : T0;   // (T1: alla festa chi corre si ferma lì dov'era)
             l.forEach(function (r, i) {
-              var tt = (T0 + i * 6.1 + (s === "c" ? 0 : 3.3)) % 18, x, mov = 0, o = {}, ph = T0 * Math.PI * 2 * 1.4 + i;
+              var tt = (T1 + i * 6.1 + (s === "c" ? 0 : 3.3)) % 18, x, mov = 0, o = {}, ph = T0 * Math.PI * 2 * 1.4 + i;
               if (tt < 6.5) { x = xa + (xb - xa) * liscio(tt / 6.5); mov = 1; }
               else if (tt < 9) { x = xb; o.piega = 0.45; o.braccia = 0.85 + 0.15 * Math.sin(tt * 3); }
               else if (tt < 15.5) { x = xb + (xa - xb) * liscio((tt - 9) / 6.5); mov = -1; }
               else { x = xa; var sk = tt * Math.PI * 2 * 2.2; o.sw = Math.sin(sk) * 0.3; o.sv = Math.cos(sk); o.salto = 0.15 * Math.abs(Math.sin(sk)); }
               if (mov) { o.sw = Math.sin(ph) * 0.42; o.sv = Math.cos(ph) * 0.9; o.vr = 0.9; o.salto = 0.03 * Math.abs(Math.sin(ph)); }
-              gente.push({ X: x, v: 2.1 + 0.8 * i, s: s, r: r, o: o, dir: mov > 0 ? 1 : -1, n: 60 + i + (s === "c" ? 0 : 5) });
+              var dv = mov > 0 ? 1 : -1;
+              if (FP) { o = {}; if (FP.sq === lr) { o.braccia = 0.85 + 0.15 * Math.abs(Math.sin(fph * 50 + i)); o.salto = 0.2 * Math.abs(Math.sin(fph * 38 + i * 1.3 + (s === "c" ? 0 : 2))); } else o.capo = 1; }   // 📣 (11 dic 2026) alla festa della loro squadra le riserve si fermano ed esultano; quelle dell'altra si fermano, le mani nei capelli
+              if (window.SG_PROVA_RIS) try { window.SG_PROVA_RIS({ s: s, lr: lr, x: x, o: o }); } catch (x1) {}   // (solo le prove: tf1)
+              gente.push({ X: x, v: 2.1 + 0.8 * i, s: s, r: r, o: o, dir: dv, n: 60 + i + (s === "c" ? 0 : 5) });
             });
           });
         }
@@ -9727,7 +9754,8 @@
             var ph2 = T0 * Math.PI * 2 * 0.9 + f0; kit = ve.kit; o = { lunghi: ve.o.lunghi, maniche: ve.o.maniche, abito: ve.o.abito, tuta: ve.o.tuta, maglione: ve.o.maglione, scarpe: ve.o.scarpe, asp: facciaAllenatore(sq || "?") };
             o.pelle = o.asp.pelle; o.sw = Math.sin(ph2) * 0.25 * vel; o.sv = Math.cos(ph2) * 0.6 * vel; o.vr = 0.9;
             if (ge < 2.2) { if (Math.floor((T0 + f0 * 3) / 9) % 2) o.punta = Math.min(1, ge * 3, (2.2 - ge) * 3); else o.braccia = 0.45 * Math.min(1, ge * 3, (2.2 - ge) * 3); }
-            if (festa) { o.sw = 0; o.sv = 0; o.punta = 0; if (festa === (mioA ? "A" : "D")) { o.braccia = 0.85 + 0.15 * Math.abs(Math.sin(p * 50)); o.salto = 0.2 * Math.abs(Math.sin(p * 38 + f0)); } else { o.braccia = 0; o.capo = 1; } }
+            if (festa) { o.sw = 0; o.sv = 0; o.punta = 0; if (festa === (mioA ? "A" : "D")) { o.braccia = 0.85 + 0.15 * Math.abs(Math.sin(fph * 50)); o.salto = 0.2 * Math.abs(Math.sin(fph * 38 + f0)); } else { o.braccia = 0; o.capo = 1; } }
+            if (window.SG_PROVA_RIS) try { window.SG_PROVA_RIS({ all: true, s: g.s, lr: mioA ? "A" : "D", o: o }); } catch (x1) {}   // (solo le prove: tf1)
             g.dir = -1;
           } else {
             var as = g.r && g.r.asp, ap = aspetto(g.n); kit = (g.s === "c" ? sc.kCasa : sc.kFuori) || (g.s === "c" ? ka : kd); o = g.o;
@@ -9762,7 +9790,7 @@
           var hs = ((k * 73856093) ^ (sgY > 0 ? 0 : 83492791)) >>> 0; if (sp.dens < 0.99 && ((hs >>> 4) % 100) / 100 >= sp.dens) continue;   // (stadio mezzo vuoto: anche qui meno gente)
           var lz = Math.max(1, Math.min(4, Math.floor(Math.log2(LATO_CORPO / (hp * LS)))));
           var G = gruppiLato(kits[(hs >>> 8) % kits.length], lz, RX, RS), r = G.r[hs % LATO_NG], f = hp / G.fh, dw = r[2] * f, dh = r[3] * f;
-          var top = b[1] - r[5] * f + (salta ? Math.sin(p * 70 + k * 1.7) * Math.min(2, hp * 0.12) : 0);
+          var top = b[1] - r[5] * f + (salta ? Math.sin(pf * 70 + k * 1.7) * Math.min(2, hp * 0.12) : 0);
           var x0 = sin ? b[0] - r[4] * f : b[0] + r[4] * f - dw;   // (dove sta sullo schermo il bordo sinistro del gruppetto)
           lx.drawImage(G.c, r[0], r[1], r[2], r[3], sin ? x0 : -(x0 + dw), top, dw, dh);
           if (x0 < bx0) bx0 = x0; if (x0 + dw > bx1) bx1 = x0 + dw; if (top < by0) by0 = top; if (top + dh > by1) by1 = top + dh;
@@ -9774,7 +9802,7 @@
       }
       function buioLato(q) { var c0 = tre(XS0, q[0], 0), c1 = tre(XS1, q[0], 0), c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = "#1b2130"; ctx.fill(); return [c0, c1]; }
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
-        var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), golQui = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5, golCasa = golQui && segnaCasa(sc), salta = golCasa ? 1 : 0, saltaO = golQui && !golCasa && BC ? 1 : 0, cima = null, righe = [];
+        var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), FT = festaTifo(sc, p), golQui = !!FT, golCasa = golQui && festaCasa(sc, FT), pf = FT ? FT.ph : p, salta = golCasa ? 1 : 0, saltaO = golQui && !golCasa && BC ? 1 : 0, cima = null, righe = [];
         // 📣 (11 dic 2026, il proprietario: «Pulisic che è del Milan fa gol e si vedono i tifosi della Lazio… che esultavano. Errore gravissimo») al gol esulta
         // SOLO chi tifa per la squadra che segna: la casa (la curva tranne il settore ospiti, le tribune di lato) o il settore ospiti; gli altri restano fermi.
         // salta = la casa, saltaO = il settore ospiti (senza gli spalti di Gemini il settore ospiti non si distingue: al gol degli ospiti non salta nessuno)
@@ -9813,7 +9841,7 @@
         if (BC) { var fB = tre(fondoX(7.5), Y0, 1.3), fB2 = tre(fondoX(7.5), Y1, 1.3), fT = tre(fondoX(7.5 + 14 * 0.8), Y0, 1.3 + 14 * 0.55); ctx.fillStyle = "#1b2130"; ctx.fillRect(Math.min(fB[0], fB2[0]), fT[1] - 3, Math.abs(fB[0] - fB2[0]), fB[1] - fT[1] + 3); }   // (dietro le file il buio: quando saltano non si vede il prato)
         for (j = 13; j >= 0; j--) {
           var Xa = fondoX(7.5 + j * 0.8), Xb = fondoX(7.5 + (j + 1) * 0.8), a0 = tre(Xa, Y0, 1.3 + j * 0.55), a1 = tre(Xa, Y1, 1.3 + j * 0.55), b0 = tre(Xb, Y0, 1.3 + (j + 1) * 0.55);
-          var hR = a0[1] - b0[1], onda = Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15), dy = salta ? onda : 0;
+          var hR = a0[1] - b0[1], onda = Math.sin(pf * 70 + j * 1.7) * Math.min(2, hR * 0.15), dy = salta ? onda : 0;
           var xl = Math.min(a0[0], a1[0]), xr = Math.max(a0[0], a1[0]); righe[j] = { xl: xl, xr: xr, top: b0[1], bot: a0[1] };
           if (hR > 0.4) { if (BC) { var rI = 13 - j, sy = BC.righe[rI], sh = BC.righe[rI + 1] - sy, cw = BC.c.width, kx = (xr - xl) / cw;
               if (salta === saltaO || !OSP) ctx.drawImage(BC.c, 0, sy, cw, sh, xl, b0[1] + dy, xr - xl, hR + 0.6);
@@ -10585,6 +10613,7 @@
         l.push({ t: x.t, f: /GOL|CUCCHIAIO/.test(w) ? function () { SUONI.rete(); SUONI.boato(RIVELA && RIVELA.zona ? 1.25 : 1, !segnaCasa(sc)); } : /PALO|TRAVERSA/.test(w) ? function () { SUONI.palo(); SUONI.ooh(); } :
           /PARAT|PARA ANCHE|LINEA|BLOCCA|PIEDE|ANGOLO|MIRACOLO|DUE TEMPI/.test(w) ? function () { SUONI.calcio(0.5); SUONI.ooh(); } : function () { SUONI.ooh(); } });
       });
+      if (sc.tipo === "rig" && sc.rete == null && sc.sqN) l.push({ t: sc.dunque + 0.005, f: function () { SUONI.boato(RIVELA && RIVELA.zona ? 1.1 : 0.85, !festaCasa(sc, { sq: "D" })); } });   // 📣 (11 dic 2026) il rigore parato o sbagliato: esultano i tifosi di chi difende (gli ospiti: il boato piccolo del loro settore)
       return l.sort(function (a, b) { return a.t - b.t; });
     }
     A.vel = 1;   // (⏩ Veloce: 2)
@@ -10656,6 +10685,18 @@
     A.foto = function (sc, p) { A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc); disegna(sc, p); };
     A.camera = function (sc, p) { return camera(sc, p); };
     A.sagoma = { punti: SAG_P, dentro: inSagoma, schermo: function (sc, t) { return sepSchermo(sc, t, A.u * 1.12); }, vis: sepVis };   // (per le prove: la sagoma degli omini)   // (per le prove: la telecamera a un momento, senza disegnare)
+    A.festaDopo = function (sc, sq, R, pp) {   // 📣 (11 dic 2026) dopo la decisione del VAR: l'ultimo istante dell'azione, fermo, e chi l'ha avuta vinta esulta (tifosi, allenatore,
+      // riserve); l'altra parte delusa. Il tempo dal tempo di gioco: uguale su tutti i telefoni. pp: l'istante fermo (di solito la fine; il rigore tolto: il fermo sul contatto)
+      if (!sc || !document.body.contains(cv)) return;
+      if (pp == null) pp = 1;
+      A.ferma(); var s2 = {}; for (var k in sc) s2[k] = sc[k]; s2.dopoVar = { sq: sq, ph: 1, p: pp }; A.sc = s2; if (!s2.folla) s2.folla = comparse(s2);
+      var g0 = R.g();
+      (function passo() {
+        if (!document.body.contains(cv) || A.sc !== s2) { A.raf = 0; return; }
+        var dt = Math.max(0, R.g() - g0); s2.dopoVar.ph = 1 + dt / 6000; disegna(s2, pp);
+        A.raf = dt < 3200 ? requestAnimationFrame(passo) : 0;
+      })();
+    };
     // 📺 (11 nov 2026, il proprietario col Cervello: «il gol in fuorigioco annullato dal VAR») il fermo immagine del VAR: il momento del passaggio a
     // chi ha segnato, lui cerchiato di rosso con la scritta. Solo dopo il gol (si sa già che il VAR sta controllando): non svela niente
     A.fotoVar = function (sc) {

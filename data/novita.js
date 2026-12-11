@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 587,
+    data: "11 dicembre 2026",
+    titolo: "🧤 Mini Asta: lo stadio esulta anche per le parate e il VAR",
+    descrizione: [
+      "🧤 Quando il portiere para un rigore (o il rigore finisce fuori) esultano i tifosi e l'allenatore della sua squadra; quelli di chi tirava restano delusi.",
+      "📺 Dopo la decisione del VAR lo stadio reagisce: gol annullato o rigore tolto, esulta chi difendeva; gol convalidato, esulta di nuovo chi ha segnato.",
+      "🏃 Nel secondo tempo anche le riserve che si scaldano a bordo campo si fermano ed esultano al gol della loro squadra; quelle dell'altra si mettono le mani nei capelli."
+    ]
+  },
+  {
     v: 586,
     data: "11 dicembre 2026",
     titolo: "📣 Mini Asta: al gol esultano i tifosi giusti",
