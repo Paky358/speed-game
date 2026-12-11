@@ -1776,6 +1776,12 @@
     if (!c) { c = document.createElement("canvas"); c.width = w; c.height = h; }
     return c;
   }
+  function colonneOspiti(BC) {   // 📣 da dove a dove (in colonne della striscia della curva) sta il settore ospiti
+    var T = SPALTI.curva; if (!T || !BC || !BC.c) return null; var n = T.blocchi.length, a = 1e9, b = -1;
+    SP_OSPITI.forEach(function (k) { var bl = T.blocchi[k % n], x = Math.floor(k / n) * T.w; a = Math.min(a, x + bl[0]); b = Math.max(b, x + bl[1]); });
+    return b > a ? [a, b] : null;
+  }
+  function segnaCasa(sc) { return !sc || !sc.sqN || !sc.sqCasa || sc.sqN.A === sc.sqCasa; }   // 📣 chi segna è la squadra di casa? (sc.sqN.A: chi attacca, anche nell'autogol; si sa dall'annuncio)
   function bandaCurva(sp) {   // la curva intera: SP_N volte l'immagine, colorata una volta per partita; i posti vuoti (solo nel campo intero) su una seconda tela
     var T = SPALTI.curva, key = "C" + chiaveSpalti(sp), B = SPALTI.cache[key], b, bl, x;
     if (!B) {
@@ -1883,10 +1889,11 @@
       var c = ctx(); if (!c) return;
       try { var t = c.currentTime, f = folla(c, t, 0.35, 1.3, 600, 0.22); f.frequency.setValueAtTime(620, t); f.frequency.exponentialRampToValueAtTime(330, t + 1.2); } catch (e) {}
     },
-    boato: function (forza) {   // il boato dello stadio sul gol (col vero, poi la curva che canta e batte i tamburi)
-      if (vero("boato", Math.min(1, 0.7 + 0.2 * (forza == null ? 1 : forza)))) { vero("coro", 0.4, { dopo: 2.6, fin: 1.2, fout: 3, dur: 9 }); return; }
+    boato: function (forza, ospiti) {   // il boato dello stadio sul gol (col vero, poi la curva che canta e batte i tamburi). 📣 ospiti: segnano gli ospiti, esulta
+      // solo il loro settore (un boato piccolo e lontano, niente coro della curva di casa: la casa resta zitta)
+      if (ospiti) { if (vero("boato", 0.28, { rate: 1.04 })) return; } else if (vero("boato", Math.min(1, 0.7 + 0.2 * (forza == null ? 1 : forza)))) { vero("coro", 0.4, { dopo: 2.6, fin: 1.2, fout: 3, dur: 9 }); return; }
       var c = ctx(); if (!c) return;
-      try { var t = c.currentTime, v = 0.28 + 0.2 * (forza == null ? 1 : forza); folla(c, t, 0.25, 3.2, 900, v); folla(c, t + 0.05, 0.4, 2.6, 2200, v * 0.45); folla(c, t, 0.3, 2.4, 380, v * 0.6); } catch (e) {}
+      try { var t = c.currentTime, v = (0.28 + 0.2 * (forza == null ? 1 : forza)) * (ospiti ? 0.35 : 1); folla(c, t, 0.25, 3.2, 900, v); folla(c, t + 0.05, 0.4, 2.6, 2200, v * 0.45); folla(c, t, 0.3, 2.4, 380, v * 0.6); } catch (e) {}
     },
     fischio: function (volte, lungo) {   // il fischietto dell'arbitro: volte fischi brevi (l'ultimo lungo se lungo)
       if (VERI.fischio && VERI["fischio-lungo"]) { var n0 = volte || 1; for (var i0 = 0; i0 < n0; i0++) vero(lungo && i0 === n0 - 1 ? "fischio-lungo" : "fischio", 0.5, { dopo: i0 * 0.42 }); return; }
@@ -9557,7 +9564,7 @@
       var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = sc && sc.pista && SPALTI.stato === 2 ? sc.pista : null;
       var T0 = sc ? (sc.min || 0) * 13.1 + p * 6 : 0;   // 🪑 (i secondi di chi è in panchina: dal minuto e dall'azione, MAI dall'ora del telefono: uguali per tutti)   // (la pista solo con gli spalti di Gemini)
       var XS0 = -0.02, XS1 = 1.02;
-      function ovale(BC, BL, salta) {   // 🏃 (10 dic 2026, il proprietario: «sta anche davanti e dietro… deve effettivamente sembrare tonda. Se no… è meglio non farla»)
+      function ovale(BC, BL, salta, saltaO, OSP) {   // 🏃 (10 dic 2026, il proprietario: «sta anche davanti e dietro… deve effettivamente sembrare tonda. Se no… è meglio non farla»)
         // la pista vera: l'anello dei 400 metri (due rettilinei di 84,39 m e due curve col raggio di 36,5 m: il campo ci sta dentro, la bandierina a un metro
         // dalla prima corsia), 8 corsie. Le tribune la seguono tutto intorno a 3 m (di lato in penombra, come negli altri stadi) e dietro la porta lontana
         // la curva dei tifosi è TONDA: ogni gradinata segue l'anello a spicchi, coi tifosi sempre in piedi, e ai fianchi sfuma nella penombra delle tribune.
@@ -9606,7 +9613,8 @@
             if (al <= 0) continue;
             var a0 = G(-SX + Ra * Math.cos(f0), Ra * Math.sin(f0), Ha), a1 = G(-SX + Ra * Math.cos(f1), Ra * Math.sin(f1), Ha), b0 = G(-SX + Rb * Math.cos(f0), Rb * Math.sin(f0), Hb), hR = a0[1] - b0[1];
             if (hR < 0.4 || Math.max(a0[0], a1[0]) < -2 || Math.min(a0[0], a1[0]) > A.w + 2 || Math.max(a0[1], a1[1]) < -2 || Math.min(a0[1], a1[1]) - hR > A.h + 2) continue;
-            var dy = salta ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
+            var cI = du * (i + 0.5), sj = OSP && cI >= OSP[0] && cI < OSP[1] ? saltaO : salta;   // 📣 (lo spicchio del settore ospiti salta solo al gol degli ospiti)
+            var dy = sj ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
             ctx.globalAlpha = al; ctx.setTransform(A.d * (a1[0] - a0[0]) / du, A.d * (a1[1] - a0[1]) / du, 0, A.d * (hR + 0.6) / sh, A.d * a0[0], A.d * (a0[1] - hR + dy));
             ctx.drawImage(BC.c, du * i, sy0, du, sh, 0, 0, du, sh);
           }
@@ -9693,7 +9701,7 @@
         persone(gente);
       }
       function persone(gente) {   // 🧍 l'allenatore e chi si scalda: omini come quelli in campo, dal più lontano al più vicino
-        var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, fe = sc.fest, festa = fe && sc.festT && sc.rete != null && p >= sc.festT[0] ? fe.sq : null;
+        var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, festa = sc.rete != null && p >= (sc.festT ? sc.festT[0] : sc.rete + 0.02) ? "A" : null;   // 📣 (segna sempre chi attacca, sqN.A: autogol compreso)
         if (sc.secondo) {   // 🏃 nel secondo tempo: 3 riserve vere per squadra, avanti e indietro lungo la linea laterale (corsa, allungamenti, skip)
           var RS = riserveScena(sc);
           ["c", "f"].forEach(function (s) {
@@ -9766,8 +9774,12 @@
       }
       function buioLato(q) { var c0 = tre(XS0, q[0], 0), c1 = tre(XS1, q[0], 0), c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0); ctx.beginPath(); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); ctx.closePath(); ctx.fillStyle = "#1b2130"; ctx.fill(); return [c0, c1]; }
       if (lato === "su") {   // la curva: 14 gradinate che salgono andando indietro, e sopra il buio dello stadio
-        var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), salta = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5 ? 1 : 0, cima = null, righe = [];
-        if (pista) ovale(BC, BL, salta); else {   // 🏃 (gli stadi con la pista: l'anello tondo; gli altri come prima)
+        var spT = specTifo(sc), BC = SPALTI.stato === 2 ? bandaCurva(spT) : null, BL = BC ? bandaLati(spT) : null, tile = BC ? null : tifoTile(spT), tileV = BC ? null : tifoTileV(spT), golQui = sc && sc.rete != null && p > sc.rete && p < sc.rete + 0.5, golCasa = golQui && segnaCasa(sc), salta = golCasa ? 1 : 0, saltaO = golQui && !golCasa && BC ? 1 : 0, cima = null, righe = [];
+        // 📣 (11 dic 2026, il proprietario: «Pulisic che è del Milan fa gol e si vedono i tifosi della Lazio… che esultavano. Errore gravissimo») al gol esulta
+        // SOLO chi tifa per la squadra che segna: la casa (la curva tranne il settore ospiti, le tribune di lato) o il settore ospiti; gli altri restano fermi.
+        // salta = la casa, saltaO = il settore ospiti (senza gli spalti di Gemini il settore ospiti non si distingue: al gol degli ospiti non salta nessuno)
+        var OSP = BC ? colonneOspiti(BC) : null;
+        if (pista) ovale(BC, BL, salta, saltaO, OSP); else {   // 🏃 (gli stadi con la pista: l'anello tondo; gli altri come prima)
         [[0.958, 1.75], [PANCHINE ? PAN_Y : 0.042, -0.75]].forEach(function (q) {   // le tribune ai lati: dal bordo campo in fuori, col cartellone (🪑 a destra più indietro: davanti ci sono le panchine)
           var cc = buioLato(q), c0 = cc[0], c1 = cc[1], c2 = tre(XS1, q[1], 0), c3 = tre(XS0, q[1], 0);
           var sgY = q[1] > q[0] ? 1 : -1, Ys = q[0];   // (dove comincia la tribuna)
@@ -9801,9 +9813,12 @@
         if (BC) { var fB = tre(fondoX(7.5), Y0, 1.3), fB2 = tre(fondoX(7.5), Y1, 1.3), fT = tre(fondoX(7.5 + 14 * 0.8), Y0, 1.3 + 14 * 0.55); ctx.fillStyle = "#1b2130"; ctx.fillRect(Math.min(fB[0], fB2[0]), fT[1] - 3, Math.abs(fB[0] - fB2[0]), fB[1] - fT[1] + 3); }   // (dietro le file il buio: quando saltano non si vede il prato)
         for (j = 13; j >= 0; j--) {
           var Xa = fondoX(7.5 + j * 0.8), Xb = fondoX(7.5 + (j + 1) * 0.8), a0 = tre(Xa, Y0, 1.3 + j * 0.55), a1 = tre(Xa, Y1, 1.3 + j * 0.55), b0 = tre(Xb, Y0, 1.3 + (j + 1) * 0.55);
-          var hR = a0[1] - b0[1], dy = salta ? Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15) : 0;
+          var hR = a0[1] - b0[1], onda = Math.sin(p * 70 + j * 1.7) * Math.min(2, hR * 0.15), dy = salta ? onda : 0;
           var xl = Math.min(a0[0], a1[0]), xr = Math.max(a0[0], a1[0]); righe[j] = { xl: xl, xr: xr, top: b0[1], bot: a0[1] };
-          if (hR > 0.4) { if (BC) { var rI = 13 - j; ctx.drawImage(BC.c, 0, BC.righe[rI], BC.c.width, BC.righe[rI + 1] - BC.righe[rI], xl, b0[1] + dy, xr - xl, hR + 0.6); }   // 🏟️ (gli spalti di Gemini: ogni gradinata è UNA fila di tifosi della foto, intera, così dopo il gol saltano tutti insieme)
+          if (hR > 0.4) { if (BC) { var rI = 13 - j, sy = BC.righe[rI], sh = BC.righe[rI + 1] - sy, cw = BC.c.width, kx = (xr - xl) / cw;
+              if (salta === saltaO || !OSP) ctx.drawImage(BC.c, 0, sy, cw, sh, xl, b0[1] + dy, xr - xl, hR + 0.6);
+              else [[0, OSP[0], dy], [OSP[0], OSP[1], saltaO ? onda : 0], [OSP[1], cw, dy]].forEach(function (z) { if (z[1] > z[0]) ctx.drawImage(BC.c, z[0], sy, z[1] - z[0], sh, xl + z[0] * kx, b0[1] + z[2], (z[1] - z[0]) * kx + 0.4, hR + 0.6); });   // 📣 (un filo in più: niente righe tra i pezzi)
+            }   // 🏟️ (gli spalti di Gemini: ogni gradinata è UNA fila di tifosi della foto, intera, così dopo il gol saltano tutti insieme)
             else ctx.drawImage(tile, 0, 0, 1024, 18, xl, b0[1] + dy, xr - xl, hR + 0.6); }
           if (j === 13) cima = b0[1];
         }
@@ -10567,7 +10582,7 @@
       (sc.fischi || []).forEach(function (t) { l.push({ t: t, f: function () { SUONI.fischio(1); } }); });
       sc.scritte.forEach(function (x) {
         var w = x.testo;
-        l.push({ t: x.t, f: /GOL|CUCCHIAIO/.test(w) ? function () { SUONI.rete(); SUONI.boato(RIVELA && RIVELA.zona ? 1.25 : 1); } : /PALO|TRAVERSA/.test(w) ? function () { SUONI.palo(); SUONI.ooh(); } :
+        l.push({ t: x.t, f: /GOL|CUCCHIAIO/.test(w) ? function () { SUONI.rete(); SUONI.boato(RIVELA && RIVELA.zona ? 1.25 : 1, !segnaCasa(sc)); } : /PALO|TRAVERSA/.test(w) ? function () { SUONI.palo(); SUONI.ooh(); } :
           /PARAT|PARA ANCHE|LINEA|BLOCCA|PIEDE|ANGOLO|MIRACOLO|DUE TEMPI/.test(w) ? function () { SUONI.calcio(0.5); SUONI.ooh(); } : function () { SUONI.ooh(); } });
       });
       return l.sort(function (a, b) { return a.t - b.t; });

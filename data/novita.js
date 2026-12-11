@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 586,
+    data: "11 dicembre 2026",
+    titolo: "📣 Mini Asta: al gol esultano i tifosi giusti",
+    descrizione: [
+      "⚽ Quando segnano gli ospiti adesso salta e urla solo il loro settore: la curva e le tribune di casa restano zitte, senza boato pieno né cori.",
+      "🏟️ Quando segna la squadra di casa esulta tutto lo stadio di casa, mentre il settore ospiti resta fermo.",
+      "🙈 Vale anche per l'autogol: esultano i tifosi della squadra che ci guadagna e il suo allenatore, che prima restava fermo."
+    ]
+  },
+  {
     v: 585,
     data: "11 dicembre 2026",
     titolo: "🧔 Mini Asta: in panchina gli allenatori veri",
