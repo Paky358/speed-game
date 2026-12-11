@@ -19,7 +19,7 @@
   function visibile(e) { return !!e && e.getClientRects().length > 0; }
   function bott(w, sel, re) { return qa(w, sel).filter(function (b) { return re.test(b.textContent) && visibile(b); })[0] || null; }
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
-  function manda(nome, m) { if (nome === "Paky") return false; W.reteDi(nome).invia(m); return true; }
+  function manda(nome, m) { if (nome === "Paky") return false; var r = W.reteDi(nome); if (!r) return false; r.invia(m); return true; }   // (un telefono ancora senza collegamento: ci riprova al giro dopo)
   var TUTTI = ["Paky", "Giulia", "Luca", "Sara", "Bea", "Ugo", "Marta", "Tommi", "Anna", "Pino"];
   function carta(w) { var p = q(w, ".st-pag.st-bf.on"); if (!p) return null; var n = p.querySelector(".st-bf-nome"), po = p.querySelector(".st-bf-pos"); return n ? { nome: n.textContent, pos: po ? po.textContent : "", vince: p.classList.contains("vince"), p: p } : null; }
 
@@ -39,8 +39,8 @@
       if (v.fase !== "asta" || !a || visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId]) { await W.dorme(200); continue; }
       visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId] = 1;
       var elegg = v.giocatori.filter(function (g) { return (g.conta[a.ruolo] || 0) < { P: 1, D: 1, C: 2, A: 1 }[a.ruolo]; }).map(function (g) { return g.nome; });
-      if (!a.leaderId) { var pr = v.giocatori.filter(function (g) { return elegg.indexOf(g.nome) >= 0 && g.max >= a.offerta; })[0]; if (pr) { if (pr.nome === "Paky") { var bt = bott(P, ".st-piede .btn", /Lo prendo a/); if (bt) bt.click(); } else manda(pr.nome, { t: "rilancia", n: a.nCarta, prezzo: a.offerta, vista: a.offerta }); } }
-      else elegg.forEach(function (n) { if (idDi(n) === a.leaderId) return; if (n === "Paky") { var bp = bott(P, ".st-piede .btn", /^Passo$/); if (bp) bp.click(); } else manda(n, { t: "passa", n: a.nCarta }); });
+      if (!a.leaderId) { var pr = v.giocatori.filter(function (g) { return elegg.indexOf(g.nome) >= 0 && g.max >= a.offerta; })[0]; if (pr) { if (pr.nome === "Paky") { var bt = bott(P, ".st-piede .btn", /Lo prendo a/); if (bt) bt.click(); } else if (!manda(pr.nome, { t: "rilancia", n: a.nCarta, prezzo: a.offerta, vista: a.offerta })) delete visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId]; } }
+      else elegg.forEach(function (n) { if (idDi(n) === a.leaderId) return; if (n === "Paky") { var bp = bott(P, ".st-piede .btn", /^Passo$/); if (bp) bp.click(); } else if (!manda(n, { t: "passa", n: a.nCarta })) delete visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId]; });
       await W.dorme(250);
     }
     if (vm(C).fase !== "fine") no("il fanta online non finisce");
@@ -118,6 +118,7 @@
     var cv = P.__astaFoto && P.__astaFoto.busti ? P.__astaFoto.busti(vm(C).classifica, true) : null;
     if (!cv || cv.width !== 1080 || cv.height < 1350) no("la foto coi mezzi busti non si disegna");
     W.__bfFoto[N] = cv.toDataURL("image/png");
+    W.__bfRighe = W.__bfRighe || {}; W.__bfRighe[N] = vm(C).classifica; W.__bfP = P;   // (per le foto: le rose vere di questa partita)
     x.push("foto " + cv.width + "x" + cv.height);
     return x.join(" · ");
   }
