@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 598,
+    data: "13 dicembre 2026",
+    titolo: "🏅 Mini Asta: chi ha il record si vede in saletta",
+    descrizione: [
+      "🏅 Nella saletta online della Mini Asta, tra chi gioca, chi ha il record più alto di sempre ha la medaglia sul gettone, e sotto c'è scritto: «🏅 Giulia ha il record: 41,5».",
+      "⚖️ A pari record vale la stessa regola dell'albo d'oro: più su chi l'ha fatto con la rosa che costava meno. Se nessuno ha ancora un record, niente medaglia."
+    ]
+  },
+  {
     v: 597,
     data: "12 dicembre 2026",
     titolo: "🏅 Mini Asta: l'albo d'oro dei record",

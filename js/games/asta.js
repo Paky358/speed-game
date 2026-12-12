@@ -259,6 +259,11 @@
   //  ALBO = false spegne tutto (podio, pagina in Classifica).
   // =========================================================
   var ALBO = true, ALBO_N = 30, ALBO_SOPRA = 100, ALBO_MAX = 80, ALBO_FV = 25, ALBO_QMAX = 300;
+  // 🏅 la corona nella saletta (13 dic 2026, il proprietario: «Sì, fai partire la corona nella saletta»): tra i presenti, chi ha il
+  // record più alto DI SEMPRE ha il segno sul gettone e sotto una riga corta. Ogni telefono manda il suo record (dalla copia nel profilo:
+  // niente letture), chi tiene la partita lo ricontrolla (recordValido), sceglie (stesso spareggio della classifica) e lo mette nella foto.
+  // Solo online, solo in saletta, non in prova. ALBO_CORONA = false: la saletta di prima. ALBO_SEGNO: il segno (una riga sola)
+  var ALBO_CORONA = true, ALBO_SEGNO = "🏅";
   var ALBO_SPAREGGIO = "meno";   // ⚖️ a pari punti più su la rosa "meno" cara (deciso il 12 dic 2026) o "piu" cara: si gira solo questa riga
   try { if (ALBO && window.SGNube && SGNube.oraServer) SGNube.oraServer(); } catch (e) {}   // (l'ora vera si chiede una volta, appena arriva il gioco)
   // la settimana (numero): da lunedì 00:00 a domenica 24:00, ora italiana; la data italiana di quel momento, contata in giorni
@@ -286,6 +291,48 @@
     return { p: G.punti, q: q, n: n, t: t, w: settimanaDi(t), k: k, lv: String(((window.SG_FANTA_QUOTAZIONI || {}).aggiornate) || "") };
   }
   function letto(s) { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  // il mio record di sempre (la copia nel profilo), corto per la saletta
+  function alboMio() {
+    try {
+      if (!ALBO || !ALBO_CORONA || !(window.SGNube && SGNube.statGioco)) return null;
+      var r = letto((SGNube.statGioco("astafanta") || {}).recS); return r ? abGrezzo(r) : null;
+    } catch (e) { return null; }
+  }
+  function abGrezzo(x) {   // (quello che arriva da un telefono: solo i campi che servono, niente di enorme)
+    if (!x || typeof x !== "object" || !Array.isArray(x.k) || x.k.length !== 5) return null;
+    var r = { p: +x.p, q: +x.q, n: +x.n, t: +x.t || 0, k: x.k.map(function (s) { return String(s).slice(0, 80); }) };
+    return isFinite(r.p) && isFinite(r.q) ? r : null;
+  }
+  function primaAlbo(a, b) { return (b.p - a.p) || (ALBO_SPAREGGIO === "piu" ? b.q - a.q : a.q - b.q) || ((a.t || 0) - (b.t || 0)); }   // (< 0: a più su)
+  // chi tiene la partita: chi porta la corona tra chi gioca (null = nessuno)
+  function coronaFanta(st) {
+    if (!ALBO || !ALBO_CORONA || st.prova) return null;
+    var io = perId(st, st.oraDi); if (io) io.ab = alboMio();
+    var meglio = null;
+    st.giocatori.forEach(function (g) {
+      if (g.via || !g.ab) return; var v = recordValido(g.ab, null); if (!v) return;
+      if (!meglio || primaAlbo(v, meglio.r) < 0) meglio = { id: g.id, nome: g.nome, r: v };
+    });
+    return meglio ? { id: meglio.id, nome: meglio.nome, p: meglio.r.p } : null;
+  }
+  // (ospite, in saletta) il mio record a chi tiene la partita, finché nella foto non c'è: subito se è cambiato, se no riprova ogni 4,5 s
+  function mandaAlbo(cb) {
+    clearTimeout(cb._abTo);
+    var vm = cb._vmL, mio = alboMio(), me = vm && trova(vm.giocatori || [], cb.myId), ora = Date.now();
+    if (cb._uscito || !vm || vm.fase !== "lobby" || !mio || !me || me.abp === mio.p) return;
+    if (cb._abP !== mio.p || ora - (cb._abT || 0) > 4000) { cb._abP = mio.p; cb._abT = ora; cb.onAlbo(mio); }
+    cb._abTo = setTimeout(function () { mandaAlbo(cb); }, 4500);
+  }
+  // la riga sotto la saletta (un nodo solo, che si aggiorna: niente lampeggio) e il mio record mandato a chi tiene la partita
+  function coronaSaletta(t, vm, cb) {
+    if (!vm || vm.formato !== "fanta") return null;
+    if (!cb.sonoHost && cb.onAlbo && ALBO && ALBO_CORONA) { cb._vmL = vm; mandaAlbo(cb); }
+    var c = vm.corona; if (!c) return null;
+    var tu = c.id === cb.myId, tx = ALBO_SEGNO + " " + (tu ? "Hai tu il record: " : c.nome + " ha il record: ") + numFanta(c.p);
+    if (!cb._coronaR) cb._coronaR = t.el("p", { class: "alb-corona" });
+    if (cb._coronaR.textContent !== tx) cb._coronaR.textContent = tx;
+    alboStile(); return cb._coronaR;
+  }
   // sul podio (da salvaTrofeiFanta, solo online in 2 o più): i campi da scrivere e l'avviso; null = niente di nuovo
   function alboPodio(me, righe, st) {
     if (!ALBO || STAG_ATT) return null;   // (solo la Serie A di oggi: i calciatori delle stagioni passate non sono nel listone)
@@ -322,7 +369,7 @@
   // massimo 80, in quanti da 2 a 12); chi non passa non compare. Un record buono quando è stato fatto resta buono e fermo al suo posto.
   var ALBO_NOMI = null;
   function nomiListone() {
-    var L = window.SG_FANTA_CALCIATORI || {}, m = {};
+    var L = (STAG_OGGI && STAG_OGGI.CALCIATORI) || window.SG_FANTA_CALCIATORI || {}, m = {};   // (il listone di oggi, anche se la partita usa una stagione passata)
     if (ALBO_NOMI && ALBO_NOMI.L === L) return ALBO_NOMI.m;
     Object.keys(L).forEach(function (r) { Object.keys(L[r] || {}).forEach(function (t) { (L[r][t] || []).forEach(function (s) { m[s] = r; }); }); });
     ALBO_NOMI = { L: L, m: m }; return m;
@@ -437,6 +484,7 @@
       ".alb-lista{display:flex;flex-direction:column;gap:inherit;transition:opacity .2s;}.alb-lista.carica{opacity:.45;}",
       ".alb-riga{cursor:pointer;}.alb-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.alb-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.alb-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
       ".alb-nota{margin-top:10px;}",
+      ".alb-corona{margin:0;text-align:center;font-weight:800;font-size:.92rem;color:var(--o-oro, #ffd75e);letter-spacing:.01em;}",
       // la formazione del record: la schermata del campione, sul palco, in un foglio sopra la pagina
       ".alb-rec-velo{position:fixed;inset:0;z-index:60;background:rgba(4,6,16,.82);display:flex;align-items:stretch;justify-content:center;opacity:0;transition:opacity .25s;}",
       ".alb-rec-velo.on{opacity:1;}",
@@ -13065,6 +13113,7 @@
       onVoto: function (x) { manda({ t: "voto", per: x.per, v: x.v, s: S.vm && S.vm.sessione }); },
       onMal: function (x) { manda({ t: "mal", n: x.n, a: x.a, prezzo: x.prezzo, g: x.g }); },
       onGufo: function (x) { manda({ t: "gufo", k: x.k, n: x.n, tipo: x.tipo }); },   // 🦉 / 🍀 (fanta: quante volte ho toccato in questo momento)
+      onAlbo: function (ab) { manda({ t: "ab", ab: ab }); },   // 🏅 (fanta, in saletta) il mio record di sempre, per la corona
       onScambio: function (x) { manda({ t: "sc", a: x.a, n: x.n, con: x.con, dai: x.dai, vuoi: x.vuoi, si: x.si }); },   // 🔄 (fanta) una mossa negli scambi
       onEsci: function () { cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); t.esci(); }
     };
@@ -13461,8 +13510,8 @@
     // (6 nov 2026: niente più il riquadro «Modalità» / «Si gioca così» qui: lo dice già la riga «📜 Si gioca così» della saletta, e lo spazio
     // va agli avatar; il proprietario: «dobbiamo recuperare spazio… si devono vedere bene gli avatar»)
     t.lobby({ host: cb.sonoHost, codice: vm.codice, min: 2, spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
-      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId }; }),
-      extra: [], attesa: "Aspetta che l'host cominci l'asta 💰",
+      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
+      extra: [coronaSaletta(t, vm, cb)].filter(Boolean), attesa: "Aspetta che l'host cominci l'asta 💰",
       onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
 
@@ -14611,6 +14660,7 @@
     var st = {
       formato: "fanta", stagione: stagioneDi(t.impostazioni), crediti: FANTA_BUDGET, sessione: null, mazzo: [], asta: null, esito: null, classifica: null,
       giornata: !(t.impostazioni && t.impostazioni.giornata === false),   // ⚽ la giornata dopo l'asta (di partenza sì)
+      prova: !!((t.linkParams && t.linkParams.prova) || (t.impostazioni && t.impostazioni.prova)),   // (in prova niente corona del record)
       giornate: giornateDi(t.impostazioni),   // 🏆 1 giornata o 3 (di partenza 1; le 3 spente dal 16 nov 2026)
       vs: vsDi(t.impostazioni),   // 🆚 contro chi giocano, già all'asta (di partenza sì dall'8 nov 2026)
       nomiChi: false,   // 🏷️ (tolta l'8 nov 2026: in campo solo il colore)
@@ -14673,6 +14723,7 @@
         else if (m.t === "ora") rete.inviaVeloce({ t: "ora", a: id, c: m.c, h: Date.now() });   // ⏱️ il botta e risposta dell'orologio
         else if (m.t === "gufo") gufoO(id, m);   // 🦉 / 🍀 un tocco nella giornata (solo spettacolo)
         else if (m.t === "sc") scambioO(id, m);   // 🔄 una mossa negli scambi a fine asta
+        else if (m.t === "ab") { var ga = perId(st, id); if (ga && !st.iniziata) { ga.ab = abGrezzo(m.ab); bd(); } }   // 🏅 il suo record, per la corona in saletta
       },
       onErrore: function (e) {
         // un errore di rete passeggero: la rete si ricollega da sola e rimanda l'ultima foto, quindi la partita NON si ferma
@@ -14989,10 +15040,11 @@
     var a = st.asta, e = st.esito;
     return {
       formato: "fanta", fase: st.fase, codice: st.codice, sessione: st.sessione,
+      corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },
           vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: !!g.via, creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
-          kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined };   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
+          kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined, abp: st.fase === "lobby" && g.ab ? g.ab.p : undefined };   // (abp: il record che ho di lui, così sa se rimandarlo)   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
       }),
       asta: a ? {
         carta: { nome: a.carta.nome, squadra: a.carta.squadra, ruolo: a.carta.ruolo }, nCarta: st.nCarta,

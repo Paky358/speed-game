@@ -1329,6 +1329,8 @@ body.sg-riposo .om-tutto, body.sg-riposo .om-occhi, body.sg-riposo .om-faro, bod
 .sl-nome.tu.pronto{ background:linear-gradient(135deg,#ffe066,#f4b011); color:#3a2a00; box-shadow:inset 0 0 0 2px #2f9e44; }
 .sl-bollo{ position:absolute; right:15%; top:3%; z-index:4; width:clamp(18px, calc(var(--w, 80px) * .21), 28px); height:clamp(18px, calc(var(--w, 80px) * .21), 28px); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.82rem; font-weight:900; line-height:1; color:#fff; pointer-events:none;
   background:#2f9e44; box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.85); opacity:0; transform:scale(.3); transition:opacity .25s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.sl-segno{ position:absolute; left:12%; top:0; z-index:4; font-size:clamp(18px, calc(var(--w, 80px) * .26), 32px); line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)); opacity:0; transform:scale(.4) rotate(-12deg); transition:opacity .3s, transform .35s cubic-bezier(.3,1.6,.5,1); pointer-events:none; }
+.sl-segno.on{ opacity:1; transform:scale(1) rotate(-12deg); }
 .sl-av.pronto .sl-bollo, .sl-av.forse .sl-bollo{ opacity:1; transform:scale(1); }
 .sl-av.forse .sl-bollo{ background:#1c7ed6; font-size:.72rem; animation:slForse 1.6s ease-in-out infinite; }
 @keyframes slForse{ 50%{ opacity:.45; } }

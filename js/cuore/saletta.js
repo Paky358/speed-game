@@ -538,6 +538,14 @@
         svuota(f.targa); f.targa.classList.toggle("tu", !!p.tu);
         [ f.ricollega, p.host ? el("span", { class: "sl-cor", text: "👑" }) : null, document.createTextNode(p.tu ? "Tu" : (p.nome || "…")), p.bot ? el("span", { text: " 🤖" }) : null ].forEach(function (x) { if (x) f.targa.appendChild(x); });
       }
+      // 🏅 il segno che un gioco mette sul gettone (p.segno: un'emoji; es. la Mini Asta il record più alto tra i presenti). Si cambia solo
+      // il segno, mai la figura (niente lampeggio); un gioco che non lo usa non ha niente di diverso
+      var sgn = p.segno ? String(p.segno) : "";
+      if ((f.segnoT || "") !== sgn) {
+        f.segnoT = sgn;
+        if (!f.segno) { f.segno = el("b", { class: "sl-segno", "aria-hidden": "true" }); f.nodo.firstChild.appendChild(f.segno); }
+        f.segno.textContent = sgn; f.segno.classList.toggle("on", !!sgn);
+      }
       f.nodo.classList.toggle("tu", !!p.tu); f.nodo.classList.toggle("bot", !!p.bot);
       ordine.push(f.nodo); tieni[k] = true;
     });
