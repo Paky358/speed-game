@@ -254,7 +254,7 @@
   //                quale si legge, così girare lo spareggio è una riga sola e i record di tutti restano come sono
   //    la quotazione salvata è quella di quando è stato fatto (q, col listone del giorno in lv): un record resta fermo al suo posto anche
   //    quando il listone si aggiorna
-  //    aV        = le vittorie (online, in 2 o più), da quando c'è l'albo
+  //    aV        = le vittorie (online, in 2 o più), da quando c'è l'albo: si contano e NON si mostrano (13 dic, il proprietario: «fa solo confondere»)
   //  Nel profilo (stat.astafanta.recS / recW, in testo) la copia per sapere sul podio se è un record, senza leggere niente.
   //  ALBO = false spegne tutto (podio, pagina in Classifica).
   // =========================================================
@@ -386,7 +386,7 @@
         // io fuori dai primi: il mio record (dalla copia nel profilo) e quanti ho sopra (al massimo 100 letture)
         var st = N.statGioco ? N.statGioco("astafanta") || {} : {}, m = letto(sett ? st.recW : st.recS);
         if (!m || (sett && m.w !== w)) return { righe: righe, tutti: true, io: null };
-        var me = { x: { uid: io, nome: prof.nome, omino: prof.omino, emoji: prof.emoji, gettone: prof.gettone, senzaV: true }, r: recordValido(m, null) };
+        var me = { x: { uid: io, nome: prof.nome, omino: prof.omino, emoji: prof.emoji, gettone: prof.gettone }, r: recordValido(m, null) };
         if (!me.r) return { righe: righe, tutti: true };
         var k = sett ? m.w * 1e6 + chiaveAlbo(m) : chiaveAlbo(m);
         return N.classificaCampo(campo, ALBO_SOPRA, { sopra: k, min: lim.min, max: lim.max, pagine: 1, valido: buono }).then(function (s) {
@@ -403,7 +403,7 @@
         faccina(x),
         el("div", { class: "am-info" }, [
           el("div", { class: "am-nome", text: x.nome + (mia ? " (tu)" : "") }),
-          el("div", { class: "am-dett", text: (x.senzaV ? "" : x.aV ? "🏆 " + cifreA(x.aV) + (x.aV === 1 ? " vittoria" : " vittorie") : "🏆 nessuna vittoria") + (x.senzaV ? "" : " · ") + dataBreve(r.t) })
+          el("div", { class: "am-dett", text: dataLunga(r.t) })   // (solo il giorno del record: niente vittorie, «fa solo confondere», 13 dic)
         ]),
         el("div", { class: "am-num alb-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])
       ]);
@@ -425,7 +425,7 @@
     return new Promise(function (ok) { var t0 = Date.now(); (function guarda() { if ((window.SG_FANTA_CALCIATORI && window.SG_FANTA_QUOTAZIONI) || Date.now() - t0 > 10000) { try { usaStagione(null); } catch (e) {} ok(); } else setTimeout(guarda, 150); })(); });
   }
   function cifreA(n) { var C = window.SGCuore; return C && C.cifre ? C.cifre(n) : String(n); }
-  function dataBreve(ms) { if (!(ms > 0)) return ""; var d = new Date(ms); return d.getDate() + " " + ALB_MESI[d.getMonth()]; }
+  function dataLunga(ms) { if (!(ms > 0)) return ""; var d = new Date(ms); return ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"][d.getDay()] + " " + d.getDate() + " " + ALB_MESI[d.getMonth()]; }
   function alboStile() {
     if (document.getElementById("alb-albo-stile")) return;
     var s = document.createElement("style"); s.id = "alb-albo-stile";

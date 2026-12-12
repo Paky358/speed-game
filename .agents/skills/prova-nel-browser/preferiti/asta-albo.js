@@ -131,7 +131,10 @@
     await scegli(P, "tutti", "sett"); var r1 = righe(P);
     var att1 = ["🥇 Carla 52", "🥈 Bruno 48", "🥈 Dario 48", "4° Anna 48", "5° Giulia 40", "6° Paky* 30"];
     if (r1.join("|") !== att1.join("|")) no("Tutti · Settimana: " + r1.join(", ") + " (voluto " + att1.join(", ") + ")");
-    var rb = qa(P, ".alb-riga")[1]; if (!/in 4/.test(rb.textContent) || !/2 vittorie/.test(rb.textContent)) no("la riga di Bruno non dice «in 4» e «2 vittorie»: " + rb.textContent);
+    var rb = qa(P, ".alb-riga")[1]; var giorno = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"][new Date(bruno.t).getDay()];
+    if (!/in 4/.test(rb.textContent) || rb.textContent.indexOf(giorno + " " + new Date(bruno.t).getDate() + " ") < 0) no("la riga di Bruno non dice «in 4» e il giorno per intero: " + rb.textContent);
+    qa(P, ".alb-riga").forEach(function (y) { if (/vittori|🏆/.test(y.textContent)) no("nelle righe ci sono ancora le vittorie: " + y.textContent); });
+    if (/vittori/.test(q(P, ".alb-nota").textContent)) no("la spiegazione parla di vittorie");
     x.push("Tutti·Settimana " + r1.join(", "));
     // Tutti · Di sempre
     await scegli(P, "tutti", "sempre"); var r2 = righe(P);
@@ -165,6 +168,7 @@
     var v = q(P, ".alb-rec-velo"); if (!v) no("toccando Carla non si apre la formazione");
     var cc = qa(P, ".alb-rec-velo .st-bf-c"); if (cc.length !== 5 || cc.filter(function (c) { return c.querySelector("img"); }).length !== 5) no("la formazione ha " + cc.length + " mezzi busti con la foto (voluti 5)");
     if ((q(P, ".alb-rec-velo .st-bf-tot") || {}).textContent !== "52") no("il totale della formazione non è 52");
+    if (/vittori/.test(v.textContent)) no("nella formazione ci sono le vittorie");
     var bx = q(P, ".alb-rec-velo button[aria-label='Chiudi']"); if (!bx) no("la formazione non ha il ✕ «Chiudi»");
     bx.click(); await W.dorme(500); if (q(P, ".alb-rec-velo")) no("il ✕ non chiude la formazione");
     qa(P, ".alb-riga")[1].click(); await W.dorme(700); if (!q(P, ".alb-rec-velo")) no("la formazione di Bruno non si apre");
