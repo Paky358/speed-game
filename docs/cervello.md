@@ -76,7 +76,7 @@ Regola del proprietario: la settimana si usa tutta (memoria «settimana usata al
    - server e account social;
    - l'avviso per chi apre l'app dentro il browser di TikTok o Instagram;
    - le 280 domande tolte da Indovina il Numero;
-   - **Search Console verso il 14 dic**.
+   - **Search Console, guardata il 13 dic** (foto del proprietario, dati fino al 10 dic): **47 clic e circa 2.000 impressioni**, 222 ricerche diverse (al 4 dic erano 17 clic e 692 impressioni); le impressioni salgono fino a circa 250 al giorno, i clic sono 3-4 al giorno dopo una punta di 11; ricerche: «gioco asta», «indovina il prezzo», «asta gioco», «ruota fortunata», «infiltrato gioco», «poker online gratis senza soldi», «mini fantacalcio», «gioco della scopa online gratis». Da guardare ancora: la posizione media e la scheda «Pagine». **Riguardarla verso fine dicembre.**
 
 **Lezioni di questi giorni** (scritte anche nella memoria di Claude su questo PC, che il Cervello nuovo legge da solo):
 - **La cartella principale deve restare al passo con GitHub.** Il 9 dic era 340 salvataggi indietro e ogni chat caricava a ogni passo l'AGENTS.md vecchio da 370 KB. Si controlla con `git status -sb`: se dice «behind», si porta avanti con `git merge --ff-only origin/lavori-in-corso`.
@@ -288,6 +288,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 13 dic 2026 01:05 · 🧠 Cervello (nuovo, su Fable) · registro · il proprietario ha mandato la foto di Search Console: 47 clic e circa 2.000 impressioni fino al 10 dic, 222 ricerche (al 4 dic 17 clic e 692 impressioni); scritto nella sezione 0, da riguardare a fine dicembre con posizione media e pagine.
 - 13 dic 2026 00:55 · 🧠 Cervello (nuovo, su Fable) · registro · controllata online la v598 (master `e68cab42`) e guardate le foto della saletta della Mini Asta (medaglia sul gettone e riga «Giulia ha il record: 41,5» su telefono e computer; senza record la saletta di prima); foto mandate al proprietario. L'albo d'oro della Mini Asta è finito nelle due tappe; resta la prova col Firebase vero alla prima partita online del proprietario. Corretti due orari del diario scritti avanti.
 - 13 dic 2026 00:47 · 🧰 Chat di riserva · PUBBLICATO · 🏅 Mini Asta: la medaglia del record nella saletta (novità v598): online, tra chi gioca, chi ha il record più alto di sempre ha la 🏅 sul gettone e sotto «🏅 Giulia ha il record: 41,5» (strada A del Cervello: il 👑 di chi tiene la partita non si tocca; si gira con `ALBO_SEGNO`); niente letture su Firebase (ogni telefono manda il suo record, chi tiene la partita lo ricontrolla e sceglie); la saletta comune ha solo l'aggancio `p.segno` (gli altri giochi identici); interruttore `ALBO_CORONA`; prove cr1, cr2, ab1, ab3, ind2 OK; foto in D:/SG-asta-prove/classifica/ · asta-allenatori
 - 13 dic 2026 00:35 · 🧠 Cervello (nuovo, su Fable) · registro · controllato online il ritocco della classifica dei record (master `79117df2`: nel file online della Mini Asta le vittorie non ci sono più, sotto il nome solo «sabato 12 dic») e mandata la foto al proprietario; la 🧰 Chat di riserva è passata alla corona nella saletta.
