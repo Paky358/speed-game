@@ -116,7 +116,7 @@
     x.push("podio per tutti, «📋 Le pagelle» con " + nr + " rose");
     // la foto coi mezzi busti
     var cv = P.__astaFoto && P.__astaFoto.busti ? P.__astaFoto.busti(vm(C).classifica, true) : null;
-    if (!cv || cv.width !== 1080 || cv.height < 1350) no("la foto coi mezzi busti non si disegna");
+    if (!cv || cv.width !== 1080 || cv.height < 1080) no("la foto coi mezzi busti non si disegna");   // (📏 12 dic 2026: alta quanto serve, almeno 1080)
     W.__bfFoto[N] = cv.toDataURL("image/png");
     W.__bfRighe = W.__bfRighe || {}; W.__bfRighe[N] = vm(C).classifica; W.__bfP = P;   // (per le foto: le rose vere di questa partita)
     x.push("foto " + cv.width + "x" + cv.height);

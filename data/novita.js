@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 590,
+    data: "12 dicembre 2026",
+    titolo: "🧑 Mini Asta: il finale a mezzi busti più grande",
+    descrizione: [
+      "📏 Nel finale i calciatori, i voti e i nomi crescono fin dove lo schermo lo permette (sul telefono e sul computer), senza mai dover scorrere.",
+      "📐 I nomi dei calciatori stanno tutti sulla stessa riga, anche quando sotto il voto c'è un segnetto (gol, ammonizione, porta inviolata).",
+      "📸 La foto da mandare su WhatsApp ha il carattere dell'app ed è alta quanto serve: niente più fascia vuota in fondo."
+    ]
+  },
+  {
     v: 589,
     data: "12 dicembre 2026",
     titolo: "⭐ Mini Asta: i pupilli",

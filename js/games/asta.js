@@ -1033,22 +1033,22 @@
     ".st-pag.fin .st-pv{transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1);}.st-pag.fin .st-pv.nasc{opacity:0;transform:scale(.85);}",
     ".st-pag.fin{background:#151a2e;}.st-gio.pag-fin .st-ris{visibility:hidden;}",
     // 🧑 il finale a mezzi busti (11 dic 2026): una rosa alla volta, i busti in due file (3 e 2), il voto subito sotto il taglio del busto
-    ".st-pag.st-bf{justify-content:center;align-items:center;gap:10px;padding:12px 10px;background:#10142a;}",
+    ".st-pag.st-bf{justify-content:center;align-items:center;gap:10px;padding:12px 6px;background:#10142a;}",
     ".st-bf-in{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;animation:stBfIn .35s ease-out;}@keyframes stBfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
     ".st-bf-pos{font-weight:900;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:#a5b4d8;}",
-    ".st-bf-busti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;width:100%;max-width:430px;}",
+    ".st-bf-busti{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,calc(var(--bfw,104px)*.09),24px) 6px;width:100%;max-width:430px;}",
     ".st-bf-c{flex:none;width:calc((100% - 12px) / 3);max-width:136px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .3s,transform .42s cubic-bezier(.2,1.3,.4,1);}",
-    ".st-bf-c.on{opacity:1;transform:none;}.st-bf-c img{display:block;width:100%;aspect-ratio:1;}",
-    ".st-bf-v{position:relative;margin-top:-3px;min-width:62%;padding:3px 8px 2px;border-radius:10px;background:#1d2440;box-shadow:0 0 0 2px rgba(255,255,255,.14);text-align:center;font-size:1.5rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;}",
+    ".st-bf-c.on{opacity:1;transform:none;}.st-bf-c img{display:block;width:100%;aspect-ratio:1;transform:scale(1.14);transform-origin:50% 94%;}.st-pag.st-bf .st-bf-busti.misura .st-bf-c{width:var(--bfw);max-width:none;}",
+    ".st-bf-v{position:relative;margin-top:-3px;min-width:62%;padding:3px 8px 2px;border-radius:10px;background:#1d2440;box-shadow:0 0 0 2px rgba(255,255,255,.14);text-align:center;font-size:clamp(1.5rem,calc(var(--bfw,104px)*.235),3.2rem);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;}",
     ".st-bf-v.v7{color:#69db7c;}.st-bf-v.v65{color:#b2f2bb;}.st-bf-v.v55{color:#ffc078;}.st-bf-v.v5{color:#ff8787;}",
-    ".st-bf-ic{display:flex;justify-content:center;flex-wrap:wrap;gap:1px;min-height:4px;margin-top:3px;font-size:.78rem;line-height:1.15;font-style:normal;}",
-    ".st-bf-n{max-width:100%;margin-top:1px;font-size:.7rem;font-weight:800;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    ".st-bf-ic{display:flex;justify-content:center;flex-wrap:nowrap;gap:1px;height:1.2em;margin-top:3px;font-size:clamp(.78rem,calc(var(--bfw,104px)*.11),1.35rem);line-height:1.2;font-style:normal;white-space:nowrap;}",
+    ".st-bf-n{max-width:100%;margin-top:1px;font-size:clamp(.74rem,calc(var(--bfw,104px)*.115),1.3rem);font-weight:800;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
     ".st-bf-piede{display:flex;flex-direction:column;align-items:center;}.st-bf-tot{font-size:2.5rem;font-weight:900;line-height:1;color:#ffe066;font-variant-numeric:tabular-nums;}.st-bf-tot.batte{animation:stPal .3s ease-out;}",
     ".st-bf-tot small{margin-left:5px;font-size:.8rem;opacity:.8;}.st-bf-nome{max-width:100%;font-size:1.3rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.st-bf-g3{margin-top:2px;font-size:.74rem;font-weight:800;opacity:.8;}",
     ".st-bf-tasti{display:flex;justify-content:center;gap:8px;width:100%;}.st-bf-tasti .btn{margin:0;white-space:nowrap;}.st-bf-tasti .st-pag-av{min-width:0;flex:1 1 auto;max-width:260px;}.st-bf-tasti .st-bf-fine{flex:none;width:auto;padding-left:12px;padding-right:12px;}",
     ".st-pag.st-bf.vince{background:radial-gradient(ellipse at 50% 32%,rgba(255,194,71,.24),rgba(255,194,71,0) 72%),#10142a;box-shadow:0 0 0 2px #ffc247,0 0 26px rgba(255,194,71,.35);}",
     ".st-pag.st-bf.vince .st-bf-pos{font-size:1.15rem;color:#ffc247;}.st-pag.st-bf.vince .st-bf-tot{font-size:3.2rem;}.st-pag.st-bf.vince .st-bf-nome{font-size:1.75rem;}.st-pag.st-bf.vince .st-bf-v{box-shadow:0 0 0 2px #ffc247;}",
-    ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}.st-pag.st-bf.pc .st-bf-v{font-size:2rem;}.st-pag.st-bf.pc .st-bf-n{font-size:.9rem;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
+    ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
     // 📋 le pagelle di prima in un foglio, dal podio
     ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 22px;}.st-podio-tasti .st-premi-tasto{margin:0;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
     ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
@@ -10855,7 +10855,7 @@
     };
     function finaleBusti() {   // 🧑 (vedi FINALE_BUSTI) una rosa alla volta, a mezzi busti
       if (!vivoRivela(R)) return;
-      var N = ordine.length, capo = guidoIo(R), BW = pcLargo() ? 176 : 136, primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
+      var N = ordine.length, capo = guidoIo(R), BW = pcLargo() ? 240 : 150, primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
       R.bfI = -1; pag.style.top = "8px"; pagLibera(pag); svuotaNodo(pag); pag.className = "st-pag fin st-bf" + (pcLargo() ? " pc" : ""); if (R.gio) { R.gio.classList.add("pag-int"); R.gio.classList.add("pag-fin"); }
       if (R.opz.cron) {   // (online: «Avanti ▶» e «⏭ Alla fine» di chi tiene la partita, all'ora sua; anche per lui dopo una ricarica)
         for (var n0 = 1; n0 <= N; n0++) (function (n) { R.attese["bf|" + n] = function () { vai(n); }; })(n0);
@@ -10884,6 +10884,8 @@
         svuotaNodo(pag); pag.className = "st-pag fin st-bf on" + (vince ? " vince" : "") + (pcLargo() ? " pc" : "");
         pag.appendChild(el("div", { class: "st-bf-in" }, [ el("div", { class: "st-bf-pos", text: vince ? (primi > 1 ? "🏆 1° posto, pari merito" : ultima ? "🏆 Vince la giornata" : "🏆 1° posto") : r.pos + "° posto" }), el("div", { class: "st-bf-busti" }, celle),
           el("div", { class: "st-bf-piede" }, [ tot, el("div", { class: "st-bf-nome", text: r.nome, style: "color:" + (R.colP[r.id] || "#fff") }), g3 ]), tasti ]));
+        adattaBf(pag);
+        if (!R.bfRz) { R.bfRz = 1; window.addEventListener("resize", function () { if (vivoRivela(R) && pag.classList.contains("st-bf")) adattaBf(pag); }); }
         function uno() {   // un calciatore alla volta: il busto, il fantavoto, il totale che sale
           if (!vivoRivela(R) || mia !== R.carta) return;
           if (k >= celle.length) return finita();
@@ -10905,7 +10907,7 @@
         listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });
         R.dopo(450, function () { podioRivela(R); });
       }
-      prepara(0); vai(0);
+      caricaFontBf(); prepara(0); vai(0);   // (🔤 il carattere della foto pronto prima del tocco su «Condividi»)
     }
     function prossima() {
       if (!vivoRivela(R)) return;
@@ -11731,13 +11733,30 @@
   // vince, grande, col suo nome e i fantapunti; sotto le rose degli altri, più piccole, coi loro calciatori e i fantavoti; in un angolo il sito. Busti su
   // cartellini (lo stesso mezzo busto della formazione), niente figure in piedi sul prato. Tutto si disegna subito: la condivisione parte dentro il tocco
   function coloreVoto(v) { return v >= 7 ? "#69db7c" : v >= 6.5 ? "#b2f2bb" : v >= 6 ? "#ffffff" : v >= 5.5 ? "#ffc078" : "#ff8787"; }
+  // 📏 (12 dic 2026, il Cervello: «fai crescere busti e voti finché lo spazio lo permette, senza mai far scorrere») i mezzi busti grandi quanto
+  // la pagina lascia: 3 per fila sul telefono (3 + 2), 5 sul computer; la misura più grande che sta nella larghezza e nell'altezza (voti, nomi e
+  // segnetti crescono con lei, nel CSS con --bfw). Cambia solo come si vede: una pagina che non entra torna alla misura che entra.
+  function adattaBf(pag) {
+    var bu = pag.querySelector(".st-bf-busti"), inn = pag.querySelector(".st-bf-in"); if (!bu || !inn) return;
+    var per = pag.classList.contains("pc") ? 5 : 3, gap = 6, cs = getComputedStyle(pag);
+    var largo = pag.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), alto = pag.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (!(largo > 0 && alto > 0)) return;
+    var lo = 56, hi = Math.max(lo, Math.min(Math.floor((largo - gap * (per - 1)) / per), per === 5 ? 250 : 190));
+    function prova(w) { bu.classList.add("misura"); bu.style.setProperty("--bfw", w + "px"); bu.style.width = bu.style.maxWidth = (w * per + gap * (per - 1) + 1) + "px"; return inn.offsetHeight <= alto; }
+    inn.style.gap = "";
+    if (!prova(hi)) { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (prova(m)) lo = m; else hi = m; } prova(lo); }
+    var resta = alto - inn.offsetHeight; if (resta > 20) inn.style.gap = Math.round(Math.min(40, 10 + resta / 6)) + "px";   // (sul telefono il limite è la larghezza: l'altezza che avanza va tra le parti)
+  }
+  // 🔤 (12 dic 2026, il Cervello: le scritte della foto «in Plus Jakarta Sans come tutto il resto») il carattere dell'app («SG Testo», da 200 a 800)
+  var FONT_BF = "'SG Testo'," + FONT;
+  function caricaFontBf() { try { if (document.fonts && document.fonts.load) return Promise.all([document.fonts.load("800 40px 'SG Testo'"), document.fonts.load("700 40px 'SG Testo'")]); } catch (e) {} return null; }
   function fotoBusti(righe, soloTela) {
     try {
       var rr = (righe || []).filter(function (r) { return r && r.gio && r.kit; }).sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
       if (!rr.length) return null;
       var w = rr[0], primi = rr.filter(function (r) { return r.pos === 1; }), altri = rr.slice(1), W = 1080, col = altri.length > 1 ? 2 : 1;
-      var BW = 178, GAPB = 14, cardW = W - 80, cardH = 40 + BW + 104, cw = col === 2 ? (W - 80 - 24) / 2 : 640, bw = Math.floor((cw - 28 - 4 * 6) / 5), ch = 58 + bw + 62, righeA = Math.ceil(altri.length / col);
-      var yW = 270, yA = yW + cardH + 52, H = Math.max(1350, yA + (altri.length ? righeA * (ch + 20) + 20 : 0) + 110);
+      var BW = 178, GAPB = 14, cardW = W - 80, cardH = 40 + BW + 104, cw = col === 2 ? (W - 80 - 24) / 2 : 5 * 150 + 52, bw = Math.floor((cw - 28 - 4 * 6) / 5), ch = 58 + bw + 62, righeA = Math.ceil(altri.length / col);
+      var yW = 270, yA = yW + cardH + 52, H = Math.max(1080, yA + (altri.length ? righeA * (ch + 20) + 20 : 0) + 90);   // (📏 12 dic 2026: alta quanto serve, niente fascia vuota in fondo)
       var cv = tela(W, H), ctx = cv.getContext("2d");
       var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1020"); bg.addColorStop(0.4, "#1a1440"); bg.addColorStop(1, "#0d1020"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       var luce = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 560); luce.addColorStop(0, "rgba(255,194,71,.28)"); luce.addColorStop(1, "rgba(255,194,71,0)"); ctx.fillStyle = luce; ctx.fillRect(0, 0, W, 900);
@@ -11748,24 +11767,24 @@
           if (bc) ctx.drawImage(bc, x, y0, b, b);
           var v = fv(r, k), vw = Math.min(b * 0.86, fs * 3.4), vh = fs * 1.45, vy = y0 + b - 4;
           rett(ctx, x + (b - vw) / 2, vy, vw, vh, vh * 0.3); ctx.fillStyle = "#1d2440"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = r.pos === 1 ? "#ffc247" : "rgba(255,255,255,.2)"; ctx.stroke();
-          ctx.textAlign = "center"; ctx.fillStyle = coloreVoto(r.prima ? v / 3 : v); ctx.font = "900 " + fs + "px " + FONT; ctx.fillText(numFanta(v), x + b / 2, vy + vh * 0.76);
-          ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = "800 " + Math.round(fs * 0.5) + "px " + FONT; ctx.fillText(testoCorto(ctx, nomeCampo(c.nome), b - 2), x + b / 2, vy + vh + fs * 0.62);
+          ctx.textAlign = "center"; ctx.fillStyle = coloreVoto(r.prima ? v / 3 : v); ctx.font = "800 " + fs + "px " + FONT_BF; ctx.fillText(numFanta(v), x + b / 2, vy + vh * 0.76);
+          ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.font = "800 " + Math.round(fs * 0.5) + "px " + FONT_BF; ctx.fillText(testoCorto(ctx, nomeCampo(c.nome), b - 2), x + b / 2, vy + vh + fs * 0.62);
         });
       }
-      ctx.textAlign = "center"; ctx.fillStyle = "#ffc247"; ctx.font = "900 44px " + FONT; ctx.fillText(w.prima ? "🏆 CAMPIONE DELLE 3 GIORNATE" : "🏆 CAMPIONE DELLA GIORNATA", W / 2, 86);
-      ctx.fillStyle = "#fff"; ctx.font = "900 86px " + FONT; ctx.fillText(testoCorto(ctx, primi.map(function (x) { return x.nome; }).join(" e "), W - 80), W / 2, 186);
-      ctx.fillStyle = "#ffe066"; ctx.font = "800 40px " + FONT; ctx.fillText(numFanta(puntiFin(w)) + " fantapunti" + (primi.length > 1 ? " · pari merito" : ""), W / 2, 240);
+      ctx.textAlign = "center"; ctx.fillStyle = "#ffc247"; ctx.font = "800 44px " + FONT_BF; ctx.fillText(w.prima ? "🏆 CAMPIONE DELLE 3 GIORNATE" : "🏆 CAMPIONE DELLA GIORNATA", W / 2, 86);
+      ctx.fillStyle = "#fff"; ctx.font = "800 86px " + FONT_BF; ctx.fillText(testoCorto(ctx, primi.map(function (x) { return x.nome; }).join(" e "), W - 80), W / 2, 186);
+      ctx.fillStyle = "#ffe066"; ctx.font = "800 40px " + FONT_BF; ctx.fillText(numFanta(puntiFin(w)) + " fantapunti" + (primi.length > 1 ? " · pari merito" : ""), W / 2, 240);
       rett(ctx, 40, yW, cardW, cardH, 30); ctx.fillStyle = "rgba(16,20,42,.92)"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#ffc247"; ctx.stroke();
       busti(w, (W - (5 * BW + 4 * GAPB)) / 2, yW + 26, BW, GAPB, 46);
       altri.forEach(function (r, i) {
         var cx = col === 2 ? 40 + (i % 2) * (cw + 24) : (W - cw) / 2, cy = yA + Math.floor(i / col) * (ch + 20);
         rett(ctx, cx, cy, cw, ch, 22); ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.fill();
-        ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.font = "900 32px " + FONT; ctx.fillText(testoCorto(ctx, r.pos + "° " + r.nome, cw - 200), cx + 18, cy + 42);
+        ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.font = "800 32px " + FONT_BF; ctx.fillText(testoCorto(ctx, r.pos + "° " + r.nome, cw - 200), cx + 18, cy + 42);
         ctx.textAlign = "right"; ctx.fillStyle = "#ffe066"; ctx.fillText(numFanta(puntiFin(r)), cx + cw - 18, cy + 42);
-        busti(r, cx + 14, cy + 56, bw, 6, Math.max(22, Math.round(bw * 0.3)));
+        busti(r, cx + 14, cy + 56, bw, 6, Math.min(40, Math.max(22, Math.round(bw * 0.3))));
       });
-      ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "800 28px " + FONT; ctx.fillText("⚽ Mini Asta · Revel House", 40, H - 40);
-      ctx.textAlign = "right"; ctx.fillStyle = "#ffc247"; ctx.font = "900 34px " + FONT; ctx.fillText(SITO, W - 40, H - 40);
+      ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "800 28px " + FONT_BF; ctx.fillText("⚽ Mini Asta · Revel House", 40, H - 40);
+      ctx.textAlign = "right"; ctx.fillStyle = "#ffc247"; ctx.font = "800 34px " + FONT_BF; ctx.fillText(SITO, W - 40, H - 40);
       if (soloTela) return cv;
       condividiTela(cv, "mini-asta.png", "La giornata della Mini Asta ⚽");
     } catch (e) { if (soloTela) throw e; }
