@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 593,
+    data: "12 dicembre 2026",
+    titolo: "✉️ Mini Asta: le buste nuove",
+    descrizione: [
+      "✉️ Quando si aprono le buste ora sul campo ci sono buste blu con l'oro e il sigillo rosso: si aprono una alla volta e la cifra compare scritta sulla carta.",
+      "👑 Chi è in testa ha la luce d'oro dietro la busta; nell'ultima sfida chi vince si illumina, chi perde si spegne.",
+      "✍️ Sullo stesso telefono l'offerta si scrive sulla carta della busta aperta."
+    ]
+  },
+  {
     v: 592,
     data: "12 dicembre 2026",
     titolo: "⚽ Mini Asta: prima di ogni azione solo «Roma attacca»",

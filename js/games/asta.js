@@ -1132,7 +1132,17 @@
     ".as-env .as-bst{position:absolute;left:0;right:0;bottom:12%;}",
     ".as-env .as-bst .v{color:#5a3b00;text-shadow:none;}.as-env .as-bst button{background:rgba(90,59,0,.14);color:#4a3000;}",
     ".as-env-tx{position:absolute;left:0;right:0;bottom:13%;text-align:center;font-size:1.9rem;font-weight:900;color:#5a3b00;}",
-    ".as-env.chiusa::after{content:'🔒';}",   // (busta chiusa: il sigillo col lucchetto)
+    ".as-env.chiusa::after{content:'🔒';}",
+    // ✉️ (12 dic 2026) nella Mini Asta sullo stesso telefono la busta APERTA di Gemini (BUSTE_FOTO): l'offerta si scrive sulla carta avorio (come quando
+    // si aprono le buste), −, + e +3 sulla tasca blu sotto. L'Asta coi temi resta com'era
+    ".as-bus .as-env.foto{aspect-ratio:520/569;max-width:250px;border-radius:0;box-shadow:none;background:url(carte/asta/busta-aperta.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(255,226,170,.22));}",
+    ".as-bus-fitta .as-env.foto{max-width:170px;}",
+    ".as-env.foto::after{display:none;}.as-bus .as-env.foto .as-bst{position:absolute;inset:0;display:block;}",
+    ".as-bus .as-env.foto .as-bst .v{position:absolute;left:12%;right:12%;top:15%;height:28%;min-width:0;display:flex;align-items:center;justify-content:center;gap:.1em;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:2.6rem;line-height:1;color:#2a1d08;text-shadow:none;}",
+    ".as-bus-fitta .as-env.foto .as-bst .v{font-size:1.8rem;}",
+    ".as-bus .as-env.foto .as-bst button{position:absolute;bottom:7%;transform:translateX(-50%);background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,226,170,.4);}",
+    ".as-env.foto .as-bst button:first-child{left:24%;}.as-env.foto .as-bst .v+button{left:50%;}.as-env.foto .as-bst button.p3{left:76%;}",
+    ".st-prezzo b .st-busta-im{height:.9em;width:auto;vertical-align:-.05em;}",   // (busta chiusa: il sigillo col lucchetto)
     ".as-bus .as-env{flex:none;max-width:290px;}.as-bus-fitta .as-env{max-width:200px;}.as-bus-fitta .as-env-tx{font-size:1.4rem;}",
     ".as-bus-fitta .as-env .as-bst{gap:6px;bottom:8%;}.as-bus-fitta .as-env .as-bst button{width:40px;height:40px;font-size:1.3rem;}.as-bus-fitta .as-env .as-bst .v{min-width:64px;font-size:1.5rem;}",
     ".as-bus-fitta .as-bus-carta{padding:6px 10px;}.as-bus-fitta .as-bus-carta .em{width:46px;height:46px;font-size:1.8rem;}.as-bus-fitta .as-bus-p{padding:3px 7px;font-size:.78rem;}",
@@ -1197,6 +1207,31 @@
     ".st-tavolo .fine{position:relative;z-index:3;margin:0;order:6;font-size:1.15rem;padding:7px 14px;border-radius:12px;background:rgba(10,12,24,.75);opacity:0;animation:none;visibility:hidden;}",
     ".st-tavolo.finita .fine{visibility:visible;animation:asBusta .3s ease-out forwards;}",
     ".st-tavolo.su .ban{visibility:hidden;}",
+    // ✉️ (12 dic 2026) LE BUSTE DI GEMINI (BUSTE_FOTO, classe «foto» sul tavolo quando le due foto sono pronte): chiusa = la busta blu col sigillo, aperta = la
+    // stessa busta col lembo su e la carta avorio, la cifra scritta sulla carta. Le due foto hanno la stessa larghezza (la tasca è la stessa): la busta
+    // aperta cresce verso l'alto. Faccina e nome in una pastiglia sotto, uguale chiusa e aperta. Dietro ogni busta una luce calda (sul campo scuro si vede).
+    // Tempi e giri come prima (le stesse classi): cambia solo come si vede
+    ".st-tavolo.foto .bt>div,.st-tavolo.foto .bt.capo .dietro,.st-tavolo.foto .duo .bt.vince .dietro,.st-tavolo.foto .duo .bt.pari .dietro,.st-tavolo.foto .duo .bt.perde .dietro{background:none;border:0;box-shadow:none;padding:0 !important;overflow:visible;justify-content:flex-end !important;gap:3px;color:#f4f5fb;}",
+    ".st-tavolo.foto .davanti:before,.st-tavolo.foto .davanti:after{display:none;}",
+    ".st-tavolo.foto .zona{position:relative;flex:1 1 0;min-height:0;width:100%;container-type:size;}",
+    ".st-tavolo.foto .ap{position:absolute;left:50%;bottom:0;width:min(100cqw,91.4cqh);transform:translateX(-50%);}",
+    ".st-tavolo.foto .ap:before{content:'';position:absolute;left:-16%;right:-16%;bottom:-14%;height:min(105cqw,96cqh);background:radial-gradient(closest-side,rgba(255,226,170,.30),rgba(255,226,170,.10) 60%,transparent);pointer-events:none;}",
+    ".st-tavolo.foto .ap img{position:relative;display:block;width:100%;height:auto;filter:none;}",
+    ".st-tavolo.foto .bt .dietro .ap .q{position:absolute;left:12%;right:12%;top:15%;height:28%;display:flex;align-items:center;justify-content:center;gap:.08em;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:min(27cqw,24.7cqh);line-height:1;color:#2a1d08;background:none;letter-spacing:-.02em;}",
+    ".st-tavolo.foto .bt .dietro .ap .q.c3{font-size:min(19cqw,17.4cqh);}.st-tavolo.foto .ap .q i{font-style:normal;font-size:.5em;}",
+    ".st-tavolo.foto .bt .dietro.passo .ap .q{font-size:min(9.5cqw,8.7cqh);left:16%;right:16%;top:24%;height:auto;padding:.3em .4em;background:#e5484d;color:#fff;border-radius:6px;transform:rotate(-7deg);}",
+    ".st-tavolo.foto .ap small{position:absolute;left:0;right:0;top:41%;text-align:center;font-size:min(8cqw,7.3cqh);font-weight:800;color:#6b5428;opacity:1;}",
+    ".st-tavolo.foto .chip{position:relative;z-index:1;display:flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px 2px 2px;border-radius:99px;background:rgba(10,14,30,.82);flex:none;}",
+    ".st-tavolo.foto .chip .fc,.st-tavolo.foto .duo .chip .fc,.st-tavolo.foto .dietro .chip .fc{width:20px;max-width:none;margin:0;border-width:1.5px;flex:none;}",
+    ".st-tavolo.foto .chip b{font-size:.74rem;}.st-tavolo.foto .duo .chip{padding:3px 10px 3px 3px;}.st-tavolo.foto .duo .chip .fc{width:30px;}.st-tavolo.foto .duo .chip b{font-size:.95rem;}",
+    ".st-tavolo.foto .bt.aperta .ap .q,.st-tavolo.foto .bt.aperta .ap small{animation:asCarta .45s .2s cubic-bezier(.2,1.3,.4,1) both;}@keyframes asCarta{from{opacity:0;transform:translateY(30%) scale(.7)}}",
+    ".st-tavolo.foto .dietro.passo .q{animation-name:asTimbro !important;}@keyframes asTimbro{from{opacity:0;transform:rotate(-7deg) scale(1.6)}to{transform:rotate(-7deg)}}",
+    ".st-tavolo.foto .bt.subito .ap .q,.st-tavolo.foto .bt.subito .ap small{animation:none !important;}",
+    ".st-tavolo.foto .bt.capo .ap:before{background:radial-gradient(closest-side,rgba(255,194,71,.62),rgba(255,194,71,.2) 60%,transparent);}.st-tavolo.foto .bt.capo .chip{box-shadow:0 0 0 2px #ffc247;}",
+    ".st-tavolo.foto .duo .bt.vince .ap:before{background:radial-gradient(closest-side,rgba(255,194,71,.85),rgba(255,194,71,.3) 60%,transparent);}.st-tavolo.foto .duo .bt.vince .chip{background:#ffc247;color:#2a1d08;box-shadow:0 0 18px rgba(255,194,71,.7);}",
+    ".st-tavolo.foto .duo .bt.pari .ap:before{background:radial-gradient(closest-side,rgba(159,180,255,.6),transparent);}.st-tavolo.foto .duo .bt.pari .chip{box-shadow:0 0 0 2px #9fb4ff;}",
+    ".st-tavolo.foto .duo .bt.perde .ap img{filter:brightness(.66) saturate(.45);}.st-tavolo.foto .duo .bt.perde .dietro .ap .q{color:#3a3328;opacity:.85;}.st-tavolo.foto .duo .bt.perde .chip{opacity:.6;}.st-tavolo.foto .duo .bt.perde .ap:before{opacity:0;}",
+    ".st-tavolo.foto .tav.c4 .chip{padding-right:5px;}.st-tavolo.foto .tav.c4 .chip .fc{width:16px;}.st-tavolo.foto .tav.c4 .chip b{font-size:.66rem;}",
     ".st-ruota .rg-tutto{margin:10px auto 0;}.st-ruota .rg-gira{animation:none;display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,6vw,1.7rem);}",
     ".st-ruota .disco span{position:absolute;left:50%;top:50%;width:80px;margin-left:-40px;margin-top:-.6em;font-size:.72rem;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
     ".st-ruota .fine{animation:none;opacity:1;font-size:1.15rem;}.st-ruota .rg-tutto.vinto .rg-gira{transform:translate(-50%,-50%) scale(1.12);transition:transform .3s;}",
@@ -3737,7 +3772,7 @@
   function prezzoSchermo(b, n) {
     var t = n == null ? "" : String(n); if (b.__pz === t && b.isConnected) return; b.__pz = t;
     function sacco(x) { var e = document.createElement("span"); e.className = "st-sacco"; e.textContent = x; return e; }
-    if (t === "✉️") { b.textContent = ""; b.appendChild(sacco(t)); return; }
+    if (t === "✉️") { b.textContent = ""; var fb = BUSTE_FOTO && FOTO_FANTA.bustaC && FOTO_FANTA.bustaC.ok; b.appendChild(fb ? (function () { var im = document.createElement("img"); im.className = "st-busta-im"; im.alt = "✉️"; im.src = FOTO_FANTA.bustaC.im.src; return im; })() : sacco(t)); return; }   // (✉️ la busta di Gemini, se è pronta)
     b.textContent = t; if (/^[0-9]/.test(t)) { b.appendChild(document.createTextNode(" ")); b.appendChild(sacco("💰")); }
   }
   function etichetteTiri(S, rn, pn, an) {   // «🎯 1° RIGORISTA», «🦶 2° PUNIZIONI», «🚩 1° ANGOLI» (il proprietario, 2 nov 2026: sempre il numero e la scritta,
@@ -5295,10 +5330,11 @@
   // 🌌🏟️ (12 dic 2026, il proprietario: le rose «appaiono praticamente su uno sfondo nero», negli scambi «quel classico schermino nero… che a me non fa impazzire»)
   // le immagini ferme di Gemini: il campo blu notte nei riquadri della classifica delle rose e lo stadio sfocato dietro gli scambi. Si caricano all'inizio
   // del fanta e si decodificano una volta sola; finché non sono pronte (o se il file non c'è) resta il fondo scuro di prima. Interruttori: false = come prima
-  var SFONDI_FANTA = { rose: true, scambi: true }, FOTO_FANTA = {};
+  var SFONDI_FANTA = { rose: true, scambi: true, bustaC: true, bustaA: true }, FOTO_FANTA = {};
+  var BUSTE_FOTO = true;   // ✉️ (12 dic 2026) le buste di Gemini nell'apertura (false = le buste di carta disegnate di prima)
   function precaricaSfondiFanta() {
-    [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"]].forEach(function (x) {
-      if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]]) return;
+    [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"], ["bustaC", "carte/asta/busta-chiusa.webp"], ["bustaA", "carte/asta/busta-aperta.webp"]].forEach(function (x) {
+      if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]] || (/^busta/.test(x[0]) && !BUSTE_FOTO)) return;
       var o = FOTO_FANTA[x[0]] = { ok: false, dopo: [] }, im = new Image(), pronto = function () { o.ok = true; o.dopo.forEach(function (f) { try { f(); } catch (e) {} }); o.dopo = []; };
       im.onload = function () { if (im.decode) im.decode().then(pronto, pronto); else pronto(); }; im.onerror = function () { o.dopo = []; };
       im.src = x[1]; o.im = im;
@@ -13214,8 +13250,19 @@
     var ora = ap.orologio === "host" ? oraHost : function () { return Date.now(); }, parte = ap.parte != null ? ap.parte : ora();
     var pers = {}; ((S.ultimiDati && S.ultimiDati.persone) || []).forEach(function (p) { pers[p.id] = p; });
     var cifra = function (b) { return b.q || base; }, primo = function (b) { return ap.primi.indexOf(b.id) >= 0; };
+    precaricaSfondiFanta();
+    var foto = BUSTE_FOTO && FOTO_FANTA.bustaC && FOTO_FANTA.bustaC.ok && FOTO_FANTA.bustaA && FOTO_FANTA.bustaA.ok;   // ✉️ (le buste di Gemini, se sono pronte)
     function busta(b, grande) {   // una busta: davanti (chiusa: ceralacca, faccina, nome) e dietro (aperta: la cifra o «PASSO»)
       var p = pers[b.id] || {}, img = nd("img", { class: "fc", alt: "", src: avBmp(cfgDi(b.nome, p.omino)) });   // (🖼️ in foto: girano)
+      if (foto) {   // ✉️ la busta di Gemini: la foto, la cifra sulla carta, la pastiglia con faccina e nome sotto (uguale chiusa e aperta)
+        var passaF = !cifra(b), qq = passaF ? "🙅 PASSO" : String(cifra(b)), pastiglia = function () { return nd("div", { class: "chip" }, [ img.cloneNode(), nd("b", { text: nome(b) }) ]); };
+        var qN = nd("span", { class: "q" + (!passaF && qq.length > 2 ? " c3" : "") }, [ document.createTextNode(qq) ].concat(passaF || grande ? [] : [ nd("i", { text: "💰" }) ]));
+        var nodoF = nd("div", { class: "bt" + (grande ? " gr" : "") }, [
+          nd("div", { class: "davanti" }, [ nd("div", { class: "zona" }, [ nd("div", { class: "ap ch" }, [ nd("img", { alt: "", src: FOTO_FANTA.bustaC.im.src }) ]) ]), pastiglia() ]),
+          nd("div", { class: "dietro" + (passaF ? " passo" : "") }, [ nd("div", { class: "zona" }, [ nd("div", { class: "ap op" }, [ nd("img", { alt: "", src: FOTO_FANTA.bustaA.im.src }), qN, !b.q && base ? nd("small", { text: "resta" }) : null ]) ]), pastiglia() ]),
+          nd("i", { class: "re", text: "👑" }) ]);
+        nodoF.setAttribute("data-id", b.id); return nodoF;
+      }
       var passa = !cifra(b), dietro = nd("div", { class: "dietro" + (passa ? " passo" : "") }, [ img.cloneNode(), nd("span", { class: "q", text: passa ? "🙅 PASSO" : cifra(b) + (grande ? "" : " 💰") }), nd("b", { text: nome(b) }), !b.q && base ? nd("small", { text: "resta" }) : null ]);
       var nodo = nd("div", { class: "bt" + (grande ? " gr" : "") }, [ nd("div", { class: "davanti" }, [ nd("img", { class: "pal", alt: "", src: palloneBmp() }), img, nd("b", { text: nome(b) }) ]), dietro, nd("i", { class: "re", text: "👑" }) ]);   // (👑 si vede su chi è in testa)
       nodo.setAttribute("data-id", b.id); return nodo;
@@ -13236,7 +13283,7 @@
     if (passano.length) righe.appendChild(nd("div", { class: "r passa" }, [ nd("span", { text: "🙅" }), nd("b", { text: passano.map(nome).join(", ") }), nd("span", { text: passano.length > 1 ? "passano" : "passa" }) ]));
     conti.forEach(function (b) { righe.appendChild(nd("div", { class: "r" + (primo(b) ? (ap.fine === "vince" ? " vince" : " pari") : "") }, [ nd("span", { text: primo(b) ? (ap.fine === "vince" ? "🏆" : "⚔️") : "✉️" }), nd("b", { text: nome(b) }), nd("span", { text: cifra(b) + " 💰" + (!b.q && base ? " (resta)" : "") }) ])); });
     var h4 = nd("h4", { text: base ? "⚔️ Spareggio: si aprono le buste!" : "✉️ Si aprono le buste!" });
-    S.apriNodo = nd("div", { class: "st-apri st-tavolo" }, [ nd("div", { class: "buio" }), h4, titolo, cuore, tav, mini, duo, fine, righe ]);
+    S.apriNodo = nd("div", { class: "st-apri st-tavolo" + (foto ? " foto" : "") }, [ nd("div", { class: "buio" }), h4, titolo, cuore, tav, mini, duo, fine, righe ]);
     if (S.board && S.board.offsetHeight) S.apriNodo.style.top = (S.board.offsetTop + S.board.offsetHeight + 4) + "px";   // (sotto il maxischermo: il calciatore resta in vista, sopra le buste)
     S.radice.appendChild(S.apriNodo);
     var nodo = S.apriNodo, timer = [], vivo = function () { return STADIO === S && S.apriK === k && nodo.isConnected; };
@@ -13610,7 +13657,7 @@
     s._contenuto.appendChild(el("p", { class: "as-bus-regola", text: sp ? "Eravate pari a " + sp + " 💰: scrivi almeno " + min + " per prenderlo, o resta a " + sp + ". Se siete ancora pari decide la ruota." : "Scrivi in segreto quanto offri. Si aprono le buste tutte insieme: vince l'offerta più alta e paga quello che ha scritto. A pari offerta, spareggio." }));
     s._contenuto.appendChild(el("p", { class: "as-bus-regola", style: "color:var(--testo)", text: "Hai " + g.crediti + " 💰 · puoi offrire fino a " + max }));
     var tasti = tastiBustaF(el, mia, min, max, sp, function (q) { fatto(q); });
-    if (tasti.length > 1) s._contenuto.appendChild(el("div", { class: "as-env" }, [ tasti[0] ]));   // (la busta di carta, col numero sopra)
+    if (tasti.length > 1) { var envF = el("div", { class: "as-env" }, [ tasti[0] ]); s._contenuto.appendChild(envF); if (BUSTE_FOTO) conSfondo("bustaA", envF, "foto"); }   // (la busta di carta, col numero sopra; ✉️ quella di Gemini quando è pronta)
     tasti[tasti.length - 1].childNodes.forEach && [].slice.call(tasti[tasti.length - 1].childNodes).forEach(function (b) { s._piede.appendChild(b); });
     t.mostra(s);
   }
