@@ -263,8 +263,8 @@
       // 📒 (27 nov 2026) l'album delle figurine: i numeri «con te» di ogni calciatore della rosa, per stagione; 📦 (28 nov 2026) +1 pacchetto.
       // SOLO dalle partite ONLINE con almeno 2 persone (il proprietario, 28 nov 2026 notte: «altrimenti uno si avvia le partite da solo e se li
       // prende»): sullo stesso telefono (e in «Prova da solo») niente figurine, niente numeri, niente pacchetti; i trofei come prima.
-      var vale = online && righe.length >= 2, al = vale ? albumDati(me, A, st) : { set: [], nuove: [] }, pk = vale ? pacchettoDiOggi(st) : null;
-      SGNube.salvaProgressi(null, "astafanta", c.incr.concat(pk && pk.ok ? [["pk." + chiaveStag(STAG_ATT), 1]] : []), c.rec, c.set.concat(al.set).concat(pk ? pk.set : []).concat([["ultimaPartitaTrofei", sessione]]));
+      var vale = online && righe.length >= 2, al = vale ? albumDati(me, A, st) : { set: [], nuove: [] }, pk = vale ? pacchettoDiOggi(st) : null, pu = vale && PUPILLI ? puDati(me, st) : [];   // ⭐ (12 dic 2026) i pupilli, con l'album
+      SGNube.salvaProgressi(null, "astafanta", c.incr.concat(pk && pk.ok ? [["pk." + chiaveStag(STAG_ATT), 1]] : []), c.rec, c.set.concat(al.set).concat(pk ? pk.set : []).concat(pu).concat([["ultimaPartitaTrofei", sessione]]));
       if (vale) avvisoAlbum(al.nuove, pk && pk.ok ? 1 : 0, pk && !pk.ok); else avvisoSoloOnline();
     } catch (e) { if (window.console) console.warn("trofei Mini Asta", e); }
   }
@@ -616,6 +616,9 @@
     ".st-ticker.scorre{text-overflow:clip;}.st-tk-scorre{display:inline-block;animation:stTkScorre var(--td,6s) linear both;}@keyframes stTkScorre{0%,18%{transform:none}82%,100%{transform:translateX(var(--d,0))}}",
     "@keyframes stTicker{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}",
     ".st-ticker.conta{color:#fff;background:#c92a2a;font-size:.95rem;text-align:center;}",
+    ".st-pup{position:absolute;left:50%;top:-13px;z-index:3;max-width:calc(100% - 16px);padding:3px 11px;border-radius:999px;background:#2a2108;box-shadow:0 0 0 2px #ffc247,0 4px 12px rgba(0,0,0,.55);color:#ffe9a8;font-size:.74rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transform:translate(-50%,-4px);transition:opacity .3s,transform .3s;}",
+    ".st-pup.on{opacity:1;transform:translate(-50%,0);}.st-pup.conteso{background:#2b0d18;box-shadow:0 0 0 2px #ff5c8a,0 4px 12px rgba(0,0,0,.55);color:#ffd0dc;}",
+    ".st-bf-c{position:relative;}.st-bf-pu{position:absolute;top:2%;right:6%;font-size:1.35rem;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}.st-pag.st-bf.pc .st-bf-pu{font-size:1.8rem;}",
     ".st-board{position:relative;}.st-stadio.ultimi .st-board::after{content:\"\";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 3px #ff6b6b;pointer-events:none;animation:stBordo .5s ease-in-out infinite alternate;}",   // (il bordo rosso degli ultimi secondi: si accende e si spegne con la sola trasparenza, senza ridisegnare il maxischermo)
     "@keyframes stBordo{from{opacity:0}to{opacity:1}}",
     // 📺 il maxischermo con le scritte pulite (29 ott 2026, il proprietario: «le scritte sono pixelose, a quadretti come un tabellone a led…
@@ -3785,7 +3788,8 @@
         el("div", { class: "st-dati" }, [ el("div", { class: "st-riga" }, [ S.ruolo, S.squadra, S.vs ]), S.nome, el("div", { class: conContatore ? "st-prezzo st-contatore" : "st-prezzo" }, [ S.prezzoN, S.chi ]),
           (S.tiriD = el("div", { class: "st-tiri-d", style: "display:none" }, [ S.rig, S.pun, S.ang ])) ])
       ]), S.ticker, el("div", { class: "st-led" }) ]);
-    return el("div", { class: "st-board" }, [ S.schermo ]);
+    S.pup = el("div", { class: "st-pup" });   // ⭐ (12 dic 2026) «Pupillo di…» / «⚔️ Conteso»: un segno sulla carta, niente pause
+    return el("div", { class: "st-board" }, [ S.schermo, S.pup ]);
   }
   function coloriSchermo(S, col) {   // lo sfondo del maxischermo prende i colori della squadra (sfumando da quelli di prima)
     var grad = col ? "linear-gradient(135deg," + col[0] + " 0%," + col[0] + " 50%," + col[1] + " 100%)" : "linear-gradient(135deg,#1b2a4a,#0c1424)";
@@ -3935,6 +3939,7 @@
         etichetteTiri(S, rigoristaN(c), tiroN(c, "punizioni"), tiroN(c, "angoli"));   // i rigoristi e chi batte le punizioni quest'anno: all'asta lo sanno tutti, come nel fantacalcio vero
       }
     }
+    if (S.pup) { var tPu = c ? d.pupillo || "" : ""; if (tPu !== S.pupT) { S.pupT = tPu; if (tPu) S.pup.textContent = tPu; S.pup.className = "st-pup" + (tPu ? " on" : "") + (/^⚔️/.test(tPu) ? " conteso" : ""); } }   // ⭐ (cambia solo con la carta: niente lampeggio)
     if (c && avversariDi(c.squadra) !== S.vsOra) {   // 🆚 (18 nov 2026) le partite arrivate col calciatore già sul maxischermo: cambia solo la riga «🆚», niente lampeggio
       S.vsOra = avversariDi(c.squadra); vsMetti(S, S.vsOra); vsAdatta(S); setTimeout(function () { if (STADIO === S) vsAdatta(S); }, 400);
     }
@@ -4340,7 +4345,7 @@
       chiave: "fo|" + (vm.codice || "") + "|" + (vm.sessione || ""), fase: a ? "asta" : "esito",
       info: (vm.presi ? vm.presi + " · " : "") + (a ? ru.nome + " all'asta" : e.tipo === "accollo" ? "Nessuno lo vuole" : "Aggiudicato!") + (vm.presi ? "" : " · " + vm.restano + " in mazzo"),
       carta: carta, giroCarta: a ? a.nCarta : e.nCarta, prezzo: a ? v.offerta : e.prezzo, base: !!a && !v.leader, leader: a ? v.leader : (e.chiId || null),
-      budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "",
+      budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "", pupillo: pupilloCarta(vm.giocatori, carta),   // ⭐ (12 dic 2026)
       persone: persone, io: myId || "—", mie: mie, puoPassare: false,
       // ⏱️ (26 nov 2026, il proprietario da ospite: «lagga un pochino durante i rilanci») col mio tocco ancora per strada la barra del tempo riparte
       // SUBITO, come per chi tiene la partita (prima ripartiva solo quando tornava la foto: la barra scendeva ancora un attimo e poi saltava su)
@@ -4374,7 +4379,7 @@
     stadio(t, {
       chiave: "fo|" + (vm.codice || "") + "|" + (vm.sessione || ""), fase: vm.fase,
       info: (vm.presi ? vm.presi + " · " : "") + (B ? (sp ? "⚔️ Spareggio · " : "✉️ Busta chiusa · ") + ru.nome : Ap ? "✉️ Si aprono le buste" : "🎡 Sorteggio") + (vm.presi ? "" : " · " + vm.restano + " in mazzo"),
-      carta: carta, giroCarta: X.nCarta, prezzo: 0, base: false, leader: null, budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "",
+      carta: carta, giroCarta: X.nCarta, prezzo: 0, base: false, leader: null, budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "", pupillo: pupilloCarta(vm.giocatori, carta),
       persone: persone, io: myId || "—", mie: mie, giro: B ? "b" + B.n : null, resta: B ? B.resta : 0, durata: B ? B.durata : 0, puoPassare: false,
       kPiede: B ? ["bf", B.n, inGara ? 1 : 0, mia && mia.chiusa ? 1 : 0, mia && mia.q != null && mia.chiusa ? mia.q : ""].join("|") : "bf", esito: null, avviso: "", sp: sp, apri: Ap ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ap) : null, ruota: Ru ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ru) : null,
       nota: !B ? "" : !io ? "Stai guardando la partita" : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : "il " + (ru.nome || "").toLowerCase()) + " in rosa")
@@ -6105,8 +6110,6 @@
       passi.push({ ms: 400 });
     }
     var varOk = t === "gol" && !!e.varOk;   // 📺 un gol buono che passa dal VAR: fino alla decisione come il gol annullato   // 📣 (11 dic 2026) dopo la decisione del VAR esulta chi l'ha avuta vinta, col suo boato (annullato: chi il gol lo aveva subito; convalidato: chi ha segnato)
-      if (inRitardo(R)) return;
-      var s0 = R.az.sc;
     passi.push({ sc: sc, dur: T[2], dunque: function () { if (R.zitto && (R.zona || R.brusio)) { R.zitto = false; if (!inRitardo(R)) follaVolume(R.zona ? 0.06 : 0.018); } dunqueSerieA(R, x, t, esito, sqA, pos, seme); } });
     if (t === "ann" || varOk) {
       passi.push({ ms: 900, resta: true });
@@ -10868,7 +10871,8 @@
         R.provaM = "busti " + (i + 1) + "/" + N;
         var celle = r.gio.cal.map(function (c, kk) {
           var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join(""), src = bustoURL(cp, BW);   // 🧾 (il secondo giallo: solo 🟥)
-          return el("div", { class: "st-bf-c" }, [ src ? el("img", { src: src, alt: "" }) : null, el("b", { class: "st-bf-v " + classeVoto(c.fv), text: numFanta(c.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(cp.nome) }) ]);
+          var pup = R.opz.cron && PUPILLI && (PUP_DI[r.id] || {})[idAlbum(cp)];   // ⭐ (12 dic 2026) il suo pupillo
+          return el("div", { class: "st-bf-c" + (pup ? " pu" : "") }, [ src ? el("img", { src: src, alt: "" }) : null, pup ? el("span", { class: "st-bf-pu", text: "⭐", title: "Pupillo di " + r.nome }) : null, el("b", { class: "st-bf-v " + classeVoto(c.fv), text: numFanta(c.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(cp.nome) }) ]);
         });
         var tot = el("b", { class: "st-bf-tot", text: "0" }), g3 = r.prima ? el("div", { class: "st-bf-g3", text: tre(r).map(function (x, q) { return (q + 1) + "ª " + x; }).join(" + ") + " = " + numFanta(puntiFin(r)), style: "visibility:hidden" }) : null;
         var bA = null, bF = null, tasti = null;
@@ -12570,7 +12574,7 @@
     }
     function collega() {
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null }); chiediOra(5);
+        onAperto: function (id) { S.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei() }); chiediOra(5);
           setTimeout(function () { if (!S.vm && S.msg) S.msg.textContent = "Non trovo la partita. Controlla il codice, o l'host non ha ancora aperto la stanza…"; }, 8000); },
         onMsg: function (m) {
           if (!m) return;
@@ -13329,7 +13333,8 @@
       if (!db[r]) return;
       tutti = tutti.concat(pescaRuolo(db[r], need[r], r));
     });
-    return mischia(tutti);
+    var m = mischia(tutti); if (window.__fantaMazzoProva) window.__fantaMazzoProva(m);   // (solo per le prove: i primi calciatori scelti dalla prova)
+    return m;
   }
 
   function assegnaFanta(g, carta, prezzo, uff) {   // (uff: arrivato d'ufficio, senza asta: 📒 l'album lo tiene fuori dalla media del prezzo)
@@ -14084,7 +14089,7 @@
       scambiOn: scambiOn(t.impostazioni),   // 🔄 gli scambi a fine asta (di partenza sì)
       compra: compraDi(t.impostazioni),   // 💰 come si compra: l'asta normale (di partenza), tutta a buste, buste solo per i big
       fase: "lobby", iniziata: false, codice: "…", scadenza: null, _to: null, giriVuoti: 0, giro: 0, nCarta: 0, nEsiti: 0,
-      giocatori: [{ id: IO, nome: (t.giocatori && t.giocatori[0]) || "Host", crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: t.mioOmino ? t.mioOmino() : null }]
+      giocatori: [{ id: IO, nome: (t.giocatori && t.giocatori[0]) || "Host", crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: t.mioOmino ? t.mioOmino() : null, pu: t.guarda ? null : pupilliMiei() }]
     };
     // la partita di prima (t.ripresa): stesse rose, stessi crediti, stesso mazzo (vedi riprendi)
     var R0 = prendiRipresa(t, "fanta"), ripresa = !!R0, attesi = {}, tAttesi = null;
@@ -14126,9 +14131,9 @@
         if (m.t === "join") {
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var gj = perId(st, id);
-          if (gj) { gj.via = false; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); }   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
+          if (gj) { gj.via = false; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); }   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
           else if (!st.iniziata && st.giocatori.length < MAX_FANTA && (!t.puoSedersi || t.puoSedersi(id, m.nome)))   // (chi non è tra chi gioca guarda)
-            st.giocatori.push({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino) });
+            st.giocatori.push({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu) });
           bd();
           if (gj && st.fase === "busta" && st.bustaF && st.bustaF.offerte[id] != null) rete.inviaA(id, { t: "tuaBustaF", a: id, n: st.bustaF.n, q: st.bustaF.offerte[id] });   // ✉️ (rientrato, dopo la foto) la busta che aveva già chiuso
         }
@@ -14191,6 +14196,7 @@
       if (!stagionePronta(st.stagione)) { if (!st._aspettoStag) { st._aspettoStag = 1; caricaStagione(st.stagione, function () { st._aspettoStag = 0; if (!st.morto) comincia(); }); } return; }   // 📅 (prima arriva la stagione)
       usaStagione(st.stagione);
       st.iniziata = true; st.sessione = nuovaSessione(); st.mazzo = costruisciMazzoFanta(st.giocatori.length);
+      var gIo = perId(st, IO); if (gIo && !t.guarda) gIo.pu = pupilliMiei() || gIo.pu || null;   // ⭐ (i miei pupilli di adesso: il profilo può essere arrivato dopo la stanza)
       st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null;   // 🆚 le partite si sorteggiano adesso (le decide chi tiene la partita)
       FX.round(); prossima();
     }
@@ -14456,7 +14462,7 @@
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },
           vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: !!g.via, creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
-          kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined };   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
+          kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined };   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
       }),
       asta: a ? {
         carta: { nome: a.carta.nome, squadra: a.carta.squadra, ruolo: a.carta.ruolo }, nCarta: st.nCarta,
@@ -14506,6 +14512,7 @@
     COPPIE_ORA = vm.coppie || null;   // 🆚 (18 nov 2026, il proprietario: sugli iPhone il PRIMO calciatore non diceva contro chi gioca) di nuovo DOPO la stagione: usaStagione le azzera quando la stagione cambia
 
 
+    segnaPupilli(vm.giocatori);   // ⭐ (i pupilli di tutti, per il finale)
     if (vm.fase === "lobby") { fermaConta(STADIO); STADIO = null; cb._bustaF = null; return lobbyAsta(t, vm, cb); }
     if (vm.fase === "scambi") return mercatoVM(t, vm, cb);   // 🔄 gli scambi a fine asta
     if (vm.fase === "fine") {
@@ -14585,6 +14592,63 @@
       set.push([sk + "." + id, x]);
     });
     return { set: set, nuove: nuove };
+  }
+  // ⭐ I PUPILLI (12 dic 2026, lavoro E dal Cervello; il proprietario: «ora i giocatori diventano dei pupilli… partiamo da un legame affettivo che
+  // già esiste»). Il pupillo di una persona è il calciatore per cui ha speso PIÙ CREDITI IN TUTTO, partita dopo partita; al massimo 3 a testa.
+  // Conta solo chi gioca davvero nella tua rosa (quella DOPO gli scambi: «facciamo contare i giocatori con cui poi giochi proprio la partita, non
+  // quelli che prendi all'asta»; «il pupillo non si scambia mai, al massimo si prende negli scambi»: chi arriva con uno scambio conta, coi crediti
+  // a cui è stato pagato all'asta quella sera); almeno 3 partite («minimo 3 partite lo devi aver avuto»); le volte a 1 credito NON contano (presi
+  // d'ufficio o a 1 «perché sono finiti gli altri»). Solo da vedere: nessun punto, l'asta e la giornata non cambiano.
+  // Dove sta: stat.astafanta.pu.<calciatore> = [volte, crediti, gol] (il calciatore è quello dell'album, uguale in tutte le stagioni: lo stesso
+  // calciatore in stagioni diverse è lo stesso pupillo). Si salva con l'album, sul podio, solo online con almeno 2 persone. La prima volta il conto
+  // parte da quello che l'album sa già (puIn): le stagioni in cui l'hai sempre pagato più di 1 (prezzo più basso > 1) e mai avuto con uno scambio
+  // o d'ufficio; il resto parte da adesso. Online ognuno manda i suoi pupilli entrando (join «pu») e chi tiene la partita li mette nella foto.
+  // PUPILLI = false: spenti (niente segni, niente conti)
+  var PUPILLI = true, PUP_MIN = 3, PUP_MAX = 3;
+  function puVoci(st) {   // calciatore → [volte, crediti, gol]
+    var o = {}, pu = (st && st.pu) || {};
+    if (st && !st.puIn) Object.keys(st).forEach(function (k) {
+      if (k.slice(0, 3) !== "al_" || !st[k] || typeof st[k] !== "object") return;
+      Object.keys(st[k]).forEach(function (id) { var x = st[k][id]; if (!x || !(x[0] > 0) || !(x[2] > 1) || x[4] || x[5]) return; var y = o[id] || (o[id] = [0, 0, 0]); y[0] += x[0]; y[1] += x[1]; y[2] += x[9] || 0; });
+    });
+    Object.keys(pu).forEach(function (id) { var x = pu[id]; if (!x || !(x.length >= 3)) return; var y = o[id] || (o[id] = [0, 0, 0]); y[0] += +x[0] || 0; y[1] += +x[1] || 0; y[2] += +x[2] || 0; });
+    return o;
+  }
+  function pupilliDa(o) {   // i (al massimo 3) pupilli: [id, volte, crediti, gol], dal più pagato
+    return Object.keys(o).filter(function (id) { return o[id][0] >= PUP_MIN; }).sort(function (a, b) { return (o[b][1] - o[a][1]) || (o[b][0] - o[a][0]) || (a < b ? -1 : 1); })
+      .slice(0, PUP_MAX).map(function (id) { return [id, o[id][0], o[id][1], o[id][2]]; });
+  }
+  function pupilliMiei() {   // i pupilli di chi ha il profilo su questo telefono (null senza profilo)
+    try { if (!PUPILLI || !(window.SGNube && SGNube.profilo && SGNube.profilo() && SGNube.statGioco)) return null; return pupilliDa(puVoci(SGNube.statGioco("astafanta") || {})); } catch (e) { return null; }
+  }
+  function puOk(l) {   // (quello che arriva dalla rete: al massimo 3, solo numeri e il codice del calciatore)
+    if (!Array.isArray(l)) return null;
+    var o = l.slice(0, PUP_MAX).filter(function (p) { return Array.isArray(p) && p.length >= 4 && typeof p[0] === "string" && p[0].length < 40; }).map(function (p) { return [p[0], Math.max(0, +p[1] || 0), Math.max(0, +p[2] || 0), Math.max(0, +p[3] || 0)]; });
+    return o.length ? o : null;
+  }
+  function puDati(me, st) {   // sul podio: le volte, i crediti e i gol di ogni calciatore della rosa pagato più di 1
+    var voci = st.puIn ? null : puVoci(st), set = [], fatti = {}, giorni = !me.gio ? [] : me.prima ? [me.prima[0], me.prima[1], me.gio] : [me.gio];
+    (me.kit || []).forEach(function (c, k) {
+      if (c.uff || !(c.prezzo > 1)) return;
+      var id = idAlbum(c); if (fatti[id]) return; fatti[id] = 1;
+      var b = voci ? (voci[id] || [0, 0, 0]) : (((st.pu || {})[id]) || [0, 0, 0]), gol = 0;
+      giorni.forEach(function (G) { var y = G && G.cal && G.cal[k]; if (y) (y.ev || []).forEach(function (q) { if (q.t === "gol") gol++; }); });
+      set.push(["pu." + id, [(+b[0] || 0) + 1, (+b[1] || 0) + c.prezzo, (+b[2] || 0) + gol]]);
+    });
+    if (voci) { Object.keys(voci).forEach(function (id) { if (!fatti[id]) set.push(["pu." + id, voci[id]]); }); set.push(["puIn", 1]); }
+    return set;
+  }
+  window.__astaPup = { idAlbum: function (c) { return idAlbum(c); }, puVoci: puVoci, pupilliDa: pupilliDa, pupilloCarta: pupilloCarta };   // (per le prove)
+  var PUP_DI = {};   // (online) giocatore → { calciatore: [id, volte, crediti, gol] }: dalla foto di chi tiene la partita
+  function segnaPupilli(gioc) { var o = {}; (gioc || []).forEach(function (g) { (g.pu || []).forEach(function (p) { (o[g.id] = o[g.id] || {})[p[0]] = p; }); }); PUP_DI = o; }
+  function pupilloCarta(gioc, carta) {   // la scritta sulla carta all'asta: «⭐ Pupillo di Paky: 5 volte, 80 crediti, 2 gol» o «⚔️ Conteso»
+    if (!PUPILLI || !carta || !carta.nome) return "";
+    var id = idAlbum(carta), chi = [];
+    (gioc || []).forEach(function (g) { (g.pu || []).forEach(function (p) { if (p[0] === id) chi.push({ nome: g.nome, p: p }); }); });
+    if (!chi.length) return "";
+    if (chi.length > 1) return "⚔️ Conteso: pupillo di " + elencoNomi(chi.map(function (x) { return x.nome; }));
+    var p = chi[0].p;
+    return "⭐ Pupillo di " + chi[0].nome + ": " + numIt(p[1]) + " volte, " + numIt(p[2]) + " crediti" + (p[3] ? ", " + numIt(p[3]) + " gol" : "");
   }
   // 📦 il tetto dei pacchetti al giorno (contro chi fa le partite apposta): oltre PK_GIORNO niente pacchetto, «torna domani»
   var PK_GIORNO = 10;
@@ -16352,6 +16416,9 @@
     var chip = [];
     // (29 nov 2026, il proprietario: via «1 volta d'ufficio / con uno scambio / dai pacchetti»: come l'hai presa lo dicono i simbolini nel catalogo; i numeri restano salvati)
     if (x && c.sale) chip.push("⬆ la tua è " + c.metFisso + ", ora è " + c.sale);
+    if (PUPILLI) { var stP = albStat(), voP = puVoci(stP)[c.id], suoi = pupilliDa(puVoci(stP)).some(function (p) { return p[0] === c.id; });   // ⭐ (12 dic 2026) i pupilli: le volte e i crediti (solo le volte pagato più di 1)
+      if (suoi) chip.push("⭐ Il tuo pupillo · " + numIt(voP[0]) + " volte · " + numIt(voP[1]) + " crediti");
+      else if (voP && voP[0]) chip.push("Per lui " + numIt(voP[0]) + (voP[0] === 1 ? " volta" : " volte") + " · " + numIt(voP[1]) + " crediti"); }
     var best = null;
     if (pa && x[15]) { var bb = String(x[15]).split("|"), d = bb[0].split("-"), gol = +bb[2] || 0;
       best = el("div", { class: "ask-best", html: ASK_STELLA + "<div>La partita migliore: <b>" + virgolaA(x[14] / 10) + "</b> di fantavoto<small>" + (bb[1] ? "contro " + escA(bb[1]) : "") + (d.length === 3 ? " · " + (+d[2]) + " " + ALB_MESI[(+d[1] - 1) % 12] : "") + (gol ? " · " + gol + " gol" : "") + "</small></div>" }); }

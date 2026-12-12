@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 589,
+    data: "12 dicembre 2026",
+    titolo: "⭐ Mini Asta: i pupilli",
+    descrizione: [
+      "⭐ Il tuo pupillo è il calciatore per cui hai speso più crediti, partita dopo partita (almeno 3 partite, e solo quelle in cui l'hai pagato più di 1). Ne puoi avere fino a 3.",
+      "🔨 All'asta, quando esce, tutti vedono di chi è il pupillo: «⭐ Pupillo di Paky: 5 volte, 80 crediti, 2 gol». Se è il pupillo di più persone al tavolo: «⚔️ Conteso».",
+      "🏁 Nel finale della giornata c'è una ⭐ sul tuo pupillo, e nell'album la sua scheda dice quante volte l'hai preso e quanto l'hai pagato.",
+      "🔄 Conta chi gioca davvero nella tua rosa: se lo scambi via non conta, se lo prendi con uno scambio sì.",
+      "🔧 Sistemato: chi guarda la giornata (o ha il telefono un attimo indietro) a volte restava fermo a metà partita."
+    ]
+  },
+  {
     v: 588,
     data: "11 dicembre 2026",
     titolo: "🧑 Mini Asta: il finale coi calciatori a mezzo busto",
