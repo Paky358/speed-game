@@ -19,6 +19,11 @@
 //     Paky che passa dal VAR e viene convalidato, un rigore di Giulia che il VAR non dà, un fallo tattico senza cartellino di Paky, un
 //     fallo da ultimo uomo di Giulia col giallo, un giallo a Paky e poi «era già ammonito» che si salva, un rigore di Giulia parato con la
 //     ribattuta parata. Sullo schermo le scritte giuste in ordine, e i punti del gol arrivano solo dopo «✅ GOL CONVALIDATO!».
+//     (12 dic 2026, scritte neutre: prima di ogni azione solo «<Squadra> attacca»; le scritte vecchie dei falli e della ribattuta non ci sono più)
+// es4 Senza telefoni (12 dic 2026, il proprietario: «non devo sapere niente… deve uscire la scritta Roma attacca, punto»), 150 giornate in 4 e 60 in 2:
+//     la scritta prima di OGNI azione è «<Squadra> attacca» (la squadra col pallone), tranne quelle di cosa si vede già in campo (angolo, punizione,
+//     rimessa, calcio d'inizio, rigore dopo il fallo) e la 🔒 porta inviolata; la scritta resta lo stesso tempo per tutte (1,8 s, nella Zona Cesarini
+//     1,08); ogni scritta rimasta finisce in almeno due modi; la maglia tolta subito dopo il gol è attaccata alla sua esultanza.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no;
@@ -56,7 +61,7 @@
     if (!await W.aspetta(function () { return w.SG_FANTA_CALCIATORI && w.SG_FANTA_SQUADRE && w.SG_FANTA_STATISTICHE && w.SG_FANTA_RUOLI; }, 20000)) no("i dati del fanta (con i ruoli) non arrivano");
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), F = {}, ag = "  function costruisciMazzoFanta(n) {";
     if (src.indexOf(ag) < 0) no("non trovo il mazzo del fanta nel file del gioco");
-    src = src.replace(ag, "FUORI.cl = classificaFanta; FUORI.lista = listaMomenti; FUORI.taglio = taglioGiornata; FUORI.veloce = sceltaVeloce; FUORI.scena = scena; FUORI.campo = campoAzioni; FUORI.kit = kitDi; FUORI.kitP = kitPortiere; FUORI.latoDifK = latoDifK; FUORI.SC_FASCIA = SC_FASCIA; FUORI.roseSA = roseSerieA;" + ag);
+    src = src.replace(ag, "FUORI.cl = classificaFanta; FUORI.momento = momentoSerieA; FUORI.lista = listaMomenti; FUORI.taglio = taglioGiornata; FUORI.veloce = sceltaVeloce; FUORI.scena = scena; FUORI.campo = campoAzioni; FUORI.kit = kitDi; FUORI.kitP = kitPortiere; FUORI.latoDifK = latoDifK; FUORI.SC_FASCIA = SC_FASCIA; FUORI.roseSA = roseSerieA;" + ag);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     F.w = w; return F;
   }
@@ -120,6 +125,41 @@
     if (nvVisti < nvDati) ko.push("dei falli senza cartellino sono stati tagliati (" + nvVisti + " su " + nvDati + ")");
     if (ko.length) no(ko.length + " problemi: " + ko.slice(0, 6).join(" · "));
     return out.join(" · ") + " · falli senza cartellino visti tutti (" + nvVisti + ")";
+  } });
+
+  COPIONE.aggiungi("es4", { nome: "Mini Asta, la giornata: prima di ogni azione solo «<Squadra> attacca» (tranne quello che si vede già), stesso tempo per tutte, ogni scritta con più esiti", fai: async function () {
+    var F = await motore(), w = F.w, ko = [], tab = {}, n = 0, neutre = 0, tenute = {}, T0 = {}, magliaU = 0, magliaTot = 0;
+    var TENUTE = /^(🚩 CALCIO D'ANGOLO|🎯 PUNIZIONE DAL LIMITE|🎯 PUNIZIONE DALLA FASCIA|😱 PUNIZIONE A DUE IN AREA!|🙌 RIMESSA LATERALE|🚀 RIMESSA LUNGA IN AREA|⏱ PRONTI, VIA!|🎯 RIGORE!|✋ FALLO DI MANO: RIGORE!|🔒 PORTA INVIOLATA|👕 SI TOGLIE LA MAGLIA\?)$/;
+    w.SG_PROVA_ANN = function (o) {
+      n++; var a = o.ann || [], esito = o.et + (o.dg ? "dg" : "") + (o.nv ? "nv" : "") + (o.t === "occ" ? ":" + o.esito : "");
+      if (o.neutra) {
+        neutre++;
+        if (a[0] != null || a[1] !== o.sqAtt + " attacca") ko.push("scritta neutra sbagliata: " + JSON.stringify(a));
+        if (o.sqAtt !== o.c && o.sqAtt !== o.f) ko.push("«" + o.sqAtt + " attacca» ma gioca " + o.c + "-" + o.f);
+        var z = o.m >= 75 ? "zona" : "prima"; (T0[z] = T0[z] || {})[o.T[0] + "/" + o.T[1]] = 1;
+      } else {
+        if (!TENUTE.test(a[0] || "")) ko.push("scritta d'apertura che dice troppo: «" + a[0] + "» (" + o.et + ")");
+        var tt = tab[a[0]] = tab[a[0]] || {}; tt[esito] = (tt[esito] || 0) + 1; tenute[a[0]] = (tenute[a[0]] || 0) + 1;
+      }
+    };
+    [[4, 150], [2, 60]].forEach(function (cfg) {
+      for (var i = 0; i < cfg[1]; i++) {
+        var g = rose(w, cfg[0]), SA = {}, r = F.cl(g, SA, 1, null), lista = F.lista(SA, r, function (x) { return x.gio; }, false), facce = {}, colP = {};
+        r.forEach(function (y) { facce[y.id] = null; colP[y.id] = "#e0225a"; });
+        F.taglio(lista);
+        var R = { righe: r, fuori: {}, facce: facce, colP: colP, gk: null, opz: {}, az: null, gioVel: 1, gufi: {}, soloScene: function (sc, scF, x) { if (x.e.come === "maglia") { magliaTot++; if (sc.daFesta) magliaU++; } } };
+        lista.forEach(function (x) { if (!x || !x.e || x.sp || x.lampo || x.via) return; try { F.momento(R, x, 0, null); } catch (er) { ko.push("errore " + (er && er.message)); } });
+      }
+    });
+    w.SG_PROVA_ANN = null;
+    Object.keys(T0).forEach(function (z) { var k = Object.keys(T0[z]); if (k.length !== 1) ko.push("la scritta neutra non dura uguale per tutte (" + z + "): " + k.join(", ")); });
+    if (T0.prima && !T0.prima["1800/300"]) ko.push("la scritta neutra prima del 75' non dura 1,8 s: " + Object.keys(T0.prima).join(", "));
+    var out = [];
+    Object.keys(tab).forEach(function (a) { var t = tab[a], tot = 0, ks = Object.keys(t); ks.forEach(function (k) { tot += t[k]; }); out.push(a + " " + tot + " (" + ks.map(function (k) { return k + " " + t[k]; }).join(", ") + ")"); if (tot >= 20 && ks.length < 2) ko.push("«" + a + "» finisce sempre allo stesso modo: " + ks[0]); });
+    if (magliaTot >= 5 && magliaU < magliaTot * 0.5) ko.push("la maglia tolta attaccata al gol solo " + magliaU + " volte su " + magliaTot);
+    if (neutre < n * 0.6) ko.push("le scritte neutre sono poche: " + neutre + " su " + n);
+    if (ko.length) no(ko.length + " problemi: " + ko.slice(0, 6).join(" · "));
+    return n + " azioni, «… attacca» in " + neutre + " (" + Math.round(neutre / n * 100) + "%), tempi " + JSON.stringify(T0) + " · tenute: " + out.join(" · ") + " · maglie tolte attaccate al gol " + magliaU + " su " + magliaTot;
   } });
 
   function dove(pts, t, n) {   // dove sta a quel momento (fra un punto e l'altro, in linea retta)
@@ -209,6 +249,13 @@
       if (fineAt && Date.now() > fineAt) break;
       await W.dorme(60);
     }
+    function primaDi(re2, re, max) {   // l'esito re2, e la scritta d'apertura re poco prima (tra le max di prima)
+      for (var j = 0; j < scritte.length; j++) if (re2.test(scritte[j].t)) { for (var i = j - 1; i >= Math.max(0, j - (max || 3)); i--) if (re.test(scritte[i].t)) return [i, j]; return [-1, j]; }
+      return [-1, -1];
+    }
+    var VECCHIE = /FALLO TATTICO|ULTIMO UOMO|ERA GIÀ AMMONITO|😱 RIBATTUTA!|PALLA FILTRANTE|LANCIO IN PROFONDITÀ|ENTRATA DURA/;
+    scritte.forEach(function (s) { if (VECCHIE.test(s.t)) sbagli.push("c'è ancora una scritta d'apertura vecchia: «" + s.t.slice(0, 50) + "»"); });
+    if (!scritte.some(function (s) { return / attacca$/.test(s.t.trim()); })) sbagli.push("nessuna scritta «… attacca»");
     function dopo(re, re2, max) {   // la scritta re, e poi (tra le prossime max) re2
       for (var i = 0; i < scritte.length; i++) if (re.test(scritte[i].t)) { for (var j = i + 1; j < Math.min(scritte.length, i + 1 + (max || 3)); j++) if (re2.test(scritte[j].t)) return [i, j]; return [i, -1]; }
       return [-1, -1];
@@ -230,16 +277,16 @@
     x = dopo(/RICHIAMA L'ARBITRO/, /NIENTE RIGORE/, 3); if (x[1] < 0) sbagli.push("V2: dopo «📺 IL VAR RICHIAMA» niente «❌ NIENTE RIGORE» (" + (x[0] >= 0 ? (scritte[x[0] + 1] || {}).t : "il VAR non c'è") + ")");
     else if (JSON.stringify(scritte[x[0]].p) !== JSON.stringify(scritte[x[1]].p)) sbagli.push("V2: col rigore negato i punti cambiano");
     // V3 il fallo tattico senza cartellino
-    x = dopo(/FALLO TATTICO/, /SOLO FALLO/, 3); if (x[1] < 0) sbagli.push("V3: dopo «✋ FALLO TATTICO» niente «🤚 SOLO FALLO»");
+    x = primaDi(/SOLO FALLO/, / attacca$/, 3); if (x[1] < 0) sbagli.push("V3: niente «🤚 SOLO FALLO»"); else if (x[0] < 0) sbagli.push("V3: prima di «🤚 SOLO FALLO» non c'è «… attacca»");
     else if (/voto ↑|👏/.test(scritte[x[1]].t)) sbagli.push("V3: senza cartellino c'è «voto ↑» o 👏");
     // V4 l'ultimo uomo col giallo
-    x = dopo(/ULTIMO UOMO/, /SOLO GIALLO/, 3); if (x[1] < 0) sbagli.push("V4: dopo «🏃 FALLO DA ULTIMO UOMO» niente «🟨 SOLO GIALLO»");
+    x = primaDi(/SOLO GIALLO/, / attacca$/, 3); if (x[1] < 0) sbagli.push("V4: niente «🟨 SOLO GIALLO»"); else if (x[0] < 0) sbagli.push("V4: prima di «🟨 SOLO GIALLO» non c'è «… attacca»");
     // V5 il giallo e poi «era già ammonito» che si salva
-    x = dopo(/ERA GIÀ AMMONITO/, /SI SALVA/, 3); if (x[1] < 0) sbagli.push("V5: dopo «😬 … ERA GIÀ AMMONITO» niente «😮‍💨 SI SALVA»");
+    x = primaDi(/SI SALVA/, / attacca$/, 3); if (x[1] < 0) sbagli.push("V5: niente «😮‍💨 SI SALVA»"); else if (x[0] < 0) sbagli.push("V5: prima di «😮‍💨 SI SALVA» non c'è «… attacca»");
     if (scritte.some(function (s) { return /SECONDO GIALLO/.test(s.t); })) sbagli.push("V5: c'è un secondo giallo");
     // V6 il rigore parato e la ribattuta parata, un momento a sé
-    x = dopo(/RIGORE PARATO/, /RIBATTUTA!/, 3); if (x[1] < 0) sbagli.push("V6: dopo «🧤 RIGORE PARATO» non arriva «😱 RIBATTUTA!»");
-    else { var z = dopo(/😱 RIBATTUTA!/, /PARA ANCHE LA RIBATTUTA/, 3); if (z[1] < 0) sbagli.push("V6: la ribattuta non finisce con «🧤 PARA ANCHE LA RIBATTUTA»"); }
+    x = dopo(/RIGORE PARATO/, / attacca$/, 3); if (x[1] < 0) sbagli.push("V6: dopo «🧤 RIGORE PARATO» non arriva «… attacca» (la ribattuta)");
+    else { var z2 = -1; for (var k6 = x[1] + 1; k6 < Math.min(scritte.length, x[1] + 3); k6++) if (/PARA ANCHE LA RIBATTUTA/.test(scritte[k6].t)) z2 = k6; if (z2 < 0) sbagli.push("V6: la ribattuta non finisce con «🧤 PARA ANCHE LA RIBATTUTA»"); }
     if (scritte.some(function (s) { return /PARA IL RIGORE E ANCHE/.test(s.t); })) sbagli.push("V6: c'è ancora la scritta vecchia dentro il rigore");
     // V7 il fuorigioco annullato: bandierina, VAR con le linee, «annullato per fuorigioco», nessun punto
     var i7 = -1; scritte.forEach(function (s, i) { if (/bandierina/.test(s.t)) i7 = i; });

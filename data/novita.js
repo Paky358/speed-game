@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 592,
+    data: "12 dicembre 2026",
+    titolo: "⚽ Mini Asta: prima di ogni azione solo «Roma attacca»",
+    descrizione: [
+      "🤐 Prima di ogni azione la scritta dice solo quale squadra attacca: niente più «entrata dura», «palla filtrante» o «era già ammonito» che facevano intuire come sarebbe finita. Restano angoli, punizioni, rimesse e rigori, che in campo si vedono già.",
+      "⏱️ La scritta resta lo stesso tempo per tutte le azioni, falli compresi.",
+      "👕 Chi segna e poi si toglie la maglia lo fa nella stessa esultanza, senza uno stacco in mezzo.",
+      "🕵️ Il pallone rubato in pressing da chi era già ammonito parte uguale sia quando prende il secondo giallo sia quando se la cava."
+    ]
+  },
+  {
     v: 591,
     data: "12 dicembre 2026",
     titolo: "🏟️ Mini Asta: il campo dietro le rose e lo stadio dietro gli scambi",

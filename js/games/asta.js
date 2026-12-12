@@ -5424,6 +5424,10 @@
     gol: [1800, 300, 4200, 900], ann: [1800, 300, 4200, 1500], occ: [1800, 300, 4200, 1400], aut: [1800, 300, 4200, 900], spz: [1800, 300, 4200, 900], rig: [2000, 300, 4000, 1300],
     amm: [1500, 300, 2900, 800], esp: [1500, 300, 2900, 900], rec: [1500, 300, 2900, 800], inv: [1100, 200, 1700, 700] };   // (l'esito si vede già durante l'esultanza: dopo resta poco)
   var COLORI_PERSONE = ["#ffd43b", "#4dabf7", "#f06595", "#f8f9fa", "#ff922b", "#69db7c", "#9775fa", "#ff6b6b", "#3bc9db", "#d9a066", "#a9e34b", "#fcc2d7"];   // (13 nov 2026 sera: la Mini Asta fino a 12, altri due colori: lime e rosa chiaro)   // il colore di ognuno (in classifica e sul campo). 8 nov 2026: in campo si riconosce SOLO dal colore, quindi 10 colori lontani tra loro (i primi 4 i più diversi, anche per chi confonde rosso e verde): giallo, azzurro, magenta, bianco, arancione, verde, viola, rosso, ciano, sabbia
+  // ✍️ (12 dic 2026, il proprietario: «non devo sapere niente… deve uscire la scritta Roma attacca, punto») SCRITTE_NEUTRE: la scritta prima
+  // dell'azione dice solo chi ha il pallone; restano solo quelle di cosa in campo si vede già (APERTURA_VISTA: angolo, punizione, rimessa, il calcio
+  // d'inizio; e il rigore, che arriva dopo il fallo). MAGLIA_UNITA: 👕 la maglia tolta continua l'esultanza del gol (una cosa sola). false = come prima
+  var SCRITTE_NEUTRE = true, MAGLIA_UNITA = true, APERTURA_VISTA = { angolo: 1, olimpico: 1, portiere: 1, punizione: 1, laterale: 1, fascia: 1, adue: 1, rimessa: 1, rimessalunga: 1, lampo: 1 };
   var DURATA_GIORNATA = 120000;   // (tutti i momenti insieme: se sono di più, saltano prima le occasioni mancate, poi si va un po' più svelti)
   var SQ_FEMM = { Juventus: 1, Lazio: 1, Roma: 1, Fiorentina: 1, Atalanta: 1, Udinese: 1, Inter: 1 };
   function conArt(sq, di) {   // "l'Inter", "la Roma", "il Milan" (di: "dell'Inter", "della Roma", "del Milan")
@@ -5436,7 +5440,8 @@
   }
   function sigla(sq) { return String(sq || "?").slice(0, 3).toUpperCase(); }
   function segnoFanta(x) { return x > 0 ? "+" + numFanta(x) : x < 0 ? "−" + numFanta(-x) : "0"; }
-  function tempiEv(e) { return tempiAz((e.come === "pressing" && /^(amm|esp)$/.test(e.t)) || ((e.come === "gomitata" || e.come === "spintoni") && /^(amm|esp|rec)$/.test(e.t)) ? "occ" : e.t); }   // 🏃 (16 nov 2026: i falli in pressing coi tempi delle azioni: i tempi non dicono come finisce; il recupero pulito è un'entrata)
+  function comeVista(e) { return e.t === "rec" && e.come === "pressing" && !e.dg ? "entrata" : e.come; }   // 🏃 (il furto pulito in pressing si mostra come un'entrata; 12 dic 2026: tranne quando era già ammonito, vedi tempiEv)
+  function tempiEv(e) { return tempiAz((e.come === "pressing" && (/^(amm|esp)$/.test(e.t) || (e.t === "rec" && e.dg))) || ((e.come === "gomitata" || e.come === "spintoni") && /^(amm|esp|rec)$/.test(e.t)) ? "occ" : e.t); }   // 🏃 (16 nov 2026: i falli in pressing coi tempi delle azioni: i tempi non dicono come finisce; il recupero pulito è un'entrata)
   function tempiAz(t) { return TEMPI_AZ[t === "rigP" || t === "rigF" || t === "rigN" ? "rig" : t] || TEMPI_AZ.occ; }
   function totGio(g) { var s = g.base || 0; g.vv.forEach(function (v, k) { s += v + g.bon[k]; }); return s; }   // i voti di adesso + bonus e malus (🏆 3 giornate: più i punti delle giornate prima, g.base)
   function listaGio(R) { return Object.keys(R.gr).map(function (k) { return R.gr[k]; }); }
@@ -5976,6 +5981,7 @@
     // autogol, occasione; i cartellini tra loro): la durata non deve dire come finisce. Cambia solo quanto resta l'esito. I rigori no.
     // ⏱️ (27 nov 2026) serrati annunci e pause, MAI l'azione: corre allo stesso passo di tutta la giornata (prima ×0,9: «veloci, poi lente, poi velocissime»)
     var zona = e.m >= 75, pausa = zona ? 200 : 450;
+    if (MAGLIA_UNITA && (e.t === "gol" || e.t === "rig") && P && P.ev) { var nxM = P.ev[P.ev.indexOf(e) + 1]; if (nxM && nxM.come === "maglia" && nxM.chi === e.chi && nxM.m === e.m) pausa = 0; }   // 👕 (la maglia tolta arriva subito: è la stessa esultanza)
     if (zona) R.minBat = Math.max(R.minBat || 75, e.m);   // (💓 il minuto del battito: un passo del piano, uguale anche per chi recupera)
     if (zona && t !== "rig" && t !== "inv") T = [T[0] * 0.6, T[1] * 0.5, T[2], t === "gol" || t === "ann" || t === "aut" || t === "spz" ? T[3] : T[3] * 0.7];
     var lato = e.s || (x.chi[0] && x.chi[0].c.squadra === P.f ? "f" : "c"), sqA = lato === "c" ? P.c : P.f, sqB = lato === "c" ? P.f : P.c;   // sqA: la squadra del momento
@@ -5988,7 +5994,9 @@
     var et, ann, mg = sqA, sqAtt = sqA, esito = "gol", v = e.v || null, di = "per " + conArt(sqA);
     // 🏃 (16 nov 2026 sera, il proprietario col Cervello: il furto che tira e non segna mai, alla lunga, diceva come finiva) il recupero pulito in
     // pressing si mostra come un'entrata pulita, a metà campo o nella sua metà: la scena «🔥 PRESSING ALTO» davanti alla porta è solo per gol, tiri e falli
-    var comeV = t === "rec" && e.come === "pressing" ? "entrata" : e.come;
+    // 🕵️ (12 dic 2026, il proprietario: «quando viene ammonito parte da più lontano e ci mette più tempo») MA non quando era già ammonito: il «😮‍💨 si salva»
+    // e il secondo giallo hanno lo stesso annuncio, quindi la stessa scena di pressing e gli stessi tempi fino al contatto (prima il «si salva» era un'entrata, più corta)
+    var comeV = comeVista(e);
     if (t === "gol" || t === "ann") { et = { tira: e.chi ? tag(e.chi) : null, passa: e.ass ? tag(e.ass) : null, para: portiere(sqB) }; v = v || "cross"; ann = [ANNUNCI[v] || "⚡ AZIONE PERICOLOSA", di]; }
     else if (t === "occ") { et = { tira: tag(e.chi), passa: e.ass ? tag(e.ass) : null, para: portiere(sqB) }; v = v || "fuori"; esito = e.esito; ann = [ANNUNCI[v] || "⚡ AZIONE PERICOLOSA", di]; }
     else if (t === "rig") {
@@ -6065,6 +6073,16 @@
     if (e.v === "assedio" || e.v === "ultimo") T = [T[0], T[1], T[2] * 1.3, T[3]];
     var op = { verso: versoDi(P, R.gk, sqAtt, e.m), lato: seme % 2 ? 1 : -1, seme: seme, rib: e.rib, ribGol: e.ribGol, come: comeV, noAng: e.noAng, difesa: difesa, lento: true, lancio: !!e.lancio && v === "fuga" };
     if (op.lancio) ann = ["🧤 LANCIO LUNGO DEL PORTIERE", ann[1]];   // (2 dic 2026: la fuga che parte dal rinvio del portiere)   // (⚽ la porta che si attacca: la squadra e il tempo, versoDi)
+    // ✍️ (12 dic 2026, il proprietario: «non devo sapere niente… deve uscire la scritta Roma attacca, punto») per OGNI azione la scritta dice solo
+    // chi ha il pallone (sqAtt: nel fallo di chi difende attacca l'altra squadra: il cartellino è un esito del suo attacco), grande sul colore della
+    // sua maglia. Restano le scritte di cosa si vede già in campo (APERTURA_VISTA) e quelle del rigore (dopo il fallo); la 🔒 porta inviolata è la fine.
+    // Anche il tempo della scritta è lo stesso: i falli la tenevano 1,5 s, le azioni 1,8 (prova es4)
+    var neutra = false;
+    if (SCRITTE_NEUTRE && ann && t !== "inv" && t !== "rig" && e.come !== "maglia" && !((t === "gol" || t === "ann" || t === "occ" || t === "aut" || t === "spz") && APERTURA_VISTA[v])) {
+      ann = [null, sqAtt + " attacca"]; mg = sqAtt; neutra = true;
+      if (t === "amm" || t === "esp" || t === "rec") T = [tempiAz("gol")[0] * (zona ? 0.6 : 1), T[1], T[2], T[3]];
+    }
+    if (window.SG_PROVA_ANN) try { window.SG_PROVA_ANN({ ann: ann, t: t, et: e.t, come: e.come || null, dg: !!e.dg, nv: !!e.nv, v: v, esito: esito, sqAtt: sqAtt, T: T.slice(), neutra: neutra, m: e.m, c: P.c, f: P.f }); } catch (er) {}   // (solo le prove: es4)
     var lD = e.ass && SC_LATO[v] ? latoDifK(e.ass) : null;   // 🏃 (il terzino destro arriva dalla destra di chi attacca, il sinistro dalla sinistra)
     if (lD === "d" || lD === "s") op.lato = (lD === "d" ? 1 : -1) * (op.verso || 1) * SC_LATO[v];
     if ((t === "ann" && e.perche === "fuorigioco") || (t === "gol" && e.varOk === "fuorigioco")) { op.bandiera = true; op.fgOltre = t === "ann"; }   // 🚩 (gol annullato o convalidato: uguali fino alla decisione)
@@ -6100,8 +6118,14 @@
       sc.altri = { A: altriDi(sqAtt), D: altriDi(sqAtt === P.c ? P.f : P.c) };   // 👥 i posti degli altri: chi nessuno ha comprato (solo l'aspetto e il numero)
       return sc;
     }
+    // 👕 (12 dic 2026, il proprietario: «dopo che Malen ha segnato il rigore… ha esultato e poi in un'altra azione si è visto lui che si stava per togliere
+    // la maglia… sembravano due azioni diverse») la maglia tolta subito dopo il SUO gol (stessa partita, stesso minuto, il momento appena visto) parte
+    // da dove è finita l'esultanza, senza la scritta ferma prima: una cosa sola. Uguale in tutti e due gli esiti (giallo o i compagni lo fermano)
+    var primaM = R.momPrima, unita = !!(MAGLIA_UNITA && e.come === "maglia" && primaM && primaM.x.P === P && primaM.x.e.chi === e.chi && (primaM.x.e.t === "gol" || primaM.x.e.t === "rig") && primaM.x.e.m === e.m && primaM.sc && primaM.sc.fest && primaM.sc.fest.pts.length);
+    if (unita) { var uF = primaM.sc.fest.pts[primaM.sc.fest.pts.length - 1]; op.daFesta = [uF[1], uF[2]]; }
     var sc = prepara(scena(t, v, esito, e.fin || null, et, op));
-    x.sc = sc;
+    if (unita) sc.daFesta = true;
+    x.sc = sc; R.momPrima = { x: x, sc: sc };   // (👕 il momento appena visto: la maglia tolta lo continua)
     if (R.soloScene) { R.soloScene(sc, t === "rig" ? prepara(scena("frig", null, null, null, et, { verso: op.verso, lato: op.lato, seme: seme + 9, come: e.come, lento: true })) : null, x); return; }   // (solo le prove: le scene di un momento, senza disegnarle; doppioni in campo, preferiti/asta-doppioni.js)
     barraPartita(R, x); segnaInCampo(R, noti);
     var pos = R.az.lontano(sc), passi = [];   // (le scritte stanno nella metà campo lontana dall'azione)
@@ -6122,8 +6146,11 @@
     else {
     // (🦉 gufoApri: il tasto compare tot ms dopo l'annuncio; gufoEsito: la scritta dopo il VAR. Le ore sono quelle del piano: uguali su tutti i telefoni)
     if (t === "rig" && e.come === "dato") passi.push({ avviso: ["✅ RIGORE CONFERMATO!", "il VAR conferma: si va sul dischetto"], ms: 1200, fermo: scF, fermoP: 0.6 });   // (nello stesso istante del «rigore tolto»)
-    passi.push({ avviso: ann, mg: maglia(mg), sq: (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
+    if (unita) passi.push({ avviso: ["👕 SI TOGLIE LA MAGLIA?"], ms: 0, resta: true, gufoApri: zona ? 150 : 400, fai: function () { R.dopo(1500 * vv, function () { if (vivoRivela(R) && R.msg && /MAGLIA\?/.test(R.msg.textContent)) viaAvviso(R); }); } });   // 👕 (la domanda mentre corre, poi via: niente fermo immagine)
+    else {
+    passi.push({ avviso: ann, mg: maglia(mg), sq: !neutra && (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
     passi.push({ ms: T[1] });
+    }
     if (t === "rig" && e.rip) {   // il portiere si era mosso prima: si tira di nuovo
       passi.push({ sc: prepara(scena("rig", null, "parata", null, et, { verso: op.verso, lato: op.lato, seme: seme + 5, lento: true })), dur: T[2] });   // (⏱️ allo stesso passo: prima ×0,8, più svelto)
       passi.push({ avviso: ["🔁 SI RIPETE!", "il portiere si era mosso prima"], ms: 2400, fermo: sc, gufoApri: 300 });   // (🦉 si può gufare di nuovo)
@@ -7722,7 +7749,7 @@
         muovi(por, 0.56, 0.54, 0.935); posa(por, 0.56, { tuffo: 1, salto: 0.3, braccia: 1 }); posa(por, 0.66, { tuffo: 1 });
         sc.rete = 0.58; scritta(0.58, "AUTOGOL", "#ffe066"); sc.dunque = 0.58; sc.gol = true;
       }
-    } else if (tipo === "amm" || tipo === "esp" || (tipo === "rec" && /^(tattico|proteste|simula|reazione|tempo|gomitata|manoc|spintoni|maglia)$/.test(op.come || ""))) {   // il fallo e il cartellino (giallo o rosso) alzato dall'arbitro; o (rec) la stessa scena senza cartellino
+    } else if (tipo === "amm" || tipo === "esp" || (tipo === "rec" && /^(tattico|proteste|simula|reazione|tempo|gomitata|manoc|spintoni|maglia|pressing)$/.test(op.come || ""))) {   // il fallo e il cartellino (giallo o rosso) alzato dall'arbitro; o (rec) la stessa scena senza cartellino
       var col = tipo === "esp" ? "#e03131" : tipo === "rec" ? null : "#ffd43b", come = op.come || "entrata";
       var carta = function (t0) { return col ? [[t0, {}], [t0 + 0.02, { carta: col }], [t0 + 0.08, { braccia: 1, carta: col }]] : [[t0, {}], [t0 + 0.02, {}], [t0 + 0.08, { braccia: 0.5 }], [t0 + 0.22, {}]]; };   // (senza cartellino: allarga le braccia, si gioca)
       if (come === "tempo") {   // ⏱ (22 nov 2026, n. 28) IL PORTIERE PERDE TEMPO: col pallone in mano non lo rinvia, gli avversari protestano, l'arbitro arriva:
@@ -7779,7 +7806,16 @@
         att("D", null, [[0, 0.46, 0.88], [1, 0.45, 0.86]], [[0, { braccia: 0.4 }], [0.3, {}]]); att("D", null, [[0, 0.56, 0.92], [1, 0.55, 0.9]]);   // (gli altri, delusi)
         por.pts = []; muovi(por, 0, 0.52, 0.94); muovi(por, 0.4, 0.5, 0.93); posa(por, 0, { cade: 0.6 }); posa(por, 0.3, {});   // (il portiere si rialza)
         att("arb", null, [[0, 0.52, 0.72], [0.62, 0.62, 0.86], [1, 0.62, 0.86]], carta(0.64));
-        sc.dunque = 0.72; sc.fischi = [0.6]; sc.guarda = tira; sc.tVicino = 0.25;   // (la telecamera va su di lui, e vicina: uguale nei due esiti)
+        sc.dunque = 0.72; sc.fischi = [0.6]; sc.guarda = tira; sc.tVicino = 0.25;
+        if (op.daFesta) {   // 👕 (12 dic 2026) attaccata al gol: lui resta dove ha esultato (le stesse pose), i compagni e l'arbitro arrivano lì, dalla stessa parte
+          var fxM = op.daFesta[0], fyM = op.daFesta[1], uM = tira.pts[tira.pts.length - 1], spM = (uM[1] - 0.5) * (fxM - 0.5) < 0;
+          var mxM = function (q) { return spM ? 1 - q : q; }, dxM = fxM - mxM(uM[1]), dyM = fyM - uM[2];
+          sc.attori.forEach(function (a) { if (a === tira || (a.sq !== "A" && a.sq !== "arb")) return; a.pts = a.pts.map(function (p) { return [p[0], Math.max(0.03, Math.min(0.97, mxM(p[1]) + dxM)), p[2] + dyM]; }); });
+          tira.pts = [[0, fxM, fyM], [0.5, fxM, fyM], [1, fxM + (fxM > 0.5 ? -0.008 : 0.008), fyM + 0.006]];
+          var iM = 0, sdM = fxM > 0.5 ? 1 : -1;   // (i compagni che esultavano con lui sono già lì accanto, la telecamera già vicina: niente stacco)
+          sc.attori.forEach(function (a) { if (a === tira || a.sq !== "A") return; iM++; a.pts[0] = [0, fxM - sdM * 0.045 * iM, fyM - 0.03 * iM]; });
+          sc.tVicino = -1;
+        }   // (la telecamera va su di lui, e vicina: uguale nei due esiti)
       } else if (come === "simula") {   // si butta in area senza che nessuno lo tocchi: giallo a lui
         tira = att("A", et.fallo, [[0, 0.42, 0.56], [0.45, 0.5, 0.8], [0.6, 0.53, 0.84]], [[0.5, {}], [0.56, { cade: 1, salto: 0.25 }], [0.66, { cade: 1 }], [0.86, {}]]);
         palla([[0, 0.43, 0.565, 0], [0.45, 0.51, 0.805, 0], [0.62, 0.56, 0.86, 0], [1, 0.58, 0.88, 0]]);
@@ -7791,7 +7827,7 @@
         att("arb", null, [[0, 0.4, 0.48], [0.4, 0.36, 0.57]], carta(0.72));
         tira = att("A", et.fallo, [[0, 0.62, 0.66], [0.5, 0.48, 0.58], [0.7, 0.46, 0.57]], [[0.4, {}], [0.45, { braccia: 1 }], [0.55, {}], [0.6, { braccia: 1 }], [0.7, {}]]);
       } else if (come === "pressing") {   // 🏃 (14 nov 2026) il fallo in pressing: nella metà campo degli altri, sul difensore che esce palla al piede
-        paloPressing(); scenaPressing("fallo", col, et.fallo);
+        paloPressing(); scenaPressing(tipo === "rec" ? "pulito" : "fallo", col, et.fallo);   // (12 dic 2026: «pulito» = era già ammonito e gliela ruba senza fallo)
       } else if (come === "reazione") {   // 😠 (14 nov 2026) il fallo di reazione: dopo un contrasto spinge l'avversario, lontano dalla sua area
         att("D", null, [[0, 0.42, 0.6], [0.4, 0.49, 0.645], [0.5, 0.5, 0.65]], [[0.46, {}], [0.5, { cade: 1, salto: 0.2 }], [0.66, { cade: 1 }], [0.86, {}]]);
         palla([[0, 0.43, 0.605, 0], [0.38, 0.495, 0.645, 0], [0.5, 0.56, 0.7, 0], [1, 0.62, 0.74, 0]]);
@@ -7806,8 +7842,9 @@
           tat ? [[0.46, {}], [0.52, { braccia: 1 }], [0.62, {}]] : [[0.43, {}], [0.49, { cade: 0.8 }], [0.74, { cade: 0.8 }], [0.82, {}]]);   // (in scivolata: i piedi avanti, scivola ancora un po' dopo il contatto)
         att("arb", null, [[0, 0.75, hy1 - 0.25], [0.6, 0.62, hy1 + 0.01]], carta(0.6));
       }
-      if (come !== "tempo" && come !== "gomitata" && come !== "spintoni" && come !== "maglia") { sc.dunque = come === "proteste" ? 0.82 : 0.7; sc.fischi = [come === "proteste" ? 0.45 : 0.55]; }   // (niente scritta grande: si vede il cartellino in mano all'arbitro; il fischio al fallo)
-    } else if (tipo === "rec" && op.come === "pressing") {   // (16 nov 2026 sera: non si usa più: il recupero pulito in pressing arriva qui come «entrata»; se arriva lo stesso, l'entrata pulita)
+      if (come !== "tempo" && come !== "gomitata" && come !== "spintoni" && come !== "maglia") { sc.dunque = come === "proteste" ? 0.82 : 0.7; sc.fischi = [come === "proteste" ? 0.45 : 0.55]; }
+      if (come === "pressing" && tipo === "rec") sc.fischi = [];   // (gliela ruba pulita: niente fischio)   // (niente scritta grande: si vede il cartellino in mano all'arbitro; il fischio al fallo)
+    } else if (tipo === "rec" && op.come === "pressing") {   // (non ci arriva: il furto pulito in pressing è un'entrata, e col «già ammonito» va nella scena del pressing qui sopra)
       op.come = "entrata"; return scena(tipo, v, esito, fin, et, op);
     } else if (tipo === "rec") {   // l'entrata dura… pulita: prende solo il pallone, l'avversario salta e resta in piedi, niente cartellino
       // (14 nov 2026) fino al contatto IDENTICA all'entrata col fallo (pallone e arbitro compresi): l'esito si vede solo dopo
@@ -7825,8 +7862,8 @@
     }
     // 🏃 il pressing alto (14 nov 2026): il difensore degli altri esce palla al piede vicino alla sua area, il vostro gli corre addosso e
     // al contatto (0,49) o lo stende (fallo: il fischio e il cartellino) o gli ruba il pallone pulito. Fino al contatto tutto identico
-    function scenaPressing(modo, col, chi) {   // modo: "fallo" (lo stende: fischio e cartellino) o "tiro" (gliela ruba pulito, due passi e tira)
-      var fallo = modo === "fallo";
+    function scenaPressing(modo, col, chi) {   // modo: "fallo" (lo stende: fischio e cartellino), "tiro" (gliela ruba pulito, due passi e tira) o "pulito" (12 dic 2026: gliela ruba pulito, il portiere esce e la blocca)
+      var fallo = modo === "fallo", pulito = modo === "pulito";
       if (varianteScena("pressing", op.seme) === "portiere") {   // 🎬 (22 nov 2026, gruppo 2, n. 17) IL PRESSING SUL PORTIERE, uno su quattro dal seme (per i tiri E per i falli in
         // pressing: «🔥 PRESSING SUL PORTIERE»): il portiere ha il pallone e sta per rinviare, il nostro gli corre addosso. Al contatto (0,49) o lo travolge
         // (fallo: fischio e cartellino) o il rinvio gli sbatte addosso, il pallone resta lì e lui calcia. Fino al contatto tutto identico
@@ -7841,6 +7878,10 @@
           posa(por, 0.5, { cade: 1, salto: 0.2 }); posa(por, 0.66, { cade: 1 }); posa(por, 0.86, {});
           palla([[0.56, 0.54, 0.86, 0], [1, 0.57, 0.83, 0]]);
           sc.dunque = 0.7; sc.fischi = [0.55]; if (op.lento) rallenta(0.6, 0.6 + 0.07 + 0.14);   // (proprio come il tiro: 0.6 + 0.07 + 0.14, anche nell'ultima cifra)
+        } else if (pulito) {   // (il rinvio gli sbatte addosso, ma il portiere si rialza e si tuffa sul pallone: si gioca)
+          muovi(tira, 0.59, 0.53, 0.875); posa(por, 0.55, {}); muovi(por, 0.6, 0.515, 0.885); posa(por, 0.57, { salto: 0.25 }); posa(por, 0.62, { cade: 0.6 }); posa(por, 0.8, {});
+          palla([[0.5, 0.52, 0.875, 0.4], [0.56, 0.535, 0.88, 0], [0.6, 0.52, 0.886, 0], [1, 0.52, 0.886, 0]]);
+          sc.dunque = 0.66; if (op.lento) rallenta(0.6, 0.6 + 0.07 + 0.14);
         } else {   // (il rinvio gli sbatte addosso: il pallone resta lì, lui lo riprende e calcia)
           muovi(tira, 0.59, 0.53, 0.875); posa(por, 0.55, {}); muovi(por, 0.6, 0.5, 0.915);
           palla([[0.5, 0.52, 0.875, 0.4], [0.56, 0.535, 0.88, 0], [0.59, 0.53, 0.877, 0]]);
@@ -7850,7 +7891,7 @@
         return;
       }
       att("D", null, [[0, 0.3, 0.86], [0.5, 0.45, 0.8], [0.66, 0.48, 0.79]], fallo ? [[0.47, {}], [0.5, { cade: 1, salto: 0.2 }], [0.66, { cade: 1 }], [0.86, {}]] : [[0.47, {}], [0.52, { salto: 0.45 }], [0.6, { cade: 0.2 }], [0.7, {}]]);
-      palla(fallo ? [[0, 0.31, 0.855, 0], [0.5, 0.46, 0.795, 0], [0.6, 0.52, 0.78, 0], [1, 0.56, 0.77, 0]] : [[0, 0.31, 0.855, 0], [0.5, 0.46, 0.795, 0], [0.6, 0.5, 0.818, 0], [0.665, 0.514, 0.834, 0]]);
+      palla(fallo ? [[0, 0.31, 0.855, 0], [0.5, 0.46, 0.795, 0], [0.6, 0.52, 0.78, 0], [1, 0.56, 0.77, 0]] : [[0, 0.31, 0.855, 0], [0.5, 0.46, 0.795, 0], [0.6, 0.5, 0.818, 0], [0.665, 0.514, 0.834, 0]].concat(pulito ? [[0.72, 0.519, 0.842, 0]] : []));
       tira = att("A", chi, fallo ? [[0, 0.62, 0.66], [0.44, 0.49, 0.76], [0.5, 0.476, 0.776], [0.6, 0.47, 0.785]] : [[0, 0.62, 0.66], [0.44, 0.49, 0.76], [0.5, 0.476, 0.776], [0.6, 0.498, 0.81], [0.665, 0.51, 0.826]],
         fallo ? [[0.43, {}], [0.49, { cade: 0.8 }], [0.74, { cade: 0.8 }], [0.82, {}]] : [[0.43, {}], [0.49, { cade: 0.8 }], [0.56, {}]]);   // (in scivolata da dietro: col fallo resta giù, pulito si rialza e va verso la porta)
       att("A", null, [[0, 0.72, 0.6], [0.6, 0.66, 0.74]]); att("D", null, [[0, 0.42, 0.8], [0.6, 0.45, 0.85]]);   // (uno che accompagna, uno che copre: in tutte)
@@ -7858,6 +7899,13 @@
       if (fallo) {   // (come il tiro che non c'è: lo stesso passettino del portiere, dallo stesso seme, e lo stesso rallentatore: fino al contrasto tutto uguale)
         sc.dunque = 0.7; sc.fischi = [0.55]; rnd(); rnd(); var ppF = rnd() < 0.5 ? 1 : -1;
         muovi(por, 0.37, 0.5 - ppF * 0.02, 0.935); muovi(por, 0.55, 0.5 + ppF * 0.014, 0.935); if (op.lento) rallenta(0.67, 0.9);
+      }
+      else if (pulito) {   // (gliela ruba pulita come nel tiro, ma prima che calci il portiere esce e la blocca: lo stesso passettino e lo stesso rallentatore)
+        sc.dunque = 0.8; rnd(); rnd(); var ppP = rnd() < 0.5 ? 1 : -1;
+        muovi(por, 0.37, 0.5 - ppP * 0.02, 0.935); muovi(por, 0.55, 0.5 + ppP * 0.014, 0.935); muovi(por, 0.66, 0.51, 0.9); muovi(por, 0.76, 0.52, 0.86); posa(por, 0.72, { salto: 0.3 }); posa(por, 0.76, { cade: 0.7 }); posa(por, 0.92, {});
+        muovi(tira, 0.74, 0.52, 0.845); posa(tira, 0.76, { braccia: 0.5 }); posa(tira, 0.86, {});
+        palla([[0.74, 0.522, 0.85, 0], [0.78, 0.52, 0.858, 0], [1, 0.52, 0.858, 0]]);
+        if (op.lento) rallenta(0.67, 0.9);
       }
       else tg = tiro(0.67, [0.514, 0.834], 0, { dur: 0.09 });   // (gol, parata, fuori, palo, sulla linea: come lo dice l'esito)
     }
@@ -7893,7 +7941,7 @@
         return Math.max(0.06, Math.min(0.945, y));
       };
       var sGL = (sc.verso || 1) > 0 ? 1.035 : -0.035;   // (🚩 15 nov 2026: sempre sullo stesso lato, come nel calcio vero: a sinistra quando la porta è in basso, a destra quando è in alto; l'altro sul lato opposto)
-      var prs = (op.come === "pressing" && /^(amm|esp)$/.test(tipo)) || (op.come === "gomitata" && /^(amm|esp|rec)$/.test(tipo)), durS = prs || (op.come === "spintoni" && /^(amm|esp|rec)$/.test(tipo)) ? 4.2 : ({ rig: 4, frig: 2, amm: 2.9, esp: 2.9, rec: 2.9, inv: 1.7 })[tipo] || 4.2;   // (🏃 il pressing: come le azioni)   // (quanto dura l'azione a velocità normale, in secondi)
+      var prs = (op.come === "pressing" && /^(amm|esp|rec)$/.test(tipo)) || (op.come === "gomitata" && /^(amm|esp|rec)$/.test(tipo)), durS = prs || (op.come === "spintoni" && /^(amm|esp|rec)$/.test(tipo)) ? 4.2 : ({ rig: 4, frig: 2, amm: 2.9, esp: 2.9, rec: 2.9, inv: 1.7 })[tipo] || 4.2;   // (🏃 il pressing: come le azioni)   // (quanto dura l'azione a velocità normale, in secondi)
       var canoni = null;   // (la stessa azione costruita col gol e con la parata, con lo stesso seme: chi decide su queste fa la stessa cosa in ogni esito)
       if ((tipo === "gol" || tipo === "occ" || tipo === "ann" || prs) && !op.canone) { var opC = {}; for (var kc in op) opC[kc] = op[kc]; opC.canone = true; var vC = prs ? "pressing" : v, etC = prs ? { tira: et.fallo } : et; canoni = [scena("gol", vC, "gol", null, etC, opC), scena("occ", vC, "parata", null, etC, opC)]; }   // (🏃 falli e furti in pressing: le stesse azioni)
       if ((tipo === "aut" || tipo === "spz") && !op.canone) { var opA = {}; for (var kA in op) opA[kA] = op[kA]; opA.canone = true; canoni = [scena("aut", v, null, null, et, opA)]; }   // 🙈 (l'autogol e la spazzata: l'arbitro e la telecamera dall'autogol, uguali in tutti e due)

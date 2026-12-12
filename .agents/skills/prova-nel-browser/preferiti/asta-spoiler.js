@@ -6,6 +6,10 @@
 //     sulla linea. Fino a quando il pallone prende strade diverse, TUTTI (giocatori, portiere, difensori: dove sono e cosa fanno)
 //     devono essere identici, e anche il rallentatore e la telecamera: niente difensore che c'è solo quando salva, niente passettino del portiere che dice da che parte va,
 //     niente uscita del portiere solo nei gol. In più: le occasioni da centrocampo esistono (non solo i gol).
+//     (12 dic 2026, il proprietario: «quando viene ammonito parte da più lontano e ci mette più tempo»: sp1 guardava solo i tiri della stessa scena
+//     (gol, parata, palo…), mai un fallo col cartellino contro lo stesso fallo senza, né i tempi. Ora anche i FALLI: per ogni modo di fare fallo,
+//     tutto quello che in campo si vede uguale (la stessa scena: giallo, rosso, senza cartellino, «già ammonito» col rosso o che si salva; il
+//     pressing anche col tiro e col gol) è identico fino al contatto (fischio, cartellino, tiro) e ha gli stessi tempi di annuncio, pausa e azione.)
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no;
@@ -13,7 +17,7 @@
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), fuori = {};
     var aggancio = "function costruisciMazzoFanta(n) {";
     if (src.indexOf(aggancio) < 0) no("non trovo il mazzo del fanta nel file del gioco");
-    src = src.replace(aggancio, "FUORI.scena = scena; FUORI.nomeSotto = nomeSottoPiedi; " + aggancio);
+    src = src.replace(aggancio, "FUORI.scena = scena; FUORI.nomeSotto = nomeSottoPiedi; FUORI.tempi = tempiEv; FUORI.comeVista = comeVista; " + aggancio);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, fuori);
     return fuori;
   }
@@ -58,9 +62,44 @@
         });
       }
     });
+    // 🟨 (12 dic 2026) i FALLI: per ogni modo, i casi che si vedono con la stessa scena (comeVista) identici fino al contatto, e coi tempi uguali
+    var CONTATTO = { entrata: 0.5, pressing: 0.5, maglia: 0.5 }, perFam = {};   // (dove si vede già l'esito: l'entrata pulita o il fallo, il pallone rubato in pressing, la maglia che si toglie o no; come in es2)
+    var COME = ["entrata", "tattico", "proteste", "simula", "reazione", "ultimo", "pressing", "gomitata", "spintoni", "maglia", "tempo", "manoc"], falli = 0;
+    COME.forEach(function (c) {
+      var casi = [{ t: "amm", come: c }, { t: "esp", come: c }, { t: "rec", come: c, nv: 1 }].concat(c === "entrata" || c === "pressing" ? [{ t: "esp", come: c, dg: 1 }, { t: "rec", come: c, dg: 1, nv: 1 }] : []);   // (il «già ammonito» c'è solo come entrata o in pressing)
+      if (c === "ultimo") casi = casi.filter(function (e) { return e.t !== "rec"; });   // (il fallo da ultimo uomo senza cartellino non esiste)
+      for (var seme = 1; seme <= 120; seme++) {
+        var fam = {};
+        casi.forEach(function (e) {
+          var cd = M.comeVista(e), sc = null;   // (la scena che si vede: il furto pulito in pressing è un'entrata, tranne col «già ammonito»)
+          try { sc = M.scena(e.t, null, "gol", null, { fallo: "Chi" }, { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true, come: cd }); } catch (er) { ko.push("fallo " + c + " " + e.t + ": " + (er && er.message)); return; }
+          (fam[cd] = fam[cd] || []).push({ e: e, sc: sc, T: M.tempi(e).slice(0, 3).join("/") });
+        });
+        if (c === "pressing") ["gol", "occ"].forEach(function (tt) { var sc = M.scena(tt, "pressing", tt === "gol" ? "gol" : "parata", null, { tira: "Chi", para: "Para" }, { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true, come: "pressing" }); (fam.pressing = fam.pressing || []).push({ e: { t: tt }, sc: sc, T: M.tempi({ t: tt }).slice(0, 3).join("/") }); });
+        // (chi guarda sa già che è ammonito: il secondo giallo e il «si salva» devono stare nella STESSA scena. Il difetto del 12 dic: col
+        //  pressing il secondo giallo era il pressing e il «si salva» un'entrata)
+        var famDg = Object.keys(fam).filter(function (k) { return fam[k].some(function (z) { return z.e.dg; }); });
+        if (famDg.length > 1 && seme === 1) ko.push("fallo " + c + ": il «già ammonito» in due scene diverse (" + famDg.join(", ") + ")");
+        Object.keys(fam).forEach(function (k) {
+          var l = fam[k], g = l[0];
+          for (var i = 1; i < l.length; i++) {
+            var s = l[i], qui = "fallo " + c + " (" + k + ") seme " + seme + " " + g.e.t + (g.e.dg ? "-dg" : "") + "/" + s.e.t + (s.e.dg ? "-dg" : "") + (s.e.nv ? "-senza" : ""); falli++;
+            if (g.T !== s.T) { ko.push(qui + ": tempi diversi " + g.T + " / " + s.T); continue; }
+            if (s.sc.attori.length !== g.sc.attori.length) { ko.push(qui + ": " + g.sc.attori.length + " in campo contro " + s.sc.attori.length); continue; }
+            var fin = Math.min.apply(null, [g.sc, s.sc].map(function (z) { return Math.min(z.fischi && z.fischi.length ? z.fischi[0] : 1, z.dunque != null ? z.dunque : 1, z.calcio != null ? z.calcio : 1, CONTATTO[k] != null ? CONTATTO[k] : 1); }));
+            for (var t = 0; t < fin - 0.01; t += 0.0025) {
+              for (var q = 0; q < g.sc.attori.length; q++) {
+                var a = g.sc.attori[q], b = s.sc.attori[q];
+                if (a.sq !== b.sq || diversi(dove(a.pts, t, 3), dove(b.pts, t, 3)) || posa(a.pose, t) !== posa(b.pose, t)) { var kf = c + "/" + k + " " + g.e.t + (g.e.dg ? "-dg" : "") + "~" + s.e.t + (s.e.dg ? "-dg" : "") + (s.e.nv ? "-senza" : ""); if (!perFam[kf]) { perFam[kf] = 1; ko.push(qui + ": diverso a " + t.toFixed(3) + " (contatto a " + fin.toFixed(3) + ")"); } else perFam[kf]++; t = 2; break; }
+              }
+            }
+          }
+        });
+      }
+    });
     // le occasioni da centrocampo ci sono (prima solo i gol): se ne contano nella giornata vera? (rare: si guarda solo che la scena regga)
-    if (ko.length) no(ko.length + " differenze prima del tiro: " + ko.slice(0, 5).join(" · "));
+    if (ko.length) no(ko.length + " differenze prima del tiro: " + ko.slice(0, 14).join(" · "));
     if (nomiVisti < 1000) no("il nome di chi ha il pallone non compare quasi mai (" + nomiVisti + ")");
-    return SCENE.length + " azioni × 300 semi × 7 esiti (" + prove * 6 + " confronti): prima che il pallone cambi strada tutti identici, anche il nome di chi ha il pallone";
+    return SCENE.length + " azioni × 300 semi × 7 esiti (" + prove * 6 + " confronti): prima che il pallone cambi strada tutti identici, anche il nome di chi ha il pallone; falli: " + falli + " confronti identici fino al contatto, stessi tempi";
   } });
 })();
