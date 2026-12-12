@@ -786,6 +786,7 @@ button.am-riga:active{ transform:scale(.985); }
 .am-fac-grande svg{ width:100%; height:100%; display:block; }
 .am-fac-grande .am-emo{ font-size:4rem; }
 .am-schede{ grid-template-columns:repeat(3,1fr); }
+.am-schede.q4{ grid-template-columns:repeat(4,1fr); gap:4px; } .am-schede.q4 .am-tab{ font-size:.8rem; padding:9px 1px; line-height:1.15; }   /* 🏅 (12 dic 2026) con la scheda dell'albo d'oro della Mini Asta */
 .am-tab{ position:relative; font-size:.88rem; padding:10px 2px; }
 .am-conta{ position:absolute; top:3px; right:6px; min-width:18px; height:18px; border-radius:9px; padding:0 5px; background:#ff4d5e; color:#fff; font-size:.72rem; line-height:18px; font-weight:900; }
 .am-cerca-box{ margin-bottom:12px; }

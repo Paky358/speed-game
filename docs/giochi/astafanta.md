@@ -10,6 +10,7 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 - **docs/giochi/astafanta-facce.md**: le facce e i tagli dei calciatori.
 - **docs/giochi/astafanta-trofei.md**: i trofei della Mini Asta.
 - **docs/giochi/astafanta-album.md**: l'album delle figurine, lo scaffale, il catalogo, la scheda «con te», il libro a pagine (spento) e i pacchetti.
+- **docs/giochi/astafanta-classifica.md**: 🏅 l'albo d'oro dei record (il punteggio più alto di una giornata coi 5 calciatori; settimana e di sempre, tutti e amici; in Classifica e amici → «🏅 Mini Asta»).
 - L'Asta coi temi (stesso motore, js/games/asta.js): docs/giochi/asta.md.
 
 ## Le regole generali

@@ -17,6 +17,7 @@
   // ---- Amici e classifica trofei ----
   // Gli amici si aggiungono scrivendo il loro nome del profilo. La classifica
   // mette in fila te e i tuoi amici, da chi ha più trofei a chi ne ha meno.
+  var ALBO_ASTA = true;   // 🏅 (12 dic 2026) la scheda «🏅 Mini Asta» (l'albo d'oro dei record, js/games/asta.js); false = sparisce
   var cacheAmici = null;   // ultime schede lette: la lista compare subito, poi si aggiorna
   function totTrofeiTutti() { return cuore.TROFEI.length + giochi.filter(function (g) { return cuore.trofeiDi(g.id).length; }).length; }
   function ordinaClassifica(l) {
@@ -90,7 +91,9 @@
     var io = laMiaScheda(prof), tot = totTrofeiTutti();
     var schede = el("div", { class: "am-schede" });
     var tabRich = null;
-    [["generale", "🌍 Generale"], ["amici", "👥 Amici"], ["richieste", "📨 Richieste"]].forEach(function (x) {
+    var gAlbo = ALBO_ASTA ? giochi.filter(function (g) { return g.id === "astafanta"; })[0] : null;   // 🏅 (12 dic 2026) l'albo d'oro della Mini Asta
+    if (gAlbo) schede.classList.add("q4");
+    [["generale", "🌍 Generale"], ["amici", "👥 Amici"], ["richieste", "📨 Richieste"]].concat(gAlbo ? [["albo", "🏅 Mini Asta"]] : []).forEach(function (x) {
       var b = el("button", { class: "am-tab" + (x[0] === scheda ? " attiva" : ""), onclick: function () { if (x[0] !== scheda) schermataAmici(x[0]); } }, [ el("span", { text: x[1] }) ]);
       if (x[0] === "richieste") tabRich = b;
       schede.appendChild(b);
@@ -146,7 +149,14 @@
       });
     }
 
-    if (scheda === "generale") {
+    if (scheda === "albo" && gAlbo) {
+      // 🏅 l'albo d'oro della Mini Asta: la pagina la disegna il gioco (arriva al primo tocco, coi calciatori e i mezzi busti)
+      carica("Carico l'albo d'oro…");
+      var vaiAlbo = function () { if (!ancoraQui()) { schermataAmici("albo"); return; } svuota(corpo); if (gAlbo.albo) gAlbo.albo(corpo, {}); else corpo.appendChild(el("p", { class: "link-avviso", text: "Qualcosa è andato storto, riprova." })); };
+      setTimeout(function () {   // (dopo che la schermata è sullo schermo: l'attesa del gioco guarda quella)
+        if (ancoraQui() && !(cuore.aspettaGioco && cuore.aspettaGioco(gAlbo, vaiAlbo, { indietro: function () { schermataAmici("albo"); } }))) vaiAlbo();
+      }, 0);
+    } else if (scheda === "generale") {
       carica("Carico la classifica…");
       Promise.all([SGNube.classificaGenerale(100), aggiornaRichieste()]).then(function (rr) {
         if (!ancoraQui()) return;

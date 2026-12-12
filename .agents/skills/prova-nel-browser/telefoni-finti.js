@@ -281,7 +281,29 @@ window.preparaFinestra = function (w, nome, opz) {
       const me = uidMio(), l = BR.amicizie || [], r = x => Object.assign({ id: x.da + "_" + x.a, stato: "attesa", aNome: x.nome }, x);
       return Promise.resolve(copia({ arrivate: l.filter(x => x.a === me).map(r), inviate: l.filter(x => x.da === me).map(r) }));
     };
-    v.schede = uids => { BR.schede = (BR.schede || 0) + 1; return w.__offline || w.__reteGiu ? errore("offline") : Promise.resolve((uids || []).map(u => ({ uid: u, nome: String(u).slice(6), omino: null }))); };
+    v.schede = uids => { BR.schede = (BR.schede || 0) + 1; return w.__offline || w.__reteGiu ? errore("offline") : Promise.resolve((uids || []).map(u => Object.assign({ uid: u, nome: String(u).slice(6), omino: null }, JSON.parse(JSON.stringify((BR.pubblici || {})[u] || {}))))); };
+    // 🏅 (12 dic 2026) le schede pubbliche finte per gli albi d'oro: BR.pubblici[uid] (scriviScheda unisce i campi: { __piu } aggiunge,
+    // { __ora } = l'ora «del server», cioè quella vera del computer, BR.oraServerOff = uno scarto apposta); classificaCampo come Firestore
+    // (BR.letture = quante schede lette); oraServer = l'ora vera, NON quella del telefono (w.__orologio)
+    const oraVera = () => Date.now() + (BR.oraServerOff || 0);
+    v.scriviScheda = campi => {
+      if (w.__offline || w.__reteGiu || !mem.fp) return errore("offline");
+      const u = uidMio(); BR.pubblici = BR.pubblici || {}; const d = BR.pubblici[u] = BR.pubblici[u] || { uid: u, nome: mem.fp.nome };
+      const conv = x => x && typeof x === "object" && !Array.isArray(x) ? (x.__ora ? oraVera() : Object.fromEntries(Object.entries(x).map(([k, y]) => [k, conv(y)]))) : x;
+      Object.keys(campi || {}).forEach(k => { const x = campi[k]; if (x && x.__piu != null) d[k] = (d[k] || 0) + x.__piu; else d[k] = conv(JSON.parse(JSON.stringify(x))); });
+      BR.log.push("SCHEDA di " + nome + ": " + Object.keys(campi || {}).join(","));
+      return Promise.resolve();
+    };
+    v.classificaCampo = (campo, n, opz) => {   // (come js/nube.js: min / max / sopra sullo stesso campo, valido, le pagine dopo)
+      if (w.__offline || w.__reteGiu) return errore("offline");
+      opz = opz || {}; const ok = opz.valido || (() => true), pag = opz.pagine || 4;
+      const tutti = Object.values(BR.pubblici || {}).filter(x => typeof x[campo] === "number" && (opz.min == null || x[campo] >= opz.min) && (opz.max == null || x[campo] <= opz.max) && (opz.sopra == null || x[campo] > opz.sopra)).sort((a, b) => b[campo] - a[campo]);
+      const letti = tutti.slice(0, n * pag), buoni = []; let lette = 0;
+      for (let i = 0; i < letti.length && buoni.length < n; i++) { lette = i + 1; const x = JSON.parse(JSON.stringify(letti[i])); if (ok(x)) buoni.push(x); }
+      BR.letture = (BR.letture || 0) + Math.max(1, Math.ceil(lette / n) * n);
+      return Promise.resolve(buoni);
+    };
+    v.oraServer = () => Promise.resolve(oraVera()); v.oraNota = () => oraVera();
   });
   w.__err = [];
   w.addEventListener("error", e => w.__err.push((e.message || "errore") + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno));

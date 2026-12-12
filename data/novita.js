@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 597,
+    data: "12 dicembre 2026",
+    titolo: "🏅 Mini Asta: l'albo d'oro dei record",
+    descrizione: [
+      "🏅 In Classifica c'è l'albo d'oro della Mini Asta: il punteggio più alto fatto in una giornata, coi 5 calciatori che l'hanno fatto. Di tutti o solo dei tuoi amici, della settimana o di sempre.",
+      "👆 Tocca una riga e vedi la formazione del record sul palco, coi voti.",
+      "⚖️ A pari punti è più su chi ci è arrivato con la rosa che costava meno. La settimana riparte ogni lunedì a mezzanotte.",
+      "🔥 Vale solo online con gli amici (almeno in 2): sul podio, se hai fatto il tuo record, compare «Nuovo record!». Si parte tutti da zero oggi."
+    ]
+  },
+  {
     v: 596,
     data: "12 dicembre 2026",
     titolo: "🏆 Mini Asta: i nomi del campione sempre leggibili",

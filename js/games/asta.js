@@ -242,6 +242,237 @@
     return { incr: Object.keys(inc).map(function (k) { return [k, inc[k]]; }), rec: Object.keys(rec).map(function (k) { return [k, rec[k]]; }), set: Object.keys(set).map(function (k) { return [k, set[k]]; }) };
   }
   function dataOggi() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  // =========================================================
+  //  🏅 L'ALBO D'ORO DELLA MINI ASTA (12 dic 2026, deciso dal proprietario: «un albo d'oro lo voglio assolutamente», «è una cosa che mi
+  //  hanno chiesto in tanti»; → docs/giochi/astafanta-classifica.md). Si classifica il punteggio più alto fatto in UNA giornata, coi 5
+  //  calciatori che l'hanno fatto; settimana (dal lunedì a mezzanotte, ora di Roma, presa dal sito e non dal telefono) e di sempre; tutti e
+  //  amici. A pari punti più su la rosa MENO cara (chi bara si fa una rosa da 100 e così non ci guadagna), poi chi l'ha fatto prima.
+  //  Si salva sul podio SOLO online con almeno 2 persone (come coppe e figurine), nella scheda pubblica di ognuno (SGNube.scriviScheda):
+  //    aRs / aRw = il record di sempre / della settimana: { p punti, q quotazione, n in quanti, t ora, w settimana, k: 5 testi, ts ora del server }
+  //    aS / aW   = i numeri d'ordine (più alto = più su) a pari punti MENO cara davanti: punti×2×1000 + (999 − quotazione); aW ha davanti
+  //                la settimana (×1.000.000). aSc / aWc = gli stessi con la PIÙ cara davanti (punti×2×1000 + quotazione): ALBO_SPAREGGIO sceglie
+  //                quale si legge, così girare lo spareggio è una riga sola e i record di tutti restano come sono
+  //    la quotazione salvata è quella di quando è stato fatto (q, col listone del giorno in lv): un record resta fermo al suo posto anche
+  //    quando il listone si aggiorna
+  //    aV        = le vittorie (online, in 2 o più), da quando c'è l'albo
+  //  Nel profilo (stat.astafanta.recS / recW, in testo) la copia per sapere sul podio se è un record, senza leggere niente.
+  //  ALBO = false spegne tutto (podio, pagina in Classifica).
+  // =========================================================
+  var ALBO = true, ALBO_N = 30, ALBO_SOPRA = 100, ALBO_MAX = 80, ALBO_FV = 25, ALBO_QMAX = 300;
+  var ALBO_SPAREGGIO = "meno";   // ⚖️ a pari punti più su la rosa "meno" cara (deciso il 12 dic 2026) o "piu" cara: si gira solo questa riga
+  try { if (ALBO && window.SGNube && SGNube.oraServer) SGNube.oraServer(); } catch (e) {}   // (l'ora vera si chiede una volta, appena arriva il gioco)
+  // la settimana (numero): da lunedì 00:00 a domenica 24:00, ora italiana; la data italiana di quel momento, contata in giorni
+  function settimanaDi(ms) {
+    var p = {};
+    try { new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; }); } catch (e) { var d = new Date(ms + 3600000); p = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }; }
+    var g = Math.round(Date.UTC(p.year, p.month - 1, p.day) / 864e5);   // (giorni dal 1° gennaio 1970, un giovedì: il primo lunedì è il giorno 4)
+    return Math.floor((g - 4) / 7);
+  }
+  function lunediDi(w) { var d = new Date((w * 7 + 4) * 864e5); return d.getUTCDate() + " " + ALB_MESI[d.getUTCMonth()]; }
+  function oraAlbo() { var o = window.SGNube && SGNube.oraNota ? SGNube.oraNota() : null; return o != null ? o : Date.now(); }
+  function chiaveAlbo(r, verso) { var q = Math.min(999, Math.max(0, Math.round(r.q))); return Math.round(r.p * 2) * 1000 + ((verso || ALBO_SPAREGGIO) === "piu" ? q : 999 - q); }
+  function meglioAlbo(a, b) { return !b || a.p > b.p || (a.p === b.p && (ALBO_SPAREGGIO === "piu" ? a.q > b.q : a.q < b.q)); }   // (a pari tutto resta il primo)
+  function campoAlbo(sett) { return (sett ? "aW" : "aS") + (ALBO_SPAREGGIO === "piu" ? "c" : ""); }
+  // i limiti della lettura (sullo stesso campo): solo la settimana in corso / solo fino al punteggio massimo credibile
+  function limitiAlbo(sett, w) { var top = Math.round(ALBO_MAX * 2) * 1000 + 999; return sett ? { min: w * 1e6, max: w * 1e6 + top } : { min: 0, max: top }; }
+  // il record di questa giornata: punti, i 5 calciatori («nome|squadra|ruolo|fantavoto|icone»), la quotazione, in quanti
+  function recordGiornata(me, n) {
+    var G = me && me.gio; if (!G || !G.cal || me.prima || !(me.kit || []).length) return null;
+    var q = 0, k = me.kit.map(function (c, j) {
+      var x = G.cal[j] || { fv: 0, ev: [] }; q += valoreCalc(c);
+      return [c.nome, c.squadra, c.ruolo, x.fv, (x.ev || []).map(function (e) { return e.t + (e.t === "esp" && e.d === -0.5 ? ":g" : ""); }).join(",")].join("|");
+    });
+    var t = oraAlbo();
+    return { p: G.punti, q: q, n: n, t: t, w: settimanaDi(t), k: k, lv: String(((window.SG_FANTA_QUOTAZIONI || {}).aggiornate) || "") };
+  }
+  function letto(s) { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  // sul podio (da salvaTrofeiFanta, solo online in 2 o più): i campi da scrivere e l'avviso; null = niente di nuovo
+  function alboPodio(me, righe, st) {
+    if (!ALBO || STAG_ATT) return null;   // (solo la Serie A di oggi: i calciatori delle stagioni passate non sono nel listone)
+    var r = recordGiornata(me, righe.length), vinta = me.pos === 1; if (!r && !vinta) return null;
+    var S = letto(st.recS), Wk = letto(st.recW), nS = r && meglioAlbo(r, S), nW = r && (!Wk || Wk.w !== r.w || meglioAlbo(r, Wk));
+    if (!nS && !nW && !vinta) return null;
+    var campi = {}, set = [];
+    if (vinta) campi.aV = { __piu: 1 };
+    if (nS) { campi.aRs = Object.assign({ ts: { __ora: 1 } }, r); campi.aS = chiaveAlbo(r, "meno"); campi.aSc = chiaveAlbo(r, "piu"); set.push(["recS", JSON.stringify(r)]); }
+    if (nW) { campi.aRw = Object.assign({ ts: { __ora: 1 } }, r); campi.aW = r.w * 1e6 + chiaveAlbo(r, "meno"); campi.aWc = r.w * 1e6 + chiaveAlbo(r, "piu"); set.push(["recW", JSON.stringify(r)]); }
+    return { campi: campi, set: set, r: r, nS: nS, nW: nW, primo: !S && !Wk };
+  }
+  function scriviAlbo(a) {
+    if (!a || !(window.SGNube && SGNube.scriviScheda)) return;
+    var P = SGNube.scriviScheda(a.campi);
+    if (!a.nS && !a.nW) { if (P && P.catch) P.catch(function () {}); return; }
+    // «🔥 Nuovo record!» (e il posto, se si sa in fretta: si leggono solo quelli che stanno sopra, al massimo 30)
+    var r = a.r, fatto = false, testo = a.nS ? (a.primo ? "Il tuo primo record nell'albo d'oro" : "Il tuo migliore di sempre") : "Il tuo migliore della settimana";
+    function avviso(posto) {
+      if (fatto) return; fatto = true; var C = window.SGCuore; if (!C || !C.codaTrofei) return;
+      C.codaTrofei.push({ tipo: "xp", cls: "tl-oro", icona: "🔥", su: "Mini Asta · Albo d'oro", nome: "Nuovo record! " + numFanta(r.p) + " punti", sotto: testo + (posto ? " · " + posto : "") });
+      if (C.prossimoAvviso) C.prossimoAvviso();
+    }
+    var campo = campoAlbo(a.nW), mio = a.nW ? r.w * 1e6 + chiaveAlbo(r) : chiaveAlbo(r), lim = limitiAlbo(a.nW, r.w);
+    setTimeout(function () { avviso(null); }, 2500);
+    Promise.resolve(P).then(function () { return SGNube.classificaCampo ? SGNube.classificaCampo(campo, ALBO_N, { sopra: mio, max: lim.max, min: lim.min, pagine: 1, valido: function (x) { return !!recordValido(a.nW ? x.aRw : x.aRs, a.nW ? r.w : null); } }) : null; }).then(function (l) {
+      if (!l) return avviso(null);
+      var sopra = l.length;
+      avviso(sopra < ALBO_N ? (sopra + 1) + "° " + (a.nW ? "della settimana" : "di sempre") : null);
+    }).catch(function () { avviso(null); });
+  }
+  // 🛡️ contro i record finti: chi legge ricontrolla ogni riga (5 calciatori veri del listone, in qualunque gruppo anche U, coi ruoli del gioco
+  // 1 P, 1 D, 2 C, 1 A; la quotazione di allora credibile, da 5 a 300; i punti = la somma dei 5 fantavoti, ognuno al massimo 25, il totale al
+  // massimo 80, in quanti da 2 a 12); chi non passa non compare. Un record buono quando è stato fatto resta buono e fermo al suo posto.
+  var ALBO_NOMI = null;
+  function nomiListone() {
+    var L = window.SG_FANTA_CALCIATORI || {}, m = {};
+    if (ALBO_NOMI && ALBO_NOMI.L === L) return ALBO_NOMI.m;
+    Object.keys(L).forEach(function (r) { Object.keys(L[r] || {}).forEach(function (t) { (L[r][t] || []).forEach(function (s) { m[s] = r; }); }); });
+    ALBO_NOMI = { L: L, m: m }; return m;
+  }
+  function recordValido(x, sett) {
+    if (!x || typeof x !== "object" || !Array.isArray(x.k) || x.k.length !== 5) return null;
+    var M = nomiListone(), ruoli = [], som = 0, q = 0, kit = [];
+    for (var i = 0; i < 5; i++) {
+      var a = String(x.k[i] || "").split("|"), fv = +a[3]; if (a.length < 4 || !isFinite(fv) || fv > ALBO_FV || fv < -10) return null;
+      var chi = a[0] + " (" + a[1] + ")"; if (!M[chi] || "PDCA".indexOf(a[2]) < 0) return null;   // (il ruolo è quello di allora)
+      ruoli.push(a[2]); som += fv; var c = { nome: a[0], squadra: a[1], ruolo: a[2] };
+      kit.push({ c: c, fv: fv, ev: String(a[4] || "").split(",").filter(Boolean) });
+    }
+    if (ruoli.slice().sort().join("") !== "ACCDP") return null;
+    var p = +x.p, n = +x.n, ts = x.ts && typeof x.ts.toMillis === "function" ? x.ts.toMillis() : +x.ts; q = +x.q;
+    if (!(q >= 5 && q <= ALBO_QMAX) || ts > oraAlbo() + 864e5) return null;   // (un'ora del server nel futuro: manomesso)
+    if (!isFinite(p) || p > ALBO_MAX || Math.abs(p - som) > 0.01 || !(n >= 2 && n <= 12)) return null;
+    if (sett != null && (!(ts > 0) || settimanaDi(ts) !== sett || +x.w !== sett)) return null;   // (la settimana la dice l'ora del server)
+    return { p: p, q: q, n: n, t: +x.t || ts || 0, w: +x.w, kit: kit };
+  }
+  // ---- la pagina (in Classifica e amici → «🏅 Mini Asta»; js/cuore/classifica.js chiama giocoFanta.albo) ----
+  var ALBO_VISTA = { chi: "tutti", quando: "sett" };
+  function albo(corpo, opz) {
+    var C = window.SGCuore, el = C.el, N = window.SGNube; opz = opz || {};
+    alboStile(); try { usaStagione(null); } catch (e) {}   // (i record sono della Serie A di oggi)
+    var prof = N && N.profilo ? N.profilo() : null, io = prof ? prof.uid : null;
+    corpo.classList.add("alb-albo");
+    var scelte = el("div", { class: "alb-scelte" }), lista = el("div", { class: "alb-lista" });
+    function bottoni(k, voci) {
+      var g = el("div", { class: "alb-sw", role: "group" });
+      voci.forEach(function (v) { g.appendChild(el("button", { class: ALBO_VISTA[k] === v[0] ? "on" : "", text: v[1], "aria-pressed": ALBO_VISTA[k] === v[0] ? "true" : "false", onclick: function () { if (ALBO_VISTA[k] === v[0]) return; ALBO_VISTA[k] = v[0]; [].forEach.call(g.children, function (b, i) { b.className = voci[i][0] === v[0] ? "on" : ""; b.setAttribute("aria-pressed", voci[i][0] === v[0] ? "true" : "false"); }); carica(); } })); });
+      return g;
+    }
+    scelte.appendChild(bottoni("chi", [["tutti", "🌍 Tutti"], ["amici", "👥 Amici"]]));
+    scelte.appendChild(bottoni("quando", [["sett", "📅 Settimana"], ["sempre", "♾️ Di sempre"]]));
+    corpo.appendChild(scelte); corpo.appendChild(lista);
+    var nota = el("p", { class: "modulo-nota alb-nota" }); corpo.appendChild(nota);
+    var giro = 0;
+    function carica() {
+      var mio = ++giro, sett = ALBO_VISTA.quando === "sett";
+      lista.classList.add("carica");
+      datiPronti().then(function () { return N && N.oraServer ? N.oraServer() : null; }).then(function (ora) {
+        var w = settimanaDi(ora || oraAlbo());
+        nota.textContent = (sett ? "La settimana è cominciata lunedì " + lunediDi(w) + " e finisce domenica a mezzanotte. " : "") + "Il punteggio più alto fatto in una giornata, online con gli amici. A pari punti è più su la rosa che costava meno. Tocca una riga per vedere la formazione.";
+        return leggi(sett, w).then(function (l) { if (mio === giro && corpo.isConnected) disegna(l, sett, w); });
+      }).catch(function (e) { if (mio !== giro) return; svuotaNodo(lista); lista.classList.remove("carica"); lista.appendChild(el("p", { class: "link-avviso", text: e && e.message === "offline" ? "Nessuna connessione: riprova." : "Qualcosa è andato storto, riprova." })); });
+    }
+    function riga(x, sett, w) { var r = recordValido(sett ? x.aRw : x.aRs, sett ? w : null); return r ? { x: x, r: r } : null; }
+    function ordina(l) { return l.sort(function (a, b) { return (b.r.p - a.r.p) || (ALBO_SPAREGGIO === "piu" ? b.r.q - a.r.q : a.r.q - b.r.q) || (a.r.t - b.r.t); }); }
+    function leggi(sett, w) {
+      if (!N) return Promise.reject(new Error("offline"));
+      if (ALBO_VISTA.chi === "amici") {
+        var uids = (N.amici ? N.amici() : []).concat(io ? [io] : []);
+        return N.schede(uids).then(function (l) { return { righe: ordina(l.map(function (x) { return riga(x, sett, w); }).filter(Boolean)), tutti: false }; });
+      }
+      var campo = campoAlbo(sett), lim = limitiAlbo(sett, w), buono = function (x) { return !!riga(x, sett, w); };
+      var nT = window.__alboN || ALBO_N;   // (__alboN: solo le prove, per finire fuori dai primi)
+      return N.classificaCampo(campo, nT, { min: lim.min, max: lim.max, valido: buono }).then(function (l) {
+        var righe = ordina(l.map(function (x) { return riga(x, sett, w); }).filter(Boolean)), dentro = righe.some(function (y) { return y.x.uid === io; });
+        if (dentro || !io) return { righe: righe, tutti: true };
+        // io fuori dai primi: il mio record (dalla copia nel profilo) e quanti ho sopra (al massimo 100 letture)
+        var st = N.statGioco ? N.statGioco("astafanta") || {} : {}, m = letto(sett ? st.recW : st.recS);
+        if (!m || (sett && m.w !== w)) return { righe: righe, tutti: true, io: null };
+        var me = { x: { uid: io, nome: prof.nome, omino: prof.omino, emoji: prof.emoji, gettone: prof.gettone, senzaV: true }, r: recordValido(m, null) };
+        if (!me.r) return { righe: righe, tutti: true };
+        var k = sett ? m.w * 1e6 + chiaveAlbo(m) : chiaveAlbo(m);
+        return N.classificaCampo(campo, ALBO_SOPRA, { sopra: k, min: lim.min, max: lim.max, pagine: 1, valido: buono }).then(function (s) {
+          var n = s.length;   // (solo i record veri: i finti non tolgono posti)
+          return { righe: righe, tutti: true, io: me, ioPos: n < ALBO_SOPRA ? n + 1 : null };
+        }).catch(function () { return { righe: righe, tutti: true, io: me, ioPos: null }; });
+      });
+    }
+    function faccina(x) { return el("span", { class: "am-fac", html: x.omino && window.SGOmino ? SGOmino.svg(x.omino, { busto: true }) : "<span class='am-emo'>" + (x.emoji || "🙂") + "</span>" }); }
+    function rigaNodo(y, pos, sett) {
+      var x = y.x, r = y.r, mia = x.uid === io, med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
+      return el("button", { class: "am-riga alb-riga" + (mia ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : ""), "aria-label": (pos ? pos + "° " : "") + x.nome + ", " + numFanta(r.p) + " punti in " + r.n, onclick: function () { vediRecord(r, x, { sett: sett }); } }, [
+        el("span", { class: "am-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: med }),
+        faccina(x),
+        el("div", { class: "am-info" }, [
+          el("div", { class: "am-nome", text: x.nome + (mia ? " (tu)" : "") }),
+          el("div", { class: "am-dett", text: (x.senzaV ? "" : x.aV ? "🏆 " + cifreA(x.aV) + (x.aV === 1 ? " vittoria" : " vittorie") : "🏆 nessuna vittoria") + (x.senzaV ? "" : " · ") + dataBreve(r.t) })
+        ]),
+        el("div", { class: "am-num alb-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])
+      ]);
+    }
+    function disegna(o, sett, w) {
+      svuotaNodo(lista); lista.classList.remove("carica");
+      if (!o.righe.length && !o.io) {
+        lista.appendChild(el("p", { class: "modulo-nota alb-vuoto", text: (o.tutti ? "Ancora nessun record" : "Nessun record tra te e i tuoi amici") + (sett ? " questa settimana" : "") + ". Gioca la Mini Asta online con gli amici: il punteggio più alto della tua giornata entra qui." }));
+        return;
+      }
+      var pos = 0, prec = null;
+      o.righe.forEach(function (y, i) { if (!prec || y.r.p !== prec.r.p || y.r.q !== prec.r.q) pos = i + 1; prec = y; lista.appendChild(rigaNodo(y, pos, sett)); });
+      if (o.io) { lista.appendChild(el("div", { class: "am-sep", text: "…" })); lista.appendChild(rigaNodo(o.io, o.ioPos || 0, sett)); if (!o.ioPos) lista.appendChild(el("p", { class: "modulo-nota", text: "Sei oltre il " + ALBO_SOPRA + "° posto." })); }
+    }
+    carica();
+  }
+  // i dati del listone (arrivano col gioco, a volte un attimo dopo): si aspettano al massimo 10 secondi
+  function datiPronti() {
+    return new Promise(function (ok) { var t0 = Date.now(); (function guarda() { if ((window.SG_FANTA_CALCIATORI && window.SG_FANTA_QUOTAZIONI) || Date.now() - t0 > 10000) { try { usaStagione(null); } catch (e) {} ok(); } else setTimeout(guarda, 150); })(); });
+  }
+  function cifreA(n) { var C = window.SGCuore; return C && C.cifre ? C.cifre(n) : String(n); }
+  function dataBreve(ms) { if (!(ms > 0)) return ""; var d = new Date(ms); return d.getDate() + " " + ALB_MESI[d.getMonth()]; }
+  function alboStile() {
+    if (document.getElementById("alb-albo-stile")) return;
+    var s = document.createElement("style"); s.id = "alb-albo-stile";
+    s.textContent = [
+      ".alb-scelte{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;}",
+      ".alb-sw{flex:1 1 150px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:13px;background:var(--o-fondo-2,rgba(0,0,0,.22));box-shadow:inset 0 0 0 1px var(--o-filo,rgba(255,255,255,.1));}",
+      ".alb-sw button{border:0;border-radius:10px;padding:8px 2px;font:inherit;font-weight:700;font-size:.86rem;color:var(--o-tenue,#aab);background:transparent;cursor:pointer;white-space:nowrap;}",
+      ".alb-sw button.on{background:var(--o-scuro,#1c2240);color:var(--o-scuro-testo,#fff);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);}",
+      ".alb-lista{display:flex;flex-direction:column;gap:inherit;transition:opacity .2s;}.alb-lista.carica{opacity:.45;}",
+      ".alb-riga{cursor:pointer;}.alb-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.alb-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.alb-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
+      ".alb-nota{margin-top:10px;}",
+      // la formazione del record: la schermata del campione, sul palco, in un foglio sopra la pagina
+      ".alb-rec-velo{position:fixed;inset:0;z-index:60;background:rgba(4,6,16,.82);display:flex;align-items:stretch;justify-content:center;opacity:0;transition:opacity .25s;}",
+      ".alb-rec-velo.on{opacity:1;}",
+      ".alb-rec-box{position:relative;width:100%;max-width:var(--col,600px);height:var(--alt,100vh);}",
+      ".alb-rec-box .st-pag{top:8px;pointer-events:auto;}",
+      ".alb-rec-x{position:absolute;z-index:8;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,14,30,.75);color:#fff;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.2);}",
+      ".alb-rec-sotto{font-size:.9rem;font-weight:700;color:#e8e2d0;opacity:.9;text-shadow:0 1px 3px rgba(0,0,0,.85);}",
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (orientation:landscape){.alb-rec-box{max-width:var(--col-largo,1200px);}}"
+    ].join("");
+    document.head.appendChild(s);
+  }
+  // la formazione di un record: i 5 mezzi busti sul palco col fantavoto (la schermata «🏆 Vince la giornata», ferma: si chiude col ✕ o col tasto indietro)
+  function vediRecord(r, x, opz) {
+    var C = window.SGCuore, el = C.el; opz = opz || {}; alboStile();
+    var pc = pcLargo(), BW = pc ? 240 : 150, velo = el("div", { class: "alb-rec-velo", role: "dialog", "aria-modal": "true", "aria-label": "La formazione del record" }), box = el("div", { class: "alb-rec-box" });
+    var pag = el("div", { class: "st-pag fin st-bf st-bfc vince" + (pc ? " pc" : "") });
+    if (SFONDO_CAMPIONE) conSfondo("campione", pag, "foto");
+    var celle = r.kit.map(function (y) {
+      var dg = y.ev.indexOf("esp:g") >= 0, ic = y.ev.map(function (t) { var tt = t.split(":")[0]; return dg && tt === "amm" ? "" : EV_GIO[tt] || ""; }).join(""), src = bustoURL(y.c, BW);
+      return el("div", { class: "st-bf-c" }, [ src ? el("img", { src: src, alt: "" }) : null, el("b", { class: "st-bf-v " + classeVoto(y.fv), text: numFanta(y.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(y.c.nome) }) ]);
+    });
+    var sotto = "in " + r.n + " · " + (r.t > 0 ? new Date(r.t).getDate() + " " + ALB_MESI[new Date(r.t).getMonth()] + " " + new Date(r.t).getFullYear() : "") + " · rosa da " + cifreA(r.q);
+    pag.appendChild(el("div", { class: "st-bf-in" }, [
+      el("div", { class: "st-bf-pos", text: opz.sett ? "🏅 Record della settimana" : "🏅 Record di sempre" }),
+      el("div", { class: "st-bfc-uno" }, [ el("div", { class: "st-bf-busti" }, celle), el("div", { class: "st-bf-piede" }, [ el("b", { class: "st-bf-tot", text: numFanta(r.p) }), el("div", { class: "st-bf-nome", text: x.nome }), el("div", { class: "alb-rec-sotto", text: sotto }) ]) ])
+    ]));
+    function chiudi() { velo.classList.remove("on"); setTimeout(function () { if (velo.parentNode) velo.parentNode.removeChild(velo); }, 260); document.removeEventListener("keydown", tasto); }
+    function tasto(e) { if (e.key === "Escape") chiudi(); }
+    box.appendChild(pag); box.appendChild(el("button", { class: "alb-rec-x", text: "✕", "aria-label": "Chiudi", onclick: chiudi }));
+    velo.appendChild(box); velo.addEventListener("click", function (e) { if (e.target === velo) chiudi(); });
+    document.body.appendChild(velo); document.addEventListener("keydown", tasto);
+    void velo.offsetWidth; velo.classList.add("on"); pag.classList.add("on"); adattaBf(pag); caricaFontBf();
+    celle.forEach(function (c, i) { setTimeout(function () { c.classList.add("on"); }, 120 + i * 90); });
+    return { chiudi: chiudi, nodo: velo };
+  }
+
   // sul podio: i trofei della Mini Asta (meId: online il mio id; sullo stesso telefono null = chi ha il nome del profilo)
   function salvaTrofeiFanta(t, righe, A, meId, online, sessione, extra) {
     try {
@@ -264,7 +495,9 @@
       // SOLO dalle partite ONLINE con almeno 2 persone (il proprietario, 28 nov 2026 notte: «altrimenti uno si avvia le partite da solo e se li
       // prende»): sullo stesso telefono (e in «Prova da solo») niente figurine, niente numeri, niente pacchetti; i trofei come prima.
       var vale = online && righe.length >= 2, al = vale ? albumDati(me, A, st) : { set: [], nuove: [] }, pk = vale ? pacchettoDiOggi(st) : null, pu = vale && PUPILLI ? puDati(me, st) : [];   // ⭐ (12 dic 2026) i pupilli, con l'album
-      SGNube.salvaProgressi(null, "astafanta", c.incr.concat(pk && pk.ok ? [["pk." + chiaveStag(STAG_ATT), 1]] : []), c.rec, c.set.concat(al.set).concat(pk ? pk.set : []).concat(pu).concat([["ultimaPartitaTrofei", sessione]]));
+      var ab = null; if (vale) try { ab = alboPodio(me, righe, st); } catch (e) { ab = null; }   // 🏅 l'albo d'oro (solo online in 2 o più)
+      SGNube.salvaProgressi(null, "astafanta", c.incr.concat(pk && pk.ok ? [["pk." + chiaveStag(STAG_ATT), 1]] : []), c.rec, c.set.concat(al.set).concat(pk ? pk.set : []).concat(pu).concat(ab ? ab.set : []).concat([["ultimaPartitaTrofei", sessione]]));
+      if (ab) try { scriviAlbo(ab); } catch (e) {}
       if (vale) avvisoAlbum(al.nuove, pk && pk.ok ? 1 : 0, pk && !pk.ok); else avvisoSoloOnline();
     } catch (e) { if (window.console) console.warn("trofei Mini Asta", e); }
   }
@@ -16818,6 +17051,7 @@
   }
   function escA(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   giocoFanta.album = apriAlbum;   // (lo usa la pagina dei Trofei: SGCuore.apriAlbum)
+  if (ALBO) { giocoFanta.albo = albo; giocoFanta.vediRecord = vediRecord; giocoFanta.provaAlbo = { settimanaDi: settimanaDi, recordValido: recordValido, chiave: chiaveAlbo, verso: function (v) { if (v) ALBO_SPAREGGIO = v; return ALBO_SPAREGGIO; } }; }   // 🏅 (la pagina in Classifica; per le prove)
   giocoFanta.libro = function () { return LIB; };   // (per le prove: lo stato del libro)
   giocoFanta.provaAlbum = { piuUno: pkProssimo, suoni: LIB_SUONI, prendi: libPrendi, cat: CAT, segnaViste: function (stag, ids) { var tutte = {}; try { tutte = JSON.parse(localStorage.getItem(libChiaveViste()) || "{}") || {}; } catch (e) {} var v = tutte[chiaveStag(stag)]; if (!v) return false; ids.forEach(function (id) { v.f[id] = 1; v.m[id] = 0; }); localStorage.setItem(libChiaveViste(), JSON.stringify(tutte)); return true; }, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,

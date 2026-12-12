@@ -29,6 +29,7 @@
   function giornoDi(ms) { var d = new Date(ms); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function regaloPronto() { return !!(profilo && (!profilo.bonusUltimo || giornoDi(profilo.bonusUltimo) !== giornoDi(Date.now()))); }
   function finoAMezzanotte() { var d = new Date(); d.setHours(24, 0, 0, 0); return Math.max(0, d.getTime() - Date.now()); }
+  var cacheCampo = {}, oraOff = null, oraP = null;   // 🏅 (gli albi d'oro: le classifiche lette, lo scarto dell'ora del sito)
   var auth = null, db = null, pronto = false, utente = null, profilo = null, ascolta = [], ultimaScheda = null,
     cacheClass = null, ASSENTE_MS = 60 * 864e5;   // 🕰️ la classifica letta (un minuto) e i 60 giorni di assenza che la nascondono
   // il saldo che il gioco del Casinò in corso "conosce" (letto all'inizio o salvato l'ultima volta):
@@ -61,7 +62,7 @@
       db = firebase.firestore();
       // la sessione resta salvata: riaprendo l'app si e' gia' loggati
       auth.onAuthStateChanged(function (u) {
-        utente = u || null; ultimaScheda = null; cacheClass = null;
+        utente = u || null; ultimaScheda = null; cacheClass = null; cacheCampo = {};
         if (u) { salvaRiserva(u); caricaProfilo(u.uid); }
         else if (riserva() && !uscitaVoluta) { profilo = null; recupera(pronto); }   // 🔑 fuori senza aver toccato «Esci»: prima si chiede a Google
         else { profilo = null; pronto = true; notifica(); }
@@ -502,6 +503,65 @@
       }
       return pagina(null);
     },
+    // 🏅 (12 dic 2026) GLI ALBI D'ORO DEI GIOCHI (il primo: i record della Mini Asta, js/games/asta.js). Stanno nella MIA scheda pubblica
+    // (la leggono tutti, la scrive solo il suo padrone: le regole di Firebase di sempre), in campi col nome del gioco; la classifica è un
+    // numero d'ordine (più alto = più su), così Firestore la mette in fila da solo, con l'indice di un campo solo (niente indici nuovi).
+    // scriviScheda(campi): unisce i campi alla mia scheda; { __piu: n } = aggiungi n, { __ora: 1 } = l'ora del server (anche dentro una mappa)
+    scriviScheda: function (campi) {
+      if (!auth || !utente || !profilo) return Promise.reject(new Error("offline"));
+      var FV = firebase.firestore.FieldValue; cacheCampo = {};   // (la classifica letta prima non vale più)
+      function conv(v, giu) {
+        if (v && typeof v === "object" && !Array.isArray(v)) {
+          if (v.__piu != null) return FV.increment(v.__piu);
+          if (v.__ora) return FV.serverTimestamp();
+          if (giu) { var o = {}; Object.keys(v).forEach(function (k) { o[k] = conv(v[k], false); }); return o; }
+        }
+        return v;
+      }
+      var d = {}; Object.keys(campi || {}).forEach(function (k) { d[k] = conv(campi[k], true); });
+      return db.collection("pubblici").doc(utente.uid).set(d, { merge: true });
+    },
+    // le schede coi numeri d'ordine più alti del campo, al massimo n. opz: min / max = solo i numeri tra questi due (compresi: così una
+    // riga manomessa con un numero assurdo non sta in cima e non ruba posti), sopra = solo quelli più alti di questo, valido(scheda) = chi
+    // conta davvero: se dopo il controllo ne restano meno di n si leggono i successivi (al massimo opz.pagine pagine, di partenza 4).
+    // Le ore del server (dentro le mappe) tornano in millisecondi. Per un minuto si tiene quello letto (cambiare scelta non rilegge).
+    classificaCampo: function (campo, n, opz) {
+      if (!auth || !utente) return Promise.reject(new Error("offline"));
+      opz = opz || {};
+      var k = [campo, n, opz.min, opz.max, opz.sopra].join("|"), c = cacheCampo[k], valido = opz.valido || function () { return true; };
+      function fuori(l) { var v = l.filter(function (x) { return valido(x); }); return v.slice(0, n); }
+      if (c && Date.now() - c.t < 60000) return Promise.resolve(fuori(c.l));
+      var base = db.collection("pubblici"), letti = [], giri = 0, max = opz.pagine || 4;
+      if (opz.min != null) base = base.where(campo, ">=", opz.min);
+      if (opz.sopra != null) base = base.where(campo, ">", opz.sopra);
+      if (opz.max != null) base = base.where(campo, "<=", opz.max);
+      base = base.orderBy(campo, "desc");
+      function pagina(dopo) {
+        var q = dopo ? base.startAfter(dopo) : base;
+        return q.limit(n).get().then(function (s) {
+          s.docs.forEach(function (d) {
+            var x = d.data(); if (x.cancellato) return; if (!x.uid) x.uid = d.id;
+            Object.keys(x).forEach(function (kk) { var m = x[kk]; if (m && typeof m === "object" && !Array.isArray(m)) Object.keys(m).forEach(function (j) { if (m[j] && typeof m[j].toMillis === "function") m[j] = m[j].toMillis(); }); });
+            letti.push(conGettone(x));
+          });
+          if (fuori(letti).length >= n || s.docs.length < n || ++giri >= max) { cacheCampo[k] = { t: Date.now(), l: letti }; return fuori(letti); }
+          return pagina(s.docs[s.docs.length - 1]);
+        });
+      }
+      return pagina(null);
+    },
+    // l'ora vera (del sito, non del telefono): la data che il server mette nella risposta; si chiede una volta, poi si tiene lo scarto
+    oraServer: function () {
+      if (oraOff != null) return Promise.resolve(Date.now() + oraOff);
+      if (oraP) return oraP;
+      var t0 = Date.now();
+      oraP = fetch("sw.js?ora=" + t0, { method: "HEAD", cache: "no-store" }).then(function (r) {
+        var d = Date.parse(r.headers.get("Date") || ""), t1 = Date.now(); if (!(d > 0)) throw new Error("senza data");
+        oraOff = d + 500 - (t0 + t1) / 2; return Date.now() + oraOff;   // (la data ha i secondi interi: +½ s in media)
+      }).catch(function () { oraP = null; return null; });
+      return oraP;
+    },
+    oraNota: function () { return oraOff != null ? Date.now() + oraOff : null; },
     // 🕰️ chi compare in classifica: la scheda pubblica si riscrive (campo agg, l'ora) ogni volta che si apre l'app col
     // profilo, quindi agg = l'ultima volta che c'è stato. Più di 60 giorni = nascosto (NON cancellato: amici, richieste
     // e ricerca per nome come prima; se torna, la sua scheda si riscrive e ricompare). Senza agg (non dovrebbe esserci:
