@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 594,
+    data: "12 dicembre 2026",
+    titolo: "📋 Mini Asta: tornano le pagelle, i mezzi busti al campione",
+    descrizione: [
+      "📋 Al fischio finale tornano le pagelle di prima: tutte le rose coi voti, i fantavoti e i bonus, e chi tiene la partita va avanti con «Avanti ▶».",
+      "🏆 Dopo le pagelle, una schermata sola per chi vince la giornata: i suoi 5 calciatori a mezzo busto col fantavoto, mentre lo stadio esulta. A pari merito ci sono tutti i primi, uno sotto l'altro. Poi si va da soli al podio.",
+      "📸 La foto da mandare nel gruppo resta quella coi mezzi busti."
+    ]
+  },
+  {
     v: 593,
     data: "12 dicembre 2026",
     titolo: "✉️ Mini Asta: le buste nuove",

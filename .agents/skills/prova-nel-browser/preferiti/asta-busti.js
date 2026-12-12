@@ -3,6 +3,9 @@
 // Uso (dopo copione-prova.js): await COPIONE.carica("preferiti/asta-busti.js"); await COPIONE.prova("bf4")
 // Con Edge invisibile: prova.js --porta 8991 --carica preferiti/asta-busti.js --prova bf2,bf4,bf10 --timeout 1500
 //
+// (12 dic 2026, il proprietario: «facciamo così: pagelle di prima e busti solo al campione») ORA: al fischio finale le pagelle di prima (Paky «Avanti ▶»),
+//     poi UNA schermata «🏆 Vince la giornata» col campione a mezzi busti (a pari merito tutti i primi), uguale su tutti, senza tasti, che va da sola al
+//     podio; poi «📋 Le pagelle» e la foto coi mezzi busti come prima. Sotto, com'era il finale a mezzi busti per ogni rosa (FINALE_BUSTI, spento):
 // bf2, bf4, bf10 Online in 2, 4 e 10 (Paky tiene la partita): asta veloce, la giornata col ⏩, le pagelle dell'intervallo come prima; al fischio
 //     finale una rosa alla volta su TUTTI i telefoni, la stessa nello stesso momento, dall'ultimo in classifica al primo; 5 mezzi busti in foto
 //     (mai disegni SVG) col fantavoto sotto, che sommati fanno il totale; il cartellino ci sta nel telefono (360x740); va avanti da sola; solo
@@ -53,59 +56,38 @@
     if (N > 4) { tel = [tel[0], tel[1], tel[N - 1]]; x.push("controllati Paky, Giulia e " + NOMI[N - 1] + " (gli altri " + (N - 3) + " in partita, nascosti)"); }
     // ⏸️ l'intervallo: come prima (Paky «Avanti ▶»)
     if (!await W.aspetta(function () { return bott(P, ".st-pag.on .st-pag-av", /Avanti/); }, N > 4 ? 480000 : 150000)) no("le pagelle del primo tempo non arrivano a Paky (" + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
-    var tocchi = 0, fino2 = Date.now() + (N > 4 ? 1500000 : 200000);   // (con tante rose l'intervallo ha più pagine: Paky tocca «Avanti ▶» a ognuna)
+    var tocchi = 0, fino2 = Date.now() + (N > 4 ? 1500000 : 300000);   // (con tante rose l'intervallo ha più pagine: Paky tocca «Avanti ▶» a ognuna; poi le pagelle del fischio finale)
     while (Date.now() < fino2 && !(carta(P) && carta(L))) { var bi = bott(P, ".st-pag.on:not(.st-bf) .st-pag-av", /Avanti/); if (bi && !bi.__toccato) { bi.__toccato = 1; bi.click(); tocchi++; } await W.dorme(400); }
-    x.push("intervallo: Paky tocca «Avanti ▶» " + tocchi + " volte");
-    // 🏁 il finale a mezzi busti
-    if (!await W.aspetta(function () { return carta(P) && carta(L); }, 5000)) no("il finale a mezzi busti non arriva su Paky e " + NOMI[N - 1] + " (Paky: " + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
-    var cl = (vm(C).classifica || []).slice(), ordine = cl.slice().sort(function (a, b) { return b.pos - a.pos; }).map(function (r) { return r.nome; }), vinc = cl.filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
+    // 🏁 (12 dic 2026) le pagelle di prima (Paky «Avanti ▶», il giro qui sopra le tocca tutte), poi UNA schermata col campione a mezzi busti
+    if (!await W.aspetta(function () { return carta(P) && carta(L); }, 30000)) no("il campione a mezzi busti non arriva su Paky e " + NOMI[N - 1] + " (Paky: " + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
+    var cl = (vm(C).classifica || []).slice(), vinc = cl.filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
     var c0 = carta(L);
-    if (c0.nome !== ordine[0]) no("la prima rosa non è l'ultima in classifica: «" + c0.nome + "», l'ultima è " + ordine[0]);
-    if (!new RegExp("^" + cl.filter(function (r) { return r.nome === c0.nome; })[0].pos + "° posto").test(c0.pos) && !/🏆/.test(c0.pos)) no("la prima rosa: «" + c0.pos + "» non dice il posto giusto");
-    if (qa(L, ".st-bf-tasti .btn").length) no(NOMI[N - 1] + " (non tiene la partita) ha dei tasti nel finale");
-    if (!bott(P, ".st-bf-tasti .btn", /Avanti/)) no("Paky non ha «Avanti ▶» nel finale");
-    if (N >= 4 && !bott(P, ".st-bf-tasti .btn", /Alla fine/)) no("in " + N + " Paky non ha «⏭ Alla fine»");
-    // la stessa rosa su tutti i telefoni
+    if (!c0.vince || !q(L, ".st-pag.st-bfc")) no("dopo le pagelle non c'è la schermata del campione");
+    if (vinc.indexOf(c0.nome) < 0) no("il campione non è chi vince: «" + c0.nome + "», vince " + vinc.join(" e "));
+    if (!/Vince la giornata|Vince le 3 giornate|Pari merito/.test(c0.pos)) no("il titolo del campione: «" + c0.pos + "»");
+    if (qa(L, ".st-bfc-uno").length !== vinc.length) no(qa(L, ".st-bfc-uno").length + " campioni sulla schermata, vincono in " + vinc.length);
+    if (qa(P, ".st-bf-tasti .btn").length || qa(L, ".st-bf-tasti .btn").length) no("nella schermata del campione ci sono dei tasti (va avanti da sola)");
+    if (tocchi < 2) no("le pagelle finali: Paky ha toccato «Avanti ▶» solo " + tocchi + " volte (intervallo e fischio finale)");
     await W.dorme(300);
     var diversi = tel.filter(function (w) { var c = carta(w); return !c || c.nome !== carta(P).nome; }).length;
-    if (diversi) no(diversi + " telefoni (su " + tel.length + ") non mostrano la stessa rosa di Paky (" + carta(P).nome + ")");
-    // i busti: 5, in foto, il voto sotto, il conto torna, tutto nel telefono
-    if (!await W.aspetta(function () { return qa(L, ".st-bf-c.on").length === 5; }, 6000)) no("i 5 calciatori non escono tutti (" + qa(L, ".st-bf-c.on").length + ")");
+    if (diversi) no(diversi + " telefoni (su " + tel.length + ") non mostrano lo stesso campione di Paky (" + carta(P).nome + ")");
+    var nB = 5 * vinc.length;
+    if (!await W.aspetta(function () { return qa(L, ".st-bf-c.on").length === nB; }, 12000)) no("i mezzi busti del campione non escono tutti (" + qa(L, ".st-bf-c.on").length + " su " + nB + ")");
     var imgs = qa(L, ".st-bf-c img");
-    if (imgs.length !== 5 || imgs.some(function (im) { return !/^data:image\/png/.test(im.src); })) no("i mezzi busti non sono 5 foto (" + imgs.length + ")");
-    if (qa(L, ".st-bf svg").length) no("nel cartellino c'è un disegno SVG");
-    var somma = 0, tot = +(q(L, ".st-bf-tot").textContent.replace(",", ".")); qa(L, ".st-bf-v").forEach(function (b) { somma += +b.textContent.replace(",", "."); });
-    if (Math.abs(somma - tot) > 0.01) no("i fantavoti (" + somma + ") non fanno il totale (" + tot + ")");
+    if (imgs.length !== nB || imgs.some(function (im) { return !/^data:image\/png/.test(im.src); })) no("i mezzi busti non sono " + nB + " foto (" + imgs.length + ")");
+    if (qa(L, ".st-bf svg").length) no("nel campione c'è un disegno SVG");
+    qa(L, ".st-bfc-uno").forEach(function (u) { var somma = 0, tot = +(u.querySelector(".st-bf-tot").textContent.replace(",", ".")); [].forEach.call(u.querySelectorAll(".st-bf-v"), function (b) { somma += +b.textContent.replace(",", "."); }); if (Math.abs(somma - tot) > 0.01) no("i fantavoti (" + somma + ") non fanno il totale (" + tot + ")"); });
     var pg = q(L, ".st-pag.st-bf"), inn = q(L, ".st-bf-in"), rp = pg.getBoundingClientRect(), ri = inn.getBoundingClientRect();
-    if (ri.top < rp.top - 1 || ri.bottom > rp.bottom + 1) no("il cartellino non ci sta nel telefono (" + Math.round(ri.height) + " su " + Math.round(rp.height) + ")");
+    if (ri.top < rp.top - 1 || ri.bottom > rp.bottom + 1) no("il campione non ci sta nel telefono (" + Math.round(ri.height) + " su " + Math.round(rp.height) + ")");
     var b0 = imgs[0].getBoundingClientRect(), v0 = q(L, ".st-bf-v").getBoundingClientRect();
     if (v0.top > b0.bottom + 4 || v0.top < b0.bottom - 12) no("il voto non sta subito sotto il busto (busto fino a " + Math.round(b0.bottom) + ", voto da " + Math.round(v0.top) + ")");
-    x.push("prima rosa: " + c0.nome + " «" + c0.pos + "», uguale su " + tel.length + " telefoni, 5 mezzi busti in foto, voti " + numeri(L) + " = " + q(L, ".st-bf-tot").textContent);
-    var visti = [c0.nome];
-    // va avanti da sola
-    if (N >= 3) {
-      if (!await W.aspetta(function () { var c = carta(L); return c && c.nome !== c0.nome; }, 9000)) no("il finale non va avanti da solo");
-      visti.push(carta(L).nome); x.push("va avanti da sola");
-      // «Avanti ▶» di Paky: tutti alla rosa dopo
-      var prima = carta(L).nome, tA = performance.now(); bott(P, ".st-bf-tasti .btn", /Avanti/).click();
-      if (!await W.aspetta(function () { var c = carta(L); return c && c.nome !== prima; }, 4000)) no("«Avanti ▶» di Paky: " + NOMI[N - 1] + " resta su " + prima);
-      visti.push(carta(L).nome); x.push("«Avanti ▶» di Paky: tutti alla rosa dopo in " + Math.round(performance.now() - tA) + " ms");
-    }
-    if (N >= 4 && carta(P) && !carta(P).vince) {
-      var fF = bott(P, ".st-bf-tasti .btn", /Alla fine/);
-      if (fF) {
-        fF.click();
-        if (!await W.aspetta(function () { return tel.every(function (w) { var c = carta(w); return c && c.vince && c.nome === vinc[vinc.length - 1]; }); }, 5000)) no("«⏭ Alla fine»: non tutti arrivano al vincitore (" + vinc.join(" e ") + ")");
-        visti.push(carta(L).nome); x.push("«⏭ Alla fine»: tutti al vincitore");
-      }
-    }
-    if (!await W.aspetta(function () { var c = carta(L); return c && c.vince; }, 15000)) no("il vincitore non arriva");
-    for (var k = 1; k < visti.length; k++) { var a1 = cl.filter(function (r) { return r.nome === visti[k - 1]; })[0], a2 = cl.filter(function (r) { return r.nome === visti[k]; })[0]; if (a1 && a2 && a2.pos > a1.pos) no("l'ordine non va dall'ultimo al primo: " + visti.join(" → ")); }
-    if (!await W.aspetta(function () { return qa(P, ".st-bf-c.on").length === 5; }, 8000)) no("il vincitore: i 5 busti non escono");
-    var fs = parseFloat(W.getComputedStyle ? P.getComputedStyle(q(P, ".st-bf-tot")).fontSize : 0);
-    x.push("il vincitore «" + carta(P).nome + "» per ultimo, grande (totale a " + Math.round(fs) + " px)");
+    var fs = parseFloat(P.getComputedStyle(q(P, ".st-bf-tot")).fontSize);
+    x.push("fischio finale: le pagelle di prima con «Avanti ▶» (" + tocchi + " tocchi in tutto), poi il campione «" + c0.nome + "» (" + c0.pos + ") uguale su " + tel.length + " telefoni, " + nB + " mezzi busti in foto, voti " + numeri(L) + ", totale a " + Math.round(fs) + " px, nessun tasto");
+    // va da solo al podio
+    var tC = performance.now();
     // il podio per tutti, «📋 Le pagelle»
     if (!await W.aspetta(function () { return tel.every(function (w) { return q(w, ".st-gradini"); }); }, 20000)) no("alla fine il podio non arriva per tutti");
+    x.push("il podio da solo dopo " + Math.round((performance.now() - tC) / 100) / 10 + " s");
     var bp = q(P, ".st-pagelle-tasto"); if (!bp) no("sul podio non c'è «📋 Le pagelle»");
     bp.click();
     if (!await W.aspetta(function () { return q(P, ".st-pagf"); }, 3000)) no("«📋 Le pagelle» non apre niente");
@@ -124,7 +106,8 @@
   }
   function stato(w) { var b = q(w, ".st-bar"), p = q(w, ".st-pag.on"), v = q(w, ".st-bar-vel"), sc = q(w, ".schermata"); return "barra «" + (b ? b.textContent.trim().slice(0, 60) : "-") + "», ⏩ " + (v ? v.className : "-") + ", pagelle " + (p ? p.className + " «" + p.textContent.trim().slice(0, 80) + "»" : "no") + ", schermata " + (sc ? sc.className : "-") + ", errori " + ((w.__errori || []).length); }
   function numeri(w) { return qa(w, ".st-bf-v").map(function (b) { return b.textContent; }).join(" + "); }
-  COPIONE.aggiungi("bf2", { nome: "Mini Asta online in 2: il finale a mezzi busti (una rosa alla volta, Avanti, il vincitore, il podio, le pagelle, la foto)", fai: function () { return giro(2); } });
-  COPIONE.aggiungi("bf4", { nome: "Mini Asta online in 4: il finale a mezzi busti (da sola, Avanti, Alla fine, il vincitore, il podio, le pagelle, la foto)", fai: function () { return giro(4); } });
-  COPIONE.aggiungi("bf10", { nome: "Mini Asta online in 10: il finale a mezzi busti (da sola, Avanti, Alla fine, il vincitore, il podio, le pagelle, la foto)", fai: function () { return giro(10); } });
+  COPIONE.aggiungi("bf2", { nome: "Mini Asta online in 2: al fischio finale le pagelle di prima, poi il campione a mezzi busti, il podio, le pagelle, la foto", fai: function () { return giro(2); } });
+  COPIONE.aggiungi("bf4", { nome: "Mini Asta online in 4: al fischio finale le pagelle di prima, poi il campione a mezzi busti, il podio, le pagelle, la foto", fai: function () { return giro(4); } });
+  COPIONE.aggiungi("bf8", { nome: "Mini Asta online in 8: al fischio finale le pagelle di prima, poi il campione a mezzi busti, il podio, le pagelle, la foto", fai: function () { return giro(8); } });
+  COPIONE.aggiungi("bf10", { nome: "Mini Asta online in 10: al fischio finale le pagelle di prima, poi il campione a mezzi busti, il podio, le pagelle, la foto", fai: function () { return giro(10); } });
 })();

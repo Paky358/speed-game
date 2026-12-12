@@ -83,24 +83,32 @@
     avP.click();
     if (!await W.aspetta(function () { return !pagelle(L) || titoloPag(L) !== pagP; }, 10000)) no("Paky va avanti ma Luca resta alle pagelle del primo tempo");   // (chi aspetta ha almeno qualche secondo per leggere la sua pagina: fino a 8 s)
     x.push("intervallo: Paky «" + avP.textContent.trim() + "», Luca «" + attL.textContent.trim() + "», poi tutti avanti al tocco di Paky");
-    // 🏁 il fischio finale (11 dic 2026: il finale a mezzi busti, una rosa alla volta; le pagelle di prima a un tocco dal podio): va avanti da solo,
-    // la stessa rosa su Paky e Luca; solo Paky ha «Avanti ▶», e al suo tocco anche Luca passa alla rosa dopo; poi il podio e «📋 Le pagelle»
-    function bf(w) { var p = q(w, ".st-pag.st-bf.on"), n = p && p.querySelector(".st-bf-nome"); return n ? n.textContent : null; }
-    if (!await W.aspetta(function () { return bf(P) && bf(L); }, 150000)) no("il finale a mezzi busti non arriva su Paky e Luca");
-    if (qa(L, ".st-bf-tasti .btn").length) no("nel finale Luca ha dei tasti");
-    var carte = 0, rose = [bf(L)];
-    var av = bott(P, ".st-bf-tasti .btn", /Avanti/);
-    if (!av) no("nel finale Paky non ha «Avanti ▶»");
-    if (!q(P, ".st-pag.st-bf.vince")) {
-      var prima = bf(L); av.click(); carte++;
-      if (!await W.aspetta(function () { return bf(L) !== prima || q(L, ".st-gradini"); }, 5000)) no("Paky va avanti ma Luca resta sulla stessa rosa (" + prima + ")");
-      rose.push(bf(L));
+    // 🏁 il fischio finale (12 dic 2026, il proprietario: «facciamo così: pagelle di prima e busti solo al campione»): pagella per pagella, Luca aspetta
+    // Paky; dopo l'ultima UNA schermata col campione a mezzi busti, uguale per tutti e senza tasti, che va da sola al podio; dal podio «📋 Le pagelle»
+    if (!await W.aspetta(function () { return pagelle(P) && pagelle(P).classList.contains("fin") && pagelle(L) && pagelle(L).classList.contains("fin"); }, 150000)) no("le pagelle finali non arrivano su Paky e Luca");
+    function camp(w) { var p = q(w, ".st-pag.st-bfc.on"), n = p && p.querySelector(".st-bf-nome"); return n ? n.textContent : null; }
+    var carte = 0, campione = null;
+    for (var giro = 0; giro < 6; giro++) {
+      var av = await W.aspetta(function () { return bott(P, ".st-pag.on:not(.st-bf) .st-pag-av", /Avanti/); }, 15000);   // (dopo che i voti sono usciti tutti)
+      if (!av) no("nelle pagelle finali Paky non ha «Avanti ▶»");
+      if (!await W.aspetta(function () { return q(L, ".st-pag-attesa"); }, 12000)) no("nelle pagelle finali Luca non aspetta Paky");
+      nBon += bonusOk(P, "pagelle finali (Paky)") + bonusOk(L, "pagelle finali (Luca)");
+      var prima = titoloPag(L);
+      await W.dorme(2000);
+      if (titoloPag(L) !== prima) no("Luca è andato avanti da solo nelle pagelle finali");
+      av.click(); carte++;
+      if (!await W.aspetta(function () { return titoloPag(L) !== prima || camp(L); }, 5000)) no("Paky va avanti ma Luca resta sulla stessa pagella (" + prima + ")");
+      if (await W.aspetta(function () { return camp(P) && camp(L); }, 4000)) { campione = camp(L); break; }
     }
-    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 20000)) no("alla fine il podio non arriva per tutti");
+    if (!campione) no("dopo le pagelle finali non arriva il campione a mezzi busti");
+    var vinc = (vm(C).classifica || []).filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
+    if (vinc.indexOf(campione) < 0 || camp(P) !== campione) no("il campione: Paky «" + camp(P) + "», Luca «" + campione + "», vince " + vinc.join(" e "));
+    if (qa(P, ".st-bfc .btn").length || qa(L, ".st-bfc .btn").length) no("nella schermata del campione ci sono dei tasti");
+    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 20000)) no("dopo il campione il podio non arriva per tutti");
     var bpg = q(P, ".st-pagelle-tasto"); if (!bpg) no("sul podio non c'è «📋 Le pagelle»");
     bpg.click(); if (!await W.aspetta(function () { return q(P, ".st-pagf"); }, 3000)) no("«📋 Le pagelle» non si aprono");
     nBon += bonusOk(P, "pagelle dal podio (Paky)");
-    x.push("fischio finale: le rose una alla volta (" + rose.join(" → ") + "), Luca senza tasti e avanti al tocco di Paky (" + carte + "); podio per tutti, «📋 Le pagelle» dal podio");
+    x.push("fischio finale: " + carte + " pagelle, ognuna aspettata da Luca e passata al tocco di Paky; poi il campione «" + campione + "» a mezzi busti su tutti, senza tasti, e da solo il podio; «📋 Le pagelle» dal podio");
     x.push("bonus e malus: " + nBon + " calciatori controllati, ogni simbolo visibile e il conto torna (" + Object.keys(simboliVisti).map(function (k) { return k + " " + simboliVisti[k]; }).join(", ") + ")");
     return x.join(" · ");
   } });

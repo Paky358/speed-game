@@ -1050,6 +1050,9 @@
     ".st-bf-tasti{display:flex;justify-content:center;gap:8px;width:100%;}.st-bf-tasti .btn{margin:0;white-space:nowrap;}.st-bf-tasti .st-pag-av{min-width:0;flex:1 1 auto;max-width:260px;}.st-bf-tasti .st-bf-fine{flex:none;width:auto;padding-left:12px;padding-right:12px;}",
     ".st-pag.st-bf.vince{background:radial-gradient(ellipse at 50% 32%,rgba(255,194,71,.24),rgba(255,194,71,0) 72%),#10142a;box-shadow:0 0 0 2px #ffc247,0 0 26px rgba(255,194,71,.35);}",
     ".st-pag.st-bf.vince .st-bf-pos{font-size:1.15rem;color:#ffc247;}.st-pag.st-bf.vince .st-bf-tot{font-size:3.2rem;}.st-pag.st-bf.vince .st-bf-nome{font-size:1.75rem;}.st-pag.st-bf.vince .st-bf-v{box-shadow:0 0 0 2px #ffc247;}",
+    // 🏆 (12 dic 2026) il campione dopo le pagelle: a pari merito i campioni uno sotto l'altro, i 5 in una fila; il palco di Gemini se c'è (classe foto)
+    ".st-pag.st-bf.st-bfc.pari .st-bf-busti{max-width:560px;}.st-pag.st-bf.st-bfc.pari .st-bf-tot{font-size:2.3rem;}.st-pag.st-bf.st-bfc.pari .st-bf-nome{font-size:1.3rem;}.st-bfc-uno{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%;}.st-pag.st-bf.st-bfc.pari .st-bfc-uno{padding-top:clamp(12px,4vh,34px);}",
+    ".st-bfc-rb{font-size:.85rem;font-weight:800;color:#ffd8a8;}.st-pag.st-bf.st-bfc.foto{background:linear-gradient(rgba(8,10,24,.35),rgba(8,10,24,.55)),url(carte/asta/palco-campione.webp) center/cover no-repeat;}",
     ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
     // 📋 le pagelle di prima in un foglio, dal podio
     ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 22px;}.st-podio-tasti .st-premi-tasto{margin:0;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
@@ -5330,11 +5333,11 @@
   // 🌌🏟️ (12 dic 2026, il proprietario: le rose «appaiono praticamente su uno sfondo nero», negli scambi «quel classico schermino nero… che a me non fa impazzire»)
   // le immagini ferme di Gemini: il campo blu notte nei riquadri della classifica delle rose e lo stadio sfocato dietro gli scambi. Si caricano all'inizio
   // del fanta e si decodificano una volta sola; finché non sono pronte (o se il file non c'è) resta il fondo scuro di prima. Interruttori: false = come prima
-  var SFONDI_FANTA = { rose: true, scambi: true, bustaC: true, bustaA: true }, FOTO_FANTA = {};
+  var SFONDI_FANTA = { rose: true, scambi: true, bustaC: true, bustaA: true, campione: true }, FOTO_FANTA = {};
   var BUSTE_FOTO = true;   // ✉️ (12 dic 2026) le buste di Gemini nell'apertura (false = le buste di carta disegnate di prima)
   function precaricaSfondiFanta() {
-    [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"], ["bustaC", "carte/asta/busta-chiusa.webp"], ["bustaA", "carte/asta/busta-aperta.webp"]].forEach(function (x) {
-      if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]] || (/^busta/.test(x[0]) && !BUSTE_FOTO)) return;
+    [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"], ["bustaC", "carte/asta/busta-chiusa.webp"], ["bustaA", "carte/asta/busta-aperta.webp"], ["campione", "carte/asta/palco-campione.webp"]].forEach(function (x) {
+      if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]] || (/^busta/.test(x[0]) && !BUSTE_FOTO) || (x[0] === "campione" && !SFONDO_CAMPIONE)) return;
       var o = FOTO_FANTA[x[0]] = { ok: false, dopo: [] }, im = new Image(), pronto = function () { o.ok = true; o.dopo.forEach(function (f) { try { f(); } catch (e) {} }); o.dopo = []; };
       im.onload = function () { if (im.decode) im.decode().then(pronto, pronto); else pronto(); }; im.onerror = function () { o.dopo = []; };
       im.src = x[1]; o.im = im;
@@ -10902,8 +10905,13 @@
   // il nome. Va avanti da sola (circa 3 secondi a rosa); il vincitore per ultimo, più grande, con lo stadio che esulta. «Avanti ▶» chiude la rosa e passa
   // alla prossima, «⏭ Alla fine» va al vincitore: per tutti alla stessa ora (passi "bf" e "bfF" di chi tiene la partita). Le pagelle di prima restano a un
   // tocco dal podio («📋 Le pagelle»). FINALE_BUSTI = false: si torna alla pagella di prima (anche window.__finaleVecchio = true, per le prove)
-  var FINALE_BUSTI = true, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
+  // 🏆 (12 dic 2026, il proprietario: «facciamo così: pagelle di prima e busti solo al campione») FINALE_BUSTI spento: al fischio finale le pagelle di
+  // prima (una rosa alla volta, «Avanti ▶» di chi tiene la partita); dopo l'ultima UNA schermata «🏆 Vince la giornata» coi 5 mezzi busti del campione
+  // (CAMPIONE_BUSTI; a pari merito i campioni uno sotto l'altro, 5 per fila), che va avanti da sola dopo CAMPIONE_MS, poi il podio. La foto da mandare
+  // resta quella coi mezzi busti (FOTO_BUSTI). SFONDO_CAMPIONE: il palco di Gemini dietro il campione (carte/asta/palco-campione.webp), acceso quando arriva
+  var FINALE_BUSTI = false, CAMPIONE_BUSTI = true, FOTO_BUSTI = true, SFONDO_CAMPIONE = false, CAMPIONE_MS = 4200, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
   function bustiFin() { return FINALE_BUSTI && !window.__finaleVecchio; }
+  function campioneFin() { return CAMPIONE_BUSTI && !window.__finaleVecchio; }
   function fischioFinale(R) {   // 90': le pagelle vere, una rosa alla volta, da chi ha fatto meno a chi ha fatto di più; poi il podio
     if (!vivoRivela(R)) return;
     gufoVia(R); R.az.umore("fine"); if (R.opz.onFischio) try { R.opz.onFischio(); } catch (e) { if (window.console) console.error(e); }   // (🦉 chi tiene la partita manda la foto col gufo della serata)
@@ -10957,6 +10965,53 @@
       foglio.addEventListener("click", function (e) { if (e.target === foglio && foglio.parentNode) foglio.parentNode.removeChild(foglio); });
       R.radice.appendChild(foglio); misuraPv(corpo);
     };
+    function celleBf(r, BW) {   // i 5 mezzi busti di una rosa (in foto), il fantavoto sotto, i bonus, il pupillo ⭐
+      return r.gio.cal.map(function (c, kk) {
+        var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join(""), src = bustoURL(cp, BW);   // 🧾 (il secondo giallo: solo 🟥)
+        var pup = R.opz.cron && PUPILLI && (PUP_DI[r.id] || {})[idAlbum(cp)];   // ⭐ (12 dic 2026) il suo pupillo
+        return el("div", { class: "st-bf-c" + (pup ? " pu" : "") }, [ src ? el("img", { src: src, alt: "" }) : null, pup ? el("span", { class: "st-bf-pu", text: "⭐", title: "Pupillo di " + r.nome }) : null, el("b", { class: "st-bf-v " + classeVoto(c.fv), text: numFanta(c.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(cp.nome) }) ]);
+      });
+    }
+    // 🏆 IL CAMPIONE (vedi CAMPIONE_BUSTI): dopo l'ultima pagella, una schermata sola coi mezzi busti di chi vince (a pari merito di tutti i primi), che
+    // escono uno alla volta col fantavoto; lo stadio esulta; poi da sola il podio. Gli stessi tempi su tutti i telefoni (parte quando chi tiene la
+    // partita tocca «Avanti ▶» sull'ultima pagella, come prima il «VINCE!» sul campo)
+    function campione() {   // (window.__campioniProva = n: solo per le foto, i primi n come se fossero pari)
+      if (!vivoRivela(R)) return;
+      var BW = pcLargo() ? 240 : 150, primi = window.__campioniProva ? R.righe.slice(0, window.__campioniProva) : R.righe.filter(function (r) { return r.pos === 1; }), rbF = ribaltoneVero(R), k = 0, celle = [], somme = [];
+      var gs = primi.map(function (r) { return ordine.filter(function (g) { return g.r.id === r.id; })[0]; }).filter(Boolean);
+      if (!gs.length) return R.dopo(450, function () { podioRivela(R); });
+      ordinaGiornata(R, function (a, b) { return (a.r.pos - b.r.pos) || (a.ord - b.ord); });
+      listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });   // (la 👑 su chi vince davvero)
+      R.provaM = "campione"; R.carta = (R.carta || 0) + 1;
+      pag.style.top = "8px"; pagLibera(pag); svuotaNodo(pag); pag.className = "st-pag fin st-bf st-bfc vince" + (gs.length > 1 ? " pari" : "") + (pcLargo() ? " pc" : "");
+      if (R.gio) { R.gio.classList.add("pag-int"); R.gio.classList.add("pag-fin"); }
+      if (SFONDO_CAMPIONE) conSfondo("campione", pag, "foto");
+      var tit = gs.length > 1 ? "🏆 Pari merito" : R.gk != null ? "🏆 Vince le 3 giornate" : "🏆 Vince la giornata";
+      var parti = [ el("div", { class: "st-bf-pos", text: tit }) ];
+      if (rbF) parti.push(el("div", { class: "st-bfc-rb", text: "💥 Ribaltone! Dopo 2 giornate comandava " + rbF }));
+      gs.forEach(function (g, q) {
+        var r = g.r, cc = celleBf(r, BW), tot = el("b", { class: "st-bf-tot", text: "0" }), g3 = r.prima ? el("div", { class: "st-bf-g3", text: tre(r).map(function (x, z) { return (z + 1) + "ª " + x; }).join(" + ") + " = " + numFanta(puntiFin(r)), style: "visibility:hidden" }) : null;
+        somme[q] = 0; cc.forEach(function (c, kk) { celle.push({ n: c, q: q, fv: r.gio.cal[kk].fv, tot: tot, g3: g3, ultima: kk === cc.length - 1 }); });
+        parti.push(el("div", { class: "st-bfc-uno" }, [ el("div", { class: "st-bf-busti" }, cc), el("div", { class: "st-bf-piede" }, [ tot, el("div", { class: "st-bf-nome", text: r.nome, style: "color:" + (R.colP[r.id] || "#fff") }), g3 ]) ]));
+      });
+      pag.appendChild(el("div", { class: "st-bf-in" }, parti));
+      void pag.offsetWidth; pag.classList.add("on"); adattaBf(pag);
+      if (!R.bfRz) { R.bfRz = 1; window.addEventListener("resize", function () { if (vivoRivela(R) && pag.classList.contains("st-bf")) adattaBf(pag); }); }
+      if (!inRitardo(R)) FX.posto();
+      function uno() {   // un calciatore alla volta (a pari merito prima tutti quelli del primo, poi del secondo…)
+        if (!vivoRivela(R)) return;
+        if (k >= celle.length) {
+          if (!inRitardo(R)) { FX.festa(); SUONI.boato(1.25); vibra(30); }
+          return R.dopo(CAMPIONE_MS, chiudi);
+        }
+        var x = celle[k++]; x.n.classList.add("on"); somme[x.q] += x.fv; x.tot.textContent = numFanta(somme[x.q]); rianima(x.tot, "batte");
+        if (x.ultima && x.g3) x.g3.style.visibility = "";
+        if (!inRitardo(R)) FX.tic(0.3 + (k % 5) * 0.12);
+        R.dopo(BF_TV, uno);
+      }
+      function chiudi() { if (!vivoRivela(R)) return; pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin"); R.dopo(450, function () { podioRivela(R); }); }
+      caricaFontBf(); R.dopo(600, uno);
+    }
     function finaleBusti() {   // 🧑 (vedi FINALE_BUSTI) una rosa alla volta, a mezzi busti
       if (!vivoRivela(R)) return;
       var N = ordine.length, capo = guidoIo(R), BW = pcLargo() ? 240 : 150, primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
@@ -10973,11 +11028,7 @@
         if (i >= N) return fine();
         var g = ordine[i], r = g.r, ultima = i === N - 1, vince = r.pos === 1, somma = 0, k = 0;
         R.provaM = "busti " + (i + 1) + "/" + N;
-        var celle = r.gio.cal.map(function (c, kk) {
-          var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join(""), src = bustoURL(cp, BW);   // 🧾 (il secondo giallo: solo 🟥)
-          var pup = R.opz.cron && PUPILLI && (PUP_DI[r.id] || {})[idAlbum(cp)];   // ⭐ (12 dic 2026) il suo pupillo
-          return el("div", { class: "st-bf-c" + (pup ? " pu" : "") }, [ src ? el("img", { src: src, alt: "" }) : null, pup ? el("span", { class: "st-bf-pu", text: "⭐", title: "Pupillo di " + r.nome }) : null, el("b", { class: "st-bf-v " + classeVoto(c.fv), text: numFanta(c.fv) }), bonusIcone(el("em", { class: "st-bf-ic" }), ic), el("span", { class: "st-bf-n", text: nomeCampo(cp.nome) }) ]);
-        });
+        var celle = celleBf(r, BW);
         var tot = el("b", { class: "st-bf-tot", text: "0" }), g3 = r.prima ? el("div", { class: "st-bf-g3", text: tre(r).map(function (x, q) { return (q + 1) + "ª " + x; }).join(" + ") + " = " + numFanta(puntiFin(r)), style: "visibility:hidden" }) : null;
         var bA = null, bF = null, tasti = null;
         if (capo) {
@@ -11016,6 +11067,7 @@
     function prossima() {
       if (!vivoRivela(R)) return;
       if (j >= ordine.length) {
+        if (campioneFin()) return campione();   // 🏆 (12 dic 2026)
         pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin"); R.dopo(450, function () { if (!R.finito) { pag.style.top = ""; if (R.gio) R.gio.classList.remove("pag-int"); } });   // (sotto torna il campo: lì si annuncia chi vince)
         ordinaGiornata(R, function (a, b) { return (a.r.pos - b.r.pos) || (a.ord - b.ord); });
         listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });   // (la 👑 su chi vince davvero)
@@ -11841,12 +11893,12 @@
   // la pagina lascia: 3 per fila sul telefono (3 + 2), 5 sul computer; la misura più grande che sta nella larghezza e nell'altezza (voti, nomi e
   // segnetti crescono con lei, nel CSS con --bfw). Cambia solo come si vede: una pagina che non entra torna alla misura che entra.
   function adattaBf(pag) {
-    var bu = pag.querySelector(".st-bf-busti"), inn = pag.querySelector(".st-bf-in"); if (!bu || !inn) return;
-    var per = pag.classList.contains("pc") ? 5 : 3, gap = 6, cs = getComputedStyle(pag);
+    var bus = [].slice.call(pag.querySelectorAll(".st-bf-busti")), inn = pag.querySelector(".st-bf-in"); if (!bus.length || !inn) return;
+    var per = pag.classList.contains("pc") || pag.classList.contains("pari") ? 5 : 3, gap = 6, cs = getComputedStyle(pag);
     var largo = pag.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), alto = pag.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (!(largo > 0 && alto > 0)) return;
     var lo = 56, hi = Math.max(lo, Math.min(Math.floor((largo - gap * (per - 1)) / per), per === 5 ? 250 : 190));
-    function prova(w) { bu.classList.add("misura"); bu.style.setProperty("--bfw", w + "px"); bu.style.width = bu.style.maxWidth = (w * per + gap * (per - 1) + 1) + "px"; return inn.offsetHeight <= alto; }
+    function prova(w) { bus.forEach(function (bu) { bu.classList.add("misura"); bu.style.setProperty("--bfw", w + "px"); bu.style.width = bu.style.maxWidth = (w * per + gap * (per - 1) + 1) + "px"; }); return inn.offsetHeight <= alto; }
     inn.style.gap = "";
     if (!prova(hi)) { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (prova(m)) lo = m; else hi = m; } prova(lo); }
     var resta = alto - inn.offsetHeight; if (resta > 20) inn.style.gap = Math.round(Math.min(40, 10 + resta / 6)) + "px";   // (sul telefono il limite è la larghezza: l'altezza che avanza va tra le parti)
@@ -11895,7 +11947,7 @@
     return null;
   }
   function fotoRose(righe, mio) {
-    if (bustiFin() && (righe || []).some(function (r) { return r && r.gio; })) return fotoBusti(righe);   // 📸 (11 dic 2026) dopo la giornata: la foto coi mezzi busti
+    if (FOTO_BUSTI && !window.__finaleVecchio && (righe || []).some(function (r) { return r && r.gio; })) return fotoBusti(righe);   // 📸 (11 dic 2026) dopo la giornata: la foto coi mezzi busti
     try {
       var una = mio ? righe.filter(function (r) { return r.nome === mio; })[0] : (righe.length === 1 ? righe[0] : null);
       var W = 1080, H = 1350, cv = tela(W, H), ctx = cv.getContext("2d");
