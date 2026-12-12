@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 591,
+    data: "12 dicembre 2026",
+    titolo: "🏟️ Mini Asta: il campo dietro le rose e lo stadio dietro gli scambi",
+    descrizione: [
+      "🟦 Nella classifica delle rose ogni squadra sta su un campo da calcio blu notte, con le righe del campo dietro le figurine.",
+      "🏟️ Durante gli scambi dietro le rose c'è lo stadio sfocato con le luci accese: le rose e il tempo si leggono come prima."
+    ]
+  },
+  {
     v: 590,
     data: "12 dicembre 2026",
     titolo: "🧑 Mini Asta: il finale a mezzi busti più grande",

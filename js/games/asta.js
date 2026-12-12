@@ -871,6 +871,8 @@
     ".mc .contenuto{gap:7px;}.mc-capo{display:flex;gap:6px;margin-left:auto;}.mc-mini{border:0;border-radius:10px;min-height:30px;padding:3px 9px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:.8rem;font-weight:800;}.mc-mini.on{background:#e0225a;}",
     // (13 nov 2026, dopo la prova del proprietario: tutte le rose della stessa grandezza, la mia per prima; la schermata non scorre e le rose si dividono lo spazio che resta)
     ".sc-merc.mc{position:relative;flex:0 0 auto;height:var(--alt,100dvh);max-height:var(--alt,100dvh);min-height:0;overflow:hidden;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(8px + env(safe-area-inset-bottom));}.mc>.contenuto{flex:1 1 auto;min-height:0;}.mc>.piede{flex:none;height:38px;margin-top:6px;}",
+    // 🏟️ (12 dic 2026) lo stadio sfocato di Gemini dietro gli scambi (SFONDI_FANTA.scambi): fermo, le rose scorrono sopra; un velo scuro in alto sotto il tempo e le scritte
+    ".sc-merc.mc.mc-foto{background:linear-gradient(180deg,rgba(7,9,24,.62) 0,rgba(7,9,24,.38) 22%,rgba(7,9,24,.3) 45%,rgba(7,9,24,.45) 100%),url(carte/asta/sfondo-scambi.webp) center top/cover no-repeat,#0b0e1f;}.mc-foto .mc-rosa{background:rgba(14,18,38,.52);}.mc-foto .mc-pr-it{background:rgba(14,18,38,.74);}.mc-foto .mc-pr-it.mio{background:rgba(27,33,64,.8);}",
     ".mc-rose{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px;}.mc-rose.scorre{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}",
     ".mc-giu{position:sticky;bottom:4px;align-self:center;z-index:3;margin-top:-30px;padding:4px 12px;border-radius:12px;background:rgba(13,16,32,.9);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.5);font-size:.7rem;font-weight:800;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .2s;}.mc-giu.via{opacity:0;}",
     // 🗂️ (15 nov 2026) ogni rosa un rettangolo col colore di chi la possiede (--pc), i calciatori in fila per ruolo
@@ -1057,6 +1059,8 @@
     ".cr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;padding:2px 10px 8px;position:relative;z-index:2;}.cr-tit{flex:none;text-align:center;font-weight:900;font-size:.92rem;color:#ffe066;}",
     ".cr-box{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;}.cr-tela{position:absolute;left:0;top:0;transition:transform .8s cubic-bezier(.45,0,.2,1);will-change:transform;}",
     ".cr-r{position:absolute;display:flex;flex-direction:column;border-radius:12px;background:#151a2e;box-shadow:inset 0 0 0 1.5px var(--pc,#a6acc8),0 3px 10px rgba(0,0,0,.4);overflow:hidden;opacity:0;transform:scale(.86);transition:opacity .35s,transform .5s cubic-bezier(.2,1.3,.4,1);}",
+    // 🌌 (12 dic 2026) il campo blu notte di Gemini nei riquadri delle rose (SFONDI_FANTA.rose): il bordo col colore di chi la possiede passa sopra il campo
+    ".cr.cr-foto .cr-f{background:linear-gradient(rgba(6,9,22,.14),rgba(6,9,22,.14)),url(carte/asta/campo-rose.webp) center/100% 100% no-repeat;}.cr.cr-foto .cr-r::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--pc,#a6acc8);}.cr.cr-foto .cr-r.primo::after{box-shadow:inset 0 0 0 2.5px #ffc247;}",
     ".cr-r.su{opacity:1;transform:none;}.cr-r.primo{box-shadow:inset 0 0 0 2.5px #ffc247,0 0 18px rgba(255,194,71,.45);}",
     ".cr-t{flex:none;display:flex;align-items:center;gap:5px;height:24px;padding:0 8px 0 3px;font-size:.8rem;background:linear-gradient(90deg,var(--pc,#a6acc8) 0 5px,rgba(255,255,255,.07) 5px);}",
     ".cr-t img{flex:none;width:19px;height:19px;margin-left:5px;border-radius:50%;box-shadow:0 0 0 1.5px var(--pc,#a6acc8);}.cr-t b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;}.cr-t i{flex:none;font-style:normal;font-weight:900;color:#ffe066;}",
@@ -5288,12 +5292,28 @@
   // telefoni alti avanzava spazio sotto le partite); a circa 1,68 il campo disegnato ha le proporzioni vere
   var CAMPO_ALTO = 1.8, CAMPO_PIENO = true;   // 📐 (CAMPO_PIENO: il campo della giornata da un bordo all'altro dello schermo; false = dentro il riquadro, come prima del 9 dic 2026)
   var CR_PRIMA = 700, CR_PASSO = 1300, CR_SALE = 800, CR_FINE = 2200;
+  // 🌌🏟️ (12 dic 2026, il proprietario: le rose «appaiono praticamente su uno sfondo nero», negli scambi «quel classico schermino nero… che a me non fa impazzire»)
+  // le immagini ferme di Gemini: il campo blu notte nei riquadri della classifica delle rose e lo stadio sfocato dietro gli scambi. Si caricano all'inizio
+  // del fanta e si decodificano una volta sola; finché non sono pronte (o se il file non c'è) resta il fondo scuro di prima. Interruttori: false = come prima
+  var SFONDI_FANTA = { rose: true, scambi: true }, FOTO_FANTA = {};
+  function precaricaSfondiFanta() {
+    [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"]].forEach(function (x) {
+      if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]]) return;
+      var o = FOTO_FANTA[x[0]] = { ok: false, dopo: [] }, im = new Image(), pronto = function () { o.ok = true; o.dopo.forEach(function (f) { try { f(); } catch (e) {} }); o.dopo = []; };
+      im.onload = function () { if (im.decode) im.decode().then(pronto, pronto); else pronto(); }; im.onerror = function () { o.dopo = []; };
+      im.src = x[1]; o.im = im;
+    });
+  }
+  function conSfondo(k, nodo, classe) {   // la classe quando l'immagine è pronta (subito se lo è già)
+    precaricaSfondiFanta(); var o = FOTO_FANTA[k]; if (!o || !nodo) return;
+    if (o.ok) nodo.classList.add(classe); else o.dopo.push(function () { nodo.classList.add(classe); });
+  }
   function classificaRose(R, ordine, poi) {
     var el = R.el, n = ordine.length, righe = Math.max(1, Math.ceil(n / 2)), vis = Math.min(2, righe), GAP = 8;
     var tela = el("div", { class: "cr-tela" }), box = el("div", { class: "cr-box" }, [ tela ]);
     R.clas = el("div", { class: "cr" }, [ el("div", { class: "cr-tit", text: OVR.on ? "⭐ Dalla più debole alla più forte" : "💰 Dalla più scarsa alla più forte" }), box ]);
     if (R.board) R.board.style.display = "none"; R.campoBox.style.display = "none";
-    R.radice.insertBefore(R.clas, R.gio);
+    R.radice.insertBefore(R.clas, R.gio); conSfondo("rose", R.clas, "cr-foto");
     var W = box.clientWidth || 340, H = box.clientHeight || 420, cw = Math.min((W - GAP) / 2, 230), rh = Math.min((H - GAP * (vis - 1)) / vis, 340);   // (il giusto per farle vedere: sui telefoni grandi non diventano enormi)
     var x0 = (W - (2 * cw + GAP)) / 2; W = 2 * cw + GAP; box.style.height = (vis * rh + (vis - 1) * GAP) + "px"; box.style.flex = "none"; box.style.margin = "auto 0"; tela.style.left = x0 + "px"; tela.style.width = W + "px";   // (al centro dello spazio)
     // 🃏 le figurine vere (col busto) in formazione, quattro file: l'attaccante in alto, i due centrocampisti, il difensore, il portiere dietro (il proprietario:
@@ -13363,6 +13383,7 @@
 
   // ---------- SINGOLO TELEFONO ----------
   function avviaFanta(t) {
+    precaricaSfondiFanta();   // 🌌🏟️
     var st = {
       formato: "fanta", stagione: stagioneDi(t.impostazioni), sessione: nuovaSessione(), asta: null, giriVuoti: 0, salto: 1, giornata: !(t.impostazioni && t.impostazioni.giornata === false),   // ⚽ la giornata dopo l'asta (di partenza sì)
       giornate: giornateDi(t.impostazioni),   // 🏆 1 giornata o 3 (di partenza 1; le 3 spente dal 16 nov 2026)
@@ -13748,7 +13769,7 @@
     var M = MERC && MERC.chiave === kM && document.body.contains(MERC.s) ? MERC : null;
     if (!M) {
       M = MERC = { chiave: kM, nf: S.nf || 0, pag: 0, gio: 0, sel: { con: null, loro: [], miei: [] }, visti: {} };
-      M.s = t.schermata({ chiara: true }); M.s.classList.add("sc-merc", "mc");
+      M.s = t.schermata({ chiara: true }); M.s.classList.add("sc-merc", "mc"); conSfondo("scambi", M.s, "mc-foto");
       M.tempo = el("span", { class: "sc-tempo" }); M.capo = el("span", { class: "mc-capo" });
       M.s._contenuto.appendChild(el("div", { class: "sc-testa" }, [ el("b", { text: "🔄 Scambi" }), M.capo, M.tempo ]));
       M.rose = el("div", { class: "mc-rose" }); M.mia = el("div"); M.partite = el("div", { class: "mc-partite" });
@@ -14516,6 +14537,7 @@
 
   // ---------- DISEGNO CONDIVISO FANTACALCIO (host e ospiti) ----------
   function disegnaFantaVM(t, vm, cb) {
+    precaricaSfondiFanta();   // 🌌🏟️
     (vm.giocatori || []).forEach(function (g) { if (g.omino) OMINI_VISTI[g.id] = g.omino; });   // (se divento io il vice, gli avatar ce li ho già)
     COPPIE_ORA = vm.coppie || null;   // 🆚
     NOME_CHI = false;   // 🏷️ (tolta l'8 nov 2026)

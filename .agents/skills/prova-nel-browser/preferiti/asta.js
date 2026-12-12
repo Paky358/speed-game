@@ -1328,6 +1328,7 @@
     var n0 = vm(C).busta.n; await W.dorme(800);
     await W.ricarica("Paky"); senzaAnimazioni(win("Paky"));
     if (!await W.aspetta(function () { var w = win("Paky"); return w && bott(w, ".st-bf-tasti .btn", /Passo/); }, 20000)) no("dopo la ricarica Paky non ritrova la busta da scrivere («" + T(win("Paky")).slice(-140) + "»)");
+    await W.aspetta(function () { return vm(C).busta; }, 15000);   // (12 dic 2026: la foto arriva a Giulia un attimo dopo il tasto di Paky)
     var b = vm(C).busta; if (!b || b.sp) no("dopo la ricarica non c'è la busta: " + JSON.stringify(b));
     x.push("Paky ricarica: la busta riparte (" + n0 + " → " + b.n + ")");
     var ru = null, spareggio = false, t0 = Date.now();
