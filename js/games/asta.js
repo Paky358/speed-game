@@ -1052,7 +1052,7 @@
     ".st-pag.st-bf.vince .st-bf-pos{font-size:1.15rem;color:#ffc247;}.st-pag.st-bf.vince .st-bf-tot{font-size:3.2rem;}.st-pag.st-bf.vince .st-bf-nome{font-size:1.75rem;}.st-pag.st-bf.vince .st-bf-v{box-shadow:0 0 0 2px #ffc247;}",
     // 🏆 (12 dic 2026) il campione dopo le pagelle: a pari merito i campioni uno sotto l'altro, i 5 in una fila; il palco di Gemini se c'è (classe foto)
     ".st-pag.st-bf.st-bfc.pari .st-bf-busti{max-width:560px;}.st-pag.st-bf.st-bfc.pari .st-bf-tot{font-size:2.3rem;}.st-pag.st-bf.st-bfc.pari .st-bf-nome{font-size:1.3rem;}.st-bfc-uno{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%;}.st-pag.st-bf.st-bfc.pari .st-bfc-uno{padding-top:clamp(12px,4vh,34px);}",
-    ".st-bfc-rb{font-size:.85rem;font-weight:800;color:#ffd8a8;}.st-pag.st-bf.st-bfc.foto{background:linear-gradient(rgba(8,10,24,.35),rgba(8,10,24,.55)),url(carte/asta/palco-campione.webp) center/cover no-repeat;}",
+    ".st-bfc-rb{font-size:.85rem;font-weight:800;color:#ffd8a8;}.st-pag.st-bf.st-bfc.foto{background:linear-gradient(rgba(8,10,24,.62),rgba(8,10,24,.38) 45%,rgba(8,10,24,.2) 75%,rgba(8,10,24,.45)),url(carte/asta/palco-campione.webp) center/cover no-repeat;}.st-pag.st-bf.st-bfc.foto .st-bf-pos,.st-pag.st-bf.st-bfc.foto .st-bf-tot,.st-pag.st-bf.st-bfc.foto .st-bf-nome,.st-pag.st-bf.st-bfc.foto .st-bfc-rb,.st-pag.st-bf.st-bfc.foto .st-bf-g3{text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.7);}.st-pag.st-bf.st-bfc.foto .st-bf-busti small,.st-pag.st-bf.st-bfc.foto .st-bf-busti b{text-shadow:0 1px 3px rgba(0,0,0,.9);}",
     ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
     // 📋 le pagelle di prima in un foglio, dal podio
     ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 22px;}.st-podio-tasti .st-premi-tasto{margin:0;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
@@ -1711,6 +1711,33 @@
   // stile del campo: le disegna il gioco, in 3D come le porte (panchine() in stadioFondo). In metri: PAN_V0 e PAN_V1 da dove a dove stanno oltre la linea
   // laterale, PAN_L quanto sono lunghe, PAN_DX quanto è lontano dalla metà campo il loro centro; PAN_Y dove comincia la tribuna di destra (più indietro, per fare posto)
   var PANCHINE = true, PAN_V0 = 2.6, PAN_V1 = 4.8, PAN_L = 7, PAN_DX = 9, PAN_Y = 0.06 - 6.8 / 77.27;
+  // 📺 LO STACCO SULLA PANCHINA (12 dic 2026, il proprietario: «facciamo che solo a volte si vede la panchina esultare, magari per i gol decisivi delle
+  // squadre»). Dopo un gol DECISIVO, nel tempo dell'esito che c'era già (non allunga niente), la telecamera stacca sulla panchina di chi ha segnato:
+  // allenatore e riserve esultano. «Decisivo» si sa SOLO da quello che è già successo (MAI da come finirà la partita, se no lo stacco direbbe che non
+  // arrivano altri gol): il gol che PAREGGIA o che PORTA IN VANTAGGIO, dal minuto minutoStacco (con più giocatori si vedono più gol, quindi solo quelli
+  // più tardi: 2-3 giocatori sempre, 4-6 dal 46', 7 e più dal 70'), al massimo STACCO_MAX a giornata (contati in ordine). Misurato su 210 giornate vere:
+  // in media 2,3-3,6 stacchi a giornata, giornate senza nessuno 4%. Niente stacco col VAR e quando subito dopo si toglie la maglia (è la stessa esultanza).
+  // Deciso all'inizio della giornata, dalla lista: uguale su tutti i telefoni, anche per chi entra dopo. STACCO_PANCHINA = false: come prima
+  var STACCO_PANCHINA = true, STACCO_MAX = 4, STACCO_Z = 6.2, STACCO_ZPC = 5;
+  // 🖥️ (12 dic 2026, il proprietario: «e sì, dobbiamo disegnarle anche su PC») sul computer il campo è di traverso, come in TV: le panchine sul lato lontano,
+  // viste di fronte (panchinePC), più strette perché lì il bordo del campo è poco: PC_V0 e PC_V1 da dove a dove (metri oltre la linea), PC_KV quanto si
+  // avvicinano alla linea allenatore e riserve. PANCHINE_PC = false: sul computer come prima
+  var PANCHINE_PC = true, PC_V0 = 1.5, PC_V1 = 3.7, PC_KV = 0.7, PC_HB = 1.25, PC_SU = 0.075;   // (PC_HB: le panchine un po' più alte, come gli omini; PC_SU: quanto sale la telecamera oltre il bordo lontano, per vederle)
+  function minutoStacco(n) { return n <= 3 ? 0 : n <= 6 ? 46 : 70; }
+  function segnaStacchi(lista, n) {
+    var fatti = 0, m0 = minutoStacco(n);
+    lista.forEach(function (x) {
+      if (!x || !x.e) return; x.stacco = false;
+      if (!STACCO_PANCHINA || x.sp || !x.focus || x.via || x.lampo || fatti >= STACCO_MAX) return;
+      var e = x.e, P = x.P, i, j, pre = [0, 0];
+      if (!(e.t === "gol" || e.t === "rig" || e.t === "aut") || e.varOk || !e.r || !P || !P.ev || e.m < m0) return;
+      i = P.ev.indexOf(e); for (j = i - 1; j >= 0; j--) if (P.ev[j].r && /^(gol|rig|aut)$/.test(P.ev[j].t)) { pre = P.ev[j].r; break; }   // (il risultato prima del gol)
+      var sq = e.r[0] > pre[0] ? 0 : 1, d = e.r[sq] - e.r[1 - sq];
+      if (d !== 0 && d !== 1) return;   // (pareggia o passa avanti)
+      var nx = P.ev[i + 1]; if (nx && nx.come === "maglia" && nx.chi === e.chi && nx.m === e.m) return;   // (👕 la maglia tolta continua l'esultanza)
+      x.stacco = true; fatti++;
+    });
+  }
   // 🧔 GLI ALLENATORI VERI (11 dic 2026, il proprietario: «la panchina con le facce degli allenatori giuste, anche se si vedranno poco»): chi allena
   // oggi ogni squadra (Wikipedia «Serie A 2026-2027» e un giornale di dicembre, d'accordo) e il suo aspetto dalle foto libere di Wikipedia e Commons.
   // Come le facce dei calciatori: p pelle 1-7, c capelli, t taglio, b barba, cb colore della barba, f viso; in più occ = occhiali in panchina,
@@ -1856,6 +1883,7 @@
   }
   function festaPanchina(sc, p) {   // l'allenatore e chi si scalda: dalla festa in poi (p0: da quando; chi correva si ferma lì dov'era)
     if (!sc) return null;
+    if (sc.stacco) return { sq: sc.stacco.sq, ph: sc.stacco.ph, p0: 1 };   // 📺 (lo stacco: la festa va avanti col tempo dello stacco)
     var t = sc.rete != null ? (sc.festT ? sc.festT[0] : sc.rete + 0.02) : sc.tipo === "rig" && sc.sqN ? sc.dunque + 0.02 : null, f = t != null && p >= t ? { sq: sc.rete != null ? "A" : "D", ph: p, p0: t } : null;
     if (sc.dopoVar) return { sq: sc.dopoVar.sq, ph: sc.dopoVar.ph, p0: f ? f.p0 : sc.dopoVar.p };
     return f;
@@ -5567,6 +5595,7 @@
     var lista = listaMomenti(A, righe, gioDi, veloce);
     R.golDi = {}; R.belli = []; R.zona = false; R.fischiato = false; R.capi = []; R.capoId = null; R.rec = A.rec || 4; R.risOrd = {};
     R.gioVel = veloce ? sceltaVeloce(lista) : taglioGiornata(lista);
+    segnaStacchi(lista, righe.length);   // 📺 (i gol decisivi: lo stacco sulla panchina)
     var i = 0;
     // i gol delle partite dove nessuno di voi ha giocatori non fermano niente: i loro risultati si aggiornano in alto mentre si guarda
     // l'azione dopo (quelli della stessa partita dell'azione subito, così il risultato nella barra è già giusto); all'intervallo e al
@@ -6205,7 +6234,7 @@
         passi.push({ avviso: ["✅ GOL CONVALIDATO!", { fuorigioco: "posizione regolare", fallo: "nessun fallo in attacco", mano: "nessun tocco di mano" }[e.varOk] || "il VAR conferma"], ms: 1100, resta: true });
         passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); festaVar("A", 0); }, ms: T[3], resta: true, gufoEsito: true });
       }
-    } else passi.push({ ms: T[3], resta: true });   // (l'esito resta un po')
+    } else passi.push({ ms: T[3], resta: true, stacco: !!x.stacco && !nega });   // (l'esito resta un po')   // 📺 (nei gol decisivi: lo stacco sulla panchina, nello stesso tempo)
     }
     function esegui(i) {
       if (!vivoRivela(R)) return;
@@ -6222,6 +6251,10 @@
       }
       if (q.varFg && !inRitardo(R) && R.az.fotoVar) R.az.fotoVar(sc);
       if (q.fai) q.fai();
+      if (q.stacco) {   // 📺 (chi è rimasto indietro e recupera salta lo stacco, come le altre scene)
+        var stV = !inRitardo(R) && !!R.az.stacco; if (window.SG_PROVA_STACCO) try { window.SG_PROVA_STACCO({ casa: P.c, m: e.m, ms: q.ms * vv, visto: stV }); } catch (er) {}   // (solo le prove: pg1)
+        if (stV) R.az.stacco(sc, R, q.ms * vv);
+      }
       if (q.avviso) { if (q.fermo) { if (q.fermoP != null) R.az.foto(q.fermo, q.fermoP); else R.az.fermo(q.fermo); } avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
       if (gufo && q.gufoApri != null) R.dopo(q.gufoApri * vv, function () { gufoApri(R, gufo); });
       if (gufo && q.gufoEsito) R.dopo(300 * vv, function () { gufoEsito(R, gufo); });
@@ -9717,6 +9750,7 @@
       var Y0 = -0.35, Y1 = 1.35, Xc = fondoX(5.5), j, pista = sc && sc.pista && SPALTI.stato === 2 ? sc.pista : null;
       var T0 = sc ? (sc.min || 0) * 13.1 + p * 6 : 0;   // 🪑 (i secondi di chi è in panchina: dal minuto e dall'azione, MAI dall'ora del telefono: uguali per tutti)   // (la pista solo con gli spalti di Gemini)
       var XS0 = -0.02, XS1 = 1.02;
+      if (lato === "pc") { panchinePC(sc, p); ctx.restore(); return; }   // 🖥️ (sul computer solo le panchine)
       function ovale(BC, BL, salta, saltaO, OSP) {   // 🏃 (10 dic 2026, il proprietario: «sta anche davanti e dietro… deve effettivamente sembrare tonda. Se no… è meglio non farla»)
         // la pista vera: l'anello dei 400 metri (due rettilinei di 84,39 m e due curve col raggio di 36,5 m: il campo ci sta dentro, la bandierina a un metro
         // dalla prima corsia), 8 corsie. Le tribune la seguono tutto intorno a 3 m (di lato in penombra, come negli altri stadi) e dietro la porta lontana
@@ -9853,9 +9887,50 @@
         if (!lista[0].vista && !lista[1].vista && !sc.secondo) return;
         persone(gente);
       }
+      function panchinePC(sc, p) {   // 🖥️ le due panchine sul computer: sul lato lontano del campo (in alto), viste di fronte come dalla telecamera della TV, con lo
+        // stesso posto lungo il campo (PAN_DX), gli stessi colori (sedili della squadra di casa, il tetto trasparente del colore della squadra della panchina) e
+        // davanti l'allenatore e chi si scalda (persone). Dietro, il muro buio dello stadio coi cartelloni. In pixel dello schermo, dalla telecamera
+        var z = CAM.z, kH = 1.3 * UU * z * PC_HB, L2 = PAN_L / 2, V0 = PC_V0, V1 = PC_V1;
+        function S(X, V, H) { var x = X * A.w, y = (0.06 - V / 77.27) * A.h; return [A.w / 2 + (x - CAM.cx) * z, A.h / 2 + (y - CAM.cy) * z - (H || 0) * kH]; }
+        function M(X, u) { return X + u / 111.7; }
+        function quad(a, b, c, d, col) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
+        function blocco(X, u0, u1, V, h0, h1, col) { quad(S(M(X, u0), V, h1), S(M(X, u1), V, h1), S(M(X, u1), V, h0), S(M(X, u0), V, h0), col); }   // (un pannello dritto, di fronte)
+        if (S(0.5, 0, 0)[1] < -4 || S(0.5, V1 + 1, 3)[1] > A.h + 4) return;   // (il bordo lontano non si vede)
+        var cC = coloriSquadra(sc.sqCasa) || [(sc.kCasa || ka).a, (sc.kCasa || ka).b], cF = coloriSquadra(sc.sqFuori) || [(sc.kFuori || kd).a, (sc.kFuori || kd).b];
+        var SED = cC[0], sedT = hexMix(SED, "#ffffff", 0.2), sedN = hexMix(SED, "#000000", 0.3);
+        var muro = S(0.5, V1 + 0.9, 0)[1];   // il muro dello stadio dietro le panchine, coi cartelloni luminosi
+        ctx.fillStyle = "#151b2a"; ctx.fillRect(0, Math.min(muro, -2) - A.h * z, A.w, Math.max(0, muro + 2) + A.h * z);
+        ctx.fillStyle = "rgba(120,140,190,.07)"; for (var r = 1; r < 9; r++) { var yr = muro - (1.6 + r * 0.95) * kH; if (yr > -3) ctx.fillRect(0, yr, A.w, Math.max(1, 0.32 * kH)); }   // (le file della tribuna, in penombra)
+        var cb = S(0.5, V1 + 0.9, 0.95)[1], ka2 = (sc.kA || ka).a, kd2 = (sc.kD || kd).a;
+        for (var j = 0; j < 12; j++) { var x0 = S(j / 12, 0, 0)[0], x1 = S((j + 1) / 12, 0, 0)[0]; ctx.fillStyle = hexMix(j % 2 ? kd2 : ka2, "#0b1020", 0.35); ctx.fillRect(x0 + 1, cb, x1 - x0 - 2, muro - cb); ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(x0 + 1, cb + (muro - cb) * 0.42, x1 - x0 - 2, Math.max(1, (muro - cb) * 0.14)); }
+        var gente = [];
+        [{ s: "c", X: 0.5 + PAN_DX / 111.7, c: cC }, { s: "f", X: 0.5 - PAN_DX / 111.7, c: cF }].forEach(function (b) {
+          var X = b.X, aS = S(M(X, -L2 - 2), 0, 0), aD = S(M(X, L2 + 2), 0, 0);
+          if (aD[0] < -4 || aS[0] > A.w + 4) return;
+          // l'area tecnica: la riga tratteggiata a un metro dalla linea
+          var lw = Math.max(0.7, 0.08 * UU * z), a1 = S(M(X, -L2 - 1), V0 - 0.2, 0), a2 = S(M(X, -L2 - 1), 0.75, 0), a3 = S(M(X, L2 + 1), 0.75, 0), a4 = S(M(X, L2 + 1), V0 - 0.2, 0);
+          ctx.save(); ctx.strokeStyle = "rgba(246,250,242,.75)"; ctx.lineWidth = lw; ctx.setLineDash([lw * 3, lw * 2.5]); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.lineTo(a3[0], a3[1]); ctx.lineTo(a4[0], a4[1]); ctx.stroke(); ctx.restore();
+          quad(S(M(X, -L2), V1, 0), S(M(X, L2), V1, 0), S(M(X, L2), V0 - 0.35, 0), S(M(X, -L2), V0 - 0.35, 0), "#3a3e48");   // il pavimento
+          blocco(X, -L2, L2, V1, 0, 2.3, "#2b2f39");   // la parete di fondo
+          [[V1 - 0.45, 0.42], [V0 + 0.55, 0.12]].forEach(function (fl) {   // i sedili: due file (quella dietro sul gradino)
+            var V = fl[0], h = fl[1], n = Math.round((PAN_L - 0.8) / 0.68) + 1;
+            if (h > 0.2) quad(S(M(X, -L2 + 0.05), V + 0.5, h), S(M(X, L2 - 0.05), V + 0.5, h), S(M(X, L2 - 0.05), V - 0.4, h), S(M(X, -L2 + 0.05), V - 0.4, h), "#30343e");   // (il gradino)
+            if (h > 0.2) blocco(X, -L2 + 0.05, L2 - 0.05, V - 0.4, 0, h, "#23262e");
+            for (var i = 0; i < n; i++) { var u = -L2 + 0.4 + i * 0.68; blocco(X, u - 0.24, u + 0.24, V + 0.15, h + 0.45, h + 1.3, i % 2 ? SED : sedN); quad(S(M(X, u - 0.25), V + 0.1, h + 0.46), S(M(X, u + 0.25), V + 0.1, h + 0.46), S(M(X, u + 0.25), V - 0.3, h + 0.46), S(M(X, u - 0.25), V - 0.3, h + 0.46), sedT); }
+          });
+          [-L2 + 0.08, L2 - 0.08].forEach(function (u) { blocco(X, u - 0.07, u + 0.07, V0 - 0.3, 0, 2.0, "#4a4f5b"); });   // i due pali davanti
+          // il tetto: trasparente, del colore della squadra della panchina (si vede chi c'è sotto), con la mantovana davanti
+          var T = b.c[0], T2 = b.c[1] || "#ffffff";
+          ctx.globalAlpha = 0.5; quad(S(M(X, -L2 - 0.05), V1, 2.3), S(M(X, L2 + 0.05), V1, 2.3), S(M(X, L2 + 0.05), V0 - 0.4, 2.0), S(M(X, -L2 - 0.05), V0 - 0.4, 2.0), T); ctx.globalAlpha = 1;
+          blocco(X, -L2 - 0.05, L2 + 0.05, V0 - 0.4, 1.76, 2.02, hexMix(T, "#000000", 0.15)); blocco(X, -L2 - 0.05, L2 + 0.05, V0 - 0.4, 1.84, 1.9, T2);
+          gente.push({ X: X + (0.5 + 1.6 * Math.sin((T0 + (b.s === "c" ? 0 : 7)) * 0.33)) / 111.7, v: 1.45, s: b.s, all: true });
+        });
+        persone(gente);
+      }
       function persone(gente) {   // 🧍 l'allenatore e chi si scalda: omini come quelli in campo, dal più lontano al più vicino
         var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, FP = festaPanchina(sc, p), festa = FP ? FP.sq : null, fph = FP ? FP.ph : p;   // 📣 (festaPanchina: chi segna, sqN.A, autogol compreso; nel rigore parato o sbagliato chi difende; dopo il VAR chi l'ha avuta vinta)
-        if (sc.secondo) {   // 🏃 nel secondo tempo: 3 riserve vere per squadra, avanti e indietro lungo la linea laterale (corsa, allungamenti, skip)
+        var ST = sc.stacco;   // 📺 (lo stacco: le riserve di chi ha segnato davanti alla sua panchina, anche nel primo tempo)
+        if (sc.secondo || ST) {   // 🏃 nel secondo tempo: 3 riserve vere per squadra, avanti e indietro lungo la linea laterale (corsa, allungamenti, skip)
           var RS = riserveScena(sc);
           ["c", "f"].forEach(function (s) {
             var lr = (s === "c") === casaA ? "A" : "D", l = RS[lr] || [], xa = s === "c" ? 0.645 : 0.205, xb = xa + 0.15, T1 = FP ? (sc.min || 0) * 13.1 + FP.p0 * 6 : T0;   // (T1: alla festa chi corre si ferma lì dov'era)
@@ -9869,13 +9944,16 @@
               var dv = mov > 0 ? 1 : -1;
               if (FP) { o = {}; if (FP.sq === lr) { o.braccia = 0.85 + 0.15 * Math.abs(Math.sin(fph * 50 + i)); o.salto = 0.2 * Math.abs(Math.sin(fph * 38 + i * 1.3 + (s === "c" ? 0 : 2))); } else o.capo = 1; }   // 📣 (11 dic 2026) alla festa della loro squadra le riserve si fermano ed esultano; quelle dell'altra si fermano, le mani nei capelli
               if (window.SG_PROVA_RIS) try { window.SG_PROVA_RIS({ s: s, lr: lr, x: x, o: o }); } catch (x1) {}   // (solo le prove: tf1)
-              gente.push({ X: x, v: 2.1 + 0.8 * i, s: s, r: r, o: o, dir: dv, n: 60 + i + (s === "c" ? 0 : 5) });
+              var vR = 2.1 + 0.8 * i;
+              if (ST) { if (s !== ST.lato) { if (!sc.secondo) return; } else { x = (s === "c" ? 0.5 + PAN_DX / 111.7 : 0.5 - PAN_DX / 111.7) + (A.pv ? [-3.8, -0.7, 3.2] : [-3.3, -1.4, 3.3])[i] / 111.7; vR = (A.pv ? [0.45, 1.85, 0.95] : [1.0, 0.6, 1.1])[i]; dv = i === 1 ? 1 : -1; } }   // 📺
+              gente.push({ X: x, v: vR, s: s, r: r, o: o, dir: dv, n: 60 + i + (s === "c" ? 0 : 5) });
             });
           });
         }
+        if (ST) gente.forEach(function (g) { if (g.all && g.s === ST.lato) g.X = (g.s === "c" ? 0.5 + PAN_DX / 111.7 : 0.5 - PAN_DX / 111.7) + 0.9 / 111.7; });   // 📺 (nello stacco l'allenatore in mezzo alle riserve, mai sopra una di loro)
         gente.sort(function (a, b) { return a.X - b.X; });
         gente.forEach(function (g) {
-          var Y = 0.06 - g.v / 77.27, bs = base(g.X, Y), q = campoSchermo(bs[0], bs[1]);
+          var Y = 0.06 - g.v * (A.pv ? 1 : PC_KV) / 77.27, bs = base(g.X, Y), q = A.pv ? campoSchermo(bs[0], bs[1]) : [A.w / 2 + (bs[0] - CAM.cx) * CAM.z, A.h / 2 + (bs[1] - CAM.cy) * CAM.z, 1];   // 🖥️ (sul computer senza prospettiva)
           if (q[0] < -60 || q[0] > A.w + 60 || q[1] < -10 || q[1] > A.h + 140) return;
           var kit, o, uk = UU;
           if (g.all) {   // l'allenatore: cammina piano davanti alla panchina, ogni tanto indica o alza le braccia; al gol esulta, o le mani nei capelli
@@ -9891,7 +9969,7 @@
             o.asp = as || null; o.pelle = as ? as.pelle : ap.pelle; o.capelli = ap.capelli; o.stile = ap.stile; o.scarpe = ap.scarpe; if (g.r && g.r.num != null) o.num = g.r.num;
             if (as && as.alt) uk = UU * as.alt;
           }
-          bb(bs[0], bs[1]);
+          if (A.pv) bb(bs[0], bs[1]); else { ctx.save(); ctx.setTransform(A.d * CAM.z, 0, 0, A.d * CAM.z, A.d * (A.w / 2 - CAM.cx * CAM.z), A.d * (A.h / 2 - CAM.cy * CAM.z)); }
           var cp = g.all && ALL_VERI[g.s === "c" ? sc.sqCasa : sc.sqFuori], lg = cp ? (cp.corp === "robusto" ? 1.1 : cp.corp === "magro" ? 0.94 : 1) : 1;   // (robusto un po' più largo, magro un po' più stretto)
           if (lg !== 1) { ctx.translate(bs[0], bs[1]); ctx.scale(lg, 1); ctx.translate(-bs[0], -bs[1]); }
           omino(bs[0], bs[1], uk, g.dir, kit, o); ctx.restore();
@@ -10116,6 +10194,7 @@
     }
     ALTO.dopo = function () { if (!A.sc && !A.raf && A.w && document.body.contains(cv)) disegna(null, 0); };   // (le foto arrivano mentre si guarda il campo intero: subito)
     function camera(sc, p) {
+      if (sc && sc.stacco) return camStacco(sc);   // 📺
       if (!sc) return A.pv ? { cx: A.w / 2, cy: A.h * 0.644, z: 1.45 } : { cx: A.w / 2, cy: A.h / 2, z: 1 };   // (📐 il campo intero: tutto il campo grande, dalla fascia dello stadio in alto alla porta in basso staccata dal bordo)
       var z = (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0);
       var bx = 0, by = 0, k, q, s;
@@ -10128,8 +10207,31 @@
       if (sc.guarda) { var qGu = lungo(sc.guarda.pts, p), sGu = P(sc, qGu[1], qGu[2]); cx += (sGu[0] - cx) * 0.8; cy += (sGu[1] - cy) * 0.8; }   // 👕 (22 nov 2026: l'esultanza senza maglia: su chi esulta, non sul pallone in rete)
       var lo = A.w / 2 - A.kx * A.w / 2 + hw, hi = A.w / 2 + A.kx * A.w / 2 - hw;   // (📐 il campo più largo: la telecamera ci arriva tutta)
       var su = A.pv && sc.verso < 0, sT = PROSP_K + PROSP_FASCIA * (1 - PROSP_K), cyF = (0.04 + 0.03 * 0.92) * A.h + (A.h / 2 - (A.h - (1 / sT - 1) * A.h / (1 - PROSP_K))) / z;   // (📐 verso l'alto: la linea di fondo al massimo a PROSP_FASCIA dall'alto)
-      return { cx: Math.max(lo, Math.min(hi, cx)), cy: Math.max(su ? Math.min(cyF, A.h - hh) : hh, Math.min(A.h - hh, cy)), z: z };
+      var hhS = hh - (!A.pv && PANCHINE && PANCHINE_PC ? PC_SU * A.h : 0);   // 🖥️ (sul computer la telecamera sale un po' oltre il bordo lontano: lì ci sono le panchine)
+      return { cx: Math.max(lo, Math.min(hi, cx)), cy: Math.max(su ? Math.min(cyF, A.h - hh) : hhS, Math.min(A.h - hh, cy)), z: z };
     }
+    function camStacco(sc) {   // 📺 la telecamera sulla panchina di chi ha segnato (k: da 0 a 1 nello stacco, si avvicina un poco)
+      var st = sc.stacco, Xb = 0.5 + (st.lato === "c" ? 1 : -1) * PAN_DX / 111.7, k = liscio(st.k || 0), b;
+      if (A.pv) { b = base(Xb, 0.06 - (PAN_V0 + 0.9) / 77.27); return { cx: b[0], cy: b[1], z: STACCO_Z * (1 + 0.1 * k) }; }
+      b = base(Xb, 0.06 - (PC_V0 + 0.3) / 77.27); return { cx: b[0], cy: b[1] - 1.15 * 1.3 * UU, z: STACCO_ZPC * (1 + 0.1 * k) };
+    }
+    A.stacco = function (sc, R, ms) {   // 📺 lo stacco: tanto quanto l'esito (ms), col tempo di gioco (uguale su tutti i telefoni)
+      if (!sc || !document.body.contains(cv)) return;
+      var s2 = A.conStacco(sc, 0); if (!s2) return;
+      A.ferma(); A.sc = s2;
+      var g0 = R.g(), D = Math.max(300, ms);
+      (function passo() {
+        if (!document.body.contains(cv) || A.sc !== s2) { A.raf = 0; return; }
+        var dt = Math.max(0, R.g() - g0); s2.stacco.k = Math.min(1, dt / D); s2.stacco.ph = 1 + dt / 6000; disegna(s2, 1);
+        A.raf = dt < D ? requestAnimationFrame(passo) : 0;
+      })();
+    };
+    A.conStacco = function (sc, k) {   // (la scena con lo stacco: chi esulta e la sua panchina; anche per le foto e le prove)
+      var f = festaPanchina(sc, 1); if (!f) return null;
+      var casaA = !sc.sqN || sc.sqN.A === sc.sqCasa, s2 = {}, c; for (c in sc) s2[c] = sc[c];
+      s2.stacco = { lato: (f.sq === "A") === casaA ? "c" : "f", sq: f.sq, k: k || 0, ph: 1 + (k || 0) / 6 }; if (!s2.folla) s2.folla = comparse(s2);
+      return s2;
+    };
     // ---- un omino in piedi: x, y = i piedi (pixel del campo); u = la misura; dir 1 guarda a destra, -1 a sinistra
     // o: { sw, sv: il passo (apertura delle gambe e quale va avanti), vr: quanto corre su e giù per lo schermo, salto (0-1), ruota (giro del corpo), giu (0 in piedi,
     //      1 disteso: le anche vanno a terra), calcio (-1 la gamba indietro, 1 il colpo), braccia (0-1), carta (il colore del cartellino), testa: niente se è vostro (la faccina la mette chi chiama) }
@@ -10505,8 +10607,9 @@
         ctx.save(); ctx.setTransform(d, 0, 0, d, 0, 0); var gE = ctx.createLinearGradient(0, 0, 0, h * 0.35); gE.addColorStop(0, "#22582a"); gE.addColorStop(1, "#2f7a37"); ctx.fillStyle = gE; ctx.fillRect(0, 0, w, h); ctx.restore();
         A.pj = true; campo(); stadioFondo("su", sc, p); if (!(sc && vrs(sc) < 0)) porta3D(false, "tutta", sc, p);
       } else {
-        if (cam.z < 1.01) { ctx.fillStyle = "#2f7a37"; ctx.fillRect(0, 0, w, h); }
+        if (cam.z < 1.01 || (sc && (sc.stacco || (PANCHINE && PANCHINE_PC)))) { ctx.fillStyle = "#2f7a37"; ctx.fillRect(-w, -h, w * 3, h * 3); }   // (📺 nello stacco si vede oltre il campo)
         if (A.fondo) ctx.drawImage(A.fondo, 0, 0, w, h);
+        if (sc && PANCHINE && PANCHINE_PC) stadioFondo("pc", sc, p);   // 🖥️ le panchine sul lato lontano
       }
       if (sc && sc.rete != null && p >= sc.rete && !A.pv) {   // la rete che si gonfia al gol
         var xr = vrs(sc) < 0 ? 0.03 : 0.97, gr = xr + (vrs(sc) < 0 ? -1 : 1) * 3.2 * 0.94 / 105, yr = 5.5 * 0.88 / 68;
@@ -10670,7 +10773,7 @@
         ctx.fillStyle = "rgba(6,12,30,.78)"; ctx.fillRect(0, yR, w, 34); scritta(tR, w / 2, yR + 23, fR, "#ffe066");
         ctx.fillStyle = "#e03131"; ctx.beginPath(); ctx.arc(14, rSu ? h - 48 : 48, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.font = "900 11px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.fillText("REPLAY · RALLENTATORE", 23, rSu ? h - 44 : 52);
       }
-      var ultima = null; sc.scritte.forEach(function (s) { if (p >= s.t && (!ultima || s.t >= ultima.t)) ultima = s; });
+      var ultima = null; if (!sc.stacco) sc.scritte.forEach(function (s) { if (p >= s.t && (!ultima || s.t >= ultima.t)) ultima = s; });   // (📺 nello stacco niente scritta sul campo)
       [ultima].forEach(function (s) {   // GOL!, PARATO!… che entrano grandi (solo l'ultima)
         if (!s) return;
         var z = 1 + 0.6 * Math.max(0, 1 - (p - s.t) * 7);
@@ -10909,7 +11012,7 @@
   // prima (una rosa alla volta, «Avanti ▶» di chi tiene la partita); dopo l'ultima UNA schermata «🏆 Vince la giornata» coi 5 mezzi busti del campione
   // (CAMPIONE_BUSTI; a pari merito i campioni uno sotto l'altro, 5 per fila), che va avanti da sola dopo CAMPIONE_MS, poi il podio. La foto da mandare
   // resta quella coi mezzi busti (FOTO_BUSTI). SFONDO_CAMPIONE: il palco di Gemini dietro il campione (carte/asta/palco-campione.webp), acceso quando arriva
-  var FINALE_BUSTI = false, CAMPIONE_BUSTI = true, FOTO_BUSTI = true, SFONDO_CAMPIONE = false, CAMPIONE_MS = 4200, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
+  var FINALE_BUSTI = false, CAMPIONE_BUSTI = true, FOTO_BUSTI = true, SFONDO_CAMPIONE = true, CAMPIONE_MS = 4200, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
   function bustiFin() { return FINALE_BUSTI && !window.__finaleVecchio; }
   function campioneFin() { return CAMPIONE_BUSTI && !window.__finaleVecchio; }
   function fischioFinale(R) {   // 90': le pagelle vere, una rosa alla volta, da chi ha fatto meno a chi ha fatto di più; poi il podio
@@ -11897,10 +12000,17 @@
     var per = pag.classList.contains("pc") || pag.classList.contains("pari") ? 5 : 3, gap = 6, cs = getComputedStyle(pag);
     var largo = pag.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), alto = pag.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (!(largo > 0 && alto > 0)) return;
-    var lo = 56, hi = Math.max(lo, Math.min(Math.floor((largo - gap * (per - 1)) / per), per === 5 ? 250 : 190));
-    function prova(w) { bus.forEach(function (bu) { bu.classList.add("misura"); bu.style.setProperty("--bfw", w + "px"); bu.style.width = bu.style.maxWidth = (w * per + gap * (per - 1) + 1) + "px"; }); return inn.offsetHeight <= alto; }
+    // 🏆 (12 dic 2026, il Cervello: sul telefono il campione da solo lasciava vuoto un terzo dello schermo) col campione da solo si prova anche 2 per fila
+    // (2, 2, 1) e si tiene quella che fa i mezzi busti più grandi, sempre senza scorrere
+    var pers = per === 3 && pag.classList.contains("st-bfc") ? [3, 2] : [per], best = null;
+    function prova(w) { bus.forEach(function (bu) { bu.classList.add("misura"); bu.style.setProperty("--bfw", w + "px"); bu.style.width = bu.style.maxWidth = (w * per + gap * (per - 1) + 1) + "px"; }); return inn.offsetHeight <= alto - (pers.length > 1 ? 36 : 0); }   // (col campione da solo un po' d'aria tra le parti)
     inn.style.gap = "";
-    if (!prova(hi)) { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (prova(m)) lo = m; else hi = m; } prova(lo); }
+    pers.forEach(function (pp) {
+      per = pp; var lo = 56, hi = Math.max(lo, Math.min(Math.floor((largo - gap * (per - 1)) / per), per === 5 ? 250 : 190));
+      if (!prova(hi)) { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (prova(m)) lo = m; else hi = m; } } else lo = hi;
+      if (!best || lo > best[1]) best = [per, lo];
+    });
+    per = best[0]; prova(best[1]);
     var resta = alto - inn.offsetHeight; if (resta > 20) inn.style.gap = Math.round(Math.min(40, 10 + resta / 6)) + "px";   // (sul telefono il limite è la larghezza: l'altezza che avanza va tra le parti)
   }
   // 🔤 (12 dic 2026, il Cervello: le scritte della foto «in Plus Jakarta Sans come tutto il resto») il carattere dell'app («SG Testo», da 200 a 800)

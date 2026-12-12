@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 595,
+    data: "12 dicembre 2026",
+    titolo: "📺 Mini Asta: la panchina che esulta",
+    descrizione: [
+      "📺 Dopo i gol che cambiano la partita (il pareggio o il sorpasso) la telecamera stacca per un attimo sulla panchina di chi ha segnato: l'allenatore e le riserve saltano di gioia. Succede solo qualche volta a giornata, e la giornata non dura di più.",
+      "🖥️ Sul computer ora si vedono anche le panchine, gli allenatori e chi si scalda, sul lato lontano del campo, come in TV.",
+      "🏆 Chi vince la giornata ora sta su un palco coi riflettori dorati, e sul telefono i suoi mezzi busti sono più grandi e riempiono la schermata."
+    ]
+  },
+  {
     v: 594,
     data: "12 dicembre 2026",
     titolo: "📋 Mini Asta: tornano le pagelle, i mezzi busti al campione",

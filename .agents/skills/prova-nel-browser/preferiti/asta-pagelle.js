@@ -67,6 +67,7 @@
     }
     if (vm(C).fase !== "fine") no("il fanta online non finisce");
     var L = W.finestra("Luca"), G = W.finestra("Giulia"), tutti = [P, G, L];
+    tutti.forEach(function (w) { w.__stacchi = []; w.__stVisti = 0; w.SG_PROVA_STACCO = function (o) { w.__stacchi.push(o.casa + " " + o.m + "' " + Math.round(o.ms)); if (o.visto) w.__stVisti++; }; });   // 📺 (lo stacco sulla panchina nei gol decisivi)
     // la classifica delle rose → la giornata (un «Salta» a testa), poi ⏩ su tutti i telefoni
     for (var i = 0; i < tutti.length; i++) { var w = tutti[i]; if (!await W.aspetta(function () { return q(w, ".st-rivela"); }, 15000)) no("niente classifica delle rose"); W.clicca(w, /Salta/); }
     if (!await W.aspetta(function () { return tutti.every(function (w) { return q(w, ".st-bar-vel"); }); }, 8000)) no("la giornata non parte su tutti i telefoni");
@@ -109,6 +110,11 @@
     bpg.click(); if (!await W.aspetta(function () { return q(P, ".st-pagf"); }, 3000)) no("«📋 Le pagelle» non si aprono");
     nBon += bonusOk(P, "pagelle dal podio (Paky)");
     x.push("fischio finale: " + carte + " pagelle, ognuna aspettata da Luca e passata al tocco di Paky; poi il campione «" + campione + "» a mezzi busti su tutti, senza tasti, e da solo il podio; «📋 Le pagelle» dal podio");
+    // 📺 (12 dic 2026, lavoro N) lo stacco sulla panchina: gli stessi gol, la stessa panchina e lo stesso tempo su tutti i telefoni (al massimo 4)
+    var sP = P.__stacchi.join(" / "), sL = L.__stacchi.join(" / ");
+    if (sP !== sL) no("lo stacco sulla panchina non è uguale: Paky «" + sP + "», Luca «" + sL + "»");
+    if (P.__stacchi.length > 4) no("più di 4 stacchi sulla panchina: " + sP);
+    x.push("stacchi sulla panchina uguali per Paky e Luca: " + (P.__stacchi.length ? sP + " (visti davvero: Paky " + P.__stVisti + ", Luca " + L.__stVisti + "; chi resta indietro e recupera li salta)" : "nessuno in questa giornata"));
     x.push("bonus e malus: " + nBon + " calciatori controllati, ogni simbolo visibile e il conto torna (" + Object.keys(simboliVisti).map(function (k) { return k + " " + simboliVisti[k]; }).join(", ") + ")");
     return x.join(" · ");
   } });
