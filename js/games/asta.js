@@ -1040,7 +1040,7 @@
     ".st-bf-pos{font-weight:900;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:#a5b4d8;}",
     ".st-bf-busti{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,calc(var(--bfw,104px)*.09),24px) 6px;width:100%;max-width:430px;}",
     ".st-bf-c{flex:none;width:calc((100% - 12px) / 3);max-width:136px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .3s,transform .42s cubic-bezier(.2,1.3,.4,1);}",
-    ".st-bf-c.on{opacity:1;transform:none;}.st-bf-c img{display:block;width:100%;aspect-ratio:1;transform:scale(1.14);transform-origin:50% 94%;}.st-pag.st-bf .st-bf-busti.misura .st-bf-c{width:var(--bfw);max-width:none;}",
+    ".st-bf-c.on{opacity:1;transform:none;}.st-bf-c img{display:block;width:100%;aspect-ratio:1;transform:scale(1.14);transform-origin:50% 94%;}.st-pag.st-bf .st-bf-busti.misura .st-bf-c{width:var(--bfw);max-width:none;}.st-pag.st-bf.st-bfc .st-bf-busti.misura .st-bf-c{padding-top:calc(var(--bfw) * .16);}",
     ".st-bf-v{position:relative;margin-top:-3px;min-width:62%;padding:3px 8px 2px;border-radius:10px;background:#1d2440;box-shadow:0 0 0 2px rgba(255,255,255,.14);text-align:center;font-size:clamp(1.5rem,calc(var(--bfw,104px)*.235),3.2rem);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;}",
     ".st-bf-v.v7{color:#69db7c;}.st-bf-v.v65{color:#b2f2bb;}.st-bf-v.v55{color:#ffc078;}.st-bf-v.v5{color:#ff8787;}",
     ".st-bf-ic{display:flex;justify-content:center;flex-wrap:nowrap;gap:1px;height:1.2em;margin-top:3px;font-size:clamp(.78rem,calc(var(--bfw,104px)*.11),1.35rem);line-height:1.2;font-style:normal;white-space:nowrap;}",

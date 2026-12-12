@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 596,
+    data: "12 dicembre 2026",
+    titolo: "🏆 Mini Asta: i nomi del campione sempre leggibili",
+    descrizione: [
+      "🏆 Nella schermata di chi vince la giornata i mezzi busti non si accavallano più: ogni fila ha il suo spazio e i nomi dei calciatori si leggono sempre, anche sui telefoni piccoli."
+    ]
+  },
+  {
     v: 595,
     data: "12 dicembre 2026",
     titolo: "📺 Mini Asta: la panchina che esulta",
