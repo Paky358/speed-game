@@ -1,7 +1,7 @@
 ﻿# 🧠 Cervello di SPeeD GAME — il registro
 
 Lo tiene la chat «🧠 Cervello». Le altre chat ci scrivono solo una riga nel **🗒️ Diario** (in fondo) quando finiscono un lavoro, salvano o pubblicano.
-Ultimo aggiornamento: **11 dic 2026, 19:55** (ora italiana). **Dall'11 dic sera c'è un Cervello nuovo su Fable 5.2** (il proprietario: «tanto non devi mai lavorare ma solo dirigere e pensare con me»). Quello di prima (🧠 Cervello, `local_83d1d9ab`, dal 7 nov) era diventato troppo lungo: rileggeva circa 260.000 parti di testo a ogni passo. Il Cervello lavora nella cartella principale `C:\Users\joetr\Desktop\SG` e salva il registro su `lavori-in-corso`. **Leggi prima la sezione 0 qui sotto: le sezioni 1 e 3 sono ferme al 7 nov, da rifare.**
+Ultimo aggiornamento: **12 dic 2026, 03:25** (ora italiana). **Dall'11 dic sera c'è un Cervello nuovo su Fable 5.2** (il proprietario: «tanto non devi mai lavorare ma solo dirigere e pensare con me»). Quello di prima (🧠 Cervello, `local_83d1d9ab`, dal 7 nov) era diventato troppo lungo: rileggeva circa 260.000 parti di testo a ogni passo. Il Cervello lavora nella cartella principale `C:\Users\joetr\Desktop\SG` e salva il registro su `lavori-in-corso`. **Leggi prima la sezione 0 qui sotto: le sezioni 1 e 3 sono ferme al 7 nov, da rifare.**
 
 ---
 
@@ -14,7 +14,7 @@ Ultimo aggiornamento: **11 dic 2026, 19:55** (ora italiana). **Dall'11 dic sera 
 - crediti extra spenti (6,50 su 10 USD usati nel mese).
 Regola del proprietario: la settimana si usa tutta (memoria «settimana usata al massimo»).
 
-**Online:** novità **v586**, master `7b6c45c0` (11 dic, 19:50; controllato su revelhouse.it). L'11 dic sera: v585 in panchina gli allenatori veri, v586 al gol esultano i tifosi giusti (#79). Le uscite del 9-10 dic (fino alla v584, master `88653b92`):
+**Online:** novità **v589**, master `71588adb` (12 dic, 03:20; controllato su revelhouse.it). Tra l'11 dic sera e il 12 notte, tutto sulla Mini Asta: v585 in panchina gli allenatori veri, v586 al gol esultano i tifosi giusti (#79), v587 lo stadio esulta anche per le parate e il VAR, v588 il finale coi calciatori a mezzo busto, v589 i ⭐ pupilli (e chi guarda la giornata non si blocca più a metà: era un difetto entrato con la v587, rimasto online circa 6 ore). Le uscite del 9-10 dic (fino alla v584, master `88653b92`):
 - **Mini Asta del Fanta.**
   - v569: le quotazioni del listone di oggi.
   - v570: 6 calciatori nuovi all'asta, col sì del proprietario.
@@ -31,7 +31,7 @@ Regola del proprietario: la settimana si usa tutta (memoria «settimana usata al
   - v575: più difficile, con le buche più vere e la linea «Normale» corta da lontano (scelte B+C del proprietario).
 
 **Le chat** (quelle aperte dal Cervello vecchio mandano gli avvisi a lui; il nuovo le vede con `list_sessions` e scrive loro con `SendMessage` usando l'id):
-- 🧰 **Chat di riserva (11 dic sera)**, `local_e6ff9a27`: l'11 dic sera ha fatto v585 e v586 per il Cervello nuovo. I suoi avvisi automatici vanno ancora al Cervello vecchio: al nuovo scrive lei con `SendMessage`. Prove in `D:/SG-asta-prove/allenatori/`.
+- 🧰 **Chat di riserva (11 dic sera)**, `local_e6ff9a27`: tra l'11 dic sera e il 12 notte ha fatto v585-v589 per il Cervello nuovo (allenatori, tifosi, parate e VAR, finale a mezzi busti, pupilli). Ormai è lunga: per il prossimo lavoro GRANDE serve una chat nuova (il proprietario deve scrivere dal PC); i ritocchi piccoli alla Mini Asta può ancora farli lei. Foto del finale e dei pupilli in `D:/SG-asta-prove/busti/`. I suoi avvisi automatici vanno ancora al Cervello vecchio: al nuovo scrive lei con `SendMessage`. Prove in `D:/SG-asta-prove/allenatori/`.
 - 🧰 **Chat di riserva (9 dic sera)**, `local_b0644f0b`: ha fatto v573-v584 (stadio e biliardo). Ora è lunghissima: per i lavori nuovi meglio una chat nuova.
 - 📚 **Quiz: tante domande in più**, `local_71816590`: ferma dopo il gruppo 2. I gruppi dal 3 in poi vanno in una CHAT NUOVA che parte da `D:/SG-quiz-prove/tante/PASSAGGIO.md` (metodo, numeri, gruppi rimasti, lezioni).
 - 🎱 **Biliardo**, `local_98c44005`: finita (v573, v575). Lo studio sulla difficoltà è in `D:/SG-biliardo-prove/STUDIO-DIFFICOLTA.md`.
@@ -46,16 +46,21 @@ Regola del proprietario: la settimana si usa tutta (memoria «settimana usata al
 - Quella sera era stanco e stressato: **una cosa alla volta, poche domande.**
 
 **Da decidere o da fare subito:**
-1. **#79, i tifosi sbagliati: FATTO**, online v586 (11 dic). Restano tre reazioni NUOVE, da decidere col proprietario: la casa che esulta quando il suo portiere para un rigore agli ospiti, quando il VAR annulla un gol degli ospiti, e le riserve che esultano.
+1. **#79, i tifosi sbagliati: FATTO**, online v586 (11 dic). Le tre reazioni nuove (rigore parato o sbagliato, decisione del VAR, riserve che esultano): **FATTE**, online v587 (il proprietario: «Sì, aggiungile»).
 2. **Le facce vere degli allenatori: FATTO**, online v585 (11 dic). Alvini (Frosinone) non ha foto libere: tiene una faccia qualsiasi. Di Francesco (Lecce) è in bilico: se lo cambiano, va aggiornato.
-3. **Il video su TikTok della Mini Asta** (il proprietario vuole farsi pubblicità con questo gioco). Idee del Cervello NON ancora decise:
+3. **Mini Asta, cosa manca secondo il Cervello** (parere chiesto dal proprietario l'11 dic notte: «cosa manca?»; gli amici smettono solo perché è tardi, chi ha la rosa scarsa può vincere, i calciatori sono già «pupilli»). Manca quello che sta INTORNO alla partita, non dentro:
+   - **i ⭐ pupilli: FATTI**, online v589. Regola decisa col proprietario: pupillo = il calciatore per cui hai speso più crediti in tutto; conta solo la rosa con cui giochi la partita, dopo gli scambi («il pupillo non si scambia mai, al massimo si prende negli scambi»); almeno 3 partite; le volte a 1 credito non contano («aggiudicati a uno perché sono finiti gli altri»); al massimo 3 a testa; solo da vedere, nessun punto. Si vede sulla carta all'asta («⭐ Pupillo di Paky: 5 volte, 90 crediti, 2 gol», «⚔️ Conteso» se è di due), sul mezzo busto nel finale e nella scheda dell'album;
+   - **il finale coi mezzi busti: FATTO**, online v588 (il proprietario: mezzo busto col voto sotto «per dare un senso al taglio», niente podio sul campo, «Avanti» più un salto «Alla fine»; la foto per WhatsApp rifatta). **Tre ritocchi visti dal Cervello nelle foto, in attesa del sì del proprietario:** nella foto per WhatsApp le scritte non sono nel carattere dell'app; i nomi non allineati quando sotto il voto c'è un segnetto; sul telefono i busti possono essere più grandi (resta vuoto sopra e sotto);
+   - **NON deciso:** la classifica della serata e l'albo d'oro del gruppo; una spiegazione per chi gioca la prima volta senza il proprietario accanto; contare ingressi e ritorni (servono prima della prova con le leghe del fanta di fine gennaio);
+   - il Cervello NON aggiungerebbe: Bot, più giornate, ritocchi alla fortuna.
+4. **Il video su TikTok della Mini Asta** (il proprietario vuole farsi pubblicità con questo gioco). Idee del Cervello NON ancora decise:
    - la Mini Asta contro i Bot (da discuterne prima);
    - la strada da TikTok all'app: si entra e si gioca in un tocco;
    - una ricerca sui diritti di nomi e facce dei calciatori veri;
    - le facce dei calciatori più famosi più somiglianti;
    - una clip della partita da condividere.
-4. **Quiz, gruppi dal 3 in poi** (vedi le chat).
-5. **Rimasti dai giorni prima:**
+5. **Quiz, gruppi dal 3 in poi** (vedi le chat).
+6. **Rimasti dai giorni prima:**
    - tenere o togliere lo spazio dell'Abbinamento del Quiz (una copia sta nel ramo `quiz-abbina-spazio`);
    - la Mini Asta europea;
    - la Tombola;
@@ -274,6 +279,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 12 dic 2026 03:25 · 🧠 Cervello (nuovo, su Fable) · registro · controllate online v587, v588 e v589 (tutte e tre sul sito); nella sezione 0: online v589, le tre reazioni nuove fatte, la regola dei pupilli, il finale a mezzi busti coi tre ritocchi in attesa, il parere «cosa manca alla Mini Asta» con le cose non decise (classifica del gruppo, spiegazione alla prima partita, contare ingressi e ritorni).
 - 12 dic 2026 04:40 · 🧰 Chat di riserva (dal Cervello nuovo) · PUBBLICATO · **⭐ Mini Asta: i pupilli** (lavoro E): il calciatore per cui hai speso più crediti (almeno 3 partite pagato più di 1, conta la rosa dopo gli scambi, max 3), segno sulla carta all'asta per tutti («⭐ Pupillo di…» / «⚔️ Conteso»), ⭐ nel finale a mezzi busti, volte e crediti nella scheda dell'album; solo online. In più SISTEMATO un difetto della v587: due righe finite per sbaglio in ogni azione bloccavano a metà la giornata a chi guarda o resta indietro (trovato dalla prova al1). Prove pu1, al1, al2, al12, tf1, sp1, bf4, pg1 OK (novità v589) · asta-allenatori
 - 12 dic 2026 01:10 · 🧰 Chat di riserva (dal Cervello nuovo) · PUBBLICATO · **🧑 Mini Asta: il finale coi calciatori a mezzo busto** (novità v588, lavoro D): al fischio finale, al posto della pagella, una rosa alla volta dall'ultimo al primo, i 5 calciatori uno a uno a mezzo busto (in foto) col fantavoto sotto, il totale che sale e il nome; circa 3 s a rosa; il vincitore per ultimo, grande e in oro, lo stadio che esulta; online solo chi tiene la partita ha «Avanti ▶» e «⏭ Alla fine», uguali per tutti; le pagelle di prima nel foglio «📋 Le pagelle» del podio; foto per WhatsApp nuova coi mezzi busti (vincitore in grande, gli altri sotto, revelhouse.it); sul computer i 5 in fila. Interruttore `FINALE_BUSTI`. Prove bf2, bf4, bf10 (nuove, `preferiti/asta-busti.js`), pg1 (aggiornata), pg2, pf1, sp1 OK · ramo asta-allenatori → master e lavori-in-corso
 - 11 dic 2026 21:20 · 🧰 Chat di riserva (dal Cervello nuovo) · PUBBLICATO · **🧤 Mini Asta: lo stadio esulta anche per le parate e il VAR** (novità v587, lavoro C): rigore parato o sbagliato, esultano tifosi e allenatore di chi para (ospiti: solo il loro settore, boato piccolo); dopo la decisione del VAR esulta chi l'ha avuta vinta (gol annullato e, caso simile, rigore tolto: chi difendeva; gol convalidato: di nuovo chi ha segnato); le riserve del secondo tempo si fermano ed esultano al gol della loro squadra, le altre mani nei capelli. Una regola sola (`festaTifo`, `festaPanchina`, `A.festaDopo`). Prove tf1 (allargata), sp1, pr1, pg1, es3 OK · ramo asta-allenatori → master e lavori-in-corso
