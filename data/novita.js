@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 606,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: la classifica mentre gli altri scelgono i poteri",
+    descrizione: [
+      "🏆 Quando non hai poteri da tirare (l'hai già usato in questa categoria, li hai finiti o hai appena tirato) vedi la classifica di quel momento, grande: chi è primo, chi ti sta dietro, i tuoi punti.",
+      "⏳ Sotto, una riga ti dice perché aspetti e che gli altri stanno scegliendo, e chi ha mandato cosa a chi."
+    ]
+  },
+  {
     v: 605,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: chi ha risposto esce uno alla volta",

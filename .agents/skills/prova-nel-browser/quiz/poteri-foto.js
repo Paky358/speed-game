@@ -125,6 +125,39 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         if (m === "giostra") scriviD("🎠 l'ordine: " + await ev(() => [].map.call(window.finestra("Luca").document.querySelectorAll(".quiz-r"), b => b.style.order).join(",")));
         await rispondono(h.g);
       }
+    } else if (GIRO === "attesa") {   // 🏆 (13 dic 2026 sera) chi aspetta nella schermata dei poteri vede la classifica: in 3 (Paky, Giulia, Luca)
+      //   e in 8 (anche Ugo, Dina, Marco, Sara, Teo). Alla 1ª domanda risposte diverse (punti diversi); prima della 2ª Paky tira e, dopo il volo,
+      //   aspetta (a1); prima della 3ª Paky ha già tirato nella categoria (a2); chi guarda col link (a3, solo in 3: Dina).
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 30000, poteriTutti: 300, fermo: 8000, scende: 8000 });
+      for (const tutti of [["Paky", "Giulia", "Luca"], ["Paky", "Giulia", "Luca", "Ugo", "Dina", "Marco", "Sara", "Teo"]]) {
+        const pre = "in" + tutti.length + "-";
+        await ev(async ([TFM, nomi]) => {
+          window.COPIONE.aiuti.pulisci();
+          const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+          const r = await X.stanza(nomi, 1); window.__C = r.C;
+          await X.comincia(r.C, r.P);
+        }, [TFM, tutti.slice(1)]);
+        if (tutti.length === 3) await ev(async () => { await window.apriTel("Dina", { hash: "gioco=quiz&stanza=" + window.__C + "&guarda=1", x: 555, prima: w => { w.__QUIZ_TEMPI = window.PROVE_quiz.TEMPI; w.__QUIZ_GIRI = 1; } }); });
+        let h = await finoA(h => h.passo === "domanda" || h.passo === "voto", 25000, "voto o domanda");
+        if (h.passo === "voto") { await ev(nomi => nomi.forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)), tutti); h = await finoA(h => h.passo === "domanda", 25000, "domanda 1"); }
+        await dorme(400);
+        await ev(async ([nomi, g]) => {   // a turno, risposte diverse: metà giuste
+          const X = window.PROVE_quiz, P = window.finestra("Paky");
+          for (let k = 0; k < nomi.length; k++) { await window.aspetta(() => { X.rispondi(window.finestra(nomi[k]), k % 2 ? (g + 1 + k) % 4 : g); return P.__quizH().risp[Object.keys(P.__quizH().risp).pop()] && Object.keys(P.__quizH().risp).length > k; }, 5000); await new Promise(r => setTimeout(r, 120)); }
+        }, [tutti, h.g]);
+        h = await finoA(h => h.passo === "poteri", 30000, "poteri prima della 2");
+        await dorme(500);
+        await ev(async () => { await window.PROVE_quiz.tira(window.finestra("Paky"), "melma", "Giulia"); });
+        await dorme(1300); await due("Paky", pre + "a1-tirato-aspetta");
+        if (tutti.length > 3) await ev(async nomi => { const X = window.PROVE_quiz; await X.tira(window.finestra(nomi[3]), "bombe", "Luca"); await X.tira(window.finestra(nomi[5]), "ghiaccio", "IL PAPPONE"); }, tutti);
+        await dorme(900); if (tutti.length === 3) await due("Dina", pre + "a3-chi-guarda");
+        await ev(async nomi => { await window.aspetta(() => { nomi.forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 15000); }, tutti);
+        h = await finoA(h => h.passo === "domanda", 15000, "domanda 2");
+        await ev(async ([nomi, g]) => { const X = window.PROVE_quiz, P = window.finestra("Paky"); await window.aspetta(() => { if (P.__quizH().passo !== "domanda") return true; nomi.forEach(n => X.rispondi(window.finestra(n), g)); return false; }, 25000); }, [tutti, h.g]);
+        h = await finoA(h => h.passo === "poteri", 30000, "poteri prima della 3");
+        await dorme(700); await due("Paky", pre + "a2-gia-tirato");
+        await ev(async nomi => { await window.aspetta(() => { nomi.forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 15000); }, tutti);
+      }
     } else if (GIRO === "nove") {   // ⚡💣🔦👻 (13 dic 2026, il giro dei poteri) online Paky + Giulia + Luca: la schermata coi 9 riquadri (Paky),
       //   «A chi lo mandi?», il tiro fatto, Paky che ha già tirato nella categoria; le bombe nuove su Luca (in corsa, poi una presa: il fumo),
       //   il Buio (tutto buio, poi la luce sotto il dito), Una alla volta (due momenti). Ogni foto a 360x780 e 360x640.
