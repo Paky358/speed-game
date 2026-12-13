@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 607,
+    data: "13 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato rinnovato: temi, rivelazione e mano dopo mano",
+    descrizione: [
+      "🎲 Scegliete il tema delle parole: cibo, calcio e sport, film e cartoni, animali, luoghi e altri, 12 in tutto con più di 120 coppie l'uno. Oppure tutti insieme. A fine mano lo cambiate con un tocco.",
+      "🥁 La rivelazione: «Sara era…», il rullo, e poi in grande L'INFILTRATO o INNOCENTE. Online nessuno lo sa prima degli altri.",
+      "🤫 C'è il Sosia: ha una parola simile a quella degli altri e non sa di averla diversa. A fine mano si scopre chi era, con le due parole una accanto all'altra.",
+      "🔁 Niente più numero di mani: si gioca mano dopo mano, col totale sempre in vista e 👑 a chi è in testa. Quando volete, «🏁 Basta così» e si vede la classifica.",
+      "📱 Sullo stesso telefono i nomi dell'ultima volta restano: un tocco su «Comincia» e il primo vede già la sua parola.",
+      "👥 Da 7 giocatori, in «Altre regole», anche due infiltrati."
+    ]
+  },
+  {
     v: 606,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: la classifica mentre gli altri scelgono i poteri",
