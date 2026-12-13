@@ -759,6 +759,7 @@
     tabTrofei(s, "trofei");   // 📒 (27 nov 2026) «🏆 Trofei · 📒 Album»
     var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
     if (!prof) {
+      if (cuore.riquadroOspite && cuore.riquadroOspite(s, "trofei", schermataSfide)) { mostra(s); return; }   // 👤 l'ospite: «💾 Salva i tuoi progressi»
       s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "Ti serve il profilo per registrare i progressi e sbloccare i trofei: i dati ti seguono su ogni telefono." }));
       s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(schermataSfide); } }));
       mostra(s); return;

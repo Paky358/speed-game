@@ -1700,6 +1700,10 @@ body.sg-riposo .om-tutto, body.sg-riposo .om-occhi, body.sg-riposo .om-faro, bod
 .nu-tab th{ font-size:.74rem; font-weight:700; color:var(--o-tenue); }
 .nu-tab .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:800; padding-left:8px; }
 .nu-tab tr.male .n{ color:var(--o-rosso-testo); }
+/* 👤 (13 dic 2026) gli ospiti senza profilo (js/cuore/ospiti.js): il riquadro «Sei ospite» nel Profilo, in Trofei e in Classifica */
+.os-box{ margin:10px 0 6px; padding:14px 16px; border-radius:18px; background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); color:var(--o-testo); }
+.os-box .os-tit{ font-weight:800; font-size:1.05rem; margin-bottom:6px; }
+.os-box p{ margin:6px 0 0; font-size:.95rem; line-height:1.4; color:var(--o-tenue); }
 .st-testa{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .st-ico{ font-size:1.4rem; }
 .st-testa b{ flex:1; font-size:1rem; min-width:0; line-height:1.15; }   /* (27 nov 2026: il nome del gioco va a capo, mai i puntini) */

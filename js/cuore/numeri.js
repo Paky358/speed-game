@@ -251,6 +251,17 @@
 
   // ---- il muro del profilo ----
   function muro() { try { if (spento() || M.mv) return; M.mv = 1; conta("m.v"); } catch (e) {} }
+  // 👤 (13 dic 2026, passo 2) gli ospiti senza profilo (js/cuore/ospiti.js). Tutto dentro «m»: la regola di Firebase non cambia.
+  // "o" entrato come ospite (una volta per telefono; "oi" = dalla schermata d'ingresso del link: conta anche in m.oi),
+  // "pv" la proposta «Salva i tuoi progressi» vista, "ps" profilo salvato da ospite, "pn" «Non ora»
+  function ospite(tipo) {
+    try {
+      if (spento()) return;
+      if (tipo === "o" || tipo === "oi") { if (M.os) return; M.os = 1; M.mr = 1; conta("m.o"); if (tipo === "oi") conta("m.oi"); return; }
+      if (tipo === "ps") M.mr = 1;   // (il profilo che nasce dall'ospite non conta come «fatto al primo ingresso»)
+      if (/^p[vsn]$/.test(tipo)) conta("m." + tipo);
+    } catch (e) {}
+  }
   function avvolgi(nome, campo) {
     var N = window.SGNube; if (!N || typeof N[nome] !== "function" || N[nome].__nu) return;
     var f = N[nome];
@@ -396,12 +407,19 @@
         { c: ["… di cui tornati (non nuovi)", Math.max(0, a - ia)] },
         { c: ["… di cui col profilo", n(X.ap)] }
       ]));
-      var fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e));
+      var fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e) - n(m.oi));
       corpo.appendChild(riquadro("🚪 Il profilo al primo ingresso", [
         { c: ["L'hanno visto", n(m.v)] },
         { c: ["Profilo fatto", n(m.f)] },
         { c: ["Entrati col profilo che avevano", n(m.e)] },
+        m.oi ? { c: ["Entrati come ospiti", n(m.oi)] } : null,
         { c: ["Fermi lì (non sono entrati)", fermi], cls: fermi ? "male" : "" }
+      ].filter(Boolean)));
+      if (m.o || m.pv || m.ps) corpo.appendChild(riquadro("👤 Gli ospiti (senza profilo)", [
+        { c: ["Arrivati come ospiti", n(m.o)] },
+        { c: ["Hanno visto «Salva i tuoi progressi»", n(m.pv)] },
+        { c: ["… hanno salvato il profilo", n(m.ps)] },
+        { c: ["… «Non ora»", n(m.pn)] }
       ]));
       var f = X.f || {}, fk = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; });
       corpo.appendChild(riquadro("🧭 Da dove arrivano i nuovi", fk.length ? fk.map(function (x) { return { c: [nomeFonte(x), n(f[x])] }; }) : [ { c: ["Ancora nessuno", ""] } ]));
@@ -468,6 +486,7 @@
   cuore.numeriAcceso = function () { return NUMERI; };
   cuore.numeriArrivo = NUMERI ? arrivo : function () {};
   cuore.numeriMuro = NUMERI ? muro : function () {};
+  cuore.numeriOspite = NUMERI ? ospite : function () {};
   cuore.numeriApre = NUMERI ? apre : function () {};
   cuore.numeriFase = NUMERI ? fase : function () {};
   cuore.numeriFine = NUMERI ? finita : function () {};

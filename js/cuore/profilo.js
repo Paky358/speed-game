@@ -25,6 +25,7 @@
   function ricordaProfilo() {
     var io = window.SGNube && SGNube.disponibile() && SGNube.profilo() ? profiloAttivo() : null;
     if (!io || !io.cloud || !io.nome) return;
+    try { if (cuore.ospiteDiventaProfilo) cuore.ospiteDiventaProfilo(); } catch (e) {}   // 👤 era ospite: i suoi XP vanno nel profilo, l'ospite si dimentica
     var r = { nome: io.nome, omino: io.omino || null };
     if (JSON.stringify(r) !== JSON.stringify(ricordoProfilo())) scriviL(K_ULTIMO, r);
     if (profiloUscito()) dimenticaUscito();   // (di nuovo dentro: niente più «Entra come…»)
@@ -51,6 +52,7 @@
 
   function schermataAccesso(dopo) {
     if (window.SGNube && SGNube.disponibile()) return schermataAccessoCloud(dopo);
+    if (cuore.profiloOspite && cuore.profiloOspite()) return cuore.schermataOspite(dopo || schermataHome);   // 👤 (senza la parte dei profili) l'ospite
     var lista = profili();
     var s = schermata({ icona: "👤", titolo: "Il tuo profilo", sotto: "Crea il tuo oppure accedi", indietro: schermataHome });
     s._contenuto.appendChild(el("p", { class: "modulo-nota",
@@ -237,6 +239,7 @@
       mostra(sp); return;
     }
     // senza profilo: il benvenuto (o, se questo telefono ricorda il profilo, solo la password)
+    if (cuore.profiloOspite && cuore.profiloOspite()) return cuore.schermataOspite(dopo || schermataHome);   // 👤 l'ospite: la sua pagina («💾 Salva i tuoi progressi»)
     var ric = ricordoProfilo();
     if (ric) return schermataBentornato(dopo || schermataHome, ric, { indietro: dopo || schermataHome });
     schermataBenvenuto(dopo || schermataHome);
@@ -410,12 +413,12 @@
       if (window.SGOmino && io.nome && leggiL("sg-primo-avatar", null) === io.nome) return cuore.schermataOmino(dopo, null, { benvenuto: true });   // (aveva chiuso l'app prima di scegliere l'avatar)
       return dopo();
     }
-    if (!N || !N.disponibile()) return ric ? dopo() : senzaInternet(dopo, o);   // la parte dei profili non si è caricata: niente rete
+    if (!N || !N.disponibile()) return ric ? dopo() : ospiteSubito(dopo, o) || senzaInternet(dopo, o);   // la parte dei profili non si è caricata: niente rete (👤 con OSPITI si entra da ospite)
     if (!N.pronto()) {   // Firebase sta ancora ritrovando la sessione: si aspetta un po', poi chi ha il profilo entra lo stesso
       schermataCaricamento();
       var fatto = false;
       N.onCambio(function () { if (!fatto && N.pronto()) { fatto = true; garantisciProfilo(dopo, o); } });
-      setTimeout(function () { if (!fatto) { fatto = true; if (ric || (N.utente && N.utente())) dopo(); else senzaInternet(dopo, o); } }, 8000);
+      setTimeout(function () { if (!fatto) { fatto = true; if (ric || (N.utente && N.utente())) dopo(); else if (!ospiteSubito(dopo, o)) senzaInternet(dopo, o); } }, 8000);
       return;
     }
     if (N.utente && N.utente()) return dopo();   // dentro, ma il profilo non arriva (rete): si entra lo stesso, arriverà
@@ -426,8 +429,24 @@
         .catch(function (e) { if (e && e.code === "auth/network-request-failed") { senzaRete = true; dopo(); } else schermataBentornato(dopo, ric, o); });
     }
     if (ric) return navigator.onLine === false ? (senzaRete = true, dopo()) : schermataBentornato(dopo, ric, o);   // sessione scaduta: basta la password
+    if (ospiteSubito(dopo, o)) return;   // 👤 OSPITI acceso: si gioca subito, il profilo si propone dopo la prima partita
     try { if (cuore.numeriMuro) cuore.numeriMuro(); } catch (e) {}   // 📊 i numeri: chi vede il primo ingresso
     schermataBenvenuto(dopo, o);
+  }
+  // 👤 (13 dic 2026, passo 2: si gioca senza profilo; js/cuore/ospiti.js, interruttore OSPITI) chi arriva la prima volta entra da ospite.
+  // Dal link di un amico la schermata d'ingresso di sempre, un tocco («▶ Gioca»: il nome si può cambiare, tra amici conta), ma senza
+  // profilo; dalla prima pagina o da una pagina di Google niente schermata: un nome a caso e via. false = OSPITI spento: come prima
+  function ospiteSubito(dopo, o) {
+    if (!cuore.ospitiAcceso || !cuore.ospitiAcceso()) return false;
+    o = o || {};
+    if (o.daLink && cuore.ospiteLinkUnTocco()) {
+      try { if (cuore.numeriMuro) cuore.numeriMuro(); } catch (e) {}
+      schermataIngresso(dopo, Object.assign({}, o, { ospite: true }));
+      return true;
+    }
+    cuore.diventaOspite(null, "o");
+    dopo();
+    return true;
   }
   // il messaggio giusto per chi crea il profilo o entra
   function erroreProfilo(e, nome) {
@@ -634,6 +653,13 @@
       var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16);
       if (n.length < 2) { avviso.textContent = "Scrivi il tuo nome (almeno 2 lettere), o tocca 🎲."; nome.focus(); return; }
       if (!/[a-z0-9]/i.test(n)) { avviso.textContent = "Nel nome serve almeno una lettera o un numero."; nome.focus(); return; }
+      // 👤 da ospite (OSPITI): niente profilo adesso, solo nome ed emoji su questo telefono (il profilo si propone dopo la prima partita)
+      if (o.ospite && cuore.diventaOspite) {
+        if (!cuore.diventaOspite({ nome: n, e: st.e, k: st.k, aCaso: !!st.aCaso }, o.cambia ? null : "oi")) { avviso.textContent = "Il nome «" + n + "» non si può usare: scegline un altro (tocca 🎲)."; nome.focus(); return; }
+        audioCtx();
+        try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
+        return dopo();
+      }
       bGioca.disabled = true; avviso.textContent = "Un attimo…";
       audioCtx();   // (il tocco sblocca i suoni per dopo)
       var pw = pwCasuale();
@@ -660,6 +686,7 @@
           : erroreProfilo(e, n);
       });
     }
+    if (o.avviso) avviso.textContent = o.avviso;   // (👤 l'ospite che salva col nome già preso)
     mostra(s); agg(false);
   }
   // il benvenuto di prima (nome + password, poi l'avatar): resta solo se gli avatar si riaccendono (GETTONI spento)
@@ -785,7 +812,7 @@
     invioCampi(nome, pwd, function () { invia(); });
     s._piede.appendChild(bEntra);
     if (window.SGTrasloco && SGTrasloco.acceso()) s._piede.appendChild(tastoCodiceTrasloco(dopo, o));   // 🏠📦 (password dimenticata, o l'app reinstallata su iPhone)
-    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Non ho un profilo: lo creo", onclick: function () { schermataBenvenuto(dopo, o); } }));
+    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: o.indietro ? "‹ Indietro" : "‹ Non ho un profilo: lo creo", onclick: function () { if (o.indietro) return o.indietro(); schermataBenvenuto(dopo, o); } }));   // (👤 o.indietro: dalla pagina dell'ospite)
     mostra(s);
   }
 
@@ -859,6 +886,8 @@
   cuore.garantisciProfilo = garantisciProfilo; cuore.invitoDi = invitoDi; cuore.profiloRicordato = profiloRicordato;
   cuore.ricordaProfilo = ricordaProfilo; cuore.salvaProfilo = salvaProfilo; cuore.schermataAccesso = schermataAccesso;
   cuore.schermataCaricamento = schermataCaricamento; cuore.schermataProfiloBase = schermataProfiloBase;
+  cuore.schermataIngresso = schermataIngresso; cuore.schermataEntraProfilo = schermataEntraProfilo; cuore.pwCasuale = pwCasuale; cuore.mettiPwAuto = mettiPwAuto;
+  cuore.attendiProfilo = attendiProfilo; cuore.erroreProfilo = erroreProfilo; cuore.emojiCaso = emojiCaso; cuore.coloreCaso = coloreCaso;   // (👤 per js/cuore/ospiti.js)
   cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
   Object.defineProperty(cuore, "senzaRete", { get: function () { return senzaRete; }, configurable: true });
 })();

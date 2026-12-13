@@ -260,7 +260,7 @@
       tab("classifica", "👥 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "👥 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
         io && io.omino && window.SGOmino ? el("span", { class: "ms-faccia", html: SGOmino.svg(io.omino, { busto: true }) }) : el("span", { class: "ms-faccia sg-dal-gioco", text: (io && io.emoji) || "👤" }),
-        el("small", { text: "Profilo" }),
+        el("small", { text: io && io.ospite ? "Ospite" : "Profilo" }),   // 👤 l'ospite (senza profilo)
         cuore.senzaPassword && cuore.senzaPassword() ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
     ]));
   }
@@ -1053,7 +1053,7 @@
   var GIARDINO_PRONTO = true;   // la casa nuova (come The Sims): dal 13 ott 2026 per tutti (false = la vede solo il proprietario, gli altri hanno la casa di prima)
   function giardinoPronto() { return !!window.SGGiardino && (GIARDINO_PRONTO || eProprietario()); }
   var PROPRIETARIO = "IL PAPPONE";
-  function eProprietario() { var io = profiloAttivo(); return String((io && io.nome) || "").trim().toUpperCase() === PROPRIETARIO; }
+  function eProprietario() { var io = profiloAttivo(); return !(io && io.ospite) && String((io && io.nome) || "").trim().toUpperCase() === PROPRIETARIO; }   // (👤 un ospite non è mai il proprietario)
   // 🎨 (17 nov 2026, il proprietario col Cervello) chi lo aiuta a fare le facce dei calciatori della Mini Asta: SOLO l'editor delle facce,
   // nessun altro potere del proprietario. È la chiave del nome del profilo (quella del login: unica come l'uid), «Sery💗🎀» → "sery".
   // Le facce che fa si salvano nella SUA scheda pubblica; il gioco le legge da lì (cuore.schedaAiutoFacce)
@@ -1545,10 +1545,10 @@
       var pc = SGNube.profilo();
       if (pc) return { id: pc.uid, nome: pc.nome, emoji: pc.emoji, omino: pc.omino || null, omini: pc.omini || null, ominoN: pc.ominoN || 0, cloud: true };
       // dentro col profilo, ma i suoi dati non arrivano (niente rete): intanto si gioca col nome e l'avatar ricordati
-      return (SGNube.utente && SGNube.utente()) || cuore.senzaRete ? cuore.profiloRicordato() : null;
+      return (SGNube.utente && SGNube.utente()) || cuore.senzaRete ? cuore.profiloRicordato() : (cuore.profiloOspite ? cuore.profiloOspite() : null);   // 👤 (OSPITI) l'ospite
     }
     var id = leggiL(K_ATTIVO, null);
-    return profili().filter(function (p) { return p.id === id; })[0] || cuore.profiloRicordato();   // senza la parte dei profili (niente rete): quello ricordato
+    return profili().filter(function (p) { return p.id === id; })[0] || cuore.profiloRicordato() || (cuore.profiloOspite ? cuore.profiloOspite() : null);   // senza la parte dei profili (niente rete): quello ricordato
   }
   // ---- 👤 IL PROFILO (accesso, crea profilo, profili in cloud, profilo e avatar obbligatori, benvenuto, bentornato): in js/cuore/profilo.js ----
   // ---- AVATAR: l'editor degli avatar (e il primo avatar) sta in js/cuore/avatar.js ----
@@ -2213,6 +2213,7 @@
     if (ora - xpOrologio.ultimo < 4000) return;   // la stessa partita detta due volte (risultato + fine)
     var sec = (ora - xpOrologio.t0) / 1000;
     xpOrologio.t0 = ora;   // la prossima partita parte da qui
+    try { if (cuore.ospiteFine && !(window.SGNube && SGNube.profilo && SGNube.profilo())) cuore.ospiteFine(classifica, soloSeCi, codice, sec); } catch (e) {}   // 👤 l'ospite: XP da parte e «Salva i tuoi progressi»
     if (!(window.SGLivelli && window.SGNube && SGNube.aggiungiXp && SGNube.profilo())) return;   // solo coi profili
     var p = SGNube.profilo(), lista = (classifica || []).filter(Boolean), mio = null, nomeQui = codice ? cuore.nomeStanza(codice) : "";
     // (le righe dei bot, bot: true, non sono mai io: nemmeno se il bot si chiama come me)
