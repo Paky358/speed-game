@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 605,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: chi ha risposto esce uno alla volta",
+    descrizione: [
+      "👀 Finito il tempo, sotto le risposte i gettoni escono uno alla volta, nell'ordine in cui avete risposto: vedi chi ha messo la tua stessa risposta, senza sapere ancora se è giusta.",
+      "✨ Poi si accende tutto insieme: la giusta verde, le sbagliate rosse e i punti. In tanti la fila va più veloce, così non si aspetta mai troppo."
+    ]
+  },
+  {
     v: 604,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: il giro dei poteri",
