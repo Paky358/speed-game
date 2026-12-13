@@ -83,6 +83,7 @@
   }
   function nuovoStato(nomi) {
     return { v: 1, mazzo: "amici", k: 0,
+      pid: Math.random().toString(36).slice(2, 8), tel: {}, tvCodice: null,   // (pid: questa partita, per i telefoni; tel: chi gioca → il suo telefono)
       players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
       turno: 0, fase: "tira", dado: null, cam: null, cas: null, log: [], ruota: null, zollaTiri: 0, arrivato: null };
   }
@@ -354,10 +355,123 @@
   }
 
   // =========================================================
+  //  📱 I TELEFONI (passo 2, 13 dic 2026): fanno da telecomando, la partita resta sul computer.
+  //  Il computer apre una stanza (SGNet.ospita) col codice sulla TV; il telefono apre #gioco=tabellone&tv=CODICE, sceglie
+  //  «Chi sei?» (vale l'ultimo) e manda solo le mosse: il dado al suo turno, i voti. Il computer manda a tutti una «foto»
+  //  piccola (vm) e a uno solo i segreti (la parola di Paianty, la frase della Serenata). Chi non è collegato fa tutto dal PC.
+  // =========================================================
+  var RETE = null;   // { h, codice, vmTx, pr: {pid: testo del segreto mandato}, aperto }
+  function indirizzoTel(c) { return location.origin + location.pathname.replace(/[^/]*$/, "") + "#gioco=" + ID + "&tv=" + c; }
+  function legato(pid) { return !!(RETE && S && S.tel && S.tel[pid]); }
+  function pidDi(dev) { var t = (S && S.tel) || {}; for (var k in t) if (t[k] === dev) return k; return null; }
+  function telefoniApri(mostra) {
+    if (!RETE) {
+      if (!window.SGNet || (SGNet.disponibile && !SGNet.disponibile())) { if (TV.pillola) TV.pillola("📵 Il collegamento non è disponibile"); return; }
+      RETE = { h: null, codice: null, vmTx: "", pr: {}, aperto: false };
+      var R = RETE;
+      R.h = SGNet.ospita(ID, {
+        onConnesso: function () { if (RETE === R) { mandaVm(true); disegna(); } },
+        onMsg: function (from, m) { if (RETE === R) telMsg(from, m); },
+        onAddio: function (from) { if (RETE !== R || !S || !S.tel) return; var p = pidDi(from); if (p) { delete S.tel[p]; scriviL(K_SALVA, S); mandaVm(true); disegna(); } },
+        onErrore: function () {}
+      }, S.tvCodice ? { codice: S.tvCodice } : {});
+      if (!R.h) { RETE = null; return; }
+      R.codice = R.h.codice; S.tvCodice = R.codice; S.tel = S.tel || {};
+      scriviL(K_SALVA, S);
+    }
+    if (mostra !== false) RETE.aperto = true;
+    disegna();
+  }
+  function telefoniChiudi() {
+    if (!RETE) return;
+    try { RETE.h.invia({ t: "vm", p: S && S.pid, chiuso: 1 }); } catch (e) {}
+    try { RETE.h.chiudi(); } catch (e) {}
+    RETE = null; if (S) { S.tel = {}; S.tvCodice = null; }
+  }
+  function telMsg(from, m) {
+    if (!m || !S) return;
+    var tel = S.tel || (S.tel = {});
+    function lega(id) {
+      Object.keys(tel).forEach(function (k) { if (tel[k] === from) delete tel[k]; });   // (un telefono, un nome)
+      tel[id] = from; scriviL(K_SALVA, S);
+    }
+    if (m.t === "join" || m.t === "sono") {
+      // «sono»: scelto in «Chi sei?» (vale l'ultimo); «join»: rientro (dopo il blocco dello schermo) solo se quel nome è libero o già suo
+      if (m.p === S.pid && m.id && pById(m.id) && (m.t === "sono" || !tel[m.id] || tel[m.id] === from)) lega(m.id);
+      RETE.pr = {}; mandaVm(true); disegna(); return;
+    }
+    if (m.t === "lascia") { var pl = pidDi(from); if (pl) { delete tel[pl]; scriviL(K_SALVA, S); } mandaVm(true); disegna(); return; }
+    var pid = pidDi(from); if (!pid) return;
+    if (m.t === "tira") { if (S.fase === "tira" && cur().id === pid) fai({ t: "tira" }); return; }
+    if (m.t === "vota") {
+      var c = S.cas; if (!c || c.d.svelato) return;
+      var s = sfidaCas(c).s; if (s.tipo !== "voto" && s.tipo !== "democrazia") return;
+      if (s.tipo === "democrazia" ? !c.d.tema || (m.per !== 1 && m.per !== 2) : !pById(m.per)) return;
+      if (c.d.voti && pid in c.d.voti) return;   // (un voto solo)
+      fai({ t: "vota", da: pid, per: m.per });
+    }
+  }
+  function segretoPer(pid) {
+    var c = S.cas; if (!c || S.fase !== "casella") return null;
+    var s = sfidaCas(c).s;
+    if (s.tipo === "paianty" && c.chi === pid && c.d.parola) return { tit: "🎨 La parola da disegnare sul foglio", testo: c.d.parola };
+    if (s.tipo === "serenata" && c.d.giro && c.d.frase && RETE && RETE.serenata === c.kk && c.d.giro.voci[c.d.giro.v] === pid) return { tit: "🤫 La frase da dire a " + nome(c.chi), testo: c.d.frase };
+    return null;
+  }
+  function mandaVm(forza) {
+    if (!RETE || !RETE.h || !S) return;
+    var c = S.cas, cas = null;
+    if (c && S.fase === "casella") {
+      var sf = sfidaCas(c), s = sf.s, v = null;
+      if ((s.tipo === "voto" || s.tipo === "democrazia") && c.d) {
+        var demo = s.tipo === "democrazia";
+        v = c.d.svelato ? { fatto: 1 } : { demo: demo ? 1 : 0, tema: demo && c.d.tema ? c.d.tema[0] : null, opz: demo && c.d.tema ? [c.d.tema[1], c.d.tema[2]] : null, votati: Object.keys(c.d.voti || {}) };
+      }
+      cas = { n: c.n, tit: s.titolo, ico: s.icona, chi: c.chi, voto: v };
+    }
+    var vm = { t: "vm", p: S.pid, f: S.fase, turno: S.turno, arr: S.arrivato || null, tel: S.tel || {}, cas: cas,
+      players: S.players.map(function (p) { return { id: p.id, nome: p.nome, gt: p.gt, pos: p.pos, shot: p.shot }; }) };
+    var tx = JSON.stringify(vm);
+    if (forza || tx !== RETE.vmTx) { RETE.vmTx = tx; RETE.h.invia(vm); }
+    // i segreti: a uno solo (anche «niente» quando finisce, così il telefono lo toglie)
+    Object.keys(S.tel || {}).forEach(function (pid) {
+      var sg = segretoPer(pid), st = JSON.stringify(sg);
+      if (!forza && RETE.pr[pid] === st) return;
+      RETE.pr[pid] = st;
+      RETE.h.inviaA(S.tel[pid], { t: "priv", a: S.tel[pid], p: S.pid, s: sg });
+    });
+  }
+  // il riquadro «📱 Telefoni» sul PC: il codice grande, l'indirizzo, chi è collegato
+  function telefoniRiquadro() {
+    if (!UI) return;
+    var aperto = RETE && RETE.aperto;
+    if (!UI.telBox) { UI.telBox = el("div", { class: "tabellone-telbox" }); UI.s.querySelector(".tabellone-scena").appendChild(UI.telBox); }
+    UI.telBox.classList.toggle("su", !!aperto);
+    if (!aperto) { UI.telKey = null; return; }
+    var key = RETE.codice + "|" + JSON.stringify(S.tel || {}) + "|" + S.players.length;
+    if (key === UI.telKey) return; UI.telKey = key;
+    svuota(UI.telBox);
+    var lista = el("div", { class: "tabellone-tel-lista" });
+    S.players.forEach(function (p) { lista.appendChild(el("div", { class: "tabellone-tel-p" + (legato(p.id) ? " si" : "") }, [disco(p.gt, 30), el("b", { text: p.nome }), el("span", { text: legato(p.id) ? "📱 collegato" : "dal PC" })])); });
+    UI.telBox.appendChild(el("div", { class: "tabellone-tel-card" }, [
+      el("h2", { text: "📱 I telefoni come telecomando" }),
+      el("p", { class: "tabellone-c-nota", text: "Sul telefono aprite questo indirizzo, poi toccate il vostro nome. Chi non si collega gioca dal computer come sempre." }),
+      el("div", { class: "tabellone-tel-ind", text: indirizzoTel(RETE.codice).replace(/^https?:\/\//, "") }),
+      el("div", { class: "tabellone-tel-cod" }, [el("small", { text: "Codice della serata" }), el("b", { text: RETE.codice })]),
+      lista,
+      el("div", { class: "tabellone-riga-t" }, [
+        tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte"),
+        tasto("📵 Scollega tutti i telefoni", function () { TV.conferma("Scollegare i telefoni?", "Si continua tutto dal computer.", "Scollega", function () { telefoniChiudi(); scriviL(K_SALVA, S); disegna(); }); })
+      ])
+    ]));
+  }
+
+
+  // =========================================================
   //  IL DISEGNO (una volta la schermata, poi solo i pezzi che cambiano)
   // =========================================================
   var UI = null;
-  function el(tag, a, figli) { return TV.el(tag, a, figli); }
+  function el(tag, a, figli) { return (TV || window.SGCuore).el(tag, a, figli); }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function testo(n, tx) { tx = String(tx); if (n.textContent !== tx) n.textContent = tx; }
   function disco(g, px, cls) {
@@ -382,13 +496,15 @@
     UI.tav = el("div", { class: "tabellone-tav" }, [UI.tavola, UI.carta]);
     // ---- il lato: chi gioca, i conti, gli attrezzi ----
     var esci = el("button", { class: "tabellone-esci", "aria-label": "Esci", text: "‹", onclick: function () {
-      TV.conferma("Uscire dalla partita?", "La partita resta salvata su questo computer: riaprendo Il Tabellone la riprendi.", "Esci", TV.esci);
+      TV.conferma("Uscire dalla partita?", "La partita resta salvata su questo computer: riaprendo Il Tabellone la riprendi.", "Esci", function () { if (RETE) { try { RETE.h.invia({ t: "vm", p: S.pid, chiuso: 1 }); RETE.h.chiudi(); } catch (e) {} RETE = null; } TV.esci(); });
     } });
     UI.turno = el("div", { class: "tabellone-turno" });
     UI.lista = el("div", { class: "tabellone-lista" });
     UI.tira = el("button", { class: "btn btn-primario tabellone-tira", onclick: function () { fai({ t: "tira" }); } });
     UI.annulla = el("button", { class: "tabellone-att", onclick: function () { fai({ t: "annulla" }); } }, [el("span", { text: "↶" }), el("small", { text: "Annulla l'ultimo" })]);
+    UI.telTasto = el("span", { text: "📱" });
     var att = el("div", { class: "tabellone-attrezzi" }, [
+      el("button", { class: "tabellone-att", onclick: function () { telefoniApri(); } }, [UI.telTasto, el("small", { text: "Telefoni" })]),
       el("button", { class: "tabellone-att", onclick: function () { fai({ t: "ruota", tipo: "nomi" }); } }, [el("span", { text: "🎡" }), el("small", { text: "Ruota dei nomi" })]),
       el("button", { class: "tabellone-att", onclick: function () { fai({ t: "ruota", tipo: "shot" }); } }, [el("span", { text: "🥃" }), el("small", { text: "Ruota degli shottini" })]),
       UI.annulla,
@@ -444,6 +560,8 @@
     carta();
     ruotaVelo();
     fineVelo();
+    if (RETE) { telefoniRiquadro(); mandaVm(); } else if (UI.telBox) UI.telBox.classList.remove("su");
+    testo(UI.telTasto, RETE ? "📱 " + Object.keys(S.tel || {}).length : "📱");
   }
 
   // ---- chi gioca: gettone, nome, shottini, segni delle penitenze ----
@@ -458,7 +576,7 @@
         r.box.appendChild(r.cas); r.box.appendChild(r.shot);
         UI.lista.appendChild(r.box);
       }
-      testo(r.nome, p.nome);
+      testo(r.nome, p.nome + (legato(p.id) ? " 📱" : ""));
       testo(r.shot, "🥃 " + fmtN(p.shot));
       var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
       testo(r.cas, vp === 0 ? "VIA" : vp >= ARRIVO ? "🏁" : "n° " + vp);
@@ -600,7 +718,7 @@
     if (aspetta) { clearTimeout(UI.cartaT); UI.cartaT = setTimeout(carta, UI.dadoFino + 720 - Date.now()); }
     UI.carta.classList.toggle("su", !!aperta && !aspetta);
     if (!aperta) { UI.chiaveCarta = null; pulisciTimer(); return; }
-    var c = S.cas, chiave = c.kk + "|" + c.rev + "|" + c.chi;
+    var c = S.cas, chiave = c.kk + "|" + c.rev + "|" + c.chi + "|" + (RETE ? Object.keys(S.tel || {}).sort().join(",") : "");   // (chi ha il telefono cambia la carta: parola, frase, voti)
     if (chiave !== UI.chiaveCarta) { UI.chiaveCarta = chiave; costruisciCarta(); }
     // i conti dei giocatori nella striscia «Chi beve?» (solo il testo)
     S.players.forEach(function (p) { var t = UI.tessere[p.id]; if (t) testo(t.n, fmtN(p.shot)); });
@@ -777,7 +895,8 @@
         break;
       case "paianty":
         if (!d.parola) { add(tasto("🎨 Pesca la parola", function () { fai({ t: "paianty" }); }, "forte")); break; }
-        add(segreto("🙈 Solo " + chi.nome + " guarda: tieni premuto per vedere la parola", d.parola));
+        if (legato(chi.id)) add(grande("📱 La parola è sul telefono di " + chi.nome));   // (collegato: la vede solo lui)
+        else add(segreto("🙈 Solo " + chi.nome + " guarda: tieni premuto per vedere la parola", d.parola));
         var tp = el("div", { class: "tabellone-tempo" });
         if (d.via) { add(tp); conto(tp, "pai" + d.via, s.secondi || 60); }
         add(riga([tasto("🔄 Un'altra parola", function () { fai({ t: "paianty" }); }), d.via ? null : tasto("⏱️ Via: " + (s.secondi || 60) + " secondi", function () { fai({ t: "set", set: { via: ++S.k } }); })]));
@@ -789,7 +908,9 @@
         add(ruotaNodo(d.giro.voci.map(nome), d.giro.v, d.giro.k, function () {
           if (UI.carta.querySelector(".tabellone-dopo-ruota")) return;
           var dopo = el("div", { class: "tabellone-dopo-ruota" });
-          dopo.appendChild(segreto("🤫 " + chiParla.nome + ": tieni premuto per leggere la frase da dire", d.frase));
+          if (RETE && RETE.serenata !== c.kk) { RETE.serenata = c.kk; setTimeout(function () { mandaVm(); }, 0); }   // (la frase al telefono solo a ruota ferma: niente spoiler)
+          if (legato(chiParla.id)) dopo.appendChild(grande("📱 " + chiParla.nome + ": la frase è sul tuo telefono"));
+          else dopo.appendChild(segreto("🤫 " + chiParla.nome + ": tieni premuto per leggere la frase da dire", d.frase));
           w.appendChild(dopo);
           if (!d.esito) { var r2 = el("div"); w.appendChild(r2); var tmp = w; w = r2; esito("✅ Ha capito", "❌ Non ha capito: beve " + s.shot, s.shot); w = tmp; }
           else w.appendChild(esitoFatto(c));
@@ -918,9 +1039,19 @@
     if (demo) add(grande("🗳️ " + d.tema[0], "domanda"));
     d.voti = d.voti || {};
     var manca = S.players.filter(function (p) { return !(p.id in d.voti); });
-    if (manca.length && !d.svelato) {
-      var v = manca[0];
+    // 📱 chi ha il telefono vota da lì; dal PC votano gli altri (e, se serve, «vota dal PC» anche per chi ha il telefono)
+    UI.dalPC = UI.dalPC || {};
+    var daPC = manca.filter(function (p) { return !legato(p.id) || UI.dalPC[c.kk + "|" + p.id]; }), aspettaTel = manca.filter(function (p) { return daPC.indexOf(p) < 0; });
+    if (manca.length && !d.svelato && !daPC.length) {
       add(nota("Votati " + (S.players.length - manca.length) + " su " + S.players.length + "."));
+      add(grande("📱 Votano dal telefono: " + aspettaTel.map(function (p) { return p.nome; }).join(", ")));
+      add(riga(aspettaTel.map(function (p) { return tasto("🖥️ Vota dal PC per " + p.nome, function () { UI.dalPC[c.kk + "|" + p.id] = 1; UI.chiaveCarta = null; carta(); }); })));
+      add(riga([tasto("📣 Chiudi il voto", function () { fai({ t: "set", set: { svelato: true } }); }, "forte")]));
+      return;
+    }
+    if (manca.length && !d.svelato) {
+      var v = daPC[0];
+      add(nota("Votati " + (S.players.length - manca.length) + " su " + S.players.length + "." + (aspettaTel.length ? " 📱 Dal telefono: " + aspettaTel.map(function (p) { return p.nome; }).join(", ") + "." : "")));
       if (UI.aperto !== c.kk + "|" + v.id) {
         add(grande("🙈 Tocca a " + v.nome + " votare: gli altri girano la testa"));
         add(riga([tasto("Sono " + v.nome + ": voto", function () { UI.aperto = c.kk + "|" + v.id; UI.chiaveCarta = null; carta(); }, "forte"),
@@ -930,7 +1061,7 @@
         if (demo) add(riga([tasto(d.tema[1], function () { UI.aperto = null; fai({ t: "vota", da: v.id, per: 1 }); }), tasto(d.tema[2], function () { UI.aperto = null; fai({ t: "vota", da: v.id, per: 2 }); })]));
         else add(nomiBottoni(S.players, function (p) { UI.aperto = null; fai({ t: "vota", da: v.id, per: p.id }); }));
       }
-      if (S.players.length - manca.length >= 2) add(riga([tasto("📣 Svela adesso", function () { fai({ t: "set", set: { svelato: true } }); })]));
+      if (S.players.length - manca.length >= 2 || aspettaTel.length) add(riga([tasto(S.players.length - manca.length >= 2 ? "📣 Svela adesso" : "📣 Chiudi il voto", function () { fai({ t: "set", set: { svelato: true } }); })]));
       return;
     }
     if (!d.svelato) { add(tasto("📣 Svela i voti", function () { fai({ t: "set", set: { svelato: true } }); }, "forte")); return; }
@@ -1038,6 +1169,7 @@
   }
   function chiudi() {
     scriviL(K_SALVA, null);
+    telefoniChiudi();
     // la classifica del core: per posto sul tabellone (chi è arrivato è primo); i «punti» sono gli shottini bevuti
     var ord = S.players.slice().sort(function (a, b) { return (b.id === S.arrivato) - (a.id === S.arrivato) || b.pos - a.pos; });
     TV.fine(ord.map(function (p) {
@@ -1061,6 +1193,7 @@
     TV = t; UI = null;
     var nomi = (t.giocatori || []).slice(0, MAX);
     S = nuovoStato(nomi);
+    if (RETE) { S.tvCodice = RETE.codice; RETE.pr = {}; }   // (una partita nuova con i telefoni già collegati: la stanza resta, «Chi sei?» di nuovo)
     // le parole di Paianty e le domande del Quiz arrivano in sottofondo
     try { var C = window.SGCuore; if (C && C.caricaPezzo) { caricaQuiz(); if (!window.SG_SCARA_FACILI) C.caricaPezzo("scarabocchio").catch(function () {}); } } catch (e) {}
     var prima = leggiL(K_SALVA);
@@ -1071,12 +1204,112 @@
         S = prima; S.ruota = null;
         if (S.fase === "cammina" && S.cam) { var pc = pById(S.cam.id) || cur(), poi = S.cam.poi; S.cam = null; dopoCammino(pc, poi); }   // (la pedina era già arrivata: si apre la casella)
         if (UI) { pulisciTimer(); clearInterval(UI.dadoInt); }
+        if (RETE) { S.tvCodice = RETE.codice; RETE.pr = {}; } else if (S.tvCodice) setTimeout(function () { telefoniApri(false); }, 0);   // (i telefoni rientrano da soli: stesso codice)
         UI = null; scriviL(K_SALVA, S); disegna();
       });
     } else scriviL(K_SALVA, S);
     // (per le prove e le foto: leggere lo stato, mandare un'azione, aprire una casella a scelta)
     window.__tabellone = { stato: function () { return S; }, fai: fai,
+      tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri,
       vai: function (n) { if (S.fase !== "tira") return; cur().pos = n; apri(); scriviL(K_SALVA, S); disegna(); } };
+  }
+
+
+  // =========================================================
+  //  📱 IL TELECOMANDO (sul telefono): #gioco=tabellone&tv=CODICE (il core chiama g.telecomando)
+  // =========================================================
+  function telecomando(codice) {
+    var C = window.SGCuore; stile();
+    var KT = "sg-tabellone-tel-" + codice;   // { p: la partita, id: chi sono } (per rientrare da solo)
+    var T = { h: null, mio: null, vm: null, priv: null, stato: "collego", chiave: null };
+    var s = C.schermata({}); s.classList.add("tabellone-tel");
+    var box = el("div", { class: "tabellone-t" }); s._contenuto.appendChild(box);
+    if (C.mostra) C.mostra(s);
+    function salvato() { var x = leggiL(KT); return x && T.vm && x.p === T.vm.p ? x.id : null; }
+    function io() { var id = salvato(); return id && T.vm && T.vm.tel && T.vm.tel[id] === T.mio ? id : null; }
+    function giocatore(id) { return T.vm ? T.vm.players.filter(function (p) { return p.id === id; })[0] : null; }
+    function invia(m) { if (T.h) try { T.h.invia(m); } catch (e) {} }
+    function join() { var x = leggiL(KT) || {}; invia({ t: "join", id: x.id || null, p: x.p || null }); }
+    function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+    function esci() {
+      invia({ t: "lascia" });
+      try { sessionStorage.removeItem("sg-tv"); } catch (e) {}
+      setTimeout(function () { try { T.h && (T.h.esci ? T.h.esci() : T.h.chiudi && T.h.chiudi()); } catch (e) {} C.tornaHome(); }, 150);
+    }
+    function render() {
+      var me = io(), vm = T.vm, chiave = JSON.stringify([T.stato, me, vm && vm.p, vm && vm.f, vm && vm.turno, vm && vm.cas, vm && vm.tel, vm && vm.chiuso, T.priv && T.priv.s, vm && vm.players.map(function (p) { return p.nome + p.gt.e; })]);
+      if (chiave === T.chiave) return; T.chiave = chiave;
+      svuota(box);
+      var testa = el("div", { class: "tabellone-t-testa" }, [
+        el("button", { class: "tabellone-esci", "aria-label": "Esci", text: "‹", onclick: function () { C.chiediConferma ? C.chiediConferma("Lasciare il telecomando?", "Sul computer la partita va avanti: lì si gioca anche per te.", "Esci", esci) : esci(); } }),
+        el("b", { text: "🎲 Il Tabellone" }), el("small", { text: "Codice " + codice })
+      ]);
+      box.appendChild(testa);
+      function msg(ico, tx, sotto) { box.appendChild(el("div", { class: "tabellone-t-msg" }, [el("div", { class: "tabellone-t-ico", text: ico }), el("p", { text: tx }), sotto ? el("small", { text: sotto }) : null])); }
+      if (vm && vm.chiuso) return msg("📵", "La TV ha chiuso il collegamento", "Si continua dal computer.");
+      if (!vm) return msg(T.stato === "via" ? "⏳" : "📡", T.stato === "via" ? "Il computer non si sente…" : "Mi collego alla TV…", T.stato === "errore" ? "Controlla il codice e la connessione." : "Resta su questa pagina.");
+      if (!me) {
+        box.appendChild(el("h2", { class: "tabellone-t-tit", text: "Chi sei?" }));
+        box.appendChild(el("p", { class: "tabellone-c-nota", text: "Tocca il tuo nome: da qui tiri il dado e voti." }));
+        var g = el("div", { class: "tabellone-t-nomi" });
+        vm.players.forEach(function (p) {
+          var preso = vm.tel && vm.tel[p.id];
+          g.appendChild(el("button", { class: "tabellone-t-nome" + (preso ? " preso" : ""), onclick: function () { scriviL(KT, { p: vm.p, id: p.id }); invia({ t: "sono", id: p.id, p: vm.p }); join(); vibra(15); } }, [disco(p.gt, 44), el("b", { text: p.nome }), preso ? el("small", { text: "📱 già collegato" }) : null]));
+        });
+        box.appendChild(g);
+        return;
+      }
+      var mio = giocatore(me);
+      testa.appendChild(el("button", { class: "tabellone-t-io", onclick: function () { scriviL(KT, null); invia({ t: "lascia" }); T.chiave = null; setTimeout(render, 50); } }, [disco(mio.gt, 30), el("span", { text: mio.nome }), el("small", { text: "cambia" })]));
+      var chiTocca = vm.players[vm.turno] || {};
+      if (vm.f === "fine") { var vv = giocatore(vm.arr); return msg("🏁", "Partita finita" + (vv ? ": arriva " + vv.nome + "!" : ""), "Guardate la classifica sulla TV."); }
+      if (T.priv && T.priv.s) {
+        box.appendChild(el("div", { class: "tabellone-t-segreto" }, [el("small", { text: T.priv.s.tit }), el("b", { text: T.priv.s.testo }), el("span", { text: "Solo tu la vedi: non farla vedere!" })]));
+        vibra(40);
+      }
+      var v = vm.cas && vm.cas.voto;
+      if (v && !v.fatto) {
+        var votato = (v.votati || []).indexOf(me) >= 0;
+        if (v.demo && !v.tema) msg("🗳️", "Democrazia: si sceglie il tema sulla TV");
+        else if (votato) msg("✅", "Hai votato", "Votati " + v.votati.length + " su " + vm.players.length + ". Aspettiamo gli altri.");
+        else {
+          box.appendChild(el("h2", { class: "tabellone-t-tit", text: v.demo ? "🗳️ " + v.tema : "🤫 Chi vuoi far bere?" }));
+          box.appendChild(el("p", { class: "tabellone-c-nota", text: "Il voto è segreto: sulla TV si vede solo quanti hanno votato." }));
+          var gv = el("div", { class: "tabellone-t-nomi" + (v.demo ? " due" : "") });
+          if (v.demo) v.opz.forEach(function (o, i) { gv.appendChild(el("button", { class: "tabellone-t-nome", onclick: function () { invia({ t: "vota", per: i + 1 }); vibra(20); } }, [el("b", { text: o })])); });
+          else vm.players.forEach(function (p) { gv.appendChild(el("button", { class: "tabellone-t-nome", onclick: function () { invia({ t: "vota", per: p.id }); vibra(20); } }, [disco(p.gt, 40), el("b", { text: p.nome })])); });
+          box.appendChild(gv);
+        }
+        return;
+      }
+      if (vm.f === "tira" && chiTocca.id === me) {
+        box.appendChild(el("button", { class: "tabellone-t-dado", onclick: function () { invia({ t: "tira" }); vibra(30); this.disabled = true; } }, [el("span", { text: "🎲" }), el("b", { text: "Tira il dado" })]));
+        vibra([60, 60, 60]);
+        return;
+      }
+      if (vm.cas) msg(vm.cas.ico || "🎲", "Casella " + vm.cas.n + " · " + vm.cas.tit, (giocatore(vm.cas.chi) || {}).nome === mio.nome ? "Tocca a te: guarda la TV!" : "Guardate la TV.");
+      else msg("📺", "Tocca a " + (chiTocca.nome || "…"), chiTocca.id === me ? "" : "Quando tocca a te, qui compare il dado.");
+    }
+    T.h = SGNet.entra(codice, {
+      onAperto: function (id) { T.mio = id; T.stato = "dentro"; join(); render(); },
+      onMsg: function (m) {
+        if (!m || !m.t) return;
+        if (m.t === "vm") {
+          T.vm = m; if (m.p && T.priv && T.priv.p !== m.p) T.priv = null;
+          // il mio nome è rimasto libero (il PC mi aveva scollegato: schermo spento a lungo): mi ricollego da solo
+          var sv = salvato(); if (sv && m.tel && !m.tel[sv] && T.mio && Date.now() - (T.ultJoin || 0) > 3000) { T.ultJoin = Date.now(); join(); }
+        }
+        else if (m.t === "priv") { if (m.a !== T.mio) return; T.priv = m; }
+        else return;
+        render();
+      },
+      onChiuso: function () { T.vm = T.vm || { players: [] }; T.vm.chiuso = 1; render(); },
+      onHostVia: function () { T.stato = "via"; render(); },
+      onHostNuovo: function () { T.stato = "dentro"; join(); render(); },
+      onErrore: function () { T.stato = "errore"; render(); }
+    });
+    window.__tabelloneTel = { stato: function () { return T; } };
+    render();
   }
 
   var cssFatto = false;
@@ -1084,6 +1317,24 @@
     if (cssFatto) return; cssFatto = true;
     var st = document.createElement("style");
     st.textContent = [
+      // 📱 il riquadro dei telefoni sul PC
+      ".tabellone-telbox{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(6,8,18,.78)}.tabellone-telbox.su{display:flex}",
+      ".tabellone-tel-card{width:min(980px,92%);display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,36px);border-radius:24px;background:linear-gradient(180deg,rgba(21,26,46,.98),rgba(10,12,24,.99));border:1px solid var(--o-filo-oro);box-shadow:0 30px 80px rgba(0,0,0,.6)}",
+      ".tabellone-tel-card h2{margin:0;font-size:clamp(24px,2.4vw,46px);font-weight:900}",
+      ".tabellone-tel-ind{font-size:clamp(18px,1.6vw,32px);font-weight:800;padding:10px 16px;border-radius:14px;background:var(--o-carta);border:1px solid var(--o-filo);word-break:break-all}",
+      ".tabellone-tel-cod{display:flex;align-items:baseline;gap:16px}.tabellone-tel-cod small{font-weight:800;opacity:.8;font-size:1.1em}.tabellone-tel-cod b{font-size:clamp(48px,6vw,120px);letter-spacing:.12em;color:var(--n-lampone);line-height:1}",
+      ".tabellone-tel-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.tabellone-tel-p{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:var(--o-carta);border:1px solid var(--o-filo);opacity:.7}.tabellone-tel-p.si{opacity:1;border-color:var(--n-carte)}.tabellone-tel-p span{margin-left:auto;font-size:.85em;font-weight:800}",
+      // 📱 il telecomando sul telefono
+      ".tabellone-tel .tabellone-t{display:flex;flex-direction:column;gap:14px;min-height:calc(var(--alt,100dvh) - 40px);padding:4px 2px 18px;box-sizing:border-box}",
+      ".tabellone-t-testa{display:flex;align-items:center;gap:10px}.tabellone-t-testa small{opacity:.6;font-weight:800}",
+      ".tabellone-t-io{margin-left:auto;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--o-filo-oro);background:var(--o-carta);color:#fff;font:inherit;font-weight:800}.tabellone-t-io small{opacity:.6;font-weight:700}.tabellone-t-io .tabellone-disco{width:30px;height:30px}",
+      ".tabellone-t-tit{margin:6px 0 0;font-size:1.7em;font-weight:900;line-height:1.15}",
+      ".tabellone-t-nomi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabellone-t-nomi.due{grid-template-columns:1fr}",
+      ".tabellone-t-nome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:12px 8px;border-radius:18px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:1.1em;cursor:pointer}.tabellone-t-nome.preso{opacity:.55}.tabellone-t-nome small{font-size:.75em;opacity:.8}.tabellone-t-nome .tabellone-disco{width:44px;height:44px}",
+      ".tabellone-t-nome:active{transform:scale(.97)}",
+      ".tabellone-t-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}.tabellone-t-msg p{margin:0;font-size:1.4em;font-weight:900}.tabellone-t-msg small{opacity:.75;font-weight:700}.tabellone-t-ico{font-size:4em;line-height:1}",
+      ".tabellone-t-dado{flex:1;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:28px;border:0;background:var(--n-lampone);color:#fff;font:inherit;font-size:1.6em;font-weight:900;box-shadow:0 20px 50px rgba(224,34,90,.45);cursor:pointer}.tabellone-t-dado span{font-size:3.2em;line-height:1}.tabellone-t-dado:disabled{opacity:.5}",
+      ".tabellone-t-segreto{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:var(--o-carta-viva);border:2px solid var(--n-lampone);text-align:center}.tabellone-t-segreto b{font-size:2em;line-height:1.15}.tabellone-t-segreto small{font-weight:800;opacity:.85}.tabellone-t-segreto span{font-size:.85em;opacity:.7}",
       ".schermata.tabellone-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden}",
       ".schermata.tabellone-piena>.testa,.schermata.tabellone-piena>.piede{display:none}",
       ".schermata.tabellone-piena>.contenuto{height:100%;margin:0;padding:0}",
@@ -1218,6 +1469,7 @@
       "Vince chi arriva per primo alla <b>" + ARRIVO + "</b>; alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],
-    avvia: function (t) { return locale(t); }
+    avvia: function (t) { return locale(t); },
+    telecomando: function (codice) { return telecomando(codice); }   // (📱 il telefono come telecomando: #gioco=tabellone&tv=CODICE)
   });
 })();

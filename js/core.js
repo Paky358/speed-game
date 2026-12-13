@@ -2915,9 +2915,12 @@
       if (linkParams.da === "g") daGoogle(true);   // 🔎 (7 dic 2026) arrivato da una pagina per Google: «🎮 Tutti i giochi» in «Come giocate?»
       // il link fisso di una Compagnia (#gruppo=KFRTPQ&n=…&e=…): codice di 6 lettere, se no non vale
       if (linkParams.gruppo != null) { var cg = cuore.codiceComp(linkParams.gruppo); if (cg) linkParams.gruppo = cg; else delete linkParams.gruppo; }
-      var daLink = !!(linkParams.sala || linkParams.gruppo || (linkParams.gioco && linkParams.stanza));
+      // 📱 (13 dic 2026) il telecomando di un gioco sulla TV (#gioco=tabellone&tv=CODICE): il telefono fa da telecomando del computer.
+      // Resta segnato solo in questa scheda (sessionStorage «sg-tv»): se la pagina si ricarica, si torna al telecomando
+      if (!linkParams.sala && !linkParams.gruppo && !linkParams.stanza) try { var tvS = JSON.parse(sessionStorage.getItem("sg-tv") || "null"); if (!linkParams.gioco && tvS && tvS.gioco && tvS.tv && Date.now() - (tvS.t || 0) < 8 * 3600e3) linkParams = { gioco: tvS.gioco, tv: tvS.tv }; } catch (e) {}
+      var daLink = !!(linkParams.sala || linkParams.gruppo || (linkParams.gioco && (linkParams.stanza || linkParams.tv)));
       if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-      if (daLink) cuore.segnaLinkSessione(linkParams.sala || linkParams.gruppo ? { sala: linkParams.sala || linkParams.gruppo } : { gioco: linkParams.gioco, stanza: linkParams.stanza, guarda: linkParams.guarda });
+      if (daLink && !linkParams.tv) cuore.segnaLinkSessione(linkParams.sala || linkParams.gruppo ? { sala: linkParams.sala || linkParams.gruppo } : { gioco: linkParams.gioco, stanza: linkParams.stanza, guarda: linkParams.guarda });
       // la Compagnia (js/compagnia.js): memoria, tessere della home, link fisso. Le passo gli aiuti del core
       if (window.SGCompagnia) try {
         SGCompagnia.collega({ el: el, svuota: svuota, schermata: schermata, mostra: mostra, home: schermataHome, conferma: chiediConferma, pillola: pillola, cifre: cifre,
@@ -2967,6 +2970,12 @@
         }
         if (linkParams.sala) { var cs = linkParams.sala; linkParams = {}; return cuore.salaOspite(cs); }   // link di una Sala online
         var g = linkParams.gioco && giocoDa(linkParams.gioco);
+        // 📱 il telecomando: il gioco (scaricato) lo disegna da sé con g.telecomando(codice); se non lo sa fare, si apre il gioco
+        if (g && linkParams.tv) {
+          var tvc = String(linkParams.tv).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); linkParams = {};
+          try { sessionStorage.setItem("sg-tv", JSON.stringify({ gioco: g.id, tv: tvc, t: Date.now() })); } catch (e) {}
+          return cuore.aspettaGioco(g, function () { if (g.telecomando) g.telecomando(tvc); else cuore.apriGioco(g); });
+        }
         // Con un codice stanza si entra come OSPITE; altrimenti si apre la preparazione
         if (g && linkParams.stanza) avviaPartita(g, [], {});
         else if (g && linkParams.modo && partiSubito(g, linkParams.modo)) return;   // ▶ «Gioca subito contro il Bot» (#gioco=scopa&modo=bot)

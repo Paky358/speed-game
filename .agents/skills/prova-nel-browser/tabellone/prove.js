@@ -443,4 +443,103 @@
     errori();
     return "4 turni, ricarica mentre la pedina cammina, «Riprendi»: caselle, shottini e turno uguali, la casella si apre";
   } });
+
+  // tb9 (passo 2): i telefoni come telecomando. Codice sulla TV, «Chi sei?», il dado dal telefono, il voto segreto misto
+  // (telefoni + PC), la parola di Paianty solo sul telefono, la frase della Serenata a ruota ferma, il blocco dello schermo,
+  // «vale l'ultimo», il PC che ricarica e ritrova i telefoni
+  COPIONE.aggiungi("tb9", { nome: NOME + ": i telefoni come telecomando", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, S;
+    function tel(w) { return w.__tabelloneTel ? w.__tabelloneTel.stato() : null; }
+    function tasti(w, cls) { return [].slice.call(w.document.querySelectorAll(cls)); }
+    async function sono(w, nome) {
+      var b = await W.aspetta(function () { return tasti(w, ".tabellone-t-nome").filter(function (x) { return x.textContent.indexOf(nome) >= 0; })[0]; }, 12000);
+      if (!b) no(nome + ": niente «Chi sei?» sul telefono («" + T(w).slice(0, 120) + "»)"); b.click();
+    }
+    function avanti() { P.document.querySelector(".tabellone-avanti").click(); return W.dorme(250); }
+    A.telefoni(); await W.dorme(300);
+    var cod = A.tel() && A.tel().codice; if (!cod) no("la stanza dei telefoni non si apre");
+    var box = P.document.querySelector(".tabellone-telbox.su"); if (!box || box.textContent.indexOf(cod) < 0) no("sulla TV non c'è il codice");
+    if (box.textContent.indexOf("tv=" + cod) < 0) no("sulla TV non c'è l'indirizzo col codice");
+    W.clicca(P, /Fatto/, ".tabellone-telbox button"); await W.dorme(200);
+    var G = await W.apriTel("Giulia", { x: 420, hash: "gioco=tabellone&tv=" + cod });
+    var L = await W.apriTel("Luca", { x: 640, hash: "gioco=tabellone&tv=" + cod });
+    await sono(G, "Giulia"); await sono(L, "Luca");
+    if (!await W.aspetta(function () { var t = X.S(P).tel || {}; return t.g1 && t.g2; }, 8000)) no("il PC non lega Giulia e Luca ai loro telefoni");
+    if (!await W.aspetta(function () { return tel(G).vm && /Tocca a Paky/.test(T(G)); }, 5000)) no("il telefono di Giulia non dice di chi è il turno («" + T(G).slice(0, 100) + "»)");
+    // Paky dal PC, poi tocca a Giulia: il dado sul telefono
+    A.vai(1); await W.dorme(200); await avanti();
+    var dado = await W.aspetta(function () { return G.document.querySelector(".tabellone-t-dado"); }, 6000);
+    if (!dado) no("a Giulia non compare il dado sul telefono"); if (L.document.querySelector(".tabellone-t-dado")) no("il dado compare anche a Luca");
+    var p0 = X.S(P).players[1].pos; dado.click();
+    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).players[1].pos !== p0; }, 12000)) no("il dado del telefono non muove la pedina sul PC");
+    while (X.S(P).fase === "casella" && X.S(P).cas.d.poi) { P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250); }
+    await avanti();
+    // Luca: Voto segreto. Giulia e Luca votano dal telefono, Paky e Marco dal PC
+    if (X.S(P).turno !== 2) no("non tocca a Luca");
+    A.vai(42); await W.dorme(300);
+    if (!/Dal telefono: Giulia, Luca/.test(await X.cartaTx(P))) no("sulla TV non si dice chi vota dal telefono");
+    for (var w of [G, L]) {
+      var bm = await W.aspetta(function () { return tasti(w, ".tabellone-t-nome").filter(function (x) { return /Marco/.test(x.textContent); })[0]; }, 6000);
+      if (!bm) no("sul telefono non si vota"); bm.click(); await W.dorme(300);
+    }
+    if (!await W.aspetta(function () { var v = X.S(P).cas.d.voti || {}; return v.g1 === "g3" && v.g2 === "g3"; }, 6000)) no("i voti dei telefoni non arrivano al PC");
+    if (!/Hai votato/.test(T(G))) no("Giulia non legge «Hai votato»");
+    W.clicca(P, /^Sono Paky/, ".tabellone-carta button"); await W.dorme(200);
+    [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Marco/.test(x.textContent); }).click(); await W.dorme(200);
+    W.clicca(P, /^Salta Marco/, ".tabellone-carta button"); await W.dorme(200);
+    W.clicca(P, /Svela i voti/, ".tabellone-carta button"); await W.dorme(200);
+    if (![].some.call(P.document.querySelectorAll(".tabellone-p"), function (x) { return /Beve Marco/.test(x.textContent); })) no("il voto misto non fa bere Marco");
+    await avanti();
+    // Giulia su Paianty: la parola solo sul suo telefono
+    S = X.S(P); S.turno = 1; A.vai(12); await W.dorme(300);
+    W.clicca(P, /Pesca la parola/, ".tabellone-carta button"); await W.dorme(300);
+    var par = X.S(P).cas.d.parola;
+    if (!await W.aspetta(function () { var s = G.document.querySelector(".tabellone-t-segreto"); return s && s.textContent.indexOf(par) >= 0; }, 6000)) no("la parola non arriva sul telefono di Giulia");
+    if (L.document.querySelector(".tabellone-t-segreto")) no("la parola arriva anche a Luca");
+    if (P.document.querySelector(".tabellone-carta .tabellone-segreto") || !/sul telefono di Giulia/.test(await X.cartaTx(P))) no("sul PC la parola doveva stare solo sul telefono");
+    // il blocco dello schermo: Giulia sparisce e torna, ritrova il suo nome e la parola
+    W.spegni("Giulia"); await W.dorme(2500); W.riaccendi("Giulia");
+    if (!await W.aspetta(function () { var s = G.document.querySelector(".tabellone-t-segreto"); return (X.S(P).tel || {}).g1 && s && s.textContent.indexOf(par) >= 0; }, 25000)) no("dopo il blocco dello schermo Giulia non ritrova nome e parola");
+    await avanti();
+    // Luca sulla Serenata: la frase va a chi la deve dire, solo a ruota ferma
+    S = X.S(P); S.turno = 2; A.vai(14); await W.dorme(300);
+    var r0 = P.Math.random; P.Math.random = function () { return 0.4; };   // (la ruota sceglie Giulia: Paky, Giulia, Marco)
+    W.clicca(P, /ruota dei nomi/, ".tabellone-carta button"); P.Math.random = r0; await W.dorme(400);
+    if (G.document.querySelector(".tabellone-t-segreto")) no("la frase arriva prima che la ruota si fermi");
+    if (!await W.aspetta(function () { var s = G.document.querySelector(".tabellone-t-segreto"); return s && s.textContent.indexOf(X.S(P).cas.d.frase) >= 0; }, 9000)) no("la frase della Serenata non arriva a Giulia");
+    await avanti();
+    // vale l'ultimo: un altro telefono prende «Giulia», quello di prima torna a «Chi sei?»
+    var M = await W.apriTel("Marta", { x: 860, hash: "gioco=tabellone&tv=" + cod });
+    await sono(M, "Giulia");
+    if (!await W.aspetta(function () { return /Chi sei\?/.test(T(G)); }, 6000)) no("il telefono di prima non torna a «Chi sei?»");
+    // il PC ricarica la pagina e riprende: i telefoni rientrano da soli
+    await W.dorme(700);
+    P = await W.ricarica("Paky");
+    var tess = await W.aspetta(function () { return tessera(P); }, 8000); tess.click();
+    await X.gente(P, ["Paky", "Giulia", "Luca", "Marco"]);
+    var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
+    if (!rp) { var ls9 = JSON.parse(P.localStorage.getItem("sg-tabellone-partita") || "null"); no("non chiede di riprendere («" + T(P).slice(0, 120) + "» salvata: " + (ls9 ? ls9.fase + " " + ls9.players.map(function (p) { return p.nome; }) : "niente") + ")"); } rp.click();
+    if (!await W.aspetta(function () { var t = X.S(P).tel || {}; return P.__tabellone.tel() && t.g2 && t.g1; }, 25000)) no("dopo la ricarica del PC i telefoni non rientrano (" + JSON.stringify(X.S(P).tel) + ")");
+    if (!await W.aspetta(function () { return /Tocca a|Casella/.test(T(L)) && !/Chi sei/.test(T(L)); }, 8000)) no("il telefono di Luca dopo la ricarica del PC: «" + T(L).slice(0, 100) + "»");
+    errori();
+    return "codice e indirizzo sulla TV · Chi sei? · dado dal telefono · voto misto · parola solo a Giulia · blocco schermo · frase a ruota ferma · vale l'ultimo · PC ricaricato";
+  } });
+
+  // tb10: blocco dello schermo LUNGO (oltre i 20 secondi): il PC lo scollega (la parola torna «tieni premuto» sul PC),
+  // poi il telefono si riaccende e si ricollega da solo col suo nome
+  COPIONE.aggiungi("tb10", { nome: NOME + ": telefono spento a lungo, poi torna", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone;
+    A.telefoni(false); await W.dorme(300); var cod = A.tel().codice;
+    var G = await W.apriTel("Giulia", { x: 420, hash: "gioco=tabellone&tv=" + cod });
+    var b = await W.aspetta(function () { return [].filter.call(G.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Giulia/.test(x.textContent); })[0]; }, 12000); b.click();
+    if (!await W.aspetta(function () { return (X.S(P).tel || {}).g1; }, 6000)) no("Giulia non si collega");
+    var S = X.S(P); S.turno = 1; A.vai(12); await W.dorme(300); W.clicca(P, /Pesca la parola/, ".tabellone-carta button");
+    W.spegni("Giulia");
+    if (!await W.aspetta(function () { return !(X.S(P).tel || {}).g1; }, 40000)) no("dopo tanto tempo il PC non scollega Giulia");
+    if (!await W.aspetta(function () { return P.document.querySelector(".tabellone-carta .tabellone-segreto"); }, 4000)) no("scollegata Giulia, sul PC non torna «tieni premuto»");
+    W.riaccendi("Giulia");
+    if (!await W.aspetta(function () { var s = G.document.querySelector(".tabellone-t-segreto"); return (X.S(P).tel || {}).g1 && s; }, 30000)) no("riacceso il telefono, Giulia non torna col suo nome e la parola («" + T(G).slice(0, 100) + "»)");
+    errori();
+    return "spenta oltre 20 s: scollegata, la parola torna sul PC; riaccesa: di nuovo collegata con la parola";
+  } });
 })();

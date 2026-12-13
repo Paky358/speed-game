@@ -43,3 +43,15 @@ Dal Cervello, dopo il brainstorming col proprietario: il tabellone di carta da 6
 - Prove nuove: `tb6` (le correzioni), `tb7` (partita intera in 9 fino alla 71, a ×3), `tb8` (ricarico a metà e riprendo).
 - **Faccine, la scelta larga** (13 dic 2026, il proprietario: «voleva proprio scegliere»): nel foglio di «Prepariamo la partita» tutte le emoji dei gettoni (una cinquantina, `SGGettone.lista()`), quelle già prese spente; si accende col campo `faccine: "tutte"` del gioco (js/cuore/prepara.js, `gente(…, g)`).
 - **Ritocchi grafici** (13 dic 2026, «graficamente si potrebbe vedere meglio, senza spenderci troppo»): la casella aperta ha accanto al titolo il suo disegno ritagliato dal tabellone (`ritaglio`, `RIT_W`/`RIT_H`) e la regola in righe più corte e più grandi; pedine più grandi con l'anello acceso su chi tocca e un saltello a ogni casella; il «+1» più grande che sale; il dado grande al centro su un fondo scuro; la casella nella lista segue la pedina mentre cammina.
+
+## Passo 2: i telefoni come telecomando (13 dic 2026)
+Deciso dal Cervello per il proprietario: «PAIANTY RESTA SU CARTA»; «Sul PC, quando si aspetta un voto dai telefoni, ci dev'essere sempre il modo di chiudere lo stesso».
+- Sul computer il tasto **📱 Telefoni** apre la stanza: sulla TV il codice grande e l'indirizzo (`#gioco=tabellone&tv=CODICE`), con chi è collegato. «📵 Scollega tutti i telefoni» torna a tutto dal PC.
+- Sul telefono **«Chi sei?»**: si tocca il proprio nome. **Vale l'ultimo**: se un altro telefono sceglie lo stesso nome, quello di prima torna a «Chi sei?». Un telefono = un nome.
+- Al proprio turno sul telefono compare il **🎲 Tira il dado** grande; il PC può sempre tirare lo stesso.
+- **Voto segreto e Democrazia**: chi è collegato vota dal telefono, gli altri dal PC come prima. Sulla TV «Votati X su N · 📱 Dal telefono: …», con «🖥️ Vota dal PC per X» per ognuno e «📣 Chiudi il voto» sempre presente.
+- **Paianty**: il disegno resta su carta; se chi è sulla casella è collegato la parola arriva SOLO sul suo telefono (sulla TV «📱 La parola è sul telefono di X»), altrimenti «tieni premuto» sul PC come prima.
+- **Serenata**: la frase arriva sul telefono di chi la deve dire solo quando la ruota si è fermata (niente spoiler).
+- **Rientro**: schermo bloccato poco → il telefono torna da solo col suo nome; bloccato a lungo (oltre 20 secondi) il PC lo scollega (la parola torna «tieni premuto» sul PC) e, riacceso, si ricollega da solo. Se il PC ricarica e riprende la partita, riapre la stanza con lo stesso codice e i telefoni rientrano.
+- Il telefono deve avere il profilo (come in tutta l'app). La partita resta tutta sul computer: i telefoni mandano solo le mosse.
+- Prove: tb9 (tutto il giro coi telefoni finti), tb10 (schermo spento a lungo). Foto in `D:/SG-tabellone-prove/foto/passo2/` (foto4.js).
