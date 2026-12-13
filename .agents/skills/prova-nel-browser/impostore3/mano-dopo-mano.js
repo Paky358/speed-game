@@ -37,7 +37,7 @@
     var es = await I3.passo("esito", 20000); if (!es) no("niente fine mano");
     await W.dorme(4500);
     var tP = tx("Paky"), tG = tx("Giulia");
-    if (!/La parola era|parola simile ce l'aveva/.test(tG)) no("Giulia non vede le carte di fine mano: " + tG.slice(0, 200));
+    if (!/La parola era|Sosia era/.test(tG)) no("Giulia non vede le carte di fine mano: " + tG.slice(0, 200));
     if (!/👑/.test(tG)) no("niente 👑 per chi è in testa");
     if (!/Basta così/.test(tP)) no("Paky (chi tiene la partita) non ha «🏁 Basta così»");
     if (/Basta così/.test(tG)) no("Giulia ha «Basta così» ma non tiene la partita");

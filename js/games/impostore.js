@@ -32,7 +32,7 @@
   var BASE = { aiuto: "categoria", spia: "nonsa", mani: 0, tempo: 0, tema: null, cat: null, indizi: "scritti", giri: 2, voto: "una", nimp: 1, conosce: "si" };
   // 🎭 il nome di chi ha la parola simile (è un cittadino): UN posto solo, lo sceglie il proprietario. Le frasi lo usano così com'è,
   // senza maschile e femminile che dipendono dal nome (es. «Avete scoperto la spia!», mai «Presa la spia!»)
-  var SIM = { ico: "🎭", nome: "spia", Nome: "Spia", il: "la spia", Il: "La spia", un: "una spia" };
+  var SIM = { ico: "🤫", nome: "Sosia", Nome: "Sosia", il: "il Sosia", Il: "Il Sosia", un: "un Sosia" };   // (13 dic 2026, il proprietario: «Sì, allora chiamano il sosia, non lo chiamano la spia»)
   var VERS_REGOLE = 2;   // (13 dic 2026: le regole salvate prima avevano spia "no" e aiuto "simile" di partenza: si rileggono con quelle nuove)
   // online: quanti giocano e i tempi (in secondi) di ogni momento della mano
   var MIN_ON = 3, MAX_ON = 10;
@@ -233,7 +233,7 @@
       ms = t0 + (conRullo ? RULLO_CARTA : 0) + 500;
     }
     if (!o.impVisto) carta("imp", o.altro ? "E l'altro infiltrato era" : o.imps.length > 1 ? "Gli infiltrati erano" : "L'infiltrato era", o.imps.join(" e ").toUpperCase() + " 🕵️", null, true);
-    if (o.sim) carta("spia", "La parola simile ce l'aveva", o.sim.toUpperCase() + " " + SIM.ico, [el("b", { text: o.parola }), el("i", { text: "↔" }), el("b", { text: o.simile })], true);
+    if (o.sim) carta("spia", (o.impVisto ? SIM.Il : "E " + SIM.il) + " era", o.sim.toUpperCase() + " " + SIM.ico, [el("b", { text: o.parola }), el("i", { text: "↔" }), el("b", { text: o.simile })], true);
     else carta("par", "La parola era", o.parola, o.aiuto === "simile" ? [el("i", { text: "l'infiltrato aveva" }), el("b", { text: o.simile })] : null, false);
     passi.forEach(function (p) { setTimeout(function () { if (!vivo || vivo()) p[1](); }, p[0]); });
     return { nodo: nodo, ms: ms };
@@ -308,21 +308,21 @@
       // a eliminazione si scrive un indizio a testa per ogni giro (i "giri di indizi" non contano)
       return [T ? T.icona + " " + T.nome : "🎲 Tutti i temi", r.indizi === "voce" ? "🗣️ Indizi a voce" : elim ? "✍️ Indizi scritti" : "✍️ " + (r.giri > 1 ? r.giri + " giri di indizi scritti" : "1 giro di indizi scritti"),
         elim ? "🔪 a eliminazione" : null, r.nimp === 2 ? "👥 2 infiltrati da 7 " + (r.conosce === "si" ? "che si conoscono" : "che non si conoscono") : null, aiuto,
-        con ? (r.spia === "sa" ? SIM.ico + " con " + SIM.il : "🤫 uno ha la parola simile e non lo sa") : null, r.mani > 0 ? r.mani + (r.mani > 1 ? " mani" : " mano") : "mano dopo mano"].filter(Boolean).join(" · ");
+        con ? (r.spia === "sa" ? SIM.ico + " " + SIM.il + " sa di esserlo" : SIM.ico + " c'è " + SIM.il + " (non lo sa)") : null, r.mani > 0 ? r.mani + (r.mani > 1 ? " mani" : " mano") : "mano dopo mano"].filter(Boolean).join(" · ");
     },
     regole: [
       "Uno di voi è l'<b>infiltrato</b>: non ha la parola. Tutti gli altri hanno la stessa parola segreta. <b>Sullo stesso telefono</b> il telefono passa di mano: ognuno <b>tiene premuto</b> per vederla in segreto.",
       "Prima si sceglie il <b>tema</b> (Cibo, Calcio e sport, Personaggi famosi…) oppure <b>🎲 Tutti i temi</b>. 🌶️ Serata piccante esce solo se la scegliete apposta.",
-      "<b>🤫 La parola simile</b>: di partenza uno dei cittadini riceve una parola simile a quella degli altri (mare/lago) e <b>non lo sa</b>: crede di avere quella giusta! Si può anche dirgli che ce l'ha (" + SIM.ico + " " + SIM.il + ") o toglierla. C'è da 4 giocatori in su.",
-      "Cosa sa l'infiltrato: solo il <b>tema</b> oppure <b>niente</b>. Senza la parola simile, si può dargli una parola <b>simile</b> alla vostra.",
+      "<b>" + SIM.ico + " " + SIM.Il + "</b>: di partenza uno dei cittadini riceve una parola simile a quella degli altri (mare/lago) e <b>non lo sa</b>: crede di avere quella giusta! Nelle «Altre regole» si può fargli sapere che è " + SIM.il + " o toglierlo. C'è da 4 giocatori in su.",
+      "Cosa sa l'infiltrato: solo il <b>tema</b> oppure <b>niente</b>. Senza " + SIM.il + ", si può dargli una parola <b>simile</b> alla vostra.",
       "L'app dice <b>chi inizia</b>: a turno ognuno dice a voce UNA parola legata alla sua, senza svelarla. Poi discutete e <b>votate in segreto</b> chi è l'infiltrato.",
       "Lo spoglio svela il più votato: «Sara era…» <b>l'infiltrato</b> oppure <b>innocente</b>. L'infiltrato scoperto ha un'<b>ultima possibilità</b>: se indovina la parola degli altri si salva e prende <b>+2</b>. In 3 giocatori ha <b>due tentativi</b>.",
-      "Punti: chi vota l'infiltrato <b>+2</b>, chi vota chi ha la parola simile <b>+1</b>. L'infiltrato prende <b>+3</b> se non è il più votato (basta un pareggio per salvarsi); chi ha la parola simile <b>+2</b> se si salva.",
+      "Punti: chi vota l'infiltrato <b>+2</b>, chi vota " + SIM.il + " <b>+1</b>. L'infiltrato prende <b>+3</b> se non è il più votato (basta un pareggio per salvarsi); " + SIM.il + " <b>+2</b> se si salva. A fine mano si scopre chi era " + SIM.il + ", con le due parole.",
       "Si gioca <b>mano dopo mano</b>: i punti si sommano e a fine mano c'è il totale, con 👑 a chi è in testa. «<b>Un'altra mano</b>» riparte con gli stessi giocatori e una parola nuova; «<b>🏁 Basta così</b>» chiude con la classifica e il vincitore.",
       "<b>Online</b>: ognuno vede la sua parola sul suo telefono. Gli <b>indizi</b> si scrivono di nascosto e si svelano <b>tutti insieme</b> (oppure si dicono a voce, se l'host sceglie così). Poi si discute e si vota sul telefono. A fine mano la mano dopo parte da sola; l'host può chiudere con «🏁 Basta così».",
       "<b>🔪 A eliminazione</b> (se l'host lo sceglie): dopo ogni voto il più votato <b>esce</b> e si scopre chi era. Chi resta fa un altro giro di indizi con la <b>stessa parola</b>, finché l'infiltrato è fuori (vincono i cittadini) o restate in 2 con l'infiltrato dentro (vince lui). L'infiltrato scoperto ha l'ultima possibilità: se indovina la parola, vince lui. Pareggio: nessuno esce e si rifà il giro; al secondo pareggio di fila, <b>ballottaggio</b> solo tra i pari. Chi esce non vota più: guarda.",
-      "Punti a eliminazione: <b>+2</b> a ogni cittadino se vincono (anche a chi è uscito). L'infiltrato <b>+1</b> per ogni giro in cui resta dentro e <b>+3</b> se vince; chi ha la parola simile <b>+2</b> se arriva alla fine.",
-      "<b>👥 Due infiltrati</b> (da 7 giocatori, nelle «Altre regole»): si sceglie se <b>si conoscono</b> (ognuno vede chi è l'altro) o no. Col voto una volta, chi vota uno dei due prende +2. A eliminazione i cittadini vincono quando sono fuori tutti e due; gli infiltrati quando sono tanti quanti i cittadini rimasti. Con 2 infiltrati la parola simile c'è da 8 giocatori."
+      "Punti a eliminazione: <b>+2</b> a ogni cittadino se vincono (anche a chi è uscito). L'infiltrato <b>+1</b> per ogni giro in cui resta dentro e <b>+3</b> se vince; " + SIM.il + " <b>+2</b> se arriva alla fine.",
+      "<b>👥 Due infiltrati</b> (da 7 giocatori, nelle «Altre regole»): si sceglie se <b>si conoscono</b> (ognuno vede chi è l'altro) o no. Col voto una volta, chi vota uno dei due prende +2. A eliminazione i cittadini vincono quando sono fuori tutti e due; gli infiltrati quando sono tanti quanti i cittadini rimasti. Con 2 infiltrati " + SIM.il + " c'è da 8 giocatori."
     ],
 
     impostazioni: function (box, dove, aiuti) {
@@ -362,8 +362,8 @@
       } }), temaI = el("span", { class: "ci" }), temaN = el("span", { class: "valore" });
       temaB.appendChild(temaI); temaB.appendChild(temaN); temaB.appendChild(el("span", { class: "im-tema-f", text: "Cambia ▾" }));
       box.appendChild(el("div", { class: "im-tema-riga" }, [temaB]));
-      riga("La parola simile", "spia", [
-        { v: "nonsa", i: "🤫", t: "Non lo sa" }, { v: "sa", i: SIM.ico, t: "Lo sa" }, { v: "no", i: "🚫", t: "Nessuno" }]);
+      riga(SIM.Il, "spia", [
+        { v: "nonsa", i: "🤫", t: "Non lo sa" }, { v: "sa", i: "😏", t: "Sa di esserlo" }, { v: "no", i: "🚫", t: "Niente " + SIM.Nome }]);
       riga("Cosa sa l'infiltrato", "aiuto", [
         { v: "categoria", i: "🏷️", t: "Il tema" }, { v: "buio", i: "🙈", t: "Niente" }, { v: "simile", i: "💡", t: "Parola simile" }]);
       var nota = el("p", { class: "modulo-nota im-nota1", style: "margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" });
@@ -408,8 +408,8 @@
         var T = temaDi(cats, dove.tema);
         temaI.textContent = T ? T.icona : "🎲"; temaN.textContent = T ? T.nome : "Tutti i temi";
         // UNA riga sola (13 dic 2026: erano 5 righe che spingevano giù le scelte); il resto è nelle regole
-        nota.textContent = dove.spia === "nonsa" ? "🤫 Uno ha una parola simile e non lo sa (da 4)"
-          : dove.spia === "sa" ? SIM.ico + " Uno ha una parola simile e lo sa (da 4)"
+        nota.textContent = dove.spia === "nonsa" ? SIM.ico + " C'è " + SIM.il + ": parola simile, non lo sa (da 4)"
+          : dove.spia === "sa" ? SIM.ico + " " + SIM.Il + " sa di esserlo (da 4)"
           : dove.aiuto === "simile" ? "💡 L'infiltrato ha una parola simile"
           : dove.aiuto === "buio" ? "🙈 L'infiltrato non sa niente: bluffa" : "🏷️ L'infiltrato sa solo il tema";
         var due = +dove.nimp === 2;
@@ -914,7 +914,7 @@
   //  lo spoglio, chi esce si svela; pareggio → si rifà il giro, al secondo
   //  pareggio di fila ballottaggio tra i pari (pari ancora: la sorte).
   // =========================================================
-  function iconaRuolo(r) { return r === "imp" ? "🕵️" : r === "spia" ? "🎭" : "😇"; }
+  function iconaRuolo(r) { return r === "imp" ? "🕵️" : r === "spia" ? SIM.ico : "😇"; }
   function fuoriL(st, i) { return st.fuori.some(function (f) { return f.i === i; }); }
   function viviL(st) { var v = []; st.g.forEach(function (gg, i) { if (!fuoriL(st, i)) v.push(i); }); return v; }
   function ruoloL(st, i) { return st.imps.indexOf(i) >= 0 ? "imp" : i === st.spia ? "spia" : "cit"; }

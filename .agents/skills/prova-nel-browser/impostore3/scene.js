@@ -20,7 +20,7 @@
     if (!b || b.disabled) return false; b.click(); return true;
   }
   function carta(w) { var d = w && w.document, q = function (s) { var e = d && d.querySelector(s); return e ? e.textContent : ""; }; return { su: q(".im-c-su"), grande: q(".im-c-grande"), giu: q(".im-c-giu") }; }
-  function ruoloDi(w) { var c = carta(w); return /infiltrat|impostore/i.test(c.su) ? "imp" : /spia/.test(c.su) ? "spia" : /La tua parola/.test(c.su) ? "civ" : null; }
+  function ruoloDi(w) { var c = carta(w); return /infiltrat|impostore/i.test(c.su) ? "imp" : /spia|sosia/i.test(c.su) ? "spia" : /La tua parola/.test(c.su) ? "civ" : null; }
   var INDIZI = ["frizzante", "rotondo", "estate", "nonna", "lontano", "rumore", "morbido", "veloce", "antico", "piccante", "festa", "notte"];
   var I3 = W.I3 = {
     C: null, nomi: [], reg: null,
@@ -160,7 +160,7 @@
       var w = L.w(), c = await W.aspetta(function () { return w.document.querySelector(".im-rl-carta"); }, 5000); if (!c) no("niente carta del ruolo");
       c.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true, pointerId: 1 }));
       var su = (w.document.querySelector(".im-rl-su") || {}).textContent || "", par = (w.document.querySelector(".im-rl-parola") || {}).textContent || "";
-      return { su: su, par: par, ruolo: /infiltrat/i.test(su) ? "imp" : /spia/i.test(su) ? "spia" : "civ" };
+      return { su: su, par: par, ruolo: /infiltrat/i.test(su) ? "imp" : /spia|sosia/i.test(su) ? "spia" : "civ" };
     },
     lascia: function () { var w = L.w(), c = w.document.querySelector(".im-rl-carta"); if (c) c.dispatchEvent(new w.PointerEvent("pointerup", { bubbles: true, pointerId: 1 })); },
     // il giro dei ruoli intero (foto: la funzione chiamata a ogni passo, se c'è)
