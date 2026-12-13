@@ -125,6 +125,27 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         if (m === "giostra") scriviD("🎠 l'ordine: " + await ev(() => [].map.call(window.finestra("Luca").document.querySelectorAll(".quiz-r"), b => b.style.order).join(",")));
         await rispondono(h.g);
       }
+    } else if (GIRO === "dieci") {   // 👥 (13 dic 2026 sera) i punteggi in alto in 8 e in 10 (con un nome lungo): voto, annuncio, domanda, risultato,
+      //   i 9 riquadri, chi aspetta; per ogni foto (Paky, 360x780 e 360x640) il diario dice se un punteggio esce dallo schermo o un nome è tagliato
+      const TFM = Object.assign({}, TF, { voto: 6000, arg: 3000, arg1: 3000, ris: 4000, ris3: 4000, poteri: 30000, poteriTutti: 300, fermo: 8000, scende: 8000 });
+      const guardaPunti = async nome => { const r = await ev(() => { const w = window.finestra("Paky"), pu = w.document.querySelector(".quiz-punti"); if (!pu || !pu.offsetParent) return "punteggi in alto nascosti";
+        const W0 = w.document.documentElement.clientWidth, out = []; [].forEach.call(pu.querySelectorAll(".quiz-chip"), c => { const r = c.getBoundingClientRect(), nm = c.querySelector(".nm"); if (r.left < -1 || r.right > W0 + 1) out.push("fuori: " + nm.textContent); if (nm.scrollWidth > nm.clientWidth + 1) out.push("tagliato: " + nm.textContent); });
+        const on = w.document.querySelector(".quiz-v.on"); if (on && on.scrollHeight > on.clientHeight + 4) out.push("la schermata scorre"); return out.join(", ") || "ok"; }); scriviD("   " + nome + ": " + r); };
+      const foto = async nome => { await due("Paky", nome); await guardaPunti(nome); };
+      for (const tutti of [["Paky", "Giulia", "Luca", "Ugo", "Dina", "Marco", "Sara", "Teo"], ["Paky", "Giulia", "Luca", "Ugo", "Dina", "Marco", "Sara", "Teo", "Bea", "Massimiliano"]]) {
+        const pre = "in" + tutti.length + "-";
+        await ev(async ([TFM, nomi]) => { window.COPIONE.aiuti.pulisci(); const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM); const r = await X.stanza(nomi, 1); window.__C = r.C; await X.comincia(r.C, r.P); }, [TFM, tutti.slice(1)]);
+        let h = await finoA(h => h.passo === "domanda" || h.passo === "voto", 25000, "voto o domanda");
+        if (h.passo === "voto") { await dorme(500); await foto(pre + "1-voto"); await ev(nomi => nomi.forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)), tutti); }
+        h = await finoA(h => h.passo === "argomento" || h.passo === "domanda", 25000, "annuncio"); if (h.passo === "argomento") { await dorme(600); await foto(pre + "2-annuncio"); }
+        h = await finoA(h => h.passo === "domanda", 25000, "domanda 1"); await dorme(1800); await foto(pre + "3-domanda");
+        await ev(async ([nomi, g]) => { const X = window.PROVE_quiz, P = window.finestra("Paky"); await window.aspetta(() => { if (P.__quizH().passo !== "domanda") return true; nomi.forEach((n, k) => X.rispondi(window.finestra(n), k % 3 ? g : (g + 1) % 4)); return false; }, 25000); }, [tutti, h.g]);
+        h = await finoA(h => h.passo === "risultato", 15000, "risultato"); await dorme(300); await foto(pre + "4-risultato-prima-dei-punti");
+        await dorme(h.ris ? Math.max(0, h.ris.parte + h.ris.acc - Date.now()) + 600 : 3500); await foto(pre + "5-risultato-punti");
+        h = await finoA(h => h.passo === "poteri", 30000, "poteri"); await dorme(600); await foto(pre + "6-poteri-sceglie");
+        await ev(async () => { await window.PROVE_quiz.tira(window.finestra("Paky"), "melma", "Giulia"); }); await dorme(1300); await foto(pre + "7-poteri-aspetta");
+        await ev(async nomi => { await window.aspetta(() => { nomi.forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 15000); }, tutti);
+      }
     } else if (GIRO === "attesa") {   // 🏆 (13 dic 2026 sera) chi aspetta nella schermata dei poteri vede la classifica: in 3 (Paky, Giulia, Luca)
       //   e in 8 (anche Ugo, Dina, Marco, Sara, Teo). Alla 1ª domanda risposte diverse (punti diversi); prima della 2ª Paky tira e, dopo il volo,
       //   aspetta (a1); prima della 3ª Paky ha già tirato nella categoria (a2); chi guarda col link (a3, solo in 3: Dina).

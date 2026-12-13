@@ -1458,10 +1458,10 @@
       var sfR0 = vm.passo === "smRis" ? vm.sm && vm.sm.ris : vm.passo === "abRis" ? vm.ab && vm.ab.ris : null, mw = "";
       if (vm.passo === "risultato" && vm.ris) {
         var p0 = p.punti - (vm.ris.presi[p.id] || 0), MX = 600 + PREMIO_VELOCE;   // (il massimo che si vince o si perde a una domanda)
-        mw = Math.max(fmtN(p0).length, fmtN(p0 + MX).length, fmtN(p0 - MX).length, conSegno(MX).length + 0.6) + 0.4 + "ch";
+        mw = Math.max(fmtN(p0).length, fmtN(p0 + MX).length, fmtN(p0 - MX).length, conSegno(MX).length + 0.8) + 0.3 + "ch";
       } else if (sfR0) {
         var sx0 = (sfR0.righe || []).filter(function (x) { return x.id === p.id; })[0];
-        if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.6) + 0.4 + "ch";
+        if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.8) + 0.3 + "ch";
       }
       if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
@@ -1478,7 +1478,7 @@
         var kbs = vm.passo + "|" + vm.partita + "|" + vm.giro;
         if (c.kb !== kbs) {
           c.kb = kbs; c.bolla.textContent = conSegno(smx.pt); c.bolla.classList.toggle("neg", smx.pt < 0);
-          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 4) + "px";
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -1488,7 +1488,7 @@
         if (c.kb !== kb) {
           c.kb = kb; var n = vm.ris.presi[p.id];
           c.bolla.textContent = conSegno(n); c.bolla.classList.toggle("neg", n < 0);
-          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";   // (copre tutto il numero dei punti)
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 4) + "px";   // (copre tutto il numero dei punti)
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -3105,6 +3105,7 @@
     var guarda = st === "guardo" || st === "finiti" || st === "categoria" || st === "nessuno" || st === "passo" || (st === "tirato" && Date.now() - (ui.tiratoA || 0) >= 800);
     if (st !== "scegli") ui.selP = null;
     v.box.classList.toggle("guarda", guarda);
+    ui.scena.classList.toggle("pot-attesa", guarda);   // 🏆 chi aspetta: la classifica grande al posto dei punteggi in alto
     var tit = guarda ? "🏆 La classifica" : "⚡ I tuoi poteri";
     if (v.tit.textContent !== tit) v.tit.textContent = tit;
     var sotto = guarda ? ""
@@ -3199,15 +3200,15 @@
   // chi ha tirato a chi: una riga sotto (chi gioca) o in grande al centro (chi guarda, chi ha finito i poteri); i tiri nuovi volano
   function tiriPot(ui, vm, guarda) {
     var v = ui.vPot, el = ui.el, my = ui.cb.myId, colpi = vm.colpi || [];
+    if (guarda) classificaPot(ui, vm); else v.kL = null;   // (prima del volo: con la classifica grande il potere vola tra le sue righe)
     colpi.forEach(function (c) {
       var kv = vm.partita + "|" + vm.nq + "|" + c.da;
       if (ui.volati[kv]) return;
       ui.volati[kv] = 1;
-      var d = ui.chip[c.da]; if (d) vola(ui, c.m, d.box.getBoundingClientRect(), c.a);
+      var d = boxDi(ui, c.da); if (d) vola(ui, c.m, d.getBoundingClientRect(), c.a);
     });
     function chiDa(id) { return id === my ? "Tu" : nomeIn(vm, id, null); }
     var sc = guarda ? (vm.scelgono || []).filter(function (id) { return id !== my; }).map(function (id) { return nomeIn(vm, id, my); }) : [];
-    if (guarda) classificaPot(ui, vm); else v.kL = null;
     var k = [guarda, vm.nq, colpi.map(function (c) { return c.m + c.da + ">" + c.a; }).join(","), sc.join(","), vm.players.map(function (p) { return p.nome; }).join(",")].join("|");
     if (v.kT === k) return;
     v.kT = k; vuota(v.tiri);
@@ -3234,15 +3235,20 @@
       if (p.punti !== ult) { pos = i + 1; ult = p.punti; }
       var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
       var nm = el("span", { class: "nm" }, [document.createTextNode(p.nome)].concat(p.id === my ? [el("em", { text: "tu" })] : []));
-      lista.appendChild(el("li", { class: (p.id === my ? "io" : "") + (pos === 1 ? " primo" : "") + (p.via ? " via" : "") }, [
+      lista.appendChild(el("li", { "data-id": p.id, class: (p.id === my ? "io" : "") + (pos === 1 ? " primo" : "") + (p.via ? " via" : "") }, [
         el("span", { class: "pos", text: pos === 1 ? "👑" : pos + "°" }), g, nm, el("b", { class: (p.punti || 0) < 0 ? "neg" : "", text: fmtN(p.punti || 0) })]));
     });
     v.vetrina.appendChild(lista);
   }
   // il potere che vola: dal punto da (un rettangolo dello schermo) al punteggio di chi lo riceve; solo transform e opacità
+  // dove sta qualcuno sullo schermo: il suo punteggio in alto, o la sua riga della classifica grande se i punteggi in alto non ci sono
+  function boxDi(ui, id) {
+    if (ui.scena && ui.scena.classList.contains("pot-attesa") && ui.vista === "pot") { var li = ui.vPot.vetrina.querySelector('li[data-id="' + id + '"]'); if (li) return li; }
+    return ui.chip[id] ? ui.chip[id].box : null;
+  }
   function vola(ui, tp, da, idA) {
-    var c = ui.chip[idA]; if (!da || !c || !ui.scena) return;
-    var a = c.box.getBoundingClientRect(), R = ui.scena.getBoundingClientRect(), s = 56;
+    var cb0 = boxDi(ui, idA); if (!da || !cb0 || !ui.scena) return;
+    var c = { box: cb0 }, a = c.box.getBoundingClientRect(), R = ui.scena.getBoundingClientRect(), s = 56;
     if (!a.width || !da.width) return;
     var x0 = da.left + da.width / 2 - R.left - s / 2, y0 = da.top + da.height / 2 - R.top - s / 2;
     var x1 = a.left + a.width / 2 - R.left - s / 2, y1 = a.top + a.height / 2 - R.top - s / 2;
@@ -3422,7 +3428,10 @@
       ".quiz-info{flex:1 1 auto;min-width:0;font-weight:800;font-size:.9rem;line-height:1.2;color:#e6e8f5}",
       // i punteggi: una o due righe; da 7 in su una riga che scorre di lato
       ".quiz-punti{flex:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}",
-      ".quiz-punti.tanti{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 0 2px}",
+      // 👥 (13 dic 2026 sera, il proprietario ha giocato in 7: in alto si leggevano 3 nomi su 8, il terzo tagliato dal bordo) da 7 in su i
+      //    punteggi vanno a capo, più piccoli: tutti visibili, mai una fila che scorre di lato; chi aspetta coi poteri ha la classifica grande e lì non c'è
+      ".quiz-punti.tanti{gap:4px 4px}.quiz-punti.tanti .quiz-chip{padding:3px 7px;gap:3px;border-radius:9px;font-size:.74rem}.quiz-punti.tanti .quiz-chip .mal img,.quiz-punti.tanti .quiz-chip .mal .quiz-emo{width:13px;height:13px;font-size:11px}.quiz-punti.tanti .quiz-bolla{font-size:.74rem;padding:2px 4px;right:5px}",
+      ".quiz-scena[data-v=pot].pot-attesa .quiz-punti{display:none}",
       ".quiz-punti.tanti::-webkit-scrollbar{display:none}",
       ".quiz-chip{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:rgba(6,7,18,.5);border:1.5px solid var(--qb,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-weight:800;font-size:.82rem;line-height:1.1;transition:border-color .6s}",
       ".quiz-chip.io{border-color:rgba(255,194,71,.75)}",

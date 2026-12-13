@@ -2287,16 +2287,32 @@
     }
     await X.comincia(C, P);
     var ORD = { 1: ["Sara", "Paky", "Teo", "Giulia", "Ugo", "Luca", "Marco", "Dina"], 2: ["Teo", "Giulia", "Paky"] }, out = [];
+    // 👥 (13 dic 2026 sera) in 8 i punteggi in alto vanno a capo: tutti dentro lo schermo, nessun nome tagliato (con la classifica grande non ci sono)
+    function dentro(dove) {
+      TEL.forEach(function (n) {
+        var w = F(n), sc = w.document.querySelector(".quiz-scena"); if (!sc) return;
+        var pu = w.document.querySelector(".quiz-punti"); if (!pu || !pu.offsetParent) return;
+        var W0 = w.document.documentElement.clientWidth, cc = [].slice.call(pu.querySelectorAll(".quiz-chip"));
+        if (cc.length !== TEL.length) no(dove + ": su " + n + " in alto " + cc.length + " punteggi invece di " + TEL.length);
+        cc.forEach(function (c) { var r = c.getBoundingClientRect(), nm = c.querySelector(".nm"); if (r.left < -1 || r.right > W0 + 1) no(dove + ": su " + n + " il punteggio di «" + nm.textContent + "» esce dallo schermo"); if (nm.scrollWidth > nm.clientWidth + 1) no(dove + ": su " + n + " il nome «" + nm.textContent + "» in alto è tagliato"); });
+        var on = w.document.querySelector(".quiz-v.on"); if (on && on.scrollHeight > on.clientHeight + 4) no(dove + ": su " + n + " la schermata scorre (" + on.scrollHeight + " > " + on.clientHeight + ")");
+      });
+    }
     await X.gioca(C, {
       scegli: function () { return null; },
-      poteri: async function () { TEL.forEach(function (n) { X.nonTiro(F(n)); }); },
+      poteri: async function (v) {
+        await W.dorme(400); dentro("poteri prima della " + (v.nq + 1));   // 👥 chi sceglie vede tutti i punteggi interi
+        TEL.forEach(function (n) { X.nonTiro(F(n)); });
+      },
       domanda: async function (v) {
+        await W.dorme(300); dentro("domanda " + v.nq);
         var o = ORD[v.nq]; if (!o) return;
         var h = H(C); while (Date.now() < h.esce + 200) await W.dorme(15);
         for (var k = 0; k < o.length; k++) { var nn = o[k], ww = F(nn); if (!await W.aspetta(function () { X.rispondi(ww, k % 4); return risposto(C, chi(C, nn).id); }, 3000)) no(nn + " non risponde"); await W.dorme(130); }
       },
       risultato: async function (v) {
         var o = ORD[v.nq]; if (!o) return;
+        dentro("risultato " + v.nq);
         var R = v.ris, h = H(C), parte = h.ris.parte, fP = R.fPasso, fila = (R.fila || []).map(function (id) { return nomeDi(C, id); });
         if (fila.join(",") !== o.join(",")) no("in " + o.length + ": la fila è «" + fila.join(",") + "» invece di «" + o.join(",") + "»");
         var attP = Math.min(450, Math.round(2700 / o.length)); if (fP !== attP) no("in " + o.length + ": il passo è " + fP + " ms invece di " + attP);
