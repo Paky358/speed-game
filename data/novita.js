@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 608,
+    data: "13 dicembre 2026",
+    titolo: "🔢 Classifica: ognuno il suo posto",
+    descrizione: [
+      "🏆 Nella Classifica e tra gli amici niente più dieci persone allo stesso posto: a pari trofei passa avanti chi ha i trofei più rari, poi chi ha il livello più alto.",
+      "🤝 Lo stesso numero lo prende solo chi è uguale in tutto."
+    ]
+  },
+  {
     v: 607,
     data: "13 dicembre 2026",
     titolo: "🕵️ L'Infiltrato rinnovato: temi, rivelazione e mano dopo mano",
