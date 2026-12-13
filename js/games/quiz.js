@@ -3097,12 +3097,17 @@
       v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
       if (!ui.guardo) suona("poteri");
     }
-    var st = statoPot(ui, vm), guarda = st === "guardo" || st === "finiti" || st === "categoria";
+    var st = statoPot(ui, vm);
+    // 🏆 (13 dic 2026 sera, il proprietario: «quando non hai poteri da lanciare, si può mostrare la classifica parziale di quel momento e
+    //    sotto la scritta che fa capire che gli altri stanno scegliendo i poteri») chi aspetta (ha già tirato nella categoria, ha finito i poteri,
+    //    non può colpire nessuno, «Non tiro», chi guarda; chi ha appena tirato dopo il volo del potere) vede la classifica di quel momento
+    if (st === "tirato") { var kt = vm.partita + "|" + vm.nq; if (ui.tiratoK !== kt) { ui.tiratoK = kt; ui.tiratoA = Date.now(); setTimeout(function () { potRidisegna(ui); }, 820); } }
+    var guarda = st === "guardo" || st === "finiti" || st === "categoria" || st === "nessuno" || st === "passo" || (st === "tirato" && Date.now() - (ui.tiratoA || 0) >= 800);
     if (st !== "scegli") ui.selP = null;
     v.box.classList.toggle("guarda", guarda);
-    var tit = st === "guardo" ? "⚡ Si mandano i poteri" : st === "finiti" ? "⚡ Hai finito i poteri" : st === "categoria" ? "⚡ Hai già tirato in questa categoria" : "⚡ I tuoi poteri";
+    var tit = guarda ? "🏆 La classifica" : "⚡ I tuoi poteri";
     if (v.tit.textContent !== tit) v.tit.textContent = tit;
-    var sotto = st === "categoria" ? "Il prossimo alla categoria dopo. Arrivano alla domanda " + nd : guarda ? "Arrivano alla domanda " + nd
+    var sotto = guarda ? ""
       : st === "scegli" && !ui.selP ? (vm.uno ? "Uno per categoria: toccane uno e mandalo a un avversario. Arriva alla domanda " + nd : "Toccane uno e mandalo a un avversario: arriva alla domanda " + nd) : "";
     if (v.sotto.textContent !== sotto) v.sotto.textContent = sotto;
     if (!guarda) cartePot(ui, vm, st);
@@ -3115,6 +3120,13 @@
     else if (st === "invio") stato = "⏳ Lo mando…";
     else if (st === "passo") stato = "👍 Questa volta non tiri";
     else if (st === "nessuno") stato = "Questa volta non puoi colpire nessuno";
+    if (guarda) {   // 🏆 sotto la classifica, una riga sola
+      var dopo = " Gli altri stanno scegliendo…";
+      stato = st === "guardo" ? "⏳ Stanno scegliendo i poteri…" : st === "categoria" ? "⚡ Il tuo potere per questa categoria l'hai già usato." + dopo
+        : st === "finiti" ? "⚡ Hai finito i poteri." + dopo : st === "nessuno" ? "⚡ Adesso non puoi colpire nessuno." + dopo
+        : st === "passo" ? "👍 Questa volta non tiri." + dopo : mio ? "✅ " + MALUS[mio.m].nome + " a " + nomeIn(vm, mio.a, my) + "." + dopo : "✅ Potere mandato." + dopo;
+      ok = false;
+    }
     if (v.stato.textContent !== stato) v.stato.textContent = stato;
     v.stato.classList.toggle("ok", ok);
     v.no.classList.toggle("via", st !== "scegli" || !!ui.selP || !!vm.uno);   // (mentre scegli la persona c'è «‹ Indietro»; ⚡ con un potere per categoria «Non tiro» è un riquadro come gli altri)
@@ -3195,18 +3207,37 @@
     });
     function chiDa(id) { return id === my ? "Tu" : nomeIn(vm, id, null); }
     var sc = guarda ? (vm.scelgono || []).filter(function (id) { return id !== my; }).map(function (id) { return nomeIn(vm, id, my); }) : [];
+    if (guarda) classificaPot(ui, vm); else v.kL = null;
     var k = [guarda, vm.nq, colpi.map(function (c) { return c.m + c.da + ">" + c.a; }).join(","), sc.join(","), vm.players.map(function (p) { return p.nome; }).join(",")].join("|");
     if (v.kT === k) return;
-    v.kT = k; vuota(v.tiri); vuota(v.vetrina);
-    if (guarda) {
-      colpi.forEach(function (c) { v.vetrina.appendChild(el("div", { class: "t" }, [immPotere(el, c.m, "quiz-pimg"), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
-      if (!colpi.length) v.vetrina.appendChild(el("div", { class: "vuoto", text: "Ancora nessun potere" }));
-      if (sc.length) v.vetrina.appendChild(el("div", { class: "att", text: "⏳ Scelgono: " + sc.join(", ") }));
+    v.kT = k; vuota(v.tiri);
+    if (guarda) {   // 🏆 chi ha mandato cosa a chi, piccolo, sotto la riga (si ridisegna solo questa parte quando arriva un tiro)
+      colpi.forEach(function (c) { v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
+      if (!colpi.length) v.tiri.appendChild(el("span", { class: "t vuoto", text: "Ancora nessun potere" }));
+      if (sc.length) v.tiri.appendChild(el("span", { class: "t att", text: "⏳ Scelgono: " + sc.join(", ") }));
       return;
     }
     colpi.filter(function (c) { return c.da !== my; }).forEach(function (c) {   // (il mio lo dice già la riga sopra)
       v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })]));
     });
+  }
+  // 🏆 la classifica di quel momento (posto, gettone, nome, punti; 👑 al primo; la mia riga in evidenza). Non cambia durante la schermata:
+  //    si disegna una volta (chiave: partita, domanda, nomi e punti)
+  function classificaPot(ui, vm) {
+    var v = ui.vPot, el = ui.el, my = ui.cb.myId, om = vm.om || {};
+    var cl = vm.players.slice().sort(function (a, b) { return (b.punti || 0) - (a.punti || 0); });
+    var kL = vm.partita + "|" + vm.nq + "|" + cl.map(function (p) { return p.id + ":" + p.punti + ":" + p.nome + (p.via ? "v" : ""); }).join(",");
+    if (v.kL === kL) return;
+    v.kL = kL; vuota(v.vetrina);
+    var lista = el("ol", { class: "quiz-pclas" + (cl.length > 6 ? " tanti" : "") }), pos = 0, ult = null;
+    cl.forEach(function (p, i) {
+      if (p.punti !== ult) { pos = i + 1; ult = p.punti; }
+      var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
+      var nm = el("span", { class: "nm" }, [document.createTextNode(p.nome)].concat(p.id === my ? [el("em", { text: "tu" })] : []));
+      lista.appendChild(el("li", { class: (p.id === my ? "io" : "") + (pos === 1 ? " primo" : "") + (p.via ? " via" : "") }, [
+        el("span", { class: "pos", text: pos === 1 ? "👑" : pos + "°" }), g, nm, el("b", { class: (p.punti || 0) < 0 ? "neg" : "", text: fmtN(p.punti || 0) })]));
+    });
+    v.vetrina.appendChild(lista);
   }
   // il potere che vola: dal punto da (un rettangolo dello schermo) al punteggio di chi lo riceve; solo transform e opacità
   function vola(ui, tp, da, idA) {
@@ -3603,12 +3634,23 @@
       ".quiz-ptoks.tanti .quiz-pgt{width:44px;height:44px}.quiz-ptoks.tanti .quiz-ptok{font-size:.82rem;padding:7px 2px}",
       ".quiz-pindietro{flex:none;align-self:center;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}",
       ".quiz-pvetrina{display:none;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}",
-      ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta,.quiz-vpot.guarda .quiz-ptiri{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
+      ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
       ".quiz-pvetrina .t{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:900;padding:8px 16px;border-radius:16px;background:rgba(6,7,18,.55);border:1.5px solid var(--qb,rgba(255,92,122,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
       ".quiz-pvetrina .t .quiz-pimg{width:44px;height:44px;font-size:36px;flex:none}",
       ".quiz-pvetrina .vuoto{font-size:1.05rem;font-weight:800;color:#e6e8f5}.quiz-pvetrina .att{font-size:.92rem;font-weight:700;color:#cdd1e6}",
       ".quiz-pstato{flex:none;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.3}.quiz-pstato:empty{display:none}.quiz-pstato.ok{color:#3ee0a8}",
       ".quiz-ptiri{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.88rem;font-weight:800;color:#d6d9ea}.quiz-ptiri:empty{display:none}",
+      ".quiz-vpot.guarda .quiz-pcorpo{flex:0 1 auto;margin-top:auto}.quiz-vpot.guarda::after{content:\"\";flex:none;margin-top:auto}.quiz-vpot.guarda .quiz-pvetrina{flex:0 1 auto}.quiz-vpot.guarda .quiz-ptiri{display:flex}.quiz-vpot.guarda .quiz-pstato{font-size:.95rem;color:#e6e8f5}.quiz-ptiri .t.vuoto,.quiz-ptiri .t.att{color:#aab0cc}",
+      ".quiz-pclas{list-style:none;margin:0;padding:0;width:100%;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}",
+      ".quiz-pclas li{flex:0 1 46px;min-height:26px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:rgba(6,7,18,.5);border:1.5px solid rgba(255,255,255,.14);font-weight:900;font-size:1.08rem}",
+      ".quiz-pclas li.io{border-color:rgba(255,194,71,.8);background:rgba(255,194,71,.12)}.quiz-pclas li.primo{border-color:rgba(255,215,122,.55)}.quiz-pclas li.via{opacity:.45}",
+      ".quiz-pclas .pos{flex:none;width:1.9em;text-align:center;color:#cdd1e6;font-size:.95rem}.quiz-pclas li.primo .pos{font-size:1.15rem}",
+      ".quiz-pclas .g{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-style:normal}.quiz-pclas .g svg{width:100%;height:100%}.quiz-pclas .g.ini{background:#3a3f63;font-size:.85rem}",
+      ".quiz-pclas .nm{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;line-height:1.1}.quiz-pclas .nm em{flex:none;font-style:normal;font-size:.72rem;font-weight:900;color:#1a1c33;background:#ffc247;border-radius:6px;padding:1px 5px}",
+      ".quiz-pclas b{flex:none;color:#ffc247;font-variant-numeric:tabular-nums}.quiz-pclas b.neg{color:#ff8fa3}",
+      ".quiz-pclas.tanti{gap:4px}.quiz-pclas.tanti li{flex-basis:36px;font-size:.96rem;padding:0 12px;gap:8px}.quiz-pclas.tanti .g{width:24px;height:24px}",
+      ".quiz-vpot.stretta .quiz-pclas{gap:3px}.quiz-vpot.stretta .quiz-pclas li{flex-basis:30px;font-size:.9rem;border-radius:11px}.quiz-vpot.stretta .quiz-pclas .g{width:22px;height:22px}",
+      ".quiz-vpot.strettissima .quiz-pclas{gap:2px}.quiz-vpot.strettissima .quiz-pclas li{flex-basis:26px;font-size:.85rem;border-radius:9px}.quiz-vpot.strettissima .quiz-pclas .g{width:20px;height:20px}",
       ".quiz-ptiri .t{display:inline-flex;align-items:center;gap:5px}.quiz-ptiri img,.quiz-ptiri .quiz-emo{width:20px;height:20px;font-size:16px}",
       ".quiz-pno{flex:none;align-self:center;min-width:170px;padding:12px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}",
       ".quiz-pno.via{display:none}",

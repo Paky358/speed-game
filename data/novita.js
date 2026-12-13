@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 606,
+    v: 607,
     data: "13 dicembre 2026",
     titolo: "🕵️ L'Infiltrato rinnovato: temi, rivelazione e mano dopo mano",
     descrizione: [
@@ -19,6 +19,15 @@ window.SG_NOVITA = [
       "🔁 Niente più numero di mani: si gioca mano dopo mano, col totale sempre in vista e 👑 a chi è in testa. Quando volete, «🏁 Basta così» e si vede la classifica.",
       "📱 Sullo stesso telefono i nomi dell'ultima volta restano: un tocco su «Comincia» e il primo vede già la sua parola.",
       "👥 Da 7 giocatori, in «Altre regole», anche due infiltrati."
+    ]
+  },
+  {
+    v: 606,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: la classifica mentre gli altri scelgono i poteri",
+    descrizione: [
+      "🏆 Quando non hai poteri da tirare (l'hai già usato in questa categoria, li hai finiti o hai appena tirato) vedi la classifica di quel momento, grande: chi è primo, chi ti sta dietro, i tuoi punti.",
+      "⏳ Sotto, una riga ti dice perché aspetti e che gli altri stanno scegliendo, e chi ha mandato cosa a chi."
     ]
   },
   {

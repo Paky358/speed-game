@@ -378,8 +378,8 @@
           Object.keys(m1).forEach(function (n) { tiene(C).__quizMani(chi(C, n).id, [m1[n], "giostra"]); });
           for (var n0 of ["Paky", "Giulia", "Marco"]) { var e = await X.tira(F(n0), m1[n0], "Luca"); if (e) no(n0 + " non manda " + m1[n0] + " a Luca: " + e); }
           if ((vm(C).pieni || []).indexOf(idL) < 0) no("dopo 3 poteri Luca non è «pieno»");
-          // chi ha mandato cosa a chi si vede: Dina in grande, Luca nella riga sotto
-          var vD = await W.aspetta(function () { var t = (D.document.querySelector(".quiz-vpot.on .quiz-pvetrina") || {}).textContent || ""; return /IL PAPPONE → Luca/.test(t) && /Giulia → Luca/.test(t) && /Marco → Luca/.test(t) ? t : null; }, 2500);
+          // chi ha mandato cosa a chi si vede: Dina sotto la classifica (🏆 13 dic 2026 sera), Luca nella riga sotto
+          var vD = await W.aspetta(function () { var t = (D.document.querySelector(".quiz-vpot.on .quiz-ptiri") || {}).textContent || ""; return /IL PAPPONE → Luca/.test(t) && /Giulia → Luca/.test(t) && /Marco → Luca/.test(t) ? t : null; }, 2500);
           if (!vD) no("Dina che guarda non vede chi manda i poteri a chi («" + testoPot(D).slice(0, 160) + "»)");
           var vL = await W.aspetta(function () { var t = (F("Luca").document.querySelector(".quiz-vpot.on .quiz-ptiri") || {}).textContent || ""; return /IL PAPPONE → te/.test(t) && /Marco → te/.test(t) ? t : null; }, 2500);
           if (!vL) no("Luca non vede chi gli manda i poteri («" + testoPot(F("Luca")).slice(0, 160) + "»)");
@@ -395,7 +395,9 @@
         if (v.giro === 2 && v.ndP === 2) {   // ha già tirato in questa categoria: niente poteri da toccare, la scritta; nemmeno con una mossa diretta
           await W.dorme(200);
           giaColpito = testoPot(P).slice(0, 90);
-          if (!/Hai già tirato in questa categoria/.test(giaColpito) || !/categoria dopo/.test(giaColpito)) no("Paky ha già tirato nella categoria ma legge «" + giaColpito + "»");
+          giaColpito = testoPot(P).slice(0, 400);
+          if (!/La classifica/.test(giaColpito) || !/per questa categoria l'hai già usato/.test(giaColpito) || !/stanno scegliendo/.test(giaColpito)) no("Paky ha già tirato nella categoria ma legge «" + giaColpito + "»");
+          giaColpito = giaColpito.slice(0, 90);
           if (vis(P, ".quiz-vpot.on .quiz-pcarta")) no("Paky ha già tirato nella categoria ma ha ancora i poteri da toccare");
           var prima0 = H(C).colpi.length;
           tiene(C).__quizMossa(idP, { a: "tira", m: "giostra", chi: idG });
@@ -950,7 +952,14 @@
     // Dina che guarda: chi manda cosa, niente da toccare
     if (!await W.aspetta(function () { var b = D.document.querySelector(".quiz-vpot.on"); return b && b.classList.contains("guarda"); }, 2500)) no("Dina che guarda non vede la schermata dei poteri da spettatrice («" + testoPot(D).slice(0, 120) + "»)");
     if (vis(D, ".quiz-vpot.on .quiz-pcarta") || vis(D, ".quiz-vpot.on .quiz-pno")) no("Dina che guarda può mandare poteri");
-    if (!/Ancora nessun potere/.test(testoPot(D)) || !/Scelgono/.test(testoPot(D))) no("Dina legge «" + testoPot(D).slice(0, 140) + "»");
+    if (!/Ancora nessun potere/.test(testoPot(D)) || !/Scelgono/.test(testoPot(D)) || !/Stanno scegliendo i poteri/.test(testoPot(D))) no("Dina legge «" + testoPot(D).slice(0, 140) + "»");
+    // 🏆 (13 dic 2026 sera) chi aspetta vede la classifica di quel momento: tutti, in ordine di punti, 👑 al primo, i punti come in alto, niente tagliato
+    var clD = [].map.call(D.document.querySelectorAll(".quiz-vpot.on .quiz-pclas li"), function (li) { return { pos: li.querySelector(".pos").textContent, nm: li.querySelector(".nm"), pt: +li.querySelector("b").textContent.replace(/\./g, "").replace("−", "-") }; });
+    var ptV = (vm(C).players || []).map(function (p) { return p.punti; }).sort(function (a, b) { return b - a; });
+    if (clD.length !== (vm(C).players || []).length || clD.some(function (r, i) { return r.pt !== ptV[i]; })) no("la classifica di Dina non è quella dei punti («" + clD.map(function (r) { return r.pos + r.nm.textContent + r.pt; }).join(" ") + "»)");
+    else if (clD[0].pos !== "👑") no("il primo della classifica non ha la 👑");
+    clD.forEach(function (r) { if (r.nm.scrollWidth > r.nm.clientWidth + 1) no("nella classifica il nome «" + r.nm.textContent + "» è tagliato"); });
+    var boxD = D.document.querySelector(".quiz-vpot.on"); if (boxD.scrollHeight > boxD.clientHeight + 2) no("la classifica di chi guarda scorre");
     // il volo: si guarda sui telefoni di Giulia e di Dina
     function spiaVola(w) { var s = { n: 0 }; new w.MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.classList && x.classList.contains("quiz-vola")) s.n++; }); }); }).observe(w.document.body, { childList: true, subtree: true }); return s; }
     var volaP = spiaVola(P), volaG = spiaVola(G), volaD = spiaVola(D);
@@ -971,6 +980,9 @@
     var stP = (P.document.querySelector(".quiz-vpot.on .quiz-pstato") || {}).textContent || "";
     if (!/✅ Melma a Luca: arriva alla domanda 2/.test(stP)) no("Paky legge «" + stP + "»");
     if (!volaP.n) no("sul telefono di Paky la Melma non vola su Luca");
+    // 🏆 dopo il volo Paky aspetta: la classifica, con la sua riga «tu», e la riga sotto
+    if (!await W.aspetta(function () { return P.document.querySelector(".quiz-vpot.on.guarda .quiz-pclas li.io em"); }, 1500)) no("dopo il tiro Paky non vede la classifica con la sua riga («" + testoPot(P).slice(0, 140) + "»)");
+    else if (!/✅ Melma a Luca\. Gli altri stanno scegliendo/.test(testoPot(P))) no("dopo il tiro Paky legge «" + testoPot(P).slice(0, 200) + "»");
     if (!await W.aspetta(function () { return volaG.n && volaD.n; }, 2500)) no("il volo della Melma non si vede da Giulia (" + volaG.n + ") o da Dina (" + volaD.n + ")");
     if (!await W.aspetta(function () { return /IL PAPPONE → Luca/.test(testoPot(D)); }, 2500)) no("Dina non vede «IL PAPPONE → Luca» («" + testoPot(D).slice(0, 140) + "»)");
     // Giulia: Luca spento per la Melma (col perché), poi la Fretta
@@ -1015,7 +1027,7 @@
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 12000)) return no("prima della 3ª domanda niente schermata dei poteri (Luca non ha ancora tirato)");
     for (var w4 of [P, G]) {
       var nm4 = w4 === P ? "Paky" : "Giulia";
-      if (!await W.aspetta(function () { var b = w4.document.querySelector(".quiz-vpot.on"); return b && b.classList.contains("guarda") && /Hai già tirato in questa categoria/.test(testoPot(w4)); }, 2500)) no(nm4 + " che ha già tirato legge «" + testoPot(w4).slice(0, 120) + "»");
+      if (!await W.aspetta(function () { var b = w4.document.querySelector(".quiz-vpot.on"); return b && b.classList.contains("guarda") && /per questa categoria l'hai già usato/.test(testoPot(w4)); }, 2500)) no(nm4 + " che ha già tirato legge «" + testoPot(w4).slice(0, 120) + "»");
       if (vis(w4, ".quiz-vpot.on .quiz-pcarta") || vis(w4, ".quiz-vpot.on .quiz-pno")) no(nm4 + " che ha già tirato ha ancora qualcosa da toccare");
       if (!/Scelgono: Luca/.test(testoPot(w4))) no(nm4 + " non vede che sceglie Luca («" + testoPot(w4).slice(0, 140) + "»)");
     }
