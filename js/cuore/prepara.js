@@ -46,7 +46,7 @@
     // (gruppo 2)
     asta: { re: /crediti|^tema$|stagione|come si compra|giornata dopo/i }, astafanta: { re: /crediti|^tema$|stagione|come si compra/i, senza: true },
     blackjack: { re: /puntata minima|quante mani|gara della serata|quota/i }, poker: { re: /che poker|avversari|bravura|torneo della serata/i, senza: true },
-    calciobiliardo: { re: /squadre|come si vince|fino a|quanto dura|bravura/i }, impostore: { re: /^mani$|impostori|si conoscono|cosa sa|la spia|come si vota/i },
+    calciobiliardo: { re: /squadre|come si vince|fino a|quanto dura|bravura/i }, impostore: { re: /^il tema$|cosa sa|parola simile|come si vota/i },
     memata: { re: /round|categorie/i }, ruota: { re: /frasi|manche|avversari|bravura/i }, muro: { re: /argomenti|quante domande/i },
     pendolo: { re: /come giocare|ruolo|chi lancia|bravura/i }, scopa: { re: /come giocare|bravura|quanti al tavolo|punti/i },
     // (gruppo 3)

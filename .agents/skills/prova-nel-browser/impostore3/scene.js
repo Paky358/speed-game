@@ -3,7 +3,7 @@
 // Lo strumento delle foto (foto.js qui accanto) le chiama e fotografa ogni telefono. Profili finti, mai account veri.
 (function () {
   "use strict";
-  var W = window, A = COPIONE.aiuti, T = A.T, CHIAVE = "sg_impostore_regole", NOME = "L'Impostore", GID = "impostore";
+  var W = window, A = COPIONE.aiuti, T = A.T, CHIAVE = "sg_impostore_regole", NOME = "L'Infiltrato", GID = "impostore";
   function no(p) { throw new Error("NO: " + p); }
   function vm() { return W.vmDi(I3.C) || {}; }
   function prima(nome, regole) {
@@ -20,7 +20,7 @@
     if (!b || b.disabled) return false; b.click(); return true;
   }
   function carta(w) { var d = w && w.document, q = function (s) { var e = d && d.querySelector(s); return e ? e.textContent : ""; }; return { su: q(".im-c-su"), grande: q(".im-c-grande"), giu: q(".im-c-giu") }; }
-  function ruoloDi(w) { var c = carta(w); return /impostore/.test(c.su) ? "imp" : /spia/.test(c.su) ? "spia" : /La tua parola/.test(c.su) ? "civ" : null; }
+  function ruoloDi(w) { var c = carta(w); return /infiltrat|impostore/i.test(c.su) ? "imp" : /spia/.test(c.su) ? "spia" : /La tua parola/.test(c.su) ? "civ" : null; }
   var INDIZI = ["frizzante", "rotondo", "estate", "nonna", "lontano", "rumore", "morbido", "veloce", "antico", "piccante", "festa", "notte"];
   var I3 = W.I3 = {
     C: null, nomi: [], reg: null,
@@ -139,30 +139,35 @@
       I3.reg = Object.assign({ mani: 1, giri: 1, tempo: 0, indizi: "scritti", spia: "no", aiuto: "simile", voto: "una" }, regole || {});
       var w = await W.apriTel("Paky", { x: 0, prima: prima("Paky", I3.reg) }), d = w.document;
       L.ruoli = {}; L.nomi = nomi; L.parola = null;
-      var tess = await W.aspetta(function () { return [].filter.call(d.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === NOME; })[0]; }, 8000);
-      if (!tess) no("in home non c'è la tessera dell'Impostore");
-      tess.click(); await W.dorme(500);
-      W.clicca(w, /Su questo telefono/); await W.dorme(500);
-      function campi() { return [].filter.call(d.querySelectorAll("input[type=text], input:not([type])"), function (x) { return x.offsetParent && /Giocatore/.test(x.placeholder || ""); }); }
-      for (var k = 0; k < 12 && campi().length < nomi.length; k++) { if (!W.clicca(w, /Aggiungi giocatore/)) break; await W.dorme(150); }
-      campi().forEach(function (x, k) { x.value = nomi[k] || ("Amico" + k); x.dispatchEvent(new w.Event("input", { bubbles: true })); x.dispatchEvent(new w.Event("change", { bubbles: true })); });
-      if (!W.clicca(w, /Avanti ▶/)) no("non trovo «Avanti ▶» dopo i nomi");
+      var tess = await W.aspetta(function () { return d.querySelector(".tessera[data-gioco=" + GID + "]"); }, 8000);
+      if (!tess) no("in home non c'è la tessera dell'Infiltrato");
+      tess.click(); await W.dorme(600);
+      W.clicca(w, /Su questo telefono/); await W.dorme(600);
+      // i nomi: «Prepariamo la partita», gettoni col «+» (il primo è chi ha il profilo)
+      var gia = d.querySelectorAll(".pp-g").length;
+      for (var k = gia; k < nomi.length; k++) {
+        d.querySelector(".pp-piu").click(); await W.dorme(250);
+        var c = d.querySelector(".pp-foglio input"); c.value = nomi[k]; c.dispatchEvent(new w.Event("input", { bubbles: true }));
+        [].filter.call(d.querySelectorAll(".pp-foglio button"), function (b) { return /^Aggiungi$/.test(b.textContent.trim()); })[0].click(); await W.dorme(250);
+      }
+      // la prima: «Paky» resta il nome del profilo
+      if (nomi[0] !== "Paky") no("la prima del gruppo deve essere Paky (il profilo)");
       await W.dorme(600);
     },
-    comincia: async function () { await L.premi(/Comincia|Gioca|Inizia/); },
+    comincia: async function () { await L.premi(/Comincia/); },
     // la carta del ruolo: tieni premuto (e leggi); L.lascia() la nasconde
     carta: async function () {
       var w = L.w(), c = await W.aspetta(function () { return w.document.querySelector(".im-rl-carta"); }, 5000); if (!c) no("niente carta del ruolo");
       c.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true, pointerId: 1 }));
       var su = (w.document.querySelector(".im-rl-su") || {}).textContent || "", par = (w.document.querySelector(".im-rl-parola") || {}).textContent || "";
-      return { su: su, par: par, ruolo: /impostore/i.test(su) ? "imp" : /spia/i.test(su) ? "spia" : "civ" };
+      return { su: su, par: par, ruolo: /infiltrat/i.test(su) ? "imp" : /spia/i.test(su) ? "spia" : "civ" };
     },
     lascia: function () { var w = L.w(), c = w.document.querySelector(".im-rl-carta"); if (c) c.dispatchEvent(new w.PointerEvent("pointerup", { bubbles: true, pointerId: 1 })); },
     // il giro dei ruoli intero (foto: la funzione chiamata a ogni passo, se c'è)
     giroRuoli: async function () {
       for (var i = 0; i < L.nomi.length; i++) {
         var n = L.nomi[i];
-        await L.premi("Sono " + n);
+        if (!L.w().document.querySelector(".im-rl-carta")) await L.premi("Sono " + n);   // (il primo: la carta subito dopo «Comincia»)
         var c = await L.carta(); L.ruoli[n] = c.ruolo; if (c.ruolo === "civ") L.parola = c.par;
         L.lascia(); await W.dorme(200);
         await L.premi(/Ho capito/);
