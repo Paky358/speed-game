@@ -2308,6 +2308,12 @@
           if (ord !== o.join(",")) no("in " + o.length + ": su " + n + " escono «" + ord + "»");
           visti[n].forEach(function (x, k) { var d = x[1] - k * fP; scarti.push(d); if (d < -40 || d > 150) no("in " + o.length + ": su " + n + " il gettone di " + x[0] + " esce a " + x[1] + " ms invece di " + k * fP); });
           if (F(n).document.querySelector(".quiz-vdom.on .quiz-r.giusta") == null) no("in " + o.length + ": su " + n + " non si accende");
+          // (13 dic 2026 sera) in alto nessun nome tagliato né coperto dalla bolla dei punti che sale («Sar» +500)
+          [].forEach.call(F(n).document.querySelectorAll(".quiz-chip"), function (c) {
+            var nm = c.querySelector(".nm"), bo = c.querySelector(".quiz-bolla"), rn = nm.getBoundingClientRect(), rb = bo.getBoundingClientRect();
+            if (nm.scrollWidth > nm.clientWidth + 1) no("in " + o.length + ": su " + n + " il nome «" + nm.textContent + "» in alto è tagliato");
+            if (bo.textContent && rb.width && rb.left < rn.right - 1) no("in " + o.length + ": su " + n + " la bolla «" + bo.textContent + "» copre il nome «" + nm.textContent + "» (" + Math.round(rn.right - rb.left) + " px)");
+          });
         });
         out.push("in " + o.length + ": passo " + fP + " ms, fila " + (o.length - 1) * fP + " ms, accensione a " + R.acc + " ms, scarto tra i telefoni " + Math.min.apply(null, scarti) + "…" + Math.max.apply(null, scarti) + " ms");
       }

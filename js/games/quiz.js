@@ -1453,7 +1453,16 @@
       var pt = fmtN(punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
       // 👀 (13 dic 2026) per tutto il risultato il numero tiene lo spazio del più lungo tra prima e dopo: quando escono i punti la riga in alto
       //    non va a capo e niente si sposta sotto (prima una riga in più spingeva giù domanda e risposte)
-      var mw = vm.passo === "risultato" && vm.ris ? Math.max(fmtN(p.punti - (vm.ris.presi[p.id] || 0)).length, fmtN(p.punti).length) + 0.4 + "ch" : "";
+      //    (13 dic 2026 sera) lo spazio non dipende da come è andata (né giusta né sbagliata: niente spoiler) e c'entra anche la bolla «+500» che
+      //    sale sopra il numero: prima, col numero corto («0»), la bolla copriva la fine del nome («Sar»). Ai risultati delle sfide lo stesso.
+      var sfR0 = vm.passo === "smRis" ? vm.sm && vm.sm.ris : vm.passo === "abRis" ? vm.ab && vm.ab.ris : null, mw = "";
+      if (vm.passo === "risultato" && vm.ris) {
+        var p0 = p.punti - (vm.ris.presi[p.id] || 0), MX = 600 + PREMIO_VELOCE;   // (il massimo che si vince o si perde a una domanda)
+        mw = Math.max(fmtN(p0).length, fmtN(p0 + MX).length, fmtN(p0 - MX).length, conSegno(MX).length + 0.6) + 0.4 + "ch";
+      } else if (sfR0) {
+        var sx0 = (sfR0.righe || []).filter(function (x) { return x.id === p.id; })[0];
+        if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.6) + 0.4 + "ch";
+      }
       if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
