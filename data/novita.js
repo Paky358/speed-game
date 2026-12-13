@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 604,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: il giro dei poteri",
+    descrizione: [
+      "⚡ Ora hai in mano tutti e 8 i poteri per tutta la partita e ne mandi UNO per categoria: decidi tu a quale domanda e a chi. Chi ha già tirato nella categoria guarda in grande chi manda cosa.",
+      "🔲 La schermata dei poteri ha 9 riquadri tutti uguali, 3 per riga: gli 8 poteri e «Non tiro», più comodo da toccare.",
+      "💣 Bombe nuove: piccole e velocissime, rimbalzano su tutte le risposte. Se ne prendi una scoppia: fumo su tutte le risposte e per 1,5 secondi non puoi rispondere.",
+      "🔦 Potere nuovo, il Buio: le risposte sono al buio e una piccola luce segue il dito; per rispondere serve un tocco secco.",
+      "👻 Potere nuovo, Una alla volta: si vede una risposta sola per volta e cambia veloce; le altre sono vuote ma si toccano lo stesso."
+    ]
+  },
+  {
     v: 603,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: domande nuove su Numeri e logica",

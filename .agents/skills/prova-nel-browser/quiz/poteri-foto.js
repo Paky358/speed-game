@@ -59,7 +59,7 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
       window.COPIONE.aiuti.pulisci();
       window.__TF = TF;
       // tirare col dito, col gioco di prima (il vassoio: .quiz-carta, .quiz-ber) e con quello nuovo (la schermata dei poteri)
-      const NOMI = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta" };
+      const NOMI = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta", buio: "Buio", fantasma: "Una alla volta" };
       window.__carta = async (w, tipo) => {
         const c = await window.aspetta(() => [].find.call(w.document.querySelectorAll("button.quiz-carta,button.quiz-pcarta"), b => b.offsetParent && !b.disabled && b.textContent.indexOf(NOMI[tipo]) >= 0), 8000);
         if (!c) return "niente carta " + tipo; c.click(); return "";
@@ -125,6 +125,60 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         if (m === "giostra") scriviD("🎠 l'ordine: " + await ev(() => [].map.call(window.finestra("Luca").document.querySelectorAll(".quiz-r"), b => b.style.order).join(",")));
         await rispondono(h.g);
       }
+    } else if (GIRO === "nove") {   // ⚡💣🔦👻 (13 dic 2026, il giro dei poteri) online Paky + Giulia + Luca: la schermata coi 9 riquadri (Paky),
+      //   «A chi lo mandi?», il tiro fatto, Paky che ha già tirato nella categoria; le bombe nuove su Luca (in corsa, poi una presa: il fumo),
+      //   il Buio (tutto buio, poi la luce sotto il dito), Una alla volta (due momenti). Ogni foto a 360x780 e 360x640.
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, ris: 1500, ris3: 1500, poteri: 30000, poteriTutti: 300, fermo: 30000, scende: 20000, fermoF: 30000, scendeF: 20000, fumo: 1500 });
+      await ev(async (TFM) => {
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(["Giulia", "Luca"], 2); window.__C = r.C;
+        await X.comincia(r.C, r.P);
+      }, TFM);
+      let h = await HH();
+      const idP = h.players.find(p => p.nome === "IL PAPPONE").id, idG = h.players.find(p => p.nome === "Giulia").id, idL = h.players.find(p => p.nome === "Luca").id;
+      const vota = () => ev(() => ["Paky", "Giulia", "Luca"].forEach(n => window.PROVE_quiz.vota(window.finestra(n), 0)));
+      const rispondono = g => ev(async g => {
+        const X = window.PROVE_quiz, P = window.finestra("Paky");
+        await window.aspetta(() => { const h = P.__quizH(); if (h.passo !== "domanda") return true; ["Paky", "Giulia", "Luca"].forEach(n => X.rispondi(window.finestra(n), g)); return Object.keys(h.risp).length >= 3; }, 25000);
+      }, g);
+      const nonTirano = nomi => ev(async nomi => { await window.aspetta(() => { nomi.forEach(n => window.PROVE_quiz.nonTiro(window.finestra(n))); return window.finestra("Paky").__quizH().passo !== "poteri"; }, 12000); }, nomi);
+      const bombe = n => ev(n => [].map.call(window.finestra(n).document.querySelectorAll(".quiz-vdom.on .quiz-bomba"), b => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.width }; }), n);
+      await vota();
+      h = await finoA(h => h.passo === "domanda", 20000, "domanda 1"); await rispondono(h.g);
+      h = await finoA(h => h.passo === "poteri", 30000, "poteri prima della 2");
+      await dorme(600); await due("Paky", "p1-nove-riquadri");
+      await ev(() => { const w = window.finestra("Paky"); [].find.call(w.document.querySelectorAll(".quiz-vpot.on button.quiz-pcarta"), b => (b.querySelector("b") || {}).textContent === "Bombe").click(); });
+      await dorme(500); await due("Paky", "p2-a-chi-lo-mandi");
+      await ev(() => { const w = window.finestra("Paky"); [].find.call(w.document.querySelectorAll(".quiz-vpot.on .quiz-ptok"), b => /Luca/.test(b.textContent)).click(); });
+      await dorme(900); await due("Paky", "p3-tirato");
+      await nonTirano(["Giulia", "Luca"]);
+      h = await finoA(h => h.passo === "domanda", 15000, "domanda 2 con le bombe");
+      await nella(h, 1500); await due("Luca", "b1-bombe-in-corsa");
+      const bb = await bombe("Luca"); scriviD("💣 bombe: " + bb.length + ", il quadrato girato " + (bb[0] ? Math.round(bb[0].l) : "?") + " px");
+      await ev(() => { const w = window.finestra("Luca"), b = w.document.querySelector(".quiz-vdom.on .quiz-bomba"), r = b.getBoundingClientRect(); window.PROVE_quiz.tocca(w, r.left + r.width / 2, r.top + r.height / 2); });
+      await dorme(250); await due("Luca", "b2-bomba-presa-fumo");
+      scriviD("💨 fumo: " + await ev(() => !!window.finestra("Luca").document.querySelector(".quiz-fumo:not(.via)")));
+      await dorme(1800);
+      await rispondono(h.g);
+      h = await finoA(h => h.passo === "poteri", 30000, "poteri prima della 3");
+      await dorme(600); await due("Paky", "p4-gia-tirato-nella-categoria");
+      await ev(([idG, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: "buio", da: idG, a: idL }); }, [idG, idL]);
+      await nonTirano(["Giulia", "Luca", "Paky"]);
+      h = await finoA(h => h.passo === "domanda", 15000, "domanda 3 col buio");
+      await nella(h, 900); await due("Luca", "u1-buio-tutto-buio");
+      await ev(() => { const w = window.finestra("Luca"), b = w.document.querySelectorAll(".quiz-vdom.on .quiz-r")[1], r = b.getBoundingClientRect();
+        const o = { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 11, pointerType: "touch", bubbles: true, cancelable: true, isPrimary: true, button: 0 };
+        b.dispatchEvent(new w.PointerEvent("pointerdown", o)); b.dispatchEvent(new w.PointerEvent("pointermove", Object.assign({}, o, { clientX: o.clientX + 30 }))); });
+      await dorme(200); await due("Luca", "u2-buio-luce-sotto-il-dito");
+      await rispondono(h.g);
+      h = await finoA(h => h.passo === "voto", 30000, "voto 2"); await vota();
+      h = await finoA(h => h.passo === "poteri", 30000, "poteri prima della 1 della categoria 2");
+      await ev(([idP, idL]) => { window.finestra("Paky").__quizH().colpi.push({ m: "fantasma", da: idP, a: idL }); }, [idP, idL]);
+      await nonTirano(["Giulia", "Luca", "Paky"]);
+      h = await finoA(h => h.passo === "domanda", 15000, "domanda con Una alla volta");
+      await nella(h, 300); await due("Luca", "f1-una-alla-volta");
+      await nella(h, 1700); await due("Luca", "f2-una-alla-volta-dopo");
+      await rispondono(h.g);
     } else if (GIRO === "ritocchi") {   // 🐛💥 (6 dic 2026, il Cervello) i morsi del tarlo e l'avviso «Ti hanno colpito!»: online Paky + Luca + Dina che
       //   guarda col link; a ogni domanda un potere su Luca (melma, bombe, ghiaccio, giostra, tarlo, fretta, poi tre insieme); poco dopo l'uscita
       //   delle risposte Luca a 360x780 e 360x640 e Dina (chi ha tirato a chi) a 780 e 640; il tarlo anche fermo, a 2,4 s. Nel diario dove sta
