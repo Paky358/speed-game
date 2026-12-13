@@ -542,4 +542,115 @@
     errori();
     return "spenta oltre 20 s: scollegata, la parola torna sul PC; riaccesa: di nuovo collegata con la parola";
   } });
+
+  // ▦ un lettore di QR scritto a parte (non usa il generatore del gioco): rilegge i quadratini, controlla il formato,
+  // i codici di correzione (Reed-Solomon: le «sindromi» devono essere zero) e tira fuori il testo
+  X.leggiQR = function (svg) {
+    var vb = svg.getAttribute("viewBox").split(" ").map(Number), n = vb[2] - 8, G = [], i, j;
+    for (i = 0; i < n; i++) { G.push([]); for (j = 0; j < n; j++) G[i].push(0); }
+    var re = /M(\d+) (\d+)h1v1h-1z/g, m, d = svg.querySelector("path").getAttribute("d");
+    while ((m = re.exec(d))) G[+m[2] - 4][+m[1] - 4] = 1;
+    var ver = (n - 17) / 4; if (ver !== Math.floor(ver) || ver < 1 || ver > 9) throw "misura strana: " + n;
+    // formato (due copie)
+    var f1 = 0, f2 = 0, P1 = [], P2 = [];
+    for (i = 0; i <= 5; i++) P1.push([8, i]); P1.push([8, 7], [8, 8], [7, 8]); for (i = 9; i < 15; i++) P1.push([14 - i, 8]);
+    for (i = 0; i < 8; i++) P2.push([n - 1 - i, 8]); for (i = 8; i < 15; i++) P2.push([8, n - 15 + i]);
+    P1.forEach(function (p, k) { f1 |= G[p[1]][p[0]] << k; }); P2.forEach(function (p, k) { f2 |= G[p[1]][p[0]] << k; });
+    if (f1 !== f2) throw "le due copie del formato non coincidono";
+    var fm = f1 ^ 0x5412, dt = fm >>> 10, r = dt; for (i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    if (((dt << 10) | r) !== fm) throw "formato rovinato";
+    if ((dt >>> 3) !== 0) throw "non è correzione M"; var mk = dt & 7;
+    if (!G[n - 8][8]) throw "manca il modulo scuro";
+    // dove NON ci sono dati
+    var AL = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46] }[ver] || [];
+    function fisso(x, y) {
+      if ((x <= 8 && y <= 8) || (x >= n - 8 && y <= 8) || (x <= 8 && y >= n - 8)) return true;
+      if (x === 6 || y === 6) return true;
+      if (ver >= 7 && ((x >= n - 11 && x <= n - 9 && y <= 5) || (y >= n - 11 && y <= n - 9 && x <= 5))) return true;
+      for (var a = 0; a < AL.length; a++) for (var b = 0; b < AL.length; b++) {
+        var cx = AL[a], cy = AL[b]; if ((cx <= 8 && cy <= 8) || (cx >= n - 9 && cy <= 8) || (cx <= 8 && cy >= n - 9)) continue;
+        if (Math.abs(x - cx) <= 2 && Math.abs(y - cy) <= 2) return true;
+      }
+      return false;
+    }
+    // i cerchi grandi negli angoli
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (c) { if (!G[c[1]][c[0]] || !G[c[1] + 3][c[0] + 3] || G[c[1] + 1][c[0] + 1]) throw "angolo sbagliato"; });
+    var MK = [function (x, y) { return (y + x) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x, y) { return x % 3 === 0; }, function (x, y) { return (y + x) % 3 === 0; },
+      function (x, y) { return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0; }, function (x, y) { return (y * x) % 2 + (y * x) % 3 === 0; },
+      function (x, y) { return ((y * x) % 2 + (y * x) % 3) % 2 === 0; }, function (x, y) { return ((y + x) % 2 + (y * x) % 3) % 2 === 0; }][mk];
+    var bits = [];
+    for (var col = n - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      var su = ((n - 1 - col) / 2 | 0) % 2 === 0;   // (la prima coppia di colonne sale)
+      for (var k = 0; k < n; k++) { var y = su ? n - 1 - k : k; for (var c2 = 0; c2 < 2; c2++) { var x = col - c2; if (!fisso(x, y)) bits.push(G[y][x] ^ (MK(x, y) ? 1 : 0)); } }
+    }
+    var cw = []; for (i = 0; i + 8 <= bits.length; i += 8) { var v = 0; for (j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; cw.push(v); }
+    // i blocchi (tabella della norma, correzione M)
+    var T = { 1: [[1, 16]], 2: [[1, 28]], 3: [[1, 44]], 4: [[2, 32]], 5: [[2, 43]], 6: [[4, 27]], 7: [[4, 31]], 8: [[2, 38], [2, 39]], 9: [[3, 36], [2, 37]] }[ver];
+    var EC = { 1: 10, 2: 16, 3: 26, 4: 18, 5: 24, 6: 16, 7: 18, 8: 22, 9: 22 }[ver], lun = [];
+    T.forEach(function (t) { for (var q = 0; q < t[0]; q++) lun.push(t[1]); });
+    var B = lun.map(function () { return []; }), p = 0, maxL = Math.max.apply(null, lun);
+    for (i = 0; i < maxL; i++) for (j = 0; j < B.length; j++) if (i < lun[j]) B[j].push(cw[p++]);
+    for (i = 0; i < EC; i++) for (j = 0; j < B.length; j++) B[j].push(cw[p++]);
+    // le sindromi: zero = nessun errore
+    var EXP = [], LOG = []; for (i = 0, v = 1; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 256) v ^= 0x11D; }
+    function per(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+    B.forEach(function (bl, nb) { for (var s = 0; s < EC; s++) { var acc = 0; bl.forEach(function (c) { acc = per(acc, EXP[s]) ^ c; }); if (acc) throw "codici di correzione sbagliati (blocco " + nb + ")"; } });
+    var D = []; B.forEach(function (bl, nb) { D = D.concat(bl.slice(0, lun[nb])); });
+    var bb = []; D.forEach(function (c) { for (var q = 7; q >= 0; q--) bb.push((c >>> q) & 1); });
+    function leggi(q, nn) { var v = 0; for (var z = 0; z < nn; z++) v = (v << 1) | bb[q + z]; return v; }
+    if (leggi(0, 4) !== 4) throw "non è in modo byte";
+    var L = leggi(4, 8), out = ""; for (i = 0; i < L; i++) out += String.fromCharCode(leggi(12 + i * 8, 8));
+    return { testo: decodeURIComponent(escape(out)), versione: ver, maschera: mk };
+  };
+
+  // tb11: il QR del pannello dei telefoni si legge e porta all'indirizzo giusto (anche quelli lunghi: versioni 1-9)
+  COPIONE.aggiungi("tb11", { nome: NOME + ": il QR dei telefoni si legge", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone;
+    A.telefoni(); await W.dorme(300);
+    var cod = A.tel().codice, svg = P.document.querySelector(".tabellone-telbox.su svg.tabellone-qr");
+    if (!svg) no("nel pannello non c'è il QR");
+    var atteso = P.location.origin + P.location.pathname.replace(/[^/]*$/, "") + "#gioco=tabellone&tv=" + cod, l;
+    try { l = X.leggiQR(svg); } catch (e) { no("il QR non si legge: " + e); }
+    if (l.testo !== atteso) no("il QR dice «" + l.testo + "» invece di «" + atteso + "»");
+    var g = svg.getBoundingClientRect(); if (g.width < 400) no("il QR è piccolo (" + Math.round(g.width) + " px)");
+    // indirizzi di ogni lunghezza (anche quello online, più lungo) e tutte le maschere
+    var visti = {}, vers = {};
+    var prove = ["a", "https://paky358.github.io/speed-game/#gioco=tabellone&tv=7KQX", "https://revelhouse.it/#gioco=tabellone&tv=AB12"];
+    for (var k = 1; k <= 150; k += 6) prove.push("https://revelhouse.it/" + "x".repeat(k) + "#tv=" + k);
+    prove.forEach(function (t) {
+      var s = A.qrSvg(t), r;
+      try { r = X.leggiQR(s); } catch (e) { no("«" + t.slice(0, 40) + "…» (" + t.length + " lettere) non si legge: " + e); }
+      if (r.testo !== t) no("«" + t.slice(0, 40) + "» letto male"); visti[r.maschera] = 1; vers[r.versione] = 1;
+    });
+    if (A.qrSvg("x".repeat(200)) !== null) no("troppo lungo: doveva rinunciare");
+    if (Object.keys(vers).length < 8) no("non ho provato abbastanza misure: " + Object.keys(vers));
+    errori();
+    return "QR di " + Math.round(g.width) + " px, letto: " + l.testo + " (versione " + l.versione + ") · " + prove.length + " indirizzi, versioni " + Object.keys(vers).join(",") + ", maschere " + Object.keys(visti).join(",");
+  } });
+
+  // tb12: un amico SENZA profilo inquadra il QR: cosa vede e quanti tocchi servono per arrivare a «Chi sei?»
+  COPIONE.aggiungi("tb12", { nome: NOME + ": dal QR senza profilo fino a «Chi sei?»", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone; A.telefoni(); await W.dorme(300);
+    var cod = A.tel().codice, passi = [];
+    var N = await W.apriTel("Nuovo", { x: 420, profilo: false, hash: "gioco=tabellone&tv=" + cod });
+    var gioca = await W.aspetta(function () { return N.document.querySelector(".bp-gioca"); }, 12000);
+    if (!gioca) no("senza profilo non compare la schermata d'ingresso («" + T(N).slice(0, 120) + "»)");
+    var campo = N.document.querySelector(".bp-ing-nome");
+    passi.push("ingresso: nome " + (campo.value ? "già scritto («" + campo.value + "»)" : "vuoto"));
+    if (!campo.value) { campo.value = "Nuovo"; campo.dispatchEvent(new N.Event("input", { bubbles: true })); passi.push("scrive il nome"); }
+    gioca.click(); passi.push("▶ Gioca");
+    var tocchi = 1;
+    for (var giro = 0; giro < 6; giro++) {
+      var ok = await W.aspetta(function () { return /Chi sei\?/.test(T(N)) || N.document.querySelector(".conferma-sfondo button, .gt-ok, .btn-primario:not(.bp-gioca)"); }, 10000);
+      if (/Chi sei\?/.test(T(N))) break;
+      var b = N.document.querySelector(".conferma-sfondo .btn-primario, .gt-ok, .btn-primario:not(.bp-gioca)");
+      if (!b) no("bloccato su «" + T(N).slice(0, 160) + "»");
+      passi.push("schermata «" + T(N).slice(0, 70).replace(/\s+/g, " ") + "» → «" + b.textContent.trim() + "»"); b.click(); tocchi++;
+      await W.dorme(600);
+    }
+    if (!/Chi sei\?/.test(T(N))) no("non arriva a «Chi sei?»: " + passi.join(" | ") + " · ora: «" + T(N).slice(0, 120) + "»");
+    errori();
+    return "tocchi fino a «Chi sei?»: " + tocchi + " (più il nome se vuoto) · " + passi.join(" | ");
+  } });
 })();

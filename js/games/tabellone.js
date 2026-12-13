@@ -441,6 +441,100 @@
       RETE.h.inviaA(S.tel[pid], { t: "priv", a: S.tel[pid], p: S.pid, s: sg });
     });
   }
+  // ---- ▦ il QR del pannello dei telefoni: un generatore piccolo, tutto qui (niente librerie da scaricare).
+  //      Modo «byte», correzione M (regge riflessi e TV lontane), versioni 1-9 (fino a 180 lettere), maschera col punteggio più basso.
+  function qrModuli(testo) {
+    var by = []; unescape(encodeURIComponent(testo)).split("").forEach(function (ch) { by.push(ch.charCodeAt(0)); });
+    var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5];
+    function grezzi(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var na = Math.floor(v / 7) + 2; r -= (25 * na - 10) * na - 55; if (v >= 7) r -= 36; } return r; }
+    function dati(v) { return Math.floor(grezzi(v) / 8) - ECC[v] * BLK[v]; }
+    var ver = 1; while (ver <= 9 && dati(ver) * 8 < 4 + 8 + by.length * 8) ver++;
+    if (ver > 9) return null;
+    // i bit: modo 0100, lunghezza, i byte, chiusura, riempitivo
+    var bit = [];
+    function metti(x, n) { for (var i = n - 1; i >= 0; i--) bit.push((x >>> i) & 1); }
+    metti(4, 4); metti(by.length, 8); by.forEach(function (b) { metti(b, 8); });
+    var cap = dati(ver) * 8;
+    metti(0, Math.min(4, cap - bit.length)); metti(0, (8 - bit.length % 8) % 8);
+    for (var pad = 0xEC; bit.length < cap; pad ^= 0xEC ^ 0x11) metti(pad, 8);
+    var cw = []; for (var i = 0; i < bit.length; i += 8) { var x = 0; for (var j = 0; j < 8; j++) x = (x << 1) | bit[i + j]; cw.push(x); }
+    // Reed-Solomon e blocchi intrecciati
+    function mul(a, b) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((b >>> i) & 1) * a; } return z; }
+    var gr = ECC[ver], div = []; for (i = 0; i < gr; i++) div.push(0); div[gr - 1] = 1;
+    for (var ii = 0, rad = 1; ii < gr; ii++) { for (j = 0; j < gr; j++) { div[j] = mul(div[j], rad); if (j + 1 < gr) div[j] ^= div[j + 1]; } rad = mul(rad, 2); }
+    function resto(d) { var r = div.map(function () { return 0; }); d.forEach(function (b) { var f = b ^ r.shift(); r.push(0); for (var k = 0; k < gr; k++) r[k] ^= mul(div[k], f); }); return r; }
+    var nb = BLK[ver], tot = Math.floor(grezzi(ver) / 8), corti = nb - tot % nb, lc = Math.floor(tot / nb), blocchi = [], k = 0;
+    for (i = 0; i < nb; i++) { var d = cw.slice(k, k + lc - gr + (i < corti ? 0 : 1)); k += d.length; var e = resto(d); if (i < corti) d.push(0); blocchi.push(d.concat(e)); }
+    var fin = []; for (i = 0; i < blocchi[0].length; i++) for (j = 0; j < nb; j++) if (i !== lc - gr || j >= corti) fin.push(blocchi[j][i]);
+    // la griglia
+    var n = ver * 4 + 17, M = [], F = [];
+    for (i = 0; i < n; i++) { M.push([]); F.push([]); for (j = 0; j < n; j++) { M[i].push(false); F[i].push(false); } }
+    function set(x, y, v) { M[y][x] = !!v; F[y][x] = true; }
+    for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = c[0] + dx, yy = c[1] + dy, di = Math.max(Math.abs(dx), Math.abs(dy)); if (xx >= 0 && xx < n && yy >= 0 && yy < n) set(xx, yy, di !== 2 && di !== 4); }
+    });
+    if (ver > 1) {
+      var na = Math.floor(ver / 7) + 2, passo = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+      for (var p = n - 7; pos.length < na; p -= passo) pos.splice(1, 0, p);
+      pos.forEach(function (a, ia) { pos.forEach(function (b, ib) {
+        if ((ia === 0 && ib === 0) || (ia === 0 && ib === na - 1) || (ia === na - 1 && ib === 0)) return;
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }); });
+    }
+    function formato(mk) {
+      var dd = mk, r = dd; for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);   // (correzione M = 00)
+      var b = ((dd << 10) | r) ^ 0x5412, g = function (i) { return (b >>> i) & 1; };
+      for (i = 0; i <= 5; i++) set(8, i, g(i));
+      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+      for (i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (i = 0; i < 8; i++) set(n - 1 - i, 8, g(i));
+      for (i = 8; i < 15; i++) set(8, n - 15 + i, g(i));
+      set(8, n - 8, 1);
+    }
+    formato(0);
+    if (ver >= 7) {
+      var rv = ver; for (i = 0; i < 12; i++) rv = (rv << 1) ^ ((rv >>> 11) * 0x1F25);
+      var bv = (ver << 12) | rv;
+      for (i = 0; i < 18; i++) { var bb = (bv >>> i) & 1, a1 = n - 11 + i % 3, b1 = Math.floor(i / 3); set(a1, b1, bb); set(b1, a1, bb); }
+    }
+    // i dati, a zig-zag
+    var q = 0;
+    for (var dx2 = n - 1; dx2 >= 1; dx2 -= 2) {
+      if (dx2 === 6) dx2 = 5;
+      for (var vv = 0; vv < n; vv++) for (j = 0; j < 2; j++) {
+        var xq = dx2 - j, su = ((dx2 + 1) & 2) === 0, yq = su ? n - 1 - vv : vv;
+        if (!F[yq][xq] && q < fin.length * 8) { M[yq][xq] = ((fin[q >>> 3] >>> (7 - (q & 7))) & 1) === 1; q++; }
+      }
+    }
+    var MASCHERE = [function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+      function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+      function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+    function applica(mk) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && MASCHERE[mk](x, y)) M[y][x] = !M[y][x]; }
+    function punteggio() {
+      var pt = 0, neri = 0, x, y;
+      for (var verso = 0; verso < 2; verso++) for (y = 0; y < n; y++) { var corsa = 0, prec = null; for (x = 0; x < n; x++) { var c = verso ? M[x][y] : M[y][x]; if (c === prec) { corsa++; if (corsa === 5) pt += 3; else if (corsa > 5) pt++; } else { corsa = 1; prec = c; } } }
+      for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) { var c0 = M[y][x]; if (c0 === M[y][x + 1] && c0 === M[y + 1][x] && c0 === M[y + 1][x + 1]) pt += 3; }
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (M[y][x]) neri++;
+      return pt + Math.floor(Math.abs(neri * 20 - n * n * 10) / (n * n)) * 10;
+    }
+    var meglio = 0, minimo = Infinity;
+    for (var mk = 0; mk < 8; mk++) { applica(mk); formato(mk); var s = punteggio(); if (s < minimo) { minimo = s; meglio = mk; } applica(mk); }
+    applica(meglio); formato(meglio);
+    return M;
+  }
+  function qrSvg(testo) {
+    var M = qrModuli(testo); if (!M) return null;
+    var n = M.length, b = 4, d = "";
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += "M" + (x + b) + " " + (y + b) + "h1v1h-1z";
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), r = document.createElementNS(NS, "rect"), p = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 " + (n + 2 * b) + " " + (n + 2 * b)); s.setAttribute("shape-rendering", "crispEdges"); s.setAttribute("class", "tabellone-qr");
+    s.setAttribute("role", "img"); s.setAttribute("aria-label", "QR per collegare il telefono"); s.setAttribute("data-testo", testo);
+    r.setAttribute("width", "100%"); r.setAttribute("height", "100%"); r.setAttribute("fill", "#fff");
+    p.setAttribute("d", d); p.setAttribute("fill", "#000");
+    s.appendChild(r); s.appendChild(p);
+    return s;
+  }
   // il riquadro «📱 Telefoni» sul PC: il codice grande, l'indirizzo, chi è collegato
   function telefoniRiquadro() {
     if (!UI) return;
@@ -453,15 +547,22 @@
     svuota(UI.telBox);
     var lista = el("div", { class: "tabellone-tel-lista" });
     S.players.forEach(function (p) { lista.appendChild(el("div", { class: "tabellone-tel-p" + (legato(p.id) ? " si" : "") }, [disco(p.gt, 30), el("b", { text: p.nome }), el("span", { text: legato(p.id) ? "📱 collegato" : "dal PC" })])); });
+    var ind = indirizzoTel(RETE.codice), qr = qrSvg(ind);
     UI.telBox.appendChild(el("div", { class: "tabellone-tel-card" }, [
+      el("div", { class: "tabellone-tel-qrcol" }, [
+        qr || el("div", { class: "tabellone-tel-cod" }, [el("b", { text: RETE.codice })]),
+        el("div", { class: "tabellone-tel-ind", text: ind.replace(/^https?:\/\//, "") }),
+        el("div", { class: "tabellone-tel-cod" }, [el("small", { text: "Codice" }), el("b", { text: RETE.codice })])
+      ]),
+      el("div", { class: "tabellone-tel-dx" }, [
       el("h2", { text: "📱 I telefoni come telecomando" }),
-      el("p", { class: "tabellone-c-nota", text: "Sul telefono aprite questo indirizzo, poi toccate il vostro nome. Chi non si collega gioca dal computer come sempre." }),
-      el("div", { class: "tabellone-tel-ind", text: indirizzoTel(RETE.codice).replace(/^https?:\/\//, "") }),
-      el("div", { class: "tabellone-tel-cod" }, [el("small", { text: "Codice della serata" }), el("b", { text: RETE.codice })]),
+      el("p", { class: "tabellone-tel-passi", text: "Inquadrate il QR con la fotocamera del telefono, poi toccate il vostro nome." }),
+      el("p", { class: "tabellone-c-nota", text: "Chi non si collega gioca dal computer come sempre." }),
       lista,
       el("div", { class: "tabellone-riga-t" }, [
         tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte"),
         tasto("📵 Scollega tutti i telefoni", function () { TV.conferma("Scollegare i telefoni?", "Si continua tutto dal computer.", "Scollega", function () { telefoniChiudi(); scriviL(K_SALVA, S); disegna(); }); })
+      ])
       ])
     ]));
   }
@@ -1210,7 +1311,7 @@
     } else scriviL(K_SALVA, S);
     // (per le prove e le foto: leggere lo stato, mandare un'azione, aprire una casella a scelta)
     window.__tabellone = { stato: function () { return S; }, fai: fai,
-      tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri,
+      tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri, qrSvg: qrSvg,
       vai: function (n) { if (S.fase !== "tira") return; cur().pos = n; apri(); scriviL(K_SALVA, S); disegna(); } };
   }
 
@@ -1319,7 +1420,11 @@
     st.textContent = [
       // 📱 il riquadro dei telefoni sul PC
       ".tabellone-telbox{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(6,8,18,.78)}.tabellone-telbox.su{display:flex}",
-      ".tabellone-tel-card{width:min(980px,92%);display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,36px);border-radius:24px;background:linear-gradient(180deg,rgba(21,26,46,.98),rgba(10,12,24,.99));border:1px solid var(--o-filo-oro);box-shadow:0 30px 80px rgba(0,0,0,.6)}",
+      ".tabellone-tel-qrcol{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}.tabellone-qr{display:block;width:min(56vh,560px);height:auto;border-radius:14px}",
+      ".tabellone-tel-qrcol .tabellone-tel-ind{font-size:clamp(12px,.85vw,17px);font-weight:700;opacity:.75;padding:4px 10px;max-width:min(56vh,560px);text-align:center}",
+      ".tabellone-tel-qrcol .tabellone-tel-cod b{font-size:clamp(22px,2vw,40px)}.tabellone-tel-qrcol .tabellone-tel-cod small{font-size:.9em}",
+      ".tabellone-tel-dx{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}.tabellone-tel-passi{margin:0;font-size:clamp(20px,1.8vw,36px);font-weight:800;line-height:1.25}",
+      ".tabellone-tel-card{width:min(1500px,94%);display:flex;flex-direction:row;align-items:center;gap:clamp(20px,2.4vw,48px);padding:clamp(18px,2vw,36px);border-radius:24px;background:linear-gradient(180deg,rgba(21,26,46,.98),rgba(10,12,24,.99));border:1px solid var(--o-filo-oro);box-shadow:0 30px 80px rgba(0,0,0,.6)}",
       ".tabellone-tel-card h2{margin:0;font-size:clamp(24px,2.4vw,46px);font-weight:900}",
       ".tabellone-tel-ind{font-size:clamp(18px,1.6vw,32px);font-weight:800;padding:10px 16px;border-radius:14px;background:var(--o-carta);border:1px solid var(--o-filo);word-break:break-all}",
       ".tabellone-tel-cod{display:flex;align-items:baseline;gap:16px}.tabellone-tel-cod small{font-weight:800;opacity:.8;font-size:1.1em}.tabellone-tel-cod b{font-size:clamp(48px,6vw,120px);letter-spacing:.12em;color:var(--n-lampone);line-height:1}",
