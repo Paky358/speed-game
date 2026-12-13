@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 599,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: tante domande nuove su Spazio e Musica dal mondo",
+    descrizione: [
+      "🚀 Spazio e astronomia ha 79 domande nuove, ora sono 205: missioni, lune, stelle e curiosità del tipo «che cosa piove su Venere?».",
+      "🎸 Musica dal mondo ha 78 domande nuove, ora sono 204: da dove vengono i nomi dei gruppi, rock, jazz, strumenti del mondo, musical.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse e divisa tra facili, medie e difficili (almeno 60 per livello). Il Quiz ha ora 4.934 domande."
+    ]
+  },
+  {
     v: 598,
     data: "13 dicembre 2026",
     titolo: "🏅 Mini Asta: chi ha il record si vede in saletta",
