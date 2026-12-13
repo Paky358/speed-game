@@ -9,6 +9,12 @@
   var NUMERI = true, CAMPIONE = 1, PEZZI = 4;   // (gli stessi di js/cuore/numeri.js)
   var K = "sg-numeri", PROGETTO = "speed-game-33c5b", CHIAVE = "AIzaSyCxCbBMyn8Y_Xjfl2raDwGw-YmfgVeZj4g";
   var ROBOT = /googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|petalbot|ahrefs|semrush|mj12bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|pagespeed|facebookexternalhit|bot\/|bot;|\bbot\b/i;
+  // parte DOPO che la pagina è comparsa e si è caricata (un secondo e mezzo dopo, quando il telefono è libero): non rallenta niente
+  function quando(fn) {
+    var via = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 3000 }); else fn(); }, 1500); };
+    if (document.readyState === "complete") via(); else window.addEventListener("load", via);
+  }
+  quando(function () {
   try {
     var P = window.__numeriProva || null;
     if (!NUMERI) return;
@@ -44,4 +50,5 @@
         updateTransforms: Object.keys(campi).map(function (c) { return { fieldPath: c, increment: { integerValue: String(campi[c]) } }; }) } ] })
     }).catch(function () {});
   } catch (e) {}
+  });
 })();

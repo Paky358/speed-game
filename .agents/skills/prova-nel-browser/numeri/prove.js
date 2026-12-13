@@ -218,6 +218,7 @@
     f.src = "/sito/giochi/mini-asta/index.html";
     document.body.appendChild(f);
     W.preparaFinestra(f.contentWindow, "Pagina7", {});
+    await W.aspetta(function () { return W.__NU.invii.some(function (x) { return x.tel === "Pagina7"; }); }, 8000);
     await W.dorme(2500);
     var t = tutti("Pagina7");
     attesi("pagina per Google", t, { n: 1, "f.gp_mini_asta": 1, "pg.mini_asta": 1 });
