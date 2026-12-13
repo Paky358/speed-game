@@ -22,7 +22,8 @@
   function totTrofeiTutti() { return cuore.TROFEI.length + giochi.filter(function (g) { return cuore.trofeiDi(g.id).length; }).length; }
   // 🔢 (13 dic 2026, il proprietario: «si ferma a 69 ma ce ne sono 10 che sono 69esimi») ognuno il SUO posto: a pari trofei passa
   // avanti chi ha i trofei più rari, poi chi ha più Prestigio e più livello (stanno nella scheda pubblica); il nome mette solo in fila.
-  // Stesso numero SOLO a chi è uguale in tutto (pariClassifica). Le classifiche delle partite, della Sala e dei tornei non c entrano.
+  // Numeri MAI ripetuti (13 dic, il Cervello): chi è uguale in tutto lo mette in fila il nome, e ognuno prende il numero dopo.
+  // Le classifiche delle partite, della Sala e dei tornei non c entrano (lì a pari punti stesso posto, voluto).
   var METALLI = ["platino", "diamante", "oro", "argento", "bronzo"];
   function confrontaClassifica(a, b) {
     function v(x, k) { return (x.liv && x.liv[k]) || 0; }
@@ -145,13 +146,10 @@
         azione
       ]);
     }
-    // mette in fila e numera: ognuno il suo posto (stesso numero solo a chi è uguale in tutto, vedi confrontaClassifica)
+    // mette in fila e numera: ognuno il suo posto, numeri mai ripetuti (vedi ordinaClassifica)
     function classifica(lista, conAzione) {
-      var pos = 0, prec = null;
       ordinaClassifica(lista).forEach(function (x, i) {
-        if (!prec || confrontaClassifica(prec, x)) pos = i + 1;
-        prec = x;
-        corpo.appendChild(riga(x, pos, conAzione));
+        corpo.appendChild(riga(x, i + 1, conAzione));
       });
     }
 

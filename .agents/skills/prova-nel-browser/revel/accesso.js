@@ -4,6 +4,8 @@
 //   "C:\Program Files\nodejs\node.exe" .agents/skills/prova-nel-browser/revel/accesso.js
 // Controlla: Google 503/500/429 all apertura = niente password (la copia di riserva); password cambiata = fuori davvero;
 // «Esci» = fuori e copia buttata; il modulo per i portachiavi; «Hai già Revel House?» col codice nel browser, mai nell app installata.
+// 11 (13 dic 2026): la password cambiata da fuori (attrezzo del proprietario o un altro telefono) su un telefono che aveva quella
+// dell app: la vecchia fallisce, Bentornato, la nuova scritta a mano fa entrare e la vecchia si scorda (Profilo «Cambia la password»).
 // 10 (7 dic 2026): il giorno dopo, il link di un amico da dentro, il profilo senza password che rientra da solo, «Esci» e poi «Rientra come…» / «Entra come…».
 // Le foto vanno in FOTO (di partenza D:/SG-revel-prove/accesso).
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
@@ -39,7 +41,7 @@ async function nuovo(b, opz) {
   const ctx = await b.newContext(Object.assign({ viewport: { width: 380, height: 760 } }, opz || {}));
   await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:lookup/, r => rispondi(r, LOOKUP));
   await ctx.route(/securetoken\.googleapis\.com/, r => rispondi(r, TOKEN));
-  await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:signInWithPassword/, r => { ACCESSI++; return rispondi(r, SIGNIN); });
+  await ctx.route(/identitytoolkit\.googleapis\.com\/v1\/accounts:signInWithPassword/, r => { ACCESSI++; return rispondi(r, typeof SIGNIN === "function" ? SIGNIN(r.request()) : SIGNIN); });
   await ctx.route(/firebaseapp\.com|getProjectConfig|recaptchaConfig|firestore\.googleapis\.com|hivemq|emqx|ably\.(io|com)/, r => r.abort());
   const p = await ctx.newPage(); p.on("pageerror", e => console.log("   ERRORE pagina: " + e.message.slice(0, 160)));
   return { ctx, p };
@@ -174,6 +176,19 @@ const apri = async (p, ms) => { await p.reload(); await p.waitForTimeout(ms || 9
   controlla("dopo «Esci» con la password: «Entra come Prova» in grande", /Entra come Prova/.test(tasto) && !/Rientra/.test(tasto), tasto || s.testo);
   await p.click(".bp-gia-grande"); await p.waitForTimeout(800); s = await stato(p);
   controlla("«Entra come Prova»: Bentornato col nome, basta la password", s.pwd && /Prova/.test(s.testo), s.testo);
+  await ctx.close();
+  // 11. password cambiata da fuori su un telefono che aveva quella dell app: Bentornato, la nuova scritta a mano, la vecchia scordata
+  ({ ctx, p } = await nuovo(b)); ACCESSI = 0;
+  SIGNIN = q => { let pw = ""; try { pw = JSON.parse(q.postData() || "{}").password; } catch (e) {} return pw === "pw-lunga-del-telefono-123" ? err(400, "INVALID_LOGIN_CREDENTIALS") : SIGNIN_OK; };
+  await p.goto(URL0 + "app/testa.html");
+  await p.evaluate(() => { localStorage.setItem("sg-ultimo-profilo", JSON.stringify({ nome: "Prova" })); localStorage.setItem("sg-accesso-auto", JSON.stringify({ prova: "pw-lunga-del-telefono-123", altro: "pw-di-un-altro-profilo" })); });
+  await p.goto(URL0); await p.waitForSelector(".bp-bentornato input[type=password]", { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(800); s = await stato(p);
+  controlla("password cambiata da fuori: la vecchia del telefono non va, chiede la password (Bentornato)", s.pwd && /Prova/.test(s.testo) && ACCESSI === 1, s.testo + " · accessi " + ACCESSI);
+  await p.fill(".bp-bentornato input[type=password]", "password-nuova-1"); await p.click(".bp-bentornato .btn-primario"); await p.waitForTimeout(9000); s = await stato(p);
+  const auto = await p.evaluate(() => JSON.parse(localStorage.getItem("sg-accesso-auto") || "{}"));
+  controlla("…con la nuova scritta a mano: dentro", !s.pwd && ACCESSI === 2, s.testo + " · accessi " + ACCESSI);
+  controlla("…e la password vecchia dell app è scordata (quella degli altri profili resta)", !auto.prova && auto.altro === "pw-di-un-altro-profilo", JSON.stringify(Object.keys(auto)));
+  SIGNIN = SIGNIN_OK;
   await ctx.close();
   await b.close();
   console.log(esiti.join("\n"));

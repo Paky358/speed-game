@@ -14,7 +14,7 @@ window.SG_NOVITA = [
     titolo: "🔢 Classifica: ognuno il suo posto",
     descrizione: [
       "🏆 Nella Classifica e tra gli amici niente più dieci persone allo stesso posto: a pari trofei passa avanti chi ha i trofei più rari, poi chi ha il livello più alto.",
-      "🤝 Lo stesso numero lo prende solo chi è uguale in tutto."
+      "🔢 Niente più numeri ripetuti: ognuno ha il suo."
     ]
   },
   {

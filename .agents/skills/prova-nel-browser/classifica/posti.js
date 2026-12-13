@@ -1,8 +1,8 @@
 // 🔢 OGNUNO IL SUO POSTO NELLA CLASSIFICA (13 dic 2026). Edge invisibile, nella fila di prova.js (uno alla volta).
 // Uso: "C:\Program Files\nodejs\node.exe" .agents\skills\prova-nel-browser\classifica\posti.js --porta 8991 --dove D:\SG-asta-prove\posti\dopo
 // Telefono «Luca» 360x780, profili FINTI (niente account veri): 70 schede, in fondo 12 a ZERO trofei con livelli diversi
-// (prima erano tutti «59°»), due gemelli uguali in tutto (stesso posto, voluto), un gruppo a pari trofei con metalli diversi.
-// po1 (Generale): posti mai ripetuti tranne i gemelli, a pari trofei prima i metalli più rari, poi Prestigio e livello, poi il nome.
+// (prima erano tutti «55°»), due gemelli uguali in tutto (due numeri di fila: mai numeri ripetuti, 13 dic), un gruppo a pari trofei con metalli diversi.
+// po1 (Generale): posti mai ripetuti, nemmeno tra i gemelli, a pari trofei prima i metalli più rari, poi Prestigio e livello, poi il nome.
 // po2 (Amici): le stesse regole con «tu» in mezzo a un pari merito. po3: non tra i primi 100 = «–» in fondo.
 const path = require("path"), fs = require("fs");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
@@ -81,7 +81,9 @@ const SCATOLA = "(function(w){var d=w.document;return [].slice.call(d.querySelec
     await page.waitForTimeout(600);
     const r1 = await leggi();
     scriviD("po1 Generale: " + r1.length + " righe · fondo: " + r1.slice(-13).map(x => x.pos + " " + x.nome).join(", "));
-    controlla(r1, "po1", true);
+    controlla(r1, "po1", false);
+    const gA = r1.findIndex(x => x.nome === "Gemello A"), gB = r1.findIndex(x => x.nome === "Gemello B");
+    (gB === gA + 1 && posN(r1[gB].pos) === posN(r1[gA].pos) + 1) ? si("po1: i gemelli uguali in tutto hanno due numeri di fila (" + r1[gA].pos + ", " + r1[gB].pos + ")") : no("po1: gemelli " + (r1[gA] || {}).pos + " e " + (r1[gB] || {}).pos);
     const ordine = r1.map(x => x.nome);
     const i8 = ["Zeta", "Beta", "Gamma", "Alfa"].map(n => ordine.indexOf(n));
     (i8[0] < i8[1] && i8[1] < i8[2] && i8[2] < i8[3]) ? si("po1: a 8 trofei prima il platino, poi l'oro, poi il Prestigio, poi il resto") : no("po1: a 8 trofei l'ordine è " + ["Zeta", "Beta", "Gamma", "Alfa"].map((n, k) => n + "@" + i8[k]).join(" "));
