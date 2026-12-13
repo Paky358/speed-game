@@ -305,4 +305,21 @@
     errori();
     return "in " + n + " sullo stesso telefono, fino alla classifica del core";
   } });
+
+  // tb5 nascosto: un profilo qualunque (Ugo) e chi non ha il profilo non trovano il gioco da nessuna parte; IL PAPPONE sì
+  COPIONE.aggiungi("tb5", { nome: NOME + ": nascosto a un profilo normale e a chi non ha il profilo", fai: async function () {
+    function cerca(w) { return /Tabellone/.test(w.document.body.textContent) || !!w.document.querySelector('[data-gioco="tabellone"]'); }
+    var U = await W.apriTel("Ugo", { x: 0 });
+    if (!await W.aspetta(function () { return U.document.querySelectorAll(".tessera").length > 5; }, 8000)) no("la home di Ugo non ha le tessere");
+    if (tessera(U) || cerca(U)) no("Ugo (profilo normale) trova «" + NOME + "» nella home");
+    var senza = function (w) { w.SGNube.utente = function () { return { uid: "finto-senza" }; }; };
+    var N = await W.apriTel("Nino", { x: 420, profilo: false, salaSempre: true, prima: senza });
+    if (!await W.aspetta(function () { return N.document.querySelectorAll(".tessera").length > 5; }, 8000)) no("senza profilo la home non ha le tessere («" + T(N).slice(0, 60) + "»)");
+    var prof = N.SGNube && N.SGNube.profilo && N.SGNube.profilo(); if (prof && prof.nome) no("Nino ha un profilo (" + prof.nome + ")");
+    if (tessera(N) || cerca(N)) no("chi non ha il profilo trova «" + NOME + "» nella home");
+    var P = await W.apriTel("Paky", { x: 840, profilo: PAPPONE });
+    if (!await W.aspetta(function () { return tessera(P); }, 8000)) no("IL PAPPONE non trova la tessera");
+    errori();
+    return "Ugo e Nino (senza profilo): nessuna tessera né scritta «Il Tabellone»; IL PAPPONE la vede";
+  } });
 })();
