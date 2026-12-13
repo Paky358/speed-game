@@ -54,6 +54,13 @@
   //    1° tempo tutti i gettoni insieme, senza segni; dopo T.rivAcc si accende tutto insieme (giusta verde, sbagliate rosse) coi punti.
   //    false = lo svelamento a passi di prima (le sbagliate una alla volta, la giusta per ultima).
   var SVELA_INSIEME = true;
+  // 👀 LA FILA DEI GETTONI (13 dic 2026 sera, il proprietario: «vorrei che le persone che hanno risposto a una determinata domanda escano una
+  //    alla volta e non tutto insieme… Vedrei chi ha risposto alla stessa, dobbiamo sempre creare suspense. Non momenti morti, no spoiler, ma
+  //    suspense sì»): nel 1° tempo i gettoni escono UNO ALLA VOLTA, nell'ordine in cui le risposte sono arrivate a chi tiene la partita (chi
+  //    ha risposto prima esce prima), senza segni; poi si accende tutto insieme come prima. Un passo di 0,45 s a testa fino a 6, poi si stringe
+  //    (la fila dura al massimo 2,7 s); i tempi dipendono SOLO da quanti hanno risposto. Lo decide chi tiene la partita e va nella foto
+  //    (ris.fila, ris.fPasso). false = tutti i gettoni insieme (la v601-v604).
+  var SVELA_FILA = true, FILA_PASSO = 450, FILA_MAX = 2700, FILA_ATTESA = 900;
   function livDi(d) { d = +d; return d === 1 || d === 3 ? d : 2; }   // (una domanda senza livello, o un host con l'app di prima: media)
   function tDom(T, d) {
     d = livDi(d); var max = PUNTI_D[d];
@@ -84,7 +91,7 @@
   var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 3200, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 8000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026; con la Fretta 2 + 8, non più 2 + 6: «la metà del tempo mi sembra eccessivo», 5 dic sera)
     grazia: 1200, ris: 3500, ris3: 3500, fumo: 1500,   // (💣 fumo: 1,5 s dal 13 dic 2026, il proprietario: «il fumo lo facciamo durare 1,5 secondi»)
       // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
-    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800, rivAcc: 1500,   // (👀 rivAcc: dai gettoni a quando si accende tutto, con lo svelamento in due tempi)   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
+    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800, rivAcc: 1500, filaPasso: FILA_PASSO, filaMax: FILA_MAX, filaAttesa: FILA_ATTESA,   // (👀 rivAcc: dai gettoni a quando si accende tutto, con lo svelamento in due tempi)   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
     poteri: 8000, poteriTutti: 1200,
     smIntro: 7000, smRis: 9000, smSec: 0,
     abIntro: 7000, abRis: 9000, abSec: 0,   // 🔗 lo stesso per l'Abbinamento   // 🔀 lo stacco della sfida a sorpresa (col 3-2-1) e i suoi risultati; smSec: quanto dura (0 = i secondi del tema; le prove la accorciano)
@@ -691,7 +698,7 @@
       if (Date.now() < H.esce - 250) return;   // ✍️ un tocco arrivato prima che escano le risposte non vale (250 ms per gli orologi stimati)
       var i = +m.i; if (!(i >= 0 && i < 4)) return;
       var lim = limDi(TD(), haFretta(p.id));
-      H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)) };   // il tempo lo misura il suo telefono (la rete non pesa)
+      H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)), at: Date.now() };   // il tempo lo misura il suo telefono (la rete non pesa); 👀 at: quando è arrivata (la fila dei gettoni)
       bd();
       controllaTutti();
     }
@@ -738,7 +745,17 @@
       Object.keys(sc).forEach(function (id) { if (sc[id] !== H.dom.g && sbagl.indexOf(sc[id]) < 0) sbagl.push(sc[id]); });
       sbagl.sort();
       H.ris = { g: H.dom.g, scelte: sc, presi: pr, veloce: bonus, ord: mescola(sbagl), parte: Date.now() + TM.rivVia, passo: TM.rivPasso, pausa: TM.rivPausa, punti: TM.rivPunti };
-      if (window.__QUIZ_SVELA !== undefined ? window.__QUIZ_SVELA : SVELA_INSIEME) { H.ris.acc = TM.rivAcc; H.ris.punti = 0; }   // 👀 i punti escono nello stesso momento in cui si accende tutto
+      if (window.__QUIZ_SVELA !== undefined ? window.__QUIZ_SVELA : SVELA_INSIEME) {
+        H.ris.acc = TM.rivAcc; H.ris.punti = 0;   // 👀 i punti escono nello stesso momento in cui si accende tutto
+        if (window.__QUIZ_FILA !== undefined ? window.__QUIZ_FILA : SVELA_FILA) {   // 👀 la fila: chi ha risposto prima esce prima (a pari ora, l'ordine d'arrivo)
+          var ids = Object.keys(sc), ordK = Object.keys(H.risp);
+          ids.sort(function (a, b) { return ((H.risp[a].at || 0) - (H.risp[b].at || 0)) || (ordK.indexOf(a) - ordK.indexOf(b)); });
+          var fp = TM.filaPasso, fm = TM.filaMax;
+          var passoF = ids.length ? Math.min(fp, Math.round(fm / ids.length)) : 0;
+          H.ris.fila = ids; H.ris.fPasso = passoF;
+          H.ris.acc = Math.max(TM.rivAcc, (ids.length - 1) * passoF + TM.filaAttesa);
+        }
+      }
       memSegna(H.dom.k);
       H.passo = "risultato";
       H.scadenza = rivFine(H.ris) + (H.nd < DOM_GIRO ? TM.ris : TM.ris3);
@@ -1436,7 +1453,16 @@
       var pt = fmtN(punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
       // 👀 (13 dic 2026) per tutto il risultato il numero tiene lo spazio del più lungo tra prima e dopo: quando escono i punti la riga in alto
       //    non va a capo e niente si sposta sotto (prima una riga in più spingeva giù domanda e risposte)
-      var mw = vm.passo === "risultato" && vm.ris ? Math.max(fmtN(p.punti - (vm.ris.presi[p.id] || 0)).length, fmtN(p.punti).length) + 0.4 + "ch" : "";
+      //    (13 dic 2026 sera) lo spazio non dipende da come è andata (né giusta né sbagliata: niente spoiler) e c'entra anche la bolla «+500» che
+      //    sale sopra il numero: prima, col numero corto («0»), la bolla copriva la fine del nome («Sar»). Ai risultati delle sfide lo stesso.
+      var sfR0 = vm.passo === "smRis" ? vm.sm && vm.sm.ris : vm.passo === "abRis" ? vm.ab && vm.ab.ris : null, mw = "";
+      if (vm.passo === "risultato" && vm.ris) {
+        var p0 = p.punti - (vm.ris.presi[p.id] || 0), MX = 600 + PREMIO_VELOCE;   // (il massimo che si vince o si perde a una domanda)
+        mw = Math.max(fmtN(p0).length, fmtN(p0 + MX).length, fmtN(p0 - MX).length, conSegno(MX).length + 0.6) + 0.4 + "ch";
+      } else if (sfR0) {
+        var sx0 = (sfR0.righe || []).filter(function (x) { return x.id === p.id; })[0];
+        if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.6) + 0.4 + "ch";
+      }
       if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
@@ -2321,17 +2347,19 @@
     if (D.scrive) esciRisposte(ui, false);   // (✍️ non succede, ma la domanda dev'essere scritta tutta)
     v.qa.textContent = D.q; v.qb.textContent = "";
     var per = [[], [], [], []], senza = [];
-    var insieme = ris.acc != null, senzaPt = [];
+    var insieme = ris.acc != null, senzaPt = [], fila = insieme && Array.isArray(ris.fila) && ris.fPasso > 0;   // 👀 la fila: i gettoni uno alla volta
+    D.tkFila = {};
     vm.players.forEach(function (p) { var i = ris.scelte[p.id]; if (i >= 0 && i < 4) per[i].push(p); else if ((!p.via || ris.presi[p.id]) && p.id !== cb.myId) { senza.push(p.nome); senzaPt.push(p.nome + (ris.presi[p.id] ? " " + conSegno(ris.presi[p.id]) : "")); } });   // (½ chi non risponde e paga: col meno, ai punti)
     D.tkP = [];
     v.btn.forEach(function (b, i) {
       v.tx[i].textContent = D.r[i]; v.tx[i].className = "tx";
       b.disabled = true; b.classList.remove("giusta", "sbagliata", "rossa", "spenta", "festa");
-      vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length ? " nasc" : "");
+      vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length && !fila ? " nasc" : "");
       per[i].forEach(function (p) {
         var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
         var pb = el("b", { class: "p" }); D.tkP.push({ b: pb, id: p.id });   // (i punti si scrivono solo quando escono: prima la schermata è uguale qualunque sia la giusta)
-        v.chi[i].appendChild(el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), pb]));
+        var tk = el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") + (fila ? " nasc" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), pb]);
+        v.chi[i].appendChild(tk); if (fila) D.tkFila[p.id] = tk;
       });
       if (!insieme && i !== ris.g && !per[i].length) b.classList.add("spenta");   // (a passi: le sbagliate che nessuno ha scelto, subito, insieme)
     });
@@ -2357,7 +2385,7 @@
     D.velNomi = vel.length ? "⚡ " + vel.map(function (id) { return nomeIn(vm, id, cb.myId); }).join(" e ") + " " + conSegno(ris.veloce[vel[0]]) : "";
     if (D.senza) v.tiri.appendChild(D.senza);
     var ord = Array.isArray(ris.ord) ? ris.ord.filter(function (i) { return i !== ris.g && per[i] && per[i].length; }) : [0, 1, 2, 3].filter(function (i) { return i !== ris.g && per[i].length; });
-    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false, insieme: insieme, acc: +ris.acc || 0, per: per };
+    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false, insieme: insieme, acc: +ris.acc || 0, per: per, fila: fila ? ris.fila.slice() : null, fPasso: +ris.fPasso || 0, nF: 0 };
     D.riv.subito = !D.riv.parte;
     D.ultimoLato = null;
     adattaDom(ui);   // (prima di svelare: i nomi nascosti ci sono già, così durante la rivelazione niente si sposta)
@@ -2369,7 +2397,11 @@
     var D = ui.D, R = D && D.riv; if (!R || R.pOk) return false;
     if (R.insieme) {   // 👀 in due tempi: prima tutti i gettoni, poi si accende tutto coi punti
       var t2 = R.subito ? 1e15 : oraH(ui.cb) - R.parte;
-      if (!R.n && t2 >= 0) { R.n = 1; rivTutti(ui, R.subito || t2 < 400); }
+      if (R.fila) {   // 👀 la fila: un gettone a passo, all'ora di chi tiene la partita (chi arriva dopo li trova già fuori, senza suoni)
+        var fuori = false;
+        while (R.nF < R.fila.length && t2 >= R.nF * R.fPasso) { fuori = rivUno(ui, R.fila[R.nF], R.subito || t2 - R.nF * R.fPasso < 300) || fuori; R.nF++; }
+        if (!R.n && t2 >= 0) { R.n = 1; for (var id in ui.D.tkFila) if (R.fila.indexOf(id) < 0) rivUno(ui, id, false); }   // (un gettone fuori dalla fila: subito)
+      } else if (!R.n && t2 >= 0) { R.n = 1; rivTutti(ui, R.subito || t2 < 400); }
       if (!R.gOk && t2 >= R.acc) { R.gOk = true; rivAccendi(ui, R.subito || t2 - R.acc < 400); }
       if (!R.pOk && t2 >= R.acc + R.punti) { R.pOk = true; rivPunti(ui, R.subito || t2 - R.acc - R.punti < 600); }
       return !R.pOk;
@@ -2389,6 +2421,13 @@
       if (fresco && v.chi[i].animate) v.chi[i].animate([{ opacity: 0, transform: "translateY(5px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
     });
     if (fresco) suona("passo");
+  }
+  // 👀 la fila: esce UN gettone (senza segni), col «pop»; niente vibrazione
+  function rivUno(ui, id, fresco) {
+    var tk = ui.D.tkFila && ui.D.tkFila[id]; if (!tk || !tk.classList.contains("nasc")) return false;
+    tk.classList.remove("nasc");
+    if (fresco) { if (tk.animate) tk.animate([{ opacity: 0, transform: "translateY(6px) scale(.6)" }, { opacity: 1, transform: "translateY(-2px) scale(1.12)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1.2)" }); suona("passo"); }
+    return true;
   }
   // 👀 2° tempo: si accende tutto insieme, la giusta verde, le sbagliate scelte rosse, le altre spente (i punti nello stesso momento: rivPunti)
   function rivAccendi(ui, fresco) {
@@ -3453,7 +3492,7 @@
       ".quiz-tarlo-su{position:absolute;pointer-events:none;object-fit:contain;text-align:center;line-height:1}",
       ".quiz-chi{font-size:.74rem;font-weight:700;color:#eef0f8;margin-top:2px;line-height:1.15}.quiz-chi:empty{display:none}",
       // 👀 la rivelazione a passi: i gettoni di chi ha scelto ogni risposta (al loro posto da subito, nascosti), i punti nascosti fino alla fine
-      ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}",
+      ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}.quiz-tk.nasc{visibility:hidden}",
       ".quiz-tk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800}.quiz-tk .g{flex:none;width:18px;height:18px;display:inline-flex;font-style:normal}.quiz-tk .g svg{width:100%;height:100%}",
       ".quiz-tk .g.ini{align-items:center;justify-content:center;border-radius:50%;background:#3a3e66;color:#fff;font-size:.62rem;font-weight:900}",
       ".quiz-tk.io .n{color:#ffd77a}.quiz-tk .p{visibility:hidden;font-weight:900;color:#7df0c5;display:inline-block;min-width:4.4em;height:1.25em;line-height:1.25em;white-space:nowrap;text-align:left}",   // (👀 lo spazio dei punti tenuto fisso, largo e alto: quando escono non si sposta niente)

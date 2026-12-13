@@ -300,6 +300,51 @@ const TF = { voto: 4000, tutti: 400, luce: 900, vince: 500, arg: 3500, arg1: 350
         visti++;
       }
       scriviD("✅ risultati guardati: " + visti);
+    } else if (GIRO === "fila") {   // 👀 (13 dic 2026 sera, la fila dei gettoni) online in 6 (Paky, Giulia, Luca, Marco, Ugo, Sara): rispondono in
+      //   quest'ordine Sara, Marco, Paky, Giulia, Ugo, Luca (Paky e Ugo sulla stessa); i passi rallentati (2,4 s) per fotografare Luca a 360x780
+      //   a ogni gettone, poi quando si accende; alla fine la striscia di tutte le foto (striscia.png).
+      const TFM = Object.assign({}, TF, { voto: 2500, arg: 1500, arg1: 1500, fermo: 8000, scende: 8000, grazia: 700, ris: 5000, ris3: 5000,
+        rivVia: 1500, rivAcc: 1500, filaPasso: 2400, filaMax: 60000, filaAttesa: 2400 });
+      const RIS = () => ev(() => { const h = window.finestra("Paky").__quizH(); return { passo: h.passo, ris: h.ris || null, ora: Date.now() }; });
+      const scattaF = async (n, nome) => {
+        await ev(([n]) => {
+          document.querySelectorAll("iframe").forEach(f => { f.style.visibility = f.id === "tel-" + n ? "visible" : "hidden"; });
+          const f = document.getElementById("tel-" + n);
+          f.style.left = "0px"; f.style.top = "0px"; f.style.transform = "none"; f.style.width = "360px"; f.style.height = "780px"; f.style.zIndex = 9999;
+          f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize"));
+        }, [n]);
+        await dorme(150);
+        await page.screenshot({ path: path.join(DOVE, nome + ".png"), clip: { x: 0, y: 0, width: 360, height: 780 } });
+        scriviD("📸 " + nome); return nome + ".png";
+      };
+      const allOra = async t => { const r = await RIS(), resta = t - r.ora; if (resta > 0) await dorme(resta); };
+      const nomi = ["Giulia", "Luca", "Marco", "Ugo", "Sara"], ORD = ["Sara", "Marco", "Paky", "Giulia", "Ugo", "Luca"], SC = { Sara: 0, Marco: 2, Paky: 1, Giulia: 3, Ugo: 1, Luca: 2 };
+      await ev(async ([nomi, TFM]) => {
+        window.COPIONE.aiuti.pulisci();
+        const X = window.PROVE_quiz; Object.assign(X.TEMPI, TFM);
+        const r = await X.stanza(nomi, 1); window.__C = r.C;
+        await X.comincia(r.C, r.P);
+      }, [nomi, TFM]);
+      let h = await finoA(h => h.passo === "domanda" || h.passo === "voto", 25000, "voto o domanda");
+      if (h.passo === "voto") { await ev(() => [].forEach.call(document.querySelectorAll("iframe"), f => window.PROVE_quiz.vota(f.contentWindow, 0))); h = await finoA(h => h.passo === "domanda", 25000, "domanda 1"); }
+      await dorme(900);
+      for (const n of ORD) {
+        await ev(async ([n, i]) => { const P = window.finestra("Paky"); await window.aspetta(() => { window.PROVE_quiz.rispondi(window.finestra(n), i); return Object.keys(P.__quizH().risp || {}).length && P.__quizH().risp[Object.keys(P.__quizH().risp).pop()]; }, 5000); }, [n, (h.g + SC[n]) % 4]);
+        await dorme(250);
+      }
+      let r = null; const t0 = Date.now();
+      for (;;) { r = await RIS(); if (r.passo === "risultato" && r.ris) break; if (Date.now() - t0 > 40000) throw new Error("niente risultato"); await dorme(60); }
+      const R = r.ris, n = (R.fila || []).length, foto = [];
+      scriviD("👀 fila: " + (R.fila || []).join(",") + " · passo " + R.fPasso + " · si accende a " + R.acc + " · la giusta è la " + (R.g + 1));
+      await allOra(R.parte - 900); foto.push(await scattaF("Luca", "0-tempo-scaduto"));
+      for (let k = 0; k < n; k++) { await allOra(R.parte + k * R.fPasso + 900); foto.push(await scattaF("Luca", (k + 1) + "-gettone-" + (k + 1))); }
+      await allOra(R.parte + R.acc + 900); foto.push(await scattaF("Luca", (n + 1) + "-si-accende"));
+      // la striscia: tutte le foto in fila, rimpicciolite
+      const html = "<body style='margin:0;background:#111;display:flex;gap:8px;padding:8px'>" + foto.map(f => "<img style='width:240px' src='file:///" + path.join(DOVE, f).replace(/\\/g, "/") + "'>").join("") + "</body>";
+      const pg = await page.context().newPage(); await pg.setViewportSize({ width: foto.length * 248 + 8, height: 536 });
+      fs.writeFileSync(path.join(DOVE, "striscia.html"), html); await pg.goto("file:///" + path.join(DOVE, "striscia.html").replace(/\\/g, "/")); await pg.waitForTimeout(500);
+      await pg.screenshot({ path: path.join(DOVE, "striscia.png"), fullPage: true }); await pg.close();
+      scriviD("📸 striscia.png");
     } else if (GIRO === "rivelazione") {   // 👀 (6 dic 2026, il proprietario: «a partire da chi ha sbagliato fino a chi ha fatto giusto… non tutto
       //   insieme») la rivelazione a passi, coi passi rallentati per fotografarli a due misure. 1) online in 5 (Paky, Giulia, Luca, Marco, Ugo),
       //   tutti su risposte diverse (Paky e Ugo sulla stessa sbagliata, Giulia e Luca su altre due, Marco giusta): Luca a ogni passo, Marco alla
