@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 600,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove su Musica italiana, Libri, Cartoni e Altri sport",
+    descrizione: [
+      "🎤 Musica italiana ha 106 domande nuove, ora sono 226: da «Chi canta…?» fino a dove è nato il violino di Paganini.",
+      "📚 Libri e scrittori ha 82 domande nuove, ora sono 205: fiabe, romanzi, poesie e curiosità come il primo giallo della storia.",
+      "📺 Cartoni animati ha 80 domande nuove, ora sono 207: Disney, Pixar, anime di Italia 1, Ghibli, coi nomi dell'edizione italiana.",
+      "🏅 Altri sport ha 75 domande nuove, ora sono 202: Olimpiadi, tennis, ciclismo, rugby, sumo e sport curiosi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.277 domande."
+    ]
+  },
+  {
     v: 599,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: tante domande nuove su Spazio e Musica dal mondo",

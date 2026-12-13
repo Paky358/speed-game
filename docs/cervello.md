@@ -289,6 +289,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 13 dic 2026 04:05 · 📚 Quiz: domande stanotte · PUBBLICATO · domande nuove del Quiz: Musica italiana 226 (66/94/66), Libri 205 (65/77/63), Cartoni 207 (66/80/61), Altri sport 202 (69/69/64), il Quiz a 5.277 (novità v600) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
 - 13 dic 2026 05:05 · 📚 Quiz: domande stanotte · PUBBLICATO · domande nuove del Quiz: Spazio 205 (64/76/65) e Musica dal mondo 204 (67/69/68), il Quiz a 4.934 (novità v599) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
 - 13 dic 2026 04:00 · 📊 Contare chi entra (dal Cervello) · PUBBLICATO (niente novità) · le pagine per Google contano DOPO essere comparse (file piccolo `async`, parte 1,5 s dopo il caricamento, niente Firebase lì dentro): Mini Asta 561,7 KB e prima comparsa 216 ms senza, 566,1 KB e 204 ms con (stesso tempo, +4,4 KB); prove nu1, nu7 OK · questo salvataggio
 - 13 dic 2026 03:20 · 🧠 Cervello (nuovo, su Fable) · registro · controllato online il contatore anonimo (master `a70cb62b`), date al proprietario le istruzioni per la regola di Firebase; aperta dal PC la chat «📚 Quiz: tante domande in più» (`local_1eddd796`); alla chat del Quiz aggiunto lo svelamento delle risposte senza spoiler; il controllo della notte ora guarda tre chat.
