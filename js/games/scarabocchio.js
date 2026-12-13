@@ -25,14 +25,14 @@
     "gatto/gattino|cane/cagnolino|cavallo|mucca/vacca|maiale/maialino|pecora|gallina|gallo|pulcino|papera/anatra/paperella|oca|coniglio/coniglietto|topo/topolino|" +
     "rana|pesce|pesce rosso|pesce palla|uccellino/uccello/passerotto|farfalla|ape|formica|ragno|lumaca/chiocciola|serpente/serpe|tartaruga|elefante|giraffa|leone|" +
     "tigre|zebra|scimmia|gorilla|orso/orsetto|orso polare|panda|pinguino|balena|delfino|squalo|polpo/polipo|granchio|aragosta|gambero|coccodrillo|" +
-    "dinosauro/tirannosauro/t rex|gufo/civetta|volpe|lupo|cammello|canguro|koala|pappagallo|cigno|lucertola|riccio|pipistrello|medusa|stella marina|coccinella|" +
+    "dinosauro/tirannosauro/T rex|gufo/civetta|volpe|lupo|cammello|canguro|koala|pappagallo|cigno|lucertola|riccio|pipistrello|medusa|stella marina|coccinella|" +
     "zanzara|mosca|bruco|lombrico/verme|capra|asino|toro|cervo|renna|alce|cinghiale|ippopotamo|rinoceronte|leopardo|aquila|corvo|piccione|gabbiano|cicogna|" +
     "libellula|grillo|scorpione|foca|tricheco|orca|criceto|talpa|ostrica|cozza",
     // personaggi e mestieri
     "drago/dragone|fantasma/spettro|robot|alieno/extraterrestre/marziano|sirena|unicorno|fata|elfo|gnomo|orco|zombie/zombi|angelo|diavolo/diavoletto|" +
-    "mago/stregone|strega|befana|pirata|re|regina|principe|principessa|cavaliere|pagliaccio/clown|supereroe|astronauta|cuoco/chef|pompiere/vigile del fuoco|" +
+    "mago/stregone|strega|Befana|pirata|re|regina|principe|principessa|cavaliere|pagliaccio/clown|supereroe|astronauta|cuoco/chef|pompiere/vigile del fuoco|" +
     "poliziotto|dottore/medico|infermiera/infermiere|maestra/maestro|postino|cameriere|contadino|pescatore|marinaio|muratore|soldato|calciatore|ballerina|cantante|" +
-    "arbitro|subacqueo/sub|vampiro/dracula|mummia|ninja|cowboy|neonato/bebè|nonno|nonna|sposa|pinocchio",
+    "arbitro|subacqueo/sub|vampiro/Dracula|mummia|ninja|cowboy|neonato/bebè|nonno|nonna|sposa|Pinocchio",
     // vestiti e accessori
     "ombrello|occhiali/occhiali da sole|cappello/cappellino/berretto|scarpa|stivale|ciabatta/pantofola|calzino/calza|maglietta/t shirt|maglione|pantaloni|gonna|" +
     "vestito|giacca|pigiama|mutande|costume/costume da bagno|cintura|guanto|sciarpa|cravatta|papillon|mantello|tutù|grembiule|casco|elmo|corona|anello|collana|" +
@@ -56,7 +56,7 @@
     // natura e cielo
     "sole|luna|stella|stella cadente|nuvola|pioggia|neve|fiocco di neve|fulmine|arcobaleno|montagna|collina|vulcano|isola|spiaggia|mare|onda|fiume|lago|cascata|" +
     "grotta|scoglio|sasso/pietra|conchiglia|deserto|bosco/foresta|albero|tronco|fiore|tulipano|margherita|rosa|girasole|quadrifoglio|foglia|erba|fungo|cactus|" +
-    "palma|pigna|ghianda|goccia|pozzanghera|pianeta|saturno|pupazzo di neve/pupazzo",
+    "palma|pigna|ghianda|goccia|pozzanghera|pianeta|Saturno|pupazzo di neve/pupazzo",
     // da mangiare e da bere
     "pizza|gelato/cono gelato|torta|crostata|mela|banana|pera|pesca|arancia|limone|fragola|ciliegia|uva|anguria/cocomero|melone|ananas|kiwi|" +
     "cocco/noce di cocco|castagna|noce|avocado|carota|pomodoro|peperoncino|peperone|melanzana|zucchina|cipolla|aglio|patata|pannocchia/mais|piselli|" +
@@ -77,7 +77,7 @@
     "lacrima|ombelico",
     // sport, feste e Italia
     "calcio|tennis|basket/pallacanestro|pallavolo|rugby|ping pong/tennis da tavolo|nuoto|sci|snowboard|surf|golf|bowling|boxe/pugilato|ciclismo|canestro|" +
-    "albero di natale|babbo natale/santa claus|zucca|ragnatela|calderone|pozione|uovo di pasqua|colosseo|torre di pisa|moka/caffettiera"
+    "albero di Natale|Babbo Natale/Santa Claus|zucca|ragnatela|calderone|pozione|uovo di Pasqua|Colosseo|Torre di Pisa|moka/caffettiera"
   ].join("|");
   window.SG_SCARA_FACILI = FACILI_TESTO;   // (🎲 Il Tabellone: la casella «Paianty» pesca da qui una parola da disegnare)
   var DIFFICILI_TESTO = [
@@ -109,11 +109,11 @@
     "ghepardo|iena|bisonte|pellicano|picchio|colibrì|avvoltoio|airone|narvalo|manta|pesce spada|anguilla|piranha|millepiedi|scarabeo|lucciola|falena|" +
     "salamandra|iguana|cobra|pterodattilo|mammut",
     // cibo, monumenti e feste
-    "lasagne/lasagna|sushi|zucchero filato|pancake/frittella|croissant/cornetto/brioche|kebab|minestra/zuppa|frullato|torre eiffel|" +
-    "statua della libertà|big ben|sfinge|grande muraglia|fontana di trevi|vesuvio|trullo|fuochi d'artificio/fuochi|coriandoli|stelle filanti|puzzle|domino|" +
+    "lasagne/lasagna|sushi|zucchero filato|pancake/frittella|croissant/cornetto/brioche|kebab|minestra/zuppa|frullato|Torre Eiffel|" +
+    "Statua della Libertà|Big Ben|Sfinge|Grande Muraglia|Fontana di Trevi|Vesuvio|trullo|fuochi d'artificio/fuochi|coriandoli|stelle filanti|puzzle|domino|" +
     "scacchi|podio|" +
     // (13 dic 2026) spostate qui dalle facili: personaggi delle fiabe, cose difficili da far capire col disegno
-    "cappuccetto rosso|biancaneve|cenerentola|cassetta delle lettere/buca delle lettere|casetta sull'albero|ghirlanda|presepe|mandolino|karate|frittata|mozzarella"
+    "Cappuccetto Rosso|Biancaneve|Cenerentola|cassetta delle lettere/buca delle lettere|casetta sull'albero|ghirlanda|presepe|mandolino|karate|frittata|mozzarella"
   ].join("|");
   var SINONIMI = Object.create(null), TUTTE = Object.create(null);   // le altre risposte buone; tutte le parole (per non scambiare "pesca" con "pesce")
   function leggiParole(testo) {
@@ -242,6 +242,8 @@
   // (prima le parole che non ha visto nessuno: se ne restano almeno 3)
   function senzaAmici(lista) { var l = lista.filter(function (w) { return !AMICI[impronta(w)]; }); return l.length >= 3 ? l : lista; }
   // le parole non uscite negli ultimi 30 giorni; se ne restano poche, quelle uscite da più tempo
+  // la parola come si legge (14 dic 2026, dal Cervello): maiuscola solo la prima lettera, il resto come è scritto nella lista (i nomi propri lì hanno già la maiuscola: «Torre di Pisa», «Direttore d'orchestra»)
+  function bella(w) { w = String(w || ""); return w.charAt(0).toUpperCase() + w.slice(1); }
   function fresche(lista, mem) {
     var ora = Date.now(), vita = MEM_GIORNI * 86400000;
     var nuove = lista.filter(function (w) { return !(ora - (mem[w] || 0) < vita); });
@@ -379,7 +381,7 @@
       if (!b) return;
       var file = null; try { file = new File([b], nomeFile(g), { type: "image/png" }); } catch (e) {}
       if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Disegna e Indovina", text: "«" + g.parola + "» disegnato da " + g.nome + " · revelhouse.it" }).catch(function () {});
+        navigator.share({ files: [file], title: "Disegna e Indovina", text: "«" + bella(g.parola) + "» disegnato da " + g.nome + " · revelhouse.it" }).catch(function () {});
       } else scaricaDisegno(g);
     }, "image/png");
   }
@@ -499,7 +501,7 @@
       ".sb-tit{font-size:1rem;font-weight:800;line-height:1.3}",
       ".sb-parola{font-size:clamp(1.4rem,7vw,2.1rem);font-weight:900;color:#ffe066;text-transform:uppercase;letter-spacing:.04em;line-height:1.1}",
       ".sb-scelte{display:flex;flex-direction:column;gap:8px;width:min(320px,92%)}",
-      ".sb-scelte button{border:0;border-radius:14px;padding:11px;font:inherit;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#ffe066,#f4b011);color:#3a2a00;cursor:pointer;text-transform:capitalize}",
+      ".sb-scelte button{border:0;border-radius:14px;padding:11px;font:inherit;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#ffe066,#f4b011);color:#3a2a00;cursor:pointer}",
       ".sb-scelte button .sb-nostra{font-size:.85em;margin-left:6px}",
       ".sb-scelte button.nostra{background:linear-gradient(135deg,#b2f2bb,#51cf66);color:#0b3a17}",
       // «📝 Le nostre parole» nelle regole: una alla volta, ognuna con la sua ✕
@@ -610,7 +612,7 @@
       ".sb-grande-tit{font-weight:900;font-size:1.2rem;text-align:center}",
       ".sb-grande-tasti{display:flex;gap:10px;width:min(420px,100%)}.sb-grande-tasti .btn{flex:1 1 0;margin:0}",
       ".sb-grande-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}",
-      ".sb-gal span:first-letter{text-transform:uppercase}",
+      
       ".sb-grande{position:fixed;inset:0;z-index:50;background:rgba(10,8,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}",
       ".sb-grande img{max-width:100%;max-height:calc(var(--alt,100dvh) - 120px);border-radius:14px;background:#fff}",
       ".sb-grande div{font-weight:900;font-size:1.2rem;text-align:center}",
@@ -1178,10 +1180,10 @@
         sopra.hidden = false;
         var mie = priv.opzioni || [], fatti = vm.scelto || [];
         if (mie.length) {
-          sopra.appendChild(el("div", { class: "sb-tit", text: priv.i == null ? "🎨 Scegli cosa disegnare in questo giro!" : "✅ Disegnerai «" + mie[priv.i] + "»" }));
+          sopra.appendChild(el("div", { class: "sb-tit", text: priv.i == null ? "🎨 Scegli cosa disegnare in questo giro!" : "✅ Disegnerai «" + bella(mie[priv.i]) + "»" }));
           var scG = el("div", { class: "sb-scelte" }), nosG = priv.nostre || [], difG = priv.dif || [];
           mie.forEach(function (w, i) {
-            var b = el("button", { class: (nosG.indexOf(i) >= 0 ? "nostra " : "") + (priv.i === i ? "on" : ""), text: w, onclick: function () { try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} cb.onScegli(i); } });
+            var b = el("button", { class: (nosG.indexOf(i) >= 0 ? "nostra " : "") + (priv.i === i ? "on" : ""), text: bella(w), "data-w": w, onclick: function () { try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} cb.onScegli(i); } });
             if (nosG.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-nostra", "aria-label": "parola vostra", text: "📝" }));
             if (difG.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-fuoco", "aria-label": "parola difficile: vale il 50% in più", text: "🔥 +50%" }));
             scG.appendChild(b);
@@ -1198,7 +1200,7 @@
           var sc = el("div", { class: "sb-scelte" });
           var nostre = priv.nostre || [];   // quali delle 3 sono parole vostre («📝 Le nostre parole»)
           (priv.opzioni || []).forEach(function (w, i) {
-            var b = el("button", { class: nostre.indexOf(i) >= 0 ? "nostra" : "", text: w, onclick: function () { cb.onScegli(i); } });
+            var b = el("button", { class: nostre.indexOf(i) >= 0 ? "nostra" : "", text: bella(w), "data-w": w, onclick: function () { cb.onScegli(i); } });
             if (nostre.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-nostra", "aria-label": "parola vostra", text: "📝" }));
             sc.appendChild(b);
           });
@@ -1301,7 +1303,7 @@
     cl.forEach(function (r) {
       ol.appendChild(el("li", { class: r.pos === 1 ? "vincitore" : "" }, [
         el("span", { class: "pos", text: med[r.pos - 1] || (r.pos + "°") }),
-        el("span", { class: "nome", text: r.nome + (r.id === cb.myId ? " (tu)" : "") + (r.via ? " (ha lasciato)" : "") }),
+        el("span", { class: "nome", text: r.nome + (r.id === cb.myId ? " (tu)" : "") + (r.via ? " 👋" : ""), title: r.via ? "ha lasciato la partita" : null }),   // (14 dic 2026: «(ha lasciato)» tagliava il nome: un segno corto)
         el("span", { class: "punti", text: fmtN(r.punti) }) ]));
     });
     s._contenuto.appendChild(ol);
@@ -1347,7 +1349,7 @@
       gr.style.gridTemplateColumns = "repeat(" + meglio.cols + "," + Math.floor(meglio.cw) + "px)";
       lista.forEach(function (g) {
         gr.appendChild(el("button", { "aria-label": g.parola, onclick: function () { apri(g); } }, [
-          el("img", { src: g.img, alt: g.parola }), el("span", { text: g.parola }), el("span", { class: "chi", text: "✏️ " + (g.id === cb.myId ? "Tu" : g.nome) })]));
+          el("img", { src: g.img, alt: g.parola }), el("span", { text: bella(g.parola) }), el("span", { class: "chi", text: "✏️ " + (g.id === cb.myId ? "Tu" : g.nome) })]));
       });
     }
     GALLERIA.rifai = rifaiGal;
@@ -1847,11 +1849,11 @@
       var righe = H.indovinati.map(function (id) { var p = pById(id); return { id: id, nome: p ? p.nome : "…", pts: H.guad[id] || 0 }; });
       if (d && H.guad[d.id]) righe.push({ id: d.id, nome: d.nome, pts: H.guad[d.id], dis: true });
       if (H.tratti.length) { H.album = H.album || []; H.album.push({ turno: H.turno, parola: parola, nome: d ? d.nome : "…", id: H.disegnatore, tratti: H.tratti }); }   // per la galleria di chi non c'era
-      if (motivo === "tempo") msg("sys", "⏰ Tempo scaduto! La parola era «" + parola + "»");
-      else if (motivo === "via") msg("sys", "La parola era «" + parola + "»");
-      else if (motivo === "vuoto") msg("sys", "😴 Nessun disegno: si passa al prossimo. Era «" + parola + "»");
-      else if (motivo === "lettere") msg("sys", "🔤 Lettere sulla lavagna! Zero punti a " + (d ? d.nome : "chi disegnava") + ". Era «" + parola + "»");
-      else msg("sys", "Indovinata da tutti! Era «" + parola + "»");
+      if (motivo === "tempo") msg("sys", "⏰ Tempo scaduto! La parola era «" + bella(parola) + "»");
+      else if (motivo === "via") msg("sys", "La parola era «" + bella(parola) + "»");
+      else if (motivo === "vuoto") msg("sys", "😴 Nessun disegno: si passa al prossimo. Era «" + bella(parola) + "»");
+      else if (motivo === "lettere") msg("sys", "🔤 Lettere sulla lavagna! Zero punti a " + (d ? d.nome : "chi disegnava") + ". Era «" + bella(parola) + "»");
+      else msg("sys", "Indovinata da tutti! Era «" + bella(parola) + "»");
       // chi disegna dopo (per dirlo a tutti): solo in questo giro (al giro dopo prima si scelgono le parole)
       var prossimo = null, ix = H.idx;
       for (var n = 0; n < H.ordine.length; n++) {

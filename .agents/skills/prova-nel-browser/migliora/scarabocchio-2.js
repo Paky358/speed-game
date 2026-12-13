@@ -38,7 +38,7 @@
   async function sceglieTutti(X) {
     var C = X.C, off = {};
     if (!await W.aspetta(function () { return vm(C).fase === "scelte" && X.nomi.every(function (n) { var w = W.finestra(n); return w && w.document.querySelectorAll(".sb-scelte button").length === 3; }); }, 10000)) no("non si arriva alla scelta delle parole (fase " + vm(C).fase + ")");
-    X.nomi.forEach(function (n) { var w = W.finestra(n), bb = w.document.querySelectorAll(".sb-scelte button"); off[n] = [].map.call(bb, function (b) { return b.firstChild.textContent; }); tocca(w, bb[0]); });
+    X.nomi.forEach(function (n) { var w = W.finestra(n), bb = w.document.querySelectorAll(".sb-scelte button"); off[n] = [].map.call(bb, function (b) { return (b.dataset.w || b.firstChild.textContent); }); tocca(w, bb[0]); });
     return off;
   }
   // fino al disegno: tutti scelgono la prima parola; torna chi disegna e la parola

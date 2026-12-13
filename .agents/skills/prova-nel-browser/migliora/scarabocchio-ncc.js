@@ -130,7 +130,7 @@
         var k = v.giro + n; if (scelto[k]) return;
         var w = W.finestra(n), bb = w ? w.document.querySelectorAll(".sb-scelte button") : [];
         if (bb.length !== 3) return;
-        var sc = scelte[k] = [].map.call(bb, function (b) { return { w: b.firstChild.textContent, nostra: b.classList.contains("nostra"), segno: !!b.querySelector(".sb-nostra") }; });
+        var sc = scelte[k] = [].map.call(bb, function (b) { return { w: (b.dataset.w || b.firstChild.textContent), nostra: b.classList.contains("nostra"), segno: !!b.querySelector(".sb-nostra") }; });
         if (controllo) controllo(v, sc, n);
         var i = Math.max(0, sc.findIndex(function (s) { return s.nostra; }));
         scelto[k] = sc[i].w; sc.forEach(function (s) { tutte.push(s); }); tocca(w, bb[i]);
