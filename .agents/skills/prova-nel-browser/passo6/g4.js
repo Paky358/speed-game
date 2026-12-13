@@ -291,10 +291,11 @@
   function kfDi(C) { return logDa("Paky", C).filter(function (l) { return /"t":"disegno","kf":1/.test(l); }).length; }
   aggiungi(691, { nome: "Scarabocchio: chi entra mentre si disegna non trova la parola; chi guarda col link riceve il disegno intero una volta", fai: async function () {
     var X = await apriPartita("scarabocchio", { giri: 1, secondi: 60 }, ["Luca"]), C = X.C, P = X.P;
-    if (!await W.aspetta(function () { return vm(C).fase === "scelta"; }, 15000)) no("non si arriva alla scelta della parola");
-    var v = vm(C), dis = v.disegnatore, altro = dis === "host" ? X.id.Luca : "host";
-    manda(X, dis, { t: "scegli", i: 0 });
+    if (!await W.aspetta(function () { return vm(C).fase === "scelte"; }, 15000)) no("non si arriva alla scelta delle parole");
+    await W.dorme(400);
+    manda(X, "host", { t: "scegli", i: 0 }); manda(X, X.id.Luca, { t: "scegli", i: 0 });   // (13 dic 2026: scelgono tutti insieme)
     if (!await W.aspetta(function () { return vm(C).fase === "disegno"; }, 8000)) no("non si comincia a disegnare");
+    var v = vm(C), dis = v.disegnatore, altro = dis === "host" ? X.id.Luca : "host";
     var parola = await W.aspetta(function () { return parolaDi(X, vm(C)); }, 5000);
     if (!parola) no("non leggo la parola sullo schermo di chi disegna");
     manda(X, dis, { t: "tr", id: "prova.1", c: 0, w: 2, f: 0, p: [100, 600, 500, 600, 900, 600] });

@@ -267,14 +267,14 @@
       } },
     scarabocchio: { nome: "Scarabocchio", imp: { giri: 1 },
       seduti: function (v) { return (v.players || []).filter(function (p) { return !p.via; }).map(function (p) { return p.nome; }); },
-      inGioco: function (v) { return ["scelta", "disegno", "punti"].indexOf(v.fase) >= 0; },
+      inGioco: function (v) { return ["scelte", "scelta", "disegno", "punti"].indexOf(v.fase) >= 0; },
       dopoRivincita: function (v) { return v.fase === "lobby" || ["scelta", "disegno", "punti"].indexOf(v.fase) >= 0; },
       aMeta: async function (C, host, umani) {
         var ok = await W.aspetta(function () {
           var v = vm(C);
           if (v.fase === "disegno") return true;
           var chi = nomeDiId(v.disegnatore, umani, host);
-          if (v.fase === "scelta" && chi) { var b = W.finestra(chi).document.querySelector(".sb-scelte button"); if (b) b.click(); }
+          if (v.fase === "scelte") umani.forEach(function (n) { var wn = W.finestra(n), b = wn && wn.document.querySelector(".sb-scelte button"); if (b && !wn.document.querySelector(".sb-scelte button.on")) b.click(); });
           return false;
         }, 15000);
         if (!ok) no("lo Scarabocchio non arriva al disegno (fase " + vm(C).fase + ")");
@@ -286,7 +286,8 @@
         var fino = Date.now() + 150000, parola = {}, detto = {};
         while (Date.now() < fino && vm(C).fase !== "fine") {
           var v = vm(C), chi = nomeDiId(v.disegnatore, umani, host);
-          if (v.fase === "scelta" && chi) { var b = W.finestra(chi).document.querySelector(".sb-scelte button"); if (b && !parola[v.turno]) { parola[v.turno] = b.textContent; b.click(); } }
+          if (v.fase === "scelte") umani.forEach(function (n) { var wn = W.finestra(n), b = wn && wn.document.querySelector(".sb-scelte button"); if (b && !wn.document.querySelector(".sb-scelte button.on")) { parola["n" + n] = b.firstChild.textContent; b.click(); } });   // (13 dic 2026: tutti insieme)
+          if (v.fase === "disegno" && chi && !parola[v.turno] && parola["n" + chi]) parola[v.turno] = parola["n" + chi];
           if (v.fase === "disegno" && parola[v.turno]) umani.forEach(function (n) {
             if (n === chi || detto[v.turno + n]) return;
             detto[v.turno + n] = 1;

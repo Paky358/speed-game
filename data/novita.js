@@ -9,6 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 609,
+    data: "13 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: si sceglie tutti insieme",
+    descrizione: [
+      "🎨 A ogni giro scegliete tutti insieme cosa disegnare, in 12 secondi. Poi si disegna uno dopo l'altro, con solo 4 secondi di punti in mezzo. Quando tocca a te, la tua parola compare in grande solo sul tuo telefono.",
+      "🔥 La parola difficile vale il 50% in più, sia per chi indovina sia per chi disegna: la fiammetta si vede quando scegli e accanto ai trattini.",
+      "🔥 «Ci sei quasi!» ora compare in grande sulla lavagna, solo a chi l'ha scritto. E la seconda risposta scritta di fretta parte sempre.",
+      "🔤 Le lettere aiutano prima: la prima arriva al 35% del tempo e nelle parole lunghe ne arriva una in più. Mai tutta la parola.",
+      "🧹 Via le parole impossibili da disegnare; quelle con due nomi ne hanno uno più corto.",
+      "🖼️ A fine partita i vostri disegni grandi, per tutti, anche per chi è arrivato tardi o guarda col link. Toccane uno: 💾 Salva o 📤 Manda come immagine.",
+      "✏️ Chi disegna vede il disegno uguale agli altri, senza linee doppie, e le icone degli strumenti si vedono sempre."
+    ]
+  },
+  {
     v: 608,
     data: "13 dicembre 2026",
     titolo: "🔢 Classifica: ognuno il suo posto",

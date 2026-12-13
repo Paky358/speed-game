@@ -385,16 +385,19 @@
     var X = await stanza("Scarabocchio", "scarabocchio", { giri: 1, secondi: 60 }, amici), C = X.C;
     var r = await ricaricaHost(C, amici, { lobby: true }); L.nota("saletta → saletta (" + r.dt + " s)");
     if (!await W.aspetta(function () { return W.clicca(W.finestra("Paky"), /Comincia/); }, 5000)) no("l'host non ha «Comincia»");
-    // mentre chi disegna sceglie: si sceglie di nuovo (turno nuovo), stesso disegnatore
-    await finche(C, function (v) { return v.fase === "scelta"; }, null, 10000, "non comincia");
-    r = await ricaricaHost(C, amici, { controlla: function (a, b) { return b.fase !== "scelta" ? "fase " + b.fase : b.disegnatore !== a.disegnatore ? "il disegnatore è cambiato" : b.turno !== a.turno + 1 ? "turno " + a.turno + " → " + b.turno : true; } });
-    L.nota("scelta → si sceglie di nuovo (" + r.dt + " s)");
-    // si sceglie la prima parola (la leggo sul telefono di chi disegna)
-    var v = vm(C), chi = nomeDiId(v, v.disegnatore), parola = null;
-    var bb = await W.aspetta(function () { var l = W.finestra(chi).document.querySelectorAll(".sb-scelte button"); return l.length === 3 ? l : null; }, 6000);
-    if (!bb) no(chi + " non vede le 3 parole da scegliere");
-    parola = bb[0].firstChild.textContent; toccaB(W.finestra(chi), bb[0]);
+    // mentre si scelgono le parole del giro (13 dic 2026: tutti insieme): Luca ha già scelto, l'host ricarica; la scelta di Luca resta
+    await finche(C, function (v) { return v.fase === "scelte"; }, null, 10000, "non comincia");
+    var bL = await W.aspetta(function () { var l = W.finestra("Luca").document.querySelectorAll(".sb-scelte button"); return l.length === 3 ? l : null; }, 6000);
+    if (!bL) no("Luca non vede le 3 parole da scegliere");
+    var parolaL = bL[1].firstChild.textContent; toccaB(W.finestra("Luca"), bL[1]);
+    await W.aspetta(function () { return (vm(C).scelto || []).indexOf(mioId("Luca")) >= 0; }, 4000);
+    r = await ricaricaHost(C, amici, { controlla: function (a, b) { return b.fase !== "scelte" ? "fase " + b.fase : b.giro !== a.giro ? "giro " + a.giro + " → " + b.giro : (b.scelto || []).indexOf(mioId("Luca")) < 0 ? "la scelta di Luca è sparita" : true; } });
+    L.nota("scelta del giro → si continua a scegliere, la scelta di Luca resta (" + r.dt + " s)");
+    // gli altri scelgono la prima; leggo la parola di chi disegna per primo
+    var scelte = { Luca: parolaL };
+    for (var q = 0; q < nomi.length; q++) { var nq = nomi[q]; if (nq === "Luca") continue; var bq = await W.aspetta(function () { var l = W.finestra(nq).document.querySelectorAll(".sb-scelte button"); return l.length === 3 ? l : null; }, 6000); if (!bq) no(nq + " non vede le 3 parole da scegliere"); scelte[nq] = bq[0].firstChild.textContent; toccaB(W.finestra(nq), bq[0]); }
     await finche(C, function (x) { return x.fase === "disegno"; }, null, 8000, "dopo la scelta non si disegna");
+    var v = vm(C), chi = nomeDiId(v, v.disegnatore), parola = scelte[chi];
     // uno indovina (prende i punti), poi l'host ricarica mentre si disegna
     var altri = nomi.filter(function (n) { return n !== chi; }), primo = altri[0], secondo = altri[1];
     provaS(primo, parola);
