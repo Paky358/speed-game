@@ -4,9 +4,9 @@
    - Prima di ogni giro escono 3 CATEGORIE e tutti votano (8 s): vince la più votata (a pari voti la luce salta e sceglie).
      Una categoria giocata non torna nella partita. (La versione con la ruota è messa da parte: D:/SG-quiz-prove/gioco/quiz-con-ruota.js)
    - Arrivano 3 domande della categoria. Rispondono TUTTI insieme, ognuno dal suo telefono, un tocco solo.
-   - I punti: il valore resta FERMO a 500 per i primi secondi, poi scende fino a 0 (si vede il numero d'oro che scende, niente barra:
-     il proprietario, 5 dic 2026 sera). Giusta = + il valore, SBAGLIATA = − il valore,
-     nessuna risposta = 0. Il totale può andare sotto zero.
+   - I punti: il valore resta FERMO a 500 per i primi secondi, poi scende (si vede il numero d'oro che scende, niente barra:
+     il proprietario, 5 dic 2026 sera). Giusta = + il valore, SBAGLIATA = − il valore. Il totale può andare sotto zero.
+     ½ Dal 13 dic 2026 (META) il valore scende fino alla METÀ, non a 0, e chi non risponde perde la metà: vedi META qui sotto.
    - I MALUS (per chi gioca «i poteri»): 4 a testa per tutta la partita (3 nella Corta), in mano dall'inizio. Si tirano nella SCHERMATA
      DEI POTERI (5 dic 2026 sera, il proprietario: «facciamo vedere bene in grande i poteri con una descrizione»): 8 s prima di ogni domanda
      tranne la prima della partita, uno a domanda; si va avanti prima se hanno deciso tutti, e se nessuno può più tirare non c'è. Sulla stessa persona
@@ -33,10 +33,29 @@
   //    ferma 3, 4 o 5 s, poi giù in 9,6, 12 o 14,4 s (tDom). La Fretta resta com'è per qualunque domanda (2 s ferma, poi a 0 in 8 s).
   //    Sbagliata = meno il valore di quel momento, come sempre. Le stelline sulla categoria e sulla domanda (stelle).
   var PUNTI_D = { 1: 400, 2: 500, 3: 600 };
+  // ½ SE NON RISPONDI PERDI LA METÀ (13 dic 2026, il proprietario tramite il Cervello: «se magari qualcuno è primo e non vuole perdere punti,
+  //    alla domanda difficile gli basta non rispondere perché non gli vengono sottratti punti»; il sotto zero resta: «ti porta a non sbagliare e a
+  //    giocare seria la partita»; i punti fissi no: «il fatto che il numero là scende ti mette fretta e a me piace»). Il valore resta fermo come
+  //    prima, poi scende senza fermarsi fino alla METÀ del valore pieno (400→200, 500→250, 600→300), proprio quando finisce il tempo (anche con
+  //    la Fretta, solo più in fretta). Giusta = + il valore, sbagliata = − il valore, NESSUNA RISPOSTA = − la metà (quanto perde chi sbaglia
+  //    all'ultimo secondo). Paga chi c'era quando è uscita la domanda o alla fine (H.cerano): chi era già fuori e non torna no; chi esce a
+  //    metà sì (se no uscire sarebbe un modo per non pagare). Chi guarda e chi arriva tardi come prima.
+  //    INTERRUTTORE: false = la regola di prima (fino a 0, nessuna risposta 0 punti). Lo decide chi tiene la partita (nella foto, T.meta).
+  var META = true;
+  // ⚡ IL PREMIO AL PIÙ VELOCE (13 dic 2026, il proprietario: «l'idea di dare dei bonus al primo che risponde mi piace tantissimo e controbilancia
+  //    un po' questa cosa che abbiamo messo, che si scende da 500 a 250 punti»): a ogni domanda, tra chi ha risposto GIUSTO, il più veloce
+  //    (il tempo misurato dal suo telefono, come i punti) prende questi punti in più; a pari tempo tutti quelli pari; nessuna giusta = niente.
+  //    Vale anche se la giusta è di uno solo, e coi Bot nella prova. 0 = niente premio (l'interruttore).
+  var PREMIO_VELOCE = 100;
+  // 👀 LO SVELAMENTO IN DUE TEMPI (13 dic 2026, il proprietario: «i primi nomi sono sempre quelli che hanno dato la risposta sbagliata. Quindi fa
+  //    già capire che era sbagliata… facciamo uscire prima tutte le emoticon di chi ha votato cosa e alla fine si accendono tutte insieme»):
+  //    1° tempo tutti i gettoni insieme, senza segni; dopo T.rivAcc si accende tutto insieme (giusta verde, sbagliate rosse) coi punti.
+  //    false = lo svelamento a passi di prima (le sbagliate una alla volta, la giusta per ultima).
+  var SVELA_INSIEME = true;
   function livDi(d) { d = +d; return d === 1 || d === 3 ? d : 2; }   // (una domanda senza livello, o un host con l'app di prima: media)
   function tDom(T, d) {
     d = livDi(d); var max = PUNTI_D[d];
-    return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * max / PUNTI), fermoF: T.fermoF, scendeF: T.scendeF, fumo: T.fumo, max: max, d: d };
+    return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * max / PUNTI), fermoF: T.fermoF, scendeF: T.scendeF, fumo: T.fumo, max: max, d: d, meta: T.meta === true };   // (½ meta: un host con l'app di prima non la manda = regola di prima)
   }
   var LUNGHEZZE = { corta: 4, normale: 5, lunga: 7 };   // quante categorie (da 3 domande)
   var MANO_L = { corta: 3, normale: 4, lunga: 4 };       // i malus a testa per tutta la partita
@@ -51,7 +70,7 @@
   var SCRIVI_MS = 60;
   var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 3200, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 8000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026; con la Fretta 2 + 8, non più 2 + 6: «la metà del tempo mi sembra eccessivo», 5 dic sera)
     grazia: 1200, ris: 3500, ris3: 3500, fumo: 2000,   // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
-    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800,   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
+    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800, rivAcc: 1500,   // (👀 rivAcc: dai gettoni a quando si accende tutto, con lo svelamento in due tempi)   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
     poteri: 8000, poteriTutti: 1200,
     smIntro: 7000, smRis: 9000, smSec: 0,
     abIntro: 7000, abRis: 9000, abSec: 0,   // 🔗 lo stesso per l'Abbinamento   // 🔀 lo stacco della sfida a sorpresa (col 3-2-1) e i suoi risultati; smSec: quanto dura (0 = i secondi del tema; le prove la accorciano)
@@ -85,15 +104,17 @@
     var ord = lista.slice().sort(function (a, b) { return b.punti - a.punti; });
     return ord.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, pos: 1 + ord.filter(function (q) { return q.punti > p.punti; }).length }; });
   }
-  // quanto vale la domanda dopo ms: fermo al suo valore (T.max: 400, 500 o 600) per i primi secondi, poi giù fino a 0 a passi di 10
+  // quanto vale la domanda dopo ms: fermo al suo valore (T.max: 400, 500 o 600) per i primi secondi, poi giù a passi di 10 fino a 0
+  // (½ con T.meta fino alla metà: minimo())
+  function minimo(T) { return T && T.meta ? Math.round((T.max || PUNTI) / 2) : 0; }
   function valore(ms, T, fretta) {
-    var f = fretta ? T.fermoF : T.fermo, s = fretta ? T.scendeF : T.scende, M = T.max || PUNTI;
+    var f = fretta ? T.fermoF : T.fermo, s = fretta ? T.scendeF : T.scende, M = T.max || PUNTI, m = minimo(T);
     if (!(ms >= 0)) ms = f + s;
     if (ms <= f) return M;
-    return Math.max(0, Math.ceil(M / 10 * (1 - Math.min(ms - f, s) / s)) * 10);
+    return Math.max(m, m + Math.ceil((M - m) / 10 * (1 - Math.min(ms - f, s) / s)) * 10);
   }
   function limDi(T, fretta) { return fretta ? T.fermoF + T.scendeF : T.fermo + T.scende; }
-  function rivFine(R) { return R.parte + (R.ord || []).length * R.passo + R.pausa + R.punti; }   // 👀 quando la rivelazione arriva ai punti (ora di chi tiene la partita)
+  function rivFine(R) { return R.acc != null ? R.parte + R.acc + R.punti : R.parte + (R.ord || []).length * R.passo + R.pausa + R.punti; }   // 👀 quando la rivelazione arriva ai punti (ora di chi tiene la partita)
   function mescola(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   // un caso col seme: gli effetti dei malus (lettere mangiate, giostra, bombe, melma)
   function semeDi(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -184,7 +205,7 @@
     var imp = t.impostazioni || {}, prova = imp.modo === "prova";   // 🧪 prova da solo (solo IL PAPPONE): coi Bot, senza rete
     if (!prova && !(window.SGNet && SGNet.disponibile())) return senzaRete(t);
     if (!window.SG_QUIZ_DOM || !ARG().length) return errore(t, "Le domande non sono arrivate: riprova tra un attimo.");
-    var TM = tempi();
+    var TM = tempi(); TM.meta = META;   // (½ la regola dei punti la decide chi tiene la partita)
     var nomeHost = (t.giocatori && t.giocatori[0]) || t.nomeProfilo() || "Host";
     var IO = t.mioId || "host";   // chi tiene la partita (dopo un subentro è il vice, col suo id da amico): MAI "host" fisso
     var lung0 = !prova && LUNGHEZZE[imp.lung] ? imp.lung : "normale";   // (la prova: 15 domande, come la Normale)
@@ -348,7 +369,7 @@
         // ✍️ quando ha cominciato a scriversi la domanda e quando escono le risposte, sull'orologio di chi tiene la partita, e l'ora di questa foto
         //    (ogni telefono le mostra all'ora di chi tiene la partita: oraH)
         h0: H.passo === "domanda" || H.passo === "risultato" ? H.avvio : 0, esce: H.passo === "domanda" || H.passo === "risultato" ? H.esce : 0, ora: ora,
-        T: { fermo: TM.fermo, scende: TM.scende, fermoF: TM.fermoF, scendeF: TM.scendeF, fumo: TM.fumo },
+        T: { fermo: TM.fermo, scende: TM.scende, fermoF: TM.fermoF, scendeF: TM.scendeF, fumo: TM.fumo, meta: !!TM.meta },
         risposto: H.passo === "domanda" ? Object.keys(H.risp) : [],
         ris: H.passo === "risultato" ? H.ris : null,
         colpi: inDom ? H.colpiOra : inPot ? H.colpi : [],
@@ -422,7 +443,7 @@
     }
     // sa giusto più o meno spesso (BOT_BRAVI); a volte non risponde; i malus lo rallentano un po'
     function botRisponde(b, D) {
-      if (Math.random() < 0.1) return;
+      if (!TM.meta && Math.random() < 0.1) return;   // (½ con la regola della metà non rispondere costa: i Bot rispondono sempre)
       var td = TD(), lim = limDi(td, haFretta(b.id)), colpito = H.colpiOra.some(function (c) { return c.a === b.id; });
       var ms = 1400 + Math.random() * (td.fermo + 4000) + (colpito ? 1500 + Math.random() * 2500 : 0);
       ms = Math.max(300, Math.min(ms, lim - 500));   // (dall'uscita delle risposte: prima i Bot leggono la domanda come tutti)
@@ -615,6 +636,7 @@
       }
       H.qui.push(scelta.k);
       var r = mescola([0, 1, 2, 3]);
+      if (window.__quizG && window.__quizG.length) { var gg = +window.__quizG.shift(), gi = r.indexOf(0); r[gi] = r[gg]; r[gg] = 0; }   // (prove: la giusta in quel posto)
       return { k: scelta.k, q: scelta.q[1], r: r.map(function (j2) { return scelta.q[2 + j2]; }), g: r.indexOf(0), d: livDi(scelta.q[0]) };
     }
     // ✍️ la domanda si scrive (SCRIVI_MS a carattere), poi arrivano risposte e malus insieme e parte il 500
@@ -633,6 +655,7 @@
       H.colpiOra = ok; H.colpi = []; H.tirato = {}; H.passa = {};
       ok.forEach(function (c) { piu(c.da, "tiri", 1); });   // 🏆 un malus conta quando arriva davvero
       H.risp = {}; H.ris = null; H.avvio = Date.now(); H.passo = "domanda";
+      H.cerano = {}; presenti().forEach(function (p) { H.cerano[p.id] = 1; });   // ½ chi c'era quando è uscita la domanda (paga se non risponde)
       H.esce = H.avvio + String(H.dom.q || "").length * TM.scrivi;   // ✍️ quando escono le risposte (uguale per tutti: lo dice la foto)
       H.scadenza = H.esce + limDi(TD(), false);
       bd();
@@ -653,13 +676,18 @@
       var pr = presenti(); if (!pr.length) return;
       if (pr.every(function (p) { return H.risp[p.id]; })) { ferma(); H.to = setTimeout(function () { H.to = null; risultato(); }, TM.tutti); }
     }
-    // giusta = + il valore in quel momento, sbagliata = − il valore in quel momento, nessuna risposta = 0
+    // giusta = + il valore in quel momento, sbagliata = − il valore in quel momento, nessuna risposta = 0 (½ con META: − la metà)
     function risultato() {
       if (H.passo !== "domanda") return;
       ferma();
-      var sc = {}, pr = {}, td = TD();
+      var sc = {}, pr = {}, td = TD(), cerano = H.cerano || {};
       H.players.forEach(function (p) {
-        var r = H.risp[p.id]; if (!r) return;
+        var r = H.risp[p.id];
+        if (!r) {   // ½ paga chi c'era quando è uscita la domanda o c'è adesso; chi era fuori e non è tornato no
+          var m = minimo(td);
+          if (m && (cerano[p.id] || !p.via)) { pr[p.id] = -m; p.punti -= m; }
+          return;
+        }
         sc[p.id] = r.i;
         var v = valore(r.ms, td, haFretta(p.id));
         if (r.i === H.dom.g) {
@@ -670,6 +698,13 @@
         }
         else { pr[p.id] = v ? -v : 0; p.punti -= v; }
       });
+      // ⚡ il premio al più veloce tra chi ha risposto giusto (a pari tempo tutti e due)
+      var bonus = {};
+      if (PREMIO_VELOCE > 0) {
+        var giusti = H.players.filter(function (p) { var r = H.risp[p.id]; return r && r.i === H.dom.g; });
+        var tMin = Math.min.apply(null, giusti.map(function (p) { return H.risp[p.id].ms; }));
+        giusti.forEach(function (p) { if (H.risp[p.id].ms === tMin) { bonus[p.id] = PREMIO_VELOCE; pr[p.id] += PREMIO_VELOCE; p.punti += PREMIO_VELOCE; } });
+      }
       if (H.nd === DOM_GIRO) Object.keys(H.gCat || {}).forEach(function (id) { if (H.gCat[id] >= DOM_GIRO) piu(id, "catPerfette", 1); });
       // 👀 la rivelazione a passi (6 dic 2026, il proprietario: «escono i puntini di quello che le persone hanno risposto, a partire da chi
       //   ha sbagliato fino a chi ha fatto giusto… non tutto insieme»): le sbagliate scelte da qualcuno una alla volta, in ordine a caso
@@ -678,7 +713,8 @@
       var sbagl = [];
       Object.keys(sc).forEach(function (id) { if (sc[id] !== H.dom.g && sbagl.indexOf(sc[id]) < 0) sbagl.push(sc[id]); });
       sbagl.sort();
-      H.ris = { g: H.dom.g, scelte: sc, presi: pr, ord: mescola(sbagl), parte: Date.now() + TM.rivVia, passo: TM.rivPasso, pausa: TM.rivPausa, punti: TM.rivPunti };
+      H.ris = { g: H.dom.g, scelte: sc, presi: pr, veloce: bonus, ord: mescola(sbagl), parte: Date.now() + TM.rivVia, passo: TM.rivPasso, pausa: TM.rivPausa, punti: TM.rivPunti };
+      if (window.__QUIZ_SVELA !== undefined ? window.__QUIZ_SVELA : SVELA_INSIEME) { H.ris.acc = TM.rivAcc; H.ris.punti = 0; }   // 👀 i punti escono nello stesso momento in cui si accende tutto
       memSegna(H.dom.k);
       H.passo = "risultato";
       H.scadenza = rivFine(H.ris) + (H.nd < DOM_GIRO ? TM.ris : TM.ris3);
@@ -1373,6 +1409,10 @@
       if (c.nome.textContent !== nm) c.nome.textContent = nm;
       var punti = primaDeiPunti ? p.punti - (vm.ris.presi[p.id] || 0) : p.punti;
       var pt = fmtN(punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
+      // 👀 (13 dic 2026) per tutto il risultato il numero tiene lo spazio del più lungo tra prima e dopo: quando escono i punti la riga in alto
+      //    non va a capo e niente si sposta sotto (prima una riga in più spingeva giù domanda e risposte)
+      var mw = vm.passo === "risultato" && vm.ris ? Math.max(fmtN(p.punti - (vm.ris.presi[p.id] || 0)).length, fmtN(p.punti).length) + 0.4 + "ch" : "";
+      if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
       c.box.classList.toggle("via", !!p.via || !!p.forse);
@@ -1689,13 +1729,14 @@
       var pt = valore(el, D.T, D.fretta);
       if (pt !== D.ultimoPt) {
         D.ultimoPt = pt; v.pt.textContent = fmtN(pt);
-        var liv = pt >= D.T.max * 0.6 ? "" : pt >= D.T.max * 0.24 ? "medio" : "basso";   // (come prima con 500: 300 e 120)
+        var mn = minimo(D.T), fr = (pt - mn) / Math.max(1, D.T.max - mn);   // (½ con la metà: la strada che resta tra il pieno e la metà)
+        var liv = fr >= 0.6 ? "" : fr >= 0.24 ? "medio" : "basso";   // (come prima con 500: 300 e 120)
         if (liv !== D.liv) { D.liv = liv; v.riga.classList.toggle("medio", liv === "medio"); v.riga.classList.toggle("basso", liv === "basso"); }
       }
-      var corre = el > f && pt > 0;
+      var corre = el > f && pt > minimo(D.T);
       if (corre !== D.corre) { D.corre = corre; v.riga.classList.toggle("corre", corre); }
       if (el >= D.lim) {
-        D.scaduto = true; v.riga.classList.remove("corre"); v.riga.classList.add("zero"); v.pt.textContent = "0";
+        D.scaduto = true; v.riga.classList.remove("corre"); v.riga.classList.add("zero"); v.pt.textContent = minimo(D.T) ? "−" + fmtN(minimo(D.T)) : "0";   // (½ tempo scaduto: quanto perde chi non ha risposto)
         if (!ui.guardo) { chiudi(ui); togliEffetti(ui, D); }
       }
     }
@@ -2172,16 +2213,19 @@
     if (D.scrive) esciRisposte(ui, false);   // (✍️ non succede, ma la domanda dev'essere scritta tutta)
     v.qa.textContent = D.q; v.qb.textContent = "";
     var per = [[], [], [], []], senza = [];
-    vm.players.forEach(function (p) { var i = ris.scelte[p.id]; if (i >= 0 && i < 4) per[i].push(p); else if (!p.via && p.id !== cb.myId) senza.push(p.nome); });
+    var insieme = ris.acc != null, senzaPt = [];
+    vm.players.forEach(function (p) { var i = ris.scelte[p.id]; if (i >= 0 && i < 4) per[i].push(p); else if ((!p.via || ris.presi[p.id]) && p.id !== cb.myId) { senza.push(p.nome); senzaPt.push(p.nome + (ris.presi[p.id] ? " " + conSegno(ris.presi[p.id]) : "")); } });   // (½ chi non risponde e paga: col meno, ai punti)
+    D.tkP = [];
     v.btn.forEach(function (b, i) {
       v.tx[i].textContent = D.r[i]; v.tx[i].className = "tx";
       b.disabled = true; b.classList.remove("giusta", "sbagliata", "rossa", "spenta", "festa");
       vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length ? " nasc" : "");
       per[i].forEach(function (p) {
         var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
-        v.chi[i].appendChild(el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), el("b", { class: "p" + ((ris.presi[p.id] || 0) < 0 ? " neg" : ""), text: conSegno(ris.presi[p.id] || 0) })]));
+        var pb = el("b", { class: "p" }); D.tkP.push({ b: pb, id: p.id });   // (i punti si scrivono solo quando escono: prima la schermata è uguale qualunque sia la giusta)
+        v.chi[i].appendChild(el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), pb]));
       });
-      if (i !== ris.g && !per[i].length) b.classList.add("spenta");   // (le sbagliate che nessuno ha scelto: subito, insieme)
+      if (!insieme && i !== ris.g && !per[i].length) b.classList.add("spenta");   // (a passi: le sbagliate che nessuno ha scelto, subito, insieme)
     });
     v.risp.classList.add("chiuse"); v.risp.classList.remove("punti");
     v.box.classList.add("ris");
@@ -2197,10 +2241,15 @@
       });
       if (colpi.length > max) v.tiri.appendChild(el("span", { class: "t", text: "e altri " + (colpi.length - max) }));
     }
-    D.senza = senza.length ? el("span", { class: "t nasc", text: "⏰ Senza risposta: " + senza.join(", ") }) : null;
+    D.senza = senza.length ? el("span", { class: "t" + (insieme ? "" : " nasc"), text: "⏰ Senza risposta: " + senza.join(", ") }) : null;   // (👀 in due tempi: subito, senza punti; i punti ai punti)
+    D.senzaPt = senzaPt.length ? "⏰ Senza risposta: " + senzaPt.join(", ") : "";
+    // ⚡ chi ha preso il premio: il ⚡ accanto ai suoi punti sotto la risposta e nella riga dell'esito (tutto ai punti: prima niente, nemmeno
+    //    uno spazio tenuto, che direbbe se qualcuno l'ha indovinata)
+    var vel = Object.keys(ris.veloce || {}).filter(function (id) { return ris.veloce[id] > 0; });
+    D.velNomi = vel.length ? "⚡ " + vel.map(function (id) { return nomeIn(vm, id, cb.myId); }).join(" e ") + " " + conSegno(ris.veloce[vel[0]]) : "";
     if (D.senza) v.tiri.appendChild(D.senza);
     var ord = Array.isArray(ris.ord) ? ris.ord.filter(function (i) { return i !== ris.g && per[i] && per[i].length; }) : [0, 1, 2, 3].filter(function (i) { return i !== ris.g && per[i].length; });
-    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false };
+    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false, insieme: insieme, acc: +ris.acc || 0, per: per };
     D.riv.subito = !D.riv.parte;
     D.ultimoLato = null;
     adattaDom(ui);   // (prima di svelare: i nomi nascosti ci sono già, così durante la rivelazione niente si sposta)
@@ -2210,11 +2259,44 @@
   // a ogni fotogramma: i passi arrivati a quest'ora (vero = c'è ancora qualcosa da svelare)
   function rivela(ui) {
     var D = ui.D, R = D && D.riv; if (!R || R.pOk) return false;
+    if (R.insieme) {   // 👀 in due tempi: prima tutti i gettoni, poi si accende tutto coi punti
+      var t2 = R.subito ? 1e15 : oraH(ui.cb) - R.parte;
+      if (!R.n && t2 >= 0) { R.n = 1; rivTutti(ui, R.subito || t2 < 400); }
+      if (!R.gOk && t2 >= R.acc) { R.gOk = true; rivAccendi(ui, R.subito || t2 - R.acc < 400); }
+      if (!R.pOk && t2 >= R.acc + R.punti) { R.pOk = true; rivPunti(ui, R.subito || t2 - R.acc - R.punti < 600); }
+      return !R.pOk;
+    }
     var t = R.subito ? 1e15 : oraH(ui.cb) - R.parte, n = R.ord.length, tG = n * R.passo + R.pausa, tP = tG + R.punti;
     while (R.n < n && t >= R.n * R.passo) { rivSbagliata(ui, R.ord[R.n], R.subito || t - R.n * R.passo < 400); R.n++; }
     if (!R.gOk && t >= tG) { R.gOk = true; rivGiusta(ui, R.subito || t - tG < 400); }
     if (!R.pOk && t >= tP) { R.pOk = true; rivPunti(ui, R.subito || t - tP < 600); }
     return !R.pOk;
+  }
+  // 👀 1° tempo: i gettoni di tutti, sotto ogni risposta, nello stesso momento e senza segni (niente dipende da qual è la giusta)
+  function rivTutti(ui, fresco) {
+    var v = ui.vDom;
+    [0, 1, 2, 3].forEach(function (i) {
+      if (!v.chi[i].classList.contains("nasc")) return;
+      v.chi[i].classList.remove("nasc");
+      if (fresco && v.chi[i].animate) v.chi[i].animate([{ opacity: 0, transform: "translateY(5px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    });
+    if (fresco) suona("passo");
+  }
+  // 👀 2° tempo: si accende tutto insieme, la giusta verde, le sbagliate scelte rosse, le altre spente (i punti nello stesso momento: rivPunti)
+  function rivAccendi(ui, fresco) {
+    var D = ui.D, v = ui.vDom, R = D.riv, g = R.ris.g, io = R.mia === g && !ui.guardo, mioNo = R.mia != null && R.mia !== g && !ui.guardo;
+    [0, 1, 2, 3].forEach(function (i) {
+      var b = v.btn[i];
+      if (i === g) b.classList.add("giusta");
+      else if (R.per[i] && R.per[i].length) b.classList.add(R.mia === i && !ui.guardo ? "sbagliata" : "rossa");
+      else b.classList.add("spenta");
+    });
+    if (!fresco) return;
+    var bg = v.btn[g];
+    bg.classList.add("festa");
+    if (bg.animate) bg.animate([{ transform: "none" }, { transform: "scale(1.05)", offset: 0.35 }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    scintille(ui, bg);
+    if (io) { suona("giusta"); vibra(35); } else if (mioNo) { suona("sbagliata"); vibra([20, 40, 20]); } else suona("rivela");
   }
   function rivSbagliata(ui, i, fresco) {
     var D = ui.D, v = ui.vDom, b = v.btn[i], mia = D.riv.mia === i && !ui.guardo;
@@ -2251,15 +2333,16 @@
   function rivPunti(ui, fresco) {
     var D = ui.D, v = ui.vDom, vm = ui.vm, cb = ui.cb, ris = D.riv.ris, mia = D.riv.mia;
     v.risp.classList.add("punti");
-    if (D.senza) D.senza.classList.remove("nasc");
-    var es, n = ris.presi[cb.myId] || 0;
+    (D.tkP || []).forEach(function (x) { var n0 = ris.presi[x.id] || 0, vb = ris.veloce && ris.veloce[x.id]; x.b.textContent = (vb ? "⚡" : "") + conSegno(n0); x.b.classList.toggle("neg", n0 < 0); });
+    if (D.senza) { D.senza.classList.remove("nasc"); if (D.senzaPt && D.senza.textContent !== D.senzaPt) D.senza.textContent = D.senzaPt; }
+    var es, n = ris.presi[cb.myId] || 0, mioV = ris.veloce && ris.veloce[cb.myId];
     if (ui.guardo) {
       var giusti = vm.players.filter(function (p) { return !p.via && ris.scelte[p.id] === ris.g; }).length, tot = vm.players.filter(function (p) { return !p.via; }).length;
-      es = giusti ? "✅ Giusta per " + giusti + " su " + tot : "❌ Nessuno l'ha indovinata";
+      es = giusti ? "✅ Giusta per " + giusti + " su " + tot + (D.velNomi ? " · " + D.velNomi : "") : "❌ Nessuno l'ha indovinata";
       v.esito.className = "quiz-esito " + (giusti ? "si" : "no");
-    } else if (mia == null) { es = "⏰ Nessuna risposta: 0 punti"; v.esito.className = "quiz-esito zero"; if (fresco) suona("sbagliata"); }
-    else if (mia === ris.g) { es = "✅ Giusta! " + conSegno(n); v.esito.className = "quiz-esito si"; }
-    else { es = "❌ Sbagliata: " + conSegno(n); v.esito.className = "quiz-esito no"; }
+    } else if (mia == null) { es = n ? "⏰ Nessuna risposta: " + conSegno(n) : "⏰ Nessuna risposta: 0 punti"; v.esito.className = "quiz-esito " + (n ? "no" : "zero"); if (fresco) suona("sbagliata"); }   // (½ con la metà: −200/−250/−300)
+    else if (mia === ris.g) { es = mioV ? "✅ Giusta! " + conSegno(n - mioV) + " · ⚡ più veloce " + conSegno(mioV) : "✅ Giusta! " + conSegno(n) + (D.velNomi ? " · " + D.velNomi : ""); v.esito.className = "quiz-esito si"; }
+    else { es = "❌ Sbagliata: " + conSegno(n) + (D.velNomi ? " · " + D.velNomi : ""); v.esito.className = "quiz-esito no"; }
     v.esito.textContent = es;
     chips(ui, vm, cb);   // (adesso i punti in alto cambiano, con la bolla)
   }
@@ -3256,7 +3339,8 @@
       ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}",
       ".quiz-tk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800}.quiz-tk .g{flex:none;width:18px;height:18px;display:inline-flex;font-style:normal}.quiz-tk .g svg{width:100%;height:100%}",
       ".quiz-tk .g.ini{align-items:center;justify-content:center;border-radius:50%;background:#3a3e66;color:#fff;font-size:.62rem;font-weight:900}",
-      ".quiz-tk.io .n{color:#ffd77a}.quiz-tk .p{visibility:hidden;font-weight:900;color:#7df0c5}.quiz-tk .p.neg{color:#ffb3c2}.quiz-risp.punti .quiz-tk .p{visibility:visible}",
+      ".quiz-tk.io .n{color:#ffd77a}.quiz-tk .p{visibility:hidden;font-weight:900;color:#7df0c5;display:inline-block;min-width:4.4em;height:1.25em;line-height:1.25em;white-space:nowrap;text-align:left}",   // (👀 lo spazio dei punti tenuto fisso, largo e alto: quando escono non si sposta niente)
+      ".quiz-tk .p.neg{color:#ffb3c2}.quiz-risp.punti .quiz-tk .p{visibility:visible}",
       ".quiz-r.spenta{opacity:.28!important}",
       ".quiz-r.rossa{border-left-color:#ff5c7a;background:linear-gradient(180deg,#5c1626,#3c0c18);box-shadow:0 0 0 2px rgba(255,92,122,.8),inset 0 1.5px 0 rgba(255,255,255,.14),0 5px 0 #24060d;color:#ffd5dd;opacity:1!important}",
       ".quiz-r.festa::after{content:\"\";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 26px 6px rgba(160,255,210,.75);opacity:0;pointer-events:none;animation:quizFesta 1.1s ease-out}",
@@ -3476,8 +3560,9 @@
     riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa" + niente(imp); },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>: ⭐ facile, ⭐⭐ media, ⭐⭐⭐ difficile.",
-      "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende fino a 0.",
-      "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti.",
+      "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende" + (META ? " fino alla metà (200, 250, 300)." : " fino a 0."),
+      META ? "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! E <b>se non rispondi perdi la metà</b>: tanto vale provarci." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : "")
+        : "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : ""),
       "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
       "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria.",
       "A metà partita arriva una <b>sfida a sorpresa</b> (nella Lunga due): una delle due, a caso. Giusta <b>+100</b>, sbagliata <b>−100</b>, chi è veloce ne fa di più; le parole e le coppie sono le stesse per tutti, ma ognuno le vede in un ordine diverso.",

@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 600,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: se non rispondi perdi la metà, e il più veloce prende +100",
+    descrizione: [
+      "⏳ Il valore della domanda resta fermo all'inizio, poi scende fino alla METÀ, non più a zero: la facile da 400 a 200, la media da 500 a 250, la difficile da 600 a 300.",
+      "🤐 Se non rispondi perdi la metà (200, 250 o 300): stare zitti per non rischiare non conviene più. Giusta prendi il valore di quel momento, sbagliata lo perdi, come prima.",
+      "⚡ Premio al più veloce: a ogni domanda, chi risponde giusto per primo prende +100 in più (a pari tempo tutti e due). Lo vedi col ⚡ accanto ai suoi punti.",
+      "👀 Niente più spoiler alla fine della domanda: prima escono insieme i gettoni di tutti sotto le risposte, senza segni, poi si accende tutto in un colpo, giusta in verde e sbagliate in rosso, coi punti. Ed è anche un po' più svelto.",
+      "📵 Se la linea cade a domanda già uscita, la metà la perdi lo stesso; se eri già fuori prima che uscisse, no. I Bot della prova rispondono sempre."
+    ]
+  },
+  {
     v: 598,
     data: "13 dicembre 2026",
     titolo: "🏅 Mini Asta: chi ha il record si vede in saletta",
