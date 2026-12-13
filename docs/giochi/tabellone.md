@@ -32,3 +32,12 @@ Dal Cervello, dopo il brainstorming col proprietario: il tabellone di carta da 6
 - **Le liste del proprietario**: Democrazia (12 temi, DEMOCRAZIA_.pdf) e scioglilingua (11, SCIOGLILINGUA.pdf), così come sono (solo il refuso «trenitni» → «trentini»); le nostre aggiunte stanno a parte (`democraziaAggiunte` 6, `scioglilinguaAggiunte` 5). Serenata e Memery restano nostre.
 - **L'ordine delle sfide NON si cambia** (vorrebbe dire rifare l'immagine); la tabella casella → sfida è una sola, `caselle` in `data/tabellone-amici.js`.
 - Prova nuova `tb4` (68 indietro del doppio, brindisi, terza persona, zolla già pagata, ruota 1-3, immagine vera).
+
+## Giro 3 (13 dic 2026, dopo la prova del proprietario dal PC: «gli piace»)
+- **La sfida dopo gli spostamenti** (cambia la risposta 10 di prima): dopo Somma stonks, Sottrazione not stonks, la 68/70 e lo scambio di «Voglio essere titolare» si fa la sfida della casella dove si arriva (sulla carta «↪ arrivato con…»; dopo lo scambio c'è il tasto «▶ La sfida della casella N»). Eccezione: chi esce dalla zolla col 6 e finisce sulla 68 resta lì tranquillo. Al massimo `CATENA_MAX` = 6 spostamenti di fila, poi «✋ Basta spostamenti». Interruttore `SFIDA_DOPO_SPOSTAMENTI`.
+- **Le penitenze che durano** (T-Rex, terza persona, lingua, fantasma, compagno di bevute): niente «Chi beve?», si legge e avanti; il segno sotto il nome si clicca. 🦖 🪞 🌍: 2 shottini e un turno in più. 👻: «Qualcuno gli ha parlato» (beve chi ha parlato) o «Ha fatto parlare qualcuno» (beve l'altro, lui torna visibile).
+- **Le faccine si scelgono dall'elenco**: il Tabellone usa «Prepariamo la partita» (riga `"tabellone"` nella lista `GIOCHI` di js/cuore/prepara.js), stessa pedina del foglio.
+- **«Who's your president?»**: tutte le domande del Quiz. Facile = nessuna risposta sullo schermo (si risponde a voce, «Mostra la risposta»; si saltano le domande «quale di questi…», `SENZA_SCELTE_NO`), sbagliata 3; media = la giusta + 2 sbagliate, sbagliata 2; difficile = 4 risposte, sbagliata 1. Un argomento scelto resta spento per tutta la partita; finiti tutti, si ricomincia. Le domande non si ripetono nella stessa partita.
+- **Rima Sosa**: la riga «Se volete, fate partire la base dall'app delle rime sul telefono».
+- «Riprendi la partita»: la partita salvata resta finché non si risponde; se la pagina si era ricaricata mentre la pedina camminava, si apre la casella dove era arrivata.
+- Prove nuove: `tb6` (le correzioni), `tb7` (partita intera in 9 fino alla 71, a ×3), `tb8` (ricarico a metà e riprendo).

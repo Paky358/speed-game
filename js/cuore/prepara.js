@@ -29,7 +29,9 @@
     // gruppo 2 (6 dic 2026): ritoccati nel gioco (aiuti.prepara, data-pp)
     "asta", "astafanta", "blackjack", "poker", "calciobiliardo", "impostore", "memata", "ruota", "muro", "pendolo", "scopa",
     // gruppo 3 (6 dic 2026): rifatti a mano (categorie fitte, gruppi che si aprono, le parole vostre)
-    "timeline", "sipero", "nomicose", "ordine", "scarabocchio", "lunghezza"
+    "timeline", "sipero", "nomicose", "ordine", "scarabocchio", "lunghezza",
+    // 13 dic 2026: 🎲 Il Tabellone (nascosto), per scegliere la faccina di ognuno dall'elenco
+    "tabellone"
   ];
   // 👁️ cosa resta in vista (il resto va in «⚙️ Altre regole»): le parole dei titolini delle scelte che cambiano di più la partita
   // (il modo, le categorie o il tema, la durata o il numero di carte e di round). Un gioco senza riga qui: tutto in vista.

@@ -119,25 +119,37 @@
   } });
 
   // ===== le prove del Tabellone (13 dic 2026) =====
+  // X.gente(P, nomi): in «Prepariamo la partita» mette in fila chi gioca (il primo, il profilo, lo rinomina), poi «Comincia»
+  X.gente = async function (P, nomi) {
+    function q(s) { return P.document.querySelector(s); }
+    if (!await W.aspetta(function () { return q(".pp-g"); }, 6000)) no("non c'è «Chi gioca» («" + T(P).slice(0, 140) + "»)");
+    while (P.document.querySelectorAll(".pp-g").length > 1) { P.document.querySelectorAll(".pp-g")[1].click(); await W.dorme(120); if (!W.clicca(P, /^Togli$/, ".pp-foglio button")) break; await W.dorme(120); }
+    for (var k = 0; k < nomi.length; k++) {
+      if (k === 0) P.document.querySelectorAll(".pp-g")[0].click(); else q(".pp-piu").click();
+      var campo = await W.aspetta(function () { return q(".pp-foglio input[type=text]"); }, 3000); if (!campo) no("il foglio del nome non si apre");
+      campo.value = nomi[k]; campo.dispatchEvent(new P.Event("input", { bubbles: true }));
+      var em = P.document.querySelectorAll(".pp-emo-b"); if (em.length) em[k % em.length].click();
+      W.clicca(P, /^(Aggiungi|Fatto)$/, ".pp-foglio button"); await W.dorme(120);
+    }
+    for (var j = 0; j < 8 && !scena(P); j++) {
+      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button, .schermata button.btn-primario"), function (x) { return /Comincia|Avanti|Gioca|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
+      if (b) b.click(); await W.dorme(300);
+    }
+  };
   // X.apri(n): Paky apre il gioco sul «computer» (la finestra finta grande 1920x1080) con n giocatori; torna la finestra
-  X.apri = async function (n, grande) {
+  X.apri = async function (n, grande, riprendi) {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
     if (grande !== false) { var fr = document.getElementById("tel-Paky"); fr.style.width = "1920px"; fr.style.height = "1080px"; fr.style.transform = "scale(.5)"; await W.dorme(300); }
     var tess = await W.aspetta(function () { return tessera(P); }, 8000); if (!tess) no("manca la tessera"); tess.click();
-    if (!await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 6000)) no("non si scrivono i nomi");
-    var nomi = ["Paky"].concat(NOMI).slice(0, n);
-    while (P.document.querySelectorAll(".sala-riga input").length < n) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
-    [].forEach.call(P.document.querySelectorAll(".sala-riga input"), function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
-    for (var k = 0; k < 8 && !scena(P); k++) {
-      await W.dorme(300);
-      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Inizia|Via|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
-      if (b) b.click();
-    }
-    if (!await W.aspetta(function () { return scena(P) && P.__tabellone; }, 6000)) no("la partita non parte");
-    // (una partita salvata di prima: si riparte da capo)
-    var no2 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Resta|No/.test(x.textContent); }); if (no2) no2.click();
+    await X.gente(P, ["Paky"].concat(NOMI).slice(0, n));
+    if (!await W.aspetta(function () { return scena(P) && P.__tabellone; }, 6000)) no("la partita non parte («" + T(P).slice(0, 140) + "»)");
+    // (una partita salvata di prima: si riparte da capo, se non si chiede di riprenderla)
+    await W.dorme(200);
+    var no2 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return (riprendi ? /Riprendi/ : /Resta|No|Annulla/).test(x.textContent); }); if (no2) { await W.aspetta(function () { return !no2.disabled; }, 2000); no2.click(); }
+    await W.dorme(200);
     return P;
   };
+  X.cartaTx = async function (P) { var c = await W.aspetta(function () { return X.carta(P); }, 4000); return c ? c.textContent : ""; };
   X.S = function (P) { return P.__tabellone.stato(); };
   X.carta = function (P) { var c = P.document.querySelector(".tabellone-carta.su"); return c && getComputedStyle(c).opacity > .5 ? c : null; };
   X.tasto = function (P, re) { return [].find.call(P.document.querySelectorAll(".tabellone-carta button, .tabellone-velo button"), function (b) { return re.test(b.textContent) && !b.disabled; }); };
@@ -152,11 +164,14 @@
       if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.carta(P); }, 20000)) no("turno " + (i + 1) + ": la casella non si apre (fase " + X.S(P).fase + ")");
       S = X.S(P); visti[S.cas.k] = 1;
       if (S.cas.k !== "zolla" && S.players[chi].pos - prima !== S.dado.v && S.players[chi].pos !== 69) no("la pedina non ha fatto " + S.dado.v + " passi");
-      var tes = P.document.querySelectorAll(".tabellone-tes"); if (tes.length !== 4) no("in «Chi beve?» non ci sono tutti e 4");
-      var tot0 = S.players.reduce(function (a, p) { return a + p.shot; }, 0);
-      tes[(i + 1) % 4].click(); await W.dorme(150);
-      var tot1 = X.S(P).players.reduce(function (a, p) { return a + p.shot; }, 0);
-      if (tot1 < tot0 + 1) no("il tocco su un nome non segna lo shottino");
+      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || {}).tipo, dura = /penitenza|compagno/.test(tipoC);
+      if (dura ? tes.length : tes.length !== 4) no(dura ? "sulle penitenze che durano non deve esserci «Chi beve?»" : "in «Chi beve?» non ci sono tutti e 4");
+      if (!dura) {
+        var tot0 = S.players.reduce(function (a, p) { return a + p.shot; }, 0);
+        tes[(i + 1) % 4].click(); await W.dorme(150);
+        var tot1 = X.S(P).players.reduce(function (a, p) { return a + p.shot; }, 0);
+        if (tot1 < tot0 + 1) no("il tocco su un nome non segna lo shottino");
+      }
       var av = P.document.querySelector(".tabellone-avanti"); av.click(); await W.dorme(250);
       if (X.S(P).fase === "fine") break;
       if (X.S(P).turno !== (chi + 1) % 4) no("il turno non passa");
@@ -175,7 +190,8 @@
     A.vai(2); await W.dorme(200);
     var b = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Giulia/.test(x.textContent); }); }, 3000);
     if (!b) no("il compagno non si sceglie"); b.click(); await W.dorme(150);
-    P.document.querySelectorAll(".tabellone-tes")[0].click(); await W.dorme(150);
+    if (P.document.querySelector(".tabellone-tes")) no("sul compagno di bevute non deve esserci «Chi beve?»");
+    A.fai({ t: "beve", id: "g0", n: 1 }); await W.dorme(150);
     S = X.S(P); if (S.players[0].shot !== 1 || S.players[1].shot !== 1) no("il compagno non beve insieme (" + S.players.map(function (p) { return p.shot; }) + ")");
     P.document.querySelector(".tabellone-annulla").click(); await W.dorme(150);
     S = X.S(P); if (S.players[0].shot !== 0 || S.players[1].shot !== 0) no("«Annulla l'ultimo» non toglie anche al compagno");
@@ -211,7 +227,7 @@
     async function apri(n) { A.vai(n); await W.dorme(200); if (!X.carta(P)) no("la casella " + n + " non si apre"); }
     async function avanti() { P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250); }
     async function clic(re, cosa) { var b = await W.aspetta(function () { return X.tasto(P, re); }, 6000); if (!b) no((cosa || "") + ": manca il tasto " + re + " («" + (X.carta(P) || P.document.body).textContent.slice(0, 160) + "»)"); b.click(); await W.dorme(200); }
-    await apri(3); await clic(/A caso/, "quiz"); await clic(/Media/, "quiz"); await clic(/Svela la risposta/, "quiz"); await clic(/Sbagliata: beve 2/, "quiz");
+    await apri(3); await clic(/A caso/, "quiz"); await clic(/Media/, "quiz"); if (P.document.querySelectorAll(".tabellone-carta .tabellone-o").length !== 3) no("quiz: la media non ha 3 risposte"); await clic(/Mostra la risposta/, "quiz"); await clic(/Sbagliata: beve 2/, "quiz");
     if (X.S(P).players[0].shot !== 2) no("quiz: sbagliata la media non dà 2"); await avanti();
     await apri(41); await clic(/Via: 15/, "memery"); if (P.document.querySelectorAll(".tabellone-cm").length !== 8) no("memery: non ci sono 8 carte"); await avanti();
     await apri(52); await clic(/Pesca la parola/, "paianty"); if (!P.document.querySelector(".tabellone-segreto")) no("paianty: manca «tieni premuto»"); await avanti();
@@ -220,12 +236,19 @@
     await clic(/Svela i voti/, "voto"); var bv = [].find.call(P.document.querySelectorAll(".tabellone-p"), function (x) { return /Beve Giulia/.test(x.textContent); }); if (!bv) no("voto: il più votato non è nel tasto pronto"); await avanti();
     await apri(27); await clic(/A caso/, "democrazia");
     for (var d = 0; d < 3; d++) { await clic(/^Sono /, "democrazia"); var op = [].filter.call(P.document.querySelectorAll(".tabellone-carta .tabellone-riga-t .tabellone-tasto"), function (x) { return !/Svela/.test(x.textContent); }); op[d === 0 ? 1 : 0].click(); await W.dorme(150); }
-    await clic(/Svela i voti/, "democrazia"); if (!/Minoranza/.test(X.carta(P).textContent)) no("democrazia: manca la minoranza"); await avanti();
+    await clic(/Svela i voti/, "democrazia"); if (!/Minoranza/.test((await X.cartaTx(P)))) no("democrazia: manca la minoranza"); await avanti();
     await apri(5); await clic(/ruota degli shottini/, "ruota"); await clic(/ruota dei nomi/, "ruota"); await clic(/^🍻 Segna/, "ruota"); await avanti();
     await apri(6); var p0 = X.S(P).players[X.S(P).turno].pos; await clic(/Tira di nuovo/, "stonks");
-    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.d.v; }, 8000)) no("stonks: la pedina non arriva");
-    var S = X.S(P); if (S.players[S.turno].pos !== p0 + S.cas.d.v) no("stonks: non è andato avanti di " + S.cas.d.v); await avanti();
-    await apri(48); await clic(/Scambia il posto/, "titolare"); await avanti();
+    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.n !== 6; }, 8000)) no("stonks: la pedina non arriva");
+    var S = X.S(P), vS = S.dado.v; if (S.players[S.turno].pos !== p0 + vS) no("stonks: non è andato avanti di " + vS);
+    if (S.cas.n !== p0 + vS || S.cas.d.arrivo !== "somma") no("stonks: non si apre la sfida della casella dove arriva (" + S.cas.n + ")");
+    if (!/arrivato con «Somma stonks»/.test((await X.cartaTx(P)))) no("stonks: manca «arrivato con…»"); await avanti();
+    await apri(48); await clic(/Scambia il posto/, "titolare");
+    var avT = P.document.querySelector(".tabellone-avanti"); if (!/La sfida della casella/.test(avT.textContent)) no("titolare: dopo lo scambio manca «La sfida della casella…»");
+    var dove = X.S(P).players[X.S(P).turno].pos; avT.click(); await W.dorme(250);
+    if (X.S(P).cas.n !== dove || X.S(P).cas.d.arrivo !== "titolare") no("titolare: non si apre la sfida dove è arrivato");
+    while (X.S(P).fase === "casella" && X.S(P).cas.d.poi) { P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250); }
+    await avanti();
     S = X.S(P); var chiZ = S.turno; await apri(62); await avanti();
     while (X.S(P).turno !== chiZ) { await apri(1); await avanti(); }
     var sh = X.S(P).players[chiZ].shot; P.document.querySelector(".tabellone-tira").click();
@@ -249,9 +272,10 @@
     // Paky sulla 68: tira e torna indietro del doppio, nessuna sfida all'arrivo
     A.vai(68); await W.dorme(200);
     var t = X.tasto(P, /Tira di nuovo/); if (!t) no("sulla 68 manca «Tira di nuovo»"); t.click();
-    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.d.v; }, 9000)) no("68: la pedina non torna");
-    S = X.S(P); if (S.players[0].pos !== 68 - 2 * S.cas.d.v) no("68: uscito " + S.cas.d.v + " ma Paky è sulla " + S.players[0].pos);
-    if (S.cas.n !== 68) no("68: si è aperta un'altra casella");
+    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.n !== 68; }, 9000)) no("68: dove arriva non si apre la sfida");
+    S = X.S(P); if (S.players[0].pos !== 68 - 2 * S.dado.v) no("68: uscito " + S.dado.v + " ma Paky è sulla " + S.players[0].pos);
+    if (S.cas.n !== S.players[0].pos || S.cas.d.arrivo !== "indietro") no("68: non si apre la sfida della casella dove arriva");
+    while (X.S(P).fase === "casella" && X.S(P).cas.d.poi) { P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250); }
     await avanti();
     // Giulia sulla 9 (terza persona): sparisce quando tocca di nuovo a lei, un errore la allunga di un giro
     A.vai(9); await W.dorme(200); await avanti();
@@ -263,11 +287,11 @@
     var s0 = X.S(P).players.map(function (p) { return p.shot; });
     A.vai(21); await W.dorme(200);
     S = X.S(P); if (S.players[1].shot !== s0[1] + 1 || S.players[0].shot !== s0[0] + 1) no("il brindisi non dà uno shottino a testa (" + s0 + " → " + S.players.map(function (p) { return p.shot; }) + ")");
-    if (!/Brindisi/.test(X.carta(P).textContent)) no("manca la scritta del brindisi");
+    if (!/Brindisi/.test((await X.cartaTx(P)))) no("manca la scritta del brindisi");
     await avanti();
     // la zolla già pagata
     S = X.S(P); S.players[S.turno].zollaFatta = true; A.vai(62); await W.dorme(200);
-    if (!/già pagata/.test(X.carta(P).textContent)) no("manca «La zolla l'hai già pagata»");
+    if (!/già pagata/.test((await X.cartaTx(P)))) no("manca «La zolla l'hai già pagata»");
     if (X.S(P).players[X.S(P).turno].pen.some(function (x) { return x.k === "zolla"; })) no("la zolla si rimette a chi l'ha già pagata");
     await avanti();
     // la ruota degli shottini: 3 spicchi
@@ -281,18 +305,10 @@
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
     var tess = await W.aspetta(function () { return tessera(P); }, 8000);
     if (!tess) no("IL PAPPONE non trova la tessera di «" + NOME + "»"); tess.click();
-    // (con un modo solo il core salta «Come giocate?» e va dritto ai nomi)
-    var bm = await W.aspetta(function () { return P.document.querySelector(".sala-riga input") || [].find.call(P.document.querySelectorAll("button"), function (b) { return /Su questo telefono/.test(b.textContent) && b.offsetParent; }); }, 6000);
-    if (!bm) no("non c'è «Su questo telefono» («" + T(P).slice(0, 140) + "»)"); if (bm.tagName === "BUTTON") bm.click();
     var n = Math.min(MAX, Math.max(MIN, 3)), nomi = ["Paky"].concat(NOMI).slice(0, n);
-    if (!await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 5000)) no("non si scrivono i nomi di chi gioca");
-    while (P.document.querySelectorAll(".sala-riga input").length < n) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
-    [].forEach.call(P.document.querySelectorAll(".sala-riga input"), function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
-    for (var k = 0; k < 8 && !scena(P); k++) {
-      await W.dorme(300);
-      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Inizia|Via|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
-      if (b) b.click();
-    }
+    await X.gente(P, nomi);
+    await W.dorme(400);
+    var no3 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Resta|No|Annulla/.test(x.textContent); }); if (no3) no3.click();
     if (!await W.aspetta(function () { return scena(P); }, 5000)) no("la partita sullo stesso telefono non parte («" + T(P).slice(0, 160) + "»)");
     var tx = T(P); nomi.slice(1).forEach(function (x) { if (tx.indexOf(x) < 0) no("sullo schermo del gioco manca " + x); });
     // la fine a mano: «🏁 Fine» → conferma → classifica di chi ha bevuto → «Chiudi la partita» → la classifica del core
@@ -321,5 +337,110 @@
     if (!await W.aspetta(function () { return tessera(P); }, 8000)) no("IL PAPPONE non trova la tessera");
     errori();
     return "Ugo e Nino (senza profilo): nessuna tessera né scritta «Il Tabellone»; IL PAPPONE la vede";
+  } });
+
+  // tb6 (13 dic 2026, giro 3): le correzioni del proprietario dopo la prova dal PC
+  COPIONE.aggiungi("tb6", { nome: NOME + ": segni da cliccare, catena di spostamenti, zolla→68, president, rima", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone, S;
+    function avanti() { P.document.querySelector(".tabellone-avanti").click(); return W.dorme(200); }
+    function segnoDi(i, ico) { return [].find.call(P.document.querySelectorAll(".tabellone-riga")[i].querySelectorAll(".tabellone-segno"), function (x) { return x.textContent.indexOf(ico) >= 0; }); }
+    // Paky: T-Rex senza «Chi beve?»; il 🦖 cliccato = 2 shottini e un turno in più
+    A.vai(13); await W.dorme(200);
+    if (P.document.querySelector(".tabellone-tes")) no("sul T-Rex c'è ancora «Chi beve?»");
+    S = X.S(P); var fino = S.players[0].pen[0].fino, sh = S.players[0].shot;
+    var sg = segnoDi(0, "🦖"); if (!sg) no("il 🦖 sotto il nome non si clicca"); sg.click(); await W.dorme(200);
+    S = X.S(P); if (S.players[0].shot !== sh + 2 || S.players[0].pen[0].fino !== fino + 1) no("il 🦖 cliccato non dà 2 shottini e un turno in più");
+    await avanti();
+    // Giulia: fantasma; Luca le parla (beve 1); poi lei fa parlare Paky (beve Paky, lei torna visibile)
+    A.vai(10); await W.dorme(200);
+    var fg = segnoDi(1, "👻"); if (!fg) no("manca il 👻 sotto Giulia"); fg.click(); await W.dorme(150);
+    W.clicca(P, /Qualcuno gli ha parlato/, ".tabellone-menu button"); await W.dorme(150);
+    var sl = X.S(P).players[2].shot; W.clicca(P, /Luca/, ".tabellone-menu button"); await W.dorme(150);
+    if (X.S(P).players[2].shot !== sl + 1) no("fantasma: chi gli ha parlato non beve");
+    segnoDi(1, "👻").click(); await W.dorme(150); W.clicca(P, /Ha fatto parlare/, ".tabellone-menu button"); await W.dorme(150);
+    var sp = X.S(P).players[0].shot; W.clicca(P, /Paky/, ".tabellone-menu button"); await W.dorme(150);
+    S = X.S(P); if (S.players[0].shot !== sp + 1 || S.players[1].pen.some(function (x) { return x.k === "fantasma"; })) no("fantasma: «ha fatto parlare» non fa bere l'altro o non lo rende visibile");
+    await avanti();
+    // Luca: la catena si ferma dopo 6 spostamenti
+    S = X.S(P); S.catena = 6; A.vai(6); await W.dorme(200);
+    X.tasto(P, /Tira di nuovo/).click();
+    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.n !== 6; }, 9000)) no("catena: la pedina non arriva");
+    if (!/Basta spostamenti/.test((await X.cartaTx(P)))) no("catena: dopo 6 spostamenti doveva fermarsi");
+    await avanti();
+    // Paky nella zolla (62): esce col 6, finisce sulla 68 e resta tranquillo
+    S = X.S(P); S.players[0].pos = 62; S.players[0].pen = [{ k: "zolla", fino: null }];
+    var r0 = P.Math.random; P.Math.random = function () { return 0.99; };
+    P.document.querySelector(".tabellone-tira").click();
+    var ok68 = await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.n === 68; }, 9000);
+    P.Math.random = r0;
+    if (!ok68) no("zolla: col 6 non arriva sulla 68");
+    if (X.S(P).cas.k !== "vuota" || !/resti tranquillo/.test((await X.cartaTx(P)))) no("zolla→68: doveva restare tranquillo");
+    await avanti();
+    // Giulia: president, facile = nessuna risposta; l'argomento usato resta spento
+    A.vai(3); await W.dorme(200);
+    var b0 = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-arg .tabellone-nb"), function (x) { return /Calcio/.test(x.textContent); }); }, 6000);
+    if (!b0) no("president: manca l'argomento Calcio"); b0.click(); await W.dorme(200);
+    X.tasto(P, /Facile/).click(); await W.dorme(200);
+    if (P.document.querySelectorAll(".tabellone-carta .tabellone-o").length) no("president: la facile mostra delle risposte");
+    if (/\b(di|tra|fra) (questi|queste)\b/i.test(X.S(P).cas.d.q.q)) no("president: domanda «quale di questi» nella facile");
+    X.tasto(P, /Mostra la risposta/).click(); await W.dorme(150);
+    X.tasto(P, /Sbagliata: beve 3/).click(); await W.dorme(150);
+    await avanti();
+    A.vai(26); await W.dorme(300);   // Luca: Calcio spento
+    var cal = [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-arg .tabellone-nb"), function (x) { return /Calcio/.test(x.textContent); });
+    if (!cal || !cal.disabled) no("president: Calcio doveva restare spento");
+    await clicA(/A caso/); await clicA(/Difficile/);
+    if (P.document.querySelectorAll(".tabellone-carta .tabellone-o").length !== 4) no("president: la difficile non ha 4 risposte");
+    if (X.S(P).cas.d.arg === "calcio") no("president: «a caso» ha ripreso Calcio");
+    await avanti();
+    A.vai(7); await W.dorme(200);
+    if (!/app delle rime/.test((await X.cartaTx(P)))) no("Rima Sosa: manca la riga della base");
+    errori();
+    return "🦖 +2 e un turno in più · 👻 chi parla beve / torna visibile · catena ferma a 6 · zolla col 6 sulla 68 tranquillo · president facile senza risposte, difficile 4, Calcio spento · rima con la base";
+    async function clicA(re) { var b = await W.aspetta(function () { return X.tasto(P, re); }, 4000); if (!b) no("manca " + re); b.click(); await W.dorme(200); }
+  } });
+
+  // tb7: una partita intera in 9, col dado vero, fino alla 71 e alla classifica (le sfide: si passa avanti)
+  COPIONE.aggiungi("tb7", { nome: NOME + ": partita intera in 9 fino alla 71", fai: async function () {
+    var P = await X.apri(9), turni = 0, caselle = {};
+    while (X.S(P).fase !== "fine" && turni < 700) {
+      var S = X.S(P);
+      if (S.fase === "tira") { var t = P.document.querySelector(".tabellone-tira"); if (!t || t.disabled) no("il dado non si tira"); t.click(); turni++; }
+      else if (S.fase === "casella" && X.carta(P)) {
+        caselle[S.cas.k] = 1;
+        var st = X.tasto(P, /Tira di nuovo/); if (st && !S.cas.d.v) st.click();
+        else P.document.querySelector(".tabellone-avanti").click();
+      }
+      await W.dorme(120);
+    }
+    if (X.S(P).fase !== "fine") no("dopo " + turni + " tiri nessuno è arrivato alla 71");
+    var vinc = X.S(P).players.filter(function (p) { return p.id === X.S(P).arrivato; })[0];
+    if (!vinc || vinc.pos < 71) no("chi vince non è sulla 71");
+    if (!await W.aspetta(function () { return /bevuto di più/.test(T(P)); }, 4000)) no("alla fine non c'è la classifica");
+    errori();
+    return turni + " tiri · vince " + vinc.nome + " · " + Object.keys(caselle).length + " sfide diverse";
+  } });
+
+  // tb8: «riprendi la partita» dopo aver ricaricato la pagina a metà (anche con la pedina che cammina)
+  COPIONE.aggiungi("tb8", { nome: NOME + ": ricarico la pagina a metà e riprendo la partita", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone;
+    for (var i = 0; i < 4; i++) { A.vai(20 + i * 2); await W.dorme(150); A.fai({ t: "beve", id: X.S(P).players[i % 3].id, n: 1 }); P.document.querySelector(".tabellone-avanti").click(); await W.dorme(150); }
+    P.document.querySelector(".tabellone-tira").click(); await W.dorme(250);   // ricarico mentre la pedina cammina
+    var prima = JSON.parse(P.localStorage.getItem("sg-tabellone-partita"));
+    P = await W.ricarica("Paky");
+    var tess = await W.aspetta(function () { return tessera(P); }, 8000); if (!tess) no("dopo la ricarica manca la tessera"); tess.click();
+    await X.gente(P, ["Paky", "Giulia", "Luca"]);
+    var nConf = 0; var rp = await W.aspetta(function () { nConf = P.document.querySelectorAll(".conferma-sfondo").length; return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
+    if (!rp) no("non chiede «Riprendere la partita di prima?»"); rp.click(); await W.dorme(400);
+    var ls = JSON.parse(P.localStorage.getItem("sg-tabellone-partita")); if (ls.players[0].pos !== prima.players[0].pos) no("dopo «Riprendi» il salvataggio è quello nuovo (conferma ancora aperta: " + !!P.document.querySelector(".conferma-sfondo") + ", nomi " + ls.players.map(function (p) { return p.nome; }) + " / " + prima.players.map(function (p) { return p.nome; }) + ")");
+    var S = X.S(P);
+    S.players.forEach(function (p, k) { var q = prima.players[k]; if (p.pos !== q.pos || p.shot !== q.shot) no(p.nome + ": dopo la ripresa casella " + p.pos + "/" + q.pos + ", shottini " + p.shot + "/" + q.shot); });
+    if (S.turno !== prima.turno) no("dopo la ripresa tocca a un altro");
+    if (S.fase !== "casella" || !X.carta(P)) no("la pedina era in cammino: dopo la ripresa doveva aprirsi la casella (fase " + S.fase + ")");
+    if (P.document.querySelectorAll(".tabellone-scena").length > 1) no("dopo la ripresa la schermata è doppia");
+    P.document.querySelector(".tabellone-avanti").click(); await W.dorme(200);
+    if (X.S(P).fase !== "tira") no("dopo la ripresa non si va avanti");
+    errori();
+    return "4 turni, ricarica mentre la pedina cammina, «Riprendi»: caselle, shottini e turno uguali, la casella si apre";
   } });
 })();
