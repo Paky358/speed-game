@@ -206,7 +206,7 @@
   } });
 
   // tb3: le caselle speciali una per una (quiz, memery, paianty, voto, democrazia, ruota, stonks, titolare, zolla), poi l'arrivo
-  COPIONE.aggiungi("tb3", { nome: NOME + ": caselle speciali e arrivo alla 69", fai: async function () {
+  COPIONE.aggiungi("tb3", { nome: NOME + ": caselle speciali e arrivo alla 71", fai: async function () {
     var P = await X.apri(3), A = P.__tabellone;
     async function apri(n) { A.vai(n); await W.dorme(200); if (!X.carta(P)) no("la casella " + n + " non si apre"); }
     async function avanti() { P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250); }
@@ -227,16 +227,54 @@
     var S = X.S(P); if (S.players[S.turno].pos !== p0 + S.cas.d.v) no("stonks: non è andato avanti di " + S.cas.d.v); await avanti();
     await apri(48); await clic(/Scambia il posto/, "titolare"); await avanti();
     S = X.S(P); var chiZ = S.turno; await apri(62); await avanti();
-    while (X.S(P).turno !== chiZ) { await apri(68); await avanti(); }
+    while (X.S(P).turno !== chiZ) { await apri(1); await avanti(); }
     var sh = X.S(P).players[chiZ].shot; P.document.querySelector(".tabellone-tira").click();
     await W.dorme(300);
-    if (X.S(P).players[chiZ].shot !== sh + 1) no("zolla: il tiro non costa uno shottino");
+    if (X.S(P).players[chiZ].shot < sh + 1) no("zolla: il tiro non costa uno shottino");
     await W.aspetta(function () { return X.S(P).fase === "casella" && X.carta(P); }, 9000); await avanti();
-    await apri(69); if (!/Fine partita/.test(P.document.querySelector(".tabellone-avanti").textContent)) no("alla 69 il tasto non è «Fine partita»");
+    await apri(71); if (!/Fine partita/.test(P.document.querySelector(".tabellone-avanti").textContent)) no("alla 71 il tasto non è «Fine partita»");
     await avanti();
-    if (!await W.aspetta(function () { return /bevuto di più/.test(T(P)); }, 3000)) no("dopo la 69 non arriva la classifica");
+    if (!await W.aspetta(function () { return /bevuto di più/.test(T(P)); }, 3000)) no("dopo la 71 non arriva la classifica");
     errori();
     return "quiz, memery, paianty, voto, democrazia, ruota, stonks, titolare, zolla, arrivo: tutto ok";
+  } });
+
+  // tb4 (13 dic 2026, le risposte del proprietario): la 68 rimanda indietro del doppio senza sfida, il brindisi, la terza persona che
+  // sparisce quando tocca di nuovo a lui, la zolla già pagata, la ruota degli shottini da 1 a 3, l'immagine vera del tabellone
+  COPIONE.aggiungi("tb4", { nome: NOME + ": 68 indietro del doppio, brindisi, terza persona, zolla già pagata, ruota 1-3", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone, S;
+    function avanti() { P.document.querySelector(".tabellone-avanti").click(); return W.dorme(200); }
+    var img = await W.aspetta(function () { var i = P.document.querySelector(".tabellone-img"); return i && i.complete && i.naturalWidth > 1000 ? i : null; }, 8000);
+    if (!img) no("l'immagine del tabellone non si vede");
+    // Paky sulla 68: tira e torna indietro del doppio, nessuna sfida all'arrivo
+    A.vai(68); await W.dorme(200);
+    var t = X.tasto(P, /Tira di nuovo/); if (!t) no("sulla 68 manca «Tira di nuovo»"); t.click();
+    if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.d.v; }, 9000)) no("68: la pedina non torna");
+    S = X.S(P); if (S.players[0].pos !== 68 - 2 * S.cas.d.v) no("68: uscito " + S.cas.d.v + " ma Paky è sulla " + S.players[0].pos);
+    if (S.cas.n !== 68) no("68: si è aperta un'altra casella");
+    await avanti();
+    // Giulia sulla 9 (terza persona): sparisce quando tocca di nuovo a lei, un errore la allunga di un giro
+    A.vai(9); await W.dorme(200); await avanti();
+    A.vai(20); await W.dorme(200); await avanti();   // Luca
+    A.vai(21); await W.dorme(200); await avanti();   // Paky
+    if (X.S(P).turno !== 1) no("non tocca a Giulia");
+    if (X.S(P).players[1].pen.some(function (x) { return x.k === "terza"; })) no("la terza persona non sparisce quando tocca di nuovo a Giulia");
+    // brindisi: Giulia arriva sulla 21 dove c'è Paky
+    var s0 = X.S(P).players.map(function (p) { return p.shot; });
+    A.vai(21); await W.dorme(200);
+    S = X.S(P); if (S.players[1].shot !== s0[1] + 1 || S.players[0].shot !== s0[0] + 1) no("il brindisi non dà uno shottino a testa (" + s0 + " → " + S.players.map(function (p) { return p.shot; }) + ")");
+    if (!/Brindisi/.test(X.carta(P).textContent)) no("manca la scritta del brindisi");
+    await avanti();
+    // la zolla già pagata
+    S = X.S(P); S.players[S.turno].zollaFatta = true; A.vai(62); await W.dorme(200);
+    if (!/già pagata/.test(X.carta(P).textContent)) no("manca «La zolla l'hai già pagata»");
+    if (X.S(P).players[X.S(P).turno].pen.some(function (x) { return x.k === "zolla"; })) no("la zolla si rimette a chi l'ha già pagata");
+    await avanti();
+    // la ruota degli shottini: 3 spicchi
+    A.fai({ t: "ruota", tipo: "shot" }); await W.dorme(300);
+    if (P.document.querySelectorAll(".tabellone-velo .tabellone-ruota-v").length !== 3) no("la ruota degli shottini non ha 3 spicchi");
+    errori();
+    return "68 indietro del doppio · terza persona fino al turno dopo · brindisi · zolla già pagata · ruota 1-3 · immagine vera";
   } });
 
   if (LOCALE) COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": sullo stesso telefono, dalla tessera alla classifica", fai: async function () {

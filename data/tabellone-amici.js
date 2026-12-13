@@ -1,10 +1,10 @@
 // 🎲 IL TABELLONE — il mazzo degli amici (13 dic 2026). I testi sono quelli dei fogli del proprietario (REGOLE_TABELLONE.docx e
 // REGOLE_BOSS.pdf, copie in D:/SG-tabellone-prove/regole/), così come sono. Una sola frase cambiata: nella 3/26 l'inizio è neutro.
 // Un secondo mazzo («pubblico») si aggiunge accanto a questo, con la stessa forma: il gioco non cambia.
-//   caselle: numero → chiave della sfida (68 senza sfida nei fogli: casella vuota)
+//   caselle: numero → chiave della sfida: LA tabella casella → sfida (1-71, come sul disegno «drago»; 71 = l'arrivo «Sei un bollito»)
 //   sfide: titolo, icona, testo, tipo (come la fa il gioco) e i numeri che servono al tipo
 //   preset: i tasti pronti di «Chi beve?» (chi: "io" = chi fa la sfida, "tutti", "altri"; n = quanti shottini)
-//   liste: scioglilingua, temi di Democrazia, frasi della Serenata (PROVVISORIE: i fogli non le hanno, da cambiare col proprietario)
+//   liste: scioglilingua e Democrazia del proprietario (+ «…Aggiunte» nostre, a parte); Serenata e Memery scritte da noi
 window.SG_TABELLONE_MAZZI = window.SG_TABELLONE_MAZZI || {};
 window.SG_TABELLONE_MAZZI.amici = {
   nome: "Il mazzo degli amici",
@@ -40,7 +40,9 @@ window.SG_TABELLONE_MAZZI.amici = {
     48: "titolare",
     51: "leftright", 65: "leftright",
     60: "fantastici", 69: "fantastici",
-    62: "zolla"
+    62: "zolla",
+    68: "indietro", 70: "indietro",   // (sul tabellone: «Sottrazione not stonks ×2»)
+    71: "bollito"                     // l'arrivo
   },
   sfide: {
     casa: { titolo: "Casa", icona: "🏠", tipo: "casa", tutti: 1,
@@ -59,9 +61,9 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima." },
     promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
       testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
-    mimmedesimo: { titolo: "Mimmedesimo", icona: "🪞", tipo: "penitenza", pen: "terza", turni: 1, errore: 2,
+    mimmedesimo: { titolo: "Mimmedesimo", icona: "🪞", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
       testo: "Sappiamo che hai molta fiducia nelle tue capacità, ma per tutto il round sarai il tuo stesso ammiratore, parla in 3° persona, se sbagli bevi 2 shottini e la penitenza si allunga di un'altro round" },
-    flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma",
+    flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma", turni: 1, inizio: true,
       testo: "Sei Lautaro Martinez nelle big quindi letteralmente un fantasma, da questo momento, nessuno può parlarti o risponderti. Se qualcuno lo fa, beve. Se tu riesci a far parlare qualcuno, beve lui e tu torni visibile." },
     talpa: { titolo: "La Talpa", icona: "🐀", tipo: "testo", nota: "Tocca chi deve bere.",
       testo: "ZIKULII MA CHE FAI?? Tradisci un tuo compagno e lo obblighi a bere." },
@@ -92,7 +94,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Che per te sia Messi, Ronaldo o Berardi non importa, dai la lista degli scioglilingua alla persona alla tua destra o alla tua sinistra che ne sceglierà uno per te, da ripetere 3 volte velocemente, se sbagli bevi." },
     mezzostack: { titolo: "Mezzo stack", icona: "🂡", tipo: "mani", avversari: 3, cosa: "7 e mezzo",
       testo: "32.. per i veri esperti il \u201cmezzo stack\u201d Scegli 3 avversari con cui giocare a 7 e mezzo, bevi per ogni mano che perdi e bevono gli altri quando perdono loro." },
-    balzamo: { titolo: "Balzamo st'ora", icona: "🌍", tipo: "penitenza", pen: "lingua", turni: 1, errore: 2,
+    balzamo: { titolo: "Balzamo st'ora", icona: "🌍", tipo: "penitenza", pen: "lingua", turni: 1, inizio: true, errore: 2,
       testo: "Casella di Imma, se in futuro vuoi trovare lavoro scegli una lingua e per tutta la durata del round parla quella lingua, se parli italiano per sbaglio bevi 2 shottini." },
     retegui: { titolo: "Re te gui", icona: "⚽", tipo: "retegui", shot: 4,
       testo: "Chiudi gli occhi ed immagina, sei contro Antonio al fantacalcio ed hai subito poker da retegui, bevi 4 shottini." },
@@ -108,36 +110,48 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Si inizia a contare a giro: 1, 2, 3... ma ogni volta che si incontra il numero 4, un suo multiplo quindi (8, 12 e via discorrendo) o un numero che lo contiene (come 14, 24 eccetera..), bisogna battere le mani invece di dirlo. Chi sbaglia, beve." },
     zolla: { titolo: "Zolla di campo", icona: "🕳️", tipo: "zolla", esce: 5,
       testo: "Accidenti a te, hai scelto di prenotare il campo alla gioventù parthenope a scampia e caschi in una zolla. Non puoi passare finché non fai un numero tra 5 e 6 ogni volta che tiri il dado bevi, se vuoi che il signore delle casacche venga prima senza aspettare di nuovo il tuo turno puoi bere un altro shottino per tirare la seconda volta, ma se vuoi tirare per la terza volta ne bevi 2, per la quarta 3 e così via." },
+    // (68 e 70: la regola l'ha detta il proprietario al Cervello il 13 dic 2026; la frase è nostra)
+    indietro: { titolo: "Sottrazione not stonks ×2", icona: "📉", tipo: "muovi", verso: -2,
+      testo: "Come la Sottrazione not stonks, ma doppia: lancia di nuovo il dado e torni indietro del doppio del numero che fai." },
+    bollito: { titolo: "Sei un bollito", icona: "🍲", tipo: "arrivo",
+      testo: "Sei arrivato in fondo al tabellone: la partita è finita." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
   },
   liste: {
-    // (scioglilingua italiani di tradizione)
+    // IL GOAT: gli scioglilingua del proprietario (SCIOGLILINGUA.pdf, 13 dic 2026), così come sono (solo «trenitni» → «trentini»)
     scioglilingua: [
-      "Trentatré trentini entrarono a Trento tutti e trentatré trotterellando",
-      "Sopra la panca la capra campa, sotto la panca la capra crepa",
-      "Apelle figlio di Apollo fece una palla di pelle di pollo",
-      "Il papà pesa e pesta il pepe a Pisa, e Pisa pesa il pepe al papà",
-      "Sereno è, sereno sarà, se non sarà sereno si rasserenerà",
-      "Una rana nera e rara sulla rena errò una sera",
-      "Tre tigri contro tre tigri",
-      "Stanno stretti sotto i letti sette spettri a denti stretti",
-      "Chi ama chiama chi ama, chi ama chiama chi non ama",
-      "Sette scettici setacciano sette sacchi di sassi",
-      "Al pozzo dei pazzi c'era una pazza che lavava una pezza",
-      "Paolo, povero pittore, pitta per poco prezzo porte, portoni, pareti e pavimenti",
-      "Se l'arcivescovo di Costantinopoli si disarcivescoviscostantinopolizzasse, vi disarcivescoviscostantinopolizzereste voi?",
-      "Dietro il palazzo c'è un povero cane pazzo: date un pezzo di pane al povero cane pazzo",
-      "Il cuoco cuoce in cucina e dice che la cuoca giace e tace perché sua cugina ha la tosse",
-      "Fra quattro fratelli frati, quattro frati fratelli fanno fritelle"
+      "La Capra: Sopra la panca la capra campa, sotto la panca la capra crepa.",
+      "Le Tigri: Tre tigri contro tre tigri.",
+      "Le Acciughe: Sette acciughe secche.",
+      "La Rana: Una rara rana nera sulla rena errò.",
+      "Il Piatto: In un piatto poco cupo poco pepe cape.",
+      "Le Navi: Nove navi nuove navigavano.",
+      "Gli Spettri: Stanno stretti sotto i letti sette spettri a denti stretti.",
+      "I Kiwi: Li vuoi quei kiwi? E se non vuoi quei kiwi, che kiwi vuoi?",
+      "Trentatré trentini: Trentatré trentini entrarono a Trento tutti e trentatrè trotterellando.",
+      "Supercalifragilistichespiralidoso",
+      "BONUS: Non è la macchina che guidi che guida, lei non si fida di chi alla guida non guida, sgrida chi non guida"
     ],
-    // (temi da due: il gruppo più piccolo beve; il pareggio fa bere tutti)
+    // (le nostre aggiunte, nello stesso stile: il proprietario ha detto «puoi aggiungerne anche altri»)
+    scioglilinguaAggiunte: [
+      "Apelle: Apelle figlio di Apollo fece una palla di pelle di pollo.",
+      "Il Pepe: Il papà pesa e pesta il pepe a Pisa, e Pisa pesa il pepe al papà.",
+      "Il Cielo: Sereno è, sereno sarà, se non sarà sereno si rasserenerà.",
+      "L'Arcivescovo: Se l'arcivescovo di Costantinopoli si disarcivescoviscostantinopolizzasse, vi disarcivescoviscostantinopolizzereste voi?",
+      "Il Pittore: Paolo, povero pittore, pitta per poco prezzo porte, portoni, pareti e pavimenti."
+    ],
+    // DEMOCRAZIA: i temi del proprietario (DEMOCRAZIA_.pdf, 13 dic 2026): [tema, prima scelta, seconda scelta]. Il gruppo più piccolo beve; pareggio = tutti
     democrazia: [
-      ["Pizza con l'ananas", "Sì", "No"], ["Mare o montagna?", "Mare", "Montagna"], ["Messi o Ronaldo?", "Messi", "Ronaldo"],
-      ["Pandoro o panettone?", "Pandoro", "Panettone"], ["Cane o gatto?", "Cane", "Gatto"], ["Spritz o birra?", "Spritz", "Birra"],
-      ["Al primo appuntamento si paga alla romana?", "Sì", "No"], ["Caffè con lo zucchero?", "Sì", "No"],
-      ["Serie TV o film?", "Serie TV", "Film"], ["Natale o Capodanno?", "Natale", "Capodanno"],
-      ["Ketchup sulla pizza?", "Sì, ci sta", "Mai"], ["Svegliarsi presto o fare tardi?", "Presto", "Tardi"]
+      ["The alla pesca o al limone?", "Alla pesca", "Al limone"], ["Dolce o salato?", "Dolce", "Salato"], ["Estate o inverno?", "Estate", "Inverno"],
+      ["Cane o gatto?", "Cane", "Gatto"], ["Mare o montagna?", "Mare", "Montagna"], ["Film o serie tv?", "Film", "Serie tv"],
+      ["Pizza o sushi?", "Pizza", "Sushi"], ["Ketchup o maionese?", "Ketchup", "Maionese"], ["Coca o fanta?", "Coca", "Fanta"],
+      ["Giorno o notte?", "Giorno", "Notte"], ["Acqua naturale o frizzante?", "Naturale", "Frizzante"], ["Piscina o mare?", "Piscina", "Mare"]
+    ],
+    // (le nostre aggiunte, nello stesso stile)
+    democraziaAggiunte: [
+      ["Pandoro o panettone?", "Pandoro", "Panettone"], ["Messi o Ronaldo?", "Messi", "Ronaldo"], ["Spritz o birra?", "Spritz", "Birra"],
+      ["Pasta o riso?", "Pasta", "Riso"], ["Treno o aereo?", "Treno", "Aereo"], ["Alba o tramonto?", "Alba", "Tramonto"]
     ],
     // (le frasi da sussurrare a chi ha la musica nelle orecchie)
     serenata: [
