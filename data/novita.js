@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 603,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove su Numeri e logica",
+    descrizione: [
+      "🔢 Numeri e logica ha 79 domande nuove, ora sono 230: matematici famosi, misure antiche e strane, calendari, numeri curiosi e piccoli indovinelli.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse e ogni conto è stato rifatto; ci sono almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.501 domande."
+    ]
+  },
+  {
     v: 602,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: domande nuove su Italia e Miti e leggende",
