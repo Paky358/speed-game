@@ -729,6 +729,7 @@
         SV.onFase = function (f) { SV.suFase.forEach(function (fn) { try { fn(f); } catch (e) { setTimeout(function () { throw e; }, 0); } }); };
         // (Passo 6) a tutti, subito, quando cambia: "__fase" (chi guarda soltanto torna giocatore quando si torna in saletta)
         SV.suFase.push(function (f) { try { h.inviaVeloce({ t: "__fase", f: f }); } catch (e) {} cuore.svRiassunto(SV); });
+        SV.suFase.push(function (f) { try { cuore.numeriFase(giocoId, h.codice, f); } catch (e) {} });   // 📊 i numeri: la partita parte davvero
         var inviaF = h.invia;
         h.invia = function (msg) {
           if (SV.gtCambi && msg && typeof msg === "object" && !delCore(msg)) for (var gq in SV.gtCambi) { gtCorreggi(msg, SV.gtCambi); break; }   // 🎨 (i gettoni copiati dai giochi)
@@ -800,12 +801,13 @@
           else if (m.t === "__via") { if (!guarda) cuore.contoVia(SV, m); }
           else if (m.t === "__fuori") { if (R.h && m.to === R.h.mioId && !guarda) cuore.fuoriDallaStanza(R, m.perche); }
           else if (m.t === "__torneino" && !sala) cuore.vaiAlTorneino(R, m);   // l'host ha fatto della stanza un torneino: si passa nella sua Sala
-          else if (m.t === "__fase" && (m.f === "lobby" || m.f === "gioco" || m.f === "fine")) SV.fase = m.f;   // (Passo 6) a che punto è la partita
+          else if (m.t === "__fase" && (m.f === "lobby" || m.f === "gioco" || m.f === "fine")) { SV.fase = m.f; if (!sala && !guarda && P) try { cuore.numeriFase(P.g.id, C, m.f); } catch (e) {} }   // (Passo 6) a che punto è la partita
           // chi guarda soltanto: si torna in saletta → entra anche lui (fuori dalla Sala; vedi guardoFase)
           if (guarda && (m.t === "__fase" || m.t === "__sl")) guardoFase(R, m.t === "__fase" ? m.f : m.fa);
           return;
         }
         var fz = faseDaFoto(m); if (fz) SV.fase = fz;   // (a che punto è: sulla classifica una chiusura apposta non è "Collegamento perso")
+        if (fz && !sala && !guarda && P) try { cuore.numeriFase(P.g.id, C, fz); } catch (e) {}   // 📊 i numeri: la partita parte davvero
         if (fz && guarda && guardoFase(R, fz)) return;   // (chi guardava entra a giocare: la partita vecchia non disegna più)
         if (fz && P && P.salaCtx && P.salaCtx.fase && P.viva()) try { P.salaCtx.fase(fz); } catch (e) {}   // (host della Sala che gioca da amico)
         return onMsg ? onMsg.apply(this, arguments) : undefined;

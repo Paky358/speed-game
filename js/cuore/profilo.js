@@ -166,6 +166,12 @@
         el("span", { class: "st-tasto-testo" }, [ el("b", { text: "I Bot" }), el("small", { text: "Avatar, nomi e livelli dei bot di tutti i giochi" }) ]),
         el("span", { class: "st-tasto-va", text: "›" })
       ]));
+      // 📊 (13 dic 2026) solo il proprietario: i numeri anonimi di chi entra, torna e gioca (js/cuore/numeri.js)
+      if (eProprietario() && cuore.numeriAcceso && cuore.numeriAcceso()) sp._contenuto.appendChild(el("button", { class: "st-tasto st-numeri", onclick: function () { cuore.schermataNumeri(function () { schermataAccessoCloud(dopo); }); } }, [
+        el("span", { class: "st-tasto-ico", text: "📊" }),
+        el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Numeri" }), el("small", { text: "Chi arriva, chi torna e chi gioca: oggi, 7 e 28 giorni" }) ]),
+        el("span", { class: "st-tasto-va", text: "›" })
+      ]));
       // 🎨 (16 nov 2026) solo il proprietario: le facce di TUTTI i calciatori della Mini Asta, oggi e tutte le stagioni (l'editor sta nel gioco: si scarica)
       // (17 nov 2026: anche chi lo aiuta, cuore.aiutaFacce: le sue facce vanno nella sua scheda)
       if (eProprietario() || (cuore.aiutaFacce && cuore.aiutaFacce())) sp._contenuto.appendChild(el("button", { class: "st-tasto st-facce", onclick: function () {
@@ -420,6 +426,7 @@
         .catch(function (e) { if (e && e.code === "auth/network-request-failed") { senzaRete = true; dopo(); } else schermataBentornato(dopo, ric, o); });
     }
     if (ric) return navigator.onLine === false ? (senzaRete = true, dopo()) : schermataBentornato(dopo, ric, o);   // sessione scaduta: basta la password
+    try { if (cuore.numeriMuro) cuore.numeriMuro(); } catch (e) {}   // 📊 i numeri: chi vede il primo ingresso
     schermataBenvenuto(dopo, o);
   }
   // il messaggio giusto per chi crea il profilo o entra

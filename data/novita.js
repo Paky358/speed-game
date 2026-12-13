@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 600,
+    v: 601,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: se non rispondi perdi la metà, e il più veloce prende +100",
     descrizione: [
@@ -18,6 +18,28 @@ window.SG_NOVITA = [
       "⚡ Premio al più veloce: a ogni domanda, chi risponde giusto per primo prende +100 in più (a pari tempo tutti e due). Lo vedi col ⚡ accanto ai suoi punti.",
       "👀 Niente più spoiler alla fine della domanda: prima escono insieme i gettoni di tutti sotto le risposte, senza segni, poi si accende tutto in un colpo, giusta in verde e sbagliate in rosso, coi punti. Ed è anche un po' più svelto.",
       "📵 Se la linea cade a domanda già uscita, la metà la perdi lo stesso; se eri già fuori prima che uscisse, no. I Bot della prova rispondono sempre."
+    ]
+  },
+  {
+    v: 600,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove su Musica italiana, Libri, Cartoni e Altri sport",
+    descrizione: [
+      "🎤 Musica italiana ha 106 domande nuove, ora sono 226: da «Chi canta…?» fino a dove è nato il violino di Paganini.",
+      "📚 Libri e scrittori ha 82 domande nuove, ora sono 205: fiabe, romanzi, poesie e curiosità come il primo giallo della storia.",
+      "📺 Cartoni animati ha 80 domande nuove, ora sono 207: Disney, Pixar, anime di Italia 1, Ghibli, coi nomi dell'edizione italiana.",
+      "🏅 Altri sport ha 75 domande nuove, ora sono 202: Olimpiadi, tennis, ciclismo, rugby, sumo e sport curiosi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.277 domande."
+    ]
+  },
+  {
+    v: 599,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: tante domande nuove su Spazio e Musica dal mondo",
+    descrizione: [
+      "🚀 Spazio e astronomia ha 79 domande nuove, ora sono 205: missioni, lune, stelle e curiosità del tipo «che cosa piove su Venere?».",
+      "🎸 Musica dal mondo ha 78 domande nuove, ora sono 204: da dove vengono i nomi dei gruppi, rock, jazz, strumenti del mondo, musical.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse e divisa tra facili, medie e difficili (almeno 60 per livello). Il Quiz ha ora 4.934 domande."
     ]
   },
   {
