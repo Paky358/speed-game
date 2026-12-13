@@ -879,7 +879,8 @@
       h.invia = function (msg) {
         if (msg && msg.t === "join") {
           if (!sala && msg.nome) ricordaNomeStanza(C, msg.nome);   // ricaricando si rientra con lo stesso nome
-          if (profiloAttivo()) msg.pr = 1;   // chi ha il profilo tiene il suo nome
+          var ioPr = profiloAttivo();
+          if (ioPr && !ioPr.ospite) msg.pr = 1;   // chi ha il profilo tiene il suo nome (👤 l'ospite no: non fa mai da vice della Sala)
           else if (msg.nome && msg.nome !== "Amico") try { localStorage.setItem("sg-nome-ospite", String(msg.nome).slice(0, 16)); } catch (e) {}   // la prossima volta è già scritto
           if (!sala) { var uM = mioUidOnline(); if (uM) msg.uid = uM; }   // "Giocato di recente": chi ha il profilo online si fa riconoscere
         }
