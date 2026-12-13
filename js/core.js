@@ -2208,6 +2208,7 @@
   // classifica = [{ nome, pos? , punti? }] dal primo all'ultimo; soloSeCi = niente XP se il mio nome non c'è (es. chi guarda)
   // codice = la stanza online (online il mio nome può essere stato cambiato dall'host: "Luca 2")
   function premiaPartita(classifica, soloSeCi, codice) {
+    try { if (cuore.numeriFine) cuore.numeriFine(giocoXp, codice, classifica, soloSeCi); } catch (e) {}   // 📊 i numeri: partita finita (anche senza profilo)
     var ora = Date.now();
     if (ora - xpOrologio.ultimo < 4000) return;   // la stessa partita detta due volte (risultato + fine)
     var sec = (ora - xpOrologio.t0) / 1000;
@@ -2401,6 +2402,7 @@
     // così la prossima stanza che apri è davvero tua (niente link "attaccato")
     var lp = linkParams || {}; linkParams = {};
     xpRiparti(); reteXp = null; giocoXp = g.id;   // gli XP contano da qui (e dall'ultima volta in saletta)
+    try { if (cuore.numeriApre) cuore.numeriApre(g.id, impostazioni, { online: !!(salaCtx || lp.stanza || (impostazioni && impostazioni.modo === "online")), stanza: lp.stanza, guarda: !!lp.guarda }); } catch (e) {}   // 📊 i numeri: partita aperta
     // entrato da ospite con un invito: se la pagina si ricarica si rientra da soli; se l'app si riapre, in home c'è "Rientra nella partita"
     if (lp.stanza && !lp.guarda && !salaCtx) { var st0 = { gioco: g.id, stanza: String(lp.stanza).toUpperCase() }; cuore.ricordaStanza(st0); cuore.segnaLinkSessione(st0); }
     // chi guarda soltanto (fuori dalla Sala e dal torneo): se la pagina si ricarica torna a guardare (niente "Rientra" in home)
@@ -2909,6 +2911,7 @@
       // il link si legge una volta sola e si toglie dall'indirizzo (così non resta "attaccato" all'app);
       // quello di una stanza resta segnato solo in questa scheda: se la pagina si ricarica si rientra da soli
       linkParams = leggiParametriLink();
+      try { if (cuore.numeriArrivo) cuore.numeriArrivo(linkParams); } catch (e) {}   // 📊 (13 dic 2026) i numeri anonimi: chi arriva e da dove (js/cuore/numeri.js)
       if (linkParams.da === "g") daGoogle(true);   // 🔎 (7 dic 2026) arrivato da una pagina per Google: «🎮 Tutti i giochi» in «Come giocate?»
       // il link fisso di una Compagnia (#gruppo=KFRTPQ&n=…&e=…): codice di 6 lettere, se no non vale
       if (linkParams.gruppo != null) { var cg = cuore.codiceComp(linkParams.gruppo); if (cg) linkParams.gruppo = cg; else delete linkParams.gruppo; }

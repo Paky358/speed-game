@@ -106,7 +106,8 @@ function testa(o) {   // o: { titolo, descr, url, foto, extra }
     '<meta property="og:url" content="' + SITO + o.url + '">\n<meta property="og:image" content="' + SITO + (o.foto || "/app/anteprima.png") + '">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n' +
     '<link rel="preload" href="/pagine/sg-testo.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    '<link rel="stylesheet" href="/pagine/pagine.css">\n<link rel="stylesheet" href="/pagine/giochi.css">\n' + (o.extra || "") + "</head>\n";
+    '<link rel="stylesheet" href="/pagine/pagine.css">\n<link rel="stylesheet" href="/pagine/giochi.css">\n' +
+    '<script src="/pagine/conta.js" defer></script>\n' + (o.extra || "") + "</head>\n";
 }
 function piede(nota) {
   return '  <footer class="pg-piede">\n    <nav><a href="/">Gioca</a><a href="/giochi/">Tutti i giochi</a><a href="/privacy.html">Privacy</a><a href="/regole.html">Regole d\'uso</a><a href="/crediti.html">Crediti</a></nav>\n' +

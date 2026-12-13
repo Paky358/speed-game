@@ -1688,6 +1688,18 @@ body.sg-riposo .om-tutto, body.sg-riposo .om-occhi, body.sg-riposo .om-faro, bod
 .st-cella.rosso b{ color:#ffa8a8; }
 .st-gioco{ margin-top:12px; padding:10px; border-radius:16px; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
 .st-gioco .st-cella{ background:rgba(0,0,0,.18); box-shadow:none; }
+/* 📊 (13 dic 2026) la pagina «Numeri» (solo IL PAPPONE, js/cuore/numeri.js): tabelle semplici da leggere sul telefono */
+.nu-schede{ display:flex; gap:6px; margin:2px 0 10px; }
+.nu-scheda{ flex:1; min-height:40px; border:0; border-radius:12px; font:inherit; font-weight:800; font-size:.9rem; color:var(--o-tenue); background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-scheda.on{ color:#fff; background:var(--n-lampone); box-shadow:none; }
+.nu-box{ margin-top:10px; padding:10px 12px; border-radius:16px; background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-tit{ display:block; font-size:.95rem; margin-bottom:6px; color:var(--o-testo); }
+.nu-tab{ width:100%; border-collapse:collapse; font-size:.86rem; color:var(--o-testo); }
+.nu-tab td, .nu-tab th{ padding:5px 2px; border-top:1px solid var(--o-filo); text-align:left; vertical-align:top; }
+.nu-tab tr:first-child td, .nu-tab tr:first-child th{ border-top:0; }
+.nu-tab th{ font-size:.74rem; font-weight:700; color:var(--o-tenue); }
+.nu-tab .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:800; padding-left:8px; }
+.nu-tab tr.male .n{ color:var(--o-rosso-testo); }
 .st-testa{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .st-ico{ font-size:1.4rem; }
 .st-testa b{ flex:1; font-size:1rem; min-width:0; line-height:1.15; }   /* (27 nov 2026: il nome del gioco va a capo, mai i puntini) */
