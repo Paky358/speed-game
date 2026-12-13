@@ -1678,7 +1678,7 @@
         if (s._comincia) { if (n < minDi(g, modo)) s._comincia.disabled = true; else s._comincia.removeAttribute("disabled"); }
         var prima = vivi.join("|"); viviOra();
         if (vivi.join("|") !== prima) ascolta.forEach(function (fn) { try { fn(vivi); } catch (e) { setTimeout(function () { throw e; }, 0); } });
-      }), s._contenuto);
+      }, g), s._contenuto);
     } else {
       s._contenuto.appendChild(el(torn ? "div" : "button", { class: "sala-sommario",
         onclick: torn ? null : function () { schermataSala(g, modo ? { modo: modo } : null); } }, [

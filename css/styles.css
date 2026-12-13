@@ -4969,6 +4969,9 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-emo-b{ background:none; border:0; padding:2px; border-radius:50%; cursor:pointer; display:flex; justify-content:center; opacity:.55; }
 .oro .pp-emo-b.si{ opacity:1; box-shadow:0 0 0 2px var(--o-oro); }
 .pp-emo-b .pp-disco{ width:34px; height:34px; }
+.pp-emo.largo{ grid-template-columns:repeat(auto-fill, minmax(40px, 1fr)); max-height:min(46vh, 330px); overflow-y:auto; }   /* 🎲 Il Tabellone: tutte le faccine dei gettoni */
+.oro .pp-emo-b.presa{ opacity:.18; }
+.pp-emo.largo .pp-disco{ width:40px; height:40px; }
 .oro .pp-volo{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
 .oro .pp-volo small{ color:var(--o-tenue); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-right:2px; }
 .oro .pp-volo-b{ font:inherit; font-size:.85rem; font-weight:700; padding:6px 12px; border-radius:99px; color:var(--o-testo); background:rgba(255,255,255,.05); border:1px solid var(--o-filo); cursor:pointer; }

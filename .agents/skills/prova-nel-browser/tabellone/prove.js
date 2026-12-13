@@ -307,7 +307,7 @@
     if (!tess) no("IL PAPPONE non trova la tessera di «" + NOME + "»"); tess.click();
     var n = Math.min(MAX, Math.max(MIN, 3)), nomi = ["Paky"].concat(NOMI).slice(0, n);
     await X.gente(P, nomi);
-    await W.dorme(400);
+    await W.aspetta(function () { return P.document.querySelector(".conferma-sfondo"); }, 1500);
     var no3 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Resta|No|Annulla/.test(x.textContent); }); if (no3) no3.click();
     if (!await W.aspetta(function () { return scena(P); }, 5000)) no("la partita sullo stesso telefono non parte («" + T(P).slice(0, 160) + "»)");
     var tx = T(P); nomi.slice(1).forEach(function (x) { if (tx.indexOf(x) < 0) no("sullo schermo del gioco manca " + x); });

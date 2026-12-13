@@ -46,6 +46,7 @@
     fantasma: { icona: "👻", nome: "Fantasma: nessuno gli parla" },
     zolla: { icona: "🕳️", nome: "Nella zolla: serve 5 o 6" }
   };
+  var FACCINE_SALA = ["😀","😎","🤠","🥳","🤩","😈"];   // (le faccine gialle della vecchia «La sala» non hanno il gettone grande: al loro posto l'animaletto)
   var EMO = ["🦊", "🐯", "🦄", "🐼", "🐸", "🦁", "🐙", "🐧", "🦉", "🐢", "🐬", "🐻"];
   var COL = ["lampone", "ciano", "oro", "verde", "viola", "arancio", "acqua", "magenta", "lime", "blu", "rosso", "lampone"];
   var PAIANTY_RISERVA = ["gatto", "cane", "pizza", "sole", "casa", "albero", "barca", "chitarra", "pallone", "gelato", "fiore", "luna"];
@@ -77,7 +78,8 @@
     // (come «Prepariamo la partita»: la faccina scelta nell'elenco, il colore del posto)
     var gr = (cuore && cuore.gruppo) || [], f = gr[i] && gr[i].nome && gr[i].nome.trim() === nome ? gr[i].emoji : null;
     var E = (cuore && cuore.prepara && cuore.prepara.EMO) || EMO;
-    return { g: 1, e: f && E.indexOf(f) >= 0 ? f : E[i % E.length], c: [COL[i % COL.length]] };
+    var ok = f && (E.indexOf(f) >= 0 || (window.SGGettone && SGGettone.emojiOk && SGGettone.emojiOk(f) && FACCINE_SALA.indexOf(f) < 0));
+    return { g: 1, e: ok ? f : E[i % E.length], c: [COL[i % COL.length]] };
   }
   function nuovoStato(nomi) {
     return { v: 1, mazzo: "amici", k: 0,
@@ -458,7 +460,8 @@
       }
       testo(r.nome, p.nome);
       testo(r.shot, "🥃 " + fmtN(p.shot));
-      testo(r.cas, p.pos === 0 ? "VIA" : p.pos >= ARRIVO ? "🏁" : "n° " + p.pos);
+      var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
+      testo(r.cas, vp === 0 ? "VIA" : vp >= ARRIVO ? "🏁" : "n° " + vp);
       // i segni: si cliccano (T-Rex, terza persona, lingua: ha sbagliato; fantasma: chi ha parlato)
       var kS = p.pen.map(function (x) { return x.k; }).join(",") + "|" + (p.jolly || 0);
       if (kS !== r.kS) {
@@ -532,7 +535,7 @@
   }
   function piazzaPedine(subito) {
     if (!UI.bw) return;
-    var lato = Math.max(22, Math.round(Math.min(UI.bw, UI.bh) * (IMMAGINE ? .075 : .055)));
+    var lato = Math.max(26, Math.round(Math.min(UI.bw, UI.bh) * (IMMAGINE ? .095 : .065)));
     var gruppi = {};
     S.players.forEach(function (p) {
       var pos = UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : p.pos;
@@ -540,13 +543,13 @@
     });
     S.players.forEach(function (p, i) {
       var d = UI.pedine[p.id];
-      if (!d) { d = UI.pedine[p.id] = el("div", { class: "tabellone-pedina" }); d.appendChild(disco(p.gt, 48)); UI.pedLayer.appendChild(d); }
+      if (!d) { d = UI.pedine[p.id] = el("div", { class: "tabellone-pedina" }); d.appendChild(disco(p.gt, 96)); UI.pedLayer.appendChild(d); }
       if (d._lato !== lato) { d._lato = lato; d.style.width = d.style.height = lato + "px"; d.style.marginLeft = d.style.marginTop = (-lato / 2) + "px"; }
       var pos = UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : p.pos, g = gruppi[pos], q = xy(pos, g.indexOf(p.id), g.length);
       d.classList.toggle("senza-passo", !!subito);
       d.style.transform = "translate(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px)";
       d.classList.toggle("di-turno", i === S.turno && S.fase !== "fine");
-      d.style.zIndex = i === S.turno ? 3 : 2;
+      d.style.zIndex = UI.cammina && UI.cammina.id === p.id ? 4 : i === S.turno ? 3 : 2;
     });
     if (subito) requestAnimationFrame(function () { for (var k in UI.pedine) UI.pedine[k].classList.remove("senza-passo"); });
   }
@@ -579,8 +582,9 @@
           setTimeout(function () { fai({ t: "arrivato", k: c.k }); }, 250);
           return;
         }
-        UI.cammina.ora += passo; piazzaPedine(false);
-        setTimeout(step, 190);
+        UI.cammina.ora += passo; piazzaPedine(false); righe();
+        var dp = UI.pedine[c.id]; if (dp) { dp.classList.remove("salta"); void dp.offsetWidth; dp.classList.add("salta"); }   // (un saltello a ogni casella)
+        setTimeout(step, 260);
       }, attesa);
     }
     // (una partita ripresa a metà cammino: si arriva subito)
@@ -610,7 +614,7 @@
     // ---- la testata ----
     var testa = el("div", { class: "tabellone-c-testa" }, [
       el("span", { class: "tabellone-c-num", text: c.n === 0 ? "VIA" : "Casella " + c.n }),
-      el("span", { class: "tabellone-c-ico", text: s.icona }),
+      ritaglio(c.n) || el("span", { class: "tabellone-c-ico", text: s.icona }),
       el("h2", { class: "tabellone-c-tit", text: c.d.ritiro ? "Ancora nella zolla" : s.titolo }),
       el("span", { class: "tabellone-c-chi" }, [disco(chi.gt, 30), el("b", { text: chi.nome }), c.chi !== c.da ? el("small", { text: " (col toty-jolly di " + da.nome + ")" }) : null])
     ]);
@@ -633,6 +637,14 @@
       testa.appendChild(jb);
     }
     box.appendChild(striscia(s, preset));
+  }
+  // il disegno della casella, ritagliato dal tabellone del proprietario (la sua grafica, grande accanto al titolo)
+  var RIT_W = .106, RIT_H = .12;   // quanto è grande una casella, in parti dell'immagine
+  function ritaglio(n) {
+    if (!IMMAGINE || !POSIZIONI[n]) return null;
+    var cx = POSIZIONI[n][0] / 100, cy = POSIZIONI[n][1] / 100;
+    var px = (cx - RIT_W / 2) / (1 - RIT_W) * 100, py = (cy - RIT_H / 2) / (1 - RIT_H) * 100;
+    return el("span", { class: "tabellone-c-foto", style: "background-image:url(" + IMMAGINE + ");background-size:" + (100 / RIT_W).toFixed(2) + "% " + (100 / RIT_H).toFixed(2) + "%;background-position:" + px.toFixed(2) + "% " + py.toFixed(2) + "%;aspect-ratio:" + (RIT_W * RAPPORTO / RIT_H).toFixed(3) });
   }
   function nomiBottoni(gente, fn, sceltiFn) {
     var g = el("div", { class: "tabellone-nomi-b" });
@@ -1090,11 +1102,13 @@
       ".tabellone-cas b{font-size:clamp(9px,.95vw,20px);font-weight:900;opacity:.75}.tabellone-cas i{font-style:normal;font-size:clamp(12px,1.5vw,30px);margin-top:2px}",
       ".tabellone-cas.via,.tabellone-cas.arrivo{background:var(--o-carta-viva);border-color:var(--n-lampone)}.tabellone-cas.vuota{opacity:.55}",
       ".tabellone-pedine{position:absolute;inset:0;pointer-events:none}",
-      ".tabellone-pedina{position:absolute;left:0;top:0;transition:transform .17s ease-out;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}",
+      ".tabellone-pedina{position:absolute;left:0;top:0;transition:transform .24s ease-out;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}",
       ".tabellone-pedina.senza-passo{transition:none}.tabellone-pedina .tabellone-disco,.tabellone-pedina svg{width:100%;height:100%;display:block}",
-      ".tabellone-pedina.di-turno::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--n-lampone);animation:tabelloneGira 1.4s ease-in-out infinite}",
+      ".tabellone-pedina.di-turno::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:5px solid var(--n-lampone);box-shadow:0 0 18px 4px var(--n-lampone);animation:tabelloneGira 1.4s ease-in-out infinite}",
+      ".tabellone-pedina.di-turno .tabellone-disco{transform:scale(1.1)}.tabellone-pedina.salta .tabellone-disco{animation:tabelloneSalto .25s ease-out}",
+      "@keyframes tabelloneSalto{0%{transform:translateY(0) scale(1.1)}45%{transform:translateY(-38%) scale(1.22)}100%{transform:translateY(0) scale(1.1)}}",
       "@keyframes tabelloneGira{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.5}}",
-      ".tabellone-dado{position:absolute;left:50%;top:50%;font-size:clamp(90px,11vw,220px);line-height:1;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7)}",
+      ".tabellone-dado{position:absolute;left:50%;top:50%;z-index:6;font-size:clamp(150px,17vw,340px);line-height:1;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7),0 0 60px rgba(255,46,136,.55);padding:.06em .16em .14em;border-radius:.22em;background:rgba(10,12,24,.88);box-shadow:0 0 0 4px var(--n-lampone),0 20px 60px rgba(0,0,0,.7)}",
       ".tabellone-dado.su{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);animation:tabelloneDado .6s ease-out}",
       ".tabellone-dado.fermo{transform:translate(-50%,-50%) scale(1.15)}",
       "@keyframes tabelloneDado{0%{transform:translate(-50%,-50%) scale(.3) rotate(-200deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}",
@@ -1112,8 +1126,8 @@
       ".tabellone-segno.si{cursor:pointer;padding:0 4px;border-radius:8px;background:rgba(255,255,255,.1);outline:1px solid var(--o-filo)}.tabellone-segno.si:hover{background:rgba(255,255,255,.22)}",
       ".tabellone-arrivo{cursor:default;font-size:.8em}",
       ".tabellone-pos{font-size:.8em;opacity:.65;font-weight:700}.tabellone-shot{font-weight:900;font-size:1.15em;min-width:3.2em;text-align:right}",
-      ".tabellone-piu{position:absolute;right:8px;top:-6px;font-weight:900;color:var(--o-ambra);animation:tabellonePiu 1.3s ease-out forwards;pointer-events:none}.tabellone-piu.meno{color:var(--n-sfida)}",
-      "@keyframes tabellonePiu{0%{opacity:0;transform:translateY(8px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-22px) scale(1)}}",
+      ".tabellone-piu{position:absolute;right:8px;top:-6px;font-weight:900;font-size:1.6em;color:var(--o-ambra);text-shadow:0 2px 8px rgba(0,0,0,.8);animation:tabellonePiu 1.6s ease-out forwards;pointer-events:none}.tabellone-piu.meno{color:var(--n-sfida)}",
+      "@keyframes tabellonePiu{0%{opacity:0;transform:translateY(8px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-44px) scale(1)}}",
       ".tabellone-attrezzi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}",
       ".tabellone-att{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;border:1px solid var(--o-filo);background:var(--o-carta);color:#fff;font:inherit;cursor:pointer}",
       ".tabellone-att span{font-size:1.4em;line-height:1}.tabellone-att small{font-size:.68em;opacity:.8;text-align:center;line-height:1.1}.tabellone-att:disabled{opacity:.35;cursor:default}",
@@ -1127,11 +1141,12 @@
       ".tabellone-carta.su{opacity:1;transform:none;pointer-events:auto}",
       ".tabellone-c-testa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}",
       ".tabellone-c-num{padding:4px 12px;border-radius:999px;background:var(--o-carta-viva);border:1px solid var(--n-lampone);font-weight:900}",
+      ".tabellone-c-foto{height:clamp(120px,18vh,220px);border-radius:16px;border:2px solid var(--o-filo-oro);box-shadow:0 10px 30px rgba(0,0,0,.5);flex:0 0 auto;background-repeat:no-repeat}",
       ".tabellone-c-ico{font-size:2.4em;line-height:1}.tabellone-c-tit{margin:0;font-size:clamp(24px,2.6vw,54px);font-weight:900;line-height:1.05}",
       ".tabellone-c-chi{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:1.15em}",
       ".tabellone-pill{padding:7px 14px;border-radius:999px;border:1px solid var(--o-filo-oro);background:var(--o-carta);color:#fff;font:inherit;font-weight:800;cursor:pointer}",
       ".tabellone-c-corpo{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}",
-      ".tabellone-c-testo{margin:0;font-size:clamp(17px,1.65vw,36px);line-height:1.35;font-weight:600}.tabellone-c-testo.lungo{font-size:clamp(15px,1.35vw,30px)}",
+      ".tabellone-c-testo{margin:0;max-width:44ch;font-size:clamp(19px,1.85vw,40px);line-height:1.32;font-weight:700;letter-spacing:.005em}.tabellone-c-testo.lungo{max-width:52ch;font-size:clamp(16px,1.45vw,32px)}",
       ".tabellone-c-widget{display:flex;flex-direction:column;gap:10px;align-items:flex-start}",
       ".tabellone-c-nota{margin:0;font-weight:800;opacity:.85;font-size:1.05em}.tabellone-brindisi{color:var(--o-ambra);opacity:1}",
       ".tabellone-grande{font-size:clamp(20px,2vw,44px);font-weight:900;line-height:1.2}.tabellone-grande.domanda{font-size:clamp(20px,2.1vw,46px)}.tabellone-grande.risposta{color:var(--n-carte)}.tabellone-grande.poco{color:var(--o-ambra)}",
@@ -1193,6 +1208,7 @@
     id: ID, nome: "Il Tabellone", icona: "🎲", tema: "oro",
     descrizione: "Il percorso a caselle da bere: dado, pedine e una sfida per casella",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
+    faccine: "tutte",   // (in «Prepariamo la partita» la scelta larga delle faccine, js/cuore/prepara.js)
     modi: [{ modo: "telefono", icona: "🖥️", nome: "Sul computer", sotto: "Tutti davanti alla TV", amici: true, min: 2 }],
     riassunto: function () { return "Percorso da " + ARRIVO + " caselle"; },
     regole: [

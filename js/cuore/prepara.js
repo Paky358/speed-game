@@ -439,11 +439,11 @@
   // ---- 👥 sullo stesso telefono: chi gioca, gettoni in fila col «+» ----
   var EMO = ["🦊", "🐯", "🦄", "🐼", "🐸", "🦁", "🐙", "🐧", "🦉", "🐢", "🐬", "🐻", "🦈", "🐉", "🍕", "🚀"];
   var COL = ["lampone", "ciano", "oro", "verde", "viola", "arancio", "acqua", "magenta", "lime", "blu", "rosso"];
-  function gettoneDi(p, i) {
+  function gettoneDi(p, i, largo) {
     var io = cuore.profiloAttivo && cuore.profiloAttivo();
     if (i === 0 && io && p.nome === io.nome && cuore.mioGettone) { var m = cuore.mioGettone(); if (m) return m; }
     // (le faccine gialle di «La sala» non sono gettoni: al loro posto un animaletto, sempre lo stesso per quel posto)
-    return { g: 1, e: EMO.indexOf(p.emoji) >= 0 ? p.emoji : EMO[i % EMO.length], c: [COL[i % COL.length]] };
+    return { g: 1, e: (largo || EMO).indexOf(p.emoji) >= 0 ? p.emoji : EMO[i % EMO.length], c: [COL[i % COL.length]] };
   }
   function disco(cfg, px) {
     var G = window.SGGettone;
@@ -452,7 +452,11 @@
     return d;
   }
   // gruppo = la lista del core [{nome, emoji}] (la stessa di «La sala»), min/max = quanti ne servono; dopo() a ogni cambio
-  function gente(s, gruppo, min, max, dopo) {
+  // g.faccine === "tutte" (🎲 Il Tabellone, 13 dic 2026: il proprietario vuole scegliere davvero): nel foglio tutte le emoji dei gettoni
+  // (SGGettone.lista(), una cinquantina) al posto delle prime 8 animaletti; quelle già prese da altri sono spente
+  function gente(s, gruppo, min, max, dopo, g) {
+    var LARGO = g && g.faccine === "tutte" && window.SGGettone && SGGettone.lista ? SGGettone.lista().map(function (x) { return x.e; }) : null;
+    var SCELTA = LARGO || EMO.slice(0, 8);
     var conta = el("span", { class: "pp-quanti" }), lim = el("span", { class: "pp-lim" });
     var fila = el("div", { class: "pp-fila" });
     var piu = el("button", { class: "pp-piu", type: "button", "aria-label": "Aggiungi un giocatore", text: "+", onclick: function () { foglio(-1); } });
@@ -464,7 +468,7 @@
       svuota(fila);
       gruppo.forEach(function (p, i) {
         fila.appendChild(el("button", { class: "pp-g", type: "button", "aria-label": "Cambia " + (p.nome || "giocatore"), onclick: function () { foglio(i); } }, [
-          disco(gettoneDi(p, i), 40), el("span", { class: "pp-n", text: (p.nome || "").trim() || ("Giocatore " + (i + 1)) })
+          disco(gettoneDi(p, i, LARGO), 40), el("span", { class: "pp-n", text: (p.nome || "").trim() || ("Giocatore " + (i + 1)) })
         ]));
       });
       conta.textContent = " · " + gruppo.length;
@@ -477,13 +481,14 @@
     }
     // il foglio dal basso: il nome, l'emoji e (per chi c'è già) «Togli»; in fondo i profili salvati sul telefono, da aggiungere al volo
     function foglio(i) {
-      var nuovo = i < 0, p = nuovo ? { nome: "", emoji: EMO.filter(function (e) { return !gruppo.some(function (x) { return x.emoji === e; }); })[0] || EMO[0] } : gruppo[i];
+      var nuovo = i < 0, p = nuovo ? { nome: "", emoji: (LARGO || EMO).filter(function (e) { return !gruppo.some(function (x) { return x.emoji === e; }); })[0] || EMO[0] } : gruppo[i];
       var emo = p.emoji, campo = el("input", { type: "text", value: p.nome || "", maxlength: "16", placeholder: "Il nome", "aria-label": "Il nome" });
-      var tasti = el("div", { class: "pp-emo" });
+      var tasti = el("div", { class: "pp-emo" + (LARGO ? " largo" : "") });
       function disegnaEmo() {
         svuota(tasti);
-        EMO.slice(0, 8).forEach(function (e, k) {
-          tasti.appendChild(el("button", { class: "pp-emo-b" + (e === emo ? " si" : ""), type: "button", onclick: function () { emo = e; disegnaEmo(); } }, [ disco({ g: 1, e: e, c: [COL[(nuovo ? gruppo.length : i) % COL.length]] }, 34) ]));
+        SCELTA.forEach(function (e, k) {
+          var presa = LARGO && e !== emo && gruppo.some(function (x, j) { return j !== i && x.emoji === e; });
+          tasti.appendChild(el("button", { class: "pp-emo-b" + (e === emo ? " si" : "") + (presa ? " presa" : ""), "aria-label": e, type: "button", onclick: function () { emo = e; disegnaEmo(); } }, [ disco({ g: 1, e: e, c: [COL[(nuovo ? gruppo.length : i) % COL.length]] }, 34) ]));
         });
       }
       disegnaEmo();
