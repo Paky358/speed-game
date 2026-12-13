@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 602,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove su Italia e Miti e leggende",
+    descrizione: [
+      "🇮🇹 Italia ha 80 domande nuove, ora sono 211: feste e tradizioni di ogni regione, curiosità su città, monumenti e luoghi.",
+      "🏛️ Miti e leggende ha 65 domande nuove, ora sono 210: miti greci e romani, nordici, egizi, giapponesi, aztechi, leggende italiane e fiabe.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.422 domande."
+    ]
+  },
+  {
     v: 601,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: se non rispondi perdi la metà, e il più veloce prende +100",
