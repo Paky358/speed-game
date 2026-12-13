@@ -1,6 +1,7 @@
 ﻿# 🧠 Cervello di SPeeD GAME — il registro
 
-Lo tiene la chat «🧠 Cervello». Le altre chat ci scrivono solo una riga nel **🗒️ Diario** (in fondo) quando finiscono un lavoro, salvano o pubblicano.
+Lo tiene la chat «🧠 Cervello». Le altre- 13 dic 2026 18:12 · 💡 Quiz: giro dei poteri · PUBBLICATO · spiegazioni chiare sotto i nomi dei 9 riquadri (cosa succede a chi lo riceve), carattere mai più piccolo, a 360x640 entra tutto; prove b7 b1 verdi (riga aggiunta alla novità v604) · ramo claude/hopeful-kapitsa-b135dd
+ chat ci scrivono solo una riga nel **🗒️ Diario** (in fondo) quando finiscono un lavoro, salvano o pubblicano.
 Ultimo aggiornamento: **12 dic 2026, 23:45** (ora italiana). **Dall'11 dic sera c'è un Cervello nuovo su Fable 5.2** (il proprietario: «tanto non devi mai lavorare ma solo dirigere e pensare con me»). Quello di prima (🧠 Cervello, `local_83d1d9ab`, dal 7 nov) era diventato troppo lungo: rileggeva circa 260.000 parti di testo a ogni passo. Il Cervello lavora nella cartella principale `C:\Users\joetr\Desktop\SG` e salva il registro su `lavori-in-corso`. **Leggi prima la sezione 0 qui sotto: le sezioni 1 e 3 sono ferme al 7 nov, da rifare.**
 
 ---

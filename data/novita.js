@@ -17,7 +17,8 @@ window.SG_NOVITA = [
       "🔲 La schermata dei poteri ha 9 riquadri tutti uguali, 3 per riga: gli 8 poteri e «Non tiro», più comodo da toccare.",
       "💣 Bombe nuove: piccole e velocissime, rimbalzano su tutte le risposte. Se ne prendi una scoppia: fumo su tutte le risposte e per 1,5 secondi non puoi rispondere.",
       "🔦 Potere nuovo, il Buio: le risposte sono al buio e una piccola luce segue il dito; per rispondere serve un tocco secco.",
-      "👻 Potere nuovo, Una alla volta: si vede una risposta sola per volta e cambia veloce; le altre sono vuote ma si toccano lo stesso."
+      "👻 Potere nuovo, Una alla volta: si vede una risposta sola per volta e cambia veloce; le altre sono vuote ma si toccano lo stesso.",
+      "📝 Sotto il nome di ogni potere una riga chiara su cosa succede a chi lo riceve (es. «Copre le risposte: va strofinata via», «Risposte al buio: vede solo una lucina»)."
     ]
   },
   {

@@ -99,16 +99,16 @@
   //    (La Fretta non ha un posto: cambia solo il tempo e il colore del numero.) Prova quiz-b8.
   var MALUS = {
   //    (c: la riga corta sotto il nome, nei 9 riquadri della schermata dei poteri; desc: la frase intera, quando lo scegli e nelle regole)
-    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", c: "Da strofinare", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
-    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", c: "Corrono veloci", desc: "Bombe velocissime rimbalzano su tutte le risposte: se ne prendi una scoppia, e col fumo niente risposte per 1,5 secondi." },
-    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", c: "4 colpi per lastra", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
-    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", c: "Cambiano posto", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
-    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", c: "Lettere morse", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
+    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", c: "Copre le risposte: va strofinata via", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
+    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", c: "Se ne tocca una, fumo: fermo 1,5 secondi", desc: "Bombe velocissime rimbalzano su tutte le risposte: se ne prendi una scoppia, e col fumo niente risposte per 1,5 secondi." },
+    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", c: "Risposte nel ghiaccio: 4 colpi per romperlo", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
+    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", c: "Le risposte cambiano posto di continuo", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
+    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", c: "Mangia le lettere delle risposte", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
     // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera, il proprietario: «l'unica cosa che toglierei è lo specchio»)
-    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", c: "Punti più veloci", desc: "I tuoi punti scendono molto più in fretta: corri!" },
+    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", c: "I punti scendono molto più in fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" },
     // 🔦👻 (13 dic 2026, il proprietario: «buio e una alla volta mi piacciono come malus»)
-    buio: { e: "🔦", f: "1f526", art: "il", nome: "Buio", c: "Una luce sola", desc: "Le risposte sono al buio: una piccola luce segue il dito. Per rispondere, un tocco secco." },
-    fantasma: { e: "👻", f: "1f47b", art: "", nome: "Una alla volta", c: "Se ne vede una", desc: "Si vede una risposta sola per volta e cambia veloce: le altre sono vuote, ma si toccano lo stesso." }
+    buio: { e: "🔦", f: "1f526", art: "il", nome: "Buio", c: "Risposte al buio: vede solo una lucina", desc: "Le risposte sono al buio: una piccola luce segue il dito. Per rispondere, un tocco secco." },
+    fantasma: { e: "👻", f: "1f47b", art: "", nome: "Una alla volta", c: "Vede una risposta sola per volta", desc: "Si vede una risposta sola per volta e cambia veloce: le altre sono vuote, ma si toccano lo stesso." }
   };
   function conArt(tipo) { var M = MALUS[tipo]; return (M.art ? M.art + " " : "") + M.nome; }   // «la Melma», «Una alla volta»
   var TIPI = Object.keys(MALUS);
@@ -3103,7 +3103,7 @@
       } }, [immPotere(el, tp, "quiz-pimg"), el("b", { text: M.nome }), el("span", { class: "d", text: usata ? "Già usato" : nove ? M.c || "" : M.desc })]));
     });
     if (nove) v.carte.appendChild(el("button", { class: "quiz-pcarta quiz-pnon" + (st === "scegli" ? "" : " spenta"), "data-m": "no", disabled: st === "scegli" ? null : "disabled", onclick: function () { nonTiro(ui); } },
-      [ico(el, "23f8", "⏸️", "quiz-pimg", true), el("b", { text: "Non tiro" }), el("span", { class: "d", text: "Non a questa domanda" })]));
+      [ico(el, "23f8", "⏸️", "quiz-pimg", true), el("b", { text: "Non tiro" }), el("span", { class: "d", text: "Lo tengo per un'altra domanda" })]));
   }
   // «A chi lo mandi?»: il potere scelto, i gettoni degli altri (spenti col perché), «‹ Indietro»
   function sceltaPot(ui, vm) {
@@ -3543,8 +3543,8 @@
       ".quiz-pcarte.n9 b{font-size:.95rem;line-height:1.08}",
       ".quiz-pcarte.n9 .d{font-size:.7rem;line-height:1.15;color:#cfd2e6}",
       ".quiz-pcarta.quiz-pnon{border-color:rgba(255,255,255,.38);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33)}",
-      ".quiz-vpot.stretta .quiz-pcarte.n9 .quiz-pimg{width:42px;height:42px;font-size:32px}.quiz-vpot.stretta .quiz-pcarte.n9 b{font-size:.88rem}.quiz-vpot.stretta .quiz-pcarte.n9 .d{font-size:.66rem}",
-      ".quiz-vpot.strettissima .quiz-pcarte.n9{gap:5px}.quiz-vpot.strettissima .quiz-pcarte.n9 .quiz-pimg{width:32px;height:32px;font-size:25px}.quiz-vpot.strettissima .quiz-pcarte.n9 b{font-size:.82rem}.quiz-vpot.strettissima .quiz-pcarte.n9 .d{display:none}",
+      ".quiz-vpot.stretta .quiz-pcarte.n9 .quiz-pimg{width:42px;height:42px;font-size:32px}.quiz-vpot.stretta .quiz-pcarte.n9 b{font-size:.88rem}.quiz-vpot.stretta .quiz-pcarte.n9 .d{font-size:.7rem}",
+      ".quiz-vpot.strettissima .quiz-pcarte.n9{gap:5px}.quiz-vpot.strettissima .quiz-pcarte.n9 .quiz-pimg{width:32px;height:32px;font-size:25px}.quiz-vpot.strettissima .quiz-pcarte.n9 b{font-size:.82rem}.quiz-vpot.strettissima .quiz-pcarte.n9 .d{font-size:.7rem}",
       ".quiz-pscelta{position:absolute;inset:0;display:none;flex-direction:column;align-items:stretch;gap:8px;animation:quizSale .25s ease-out}",
       ".quiz-pcorpo.sceglie>.quiz-pscelta{display:flex}",
       ".quiz-pscelto{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33);border:2px solid var(--qb,rgba(224,34,90,.72));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a}",
