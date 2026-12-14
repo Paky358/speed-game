@@ -891,7 +891,8 @@
         R.inviaG = h.invia;
         h.invia = function (msg) {
           if (msg && msg.t === "join") { if (msg.nome) R.nomeG = String(msg.nome).slice(0, 16); return mandaGuardo(R, false); }
-          if (!delCore(msg)) return;
+          // (14 dic 2026) un gioco può lasciar passare qualche mossa di chi guarda: opz.mosseGuarda (es. la Balla, i 😂 «Che balla!»)
+          if (!delCore(msg) && !(msg && opz && Array.isArray(opz.mosseGuarda) && opz.mosseGuarda.indexOf(msg.t) >= 0)) return;
           return R.inviaG.apply(h, arguments);
         };
         var chiudiG = h.chiudi, lasciaG = h.lascia;

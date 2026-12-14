@@ -99,7 +99,7 @@
   // votanti = quanti potevano votare (chi è rimasto, senza il protagonista di «Parliamo di te»);
   // prot = il posto del protagonista (+1 per ogni amico che trova la sua verità);
   // risate = i 😂 di ogni scelta (con «Che balla!» accesa): le risate prese e la Balla d'oro (+1 a chi l'ha scritta)
-  function calcola(scelte, voti, n, m, votanti, prot, risate) {
+  function calcola(scelte, voti, n, m, votanti, prot, risate, quanti) {
     m = m || 1;
     var d = []; for (var i = 0; i < n; i++) d.push({ vera: 0, inganni: 0, capito: 0, oro: 0, risate: 0, trovata: 0, ingannati: 0, cascato: 0, perfetta: 0, ori: 0 });
     var conProt = prot != null && prot >= 0 && prot < n;
@@ -113,20 +113,28 @@
     d.forEach(function (x) { if (altri >= 2 && x.ingannati >= altri) x.perfetta = 1; });
     if (risate) {
       scelte.forEach(function (sc, k) { (sc.autori || []).forEach(function (a) { if (d[a]) d[a].risate += risate[k] || 0; }); });
-      var oro = calcolaOro(scelte, risate);
+      var conta = scelte.map(function () { return 0; }); voti.forEach(function (v) { if (v != null && conta[v] != null) conta[v]++; });
+      var oro = calcolaOro(scelte, risate, conta, quanti || n);
       if (oro) oro.ks.forEach(function (k) { scelte[k].autori.forEach(function (a) { if (d[a]) { d[a].oro = 1; d[a].ori = 1; } }); });
     }
     return d;
   }
-  // la Balla d'oro del round: la balla di un giocatore (non della redazione) con più 😂; a pari 😂 vincono tutte
-  function calcolaOro(scelte, risate) {
-    var max = 0, ks = [];
+  // la Balla d'oro del round: la balla di un giocatore (non della redazione) con più 😂.
+  // 🏆 (14 dic 2026, il Cervello dopo il ripasso: prima bastava una risata e a pari merito vincevano tutte) UNA sola a round:
+  //   servono almeno 2 😂 (in 3 giocatori ne basta 1); a pari 😂 vince quella che ha ingannato più amici (conta = i voti
+  //   di ogni scelta); se sono pari anche lì, niente Balla d'oro. n = quanti giocano
+  function calcolaOro(scelte, risate, conta, n) {
+    var min = n && n <= 3 ? 1 : 2, max = 0, ks = [];
     scelte.forEach(function (sc, k) {
       if (sc.vera || sc.casa || !(sc.autori || []).length) return;
-      var n = (risate && risate[k]) || 0; if (!n) return;
-      if (n > max) { max = n; ks = [k]; } else if (n === max) ks.push(k);
+      var r = (risate && risate[k]) || 0; if (r < min) return;
+      if (r > max) { max = r; ks = [k]; } else if (r === max) ks.push(k);
     });
-    return max ? { ks: ks, n: max } : null;
+    if (ks.length > 1) {
+      var v = function (k) { return (conta && conta[k]) || 0; }, vmax = Math.max.apply(null, ks.map(v));
+      ks = ks.filter(function (k) { return v(k) === vmax; });
+    }
+    return ks.length === 1 ? { ks: ks, n: max } : null;
   }
   // i punti del round di un giocatore
   function puntiDi(d) { return d.vera + d.inganni + d.capito + d.oro; }
@@ -261,7 +269,7 @@
       "Quando le risposte sono poche, anche la <b>redazione</b> aggiunge qualche balla sua: occhio a non cascarci!",
       "<b>+200 punti</b> a chi trova la risposta vera. <b>+100</b> a chi ha scritto una balla, per ogni amico che ci è cascato.",
       "👥 <b>Parliamo di te</b>: in certi round la domanda è su uno di voi («Il cibo che Luca non mangerebbe mai è…»). Lui scrive la <b>verità</b>, gli altri le balle. Lui non vota e prende <b>+100</b> per ogni amico che trova la sua verità.",
-      "😂 <b>Che balla!</b> Quando le balle si scoprono, toccate 😂 su quelle che vi fanno ridere (non sulla vostra). La più votata del round è la <b>Balla d'oro</b>: +100 a chi l'ha scritta.",
+      "😂 <b>Che balla!</b> Quando le balle si scoprono, toccate 😂 su quelle che vi fanno ridere (non sulla vostra). La balla con più risate del round (almeno 2; in 3 giocatori ne basta 1) è la <b>Balla d'oro</b>: +100 a chi l'ha scritta. A pari risate vince quella che ha ingannato più amici.",
       "🎯 <b>Sceglie chi è ultimo</b>: prima di ogni notizia chi è ultimo in classifica sceglie l'argomento tra tre (🐾 Animali, 🏛️ Storia, 🍝 Italia…).",
       "🔥 <b>La Balla Finale</b>: l'ultima notizia ha <b>due pezzi mancanti</b>. Si inventano tutti e due e vale il <b>triplo</b>: +600 per la verità, +300 per ogni amico ingannato. Alla fine vince chi ha più punti, e sul podio ci sono i premi: Re delle balle, Detective, Credulone e Balla d'oro.",
       "<b>Online</b> ognuno scrive e vota dal suo telefono, tutti insieme: 75 secondi per la balla e 45 per il voto."
@@ -331,7 +339,8 @@
     return out;
   }
   function eProt(st, i) { return !!(st.d && st.d.amici && st.d.prot === i); }
-  function avvisoVera(st) { return st.d && st.d.amici ? "😱 È proprio la risposta di " + st.d.protNome + "! Inventa una balla diversa." : AVVISO_VERA; }
+  // (14 dic 2026) anche in «Parliamo di te» lo stesso avviso di sempre: «È proprio la risposta di Luca!» gli confermava la verità
+  function avvisoVera(st) { return AVVISO_VERA; }
 
   // i numeri della partita di ogni giocatore (per i premi finali e i contatori)
   function nuoviTot() { return { trovate: 0, ingannati: 0, cascato: 0, perfette: 0, risate: 0, ori: 0 }; }
@@ -430,11 +439,8 @@
     if (!S.vivo()) return;
     await rivelazione(st);
     if (!S.vivo()) return;
-    if (st.ride) {
-      var oro = calcolaOro(st.scelte, st.risate);
-      if (oro) await schermoOro(st, oro);
-      if (!S.vivo()) return;
-    }
+    st.oro = st.ride ? calcolaOro(st.scelte, st.risate, st.conta, st.g.filter(function (g) { return !g.via; }).length) : null;
+    if (st.oro && st.giro + 1 >= st.giri) { await schermoOro(st, st.oro); if (!S.vivo()) return; }   // (gli altri round: nella classifica)
     await punteggi(st);
   }
 
@@ -443,7 +449,7 @@
     ST.terzo(S, i, "👥 Parliamo di " + nome + "!", nome + " scrive la verità, gli altri le balle", "👥");
     ST.pubblico(S, "applauso");
     if (i != null && i >= 0) ST.faccia(S, i, "esulta");
-    await ST.dorme(2600); ST.viaTerzo(S);
+    await ST.dorme(2000); ST.viaTerzo(S);
     if (i != null && i >= 0) ST.faccia(S, i, null);
   }
 
@@ -452,7 +458,7 @@
     if (finale) ST.terzo(S, null, "🔥 La Balla Finale!", "Due pezzi mancanti, punti tripli: +600 per la verità, +300 per ogni amico ingannato", "🔥");
     else ST.terzo(S, null, "🔥 Ultimo round!", "Punti doppi: +400 per la verità, +200 per ogni amico ingannato", "🔥");
     ST.pubblico(S, finale ? "ovazione" : "applauso");
-    await ST.dorme(finale ? 3200 : 2600); ST.viaTerzo(S);
+    await ST.dorme(finale ? 2600 : 2000); ST.viaTerzo(S);
   }
 
   // ---- «🎯 Sceglie chi è ultimo»: sul maxischermo i tre argomenti; chi sceglie li tocca (onScegli = null: si guardano soltanto) ----
@@ -510,15 +516,21 @@
       : (cosa === "scrive" ? (eProt(st, i) ? "🤫 Scrive la verità " : "✍️ Scrive ") : "🗳️ Vota ") + st.g[i].nome;
     if (cosa === "vota") return tabellone(st, { sotto: [ el("div", { class: "bc-chi-sch", text: chi }), fatti ] });
     ST.fermaTimer(S); ST.vuota(S.sch);
-    var box = el("div", { class: "bc-sch" }, [ ritaglio(el, st, null, true), el("div", { class: "bc-chi-sch", text: chi }), fatti ]);
+    var box = el("div", { class: "bc-sch" + (i == null && cosa === "scrive" && (st.d.amici || moltiplica(st.giro, st.giri, st.d.doppia) > 1) ? " con-terzo" : "") }, [ ritaglio(el, st, null, true), el("div", { class: "bc-chi-sch", text: chi }), fatti ]);
     S.sch.appendChild(box);
     stringiPagina(box);
-    if (window.ResizeObserver) new ResizeObserver(function () { if (box.isConnected) stringiPagina(box); }).observe(box);
+    if (window.ResizeObserver) { var rifP = 0; new ResizeObserver(function () { if (rifP) return; rifP = requestAnimationFrame(function () { rifP = 0; if (box.isConnected) stringiPagina(box); }); }).observe(box); }
     try { document.fonts.ready.then(function () { if (box.isConnected) stringiPagina(box); }); } catch (e) {}
   }
   // la prima pagina sul maxischermo: con le notizie lunghe (o lo schermo basso) prima vanno via le colonne, poi il titolo si stringe
   function stringiPagina(box) {
     var pg = box.querySelector(".bc-ritaglio.grande"); if (!pg) return;
+    // (14 dic 2026) come il tabellone: il posto della barra in basso e della targhetta «👀 Guardi» resta libero
+    box.style.paddingBottom = "";
+    if (box.isConnected) {
+      var lim = limiteBasso(), rb = box.getBoundingClientRect();
+      if (lim != null && rb.height && rb.bottom > lim) box.style.paddingBottom = Math.round(rb.bottom - lim) + "px";
+    }
     // 📰 (20 nov 2026) la notizia grande quanto lo spazio permette (prima restava piccola in mezzo a tanto vuoto)
     var fs = Math.round(Math.max(pg.classList.contains("amici") ? 23 : 26, Math.min(40, (box.clientHeight || 0) / 17))), cs = getComputedStyle(box);
     var troppo = function () {
@@ -542,35 +554,59 @@
       if (o.voti) chiHaVotato(st, k).forEach(function (v) { r._voti.appendChild(fac(el, st.g[v])); });
       return r;
     });
-    var box = el("div", { class: "bc-sch tab" }, [ ritaglio(el, st, null, false), o.titolo ? el("div", { class: "bc-chi-sch", text: o.titolo }) : null, el("div", { class: "bc-tab" }, righe) ].concat(o.sotto || []));
+    var box = el("div", { class: "bc-sch tab", "data-fsmax": String(Math.min(30, Math.max(18, Math.round((window.innerHeight || 640) * 0.028)))) }, [ ritaglio(el, st, null, false), o.titolo ? el("div", { class: "bc-chi-sch", text: o.titolo }) : null, el("div", { class: "bc-tab" }, righe) ].concat(o.sotto || []));
     S.sch.appendChild(box);
     // tante risposte su un telefono piccolo: le scritte si stringono quanto basta per starci tutte
     // (si tiene già il posto per il tasto in basso, che compare quasi sempre col tabellone)
     stringiTab(box, S.vista.classList.contains("con-barra") ? 0 : 94);
-    if (window.ResizeObserver) new ResizeObserver(function () { if (box.isConnected) stringiTab(box, 0); }).observe(box);
+    if (window.ResizeObserver) { var rifT = 0; new ResizeObserver(function () { if (rifT) return; rifT = requestAnimationFrame(function () { rifT = 0; if (box.isConnected) stringiTab(box, 0); }); }).observe(box); }
     [350, 1000, 2200].forEach(function (ms) { setTimeout(function () { if (box.isConnected) stringiTab(box, 0); }, ms); });
     return righe;
   }
+  // fin dove si può scrivere: sopra la barra in basso (se c'è) e sopra la targhetta «👀 Guardi» di chi guarda
+  function limiteBasso() {
+    var b = document.querySelector(".st-barra.on"), gu = document.querySelector(".sg-guardo"), lim = null;
+    // (dove ARRIVA la barra: mentre sale scivolando la sua posizione sullo schermo è ancora più in basso)
+    if (b) lim = (b.offsetParent ? b.offsetParent.getBoundingClientRect().top + b.offsetTop : b.getBoundingClientRect().top) - 6;
+    if (gu && gu.offsetHeight) lim = Math.min(lim == null ? Infinity : lim, gu.getBoundingClientRect().top - 6);
+    return lim;
+  }
+  // la barra in basso è cambiata (es. «Votato! Aspettiamo gli altri…»): il maxischermo si rimette sopra (prima ci finiva sotto)
+  function rifaiSch(S) {
+    var go = function () {
+      var tab = S.sch && S.sch.querySelector(".bc-sch.tab"); if (tab) return stringiTab(tab, 0);
+      var pg = S.sch && S.sch.querySelector(".bc-sch"); if (pg && pg.querySelector(".bc-ritaglio.grande")) stringiPagina(pg);
+    };
+    go(); requestAnimationFrame(go); setTimeout(go, 400);
+  }
+  function barraB(S, nodi) { ST.barra(S, nodi); rifaiSch(S); }
   function stringiTab(box, riserva) {
-    var fs = 18, cs = getComputedStyle(box);
-    box.classList.remove("soloFacce", "minimo", "corto"); box.style.setProperty("--fs", fs + "px");
+    var fs = 18, cs = getComputedStyle(box), max = parseFloat(box.getAttribute("data-fsmax")) || 0;
+    box.classList.remove("snello", "soloFacce", "minimo", "corto"); box.style.setProperty("--fs", fs + "px"); box.style.paddingBottom = "";
     // lo spazio vero: fin sopra la barra in basso (o sopra «👀 Guardi»), misurata dov'è davvero; prima si contava il posto tenuto
     // da parte per la barra, più alto della barra stessa: a chi non vota restavano scritte piccole e spazio vuoto sotto (B)
     var spazio = box.clientHeight - riserva;
     if (box.isConnected) {
-      var b = document.querySelector(".st-barra.on"), gu = document.querySelector(".sg-guardo"), rb = box.getBoundingClientRect(), lim = null;
-      if (b) lim = b.getBoundingClientRect().top - 6;
-      if (gu && gu.offsetHeight) lim = Math.min(lim == null ? Infinity : lim, gu.getBoundingClientRect().top - 6);
+      var rb = box.getBoundingClientRect(), lim = limiteBasso();
       if (lim != null && rb.height) spazio = lim - rb.top;
+      // 📏 (14 dic 2026, ripasso: la targhetta «👀 Guardi» e la riga «Votato!» coprivano il fondo) il contenuto sta in mezzo allo
+      //   spazio LIBERO, non a tutto il riquadro: sotto si tiene vuoto il posto della barra e della targhetta
+      if (lim != null && rb.height && rb.bottom > lim) box.style.paddingBottom = Math.round(rb.bottom - lim) + "px";
     }
     var troppo = function () {   // quanto è alto il contenuto (dal primo all'ultimo pezzo visibile) rispetto allo spazio
       var k = [].filter.call(box.children, function (c) { return c.offsetHeight > 0; }); if (!k.length || !box.clientHeight) return false;
-      var ul = k[k.length - 1], alto = ul.offsetTop + ul.offsetHeight - k[0].offsetTop + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      var ul = k[k.length - 1], alto = ul.offsetTop + ul.offsetHeight - k[0].offsetTop + (parseFloat(cs.paddingTop) || 0);
       return alto > spazio + 1;
     };
-    while (troppo() && fs > 12) { fs--; box.style.setProperty("--fs", fs + "px"); }
+    // 🔠 (14 dic 2026) prima di rimpicciolire le risposte va via quello che serve meno: la testata del giornale, poi i nomi di chi
+    //   ha finito (resta l'avatar), poi le righe più fitte; le scritte scendono a 12 solo all'ultimo (prima chi guardava le leggeva a 12)
+    if (max > 18 && !troppo()) { while (fs < max) { fs++; box.style.setProperty("--fs", fs + "px"); if (troppo()) { fs--; box.style.setProperty("--fs", fs + "px"); break; } } return; }
+    while (troppo() && fs > 16) { fs--; box.style.setProperty("--fs", fs + "px"); }
+    if (troppo()) box.classList.add("snello");
     if (troppo()) box.classList.add("soloFacce");   // ancora troppo: chi ha finito si vede solo dall'avatar
+    while (troppo() && fs > 14) { fs--; box.style.setProperty("--fs", fs + "px"); }
     if (troppo()) box.classList.add("minimo");      // e le righe più fitte
+    while (troppo() && fs > 12) { fs--; box.style.setProperty("--fs", fs + "px"); }
     if (troppo()) box.classList.add("corto");       // e solo alla fine via la notizia (prima andava via subito: in 6 sul telefono piccolo la domanda spariva)
   }
   function tic(freq) {
@@ -586,19 +622,19 @@
     await ST.largo(S, 800);
     ST.terzo(S, null, "Le balle sono pronte!", "Ecco le risposte…", "🤥");
     ST.pubblico(S, "applauso");
-    await ST.dorme(1500); ST.viaTerzo(S);
+    await ST.dorme(600); ST.viaTerzo(S);
     await ST.suSchermo(S, 800);
     var titolo = st.t.el("div", { class: "bc-chi-sch", text: "📋 Ecco le risposte!" });
     var righe = tabellone(st, { entra: true, sotto: [ titolo ] });
     for (var k = 0; k < righe.length; k++) {
-      await ST.dorme(k ? 650 : 400);
+      await ST.dorme(k ? 350 : 300);
       if (!S.vivo()) return;
       righe[k].classList.remove("giu"); tic(520 + k * 40);
     }
-    await ST.dorme(600);
+    await ST.dorme(300);
     titolo.textContent = "🤫 Una sola è vera… quale?"; titolo.classList.add("pulsa");
     ST.FX.rullo(1.2);
-    await ST.dorme(1300);
+    await ST.dorme(800);
   }
   // i voti sul tabellone: accanto a ogni risposta compaiono gli avatar di chi l'ha votata
   async function mostraVoti(st) {
@@ -610,15 +646,15 @@
     for (var k = 0; k < righe.length; k++) {
       var chi = chiHaVotato(st, k);
       for (var q = 0; q < chi.length; q++) {
-        await ST.dorme(300);
+        await ST.dorme(250);
         if (!S.vivo()) return;
         righe[k]._voti.appendChild(fac(el, st.g[chi[q]])); tic(700 + q * 60);
       }
     }
-    await ST.dorme(700);
+    await ST.dorme(500);
     titolo.textContent = "🔍 E adesso… la verità!"; titolo.classList.add("pulsa");
     ST.pubblico(S, "piano");
-    await ST.dorme(900);
+    await ST.dorme(700);
   }
 
   async function turnoScrittura(st, i) {
@@ -932,7 +968,7 @@
       var titGente = el("div", { class: "bc-giro piccolo", text: votanti.length ? (sc.vera ? (st.d.amici ? "L'hanno capita" : "L'hanno trovata") : (votanti.length === 1 ? "Ci è cascato" : "Ci sono cascati")) : "" });
       var palco = el("div", { class: "bc-sch riv riv2" }, [
         el("div", { class: "bc-riv-testa" }, [ notizia ]),
-        el("div", { class: "bc-giro", text: etichetta + " · " + (votanti.length ? (votanti.length === 1 ? "1 voto" : votanti.length + " voti") : "nessun voto") }),
+        el("div", { class: "bc-giro" }, [ document.createTextNode(etichetta + " "), el("span", { class: "nw", text: "· " + (votanti.length ? (votanti.length === 1 ? "1 voto" : votanti.length + " voti") : "nessun voto") }) ]),
         el("div", { class: "bc-riv-centro" }, [ biglietto ]),
         el("div", { class: "bc-riv-gente" }, [ titGente, gente ]), sotto ]);
       S.sch.appendChild(palco); staSopraBarra(S, palco, 1, null, true);
@@ -981,6 +1017,8 @@
           var schede = sc.autori.map(function (a, n) { return el("div", { class: "bc-autore-sch" }, [ fac(el, st.g[a], "esulta"),
             el("div", { class: "tx" }, [ el("small", { text: sc.autori.length > 1 ? "L'hanno scritta in " + quanti(sc.autori.length) : "L'ha scritta" }), el("b", { text: st.g[a].nome }),
               el("span", { class: "pp", text: guadagno[n] ? "+" + fmtP(guadagno[n]) : "+0" }) ]) ]); });
+          // 🤝 (14 dic 2026) due (o più) hanno scritto la stessa balla: si legge bene che è di tutti e due, e i punti vanno a tutti
+          if (sc.autori.length > 1) sotto.appendChild(el("div", { class: "bc-stessa", text: "🤝 Stessa balla! L'hanno scritta " + (sc.autori.length === 2 ? "in due" : "in " + quanti(sc.autori.length)) + ": " + nomi(st, sc.autori) }));
           sotto.appendChild(el("div", { class: "bc-autore" }, schede));
           sc.autori.forEach(function (a, n) { if (guadagno[n]) setTimeout(function () { volaPunti(S, a, "+" + fmtP(guadagno[n]), schede[n], P(guadagno[n])); }, 450 + n * 150); });
         }
@@ -998,7 +1036,7 @@
     ST.fermaTimer(S); ST.vuota(S.sch);
     var righe = el("div", { class: "bc-ignorate" }), ride = st.ride && st.rideFn;
     lista.forEach(function (k, n) {
-      var sc = st.scelte[k], r = el("div", { class: "bc-ign" }, [ el("span", { class: "tx", text: vis(sc.testo) }), el("span", { class: "di", text: sc.autori.length ? nomi(st, sc.autori) : "🗞️ redazione" }),
+      var sc = st.scelte[k], r = el("div", { class: "bc-ign" }, [ el("span", { class: "tx", text: vis(sc.testo) }), el("span", { class: "di", text: sc.autori.length > 1 ? "🤝 " + nomi(st, sc.autori) + " · stessa balla" : sc.autori.length ? nomi(st, sc.autori) : "🗞️ redazione" }),
         ride ? bottoneRide(st, k, true) : null ]);
       r.style.animationDelay = (n * 0.12) + "s"; righe.appendChild(r);
     });
@@ -1076,16 +1114,16 @@
     var S = st.S, t = st.t, el = t.el;
     ST.viaBarra(S); ST.tutteNormali(S);
     await ST.largo(S, 900);
-    st.esito = calcola(st.scelte, st.voti, st.g.length, moltiplica(st.giro, st.giri, st.d.doppia), null, st.d.amici ? st.d.prot : null, st.ride ? st.risate : null);
+    st.esito = calcola(st.scelte, st.voti, st.g.length, moltiplica(st.giro, st.giri, st.d.doppia), null, st.d.amici ? st.d.prot : null, st.ride ? st.risate : null, st.g.filter(function (g) { return !g.via; }).length);
     for (var i = 0; i < st.g.length; i++) {
       var d = st.esito[i], piu = puntiDi(d);
       st.g[i].punti += piu; st.g[i].ultimo = piu; sommaTot(st.g[i].tot, d);
       ST.puntiLeggio(S, i, P(st.g[i].punti), S.L[i] && S.L[i].valore === P(st.g[i].punti) ? 0 : P(piu));   // (se i punti sono già arrivati volando, niente doppio «+»)
       ST.faccia(S, i, piu > 0 ? "esulta" : "triste");
-      await ST.dorme(320);
+      await ST.dorme(150);
     }
     ST.pubblico(S, "applauso");
-    await ST.dorme(1200); ST.tutteNormali(S);
+    await ST.dorme(500); ST.tutteNormali(S);
     var ordine = st.g.slice().sort(function (x, y) { return y.punti - x.punti; });
     var pos = function (g) { return 1 + st.g.filter(function (q) { return q.punti > g.punti; }).length; };   // a pari punti, stessa posizione
     if (st.giro + 1 >= st.giri) {
@@ -1099,10 +1137,17 @@
     ST.fermaTimer(S); ST.vuota(S.sch);
     var prossimoR = st.domande[st.giro + 1] || {}, ultimoR = moltiplica(st.giro + 1, st.giri) > 1;
     schermoClassifica(S, el, st.g.map(function (g) { return { g: g, nome: g.nome, punti: g.punti, ultimo: g.ultimo || 0 }; }),
-      { giro: st.giro + 1, giri: st.giri, finale: ultimoR && !!prossimoR.doppia, doppio: ultimoR && !prossimoR.doppia });
+      { giro: st.giro + 1, giri: st.giri, finale: ultimoR && !!prossimoR.doppia, doppio: ultimoR && !prossimoR.doppia, oro: oroPerClassifica(st, st.oro) });
     await ST.aspettaTasto(S, ultimoR ? "🔥 Avanti ▶" : "Prossima notizia ▶");
     st.giro += 1;
     round(st);
+  }
+  // 🏆 la Balla d'oro del round dentro la classifica (14 dic 2026): la balla, chi l'ha scritta, quante risate
+  function oroPerClassifica(st, oro, mioId) {
+    if (!oro || !oro.ks || !oro.ks.length || !st.scelte) return null;
+    var sc = st.scelte[oro.ks[0]]; if (!sc) return null;
+    var aut = (sc.autori || []).map(function (a) { return st.g[a]; }).filter(Boolean);
+    return { testo: vis(sc.testo), n: oro.n, autori: aut, tu: mioId != null && aut.some(function (g) { return g.id === mioId; }) };
   }
   function medaglia(p) { return ["🥇", "🥈", "🥉"][p - 1] || p + "°"; }
   // 🏁 la classifica dopo ogni round (20 nov 2026, il proprietario): posizioni, chi sale e chi scende, quanto ha preso ognuno,
@@ -1115,7 +1160,11 @@
     var max = Math.max(1, ord[0] ? ord[0].punti : 1), testa = ord[0], secondo = ord[1];
     var frase = "";
     if (testa && pos(testa, "prima") > 1 && testa.punti > (secondo ? secondo.punti : -1)) frase = "🔥 " + testa.nome + " passa in testa!";
-    else if (testa && secondo && testa.punti === secondo.punti) frase = "⚖️ " + testa.nome + " e " + secondo.nome + " appaiati in testa!";
+    else if (testa && secondo && testa.punti === secondo.punti) {   // (14 dic 2026: pari in tre diceva «Paky e Luca appaiati»)
+      var pari = ord.filter(function (x) { return x.punti === testa.punti; }), nn = pari.map(function (x) { return x.nome; });
+      frase = pari.length === ord.length ? "⚖️ Tutti appaiati in testa!" : pari.length > 3 ? "⚖️ In " + pari.length + " appaiati in testa!"
+        : "⚖️ " + nn.slice(0, -1).join(", ") + " e " + nn[nn.length - 1] + " appaiati in testa!";
+    }
     else if (testa && secondo) frase = "👑 " + testa.nome + " in testa · " + secondo.nome + " a −" + fmtP(testa.punti - secondo.punti);
     var sale = ord.filter(function (x) { return pos(x, "prima") - pos(x, "punti") >= 2; })[0];
     if (sale && sale !== testa) frase += (frase ? " · " : "") + "🚀 " + sale.nome + " vola su!";
@@ -1135,6 +1184,10 @@
       r.style.animationDelay = (k * 0.08) + "s";
       box.appendChild(r);
     });
+    if (o.oro) box.appendChild(el("div", { class: "bc-oro-cl" }, [ el("span", { class: "cp", text: "🏆" }),
+      el("div", { class: "tx" }, [ el("small", { text: "Balla d'oro del round · 😂 × " + o.oro.n }), el("b", { text: "«" + o.oro.testo + "»" }),
+        el("span", { class: "di", text: o.oro.autori.map(function (g) { return g.nome; }).join(" e ") + (o.oro.tu ? " (tu)" : "") + " +" + fmtP(1) }) ]),
+      el("span", { class: "fc" }, o.oro.autori.slice(0, 2).map(function (g) { return fac(el, g, "evviva"); })) ]));
     if (o.finale) box.appendChild(el("div", { class: "bc-annuncio" }, [ el("b", { text: "🔥 Adesso la Balla Finale" }), el("small", { text: "due pezzi mancanti, punti tripli: può cambiare tutto!" }) ]));
     else if (o.doppio) box.appendChild(el("div", { class: "bc-annuncio" }, [ el("b", { text: "🔥 Ultimo round" }), el("small", { text: "punti doppi: può cambiare tutto!" }) ]));
     S.sch.appendChild(box);
@@ -1339,17 +1392,20 @@
   var MIN_ON = 3, MAX_ON = 8;
   var TEMPO_SCRIVI = 75000, TEMPO_VOTA = 45000;   // quanto tempo c'è per scrivere e per votare
   var TEMPO_SCRIVI_FINALE = 100000;                 // la Balla Finale: due pezzi da inventare
-  var DURATA_SCELTA = 2200;                         // l'argomento scelto resta a vista, poi la notizia
+  var DURATA_SCELTA = 1400;                         // l'argomento scelto resta a vista, poi la notizia (14 dic 2026: da 2,2 a 1,4 s)
   var ANTICIPO = 1600;                              // la telecamera va sul leggio e si apre il foglio: poi parte il tempo
   var GRAZIA = 2500;                                // finito il tempo, aspetto i fogli che arrivano un po' in ritardo
-  var DURATA_NOTIZIA = 6500;
-  function durataRisposte(n) { return 2400 + 400 + n * 650 + 1900 + 1600; }   // le risposte che compaiono sul tabellone
-  function durataVoti(nv) { return 1600 + nv * 300 + 1600 + 1500; }          // i voti che compaiono sul tabellone
+  // ⏱️ (14 dic 2026, ripasso: «niente tempi morti») la notizia si legge anche sul foglio dove si scrive: qui basta l'annuncio.
+  //   Più tempo quando lo studio annuncia «Parliamo di…» o l'ultimo round
+  function durataNotizia(d, giro, giri) { return 3500 + (d && d.amici ? 2000 : 0) + (moltiplica(giro, giri, d && d.doppia) > 1 ? (d && d.doppia ? 2600 : 2000) : 0); }
+  function durataRisposte(n) { return 600 + 300 + (n - 1) * 350 + 300 + 800 + 600; }   // le risposte che compaiono sul tabellone (come presentaRisposte, più un margine)
+  function durataVoti(nv) { return nv * 250 + 1200 + 600; }                             // i voti che compaiono sul tabellone (come mostraVoti, più un margine)
   function durataPasso(nVoti, vera) { return (vera ? 7200 : 5600) + nVoti * 380; }
-  function durataPunti(n) { return 4000 + n * 320 + 12000; }                 // i punti sui leggii, poi 12 secondi di classifica
+  var SEC_CLASSIFICA = 7000;   // la classifica del round (14 dic 2026: da 12 a 7 secondi; «⏩ Avanti» la salta)
+  function durataPunti(n, oro) { return 1000 + n * 150 + SEC_CLASSIFICA + (oro ? 2500 : 0); }   // i punti sui riquadri, poi la classifica (con la Balla d'oro dentro)
   var RIDE_IN_PIU = 2500;            // «Che balla!»: un po' più di tempo su ogni balla scoperta, per toccare 😂
   var DURATA_IGNORATE_RIDE = 5600;   // e sulle balle a cui non ha creduto nessuno (20 nov 2026: in breve, prima delle altre)
-  var DURATA_ORO = 5600;             // la Balla d'oro del round sul maxischermo
+  var DURATA_ORO = 4500;             // la Balla d'oro dell'ultimo round sul maxischermo (gli altri round: dentro la classifica)
 
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   function senzaRete(t) {
@@ -1495,10 +1551,10 @@
       if (f === "categoria" && H.cat) {   // «🎯 Sceglie chi è ultimo»: già scelto si va alla notizia, se no il tempo riparte (stesso argomenti, stessa persona)
         H.rif++;
         if (H.cat.k != null) return dopoCategoria();
-        H.scadenza = Date.now() + TEMPO_CAT + ANTICIPO; bd(); return dopo(TEMPO_CAT + ANTICIPO + GRAZIA, aCaso);
+        H.scadenza = Date.now() + TEMPO_CAT; bd(); return dopo(TEMPO_CAT + 400, aCaso);
       }
       if (f === "apertura" || !H.d) return nuovoRound();
-      if (f === "notizia" || f === "scrittura") { H.rif++; H.saltato = null; H.fase = "notizia"; bd(); return dopo(DURATA_NOTIZIA, scrittura); }
+      if (f === "notizia" || f === "scrittura") { H.rif++; H.saltato = null; H.fase = "notizia"; bd(); return dopo(durataNotizia(H.d, H.giro, H.giri), scrittura); }
       if (f === "risposte" || f === "voto") {   // le risposte di nuovo sul tabellone, poi si vota (chi aveva votato ha già fatto)
         H.rif++; H.fatti = {}; Object.keys(H.voti).forEach(function (id) { H.fatti[id] = 1; });
         H.fase = "risposte"; bd(); return dopo(durataRisposte(H.scelte.length), votazione);
@@ -1548,15 +1604,16 @@
       if (H.piano[H.giro] === "n" && H.sceglie && presenti().length >= 2 && treCategorie().length) return categoria();
       H.d = domandaDelRound();
       H.fase = "notizia"; bd();
-      dopo(DURATA_NOTIZIA, scrittura);
+      dopo(durataNotizia(H.d, H.giro, H.giri), scrittura);
     }
     // «🎯 Sceglie chi è ultimo»: chi ha meno punti sceglie l'argomento tra tre (TEMPO_CAT, poi a caso); poi la notizia
     function categoria() {
       var ch = chiSceglie(presenti());
       ch.g.nScelte = (ch.g.nScelte || 0) + 1;
       H.d = null; H.cat = { chi: ch.g.id, opz: treCategorie(), k: null, perche: ch.perche };
-      H.fase = "categoria"; H.scadenza = Date.now() + TEMPO_CAT + ANTICIPO; bd();
-      dopo(TEMPO_CAT + ANTICIPO + GRAZIA, aCaso);
+      // (14 dic 2026: 12 secondi come dice la regola; prima col margine della telecamera erano 16-18)
+      H.fase = "categoria"; H.scadenza = Date.now() + TEMPO_CAT; bd();
+      dopo(TEMPO_CAT + 400, aCaso);
     }
     function aCaso() { if (H.fase === "categoria" && H.cat && H.cat.k == null) sceltaCat(null, Math.floor(Math.random() * H.cat.opz.length)); }
     function sceltaCat(id, k) {
@@ -1569,14 +1626,14 @@
     function dopoCategoria() {
       H.d = notiziaDi(H.cat.opz[H.cat.k]) || domandaDelRound();
       H.fase = "notizia"; bd();
-      dopo(DURATA_NOTIZIA, scrittura);
+      dopo(durataNotizia(H.d, H.giro, H.giri), scrittura);
     }
     // il protagonista non ha scritto la sua verità (tempo finito o uscito): si passa a una notizia, stesso round
     function siPassaAUnaNotizia() {
       var p = pById(H.d.prot); H.saltato = p ? p.nome : "Il protagonista";
       H.d = H.notizie.shift() || scegliDomande(1)[0]; H.rif++; pulisciRound();
       H.fase = "notizia"; bd();
-      dopo(DURATA_NOTIZIA + 2600, scrittura);
+      dopo(durataNotizia(H.d, H.giro, H.giri) + 2600, scrittura);
     }
     function scrittura() {
       var ms = H.d && H.d.doppia ? TEMPO_SCRIVI_FINALE : TEMPO_SCRIVI;
@@ -1640,28 +1697,30 @@
       k = Number(k);
       if (!H.ride || H.fase !== "rivela" || !(k >= 0 && k < H.scelte.length) || H.scelte[k].vera) return;
       var i = iDi(id), p = H.players[i];
-      if (p ? p.via : H.guarda.indexOf(id) < 0 && !prossimo(id)) return;   // (chi aspetta il round dopo ride anche lui)
+      if (p && p.via) return;   // (chi guarda, nella Sala o col link, e chi aspetta il round dopo ride anche lui: 14 dic 2026)
       if (i >= 0 && H.scelte[k].autori.indexOf(i) >= 0) return;
       var l = H.risate[k] || (H.risate[k] = []); if (l.indexOf(id) >= 0) return;
       l.push(id); bd();
     }
     function contaRisate() { return H.scelte.map(function (_, k) { return (H.risate[k] || []).length; }); }
     // finita la rivelazione: la Balla d'oro del round (se qualcuno ha riso), poi i punti
+    function contaVoti() { var c = H.scelte.map(function () { return 0; }); H.players.forEach(function (p) { var v = H.voti[p.id]; if (v != null && c[v] != null) c[v]++; }); return c; }
     function dopoRivela() {
-      H.oro = H.ride ? calcolaOro(H.scelte, contaRisate()) : null;
-      if (!H.oro) return punti();
+      H.oro = H.ride ? calcolaOro(H.scelte, contaRisate(), contaVoti(), presenti().length) : null;
+      // (14 dic 2026) la Balla d'oro sta dentro la classifica del round; solo l'ultimo round, che va dritto al podio, ha la sua schermata
+      if (!H.oro || H.giro + 1 < H.giri) return punti();
       H.fase = "oro"; bd();
       dopo(DURATA_ORO, punti);
     }
     function punti() {
       ferma();
       var esito = calcola(H.scelte, H.players.map(function (p) { return H.voti[p.id] != null ? H.voti[p.id] : null; }), H.players.length,
-        moltiplica(H.giro, H.giri, H.d.doppia), votanti().length, H.d.amici ? iDi(H.d.prot) : null, H.ride ? contaRisate() : null);
+        moltiplica(H.giro, H.giri, H.d.doppia), votanti().length, H.d.amici ? iDi(H.d.prot) : null, H.ride ? contaRisate() : null, presenti().length);
       H.ultimo = {};
       H.players.forEach(function (p, i) { if (p.via) return; var d = puntiDi(esito[i]); p.punti += d; H.ultimo[p.id] = d; sommaTot(p.tot || (p.tot = nuoviTot()), esito[i]); });
       if (H.giro + 1 >= H.giri) return fine();
       // la classifica del round: si va avanti col conto alla rovescia, o subito se più di metà tocca «⏩ Avanti»
-      var dur = durataPunti(H.players.length);
+      var dur = durataPunti(H.players.length, !!H.oro);
       H.avanti = []; H.fase = "punti"; H.scadenza = Date.now() + dur; bd();   // (la foto dice anche se il prossimo è la Balla Finale: prossimaFinale)
       dopo(dur, prossimo);
     }
@@ -1760,7 +1819,7 @@
         },
         // (solo se il primo collegamento non riesce)
         onErrore: function () { errore(t, "Problema di collegamento. Controlla la connessione e riprova."); }
-      });
+      }, { mosseGuarda: ["ride"] });   // (chi guarda col link può toccare 😂: il resto delle sue mosse il collegamento non lo manda)
     }
   }
 
@@ -1852,7 +1911,7 @@
     st.risate = st.scelte.map(function (_, k) { var l = (vm.risate || [])[k] || []; return l.length + (R.mie[kR + "|" + k] && l.indexOf(R.cb.myId) < 0 ? 1 : 0); });
     st.hoRiso = mieR;
     st.miaBalla = function (sc) { return io >= 0 && (sc.autori || []).indexOf(io) >= 0; };
-    var me = vm.players[io], guardo = (vm.guarda || []).indexOf(R.cb.myId) >= 0 || (vm.prossimi || []).indexOf(R.cb.myId) >= 0;
+    var me = vm.players[io], guardo = (vm.guarda || []).indexOf(R.cb.myId) >= 0 || (vm.prossimi || []).indexOf(R.cb.myId) >= 0 || (!me && conTarga(R.t));
     st.rideFn = !(me ? !me.via : guardo) ? null : function (k) {   // (chi è uscito non ride; chi guarda nella Sala e chi aspetta il round dopo sì)
       if (mieR(k) || R.vm.fase !== "rivela") return false;
       R.mie[kR + "|" + k] = 1; st.risate[k]++; R.cb.onRide(k); return true;
@@ -1989,14 +2048,14 @@
     ST.testoLeggio(S, io, testo ? "✅ fatto" : "😶 niente"); ST.faccia(S, io, testo ? "esulta" : "triste");
     await ST.suSchermo(S, 800);
     ST.faccia(S, io, null);
-    if (R.vm.fase === "scrittura") ST.barra(S, [ el("p", { class: "bc-attesa", text: testo ? (vero ? "Fatto! Aspettiamo gli altri…" : "✅ La tua balla: «" + vis(testo) + "». Aspettiamo gli altri…") : "⏰ Tempo scaduto: salti questa balla, ma puoi votare" }), faccineB(R.t) ]);
+    if (R.vm.fase === "scrittura") barraB(S, [ el("p", { class: "bc-attesa", text: testo ? (vero ? "Fatto! Aspettiamo gli altri…" : "✅ La tua balla: «" + vis(testo) + "». Aspettiamo gli altri…") : "⏰ Tempo scaduto: salti questa balla, ma puoi votare" }), faccineB(R.t) ]);
   }
   // chi non scrive/vota adesso (guarda, oppure ha già finito): una riga e le faccine, mentre gli altri finiscono
   function attesaOnline(R, guardo) {
     var S = R.S, el = R.t.el, f = R.vm.fase;
     if (!S.vivo() || (f !== "scrittura" && f !== "voto")) return;
     var miaQui = !guardo && f === "scrittura" && MIA && MIA.dom === R.vm.domanda ? MIA.testo : "";
-    ST.barra(S, [ el("p", { class: "bc-attesa", text: !guardo ? (miaQui ? "✅ La tua balla: «" + vis(miaQui) + "». Aspettiamo gli altri…" : "Fatto! Aspettiamo gli altri…") : testoGuardo(R) }), faccineB(R.t) ]);
+    barraB(S, [ el("p", { class: "bc-attesa", text: !guardo ? (miaQui ? "✅ La tua balla: «" + vis(miaQui) + "». Aspettiamo gli altri…" : "Fatto! Aspettiamo gli altri…") : testoGuardo(R) }), faccineB(R.t) ]);
   }
   // chi guarda: se intanto l'host l'ha messo tra chi gioca dal round dopo, la riga lo dice (cambia solo la scritta)
   // (12 nov 2026: senza la telecamera la riga si scrive prima che arrivi la foto con «prossimi»)
@@ -2023,7 +2082,7 @@
     if (io < 0 || !me || me.via || (!riprova && (vm.fatti || []).indexOf(cb.myId) >= 0)) { await ST.suSchermo(S, 800); attesaOnline(R, io < 0 || !me || me.via); return; }
     if (eProt(st, io)) {   // «Parliamo di te» e la domanda è su di me: la verità la so, non voto
       ST.testoLeggio(S, io, "🤫 la sa"); await ST.suSchermo(S, 800);
-      if (R.vm.fase === "voto") ST.barra(S, [ el("p", { class: "bc-attesa", text: "🤫 La domanda è su di te: non voti. Guarda chi ci casca!" }), faccineB(R.t) ]);
+      if (R.vm.fase === "voto") barraB(S, [ el("p", { class: "bc-attesa", text: "🤫 La domanda è su di te: non voti. Guarda chi ci casca!" }), faccineB(R.t) ]);
       return;
     }
     ST.accendiSolo(S, io); ST.testoLeggio(S, io, "🗳️ vota");
@@ -2035,7 +2094,7 @@
     ST.testoLeggio(S, io, k != null ? "✅ votato" : "😶 niente"); ST.faccia(S, io, "pensa");
     await ST.suSchermo(S, 800);
     ST.faccia(S, io, null);
-    if (R.vm.fase === "voto") ST.barra(S, [ el("p", { class: "bc-attesa", text: k != null ? "Votato! Aspettiamo gli altri…" : "Aspettiamo gli altri…" }), faccineB(R.t) ]);
+    if (R.vm.fase === "voto") barraB(S, [ el("p", { class: "bc-attesa", text: k != null ? "Votato! Aspettiamo gli altri…" : "Aspettiamo gli altri…" }), faccineB(R.t) ]);
   }
   // chi ha già finito: le spunte sotto il maxischermo e sui leggii (si rifanno solo se cambia qualcosa)
   function aggiornaFatti(R, vm, cosa, forza) {
@@ -2064,10 +2123,10 @@
       var d = tot[p.id] || 0;
       ST.puntiLeggio(S, i, P(p.punti), S.L[i] && S.L[i].valore === P(p.punti) ? 0 : P(d));
       ST.faccia(S, i, d > 0 ? "esulta" : "triste");
-      await ST.dorme(320);
+      await ST.dorme(150);
     }
     ST.pubblico(S, "applauso");
-    await ST.dorme(1200); ST.tutteNormali(S);
+    await ST.dorme(500); ST.tutteNormali(S);
   }
   function ordineB(vm) { return vm.players.filter(function (p) { return !p.via; }).sort(function (x, y) { return y.punti - x.punti; }); }
   async function classificaOnline(R, vm) {
@@ -2076,7 +2135,7 @@
     ST.fermaTimer(S); ST.vuota(S.sch);
     var ultimoR = moltiplica(vm.giro + 1, vm.giri) > 1;
     schermoClassifica(S, el, ordineB(vm).map(function (p) { return { g: p, nome: p.nome, punti: p.punti, ultimo: tot[p.id] || 0, tu: p.id === cb.myId }; }),
-      { giro: vm.giro + 1, giri: vm.giri, finale: ultimoR && !!vm.prossimaFinale, doppio: ultimoR && !vm.prossimaFinale });
+      { giro: vm.giro + 1, giri: vm.giri, finale: ultimoR && !!vm.prossimaFinale, doppio: ultimoR && !vm.prossimaFinale, oro: oroPerClassifica({ scelte: vm.scelte || [], g: vm.players }, vm.oro, cb.myId) });
     // "Si va avanti tra 12…" per tutti (il tempo lo tiene l'host); «⏩ Avanti» a chi gioca: si parte subito se lo tocca più di metà
     var sec = Math.max(1, Math.round(((R.vm.rimMs || 12000) - (Date.now() - R.vmTs)) / 1000)), k = "bc-notizia|" + vm.sessione + "|" + vm.giro;
     var conto = el("p", { class: "bc-attesa" }), me = vm.players[idxDi(vm, cb.myId)], bAv = null;
@@ -2144,6 +2203,27 @@
   // =========================================================
   //  LO STILE (prefisso bc-)
   // =========================================================
+  // 🖥️ SUL COMPUTER (14 dic 2026, ripasso): la Balla a schermo largo. Solo col mouse e lo schermo largo (la stessa media di
+  //   SG.computer()): telefoni e tablet non cambiano. Niente zoom né transform: le cose sono più larghe e le scritte più grandi.
+  //   PC_LARGO = false: la colonna di prima
+  var PC_LARGO = true;
+  var CSS_PC = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" + [
+    "#app:has(> .schermata.g-balla .st-vista){max-width:min(var(--col-largo),1180px)} .g-balla .st-barra{padding-left:max(14px,calc(50% - 410px));padding-right:max(14px,calc(50% - 410px))}",
+    ".g-balla .st-vista{max-width:none}",
+    ".g-balla :is(.bc-ritaglio,.bc-tab,.bc-big,.bc-riv-testa,.bc-ignorate,.bc-clas2,.bc-podio,.bc-premi-lista,.bc-premio-riga,.bc-cats,.bc-fatti){max-width:820px}",
+    ".g-balla .bc-sch.riv2 .bc-big{max-width:820px}.g-balla .bc-riv-testa .bc-notizia{font-size:24px}",
+    ".g-balla .bc-carta{max-width:820px}",
+    ".g-balla .bc-carta:not(.piccola):not(.stretta):not(.mini):not(.tastiera)>.bc-ritaglio .bc-notizia{font-size:30px}.g-balla .bc-carta .bc-penna{font-size:30px}",
+    ".g-balla .bc-chi{font-size:24px}.g-balla .bc-chi .fac{width:52px;height:52px}.g-balla .bc-carta>.bc-et{font-size:20px}.g-balla .bc-et{font-size:16px}",
+    ".g-balla .bc-scelte:not(.tante) .bc-scelta .n{width:32px;height:32px;font-size:16px}",
+    ".g-balla .bc-chi-sch{font-size:30px}.g-balla .bc-giro{font-size:17px}",
+    ".g-balla .bc-fatti>span{font-size:19px}.g-balla .bc-fatti .fac{width:38px;height:38px}",
+    ".g-balla .bc-ign .tx{font-size:26px}.g-balla .bc-ign .di{font-size:16px}",
+    ".g-balla .bc-cat-c{font-size:28px;min-height:92px}.g-balla .bc-cat-c .ic{font-size:42px}",
+    ".g-balla .bc-clas2 .bc-cl .nm b{font-size:22px}.g-balla .bc-clas2 .bc-cl .pt{font-size:28px}.g-balla .bc-clas2 .bc-cl .fac{width:54px;height:54px}.g-balla .bc-frase{font-size:20px}",
+    ".g-balla .bc-premio-riga .cosa b{font-size:22px}.g-balla .bc-premio-riga .cosa small{font-size:15px}.g-balla .bc-gradino .nm{font-size:19px}",
+    ".g-balla .bc-attesa{font-size:18px}"
+  ].join("") + "}";
   function assicuraStile() {
     if (document.getElementById("sg-balla-css")) return;
     var s = document.createElement("style"); s.id = "sg-balla-css";
@@ -2381,8 +2461,26 @@
       ".bc-fine .bc-premio-riga{padding:7px 10px}.bc-fine .bc-premio-riga .ic{font-size:28px}.bc-fine .bc-premio-riga .chi{flex-direction:row}.bc-fine .bc-premio-riga .chi .fac{width:34px;height:34px;margin-left:-6px;box-shadow:0 0 0 2px #151a2e}",
       ".bc-scelta{font-size:clamp(17px,calc(var(--alt,640px) * .029),22px)}.bc-carta.piccola .bc-scelte:not(.tante) .bc-scelta{font-size:var(--fs,16px)}",
       ".bc-carta.larga .bc-scelta{font-size:var(--fsg,22px);padding:calc(var(--fsg,22px) * .5) 14px;gap:12px}.bc-carta.larga .bc-scelta .n{width:calc(var(--fsg,22px) * 1.25);height:calc(var(--fsg,22px) * 1.25);font-size:calc(var(--fsg,22px) * .6)}.bc-carta.larga .bc-scelte{gap:calc(var(--fsg,22px) * .4)}",
-      "@media (prefers-reduced-motion:reduce){.bc-autore-sch,.bc-gradino,.bc-ritaglio.stampata .bc-buco.pieno{animation:none}.bc-volapunti{transition:none}}"
-    ].join("");
+      "@media (prefers-reduced-motion:reduce){.bc-autore-sch,.bc-gradino,.bc-ritaglio.stampata .bc-buco.pieno{animation:none}.bc-volapunti{transition:none}}",
+      // 📏 IL RIPASSO (14 dic 2026): niente coperto, niente vuoti sui telefoni alti (le cose crescono con l'altezza: sui telefoni piccoli restano come prima)
+      ".bc-sch.con-terzo{padding-bottom:62px}",   // l'annuncio «Parliamo di…» / «Ultimo round» in basso non copre i nomi
+      ".bc-sch.tab.snello .bc-testata,.bc-sch.tab.snello .bc-griga{display:none}",
+      ".bc-giro .nw{white-space:nowrap}",
+      ".bc-chi-sch{font-size:clamp(22px,calc(var(--alt,640px) * .03),28px)}",
+      ".bc-cats{gap:clamp(10px,calc(var(--alt,640px) * .016),18px)}.bc-cat-c{min-height:clamp(62px,calc(var(--alt,640px) * .095),96px);font-size:clamp(21px,calc(var(--alt,640px) * .03),28px)}.bc-cat-c .ic{font-size:clamp(30px,calc(var(--alt,640px) * .046),42px)}",
+      ".bc-chi-cat .fac{width:clamp(46px,calc(var(--alt,640px) * .07),64px);height:clamp(46px,calc(var(--alt,640px) * .07),64px)}.bc-perche{font-size:clamp(15px,calc(var(--alt,640px) * .02),19px)}",
+      ".bc-carta:not(.piccola):not(.stretta):not(.mini):not(.tastiera)>.bc-ritaglio .bc-notizia{font-size:clamp(19px,calc(var(--alt,640px) * .03),28px)}",
+      ".bc-carta:not(.tastiera) .bc-scrivi:not(.doppia) .bc-penna{font-size:clamp(22px,calc(var(--alt,640px) * .032),30px)}",
+      ".bc-clas2{gap:clamp(8px,calc(var(--alt,640px) * .012),14px)}.bc-clas2 h2{font-size:clamp(24px,calc(var(--alt,640px) * .034),32px)}.bc-clas2:not(.tanti) .bc-cl .fac{width:clamp(40px,calc(var(--alt,640px) * .058),56px);height:clamp(40px,calc(var(--alt,640px) * .058),56px)}.bc-clas2:not(.tanti) .bc-cl .nm b{font-size:clamp(17px,calc(var(--alt,640px) * .024),22px)}.bc-clas2 .bc-cl .nm small{font-size:clamp(12px,calc(var(--alt,640px) * .016),15px)}",
+      ".bc-fine{padding-bottom:12px}.bc-fine .bc-premio-riga .cosa b{font-size:clamp(18px,calc(var(--alt,640px) * .024),22px)}.bc-fine .bc-premio-riga .cosa small{font-size:clamp(13px,calc(var(--alt,640px) * .016),15px)}.bc-gradino .nm{font-size:clamp(15px,calc(var(--alt,640px) * .02),19px)}",
+      // 🏆 la Balla d'oro del round dentro la classifica
+      ".bc-oro-cl{display:flex;align-items:center;gap:10px;margin-top:4px;padding:8px 10px;border-radius:14px;background:linear-gradient(135deg,rgba(255,224,102,.2),rgba(255,194,71,.08));box-shadow:inset 0 0 0 1.5px var(--n-monete);text-align:left;animation:bcPop .45s .3s cubic-bezier(.3,1.6,.5,1) both}",
+      ".bc-oro-cl .cp{font-size:30px;flex:0 0 auto}.bc-oro-cl .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}",
+      ".bc-oro-cl small{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--n-monete)}.bc-oro-cl b{font-size:clamp(16px,calc(var(--alt,640px) * .024),21px);overflow-wrap:anywhere}.bc-oro-cl .di{font-size:13px;font-weight:800;color:#6ff0a6}",
+      ".bc-oro-cl .fc{display:flex;flex:0 0 auto}.bc-oro-cl .fc .fac{width:38px;height:38px;border-radius:50%;overflow:hidden;margin-left:-8px;box-shadow:0 0 0 2px var(--n-monete)}",
+      // 🤝 due hanno scritto la stessa balla
+      ".bc-stessa{font-size:clamp(15px,calc(var(--alt,640px) * .022),19px);font-weight:900;color:#ffd36b;background:rgba(255,194,71,.14);box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.55);border-radius:99px;padding:6px 14px;animation:bcPop .4s .1s both}"
+    ].join("") + (PC_LARGO || window.__pcLargo === true ? CSS_PC : "");
     document.head.appendChild(s);
   }
 

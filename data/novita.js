@@ -9,6 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 610,
+    data: "14 dicembre 2026",
+    titolo: "🤥 La Balla Colossale più svelta e più chiara",
+    descrizione: [
+      "⏱️ Meno attese a ogni round: la notizia, le risposte che compaiono e i voti vanno più svelti, la classifica dura 7 secondi (o meno, con «⏩ Avanti») e chi sceglie l'argomento ha davvero 12 secondi.",
+      "🏆 La Balla d'oro ora è una sola a round e serve almeno 2 😂 (in 3 ne basta una). A pari risate vince la balla che ha ingannato più amici. Si vede dentro la classifica, senza una schermata in più.",
+      "🤝 Quando due scrivono la stessa balla, alla rivelazione si legge bene: «Stessa balla! L'hanno scritta in due».",
+      "🤫 In «Parliamo di te», se scrivi proprio la risposta dell'amico, vedi lo stesso avviso di sempre: niente più frasi che ti confermano la verità.",
+      "😂 Anche chi guarda col link può ridere delle balle.",
+      "📱 Niente più scritte coperte sul telefono piccolo, e sui telefoni grandi le cose sono più grandi. Sul computer la Balla si gioca a schermo largo.",
+      "📰 Notizie ripulite: via quelle che sanno tutti e quelle che si indovinano dalla frase, corrette quattro notizie e cambiate le balle della redazione che si riconoscevano."
+    ]
+  },
+  {
     v: 609,
     data: "13 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: si sceglie tutti insieme",
