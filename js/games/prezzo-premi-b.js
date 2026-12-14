@@ -596,10 +596,10 @@
   function metti(t, x, y, g) { t.style.transform = "translate(" + (x - g.d / 2).toFixed(1) + "px," + (y - g.d / 2).toFixed(1) + "px)"; }
 
   PREMI.plinko = {
-    nome: "Plinko", icona: "🟡", ordine: 5,
+    nome: "La Cascata", icona: "🟡", ordine: 5,
     regola: "Ogni prezzo indovinato vale +50 e un gettone. Poi lasciali cadere: in mezzo c'è il 200!",
     aiuto: "🤔 Indovina e vinci i gettoni",   // (21 nov 2026, scelta C: nel pannello questa frase, il nome del gioco è già in alto)
-    spiega: "Tre domande: dei due prezzi, qual è quello giusto? Ogni risposta giusta vale 50 punti e un gettone. Poi lasci cadere i gettoni nel Plinko: la casella in mezzo vale 200!",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
+    spiega: "Tre domande: dei due prezzi, qual è quello giusto? Ogni risposta giusta vale 50 punti e un gettone. Poi lasci cadere i gettoni nella Cascata: la casella in mezzo vale 200!",   // (25 ott 2026: la spiegazione chiara, nella scelta del gioco e prima di giocare)
     // (20 nov 2026, il proprietario: «più tempo per la spiegazione… così chi non gioca capisce bene»: come si gioca, un esempio, i punti)
     frase: "Tre volte, scegli il prezzo giusto tra due: più indovini, più gettoni. *Dove cadono, sono punti!*",   // (28 nov 2026, il proprietario: «una spiegazione chiara al volo», scelta A: una frase sola al posto di fai/es/pt; tra * * la parte in giallo; niente conti dei punti)
     min: 1, max: 8, locale: true,
@@ -679,7 +679,7 @@
       var el = A.el, pub = A.pub || {};
       A.sch.classList.add("pzb-fitto");
       var box = el("div", { class: "pzb-pl-board" }), chips = el("div", { class: "pzb-pl-chips" }), ch = {}, attesa = {};
-      A.sch.appendChild(A.testa("Plinko"));
+      A.sch.appendChild(A.testa("La Cascata"));
       A.sch.appendChild(box);
       A.sch.appendChild(chips);
       A.giocatori.forEach(function (g) {
@@ -856,7 +856,7 @@
       var el = A.el, riv = A.riv || {}, gett = riv.gett || [], ids = riv.ids || [], punti = A.punti || {};
       A.sch.classList.add("pzb-fitto");
       var box = el("div", { class: "pzb-pl-board" }), chips = el("div", { class: "pzb-pl-chips" }), banner = el("div", { class: "pz-sotto", text: "Tutti i gettoni cadono insieme!" });
-      A.sch.appendChild(A.testa("Plinko"));
+      A.sch.appendChild(A.testa("La Cascata"));
       A.sch.appendChild(box); A.sch.appendChild(chips); A.sch.appendChild(banner);
       var tot = {}, ch = {}, giusti = riv.giusti || {};
       ids.forEach(function (id) {

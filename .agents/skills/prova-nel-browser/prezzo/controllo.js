@@ -261,7 +261,7 @@
       if (!ch) no("Paky non vede l'offerta di Luca da toccare per il «+1 €»");
       tocca(P, ch);
       var atteso = r2(mio + (pr < 20 ? 0.1 : 1));
-      if (dispDi(P) !== P.SGPrezzoScena.fmtE(atteso)) no("«+1 €»: il display di Paky dice «" + dispDi(P) + "» invece di «" + P.SGPrezzoScena.fmtE(atteso) + "»");
+      if (dispDi(P).replace(/\u00a0/g, " ") !== P.SGPrezzoScena.fmtE(atteso).replace(/\u00a0/g, " ")) no("«+1 €»: il display di Paky dice «" + dispDi(P) + "» invece di «" + P.SGPrezzoScena.fmtE(atteso) + "»");
       tocca(P, P.document.querySelector(".pz-pan.su .pz-ok"));
       if (!await W.aspetta(function () { return H.sotto === "rivela"; }, 8000)) no("con tutti e due che hanno offerto non si va subito alla rivelazione");
       if (atteso <= pr + marg(pr) && !(H.esito.cattivo && H.esito.cattivo.chi === "host")) no("il «+1 €» cattivo non è stato visto: " + JSON.stringify(H.esito));

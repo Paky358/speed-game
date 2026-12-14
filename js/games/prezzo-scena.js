@@ -20,7 +20,7 @@
     v = tondo2(v);
     var intero = Math.floor(Math.abs(v) + 1e-9), cent = Math.round((Math.abs(v) - intero) * 100);
     var s = fmtN(intero) + (cent ? "," + (cent < 10 ? "0" : "") + cent : "");
-    return (v < 0 ? "−" : "") + s + (senzaEuro ? "" : " €");
+    return (v < 0 ? "−" : "") + s + (senzaEuro ? "" : "\u00a0€");   // (14 dic 2026: lo spazio che non va a capo, mai «69.266 / €»)
   }
   // il "passo" di arrotondamento di un prezzo (per il PREZZO GIUSTO e per i prezzi che fa il gioco)
   function passo(p) { p = +p || 0; return p < 2 ? 0.05 : p < 20 ? 0.1 : p < 100 ? 1 : p < 1000 ? 5 : p < 10000 ? 50 : 500; }
@@ -177,7 +177,7 @@
   function scheda(el, prod, opz) {
     opz = opz || {}; prod = prod || {};
     var c = CAT[prod.cat] || null;
-    var box = el("div", { class: "pz-scheda" + (opz.piccola ? " piccola" : "") + (opz.cls ? " " + opz.cls : "") });
+    var box = el("div", { class: "pz-scheda" + (opz.piccola ? " piccola" : "") + (opz.cls ? " " + opz.cls : "") + (prod.f ? "" : " senza-foto") });   // (14 dic 2026: senza foto la scheda grande non resta un riquadro bianco enorme)
     if (c && !opz.senzaCat) { var ch = el("span", { class: "pz-cat", text: c.ic + " " + (opz.piccola ? c.corto : c.nome) }); ch.style.setProperty("--cc", c.col); box.appendChild(ch); }
     box.appendChild(figura(el, prod, "pz-foto", 500, "pz-emo"));
     box.appendChild(el("div", { class: "pz-nome", text: prod.nome || "" }));
@@ -285,7 +285,7 @@
           FORME.forEach(function (f) {
             metti(c, f); if (!ciStanno()) return;
             var s = foto(f); if (s < 0) return;
-            s += BONUS[f] + (c === 2 && n >= 3 ? 12 : 0);
+            s += BONUS[f] + (c === 2 && n >= 4 ? 12 : 0);   // (14 dic 2026, ripasso: in 3 niente spinta alle due colonne: il terzo, largo da solo, restava un riquadro bianco enorme con la foto piccola)
             if (!best || s > best.s) best = { c: c, f: f, s: s };
           });
         });
@@ -493,7 +493,8 @@
     ["7", "8", "9", "0"].forEach(function (d) { tasto(d, "", function () { aggiungi(d); }); });
     tasti.appendChild(ok);
     premi(canc, togli);
-    premi(ok, function () {
+    premi(ok, invia);
+    function invia() {
       if (fatto || chiuso || ok.disabled || attende) return;
       var v = valore(); if (!v) return;
       vibra(12);
@@ -501,7 +502,7 @@
       if (opz.continuo) { attende = true; mostra(); if (opz.onOk && opz.onOk(v) === false) { attende = false; mostra(); } return; }
       if (opz.onOk && opz.onOk(v) === false) return;
       fatto = v; mostra();
-    });
+    }
     // a vista: le offerte già date, da toccare per fare «+1 €» (o +0,10 € sui prodotti coi centesimi)
     function offerte(lista) {
       while (riga.firstChild) riga.removeChild(riga.firstChild);
@@ -521,6 +522,21 @@
     }
     var box = el("div", { class: "pz-tast" }, (opz.sopra || []).concat([ riga, disp, tasti ]));
     offerte(opz.offerte || []); mostra();
+    // (14 dic 2026, ripasso) sul computer il prezzo si scrive anche con la tastiera vera: cifre, virgola (o punto), cancella, Invio.
+    // Vale solo per il tastierino che si vede (pannello su); quando il tastierino sparisce l'ascolto si toglie da solo.
+    function tastiera(e) {
+      if (!box.isConnected) { document.removeEventListener("keydown", tastiera, true); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey || !box.offsetParent || getComputedStyle(box).visibility === "hidden" || box.getBoundingClientRect().top >= (window.innerHeight || 0)) return;
+      var a = document.activeElement; if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable)) return;
+      var k = e.key;
+      if (/^[0-9]$/.test(k)) aggiungi(k);
+      else if ((k === "," || k === ".") && opz.cent) aggiungi(",");
+      else if (k === "Backspace" || k === "Delete") togli();
+      else if (k === "Enter" || k === "NumpadEnter") invia();
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    }
+    document.addEventListener("keydown", tastiera, true);
     return { el: box, valore: valore, offerte: offerte, aggiorna: mostra,
       fatto: function (v) { fatto = v; mostra(); },
       riapri: function () { fatto = false; attende = false; mostra(); },
@@ -767,6 +783,9 @@
       ".pz-tasti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
       ".pz-tasti.chiuso{opacity:.55}",
       ".pz-k,.pz-ok{height:clamp(40px,calc(var(--alt,640px) * .07),56px);border:0;border-radius:13px;font:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}",
+      ".pz-passa .pz-sch{opacity:.12;transition:opacity .25s}",
+      ".g-prezzo .stp-punti.due .stp-chip{gap:3px;padding:0 4px 0 2px}.g-prezzo .stp-punti.due .stp-chip canvas{width:24px;height:24px}.g-prezzo .stp-punti.due .stp-chip .p{font-size:13px;letter-spacing:-.02em}",   // (14 dic 2026: da 4 giocatori i punteggi su due file: la faccina più piccola, così i punti si leggono interi a 360 px)
+      ".pz-sch .pz-scheda.grande.senza-foto{flex:0 1 auto}.pz-scheda.grande.senza-foto .pz-emo{flex:0 0 auto;height:clamp(80px,calc(var(--alt,640px) * .16),150px)}",   // (14 dic 2026: senza foto la scheda grande è alta quanto serve, non un riquadro bianco a tutto schermo)   // (14 dic 2026: sullo stesso telefono, mentre si passa il telefono)
       ".pz-k{font-size:23px;color:#fff;background:linear-gradient(#2f3763,#222849);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}",
       ".pz-k.fn{font-size:19px;background:linear-gradient(#232944,#181c33)}",
       ".pz-k.virgola{font-size:34px;line-height:.6;padding-bottom:10px}",

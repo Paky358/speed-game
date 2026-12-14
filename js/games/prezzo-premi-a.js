@@ -101,8 +101,10 @@
     return Math.min(ALP.vetta, Math.floor(Math.min(1, d / prezzo) * 100 / ALP.pct + 1e-9));
   }
   // quanto dura la rivelazione (la stessa scaletta di rivela: l'host aspetta tanto così)
+  // (14 dic 2026, ripasso) chi non ha scritto nessun prezzo non sale e non vola giù dal burrone: resta ai piedi col ⏰ (fa 0 come prima)
+  function muto(x) { return !!(x && x.v && x.v.length && x.v.every(function (v) { return v == null; })); }
   function tempiAlp(riv) {
-    var t = 900, pos = {}, giu = {}, prod = riv.prod || [], g = riv.g || [];
+    var t = 900, pos = {}, giu = {}, prod = riv.prod || [], g = (riv.g || []).filter(function (x) { return !muto(x); });
     g.forEach(function (x) { pos[x.id] = 0; });
     prod.forEach(function (p, i) {
       t += 500 + (Z().durataConta ? Z().durataConta(p.prezzo, 220) : 1500) + 700;
@@ -312,6 +314,8 @@
         A.FX.whoosh(); A.ST.pubblico(A.S, "ohh");
         if (mioTelefono(A, id)) A.vibra([60, 40, 120]);
       }
+      var tutti = g; g = g.filter(function (x) { return !muto(x); });
+      tutti.forEach(function (x) { if (muto(x)) { av[x.id].el.style.opacity = ".45"; var o = voci[x.id]; if (o) { o.v.textContent = "⏰"; o.c.className = "pz-och aspetta"; } } });
       await A.dorme(840); if (!A.vivo()) return;
       for (var i = 0; i < prod.length; i++) {
         testa.dici("L'Alpinista · " + (i + 1) + " di " + prod.length);
@@ -358,6 +362,7 @@
         var a = av[x.id]; svuota(a.el); a.el.appendChild(A.fac(x.id, x.tot === 0 ? "evviva" : "esulta"));
       });
       testa.dici("L'Alpinista");
+      g = tutti;
       var ord = g.slice().sort(function (a, b) { return (a.giu - b.giu) || (a.tot - b.tot) || (a.ms - b.ms); });
       var vetta = ord.filter(function (x) { return !x.giu && x.tot === 0; }), primo = ord[0];
       banner.classList.remove("pza-scuoti");
@@ -383,7 +388,7 @@
       for (var q = 0; q < ord.length; q++) {
         var x = ord[q], pt = (A.punti || {})[x.id] != null ? A.punti[x.id] : x.pt;
         var r = el("div", { class: "pz-riga " + (x.giu ? "sopra" : x.tot === 0 ? "giusto" : "sotto") }, [ A.fac(x.id, x.giu ? "triste" : "esulta"), el("span", { class: "nm", text: A.nome(x.id) }),
-          el("span", { class: "v", text: (x.giu ? "💥 " : "") + x.tot + (due ? "" : x.tot === 1 ? " passo" : " passi") }), el("span", { class: "bd", text: x.giu ? (due ? "" : "giù") : x.tot === 0 ? "🏔️" : "" }) ]);
+          muto(x) ? el("span", { class: "v", text: due ? "⏰" : "⏰ niente prezzi" }) : el("span", { class: "v", text: (x.giu ? "💥 " : "") + x.tot + (due ? "" : x.tot === 1 ? " passo" : " passi") }), el("span", { class: "bd", text: muto(x) ? "" : x.giu ? (due ? "" : "giù") : x.tot === 0 ? "🏔️" : "" }) ]);
         if (pt) r.appendChild(el("span", { class: "pt", text: "+" + A.fmtN(pt) }));
         righe.appendChild(r); void r.offsetWidth; r.classList.add("su"); A.FX.toc(520 + q * 60);
         await A.dorme(ALP.riga); if (!A.vivo()) return;

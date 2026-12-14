@@ -178,7 +178,7 @@
     var w = await W.pzPronto(await W.apriTel("Paky", { x: 0 })), P = w.__prezzo, Z = w.SGPrezzoScena, note = [];
     if (!P || !Z) no("non vedo le regole (window.__prezzo) o la scena (SGPrezzoScena)");
     // i prezzi all'italiana
-    [[1129, "1.129 €"], [6.99, "6,99 €"], [0.3, "0,30 €"], [15950, "15.950 €"], [2, "2 €"], [1.25, "1,25 €"], [240000, "240.000 €"]].forEach(function (x) { if (Z.fmtE(x[0]) !== x[1]) no("fmtE(" + x[0] + ") = " + Z.fmtE(x[0]) + " invece di " + x[1]); });
+    [[1129, "1.129 €"], [6.99, "6,99 €"], [0.3, "0,30 €"], [15950, "15.950 €"], [2, "2 €"], [1.25, "1,25 €"], [240000, "240.000 €"]].forEach(function (x) { if (Z.fmtE(x[0]).replace(/\u00a0/g, " ") !== x[1]) no("fmtE(" + x[0] + ") = " + Z.fmtE(x[0]) + " invece di " + x[1]); });
     // Offerta come in TV: senza sforare, margine 2% (o un passo)
     var e = P.esitoOfferta(300, { a: 270, b: 304, c: 312, d: 285 }, { senzaSforare: true, n: 4, ordine: ["a", "b", "c", "d"] });
     var r = {}; e.righe.forEach(function (x) { r[x.id] = x; });
@@ -387,7 +387,8 @@
       // Sara arriva a partita cominciata: guarda, col suo id nella foto, ed entra al prossimo oggetto
       var Sw = await W.apriTel("Sara", { hash: "gioco=prezzo&stanza=" + C, x: 370 });
       if (!await W.aspetta(function () { return (vm(C).arrivi || []).some(function (a) { return a.nome === "Sara"; }); }, 10000)) no("Sara arrivata tardi non è tra chi arriva (" + JSON.stringify(vm(C).arrivi) + ")");
-      if (!await W.aspetta(function () { return /Ci sei! Entri (al prossimo oggetto|alla prossima Offerta|alla Ruota del 100|alla Vetrina finale)/.test(T(Sw)); }, 30000)) no("Sara non legge dove entra («Entri al prossimo oggetto», «alla prossima Offerta»…) (" + T(Sw).slice(-160) + ")");
+      // (14 dic 2026: chi arriva mentre si vede il prodotto entra subito in quell'Offerta, senza la scritta: prova pzr1)
+      if (!await W.aspetta(function () { return /Ci sei! Entri (al prossimo oggetto|alla prossima Offerta|alla Ruota del 100|alla Vetrina finale)/.test(T(Sw)) || (vm(C).players || []).some(function (p) { return p.nome === "Sara"; }); }, 30000)) no("Sara non legge dove entra («Entri al prossimo oggetto», «alla prossima Offerta»…) (" + T(Sw).slice(-160) + ")");
       await giocaTutti(["Paky", "Luca"], function () { return (vm(C).players || []).some(function (p) { return p.nome === "Sara"; }); }, { ms: 90000 });
       if (!(vm(C).players || []).some(function (p) { return p.nome === "Sara"; })) no("Sara non entra al prossimo oggetto");
       if (!await W.aspetta(function () { return Sw.document.querySelectorAll(".st-leggio, .stp-chip").length === 3; }, 8000)) no("sul telefono di Sara i leggii non sono 3");
