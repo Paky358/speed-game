@@ -66,7 +66,7 @@
       if (fermo) return;
       var r = P.__rime;
       if (r && r.stato() === "gioco" && r.M) {
-        var ora = r.ora(), bf = (ora - r.M.T0) / r.M.spb, n = Math.floor(bf), tot = 4 + 4 * r.barre;
+        var ora = r.ora(), bf = (ora - r.M.T0) / r.M.spb, n = Math.floor(bf), tot = 4 * ((r.attesa || 1) + r.barre);
         // a ogni fotogramma la pallina sta dentro la fascia della riga accesa (mai disegnata sulla riga sopra)
         var mi = r.mis && r.mis(), pb = r.palla.getBoundingClientRect(), vt = r.vista.getBoundingClientRect().top;
         if (mi && bf >= 0 && bf < tot) { var su = vt + mi.fuoco - pb.top, giu = pb.bottom - (vt + mi.fuoco + mi.rh); if (su > 1 || giu > 1) fuori.push(Math.floor(bf) + ":" + Math.round(Math.max(su, giu))); }
@@ -96,7 +96,7 @@
   };
   // il giudizio della sonda: tutti i colpi visti, la pallina sul rettangolo giusto entro 40 ms, la riga giusta accesa, i colpi dell'audio senza sfasamento
   X.giudica = function (P, S, barre) {
-    var r = P.__rime, L = S.log, tot = 4 + 4 * barre, peggio = 0, ritardo = 0, peggioN = -1, mancano = 0, righeNo = [], alti = [];
+    var r = P.__rime, A4 = 4 * (r.attesa || 1), L = S.log, tot = A4 + 4 * barre, peggio = 0, ritardo = 0, peggioN = -1, mancano = 0, righeNo = [], alti = [];
     var visti = {}; L.forEach(function (x) { visti[x.n] = x; });
     for (var n = 0; n < tot; n++) {
       var x = visti[n];
@@ -118,7 +118,7 @@
     if (sf > 0.001) no("i colpi dell'audio sono sfasati di " + Math.round(sf * 1000) + " ms");
     // prime barre e ultime barre: stesso scarto (niente deriva)
     function media(a) { return a.length ? a.reduce(function (s, x) { return s + x.sfasa; }, 0) / a.length : 0; }
-    var pri = L.filter(function (x) { return x.n < 4 + 16; }), ult = L.filter(function (x) { return x.n >= tot - 16; });
+    var pri = L.filter(function (x) { return x.n < A4 + 16; }), ult = L.filter(function (x) { return x.n >= tot - 16; });
     return { ritardo: Math.round(ritardo), peggio: Math.round(peggio), mancano: mancano, inizio: Math.round(media(pri)), fine: Math.round(media(ult)), colpi: M.colpi.length };
   };
   X.aspettaFine = async function (P, ms) {
@@ -137,16 +137,18 @@
     if (ante1.split(",").length !== 4) no("l'anteprima non ha 4 parole («" + ante1 + "»)");
     if (ante2 === ante1) no("«🔀 Altre parole» non cambia le parole");
     var tx = T(P); if (!/Comincia Paky/.test(tx)) no("il velo d'inizio non dice chi comincia («" + tx.slice(0, 120) + "»)");
-    if (P.document.querySelectorAll(".rime-riga").length !== 9) no("le righe non sono 1 + 8 (" + P.document.querySelectorAll(".rime-riga").length + ")");
+    if (P.document.querySelectorAll(".rime-riga").length !== 10) no("le righe non sono 2 d'attesa + 8 (" + P.document.querySelectorAll(".rime-riga").length + ")");
+    var rr = P.document.querySelectorAll(".rime-riga");
+    if (!rr[0].classList.contains("rime-attesa") || !/pronti/.test(rr[0].textContent) || !rr[1].classList.contains("rime-conto") || rr[1].textContent !== "4321" || rr[2].querySelector(".rime-parola>span") === null) no("le due barre d'attesa non sono «pronti» e poi 4 3 2 1 («" + rr[0].textContent + "», «" + rr[1].textContent + "»)");
     var tag = [].map.call(P.document.querySelectorAll(".rime-tag"), function (x) { return x.textContent; }).join(",");
     if (tag !== "🎤 Paky,🎤 Giulia,🎤 Luca,🎤 Paky") no("i nomi sulle righe dei turni non tornano: " + tag);
     var r = await X.via(P);
     if (r.parole.slice(0, 4).join(",") !== ante2) no("le prime 4 parole della partita (" + r.parole.slice(0, 4).join(",") + ") non sono quelle dell'anteprima (" + ante2 + ")");
-    // il nome in grande un colpo prima del cambio: la barra 3 (Giulia) comincia al colpo 4 + 2×4 = 12
+    // il nome in grande un colpo prima del cambio: la barra 3 (Giulia) comincia al colpo 8 + 2×4 = 16 (2 barre d'attesa da 4 colpi)
     var visto = "";
     await W.aspetta(function () { var b = P.document.querySelector(".rime-banner.su"); if (b && /Giulia/.test(b.textContent)) visto = String(((r.ora() - r.M.T0) / r.M.spb).toFixed(2)); return !!visto; }, 15000);
     if (!visto) no("il nome di Giulia in grande non compare al cambio di turno");
-    if (+visto < 10.9 || +visto > 11.3) no("il nome di Giulia compare al colpo " + visto + " (deve essere un colpo prima, all'11)");
+    if (+visto < 14.9 || +visto > 15.3) no("il nome di Giulia compare al colpo " + visto + " (deve essere un colpo prima, al 15)");
     await X.aspettaFine(P, 30000);
     var t2 = T(P);
     if (!/\b8\b[\s\S]*barre/.test(t2) || !/\b4\b[\s\S]*rime/.test(t2)) no("il riepilogo non dice 8 barre e 4 rime («" + t2.slice(0, 200) + "»)");
@@ -173,7 +175,7 @@
       if (Math.abs(r.M.giro - bb.battute * 4 * r.M.spb) > 0.002) no("il giro del file è lungo " + r.M.giro.toFixed(3) + " s invece di " + (bb.battute * 4 * r.M.spb).toFixed(3));
       fi = " · base in file: primo colpo a " + r.M.pc.toFixed(3) + " s, giro di " + r.M.giro.toFixed(2) + " s che si ripete";
     }
-    await X.aspettaFine(P, ((4 + barre * 4) * r.M.spb + 8) * 1000);
+    await X.aspettaFine(P, ((4 * (r.attesa || 1) + barre * 4) * r.M.spb + 8) * 1000);
     S.ferma();
     var g = X.giudica(P, S, barre);
     errori();
@@ -206,6 +208,31 @@
     var m = [].map.call(P.document.querySelectorAll(".rime-parola>span"), function (s) { return s.textContent.length >= 13 ? s.style.fontSize || "?" : ""; }).filter(Boolean);
     errori();
     return lungh + " parole da 13+ lettere, nessuna tagliata (scritta " + m.slice(0, 3).join(", ") + ") · tutto dentro 360x640";
+  } });
+
+  // rime-c (14 dic 2026): la categoria «Calciatori» (nomi dal listone della Mini Asta di oggi): le 4 dell'anteprima sono le prime 4 della
+  // partita, «🔀 Altre parole» le cambia, in griglia solo coppie della categoria (anche i nomi con lo spazio), nessuna tagliata a 360x640
+  COPIONE.aggiungi(ID + "-c", { nome: NOME + ": la categoria Calciatori", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    var f = P.frameElement; f.style.height = "640px"; P.dispatchEvent(new P.Event("resize"));
+    await W.dorme(300);
+    var ante = function (P) { return [].map.call(P.document.querySelectorAll(".rime-ante-p"), function (x) { return x.textContent.trim(); }).join(","); }, a1 = "", a2 = "";
+    P = await X.entra({ base: /Trap/, barre: 16, cat: /Calciatori/, prima: async function (P) {
+      a1 = ante(P); if (!W.clicca(P, /Altre parole/)) no("manca «🔀 Altre parole»"); await W.dorme(300); a2 = ante(P);
+      if (!a1 || a1 === a2) no("«🔀 Altre parole» non cambia l'anteprima (" + a1 + " → " + a2 + ")");
+    } });
+    await W.dorme(600);
+    var cat = (P.SGRimeParole.categorie || []).filter(function (c) { return c.id === "calciatori"; })[0];
+    if (!cat || cat.coppie.length < 80) no("la categoria Calciatori ha " + (cat ? cat.coppie.length : 0) + " coppie");
+    var tutte = {}; cat.coppie.forEach(function (c) { tutte[c[0]] = 1; tutte[c[1]] = 1; });
+    var pr = [].map.call(P.document.querySelectorAll(".rime-parola>span"), function (x) { return x.textContent; }), fuori = pr.filter(function (w) { return !tutte[w]; });
+    if (fuori.length) no("in griglia parole che non sono della categoria: " + fuori.join(", "));
+    if (pr.slice(0, 4).join(",") !== a2) no("l'anteprima (" + a2 + ") non è l'inizio della partita (" + pr.slice(0, 4).join(",") + ")");
+    var tagli = [];
+    [].forEach.call(P.document.querySelectorAll(".rime-parola>span"), function (s) { if (s.scrollWidth > s.parentNode.clientWidth - 4) tagli.push(s.textContent); });
+    if (tagli.length) no("nomi tagliati: " + tagli.join(", "));
+    errori();
+    return cat.coppie.length + " coppie · anteprima " + a1 + " → " + a2 + " · in griglia " + pr.slice(0, 8).join(", ") + "… · niente tagliato a 360x640";
   } });
 
   COPIONE.aggiungi(ID + "-v", { nome: NOME + ": le vostre parole restano e si cancellano", fai: async function () {
