@@ -125,7 +125,7 @@
       if (su < tb - 1) no(alte[i] + " px: la scheda sale sul titolo (" + Math.round(su) + " < " + Math.round(tb) + ") classi «" + sk.className + "»");
       if (giu > so + 1) no(alte[i] + " px: la scheda scende sulle righe sotto (" + Math.round(giu) + " > " + Math.round(so) + ") classi «" + sk.className + "»");
       if (desc && w.getComputedStyle(desc).display === "none") no(alte[i] + " px: la descrizione è sparita");
-      note.push(alte[i] + ": " + (sk.className.replace(/pz-scheda|media|grande/g, "").trim() || "intera"));
+      note.push(alte[i] + ": " + (sk.className.replace(/pz-scheda|media|grande|senza-foto/g, "").trim() || "intera"));
       sch.remove();
     }
     if (!/corta/.test(note[0] + note[1])) no("in poco spazio la scheda non si stringe: " + note.join(", "));
