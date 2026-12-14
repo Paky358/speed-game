@@ -902,4 +902,48 @@
     return "ruota intera: " + out.join(", ");
   } });
 
+  // tb18 (14 dic 2026): il tasto «indietro» del telefono chiude la regola, la ruota grande, il menu del nome e i telefoni, non la partita;
+  // le ruote grandi del lato (🎡 🥃) stanno intere sul telefono
+  COPIONE.aggiungi("tb18", { nome: NOME + ": indietro chiude regola e pannelli, ruote del lato sul telefono", fai: async function () {
+    var P = await X.telefono(8, 360, 640), A = P.__tabellone, ko = [], C = P.SGCuore;
+    async function indietro(cosa) {
+      var a = C.indietro.azione(); if (!a) { ko.push(cosa + ": «indietro» non fa niente"); return; }
+      var conf = P.document.querySelectorAll(".conferma-sfondo").length; a(); await W.dorme(300);
+      if (P.document.querySelectorAll(".conferma-sfondo").length > conf) { ko.push(cosa + ": «indietro» chiede di uscire dalla partita"); var no2 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Annulla|Resta|No/.test(x.textContent); }); if (no2) no2.click(); await W.dorme(200); }
+    }
+    // la regola
+    await X.casella(P, 3); X.tasto(P, /Leggi la regola/).click(); await W.dorme(200);
+    if (!P.document.querySelector(".tabellone-regola-v")) ko.push("📖 non si apre");
+    await indietro("la regola aperta");
+    if (P.document.querySelector(".tabellone-regola-v")) ko.push("la regola resta aperta dopo «indietro»");
+    if (!X.carta(P)) ko.push("«indietro» ha chiuso anche la casella");
+    // le ruote grandi del lato, a due misure
+    for (var m of [[360, 640], [412, 915]]) {
+      var fr = document.getElementById("tel-Paky"); fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; await W.dorme(400);
+      for (var tipo of ["nomi", "shot"]) {
+        A.fai({ t: "ruota", tipo: tipo }); await W.dorme(200);
+        if (!await W.aspetta(function () { var e = P.document.querySelector(".tabellone-velo .tabellone-grande"); return e && e.textContent.trim(); }, 9000)) ko.push(m.join("x") + " ruota " + tipo + ": non arriva all'esito");
+        var v = P.document.querySelector(".tabellone-velo"), rv = v.getBoundingClientRect();
+        var fuori = [].filter.call(v.querySelectorAll("button,.rg-tutto,h2,.tabellone-grande"), function (x) { var r = x.getBoundingClientRect(); return r.top < rv.top - 1 || r.bottom > rv.bottom + 1 || r.left < rv.left - 1 || r.right > rv.right + 1 || r.bottom > P.innerHeight + 1; });
+        if (fuori.length) ko.push(m.join("x") + " ruota " + tipo + ": si taglia (" + fuori.map(function (x) { return (x.textContent || x.className).trim().slice(0, 20); }).join(" | ") + ")");
+        var lato = v.querySelector(".rg-tutto").getBoundingClientRect().width; if (lato < 220) ko.push(m.join("x") + " ruota " + tipo + " piccola (" + Math.round(lato) + ")");
+        await indietro("la ruota " + tipo);
+        if (P.document.querySelector(".tabellone-velo.su")) ko.push(m.join("x") + " ruota " + tipo + ": resta aperta dopo «indietro»");
+      }
+    }
+    // il menu del nome (chiudo la casella prima: il lato si vede)
+    fr.style.width = "360px"; fr.style.height = "640px"; await W.dorme(400);   // (il telefono piccolo: menu e telefoni interi)
+    for (var i = 0; i < 20 && X.S(P).fase !== "tira"; i++) { A.fai({ t: "avanti" }); await W.dorme(250); }
+    var riga = P.document.querySelector(".tabellone-lista .tabellone-riga"); if (riga) { riga.click(); await W.dorme(250); }
+    if (!P.document.querySelector(".tabellone-menu.su")) ko.push("il menu del nome non si apre");
+    else { if (!P.document.querySelector(".tabellone-menu-x")) ko.push("il menu del nome non ha il ✕"); await indietro("il menu del nome"); if (P.document.querySelector(".tabellone-menu.su")) ko.push("il menu del nome resta aperto dopo «indietro»"); }
+    // i telefoni
+    A.telefoni(); if (!await W.aspetta(function () { return P.document.querySelector(".tabellone-telbox.su"); }, 8000)) ko.push("il riquadro dei telefoni non si apre");
+    else { await W.dorme(300); await indietro("i telefoni"); if (P.document.querySelector(".tabellone-telbox.su")) ko.push("i telefoni restano aperti dopo «indietro»"); }
+    // e senza niente aperto: la solita uscita con la conferma
+    var a = C.indietro.azione(); if (!a) ko.push("senza pannelli «indietro» non fa niente"); else { a(); await W.dorme(300); var cf = P.document.querySelector(".conferma-sfondo"); if (!cf || !/Uscire/.test(cf.textContent)) ko.push("senza pannelli «indietro» non chiede di uscire"); else { var nn = [].find.call(cf.querySelectorAll("button"), function (x) { return /Annulla|Resta|No/.test(x.textContent); }); if (nn) nn.click(); } }
+    if (ko.length) no(ko.join(" · "));
+    return "indietro chiude 📖, le ruote del lato, il menu del nome e i telefoni; senza pannelli chiede di uscire · ruote del lato intere a 360x640 e 412x915";
+  } });
+
 })();

@@ -582,7 +582,7 @@
       el("p", { class: "tabellone-c-nota", text: "Chi non si collega gioca dal computer come sempre." }),
       lista,
       el("div", { class: "tabellone-riga-t" }, [
-        tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte"),
+        chiudiEt(tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte")),
         tasto("📵 Scollega tutti i telefoni", function () { TV.conferma("Scollegare i telefoni?", "Si continua tutto dal computer.", "Scollega", function () { telefoniChiudi(); scriviL(K_SALVA, S); disegna(); }); })
       ])
       ])
@@ -787,9 +787,11 @@
     apriMenu(vicino);
   }
   function apriMenu(vicino) {
+    if (!UI.menu.querySelector(".tabellone-menu-x")) UI.menu.insertBefore(chiudiEt(el("button", { class: "tabellone-menu-x", text: "✕", onclick: function () { UI.menu.classList.remove("su"); } })), UI.menu.firstChild);
     var m = UI.menu, r = vicino.getBoundingClientRect(), sc = UI.s.getBoundingClientRect();
     m.style.top = Math.max(8, Math.min(r.top - sc.top, sc.height - 420)) + "px";
-    m.style.right = (sc.right - r.left + 8) + "px";
+    m.style.right = (sc.right - r.left + 8) + "px"; m.style.left = "";
+    if (telefono()) { m.style.left = "10px"; m.style.right = "10px"; }   // (📱 sul telefono il lato sta sotto: il menu al centro, intero)
     m.classList.add("su");
   }
   function menuGiocatore(id, vicino) {
@@ -954,6 +956,8 @@
     });
     return g;
   }
+  // ◀ il tasto «indietro» del telefono chiude i pannelli dal loro tasto «Chiudi» (js/cuore/indietro.js: aria-label «Chiudi»)
+  function chiudiEt(b) { b.setAttribute("aria-label", "Chiudi"); return b; }
   function tasto(tx, fn, cls) { return el("button", { class: "tabellone-tasto" + (cls ? " " + cls : ""), text: tx, onclick: fn }); }
   function riga(figli) { return el("div", { class: "tabellone-riga-t" }, figli); }
   function nota(tx) { return el("p", { class: "tabellone-c-nota", text: tx }); }
@@ -1427,7 +1431,7 @@
     var esito = el("div", { class: "tabellone-grande" });
     var box = el("div", { class: "tabellone-velo-box" }, [el("h2", { text: r.tipo === "shot" ? "🥃 La ruota degli shottini" : "🎡 La ruota dei nomi" }),
       ruotaNodo(voci, r.v, "v" + r.k, function () { testo(esito, r.tipo === "shot" ? "🥃 " + (r.v + 1) + (r.v ? " shottini" : " shottino") : "👉 " + voci[r.v]); }, r.piano, true),
-      esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte")])]);
+      esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), chiudiEt(tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte"))])]);
     v.appendChild(box);
   }
 
@@ -1693,7 +1697,7 @@
       ".tabellone-tira{margin:0;width:100%;min-height:64px;font-size:1.25em!important}.tabellone-tira.spento{opacity:.35}",
       // il menu di un giocatore
       ".tabellone-menu{position:absolute;z-index:30;display:none;flex-direction:column;gap:4px;padding:10px;min-width:260px;border-radius:16px;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro);box-shadow:0 20px 50px rgba(0,0,0,.6)}",
-      ".tabellone-menu.su{display:flex}.tabellone-menu-tit{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}",
+      ".tabellone-menu.su{display:flex}.tabellone-menu-x~.tabellone-menu-tit,.tabellone-menu-x+.tabellone-menu-tit{padding-right:38px}.tabellone-menu-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer}.tabellone-menu-tit{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}",
       ".tabellone-voce{padding:9px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;text-align:left;cursor:pointer}.tabellone-voce:hover{background:rgba(255,255,255,.14)}",
       // la casella aperta
       ".tabellone-carta{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.6vw,30px);border-radius:20px;background:linear-gradient(180deg,rgba(21,26,46,.97),rgba(10,12,24,.98));border:1px solid var(--o-filo-oro);box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}",
@@ -1759,6 +1763,9 @@
       ".tabellone-meno{right:2px;top:2px;transform:none;width:20px;height:20px;font-size:.85em}" +
       ".tabellone-carta:has(.tabellone-arg) .tabellone-preset,.tabellone-carta:has(.tabellone-arg) .tabellone-tessere{display:none}" +
       ".tabellone-arg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}.tabellone-arg .tabellone-nb{padding:6px 8px;font-size:.85em;justify-content:center;min-width:0}.tabellone-arg .tabellone-nb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tabellone-arg.corti{grid-template-columns:repeat(3,minmax(0,1fr))}.tabellone-arg.corti .tabellone-nb{padding:6px 4px;font-size:.8em}" +
+      ".tabellone-tel-card{flex-direction:column;width:94%;max-height:96%;overflow:auto;box-sizing:border-box;padding:12px;gap:10px;border-radius:18px}.tabellone-qr{width:min(46vw,27vh)}.tabellone-tel-qrcol{gap:6px}.tabellone-tel-qrcol .tabellone-tel-ind,.tabellone-tel .tabellone-c-nota,.tabellone-tel-dx>.tabellone-c-nota{display:none}" +
+      ".tabellone-tel-qrcol .tabellone-tel-cod b{font-size:26px}.tabellone-tel-dx{gap:8px;width:100%}.tabellone-tel-card h2{font-size:18px}.tabellone-tel-passi{font-size:15px}.tabellone-tel-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tabellone-tel-p{padding:4px 6px;font-size:.85em}" +
+      ".tabellone-menu{min-width:0}" +
       ".tabellone-piede{gap:8px}.tabellone-suggerimento{display:none}.tabellone-annulla{padding:8px 10px;font-size:.9em}.tabellone-avanti{min-width:0;flex:1;font-size:1.05em!important}}",
       ".tabellone-regola-b{display:none;align-self:flex-start;padding:4px 12px;border-radius:999px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-size:.85em;font-weight:800;cursor:pointer}" +
       ".tabellone-regola-v{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:inherit;background:rgba(10,12,24,.98);overflow:auto}.tabellone-regola-v p{margin:0;font-size:16px;line-height:1.4;font-weight:700}"
