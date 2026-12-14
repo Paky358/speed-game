@@ -46,6 +46,8 @@
   function catDa(id) { var c = categorie(); for (var i = 0; i < c.length; i++) if (c[i].id === id) return c[i]; return c[0]; }
   function mischia(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   // le coppie della partita: prima quelle mai uscite, poi quelle uscite da più tempo; una parola non esce due volte
+  function chiaveC(c) { return norm(c[0]) + "|" + norm(c[1]); }
+  // (pesca non segna niente: le uscite si segnano quando la partita parte, con segna)
   function pesca(catId, quante) {
     var cat = catDa(catId), us = leggi(K_USCITE, {}), scelte = [], viste = {};
     if (!us || typeof us !== "object") us = {};
@@ -65,13 +67,19 @@
     // (le vostre parole sono poche: il resto da «Un po' di tutto», poi da tutte)
     if (scelte.length < quante) prendi(catDa("tutto").coppie || []);
     if (scelte.length < quante) categorie().forEach(function (c) { if (scelte.length < quante) prendi(c.coppie || []); });
+    return scelte;
+  }
+  function segna(scelte) {
+    var us = leggi(K_USCITE, {}); if (!us || typeof us !== "object") us = {};
     var n = (us._n || 0) + 1; us._n = n;
-    scelte.forEach(function (c) { us[chiave(c)] = n; us[norm(c[1]) + "|" + norm(c[0])] = n; });
+    scelte.forEach(function (c) { us[chiaveC(c)] = n; us[norm(c[1]) + "|" + norm(c[0])] = n; });
     var ks = Object.keys(us).filter(function (k) { return k !== "_n"; });
     if (ks.length > 3000) { ks.sort(function (a, b) { return us[a] - us[b]; }); ks.slice(0, ks.length - 3000).forEach(function (k) { delete us[k]; }); }
     scrivi(K_USCITE, us);
-    return scelte;
   }
+  function rimbalziDi(b) { return (b && (b.rimbalzi || b.bpm)) || 75; }   // i rimbalzi della pallina al minuto (vedi data/rime-basi.js)
+  // le parole già pescate nella schermata prima della partita (l'anteprima delle prime 4, «🔀 Altre parole»)
+  var PREP = null;
 
   // =========================================================
   //  🔊 L'AUDIO: un contesto solo (sull'iPhone si sblocca solo dopo un tocco), le basi suonate e quelle in file
@@ -126,7 +134,7 @@
   // battiti = quanti colpi suona (poi il colpo finale); conta = i 4 colpi del conto alla rovescia all'inizio
   function suonatore(ctx, b, battiti, opz) {
     opz = opz || {};
-    var spb = 60 / b.bpm, passo = spb / 4, finePassi = battiti * 4;
+    var spb = 60 / rimbalziDi(b), passo = spb / 4, finePassi = battiti * 4;
     var out = ctx.createGain(); out.gain.value = opz.piano ? 0.7 : 0.95;
     var comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
     var T0 = ctx.currentTime + 0.3, s = 0, chiuso = false, morto = false, sorg = null;
@@ -227,7 +235,10 @@
     var b = baseDa(o.base), barre = BARRE.indexOf(+o.barre) >= 0 ? +o.barre : 8;
     var nomi = (o.giocatori && o.giocatori.length ? o.giocatori : ["Tu"]).map(String);
     var turno = TURNI.indexOf(+o.turno) >= 0 ? +o.turno : 4;
-    var coppie = o.coppie || pesca(o.categoria || "tutto", barre / 2);
+    var coppie = o.coppie;
+    if (!coppie && PREP && PREP.cat === (o.categoria || "tutto") && PREP.coppie.length >= barre / 2) coppie = PREP.coppie.slice(0, barre / 2);   // quelle viste nell'anteprima
+    if (!coppie) coppie = pesca(o.categoria || "tutto", barre / 2);
+    PREP = null; segna(coppie);
     var parole = []; coppie.forEach(function (c) { parole.push(c[0], c[1]); });
     var cat = catDa(o.categoria || "tutto");
     function chiDi(bar) { return nomi.length > 1 ? nomi[Math.floor(bar / turno) % nomi.length] : nomi[0]; }
@@ -320,7 +331,7 @@
       M = ctx ? suonatore(ctx, b, 4 + barre * 4, { buf: buf, conta: true }) : null;
       if (!M) {   // niente audio su questo telefono: si va col tempo della pagina (raro)
         var p0 = performance.now() / 1000 + 0.3;
-        M = { T0: p0, spb: 60 / b.bpm, colpi: [], ferma: function () {}, vivo: function () { return true; } };
+        M = { T0: p0, spb: 60 / rimbalziDi(b), colpi: [], ferma: function () {}, vivo: function () { return true; } };
       }
       oraFine = M.T0 + (4 + barre * 4) * M.spb;
       stato = "gioco"; t0Vero = Date.now();
@@ -525,7 +536,10 @@
       ".rime-vostra{display:flex;align-items:center;gap:4px;border-radius:12px;padding:4px 4px 4px 10px;background:var(--o-carta);border:1px solid var(--o-filo);font-weight:800;font-size:.86rem;min-width:0}",
       ".rime-vostra span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".rime-x{border:0;background:transparent;color:var(--o-tenue);font:inherit;font-weight:900;width:30px;height:30px;cursor:pointer;flex:none}",
-      ".rime-nota{font-size:.85rem;color:var(--o-tenue);margin:6px 0 0}"
+      ".rime-nota{font-size:.85rem;color:var(--o-tenue);margin:6px 0 0}",
+      ".rime-ante-riga{display:flex;align-items:center;gap:8px;margin-top:10px}.rime-ante{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}",
+      ".rime-ante-p{border-radius:10px;padding:4px 8px;border:1px solid var(--rime-c);background:color-mix(in srgb,var(--rime-c) 14%,transparent);font-weight:800;font-size:.86rem;color:var(--o-testo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}",
+      ".rime-altre{flex:none;margin:0;width:auto}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -557,10 +571,23 @@
       dentro.appendChild(g);
       return g;
     }
-    fila("🎧 La base", basi().map(function (b) { return [b.id, b.icona + " " + b.nome]; }), "base", null, null, function (id) { if (!aiuti.sala) anteprima(id); });
-    box.appendChild(el("p", { class: "rime-nota", text: "Tocca una base per sentirla." }));
-    fila("📏 Quante barre", BARRE.map(function (n) { return [n, String(n)]; }), "barre");
-    var gCat = fila("🗂️ Le parole", cats.map(function (c) { return [c.id, c.icona + " " + c.nome]; }), "categoria", null, 2);
+    // la base: nome e velocità (i rimbalzi della pallina al minuto), toccandola si sente
+    var notaBase = el("p", { class: "rime-nota rime-nota-base" });
+    function diBase() { var b = baseDa(dove.base); notaBase.textContent = b.genere + " · " + b.bpm + " BPM · la pallina salta " + rimbalziDi(b) + " volte al minuto" + (b.difficile ? " (più veloce)" : "") + ". Tocca una base per sentirla."; }
+    fila("🎧 La base", basi().map(function (b) { return [b.id, b.icona + " " + b.nome]; }), "base", null, null, function (id) { diBase(); if (!aiuti.sala) anteprima(id); });
+    box.appendChild(notaBase); diBase();
+    fila("📏 Quante barre", BARRE.map(function (n) { return [n, String(n)]; }), "barre", null, null, function () { ripesca(); });
+    var gCat = fila("🗂️ Le parole", cats.map(function (c) { return [c.id, c.icona + " " + c.nome]; }), "categoria", null, 2, function () { ripesca(); });
+    // l'anteprima: le prime 4 parole che usciranno (due rime, coi loro colori) e «🔀 Altre parole»
+    var ante = el("div", { class: "rime-ante" });
+    box.appendChild(el("div", { class: "rime-ante-riga" }, [ante, el("button", { class: "btn btn-fantasma btn-piccolo rime-altre", type: "button", text: "🔀 Altre parole", onclick: function () { ripesca(); } })]));
+    function ripesca() {
+      var cp = pesca(dove.categoria, (dove.barre || 16) / 2);
+      PREP = { cat: dove.categoria, coppie: cp };
+      while (ante.firstChild) ante.removeChild(ante.firstChild);
+      [cp[0], cp[1]].forEach(function (c, i) { if (c) c.forEach(function (w) { ante.appendChild(el("span", { class: "rime-ante-p", style: "--rime-c:" + COLORI[i], text: w })); }); });
+    }
+    ripesca();
     // a turno (solo se si è in più di uno)
     var conTurno = el("div");
     fila("🔁 Barre a testa", TURNI.map(function (n) { return [n, n + " barre"]; }), "turno", conTurno);
@@ -579,7 +606,7 @@
       while (elenco.firstChild) elenco.removeChild(elenco.firstChild);
       lista.forEach(function (c, i) {
         elenco.appendChild(el("div", { class: "rime-vostra" }, [el("span", { text: c[0] + " · " + c[1] }),
-          el("button", { class: "rime-x", type: "button", "aria-label": "Cancella " + c[0] + " " + c[1], text: "✕", onclick: function () { lista.splice(i, 1); salva(); disegnaLista(); } })]));
+          el("button", { class: "rime-x", type: "button", "aria-label": "Cancella " + c[0] + " " + c[1], text: "✕", onclick: function () { lista.splice(i, 1); salva(); disegnaLista(); if (dove.categoria === "vostre") ripesca(); } })]));
       });
       if (!esito.textContent || /^Ancora|^\d+ coppi|^1 coppia/.test(esito.textContent))
         esito.textContent = !lista.length ? "Ancora nessuna coppia: scrivi una parola e la sua rima." :
@@ -593,6 +620,7 @@
       if (lista.some(function (c) { return [norm(c[0]), norm(c[1])].sort().join("|") === k; })) { esito.textContent = "Questa coppia c'è già."; return; }
       if (lista.length >= MAX_VOSTRE) { esito.textContent = "Ne avete già " + MAX_VOSTRE + ": cancellatene qualcuna."; return; }
       lista.push([a, b]); salva(); in1.value = in2.value = ""; esito.textContent = "";
+      if (dove.categoria === "vostre") ripesca();
       disegnaLista(); in1.focus();
     }
     in1.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); in2.focus(); } });
@@ -624,7 +652,7 @@
 
   // =========================================================
   //  🎲 PER IL TABELLONE: un giro corto lanciato dal di fuori, che alla fine torna indietro.
-  //  SGRime.giro(t, { barre: 8, categoria: "tutto", base: "classica", giocatori: ["Paky"], turno: 4, poi: function (esito) {…} })
+  //  SGRime.giro(t, { barre: 8, categoria: "tutto", base: "trap", giocatori: ["Paky"], turno: 4, poi: function (esito) {…} })
   //  - t: il tavolo del gioco che lo chiama (servono t.el, t.schermata, t.mostra; t.conferma se c'è);
   //  - poi(esito): alla fine { finito: true, barre, durata (secondi), parole: [[a, b], …] }; se si esce prima { finito: false }.
   //    Il riepilogo non si mostra: dopo poi() la schermata la ridisegna chi ha chiamato.
@@ -636,7 +664,7 @@
       return partita(t, { base: o.base, barre: o.barre || 8, categoria: o.categoria || "tutto", turno: o.turno || 4,
         giocatori: o.giocatori || [], coppie: o.coppie, poi: typeof o.poi === "function" ? o.poi : function () {} });
     },
-    basi: function () { return basi().map(function (b) { return { id: b.id, nome: b.nome, bpm: b.bpm }; }); },
+    basi: function () { return basi().map(function (b) { return { id: b.id, nome: b.nome, bpm: b.bpm, rimbalzi: rimbalziDi(b), difficile: !!b.difficile }; }); },
     categorie: function () { return categorie().map(function (c) { return { id: c.id, nome: c.nome, coppie: (c.coppie || []).length }; }); }
   };
 })();

@@ -1,6 +1,6 @@
 // LE FOTO DI «🎤 RIME A RITMO» (14 dic 2026). Edge invisibile, uno strumento alla volta (stessa fila di prova.js).
 // Uso: "C:\Program Files\nodejs\node.exe" .agents\skills\prova-nel-browser\rime\foto.js --porta 8994 --dove D:\SG-rime-prove\foto
-// (il server della copia acceso sulla porta). In 3 (Paky, Giulia, Luca), base Lenta, 16 barre, 2 barre a testa:
+// (il server della copia acceso sulla porta). In 3 (Paky, Giulia, Luca), base Trap, 16 barre, 2 barre a testa:
 // 01 la schermata prima della partita, 02 il «▶ Via», 03 il conto alla rovescia, 04 la griglia a metà, 05 il cambio di turno,
 // 06 il riepilogo (tutte a 360x640 e 412x915), 07 il foglio di una barra fotogramma per fotogramma (l'orologio dell'audio fermato
 // a ogni mezzo colpo), 08 il computer (1366x768). L'audio sul computer di prova è muto: si fa andare solo l'orologio.
@@ -56,7 +56,7 @@ async function turno() {
     await ev(async () => {
       window.__qui = false; window.__vai = false;
       await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" } });
-      window.__entra = window.PROVE_rime.entra({ nomi: ["Paky", "Giulia", "Luca"], base: /Lenta/, barre: 16, turno: /^2 barre$/, cat: /Serata/,
+      window.__entra = window.PROVE_rime.entra({ nomi: ["Paky", "Giulia", "Luca"], base: /Trap/, barre: 16, turno: /^2 barre$/, cat: /Serata/,
         prima: async () => { window.__qui = true; while (!window.__vai) await new Promise(r => setTimeout(r, 100)); } });
     });
     for (let i = 0; i < 100 && !(await ev(() => window.__qui)); i++) await dorme(200);
@@ -116,7 +116,7 @@ async function turno() {
       const P = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" } });
       const f = P.frameElement; f.style.cssText = "position:absolute;left:0;top:0;width:1366px;height:768px;border:0";
       P.dispatchEvent(new P.Event("resize"));
-      await window.PROVE_rime.entra({ nomi: ["Paky", "Giulia"], base: /Classica/, barre: 8, cat: /Calcio/ });
+      await window.PROVE_rime.entra({ nomi: ["Paky", "Giulia"], base: /Notte/, barre: 8, cat: /Calcio/ });
       P.document.querySelector(".rime-via").click();
       await new Promise(r => setTimeout(r, 100));
       await P.AudioContext.prototype.resume.call(P.__rime.ctx);

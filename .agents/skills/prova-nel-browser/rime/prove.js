@@ -4,7 +4,7 @@
 // MAI con --veloce: qui si misura il tempo (la pallina sull'orologio dell'audio).
 // Sul computer di prova l'audio è muto e fermo (blocchetto in index.html): l'orologio si fa andare col resume vero
 // (AudioContext.prototype.resume), i suoni restano spenti. Così si misura senza disturbare nessuno.
-// rime-b3  dalla tessera alla fine in 3 (base Veloce, 8 barre): «▶ Via», il cambio di turno col nome in grande, il riepilogo
+// rime-b3  dalla tessera alla fine in 3 (base Difficile, 8 barre; l'anteprima delle prime 4 parole e «🔀 Altre parole»): «▶ Via», il cambio di turno col nome in grande, il riepilogo
 //          (durata, 8 barre, 4 rime, le parole), «↻ Rifai» e «🏁 Fine».
 // rime-t8  8 barre: a ogni colpo la pallina è sul rettangolo giusto della riga giusta (scarto ≤ 40 ms), i colpi dell'audio
 //          esattamente a T0 + n × colpo.
@@ -122,12 +122,21 @@
 
   COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": in 3 sullo stesso telefono, dalla tessera al riepilogo", fai: async function () {
     var nomi = ["Paky", "Giulia", "Luca"];
-    var P = await X.entra({ nomi: nomi, base: /Veloce/, barre: 8, turno: /^2 barre$/ });
+    var ante1 = "", ante2 = "";
+    var P = await X.entra({ nomi: nomi, base: /Difficile/, barre: 8, turno: /^2 barre$/, prima: async function (P) {
+      function leggiA() { return [].map.call(P.document.querySelectorAll(".rime-ante-p"), function (x) { return x.textContent; }).join(","); }
+      ante1 = leggiA();
+      for (var k = 0; k < 4 && (!ante2 || ante2 === ante1); k++) { W.clicca(P, /Altre parole/); await W.dorme(120); ante2 = leggiA(); }
+      if (!/90 volte al minuto/.test(T(P))) no("la base non dice quante volte al minuto salta la pallina");
+    } });
+    if (ante1.split(",").length !== 4) no("l'anteprima non ha 4 parole («" + ante1 + "»)");
+    if (ante2 === ante1) no("«🔀 Altre parole» non cambia le parole");
     var tx = T(P); if (!/Comincia Paky/.test(tx)) no("il velo d'inizio non dice chi comincia («" + tx.slice(0, 120) + "»)");
     if (P.document.querySelectorAll(".rime-riga").length !== 9) no("le righe non sono 1 + 8 (" + P.document.querySelectorAll(".rime-riga").length + ")");
     var tag = [].map.call(P.document.querySelectorAll(".rime-tag"), function (x) { return x.textContent; }).join(",");
     if (tag !== "🎤 Paky,🎤 Giulia,🎤 Luca,🎤 Paky") no("i nomi sulle righe dei turni non tornano: " + tag);
     var r = await X.via(P);
+    if (r.parole.slice(0, 4).join(",") !== ante2) no("le prime 4 parole della partita (" + r.parole.slice(0, 4).join(",") + ") non sono quelle dell'anteprima (" + ante2 + ")");
     // il nome in grande un colpo prima del cambio: la barra 3 (Giulia) comincia al colpo 4 + 2×4 = 12
     var visto = "";
     await W.aspetta(function () { var b = P.document.querySelector(".rime-banner.su"); if (b && /Giulia/.test(b.textContent)) visto = String(((r.ora() - r.M.T0) / r.M.spb).toFixed(2)); return !!visto; }, 15000);
@@ -145,21 +154,21 @@
     await W.dorme(400);
     if (scena(P)) no("‹ prima del «Via» non esce");
     errori();
-    return "in 3, banner di Giulia al colpo " + visto + " · riepilogo con 8 barre e 4 rime (" + parole.slice(0, 4).join(", ") + "…) · Rifai, uscita";
+    return "anteprima " + ante2 + " = le prime 4 della partita · in 3, banner di Giulia al colpo " + visto + " · riepilogo con 8 barre e 4 rime (" + parole.slice(0, 4).join(", ") + "…) · Rifai, uscita";
   } });
 
   async function tempo(barre, base) {
-    var P = await X.entra({ base: base || /Veloce/, barre: barre, cat: /po' di tutto/ });
+    var P = await X.entra({ base: base, barre: barre, cat: /po' di tutto/ });
     await W.dorme(500);
     var r = await X.via(P), S = X.sonda(P);
     await X.aspettaFine(P, ((4 + barre * 4) * r.M.spb + 8) * 1000);
     S.ferma();
     var g = X.giudica(P, S, barre);
     errori();
-    return barre + " barre a " + Math.round(60 / r.M.spb) + " bpm · " + g.colpi + " colpi · sfasamento massimo " + g.peggio + " ms (il fotogramma dopo il colpo arriva al massimo " + g.ritardo + " ms dopo) · media delle prime barre " + g.inizio + " ms, delle ultime " + g.fine + " ms · colpi non visti " + g.mancano;
+    return barre + " barre a " + Math.round(60 / r.M.spb) + " rimbalzi al minuto · " + g.colpi + " colpi · sfasamento massimo " + g.peggio + " ms (il fotogramma dopo il colpo arriva al massimo " + g.ritardo + " ms dopo) · media delle prime barre " + g.inizio + " ms, delle ultime " + g.fine + " ms · colpi non visti " + g.mancano;
   }
-  COPIONE.aggiungi(ID + "-t8", { nome: NOME + ": 8 barre, la pallina a tempo", fai: function () { return tempo(8); } });
-  COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64); } });
+  COPIONE.aggiungi(ID + "-t8", { nome: NOME + ": 8 barre, la pallina a tempo", fai: function () { return tempo(8, /Trap/); } });
+  COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64, /Difficile/); } });
 
   COPIONE.aggiungi(ID + "-l", { nome: NOME + ": parole lunghe a 360x640", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
@@ -167,7 +176,7 @@
     P.localStorage.setItem("sg-rime-vostre", JSON.stringify(lunghe));
     var f = P.frameElement; f.style.height = "640px"; P.dispatchEvent(new P.Event("resize"));
     await W.dorme(300);
-    P = await X.entra({ base: /Classica/, barre: 8, cat: /vostre/ });
+    P = await X.entra({ base: /Trap/, barre: 8, cat: /vostre/ });
     await W.dorme(600);
     var tagli = [], fuori = [];
     [].forEach.call(P.document.querySelectorAll(".rime-parola>span"), function (s) {
@@ -220,7 +229,7 @@
   } });
 
   COPIONE.aggiungi(ID + "-p", { nome: NOME + ": pausa e uscita", fai: async function () {
-    var P = await X.entra({ base: /Classica/, barre: 16 });
+    var P = await X.entra({ base: /Trap/, barre: 16 });
     var r = await X.via(P);
     await W.dorme(3000);
     P.document.querySelector("button[aria-label=Pausa]").click();
