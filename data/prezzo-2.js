@@ -21,7 +21,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-zerbino", cat: "casa", e: "🚪", nome: "Zerbino con la scritta", desc: "In cocco, con «Benvenuti» davanti alla porta", dove: "dal casalinghi", prezzo: 15 },   // stima
   { id: "a2-tagliere", cat: "casa", e: "🪵", nome: "Tagliere di legno", desc: "Di ulivo, grande, per salumi e formaggi", dove: "in un negozio di casalinghi", prezzo: 35 },   // 24 ott 2026: 18 € è troppo basso per un tagliere di ulivo grande.
   { id: "a2-blahaj", cat: "casa", e: "🦈", nome: "Squalo di peluche IKEA", desc: "Il Blåhaj blu, quello lungo 100 cm", dove: "da IKEA", prezzo: 24.99, cur: "È diventato famosissimo su internet: c'è chi lo porta in vacanza e lo fotografa" },   // IKEA Francia 24,99, Spagna 19,99, Germania 27,99
-  { id: "a2-stendino", cat: "casa", e: "🧺", nome: "Stendibiancheria ad ali", desc: "Quello pieghevole da balcone, con 18 metri di filo", dove: "al supermercato", prezzo: 25 },   // stima
+  { id: "a2-stendino", cat: "casa", e: "🧺", nome: "Stendibiancheria ad ali", desc: "Da balcone, in acciaio, con ali pieghevoli e 18 metri di filo", dove: "al supermercato", prezzo: 25 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-padella", cat: "casa", e: "🍳", nome: "Padella antiaderente, 28 cm", desc: "Di marca, va bene anche sull'induzione", dove: "dal casalinghi", prezzo: 28 },   // stima
   { id: "a2-moka-3", cat: "casa", e: "☕", nome: "Moka Bialetti, 3 tazze", desc: "La Moka Express classica, col signore coi baffi", dove: "dal casalinghi", prezzo: 29.9, cur: "La inventò Alfonso Bialetti nel 1933, a Omegna" },   // listino consigliato 32,99, nei negozi 27-30
   { id: "a2-tostapane", cat: "casa", e: "🍞", nome: "Tostapane da due fette", desc: "Elettrico, con la levetta e la pinza per i toast", dove: "al centro commerciale", prezzo: 30 },   // stima
@@ -41,7 +41,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-weber", cat: "casa", e: "🔥", nome: "Barbecue Weber a carbone", desc: "Quello tondo nero col coperchio, da 57 cm", prezzo: 179, cur: "Lo inventò nel 1952 un saldatore americano, tagliando a metà una boa" },   // weber.com Italia, Original Kettle 57 cm: 179
   { id: "a2-malm", cat: "casa", e: "🗄️", nome: "Cassettiera IKEA Malm", desc: "Bianca, sei cassetti, larga 160 cm", dove: "da IKEA", prezzo: 189 },   // IKEA Italia 179-189
   { id: "a2-deumidificatore", cat: "casa", e: "💧", nome: "Deumidificatore", desc: "Da 20 litri al giorno, con le ruote", dove: "al centro commerciale", prezzo: 230 },   // stima
-  { id: "a2-dondolo", cat: "casa", e: "🌳", nome: "Dondolo da giardino", desc: "A tre posti, col tettuccio e i cuscini", dove: "al centro commerciale", prezzo: 250 },   // stima
+  { id: "a2-dondolo", cat: "casa", e: "🌳", nome: "Dondolo da giardino", desc: "A tre posti, in acciaio, con tettuccio e cuscini, da montare", dove: "al centro commerciale", prezzo: 250 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-congelatore", cat: "casa", e: "🧊", nome: "Congelatore a pozzetto", desc: "Da 200 litri, quello che si apre dall'alto", dove: "al centro commerciale", prezzo: 280 },   // stima
   { id: "a2-piano-induzione", cat: "casa", e: "🍳", nome: "Piano cottura a induzione", desc: "Da 60 cm, quattro zone, da incassare", dove: "al centro commerciale", prezzo: 300 },   // stima
   { id: "a2-magnifica", cat: "casa", e: "☕", nome: "Macchina da caffè De'Longhi", desc: "La Magnifica S: macina i chicchi e fa il caffè da sola", prezzo: 320 },   // trovaprezzi 300-330
@@ -51,7 +51,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-supersonic", cat: "casa", e: "💨", nome: "Phon Dyson Supersonic Nural", desc: "L'asciugacapelli col buco in mezzo, con gli accessori", prezzo: 399, wow: 1 },   // 24 ott 2026: 499 era sbagliato: il modello con gli accessori (Nural) costa 399 in listino ufficiale italiano.
   { id: "a2-asciugatrice", cat: "casa", e: "👕", nome: "Asciugatrice da 8 kg", desc: "A pompa di calore, classe A, di marca nota", dove: "al centro commerciale", prezzo: 550 },   // stima
   { id: "a2-materasso", cat: "casa", e: "🛏️", nome: "Materasso matrimoniale", desc: "In memory foam, alto 25 cm, nuovo", dove: "dal materassaio", prezzo: 600 },   // stima
-  { id: "a2-frigorifero", cat: "casa", e: "🧊", nome: "Frigorifero combinato", desc: "Alto, col freezer sotto, che non fa il ghiaccio", dove: "al centro commerciale", prezzo: 650 },   // stima
+  { id: "a2-frigorifero", cat: "casa", e: "🧊", nome: "Frigorifero combinato", desc: "Alto circa 185 cm, freezer sotto, senza ghiaccio, marca nota", dove: "al centro commerciale", prezzo: 650 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-tenda-sole", cat: "casa", e: "⛱️", nome: "Tenda da sole", desc: "A bracci, larga 4 metri, per il balcone, montata", prezzo: 1200 },   // stima
   { id: "a2-porta-blindata", cat: "casa", e: "🚪", nome: "Porta blindata", desc: "Per l'ingresso di un appartamento, montata", prezzo: 1600 },   // stima
   { id: "a2-stufa-pellet", cat: "casa", e: "🔥", nome: "Stufa a pellet", desc: "Da salotto, 9 kW, senza il montaggio", prezzo: 1500 },   // stima
@@ -74,7 +74,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-airtag", cat: "tech", e: "📍", nome: "AirTag", desc: "Il dischetto Apple per ritrovare chiavi e valigie, uno", dove: "all'Apple Store", prezzo: 35 },   // 24 ott 2026: In Italia costa 35 €, non 29 €.
   { id: "a2-radio", cat: "tech", e: "📻", nome: "Radiolina portatile", desc: "Quella col manico e l'antenna, va a pile", prezzo: 30 },   // stima
   { id: "a2-powerbank", cat: "tech", e: "🔋", nome: "Batteria esterna", desc: "Da 10.000 mAh, di marca, per ricaricare il telefono fuori", prezzo: 30 },   // stima
-  { id: "a2-cartucce", cat: "tech", e: "🖨️", nome: "Cartucce per la stampante", desc: "Le originali, una nera e una a colori, formato base", dove: "al centro commerciale", prezzo: 40, wow: 1, cur: "L'inchiostro delle stampanti costa al litro più dello champagne" },   // stima (HP/Epson 30-50)
+  { id: "a2-cartucce", cat: "tech", e: "🖨️", nome: "Cartucce per la stampante", desc: "Due originali di marca, nero e colore, per stampante di casa", dove: "al centro commerciale", prezzo: 40, wow: 1, cur: "L'inchiostro delle stampanti costa al litro più dello champagne" },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-smartband", cat: "tech", e: "⌚", nome: "Braccialetto fitness Xiaomi", desc: "Conta passi, battito e sonno, col suo schermino", prezzo: 45 },   // stima
   { id: "a2-magsafe", cat: "tech", e: "🔌", nome: "Caricatore MagSafe Apple", desc: "Il dischetto magnetico per l'iPhone, cavo da 1 metro", dove: "all'Apple Store", prezzo: 49 },   // listino Apple
   { id: "a2-hue", cat: "tech", e: "💡", nome: "Lampadina smart a colori", desc: "Philips Hue White and Color, E27, una lampadina: si accende e cambia colore dal telefono", prezzo: 64.99 },   // 24 ott 2026: La lampadina singola E27 costa 64,99 €.
@@ -83,7 +83,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-ps-plus", cat: "tech", e: "🎮", nome: "PlayStation Plus, 12 mesi", desc: "L'abbonamento base per giocare online con la PS5", prezzo: 71.99 },   // Essential 12 mesi
   { id: "a2-dualsense", cat: "tech", e: "🎮", nome: "Controller della PS5", desc: "Il DualSense bianco, nuovo", prezzo: 74.99 },   // listino Sony dal 2024
   { id: "a2-instax", cat: "tech", e: "📷", nome: "Fotocamera istantanea Instax", desc: "Fujifilm Instax Mini, quella che stampa subito la foto", prezzo: 79.99 },   // stima
-  { id: "a2-stampante", cat: "tech", e: "🖨️", nome: "Stampante multifunzione", desc: "A getto d'inchiostro: stampa, fotocopia e scansiona", dove: "al centro commerciale", prezzo: 89 },   // stima
+  { id: "a2-stampante", cat: "tech", e: "🖨️", nome: "Stampante multifunzione", desc: "Di marca nota, con Wi-Fi: stampa, fotocopia e scansiona", dove: "al centro commerciale", prezzo: 89 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-apple-pencil", cat: "tech", e: "✏️", nome: "Apple Pencil", desc: "La penna per l'iPad, quella più semplice con la presa USB-C", dove: "all'Apple Store", prezzo: 89 },   // listino Apple
   { id: "a2-mario-kart", cat: "tech", e: "🏎️", nome: "Mario Kart World", desc: "Il videogioco per Nintendo Switch 2, in scatola", prezzo: 89.99, cur: "In digitale costa 10 € in meno" },   // fisico 89,99, digitale 79,99
   { id: "a2-spazzolino", cat: "tech", e: "🪥", nome: "Spazzolino elettrico Oral-B", desc: "Il modello ricaricabile più semplice, con una testina", prezzo: 35 },   // stima
@@ -132,7 +132,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-new-era", cat: "vestiti", e: "🧢", nome: "Cappellino New Era", desc: "Quello degli Yankees, con la visiera curva", prezzo: 32 },   // stima
   { id: "a2-cintura", cat: "vestiti", e: "👖", nome: "Cintura di pelle", desc: "Da uomo, con la fibbia: un buco in più dopo le feste", prezzo: 35 },   // stima
   { id: "a2-maglione", cat: "vestiti", e: "🧶", nome: "Maglione di lana merino", desc: "Uniqlo, girocollo, tinta unita", dove: "da Uniqlo", prezzo: 39.9 },   // stima
-  { id: "a2-guanti", cat: "vestiti", e: "🧤", nome: "Guanti di pelle", desc: "Foderati, da uomo, in negozio", prezzo: 45 },   // stima
+  { id: "a2-guanti", cat: "vestiti", e: "🧤", nome: "Guanti di pelle", desc: "Guanti da uomo in pelle, foderati di lana, da negozio di abbigliamento", prezzo: 45 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-crocs", cat: "vestiti", e: "👡", nome: "Crocs Classic", desc: "Gli zoccoli di gomma coi buchi, da adulto", prezzo: 54.99, cur: "Nate nel 2002 come scarpe da barca" },   // 55-69 dai rivenditori
   { id: "a2-eastpak", cat: "vestiti", e: "🎒", nome: "Zaino Eastpak", desc: "Il Padded Pak'r, lo zaino della scuola di sempre", prezzo: 55 },   // listino 55
   { id: "a2-superga", cat: "vestiti", e: "👟", nome: "Superga 2750", desc: "Le scarpe basse di tela bianche, quelle di Torino", prezzo: 75, cur: "Il modello 2750 esiste dal 1925" },   // 24 ott 2026: Il prezzo di cartellino è 75, non 69,90 (scarto 7%, ma ora si conosce l'esatto).
@@ -151,7 +151,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-timberland", cat: "vestiti", e: "🥾", nome: "Timberland gialle", desc: "Gli scarponcini classici color grano", prezzo: 220 },   // stima
   { id: "a2-borsalino", cat: "vestiti", e: "🎩", nome: "Cappello Borsalino", desc: "Di feltro, da uomo, con la fascia", prezzo: 280, cur: "Si fa ad Alessandria dal 1857" },   // stima
   { id: "a2-nuptse", cat: "vestiti", e: "🧥", nome: "Piumino The North Face Nuptse", desc: "Quello lucido e gonfio, modello 1996", prezzo: 330 },   // stima
-  { id: "a2-hogan", cat: "vestiti", e: "👟", nome: "Hogan Interactive³", desc: "Le scarpe da ginnastica con la H, in camoscio", prezzo: 390, wow: 1 },   // 24 ott 2026: testo precisato, prezzo non cambiato
+  { id: "a2-hogan", cat: "vestiti", e: "👟", nome: "Scarpe Hogan Interactive³", desc: "Sneakers in camoscio con la grande H, marca italiana di moda", dove: "nel negozio Hogan", prezzo: 390, wow: 1 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-golden-goose", cat: "vestiti", e: "👟", nome: "Golden Goose Super-Star", desc: "Le scarpe da ginnastica con la stella, già «sporche» apposta", prezzo: 530, wow: 1, cur: "Sono nate a Venezia nel 2000: l'aria «vissuta» gliela danno a mano" },   // rivenditori 485-595
   { id: "a2-tods", cat: "vestiti", e: "👞", nome: "Mocassini Tod's Gommino", desc: "Quelli coi pallini di gomma sotto, in camoscio", prezzo: 550 },   // stima
   { id: "a2-moncler", cat: "vestiti", e: "🧥", nome: "Piumino Moncler", desc: "Il modello Maya, da uomo, lucido", prezzo: 1450, wow: 1, cur: "Il nome viene da Monestier-de-Clermont, un paesino vicino a Grenoble" },   // stima
@@ -164,7 +164,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-casa-1-euro", cat: "curiosita", e: "🏚️", nome: "Casa da ristrutturare", desc: "Nel centro storico, col bando del Comune", dove: "in un paesino della Sicilia", prezzo: 1, wow: 1, cur: "Sono le «case a 1 euro»: però vanno sistemate entro 3 anni" },
   { id: "a2-rullino", cat: "curiosita", e: "🎞️", nome: "Rullino fotografico", desc: "Kodak a colori, 36 foto, da sviluppare", dove: "dal fotografo", prezzo: 16, wow: 1, cur: "Da quando i ragazzi sono tornati a usarli, costano più del doppio di prima" },   // stima
   { id: "a2-smemoranda", cat: "curiosita", e: "📒", nome: "Diario Smemoranda", desc: "Quello di scuola, 12 mesi, nuovo", dove: "in cartoleria", prezzo: 19.9 },   // stima
-  { id: "a2-vinile", cat: "curiosita", e: "💿", nome: "Disco in vinile", desc: "Un album di un cantante italiano, appena uscito", dove: "in un negozio di dischi", prezzo: 30 },   // stima
+  { id: "a2-vinile", cat: "curiosita", e: "💿", nome: "Disco in vinile", desc: "Un LP di un cantante italiano, appena uscito, in negozio", dove: "in un negozio di dischi", prezzo: 30 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-juicy-salif", cat: "curiosita", e: "🍋", nome: "Spremiagrumi di design", desc: "Il Juicy Salif di Alessi, quello a forma di ragno", prezzo: 85, wow: 1, cur: "Si racconta che Starck lo abbia disegnato su un tovagliolo, mentre mangiava calamari" },   // 24 ott 2026: Prezzo ok (listino 85 €).
   { id: "a2-moka-18", cat: "curiosita", e: "☕", nome: "Moka da 18 tazze", desc: "Bialetti, quella gigante per i pranzi delle feste", dove: "dal casalinghi", prezzo: 89.9 },   // 24 ott 2026: 105 € è troppo alto di circa 17%.
   { id: "a2-prima-pappa", cat: "curiosita", e: "🍼", nome: "Seggiolone Peg Perego Prima Pappa Follow Me", desc: "Il Prima Pappa, quello con le ruote che si chiude", prezzo: 160 },   // 24 ott 2026: Scarto 7% su 149, ma esiste anche la versione Plus a 190 €: il nome va precisato e il prezzo giusto è 160.
@@ -173,7 +173,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-sacco", cat: "curiosita", e: "🛋️", nome: "Poltrona Sacco Zanotta", desc: "La pera piena di palline, la misura piccola", prezzo: 335, cur: "È nata nel 1968 ed è nella raccolta del museo MoMA di New York" },   // Sacco Small 323-335
   { id: "a2-pannolini", cat: "curiosita", e: "👶", nome: "Pannolini per un anno", desc: "Tutti quelli che servono a un neonato nel primo anno", prezzo: 700, wow: 1 },   // stima 600-800
   { id: "a2-trasloco", cat: "curiosita", e: "🚚", nome: "Trasloco di un trilocale", desc: "Ditta con furgone e operai, nella stessa città", dove: "per 80 metri quadri", prezzo: 800 },   // 600-1.000 (arredamento.it, QuiFinanza)
-  { id: "a2-abito-sposa", cat: "curiosita", e: "👰", nome: "Abito da sposa", desc: "Comprato in atelier, con le prove e le modifiche", prezzo: 2000 },   // media 1.500-2.500 (matrimonio.com)
+  { id: "a2-abito-sposa", cat: "curiosita", e: "👰", nome: "Abito da sposa", desc: "Su misura in atelier, con prove e modifiche, senza accessori", prezzo: 2000 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a2-arco-flos", cat: "curiosita", e: "💡", nome: "Lampada Arco", desc: "La lampada di Flos ad arco col piede di marmo", prezzo: 2650, wow: 1, cur: "La disegnarono i fratelli Castiglioni nel 1962" },   // prezzo consigliato 2.650
   { id: "a2-linea-micra", cat: "curiosita", e: "☕", nome: "Macchina del caffè da bar", desc: "La Marzocco Linea Micra, versione piccola per casa", prezzo: 3300, wow: 1 },   // 2.900-3.330
   { id: "a2-pianoforte", cat: "curiosita", e: "🎹", nome: "Pianoforte verticale", desc: "Yamaha, nuovo, il modello più piccolo, nero lucido", prezzo: 4200 },   // stima (Yamaha b1)

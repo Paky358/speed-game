@@ -161,7 +161,9 @@
 
   // ---------------- i prodotti ----------------
   // la foto vera (data/prezzo-foto.js: id → "percorso su Commons|larghezza"; i pezzi delle vetrine sono "idVetrina#n")
-  function conFoto(o, id) { if (o && o.f === undefined) o.f = (window.SG_PREZZO_FOTO || {})[id] || null; return o; }
+  function conFoto(o, id) { if (o && o.f === undefined) o.f = (window.SG_PREZZO_FOTO || {})[id] || null; if (o && o.nome) o.nome = unisciMisure(o.nome); return o; }
+  // (14 dic 2026, ripasso) «400 g», «65 pollici», «2 TB»: il numero e la sua misura non vanno mai a capo separati
+  function unisciMisure(s) { return String(s).replace(/(\d) (?=(g|kg|ml|cl|l|lt|cm|mm|m|mq|GB|TB|W|pezzi|vasetti|tazze|posti|pollici|anni|giorni|notti|ore|minuti|persone|€)(?![\wàèéìòù]))/g, "$1\u00a0"); }
   // i prodotti senza una foto controllata restano, con l'emoji, finché il proprietario non manda la foto (deciso il 23 ott 2026)
   function prodotti() {
     var d = window.SG_PREZZO || {};
@@ -471,7 +473,8 @@
     }
     // dove entra chi arriva adesso (20 nov 2026: «Entri al prossimo oggetto» non era sempre vero): il prossimo oggetto, Offerta,
     // Ruota o Vetrina del piano; "" = la puntata è alla fine, gioca dalla prossima partita
-    function ingresso() { for (var i = H.ip + 1; i < H.piano.length; i++) if (/^(offerta|oggetto|ruota|vetrina)$/.test(H.piano[i])) return H.piano[i]; return ""; }
+    // (14 dic 2026, ripasso) chi arriva mentre si vede il prodotto e le offerte non sono ancora aperte entra in QUESTA Offerta
+    function ingresso() { if (H.fase === "offerta" && H.sotto === "prodotto" && H.piano[H.ip]) return H.piano[H.ip]; for (var i = H.ip + 1; i < H.piano.length; i++) if (/^(offerta|oggetto|ruota|vetrina)$/.test(H.piano[i])) return H.piano[i]; return ""; }
     // chi è arrivato a partita cominciata entra adesso (all'inizio di un oggetto, della Ruota o della Vetrina)
     function entranoNuovi() {
       H.arrivi.forEach(function (a) { if (!pById(a.id) && H.players.length < MAX_ON) H.players.push({ id: a.id, nome: a.nome, omino: a.omino || null, punti: 0, carrello: [] }); });
@@ -494,6 +497,7 @@
       vai("offerta", "prodotto", T.prodotto, apriOfferte);
     }
     function apriOfferte() {
+      if (!H.rifai) entranoNuovi();   // (14 dic 2026: chi è arrivato mentre si vedeva il prodotto gioca già questa Offerta; nel «si rifà» no)
       H.off = {}; H.ord = []; H.passati = {};
       vai("offerta", "offri", modo === "telefono" ? 0 : (H.rifai ? T.rifai : T.offri), chiudiOfferte);
       if (modo === "bot") botOfferte();
@@ -1164,7 +1168,7 @@
   }
   function nuovaRegia(t, vm, cb) {
     var S = ST.crea(t, vm.players.map(function (p) { return { nome: p.nome, omino: p.omino }; }), { io: idxDi(vm, cb.myId), esci: function () { cb.onEsci(true); }, titolo: NOME, logo: LOGO,
-      punti: "riga" });   // (📺 senza studio: i punteggi su una riga sola, che scorre di lato se si è in tanti: il pannello dell'offerta ha bisogno di posto)
+      punti: vm.players.length <= 3 ? "riga" : undefined });   // (14 dic 2026, ripasso: in 4 o più su due file (a 360 px quattro su una riga scorrevano di 3 px), così si vedono tutti; prima in 8 a 360 se ne vedevano 4) (📺 senza studio: i punteggi su una riga sola, che scorre di lato se si è in tanti: il pannello dell'offerta ha bisogno di posto)
     var X = { t: t, cb: cb, S: S, vm: vm, vmTs: Date.now(), pan: Z().pannello(S), kFatto: null, ui: {}, mie: {}, usciti: {}, attese: [],
       ids: vm.players.map(function (p) { return p.id; }).join("|") };
     vm.players.forEach(function (p, i) { ST.puntiLeggio(S, i, p.punti, 0); });
@@ -1181,6 +1185,8 @@
     var ids = R.vm.players.map(function (p) { return p.id; }).join("|");
     if (ids === R.ids) return;
     R.ids = ids; R.usciti = {};
+    // (14 dic 2026) chi arriva tardi può portarli oltre 3: allora i punteggi vanno su due file (così si vedono tutti, mai che scorrono)
+    var riga = R.vm.players.length <= 3; if (R.S.riga !== riga && R.S.puntiEl) { R.S.riga = riga; R.S.puntiEl.classList.toggle("riga", riga); }
     R.S.impostaGiocatori(R.vm.players.map(function (p) { return { nome: p.nome, omino: p.omino }; }), idxDi(R.vm, R.cb.myId));
     R.vm.players.forEach(function (p, i) { ST.puntiLeggio(R.S, i, p.punti, 0); });
   }
@@ -1206,6 +1212,8 @@
         var tot = (x.v1 || 0) + (x.v2 || 0);
         return ST.testoLeggio(S, i, x.v1 == null ? "🎡" : tot > 100 ? "💥 " + tot : String(tot), tot > 100);
       }
+      // (14 dic 2026, ripasso) allo svelamento del gioco a premi il «🎮» di chi non aveva finito non resta in alto: ⏰ finché arrivano i punti
+      if (f === "premio" && s === "riv" && !(R.rivBar = R.rivBar || {})[vm.k + "|" + p.id]) { R.rivBar[vm.k + "|" + p.id] = 1; if (((vm.premio || {}).fatti || []).indexOf(p.id) < 0) ST.testoLeggio(S, i, "⏰"); }
       if (fermi) return;   // la rivelazione mostra lei i punti, con l'animazione
       ST.puntiLeggio(S, i, p.punti, 0);
     });
@@ -1289,9 +1297,11 @@
   // dentro cambia misura. Quello che compare dopo deve essere già al suo posto, nascosto: se no a metà schermata tutto si
   // rimpicciolirebbe di colpo.
   var ZOOM = [1.5, 1.38, 1.26, 1.15, 1.06, 1], LARGO_MIN = 250;
+  // (14 dic 2026, ripasso) ingrandita, una riga della classifica non deve accorciare il nome («Paky (t…»): si ingrandisce meno
+  function nomiInteri(sch) { return [].every.call(sch.querySelectorAll(".pz-cl .nm"), function (n) { return n.scrollWidth <= n.clientWidth + 1; }); }
   function riempi(R, stretta) {
     var sch = R.S.sch.querySelector(".pz-sch"); if (!sch) return;
-    function ci() { return sch.scrollHeight <= sch.clientHeight + 1 && sch.scrollWidth <= sch.clientWidth + 1; }
+    function ci() { return sch.scrollHeight <= sch.clientHeight + 1 && sch.scrollWidth <= sch.clientWidth + 1 && nomiInteri(sch); }
     function prova() {
       if (!sch.isConnected) return;
       if (stretta) stretta.classList.remove("fitta");
@@ -1413,7 +1423,7 @@
     if (aperto) sip.aperto();
     // (20 nov 2026) a offerte viste, mentre offri le offerte degli altri sono già nel pannello: la fila sullo schermo si nasconde
     // (prima in 4 sul telefono basso era tagliata dal pannello e ripeteva le stesse offerte); torna quando il pannello scende
-    var nota = el("div", { class: "pz-sotto" }), tab = el("div", { class: "pz-tab" + (vm.players.length > 5 ? " fitto" : "") + (vm.offerte === "vista" ? " pz-solo-giu" : "") });
+    var nota = el("div", { class: "pz-sotto" }), tab = el("div", { class: "pz-tab" + (vm.players.length > 5 ? " fitto" : "") + " pz-solo-giu" });   // (14 dic 2026, ripasso: anche a offerte segrete, chi ha offerto è già in alto coi ✅; in 4 a 360 la fila finiva sotto la tastiera)
     var box = schermo(R, [ testa(R), sip.el, nota, tab ]);
     R.schKey = key; R.schOff = { box: box, sip: sip, nota: nota, tab: tab, chips: {} };
     return R.schOff;
@@ -1540,8 +1550,10 @@
   async function turno(R, k, g, sotto, apri, fatto) {
     var S = R.S, i = idxDi(R.vm, g.id);
     R.pan.giu(); ST.viaBarra(S);
-    await ST.stacco(S, i, sotto); if (!vivoK(R, k)) return;
-    await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶"); if (!vivoK(R, k)) return;
+    // (14 dic 2026, ripasso) mentre si passa il telefono lo schermo dietro si scurisce: il cartello «Tocca a…» non copre più a metà riquadri e caselle
+    if (S.sch) S.sch.classList.add("pz-passa");
+    await ST.stacco(S, i, sotto); if (!vivoK(R, k)) { if (S.sch) S.sch.classList.remove("pz-passa"); return; }
+    await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶"); if (S.sch) S.sch.classList.remove("pz-passa"); if (!vivoK(R, k)) return;
     ST.accendiSolo(S, i); await ST.suSchermo(S, 500); if (!vivoK(R, k)) return;
     apri();
     await aspettaVm(R, function (vm) { return vm.k !== k || fatto(vm); });

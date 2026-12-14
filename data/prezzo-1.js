@@ -58,7 +58,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-cappuccino", cat: "bar", e: "☕", nome: "Cappuccino al banco", desc: "Con la schiuma, senza brioche", dove: "in un bar di città", prezzo: 1.6 },
   { id: "a1-cornetto", cat: "bar", e: "🥐", nome: "Cornetto alla marmellata", desc: "Al banco, appena sfornato", dove: "in un bar di città", prezzo: 1.4 },
   { id: "a1-spritz-venezia", cat: "bar", e: "🍹", nome: "Spritz al bacaro", desc: "Con Aperol o Select, e l'oliva infilzata", dove: "a Venezia", prezzo: 3.5, wow: 1, cur: "A Padova nel 2025 i bar si sono messi d'accordo: mai più di 4 € a spritz" },
-  { id: "a1-spritz-milano", cat: "bar", e: "🍹", nome: "Spritz all'aperitivo", desc: "Con le patatine e le olive", dove: "in un bar di Milano", prezzo: 9 },
+  { id: "a1-spritz-milano", cat: "bar", e: "🍹", nome: "Spritz all'aperitivo", desc: "Aperol Spritz con patatine e olive, in un bar del centro", dove: "in un bar di Milano", prezzo: 9 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a1-margherita-napoli", cat: "bar", e: "🍕", nome: "Pizza margherita", desc: "Seduti al tavolo, in una pizzeria storica", dove: "a Napoli", prezzo: 6, cur: "Si racconta che la margherita sia nata a Napoli nel 1889, in onore della regina Margherita di Savoia" },   // 24 ott 2026: Confermo la sostituzione della curiosità: la frase su Milano a 10 € non è verificabile, mentre la storia della
   { id: "a1-suppli", cat: "bar", e: "🍙", nome: "Supplì al telefono", desc: "Riso, ragù e mozzarella filante, fritto", dove: "in una friggitoria di Roma", prezzo: 2.5 },
   { id: "a1-arancina", cat: "bar", e: "🍙", nome: "Arancina al ragù", desc: "Quella tonda, appena fritta", dove: "in rosticceria, a Palermo", prezzo: 3, cur: "A Palermo si dice «arancina», a Catania «arancino»" },   // 24 ott 2026: Nelle rosticcerie di Palermo oggi si è sui 3 €.
@@ -76,7 +76,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-tiramisu", cat: "bar", e: "🍰", nome: "Tiramisù", desc: "Una porzione, «fatto in casa» (giura il cameriere)", dove: "al ristorante", prezzo: 6 },
   { id: "a1-big-mac", cat: "bar", e: "🍔", nome: "Menù Big Mac medio", desc: "Con patatine e bibita medie", dove: "da McDonald's", prezzo: 9.5 },
   { id: "a1-kebab", cat: "bar", e: "🌯", nome: "Panino kebab", desc: "Con tutte le salse e la cipolla, alle due di notte", dove: "in città", prezzo: 6.5 },
-  { id: "a1-cuoppo", cat: "bar", e: "🦐", nome: "Cuoppo di frittura di pesce", desc: "Il cono di carta con calamari e alici", dove: "a Napoli", prezzo: 7 },
+  { id: "a1-cuoppo", cat: "bar", e: "🦐", nome: "Cuoppo di frittura di pesce", desc: "Cono di carta con calamari e alici fritti, porzione normale", dove: "a Napoli", prezzo: 7 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a1-porchetta", cat: "bar", e: "🥪", nome: "Panino con la porchetta", desc: "Bello pieno, tagliata al momento", dove: "in una fraschetta di Ariccia", prezzo: 6 },
   { id: "a1-tramezzino", cat: "bar", e: "🥪", nome: "Tramezzino tonno e uova", desc: "Quello morbido, a triangolo", dove: "al bar", prezzo: 3 },
   { id: "a1-shakerato", cat: "bar", e: "🧊", nome: "Caffè shakerato", desc: "Col ghiaccio, servito nella coppa", dove: "al bar, d'estate", prezzo: 3 },
@@ -104,7 +104,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-fiorentina-ristorante", cat: "bar", e: "🥩", nome: "Fiorentina al ristorante", desc: "Bistecca da 1 kg, cotta al sangue", dove: "a Firenze", prezzo: 60, wow: 1, cur: "Al ristorante la fiorentina si paga a peso: l'osso compreso" },
   { id: "a1-crazy-pizza", cat: "bar", e: "🍕", nome: "Margherita da Briatore", desc: "Una margherita da Crazy Pizza, il locale di Briatore", dove: "a Milano", prezzo: 17, wow: 1, cur: "Nel 2022 costava 14 €: le polemiche fecero il giro d'Italia" },   // controllo 16 ott: 17 € dal 2024 (ANSA, Gambero Rosso)
   { id: "a1-capodanno", cat: "bar", e: "🥂", nome: "Cenone di Capodanno", desc: "Menù di pesce con brindisi, a persona", dove: "al ristorante", prezzo: 90 },
-  { id: "a1-cena-pesce-due", cat: "bar", e: "🐟", nome: "Cena di pesce per due", desc: "Antipasti, primo, grigliata e una bottiglia di vino", dove: "in un ristorante in Puglia", prezzo: 130 },
+  { id: "a1-cena-pesce-due", cat: "bar", e: "🐟", nome: "Cena di pesce per due", desc: "Antipasti, primo, grigliata e vino, in un buon ristorante di mare", dove: "in un ristorante sul mare in Puglia", prezzo: 130 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
   { id: "a1-francescana", cat: "bar", e: "⭐", nome: "Menù di Massimo Bottura", desc: "Il menù degustazione per una persona, vini esclusi", dove: "all'Osteria Francescana", prezzo: 330, wow: 1, cur: "È stato due volte il miglior ristorante del mondo, nel 2016 e nel 2018" },
 
   // ---------- 🧾 SERVIZI E BOLLETTE ----------

@@ -1487,7 +1487,7 @@ window.SG_NOVITA = [
     titolo: "Indovina il prezzo: le regole dei giochi a premi in una frase 📖",
     descrizione: [
       "📖 Prima di ogni gioco a premi niente più tre riquadri da leggere: c'è una frase sola, grande, che dice cosa fare. La parte importante è in giallo.",
-      "🎯 I punti si scoprono giocando, senza conti da leggere prima. Esempio di Plinko: «Dove cadono, sono punti!»",
+      "🎯 I punti si scoprono giocando, senza conti da leggere prima. Esempio della Cascata: «Dove cadono, sono punti!»",
       "🎁 La stessa frase c'è anche quando chi vince l'Offerta sceglie tra due giochi a premi.",
       "⏱️ La schermata delle regole dura meno: 15 secondi invece di 25. «⏩ Avanti» c'è sempre, per chi ha già capito."
     ]
@@ -2240,7 +2240,7 @@ window.SG_NOVITA = [
     data: "21 novembre 2026",
     titolo: "Il Prezzo è Giusto: i giochi a premi coi loro disegni 🏷️",
     descrizione: [
-      "🎨 Ogni gioco a premi ha il suo disegno al posto dell'emoji, nello stile dell'app: le frecce di Più o meno, la montagna dell'Alpinista, la mano di È troppo!, i chiodini del Plinko, il carrello, la cassaforte, i dadi, il bersaglio e gli altri. Si vedono nella scelta, nelle regole e in alto mentre si gioca, anche senza rete.",
+      "🎨 Ogni gioco a premi ha il suo disegno al posto dell'emoji, nello stile dell'app: le frecce di Più o meno, la montagna dell'Alpinista, la mano di È troppo!, i chiodini della Cascata, il carrello, la cassaforte, i dadi, il bersaglio e gli altri. Si vedono nella scelta, nelle regole e in alto mentre si gioca, anche senza rete.",
       "🌙 Le schede per scegliere il gioco a premi sono scure come il resto dell'app (prima erano bianche).",
       "👀 Nell'Offerta con le offerte a vista la regola è scritta chiara: «si può offrire 1 € più di un altro» (10 centesimi sui prezzi piccoli; prima «occhio al +1 €», che capiva solo chi conosce il programma). Anche nelle regole del gioco.",
       "🛍️ La Vetrina finale, mentre si presenta un pezzo alla volta, sta al centro dello schermo, non più tutta in alto con mezzo schermo vuoto sotto. I pezzi restano grandi come prima, un pezzo da solo nella sua riga sta al centro, e quelli già usciti scivolano piano al loro posto.",
@@ -3698,7 +3698,7 @@ window.SG_NOVITA = [
       "🖼️ Gli oggetti ora sono riquadri grandi, con la foto, il nome e la descrizione, e riempiono tutto lo schermo invece di righe basse e lunghe. Sui telefoni alti le foto diventano più grandi, su quelli piccoli i riquadri si stringono, ma la descrizione resta sempre intera.",
       "🛍️ Nella Vetrina finale la descrizione c'è sempre, anche mentre scrivi la tua offerta: così sai che l'ombrellone a Rimini è per una settimana intera.",
       "📊 In Mettili in ordine i cinque prodotti stanno tutti sopra, con la descrizione, nell'ordine in cui li hai messi tu (1 = il meno caro). Quello che tocchi si illumina: non serve più toccarli uno per uno per leggere cosa sono.",
-      "🛒 La Spesa, ✅ La Prova del 5, 🧹 Togli la cifra, ✋ È troppo!, 🟡 Plinko e 🧗 L'Alpinista: anche lì ogni oggetto ha la sua descrizione, e la ritrovi quando si scoprono i prezzi."
+      "🛒 La Spesa, ✅ La Prova del 5, 🧹 Togli la cifra, ✋ È troppo!, 🟡 La Cascata e 🧗 L'Alpinista: anche lì ogni oggetto ha la sua descrizione, e la ritrovi quando si scoprono i prezzi."
     ]
   },
   {
@@ -3773,7 +3773,7 @@ window.SG_NOVITA = [
       "🎡 La Ruota del 100: 200 punti a chi ci va più vicino (100 al secondo, 50 al terzo). CENTO vale +300, e nel giro bonus il 100 dà altri +300, gli spicchi verdi +150. Prima un CENTO fortunato valeva +1.000 e poteva cancellare tre manche giocate bene.",
       "🛍️ La Vetrina finale: 450 punti al più vicino (225 al secondo, 110 al terzo). «VINCI TUTTO!» vale +1.000 ed è più difficile: devi arrivare entro il 3% del totale.",
       "🎁 I giochi a premi valgono tutti più o meno uguale, così chi vince l'Offerta sceglie quello che gli piace, non quello che regala più punti. 🧗 L'Alpinista: 550 meno 15 per ogni passo. 📊 Mettili in ordine: 70 per ogni posto giusto (+100 se sono tutti giusti). ✋ È troppo!: fermarsi al primo prezzo sopra vale 600, poi 450, 350, 250, 150; un prezzo troppo presto 200, due 100.",
-      "🟡 Plinko: ogni prezzo indovinato in «Occhio al prezzo» vale +50 punti e un gettone; le caselle sono 10 · 25 · 50 · 0 · 200 · 0 · 50 · 25 · 10. Prima la casella da 500 regalava tanti punti per pura fortuna."
+      "🟡 La Cascata: ogni prezzo indovinato in «Occhio al prezzo» vale +50 punti e un gettone; le caselle sono 10 · 25 · 50 · 0 · 200 · 0 · 50 · 25 · 10. Prima la casella da 500 regalava tanti punti per pura fortuna."
     ]
   },
   {
@@ -3979,10 +3979,10 @@ window.SG_NOVITA = [
   {
     v: 238,
     data: "20 ottobre 2026",
-    titolo: "Il Prezzo è Giusto: Ruota, Plinko e più tempo per le regole 🎡",
+    titolo: "Il Prezzo è Giusto: Ruota, Cascata e più tempo per le regole 🎡",
     descrizione: [
       "🎡 La Ruota del 100 si gira trascinando il dito in giù O in su, e gira dalla parte della spinta. Il tuo numero compare sul maxischermo solo quando la ruota si ferma (prima si vedeva subito, con la ruota ancora in corsa), e si aspetta che l'ultima ruota si fermi prima di andare avanti.",
-      "🟡 Plinko: in «Occhio al prezzo», se dopo aver scelto un prezzo tocchi anche l'altro, il secondo tocco non conta più e le domande vanno avanti (prima la domanda dopo restava bloccata).",
+      "🟡 La Cascata: in «Occhio al prezzo», se dopo aver scelto un prezzo tocchi anche l'altro, il secondo tocco non conta più e le domande vanno avanti (prima la domanda dopo restava bloccata).",
       "📖 Più tempo per i giochi a premi: chi ha vinto l'Offerta ha 15 secondi per leggere i due giochi e sceglierne uno, e prima di giocare la regola resta sul maxischermo 10 secondi, con «Si comincia tra…».",
       "🔼🔽 Più o meno: dopo un prezzo sbagliato il tastierino si svuota e il prezzo si riscrive da capo (quelli già provati restano lì sopra). Anche nell'Offerta, se il prezzo era già preso, si riparte da zero."
     ]
@@ -4093,7 +4093,7 @@ window.SG_NOVITA = [
       "Quanto costa? Si indovina il prezzo di cose vere: la spesa, il caffè al bar, lo smartphone, la Vespa, una settimana al mare… Quasi 500 prodotti con i prezzi medi in Italia del 2026.",
       "Si gioca nello studio della TV, da 2 a 8 amici online (ognuno dal suo telefono, tutti insieme, anche nella Sala della serata), sullo stesso telefono a turno e «🤖 Contro il Bot» (parte subito: due tocchi e sei nello studio con 3 Bot, come in TV).",
       "📺 Come in TV: si apre il sipario, compare il prodotto e avete 20 secondi per scrivere il prezzo. Vince chi ci va più vicino senza superarlo. Le offerte si vedono arrivare: puoi fare il cattivo e dire 1 € in più di un amico (il pubblico fischia 😈). Se sforate tutti, si rifà una volta.",
-      "Chi vince l'Offerta sceglie il gioco a premi tra due (🔼🔽 Più o meno, 🧗 L'Alpinista, 📊 Mettili in ordine, ✋ È troppo! e 🟡 Plinko) e si gioca tutti insieme; poi 🎡 la Ruota del 100, dove girate tutti insieme («CENTO! CENTO! CENTO!»), e 🛍️ la Vetrina finale: se ci andate vicinissimo, VINCI TUTTO! Alla fine il carrello con quello che vi portate a casa.",
+      "Chi vince l'Offerta sceglie il gioco a premi tra due (🔼🔽 Più o meno, 🧗 L'Alpinista, 📊 Mettili in ordine, ✋ È troppo! e 🟡 La Cascata) e si gioca tutti insieme; poi 🎡 la Ruota del 100, dove girate tutti insieme («CENTO! CENTO! CENTO!»), e 🛍️ la Vetrina finale: se ci andate vicinissimo, VINCI TUTTO! Alla fine il carrello con quello che vi portate a casa.",
       "🎯 Solo il prezzo: esce un oggetto, 20 secondi, vince chi ci va più vicino (sopra o sotto) e chi lo indovina preciso prende il bonus. L'ultimo oggetto vale doppio.",
       "Chi ospita sceglie il formato, quanto dura (⚡ Veloce, 📺 Puntata, 🌙 Serata lunga), le offerte a vista o segrete e le categorie dei prodotti."
     ]

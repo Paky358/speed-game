@@ -134,7 +134,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a3-tribuna-monza", cat: "curiosita", e: "🏎️", nome: "Tribuna centrale a Monza", desc: "Posto davanti ai box, la domenica del Gran Premio", prezzo: 985 },   // ricerca: 984 (dato forse di un anno fa, dubbio)
   { id: "a3-elicottero-capri", cat: "curiosita", e: "🚁", nome: "Elicottero Napoli-Capri", desc: "Elicottero privato tutto per voi, solo andata", prezzo: 1900, wow: 1 },
   { id: "a3-prima-scala", cat: "curiosita", e: "🎻", nome: "La Prima della Scala", desc: "Una poltrona in platea la sera della prima", dove: "a Milano, il 7 dicembre", prezzo: 3500, cur: "La Prima è sempre il 7 dicembre, giorno di Sant'Ambrogio", wow: 1 },   // 24 ott 2026: Un'altra fonte parla di 3.300 e il listino ufficiale non risulta pubblicato (serata esaurita all'11 ottobre).
-  { id: "a3-luna-di-miele", cat: "curiosita", e: "💍", nome: "Luna di miele all'estero", desc: "Quanto spende in media una coppia italiana per il viaggio", prezzo: 6750 }
+  { id: "a3-luna-di-miele", cat: "curiosita", e: "💍", nome: "Luna di miele all'estero", desc: "Spesa media di una coppia italiana per il viaggio, tutto compreso", prezzo: 6750 }   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
 );
 
 window.SG_PREZZO.vetrine.push(
