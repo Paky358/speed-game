@@ -47,9 +47,9 @@
   // dell'Offerta col contatore: prima il tabellone con le offerte di tutti (dalla più bassa), poi il prezzo sale e le passa una
   // a una («in testa» è l'ultima raggiunta). La strada del contatore dipende SOLO dalle offerte (tappa per tappa, rallenta vicino
   // a ognuna), mai dal prezzo: fino a quando si ferma scene, tempi e scritte sono uguali in ogni esito (prova pzr3).
-  var RC = { tab: 900, stop: 1100, banner: 1600, leggii: 2000, oltre: 700, oltreMax: 6000 };
+  var RC = { tab: 700, stop: 1000, banner: 1300, leggii: 2000, oltre: 700, oltreMax: 6000 };
   // (14 dic 2026, ripasso giro 2: la Vetrina da ~30 a ~20 s: ogni pezzo si guarda 1,5 s invece di 2,3; prezzi e righe più svelti)
-  var RVET = { pezzo: 1500, prezzo: 550, cifra: 200, riga: 450, banner: 1600, tutto: 3200, mist: 1200, pezzoB: 350, riass: 700 };
+  var RVET = { pezzo: 1500, prezzo: 400, cifra: 160, riga: 300, banner: 1400, tutto: 3000, mist: 900, pezzoB: 300, riass: 500 };
   var RRU = { riga: 650, cento: 2700, banner: 2100 };
   var RU_FERMA = 6500;   // dopo l'ultima spinta della Ruota: la ruota frena (fino a ~5,5 s) e il numero resta un attimo
 
@@ -1018,7 +1018,7 @@
   }
 
   // durate dei passi (le usano l'host per aspettare e la regia per andare a tempo)
-  function tappaCorsa(n) { return Math.max(650, Math.min(1300, Math.round(5200 / (n + 1)))); }
+  function tappaCorsa(n) { return Math.max(650, Math.min(1300, Math.round(4500 / (n + 1)))); }
   function liscia(u) { return u * u * (3 - 2 * u); }
   function corsaOfferta(e) {
     var vals = [];
