@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 612,
+    data: "14 dicembre 2026",
+    titolo: "🎮 Cambia gioco dalla saletta",
+    descrizione: [
+      "🎮 Hai aperto un gioco online e ci avete ripensato? Chi ospita ora ha «Cambia gioco» in alto, accanto a «Invita gli amici»: scegli un altro gioco e gli amici restano dentro, senza rientrare col codice.",
+      "‹ Anche la freccia indietro (e il tasto indietro del telefono) ora chiede cosa vuoi fare: prima «Cambia gioco», poi «Chiudi la stanza». Mai più una stanza chiusa per sbaglio."
+    ]
+  },
+  {
     v: 611,
     data: "14 dicembre 2026",
     titolo: "🤥 La Balla: chi è la verità? Si scopre alla fine",

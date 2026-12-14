@@ -2560,6 +2560,11 @@
         } else if (o && salaCtx && salaCtx.tabellone && !o.host) o = Object.assign({}, o, { senzaInvito: true });
         // un gioco della Sala: chi della Sala non è ancora arrivato ("Arrivano: 3 su 4", le sagome, "Comincia senza Marco")
         if (o && salaCtx && !salaCtx.tabellone) o = Object.assign({}, o, { _attesiDi: function (gio, SVg) { return viva() ? cuore.attesiSala(g, gio, SVg, tavolo) : []; } });
+        // 🎮 (14 dic 2026, #81) chi tiene la Sala, nella saletta del gioco: «Cambia gioco» (il tasto e il ‹) porta tutti nella Sala
+        // e lui nell'elenco dei giochi, come «Cambia gioco» a fine partita. Niente nel torneo a eliminazione né per chi tiene il
+        // gioco da vice (la Sala non è sua)
+        if (o && o.host && salaCtx && !salaCtx.tabellone && cuore.sala && cuore.sala.ctx === salaCtx && !cuore.sala.elim && cuore.salaCambiaGioco)
+          o = Object.assign({}, o, { cambiaGioco: function () { if (viva() && cuore.sala && cuore.sala.ctx === salaCtx) cuore.salaCambiaGioco(); } });
         var s = cuore.saletta(g, o, (opts && opts.regole) ? { box: opts.regole, imp: tavolo.impostazioni, tavolo: tavolo } : null);
         if (s) P.vista = s;
         if (s && salaCtx && salaCtx.tabellone) salaCtx.tabellone(s);
