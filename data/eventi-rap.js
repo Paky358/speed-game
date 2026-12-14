@@ -48,7 +48,7 @@
     { anno: 1998, titolo: "Bassi Maestro pubblica «Foto di gruppo»", fatto: "Il disco segue il debutto «Contro gli estimatori»." },
     { anno: 1999, titolo: "Gli Articolo 31 pubblicano «Xché sì!»", fatto: "Il disco comprende «Perché sì!», con il rapper americano Kurtis Blow." },
     { anno: 1999, titolo: "Fritz da Cat pubblica «Novecinquanta»", fatto: "Il produttore riunisce molti rapper italiani nello stesso album." },
-    { anno: 1999, titolo: "Gli Uomini di Mare pubblicano l'album «Sindrome di fine millennio»", fatto: "Fabri Fibra e Lato firmano il disco del loro duo." },
+    { anno: 1999, titolo: "Gli Uomini di Mare, il duo di Fabri Fibra e Lato, pubblicano il loro primo album", fatto: "Fabri Fibra e Lato firmano il disco del loro duo." },
     { anno: 1999, titolo: "I Colle der Fomento pubblicano «Scienza doppia H»", fatto: "L'album comprende «Il cielo su Roma»." },
     { anno: 2000, titolo: "Caparezza pubblica l'album «?!»", fatto: "È il primo album pubblicato con il nome Caparezza." },
     { anno: 2001, titolo: "I Sottotono pubblicano «…In teoria»", fatto: "Il duo prosegue la propria discografia prima della lunga pausa." },

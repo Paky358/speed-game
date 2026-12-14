@@ -127,7 +127,7 @@
     { anno: 2018, titolo: "Debutta «Bluey»", fatto: "La cagnolina australiana che piace anche ai genitori." },
     { anno: 1969, titolo: "Debutta in Giappone «L'Uomo Tigre»", fatto: "Il lottatore mascherato che combatte per gli orfani." },
     { anno: 1974, titolo: "I «Barbapapà» arrivano in TV", fatto: "La famiglia di forme colorate che cambiano aspetto quando vogliono." },
-    { anno: 1975, titolo: "Debutta in Giappone «Jeeg robot d'acciaio»", fatto: "Il robot che si compone con i pezzi lanciati dalla base." },
+    { anno: 1975, titolo: "Debutta in Giappone «Jeeg robot d'acciaio»", fatto: "Il robot che si compone con i pezzi lanciati dall'aereo Big Shooter." },
     { anno: 1979, titolo: "Debutta in Giappone il primo «Gundam»", fatto: "I robot giganti diventano macchine da guerra realistiche." },
     { anno: 1983, titolo: "Debutta in Giappone «Occhi di gatto»", fatto: "Tre sorelle ladre d'arte che di giorno gestiscono un bar." },
     { anno: 1983, titolo: "Debutta in Giappone il cartone che in Italia sarà «Kiss Me Licia»", fatto: "In Italia arriverà anche la serie con attori in carne e ossa e Cristina D'Avena." },

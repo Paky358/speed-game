@@ -38,7 +38,7 @@
     { anno: 1796, titolo: "Jenner sperimenta il primo vaccino", fatto: "Immunizza un bambino contro il vaiolo con il pus del vaiolo delle mucche preso dalla mano di una mungitrice." },
     { anno: 1800, titolo: "Volta presenta la pila elettrica", fatto: "Il primo generatore in grado di produrre una corrente elettrica continua." },
     { anno: 1826, titolo: "Niépce scatta la prima fotografia della storia", fatto: "Fissa un'immagine permanente su una lastra dopo ore di esposizione." },
-    { anno: 1837, titolo: "Viene brevettato il telegrafo elettrico", fatto: "Un sistema per inviare messaggi a distanza tramite impulsi elettrici e un codice." },
+    { anno: 1837, titolo: "Cooke e Wheatstone brevettano in Inghilterra il telegrafo elettrico", fatto: "Gli aghi magnetici indicano le lettere: i messaggi corrono lungo i fili delle ferrovie." },
     { anno: 1869, titolo: "Mendeleev crea la tavola periodica degli elementi", fatto: "Ordina gli elementi chimici per peso atomico prevedendo quelli non ancora scoperti." },
     { anno: 1895, titolo: "Röntgen scopre i raggi X", fatto: "Una radiazione capace di attraversare i tessuti molli e mostrare le ossa." },
     { anno: 1898, titolo: "I coniugi Curie scoprono nuovi elementi radioattivi", fatto: "Isolano il polonio e il radio studiando le emissioni di un minerale di uranio." },

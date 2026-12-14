@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 613,
+    data: "14 dicembre 2026",
+    titolo: "📜 La linea del tempo: l'anno si svela col fiato sospeso",
+    descrizione: [
+      "🎰 Dopo aver messo la carta, l'anno esce come un contatore: le cifre girano e si fermano una alla volta. Fino all'ultima cifra nessuno sa se è giusta o sbagliata, poi verde o rosso, tutto insieme.",
+      "⏩ Il risultato non resta più fermo: 8 secondi e si va avanti (o subito, con «Avanti»).",
+      "📱 Sullo stesso telefono, per rubare la carta, un passaggio svelto: «Passa a Luca» e via.",
+      "🃏 Carte ripulite: via quelle che davano l'anno da sole, date e frasi controllate una per una.",
+      "🖥️ Sul computer il risultato è più grande; la classifica finale ora sta tutta nello schermo anche sui telefoni piccoli."
+    ]
+  },
+  {
     v: 612,
     data: "14 dicembre 2026",
     titolo: "🎮 Cambia gioco dalla saletta",

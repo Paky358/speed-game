@@ -17,9 +17,7 @@
   var TEMPO_T = 25;            // secondi per piazzarla
   var VELOCE = 50;             // in più al più veloce di chi l'ha messa giusta
   var INTRO_T = 2200;          // "Carta 3 di 10": il tempo parte dopo
-  var ESITO_T = 5500;          // il risultato da leggere DOPO la rivelazione: poi si va avanti da soli (o subito, se toccano "⏩ Avanti" tutti)
-  // quanto dura la rivelazione di "⚡ Tutti insieme" (carta che si gira + cartellini sui leggii; da 5 in su due file di leggii)
-  function rivelazioneT(n) { return n > 4 ? 9000 : 6300 + 300 * n; }
+  // (quanto resta il risultato: durataEsito e durataEsitoT, 14 dic 2026: 8 secondi da quando si è visto l'esito)
   var TANTI = 5;               // online da 5 in su la partita parte "⚡ Tutti insieme" (regola «✨ Decide il gioco»)
   // «🧍 Ognuno la sua linea» (26 ott 2026, come Hitster ma tutti insieme): ognuno ha la SUA linea, esce una carta per tutti e
   // ognuno la mette nella sua. Vince chi arriva per primo a VINCI carte messe bene (le carte di partenza non contano)
@@ -246,6 +244,10 @@
     ".tl-fine.molti .tl-podio{margin:2px 0 8px}",
     ".tl-fine.molti .tl-gradino .fac{width:56px;height:56px}.tl-fine.molti .tl-gradino.p1 .fac{width:70px;height:70px}",
     ".tl-fine.molti .tl-gradino.p1 .blocco{height:64px}.tl-fine.molti .tl-gradino.p2 .blocco{height:48px}.tl-fine.molti .tl-gradino.p3 .blocco{height:36px}",
+    // (14 dic 2026) schermi bassi (360x640): podio e righe più compatti, la classifica sta in uno schermo senza scorrere
+    "@media (max-height:700px){.tl-fine .tl-podio{margin:2px 0 8px}.tl-fine .tl-gradino .fac{width:56px;height:56px}.tl-fine .tl-gradino.p1 .fac{width:70px;height:70px}" +
+      ".tl-fine .tl-gradino.p1 .blocco{height:60px}.tl-fine .tl-gradino.p2 .blocco{height:46px}.tl-fine .tl-gradino.p3 .blocco{height:34px}.tl-fine .tl-gradino .blocco{font-size:1.3rem;padding-top:3px}" +
+      ".tl-fine .tl-fila{gap:4px}.tl-fine .tl-riga{padding:3px 10px 3px 4px}.tl-fine .tl-riga .fac{width:30px;height:30px}}",
     ".tl-nota-fine{text-align:center;margin:10px 0 0}",
     ".tl-faccine{margin-top:10px}",
     // chi guarda soltanto: la targhetta del core in basso (44 px + 10 di margine) ha il suo posto, sotto la barra e la classifica
@@ -295,6 +297,29 @@
     ".tl-flip.media{height:168px}",
     ".st-sch-in .tl-flip.media{height:172px}",
     ".tl-flip .err{font-size:.95rem;font-weight:900;margin-top:6px;padding:2px 10px;border-radius:99px;background:rgba(0,0,0,.3)}",
+    // 🎰 LO SVELAMENTO COL CONTATORE (14 dic 2026, il Cervello col proprietario: «dobbiamo sempre creare suspense. Non momenti
+    // morti, no spoiler»). La carta resta ferma col colore della sua categoria (uguale in ogni esito) e l'anno esce come un contatore:
+    // quattro rulli che girano e si fermano uno alla volta da sinistra; SOLO all'ultima cifra il verde o il rosso, «Esatto» /
+    // «Sbagliato», raggi, coriandoli, punti e suoni (svelaConta). Il resto del risultato aspetta nascosto e fermo (tl-sosp).
+    ".tl-conta .tl-flip-in,.tl-conta.ok .tl-flip-in{animation:none;transform:none;transform-style:flat}",
+    ".tl-conta .tl-flip-f.retro{transform:none;transition:box-shadow .3s ease}",
+    ".tl-conta.ko .tl-flip-in{animation:tlScuoti .5s ease .05s}",
+    ".tl-cifre{display:inline-flex;position:relative;justify-content:center;font-variant-numeric:tabular-nums;transition:transform .3s ease}",
+    ".tl-cifre .c{display:inline-block;width:.64em;height:1em;overflow:hidden;line-height:1em;text-align:center}",
+    ".tl-cifre .r{display:block;will-change:transform;animation:tlCifra .5s linear infinite}",
+    ".tl-cifre .r i{display:block;height:1em;font-style:normal}.tl-cifre .r i:before{content:attr(data-d)}",
+    ".tl-anno-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}",
+    ".tl-cifre .c.ferma .r{animation:none;transition:transform .3s cubic-bezier(.25,1.45,.5,1)}",
+    ".tl-cifre .c.subito .r{transition:none}",
+    "@keyframes tlCifra{from{transform:translateY(0)}to{transform:translateY(-10em)}}",
+    ".tl-cifre .ac{position:absolute;left:100%;bottom:.12em;margin-left:.12em;font-size:.38em;opacity:0;transition:opacity .25s;white-space:nowrap}",
+    ".tl-cifre .ac.su{opacity:1}",
+    ".tl-conta .tl-dopo{opacity:0;transition:opacity .3s}.tl-conta.ok .tl-dopo,.tl-conta.ko .tl-dopo{opacity:1}",
+    // (fino all'esito c'è SOLO la carta, sempre della stessa misura e nello stesso posto: quello che c'è sotto dipende da com'è andata)
+    ".tl-esito.tl-sosp>*:not(.tl-flip){display:none}",
+    // (il passaggio svelto del telefono per rubare, sullo stesso telefono: «📱 Passa a Luca» e basta)
+    ".tl-passa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;text-align:center}",
+    ".tl-passa .ic{font-size:3rem}.tl-passa .tx{font-size:1.7rem;font-weight:900}",
     ".tl-dove{width:100%;max-width:340px;display:flex;flex-direction:column;gap:3px;animation:tlPop .4s ease 1.5s both}",
     ".tl-dove .tt{font-size:.75rem;font-weight:900;color:var(--testo-tenue);text-transform:uppercase;letter-spacing:.08em}",
     ".tl-dove .x{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.07);font-size:.8rem;font-weight:700;text-align:left;min-width:0}",
@@ -304,7 +329,7 @@
     "@keyframes tlQui{0%,100%{transform:scale(1)}50%{transform:scale(1.04);box-shadow:0 0 0 3px var(--accento),0 0 18px rgba(224,34,90,.6)}}",
     ".tl-righe{list-style:none;padding:0;margin:0 auto;width:100%;max-width:340px;display:flex;flex-direction:column;gap:3px;animation:tlPop .4s ease 1.6s both}",
     ".tl-righe li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:10px;padding:3px 8px;font-size:.8rem;font-weight:700;text-align:left}",
-    ".tl-righe li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".tl-righe li .nm{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}",   // (14 dic 2026: va a capo, mai tagliata quando sono in tanti)
     ".tl-righe li .d{flex:0 0 auto;font-weight:900}",
     ".tl-righe li.si .d{color:var(--verde)} .tl-righe li.no .d{color:var(--rosso)}",
     ".tl-esito.stretto{gap:5px}.tl-esito.stretto .tl-reaz{width:48px;height:48px}.tl-esito.stretto .tl-verdetto{font-size:1.3rem}.tl-esito.stretto .tl-delta{font-size:1rem;padding:2px 12px}",
@@ -464,10 +489,12 @@
       ".g-timeline .tl-ev .anno{font-size:clamp(15px,3cqh,22px);padding:4px 12px}" +
       ".g-timeline .tl-ev .card{padding:clamp(8px,1.5cqh,13px) clamp(9px,1.7cqh,14px)}" +
       ".g-timeline .tl-ev .card .ft{float:none;display:block;width:100%;height:auto;aspect-ratio:16/10;margin:0 0 clamp(6px,1.2cqh,10px);border-radius:10px}" +
-      ".g-timeline .tl-flip{width:min(400px,86%);height:250px}.g-timeline .tl-flip .grande{font-size:4.2rem}.g-timeline .tl-flip .tit{font-size:1.15rem}" +
-      ".g-timeline .tl-flip.corta{height:180px}.g-timeline .tl-flip.corta .grande{font-size:3.4rem}" +
-      ".g-timeline .tl-verdetto{font-size:1.9rem}.g-timeline .tl-delta{font-size:1.35rem}.g-timeline .tl-desc-es{font-size:.95rem;max-width:46ch}" +
-      ".g-timeline .tl-esito>*{max-width:560px}" +
+      // (14 dic 2026: il risultato in GRANDE, misurato sull altezza della finestra)
+      ".g-timeline .tl-flip,.g-timeline .tl-flip.media{width:min(580px,62vw,86%);height:clamp(250px,34vh,380px)}.g-timeline .tl-flip .grande{font-size:clamp(4.2rem,9.5vh,7.4rem)}.g-timeline .tl-flip .tit{font-size:clamp(1.15rem,2.5vh,1.7rem)}" +
+      ".g-timeline .tl-flip.corta{height:clamp(180px,25vh,290px)}.g-timeline .tl-flip.corta .grande{font-size:clamp(3.4rem,7.5vh,5.8rem)}" +
+      ".g-timeline .tl-verdetto{font-size:clamp(1.9rem,4.4vh,3rem)}.g-timeline .tl-delta{font-size:clamp(1.35rem,2.9vh,2rem)}.g-timeline .tl-desc-es{font-size:clamp(.95rem,1.95vh,1.3rem);max-width:54ch}" +
+      ".g-timeline .tl-righe{max-width:520px}.g-timeline .tl-righe li{font-size:clamp(.8rem,1.7vh,1.1rem);padding:5px 12px}" +
+      ".g-timeline .tl-esito>*{max-width:760px}" +
       "@media (min-height:900px){" +
         ".g-timeline .tl-mano .tit{font-size:1.35rem}.g-timeline .tl-mano.con-desc .desc{font-size:.98rem}}" +
     "}" : ""),
@@ -1375,21 +1402,99 @@
     return el("div", { class: "tl-dove" }, [ el("div", { class: "tt", text: "📍 Andava qui" }),
       es.prima ? riga(es.prima) : null, riga({ anno: es.anno, titolo: es.titolo, cat: es.cat }, true), es.dopo ? riga(es.dopo) : null ]);
   }
+  // 🎰 LO SVELAMENTO COL CONTATORE (14 dic 2026): la carta del risultato. Quattro rulli di cifre (gli anni con meno di 4 cifre
+  // hanno il primo rullo che si ferma VUOTO; gli avanti Cristo prendono «a.C.» solo all'ultima cifra: prima tutto è uguale), il
+  // titolo e, sotto, la riga che compare con l'esito («Il tuo posto era lontano 12 anni»). Colore della categoria fino alla fine.
+  var SV_STOP = [900, 1400, 1900, 2450], SV_REV = 2600;   // quando si ferma ogni cifra e quando si sa com'è andata (ms dal risultato a schermo)
+  var LEGGI = 8000;   // il risultato resta da leggere 8 secondi da quando si è visto (il Cervello, 14 dic 2026: erano 15-22)
+  function nodoCarta(el, o) {
+    var ic = infoCat(o.cat), s = String(Math.abs(o.anno)), row = el("div", { class: "grande tl-cifre", "aria-hidden": "true" }), cif = [];
+    var tx = el("span", { class: "tl-anno-tx" });   // (l'anno scritto, per la lettura dello schermo: solo col verdetto)
+    while (s.length < 4) s = " " + s;
+    for (var k = 0; k < 4; k++) {
+      var r = el("span", { class: "r" });
+      for (var d = 0; d < 21; d++) r.appendChild(el("i", { "data-d": String(d % 10) }));   // (la cifra la disegna il CSS: nel testo della pagina niente rulli)
+      r.appendChild(el("i", { "data-d": " " }));   // (la casella vuota: il 22° posto)
+      r.style.animationDuration = [0.46, 0.52, 0.41, 0.49][k] + "s"; r.style.animationDelay = (-0.11 * (k + 1) * (k + 2)) + "s";
+      var c = el("span", { class: "c" }, [ r ]); row.appendChild(c); cif.push({ c: c, r: r, v: s.charAt(k) });
+    }
+    var ac = o.anno < 0 ? el("span", { class: "ac", text: "a.C." }) : null; if (ac) row.appendChild(ac);
+    var box = el("div", { class: "tl-flip tl-conta" + (o.cls ? " " + o.cls : ""), style: stileCat(o.cat) }, [
+      el("div", { class: "tl-flip-in" }, [ el("div", { class: "tl-flip-f retro" }, [ row, tx, el("div", { class: "tit", text: ic.icona + " " + o.titolo }),
+        o.sotto ? el("div", { class: "err tl-dopo", text: o.sotto }) : null ]) ])
+    ]);
+    box._cif = cif; box._row = row; box._ac = ac; box._vuota = s.charAt(0) === " "; box._tx = tx; box._anno = o.anno;
+    return box;
+  }
+  // un rullo si ferma: sempre in avanti (verso il basso), con un piccolo rimbalzo; subito = senza movimento (chi rientra)
+  function fermaCifra(x, subito) {
+    var fs = parseFloat(getComputedStyle(x.r).fontSize) || 50, m = getComputedStyle(x.r).transform, ty = 0;
+    if (m && m !== "none") { var p = m.match(/matrix.*\((.+)\)/); if (p) { var v = p[1].split(","); ty = parseFloat(v[v.length === 6 ? 5 : 13]) || 0; } }
+    var ora = -ty / fs, i = x.v === " " ? 21 : +x.v;
+    if (x.v !== " " && i < ora + 0.4) i += 10;
+    x.r.style.transform = "translateY(" + (-ora) + "em)";
+    x.c.classList.add("ferma"); if (subito) x.c.classList.add("subito");
+    void x.r.offsetWidth;
+    x.r.style.transform = "translateY(" + (-i) + "em)";
+  }
+  // il resto del risultato (nascosto e fermo fino all'esito): compare adesso, con le sue entrate anticipate di quanto aspettavano
+  function svelaBox(box) {
+    if (!box || !box.classList.contains("tl-sosp")) return;
+    [].forEach.call(box.querySelectorAll("*"), function (e) {
+      if (e.closest(".tl-flip")) return;
+      var cs = getComputedStyle(e); if (!cs.animationName || cs.animationName === "none") return;
+      e.style.animationDelay = cs.animationDelay.split(",").map(function (d) { return Math.max(0, parseFloat(d) - 1.1).toFixed(2) + "s"; }).join(",");
+    });
+    // la carta va al suo posto nel risultato intero scivolando (solo transform), senza salti
+    var card = box.querySelector(".tl-flip"), prima = card ? card.getBoundingClientRect().top : 0;
+    box.classList.remove("tl-sosp"); if (box._poi) box.classList.add(box._poi);
+    if (card) {
+      var d = prima - card.getBoundingClientRect().top;
+      if (Math.abs(d) > 1) {
+        card.style.transition = "none"; card.style.transform = "translateY(" + d + "px)"; void card.offsetWidth;
+        card.style.transition = "transform .35s cubic-bezier(.3,1.1,.5,1)"; card.style.transform = "";
+      }
+    }
+  }
+  // lo svelamento: le cifre si fermano una alla volta, poi (a SV_REV) il colore, il resto del risultato e i raggi.
+  // gia = ms già passati (chi rientra a metà riparte dal punto giusto). Torna quando si sa com'è andata
+  function svelaConta(S, box, ok, gia) {
+    gia = gia || 0;
+    var card = box && box.querySelector(".tl-conta"); if (!card) return Promise.resolve();
+    card._cif.forEach(function (x, k) {
+      var t = SV_STOP[k] - gia;
+      if (t <= 0) fermaCifra(x, true);
+      else setTimeout(function () { if (card.isConnected) { fermaCifra(x); FX.tic(); } }, t);
+    });
+    if (gia < SV_STOP[0]) FX.rullo((SV_REV - gia) / 1000);
+    return new Promise(function (fatto) {
+      setTimeout(function () {
+        if (card._vuota) card._row.style.transform = "translateX(-.32em)";   // (gli anni con 3 cifre: al centro)
+        if (card._ac) card._ac.classList.add("su");
+        if (card._tx) card._tx.textContent = annoTesto(card._anno) + " ";
+        card.classList.add(ok ? "ok" : "ko");
+        svelaBox(box);
+        if (S && S.sch && box.parentNode === S.sch) { var rg = ST.raggi(S, !ok); rg.style.animationDelay = "0s,0s"; S.sch.insertBefore(rg, box); }
+        fatto();
+      }, Math.max(0, SV_REV - gia));
+    });
+  }
+  // online: chi arriva sul risultato già cominciato (rientra, ricarica) riparte dal punto giusto. Chi lo riceve in tempo ha 0
+  function giaPassati(vm) {
+    if (!vm || !vm._fino || !vm.durata) return 0;
+    var g = vm.durata - (vm._fino - Date.now()) - 700;
+    return g > 1500 ? g : 0;
+  }
   function nodoEsito(el, es, chi) {
     var ic = infoCat(es.cat), ok = !!es.giusto, preso = !!es.ladro;
     var righe = righeEsito(el, es), dove = nodoDove(el, es);
     var tanti = (dove ? 1 : 0) + (righe ? righe.childNodes.length : 0) + (es.finito ? 1 : 0);
     var delta = Math.abs(es.delta != null ? es.delta : PUNTI);
     var verd = es.scaduto ? "⏰ Tempo scaduto!" : (ok ? "✅ Esatto!" : "❌ Sbagliato");
-    var box = el("div", { class: "tl-esito" + (tanti >= 2 ? " stretto" : "") }, [
-      el("div", { class: "tl-flip " + (ok || preso ? "ok" : "ko") + (ok && !tanti ? "" : " media"), style: stileCat(es.cat) }, [
-        el("div", { class: "tl-flip-in" }, [
-          el("div", { class: "tl-flip-f" }, [ el("div", { class: "q", text: "?" }), el("div", { class: "tit", text: ic.icona + " " + es.titolo }) ]),
-          // la carta si gira SEMPRE: anche quando è sbagliata si vede l'anno vero (e di quanto si è sbagliato)
-          el("div", { class: "tl-flip-f retro" }, [ el("div", { class: "grande", text: annoTesto(es.anno) }), el("div", { class: "tit", text: es.titolo }),
-            !ok && es.errore != null && !es.scaduto ? el("div", { class: "err", text: testoErrore(es.errore, es.tuo === false ? es.nome : null) }) : null ])
-        ])
-      ]),
+    // (14 dic 2026: la carta col contatore, sempre della stessa misura; «stretto» e il resto solo dopo l'esito: svelaConta)
+    var box = el("div", { class: "tl-esito tl-sosp" }, [
+      nodoCarta(el, { anno: es.anno, titolo: es.titolo, cat: es.cat, cls: "media",
+        sotto: !ok && es.errore != null && !es.scaduto ? testoErrore(es.errore, es.tuo === false ? es.nome : null) : null }),
       el("div", { class: "tl-reaz-riga" }, [
         chi ? el("span", { class: "tl-reaz", html: avatarDi(chi, ok ? "esulta" : "triste") }) : null,
         el("div", { class: "tl-verdetto " + (ok ? "giusto" : "sbagliato"), text: verd })
@@ -1401,7 +1506,7 @@
       (es.fatto && tanti < 3) ? el("div", { class: "tl-desc-es", text: es.fatto }) : null,
       es.finito ? el("div", { class: "tl-finito", text: "🎉 " + es.nome + " ha finito le sue carte!" }) : null
     ]);
-    if (es.giusto) setTimeout(function () { coriandoliDietro(box.parentNode); }, 1250);
+    box._poi = tanti >= 2 ? "stretto" : "";
     return box;
   }
 
@@ -1485,6 +1590,11 @@
     if (fa) { fa.classList.add("tl-faccine"); s._contenuto.appendChild(fa); }
     if (!targa) FX.vittoria();   // (chi guarda non ha vinto niente: niente fanfara)
     setTimeout(function () { coriandoliDietro(s); }, 300);
+    // (14 dic 2026) anche quelli che arrivano dopo (il «vince!» appena finito) vanno DIETRO il titolo e il podio, mai sopra
+    var kc = 0, ivc = setInterval(function () {
+      if (++kc > 30 || !s.isConnected && kc > 5) { clearInterval(ivc); return; }
+      if (s.isConnected) [].forEach.call(document.querySelectorAll("body > .st-coriandoli"), function (c) { mettiDietro(c, s); });
+    }, 100);
     if (targa) s.classList.add("tl-con-targa");
     if (comuni || targa) { t.mostra(s); return; }
     if (rigioca) s._piede.appendChild(el("button", { class: "btn btn-primario", text: opz.testoRigioca || "↻ Rigioca", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || rigioca(); } }));   // (22 nov 2026: sullo stesso telefono prima le regole di prima)
@@ -1679,17 +1789,19 @@
     viaBarra(S); fermaTimer(S);
     cartelliGiu(S);   // giù i cartellini di chi ha passato: dopo si alzano solo quelli di chi ha provato a rubarla
     await suSchermo(S, 700);
+    if (!S.vivo()) return;
     vuota(S.sch);
-    S.sch.appendChild(ST.raggi(S, !ok));
     var copia = {}; for (var kk in es) if (kk !== "voti") copia[kk] = es[kk];
-    S.sch.appendChild(nodoEsito(el, copia, null));
-    FX.rullo(1.2);
-    setTimeout(function () {
-      ok ? FX.giusto() : FX.sbagliato();
-      // i momenti che contano vibrano (corto): anno esatto, carta rubata
-      if (es.bonusAnno === BONUS_ESATTO || es.ladro) vibra([30, 60, 30]);
-    }, 1300);
-    await dorme(es.errore != null || es.ladro || es.detto != null ? 3000 : 2300);
+    var box = nodoEsito(el, copia, null);
+    S.sch.appendChild(box);
+    // 🎰 il contatore (14 dic 2026): le cifre una alla volta, poi verde o rosso (anche quando la ruba qualcuno: verde)
+    await svelaConta(S, box, ok || !!es.ladro, R.gia);
+    if (!S.vivo()) return;
+    ok ? FX.giusto() : FX.sbagliato();
+    // i momenti che contano vibrano: l'esito (corto) e, di più, anno esatto e carta rubata
+    vibra(es.bonusAnno === BONUS_ESATTO || es.ladro ? [30, 60, 30] : 35);
+    if (ok) coriandoliDietro(S.sch);
+    await dorme(es.errore != null || es.ladro || es.detto != null ? 1500 : 900);
     if (!S.vivo()) return;
     var fl = S.sch.querySelector(".tl-flip"); if (fl) fl.classList.add("fatto");   // carta girata: da qui in poi è piatta (niente 3D mentre la telecamera si muove)
     // la reazione di chi ha giocato, col pubblico
@@ -1698,8 +1810,7 @@
     faccia(S, R.gi, ok ? "esulta" : "triste");
     pubblico(S, ok ? "applauso" : "ohh");
     puntiLeggio(S, R.gi, R.dopo[R.gi], (ok ? 1 : -1) * Math.abs(es.delta != null ? es.delta : PUNTI) + (es.bonusAnno || 0));
-    if (ok) coriandoliDietro(S.sch);
-    await dorme(1900);
+    await dorme(1300);
     // i cartellini di chi ha provato a rubarla si girano
     if (R.voti && R.voti.length) {
       R.voti.forEach(function (v) { cartello(S, v.i, "su"); });
@@ -2051,15 +2162,14 @@
     var votanti = [], rube = {};
     if (gap != null && stato.voti !== "no") stato.giocatori.forEach(function (x, i) { if (i !== gi) votanti.push(i); });
     if (votanti.length && stato.voti === "turno") {
-      ST.logoSchermo(S);   // (mentre il telefono passa al primo che può rubare non resta sotto «Tocca a te, …» col tempo che corre: come tra uno e l'altro)
+      // passaggio di mano svelto (14 dic 2026): sullo schermo solo «📱 Passa a Luca» e il tasto, niente schermata grande col titolo
       for (var j = 0; j < votanti.length; j++) {
-        var vi = votanti[j], v = stato.giocatori[vi];
+        var vi = votanti[j], v = stato.giocatori[vi], elP = S.t.el;
+        vuota(S.sch);
+        S.sch.appendChild(elP("div", { class: "tl-passa" }, [ elP("div", { class: "ic", text: "📱" }), elP("div", { class: "tx", text: "Passa a " + v.nome }) ]));
         accendiSolo(S, vi);
-        await suLeggio(S, vi, 800);
-        terzo(S, vi, "Passa il telefono a " + v.nome, "✋ Vuoi rubarla?", "📱");
         await aspettaTasto(S, "📱 Sono " + v.nome + " ▶");
-        viaTerzo(S); if (!S.vivo()) return;
-        await suSchermo(S, 800);
+        if (!S.vivo()) return;
         rube[vi] = await rubaSulloSchermo(S, { giocatori: stato.giocatori, turnoId: g.nome, nome: v.nome, chi: g.nome, carta: carta, linea: stato.linea, gap: gap, doppio: doppio });
         ST.logoSchermo(S);   // via subito la sua scelta dal maxischermo: chi viene dopo non deve vederla
         FX.voto(); cartello(S, vi, "su", null);
@@ -2232,13 +2342,8 @@
       andava = "📍 Andava «" + primaMinuscola(etichettaSlot(lin, gg)) + "»" + (err ? " · " + testoErrore(err) : "");
     }
     var an = annunciL(es, V.giocatori, V.vinci).slice(0, 2);
-    var box = el("div", { class: "tl-esito tl-esito-t" + (molti ? " molti" : "") + (an.length && andava ? " stretto" : "") }, [
-      el("div", { class: "tl-flip corta " + (festa ? "ok" : "ko"), style: stileCat(es.cat) }, [
-        el("div", { class: "tl-flip-in" }, [
-          el("div", { class: "tl-flip-f" }, [ el("div", { class: "q", text: "?" }), el("div", { class: "tit", text: ic.icona + " " + es.titolo }) ]),
-          el("div", { class: "tl-flip-f retro" }, [ el("div", { class: "grande", text: annoTesto(es.anno) }), el("div", { class: "tit", text: es.titolo }) ])
-        ])
-      ]),
+    var box = el("div", { class: "tl-esito tl-esito-t tl-sosp" + (molti ? " molti" : "") }, [
+      nodoCarta(el, { anno: es.anno, titolo: es.titolo, cat: es.cat, cls: "corta" }),   // (🎰 il contatore, 14 dic 2026)
       el("div", { class: "tl-verdetto " + (festa ? "giusto" : "sbagliato"), text: verd }),
       andava ? el("div", { class: "tl-andava", text: andava }) : null
     ]);
@@ -2260,11 +2365,11 @@
       ]));
     });
     box.appendChild(ul);
-    if (festa) setTimeout(function () { coriandoliDietro(box.parentNode); }, 1250);
+    box._poi = an.length && andava ? "stretto" : "";
     return box;
   }
   function vediPoi(S) { [].forEach.call(S.sch.querySelectorAll(".tl-poi"), function (e) { e.classList.add("vedi"); }); }
-  async function rivelazioneL(S, V, myId) {
+  async function rivelazioneL(S, V, myId, gia) {
     var el = S.t.el, es = V.esitoL || {}, mio = null;
     function idx(id) { for (var i = 0; i < V.giocatori.length; i++) if (V.giocatori[i].id === id) return i; return -1; }
     (es.risultati || []).forEach(function (r) { if (r.id === myId) mio = r; });
@@ -2273,11 +2378,13 @@
     await suSchermo(S, 700);
     if (!S.vivo()) return;
     vuota(S.sch);
-    S.sch.appendChild(ST.raggi(S, !festa));
-    S.sch.appendChild(nodoEsitoL(el, V, myId));
-    FX.rullo(1.2);
-    setTimeout(function () { if (festa) FX.giusto(); else FX.sbagliato(); }, 1300);
-    await dorme(2400);
+    var box = nodoEsitoL(el, V, myId);
+    S.sch.appendChild(box);
+    await svelaConta(S, box, festa, gia);   // 🎰 il contatore (14 dic 2026)
+    if (!S.vivo()) return;
+    if (festa) { FX.giusto(); coriandoliDietro(S.sch); } else FX.sbagliato();
+    vibra(35);
+    await dorme(1100);
     if (!S.vivo()) return;
     var fl = S.sch.querySelector(".tl-flip"); if (fl) fl.classList.add("fatto");   // carta girata: piatta (niente 3D mentre la telecamera si muove)
     // sui leggii si girano i cartellini: ✅ chi l'ha messa giusta nella sua linea, ❌ chi ha sbagliato, ⏰ chi non ha scelto
@@ -2329,8 +2436,16 @@
   function indexById(st, id) { for (var i = 0; i < st.giocatori.length; i++) if (st.giocatori[i].id === id) return i; return -1; }
   function trovaG(vm, id) { for (var i = 0; i < vm.giocatori.length; i++) if (vm.giocatori[i].id === id) return vm.giocatori[i]; return null; }
   // quanto dura il risultato prima di ripartire da soli: la rivelazione (più lunga se ci sono voti) e qualche secondo per leggere
-  function durataEsito(nVoti, finito, nGioc) {
-    return 5600 + (nVoti ? (nGioc > 4 ? 8000 : 2600 + 420 * nVoti) : 0) + (finito && nGioc > 1 ? 1600 : 0) + 6000;
+  // (14 dic 2026, il Cervello: il risultato resta LEGGI = 8 secondi da quando si è visto l'esito, non 15-22. Prima dell'esito: 0,7 s per
+  //  arrivare sul risultato e il contatore; dopo, l'esito resta almeno 8 s e comunque 2,5 s dopo che hanno finito di girarsi i cartellini)
+  function durataEsito(nVoti, finito, nGioc, lungo) {
+    var dopo = (lungo ? 1500 : 900) + 650 + 1300 + (nVoti ? (nGioc > 4 ? 2 * 1800 + 900 + 800 : 900 + 350 + 420 * nVoti + 1300) : 0);
+    return 700 + SV_REV + Math.max(LEGGI, dopo + 2500) + (finito && nGioc > 1 ? 1600 : 0);
+  }
+  // «⚡ Tutti insieme» e «🧍 Ognuno la sua linea»: dopo l'esito i cartellini di tutti (e gli annunci di chi arriva in fondo)
+  function durataEsitoT(n, annunci) {
+    var dopo = 1100 + (n > 4 ? 2 * 1500 + 600 : 900 + 300 + 300 * n + 1300) + (annunci || 0) * 2600 + 700;
+    return 700 + SV_REV + Math.max(LEGGI, dopo + 2500);
   }
   function vmDa(st) {
     var g = st.giocatori, c = g.length ? g[st.turno % g.length] : null;
@@ -2744,7 +2859,7 @@
       st.esitoT = { anno: carta.anno, titolo: carta.titolo, fatto: carta.fatto || "", cat: carta._cat, doppio: doppio, risultati: risultati, ultima: st.giro >= st.carte };
       st.fase = "tEsito"; st.avanti = {};
       var n = st.n, conAnni = risultati.some(function (r) { return r.anno != null; });
-      arma(rivelazioneT(st.giocatori.length) + ESITO_T + (conAnni ? 1000 : 0), function () { if (st.n === n && st.fase === "tEsito") prossimo(); });
+      arma(durataEsitoT(st.giocatori.length) + (conAnni ? 600 : 0), function () { if (st.n === n && st.fase === "tEsito") prossimo(); });
       bd();
     }
     // "⏩ Avanti": se lo toccano tutti quelli che giocano, si va avanti subito (se no, quando finisce il tempo)
@@ -2833,7 +2948,7 @@
       st.mosse = {}; st.fase = "lEsito"; st.avanti = {};
       // il risultato: la rivelazione (più lunga con chi arriva e lo spareggio) e qualche secondo per leggere, poi da soli
       var n = st.n, nAn = annunciL(st.esitoL, st.giocatori, st.vinci).length;
-      arma(rivelazioneT(st.giocatori.length) + ESITO_T + nAn * 2800, function () { if (st.n === n && st.fase === "lEsito") prossimoL(); });
+      arma(durataEsitoT(st.giocatori.length, nAn), function () { if (st.n === n && st.fase === "lEsito") prossimoL(); });
       bd();
     }
     function prossimoL() {
@@ -2922,8 +3037,8 @@
         rubate: rubate, ladro: ladri.length ? elenco(ladri) : null, ladri: ladri.length, presa: PUNTI * molt };
       st.scelta = null; st.fase = "esito";
       // il risultato non aspetta per sempre il tasto Avanti: dopo la rivelazione si riparte da soli
-      var n = st.n, extra = (errore != null || ladri.length || st.annoDetto != null || rubate.length) ? 1500 : 0;
-      arma(durataEsito(voti.length, st.esito.finito, st.giocatori.length) + extra, function () { if (st.n === n && st.fase === "esito") prossimo(); });
+      var n = st.n, lungo = errore != null || ladri.length || st.annoDetto != null;
+      arma(durataEsito(voti.length, st.esito.finito, st.giocatori.length, lungo), function () { if (st.n === n && st.fase === "esito") prossimo(); });
       bd();
     }
     function prossimo() {
@@ -3300,7 +3415,7 @@
       var kE3 = "LE|" + vm.n;
       if (R.kEsitoL !== kE3) {
         R.kEsitoL = kE3; R.kLp = "L|" + vm.n; R.aperturaFatta = true; R.mostrato = null; ultimaFase = "lEsito";
-        await rivelazioneL(S, vm, cb.myId);
+        await rivelazioneL(S, vm, cb.myId, giaPassati(vm));
         return true;
       }
       if (R.mostrato !== kE3) { R.mostrato = kE3; mostraDopoTutti(R, vm, io); }
@@ -3334,7 +3449,7 @@
       if (R.kEsitoT !== kE2) {
         R.kEsitoT = kE2; R.kTutti = "T|" + vm.n; R.aperturaFatta = true; R.mostrato = null; ultimaFase = "tEsito";
         R.nuovoT = vm.esitoT ? vm.esitoT.titolo : null;
-        await rivelazioneTutti(S, R, vm);
+        await rivelazioneTutti(S, R, vm, giaPassati(vm));
         return true;
       }
       if (R.mostrato !== kE2) { R.mostrato = kE2; mostraDopoTutti(R, vm, io); }
@@ -3372,7 +3487,7 @@
         var es = vm.esito || {}, voti = [];
         // chi ha provato a rubarla: il suo cartellino si gira ✋ (verde se l'ha presa, rosso se no)
         (es.voti || []).forEach(function (v) { var i = idxDi(vm, v.id); if (i >= 0) voti.push({ i: i, d: !!v.giusto, giusto: !!v.giusto, delta: v.delta, ruba: true, presa: !!v.giusto }); });
-        await rivelazione(S, { gi: gi, voti: voti, dopo: vm.giocatori.map(function (g) { return g.punti; }), es: Object.assign({}, es, { tuo: !!mioTurno }) });   // (tuo: «Il tuo posto…» o «Il posto di Paky…»)
+        await rivelazione(S, { gi: gi, voti: voti, dopo: vm.giocatori.map(function (g) { return g.punti; }), es: Object.assign({}, es, { tuo: !!mioTurno }), gia: giaPassati(vm) });   // (tuo: «Il tuo posto…» o «Il posto di Paky…»)
         if (S.vivo() && es.finito && vm.giocatori.length > 1) { terzo(S, gi, "🎉 " + es.nome + " ha finito le carte!", "Complimenti", "🎉"); await dorme(1500); viaTerzo(S); }
         return true;
       }
@@ -3711,13 +3826,8 @@
       : !nGiustiT ? "❌ Nessuno l'ha messa giusta" : nGiustiT === nTot ? "✅ Giusta per tutti!" : "✅ Giusta per " + fmtN(nGiustiT) + " su " + fmtN(nTot);
     // «📅 Dimmi l'anno»: chi ci è andato più vicino
     var vicini = ris.filter(function (r) { return r.bonus; }).map(function (r) { var g = trovaG(vm, r.id); return g ? g.nome : ""; }).filter(Boolean);
-    var box = el("div", { class: "tl-esito tl-esito-t" + (molti ? " molti" : "") }, [
-      el("div", { class: "tl-flip corta " + (festaT ? "ok" : "ko"), style: stileCat(es.cat) }, [   // (rossa per chi ha sbagliato, come negli altri risultati)
-        el("div", { class: "tl-flip-in" }, [
-          el("div", { class: "tl-flip-f" }, [ el("div", { class: "q", text: "?" }), el("div", { class: "tit", text: ic.icona + " " + es.titolo }) ]),
-          el("div", { class: "tl-flip-f retro" }, [ el("div", { class: "grande", text: annoTesto(es.anno) }), el("div", { class: "tit", text: es.titolo }) ])
-        ])
-      ]),
+    var box = el("div", { class: "tl-esito tl-esito-t tl-sosp" + (molti ? " molti" : "") }, [
+      nodoCarta(el, { anno: es.anno, titolo: es.titolo, cat: es.cat, cls: "corta" }),   // (🎰 il contatore, 14 dic 2026: verde o rossa solo alla fine)
       el("div", { class: "tl-verdetto " + (festaT ? "giusto" : "sbagliato"), text: verd }),
       es.doppio ? el("div", { class: "tl-delta su", text: "🔥 Punti doppi!" }) : null,
       vicini.length ? el("div", { class: "tl-delta su", text: "🎯 Il più vicino: " + vicini.join(", ") }) : null,
@@ -3737,10 +3847,9 @@
       ]));
     });
     box.appendChild(ul);
-    if (festaT) setTimeout(function () { coriandoliDietro(box.parentNode); }, 1250);
     return box;
   }
-  async function rivelazioneTutti(S, R, vm) {
+  async function rivelazioneTutti(S, R, vm, gia) {
     var el = S.t.el, es = vm.esitoT || {}, mio = null;
     (es.risultati || []).forEach(function (r) { if (r.id === R.cb.myId) mio = r; });
     var festa = mio ? !!(mio.giusto || mio.suo) : (es.risultati || []).some(function (r) { return r.giusto; });   // (come nel risultato)
@@ -3748,11 +3857,13 @@
     await suSchermo(S, 700);
     if (!S.vivo()) return;
     vuota(S.sch);
-    S.sch.appendChild(ST.raggi(S, !festa));
-    S.sch.appendChild(nodoEsitoTutti(el, vm, R.cb.myId));
-    FX.rullo(1.2);
-    setTimeout(function () { if (festa) FX.giusto(); else FX.sbagliato(); if (mio && mio.bonus) vibra([30, 60, 30]); }, 1300);
-    await dorme(2400);
+    var box = nodoEsitoTutti(el, vm, R.cb.myId);
+    S.sch.appendChild(box);
+    await svelaConta(S, box, festa, gia);   // 🎰 il contatore (14 dic 2026)
+    if (!S.vivo()) return;
+    if (festa) { FX.giusto(); coriandoliDietro(S.sch); } else FX.sbagliato();
+    vibra(mio && mio.bonus ? [30, 60, 30] : 35);
+    await dorme(1100);
     if (!S.vivo()) return;
     var fl = S.sch.querySelector(".tl-flip"); if (fl) fl.classList.add("fatto");   // carta girata: piatta (niente 3D mentre la telecamera si muove)
     // sui leggii si girano i cartellini: ✅ chi l'ha messa giusta, ❌ chi ha sbagliato
