@@ -132,7 +132,7 @@
       W.clicca(P, /^(Aggiungi|Fatto)$/, ".pp-foglio button"); await W.dorme(120);
     }
     for (var j = 0; j < 8 && !scena(P); j++) {
-      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button, .schermata button.btn-primario"), function (x) { return /Comincia|Avanti|Gioca|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
+      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button, .schermata button.btn-primario"), function (x) { return /Comincia|Avanti|Gioca|▶/.test(x.textContent) && !/Riprendi/.test(x.textContent) && !x.closest(".conferma-sfondo") && !x.disabled && x.offsetParent; });
       if (b) b.click(); await W.dorme(300);
     }
   };
@@ -164,7 +164,7 @@
       if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.carta(P); }, 20000)) no("turno " + (i + 1) + ": la casella non si apre (fase " + X.S(P).fase + ")");
       S = X.S(P); visti[S.cas.k] = 1;
       if (S.cas.k !== "zolla" && S.players[chi].pos - prima !== S.dado.v && S.players[chi].pos !== 69) no("la pedina non ha fatto " + S.dado.v + " passi");
-      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || {}).tipo, dura = /penitenza|compagno/.test(tipoC);
+      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || {}).tipo, dura = /penitenza|compagno|rima/.test(tipoC);
       if (dura ? tes.length : tes.length !== 4) no(dura ? "sulle penitenze che durano non deve esserci «Chi beve?»" : "in «Chi beve?» non ci sono tutti e 4");
       if (!dura) {
         var tot0 = S.players.reduce(function (a, p) { return a + p.shot; }, 0);
@@ -296,7 +296,7 @@
     await avanti();
     // la ruota degli shottini: 3 spicchi
     A.fai({ t: "ruota", tipo: "shot" }); await W.dorme(300);
-    if (P.document.querySelectorAll(".tabellone-velo .tabellone-ruota-v").length !== 3) no("la ruota degli shottini non ha 3 spicchi");
+    var cvR = P.document.querySelector(".tabellone-velo canvas.rg-disco"); if (!cvR || cvR.getAttribute("data-voci") !== "1,2,3" || +cvR.getAttribute("data-spicchi") !== 15) no("la ruota degli shottini non ha 1, 2, 3 ripetuti in 15 spicchi");
     errori();
     return "68 indietro del doppio · terza persona fino al turno dopo · brindisi · zolla già pagata · ruota 1-3 · immagine vera";
   } });
@@ -427,11 +427,12 @@
     for (var i = 0; i < 4; i++) { A.vai(20 + i * 2); await W.dorme(150); A.fai({ t: "beve", id: X.S(P).players[i % 3].id, n: 1 }); P.document.querySelector(".tabellone-avanti").click(); await W.dorme(150); }
     P.document.querySelector(".tabellone-tira").click(); await W.dorme(250);   // ricarico mentre la pedina cammina
     var prima = JSON.parse(P.localStorage.getItem("sg-tabellone-partita"));
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;   // (i telefoni finti premono da soli i tasti rossi: «Riprendi» lo tocca la prova)
     P = await W.ricarica("Paky");
     var tess = await W.aspetta(function () { return tessera(P); }, 8000); if (!tess) no("dopo la ricarica manca la tessera"); tess.click();
     await X.gente(P, ["Paky", "Giulia", "Luca"]);
     var nConf = 0; var rp = await W.aspetta(function () { nConf = P.document.querySelectorAll(".conferma-sfondo").length; return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
-    if (!rp) no("non chiede «Riprendere la partita di prima?»"); rp.click(); await W.dorme(400);
+    if (!rp) no("non chiede «Riprendere la partita di prima?»"); rp.click(); await W.dorme(400); if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo(); else { W.__siFermo = false; W.__autoConferma = setInterval(function () { document.querySelectorAll("iframe").forEach(function (fr) { try { var b = fr.contentWindow.document.querySelector(".conferma-sfondo .btn-rosso:not([disabled])"); if (b) b.click(); } catch (e) {} }); }, 100); }
     var ls = JSON.parse(P.localStorage.getItem("sg-tabellone-partita")); if (ls.players[0].pos !== prima.players[0].pos) no("dopo «Riprendi» il salvataggio è quello nuovo (conferma ancora aperta: " + !!P.document.querySelector(".conferma-sfondo") + ", nomi " + ls.players.map(function (p) { return p.nome; }) + " / " + prima.players.map(function (p) { return p.nome; }) + ")");
     var S = X.S(P);
     S.players.forEach(function (p, k) { var q = prima.players[k]; if (p.pos !== q.pos || p.shot !== q.shot) no(p.nome + ": dopo la ripresa casella " + p.pos + "/" + q.pos + ", shottini " + p.shot + "/" + q.shot); });
@@ -652,5 +653,119 @@
     if (!/Chi sei\?/.test(T(N))) no("non arriva a «Chi sei?»: " + passi.join(" | ") + " · ora: «" + T(N).slice(0, 120) + "»");
     errori();
     return "tocchi fino a «Chi sei?»: " + tocchi + " (più il nome se vuoto) · " + passi.join(" | ");
+  } });
+
+  // tb13: i compagni di bevuta si vedono a colpo d'occhio: 🍻 e anello dello stesso colore a TUTTI E DUE, un colore per coppia,
+  // chi è in due coppie ha due 🍻 e due anelli, tolta la penitenza spariscono a tutti e due, dopo una ricarica i colori restano
+  COPIONE.aggiungi("tb13", { nome: NOME + ": i compagni di bevuta, stesso segno e stesso colore", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, S;
+    function riga(i) { return P.document.querySelectorAll(".tabellone-riga")[i]; }
+    function birre(i) { return [].map.call(riga(i).querySelectorAll(".tabellone-segno.coppia"), function (s) { return s.style.getPropertyValue("--cp"); }); }
+    function anello(i) { var d = riga(i).querySelector(".tabellone-disco"); return d.classList.contains("coppia") ? [d.style.getPropertyValue("--cp1"), d.style.getPropertyValue("--cp2")].filter(Boolean) : []; }
+    function pedina(i) { var d = P.__tabellone.stato && P.document.querySelectorAll(".tabellone-pedina")[i]; return d.classList.contains("coppia") ? [d.style.getPropertyValue("--cp1"), d.style.getPropertyValue("--cp2")].filter(Boolean) : []; }
+    async function compagno(chi, con) {
+      S = X.S(P); S.turno = chi; A.vai(2); await W.dorme(300);
+      var b = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return x.textContent.indexOf(S.players[con].nome) >= 0; }); }, 3000);
+      if (!b) no("il compagno non si sceglie"); b.click(); await W.dorme(200);
+      P.document.querySelector(".tabellone-avanti").click(); await W.dorme(250);
+    }
+    // Paky con Giulia
+    await compagno(0, 1);
+    var c1 = birre(0);
+    if (c1.length !== 1 || birre(1).length !== 1) no("il 🍻 non c'è a tutti e due (" + birre(0).length + "/" + birre(1).length + ")");
+    if (birre(1)[0] !== c1[0] || anello(0)[0] !== c1[0] || anello(1)[0] !== c1[0]) no("i due compagni non hanno lo stesso colore");
+    if (pedina(0)[0] !== c1[0] || pedina(1)[0] !== c1[0]) no("sulle pedine l'anello della coppia manca o è diverso");
+    if (!/--n-/.test(c1[0]) || /lampone/.test(c1[0])) no("il colore della coppia non è tra quelli dello stile o è il lampone del turno: " + c1[0]);
+    if (birre(2).length || anello(2).length) no("Luca ha il segno senza essere in coppia");
+    if (!/Compagno di bevute con Paky/.test(riga(1).querySelector(".tabellone-segno.coppia").title)) no("sul 🍻 di Giulia non c'è con chi sta");
+    // Luca con Marco: un altro colore
+    await compagno(2, 3);
+    var c2 = birre(2)[0];
+    if (!c2 || c2 === c1[0] || birre(3)[0] !== c2) no("la seconda coppia non ha un colore suo (" + c1[0] + " / " + c2 + ")");
+    // Marco con Paky: Paky in due coppie, Marco anche
+    await compagno(3, 0);
+    if (birre(0).length !== 2 || anello(0).length !== 2) no("Paky in due coppie non ha due 🍻 e due anelli");
+    var c3 = birre(3).filter(function (c) { return c !== c2; })[0];
+    if (!c3 || c3 === c1[0] || c3 === c2 || birre(0).indexOf(c3) < 0) no("la terza coppia non ha un colore suo condiviso da Marco e Paky");
+    // tolta la penitenza (dal menu del nome) spariscono a tutti e due
+    A.fai({ t: "penTogli", id: X.S(P).players[2].id, k: "compagno" }); await W.dorme(200);
+    if (birre(2).length || birre(3).indexOf(c2) >= 0) no("tolta la penitenza di Luca, il segno resta a uno dei due");
+    // e scadono insieme: Giulia resta finché dura quella di Paky
+    S = X.S(P); var fino = S.players[0].pen.filter(function (x) { return x.k === "compagno"; })[0].fino;
+    // ricarica: i colori restano gli stessi
+    var prima = [birre(0).join(), birre(1).join(), birre(3).join()].join("|");
+    await W.dorme(500);
+    P = await W.ricarica("Paky");
+    (await W.aspetta(function () { return tessera(P); }, 8000)).click();
+    await X.gente(P, ["Paky", "Giulia", "Luca", "Marco"]);
+    var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
+    if (!rp) no("non chiede di riprendere"); rp.click(); await W.dorme(400);
+    A = P.__tabellone;
+    var dopo = [birre(0).join(), birre(1).join(), birre(3).join()].join("|");
+    if (dopo !== prima) no("dopo la ripresa i colori cambiano: " + prima + " → " + dopo);
+    // finisce la durata: spariscono a tutti e due insieme
+    S = X.S(P); S.players[0].nt = fino; A.fai({ t: "beve", id: S.players[2].id, n: 1 }); await W.dorme(200);
+    S = X.S(P); S.players.forEach(function (q) { q.pen = q.pen.filter(function (x) { return x.fino == null || q.nt < x.fino; }); }); A.fai({ t: "beve", id: S.players[2].id, n: 1 }); await W.dorme(200);
+    if (birre(1).length || birre(0).length !== 1) no("scaduta la coppia Paky-Giulia, il segno resta a Giulia (" + birre(1).length + ") o Paky ne ha " + birre(0).length);
+    errori();
+    return "3 coppie: " + c1[0] + ", " + c2 + ", " + c3 + " · Paky in due coppie: 2 🍻 e 2 anelli · tolta e scaduta: via a tutti e due · colori uguali dopo la ripresa";
+  } });
+
+  // tb14 (14 dic 2026): Rima Sosa col gioco delle rime dal telefono (male 1, si rifiuta 3) e la ruota della Mini Asta:
+  // spicchi ripetuti (stesse probabilità), due uguali mai vicini, dove si ferma la lancetta c'è proprio l'esito
+  COPIONE.aggiungi("tb14", { nome: NOME + ": rime dal telefono e la ruota nuova", fai: async function () {
+    var P = await X.apri(5), A = P.__tabellone, S;
+    // Rima Sosa
+    A.vai(7); await W.dorme(300);
+    var tx = await X.cartaTx(P);
+    if (!/dal telefono/.test(tx) || !/rifiuta beve 3/.test(tx) || !/male ne beve 1/.test(tx)) no("Rima Sosa: il testo non dice telefono, 3 e 1 («" + tx.slice(0, 200) + "»)");
+    if (P.document.querySelector(".tabellone-tes, .tabellone-cb")) no("Rima Sosa: c'è ancora «Chi beve?» al posto dei tasti");
+    var ini = X.S(P).players.map(function (p) { return p.shot; });
+    W.clicca(P, /Fatto male: beve 1/, ".tabellone-carta button"); await W.dorme(200);
+    [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Giulia/.test(x.textContent); }).click(); await W.dorme(250);
+    W.clicca(P, /Si rifiuta: beve 3/, ".tabellone-carta button"); await W.dorme(200);
+    [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Luca/.test(x.textContent); }).click(); await W.dorme(250);
+    S = X.S(P);
+    if (S.players[1].shot - ini[1] !== 1 || S.players[2].shot - ini[2] !== 3) no("Rima Sosa: Giulia doveva bere 1 e Luca 3 (" + (S.players[1].shot - ini[1]) + ", " + (S.players[2].shot - ini[2]) + ")");
+    if (!/Giulia \+1/.test(await X.cartaTx(P)) || !/Luca \+3/.test(await X.cartaTx(P))) no("Rima Sosa: non si legge chi ha bevuto");
+    if (!/rime[^]*telefono[^]*3[^]*1/.test(JSON.stringify((P.SG.giochi || []).filter ? "" : "") + (P.document.body.textContent))) {}
+    P.document.querySelector(".tabellone-avanti").click(); await W.dorme(300);
+    // la ruota: dove si ferma la lancetta
+    function sotto(cv) {
+      var m = /rotate\(([-\d.]+)deg\)/.exec(cv.style.transform), ang = m ? +m[1] : 0, K = +cv.getAttribute("data-spicchi"), N = cv.getAttribute("data-voci").split(",").length;
+      var a = ((-ang % 360) + 360) % 360, sp = Math.floor(a / (360 / K)), fra = a / (360 / K) - sp;
+      return { voce: cv.getAttribute("data-voci").split(",")[sp % N], fra: fra, K: K, N: N };
+    }
+    var giri = 0, viste = {}, bordo = 0;
+    for (var g = 0; g < 6; g++) {
+      A.fai({ t: "ruota", tipo: g % 2 ? "shot" : "nomi" }); await W.dorme(150);
+      var cv = P.document.querySelector(".tabellone-velo canvas.rg-disco");
+      if (!cv) no("la ruota nuova non c'è");
+      var voci = cv.getAttribute("data-voci").split(","), K = +cv.getAttribute("data-spicchi");
+      if (K % voci.length || K < voci.length * 2) no("la ruota non ripete gli spicchi (" + K + " per " + voci.length + ")");
+      var r = X.S(P).ruota, atteso = r.tipo === "shot" ? String(r.v + 1) : voci[r.v];
+      if (!await W.aspetta(function () { return P.document.querySelector(".tabellone-velo .rg-tutto.vinto"); }, 9000)) no("la ruota non si ferma");
+      var s = sotto(cv);
+      if (s.voce !== atteso) no("la lancetta è su «" + s.voce + "» ma l'esito è «" + atteso + "»");
+      if (s.fra < .05 || s.fra > .95) no("si ferma proprio sulla riga (" + s.fra.toFixed(3) + ")");
+      if (s.fra < .25 || s.fra > .75) bordo++;
+      await W.aspetta(function () { return P.document.querySelector(".tabellone-velo .tabellone-grande").textContent; }, 2000);
+      var esito = P.document.querySelector(".tabellone-velo .tabellone-grande").textContent;
+      if (esito.indexOf(r.tipo === "shot" ? atteso + " shott" : atteso) < 0) no("l'esito scritto («" + esito + "») non è «" + atteso + "»");
+      viste[atteso] = 1; giri++;
+      A.fai({ t: "ruotaChiudi" }); await W.dorme(150);
+    }
+    // la casella della Ruota: prima gli shottini, poi i nomi, e lo shottino giusto a chi esce
+    S = X.S(P); S.turno = 0; A.vai(5); await W.dorme(300);
+    if (/Ruota della fortuna/i.test(await X.cartaTx(P))) no("la casella si chiama ancora col nome del programma TV");
+    W.clicca(P, /ruota degli shottini/, ".tabellone-carta button");
+    var nb = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tabellone-carta button"), function (x) { return /ruota dei nomi/.test(x.textContent); }); }, 9000);
+    if (!nb) no("dopo la ruota degli shottini non si gira quella dei nomi"); nb.click();
+    var sg = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".tabellone-carta button"), function (x) { return /^🍻 Segna/.test(x.textContent); }); }, 9000);
+    if (!sg) no("la ruota dei nomi non si ferma");
+    var c = X.S(P).cas, cvs = P.document.querySelectorAll(".tabellone-carta canvas.rg-disco");
+    if (sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome.slice(0, 1) && sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome) no("sulla casella la lancetta non è su chi beve");
+    errori();
+    return "rime: Giulia +1 (male), Luca +3 (si rifiuta) · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
   } });
 })();

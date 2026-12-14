@@ -53,13 +53,14 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Questa è la casella di Kekko, qui dovrai rispondere ad una domanda di cultura generale, puoi scegliere se averla: facile, media o difficile. La differenza sta nel fatto che se sbagli la facile bevi 3 shottini, se sbagli la media 2 se sbagli la difficile 1. Quanto te la rischi? (Kekko sceglie l'argomento della domanda)" },
     toty: { titolo: "Absolute Totynema", icona: "🃏", tipo: "toty", shot: 1,
       testo: "Bevi uno shottino, hitta la move del toty e prendi questo toty-jolly che ti permetterà di delegare una tua futura sfida a chiunque tu voglia." },
-    ruota: { titolo: "Ruota della fortuna", icona: "🎡", tipo: "ruota",
+    ruota: { titolo: "Ruota Fortunata", icona: "🎡", tipo: "ruota",   // (14 dic 2026: «Ruota della fortuna» è il nome del programma TV: nelle scritte mai, regola fissa)
       testo: "Eccoti nei panni di Gerry Scotti / Samira scegli una persona del sesso opposto che sarà la tua / il tuo Samira / Gerry che girerà la ruota con il numero degli shottini per prima, una volta visto il numero gira tu la ruota dei nomi per scoprire chi dovrà berli. Buona fortuna" },
     somma: { titolo: "Somma stonks", icona: "📈", tipo: "muovi", verso: 1,
       testo: "No, la sfida non è fare un intervento da cartellino rosso e portati a casa crociati e caviglie, bensì prendi e tira di nuovo il dado e scopri di quante caselle vai avanti, buona fortuna." },
-    rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "testo",
-      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima.",
-      nota: "Se volete, fate partire la base dall'app delle rime sul telefono." },
+    // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono; chi si rifiuta beve 3, chi lo fa male ne beve 1)
+    rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "rima", male: 1, rifiuta: 3,
+      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Si gioca col gioco delle rime dal telefono: chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
+      nota: "📱 Fate partire il gioco delle rime sul telefono (la base parte dall'app delle rime)." },
     promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
       testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
     mimmedesimo: { titolo: "Mimmedesimo", icona: "🪞", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
