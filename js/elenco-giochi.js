@@ -84,6 +84,7 @@
   pezzo("stima", "data/stima-domande.js data/stima-gruppo.js js/games/stima.js");   // 🎯 Indovina il Numero (4 dic 2026, crea-gioco.js)
   pezzo("quiz", "data/quiz-domande.js data/quiz-smista.js data/quiz-abbina.js js/games/quiz.js");   // 💡 Il Quiz (4 dic 2026, crea-gioco.js)
   pezzo("tabellone", "data/tabellone-amici.js js/games/tabellone.js");   // 🎲 Il Tabellone (13 dic 2026, crea-gioco.js)
+  pezzo("rime", "data/rime-basi.js data/rime-parole.js js/games/rime.js");   // 🎤 Rime a ritmo (14 dic 2026, crea-gioco.js)
 
   // ---- 🎬 LA PAGINA DEL GIOCO (4 dic 2026): la frase corta e la durata di ogni gioco, sotto la copertina di «Come giocate?» ----
   // Scritte a mano (non sono nelle SCHEDE: le schede le rifà il programma). La frase: una riga o due, cosa si fa, per chi gioca,
@@ -131,7 +132,8 @@
     arena:           ["24 sfidanti su un'isola: fate le coppie e guardate chi resta.", "10 min"],
     stima:           ["Spara il tuo numero, punta sul più vicino.", "10 min"],
     quiz:            ["Rispondi in fretta e manda i poteri agli amici.", "10 min"],
-    tabellone:       ["Tira il dado e scopri chi beve", "60 min"]
+    tabellone:       ["Tira il dado e scopri chi beve", "60 min"],
+    rime:            ["Improvvisa in rima sulla base", "5 min"]
   });
 
   // ---- i giochi IN PROVA (scritti a mano, fuori dalle schede) ----
@@ -193,5 +195,6 @@
   scheda("stima", "stima", {"nome":"Indovina il Numero","icona":"🎯","tema":"oro","descrizione":"Quante volte al minuto batte il cuore di un colibrì? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.","giocatoriMin":2,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno dà il suo numero di nascosto","amici":true,"min":2}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("quiz", "quiz", {"nome":"Il Quiz","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto mandate i poteri agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[{"modo":"prova","icona":"🧪","nome":"Prova da solo","sotto":"Solo per te: tu contro 3 Bot, 15 domande","soloPer":"IL PAPPONE","diretto":true}],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("tabellone", "tabellone", {"nome":"Il Tabellone","icona":"🎲","tema":"oro","descrizione":"Il percorso a caselle da bere: dado, pedine e una sfida per casella","giocatoriMin":2,"giocatoriMax":12,"difficolta":1,"faccine":"tutte","modi":[{"modo":"telefono","icona":"🖥️","nome":"Sul computer","sotto":"Tutti davanti alla TV","amici":true,"min":2}]});
+  scheda("rime", "rime", {"nome":"Rime a ritmo","icona":"🎤","tema":"oro","descrizione":"Una pallina salta a tempo di musica: chiudi la frase sulla parola giusta.","giocatoriMin":1,"giocatoriMax":10,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Lo appoggiate o ve lo passate","amici":true,"min":1}]});
   // <<< SCHEDE
 })();

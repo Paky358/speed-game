@@ -31,7 +31,9 @@
     // gruppo 3 (6 dic 2026): rifatti a mano (categorie fitte, gruppi che si aprono, le parole vostre)
     "timeline", "sipero", "nomicose", "ordine", "scarabocchio", "lunghezza",
     // 13 dic 2026: 🎲 Il Tabellone (nascosto), per scegliere la faccina di ognuno dall'elenco
-    "tabellone"
+    "tabellone",
+    // 14 dic 2026: 🎤 Rime a ritmo (nascosto): base, barre, parole e le vostre parole nei riquadri
+    "rime"
   ];
   // 👁️ cosa resta in vista (il resto va in «⚙️ Altre regole»): le parole dei titolini delle scelte che cambiano di più la partita
   // (il modo, le categorie o il tema, la durata o il numero di carte e di round). Un gioco senza riga qui: tutto in vista.
@@ -53,7 +55,8 @@
     timeline: { re: /che partita|carte per vincere|categorie|carte da piazzare|carte in tutto/i },
     sipero: { re: /^si gioca$|quanto si gioca|quanti round/i }, nomicose: { re: /come si gioca|categorie classiche|quanti giri/i },
     ordine: { re: /quante squadre|quante parole sul|mazzo|capo è/i }, scarabocchio: { re: /quanti giri|parole in partita/i },
-    lunghezza: { re: /come si gioca|temi delle scale/i }
+    lunghezza: { re: /come si gioca|temi delle scale/i },
+    rime: { re: /la base|quante barre|^\W*le parole$/i }
   };
   function forzato() { var v = window.__prepara; if (!v) try { v = localStorage.getItem("sg-prepara"); } catch (e) {} return v || ""; }
   function variante(g) {

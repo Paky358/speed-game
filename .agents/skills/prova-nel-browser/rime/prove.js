@@ -1,0 +1,250 @@
+// PROVE di «🎤 Rime a ritmo» (id rime) — 14 dic 2026. Solo sullo stesso telefono (niente online).
+//   (la cartella del progetto servita da un server statico sulla porta 8994, poi)
+//   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8994 --carica rime/prove.js --prova rime-b3,rime-t8
+// MAI con --veloce: qui si misura il tempo (la pallina sull'orologio dell'audio).
+// Sul computer di prova l'audio è muto e fermo (blocchetto in index.html): l'orologio si fa andare col resume vero
+// (AudioContext.prototype.resume), i suoni restano spenti. Così si misura senza disturbare nessuno.
+// rime-b3  dalla tessera alla fine in 3 (base Veloce, 8 barre): «▶ Via», il cambio di turno col nome in grande, il riepilogo
+//          (durata, 8 barre, 4 rime, le parole), «↻ Rifai» e «🏁 Fine».
+// rime-t8  8 barre: a ogni colpo la pallina è sul rettangolo giusto della riga giusta (scarto ≤ 40 ms), i colpi dell'audio
+//          esattamente a T0 + n × colpo.
+// rime-t64 64 barre (~2 min e 40): come t8, e alla fine nessuno sfasamento (le ultime barre come le prime).
+// rime-l   le parole lunghe (13 lettere) a 360x640: «Le vostre parole» con coppie lunghe, nessuna parola tagliata, tutto dentro lo schermo.
+// rime-v   «✍️ Le vostre parole»: si aggiungono, restano dopo aver ricaricato la pagina, si cancellano con ✕; una coppia doppia no.
+// rime-p   pausa e uscita: ⏸ ferma l'orologio e la pallina, ▶ Riprendi riparte; ‹ chiede «Uscire dalla partita?» ed esce, la base tace.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no, T = A.T;
+  var ID = "rime", NOME = "Rime a ritmo";
+  var PAPPONE = { nome: "IL PAPPONE", uid: "finto-il-pappone" };
+  var X = W["PROVE_" + ID] = {};
+  function tessera(w) { return [].find.call(w.document.querySelectorAll(".tessera"), function (t) { return (t.querySelector("h2") || {}).textContent === NOME; }) || null; }
+  function scena(w) { return w && w.document.querySelector("." + ID + "-scena"); }
+  function errori() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" / ")); }
+  function chip(w, re) { return [].find.call(w.document.querySelectorAll(".modo-chip"), function (b) { return re.test(b.textContent.trim()) && b.offsetParent; }); }
+
+  // dalla tessera alla schermata del gioco: o = { nomi, base: /Veloce/, barre: 8, cat: /Calcio/, turno: /2 barre/, prima(P) }
+  X.entra = async function (o) {
+    o = o || {};
+    var P = W.finestra("Paky") || await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    var tess = await W.aspetta(function () { return tessera(P); }, 8000);
+    if (!tess) no("IL PAPPONE non trova la tessera di «" + NOME + "»"); tess.click();
+    var bm = await W.aspetta(function () { return P.document.querySelector(".sala-riga input") || [].find.call(P.document.querySelectorAll("button"), function (b) { return /Su questo telefono/.test(b.textContent) && b.offsetParent; }); }, 6000);
+    if (!bm) no("non c'è «Su questo telefono» («" + T(P).slice(0, 140) + "»)"); if (bm.tagName === "BUTTON") bm.click();
+    var nomi = o.nomi || ["Paky"];
+    if (!await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 5000)) no("non si scrivono i nomi di chi gioca");
+    while (P.document.querySelectorAll(".sala-riga input").length < nomi.length) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
+    [].forEach.call(P.document.querySelectorAll(".sala-riga input"), function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
+    await W.dorme(300);
+    [["base", o.base], ["barre", o.barre ? new RegExp("^" + o.barre + "$") : null], ["cat", o.cat], ["turno", o.turno]].forEach(function (x) {
+      if (!x[1]) return; var b = chip(P, x[1]); if (!b) no("non trovo la scelta " + x[0] + " " + x[1]); b.click();
+    });
+    if (o.prima) await o.prima(P);
+    for (var k = 0; k < 8 && !scena(P); k++) {
+      await W.dorme(300);
+      var b = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Inizia|▶/.test(x.textContent) && !x.disabled && x.offsetParent; });
+      if (b) b.click();
+    }
+    if (!await W.aspetta(function () { return scena(P); }, 5000)) no("la partita non parte («" + T(P).slice(0, 160) + "»)");
+    return P;
+  };
+  // «▶ Via» e l'orologio dell'audio che va (sul computer di prova è fermo apposta: resume vero, suoni sempre spenti)
+  X.via = async function (P) {
+    var v = await W.aspetta(function () { var b = P.document.querySelector(".rime-via"); return b && b.offsetParent && !b.disabled ? b : null; }, 5000);
+    if (!v || !/Via/.test(v.textContent)) no("non c'è «▶ Via»");
+    v.click();
+    if (!await W.aspetta(function () { return P.__rime && P.__rime.ctx; }, 3000)) no("dopo «Via» la partita non parte");
+    await P.AudioContext.prototype.resume.call(P.__rime.ctx);
+    if (!await W.aspetta(function () { return P.__rime.ctx.state === "running"; }, 3000)) no("l'orologio dell'audio non parte (" + P.__rime.ctx.state + ")");
+    return P.__rime;
+  };
+  // la sonda: al primo fotogramma dopo ogni colpo n, dov'è la pallina rispetto al rettangolo del colpo (riga n/4, cella n%4)
+  X.sonda = function (P) {
+    var log = [], ultimo = -1, fermo = false;
+    function f() {
+      if (fermo) return;
+      var r = P.__rime;
+      if (r && r.stato() === "gioco" && r.M) {
+        var ora = r.ora(), bf = (ora - r.M.T0) / r.M.spb, n = Math.floor(bf), tot = 4 + 4 * r.barre;
+        if (n > ultimo && n >= 0 && n < tot) {
+          ultimo = n;
+          var pr = r.palla.getBoundingClientRect(), riga = r.righe[Math.floor(n / 4)], c = riga._celle[n % 4].getBoundingClientRect();
+          var cx = r.righe[1]._celle.map(function (x) { var q = x.getBoundingClientRect(); return q.left + q.width / 2; });
+          var v0 = r.vista.getBoundingClientRect().left, X = cx.map(function (q) { return q - v0; });
+          var px = pr.left + pr.width / 2 - v0, dx = px - X[n % 4];
+          // l'istante che la pallina disegnata rappresenta: sul salto che finisce al colpo n o su quello che parte da lì
+          // (dalla x: tra il rettangolo a e il b la pallina va dritta col tempo), confrontato con l'orologio dell'audio
+          var sf = 9, tStima = null;
+          [n - 1, n].forEach(function (m) {
+            if (m < 0) return;
+            var A = X[m % 4], B = X[(m + 1) % 4], q = B === A ? 0 : (px - A) / (B - A);
+            if (q < -0.05 || q > 1.05) return;
+            var t = m + Math.max(0, Math.min(1, q)), e = Math.abs(t - bf) * r.M.spb;
+            if (e < sf) { sf = e; tStima = t; }
+          });
+          log.push({ n: n, dt: ora - (r.M.T0 + n * r.M.spb), dx: dx, sfasa: sf * 1000, tStima: tStima, bfS: bf, bfG: r.bf, ora: riga.classList.contains("ora"), sotto: pr.bottom - c.top });
+        }
+      }
+      P.requestAnimationFrame(f);
+    }
+    P.requestAnimationFrame(f);
+    return { log: log, ferma: function () { fermo = true; } };
+  };
+  // il giudizio della sonda: tutti i colpi visti, la pallina sul rettangolo giusto entro 40 ms, la riga giusta accesa, i colpi dell'audio senza sfasamento
+  X.giudica = function (P, S, barre) {
+    var r = P.__rime, L = S.log, tot = 4 + 4 * barre, peggio = 0, ritardo = 0, peggioN = -1, mancano = 0, righeNo = [], alti = [];
+    var visti = {}; L.forEach(function (x) { visti[x.n] = x; });
+    for (var n = 0; n < tot; n++) {
+      var x = visti[n];
+      if (!x) { mancano++; continue; }
+      var e = x.sfasa;   // la pallina disegnata rispetto all'orologio dell'audio in quel fotogramma
+      if (e > peggio) { peggio = e; peggioN = n; W.__rimePeggio = x; }
+      ritardo = Math.max(ritardo, Math.abs(x.dt) * 1000);   // (quanto tardi arriva il fotogramma dopo il colpo: solo detto)
+      if (!x.ora && n % 4 !== 3) righeNo.push(n);
+      if (Math.abs(x.sotto) > 14) alti.push(n + ":" + Math.round(x.sotto));
+    }
+    if (mancano > tot * 0.03) no("la sonda non ha visto " + mancano + " colpi su " + tot);
+    if (peggio > 40 || ritardo > 80) no("la pallina è fuori tempo di " + Math.round(peggio) + " ms al colpo " + peggioN + " (fotogramma in ritardo fino a " + Math.round(ritardo) + " ms) " + JSON.stringify(W.__rimePeggio));
+    if (righeNo.length) no("al colpo la riga accesa non è quella giusta: " + righeNo.slice(0, 6).join(", "));
+    if (alti.length) no("la pallina non tocca il rettangolo: " + alti.slice(0, 6).join(", "));
+    // l'audio: ogni colpo esattamente a T0 + n × colpo
+    var M = r.M, sf = 0; M.colpi.forEach(function (t, k) { sf = Math.max(sf, Math.abs(t - (M.T0 + k * M.spb))); });
+    if (M.colpi.length < tot) no("l'audio ha suonato " + M.colpi.length + " colpi su " + tot);
+    if (sf > 0.001) no("i colpi dell'audio sono sfasati di " + Math.round(sf * 1000) + " ms");
+    // prime barre e ultime barre: stesso scarto (niente deriva)
+    function media(a) { return a.length ? a.reduce(function (s, x) { return s + x.sfasa; }, 0) / a.length : 0; }
+    var pri = L.filter(function (x) { return x.n < 4 + 16; }), ult = L.filter(function (x) { return x.n >= tot - 16; });
+    return { ritardo: Math.round(ritardo), peggio: Math.round(peggio), mancano: mancano, inizio: Math.round(media(pri)), fine: Math.round(media(ult)), colpi: M.colpi.length };
+  };
+  X.aspettaFine = async function (P, ms) {
+    if (!await W.aspetta(function () { return /Fatto!/.test(T(P)) && P.document.querySelector(".rime-numeri"); }, ms)) no("la partita non arriva al riepilogo («" + T(P).slice(0, 160) + "»)");
+  };
+
+  COPIONE.aggiungi(ID + "-b3", { nome: NOME + ": in 3 sullo stesso telefono, dalla tessera al riepilogo", fai: async function () {
+    var nomi = ["Paky", "Giulia", "Luca"];
+    var P = await X.entra({ nomi: nomi, base: /Veloce/, barre: 8, turno: /^2 barre$/ });
+    var tx = T(P); if (!/Comincia Paky/.test(tx)) no("il velo d'inizio non dice chi comincia («" + tx.slice(0, 120) + "»)");
+    if (P.document.querySelectorAll(".rime-riga").length !== 9) no("le righe non sono 1 + 8 (" + P.document.querySelectorAll(".rime-riga").length + ")");
+    var tag = [].map.call(P.document.querySelectorAll(".rime-tag"), function (x) { return x.textContent; }).join(",");
+    if (tag !== "🎤 Paky,🎤 Giulia,🎤 Luca,🎤 Paky") no("i nomi sulle righe dei turni non tornano: " + tag);
+    var r = await X.via(P);
+    // il nome in grande un colpo prima del cambio: la barra 3 (Giulia) comincia al colpo 4 + 2×4 = 12
+    var visto = "";
+    await W.aspetta(function () { var b = P.document.querySelector(".rime-banner.su"); if (b && /Giulia/.test(b.textContent)) visto = String(((r.ora() - r.M.T0) / r.M.spb).toFixed(2)); return !!visto; }, 15000);
+    if (!visto) no("il nome di Giulia in grande non compare al cambio di turno");
+    if (+visto < 10.9 || +visto > 11.3) no("il nome di Giulia compare al colpo " + visto + " (deve essere un colpo prima, all'11)");
+    await X.aspettaFine(P, 30000);
+    var t2 = T(P);
+    if (!/\b8\b[\s\S]*barre/.test(t2) || !/\b4\b[\s\S]*rime/.test(t2)) no("il riepilogo non dice 8 barre e 4 rime («" + t2.slice(0, 200) + "»)");
+    if (P.document.querySelectorAll(".rime-coppia").length !== 4) no("il riepilogo non ha le 4 coppie di parole");
+    if (!/Paky 4 · Giulia 2 · Luca 2/.test(t2)) no("il riepilogo non dice le barre di ognuno («" + t2.slice(0, 200) + "»)");
+    var parole = r.parole.slice();
+    if (!W.clicca(P, /Rifai/)) no("non c'è «↻ Rifai»");
+    if (!await W.aspetta(function () { return scena(P) && P.document.querySelector(".rime-via"); }, 5000)) no("«Rifai» non riparte");
+    var es = P.document.querySelector("button[aria-label=Esci]"); if (!es) no("non c'è ‹"); es.click();
+    await W.dorme(400);
+    if (scena(P)) no("‹ prima del «Via» non esce");
+    errori();
+    return "in 3, banner di Giulia al colpo " + visto + " · riepilogo con 8 barre e 4 rime (" + parole.slice(0, 4).join(", ") + "…) · Rifai, uscita";
+  } });
+
+  async function tempo(barre, base) {
+    var P = await X.entra({ base: base || /Veloce/, barre: barre, cat: /po' di tutto/ });
+    await W.dorme(500);
+    var r = await X.via(P), S = X.sonda(P);
+    await X.aspettaFine(P, ((4 + barre * 4) * r.M.spb + 8) * 1000);
+    S.ferma();
+    var g = X.giudica(P, S, barre);
+    errori();
+    return barre + " barre a " + Math.round(60 / r.M.spb) + " bpm · " + g.colpi + " colpi · sfasamento massimo " + g.peggio + " ms (il fotogramma dopo il colpo arriva al massimo " + g.ritardo + " ms dopo) · media delle prime barre " + g.inizio + " ms, delle ultime " + g.fine + " ms · colpi non visti " + g.mancano;
+  }
+  COPIONE.aggiungi(ID + "-t8", { nome: NOME + ": 8 barre, la pallina a tempo", fai: function () { return tempo(8); } });
+  COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64); } });
+
+  COPIONE.aggiungi(ID + "-l", { nome: NOME + ": parole lunghe a 360x640", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    var lunghe = [["sbatacchiarsi", "rannicchiarsi"], ["precipitevole", "irrefrenabile"], ["ingarbugliato", "spettacolato"], ["chiacchierone", "pasticcione"]];
+    P.localStorage.setItem("sg-rime-vostre", JSON.stringify(lunghe));
+    var f = P.frameElement; f.style.height = "640px"; P.dispatchEvent(new P.Event("resize"));
+    await W.dorme(300);
+    P = await X.entra({ base: /Classica/, barre: 8, cat: /vostre/ });
+    await W.dorme(600);
+    var tagli = [], fuori = [];
+    [].forEach.call(P.document.querySelectorAll(".rime-parola>span"), function (s) {
+      if (s.scrollWidth > s.parentNode.clientWidth - 4) tagli.push(s.textContent + " " + s.scrollWidth + ">" + s.parentNode.clientWidth);
+    });
+    var lungh = [].filter.call(P.document.querySelectorAll(".rime-parola>span"), function (s) { return s.textContent.length >= 13; }).length;
+    if (lungh < 4) no("le parole lunghe non sono in griglia (" + lungh + ")");
+    if (tagli.length) no("parole tagliate: " + tagli.join(" | "));
+    P.document.querySelectorAll(".rime-barra button, .rime-chi, .rime-via, .rime-vista").forEach(function (e) {
+      var q = e.getBoundingClientRect(); if (q.width && (q.right > P.innerWidth + 1 || q.left < -1 || q.bottom > P.innerHeight + 1 || q.top < -1)) fuori.push(e.className);
+    });
+    if (fuori.length) no("fuori dallo schermo a 360x640: " + fuori.join(", "));
+    var sc = [].filter.call(P.document.querySelectorAll(".schermata, .schermata .contenuto, .rime-scena"), function (c) { return c.offsetParent && c.scrollHeight > c.clientHeight + 2; });
+    if (sc.length) no("a 360x640 la schermata scorre");
+    var m = [].map.call(P.document.querySelectorAll(".rime-parola>span"), function (s) { return s.textContent.length >= 13 ? s.style.fontSize || "?" : ""; }).filter(Boolean);
+    errori();
+    return lungh + " parole da 13+ lettere, nessuna tagliata (scritta " + m.slice(0, 3).join(", ") + ") · tutto dentro 360x640";
+  } });
+
+  COPIONE.aggiungi(ID + "-v", { nome: NOME + ": le vostre parole restano e si cancellano", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    P.localStorage.removeItem("sg-rime-vostre");
+    var tess = await W.aspetta(function () { return tessera(P); }, 8000); tess.click();
+    var bm = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll("button"), function (b) { return /Su questo telefono/.test(b.textContent) && b.offsetParent; }) || P.document.querySelector(".rime-agg"); }, 6000);
+    if (bm && bm.tagName === "BUTTON") bm.click();
+    async function metti(a, b) {
+      var ins = await W.aspetta(function () { var x = P.document.querySelectorAll(".rime-agg input"); return x.length === 2 ? x : null; }, 5000);
+      if (!ins) no("non ci sono le due caselle delle vostre parole");
+      ins[0].value = a; ins[1].value = b;
+      W.clicca(P, /Aggiungi$/, ".rime-agg button");
+      await W.dorme(150);
+    }
+    await metti("Pizza", "Brizza"); await metti("Mojito", "Finito"); await metti("brizza", "pizza");
+    var n = P.document.querySelectorAll(".rime-vostra").length;
+    if (n !== 2) no("dopo 3 aggiunte (una doppia) le coppie sono " + n);
+    if (!/c'è già/.test(T(P))) no("la coppia doppia non dice «c'è già»");
+    await W.ricarica("Paky");
+    P = W.finestra("Paky");
+    tess = await W.aspetta(function () { return tessera(P); }, 8000); tess.click();
+    bm = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll("button"), function (b) { return /Su questo telefono/.test(b.textContent) && b.offsetParent; }) || P.document.querySelector(".rime-agg"); }, 6000);
+    if (bm && bm.tagName === "BUTTON") bm.click();
+    if (!await W.aspetta(function () { return P.document.querySelectorAll(".rime-vostra").length === 2; }, 5000)) no("dopo aver ricaricato le vostre parole non ci sono più");
+    var tx = [].map.call(P.document.querySelectorAll(".rime-vostra span"), function (s) { return s.textContent; }).join(" | ");
+    P.document.querySelector(".rime-vostra .rime-x").click();
+    await W.dorme(150);
+    var dopo = JSON.parse(P.localStorage.getItem("sg-rime-vostre") || "[]");
+    if (dopo.length !== 1 || P.document.querySelectorAll(".rime-vostra").length !== 1) no("✕ non cancella la coppia");
+    errori();
+    return "aggiunte " + tx + " (la doppia rifiutata), ritrovate dopo la ricarica, ✕ cancella";
+  } });
+
+  COPIONE.aggiungi(ID + "-p", { nome: NOME + ": pausa e uscita", fai: async function () {
+    var P = await X.entra({ base: /Classica/, barre: 16 });
+    var r = await X.via(P);
+    await W.dorme(3000);
+    P.document.querySelector("button[aria-label=Pausa]").click();
+    await W.dorme(300);
+    if (r.ctx.state !== "suspended") no("in pausa l'audio non si ferma (" + r.ctx.state + ")");
+    if (!/In pausa/.test(T(P))) no("non si vede «In pausa»");
+    var x1 = r.palla.style.transform, o1 = r.ora();
+    await W.dorme(1500);
+    if (r.palla.style.transform !== x1 || Math.abs(r.ora() - o1) > 0.05) no("in pausa la pallina va avanti");
+    W.clicca(P, /Riprendi/);
+    await P.AudioContext.prototype.resume.call(r.ctx);   // (sul computer di prova il resume dell'app è finto)
+    await W.dorme(1200);
+    if (r.palla.style.transform === x1) no("dopo «Riprendi» la pallina non riparte");
+    // ‹ = uscita con la conferma (anche il tasto indietro del telefono usa questo)
+    P.document.querySelector("button[aria-label=Esci]").click();
+    await W.dorme(300);
+    if (!/Uscire dalla partita\?/.test(T(P))) no("‹ non chiede «Uscire dalla partita?»");
+    var M = r.M;
+    var si = await W.aspetta(function () { var b = P.document.querySelector(".conferma-box .btn-rosso"); return b && !b.disabled ? b : null; }, 8000);
+    if (!si) no("non c'è il tasto «Esci» della conferma"); si.click();
+    await W.dorme(600);
+    if (scena(P)) no("dopo «Esci» si è ancora nella partita");
+    if (M.vivo()) no("dopo l'uscita la base suona ancora");
+    errori();
+    return "⏸ ferma audio e pallina, ▶ riparte, ‹ chiede conferma ed esce, la base tace";
+  } });
+})();

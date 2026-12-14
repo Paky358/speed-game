@@ -93,7 +93,7 @@
   var CAT_GIOCO = {
     scopa: "carte", scopa2v2: "carte", scopone: "carte", blackjack: "carte", poker: "carte", ruota: "parole", ordine: "parole",
     tris: "sfida", trisgigante: "sfida", drop4: "sfida", hockey: "sfida", navale: "sfida", calciobiliardo: "sfida", biliardo: "sfida",
-    asta: "festa", astafanta: "festa", lanterne: "festa", impostore: "festa", sipero: "festa", scarabocchio: "festa", lunghezza: "festa", chidinoi: "festa", memata: "festa", pecoranera: "festa", tombola: "festa", arena: "festa", tabellone: "festa",
+    asta: "festa", astafanta: "festa", lanterne: "festa", impostore: "festa", sipero: "festa", scarabocchio: "festa", lunghezza: "festa", chidinoi: "festa", memata: "festa", pecoranera: "festa", tombola: "festa", arena: "festa", tabellone: "festa", rime: "festa",
     scalinata: "mini", horto: "mini", pendolo: "mini", pallamatta: "mini", garapesca: "mini",
     timeline: "parole", nomicose: "parole", patata: "parole", taboo: "parole", balla: "parole", prezzo: "parole", unaparola: "parole", dadoveviene: "parole", muro: "parole", stima: "parole", quiz: "parole"
   };
@@ -1150,7 +1150,7 @@
   //   «Scegliamo insieme», né nelle pagine dei trofei. Il codice NON è cancellato: per riaccenderlo basta togliere il suo nome da qui.
   //   Chi apre un link vecchio di una sua stanza, o segue la Sala di qualcuno che lo fa partire, ci entra lo stesso (giocoDa li trova tutti).
   //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
-  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, tombola: 1, tabellone: 1 };   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // (Il Quiz e Indovina il Numero, nati nascosti il 4 dic 2026, visibili a tutti dal 6 dic 2026; 🎱 il Biliardo, nato nascosto il 4 dic 2026, visibile a tutti dal 6 dic 2026 sera: il proprietario tramite il Cervello)   // tabellone: nato nascosto (crea-gioco.js, 13 dic 2026)
+  var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, tombola: 1, tabellone: 1, rime: 1 };   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // (Il Quiz e Indovina il Numero, nati nascosti il 4 dic 2026, visibili a tutti dal 6 dic 2026; 🎱 il Biliardo, nato nascosto il 4 dic 2026, visibile a tutti dal 6 dic 2026 sera: il proprietario tramite il Cervello)   // tabellone: nato nascosto (crea-gioco.js, 13 dic 2026)   // rime: nato nascosto (crea-gioco.js, 14 dic 2026)
   var NASCOSTI_AL_PROPRIETARIO = false;
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {
