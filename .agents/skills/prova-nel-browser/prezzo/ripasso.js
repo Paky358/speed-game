@@ -5,6 +5,7 @@
 //       ed entra in QUELLO oggetto e offre; Gina arriva a offerte aperte ed entra al prossimo (come prima); poi Sara ricarica
 //       mentre si offre e torna dentro con lo stesso posto e gli stessi punti. Sul telefono di 360 px la barra in alto mostra
 //       tutti (fino a 3 una fila; da 4 due file) e non scorre.
+// pzr3: lo svelamento col contatore (giro 2): identico in ogni esito fino allo stop, niente esiti prima.
 // pzr2: le scritte: nessun «Plinko» in nessun gioco a premi (nome protetto), «69.266 €» non va a capo (spazio che non si
 //       spezza), «400 g» nei nomi neanche; sul computer il tastierino si scrive anche con la tastiera vera.
 (function () {
@@ -87,5 +88,45 @@
     var pz = leggi("js/games/prezzo.js"); if (pz.indexOf("function unisciMisure") < 0) guai.push("le misure dei nomi («400 g») vanno ancora a capo");
     if (guai.length) no(guai.slice(0, 4).join("; "));
     return "nessun «Plinko» nelle scritte; «69.266 €» e «400 g» non vanno a capo; tastiera vera sul tastierino";
+  } });
+
+  // pzr3: lo svelamento dell'Offerta col contatore. 1) A tavolino: con le stesse offerte e prezzi diversi la strada del contatore
+  //       è identica fino a quando si ferma (e si ferma più tardi se il prezzo è più alto). 2) Sul telefono (contro il Bot): mentre
+  //       il contatore sale non c'è nessun esito (niente «troppo alta», vincitore, punti né cartello) e il numero non scende mai.
+  COPIONE.aggiungi("pzr3", { nome: "Prezzo: lo svelamento col contatore è uguale in ogni esito fino a quando si ferma, e non svela niente prima", fai: async function () {
+    var w = await PZ.contrBot({ formato: "solo", durata: "veloce", offerte: "segrete" });
+    if (!await W.aspetta(function () { return w.__prezzoCorsa; }, 15000)) no("la corsa del contatore non c'è");
+    var corsa = w.__prezzoCorsa, guai = [];
+    var offerte = [[120, 150, 300], [9.9, 10.5], [40, 40, 41, 75, 300, 1200, 1250, 5000]];
+    offerte.forEach(function (o) {
+      var righe = o.map(function (v, i) { return { id: "x" + i, v: v }; }), prezzi = [1, o[0] * 0.5, o[0], (o[0] + o[o.length - 1]) / 2, o[o.length - 1], o[o.length - 1] * 1.01, o[o.length - 1] * 3, o[o.length - 1] * 1000];
+      var cs = prezzi.map(function (P) { return corsa({ prezzo: P, righe: righe }); });
+      var min = Math.min.apply(null, cs.map(function (c) { return c.tStop; }));
+      for (var t = 0; t < min; t += 40) { var v0 = cs[0].v(t); cs.forEach(function (c, j) { if (Math.abs(c.v(t) - v0) > 1e-9) guai.push("offerte " + o + ": a " + t + " ms il contatore è diverso col prezzo " + prezzi[j]); }); }
+      for (var j = 1; j < cs.length; j++) if (cs[j].tStop < cs[j - 1].tStop) guai.push("offerte " + o + ": col prezzo più alto si ferma prima");
+      cs.forEach(function (c, j) { if (c.tStop > c.vals.length * c.TS + 6000 + 1) guai.push("offerte " + o + ", prezzo " + prezzi[j] + ": dura troppo (" + c.tStop + " ms)"); if (Math.abs(c.v(c.tStop) - prezzi[j]) > prezzi[j] * 0.02 + 0.01 && c.tStop < c.vals.length * c.TS + 6000) guai.push("si ferma a " + c.v(c.tStop) + " invece di " + prezzi[j]); });
+    });
+    if (guai.length) no(guai.slice(0, 3).join("; "));
+    // sul telefono: due svelamenti guardati a 60 ms
+    var viste = 0, prima = [], fino = Date.now() + 150000;
+    while (viste < 2 && Date.now() < fino) {
+      await PZ.agisci("Paky");
+      var d = w.document, conta = d.querySelector(".pz-corsa .n");
+      if (conta && !d.querySelector(".pz-corsa.fermo")) {
+        viste++; var ult = -1, campioni = 0;
+        while (d.querySelector(".pz-corsa .n") && !d.querySelector(".pz-corsa.fermo") && Date.now() < fino) {
+          var tx = (d.querySelector(".pz-corsa .n") || {}).textContent || "", v = +tx.replace(/\./g, "").replace(",", ".");
+          if (v + 1e-9 < ult) guai.push("il contatore scende (" + ult + " → " + v + ")"); ult = v; campioni++;
+          if (d.querySelector(".pz-riga.sopra, .pz-riga.vince, .pz-riga.giusto, .pz-riga .pt")) guai.push("mentre il contatore sale si vede già un esito");
+          var bn = d.querySelector(".pz-sch.corsa .pz-banner"); if (bn && bn.style.visibility !== "hidden") guai.push("il cartello di chi vince si vede prima che il contatore si fermi");
+          await W.dorme(60);
+        }
+        prima.push(campioni + " campioni, arrivato a " + ult);
+      }
+      await W.dorme(150);
+    }
+    if (viste < 2) no("non ho visto due svelamenti col contatore (" + viste + ")");
+    if (guai.length) no(guai.slice(0, 3).join("; "));
+    return "a tavolino: strada identica fino allo stop con 8 prezzi diversi per 3 gruppi di offerte; sul telefono: " + prima.join(" · ") + ", niente esiti prima dello stop" + (W.erroriTel().length ? " · ERRORI: " + W.erroriTel().slice(0, 3).join(" / ") : "");
   } });
 })();

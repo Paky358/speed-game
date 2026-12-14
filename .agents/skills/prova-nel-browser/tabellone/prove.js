@@ -813,4 +813,137 @@
     if (P.document.querySelectorAll(".tabellone-scena").length !== 1) no("dopo le rime la schermata del Tabellone è doppia o manca");
     return "senza rete la casella resta com'era · " + nCat + " categorie · giro di 8 barre sulla Trap per Paky · finito e uscito: si torna alla casella coi tasti";
   } });
+  // tb16 (14 dic 2026, il proprietario dal telefono): sul telefono piccolo nessuna casella fa scorrere (la ruota intera, coi tasti e
+  // l'esito), i nomi sulla casella segnano lo shottino con un tocco (e lo tolgono), «Si rifiuta: beve 3» solo dove serve
+  X.fuori = function (P) {
+    var c = X.carta(P); if (!c) return "nessuna carta";
+    var corpo = c.querySelector(".tabellone-c-corpo"), rc = c.getBoundingClientRect(), sc = corpo.scrollHeight - corpo.clientHeight;
+    var fuori = [].filter.call(c.querySelectorAll("button,.rg-tutto"), function (x) { var r = x.getBoundingClientRect(); return x.offsetParent && !x.closest(".tabellone-regola-v") && (r.bottom > rc.bottom + 1 || r.right > rc.right + 1); });
+    return sc > 2 || fuori.length ? "scorre di " + sc + " punti, fuori: " + fuori.map(function (x) { return (x.textContent || x.tagName).trim().slice(0, 24); }).join(" | ") : "";
+  };
+  X.telefono = async function (n, w, h) {
+    var P = await X.apri(n, false), fr = document.getElementById("tel-Paky");
+    fr.style.width = w + "px"; fr.style.height = h + "px"; fr.style.transform = "none"; await W.dorme(500);
+    return P;
+  };
+  X.casella = async function (P, n) {
+    var A = P.__tabellone;
+    for (var i = 0; i < 20 && X.S(P).fase !== "tira"; i++) { A.fai({ t: "avanti" }); await W.dorme(250); }
+    X.S(P).turno = 0; A.vai(n); await W.dorme(450);
+    return X.S(P).cas && X.S(P).cas.k;
+  };
+  X.ruotaIntera = async function (P, dove) {
+    var A = P.__tabellone, ko = [];
+    await X.casella(P, 5);
+    var f = X.fuori(P); if (f) ko.push(dove + " ruota aperta: " + f);
+    if (!/Gerry Scotti/.test(X.carta(P).textContent)) ko.push(dove + " manca la regola della ruota (anche nascosta)");
+    var tx = X.carta(P).querySelector(".tabellone-c-testo"); if (tx && tx.offsetParent) ko.push(dove + " con la ruota la descrizione si vede ancora");
+    X.tasto(P, /Gira la ruota degli shottini/).click();
+    if (!await W.aspetta(function () { return X.tasto(P, /Gira la ruota dei nomi/); }, 9000)) ko.push(dove + " la ruota degli shottini non arriva al tasto dei nomi");
+    await W.dorme(200); f = X.fuori(P); if (f) ko.push(dove + " ruota degli shottini: " + f);
+    var cv = X.carta(P).querySelector("canvas"), lato = cv ? cv.getBoundingClientRect().width : 0;
+    if (lato < 160) ko.push(dove + " ruota troppo piccola (" + Math.round(lato) + ")");
+    X.tasto(P, /Gira la ruota dei nomi/).click();
+    if (!await W.aspetta(function () { return X.tasto(P, /Segna:/); }, 9000)) ko.push(dove + " la ruota dei nomi non arriva a «Segna»");
+    await W.dorme(200); f = X.fuori(P); if (f) ko.push(dove + " ruota dei nomi: " + f);
+    var prima = X.S(P).players.reduce(function (a, p) { return a + p.shot; }, 0);
+    X.tasto(P, /Segna:/).click(); await W.dorme(250);
+    if (X.S(P).players.reduce(function (a, p) { return a + p.shot; }, 0) <= prima) ko.push(dove + " «Segna» non segna");
+    return { ko: ko, lato: Math.round(lato) };
+  };
+  COPIONE.aggiungi("tb16", { nome: NOME + ": sul telefono niente scorrimento, il conto con un tocco, chi si rifiuta", fai: async function () {
+    var P = await X.telefono(8, 360, 640), A = P.__tabellone, ko = [];
+    function sh(nm) { var p = X.S(P).players.filter(function (q) { return q.nome === nm; })[0]; return p.shot; }
+    function nb(nm) { return [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return x.textContent.indexOf(nm) >= 0; }); }
+    // la ruota intera a 360x640 con 8 giocatori
+    var r1 = await X.ruotaIntera(P, "360x640, 8:"); ko = ko.concat(r1.ko);
+    // tutte le caselle: niente scorrimento
+    var tutte = [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 23, 24, 27, 29, 30, 32, 38, 39, 41, 42, 48, 51, 60, 62, 68], k;
+    for (var i = 0; i < tutte.length; i++) { k = await X.casella(P, tutte[i]); var f = X.fuori(P); if (f) ko.push("casella " + tutte[i] + " (" + k + "): " + f); }
+    // 📖 la regola si apre e si chiude
+    await X.casella(P, 3); var rb = X.tasto(P, /Leggi la regola/); if (!rb) ko.push("manca «📖 Leggi la regola» sul telefono"); else { rb.click(); await W.dorme(150); var v = P.document.querySelector(".tabellone-regola-v"); if (!v || !/Kekko/.test(v.textContent)) ko.push("📖 non mostra la regola intera"); else { v.click(); await W.dorme(150); if (P.document.querySelector(".tabellone-regola-v")) ko.push("📖 la regola non si chiude col tocco"); } }
+    // la Talpa: chi fa la sfida non c'è, un tocco +1, di nuovo −1
+    await X.casella(P, 11);
+    if (nb("Paky")) ko.push("Talpa: c'è anche chi fa la sfida tra chi beve");
+    if (P.document.querySelector(".tabellone-carta .tabellone-tes")) ko.push("Talpa: c'è ancora la striscia «Chi beve?» doppia");
+    var g0 = sh("Giulia"); nb("Giulia").click(); await W.dorme(200);
+    if (sh("Giulia") !== g0 + 1 || !nb("Giulia").classList.contains("scelto")) ko.push("Talpa: il tocco non segna lo shottino a Giulia");
+    nb("Giulia").click(); await W.dorme(200); if (sh("Giulia") !== g0) ko.push("Talpa: il secondo tocco non toglie lo shottino");
+    // Mi Guardi: due nomi, uno a testa
+    await X.casella(P, 16); var a0 = sh("Luca"), b0 = sh("Marco");
+    nb("Luca").click(); await W.dorme(200); nb("Marco").click(); await W.dorme(200);
+    if (sh("Luca") !== a0 + 1 || sh("Marco") !== b0 + 1) ko.push("Mi Guardi: Luca e Marco non bevono uno a testa");
+    // I Fantastici 4: più tocchi, il − toglie
+    await X.casella(P, 60); var s0 = sh("Sara");
+    nb("Sara").click(); await W.dorme(200); nb("Sara").click(); await W.dorme(200);
+    if (sh("Sara") !== s0 + 2) ko.push("Fantastici 4: due tocchi non fanno 2 (" + (sh("Sara") - s0) + ")");
+    var meno = nb("Sara").querySelector(".tabellone-nb-meno"); if (!meno) ko.push("Fantastici 4: manca il − sul nome"); else { meno.click(); await W.dorme(200); if (sh("Sara") !== s0 + 1) ko.push("Fantastici 4: il − non toglie"); }
+    // Non ho le prove: si rifiuta, beve 3
+    await X.casella(P, 20); var p0 = sh("Paky"), rf = X.tasto(P, /Si rifiuta: beve 3/);
+    if (!rf) ko.push("Non ho le prove: manca «Si rifiuta: beve 3»"); else { rf.click(); await W.dorme(200); if (sh("Paky") !== p0 + 3) ko.push("Non ho le prove: chi si rifiuta non beve 3"); if (X.tasto(P, /Si rifiuta/)) ko.push("Non ho le prove: il tasto resta dopo"); }
+    // Bim-Bum-Bamba e Mezzo stack sì; To promett, Paianty, IL GOAT no (hanno già la loro misura)
+    for (var q of [[15, true], [32, true], [8, false], [12, false], [30, false], [16, false]]) { await X.casella(P, q[0]); if (!!X.tasto(P, /Si rifiuta/) !== q[1]) ko.push("casella " + q[0] + ": «Si rifiuta» " + (q[1] ? "manca" : "non ci deve essere")); }
+    // e a 412x915, sempre in 8
+    var fr = document.getElementById("tel-Paky"); fr.style.width = "412px"; fr.style.height = "915px"; await W.dorme(500);
+    var r2 = await X.ruotaIntera(P, "412x915, 8:"); ko = ko.concat(r2.ko);
+    for (var j = 0; j < 5; j++) { var cz = [3, 27, 14, 15, 60][j]; k = await X.casella(P, cz); f = X.fuori(P); if (f) ko.push("412x915 casella " + cz + ": " + f); }
+    if (ko.length) no(ko.join(" · "));
+    return "360x640 con 8: ruota intera (" + r1.lato + " punti; a 412x915: " + r2.lato + "), " + (tutte.length + 1) + " caselle senza scorrere · Talpa, Mi Guardi, Fantastici col tocco · si rifiuta solo dove serve";
+  } });
+  COPIONE.aggiungi("tb17", { nome: NOME + ": la ruota intera sul telefono grande e in 2", fai: async function () {
+    var ko = [], out = [];
+    var P = await X.telefono(2, 360, 640), fr = document.getElementById("tel-Paky");
+    for (var m of [[360, 640], [412, 915]]) {
+      fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; await W.dorme(500);
+      var r = await X.ruotaIntera(P, m[0] + "x" + m[1] + ", 2:"); ko = ko.concat(r.ko); out.push(m[0] + "x" + m[1] + " in 2: " + r.lato);
+      for (var n of [3, 27, 14, 11, 20]) { var k = await X.casella(P, n); var f = X.fuori(P); if (f) ko.push(m[0] + "x" + m[1] + " casella " + n + ": " + f); }
+    }
+    if (ko.length) no(ko.join(" · "));
+    return "ruota intera: " + out.join(", ");
+  } });
+
+  // tb18 (14 dic 2026): il tasto «indietro» del telefono chiude la regola, la ruota grande, il menu del nome e i telefoni, non la partita;
+  // le ruote grandi del lato (🎡 🥃) stanno intere sul telefono
+  COPIONE.aggiungi("tb18", { nome: NOME + ": indietro chiude regola e pannelli, ruote del lato sul telefono", fai: async function () {
+    var P = await X.telefono(8, 360, 640), A = P.__tabellone, ko = [], C = P.SGCuore;
+    async function indietro(cosa) {
+      var a = C.indietro.azione(); if (!a) { ko.push(cosa + ": «indietro» non fa niente"); return; }
+      var conf = P.document.querySelectorAll(".conferma-sfondo").length; a(); await W.dorme(300);
+      if (P.document.querySelectorAll(".conferma-sfondo").length > conf) { ko.push(cosa + ": «indietro» chiede di uscire dalla partita"); var no2 = [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Annulla|Resta|No/.test(x.textContent); }); if (no2) no2.click(); await W.dorme(200); }
+    }
+    // la regola
+    await X.casella(P, 3); X.tasto(P, /Leggi la regola/).click(); await W.dorme(200);
+    if (!P.document.querySelector(".tabellone-regola-v")) ko.push("📖 non si apre");
+    await indietro("la regola aperta");
+    if (P.document.querySelector(".tabellone-regola-v")) ko.push("la regola resta aperta dopo «indietro»");
+    if (!X.carta(P)) ko.push("«indietro» ha chiuso anche la casella");
+    // le ruote grandi del lato, a due misure
+    for (var m of [[360, 640], [412, 915]]) {
+      var fr = document.getElementById("tel-Paky"); fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; await W.dorme(400);
+      for (var tipo of ["nomi", "shot"]) {
+        A.fai({ t: "ruota", tipo: tipo }); await W.dorme(200);
+        if (!await W.aspetta(function () { var e = P.document.querySelector(".tabellone-velo .tabellone-grande"); return e && e.textContent.trim(); }, 9000)) ko.push(m.join("x") + " ruota " + tipo + ": non arriva all'esito");
+        var v = P.document.querySelector(".tabellone-velo"), rv = v.getBoundingClientRect();
+        var fuori = [].filter.call(v.querySelectorAll("button,.rg-tutto,h2,.tabellone-grande"), function (x) { var r = x.getBoundingClientRect(); return r.top < rv.top - 1 || r.bottom > rv.bottom + 1 || r.left < rv.left - 1 || r.right > rv.right + 1 || r.bottom > P.innerHeight + 1; });
+        if (fuori.length) ko.push(m.join("x") + " ruota " + tipo + ": si taglia (" + fuori.map(function (x) { return (x.textContent || x.className).trim().slice(0, 20); }).join(" | ") + ")");
+        var lato = v.querySelector(".rg-tutto").getBoundingClientRect().width; if (lato < 220) ko.push(m.join("x") + " ruota " + tipo + " piccola (" + Math.round(lato) + ")");
+        await indietro("la ruota " + tipo);
+        if (P.document.querySelector(".tabellone-velo.su")) ko.push(m.join("x") + " ruota " + tipo + ": resta aperta dopo «indietro»");
+      }
+    }
+    // il menu del nome (chiudo la casella prima: il lato si vede)
+    fr.style.width = "360px"; fr.style.height = "640px"; await W.dorme(400);   // (il telefono piccolo: menu e telefoni interi)
+    for (var i = 0; i < 20 && X.S(P).fase !== "tira"; i++) { A.fai({ t: "avanti" }); await W.dorme(250); }
+    var riga = P.document.querySelector(".tabellone-lista .tabellone-riga"); if (riga) { riga.click(); await W.dorme(250); }
+    if (!P.document.querySelector(".tabellone-menu.su")) ko.push("il menu del nome non si apre");
+    else { if (!P.document.querySelector(".tabellone-menu-x")) ko.push("il menu del nome non ha il ✕"); await indietro("il menu del nome"); if (P.document.querySelector(".tabellone-menu.su")) ko.push("il menu del nome resta aperto dopo «indietro»"); }
+    // i telefoni
+    A.telefoni(); if (!await W.aspetta(function () { return P.document.querySelector(".tabellone-telbox.su"); }, 8000)) ko.push("il riquadro dei telefoni non si apre");
+    else { await W.dorme(300); await indietro("i telefoni"); if (P.document.querySelector(".tabellone-telbox.su")) ko.push("i telefoni restano aperti dopo «indietro»"); }
+    // e senza niente aperto: la solita uscita con la conferma
+    var a = C.indietro.azione(); if (!a) ko.push("senza pannelli «indietro» non fa niente"); else { a(); await W.dorme(300); var cf = P.document.querySelector(".conferma-sfondo"); if (!cf || !/Uscire/.test(cf.textContent)) ko.push("senza pannelli «indietro» non chiede di uscire"); else { var nn = [].find.call(cf.querySelectorAll("button"), function (x) { return /Annulla|Resta|No/.test(x.textContent); }); if (nn) nn.click(); } }
+    if (ko.length) no(ko.join(" · "));
+    return "indietro chiude 📖, le ruote del lato, il menu del nome e i telefoni; senza pannelli chiede di uscire · ruote del lato intere a 360x640 e 412x915";
+  } });
+
 })();

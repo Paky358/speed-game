@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 616,
+    data: "14 dicembre 2026",
+    titolo: "🏷️ Indovina il prezzo: il prezzo sale e il cuore batte",
+    descrizione: [
+      "🎰 Dopo le offerte, prima si vedono le offerte di tutti in fila, dalla più bassa. Poi il prezzo sale come un contatore: ogni offerta che raggiunge si accende e passa «👑 in testa». Fino a quando si ferma, chiunque può ancora vincere, e magari sono tutte troppo alte!",
+      "⏩ Meno attese: la classifica tra un oggetto e l'altro dura 5 secondi, le regole dei giochi a premi 8 e anche la scelta del gioco a premi al massimo 8 (resta «Avanti» per chi ha fretta).",
+      "🧗 L'Alpinista e la Vetrina finale si svelano più in fretta, con la stessa suspense."
+    ]
+  },
+  {
     v: 615,
     data: "14 dicembre 2026",
     titolo: "🏷️ Indovina il prezzo: tutto a posto anche sui telefoni piccoli",

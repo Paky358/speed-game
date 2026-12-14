@@ -244,10 +244,18 @@
         dopoCammino(chiCam, poi);
         break;
       case "beve": beve(a.id, a.n); break;
+      case "conta":   // 🍻 un tocco sul nome nella casella: +1 (col compagno di bevute), o −: toglie proprio quella riga
+        if (!c || !pById(a.id)) return;
+        var cnt = c.d.conta || (c.d.conta = {}), mie = cnt[a.id] || (cnt[a.id] = []);
+        if (a.n > 0) { var lg = S.log.length; beve(a.id, 1); if (S.log.length > lg) mie.push(S.log[S.log.length - 1]); }
+        else { var rr = mie.pop(); if (!rr) return; beviRiga(rr.map(function (x) { return [x[0], -x[1], 1]; })); }
+        c.rev++;
+        break;
       case "preset": beviRiga(chiDi(a.chi).map(function (id) { return [id, a.n]; })); break;
       case "annulla":
         var r = S.log.pop(); if (!r) return;
         r.forEach(function (x) { var q = pById(x[0]); if (q) q.shot = Math.max(0, q.shot - x[1]); });
+        if (c && c.d.conta) { var rj = JSON.stringify(r); Object.keys(c.d.conta).forEach(function (id) { var L = c.d.conta[id]; if (L.length && JSON.stringify(L[L.length - 1]) === rj) { L.pop(); c.rev++; } }); }   // (annullato un tocco della casella: il nome si spegne)
         S.ultimo = { k: ++S.k, r: r.map(function (x) { return [x[0], -x[1]]; }) };
         break;
       case "avanti":
@@ -574,7 +582,7 @@
       el("p", { class: "tabellone-c-nota", text: "Chi non si collega gioca dal computer come sempre." }),
       lista,
       el("div", { class: "tabellone-riga-t" }, [
-        tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte"),
+        chiudiEt(tasto("✅ Fatto", function () { RETE.aperto = false; disegna(); }, "forte")),
         tasto("📵 Scollega tutti i telefoni", function () { TV.conferma("Scollegare i telefoni?", "Si continua tutto dal computer.", "Scollega", function () { telefoniChiudi(); scriviL(K_SALVA, S); disegna(); }); })
       ])
       ])
@@ -779,9 +787,11 @@
     apriMenu(vicino);
   }
   function apriMenu(vicino) {
+    if (!UI.menu.querySelector(".tabellone-menu-x")) UI.menu.insertBefore(chiudiEt(el("button", { class: "tabellone-menu-x", text: "✕", onclick: function () { UI.menu.classList.remove("su"); } })), UI.menu.firstChild);
     var m = UI.menu, r = vicino.getBoundingClientRect(), sc = UI.s.getBoundingClientRect();
     m.style.top = Math.max(8, Math.min(r.top - sc.top, sc.height - 420)) + "px";
-    m.style.right = (sc.right - r.left + 8) + "px";
+    m.style.right = (sc.right - r.left + 8) + "px"; m.style.left = "";
+    if (telefono()) { m.style.left = "10px"; m.style.right = "10px"; }   // (📱 sul telefono il lato sta sotto: il menu al centro, intero)
     m.classList.add("su");
   }
   function menuGiocatore(id, vicino) {
@@ -906,6 +916,13 @@
     var corpo = el("div", { class: "tabellone-c-corpo" });
     var conRuota = (c.d.gs || c.d.giro) && !c.d.ritiro;   // (c'è una ruota: la regola è già letta, si fa più piccola e la ruota ci sta tutta)
     if (!c.d.ritiro) corpo.appendChild(el("p", { class: "tabellone-c-testo" + (s.testo.length > 330 ? " lungo" : "") + (conRuota ? " con-ruota" : ""), text: s.testo }));
+    // 📱 sul telefono la regola sta in 4 righe (con la ruota sparisce): 📖 la apre tutta sopra la carta, un tocco la chiude
+    box.classList.toggle("con-ruota", s.tipo === "ruota" || s.tipo === "serenata");
+    if (!c.d.ritiro && (s.testo.length > 170 || s.tipo === "ruota" || s.tipo === "serenata")) corpo.appendChild(el("button", { class: "tabellone-regola-b", text: "📖 Leggi la regola", onclick: function () {
+      var v = el("div", { class: "tabellone-regola-v", role: "button", "aria-label": "Chiudi", onclick: function () { if (v.parentNode) v.parentNode.removeChild(v); } }, [
+        el("h2", { class: "tabellone-c-tit", text: s.icona + " " + s.titolo }), el("p", { text: s.testo }), el("p", { class: "tabellone-c-nota", text: "Tocca per tornare alla sfida" })]);
+      box.appendChild(v);
+    } }));
     if (c.d.nota) corpo.appendChild(el("p", { class: "tabellone-c-nota", text: c.d.nota }));
     if (c.d.arrivo) { var sv = (mazzo().sfide || {})[c.d.arrivo]; if (sv) testa.appendChild(el("span", { class: "tabellone-pill tabellone-arrivo", text: "↪ arrivato con «" + sv.titolo + "»" })); }
     if (c.d.brindisi) corpo.appendChild(el("p", { class: "tabellone-c-nota tabellone-brindisi", text: "🥂 Brindisi! " + chi.nome + " è arrivato da " + c.d.brindisi.map(nome).join(", ") + ": uno shottino a testa (già segnato)." }));
@@ -939,6 +956,8 @@
     });
     return g;
   }
+  // ◀ il tasto «indietro» del telefono chiude i pannelli dal loro tasto «Chiudi» (js/cuore/indietro.js: aria-label «Chiudi»)
+  function chiudiEt(b) { b.setAttribute("aria-label", "Chiudi"); return b; }
   function tasto(tx, fn, cls) { return el("button", { class: "tabellone-tasto" + (cls ? " " + cls : ""), text: tx, onclick: fn }); }
   function riga(figli) { return el("div", { class: "tabellone-riga-t" }, figli); }
   function nota(tx) { return el("p", { class: "tabellone-c-nota", text: tx }); }
@@ -1013,7 +1032,7 @@
         }
         if (!d.arg) {
           add(nota("Kekko sceglie l'argomento (quelli già usati sono spenti):"));
-          var ga = el("div", { class: "tabellone-arg" }), usati = S.argUsati || [], tutti = argQuiz();
+          var ga = el("div", { class: "tabellone-arg corti" }), usati = S.argUsati || [], tutti = argQuiz();
           if (tutti.every(function (a) { return usati.indexOf(a.id) >= 0; })) usati = [];   // (finiti tutti: si ricomincia)
           tutti.forEach(function (a) {
             var u = usati.indexOf(a.id) >= 0;
@@ -1203,6 +1222,26 @@
         break;
       case "vuota": break;
     }
+    // 🍻 chi beve, con un tocco sul nome (14 dic 2026, il proprietario: «alcune volte il gioco non li conta in automatico»)
+    if (s.bevono) {
+      var bv = s.bevono, cnt = d.conta || {};
+      add(nota(bv.domanda));
+      var gb = el("div", { class: "tabellone-nomi-b" });
+      S.players.filter(function (p) { return bv.chi !== "altri" || p.id !== chi.id; }).forEach(function (p) {
+        var n = (cnt[p.id] || []).length;
+        var kids = [disco(p.gt, 30), el("span", { text: p.nome })];
+        if (n) kids.push(el("b", { class: "tabellone-nb-n", text: "🥃" + (n > 1 ? "×" + n : "") }));
+        if (n && bv.piu) kids.push(el("span", { class: "tabellone-nb-meno", role: "button", "aria-label": "Togli uno shottino a " + p.nome, text: "−", onclick: function (e) { e.stopPropagation(); fai({ t: "conta", id: p.id, n: -1 }); } }));
+        gb.appendChild(el("button", { class: "tabellone-nb" + (n ? " scelto" : ""), onclick: function () { fai({ t: "conta", id: p.id, n: n && !bv.piu ? -1 : 1 }); } }, kids));
+      });
+      add(gb);
+      if (!bv.piu) add(el("p", { class: "tabellone-c-nota piccola", text: "Tocco sbagliato? Toccate di nuovo il nome e lo shottino si toglie." }));
+    }
+    // 🙅 chi si rifiuta di fare la sfida (solo dove la sfida non ha già la sua misura)
+    if (s.rifiuta) {
+      if (d.esito && /^🙅/.test(d.esito)) add(esitoFatto(c));
+      else if (!d.esito && !(d.mani > 0) && !(d.conta && Object.keys(d.conta).some(function (q) { return d.conta[q].length; }))) add(riga([tasto("🙅 Si rifiuta: beve " + s.rifiuta, function () { fai({ t: "esito", n: s.rifiuta, testo: "🙅 " + chi.nome + " si rifiuta: beve " + s.rifiuta }); }, "ko")]));
+    }
     if (s.preset) s.preset.forEach(function (x) { preset.push({ t: x.t, chi: x.chi, n: x.n, forte: true }); });
   }
 
@@ -1265,7 +1304,7 @@
 
   // «Chi beve?»: i tasti pronti dalla regola, tutti i nomi (+1 col tocco, −1 piccolo), annulla e avanti
   function striscia(s, preset) {
-    var c = S.cas, io = pById(c.chi), solo = s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "rima";   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
+    var c = S.cas, io = pById(c.chi), solo = s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "rima" || !!s.bevono;   // (coi nomi già sulla casella: niente doppioni)   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
     var tutti = [{ t: "🍻 " + io.nome + " +1", chi: "io", n: 1 }, { t: "🍻 Bevono tutti +1", chi: "tutti", n: 1 }];
     var vis = {}, lst = [];
     preset.concat(tutti).forEach(function (x) { var k = JSON.stringify([x.chi, x.n]); if (!vis[k]) { vis[k] = 1; lst.push(x); } });
@@ -1285,7 +1324,7 @@
     var fine = c.n >= ARRIVO;
     var av = c.d.poi ? el("button", { class: "btn btn-primario tabellone-avanti", text: "▶ La sfida della casella " + io.pos, onclick: function () { fai({ t: "vaiSfida" }); } })
       : el("button", { class: "btn btn-primario tabellone-avanti", text: c.d.ritiro ? "Passa il turno ▶" : fine ? "🏁 Fine partita ▶" : "Avanti ▶", onclick: function () { fai({ t: "avanti" }); } });
-    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
+    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
     return el("div", { class: "tabellone-striscia" }, [pr, gr, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: "Tocca un nome: +1 shottino" }), av])]);
   }
 
@@ -1333,28 +1372,44 @@
     c.restore();
   }
   // voci: le scritte; idx: quella che esce; k: la chiave del giro (girata una volta sola); pi: il piano salvato nello stato; grande: sopra il tabellone
+  var DOPO_RUOTA = 140;   // (il posto per l'esito e il tasto sotto la ruota: «🥃 3 shottini», la frase, «Gira la ruota dei nomi»)
+  function telefono() { return !!(window.matchMedia && window.matchMedia("(max-aspect-ratio:1/1)").matches); }   // (lo stesso confine dello stile)
   function ruotaNodo(voci, idx, k, dopo, pi, grande) {
     var N = voci.length;
     pi = pi || { K: N * ripRuota(N), sp: idx, fra: 0.5, giri: 5 };   // (partite salvate prima della ruota nuova)
     var K = pi.K, passoG = 360 / K, fin = pi.giri * 360 - (pi.sp + pi.fra) * passoG;
     var w = window.innerWidth || 360, h = window.innerHeight || 640;
-    var lato = Math.round(w < 700 ? Math.max(200, Math.min(w * 0.8 - 22, h * 0.42)) : grande ? Math.min(560, h * 0.56) : Math.max(220, Math.min(380, w * 0.21, h * 0.33)));
+    var lato = Math.round(telefono() && !grande ? Math.max(200, Math.min(w - 64, h * 0.62)) : w < 700 ? Math.max(200, Math.min(w * 0.8 - 22, h * 0.42)) : grande ? Math.min(560, h * 0.56) : Math.max(220, Math.min(380, w * 0.21, h * 0.33)));
     var cv = el("canvas", { class: "rg-disco disco" }); cv.setAttribute("data-voci", voci.join(",")); cv.setAttribute("data-spicchi", K);
     discoRuota(cv, K, voci, lato, null);
     var luci = ""; for (var q = 0; q < 24; q++) { var an = q * Math.PI * 2 / 24; luci += '<circle cx="' + (50 + 48.3 * Math.sin(an)).toFixed(2) + '" cy="' + (50 - 48.3 * Math.cos(an)).toFixed(2) + '" r="1.35" class="' + (q % 2 ? "rg-l2" : "rg-l1") + '"/>'; }
     var freccia = el("div", { class: "rg-freccia" }), perno = el("div", { class: "rg-gira", text: "?" });
     var tutto = el("div", { class: "rg-tutto tabellone-rg", style: "width:" + (lato + 22) + "px;height:" + (lato + 22) + "px" }, [el("div", { class: "rg-bordo", html: '<svg viewBox="0 0 100 100">' + luci + "</svg>" }), cv, freccia, perno]);
+    // 📱 sul telefono la ruota si fa grande quanto lo spazio libero nella carta, col posto per l'esito e il tasto sotto (niente scorrimento)
+    var adattata = false, fermo = false;
+    function adatta() {
+      if (adattata || !telefono() || grande) return;
+      var corpo = tutto.parentNode && tutto.closest(".tabellone-c-corpo"), wg = tutto.parentNode; if (!corpo || !document.body.contains(corpo)) return;
+      adattata = true;
+      var dopoC = wg.querySelector(".tabellone-dopo-ruota") ? 0 : DOPO_RUOTA;
+      var rc = corpo.getBoundingClientRect(), fondo = wg.getBoundingClientRect().bottom - rc.top + corpo.scrollTop;
+      var troppo = fondo + dopoC - corpo.clientHeight;
+      if (troppo <= 0) return;
+      var nuovo = Math.max(140, Math.floor(lato - troppo)); if (nuovo >= lato) return;
+      lato = nuovo; tutto.style.width = tutto.style.height = (lato + 22) + "px"; discoRuota(cv, K, voci, lato, fermo ? idx : null);
+    }
     function fermata(vivo) {
+      fermo = true; adatta();
       discoRuota(cv, K, voci, lato, idx); tutto.classList.add("vinto"); perno.textContent = voci[idx].length <= 2 ? voci[idx] : "🎯";
       cv.style.transform = "rotate(" + fin.toFixed(2) + "deg)";
       if (vivo) { try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) {} }
-      setTimeout(function () { if (document.body.contains(tutto)) dopo(); }, 0);
+      setTimeout(function () { if (document.body.contains(tutto)) { adatta(); dopo(); } }, 0);
     }
     if (UI.giri[k]) { fermata(false); return tutto; }
     var parte = null, tacca = null;
     function giro(t) {
       if (!document.body.contains(tutto)) { if (parte !== null && t - parte > 200) return; }   // (tolta dallo schermo: si ferma)
-      if (parte === null) parte = t;
+      if (parte === null) { parte = t; adatta(); }
       var x = Math.max(0, Math.min(1, (t - parte) / RUOTA_MS)), e = 1 - Math.pow(1 - x, 3), ang = fin * e;
       cv.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
       var tq = Math.floor(ang / (passoG / PALLINI_SPICCHIO));   // un tic per ogni pallino che passa sotto la lancetta
@@ -1376,7 +1431,7 @@
     var esito = el("div", { class: "tabellone-grande" });
     var box = el("div", { class: "tabellone-velo-box" }, [el("h2", { text: r.tipo === "shot" ? "🥃 La ruota degli shottini" : "🎡 La ruota dei nomi" }),
       ruotaNodo(voci, r.v, "v" + r.k, function () { testo(esito, r.tipo === "shot" ? "🥃 " + (r.v + 1) + (r.v ? " shottini" : " shottino") : "👉 " + voci[r.v]); }, r.piano, true),
-      esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte")])]);
+      esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), chiudiEt(tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte"))])]);
     v.appendChild(box);
   }
 
@@ -1580,6 +1635,16 @@
       "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.tabellone-piena){max-width:none}}",
       ".tabellone-scena{position:relative;height:var(--alt,100dvh);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,420px);gap:clamp(8px,1.2vw,20px);padding:clamp(8px,1.2vw,20px);overflow:hidden;user-select:none;-webkit-user-select:none;font-size:clamp(14px,1.05vw,22px)}",
       "@media (max-aspect-ratio:1/1){.tabellone-scena{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.tabellone-lista{max-height:28vh}}",
+      // le ruote
+      // il velo (ruote dal lato, classifica)
+      ".tabellone-velo{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(5,6,14,.78)}",
+      ".tabellone-velo.su{display:flex}",
+      ".tabellone-velo-box{display:flex;flex-direction:column;align-items:center;gap:16px;padding:clamp(16px,2vw,40px);border-radius:24px;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro);max-height:96%;overflow:auto}",
+      ".tabellone-velo-box h2{margin:0;font-size:clamp(22px,2.2vw,46px);font-weight:900;text-align:center}.tabellone-velo-box.largo{min-width:min(92%,760px)}",
+      ".tabellone-classifica{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}",
+      ".tabellone-classifica li{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;background:var(--o-carta);font-size:1.2em}",
+      ".tabellone-classifica.fitta li{padding:4px 12px;font-size:1em}.tabellone-classifica li.primo{background:var(--o-carta-viva);border:1px solid var(--n-lampone)}",
+      ".tabellone-classifica b{flex:1}.tabellone-med{width:2em;text-align:center;font-weight:900}",
       // il tabellone
       ".tabellone-tav{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}",
       ".tabellone-tavola{position:relative;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,var(--o-carta-2),var(--o-fondo-2));border:1px solid var(--o-filo-oro);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}",
@@ -1632,7 +1697,7 @@
       ".tabellone-tira{margin:0;width:100%;min-height:64px;font-size:1.25em!important}.tabellone-tira.spento{opacity:.35}",
       // il menu di un giocatore
       ".tabellone-menu{position:absolute;z-index:30;display:none;flex-direction:column;gap:4px;padding:10px;min-width:260px;border-radius:16px;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro);box-shadow:0 20px 50px rgba(0,0,0,.6)}",
-      ".tabellone-menu.su{display:flex}.tabellone-menu-tit{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}",
+      ".tabellone-menu.su{display:flex}.tabellone-menu-x~.tabellone-menu-tit,.tabellone-menu-x+.tabellone-menu-tit{padding-right:38px}.tabellone-menu-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-weight:900;cursor:pointer}.tabellone-menu-tit{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}",
       ".tabellone-voce{padding:9px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;text-align:left;cursor:pointer}.tabellone-voce:hover{background:rgba(255,255,255,.14)}",
       // la casella aperta
       ".tabellone-carta{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:10px;padding:clamp(12px,1.6vw,30px);border-radius:20px;background:linear-gradient(180deg,rgba(21,26,46,.97),rgba(10,12,24,.98));border:1px solid var(--o-filo-oro);box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}",
@@ -1655,7 +1720,7 @@
       ".tabellone-tasto.ok{border-color:var(--n-carte)}.tabellone-tasto.ko{border-color:var(--o-ambra)}.tabellone-tasto.num{min-width:3em;font-size:1.4em}.tabellone-tasto.lungo{text-align:left;font-weight:700}",
       ".tabellone-nomi-b,.tabellone-arg{display:flex;flex-wrap:wrap;gap:8px}",
       ".tabellone-nb{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-weight:800;font-size:1.05em;cursor:pointer}",
-      ".tabellone-arg .tabellone-nb{padding:9px 14px}.tabellone-nb.scelto{border-color:var(--n-lampone);background:var(--o-carta-viva)}",
+      ".tabellone-arg .tabellone-nb{padding:9px 14px}.tabellone-nb.scelto{border-color:var(--n-lampone);background:var(--o-carta-viva)}.tabellone-nb-n{font-size:.9em}.tabellone-nb-meno{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-left:2px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid var(--o-filo-oro);font-weight:900}.tabellone-c-nota.piccola{font-size:.85em;font-weight:700;opacity:.65}",
       ".tabellone-nb.usato{opacity:.32;cursor:default;filter:grayscale(1)}.tabellone-opz.tre{grid-template-columns:1fr 1fr 1fr}",
       ".tabellone-opz{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.tabellone-o{padding:10px 14px;border-radius:12px;background:var(--o-carta);border:1px solid var(--o-filo);font-weight:800;font-size:1.1em}.tabellone-o.giusta{border-color:var(--n-carte);color:var(--n-carte)}",
       ".tabellone-carte{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;width:100%}",
@@ -1681,16 +1746,29 @@
       ".tabellone-piede{display:flex;align-items:center;gap:12px}.tabellone-suggerimento{flex:1;opacity:.6;font-size:.9em;text-align:center}",
       ".tabellone-annulla{padding:10px 16px;border-radius:12px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}.tabellone-annulla:disabled{opacity:.35}",
       ".tabellone-avanti{width:auto!important;min-width:220px;margin:0!important;font-size:1.2em!important}",
-      // le ruote
-      // il velo (ruote dal lato, classifica)
-      ".tabellone-velo{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(5,6,14,.78)}",
-      ".tabellone-velo.su{display:flex}",
-      ".tabellone-velo-box{display:flex;flex-direction:column;align-items:center;gap:16px;padding:clamp(16px,2vw,40px);border-radius:24px;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro);max-height:96%;overflow:auto}",
-      ".tabellone-velo-box h2{margin:0;font-size:clamp(22px,2.2vw,46px);font-weight:900;text-align:center}.tabellone-velo-box.largo{min-width:min(92%,760px)}",
-      ".tabellone-classifica{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}",
-      ".tabellone-classifica li{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;background:var(--o-carta);font-size:1.2em}",
-      ".tabellone-classifica.fitta li{padding:4px 12px;font-size:1em}.tabellone-classifica li.primo{background:var(--o-carta-viva);border:1px solid var(--n-lampone)}",
-      ".tabellone-classifica b{flex:1}.tabellone-med{width:2em;text-align:center;font-weight:900}"
+      // 📱 sul telefono (14 dic 2026, il proprietario: «adesso devo scorrere con lo schermo e non si vede per intera»): la casella aperta
+      // prende tutto lo schermo, testata in una riga, la regola in 4 righe (📖 per leggerla tutta), i nomi su 4 colonne; con la ruota
+      // la regola sparisce e la ruota si fa grande quanto lo spazio (ruotaNodo, adatta). Niente scorrimento per giocare. La carta è piena (dietro non si vede la lista).
+      "@media (max-aspect-ratio:1/1){.tabellone-tav{position:static}.tabellone-carta{inset:0;padding:10px;gap:8px;border-radius:16px;font-size:15px;background:linear-gradient(180deg,rgba(21,26,46,.97),rgba(10,12,24,.98)),var(--o-fondo-2)}" +
+      ".tabellone-c-testa{gap:8px}.tabellone-c-num{padding:2px 8px;font-size:.8em}.tabellone-c-foto{height:50px;border-radius:10px}.tabellone-c-ico{font-size:1.6em}" +
+      ".tabellone-c-tit{font-size:20px;flex:1 1 120px;min-width:0}.tabellone-c-chi{font-size:.95em}.tabellone-c-chi .tabellone-disco{display:none}" +
+      ".tabellone-c-corpo{gap:8px}.tabellone-c-testo,.tabellone-c-testo.lungo{font-size:14.5px;line-height:1.3;max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}" +
+      ".tabellone-carta.con-ruota .tabellone-c-testo{display:none}.tabellone-c-corpo .tabellone-regola-b{display:inline-flex}" +
+      ".tabellone-carta.con-ruota .tabellone-preset,.tabellone-carta.con-ruota .tabellone-tessere{display:none}" +
+      ".tabellone-c-widget{gap:8px}.tabellone-c-nota{font-size:.95em}.tabellone-tasto{padding:9px 14px;font-size:1em}.tabellone-nb{padding:5px 10px 5px 5px;font-size:.95em;gap:6px}.tabellone-nomi-b,.tabellone-arg{gap:6px}" +
+      ".tabellone-grande{font-size:1.35em}.tabellone-tempo{font-size:26px}" +
+      ".tabellone-striscia{gap:6px;padding-top:6px}.tabellone-cb{font-size:1em;margin-right:2px}.tabellone-preset{gap:6px}.tabellone-p{padding:6px 11px;font-size:.9em}" +
+      ".tabellone-tessere{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabellone-tes{flex-direction:column;gap:1px;padding:4px 2px 3px;text-align:center;align-items:center;border-radius:10px}" +
+      ".tabellone-tes .tabellone-disco{width:24px;height:24px;display:block}.tabellone-tes .tabellone-disco svg{width:100%;height:100%}.tabellone-tnome{font-size:.8em;max-width:100%}.tabellone-tpiu{font-size:.9em}" +
+      ".tabellone-meno{right:2px;top:2px;transform:none;width:20px;height:20px;font-size:.85em}" +
+      ".tabellone-carta:has(.tabellone-arg) .tabellone-preset,.tabellone-carta:has(.tabellone-arg) .tabellone-tessere{display:none}" +
+      ".tabellone-arg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}.tabellone-arg .tabellone-nb{padding:6px 8px;font-size:.85em;justify-content:center;min-width:0}.tabellone-arg .tabellone-nb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tabellone-arg.corti{grid-template-columns:repeat(3,minmax(0,1fr))}.tabellone-arg.corti .tabellone-nb{padding:6px 4px;font-size:.8em}" +
+      ".tabellone-tel-card{flex-direction:column;width:94%;max-height:96%;overflow:auto;box-sizing:border-box;padding:12px;gap:10px;border-radius:18px}.tabellone-qr{width:min(46vw,27vh)}.tabellone-tel-qrcol{gap:6px}.tabellone-tel-qrcol .tabellone-tel-ind,.tabellone-tel .tabellone-c-nota,.tabellone-tel-dx>.tabellone-c-nota{display:none}" +
+      ".tabellone-tel-qrcol .tabellone-tel-cod b{font-size:26px}.tabellone-tel-dx{gap:8px;width:100%}.tabellone-tel-card h2{font-size:18px}.tabellone-tel-passi{font-size:15px}.tabellone-tel-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tabellone-tel-p{padding:4px 6px;font-size:.85em}" +
+      ".tabellone-menu{min-width:0}" +
+      ".tabellone-piede{gap:8px}.tabellone-suggerimento{display:none}.tabellone-annulla{padding:8px 10px;font-size:.9em}.tabellone-avanti{min-width:0;flex:1;font-size:1.05em!important}}",
+      ".tabellone-regola-b{display:none;align-self:flex-start;padding:4px 12px;border-radius:999px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-size:.85em;font-weight:800;cursor:pointer}" +
+      ".tabellone-regola-v{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:inherit;background:rgba(10,12,24,.98);overflow:auto}.tabellone-regola-v p{margin:0;font-size:16px;line-height:1.4;font-weight:700}"
     ].join("");
     document.head.appendChild(st);
   }

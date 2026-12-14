@@ -784,6 +784,9 @@
       ".pz-tasti.chiuso{opacity:.55}",
       ".pz-k,.pz-ok{height:clamp(40px,calc(var(--alt,640px) * .07),56px);border:0;border-radius:13px;font:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}",
       ".pz-passa .pz-sch{opacity:.12;transition:opacity .25s}",
+      // (14 dic 2026, ripasso giro 2) lo svelamento col contatore: le offerte non ancora raggiunte spente, quella in testa d'oro
+      ".pz-riga.su.attesa{opacity:.42}.pz-riga.testa{background:rgba(255,212,59,.2);box-shadow:0 0 0 2px #ffd43b}.pz-riga.testa .bd{background:#ffd43b;color:#1a1300}",
+      ".pz-corsa{gap:0}.pz-corsa .n{display:inline-block;text-align:right;white-space:nowrap}.pz-corsa .eu{white-space:pre}.pz-corsa.fermo{animation:pzPop .4s both}",
       ".g-prezzo .stp-punti.due .stp-chip{gap:3px;padding:0 4px 0 2px}.g-prezzo .stp-punti.due .stp-chip canvas{width:24px;height:24px}.g-prezzo .stp-punti.due .stp-chip .p{font-size:13px;letter-spacing:-.02em}",   // (14 dic 2026: da 4 giocatori i punteggi su due file: la faccina più piccola, così i punti si leggono interi a 360 px)
       ".pz-sch .pz-scheda.grande.senza-foto{flex:0 1 auto}.pz-scheda.grande.senza-foto .pz-emo{flex:0 0 auto;height:clamp(80px,calc(var(--alt,640px) * .16),150px)}",   // (14 dic 2026: senza foto la scheda grande è alta quanto serve, non un riquadro bianco a tutto schermo)   // (14 dic 2026: sullo stesso telefono, mentre si passa il telefono)
       ".pz-k{font-size:23px;color:#fff;background:linear-gradient(#2f3763,#222849);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}",
