@@ -58,9 +58,10 @@ window.SG_TABELLONE_MAZZI.amici = {
     somma: { titolo: "Somma stonks", icona: "📈", tipo: "muovi", verso: 1,
       testo: "No, la sfida non è fare un intervento da cartellino rosso e portati a casa crociati e caviglie, bensì prendi e tira di nuovo il dado e scopri di quante caselle vai avanti, buona fortuna." },
     // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono; chi si rifiuta beve 3, chi lo fa male ne beve 1)
+    // (14 dic 2026, il Cervello per il proprietario: il tasto «🎤 Apri il gioco delle rime» apre «Rime a ritmo» da qui; senza rete si fa dal telefono)
     rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "rima", male: 1, rifiuta: 3,
-      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Si gioca col gioco delle rime dal telefono: chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
-      nota: "📱 Fate partire il gioco delle rime sul telefono (la base parte dall'app delle rime)." },
+      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Si gioca col gioco delle rime (si apre da qui, o dal telefono): chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
+      nota: "🎤 Il gioco delle rime parte da qui: 8 barre sulla base Trap, le parole le scegliete voi." },
     promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
       testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
     mimmedesimo: { titolo: "Mimmedesimo", icona: "🪞", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,

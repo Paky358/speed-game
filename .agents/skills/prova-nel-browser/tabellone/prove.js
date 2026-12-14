@@ -394,7 +394,7 @@
     if (X.S(P).cas.d.arg === "calcio") no("president: «a caso» ha ripreso Calcio");
     await avanti();
     A.vai(7); await W.dorme(200);
-    if (!/app delle rime/.test((await X.cartaTx(P)))) no("Rima Sosa: manca la riga della base");
+    if (!/parte da qui: 8 barre sulla base Trap/.test((await X.cartaTx(P)))) no("Rima Sosa: manca la riga della base");
     errori();
     return "🦖 +2 e un turno in più · 👻 chi parla beve / torna visibile · catena ferma a 6 · zolla col 6 sulla 68 tranquillo · president facile senza risposte, difficile 4, Calcio spento · rima con la base";
     async function clicA(re) { var b = await W.aspetta(function () { return X.tasto(P, re); }, 4000); if (!b) no("manca " + re); b.click(); await W.dorme(200); }
@@ -718,7 +718,7 @@
     // Rima Sosa
     A.vai(7); await W.dorme(300);
     var tx = await X.cartaTx(P);
-    if (!/dal telefono/.test(tx) || !/rifiuta beve 3/.test(tx) || !/male ne beve 1/.test(tx)) no("Rima Sosa: il testo non dice telefono, 3 e 1 («" + tx.slice(0, 200) + "»)");
+    if (!/dal telefono/.test(tx) || !/si apre da qui/.test(tx) || !/rifiuta beve 3/.test(tx) || !/male ne beve 1/.test(tx)) no("Rima Sosa: il testo non dice telefono, 3 e 1 («" + tx.slice(0, 200) + "»)");
     if (P.document.querySelector(".tabellone-tes, .tabellone-cb")) no("Rima Sosa: c'è ancora «Chi beve?» al posto dei tasti");
     var ini = X.S(P).players.map(function (p) { return p.shot; });
     W.clicca(P, /Fatto male: beve 1/, ".tabellone-carta button"); await W.dorme(200);
@@ -767,5 +767,50 @@
     if (sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome.slice(0, 1) && sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome) no("sulla casella la lancetta non è su chi beve");
     errori();
     return "rime: Giulia +1 (male), Luca +3 (si rifiuta) · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
+  } });
+
+  // tb15 (14 dic 2026): Rima Sosa apre «Rime a ritmo» (il gioco che si scarica al primo tocco): senza rete la casella resta com'era;
+  // poi il gioco arriva, si sceglie la categoria, parte il giro corto (8 barre, base Trap) per chi è sulla casella e alla fine si torna
+  // alla casella coi tasti «Fatto male» / «Si rifiuta»; uscendo prima, idem. Le pedine e gli shottini non cambiano.
+  COPIONE.aggiungi("tb15", { nome: NOME + ": Rima Sosa apre il gioco delle rime", fai: async function () {
+    var P = await X.apri(3), A = P.__tabellone, cu = P.SGCuore, vero = cu.scaricaGioco;
+    function bott(re) { return [].find.call(P.document.querySelectorAll(".tabellone-carta button"), function (x) { return re.test(x.textContent) && x.offsetParent; }); }
+    A.vai(7); await W.dorme(300);
+    var pos = X.S(P).players.map(function (p) { return p.pos + "/" + p.shot; }).join(",");
+    if (P.SGRime) no("il gioco delle rime era già arrivato prima del tocco");
+    var b = bott(/Apri il gioco delle rime/); if (!b) no("nella casella manca «🎤 Apri il gioco delle rime»");
+    // senza rete
+    cu.scaricaGioco = function () { return Promise.reject(new Error("niente rete")); };
+    b.click();
+    if (!await W.aspetta(function () { return /non arriva/.test(X.carta(P).textContent); }, 4000)) no("senza rete non dice che il gioco non arriva");
+    if (!bott(/Fatto male: beve 1/) || !bott(/Si rifiuta: beve 3/)) no("senza rete spariscono i tasti di Rima Sosa");
+    cu.scaricaGioco = vero;
+    // con la rete: arriva, la categoria
+    bott(/Apri il gioco delle rime/).click();
+    var cat = await W.aspetta(function () { return P.SGRime && bott(/Calcio/); }, 15000); if (!cat) no("il gioco non arriva o non chiede la categoria («" + X.carta(P).textContent.slice(0, 160) + "»)");
+    var nCat = P.SGRime.categorie().length; cat.click();
+    var piena = await W.aspetta(function () { return P.document.querySelector(".rime-piena"); }, 5000); if (!piena) no("il giro delle rime non parte");
+    A.fai({ t: "set", set: { x: 1 } }); await W.dorme(300);   // (una mossa arrivata intanto non deve rifare la schermata del Tabellone)
+    if (!P.document.querySelector(".rime-piena")) no("una mossa durante il giro ha chiuso il gioco delle rime");
+    // il Via e fino alla fine
+    var via = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".rime-piena button"), function (x) { return /Via/.test(x.textContent) && x.offsetParent; }); }, 4000);
+    if (!via) no("manca «▶ Via»"); via.click();
+    var R = await W.aspetta(function () { return P.__rime; }, 5000); if (!R || R.barre !== 8 || R.base !== "trap") no("il giro non è di 8 barre sulla Trap (" + (R && R.barre) + ", " + (R && R.base) + ")");
+    if (R.ctx) await P.AudioContext.prototype.resume.call(R.ctx);   // (sul computer di prova l audio è fermo apposta: resume vero, suoni spenti; come rime/prove.js)
+    if (!await W.aspetta(function () { var c = P.document.querySelector(".rime-chi"); return c && /Paky/.test(c.textContent); }, 12000)) no("il giro non è per Paky (chi è sulla casella)");
+    if (!await W.aspetta(function () { return X.carta(P) && /Giro finito/.test(X.carta(P).textContent); }, 70000)) no("finito il giro non si torna alla casella («" + T(P).slice(0, 160) + "»)");
+    if (!bott(/Fatto male: beve 1/) || !bott(/Si rifiuta: beve 3/)) no("dopo il giro mancano i tasti «Fatto male» e «Si rifiuta»");
+    bott(/Fatto male: beve 1/).click(); await W.dorme(200);
+    [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Paky/.test(x.textContent); }).click(); await W.dorme(250);
+    if (X.S(P).players[0].shot !== 1) no("dopo il giro «Fatto male» non segna 1 a Paky");
+    // uscendo prima
+    bott(/Rifai il giro delle rime/).click(); await W.dorme(200); bott(/Calcio/).click();
+    if (!await W.aspetta(function () { return P.document.querySelector(".rime-piena .rime-esci"); }, 5000)) no("il secondo giro non parte");
+    P.document.querySelector(".rime-piena .rime-esci").click();
+    if (!await W.aspetta(function () { return X.carta(P) && /lasciato a metà/.test(X.carta(P).textContent); }, 5000)) no("uscendo prima non si torna alla casella");
+    var pos2 = X.S(P).players.map(function (p, i) { return p.pos + "/" + (p.shot - (i === 0 ? 1 : 0)); }).join(",");
+    if (pos2 !== pos) no("le rime hanno cambiato pedine o shottini (" + pos + " → " + pos2 + ")");
+    if (P.document.querySelectorAll(".tabellone-scena").length !== 1) no("dopo le rime la schermata del Tabellone è doppia o manca");
+    return "senza rete la casella resta com'era · " + nCat + " categorie · giro di 8 barre sulla Trap per Paky · finito e uscito: si torna alla casella coi tasti";
   } });
 })();
