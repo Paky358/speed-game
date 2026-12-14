@@ -285,7 +285,7 @@
       if (!tf.some(function (x) { return /Rivincita/.test(x); }) || !tf.some(function (x) { return /Cambia gioco/.test(x); })) no("tasti di fine dell'host: " + JSON.stringify(tf));
       var cl = vm(C).classifica || []; if (cl.length !== 2) no("classifica: " + JSON.stringify(cl));
       W.clicca(P, /Rivincita/); W.clicca(W.finestra("Luca"), /Ci sto/);
-      if (!await W.aspetta(function () { return vm(C).fase === "apertura"; }, 25000)) no("la Rivincita non riparte (fase " + vm(C).fase + ")");
+      if (!await W.aspetta(function () { return vm(C).fase === "apertura" || W.cominciaRiv(P); }, 25000)) no("la Rivincita non riparte (fase " + vm(C).fase + ")");   // (dal 22 nov 2026, v403: dopo «Rivincita» si torna in saletta e Paky tocca «Comincia ▶»)
       // si chiude la rivincita dal ‹ e si cambia gioco: tutti tornano nella Sala
       await W.dorme(2000);
       var esci = P.document.querySelector(".st-esci, .st-indietro, [aria-label='Esci']");
