@@ -8,7 +8,8 @@
 //          (durata, 8 barre, 4 rime, le parole), «↻ Rifai» e «🏁 Fine».
 // rime-t8  8 barre: a ogni colpo la pallina è sul rettangolo giusto della riga giusta (scarto ≤ 40 ms), i colpi dell'audio
 //          esattamente a T0 + n × colpo.
-// rime-t64 64 barre (~2 min e 40): come t8, e alla fine nessuno sfasamento (le ultime barre come le prime).
+// rime-t64 64 barre con la base vera più veloce (⚡ Sprint, in file, 87 rimbalzi; ~3 min): come t8, e alla fine nessuno sfasamento (le ultime barre come le prime).
+//          t8 e t64 vanno con le basi in FILE: il file deve arrivare, il primo colpo trovato dal segno (0,2 s + il ritardo del decodificatore) e il giro lungo giusto.
 // rime-l   le parole lunghe (13 lettere) a 360x640: «Le vostre parole» con coppie lunghe, nessuna parola tagliata, tutto dentro lo schermo.
 // rime-v   «✍️ Le vostre parole»: si aggiungono, restano dopo aver ricaricato la pagina, si cancellano con ✕; una coppia doppia no.
 // rime-p   pausa e uscita: ⏸ ferma l'orologio e la pallina, ▶ Riprendi riparte; ‹ chiede «Uscire dalla partita?» ed esce, la base tace.
@@ -164,15 +165,22 @@
   async function tempo(barre, base) {
     var P = await X.entra({ base: base, barre: barre, cat: /po' di tutto/ });
     await W.dorme(500);
-    var r = await X.via(P), S = X.sonda(P);
+    var r = await X.via(P), S = X.sonda(P), fi = "";
+    var bb = (P.SGRimeBasi || []).filter(function (x) { return base.test(x.nome); })[0];
+    if (bb && bb.file) {
+      if (!r.M.file) no("la base in file (" + bb.file + ") non è arrivata: suona la riserva");
+      if (Math.abs(r.M.pc - 0.2) > 0.06) no("il primo colpo del file è a " + r.M.pc.toFixed(3) + " s (atteso 0,2 s più il ritardo del decodificatore)");
+      if (Math.abs(r.M.giro - bb.battute * 4 * r.M.spb) > 0.002) no("il giro del file è lungo " + r.M.giro.toFixed(3) + " s invece di " + (bb.battute * 4 * r.M.spb).toFixed(3));
+      fi = " · base in file: primo colpo a " + r.M.pc.toFixed(3) + " s, giro di " + r.M.giro.toFixed(2) + " s che si ripete";
+    }
     await X.aspettaFine(P, ((4 + barre * 4) * r.M.spb + 8) * 1000);
     S.ferma();
     var g = X.giudica(P, S, barre);
     errori();
-    return barre + " barre a " + Math.round(60 / r.M.spb) + " rimbalzi al minuto · " + g.colpi + " colpi · sfasamento massimo " + g.peggio + " ms (il fotogramma dopo il colpo arriva al massimo " + g.ritardo + " ms dopo) · media delle prime barre " + g.inizio + " ms, delle ultime " + g.fine + " ms · colpi non visti " + g.mancano;
+    return barre + " barre a " + Math.round(60 / r.M.spb) + " rimbalzi al minuto · " + g.colpi + " colpi · sfasamento massimo " + g.peggio + " ms (il fotogramma dopo il colpo arriva al massimo " + g.ritardo + " ms dopo) · media delle prime barre " + g.inizio + " ms, delle ultime " + g.fine + " ms · colpi non visti " + g.mancano + fi;
   }
   COPIONE.aggiungi(ID + "-t8", { nome: NOME + ": 8 barre, la pallina a tempo", fai: function () { return tempo(8, /Trap/); } });
-  COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64, /Difficile/); } });
+  COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64, /Sprint/); } });
 
   COPIONE.aggiungi(ID + "-l", { nome: NOME + ": parole lunghe a 360x640", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });

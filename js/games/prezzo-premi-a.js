@@ -93,7 +93,9 @@
   // =====================================================================
   // 🧗 L'ALPINISTA
   // =====================================================================
-  var ALP = { vetta: 25, pct: 4, sec: 45, passoMs: 140, quadro: 2000, riga: 230, tabella: 2300, base: 550, perPasso: 15, min: 100, vettaPiena: 200 };
+  // (14 dic 2026, ripasso giro 2: lo svelamento da ~25 a ~15 s: passi più svelti, pause più corte; le regole e i punti non cambiano)
+  var ALP = { vetta: 25, pct: 4, sec: 45, passoMs: 80, quadro: 1500, riga: 200, tabella: 1600, base: 550, perPasso: 15, min: 100, vettaPiena: 200,
+    inizio: 600, prima: 300, cifra: 160, dopo: 450, caduta: 1100, fine: 350 };
   function passiAlp(v, prezzo, passo) {
     if (v == null || !(v > 0)) return ALP.vetta;
     var d = Math.abs(v - prezzo);
@@ -104,10 +106,10 @@
   // (14 dic 2026, ripasso) chi non ha scritto nessun prezzo non sale e non vola giù dal burrone: resta ai piedi col ⏰ (fa 0 come prima)
   function muto(x) { return !!(x && x.v && x.v.length && x.v.every(function (v) { return v == null; })); }
   function tempiAlp(riv) {
-    var t = 900, pos = {}, giu = {}, prod = riv.prod || [], g = (riv.g || []).filter(function (x) { return !muto(x); });
+    var t = ALP.inizio + 60, pos = {}, giu = {}, prod = riv.prod || [], g = (riv.g || []).filter(function (x) { return !muto(x); });
     g.forEach(function (x) { pos[x.id] = 0; });
     prod.forEach(function (p, i) {
-      t += 500 + (Z().durataConta ? Z().durataConta(p.prezzo, 220) : 1500) + 700;
+      t += ALP.prima + (Z().durataConta ? Z().durataConta(p.prezzo, ALP.cifra) : 1500) + ALP.dopo;
       var mx = 0, cade = false;
       g.forEach(function (x) {
         if (giu[x.id]) return;
@@ -115,7 +117,7 @@
         mx = Math.max(mx, sale); pos[x.id] += sale;
         if (pos[x.id] > ALP.vetta) { giu[x.id] = 1; cade = true; }
       });
-      t += mx * ALP.passoMs + (cade ? 1500 : 0) + 600;
+      t += mx * ALP.passoMs + (cade ? ALP.caduta : 0) + ALP.fine;
     });
     return t + ALP.quadro + g.length * ALP.riga + ALP.tabella;
   }
@@ -316,15 +318,15 @@
       }
       var tutti = g; g = g.filter(function (x) { return !muto(x); });
       tutti.forEach(function (x) { if (muto(x)) { av[x.id].el.style.opacity = ".45"; var o = voci[x.id]; if (o) { o.v.textContent = "⏰"; o.c.className = "pz-och aspetta"; } } });
-      await A.dorme(840); if (!A.vivo()) return;
+      await A.dorme(ALP.inizio); if (!A.vivo()) return;
       for (var i = 0; i < prod.length; i++) {
         testa.dici("L'Alpinista · " + (i + 1) + " di " + prod.length);
         var conta = i ? prodotto(i) : conta0;
         g.forEach(function (x) { var o = voci[x.id]; o.v.textContent = giu[x.id] ? "💥" : "…"; o.ps.textContent = ""; o.c.className = "pz-och aspetta"; });
         banner.textContent = "Quanto costa?";
         A.ST.FX.rullo(1.0);
-        await A.dorme(500); if (!A.vivo()) return;
-        await conta.via(220); if (!A.vivo()) return;
+        await A.dorme(ALP.prima); if (!A.vivo()) return;
+        await conta.via(ALP.cifra); if (!A.vivo()) return;
         // le risposte di tutti, coi passi che valgono
         g.forEach(function (x) {
           var v = x.v[i], ps = x.p[i], o = voci[x.id];
@@ -332,7 +334,7 @@
           o.c.className = "pz-och pza-pop" + (ps === 0 ? " ok" : "");
         });
         banner.textContent = g.some(function (x) { return x.p[i] === 0; }) ? "🎯 Preso preciso: non si muove!" : "Si sale!";
-        await A.dorme(700); if (!A.vivo()) return;
+        await A.dorme(ALP.dopo); if (!A.vivo()) return;
         // si sale tutti insieme, un passo alla volta
         var add = {}, mx = 0, cadeQui = false;
         g.forEach(function (x) { if (giu[x.id]) return; add[x.id] = Math.min(x.p[i] || 0, ALP.vetta + 1 - pos[x.id]); mx = Math.max(mx, add[x.id]); });
@@ -352,9 +354,9 @@
           caduti.forEach(function (x) { detti[x.id] = 1; });
           banner.textContent = caduti.length === 1 ? "💥 " + frase(A, caduti[0].id, "Giù dal burrone!", "vola giù dal burrone!") : "💥 Giù dal burrone: " + caduti.map(function (x) { return A.nome(x.id); }).join(", ") + "!";
           banner.classList.remove("pza-scuoti"); void banner.offsetWidth; banner.classList.add("pza-scuoti");
-          await A.dorme(1500); if (!A.vivo()) return;
+          await A.dorme(ALP.caduta); if (!A.vivo()) return;
         }
-        await A.dorme(600); if (!A.vivo()) return;
+        await A.dorme(ALP.fine); if (!A.vivo()) return;
       }
       // com'è finita: in vetta, ancora su o giù
       g.forEach(function (x) {

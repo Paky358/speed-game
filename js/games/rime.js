@@ -127,7 +127,16 @@
     var ctx = audio(); if (!ctx) return fine(null);
     fetch(b.file).then(function (r) { if (!r.ok) throw new Error("" + r.status); return r.arrayBuffer(); })
       .then(function (ab) { return new Promise(function (ok, no) { ctx.decodeAudioData(ab, ok, no); }); })
-      .then(fine, function () { fine(null); });
+      .then(function (buf) {
+        // il segno: un colpetto in un tratto muto, «segno» secondi prima del primo colpo (mai suonato). Lo si cerca nel file
+        // decodificato, così il primo colpo è giusto con ogni decodificatore (ognuno aggiunge un suo piccolo ritardo all'inizio)
+        if (b.segno && buf) {
+          var d = buf.getChannelData(0), fino = Math.min(d.length, Math.round(buf.sampleRate * (b.segno + 0.06))), im = 0;
+          for (var i = 0; i < fino; i++) if (Math.abs(d[i]) > Math.abs(d[im])) im = i;
+          buf._pc = im / buf.sampleRate + b.segno;
+        }
+        fine(buf);
+      }, function () { fine(null); });
   }
 
   // Il SUONATORE: programma i colpi un poco in anticipo sull'orologio dell'audio (mai «fra N millisecondi»).
@@ -138,13 +147,14 @@
     var out = ctx.createGain(); out.gain.value = opz.piano ? 0.7 : 0.95;
     var comp = ctx.createDynamicsCompressor(); out.connect(comp); comp.connect(ctx.destination);
     var T0 = ctx.currentTime + 0.3, s = 0, chiuso = false, morto = false, sorg = null;
-    var M = { T0: T0, spb: spb, colpi: [], fineT: T0 + finePassi * passo };
+    var M = { T0: T0, spb: spb, colpi: [], fineT: T0 + finePassi * passo, file: !!opz.buf };
     if (opz.buf) {
       sorg = ctx.createBufferSource(); sorg.buffer = opz.buf;
       var g = ctx.createGain(); g.gain.value = 1; sorg.connect(g); g.connect(out);
-      var pc = b.primoColpo || 0;
+      var pc = opz.buf._pc != null ? opz.buf._pc : (b.primoColpo || 0);
       if (b.battute) { sorg.loop = true; sorg.loopStart = pc; sorg.loopEnd = Math.min(opz.buf.duration, pc + b.battute * 4 * spb); }
       sorg.start(T0, pc);   // il primo colpo del file suona proprio a T0
+      M.pc = pc; M.giro = b.battute ? sorg.loopEnd - pc : 0;   // (per le prove)
     }
     function voce(tipo, f, dur, vol, t) {
       var o = ctx.createOscillator(), v = ctx.createGain();
@@ -218,8 +228,7 @@
     zittisci();
     var ctx = audio(), b = baseDa(id); if (!ctx || !b) return;
     caricaFile(b, function (buf) {
-      if (b.file && !buf) return;
-      zittisci();
+      zittisci();   // (se il file non arriva suona la base di riserva fatta dal codice)
       ANTEPRIMA = suonatore(ctx, b, 8, { buf: buf, finale: false, piano: true });
     });
   }
@@ -324,7 +333,7 @@
     var ctx = null, M = null, stato = "pronto", buf = null, t0Vero = 0, pausaDa = 0, inPausa = 0, rimosso = false;
     var oraFine = 0, fatto = false, rigaOra = -1, chiK = "", bannerK = "", contaK = "", acceso = null;
     viaB.disabled = !!b.file;
-    if (b.file) { viaB.textContent = "Carico la base…"; caricaFile(b, function (x) { buf = x; viaB.disabled = false; viaB.textContent = x ? "▶ Via" : "▶ Via (senza base)"; }); }
+    if (b.file) { viaB.textContent = "Carico la base…"; caricaFile(b, function (x) { buf = x; viaB.disabled = false; viaB.textContent = "▶ Via"; /* (se il file non arriva suona la base di riserva fatta dal codice) */ }); }
     function parti() {
       ctx = audio();
       velo.hidden = true;
