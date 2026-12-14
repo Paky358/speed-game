@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 611,
+    data: "14 dicembre 2026",
+    titolo: "🤥 La Balla: chi è la verità? Si scopre alla fine",
+    descrizione: [
+      "🔍 Niente più voti a vista prima: le balle si scoprono una alla volta, con chi ci è cascato e chi l'ha scritta.",
+      "⚔️ Alla fine restano due risposte: una è la verità, l'altra è una balla. I due timbri arrivano insieme… quale sarà?",
+      "🙏 Aiutami a mentire: dal secondo round chi è ultimo in classifica può farsi dare due balle pronte e sceglierne una. Vale come una balla sua, e nessuno lo saprà."
+    ]
+  },
+  {
     v: 610,
     data: "14 dicembre 2026",
     titolo: "🤥 La Balla Colossale più svelta e più chiara",

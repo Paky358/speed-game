@@ -29,5 +29,23 @@ Il ripasso (foto e rapporto in `D:/SG-balla-prove/ripasso/`) ha trovato uno spoi
   - corrette 4 notizie: i vestiti all'asta erano della moglie di Marco Aurelio; gli occhi marroni «più di diecimila anni fa»; il berretto del 1571 «sopra i sette anni»; la signora georgiana «che secondo la polizia scavava in cerca di rame»;
   - nuove balle della redazione dove la verità si riconosceva dalla forma (lunghezza, numeri, stile): 27 notizie.
   - Controllo fatto da 2 aiutanti Sonnet su tutte le 746 notizie, senza web, e prima da 1 aiutante col web su 30 a caso.
-- **NON fatto** (deciso il 1 nov e ribadito il 14 dic): «Aiutami a mentire», la rimonta, la foto della serata da mandare, i punti alla redazione.
-- **In sospeso**: lo svelamento nuovo (niente voti visibili prima, risposte una alla volta, duello finale tra due risposte), da decidere col proprietario.
+- **NON fatto** (deciso il 1 nov e ribadito il 14 dic): la rimonta, la foto della serata da mandare, i punti alla redazione. («Aiutami a mentire» poi deciso SÌ, solo per chi è ultimo: vedi sotto)
+
+## 🔍 Lo svelamento nuovo e «🙏 Aiutami a mentire» (14 dic 2026, notte; novità v611)
+Il proprietario, dal Cervello: «Mi piacciono questi miglioramenti che vuoi apportare, fai lavorare la chat».
+- **Lo svelamento** (`pianoRivela`, `mostraScelta`, `mostraDuello`, `timbra` in balla.js):
+  - niente più tabellone coi voti prima: dopo il voto si va dritti alle risposte;
+  - le balle si scoprono UNA alla volta, in un ordine mescolato da chi tiene la partita. Su ognuna, «Chi l'ha votata?»: i gettoni uno alla volta (0,45 s), poi il timbro «BALLA DI …» (o «della redazione») coi punti. Quelle senza voti passano in circa un secondo, mai in gruppo. Niente «Balla N di M»;
+  - **il finale a due**: alla fine restano la verità e una balla, una sopra l'altra (sul computer una accanto all'altra), in ordine a caso. I gettoni su tutte e due, «🤔 Quale sarà la verità?», poi i due timbri insieme («VERITÀ!» e «BALLA DI …»), con una vibrazione. La balla del finale è di solito la più votata, ma 3 volte su 10 un'altra votata, così la regola non si indovina; se nessuna balla ha voti, una a caso;
+  - fino ai timbri biglietti, scritte e tempi sono identici: il bordo verde della verità e il posto per il 😂 non si vedono prima;
+  - con 2 sole risposte si va dritti al finale a due.
+- **Online**: la foto della rivelazione dice solo quello che si è già scoperto. Mai i voti di tutti né le risposte con «vera» o «autori»; del finale a due, prima dei timbri, solo chi le ha votate (due passi: `passo === nPre` i gettoni, poi i timbri). Chi rientra o arriva tardi riparte dal passo dov'è, senza il seguito. La prova balla2 legge la foto a ogni passo.
+- **Durata**: in una partita in 4 + chi guarda, con «Che balla!», la rivelazione è durata 18-22 s (prima 22-31 s, più 4-6 s di tabellone coi voti).
+- **🙏 «Aiutami a mentire»** (`pianoAiuti`, `casaSenza`; idea del proprietario: «possiamo farlo apparire giusto a uno, tipo all'ultimo»):
+  - il tasto compare nel foglio solo a chi è ultimo in classifica, dal secondo round;
+  - se gli ultimi sono più d'uno, a ognuno balle diverse; se sono tutti pari, a nessuno;
+  - chi lo tocca riceve 2 balle pronte (la scelta finisce nel campo e si può anche cambiare). Vale come una balla sua, a punti pieni, e nessuno lo sa;
+  - le balle sono quelle della redazione per quella notizia: ogni notizia (733), ogni domanda sugli amici (140) e ogni Balla Finale (114) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
+  - le balle date a chi ha toccato il tasto (la scelta e quella scartata) non tornano in tavola come balle della redazione. Se nessuno lo tocca restano alla redazione;
+  - online le balle partono solo quando si tocca il tasto, solo per quel telefono (`aiuto` → messaggio privato). Nella foto c'è solo chi può chiedere l'aiuto (`o.aiuto`).
+- Restano **NO**: la foto della serata da mandare e i punti alla redazione.

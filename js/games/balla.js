@@ -92,6 +92,23 @@
     });
     return mescola(scelte);
   }
+  // 🙏 «Aiutami a mentire» (14 dic 2026, idea del proprietario: «farlo apparire giusto a uno, tipo all'ultimo»): solo a chi è
+  // ultimo in classifica, dal secondo round; se gli ultimi sono più d'uno, a ognuno balle DIVERSE; se sono tutti pari, a
+  // nessuno. Le balle sono quelle della redazione per quella notizia (2 a testa finché bastano, poi 1, poi niente tasto).
+  // punti[i], ammessi[i] = può scrivere una balla (non è il protagonista di «Parliamo di te», non è uscito). → { i: [balle] }
+  function pianoAiuti(punti, ammessi, casa, vera, doppia, giro) {
+    var out = {}; if (!(giro >= 1)) return out;
+    var ch = punti.map(function (_, i) { return i; }).filter(function (i) { return ammessi[i]; });
+    if (ch.length < 2) return out;
+    var min = Math.min.apply(null, ch.map(function (i) { return punti[i] || 0; }));
+    var ult = ch.filter(function (i) { return (punti[i] || 0) === min; });
+    if (ult.length === ch.length) return out;
+    var pool = mescola((casa || []).filter(function (c) { var p = pulisciR(c, doppia); return p && !(vera && eLaVeritaR(p, vera, doppia)); }));
+    mescola(ult).forEach(function (i) { if (pool.length) out[i] = pool.splice(0, Math.min(2, pool.length)); });
+    return out;
+  }
+  // le balle della redazione che restano per la tavola: via quelle date in aiuto (la scelta e quella scartata)
+  function casaSenza(casa, usate) { return (casa || []).filter(function (c) { return (usate || []).indexOf(c) < 0; }); }
   // l'ultimo round vale doppio (la Balla Finale, coi due pezzi mancanti, triplo)
   function moltiplica(giro, giri, doppia) { return giri > 1 && giro + 1 >= giri ? (doppia ? 3 : 2) : 1; }
   // i punti del round: voti[i] = la scelta votata da i. Restituisce, per ogni giocatore, i punti presi con la verità e con le balle
@@ -268,6 +285,8 @@
       "Poi tutte le balle e la risposta vera si mescolano e ognuno <b>vota</b> in segreto quella che crede vera. La propria balla non si può votare.",
       "Quando le risposte sono poche, anche la <b>redazione</b> aggiunge qualche balla sua: occhio a non cascarci!",
       "<b>+200 punti</b> a chi trova la risposta vera. <b>+100</b> a chi ha scritto una balla, per ogni amico che ci è cascato.",
+      "🔍 Poi le balle si scoprono una alla volta, con chi ci è cascato. Alla fine restano <b>due risposte</b>: una è la verità, l'altra una balla. Quale sarà?",
+      "🙏 <b>Aiutami a mentire</b>: dal secondo round, chi è ultimo in classifica può farsi dare due balle pronte e sceglierne una. Vale come una balla sua, e nessuno lo saprà.",
       "👥 <b>Parliamo di te</b>: in certi round la domanda è su uno di voi («Il cibo che Luca non mangerebbe mai è…»). Lui scrive la <b>verità</b>, gli altri le balle. Lui non vota e prende <b>+100</b> per ogni amico che trova la sua verità.",
       "😂 <b>Che balla!</b> Quando le balle si scoprono, toccate 😂 su quelle che vi fanno ridere (non sulla vostra). La balla con più risate del round (almeno 2; in 3 giocatori ne basta 1) è la <b>Balla d'oro</b>: +100 a chi l'ha scritta. A pari risate vince quella che ha ingannato più amici.",
       "🎯 <b>Sceglie chi è ultimo</b>: prima di ogni notizia chi è ultimo in classifica sceglie l'argomento tra tre (🐾 Animali, 🏛️ Storia, 🍝 Italia…).",
@@ -418,12 +437,15 @@
     // «Parliamo di te»: scrive per primo il protagonista (la verità), così le balle uguali alla verità si scoprono subito
     var ordine = st.g.map(function (_, i) { return i; });
     if (st.d.amici) ordine = [st.d.prot].concat(ordine.filter(function (i) { return i !== st.d.prot; }));
+    st.aiuti = pianoAiuti(st.g.map(function (g) { return g.punti; }), st.g.map(function (g, i) { return !g.via && !(st.d.amici && i === st.d.prot); }),
+      st.d.balleCasa, st.d.rispostaVera, st.d.doppia, st.giro);
+    st.aiutiUsati = [];
     for (var q = 0; q < ordine.length; q++) {
       if (!S.vivo()) return;
       await turnoScrittura(st, ordine[q]);
     }
     if (!S.vivo()) return;
-    st.scelte = preparaScelte(st.d.rispostaVera, st.balle, st.d.balleCasa, st.d.doppia);
+    st.scelte = preparaScelte(st.d.rispostaVera, st.balle, casaSenza(st.d.balleCasa, st.aiutiUsati), st.d.doppia);
     st.risate = st.scelte.map(function () { return 0; });
     // sullo stesso telefono i 😂 si contano a tocchi: al massimo uno per ogni amico che non l'ha scritta
     st.rideFn = function (k) { var sc = st.scelte[k]; if ((st.risate[k] || 0) >= st.g.length - (sc.autori || []).length) return false; st.risate[k]++; return true; };
@@ -667,7 +689,7 @@
     await ST.suLeggio(S, i, 400);
     ST.lampo(S);
     if (eProt(st, i)) { st.d.rispostaVera = await apriBiglietto(st, i, { vero: true }); st.balle[i] = ""; }   // la verità, non una balla
-    else st.balle[i] = await apriBiglietto(st, i);
+    else st.balle[i] = await apriBiglietto(st, i, st.aiuti && st.aiuti[i] ? { aiuto: function (dai) { st.aiutiUsati = st.aiutiUsati.concat(st.aiuti[i]); dai(st.aiuti[i]); } } : undefined);
     if (!S.vivo()) return;
     st.fatti[i] = true;
     ST.testoLeggio(S, i, "✅ fatto"); ST.faccia(S, i, "esulta");
@@ -842,7 +864,35 @@
         if (doppia) scrivi.appendChild(el("div", { class: "bc-pezzo" }, [ el("span", { class: "nn", text: String(n + 1) }), el("div", { class: "cc" }, [ c, conte[n] ]) ]));
         else { scrivi.appendChild(c); scrivi.appendChild(conte[n]); }
       });
-      var v0 = apriVelo(S, el, [ testaSegreta(el, g), anteprima, scrivi, avviso, ok ], doppia ? "doppia" : "", o.ms);
+      // 🙏 «Aiutami a mentire»: il tasto, poi le balle pronte; toccandone una si scrive nel campo (si può anche cambiare)
+      var aiutoBox = null;
+      if (o.aiuto && !o.vero) {
+        var bA = el("button", { class: "bc-aiuto", type: "button", text: "🙏 Aiutami a mentire" });
+        aiutoBox = el("div", { class: "bc-aiuto-box" }, [ bA ]);
+        bA.addEventListener("click", function () {
+          if (bA.disabled || chiuso) return;
+          bA.disabled = true; bA.textContent = "🙏 Un attimo…"; vibra(8);
+          o.aiuto(function (balle) {
+            if (chiuso) return;
+            balle = (balle || []).filter(Boolean);
+            if (!balle.length) { aiutoBox.style.display = "none"; return; }
+            while (aiutoBox.firstChild) aiutoBox.removeChild(aiutoBox.firstChild);
+            aiutoBox.appendChild(el("span", { class: "bc-aiuto-et", text: balle.length > 1 ? "🙏 Scegline una (nessuno lo saprà):" : "🙏 Eccone una (nessuno lo saprà):" }));
+            balle.forEach(function (b) {
+              var x = el("button", { class: "bc-aiuto-b", type: "button", text: vis(b) });
+              x.addEventListener("click", function () {
+                if (chiuso) return;
+                var pz = doppia ? dueDi(b) : [b];
+                campi.forEach(function (c, n) { c.value = String(pz[n] || "").trim().slice(0, MAX_BALLA); });
+                [].forEach.call(aiutoBox.querySelectorAll(".bc-aiuto-b"), function (y) { y.classList.toggle("sel", y === x); });
+                aggiorna(); vibra(8);
+              });
+              aiutoBox.appendChild(x);
+            });
+          });
+        });
+      }
+      var v0 = apriVelo(S, el, [ testaSegreta(el, g), anteprima, scrivi, aiutoBox, avviso, ok ].filter(Boolean), doppia ? "doppia" : "", o.ms);
       if (o.avviso) { avviso.textContent = o.avviso; avviso.classList.add("on"); }
       if (vv) vv.addEventListener("resize", tastiera);
       window.addEventListener("sg-tastiera", tastiera); window.addEventListener("resize", tastiera); tastiera();
@@ -908,30 +958,61 @@
   }
 
   // =========================================================
-  //  LA RIVELAZIONE: prima le balle che hanno ingannato qualcuno (dalla meno votata), poi la verità
+  //  LA RIVELAZIONE (14 dic 2026, il proprietario: «Mi piacciono questi miglioramenti che vuoi apportare»): niente voti
+  //  prima; le balle si scoprono UNA alla volta, in un ordine deciso da chi tiene la partita (quelle senza voti passano
+  //  svelte, sempre una alla volta, mai in gruppo); alla fine restano DUE risposte, la verità e una balla, e solo lì si
+  //  scopre quale è vera. Fino ai due timbri scene, tempi e scritte sono uguali in ogni esito
   // =========================================================
+  // il piano: le balle prima del finale (mescolate) e le due del finale a due (in ordine a caso). La balla del finale: di
+  // solito la più votata, a volte un'altra votata (così la regola non si legge); se nessuna è votata, una a caso
+  function pianoRivela(scelte, conta) {
+    var ks = scelte.map(function (_, k) { return k; }), kV = ks.filter(function (k) { return scelte[k].vera; })[0];
+    var balle = ks.filter(function (k) { return k !== kV; });
+    if (kV == null) return { ordine: mescola(balle), duello: [] };
+    if (!balle.length) return { ordine: [], duello: [kV] };
+    var votate = balle.filter(function (k) { return conta[k] > 0; }), kD;
+    if (votate.length) {
+      var max = Math.max.apply(null, votate.map(function (k) { return conta[k]; }));
+      var top = votate.filter(function (k) { return conta[k] === max; }), altre = votate.filter(function (k) { return conta[k] < max; });
+      kD = altre.length && Math.random() < 0.3 ? mescola(altre)[0] : mescola(top)[0];
+    } else kD = mescola(balle)[0];
+    return { ordine: mescola(balle.filter(function (k) { return k !== kD; })), duello: Math.random() < 0.5 ? [kV, kD] : [kD, kV] };
+  }
   async function rivelazione(st) {
-    var S = st.S;
+    var S = st.S, el = st.t.el;
     ST.accendiSolo(S, -1); ST.tutteNormali(S);
     st.conta = st.scelte.map(function () { return 0; });
     st.voti.forEach(function (v) { if (v != null) st.conta[v]++; });
-    var ordine = st.scelte.map(function (_, k) { return k; })
-      .filter(function (k) { return !st.scelte[k].vera && st.conta[k] > 0; })
-      .sort(function (a, b) { return st.conta[a] - st.conta[b]; });
-    var kVera = st.scelte.map(function (sc) { return sc.vera; }).indexOf(true);
-    await mostraVoti(st);
-    if (!S.vivo()) return;
+    var piano = pianoRivela(st.scelte, st.conta);
+    await ST.suSchermo(S, 800);
+    tabellone(st, { sotto: [ el("div", { class: "bc-chi-sch", text: "🗳️ Hanno votato tutti!" }) ] });
     await ST.aspettaTasto(S, "Scopriamo la verità 🔍");
-    // 🎬 (20 nov 2026, il proprietario) prima, in breve, le balle a cui non ha creduto nessuno; poi quelle che hanno ingannato
-    // qualcuno, dalla meno votata alla più votata; la VERITÀ sempre per ultima
-    var ignorate = st.scelte.map(function (_, k) { return k; }).filter(function (k) { return !st.scelte[k].vera && st.conta[k] === 0; });
-    st.g.forEach(function (g, i) { ST.puntiLeggio(S, i, P(g.punti), 0); });
-    if (ignorate.length && S.vivo()) await schermoIgnorate(st, ignorate);
-    st.ordineRiv = ordine;
-    for (var q = 0; q < ordine.length; q++) { if (!S.vivo()) return; await mostraScelta(st, ordine[q]); }
     if (!S.vivo()) return;
-    await mostraScelta(st, kVera);
+    st.g.forEach(function (g, i) { ST.puntiLeggio(S, i, P(g.punti), 0); });
+    for (var q = 0; q < piano.ordine.length; q++) { if (!S.vivo()) return; await mostraScelta(st, piano.ordine[q]); }
+    if (!S.vivo()) return;
+    await mostraDuello(st, piano.duello, "tutto");
   }
+  function vibra(x) { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) {} }
+  // un biglietto della rivelazione: il testo e il timbro ancora nascosto (si scrive solo quando si timbra: prima, verità e
+  // balla sono identiche), sotto le faccine di chi l'ha votata e lo spazio per i punti
+  function pezzoRiv(st, k) {
+    var el = st.t.el, sc = st.scelte[k], lt = vis(sc.testo).length, timbro = el("div", { class: "bc-timbro" });
+    var big = el("div", { class: "bc-big" + (st.ride && st.rideFn ? " con-ride" : "") + (lt > 70 ? " lunghissima" : lt > 34 ? " lunga" : "") }, [ el("span", { class: "tx", text: vis(sc.testo) }), timbro ]);
+    return { k: k, big: big, timbro: timbro, gente: el("div", { class: "bc-gente" }), sotto: el("div", { class: "bc-sotto" }), votanti: chiHaVotato(st, k) };
+  }
+  // i gettoni di chi l'ha votata, uno alla volta (ritmo 0 = tutti subito)
+  async function mettiVotanti(st, p, ritmo) {
+    var el = st.t.el;
+    for (var q = 0; q < p.votanti.length; q++) {
+      if (ritmo) { await ST.dorme(q ? ritmo : 350); if (!st.S.vivo()) return; }
+      var v = p.votanti[q];
+      p.gente.appendChild(el("span", { class: "bc-votante grande" }, [ fac(el, st.g[v]), el("span", { text: st.g[v].nome }) ]));
+      if (ritmo) tic(700 + q * 60);
+    }
+    if (!p.votanti.length) p.gente.appendChild(el("span", { class: "bc-nessuno", text: "Nessuno l'ha votata" }));
+  }
+  function scrittaTimbro(st, sc) { return sc.vera ? "Verità!" : !sc.casa && (sc.autori || []).length ? "Balla di " + nomi(st, sc.autori) : "Balla della redazione"; }
 
   function chiHaVotato(st, k) { var l = []; st.voti.forEach(function (v, i) { if (v === k) l.push(i); }); return l; }
   function quanti(n) { return ["", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"][n] || String(n); }
@@ -953,41 +1034,69 @@
   // al centro il biglietto grande, sotto le faccine di chi ci è cascato (o di chi l'ha trovata), il timbro, chi l'ha scritta
   // coi punti che volano sul suo riquadro. Il palco riempie lo schermo.
   function mostraScelta(st, k, online) {
-    var S = st.S, el = st.t.el, sc = st.scelte[k], votanti = chiHaVotato(st, k);
+    var S = st.S, el = st.t.el;
     return new Promise(async function (fine) {
       ST.fermaTimer(S); ST.vuota(S.sch);
-      var gente = el("div", { class: "bc-gente" });
-      var timbro = el("div", { class: "bc-timbro " + (sc.vera ? "vero" : "balla"), text: sc.vera ? "Vero!" : "Balla!" });
-      // (con «Che balla!» il biglietto tiene un po' di spazio sotto per il tasto 😂: niente salti quando compare)
-      var lt = vis(sc.testo).length;
-      var biglietto = el("div", { class: "bc-big" + (sc.vera ? " vera" : "") + (!sc.vera && st.ride && st.rideFn ? " con-ride" : "") + (lt > 70 ? " lunghissima" : lt > 34 ? " lunga" : "") }, [ el("span", { class: "tx", text: vis(sc.testo) }), timbro ]);
-      var sotto = el("div", { class: "bc-sotto" });
-      var nB = (st.ordineRiv || []).length, iB = (st.ordineRiv || []).indexOf(k);
-      var etichetta = sc.vera ? "…e la risposta vera era" : nB > 1 && iB >= 0 ? "Balla " + (iB + 1) + " di " + nB + (iB === nB - 1 ? " · la più votata" : "") : "La balla";
-      var notizia = ritaglio(el, st, null, false);
-      var titGente = el("div", { class: "bc-giro piccolo", text: votanti.length ? (sc.vera ? (st.d.amici ? "L'hanno capita" : "L'hanno trovata") : (votanti.length === 1 ? "Ci è cascato" : "Ci sono cascati")) : "" });
+      var p = pezzoRiv(st, k), notizia = ritaglio(el, st, null, false);
       var palco = el("div", { class: "bc-sch riv riv2" }, [
         el("div", { class: "bc-riv-testa" }, [ notizia ]),
-        el("div", { class: "bc-giro" }, [ document.createTextNode(etichetta + " "), el("span", { class: "nw", text: "· " + (votanti.length ? (votanti.length === 1 ? "1 voto" : votanti.length + " voti") : "nessun voto") }) ]),
-        el("div", { class: "bc-riv-centro" }, [ biglietto ]),
-        el("div", { class: "bc-riv-gente" }, [ titGente, gente ]), sotto ]);
+        el("div", { class: "bc-giro", text: "Chi l'ha votata?" }),
+        el("div", { class: "bc-riv-centro" }, [ p.big ]),
+        el("div", { class: "bc-riv-gente" }, [ p.gente ]), p.sotto ]);
       S.sch.appendChild(palco); staSopraBarra(S, palco, 1, null, true);
-      // chi l'ha votata, uno alla volta
-      for (var q = 0; q < votanti.length; q++) {
-        await ST.dorme(q ? 380 : 650);
-        var v = votanti[q];
-        gente.appendChild(el("span", { class: "bc-votante grande" }, [ fac(el, st.g[v]), el("span", { text: st.g[v].nome }) ]));
-      }
-      if (!votanti.length) gente.appendChild(el("span", { class: "bc-nessuno", text: "Nessuno l'ha votata…" }));
-      await ST.dorme(700);
-      ST.FX.rullo(1.1);
-      await ST.dorme(1250);
+      await mettiVotanti(st, p, 450);
       if (!S.vivo()) return fine();
-      timbro.classList.add("on");
-      var m = moltiplica(st.giro, st.giri, st.d.doppia);
-      // «😂 Che balla!»: appena il timbro dice «Balla!» si può ridere (non della propria)
-      if (!sc.vera && st.ride && st.rideFn) biglietto.appendChild(bottoneRide(st, k, false));
-      if (sc.vera) {
+      await ST.dorme(p.votanti.length ? 450 : 250);
+      if (!S.vivo()) return fine();
+      timbra(st, p, notizia);
+      if (p.votanti.length) vibra(15);
+      await ST.dorme(p.votanti.length ? 1200 : 700);
+      if (!online && (p.votanti.length || (st.ride && st.rideFn))) await ST.aspettaTasto(S, "Avanti ▶");
+      fine();
+    });
+  }
+  // il finale a due: la verità e una balla, una sopra l'altra (sul computer una accanto all'altra); i gettoni di chi le ha
+  // votate, un attimo di attesa, poi i due timbri insieme. fase: "tutto" (stesso telefono), "attesa" (online: fino
+  // all'attesa) o "timbri" (online: i timbri; chi arriva adesso vede il palco già pronto, senza animazioni)
+  function mostraDuello(st, ks, fase, R) {
+    var S = st.S, el = st.t.el;
+    return new Promise(async function (fine) {
+      var c = R && R.duello;
+      if (!(c && c.kR === st.kR && c.palco && c.palco.isConnected)) {
+        ST.fermaTimer(S); ST.vuota(S.sch);
+        var notizia = ritaglio(el, st, null, false), pz = ks.map(function (k) { return pezzoRiv(st, k); });
+        var tit = el("div", { class: "bc-giro", text: pz.length > 1 ? "🤔 Una è vera, l'altra è una balla" : "…e la risposta vera era" });
+        var palco = el("div", { class: "bc-sch riv riv2 bc-duello" }, [ el("div", { class: "bc-riv-testa" }, [ notizia ]), tit,
+          el("div", { class: "bc-coppia" }, pz.map(function (p) { return el("div", { class: "bc-duo" }, [ p.big, p.gente, p.sotto ]); })) ]);
+        S.sch.appendChild(palco); staSopraBarra(S, palco, 1, null, true);
+        c = { kR: st.kR, palco: palco, notizia: notizia, p: pz, tit: tit };
+        if (R) R.duello = c;
+        for (var n = 0; n < pz.length; n++) { await mettiVotanti(st, pz[n], fase === "timbri" ? 0 : 450); if (!S.vivo()) return fine(); }
+        if (fase !== "timbri") {
+          await ST.dorme(400); if (!S.vivo()) return fine();
+          tit.textContent = "🤔 Quale sarà la verità?"; tit.classList.add("pulsa"); ST.FX.rullo(1.3); ST.pubblico(S, "piano");
+        }
+      }
+      if (fase === "attesa") return fine();
+      if (fase === "tutto") { await ST.dorme(1300); if (!S.vivo()) return fine(); }
+      c.tit.classList.remove("pulsa"); c.tit.textContent = pz && pz.length === 1 || c.p.length === 1 ? "…e la risposta vera era" : "✨ Ecco la verità!";
+      c.p.forEach(function (p) { p.votanti = chiHaVotato(st, p.k); timbra(st, p, c.notizia); });
+      vibra([30, 40, 60]);
+      await ST.dorme(1400);
+      if (fase === "tutto") await ST.aspettaTasto(S, "Avanti ▶");
+      fine();
+    });
+  }
+  // il timbro di una risposta e quello che segue: le faccine, chi l'ha scritta coi punti che volano, la verità stampata nella notizia
+  function timbra(st, p, notizia) {
+    var S = st.S, el = st.t.el, k = p.k, sc = st.scelte[k], votanti = p.votanti, gente = p.gente, sotto = p.sotto, biglietto = p.big, scritta = scrittaTimbro(st, sc);
+    p.timbro.textContent = scritta;
+    p.timbro.className = "bc-timbro " + (sc.vera ? "vero" : "balla") + (scritta.length > 12 ? " lungo" : "") + " on";
+    if (sc.vera) biglietto.classList.add("vera");
+    var m = moltiplica(st.giro, st.giri, st.d.doppia);
+    // «😂 Che balla!»: appena il timbro dice «Balla» si può ridere (non della propria)
+    if (!sc.vera && st.ride && st.rideFn) biglietto.appendChild(bottoneRide(st, k, false));
+    if (sc.vera) {
         var am = st.d.amici;
         // la risposta vera si stampa dentro la notizia, in alto
         mettiNeiBuchi(notizia, sc.testo); notizia.classList.add("stampata");
@@ -1024,10 +1133,6 @@
         }
         ST.pubblico(S, "ohh");
       }
-      await ST.dorme(900);
-      if (!online) await ST.aspettaTasto(S, "Avanti ▶");
-      fine();
-    });
   }
 
   // le balle a cui non ha creduto nessuno (sul maxischermo, tutte insieme)
@@ -1400,7 +1505,11 @@
   function durataNotizia(d, giro, giri) { return 3500 + (d && d.amici ? 2000 : 0) + (moltiplica(giro, giri, d && d.doppia) > 1 ? (d && d.doppia ? 2600 : 2000) : 0); }
   function durataRisposte(n) { return 600 + 300 + (n - 1) * 350 + 300 + 800 + 600; }   // le risposte che compaiono sul tabellone (come presentaRisposte, più un margine)
   function durataVoti(nv) { return nv * 250 + 1200 + 600; }                             // i voti che compaiono sul tabellone (come mostraVoti, più un margine)
-  function durataPasso(nVoti, vera) { return (vera ? 7200 : 5600) + nVoti * 380; }
+  // i passi della rivelazione (14 dic 2026): una balla (con voti: i gettoni, il timbro, i punti; senza: svelta), il finale a
+  // due (i gettoni e l'attesa) e i suoi timbri. Più un margine, perché la foto arriva un po' dopo
+  function durataPassoB(nVoti, ride) { return (nVoti ? 350 + (nVoti - 1) * 450 + 450 + 1200 : 250 + 700) + (ride ? (nVoti ? 1500 : 1200) : 0) + 600; }
+  function durataDuelloA(nVoti) { return 350 + Math.max(0, nVoti - 1) * 450 + 400 + 1300 + 500; }
+  function durataDuelloB(ride) { return 2400 + (ride ? 1500 : 0) + 400; }
   var SEC_CLASSIFICA = 7000;   // la classifica del round (14 dic 2026: da 12 a 7 secondi; «⏩ Avanti» la salta)
   function durataPunti(n, oro) { return 1000 + n * 150 + SEC_CLASSIFICA + (oro ? 2500 : 0); }   // i punti sui riquadri, poi la classifica (con la Balla d'oro dentro)
   var RIDE_IN_PIU = 2500;            // «Che balla!»: un po' più di tempo su ogni balla scoperta, per toccare 😂
@@ -1500,6 +1609,7 @@
         else if (m.t === "cat") sceltaCat(id, m.k);
         else if (m.t === "voto") voto(id, m.k);
         else if (m.t === "ride") ride(id, m.k);
+        else if (m.t === "aiuto") aiuto(id);
         else if (m.t === "avanti") avanti(id);
       },
       // (arriva solo se il primo collegamento non riesce: a partita cominciata la rete si ricollega da sola)
@@ -1518,8 +1628,25 @@
       if (f === "categoria" && H.cat) o.cat = { chi: H.cat.chi, opz: H.cat.opz, k: H.cat.k, perche: H.cat.perche };
       if (f === "notizia" && H.saltato) o.saltato = H.saltato;
       if (f === "scrittura" || f === "voto" || f === "punti" || f === "categoria") o.rimMs = Math.max(0, H.scadenza - Date.now());
+      if (f === "scrittura" && H.aiuti && Object.keys(H.aiuti).length) o.aiuto = Object.keys(H.aiuti);   // (chi può chiedere l'aiuto; le balle no)
       if (f === "risposte" || f === "voto") o.scelte = H.scelte.map(function (sc) { return { testo: sc.testo }; });
-      if ((f === "voti" || f === "rivela" || f === "oro" || f === "punti" || f === "fine") && H.scelte.length) {
+      // 🤫 (14 dic 2026) durante la rivelazione la foto dice solo quello che si è già scoperto: dei biglietti del finale a due
+      // solo i voti, finché non si timbrano. Nessun telefono sa prima degli altri quale è la verità
+      if (f === "rivela" && H.scelte.length) {
+        var nP = H.ordine.length, du = H.duello || [], finito = H.passo > nP;
+        o.scelte = H.scelte.map(function (sc) { return { testo: sc.testo }; });
+        o.passo = H.passo; o.nPre = nP; o.riv = {};
+        if (H.passo < nP) o.k = H.ordine[H.passo]; else o.duello = du.slice();
+        H.ordine.slice(0, Math.min(H.passo + 1, nP)).concat(H.passo >= nP ? du : []).forEach(function (k) {
+          var sc = H.scelte[k], r = { voti: [] };
+          H.players.forEach(function (p, i) { if (H.voti[p.id] === k) r.voti.push(i); });
+          if (du.indexOf(k) < 0 || finito) { r.vera = !!sc.vera; r.autori = sc.autori.slice(); if (sc.casa) r.casa = true; }
+          o.riv[k] = r;
+        });
+        if (finito) o.vera = H.d.rispostaVera;
+        o.risate = H.scelte.map(function (_, k) { return (H.risate[k] || []).slice(); });
+      }
+      if ((f === "voti" || f === "oro" || f === "punti" || f === "fine") && H.scelte.length) {
         o.vera = H.d.rispostaVera; o.scelte = H.scelte; o.ordine = H.ordine; o.ignorate = H.ignorate; o.passo = H.passo;
         o.voti = H.players.map(function (p) { return H.voti[p.id] != null ? H.voti[p.id] : null; });
         o.risate = H.scelte.map(function (_, k) { return (H.risate[k] || []).slice(); });
@@ -1560,7 +1687,7 @@
         H.fase = "risposte"; bd(); return dopo(durataRisposte(H.scelte.length), votazione);
       }
       if (f === "voti") return fineVoto();   // i voti di nuovo sul tabellone, poi la rivelazione
-      if (f === "rivela") { bd(); return dopo(5000, dopoRivela); }   // (la Balla d'oro, se c'è, poi i punti)
+      if (f === "rivela") { bd(); return prossimoPasso(contaVoti(), true); }   // (si riprende dal passo dov'era)
       if (f === "oro") { bd(); return dopo(DURATA_ORO, punti); }
       if (f === "punti") {   // la classifica del round: il tempo che restava (almeno 5 secondi)
         var resta = Math.max(5000, (t.ripresa.ora(H.scadenza) || 0) - Date.now());
@@ -1596,7 +1723,7 @@
       if (H.piano[H.giro] === "f") { var fin = scegliFinale(); if (fin) return fin; }   // 🔥 la Balla Finale
       return H.notizie.shift() || scegliDomande(1)[0];
     }
-    function pulisciRound() { H.balle = {}; H.fatti = {}; H.voti = {}; H.scelte = []; H.ordine = []; H.ignorate = []; H.passo = 0; H.ultimo = {}; H.risate = {}; H.oro = null; H.avanti = []; }
+    function pulisciRound() { H.balle = {}; H.fatti = {}; H.voti = {}; H.scelte = []; H.ordine = []; H.duello = []; H.ignorate = []; H.passo = 0; H.ultimo = {}; H.risate = {}; H.oro = null; H.avanti = []; H.aiuti = {}; }
     function nuovoRound() {
       entrano();   // chi è arrivato durante il round di prima gioca da questo
       if (t.aCheSiamo) t.aCheSiamo("Round " + (H.giro + 1) + " di " + H.giri);   // (nella Sala, per chi è fuori)
@@ -1637,7 +1764,16 @@
     }
     function scrittura() {
       var ms = H.d && H.d.doppia ? TEMPO_SCRIVI_FINALE : TEMPO_SCRIVI;
+      // 🙏 chi può chiedere «Aiutami a mentire» in questo round (le balle gliele mando solo se le chiede)
+      var pa = pianoAiuti(H.players.map(function (p) { return p.punti; }), H.players.map(function (p) { return !p.via && !(H.d.amici && p.id === H.d.prot); }),
+        H.d.balleCasa, H.d.rispostaVera, H.d.doppia, H.giro);
+      H.aiuti = {}; Object.keys(pa).forEach(function (i) { H.aiuti[H.players[i].id] = { balle: pa[i], usato: false }; });
       H.fase = "scrittura"; H.scadenza = Date.now() + ms + ANTICIPO; bd(); dopo(ms + ANTICIPO + GRAZIA, fineScrittura);
+    }
+    function aiuto(id) {
+      var a = H.aiuti && H.aiuti[id]; if (H.fase !== "scrittura" || !a || H.fatti[id]) return;
+      a.usato = true; ricorda();
+      privato(id, { t: "priv", k: "aiuto", balle: a.balle.slice() });
     }
     function balla(id, testo) {
       var p = pById(id); if (H.fase !== "scrittura" || !p || p.via || H.fatti[id]) return;
@@ -1656,7 +1792,8 @@
       ferma();
       if (H.d.amici && !H.d.rispostaVera) return siPassaAUnaNotizia();
       var vera = H.d.rispostaVera;
-      H.scelte = preparaScelte(vera, H.players.map(function (p) { var b = H.balle[p.id] || ""; return b && !eLaVeritaR(b, vera, H.d.doppia) ? b : ""; }), H.d.balleCasa, H.d.doppia);   // gli autori sono i posti dei giocatori
+      var usate = []; Object.keys(H.aiuti || {}).forEach(function (id) { if (H.aiuti[id].usato) usate = usate.concat(H.aiuti[id].balle); });
+      H.scelte = preparaScelte(vera, H.players.map(function (p) { var b = H.balle[p.id] || ""; return b && !eLaVeritaR(b, vera, H.d.doppia) ? b : ""; }), casaSenza(H.d.balleCasa, usate), H.d.doppia);   // gli autori sono i posti dei giocatori
       H.fatti = {}; H.fase = "risposte"; bd();
       dopo(durataRisposte(H.scelte.length), votazione);
     }
@@ -1670,25 +1807,21 @@
     }
     function fineVoto() {
       ferma();
-      var conta = H.scelte.map(function () { return 0; }), nv = 0;
-      H.players.forEach(function (p) { var v = H.voti[p.id]; if (v != null) { conta[v]++; nv++; } });
-      var ks = H.scelte.map(function (_, k) { return k; });
-      H.ordine = ks.filter(function (k) { return !H.scelte[k].vera && conta[k] > 0; }).sort(function (a, b) { return conta[a] - conta[b]; });
-      H.ignorate = ks.filter(function (k) { return !H.scelte[k].vera && conta[k] === 0; });
-      H.fatti = {}; H.fase = "voti"; H.passo = 0; bd();
-      dopo(durataVoti(nv), function () { H.fase = "rivela"; H.passo = 0; bd(); prossimoPasso(conta); });
+      var conta = contaVoti(), piano = pianoRivela(H.scelte, conta);
+      H.ordine = piano.ordine; H.duello = piano.duello; H.ignorate = [];
+      H.fatti = {}; H.fase = "rivela"; H.passo = 0; bd();
+      prossimoPasso(conta, true);
     }
-    // la rivelazione: un passo alla volta (prima le balle votate, poi la verità, poi quelle che non ha votato nessuno)
-    // con «Che balla!» accesa i passi delle balle durano un po' di più: c'è il tempo di toccare 😂
-    function prossimoPasso(conta) {
-      // 🎬 (20 nov 2026) i passi: prima (se ci sono) le balle senza voti, in breve; poi le balle votate; per ultima la verità
-      var nI = H.ignorate.length ? 1 : 0, nL = H.ordine.length, kVera = H.scelte.map(function (sc) { return sc.vera; }).indexOf(true);
-      var dur = H.passo < nI ? (H.ride ? DURATA_IGNORATE_RIDE : 3600)
-        : H.passo < nI + nL ? durataPasso(conta[H.ordine[H.passo - nI]], false) + (H.ride ? RIDE_IN_PIU : 0)
-        : durataPasso(conta[kVera], true);
-      dopo(dur, function () {
+    // la rivelazione: un passo alla volta. Prima le balle, una per passo (H.ordine); poi il finale a due in due passi:
+    // i gettoni e l'attesa, poi i timbri. Con «Che balla!» accesa i passi durano un po' di più: c'è il tempo di toccare 😂
+    function prossimoPasso(conta, primo) {
+      var n = H.ordine.length, du = H.duello || [];
+      var dur = H.passo < n ? durataPassoB(conta[H.ordine[H.passo]], H.ride)
+        : H.passo === n ? durataDuelloA(du.reduce(function (a, k) { return a + (conta[k] || 0); }, 0))
+        : durataDuelloB(H.ride);
+      dopo(dur + (primo ? 900 : 0), function () {
         H.passo++;
-        if (H.passo > nI + nL) return dopoRivela();
+        if (H.passo > n + 1) return dopoRivela();
         bd(); prossimoPasso(conta);
       });
     }
@@ -1764,7 +1897,7 @@
 
     var cbHost = { sonoHost: true, myId: IO, onComincia: comincia, onNuova: nuova, onProssimo: prossimo,
       onBalla: function (testo) { balla(IO, testo); }, onVoto: function (k) { voto(IO, k); }, onCat: function (k) { sceltaCat(IO, k); },
-      onRide: function (k) { ride(IO, k); }, onAvanti: function () { avanti(IO); },
+      onRide: function (k) { ride(IO, k); }, onAvanti: function () { avanti(IO); }, onAiuto: function () { aiuto(IO); },
       onEsci: function (giaChiesto) {   // (dallo studio la domanda "Uscire dalla partita?" l'ha già fatta lui)
         if (giaChiesto !== true && H.fase !== "lobby" && H.fase !== "fine") return t.conferma("Chiudere la partita per tutti?", null, "Esci", function () { cbHost.onEsci(true); });   // un tocco sbagliato non chiude il gioco a tutti
         ferma(); clearTimeout(tAttesi); t.ricorda(null); rete.chiudi(); t.esci();
@@ -1783,6 +1916,7 @@
       onVoto: function (k) { if (G.rete) G.rete.invia({ t: "voto", k: k }); },
       onCat: function (k) { if (G.rete) G.rete.invia({ t: "cat", k: k }); },
       onRide: function (k) { if (G.rete) G.rete.invia({ t: "ride", k: k }); },
+      onAiuto: function () { if (G.rete) G.rete.invia({ t: "aiuto" }); },
       onAvanti: function () { if (G.rete) G.rete.invia({ t: "avanti" }); },
       onEsci: function (giaChiesto) {
         if (giaChiesto !== true && G.vm && G.vm.fase !== "lobby" && G.vm.fase !== "fine") return t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(true); });
@@ -1833,6 +1967,7 @@
   function salvaMia() { try { sessionStorage.setItem("sg-balla-mia", JSON.stringify(MIA)); } catch (e) {} }
   // i messaggi solo per me: ho scritto la verità, ho votato la mia balla, o l'host mi dice qual è la mia balla
   function privatoB(m) {
+    if (m.k === "aiuto") { if (RB && RB.aiutoCb) { var dai = RB.aiutoCb; RB.aiutoCb = null; dai(m.balle || []); } return; }
     if (m.k === "mia") { MIA = { dom: m.dom, testo: String(m.testo || "") }; if (RB && RB.S._segnaMia) RB.S._segnaMia(); return; }
     if (m.k === "vera") MIA = null;   // la verità non era una balla buona: non è "la mia"
     if (!RB) return;
@@ -1901,9 +2036,10 @@
   // lo stato del round come lo usano le schermate (uguali a quelle del telefono che passa)
   function statoDa(R, vm) {
     var ip = vm.amici ? idxDi(vm, vm.prot) : -1, io = idxDi(vm, R.cb.myId), kR = vm.giro + "." + (vm.rif || 0);
+    var rv = vm.fase === "rivela" ? rivDa(vm) : null;
     var st = { S: R.S, t: R.t, g: vm.players, giro: vm.giro, giri: vm.giri,
       d: { domanda: vm.domanda || "", rispostaVera: vm.vera || "", amici: !!vm.amici, prot: ip, protNome: ip >= 0 ? vm.players[ip].nome : "", doppia: !!vm.doppia, cat: vm.catN || null },
-      scelte: vm.scelte || [], voti: vm.voti || vm.players.map(function () { return null; }),
+      scelte: rv ? rv.scelte : vm.scelte || [], voti: rv ? rv.voti : vm.voti || vm.players.map(function () { return null; }),
       fatti: vm.players.map(function (p) { return (vm.fatti || []).indexOf(p.id) >= 0; }),
       ride: vm.ride !== false, rideBtn: {}, kR: kR };
     // «😂 Che balla!» online: un 😂 a testa per balla (lo conta l'host), mai sulla propria
@@ -1917,6 +2053,16 @@
       R.mie[kR + "|" + k] = 1; st.risate[k]++; R.cb.onRide(k); return true;
     };
     return st;
+  }
+  // la rivelazione online: di ogni risposta il testo e, di quelle già scoperte, voti, autori e verità (il resto non arriva)
+  function rivDa(vm) {
+    var riv = vm.riv || {}, voti = vm.players.map(function () { return null; });
+    var scelte = (vm.scelte || []).map(function (s, k) {
+      var r = riv[k];
+      if (r) (r.voti || []).forEach(function (i) { if (i >= 0 && i < voti.length) voti[i] = k; });
+      return { testo: s.testo, vera: !!(r && r.vera), autori: (r && r.autori) || [], casa: !!(r && r.casa) };
+    });
+    return { scelte: scelte, voti: voti };
   }
   // un passo della regia: true se ha fatto un momento dello spettacolo (poi si guarda lo stato più recente)
   async function regiaPasso(R) {
@@ -1978,12 +2124,14 @@
       if (R.kP === kP) return false;
       R.kP = kP; R.kVo = kG; ST.viaBarra(S);
       R.rideBtn = st.rideBtn; R.kRide = kG;   // (i 😂 degli altri arrivano su questi tasti)
-      var nI = (vm.ignorate || []).length ? 1 : 0, nL = (vm.ordine || []).length;
-      st.ordineRiv = vm.ordine || [];
-      if (R.kRivP !== kG) { R.kRivP = kG; vm.players.forEach(function (p, i) { if (!p.via) ST.puntiLeggio(S, i, P(p.punti), 0); }); }   // (i riquadri mostrano i punti; poi crescono coi punti che volano)
-      if (vm.passo < nI) await schermoIgnorate(st, vm.ignorate || [], true);
-      else if (vm.passo < nI + nL) await mostraScelta(st, vm.ordine[vm.passo - nI], true);
-      else await mostraScelta(st, st.scelte.map(function (sc) { return sc.vera; }).indexOf(true), true);
+      if (R.kRivP !== kG) {   // (i riquadri mostrano i punti; poi crescono coi punti che volano)
+        R.kRivP = kG; R.duello = null; ST.accendiSolo(S, -1); ST.tutteNormali(S);
+        vm.players.forEach(function (p, i) { if (!p.via) ST.puntiLeggio(S, i, P(p.punti), 0); });
+        await ST.suSchermo(S, 600);
+      }
+      var nPre = vm.nPre || 0;
+      if (vm.passo < nPre) await mostraScelta(st, vm.k, true);
+      else await mostraDuello(st, vm.duello || [], vm.passo === nPre ? "attesa" : "timbri", R);
       return true;
     }
     if (vm.fase === "oro") {
@@ -2042,7 +2190,9 @@
       await ST.suLeggio(S, io, 700); ST.viaTerzo(S); ST.lampo(S);
     }
     if (riprova && ST.viaBarra) ST.viaBarra(S);
-    var testo = await apriBiglietto(st, io, { ms: tempoRimasto(R), verita: false, vero: vero, avviso: riprova ? avvisoVera(st) : null });
+    var puoAiuto = !vero && (vm.aiuto || []).indexOf(cb.myId) >= 0;
+    var testo = await apriBiglietto(st, io, { ms: tempoRimasto(R), verita: false, vero: vero, avviso: riprova ? avvisoVera(st) : null,
+      aiuto: puoAiuto ? function (dai) { R.aiutoCb = dai; cb.onAiuto(); } : null });
     if (!S.vivo()) return;
     if (testo && R.vm.fase === "scrittura") { if (!vero) { MIA = { dom: vm.domanda, testo: testo }; salvaMia(); } cb.onBalla(testo); }   // (l'host poi conferma, o dice "è la verità")
     ST.testoLeggio(S, io, testo ? "✅ fatto" : "😶 niente"); ST.faccia(S, io, testo ? "esulta" : "triste");
@@ -2210,6 +2360,7 @@
   var CSS_PC = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" + [
     "#app:has(> .schermata.g-balla .st-vista){max-width:min(var(--col-largo),1180px)} .g-balla .st-barra{padding-left:max(14px,calc(50% - 410px));padding-right:max(14px,calc(50% - 410px))}",
     ".g-balla .st-vista{max-width:none}",
+    ".g-balla .bc-coppia{flex-direction:row;align-items:flex-start;justify-content:center;gap:28px;max-width:1040px}.g-balla .bc-duo{flex:1 1 0;max-width:500px}",
     ".g-balla :is(.bc-ritaglio,.bc-tab,.bc-big,.bc-riv-testa,.bc-ignorate,.bc-clas2,.bc-podio,.bc-premi-lista,.bc-premio-riga,.bc-cats,.bc-fatti){max-width:820px}",
     ".g-balla .bc-sch.riv2 .bc-big{max-width:820px}.g-balla .bc-riv-testa .bc-notizia{font-size:24px}",
     ".g-balla .bc-carta{max-width:820px}",
@@ -2251,7 +2402,24 @@
       ".bc-riga .tx{flex:1;min-width:0;font-family:" + TESTO + ";font-size:var(--fs,18px);font-weight:800;line-height:1.2;overflow-wrap:anywhere}",
       ".bc-riga .vv{flex:0 0 auto;display:flex;max-width:45%;flex-wrap:wrap;justify-content:flex-end}",
       ".bc-riga .vv .fac{width:26px;height:26px;margin-left:-6px;border:2px solid #fffdf4;background:#e9e3d2;animation:bcPop .35s cubic-bezier(.3,1.6,.5,1) both}",
-      ".bc-chi-sch.pulsa{animation:bcPulsa 1.1s ease-in-out infinite}",
+      ".bc-chi-sch.pulsa,.bc-giro.pulsa{animation:bcPulsa 1.1s ease-in-out infinite}",
+      ".bc-aiuto-box{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;flex:0 0 auto}",
+      ".bc-aiuto{border:0;border-radius:99px;padding:7px 16px;font:inherit;font-size:14px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);cursor:pointer}",
+      ".bc-aiuto-et{width:100%;text-align:center;font-size:13px;font-weight:800;color:var(--o-tenue)}",
+      ".bc-aiuto-b{border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:15px;font-weight:800;background:#f5efe0;color:#1b1610;max-width:100%;cursor:pointer}.bc-aiuto-b.sel{box-shadow:0 0 0 3px #e0225a}",
+      ".bc-carta.tastiera .bc-aiuto{padding:4px 12px;font-size:12px}.bc-carta.tastiera .bc-aiuto-et{display:none}.bc-carta.tastiera .bc-aiuto-b{font-size:13px;padding:4px 10px}",
+      ".bc-sch.riv2 .bc-big .bc-timbro.lungo,.bc-timbro.lungo{font-size:clamp(15px,calc(var(--alt,640px) * .026),21px);max-width:82%;text-align:center;line-height:1.05;padding:3px 10px}",
+      ".bc-duello{gap:8px}.bc-sch.riv2.bc-duello>.bc-giro{margin:2px 0 16px}",
+      ".bc-coppia{display:flex;flex-direction:column;gap:clamp(26px,calc(var(--alt,640px) * .05),44px);width:100%;align-items:center}",
+      ".bc-duo{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:460px;padding-top:20px}",
+      ".bc-sch.riv2.bc-duello .bc-big .bc-timbro,.bc-sch.riv2.bc-duello .bc-big .bc-timbro.lungo{font-size:clamp(13px,calc(var(--alt,640px) * .022),19px);top:-30px;right:4px;border-width:3px;padding:2px 8px}",
+      ".bc-sch.riv2.bc-duello .bc-big{padding-top:clamp(20px,calc(var(--alt,640px) * .034),32px)}",
+      ".bc-sch.riv2.bc-duello .bc-big.con-ride{margin-bottom:24px}",
+      ".bc-sch.riv2.bc-duello .bc-big{padding:clamp(20px,calc(var(--alt,640px) * .034),32px) 16px clamp(14px,calc(var(--alt,640px) * .026),28px)}",
+      ".bc-sch.riv2.bc-duello .bc-big .tx,.bc-sch.riv2.bc-duello .bc-big.lunga .tx{font-size:clamp(19px,calc(var(--alt,640px) * .032),30px)}.bc-sch.riv2.bc-duello .bc-big.lunghissima .tx{font-size:clamp(16px,calc(var(--alt,640px) * .026),24px)}",
+      ".bc-duello .bc-votante.grande{font-size:15px;padding:2px 10px 2px 2px}.bc-duello .bc-votante.grande .fac{width:30px;height:30px}",
+      ".bc-duello .bc-autore-sch{padding:6px 12px 6px 6px}.bc-duello .bc-autore-sch .fac{width:38px;height:38px}.bc-duello .bc-autore-sch .pp{font-size:20px}.bc-duello .bc-autore-sch b{font-size:17px}",
+      ".bc-duello .bc-stessa{font-size:14px}.bc-duello .bc-premio{font-size:15px;padding:4px 12px}",
       "@keyframes bcPulsa{50%{transform:scale(1.07)}}",
       // il ritaglio di giornale
       ".bc-ritaglio{position:relative;width:100%;max-width:440px;margin:0 auto;padding:9px 12px 11px;box-sizing:border-box;text-align:left;color:#1b1610;",
@@ -2490,5 +2658,5 @@
   // per le prove (e per l'online, più avanti): le regole senza grafica
   window.__balla = { pulisciR: pulisciR, eLaVeritaR: eLaVeritaR, vis: vis, pezziN: pezziN, moltiplica: moltiplica, chiSceglie: chiSceglie, treCategorie: treCategorie,
     CATEGORIE: CATEGORIE, finali: finali, scegliFinale: scegliFinale, notizieDi: notizieDi,
-    norm: norm, eLaVerita: eLaVerita, preparaScelte: preparaScelte, calcola: calcola, calcolaOro: calcolaOro, pianoRound: pianoRound, riempi: riempi, pezzi: pezzi, pulisci: pulisci };
+    norm: norm, eLaVerita: eLaVerita, preparaScelte: preparaScelte, calcola: calcola, calcolaOro: calcolaOro, pianoRivela: pianoRivela, pianoAiuti: pianoAiuti, casaSenza: casaSenza, pianoRound: pianoRound, riempi: riempi, pezzi: pezzi, pulisci: pulisci };
 })();
