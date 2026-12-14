@@ -507,6 +507,10 @@
   function tutteAuto() { var a = leggiL(K_AUTO, null); return a && typeof a === "object" && !Array.isArray(a) ? a : {}; }
   function pwAuto(nome) { var a = tutteAuto(), k = chiaveN(nome); return nome && typeof a[k] === "string" && a[k] ? a[k] : null; }
   function mettiPwAuto(nome, pw) { var a = tutteAuto(), k = chiaveN(nome); if (pw) a[k] = pw; else delete a[k]; scriviL(K_AUTO, a); }
+  // 🔑 (13 dic 2026) entrato scrivendo a mano una password DIVERSA da quella dell app (cambiata da un altro telefono o da Firebase):
+  // quella dell app non vale più e si scorda. Se no il Profilo mostrava «Metti una password» e la usava, «Cancella il profilo»
+  // non andava e a ogni sessione persa l app riprovava quella vecchia prima di chiedere la vera
+  function scordaPwAuto(nome, pw) { try { var v = pwAuto(nome); if (v && v !== pw) mettiPwAuto(nome, null); } catch (e) {} }
   function pwCasuale() {
     var A = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "", r = [];
     try { var u = new Uint32Array(28); crypto.getRandomValues(u); r = [].slice.call(u); } catch (e) { for (var j = 0; j < 28; j++) r.push(Math.floor(Math.random() * 1e9)); }
@@ -779,7 +783,7 @@
       if (n.length < 2 || !pw) { avviso.textContent = "Scrivi nome e password."; (n.length < 2 ? nome : pwd).focus(); return; }
       bEntra.disabled = true; avviso.textContent = "Un attimo…";
       audioCtx();
-      SGNube.accedi(n, pw).then(function () { attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
+      SGNube.accedi(n, pw).then(function () { scordaPwAuto(n, pw); attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
         .catch(function (e) { bEntra.disabled = false; avviso.textContent = erroreProfilo(e, n); });
     }
     invioCampi(nome, pwd, function () { invia(); });
@@ -810,7 +814,7 @@
       if (!pw) { avviso.textContent = "Scrivi la tua password."; pwd.focus(); return; }
       bEntra.disabled = true; avviso.textContent = "Un attimo…";
       audioCtx();
-      SGNube.accedi(ric.nome, pw).then(function () { attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
+      SGNube.accedi(ric.nome, pw).then(function () { scordaPwAuto(ric.nome, pw); attendiProfilo(function () { ricordaProfilo(); dopo(); }); })
         .catch(function (e) {
           bEntra.disabled = false; avviso.textContent = erroreProfilo(e, ric.nome);
           if (e && e.code === "auth/network-request-failed") bLoStesso.hidden = false;   // senza rete si gioca lo stesso

@@ -25,48 +25,48 @@
     "gatto/gattino|cane/cagnolino|cavallo|mucca/vacca|maiale/maialino|pecora|gallina|gallo|pulcino|papera/anatra/paperella|oca|coniglio/coniglietto|topo/topolino|" +
     "rana|pesce|pesce rosso|pesce palla|uccellino/uccello/passerotto|farfalla|ape|formica|ragno|lumaca/chiocciola|serpente/serpe|tartaruga|elefante|giraffa|leone|" +
     "tigre|zebra|scimmia|gorilla|orso/orsetto|orso polare|panda|pinguino|balena|delfino|squalo|polpo/polipo|granchio|aragosta|gambero|coccodrillo|" +
-    "dinosauro/tirannosauro/t rex|gufo/civetta|volpe|lupo|cammello|canguro|koala|pappagallo|cigno|lucertola|riccio|pipistrello|medusa|stella marina|coccinella|" +
+    "dinosauro/tirannosauro/T rex|gufo/civetta|volpe|lupo|cammello|canguro|koala|pappagallo|cigno|lucertola|riccio|pipistrello|medusa|stella marina|coccinella|" +
     "zanzara|mosca|bruco|lombrico/verme|capra|asino|toro|cervo|renna|alce|cinghiale|ippopotamo|rinoceronte|leopardo|aquila|corvo|piccione|gabbiano|cicogna|" +
     "libellula|grillo|scorpione|foca|tricheco|orca|criceto|talpa|ostrica|cozza",
     // personaggi e mestieri
-    "drago/dragone|fantasma/spettro|robot|alieno/extraterrestre/marziano|sirena|unicorno|fata|elfo|gnomo|orco|gigante|zombie/zombi|angelo|diavolo/diavoletto|" +
-    "mago/stregone|strega|befana|pirata|re|regina|principe|principessa|cavaliere|pagliaccio/clown|supereroe|astronauta|cuoco/chef|pompiere/vigile del fuoco|" +
+    "drago/dragone|fantasma/spettro|robot|alieno/extraterrestre/marziano|sirena|unicorno|fata|elfo|gnomo|orco|zombie/zombi|angelo|diavolo/diavoletto|" +
+    "mago/stregone|strega|Befana|pirata|re|regina|principe|principessa|cavaliere|pagliaccio/clown|supereroe|astronauta|cuoco/chef|pompiere/vigile del fuoco|" +
     "poliziotto|dottore/medico|infermiera/infermiere|maestra/maestro|postino|cameriere|contadino|pescatore|marinaio|muratore|soldato|calciatore|ballerina|cantante|" +
-    "arbitro|subacqueo/sub|vampiro/dracula|mummia|ninja|cowboy|neonato/bebè|nonno|nonna|sposa|pinocchio|cappuccetto rosso|biancaneve|cenerentola",
+    "arbitro|subacqueo/sub|vampiro/Dracula|mummia|ninja|cowboy|neonato/bebè|nonno|nonna|sposa|Pinocchio",
     // vestiti e accessori
     "ombrello|occhiali/occhiali da sole|cappello/cappellino/berretto|scarpa|stivale|ciabatta/pantofola|calzino/calza|maglietta/t shirt|maglione|pantaloni|gonna|" +
-    "vestito|giacca|pigiama|mutande|costume da bagno/costume|cintura|guanto|sciarpa|cravatta|papillon|mantello|tutù|grembiule|casco|elmo|corona|anello|collana|" +
+    "vestito|giacca|pigiama|mutande|costume/costume da bagno|cintura|guanto|sciarpa|cravatta|papillon|mantello|tutù|grembiule|casco|elmo|corona|anello|collana|" +
     "braccialetto|orecchini|borsa|zaino/zainetto|valigia|portafoglio|orologio",
     // in casa
     "sedia|tavolo|letto|divano|poltrona|armadio|scrivania|lampada|candela|chiave|porta|finestra|scala|specchio|quadro|vaso|tappeto|cuscino|coperta|culla|amaca|" +
     "camino/caminetto|sveglia|campanello|cassaforte|spazzolino/spazzolino da denti|dentifricio|pettine|spazzola|sapone/saponetta|asciugamano|" +
-    "asciugacapelli/phon/fon|doccia|vasca da bagno/vasca|lavandino|rubinetto|water/gabinetto/wc|carta igienica|ferro da stiro|scopa|secchio|" +
-    "bidone della spazzatura/pattumiera/spazzatura|cestino|frigorifero/frigo|forno|pentola|padella|teiera|mestolo|imbuto|barattolo|tazza|bicchiere|bottiglia|" +
+    "asciugacapelli/phon/fon|doccia|vasca/vasca da bagno|lavandino|rubinetto|water/gabinetto/wc|carta igienica|ferro da stiro|scopa|secchio|" +
+    "pattumiera/bidone della spazzatura/spazzatura|cestino|frigorifero/frigo|forno|pentola|padella|teiera|mestolo|imbuto|barattolo|tazza|bicchiere|bottiglia|" +
     "forchetta|coltello|cucchiaio|piatto|scatola|lampadina",
     // oggetti, giochi e strumenti
-    "telefono/cellulare/smartphone/telefonino|computer/pc/portatile|televisione/tv/televisore|tablet|radio|macchina fotografica/fotocamera|stampante|drone|antenna|" +
+    "telefono/cellulare/smartphone/telefonino|computer/pc/portatile|televisione/tv/televisore|tablet|radio|fotocamera/macchina fotografica|stampante|drone|antenna|" +
     "satellite|chitarra|pianoforte|tamburo|tromba|violino|flauto|arpa|sassofono/sax|fisarmonica|xilofono|maracas|nota musicale|microfono|cuffie/auricolari|" +
     "pallone/palla|racchetta|libro|quaderno|matita|pastello|penna|gomma|temperino|astuccio|righello|forbici|colla|pennello|tavolozza|lavagna|gessetto|banco|" +
     "mappamondo|martello|chiodo|vite|cacciavite|sega|trapano|pinza|chiave inglese|ascia|pala|rastrello|carriola|annaffiatoio|regalo/pacco regalo|palloncino|" +
-    "aquilone|bambola|orsacchiotto/peluche|trottola|yo yo|girandola|fionda|pistola ad acqua|bolle di sapone|carte da gioco/carte|dado|birilli|frisbee|maschera|" +
+    "aquilone|bambola|orsacchiotto/peluche|trottola|yo yo|girandola|fionda|pistola ad acqua|bolle di sapone|carte/carte da gioco|dado|birilli|frisbee|maschera|" +
     "parrucca|spada|scudo|arco|freccia|bandiera|mappa|tesoro|bussola|ancora|bomba|lucchetto|campana|fischietto|calamita/magnete|batteria/pila|binocolo|" +
-    "lente d'ingrandimento/lente|cannocchiale|torcia|fiammifero|lanterna|catena|corda|ruota|siringa|pillola|cerotto|stampella|ciuccio|biberon|passeggino|" +
+    "lente/lente d'ingrandimento|cannocchiale|torcia|fiammifero|lanterna|catena|corda|ruota|siringa|pillola|cerotto|stampella|ciuccio|biberon|passeggino|" +
     "busta/lettera|francobollo|giornale|salvagente|pinne|ombrellone|sdraio|castello di sabbia|canna da pesca|amo|rete|gabbia|cuccia|osso|ciotola|guinzaglio|" +
-    "ferro di cavallo|sella|trappola per topi|sacco a pelo|trofeo/coppa|medaglia",
+    "ferro di cavallo|sella|trappola/trappola per topi|sacco a pelo|trofeo/coppa|medaglia",
     // natura e cielo
     "sole|luna|stella|stella cadente|nuvola|pioggia|neve|fiocco di neve|fulmine|arcobaleno|montagna|collina|vulcano|isola|spiaggia|mare|onda|fiume|lago|cascata|" +
     "grotta|scoglio|sasso/pietra|conchiglia|deserto|bosco/foresta|albero|tronco|fiore|tulipano|margherita|rosa|girasole|quadrifoglio|foglia|erba|fungo|cactus|" +
-    "palma|pigna|ghianda|goccia|pozzanghera|pianeta|saturno|pupazzo di neve/pupazzo",
+    "palma|pigna|ghianda|goccia|pozzanghera|pianeta|Saturno|pupazzo di neve/pupazzo",
     // da mangiare e da bere
-    "pizza|gelato/cono gelato|torta|crostata|mela|banana|pera|pesca|arancia|mandarino|limone|fragola|ciliegia|uva|anguria/cocomero|melone|ananas|kiwi|" +
-    "cocco/noce di cocco|fico|castagna|noce|avocado|carota|pomodoro|peperoncino|peperone|melanzana|zucchina|cipolla|aglio|patata|pannocchia/mais|piselli|" +
-    "insalata/lattuga|broccolo|uovo|uovo fritto/uovo al tegamino|formaggio|mozzarella|prosciutto|salame|salsiccia|wurstel|bistecca|coscia di pollo/pollo|" +
+    "pizza|gelato/cono gelato|torta|crostata|mela|banana|pera|pesca|arancia|limone|fragola|ciliegia|uva|anguria/cocomero|melone|ananas|kiwi|" +
+    "cocco/noce di cocco|castagna|noce|avocado|carota|pomodoro|peperoncino|peperone|melanzana|zucchina|cipolla|aglio|patata|pannocchia/mais|piselli|" +
+    "insalata/lattuga|broccolo|uovo|uovo fritto/uovo al tegamino|formaggio|prosciutto|salame|salsiccia|wurstel|bistecca|pollo/coscia di pollo|" +
     "pane|panino|toast|hot dog|hamburger|patatine/patatine fritte/patate fritte|biscotto|caramella|lecca lecca|cioccolato/cioccolata|ciambella/donut|muffin|" +
-    "pasticcino|panettone|cannolo|bombolone/krapfen|caffè/espresso/tazzina di caffè|cappuccino|tè/the|latte|succo di frutta/succo|miele|marmellata|burro|yogurt|" +
-    "spaghetti/pasta|tortellini|ravioli|popcorn|oliva|ketchup|focaccia|grissino|piadina|arancino/arancina|frittata",
+    "panettone|cannolo|bombolone/krapfen|caffè/espresso/tazzina di caffè|cappuccino|tè/the|latte|succo/succo di frutta|miele|marmellata|yogurt|" +
+    "spaghetti/pasta|tortellini|ravioli|popcorn|oliva|ketchup|grissino|arancino/arancina",
     // posti
-    "casa|casetta sull'albero|castello|chiesa|scuola|ospedale|ponte|faro|torre|grattacielo|tenda|capanna|igloo|piramide|mulino/mulino a vento|stadio|fattoria|" +
-    "stalla|recinto|pozzo|fontana|statua|panchina|lampione|cassetta delle lettere/buca delle lettere|cartello stradale/cartello|strisce pedonali|semaforo|" +
+    "casa|castello|chiesa|scuola|ospedale|ponte|faro|torre|grattacielo|tenda|capanna|igloo|piramide|mulino/mulino a vento|stadio|fattoria|" +
+    "stalla|recinto|pozzo|fontana|statua|panchina|lampione|cartello/cartello stradale|strisce pedonali|semaforo|" +
     "prigione/carcere|piscina|parco giochi|altalena|scivolo|giostra|zoo|porto|aeroporto",
     // veicoli
     "macchina/auto/automobile|bicicletta/bici|triciclo|moto/motocicletta|vespa/scooter/motorino|autobus/bus/pullman|taxi|camion|trattore|ruspa/escavatore|gru|" +
@@ -76,27 +76,27 @@
     "occhio|naso|bocca|orecchio|mano|piede|dito|gamba|braccio|pancia|dente|lingua|baffi|barba|cervello|cuore|muscoli/muscolo|scheletro|teschio|impronta|sorriso|" +
     "lacrima|ombelico",
     // sport, feste e Italia
-    "calcio|tennis|basket/pallacanestro|pallavolo|rugby|ping pong/tennis da tavolo|nuoto|sci|snowboard|surf|golf|bowling|boxe/pugilato|karate|ciclismo|canestro|" +
-    "albero di natale|babbo natale/santa claus|presepe|ghirlanda|zucca|ragnatela|calderone|pozione|uovo di pasqua|colosseo|torre di pisa|moka/caffettiera|mandolino"
+    "calcio|tennis|basket/pallacanestro|pallavolo|rugby|ping pong/tennis da tavolo|nuoto|sci|snowboard|surf|golf|bowling|boxe/pugilato|ciclismo|canestro|" +
+    "albero di Natale|Babbo Natale/Santa Claus|zucca|ragnatela|calderone|pozione|uovo di Pasqua|Colosseo|Torre di Pisa|moka/caffettiera"
   ].join("|");
   window.SG_SCARA_FACILI = FACILI_TESTO;   // (🎲 Il Tabellone: la casella «Paianty» pesca da qui una parola da disegnare)
   var DIFFICILI_TESTO = [
     // cielo, tempo e stagioni
     "tempesta/temporale/bufera|eclissi|terremoto|tsunami/maremoto|iceberg|meteorite/asteroide/meteora|cometa|galassia|aurora boreale|stalattite|tramonto|alba|" +
-    "tornado/uragano/tromba d'aria|valanga|grandine|nebbia|incendio|notte|estate|inverno|autunno|primavera|sistema solare|buco nero|oasi|ghiacciaio|giungla|" +
+    "tornado/uragano/tromba d'aria|valanga|grandine|incendio|sistema solare|buco nero|oasi|giungla|" +
     "barriera corallina",
     // posti e attrazioni
-    "ascensore|scala mobile|montagne russe/ottovolante|ruota panoramica|trampolino|paracadute|luna park|parco acquatico|acquario|circo|museo|biblioteca|" +
-    "supermercato|autolavaggio|farmacia|palestra|discoteca|mercato|bancarella|stazione|autostrada|galleria/tunnel|binari|passaggio a livello|diga|molo|" +
-    "stazione spaziale|labirinto|edicola|ristorante|cinema|teatro|banca",
+    "ascensore|scala mobile|montagne russe/ottovolante|ruota panoramica|trampolino|paracadute|luna park|parco acquatico|acquario|circo|biblioteca|" +
+    "supermercato|autolavaggio|farmacia|palestra|discoteca|bancarella|stazione|autostrada|galleria/tunnel|binari|passaggio a livello|diga|molo|" +
+    "stazione spaziale|labirinto|ristorante|cinema|teatro",
     // mestieri
     "giardiniere|idraulico|parrucchiere/barbiere|meccanico|fotografo|pittore|scienziato|detective/investigatore|benzinaio|dentista|veterinario|chirurgo|pilota|" +
-    "autista|giudice|sarto|falegname|panettiere/fornaio|pasticciere|macellaio|fioraio|bagnino|spazzacamino|elettricista|direttore d'orchestra|mimo|" +
-    "prestigiatore|giocoliere|acrobata|domatore|equilibrista|archeologo|esploratore|apicoltore|minatore|palombaro|cassiere/cassiera|giornalista|architetto",
+    "falegname|panettiere/fornaio|pasticciere|macellaio|fioraio|bagnino|spazzacamino|elettricista|direttore d'orchestra|mimo|" +
+    "prestigiatore|giocoliere|acrobata|domatore|equilibrista|archeologo|apicoltore|minatore|palombaro",
     // cose che si fanno, momenti
-    "sbadiglio|starnuto|abbraccio|selfie/autoscatto|matrimonio|picnic|campeggio|solletico|mal di denti|mal di pancia|febbre|singhiozzo|risata|bacio|" +
+    "sbadiglio|starnuto|abbraccio|selfie/autoscatto|matrimonio|picnic|campeggio|solletico|risata|bacio|" +
     "stretta di mano|applauso|inchino|capriola|verticale|spaccata|tuffo|braccio di ferro|tiro alla fune|nascondino|girotondo|caccia al tesoro|" +
-    "bersaglio/tiro al bersaglio|palla di neve|castello di carte|karaoke|sfilata|trasloco|ingorgo/traffico|russare|arrampicata|pattinaggio|equitazione|scherma|" +
+    "bersaglio/tiro al bersaglio|palla di neve|castello di carte|karaoke|sfilata|ingorgo/traffico|arrampicata|pattinaggio|equitazione|scherma|" +
     "tiro con l'arco|sollevamento pesi|salto in alto|maratona|canottaggio",
     // oggetti difficili
     "aspirapolvere|frullatore|tostapane|termometro|stetoscopio|telecomando|joystick/controller|presa elettrica/spina|calcolatrice|bilancia|clessidra|" +
@@ -105,13 +105,15 @@
     "grammofono|proiettore|parchimetro|idrante|estintore|tombino|citofono|passaporto|scontrino|salvadanaio|portachiavi|carrucola|sedia a rotelle|radiografia|" +
     "ingessatura/gesso|termosifone|apriscatole|cassetto|attaccapanni/appendiabiti|zerbino|tosaerba/tagliaerba|motosega|tastiera|telecamera",
     // animali difficili
-    "ornitorinco|camaleonte|fenicottero|bradipo|lama/alpaca|struzzo|tucano|pavone|cavalluccio marino|scoiattolo|castoro|armadillo|formichiere|istrice|lontra|" +
+    "ornitorinco|camaleonte|fenicottero|bradipo|alpaca/lama|struzzo|tucano|pavone|cavalluccio marino|scoiattolo|castoro|armadillo|formichiere|istrice|lontra|" +
     "ghepardo|iena|bisonte|pellicano|picchio|colibrì|avvoltoio|airone|narvalo|manta|pesce spada|anguilla|piranha|millepiedi|scarabeo|lucciola|falena|" +
     "salamandra|iguana|cobra|pterodattilo|mammut",
     // cibo, monumenti e feste
-    "lasagne/lasagna|sushi|zucchero filato|pancake/frittella|croissant/cornetto/brioche|kebab|tiramisù|risotto|minestra/zuppa|polenta|frullato|torre eiffel|" +
-    "statua della libertà|big ben|sfinge|grande muraglia|fontana di trevi|vesuvio|trullo|fuochi d'artificio/fuochi|coriandoli|stelle filanti|puzzle|domino|" +
-    "scacchi|podio"
+    "lasagne/lasagna|sushi|zucchero filato|pancake/frittella|croissant/cornetto/brioche|kebab|minestra/zuppa|frullato|Torre Eiffel|" +
+    "Statua della Libertà|Big Ben|Sfinge|Grande Muraglia|Fontana di Trevi|Vesuvio|trullo|fuochi d'artificio/fuochi|coriandoli|stelle filanti|puzzle|domino|" +
+    "scacchi|podio|" +
+    // (13 dic 2026) spostate qui dalle facili: personaggi delle fiabe, cose difficili da far capire col disegno
+    "Cappuccetto Rosso|Biancaneve|Cenerentola|cassetta delle lettere/buca delle lettere|casetta sull'albero|ghirlanda|presepe|mandolino|karate|frittata|mozzarella"
   ].join("|");
   var SINONIMI = Object.create(null), TUTTE = Object.create(null);   // le altre risposte buone; tutte le parole (per non scambiare "pesca" con "pesce")
   function leggiParole(testo) {
@@ -173,7 +175,8 @@
   var BONUS_DIS_MOLTI = 1.5;                                   // da 6 giocatori in su chi disegna prende una volta e mezza la sua parte
   var MEM_USCITE = "sg-scara-uscite", MEM_GIORNI = 30;         // le parole uscite (anche solo proposte) si ricordano 30 giorni sul telefono di chi tiene la partita
   var BONUS_PRIMO = 10;                                        // a chi indovina per primo
-  var SCELTA_MS = 12000, PUNTI_MS = 6000, MAX_CHAT = 40;
+  var SCELTA_MS = 12000, PUNTI_MS = 4000, MAX_CHAT = 40;   // (13 dic 2026: i punti del turno 4 secondi, prima 6; le parole si scelgono tutti insieme a inizio giro)
+  var FUOCO = 1.5;                                             // 🔥 la parola difficile vale la metà in più, a chi indovina e a chi disegna (13 dic 2026)
   var ULTIMI_MS = 20000;                                       // quando ha indovinato più di metà del gruppo, restano 20 secondi
   var PAUSA_MSG = 700;                                         // al massimo un messaggio ogni 0,7 secondi a testa
   var SESSIONE = Math.random().toString(36).slice(2, 6);       // per i nomi dei tratti: chi ricarica la pagina non riusa quelli vecchi
@@ -230,7 +233,7 @@
   //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
   //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
   //   L'ospite segna la parola che vede a fine turno e, quando disegna, le tre che gli propongono (come chi tiene la partita).
-  var VISTE_AMICI = 900, AMICI = {};   // (tutte le parole: 882, circa 8.000 lettere nel join)
+  var VISTE_AMICI = 900, AMICI = {};   // (tutte le parole: 848 dal 13 dic 2026, prima 882; circa 8.000 lettere nel join)
   function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function vistePerJoin() { var m = leggiUscite(); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, VISTE_AMICI).map(impronta); }
   function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
@@ -239,10 +242,12 @@
   // (prima le parole che non ha visto nessuno: se ne restano almeno 3)
   function senzaAmici(lista) { var l = lista.filter(function (w) { return !AMICI[impronta(w)]; }); return l.length >= 3 ? l : lista; }
   // le parole non uscite negli ultimi 30 giorni; se ne restano poche, quelle uscite da più tempo
+  // la parola come si legge (14 dic 2026, dal Cervello): maiuscola solo la prima lettera, il resto come è scritto nella lista (i nomi propri lì hanno già la maiuscola: «Torre di Pisa», «Direttore d'orchestra»)
+  function bella(w) { w = String(w || ""); return w.charAt(0).toUpperCase() + w.slice(1); }
   function fresche(lista, mem) {
     var ora = Date.now(), vita = MEM_GIORNI * 86400000;
     var nuove = lista.filter(function (w) { return !(ora - (mem[w] || 0) < vita); });
-    if (nuove.length >= 6) return nuove;
+    if (nuove.length >= 3) return nuove;   // (13 dic 2026: con la scelta tutti insieme ognuno ne prende 3: bastano 3 nuove)
     return lista.slice().sort(function (a, b) { return (mem[a] || 0) - (mem[b] || 0); }).slice(0, Math.max(6, Math.ceil(lista.length / 3)));
   }
   function fmtN(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -254,6 +259,133 @@
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   function intIn(v, max) { v = Math.round(+v || 0); return v < 0 ? 0 : (v > max ? max : v); }
   function aCaso(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  // ---------- disegnare su una tela di 1000x1200 (la lavagna "vera" di ogni telefono, o una copia per la galleria) ----------
+  // Un tratto a mano è una linea morbida: curve che passano per i punti di mezzo, usando i punti veri come "calamite".
+  // intero = fino all'ultimo punto. Mentre il tratto cresce (intero = false) la curva sulla tela si ferma a metà dell'ultimo
+  // pezzo: l'ultimo pezzetto si vede solo sullo schermo (codaSu) e va sulla tela quando il tratto è finito. Così sulla tela
+  // non resta mai un pezzo dritto sotto la curva (13 dic 2026: chi disegnava vedeva le righe doppie, gli altri no).
+  // Ritornano il rettangolo toccato [x0, y0, x1, y1] (o null).
+  function tracciaSu(tc, tr, da, intero) {
+    var p = tr.p; if (!p || !p.length) return null;
+    if (tr.f) return riempiSu(tc, p[0], p[1], COLORI[tr.c] || COLORI[0]);
+    var lw = SPESSORI[tr.w] || SPESSORI[0], n = p.length / 2, s = Math.max(0, Math.floor(da / 2) - 1);
+    var x0 = p[s * 2], y0 = p[s * 2 + 1], x1 = x0, y1 = y0;
+    tc.strokeStyle = tc.fillStyle = COLORI[tr.c] || COLORI[0];
+    tc.lineWidth = lw; tc.lineCap = "round"; tc.lineJoin = "round";
+    if (n === 1) { tc.beginPath(); tc.arc(p[0], p[1], lw / 2, 0, Math.PI * 2); tc.fill(); }
+    else {
+      tc.beginPath();
+      if (s === 0) tc.moveTo(p[0], p[1]); else tc.moveTo((p[s * 2] + p[s * 2 + 2]) / 2, (p[s * 2 + 1] + p[s * 2 + 3]) / 2);
+      for (var k = s + 1; k < n; k++) {
+        var x = p[k * 2], y = p[k * 2 + 1];
+        if (k < n - 1) tc.quadraticCurveTo(x, y, (x + p[k * 2 + 2]) / 2, (y + p[k * 2 + 3]) / 2);
+        else if (intero) tc.lineTo(x, y);
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      tc.stroke();
+    }
+    return [x0 - lw, y0 - lw, x1 + lw, y1 + lw];
+  }
+  // l'ultimo pezzetto di un tratto a mano (da metà dell'ultimo pezzo all'ultimo punto)
+  function codaSu(tc, tr) {
+    var p = tr.p, n = p ? p.length / 2 : 0; if (tr.f || n < 2) return null;
+    var lw = SPESSORI[tr.w] || SPESSORI[0], ax = n > 2 ? (p[n * 2 - 4] + p[n * 2 - 2]) / 2 : p[0], ay = n > 2 ? (p[n * 2 - 3] + p[n * 2 - 1]) / 2 : p[1], bx = p[n * 2 - 2], by = p[n * 2 - 1];
+    tc.strokeStyle = COLORI[tr.c] || COLORI[0]; tc.lineWidth = lw; tc.lineCap = "round"; tc.lineJoin = "round";
+    tc.beginPath(); tc.moveTo(ax, ay); tc.lineTo(bx, by); tc.stroke();
+    return [Math.min(ax, bx) - lw, Math.min(ay, by) - lw, Math.max(ax, bx) + lw, Math.max(ay, by) + lw];
+  }
+  // il secchiello: riempie la zona toccata (i pixel simili attaccati), più un pixel di bordo che copre la sfumatura delle linee
+  function riempiSu(tc, x, y, colore) {
+    x = intIn(x, LW - 1); y = intIn(y, LH - 1);
+    var img = tc.getImageData(0, 0, LW, LH), d = img.data, W = LW, H = LH;
+    var r = parseInt(colore.slice(1, 3), 16), g = parseInt(colore.slice(3, 5), 16), b = parseInt(colore.slice(5, 7), 16);
+    var s0 = (y * W + x) * 4, r0 = d[s0], g0 = d[s0 + 1], b0 = d[s0 + 2];
+    if (Math.abs(r0 - r) + Math.abs(g0 - g) + Math.abs(b0 - b) < 16) return null;   // è già di quel colore
+    var TOL = 100, zona = new Uint8Array(W * H), pila = [x, y], minX = x, maxX = x, minY = y, maxY = y;
+    function simile(q) { var j = q * 4; return Math.abs(d[j] - r0) + Math.abs(d[j + 1] - g0) + Math.abs(d[j + 2] - b0) <= TOL; }
+    while (pila.length) {
+      var py = pila.pop(), px = pila.pop(), q = py * W + px;
+      while (px > 0 && !zona[q - 1] && simile(q - 1)) { px--; q--; }   // fino al bordo a sinistra
+      var su = false, giu = false;
+      for (; px < W && !zona[q] && simile(q); px++, q++) {
+        zona[q] = 1;
+        if (px < minX) minX = px; if (px > maxX) maxX = px;
+        if (py > 0) { var u = q - W; if (!zona[u] && simile(u)) { if (!su) { pila.push(px, py - 1); su = true; } } else su = false; }
+        if (py < H - 1) { var v = q + W; if (!zona[v] && simile(v)) { if (!giu) { pila.push(px, py + 1); giu = true; } } else giu = false; }
+      }
+      if (py < minY) minY = py; if (py > maxY) maxY = py;
+    }
+    var ax = Math.max(0, minX - 1), bx = Math.min(W - 1, maxX + 1), ay = Math.max(0, minY - 1), by = Math.min(H - 1, maxY + 1);
+    for (var yy = ay; yy <= by; yy++) for (var xx = ax; xx <= bx; xx++) {
+      var kk = yy * W + xx;
+      if (zona[kk] || (xx > 0 && zona[kk - 1]) || (xx < W - 1 && zona[kk + 1]) || (yy > 0 && zona[kk - W]) || (yy < H - 1 && zona[kk + W])) {
+        var j = kk * 4; d[j] = r; d[j + 1] = g; d[j + 2] = b; d[j + 3] = 255;
+      }
+    }
+    tc.putImageData(img, 0, 0, ax, ay, bx - ax + 1, by - ay + 1);
+    return [ax, ay, bx + 1, by + 1];
+  }
+  // un disegno intero su una tela nuova (la galleria, «💾 Salva»): uguale su tutti i telefoni
+  function disegnoIntero(lista) {
+    var c = document.createElement("canvas"); c.width = LW; c.height = LH;
+    var tc = c.getContext("2d", { willReadFrequently: true });
+    tc.fillStyle = "#fff"; tc.fillRect(0, 0, LW, LH);
+    (lista || []).forEach(function (tr) { tracciaSu(tc, tr, 0, true); });
+    return c;
+  }
+  // ---------- la galleria della partita: ogni disegno coi suoi tratti (così si ridisegna uguale e grande per «💾 Salva») ----------
+  function voceGal(turno, parola, nome, id, tratti) {
+    var c = disegnoIntero(tratti), m = document.createElement("canvas"); m.width = 300; m.height = 360;
+    m.getContext("2d").drawImage(c, 0, 0, 300, 360);
+    return { turno: turno, parola: String(parola || ""), nome: String(nome || "…"), id: id, tratti: tratti, img: m.toDataURL("image/jpeg", 0.82) };
+  }
+  // un disegno arrivato da chi tiene la partita (per chi è arrivato tardi, ha ricaricato o guarda col link)
+  function prendiGal(m) {
+    if (!m || !m.pid || !Array.isArray(m.tratti) || typeof m.turno !== "number") return;
+    if (GALLERIA.id !== m.pid) { GALLERIA.id = m.pid; GALLERIA.lista = []; }
+    if (GALLERIA.lista.some(function (g) { return g.turno === m.turno; })) return;
+    try { GALLERIA.lista.push(voceGal(m.turno, m.parola, m.nome, m.id, copiaTratti(m.tratti).slice(0, 900))); } catch (e) { return; }
+    GALLERIA.lista.sort(function (a, b) { return a.turno - b.turno; });
+    if (GALLERIA.rifai) GALLERIA.rifai();
+  }
+  // l'immagine da salvare o mandare: il disegno, la parola, chi l'ha fatto e, piccolo in basso, revelhouse.it
+  function immagineDisegno(g) {
+    var c = document.createElement("canvas"), W = 1080, H = 1500; c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    x.fillStyle = "#121733"; x.fillRect(0, 0, W, H);
+    var dw = 960, dh = 1152, dx = 60, dy = 60;
+    x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(dx + 6, dy + 10, dw, dh);
+    x.drawImage(disegnoIntero(g.tratti), dx, dy, dw, dh);
+    var font = "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    var parola = g.parola.toUpperCase(), f = 76;
+    x.font = "900 " + f + "px " + font; while (x.measureText(parola).width > W - 100 && f > 30) { f -= 4; x.font = "900 " + f + "px " + font; }
+    x.fillStyle = "#ffe066"; x.fillText(parola, W / 2, dy + dh + 108);
+    x.font = "800 40px " + font; x.fillStyle = "#ffffff"; x.fillText("✏️ disegnato da " + g.nome, W / 2, dy + dh + 172);
+    x.font = "700 26px " + font; x.fillStyle = "rgba(255,255,255,.55)"; x.fillText("revelhouse.it", W / 2, H - 28);
+    return c;
+  }
+  function nomeFile(g) { return "revelhouse-" + (g.parola || "disegno").toLowerCase().replace(/[^a-z0-9àèéìòù]+/gi, "-").replace(/^-|-$/g, "") + ".png"; }
+  function scaricaDisegno(g) {
+    immagineDisegno(g).toBlob(function (b) {
+      if (!b) return;
+      var u = URL.createObjectURL(b), a = document.createElement("a");
+      a.href = u; a.download = nomeFile(g); document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(u); if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
+    }, "image/png");
+  }
+  // «📤 Manda»: la condivisione del telefono se c'è (WhatsApp, Instagram…), se no si scarica. Niente parte da sola: decide chi tocca
+  function mandaDisegno(g) {
+    immagineDisegno(g).toBlob(function (b) {
+      if (!b) return;
+      var file = null; try { file = new File([b], nomeFile(g), { type: "image/png" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Disegna e Indovina", text: "«" + bella(g.parola) + "» disegnato da " + g.nome + " · revelhouse.it" }).catch(function () {});
+      } else scaricaDisegno(g);
+    }, "image/png");
+  }
+  function copiaTratti(lista) { return (lista || []).map(function (tr) { return { id: tr.id, c: tr.c, w: tr.w, f: tr.f ? 1 : 0, p: (tr.p || []).slice() }; }); }
 
   // risposte: minuscole, senza accenti né punteggiatura, senza l'articolo davanti
   function norm(s) {
@@ -369,7 +501,7 @@
       ".sb-tit{font-size:1rem;font-weight:800;line-height:1.3}",
       ".sb-parola{font-size:clamp(1.4rem,7vw,2.1rem);font-weight:900;color:#ffe066;text-transform:uppercase;letter-spacing:.04em;line-height:1.1}",
       ".sb-scelte{display:flex;flex-direction:column;gap:8px;width:min(320px,92%)}",
-      ".sb-scelte button{border:0;border-radius:14px;padding:11px;font:inherit;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#ffe066,#f4b011);color:#3a2a00;cursor:pointer;text-transform:capitalize}",
+      ".sb-scelte button{border:0;border-radius:14px;padding:11px;font:inherit;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#ffe066,#f4b011);color:#3a2a00;cursor:pointer}",
       ".sb-scelte button .sb-nostra{font-size:.85em;margin-left:6px}",
       ".sb-scelte button.nostra{background:linear-gradient(135deg,#b2f2bb,#51cf66);color:#0b3a17}",
       // «📝 Le nostre parole» nelle regole: una alla volta, ognuna con la sua ✕
@@ -413,10 +545,19 @@
       ".sb-lett[hidden]{display:none}",
       ".sb-lett.fatto{background:rgba(224,49,49,.9)}",
       // la festa di chi indovina per primo: la sua faccina salta in cima alla lavagna (non copre il disegno, non si tocca)
-      ".sb-primo{position:absolute;top:10px;left:50%;z-index:6;pointer-events:none;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;white-space:nowrap;",
+      ".sb-primo{position:absolute;top:46px;left:50%;z-index:6;pointer-events:none;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;white-space:nowrap;",
         "background:linear-gradient(135deg,#ffe066,#f4b011);color:#3a2a00;font-weight:900;font-size:1.15rem;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:sbPrimo 2.2s ease forwards}",
       ".sb-primo .sb-chip-fig{width:52px;height:52px;background:rgba(255,255,255,.55);animation:sbSalta .42s ease-in-out 4 alternate}",
       ".sb-primo small{display:block;font-size:.78rem;opacity:.8}",
+      // «🔥 Ci sei quasi!» in grande (13 dic 2026, il proprietario: «si vede in piccolo nella chat, magari qualcuno neanche lo legge»):
+      // solo sul telefono di chi l'ha scritto, nella fascia della lavagna dove c'è meno disegno, mezzo trasparente, non si tocca
+      ".sb-quasi{position:absolute;left:50%;z-index:7;pointer-events:none;max-width:92%;text-align:center;padding:.5em 1.1em .55em;border-radius:18px;",
+        "background:rgba(255,146,43,.86);color:#2b1400;font-weight:900;line-height:1.1;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:sbQuasi 1.6s ease forwards}",
+      ".sb-quasi.su{top:46px}.sb-quasi.giu{bottom:12px}",
+      ".sb-quasi b{display:block;font-size:1em;letter-spacing:.02em;white-space:nowrap}",
+      ".sb-quasi small{display:block;font-size:.62em;font-weight:800;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      "@keyframes sbQuasi{0%{transform:translateX(-50%) scale(.6);opacity:0}12%{transform:translateX(-50%) scale(1.07);opacity:1}22%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) scale(1);opacity:0}}",
+      ".sb-inp.quasi,.oro.g-scarabocchio .sb-scrivi .sb-inp.quasi{box-shadow:inset 0 0 0 2.5px #ff922b,0 0 0 3px rgba(255,146,43,.25)}",
       "@keyframes sbPrimo{0%{transform:translate(-50%,-30px) scale(.6);opacity:0}12%{transform:translate(-50%,0) scale(1.06);opacity:1}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:0}}",
       "@keyframes sbSalta{from{transform:translateY(0)}to{transform:translateY(-9px)}}",
       ".sb-scena.scrive .sb-riga{display:none}",
@@ -462,17 +603,21 @@
       ".sb-podio{font-size:2rem;text-align:center;margin:0 0 6px}",
       ".sb-perche{text-align:center;font-weight:800;margin:0 0 8px;color:#ffa94d}",
       ".sb-gal-tit{font-weight:900;margin:14px 0 6px}",
-      ".sb-gal{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}",
-      ".sb-gal::-webkit-scrollbar{display:none}",
-      ".sb-gal button{flex:0 0 auto;width:92px;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}",
-      ".sb-gal img{display:block;width:92px;height:110px;object-fit:cover;border-radius:10px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}",
-      ".sb-gal span{display:block;font-size:.72rem;font-weight:800;line-height:1.2;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".sb-gal span:first-letter{text-transform:uppercase}",
+      ".sb-gal{display:grid;gap:8px;justify-content:center;padding-bottom:6px}",
+      ".sb-gal button{min-width:0;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}",
+      ".sb-gal img{display:block;width:100%;aspect-ratio:5/6;height:auto;object-fit:cover;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}",
+      ".sb-gal span{display:block;font-size:.8rem;font-weight:900;line-height:1.2;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".sb-gal span.chi{font-size:.72rem;font-weight:700;opacity:.75;margin-top:1px}",
+      ".sb-grande-cv{display:block;width:auto;height:auto;max-width:100%;max-height:calc(var(--alt,100dvh) - 190px);aspect-ratio:5/6;border-radius:14px;background:#fff}",
+      ".sb-grande-tit{font-weight:900;font-size:1.2rem;text-align:center}",
+      ".sb-grande-tasti{display:flex;gap:10px;width:min(420px,100%)}.sb-grande-tasti .btn{flex:1 1 0;margin:0}",
+      ".sb-grande-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}",
+      
       ".sb-grande{position:fixed;inset:0;z-index:50;background:rgba(10,8,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}",
       ".sb-grande img{max-width:100%;max-height:calc(var(--alt,100dvh) - 120px);border-radius:14px;background:#fff}",
       ".sb-grande div{font-weight:900;font-size:1.2rem;text-align:center}",
       // schermi bassi: la classifica finale (con le faccine e la galleria) sta in uno schermo
-      "@media (max-height:760px){.sb-podio{font-size:1.4rem;margin:0 0 2px}.sb-gal-tit{margin:8px 0 4px}.sb-gal button{width:66px}.sb-gal img{width:66px;height:80px}.sb-gal span{font-size:.66rem}}",
+      "@media (max-height:760px){.sb-podio{font-size:1.4rem;margin:0 0 2px}.sb-gal-tit{margin:8px 0 4px}.sb-gal span{font-size:.7rem}}",
       "@keyframes sbPulsa{to{transform:scale(1.08)}}",
       "@keyframes sbPop{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}14%{transform:translate(-50%,-50%) scale(1.08);opacity:1}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}",
       // ---------------------------------------------------------------------------------------------------------
@@ -498,6 +643,16 @@
       // le 3 parole da scegliere sono vetro sollevato (il tasto lampone pieno è uno solo per schermata), col filo lampone che dice «tocca»
       ".oro.g-scarabocchio .sb-scelte button{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta-2);color:var(--o-testo);box-shadow:inset 0 0 0 1.5px rgba(255,79,134,.55),inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -14px rgba(0,0,0,.8)}",
       ".oro.g-scarabocchio .sb-scelte button.nostra{background:var(--o-verde-tenue);color:var(--o-testo);box-shadow:inset 0 0 0 2px var(--o-verde)}",
+      // la scelta del giro (tutti insieme): quella scelta col filo d'oro pieno; la parola difficile con la 🔥 e quanto vale in più
+      ".sb-scelte button.on,.oro.g-scarabocchio .sb-scelte button.on{box-shadow:inset 0 0 0 3px var(--o-oro,#ffe066),0 0 0 3px rgba(255,224,102,.3)}",
+      ".sb-scelte button .sb-fuoco{display:inline-block;margin-left:8px;font-size:.72em;font-weight:900;padding:2px 7px;border-radius:999px;background:#ff922b;color:#2b1400;text-transform:none;vertical-align:middle}",
+      ".sb-chi{font-size:.84rem;line-height:1.5;opacity:.9;max-width:94%}",
+      ".sb-fuoco-bar{font-size:.8em;margin-left:6px;white-space:nowrap}",
+      // quando tocca a te: la tua parola in grande per un attimo (solo sul tuo telefono)
+      ".sb-tua{position:absolute;left:50%;top:50%;z-index:7;pointer-events:none;text-align:center;padding:14px 22px;border-radius:20px;background:rgba(21,26,46,.9);color:#fff;",
+        "box-shadow:0 12px 30px rgba(0,0,0,.45);animation:sbTua 1.9s ease forwards;max-width:92%}",
+      ".sb-tua small{display:block;font-size:.95rem;font-weight:800;opacity:.85}.sb-tua b{display:block;font-size:clamp(1.5rem,8vw,2.4rem);font-weight:900;color:#ffe066;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;margin-top:4px}",
+      "@keyframes sbTua{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}12%{transform:translate(-50%,-50%) scale(1.05);opacity:1}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}",
       ".oro.g-scarabocchio .sb-righe{color:var(--o-testo)}",
       ".oro.g-scarabocchio .sb-righe b{color:var(--o-verde)}",
       ".oro.g-scarabocchio .sb-fig,.oro.g-scarabocchio .sb-chip-fig{background:var(--o-carta-2);box-shadow:inset 0 0 0 1px var(--o-filo)}",
@@ -584,7 +739,7 @@
       e.preventDefault();
       var x = inp.value.replace(/\s+/g, " ").trim();
       if (!x || inp.disabled) return;
-      inp.value = ""; cb.onProva(x);
+      inp.value = ""; inp.classList.remove("quasi"); cb.onProva(x);
     });
     inp.addEventListener("focus", function () { setTimeout(function () { window.scrollTo(0, 0); misura(); }, 80); });   // iPhone: la tastiera non deve spingere su la lavagna
     inp.addEventListener("blur", function () { setTimeout(misura, 80); });
@@ -610,13 +765,14 @@
     var bSp = SPESSORI.map(function (_, i) {   // cinque grandezze, per matita, linea, tondo e gomma
       return el("button", { class: "sb-spess s" + i, "aria-label": NOMI_SP[i], onclick: function () { scelta.w = i; if (scelta.modo === "secchio") scelta.modo = "matita"; aggStrumenti(); } }, [el("i")]);
     });
-    // le icone le disegno io (le emoji 🪣 e 📏 sui telefoni vecchi escono come quadratini): la goccia del secchiello ha il colore scelto
+    // le icone le disegno io (le emoji 🪣 e 📏 sui telefoni vecchi escono come quadratini): la goccia del secchiello ha il colore scelto.
+    // Il colore scelto ha sempre il filo chiaro intorno (13 dic 2026: col nero il tondo spariva sul tasto scuro)
     var ICONE = {
-      matita: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M5.2 15.4l3.4 3.4' stroke='currentColor' stroke-width='2'/><circle cx='5' cy='19' r='1.6' fill='var(--c,#fcc419)'/></svg>",
-      linea: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M4.5 19.5 19.5 4.5' stroke='var(--c,#fcc419)' stroke-width='3' stroke-linecap='round'/><circle cx='4.5' cy='19.5' r='2' fill='currentColor'/><circle cx='19.5' cy='4.5' r='2' fill='currentColor'/></svg>",
-      tondo: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><ellipse cx='12' cy='12' rx='8.5' ry='7' fill='none' stroke='var(--c,#fcc419)' stroke-width='3'/></svg>",
+      matita: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M5.2 15.4l3.4 3.4' stroke='currentColor' stroke-width='2'/><circle cx='5' cy='19' r='1.9' fill='var(--c,#fcc419)' stroke='currentColor' stroke-width='.9'/></svg>",
+      linea: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M4.5 19.5 19.5 4.5' stroke='currentColor' stroke-width='5.4' stroke-linecap='round'/><path d='M4.5 19.5 19.5 4.5' stroke='var(--c,#fcc419)' stroke-width='3' stroke-linecap='round'/><circle cx='4.5' cy='19.5' r='2' fill='currentColor'/><circle cx='19.5' cy='4.5' r='2' fill='currentColor'/></svg>",
+      tondo: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><ellipse cx='12' cy='12' rx='8.5' ry='7' fill='none' stroke='currentColor' stroke-width='5.4'/><ellipse cx='12' cy='12' rx='8.5' ry='7' fill='none' stroke='var(--c,#fcc419)' stroke-width='3'/></svg>",
       secchio: "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M10 3 17 10 10 17 3 10Z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/>" +
-        "<path d='M4.2 10.8h11.6L10 16.6z' fill='var(--c,#fcc419)'/><path d='M19.5 12.6c1.2 1.8 1.9 3 1.9 3.9a1.9 1.9 0 0 1-3.8 0c0-.9.7-2.1 1.9-3.9z' fill='var(--c,#fcc419)' stroke='currentColor' stroke-width='.8'/></svg>"
+        "<path d='M4.2 10.8h11.6L10 16.6z' fill='var(--c,#fcc419)' stroke='currentColor' stroke-width='.9' stroke-linejoin='round'/><path d='M19.5 12.6c1.2 1.8 1.9 3 1.9 3.9a1.9 1.9 0 0 1-3.8 0c0-.9.7-2.1 1.9-3.9z' fill='var(--c,#fcc419)' stroke='currentColor' stroke-width='.8'/></svg>"
     };
     var NOMI_MODO = { matita: "Matita", linea: "Linea dritta", tondo: "Tondo (cerchio o ovale)", secchio: "Secchiello: riempi una zona" };
     var bModi = ["matita", "linea", "tondo", "secchio"].map(function (k) {
@@ -659,60 +815,17 @@
       ctx.drawImage(tela, x0, y0, x1 - x0, y1 - y0, x0 * s, y0 * s, (x1 - x0) * s, (y1 - y0) * s);
     }
     function mostraTutto() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(tela, 0, 0, cv.width, cv.height); }
-    function disegnaDa(tr, da, fermo) {   // da = da quale punto (indice nell'elenco x,y); fermo = non copiare ancora sullo schermo
-      var p = tr.p; if (!p.length) return;
-      if (tr.f) return riempi(p[0], p[1], COLORI[tr.c] || COLORI[0], fermo);
-      // linea morbida: curve che passano per i punti di mezzo, usando i punti veri come "calamite"
-      var lw = SPESSORI[tr.w] || SPESSORI[0], n = p.length / 2, s = Math.max(0, Math.floor(da / 2) - 1);
-      var x0 = p[s * 2], y0 = p[s * 2 + 1], x1 = x0, y1 = y0;
-      tctx.strokeStyle = tctx.fillStyle = COLORI[tr.c] || COLORI[0];
-      tctx.lineWidth = lw; tctx.lineCap = "round"; tctx.lineJoin = "round";
-      if (n === 1) { tctx.beginPath(); tctx.arc(p[0], p[1], lw / 2, 0, Math.PI * 2); tctx.fill(); }
-      else {
-        tctx.beginPath();
-        if (s === 0) tctx.moveTo(p[0], p[1]); else tctx.moveTo((p[s * 2] + p[s * 2 + 2]) / 2, (p[s * 2 + 1] + p[s * 2 + 3]) / 2);
-        for (var k = s + 1; k < n; k++) {
-          var x = p[k * 2], y = p[k * 2 + 1];
-          if (k < n - 1) tctx.quadraticCurveTo(x, y, (x + p[k * 2 + 2]) / 2, (y + p[k * 2 + 3]) / 2);
-          else tctx.lineTo(x, y);
-          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-        }
-        tctx.stroke();
-      }
-      if (!fermo) copia(x0 - lw, y0 - lw, x1 + lw, y1 + lw);
+    // un tratto (o un pezzo nuovo di tratto) sulla tela e sullo schermo. intero = il tratto è finito (forme, «ripeti», secchiello).
+    // Il tratto ancora aperto ha l'ultimo pezzetto solo sullo schermo: va sulla tela quando finisce o quando ne comincia un altro
+    var aperto = null;
+    function disegnaDa(tr, da, intero) {
+      if (aperto && aperto !== tr) chiudiCoda();
+      var r = tracciaSu(tctx, tr, da, intero);
+      aperto = (!intero && !tr.f && tr.p.length >= 4) ? tr : null;
+      if (r) copia(r[0], r[1], r[2], r[3]);
+      if (aperto) { var s = cv.width / LW; ctx.save(); ctx.scale(s, s); codaSu(ctx, aperto); ctx.restore(); }
     }
-    // il secchiello: riempie la zona toccata (i pixel simili attaccati),
-    // più un pixel di bordo che copre la sfumatura delle linee
-    function riempi(x, y, colore, fermo) {
-      x = intIn(x, LW - 1); y = intIn(y, LH - 1);
-      var img = tctx.getImageData(0, 0, LW, LH), d = img.data, W = LW, H = LH;
-      var r = parseInt(colore.slice(1, 3), 16), g = parseInt(colore.slice(3, 5), 16), b = parseInt(colore.slice(5, 7), 16);
-      var s0 = (y * W + x) * 4, r0 = d[s0], g0 = d[s0 + 1], b0 = d[s0 + 2];
-      if (Math.abs(r0 - r) + Math.abs(g0 - g) + Math.abs(b0 - b) < 16) return;   // è già di quel colore
-      var TOL = 100, zona = new Uint8Array(W * H), pila = [x, y], minX = x, maxX = x, minY = y, maxY = y;
-      function simile(q) { var j = q * 4; return Math.abs(d[j] - r0) + Math.abs(d[j + 1] - g0) + Math.abs(d[j + 2] - b0) <= TOL; }
-      while (pila.length) {
-        var py = pila.pop(), px = pila.pop(), q = py * W + px;
-        while (px > 0 && !zona[q - 1] && simile(q - 1)) { px--; q--; }   // fino al bordo a sinistra
-        var su = false, giu = false;
-        for (; px < W && !zona[q] && simile(q); px++, q++) {
-          zona[q] = 1;
-          if (px < minX) minX = px; if (px > maxX) maxX = px;
-          if (py > 0) { var u = q - W; if (!zona[u] && simile(u)) { if (!su) { pila.push(px, py - 1); su = true; } } else su = false; }
-          if (py < H - 1) { var v = q + W; if (!zona[v] && simile(v)) { if (!giu) { pila.push(px, py + 1); giu = true; } } else giu = false; }
-        }
-        if (py < minY) minY = py; if (py > maxY) maxY = py;
-      }
-      var ax = Math.max(0, minX - 1), bx = Math.min(W - 1, maxX + 1), ay = Math.max(0, minY - 1), by = Math.min(H - 1, maxY + 1);
-      for (var yy = ay; yy <= by; yy++) for (var xx = ax; xx <= bx; xx++) {
-        var kk = yy * W + xx;
-        if (zona[kk] || (xx > 0 && zona[kk - 1]) || (xx < W - 1 && zona[kk + 1]) || (yy > 0 && zona[kk - W]) || (yy < H - 1 && zona[kk + W])) {
-          var j = kk * 4; d[j] = r; d[j + 1] = g; d[j + 2] = b; d[j + 3] = 255;
-        }
-      }
-      tctx.putImageData(img, 0, 0, ax, ay, bx - ax + 1, by - ay + 1);
-      if (!fermo) copia(ax, ay, bx + 1, by + 1);
-    }
+    function chiudiCoda() { var tr = aperto; aperto = null; if (!tr) return; var r = codaSu(tctx, tr); if (r) copia(r[0], r[1], r[2], r[3]); }
     // dopo un secchiello mi tengo una fotografia della tela (al massimo le ultime 3)
     function scatta(j) {
       try { foto.push({ pre: tratti.slice(0, j + 1), img: tctx.getImageData(0, 0, LW, LH) }); } catch (e) { return; }
@@ -729,7 +842,8 @@
       foto = f ? foto.slice(0, foto.indexOf(f) + 1) : [];
       if (f) { tctx.putImageData(f.img, 0, 0); da = f.pre.length; }
       else { tctx.fillStyle = "#fff"; tctx.fillRect(0, 0, LW, LH); }
-      for (var j = da; j < tratti.length; j++) { disegnaDa(tratti[j], 0, true); if (tratti[j].f) scatta(j); }
+      aperto = null;
+      for (var j = da; j < tratti.length; j++) { tracciaSu(tctx, tratti[j], 0, true); if (tratti[j].f) scatta(j); }
       mostraTutto();
     }
     function nuovoPieno(tr) { if (tr.f && tratti[tratti.length - 1] === tr) scatta(tratti.length - 1); }
@@ -741,10 +855,10 @@
       var p = mio.p, n = p.length;
       if (n && Math.abs(p[n - 2] - pt[0]) + Math.abs(p[n - 1] - pt[1]) < 3) return;   // troppo vicino all'ultimo: non serve
       p.push(pt[0], pt[1]); attesa.push(pt[0], pt[1]);
-      disegnaDa(mio, Math.max(0, p.length - 4));
+      disegnaDa(mio, Math.max(0, p.length - 4), false);
     }
     function spedisci() { if (!mio || !attesa.length) return; cb.onTratto({ id: mio.id, c: mio.c, w: mio.w, p: attesa }); attesa = []; }
-    function stacca() { if (!mio) return; spedisci(); mio = null; }
+    function stacca() { if (!mio) return; spedisci(); if (aperto === mio) chiudiCoda(); mio = null; }
     // un segno intero che parte tutto insieme (linea, tondo, «ripeti»): a pezzi da 200 punti, come i tratti a mano
     function mandaIntero(tr) {
       if (tr.f) return cb.onTratto({ id: tr.id, c: tr.c, w: 0, f: 1, p: tr.p });
@@ -772,7 +886,7 @@
       var f = forma; forma = null;
       if (!ok || !puoi) return mostraTutto();   // (il turno è finito col dito giù: niente segno)
       var tr = { id: mieiId + (++nTr), c: scelta.c, w: scelta.w, p: Math.abs(f.x1 - f.x0) + Math.abs(f.y1 - f.y0) < 8 ? [f.x0, f.y0] : puntiForma(f) };   // un tocco solo: un puntino
-      tratti.push(tr); disegnaDa(tr, 0); mostraTutto(); mandaIntero(tr);
+      tratti.push(tr); disegnaDa(tr, 0, true); mostraTutto(); mandaIntero(tr);
     }
     cv.addEventListener("pointerdown", function (e) {
       if (!puoi) return;
@@ -780,7 +894,7 @@
       nuovoSegno();
       if (scelta.modo === "secchio") {   // secchiello: riempie la zona toccata col colore scelto
         var pt = coord(e), op = { id: mieiId + (++nTr), c: scelta.c, w: 0, f: 1, p: [Math.min(pt[0], LW - 1), Math.min(pt[1], LH - 1)] };
-        tratti.push(op); disegnaDa(op, 0); nuovoPieno(op);
+        tratti.push(op); disegnaDa(op, 0, true); nuovoPieno(op);
         cb.onTratto({ id: op.id, c: op.c, w: 0, f: 1, p: op.p });
         return;
       }
@@ -815,7 +929,7 @@
       if (!puoi || !rifare.length) return;
       stacca(); chiudiForma(false);
       var v = rifare.pop(), tr = { id: mieiId + (++nTr), c: v.c, w: v.w, f: v.f ? 1 : 0, p: v.p.slice() };
-      tratti.push(tr); disegnaDa(tr, 0); nuovoPieno(tr); mostraTutto(); mandaIntero(tr);
+      tratti.push(tr); disegnaDa(tr, 0, true); nuovoPieno(tr); mostraTutto(); mandaIntero(tr);
       aggStrumenti();
     }
     function pulisciMio() { if (!puoi || !tratti.length) return; stacca(); chiudiForma(false); cestinati = tratti; tratti = []; rifare = []; aggStrumenti(); ridisegna(); cb.onPulisci(); }
@@ -930,6 +1044,30 @@
       setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2300);
       if (io1) try { navigator.vibrate && navigator.vibrate([30, 60, 50]); } catch (e) {}
     }
+    // tocca a me: la parola che avevo scelto a inizio giro, in grande per un attimo (non si tocca: si può già disegnare)
+    function tuaParola(w, f) {
+      var n = el("div", { class: "sb-tua" }, [el("small", { text: "✏️ Tocca a te! Disegna" + (f ? " · 🔥 +50%" : "") }), el("b", { text: w })]);
+      lav.appendChild(n);
+      setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 1950);
+    }
+    // «🔥 CI SEI QUASI!» in grande sulla lavagna (solo qui: agli altri non arriva niente). Sta nella fascia (in alto o in basso)
+    // dove c'è meno disegno, si legge per un secondo e mezzo e non si tocca; il campo per scrivere resta arancione finché riscrivi
+    var cQuasi = null;
+    function cartelloQuasi(x) {
+      if (cQuasi && cQuasi.parentNode) cQuasi.parentNode.removeChild(cQuasi);
+      var su = 0, giu = 0;
+      try {
+        var a = tctx.getImageData(0, 0, LW, 360).data, b = tctx.getImageData(0, LH - 360, LW, 360).data;
+        for (var i = 0; i < a.length; i += 64) { if (a[i] + a[i + 1] + a[i + 2] < 720) su++; if (b[i] + b[i + 1] + b[i + 2] < 720) giu++; }
+      } catch (e) {}
+      var n = cQuasi = el("div", { class: "sb-quasi " + (giu < su ? "giu" : "su") }, [el("b", { text: "🔥 CI SEI QUASI!" }), el("small", { text: "«" + x + "»" })]);
+      n.style.fontSize = Math.round(Math.max(15, Math.min(30, (parseFloat(cv.style.width) || 300) * 0.072))) + "px";
+      lav.appendChild(n);
+      setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 1650);
+      try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
+      inp.classList.add("quasi");
+    }
+    inp.addEventListener("input", function () { inp.classList.remove("quasi"); });
     // a chi disegna, all'inizio del turno: «niente lettere né numeri» (poi sparisce piano)
     var nolett = null;
     function promemoria() {
@@ -941,42 +1079,42 @@
     }
 
     // ----- aggiornamento da una "foto" (vm) della partita -----
-    var ultimaFase = null, turnoVisto = null, chiaveCentro = "", mioOkPrima = false, mieiPunti = null, chiaveSopra = "", dove = "", notaVista = null, primoVisto = "";
+    var tuaVista = null, ultimaFase = null, turnoVisto = null, chiaveCentro = "", mioOkPrima = false, mieiPunti = null, chiaveSopra = "", dove = "", notaVista = null, primoVisto = "";
     function nomeDi(vm, id) { var p = vm.players.filter(function (x) { return x.id === id; })[0]; return p ? (id === io ? "Tu" : p.nome) : "…"; }
     // a fine turno mi tengo una miniatura del disegno (per la galleria della classifica finale)
     function salvaFoto(vm) {
       if (!vm.partitaId || !vm.ultimo || !tratti.length) return;
       if (GALLERIA.id !== vm.partitaId) { GALLERIA.id = vm.partitaId; GALLERIA.lista = []; }
       if (GALLERIA.lista.some(function (g) { return g.turno === vm.turno; })) return;
-      try {
-        var c = document.createElement("canvas"); c.width = 300; c.height = 360;
-        c.getContext("2d").drawImage(tela, 0, 0, 300, 360);
-        GALLERIA.lista.push({ turno: vm.turno, parola: vm.ultimo.parola, nome: nomeDi(vm, vm.disegnatore), img: c.toDataURL("image/jpeg", 0.75) });
-      } catch (e) {}
+      var p = vm.players.filter(function (x) { return x.id === vm.disegnatore; })[0];
+      try { GALLERIA.lista.push(voceGal(vm.turno, vm.ultimo.parola, p ? p.nome : "…", vm.disegnatore, copiaTratti(tratti))); } catch (e) {}
+      GALLERIA.lista.sort(function (a, b) { return a.turno - b.turno; });
     }
     function aggiorna(vm, priv) {
       priv = priv || {};
       var dis = vm.disegnatore === io, me = vm.players.filter(function (p) { return p.id === io && !p.via; })[0];
       faseOra = vm.fase;
       if (vm.turno !== turnoVisto) {   // turno nuovo: lavagna pulita
-        turnoVisto = vm.turno; tratti = []; mio = null; forma = null; attesa = []; cestinati = null; rifare = []; mioOkPrima = false; ultimoTic = -1; ridisegna(); aggStrumenti();
+        turnoVisto = vm.turno; inp.classList.remove("quasi"); tratti = []; mio = null; forma = null; attesa = []; cestinati = null; rifare = []; mioOkPrima = false; ultimoTic = -1; ridisegna(); aggStrumenti();
         if (avviata) FX.turno();
       }
       if (vm.fase === "punti" && ultimaFase === "disegno") salvaFoto(vm);
       // tempo
-      scad = (vm.fase === "scelta" || vm.fase === "disegno") ? Date.now() + (vm.rimMs || 0) : 0;
+      scad = (vm.fase === "scelta" || vm.fase === "disegno" || vm.fase === "scelte") ? Date.now() + (vm.rimMs || 0) : 0;
       tempo.hidden = !scad;
       var ok = vm.fase === "disegno" && me && me.ok;
       // barra: cosa si vede al centro
       var chiave, html;
-      if (vm.fase === "disegno" && dis) { chiave = "d|" + priv.parola; html = "✏️ Disegna: <b>" + esc(priv.parola || "…") + "</b>"; }
+      var fuoco = vm.fuoco ? "<span class='sb-fuoco-bar'>🔥 +50%</span>" : "";   // la parola difficile: vale di più (si vede solo durante il suo turno)
+      if (vm.fase === "disegno" && dis) { chiave = "d|" + priv.parola + vm.fuoco; html = "✏️ Disegna: <b>" + esc(priv.parola || "…") + "</b>" + fuoco; }
       else if (ok && priv.parola) { chiave = "k|" + priv.parola; html = "✅ <b>" + esc(priv.parola) + "</b>"; }   // chi ha indovinato vede la parola
       else if (vm.fase === "disegno") {
         chiave = "i|" + vm.indizio;
         var lett = String(vm.indizio || "").split(" ").map(function (w) { return "<span class='pa'>" + w.split("").map(function (ch) { return "<i>" + (ch === "_" ? "&nbsp;" : esc(ch)) + "</i>"; }).join("") + "</span>"; }).join("");
         var lung = String(vm.indizio || "").split(" ").map(function (w) { return w.length; }).join(", ");
-        html = "<span class='sb-lettere'>" + lett + "<small>(" + lung + ")</small></span>";
+        html = "<span class='sb-lettere'>" + lett + "<small>(" + lung + ")</small></span>" + fuoco; chiave += vm.fuoco ? "f" : "";
       }
+      else if (vm.fase === "scelte") { chiave = "S|" + vm.giro; html = "🎨 Si scelgono le parole"; }
       else if (vm.fase === "scelta") { chiave = "s|" + dis + vm.disegnatore; html = dis ? "Scegli cosa disegnare!" : "✏️ " + esc(nomeDi(vm, vm.disegnatore)) + " sceglie…"; }
       else if (vm.fase === "punti" && vm.ultimo) { chiave = "p|" + vm.ultimo.parola; html = "Era: <b>" + esc(vm.ultimo.parola) + "</b>"; }
       else { chiave = "x"; html = ""; }
@@ -1004,7 +1142,7 @@
       if (puoi !== primaPuoi || cambiato || faccineMosse) misura();   // gli strumenti (o le faccine) prendono più posto delle figurine: rifaccio le misure
       aggGente(vm);
       // sopra la lavagna
-      var chiaveS = vm.fase + "|" + vm.turno + "|" + (dis ? (priv.opzioni || []).join(",") + "/" + (priv.nostre || []).join(",") : "") + "|" + (vm.fase === "punti" ? JSON.stringify(vm.ultimo) : "");
+      var chiaveS = vm.fase + "|" + vm.turno + "|" + (dis ? (priv.opzioni || []).join(",") + "/" + (priv.nostre || []).join(",") : "") + "|" + (vm.fase === "punti" ? JSON.stringify(vm.ultimo) : "") + (vm.fase === "scelte" ? "|" + (priv.opzioni || []).join(",") + ":" + priv.i + "|" + (vm.scelto || []).join(",") + "|" + (vm.sceglie || []).join(",") : "");
       if (chiaveS !== chiaveSopra) { chiaveSopra = chiaveS; disegnaSopra(vm, dis, priv); }
       // la chat e il campo per scrivere (chi disegna non scrive, neanche mentre sceglie)
       aggChat(vm);
@@ -1014,6 +1152,7 @@
       if (inp.placeholder !== ph) inp.placeholder = ph;
       // chi disegna: il promemoria all'inizio del suo turno (una volta per turno)
       if (vm.fase === "disegno" && dis && notaVista !== vm.turno) { notaVista = vm.turno; promemoria(); }
+      if (vm.fase === "disegno" && dis && priv.parola && tuaVista !== vm.turno && avviata) { tuaVista = vm.turno; tuaParola(priv.parola, vm.fuoco); }
       // «🔤 Ha scritto!»: per chi gioca e non disegna, mentre si disegna (con quanti l'hanno già detto)
       var lt = vm.lett || [], vediL = vm.fase === "disegno" && !dis && !!me && !targa && !!vm.lettServe;
       bLett.hidden = !vediL;
@@ -1037,14 +1176,31 @@
     }
     function disegnaSopra(vm, dis, priv) {
       sopra.innerHTML = "";
-      if (vm.fase === "scelta") {
+      if (vm.fase === "scelte") {   // a inizio giro tutti scelgono insieme cosa disegnare (13 dic 2026, idea del proprietario)
+        sopra.hidden = false;
+        var mie = priv.opzioni || [], fatti = vm.scelto || [];
+        if (mie.length) {
+          sopra.appendChild(el("div", { class: "sb-tit", text: priv.i == null ? "🎨 Scegli cosa disegnare in questo giro!" : "✅ Disegnerai «" + bella(mie[priv.i]) + "»" }));
+          var scG = el("div", { class: "sb-scelte" }), nosG = priv.nostre || [], difG = priv.dif || [];
+          mie.forEach(function (w, i) {
+            var b = el("button", { class: (nosG.indexOf(i) >= 0 ? "nostra " : "") + (priv.i === i ? "on" : ""), text: bella(w), "data-w": w, onclick: function () { try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} cb.onScegli(i); } });
+            if (nosG.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-nostra", "aria-label": "parola vostra", text: "📝" }));
+            if (difG.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-fuoco", "aria-label": "parola difficile: vale il 50% in più", text: "🔥 +50%" }));
+            scG.appendChild(b);
+          });
+          sopra.appendChild(scG);
+          sopra.appendChild(el("div", { class: "sb-righe", text: (priv.i == null ? "La disegni quando tocca a te: gli altri non la vedono!" : "Puoi ancora cambiarla. Gli altri non la vedono!") + (difG.length ? " 🔥 = parola difficile, vale il 50% in più." : "") }));
+        } else sopra.appendChild(el("div", { class: "sb-tit", text: "✏️ Stanno scegliendo le parole…" }));
+        var chi = (vm.sceglie || []).map(function (id) { return (fatti.indexOf(id) >= 0 ? "✅ " : "⏳ ") + esc(nomeDi(vm, id)); });
+        if (chi.length) sopra.appendChild(el("div", { class: "sb-chi", html: chi.join(" · ") }));
+      } else if (vm.fase === "scelta") {
         sopra.hidden = false;
         if (dis) {
           sopra.appendChild(el("div", { class: "sb-tit", text: "Tocca a te! Scegli cosa disegnare" }));
           var sc = el("div", { class: "sb-scelte" });
           var nostre = priv.nostre || [];   // quali delle 3 sono parole vostre («📝 Le nostre parole»)
           (priv.opzioni || []).forEach(function (w, i) {
-            var b = el("button", { class: nostre.indexOf(i) >= 0 ? "nostra" : "", text: w, onclick: function () { cb.onScegli(i); } });
+            var b = el("button", { class: nostre.indexOf(i) >= 0 ? "nostra" : "", text: bella(w), "data-w": w, onclick: function () { cb.onScegli(i); } });
             if (nostre.indexOf(i) >= 0) b.appendChild(el("span", { class: "sb-nostra", "aria-label": "parola vostra", text: "📝" }));
             sc.appendChild(b);
           });
@@ -1061,10 +1217,12 @@
         sopra.hidden = false;
         sopra.appendChild(el("div", { class: "sb-tit", text: (vm.ultimo.lettere ? "🔤 Ha scritto sulla lavagna! La parola era" : vm.ultimo.tutti ? "Avete indovinato tutti! 🎉" : "La parola era") + (vm.ultimo.nostra ? " · 📝 una parola vostra" : "") }));
         sopra.appendChild(el("div", { class: "sb-parola", text: vm.ultimo.parola }));
+        if (vm.ultimo.fuoco) sopra.appendChild(el("div", { class: "sb-righe", html: "🔥 <b>Parola difficile: +50% di punti</b>" }));
         var righe = (vm.ultimo.righe || []).map(function (r) { return esc(r.id === io ? "Tu" : r.nome) + " <b>+" + fmtN(r.pts) + "</b>" + (r.dis ? " ✏️" : ""); });
         sopra.appendChild(el("div", { class: "sb-righe", html: righe.length ? righe.join(" · ") : "Nessuno l'ha indovinata 😅" }));
         if (vm.ultimo.lettere) sopra.appendChild(el("div", { class: "sb-righe", html: "🔤 Lettere sulla lavagna: <b style='color:#ff8787'>0 punti</b> a " + esc(nomeDi(vm, vm.disegnatore) === "Tu" ? "te" : nomeDi(vm, vm.disegnatore)) }));
         if (vm.ultimo.prossimo) sopra.appendChild(el("div", { class: "sb-righe", html: "Adesso disegna: <b>" + esc(vm.ultimo.prossimo === io ? "tu!" : vm.ultimo.prossimoNome) + "</b>" }));
+        if (vm.ultimo.nuovoGiro) sopra.appendChild(el("div", { class: "sb-righe", html: "🎨 Ora il giro " + vm.ultimo.nuovoGiro + ": si scelgono le parole!" }));
       } else sopra.hidden = true;
       // mentre si aspetta (chi disegna sceglie la parola, i punti del turno): le faccine sulla lavagna
       if ((vm.fase === "scelta" && !dis) || (vm.fase === "punti" && vm.ultimo)) { var f = faccine(); if (f) sopra.appendChild(f); }
@@ -1087,7 +1245,7 @@
         if (!tr) { tr = { id: m.id, c: m.c, w: m.w, f: m.f ? 1 : 0, p: [] }; tratti.push(tr); }
         var da = tr.p.length;
         Array.prototype.push.apply(tr.p, m.p || []);
-        disegnaDa(tr, Math.max(0, da - 2));
+        disegnaDa(tr, Math.max(0, da - 2), !!tr.f);
         nuovoPieno(tr);
       },
       annulla: function (id) { tratti = tratti.filter(function (tr) { return tr.id !== id; }); ridisegna(); },
@@ -1100,7 +1258,7 @@
         nuovi.forEach(function (tr) { var m = /\.(\d+)$/.exec(tr.id); if (String(tr.id).indexOf(mieiId) === 0 && m && +m[1] > nTr) nTr = +m[1]; });
         tratti = nuovi; ridisegna();
       },
-      quasi: function (x) { riga1("🔥 «" + x + "»: ci sei quasi!", "quasi"); inFondoChat(); FX.quasi(); },
+      quasi: function (x) { riga1("🔥 «" + x + "»: ci sei quasi!", "quasi"); inFondoChat(); FX.quasi(); cartelloQuasi(x); },
       avviso: function (x) { riga1(x, "sys"); inFondoChat(); },
       // la chat "tra chi sa" (chi ha indovinato e chi disegna): la vedono solo loro
       sa: function (m) { chat.appendChild(el("div", { class: "sb-msg sa" }, [el("b", { text: (m.id === io ? "Tu" : m.nome) + " 🤫: " }), document.createTextNode(m.x)])); inFondoChat(); },
@@ -1139,12 +1297,13 @@
     if (vm.perche === "soli") s._contenuto.appendChild(el("div", { class: "sb-perche", text: "Sono usciti tutti gli altri: partita finita." }));
     // classifica, faccine e galleria in uno schermo: con tanti giocatori (o schermo basso) righe basse su due colonne
     var conGal = GALLERIA.id === vm.partitaId && GALLERIA.lista.length > 0;
-    var fitta = cl.length > 6 || cl.length * 71 + 262 + (t.faccine ? 56 : 0) + (conGal ? 170 : 0) > (window.innerHeight || 640);
+    var conGal = conGal || (vm.album || []).length > 0;
+    var fitta = cl.length > 6 || cl.length * 71 + 262 + (t.faccine ? 56 : 0) + (conGal ? 260 : 0) > (window.innerHeight || 640);
     var ol = el("ol", { class: "classifica" + (fitta ? " fitta" : "") }), med = ["🥇", "🥈", "🥉"];
     cl.forEach(function (r) {
       ol.appendChild(el("li", { class: r.pos === 1 ? "vincitore" : "" }, [
         el("span", { class: "pos", text: med[r.pos - 1] || (r.pos + "°") }),
-        el("span", { class: "nome", text: r.nome + (r.id === cb.myId ? " (tu)" : "") + (r.via ? " (ha lasciato)" : "") }),
+        el("span", { class: "nome", text: r.nome + (r.id === cb.myId ? " (tu)" : "") + (r.via ? " 👋" : ""), title: r.via ? "ha lasciato la partita" : null }),   // (14 dic 2026: «(ha lasciato)» tagliava il nome: un segno corto)
         el("span", { class: "punti", text: fmtN(r.punti) }) ]));
     });
     s._contenuto.appendChild(ol);
@@ -1152,21 +1311,48 @@
     if (targa) s.classList.add("sb-fine-targa");
     var fac = t.faccine && !targa ? t.faccine() : null;   // le faccine della saletta: si festeggia (o si sfotte) tutti insieme
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
-    // la galleria degli scarabocchi della partita: si tocca per vederli grandi
-    var gal = GALLERIA.id === vm.partitaId ? GALLERIA.lista : [];
-    if (gal.length) {
-      s._contenuto.appendChild(el("div", { class: "sb-gal-tit", text: "🖼️ I vostri scarabocchi" }));
-      var riga = el("div", { class: "sb-gal" });
-      gal.forEach(function (g) {
-        riga.appendChild(el("button", { "aria-label": g.parola, onclick: function () {
-          try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
-          var o = el("div", { class: "sb-grande oro g-scarabocchio sg-dal-gioco", onclick: function () { if (o.parentNode) o.parentNode.removeChild(o); } }, [
-            el("img", { src: g.img, alt: g.parola }), el("div", { text: g.parola.toUpperCase() + " · ✏️ " + g.nome }), el("p", { class: "modulo-nota", text: "Tocca per chiudere" }) ]);
-          document.body.appendChild(o);
-        } }, [el("img", { src: g.img, alt: g.parola }), el("span", { text: g.parola }), el("span", { style: "opacity:.7;font-weight:700", text: "✏️ " + g.nome })]));
-      });
-      s._contenuto.appendChild(riga);
+    // la galleria della partita (13 dic 2026): grande quanto lo spazio che resta, senza scorrere se i disegni sono pochi; si toccano
+    // per vederli grandi e da lì «💾 Salva» e «📤 Manda». Chi è arrivato tardi o guarda riceve da chi tiene la partita quelli che non ha visto
+    if (GALLERIA.id !== vm.partitaId) { GALLERIA.id = vm.partitaId; GALLERIA.lista = []; }
+    var galBox = el("div", { class: "sb-galbox" });
+    s._contenuto.appendChild(galBox);
+    var manca = (vm.album || []).filter(function (a) { return !GALLERIA.lista.some(function (g) { return g.turno === a.turno; }); }).map(function (a) { return a.turno; });
+    if (manca.length && cb.onGalleria && GALLERIA.chiesto !== vm.partitaId) { GALLERIA.chiesto = vm.partitaId; cb.onGalleria(manca); }
+    function apri(g) {
+      try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
+      var o, nome = g.id === cb.myId ? "Tu" : g.nome;
+      function chiudi() { if (o.parentNode) o.parentNode.removeChild(o); }
+      var cv = disegnoIntero(g.tratti); cv.className = "sb-grande-cv";
+      function tasto(cl, testo, fn) { return el("button", { class: "btn " + cl, text: testo, onclick: function (e) { e.stopPropagation(); fn(g); } }); }
+      o = el("div", { class: "sb-grande oro g-scarabocchio sg-dal-gioco", onclick: function (e) { if (e.target === o) chiudi(); } }, [
+        el("button", { class: "sb-grande-x", "aria-label": "Chiudi", text: "✕", onclick: chiudi }),
+        cv, el("div", { class: "sb-grande-tit", text: g.parola.toUpperCase() + " · ✏️ " + nome }),
+        el("div", { class: "sb-grande-tasti" }, [tasto("btn-fantasma", "💾 Salva", scaricaDisegno), tasto("btn-primario", "📤 Manda", mandaDisegno)]) ]);
+      document.body.appendChild(o);
     }
+    function rifaiGal() {
+      if (!document.body.contains(galBox)) { if (GALLERIA.rifai === rifaiGal) GALLERIA.rifai = null; return; }
+      var lista = GALLERIA.id === vm.partitaId ? GALLERIA.lista : [];
+      galBox.innerHTML = "";
+      if (!lista.length) return;
+      galBox.appendChild(el("div", { class: "sb-gal-tit", text: "🖼️ I vostri scarabocchi" }));
+      var gr = el("div", { class: "sb-gal" });
+      galBox.appendChild(gr);
+      // quanto spazio resta sotto (con la galleria vuota) e la griglia coi disegni più grandi che ci stanno
+      var W = gr.clientWidth || 320, libero = (window.innerHeight || 640) - s._piede.getBoundingClientRect().bottom - 12;
+      var gap = 8, didas = 38, n = lista.length, meglio = null;
+      for (var cols = 1; cols <= n; cols++) {
+        var righe = Math.ceil(n / cols), cw = Math.min(260, (W - gap * (cols - 1)) / cols), h = righe * (cw * 1.2 + didas) + gap * (righe - 1);
+        if (h <= libero && (!meglio || cw > meglio.cw)) meglio = { cols: cols, cw: cw };
+      }
+      if (!meglio || meglio.cw < 92) { var c2 = Math.max(3, Math.floor((W + gap) / (104 + gap))); meglio = { cols: c2, cw: (W - gap * (c2 - 1)) / c2 }; }   // tanti disegni: tre o più per riga, e si scorre
+      gr.style.gridTemplateColumns = "repeat(" + meglio.cols + "," + Math.floor(meglio.cw) + "px)";
+      lista.forEach(function (g) {
+        gr.appendChild(el("button", { "aria-label": g.parola, onclick: function () { apri(g); } }, [
+          el("img", { src: g.img, alt: g.parola }), el("span", { text: bella(g.parola) }), el("span", { class: "chi", text: "✏️ " + (g.id === cb.myId ? "Tu" : g.nome) })]));
+      });
+    }
+    GALLERIA.rifai = rifaiGal;
     // i tasti di fine uguali per tutti (Rivincita, Cambia gioco, Ci sto…) li mette il core; se no quelli di sempre
     cb._notaFine = null;
     var notaFuori = (vm.guardano || []).indexOf(cb.myId) >= 0 ? "Questa partita l'hai guardata 👀"
@@ -1177,6 +1363,7 @@
       if (!targa) s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     } else if (!cb.sonoHost && !gioco) s._contenuto.appendChild(el("p", { class: "modulo-nota", style: "text-align:center", text: notaFuori }));
     t.mostra(s);
+    requestAnimationFrame(rifaiGal);   // (le misure servono a schermata montata)
   }
   // la finestrella "Sei sicuro?" (con lo stile delle conferme dell'app); il "sì" si attiva dopo un attimo
   function conferma(t, domanda, siTesto, siFn) {
@@ -1263,6 +1450,7 @@
         else if (m.t === "prova") prova(id, m.x);
         else if (m.t === "sync") sync(id);
         else if (m.t === "lettere") lettere(id);
+        else if (m.t === "gal") mandaAlbum(id, m.turni);
       },
       onErrore: function () { clearTimeout(tAttesi); t.ricorda(null); senzaRete(t); }
     }, { ripresa: ripresa });   // (gli amici non tornano in saletta: la partita riprende)
@@ -1276,6 +1464,7 @@
       p.via = true; msg("sys", "👋 " + p.nome + " ha lasciato la partita");
       if (H.fase === "fine") return bd();
       if (presenti().length < 2) { H.perche = "soli"; return fine(); }
+      if (H.fase === "scelte") { if (H.piano && pronti()) return chiudiScelte(); return bd(); }
       if (id === H.disegnatore && (H.fase === "scelta" || H.fase === "disegno")) return fineTurno("via");
       if (H.fase === "disegno" && tuttiOk()) return fineTurno("tutti");
       bd();
@@ -1289,6 +1478,7 @@
         if (p.via) {   // era stato dato per uscito: torna in partita (o nella prossima, se è finita)
           p.via = false;
           if (H.fase !== "fine") { msg("sys", "👋 " + p.nome + " è di nuovo qui"); if (H.ordine.indexOf(id) < 0) H.ordine.push(id); }
+          if (H.fase === "scelte" && H.piano && !H.piano.parole[id]) daiParole(id);   // torna mentre si scelgono le parole: sceglie anche lui
           if (avatarValido(m.omino)) p.omino = avatarValido(m.omino);
           bd();
         } else rete.invia({ t: "vm", vm: vm() });   // ha solo bisogno della foto (niente da ridisegnare qui)
@@ -1316,7 +1506,9 @@
       H.players.push(p);
       statP(id);
       if (H.fase !== "lobby") { H.ordine.push(id); msg("sys", "👋 Entra in partita " + p.nome); if (vista) vista.omini(mappaOmini()); }
+      if (H.fase === "scelte" && H.piano) daiParole(id);   // arriva mentre si scelgono le parole: sceglie anche lui (se no disegna dal giro dopo)
       bd();
+      if (H.fase === "scelte") mandaParole(id);
     }
     function ricolora() { H.players.forEach(function (p, i) { p.col = COL_GIOC[i % COL_GIOC.length]; }); }
     function mappaOmini() { var o = {}; H.players.forEach(function (p) { o[p.id] = p.omino || null; }); return o; }
@@ -1331,6 +1523,7 @@
     }
     function sa(id) { return H.fase === "disegno" && H.indovinati.indexOf(id) >= 0; }   // ha indovinato la parola di questo turno?
     function priv() {   // quello che vedo solo io: la parola se disegno (o se l'ho indovinata), le 3 scelte
+      if (H.fase === "scelte") { var w = H.piano && H.piano.parole[IO]; return w ? { opzioni: w.opzioni, nostre: w.nostre, dif: w.dif, i: w.i } : null; }
       if (H.disegnatore === IO) return { parola: H.parola, opzioni: H.fase === "scelta" ? H.opzioni : null, nostre: H.fase === "scelta" ? H.opzNostre : null };
       if (sa(IO)) return { parola: H.parola };
       return null;
@@ -1341,7 +1534,12 @@
         turno: H.turno, disegnatore: H.disegnatore, chat: H.chat.slice(), partitaId: H.partitaId,
         nostre: H.nostreModo !== "no" ? H.nostre.length : 0, nostreModo: H.nostreModo,   // quante parole vostre (le parole no: le sa solo l'host)
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, via: !!p.via, ok: H.indovinati.indexOf(p.id) >= 0, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }) };
-      if (H.fase === "scelta" || H.fase === "disegno") o.rimMs = Math.max(0, H.scadenza - Date.now());
+      if (H.fase === "scelta" || H.fase === "disegno" || H.fase === "scelte") o.rimMs = Math.max(0, H.scadenza - Date.now());
+      if (H.fase === "scelte" && H.piano) {   // chi sceglie e chi ha già scelto (le parole no: ognuno ha le sue in privato)
+        o.sceglie = H.ordine.filter(function (id) { var p = pById(id); return H.piano.parole[id] && p && !p.via; });
+        o.scelto = o.sceglie.filter(function (id) { return H.piano.parole[id].i != null; });
+      }
+      if (H.fase === "disegno" && H.fuoco) o.fuoco = 1;
       if (H.fase === "disegno") {
         o.indizio = maschera(H.parola, H.scoperte);
         o.primo = H.indovinati[0] || null; o.primoK = H.primoK || 0;     // chi ha indovinato per primo (la festa)
@@ -1350,7 +1548,8 @@
       if (H.fase === "punti") o.ultimo = H.ultimo;
       if (H.fase === "fine") {
         o.classifica = H.classifica; o.statFine = H.statGiocatori; o.paroleDifficiliDisegnate = H.paroleDifficiliDisegnate; o.perche = H.perche || null;
-        o.prossimi = H.prossimi.map(function (x) { return x.id; });   // chi è arrivato a partita finita (entra nella prossima)
+        o.prossimi = H.prossimi.map(function (x) { return x.id; });
+        o.album = (H.album || []).map(function (a) { return { turno: a.turno, parola: a.parola, nome: a.nome, id: a.id }; });   // (i disegni: a chi li chiede)   // chi è arrivato a partita finita (entra nella prossima)
       }
       if (H.guardano.length) o.guardano = H.guardano.slice();
       return o;
@@ -1374,7 +1573,7 @@
     // ripresa si ridisegna da capo). La parola segreta resta qui (e nella copia per il vice), mai nella foto
     function ricorda() {
       if (H.fase === "lobby") return t.ricorda(null);
-      var s = {}; Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "toInd" && k !== "tratti" && k !== "cestino") s[k] = H[k]; });
+      var s = {}; Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "toInd" && k !== "tratti" && k !== "cestino" && k !== "album") s[k] = H[k]; });
       t.ricorda(s);
     }
     // la ripresa: chi sceglieva la parola sceglie di nuovo; chi disegnava ricomincia con la stessa parola, la lavagna
@@ -1398,6 +1597,11 @@
         if (H.disegnatore === IO) { H.ridisegna = null; privato(IO, { t: "avviso", x: "🔁 Ridisegna: la partita è ripresa" }); }
         return;
       }
+      if (f === "scelte" && H.piano) {   // la scelta del giro: le parole già scelte restano, chi non ha scelto ha di nuovo il tempo
+        H.scadenza = Date.now() + SCELTA_MS; bd();
+        Object.keys(H.piano.parole).forEach(mandaParole);
+        H.to = setTimeout(chiudiScelte, SCELTA_MS); return;
+      }
       if (f === "punti") {   // il risultato del turno: ancora qualche secondo, poi il prossimo
         bd(); H.to = setTimeout(prossimoTurno, PUNTI_MS); return;
       }
@@ -1413,10 +1617,12 @@
       H.giro = 1; H.idx = -1; H.turno = 0; H.ordine = t.mischia ? t.mischia(ids) : ids;   // chi disegna per primo: a caso
       H.chat = []; H.usate = {}; H.classifica = null; H.perche = null; H.prossimi = []; H.partitaId = nuovaPartitaScara(); H.statGiocatori = Object.create(null); H.paroleDifficiliDisegnate = 0;
       H.players.forEach(function (p) { H.statGiocatori[p.id] = statVuoteScara(); });
+      H.album = [];
       msg("sys", "🎨 Si comincia! Chi disegna non può scrivere, gli altri indovinano in chat.");
       if (H.nostreModo === "solo") msg("sys", "📝 Si gioca con le vostre parole!");
       else if (H.nostreModo === "mix") msg("sys", "📝 In mezzo ci sono anche le vostre parole!");
-      prossimoTurno();
+      H.piano = null;
+      iniziaGiro();
     }
     // le 3 parole tra cui scegliere. Con «Le nostre parole»: mescolate = una delle 3 è vostra, solo = tutte e 3 vostre
     // (se ne avete scritte meno di 3, le altre sono del gioco); finite le vostre, si ricomincia da capo
@@ -1428,45 +1634,90 @@
       var scelte = [], daNostre = [], nostre = [];
       if (H.nostreModo !== "no") {
         nostre = H.nostre.filter(function (w) { return !H.usate[w]; });
-        if (nostre.length < (H.nostreModo === "solo" ? 3 : 1)) { H.nostre.forEach(function (w) { delete H.usate[w]; }); nostre = H.nostre.slice(); }
+        if (nostre.length < (H.nostreModo === "solo" ? 3 : 1)) {   // finite: tornano buone, ma mai quelle già date a un altro in questo giro (se non bastano, le altre le mette il gioco)
+          var date = (H.piano && H.piano.date) || {};
+          H.nostre.forEach(function (w) { if (!date[w]) delete H.usate[w]; }); nostre = H.nostre.filter(function (w) { return !H.usate[w]; });
+        }
       }
       function una(lista) { lista = lista.filter(function (w) { return scelte.indexOf(w) < 0; }); if (!lista.length) return null; var w = aCaso(lista); scelte.push(w); return w; }
-      var quanteN = H.nostreModo === "solo" ? Math.min(3, nostre.length) : (H.nostreModo === "mix" && nostre.length ? 1 : 0);
+      var resta = (H.piano && H.piano.restano) || 1;   // con «solo le nostre» e poche parole: divise tra chi deve ancora averle, almeno 1 a testa
+      var quanteN = H.nostreModo === "solo" ? Math.min(3, nostre.length, Math.max(1, Math.floor(nostre.length / resta))) : (H.nostreModo === "mix" && nostre.length ? 1 : 0);
       for (var i = 0; i < quanteN; i++) { var w = una(nostre); if (w) daNostre.push(w); }
       while (scelte.length < 3) if (!una(scelte.length === 2 && H.difficili && dif.length ? dif : pool)) una(FACILI);   // con le parole difficili: l'ultima è difficile
       for (var j = scelte.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), x = scelte[j]; scelte[j] = scelte[k]; scelte[k] = x; }   // in ordine a caso
       H.opzNostre = []; scelte.forEach(function (w, n) { if (daNostre.indexOf(w) >= 0) H.opzNostre.push(n); });
       return scelte;
     }
+    // a inizio di ogni giro tutti scelgono insieme la loro parola (13 dic 2026, il proprietario: «appena si entra nel gioco ognuno
+    // sceglie cosa deve disegnare… parte il primo a disegnare finché non finisce tutto il giro… al secondo giro tutti insieme scelgono»).
+    // Ognuno ha 3 parole sue, diverse da quelle degli altri e da quelle già uscite; quando hanno scelto tutti si parte subito.
+    // Chi arriva a giro cominciato disegna dal giro dopo (non ha parole in H.piano); chi esce viene saltato
+    function iniziaGiro() {
+      ferma();
+      H.fase = "scelte"; H.disegnatore = null; H.parola = null; H.opzioni = null; H.ultimo = null; H.fuoco = false;
+      H.indovinati = []; H.scoperte = []; H.guad = {}; H.lett = []; H.tratti = []; H.cestino = null;
+      H.turno++; H.idx = -1;
+      if (t.aCheSiamo) t.aCheSiamo("Giro " + H.giro + " di " + H.giri);   // (nella Sala, per chi è fuori)
+      H.piano = { giro: H.giro, parole: {}, date: {} };
+      var ids = H.ordine.filter(function (id) { var p = pById(id); return p && !p.via; });
+      ids.forEach(function (id, n) { H.piano.restano = ids.length - n; daiParole(id); });
+      H.piano.restano = 1;
+      H.scadenza = Date.now() + SCELTA_MS;
+      msg("sys", "🎨 " + (H.giri > 1 ? "Giro " + H.giro + " di " + H.giri + ": " : "") + "scegliete cosa disegnare!");
+      bd();
+      Object.keys(H.piano.parole).forEach(mandaParole);
+      H.to = setTimeout(chiudiScelte, SCELTA_MS);
+    }
+    function daiParole(id) {
+      var op = pesca();
+      H.piano.date = H.piano.date || {};
+      op.forEach(function (w) { H.usate[w] = 1; H.piano.date[w] = 1; }); segnaUscite(op);   // (nella memoria di chi ospita: tutte le parole proposte nel giro)   // mai la stessa parola a due persone, mai una già uscita nella partita
+      H.piano.parole[id] = { opzioni: op, nostre: H.opzNostre.slice(), dif: op.map(function (w, i) { return DIFFICILI.indexOf(w) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; }), i: null };
+    }
+    function mandaParole(id) { var w = H.piano && H.piano.parole[id]; if (w && id !== IO) privato(id, { t: "priv", opzioni: w.opzioni, nostre: w.nostre, dif: w.dif, i: w.i }); }
+    function pronti() { return presenti().every(function (p) { var w = H.piano.parole[p.id]; return !w || w.i != null; }); }
+    function sceltaGiro(id, i) {
+      var w = H.fase === "scelte" && H.piano && H.piano.parole[id]; if (!w) return;
+      w.i = intIn(i, 2);
+      if (pronti()) return chiudiScelte();   // hanno scelto tutti: si parte subito
+      bd(); mandaParole(id);
+    }
+    function chiudiScelte() {
+      if (H.fase !== "scelte") return;
+      ferma();
+      Object.keys(H.piano.parole).forEach(function (id) { var w = H.piano.parole[id]; if (w.i == null) w.i = Math.floor(Math.random() * 3); });   // chi non ha scelto: una a caso
+      H.idx = -1; prossimoTurno();
+    }
     function prossimoTurno() {
       ferma();
-      for (;;) {   // il prossimo che disegna (chi è uscito si salta)
+      for (;;) {   // il prossimo che disegna (chi è uscito, o è arrivato a giro cominciato, si salta)
         H.idx++;
-        if (H.idx >= H.ordine.length) { H.idx = 0; H.giro++; }
-        if (H.giro > H.giri) return fine();
-        var d = pById(H.ordine[H.idx]); if (d && !d.via) break;
+        if (H.idx >= H.ordine.length) { H.giro++; if (H.giro > H.giri) return fine(); return iniziaGiro(); }
+        var d = pById(H.ordine[H.idx]); if (d && !d.via && H.piano && H.piano.parole[d.id]) break;
       }
+      var w = H.piano.parole[H.ordine[H.idx]];
       H.turno++; H.disegnatore = H.ordine[H.idx];
-      if (t.aCheSiamo) t.aCheSiamo("Giro " + H.giro + " di " + H.giri);   // (nella Sala, per chi è fuori)
-      H.opzioni = pesca(); H.parola = null; H.parolaNostra = false; H.tratti = []; H.q = 0; H.indovinati = []; H.scoperte = []; H.guad = {}; H.ultimo = null;
+      if (t.aCheSiamo) t.aCheSiamo("Giro " + H.giro + " di " + H.giri);
+      H.opzioni = w.opzioni; H.opzNostre = w.nostre || []; H.parola = null; H.parolaNostra = false; H.fuoco = false;
+      H.tratti = []; H.q = 0; H.indovinati = []; H.scoperte = []; H.guad = {}; H.ultimo = null;
       H.cestino = null; H.disegnato = false; H.corti = false;
       H.attesi = Math.max(1, presenti().length - 1);   // quanti possono indovinare in questo turno
       H.molti = presenti().length >= 6;                 // in tanti chi disegna prende di più (disegna poche volte, indovina tante)
       H.lett = [];                                      // chi ha detto «🔤 Ha scritto!» in questo turno
       H.fase = "scelta"; H.scadenza = Date.now() + SCELTA_MS;
-      bd();
-      privato(H.disegnatore, { t: "priv", opzioni: H.opzioni, nostre: H.opzNostre });
-      H.to = setTimeout(function () { scegli(H.disegnatore, Math.floor(Math.random() * 3)); }, SCELTA_MS);
+      scegli(H.disegnatore, w.i == null ? Math.floor(Math.random() * 3) : w.i);   // la parola l'ha già scelta a inizio giro: si disegna subito
     }
     function scegli(id, i) {
+      if (H.fase === "scelte") return sceltaGiro(id, i);
       if (H.fase !== "scelta" || id !== H.disegnatore) return;
       i = intIn(i, 2);
       ferma();
       H.parola = H.opzioni[i]; H.usate[H.parola] = 1; segnaUscite(H.opzioni); H.parolaNostra = H.opzNostre.indexOf(i) >= 0;
+      H.fuoco = DIFFICILI.indexOf(H.parola) >= 0;   // 🔥 parola difficile: vale il 50% in più
       statP(id).turniDisegnati++;
       if (DIFFICILI.indexOf(H.parola) >= 0) { statP(id).paroleDifficiliDisegnate++; H.paroleDifficiliDisegnate++; }
       var d = pById(H.disegnatore);
-      msg("sys", "✏️ " + (d ? d.nome : "…") + " sta disegnando");
+      msg("sys", "✏️ " + (d ? d.nome : "…") + " sta disegnando" + (H.fuoco ? " · 🔥 parola difficile: +50% di punti!" : ""));
       armaDisegno();
       bd();
       privato(H.disegnatore, { t: "priv", parola: H.parola });
@@ -1477,8 +1728,9 @@
       H.fase = "disegno"; H.scadenza = Date.now() + H.secondi * 1000;
       // col passare del tempo si scoprono alcune lettere (mai tutte)
       var lettere = []; for (var j = 0; j < H.parola.length; j++) if (/[a-zà-ù]/i.test(H.parola[j])) lettere.push(j);
-      var quante = lettere.length >= 8 ? 3 : (lettere.length >= 5 ? 2 : (lettere.length >= 3 ? 1 : 0));
-      [0.45, 0.65, 0.82].slice(0, quante).forEach(function (f) {
+      // (13 dic 2026: la prima al 35% del tempo, prima era al 45%; nelle parole lunghe una in più)
+      var quante = lettere.length >= 8 ? 4 : (lettere.length >= 5 ? 2 : (lettere.length >= 3 ? 1 : 0));
+      [0.35, 0.55, 0.7, 0.85].slice(0, quante).forEach(function (f) {
         H.toInd.push(setTimeout(function () {
           var restano = lettere.filter(function (x) { return H.scoperte.indexOf(x) < 0; });
           if (restano.length > 1) { H.scoperte.push(aCaso(restano)); bd(); }
@@ -1520,15 +1772,22 @@
       bd();
     }
     function tuttiOk() { return presenti().every(function (p) { return p.id === H.disegnatore || H.indovinati.indexOf(p.id) >= 0; }); }
-    function prova(id, x) {
+    var CODE = {};   // i messaggi scritti di fretta, che aspettano il loro turno (per telefono)
+    function prova(id, x, daCoda) {
       var p = pById(id); if (!p || p.via) return;
       x = String(x || "").replace(/\s+/g, " ").trim().slice(0, 40); if (!x) return;
       var gioca = H.fase === "scelta" || H.fase === "disegno";
       if (gioca && id === H.disegnatore) return;   // chi disegna non scrive (neanche mentre sceglie): non si svela niente
-      // niente raffiche: al massimo un messaggio ogni 0,7 secondi (e chi esagera lo sa)
-      var ora = Date.now();
-      if (ora - (p.ultMsg || 0) < PAUSA_MSG) {
-        if (ora - (p.ultAvviso || 0) > 3000) { p.ultAvviso = ora; privato(id, { t: "avviso", x: "Piano! 🙂 «" + x + "» non è partito: un messaggio alla volta" }); }
+      // niente raffiche: al massimo un messaggio ogni 0,7 secondi. Uno scritto di fretta aspetta il suo turno e parte lo stesso
+      // (13 dic 2026: la seconda risposta, magari quella giusta, si perdeva); solo chi ne manda più di 3 di fila si sente dire «Piano!»
+      var ora = Date.now(), coda = CODE[id] || (CODE[id] = []);
+      if (!daCoda && (coda.length || ora - (p.ultMsg || 0) < PAUSA_MSG)) {
+        if (coda.length >= 3) {
+          if (ora - (p.ultAvviso || 0) > 3000) { p.ultAvviso = ora; privato(id, { t: "avviso", x: "Piano! 🙂 «" + x + "» non è partito: un messaggio alla volta" }); }
+          return;
+        }
+        coda.push(x);
+        if (coda.length === 1) setTimeout(function giro() { var y = coda.shift(); if (y == null) return; prova(id, y, true); if (coda.length) setTimeout(giro, PAUSA_MSG); }, Math.max(50, PAUSA_MSG - (ora - (p.ultMsg || 0))));
         return;
       }
       p.ultMsg = ora;
@@ -1549,6 +1808,7 @@
       H.indovinati.push(p.id);
       var pts = Math.max(1, Math.ceil((H.scadenza - Date.now()) / 1000));   // tanti punti quanti secondi mancano
       if (primo) { pts += BONUS_PRIMO; H.primoK = H.turno; }   // chi indovina per primo: +10 (primoK: la festa una volta sola, anche dopo una ripresa)
+      if (H.fuoco) pts = Math.round(pts * FUOCO);              // 🔥 parola difficile: la metà in più (e così anche la parte di chi disegna)
       p.punti += pts; H.guad[p.id] = (H.guad[p.id] || 0) + pts;
       var sp = statP(p.id); sp.indovinate++; sp.puntiIndovinando += pts;
       if (primo) sp.indovinatePrimo++;
@@ -1588,22 +1848,33 @@
       }
       var righe = H.indovinati.map(function (id) { var p = pById(id); return { id: id, nome: p ? p.nome : "…", pts: H.guad[id] || 0 }; });
       if (d && H.guad[d.id]) righe.push({ id: d.id, nome: d.nome, pts: H.guad[d.id], dis: true });
-      if (motivo === "tempo") msg("sys", "⏰ Tempo scaduto! La parola era «" + parola + "»");
-      else if (motivo === "via") msg("sys", "La parola era «" + parola + "»");
-      else if (motivo === "vuoto") msg("sys", "😴 Nessun disegno: si passa al prossimo. Era «" + parola + "»");
-      else if (motivo === "lettere") msg("sys", "🔤 Lettere sulla lavagna! Zero punti a " + (d ? d.nome : "chi disegnava") + ". Era «" + parola + "»");
-      else msg("sys", "Indovinata da tutti! Era «" + parola + "»");
-      // chi disegna dopo (per dirlo a tutti)
-      var prossimo = null, gi = H.giro, ix = H.idx;
-      for (var n = 0; n < H.ordine.length + 1; n++) {
-        ix++; if (ix >= H.ordine.length) { ix = 0; gi++; }
-        if (gi > H.giri) break;
-        var q = pById(H.ordine[ix]); if (q && !q.via) { prossimo = q; break; }
+      if (H.tratti.length) { H.album = H.album || []; H.album.push({ turno: H.turno, parola: parola, nome: d ? d.nome : "…", id: H.disegnatore, tratti: H.tratti }); }   // per la galleria di chi non c'era
+      if (motivo === "tempo") msg("sys", "⏰ Tempo scaduto! La parola era «" + bella(parola) + "»");
+      else if (motivo === "via") msg("sys", "La parola era «" + bella(parola) + "»");
+      else if (motivo === "vuoto") msg("sys", "😴 Nessun disegno: si passa al prossimo. Era «" + bella(parola) + "»");
+      else if (motivo === "lettere") msg("sys", "🔤 Lettere sulla lavagna! Zero punti a " + (d ? d.nome : "chi disegnava") + ". Era «" + bella(parola) + "»");
+      else msg("sys", "Indovinata da tutti! Era «" + bella(parola) + "»");
+      // chi disegna dopo (per dirlo a tutti): solo in questo giro (al giro dopo prima si scelgono le parole)
+      var prossimo = null, ix = H.idx;
+      for (var n = 0; n < H.ordine.length; n++) {
+        ix++; if (ix >= H.ordine.length) break;
+        var q = pById(H.ordine[ix]); if (q && !q.via && H.piano && H.piano.parole[q.id]) { prossimo = q; break; }
       }
-      H.ultimo = { parola: parola, righe: righe, tutti: motivo === "tutti", lettere: motivo === "lettere", nostra: !!H.parolaNostra, prossimo: prossimo ? prossimo.id : null, prossimoNome: prossimo ? prossimo.nome : null };
+      var nuovoGiro = !prossimo && H.giro < H.giri ? H.giro + 1 : 0;
+      H.ultimo = { parola: parola, righe: righe, tutti: motivo === "tutti", lettere: motivo === "lettere", nostra: !!H.parolaNostra, fuoco: !!H.fuoco, nuovoGiro: nuovoGiro, prossimo: prossimo ? prossimo.id : null, prossimoNome: prossimo ? prossimo.nome : null };
       H.fase = "punti"; H.parola = parola;
       bd();
       H.to = setTimeout(prossimoTurno, PUNTI_MS);
+    }
+    // i disegni della partita a chi non li ha (to = un telefono; null = a tutti, per chi guarda col link e non può chiederli)
+    function mandaAlbum(to, turni) {
+      if (to && !pById(to) && H.guardano.indexOf(to) < 0) return;
+      (H.album || []).forEach(function (a) {
+        if (Array.isArray(turni) && turni.indexOf(a.turno) < 0) return;
+        var m = { t: "gal", pid: H.partitaId, turno: a.turno, parola: a.parola, nome: a.nome, id: a.id, tratti: a.tratti };
+        if (to) m.to = to;
+        rete.inviaVeloce(m);
+      });
     }
     function fine() {
       ferma();
@@ -1615,6 +1886,9 @@
         .concat(uo.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, via: true, pos: 1 + ro.length + uo.filter(function (q) { return q.punti > p.punti; }).length }; }));
       H.fase = "fine"; H.disegnatore = null; H.prossimi = [];
       bd();
+      // chi guarda col link non può chiedere i disegni: se c'è qualcuno che guarda, li mando a tutti (chi li ha già li ignora)
+      var pub = null; try { pub = rete && rete._sv && rete._sv.pubblico; } catch (e) {}
+      if (pub && typeof pub === "object" && Object.keys(pub).length) setTimeout(function () { if (H.fase === "fine") mandaAlbum(null); }, 600);
       if (t.risultato) t.risultato(H.classifica.map(function (r) { return { nome: r.nome, pos: r.pos }; }));   // per il torneo online
     }
     function nuova() {   // "Nuova partita": tutti tornano nella saletta, stessi amici
@@ -1679,6 +1953,7 @@
       rete.inviaVeloce({ t: "disegno", to: id, turno: H.turno, q: H.q || 0, tratti: H.fase === "disegno" ? H.tratti : [], omini: mappaOmini() });
       if (id === H.disegnatore) privato(id, H.fase === "scelta" ? { t: "priv", opzioni: H.opzioni, nostre: H.opzNostre } : { t: "priv", parola: H.parola });
       else if (sa(id)) privato(id, { t: "priv", parola: H.parola });   // l'aveva già indovinata
+      if (H.fase === "scelte") mandaParole(id);   // la scelta del giro: le sue 3 parole (e quella già scelta)
     }
 
     var cbH = {
@@ -1719,9 +1994,13 @@
       onAnnulla: function (id) { if (S.rete) S.rete.invia({ t: "annulla", id: id }); },
       onPulisci: function () { if (S.rete) S.rete.invia({ t: "pulisci" }); },
       onRipristina: function () { if (S.rete) S.rete.invia({ t: "ripristina" }); },
-      onScegli: function (i) { if (S.rete) S.rete.invia({ t: "scegli", i: i }); },
+      onScegli: function (i) {
+        if (S.vm && S.vm.fase === "scelte" && S.priv.turno === S.vm.turno) { S.priv.i = i; if (S.vista) S.vista.aggiorna(S.vm, privDi(S.vm)); }   // (si vede subito)
+        if (S.rete) S.rete.invia({ t: "scegli", i: i });
+      },
       onProva: function (x) { if (S.rete) S.rete.invia({ t: "prova", x: x }); },
-      onLettere: function () { if (S.rete) S.rete.invia({ t: "lettere" }); }
+      onLettere: function () { if (S.rete) S.rete.invia({ t: "lettere" }); },
+      onGalleria: function (turni) { if (S.rete && !t.guarda) S.rete.invia({ t: "gal", turni: turni.slice(0, 40) }); }
     };
     function mandaJoin() { S.ultJoin = Date.now(); S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : mioAvatar(S.nome), viste: vistePerJoin() }); }
     // sono nella foto? se no (dato per uscito, tolto alla "Nuova partita"…) richiedo di entrare, al massimo ogni 2 secondi
@@ -1733,6 +2012,7 @@
       return !!io && !io.via;
     }
     function privDi(vm) {
+      if (vm && vm.fase === "scelte") return S.priv.turno === vm.turno ? S.priv : null;   // le mie 3 parole del giro
       if (!vm || S.priv.turno !== vm.turno) return null;
       if (vm.disegnatore === S.myId) return S.priv;
       var io = vm.players.filter(function (p) { return p.id === S.myId; })[0];
@@ -1792,7 +2072,8 @@
             if (m.vm.fase === "lobby") m.vm.players.forEach(function (p) { if (p.omino) S.omini[p.id] = p.omino; });
             if (!ciSono(m.vm) && Date.now() - S.ultJoin > 2000) mandaJoin();
             mostra(m.vm);
-          } else if (!S.vista) return;
+          } else if (m.t === "gal") prendiGal(m);   // un disegno per la galleria (anche a classifica finale, quando la lavagna non c'è più)
+          else if (!S.vista) return;
           else if (m.da === S.myId && (m.t === "tr" || m.t === "annulla" || m.t === "pulisci" || m.t === "disegno")) return;   // il mio disegno: ce l'ho già
           else if ((m.t === "tr" || m.t === "annulla" || m.t === "pulisci") && S.vm && m.n < S.vm.turno) return;   // un pezzo del turno prima arrivato tardi
           else if (m.t === "tr") { controllaNumero(m); S.vista.tratto(m); }
@@ -1808,7 +2089,7 @@
           else if (m.t === "sa") S.vista.sa(m);
           else if (m.t === "priv") {
             if (S.priv.turno !== m.n) S.priv = { turno: m.n, parola: null, opzioni: null };
-            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; segnaVisteOspite(m.opzioni); }
+            if (m.opzioni) { S.priv.opzioni = m.opzioni; S.priv.nostre = Array.isArray(m.nostre) ? m.nostre : null; S.priv.dif = Array.isArray(m.dif) ? m.dif : null; if (m.i != null) S.priv.i = m.i; segnaVisteOspite(m.opzioni); }
             if (m.parola) S.priv.parola = m.parola;
             if (S.vm) S.vista.aggiorna(S.vm, privDi(S.vm));
           }
@@ -1855,15 +2136,18 @@
     soloOnline: true,
     etichettaGiocatori: "🔗 Online · 2–10",
     regole: [
-      "A turno uno di voi <b>disegna</b>: sceglie una parola tra 3 e la disegna sulla lavagna. Gli altri vedono il disegno comparire in tempo reale.",
+      "All'inizio di ogni giro <b>tutti insieme</b> scegliete cosa disegnare: ognuno ha 3 parole sue, diverse da quelle degli altri (chi non sceglie in tempo ne prende una a caso). Appena avete scelto tutti si parte.",
+      "Poi a turno uno di voi <b>disegna</b> la sua parola sulla lavagna, uno dopo l'altro: gli altri vedono il disegno comparire in tempo reale.",
       "Chi indovina <b>scrive la risposta in chat</b> (vale anche dentro una frase, al plurale o con un sinonimo: «è un'auto!»). Se è giusta non la vede nessuno: compare solo «Marco ha indovinato!». Se ci sei quasi, il gioco lo dice solo a te.",
       "Punti: chi indovina prende <b>tanti punti quanti secondi mancano</b> (indovini con 57 secondi sul timer? +57), e il primo <b>+10</b>. Chi disegna prende una parte di ogni risposta giusta: <b>più amici indovinano, più punti</b> (da 6 giocatori in su una volta e mezza, perché disegna poche volte).",
       "Quando ha indovinato più di metà del gruppo, restano <b>20 secondi</b>. Chi ha già indovinato vede la parola e può chiacchierare con chi la sa.",
       "Chi disegna ha 17 colori (il bianco e 4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
-      "Il tempo è poco: mentre passa si scoprono alcune lettere della parola.",
+      "Il tempo è poco: mentre passa si scoprono alcune lettere della parola (mai tutte).",
+      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: nella scelta ha la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
+      "A fine partita la <b>galleria</b> coi disegni di tutti: si toccano per vederli grandi, e si possono <b>salvare</b> o <b>mandare</b> agli amici.",
       "Chi disegna <b>non può scrivere lettere o numeri</b> sulla lavagna. Se lo fa, gli altri toccano <b>«🔤 Ha scritto!»</b>: quando lo dice più di metà di chi indovina, il turno finisce e chi disegnava prende 0 punti (da 3 giocatori in su).",
       "Le parole uscite non tornano per 30 giorni (le ricorda il telefono di chi apre la partita).",
-      "📝 <b>Le nostre parole</b>: nelle regole (⚙️) l'host può scrivere le parole del vostro gruppo (nomi di amici, posti, battute). Restano salvate sul suo profilo e si giocano <b>mescolate</b> alle altre (una delle 3 scelte è vostra, col 📝) o <b>solo quelle</b>.",
+      "📝 <b>Le nostre parole</b>: nelle regole (⚙️) l'host può scrivere le parole del vostro gruppo (nomi di amici, posti, battute). Restano salvate sul suo profilo e si giocano <b>mescolate</b> alle altre (una delle 3 parole di ognuno è vostra, col 📝) o <b>solo quelle</b>.",
       "Dopo tutti i giri vince chi ha <b>più punti</b>."
     ],
     // la riga "📜 Si gioca così" della saletta
@@ -1923,7 +2207,7 @@
         conta.textContent = !n ? "Ancora nessuna parola: si gioca con quelle del gioco." :
           (n === 1 ? "1 parola vostra" : fmtN(n) + " parole vostre") +
           (m === "no" ? " · per ora non si usano" : m === "solo" && n < 3 ? " · con «Solo le nostre» ne servono almeno 3: le altre le mette il gioco" :
-            m === "solo" ? " · più ne scrivete, meno si ripetono" : " · una delle 3 scelte è vostra");
+            m === "solo" ? " · a ogni giro ognuno ne ha 3 sue: se non bastano per tutti, le altre le mette il gioco" : " · una delle 3 scelte è vostra");
       }
       function disegnaLista() {
         while (elenco.firstChild) elenco.removeChild(elenco.firstChild);

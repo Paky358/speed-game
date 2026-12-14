@@ -3,3 +3,49 @@
 Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né riassunto. Le decisioni nuove su questo argomento si scrivono qui (in fondo, con la data), non in AGENTS.md.
 
 - **🤥 La Balla Colossale** (1-2 nov 2026, chat «🎤 La Balla Colossale», novità v295; il nostro Fibbage): la notizia è la **prima pagina** del giornale «Il Colossale» (titolo in Playfair Display Black, licenza OFL, dentro balla.js; MAI corsivo né scritto a mano: risposte col carattere dell'app). **«🔥 La Balla Finale»**: l'ultima notizia ha due buchi (`data/balla-finale.js`, due "___"; la risposta sono i due pezzi attaccati con « ‖ », si legge «pezzo / pezzo»), punti tripli, 100 s online. **«🎯 Sceglie chi è ultimo»** (regola dell'host, accesa di partenza): prima di ogni notizia chi ha meno punti sceglie l'argomento tra 3 (campo `cat` di ogni notizia: animali, storia, italia, scienza, mondo, spettacolo, invenzioni), 12 s online poi a caso. Notizie buone = vere, incredibili, pezzo mancante che non si indovina dalla frase; le «la sanno in tanti» si tengono (il proprietario non sapeva del polpo né della Torre Eiffel), via solo le strafamose. NON fatti (decisione del proprietario): «Aiutami a mentire», la rimonta, la foto della serata. Prove ballaN1, ballaN2 in `migliora/balla.js`.
+
+## 🔁 Il ripasso del 14 dic 2026 (chat del ripasso, dal Cervello; novità v610)
+Il ripasso (foto e rapporto in `D:/SG-balla-prove/ripasso/`) ha trovato uno spoiler nello svelamento, tempi morti e difetti di misura. Il Cervello ha dato l'ok a costruire tutto tranne lo svelamento nuovo, che decide il proprietario.
+- **Tempi** (`durataNotizia`, `durataRisposte`, `durataVoti`, `durataPunti`, `SEC_CLASSIFICA` in balla.js):
+  - la notizia dura 3,5 s, più 2 s con «Parliamo di…» e più 2-2,6 s all'ultimo round (si legge comunque sul foglio dove si scrive);
+  - le risposte compaiono più svelte e i voti hanno meno attesa in fondo;
+  - la classifica del round dura 7 s (prima 12) e i punti sui riquadri sono più svelti;
+  - la scelta dell'argomento dura 12 s veri (prima, col margine della telecamera, 16-18 s) e l'argomento scelto resta a vista 1,4 s.
+  - La durata della rivelazione si sistema con lo svelamento nuovo.
+- **Balla d'oro** (`calcolaOro`): UNA sola a round. Servono almeno 2 😂 (con 3 giocatori ne basta 1). A pari 😂 vince la balla che ha ingannato più amici; se sono pari anche lì, niente Balla d'oro. Si vede dentro la classifica del round (`.bc-oro-cl`). Solo l'ultimo round, che va dritto al podio, ha ancora la sua schermata.
+- **Due balle uguali**: alla rivelazione compare «🤝 Stessa balla! L'hanno scritta in due: …»; nella lista delle balle senza voti c'è «🤝 … · stessa balla».
+- **«Parliamo di te»**: chi scrive la verità del protagonista vede lo stesso avviso di sempre («Troppo vicina alla risposta vera»). Prima vedeva «È proprio la risposta di Luca!», che gliela confermava.
+- **😂 per chi guarda col link**: il collegamento di chi guarda butta le mosse del gioco; la Balla gli lascia passare solo `ride` (`mosseGuarda` in js/cuore/rete.js, un'opzione nuova di `SGNet.entra`). L'host conta i 😂 di chiunque non sia un giocatore uscito.
+- **Misure**:
+  - il maxischermo tiene libero il posto della barra in basso e della targhetta «👀 Guardi» (`limiteBasso`, `rifaiSch` dopo ogni barra di attesa);
+  - l'annuncio «Parliamo di…» non copre più i nomi (`con-terzo`);
+  - il tabellone toglie prima la testata del giornale, poi i nomi di chi ha finito, e solo per ultimo rimpicciolisce le risposte (a chi guardava arrivavano a 12 px); sui telefoni alti cresce fino a circa 25 px (`data-fsmax`);
+  - con più persone pari in testa la classifica dice «Paky, Luca e Sara appaiati in testa!» (o «Tutti appaiati in testa!»);
+  - sui telefoni alti le cose crescono con l'altezza (argomenti, notizia del foglio, penna, classifica, podio); sui telefoni piccoli restano come prima.
+- **🖥️ Sul computer** (`PC_LARGO` e `CSS_PC` in balla.js, la stessa media di `SG.computer()`): la colonna è larga fino a 1.180 px, i riquadri fino a 820 px e le scritte sono più grandi. Niente zoom né transform. Telefoni e tablet non cambiano.
+- **Notizie** (da 746 a 733; la regola del 1 nov resta: «quelle che la sanno in tanti si tengono, via solo le strafamose»):
+  - via 6 strafamose: orche-delfini, Leonardo al contrario, Mole-sinagoga, Isole Sandwich-Hawaii, pizza Margherita-regina, Venezia sui pali;
+  - via 7 che si indovinano dalla frase: il fantino morto, le scope delle streghe, il muco delle missine, Video Killed the Radio Star, gli appunti radioattivi di Curie, le capre del caffè, lo stetoscopio per pudore;
+  - corrette 4 notizie: i vestiti all'asta erano della moglie di Marco Aurelio; gli occhi marroni «più di diecimila anni fa»; il berretto del 1571 «sopra i sette anni»; la signora georgiana «che secondo la polizia scavava in cerca di rame»;
+  - nuove balle della redazione dove la verità si riconosceva dalla forma (lunghezza, numeri, stile): 27 notizie.
+  - Controllo fatto da 2 aiutanti Sonnet su tutte le 746 notizie, senza web, e prima da 1 aiutante col web su 30 a caso.
+- **NON fatto** (deciso il 1 nov e ribadito il 14 dic): la rimonta, la foto della serata da mandare, i punti alla redazione. («Aiutami a mentire» poi deciso SÌ, solo per chi è ultimo: vedi sotto)
+
+## 🔍 Lo svelamento nuovo e «🙏 Aiutami a mentire» (14 dic 2026, notte; novità v611)
+Il proprietario, dal Cervello: «Mi piacciono questi miglioramenti che vuoi apportare, fai lavorare la chat».
+- **Lo svelamento** (`pianoRivela`, `mostraScelta`, `mostraDuello`, `timbra` in balla.js):
+  - niente più tabellone coi voti prima: dopo il voto si va dritti alle risposte;
+  - le balle si scoprono UNA alla volta, in un ordine mescolato da chi tiene la partita. Su ognuna, «Chi l'ha votata?»: i gettoni uno alla volta (0,45 s), poi il timbro «BALLA DI …» (o «della redazione») coi punti. Quelle senza voti passano in circa un secondo, mai in gruppo. Niente «Balla N di M»;
+  - **il finale a due**: alla fine restano la verità e una balla, una sopra l'altra (sul computer una accanto all'altra), in ordine a caso. I gettoni su tutte e due, «🤔 Quale sarà la verità?», poi i due timbri insieme («VERITÀ!» e «BALLA DI …»), con una vibrazione. La balla del finale è di solito la più votata, ma 3 volte su 10 un'altra votata, così la regola non si indovina; se nessuna balla ha voti, una a caso;
+  - fino ai timbri biglietti, scritte e tempi sono identici: il bordo verde della verità e il posto per il 😂 non si vedono prima;
+  - con 2 sole risposte si va dritti al finale a due.
+- **Online**: la foto della rivelazione dice solo quello che si è già scoperto. Mai i voti di tutti né le risposte con «vera» o «autori»; del finale a due, prima dei timbri, solo chi le ha votate (due passi: `passo === nPre` i gettoni, poi i timbri). Chi rientra o arriva tardi riparte dal passo dov'è, senza il seguito. La prova balla2 legge la foto a ogni passo.
+- **Durata**: in una partita in 4 + chi guarda, con «Che balla!», la rivelazione è durata 18-22 s (prima 22-31 s, più 4-6 s di tabellone coi voti).
+- **🙏 «Aiutami a mentire»** (`pianoAiuti`, `casaSenza`; idea del proprietario: «possiamo farlo apparire giusto a uno, tipo all'ultimo»):
+  - il tasto compare nel foglio solo a chi è ultimo in classifica, dal secondo round;
+  - se gli ultimi sono più d'uno, a ognuno balle diverse; se sono tutti pari, a nessuno;
+  - chi lo tocca riceve 2 balle pronte (la scelta finisce nel campo e si può anche cambiare). Vale come una balla sua, a punti pieni, e nessuno lo sa;
+  - le balle sono quelle della redazione per quella notizia: ogni notizia (733), ogni domanda sugli amici (140) e ogni Balla Finale (114) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
+  - le balle date a chi ha toccato il tasto (la scelta e quella scartata) non tornano in tavola come balle della redazione. Se nessuno lo tocca restano alla redazione;
+  - online le balle partono solo quando si tocca il tasto, solo per quel telefono (`aiuto` → messaggio privato). Nella foto c'è solo chi può chiedere l'aiuto (`o.aiuto`).
+- Restano **NO**: la foto della serata da mandare e i punti alla redazione.

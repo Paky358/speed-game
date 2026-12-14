@@ -121,22 +121,24 @@
     return inp;
   }
   function chiudiRegole(P) { if (!W.clicca(P, /✅ Fatto/, ".sl-velo button")) no("non trovo «✅ Fatto» nelle regole"); }
-  // una partita fino alla fine: chi disegna sceglie la prima parola, gli altri scrivono l'altro modo di dirla (se c'è)
+  // una partita fino alla fine: a ogni giro tutti scelgono insieme (13 dic 2026) la prima parola vostra (se c'è), gli altri scrivono l'altro modo di dirla
   async function giocaScara(X, controllo) {
-    var C = X.C, fino = Date.now() + 160000, parola = {}, detto = {}, scelte = {};
+    var C = X.C, fino = Date.now() + 160000, parola = {}, detto = {}, scelte = {}, scelto = {}, tutte = [];
     while (Date.now() < fino && vm(C).fase !== "fine") {
       var v = vm(C), chi = nomeDiId(v.disegnatore, X.nomi);
-      if (v.fase === "scelta" && chi && !parola[v.turno]) {
-        var bb = W.finestra(chi).document.querySelectorAll(".sb-scelte button");
-        if (bb.length === 3) {
-          scelte[v.turno] = [].map.call(bb, function (b) { return { w: b.firstChild.textContent, nostra: b.classList.contains("nostra"), segno: !!b.querySelector(".sb-nostra") }; });
-          if (controllo) controllo(v, scelte[v.turno], chi);
-          parola[v.turno] = scelte[v.turno][0].w; tocca(W.finestra(chi), bb[0]);
-        }
-      }
+      if (v.fase === "scelte") X.nomi.forEach(function (n) {
+        var k = v.giro + n; if (scelto[k]) return;
+        var w = W.finestra(n), bb = w ? w.document.querySelectorAll(".sb-scelte button") : [];
+        if (bb.length !== 3) return;
+        var sc = scelte[k] = [].map.call(bb, function (b) { return { w: (b.dataset.w || b.firstChild.textContent), nostra: b.classList.contains("nostra"), segno: !!b.querySelector(".sb-nostra") }; });
+        if (controllo) controllo(v, sc, n);
+        var i = Math.max(0, sc.findIndex(function (s) { return s.nostra; }));
+        scelto[k] = sc[i].w; sc.forEach(function (s) { tutte.push(s); }); tocca(w, bb[i]);
+      });
+      if (v.fase === "disegno" && chi && !parola[v.turno] && scelto[v.giro + chi]) parola[v.turno] = scelto[v.giro + chi];
       if (v.fase === "disegno" && parola[v.turno]) {
         var vj = JSON.stringify(v);
-        (scelte[v.turno] || []).forEach(function (s) { if (vj.indexOf(s.w) >= 0 && !(X.svelate || {})[s.w]) no("la parola «" + s.w + "» è nella foto che vedono tutti mentre si disegna"); });
+        tutte.forEach(function (s) { if (vj.indexOf(s.w) >= 0 && !(X.svelate || {})[s.w]) no("la parola «" + s.w + "» è nella foto che vedono tutti mentre si disegna"); });
         X.nomi.forEach(function (n) {
           if (n === chi || detto[v.turno + n]) return;
           detto[v.turno + n] = 1;
@@ -217,7 +219,8 @@
     W.clicca(P, /Comincia/);
     var misurato = false, misure = "";
     var r = await giocaScara(X, function (v, sc, chi) {
-      if (sc.some(function (s) { return !s.nostra || !s.segno || !NOSTRE.hasOwnProperty(s.w); })) no("con «Solo le nostre» a " + chi + " escono scelte non vostre: " + sc.map(function (s) { return s.w + (s.nostra ? "📝" : ""); }).join(", "));
+      // (13 dic 2026: con 3 parole vostre e 3 giocatori se ne dà una a testa, le altre le mette il gioco)
+      if (sc.some(function (s) { return s.nostra && (!s.segno || !NOSTRE.hasOwnProperty(s.w)); }) || !sc.some(function (s) { return s.nostra; })) no("con «Solo le nostre» a " + chi + " le scelte vostre non tornano: " + sc.map(function (s) { return s.w + (s.nostra ? "📝" : ""); }).join(", "));
       if (!misurato) { misurato = chi; }
     });
     var ok = Object.keys(r.ultimi).map(function (k) { return r.ultimi[k]; });
@@ -226,7 +229,7 @@
       if (!u.nostra) no("ai punti la parola «" + u.parola + "» non è segnata come vostra");
       if ((u.righe || []).filter(function (x) { return !x.dis; }).length < 2) no("«" + u.parola + "»: l'altro modo di dirla (" + NOSTRE[u.parola] + ") non vale (" + JSON.stringify(u.righe) + ")");
     });
-    nota(N, "3 turni, tutte vostre, indovinate con «Giuseppe», «vespa», «Ibizza»");
+    nota(N, "3 turni, una parola vostra a testa, indovinate con «Giuseppe», «vespa», «Ibizza»");
     // la classifica arriva a tutti
     if (!await W.aspetta(function () { return /Classifica finale/.test(T(W.finestra("Luca"))); }, 6000)) no("Luca non vede la classifica");
     // 2ª partita: «Mescolate» (cambiate dall'host nelle regole: onRegole) → una sola delle 3 è vostra
@@ -236,9 +239,9 @@
     if (!await W.aspetta(function () { return vm(C).nostreModo === "mix"; }, 3000)) no("le regole cambiate non arrivano («mix»)");
     await W.aspetta(function () { return X.nomi.every(function (n) { return n === "Paky" || A.dentro(W.finestra(n)); }); }, 5000);
     W.clicca(P, /Comincia/);
-    if (!await W.aspetta(function () { return vm(C).fase === "scelta"; }, 6000)) no("la 2ª partita non comincia");
-    // misure delle 3 scelte (parole lunghe) a 360x640 e 412x915 sul telefono di chi disegna
-    var chi = nomeDiId(vm(C).disegnatore, X.nomi);
+    if (!await W.aspetta(function () { return vm(C).fase === "scelte"; }, 6000)) no("la 2ª partita non comincia");
+    // misure delle 3 scelte (parole lunghe) a 360x640 e 412x915 sul telefono di Luca
+    var chi = "Luca";
     await W.aspetta(function () { return W.finestra(chi).document.querySelectorAll(".sb-scelte button").length === 3; }, 4000);
     misure = await misura(chi, ".sb-scelte button, .sb-righe", "la scelta della parola");
     var r2 = await giocaScara(X, function (v, sc, chi2) {
@@ -258,13 +261,17 @@
     var fino = Date.now() + 90000, fatto1 = false, fatto2 = false, detto = {};
     while (Date.now() < fino && vm(C).fase !== "fine" && !(fatto1 && fatto2)) {
       var v = vm(C), chi = nomeDiId(v.disegnatore, X.nomi);
-      if (v.fase === "scelta" && chi && chi !== "Paky" && !fatto1) {
-        await W.aspetta(function () { return W.finestra(chi).document.querySelectorAll(".sb-scelte button").length === 3; }, 4000);
+      if (v.fase === "scelte" && !fatto1) {   // (13 dic 2026: si sceglie tutti insieme; Luca ricarica mentre sceglie)
+        chi = "Luca";
+        await W.aspetta(function () { return X.nomi.every(function (n) { return W.finestra(n).document.querySelectorAll(".sb-scelte button").length === 3; }); }, 4000);
+        var prima = [].map.call(W.finestra(chi).document.querySelectorAll(".sb-scelte button"), function (b) { return b.firstChild.textContent + (b.querySelector(".sb-nostra") ? "📝" : ""); }).join(",");
         await W.ricarica(chi);
-        var ok = await W.aspetta(function () { var bb = W.finestra(chi).document.querySelectorAll(".sb-scelte button.nostra .sb-nostra"); return bb.length === 3; }, 8000);
-        if (!ok && vm(C).fase === "scelta") no(chi + " ha ricaricato mentre sceglieva e non ritrova le 3 scelte col 📝 («" + T(W.finestra(chi)).slice(0, 80) + "»)");
-        if (ok) { fatto1 = true; nota(N, chi + " ricarica mentre sceglie: ritrova le 3 scelte col 📝"); tocca(W.finestra(chi), W.finestra(chi).document.querySelector(".sb-scelte button")); }
+        var dopo = null, ok = await W.aspetta(function () { var bb = W.finestra(chi).document.querySelectorAll(".sb-scelte button"); if (bb.length !== 3) return false; dopo = [].map.call(bb, function (b) { return b.firstChild.textContent + (b.querySelector(".sb-nostra") ? "📝" : ""); }).join(","); return dopo === prima; }, 8000);
+        if (!ok && vm(C).fase === "scelte") no(chi + " ha ricaricato mentre sceglieva e non ritrova le sue 3 scelte (prima " + prima + ", dopo " + dopo + ")");
+        if (ok) { fatto1 = true; nota(N, chi + " ricarica mentre sceglie: ritrova le sue 3 scelte, 📝 compreso (" + prima + ")"); }
+        X.nomi.forEach(function (n) { var w = W.finestra(n), b = w.document.querySelector(".sb-scelte button.nostra") || w.document.querySelector(".sb-scelte button"); if (b) tocca(w, b); });
       }
+      if (v.fase === "scelte" && fatto1) X.nomi.forEach(function (n) { var w = W.finestra(n), b = w.document.querySelector(".sb-scelte button:not(.on)"); if (b && !w.document.querySelector(".sb-scelte button.on")) tocca(w, b); });
       v = vm(C); chi = nomeDiId(v.disegnatore, X.nomi);
       if (v.fase === "disegno" && !fatto2) {
         var altro = X.nomi.filter(function (n) { return n !== chi && n !== "Paky"; })[0];

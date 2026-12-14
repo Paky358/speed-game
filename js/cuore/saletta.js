@@ -284,8 +284,14 @@
         // (l'host prima conferma, con la finestra al centro dell'app: la stanza si chiude per tutti)
         function esci() { SL.ultimo = null; var oo = U2 && U2.o && U2.o.onEsci ? U2.o : o; if (oo.onEsci) oo.onEsci(); }
         if (!o.host) return esci();
-        // (la Sala con un amico che può tenerla: "👑 Passa la Sala a Giulia" / "🚪 Chiudi per tutti" / "Resta")
         var oS = (U2 && U2.o) || o;
+        // 🎮 (14 dic 2026, #81) la saletta di un gioco della Sala: prima «Cambia gioco» (tutti restano nella Sala e io scelgo
+        // il prossimo), poi «Chiudi la stanza» (quella di questo gioco: tutti nella Sala, come prima), poi «Resta». Mai chiusa per un tocco
+        if (oS.cambiaGioco) return cuore.chiediScelta("Cosa vuoi fare?", "La Sala resta aperta: gli amici restano dentro, nessuno deve rientrare col codice.", [
+          { testo: "🎮 Cambia gioco", classe: "btn-primario sl-cambia-si", fn: function () { var oo = (U2 && U2.o) || o; if (document.body.contains(s) && oo.cambiaGioco) oo.cambiaGioco(); } },
+          { testo: "🚪 Chiudi la stanza", classe: "btn-rosso", fn: function () { if (document.body.contains(s)) esci(); } }
+        ]);
+        // (la Sala con un amico che può tenerla: "👑 Passa la Sala a Giulia" / "🚪 Chiudi per tutti" / "Resta")
         if (oS.esciScelta) return oS.esciScelta(function () { if (document.body.contains(s)) esci(); });
         chiediConferma((U2 && U2.o && U2.o.confermaEsci) || o.confermaEsci || "Chiudere la stanza per tutti?", null, "Chiudi", function () { if (document.body.contains(s)) esci(); });
       } });
@@ -307,7 +313,10 @@
       } });
       U2.codEt = el("small", { text: "Codice" });
       U2.codBox = el("div", { class: "sl-cod" + (o.host ? "" : " ospite") }, [ U2.codEt, U2.cod ]);   // (il pallino dice se la stanza è aperta: solo per chi ospita)
-      s._contenuto.appendChild(el("div", { class: "sl-invito" }, [ U2.codBox, U2.link ]));
+      // 🎮 (14 dic 2026, #81) chi ospita un gioco della Sala: «Cambia gioco» accanto a «Invita» (si vede o no in aggiornaSaletta)
+      if (o.host && g.id !== "__sala") U2.bCambia = el("button", { class: "btn btn-fantasma sl-cambia", type: "button", hidden: "hidden", text: "🎮 Cambia gioco",
+        onclick: function () { var oo = U2.o || o; if (document.body.contains(s) && oo.cambiaGioco) oo.cambiaGioco(); } });
+      s._contenuto.appendChild(el("div", { class: "sl-invito" }, [ U2.codBox, U2.link, U2.bCambia || null ].filter(Boolean)));
     }
     U2.statoT = s.querySelector(".testa .sotto");   // il sottotitolo ("Sala di Paky"; per chi ospita anche lo stato)
     if (o.host) {
@@ -427,6 +436,7 @@
   function aggiornaSaletta(U, o, nuova) {
     U.o = o;
     if (o._rete) U.rete = o._rete;
+    if (U.bCambia && U.bCambia.hidden !== !o.cambiaGioco) { U.bCambia.hidden = !o.cambiaGioco; if (U.s) U.s.classList.toggle("con-cambia", !!o.cambiaGioco); }
     var gio = (o.giocatori || []).slice();
     // nei giochi della Sala: chi della Sala manca ancora (sagome grigie col suo nome, "Arrivano: 3 su 4", "Comincia senza Marco")
     var attesi = U.attesi = o._attesiDi ? (o._attesiDi(gio, U.rete && U.rete._sv) || []) : [];

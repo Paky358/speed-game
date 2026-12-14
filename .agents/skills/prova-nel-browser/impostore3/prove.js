@@ -182,7 +182,7 @@
     if (!await I3.passo("esito", 20000)) no("la mano non finisce");
     await W.dorme(800);
     var rp = Wo.document.querySelector(".im-punti");
-    if (!rp || !/spia non accusata \+2/.test(rp.textContent)) no("con la spia a fine mano non c'è la riga dei punti («" + (rp ? rp.textContent : "") + "»)");
+    if (!rp || !/se si salva \+2/.test(rp.textContent)) no("con la spia a fine mano non c'è la riga dei punti («" + (rp ? rp.textContent : "") + "»)");
     errori();
     return "spoglio: " + righe.map(function (r) { return r.nome + " " + (r.da || "—"); }).join(" · ") + " · riga dei punti: «" + rp.textContent + "»";
   } });
@@ -245,7 +245,7 @@
     await L.premi(/Vedi il risultato/);
     await W.dorme(400);
     var p = L.w().document.querySelector(".im-punti");
-    if (!p || !/spia non accusata \+2/.test(p.textContent)) no("con la spia a fine mano non c'è la riga dei punti");
+    if (!p || !/se si salva \+2/.test(p.textContent)) no("con la spia a fine mano non c'è la riga dei punti");
     if (!L.w().document.querySelector(".schermata.im-centro")) no("la fine mano non è al centro");
     errori();
     return "in 5 con la spia: un tentativo, riga «" + p.textContent + "»";

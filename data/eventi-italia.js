@@ -53,7 +53,7 @@
     { anno: 1872, titolo: "A Milano nasce la Pirelli", fatto: "Giovanni Battista Pirelli comincia con la gomma; le gomme per auto arrivano dopo." },
     { anno: 1906, titolo: "Vincenzo Lancia fonda la sua casa automobilistica", fatto: "A Torino: era un pilota della Fiat." },
     { anno: 1914, titolo: "A Bologna nasce la Maserati", fatto: "Il simbolo è il tridente della fontana del Nettuno, in piazza Maggiore." },
-    { anno: 1936, titolo: "Esce la Fiat 500 «Topolino»", fatto: "La prima piccola Fiat per tutti, a due posti." },
+    { anno: 1936, titolo: "Esce la Fiat 500 «Topolino»", fatto: "La piccola Fiat economica, a due posti." },
     { anno: 1948, titolo: "La Piaggio presenta l'Ape", fatto: "La Vespa con tre ruote e il cassone: per lavorare." },
     { anno: 1955, titolo: "Apre la metropolitana di Roma", fatto: "La prima linea va dalla stazione Termini all'EUR." },
     { anno: 1964, titolo: "Apre la metropolitana di Milano", fatto: "La linea rossa: da Sesto Marelli a Lotto." },

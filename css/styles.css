@@ -4680,7 +4680,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .st-tasto.st-password.da-fare{ box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.55); }
 /* 🎨 IL COLORE IN SALETTA (7 dic 2026, js/cuore/saletta.js coloriSaletta): sotto la stanza 20 pallini su due file; il mio con l'anello
    bianco, quelli degli altri con la loro emoji dentro (spenti, non si toccano), i liberi si toccano. Niente filtri, solo transform */
-.sl-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:6px 4px; padding:2px 6px; justify-items:center; }
+.sl-colori{ display:grid; grid-template-columns:repeat(10, 1fr); gap:6px 4px; padding:2px 6px 4px; justify-items:center; }   /* (14 dic 2026: 4 px sotto, quanto sporge la presa del dito dei pallini in basso: a 360x640 il centro scorreva di 2 px, prove 33 e 38) */
 .sl-colori[hidden]{ display:none; }
 .sl-col{ position:relative; width:100%; max-width:30px; aspect-ratio:1/1; border-radius:50%; border:0; padding:0; background:var(--c); cursor:pointer; display:flex; align-items:center; justify-content:center;
   box-shadow:inset 0 -3px 0 rgba(0,0,0,.22); font-size:14px; line-height:1; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .15s ease; }
@@ -4948,7 +4948,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-gente .pp-lim{ margin-left:auto; letter-spacing:.04em; text-transform:none; font-size:.74rem; font-weight:600; color:var(--o-tenue); }
 .oro .pp-gente .pp-lim.poco{ color:var(--o-oro-testo); font-weight:800; }
 .pp-gente-riga{ display:flex; align-items:flex-start; gap:4px; }
-.pp-fila{ flex:0 1 auto; min-width:0; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; }
+.pp-fila{ flex:0 1 auto; min-width:0; display:flex; flex-wrap:wrap; gap:4px 2px; }   /* (13 dic 2026) tanti giocatori: si va a capo, mai di lato (il quinto nome si tagliava) */
 .pp-fila::-webkit-scrollbar{ display:none; }
 .oro .pp-g, .oro .pp-piu{ flex:0 0 auto; width:56px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:2px 0 0; background:none; border:0; font:inherit; color:var(--o-testo); cursor:pointer; }
 .pp-disco{ width:44px; height:44px; display:block; }
@@ -4991,6 +4991,14 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pp.saletta-schermo .sl-cod{ display:none; }
 .pp.saletta-schermo .sl-invito{ grid-template-columns:1fr; }
 .pp.saletta-schermo .sl-link{ width:100%; }
+/* 🎮 (14 dic 2026, #81) «Cambia gioco» di chi tiene la Sala, accanto a «Invita»: vetro, mai il tasto pieno (quello è «Comincia») */
+.saletta-schermo .sl-invito .sl-cambia{ flex:0 0 auto; width:auto; margin:0; min-height:42px; padding:6px 14px; font-size:.95rem; font-weight:800; white-space:nowrap;
+  background:rgba(255,255,255,.1); color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16); }
+.saletta-schermo .sl-invito .sl-cambia[hidden]{ display:none; }
+.saletta-schermo.con-cambia .sl-invito .sl-link{ min-width:0; flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pp.saletta-schermo.con-cambia .sl-link{ width:auto; }
+@media (max-width:380px){ .saletta-schermo .sl-invito .sl-cambia{ padding-left:11px; padding-right:11px; font-size:.9rem; }
+  .saletta-schermo.con-cambia .sl-invito .sl-link{ padding-left:10px; padding-right:10px; font-size:.9rem; } }
 /* ⚙️ «Altre regole»: chiuse, da chiuse dicono quante sono cambiate */
 .oro .pp-regole .pp-riq.pp-altre{ padding:0; }
 .oro .pp-altre-t{ width:100%; display:flex; align-items:center; gap:5px; min-height:48px; padding:10px 12px; margin:0; background:none; border:0; border-radius:16px;

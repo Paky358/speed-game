@@ -1,5 +1,5 @@
 /* =========================================================
-   GIOCO — "L'Impostore"
+   GIOCO — "L'Infiltrato"
    Un telefono solo. Tutti ricevono la STESSA parola, tranne
    l'impostore, che non la sa (con l'aiutino riceve una parola
    SIMILE oppure solo la categoria). Da 4 giocatori può esserci
@@ -26,7 +26,14 @@
   // indizi e giri valgono solo online: "scritti" (di nascosto, svelati insieme) o "voce" (come sul telefono solo)
   // voto: "una" (si vota una volta, com'era) o "elim" (🔪 a eliminazione, alla Undercover); nimp: 1 o 2 impostori (2 solo a
   // eliminazione e da 7 giocatori); conosce: i due impostori si conoscono ("si") oppure no
-  var BASE = { aiuto: "simile", spia: "no", mani: 1, tempo: 0, cat: null, indizi: "scritti", giri: 2, voto: "una", nimp: 1, conosce: "si" };
+  // (13 dic 2026, il proprietario: «piace molto il fatto che oltre l'impostore ci sia uno che ha una parola simile… è comunque un
+  // civile»): di partenza c'è chi ha la parola simile e NON lo sa, e l'infiltrato sa solo il tema. mani: 0 = si gioca mano dopo mano
+  // («Un'altra mano» / «🏁 Basta così»); un numero solo dove la partita deve finire da sola. tema: null = «🎲 Tutti i temi»
+  var BASE = { aiuto: "categoria", spia: "nonsa", mani: 0, tempo: 0, tema: null, cat: null, indizi: "scritti", giri: 2, voto: "una", nimp: 1, conosce: "si" };
+  // 🎭 il nome di chi ha la parola simile (è un cittadino): UN posto solo, lo sceglie il proprietario. Le frasi lo usano così com'è,
+  // senza maschile e femminile che dipendono dal nome (es. «Avete scoperto la spia!», mai «Presa la spia!»)
+  var SIM = { ico: "🤫", nome: "Sosia", Nome: "Sosia", il: "il Sosia", Il: "Il Sosia", un: "un Sosia" };   // (13 dic 2026, il proprietario: «Sì, allora chiamano il sosia, non lo chiamano la spia»)
+  var VERS_REGOLE = 2;   // (13 dic 2026: le regole salvate prima avevano spia "no" e aiuto "simile" di partenza: si rileggono con quelle nuove)
   // online: quanti giocano e i tempi (in secondi) di ogni momento della mano
   var MIN_ON = 3, MAX_ON = 10;
   var T_INDIZIO = 45, T_LEGGI = 10, T_VOTO = 40, T_ULTIMA = 25, T_ESITO = 20, T_LIBERO = 300, T_FUORI = 12, T_BALLO = 15;
@@ -50,18 +57,58 @@
     }).filter(function (c) { return c.coppie.length; });
   }
 
+  // 🎲 i temi (13 dic 2026): le categorie dei dati riunite in 12 temi grandi (data/impostore-parole.js, SG_IMPOSTORE_TEMI). Un tema con
+  // spento (🌶️ Serata piccante) non entra in «Tutti i temi». Se i temi mancano, ogni categoria è un tema
+  function temi(cats) {
+    var T = window.SG_IMPOSTORE_TEMI, l = [];
+    (Array.isArray(T) ? T : cats.map(function (c) { return { id: c.id, icona: c.icona, nome: c.nome, cats: [c.id], spento: c.spento }; })).forEach(function (t) {
+      var cc = (t.cats || []).filter(function (id) { return cats.some(function (c) { return c.id === id; }); });
+      if (!cc.length) return;
+      var n = 0; cats.forEach(function (c) { if (cc.indexOf(c.id) >= 0) n += c.coppie.length; });
+      l.push({ id: t.id, icona: t.icona || "🏷️", nome: t.nome || t.id, cats: cc, spento: !!t.spento, n: n });
+    });
+    return l;
+  }
+  function temaDi(cats, id) { return id ? temi(cats).filter(function (t) { return t.id === id; })[0] || null : null; }
+  // le categorie in gioco: quelle del tema, oppure (🎲 Tutti i temi) tutte tranne le spente. R.cat: le regole di una volta
+  function catInGioco(cats, R) {
+    var T = temaDi(cats, R.tema);
+    if (T) return T.cats;
+    if (R.cat && R.cat.length) return R.cat;
+    return cats.filter(function (c) { return !c.spento; }).map(function (c) { return c.id; });
+  }
+  // il foglio dei temi: un tocco sceglie e chiude (il ✕ e il tasto indietro del telefono chiudono)
+  function foglioTemi(el, cats, ora, scelto) {
+    var velo, l = temi(cats), tutte = 0;
+    l.forEach(function (t) { if (!t.spento) tutte += t.n; });
+    function chiudi() { if (velo && velo.parentNode) velo.parentNode.removeChild(velo); }
+    function tasto(id, icona, nome, n) {
+      return el("button", { class: "im-tm" + ((ora || null) === id ? " si" : "") + (id === "serata" ? " pic" : ""), type: "button", onclick: function () { chiudi(); scelto(id); } }, [
+        el("span", { class: "im-tm-i", text: icona }), el("b", { text: nome }), el("small", { text: fmtN(n) + " coppie" })]);
+    }
+    var g = el("div", { class: "im-tm-g" }, [tasto(null, "🎲", "Tutti i temi", tutte)].concat(l.map(function (t) { return tasto(t.id, t.icona, t.nome, t.n); })));
+    velo = el("div", { class: "pp-velo oro im-tm-velo", onclick: function (e) { if (e.target === velo) chiudi(); } }, [
+      el("div", { class: "pp-foglio im-tm-f" }, [
+        el("div", { class: "pp-foglio-testa" }, [el("b", { text: "Il tema" }), el("button", { class: "pp-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi })]),
+        g, el("p", { class: "modulo-nota", style: "margin:0;text-align:center", text: "🌶️ Serata piccante esce solo se la scegliete." })])]);
+    document.body.appendChild(velo);
+  }
+
   // le regole scelte (anche quelle di una volta: "suggerimento" sì/no)
   function regoleDa(imp) {
     var r = {};
+    if (imp && imp.v == null && imp.spia === "no" && !imp.modo) { imp = Object.assign({}, imp); delete imp.spia; if (imp.aiuto === "simile") delete imp.aiuto; }   // (le vecchie di partenza)
     for (var k in BASE) r[k] = imp && imp[k] != null ? imp[k] : BASE[k];
     if (imp && imp.aiuto == null && imp.suggerimento === false) r.aiuto = "buio";
+    r.mani = +r.mani > 0 ? Math.min(20, Math.round(+r.mani)) : 0;
+    if (r.tema != null && typeof r.tema !== "string") r.tema = null;
     r.voto = r.voto === "elim" ? "elim" : "una";
     r.nimp = +r.nimp === 2 ? 2 : 1;
     r.conosce = r.conosce === "no" ? "no" : "si";
     return r;
   }
   // quanti impostori in una mano con n giocatori (2 solo a eliminazione e da 7) e se c'è posto per la spia (da 4; con 2 impostori da 8)
-  function quantiImp(R, n) { return R.voto === "elim" && R.nimp === 2 && n >= 7 ? 2 : 1; }
+  function quantiImp(R, n) { return R.nimp === 2 && n >= 7 ? 2 : 1; }   // (13 dic 2026: 2 infiltrati da 7 anche col voto una volta, non solo a eliminazione)
   function spiaPossibile(R, n, nImp) { return R.spia !== "no" && n >= (nImp > 1 ? 8 : 4); }
 
   // ---- suoni (tutti piccoli, col motore audio comune) ----
@@ -101,15 +148,15 @@
   // il segreto di un giocatore: cosa vede tenendo premuto
   function ruoloInfo(o) {   // o: { imp, spia, spiaSa, aiuto, parola, simile, cat (oggetto categoria), due (2 impostori), socio (il nome dell'altro, se vi conoscete) }
     if (o.imp) {
-      var x, chi = o.due ? "Sei un impostore!" : "Sei l'impostore!";
+      var x, chi = o.due ? "Sei un infiltrato!" : "Sei l'infiltrato!";
       if (o.aiuto === "simile") x = { su: chi + " La tua parola è simile ma diversa", grande: o.simile, giu: "Gli altri hanno un'altra parola: mimetizzati" };
-      else if (o.aiuto === "categoria") x = { su: chi + " Non hai la parola", grande: "🕵️ Impostore", giu: "Categoria: " + (o.cat ? o.cat.icona + " " + o.cat.nome : "?") + ". Ascolta e bluffa" };
-      else x = { su: chi + " Non hai la parola", grande: "🕵️ Impostore", giu: "Ascolta gli altri e bluffa" };
+      else if (o.aiuto === "categoria") x = { su: chi + " Non hai la parola", grande: "🕵️ Infiltrato", giu: "Categoria: " + (o.cat ? o.cat.icona + " " + o.cat.nome : "?") + ". Ascolta e bluffa" };
+      else x = { su: chi + " Non hai la parola", grande: "🕵️ Infiltrato", giu: "Ascolta gli altri e bluffa" };
       // con 2 impostori: chi è l'altro (solo se vi conoscete), una riga che resta a vista anche sulla carta piccola
-      if (o.due) x.socio = o.socio ? "🤝 L'altro impostore è " + o.socio : "👥 C'è un altro impostore: non sai chi";
+      if (o.due) x.socio = o.socio ? "🤝 L'altro infiltrato è " + o.socio : "👥 C'è un altro infiltrato: non sai chi";
       return x;
     }
-    if (o.spia && o.spiaSa) return { su: "Sei la spia! La tua parola è simile a quella degli altri", grande: o.simile, giu: "Mimetizzati e non farti votare" };
+    if (o.spia && o.spiaSa) return { su: "Sei " + SIM.il + "! La tua parola è simile a quella degli altri", grande: o.simile, giu: "Mimetizzati e non farti votare" };
     return { su: "La tua parola è", grande: o.spia ? o.simile : o.parola, giu: "Non dirla ad alta voce" };
   }
   // conti dei voti: il più votato DA SOLO viene accusato (col pareggio nessuno). voti[k] = chi ha votato k (indice) o null
@@ -122,12 +169,12 @@
   }
   // i punti della mano (spia = -1 se non c'è)
   function puntiMano(n, voti, imp, spia, accusato, indovinato) {
-    var scoperto = accusato === imp, p = [];
+    var imps = Array.isArray(imp) ? imp : [imp], p = [];
     for (var k = 0; k < n; k++) {
       var x = 0;
-      if (k === imp) x = !scoperto ? 3 : (indovinato ? 2 : 0);
+      if (imps.indexOf(k) >= 0) x = accusato !== k ? 3 : (indovinato ? 2 : 0);
       else {
-        if (voti[k] === imp) x += 2;
+        if (voti[k] != null && imps.indexOf(voti[k]) >= 0) x += 2;
         else if (spia >= 0 && voti[k] === spia) x += 1;
         if (k === spia && accusato !== k) x += 2;
       }
@@ -136,11 +183,12 @@
     return p;
   }
   function testiEsito(accusato, imp, spia, indovinato) {
-    if (accusato === imp && !indovinato) return { titolo: "Impostore scoperto!", icona: "✅", sotto: "E non ha indovinato la parola" };
-    if (accusato === imp) return { titolo: "Scoperto… ma ha indovinato!", icona: "🎯", sotto: "Si salva all'ultimo" };
-    if (spia >= 0 && accusato === spia) return { titolo: "Presa la spia!", icona: "🎭", sotto: "Ma l'impostore se la cava" };
-    if (accusato >= 0) return { titolo: "Avete accusato un innocente!", icona: "😇", sotto: "L'impostore l'ha fatta franca" };
-    return { titolo: "Pareggio nei voti!", icona: "🤝", sotto: "Così l'impostore si salva" };
+    var imps = Array.isArray(imp) ? imp : [imp], due = imps.length > 1, preso = accusato >= 0 && imps.indexOf(accusato) >= 0;
+    if (preso && !indovinato) return { titolo: "Infiltrato scoperto!", icona: "✅", sotto: due ? "Ma l'altro infiltrato se la cava" : "E non ha indovinato la parola" };
+    if (preso) return { titolo: "Scoperto… ma ha indovinato!", icona: "🎯", sotto: "Si salva all'ultimo" };
+    if (spia >= 0 && accusato === spia) return { titolo: "Avete scoperto " + SIM.il + "!", icona: SIM.ico, sotto: due ? "Ma gli infiltrati se la cavano" : "Ma l'infiltrato se la cava" };
+    if (accusato >= 0) return { titolo: "Avete accusato un innocente!", icona: "😇", sotto: due ? "Gli infiltrati l'hanno fatta franca" : "L'infiltrato l'ha fatta franca" };
+    return { titolo: "Pareggio nei voti!", icona: "🤝", sotto: due ? "Così gli infiltrati si salvano" : "Così l'infiltrato si salva" };
   }
   // le 6 parole dell'ultima possibilità: la giusta, la simile e altre della stessa categoria (se non bastano, da tutte)
   function scelteUltima(cats, cat, parola, simile) {
@@ -161,6 +209,34 @@
     if (a.replace(/ /g, "") === b.replace(/ /g, "")) return true;
     var pa = a.split(" ").map(radice), pb = b.split(" ").filter(function (w) { return w.length >= 3; }).map(radice);
     return pb.some(function (w) { return pa.indexOf(w) >= 0; });
+  }
+  // 🎬 LA RIVELAZIONE (13 dic 2026): «Sara era…», il rullo UGUALE per ogni esito (2 s; a eliminazione dalla seconda uscita della
+  // mano 1,2 s), poi il ruolo in grande. Parole che vanno bene per tutti (mai maschile o femminile indovinato dal nome)
+  var RULLO = 2000, RULLO_CORTO = 1200, RULLO_CARTA = 1200;
+  function scrittaRuolo(r, nImp) {
+    return r === "imp" ? (nImp > 1 ? "UN INFILTRATO! 🕵️" : "L'INFILTRATO! 🕵️") : r === "spia" ? SIM.il.toUpperCase() + "! " + SIM.ico : "INNOCENTE 😇";
+  }
+  function classeRuolo(r) { return r === "imp" ? "r-imp" : r === "spia" ? "r-spia" : "r-cit"; }
+  function vibraEsito() { vibra([40, 60, 40]); }
+  // le carte di fine mano, una alla volta: chi era l'infiltrato (se non si è già visto), chi aveva la parola simile (con le due
+  // parole grandi), altrimenti la parola. o = { imps: [nomi], impVisto, altro (con 2 infiltrati: uno già visto), sim: nome o null,
+  // parola, simile, aiuto, cat }. Torna { nodo, ms }: dopo ms è tutto svelato. vivo(): la schermata c'è ancora
+  function carteRivela(el, o, vivo) {
+    var nodo = el("div", { class: "im-rv" }), passi = [], ms = 150;
+    function carta(classe, pre, testo, parole, conRullo) {
+      var r = el("div", { class: "r", text: testo }), w = parole ? el("div", { class: "w" }, parole) : null;
+      var c = el("div", { class: "im-rv-c " + classe, style: "opacity:0" }, [el("div", { class: "p" + (conRullo ? " im-puntini" : ""), text: pre }), r, w]);
+      nodo.appendChild(c);
+      var t0 = ms;
+      passi.push([t0, function () { c.style.opacity = "1"; if (conRullo) rullo(); }]);
+      passi.push([t0 + (conRullo ? RULLO_CARTA : 0), function () { c.querySelector(".p").classList.remove("im-puntini"); r.classList.add("su"); if (w) w.classList.add("su"); if (conRullo) fanfara(true); }]);
+      ms = t0 + (conRullo ? RULLO_CARTA : 0) + 500;
+    }
+    if (!o.impVisto) carta("imp", o.altro ? "E l'altro infiltrato era" : o.imps.length > 1 ? "Gli infiltrati erano" : "L'infiltrato era", o.imps.join(" e ").toUpperCase() + " 🕵️", null, true);
+    if (o.sim) carta("spia", (o.impVisto ? SIM.Il : "E " + SIM.il) + " era", o.sim.toUpperCase() + " " + SIM.ico, [el("b", { text: o.parola }), el("i", { text: "↔" }), el("b", { text: o.simile })], true);
+    else carta("par", "La parola era", o.parola, o.aiuto === "simile" ? [el("i", { text: "l'infiltrato aveva" }), el("b", { text: o.simile })] : null, false);
+    passi.forEach(function (p) { setTimeout(function () { if (!vivo || vivo()) p[1](); }, p[0]); });
+    return { nodo: nodo, ms: ms };
   }
   function pulisciIndizio(s) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, 24); }
 
@@ -192,16 +268,16 @@
     });
     return p;
   }
-  // "Luca era un cittadino 😇" / "Luca era la spia 🎭" / "Luca era l'impostore 🕵️" (con 2 impostori: "un impostore")
+  // "Luca era un cittadino 😇" / "Luca era la spia 🎭" / "Luca era l'infiltrato 🕵️" (con 2 impostori: "un infiltrato")
   function fraseRuolo(nome, ruolo, nImp, tu) {
-    var r = ruolo === "imp" ? (nImp > 1 ? "un impostore 🕵️" : "l'impostore 🕵️") : ruolo === "spia" ? "la spia 🎭" : "un cittadino 😇";
+    var r = ruolo === "imp" ? (nImp > 1 ? "un infiltrato 🕵️" : "l'infiltrato 🕵️") : ruolo === "spia" ? SIM.il + " " + SIM.ico : "innocente 😇";
     return (tu ? "Tu eri " : nome + " era ") + r;
   }
   function testiFineElim(vince, nImp, indovinato, chiIndovina) {
     var tanti = nImp > 1;
-    if (vince === "cit") return { titolo: "Vincono i cittadini!", icona: "🎉", sotto: tanti ? "Tutti e due gli impostori sono fuori" : "L'impostore è fuori" };
-    if (indovinato) return { titolo: tanti ? "Vincono gli impostori!" : "Vince l'impostore!", icona: "🎯", sotto: (chiIndovina || "L'impostore") + " ha indovinato la parola all'ultimo" };
-    return { titolo: tanti ? "Vincono gli impostori!" : "Vince l'impostore!", icona: "🕵️", sotto: tanti ? "Sono rimasti tanti quanti i cittadini" : "Siete rimasti in due: l'ha fatta franca" };
+    if (vince === "cit") return { titolo: "Vincono i cittadini!", icona: "🎉", sotto: tanti ? "Tutti e due gli infiltrati sono fuori" : "L'infiltrato è fuori" };
+    if (indovinato) return { titolo: tanti ? "Vincono gli infiltrati!" : "Vince l'infiltrato!", icona: "🎯", sotto: (chiIndovina || "L'infiltrato") + " ha indovinato la parola all'ultimo" };
+    return { titolo: tanti ? "Vincono gli infiltrati!" : "Vince l'infiltrato!", icona: "🕵️", sotto: tanti ? "Sono rimasti tanti quanti i cittadini" : "Siete rimasti in due: l'ha fatta franca" };
   }
   // per le prove (.agents/skills/prova-nel-browser/migliora/impostore.js e migliora2/g1-impostore.js): le regole senza grafica
   window.__impostore = { contaVoti: contaVoti, puntiMano: puntiMano, testiEsito: testiEsito, scelteUltima: scelteUltima, svelaParola: svelaParola, pulisciIndizio: pulisciIndizio, ruoloInfo: ruoloInfo,
@@ -211,9 +287,10 @@
   SG.registra({
     id: "impostore",
     nome: "L'Infiltrato",
+    ricordaGente: true,   // sullo stesso telefono i nomi dell'ultima volta restano (anche chiudendo l'app)
     icona: "🕵️",
     tema: "oro",   // 🤍 Bianco e oro: tutte le schermate chiare (lo stile sta in fondo al file)
-    descrizione: "Il gioco dell'impostore: tutti hanno la stessa parola, tranne uno (e forse una spia). Scoprite chi bluffa prima che la faccia franca.",
+    descrizione: "Il gioco dell'infiltrato: tutti hanno la stessa parola tranne uno, e forse qualcuno ne ha una simile. Scoprite chi bluffa prima che la faccia franca.",
     giocatoriMin: 3,
     giocatoriMax: 10,
     difficolta: 2,
@@ -226,34 +303,35 @@
     riserva: true,    // se l'host sparisce del tutto un amico la porta avanti (gioco lungo, a turni, da 3 a 10: non a due né in tempo reale)
     // la riga "📜 Si gioca così" che gli amici leggono in saletta
     riassunto: function (imp) {
-      var r = regoleDa(imp), con = r.spia !== "no", elim = r.voto === "elim";
-      var aiuto = r.aiuto === "buio" ? "🙈 l'impostore non sa niente" : (r.aiuto === "simile" && !con) ? "💡 parola simile all'impostore" : "🏷️ l'impostore sa la categoria";
+      var r = regoleDa(imp), con = r.spia !== "no", elim = r.voto === "elim", T = temaDi(categorie(), r.tema);
+      var aiuto = r.aiuto === "buio" ? "🙈 l'infiltrato non sa niente" : (r.aiuto === "simile" && !con) ? "💡 parola simile all'infiltrato" : "🏷️ l'infiltrato sa il tema";
       // a eliminazione si scrive un indizio a testa per ogni giro (i "giri di indizi" non contano)
-      return [r.indizi === "voce" ? "🗣️ Indizi a voce" : elim ? "✍️ Indizi scritti" : "✍️ " + (r.giri > 1 ? r.giri + " giri di indizi scritti" : "1 giro di indizi scritti"),
-        elim ? "🔪 a eliminazione" : null, elim && r.nimp === 2 ? "👥 2 impostori " + (r.conosce === "si" ? "che si conoscono" : "che non si conoscono") : null, aiuto,
-        con ? (r.spia === "sa" ? "🎭 con la spia" : "🤫 con la spia (che non lo sa)") : null, r.mani > 1 ? r.mani + " mani" : "1 mano"].filter(Boolean).join(" · ");
+      return [T ? T.icona + " " + T.nome : "🎲 Tutti i temi", r.indizi === "voce" ? "🗣️ Indizi a voce" : elim ? "✍️ Indizi scritti" : "✍️ " + (r.giri > 1 ? r.giri + " giri di indizi scritti" : "1 giro di indizi scritti"),
+        elim ? "🔪 a eliminazione" : null, r.nimp === 2 ? "👥 2 infiltrati da 7 " + (r.conosce === "si" ? "che si conoscono" : "che non si conoscono") : null, aiuto,
+        con ? (r.spia === "sa" ? SIM.ico + " " + SIM.il + " sa di esserlo" : SIM.ico + " c'è " + SIM.il + " (non lo sa)") : null, r.mani > 0 ? r.mani + (r.mani > 1 ? " mani" : " mano") : "mano dopo mano"].filter(Boolean).join(" · ");
     },
     regole: [
-      "Uno di voi è l'<b>impostore</b>: non ha la parola. Tutti gli altri hanno la stessa parola segreta. <b>Sullo stesso telefono</b> il telefono passa di mano: ognuno <b>tiene premuto</b> per vederla in segreto.",
-      "L'host sceglie cosa sa l'impostore: una parola <b>simile</b>, solo la <b>categoria</b> oppure <b>niente</b>.",
-      "L'app dice <b>chi inizia</b>: a turno ognuno dice a voce UNA parola legata alla sua, senza svelarla. Poi discutete e <b>votate in segreto</b> chi è l'impostore.",
-      "L'impostore scoperto ha un'<b>ultima possibilità</b>: se indovina la parola degli altri si salva e prende <b>+2</b>. In 3 giocatori ha <b>due tentativi</b>.",
-      "Punti: chi vota l'impostore <b>+2</b>, chi vota la spia <b>+1</b>. L'impostore prende <b>+3</b> se non è il più votato (basta un pareggio per salvarsi); la spia <b>+2</b> se non è la più votata.",
-      "Da 4 giocatori può esserci anche la <b>spia</b>: riceve una parola simile a quella degli altri (mare/lago). L'host decide se la spia <b>sa</b> di esserlo oppure <b>no</b>: in quel caso crede di avere la parola giusta!",
-      "<b>Online</b>: ognuno vede la sua parola sul suo telefono. Gli <b>indizi</b> si scrivono di nascosto e si svelano <b>tutti insieme</b> (oppure si dicono a voce, se l'host sceglie così). Poi si discute e si vota sul telefono.",
-      "<b>🔪 A eliminazione</b> (se l'host lo sceglie): dopo ogni voto il più votato <b>esce</b> e si scopre chi era. Chi resta fa un altro giro di indizi con la <b>stessa parola</b>, finché l'impostore è fuori (vincono i cittadini) o restate in 2 con l'impostore dentro (vince lui). L'impostore scoperto ha l'ultima possibilità: se indovina la parola, vince lui. Pareggio: nessuno esce e si rifà il giro; al secondo pareggio di fila, <b>ballottaggio</b> solo tra i pari. Chi esce non vota più: guarda.",
-      "Punti a eliminazione: <b>+2</b> a ogni cittadino se vincono (anche a chi è uscito). L'impostore <b>+1</b> per ogni giro in cui resta dentro e <b>+3</b> se vince; la spia <b>+2</b> se arriva alla fine.",
-      "<b>👥 Due impostori</b> (a eliminazione, da 7 giocatori): l'host sceglie se <b>si conoscono</b> (ognuno vede chi è l'altro) o no. I cittadini vincono quando sono fuori tutti e due; gli impostori quando sono tanti quanti i cittadini rimasti. Con 2 impostori la spia c'è da 8 giocatori."
+      "Uno di voi è l'<b>infiltrato</b>: non ha la parola. Tutti gli altri hanno la stessa parola segreta. <b>Sullo stesso telefono</b> il telefono passa di mano: ognuno <b>tiene premuto</b> per vederla in segreto.",
+      "Prima si sceglie il <b>tema</b> (Cibo, Calcio e sport, Personaggi famosi…) oppure <b>🎲 Tutti i temi</b>. 🌶️ Serata piccante esce solo se la scegliete apposta.",
+      "<b>" + SIM.ico + " " + SIM.Il + "</b>: di partenza uno dei cittadini riceve una parola simile a quella degli altri (mare/lago) e <b>non lo sa</b>: crede di avere quella giusta! Nelle «Altre regole» si può fargli sapere che è " + SIM.il + " o toglierlo. C'è da 4 giocatori in su.",
+      "Cosa sa l'infiltrato: solo il <b>tema</b> oppure <b>niente</b>. Senza " + SIM.il + ", si può dargli una parola <b>simile</b> alla vostra.",
+      "L'app dice <b>chi inizia</b>: a turno ognuno dice a voce UNA parola legata alla sua, senza svelarla. Poi discutete e <b>votate in segreto</b> chi è l'infiltrato.",
+      "Lo spoglio svela il più votato: «Sara era…» <b>l'infiltrato</b> oppure <b>innocente</b>. L'infiltrato scoperto ha un'<b>ultima possibilità</b>: se indovina la parola degli altri si salva e prende <b>+2</b>. In 3 giocatori ha <b>due tentativi</b>.",
+      "Punti: chi vota l'infiltrato <b>+2</b>, chi vota " + SIM.il + " <b>+1</b>. L'infiltrato prende <b>+3</b> se non è il più votato (basta un pareggio per salvarsi); " + SIM.il + " <b>+2</b> se si salva. A fine mano si scopre chi era " + SIM.il + ", con le due parole.",
+      "Si gioca <b>mano dopo mano</b>: i punti si sommano e a fine mano c'è il totale, con 👑 a chi è in testa. «<b>Un'altra mano</b>» riparte con gli stessi giocatori e una parola nuova; «<b>🏁 Basta così</b>» chiude con la classifica e il vincitore.",
+      "<b>Online</b>: ognuno vede la sua parola sul suo telefono. Gli <b>indizi</b> si scrivono di nascosto e si svelano <b>tutti insieme</b> (oppure si dicono a voce, se l'host sceglie così). Poi si discute e si vota sul telefono. A fine mano la mano dopo parte da sola; l'host può chiudere con «🏁 Basta così».",
+      "<b>🔪 A eliminazione</b> (se l'host lo sceglie): dopo ogni voto il più votato <b>esce</b> e si scopre chi era. Chi resta fa un altro giro di indizi con la <b>stessa parola</b>, finché l'infiltrato è fuori (vincono i cittadini) o restate in 2 con l'infiltrato dentro (vince lui). L'infiltrato scoperto ha l'ultima possibilità: se indovina la parola, vince lui. Pareggio: nessuno esce e si rifà il giro; al secondo pareggio di fila, <b>ballottaggio</b> solo tra i pari. Chi esce non vota più: guarda.",
+      "Punti a eliminazione: <b>+2</b> a ogni cittadino se vincono (anche a chi è uscito). L'infiltrato <b>+1</b> per ogni giro in cui resta dentro e <b>+3</b> se vince; " + SIM.il + " <b>+2</b> se arriva alla fine.",
+      "<b>👥 Due infiltrati</b> (da 7 giocatori, nelle «Altre regole»): si sceglie se <b>si conoscono</b> (ognuno vede chi è l'altro) o no. Col voto una volta, chi vota uno dei due prende +2. A eliminazione i cittadini vincono quando sono fuori tutti e due; gli infiltrati quando sono tanti quanti i cittadini rimasti. Con 2 infiltrati " + SIM.il + " c'è da 8 giocatori."
     ],
 
     impostazioni: function (box, dove, aiuti) {
-      var el = aiuti.el, cats = categorie(), online = aiuti.modo === "online";
-      var normali = cats.filter(function (c) { return !c.spento; }).map(function (c) { return c.id; });   // quelle di «Tutte»
+      var el = aiuti.el, cats = categorie(), online = aiuti.modo === "online", TEMI = temi(cats);
       var r = regoleDa(Object.assign({}, leggi(CHIAVE_REGOLE) || {}, dove));
       for (var k in r) dove[k] = r[k];
-      if (dove.cat) dove.cat = dove.cat.filter(function (id) { return cats.some(function (c) { return c.id === id; }); });
-      if (dove.cat && !dove.cat.length) dove.cat = null;
-      function salva() { scrivi(CHIAVE_REGOLE, { aiuto: dove.aiuto, spia: dove.spia, mani: dove.mani, tempo: dove.tempo, cat: dove.cat, indizi: dove.indizi, giri: dove.giri, voto: dove.voto, nimp: dove.nimp, conosce: dove.conosce }); }
+      if (dove.tema && !temaDi(cats, dove.tema)) dove.tema = null;
+      dove.cat = null;   // (13 dic 2026: al posto delle 27 categorie una per una, i temi)
+      function salva() { scrivi(CHIAVE_REGOLE, { v: VERS_REGOLE, aiuto: dove.aiuto, spia: dove.spia, tempo: dove.tempo, tema: dove.tema, indizi: dove.indizi, giri: dove.giri, voto: dove.voto, nimp: dove.nimp, conosce: dove.conosce }); }
 
       var CHIP = "padding:9px 12px;min-height:44px;font-size:.95rem";
       // le scelte principali: tre tasti su una riga (icona sopra, scritta sotto), così stanno in alto senza scorrere
@@ -268,8 +346,8 @@
           var b = el("button", { class: "cat-chip", style: tre ? CHIP3 : opzioni.length === 2 ? CHIP + ";min-width:0;justify-content:center;padding:9px 6px" : CHIP, onclick: function () {
             if (b.disabled) return;
             dove[chiave] = o.v;
-            if (chiave === "spia" && o.v !== "no" && dove.aiuto === "simile") { dove.aiuto = "categoria"; forzato = true; }   // la parola simile ce l'ha la spia
-            else if (chiave === "spia" && o.v === "no" && forzato) { dove.aiuto = "simile"; forzato = false; }   // tolta la spia, torna com'era
+            if (chiave === "spia" && o.v !== "no" && dove.aiuto === "simile") { dove.aiuto = "categoria"; forzato = true; }   // la parola simile ce l'ha un cittadino
+            else if (chiave === "spia" && o.v === "no" && forzato) { dove.aiuto = "simile"; forzato = false; }   // tolta, torna com'era
             else if (chiave === "aiuto") forzato = false;
             aggiorna(); salva();
           } }, [ o.i ? el("span", { class: "ci", text: o.i }) : null, el("span", { text: o.t }) ]);
@@ -277,26 +355,25 @@
         });
         su.appendChild(g);
       }
-      riga("Cosa sa l'impostore", "aiuto", [
-        { v: "simile", i: "💡", t: "Parola simile" }, { v: "categoria", i: "🏷️", t: "La categoria" }, { v: "buio", i: "🙈", t: "Niente" }]);
-      riga("La spia", "spia", [
-        { v: "no", i: "🚫", t: "Niente spia" }, { v: "sa", i: "🎭", t: "Sa di esserlo" }, { v: "nonsa", i: "🤫", t: "Non lo sa" }]);
+      // 🎲 il tema: in vista, un tasto solo che apre il foglio coi temi (13 dic 2026: prima 27 categorie in fondo, da scorrere)
+      box.appendChild(el("div", { class: "etichetta", text: "Il tema" }));
+      var temaB = el("button", { class: "cat-chip attiva im-tema-b", type: "button", onclick: function () {
+        foglioTemi(el, cats, dove.tema, function (id) { dove.tema = id; aggiorna(); salva(); });
+      } }), temaI = el("span", { class: "ci" }), temaN = el("span", { class: "valore" });
+      temaB.appendChild(temaI); temaB.appendChild(temaN); temaB.appendChild(el("span", { class: "im-tema-f", text: "Cambia ▾" }));
+      box.appendChild(el("div", { class: "im-tema-riga" }, [temaB]));
+      riga(SIM.Il, "spia", [
+        { v: "nonsa", i: "🤫", t: "Non lo sa" }, { v: "sa", i: "😏", t: "Sa di esserlo" }, { v: "no", i: "🚫", t: "Niente " + SIM.Nome }]);
+      riga("Cosa sa l'infiltrato", "aiuto", [
+        { v: "categoria", i: "🏷️", t: "Il tema" }, { v: "buio", i: "🙈", t: "Niente" }, { v: "simile", i: "💡", t: "Parola simile" }]);
+      var nota = el("p", { class: "modulo-nota im-nota1", style: "margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" });
+      box.appendChild(nota);
       // online: gli indizi scritti di nascosto (svelati tutti insieme) oppure a voce, come sul telefono solo
       if (online) riga("Gli indizi", "indizi", [{ v: "scritti", i: "✍️", t: "Scritti di nascosto" }, { v: "voce", i: "🗣️", t: "A voce" }]);
-      // 🔪 a eliminazione (alla Undercover): e lì, da 7 giocatori, 👥 due impostori (che si conoscono o no), affiancati
       riga("Come si vota", "voto", [{ v: "una", i: "🗳️", t: "Una volta" }, { v: "elim", i: "🔪", t: "A eliminazione" }]);
       var nGioc = Array.isArray(aiuti.giocatori) ? aiuti.giocatori.length : 0;
-      var puoDue = online || !nGioc || nGioc >= 7;   // (online quanti sarete si sa solo al via: la scelta c'è sempre, con la nota)
-      var boxDue = el("div", { style: "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px" });
-      var colImp = el("div", { style: "min-width:0" }), colCon = el("div", { style: "min-width:0" });
-      boxDue.appendChild(colImp); boxDue.appendChild(colCon); box.appendChild(boxDue);
-      riga("Impostori", "nimp", [{ v: 1, i: "🕵️", t: "1" }, { v: 2, i: "👥", t: "2" }], colImp);
-      riga("Si conoscono", "conosce", [{ v: "si", i: "🤝", t: "Sì" }, { v: "no", i: "🤫", t: "No" }], colCon);
-      var nota = el("p", { class: "modulo-nota", style: "margin:8px 0 0" });
-      box.appendChild(nota);
 
-      // il resto (mani, tempo e categorie) sta in una parte che si apre: in alto restano le scelte principali
-      // (🧩 con «Prepariamo la partita» la parte che si apre è «⚙️ Altre regole» del core: qui niente tasto, tutto aperto)
+      // il resto sta in una parte che si apre (🧩 con «Prepariamo la partita» è «⚙️ Altre regole» del core: qui niente tasto)
       var altro = el("div", aiuti.prepara ? {} : { hidden: "hidden" }), riassunto = el("span", { class: "imp-altro-r" });
       var apri = el("button", { class: "imp-altro", type: "button", "aria-expanded": "false", onclick: function () {
         var su = altro.hidden; altro.hidden = !su; apri.setAttribute("aria-expanded", su ? "true" : "false");
@@ -310,33 +387,17 @@
       riassunto.style.cssText = "flex:1;min-width:0;font-size:.85rem;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
       if (!aiuti.prepara) box.appendChild(apri);
       box.appendChild(altro);
-      riga("Mani", "mani", [{ v: 1, t: "1 mano" }, { v: 3, t: "3 mani" }, { v: 5, t: "5 mani" }], altro);
+      // 👥 due infiltrati (da 7), affiancati a «Si conoscono»
+      var boxDue = el("div", { style: "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px" });
+      var colImp = el("div", { style: "min-width:0" }), colCon = el("div", { style: "min-width:0" });
+      boxDue.appendChild(colImp); boxDue.appendChild(colCon); altro.appendChild(boxDue);
+      riga("Infiltrati da 7", "nimp", [{ v: 1, i: "🕵️", t: "1" }, { v: 2, i: "👥", t: "2" }], colImp);
+      riga("Si conoscono", "conosce", [{ v: "si", i: "🤝", t: "Sì" }, { v: "no", i: "🤫", t: "No" }], colCon);
       var boxGiri = el("div");
       if (online) { riga("Giri di indizi", "giri", [{ v: 1, t: "1 giro" }, { v: 2, t: "2 giri" }, { v: 3, t: "3 giri" }], boxGiri); altro.appendChild(boxGiri); }
       riga(online ? "Tempo per discutere" : "Tempo per parlare", "tempo", [{ v: 0, i: "♾️", t: "Libero" }, { v: 60, t: "1 min" }, { v: 120, t: "2 min" }, { v: 180, t: "3 min" }], altro);
-      var notaTempo = online ? el("p", { class: "modulo-nota", style: "margin:6px 0 0", text: "Libero: si vota quando più di metà tocca «🗳️ Votiamo» (al massimo 5 minuti)." }) : null;
-      if (notaTempo) altro.appendChild(notaTempo);
-
-      // categorie: tocca per togliere o rimettere (almeno una resta)
-      altro.appendChild(el("div", { class: "etichetta", text: "Categorie" }));
-      var gc = el("div", { class: "cat-griglia", style: "gap:8px" }), chipCat = [];
-      var tutte = el("button", { class: "cat-chip", style: CHIP, onclick: function () { dove.cat = null; aggiorna(); salva(); } },
-        [el("span", { class: "ci", text: "🎲" }), el("span", { text: "Tutte" })]);
-      gc.appendChild(tutte);
-      cats.forEach(function (c) {
-        var b = el("button", { class: "cat-chip", style: CHIP, onclick: function () {
-          var sel = dove.cat ? dove.cat.slice() : [];
-          var i = sel.indexOf(c.id);
-          if (!dove.cat) sel = c.spento ? normali.concat([c.id]) : [c.id];   // da "Tutte" si passa a solo questa (🌶️ Serata invece si aggiunge a tutte)
-          else if (i >= 0) sel.splice(i, 1); else sel.push(c.id);
-          dove.cat = (!sel.length || (sel.length === normali.length && normali.every(function (id) { return sel.indexOf(id) >= 0; }))) ? null : sel;
-          aggiorna(); salva();
-        } }, [el("span", { class: "ci", text: c.icona }), el("span", { text: c.nome })]);
-        b._id = c.id; chipCat.push(b); gc.appendChild(b);
-      });
-      altro.appendChild(gc);
-      var contaCat = el("p", { class: "modulo-nota", style: "margin:8px 0 0" });
-      altro.appendChild(contaCat);
+      var notaAltre = el("p", { class: "modulo-nota", style: "margin:6px 0 0" });
+      altro.appendChild(notaAltre);
 
       function aggiorna() {
         for (var ch in gruppi) gruppi[ch].forEach(function (b) {
@@ -344,41 +405,24 @@
           b.disabled = off; b.style.opacity = off ? ".4" : "";
           b.className = "cat-chip" + (dove[ch] === b._v ? " attiva" : "");
         });
-        var testi = {
-          simile: "L'impostore riceve una parola simile ma diversa: può mimetizzarsi.",
-          categoria: "L'impostore non ha la parola, ma sa la categoria (per esempio 🍕 Cibo).",
-          buio: "L'impostore non ha nessun aiuto: ascolta e bluffa."
-        };
-        var s = testi[dove.aiuto];
-        if (dove.spia === "sa") s += " La spia ha una parola simile e lo sa.";
-        if (dove.spia === "nonsa") s += " La spia ha una parola simile ma crede di avere quella giusta!";
-        if (dove.spia !== "no") s += " (La spia c'è da 4 giocatori in su; la parola simile va a lei, quindi l'impostore non la riceve.)";
-        if (online) s += dove.indizi === "voce" ? " Gli indizi si dicono a voce, a turno: giocate vicini o in chiamata." : " Gli indizi si scrivono di nascosto e si svelano tutti insieme.";
-        var elim = dove.voto === "elim", due = elim && puoDue && +dove.nimp === 2;
-        if (elim) s += " 🔪 A eliminazione: dopo ogni voto il più votato esce e si scopre chi era; si continua con la stessa parola finché l'impostore è fuori o restate in 2." +
-          (online && dove.indizi !== "voce" ? " Un indizio a testa per ogni giro." : "");
-        if (due) s += " 👥 2 impostori da 7 giocatori (con meno ce n'è uno solo)" + (dove.conosce === "si" ? ": ognuno vede chi è l'altro." : ": non sanno chi è l'altro.") +
-          (dove.spia !== "no" ? " Con 2 impostori la spia c'è da 8 giocatori." : "");
-        nota.textContent = s;
-        boxDue.style.display = elim && puoDue ? "grid" : "none";   // (non "hidden": lo stile in linea "display:grid" vincerebbe)
+        var T = temaDi(cats, dove.tema);
+        temaI.textContent = T ? T.icona : "🎲"; temaN.textContent = T ? T.nome : "Tutti i temi";
+        // UNA riga sola (13 dic 2026: erano 5 righe che spingevano giù le scelte); il resto è nelle regole
+        nota.textContent = dove.spia === "nonsa" ? SIM.ico + " C'è " + SIM.il + ": parola simile, non lo sa (da 4)"
+          : dove.spia === "sa" ? SIM.ico + " " + SIM.Il + " sa di esserlo (da 4)"
+          : dove.aiuto === "simile" ? "💡 L'infiltrato ha una parola simile"
+          : dove.aiuto === "buio" ? "🙈 L'infiltrato non sa niente: bluffa" : "🏷️ L'infiltrato sa solo il tema";
+        var due = +dove.nimp === 2;
         colCon.style.visibility = due ? "" : "hidden";   // (resta il suo posto: la pagina non salta)
-        boxGiri.hidden = !online || dove.indizi === "voce" || elim;
-        if (notaTempo) notaTempo.hidden = dove.tempo !== 0;
-        tutte.className = "cat-chip" + (!dove.cat ? " attiva" : "");
-        chipCat.forEach(function (b) { b.className = "cat-chip" + (dove.cat && dove.cat.indexOf(b._id) >= 0 ? " attiva" : ""); });
-        var n = 0; cats.forEach(function (c) { if (dove.cat ? dove.cat.indexOf(c.id) >= 0 : !c.spento) n += c.coppie.length; });
-        var spente = cats.filter(function (c) { return c.spento && !(dove.cat && dove.cat.indexOf(c.id) >= 0); });
-        contaCat.textContent = fmtN(n) + " coppie di parole in gioco" +
-          (spente.length ? " (" + spente.map(function (c) { return c.icona + " " + c.nome; }).join(", ") + " solo se la scegli)" : "");
-        var nc = dove.cat ? dove.cat.length : 0;
-        riassunto.textContent = (dove.mani > 1 ? dove.mani + " mani" : "1 mano") + " · " +
-          (online && dove.indizi !== "voce" && !elim ? (dove.giri > 1 ? dove.giri + " giri" : "1 giro") + " · " : "") +
-          (dove.tempo ? "⏱️ " + Math.round(dove.tempo / 60) + " min" : "⏱️ libero") + " · " +
-          (nc ? nc + (nc === 1 ? " categoria" : " categorie") : "tutte le categorie");
+        boxGiri.hidden = !online || dove.indizi === "voce" || dove.voto === "elim";
+        notaAltre.textContent = (due ? "👥 2 infiltrati da 7 giocatori (con meno ce n'è uno solo). " : "") + (dove.tempo === 0 && online ? "Libero: si vota quando più di metà tocca «🗳️ Votiamo» (al massimo 5 minuti)." : "");
+        notaAltre.hidden = !notaAltre.textContent;
+        riassunto.textContent = (due ? "👥 2 infiltrati · " : "") + (online && dove.indizi !== "voce" && dove.voto !== "elim" ? (dove.giri > 1 ? dove.giri + " giri" : "1 giro") + " · " : "") +
+          (dove.tempo ? "⏱️ " + Math.round(dove.tempo / 60) + " min" : "⏱️ libero");
       }
       aggiorna();
-      // 🧩 chi gioca cambia (sullo stesso telefono, nella schermata nuova): i 2 impostori da 7 in su, senza ridisegnare (le scelte restano)
-      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(function (l) { nGioc = l.length; puoDue = online || !nGioc || nGioc >= 7; aggiorna(); });
+      // 🧩 chi gioca cambia (sullo stesso telefono, nella schermata nuova): niente da ridisegnare
+      if (aiuti.alCambioGiocatori) aiuti.alCambioGiocatori(function (l) { nGioc = l.length; });
     },
 
     avvia: function (t) {
@@ -422,7 +466,8 @@
   function pescaCoppia(st) {
     var pool = [];
     // («Tutte» = tutte tranne quelle spente di partenza, come 🌶️ Serata: entrano solo se l'host le sceglie)
-    st.cats.forEach(function (c) { if (st.R.cat ? st.R.cat.indexOf(c.id) >= 0 : !c.spento) pool = pool.concat(c.coppie); });
+    var inGioco = catInGioco(st.cats, st.R);
+    st.cats.forEach(function (c) { if (inGioco.indexOf(c.id) >= 0) pool = pool.concat(c.coppie); });
     if (!pool.length) st.cats.forEach(function (c) { if (!c.spento) pool = pool.concat(c.coppie); });
     var usate = leggi(CHIAVE_USATE); if (!Array.isArray(usate)) usate = [];
     var nuove = pool.filter(function (p) { return usate.indexOf(p.a) < 0; });
@@ -463,6 +508,9 @@
   // 🎯 il contenuto al centro dello schermo quando c'è posto (22 nov 2026, scelta A del proprietario): prima stava in alto e
   // sui telefoni alti sotto restava mezzo schermo vuoto. Niente si ingrandisce; se non c'è posto parte dall'alto (margini automatici)
   function centro(s) { s.classList.add("im-centro"); return s; }
+  function manoDi(m, mani) { return mani > 0 ? m + " di " + mani : String(m); }
+  // 👑 chi è in testa (tutti quelli col punteggio più alto, se è sopra zero)
+  function inTesta(punti) { var mx = Math.max.apply(null, punti.concat([0])); return punti.map(function (p) { return mx > 0 && p === mx; }); }
   // 🗳️ chi ha votato chi, già nello spoglio (scelta E): «da Luca e Sara» sotto il nome (tu = «te»). Altri = tutti quelli che
   // hanno votato, tranne lui: se l'hanno votato tutti «da tutti», se tutti tranne uno «da tutti tranne Teo» (in tanti
   // l'elenco intero non ci stava: mai tagliato)
@@ -475,9 +523,9 @@
   }
   // 🎭 perché si prendono quei punti, solo quando c'è la spia (scelta G: prima la spia prendeva +4 o +2 senza spiegazione)
   function puntiSpia(indovinato) {
-    return "Punti: chi vota l'impostore +2 · chi vota la spia +1 · spia non accusata +2 · " + (indovinato ? "impostore che indovina +2" : "impostore salvo +3");
+    return "Punti: chi vota l'infiltrato +2 · chi vota " + SIM.il + " +1 · " + SIM.ico + " se si salva +2 · " + (indovinato ? "infiltrato che indovina +2" : "infiltrato salvo +3");
   }
-  function puntiSpiaElim() { return "Punti: cittadini che vincono +2 (anche chi è uscito) · spia mai uscita +2 · impostore +1 a giro, +3 se vince"; }
+  function puntiSpiaElim() { return "Punti: cittadini che vincono +2 (anche chi è uscito) · " + SIM.ico + " se arriva alla fine +2 · infiltrato +1 a giro, +3 se vince"; }
   // 🎯 in 3 l'impostore ha DUE tentativi all'ultima possibilità (scelta B, regola di The Chameleon: in 3 basta un errore e per lui è troppo dura)
   function proveUltima(n, nImp) { return n === 3 && (nImp || 1) === 1 ? 2 : 1; }
 
@@ -498,6 +546,7 @@
   // ---- rivelazione segreta, uno alla volta ----
   function rivela(t, st, i) {
     if (i >= st.g.length) return siComincia(t, st);
+    if (i === 0) return schermataRuolo(t, st, 0);   // (13 dic 2026: dalla schermata prima, UN tocco e c'è la prima carta)
     passa(t, st.g[i].nome, function () { schermataRuolo(t, st, i); });
   }
 
@@ -551,12 +600,12 @@
   // ---- si parla: chi inizia, il giro e (se scelto) il tempo ----
   function siComincia(t, st) {
     var el = t.el, n = st.g.length, R = st.R, elim = st.elim;
-    var sotto = elim ? (st.turno > 1 ? "Stessa parola, chi resta rifà il giro" : "Tutti hanno visto la parola") : R.mani > 1 ? "Mano " + st.mano + " di " + R.mani : "Tutti hanno visto la parola";
-    if (elim && R.mani > 1) sotto += " · mano " + st.mano + " di " + R.mani;
+    var sotto = elim ? (st.turno > 1 ? "Stessa parola, chi resta rifà il giro" : "Tutti hanno visto la parola") : "Mano " + manoDi(st.mano, R.mani) + " · tutti hanno visto la parola";
+    if (elim) sotto += " · mano " + manoDi(st.mano, R.mani);
     var s = t.schermata({ icona: elim ? "🔪" : "🎬", titolo: elim ? "Giro " + st.turno : "Si comincia!", indietro: uscita(t), sotto: sotto });
     centro(s);
     var nImp = st.imps.length;
-    var ruoli = "🕵️ " + nImp + (nImp > 1 ? " impostori" : " impostore") + (st.spia >= 0 ? " · 🎭 1 spia" + (R.spia === "nonsa" ? " (che non lo sa!)" : "") : "");
+    var ruoli = "🕵️ " + nImp + (nImp > 1 ? " infiltrati" : " infiltrato") + (st.spia >= 0 ? " · " + SIM.ico + " " + SIM.un + (R.spia === "nonsa" ? " (non lo sa!)" : "") : "");
     // il giro dei turni, partendo da chi inizia (a eliminazione: solo chi è dentro, e a ogni giro parte il seguente)
     var giroIdx = [];
     for (var k = 0; k < n; k++) { var ix = (st.iniziante + k) % n; if (!elim || !fuoriL(st, ix)) giroIdx.push(ix); }
@@ -610,7 +659,7 @@
 
   function schermataVoto(t, st, i) {
     var el = t.el, n = st.g.length;
-    var s = centro(t.schermata({ icona: "🗳️", titolo: st.g[i].nome + ", chi accusi?", sotto: "Vota in segreto: chi è l'impostore?", indietro: uscita(t) }));
+    var s = centro(t.schermata({ icona: "🗳️", titolo: st.g[i].nome + ", chi accusi?", sotto: "Vota in segreto: chi è l'infiltrato?", indietro: uscita(t) }));
     var g = el("div", { style: "display:grid;gap:8px;grid-template-columns:" + (n - 1 > 5 ? "1fr 1fr" : "1fr") });
     st.g.forEach(function (gg, k) {
       if (k === i) return;
@@ -642,11 +691,12 @@
     s._contenuto.appendChild(griglia);
     var verdetto = el("div", { style: "text-align:center;margin-top:14px;opacity:0;transform:scale(.9);transition:opacity .3s, transform .3s" });
     var esito1 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" });
-    var esito2 = el("div", { class: "im-v2l", style: "line-height:1.2;margin-top:4px;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s" });
+    var esito2 = el("div", { class: "im-v2l v2", style: "line-height:1.2;margin-top:4px;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s" });
+    verdetto.className = "im-verdetto";
     verdetto.appendChild(esito1); verdetto.appendChild(esito2);
     s._contenuto.appendChild(verdetto);
     var avanti = tasto(t, "Avanti ▶", "btn-primario", function () {
-      if (V.accusato === st.impostore) ultimaPossibilita(t, st); else esito(t, st);
+      if (V.accusato >= 0 && st.imps.indexOf(V.accusato) >= 0) ultimaPossibilita(t, st, V.accusato); else esito(t, st);
     });
     avanti.style.visibility = "hidden";
     s._piede.appendChild(avanti);
@@ -665,20 +715,24 @@
     });
     dopo(passi + 500, function () {
       V.piu.forEach(function (k) { bolle[k].riga.classList.add("piu"); });
-      if (V.accusato < 0) {
+      var rA = V.accusato < 0 ? null : st.imps.indexOf(V.accusato) >= 0 ? "imp" : V.accusato === st.spia ? "spia" : "cit";
+      if (!rA) {
         esito1.textContent = V.piu.length ? "Pareggio nei voti!" : "Nessun voto";
         esito2.textContent = "🤝 Nessuno viene accusato";
       } else {
-        esito1.textContent = "Il più votato è " + st.g[V.accusato].nome + "…";
-        esito2.textContent = V.accusato === st.impostore ? "🕵️ ed è l'impostore!" : V.accusato === st.spia ? "🎭 ed è la spia!" : "😇 ed è innocente!";
+        esito1.textContent = st.g[V.accusato].nome + " era"; esito1.className = "v1 grande im-puntini";
+        esito2.textContent = ""; esito2.classList.add(classeRuolo(rA));   // (il ruolo si scrive solo quando si svela)
       }
       verdetto.style.opacity = "1"; verdetto.style.transform = "none";
       rullo();
-    });
-    dopo(passi + 1900, function () {
-      esito2.style.opacity = "1"; esito2.style.transform = "none";
-      fanfara(V.accusato === st.impostore || V.accusato === st.spia);
-      avanti.style.visibility = "visible"; avanti.sveglia();
+      dopo(rA ? RULLO : 1400, function () {
+        esito1.classList.remove("im-puntini");
+        if (rA) esito2.textContent = scrittaRuolo(rA, st.imps.length);
+        esito2.style.opacity = "1"; esito2.style.transform = "none"; esito2.classList.add("su");
+        fanfara(rA === "imp" || rA === "spia");
+        if (rA) vibraEsito();   // la rivelazione: un momento che conta
+        avanti.style.visibility = "visible"; avanti.sveglia();
+      });
     });
   }
 
@@ -690,10 +744,9 @@
     var prove = proveUltima(st.g.length, st.imps.length), due = prove > 1;
     var s = centro(t.schermata({ icona: "🎯", titolo: elim ? fraseRuolo(nome, "imp", st.imps.length) : "Ultima possibilità!",
       sotto: elim ? "Ultima possibilità: " + nome + ", indovina la parola degli altri" : nome + ", indovina la parola degli altri", indietro: uscita(t) }));
-    if (elim) vibra([30, 40, 30]);   // la rivelazione del ruolo
     var scelte = scelteUltima(st.cats, st.cat, st.parola, st.simile);
     s._contenuto.appendChild(el("p", { class: "modulo-nota", style: "text-align:center",
-      text: (due ? "Hai 2 tentativi! " : "") + (elim ? (st.imps.length > 1 ? "Se indovini, vincete tu e l'altro impostore. Gli altri: niente aiutini!" : "Se indovini, vinci tu. Gli altri: niente aiutini!")
+      text: (due ? "Hai 2 tentativi! " : "") + (elim ? (st.imps.length > 1 ? "Se indovini, vincete tu e l'altro infiltrato. Gli altri: niente aiutini!" : "Se indovini, vinci tu. Gli altri: niente aiutini!")
         : "Se indovini ti salvi e prendi 2 punti. Gli altri: niente aiutini!") }));
     var g = el("div", { style: "display:grid;grid-template-columns:1fr 1fr;gap:8px" });
     var esito1 = el("div", { style: "text-align:center;font-size:1.4rem;font-weight:900;margin-top:14px;min-height:2em" });
@@ -719,7 +772,7 @@
           if (x._w === st.parola && svela) { x.classList.add("giusta"); x.disabled = false; }
         });
         if (!st.indovinato) { b.classList.add("sbagliata"); b.disabled = false; }
-        esito1.textContent = st.indovinato ? (elim ? (st.imps.length > 1 ? "🎯 Indovinata! Vincono gli impostori!" : "🎯 Indovinata! Vince l'impostore!") : "🎯 Indovinata! Si salva!") : (sbagliate ? "❌ Sbagliato di nuovo!" : "❌ Sbagliato!") + (svela ? " La parola era " + st.parola : " La parola resta segreta");
+        esito1.textContent = st.indovinato ? (elim ? (st.imps.length > 1 ? "🎯 Indovinata! Vincono gli infiltrati!" : "🎯 Indovinata! Vince l'infiltrato!") : "🎯 Indovinata! Si salva!") : (sbagliate ? "❌ Sbagliato di nuovo!" : "❌ Sbagliato!") + (svela ? " La parola era " + st.parola : " La parola resta segreta");
         fanfara(st.indovinato);
         avanti.style.visibility = "visible"; avanti.sveglia();
       });
@@ -740,8 +793,8 @@
     var io = -1;
     st.g.forEach(function (gg, k) { if (io < 0 && stessoNome(gg.nome, prof.nome)) io = k; });
     if (io < 0) return;
-    contaTrofei({ io: io, impostore: st.impostore, spia: st.spia, voti: st.g.map(function (gg) { return gg.voto; }), conte: st.V.conte, accusato: st.V.accusato,
-      aiuto: st.aiuto, iniziante: st.iniziante, ultima: st.mano >= st.R.mani, salvo: salvo }, st);
+    contaTrofei({ io: io, impostore: st.impostore, imps: st.imps, spia: st.spia, voti: st.g.map(function (gg) { return gg.voto; }), conte: st.V.conte, accusato: st.V.accusato,
+      aiuto: st.aiuto, iniziante: st.iniziante, ultima: st.mano === 1, salvo: salvo }, st);
   }
   // i contatori di una mano per il giocatore "io" (indice). mem tiene la serie tra le mani (il cloud può arrivare in ritardo)
   function contaTrofei(d, mem) {
@@ -749,8 +802,9 @@
     if (mem.serie == null) mem.serie = (SGNube.statGioco("impostore") || {}).serieSmascheratiOra || 0;
     var serie = mem.serie, io = d.io;
     var c = {}, conParola = d.aiuto === "simile", buio = d.aiuto === "buio";
-    if (d.ultima) c.partite = 1;   // la partita conta una volta sola, all'ultima mano
-    if (io === d.impostore) {
+    if (d.ultima) c.partite = 1;   // la partita conta una volta sola (dal 13 dic 2026 alla PRIMA mano: si gioca finché si vuole)
+    var imps = d.imps || [d.impostore];
+    if (imps.indexOf(io) >= 0) {
       if (conParola) c.impostoreConAiuto = 1;
       if (d.salvo) {
         c.vinteImpostore = 1;
@@ -759,7 +813,7 @@
         if (d.iniziante === io) c.vinteImpApertura = 1;                                      // e aprivi pure il giro
       }
     } else {
-      if (d.voti[io] === d.impostore) { c.smascherati = 1; if (conParola) c.smascheratiControAiuto = 1; serie++; }
+      if (d.voti[io] != null && imps.indexOf(d.voti[io]) >= 0) { c.smascherati = 1; if (conParola) c.smascheratiControAiuto = 1; serie++; }
       else serie = 0;
       if (d.accusato === io && io !== d.spia) c.innocenteAccusato = 1;   // il più votato, ma innocente
     }
@@ -771,47 +825,78 @@
   // ---- esito della mano + punti ----
   function esito(t, st) {
     var el = t.el, V = st.V, R = st.R, n = st.g.length;
-    var scoperto = V.accusato === st.impostore, salvo = !scoperto || st.indovinato;
-    var pm = puntiMano(n, st.g.map(function (gg) { return gg.voto; }), st.impostore, st.spia, V.accusato, st.indovinato);
+    var accImp = V.accusato >= 0 && st.imps.indexOf(V.accusato) >= 0, salvo = !accImp || st.indovinato;
+    var pm = puntiMano(n, st.g.map(function (gg) { return gg.voto; }), st.imps, st.spia, V.accusato, st.indovinato);
     st.g.forEach(function (gg, k) { gg.piu = pm[k]; gg.punti += pm[k]; });
     salvaTrofei(st, salvo);
 
-    var te = testiEsito(V.accusato, st.impostore, st.spia, st.indovinato), titolo = te.titolo, icona = te.icona, sotto = te.sotto;
-    var ultima = st.mano >= R.mani;
-    var s = centro(t.schermata({ icona: icona, titolo: titolo, sotto: sotto + (R.mani > 1 ? " · mano " + st.mano + " di " + R.mani : ""), indietro: uscita(t) }));
-
-    // chi era chi e le parole, in due righe
-    var svela = [
-      el("div", { class: "chi", style: "overflow-wrap:anywhere", text: "🕵️ " + st.g[st.impostore].nome +
-        (st.spia >= 0 ? "   🎭 " + st.g[st.spia].nome : "") }),
-      el("div", { class: "modulo-nota", style: "margin:2px 0 0;font-size:.95rem" }, [ "Parola: ", el("b", { style: "color:var(--testo)", text: st.parola }),
-        (st.spia >= 0 || st.aiuto === "simile") ? (st.spia >= 0 ? " · la spia aveva " : " · l'impostore aveva ") + st.simile : null ])
-    ];
-    s._contenuto.appendChild(el("div", { class: "im-svela", style: "margin-bottom:8px" }, svela));
-    if (st.spia >= 0) s._contenuto.appendChild(el("p", { class: "im-punti", text: puntiSpia(scoperto && st.indovinato) }));
-
-    // una riga a testa: chi ha votato chi e i punti presi
-    var lista = el("div", { style: "display:flex;flex-direction:column;gap:" + (n > 6 ? "3px" : "4px") });
-    st.g.forEach(function (gg, k) {
-      var segno = k === st.impostore ? "🕵️" : k === st.spia ? "🎭" : "";
+    var te = testiEsito(V.accusato, st.imps, st.spia, st.indovinato);
+    var s = centro(t.schermata({ icona: te.icona, titolo: te.titolo, sotto: te.sotto + " · mano " + manoDi(st.mano, R.mani), indietro: uscita(t) }));
+    function vivo() { return document.body.contains(s); }
+    // 🎬 le carte: chi era l'infiltrato (se non l'avete già scoperto), chi aveva la parola simile, poi i punti
+    var visti = accImp ? [V.accusato] : [], altri = st.imps.filter(function (i) { return visti.indexOf(i) < 0; });
+    var cr = carteRivela(el, { imps: altri.map(function (i) { return st.g[i].nome; }), impVisto: !altri.length, altro: visti.length > 0,
+      sim: st.spia >= 0 && V.accusato !== st.spia ? st.g[st.spia].nome : null, parola: st.parola, simile: st.simile, aiuto: st.aiuto }, vivo);
+    if (st.spia >= 0 && V.accusato === st.spia) cr.nodo.insertBefore(el("p", { class: "im-punti", style: "margin:0", text: SIM.ico + " " + st.g[st.spia].nome + " aveva «" + st.simile + "»" }), cr.nodo.firstChild);
+    s._contenuto.appendChild(cr.nodo);
+    var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px;margin-top:8px" });
+    if (st.spia >= 0) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpia(accImp && st.indovinato) }));
+    dopoV.appendChild(tabellaPunti(el, st, n, function (gg, k) {
       var voto = gg.voto == null ? "" : "→ " + st.g[gg.voto].nome;
-      // ✅/❌ in una colonnina sua: coi nomi lunghi il voto si taglia, il segno no
-      var esitoV = gg.voto == null || k === st.impostore ? "" : gg.voto === st.impostore ? "✅" : gg.voto === st.spia ? "🎭" : "❌";
-      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 1.4em auto" + (R.mani > 1 ? " auto" : "") +
+      var esitoV = gg.voto == null || st.imps.indexOf(k) >= 0 ? "" : st.imps.indexOf(gg.voto) >= 0 ? "✅" : gg.voto === st.spia ? SIM.ico : "❌";
+      return { voto: voto, se: esitoV };
+    }));
+    s._contenuto.appendChild(dopoV);
+    piedeMano(t, st, s, cr.ms, dopoV);
+    t.mostra(s);
+  }
+  // la tabella di fine mano: chi, cosa ha votato (o quando è uscito), ✅/❌, i punti della mano e il TOTALE sempre in vista, 👑 a chi è in testa
+  function tabellaPunti(el, st, n, riga) {
+    var lista = el("div", { style: "display:flex;flex-direction:column;gap:" + (n > 6 ? "3px" : "4px") });
+    var testa = inTesta(st.g.map(function (gg) { return gg.punti; }));
+    st.g.forEach(function (gg, k) {
+      var x = riga(gg, k), r = ruoloL(st, k), segno = r === "imp" ? "🕵️" : r === "spia" ? SIM.ico : "";
+      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 1.4em auto 3ch" +
         ";padding:" + (n > 6 ? "3px" : "7px") + " 10px;font-size:" + (n > 6 ? ".9rem" : "1rem") }, [
-        el("span", { style: "font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: (segno ? segno + " " : "") + gg.nome }),
-        el("span", { class: "modulo-nota", style: "margin:0;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: voto }),
-        el("span", { style: "text-align:center", text: esitoV }),
+        el("span", { style: "font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: (testa[k] ? "👑 " : "") + (segno ? segno + " " : "") + gg.nome }),
+        el("span", { class: "modulo-nota", style: "margin:0;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: x.voto }),
+        el("span", { style: "text-align:center", text: x.se || "" }),
         el("span", { style: "font-weight:900;color:" + (gg.piu ? "var(--verde)" : "var(--testo-tenue)"), text: "+" + gg.piu }),
-        R.mani > 1 ? el("span", { style: "font-weight:900;min-width:2ch;text-align:right", text: String(gg.punti) }) : null
+        el("span", { style: "font-weight:900;text-align:right", text: fmtN(gg.punti) })
       ]));
     });
-    s._contenuto.appendChild(lista);
-
-    s._piede.appendChild(ultima
-      ? tasto(t, "Vedi la classifica 🏆", "btn-primario", function () { t.fine(classifica(st)); })
-      : tasto(t, "Prossima mano (" + (st.mano + 1) + " di " + R.mani + ") ▶", "btn-primario", function () { nuovaMano(t, st); }));
-    t.mostra(s);
+    return lista;
+  }
+  // i tasti di fine mano: «Un'altra mano» (un tocco: stessi giocatori, parola nuova) e «🏁 Basta così» (la classifica). Sopra, il tema
+  // che si cambia con un tocco. Con un numero di mani fisso (dove la partita deve finire da sola) all'ultima solo la classifica
+  function piedeMano(t, st, s, ms, dopoV) {
+    var el = t.el, R = st.R, ultima = R.mani > 0 && st.mano >= R.mani;
+    var temaB = null;
+    if (!ultima) {
+      var T = temaDi(st.cats, R.tema);
+      temaB = el("button", { class: "im-tema-p", type: "button", text: (T ? T.icona + " " + T.nome : "🎲 Tutti i temi") + " · cambia", onclick: function () {
+        foglioTemi(el, st.cats, R.tema, function (id) {
+          R.tema = id; var T2 = temaDi(st.cats, id);
+          temaB.textContent = (T2 ? T2.icona + " " + T2.nome : "🎲 Tutti i temi") + " · cambia";
+          var m = leggi(CHIAVE_REGOLE) || {}; m.tema = id; m.v = VERS_REGOLE; scrivi(CHIAVE_REGOLE, m);
+        });
+      } });
+      s._contenuto.appendChild(temaB);
+    }
+    var fila = el("div", { class: "im-fine-t" });
+    if (ultima) fila.appendChild(tasto(t, "Vedi la classifica 🏆", "btn-primario", function () { t.fine(classifica(st)); }));
+    else {
+      fila.appendChild(tasto(t, "🏁 Basta così", "btn-fantasma", function () { t.fine(classifica(st)); }));
+      fila.appendChild(tasto(t, "Un'altra mano", "btn-primario", function () { nuovaMano(t, st); }));
+    }
+    fila.style.visibility = "hidden"; if (temaB) temaB.style.visibility = "hidden";
+    s._piede.appendChild(fila);
+    setTimeout(function () {
+      if (!document.body.contains(s)) return;
+      if (dopoV) dopoV.classList.remove("giu");
+      fila.style.visibility = ""; if (temaB) temaB.style.visibility = "";
+      [].forEach.call(fila.children, function (b) { if (b.sveglia) b.sveglia(); });
+    }, ms);
   }
 
   // classifica finale: a pari punti, stesso posto
@@ -829,7 +914,7 @@
   //  lo spoglio, chi esce si svela; pareggio → si rifà il giro, al secondo
   //  pareggio di fila ballottaggio tra i pari (pari ancora: la sorte).
   // =========================================================
-  function iconaRuolo(r) { return r === "imp" ? "🕵️" : r === "spia" ? "🎭" : "😇"; }
+  function iconaRuolo(r) { return r === "imp" ? "🕵️" : r === "spia" ? SIM.ico : "😇"; }
   function fuoriL(st, i) { return st.fuori.some(function (f) { return f.i === i; }); }
   function viviL(st) { var v = []; st.g.forEach(function (gg, i) { if (!fuoriL(st, i)) v.push(i); }); return v; }
   function ruoloL(st, i) { return st.imps.indexOf(i) >= 0 ? "imp" : i === st.spia ? "spia" : "cit"; }
@@ -919,15 +1004,46 @@
     if (dec.acc < 0) { soprL(st); st.turno++; return siComincia(t, st); }
     var acc = dec.acc, r = ruoloL(st, acc);
     st.fuori.push({ i: acc, ruolo: r, turno: st.turno });
-    if (r === "imp") {
-      st.votanti.forEach(function (v) { if (st.g[v].voto === acc) st.giusti[v] = 1; });
-      st.indovinato = false;
-      return ultimaPossibilita(t, st, acc);
-    }
-    soprL(st);
-    var w = fineElim(viviL(st), st.imps);
-    if (w) return esitoE(t, st, w, false, acc);
-    fuoriE(t, st, acc);
+    riveloE(t, st, acc, r, function () {
+      if (r === "imp") {
+        st.votanti.forEach(function (v) { if (st.g[v].voto === acc) st.giusti[v] = 1; });
+        st.indovinato = false;
+        return ultimaPossibilita(t, st, acc);
+      }
+      soprL(st);
+      var w = fineElim(viviL(st), st.imps);
+      if (w) return esitoE(t, st, w, false, acc);
+      st.turno++; siComincia(t, st);
+    });
+  }
+  // 🎬 chi esce: «Sara era…», il rullo, il ruolo. Poi «Avanti» (l'ultima possibilità, la fine o il giro dopo: si vede solo dopo)
+  function riveloE(t, st, chi, r, poi) {
+    var el = t.el, s = t.schermata({ indietro: uscita(t) });
+    s._contenuto.style.cssText = "display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px";
+    var v1 = el("div", { class: "v1 grande im-puntini", text: st.g[chi].nome + " era" });
+    var v2 = el("div", { class: "v2 " + classeRuolo(r), style: "opacity:0" });
+    var ver = el("div", { class: "im-verdetto su" }, [v1, v2]);
+    s._contenuto.appendChild(ver);
+    var info = el("div", { style: "visibility:hidden;display:flex;flex-direction:column;gap:4px" });
+    s._contenuto.appendChild(info);
+    var avanti = tasto(t, "Avanti ▶", "btn-primario", poi);
+    avanti.style.visibility = "hidden";
+    s._piede.appendChild(avanti);
+    t.mostra(s);
+    rullo();
+    setTimeout(function () {
+      if (!document.body.contains(s)) return;
+      v1.classList.remove("im-puntini"); v2.textContent = scrittaRuolo(r, st.imps.length); v2.style.opacity = ""; v2.classList.add("su");
+      if (r !== "imp") {
+        var vivi = viviL(st), impDentro = vivi.filter(function (k) { return st.imps.indexOf(k) >= 0; }).length;
+        if (!fineElim(vivi, st.imps)) info.appendChild(el("div", { class: "modulo-nota", style: "margin:6px 0 0;font-weight:700;font-size:1rem",
+          text: "Restano in " + vivi.length + " · " + (impDentro > 1 ? "🕵️ 2 infiltrati ancora dentro" : "🕵️ l'infiltrato è ancora dentro") }));
+        info.appendChild(el("div", { class: "modulo-nota", style: "margin:0", text: "🚪 Fuori: " + st.fuori.map(function (f) { return st.g[f.i].nome + " " + iconaRuolo(f.ruolo); }).join(", ") }));
+      }
+      info.style.visibility = "";
+      vibraEsito(); fanfara(r !== "cit");
+      avanti.style.visibility = "visible"; avanti.sveglia();
+    }, st.fuori.length > 1 ? RULLO_CORTO : RULLO);
   }
   function dopoUltimaE(t, st, chi) {
     if (st.indovinato) return esitoE(t, st, "imp", true, null, chi);
@@ -946,7 +1062,7 @@
     s._contenuto.appendChild(el("div", { style: "font-size:1.8rem;font-weight:900;line-height:1.15;overflow-wrap:anywhere", text: fraseRuolo(st.g[chi].nome, r, st.imps.length) }));
     if (r === "imp") s._contenuto.appendChild(el("div", { class: "modulo-nota", style: "margin:0;font-weight:700", text: "E non ha indovinato la parola" }));
     s._contenuto.appendChild(el("div", { class: "modulo-nota", style: "margin:6px 0 0;font-weight:700;font-size:1rem",
-      text: "Restano in " + vivi.length + " · " + (impDentro > 1 ? "🕵️ 2 impostori ancora dentro" : r === "imp" ? "🕵️ ma c'è ancora un impostore!" : "🕵️ l'impostore è ancora dentro") }));
+      text: "Restano in " + vivi.length + " · " + (impDentro > 1 ? "🕵️ 2 infiltrati ancora dentro" : r === "imp" ? "🕵️ ma c'è ancora un infiltrato!" : "🕵️ l'infiltrato è ancora dentro") }));
     s._contenuto.appendChild(el("div", { class: "modulo-nota", style: "margin:0", text: "🚪 Fuori: " + st.fuori.map(function (f) { return st.g[f.i].nome + " " + iconaRuolo(f.ruolo); }).join(", ") }));
     s._piede.appendChild(tasto(t, "Prossimo giro ▶", "btn-primario", function () { st.turno++; siComincia(t, st); }));
     t.mostra(s);
@@ -960,31 +1076,22 @@
     st.g.forEach(function (gg, k) { gg.piu = pm[k]; gg.punti += pm[k]; });
     salvaTrofeiElim(st, vince);
     var te = testiFineElim(vince, st.imps.length, indovinato, chiIndov != null ? st.g[chiIndov].nome : null);
-    var s = centro(t.schermata({ icona: te.icona, titolo: te.titolo, sotto: te.sotto + (R.mani > 1 ? " · mano " + st.mano + " di " + R.mani : ""), indietro: uscita(t) }));
+    var s = centro(t.schermata({ icona: te.icona, titolo: te.titolo, sotto: te.sotto + " · mano " + manoDi(st.mano, R.mani), indietro: uscita(t) }));
+    function vivo() { return document.body.contains(s); }
     if (ultimo != null) s._contenuto.appendChild(el("div", { style: "text-align:center;font-weight:900;font-size:1.15rem;margin-bottom:6px;overflow-wrap:anywhere",
       text: fraseRuolo(st.g[ultimo].nome, ruoloL(st, ultimo), st.imps.length) }));
-    s._contenuto.appendChild(el("div", { class: "im-svela", style: "margin-bottom:8px" }, [
-      el("div", { class: "chi", style: "overflow-wrap:anywhere", text: "🕵️ " + st.imps.map(function (i) { return st.g[i].nome; }).join(" e ") + (st.spia >= 0 ? "   🎭 " + st.g[st.spia].nome : "") }),
-      el("div", { class: "modulo-nota", style: "margin:2px 0 0;font-size:.95rem" }, [ "Parola: ", el("b", { style: "color:var(--testo)", text: st.parola }),
-        (st.spia >= 0 || st.aiuto === "simile") ? (st.spia >= 0 ? " · la spia aveva " : " · l'impostore aveva ") + st.simile : null ])
-    ]));
-    if (st.spia >= 0) s._contenuto.appendChild(el("p", { class: "im-punti", text: puntiSpiaElim() }));
-    var lista = el("div", { style: "display:flex;flex-direction:column;gap:" + (n > 6 ? "3px" : "4px") });
-    st.g.forEach(function (gg, k) {
-      var f = st.fuori.filter(function (x) { return x.i === k; })[0], r = ruoloL(st, k);
-      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto" + (R.mani > 1 ? " auto" : "") +
-        ";padding:" + (n > 6 ? "3px" : "7px") + " 10px;font-size:" + (n > 6 ? ".9rem" : "1rem") }, [
-        el("span", { style: "font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: (r !== "cit" ? iconaRuolo(r) + " " : "") + gg.nome }),
-        el("span", { class: "modulo-nota", style: "margin:0;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: f ? "🚪 fuori al " + f.turno + "° giro" : "🏁 fino alla fine" }),
-        el("span", { style: "font-weight:900;color:" + (gg.piu ? "var(--verde)" : "var(--testo-tenue)"), text: "+" + gg.piu }),
-        R.mani > 1 ? el("span", { style: "font-weight:900;min-width:2ch;text-align:right", text: fmtN(gg.punti) }) : null
-      ]));
-    });
-    s._contenuto.appendChild(lista);
-    var ultima = st.mano >= R.mani;
-    s._piede.appendChild(ultima
-      ? tasto(t, "Vedi la classifica 🏆", "btn-primario", function () { t.fine(classifica(st)); })
-      : tasto(t, "Prossima mano (" + (st.mano + 1) + " di " + R.mani + ") ▶", "btn-primario", function () { nuovaMano(t, st); }));
+    var dentro = st.imps.filter(function (i) { return !fuoriL(st, i); });
+    var cr = carteRivela(el, { imps: dentro.map(function (i) { return st.g[i].nome; }), impVisto: !dentro.length, altro: dentro.length < st.imps.length,
+      sim: st.spia >= 0 && !fuoriL(st, st.spia) ? st.g[st.spia].nome : null, parola: st.parola, simile: st.simile, aiuto: st.aiuto }, vivo);
+    s._contenuto.appendChild(cr.nodo);
+    var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px;margin-top:8px" });
+    if (st.spia >= 0) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpiaElim() }));
+    dopoV.appendChild(tabellaPunti(el, st, n, function (gg, k) {
+      var f = st.fuori.filter(function (x) { return x.i === k; })[0];
+      return { voto: f ? "🚪 fuori al " + f.turno + "° giro" : "🏁 fino alla fine", se: "" };
+    }));
+    s._contenuto.appendChild(dopoV);
+    piedeMano(t, st, s, cr.ms, dopoV);
     t.mostra(s);
     if (ultimo != null) vibra([30, 40, 30]);
     fanfara(vince === "cit");
@@ -1008,7 +1115,7 @@
     var chi = st.g.map(function (gg, i) { return i; }), ric = {};
     st.ricevuti.forEach(function (c, k) { ric[k] = c; });
     contaTrofei(datiTrofeiElim({ io: io, imps: st.imps, spia: st.spia >= 0 ? st.spia : null, giusti: st.giusti, ricevuti: ric,
-      fuori: st.fuori.map(function (f) { return { k: f.i, ruolo: f.ruolo }; }), iniziante: st.iniziante, aiuto: st.aiuto, ultima: st.mano >= st.R.mani, vince: vince, chi: chi }), st);
+      fuori: st.fuori.map(function (f) { return { k: f.i, ruolo: f.ruolo }; }), iniziante: st.iniziante, aiuto: st.aiuto, ultima: st.mano === 1, vince: vince, chi: chi }), st);
   }
 
   // =========================================================
@@ -1188,7 +1295,7 @@
     function segretoTardi() {
       var S = H.seg;
       return { t: "seg", k: H.partita + "|" + H.mano, tardi: 1, mia: null,
-        info: { su: "La parola degli altri è", grande: S.parola, giu: "Giochi dalla prossima " + (H.mano >= H.R.mani ? "partita" : "mano") + ": shh!" } };
+        info: { su: "La parola degli altri è", grande: S.parola, giu: "Giochi dalla prossima " + (H.R.mani > 0 && H.mano >= H.R.mani ? "partita" : "mano") + ": shh!" } };
     }
     // il segreto di chi non gioca: chi guarda (col link o scelto nella Sala) tutto, chi è arrivato tardi solo la parola. Chi
     // non è ancora entrato (il suo telefono lo chiede con «chiedi» PRIMA che il suo join arrivi) non riceve niente: il segreto
@@ -1216,7 +1323,7 @@
     // la "foto" per tutti: SEMPRE con gli id e con "fase"; MAI le parole (solo a fine mano, nell'esito)
     function vm() {
       var u = H.ultima, us = ultimaSegreta();
-      return { fase: H.fase, codice: H.codice, pronta: H.pronta, partita: H.partita, mano: H.mano, mani: H.R.mani,
+      return { fase: H.fase, codice: H.codice, pronta: H.pronta, partita: H.partita, mano: H.mano, mani: H.R.mani, tema: H.R.tema || null,
         tiene: IO, rip: H.rip,   // chi tiene la partita (la corona in saletta) e quante volte è ripresa (nelle chiavi dei conti)
         indizi: H.R.indizi, giri: H.elim ? 1 : H.R.giri, passo: H.passo, giro: H.giro, k: chiave(),
         resta: H.fase === "gioco" && H.scadenza ? Math.max(0, Math.ceil((H.scadenza - Date.now()) / 1000)) : 0,   // i secondi che mancano (non l'ora)
@@ -1240,7 +1347,7 @@
     var PUNTO = { indizi: "indizi", discuti: "si discute", voto: "si vota", spoglio: "lo spoglio", ultima: "ultima possibilità", esito: "fine mano", fuori: "chi esce" };
     function punto() {
       if (!t.aCheSiamo || H.fase !== "gioco") return;
-      t.aCheSiamo((H.R.mani > 1 ? "mano " + H.mano + " di " + H.R.mani + " · " : "") + (PUNTO[H.passo] || ""));
+      t.aCheSiamo("mano " + manoDi(H.mano, H.R.mani) + " · " + (PUNTO[H.passo] || ""));
     }
     // la partita da ricordare (se l'host ricarica, o se la porta avanti un amico): tutto H tranne il timer e le parole del
     // gioco (cats: si rileggono), senza avatar (tornano col join), con le scadenze come ORE. I segreti (chi è l'impostore,
@@ -1369,13 +1476,28 @@
       var acc = H.V.accusato >= 0 ? H.players[H.V.accusato].id : null, conte = {};
       H.players.forEach(function (p, i) { conte[p.id] = H.V.conte[i]; });
       if (H.elim) return chiudiVotoElim(conte);
-      H.spoglio = { conte: conte, piu: H.V.piu.map(function (i) { return H.players[i].id; }), acc: acc, da: daChiVoti(),
-        ruolo: acc == null ? null : acc === H.seg.imp ? "impostore" : acc === H.seg.spia ? "spia" : "innocente",
+      H.rAcc = acc == null ? null : H.seg.imps.indexOf(acc) >= 0 ? "impostore" : acc === H.seg.spia ? "spia" : "innocente";
+      H.spoglio = { conte: conte, piu: H.V.piu.map(function (i) { return H.players[i].id; }), acc: acc, da: daChiVoti(), ruolo: null,
         ordine: H.ordine.concat(H.players.map(function (p) { return p.id; }).filter(function (id) { return H.ordine.indexOf(id) < 0 && conte[id]; })) };
       H.passo = "spoglio"; H.giro = 0;
-      var ms = 1000 + H.spoglio.ordine.length * 350 + 2600;
-      H.scadenza = Date.now() + ms; bd();
-      dopo(ms, dopoSpoglio);
+      tempiSpoglio();
+    }
+    // lo spoglio: i voti (350 ms l'uno), poi «Sara era…» col rullo, e SOLO allora il ruolo va nella foto (svelaAcc). Il rullo dura
+    // uguale per ogni esito; a eliminazione dalla seconda uscita della mano è più corto (corto: lo sanno anche i telefoni)
+    function tempiSpoglio() {
+      var sp = H.spoglio, base = 1000 + sp.ordine.length * 350;
+      if (sp.acc == null) { H.scadenza = Date.now() + base + 2600; bd(); return dopo(base + 2600, H.elim ? dopoSpoglioElim : dopoSpoglio); }
+      sp.corto = H.elim && H.fuori.length > 0 ? 1 : undefined;
+      var r = sp.corto ? RULLO_CORTO : RULLO;
+      H.scadenza = Date.now() + base + r + 2600; bd();
+      dopo(base + r, svelaAcc);
+    }
+    function svelaAcc() {
+      var sp = H.spoglio; if (H.passo !== "spoglio" || !sp) return;
+      var poi = H.elim ? dopoSpoglioElim : dopoSpoglio;
+      if (sp.acc == null || sp.ruolo) return poi();
+      sp.ruolo = H.rAcc; H.scadenza = Date.now() + 2600; bd();
+      dopo(2600, poi);
     }
     // 🗳️ chi ha votato chi, per lo spoglio (scelta E): id votato -> [chi l'ha votato], nell'ordine dei giocatori
     function daChiVoti() {
@@ -1388,7 +1510,7 @@
       if (H.passo !== "spoglio") return;
       if (H.elim) return dopoSpoglioElim();
       var acc = H.spoglio ? H.spoglio.acc : null;
-      if (acc != null && acc === H.seg.imp) iniziaUltima(); else chiudiMano(false);
+      if (acc != null && H.seg.imps.indexOf(acc) >= 0) iniziaUltima(acc); else chiudiMano(false);
     }
     // ----- 🔪 a eliminazione: lo spoglio decide chi esce (o pareggio, ballottaggio, sorte) -----
     function chiudiVotoElim(conte) {
@@ -1400,12 +1522,11 @@
       H.players.forEach(function (p) { H.ricevuti[p.id] = (H.ricevuti[p.id] || 0) + (conte[p.id] || 0); });
       var acc = dec.acc >= 0 ? H.players[dec.acc].id : null, ballo = dec.ballo ? dec.ballo.map(function (i) { return H.players[i].id; }) : null;
       H.dec = { acc: acc, sorte: !!dec.sorte, ballo: ballo, pari: dec.pari };
+      H.rAcc = acc == null ? null : ruoloId(acc) === "imp" ? "impostore" : ruoloId(acc) === "spia" ? "spia" : "innocente";
       H.spoglio = { conte: conte, piu: H.V.piu.map(function (i) { return H.players[i].id; }), acc: acc, elim: true, sorte: !!dec.sorte, ballo: ballo, da: daChiVoti(),
-        ruolo: acc == null ? null : ruoloId(acc) === "imp" ? "impostore" : ruoloId(acc) === "spia" ? "spia" : "innocente", ordine: cand, eraBallo: !!H.ballo };
+        ruolo: null, ordine: cand, eraBallo: !!H.ballo };
       H.passo = "spoglio"; H.giro = 0;
-      var ms = 1000 + cand.length * 350 + 2600;
-      H.scadenza = Date.now() + ms; bd();
-      dopo(ms, dopoSpoglioElim);
+      tempiSpoglio();
     }
     function dopoSpoglioElim() {
       if (H.passo !== "spoglio") return;
@@ -1452,7 +1573,7 @@
       var te = testiFineElim(vince, S.imps.length, indovinato, chiInd), c = catDi(S.cat);
       H.esito = { elim: true, vince: vince, titolo: te.titolo, icona: te.icona, sotto: te.sotto, imp: S.imps[0], imps: S.imps, spia: S.spia, parola: S.parola, simile: S.simile, aiuto: S.aiuto,
         cat: c ? c.icona + " " + c.nome : "", fuori: H.fuori.slice(), ultimo: ultimo ? { id: ultimo, ruolo: ruoloId(ultimo) } : null, indovinato: !!indovinato,
-        ricevuti: H.ricevuti, giusti: H.giusti, iniziante: (H.ordine0 || H.ordine)[0] || null, ultima: H.mano >= H.R.mani, giocano: chi };
+        ricevuti: H.ricevuti, giusti: H.giusti, iniziante: (H.ordine0 || H.ordine)[0] || null, ultima: H.R.mani > 0 && H.mano >= H.R.mani, prima: H.mano === 1, giocano: chi };
       H.passo = "esito"; H.giro = 0; H.pronti = []; H.ballo = null;
       scade(T_ESITO); dopo(T_ESITO * 1000, avantiEsito); bd();
     }
@@ -1502,13 +1623,13 @@
     }
     function chiudiMano(indovinato) {
       if (H.passo !== "spoglio" && H.passo !== "ultima") return;
-      var S = H.seg, n = H.players.length, imp = iDi(S.imp), spia = S.spia ? iDi(S.spia) : -1;
+      var S = H.seg, n = H.players.length, imp = S.imps.map(iDi), spia = S.spia ? iDi(S.spia) : -1;
       var pm = puntiMano(n, H.vv, imp, spia, H.V.accusato, !!indovinato);
       H.players.forEach(function (p, i) { p.piu = pm[i]; p.punti += pm[i]; });
       var te = testiEsito(H.V.accusato, imp, spia, !!indovinato), c = catDi(S.cat);
-      H.esito = { titolo: te.titolo, icona: te.icona, sotto: te.sotto, imp: S.imp, spia: S.spia, parola: S.parola, simile: S.simile, aiuto: S.aiuto,
+      H.esito = { titolo: te.titolo, icona: te.icona, sotto: te.sotto, imp: S.imp, imps: S.imps, spia: S.spia, parola: S.parola, simile: S.simile, aiuto: S.aiuto,
         cat: c ? c.icona + " " + c.nome : "", voti: H.voti, conte: H.spoglio.conte, acc: H.spoglio.acc, indovinato: !!indovinato,
-        iniziante: H.ordine[0] || null, ultima: H.mano >= H.R.mani, giocano: H.players.map(function (p) { return p.id; }) };
+        iniziante: H.ordine[0] || null, ultima: H.R.mani > 0 && H.mano >= H.R.mani, prima: H.mano === 1, giocano: H.players.map(function (p) { return p.id; }) };
       H.passo = "esito"; H.giro = 0; H.pronti = [];
       scade(T_ESITO); dopo(T_ESITO * 1000, avantiEsito); bd();
     }
@@ -1524,7 +1645,7 @@
     function passoPronti() { if (H.passo === "discuti") iniziaVoto(); else if (H.passo === "fuori") nuovoTurno(); else avantiEsito(); }
     function avantiEsito() {
       if (H.fase !== "gioco" || H.passo !== "esito") return;
-      if (H.mano >= H.R.mani) return fine();
+      if (H.R.mani > 0 && H.mano >= H.R.mani) return fine();
       // 📱 chi ha il telefono bloccato da prima di questa mano (non si è visto per una mano intera) non riceve la parola nuova:
       // è come uscito, e se torna rientra. Chi l'ha bloccato in questa mano invece gioca anche la prossima
       var ora = H.partita + "|" + H.mano;
@@ -1589,7 +1710,7 @@
       if (p === "indizi") { ms = almeno(12); fn = chiudiIndizi; }
       else if (p === "discuti") { ms = almeno(10); fn = iniziaVoto; }
       else if (p === "voto") { ms = almeno(12); fn = chiudiVoto; }
-      else if (p === "spoglio") { ms = almeno(5); fn = dopoSpoglio; }
+      else if (p === "spoglio") { ms = almeno(5); fn = svelaAcc; }
       else if (p === "ultima" && u && u.scelto == null) { ms = almeno(10); fn = function () { indovina(u.chi, null, true); }; }
       else if (p === "ultima" && u) { ms = almeno(5); fn = dopoIndovina; }
       else if (p === "fuori") { ms = almeno(6); fn = nuovoTurno; }
@@ -1608,6 +1729,13 @@
       onVoto: function (chi) { voto(IO, chi); },
       onAvanti: function (k) { avanti(IO, k); },
       onIndovina: function (w) { indovina(IO, w); },
+      onBasta: function () { if (H.fase === "gioco" && H.passo === "esito") fine(); },
+      onTema: function (id) {
+        H.R.tema = id;
+        var m = leggi(CHIAVE_REGOLE) || {}; m.tema = id; m.v = VERS_REGOLE; scrivi(CHIAVE_REGOLE, m);
+        bd();
+      },
+      cats: function () { return H.cats; },
       onEsci: function () {
         // uscito apposta: niente da riprendere (t.ricorda(null)), poi si chiude la stanza
         function via() { uscito = true; ferma(); clearTimeout(tAttesi); clearTimeout(tRespiro); t.ricorda(null); rete.chiudi(); t.esci(); }
@@ -1780,8 +1908,8 @@
     if (!seg) { info = { su: "", grande: "⏳", giu: "" }; cop = me && !me.fuori ? "Arriva la tua parola…" : "Arriva il segreto…"; }
     else if (seg.guarda) {
       var g = seg.guarda;
-      info = { su: "Parola: " + g.parola + (g.spia ? " · la spia ha «" + g.simile + "»" : g.aiuto === "simile" ? " · l'impostore ha «" + g.simile + "»" : ""),
-        grande: "🕵️ " + g.imp, giu: g.spia ? "🎭 La spia è " + g.spia : "Shh: non dirlo a chi gioca!" };
+      info = { su: "Parola: " + g.parola + (g.spia ? " · " + SIM.ico + " «" + g.simile + "»" : g.aiuto === "simile" ? " · l'infiltrato ha «" + g.simile + "»" : ""),
+        grande: "🕵️ " + g.imp, giu: g.spia ? SIM.ico + " " + SIM.Nome + ": " + g.spia : "Shh: non dirlo a chi gioca!" };
       cop = g.fuori ? "Sei fuori · tieni premuto: il segreto" : "Tieni premuto: il segreto (guardi)";
     }
     else { info = seg.info; cop = seg.tardi ? "Tieni premuto: la parola degli altri" : "Tieni premuto: la tua parola"; }   // (✋ chi è arrivato tardi vede solo la parola)
@@ -1802,7 +1930,7 @@
       (vm.passo === "discuti" && vm.indizi === "voce" ? " a voce" : "");
     var corta = guardo || me.fuori;   // (chi guarda o è fuori ha già la sua icona davanti: si tolgono le parole)
     if (vm.elim && vm.passo !== "esito") passo = (corta ? "🔪" + vm.turno : "🔪 Giro " + vm.turno) + " · " + passo;   // a eliminazione: il giro
-    setTx(ui.stato, (guardo ? "👀 · " : me.fuori ? "🚪 · " : "") + (vm.mani > 1 ? (corta ? vm.mano + "/" + vm.mani : "Mano " + vm.mano + "/" + vm.mani) + " · " : "") + passo);
+    setTx(ui.stato, (guardo ? "👀 · " : me.fuori ? "🚪 · " : "") + (vm.mani > 0 ? (corta ? vm.mano + "/" + vm.mani : "Mano " + vm.mano + "/" + vm.mani) : (corta ? "" : "Mano ") + vm.mano) + " · " + passo);
     // il tempo: si riparte a ogni momento nuovo (e si corregge se l'host l'ha accorciato)
     var conTempo = vm.passo === "indizi" || vm.passo === "discuti" || vm.passo === "voto" || (vm.passo === "ultima" && vm.ultima && vm.ultima.scelto == null);
     if (!conTempo) ui.tempoFine = 0;
@@ -1836,7 +1964,7 @@
   function testoGuarda(ui, vm, cb) {
     var scelto = (vm.guarda || []).some(function (x) { return x.id === cb.myId; }), me = trova(vm, cb.myId);
     // ✋ arrivato a partita cominciata: entra alla prossima mano (all'ultima mano: alla prossima partita)
-    var aspetto = (vm.prossimi || []).indexOf(cb.myId) >= 0, ultima = (vm.mano || 0) >= (vm.mani || 1);
+    var aspetto = (vm.prossimi || []).indexOf(cb.myId) >= 0, ultima = vm.mani > 0 && (vm.mano || 0) >= vm.mani;
     return me && me.fuori ? "🚪 Sei fuori: guardi (tieni premuto in alto per il segreto)"
       : ui.targa ? "👀 Guardi soltanto: tieni premuto in alto per il segreto"
       : aspetto ? "👀 Guardi: giochi dalla prossima " + (ultima ? "partita" : "mano") + " (tieni premuto in alto per la parola)"
@@ -1910,9 +2038,9 @@
     if (!l.length) return "";
     return " · ⏳ Aspettiamo " + (l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0]) + " 📱";
   }
-  // "In gioco: 🕵️ 1 impostore · 🎭 1 spia" (a eliminazione anche quanti sono ancora dentro)
+  // "In gioco: 🕵️ 1 infiltrato · 🎭 1 spia" (a eliminazione anche quanti sono ancora dentro)
   function testoRuoli(vm) {
-    var n = vm.nImp || 1, s = "In gioco: 🕵️ " + n + (n > 1 ? " impostori" : " impostore") + (vm.conSpia ? " · 🎭 1 spia" + (vm.spiaNonSa ? " (che non lo sa!)" : "") : "");
+    var n = vm.nImp || 1, s = "In gioco: 🕵️ " + n + (n > 1 ? " infiltrati" : " infiltrato") + (vm.conSpia ? " · " + SIM.ico + " " + SIM.un + (vm.spiaNonSa ? " (non lo sa!)" : "") : "");
     if (vm.elim && (vm.fuori || []).length) s += " · 🚪 " + vm.fuori.length + " fuori";
     return s;
   }
@@ -2008,7 +2136,7 @@
     var sotto = me ? "Vota in segreto: puoi cambiare finché non votano tutti" : "Gli altri votano in segreto";
     ui.corpo.appendChild(vm.ballo ? titolo(el, "⚖️ Ballottaggio!", "Di nuovo pari: si vota solo tra loro, in " + T_BALLO + " secondi")
       : vm.elim ? titolo(el, "🗳️ Chi esce?", me ? "Il più votato esce. Vota in segreto: puoi cambiare finché non votano tutti" : sotto)
-      : titolo(el, "🗳️ Chi è l'impostore?", sotto));
+      : titolo(el, "🗳️ Chi è l'infiltrato?", sotto));
     // due colonne solo se una non ci sta in altezza (così gli indizi sotto i nomi si leggono interi)
     var griglia = el("div", { class: "im-voti" + (cand.length > 4 && cand.length * 66 + 260 > (window.innerHeight || 640) ? " due" : "") }), bot = {};
     cand.forEach(function (id) {
@@ -2051,7 +2179,7 @@
       griglia.appendChild(r); righe[id] = { r: r, bolla: bolla, da: da };
     });
     ui.corpo.appendChild(griglia);
-    var v1 = el("div", { class: "v1" }), v2 = el("div", { class: "v2" }), ver = el("div", { class: "im-verdetto" }, [v1, v2]);
+    var v0 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" }), v1 = el("div", { class: "v1" }), v2 = el("div", { class: "v2" }), ver = el("div", { class: "im-verdetto" }, [v0, v1, v2]);
     ui.corpo.appendChild(ver);
     if (!me) piedeGuarda(ui, vm, cb);
     function vivo() { return UI === ui && ui.k === k && document.body.contains(ui.s); }
@@ -2067,25 +2195,41 @@
         tic(500 + n * 90);
       });
     });
+    var vistoA = 0, svelato = false;
+    function ruoloCorto(r) { return r === "impostore" ? "imp" : r === "spia" ? "spia" : "cit"; }
+    function svela(x) {
+      if (svelato || !vistoA || x.acc == null || !x.ruolo) return;
+      var manca = (x.corto ? RULLO_CORTO : RULLO) - (Date.now() - vistoA);
+      if (manca > 30) return void dopo(manca, function () { svela(x); });
+      svelato = true;
+      var r = ruoloCorto(x.ruolo);
+      v1.classList.remove("im-puntini");
+      v2.textContent = scrittaRuolo(r, vm.nImp || 1); v2.className = "v2 " + classeRuolo(r); void v2.offsetWidth; v2.classList.add("su");
+      fanfara(r !== "cit");
+      if (trova(vm, cb.myId)) vibraEsito();   // la rivelazione: vibra su ogni telefono di chi gioca
+    }
     dopo(passi + 500, function () {
       (sp.elim ? (sp.acc != null ? [sp.acc] : sp.ballo || sp.piu || []) : sp.piu || []).forEach(function (id) { if (righe[id]) righe[id].r.classList.add("piu"); });
-      var acc = sp.acc != null ? trova(vm, sp.acc) : null;
-      if (sp.elim) {   // 🔪 a eliminazione: chi esce (il ruolo si svela dopo), pareggio, ballottaggio o sorte
+      var acc = sp.acc != null ? trova(vm, sp.acc) : null, tu = sp.acc === cb.myId;
+      if (acc) {   // 🎬 «Sara era…»: il rullo, uguale per ogni esito (a eliminazione sopra, piccolo, chi esce)
+        if (sp.elim) v0.textContent = sp.sorte ? "🎲 Pari anche al ballottaggio: la sorte sceglie " + (tu ? "te" : acc.nome) : "🚪 " + (tu ? "Esci tu" : "Esce " + acc.nome);
+        v1.textContent = tu ? "Tu eri" : acc.nome + " era"; v1.className = "v1 grande im-puntini";
+        ver.classList.add("su"); rullo();
+        vistoA = Date.now(); svela((cb.vm && cb.vm.spoglio) || sp);
+        return;
+      }
+      if (sp.elim) {   // 🔪 a eliminazione: pareggio, ballottaggio
         var te = testiSpoglioE({ acc: sp.acc, sorte: sp.sorte, ballo: sp.ballo }, { piu: sp.piu || [] }, function (id) { var p = trova(vm, id); return id === cb.myId ? "TU" : p ? p.nome : "?"; });
         v1.textContent = te.v1; v2.textContent = te.v2;
       } else {
-        v1.textContent = acc ? "Il più votato è " + (sp.acc === cb.myId ? "TU" : acc.nome) + "…" : (sp.piu || []).length ? "Pareggio nei voti!" : "Nessun voto";
-        v2.textContent = !acc ? "🤝 Nessuno viene accusato" : sp.ruolo === "impostore" ? "🕵️ ed è l'impostore!" : sp.ruolo === "spia" ? "🎭 ed è la spia!" : "😇 ed è innocente!";
+        v1.textContent = (sp.piu || []).length ? "Pareggio nei voti!" : "Nessun voto";
+        v2.textContent = "🤝 Nessuno viene accusato";
       }
       ver.classList.add("su");
       rullo();
+      dopo(1400, function () { v2.classList.add("su"); fanfara(false); });
     });
-    dopo(passi + 1900, function () {
-      v2.classList.add("su");
-      fanfara(sp.elim ? sp.acc != null : sp.ruolo === "impostore" || sp.ruolo === "spia");
-      if (me && !sp.elim) vibra([30, 40, 30]);   // la rivelazione: un momento che conta (a eliminazione vibra quando si svela il ruolo)
-    });
-    return {};
+    return { agg: function (v) { if (v.spoglio && v.spoglio.acc === sp.acc) svela(v.spoglio); } };
   }
 
   // ---- 🎯 l'ultima possibilità: solo l'impostore tocca, gli altri guardano ----
@@ -2095,12 +2239,11 @@
     if (vm.elim) {   // 🔪 a eliminazione: il ruolo si svela in grande, e se indovina vince lui
       var due = (vm.nImp || 1) > 1;
       ui.corpo.appendChild(rivelaRuolo(el, "imp", fraseRuolo(chi.nome, "imp", vm.nImp || 1, io),
-        io ? (due ? "Ultima possibilità: se indovini la parola, vincete tu e l'altro impostore" : "Ultima possibilità" + pr + ": se indovini la parola, vinci tu")
-          : "Ultima possibilità" + pr + ": se indovina la vostra parola, " + (due ? "vincono gli impostori" : "vince lui") + "…", true));
-      if (trova(vm, cb.myId)) vibra([30, 40, 30]);   // la rivelazione del ruolo
+        io ? (due ? "Ultima possibilità: se indovini la parola, vincete tu e l'altro infiltrato" : "Ultima possibilità" + pr + ": se indovini la parola, vinci tu")
+          : "Ultima possibilità" + pr + ": se indovina la vostra parola, " + (due ? "vincono gli infiltrati" : "vince l'infiltrato") + "…", true));
     } else
     ui.corpo.appendChild(io ? titolo(el, "🎯 Ultima possibilità!", (dueProve ? "Hai 2 tentativi per indovinare la parola degli altri" : "Indovina la parola degli altri") + ": se ci riesci ti salvi e prendi 2 punti")
-      : titolo(el, "🎯 " + chi.nome + " è l'impostore!", "Ultima possibilità" + pr + ": sceglie tra queste 6 parole…"));
+      : titolo(el, "🎯 " + chi.nome + ((vm.nImp || 1) > 1 ? " è un infiltrato!" : " è l'infiltrato!"), "Ultima possibilità" + pr + ": sceglie tra queste 6 parole…"));
     // (chi non sceglie vede le parole spente: prima sembravano tasti da toccare)
     var griglia = el("div", { class: "im-scelte" + (io ? "" : " guarda") }), bot = [], mia = null, piene = false, viste = 0;
     // le 6 parole: nella foto, o (con l'altro impostore ancora dentro) solo a chi sceglie, col suo segreto
@@ -2123,7 +2266,7 @@
       });
     }
     riempi(vm);
-    if (!piene && !io) griglia.appendChild(el("p", { class: "im-conto", style: "grid-column:1/-1", text: "🤫 Sceglie tra 6 parole: non si vedono, c'è ancora un impostore in gioco" }));
+    if (!piene && !io) griglia.appendChild(el("p", { class: "im-conto", style: "grid-column:1/-1", text: "🤫 Sceglie tra 6 parole: non si vedono, c'è ancora un infiltrato in gioco" }));
     ui.corpo.appendChild(griglia);
     var ris = el("div", { class: "im-ris" });
     ui.corpo.appendChild(ris);
@@ -2149,7 +2292,7 @@
         else if (b._w === x.scelto || (x.segreta && b._w === mia)) b.classList.add("sbagliata");
       });
       var ancora = no.length ? " di nuovo" : "";
-      ris.textContent = x.giusto ? (v.elim ? ((v.nImp || 1) > 1 ? "🎯 Indovinata! Vincono gli impostori!" : "🎯 Indovinata! Vince l'impostore!") : "🎯 Indovinata! Si salva!") : x.scelto ? "❌ Sbagliato" + ancora + "!" + (x.parola ? " La parola era «" + x.parola + "»" : " La parola resta segreta") : "⌛ Tempo scaduto!" + (x.parola ? " La parola era «" + x.parola + "»" : " La parola resta segreta");
+      ris.textContent = x.giusto ? (v.elim ? ((v.nImp || 1) > 1 ? "🎯 Indovinata! Vincono gli infiltrati!" : "🎯 Indovinata! Vince l'infiltrato!") : "🎯 Indovinata! Si salva!") : x.scelto ? "❌ Sbagliato" + ancora + "!" + (x.parola ? " La parola era «" + x.parola + "»" : " La parola resta segreta") : "⌛ Tempo scaduto!" + (x.parola ? " La parola era «" + x.parola + "»" : " La parola resta segreta");
       fanfara(!x.giusto);
       if (trova(v, cb.myId)) vibra(x.giusto ? [30, 40, 30] : 25);
     } };
@@ -2158,51 +2301,79 @@
   // ---- 🏁 fine mano: chi era chi, le parole, i voti e i punti. Si va avanti col conto, o subito se più di metà tocca «⏩ Avanti» ----
   function fEsito(ui, vm, cb) {
     var el = ui.t.el, e = vm.esito || {}, me = trova(vm, cb.myId);
-    var pi = trova(vm, e.imp) || { nome: "?" }, ps = e.spia ? trova(vm, e.spia) : null;
+    var imps = e.imps || [e.imp], ps = e.spia ? trova(vm, e.spia) : null;
+    var nome = function (id) { var p = trova(vm, id); return id === cb.myId ? "Tu" : p ? p.nome : "?"; };
     ui.corpo.appendChild(el("div", { class: "im-testa" }, [el("span", { class: "ic", text: e.icona || "🏁" }), el("b", { text: e.titolo || "" }),
-      el("small", { text: (e.sotto || "") + (vm.mani > 1 ? " · mano " + vm.mano + " di " + vm.mani : "") })]));
-    ui.corpo.appendChild(el("div", { class: "im-svela" }, [
-      el("div", { class: "chi", text: "🕵️ Impostore: " + (e.imp === cb.myId ? "tu" : pi.nome) + (ps ? " · 🎭 Spia: " + (e.spia === cb.myId ? "tu" : ps.nome) : "") }),
-      el("div", { class: "par" }, ["Parola: ", el("b", { text: e.parola || "" }),
-        ps ? " · la spia aveva «" + e.simile + "»" : e.aiuto === "simile" ? " · l'impostore aveva «" + e.simile + "»" : e.cat ? " · " + e.cat : null])]));
-    if (e.spia) ui.corpo.appendChild(el("p", { class: "im-punti", text: puntiSpia(e.acc === e.imp && e.indovinato) }));   // 🎭 perché quei punti (scelta G)
-    // una riga a testa: chi ha votato chi e i punti presi
+      el("small", { text: (e.sotto || "") + " · mano " + manoDi(vm.mano, vm.mani) })]));
+    // 🎬 le carte: chi era l'infiltrato (se il voto non l'ha già svelato), chi aveva la parola simile (le due parole), poi i punti
+    var visti = imps.indexOf(e.acc) >= 0 ? [e.acc] : [], altri = imps.filter(function (id) { return visti.indexOf(id) < 0; });
+    var kE = ui.k, cr = carteRivela(el, { imps: altri.map(nome), impVisto: !altri.length, altro: visti.length > 0,
+      sim: ps && e.acc !== e.spia ? nome(e.spia) : null, parola: e.parola, simile: e.simile, aiuto: e.aiuto }, function () { return UI === ui && ui.k === kE; });
+    if (ps && e.acc === e.spia) cr.nodo.insertBefore(el("p", { class: "im-punti", style: "margin:0", text: SIM.ico + " " + nome(e.spia) + " aveva «" + e.simile + "»" }), cr.nodo.firstChild);
+    ui.corpo.appendChild(cr.nodo);
+    var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px" });
+    ui.corpo.appendChild(dopoV);
+    if (e.spia) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpia(imps.indexOf(e.acc) >= 0 && e.indovinato) }));   // 🎭 perché quei punti (scelta G)
+    // una riga a testa: chi ha votato chi, i punti presi e il totale (👑 a chi è in testa)
     var ids = (e.giocano || []).filter(function (id) { return trova(vm, id); }), fitta = ids.length > 6;
+    var testa = inTesta(ids.map(function (id) { return trova(vm, id).punti; }));
     var lista = el("div", { class: "im-es" + (fitta ? " fitta" : "") });
     lista.appendChild(el("div", { class: "im-es-t" }, [el("span"), el("span"), el("span"), el("span", { text: "mano" }), el("span", { text: "tot." })]));
-    ids.forEach(function (id) {
-      var p = trova(vm, id), segno = id === e.imp ? "🕵️ " : id === e.spia ? "🎭 " : "", vo = e.voti ? e.voti[id] : null, vp = vo ? trova(vm, vo) : null;
+    ids.forEach(function (id, j) {
+      var p = trova(vm, id), imp = imps.indexOf(id) >= 0, segno = imp ? "🕵️ " : id === e.spia ? SIM.ico + " " : "", vo = e.voti ? e.voti[id] : null, vp = vo ? trova(vm, vo) : null;
       var voto = vp ? "→ " + (vo === cb.myId ? "te" : vp.nome) : "";
       // ✅/❌ in una colonnina sua: coi nomi lunghi il voto si taglia, il segno no
-      var esitoV = !vp || id === e.imp ? "" : vo === e.imp ? "✅" : vo === e.spia ? "🎭" : "❌";
+      var esitoV = !vp || imp ? "" : imps.indexOf(vo) >= 0 ? "✅" : vo === e.spia ? SIM.ico : "❌";
       lista.appendChild(el("div", { class: "im-es-r cse" + (id === cb.myId ? " io" : "") }, [
-        el("span", { class: "nm", text: segno +(id === cb.myId ? "Tu" : p.nome) }),
+        el("span", { class: "nm", text: (testa[j] ? "👑 " : "") + segno + (id === cb.myId ? "Tu" : p.nome) }),
         el("span", { class: "vo", text: voto }),
         el("span", { class: "se", text: esitoV }),
         el("span", { class: "pi" + (p.piu ? "" : " zero"), text: "+" + p.piu }),
         el("span", { class: "tot", text: fmtN(p.punti) })]));
     });
-    ui.corpo.appendChild(lista);
+    dopoV.appendChild(lista);
+    setTimeout(function () { if (UI === ui && ui.k === kE) dopoV.classList.remove("giu"); }, cr.ms);
     // il conto per tutti ("Si va avanti tra 20…": il tempo lo tiene l'host) e «⏩ Avanti» a chi gioca
     var conto = el("p", { class: "im-conto" });
     ui.piede.appendChild(conto);
     var ripC = contoRip(ui, conto, vm, T_ESITO, "im-esito");
-    var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "⏩ Avanti", e.ultima ? "✅ Classifica" : "✅ Avanti") : null;
+    var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "Un'altra mano", e.ultima ? "✅ Classifica" : "✅ Un'altra mano") : null;
+    piedeHost(ui, vm, cb, e);
     if (me) faccine(ui); else piedeGuarda(ui, vm, cb);
     // i trofei: ognuno conta i suoi, una volta per mano
     var km = vm.codice + "|" + vm.k;
     if (me && !MEM.fatti[km] && ids.indexOf(cb.myId) >= 0) {
       MEM.fatti[km] = 1;
       var ix = function (id) { return id == null ? -1 : ids.indexOf(id); };
-      var io = ix(cb.myId), imp = ix(e.imp), acc = ix(e.acc);
+      var io = ix(cb.myId), imp = ix(imps[0]), acc = ix(e.acc);
       try {
-        contaTrofei({ io: io, impostore: imp, spia: ix(e.spia), voti: ids.map(function (id) { var x = e.voti ? e.voti[id] : null; return x ? ix(x) : null; }),
+        contaTrofei({ io: io, impostore: imp, imps: imps.map(ix), spia: ix(e.spia), voti: ids.map(function (id) { var x = e.voti ? e.voti[id] : null; return x ? ix(x) : null; }),
           conte: ids.map(function (id) { return (e.conte && e.conte[id]) || 0; }), accusato: acc, aiuto: e.aiuto, iniziante: ix(e.iniziante),
-          ultima: !!e.ultima, salvo: acc !== imp || e.indovinato }, MEM);
+          ultima: !!e.prima, salvo: imps.indexOf(e.acc) < 0 || e.indovinato }, MEM);
       } catch (er) {}
     }
-    if (me && me.piu >= 3) vibra(20);   // tanti punti
+    if (me && me.piu >= 3) setTimeout(function () { if (UI === ui && ui.k === kE) vibra(20); }, cr.ms);   // tanti punti
     return { agg: function (v) { if (tp) tp.agg(v); ripC(v); } };
+  }
+  // 🏁 a fine mano, solo chi tiene la partita: il tema della prossima mano (un tocco) e «🏁 Basta così» (la classifica).
+  // Se nessuno tocca, la mano dopo parte da sola col conto (online nessuna schermata resta ferma)
+  function piedeHost(ui, vm, cb, e) {
+    if (!cb.sonoHost || e.ultima || !cb.onBasta) return;
+    var el = ui.t.el, cats = cb.cats ? cb.cats() : null, T = cats ? temaDi(cats, vm.tema) : null;
+    var fila = el("div", { class: "im-fine-t", style: "margin-bottom:6px" });
+    if (cats) {
+      var tb = el("button", { class: "im-tema-p", type: "button", style: "margin:0;flex:1;min-width:0", text: (T ? T.icona + " " + T.nome : "🎲 Tutti i temi") + " · cambia", onclick: function () {
+        foglioTemi(el, cats, vm.tema, function (id) {
+          var T2 = temaDi(cats, id); tb.textContent = (T2 ? T2.icona + " " + T2.nome : "🎲 Tutti i temi") + " · cambia";
+          cb.onTema(id);
+        });
+      } });
+      fila.appendChild(tb);
+    }
+    fila.appendChild(el("button", { class: "btn btn-fantasma", type: "button", style: "flex:0 0 auto;width:auto;padding:0 14px", text: "🏁 Basta così", onclick: function () {
+      ui.t.conferma("Basta così?", "Si chiude la partita e si vede la classifica.", "🏁 Basta così", function () { cb.onBasta(); });
+    } }));
+    ui.piede.appendChild(fila);
   }
 
   // ---- 🔪 il ruolo di chi esce, in grande ("Luca era un cittadino 😇") ----
@@ -2216,7 +2387,7 @@
   function fFuori(ui, vm, cb) {
     var el = ui.t.el, u = vm.ultimoFuori || {}, p = trova(vm, u.id) || { nome: "?" }, me = giocoIo(vm, cb), nImp = vm.nImp || 1;
     var impFuori = (vm.fuori || []).filter(function (f) { return f.ruolo === "imp"; }).length, dentro = nImp - impFuori;
-    var resta = dentro > 1 ? "🕵️ " + dentro + " impostori ancora dentro" : nImp > 1 ? "🕵️ C'è ancora un impostore!" : "🕵️ L'impostore è ancora dentro";
+    var resta = dentro > 1 ? "🕵️ " + dentro + " infiltrati ancora dentro" : nImp > 1 ? "🕵️ C'è ancora un infiltrato!" : "🕵️ L'infiltrato è ancora dentro";
     var vivi = vm.players.filter(function (x) { return !(vm.fuori || []).some(function (f) { return f.id === x.id; }); }).length;
     ui.corpo.appendChild(el("div", { class: "im-fuori" }, [
       rivelaRuolo(el, u.ruolo, fraseRuolo(p.nome, u.ruolo, nImp, u.id === cb.myId), u.sbaglia ? "Non ha indovinato la parola" : null),
@@ -2227,8 +2398,6 @@
     var ripC = contoRip(ui, conto, vm, T_FUORI, "im-fuori");
     var tp = me ? tastoPronti(ui, vm, cb, "⏩ Avanti", "✅ Avanti") : null;
     if (me) faccine(ui); else piedeGuarda(ui, vm, cb);
-    if (trova(vm, cb.myId)) vibra([30, 40, 30]);   // la rivelazione del ruolo
-    fanfara(u.ruolo !== "cit");
     return { agg: function (v) { if (tp) tp.agg(v); ripC(v); } };
   }
   // ---- 🏁 fine mano a eliminazione: chi ha vinto, chi era chi, quando è uscito ognuno, i punti ----
@@ -2236,29 +2405,36 @@
     var el = ui.t.el, e = vm.esito || {}, me = trova(vm, cb.myId), nImp = (e.imps || []).length || 1;
     var nome = function (id) { var p = trova(vm, id); return id === cb.myId ? "tu" : p ? p.nome : "?"; };
     ui.corpo.appendChild(el("div", { class: "im-testa" }, [el("span", { class: "ic", text: e.icona || "🏁" }), el("b", { text: e.titolo || "" }),
-      el("small", { text: (e.sotto || "") + (vm.mani > 1 ? " · mano " + vm.mano + " di " + vm.mani : "") })]));
+      el("small", { text: (e.sotto || "") + " · mano " + manoDi(vm.mano, vm.mani) })]));
     if (e.ultimo) { var pu = trova(vm, e.ultimo.id); ui.corpo.appendChild(el("p", { class: "im-ultimo", text: fraseRuolo(pu ? pu.nome : "?", e.ultimo.ruolo, nImp, e.ultimo.id === cb.myId) })); }
-    ui.corpo.appendChild(el("div", { class: "im-svela" }, [
-      el("div", { class: "chi", text: "🕵️ " + (nImp > 1 ? "Impostori: " : "Impostore: ") + elenco((e.imps || []).map(nome)) + (e.spia ? " · 🎭 Spia: " + nome(e.spia) : "") }),
-      el("div", { class: "par" }, ["Parola: ", el("b", { text: e.parola || "" }),
-        e.spia ? " · la spia aveva «" + e.simile + "»" : e.aiuto === "simile" ? " · l'impostore aveva «" + e.simile + "»" : e.cat ? " · " + e.cat : null])]));
-    if (e.spia) ui.corpo.appendChild(el("p", { class: "im-punti", text: puntiSpiaElim() }));   // 🎭 perché quei punti (scelta G)
+    // 🎬 le carte: gli infiltrati ancora dentro, chi aveva la parola simile (se non è uscito), poi i punti
+    var fuoriId = function (id) { return (e.fuori || []).some(function (f) { return f.id === id; }); };
+    var dentro = (e.imps || []).filter(function (id) { return !fuoriId(id); });
+    var kE = ui.k, cr = carteRivela(el, { imps: dentro.map(function (id) { return nome(id) === "tu" ? "Tu" : nome(id); }), impVisto: !dentro.length, altro: dentro.length < nImp,
+      sim: e.spia && !fuoriId(e.spia) ? (e.spia === cb.myId ? "Tu" : nome(e.spia)) : null, parola: e.parola, simile: e.simile, aiuto: e.aiuto }, function () { return UI === ui && ui.k === kE; });
+    ui.corpo.appendChild(cr.nodo);
+    var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px" });
+    ui.corpo.appendChild(dopoV);
+    if (e.spia) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpiaElim() }));   // 🎭 perché quei punti (scelta G)
     var ids = (e.giocano || []).filter(function (id) { return trova(vm, id); }), fitta = ids.length > 6;
+    var testa = inTesta(ids.map(function (id) { return trova(vm, id).punti; }));
     var lista = el("div", { class: "im-es" + (fitta ? " fitta" : "") });
-    ids.forEach(function (id) {
+    ids.forEach(function (id, j) {
       var p = trova(vm, id), f = (e.fuori || []).filter(function (x) { return x.id === id; })[0];
       var r = (e.imps || []).indexOf(id) >= 0 ? "imp" : id === e.spia ? "spia" : "cit";
       lista.appendChild(el("div", { class: "im-es-r" + (id === cb.myId ? " io" : "") }, [
-        el("span", { class: "nm", text: (r !== "cit" ? iconaRuolo(r) + " " : "") + (id === cb.myId ? "Tu" : p.nome) }),
+        el("span", { class: "nm", text: (testa[j] ? "👑 " : "") + (r !== "cit" ? iconaRuolo(r) + " " : "") + (id === cb.myId ? "Tu" : p.nome) }),
         el("span", { class: "vo", text: f ? "🚪 fuori al " + f.turno + "° giro" : "🏁 fino alla fine" }),
         el("span", { class: "pi" + (p.piu ? "" : " zero"), text: "+" + p.piu }),
         el("span", { class: "tot", text: fmtN(p.punti) })]));
     });
-    ui.corpo.appendChild(lista);
+    dopoV.appendChild(lista);
+    setTimeout(function () { if (UI === ui && ui.k === kE) dopoV.classList.remove("giu"); }, cr.ms);
     var conto = el("p", { class: "im-conto" });
     ui.piede.appendChild(conto);
     var ripC = contoRip(ui, conto, vm, T_ESITO, "im-esito");
-    var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "⏩ Avanti", e.ultima ? "✅ Classifica" : "✅ Avanti") : null;
+    var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "Un'altra mano", e.ultima ? "✅ Classifica" : "✅ Un'altra mano") : null;
+    piedeHost(ui, vm, cb, e);
     if (me) faccine(ui); else piedeGuarda(ui, vm, cb);
     // i trofei: ognuno conta i suoi, una volta per mano
     var km = vm.codice + "|" + vm.k;
@@ -2266,10 +2442,10 @@
       MEM.fatti[km] = 1;
       try {
         contaTrofei(datiTrofeiElim({ io: cb.myId, imps: e.imps || [], spia: e.spia || null, giusti: e.giusti || {}, ricevuti: e.ricevuti || {},
-          fuori: (e.fuori || []).map(function (f) { return { k: f.id, ruolo: f.ruolo }; }), iniziante: e.iniziante, aiuto: e.aiuto, ultima: !!e.ultima, vince: e.vince, chi: ids }), MEM);
+          fuori: (e.fuori || []).map(function (f) { return { k: f.id, ruolo: f.ruolo }; }), iniziante: e.iniziante, aiuto: e.aiuto, ultima: !!e.prima, vince: e.vince, chi: ids }), MEM);
       } catch (er) {}
     }
-    if (me && (e.ultimo || me.piu >= 3)) vibra(e.ultimo ? [30, 40, 30] : 20);   // la rivelazione dell'ultimo uscito, o tanti punti
+    if (me && me.piu >= 3) setTimeout(function () { if (UI === ui && ui.k === kE) vibra(20); }, cr.ms);   // tanti punti
     fanfara(e.vince === "cit");
     return { agg: function (v) { if (tp) tp.agg(v); ripC(v); } };
   }
@@ -2516,7 +2692,36 @@
       // l'orologio sullo stesso telefono
       ".oro.g-impostore .im-orol.scaduto:not(.btn-primario):not(.btn-verde):not(.btn-rosso):not(.btn-fantasma){background:var(--o-rosso);color:#fff;box-shadow:none}",
       // schermi alti: righe più comode
-      "@media (min-height:780px){.im-es-r{padding:8px 12px;font-size:1rem}.im-es.fitta .im-es-r{padding:5px 10px;font-size:.92rem}.im-riga{padding:8px 12px}.im-sp-r{padding:9px 12px}.im-vb{min-height:56px}.im-lista.fitta .im-riga{padding:6px 8px}}"
+      "@media (min-height:780px){.im-es-r{padding:8px 12px;font-size:1rem}.im-es.fitta .im-es-r{padding:5px 10px;font-size:.92rem}.im-riga{padding:8px 12px}.im-sp-r{padding:9px 12px}.im-vb{min-height:56px}.im-lista.fitta .im-riga{padding:6px 8px}}",
+      // =====================================================================================================
+      // 🎲 IL TEMA (13 dic 2026): un tasto solo in «Prepariamo la partita», il foglio coi temi due per riga
+      ".im-tema-riga{display:flex}.im-tema-b{flex:1;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;font-size:1rem;font-weight:800;text-align:left}",
+      ".im-tema-b .ci{font-size:1.5rem;line-height:1}.im-tema-b .valore{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.im-tema-f{flex:none;font-size:.8rem;opacity:.75;font-weight:700}",
+      ".im-tm-f{max-height:calc(var(--alt,100dvh) - 24px)}.im-tm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow-y:auto;min-height:0}",
+      ".im-tm{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:7px 10px;border-radius:14px;border:1.5px solid var(--o-filo,rgba(255,255,255,.12));background:var(--o-carta,rgba(255,255,255,.06));color:inherit;font:inherit;cursor:pointer;min-height:52px}",
+      ".im-tm-i{grid-row:1/3;font-size:1.55rem;line-height:1}.im-tm b{font-size:.9rem;line-height:1.1;overflow-wrap:anywhere}.im-tm small{font-size:.7rem;opacity:.7}",
+      ".im-tm.si{border-color:var(--o-lampone,#e0225a);background:var(--o-carta-viva,rgba(224,34,90,.18));box-shadow:0 0 0 1px var(--o-lampone,#e0225a)}",
+      // 🎬 LA RIVELAZIONE (13 dic 2026): «Sara era…», il rullo uguale per ogni esito, poi il ruolo in grande col suo colore
+      ".im-verdetto .v1.grande{font-size:1.35rem;font-weight:900;opacity:1;overflow-wrap:anywhere}",
+      ".oro.g-impostore .im-verdetto .v2.r-imp,.im-verdetto .v2.r-imp{color:var(--o-rosso,#ff4f6d);font-size:2.2rem;letter-spacing:.02em}",
+      ".oro.g-impostore .im-verdetto .v2.r-cit,.im-verdetto .v2.r-cit{color:var(--o-verde,#3ddc97);font-size:2.2rem;letter-spacing:.02em}",
+      ".oro.g-impostore .im-verdetto .v2.r-spia,.im-verdetto .v2.r-spia{color:var(--o-oro,#ffc94d);font-size:2.2rem;letter-spacing:.02em}",
+      ".im-verdetto .v2.su.r-imp,.im-verdetto .v2.su.r-cit,.im-verdetto .v2.su.r-spia{animation:imBum .5s ease both}",
+      "@keyframes imBum{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none;opacity:1}}",
+      ".im-puntini::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:imPun 1s steps(4) infinite}",
+      "@keyframes imPun{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}",
+      // le rivelazioni di fine mano: una carta alla volta (chi era l'infiltrato, chi aveva la parola simile), poi i punti
+      ".im-rv{display:flex;flex-direction:column;gap:6px;flex:none}",
+      ".im-rv-c{text-align:center;padding:8px 12px;border-radius:16px;background:var(--o-carta,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px var(--o-filo-oro,rgba(255,255,255,.12))}",
+      ".im-rv-c .p{font-size:.95rem;font-weight:700;opacity:.85}.im-rv-c .r{font-size:1.6rem;font-weight:900;line-height:1.15;overflow-wrap:anywhere;opacity:0;transform:scale(.7)}",
+      ".im-rv-c .r.su{animation:imBum .5s ease both}.im-rv-c.imp .r{color:var(--o-rosso,#ff4f6d)}.im-rv-c.spia .r{color:var(--o-oro,#ffc94d)}",
+      ".im-rv-c .w{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;opacity:0;transition:opacity .35s}.im-rv-c .w.su{opacity:1}",
+      ".im-rv-c .w b{font-size:1.15rem;padding:3px 10px;border-radius:10px;background:var(--o-fondo-2,rgba(255,255,255,.08));overflow-wrap:anywhere}.im-rv-c .w i{font-style:normal;opacity:.7;font-size:.85rem}",
+      ".im-dopo{transition:opacity .4s}.im-dopo.giu{opacity:0;pointer-events:none}",
+      // il totale sempre in vista e 👑 a chi è in testa
+      ".im-re{font-size:.9em}",
+      ".im-fine-t{display:flex;gap:8px;flex:none}.im-fine-t>.btn{flex:1}",
+      ".im-tema-p{display:block;margin:0 auto 6px;padding:6px 12px;border-radius:999px;border:1px solid var(--o-filo-oro,rgba(255,255,255,.2));background:none;color:inherit;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;opacity:.9}",
     ].join("");
     document.head.appendChild(st);
   }

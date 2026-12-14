@@ -253,10 +253,10 @@
   // =====================================================================
   function passoS(v, X) {
     var d = nomeDi(X, v.disegnatore), w = d && X.vivi.indexOf(d) >= 0 ? W.finestra(d) : null;
-    if (v.fase === "scelta" && w && !X.fatti["s" + v.turno]) {
-      var l = w.document.querySelectorAll(".sb-scelte button");
-      if (l.length) { toccaEl(w, l[0]); X.fatti["s" + v.turno] = 1; }
-    }
+    if (v.fase === "scelte") X.vivi.forEach(function (n) {   // (13 dic 2026: a ogni giro scelgono tutti insieme)
+      var wn = W.finestra(n), l = wn ? wn.document.querySelectorAll(".sb-scelte button") : [];
+      if (l.length === 3 && !wn.document.querySelector(".sb-scelte button.on") && !X.fatti["s" + v.giro + n]) { toccaEl(wn, l[0]); X.fatti["s" + v.giro + n] = 1; }
+    });
     if (v.fase === "disegno") {
       var r = ripresaDi(chiTiene(X)), parola = r && r.stato && r.stato.parola;
       if (!parola) return;
@@ -269,7 +269,7 @@
   }
   COPIONE.aggiungi(589, { nome: "Riserva · Scarabocchio: l'host si spegne mentre si disegna, Giulia porta avanti la partita fino alla classifica; poi l'host torna", fai: function () {
     return provaRiserva({ gid: "scarabocchio", tessera: "Scarabocchio", imp: { giri: 1, secondi: 60 }, torna: true,
-      prima: function (v) { return v.fase === "disegno"; }, passoPrima: function (v, X) { if (v.fase === "scelta") passoS(v, X); }, passo: passoS,
+      prima: function (v) { return v.fase === "disegno"; }, passoPrima: function (v, X) { if (v.fase === "scelte") passoS(v, X); }, passo: passoS,
       dentroPaky: function (v) { return (v.players || []).some(function (p) { return p.id === "host" && !p.via; }); }, maxMs: 300000 });
   } });
 

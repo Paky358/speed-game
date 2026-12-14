@@ -2216,7 +2216,7 @@
     } },
 
     // 49. Fuori dalla Sala (sg-sala-sempre = "0"): fine di un Tris online: Paky "↻ Nuova partita (stessi amici)" e "🏠 Esci",
-    //     Giulia "👍 Ci sto!" e "🏠 Esci"; Nuova partita con tutti → 3-2-1 da solo. Alla fine dopo, Paky "🏠 Esci": Giulia resta
+    //     Giulia "👍 Ci sto!" e "🏠 Esci"; Nuova partita con tutti → saletta, Paky tocca «Comincia» (dal 22 nov 2026) e 3-2-1. Alla fine dopo, Paky "🏠 Esci": Giulia resta
     //     sulla classifica con "🚪 Paky ha chiuso la stanza" (niente "Collegamento perso") e "🏠 Esci" la porta a casa
     49: { nome: "Fuori dalla Sala: Nuova partita (stessi amici) col 3-2-1, Esci che chiude senza errori", fai: async function () {
       var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "Tris");
@@ -2234,7 +2234,7 @@
       if (!await W.aspetta(function () { return (tastiFineDi(P) || [])[0] === "↻ Nuova partita (stessi amici) · 👍 1"; }, 3000)) no("il tasto di Paky dice «" + (tastiFineDi(P) || []).join(" | ") + "»");
       var vP = spiaVia(P), vG = spiaVia(G);
       W.clicca(P, /Nuova partita/, ".fine-tasti button");
-      if (!await W.aspetta(function () { return vm(C).fase === "gioco" && !(vm(C).board || []).filter(Boolean).length; }, 8000)) no("la nuova partita non comincia da sola");
+      if (!await W.aspetta(function () { return vm(C).fase === "gioco" && !(vm(C).board || []).filter(Boolean).length || W.cominciaRiv(P); }, 10000)) no("dopo «Nuova partita» e «Comincia» la partita non ricomincia");   // (dal 22 nov 2026, novità v403, Paky tocca «Comincia»: come la 46)
       if (!vP.stop() || !vG.stop()) no("il 3-2-1 non si è visto su tutti e due");
       if (!await trisFinoAllaFine(C, "Paky", "Giulia")) no("la seconda partita non finisce");
       if (!await W.aspetta(function () { return tastiFineDi(P) && tastiFineDi(G); }, 5000)) no("alla seconda fine mancano i tasti");
@@ -2249,7 +2249,7 @@
       if (!G.document.querySelector(".tr-cella")) no("la classifica di Giulia è stata coperta («" + T(G).slice(0, 80) + "»)");
       W.clicca(G, /Esci/, ".fine-tasti button");
       if (!await W.aspetta(function () { return home(G); }, 4000)) no("«🏠 Esci» non porta Giulia a casa");
-      return "Paky «" + tP + "», Giulia «" + tG + "» (misure " + mP + "); 👍 1 → Nuova partita col 3-2-1 da solo; Esci → Giulia «🚪 Paky ha chiuso la stanza», classifica e «🏠 Esci» restano";
+      return "Paky «" + tP + "», Giulia «" + tG + "» (misure " + mP + "); 👍 1 → Nuova partita, «Comincia» e 3-2-1; Esci → Giulia «🚪 Paky ha chiuso la stanza», classifica e «🏠 Esci» restano";
     } },
 
     // 50. Il torneo dentro la Sala (p2-g): Sala con 3 (Sala nuova), ⚙️ → "🏆 Contiamo i punti" → la riga corta su tutti i

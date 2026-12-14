@@ -1670,12 +1670,20 @@
         el("span", { class: "chi", text: "👥 Sala · " + (cuore.sala ? cuore.sala.membri.length : 1) + " in gioco" }) ]));
     } else if (PP && conAmici) {
       // 🧩 chi gioca: gettoni in fila col «+», fermi in alto (scorrono solo le regole)
+      // 👥 (13 dic 2026) i giochi con ricordaGente (L'Infiltrato: si gioca su un telefono solo che passa di mano) ritrovano i
+      // nomi dell'ultima volta anche dopo aver chiuso l'app: un tocco su «Comincia» e si gioca
+      var GENTE_K = "sg-gente-" + g.id;
+      if (gruppo.length <= 1 && g.ricordaGente) { try {   // (in fila c'è solo chi ha il profilo: si rimettono tutti quelli dell'ultima volta)
+        var ric = (JSON.parse(localStorage.getItem(GENTE_K) || "[]") || []).filter(function (x) { return x && typeof x.nome === "string"; }).slice(0, g.giocatoriMax || 10);
+        if (ric.length > gruppo.length) { gruppo.length = 0; ric.forEach(function (x) { gruppo.push({ nome: x.nome.slice(0, 16), emoji: typeof x.emoji === "string" ? x.emoji : "🙂" }); }); }
+      } catch (e) {} }
       if (!gruppo.length) { var io9 = profiloAttivo(); gruppo.push({ nome: (io9 && io9.nome) || "", emoji: (io9 && io9.emoji) || "🙂" }); }
       // i giochi che guardano quanti siete nelle regole (es. L'Infiltrato) NON si ridisegnano: la lista dei nomi è viva
       // (aiuti.giocatori cambia al suo posto) e aiuti.alCambioGiocatori(fn) li avvisa. Le scelte già fatte restano.
       vivi = []; viviOra();
       s.insertBefore(PP.gente(s, gruppo, minDi(g, modo), g.giocatoriMax || 10, function (n) {
         if (s._comincia) { if (n < minDi(g, modo)) s._comincia.disabled = true; else s._comincia.removeAttribute("disabled"); }
+        if (g.ricordaGente) try { localStorage.setItem(GENTE_K, JSON.stringify(gruppo.map(function (x) { return { nome: x.nome, emoji: x.emoji }; }))); } catch (e) {}
         var prima = vivi.join("|"); viviOra();
         if (vivi.join("|") !== prima) ascolta.forEach(function (fn) { try { fn(vivi); } catch (e) { setTimeout(function () { throw e; }, 0); } });
       }, g), s._contenuto);
@@ -2552,6 +2560,11 @@
         } else if (o && salaCtx && salaCtx.tabellone && !o.host) o = Object.assign({}, o, { senzaInvito: true });
         // un gioco della Sala: chi della Sala non è ancora arrivato ("Arrivano: 3 su 4", le sagome, "Comincia senza Marco")
         if (o && salaCtx && !salaCtx.tabellone) o = Object.assign({}, o, { _attesiDi: function (gio, SVg) { return viva() ? cuore.attesiSala(g, gio, SVg, tavolo) : []; } });
+        // 🎮 (14 dic 2026, #81) chi tiene la Sala, nella saletta del gioco: «Cambia gioco» (il tasto e il ‹) porta tutti nella Sala
+        // e lui nell'elenco dei giochi, come «Cambia gioco» a fine partita. Niente nel torneo a eliminazione né per chi tiene il
+        // gioco da vice (la Sala non è sua)
+        if (o && o.host && salaCtx && !salaCtx.tabellone && cuore.sala && cuore.sala.ctx === salaCtx && !cuore.sala.elim && cuore.salaCambiaGioco)
+          o = Object.assign({}, o, { cambiaGioco: function () { if (viva() && cuore.sala && cuore.sala.ctx === salaCtx) cuore.salaCambiaGioco(); } });
         var s = cuore.saletta(g, o, (opts && opts.regole) ? { box: opts.regole, imp: tavolo.impostazioni, tavolo: tavolo } : null);
         if (s) P.vista = s;
         if (s && salaCtx && salaCtx.tabellone) salaCtx.tabellone(s);

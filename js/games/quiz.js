@@ -7,11 +7,13 @@
    - I punti: il valore resta FERMO a 500 per i primi secondi, poi scende (si vede il numero d'oro che scende, niente barra:
      il proprietario, 5 dic 2026 sera). Giusta = + il valore, SBAGLIATA = − il valore. Il totale può andare sotto zero.
      ½ Dal 13 dic 2026 (META) il valore scende fino alla METÀ, non a 0, e chi non risponde perde la metà: vedi META qui sotto.
-   - I MALUS (per chi gioca «i poteri»): 4 a testa per tutta la partita (3 nella Corta), in mano dall'inizio. Si tirano nella SCHERMATA
-     DEI POTERI (5 dic 2026 sera, il proprietario: «facciamo vedere bene in grande i poteri con una descrizione»): 8 s prima di ogni domanda
-     tranne la prima della partita, uno a domanda; si va avanti prima se hanno deciso tutti, e se nessuno può più tirare non c'è. Sulla stessa persona
-     al massimo 3 insieme, e ognuno può colpire la stessa persona UNA volta per categoria. Possono coprire anche la domanda
-     (melma, bombe, ghiaccio…), ma un malus non fa MAI toccare una risposta per sbaglio.
+   - I MALUS (per chi gioca «i poteri»): dal 13 dic 2026 (UNO_PER_CAT) tutti e 8 a testa per tutta la partita, in mano dall'inizio, e se ne
+     tira UNO PER CATEGORIA (prima: 4 a caso dei 6, 3 nella Corta, uno a domanda). Si tirano nella SCHERMATA DEI POTERI (5 dic 2026 sera, il
+     proprietario: «facciamo vedere bene in grande i poteri con una descrizione»): 8 s prima di ogni domanda tranne la prima della partita, 9
+     riquadri uguali (gli 8 poteri e «Non tiro»); chi ha già tirato nella categoria guarda in grande chi manda cosa; si va avanti prima se
+     hanno deciso tutti, e se nessuno può più tirare non c'è. Sulla stessa persona al massimo 3 insieme, tutti diversi. Niente poteri per
+     sé stessi (niente scudi né punti doppi: il proprietario, 13 dic 2026). Restano nei riquadri delle risposte e un malus non fa MAI
+     toccare una risposta per sbaglio: la bomba presa scoppia (fumo, niente risposte per 1,5 s), al Buio vale solo il tocco secco.
    - 🧪 PROVA DA SOLO (5 dic 2026, il proprietario: «l'account IL PAPPONE può giocare anche da solo, così lo provo»): solo IL PAPPONE
      vede «Prova da solo» (modi, soloPer). Si gioca sul suo telefono, senza rete, contro 3 Bot di SG.bot con le regole vere e 15 domande
      (la Normale): i Bot votano, rispondono (a volte giusto, a volte no, con tempi diversi) e tirano i malus, soprattutto a lui (melma,
@@ -52,13 +54,31 @@
   //    1° tempo tutti i gettoni insieme, senza segni; dopo T.rivAcc si accende tutto insieme (giusta verde, sbagliate rosse) coi punti.
   //    false = lo svelamento a passi di prima (le sbagliate una alla volta, la giusta per ultima).
   var SVELA_INSIEME = true;
+  // 👀 LA FILA DEI GETTONI (13 dic 2026 sera, il proprietario: «vorrei che le persone che hanno risposto a una determinata domanda escano una
+  //    alla volta e non tutto insieme… Vedrei chi ha risposto alla stessa, dobbiamo sempre creare suspense. Non momenti morti, no spoiler, ma
+  //    suspense sì»): nel 1° tempo i gettoni escono UNO ALLA VOLTA, nell'ordine in cui le risposte sono arrivate a chi tiene la partita (chi
+  //    ha risposto prima esce prima), senza segni; poi si accende tutto insieme come prima. Un passo di 0,45 s a testa fino a 6, poi si stringe
+  //    (la fila dura al massimo 2,7 s); i tempi dipendono SOLO da quanti hanno risposto. Lo decide chi tiene la partita e va nella foto
+  //    (ris.fila, ris.fPasso). false = tutti i gettoni insieme (la v601-v604).
+  var SVELA_FILA = true, FILA_PASSO = 450, FILA_MAX = 2700, FILA_ATTESA = 900;
   function livDi(d) { d = +d; return d === 1 || d === 3 ? d : 2; }   // (una domanda senza livello, o un host con l'app di prima: media)
   function tDom(T, d) {
     d = livDi(d); var max = PUNTI_D[d];
     return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * max / PUNTI), fermoF: T.fermoF, scendeF: T.scendeF, fumo: T.fumo, max: max, d: d, meta: T.meta === true };   // (½ meta: un host con l'app di prima non la manda = regola di prima)
   }
   var LUNGHEZZE = { corta: 4, normale: 5, lunga: 7 };   // quante categorie (da 3 domande)
-  var MANO_L = { corta: 3, normale: 4, lunga: 4 };       // i malus a testa per tutta la partita
+  var MANO_L = { corta: 3, normale: 4, lunga: 4 };       // i malus a testa per tutta la partita (prima del 13 dic 2026: con UNO_PER_CAT tutti e 8)
+  // ⚡ UN POTERE PER CATEGORIA (13 dic 2026, il proprietario dopo una partita in 7: «io avevo chiesto che si poteva mandare un malus per categoria…
+  //    ho notato che io potevo lanciare i poteri più volte nella stessa categoria»; poi «mi piacciono le regole che hai detto tu»). Ognuno ha in
+  //    mano TUTTI i poteri per tutta la partita (ognuno si usa una volta) e ne tira UNO SOLO per categoria: decide lui a quale domanda e a chi.
+  //    «Non tiro» vale per quella domanda: alla domanda dopo della stessa categoria può ancora tirare. La schermata dei poteri c'è prima di ogni
+  //    domanda (tranne la prima della partita) solo se qualcuno può ancora tirare; chi ha già tirato vede in grande chi ha mandato cosa a chi.
+  //    Il limite «la stessa persona una volta per categoria» non serve più (un tiro solo); resta il massimo di 3 poteri diversi sulla stessa persona.
+  //    Un potere che torna indietro (chi doveva riceverlo è uscito) ridà anche il tiro della categoria. Lo controlla chi tiene la partita.
+  //    🙅 NIENTE POTERI PER SÉ (deciso apposta: «è più figo che uno lancia i poteri all'altro… così sei quasi obbligato a lanciarlo»): niente
+  //    scudi, doppi punti o simili. INTERRUTTORE: false = come prima (3-4 poteri a caso, uno a domanda).
+  var UNO_PER_CAT = true;
+  function manoN(lung) { return UNO_PER_CAT ? TIPI.length : MANO_L[lung] || 4; }
   var NOMI_L = { corta: "Corta", normale: "Normale", lunga: "Lunga" };
   // i tempi in ms (le prove li accorciano con window.__QUIZ_TEMPI sul telefono di chi tiene la partita)
   //   fermo = i secondi in cui la domanda MEDIA vale 500 (il tempo di leggere), scende = poi da 500 a 0 (la facile e la difficile: tDom); F = con la Fretta
@@ -69,8 +89,9 @@
   //    risposte, niente 500, niente malus, e i tocchi non valgono.
   var SCRIVI_MS = 60;
   var T_BASE = { voto: 8000, tutti: 900, luce: 1600, vince: 1100, arg: 3200, arg1: 3200, fermo: 4000, scende: 12000, fermoF: 2000, scendeF: 8000,   // (500 fermi per 4 s, non più 6: il proprietario, 5 dic 2026; con la Fretta 2 + 8, non più 2 + 6: «la metà del tempo mi sembra eccessivo», 5 dic sera)
-    grazia: 1200, ris: 3500, ris3: 3500, fumo: 2000,   // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
-    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800, rivAcc: 1500,   // (👀 rivAcc: dai gettoni a quando si accende tutto, con lo svelamento in due tempi)   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
+    grazia: 1200, ris: 3500, ris3: 3500, fumo: 1500,   // (💣 fumo: 1,5 s dal 13 dic 2026, il proprietario: «il fumo lo facciamo durare 1,5 secondi»)
+      // (ris: dopo i punti; prima 4,5 s dall'inizio del risultato, ora c'è la rivelazione a passi davanti)
+    rivVia: 600, rivPasso: 900, rivPausa: 600, rivPunti: 800, rivAcc: 1500, filaPasso: FILA_PASSO, filaMax: FILA_MAX, filaAttesa: FILA_ATTESA,   // (👀 rivAcc: dai gettoni a quando si accende tutto, con lo svelamento in due tempi)   // 👀 la rivelazione a passi: la partenza, una sbagliata ogni 0,9 s, la pausa prima della giusta, poi i punti
     poteri: 8000, poteriTutti: 1200,
     smIntro: 7000, smRis: 9000, smSec: 0,
     abIntro: 7000, abRis: 9000, abSec: 0,   // 🔗 lo stesso per l'Abbinamento   // 🔀 lo stacco della sfida a sorpresa (col 3-2-1) e i suoi risultati; smSec: quanto dura (0 = i secondi del tema; le prove la accorciano)
@@ -84,16 +105,22 @@
   //    - un malus non fa MAI toccare una risposta per sbaglio.
   //    (La Fretta non ha un posto: cambia solo il tempo e il colore del numero.) Prova quiz-b8.
   var MALUS = {
-    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
-    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", desc: "Cinque bombe camminano piano sulle risposte: se ne tocchi una, fumo per 2 secondi." },
-    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
-    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
-    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
+  //    (c: la riga corta sotto il nome, nei 9 riquadri della schermata dei poteri; desc: la frase intera, quando lo scegli e nelle regole)
+    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", c: "Copre le risposte: va strofinata via", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
+    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", c: "Se ne tocca una, fumo: fermo 1,5 secondi", desc: "Bombe velocissime rimbalzano su tutte le risposte: se ne prendi una scoppia, e col fumo niente risposte per 1,5 secondi." },
+    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", c: "Risposte nel ghiaccio: 4 colpi per romperlo", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
+    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", c: "Le risposte cambiano posto di continuo", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
+    tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", c: "Mangia le lettere delle risposte", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
     // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera, il proprietario: «l'unica cosa che toglierei è lo specchio»)
-    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" }
+    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", c: "I punti scendono molto più in fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" },
+    // 🔦👻 (13 dic 2026, il proprietario: «buio e una alla volta mi piacciono come malus»)
+    buio: { e: "🔦", f: "1f526", art: "il", nome: "Buio", c: "Risposte al buio: vede solo una lucina", desc: "Le risposte sono al buio: una piccola luce segue il dito. Per rispondere, un tocco secco." },
+    fantasma: { e: "👻", f: "1f47b", art: "", nome: "Una alla volta", c: "Vede una risposta sola per volta", desc: "Si vede una risposta sola per volta e cambia veloce: le altre sono vuote, ma si toccano lo stesso." }
   };
+  function conArt(tipo) { var M = MALUS[tipo]; return (M.art ? M.art + " " : "") + M.nome; }   // «la Melma», «Una alla volta»
   var TIPI = Object.keys(MALUS);
-  var BOMBE_N = 5, GIOSTRA_OGNI = 2000;   // 💣 quante bombe; 🎠 ogni quanto la giostra cambia di posto le risposte (5 dic 2026 sera: più cattivi)
+  var BOMBE_N = 4, GIOSTRA_OGNI = 2000;   // 💣 quante bombe (dal 13 dic 2026 4, piccole e velocissime: mettiBombe); 🎠 ogni quanto la giostra cambia di posto le risposte
+  var FANTASMA_OGNI = 650;               // 👻 Una alla volta: quanto resta accesa ogni risposta (a giro, dall'alto in basso)
   // 🧪 la prova da solo: quanti Bot, quanto sanno (uno a testa), i malus che il proprietario deve vedere su di sé per primi
   var BOT_N = 3, BOT_BRAVI = [0.72, 0.6, 0.48], BOT_VISTOSI = ["melma", "bombe", "ghiaccio"], BOT_TIRA = 0.45, BOT_A_TE = 0.7;
 
@@ -337,6 +364,7 @@
     function puoColpire(p) {
       var mano = H.mani[p.id] || []; if (!mano.length) return false;
       var gia = H.colpitiCat[p.id] || [];
+      if (UNO_PER_CAT && gia.length) return false;   // ⚡ ha già tirato in questa categoria
       return presenti().some(function (q) {
         if (q.id === p.id || gia.indexOf(q.id) >= 0) return false;
         var su = H.colpi.filter(function (c) { return c.a === q.id; }).map(function (c) { return c.m; });
@@ -373,7 +401,7 @@
         risposto: H.passo === "domanda" ? Object.keys(H.risp) : [],
         ris: H.passo === "risultato" ? H.ris : null,
         colpi: inDom ? H.colpiOra : inPot ? H.colpi : [],
-        pieni: pieni, tipiIn: tipiIn, puo: puoTirare(), mano: MANO_L[H.lung] || 4,
+        pieni: pieni, tipiIn: tipiIn, puo: puoTirare(), mano: manoN(H.lung), uno: UNO_PER_CAT,   // (⚡ uno: un potere per categoria)
         ndP: inPot ? H.ndP : 0, tirato: inPot ? Object.keys(H.tirato) : [], passa: inPot ? Object.keys(H.passa) : [],
         scelgono: inPot ? chiSceglie().map(function (p) { return p.id; }) : [], om: inPot || H.passo === "risultato" ? ominiPiccoli() : null,   // (👀 al risultato i gettoni sulle risposte)
         players: H.players.map(function (p) { return { id: p.id, nome: p.nome, punti: p.punti, giuste: p.giuste || 0, via: !!p.via, forse: !!p.forse, omino: H.fase === "lobby" ? (p.omino || null) : undefined }; }),
@@ -394,7 +422,7 @@
         colpiti: (H.colpitiCat[id] || []).slice(), giro: H.giro, partita: H.partita };
     }
     function daiMano(id) {
-      var n = MANO_L[H.lung] || 4, m = mescola(TIPI).slice(0, n), b = pById(id);
+      var n = manoN(H.lung), m = mescola(TIPI).slice(0, n), b = pById(id);
       if (b && b.bot) {   // 🧪 ogni Bot ha uno dei malus che si vedono di più (melma, bombe, ghiaccio), così tra tutti ci sono tutti e tre
         var forte = BOT_VISTOSI[(+String(id).slice(3) - 1) % BOT_VISTOSI.length] || BOT_VISTOSI[0];
         m = [forte].concat(mescola(TIPI.filter(function (x) { return x !== forte; })).slice(0, n - 1));
@@ -487,7 +515,7 @@
       return q.id === IO && v.length ? v[0] : ok[Math.floor(Math.random() * ok.length)];
     }
     function botTira(b) {
-      if (!puoTirare() || H.tirato[b.id] || !(H.mani[b.id] || []).length) return;
+      if (!puoTirare() || H.tirato[b.id] || !(H.mani[b.id] || []).length || !puoColpire(b)) return;
       var gia = H.colpitiCat[b.id] || [];
       var cand = presenti().filter(function (q) { return q.id !== b.id && gia.indexOf(q.id) < 0 && H.colpi.filter(function (c) { return c.a === q.id; }).length < COLPI_MAX && tipoPer(b, q); });
       if (!cand.length) return;
@@ -650,7 +678,10 @@
       H.colpi.forEach(function (c) {
         var q = pById(c.a);
         if (q && !q.via) ok.push(c);
-        else { (H.mani[c.da] = H.mani[c.da] || []).push(c.m); rimandati[c.da] = 1; }
+        else {
+          (H.mani[c.da] = H.mani[c.da] || []).push(c.m); rimandati[c.da] = 1;
+          var cc = H.colpitiCat[c.da] || [], ic = cc.lastIndexOf(c.a); if (ic >= 0) { cc.splice(ic, 1); H.colpitiCat[c.da] = cc; }   // ⚡ ridà anche il tiro della categoria
+        }
       });
       H.colpiOra = ok; H.colpi = []; H.tirato = {}; H.passa = {};
       ok.forEach(function (c) { piu(c.da, "tiri", 1); });   // 🏆 un malus conta quando arriva davvero
@@ -667,7 +698,7 @@
       if (Date.now() < H.esce - 250) return;   // ✍️ un tocco arrivato prima che escano le risposte non vale (250 ms per gli orologi stimati)
       var i = +m.i; if (!(i >= 0 && i < 4)) return;
       var lim = limDi(TD(), haFretta(p.id));
-      H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)) };   // il tempo lo misura il suo telefono (la rete non pesa)
+      H.risp[p.id] = { i: i, ms: Math.max(0, Math.min(lim, +m.ms || 0)), at: Date.now() };   // il tempo lo misura il suo telefono (la rete non pesa); 👀 at: quando è arrivata (la fila dei gettoni)
       bd();
       controllaTutti();
     }
@@ -714,7 +745,17 @@
       Object.keys(sc).forEach(function (id) { if (sc[id] !== H.dom.g && sbagl.indexOf(sc[id]) < 0) sbagl.push(sc[id]); });
       sbagl.sort();
       H.ris = { g: H.dom.g, scelte: sc, presi: pr, veloce: bonus, ord: mescola(sbagl), parte: Date.now() + TM.rivVia, passo: TM.rivPasso, pausa: TM.rivPausa, punti: TM.rivPunti };
-      if (window.__QUIZ_SVELA !== undefined ? window.__QUIZ_SVELA : SVELA_INSIEME) { H.ris.acc = TM.rivAcc; H.ris.punti = 0; }   // 👀 i punti escono nello stesso momento in cui si accende tutto
+      if (window.__QUIZ_SVELA !== undefined ? window.__QUIZ_SVELA : SVELA_INSIEME) {
+        H.ris.acc = TM.rivAcc; H.ris.punti = 0;   // 👀 i punti escono nello stesso momento in cui si accende tutto
+        if (window.__QUIZ_FILA !== undefined ? window.__QUIZ_FILA : SVELA_FILA) {   // 👀 la fila: chi ha risposto prima esce prima (a pari ora, l'ordine d'arrivo)
+          var ids = Object.keys(sc), ordK = Object.keys(H.risp);
+          ids.sort(function (a, b) { return ((H.risp[a].at || 0) - (H.risp[b].at || 0)) || (ordK.indexOf(a) - ordK.indexOf(b)); });
+          var fp = TM.filaPasso, fm = TM.filaMax;
+          var passoF = ids.length ? Math.min(fp, Math.round(fm / ids.length)) : 0;
+          H.ris.fila = ids; H.ris.fPasso = passoF;
+          H.ris.acc = Math.max(TM.rivAcc, (ids.length - 1) * passoF + TM.filaAttesa);
+        }
+      }
       memSegna(H.dom.k);
       H.passo = "risultato";
       H.scadenza = rivFine(H.ris) + (H.nd < DOM_GIRO ? TM.ris : TM.ris3);
@@ -995,13 +1036,14 @@
       var mano = H.mani[p.id] || [], i = mano.indexOf(tipo);
       if (i < 0) return privato(p.id, manoMsg(p.id));
       if (H.tirato[p.id] || H.passa[p.id]) return privato(p.id, { t: "avv", testo: "Un potere a domanda: il prossimo alla domanda dopo" });
+      if (UNO_PER_CAT && (H.colpitiCat[p.id] || []).length) return privato(p.id, { t: "avv", testo: "Un potere per categoria: il prossimo alla categoria dopo" });
       var q = pById(chi);
       if (!q || q.via || q.id === p.id) return;
       var gia = H.colpitiCat[p.id] || [];
       if (gia.indexOf(chi) >= 0) return privato(p.id, { t: "avv", testo: q.nome + " l'hai già colpito: alla prossima categoria" });
       var su = H.colpi.filter(function (c) { return c.a === chi; });
       if (su.length >= COLPI_MAX) return privato(p.id, { t: "avv", testo: q.nome + " ha già 3 poteri in arrivo: scegli un altro" });
-      if (su.some(function (c) { return c.m === tipo; })) return privato(p.id, { t: "avv", testo: q.nome + " ha già " + MALUS[tipo].art + " " + MALUS[tipo].nome + " in arrivo: manda un altro potere" });
+      if (su.some(function (c) { return c.m === tipo; })) return privato(p.id, { t: "avv", testo: q.nome + " ha già " + conArt(tipo) + " in arrivo: manda un altro potere" });
       mano.splice(i, 1); H.mani[p.id] = mano;
       H.colpi.push({ m: tipo, da: p.id, a: chi }); H.tirato[p.id] = chi; H.colpitiCat[p.id] = gia.concat([chi]);
       privato(p.id, manoMsg(p.id));
@@ -1411,7 +1453,16 @@
       var pt = fmtN(punti); if (c.pt.textContent !== pt) c.pt.textContent = pt;
       // 👀 (13 dic 2026) per tutto il risultato il numero tiene lo spazio del più lungo tra prima e dopo: quando escono i punti la riga in alto
       //    non va a capo e niente si sposta sotto (prima una riga in più spingeva giù domanda e risposte)
-      var mw = vm.passo === "risultato" && vm.ris ? Math.max(fmtN(p.punti - (vm.ris.presi[p.id] || 0)).length, fmtN(p.punti).length) + 0.4 + "ch" : "";
+      //    (13 dic 2026 sera) lo spazio non dipende da come è andata (né giusta né sbagliata: niente spoiler) e c'entra anche la bolla «+500» che
+      //    sale sopra il numero: prima, col numero corto («0»), la bolla copriva la fine del nome («Sar»). Ai risultati delle sfide lo stesso.
+      var sfR0 = vm.passo === "smRis" ? vm.sm && vm.sm.ris : vm.passo === "abRis" ? vm.ab && vm.ab.ris : null, mw = "";
+      if (vm.passo === "risultato" && vm.ris) {
+        var p0 = p.punti - (vm.ris.presi[p.id] || 0), MX = 600 + PREMIO_VELOCE;   // (il massimo che si vince o si perde a una domanda)
+        mw = Math.max(fmtN(p0).length, fmtN(p0 + MX).length, fmtN(p0 - MX).length, conSegno(MX).length + 0.8) + 0.3 + "ch";
+      } else if (sfR0) {
+        var sx0 = (sfR0.righe || []).filter(function (x) { return x.id === p.id; })[0];
+        if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.8) + 0.3 + "ch";
+      }
       if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
@@ -1427,7 +1478,7 @@
         var kbs = vm.passo + "|" + vm.partita + "|" + vm.giro;
         if (c.kb !== kbs) {
           c.kb = kbs; c.bolla.textContent = conSegno(smx.pt); c.bolla.classList.toggle("neg", smx.pt < 0);
-          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 4) + "px";
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -1437,7 +1488,7 @@
         if (c.kb !== kb) {
           c.kb = kb; var n = vm.ris.presi[p.id];
           c.bolla.textContent = conSegno(n); c.bolla.classList.toggle("neg", n < 0);
-          c.bolla.style.minWidth = (c.pt.offsetWidth + 6) + "px";   // (copre tutto il numero dei punti)
+          c.bolla.style.minWidth = (c.pt.offsetWidth + 4) + "px";   // (copre tutto il numero dei punti)
           c.bolla.classList.remove("su"); void c.bolla.offsetWidth; c.bolla.classList.add("su");
         }
       }
@@ -1569,6 +1620,11 @@
     })(i);
     v.fx = el("div", { class: "quiz-fx" });   // le bombe e il fumo: sopra a tutto
     [v.testa, v.colpi, v.q, v.riga, v.esito, v.tiri, v.risp, v.fx].forEach(function (n) { box.appendChild(n); });
+    // 💣 le bombe si prendono quando il dito scende (in cattura: prima della melma, del ghiaccio e delle risposte); 🔦 il buio segue il dito
+    box.addEventListener("pointerdown", function (e) { if (!colpoBomba(ui, e)) buioGiu(ui, e); }, true);
+    box.addEventListener("pointermove", function (e) { buioMuovi(ui, e); }, true);
+    box.addEventListener("pointerup", function (e) { buioSu(ui, e); }, true);
+    box.addEventListener("pointercancel", function (e) { buioSu(ui, e, true); }, true);
     // se lo schermo cambia misura a metà domanda (la barra del browser che sparisce, il telefono girato) si rimisura tutto
     if (window.ResizeObserver) new ResizeObserver(function () { rimisura(ui); }).observe(box);
     return v;
@@ -1584,7 +1640,7 @@
       // ✍️ quando ha cominciato a scriversi e quando escono le risposte, sull'orologio di chi tiene la partita (un host con l'app di prima: subito)
       var esce = vm.esce > 0 ? +vm.esce : oraH(cb) - (vm.dopo || 0), h0 = vm.h0 > 0 && vm.h0 <= esce ? +vm.h0 : esce;
       D = ui.D = { k: vm.dom.k, r: vm.dom.r.slice(), q: vm.dom.q, tipi: tipi, miei: miei, h0: h0, esce: esce, scrive: true, pronto: false, nScr: -1, tick: 0, T: T, fretta: fr, lim: limDi(T, fr),
-        risposto: null, ms: 0, scaduto: false, pos: [0, 1, 2, 3], giostraN: 0, gelo: null, melma: null, bombe: null, fumo: null, morsi: null, blocco: 0, kRis: null, ultimoPt: null, ultimoLato: null };
+        risposto: null, ms: 0, scaduto: false, pos: [0, 1, 2, 3], giostraN: 0, gelo: null, melma: null, bombe: null, fumo: null, morsi: null, buio: null, fanta: null, blocco: 0, kRis: null, ultimoPt: null, ultimoLato: null };
       var a = argDi(vm.cat);
       vuota(v.cat); v.cat.appendChild(ico(ui.el, a.em, a.icona)); v.cat.appendChild(ui.el("span", { text: a.nome }));
       v.box.style.setProperty("--qc", a.colore);
@@ -1703,14 +1759,17 @@
     if (M) { M.ch.forEach(function (K) { K.box.style.display = ""; }); posMelma(ui); }
     if (D.bombe) D.bombe.Z = zonaBombe(ui);
     if (D.morsi) mettiMorsi(ui, true);   // (i morsi tornano sulle loro lettere, senza il crunch)
+    if (D.buio) posBuio(ui);
     if (D.fumo) { var Zf = zonaBombe(ui), fs = D.fumo.el.style; fs.left = Zf.x0 + "px"; fs.top = Zf.y0 + "px"; fs.width = (Zf.x1 - Zf.x0) + "px"; fs.height = (Zf.y1 - Zf.y0) + "px"; }
   }
   function mettiEffetti(ui) {
     var D = ui.D; if (!D) return;
     if (D.tipi.ghiaccio) mettiGhiaccio(ui);
     if (D.tipi.melma) mettiMelma(ui);
+    if (D.tipi.buio) mettiBuio(ui);   // (prima delle bombe: le bombe si vedono sopra il buio)
     if (D.tipi.bombe) mettiBombe(ui);
     if (D.tipi.tarlo) mettiMorsi(ui);
+    if (D.tipi.fantasma) mettiFantasma(ui);
   }
   function tempoDom(ui) {
     var D = ui.D, v = ui.vDom, vm = ui.vm; if (!D || !vm) return false;
@@ -1742,6 +1801,7 @@
     }
     if (D.tipi.giostra && D.risposto == null && !D.scaduto && el >= GIOSTRA_OGNI * (D.giostraN + 1)) giostra(ui);
     if (D.bombe && !D.scaduto && D.risposto == null) muoviBombe(ui, dt);
+    if (D.fanta && !D.scaduto && D.risposto == null) passoFantasma(ui, el);
     if (D.fumo && ora >= D.fumo.fine) togliFumo(ui);
     return !D.scaduto || !!D.fumo;
   }
@@ -1753,6 +1813,7 @@
     if (el < 0 || el > D.lim) return;
     // un malus non fa MAI toccare una risposta per sbaglio: col fumo, col ghiaccio o un attimo dopo un cambio niente risposte
     if (D.fumo || ora < D.blocco || (D.gelo && D.gelo[i] && D.gelo[i].n > 0)) return;
+    if (D.buio) { var tc = D.buio.tocco; D.buio.tocco = false; if (!tc) return; }   // 🔦 col buio risponde solo il tocco secco (il dito che cerca non risponde)
     D.risposto = i; D.ms = el; D.rispT = Date.now();
     v.btn[i].classList.add("scelta"); chiudi(ui);
     v.pt.textContent = fmtN(valore(el, D.T, D.fretta)); v.riga.classList.remove("corre"); v.riga.classList.add("preso");   // (si ferma sul valore preso)
@@ -2137,31 +2198,47 @@
     var bh = cy.length > 1 ? (cy[cy.length - 1] - cy[0]) / (cy.length - 1) - 8 : (y1 - y0) / 4;   // (quanto è alto un riquadro)
     return { x0: x0 - rf.left, x1: x1 - rf.left, y0: y0 - rf.top, y1: y1 - rf.top, cy: cy, bh: bh };
   }
+  // 💣 LE BOMBE NUOVE (13 dic 2026, il proprietario: «le bombe devono rimbalzare su tutte le risposte… salgono sopra, sotto, vanno su tutte le
+  //   risposte in maniera molto veloce, così c'è il rischio che tu mentre clicchi la risposta prendi la bomba… la bomba che sta sulla risposta 1
+  //   va pure sull'ultima»; «quando scoppiano devono fare fumo su tutta la risposta e quindi non puoi cliccare nessuna… il fumo lo facciamo
+  //   durare 1,5 secondi»). BOMBE_N bombe piccole (si legge tra una e l'altra) corrono veloci in diagonale e rimbalzano sui bordi della zona
+  //   delle 4 risposte, passando da una risposta all'altra. Il tocco si giudica su dove la bomba SI VEDE in quel momento (colpoBomba, quando
+  //   il dito scende): presa = scoppia, il tocco NON vale come risposta, fumo su tutte e 4 le risposte per T.fumo (1,5 s) e nessun tocco vale;
+  //   il valore intanto scende. La bomba scoppiata sparisce, le altre continuano. Solo transform (prova quiz-b19).
   function mettiBombe(ui) {
-    var D = ui.D, v = ui.vDom, el = ui.el, Z = zonaBombe(ui);
-    var rnd = rndDa(semeDi(D.k + "|bombe")), L = Math.round(Math.max(40, Math.min(82, Z.bh * 0.82)));   // (la bomba disegnata è il 77%: circa 2/3 del riquadro)
+    var D = ui.D, v = ui.vDom, el = ui.el, Z = zonaBombe(ui), W = Z.x1 - Z.x0, Hz = Z.y1 - Z.y0;
+    var rnd = rndDa(semeDi(D.k + "|bombe")), L = Math.round(Math.max(34, Math.min(48, Z.bh * 0.62, W * 0.14)));   // (piccole: la scritta si legge tra una e l'altra)
     D.bombe = { L: L, Z: Z, b: [] };
-    var doppia = Math.floor(rnd() * 4), righe = [0, 1, 2, 3, doppia];
     for (var k = 0; k < BOMBE_N; k++) {
-      var gemella = k >= 4 ? D.bombe.b[righe[k] % 4] : null, sp = 26 + rnd() * 12;   // (px al secondo: piano)
-      var B = { riga: righe[k % righe.length], u: gemella ? (gemella.u + 0.5) % 1 : 0.1 + rnd() * 0.8, vx: (gemella ? -gemella.vx / Math.abs(gemella.vx) : (rnd() < 0.5 ? -1 : 1)) * sp, x: 0, y: 0, f: rnd() * 6, vivo: true };
+      var sp = Math.max(190, Math.min(340, Hz * (0.82 + rnd() * 0.3))), an = (0.25 + rnd() * 0.5) * Math.PI / 2 + Math.floor(rnd() * 4) * Math.PI / 2;   // (px al secondo; mai troppo dritte)
+      var B = { u: (k + 0.2 + rnd() * 0.6) / BOMBE_N, w: rnd(), vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, x: 0, y: 0, f: rnd() * 6, vivo: true };
       B.el = el("div", { class: "quiz-bomba" }, [icoP(el, "bombe")]); B.el.style.width = B.el.style.height = L + "px";
-      (function (B) { B.el.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); scoppia(ui, B); }); })(B);
       v.fx.appendChild(B.el); D.bombe.b.push(B);
     }
     muoviBombe(ui, 0);
   }
   function muoviBombe(ui, dt) {
-    var Q = ui.D.bombe, Z = Q.Z, s = dt / 1000, W = Z.x1 - Z.x0;
-    var xa = Z.x0 + W * 0.08, xb = Z.x1 - W * 0.08 - Q.L; if (xb <= xa) { xa = Z.x0; xb = Math.max(Z.x0, Z.x1 - Q.L); }   // (avanti e indietro dove ci sono le scritte)
+    var Q = ui.D.bombe, Z = Q.Z, s = Math.min(0.05, dt / 1000), xa = Z.x0, xb = Math.max(Z.x0, Z.x1 - Q.L), ya = Z.y0, yb = Math.max(Z.y0, Z.y1 - Q.L);
     Q.b.forEach(function (B) {
       if (!B.vivo) return;
-      B.u += B.vx * s / Math.max(1, xb - xa); B.f += s * 6;
-      if (B.u < 0) { B.u = -B.u; B.vx = Math.abs(B.vx); } if (B.u > 1) { B.u = 2 - B.u; B.vx = -Math.abs(B.vx); }
-      var cy = Z.cy[B.riga] != null ? Z.cy[B.riga] : Z.y0 + (Z.y1 - Z.y0) * (B.riga + 0.5) / 4;
-      B.x = xa + B.u * (xb - xa); B.y = Math.max(Z.y0, Math.min(Z.y1 - Q.L, cy - Q.L / 2 + Math.sin(B.f) * 3));
-      B.el.style.transform = "translate(" + B.x.toFixed(1) + "px," + B.y.toFixed(1) + "px) rotate(" + (Math.sin(B.f) * 9).toFixed(1) + "deg)" + (B.vx < 0 ? " scaleX(-1)" : "");
+      if (B.u != null) { B.x = xa + B.u * (xb - xa); B.y = ya + B.w * (yb - ya); B.u = null; }   // (la prima volta: sparse su tutta la zona)
+      B.x += B.vx * s; B.y += B.vy * s; B.f += s * 9;
+      if (B.x < xa) { B.x = xa + (xa - B.x); B.vx = Math.abs(B.vx); } if (B.x > xb) { B.x = xb - (B.x - xb); B.vx = -Math.abs(B.vx); }
+      if (B.y < ya) { B.y = ya + (ya - B.y); B.vy = Math.abs(B.vy); } if (B.y > yb) { B.y = yb - (B.y - yb); B.vy = -Math.abs(B.vy); }
+      B.x = Math.max(xa, Math.min(xb, B.x)); B.y = Math.max(ya, Math.min(yb, B.y));
+      B.el.style.transform = "translate(" + B.x.toFixed(1) + "px," + B.y.toFixed(1) + "px) rotate(" + (B.f * 40 % 360).toFixed(0) + "deg)";
     });
+  }
+  // il dito (o il mouse) scende: se è sopra una bomba, dove si vede adesso, la bomba scoppia e il tocco non va a nessuna risposta
+  function colpoBomba(ui, e) {
+    var D = ui.D, Q = D && D.bombe; if (!Q || D.fumo || D.risposto != null || D.scaduto) return false;
+    var rf = ui.vDom.fx.getBoundingClientRect(), x = e.clientX - rf.left, y = e.clientY - rf.top, R = Q.L * 0.42 + 4;   // (la bomba disegnata è il 77% del suo quadrato, più un filo per il dito)
+    var presa = null, dm = Infinity;
+    Q.b.forEach(function (B) { if (!B.vivo) return; var d = Math.hypot(x - (B.x + Q.L / 2), y - (B.y + Q.L / 2)); if (d <= R && d < dm) { dm = d; presa = B; } });
+    if (!presa) return false;
+    e.preventDefault(); e.stopPropagation();
+    scoppia(ui, presa);
+    return true;
   }
   function scoppia(ui, B) {
     var D = ui.D; if (!D || !B.vivo || D.risposto != null || D.scaduto) return;
@@ -2177,7 +2254,7 @@
     v.fx.appendChild(fumo); v.fx.appendChild(boom);
     if (D.fumo) togliFumo(ui);
     D.fumo = { el: fumo, boom: boom, fine: Date.now() + (D.T.fumo || 2000) };
-    suona("boom"); vibra([90, 40, 60]);
+    suona("boom"); vibra(70);
     avviaLoop(ui);
   }
   function togliFumo(ui) {
@@ -2187,12 +2264,69 @@
     F.el.classList.add("via"); if (F.boom.parentNode) F.boom.parentNode.removeChild(F.boom);
     setTimeout(function () { if (F.el.parentNode) F.el.parentNode.removeChild(F.el); }, 350);
   }
+  // 🔦 IL BUIO (13 dic 2026, il proprietario: «buio e una alla volta mi piacciono come malus»): i 4 riquadri delle risposte al buio (solo
+  //   loro: domanda, numero e punteggi si vedono), una piccola luce tonda segue il dito (sul computer il mouse, anche senza cliccare) e fa
+  //   leggere solo lì sotto; dove il dito si alza la luce resta. Il dito che cerca NON risponde: si risponde solo con un TOCCO SECCO (giù e su
+  //   in meno di BUIO_TOCCO ms, quasi fermo); strisciare o tenere premuto per leggere non vale. Il ghiaccio si rompe e la melma si strofina
+  //   come sempre (anche loro si vedono solo sotto la luce). La luce è un cerchio col bordo morbido e un'ombra enorme intorno: si sposta solo
+  //   con transform. Dura tutta la domanda.
+  var BUIO_TOCCO = 320, BUIO_TOCCO_MOUSE = 700, BUIO_FERMO = 12;
+  function mettiBuio(ui) {
+    var D = ui.D, v = ui.vDom, el = ui.el, Z = zonaBombe(ui), W = Z.x1 - Z.x0;
+    var R = Math.round(Math.max(40, Math.min(62, W * 0.16))), luce = el("div", { class: "quiz-luce" });
+    luce.style.width = luce.style.height = (2 * R) + "px";
+    var box = el("div", { class: "quiz-buio" }, [luce]);
+    v.fx.appendChild(box); v.box.classList.add("buio");
+    D.buio = { el: box, luce: luce, R: R, x: -4 * R, y: -4 * R, giu: null, tocco: false };   // (all'inizio tutto buio: la luce arriva col dito)
+    posBuio(ui);
+  }
+  function posBuio(ui) {
+    var B = ui.D.buio, Z = zonaBombe(ui), s = B.el.style;
+    s.left = Z.x0 + "px"; s.top = Z.y0 + "px"; s.width = (Z.x1 - Z.x0) + "px"; s.height = (Z.y1 - Z.y0) + "px";
+    luceA(ui, B.x, B.y);
+  }
+  function luceA(ui, x, y) {   // (x, y nelle misure della zona delle risposte)
+    var B = ui.D.buio; B.x = x; B.y = y;
+    B.luce.style.transform = "translate(" + (x - B.R).toFixed(1) + "px," + (y - B.R).toFixed(1) + "px)";
+  }
+  function luceDito(ui, e) { var r = ui.D.buio.el.getBoundingClientRect(); luceA(ui, e.clientX - r.left, e.clientY - r.top); }
+  function buioGiu(ui, e) {
+    var D = ui.D, B = D && D.buio; if (!B || D.risposto != null || D.scaduto) return;
+    B.giu = { x: e.clientX, y: e.clientY, t: Date.now(), mosso: 0, mouse: e.pointerType === "mouse" }; B.tocco = false;
+    luceDito(ui, e);
+  }
+  function buioMuovi(ui, e) {
+    var D = ui.D, B = D && D.buio; if (!B || D.risposto != null || D.scaduto) return;
+    if (B.giu) { B.giu.mosso = Math.max(B.giu.mosso, Math.hypot(e.clientX - B.giu.x, e.clientY - B.giu.y)); luceDito(ui, e); }
+    else if (e.pointerType === "mouse") luceDito(ui, e);   // (sul computer la luce segue il mouse anche senza cliccare)
+  }
+  function buioSu(ui, e, annullato) {
+    var D = ui.D, B = D && D.buio; if (!B || !B.giu) return;
+    var g = B.giu; B.giu = null;
+    B.tocco = !annullato && g.mosso <= BUIO_FERMO && Date.now() - g.t <= (g.mouse ? BUIO_TOCCO_MOUSE : BUIO_TOCCO);
+  }
+  // 👻 UNA ALLA VOLTA (13 dic 2026, con il Buio): si vede UNA risposta sola per volta, le altre tre sono riquadri vuoti; ogni FANTASMA_OGNI ms
+  //   tocca alla risposta dopo, dall'alto in basso e poi da capo (col giro della Giostra: quella che è in quel posto). Si tocca anche un
+  //   riquadro vuoto: vale la risposta che c'è dentro (te la devi ricordare). Il tempo è quello della domanda (uguale per tutti); cambia solo
+  //   una classe (la scritta visibile o no: il riquadro resta fermo).
+  function mettiFantasma(ui) {
+    var D = ui.D; D.fanta = { p: -1 }; ui.vDom.risp.classList.add("fanta");
+    passoFantasma(ui, Math.max(0, oraH(ui.cb) - D.esce));
+  }
+  function passoFantasma(ui, ms) {
+    var D = ui.D, F = D.fanta, p = Math.floor(Math.max(0, ms) / FANTASMA_OGNI) % 4, k = p + "|" + D.pos.join("");
+    if (F.p === k) return;
+    F.p = k;
+    ui.vDom.btn.forEach(function (b, i) { b.classList.toggle("vede", D.pos[i] === p); });
+  }
   function togliEffetti(ui, D) {
     if (D.melma) togliMelma(D);
     if (D.gelo) D.gelo.forEach(function (G) { if (G.el.parentNode) G.el.parentNode.removeChild(G.el); if (G.cz && G.cz.parentNode) G.cz.parentNode.removeChild(G.cz); if (G.bt) G.bt.classList.remove("gelo", "g0", "g1", "g2", "g3"); });
     D.gelo = null;
     if (D.bombe) { D.bombe.b.forEach(function (B) { B.vivo = false; if (B.el.parentNode) B.el.parentNode.removeChild(B.el); }); D.bombe = null; }
     togliMorsi(D);
+    if (D.buio) { D.buio = null; ui.vDom.box.classList.remove("buio"); }   // (l'elemento sta nello strato .quiz-fx: va via con lui qui sotto)
+    if (D.fanta) { D.fanta = null; ui.vDom.risp.classList.remove("fanta"); ui.vDom.btn.forEach(function (b) { b.classList.remove("vede"); }); }
     if (D.fumo) { var F = D.fumo; D.fumo = null; if (F.el.parentNode) F.el.parentNode.removeChild(F.el); if (F.boom.parentNode) F.boom.parentNode.removeChild(F.boom); }
     vuota(ui.vDom.fx);
   }
@@ -2213,17 +2347,19 @@
     if (D.scrive) esciRisposte(ui, false);   // (✍️ non succede, ma la domanda dev'essere scritta tutta)
     v.qa.textContent = D.q; v.qb.textContent = "";
     var per = [[], [], [], []], senza = [];
-    var insieme = ris.acc != null, senzaPt = [];
+    var insieme = ris.acc != null, senzaPt = [], fila = insieme && Array.isArray(ris.fila) && ris.fPasso > 0;   // 👀 la fila: i gettoni uno alla volta
+    D.tkFila = {};
     vm.players.forEach(function (p) { var i = ris.scelte[p.id]; if (i >= 0 && i < 4) per[i].push(p); else if ((!p.via || ris.presi[p.id]) && p.id !== cb.myId) { senza.push(p.nome); senzaPt.push(p.nome + (ris.presi[p.id] ? " " + conSegno(ris.presi[p.id]) : "")); } });   // (½ chi non risponde e paga: col meno, ai punti)
     D.tkP = [];
     v.btn.forEach(function (b, i) {
       v.tx[i].textContent = D.r[i]; v.tx[i].className = "tx";
       b.disabled = true; b.classList.remove("giusta", "sbagliata", "rossa", "spenta", "festa");
-      vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length ? " nasc" : "");
+      vuota(v.chi[i]); v.chi[i].className = "quiz-chi" + (per[i].length && !fila ? " nasc" : "");
       per[i].forEach(function (p) {
         var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
         var pb = el("b", { class: "p" }); D.tkP.push({ b: pb, id: p.id });   // (i punti si scrivono solo quando escono: prima la schermata è uguale qualunque sia la giusta)
-        v.chi[i].appendChild(el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), pb]));
+        var tk = el("span", { class: "quiz-tk" + (p.id === cb.myId ? " io" : "") + (fila ? " nasc" : "") }, [g, el("span", { class: "n", text: p.id === cb.myId ? "tu" : p.nome }), pb]);
+        v.chi[i].appendChild(tk); if (fila) D.tkFila[p.id] = tk;
       });
       if (!insieme && i !== ris.g && !per[i].length) b.classList.add("spenta");   // (a passi: le sbagliate che nessuno ha scelto, subito, insieme)
     });
@@ -2249,7 +2385,7 @@
     D.velNomi = vel.length ? "⚡ " + vel.map(function (id) { return nomeIn(vm, id, cb.myId); }).join(" e ") + " " + conSegno(ris.veloce[vel[0]]) : "";
     if (D.senza) v.tiri.appendChild(D.senza);
     var ord = Array.isArray(ris.ord) ? ris.ord.filter(function (i) { return i !== ris.g && per[i] && per[i].length; }) : [0, 1, 2, 3].filter(function (i) { return i !== ris.g && per[i].length; });
-    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false, insieme: insieme, acc: +ris.acc || 0, per: per };
+    D.riv = { ris: ris, mia: mia, ord: ord, parte: ris.parte > 0 ? +ris.parte : 0, passo: +ris.passo || 0, pausa: +ris.pausa || 0, punti: +ris.punti || 0, n: 0, gOk: false, pOk: false, insieme: insieme, acc: +ris.acc || 0, per: per, fila: fila ? ris.fila.slice() : null, fPasso: +ris.fPasso || 0, nF: 0 };
     D.riv.subito = !D.riv.parte;
     D.ultimoLato = null;
     adattaDom(ui);   // (prima di svelare: i nomi nascosti ci sono già, così durante la rivelazione niente si sposta)
@@ -2261,7 +2397,11 @@
     var D = ui.D, R = D && D.riv; if (!R || R.pOk) return false;
     if (R.insieme) {   // 👀 in due tempi: prima tutti i gettoni, poi si accende tutto coi punti
       var t2 = R.subito ? 1e15 : oraH(ui.cb) - R.parte;
-      if (!R.n && t2 >= 0) { R.n = 1; rivTutti(ui, R.subito || t2 < 400); }
+      if (R.fila) {   // 👀 la fila: un gettone a passo, all'ora di chi tiene la partita (chi arriva dopo li trova già fuori, senza suoni)
+        var fuori = false;
+        while (R.nF < R.fila.length && t2 >= R.nF * R.fPasso) { fuori = rivUno(ui, R.fila[R.nF], R.subito || t2 - R.nF * R.fPasso < 300) || fuori; R.nF++; }
+        if (!R.n && t2 >= 0) { R.n = 1; for (var id in ui.D.tkFila) if (R.fila.indexOf(id) < 0) rivUno(ui, id, false); }   // (un gettone fuori dalla fila: subito)
+      } else if (!R.n && t2 >= 0) { R.n = 1; rivTutti(ui, R.subito || t2 < 400); }
       if (!R.gOk && t2 >= R.acc) { R.gOk = true; rivAccendi(ui, R.subito || t2 - R.acc < 400); }
       if (!R.pOk && t2 >= R.acc + R.punti) { R.pOk = true; rivPunti(ui, R.subito || t2 - R.acc - R.punti < 600); }
       return !R.pOk;
@@ -2281,6 +2421,13 @@
       if (fresco && v.chi[i].animate) v.chi[i].animate([{ opacity: 0, transform: "translateY(5px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
     });
     if (fresco) suona("passo");
+  }
+  // 👀 la fila: esce UN gettone (senza segni), col «pop»; niente vibrazione
+  function rivUno(ui, id, fresco) {
+    var tk = ui.D.tkFila && ui.D.tkFila[id]; if (!tk || !tk.classList.contains("nasc")) return false;
+    tk.classList.remove("nasc");
+    if (fresco) { if (tk.animate) tk.animate([{ opacity: 0, transform: "translateY(6px) scale(.6)" }, { opacity: 1, transform: "translateY(-2px) scale(1.12)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1.2)" }); suona("passo"); }
+    return true;
   }
   // 👀 2° tempo: si accende tutto insieme, la giusta verde, le sbagliate scelte rosse, le altre spente (i punti nello stesso momento: rivPunti)
   function rivAccendi(ui, fresco) {
@@ -2870,7 +3017,7 @@
     box.classList.toggle("via", !mostra);
     box.classList.add("muto");
     if (!mostra) return;
-    box.appendChild(el("div", { class: "quiz-vnota", text: "⚡ I tuoi poteri: si mandano dalla domanda 2" }));
+    box.appendChild(el("div", { class: "quiz-vnota", text: vm.uno ? "⚡ I tuoi poteri: uno per categoria, dalla domanda 2" : "⚡ I tuoi poteri: si mandano dalla domanda 2" }));
     box.appendChild(manoMuta(ui));
   }
   function manoMuta(ui) {
@@ -2884,9 +3031,9 @@
   //       grandi (immagine, nome, cosa fa; quelli usati spenti); tocca un potere → «A chi lo mandi?» coi gettoni degli altri (spenti col
   //       perché); tocca la persona → il potere vola sul suo punteggio. «‹ Indietro» prima di scegliere la persona; «Non tiro»; uno a
   //       domanda. Tutti vedono chi ha già tirato a chi; chi guarda o ha finito i poteri vede solo quello, in grande.
-  // 🎨 i poteri disegnati da Gemini (carte/quiz/poteri/<nome>.webp: fondo tolto, 192 px, trasparenti; 5 dic 2026 sera). Ci sono tutti e 6;
+  // 🎨 i poteri disegnati da Gemini (carte/quiz/poteri/<nome>.webp: fondo tolto, 192 px, trasparenti; 5 dic 2026 sera). Ci sono tutti e 8 (Buio e Una alla volta dal 13 dic 2026);
   //    un potere nuovo senza immagine usa l'emoji 3D. Le stesse immagini, piccole, ovunque c'è il potere (punteggi, colpi, tiri, bombe).
-  var POTERI_IMG = { melma: 1, bombe: 1, ghiaccio: 1, giostra: 1, tarlo: 1, fretta: 1 };
+  var POTERI_IMG = { melma: 1, bombe: 1, ghiaccio: 1, giostra: 1, tarlo: 1, fretta: 1, buio: 1, fantasma: 1 };   // (🔦👻 dal 13 dic 2026)
   function immPotere(el, tipo, cls) {
     var M = MALUS[tipo];
     return POTERI_IMG[tipo] ? immagine(el, "carte/quiz/poteri/" + tipo + ".webp", M.e, cls) : ico(el, M.f, M.e, cls, true);
@@ -2926,7 +3073,7 @@
       var su = (vm.tipiIn || {})[p.id] || [], perche = "";
       if (colpiti.indexOf(p.id) >= 0) perche = "Già colpito: alla prossima categoria";
       else if ((vm.pieni || []).indexOf(p.id) >= 0) perche = "Ha già 3 poteri";
-      else if (tipo && su.indexOf(tipo) >= 0) perche = "Ha già " + MALUS[tipo].art + " " + MALUS[tipo].nome;
+      else if (tipo && su.indexOf(tipo) >= 0) perche = "Ha già " + conArt(tipo);
       else if (!tipo && !MIA.mano.some(function (m) { return su.indexOf(m) < 0; })) perche = "Ha già i tuoi poteri";
       return { p: p, perche: perche };
     });
@@ -2934,6 +3081,7 @@
   function statoPot(ui, vm) {
     if (ui.guardo || ui.aspetto) return "guardo";
     if (MIA.per && MIA.per === vm.nq + 1 && MIA.chi) return "tirato";
+    if (vm.uno && MIA.partita === vm.partita && MIA.giro === vm.giro && (MIA.colpiti || []).length) return "categoria";   // ⚡ ha già tirato in questa categoria
     if ((vm.passa || []).indexOf(ui.cb.myId) >= 0 || ui.passato === vm.partita + "|" + vm.nq) return "passo";
     if (ui.inviando) return "invio";
     if (!MIA.mano.length) return "finiti";
@@ -2949,12 +3097,19 @@
       v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
       if (!ui.guardo) suona("poteri");
     }
-    var st = statoPot(ui, vm), guarda = st === "guardo" || st === "finiti";
+    var st = statoPot(ui, vm);
+    // 🏆 (13 dic 2026 sera, il proprietario: «quando non hai poteri da lanciare, si può mostrare la classifica parziale di quel momento e
+    //    sotto la scritta che fa capire che gli altri stanno scegliendo i poteri») chi aspetta (ha già tirato nella categoria, ha finito i poteri,
+    //    non può colpire nessuno, «Non tiro», chi guarda; chi ha appena tirato dopo il volo del potere) vede la classifica di quel momento
+    if (st === "tirato") { var kt = vm.partita + "|" + vm.nq; if (ui.tiratoK !== kt) { ui.tiratoK = kt; ui.tiratoA = Date.now(); setTimeout(function () { potRidisegna(ui); }, 820); } }
+    var guarda = st === "guardo" || st === "finiti" || st === "categoria" || st === "nessuno" || st === "passo" || (st === "tirato" && Date.now() - (ui.tiratoA || 0) >= 800);
     if (st !== "scegli") ui.selP = null;
     v.box.classList.toggle("guarda", guarda);
-    var tit = st === "guardo" ? "⚡ Si mandano i poteri" : st === "finiti" ? "⚡ Hai finito i poteri" : "⚡ I tuoi poteri";
+    ui.scena.classList.toggle("pot-attesa", guarda);   // 🏆 chi aspetta: la classifica grande al posto dei punteggi in alto
+    var tit = guarda ? "🏆 La classifica" : "⚡ I tuoi poteri";
     if (v.tit.textContent !== tit) v.tit.textContent = tit;
-    var sotto = guarda ? "Arrivano alla domanda " + nd : st === "scegli" && !ui.selP ? "Toccane uno e mandalo a un avversario: arriva alla domanda " + nd : "";
+    var sotto = guarda ? ""
+      : st === "scegli" && !ui.selP ? (vm.uno ? "Uno per categoria: toccane uno e mandalo a un avversario. Arriva alla domanda " + nd : "Toccane uno e mandalo a un avversario: arriva alla domanda " + nd) : "";
     if (v.sotto.textContent !== sotto) v.sotto.textContent = sotto;
     if (!guarda) cartePot(ui, vm, st);
     var sce = st === "scegli" && !!ui.selP;
@@ -2966,9 +3121,16 @@
     else if (st === "invio") stato = "⏳ Lo mando…";
     else if (st === "passo") stato = "👍 Questa volta non tiri";
     else if (st === "nessuno") stato = "Questa volta non puoi colpire nessuno";
+    if (guarda) {   // 🏆 sotto la classifica, una riga sola
+      var dopo = " Gli altri stanno scegliendo…";
+      stato = st === "guardo" ? "⏳ Stanno scegliendo i poteri…" : st === "categoria" ? "⚡ Il tuo potere per questa categoria l'hai già usato." + dopo
+        : st === "finiti" ? "⚡ Hai finito i poteri." + dopo : st === "nessuno" ? "⚡ Adesso non puoi colpire nessuno." + dopo
+        : st === "passo" ? "👍 Questa volta non tiri." + dopo : mio ? "✅ " + MALUS[mio.m].nome + " a " + nomeIn(vm, mio.a, my) + "." + dopo : "✅ Potere mandato." + dopo;
+      ok = false;
+    }
     if (v.stato.textContent !== stato) v.stato.textContent = stato;
     v.stato.classList.toggle("ok", ok);
-    v.no.classList.toggle("via", st !== "scegli" || !!ui.selP);   // (mentre scegli la persona c'è «‹ Indietro»)
+    v.no.classList.toggle("via", st !== "scegli" || !!ui.selP || !!vm.uno);   // (mentre scegli la persona c'è «‹ Indietro»; ⚡ con un potere per categoria «Non tiro» è un riquadro come gli altri)
     tiriPot(ui, vm, guarda);
     adattaPot(ui);
   }
@@ -2976,17 +3138,24 @@
     var v = ui.vPot, el = ui.el;
     var tutte = (MIA.tutte && MIA.tutte.length ? MIA.tutte : MIA.mano).slice();
     MIA.mano.forEach(function (m) { if (tutte.indexOf(m) < 0) tutte.push(m); });   // (un potere tornato indietro: chi doveva riceverlo è uscito)
-    var k = [vm.partita, vm.nq, st, tutte.join(","), MIA.mano.join(",")].join("|");
+    if (vm.uno) tutte = TIPI.filter(function (tp) { return tutte.indexOf(tp) >= 0; }).concat(tutte.filter(function (tp) { return TIPI.indexOf(tp) < 0; }));   // (sempre nello stesso ordine)
+    var k = [vm.partita, vm.nq, st, tutte.join(","), MIA.mano.join(","), !!vm.uno].join("|");
     if (v.kC === k) return;
     v.kC = k; vuota(v.carte);
-    v.carte.className = "quiz-pcarte n" + Math.min(4, Math.max(1, tutte.length));
+    // ⚡ (13 dic 2026, il proprietario: «fare i quadratini dei poteri un po' più piccoli, perché quando non vuoi usare nessun potere c'è in
+    //    piccolo sotto, ma è scomodo da cliccare. Quindi facciamo delle caselle tutte uguali»): con un potere per categoria 8 poteri + «Non
+    //    tiro» = 9 riquadri uguali, 3 per riga; sotto il nome la riga corta (c), la frase intera quando lo scegli
+    var nove = !!vm.uno;
+    v.carte.className = "quiz-pcarte " + (nove ? "n9" : "n" + Math.min(4, Math.max(1, tutte.length)));
     tutte.forEach(function (tp) {
       var usata = MIA.mano.indexOf(tp) < 0, attiva = st === "scegli" && !usata, M = MALUS[tp];
       v.carte.appendChild(el("button", { class: "quiz-pcarta" + (usata ? " usata" : attiva ? "" : " spenta"), "data-m": tp, disabled: attiva ? null : "disabled", onclick: function () {
         if (!ui.vm || ui.vm.passo !== "poteri" || statoPot(ui, ui.vm) !== "scegli") return;
         ui.selP = tp; aggiornaPot(ui, ui.vm, ui.cb);
-      } }, [immPotere(el, tp, "quiz-pimg"), el("b", { text: M.nome }), el("span", { class: "d", text: usata ? "Già usato" : M.desc })]));
+      } }, [immPotere(el, tp, "quiz-pimg"), el("b", { text: M.nome }), el("span", { class: "d", text: usata ? "Già usato" : nove ? M.c || "" : M.desc })]));
     });
+    if (nove) v.carte.appendChild(el("button", { class: "quiz-pcarta quiz-pnon" + (st === "scegli" ? "" : " spenta"), "data-m": "no", disabled: st === "scegli" ? null : "disabled", onclick: function () { nonTiro(ui); } },
+      [ico(el, "23f8", "⏸️", "quiz-pimg", true), el("b", { text: "Non tiro" }), el("span", { class: "d", text: "Lo tengo per un'altra domanda" })]));
   }
   // «A chi lo mandi?»: il potere scelto, i gettoni degli altri (spenti col perché), «‹ Indietro»
   function sceltaPot(ui, vm) {
@@ -3031,31 +3200,55 @@
   // chi ha tirato a chi: una riga sotto (chi gioca) o in grande al centro (chi guarda, chi ha finito i poteri); i tiri nuovi volano
   function tiriPot(ui, vm, guarda) {
     var v = ui.vPot, el = ui.el, my = ui.cb.myId, colpi = vm.colpi || [];
+    if (guarda) classificaPot(ui, vm); else v.kL = null;   // (prima del volo: con la classifica grande il potere vola tra le sue righe)
     colpi.forEach(function (c) {
       var kv = vm.partita + "|" + vm.nq + "|" + c.da;
       if (ui.volati[kv]) return;
       ui.volati[kv] = 1;
-      var d = ui.chip[c.da]; if (d) vola(ui, c.m, d.box.getBoundingClientRect(), c.a);
+      var d = boxDi(ui, c.da); if (d) vola(ui, c.m, d.getBoundingClientRect(), c.a);
     });
     function chiDa(id) { return id === my ? "Tu" : nomeIn(vm, id, null); }
     var sc = guarda ? (vm.scelgono || []).filter(function (id) { return id !== my; }).map(function (id) { return nomeIn(vm, id, my); }) : [];
     var k = [guarda, vm.nq, colpi.map(function (c) { return c.m + c.da + ">" + c.a; }).join(","), sc.join(","), vm.players.map(function (p) { return p.nome; }).join(",")].join("|");
     if (v.kT === k) return;
-    v.kT = k; vuota(v.tiri); vuota(v.vetrina);
-    if (guarda) {
-      colpi.forEach(function (c) { v.vetrina.appendChild(el("div", { class: "t" }, [immPotere(el, c.m, "quiz-pimg"), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
-      if (!colpi.length) v.vetrina.appendChild(el("div", { class: "vuoto", text: "Ancora nessun potere" }));
-      if (sc.length) v.vetrina.appendChild(el("div", { class: "att", text: "⏳ Scelgono: " + sc.join(", ") }));
+    v.kT = k; vuota(v.tiri);
+    if (guarda) {   // 🏆 chi ha mandato cosa a chi, piccolo, sotto la riga (si ridisegna solo questa parte quando arriva un tiro)
+      colpi.forEach(function (c) { v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
+      if (!colpi.length) v.tiri.appendChild(el("span", { class: "t vuoto", text: "Ancora nessun potere" }));
+      if (sc.length) v.tiri.appendChild(el("span", { class: "t att", text: "⏳ Scelgono: " + sc.join(", ") }));
       return;
     }
     colpi.filter(function (c) { return c.da !== my; }).forEach(function (c) {   // (il mio lo dice già la riga sopra)
       v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })]));
     });
   }
+  // 🏆 la classifica di quel momento (posto, gettone, nome, punti; 👑 al primo; la mia riga in evidenza). Non cambia durante la schermata:
+  //    si disegna una volta (chiave: partita, domanda, nomi e punti)
+  function classificaPot(ui, vm) {
+    var v = ui.vPot, el = ui.el, my = ui.cb.myId, om = vm.om || {};
+    var cl = vm.players.slice().sort(function (a, b) { return (b.punti || 0) - (a.punti || 0); });
+    var kL = vm.partita + "|" + vm.nq + "|" + cl.map(function (p) { return p.id + ":" + p.punti + ":" + p.nome + (p.via ? "v" : ""); }).join(",");
+    if (v.kL === kL) return;
+    v.kL = kL; vuota(v.vetrina);
+    var lista = el("ol", { class: "quiz-pclas" + (cl.length > 6 ? " tanti" : "") }), pos = 0, ult = null;
+    cl.forEach(function (p, i) {
+      if (p.punti !== ult) { pos = i + 1; ult = p.punti; }
+      var g = el("i", { class: "g" }); gettone(g, om[p.id], p.nome);
+      var nm = el("span", { class: "nm" }, [document.createTextNode(p.nome)].concat(p.id === my ? [el("em", { text: "tu" })] : []));
+      lista.appendChild(el("li", { "data-id": p.id, class: (p.id === my ? "io" : "") + (pos === 1 ? " primo" : "") + (p.via ? " via" : "") }, [
+        el("span", { class: "pos", text: pos === 1 ? "👑" : pos + "°" }), g, nm, el("b", { class: (p.punti || 0) < 0 ? "neg" : "", text: fmtN(p.punti || 0) })]));
+    });
+    v.vetrina.appendChild(lista);
+  }
   // il potere che vola: dal punto da (un rettangolo dello schermo) al punteggio di chi lo riceve; solo transform e opacità
+  // dove sta qualcuno sullo schermo: il suo punteggio in alto, o la sua riga della classifica grande se i punteggi in alto non ci sono
+  function boxDi(ui, id) {
+    if (ui.scena && ui.scena.classList.contains("pot-attesa") && ui.vista === "pot") { var li = ui.vPot.vetrina.querySelector('li[data-id="' + id + '"]'); if (li) return li; }
+    return ui.chip[id] ? ui.chip[id].box : null;
+  }
   function vola(ui, tp, da, idA) {
-    var c = ui.chip[idA]; if (!da || !c || !ui.scena) return;
-    var a = c.box.getBoundingClientRect(), R = ui.scena.getBoundingClientRect(), s = 56;
+    var cb0 = boxDi(ui, idA); if (!da || !cb0 || !ui.scena) return;
+    var c = { box: cb0 }, a = c.box.getBoundingClientRect(), R = ui.scena.getBoundingClientRect(), s = 56;
     if (!a.width || !da.width) return;
     var x0 = da.left + da.width / 2 - R.left - s / 2, y0 = da.top + da.height / 2 - R.top - s / 2;
     var x1 = a.left + a.width / 2 - R.left - s / 2, y1 = a.top + a.height / 2 - R.top - s / 2;
@@ -3235,7 +3428,10 @@
       ".quiz-info{flex:1 1 auto;min-width:0;font-weight:800;font-size:.9rem;line-height:1.2;color:#e6e8f5}",
       // i punteggi: una o due righe; da 7 in su una riga che scorre di lato
       ".quiz-punti{flex:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}",
-      ".quiz-punti.tanti{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 0 2px}",
+      // 👥 (13 dic 2026 sera, il proprietario ha giocato in 7: in alto si leggevano 3 nomi su 8, il terzo tagliato dal bordo) da 7 in su i
+      //    punteggi vanno a capo, più piccoli: tutti visibili, mai una fila che scorre di lato; chi aspetta coi poteri ha la classifica grande e lì non c'è
+      ".quiz-punti.tanti{gap:4px 4px}.quiz-punti.tanti .quiz-chip{padding:3px 7px;gap:3px;border-radius:9px;font-size:.74rem}.quiz-punti.tanti .quiz-chip .mal img,.quiz-punti.tanti .quiz-chip .mal .quiz-emo{width:13px;height:13px;font-size:11px}.quiz-punti.tanti .quiz-bolla{font-size:.74rem;padding:2px 4px;right:5px}",
+      ".quiz-scena[data-v=pot].pot-attesa .quiz-punti{display:none}",
       ".quiz-punti.tanti::-webkit-scrollbar{display:none}",
       ".quiz-chip{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:rgba(6,7,18,.5);border:1.5px solid var(--qb,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.1);font-weight:800;font-size:.82rem;line-height:1.1;transition:border-color .6s}",
       ".quiz-chip.io{border-color:rgba(255,194,71,.75)}",
@@ -3336,7 +3532,7 @@
       ".quiz-tarlo-su{position:absolute;pointer-events:none;object-fit:contain;text-align:center;line-height:1}",
       ".quiz-chi{font-size:.74rem;font-weight:700;color:#eef0f8;margin-top:2px;line-height:1.15}.quiz-chi:empty{display:none}",
       // 👀 la rivelazione a passi: i gettoni di chi ha scelto ogni risposta (al loro posto da subito, nascosti), i punti nascosti fino alla fine
-      ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}",
+      ".quiz-chi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px}.quiz-chi.nasc{visibility:hidden}.quiz-tk.nasc{visibility:hidden}",
       ".quiz-tk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800}.quiz-tk .g{flex:none;width:18px;height:18px;display:inline-flex;font-style:normal}.quiz-tk .g svg{width:100%;height:100%}",
       ".quiz-tk .g.ini{align-items:center;justify-content:center;border-radius:50%;background:#3a3e66;color:#fff;font-size:.62rem;font-weight:900}",
       ".quiz-tk.io .n{color:#ffd77a}.quiz-tk .p{visibility:hidden;font-weight:900;color:#7df0c5;display:inline-block;min-width:4.4em;height:1.25em;line-height:1.25em;white-space:nowrap;text-align:left}",   // (👀 lo spazio dei punti tenuto fisso, largo e alto: quando escono non si sposta niente)
@@ -3373,8 +3569,14 @@
       ".quiz-melma.via{opacity:0;transform:scale(1.07);pointer-events:none}",
       // 💣 le bombe e il fumo
       ".quiz-fx{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}",
-      ".quiz-bomba{position:absolute;left:0;top:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;will-change:transform;cursor:pointer}",
-      ".quiz-bomba img,.quiz-bomba .quiz-emo{width:77%;height:77%;font-size:38px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}",
+      ".quiz-bomba{position:absolute;left:0;top:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}",   // (💣 il tocco lo giudica colpoBomba)
+      // 🔦 il buio: la luce tonda col bordo morbido, intorno un'ombra enorme (solo dentro la zona delle risposte)
+      ".quiz-buio{position:absolute;overflow:hidden;pointer-events:none;border-radius:16px}",
+      ".quiz-luce{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;box-shadow:0 0 0 2400px #05060e;background:radial-gradient(circle,rgba(5,6,14,0) 0 52%,rgba(5,6,14,.6) 78%,#05060e 100%)}",
+      ".quiz-vdom.buio .quiz-risp,.quiz-vdom.buio .quiz-r{touch-action:none}",
+      // 👻 una alla volta: le scritte (e i morsi del tarlo) delle altre tre non si vedono; il riquadro resta
+      ".quiz-risp.fanta .quiz-r:not(.vede)>.tx,.quiz-risp.fanta .quiz-r:not(.vede)>.quiz-morsi{visibility:hidden}",
+      ".quiz-bomba img,.quiz-bomba .quiz-emo{width:77%;height:77%;font-size:28px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}",
       ".quiz-boom{position:absolute;left:0;top:0;width:110px;height:110px;pointer-events:none;animation:quizBoom .5s ease-out forwards}.quiz-boom img,.quiz-boom .quiz-emo{width:100%;height:100%;font-size:90px}",
       "@keyframes quizBoom{0%{opacity:0;scale:.35}35%{opacity:1;scale:1}100%{opacity:0;scale:1}}",   // (mai più grande del suo posto: il botto resta dentro le risposte)
       ".quiz-fumo{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(circle at 30% 35%,rgba(120,124,140,.98) 0 22%,transparent 40%),radial-gradient(circle at 70% 30%,rgba(150,154,170,.97) 0 20%,transparent 38%),radial-gradient(circle at 45% 70%,rgba(110,114,130,.98) 0 26%,transparent 44%),radial-gradient(circle at 80% 75%,rgba(140,144,160,.96) 0 22%,transparent 40%),rgba(88,92,108,.94);animation:quizFumo .25s ease-out;transition:opacity .3s}",
@@ -3413,6 +3615,15 @@
       ".quiz-pcarta.spenta{opacity:.5;cursor:default}",
       ".quiz-pcarta.usata{opacity:.3;cursor:default;border-color:rgba(255,255,255,.18);background:rgba(6,7,18,.45);box-shadow:none}",
       ".quiz-pcorpo.sceglie>.quiz-pcarte{visibility:hidden}",
+      // ⚡ i 9 riquadri uguali (8 poteri + «Non tiro»), 3 per riga, sempre interi (adattaPot li stringe)
+      ".quiz-pcarte.n9{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}",
+      ".quiz-pcarte.n9>.quiz-pcarta{gap:3px;padding:6px 4px 7px;border-radius:15px;text-align:center}",
+      ".quiz-pcarte.n9 .quiz-pimg{width:54px;height:54px;font-size:42px}",
+      ".quiz-pcarte.n9 b{font-size:.95rem;line-height:1.08}",
+      ".quiz-pcarte.n9 .d{font-size:.7rem;line-height:1.15;color:#cfd2e6}",
+      ".quiz-pcarta.quiz-pnon{border-color:rgba(255,255,255,.38);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33)}",
+      ".quiz-vpot.stretta .quiz-pcarte.n9 .quiz-pimg{width:42px;height:42px;font-size:32px}.quiz-vpot.stretta .quiz-pcarte.n9 b{font-size:.88rem}.quiz-vpot.stretta .quiz-pcarte.n9 .d{font-size:.7rem}",
+      ".quiz-vpot.strettissima .quiz-pcarte.n9{gap:5px}.quiz-vpot.strettissima .quiz-pcarte.n9 .quiz-pimg{width:32px;height:32px;font-size:25px}.quiz-vpot.strettissima .quiz-pcarte.n9 b{font-size:.82rem}.quiz-vpot.strettissima .quiz-pcarte.n9 .d{font-size:.7rem}",
       ".quiz-pscelta{position:absolute;inset:0;display:none;flex-direction:column;align-items:stretch;gap:8px;animation:quizSale .25s ease-out}",
       ".quiz-pcorpo.sceglie>.quiz-pscelta{display:flex}",
       ".quiz-pscelto{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 70%),linear-gradient(180deg,#2b2e4c,#1a1c33);border:2px solid var(--qb,rgba(224,34,90,.72));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 4px 0 #0b0c1a}",
@@ -3432,12 +3643,23 @@
       ".quiz-ptoks.tanti .quiz-pgt{width:44px;height:44px}.quiz-ptoks.tanti .quiz-ptok{font-size:.82rem;padding:7px 2px}",
       ".quiz-pindietro{flex:none;align-self:center;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}",
       ".quiz-pvetrina{display:none;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}",
-      ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta,.quiz-vpot.guarda .quiz-ptiri{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
+      ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
       ".quiz-pvetrina .t{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:900;padding:8px 16px;border-radius:16px;background:rgba(6,7,18,.55);border:1.5px solid var(--qb,rgba(255,92,122,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
       ".quiz-pvetrina .t .quiz-pimg{width:44px;height:44px;font-size:36px;flex:none}",
       ".quiz-pvetrina .vuoto{font-size:1.05rem;font-weight:800;color:#e6e8f5}.quiz-pvetrina .att{font-size:.92rem;font-weight:700;color:#cdd1e6}",
       ".quiz-pstato{flex:none;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.3}.quiz-pstato:empty{display:none}.quiz-pstato.ok{color:#3ee0a8}",
       ".quiz-ptiri{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:.88rem;font-weight:800;color:#d6d9ea}.quiz-ptiri:empty{display:none}",
+      ".quiz-vpot.guarda .quiz-pcorpo{flex:0 1 auto;margin-top:auto}.quiz-vpot.guarda::after{content:\"\";flex:none;margin-top:auto}.quiz-vpot.guarda .quiz-pvetrina{flex:0 1 auto}.quiz-vpot.guarda .quiz-ptiri{display:flex}.quiz-vpot.guarda .quiz-pstato{font-size:.95rem;color:#e6e8f5}.quiz-ptiri .t.vuoto,.quiz-ptiri .t.att{color:#aab0cc}",
+      ".quiz-pclas{list-style:none;margin:0;padding:0;width:100%;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}",
+      ".quiz-pclas li{flex:0 1 46px;min-height:26px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:rgba(6,7,18,.5);border:1.5px solid rgba(255,255,255,.14);font-weight:900;font-size:1.08rem}",
+      ".quiz-pclas li.io{border-color:rgba(255,194,71,.8);background:rgba(255,194,71,.12)}.quiz-pclas li.primo{border-color:rgba(255,215,122,.55)}.quiz-pclas li.via{opacity:.45}",
+      ".quiz-pclas .pos{flex:none;width:1.9em;text-align:center;color:#cdd1e6;font-size:.95rem}.quiz-pclas li.primo .pos{font-size:1.15rem}",
+      ".quiz-pclas .g{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-style:normal}.quiz-pclas .g svg{width:100%;height:100%}.quiz-pclas .g.ini{background:#3a3f63;font-size:.85rem}",
+      ".quiz-pclas .nm{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;line-height:1.1}.quiz-pclas .nm em{flex:none;font-style:normal;font-size:.72rem;font-weight:900;color:#1a1c33;background:#ffc247;border-radius:6px;padding:1px 5px}",
+      ".quiz-pclas b{flex:none;color:#ffc247;font-variant-numeric:tabular-nums}.quiz-pclas b.neg{color:#ff8fa3}",
+      ".quiz-pclas.tanti{gap:4px}.quiz-pclas.tanti li{flex-basis:36px;font-size:.96rem;padding:0 12px;gap:8px}.quiz-pclas.tanti .g{width:24px;height:24px}",
+      ".quiz-vpot.stretta .quiz-pclas{gap:3px}.quiz-vpot.stretta .quiz-pclas li{flex-basis:30px;font-size:.9rem;border-radius:11px}.quiz-vpot.stretta .quiz-pclas .g{width:22px;height:22px}",
+      ".quiz-vpot.strettissima .quiz-pclas{gap:2px}.quiz-vpot.strettissima .quiz-pclas li{flex-basis:26px;font-size:.85rem;border-radius:9px}.quiz-vpot.strettissima .quiz-pclas .g{width:20px;height:20px}",
       ".quiz-ptiri .t{display:inline-flex;align-items:center;gap:5px}.quiz-ptiri img,.quiz-ptiri .quiz-emo{width:20px;height:20px;font-size:16px}",
       ".quiz-pno{flex:none;align-self:center;min-width:170px;padding:12px 24px;border-radius:999px;border:1.5px solid rgba(255,255,255,.32);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:900;font-size:1rem;cursor:pointer}",
       ".quiz-pno.via{display:none}",
@@ -3557,14 +3779,15 @@
     ritardatari: RITARDATARI,
     riprende: true,
     riserva: true,
-    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + MANO_L[l] + " poteri a testa" + niente(imp); },
+    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + (UNO_PER_CAT ? "un potere per categoria" : MANO_L[l] + " poteri a testa") + niente(imp); },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>: ⭐ facile, ⭐⭐ media, ⭐⭐⭐ difficile.",
       "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende" + (META ? " fino alla metà (200, 250, 300)." : " fino a 0."),
       META ? "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! E <b>se non rispondi perdi la metà</b>: tanto vale provarci." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : "")
         : "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : ""),
-      "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
-      "🟢 Melma · 💣 Bombe · 🧊 Ghiaccio · 🎠 Giostra · 🐛 Tarlo · ⏱️ Fretta: colpiscono solo le risposte, la domanda resta pulita. Sulla stessa persona al massimo <b>3</b> insieme, e la colpisci una volta sola per categoria.",
+      UNO_PER_CAT ? "Hai <b>" + TIPI.length + " poteri</b> per tutta la partita, ognuno si usa una volta. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. <b>Uno per categoria</b>: decidi tu a quale domanda e a chi. Con «Non tiro» aspetti la domanda dopo."
+        : "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
+      TIPI.map(function (tp) { return MALUS[tp].e + " " + MALUS[tp].nome; }).join(" · ") + ": sono dispetti per gli altri e colpiscono solo le risposte, la domanda resta pulita. 💣 Se prendi una bomba, fumo e niente risposte per 1,5 secondi. 🔦 Al buio si risponde con un tocco secco. Sulla stessa persona al massimo <b>3</b> insieme" + (UNO_PER_CAT ? "." : ", e la colpisci una volta sola per categoria."),
       "A metà partita arriva una <b>sfida a sorpresa</b> (nella Lunga due): una delle due, a caso. Giusta <b>+100</b>, sbagliata <b>−100</b>, chi è veloce ne fa di più; le parole e le coppie sono le stesse per tutti, ma ognuno le vede in un ordine diverso.",
       "🔀 <b>Smistamento</b>: una parola alla volta, trascinala dalla sua parte (es. Calciatore o Cantante?). 🔗 <b>Abbinamento</b>: due colonne, tocca un pezzo e il suo compagno (es. la squadra e la sua città); finite 5 coppie ne arrivano altre 5. Chi ospita può spegnerle una per una nel ⚙️."
     ],
@@ -3576,7 +3799,7 @@
       ["corta", "normale", "lunga"].forEach(function (k) {
         var b = el("button", { class: "modo-chip" + (k === "normale" ? " attiva" : ""), style: "justify-content:center;flex-direction:column", onclick: function () {
           dove.lung = k; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva");
-        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: LUNGHEZZE[k] * DOM_GIRO + " domande · " + MANO_L[k] + " poteri" })]);
+        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: LUNGHEZZE[k] * DOM_GIRO + " domande · " + (UNO_PER_CAT ? LUNGHEZZE[k] + " tiri" : MANO_L[k] + " poteri") })]);
         g.appendChild(b);
       });
       box.appendChild(g);

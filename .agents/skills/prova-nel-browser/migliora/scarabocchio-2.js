@@ -34,14 +34,20 @@
     }
     return { P: P, C: C, nomi: ["Paky"].concat(amici) };
   }
-  // fino al disegno: chi disegna sceglie la prima parola; torna chi disegna e la parola
+  // la scelta del giro (13 dic 2026): tutti insieme, ognuno le sue 3; ognuno tocca la prima. Torna le 3 parole di ognuno
+  async function sceglieTutti(X) {
+    var C = X.C, off = {};
+    if (!await W.aspetta(function () { return vm(C).fase === "scelte" && X.nomi.every(function (n) { var w = W.finestra(n); return w && w.document.querySelectorAll(".sb-scelte button").length === 3; }); }, 10000)) no("non si arriva alla scelta delle parole (fase " + vm(C).fase + ")");
+    X.nomi.forEach(function (n) { var w = W.finestra(n), bb = w.document.querySelectorAll(".sb-scelte button"); off[n] = [].map.call(bb, function (b) { return (b.dataset.w || b.firstChild.textContent); }); tocca(w, bb[0]); });
+    return off;
+  }
+  // fino al disegno: tutti scelgono la prima parola; torna chi disegna e la parola
   async function alDisegno(X) {
     var C = X.C, chi = null;
     if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia» nella saletta");
-    if (!await W.aspetta(function () { var v = vm(C); chi = v.fase === "scelta" ? nomeDiId(v.disegnatore, X.nomi) : null; return chi && W.finestra(chi).document.querySelectorAll(".sb-scelte button").length === 3; }, 10000)) no("non si arriva alla scelta della parola");
-    var w = W.finestra(chi), b = w.document.querySelectorAll(".sb-scelte button")[0];
-    tocca(w, b);
-    if (!await W.aspetta(function () { return vm(C).fase === "disegno"; }, 5000)) no("dopo la scelta non si disegna");
+    await sceglieTutti(X);
+    if (!await W.aspetta(function () { var v = vm(C); chi = v.fase === "disegno" ? nomeDiId(v.disegnatore, X.nomi) : null; return !!chi; }, 5000)) no("dopo la scelta non si disegna");
+    var w = W.finestra(chi);
     var parola = await W.aspetta(function () { var e = w.document.querySelector(".sb-centro b"); return e && e.textContent !== "…" ? e.textContent : null; }, 4000);
     if (!parola) no("chi disegna non vede la parola");
     return { chi: chi, w: w, parola: parola };
@@ -235,17 +241,15 @@
     facili.forEach(function (w) { if (libere.indexOf(w) < 0) mem[w] = ieri; });
     mem[libere[0]] = vecchia;   // uscita 40 giorni fa: vale come nuova
     var X = await stanza(["Luca"], function (w) { try { w.localStorage.setItem("sg-scara-uscite", JSON.stringify(mem)); } catch (e) {} });
-    var C = X.C, chi = null;
+    var C = X.C;
     if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia»");
-    if (!await W.aspetta(function () { var v = vm(C); chi = v.fase === "scelta" ? nomeDiId(v.disegnatore, X.nomi) : null; return chi && W.finestra(chi).document.querySelectorAll(".sb-scelte button").length === 3; }, 10000)) no("non si arriva alla scelta");
-    var bb = W.finestra(chi).document.querySelectorAll(".sb-scelte button"), offerte = [].map.call(bb, function (b) { return b.firstChild.textContent; });
+    var off = await sceglieTutti(X), offerte = off.Paky.concat(off.Luca);   // (in 2: 6 parole, tutte tra le 8 libere)
     var mm = JSON.parse(X.P.localStorage.getItem("sg-scara-uscite") || "{}");
     offerte.forEach(function (w) { if (libere.indexOf(w) < 0) no("è tornata «" + w + "», uscita ieri (memoria: " + Object.keys(mm).length + " parole, " + (mm[w] ? "c'è" : "non c'è") + "; facili lette " + facili.length + ")"); });
-    tocca(W.finestra(chi), bb[0]);
     if (!await W.aspetta(function () { return vm(C).fase === "disegno"; }, 5000)) no("dopo la scelta non si disegna");
     var m2 = JSON.parse(X.P.localStorage.getItem("sg-scara-uscite") || "{}");
     offerte.forEach(function (w) { if (!(Date.now() - (m2[w] || 0) < 60000)) no("«" + w + "» non è nella memoria delle uscite"); });
-    if (libere.indexOf(offerte[0]) >= 0 && offerte.indexOf(libere[0]) < 0 && m2[libere[0]]) no("la parola di 40 giorni fa è ancora nella memoria");
+    if (offerte.indexOf(libere[0]) < 0 && m2[libere[0]] && Date.now() - m2[libere[0]] > 86400000 * 30) no("la parola di 40 giorni fa è ancora nella memoria");
     return "proposte: " + offerte.join(", ") + " (tutte tra le 8 non uscite)";
   } });
 })();

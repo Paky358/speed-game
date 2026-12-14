@@ -8,7 +8,7 @@
 //      col volo della copertina e la lista dove eri; Come si gioca → la pagina del gioco → home; due «indietro» di fila; una
 //      conferma aperta in home si chiude e basta.
 // ind2 la Sala e la saletta (Paky tiene, Giulia entra): un foglio si chiude; il ‹ dell'host apre la sua scelta (Passa la Sala /
-//      Chiudi per tutti) e un altro «indietro» la chiude; nella saletta del Tris «Chiudere la stanza per tutti?» e un altro
+//      Chiudi per tutti) e un altro «indietro» la chiude; nella saletta del Tris «Cambia gioco / Chiudi la stanza» (dal 14 dic 2026) e un altro
 //      «indietro» la chiude; Giulia nella saletta: il suo foglio «Si gioca così» si chiude, poi il ‹ (esce dalla saletta).
 // ind3 il Tris online: per Paky e per Giulia «indietro» apre l'uscita del gioco con la sua domanda, un altro «indietro» la chiude,
 //      la partita resta; mai fuori senza domanda.
@@ -149,7 +149,7 @@
       }
     }
     await indietro(P);
-    if (!/Chiudere la stanza/.test(testoFin(P))) no("nella saletta «indietro» di Paky non chiede «Chiudere la stanza per tutti?» («" + testoFin(P) + "»)");
+    if (!/Cambia gioco/.test(testoFin(P)) || !/Chiudi la stanza/.test(testoFin(P))) no("nella saletta «indietro» di Paky non propone «Cambia gioco» e «Chiudi la stanza» («" + testoFin(P) + "»)");   // (14 dic 2026, #81: prima «Cambia gioco», poi «Chiudi la stanza»)
     await indietro(P);
     if (finestra(P)) no("un altro «indietro» non chiude la domanda");
     if (!P.document.querySelector(".saletta-schermo") || !A.dentro(G)) no("dopo la domanda chiusa la saletta non c'è più");
@@ -168,7 +168,7 @@
     }
     await indietro(G, 800);
     if (G.document.querySelector(".saletta-schermo") && /Tris/.test(A.T(G).slice(0, 60))) no("il ‹ di Giulia (uscire dalla saletta) non è stato fatto");
-    return "Sala: «" + scelta.slice(0, 60) + "» aperta e chiusa; saletta: " + foglio + ", «Chiudere la stanza per tutti?» aperta e chiusa; Giulia: " + fG + ", uscita dalla saletta (ora «" + A.T(G).slice(0, 40) + "»)";
+    return "Sala: «" + scelta.slice(0, 60) + "» aperta e chiusa; saletta: " + foglio + ", «Cambia gioco / Chiudi la stanza» aperta e chiusa; Giulia: " + fG + ", uscita dalla saletta (ora «" + A.T(G).slice(0, 40) + "»)";
   } });
 
   COPIONE.aggiungi("ind3", { nome: "Indietro: il Tris online (host e chi entra), mai fuori senza domanda", fai: async function () {

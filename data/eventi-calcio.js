@@ -187,7 +187,7 @@
     { anno: 1998, titolo: "L'Inter di Ronaldo vince la Coppa UEFA a Parigi", fatto: "In finale batte la Lazio 3-0: l'ultimo gol è di Ronaldo, che salta il portiere con una finta." },
     { anno: 1999, titolo: "La Lazio vince l'ultima Coppa delle Coppe della storia", fatto: "In Inghilterra batte il Maiorca: da lì in poi la coppa non si gioca più." },
     { anno: 2000, titolo: "Totti segna il «cucchiaio» all'Olanda nella serie di rigori", fatto: "Nella semifinale degli Europei aveva detto ai compagni «Mo je faccio er cucchiaio»: e lo fa davvero." },
-    { anno: 2001, titolo: "Zidane passa dalla Juventus al Real Madrid", fatto: "Zidane lascia Torino per una cifra record: a Madrid segnerà un gol al volo diventato leggendario in una finale di Champions." },
+    { anno: 2001, titolo: "Zidane passa dalla Juventus al Real Madrid", fatto: "Zidane lascia Torino per una cifra record: è il trasferimento più caro di sempre fino a quel momento." },
     { anno: 2002, titolo: "La Corea del Sud padrona di casa elimina l'Italia dal Mondiale", fatto: "L'arbitro Byron Moreno annulla un gol a Tommasi ed espelle Totti per simulazione: decide un golden gol coreano." },
     { anno: 2002, titolo: "L'Inter perde lo scudetto all'ultima giornata contro la Lazio, il «5 maggio»", fatto: "Era prima in classifica: perde 4-2 all'Olimpico e lo scudetto va alla Juventus." },
     { anno: 2007, titolo: "Kaká vince il Pallone d'oro con il Milan", fatto: "Il brasiliano nella stessa stagione vince anche la Champions League." },

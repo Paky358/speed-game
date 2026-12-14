@@ -9,6 +9,128 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 614,
+    data: "14 dicembre 2026",
+    titolo: "📜 La linea del tempo: niente più punti persi e linea che sta nello schermo",
+    descrizione: [
+      "🙂 Se sbagli la tua carta non perdi più 100 punti: prendi 0. Chi prova a rubarla e sbaglia perde ancora 50.",
+      "📱 Quando le carte sono tante, sul telefono la linea si fa piccola: anno, titolo e una fotina. Tocca una carta per vederla grande con la spiegazione.",
+      "👆 I posti dove mettere la carta restano belli larghi, facili da toccare col dito."
+    ]
+  },
+  {
+    v: 613,
+    data: "14 dicembre 2026",
+    titolo: "📜 La linea del tempo: l'anno si svela col fiato sospeso",
+    descrizione: [
+      "🎰 Dopo aver messo la carta, l'anno esce come un contatore: le cifre girano e si fermano una alla volta. Fino all'ultima cifra nessuno sa se è giusta o sbagliata, poi verde o rosso, tutto insieme.",
+      "⏩ Il risultato non resta più fermo: 8 secondi e si va avanti (o subito, con «Avanti»).",
+      "📱 Sullo stesso telefono, per rubare la carta, un passaggio svelto: «Passa a Luca» e via.",
+      "🃏 Carte ripulite: via quelle che davano l'anno da sole, date e frasi controllate una per una.",
+      "🖥️ Sul computer il risultato è più grande; la classifica finale ora sta tutta nello schermo anche sui telefoni piccoli."
+    ]
+  },
+  {
+    v: 612,
+    data: "14 dicembre 2026",
+    titolo: "🎮 Cambia gioco dalla saletta",
+    descrizione: [
+      "🎮 Hai aperto un gioco online e ci avete ripensato? Chi ospita ora ha «Cambia gioco» in alto, accanto a «Invita gli amici»: scegli un altro gioco e gli amici restano dentro, senza rientrare col codice.",
+      "‹ Anche la freccia indietro (e il tasto indietro del telefono) ora chiede cosa vuoi fare: prima «Cambia gioco», poi «Chiudi la stanza». Mai più una stanza chiusa per sbaglio."
+    ]
+  },
+  {
+    v: 611,
+    data: "14 dicembre 2026",
+    titolo: "🤥 La Balla: chi è la verità? Si scopre alla fine",
+    descrizione: [
+      "🔍 Niente più voti a vista prima: le balle si scoprono una alla volta, con chi ci è cascato e chi l'ha scritta.",
+      "⚔️ Alla fine restano due risposte: una è la verità, l'altra è una balla. I due timbri arrivano insieme… quale sarà?",
+      "🙏 Aiutami a mentire: dal secondo round chi è ultimo in classifica può farsi dare due balle pronte e sceglierne una. Vale come una balla sua, e nessuno lo saprà."
+    ]
+  },
+  {
+    v: 610,
+    data: "14 dicembre 2026",
+    titolo: "🤥 La Balla Colossale più svelta e più chiara",
+    descrizione: [
+      "⏱️ Meno attese a ogni round: la notizia, le risposte che compaiono e i voti vanno più svelti, la classifica dura 7 secondi (o meno, con «⏩ Avanti») e chi sceglie l'argomento ha davvero 12 secondi.",
+      "🏆 La Balla d'oro ora è una sola a round e serve almeno 2 😂 (in 3 ne basta una). A pari risate vince la balla che ha ingannato più amici. Si vede dentro la classifica, senza una schermata in più.",
+      "🤝 Quando due scrivono la stessa balla, alla rivelazione si legge bene: «Stessa balla! L'hanno scritta in due».",
+      "🤫 In «Parliamo di te», se scrivi proprio la risposta dell'amico, vedi lo stesso avviso di sempre: niente più frasi che ti confermano la verità.",
+      "😂 Anche chi guarda col link può ridere delle balle.",
+      "📱 Niente più scritte coperte sul telefono piccolo, e sui telefoni grandi le cose sono più grandi. Sul computer la Balla si gioca a schermo largo.",
+      "📰 Notizie ripulite: via quelle che sanno tutti e quelle che si indovinano dalla frase, corrette quattro notizie e cambiate le balle della redazione che si riconoscevano."
+    ]
+  },
+  {
+    v: 609,
+    data: "13 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: si sceglie tutti insieme",
+    descrizione: [
+      "🎨 A ogni giro scegliete tutti insieme cosa disegnare, in 12 secondi. Poi si disegna uno dopo l'altro, con solo 4 secondi di punti in mezzo. Quando tocca a te, la tua parola compare in grande solo sul tuo telefono.",
+      "🔥 La parola difficile vale il 50% in più, sia per chi indovina sia per chi disegna: la fiammetta si vede quando scegli e accanto ai trattini.",
+      "🔥 «Ci sei quasi!» ora compare in grande sulla lavagna, solo a chi l'ha scritto. E la seconda risposta scritta di fretta parte sempre.",
+      "🔤 Le lettere aiutano prima: la prima arriva al 35% del tempo e nelle parole lunghe ne arriva una in più. Mai tutta la parola.",
+      "🧹 Via le parole impossibili da disegnare; quelle con due nomi ne hanno uno più corto.",
+      "🖼️ A fine partita i vostri disegni grandi, per tutti, anche per chi è arrivato tardi o guarda col link. Toccane uno: 💾 Salva o 📤 Manda come immagine.",
+      "✏️ Chi disegna vede il disegno uguale agli altri, senza linee doppie, e le icone degli strumenti si vedono sempre."
+    ]
+  },
+  {
+    v: 608,
+    data: "13 dicembre 2026",
+    titolo: "🔢 Classifica: ognuno il suo posto",
+    descrizione: [
+      "🏆 Nella Classifica e tra gli amici niente più dieci persone allo stesso posto: a pari trofei passa avanti chi ha i trofei più rari, poi chi ha il livello più alto.",
+      "🔢 Niente più numeri ripetuti: ognuno ha il suo."
+    ]
+  },
+  {
+    v: 607,
+    data: "13 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato rinnovato: temi, rivelazione e mano dopo mano",
+    descrizione: [
+      "🎲 Scegliete il tema delle parole: cibo, calcio e sport, film e cartoni, animali, luoghi e altri, 12 in tutto con più di 120 coppie l'uno. Oppure tutti insieme. A fine mano lo cambiate con un tocco.",
+      "🥁 La rivelazione: «Sara era…», il rullo, e poi in grande L'INFILTRATO o INNOCENTE. Online nessuno lo sa prima degli altri.",
+      "🤫 C'è il Sosia: ha una parola simile a quella degli altri e non sa di averla diversa. A fine mano si scopre chi era, con le due parole una accanto all'altra.",
+      "🔁 Niente più numero di mani: si gioca mano dopo mano, col totale sempre in vista e 👑 a chi è in testa. Quando volete, «🏁 Basta così» e si vede la classifica.",
+      "📱 Sullo stesso telefono i nomi dell'ultima volta restano: un tocco su «Comincia» e il primo vede già la sua parola.",
+      "👥 Da 7 giocatori, in «Altre regole», anche due infiltrati."
+    ]
+  },
+  {
+    v: 606,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: la classifica mentre gli altri scelgono i poteri",
+    descrizione: [
+      "🏆 Quando non hai poteri da tirare (l'hai già usato in questa categoria, li hai finiti o hai appena tirato) vedi la classifica di quel momento, grande: chi è primo, chi ti sta dietro, i tuoi punti.",
+      "⏳ Sotto, una riga ti dice perché aspetti e che gli altri stanno scegliendo, e chi ha mandato cosa a chi."
+    ]
+  },
+  {
+    v: 605,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: chi ha risposto esce uno alla volta",
+    descrizione: [
+      "👀 Finito il tempo, sotto le risposte i gettoni escono uno alla volta, nell'ordine in cui avete risposto: vedi chi ha messo la tua stessa risposta, senza sapere ancora se è giusta.",
+      "✨ Poi si accende tutto insieme: la giusta verde, le sbagliate rosse e i punti. In tanti la fila va più veloce, così non si aspetta mai troppo."
+    ]
+  },
+  {
+    v: 604,
+    data: "13 dicembre 2026",
+    titolo: "💡 Il Quiz: il giro dei poteri",
+    descrizione: [
+      "⚡ Ora hai in mano tutti e 8 i poteri per tutta la partita e ne mandi UNO per categoria: decidi tu a quale domanda e a chi. Chi ha già tirato nella categoria guarda in grande chi manda cosa.",
+      "🔲 La schermata dei poteri ha 9 riquadri tutti uguali, 3 per riga: gli 8 poteri e «Non tiro», più comodo da toccare.",
+      "💣 Bombe nuove: piccole e velocissime, rimbalzano su tutte le risposte. Se ne prendi una scoppia: fumo su tutte le risposte e per 1,5 secondi non puoi rispondere.",
+      "🔦 Potere nuovo, il Buio: le risposte sono al buio e una piccola luce segue il dito; per rispondere serve un tocco secco.",
+      "👻 Potere nuovo, Una alla volta: si vede una risposta sola per volta e cambia veloce; le altre sono vuote ma si toccano lo stesso.",
+      "📝 Sotto il nome di ogni potere una riga chiara su cosa succede a chi lo riceve (es. «Copre le risposte: va strofinata via», «Risposte al buio: vede solo una lucina»)."
+    ]
+  },
+  {
     v: 603,
     data: "13 dicembre 2026",
     titolo: "💡 Il Quiz: domande nuove su Numeri e logica",

@@ -107,10 +107,32 @@
     // il voto del protagonista (se arrivasse) non conta
     var d2 = B.calcola(sc, [0, 0, null], 3, 2, 2, 0, null);
     if (d2[0].vera !== 0 || d2[0].capito !== 2) no("con punti doppi: il protagonista non prende il suo voto e +2 per Luca: " + JSON.stringify(d2[0]));
-    // Balla d'oro: la redazione non vince mai; pari = tutte
-    var o = B.calcolaOro(sc, [0, 2, 2, 9]);
-    if (!o || o.n !== 2 || o.ks.join() !== "1,2") no("Balla d'oro a pari 😂: " + JSON.stringify(o));
-    if (B.calcolaOro(sc, [5, 0, 0, 4])) no("Balla d'oro senza 😂 sulle balle dei giocatori");
+    // Balla d'oro (14 dic 2026): la redazione non vince mai; UNA sola, almeno 2 😂 (in 3 ne basta 1); a pari 😂 quella con più voti, poi nessuna
+    if (B.calcolaOro(sc, [0, 2, 2, 9], [0, 1, 1, 0], 4)) no("Balla d'oro a pari 😂 e pari voti: doveva non esserci");
+    var o = B.calcolaOro(sc, [0, 2, 2, 9], [0, 0, 2, 0], 4);
+    if (!o || o.n !== 2 || o.ks.join() !== "2") no("Balla d'oro a pari 😂: doveva vincere quella con più voti: " + JSON.stringify(o));
+    if (B.calcolaOro(sc, [0, 1, 0, 0], [0, 0, 0, 0], 4)) no("Balla d'oro con 1 😂 in 4: non doveva esserci");
+    var o1 = B.calcolaOro(sc, [0, 1, 0, 0], [0, 0, 0, 0], 3);
+    if (!o1 || o1.ks.join() !== "1") no("Balla d'oro con 1 😂 in 3: doveva esserci: " + JSON.stringify(o1));
+    if (B.calcolaOro(sc, [5, 0, 0, 4], null, 4)) no("Balla d'oro senza 😂 sulle balle dei giocatori");
+    // lo svelamento (14 dic 2026): tutte le balle prima, una alla volta; poi il finale a due con la verità e una balla
+    for (var gz = 0; gz < 40; gz++) {
+      var sc6 = [{ testo: "a", vera: false, autori: [0] }, { testo: "v", vera: true, autori: [] }, { testo: "b", vera: false, autori: [1] }, { testo: "c", vera: false, autori: [], casa: true }, { testo: "d", vera: false, autori: [2] }];
+      var pv = B.pianoRivela(sc6, [1, 0, 3, 0, 1]);
+      if (pv.duello.length !== 2 || pv.duello.indexOf(1) < 0 || pv.ordine.length !== 3 || pv.ordine.indexOf(1) >= 0 || pv.ordine.concat(pv.duello).sort().join() !== "0,1,2,3,4") no("piano dello svelamento sbagliato: " + JSON.stringify(pv));
+      var p2 = B.pianoRivela(sc6.slice(0, 2), [0, 0]);
+      if (p2.ordine.length || p2.duello.length !== 2) no("con 2 sole risposte si va dritti al finale a due: " + JSON.stringify(p2));
+    }
+    // 🙏 «Aiutami a mentire»: solo a chi è ultimo, dal secondo round, balle diverse a chi è pari, a nessuno se sono tutti pari
+    var casa3 = ["x", "y", "z"], tutti = [true, true, true, true];
+    if (Object.keys(B.pianoAiuti([0, 100, 200, 300], tutti, casa3, "v", false, 0)).length) no("aiuto: al primo round non deve comparire");
+    var a1 = B.pianoAiuti([0, 100, 200, 300], tutti, casa3, "v", false, 1);
+    if (Object.keys(a1).join() !== "0" || a1[0].length !== 2) no("aiuto: deve averlo solo l'ultimo, con 2 balle: " + JSON.stringify(a1));
+    var a2 = B.pianoAiuti([0, 0, 200, 300], tutti, casa3, "v", false, 2);
+    if (Object.keys(a2).length !== 2 || a2[0].concat(a2[1]).length !== 3 || a2[0].some(function (b) { return a2[1].indexOf(b) >= 0; })) no("aiuto: due ultimi pari devono avere balle diverse: " + JSON.stringify(a2));
+    if (Object.keys(B.pianoAiuti([100, 100, 100], [true, true, true], casa3, "v", false, 2)).length) no("aiuto: se sono tutti pari non deve comparire");
+    if (Object.keys(B.pianoAiuti([0, 100, 200], [false, true, true], casa3, "v", false, 2)).join() !== "1") no("aiuto: il protagonista non lo riceve, va all'ultimo tra chi scrive");
+    if (B.casaSenza(casa3, ["x", "z"]).join() !== "y") no("aiuto: le balle date in aiuto non devono restare alla redazione");
     // il piano dei round
     var pr = function (n, m) { return B.pianoRound(n, m).join(""); };
     // (dal 1 nov 2026 l'ultima notizia è la Balla Finale, "f")
@@ -191,7 +213,7 @@
     if (!await W.aspetta(function () { return (vm(C).fatti || []).indexOf(altri[0]) >= 0; }, 5000)) no("la balla di " + nX + " non arriva");
     scrivi(wP, "la pizza con l'ananas");
     if (!await W.aspetta(function () { var f = vm(C).fatti || []; return f.indexOf(prot) >= 0 && f.indexOf(altri[0]) < 0; }, 5000)) no("la verità del protagonista non toglie la balla uguale di " + nX + " (" + JSON.stringify(vm(C).fatti) + ")");
-    if (!await W.aspetta(function () { return /proprio la risposta di/.test(foglio(wX)); }, 8000)) no(nX + " non riapre il foglio con «È proprio la risposta di…» («" + foglio(wX).slice(0, 80) + "»)");
+    if (!await W.aspetta(function () { return /Troppo vicina alla risposta vera/.test(foglio(wX)) && !/proprio la risposta di/.test(foglio(wX)); }, 8000)) no(nX + " non riapre il foglio con «Troppo vicina alla risposta vera» (14 dic 2026: lo stesso avviso di sempre) («" + foglio(wX).slice(0, 80) + "»)");
     scrivi(wX, "il sushi col ketchup"); scrivi(wY, "le lumache al cioccolato");
     // si vota: il protagonista no
     if (!await W.aspetta(function () { return vm(C).fase === "voto"; }, 30000)) no("non si arriva al voto (fase " + vm(C).fase + ")");
@@ -208,25 +230,40 @@
     // la rivelazione: tutti toccano i 😂 che hanno a vista
     if (!await W.aspetta(function () { return vm(C).fase === "rivela"; }, 30000)) no("non si arriva alla rivelazione");
     var miaVista = false, fino = Date.now() + 60000;
+    var spia = { passi: {}, duelloA: false, duelloB: false };
     while (Date.now() < fino && vm(C).fase === "rivela") {
+      // 🤫 (14 dic 2026) la foto della rivelazione dice solo quello che si è già scoperto: niente voti di tutti, niente verità
+      // prima dei timbri del finale a due, niente autori dei due biglietti del finale finché non si timbrano
+      var vv = vm(C), nP = vv.nPre || 0;
+      if (vv.fase === "rivela") {
+        spia.passi[vv.passo] = 1;
+        if (vv.voti) no("rivelazione: nella foto ci sono i voti di tutti");
+        if ((vv.scelte || []).some(function (s) { return "vera" in s || "autori" in s; })) no("rivelazione: nella foto le risposte dicono chi è la verità o chi le ha scritte");
+        if (vv.passo <= nP && vv.vera) no("rivelazione: la verità è nella foto prima dei timbri");
+        if (vv.passo < nP && Object.keys(vv.riv || {}).length > vv.passo + 1) no("rivelazione: nella foto ci sono risposte non ancora scoperte");
+        if (vv.passo === nP) { spia.duelloA = true; (vv.duello || []).forEach(function (k) { var r = (vv.riv || {})[k] || {}; if ("vera" in r || "autori" in r || "casa" in r) no("finale a due: la foto dice quale è la verità prima dei timbri"); }); }
+        if (vv.passo > nP) { spia.duelloB = true; if (!vv.vera) no("finale a due: dopo i timbri la foto non ha la verità"); }
+      }
       [wP, wX, wY].forEach(rideTutti);
       [].forEach.call(wX.document.querySelectorAll(".bc-ride.mia"), function () { miaVista = true; });
       await W.dorme(250);
     }
     if (!miaVista) no(nX + " non ha visto il suo 😂 spento sulla sua balla");
+    if (!spia.duelloA || !spia.duelloB) no("non si è visto il finale a due coi suoi due momenti (" + JSON.stringify(spia) + ")");
     v = vm(C);
-    if (v.fase !== "oro") no("dopo la rivelazione non c'è la Balla d'oro (fase " + v.fase + ", risate " + JSON.stringify(v.risate) + ")");
+    // (14 dic 2026) la Balla d'oro sta dentro la classifica del round (solo l'ultimo round ha la sua schermata)
+    if (v.fase !== "punti") no("dopo la rivelazione non c'è la classifica (fase " + v.fase + ", risate " + JSON.stringify(v.risate) + ")");
     var kX = testi.indexOf("il sushi col ketchup"), kY = testi.indexOf("le lumache al cioccolato");
     var rX = v.risate[v.scelte.map(function (s) { return s.testo; }).indexOf("il sushi col ketchup")] || [], rY = v.risate[v.scelte.map(function (s) { return s.testo; }).indexOf("le lumache al cioccolato")] || [];
     if (rX.indexOf(altri[0]) >= 0 || rY.indexOf(altri[1]) >= 0) no("qualcuno ha riso della sua balla");
     if (rX.length !== 2 || rY.length !== 2) no("😂 attesi 2 e 2: sushi " + rX.length + ", lumache " + rY.length);
-    if (!v.oro || v.oro.n !== 2 || v.oro.ks.length !== 2) no("Balla d'oro: attese due a pari 😂: " + JSON.stringify(v.oro));
-    if (!await W.aspetta(function () { return /Balle d'oro del round/.test(T(wY)); }, 4000)) no("sul telefono non c'è «Balle d'oro del round»");
-    // i punti: protagonista +1 (l'ha capita X), X +2 verità +1 inganno +1 oro = 4, Y +1 oro
+    if (!v.oro || v.oro.n !== 2 || v.oro.ks.length !== 1 || v.oro.ks[0] !== v.scelte.map(function (s) { return s.testo; }).indexOf("il sushi col ketchup")) no("Balla d'oro: attesa una sola, quella che ha ingannato (sushi): " + JSON.stringify(v.oro));
+    if (!await W.aspetta(function () { return /Balla d'oro del round/i.test(T(wY)) && wY.document.querySelector(".bc-oro-cl"); }, 12000)) no("nella classifica del telefono non c'è «Balla d'oro del round»");
+    // i punti: protagonista +1 (l'ha capita X), X +2 verità +1 inganno +1 oro = 4, Y niente (pari 😂, ma meno voti)
     if (!await W.aspetta(function () { return vm(C).fase === "punti"; }, 12000)) no("non arrivano i punti");
     v = vm(C);
     var u = v.ultimo || {};
-    if (u[prot] !== 1 || u[altri[0]] !== 4 || u[altri[1]] !== 1) no("punti del round sbagliati: " + JSON.stringify(u) + " (prot " + nP + ", X " + nX + ", Y " + nY + ")");
+    if (u[prot] !== 1 || u[altri[0]] !== 4 || u[altri[1]] !== 0) no("punti del round sbagliati: " + JSON.stringify(u) + " (prot " + nP + ", X " + nX + ", Y " + nY + ")");
     // chi ricarica sulla classifica ritrova la classifica e «⏩ Avanti»
     var chiRic = nX === "Paky" ? nY : nX;
     await W.ricarica(chiRic);
@@ -378,7 +415,7 @@
     var bAv = [].find.call(P.document.querySelectorAll(".schermata .piede button"), function (x) { return /Avanti|Comincia|Gioca|Via|▶/.test(x.textContent) && !x.disabled; });
     if (!bAv) no("non trovo il tasto per cominciare"); bAv.click();
     if (!await W.aspetta(function () { return P.document.querySelector(".st-vista"); }, 5000)) no("lo studio non si apre");
-    var fino = Date.now() + 420000, n = 0, testate = {}, visto = { vero: 0, ride: 0, oro: 0, cat: 0, finale: 0 };
+    var fino = Date.now() + 420000, n = 0, testate = {}, visto = { vero: 0, ride: 0, oro: 0, oroSch: 0, cat: 0, finale: 0 };
     while (Date.now() < fino) {
       if (!P.document.querySelector(".st-vista") && /🏆|Rivincita|Vince/.test(T(P))) break;
       var rg = P.document.querySelector(".bc-sch .bc-ritaglio");
@@ -422,7 +459,8 @@
           await torna360("Paky");
         }
         rideTutti(P);
-        if (P.document.querySelector(".bc-oro") && !visto.oro++) {
+        if (P.document.querySelector(".bc-oro-cl") && !visto.oro) visto.oro = 1;   // (14 dic 2026: la Balla d'oro dentro la classifica)
+        if (P.document.querySelector(".bc-oro") && !visto.oroSch++) {
           await W.dorme(1200);
           var tutto = function (w) { var m = [".bc-coppa", ".bc-big.oro", ".bc-autori", ".st-barra.on button"].filter(function (s) { return !dentroSchermo(w, w.document.querySelector(s)); }); return m.length ? w.innerWidth + "x" + w.innerHeight + ": fuori " + m.join(", ") : ""; };
           misure.push(await misura("Paky", [360, 640], tutto));
@@ -513,6 +551,31 @@
     // Sara ricarica mentre si scrive: ritrova i due campi
     await W.ricarica("Sara");
     if (!await W.aspetta(function () { var x = veloAperto(W.finestra("Sara")); return x && x.querySelectorAll(".bc-penna").length === 2; }, 15000)) no("Sara dopo la ricarica non ritrova i due campi");
+    // 🙏 «Aiutami a mentire» (14 dic 2026): il tasto ce l'ha solo chi è ultimo (se non sono tutti pari); le due balle pronte
+    // vanno nei due campi; poi quelle balle non devono comparire in tavola come balle della redazione
+    var va = vm(C), aiutoBalle = [], minP = Math.min.apply(null, va.players.map(function (p) { return p.punti; }));
+    var ultimi = va.players.filter(function (p) { return p.punti === minP; }).map(function (p) { return p.id; });
+    if (!await W.aspetta(function () { return ["Paky", "Luca", "Sara"].every(function (n) { return veloAperto(W.finestra(n)); }); }, 8000)) no("non a tutti si apre il foglio della Balla Finale");
+    ["Paky", "Luca", "Sara"].forEach(function (n) {
+      var ha = !!veloAperto(W.finestra(n)).querySelector(".bc-aiuto"), deve = (va.aiuto || []).indexOf(idDi(va, n)) >= 0;
+      if (ha !== deve) no("aiuto: " + n + (ha ? " vede il tasto e non dovrebbe" : " non vede il tasto"));
+    });
+    if (ultimi.length === va.players.length) { if ((va.aiuto || []).length) no("aiuto: sono tutti pari ma qualcuno ha il tasto"); note.push("aiuto: tutti pari, nessun tasto"); }
+    else {
+      if ((va.aiuto || []).slice().sort().join() !== ultimi.slice().sort().join()) no("aiuto: il tasto non è di chi è ultimo: " + JSON.stringify(va.aiuto) + " / " + JSON.stringify(ultimi));
+      var nomeU = va.players.filter(function (p) { return p.id === ultimi[0]; })[0].nome, wU = W.finestra(nomeU);
+      veloAperto(wU).querySelector(".bc-aiuto").click();
+      if (!await W.aspetta(function () { return veloAperto(wU).querySelectorAll(".bc-aiuto-b").length >= 1; }, 6000)) no("aiuto: a " + nomeU + " non arrivano le balle pronte");
+      var bb = veloAperto(wU).querySelectorAll(".bc-aiuto-b");
+      aiutoBalle = [].map.call(bb, function (b) { return b.textContent; });
+      if (ultimi.length === 1 && bb.length !== 2) no("aiuto: le balle pronte dovevano essere 2: " + aiutoBalle.join(" | "));
+      bb[0].click();
+      var cU = veloAperto(wU).querySelectorAll(".bc-penna");
+      if (!cU[0].value || !cU[1].value || P.__balla.vis(cU[0].value + " ‖ " + cU[1].value) !== aiutoBalle[0]) no("aiuto: la balla scelta non è finita nei due campi (" + cU[0].value + " / " + cU[1].value + ")");
+      if (veloAperto(wU).querySelector(".bc-ok").disabled) no("aiuto: con la balla scelta «Fatto» resta spento");
+      note.push("aiuto: " + nomeU + " (ultimo) riceve " + aiutoBalle.length + " balle pronte");
+      [].forEach.call(cU, function (c) { c.value = ""; c.dispatchEvent(new wU.Event("input", { bubbles: true })); });   // (poi la prova scrive le sue balle)
+    }
     // Luca: «il capanno / la pentola» (due pezzi), Sara, Paky dal foglio
     var lucaB = "la balla di Luca", saraB = "la balla di Sara";
     var wL = W.finestra("Luca"), vL = veloAperto(wL), cL = vL.querySelectorAll(".bc-penna");
@@ -527,6 +590,7 @@
     v = vm(C);
     var testi = v.scelte.map(function (s) { return P.__balla.vis(s.testo); });
     if (testi.indexOf(lucaB + " / e il suo secondo") < 0 || testi.indexOf(vera) < 0) no("sul tabellone mancano la balla di Luca o la verità: " + testi.join(" | "));
+    if (aiutoBalle.some(function (b) { return testi.indexOf(b) >= 0; })) no("aiuto: una balla data in aiuto è in tavola come balla della redazione: " + testi.join(" | "));
     if (!await W.aspetta(function () { return veloAperto(P) && veloAperto(P).querySelector(".bc-scelta"); }, 8000)) no("a Paky non si apre il voto");
     if (![].some.call(veloAperto(P).querySelectorAll(".bc-scelta .tx"), function (x) { return x.textContent === vera; })) no("nel voto la verità non si legge «pezzo / pezzo»");
     vota(P, function (t) { return t === vera; });

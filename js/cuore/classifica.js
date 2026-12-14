@@ -20,12 +20,19 @@
   var ALBO_ASTA = true;   // 🏅 (12 dic 2026) la scheda «🏅 Mini Asta» (l'albo d'oro dei record, js/games/asta.js); false = sparisce
   var cacheAmici = null;   // ultime schede lette: la lista compare subito, poi si aggiorna
   function totTrofeiTutti() { return cuore.TROFEI.length + giochi.filter(function (g) { return cuore.trofeiDi(g.id).length; }).length; }
-  function ordinaClassifica(l) {
+  // 🔢 (13 dic 2026, il proprietario: «si ferma a 69 ma ce ne sono 10 che sono 69esimi») ognuno il SUO posto: a pari trofei passa
+  // avanti chi ha i trofei più rari, poi chi ha più Prestigio e più livello (stanno nella scheda pubblica); il nome mette solo in fila.
+  // Numeri MAI ripetuti (13 dic, il Cervello): chi è uguale in tutto lo mette in fila il nome, e ognuno prende il numero dopo.
+  // Le classifiche delle partite, della Sala e dei tornei non c entrano (lì a pari punti stesso posto, voluto).
+  var METALLI = ["platino", "diamante", "oro", "argento", "bronzo"];
+  function confrontaClassifica(a, b) {
     function v(x, k) { return (x.liv && x.liv[k]) || 0; }
-    return l.slice().sort(function (a, b) {
-      return (b.trofei || 0) - (a.trofei || 0) || v(b, "platino") - v(a, "platino") || v(b, "diamante") - v(a, "diamante") ||
-        v(b, "oro") - v(a, "oro") || v(b, "argento") - v(a, "argento") || String(a.nome).localeCompare(String(b.nome));
-    });
+    var d = (b.trofei || 0) - (a.trofei || 0);
+    for (var i = 0; !d && i < METALLI.length; i++) d = v(b, METALLI[i]) - v(a, METALLI[i]);
+    return d || (b.prestigio || 0) - (a.prestigio || 0) || (b.livello || 1) - (a.livello || 1);
+  }
+  function ordinaClassifica(l) {
+    return l.slice().sort(function (a, b) { return confrontaClassifica(a, b) || String(a.nome).localeCompare(String(b.nome)); });
   }
   function faccina(sch, cls) {
     return el("span", { class: cls, html: sch.omino && window.SGOmino ? SGOmino.svg(sch.omino, { busto: true }) : "<span class='am-emo'>" + (sch.emoji || "🙂") + "</span>" });
@@ -70,7 +77,7 @@
     });
   }
   function laMiaScheda(prof) {
-    var io = { uid: prof.uid, nome: prof.nome, omino: prof.omino || null, emoji: prof.emoji, io: true, giochi: {} };
+    var io = { uid: prof.uid, nome: prof.nome, omino: prof.omino || null, emoji: prof.emoji, io: true, giochi: {}, livello: prof.level || 1, prestigio: prof.prestige || 0 };
     var set = cuore.trofeiSbloccati(prof), liv = { platino: 0, diamante: 0, oro: 0, argento: 0, bronzo: 0 };
     io.trofei = 0;
     for (var k in set) { io.trofei++; if (liv[set[k].livello] != null) liv[set[k].livello]++; io.giochi[set[k].gioco] = (io.giochi[set[k].gioco] || 0) + 1; }
@@ -139,13 +146,10 @@
         azione
       ]);
     }
-    // mette in fila e numera (a pari trofei, stesso posto)
+    // mette in fila e numera: ognuno il suo posto, numeri mai ripetuti (vedi ordinaClassifica)
     function classifica(lista, conAzione) {
-      var pos = 0, prec = null;
       ordinaClassifica(lista).forEach(function (x, i) {
-        if (!prec || (x.trofei || 0) !== (prec.trofei || 0)) pos = i + 1;
-        prec = x;
-        corpo.appendChild(riga(x, pos, conAzione));
+        corpo.appendChild(riga(x, i + 1, conAzione));
       });
     }
 
