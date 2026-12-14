@@ -30,8 +30,9 @@
   var MIN_ON = 2, MAX_ON = 8;
   // i tempi (ms). Online (e contro il Bot) per tutti insieme; sullo stesso telefono (TL) a testa
   // (scegli e intro: il tempo per leggere le regole dei giochi a premi, anche per chi non li conosce)
-  var T = { prodotto: 4800, offri: 20000, rifai: 12000, sopra: 4400, scegli: 15000, intro: 10000, punti: 10000, vetScegli: 12000, vetOffri: 30000, giro: 15000, decidi: 10000 };
-  var TL = { offri: 25000, vetScegli: 15000, vetOffri: 35000, giro: 20000, decidi: 15000, scegli: 15000 };
+  // (14 dic 2026, ripasso giro 2, il Cervello: «non momenti morti»: classifica 5 s, regole dei giochi a premi 8 s, scelta del gioco a premi al massimo 8 s)
+  var T = { prodotto: 4800, offri: 20000, rifai: 12000, sopra: 4400, scegli: 8000, intro: 8000, punti: 5000, vetScegli: 12000, vetOffri: 30000, giro: 15000, decidi: 10000 };
+  var TL = { offri: 25000, vetScegli: 15000, vetOffri: 35000, giro: 20000, decidi: 15000, scegli: 8000 };
   // I punti (22 ott 2026, rifatti con decine di migliaia di puntate simulate: .agents/skills/prova-nel-browser/prezzo/simulazione). Prima la
   // fortuna e la Vetrina pesavano troppo (CENTO +1.000, giro bonus +1.000/+500, Vetrina ×3 e VINCI TUTTO +1.500 entro il 5%):
   // chi era primo dopo le manche vinceva una volta su due e un CENTO cambiava il vincitore una volta su quattro.
@@ -42,7 +43,13 @@
   var N_OGG = { veloce: 6, puntata: 10, lunga: 15 }, N_GIRI = { veloce: 2, puntata: 3, lunga: 4 };
   // i passi della rivelazione (li usa l'host per sapere quanto aspettare e la regia per andare a tempo)
   var RV = { cam: 650, rullo: 1300, cifra: 280, dopoConta: 450, riga: 420, banner: 2000, cattivo: 2500, leggii: 2700 };
-  var RVET = { pezzo: 2300, prezzo: 850, cifra: 240, riga: 600, banner: 2100, tutto: 3900, mist: 1700, pezzoB: 450, riass: 900 };
+  // (14 dic 2026, ripasso giro 2, il Cervello: «dobbiamo sempre creare suspense, non momenti morti, no spoiler») lo svelamento
+  // dell'Offerta col contatore: prima il tabellone con le offerte di tutti (dalla più bassa), poi il prezzo sale e le passa una
+  // a una («in testa» è l'ultima raggiunta). La strada del contatore dipende SOLO dalle offerte (tappa per tappa, rallenta vicino
+  // a ognuna), mai dal prezzo: fino a quando si ferma scene, tempi e scritte sono uguali in ogni esito (prova pzr3).
+  var RC = { tab: 900, stop: 1100, banner: 1600, leggii: 2000, oltre: 700, oltreMax: 6000 };
+  // (14 dic 2026, ripasso giro 2: la Vetrina da ~30 a ~20 s: ogni pezzo si guarda 1,5 s invece di 2,3; prezzi e righe più svelti)
+  var RVET = { pezzo: 1500, prezzo: 550, cifra: 200, riga: 450, banner: 1600, tutto: 3200, mist: 1200, pezzoB: 350, riass: 700 };
   var RRU = { riga: 650, cento: 2700, banner: 2100 };
   var RU_FERMA = 6500;   // dopo l'ultima spinta della Ruota: la ruota frena (fino a ~5,5 s) e il numero resta un attimo
 
@@ -231,7 +238,8 @@
   // quanto resta la schermata delle regole (20 nov 2026, il proprietario: «metterei più tempo per la spiegazione dei minigiochi… così chi non gioca
   // capisce bene»): una lettura con calma, 2,5 parole al secondo, più 6 secondi per guardare l'esempio; tra 15 e 30 secondi. «⏩ Avanti» resta.
   function parole(s) { return String(s || "").trim().split(/\s+/).filter(function (x) { return /[0-9A-Za-zÀ-ú]/.test(x); }).length; }
-  function tempoRegole(tipo) { var i = infoPremio(tipo), n = parole(i.frase ? i.frase.split("*").join("") : i.fai ? i.fai + " " + i.es + " " + i.pt : i.spiega); return Math.max(15, Math.min(30, Math.round(6 + n / 2.5))) * 1000; }
+  // (14 dic 2026, ripasso giro 2, il Cervello: «regole dei giochi a premi 8 s invece di 15»: la frase è una sola, corta; «⏩ Avanti» resta)
+  function tempoRegole(tipo) { return T.intro; }
 
   // ---------------- le impostazioni ----------------
   function leggiImp(imp, modo) {
@@ -1010,14 +1018,43 @@
   }
 
   // durate dei passi (le usano l'host per aspettare e la regia per andare a tempo)
-  function durRivela(e) { return RV.cam + RV.rullo + Z().durataConta(e.prezzo, RV.cifra) + RV.dopoConta + e.righe.length * RV.riga + RV.banner + (e.cattivo ? RV.cattivo : 0) + RV.leggii + 700; }
+  function tappaCorsa(n) { return Math.max(650, Math.min(1300, Math.round(5200 / (n + 1)))); }
+  function liscia(u) { return u * u * (3 - 2 * u); }
+  function corsaOfferta(e) {
+    var vals = [];
+    (e.righe || []).forEach(function (r) { if (vals.indexOf(r.v) < 0) vals.push(r.v); });
+    vals.sort(function (a, b) { return a - b; });
+    var n = vals.length, TS = tappaCorsa(n), P = e.prezzo, tappe = [0].concat(vals), ult = vals[n - 1] || 1;
+    function v(t) {
+      if (t <= 0) return 0;
+      var j = Math.floor(t / TS);
+      if (j < n) { var A = tappe[j], B = tappe[j + 1]; return A + (B - A) * liscia((t - j * TS) / TS); }
+      var tt = t - n * TS; if (tt >= RC.oltreMax) return Infinity;
+      return ult * Math.pow(2, tt / RC.oltre);
+    }
+    var tStop = null;
+    for (var j = 0; j < n && tStop == null; j++) {
+      var A = tappe[j], B = tappe[j + 1];
+      if (P <= B + 1e-9) {
+        var q = B > A ? (P - A) / (B - A) : 1, lo = 0, hi = 1;
+        for (var it = 0; it < 40; it++) { var m = (lo + hi) / 2; if (liscia(m) < q) lo = m; else hi = m; }
+        tStop = j * TS + hi * TS;
+      }
+    }
+    if (tStop == null) tStop = n * TS + Math.min(RC.oltreMax, RC.oltre * Math.log(P / ult) / Math.LN2);
+    return { vals: vals, TS: TS, v: v, tStop: Math.round(tStop), P: P };
+  }
+  window.__prezzoCorsa = corsaOfferta; window.__prezzoDurRivela = function (e) { return durRivela(e); };   // (per le prove: pzr3)
+  function durRivela(e) {
+    if (e && !e.nessuno && (e.righe || []).length) return RV.cam + RC.tab + corsaOfferta(e).tStop + RC.stop + RC.banner + (e.cattivo ? RV.cattivo : 0) + RC.leggii + 700;
+    return RV.cam + RV.rullo + Z().durataConta(e.prezzo, RV.cifra) + RV.dopoConta + e.righe.length * RV.riga + RV.banner + (e.cattivo ? RV.cattivo : 0) + RV.leggii + 700; }
   function durVetMostra(n, mist) { return 700 + 900 + n * RVET.pezzo + 1500 + (mist ? RVET.mist : 0); }
   // (con la misteriosa: prima i prezzi della vetrina vista, poi «…e la misteriosa era» coi suoi pezzi e i suoi prezzi)
   function durVetRiv(e) {
     var nA = e.usaA === false ? 0 : e.prezzi.length, nB = e.prezziB && e.usaB !== false ? e.prezziB.length : 0;
     return RV.cam + (nA ? RV.rullo + nA * RVET.prezzo + Z().durataConta(e.prezzo, RVET.cifra) + 400 : 0) +
       (nB ? RVET.mist + nB * (RVET.pezzoB + RVET.prezzo) + Z().durataConta(e.totB, RVET.cifra) + 400 + (nA ? RVET.riass : 0) + 900 : 0) +   // (+900: i telefoni non restano indietro)
-      e.righe.length * RVET.riga + RVET.banner + (e.tutti && e.tutti.length ? RVET.tutto : 0) + RV.leggii + 700;
+      e.righe.length * RVET.riga + RVET.banner + (e.tutti && e.tutti.length ? RVET.tutto : 0) + RC.leggii + 700;
   }
   function durRuotaRiv(e) { return RV.cam + 400 + e.righe.length * RRU.riga + (e.cento.length ? RRU.cento : 0) + RRU.banner + RV.leggii + 600; }
   function durCarrello(n) { return 700 + 900 + n * 900 + 2800; }
@@ -1582,7 +1619,102 @@
     var n = el("div", { class: "pz-riga " + cls }, [ fac(el, p), el("span", { class: "nm", text: r.id === R.cb.myId ? "Tu" : p.nome }), el("span", { class: "v", text: E(r.v) }), el("span", { class: "bd", text: bd }) ]);
     n._r = r; return n;
   }
+  // (14 dic 2026, ripasso giro 2) lo svelamento col contatore che passa le offerte una a una (vedi RC e corsaOfferta)
   async function fRivela(R) {
+    var S = R.S, vm = R.vm, el = R.t.el, e = vm.esito, k = vm.k; if (!e) return;
+    if (e.nessuno || !(e.righe || []).length) return fRivelaClassica(R);
+    var C = corsaOfferta(e), tot = durRivela(e);
+    // chi rientra a metà riparte dal punto giusto: quanto è già passato dello svelamento (dalla foto: il tempo che manca)
+    var gia = vm.restaMs ? Math.max(0, tot - (vm.restaMs - (Date.now() - R.vmTs))) : 0;
+    ST.accendiSolo(S, -1); ST.tutteNormali(S);
+    if (gia < RV.cam) { await ST.suSchermo(S, RV.cam - gia); if (!vivoK(R, k)) return; } else ST.suSchermo(S, 0);
+    var vicino = vm.formato === "solo" && !vm.sforare;   // (Solo il prezzo senza «senza superarlo»: vince il più vicino, anche sopra)
+    var giusti = e.giusti || [], vince = e.vince || [], me = R.cb.myId, cent = !!(vm.prod && vm.prod.cent);
+    var banner = nascondi(giusti.length ? el("div", { class: "pz-banner oro", text: "🎯 PREZZO GIUSTO!" }) : vince.length ? el("div", { class: "pz-banner", text: "🏆 " + chiVince(vince, me, vm) + "!" }) :
+      el("div", { class: "pz-banner no", text: "😱 Troppo alte tutte: niente punti" }));
+    var num = el("span", { class: "n", text: cent ? "0,00" : "0" }), conta = el("div", { class: "pz-conta grande pz-corsa" }, [ num, el("span", { class: "eu", text: " €" }) ]);
+    // (la larghezza del numero è già quella dell'offerta più alta: così lo schermo non cambia misura mentre sale; mai quella del prezzo, che sarebbe un indizio)
+    num.style.minWidth = (cent ? Z().fmtE(C.vals[C.vals.length - 1], true) : Z().fmtN(Math.floor(C.vals[C.vals.length - 1]))).length + "ch";
+    var due = e.righe.length > 4, righe = el("div", { class: "pz-righe pz-tabellone" + (due ? " due" : "") });
+    var nodi = e.righe.map(function (r) {
+      var p = gDi(vm, r.id) || { nome: "?" }, bd = el("span", { class: "bd" });
+      var n = el("div", { class: "pz-riga su attesa" }, [ fac(el, p), el("span", { class: "nm", text: r.id === me ? "Tu" : p.nome }), el("span", { class: "v", text: E(r.v) }), bd ]);
+      n._r = r; n._bd = bd; righe.appendChild(n); return n;
+    });
+    var cur = el("div");
+    if (e.cur) cur.appendChild(nascondi(el("div", { class: "pz-curiosita", text: "💡 " + e.cur })));
+    var sotto = el("div", { class: "pz-anno", text: "Le offerte… e il prezzo sale!" });
+    schermo(R, [ testa(R), miniProd(el, vm.prod), conta, sotto, righe, banner, cur ], "riv corsa");
+    riempi(R);
+    // il tabellone: le offerte di tutti, dalla più bassa (nessun esito ancora)
+    var t0 = RV.cam + RC.tab;
+    if (gia < t0) { Z().FX.toc(700); await ST.dorme(t0 - Math.max(gia, RV.cam)); if (!vivoK(R, k)) return; }
+    // la corsa: il contatore sale; chi viene raggiunto si accende, «in testa» è l'ultima offerta raggiunta (o la più vicina)
+    var testaV = null, inizio = Date.now() - Math.max(0, gia - t0);
+    function testaDi(v) {
+      if (vicino) { if (v < C.vals[0] * 0.5) return null; var b = C.vals[0]; C.vals.forEach(function (x) { if (Math.abs(x - v) < Math.abs(b - v)) b = x; }); return b; }
+      var h = null; C.vals.forEach(function (x) { if (x <= v + 1e-9) h = x; }); return h;
+    }
+    function scrivi(v) { var t = cent ? Z().fmtE(Math.floor(v * 100) / 100, true) : Z().fmtN(Math.floor(v)); if (num.textContent !== t) num.textContent = t; }
+    function accendi(v) {
+      var h = testaDi(v);
+      nodi.forEach(function (n) { var r = n._r; n.classList.toggle("attesa", !vicino && r.v > v + 1e-9); });
+      if (h === testaV) return;
+      testaV = h;
+      nodi.forEach(function (n) { var su = h != null && Math.abs(n._r.v - h) < 1e-9; n.classList.toggle("testa", su); n._bd.textContent = su ? "👑 in testa" : ""; });
+      if (h != null) { Z().FX.toc(640 + C.vals.indexOf(h) * 40); if (nodi.some(function (n) { return n._r.id === me && Math.abs(n._r.v - h) < 1e-9; })) Z().vibra(10); }
+    }
+    ST.FX.rullo(Math.min(2, C.tStop / 1000));
+    await new Promise(function (fatto) {
+      (function passo() {
+        if (!vivoK(R, k) || !num.isConnected) return fatto();
+        var t = Date.now() - inizio;
+        if (t >= C.tStop) return fatto();
+        var v = Math.min(C.v(t), C.P); scrivi(v); accendi(v);
+        requestAnimationFrame(passo);
+      })();
+    });
+    if (!vivoK(R, k)) return;
+    // si ferma: il prezzo vero
+    num.textContent = Z().fmtE(C.P, true); conta.classList.add("fermo"); accendi(C.P);
+    sotto.textContent = "prezzo medio in Italia, " + (vm.anno || 2026);
+    ST.pubblico(S, e.wow ? "ovazione" : "piano"); if (e.wow) fumetto(S, "Cosaaa?! 😱");
+    await ST.dorme(450); if (!vivoK(R, k)) return;
+    // le offerte troppo alte (o di poco: valgono ancora), poi chi vince
+    nodi.forEach(function (n) {
+      var r = n._r; n.classList.remove("attesa", "testa");
+      if (r.giusto && r.pos) { n.classList.add("giusto"); n._bd.textContent = "🎯 GIUSTO"; }
+      else if (r.sopra && !vicino) { n.classList.add("sopra"); n._bd.textContent = due ? "❌" : "❌ troppo alta"; }
+      else if (r.v > e.prezzo + 1e-9) { n.classList.add("sotto"); n._bd.textContent = vicino ? (due ? "⬆️" : "⬆️ sopra") : (due ? "👌" : "👌 di poco, vale!"); }
+      else { n.classList.add("sotto"); n._bd.textContent = vicino ? (due ? "⬇️" : "⬇️ sotto") : ""; }
+      if (r.pos === 1) n.classList.add("vince");
+      if (r.punti) n.appendChild(el("span", { class: "pt", text: "+" + N(r.punti) }));
+    });
+    if (giusti.length) {
+      scopri(banner); Z().FX.din(); ST.pubblico(S, "ovazione"); ST.coriandoli(); ST.lampo(S);
+      if (giusti.indexOf(me) >= 0) Z().vibra([30, 40, 70]);
+      giusti.forEach(function (id) { var i = idxDi(vm, id); if (i >= 0) ST.faccia(S, i, "evviva"); });
+    } else if (vince.length) {
+      scopri(banner); ST.pubblico(S, "applauso");
+      if (vince.indexOf(me) >= 0) Z().vibra([20, 30, 40]);
+      vince.forEach(function (id) { var i = idxDi(vm, id); if (i >= 0) ST.faccia(S, i, "esulta"); });
+    } else { scopri(banner); Z().FX.trombone(); ST.pubblico(S, "ohh"); }
+    if (me && e.righe.some(function (r) { return r.id === me && r.sopra && !vicino; })) Z().vibra([20, 40, 20]);
+    if (cur.firstChild) scopri(cur.firstChild);
+    await ST.dorme(RC.stop - 450 + RC.banner); if (!vivoK(R, k)) return;
+    if (e.cattivo) {
+      var ic = idxDi(vm, e.cattivo.chi);
+      ST.terzo(S, ic, "😈 " + (e.cattivo.chi === me ? "Hai" : nomeDi(vm, e.cattivo.chi) + " ha") + " offerto " + E(e.cattivo.piu) + " più di " + (e.cattivo.a === me ? "te" : nomeDi(vm, e.cattivo.a)) + "!", "Che cattiveria!");
+      Z().FX.buu(); fumetto(S, "Buuuu! 👎");
+      if (ic >= 0) ST.faccia(S, ic, "evviva");
+      var ia = idxDi(vm, e.cattivo.a); if (ia >= 0) ST.faccia(S, ia, "arrabbiato");
+      await ST.dorme(RV.cattivo); ST.viaTerzo(S); if (!vivoK(R, k)) return;
+    }
+    var d = {}; e.righe.forEach(function (r) { if (r.punti) d[r.id] = r.punti; });
+    await leggiiDelta(R, k, d);
+  }
+  // lo svelamento di prima (resta quando nessuno ha offerto: il prezzo e basta)
+  async function fRivelaClassica(R) {
     var S = R.S, vm = R.vm, el = R.t.el, e = vm.esito, k = vm.k; if (!e) return;
     ST.accendiSolo(S, -1); ST.tutteNormali(S);
     await ST.suSchermo(S, RV.cam); if (!vivoK(R, k)) return;
