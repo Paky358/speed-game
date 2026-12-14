@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 614,
+    data: "14 dicembre 2026",
+    titolo: "📜 La linea del tempo: niente più punti persi e linea che sta nello schermo",
+    descrizione: [
+      "🙂 Se sbagli la tua carta non perdi più 100 punti: prendi 0. Chi prova a rubarla e sbaglia perde ancora 50.",
+      "📱 Quando le carte sono tante, sul telefono la linea si fa piccola: anno, titolo e una fotina. Tocca una carta per vederla grande con la spiegazione.",
+      "👆 I posti dove mettere la carta restano belli larghi, facili da toccare col dito."
+    ]
+  },
+  {
     v: 613,
     data: "14 dicembre 2026",
     titolo: "📜 La linea del tempo: l'anno si svela col fiato sospeso",

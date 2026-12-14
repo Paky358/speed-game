@@ -326,7 +326,7 @@
         var es = v.esito || {}, molt = es.doppio ? 2 : 1;
         if (es.anno !== piano.Y) no("l'esito dice l'anno " + es.anno + " invece di " + piano.Y);
         if (!!es.giusto !== !!piano.giusto) no("turno " + turni + ": giusto = " + es.giusto + ", atteso " + piano.giusto);
-        if (Math.abs(es.delta) !== 100 * molt) no("turno " + turni + ": delta " + es.delta + " con doppio " + es.doppio);
+        if (es.delta !== (es.giusto ? 100 * molt : 0)) no("turno " + turni + ": delta " + es.delta + " con doppio " + es.doppio);
         if (!es.giusto) {
           var errA = errAtteso(piano.linea, piano.gap, piano.Y);
           if (es.errore !== errA) no("sbagliato di " + es.errore + " anni, atteso " + errA);
@@ -770,7 +770,7 @@
         cur = { tit: tit, Y: Y, lin: lin, gap: sb ? ko : ok, giusto: !sb, chi: mT[1], dec: {}, doppio: /vale doppio/.test(stato()) };
         slots[cur.gap].click(); await W.dorme(120);
         if (!W.clicca(P, /Mettila qui/, ".tl-conferma")) no("non riesco a confermare");
-        punti[cur.chi] += (cur.giusto ? 100 : -100) * (cur.doppio ? 2 : 1);
+        punti[cur.chi] += (cur.giusto ? 100 : 0) * (cur.doppio ? 2 : 1);
         turni++; await W.dorme(300); continue;
       }
       // 2) chi ruba, in segreto: «Giulia, la rubi?»

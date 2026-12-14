@@ -193,6 +193,24 @@
     ".tl-delta{font-size:1.2rem;font-weight:900;padding:4px 14px;border-radius:99px;animation:tlPop .4s ease 1.4s both}",
     ".tl-delta-sub{margin-top:-4px;max-width:340px;font-size:.84rem;font-weight:700;line-height:1.25;color:var(--o-tenue,#a6acc8);animation:tlPop .4s ease 1.5s both}",   // (la spiegazione dello spareggio sotto la pillola)
     ".tl-delta.su{color:#04321c;background:var(--verde)} .tl-delta.giu{color:#fff;background:var(--rosso)}",
+    // 📱 la linea compatta (14 dic 2026, il proprietario tramite il Cervello): SOLO quando le carte non entrano più nello schermo
+    // senza scorrere. Carte piccole (anno, titolo, foto piccola), spiegazione e foto grande toccando la carta (.tl-zoom).
+    // La carta in gioco (tent, fantasma) resta grande. Sul computer (linea in orizzontale) mai.
+    ".tl-scroll.tl-compatta .tl-asse{gap:5px}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .desc{display:none}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .card{padding:5px 9px;border-radius:11px;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:7px}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .card .ft{order:2;float:none;flex:0 0 auto;width:30px;height:30px;margin:0 0 0 auto;border-radius:7px}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .tit{font-size:.84rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .anno{font-size:.86rem}",
+    ".tl-scroll.tl-compatta .tl-ev:not(.fant):not(.tent) .card:active{transform:scale(.98)}",
+    ".tl-zoom{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,6,18,.74);animation:tlZoomF .18s ease both}",
+    ".tl-zoom .in{position:relative;width:min(360px,94%);max-height:88%;overflow:auto;border-radius:20px;padding:14px;background:var(--o-carta-piena,#1b2140);border:1px solid rgba(255,255,255,.12);border-top:4px solid var(--c1);box-shadow:0 18px 50px rgba(0,0,0,.6);animation:tlZoomIn .22s cubic-bezier(.2,1.3,.4,1) both}",
+    ".tl-zoom .fz{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;margin-bottom:10px;background:rgba(0,0,0,.25)}",
+    ".tl-zoom .an{display:inline-block;font-weight:900;font-size:1.25rem;padding:3px 12px;border-radius:99px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}",
+    ".tl-zoom .tz{font-size:1.08rem;font-weight:800;line-height:1.3;margin:8px 0 4px}.tl-zoom .dz{font-size:.92rem;line-height:1.4;color:var(--testo-tenue)}",
+    ".tl-zoom .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.1rem;cursor:pointer}",
+    "@keyframes tlZoomF{from{opacity:0}to{opacity:1}}@keyframes tlZoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}",
+    ".tl-delta.zero{color:var(--o-tenue,#a6acc8);background:rgba(255,255,255,.08);font-size:1rem}",
     "@keyframes tlPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}",
     ".tl-desc-es{font-size:.86rem;color:var(--testo-tenue);line-height:1.4;max-width:34ch;animation:tlPop .4s ease 1.5s both}",
     ".tl-finito{font-size:1rem;font-weight:800;color:var(--verde);animation:tlPop .4s ease 1.6s both}",
@@ -1023,7 +1041,7 @@
   // Un avvenimento sulla linea (tent = messo lì per prova, anno ancora segreto; chi = la riga "📍 L'ha messa qui Paky")
   function nodoEvento(el, ev, tent, cls, chi) {
     var cat = ev._cat || ev.cat, ic = infoCat(cat);
-    return el("div", { class: "tl-ev" + (tent ? " tent" : "") + (cls ? " " + cls : ""), style: stileCat(cat) }, [
+    var nodo = el("div", { class: "tl-ev" + (tent ? " tent" : "") + (cls ? " " + cls : ""), style: stileCat(cat) }, [
       tent || ev.anno >= 0 ? el("span", { class: "anno", text: tent ? "?" : annoTesto(ev.anno) })
         : el("span", { class: "anno ac" }, [ document.createTextNode(String(Math.abs(ev.anno))), el("small", { text: "a.C." }) ]),
       el("span", { class: "punto" }),
@@ -1034,6 +1052,51 @@
         chi ? el("div", { class: "chi", text: chi }) : null
       ])
     ]);
+    if (!tent) nodo._ev = ev;
+    return nodo;
+  }
+  // 📱 la linea compatta: decisa appena la linea è sullo schermo (prima che si veda: niente lampeggio). Per la stessa schermata
+  // (stessa chiave, ridisegnata) resta com'era, così il posto che si stava guardando non si sposta.
+  var memComp = { k: null, on: false };
+  function compattaSeServe(z, k, scegli) {
+    if (orizz()) return;
+    if (memComp.k === k && k != null) { if (memComp.on) z.classList.add("tl-compatta"); return; }
+    memComp = { k: k, on: false };
+    // (la misura vera arriva dopo che la schermata si è sistemata: la barra in basso, la carta in mano. Il ResizeObserver
+    //  risponde dopo il calcolo delle misure e PRIMA del disegno: il cambio non si vede mai)
+    if (typeof ResizeObserver === "undefined") return;
+    var t0 = Date.now(), ro = new ResizeObserver(function () {
+      if (!z.isConnected || Date.now() - t0 > 4000) { ro.disconnect(); return; }
+      if (z.clientHeight < 120 || memComp.k !== k) return;
+      var asse = z.querySelector(".tl-asse"), cs = getComputedStyle(z);   // (la linea corta sta al centro: scrollHeight = altezza del riquadro; conta l'asse)
+      var serve = (asse ? asse.offsetHeight : z.scrollHeight) + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      var su = serve > z.clientHeight + 2;   // (solo le carte che ci sono: la carta che si apre al tocco del posto si vede scorrendo, come prima)
+      if (su && !memComp.on) { memComp.on = true; z.classList.add("tl-compatta"); ro.disconnect(); }
+    });
+    ro.observe(z); ro.observe(z.firstChild || z);
+  }
+  // toccando una carta piccola: foto grande, anno, titolo e spiegazione; si chiude toccando ovunque (o ✕, o «indietro»)
+  function zoomCarta(el, ev, z) {
+    var cat = ev._cat || ev.cat, ic = infoCat(cat), ds = cat === "noi" ? "" : fattoDi({ titolo: ev.titolo, cat: cat, fatto: ev.fatto });
+    var fg = el("div", { class: "tl-zoom", role: "dialog" }), iv = null, chiudi = function () { clearInterval(iv); if (fg.parentNode) fg.parentNode.removeChild(fg); };
+    iv = setInterval(function () { if (!z || !z.isConnected) chiudi(); }, 250);   // (la partita va avanti: la carta grande si chiude da sola)
+    fg.appendChild(el("div", { class: "in", style: stileCat(cat) }, [
+      el("button", { class: "x", type: "button", "aria-label": "Chiudi", text: "✕" }),
+      nodoFoto(el, ev, "fz"),
+      el("span", { class: "an", text: annoTesto(ev.anno) }),
+      el("div", { class: "tz", text: ic.icona + " " + ev.titolo }),
+      ds ? el("div", { class: "dz", text: ds }) : null
+    ]));
+    fg.addEventListener("click", chiudi);
+    document.body.appendChild(fg);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+  }
+  function toccaCompatta(el, z) {
+    z.addEventListener("click", function (e) {
+      if (!z.classList.contains("tl-compatta")) return;
+      var c = e.target.closest && e.target.closest(".tl-ev"); if (!c || !c._ev || c.closest(".tl-slot")) return;
+      zoomCarta(el, c._ev, z);
+    });
   }
   // La linea del tempo verticale.
   //  opts.scegli(gap)  -> mostra i punti "metti qui"; toccarne uno ci mette la carta (fantasma)
@@ -1499,7 +1562,7 @@
         chi ? el("span", { class: "tl-reaz", html: avatarDi(chi, ok ? "esulta" : "triste") }) : null,
         el("div", { class: "tl-verdetto " + (ok ? "giusto" : "sbagliato"), text: verd })
       ]),
-      el("div", { class: "tl-delta " + (ok ? "su" : "giu"), text: (ok ? "+" : "−") + fmtN(delta) + " a " + es.nome + (es.doppio ? " 🔥" : "") }),
+      el("div", { class: "tl-delta " + (ok ? "su" : delta ? "giu" : "zero"), text: ok ? "+" + fmtN(delta) + " a " + es.nome + (es.doppio ? " 🔥" : "") : delta ? "−" + fmtN(delta) + " a " + es.nome : "Nessun punto a " + es.nome }),   // (sbagliata: 0, 14 dic 2026; «−» solo per le partite di prima)
       preso ? el("div", { class: "tl-delta su", text: "✋ Rubata da " + es.ladro + "! +" + fmtN(es.presa || PUNTI) + (es.ladri > 1 ? " a testa" : "") }) : null,
       dove,
       righe,
@@ -1658,6 +1721,7 @@
     rotellaOrizz(z);
     var asse = nodoLinea(el, o.linea || [], { carta: o.carta, scegli: o.scegli, sel: o.sel, tent: o.tent, tentChi: o.tentChi, fantChi: o.fantChi, marca: o.marca, nuovo: o.nuovo, descTent: sulla });
     z.appendChild(asse); sch.appendChild(z);
+    compattaSeServe(z, k, !!o.scegli); toccaCompatta(el, z);
     if (memScroll.k === k) { z.scrollTop = memScroll.top; z.scrollLeft = memScroll.left || 0; }
     else {
       memScroll = { k: k, top: 0, left: 0 };
@@ -1865,7 +1929,7 @@
     regole: [
       "Al tuo turno esce un avvenimento <b>senza data</b>: hai <b>30 secondi</b> per decidere dove va nella linea del tempo.",
       "I posti dicono tra quali anni stanno: <b>«Tra il 1982 e il 1994»</b>, «Prima del 1950», «Dopo il 2010».",
-      "Se indovini vinci <b>100 punti</b> e la carta entra nella linea. Se sbagli <b>perdi 100 punti</b>: la carta si gira, vedi l'<b>anno vero</b> («Il tuo posto era lontano 12 anni») e dove andava, poi esce dal gioco.",
+      "Se indovini vinci <b>100 punti</b> e la carta entra nella linea. Se sbagli <b>non prendi punti</b> (ma non ne perdi): la carta si gira, vedi l'<b>anno vero</b> («Il tuo posto era lontano 12 anni») e dove andava, poi esce dal gioco.",
       "📅 <b>Dimmi l'anno</b>: dopo il posto, se vuoi, scegli anche l'anno. <b>Anno esatto +100</b>, sbagliato di 1 o 2 anni <b>+30</b>.",
       "✋ <b>Rubala</b>: quando scegli, gli altri vedono dove l'hai messa. Chi pensa che hai sbagliato tocca il <b>posto giusto</b>, anche in tanti sullo stesso posto (online e uno alla volta si ruba <b>in segreto</b>). Se hai sbagliato davvero, chi ha indovinato il posto prende <b>100 punti</b> e la carta entra nella linea; chi ruba e sbaglia perde <b>50 punti</b>. Chi non è sicuro non ruba («<b>👍 Passo</b>») e non rischia niente.",
       "🔥 <b>Ultimo giro doppio</b>: l'ultima carta di ognuno vale doppio (anche per chi la ruba).",
@@ -2209,12 +2273,12 @@
     // l'anno vero si vede sempre: di quanto si è sbagliato e dove andava (prima di mettere la carta nella linea)
     var errore = ok ? null : erroreAnni(stato.linea, gap, carta.anno), vic = ok ? {} : viciniGiusti(stato.linea, carta.anno);
     var bonus = ok ? bonusAnno(detto, carta.anno) * molt : 0;
-    if (ok) { g.punti += PUNTI * molt + bonus; } else { g.punti -= PUNTI * molt; }
+    if (ok) { g.punti += PUNTI * molt + bonus; }   // (14 dic 2026, il proprietario: chi sbaglia la sua carta prende 0, non −100)
     if (ok || ladri.length) { stato.linea.push(carta); ordina(stato.linea); stato._nuovo = carta.titolo; }   // (rubata: entra anche lei)
     g.restano -= 1;
     await rivelazione(S, { gi: gi, voti: voti, dopo: stato.giocatori.map(function (x) { return x.punti; }),
       es: { giusto: ok, anno: carta.anno, titolo: carta.titolo, fatto: carta.fatto, cat: carta._cat, nome: g.nome, scaduto: gap == null, finito: g.restano === 0,
-        delta: (ok ? PUNTI : -PUNTI) * molt, doppio: doppio, errore: errore, prima: vic.prima || null, dopo: vic.dopo || null,
+        delta: (ok ? PUNTI : 0) * molt, doppio: doppio, errore: errore, prima: vic.prima || null, dopo: vic.dopo || null,
         detto: gap != null && detto != null ? detto : null, bonusAnno: bonus,
         rubate: rubate, ladro: ladri.length ? elenco(ladri) : null, ladri: ladri.length, presa: PUNTI * molt } });
     if (!S.vivo()) return;
@@ -3028,11 +3092,11 @@
       if (g.id === IO) tPiazza(st.T, ok, carta._cat === "noi" ? null : carta._cat);
       var errore = ok ? null : erroreAnni(st.linea, gap, carta.anno), vic = ok ? {} : viciniGiusti(st.linea, carta.anno);
       var bonus = ok ? bonusAnno(st.annoDetto, carta.anno) * molt : 0;
-      if (ok) g.punti += PUNTI * molt + bonus; else g.punti -= PUNTI * molt;
+      if (ok) g.punti += PUNTI * molt + bonus;   // (14 dic 2026: chi sbaglia la sua carta prende 0, non −100)
       if (ok || ladri.length) { st.linea.push(carta); ordina(st.linea); }   // (rubata: entra nella linea anche lei)
       g.restano -= 1;
       st.esito = { giusto: ok, anno: carta.anno, titolo: carta.titolo, fatto: carta.fatto || "", nome: g.nome, cat: carta._cat,
-        delta: (ok ? PUNTI : -PUNTI) * molt, scaduto: gap === -1, voti: voti, passo: passo, finito: g.restano === 0, doppio: !!st.doppio,
+        delta: (ok ? PUNTI : 0) * molt, scaduto: gap === -1, voti: voti, passo: passo, finito: g.restano === 0, doppio: !!st.doppio,
         errore: errore, prima: vic.prima || null, dopo: vic.dopo || null, detto: st.annoDetto, bonusAnno: bonus,
         rubate: rubate, ladro: ladri.length ? elenco(ladri) : null, ladri: ladri.length, presa: PUNTI * molt };
       st.scelta = null; st.fase = "esito";
