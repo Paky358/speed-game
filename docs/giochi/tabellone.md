@@ -74,3 +74,12 @@ Il proprietario (a voce): «su Rimasoso abbiamo detto che facciamo the rhyme gam
 - La casella 5/25 si chiama **«Ruota Fortunata»** nelle scritte («Ruota della fortuna» è il programma TV: regola fissa). Il disegno del tabellone resta quello del proprietario.
 - **Il conto degli shottini**: `D:/SG-tabellone-prove/simula.js` (2.000 partite per 2, 4, 6, 8 giocatori, le ipotesi scritte nel file). Risultato del 14 dic: a testa 33 (in 2), 41 (in 4), 47 (in 6), 54 (in 8); partita di 80, 150, 215, 280 minuti; bevono di più brindisi e Casa.
 - Prove tb13 (coppie), tb14 (rime e ruota: la lancetta sempre sull'esito); foto in `D:/SG-tabellone-prove/foto/prima-ruota/` e `dopo-ruota/` (foto6.js, fotogramma per fotogramma, 1920x1080 e 360x640).
+
+## Rima Sosa apre il gioco delle rime (14 dic 2026)
+Il Cervello per il proprietario: la casella delle rime si collega al gioco nuovo 🎤 «Rime a ritmo» (id `rime`, `docs/giochi/rime.md`; i suoi file NON si toccano da qui).
+- Nelle caselle 7 e 37, sotto la regola, il tasto grande **«🎤 Apri il gioco delle rime»**: il gioco si scarica in silenzio (`SGCuore.scaricaGioco`, la casella resta a schermo), poi «Le parole di X: quali?» con le categorie del gioco (`SGRime.categorie()`), un tocco e parte il giro corto per chi è sulla casella: **8 barre, base di partenza (🌙 Trap, 75 rimbalzi)** (`SGRime.giro(TV, …)`, schermata del gioco delle rime col suo «▶ Via» e il suo ‹ per uscire).
+- Finito il giro (o lasciato prima) si torna alla casella: «🎤 Giro finito: com'è andata?» (o «lasciato a metà») e i tasti di sempre, «😬 Fatto male: beve 1» e «🙅 Si rifiuta: beve 3»; il tasto diventa «🎤 Rifai il giro delle rime». Le pedine e gli shottini il giro non li tocca.
+- **Senza rete** (il gioco non arriva): una riga «📶 Il gioco delle rime non arriva: fatelo dal telefono come sempre» e la casella funziona come prima.
+- Mentre il giro è a schermo il Tabellone non si ridisegna (`RIME_IN`: una mossa dai telefoni aggiorna solo loro), così il gioco delle rime non si chiude da solo.
+- Testo della casella: «Si gioca col gioco delle rime (si apre da qui, o dal telefono)»; gli shottini (3 e 1) NON cambiano: le decisioni sugli shottini le sta prendendo il proprietario.
+- Prova tb15 (senza rete, categoria, giro di 8 barre sulla Trap per chi è sulla casella, fine e uscita, niente cambi a pedine e shottini); foto in `D:/SG-tabellone-prove/foto/prima-rime-gioco/` e `dopo-rime-gioco/` (foto8.js).

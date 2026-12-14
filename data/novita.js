@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 615,
+    data: "14 dicembre 2026",
+    titolo: "🏷️ Indovina il prezzo: tutto a posto anche sui telefoni piccoli",
+    descrizione: [
+      "💧 Il gioco a premi coi gettoni che cadono tra i chiodini ora si chiama «La Cascata».",
+      "📱 Sui telefoni piccoli e in 8 niente più nomi tagliati o nascosti: i punti di tutti in alto, i prezzi su una riga sola, la classifica coi nomi interi.",
+      "⏱️ Se arrivi mentre si guarda il prodotto, giochi subito quell'Offerta invece di aspettare la prossima.",
+      "🧗 L'Alpinista: chi non scrive nessun prezzo resta fermo col ⏰ invece di cadere dal burrone.",
+      "⌨️ Sul computer il prezzo si scrive anche con la tastiera: cifre, virgola, cancella e Invio.",
+      "🔊 Via un prodotto che non esisteva (ora c'è la Sonos Beam vera) e 26 descrizioni più chiare, coi prezzi di sempre."
+    ]
+  },
+  {
     v: 614,
     data: "14 dicembre 2026",
     titolo: "📜 La linea del tempo: niente più punti persi e linea che sta nello schermo",

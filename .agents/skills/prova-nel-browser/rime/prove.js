@@ -60,12 +60,15 @@
   };
   // la sonda: al primo fotogramma dopo ogni colpo n, dov'è la pallina rispetto al rettangolo del colpo (riga n/4, cella n%4)
   X.sonda = function (P) {
-    var log = [], ultimo = -1, fermo = false;
+    var log = [], ultimo = -1, fermo = false, fuori = [];
     function f() {
       if (fermo) return;
       var r = P.__rime;
       if (r && r.stato() === "gioco" && r.M) {
         var ora = r.ora(), bf = (ora - r.M.T0) / r.M.spb, n = Math.floor(bf), tot = 4 + 4 * r.barre;
+        // a ogni fotogramma la pallina sta dentro la fascia della riga accesa (mai disegnata sulla riga sopra)
+        var mi = r.mis && r.mis(), pb = r.palla.getBoundingClientRect(), vt = r.vista.getBoundingClientRect().top;
+        if (mi && bf >= 0 && bf < tot) { var su = vt + mi.fuoco - pb.top, giu = pb.bottom - (vt + mi.fuoco + mi.rh); if (su > 1 || giu > 1) fuori.push(Math.floor(bf) + ":" + Math.round(Math.max(su, giu))); }
         if (n > ultimo && n >= 0 && n < tot) {
           ultimo = n;
           var pr = r.palla.getBoundingClientRect(), riga = r.righe[Math.floor(n / 4)], c = riga._celle[n % 4].getBoundingClientRect();
@@ -82,13 +85,13 @@
             var t = m + Math.max(0, Math.min(1, q)), e = Math.abs(t - bf) * r.M.spb;
             if (e < sf) { sf = e; tStima = t; }
           });
-          log.push({ n: n, dt: ora - (r.M.T0 + n * r.M.spb), dx: dx, sfasa: sf * 1000, tStima: tStima, bfS: bf, bfG: r.bf, ora: riga.classList.contains("ora"), sotto: pr.bottom - c.top });
+          log.push({ n: n, dt: ora - (r.M.T0 + n * r.M.spb), dx: dx, sfasa: sf * 1000, tStima: tStima, bfS: bf, bfG: r.bf, ora: riga.classList.contains("ora"), centro: (pr.top + pr.height / 2) - (c.top + c.height / 2) });
         }
       }
       P.requestAnimationFrame(f);
     }
     P.requestAnimationFrame(f);
-    return { log: log, ferma: function () { fermo = true; } };
+    return { log: log, fuori: fuori, ferma: function () { fermo = true; } };
   };
   // il giudizio della sonda: tutti i colpi visti, la pallina sul rettangolo giusto entro 40 ms, la riga giusta accesa, i colpi dell'audio senza sfasamento
   X.giudica = function (P, S, barre) {
@@ -101,12 +104,13 @@
       if (e > peggio) { peggio = e; peggioN = n; W.__rimePeggio = x; }
       ritardo = Math.max(ritardo, Math.abs(x.dt) * 1000);   // (quanto tardi arriva il fotogramma dopo il colpo: solo detto)
       if (!x.ora && n % 4 !== 3) righeNo.push(n);
-      if (Math.abs(x.sotto) > 14) alti.push(n + ":" + Math.round(x.sotto));
+      if (Math.abs(x.centro) > 10) alti.push(n + ":" + Math.round(x.centro));
     }
+    if (S.fuori.length) no("la pallina esce dalla riga accesa: " + S.fuori.slice(0, 6).join(", ") + " (" + S.fuori.length + " fotogrammi)");
     if (mancano > tot * 0.03) no("la sonda non ha visto " + mancano + " colpi su " + tot);
     if (peggio > 40 || ritardo > 80) no("la pallina è fuori tempo di " + Math.round(peggio) + " ms al colpo " + peggioN + " (fotogramma in ritardo fino a " + Math.round(ritardo) + " ms) " + JSON.stringify(W.__rimePeggio));
     if (righeNo.length) no("al colpo la riga accesa non è quella giusta: " + righeNo.slice(0, 6).join(", "));
-    if (alti.length) no("la pallina non tocca il rettangolo: " + alti.slice(0, 6).join(", "));
+    if (alti.length) no("la pallina non atterra al centro del rettangolo: " + alti.slice(0, 6).join(", "));
     // l'audio: ogni colpo esattamente a T0 + n × colpo
     var M = r.M, sf = 0; M.colpi.forEach(function (t, k) { sf = Math.max(sf, Math.abs(t - (M.T0 + k * M.spb))); });
     if (M.colpi.length < tot) no("l'audio ha suonato " + M.colpi.length + " colpi su " + tot);

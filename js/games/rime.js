@@ -302,8 +302,10 @@
       // (offsetLeft/offsetTop non sentono il transform delle righe: le misure sono quelle della riga in corso, grande)
       var r1 = righe[1] || righe[0];
       var cx = r1._celle.map(function (c) { return r1.offsetLeft + c.offsetLeft + c.offsetWidth / 2; });
-      var cTop = r1._celle[0].offsetTop;
-      MIS = { H: H, W: W, rh: rh, fuoco: Math.round(H * 0.34), cx: cx, cTop: cTop };
+      var cTop = r1._celle[0].offsetTop, cH = r1._celle[0].offsetHeight;
+      // la pallina atterra al CENTRO del rettangolo e il salto resta dentro la riga accesa (la cima della pallina mai sopra la riga)
+      var pY = cTop + cH / 2 - 11;
+      MIS = { H: H, W: W, rh: rh, fuoco: Math.round(H * 0.34), cx: cx, cTop: cTop, cH: cH, pY: pY, salto: Math.max(4, pY - 2) };
       // le parole lunghe non si tagliano: la scritta si fa più piccola finché ci sta (una misura sola per parola)
       var wp = righe[1] ? righe[1]._celle[3].clientWidth - 12 : 0;
       righe.forEach(function (r, i) {
@@ -335,7 +337,7 @@
       }
       oraFine = M.T0 + (4 + barre * 4) * M.spb;
       stato = "gioco"; t0Vero = Date.now();
-      VIVA = window.__rime = { ctx: ctx, M: M, barre: barre, base: b.id, palla: palla, righe: righe, ora: ora, vista: vista, parole: parole, stato: function () { return stato; } };
+      VIVA = window.__rime = { ctx: ctx, M: M, barre: barre, base: b.id, palla: palla, righe: righe, ora: ora, vista: vista, parole: parole, mis: function () { return MIS; }, stato: function () { return stato; } };
       requestAnimationFrame(passo);
     }
     function ora() { return ctx ? adesso(ctx) : performance.now() / 1000; }
@@ -343,7 +345,7 @@
     // un fotogramma: la pallina e la griglia dove dice l'orologio dell'audio (solo transform), il resto solo se cambia
     function disegna(forza) {
       if (!MIS || !M) {
-        if (MIS) { griglia.style.transform = "translate3d(0," + MIS.fuoco + "px,0)"; palla.style.transform = "translate3d(" + (MIS.cx[0] - 11) + "px," + (MIS.fuoco + MIS.cTop - 24) + "px,0)"; }
+        if (MIS) { griglia.style.transform = "translate3d(0," + MIS.fuoco + "px,0)"; palla.style.transform = "translate3d(" + (MIS.cx[0] - 11) + "px," + (MIS.fuoco + MIS.pY) + "px,0)"; }
         if (MIS && rigaOra < 0) { rigaOra = 0; righe[0].classList.add("ora"); }
         return;
       }
@@ -361,12 +363,12 @@
       griglia.style.transform = "translate3d(0," + (MIS.fuoco - rf * MIS.rh).toFixed(1) + "px,0)";
       // la pallina: dal rettangolo di questo colpo a quello del prossimo, con un salto
       var x0 = MIS.cx[cel], x1 = rg >= barre && cel === 3 ? MIS.cx[3] : MIS.cx[prossima];
-      var x = x0 + (x1 - x0) * f, alto = MIS.rh * (cel === 3 ? 0.5 : 0.3);
-      var y = MIS.fuoco + MIS.cTop - 22 - alto * 4 * f * (1 - f);
-      var sq = f < 0.08 ? 1 - (0.08 - f) * 3 : 1;   // un poco schiacciata quando tocca
+      var x = x0 + (x1 - x0) * f, alto = MIS.salto * (cel === 3 ? 1 : 0.8);
+      var y = MIS.fuoco + MIS.pY - alto * 4 * f * (1 - f);
+      var sq = f < 0.08 ? 1 - (0.08 - f) * 1.9 : 1;   // un poco schiacciata quando tocca
       palla.style.transform = "translate3d(" + (x - 11).toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (2 - sq).toFixed(3) + "," + sq.toFixed(3) + ")";
-      // la riga in corso (cambia a metà del salto verso la riga dopo)
-      var ro = rg + (cel === 3 && f > 0.5 && rg < barre ? 1 : 0);
+      // la riga in corso (cambia quando la griglia è salita a metà: la pallina è sempre sulla riga accesa)
+      var ro = rg + (su > 0.5 && rg < barre ? 1 : 0);
       if (ro !== rigaOra) {
         if (rigaOra >= 0 && righe[rigaOra]) { righe[rigaOra].classList.remove("ora"); righe[rigaOra].classList.add("fatta"); }
         rigaOra = ro; if (righe[ro]) righe[ro].classList.add("ora");
@@ -507,8 +509,13 @@
       ".rime-riga.ora .rime-cella{border-width:3px}",
       ".rime-riga.ora .rime-parola{box-shadow:0 0 18px color-mix(in srgb,var(--rime-c) 55%,transparent)}",
       ".rime-conto .rime-cella{--rime-c:var(--o-oro);font-size:1.7rem;color:var(--o-testo)}",
-      ".rime-cella.toc{animation:rimeToc .28s ease-out}",
-      "@keyframes rimeToc{0%{transform:scale(1.07)}100%{transform:scale(1)}}",
+      // il rettangolo colpito si illumina un attimo (la parola di più): una luce dietro la scritta, solo opacity e transform
+      ".rime-cella{position:relative;isolation:isolate}",
+      ".rime-cella::after{content:\"\";position:absolute;inset:0;border-radius:inherit;background:var(--rime-c,var(--o-oro));opacity:0;z-index:-1;pointer-events:none}",
+      ".rime-cella.toc{animation:rimeToc .3s ease-out}.rime-cella.toc::after{animation:rimeLuce .38s ease-out}",
+      ".rime-cella.rime-parola.toc{animation:rimeTocP .34s ease-out}.rime-cella.rime-parola.toc::after{animation:rimeLuceP .5s ease-out}",
+      "@keyframes rimeToc{0%{transform:scale(1.08)}100%{transform:scale(1)}}@keyframes rimeTocP{0%{transform:scale(1.12)}100%{transform:scale(1)}}",
+      "@keyframes rimeLuce{0%{opacity:.5}100%{opacity:0}}@keyframes rimeLuceP{0%{opacity:.85}100%{opacity:0}}",
       ".rime-tag{position:absolute;right:8px;top:-4px;font-size:.72rem;font-weight:800;color:var(--o-testo);background:var(--o-fondo-2,var(--o-carta));border:1px solid var(--o-filo);border-radius:999px;padding:1px 8px;line-height:1.4}",
       ".rime-palla{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--o-crema,#fff) 0,var(--n-lampone) 55%);box-shadow:0 0 14px var(--n-lampone);will-change:transform;transform-origin:50% 100%;z-index:3}",
       ".rime-banner{position:absolute;left:8px;right:8px;bottom:6%;padding:10px 14px;border-radius:18px;background:var(--o-carta-piena,var(--o-carta));border:2px solid var(--o-oro);text-align:center;opacity:0;transform:translateY(16px) scale(.94);transition:opacity .16s ease,transform .16s ease;pointer-events:none;z-index:4}",

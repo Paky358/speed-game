@@ -658,8 +658,44 @@
     });
   }
 
+  // 🎤 Rima Sosa → il gioco delle rime (14 dic 2026, il Cervello per il proprietario): «Apri il gioco delle rime» lo scarica in silenzio,
+  // si sceglie la categoria con un tocco e parte un giro corto (8 barre, la base di partenza: 🌙 Trap, 75 rimbalzi) per chi è sulla casella;
+  // finito (o uscito) si torna alla casella coi suoi tasti. Senza rete la casella resta com'era, con una riga che lo dice.
+  var RIME_IN = false;   // (il giro delle rime è a schermo: disegna() non rifà la schermata, i telefoni ricevono lo stato lo stesso)
+  var RIMA = null, RIME_BARRE = 8, RIME_BASE = "trap";
+  function rimeTasti(RM, chi) {
+    var g = window.SGCuore && SGCuore.giocoDa && SGCuore.giocoDa("rime");
+    var box = el("div", { class: "tabellone-rime" });
+    if (!g) return box;
+    if (RM.giro) box.appendChild(nota(RM.giro === "finito" ? "🎤 Giro finito: com'è andata? Toccate qui sotto chi l'ha fatto male o si è rifiutato." : "🎤 Giro lasciato a metà: chi si è rifiutato beve 3."));
+    if (RM.gioco === "carica") { box.appendChild(nota("⏳ Arriva il gioco delle rime…")); return box; }
+    if (RM.gioco === "errore") box.appendChild(nota("📶 Il gioco delle rime non arriva (manca la rete?): fatelo dal telefono come sempre."));
+    if (RM.gioco === "categoria" && window.SGRime) {
+      box.appendChild(nota("Le parole di " + chi.nome + ": quali?"));
+      box.appendChild(riga(SGRime.categorie().map(function (ct) { return tasto(ct.nome, function () { rimeVia(RM, chi, ct.id); }, "num"); })));
+      return box;
+    }
+    box.appendChild(tasto(RM.giro ? "🎤 Rifai il giro delle rime" : "🎤 Apri il gioco delle rime", function () {
+      var cu = window.SGCuore, pronto = window.SGRime && (!cu.giocoPronto || cu.giocoPronto(g));
+      if (pronto) { RM.gioco = "categoria"; UI.chiaveCarta = null; carta(); return; }
+      RM.gioco = "carica"; UI.chiaveCarta = null; carta();
+      var kk = RM.kk, fatto = function (ok) { if (RIMA !== RM || RM.kk !== kk || !UI) return; RM.gioco = ok && window.SGRime ? "categoria" : "errore"; UI.chiaveCarta = null; carta(); };
+      (cu.scaricaGioco ? cu.scaricaGioco(g) : Promise.reject()).then(function () { fatto(true); }, function () { fatto(false); });
+    }, "forte rime"));
+    return box;
+  }
+  function rimeVia(RM, chi, cat) {
+    RM.gioco = null; RIME_IN = true;
+    try {
+      SGRime.giro(TV, { barre: RIME_BARRE, base: RIME_BASE, categoria: cat, giocatori: [chi.nome], turno: RIME_BARRE, poi: function (e) {
+        RM.giro = e && e.finito ? "finito" : "uscito"; RIME_IN = false;
+        if (TV && S) { UI = null; disegna(); }
+      } });
+    } catch (er) { RM.gioco = "errore"; RIME_IN = false; UI = null; disegna(); }
+  }
   function disegna() {
     if (!TV) return;
+    if (RIME_IN) { if (RETE) mandaVm(); return; }
     if (!UI || !document.body.contains(UI.s)) creaSchermo();
     var p = cur();
     // ---- il turno e il tasto del dado ----
@@ -1142,8 +1178,9 @@
         break;
       case "rima":   // 🎤 (14 dic 2026, il proprietario: il gioco delle rime dal telefono; chi si rifiuta beve 3, chi lo fa male 1)
         if (s.nota) add(nota(s.nota));
-        UI.rima = UI.rima && UI.rima.kk === c.kk ? UI.rima : { kk: c.kk, modo: null, fatti: [] };
-        var RM = UI.rima, modi = [["male", "😬 Fatto male: beve " + s.male, s.male], ["rifiuta", "🙅 Si rifiuta: beve " + s.rifiuta, s.rifiuta]];
+        RIMA = RIMA && RIMA.kk === c.kk ? RIMA : { kk: c.kk, modo: null, fatti: [], gioco: null, giro: null };   // (fuori da UI: resta dopo il giro delle rime)
+        add(rimeTasti(RIMA, chi));
+        var RM = RIMA, modi = [["male", "😬 Fatto male: beve " + s.male, s.male], ["rifiuta", "🙅 Si rifiuta: beve " + s.rifiuta, s.rifiuta]];
         add(riga(modi.map(function (m) { var b = tasto(m[1], function () { RM.modo = RM.modo === m[0] ? null : m[0]; UI.chiaveCarta = null; carta(); }, RM.modo === m[0] ? "forte" : "ko"); return b; })));
         if (RM.modo) {
           var mm = modi.filter(function (m) { return m[0] === RM.modo; })[0];
@@ -1387,7 +1424,7 @@
   //  LA PARTITA: sullo stesso computer (t.giocatori = i nomi). Nel passo 2 i telefoni manderanno le azioni a fai()
   // =========================================================
   function locale(t) {
-    TV = t; UI = null;
+    TV = t; UI = null; RIME_IN = false;
     var nomi = (t.giocatori || []).slice(0, MAX);
     S = nuovoStato(nomi);
     if (RETE) { S.tvCodice = RETE.codice; RETE.pr = {}; }   // (una partita nuova con i telefoni già collegati: la stanza resta, «Chi sei?» di nuovo)
@@ -1614,7 +1651,7 @@
       ".tabellone-grande.scioglilingua{font-size:clamp(22px,2.4vw,52px)}",
       ".tabellone-riga-t{display:flex;flex-wrap:wrap;gap:10px;align-items:center}",
       ".tabellone-tasto{padding:12px 20px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-weight:800;font-size:1.1em;cursor:pointer}",
-      ".tabellone-tasto:hover{background:rgba(255,255,255,.14)}.tabellone-tasto.forte{border-color:var(--n-lampone);background:var(--o-carta-viva);box-shadow:0 0 0 1px var(--n-lampone) inset}",
+      ".tabellone-tasto:hover{background:rgba(255,255,255,.14)}.tabellone-tasto.rime{font-size:1.25em;padding:.7em 1.4em;margin:4px 0 6px}.tabellone-rime{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.tabellone-tasto.forte{border-color:var(--n-lampone);background:var(--o-carta-viva);box-shadow:0 0 0 1px var(--n-lampone) inset}",
       ".tabellone-tasto.ok{border-color:var(--n-carte)}.tabellone-tasto.ko{border-color:var(--o-ambra)}.tabellone-tasto.num{min-width:3em;font-size:1.4em}.tabellone-tasto.lungo{text-align:left;font-weight:700}",
       ".tabellone-nomi-b,.tabellone-arg{display:flex;flex-wrap:wrap;gap:8px}",
       ".tabellone-nb{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-weight:800;font-size:1.05em;cursor:pointer}",
@@ -1669,7 +1706,7 @@
       "Si gioca su <b>un computer attaccato alla TV</b>: a turno si tira il <b>dado</b> e la pedina cammina da sola.",
       "Ogni casella ha la sua <b>sfida</b>: si apre a tutto schermo, poi <b>«Chi beve?»</b> (tocca un nome: +1 shottino).",
       "Le <b>penitenze che durano</b> (T-Rex, fantasma, compagno di bevute…) le ricorda l'app accanto al nome.",
-      "<b>Rima Sosa</b>: il gioco delle rime si fa <b>dal telefono</b>; chi <b>si rifiuta</b> beve <b>3</b> shottini, chi lo fa <b>male</b> ne beve <b>1</b>.",
+      "<b>Rima Sosa</b>: il gioco delle rime parte dalla casella (<b>🎤 Apri il gioco delle rime</b>: 8 barre, si sceglie la categoria) o dal telefono; chi <b>si rifiuta</b> beve <b>3</b> shottini, chi lo fa <b>male</b> ne beve <b>1</b>.",
       "Vince chi arriva per primo alla <b>" + ARRIVO + "</b>; alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],
