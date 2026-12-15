@@ -32,6 +32,11 @@
   // diventano l'asta normale (senzaRoundSpeciali). true = tornano come prima. La Mini Asta del Fanta non c'entra: le sue buste restano.
   // (window.__astaRoundSpeciali: solo per le prove di prima, che provano ancora i round speciali)
   var ROUND_SPECIALI = false;
+  // 📋 LE PAGELLE A TUTTO SCHERMO (15 dic 2026, ripasso; il proprietario: «Le pagelle a me piaceva che si metteva, anche se eravamo due di noi,
+  // tutto lo schermo, con lo sfondo scuro e il campo dietro che si vede poco… e avanti era sotto e non a metà schermo o a un quarto»): le pagelle
+  // dell'intervallo e della fine prendono tutta l'altezza con qualunque numero di giocatori, vetro scuro sul campo disegnato (mai lo stadio dall'alto),
+  // «Avanti ▶» e «Mostra tutta ▶» in fondo; con poche rose voti e nomi più grandi (PAG_GRANDI). false = le pagelle alte quanto serve della v583
+  var PAG_PIENE = true, PAG_GRANDI = ["maxi", "grande"];
   function roundSpeciali() { return ROUND_SPECIALI || !!window.__astaRoundSpeciali; }
   var INFO_TIPO = {
     normale: { icona: "🔨", nome: "Asta normale", spiega: "Si rilancia a voce alta: allo scadere del tempo vince chi offre di più." },
@@ -809,6 +814,8 @@
     "@keyframes saBolla{0%{opacity:0;transform:translateY(12%) scale(.92)}10%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:none}}",
     ".sa-piede{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:6px;padding:4px 12px calc(10px + env(safe-area-inset-bottom)) 0;}",
     ".sa-piede .btn{width:100%;max-width:none;min-height:46px;margin:0;}",
+    ".sa-piede .sa-nota.as-guardi{margin:0 auto 4px;padding:10px 14px;border-radius:14px;background:rgba(12,16,32,.84);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:1.02rem;font-weight:900;line-height:1.25;text-align:center;white-space:normal;}",
+    ".sa-piede .btn.as-esito-b{opacity:.78;filter:none;cursor:default;}.sa-piede .btn-verde.as-esito-b{background:rgba(52,209,122,.22);color:#d3f9d8;box-shadow:inset 0 0 0 1.5px rgba(52,209,122,.45);}.sa-piede .btn-fantasma.as-esito-b{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);}",
     ".sa-nota{margin:0;text-align:center;font-size:.74rem;font-weight:700;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.7);}",
     ".sa-aggiudicato{position:absolute;z-index:8;left:50%;top:15%;transform:translate(-50%,-50%) rotate(-6deg);padding:10px 20px;border-radius:14px;border:4px solid #fff;background:#e03131;color:#fff;font-weight:900;font-size:1.8rem;letter-spacing:.06em;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:saTimbro .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none;}",
     "@keyframes saTimbro{from{transform:translate(-50%,-50%) rotate(-6deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-6deg) scale(1);opacity:1}}",
@@ -1210,6 +1217,8 @@
     ".st-pag-testa span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.st-pag-testa b{color:#ffe066;font-size:1rem;font-variant-numeric:tabular-nums;}",
     ".st-pag-voti{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}",
     ".st-pv{position:relative;display:flex;flex-direction:column;align-items:center;padding:5px 2px 3px;border-radius:7px;background:rgba(255,255,255,.09);overflow:hidden;min-width:0;line-height:1.1;}",
+    ".st-pv:has(>span.nm){container-type:inline-size;}.st-pag .st-pv>span.nm.nm{font-size:min(var(--pvn,.6rem),calc(100cqw / (var(--nl) * .6)));height:calc(var(--pvn,.6rem) * 1.18);line-height:calc(var(--pvn,.6rem) * 1.18);text-overflow:clip;}" +
+    ".st-pag.strettissima{--pvn:.55rem;}.st-pag.maxi{--pvn:.84rem;}.st-pag.grande{--pvn:.72rem;}",   // ✂️ (vedi NOMI_CSS) la grandezza dei nomi: la solita per ogni misura, ma mai più di quanto ci sta
     ".st-pv>i{position:absolute;left:0;right:0;top:0;height:3px;}",
     ".st-pag.stretta{gap:5px;padding:6px 8px;}.st-pag.stretta .st-pag-p{gap:2px;}.st-pag.stretta .st-pag-testa{font-size:.8rem;}.st-pag.stretta .st-pag-testa img{width:20px;height:20px;}.st-pag.stretta .st-pag-voti{gap:3px;}.st-pag.stretta .st-pv{padding:4px 2px 2px;}.st-pag.stretta .st-pv-ic{font-size:.7rem;line-height:1.2;}.st-pag.stretta .st-pag-g3{padding:3px 8px;}",   // 📄 (le pagelle strette: fino a 6 rose in una pagina)
     ".st-pag.strettissima{gap:4px;padding:5px 7px;}.st-pag.strettissima .st-pag-tit{font-size:.85rem;}.st-pag.strettissima .st-pag-p{gap:1px;}.st-pag.strettissima .st-pag-testa{font-size:.74rem;}.st-pag.strettissima .st-pag-testa img{width:16px;height:16px;}.st-pag.strettissima .st-pag-testa b{font-size:.9rem;}.st-pag.strettissima .st-pag-voti{gap:2px;}.st-pag.strettissima .st-pv{padding:3px 1px 1px;line-height:1.02;}.st-pag.strettissima .st-pv span{font-size:.55rem;}.st-pag.strettissima .st-pv .st-pv-c small{display:none;}.st-pag.strettissima .st-pv-ic{font-size:.64rem;line-height:1.15;min-height:1em;}.st-pag.strettissima .st-pag-g3{padding:2px 8px;font-size:.72rem;}",   // (🏷️ 16 nov 2026: SOLO la barretta del ruolo; prima «.st-pv i» prendeva anche le icone di assist e cartellini, che sparivano)
@@ -1282,6 +1291,7 @@
     ".st-gio-fr{flex:none;font-size:.8rem;font-weight:900;opacity:0;}.st-gio-fr.su{color:#34d17a;}.st-gio-fr.giu{color:#ff6b78;}.st-gio-fr.on{animation:stFreccia 1.6s ease-out;}",
     "@keyframes stFreccia{0%{opacity:0;transform:translateY(4px)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}",
     ".st-gio-pt{flex:none;font-size:.96rem;font-weight:900;color:#ffe066;font-variant-numeric:tabular-nums;}",
+    ".st-rivela.ptc .st-gio-pt{font-size:0!important;}.st-rivela.ptc .st-gio-pt::after{content:'?';font-size:.96rem;color:#a6acc8;}.st-rivela.ptc .st-gio-riga.capo::before{content:none;}.st-rivela.ptc .st-gio-fr{display:none;}.st-rivela.ptc .st-gio-zona{color:#a6acc8;}",   // 🙈 (15 dic 2026) i punti coperti dal 75'
     ".st-gio-pt.batte{animation:stPal .3s ease-out;transform-origin:left center;}",   // (il punteggio che salta cresce verso destra: non si taglia)
     ".st-gio-riga{border-left:5px solid var(--pc,#ffe066);cursor:pointer;}.st-gio-riga .st-gio-nome,.st-gio-riga.mio .st-gio-nome{color:var(--pc,#fff);}",
     ".st-gio-riga .st-gio-faccia{box-shadow:0 0 0 2.5px var(--pc,transparent);}",
@@ -1336,8 +1346,12 @@
     ".st-bfc-rb{font-size:.85rem;font-weight:800;color:#ffd8a8;}.st-pag.st-bf.st-bfc.foto{background:linear-gradient(rgba(8,10,24,.62),rgba(8,10,24,.38) 45%,rgba(8,10,24,.2) 75%,rgba(8,10,24,.45)),url(carte/asta/palco-campione.webp) center/cover no-repeat;}.st-pag.st-bf.st-bfc.foto .st-bf-pos,.st-pag.st-bf.st-bfc.foto .st-bf-tot,.st-pag.st-bf.st-bfc.foto .st-bf-nome,.st-pag.st-bf.st-bfc.foto .st-bfc-rb,.st-pag.st-bf.st-bfc.foto .st-bf-g3{text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.7);}.st-pag.st-bf.st-bfc.foto .st-bf-busti small,.st-pag.st-bf.st-bfc.foto .st-bf-busti b{text-shadow:0 1px 3px rgba(0,0,0,.9);}",
     ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
     // 📋 le pagelle di prima in un foglio, dal podio
-    ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 22px;}.st-podio-tasti .st-premi-tasto{margin:0;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
-    ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
+    ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;width:100%;max-width:520px;margin:8px auto 6px;}.st-podio-tasti .st-premi-tasto{margin:0;}.schermata .st-podio-tasti .btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;margin:0;padding:8px 6px;font-size:.88rem;line-height:1.15;white-space:normal;background:rgba(12,16,32,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}body:has(.schermata .st-gradini) .avviso-trofeo{top:auto;bottom:var(--ast-avv-b,calc(70px + env(safe-area-inset-bottom)));transform:translate(-50%,150%);}body:has(.schermata .st-gradini) .avviso-trofeo.dentro{transform:translate(-50%,0);}.schermata .st-gradini~* .fine-tasti .ft-secondo,.schermata:has(.st-gradini) .fine-tasti .ft-secondo{background:rgba(12,16,32,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
+    PAG_PIENE ? ".st-pag.corta:not(.st-bf){background:rgba(12,16,32,.93);}.st-pag.fin.corta:not(.st-bf){background:rgba(12,16,32,.975);}.st-gio.pag-fin .st-bar{visibility:hidden;}.st-gio.pag-int .st-ris{visibility:hidden;}" +   // 📋 (15 dic 2026: tutta l'altezza, il campo dietro si vede appena)
+      ".st-pag.maxi{gap:14px;padding:12px 12px 10px;}.st-pag.corta:not(.st-bf)>.st-pag-p{margin-top:auto;margin-bottom:auto;}.st-pag.maxi .st-pag-tit{font-size:1.25rem;}.st-pag.maxi .st-pag-p{gap:8px;}.st-pag.maxi .st-pag-testa{font-size:1.3rem;gap:10px;}.st-pag.maxi .st-pag-testa img{width:44px;height:44px;}.st-pag.maxi .st-pag-testa b,.st-pag.maxi .st-pf-tot{font-size:1.7rem;}.st-pag.maxi .st-pf-pos{font-size:1.1rem;}.st-pag.maxi .st-pag-voti{gap:6px;}.st-pag.maxi .st-pv{padding:10px 3px 8px;border-radius:10px;}.st-pag.maxi .st-pv>span{font-size:.84rem;}.st-pag.maxi .st-pv-num{flex-direction:column;gap:3px;}.st-pag.maxi .st-pv-c.fv{border-top:1px solid rgba(255,255,255,.12);padding-top:3px;}.st-pag.maxi .st-pv-ic{font-size:1.05rem;}.st-pag.maxi .st-pv>i{height:4px;}" +
+      ".st-pag.grande{gap:10px;padding:10px 10px 8px;}.st-pag.grande .st-pag-tit{font-size:1.1rem;}.st-pag.grande .st-pag-p{gap:5px;}.st-pag.grande .st-pag-testa{font-size:1.08rem;gap:8px;}.st-pag.grande .st-pag-testa img{width:34px;height:34px;}.st-pag.grande .st-pag-testa b,.st-pag.grande .st-pf-tot{font-size:1.35rem;}.st-pag.grande .st-pag-voti{gap:5px;}.st-pag.grande .st-pv{padding:7px 2px 5px;}.st-pag.grande .st-pv>span{font-size:.72rem;}.st-pag.grande .st-pv-ic{font-size:.9rem;}"
+      : ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
+    ".st-pag .st-pfb{transition:transform .45s cubic-bezier(.2,1.3,.4,1),box-shadow .45s,background .45s;border-radius:12px;}.st-pag .st-pfb.st-oro{transform:scale(1.035);background:linear-gradient(180deg,rgba(255,210,74,.24),rgba(255,170,40,.07));box-shadow:0 0 0 2px #ffd24a,0 0 26px rgba(255,200,60,.5);position:relative;z-index:1;}.st-oro .st-pf-tot,.st-oro .st-pf-pos{color:#ffd24a;}.st-oro .st-pf-pos{font-size:1.05rem;white-space:nowrap;}",   // 🏆 (15 dic 2026) la pagella d'oro di chi vince
     ".st-pag-p .st-pf-tot{font-size:1.1rem;}.st-pf-pos{flex:none;font-style:normal;font-weight:900;font-size:.85rem;color:#ffe066;}.st-pf-pos:empty{display:none;}",
     // 🏆 (15 nov 2026) le rose a figurine, dalla più scarsa
     ".cr{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;padding:2px 10px 8px;position:relative;z-index:2;}.cr-tit{flex:none;text-align:center;font-weight:900;font-size:.92rem;color:#ffe066;}",
@@ -1810,7 +1824,7 @@
     ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
     ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}",
     // 🖥️ lo stadio largo del computer (vedi PC_LARGO): il contenuto in una fascia larga quanto la colonna larga, lo stadio dietro a tutto schermo
-    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
+    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv{--pvn:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
   ].join("");
   document.head.appendChild(stile);
 
@@ -2005,18 +2019,35 @@
   // avvicinano alla linea allenatore e riserve. PANCHINE_PC = false: sul computer come prima
   var PANCHINE_PC = true, PC_V0 = 1.5, PC_V1 = 3.7, PC_KV = 0.7, PC_HB = 1.25, PC_SU = 0.075;   // (PC_HB: le panchine un po' più alte, come gli omini; PC_SU: quanto sale la telecamera oltre il bordo lontano, per vederle)
   function minutoStacco(n) { return n <= 3 ? 0 : n <= 6 ? 46 : 70; }
+  // 📺 (15 dic 2026, giro 2; il proprietario: «deve essere una cosa che capita una volta ogni tanto, anzi molto raramente deve capitare di vedere esultare
+  // la panchina, perché è brutto quel cambio di inquadratura così a caso, soprattutto perché dura pochissimo») STACCO_RARO: dopo un gol di norma si resta
+  // sull'esultanza di chi ha segnato. Lo stacco: circa uno ogni STACCO_OGNI gol che si vedono (da 5 gol uno, da 14 due…), mai su due gol di fila, scelto tra i
+  // gol che pareggiano o portano avanti preferendo quelli che contano (recupero e ultimi minuti, poi chi passa avanti), e dura STACCO_MS: prima l'esultanza
+  // dura STACCO_MS e comincia DOPO l'esito di sempre (0,9 s sull'esultanza): è l'istante in cui un gol col VAR mostrerebbe «📺 IL VAR CONTROLLA…»,
+  // quindi lo stacco non dice niente prima del tempo (provato a farlo partire dentro l'azione per non allungare: avrebbe detto in anticipo «niente VAR»).
+  // Allunga di STACCO_MS solo quel gol (circa uno a giornata); prima gli stacchi erano 2-4 a giornata, di 0,9 s. Deciso all'inizio dalla lista
+  var STACCO_RARO = true, STACCO_OGNI = 9, STACCO_MS = 1900;
   function segnaStacchi(lista, n) {
-    var fatti = 0, m0 = minutoStacco(n);
+    var fatti = 0, m0 = minutoStacco(n), cand = [], gi = -1;
     lista.forEach(function (x) {
       if (!x || !x.e) return; x.stacco = false;
-      if (!STACCO_PANCHINA || x.sp || !x.focus || x.via || x.lampo || fatti >= STACCO_MAX) return;
       var e = x.e, P = x.P, i, j, pre = [0, 0];
-      if (!(e.t === "gol" || e.t === "rig" || e.t === "aut") || e.varOk || !e.r || !P || !P.ev || e.m < m0) return;
+      var visto = !x.sp && x.focus && !x.via && !x.lampo && (e.t === "gol" || e.t === "rig" || e.t === "aut");
+      if (visto) gi++;
+      if (!STACCO_PANCHINA || x.sp || !x.focus || x.via || x.lampo || (!STACCO_RARO && fatti >= STACCO_MAX)) return;
+      if (!(e.t === "gol" || e.t === "rig" || e.t === "aut") || e.varOk || !e.r || !P || !P.ev || (!STACCO_RARO && e.m < m0)) return;
       i = P.ev.indexOf(e); for (j = i - 1; j >= 0; j--) if (P.ev[j].r && /^(gol|rig|aut)$/.test(P.ev[j].t)) { pre = P.ev[j].r; break; }   // (il risultato prima del gol)
       var sq = e.r[0] > pre[0] ? 0 : 1, d = e.r[sq] - e.r[1 - sq];
       if (d !== 0 && d !== 1) return;   // (pareggia o passa avanti)
       var nx = P.ev[i + 1]; if (nx && nx.come === "maglia" && nx.chi === e.chi && nx.m === e.m) return;   // (👕 la maglia tolta continua l'esultanza)
+      if (STACCO_RARO) { cand.push({ x: x, gi: gi, pu: (e.m >= 90 ? 4 : e.m >= 85 ? 3 : e.m >= 75 ? 2 : 0) + (d === 1 ? 1 : 0), m: e.m }); return; }
       x.stacco = true; fatti++;
+    });
+    if (!STACCO_RARO) return;
+    var quanti = Math.floor((gi + 1 + 4) / STACCO_OGNI), presi = [];
+    cand.sort(function (a, b) { return (b.pu - a.pu) || (b.m - a.m) || (a.gi - b.gi); }).forEach(function (c) {
+      if (presi.length >= quanti || presi.some(function (p) { return Math.abs(p.gi - c.gi) <= 1; })) return;   // (mai su due gol di fila)
+      presi.push(c); c.x.stacco = true;
     });
   }
   // 🧔 GLI ALLENATORI VERI (11 dic 2026, il proprietario: «la panchina con le facce degli allenatori giuste, anche se si vedranno poco»): chi allena
@@ -2569,7 +2600,7 @@
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
-      "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>8</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
+      "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>8</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
@@ -3038,14 +3069,14 @@
     if (prima == null) return null;
     var salto = prezzo - prima;
     if (budget && prezzo > budget / 2 && prima <= budget / 2) return uguale(chi + "|" + prezzo, ["Follia! " + prezzo + " da " + chi + "!", prezzo + "?! " + chi + " ha perso la testa!", "Follia pura: " + prezzo + " a " + chi + "!"]);
-    if (stesso) return uguale(chi + "|" + prezzo, [chi + " rialza da solo: " + prezzo + "! Lo vuole proprio!", chi + " rilancia su se stesso: " + prezzo + "! 😂", "Ancora " + chi + "! " + prezzo + ", chi lo ferma?"]);
-    if (salto >= grosso) return uguale(chi + "|" + prezzo, ["Salto di " + salto + "! " + chi + " non scherza: " + prezzo + "!", "Boom! +" + salto + " da " + chi + ": " + prezzo + "!"]);
+    if (stesso) return uguale(chi + "|" + prezzo, [chi + " rialza da solo: " + prezzo + "! Lo vuole proprio!", chi + " rilancia su se stesso: " + prezzo + "! 😂", "Ancora " + chi + "! " + prezzo + ", chi lo ferma?"].concat([chi + " rilancia su sé stesso: " + prezzo + "!", chi + " si rilancia da solo: " + prezzo + "!", chi + " fa a gara con sé: " + prezzo + "!", chi + " alza ancora! " + prezzo + ", da solo!", chi + " sfida sé stesso: " + prezzo + "!", "Che fretta, " + chi + "! Ora " + prezzo + "!"]));   // 💬 (15 dic 2026: più frasi)
+    if (salto >= grosso) return uguale(chi + "|" + prezzo, ["Salto di " + salto + "! " + chi + " non scherza: " + prezzo + "!", "Boom! +" + salto + " da " + chi + ": " + prezzo + "!"].concat([chi + " salta di " + salto + ": " + prezzo + "!", "Che balzo! +" + salto + ", " + chi + " a " + prezzo + "!", chi + " alza di " + salto + "! Siamo a " + prezzo + "!", "+" + salto + " di " + chi + ": " + prezzo + "!", chi + " piazza +" + salto + ": ora " + prezzo + "!", "Colpo di " + chi + ": +" + salto + ", " + prezzo + "!"]));
     return null;
   }
   function battutaAggiudica(chi, prezzo, budget) {
-    if (prezzo === 1) return uguale(chi + "|1", ["Regalato! A " + chi + " per 1!", "Un affare! " + chi + " lo porta via per 1!"]);
+    if (prezzo === 1) return uguale(chi + "|1", ["Regalato! A " + chi + " per 1!", "Un affare! " + chi + " lo porta via per 1!"].concat(["Un solo credito: ci pensa " + chi + "!", chi + " lo prende per 1 credito!", "Quasi gratis! " + chi + " paga 1!", "Un credito soltanto per " + chi + "!"]));
     if (budget && prezzo > budget / 2) return uguale(chi + "|" + prezzo, ["Follia! Aggiudicato a " + chi + " per " + prezzo + "!", "Aggiudicato a " + chi + " per " + prezzo + ": che follia!"]);
-    return "Aggiudicato a " + chi + " per " + prezzo + "!";
+    return uguale(chi + "|" + prezzo + "|ag", ["Aggiudicato a " + chi + " per " + prezzo + "!"].concat(["Assegnato a " + chi + " per " + prezzo + "!", chi + " se lo porta a casa: " + prezzo + "!", "Uno, due, tre! " + chi + ", " + prezzo + "!", "Il martello cala: " + chi + ", " + prezzo + "!", "Venduto a " + chi + " per " + prezzo + "!", "È di " + chi + " per " + prezzo + "!", "Chiuso! A " + chi + " per " + prezzo + "!", "Battuto a " + chi + " per " + prezzo + "!"]));   // 💬 (15 dic 2026: più frasi)
   }
   // fantacalcio: due della stessa squadra nella stessa rosa, o il derby della città
   var DERBY = [["Inter", "Milan"], ["Roma", "Lazio"], ["Juventus", "Torino"], ["Genoa", "Sampdoria"]];
@@ -3562,7 +3593,7 @@
       // il banditore sfotte: chi rialza da solo, la follia (oltre metà dei crediti), il salto grosso
       var b = S.leader != null ? battutaOfferta(chi, d.prezzo, S.prezzo, d.leader === S.leader, d.budget, d.grosso || 3) : null;
       dice(b || (S.leader == null ? chi + " lo prende a " + d.prezzo + "! Chi offre di più?"
-        : [d.prezzo + " a " + chi + "!", d.prezzo + " da " + chi + "! Chi offre di più?", "Ho " + d.prezzo + " da " + chi + "!", d.prezzo + " a " + chi + ", e chi rilancia?"][d.prezzo % 4]));
+        : uguale(chi + "|" + d.prezzo + "|ril", [d.prezzo + " a " + chi + "!", d.prezzo + " da " + chi + "! Chi offre di più?", "Ho " + d.prezzo + " da " + chi + "!", d.prezzo + " a " + chi + ", e chi rilancia?"].concat([chi + " offre " + d.prezzo + "!", d.prezzo + "! Offre " + chi + "!", chi + " sale a " + d.prezzo + "!", chi + " porta l'offerta a " + d.prezzo + "!", "Offerta di " + chi + ": " + d.prezzo + "!", d.prezzo + " per " + chi + ", chi rilancia?", chi + " a " + d.prezzo + ", c'è qualcuno?", "Si sale a " + d.prezzo + " con " + chi + "!", chi + " dice " + d.prezzo + "! Chi va oltre?", d.prezzo + " da " + chi + ", avanti il prossimo!", "Rilancia " + chi + ": " + d.prezzo + "!", chi + " alza a " + d.prezzo + "!", d.prezzo + " sul piatto, firma " + chi + "!", chi + " ci mette " + d.prezzo + "!", "Siamo a " + d.prezzo + ", offre " + chi + "!", d.prezzo + " per " + chi + "! Si prosegue?", "Chi dice di più di " + chi + "? " + d.prezzo + "!", chi + " spinge a " + d.prezzo + "!", "Ora " + chi + " è a " + d.prezzo + ", chi sfida?", chi + " è a " + d.prezzo + "! Rilanciate!", "Sul tavolo " + d.prezzo + " di " + chi + "!", d.prezzo + ", " + chi + " ci crede! Chi segue?", chi + " sceglie " + d.prezzo + "! E gli altri?", d.prezzo + " per " + chi + ", e adesso?"]))));   // 💬 (15 dic 2026: 28 frasi invece di 4, uguali su tutti i telefoni)
     }
     S.leader = d.leader; S.prezzo = d.prezzo;
   }
@@ -3605,7 +3636,7 @@
     }
     S.kPiede = d.kPiede; S.mie = d.io != null ? d.mie : null;
     svuotaNodo(S.piede);
-    var n = S.notaP = document.createElement("p"); n.className = "sa-nota"; n.textContent = d.nota || "";
+    var n = S.notaP = document.createElement("p"); n.className = "sa-nota" + (d.nota === GUARDI_TX ? " as-guardi" : ""); n.textContent = d.nota || "";
     if (d.nota || d.kPiede != null) S.piede.appendChild(n);
     if (d.io == null && d.sel) S.piede.appendChild(d.sel);
     if (d.io != null && d.mie) d.mie.forEach(function (b) { S.piede.appendChild(b); });
@@ -3708,7 +3739,7 @@
   }
   function aggiornaSala(d) {
     var S = SALA; if (!S) return; S.ultimiDati = d;
-    S.info.textContent = d.info || "";
+    S.info.textContent = infoCorta(d.info);
     S.prezzoN.textContent = d.prezzo + " 💰";
     var capo = trova(d.persone, d.leader);
     S.chi.textContent = capo ? (d.io != null && capo.id === d.io ? "👑 è tua" : "di " + capo.nome) : "nessuna offerta";
@@ -4266,9 +4297,10 @@
     var c = d.carta, k = c ? c.nome + "|" + c.squadra : "";
     if (c && GRAF2.on && S.figK !== k) { S.figK = k; setTimeout(function () { if (S.figK === k && !aprendo(S)) preparaFigurina(S, c); }, 900); }   // (se le buste si stanno già aprendo la prepara l'apertura, nel momento fermo)
   }
+  function infoCorta(s) { s = s || ""; var i = s.indexOf(" · 1 per ruolo resta fuori"); return i < 0 ? s : s.slice(0, i + 26); }   // (➕ in 2 e 3: «presi · 1 per ruolo resta fuori», senza il resto, che si tagliava: il ruolo è già sulla maglia)
   function aggiornaStadio(d) {
     var S = STADIO; if (!S) return; S.ultimiDati = d; preparaStadio(S, d);
-    S.info.textContent = d.info || "";
+    S.info.textContent = infoCorta(d.info);
     d.persone.forEach(function (p) { S.squadre[p.id] = p; });
     // il calciatore sul maxischermo: cambia solo quando ne esce uno nuovo
     var c = d.carta, k = c ? c.nome + "|" + c.squadra + "|" + (d.giroCarta || "") : "";
@@ -4310,7 +4342,7 @@
       tempoDa(S, d, speaker);
     } else if (d.fase === "busta") {   // ✉️ si scrive la busta: il tempo che corre, lo speaker lo dice una volta
       tempoDa(S, d, function () {});
-      if (S.bustaK !== d.giro) { S.bustaK = d.giro; speaker(d.sp ? "⚔️ Spareggio! Riscrive solo chi era pari a " + d.sp + " 💰" : "✉️ Busta chiusa: scrivete in segreto quanto offrite"); }
+      if (S.bustaK !== d.giro) { S.bustaK = d.giro; speaker(d.sp ? "⚔️ Spareggio tra chi era a " + d.sp + " 💰" : "✉️ Busta chiusa: offrite in segreto"); }   // ✂️ (15 dic 2026: a 360 si tagliavano)
     } else fermaConta(S);
     if (d.apri) aperturaBuste(S, d.apri, d.io); else if (d.ruota) ruotina(S, d.ruota, d.io); else togliBuste(S);
     if (d.esito && d.esito.n !== S.esitoN) { S.esitoN = d.esito.n; return esitoStadio(S, d); }
@@ -4595,7 +4627,7 @@
   // fantacalcio: chi ha già il ruolo pieno, in breve (sotto l'avatar)
   function notaPieno(r) { return { P: "✔ POR pieno", D: "✔ DIF pieno", C: "✔ CEN pieni", A: "✔ ATT pieno" }[r] || "✔ ruolo pieno"; }   // (corto: sul telefono piccolo si tagliava)
   // fantacalcio: quanti posti delle rose sono già presi (per il contatore in alto)
-  function postiPresi(giocatori) { var n = 0; giocatori.forEach(function (g) { n += (g.kit || []).length; }); return n + "/" + (giocatori.length * 5) + " presi"; }
+  function postiPresi(giocatori) { var n = 0; giocatori.forEach(function (g) { n += (g.kit || []).length; }); return n + "/" + (giocatori.length * 5) + " presi" + (avanzoFanta(giocatori.length) ? " · 1 per ruolo resta fuori" : ""); }   // (➕ in 2 e 3 lo ricorda sempre)
   function chiaveVM(vm, carta) { return "vm|" + (vm.codice || "") + "|" + (vm.roundIdx != null ? vm.roundIdx : "") + "|" + (carta ? carta.nome : ""); }
   // (online, temi) la sala d'asta vista da questo telefono: il tuo avatar ha il numero giallo, i tuoi tasti in basso
   function salaAstaVM(t, vm, cb) {
@@ -4627,7 +4659,7 @@
       prezzo: v.offerta, leader: v.leader, persone: persone, io: myId || "—", mie: mie,
       kPiede: [a.n, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|"),   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       giro: a.giro, resta: a.resta, durata: SECONDI * 1000,
-      nota: !io ? "Stai guardando la partita" : !inGara ? "Hai già la tua carta di questo round" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
+      nota: !io ? GUARDI_TX : !inGara ? "Hai già la tua carta di questo round" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { cb.onPassa({ n: a.n }); },
       onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
@@ -4664,6 +4696,17 @@
     out._agg(o);
     return out;
   }
+  // 🔨 (15 dic 2026, ripasso: dopo «Aggiudicato!» i tasti sparivano e in basso restava un quarto di schermo verde vuoto) al loro posto, alti uguali,
+  // com'è andata e «arriva il prossimo»: spenti, niente da toccare; il calciatore dopo rimette i tasti veri nello stesso posto (niente salti)
+  var ESITO_PIENO = true;
+  // 👀 (15 dic 2026, ripasso: chi arriva tardi guardava 10-15 minuti con «Stai guardando la partita» piccolo in basso, senza sapere quando gioca)
+  var GUARDI_TX = "👀 Guardi questa partita · entri nella prossima";
+  function tastiEsito(el, e, myId) {
+    var mio = e.chiId != null && e.chiId === myId;
+    var b0 = el("button", { class: "btn btn-verde sa-grande as-esito-b", disabled: "disabled", text: e.tipo === "accollo" ? "🙅 Nessuno lo vuole" : "🔨 " + (mio ? "È tuo" : e.chiNome || "Aggiudicato") + " · " + e.prezzo + " 💰" });
+    var riga = el("div", { class: "as-salti" }, [ el("button", { class: "btn btn-fantasma as-esito-b", disabled: "disabled", text: "⏳ Arriva il prossimo calciatore…" }) ]);
+    return [b0, riga];
+  }
   // (online, fantacalcio) lo stadio visto da questo telefono
   function stadioVM(t, vm, cb) {
     if (vm.fase === "busta" || vm.fase === "apri" || vm.fase === "ruota") return stadioBusteVM(t, vm, cb);   // ✉️ le buste del fanta
@@ -4684,7 +4727,7 @@
       mandaTocco(cb, aa.nCarta, da, pr, ridisegna);
     };
     var mie = a ? tastiOfferta(el, { prezzi: prezzi, salti: SALTI_FANTA, max: max, guido: guido, primo: !v.leader, inGara: inGara && !hoPassato,
-      offri: offri, passa: function () { cb.onPassa({ n: a.nCarta }); } }) : [];
+      offri: offri, passa: function () { cb.onPassa({ n: a.nCarta }); } }) : (e && io && !t.guarda && ESITO_PIENO ? tastiEsito(el, e, myId) : []);
     var tardi = cb._tardi && Date.now() - cb._tardi < 3000;
     var persone = vm.giocatori.map(function (g, i) {
       var pieno = a ? (g.conta[a.ruolo] || 0) >= FANTA_SLOT[a.ruolo] : false, pass = !!a && a.passati.indexOf(g.id) >= 0;
@@ -4701,10 +4744,10 @@
       // ⏱️ (26 nov 2026, il proprietario da ospite: «lagga un pochino durante i rilanci») col mio tocco ancora per strada la barra del tempo riparte
       // SUBITO, come per chi tiene la partita (prima ripartiva solo quando tornava la foto: la barra scendeva ancora un attimo e poi saltava su)
       giro: a ? (v.inArrivo ? "t" + v.tk : a.giro) : null, ott: !!(a && v.inArrivo), resta: a ? (v.inArrivo ? FANTA_RILANCIO_MS : a.resta) : 0, durata: a && !v.inArrivo ? (a.durata || FANTA_RILANCIO_MS) : FANTA_RILANCIO_MS,   // (dopo ogni offerta il tempo è sempre FANTA_RILANCIO_MS)
-      kPiede: a ? [a.nCarta, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|") : null,   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
+      kPiede: a ? [a.nCarta, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|") : e && io && !t.guarda && ESITO_PIENO ? "es|" + e.n : null,   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       esito: e ? { n: e.n, nCarta: e.nCarta, tipo: e.tipo, motivo: e.motivo || "", chiId: e.chiId, chiNome: e.chiNome, carta: e.carta, prezzo: e.prezzo } : null,
-      avviso: a ? avvisoFanta(a.ultimoDuello, a.ultimaChiamata, a.ruolo) : "",
-      nota: !a ? "" : !io ? "Stai guardando la partita" : !inGara ? "Hai già " + (a.ruolo === "C" ? "i 2 centrocampisti" : "il " + ru.nome.toLowerCase()) + " in rosa" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
+      avviso: a ? avvisoFanta(a.ultimoDuello, a.ultimaChiamata, a.ruolo) || a.fuori || "" : "",
+      nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? "Hai già " + (a.ruolo === "C" ? "i 2 centrocampisti" : "il " + ru.nome.toLowerCase()) + " in rosa" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { if (a) cb.onPassa({ n: a.nCarta }); },
       onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
@@ -4729,11 +4772,11 @@
     var mie = inGara ? tastiBustaF(el, mia, min, max, sp, function (q) { cb.onBustaF({ n: B.n, q: q }); ridisegna(); }) : [];
     stadio(t, {
       chiave: "fo|" + (vm.codice || "") + "|" + (vm.sessione || ""), fase: vm.fase,
-      info: (vm.presi ? vm.presi + " · " : "") + (B ? (sp ? "⚔️ Spareggio · " : "✉️ Busta chiusa · ") + ru.nome : Ap ? "✉️ Si aprono le buste" : "🎡 Sorteggio") + (vm.presi ? "" : " · " + vm.restano + " in mazzo"),
+      info: (vm.presi ? vm.presi + " · " : "") + (B ? (sp ? "⚔️ " : "✉️ ") + ru.nome : Ap ? "✉️ Si aprono le buste" : "🎡 Sorteggio") + (vm.presi ? "" : " · " + vm.restano + " in mazzo"),
       carta: carta, giroCarta: X.nCarta, prezzo: 0, base: false, leader: null, budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "", pupillo: pupilloCarta(vm.giocatori, carta),
       persone: persone, io: myId || "—", mie: mie, giro: B ? "b" + B.n : null, resta: B ? B.resta : 0, durata: B ? B.durata : 0, puoPassare: false,
       kPiede: B ? ["bf", B.n, inGara ? 1 : 0, mia && mia.chiusa ? 1 : 0, mia && mia.q != null && mia.chiusa ? mia.q : ""].join("|") : "bf", esito: null, avviso: "", sp: sp, apri: Ap ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ap) : null, ruota: Ru ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ru) : null,
-      nota: !B ? "" : !io ? "Stai guardando la partita" : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : "il " + (ru.nome || "").toLowerCase()) + " in rosa")
+      nota: !B ? "" : !io ? GUARDI_TX : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : "il " + (ru.nome || "").toLowerCase()) + " in rosa")
         : mia.chiusa ? "" : (sp ? "⚔️ Eravate pari a " + sp + " 💰: almeno " + min + " per prenderlo" : "✉️ Scrivi in segreto quanto offri: vince la più alta") + " · hai " + io.crediti + " 💰, max " + Math.max(0, max),
       onRilancia: function () {}, onPassa: function () {},
       onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
@@ -6305,6 +6348,10 @@
   function fraseGolDi(kind, seme, chi) { var l = FRASI_GOL[kind] || []; if (chi && FRASI_ALTO[kind] && (window.SG_FANTA_ALTEZZE || {})[chi] >= ALTO_CM) l = l.concat(FRASI_ALTO[kind]); return frase(l, seme); }
   var FRASI_OCC = { palo: ["😱 PALO!", "😱 CHE SFORTUNA, IL PALO!"], traversa: ["😱 TRAVERSA!", "😱 COLPISCE LA TRAVERSA!"], fuori: ["💨 FUORI DI POCO!", "💨 SFIORA IL PALO!"],
     alto: ["💨 ALTO SOPRA LA TRAVERSA!", "💨 TROPPO ALTO!"], parata: ["🧤 CHE PARATA!", "🧤 PARATA!", "🧤 IL PORTIERE DICE DI NO!"], linea: ["🦵 SALVATAGGIO SULLA LINEA!"] };
+  // 💬 (15 dic 2026, ripasso: in una serata le occasioni ripetevano i 12 titoli di sempre, quasi 30 volte) le frasi in più, scritte da un aiutante e rilette:
+  // dicono solo com'è andata (mai come la ferma il portiere: quello lo dice la scena), niente squadre né tifosi; scelte col seme, uguali su tutti i telefoni
+  var FRASI_OCC_PIU = {"parata":["🧤 CHE RIFLESSI!","🧤 MIRACOLO DEL PORTIERE!","🧤 SI OPPONE IL PORTIERE!","🧤 PORTIERE SUPERLATIVO!","🧤 RIFLESSI DA GATTO!","🧤 CI ARRIVA IL PORTIERE!","🧤 INTERVENTO DA CAMPIONE!","🧤 UN MURO IN PORTA!","🧤 ECCO IL MIRACOLO!","🧤 PORTA BLINDATA!","🧤 CHE INTERVENTO!","🧤 GRANDE REAZIONE!","🧤 LO FERMA IL PORTIERE!","🧤 SALVA TUTTO IL PORTIERE!"],"palo":["😱 PALO PIENO!","😱 IL PALO DICE NO!","😱 CHE BEFFA, IL PALO!","😱 PALO CLAMOROSO!","😱 PALO, CHE RIMPIANTO!","😱 IL PALO LO NEGA!","😱 UN PALO DA BRIVIDI!"],"traversa":["😱 TRAVERSA PIENA!","😱 BOTTA ALLA TRAVERSA!","😱 LA TRAVERSA TREMA!","😱 TRAVERSA, CHE BEFFA!","😱 LA TRAVERSA DICE NO!","😱 TRAVERSA CLAMOROSA!"],"fuori":["💨 DI POCO A LATO!","💨 FUORI, CHE PECCATO!","💨 RADE IL PALO, FUORI!","💨 PER UN SOFFIO FUORI!","💨 A LATO, DI UN NIENTE!","💨 FUORI DI UN PELO!","💨 SFILA ACCANTO AL PALO!","💨 LA PALLA SFILA FUORI!"],"alto":["💨 VOLA SOPRA LA TRAVERSA!","💨 CALCIO TROPPO ALTO!","💨 OLTRE LA TRAVERSA!","💨 PALLONE IN TRIBUNA!","💨 UN MISSILE IN CIELO!","💨 SOPRA, DI UN SOFFIO!"],"linea":["🦵 LA SPAZZA SULLA LINEA!","🦵 SALVATO SULLA LINEA!","🦵 DIFENSORE SULLA LINEA!","🦵 SVENTA SULLA LINEA!","🦵 LA TOGLIE DALLA LINEA!","🦵 RECUPERO SULLA LINEA!"]};
+  Object.keys(FRASI_OCC_PIU).forEach(function (k) { FRASI_OCC[k] = FRASI_OCC[k].concat(FRASI_OCC_PIU[k]); });
   var BELLEZZA = { fascia: 6, adue: 7, tikitaka: 6, sponda: 5, centrovuota: 9, lampo: 6, cambio: 4, rovesciata: 10, centrocampo: 10, olimpico: 9, portiere: 9, cucchiaio: 7, punizione: 6, fuori: 5, slalom: 5, pallonetto: 5, contro: 4, unodue: 3, cross: 3, angolo: 3, ribattuta: 2, tapin: 1, rig: 1, incrocio: 7, ultimo: 6, testa: 4, assedio: 4, miracolo: 3, mischia: 2,
     volee: 7, tuffo: 6, giro: 6, tre: 4, filtrante: 4, secondopalo: 3, rasoterra: 3, presa: 3, muro: 2, vuota: 1, corta: 1, glt: 6, pressing: 3, laterale: 3, papera: 2 };
   function frase(l, seme) { return l && l.length ? l[Math.abs(seme) % l.length] : ""; }
@@ -6515,7 +6562,8 @@
         passi.push({ avviso: ["✅ GOL CONVALIDATO!", { fuorigioco: "posizione regolare", fallo: "nessun fallo in attacco", mano: "nessun tocco di mano" }[e.varOk] || "il VAR conferma"], ms: 1100, resta: true });
         passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); festaVar("A", 0); }, ms: T[3], resta: true, gufoEsito: true });
       }
-    } else passi.push({ ms: T[3], resta: true, stacco: !!x.stacco && !nega });   // (l'esito resta un po')   // 📺 (nei gol decisivi: lo stacco sulla panchina, nello stesso tempo)
+    } else if (STACCO_RARO && x.stacco && !nega) { passi.push({ ms: T[3], resta: true }); passi.push({ ms: STACCO_MS, resta: true, stacco: true }); }   // 📺 (lo stacco raro: dopo l'esito di sempre, abbastanza da capirlo)
+    else passi.push({ ms: T[3], resta: true, stacco: !!x.stacco && !nega });   // (l'esito resta un po')   // 📺 (nei gol decisivi: lo stacco sulla panchina, nello stesso tempo)
     }
     function esegui(i) {
       if (!vivoRivela(R)) return;
@@ -6755,6 +6803,12 @@
   function frecciaVoto(g, d) { if (!d || !g.fr) return; var tok = g.frTok = (g.frTok || 0) + 1; g.fr.textContent = d > 0 ? "↑" : "↓"; g.fr.className = "st-gio-fr " + (d > 0 ? "su" : "giu"); rianima(g.fr, "on"); setTimeout(function () { if (g.frTok === tok) g.fr.textContent = ""; }, 1700); }   // (poi sparisce: nei quadretti stretti serve il posto)
   // i quadretti in ordine, la 👑 su chi è in testa e (nella Zona Cesarini) il sorpasso e le scritte di cosa serve a ognuno
   function riordinaGiornata(R, x, muto) {
+    if (R.coperti) {   // 🙈 (vedi PUNTI_COPERTI) la 👑 si conta (per i conti di dopo) ma niente si muove né si dice
+      var lc = listaGio(R).sort(perTotale), pc = lc[0], tc = pc ? totGio(pc) : 0, pac = lc.filter(function (g) { return totGio(g) === tc; });
+      var cc = pac.length > 1 && R.capoId != null && pac.some(function (g) { return g.r.id === R.capoId; }) ? R.capoId : pc && pc.r.id;
+      if (lc.length > 1 && cc !== R.capoId) { R.capoId = cc; R.capi.push({ x: x || null, id: cc, m: x && x.e ? x.e.m : 0 }); }
+      return;
+    }
     ordinaGiornata(R, perTotale);
     var l = listaGio(R).sort(perTotale), primo = l[0], tot = primo ? totGio(primo) : 0, pari = l.filter(function (g) { return totGio(g) === tot; });
     var capo = pari.length > 1 && R.capoId != null && pari.some(function (g) { return g.r.id === R.capoId; }) ? R.capoId : primo && primo.r.id;   // (a pari punti la corona resta dov'era)
@@ -6770,6 +6824,7 @@
   }
   // ⏳ cosa serve a ognuno, guardando SOLO i punti di adesso (mai «hai perso»: anche il miracolo è possibile). Un gol vale circa 3,5
   function scritteZona(R) {
+    if (R.coperti) return;
     var l = listaGio(R).sort(perTotale), top = l.length ? totGio(l[0]) : 0, terzo = l.length >= 4 ? totGio(l[2]) : null, cols = R.gioCols || 4;
     l.forEach(function (g, i) {
       var gap = top - totGio(g), n = gap <= 0 ? 0 : terzo != null && i >= 3 && gap >= 3.5 && terzo - totGio(g) < 3.5 ? -1 : gap < 3.5 ? 1 : gap < 7 ? 2 : 3;
@@ -6795,10 +6850,17 @@
     striscia(R, l.length === 1 ? "📻 Interrompo! Gol " + dove[0] + " · " + sigla(y.P.c) + " " + y.e.r[0] + "-" + y.e.r[1] + " " + sigla(y.P.f) : "📻 Interrompo! Gol " + dove.slice(0, 2).join(" e ") + "!", "radio");
     FX.radio();
   }
+  // 🙈 I PUNTI COPERTI DAL 75' (15 dic 2026, giro 2, strada a; il proprietario: «sono assolutamente d'accordo»): nei quadretti in alto dal 75' niente
+  // totali («?»), niente 👑, niente cambi di posto, niente frecce dei voti, niente «📌 resisti / 🔥 1 gol», niente «🔁 SORPASSO», niente «momento che ha
+  // deciso» né ribaltone prima delle pagelle; le schede dal vivo coi voti coperti. I gol e gli eventi si vedono come prima: si copre solo il conto. I conti
+  // (R.capi, i trofei) vanno avanti uguali, solo non si vedono. Si scopre tutto con le pagelle finali (dal peggiore al migliore). PUNTI_COPERTI = false: come prima
+  var PUNTI_COPERTI = true;
+  function copriPunti(R) { if (!PUNTI_COPERTI || R.coperti) return; R.coperti = true; R.radice.classList.add("ptc"); listaGio(R).forEach(function (g) { if (g.zn) g.zn.textContent = (R.gioCols || 4) <= 2 ? "🙈 alle pagelle" : "🙈"; }); }
+  function scopriPunti(R) { if (!R || !R.coperti) return; R.coperti = false; R.radice.classList.remove("ptc"); }
   // ⏳ il 75': la Zona Cesarini (sempre, in ogni giornata: non dice niente di quello che succederà). I voti di adesso nei quadretti
   function zonaCesarini(R, poi) {
     if (!vivoRivela(R)) return;
-    R.zona = true; R.zitto = false; R.minBat = 75; R.radice.classList.add("zona"); R.provaM = "zona cesarini";
+    R.zona = true; R.zitto = false; R.minBat = 75; R.radice.classList.add("zona"); R.provaM = "zona cesarini"; copriPunti(R);
     if (!inRitardo(R)) follaVolume(0.035);
     battito(R, 0);
     listaGio(R).forEach(function (g) { var d = 0; g.r.gio.cal.forEach(function (c, k) { if (c.v75 != null) { d += c.v75 - g.vv[k]; g.vv[k] = c.v75; } }); if (d) frecciaVoto(g, d); g.pt.textContent = numFanta(totGio(g)); });
@@ -6807,7 +6869,7 @@
     provaPiano(R, "zona");
     R.az.umore("pieno", null, true); R.az.fermo(null); R.risN.forEach(function (q) { q.nodo.classList.remove("ora"); });   // 🚁 (10 dic 2026, il proprietario: lo stadio dall'alto solo all'inizio, all'intervallo e alla fine)
     barraTesto(R, "75'", "⏳ Zona Cesarini"); orologio(R, 75);
-    avvisoCampo(R, 50, ["⏳ ZONA CESARINI", "dal 75' ogni momento può cambiare tutto", "📌 in testa · 🔥 vi serve 1 gol · 💪 2 · 🙏 un miracolo"]);
+    avvisoCampo(R, 50, ["⏳ ZONA CESARINI", "dal 75' ogni momento può cambiare tutto", R.coperti ? "🙈 da adesso i punti si scoprono alle pagelle" : "📌 in testa · 🔥 vi serve 1 gol · 💪 2 · 🙏 un miracolo"]);
     if (!inRitardo(R)) FX.gong();
     riordinaGiornata(R, null, false);
     R.dopo(dur, function () { if (!vivoRivela(R)) return; viaAvviso(R); R.dopo(200, poi); });
@@ -6865,7 +6927,7 @@
     // 🎬 se chi vince è passato in testa nella Zona Cesarini, si rivede QUEL momento (l'ultimo in cui è passato davanti)
     // (solo quello che si è visto: l'ultimo cambio di testa, se è arrivato dal 75' con un momento da rivedere; mai le pagelle che verranno)
     var w = R.capoId, dec = null, ult = (R.capi || [])[(R.capi || []).length - 1];
-    if (ult && ult.id === w && ult.x && ult.x.sc && ult.m >= 75 && /^(gol|rig|aut|occ)$/.test(ult.x.sc.tipo || "")) dec = ult;
+    if (ult && ult.id === w && ult.x && ult.x.sc && ult.m >= 75 && /^(gol|rig|aut|occ)$/.test(ult.x.sc.tipo || "") && !R.coperti) dec = ult;   // (🙈 coi punti coperti mai: direbbe chi vince)
     if (dec) b = { x: dec.x, dec: true };
     if (!b || !b.x.sc || !vivoRivela(R)) return poi();
     var x = b.x, e = x.e, q = x.chi.filter(function (y) { return y.t === "gol"; })[0], sc = {};
@@ -6920,17 +6982,17 @@
     pagSopra(R, pag, false);
     pag.appendChild(el("div", { class: "st-pag-tit", text: "📋 I calciatori di " + r.nome + (R.gk != null ? " · " + (R.gk + 1) + "ª giornata" : " · adesso") }));   // (🏆 3 giornate: i punti di questa giornata; i sommati sono nel quadretto)
     if (STAG_ATT && STAGIONI[STAG_ATT]) pag.appendChild(el("div", { class: "st-pf-anno", text: "⚽ " + STAGIONI[STAG_ATT].nome }));
-    pag.appendChild(el("div", { class: "st-pf-testa" }, [ el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), el("b", { class: "st-pf-tot", text: numFanta(totGio(g) - (g.base || 0)) }) ]));
+    pag.appendChild(el("div", { class: "st-pf-testa" }, [ el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), el("b", { class: "st-pf-tot", text: R.coperti ? "?" : numFanta(totGio(g) - (g.base || 0)) }) ]));
     var lista = el("div", { class: "st-pf-lista" });
     lista.appendChild(el("div", { class: "st-pf st-pf-int" }, [ el("i"), el("i"), el("i"), el("small", { text: "voto" }), el("small", { text: "fantavoto" }) ]));
     r.kit.forEach(function (cp, k) {
       lista.appendChild(el("div", { class: "st-pf on" }, [ el("span", { class: "as-rb as-rb-" + cp.ruolo, text: (FANTA_RUOLI[cp.ruolo] || {}).breve || "" }), GRAF2.on ? bustoNodo(cp, 50, "st-pf-busto") : el("i"),
         el("div", { class: "st-pf-nome" }, [ el("b", { text: nomeCampo(cp.nome) }), el("div", { class: "st-pf-sq" }, [ el("span", { text: cp.squadra }), bonusIcone(el("em", { class: "st-pf-ic" }), g.ic[k] || "") ]) ]),
-        el("div", { class: "st-pf-v " + classeVoto(g.vv[k]) }, [ el("b", { text: numFanta(g.vv[k]) }) ]),
-        el("div", { class: "st-pf-fv" }, [ el("b", { text: numFanta(g.vv[k] + g.bon[k]) }) ]) ]));
+        el("div", { class: "st-pf-v " + (R.coperti ? "" : classeVoto(g.vv[k])) }, [ el("b", { text: R.coperti ? "?" : numFanta(g.vv[k]) }) ]),
+        el("div", { class: "st-pf-fv" }, [ el("b", { text: R.coperti ? "?" : numFanta(g.vv[k] + g.bon[k]) }) ]) ]));
     });
     pag.appendChild(lista);
-    pag.appendChild(el("div", { class: "st-pag-nota", text: "tocca per chiudere" }));
+    pag.appendChild(el("div", { class: "st-pag-nota", text: R.coperti ? "🙈 i punti si scoprono alle pagelle · tocca per chiudere" : "tocca per chiudere" }));
     adattaScheda(R, pag, r.kit.length);
     pag.onclick = function () { chiudiLive(R, tok); };
     void pag.offsetWidth; pag.classList.add("on");
@@ -6995,7 +7057,7 @@
       return;
     }
     var minimoMs = Math.max(1500, minimo || 0), gia = ((R.opz.passi || {})[quale] || 0) >= n;   // (gia: lui è già più avanti)
-    var chi = R.opz.nomeCapo || "chi tiene la partita", w = R.el("div", { class: "st-pag-attesa", text: gia ? "▶ Si va avanti tra " + Math.ceil(minimoMs / 1000) + "…" : "⏳ Aspettiamo " + chi + "… (" + resta + ")" });
+    var chi = R.opz.nomeCapo || "chi tiene la partita", w = R.el("div", { class: "st-pag-attesa", text: gia ? "▶ Si va avanti tra " + Math.ceil(minimoMs / 1000) + "…" : "⏳ Aspettiamo " + chi + "…" + contaUguale(resta) });
     nodo.appendChild(w);
     (function guarda() { R.timer.push(setTimeout(function () {
       if (fatto || mio !== R.passoTok || !vivoRivela(R)) return;
@@ -7005,20 +7067,53 @@
         if (letto >= minimoMs) return avanti(false);
         w.textContent = "▶ Si va avanti tra " + Math.max(1, Math.ceil((minimoMs - letto) / 1000)) + "…"; return guarda();
       }
-      if (ora > visto) { visto = ora; resta = secondi + 10; ultimo = Date.now(); w.textContent = "⏳ Aspettiamo " + chi + "… (" + resta + ")"; }   // (lui c'è e sta sfogliando: il conto riparte)
+      if (ora > visto) { visto = ora; resta = secondi + 10; ultimo = Date.now(); w.textContent = "⏳ Aspettiamo " + chi + "…" + contaUguale(resta); }   // (lui c'è e sta sfogliando: il conto riparte)
       if ((R.opz.passi || {}).libero) { fatto = true; R.passoTok++; if (w.parentNode) w.parentNode.removeChild(w); return passoCapo(R, nodo, quale, n, secondi, vai); }   // (non guida più lui: «Avanti ▶» mio)
-      if (Date.now() - ultimo >= 1000) { ultimo += 1000; resta--; w.textContent = "⏳ Aspettiamo " + chi + "… (" + Math.max(0, resta) + ")"; if (resta <= 0) return avanti(false); }
+      if (Date.now() - ultimo >= 1000) { ultimo += 1000; resta--; w.textContent = "⏳ Aspettiamo " + chi + "…" + contaUguale(resta); if (resta <= 0) return avanti(false); }
       guarda();
     }, 250)); })();
   }
+  // ⏱️ (15 dic 2026, ripasso: chi tiene la partita leggeva «Avanti ▶ (25)», gli altri «Aspettiamo Paky… (35)»: sembrava un errore) gli altri hanno 10 secondi
+  // di riserva (se lui sparisce si va avanti da soli): il numero che vedono è lo stesso suo; finita la riserva niente numero
+  function contaUguale(resta) { return resta > 10 ? " (" + (resta - 10) + ")" : ""; }
   function classeVoto(v) { return v >= 7 ? "v7" : v >= 6.5 ? "v65" : v >= 6 ? "v6" : v >= 5.5 ? "v55" : "v5"; }
   function numPv(el, x) { return el("b", { text: numFanta(x) }); }   // (13 nov 2026: tutti della stessa misura, --pvf)
+  // ✂️ NIENTE NOMI TAGLIATI NELLE PAGELLE (15 dic 2026, il Cervello: «Tiago Gabr…», «Bellano…», «McTomin…» a 412 con 5 colonne). Il nome prima si
+  // stringe (fino al 72%), poi, se ha più parole, va su due righe (fino al 60%), poi solo si stringe (fino al 50%). Si rimisura quando il carattere vero è
+  // pronto e un attimo dopo (prima misurava a volte col carattere di riserva o prima che la pagella avesse la sua misura, e non stringeva niente)
+  function nomeIntero(e) {
+    e.style.fontSize = ""; e.style.whiteSpace = ""; e.style.lineHeight = ""; e.style.textOverflow = "";
+    if (!e.clientWidth || e.scrollWidth <= e.clientWidth + 1) return;
+    var f0 = parseFloat(getComputedStyle(e).fontSize) || 10, f = f0, fuori = function () { return e.scrollWidth > e.clientWidth + 1 || (e.style.whiteSpace && e.scrollHeight > Math.ceil(f * 2.3)); };
+    while (fuori() && f > f0 * 0.72) { f -= 0.5; e.style.fontSize = f + "px"; }
+    if (fuori() && /\s/.test(e.textContent.trim())) { e.style.whiteSpace = "normal"; e.style.lineHeight = "1.02"; e.style.textOverflow = "clip"; f = f0; e.style.fontSize = f + "px"; while (fuori() && f > f0 * 0.6) { f -= 0.5; e.style.fontSize = f + "px"; } if (fuori()) { e.style.whiteSpace = ""; e.style.lineHeight = ""; e.style.textOverflow = ""; } }
+    while (fuori() && f > Math.max(6.5, f0 * 0.5)) { f -= 0.5; e.style.fontSize = f + "px"; }
+  }
+  // ✂️ (15 dic 2026, secondo giro) la misura col codice arrivava a volte nel momento sbagliato («Pinamo…», «Cambia…» a 360): ora lo fa lo STILE
+  // (NOMI_CSS): ogni casella è un contenitore e il nome prende la grandezza che ci sta, dalle sue lettere (--nl: la parola più lunga); i nomi di più parole
+  // (su due righe no: cambiava l'altezza delle rose e con lei quante stanno in una pagina; prova pf1). Non dipende da quando si misura, né dal carattere caricato dopo
+  var NOMI_CSS = true;
+  function largoNome(p) {   // (quanto è larga una parola, in «lettere normali»: m e w larghe, i e l strette, le maiuscole un po' di più)
+    var u = 0; for (var i = 0; i < p.length; i++) { var ch = p.charAt(i); u += /[mw]/.test(ch) ? 1.6 : /[MW]/.test(ch) ? 1.75 : /[ijlI.,':|!]/.test(ch) ? 0.5 : /[tfr]/.test(ch) ? 0.75 : /[A-Z]/.test(ch) ? 1.2 : /[-\s]/.test(ch) ? 0.6 : 1.02; }
+    return Math.round(u * 10) / 10;
+  }
+  function nomePv(el, nome) {
+    var t = nomeCampo(nome), lung = largoNome(t);   // (tutto il nome su una riga: l'altezza della casella resta sempre la stessa, così le pagine non cambiano)
+    return NOMI_CSS ? el("span", { class: "nm", style: "--nl:" + Math.max(lung, 4), text: t }) : el("span", { text: t });
+  }
+  function nomiPv(pag) {
+    if (!PAG_PIENE || !pag || NOMI_CSS) return;
+    var tutti = function () { [].forEach.call(pag.querySelectorAll(".st-pv>span"), nomeIntero); };
+    tutti();
+    if (!pag.__nomiDopo) { pag.__nomiDopo = 1; setTimeout(function () { pag.__nomiDopo = 0; tutti(); }, 350); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(tutti); } catch (e) {} }
+  }
   function misuraPv(pag) {   // la misura dei voti: «10,5» deve stare nella metà della casella (uguale per tutti i voti, su questo telefono)
-    var c = pag.querySelector(".st-pv-c"), b = c && c.querySelector("b"); if (!b || !c.clientWidth) return;
+    var c = pag.querySelector(".st-pv-c"), b = c && c.querySelector("b"); if (!b || !c.clientWidth) return nomiPv(pag);
     var cs = getComputedStyle(b), cv = misuraPv.cv || (misuraPv.cv = document.createElement("canvas").getContext("2d"));
     cv.font = cs.fontWeight + " 100px " + cs.fontFamily; var lw = (cv.measureText("10,5").width - 100 * 0.02 * 4) / 100;
-    var fs = Math.max(9, Math.min(pcLargo() ? 36 : 17.5, Math.floor((c.clientWidth - 3) / Math.max(1, lw) * 2) / 2));
+    var fs = Math.max(9, Math.min(pcLargo() ? 36 : pag.classList.contains("maxi") ? 30 : pag.classList.contains("grande") ? 23 : 17.5, Math.floor((c.clientWidth - 3) / Math.max(1, lw) * 2) / 2));
     if (pag.__pvf !== fs) { pag.__pvf = fs; pag.style.setProperty("--pvf", fs + "px"); }
+    nomiPv(pag);
     [].forEach.call(pag.querySelectorAll(".st-pv-ic"), function (e) { e.style.fontSize = ""; e.style.whiteSpace = ""; var f = parseFloat(getComputedStyle(e).fontSize) || 10; while (e.scrollWidth > e.clientWidth + 1 && f > 9) { f -= 0.5; e.style.fontSize = f + "px"; } if (e.scrollWidth > e.clientWidth + 1) e.style.whiteSpace = "normal"; });   // (🧾 tanti simboli: prima tutti un po' più piccoli, poi a capo; mai tagliati)   // (bonus e malus: tutti visibili)
   }
   // 📄 (18 nov 2026, il proprietario: «a volte stanno tutte in una pagina e a volte no»: si misurava UNA rosa sola, e quando i simboli dei bonus
@@ -7027,12 +7122,13 @@
   var PAG_STRETTE = ["", "stretta", "strettissima"];
   function pagineRose(pag, blocchi, tM, bM, base) {   // base: la classe della pagina («st-pag» o «st-pag fin»). Torna { per: rose per pagina, liv }
     var n = blocchi.length, scelta = null, voluto = n;   // (voluto: quante per pagina; fino a 6 tutte, se no quelle che ci stanno senza bonus: sempre le stesse su questo telefono)
-    for (var li = 0; li < PAG_STRETTE.length; li++) {
-      var liv = PAG_STRETTE[li]; svuotaNodo(pag); pag.className = base + (liv ? " " + liv : "");
+    var livelli = (PAG_PIENE && n <= 4 ? PAG_GRANDI : []).concat(PAG_STRETTE);   // 📋 (15 dic 2026: con poche rose prima si provano le misure grandi, se ci stanno tutte in una pagina)
+    for (var li = 0; li < livelli.length; li++) {
+      var liv = livelli[li], grande = PAG_GRANDI.indexOf(liv) >= 0; svuotaNodo(pag); pag.className = base + (liv ? " " + liv : "");
       pag.appendChild(tM); blocchi.forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); misuraPv(pag);
       var cs = getComputedStyle(pag), gap = parseFloat(cs.rowGap) || 7, hTot = pag.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
       var libero = hTot - tM.offsetHeight - bM.offsetHeight - (parseFloat(getComputedStyle(bM).marginBottom) || 0) - 2 * gap, h = blocchi.map(function (b) { return b.offsetHeight; }), per = 1;   // (le misure vere: mai quelle dell'animazione che fa entrare le rose)
-      if (!li && n > 6) {   // (una rosa senza bonus: la misura che non cambia da una partita all'altra)
+      if (!liv && n > 6) {   // (una rosa senza bonus: la misura che non cambia da una partita all'altra)
         var rif = blocchi[0].cloneNode(true); [].forEach.call(rif.querySelectorAll(".st-pv-ic"), function (e) { e.textContent = ""; e.style.cssText = ""; }); pag.appendChild(rif); var hR = rif.offsetHeight; pag.removeChild(rif);
         voluto = 1; for (var q = n; q >= 1; q--) { var qq = Math.ceil(n / Math.ceil(n / q)); if (qq * hR + (qq - 1) * gap <= libero + 0.5) { voluto = qq; break; } }
       }
@@ -7042,6 +7138,7 @@
         if (ok) { per = kk; break; }
       }
       if (per > voluto) per = voluto;   // (mai più rose per pagina di quelle volute: le pagine non cambiano coi bonus)
+      if (grande && per < n) continue;   // (le misure grandi solo se tutte le rose stanno in una pagina)
       if (!scelta || per > scelta.per) scelta = { per: per, liv: liv };
       if (per >= voluto) break;
     }
@@ -7051,6 +7148,7 @@
   function pagelle(R, titolo, poi) {   // tutte le rose in pagina (a gruppi, se non ci stanno): ogni calciatore col suo voto
     var gs = listaGio(R).sort(perTotale), pag = R.pag, el = R.el, pagine = [], k = 0;
     // 📏 (15 nov 2026) tutta l'altezza della giornata, quadretti compresi (le pagelle ci stanno sopra); quante rose per pagina: misurando una rosa vera
+    if (PAG_PIENE && R.az) { R.az.umore(R.az.umoreM || "pieno", null, true); R.az.fermo(null); viaAvviso(R); }   // 📋 (15 dic 2026: sotto le pagelle il campo disegnato, mai lo stadio dall'alto)
     pag.style.top = "8px"; pagLibera(pag); svuotaNodo(pag); pag.className = "st-pag"; if (R.gio) R.gio.classList.add("pag-int");   // (i quadretti dei punteggi spariscono: i punti sono nelle pagelle)
     var tM = el("div", { class: "st-pag-tit", text: titolo + " · 1/2" }), bM = el("button", { class: "btn st-pag-av", text: "Avanti ▶ (25)" });
     var scI = pagineRose(pag, gs.map(function (g, j) { return blocco(g, j); }), tM, bM, "st-pag"), per = scI.per; R.livInt = scI.liv;   // 📄 (tutte le rose misurate)
@@ -7059,7 +7157,7 @@
     function blocco(g, j) {
         var voti = g.r.kit.map(function (c, kk) {
           var vv = g.vv[kk], b = g.bon[kk];
-          return el("div", { class: "st-pv " + classeVoto(vv) }, [ el("i", { class: "as-rb-" + c.ruolo }), el("span", { text: nomeCampo(c.nome) }),
+          return el("div", { class: "st-pv " + classeVoto(vv) }, [ el("i", { class: "as-rb-" + c.ruolo }), nomePv(el, c.nome),
             el("div", { class: "st-pv-num" }, [ el("div", { class: "st-pv-c" }, [ numPv(el, vv), el("small", { text: "voto" }) ]),   // (il voto e, accanto, il fantavoto: grandi uguali)
               el("div", { class: "st-pv-c fv" }, [ numPv(el, vv + b), el("small", { text: "fanta" }) ]) ]),
             bonusIcone(el("em", { class: "st-pv-ic" }), g.ic[kk] || "") ]);
@@ -11072,22 +11170,26 @@
     // per la festa (tabelloni luminosi ai lati coi colori di chi segna; la curva coi tifosi tolta il 6 nov). Disegni leggeri,
     // il velo del meteo preparato una volta sola
     function sopraCampo(sc, p, w, h) {
-      var t = Date.now() / 1000, i, x, y;
+      var t = Date.now() / 1000, i, x, y, nM;   // (🌦️ 15 dic 2026: gocce e fiocchi in proporzione alla larghezza: sul computer erano radi, disegnati per il telefono)
       if (sc.meteo === "pioggia") {
         ctx.fillStyle = "rgba(20,32,60,.26)"; ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = "rgba(210,225,255,.5)"; ctx.lineWidth = 1; ctx.lineCap = "round"; ctx.beginPath();
-        for (i = 0; i < 90; i++) { var l = 8 + (i % 5) * 3; x = ((i * 97.3) + t * 40) % (w + 20) - 10; y = ((i * 57.7) + t * (520 + (i % 4) * 60)) % (h + 30) - 15; ctx.moveTo(x, y); ctx.lineTo(x - l * 0.25, y + l); }
+        for (i = 0, nM = Math.round(90 * Math.max(1, Math.min(3, w / 412))); i < nM; i++) { var l = 8 + (i % 5) * 3; x = ((i * 97.3) + t * 40) % (w + 20) - 10; y = ((i * 57.7) + t * (520 + (i % 4) * 60)) % (h + 30) - 15; ctx.moveTo(x, y); ctx.lineTo(x - l * 0.25, y + l); }
         ctx.stroke();
       } else if (sc.meteo === "nebbia") {
-        if (!A.nebbia || A.nebbia.width !== Math.round(w)) {
-          A.nebbia = document.createElement("canvas"); A.nebbia.width = Math.round(w); A.nebbia.height = Math.round(h); var c = A.nebbia.getContext("2d");
-          for (i = 0; i < 8; i++) { var gx = (i * 83) % w, gy = (i * 131) % h, g = c.createRadialGradient(gx, gy, 10, gx, gy, w * 0.4); g.addColorStop(0, "rgba(230,235,240,.38)"); g.addColorStop(1, "rgba(230,235,240,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); }
-          var nb = c.createLinearGradient(0, 0, 0, h); nb.addColorStop(0, "rgba(225,230,236,.6)"); nb.addColorStop(0.5, "rgba(225,230,236,.18)"); nb.addColorStop(1, "rgba(225,230,236,.5)"); c.fillStyle = nb; c.fillRect(0, 0, w, h);
+        // 🌫️ (15 dic 2026, il proprietario: «la nebbia… non prende i lati destra e sinistra, perché secondo me era stata disegnata per lo schermo che c'era prima»)
+        // col campo da bordo a bordo si vedeva la striscia senza nebbia che lasciava il suo ondeggiare (8 px) e a destra c'erano meno banchi: ora il velo è più
+        // largo dello schermo di NB_M per lato (ondeggia senza scoprire niente) e i banchi sono sparsi su tutta la larghezza, fino ai bordi
+        var NB_M = 16, nbW = Math.round(w) + 2 * NB_M;
+        if (!A.nebbia || A.nebbia.width !== nbW || A.nebbia.height !== Math.round(h)) {
+          A.nebbia = document.createElement("canvas"); A.nebbia.width = nbW; A.nebbia.height = Math.round(h); var c = A.nebbia.getContext("2d");
+          for (i = 0; i < 10; i++) { var gx = nbW * ((i % 5) + (i < 5 ? 0.1 : 0.6)) / 5, gy = h * (i < 5 ? 0.12 + 0.17 * (i % 3) : 0.55 + 0.15 * (i % 3)), g = c.createRadialGradient(gx, gy, 10, gx, gy, Math.max(w, 300) * 0.36); g.addColorStop(0, "rgba(230,235,240,.34)"); g.addColorStop(1, "rgba(230,235,240,0)"); c.fillStyle = g; c.fillRect(0, 0, nbW, h); }
+          var nb = c.createLinearGradient(0, 0, 0, h); nb.addColorStop(0, "rgba(225,230,236,.6)"); nb.addColorStop(0.5, "rgba(225,230,236,.18)"); nb.addColorStop(1, "rgba(225,230,236,.5)"); c.fillStyle = nb; c.fillRect(0, 0, nbW, h);
         }
-        ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 0.7); ctx.drawImage(A.nebbia, Math.sin(t * 0.3) * 8, 0, w, h); ctx.restore();
+        ctx.save(); ctx.globalAlpha = 0.85 + 0.15 * Math.sin(t * 0.7); ctx.drawImage(A.nebbia, -NB_M + Math.sin(t * 0.3) * 8, 0, nbW, h); ctx.restore();
       } else if (sc.meteo === "neve") {
         ctx.fillStyle = "rgba(240,246,255,.16)"; ctx.fillRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.beginPath();
-        for (i = 0; i < 70; i++) { var r = 1 + (i % 4) * 0.6; x = ((i * 73.7) + Math.sin(t + i) * 12) % w; y = ((i * 41.3) + t * (30 + (i % 3) * 14)) % h; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
+        for (i = 0, nM = Math.round(70 * Math.max(1, Math.min(3, w / 412))); i < nM; i++) { var r = 1 + (i % 4) * 0.6; x = ((i * 73.7) + Math.sin(t + i) * 12) % w; y = ((i * 41.3) + t * (30 + (i % 3) * 14)) % h; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
         ctx.fill();
       }
       if (sc.rete != null && p > sc.rete + 0.02 && !sc.replay) {   // 🎉 la festa: entra piano, resta, poi va via
@@ -11160,7 +11262,7 @@
         A.raf = p < 1 ? requestAnimationFrame(passo) : 0;
       }
       A.raf = requestAnimationFrame(passo);
-      R.dopo(lungo, function () { finita = true; if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; if (document.body.contains(cv)) disegna(sc, 1); if (!fatto) { fatto = true; alDunque(); } poi(); });
+      R.dopo(lungo, function () { finita = true; if (A.sc !== sc) { if (!fatto) { fatto = true; alDunque(); } return poi(); } if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; if (document.body.contains(cv)) disegna(sc, 1); /* (📺 se intanto è partito lo stacco, lo si lascia andare) */ if (!fatto) { fatto = true; alDunque(); } poi(); });
     };
     A.gioca = function (sc, dur, alDunque, poi) {
       A.ferma(); A.sc = sc;
@@ -11269,12 +11371,12 @@
     if (!vivoRivela(R) || R.fase !== "giornata" || R.pagFissa) return;
     var pag = R.pag, el = R.el, tok = (R.pagTok || 0) + 1; R.pagTok = tok;
     svuotaNodo(pag); pag.className = "st-pag uno live tutti"; pagSopra(R, pag, false);
-    pag.appendChild(el("div", { class: "st-pag-tit", text: "👥 La classifica di adesso" + (R.gk ? " · punti sommati" : "") }));
+    pag.appendChild(el("div", { class: "st-pag-tit", text: (R.coperti ? "👥 Chi gioca · 🙈 i punti alle pagelle" : "👥 La classifica di adesso" + (R.gk ? " · punti sommati" : "")) }));
     var lista = el("div", { class: "st-tl" });
-    listaGio(R).sort(perTotale).forEach(function (g, i) {
+    listaGio(R).sort(R.coperti ? function (a, b) { return a.ord - b.ord; } : perTotale).forEach(function (g, i) {   // (🙈 coi punti coperti: sempre lo stesso ordine, senza posti né punti)
       lista.appendChild(el("div", { class: "st-tl-r" + (R.opz.mio != null && g.r.id === R.opz.mio ? " mio" : "") + (g.fuori ? "" : " su"), onclick: function (ev) { ev.stopPropagation(); schedaLive(R, g); } }, [
-        el("b", { class: "st-tl-pos", text: (i + 1) + "°" }), el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }),
-        g.nodo.classList.contains("incampo") ? el("i", { text: "👟" }) : null, el("b", { class: "st-tl-pt", text: numFanta(totGio(g)) }) ]));
+        el("b", { class: "st-tl-pos", text: R.coperti ? "·" : (i + 1) + "°" }), el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }),
+        g.nodo.classList.contains("incampo") ? el("i", { text: "👟" }) : null, el("b", { class: "st-tl-pt", text: R.coperti ? "?" : numFanta(totGio(g)) }) ]));
     });
     pag.appendChild(lista);
     pag.appendChild(el("div", { class: "st-pag-nota", text: "tocca un nome per i suoi calciatori · tocca qui per chiudere" }));
@@ -11296,6 +11398,12 @@
   var FINALE_BUSTI = false, CAMPIONE_BUSTI = true, FOTO_BUSTI = true, SFONDO_CAMPIONE = true, CAMPIONE_MS = 4200, BF_T = 430, BF_TV = 650, BF_FERMO = 1300, BF_FERMO_V = 3600;
   function bustiFin() { return FINALE_BUSTI && !window.__finaleVecchio; }
   function campioneFin() { return CAMPIONE_BUSTI && !window.__finaleVecchio; }
+  // 🏆 LA PAGELLA D'ORO (15 dic 2026, giro 2; il proprietario: «i mezzi busti finali togliamoli perché non hanno senso. Sì, facciamo che si accende in oro»):
+  // niente più schermata coi mezzi busti. La pagella di chi vince è l'ultima e, appena scoperta tutta, si accende in oro nella lista stessa, un po' più
+  // grande, con «🏆 Vince» accanto al totale (a pari merito tutte le righe dei primi insieme, «🏆 Pari merito»), coriandoli, festa e vibrazione;
+  // dopo ORO_MS da solo il podio, alla stessa ora su tutti i telefoni (niente «Avanti»). Mai il vecchio «X VINCE!» sul campo. ORO_FIN = false: i mezzi busti
+  var ORO_FIN = true, ORO_MS = 2200;
+  function oroFin() { return ORO_FIN && !window.__finaleVecchio; }
   function fischioFinale(R) {   // 90': le pagelle vere, una rosa alla volta, da chi ha fatto meno a chi ha fatto di più; poi il podio
     if (!vivoRivela(R)) return;
     gufoVia(R); R.az.umore("fine"); if (R.opz.onFischio) try { R.opz.onFischio(); } catch (e) { if (window.console) console.error(e); }   // (🦉 chi tiene la partita manda la foto col gufo della serata)
@@ -11303,7 +11411,7 @@
     barraTesto(R, R.fischiato ? minTxt(90 + R.rec) : "90'", "🏁 Fischio finale");
     var w0 = R.righe[0];   // (a pari punti decide il valore della rosa: la 👑 va su chi vince davvero, prima del momento che ha deciso)
     if (w0 && R.righe.filter(function (r) { return r.pos === 1; }).length === 1 && R.gr[w0.id] && R.capoId !== w0.id) { R.capoId = w0.id; R.capi.push({ x: null, id: w0.id, m: 99 }); listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.id === w0.id); }); }
-    var rbI = ribaltoneVero(R);   // 🏆 3 giornate: comanda un altro rispetto a dopo 2 giornate
+    var rbI = R.coperti ? null : ribaltoneVero(R);   // 🏆 3 giornate: comanda un altro rispetto a dopo 2 giornate (🙈 coi punti coperti si dice sul podio)
     if (rbI) { avvisoCampo(R, 50, ["💥 RIBALTONE!", "davanti c'è " + R.righe[0].nome, "dopo 2 giornate comandava " + rbI]); if (!inRitardo(R)) { striscia(R, "💥 RIBALTONE ALL'ULTIMA GIORNATA!", "sorp"); FX.sorpasso(); } }
     else if (R.fischiato) avvisoCampo(R, 50, ["📋 LE PAGELLE", "arrivano i voti veri"]);   // (il triplice fischio c'è già stato)
     else { avvisoCampo(R, 50, ["🏁 FISCHIO FINALE!", "arrivano i voti in pagella"]); if (!inRitardo(R)) { SUONI.fischio(3, true); SUONI.applauso(0.45); } }
@@ -11317,7 +11425,7 @@
       var r = g.r, tot = el("b", { class: "st-pf-tot", text: "0" }), pos = el("i", { class: "st-pf-pos" });
       var tiles = r.gio.cal.map(function (c, kk) {
         var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join("");   // 🧾 (il secondo giallo: solo 🟥, −1 in tutto)
-        return el("div", { class: "st-pv nasc " + classeVoto(c.v) }, [ el("i", { class: "as-rb-" + cp.ruolo }), el("span", { text: nomeCampo(cp.nome) }),
+        return el("div", { class: "st-pv nasc " + classeVoto(c.v) }, [ el("i", { class: "as-rb-" + cp.ruolo }), nomePv(el, cp.nome),
           el("div", { class: "st-pv-num" }, [ el("div", { class: "st-pv-c" }, [ numPv(el, c.v), el("small", { text: "voto" }) ]), el("div", { class: "st-pv-c fv" }, [ numPv(el, c.fv), el("small", { text: "fanta" }) ]) ]),
           bonusIcone(el("em", { class: "st-pv-ic" }), ic) ]);
       });
@@ -11333,7 +11441,7 @@
     }
     R.dopo(1700, function () {   // (prima il gol della giornata, poi le pagelle)
       if (!vivoRivela(R)) return; viaAvviso(R);
-      golDellaGiornata(R, function () { barraTesto(R, "90'", "🏁 Fischio finale"); R.az.umore("fine"); R.az.fermo(null); R.dopo(300, bustiFin() ? finaleBusti : prossima); });
+      golDellaGiornata(R, function () { barraTesto(R, "90'", "🏁 Fischio finale"); R.az.umore("fine", null, PAG_PIENE); R.az.fermo(null); R.dopo(300, bustiFin() ? finaleBusti : prossima); });
     });
     // 📋 le pagelle di prima, a un tocco dal podio: tutte le rose, coi voti, i fantavoti e i bonus, dal primo all'ultimo, in un foglio che si scorre
     R.apriPagelle = function () {
@@ -11448,6 +11556,20 @@
       }
       caricaFontBf(); prepara(0); vai(0);   // (🔤 il carattere della foto pronto prima del tocco su «Condividi»)
     }
+    function oro() {   // 🏆 (vedi ORO_FIN) chi vince si accende in oro dov'è, poi il podio
+      if (!vivoRivela(R)) return;
+      var primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
+      R.provaM = "oro"; scopriPunti(R);
+      (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; });
+      if (!inRitardo(R)) { FX.festa(); SUONI.boato(1.25); vibra([40, 60, 40]); try { if (window.SGStudio && SGStudio.coriandoli) SGStudio.coriandoli(70); } catch (e) {} }
+      R.dopo(window.__oroMs || ORO_MS, function () {   // (__oroMs: solo per le foto ferme)
+        if (!vivoRivela(R)) return;
+        pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin");
+        ordinaGiornata(R, function (a, b) { return (a.r.pos - b.r.pos) || (a.ord - b.ord); });
+        listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });
+        R.dopo(450, function () { podioRivela(R); });
+      });
+    }
     function prossima() {
       if (!vivoRivela(R)) return;
       if (j >= ordine.length) {
@@ -11465,10 +11587,10 @@
       if (!per) per = misura();
       var g = ordine[j++], r = g.r, ultima = j === ordine.length, somma = 0, k = 0, mia = R.carta = (R.carta || 0) + 1;
       if ((j - 1) % per === 0) {   // una pagina nuova
-        nPag++; svuotaNodo(pag); pag.className = "st-pag fin corta" + (R.livFin ? " " + R.livFin : "");
+        nPag++; svuotaNodo(pag); pag.className = "st-pag fin corta" + (R.livFin ? " " + R.livFin : ""); R.bloPag = [];
         pag.appendChild(el("div", { class: "st-pag-tit", text: (R.gk != null ? "📋 La pagella della 3ª giornata" : "📋 La pagella") + (totPag > 1 ? " · " + nPag + "/" + totPag : "") }));
       } else [].slice.call(pag.querySelectorAll(".st-pag-av,.st-pag-attesa")).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });   // (la rosa nuova va sotto: via il tasto di quella di prima)
-      var B = blocco(g), righe = B.tiles, tot = B.tot; pag.appendChild(B.nodo); misuraPv(pag);
+      var B = blocco(g), righe = B.tiles, tot = B.tot; pag.appendChild(B.nodo); misuraPv(pag); (R.bloPag = R.bloPag || []).push({ B: B, g: g });
       R.provaM = "pagella " + j;
       // «Mostra tutta ▶» (chi tiene la partita): tutta la pagella subito, per tutti alla stessa ora
       function tutta() { if (mia !== R.carta) return; while (k < righe.length) { righe[k].classList.remove("nasc"); somma += r.gio.cal[k].fv; k++; } tot.textContent = numFanta(somma); scopri(); }
@@ -11488,6 +11610,7 @@
           r.gio.cal.forEach(function (c, kk) { g.vv[kk] = c.v; g.bon[kk] = c.fv - c.v; }); g.pt.textContent = numFanta((g.base || 0) + r.gio.punti);
           B.pos.textContent = r.pos + "°" + (r.pos === 1 ? " 🏆" : "");   // (il posto, scoperta tutta la pagella)
           if (r.prima) B.nodo.appendChild(el("div", { class: "st-pag-g3" }, [ el("span", { text: tre(r).map(function (x, i) { return (i + 1) + "ª " + x; }).join(" + ") }), el("b", { text: "= " + numFanta(puntiFin(r)) }) ]));   // 🏆 3 giornate: le giornate una per una e il totale
+          if (ultima && oroFin()) { R.carta++; if (svela && svela.parentNode) svela.parentNode.removeChild(svela); return oro(); }   // 🏆 (la pagella d'oro)
           if (inRitardo(R)) {} else if (ultima) { FX.posto(); vibra(30); } else FX.tic(0.9);
           R.carta++; if (svela && svela.parentNode) svela.parentNode.removeChild(svela);
           passoCapo(R, pag, "fin", idx, 20, prossima);   // (ora si guarda con calma: avanti quando lo dice chi tiene la partita)
@@ -11502,7 +11625,7 @@
   }
   function podioRivela(R) {   // il podio: i primi tre sui gradini (il primo con le braccia alzate), sotto gli altri
     if (!vivoRivela(R) || R.finito) return;
-    fermaRivela(R); R.finito = true; gufoVia(R);
+    fermaRivela(R); R.finito = true; gufoVia(R); scopriPunti(R);
     if (R.opz.onPodio) { var alPodio = R.opz.onPodio; R.opz.onPodio = null; setTimeout(function () { try { alPodio(R); } catch (e) {} }, 600); }   // 🏆 (24 nov 2026) i trofei SOLO sul podio: prima la giornata si è vista tutta
     // il tasto in alto diventa «📸 Foto» (la rosa da mandare nel gruppo); se non c'è la foto, sparisce
     if (R.opz.foto) { R.salta.textContent = "📸 Foto"; R.salta.onclick = function () { R.opz.foto(); }; R.salta.style.visibility = ""; } else R.salta.style.visibility = "hidden";   // (online gli amici non hanno «Salta», ma «📸 Foto» sì)
@@ -11511,7 +11634,7 @@
     R.campoBox.style.display = "none"; R.gio.style.display = "none"; R.podio.style.display = "";
     if (R.clas) { R.clas.style.display = "none"; if (R.board) R.board.style.display = ""; }
     var primi = R.righe.filter(function (r) { return r.pos === 1; });   // (a pari punti (o valore) e pari crediti vincono insieme)
-    if (w) { R.magliaImg.src = srcAv(cfgDi(w.nome, w.omino), { quadrato: true }); R.nome.textContent = primi.map(function (r) { return r.nome; }).join(" e "); R.prezzoN.textContent = gio ? numFanta(puntiFin(w)) : w.totale; R.chi.textContent = (gio ? "fantapunti · " : "") + (primi.length > 1 ? "pari merito! 🏆" : "vince! 🏆"); R.squadra.textContent = ""; rianima(R.schermo, "entra"); }
+    if (w) { R.magliaImg.src = srcAv(cfgDi(w.nome, w.omino), { quadrato: true }); R.nome.textContent = primi.map(function (r) { return r.nome; }).join(" e "); R.prezzoN.textContent = gio ? numFanta(puntiFin(w)) : w.totale; R.chi.textContent = (gio ? "fantapunti · " : "") + (primi.length > 1 ? "pari merito! 🏆" : "vince! 🏆"); R.squadra.textContent = ""; R.schermo.classList.remove("vuoto"); rianima(R.schermo, "entra"); }   // 🏆 (15 dic 2026, ripasso: col «vuoto» dell'ultimo lotto il campione restava invisibile)
     R.ruolo.className = "st-ruolo st-ruolo-classifica"; R.ruolo.textContent = "CLASSIFICA"; R.chi.style.whiteSpace = "normal"; R.chi.style.lineHeight = "1.1";
     var pariTx = pariPodio(R.righe, gio);
     rianima(R.ticker, "via", pariTx ? pariTx : gio ? "Vince chi fa più fantapunti " + (w.prima ? "in 3 giornate" : "nella giornata") + "! A pari punti, la rosa che vale di più." : "Vince la rosa che vale di più! A pari valore, chi ha più crediti avanzati.");
@@ -11548,7 +11671,10 @@
     }
     FX.festa();
     piedeRivela(R);
-    R.adPodio = function () { adattaPodio(R); }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800);
+    R.adPodio = function (soloAvv) { if (!soloAvv) adattaPodio(R); try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
+      var yS = y; [].forEach.call((ft.parentNode || ft).children, function (c) { var q = c.getBoundingClientRect(); if (q.height > 0 && q.top < yS && q.bottom <= y + 1) yS = q.top; });
+      var pt = R.radice.querySelector(".st-podio-tasti"), lim = pt ? pt.getBoundingClientRect().bottom + 6 : 0, av = document.querySelector(".avviso-trofeo"), hA = av ? av.offsetHeight : 90;
+      var yU = Math.min(y, Math.max(yS, lim + hA + 6)); document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - yU + 6) + "px"); } } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500); (function segui(n) { if (n > 80 || !document.body.contains(R.radice)) return; R.adPodio(n > 0); setTimeout(function () { segui(n + 1); }, 250); })(0);   /* (15 dic 2026, il Cervello: i tasti della fine a volte arrivano dopo 2,5 s e il record li copriva: si rimisura per 20 s) */   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio
   }
   // (ripasso del 12 nov 2026: sul telefono piccolo, in 8 o con le 3 giornate, le scritte del podio salivano sopra il maxischermo e il tasto dei premi
   // finiva sotto la faccina) i gradini e gli avatar si rimpiccioliscono finché gradini, gli altri e il tasto dei premi stanno nel loro posto
@@ -13651,7 +13777,13 @@
   function pianoApri(ap) {   // P.giro: quando si gira ogni busta; P.re: 👑 «testa» (la più alta finora) o «pari»; P.duo: [la 👑, l'ultima] (o solo l'ultima)
     var base = ap.base, val = function (b) { return b.q || base; }, passano = base ? [] : ap.buste.filter(function (b) { return !b.q; }), conti = ap.buste.filter(function (b) { return val(b); });
     var n = conti.length, t = 1.1, P = { passa: null, giro: {}, re: {}, duo: [], testa: null, apre: null };
+    // 🥁 (15 dic 2026, ripasso: con un'offerta sola i «passo» si giravano tutti prima, e «E l'ultima busta…» aveva un esito solo: vinceva lei)
+    // con una sola offerta, o nessuna, una busta resta chiusa fino in fondo: l'offerta o un altro «passo». Chi guarda non lo sa: due esiti
+    var ult = !base && n <= 1 && ap.buste.length >= 2 ? (n ? conti[0] : passano[passano.length - 1]) : null;
+    if (ult && !n) passano = passano.slice(0, -1);
+    P.ultima = ult ? ult.id : null;
     if (passano.length) { P.passa = t; t += 0.9; }
+    if (ult && !n) { P.testa = t; P.duo = [ult.id]; t += 1.9; P.apre = t; P.fine = t + 0.55; P.dur = t + 1.3; return P; }
     var prima = n >= 2 ? conti.slice(0, n - 1) : [], passo = prima.length ? Math.min(0.85, 3.2 / prima.length) : 0, top = 0, capo = null;
     prima.forEach(function (b) { P.giro[b.id] = t; t += passo; var v = val(b); if (v > top) { top = v; capo = b; P.re[b.id] = "testa"; } else if (v === top) P.re[b.id] = "pari"; });
     if (n) { if (prima.length) t += 0.25; P.testa = t; P.duo = (capo ? [capo.id] : []).concat([conti[n - 1].id]); t += n >= 2 ? 2.7 : 1.9; }
@@ -13723,7 +13855,7 @@
     var capoB = duoB.length === 2 ? duoB[0] : null, pariCapo = function (b) { return !!capoB && P.giro[b.id] != null && cifra(b) === cifra(capoB); };   // (👑 anche su chi è pari con lei)
     var mini = nd("div", { class: "mini" }, ap.buste.filter(function (b) { return P.duo.indexOf(b.id) < 0; }).map(function (b) { var p = pers[b.id] || {}; return nd("span", { class: cifra(b) ? "" : "passo" }, [ nd("img", { alt: "", src: avBmp(cfgDi(b.nome, p.omino)) }), nd("b", { text: nome(b) }), nd("i", { text: cifra(b) ? (pariCapo(b) ? "👑 " : "") + cifra(b) + " 💰" : "passa" }) ]); }));
     // (la riga di ogni busta, per le prove e per chi legge con lo schermo: come prima)
-    var righe = nd("div", { class: "as-buste" }), passano = base ? [] : ap.buste.filter(function (b) { return !b.q; }), conti = ap.buste.filter(function (b) { return cifra(b); });
+    var righe = nd("div", { class: "as-buste" }), passano = base ? [] : ap.buste.filter(function (b) { return !b.q; }), giraPassi = passano.filter(function (b) { return b.id !== P.ultima; }), conti = ap.buste.filter(function (b) { return cifra(b); });
     if (passano.length) righe.appendChild(nd("div", { class: "r passa" }, [ nd("span", { text: "🙅" }), nd("b", { text: passano.map(nome).join(", ") }), nd("span", { text: passano.length > 1 ? "passano" : "passa" }) ]));
     conti.forEach(function (b) { righe.appendChild(nd("div", { class: "r" + (primo(b) ? (ap.fine === "vince" ? " vince" : " pari") : "") }, [ nd("span", { text: primo(b) ? (ap.fine === "vince" ? "🏆" : "⚔️") : "✉️" }), nd("b", { text: nome(b) }), nd("span", { text: cifra(b) + " 💰" + (!b.q && base ? " (resta)" : "") }) ])); });
     var h4 = nd("h4", { text: base ? "⚔️ Spareggio: si aprono le buste!" : "✉️ Si aprono le buste!" });
@@ -13737,7 +13869,7 @@
     function gira(n, sub) { if (!n) return; if (sub) n.classList.add("subito"); n.classList.add("aperta"); }   // (la busta si gira: il cambio di faccia lo fa lo stile a metà giro)
     // i passi del piano: [quando (s), cosa fare, il suono]
     var passi = [[0, function () { nodo.classList.add("giu"); }]];
-    if (P.passa != null) passi.push([P.passa, function (sub) { passano.forEach(function (b) { gira(nodi[b.id], sub); }); }, function () { FX.tic(0.1); }]);
+    if (P.passa != null) passi.push([P.passa, function (sub) { giraPassi.forEach(function (b) { gira(nodi[b.id], sub); }); }, function () { FX.tic(0.1); }]);
     Object.keys(P.giro).forEach(function (id) {   // una busta alla volta (in ordine a caso): la cifra e, se è la più alta finora, la 👑 «in testa»
       var re = P.re[id];
       passi.push([P.giro[id], function (sub) {
@@ -13904,9 +14036,20 @@
 
   // il mazzo: i calciatori escono in un ordine TUTTO a caso (forti e scarsi mescolati, nessun ordine nascosto); solo dalle fasce A, B e C
   // (il gruppo X, «solo in campo», non va mai all'asta: 10 nov 2026, il proprietario)
+  // ➕ UN CALCIATORE IN PIÙ PER RUOLO IN 2 E 3 (15 dic 2026, giro 2, P-S1; il proprietario: «va bene, ma secondo me deve essere specificata forse in qualche
+  // modo questa cosa»). Prima ogni ruolo aveva un calciatore per posto: in 2 il secondo andava sempre d'ufficio a 1 (5 lotti su 10). Ora in 2 e 3 c'è un
+  // calciatore in più per ruolo: chi resta l'ultimo a doverlo prendere sceglie (lo prende a 1 o aspetta l'altro), e a ruolo pieno uno resta fuori (lo si dice).
+  // Spiegato nelle regole, accanto ai presi («1 per ruolo resta fuori») e quando uno resta fuori. Il d'ufficio resta solo quando i calciatori rimasti sono
+  // proprio quelli che servono, e dopo 2 rifiuti di tutti. Da 4 in su come prima. FANTA_AVANZO = false: come prima
+  var FANTA_AVANZO = true;
+  function avanzoFanta(n) { return FANTA_AVANZO && n >= 2 && n <= 3 ? 1 : 0; }
+  function bisognoRuolo(giocatori, r) { var b = 0; giocatori.forEach(function (g) { if (!g.via) b += Math.max(0, FANTA_SLOT[r] - ((g.conta || {})[r] || 0)); }); return b; }
+  function carteDi(mazzo, r) { return mazzo.filter(function (c) { return c.ruolo === r; }).length; }
+  var NOMI_RUOLO_PIENO = { P: "🧤 Portieri tutti presi", D: "🛡️ Difensori tutti presi", C: "🎽 Centrocampisti tutti presi", A: "⚽ Attaccanti tutti presi" };
+  function fuoriTesto(carta) { return (NOMI_RUOLO_PIENO[carta.ruolo] || "Ruolo pieno") + ": " + nomeCampo(carta.nome) + " (" + carta.squadra + ") resta fuori dall'asta"; }
   function costruisciMazzoFanta(n) {
     var db = window.SG_FANTA_CALCIATORI || {};
-    var need = { P: n, D: n, C: 2 * n, A: n }, tutti = [];
+    var av = avanzoFanta(n), need = { P: n + av, D: n + av, C: 2 * n + av, A: n + av }, tutti = [];
     FANTA_ORD.forEach(function (r) {
       if (!db[r]) return;
       tutti = tutti.concat(pescaRuolo(db[r], need[r], r));
@@ -13956,6 +14099,7 @@
         el("div", { class: "t", text: "Costruisci la rosa" })
       ]),
       el("p", { class: "as-msg", text: "Ognuno parte con " + FANTA_BUDGET + " 💰. Rosa da 5: 1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante." }),
+      avanzoFanta(st.giocatori.length) ? el("p", { class: "as-msg", text: "➕ In " + st.giocatori.length + " c'è un calciatore in più per ogni ruolo: chi resta l'ultimo a doverlo prendere sceglie se prenderlo o aspettare l'altro. A ruolo pieno, uno resta fuori." }) : null,
       el("p", { class: "as-msg", text: !st.giornata ? "💎 Alla fine " + scopre + ": vince la rosa che vale di più." : st.giornate === 3 ? "🏆 Alla fine " + scopre + " e si giocano 3 giornate di Serie A finta (due veloci, la terza intera): vince chi fa più fantapunti sommati." : "⚽ Alla fine " + scopre + " e si gioca una giornata di Serie A finta: vince chi fa più fantapunti." }),
       st.compra !== "normale" ? el("p", { class: "as-msg", text: st.compra === "buste" ? "✉️ Tutta a buste: per ogni calciatore ognuno scrive in segreto quanto offre (passandosi il telefono) e vince la più alta. A pari offerta, spareggio." : "✉️ I più forti (quotazione da " + BIG_DA + " in su) vanno a busta chiusa: ognuno scrive in segreto quanto offre e vince la più alta. Gli altri all'asta normale." }) : null,
       st.compra !== "buste" ? el("p", { class: "as-msg", text: "Per offrire scegli il salto (+1, +2 o +5) e tocca il tuo avatar. Se nessuno offre, il calciatore torna in fondo al mazzo." }) : null   // (tutta a buste: niente salti)
@@ -13972,9 +14116,10 @@
     if (st.finita) return;
     if (!st.mazzo.length) return st.scambiOn !== false && !st.scambiFatto && st.giocatori.length >= 2 ? scambiLocale(t, st) : finePartita(t, st);   // finito il mazzo: 🔄 gli scambi, poi si scoprono i valori delle rose
     var carta = st.mazzo[0], elegg = eleggibiliFanta(st, carta.ruolo);
-    if (!elegg.length) { st.mazzo.shift(); return prossimaFanta(t, st); }        // carta di troppo: la salto
+    if (!elegg.length) { st.mazzo.shift(); st.fuoriTx = fuoriTesto(carta); return prossimaFanta(t, st); }        // carta di troppo: la salto (➕ e lo dico sul lotto dopo)
     st.nCarta = (st.nCarta || 0) + 1;
-    if ((elegg.length === 1 && st.giocatori.length > 1) || rifiutatiTutti(st.mazzo, carta.ruolo)) {   // uno solo ne ha bisogno, o tutti quelli del ruolo rifiutati 2 volte: d'ufficio a 1 (da solo, per provare, si fa l'asta lo stesso)
+    var sceglie = carteDi(st.mazzo, carta.ruolo) > bisognoRuolo(st.giocatori, carta.ruolo);   // ➕ ce n'è uno in più: chi resta sceglie
+    if ((elegg.length === 1 && st.giocatori.length > 1 && !sceglie) || rifiutatiTutti(st.mazzo, carta.ruolo)) {   // uno solo ne ha bisogno, o tutti quelli del ruolo rifiutati 2 volte: d'ufficio a 1 (da solo, per provare, si fa l'asta lo stesso)
       var i = elegg[Math.floor(Math.random() * elegg.length)]; st.mazzo.shift(); assegnaFanta(st.giocatori[i], carta, 1, true); trDi(st.giocatori[i]).ufficio++;   // 🦅
       st.giriVuoti = 0; FX.aggiudicato();
       return esitoFanta(t, st, i, carta, 1, "forzata", elegg.length === 1 ? "unico" : "ufficio");
@@ -14003,7 +14148,7 @@
       leader: a ? a.leader : esito.chiId, persone: persone, io: null, giro: a ? a.giro : null, resta: a ? a.scadenza - Date.now() : 0, durata: a ? a.durata : FANTA_RILANCIO_MS, puoPassare: !!a,
       budget: FANTA_BUDGET, grosso: 5, piedeAlto: "loc",
       esito: esito || null,
-      avviso: a ? avvisoFanta(eleggN === 2 && carteRuolo === 2, ultimaChiamata(st.mazzo, carta), carta.ruolo) : "",
+      avviso: a ? avvisoFanta(eleggN === 2 && carteRuolo === 2 && carteRuolo === bisognoRuolo(st.giocatori, carta.ruolo), ultimaChiamata(st.mazzo, carta), carta.ruolo) || st.fuoriTx || "" : "",
       nota: !a ? "" : a.leader === null ? "Scegli il salto e tocca il tuo avatar: +1 lo prende a " + a.offerta + ". Se nessuno lo vuole torna in fondo al mazzo." : "Scegli il salto e tocca il tuo avatar per rilanciare (chi ha l'offerta può rialzare).",
       sel: a ? selettoreSalti(t.el, st, SALTI_FANTA) : null, kPiede: a ? "sel|" + (a.leader === null ? 0 : 1) : null,
       onRilancia: function (i) { rilanciaFanta(t, st, i); }, onPassa: function (i) { passaFanta(t, st, i); }, onIndietro: function () { esciAsta(t, st); },
@@ -14068,7 +14213,7 @@
   // l'esito resta nello stadio: timbro sul maxischermo, la maglia che vola nel campetto; poi da solo il prossimo calciatore
   function esitoFanta(t, st, chi, carta, prezzo, tipo, motivo) {
     if (st.finita) return;
-    st.nEsiti = (st.nEsiti || 0) + 1;
+    st.nEsiti = (st.nEsiti || 0) + 1; st.fuoriTx = "";
     disegnaAstaFanta(t, st, { n: st.nEsiti, tipo: tipo, motivo: motivo || "", chiId: chi, chiNome: chi != null ? st.giocatori[chi].nome : "", carta: carta, prezzo: prezzo });
     st.pausa = setTimeout(function () { prossimaFanta(t, st); }, tipo === "accollo" ? 2300 : tipo === "forzata" ? 3100 + UFF_MS : 3100);
   }
@@ -14786,10 +14931,10 @@
       if (!st.mazzo.length) return fine();
       var carta = st.mazzo[0];
       var elegg = st.giocatori.filter(function (g) { return !ruoloPieno(g, carta.ruolo); });
-      if (!elegg.length) { st.mazzo.shift(); return prossima(); }
+      if (!elegg.length) { st.mazzo.shift(); st.fuoriTx = fuoriTesto(carta); return prossima(); }   // (➕ quello in più resta fuori: lo dico sul lotto dopo)
       st.nCarta++;
       // uno solo ne ha bisogno, o tutti i rimasti del ruolo sono stati rifiutati 2 volte: d'ufficio a 1 (a caso tra chi ne ha bisogno)
-      if (elegg.length === 1 || rifiutatiTutti(st.mazzo, carta.ruolo)) {
+      if ((elegg.length === 1 && !(carteDi(st.mazzo, carta.ruolo) > bisognoRuolo(st.giocatori, carta.ruolo))) || rifiutatiTutti(st.mazzo, carta.ruolo)) {   // (➕ con uno in più chi resta sceglie)
         var g = elegg[Math.floor(Math.random() * elegg.length)]; st.mazzo.shift(); assegnaFanta(g, carta, 1, true); st.giriVuoti = 0; trDi(g).ufficio++;   // 🦅
         FX.aggiudicato(); return esito({ chiId: g.id, chiNome: g.nome, carta: carta, prezzo: 1, tipo: "forzata", motivo: elegg.length === 1 ? "unico" : "ufficio" });
       }
@@ -14899,7 +15044,7 @@
       esito({ chiId: null, chiNome: "", carta: carta, prezzo: 0, tipo: "accollo" });
     }
     function esito(e) {   // l'esito resta a schermo un attimo (la maglia vola nel campetto), poi da solo il prossimo calciatore
-      e.n = ++st.nEsiti; e.nCarta = st.nCarta;
+      e.n = ++st.nEsiti; e.nCarta = st.nCarta; st.fuoriTx = "";
       st.esito = e; st.asta = null; st.scadenza = null; st.fase = "esito";
       bd();
       TM.dopo(prossima, e.tipo === "accollo" ? ACCOLLO_MS : e.tipo === "forzata" ? ESITO_MS + UFF_MS : ESITO_MS);   // (📋 d'ufficio: prima 3 s per leggerlo)
@@ -15052,7 +15197,8 @@
         passati: Object.keys(a.passati || {}), tk: a.tk || {}, giro: st.giro, durata: st.durata || FANTA_RILANCIO_MS, resta: st.scadenza ? st.scadenza - Date.now() : 0,   // il tempo che resta (non l'ora: gli orologi dei telefoni non sono uguali)
         ultimaChiamata: ultimaChiamata(st.mazzo, a.carta),
         ultimoDuello: (st.giocatori.filter(function (g) { return !ruoloPieno(g, a.ruolo); }).length === 2 &&
-          st.mazzo.filter(function (c) { return c.ruolo === a.ruolo; }).length === 2)
+          st.mazzo.filter(function (c) { return c.ruolo === a.ruolo; }).length === 2 && bisognoRuolo(st.giocatori, a.ruolo) === 2),   // (➕ con uno in più non è più vero)
+        fuori: st.fuoriTx || undefined
       } : null,
       esito: e ? { n: e.n, nCarta: e.nCarta, tipo: e.tipo, motivo: e.motivo || "", chiId: e.chiId, chiNome: e.chiNome, prezzo: e.prezzo, carta: { nome: e.carta.nome, squadra: e.carta.squadra, ruolo: e.carta.ruolo, rifiuti: e.carta.rifiuti || 0 } } : null,
       busta: st.fase === "busta" && st.bustaF ? { n: st.bustaF.n, carta: vistaF(st.bustaF.carta), nCarta: st.nCarta, gara: st.bustaF.gara.slice(), chiusi: Object.keys(st.bustaF.offerte),   // ✉️ chi ha chiuso, MAI quanto
@@ -15114,7 +15260,7 @@
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
           // i tasti di fine uguali per tutti li mette il core (in una riga a tutta larghezza); se no quelli di sempre
           var riga = el("div", { style: "width:100%" });
-          if (t.tastiFine && t.tastiFine(riga, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { pkProssimo(t, vm, cb.myId, riga); return [ fa, riga ]; }
+          if (t.tastiFine && t.tastiFine(riga, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { pkProssimo(t, vm, cb.myId, riga); cistoGuarda(t, riga); return [ fa, riga ]; }
           return [ fa ].concat(cb.sonoHost ? [ el("button", { class: "btn btn-primario", text: "🔄 Nuova partita", onclick: function () { (t.rigiocaRegole && t.rigiocaRegole()) || cb.onNuova(); } }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ]
             : [ el("p", { class: "sa-nota", text: cb._chiusa ? "🚪 L'host ha chiuso la stanza" : "In attesa dell'host per un'altra partita…" }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ]);
         } });
@@ -15244,6 +15390,11 @@
   //  altro pacchetto se ne gioco un'altra»): la busta della stagione in piccolo (la stessa dei pacchetti, MAI l'emoji 📦) solo se la prossima
   //  partita darebbe davvero un pacchetto: online, almeno 2 persone, col profilo, sotto il tetto del giorno. Chi guarda e lo stesso telefono no.
   //  Il tasto è del core (e cambia la sua scritta da solo): il «+1» sta appoggiato sul suo angolo, non dentro.
+  // 👀 (15 dic 2026) chi ha guardato la partita (arrivato tardi) trova «Ci sto!» già acceso per la prossima: una volta sola, se lo spegne resta spento
+  function cistoGuarda(t, riga) {
+    if (!t.guarda || t.__cistoAuto) return;
+    requestAnimationFrame(function () { var c = riga.querySelector(".ft-cisto"); if (!c || t.__cistoAuto) return; t.__cistoAuto = true; if (c.getAttribute("aria-pressed") !== "true") c.click(); });
+  }
   function pkProssimo(t, vm, meId, riga) {
     try {
       var righe = vm.classifica || []; if (t.guarda || righe.length < 2 || (t.linkParams && t.linkParams.prova)) return;
@@ -15258,7 +15409,8 @@
       requestAnimationFrame(function () {
         var p = riga.querySelector(".ft-primo"); if (!p || !p.parentNode) { riga.appendChild(b); b.classList.add("sotto"); return; }
         var box = p.parentNode; if (getComputedStyle(box).position === "static") box.style.position = "relative";
-        b.style.left = Math.round(p.offsetLeft + p.offsetWidth - 14) + "px"; b.style.top = Math.round(p.offsetTop - 9) + "px"; box.appendChild(b);
+        box.style.marginTop = "20px";   // 📦 (15 dic 2026, ripasso: in mezzo ai due tasti copriva «stessi amici» e «Ci sto!»: ora sta sopra l'angolo del suo tasto)
+        b.style.left = Math.round(p.offsetLeft + p.offsetWidth - 30) + "px"; b.style.top = Math.round(p.offsetTop - 24) + "px"; box.appendChild(b);
       });
     } catch (e) {}
   }

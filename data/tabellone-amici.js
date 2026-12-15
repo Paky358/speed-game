@@ -4,6 +4,8 @@
 //   caselle: numero → chiave della sfida: LA tabella casella → sfida (1-71, come sul disegno «drago»; 71 = l'arrivo «Sei un bollito»)
 //   sfide: titolo, icona, testo, tipo (come la fa il gioco) e i numeri che servono al tipo
 //   preset: i tasti pronti di «Chi beve?» (chi: "io" = chi fa la sfida, "tutti", "altri"; n = quanti shottini)
+//   bevono: i nomi sulla casella, un tocco = 1 shottino segnato (chi: "tutti"/"altri"; uno = un tocco di nuovo lo toglie; piu = si tocca più volte, − toglie)
+//   rifiuta: il tasto «🙅 Si rifiuta: beve N» (solo dove la sfida non ha già la sua misura per chi non ce la fa)
 //   liste: scioglilingua e Democrazia del proprietario (+ «…Aggiunte» nostre, a parte); Serenata e Memery scritte da noi
 window.SG_TABELLONE_MAZZI = window.SG_TABELLONE_MAZZI || {};
 window.SG_TABELLONE_MAZZI.amici = {
@@ -68,7 +70,8 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Sappiamo che hai molta fiducia nelle tue capacità, ma per tutto il round sarai il tuo stesso ammiratore, parla in 3° persona, se sbagli bevi 2 shottini e la penitenza si allunga di un'altro round" },
     flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma", turni: 1, inizio: true,
       testo: "Sei Lautaro Martinez nelle big quindi letteralmente un fantasma, da questo momento, nessuno può parlarti o risponderti. Se qualcuno lo fa, beve. Se tu riesci a far parlare qualcuno, beve lui e tu torni visibile." },
-    talpa: { titolo: "La Talpa", icona: "🐀", tipo: "testo", nota: "Tocca chi deve bere.",
+    // (14 dic 2026, il proprietario: dove la regola dice «beve» senza numero, 1 shottino; e il conto lo fa il gioco: un tocco sul nome)
+    talpa: { titolo: "La Talpa", icona: "🐀", tipo: "testo", bevono: { chi: "altri", uno: true, domanda: "Chi tradisci? Tocca chi beve: 1 shottino." },
       testo: "ZIKULII MA CHE FAI?? Tradisci un tuo compagno e lo obblighi a bere." },
     paianty: { titolo: "Paianty", icona: "🎨", tipo: "paianty", shot: 2, secondi: 60,
       testo: "Ei Ei Ei.. Disegna con la bocca, se gli altri non capiscono cosa hai disegnato, bevi 2 shottini." },
@@ -76,13 +79,14 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Le maiste chiede il conto, sono 7.30€ per una bottiglietta d'acqua, se non vuoi pagare devi tenere i gomiti attaccati ai fianchi come un T-Rex fino al prossimo turno. Se devi bere, devi farlo in questa posizione, se tiri i dadi devi farlo in questa posizione. Se stacchi i gomiti bevi doppio." },
     serenata: { titolo: "Serenata", icona: "🎧", tipo: "serenata", shot: 2,
       testo: "Disperenati perché ora c'è da fare la classica whisper challenge, scopri il pezzo scelto per te, ascoltalo a tutto volume nelle orecchie e cerca di capire cosa ti sta dicendo una persona scelta dalla ruota dei nomi, se non capisci bevi 2 shottini, scopriamo se sei una vera baddies." },
-    bimbum: { titolo: "Bim-Bum-Bamba", icona: "✊", tipo: "mani", avversari: 3, cosa: "carta sasso forbici",
+    bimbum: { titolo: "Bim-Bum-Bamba", icona: "✊", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "carta sasso forbici",
       testo: "Sfida 3 partecipanti a carta sasso forbici, bevi ogni volta che perdi, invece per ogni turno che vinci beve l'avversario." },
-    miguardi: { titolo: "Mi Guardi", icona: "👀", tipo: "testo", conto: 3,
+    miguardi: { titolo: "Mi Guardi", icona: "👀", tipo: "testo", conto: 3, bevono: { chi: "tutti", domanda: "Chi ha incrociato lo sguardo? Tocca i nomi: 1 shottino a testa." },
       testo: "Classico sabato sera a Napoli centro, tutti al tavolo fanno parte di una baby gang e guai ad incrociare gli sguardi. Ora tutti abbassate la testa, scegliete chi guardare e al 3 tutti su. Se due persone incrociano lo sguardo bevono." },
     beerbong: { titolo: "Beer Bong", icona: "🏓", tipo: "beerbong", tentativi: 3,
       testo: "Questa è la classica sfida beer pong, hai 3 tentativi, per ogni centro scegli chi deve bere e per ogni errore bevi tu, scopriamo quanta aura hai." },
-    prove: { titolo: "Non ho le prove", icona: "🕵️", tipo: "testo",
+    // (14 dic 2026, il proprietario: «chi si rifiuta di fare la sfida beve 3 shottini… solo dov'è necessario»: qui, a Bim-Bum-Bamba e a Mezzo stack)
+    prove: { titolo: "Non ho le prove", icona: "🕵️", tipo: "testo", rifiuta: 3, bevono: { chi: "tutti", uno: true, domanda: "Chi ha riso o distolto lo sguardo per primo? Tocca chi beve: 1 shottino." },
       testo: "Credi che il tuo amico abbia avuto contatti con Alfonso Signorini di recente ma non hai le prove? La gara degli sguardi chiarirà tutto, scegli il tuo avversario, chi ride o distoglie lo sguardo per primo, beve." },
     sottrazione: { titolo: "Sottrazione not stonks", icona: "📉", tipo: "muovi", verso: -1,
       testo: "Cacchiarola quell'imprudente di Alessio ti ha tranciato, lancia di nuovo il dado e scopri di quante caselle torni indietro (nun t preoccupà e ra n'facc)." },
@@ -95,7 +99,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Qui vince l'ignoranza, 4 domande a risposta multipla, ma devi dire quella sbagliata, se dici quella giusta bevi." },
     goat: { titolo: "IL GOAT", icona: "🐐", tipo: "goat", volte: 3, shot: 1,
       testo: "Che per te sia Messi, Ronaldo o Berardi non importa, dai la lista degli scioglilingua alla persona alla tua destra o alla tua sinistra che ne sceglierà uno per te, da ripetere 3 volte velocemente, se sbagli bevi." },
-    mezzostack: { titolo: "Mezzo stack", icona: "🂡", tipo: "mani", avversari: 3, cosa: "7 e mezzo",
+    mezzostack: { titolo: "Mezzo stack", icona: "🂡", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "7 e mezzo",
       testo: "32.. per i veri esperti il \u201cmezzo stack\u201d Scegli 3 avversari con cui giocare a 7 e mezzo, bevi per ogni mano che perdi e bevono gli altri quando perdono loro." },
     balzamo: { titolo: "Balzamo st'ora", icona: "🌍", tipo: "penitenza", pen: "lingua", turni: 1, inizio: true, errore: 2,
       testo: "Casella di Imma, se in futuro vuoi trovare lavoro scegli una lingua e per tutta la durata del round parla quella lingua, se parli italiano per sbaglio bevi 2 shottini." },
@@ -109,7 +113,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "BASTA PANCHINA!! Entra a gamba tesa nelle caviglie del primo sul tabellone e scambiatevi il posto, se invece sei già primo scambiati di posto con l'ultimo." },
     leftright: { titolo: "Left or right", icona: "↔️", tipo: "leftright",
       testo: "Scegli destra o sinistra, l'intelligenza artificiale sceglierà e dirà chi è salvo." },
-    fantastici: { titolo: "I Fantastici 4", icona: "👏", tipo: "testo",
+    fantastici: { titolo: "I Fantastici 4", icona: "👏", tipo: "testo", bevono: { chi: "tutti", piu: true, domanda: "Chi sbaglia? Ogni tocco sul nome è 1 shottino (− per toglierlo)." },
       testo: "Si inizia a contare a giro: 1, 2, 3... ma ogni volta che si incontra il numero 4, un suo multiplo quindi (8, 12 e via discorrendo) o un numero che lo contiene (come 14, 24 eccetera..), bisogna battere le mani invece di dirlo. Chi sbaglia, beve." },
     zolla: { titolo: "Zolla di campo", icona: "🕳️", tipo: "zolla", esce: 5,
       testo: "Accidenti a te, hai scelto di prenotare il campo alla gioventù parthenope a scampia e caschi in una zolla. Non puoi passare finché non fai un numero tra 5 e 6 ogni volta che tiri il dado bevi, se vuoi che il signore delle casacche venga prima senza aspettare di nuovo il tuo turno puoi bere un altro shottino per tirare la seconda volta, ma se vuoi tirare per la terza volta ne bevi 2, per la quarta 3 e così via." },

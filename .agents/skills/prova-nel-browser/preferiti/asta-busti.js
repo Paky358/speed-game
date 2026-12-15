@@ -57,9 +57,20 @@
     // ⏸️ l'intervallo: come prima (Paky «Avanti ▶»)
     if (!await W.aspetta(function () { return bott(P, ".st-pag.on .st-pag-av", /Avanti/); }, N > 4 ? 480000 : 150000)) no("le pagelle del primo tempo non arrivano a Paky (" + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
     var tocchi = 0, fino2 = Date.now() + (N > 4 ? 1500000 : 300000);   // (con tante rose l'intervallo ha più pagine: Paky tocca «Avanti ▶» a ognuna; poi le pagelle del fischio finale)
-    while (Date.now() < fino2 && !(carta(P) && carta(L))) { var bi = bott(P, ".st-pag.on:not(.st-bf) .st-pag-av", /Avanti/); if (bi && !bi.__toccato) { bi.__toccato = 1; bi.click(); tocchi++; } await W.dorme(400); }
+    function oroDi(w) { var o = qa(w, ".st-pag.on .st-pfb.st-oro"); return o.length ? o.map(function (b) { return b.querySelector(".st-pf-testa span").textContent; }).join(" e ") : null; }   // 🏆 (15 dic 2026) la pagella d'oro al posto dei mezzi busti
+    while (Date.now() < fino2 && !(oroDi(P) && oroDi(L))) { var bi = bott(P, ".st-pag.on:not(.st-bf) .st-pag-av", /Avanti/); if (bi && !bi.__toccato) { bi.__toccato = 1; bi.click(); tocchi++; } await W.dorme(400); }
     // 🏁 (12 dic 2026) le pagelle di prima (Paky «Avanti ▶», il giro qui sopra le tocca tutte), poi UNA schermata col campione a mezzi busti
-    if (!await W.aspetta(function () { return carta(P) && carta(L); }, 30000)) no("il campione a mezzi busti non arriva su Paky e " + NOMI[N - 1] + " (Paky: " + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
+    if (!await W.aspetta(function () { return oroDi(P) && oroDi(L); }, 30000)) no("la pagella d'oro non arriva su Paky e " + NOMI[N - 1] + " (Paky: " + stato(P) + " | " + NOMI[N - 1] + ": " + stato(L) + ")");
+    var cl = (vm(C).classifica || []).slice(), vinc = cl.filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
+    if (q(L, ".st-bfc") || q(P, ".st-bfc")) no("ci sono ancora i mezzi busti del campione");
+    var oroL = qa(L, ".st-pag.on .st-pfb.st-oro");
+    if (oroL.length !== vinc.length) no(oroL.length + " pagelle d'oro, vincono in " + vinc.length);
+    oroL.forEach(function (b) { var nm = b.querySelector(".st-pf-testa span").textContent, po = b.querySelector(".st-pf-pos").textContent; if (vinc.indexOf(nm) < 0) no("in oro «" + nm + "», vince " + vinc.join(" e ")); if (!(vinc.length > 1 ? /Pari merito/ : /🏆 Vince/).test(po)) no("accanto al totale «" + po + "»"); });
+    if (tocchi < 2) no("le pagelle finali: Paky ha toccato «Avanti ▶» solo " + tocchi + " volte (intervallo e fischio finale)");
+    var diversi = tel.filter(function (w) { return oroDi(w) !== oroDi(P); }).length;
+    if (diversi) no(diversi + " telefoni (su " + tel.length + ") non hanno in oro gli stessi di Paky (" + oroDi(P) + ")");
+    x.push("fischio finale: le pagelle con «Avanti ▶» (" + tocchi + " tocchi in tutto), poi in oro «" + oroDi(L) + "» (" + oroL[0].querySelector(".st-pf-pos").textContent + ") uguale su " + tel.length + " telefoni");
+    if (false) {
     var cl = (vm(C).classifica || []).slice(), vinc = cl.filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
     var c0 = carta(L);
     if (!c0.vince || !q(L, ".st-pag.st-bfc")) no("dopo le pagelle non c'è la schermata del campione");
@@ -83,6 +94,7 @@
     if (v0.top > b0.bottom + 4 || v0.top < b0.bottom - 12) no("il voto non sta subito sotto il busto (busto fino a " + Math.round(b0.bottom) + ", voto da " + Math.round(v0.top) + ")");
     var fs = parseFloat(P.getComputedStyle(q(P, ".st-bf-tot")).fontSize);
     x.push("fischio finale: le pagelle di prima con «Avanti ▶» (" + tocchi + " tocchi in tutto), poi il campione «" + c0.nome + "» (" + c0.pos + ") uguale su " + tel.length + " telefoni, " + nB + " mezzi busti in foto, voti " + numeri(L) + ", totale a " + Math.round(fs) + " px, nessun tasto");
+    }   // (fino a qui: i controlli dei mezzi busti di prima, spenti)
     // va da solo al podio
     var tC = performance.now();
     // il podio per tutti, «📋 Le pagelle»

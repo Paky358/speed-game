@@ -16,11 +16,11 @@
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
     if (src.indexOf(ag) < 0) no("non trovo il mazzo del fanta nel file del gioco");
     if (src.indexOf("function pagineRose(") < 0) no("nel gioco non c'è pagineRose");
-    src = src.replace(ag, "FUORI.pagine = pagineRose; FUORI.misuraPv = misuraPv; FUORI.bonusIcone = bonusIcone; FUORI.classeVoto = classeVoto; " + ag);
+    src = src.replace(ag, "FUORI.pagine = pagineRose; FUORI.misuraPv = misuraPv; FUORI.nomePv = typeof nomePv === \"function\" ? nomePv : null; FUORI.bonusIcone = bonusIcone; FUORI.classeVoto = classeVoto; " + ag);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     return F;
   }
-  var NOMI = ["Lautaro", "Dimarco", "Calhanoglu", "Kvaratskhelia", "Dumfries", "Sommer", "Ndicka", "Pellegrini", "Zaccagni", "Di Lorenzo", "Barella", "Thuram"];
+  var NOMI = ["Tiago Gabriel", "Milinkovic-Savic", "Stankovic", "Cancellieri", "Kvernadze", "Pinamonti", "McTominay", "Bellanova", "Raspadori", "Esposito F.P.", "Lautaro", "Dimarco", "Calhanoglu", "Kvaratskhelia", "Dumfries", "Sommer", "Ndicka", "Pellegrini", "Zaccagni", "Di Lorenzo", "Barella", "Thuram"];
   var SIMBOLI = ["⚽", "👟", "🧤", "❌", "🙈", "🟨", "🟥", "🥅", "🔒"];
   function caso(seme) { var x = seme % 2147483647 || 1; return function () { x = x * 16807 % 2147483647; return (x - 1) / 2147483646; }; }
   COPIONE.aggiungi("pf1", { nome: "Fanta, le pagelle: fino a 6 rose sempre in una pagina, le pagine uguali per lo stesso telefono e lo stesso numero di rose, qualunque bonus", fai: async function () {
@@ -29,7 +29,7 @@
     function blocco(rnd, fin, k) {   // una rosa come nel gioco (5 calciatori, voti, fantavoti e simboli a caso)
       var tiles = ["P", "D", "C", "C", "A"].map(function (ru) {
         var v = 5 + Math.round(rnd() * 6) / 2, ic = "", q = Math.floor(rnd() * rnd() * 7); for (var i = 0; i < q; i++) ic += SIMBOLI[Math.floor(rnd() * SIMBOLI.length)];
-        var t = mk("div", "st-pv " + (fin ? "nasc " : "") + M.classeVoto(v)); t.appendChild(mk("i", "as-rb-" + ru)); t.appendChild(mk("span", "", NOMI[Math.floor(rnd() * NOMI.length)]));
+        var t = mk("div", "st-pv " + (fin ? "nasc " : "") + M.classeVoto(v)); t.appendChild(mk("i", "as-rb-" + ru)); var nmx = NOMI[Math.floor(rnd() * NOMI.length)]; t.appendChild(M.nomePv ? M.nomePv(function (tag, o) { var e = mk(tag, o.class || "", o.text); if (o.style) e.style.cssText = o.style; return e; }, nmx) : mk("span", "", nmx));
         var num = mk("div", "st-pv-num"), c1 = mk("div", "st-pv-c"), c2 = mk("div", "st-pv-c fv"); c1.appendChild(mk("b", "", String(v).replace(".", ","))); c1.appendChild(mk("small", "", "voto")); c2.appendChild(mk("b", "", String(v + 1).replace(".", ","))); c2.appendChild(mk("small", "", "fanta")); num.appendChild(c1); num.appendChild(c2); t.appendChild(num);
         t.appendChild(M.bonusIcone(mk("em", "st-pv-ic"), ic)); return t;
       });
@@ -57,6 +57,7 @@
               pag.appendChild(tM); bl.slice(i, i + sc.per).forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); M.misuraPv(pag);
               var ult = bl.slice(i, i + sc.per).pop(), cs3 = w.getComputedStyle(pag), fondo = ult.offsetTop + ult.offsetHeight + (parseFloat(cs3.rowGap) || 0) + bM.offsetHeight + (parseFloat(w.getComputedStyle(bM).marginBottom) || 0);   // (le posizioni vere: le rose entrano con un'animazione)
               if (fondo > pag.clientHeight - (parseFloat(cs3.paddingBottom) || 0) + 1) { var cs2 = w.getComputedStyle(pag); ko.push(chiave + " (giornata " + g + "): la pagina " + (i / sc.per + 1) + " non ci sta (" + Math.round(fondo) + " su " + pag.clientHeight + "; tit " + tM.getBoundingClientRect().height + ", rose " + bl.slice(i, i + sc.per).map(function (b) { return Math.round(b.getBoundingClientRect().height); }).join("+") + ", tasto " + bM.getBoundingClientRect().height + " mb " + w.getComputedStyle(bM).marginBottom + ", gap " + cs2.rowGap + ", pad " + cs2.paddingTop + "/" + cs2.paddingBottom + ", liv " + sc.liv + ")"); break; }
+              [].forEach.call(pag.querySelectorAll(".st-pv>span"), function (e) { if (e.scrollWidth > e.clientWidth + 1) ko.push(chiave + ": il nome «" + e.textContent + "» è tagliato (" + e.scrollWidth + " su " + e.clientWidth + ")"); });
               [].forEach.call(pag.querySelectorAll(".st-pv"), function (t) { var r = t.getBoundingClientRect(); [].forEach.call(t.querySelectorAll(".st-pv-ic .ic"), function (ic) { var q = ic.getBoundingClientRect(); if (q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1) ko.push(chiave + ": un simbolo esce dalla casella"); }); });
             }
             if (ko.length > 12) break;

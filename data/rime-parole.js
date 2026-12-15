@@ -50,5 +50,31 @@ window.SGRimeParole = { categorie: [
     "pelato/sbagliato vecchio/specchio brutto/tutto scarso/sparso lento/vento tonto/conto matto/gatto merde/verde troione/cannone sparire/morire",
     "crepare/sparare animale/maiale gelosia/pazzia bugia/follia vergogna/bisogna pezzo/mezzo schifoso/noioso faccia/minaccia puzzone/ciccione pisello/cervello",
     "puttaniere/cameriere mantenuto/saputo porcata/serata porcheria/pizzeria svergognato/sbagliato"
-  ].join(" ") }
+  ].join(" ") },
+  // ⭐ CALCIATORI (14 dic 2026, il proprietario: «possiamo mettere i nomi dei calciatori? Prendendo tutti i nomi che ci sono nella miniasta,
+  // quella di oggi»). Dal listone della Mini Asta di oggi (data/asta-fanta.js, solo chi va all'asta: gruppi A, B, C; niente usciti U né X),
+  // scelti a ORECCHIO (come si dicono, non come si scrivono). Le coppie sono liste [a, b] perché alcuni nomi hanno lo spazio.
+  // 38 di rima vera, 31 di assonanza (stessa vocale forte e finale simile), 24 calciatore + parola normale.
+  { id: "calciatori", nome: "Calciatori", icona: "⭐", coppie: [
+    // rima vera
+    ["Gollini","Mancini"], ["Scalvini","Fortini"], ["Orsolini","Masini"], ["Brescianini","Maldini"], ["Konè","Cissè"], ["Kessié","Traoré"],
+    ["Soulé","Touré"], ["Solet","Caqueret"], ["Palmisani","Rrahmani"], ["Calvani","Cacciamani"], ["Colpani","Lontani"], ["Maignan","Darmian"],
+    ["Fabbian","Mkhitaryan"], ["Rabiot","Calò"], ["Hainaut","Adopo"], ["Politano","Romano"], ["Cinquegrano","Gaetano"], ["Falcone","Simeone"],
+    ["Lucumí","Coulibaly"], ["Marin","Zerbin"], ["Vicario","Mario"], ["De Gea","Zortea"], ["Thiam","Thuram"], ["Ramon","De Roon"],
+    ["Molina","Baturina"], ["Kamara","Vergara"], ["Belghali","Liberali"], ["Oyono","Mastantuono"], ["Bastoni","Carboni"], ["Tomori","Raspadori"],
+    ["Ghilardi","Berardi"], ["Birindelli","Locatelli"], ["Valeri","Cancellieri"], ["Bellanova","Zhegrova"], ["Olivera","Fadera"], ["Delprato","Volpato"],
+    ["Barella","Cichella"], ["Vlasic","Basic"],
+    // assonanza
+    ["Mandas","Mangas"], ["Ramos","Santos"], ["Butez","Perez"], ["Tavares","Gonzalez"], ["Stankovic","Pavlovic"], ["Muric","Sucic"],
+    ["Modric","Dovbyk"], ["Matic","Adzic"], ["Veiga","Moreira"], ["Messias","Douvikas"], ["Gila","Milla"], ["Atta","Scamacca"],
+    ["Mora","Nzola"], ["Mota","Lobotka"], ["Casale","Valle"], ["Theate","Cristante"], ["Romero","Sierro"], ["Augusto","Comuzzo"],
+    ["Ismajli","Kaiki"], ["Balerdi","Mendy"], ["Pinamonti","Perrone"], ["Ferguson","Ederson"], ["Jones","Stones"], ["Carnesecchi","Bernardeschi"],
+    ["Lulli","Favasuli"], ["Zaccagni","Cambiaghi"], ["Wesley","McKennie"], ["Varela","Pobega"], ["Skorupski","Zalewski"], ["Krstovic","Kulenovic"],
+    ["Terzic","Celik"],
+    // calciatore + parola in rima
+    ["Kolo Muani","domani"], ["Kean","gin"], ["N'Dri","lunedì"], ["Dybala","scala"], ["Lautaro","avaro"], ["Esposito","deposito"],
+    ["Pellegrino","vino"], ["Zaniolo","assolo"], ["Hermoso","famoso"], ["Coco","poco"], ["Raimondo","mondo"], ["Frattesi","mesi"],
+    ["Mazzocchi","occhi"], ["Fagioli","spagnoli"], ["Gatti","matti"], ["Dimarco","parco"], ["Gallo","ballo"], ["Cambiaso","naso"],
+    ["Castro","disastro"], ["Miranda","bevanda"], ["Monterisi","sorrisi"], ["Pisilli","grilli"], ["Casadei","miei"], ["Lauriente","niente"]
+  ] }
 ] };

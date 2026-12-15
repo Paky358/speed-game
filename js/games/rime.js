@@ -14,6 +14,7 @@
 
   var ID = "rime";
   var MIN = 1, MAX = 10;
+  var ATTESA = 2;   // le barre a vuoto prima della prima parola (in più, non tolte dal conto)
   var BARRE = [8, 16, 32, 64], TURNI = [2, 4, 8];
   var K_VOSTRE = "sg-rime-vostre", K_USCITE = "sg-rime-uscite", K_SCELTE = "sg-rime-scelte";
   var MAX_LUNGA = 14, MAX_VOSTRE = 300;
@@ -187,7 +188,8 @@
     function suona(k, t) {
       var i = k % 16, bat = Math.floor(k / 16);
       if (i % 4 === 0) M.colpi.push(t);                              // (per le prove: l'ora di ogni colpo)
-      if (opz.conta && bat === 0 && i % 4 === 0) tic(t, i === 0);    // il conto alla rovescia: 4 tic
+      var B0 = (opz.contaBar || 0) + 1;                              // la prima barra con le parole
+      if (opz.conta && bat === B0 - 1 && i % 4 === 0) tic(t, i === 0);   // il conto alla rovescia: 4 tic nell'ultima barra d'attesa
       if (opz.buf) return;                                           // la base in file suona da sola
       if (b.cassa && b.cassa[i] === "x") cassa(t);
       if (b.rullante && b.rullante[i] === "x") rullante(t);
@@ -196,7 +198,7 @@
         var d = 1; while (i + d < 16 && b.basso[i + d] !== "x") d++;
         basso(t, b.note[bat % b.note.length], Math.min(d, 6) * passo * 0.95);
       }
-      if (i === 0 && bat > 0 && (bat - 1) % 8 === 0 && opz.conta) crash(t);   // il piatto grande a ogni 8 barre
+      if (i === 0 && bat >= B0 && (bat - B0) % 8 === 0 && opz.conta) crash(t);   // il piatto grande a ogni 8 barre
     }
     function giro() {
       if (morto) return;
@@ -265,16 +267,20 @@
     var chiOra = el("div", { class: "rime-chi" });
     vista.appendChild(griglia); vista.appendChild(palla); vista.appendChild(banner);
     var righe = [];
-    function riga(k) {   // k = 0 il conto alla rovescia, poi le barre 1..barre
-      var r = el("div", { class: "rime-riga" + (k === 0 ? " rime-conto" : "") });
+    // le barre d'attesa (il proprietario, 14 dic 2026: «servono almeno 2 barre a vuoto… per cercare almeno di prendere il tempo»):
+    // la base suona e la pallina rimbalza già a tempo su righe vuote; la prima dice «pronti», l'ultima è il conto alla rovescia 4 3 2 1
+    var A = ATTESA, ULT = A + barre - 1;
+    function riga(k) {   // k < A le barre d'attesa, poi le barre con le parole
+      var r = el("div", { class: "rime-riga" + (k === A - 1 ? " rime-conto" : k < A ? " rime-attesa" : "") });
       var celle = [];
       for (var i = 0; i < 4; i++) {
         var c = el("div", { class: "rime-cella" + (i === 3 ? " rime-parola" : "") });
-        if (k === 0) c.textContent = String(4 - i);
+        if (k === A - 1) c.textContent = String(4 - i);
+        else if (k < A && i === 3) c.textContent = "pronti";
         celle.push(c); r.appendChild(c);
       }
-      if (k > 0) {
-        var bar = k - 1, coppia = Math.floor(bar / 2);
+      if (k >= A) {
+        var bar = k - A, coppia = Math.floor(bar / 2);
         r.style.setProperty("--rime-c", COLORI[coppia % COLORI.length]);
         var w = parole[bar] || "";
         var tx = el("span", { text: w }); celle[3].appendChild(tx);
@@ -284,7 +290,7 @@
       r._celle = celle;
       righe.push(r); griglia.appendChild(r);
     }
-    for (var k = 0; k <= barre; k++) riga(k);
+    for (var k = 0; k < A + barre; k++) riga(k);
     // il velo d'inizio: «▶ Via» (sull'iPhone l'audio parte solo dopo un tocco)
     var viaB = el("button", { class: "btn btn-primario rime-via", text: "▶ Via", onclick: parti });
     var velo = el("div", { class: "rime-velo" }, [
@@ -309,16 +315,16 @@
       var rh = Math.round(Math.max(52, Math.min(96, H / 6.2)));
       vista.style.setProperty("--rime-h", rh + "px");
       // (offsetLeft/offsetTop non sentono il transform delle righe: le misure sono quelle della riga in corso, grande)
-      var r1 = righe[1] || righe[0];
+      var r1 = righe[A] || righe[0];
       var cx = r1._celle.map(function (c) { return r1.offsetLeft + c.offsetLeft + c.offsetWidth / 2; });
       var cTop = r1._celle[0].offsetTop, cH = r1._celle[0].offsetHeight;
       // la pallina atterra al CENTRO del rettangolo e il salto resta dentro la riga accesa (la cima della pallina mai sopra la riga)
       var pY = cTop + cH / 2 - 11;
       MIS = { H: H, W: W, rh: rh, fuoco: Math.round(H * 0.34), cx: cx, cTop: cTop, cH: cH, pY: pY, salto: Math.max(4, pY - 2) };
       // le parole lunghe non si tagliano: la scritta si fa più piccola finché ci sta (una misura sola per parola)
-      var wp = righe[1] ? righe[1]._celle[3].clientWidth - 12 : 0;
+      var wp = righe[A] ? righe[A]._celle[3].clientWidth - 12 : 0;
       righe.forEach(function (r, i) {
-        if (!i) return;
+        if (i < A) return;   // (le barre d'attesa non hanno parole)
         var sp = r._celle[3].firstChild; if (!sp) return;
         sp.style.fontSize = "";
         var f = parseFloat(getComputedStyle(sp).fontSize) || 24;
@@ -339,14 +345,14 @@
       velo.hidden = true;
       if (!ctx) { stato = "muto"; }
       // battiti: 4 del conto + 4 per barra
-      M = ctx ? suonatore(ctx, b, 4 + barre * 4, { buf: buf, conta: true }) : null;
+      M = ctx ? suonatore(ctx, b, (A + barre) * 4, { buf: buf, conta: true, contaBar: A - 1 }) : null;
       if (!M) {   // niente audio su questo telefono: si va col tempo della pagina (raro)
         var p0 = performance.now() / 1000 + 0.3;
         M = { T0: p0, spb: 60 / rimbalziDi(b), colpi: [], ferma: function () {}, vivo: function () { return true; } };
       }
-      oraFine = M.T0 + (4 + barre * 4) * M.spb;
+      oraFine = M.T0 + (A + barre) * 4 * M.spb;
       stato = "gioco"; t0Vero = Date.now();
-      VIVA = window.__rime = { ctx: ctx, M: M, barre: barre, base: b.id, palla: palla, righe: righe, ora: ora, vista: vista, parole: parole, mis: function () { return MIS; }, stato: function () { return stato; } };
+      VIVA = window.__rime = { ctx: ctx, M: M, barre: barre, attesa: A, base: b.id, palla: palla, righe: righe, ora: ora, vista: vista, parole: parole, mis: function () { return MIS; }, stato: function () { return stato; } };
       requestAnimationFrame(passo);
     }
     function ora() { return ctx ? adesso(ctx) : performance.now() / 1000; }
@@ -358,7 +364,7 @@
         if (MIS && rigaOra < 0) { rigaOra = 0; righe[0].classList.add("ora"); }
         return;
       }
-      var tot = 4 + barre * 4, bf = (ora() - M.T0) / M.spb;
+      var tot = (A + barre) * 4, bf = (ora() - M.T0) / M.spb;
       if (bf < 0) bf = 0;
       if (bf > tot) bf = tot;
       if (VIVA) VIVA.bf = bf;   // (per le prove)
@@ -367,17 +373,17 @@
       var cel = n % 4, prossima = (cel + 1) % 4, rg = Math.floor(n / 4);
       // la griglia sale nella seconda metà dell'ultimo colpo della barra
       var su = cel === 3 ? ease((f - 0.45) / 0.5) : 0;
-      if (rg >= barre) su = 0;
+      if (rg >= ULT) su = 0;
       var rf = rg + su;
       griglia.style.transform = "translate3d(0," + (MIS.fuoco - rf * MIS.rh).toFixed(1) + "px,0)";
       // la pallina: dal rettangolo di questo colpo a quello del prossimo, con un salto
-      var x0 = MIS.cx[cel], x1 = rg >= barre && cel === 3 ? MIS.cx[3] : MIS.cx[prossima];
+      var x0 = MIS.cx[cel], x1 = rg >= ULT && cel === 3 ? MIS.cx[3] : MIS.cx[prossima];
       var x = x0 + (x1 - x0) * f, alto = MIS.salto * (cel === 3 ? 1 : 0.8);
       var y = MIS.fuoco + MIS.pY - alto * 4 * f * (1 - f);
       var sq = f < 0.08 ? 1 - (0.08 - f) * 1.9 : 1;   // un poco schiacciata quando tocca
       palla.style.transform = "translate3d(" + (x - 11).toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (2 - sq).toFixed(3) + "," + sq.toFixed(3) + ")";
       // la riga in corso (cambia quando la griglia è salita a metà: la pallina è sempre sulla riga accesa)
-      var ro = rg + (su > 0.5 && rg < barre ? 1 : 0);
+      var ro = rg + (su > 0.5 && rg < ULT ? 1 : 0);
       if (ro !== rigaOra) {
         if (rigaOra >= 0 && righe[rigaOra]) { righe[rigaOra].classList.remove("ora"); righe[rigaOra].classList.add("fatta"); }
         rigaOra = ro; if (righe[ro]) righe[ro].classList.add("ora");
@@ -391,14 +397,14 @@
         contaK = ck;
       }
       // in alto: a che barra siamo
-      var bt = rg === 0 ? "Pronti…" : "Barra " + Math.min(rg, barre) + " di " + barre;
+      var bt = rg < A ? "Pronti…" : "Barra " + Math.min(rg - A + 1, barre) + " di " + barre;
       if (contaB.textContent !== bt) contaB.textContent = bt;
       // chi rappa adesso (sotto) e il cambio di turno in grande, un colpo prima
-      var barNow = Math.max(0, rg - 1), chi = chiDi(barNow);
+      var barNow = Math.max(0, rg - A), chi = chiDi(barNow);
       if (chi !== chiK) { chiK = chi; chiOra.textContent = "🎤 " + chi; }
       // il nome in grande: nel conto alla rovescia (chi comincia) e da un colpo prima a due colpi dopo l'inizio di ogni turno
-      var bk = "", nb = n - 4;   // nb = colpi dall'inizio della prima barra
-      if (rg === 0 && nb < -1) bk = nomi.length > 1 ? nomi[0] : "";
+      var bk = "", nb = n - 4 * A;   // nb = colpi dall'inizio della prima barra con le parole
+      if (rg === A - 1 && nb < -1) bk = nomi.length > 1 ? nomi[0] : "";
       else if (nomi.length > 1 && nb >= -1) {
         var j = Math.floor((nb + 1) / 4);
         if (j > 0 && j < barre && j % turno === 0 && (nb + 1) % 4 <= 2) bk = chiDi(j);
@@ -518,6 +524,7 @@
       ".rime-riga.ora .rime-cella{border-width:3px}",
       ".rime-riga.ora .rime-parola{box-shadow:0 0 18px color-mix(in srgb,var(--rime-c) 55%,transparent)}",
       ".rime-conto .rime-cella{--rime-c:var(--o-oro);font-size:1.7rem;color:var(--o-testo)}",
+      ".rime-attesa .rime-cella{--rime-c:var(--o-filo)}.rime-attesa .rime-parola{font-size:1rem;font-weight:800;letter-spacing:.06em;color:var(--o-tenue)}",
       // il rettangolo colpito si illumina un attimo (la parola di più): una luce dietro la scritta, solo opacity e transform
       ".rime-cella{position:relative;isolation:isolate}",
       ".rime-cella::after{content:\"\";position:absolute;inset:0;border-radius:inherit;background:var(--rime-c,var(--o-oro));opacity:0;z-index:-1;pointer-events:none}",
@@ -589,7 +596,7 @@
     }
     // la base: nome e velocità (i rimbalzi della pallina al minuto), toccandola si sente
     var notaBase = el("p", { class: "rime-nota rime-nota-base" });
-    function diBase() { var b = baseDa(dove.base); notaBase.textContent = b.genere + " · " + b.bpm + " BPM · la pallina salta " + rimbalziDi(b) + " volte al minuto" + (b.difficile ? " (più veloce)" : "") + ". Tocca una base per sentirla."; }
+    function diBase() { var b = baseDa(dove.base); var rb = rimbalziDi(b); notaBase.textContent = b.genere + " · " + b.bpm + " BPM · la pallina salta " + rb + " volte al minuto: " + (rb < 73 ? "più lenta" : rb <= 80 ? "velocità giusta" : "più veloce") + ". Tocca una base per sentirla."; }
     fila("🎧 La base", basi().map(function (b) { return [b.id, b.icona + " " + b.nome]; }), "base", null, null, function (id) { diBase(); if (!aiuti.sala) anteprima(id); });
     box.appendChild(notaBase); diBase();
     fila("📏 Quante barre", BARRE.map(function (n) { return [n, String(n)]; }), "barre", null, null, function () { ripesca(); });
