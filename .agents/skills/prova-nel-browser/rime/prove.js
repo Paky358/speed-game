@@ -183,6 +183,9 @@
   }
   COPIONE.aggiungi(ID + "-t8", { nome: NOME + ": 8 barre, la pallina a tempo", fai: function () { return tempo(8, /Trap/); } });
   COPIONE.aggiungi(ID + "-t64", { nome: NOME + ": 64 barre, la pallina a tempo fino alla fine", fai: function () { return tempo(64, /Sprint/); } });
+  // le basi vere della raccolta «Gamer Beats» (15 dic 2026): 64 barre ognuna, il file arriva, il primo colpo dal segno, il giro giusto
+  COPIONE.aggiungi(ID + "-t64a", { nome: NOME + ": 64 barre sulla base Arcade", fai: function () { return tempo(64, /Arcade/); } });
+  COPIONE.aggiungi(ID + "-t64b", { nome: NOME + ": 64 barre sulla base Boss", fai: function () { return tempo(64, /Boss/); } });
 
   COPIONE.aggiungi(ID + "-l", { nome: NOME + ": parole lunghe a 360x640", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });

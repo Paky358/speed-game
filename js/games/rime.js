@@ -596,7 +596,7 @@
     }
     // la base: nome e velocità (i rimbalzi della pallina al minuto), toccandola si sente
     var notaBase = el("p", { class: "rime-nota rime-nota-base" });
-    function diBase() { var b = baseDa(dove.base); notaBase.textContent = b.genere + " · " + b.bpm + " BPM · la pallina salta " + rimbalziDi(b) + " volte al minuto" + (b.difficile ? " (più veloce)" : "") + ". Tocca una base per sentirla."; }
+    function diBase() { var b = baseDa(dove.base); var rb = rimbalziDi(b); notaBase.textContent = b.genere + " · " + b.bpm + " BPM · la pallina salta " + rb + " volte al minuto: " + (rb < 73 ? "più lenta" : rb <= 80 ? "velocità giusta" : "più veloce") + ". Tocca una base per sentirla."; }
     fila("🎧 La base", basi().map(function (b) { return [b.id, b.icona + " " + b.nome]; }), "base", null, null, function (id) { diBase(); if (!aiuti.sala) anteprima(id); });
     box.appendChild(notaBase); diBase();
     fila("📏 Quante barre", BARRE.map(function (n) { return [n, String(n)]; }), "barre", null, null, function () { ripesca(); });
