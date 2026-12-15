@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 618,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: il vincitore in oro e il finale con la suspense",
+    descrizione: [
+      "🏆 Alla fine niente più mezzi busti: l’ultima pagella è quella di chi vince, che si accende in oro con «🏆 Vince» (a pari merito tutti insieme), coriandoli e poi il podio.",
+      "🙈 Dal 75’ i punti in alto si coprono: niente corona né sorpassi, si scopre chi ha vinto solo con le pagelle. I gol si vedono come sempre.",
+      "➕ In 2 e in 3 c’è un calciatore in più per ogni ruolo: l’ultimo che deve ancora prenderlo sceglie se prenderlo o aspettare l’altro, e a ruolo pieno uno resta fuori (lo dice l’asta).",
+      "📺 Dopo un gol si resta sull’esultanza di chi ha segnato: la panchina che esulta si vede molto di rado, solo nei gol che contano, e per abbastanza tempo da capirla.",
+      "🌫️ Nebbia, pioggia e neve coprono tutto il campo, da un bordo all’altro, anche sui telefoni larghi e sul computer."
+    ]
+  },
+  {
     v: 617,
     data: "15 dicembre 2026",
     titolo: "⚽ Mini Asta: le pagelle a tutto schermo e un podio più chiaro",
