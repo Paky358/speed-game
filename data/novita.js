@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 617,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: le pagelle a tutto schermo e un podio più chiaro",
+    descrizione: [
+      "📋 Le pagelle prendono tutto lo schermo anche quando giocate in due: sfondo scuro, il campo che si intravede dietro, voti e nomi più grandi quando le rose sono poche, «Avanti ▶» sempre in fondo.",
+      "🏆 Sul podio il maxischermo mostra il campione coi suoi punti per tutto il tempo; gli avvisi dei record non coprono più né il campione né il podio.",
+      "👀 Chi arriva a partita cominciata legge in grande «Guardi questa partita · entri nella prossima» e alla fine trova «Ci sto!» già pronto.",
+      "✉️ A busta chiusa, con una sola offerta, l’ultima busta resta chiusa fino in fondo: può essere l’offerta o un altro «passo». Le scritte delle buste ora stanno intere anche sui telefoni piccoli.",
+      "🔨 Dopo «Aggiudicato» niente più spazio vuoto: si vede chi l’ha preso e per quanto, e quanto ti resta.",
+      "💬 Tante frasi nuove per parate, pali, traverse e tiri fuori, e per il banditore all’asta."
+    ]
+  },
+  {
     v: 616,
     data: "14 dicembre 2026",
     titolo: "🏷️ Indovina il prezzo: il prezzo sale e il cuore batte",
