@@ -263,7 +263,7 @@
       await W.dorme(400);
     }
     if (vm(C).fase !== "asta") no("non si arriva all'asta di una carta (fase " + vm(C).fase + ")");
-    if (!await W.aspetta(function () { return /Stai guardando la partita/.test(T(B)); }, 6000)) no("all'asta Bea non legge «Stai guardando la partita» («" + T(B).slice(0, 100) + "»)");
+    if (!await W.aspetta(function () { return /Stai guardando la partita|Guardi questa partita/.test(T(B)); }, 6000)) no("all'asta Bea non legge «Stai guardando la partita» («" + T(B).slice(0, 100) + "»)");
     visto = T(B);
     if ([].some.call(B.document.querySelectorAll("button"), function (b) { return /Rilancio|Passo/.test(b.textContent) && visibile(b) && !b.disabled; })) no("Bea (guarda) ha «Rilancio» o «Passo»");
     await faccinaDa(B, "Bea", "Giulia");
