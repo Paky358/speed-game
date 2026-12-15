@@ -3737,7 +3737,7 @@
   }
   function aggiornaSala(d) {
     var S = SALA; if (!S) return; S.ultimiDati = d;
-    S.info.textContent = d.info || "";
+    S.info.textContent = infoCorta(d.info);
     S.prezzoN.textContent = d.prezzo + " 💰";
     var capo = trova(d.persone, d.leader);
     S.chi.textContent = capo ? (d.io != null && capo.id === d.io ? "👑 è tua" : "di " + capo.nome) : "nessuna offerta";
@@ -4295,9 +4295,10 @@
     var c = d.carta, k = c ? c.nome + "|" + c.squadra : "";
     if (c && GRAF2.on && S.figK !== k) { S.figK = k; setTimeout(function () { if (S.figK === k && !aprendo(S)) preparaFigurina(S, c); }, 900); }   // (se le buste si stanno già aprendo la prepara l'apertura, nel momento fermo)
   }
+  function infoCorta(s) { s = s || ""; var i = s.indexOf(" · 1 per ruolo resta fuori"); return i < 0 ? s : s.slice(0, i + 26); }   // (➕ in 2 e 3: «presi · 1 per ruolo resta fuori», senza il resto, che si tagliava: il ruolo è già sulla maglia)
   function aggiornaStadio(d) {
     var S = STADIO; if (!S) return; S.ultimiDati = d; preparaStadio(S, d);
-    S.info.textContent = d.info || "";
+    S.info.textContent = infoCorta(d.info);
     d.persone.forEach(function (p) { S.squadre[p.id] = p; });
     // il calciatore sul maxischermo: cambia solo quando ne esce uno nuovo
     var c = d.carta, k = c ? c.nome + "|" + c.squadra + "|" + (d.giroCarta || "") : "";
