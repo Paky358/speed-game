@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 620,
+    data: "15 dicembre 2026",
+    titolo: "🏷️ Indovina il prezzo: si gioca su un palco vero",
+    descrizione: [
+      "💡 Dietro la partita ora c'è uno studio TV coi fari viola e lampone in alto e il palco coi gradini luminosi in basso, su ogni telefono.",
+      "🖥️ Sul computer il palco riempie tutta la finestra, dietro al gioco."
+    ]
+  },
+  {
     v: 619,
     data: "15 dicembre 2026",
     titolo: "⚽ Mini Asta: pagelle finali più leggibili",
