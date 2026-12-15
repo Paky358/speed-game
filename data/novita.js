@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 619,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: pagelle finali più leggibili",
+    descrizione: [
+      "📋 Le pagelle finali hanno il fondo scuro pieno: niente campo o barra che si vede sotto, i voti si leggono bene.",
+      "✂️ Nessun nome tagliato nelle pagelle: i nomi lunghi si rimpiccioliscono quanto serve per stare interi.",
+      "🔥 Sul podio l’avviso del nuovo record compare più in alto, senza coprire «Nuova partita» ed «Esci»."
+    ]
+  },
+  {
     v: 618,
     data: "15 dicembre 2026",
     titolo: "⚽ Mini Asta: il vincitore in oro e il finale con la suspense",

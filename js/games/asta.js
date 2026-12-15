@@ -1217,6 +1217,8 @@
     ".st-pag-testa span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.st-pag-testa b{color:#ffe066;font-size:1rem;font-variant-numeric:tabular-nums;}",
     ".st-pag-voti{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}",
     ".st-pv{position:relative;display:flex;flex-direction:column;align-items:center;padding:5px 2px 3px;border-radius:7px;background:rgba(255,255,255,.09);overflow:hidden;min-width:0;line-height:1.1;}",
+    ".st-pv:has(>span.nm){container-type:inline-size;}.st-pag .st-pv>span.nm.nm{font-size:min(var(--pvn,.6rem),calc(100cqw / (var(--nl) * .6)));height:calc(var(--pvn,.6rem) * 1.18);line-height:calc(var(--pvn,.6rem) * 1.18);text-overflow:clip;}" +
+    ".st-pag.strettissima{--pvn:.55rem;}.st-pag.maxi{--pvn:.84rem;}.st-pag.grande{--pvn:.72rem;}",   // ✂️ (vedi NOMI_CSS) la grandezza dei nomi: la solita per ogni misura, ma mai più di quanto ci sta
     ".st-pv>i{position:absolute;left:0;right:0;top:0;height:3px;}",
     ".st-pag.stretta{gap:5px;padding:6px 8px;}.st-pag.stretta .st-pag-p{gap:2px;}.st-pag.stretta .st-pag-testa{font-size:.8rem;}.st-pag.stretta .st-pag-testa img{width:20px;height:20px;}.st-pag.stretta .st-pag-voti{gap:3px;}.st-pag.stretta .st-pv{padding:4px 2px 2px;}.st-pag.stretta .st-pv-ic{font-size:.7rem;line-height:1.2;}.st-pag.stretta .st-pag-g3{padding:3px 8px;}",   // 📄 (le pagelle strette: fino a 6 rose in una pagina)
     ".st-pag.strettissima{gap:4px;padding:5px 7px;}.st-pag.strettissima .st-pag-tit{font-size:.85rem;}.st-pag.strettissima .st-pag-p{gap:1px;}.st-pag.strettissima .st-pag-testa{font-size:.74rem;}.st-pag.strettissima .st-pag-testa img{width:16px;height:16px;}.st-pag.strettissima .st-pag-testa b{font-size:.9rem;}.st-pag.strettissima .st-pag-voti{gap:2px;}.st-pag.strettissima .st-pv{padding:3px 1px 1px;line-height:1.02;}.st-pag.strettissima .st-pv span{font-size:.55rem;}.st-pag.strettissima .st-pv .st-pv-c small{display:none;}.st-pag.strettissima .st-pv-ic{font-size:.64rem;line-height:1.15;min-height:1em;}.st-pag.strettissima .st-pag-g3{padding:2px 8px;font-size:.72rem;}",   // (🏷️ 16 nov 2026: SOLO la barretta del ruolo; prima «.st-pv i» prendeva anche le icone di assist e cartellini, che sparivano)
@@ -1345,7 +1347,7 @@
     ".st-pag.st-bf.pc .st-bf-busti{max-width:920px;}.st-pag.st-bf.pc .st-bf-c{width:calc((100% - 24px) / 5);max-width:176px;}",   // 🖥️ (sul computer: i 5 in una fila, grandi, al centro)
     // 📋 le pagelle di prima in un foglio, dal podio
     ".st-pagf .st-pagf-box{max-width:460px;}.st-pagf .st-pag{position:static;opacity:1;pointer-events:auto;overflow:visible;box-shadow:none;padding:0;background:none;}.st-podio-tasti{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;width:100%;max-width:520px;margin:8px auto 6px;}.st-podio-tasti .st-premi-tasto{margin:0;}.schermata .st-podio-tasti .btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;margin:0;padding:8px 6px;font-size:.88rem;line-height:1.15;white-space:normal;background:rgba(12,16,32,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}body:has(.schermata .st-gradini) .avviso-trofeo{top:auto;bottom:var(--ast-avv-b,calc(70px + env(safe-area-inset-bottom)));transform:translate(-50%,150%);}body:has(.schermata .st-gradini) .avviso-trofeo.dentro{transform:translate(-50%,0);}.schermata .st-gradini~* .fine-tasti .ft-secondo,.schermata:has(.st-gradini) .fine-tasti .ft-secondo{background:rgba(12,16,32,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;}",   // (sotto le pagelle finali niente risultati; il campo sì: lo stadio)
-    PAG_PIENE ? ".st-pag.corta:not(.st-bf){background:rgba(12,16,32,.93);}.st-gio.pag-int .st-ris{visibility:hidden;}" +   // 📋 (15 dic 2026: tutta l'altezza, il campo dietro si vede appena)
+    PAG_PIENE ? ".st-pag.corta:not(.st-bf){background:rgba(12,16,32,.93);}.st-pag.fin.corta:not(.st-bf){background:rgba(12,16,32,.975);}.st-gio.pag-fin .st-bar{visibility:hidden;}.st-gio.pag-int .st-ris{visibility:hidden;}" +   // 📋 (15 dic 2026: tutta l'altezza, il campo dietro si vede appena)
       ".st-pag.maxi{gap:14px;padding:12px 12px 10px;}.st-pag.corta:not(.st-bf)>.st-pag-p{margin-top:auto;margin-bottom:auto;}.st-pag.maxi .st-pag-tit{font-size:1.25rem;}.st-pag.maxi .st-pag-p{gap:8px;}.st-pag.maxi .st-pag-testa{font-size:1.3rem;gap:10px;}.st-pag.maxi .st-pag-testa img{width:44px;height:44px;}.st-pag.maxi .st-pag-testa b,.st-pag.maxi .st-pf-tot{font-size:1.7rem;}.st-pag.maxi .st-pf-pos{font-size:1.1rem;}.st-pag.maxi .st-pag-voti{gap:6px;}.st-pag.maxi .st-pv{padding:10px 3px 8px;border-radius:10px;}.st-pag.maxi .st-pv>span{font-size:.84rem;}.st-pag.maxi .st-pv-num{flex-direction:column;gap:3px;}.st-pag.maxi .st-pv-c.fv{border-top:1px solid rgba(255,255,255,.12);padding-top:3px;}.st-pag.maxi .st-pv-ic{font-size:1.05rem;}.st-pag.maxi .st-pv>i{height:4px;}" +
       ".st-pag.grande{gap:10px;padding:10px 10px 8px;}.st-pag.grande .st-pag-tit{font-size:1.1rem;}.st-pag.grande .st-pag-p{gap:5px;}.st-pag.grande .st-pag-testa{font-size:1.08rem;gap:8px;}.st-pag.grande .st-pag-testa img{width:34px;height:34px;}.st-pag.grande .st-pag-testa b,.st-pag.grande .st-pf-tot{font-size:1.35rem;}.st-pag.grande .st-pag-voti{gap:5px;}.st-pag.grande .st-pv{padding:7px 2px 5px;}.st-pag.grande .st-pv>span{font-size:.72rem;}.st-pag.grande .st-pv-ic{font-size:.9rem;}"
       : ".st-pag.corta{bottom:auto;max-height:calc(100% - 16px);}",   // 🏟️ (10 dic 2026, il proprietario: «si può mettere sempre lo stadio sotto anche durante le pagelle finali?») la pagella alta quanto serve: sotto si vede lo stadio (le rose per pagina restano quelle misurate a tutta altezza)
@@ -1822,7 +1824,7 @@
     ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
     ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}",
     // 🖥️ lo stadio largo del computer (vedi PC_LARGO): il contenuto in una fascia larga quanto la colonna larga, lo stadio dietro a tutto schermo
-    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
+    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv{--pvn:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
   ].join("");
   document.head.appendChild(stile);
 
@@ -7076,13 +7078,42 @@
   function contaUguale(resta) { return resta > 10 ? " (" + (resta - 10) + ")" : ""; }
   function classeVoto(v) { return v >= 7 ? "v7" : v >= 6.5 ? "v65" : v >= 6 ? "v6" : v >= 5.5 ? "v55" : "v5"; }
   function numPv(el, x) { return el("b", { text: numFanta(x) }); }   // (13 nov 2026: tutti della stessa misura, --pvf)
+  // ✂️ NIENTE NOMI TAGLIATI NELLE PAGELLE (15 dic 2026, il Cervello: «Tiago Gabr…», «Bellano…», «McTomin…» a 412 con 5 colonne). Il nome prima si
+  // stringe (fino al 72%), poi, se ha più parole, va su due righe (fino al 60%), poi solo si stringe (fino al 50%). Si rimisura quando il carattere vero è
+  // pronto e un attimo dopo (prima misurava a volte col carattere di riserva o prima che la pagella avesse la sua misura, e non stringeva niente)
+  function nomeIntero(e) {
+    e.style.fontSize = ""; e.style.whiteSpace = ""; e.style.lineHeight = ""; e.style.textOverflow = "";
+    if (!e.clientWidth || e.scrollWidth <= e.clientWidth + 1) return;
+    var f0 = parseFloat(getComputedStyle(e).fontSize) || 10, f = f0, fuori = function () { return e.scrollWidth > e.clientWidth + 1 || (e.style.whiteSpace && e.scrollHeight > Math.ceil(f * 2.3)); };
+    while (fuori() && f > f0 * 0.72) { f -= 0.5; e.style.fontSize = f + "px"; }
+    if (fuori() && /\s/.test(e.textContent.trim())) { e.style.whiteSpace = "normal"; e.style.lineHeight = "1.02"; e.style.textOverflow = "clip"; f = f0; e.style.fontSize = f + "px"; while (fuori() && f > f0 * 0.6) { f -= 0.5; e.style.fontSize = f + "px"; } if (fuori()) { e.style.whiteSpace = ""; e.style.lineHeight = ""; e.style.textOverflow = ""; } }
+    while (fuori() && f > Math.max(6.5, f0 * 0.5)) { f -= 0.5; e.style.fontSize = f + "px"; }
+  }
+  // ✂️ (15 dic 2026, secondo giro) la misura col codice arrivava a volte nel momento sbagliato («Pinamo…», «Cambia…» a 360): ora lo fa lo STILE
+  // (NOMI_CSS): ogni casella è un contenitore e il nome prende la grandezza che ci sta, dalle sue lettere (--nl: la parola più lunga); i nomi di più parole
+  // (su due righe no: cambiava l'altezza delle rose e con lei quante stanno in una pagina; prova pf1). Non dipende da quando si misura, né dal carattere caricato dopo
+  var NOMI_CSS = true;
+  function largoNome(p) {   // (quanto è larga una parola, in «lettere normali»: m e w larghe, i e l strette, le maiuscole un po' di più)
+    var u = 0; for (var i = 0; i < p.length; i++) { var ch = p.charAt(i); u += /[mw]/.test(ch) ? 1.6 : /[MW]/.test(ch) ? 1.75 : /[ijlI.,':|!]/.test(ch) ? 0.5 : /[tfr]/.test(ch) ? 0.75 : /[A-Z]/.test(ch) ? 1.2 : /[-\s]/.test(ch) ? 0.6 : 1.02; }
+    return Math.round(u * 10) / 10;
+  }
+  function nomePv(el, nome) {
+    var t = nomeCampo(nome), lung = largoNome(t);   // (tutto il nome su una riga: l'altezza della casella resta sempre la stessa, così le pagine non cambiano)
+    return NOMI_CSS ? el("span", { class: "nm", style: "--nl:" + Math.max(lung, 4), text: t }) : el("span", { text: t });
+  }
+  function nomiPv(pag) {
+    if (!PAG_PIENE || !pag || NOMI_CSS) return;
+    var tutti = function () { [].forEach.call(pag.querySelectorAll(".st-pv>span"), nomeIntero); };
+    tutti();
+    if (!pag.__nomiDopo) { pag.__nomiDopo = 1; setTimeout(function () { pag.__nomiDopo = 0; tutti(); }, 350); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(tutti); } catch (e) {} }
+  }
   function misuraPv(pag) {   // la misura dei voti: «10,5» deve stare nella metà della casella (uguale per tutti i voti, su questo telefono)
-    var c = pag.querySelector(".st-pv-c"), b = c && c.querySelector("b"); if (!b || !c.clientWidth) return;
+    var c = pag.querySelector(".st-pv-c"), b = c && c.querySelector("b"); if (!b || !c.clientWidth) return nomiPv(pag);
     var cs = getComputedStyle(b), cv = misuraPv.cv || (misuraPv.cv = document.createElement("canvas").getContext("2d"));
     cv.font = cs.fontWeight + " 100px " + cs.fontFamily; var lw = (cv.measureText("10,5").width - 100 * 0.02 * 4) / 100;
     var fs = Math.max(9, Math.min(pcLargo() ? 36 : pag.classList.contains("maxi") ? 30 : pag.classList.contains("grande") ? 23 : 17.5, Math.floor((c.clientWidth - 3) / Math.max(1, lw) * 2) / 2));
     if (pag.__pvf !== fs) { pag.__pvf = fs; pag.style.setProperty("--pvf", fs + "px"); }
-    if (PAG_PIENE) [].forEach.call(pag.querySelectorAll(".st-pv>span"), function (e) { e.style.fontSize = ""; if (e.scrollWidth <= e.clientWidth + 1) return; var f = parseFloat(getComputedStyle(e).fontSize) || 10, m = Math.max(7, f * 0.6); while (e.scrollWidth > e.clientWidth + 1 && f > m) { f -= 0.5; e.style.fontSize = f + "px"; } });   // ✂️ (15 dic 2026: «Koopmein…»: il nome lungo si rimpicciolisce un poco prima di tagliarsi)
+    nomiPv(pag);
     [].forEach.call(pag.querySelectorAll(".st-pv-ic"), function (e) { e.style.fontSize = ""; e.style.whiteSpace = ""; var f = parseFloat(getComputedStyle(e).fontSize) || 10; while (e.scrollWidth > e.clientWidth + 1 && f > 9) { f -= 0.5; e.style.fontSize = f + "px"; } if (e.scrollWidth > e.clientWidth + 1) e.style.whiteSpace = "normal"; });   // (🧾 tanti simboli: prima tutti un po' più piccoli, poi a capo; mai tagliati)   // (bonus e malus: tutti visibili)
   }
   // 📄 (18 nov 2026, il proprietario: «a volte stanno tutte in una pagina e a volte no»: si misurava UNA rosa sola, e quando i simboli dei bonus
@@ -7126,7 +7157,7 @@
     function blocco(g, j) {
         var voti = g.r.kit.map(function (c, kk) {
           var vv = g.vv[kk], b = g.bon[kk];
-          return el("div", { class: "st-pv " + classeVoto(vv) }, [ el("i", { class: "as-rb-" + c.ruolo }), el("span", { text: nomeCampo(c.nome) }),
+          return el("div", { class: "st-pv " + classeVoto(vv) }, [ el("i", { class: "as-rb-" + c.ruolo }), nomePv(el, c.nome),
             el("div", { class: "st-pv-num" }, [ el("div", { class: "st-pv-c" }, [ numPv(el, vv), el("small", { text: "voto" }) ]),   // (il voto e, accanto, il fantavoto: grandi uguali)
               el("div", { class: "st-pv-c fv" }, [ numPv(el, vv + b), el("small", { text: "fanta" }) ]) ]),
             bonusIcone(el("em", { class: "st-pv-ic" }), g.ic[kk] || "") ]);
@@ -11394,7 +11425,7 @@
       var r = g.r, tot = el("b", { class: "st-pf-tot", text: "0" }), pos = el("i", { class: "st-pf-pos" });
       var tiles = r.gio.cal.map(function (c, kk) {
         var cp = r.kit[kk], dg = c.ev.some(function (e) { return e.t === "esp" && e.d === -0.5; }), ic = c.ev.map(function (e) { return dg && e.t === "amm" ? "" : EV_GIO[e.t] || ""; }).join("");   // 🧾 (il secondo giallo: solo 🟥, −1 in tutto)
-        return el("div", { class: "st-pv nasc " + classeVoto(c.v) }, [ el("i", { class: "as-rb-" + cp.ruolo }), el("span", { text: nomeCampo(cp.nome) }),
+        return el("div", { class: "st-pv nasc " + classeVoto(c.v) }, [ el("i", { class: "as-rb-" + cp.ruolo }), nomePv(el, cp.nome),
           el("div", { class: "st-pv-num" }, [ el("div", { class: "st-pv-c" }, [ numPv(el, c.v), el("small", { text: "voto" }) ]), el("div", { class: "st-pv-c fv" }, [ numPv(el, c.fv), el("small", { text: "fanta" }) ]) ]),
           bonusIcone(el("em", { class: "st-pv-ic" }), ic) ]);
       });
@@ -11531,7 +11562,7 @@
       R.provaM = "oro"; scopriPunti(R);
       (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; });
       if (!inRitardo(R)) { FX.festa(); SUONI.boato(1.25); vibra([40, 60, 40]); try { if (window.SGStudio && SGStudio.coriandoli) SGStudio.coriandoli(70); } catch (e) {} }
-      R.dopo(ORO_MS, function () {
+      R.dopo(window.__oroMs || ORO_MS, function () {   // (__oroMs: solo per le foto ferme)
         if (!vivoRivela(R)) return;
         pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin");
         ordinaGiornata(R, function (a, b) { return (a.r.pos - b.r.pos) || (a.ord - b.ord); });
@@ -11640,7 +11671,10 @@
     }
     FX.festa();
     piedeRivela(R);
-    R.adPodio = function () { adattaPodio(R); try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - y + 6) + "px"); } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500);   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio
+    R.adPodio = function (soloAvv) { if (!soloAvv) adattaPodio(R); try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
+      var yS = y; [].forEach.call((ft.parentNode || ft).children, function (c) { var q = c.getBoundingClientRect(); if (q.height > 0 && q.top < yS && q.bottom <= y + 1) yS = q.top; });
+      var pt = R.radice.querySelector(".st-podio-tasti"), lim = pt ? pt.getBoundingClientRect().bottom + 6 : 0, av = document.querySelector(".avviso-trofeo"), hA = av ? av.offsetHeight : 90;
+      var yU = Math.min(y, Math.max(yS, lim + hA + 6)); document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - yU + 6) + "px"); } } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500); (function segui(n) { if (n > 80 || !document.body.contains(R.radice)) return; R.adPodio(n > 0); setTimeout(function () { segui(n + 1); }, 250); })(0);   /* (15 dic 2026, il Cervello: i tasti della fine a volte arrivano dopo 2,5 s e il record li copriva: si rimisura per 20 s) */   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio
   }
   // (ripasso del 12 nov 2026: sul telefono piccolo, in 8 o con le 3 giornate, le scritte del podio salivano sopra il maxischermo e il tasto dei premi
   // finiva sotto la faccina) i gradini e gli avatar si rimpiccioliscono finché gradini, gli altri e il tasto dei premi stanno nel loro posto
