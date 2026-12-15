@@ -1192,6 +1192,28 @@
   var PC_LARGO = true, PC_ALT = 760;
   function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
   function pcLargo() { return pcLargoAcceso() && !!(window.SG && SG.computer && SG.computer()); }
+  // 🖼️ Lo sfondo del palco (15 dic 2026, il proprietario: «un po' povero lo sfondo… possiamo fare qualche immagine con Gemini»):
+  // immagini ferme di Gemini in carte/prezzo/. Sul telefono due pezzi della stessa scena: i fari attaccati in alto e il palco coi
+  // gradini in basso, larghi quanto lo schermo (mai deformati); in mezzo il blu del centro vuoto, che su ogni altezza li unisce.
+  // Sul computer la scena larga dietro tutta la finestra (come la Linea del tempo): sta nel fondo fisso della pagina, body::after,
+  // quindi lo zoom della colonna (pcZoom) non la tocca. Solo nelle schermate della partita (.st-vista), mai in saletta né in «Prepariamo
+  // la partita». Si scarica quando si apre la partita e si accende solo quando è arrivata, piano (finché manca, il blu notte di sempre).
+  // Il velo scuro tiene leggibili i nomi in alto (dove passano i fari) e i tasti in basso (sui gradini).
+  var SFONDO = { alto: "carte/prezzo/sfondo-alto.webp", basso: "carte/prezzo/sfondo-basso.webp", pc: "carte/prezzo/sfondo-computer.webp" }, sfondoFatto = false;
+  function sfondo() {
+    if (sfondoFatto) return; sfondoFatto = true;
+    var V = "rgba(8,10,24,", velo = "linear-gradient(180deg," + V + ".64) 0," + V + ".5) 130px," + V + ".44) 40%," + V + ".26) 62%," + V + ".38) 82%," + V + ".55) 100%)";
+    var st = document.createElement("style"); st.id = "sg-prezzo-sfondo";
+    st.textContent = "@keyframes pzSfondo{from{opacity:0}to{opacity:1}}" +
+      ":is(.pz-sf-tel,.pz-sf-pc) body:has(.schermata.g-prezzo .st-vista)::after{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;animation:pzSfondo .7s ease both}" +
+      ".pz-sf-tel body:has(.schermata.g-prezzo .st-vista)::after{background:" + velo + ",url(" + SFONDO.alto + ") center top/100% auto no-repeat,url(" + SFONDO.basso + ") center bottom/100% auto no-repeat,#0e1132}" +
+      ".pz-sf-pc body:has(.schermata.g-prezzo .st-vista)::after{background:linear-gradient(180deg," + V + ".52) 0," + V + ".36) 18%," + V + ".36) 60%," + V + ".5) 100%),url(" + SFONDO.pc + ") center bottom/cover no-repeat,#0b0d1c}" +
+      "@media (max-aspect-ratio:16/9){.pz-sf-pc body:has(.schermata.g-prezzo .st-vista)::after{background-size:auto,100% auto}}" +
+      ":is(.pz-sf-tel,.pz-sf-pc) .schermata.g-prezzo:has(.st-vista),:is(.pz-sf-tel,.pz-sf-pc) .g-prezzo .st-vista{background:transparent}";
+    document.head.appendChild(st);
+    var pc = !!(window.SG && SG.computer && SG.computer()), file = pc ? [SFONDO.pc] : [SFONDO.alto, SFONDO.basso], pronti = 0;
+    file.forEach(function (u) { var im = new Image(); im.onload = function () { if (++pronti === file.length) document.documentElement.classList.add(pc ? "pz-sf-pc" : "pz-sf-tel"); }; im.src = u; });
+  }
   function pcZoom(S) {
     if (!pcLargoAcceso()) return;
     var sch = S.vista.closest && S.vista.closest(".schermata"); if (!sch) return;
@@ -1204,6 +1226,7 @@
     rifai(); window.addEventListener("resize", rifai);
   }
   function nuovaRegia(t, vm, cb) {
+    sfondo();
     var S = ST.crea(t, vm.players.map(function (p) { return { nome: p.nome, omino: p.omino }; }), { io: idxDi(vm, cb.myId), esci: function () { cb.onEsci(true); }, titolo: NOME, logo: LOGO,
       punti: vm.players.length <= 3 ? "riga" : undefined });   // (14 dic 2026, ripasso: in 4 o più su due file (a 360 px quattro su una riga scorrevano di 3 px), così si vedono tutti; prima in 8 a 360 se ne vedevano 4) (📺 senza studio: i punteggi su una riga sola, che scorre di lato se si è in tanti: il pannello dell'offerta ha bisogno di posto)
     var X = { t: t, cb: cb, S: S, vm: vm, vmTs: Date.now(), pan: Z().pannello(S), kFatto: null, ui: {}, mie: {}, usciti: {}, attese: [],
