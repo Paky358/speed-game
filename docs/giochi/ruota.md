@@ -48,3 +48,4 @@ La Ruota senza Studio TV (tabellone, tastiera, ruota nella striscia libera, la c
   - **🙂 Via le faccine in partita** («le faccine rimuovile»), come nella Linea del tempo: `FACCINE = false`; restano nella classifica finale.
   - Chi arriva tardi: non deciso, resta com'è.
   - Prova rp4 in `prova-nel-browser/ruota-ripasso/prove.js` (niente «La so!» né faccine, il turno si vede, Mistero 5.000, finestre corte dalla seconda partita).
+- **👀 Chi arriva a partita cominciata guarda fino alla fine** (16 dic 2026, il proprietario, tramite il Cervello: «No, guarda»): anche se c'è un posto libero NON entra a metà; entra nella partita dopo. Chi guarda legge in basso «👀 Stai guardando: entri nella prossima partita» (e a fine partita «Se l'host fa un'altra partita, entri anche tu nella saletta»).
