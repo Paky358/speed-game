@@ -171,6 +171,13 @@
     tocca(P, bs);
     if (!await W.aspetta(function () { return presi; }, 5000)) no("«📥 Salva tutti» non manda le foto");
     if (presi.length !== nTutti) no("«📥 Salva tutti»: " + presi.length + " foto su " + nTutti + " meme");
+    // 🔍 il meme della serata si apre a tutto schermo e si chiude col ✕
+    var mz = P.document.querySelector(".me-serata .me-meme"); mz.click();
+    if (!await W.aspetta(function () { var g = P.document.querySelector(".me-grande .me-img"); return g && g.naturalWidth > 0; }, 5000)) no("il meme della serata non si apre grande");
+    var qg = P.document.querySelector(".me-grande .me-quadro").getBoundingClientRect(), qp = P.document.querySelector(".me-serata .me-quadro").getBoundingClientRect();
+    if (qg.width * qg.height < qp.width * qp.height * 1.3) no("il meme grande non è più grande (" + Math.round(qg.width) + "x" + Math.round(qg.height) + " contro " + Math.round(qp.width) + "x" + Math.round(qp.height) + ")");
+    P.document.querySelector(".me-grande-x").click(); await W.dorme(200);
+    if (P.document.querySelector(".me-grande")) no("il ✕ non chiude il meme grande");
     if (!presi.every(function (x) { return x.type === "image/jpeg" && x.size > 20000 && /^memata-\d\d-round\d-/.test(x.name); })) no("«📥 Salva tutti»: foto sbagliate " + presi.map(function (x) { return x.name + " " + x.size; }).join(", "));
     if (!await W.aspetta(function () { return A.tastiFineDi(P) && A.tastiFineDi(G); }, 5000)) no("a fine partita mancano i tasti del core");
     return "4 giocatori, 3 round (l'ultimo uguale per tutti: " + uguale + "); voto anonimo, " + n4 + " meme per round; primo round a " + top.nome + " (+" + top.pt + ", vibrato); punti dopo il primo " + JSON.stringify(p1) + "; meme della serata di " + fin.serata.nome + " (" + fin.serata.pt + "); foto " + Math.round(url.length / 1024) + " KB; Salva tutti: " + presi.length + " foto (" + Math.round(presi.reduce(function (a, x) { return a + x.size; }, 0) / 1024) + " KB)";

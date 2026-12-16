@@ -292,25 +292,28 @@
   // I meme di Imgflip sono tutti foto ferme (jpg e png, nessuno animato): esce l'immagine così com'è, col testo sopra.
   function slug(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20) || "meme"; }
   function fotoSingola(img, m) {
-    var DM = dim(m.r), W = 1080, mw = W - 80, mh = Math.round(mw * DM.h / DM.w);
-    if (mh > 1300) { mh = 1300; mw = Math.round(mh * DM.w / DM.h); }
-    var H = mh + 250, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    // (larga 720: i modelli di Imgflip sono quasi tutti più stretti, e così le foto si preparano in fretta anche sui telefoni lenti)
+    var DM = dim(m.r), W = 720, k = W / 1080, mw = W - 54, mh = Math.round(mw * DM.h / DM.w);
+    if (mh > 870) { mh = 870; mw = Math.round(mh * DM.w / DM.h); }
+    var H = mh + Math.round(250 * k), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    function px(n) { return Math.round(n * k) + "px "; }
     var x = cv.getContext("2d"), F = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
     var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#151a2e"); g.addColorStop(1, "#0d1020"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.textAlign = "center"; x.fillStyle = "#f4f5fb"; x.font = "900 40px " + F; x.fillText("di " + m.n, W / 2, 62);
-    x.fillStyle = "#ffc247"; x.font = "800 28px " + F; x.fillText("Round " + m.g + " · " + fmtN(m.pt) + " punti", W / 2, 104);
-    disegnaMeme(x, img, m.r, m.x, (W - mw) / 2, 130, mw, mh);
-    x.fillStyle = "rgba(255,255,255,.92)"; x.font = "900 30px " + F; x.fillText("😂 Memata · Revel House", W / 2, H - 66);
-    x.fillStyle = "rgba(166,172,200,.95)"; x.font = "700 22px " + F; x.fillText(SITO + " · modello da imgflip.com", W / 2, H - 30);
+    x.textAlign = "center"; x.fillStyle = "#f4f5fb"; x.font = "900 " + px(40) + F; x.fillText("di " + m.n, W / 2, 62 * k);
+    x.fillStyle = "#ffc247"; x.font = "800 " + px(28) + F; x.fillText("Round " + m.g + " · " + fmtN(m.pt) + " punti", W / 2, 104 * k);
+    disegnaMeme(x, img, m.r, m.x, (W - mw) / 2, 130 * k, mw, mh);
+    x.fillStyle = "rgba(255,255,255,.92)"; x.font = "900 " + px(30) + F; x.fillText("😂 Memata · Revel House", W / 2, H - 66 * k);
+    x.fillStyle = "rgba(166,172,200,.95)"; x.font = "700 " + px(22) + F; x.fillText(SITO + " · modello da imgflip.com", W / 2, H - 30 * k);
     return cv;
   }
   // prepara le foto una alla volta; fatto(file pronti) alla fine (le immagini che non arrivano si saltano)
-  function preparaTutti(lista, vivo, fatto) {
+  function preparaTutti(lista, vivo, fatto, passo) {
     var files = [], i = 0;
     function prossimo() {
       if (!vivo()) return;
       if (i >= lista.length) return fatto(files);
       var m = lista[i], n = ++i, img = new Image(), finito = false;
+      if (passo) passo(n, lista.length);
       function via() { if (finito) return; finito = true; setTimeout(prossimo, 30); }
       var to = setTimeout(via, 8000);
       img.crossOrigin = "anonymous";
@@ -381,7 +384,7 @@
         pronti = files;
         if (window.__MEMATA) window.__MEMATA.tutti = files;   // (per le prove)
         etichetta(b, files.length ? "📥" : "📶", files.length ? (chiesto ? "Pronti!" : "Salva tutti") : "Non arrivano");
-      });
+      }, function (n, tot) { if (tot > 4) etichetta(b, "⏳", "Preparo " + n + "/" + tot); });
     }, 1200);
     return b;
   }
@@ -1295,6 +1298,8 @@
       box.appendChild(P.el);
       s._contenuto.appendChild(box);
       setTimeout(function () { P.metti(vm.serata.rec, vm.serata.testi, {}); }, 0);
+      // 🔍 (16 dic 2026) un tocco sul meme della serata lo apre a tutto schermo, con tutte le frasi (sotto il meme, qui, al massimo 3 righe)
+      P.el.addEventListener("click", function (e) { if (e.target === P.cred) return; apriGrande(t, s, vm.serata.rec, vm.serata.testi, "⭐ di " + vm.serata.nome); });
       window.addEventListener("resize", function rs() { if (!s.isConnected) return window.removeEventListener("resize", rs); P.adatta(); });
     } else if (salva) {
       s._contenuto.appendChild(t.el("div", { class: "me-salva-sola" }, [salva]));
@@ -1334,6 +1339,17 @@
     var io = cl.filter(function (r) { return r.id === cb.myId; })[0];
     if (io && io.pos === 1) vibra([60, 40, 60, 40, 140]);
     return s;
+  }
+  // il meme a tutto schermo (si chiude col ✕, toccando o col tasto «indietro» del telefono: il ✕ ha aria-label «Chiudi»)
+  function apriGrande(t, s, rec, testi, sotto) {
+    var vecchio = s.querySelector(".me-grande"); if (vecchio) vecchio.parentNode.removeChild(vecchio);
+    var sf = t.el("div", { class: "me-grande" }), P = pannelloMeme(t);
+    function chiudi() { if (sf.parentNode) sf.parentNode.removeChild(sf); }
+    sf.appendChild(P.el); sf.appendChild(t.el("div", { class: "me-grande-sotto", text: sotto || "" }));
+    sf.appendChild(t.el("button", { class: "me-grande-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }));
+    sf.addEventListener("click", function (e) { if (e.target !== P.cred && !(e.target.classList && e.target.classList.contains("me-grande-x"))) chiudi(); });
+    s.appendChild(sf);
+    setTimeout(function () { P.metti(rec, testi, {}); }, 0);
   }
   function errore(t, testo) {
     var s = t.schermata({ icona: "⚠️", titolo: "Ops" });
@@ -1498,6 +1514,12 @@
       ".me-due{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:60px;padding:5px 6px;border-radius:14px;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       ".me-due .me-de{font-size:1.2rem;line-height:1}.me-due .me-dt{font-size:.7rem;line-height:1.1;white-space:nowrap}.me-due:disabled{opacity:.6}",
       ".me-salva-sola{display:flex;justify-content:center;margin:0 0 10px}",
+      // 🔍 il meme della serata si tocca per vederlo grande; sotto, le frasi in chiaro al massimo 3 righe
+      ".me-serata .me-meme{cursor:zoom-in}.me-serata .me-chiaro{max-height:3.75em;overflow:hidden}",
+      ".me-serata .me-quadro::after{content:'🔍';position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:rgba(13,16,32,.7);font-size:.8rem;line-height:26px;text-align:center}",
+      ".me-grande{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));background:rgba(6,8,18,.96)}",
+      ".me-grande .me-meme{flex:1 1 0;min-height:0}.me-grande-sotto{flex:none;text-align:center;font-weight:900;font-size:1.05rem;color:var(--n-monete)}",
+      ".me-grande-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:var(--o-carta);color:var(--o-testo);font:inherit;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       ".classifica.me-tre{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.classifica.me-tre li{padding:4px 6px}.classifica.me-tre .pos{font-size:.9rem;width:1.3em}.classifica.me-tre .nome{font-size:.82rem}",
       ".classifica.fitta li.me-io{box-shadow:inset 0 0 0 1.5px var(--o-oro)}",
       ".me-serata-riga{display:flex;align-items:center;gap:8px;flex:none}",
