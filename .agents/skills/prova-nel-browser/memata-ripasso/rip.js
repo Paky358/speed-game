@@ -77,10 +77,10 @@
       var w = W.finestra(nome); if (!w || w.__ripSpia) return; w.__ripSpia = 1;
       try { Object.defineProperty(w.navigator, "vibrate", { configurable: true, value: function (p) { var v = V(); W.__ripVib.push({ t: ts(), n: nome, stato: v.stato, giro: v.giro, p: JSON.stringify(p) }); return true; } }); } catch (e) {}
       try {
-        var tolti = 0, tm = null;
+        var tolti = 0, tm = null, chi = {};
         new w.MutationObserver(function (ms) {
-          ms.forEach(function (m) { [].forEach.call(m.removedNodes, function (x) { if (x.nodeType === 1 && x.childElementCount > 0) tolti += 1 + x.getElementsByTagName("*").length; }); });
-          if (!tm) tm = setTimeout(function () { if (tolti > 40) { var v = V(); W.__ripFlash.push({ t: ts(), n: nome, stato: v.stato, k: v.voto ? v.voto.k : null, passo: v.riv ? v.riv.passo : null, nodi: tolti }); } tolti = 0; tm = null; }, 120);
+          ms.forEach(function (m) { [].forEach.call(m.removedNodes, function (x) { if (x.nodeType === 1 && x.childElementCount > 0) { var nn = 1 + x.getElementsByTagName("*").length; tolti += nn; var c = (x.className && x.className.baseVal == null ? String(x.className) : x.tagName).split(" ")[0] + "<" + ((m.target.className && String(m.target.className).split(" ")[0]) || m.target.tagName); chi[c] = (chi[c] || 0) + nn; } }); });
+          if (!tm) tm = setTimeout(function () { if (tolti > 40) { var v = V(); W.__ripFlash.push({ t: ts(), n: nome, stato: v.stato, k: v.voto ? v.voto.k : null, passo: v.riv ? v.riv.passo : null, nodi: tolti, chi: JSON.stringify(chi) }); } tolti = 0; chi = {}; tm = null; }, 120);
         }).observe(w.document.body, { childList: true, subtree: true });
       } catch (e) {}
     }
@@ -291,6 +291,9 @@
     await W.dorme(1500);
     for (var z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "fine");
     await W.dorme(4000);
+    // 📥 quanto ci mette «Salva tutti» a essere pronto (le foto di tutti i meme) su chi è nelle foto
+    var tS = Date.now(), okS = await W.aspetta(function () { return fotoDi.every(function (n) { var w = W.finestra(n), b = w && w.document.querySelector("button.me-salva"); return !b || /Salva tutti|Pronti/.test(b.textContent); }); }, 30000);
+    nota("📥 Salva tutti pronto " + (okS ? "dopo " + ((Date.now() - tS) / 1000 + 5.5).toFixed(1) + " s dalla fine" : "NON pronto in 35 s") + " · meme della partita " + ((V().tutti || []).length));
     for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "fine-dopo");
     clearInterval(idF);
     var vf = V(), viste = {};
@@ -419,6 +422,8 @@ COPIONE.aggiungi("mtardi2", { nome: "Ripasso Memata: chi arriva tardi mentre un 
   await W.aspetta(function () { return (A.vm(C) || {}).stato === "scrivi"; }, 30000); await W.dorme(2000);
   await W.apriTel("Bartolomeo", { hash: "gioco=memata&stanza=" + C, x: 380 }); W.misuraTel("Bartolomeo", 360, 640, 380);
   out.push(ts() + " Bartolomeo arriva");
+  // (D13) la spia: quando il telefono di Bartolomeo riceve un «indietro» (popstate) e quanto è lunga la cronologia condivisa dei telefoni finti
+  (function () { var B0 = W.finestra("Bartolomeo"); B0.addEventListener("popstate", function () { out.push(ts() + " POPSTATE su Bartolomeo (nessuno ha toccato il suo telefono) · cronologia " + B0.history.length); }); var L0 = W.finestra("Luca"); L0.addEventListener("popstate", function () { out.push(ts() + " popstate su Luca"); }); })();
   var ult = "", fatti = {}, uscito = false, fino = Date.now() + 300000, nf = 0;
   while (Date.now() < fino) {
     var v = A.vm(C) || {}, B = W.finestra("Bartolomeo"), d = B && B.document;

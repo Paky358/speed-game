@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 631,
+    data: "16 dicembre 2026",
+    titolo: "😂 Memata: i meme in grande e «📥 Salva tutti»",
+    descrizione: [
+      "📥 A fine partita, accanto a «📸 WhatsApp», c'è «Salva tutti»: in un tocco ti tieni tutti i meme della partita, non solo quello vincente (sul telefono si apre «condividi», sul computer si scaricano).",
+      "⭐ Il meme della serata è molto più grande e la classifica sta sotto, coi nomi interi.",
+      "🥁 Prima del 1° posto 3 secondi di suspense, e il meme del vincitore si vede più grande; dopo la rivelazione si riparte in 8 secondi invece di 12.",
+      "🖥️ Sul computer il meme è grande a sinistra, tasti e voti a destra.",
+      "✍️ «Scrivono: …» e i nomi lunghi non si tagliano più."
+    ]
+  },
+  {
     v: 629,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: tornano i giochi da tavolo",

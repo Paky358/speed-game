@@ -23,7 +23,7 @@ const g = {}; R.guai.forEach(x => x.g.forEach(y => { const k = y.replace(/«.*»
 Object.keys(g).forEach(k => out.push("- " + k + " ×" + g[k].length + " (es. " + g[k].slice(0, 3).join(" ; ") + ")"));
 out.push("\nscritta del meme più piccola per misura: " + JSON.stringify(R.font));
 out.push("vibrazioni: " + R.vib.length + " · " + R.vib.filter(v => v.p !== "10").slice(0, 14).map(v => v.t + "s " + v.n + " " + v.stato + " " + v.p).join(" / ") + " (più " + R.vib.filter(v => v.p === "10").length + " tocchi da 10 ms)");
-out.push("lampeggi (>40 nodi rifatti in 120 ms): " + R.flash.length + " · " + R.flash.slice(0, 30).map(v => v.t + "s " + v.n + " " + v.stato + (v.k != null ? " k" + v.k : "") + (v.passo != null ? " p" + v.passo : "") + " " + v.nodi).join(" / "));
+out.push("lampeggi (>40 nodi rifatti in 120 ms): " + R.flash.length + " · " + R.flash.slice(0, 30).map(v => v.t + "s " + v.n + " " + v.stato + (v.k != null ? " k" + v.k : "") + (v.passo != null ? " p" + v.passo : "") + " " + v.nodi + (v.chi ? " " + v.chi : "")).join(" / "));
 out.push("categorie dei round: " + JSON.stringify(R.memi));
 out.push("meme in memoria per telefono: " + JSON.stringify(R.viste));
 out.push("errori: " + (R.errori.length ? R.errori.join(" / ") : "nessuno"));
