@@ -51,7 +51,14 @@ window.SG_NOVITA = [
       "🏎️ Motori e viaggi ha 52 domande nuove, ora sono 207: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
       "🌍 Geografia ha 53 domande nuove, ora sono 210: confini strani, enclavi, isole divise in due, cascate, laghi e bandiere particolari.",
       "⚽ Calcio ha 48 domande nuove, ora sono 209: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.152 domande."
+      "🍝 Cucina ha 112 domande nuove, ora sono 274: le uve dei vini famosi, da dove vengono spezie e distillati, cosa succede davvero in cucina e cosa vogliono dire i nomi dei cibi.",
+      "🎬 Cinema ha 38 domande nuove, ora sono 240: battute, oggetti e luoghi dei film che tutti hanno visto.",
+      "🏅 Altri sport ha 40 domande nuove, ora sono 242: Olimpiadi del passato, imprese storiche e soprannomi dei campioni.",
+      "🎨 Arte ha 40 domande nuove, ora sono 242: furti celebri, fotografie famose, street art e da dove vengono i nomi dei colori.",
+      "🎸 Musica dal mondo ha 43 domande nuove, ora sono 247: grandi canzoni, gruppi, videoclip celebri e chitarre famose.",
+      "📚 Libri e scrittori ha 46 domande nuove, ora sono 251: personaggi delle fiabe, dei classici e delle saghe che tutti conoscono.",
+      "🔬 Scienza ha 44 domande nuove, ora sono 248: perché succedono le cose di tutti i giorni, scoperte per caso e da dove vengono i nomi degli elementi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.515 domande."
     ]
   },
   {
