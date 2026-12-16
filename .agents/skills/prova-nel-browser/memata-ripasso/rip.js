@@ -294,6 +294,11 @@
     // 📥 quanto ci mette «Salva tutti» a essere pronto (le foto di tutti i meme) su chi è nelle foto
     var tS = Date.now(), okS = await W.aspetta(function () { return fotoDi.every(function (n) { var w = W.finestra(n), b = w && w.document.querySelector("button.me-salva"); return !b || /Salva tutti|Pronti/.test(b.textContent); }); }, 30000);
     nota("📥 Salva tutti pronto " + (okS ? "dopo " + ((Date.now() - tS) / 1000 + 5.5).toFixed(1) + " s dalla fine" : "NON pronto in 35 s") + " · meme della partita " + ((V().tutti || []).length));
+    // 👥 la riga «Avete giocato con» del cuore: c'è? (piena = ha persone da proporre; nascosta = non ci stava)
+    for (z = 0; z < fotoDi.length; z++) { try { var wr = W.finestra(fotoDi[z]), rb = wr && wr.document.querySelector(".ft-rec"), H0 = wr.innerHeight;
+      var info = rb ? ("piena " + !!rb._pieno + ", " + (rb.hidden ? "NASCOSTA" : "si vede")) : "manca";
+      if (rb && rb._pieno && rb.hidden) { rb.hidden = false; var sc = wr.document.documentElement.scrollHeight, alti = [].slice.call(wr.document.querySelectorAll(".schermata *")).filter(function (e) { var o = wr.getComputedStyle(e).overflowY; return (o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight + 1; }).map(function (e) { return (e.className || e.tagName) + " " + e.scrollHeight + ">" + e.clientHeight; }); info += " · con la riga: pagina " + sc + "/" + H0 + ", fondo " + Math.round(rb.parentNode.getBoundingClientRect().bottom) + ", scorrono: " + (alti.join(" | ") || "nessuno"); rb.hidden = true; }
+      nota("👥 riga Avete giocato con (" + fotoDi[z] + "): " + info); } catch (e) { nota("👥 riga: errore " + e.message); } }
     for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "fine-dopo");
     // 🔍 il meme della serata a tutto schermo (sul primo telefono delle foto)
     try { var w0 = W.finestra(fotoDi[0]), mz = w0 && w0.document.querySelector(".me-serata .me-meme"); if (mz) { mz.click(); await W.dorme(1200); await foto(fotoDi[0], "fine-grande"); var x0 = w0.document.querySelector(".me-grande-x"); if (x0) x0.click(); } } catch (e) {}

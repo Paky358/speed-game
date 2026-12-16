@@ -1396,7 +1396,7 @@
       // la fine: il meme della serata a sinistra (grande), la classifica a destra
       ".schermata.me-fine-meme>.contenuto{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,32%,460px);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:28px}",
       ".schermata.me-fine-meme>.contenuto>*{grid-column:2}",
-      ".schermata.me-fine-meme>.contenuto>.me-serata{grid-column:1;grid-row:1/-1;margin:0;min-height:calc(var(--alt,100vh) * .62)}",
+      ".schermata.me-fine-meme>.contenuto>.me-serata,.schermata.g-memata.me-fine-meme:has(.ft-rec:not([hidden]))>.contenuto>.me-serata{grid-column:1;grid-row:1/-1;margin:0;min-height:calc(var(--alt,100vh) * .62)}",
       ".schermata.me-fine-meme>.contenuto::before{content:'';grid-column:2;grid-row:1}",
       ".schermata.me-fine-meme .me-clas{justify-content:flex-start}.schermata.me-fine-meme .me-clas li{font-size:1rem}",
       ".schermata.me-fine-meme>.piede{max-width:760px;width:100%;margin-left:auto;margin-right:auto}"
@@ -1505,6 +1505,8 @@
       ".schermata.me-fine>.contenuto{display:flex;flex-direction:column;min-height:0;padding-bottom:6px}",   // (padding: il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
       ".schermata.me-fine-meme>.testa{display:none}",
       ".me-serata{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:max(170px,calc(var(--alt,100vh) * .42));margin-bottom:10px}",
+      // 👥 (16 dic 2026) con la riga «Avete giocato con» del cuore il meme cede un po' di posto, così la riga ci sta (a 360x640 in 8 mancavano 3 px)
+      ".schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata{min-height:max(160px,calc(var(--alt,100vh) * .38));gap:6px;margin-bottom:6px}.schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata .me-chiaro{max-height:2.5em}",
       // la classifica in gettoni coi nomi interi (A3), stretta: il meme della serata si prende lo spazio (A1)
       ".me-clas{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:none}",
       ".me-clas li{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 10px 4px 7px;border-radius:999px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font-weight:800;font-size:.86rem;line-height:1.2;color:var(--o-testo)}",
