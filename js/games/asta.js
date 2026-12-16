@@ -1935,7 +1935,15 @@
   // dall'alto che prende tutto lo stadio vuoto all'inizio») il campo intero della giornata è lo stadio visto dall'alto: due foto di Gemini con la stessa
   // inquadratura, vuoto e pieno (la folla scura, nessuna squadra). Si scaricano con gli spalti, quando arriva la giornata; finché non ci sono, il campo di
   // sempre, coi tifosi vestiti scuri (NEUTRI: nessuna maglia di squadra, il campo intero è tutta la giornata, non una partita)
-  var ALTO = { stato: 0 }, ALTO_C = 0.53, NEUTRI = [{ a: "#2b3346", b: "#5c6680" }, { a: "#22262f", b: "#8a5a44" }, { a: "#3a3f4b", b: "#4f7aa8" }, { a: "#2e3a2f", b: "#b08d57" }];   // (ALTO_C: dove sta il centro del campo nella foto, dall'alto)
+  // 🚁 (15 dic 2026, il proprietario: «neanche trovo che sia a tema con il gioco») lo stadio dall'alto nuovo di Gemini, che somiglia al campo della partita:
+  // ALTO_FILE il pieno (c'è sempre) e il vuoto (quando arriva: basta mettere il file, finché manca si usa il pieno per tutti e due), per il telefono e
+  // per il computer (-pc, largo: lì prima non c'era). ALTO_C: dove sta il centro del campo, da sopra
+  var ALTO_FILE = { pieno: "carte/asta/alto-pieno", vuoto: "carte/asta/alto-vuoto" };
+  var ALTO = { stato: 0, gen: 0 }, ALTO_C = 0.5, NEUTRI = [{ a: "#2b3346", b: "#5c6680" }, { a: "#22262f", b: "#8a5a44" }, { a: "#3a3f4b", b: "#4f7aa8" }, { a: "#2e3a2f", b: "#b08d57" }];   // (ALTO_C: dove sta il centro del campo nella foto, dall'alto)
+  // ⏱️ (15 dic 2026, il proprietario: «l'uomo che assegna i minuti di recupero… sembra stia dietro la curva, quando in realtà è tra le due panchine… è una
+  // grafica troppo diversa dai giocatori in campo») QUARTO_UOMO: il quarto uomo disegnato come l'arbitro (lo stesso omino, la divisa nera) sulla linea laterale
+  // tra le due panchine, col campo, le panchine e chi si scalda come nella partita, e il tabellone luminoso dei minuti alzato sopra la testa. false = la foto di prima
+  var QUARTO_UOMO = true;
   var REC = { stato: 0 }, REC_SCH = [232, 526, 850, 856];   // ⏱️ (10 dic 2026) il quarto uomo col cartellone del recupero (Gemini): REC_SCH lo schermo del cartellone, in pixel della foto
   var LED = { "+": ["00000", "00100", "00100", "11111", "00100", "00100", "00000"], 0: ["01110", "10001", "10011", "10101", "11001", "10001", "01110"], 1: ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
     2: ["01110", "10001", "00001", "00010", "00100", "01000", "11111"], 3: ["11110", "00001", "00001", "01110", "00001", "00001", "11110"], 4: ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
@@ -2123,9 +2131,14 @@
     else img();
   }
   function caricaAlto() {
-    if (ALTO.stato || !window.Image) return; ALTO.stato = 1; var n = 0;
-    ["vuoto", "pieno"].forEach(function (k) {
-      var url = "carte/asta/stadio-" + k + ".webp", ok = function (im) { ALTO[k] = im; if (++n === 2 && ALTO.stato === 1) { ALTO.stato = 2; if (ALTO.dopo) try { ALTO.dopo(); } catch (e) {} } }, no = function () { ALTO.stato = -1; };   // (non arriva: resta il campo di sempre)
+    if (ALTO.stato || !window.Image) return; ALTO.stato = 1;
+    var pc = false; try { pc = !!(window.SG && SG.computer && SG.computer()); } catch (e) {}
+    ALTO.pc = pc;   // (sul computer la foto larga: lì si vede anche col campo dritto)
+    ["pieno", "vuoto"].forEach(function (k) {
+      var url = ALTO_FILE[k] + (pc ? "-pc" : "") + ".webp", ok = function (im) {
+        ALTO[k] = im; ALTO.gen++;
+        if (k === "pieno") { if (!ALTO.vero) ALTO.vuoto = im; if (ALTO.stato === 1) { ALTO.stato = 2; if (ALTO.dopo) try { ALTO.dopo(); } catch (e) {} } } else ALTO.vero = true;
+      }, no = function () { if (k === "pieno") ALTO.stato = -1; };   // (il pieno non arriva: resta il campo di sempre; il vuoto non c'è: si usa il pieno)
       var img = function () { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = url; };
       if (window.fetch && window.createImageBitmap) fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return createImageBitmap(b); }).then(ok, img);   // (decodificata in disparte, prima che serva: il primo disegno non scatta)
       else img();
@@ -3443,6 +3456,29 @@
     s.style.backgroundImage = "url(\"" + STADIO_IMG + "\")";
     var tg = window.__stadioTaglio != null ? window.__stadioTaglio : STADIO_TAGLIO;
     if (tg > 0) { s.style.backgroundSize = "auto " + (100 / (1 - tg)).toFixed(1) + "%"; s.style.backgroundPosition = "center bottom"; }
+  }
+  // 🏆 LO STADIO DIETRO IL PODIO (15 dic 2026, il proprietario: «neanche trovo che sia a tema con il gioco»): solo sul podio, al posto dello stadio disegnato
+  // (coi seggiolini blu vuoti), la tribuna piena di Gemini vista da bordo campo. Ingrandita quanto basta perché il prato cominci subito sotto i gradini
+  // (sotto la riga «Le pagelle · I premi»): i tasti e l'avviso del record stanno sul prato. Il telefono e il computer hanno ognuno la sua (PODIO_G.pc se
+  // il riquadro è largo). Si scarica quando parte la giornata; se al podio non è ancora arrivata resta lo stadio di prima e la nuova arriva da sola dopo
+  var PODIO_SF = true, PODIO_G = { tel: { url: "carte/asta/podio.webp", erba: 0.69 }, pc: { url: "carte/asta/podio-pc.webp", erba: 0.685 } }, PODIO_IM = {};
+  function caricaPodioSf(k) {
+    if (!PODIO_SF || !window.Image || PODIO_IM[k]) return; var P = PODIO_IM[k] = { ok: false, poi: [] }, im = new Image();
+    im.onload = function () { P.ok = true; P.im = im; var l = P.poi; P.poi = []; l.forEach(function (fn) { try { fn(); } catch (e) {} }); };
+    im.onerror = function () { P.no = true; }; im.src = PODIO_G[k].url;
+  }
+  function podioLargo(W, H) { return W > H * 1.1; }
+  function fondoPodio(R) {
+    var box = R.sfondo; if (!PODIO_SF || !box || !document.body.contains(box)) return;
+    var W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    var k = podioLargo(W, H) ? "pc" : "tel", P = PODIO_IM[k]; if (!P) { caricaPodioSf(k); P = PODIO_IM[k]; }
+    if (!P || P.no) return;
+    if (!P.ok) { if (!R.podioAspetta) { R.podioAspetta = 1; P.poi.push(function () { R.podioAspetta = 0; fondoPodio(R); }); } return; }
+    var im = P.im, iw = im.naturalWidth, ih = im.naturalHeight, GR = PODIO_G[k].erba, top = box.getBoundingClientRect().top, pt = R.radice.querySelector(".st-podio-tasti");
+    var Y = pt && pt.offsetHeight ? pt.getBoundingClientRect().top - top - 4 : H * 0.62;   // (dove comincia il prato: subito sotto i gradini)
+    var sc = Math.max(W / iw, H / ih, Y / (GR * ih), (H - Y) / ((1 - GR) * ih)), dw = iw * sc, dh = ih * sc, oy = Math.min(0, Math.max(H - dh, Y - GR * dh));
+    box.style.backgroundImage = "url(\"" + PODIO_G[k].url + "\")"; box.style.backgroundSize = Math.ceil(dw) + "px " + Math.ceil(dh) + "px";
+    box.style.backgroundPosition = Math.round((W - dw) / 2) + "px " + Math.round(oy) + "px"; box.classList.add("st-sf-podio");
   }
   function mettiStadio(sfondo) {
     if (STADIO_IMG && STADIO_OK) { fondoStadio(sfondo); return; }
@@ -5589,10 +5625,10 @@
       nuoviPassi(RIVELA); if (RIVELA.finito) { piedeRivela(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); } return;
     }
     fermaRivela(RIVELA);
-    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
+    if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
-    mettiStadio(sfondo);
+    mettiStadio(sfondo); R.sfondo = sfondo;
     var board = maxischermo(el, R, true), conGio = !!(righe[0] && righe[0].gio);
     R.campoBox = palco(el, R);
     R.gioTab = el("div", { class: "st-gio-tab" });
@@ -6885,7 +6921,7 @@
   // ⏱️ al 90' il cartello del recupero (sempre, anche se poi non succede più niente)
   function cartelloRecupero(R, poi) {
     if (!vivoRivela(R)) return;
-    var dur = 1900;
+    var dur = window.__recMs || 1900;   // (__recMs: solo per le foto ferme)
     R.minBat = Math.max(R.minBat || 75, 90);
     if (R.g() > R.pt + dur + 250) { orologio(R, 90); return R.dopo(dur + 200, poi); }
     provaPiano(R, "recupero"); R.provaM = "recupero";
@@ -10330,12 +10366,15 @@
           });
         }
         if (ST) gente.forEach(function (g) { if (g.all && g.s === ST.lato) g.X = (g.s === "c" ? 0.5 + PAN_DX / 111.7 : 0.5 - PAN_DX / 111.7) + 0.9 / 111.7; });   // 📺 (nello stacco l'allenatore in mezzo alle riserve, mai sopra una di loro)
+        if (sc.quarto) gente.push({ X: 0.5, v: QU_V, q4: true, dir: 1 });   // ⏱️ il quarto uomo, tra le due panchine
         gente.sort(function (a, b) { return a.X - b.X; });
         gente.forEach(function (g) {
           var Y = 0.06 - g.v * (A.pv ? 1 : PC_KV) / 77.27, bs = base(g.X, Y), q = A.pv ? campoSchermo(bs[0], bs[1]) : [A.w / 2 + (bs[0] - CAM.cx) * CAM.z, A.h / 2 + (bs[1] - CAM.cy) * CAM.z, 1];   // 🖥️ (sul computer senza prospettiva)
           if (q[0] < -60 || q[0] > A.w + 60 || q[1] < -10 || q[1] > A.h + 140) return;
           var kit, o, uk = UU;
-          if (g.all) {   // l'allenatore: cammina piano davanti alla panchina, ogni tanto indica o alza le braccia; al gol esulta, o le mani nei capelli
+          if (g.q4) {   // ⏱️ come l'arbitro: la divisa nera, le braccia in alto col tabellone
+            var aq = aspetto(97); kit = ARBITRO; o = { alza: [QU_TW * 0.4, QU_TY + 0.05], pelle: aq.pelle, capelli: aq.capelli, stile: aq.stile, scarpe: aq.scarpe };
+          } else if (g.all) {   // l'allenatore: cammina piano davanti alla panchina, ogni tanto indica o alza le braccia; al gol esulta, o le mani nei capelli
             var sq = g.s === "c" ? sc.sqCasa : sc.sqFuori, ve = vestitoAllenatore(sq || "?"), f0 = g.s === "c" ? 0 : 7, vel = Math.abs(Math.cos((T0 + f0) * 0.33)), ge = (T0 + f0 * 3) % 9, mioA = (g.s === "c") === casaA;
             var ph2 = T0 * Math.PI * 2 * 0.9 + f0; kit = ve.kit; o = { lunghi: ve.o.lunghi, maniche: ve.o.maniche, abito: ve.o.abito, tuta: ve.o.tuta, maglione: ve.o.maglione, scarpe: ve.o.scarpe, asp: facciaAllenatore(sq || "?") };
             o.pelle = o.asp.pelle; o.sw = Math.sin(ph2) * 0.25 * vel; o.sv = Math.cos(ph2) * 0.6 * vel; o.vr = 0.9;
@@ -10351,8 +10390,25 @@
           if (A.pv) bb(bs[0], bs[1]); else { ctx.save(); ctx.setTransform(A.d * CAM.z, 0, 0, A.d * CAM.z, A.d * (A.w / 2 - CAM.cx * CAM.z), A.d * (A.h / 2 - CAM.cy * CAM.z)); }
           var cp = g.all && ALL_VERI[g.s === "c" ? sc.sqCasa : sc.sqFuori], lg = cp ? (cp.corp === "robusto" ? 1.1 : cp.corp === "magro" ? 0.94 : 1) : 1;   // (robusto un po' più largo, magro un po' più stretto)
           if (lg !== 1) { ctx.translate(bs[0], bs[1]); ctx.scale(lg, 1); ctx.translate(-bs[0], -bs[1]); }
-          omino(bs[0], bs[1], uk, g.dir, kit, o); ctx.restore();
+          omino(bs[0], bs[1], uk, g.dir, kit, o); if (g.q4) tabelloneQ(bs[0], bs[1], uk, sc.quarto); ctx.restore();
         });
+      }
+      function tabelloneQ(x, y, u, Q) {   // ⏱️ il tabellone luminoso del quarto uomo, tenuto con due mani sopra la testa: «+N» a lucine rosse (si accende, lampeggia due volte e resta)
+        var tw = u * QU_TW, th = u * QU_TH, x0 = x - tw / 2, y0 = y - u * QU_TY - th, t = Date.now() - (Q.t0 || 0), acceso = t >= 300 && !(t >= 420 && t < 540) && !(t >= 660 && t < 780);
+        var rr = function (x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };   // (l'angolo tondo: qui «rr» è un'altra cosa)
+        ctx.save();
+        ctx.fillStyle = "#2a2e36"; rr(x0 - u * 0.09, y0 - u * 0.09, tw + u * 0.18, th + u * 0.18, u * 0.12); ctx.fill();   // la cornice
+        ctx.fillStyle = "#07080b"; rr(x0, y0, tw, th, u * 0.06); ctx.fill();   // lo schermo
+        ctx.fillStyle = "#3b414c"; ctx.fillRect(x0 - u * 0.09, y0 + th + u * 0.09, tw + u * 0.18, u * 0.06);   // (il bordo di sotto, dove lo tiene)
+        var tx = "+" + Q.n, nc = tx.length * 6 - 1, pp = Math.min(tw * 0.88 / nc, th * 0.8 / 7), cx0 = x0 + (tw - nc * pp) / 2 + pp / 2, cy0 = y0 + (th - 7 * pp) / 2 + pp / 2;
+        [0, 1].forEach(function (luce) {
+          if (luce && !acceso) return;
+          ctx.fillStyle = luce ? "#ff5a36" : "rgba(255,80,50,.13)"; if (luce) { ctx.shadowColor = "rgba(255,70,40,.95)"; ctx.shadowBlur = pp * 0.8 * CAM.z * A.d; }
+          ctx.beginPath();
+          for (var c = 0; c < tx.length; c++) for (var r = 0; r < 7; r++) for (var q = 0; q < 5; q++) { if (luce && LED[tx[c]][r][q] !== "1") continue; var cx = cx0 + (c * 6 + q) * pp, cy = cy0 + r * pp; ctx.moveTo(cx + pp * 0.38, cy); ctx.arc(cx, cy, pp * 0.38, 0, Math.PI * 2); }
+          ctx.fill(); ctx.shadowBlur = 0;
+        });
+        ctx.restore();
       }
       function tifosiInFila(q, sgY, sp) {   // 🧍 (10 dic 2026, il proprietario: «fa ancora schifo… un'immagine fatta da Gemini con gli omini… disegnati di lato…
         // li specchi e li metti sia a destra che a sinistra») la tribuna di lato coi tifosi di profilo, uno per uno, in piedi sui gradoni e girati verso il campo:
@@ -10543,7 +10599,7 @@
     }
     // ---- la telecamera: segue il pallone (un po' di media, così non trema) tenendo d'occhio la porta; nelle rarità si avvicina
     function stadioAlto() {   // 🚁 la foto dall'alto ritagliata al riquadro (centrata sul campo), fatta una volta per misura; vuoto → pieno all'inizio, pieno → vuoto alla fine
-      var w = A.w, h = A.h, d = A.d, key = w + "|" + h + "|" + d, C = A.altoC;
+      var w = A.w, h = A.h, d = A.d, key = w + "|" + h + "|" + d + "|" + ALTO.gen, C = A.altoC;
       if (!C || C.key !== key) C = A.altoC = { key: key };
       var m = A.umoreM || "pieno", t = (Date.now() - (A.umoreT0 || 0)) / 1000, f = m === "inizio" ? liscio((t - 0.5) / 1.7) : m === "fine" ? 1 - liscio((t - 1) / 6) : 1;   // (all'inizio si riempie prima del fischio, alla fine si svuota piano)
       [f < 1 ? "vuoto" : "", f > 0 ? "pieno" : ""].forEach(function (k) {   // (ognuna rimpicciolita alla misura del riquadro solo quando serve)
@@ -10573,6 +10629,7 @@
     }
     ALTO.dopo = function () { if (!A.sc && !A.raf && A.w && document.body.contains(cv)) disegna(null, 0); };   // (le foto arrivano mentre si guarda il campo intero: subito)
     function camera(sc, p) {
+      if (sc && sc.quarto) return camQuarto(sc);   // ⏱️
       if (sc && sc.stacco) return camStacco(sc);   // 📺
       if (!sc) return A.pv ? { cx: A.w / 2, cy: A.h * 0.644, z: 1.45 } : { cx: A.w / 2, cy: A.h / 2, z: 1 };   // (📐 il campo intero: tutto il campo grande, dalla fascia dello stadio in alto alla porta in basso staccata dal bordo)
       var z = (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0);
@@ -10594,6 +10651,11 @@
       if (A.pv) { b = base(Xb, 0.06 - (PAN_V0 + 0.9) / 77.27); return { cx: b[0], cy: b[1], z: STACCO_Z * (1 + 0.1 * k) }; }
       b = base(Xb, 0.06 - (PC_V0 + 0.3) / 77.27); return { cx: b[0], cy: b[1] - 1.15 * 1.3 * UU, z: STACCO_ZPC * (1 + 0.1 * k) };
     }
+    function camQuarto(sc) {   // ⏱️ il quarto uomo: in mezzo alle due panchine, un po' più larga dello stacco (si vedono tutte e due)
+      var b; if (A.pv) { b = base(0.5, 0.06 - (QU_V + 0.9) / 77.27); return { cx: b[0], cy: b[1] + QU_GIU * UU, z: STACCO_Z * QU_Z }; }
+      b = base(0.5, 0.06 - (PC_V0 * PC_KV + 0.3) / 77.27); return { cx: b[0], cy: b[1] - 1.15 * 1.3 * UU, z: STACCO_ZPC * QU_Z };
+    }
+    var QU_V = 0.9, QU_Z = 0.85, QU_GIU = 0, QU_TW = 1.9, QU_TH = 1.15, QU_TY = 3.05;   // (il tabellone: largo, alto e a che altezza da terra, in «omini»)   // (QU_V: quanti metri oltre la linea sta il quarto uomo; QU_Z: quanto più larga dello stacco; QU_GIU: la telecamera un po' più giù)
     A.stacco = function (sc, R, ms) {   // 📺 lo stacco: tanto quanto l'esito (ms), col tempo di gioco (uguale su tutti i telefoni)
       if (!sc || !document.body.contains(cv)) return;
       var s2 = A.conStacco(sc, 0); if (!s2) return;
@@ -10666,6 +10728,7 @@
         if (pr) { hx += (a * 0.62 * u - hx) * pr * (1 - kb); hy += (-u * 1.5 - hy) * pr * (1 - kb); }   // (le mani avanti, aperte)
         if (o.punta && a > 0) { hx += (a * u * 1.18 - hx) * o.punta; hy += (-u * 1.38 - hy) * o.punta; }   // 🤕 (l'arbitro indica il dischetto: un braccio teso, in avanti e un po' in giù)
         if (o.capo) { hx += (a * u * 0.4 - hx) * o.capo; hy += (-u * 2.4 - hy) * o.capo; }   // 🪑 (l'allenatore che prende gol: le mani nei capelli)
+        if (o.alza) { hx = a * u * o.alza[0]; hy = -u * o.alza[1]; }   // ⏱️ (il quarto uomo: le due braccia dritte in alto, le mani sul bordo di sotto del tabellone)
         var ex = a * (sp0 + 0.03) * u + (hx - a * (sp0 + 0.03) * u) * 0.35, ey = -u * 1.72 + (hy + u * 1.72) * 0.35;
         if (o.capo) { ex += (a * u * 0.7 - ex) * o.capo; ey += (-u * 2.0 - ey) * o.capo; }
         if (GRAF2.on) { ctx.strokeStyle = "rgba(10,14,22,.5)"; ctx.lineWidth = u * 0.29; ctx.beginPath(); ctx.moveTo(a * sp0 * u, -u * 1.72); ctx.lineTo(ex, ey); ctx.lineTo(hx, hy); ctx.stroke(); }   // ✨
@@ -10974,11 +11037,11 @@
     function disegna(sc, p) {
       var w = A.w, h = A.h, d = A.d; if (!w) return;
 
-      A.p = p;
+      A.p = p; if (sc && !sc.quarto && !sc.stacco && sc.attori && sc.attori.length) A.ultSc = sc;   // (⏱️ il quarto uomo prende campo e panchine dall'ultima azione)
       A.pv = !!A.ps && A.vert; A.kx = A.pv ? PROSP_KX : 1; A.zl = A.pv ? PROSP_ZL : 1; A.pj = false; A.portaBox = null;   // 📐 (la prospettiva)
       if (cv.__pv !== A.pv) { cv.__pv = A.pv; cv.setAttribute("data-prosp", A.pv ? "1" : "0"); }   // (per le prove)
       if (!sc && A.pv && A.recN && REC.stato === 2) { A.cam = CAM = camera(null, p); scenaRecupero(); return; }   // ⏱️ (il cartellone del recupero)
-      if (!sc && A.pv && ALTO.stato === 2 && !A.noAlto) { A.cam = CAM = camera(null, p); stadioAlto(); return; }   // 🚁 (il campo intero: lo stadio visto dall'alto)
+      if (!sc && (A.pv || ALTO.pc) && ALTO.stato === 2 && !A.noAlto) { A.cam = CAM = camera(null, p); stadioAlto(); return; }   // 🚁 (il campo intero: lo stadio visto dall'alto)
       var cam = camera(sc, p), u = A.u * 1.12; CAM = cam; UU = u; A.cam = cam;   // (🧍 6 nov 2026: gli omini un filo più grandi)
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy);
@@ -11053,7 +11116,7 @@
       if (A.pv) { if (!telaioFatto) { if (yPal < yG - 0.5) pallone(); porta3D(true, "telaio", sc, p); } if (yPal <= yN + 0.5) pallone(); porta3D(true, "rete", sc, p); if (vrs(sc) > 0) stadioFondo("giu", sc, p); }
       pallone();
       function pallone() {
-      if (palloFatto) return; palloFatto = true;
+      if (palloFatto) return; palloFatto = true; if (sc.niPalla) return;   // (⏱️ col quarto uomo il pallone non c'è)
       if (sc.paf != null && p >= sc.paf && p < sc.paf + 0.06) {   // 🧤 il colpo sul pallone: un lampo che si allarga e svanisce
         var qp = lungo(sc.palla, sc.paf, true), sp2 = qp ? P(sc, qp[1], qp[2]) : null, kp = (p - sc.paf) / 0.06;
         if (sp2) { if (A.pj) bb(sp2[0], sp2[1]); ctx.save(); ctx.globalAlpha = 1 - kp; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1, u * 0.18 * (1 - kp)); ctx.beginPath(); ctx.arc(sp2[0], sp2[1] - (qp[3] || 0) * u * ZKU() - u * 0.2, u * (0.4 + 1.3 * kp), 0, Math.PI * 2); ctx.stroke();
@@ -11286,13 +11349,23 @@
     A.ferma = function () { if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; };
     A.recupero = function (n) {   // ⏱️ (10 dic 2026, il proprietario: una scena apposta per i minuti di recupero) il quarto uomo alza il cartellone e i minuti si accendono
       // (lampeggiano due volte e restano: pochi disegni, a tempo). true se c'è la scena (se no il campo di sempre)
-      A.umore("pieno", null, true); if (!(REC.stato === 2 && A.ps && A.vert)) { A.fermo(null); return false; }
+      A.umore("pieno", null, true);
+      if (QUARTO_UOMO && !window.__q4No && A.ultSc && (A.pv || PANCHINE_PC) && PANCHINE) {   // ⏱️ (QUARTO_UOMO) la stessa grafica della partita: il campo vuoto, le panchine, lui in mezzo
+        var u0 = A.ultSc, s2 = {}, c; for (c in u0) s2[c] = u0[c];
+        s2.attori = []; s2.palla = [[0, 0.5, 0.5, 0], [1, 0.5, 0.5, 0]]; s2.scritte = []; s2.fest = null; s2.rete = null; s2.festT = null; s2.tipo = "quarto"; s2.gl = null; s2.bandiera = null;
+        s2.guarda = null; s2.dopoVar = null; s2.varT = null; s2.stacco = null; s2.sullArb = null; s2.titOcc = null; s2.secondo = true; s2.min = 90; s2.verso = 1; s2.niPalla = true;
+        s2.quarto = { n: n, t0: Date.now() }; s2.folla = comparse(s2);
+        A.recN = 0; A.fermo(s2);
+        [300, 420, 540, 660, 780].forEach(function (ms) { setTimeout(function () { if (A.sc === s2 && !A.raf && document.body.contains(cv)) disegna(s2, 0); }, ms + 5); });
+        return true;
+      }
+      if (!(REC.stato === 2 && A.ps && A.vert)) { A.fermo(null); return false; }
       A.recN = n; A.recT0 = Date.now(); A.fermo(null);
       [300, 420, 540, 660, 780].forEach(function (ms) { setTimeout(function () { if (A.recN && A.sc === null && !A.raf && document.body.contains(cv)) disegna(null, 0); }, ms + 5); });
       return true;
     };
     A.fermo = function (sc) { A.ferma(); A.sc = sc; if (sc && !sc.folla) sc.folla = comparse(sc); disegna(sc, sc ? sc.parti || 0 : 0);
-      if (!sc && A.ps && A.vert && (A.umoreM === "inizio" || A.umoreM === "fine")) { var ult = 0, t0 = Date.now(); (function vivo(t) {   // 🏟️ (lo stadio che si riempie o si svuota: per 20 secondi, al massimo 30 disegni al secondo)
+      if (!sc && (A.pv || ALTO.pc) && (A.umoreM === "inizio" || A.umoreM === "fine")) { var ult = 0, t0 = Date.now(); (function vivo(t) {   // 🏟️ (lo stadio che si riempie o si svuota: per 20 secondi, al massimo 30 disegni al secondo)
         if (!document.body.contains(cv) || A.sc !== null || Date.now() - t0 > 20000) { A.raf = 0; return; }
         if (t - ult >= 33) { ult = t; disegna(null, 0); } A.raf = requestAnimationFrame(vivo); })(0); }
     };   // la scena ferma (prima dell'azione), o il campo intero vuoto
@@ -11671,7 +11744,7 @@
     }
     FX.festa();
     piedeRivela(R);
-    R.adPodio = function (soloAvv) { if (!soloAvv) adattaPodio(R); try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
+    R.adPodio = function (soloAvv) { if (!soloAvv) { adattaPodio(R); fondoPodio(R); } try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
       var yS = y; [].forEach.call((ft.parentNode || ft).children, function (c) { var q = c.getBoundingClientRect(); if (q.height > 0 && q.top < yS && q.bottom <= y + 1) yS = q.top; });
       var pt = R.radice.querySelector(".st-podio-tasti"), lim = pt ? pt.getBoundingClientRect().bottom + 6 : 0, av = document.querySelector(".avviso-trofeo"), hA = av ? av.offsetHeight : 90;
       var yU = Math.min(y, Math.max(yS, lim + hA + 6)); document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - yU + 6) + "px"); } } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500); (function segui(n) { if (n > 80 || !document.body.contains(R.radice)) return; R.adPodio(n > 0); setTimeout(function () { segui(n + 1); }, 250); })(0);   /* (15 dic 2026, il Cervello: i tasti della fine a volte arrivano dopo 2,5 s e il record li copriva: si rimisura per 20 s) */   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio

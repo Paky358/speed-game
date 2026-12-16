@@ -23,6 +23,16 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 621,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: stadi nuovi e il quarto uomo in campo",
+    descrizione: [
+      "🏟️ Al fischio d’inizio, all’intervallo e al fischio finale lo stadio visto dall’alto è nuovo, come il campo della partita, anche sul computer.",
+      "🏆 Dietro il podio c’è la tribuna piena vista da bordo campo, e i gradini stanno dove comincia il prato.",
+      "⏱️ Il quarto uomo dei minuti di recupero ora sta a bordo campo tra le due panchine, disegnato come l’arbitro, col tabellone luminoso alzato."
+    ]
+  },
+  {
     v: 620,
     data: "15 dicembre 2026",
     titolo: "🏷️ Indovina il prezzo: si gioca su un palco vero",
