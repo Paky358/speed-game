@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 625,
+    v: 626,
     data: "16 dicembre 2026",
     titolo: "🕵️ Parole in Codice: mai più partite ferme e nomi interi",
     descrizione: [
@@ -19,6 +19,16 @@ window.SG_NOVITA = [
       "📣 «Tocca ai Blu», «Di nessuno», «Degli altri»: le scritte del cambio turno restano un po’ di più, così si leggono.",
       "🖥️ Sul computer l’indizio si vede in grande.",
       "📚 Tolti dalle parole tre nomi di marca."
+    ]
+  },
+  {
+    v: 625,
+    data: "16 dicembre 2026",
+    titolo: "⚽ Mini Asta: il podio in tanti sempre intero",
+    descrizione: [
+      "🏆 Dai 5 ai 10 giocatori il podio, la classifica degli altri e i tasti stanno tutti nello schermo, anche sui telefoni bassi: i numeri 1, 2 e 3 non escono più dai gradini.",
+      "🖥️ Sul computer la classifica degli altri va su due colonne e il podio resta grande.",
+      "🏷️ Nomi e punti sopra i gradini hanno un cartellino scuro: si leggono bene anche davanti ai tifosi colorati."
     ]
   },
   {
