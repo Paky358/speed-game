@@ -71,14 +71,10 @@
     if (!(media(forte) > media(piano) * 2)) no("la forza non conta abbastanza: " + Math.round(media(piano)) + "° e " + Math.round(media(forte)) + "°");
     if (Math.max.apply(null, forte) / 360 > 1.78) no("più di un giro e tre quarti");
     L.push("giro: piano " + Math.round(media(piano)) + "° (" + (media(piano) / 360).toFixed(2) + " giri), forte " + Math.round(media(forte)) + "° (" + (media(forte) / 360).toFixed(2) + " giri), " + Math.min.apply(null, dur) + "-" + Math.max.apply(null, dur) + " ms");
-    // 🔒 «La so!» coi punti
-    P.fase = "consonante"; P.turno = 1; P.spicchio = 1;
-    var q = R.quotaTab(R.coperta(P.frase, P.rivelate)), val = R.valoreSeg(q), serve = Math.round(val / 20) * 10;
-    P.trova("a").totale = 0;
-    if (P.puoSegreta("a")) no("«La so!» con 0 punti");
-    P.trova("a").totale = serve - 10; if (P.puoSegreta("a")) no("«La so!» con " + (serve - 10) + " punti (ne servono " + serve + ")");
-    P.trova("a").totale = serve; if (!P.puoSegreta("a")) no("«La so!» con i punti giusti (" + serve + ") non si può");
-    L.push("«La so!» vale " + val + ": servono " + serve + " punti");
+    // 🚫 (16 dic 2026) «La so!» è spento: non si blocca con nessun punteggio
+    P.fase = "consonante"; P.turno = 1; P.spicchio = 1; P.trova("a").totale = 99999;
+    if (P.puoSegreta("a")) no("«La so!» c'è ancora");
+    L.push("«La so!» spento");
     return L.join(" · ");
   } });
 
@@ -161,28 +157,10 @@
     if (!no1) no("«Non ci sono» non mostra la " + fuori + " intera");
     if (/line-through/.test(P.getComputedStyle(no1).textDecorationLine)) no("la " + fuori + " è ancora sbarrata con la riga");
     L.push("«Scegli una consonante» sopra la tastiera in basso; la " + fuori + " intera in «Non ci sono»");
-    // 🔒 «La so!» mentre gioca un Bot: la prima volta la finestra, poi la conferma
-    var bs = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".ru-btn.segreta"), function (b) { return vis(P, b); }); }, 15000);
-    if (!bs) no("mentre gioca il Bot non c'è «La so!»");
-    var me = Q.trova("host"), servono = Math.round(R0(P).valoreSeg(R0(P).quotaTab(Q.vista().tab)) / 20) * 10;
-    if ((me.totale >= servono) !== !bs.classList.contains("spento")) no("«La so!» acceso/spento sbagliato (" + me.totale + " punti, ne servono " + servono + ")");
-    if (bs.classList.contains("spento")) { L.push("«La so!» spento: «" + bs.textContent + "»"); return L.join(" · "); }
-    tocca(P, bs);
-    var fin = await W.aspetta(function () { var b = P.document.querySelector(".ru-spg.on"); return b && /La so/.test(b.textContent) ? b : null; }, 3000);
-    if (!fin) no("la prima volta di «La so!» niente finestra che spiega");
-    tocca(P, tasto(P, /La scrivo/));
-    await W.dorme(400);
-    var tab = Q.vista().tab; if (!await scrivi(P, Q.frase, tab)) no("non riesco a scrivere in segreto");
-    var bb = tasto(P, /Blocca · vale/); if (!bb) no("niente «Blocca»");
-    var vTasto = +bb.textContent.replace(/[^\d]/g, "");
-    tocca(P, bb);
-    var si = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll("button"), function (b) { return /Sì, la so/.test(b.textContent) && vis(P, b); }); }, 3000);
-    if (!si || !/Sei sicuro\? Se sbagli perdi/.test(P.document.body.innerText)) no("niente conferma «Sei sicuro? Se sbagli perdi…»");
-    await W.dorme(700);   // (intanto può uscire una lettera: vale quello che c'era scritto quando ho toccato)
-    tocca(P, si);
-    if (!await W.aspetta(function () { return Q.segrete && Q.segrete.host; }, 4000)) no("la soluzione non si blocca");
-    if (Q.segrete.host.v !== vTasto) no("vale " + Q.segrete.host.v + " invece di " + vTasto + " (il tasto)");
-    L.push("«La so!»: finestra la prima volta, «Sei sicuro?», vale " + vTasto + " come diceva il tasto");
+    // 🚫 (16 dic 2026) mentre gioca un Bot «La so!» non c'è più
+    await W.dorme(4000);
+    if ([].some.call(P.document.querySelectorAll(".ru-btn.segreta"), function (b) { return vis(P, b); }) || /La so!/.test(P.document.body.innerText)) no("mentre gioca il Bot c'è ancora «La so!»");
+    L.push("niente «La so!» mentre gioca il Bot");
     return L.join(" · ");
   }
   function R0(w) { return w.__RUOTA; }

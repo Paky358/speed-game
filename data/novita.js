@@ -9,6 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 623,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: finale con la suspense, via «La so!» e partite più veloci",
+    descrizione: [
+      "🏁 Alla fine la classifica si svela dall’ultimo al secondo, una riga alla volta, poi «E chi vince è…» e il vincitore grande a tutto schermo. Online la vedono tutti uguale.",
+      "✂️ Nomi e punti mai tagliati, anche in 4 sui telefoni stretti: quando lo spazio è poco «Manche» e «Totale» si scrivono una volta sola a sinistra. «+1.000» e «−250» compaiono sopra il numero, non sopra il nome.",
+      "🎡 Sui telefoni alti, mentre scegli la consonante, la ruota resta piccola sopra la tastiera, ferma sullo spicchio preso.",
+      "🔒 Via «La so!»: nel tuo turno giochi e fai punti, senza scorciatoie. E in partita niente più faccine: la ruota e il tabellone si vedono meglio.",
+      "❓ Il Mistero ora vale 5.000 (non più 10.000): rischia sempre la Bancarotta, ma non decide più da solo la partita.",
+      "📖 Le finestre che spiegano si leggono per intero solo nella prima partita della serata; dalla seconda compare solo il titolo per 2 secondi. Le regole intere restano in «📖 Come si gioca».",
+      "📳 Meno vibrazioni: niente più a ogni lettera scritta, e quando la ruota si ferma vibra solo il telefono di chi l’ha girata.",
+      "🔁 Se chi tiene la partita sparisce, l’amico che la prende non rimostra la spiegazione e non aspetta chi se n’è andato.",
+      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi e tolti i nomi di giochi di marca."
+    ]
+  },
+  {
     v: 622,
     data: "16 dicembre 2026",
     titolo: "💡 Il Quiz: domande nuove stanotte",
