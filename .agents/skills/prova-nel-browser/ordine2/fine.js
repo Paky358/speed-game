@@ -176,8 +176,8 @@
     if (c1.indexOf("Tocca ai " + SQN[k1]) < 0) no("la scritta dei tentativi finiti non dice a chi tocca («" + c1 + "»)");
     if (!/finiti i tentativi/.test(logTx(W.finestra("Paky"))))   /* (la chat chiusa ora mostra gli indizi: le righe si leggono aprendola) */ no("nella chat la riga non dice «finiti i tentativi»");
     nota(N, "«" + c1 + "» su 4 telefoni");
-    await W.dorme(1700);
-    if (cart(W.finestra("Paky"))) no("la scritta grande resta sopra il tabellone più di un secondo e mezzo («" + cart(W.finestra("Paky")) + "»)");
+    await W.dorme(2500);   // (ripasso del 16 dic 2026: le scritte del cambio turno durano 2,3 s)
+    if (cart(W.finestra("Paky"))) no("la scritta grande resta sopra il tabellone più di 2,3 secondi («" + cart(W.finestra("Paky")) + "»)");
     // 2. l'altra squadra gira una parola della prima: «😬 … era dei …!»
     await indizio(C, capi[k1], 1, usati);
     var loro = coperteDi(C, chiave, k0)[0];
