@@ -9,7 +9,7 @@
 //     arrivano dall'ultimo al secondo, nello stesso ordine, a ~2,2 s l'una; poi chi vince grande; poi la classifica coi tasti,
 //     tutto entro 16 s. Durante la partita i riquadri dei punteggi coi nomi interi anche online.
 // rp3 le frasi: mai due una dentro l'altra nella stessa partita; prima quelle mai viste, poi quelle viste solo dagli amici, poi le
-//     mie uscite da più tempo; niente nomi protetti nelle frasi, nella Ruota del tempo e nel CruciRuota.
+//     mie uscite da più tempo; fuori solo i titoli dei due programmi che rifacciamo (i marchi nei contenuti vanno bene: 16 dic 2026).
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti;
@@ -137,14 +137,14 @@
     return "ordine " + atteso.join(" → ") + " → " + cl[0].nome + " · " + out.join(" · ");
   } });
 
-  COPIONE.aggiungi("rp3", { nome: "Ruota: mai due frasi una dentro l'altra, l'ordine delle frasi viste, niente nomi protetti", fai: async function () {
+  COPIONE.aggiungi("rp3", { nome: "Ruota: mai due frasi una dentro l'altra, l'ordine delle frasi viste, fuori i titoli dei programmi che rifacciamo", fai: async function () {
     var w = await W.apriTel("Prova", { x: 0 }); if (!w.__RUOTA && w.SGCuore && w.SGCuore.scaricaGioco) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));
     var R = w.__RUOTA, vere = w.SG_RUOTA_FRASI, tempo = w.SG_RUOTA_TEMPO, out = [];
-    // niente nomi protetti
-    var PROT = /MONOPOLI|SCARABEO|RISIKO|CLUEDO|RUOTA DELLA FORTUNA|PREZZO È GIUSTO/;
+    // i marchi nei contenuti vanno bene (il proprietario, 16 dic 2026); fuori solo i titoli dei programmi che rifacciamo
+    var PROT = /RUOTA DELLA FORTUNA|PREZZO È GIUSTO/;
     var brutte = vere.concat(tempo || []).map(function (x) { return x.f; }).concat((w.SG_RUOTA_CRUCI || []).map(function (x) { return x.c + " " + x.p.join(" "); })).filter(function (f) { return PROT.test(String(f).toUpperCase()); });
-    if (brutte.length) no("nomi protetti: " + brutte.join(" / "));
-    out.push("nomi protetti: nessuno (" + vere.length + " frasi)");
+    if (brutte.length) no("titoli dei programmi: " + brutte.join(" / "));
+    out.push("titoli dei programmi: nessuno (" + vere.length + " frasi)");
     var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }];
     function partita(amici) { return R.creaPartita(gg, 6, { prenota: false, express: false, veloce: false, finale: false, mistero: false, cruci: false, modo: "online", visteAmici: function () { return amici || {}; } }); }
     try {
