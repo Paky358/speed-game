@@ -42,7 +42,10 @@ window.SG_NOVITA = [
       "🎬 Cinema ha 38 domande nuove, ora sono 240: battute, oggetti e luoghi dei film che tutti hanno visto.",
       "🏅 Altri sport ha 40 domande nuove, ora sono 242: Olimpiadi del passato, imprese storiche e soprannomi dei campioni.",
       "🎨 Arte ha 40 domande nuove, ora sono 242: furti celebri, fotografie famose, street art e da dove vengono i nomi dei colori.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.382 domande."
+      "🎸 Musica dal mondo ha 43 domande nuove, ora sono 247: grandi canzoni, gruppi, videoclip celebri e chitarre famose.",
+      "📚 Libri e scrittori ha 46 domande nuove, ora sono 251: personaggi delle fiabe, dei classici e delle saghe che tutti conoscono.",
+      "🔬 Scienza ha 44 domande nuove, ora sono 248: perché succedono le cose di tutti i giorni, scoperte per caso e da dove vengono i nomi degli elementi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.515 domande."
     ]
   },
   {
