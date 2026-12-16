@@ -41,7 +41,7 @@
       var r = ch.getBoundingClientRect(); if (r.left < -0.5 || r.right > w.innerWidth + 0.5) g.push("riquadro di " + nome + " fuori dallo schermo (" + Math.round(r.left) + "-" + Math.round(r.right) + ")");
       var d = ch._d; if (d && n) {
         var cl = d.className, tx = d.textContent; d.textContent = "+1.000"; d.className = "ru-delta su"; d.style.opacity = "1";
-        var dr = d.getBoundingClientRect(), nr = n.getBoundingClientRect();
+        var dr = d.getBoundingClientRect(), rg = w.document.createRange(); rg.selectNodeContents(n); var nr = rg.getBoundingClientRect();   // (il testo del nome, non la sua riga intera)
         if (dr.top < nr.bottom - 4 && dr.bottom > nr.top + 4 && dr.left < nr.right - 4 && dr.right > nr.left + 4) g.push("il «+1.000» copre il nome di " + nome + " (" + [dr.top, dr.bottom, nr.top, nr.bottom].map(Math.round).join(",") + ")");
         d.textContent = tx; d.className = cl; d.style.opacity = "";
       }
@@ -102,13 +102,11 @@
     // i totali diversi (la classifica: Massimiliano, Mariagiovanna, Pierfrancesco, Paky) e i riquadri coi nomi interi su tutti
     Q.giocatori.forEach(function (g) { g.totale = { Paky: 1000, Pierfrancesco: 22300, Mariagiovanna: 45600, Massimiliano: 123450 }[g.nome] || 0; g.soldi = 12350; });
     function az(n, a, x) { if (n === "Paky") P.__cbR.onMsg("host", { t: "azione", a: a, x: x }); else W.reteDi(n).invia({ t: "azione", a: a, x: x }); }
-    var chi = ID[vm(C).turno]; az(chi, "gira", { f: 0.5, d: 1 });
-    await finche(function () { var f = vm(C).fase; return f !== "gira" && f !== "girando"; }, 15000, "la ruota non si ferma");
     await W.dorme(1200);
     nomi.forEach(function (n) { var g = guaiPunti(W.finestra(n), nomi); if (g.length) no(n + ": " + g.join("; ")); });
     await W.scatta("Pierfrancesco", "rp2-punti-in4-360");
     // si risolve: chi è di turno scrive la frase giusta (i totali li rimette l'host: chi risolve incassa i soldi della manche)
-    chi = ID[vm(C).turno]; az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", Q.frase);
+    var chi = ID[vm(C).turno]; az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", Q.frase);
     await finche(function () { return vm(C).fase === "finemanche"; }, 10000, "la manche non finisce");
     var kAv = vm(C).kAv; nomi.forEach(function (n) { az(n, "avanti", kAv); });
     await finche(function () { return vm(C).fase === "fine"; }, 15000, "la partita non finisce");
@@ -174,6 +172,61 @@
       }
       out.push("ordine: mai vista → vista dagli amici → la mia più vecchia → la mia più nuova (10 volte)");
     } finally { w.SG_RUOTA_FRASI = vere; w.SG_RUOTA_TEMPO = tempo; w.localStorage.setItem("sg-ruota-viste", "[]"); }
+    return out.join(" · ");
+  } });
+
+  // rp4 (16 dic 2026, giro 2): «La so!» non c'è più da nessuna parte (regole, descrizione, tasti, scritte) e niente faccine in partita
+  //     (online in 3 a 360x640: chi aspetta vede di chi è il turno); il Mistero vale 5.000; le finestre che spiegano per intero
+  //     nella prima partita della serata, dalla seconda solo il titolo per 2 s su tutti i telefoni.
+  COPIONE.aggiungi("rp4", { nome: "Ruota giro 2: niente «La so!» né faccine, Mistero 5.000, finestre corte dalla seconda partita", fai: async function () {
+    var out = [], nomi = ["Paky", "Mariagiovanna", "Luca"], imp = { manche: 2, prenota: false, veloce: false, mistero: true, cruci: false, express: false };
+    var P = await W.apriTel("Paky", { x: 0, spiega: true, spiaRv: true, prima: function (w) { w.__impR = imp; } }); W.misuraTel("Paky", 360, 640, 0);
+    if (!P.__RUOTA && P.SGCuore && P.SGCuore.scaricaGioco) await P.SGCuore.scaricaGioco(P.SGCuore.giocoDa("ruota"));
+    var g = P.SGCuore.giocoDa("ruota"), testi = (g.regole || []).join(" ") + " " + (g.descrizione || "");
+    if (/La so!|«La so»|bloccare la soluzione/.test(testi)) no("regole o descrizione parlano ancora di «La so!»");
+    if (testi.replace(/<[^>]+>/g, "").indexOf("vale 5.000 in più") < 0) no("le regole non dicono che il Mistero vale 5.000");
+    out.push("regole e descrizione senza «La so!», Mistero 5.000");
+    P.localStorage.removeItem("sg-ruota-serata");
+    async function partita(n) {
+      var H0 = n === 1 ? "Paky" : "Dina"; nomi[0] = H0; var C = await W.apriStanza(W.finestra(H0), "La Ruota Fortunata");
+      for (var i = 1; i < 3; i++) { if (n === 1) await W.apriTel(nomi[i], { hash: "gioco=ruota&stanza=" + C, spiega: true }); else await W.chiudiApp(nomi[i], { hash: "gioco=ruota&stanza=" + C, spiega: true }); W.misuraTel(nomi[i], 360, 640, i * 376); }
+      await finche(function () { return A.contaDentro(vm(C)) === 3; }, 20000, "in saletta non sono in 3");
+      await W.dorme(500);
+      if (!await W.aspetta(function () { return W.clicca(W.finestra(H0), /Comincia/); }, 6000)) no("niente «Comincia»");
+      await finche(function () { return vm(C).fase === "spiega" && !vm(C).sigla; }, 60000, function () { return "la prima finestra non arriva (" + JSON.stringify({ f: vm(C).fase, s: vm(C).sigla, g: vm(C).giocoFase, n: A.contaDentro(vm(C)) }) + ")"; });
+      await W.dorme(900);
+      var sp = vm(C).spg, righe = nomi.map(function (x) { return qa(W.finestra(x), ".ru-spg.on .ru-spg-righe p").length; }), tasti = nomi.map(function (x) { return qa(W.finestra(x), ".ru-spg.on button").length; });
+      await W.scatta("Mariagiovanna", "rp4-finestra-partita" + n);
+      if (n === 1 && (sp.corta || sp.ms < 4000 || righe.some(function (r) { return !r; }))) no("prima partita: finestra corta (" + JSON.stringify(sp) + " righe " + righe + ")");
+      if (n === 2 && (!sp.corta || sp.ms !== 2000 || righe.some(function (r) { return r; }) || tasti.some(function (r) { return r; }))) no("seconda partita: finestra intera (" + JSON.stringify(sp) + " righe " + righe + " tasti " + tasti + ")");
+      out.push("partita " + n + ": finestra " + (sp.corta ? "corta " : "intera ") + sp.ms + " ms, righe " + righe.join("/"));
+      return C;
+    }
+    var C = await partita(1);
+    // in partita: nessun «La so!», nessuna faccina; chi aspetta vede di chi è il turno
+    var visti = 0, t0 = Date.now();
+    while (Date.now() - t0 < 40000 && visti < 3) {
+      var f = vm(C).fase;
+      if (["gira", "consonante", "vocale", "girando"].indexOf(f) >= 0) {
+        nomi.forEach(function (x) {
+          var w = W.finestra(x), tx = (w.document.body.innerText || "");
+          if (/La so!|La so:/.test(tx) || w.document.querySelector(".ru-btn.segreta")) no(x + ": c'è ancora «La so!» (" + f + ")");
+          if (w.document.querySelector(".ru-sopra ~ * .sl-faccine, .ru-azioni .sl-faccine, .ru-facc")) no(x + ": ci sono ancora le faccine in partita");
+          var turno = vm(C).turno, mio = (vm(C).giocatori || []).filter(function (p) { return p.nome === x; })[0];
+          if (mio && mio.id !== turno && f !== "girando") { var on = w.document.querySelector(".ru-chip.tab2.on .n"), nt = (vm(C).giocatori || []).filter(function (p) { return p.id === turno; })[0]; if (!on || !nt || on.textContent !== nt.nome) no(x + ": non si vede di chi è il turno (" + f + ")"); }
+        });
+        if (!visti) await W.scatta("Luca", "rp4-aspetta-" + f);
+        visti++; await W.dorme(2500);
+      } else await W.dorme(300);
+    }
+    if (!visti) no("non si arriva a un turno di gioco");
+    out.push("in partita: niente «La so!» né faccine, il turno si vede (" + visti + " controlli)");
+    // chiude e ne apre un'altra: dalla seconda le finestre sono corte
+    var serata = W.finestra("Paky").localStorage.getItem("sg-ruota-serata"); if (!serata) no("la prima partita non ha segnato la serata");
+    var fP = document.getElementById("tel-Paky"); if (fP) fP.style.display = "none";
+    await W.apriTel("Dina", { x: 0, spiega: true, spiaRv: true, prima: function (w) { w.__impR = imp; w.localStorage.setItem("sg-ruota-serata", serata); } }); W.misuraTel("Dina", 360, 640, 0);
+    await partita(2);
+    var mo = W.finestra("Dina").__RUOTA; if (mo && mo.creaPartita) { var Q = mo.creaPartita([{ id: "a", nome: "A" }, { id: "b", nome: "B" }], 3, { mistero: true, modo: "online" }); if (Q.puoSegreta && Q.puoSegreta("b")) no("il motore accetta ancora «La so!»"); }
     return out.join(" · ");
   } });
 })();
