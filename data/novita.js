@@ -68,9 +68,9 @@ window.SG_NOVITA = [
       "📜 Storia ha 112 domande nuove, ora sono 260: curiosità vere da tutto il mondo, dalla guerra dei pasticcini all'anno senza estate.",
       "⚖️ Diritto e leggi ha 92 domande nuove, ora sono 240: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
       "🐾 Animali e natura ha 66 domande nuove, ora sono 219: animali strani, piante sorprendenti e da dove vengono i fiori e i frutti che conosciamo.",
-      "🏎️ Motori e viaggi ha 52 domande nuove, ora sono 207: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
+      "🏎️ Motori e viaggi ha 78 domande nuove, ora sono 233: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
       "🌍 Geografia ha 53 domande nuove, ora sono 210: confini strani, enclavi, isole divise in due, cascate, laghi e bandiere particolari.",
-      "⚽ Calcio ha 48 domande nuove, ora sono 209: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
+      "⚽ Calcio ha 81 domande nuove, ora sono 242: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
       "🍝 Cucina ha 112 domande nuove, ora sono 274: le uve dei vini famosi, da dove vengono spezie e distillati, cosa succede davvero in cucina e cosa vogliono dire i nomi dei cibi.",
       "🎬 Cinema ha 38 domande nuove, ora sono 240: battute, oggetti e luoghi dei film che tutti hanno visto.",
       "🏅 Altri sport ha 40 domande nuove, ora sono 242: Olimpiadi del passato, imprese storiche e soprannomi dei campioni.",
@@ -82,7 +82,8 @@ window.SG_NOVITA = [
       "🪐 Spazio e astronomia ha 33 domande nuove, ora sono 238: eclissi, comete, missioni storiche e le foto più famose della Terra vista da lontano.",
       "👗 Moda e stile ha 32 domande nuove, ora sono 238: scarpe e marchi famosi, da dove vengono i nomi dei capi e le città della moda e dei gioielli.",
       "🐭 Cartoni animati ha 30 domande nuove, ora sono 237: Disney, Pixar, DreamWorks e anime giapponesi, con i nomi italiani dei personaggi.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.716 domande."
+      "🎲 Giochi e passatempi ha 24 domande nuove, ora sono 230: regole di briscola, scopa e tressette, biliardo, freccette, bowling e la storia degli scacchi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.799 domande."
     ]
   },
   {
