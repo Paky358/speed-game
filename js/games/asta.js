@@ -1370,17 +1370,19 @@
     ".st-pag.live{pointer-events:auto;cursor:pointer;}.st-pag-nota{flex:none;text-align:center;font-size:.72rem;font-weight:700;opacity:.7;}",
     ".st-podio{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:8px 12px 0;}",   // (safe: se non ci sta va giù, mai sopra il maxischermo)
     ".st-gradini{display:flex;align-items:flex-end;justify-content:center;gap:6px;}",
-    ".st-gradino{display:flex;flex-direction:column;align-items:center;width:calc(31% * var(--pk,1));max-width:calc(130px * var(--pk,1));animation:stSale .6s cubic-bezier(.2,1.3,.4,1) both;}",
+    ".st-gradino{display:flex;flex-direction:column;align-items:center;--pl:max(var(--pk,1), .8);width:calc(31% * var(--pl));max-width:calc(130px * var(--pl));animation:stSale .6s cubic-bezier(.2,1.3,.4,1) both;}",
     "@keyframes stSale{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}",
-    ".st-gradino img{width:82%;margin-bottom:-6%;}",
-    ".st-gradino.ill{overflow:visible;}.st-gradino.ill img{width:112%;max-width:none;margin-bottom:-11%;filter:drop-shadow(0 0 2px rgba(0,0,0,.75)) drop-shadow(0 2px 5px rgba(0,0,0,.6));}.st-gradino.ill b{margin-bottom:2px;}.st-gradino.ill small:not(.g3){margin-bottom:7px;}",
+    ".st-gradino img{width:calc(82% * var(--pk,1) / var(--pl,1));margin-bottom:-6%;}",   // (16 dic 2026) i gradini si abbassano ma restano larghi almeno 0,8: i nomi non si tagliano
+    ".st-gradino.ill{overflow:visible;}.st-gradino.ill img{width:calc(112% * var(--pk,1) / var(--pl,1));max-width:none;margin-bottom:-11%;filter:drop-shadow(0 0 2px rgba(0,0,0,.75)) drop-shadow(0 2px 5px rgba(0,0,0,.6));}.st-gradino.ill .st-cart{margin-bottom:7px;}",
+    ".st-cart{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;padding:1px 6px 2px;border-radius:8px;background:rgba(8,11,24,.66);box-shadow:0 0 8px 2px rgba(8,11,24,.45);line-height:1.15;}",   // 🏷️ (16 dic 2026, tribuna di Gemini dietro il podio) nome e punti si leggono sui tifosi colorati
     ".st-gradino b{font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);}",
     ".st-gradino small{font-size:calc(.72rem * clamp(.8, var(--pk,1) + .15, 1));font-weight:900;color:#ffe066;text-shadow:0 1px 3px rgba(0,0,0,.8);white-space:nowrap;}",
-    ".st-gradino .blocco{width:100%;margin-top:3px;border-radius:8px 8px 0 0;display:flex;justify-content:center;padding-top:6px;font-weight:900;font-size:1.6rem;color:#3a2200;box-shadow:inset 0 2px 0 rgba(255,255,255,.5);}",
+    ".st-gradino .blocco{width:100%;margin-top:3px;border-radius:8px 8px 0 0;display:flex;justify-content:center;padding-top:calc(6px * var(--pk,1));font-weight:900;font-size:calc(1.6rem * clamp(.55, var(--pk,1), 1));line-height:1.15;overflow:hidden;color:#3a2200;box-shadow:inset 0 2px 0 rgba(255,255,255,.5);}",   // (16 dic 2026: col gradino basso il numero restava grande e usciva sotto l'elenco)
     ".st-gradino.p1 .blocco{height:calc(96px * var(--pk,1));background:linear-gradient(180deg,#ffe066,#e0a90a);}",
     ".st-gradino.p2 .blocco{height:calc(70px * var(--pk,1));background:linear-gradient(180deg,#f1f3f5,#adb5bd);}",
     ".st-gradino.p3 .blocco{height:calc(52px * var(--pk,1));background:linear-gradient(180deg,#f3b886,#b5651d);}",
-    ".st-altri{margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(8,11,24,.8);font-size:.76rem;font-weight:800;line-height:1.5;text-align:center;}",
+    ".st-altri{margin:6px auto 0;width:100%;max-width:560px;padding:6px 10px;border-radius:10px;background:rgba(8,11,24,.8);font-size:.76rem;font-weight:800;line-height:1.5;text-align:center;}",
+    ".st-altri.stretto{padding:3px 8px;font-size:.7rem;line-height:1.3;}.st-altri.due{max-width:900px;columns:2;column-gap:28px;}.st-altri>div{break-inside:avoid;}",   // (16 dic 2026) vedi adattaPodio
     // sotto ogni avatar: i crediti e fin dove può arrivare; nel fantacalcio anche i posti che gli mancano (🧤🛡️🎽⚽)
     ".sa-pers .sa-manca{font-style:normal;font-size:.6rem;line-height:1.1;white-space:nowrap;text-align:center;letter-spacing:-.04em;text-shadow:0 1px 2px rgba(0,0,0,.8);}",
     // i rilanci a salto: il tasto grande (+1) e accanto i salti (+3, o +2 e +5) e «Passo»
@@ -11724,7 +11726,8 @@
       var b = el("b"); b.textContent = r.nome; var sm = el("small"); sm.textContent = gio ? numFanta(puntiFin(r)) + " punti" : r.totale + " · " + r.crediti + " 💰";
       var blocco = el("div"); blocco.className = "blocco"; blocco.textContent = r.pos;
       if (!ill) g.appendChild(img);
-      g.appendChild(b); g.appendChild(sm); if (r.prima) { var s3 = el("small"); s3.className = "g3"; s3.textContent = tre(r).join(" · "); g.appendChild(s3); }   // (🏆 3 giornate: una per una)
+      var cart = el("div"); cart.className = "st-cart"; cart.appendChild(b); cart.appendChild(sm); if (r.prima) { var s3 = el("small"); s3.className = "g3"; s3.textContent = tre(r).join(" · "); cart.appendChild(s3); }   // (🏆 3 giornate: una per una)
+      g.appendChild(cart);
       if (ill) { g.classList.add("ill"); g.appendChild(img); piediSulGradino(img); }
       g.appendChild(blocco);
       gradini.appendChild(g);
@@ -11749,14 +11752,25 @@
       var pt = R.radice.querySelector(".st-podio-tasti"), lim = pt ? pt.getBoundingClientRect().bottom + 6 : 0, av = document.querySelector(".avviso-trofeo"), hA = av ? av.offsetHeight : 90;
       var yU = Math.min(y, Math.max(yS, lim + hA + 6)); document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - yU + 6) + "px"); } } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500); (function segui(n) { if (n > 80 || !document.body.contains(R.radice)) return; R.adPodio(n > 0); setTimeout(function () { segui(n + 1); }, 250); })(0);   /* (15 dic 2026, il Cervello: i tasti della fine a volte arrivano dopo 2,5 s e il record li copriva: si rimisura per 20 s) */   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio
   }
+  // 🧪 (16 dic 2026, per le prove nel browser) rifà il podio già aperto con n giocatori (copie con altri nomi): le foto da 5 a 10 senza rigiocare
+  window.__astaPodioN = function (n, nomi) {
+    var R = RIVELA; if (!R || !R.finito || !R.podio) return false;
+    var base = R.righe0 || (R.righe0 = R.righe.slice()), NOMI = nomi || ["Giulia", "Luca", "Paky", "Tea", "Sara", "Nina", "Ugo", "Ada", "Massimiliano", "Bea"], righe = [];
+    for (var i = 0; i < n; i++) { var r = base[i % base.length], c = {}; for (var k in r) c[k] = r[k];
+      c.nome = NOMI[i] || ("G" + i); c.id = "p" + i; c.pos = i + 1; if (c.gio) { c.tot = null; c.gio = Object.assign({}, r.gio, { punti: 41 - i * 1.5 }); } righe.push(c); }
+    if (R.tit) { clearInterval(R.tit); R.tit = null; }
+    R.righe = righe; R.podio.innerHTML = ""; R.finito = false; podioRivela(R); return true;
+  };
   // (ripasso del 12 nov 2026: sul telefono piccolo, in 8 o con le 3 giornate, le scritte del podio salivano sopra il maxischermo e il tasto dei premi
   // finiva sotto la faccina) i gradini e gli avatar si rimpiccioliscono finché gradini, gli altri e il tasto dei premi stanno nel loro posto
   function adattaPodio(R) {
     var P = R.podio; if (!P || P.style.display === "none" || !document.body.contains(P)) return;
     var H = P.clientHeight; if (!H) return;
     function alto() { var t = 8; [].forEach.call(P.children, function (f) { var cs = getComputedStyle(f); t += f.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); }); return t; }
-    var k = 1; P.style.setProperty("--pk", "1");
-    while (alto() > H && k > 0.45) { k = Math.round((k - 0.05) * 100) / 100; P.style.setProperty("--pk", String(k)); }
+    var al = P.querySelector(".st-altri");
+    if (al) { al.classList.remove("stretto"); al.classList.toggle("due", al.children.length >= 4 && P.clientWidth >= 640); }   // 🖥️ (16 dic 2026) col posto largo l'elenco va su due colonne
+    function scendi() { var k = 1; P.style.setProperty("--pk", "1"); while (alto() > H && k > 0.45) { k = Math.round((k - 0.05) * 100) / 100; P.style.setProperty("--pk", String(k)); } return k; }
+    if (scendi() < 0.8 && al && !al.classList.contains("due")) { al.classList.add("stretto"); scendi(); }   // (16 dic 2026: in tanti sul telefono basso l'elenco più fitto lascia i gradini più grandi)
   }
   function pariPodio(righe, gio) {   // a pari punti (o pari valore) si dice perché vince il primo
     var a = righe[0], b = righe[1]; if (!a || !b || a.pos === b.pos) return "";

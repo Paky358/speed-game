@@ -9,6 +9,39 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 626,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: mai più partite ferme e nomi interi",
+    descrizione: [
+      "⏳ Senza clessidre non c’è fretta, ma la partita non resta mai ferma: se per 3 minuti il capo non dà l’indizio (o la squadra non finisce), compare la clessidra dell’ultimo minuto e poi il turno passa.",
+      "✂️ In saletta i nomi lunghi non si tagliano più: se serve, «CAPO» diventa solo 👑.",
+      "✨ Niente più lampeggi quando un amico entra o esce: indizio, chat e carte restano ferme.",
+      "📣 «Tocca ai Blu», «Di nessuno», «Degli altri»: le scritte del cambio turno restano un po’ di più, così si leggono.",
+      "🖥️ Sul computer l’indizio si vede in grande.",
+      "📚 Tolti dalle parole tre nomi di marca."
+    ]
+  },
+  {
+    v: 625,
+    data: "16 dicembre 2026",
+    titolo: "⚽ Mini Asta: il podio in tanti sempre intero",
+    descrizione: [
+      "🏆 Dai 5 ai 10 giocatori il podio, la classifica degli altri e i tasti stanno tutti nello schermo, anche sui telefoni bassi: i numeri 1, 2 e 3 non escono più dai gradini.",
+      "🖥️ Sul computer la classifica degli altri va su due colonne e il podio resta grande.",
+      "🏷️ Nomi e punti sopra i gradini hanno un cartellino scuro: si leggono bene anche davanti ai tifosi colorati."
+    ]
+  },
+  {
+    v: 624,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: più di 600 frasi nuove",
+    descrizione: [
+      "🎄 I giochi veloci a tema hanno il triplo delle frasi: Feste 162, Libri 168, Animali 176, Canzoni 168. Prima di rivedere la stessa frase passano circa 200 partite.",
+      "📚 Le categorie più corte (Al bar, A scuola, Nel frigorifero, Dal dottore…) hanno frasi nuove, e una quarantina di frasi di altri tempi sono diventate frasi di oggi.",
+      "👀 Chi arriva a partita cominciata la guarda fino alla fine e legge che entra nella prossima."
+    ]
+  },
+  {
     v: 623,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: finale con la suspense, via «La so!» e partite più veloci",
