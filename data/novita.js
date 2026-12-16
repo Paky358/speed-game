@@ -9,13 +9,63 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 623,
+    v: 625,
     data: "16 dicembre 2026",
     titolo: "⚽ Mini Asta: il podio in tanti sempre intero",
     descrizione: [
       "🏆 Dai 5 ai 10 giocatori il podio, la classifica degli altri e i tasti stanno tutti nello schermo, anche sui telefoni bassi: i numeri 1, 2 e 3 non escono più dai gradini.",
       "🖥️ Sul computer la classifica degli altri va su due colonne e il podio resta grande.",
       "🏷️ Nomi e punti sopra i gradini hanno un cartellino scuro: si leggono bene anche davanti ai tifosi colorati."
+    ]
+  },
+  {
+    v: 624,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: più di 600 frasi nuove",
+    descrizione: [
+      "🎄 I giochi veloci a tema hanno il triplo delle frasi: Feste 162, Libri 168, Animali 176, Canzoni 168. Prima di rivedere la stessa frase passano circa 200 partite.",
+      "📚 Le categorie più corte (Al bar, A scuola, Nel frigorifero, Dal dottore…) hanno frasi nuove, e una quarantina di frasi di altri tempi sono diventate frasi di oggi.",
+      "👀 Chi arriva a partita cominciata la guarda fino alla fine e legge che entra nella prossima."
+    ]
+  },
+  {
+    v: 623,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: finale con la suspense, via «La so!» e partite più veloci",
+    descrizione: [
+      "🏁 Alla fine la classifica si svela dall’ultimo al secondo, una riga alla volta, poi «E chi vince è…» e il vincitore grande a tutto schermo. Online la vedono tutti uguale.",
+      "✂️ Nomi e punti mai tagliati, anche in 4 sui telefoni stretti: quando lo spazio è poco «Manche» e «Totale» si scrivono una volta sola a sinistra. «+1.000» e «−250» compaiono sopra il numero, non sopra il nome.",
+      "🎡 Sui telefoni alti, mentre scegli la consonante, la ruota resta piccola sopra la tastiera, ferma sullo spicchio preso.",
+      "🔒 Via «La so!»: nel tuo turno giochi e fai punti, senza scorciatoie. E in partita niente più faccine: la ruota e il tabellone si vedono meglio.",
+      "❓ Il Mistero ora vale 5.000 (non più 10.000): rischia sempre la Bancarotta, ma non decide più da solo la partita.",
+      "📖 Le finestre che spiegano si leggono per intero solo nella prima partita della serata; dalla seconda compare solo il titolo per 2 secondi. Le regole intere restano in «📖 Come si gioca».",
+      "📳 Meno vibrazioni: niente più a ogni lettera scritta, e quando la ruota si ferma vibra solo il telefono di chi l’ha girata.",
+      "🔁 Se chi tiene la partita sparisce, l’amico che la prende non rimostra la spiegazione e non aspetta chi se n’è andato.",
+      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi e tolti i nomi di giochi di marca."
+    ]
+  },
+  {
+    v: 622,
+    data: "16 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove stanotte",
+    descrizione: [
+      "🎮 Videogiochi ha 64 domande nuove, ora sono 202: Nintendo, Sega, PlayStation, sale giochi e come sono nati i giochi più famosi.",
+      "🗣️ Lingua e modi di dire ha 110 domande nuove, ora sono 256: falsi amici, dialetti, origini delle parole e curiosità della lingua.",
+      "💻 Tecnologia ha 88 domande nuove, ora sono 233: sigle che tutti vedono, app famose, invenzioni di casa e da dove vengono.",
+      "📜 Storia ha 112 domande nuove, ora sono 260: curiosità vere da tutto il mondo, dalla guerra dei pasticcini all'anno senza estate.",
+      "⚖️ Diritto ha 58 domande nuove, ora sono 206: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
+      "🐾 Animali e natura ha 66 domande nuove, ora sono 219: animali strani, piante sorprendenti e da dove vengono i fiori e i frutti che conosciamo.",
+      "🏎️ Motori e viaggi ha 52 domande nuove, ora sono 207: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
+      "🌍 Geografia ha 53 domande nuove, ora sono 210: confini strani, enclavi, isole divise in due, cascate, laghi e bandiere particolari.",
+      "⚽ Calcio ha 48 domande nuove, ora sono 209: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
+      "🍝 Cucina ha 112 domande nuove, ora sono 274: le uve dei vini famosi, da dove vengono spezie e distillati, cosa succede davvero in cucina e cosa vogliono dire i nomi dei cibi.",
+      "🎬 Cinema ha 38 domande nuove, ora sono 240: battute, oggetti e luoghi dei film che tutti hanno visto.",
+      "🏅 Altri sport ha 40 domande nuove, ora sono 242: Olimpiadi del passato, imprese storiche e soprannomi dei campioni.",
+      "🎨 Arte ha 40 domande nuove, ora sono 242: furti celebri, fotografie famose, street art e da dove vengono i nomi dei colori.",
+      "🎸 Musica dal mondo ha 43 domande nuove, ora sono 247: grandi canzoni, gruppi, videoclip celebri e chitarre famose.",
+      "📚 Libri e scrittori ha 46 domande nuove, ora sono 251: personaggi delle fiabe, dei classici e delle saghe che tutti conoscono.",
+      "🔬 Scienza ha 44 domande nuove, ora sono 248: perché succedono le cose di tutti i giorni, scoperte per caso e da dove vengono i nomi degli elementi.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.515 domande."
     ]
   },
   {
