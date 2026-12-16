@@ -35,7 +35,6 @@ window.SG_NOVITA = [
       "✨ Niente più lampeggi quando un amico entra o esce: indizio, chat e carte restano ferme.",
       "📣 «Tocca ai Blu», «Di nessuno», «Degli altri»: le scritte del cambio turno restano un po’ di più, così si leggono.",
       "🖥️ Sul computer l’indizio si vede in grande.",
-      "📚 Tolti dalle parole tre nomi di marca."
     ]
   },
   {
