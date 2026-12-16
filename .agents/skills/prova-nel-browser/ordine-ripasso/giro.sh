@@ -1,0 +1,14 @@
+#!/bin/bash
+# le partite del ripasso di Parole in Codice, una dopo l'altra (ognuna si mette in fila da sola con le altre prove del PC)
+# uso: bash giro.sh <porta> <prima|dopo> o4 o6 o6t o9 pc
+cd D:/SG-ordine-ripasso
+N="/c/Program Files/nodejs/node.exe"; PORTA=$1; QUALE=$2; shift 2
+corri() { echo "== $QUALE/$1 $(date +%H:%M:%S)" >> log/giro.txt; "$N" strumenti/foto.js $PORTA "D:/SG-ordine-ripasso/foto/$QUALE/$1" orip "" "$2" > "log/$QUALE-$1.txt" 2>&1; tail -2 "log/$QUALE-$1.txt" >> log/giro.txt; }
+for r in "$@"; do case $r in
+o4) corri o4 '{"nome":"o4","amici":["Luca","Giulia","Sara"],"sq":{"Paky":0,"Luca":0,"Giulia":1,"Sara":1},"capi":["Paky","Giulia"],"misure":{"Paky":[360,640],"Luca":[360,640],"Giulia":[412,915]},"ricarica":{"nome":"Luca","turno":2},"vw":1180,"vh":930,"dsf":1,"timeout":900}' ;;
+o6) corri o6 '{"nome":"o6","amici":["Mariagiovanna","Pierfrancesco","Massimiliano","Annamaria","Gianbattista"],"sq":{"Paky":0,"Mariagiovanna":0,"Pierfrancesco":0,"Massimiliano":1,"Annamaria":1,"Gianbattista":1},"capi":["Mariagiovanna","Massimiliano"],"imp":{"quante":10},"mie":{"Paky":["SPAZZACAMINO","CAPOSTAZIONE","ELETTRICISTA","MARESCIALLO","SOTTOMARINO","ZIO GINO","PRECIPIZIO","INCORONATA"],"Pierfrancesco":["FUORICLASSE","LUNGOMARE","ZIA CARMELA","NONNA PINA","CAMPOBASSO","GIANFRANCO"]},"misure":{"Paky":[360,640],"Mariagiovanna":[360,640],"Massimiliano":[412,915],"Bartolomeo":[360,640]},"foto":["Paky","Mariagiovanna","Massimiliano","Bartolomeo"],"esce":{"nome":"Pierfrancesco","turno":2,"via":10000},"tardi":{"nome":"Bartolomeo","turno":3},"vw":1560,"vh":930,"dsf":1,"timeout":1200}' ;;
+o6t) corri o6t '{"nome":"o6t","amici":["Luca","Giulia","Sara","Marco","Dina"],"imp":{"squadre":3},"sq":{"Paky":0,"Luca":0,"Giulia":1,"Sara":1,"Marco":2,"Dina":2},"capi":["Paky","Giulia","Marco"],"misure":{"Paky":[360,640],"Giulia":[412,915],"Marco":[360,640],"Luca":[360,640]},"foto":["Paky","Giulia","Marco","Luca"],"cambiaHost":{"turno":4},"vw":1560,"vh":930,"dsf":1,"timeout":1200}' ;;
+o9) corri o9 '{"nome":"o9","amici":["Mariagiovanna","Pierfrancesco","Massimiliano","Annamaria","Gianbattista","Bartolomeo","Ludovica","Cristoforo","Bernadette"],"sq":{"Paky":0,"Mariagiovanna":0,"Pierfrancesco":0,"Massimiliano":0,"Annamaria":0,"Gianbattista":1,"Bartolomeo":1,"Ludovica":1,"Cristoforo":1,"Bernadette":1},"capi":["Mariagiovanna","Gianbattista"],"misure":{"*":[360,640]},"foto":["Paky","Mariagiovanna","Gianbattista","Ludovica"],"fermo":{"turno":2,"ms":150000},"vw":1520,"vh":660,"dsf":1,"timeout":1500}' ;;
+pc) corri pc '{"nome":"pc","pc":true,"amici":["Luca","Giulia","Sara"],"sq":{"Paky":0,"Luca":0,"Giulia":1,"Sara":1},"capi":["Paky","Giulia"],"misure":{"Paky":[1366,768],"Luca":[1366,768]},"foto":["Paky","Luca"],"vw":2760,"vh":790,"dsf":1,"timeout":900}' ;;
+esac; done
+echo "== FINE $QUALE $(date +%H:%M:%S)" >> log/giro.txt

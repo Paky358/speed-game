@@ -9,6 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 624,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: mai più partite ferme e nomi interi",
+    descrizione: [
+      "⏳ Senza clessidre non c’è fretta, ma la partita non resta mai ferma: se per 3 minuti il capo non dà l’indizio (o la squadra non finisce), compare la clessidra dell’ultimo minuto e poi il turno passa.",
+      "✂️ In saletta i nomi lunghi non si tagliano più: se serve, «CAPO» diventa solo 👑.",
+      "✨ Niente più lampeggi quando un amico entra o esce: indizio, chat e carte restano ferme.",
+      "📣 «Tocca ai Blu», «Di nessuno», «Degli altri»: le scritte del cambio turno restano un po’ di più, così si leggono.",
+      "🖥️ Sul computer l’indizio si vede in grande.",
+      "📚 Tolti dalle parole tre nomi di marca."
+    ]
+  },
+  {
     v: 623,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: finale con la suspense, via «La so!» e partite più veloci",
