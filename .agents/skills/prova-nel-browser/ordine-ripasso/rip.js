@@ -133,6 +133,7 @@
     }
     await W.dorme(1500);
     for (var j = 0; j < fotoDi.length; j++) if (W.finestra(fotoDi[j])) await foto(fotoDi[j], "saletta");
+    if (o.soloSaletta) return "solo saletta: " + fotoDi.length + " foto";
     var tC = Date.now();
     if (!await W.aspetta(function () { return W.clicca(wP, /Comincia/); }, 8000)) no("niente «Comincia»");
     if (!await W.aspetta(function () { return V().fase === "gioco" && V().tab; }, 20000)) no("la partita non comincia (" + V().fase + ")");
