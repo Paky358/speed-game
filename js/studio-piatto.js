@@ -345,7 +345,7 @@
       ".stp-intro .logo{font-size:34px;font-weight:800;line-height:1.03;color:#fff;text-shadow:0 3px 0 #a3123f,0 0 22px rgba(255,79,134,.5)}",
       ".stp-intro .chi{font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--o-tenue)}",
       ".stp-gente{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:100%}",
-      ".stp-uno{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:translateY(14px) scale(.8);animation:stpEntra .42s cubic-bezier(.3,1.4,.5,1) forwards}",
+      ".stp-uno{width:auto;min-width:72px;max-width:104px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:translateY(14px) scale(.8);animation:stpEntra .42s cubic-bezier(.3,1.4,.5,1) forwards}",
       ".stp-uno canvas{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:0 0 0 3px var(--col)}",
       ".stp-uno b{font-size:12.5px;font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".stp-uno.tu b{color:var(--o-oro-testo,#ffd36b)}",
@@ -623,6 +623,7 @@
       gente.appendChild(u);
     });
     P.appendChild(el("div", { class: "stp-intro" }, [ logo, el("div", { class: "chi", text: S.gioc.length + " in gara" }), gente ]));
+    [].forEach.call(gente.querySelectorAll(".stp-uno b"), function (b) { var fs = 12.5; while (fs > 9 && b.scrollWidth > b.clientWidth + 1) { fs -= 0.5; b.style.fontSize = fs + "px"; } });   // (15 dic 2026: il nome intero, si rimpicciolisce prima di tagliarsi)
     pubblico(S, "piano");
     await dorme(durataApertura(S.gioc.length) - 300);
     accendiSolo(S, -1); viaPalco(S);
