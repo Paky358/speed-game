@@ -15,7 +15,10 @@ window.SG_NOVITA = [
     descrizione: [
       "🎮 Videogiochi ha 64 domande nuove, ora sono 202: Nintendo, Sega, PlayStation, sale giochi e come sono nati i giochi più famosi.",
       "🗣️ Lingua e modi di dire ha 110 domande nuove, ora sono 256: falsi amici, dialetti, origini delle parole e curiosità della lingua.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.675 domande."
+      "💻 Tecnologia ha 88 domande nuove, ora sono 233: sigle che tutti vedono, app famose, invenzioni di casa e da dove vengono.",
+      "📜 Storia ha 112 domande nuove, ora sono 260: curiosità vere da tutto il mondo, dalla guerra dei pasticcini all'anno senza estate.",
+      "⚖️ Diritto ha 58 domande nuove, ora sono 206: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.933 domande."
     ]
   },
   {
