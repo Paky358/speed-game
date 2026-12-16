@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 630,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: il mazzo 🌶️ Serata quasi raddoppiato",
+    descrizione: [
+      "🌶️ 239 parole nuove nel mazzo Serata: ora sono 490, tra coppia, telefono, festa e malizia.",
+      "🃏 I tabelloni della Serata si ripetono molto meno da una partita all'altra."
+    ]
+  },
+  {
     v: 629,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: tornano i giochi da tavolo",
