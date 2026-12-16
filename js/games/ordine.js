@@ -1753,6 +1753,11 @@
         var f = parseFloat(getComputedStyle(n).fontSize) || 13;
         while (n.scrollWidth > n.clientWidth + 1 && f > 9) { f -= 0.5; n.style.fontSize = f + "px"; }
       });
+      // ↕️ niente scorrimento nella saletta (ripasso del 16 dic 2026: in 12 a 3 squadre a 360x640 «🔀 Squadre a caso» usciva di
+      // 11 px): se la saletta non ci sta, le squadre si fanno più fitte (prima spazi, poi faccine e tasti più piccoli)
+      var cont = box.closest && box.closest(".contenuto");
+      if (!cont || !cont.clientHeight) return;
+      ["fitto", "fitto2"].forEach(function (c) { if (cont.scrollHeight > cont.clientHeight + 1) box.classList.add(c); });
     }
     if (window.requestAnimationFrame) requestAnimationFrame(fai); else setTimeout(fai, 0);
   }
@@ -3542,6 +3547,8 @@
       ".or-campo-vuoto{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.55);padding:2px 5px}",
       ".or-campo-b{border:0;border-radius:10px;min-height:32px;padding:3px 6px;font:inherit;font-size:.76rem;font-weight:900;line-height:1.1;color:#fff;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;touch-action:manipulation}",
       ".or-campo-b.capo{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}",
+      ".or-campi.fitto .or-campo{gap:2px;padding:4px 5px}.or-campi.fitto .or-campo-altri{gap:1px}.or-campi.fitto .or-campo-capo{padding:1px 5px}.or-campi.fitto .or-campo-b,.or-campi.fitto .or-campo-qui{min-height:28px}",   // ↕️ (stringiNomi)
+      ".or-campi.fitto2 .or-campo-p .or-f,.or-campi.fitto2 .or-campo-capo .or-f{width:18px;height:18px;flex-basis:18px}.or-campi.fitto2 .or-campo-b,.or-campi.fitto2 .or-campo-qui{min-height:26px}",
       ".or-campo-qui{min-height:32px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:900;color:#ffd43b}",
       // ---- le tue parole nelle impostazioni: una alla volta, ognuna con la sua ✕ ----
       ".or-aggiungi{display:flex;gap:6px;align-items:center}.or-aggiungi .link-campo{flex:1;min-width:0;margin:0}",

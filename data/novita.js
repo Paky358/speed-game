@@ -9,12 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 627,
+    v: 628,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: il doppio di CruciRuota e GiraMondo",
     descrizione: [
       "🧩 Il CruciRuota ha più del doppio dei cruciverba: da 129 a 271 temi, tutti nuovi e con parole che conoscono tutti.",
       "🌍 Il GiraMondo ha 126 parole straniere curiose in più (274 in tutto): dal tedesco al giapponese, dal brasiliano all’hawaiano."
+    ]
+  },
+  {
+    v: 627,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: la saletta in tanti senza scorrere",
+    descrizione: [
+      "↕️ Anche in 12 a 3 squadre sul telefono piccolo la saletta sta tutta nello schermo, «🔀 Squadre a caso» compreso: le squadre si fanno un po' più fitte da sole."
     ]
   },
   {

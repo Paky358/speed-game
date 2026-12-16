@@ -582,7 +582,9 @@
     // 2. una foto di due turni dopo (il telefono ha perso quelle in mezzo), di nuovo col suo indizio da dare: campo vuoto
     var dopo = JSON.parse(JSON.stringify(v0)); dopo.nt = (dopo.nt || 0) + 2; Og.aggiorna(ui, dopo); await W.dorme(150);
     if (!inp(w) || inp(w) === el0) no("al turno nuovo il campo non si rifà");
-    if (inp(w).value !== "" || qa(w, ".or-sotto .or-num.on").length || pensate(w).length) no("al turno nuovo restano testo, numero o segni («" + inp(w).value + "», " + qa(w, ".or-sotto .or-num.on").length + ", " + pensate(w).length + ")");
+    // (dal 28 nov 2026, novità v465, il numero riparte da 0: acceso solo lo «0»; ripasso del 16 dic 2026)
+    var accesi = qa(w, ".or-sotto .or-num.on").map(function (b) { return b.getAttribute("data-n"); }).join(",");
+    if (inp(w).value !== "" || accesi !== "0" || pensate(w).length) no("al turno nuovo restano testo, numero o segni («" + inp(w).value + "», numeri accesi [" + accesi + "], " + pensate(w).length + ")");
     numB(w, 3).click(); if (!numB(w, 3).classList.contains("on")) no("il campo nuovo non risponde");
     N.push("stessa foto: «QUOK», 2 e 2 segnate restano · due turni dopo: campo vuoto e vivo");
     // 3. torna la foto vera: si scrive e si manda
