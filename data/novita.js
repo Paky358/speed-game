@@ -20,7 +20,9 @@ window.SG_NOVITA = [
       "⚖️ Diritto ha 58 domande nuove, ora sono 206: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
       "🐾 Animali e natura ha 66 domande nuove, ora sono 219: animali strani, piante sorprendenti e da dove vengono i fiori e i frutti che conosciamo.",
       "🏎️ Motori e viaggi ha 52 domande nuove, ora sono 207: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.051 domande."
+      "🌍 Geografia ha 53 domande nuove, ora sono 210: confini strani, enclavi, isole divise in due, cascate, laghi e bandiere particolari.",
+      "⚽ Calcio ha 48 domande nuove, ora sono 209: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.152 domande."
     ]
   },
   {

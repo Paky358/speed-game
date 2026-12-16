@@ -290,6 +290,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 16 dic 2026 05:58 · 📚 Quiz: domande stanotte · PUBBLICATO · blocco 4: Geografia 210 (76/73/61), Calcio 209 (62/85/62), il Quiz a 6.152 (novità v622 aggiornata) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
 - 16 dic 2026 05:44 · 📚 Quiz: domande stanotte · PUBBLICATO · blocco 3: Animali e natura 219 (72/84/63), Motori e viaggi 207 (73/62/72), il Quiz a 6.051 (novità v622 aggiornata) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
 - 16 dic 2026 05:31 · 📚 Quiz: domande stanotte · PUBBLICATO · blocco 2: Tecnologia 233 (77/62/94), Storia 260 (77/120/63), Diritto 206 (60/71/75), il Quiz a 5.933 (novità v622 aggiornata) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
 - 16 dic 2026 05:14 · 📚 Quiz: domande stanotte · PUBBLICATO · blocco 1: Videogiochi 202 (67/72/63), Lingua 256 (96/97/63), il Quiz a 5.675 (novità v622) · lavoro in D:/SG-quiz-prove/tante (STATO.md)
