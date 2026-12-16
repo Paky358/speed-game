@@ -18,7 +18,9 @@ window.SG_NOVITA = [
       "💻 Tecnologia ha 88 domande nuove, ora sono 233: sigle che tutti vedono, app famose, invenzioni di casa e da dove vengono.",
       "📜 Storia ha 112 domande nuove, ora sono 260: curiosità vere da tutto il mondo, dalla guerra dei pasticcini all'anno senza estate.",
       "⚖️ Diritto ha 58 domande nuove, ora sono 206: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
-      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.933 domande."
+      "🐾 Animali e natura ha 66 domande nuove, ora sono 219: animali strani, piante sorprendenti e da dove vengono i fiori e i frutti che conosciamo.",
+      "🏎️ Motori e viaggi ha 52 domande nuove, ora sono 207: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.051 domande."
     ]
   },
   {
