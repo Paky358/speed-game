@@ -3894,7 +3894,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       else if (f === "risolvi") tx = "✍️ " + nAtt + " sta risolvendo: guarda il tabellone…";
       else if (ui.flat && /^(⚡ )?Tocca a /.test(tx)) tx = "";   // (27 nov 2026: «se uno sta attento al gioco capisce»: il nome di chi gioca è già illuminato)
       if (!tx && !guarda) { if (ui.facc) ui.azioni.appendChild(ui.facc); return; }
-      return aspetta(guarda ? "👀 Stai guardando" + (tx ? " · " + tx : "") : tx);
+      return aspetta(guarda ? "👀 Stai guardando: entri nella prossima partita" + (tx ? " · " + tx : "") : tx);   // (16 dic 2026, il proprietario: chi arriva a partita cominciata guarda fino alla fine, «No, guarda»)
     }
     var tp = trovaG(vm, att), jolly = tp && tp.jolly ? " · 🃏 hai " + (tp.jolly > 1 ? tp.jolly + " Jolly" : "un Jolly") : "";
     if (f === "gira") {
