@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 627,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: la saletta in tanti senza scorrere",
+    descrizione: [
+      "↕️ Anche in 12 a 3 squadre sul telefono piccolo la saletta sta tutta nello schermo, «🔀 Squadre a caso» compreso: le squadre si fanno un po' più fitte da sole."
+    ]
+  },
+  {
     v: 626,
     data: "16 dicembre 2026",
     titolo: "🕵️ Parole in Codice: mai più partite ferme e nomi interi",
