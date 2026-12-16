@@ -2793,7 +2793,7 @@
     var ultimo = 0;
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest && e.target.closest("button, .btn, [role=button]");
-      if (!t || t.disabled) return;
+      if (!t || t.disabled || t.closest("[data-novibra]")) return;   // (data-novibra: i tasti dove si scrive, es. la soluzione della Ruota)
       var ora = Date.now();
       if (ora - ultimo < 40) return;   // niente vibrazioni doppie ravvicinate
       ultimo = ora;

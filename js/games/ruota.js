@@ -345,21 +345,37 @@
     function attivi() { return P.giocatori.filter(function (x) { return !x.via; }); }
     // una frase dalla lista (filtro: le corte per la finale, le medie per la frase lampo); mai due volte nella stessa partita
     // le frasi già viste: su questo telefono e (online) da chi gioca con me
+    // 👥 (15 dic 2026, ripasso; la regola comune «niente domande ripetute quando cambia chi ospita») prima le frasi che non ha visto
+    // nessuno, poi quelle viste solo dagli amici, poi le mie uscite da più tempo
     function giaVista() {
-      var v = frasiViste(), a = cfg.visteAmici ? cfg.visteAmici() || {} : {};
-      return function (testo) { var h = impronta(testo); return !!(v[h] || a[h]); };
+      var mie = {}, a = cfg.visteAmici ? cfg.visteAmici() || {} : {};
+      listaViste().forEach(function (h, k) { mie[h] = k + 1; });   // (1 = la più vecchia)
+      var f = function (testo) { var h = impronta(testo); return !!(mie[h] || a[h]); };
+      f.mia = function (testo) { return mie[impronta(testo)] || 0; };
+      return f;
+    }
+    // 🪆 (15 dic 2026, ripasso) mai due frasi una dentro l'altra nella stessa partita («LA TORRE DI PISA» e «LA TORRE DI PISA È PENDENTE»)
+    function dentroUsate(f) {
+      var t = " " + String(f).toUpperCase() + " ";
+      return (P.testiUsati || []).some(function (u) { var v = " " + u + " "; return v.indexOf(t) >= 0 || t.indexOf(v) >= 0; });
     }
     function pesca(filtro) {
       var lista = frasi(), cand = [], vista = giaVista();
-      function ok(x, i) { return !P.usate[i] && (!filtro || filtro(x)); }
+      function ok(x, i) { return !P.usate[i] && (!filtro || filtro(x)) && !dentroUsate(x.f); }
       // meglio una categoria nuova per ogni manche (se ce ne sono ancora)
       lista.forEach(function (x, i) { if (ok(x, i) && !vista(x.f) && !P.catUsate[x.g || x.c]) cand.push(i); });
       if (!cand.length) lista.forEach(function (x, i) { if (ok(x, i) && !vista(x.f)) cand.push(i); });
-      if (!cand.length) lista.forEach(function (x, i) { if (ok(x, i)) cand.push(i); });   // viste tutte: si riparte
+      if (!cand.length) lista.forEach(function (x, i) { if (ok(x, i) && !vista.mia(x.f)) cand.push(i); });   // viste solo dagli amici
+      if (!cand.length) {   // viste tutte anche da me: le mie uscite da più tempo
+        var piuVecchia = Infinity;
+        lista.forEach(function (x, i) { if (ok(x, i)) { var k = vista.mia(x.f); if (k < piuVecchia) { piuVecchia = k; cand = [i]; } else if (k === piuVecchia) cand.push(i); } });
+      }
+      if (!cand.length) lista.forEach(function (x, i) { if (!P.usate[i] && (!filtro || filtro(x))) cand.push(i); });
       if (!cand.length) lista.forEach(function (x, i) { if (!filtro || filtro(x)) cand.push(i); });
       if (!cand.length) cand = lista.map(function (x, i) { return i; });
       var i = cand[Math.floor(Math.random() * cand.length)]; P.usate[i] = 1; P.catUsate[lista[i].g || lista[i].c] = 1;
       var f = String(lista[i].f).toUpperCase();
+      (P.testiUsati = P.testiUsati || []).push(f);
       segnaVista(f);
       return { f: f, c: lista[i].c };
     }
@@ -369,7 +385,8 @@
       var l = listaSp(tipo), cand = [], vista = giaVista();
       P.usateSp = P.usateSp || {};
       l.forEach(function (it, i) { if (!P.usateSp[tipo + i] && !vista(chiaveSp(tipo, it))) cand.push(i); });
-      if (!cand.length) l.forEach(function (it, i) { if (!P.usateSp[tipo + i]) cand.push(i); });
+      if (!cand.length) l.forEach(function (it, i) { if (!P.usateSp[tipo + i] && !vista.mia(chiaveSp(tipo, it))) cand.push(i); });   // (viste solo dagli amici)
+      if (!cand.length) { var pv = Infinity; l.forEach(function (it, i) { if (P.usateSp[tipo + i]) return; var k = vista.mia(chiaveSp(tipo, it)); if (k < pv) { pv = k; cand = [i]; } else if (k === pv) cand.push(i); }); }   // (le mie da più tempo)
       if (!cand.length) return null;
       var i = cand[Math.floor(Math.random() * cand.length)]; P.usateSp[tipo + i] = 1;
       segnaVista(chiaveSp(tipo, l[i]));
@@ -1951,6 +1968,13 @@
         L.T = (L.T || []).map(function (x) { return t.ripresa.ora(x); });
         if (L.cand && L.cand.length) P.lampoAssegna();
       }
+      // 🔁 (15 dic 2026, ripasso) la prende un amico perché chi la teneva è sparito: la finestra che spiega non riparte da capo
+      // (l'avevano già vista tutti) e chi la teneva non si aspetta 10 s (se torna, rientra nel giro col suo totale)
+      if (t.ripresa.daRiserva) {
+        if (P.fase === "spiega" && P.spg) P.dopoSpiega();
+        var vh = t.ripresa.vecchioHost;
+        if (vh && attesi[vh]) setTimeout(function () { if (attesi[vh] && cbRete) cbRete.onAddio(vh); }, 300);
+      }
       H.mosse++; dopo();
     }
     if (online) {
@@ -2084,7 +2108,8 @@
         ui.sopra.classList.add("via");
         var vinc = vm.classifica && vm.classifica.length ? ui.ids.indexOf(vm.classifica[0].id) : -1;
         // con la busta chi ha vinto l'abbiamo già festeggiato: basta un saluto
-        var chiusura = vm.busta || vm.fin ? fineCorta(ui.S) : ST.finale(ui.S, vinc, "Ha vinto La Ruota Fortunata! 🎡");
+        var pari = vm.classifica && vm.classifica.length > 1 && vm.classifica[1].pos === 1 && !vm.classifica[1].uscito;
+        var chiusura = vm.busta || vm.fin ? fineCorta(ui.S) : rivelaClassifica(ui, vm).then(function () { return ui.S.vivo() ? ST.finale(ui.S, vinc, pari ? "Pari merito! 🎡" : "Ha vinto La Ruota Fortunata! 🎡") : null; });
         Promise.resolve(chiusura).catch(function () {}).then(function () {
           if (R === ui && ui.S.vivo()) { R = null; finale(t, vm, ui.cb); }
         });
@@ -2120,6 +2145,34 @@
     else if (vm.fase === "ftempo" && gioca && me.resta != null) { x.resta = me.resta; x.kTempo = "ft:" + kt + ":" + (me.pen || 0); x.tempoTot = F.T; }
     else if (vm.fase === "ftempo" && F.restaB != null) { x.resta = F.restaB; x.kTempo = "fb:" + kt; x.tempoTot = F.T; }
     return x;
+  }
+  // 🏁 (15 dic 2026, ripasso; il proprietario: «sempre suspense») la classifica si svela dall'ultimo al secondo, una riga alla volta
+  // (2,2 s; 1,5 s da 5 in su), poi «E chi vince è…» e chi vince grande a tutto schermo. L'ordine è quello della foto di chi tiene
+  // la partita (vm.classifica): uguale per tutti; i tempi sono fissi, niente a sorte. Ogni attesa finisce da sola.
+  function rivelaClassifica(ui, vm) {
+    var S = ui.S, el = S.t.el, cl = (vm.classifica || []).slice();
+    if (cl.length < 2 || !S.vivo()) return Promise.resolve();
+    var passo = cl.length > 4 ? 1500 : 2200, med = ["🥇", "🥈", "🥉"], cb = ui.cb || {};
+    var lista = el("div", { class: "lista" }), box = el("div", { class: "ru-rivela" }, [ el("div", { class: "tit", text: "Classifica finale" }), lista ]);
+    S.vista.appendChild(box); void box.offsetWidth; box.classList.add("on");
+    function riga(r) {
+      var nome = el("span", { class: "nome", text: r.nome + (r.id === cb.myId && !cb.telefono ? " (tu)" : "") });
+      lista.insertBefore(el("div", { class: "riga" + (r.uscito ? " uscito" : "") }, [ el("span", { class: "pos", text: r.uscito ? "🚪" : med[r.pos - 1] || (r.pos + "°") }), nome, el("span", { class: "pt", text: fmtN(r.punti) }) ]), lista.firstChild);
+      var fs = 19; while (fs > 12 && nome.scrollWidth > nome.clientWidth + 1) { fs -= 1; nome.style.fontSize = fs + "px"; }   // (il nome intero)
+      bip(r.uscito ? 440 : 660 + 110 * Math.max(0, 4 - r.pos), 0.14, "triangle", 0.06);
+    }
+    return new Promise(function (fatto) {
+      var k = cl.length - 1;
+      function via() { box.classList.remove("on"); setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 450); }
+      function prossima() {
+        if (!S.vivo()) { via(); return fatto(); }
+        if (k >= 1) { riga(cl[k--]); setTimeout(prossima, passo); return; }
+        box.appendChild(el("div", { class: "attesa", text: "E chi vince è…" }));
+        try { ST.FX.rullo(1.2); } catch (e) {}
+        setTimeout(function () { fatto(); setTimeout(via, 250); }, 1500);
+      }
+      setTimeout(prossima, 600);
+    });
   }
   function fineCorta(S) {
     ST.viaBarra(S); ST.logoSchermo(S); ST.cartelliGiu(S);
@@ -2205,6 +2258,12 @@
       c._v = v; c._t = tt; ui.chip[p.id] = c; ui.punti.appendChild(c);
       if (!ui.fitSu) { ui.fitSu = function () { if (!ui.S || !ui.S.vivo()) { window.removeEventListener("resize", ui.fitSu); return; } setTimeout(function () { Object.keys(ui.chip).forEach(function (id) { ui.chip[id]._fk = ""; }); fitChips(ui); }, 120); }; window.addEventListener("resize", ui.fitSu); }
     });
+    if (ui.flat) {   // 🏷️ (15 dic 2026, ripasso) con i riquadri stretti (4 a 360 px) le etichette «Manche» e «Totale» una volta sola, a sinistra:
+      // nei riquadri restano il nome intero e i due numeri interi
+      ui.leg = el("span", { class: "ru-chip tab2 ru-leg", "aria-hidden": "true" }, [ el("span", { class: "n", text: "\u00a0" }),
+        el("span", { class: "r m" }, [ el("i", { text: "Manche" }), el("b", { text: "0" }) ]), el("span", { class: "r t" }, [ el("i", { text: "Totale" }), el("b", { text: "0" }) ]) ]);
+      ui.punti.insertBefore(ui.leg, ui.punti.firstChild);
+    }
     ui.striscia = el("div", { class: "ru-striscia" }); ui.striscia.hidden = true;   // 🔔 i giochi veloci: campanella e «vale…» sotto il tabellone
     ui.sbagli = el("div", { class: "ru-sbagli" }); ui.sbagli.hidden = true;   // ❌ le lettere chiamate che non ci sono (14 nov 2026: la tastiera non c'è sempre)
     // 🎡 (19 nov 2026, il proprietario: «il tabellone non si deve muovere da là… fisso sopra»): categoria, tabellone e punteggi
@@ -2512,7 +2571,7 @@
     // 🔍 vicino (lo zoom degli ultimi 1,5 s): la ruota grande più di due volte, la lancetta in alto al centro della striscia
     var sv = Math.min(D0 * 2.3, Math.max(D0 * 1.6, h * 1.9)) / D0, dv = D0 * sv;
     p.setProperty("--txv", ((S.VW - dv) / 2).toFixed(1) + "px"); p.setProperty("--tyv", (dv * su + 6).toFixed(1) + "px"); p.setProperty("--sv", sv.toFixed(4));
-    ui.altoEl.classList.toggle("nascosta", d < 72);
+    ui.altoEl.classList.toggle("nascosta", d < (ui.modo === "lettere" ? 130 : 72));
     ui.manoEl.style.width = ui.manoEl.style.height = (d * 0.17).toFixed(1) + "px";
     var vs = S.vista.style; vs.setProperty("--ru-mezzo", b.top.toFixed(0) + "px");   // (le scritte di passaggio stanno qui, sotto il tabellone)
   }
@@ -2671,7 +2730,7 @@
       luceSu(ui, sp[sotto(a)], off);
       // 🔍 poco dopo la fermata lo zoom torna indietro: la ruota di nuovo intera (il 15 nov il proprietario: «tagliata in basso non mi va bene»)
       if (ui.flat && ui.zoomOn) { clearTimeout(ui.tZoom); ui.tZoom = setTimeout(function () { if (S.vivo() && k === ui.giroK && ui.zoomOn && !ui.rafGiro) { ui.zoomOn = false; ui.kAlto = ""; if (ui.alta) posAlto(ui); ruotaAlta(ui, !!ui.alta, false); } }, 1200); }   // (non un «dopo»: il cambio di fase non deve cancellarlo)
-      vibra(30);
+      if (ui.cb.telefono || (ui.vm && ui.vm.turno === ui.cb.myId)) vibra(30);   // 📳 (15 dic 2026, ripasso) la fermata vibra solo a chi ha girato
       var arriva = sp[(sotto(a) + (dir === 1 ? 23 : 1)) % 24];   // (fermata col piolo sulla linguetta proprio prima della Bancarotta: sospiro di sollievo)
       if (manca(a) < PIEGA && arriva && arriva.s === "bancarotta") { try { ST.FX.applauso("piano"); } catch (e) {} }
     }
@@ -3121,6 +3180,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     else if (f === "gira" || f === "girando" || f === "vgiro" || normale && SENZA_RUOTA.indexOf(f) < 0) m = "ruota";
     else m = "tab";
     var ruota = m === "ruota" || !ui.flat && m === "lettere" && normale && (f === "consonante" || f === "gira" || f === "girando");   // (19 nov 2026: senza studio, mentre si sceglie la lettera la ruota sparisce)
+    if (ui.flat && m === "lettere" && normale && f === "consonante") ruota = true;   // 🎡 (15 dic 2026, ripasso) ma sul telefono alto c'è posto: piccola sopra la tastiera, ferma sullo spicchio preso (nascosta se non ci sta grande almeno 130 px)
     var gv = f === "gira" && kbm === "turno" && !!(vm.puo && vm.puo.compra);   // si può comprare una vocale: sotto la ruota la fila delle vocali
     if (ui.flat && f === "gira" && !ui.rafGiro && (ui.girando || ui.zoomOn)) { ui.girando = false; ui.zoomOn = false; ui.kAlto = ""; if (ui.alta) { posAlto(ui); ruotaAlta(ui, true, false); } }
     if (m === ui.modo && gv === ui.modoVoc && ruota === ui.ruotaSi) return;
@@ -3170,6 +3230,8 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   function fitChips(ui) {   // (stretti tutti insieme o nessuno: la misura la dà la riga intera, così i riquadri restano uguali)
     var ids = Object.keys(ui.chip), W = ui.punti.clientWidth; if (!W || !ids.length) return;
     var st = !ui.flat && W / ids.length < 112;
+    var leg = !!(ui.flat && ui.leg) && (W - 6 * (ids.length - 1)) / ids.length < 104;   // 🏷️ (15 dic 2026) stretti: le etichette a sinistra, una volta sola
+    if (ui.leg && ui.punti.classList.contains("leg") !== leg) { ui.punti.classList.toggle("leg", leg); ids.forEach(function (id) { ui.chip[id]._fk = ""; }); }
     ids.forEach(function (id) { var ch = ui.chip[id]; if (ch.classList.contains("stretto") !== st) { ch.classList.toggle("stretto", st); ch._fk = ""; } });
     ids.forEach(function (id) { fitChip(ui.chip[id]); });
   }
@@ -3178,7 +3240,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     var w = ch.clientWidth, k = (ch._n ? ch._n.textContent : "") + "|" + ch._v.textContent + "|" + (ch._t ? ch._t.textContent : "") + "|" + w + "|" + ch.className;
     if (!w || ch._fk === k) return;
     ch._fk = k;
-    (ch._n ? [[ch._n, 9.5], [ch._v, 9], [ch._t, 9]] : [[ch._v, 10], [ch._t, 7]]).forEach(function (x) {   // (il nome si rimpicciolisce prima di tagliarsi)
+    (ch._n ? [[ch._n, 8], [ch._v, 8], [ch._t, 8]] : [[ch._v, 10], [ch._t, 7]]).forEach(function (x) {   // (il nome si rimpicciolisce prima di tagliarsi; 15 dic 2026: fino a 8 px, mai tagliato)
       var e = x[0]; if (!e) return;
       e.style.fontSize = "";
       if (e.scrollWidth <= e.clientWidth + 1) return;
@@ -3614,6 +3676,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     var rs = mioTurno && f === "ftempo" && !!F && F.b === FIN_TABELLONI && ui.finScrivi !== (vm.gameId || "") + ":rs";   // 🕵️ Rubasecondi: si chiamano lettere
     var modo = rs ? "rs" : ui.scrivi ? "scrivi" : mioTurno && f === "flettere" && mf && !mf.scelto ? "fsel" : mioTurno && FASI_SEL.indexOf(f) >= 0 ? "turno" : "off";
     kb.modo = modo;
+    if ((modo === "scrivi") !== kb.el.hasAttribute("data-novibra")) kb.el.toggleAttribute("data-novibra", modo === "scrivi");   // 📳 (15 dic 2026, ripasso) scrivendo la soluzione niente vibrazione a ogni lettera
     var alfa = !!ui.flat && modo !== "scrivi";
     kb.tasti = alfa ? kb.A : kb.Q;
     if (kb.el.classList.contains("alfa") !== alfa) kb.el.classList.toggle("alfa", alfa);
@@ -4530,11 +4593,32 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-flat .ru-chip.tab2.on .n{color:#fff}",
       ".ru-flat .ru-chip.tab2.fuori{opacity:.45}",
       ".ru-flat .ru-chip.tab2 .ru-jolly{position:absolute;right:-3px;top:-7px;font-size:.7rem;line-height:1;padding:2px 4px;border-radius:6px;background:#7048e8;color:#fff;display:none}.ru-flat .ru-chip.tab2 .ru-jolly.on{display:inline-block}",
-      ".ru-flat .ru-chip.tab2 .ru-delta{position:absolute;right:4px;top:3px;padding:0 5px;border-radius:7px;background:rgba(10,12,28,.92);z-index:3;font-weight:900;font-size:1rem;white-space:nowrap;pointer-events:none;opacity:0;text-shadow:0 2px 0 rgba(0,0,0,.5)}",
+      ".ru-flat .ru-chip.tab2 .ru-delta{position:absolute;left:auto;right:3px;top:calc(1.3em + 5px);transform:none;padding:0 5px;border-radius:7px;background:rgba(10,12,28,.92);z-index:3;font-weight:900;font-size:1rem;white-space:nowrap;pointer-events:none;opacity:0;text-shadow:0 2px 0 rgba(0,0,0,.5)}",
       ".ru-flat .ru-chip.tab2 .ru-delta.su{color:#6ff0a6}.ru-flat .ru-chip.tab2 .ru-delta.giu{color:#ff6b8b}",
       ".ru-flat .ru-chip.tab2 .ru-delta.on{animation:ruDelta 1.4s ease-out}",
       "@keyframes ruDelta{0%{opacity:0;transform:translateY(-4px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(6px)}}",
       ".ru-flat .ru-chip.tab2.vola .r.m b{visibility:hidden}",
+      // 🏷️ (15 dic 2026, ripasso) i riquadri stretti: le etichette una volta sola, a sinistra; nei riquadri il nome e i numeri interi
+      ".ru-flat .ru-leg{display:none!important}",
+      ".ru-flat .ru-chip.tab2{flex-wrap:nowrap}",
+      ".ru-flat .ru-punti.leg .ru-chip.tab2 .ru-delta{right:1px;font-size:.8rem;padding:0 3px}",   // (con «wrap» la colonna prendeva la larghezza del nome intero e usciva dal riquadro: il nome non si rimpiccioliva mai)
+      ".ru-flat .ru-punti.leg .ru-leg{display:flex!important;flex:0 0 auto;background:none;box-shadow:none;padding:6px 1px 5px 0}.ru-flat .ru-punti.leg .ru-leg:before{display:none}",
+      ".ru-flat .ru-leg .r b{visibility:hidden;width:0;overflow:hidden}.ru-flat .ru-leg .r i{font-size:.5rem;letter-spacing:.04em}",
+      ".ru-flat .ru-punti.leg{gap:5px}.ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg){padding-left:5px;padding-right:5px}",
+      ".ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg) .r i{display:none}.ru-flat .ru-punti.leg .ru-chip.tab2 .r{justify-content:flex-end}",
+      ".ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg) .n{text-overflow:clip}",
+      // 🏁 (15 dic 2026, ripasso) la classifica che si svela dall'ultimo al primo, poi chi vince grande
+      ".ru-rivela{position:absolute;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top)) 16px 24px;background:rgba(11,13,28,.95);opacity:0;transition:opacity .3s}",
+      ".ru-rivela.on{opacity:1}",
+      ".ru-rivela .tit{font-size:14px;font-weight:850;letter-spacing:.2em;text-transform:uppercase;color:var(--o-tenue)}",
+      ".ru-rivela .lista{display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px}",
+      ".ru-rivela .riga{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);animation:ruRiga .45s cubic-bezier(.3,1.4,.5,1)}",
+      ".ru-rivela .riga .pos{flex:none;min-width:34px;font-size:21px;font-weight:900;text-align:center}",
+      ".ru-rivela .riga .nome{flex:1 1 auto;min-width:0;font-size:19px;font-weight:850;white-space:nowrap;overflow:hidden}",
+      ".ru-rivela .riga .pt{flex:none;font-size:20px;font-weight:900;color:var(--o-oro,#ffc247);font-variant-numeric:tabular-nums}",
+      ".ru-rivela .riga.uscito{opacity:.55}",
+      ".ru-rivela .attesa{font-size:22px;font-weight:900;color:#fff;animation:ruRiga .45s ease both}",
+      "@keyframes ruRiga{0%{opacity:0;transform:translateY(16px) scale(.92)}100%{opacity:1;transform:none}}",
       ".ru-vola{position:absolute;right:8px;top:calc(1.3em + 9px);z-index:4;font-weight:900;font-size:1rem;color:#6ff0a6;opacity:0;pointer-events:none;text-shadow:0 0 10px rgba(111,240,166,.6),0 2px 0 rgba(0,0,0,.5)}",
       ".ru-vola.on{animation:ruVola 1s ease-in-out forwards}",
       "@keyframes ruVola{0%{opacity:0;transform:scale(.8)}18%{opacity:1;transform:scale(1.2)}40%{opacity:1;transform:scale(1)}85%{opacity:1;transform:translateY(1.25em)}100%{opacity:0;transform:translateY(1.3em)}}",
@@ -4577,6 +4661,9 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-flat .ru-btn.segreta.angolo{position:absolute;left:10px;bottom:calc(100% + 4px);margin:0;min-height:0;height:auto;padding:5px 12px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.1;font-size:.86rem;max-width:42%;z-index:3}",
       ".ru-flat .ru-btn.segreta.angolo b{font-weight:900;white-space:nowrap}.ru-flat .ru-btn.segreta.angolo small{font-size:.72rem;font-weight:800;opacity:.85;white-space:nowrap}",
       ".ru-flat .ru-azioni .ru-facc{position:absolute;right:10px;bottom:calc(100% + 2px);margin:0;z-index:3}",
+      // (15 dic 2026, ripasso) negli ultimi secondi del giro la ruota si ingrandisce sulla lancetta: «La so!» e le faccine spariscono per un attimo (mai sopra la ruota)
+      ".ru-flat .ru-btn.segreta.angolo,.ru-flat .ru-azioni .ru-facc{transition:opacity .2s}",
+      ".ru-flat:has(.ru-alto.vicino) .ru-btn.segreta.angolo,.ru-flat:has(.ru-alto.vicino) .ru-azioni .ru-facc{opacity:0;pointer-events:none}",
       ".ru-flat .ru-azioni>.ru-riga:has(>.angolo):not(:has(>:not(.angolo):not(.ru-facc))){min-height:0;height:0}",
       // 🎡 la ruota che «si sveglia» quando tocca a me girarla: l'anello di luce pulsa e il disco dondola piano (niente mani, niente scritte)
       ".ru-dondola{position:absolute;inset:0;border-radius:50%}",

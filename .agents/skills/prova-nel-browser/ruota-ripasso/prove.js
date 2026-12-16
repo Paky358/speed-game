@@ -1,0 +1,179 @@
+// 🎡 RUOTA FORTUNATA, GIRO 1 DEL RIPASSO (15 dic 2026): le prove di quello che il ripasso ha sistemato.
+// Uso: prova.js --porta P --carica preferiti/ruota2.js,ruota-ripasso/prove.js --prova rp1,rp2,rp3 --rifai
+// (con foto: ruota-ripasso/foto.js <porta> <cartella> rp1 preferiti/ruota2.js '{"locali":["…/ruota-ripasso/prove.js"]}')
+//
+// rp1 nomi e punteggi interi: sullo stesso telefono in 2, 3 e 4 coi nomi lunghi (12-13 lettere), a 360x640, 390x844 e 412x915,
+//     totali a 6 cifre: nessun nome né numero tagliato, nessun riquadro fuori dallo schermo, il «+1.000» sopra il numero e mai
+//     sopra il nome; scegliendo la consonante sul telefono alto la ruota piccola c'è (e non copre la tastiera).
+// rp2 la classifica che si svela: online in 4 (360x640, nomi lunghi), una manche risolta subito; su tutti i telefoni le righe
+//     arrivano dall'ultimo al secondo, nello stesso ordine, a ~2,2 s l'una; poi chi vince grande; poi la classifica coi tasti,
+//     tutto entro 16 s. Durante la partita i riquadri dei punteggi coi nomi interi anche online.
+// rp3 le frasi: mai due una dentro l'altra nella stessa partita; prima quelle mai viste, poi quelle viste solo dagli amici, poi le
+//     mie uscite da più tempo; niente nomi protetti nelle frasi, nella Ruota del tempo e nel CruciRuota.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti;
+  function no(p) { throw new Error("NO: " + p); }
+  if (!W.scatta) W.scatta = async function () {};
+  if (!W.misuraTel) W.misuraTel = function (nome, L, Al, x) {
+    var f = document.getElementById("tel-" + nome); if (!f) return;
+    f.style.transform = "none"; f.style.width = L + "px"; f.style.height = Al + "px"; f.style.left = (x || 0) + "px"; f.style.top = "0px";
+    try { f.contentWindow.dispatchEvent(new f.contentWindow.Event("resize")); } catch (e) {}
+  };
+  function vm(C) { return W.vmDi(C) || {}; }
+  function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
+  async function finche(fino, ms, perche) {
+    var t = Date.now() + (ms || 60000);
+    while (Date.now() < t) { var x = fino(); if (x) return x; await W.dorme(200); }
+    no(typeof perche === "function" ? perche() : perche || "non si arriva al punto della prova");
+  }
+  function impronta(frase) { var s = String(frase || "").toUpperCase(), h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  // i guai dei riquadri dei punteggi su un telefono: nomi e numeri tagliati, riquadri fuori, il «+1.000» sopra il nome
+  function guaiPunti(w, nomi) {
+    var g = [], chips = qa(w, ".ru-chip.tab2:not(.ru-leg)");
+    if (nomi && chips.length !== nomi.length) g.push("riquadri " + chips.length + " invece di " + nomi.length);
+    chips.forEach(function (ch) {
+      var n = ch.querySelector(".n"), nome = n ? n.textContent : "?";
+      if (!n || n.scrollWidth > n.clientWidth + 1) g.push("nome tagliato «" + nome + "» (" + (n && n.scrollWidth) + " > " + (n && n.clientWidth) + ")");
+      if (n && parseFloat(w.getComputedStyle(n).fontSize) < 7.9) g.push("nome troppo piccolo «" + nome + "»");
+      [].forEach.call(ch.querySelectorAll(".r b"), function (b) { if (b.scrollWidth > b.clientWidth + 1) g.push("numero tagliato «" + b.textContent + "» di " + nome); });
+      var rc = ch.getBoundingClientRect(); [n].concat([].slice.call(ch.querySelectorAll(".r b"))).forEach(function (e) { if (!e) return; var re = e.getBoundingClientRect(); if (re.width && (re.right > rc.right + 1 || re.left < rc.left - 1)) g.push("«" + e.textContent + "» esce dal riquadro di " + nome); });
+      var r = ch.getBoundingClientRect(); if (r.left < -0.5 || r.right > w.innerWidth + 0.5) g.push("riquadro di " + nome + " fuori dallo schermo (" + Math.round(r.left) + "-" + Math.round(r.right) + ")");
+      var d = ch._d; if (d && n) {
+        var cl = d.className, tx = d.textContent; d.textContent = "+1.000"; d.className = "ru-delta su"; d.style.opacity = "1";
+        var dr = d.getBoundingClientRect(), nr = n.getBoundingClientRect();
+        if (dr.top < nr.bottom - 4 && dr.bottom > nr.top + 4 && dr.left < nr.right - 4 && dr.right > nr.left + 4) g.push("il «+1.000» copre il nome di " + nome + " (" + [dr.top, dr.bottom, nr.top, nr.bottom].map(Math.round).join(",") + ")");
+        d.textContent = tx; d.className = cl; d.style.opacity = "";
+      }
+    });
+    return g;
+  }
+  async function stessoTelefono(nome, nomi, imp) {
+    var w = W.finestra(nome);
+    var ts = await W.aspetta(function () { return A.tessera(w, "La Ruota Fortunata"); }, 8000); if (!ts) no("non trovo la Ruota"); ts.click(); await W.dorme(500);
+    if (!W.clicca(w, /Sullo stesso telefono/, ".modo-grande")) no("non c'è «Sullo stesso telefono»");
+    if (!await W.aspetta(function () { return w.document.querySelector(".sala-riga input"); }, 4000)) no("non si scrivono i nomi");
+    while (w.document.querySelectorAll(".sala-riga input").length < nomi.length) { if (!W.clicca(w, /Aggiungi giocatore/)) break; await W.dorme(120); }
+    var ins = qa(w, ".sala-riga input"); if (ins.length !== nomi.length) no("righe dei nomi " + ins.length + " invece di " + nomi.length);
+    ins.forEach(function (c, k) { c.value = nomi[k]; c.dispatchEvent(new w.Event("input", { bubbles: true })); });
+    await W.dorme(300);
+    if (!W.clicca(w, /Comincia/)) no("niente «Comincia»");
+    await finche(function () { var Q = w.__RUOTA && w.__RUOTA.ultima; return Q && Q.fase === "gira" && !(w.__RUOTA.H && w.__RUOTA.H.sigla) && w.document.querySelector(".ru-chip.tab2"); }, 40000, "la manche non comincia");
+    return w;
+  }
+
+  var LUNGHI = ["Pierfrancesco", "Mariagiovanna", "Massimiliano", "Gianfrancesco"];
+  COPIONE.aggiungi("rp1", { nome: "Ruota: nomi e punteggi interi in 2, 3 e 4 a 360, 390 e 412 (stesso telefono, totali a 6 cifre)", fai: async function () {
+    var out = [], MIS = [[360, 640], [390, 844], [412, 915]], imp = { manche: 3, prenota: false, veloce: false, mistero: false, cruci: false, express: false }, k = 0;
+    for (var a = 0; a < MIS.length; a++) for (var n = 2; n <= 4; n++) {
+      var nome = "T" + (++k), m = MIS[a];
+      var solo = (W.__pfOpz || {}).solo; if (solo && solo.indexOf(m.join("x") + "-" + n) < 0) continue;
+      await W.apriTel(nome, { x: 0, spiaRv: true, prima: function (w) { w.__impR = imp; w.__RUOTA_SPIEGA = false; } }); W.misuraTel(nome, m[0], m[1], 0);
+      var w = await stessoTelefono(nome, LUNGHI.slice(0, n), imp), Q = w.__RUOTA.ultima;
+      Q.giocatori.forEach(function (g, i) { g.totale = 123450 + i * 1000; g.soldi = 12350; });
+      for (var tr = 0; tr < 4 && Q.fase === "gira"; tr++) { w.__RUOTA.ui().cb.onAzione("gira", { f: 0.55, d: 1 }); await W.dorme(1500); }
+      await finche(function () { return Q.fase !== "gira" && Q.fase !== "girando"; }, 15000, "la ruota non si ferma");
+      await W.dorme(1300);
+      var g = guaiPunti(w, LUNGHI.slice(0, n));
+      if (Q.fase === "consonante" && m[1] >= 840) {
+        var al = w.document.querySelector(".ru-alto"), kb = w.document.querySelector(".ru-qwerty");
+        if (!al || al.classList.contains("nascosta") || !al.getClientRects().length) g.push("scegliendo la consonante a " + m.join("x") + " niente ruota");
+        else if (kb && kb.getClientRects().length) { var ra = al.querySelector(".ru-piatto, canvas") || al, rr = ra.getBoundingClientRect(), rk = kb.getBoundingClientRect(); if (rr.bottom > rk.top + 2 && rr.height > 20) g.push("la ruota piccola entra nella tastiera"); }
+      }
+      await W.scatta(nome, "rp1-" + m.join("x") + "-in" + n + "-" + Q.fase);
+      var pu = w.document.querySelector(".ru-punti"), dg = "iw " + w.innerWidth + " punti " + Math.round(pu.getBoundingClientRect().left) + "-" + Math.round(pu.getBoundingClientRect().right) + " chip " + qa(w, ".ru-chip.tab2").map(function (c) { var r = c.getBoundingClientRect(), nn = c.querySelector(".n"); return Math.round(r.left) + "-" + Math.round(r.right) + "/" + (nn ? nn.scrollWidth + ">" + nn.clientWidth + "@" + w.getComputedStyle(nn).fontSize : ""); }).join(",");
+      out.push(m.join("x") + " in " + n + " (" + dg + " " + Q.fase + ", legenda " + (w.document.querySelector(".ru-punti.leg") ? "sì" : "no") + "): " + (g.length ? "GUAI " + g.join("; ") : "ok"));
+      if (g.length) no(out.join(" | "));
+      var f = document.getElementById("tel-" + nome); if (f) f.style.display = "none";
+    }
+    return out.join(" | ");
+  } });
+
+  COPIONE.aggiungi("rp2", { nome: "Ruota online in 4: la classifica si svela dall'ultimo al secondo, uguale per tutti, poi chi vince", fai: async function () {
+    var imp = { manche: 1, prenota: false, veloce: false, mistero: false, cruci: false, express: false }, nomi = ["Paky", "Pierfrancesco", "Mariagiovanna", "Massimiliano"], out = [];
+    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = imp; w.__RUOTA_SPIEGA = false; } }); W.misuraTel("Paky", 360, 640, 0);
+    var C = await W.apriStanza(P, "La Ruota Fortunata");
+    for (var i = 1; i < 4; i++) { await W.apriTel(nomi[i], { hash: "gioco=ruota&stanza=" + C, prima: function (w) { w.__RUOTA_SPIEGA = false; } }); W.misuraTel(nomi[i], 360, 640, i * 376); }
+    await finche(function () { return A.contaDentro(vm(C)) === 4; }, 20000, "in saletta non sono in 4");
+    await W.dorme(500);
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/); }, 6000)) no("niente «Comincia»");
+    await finche(function () { return vm(C).fase === "gira" && !vm(C).sigla; }, 60000, "la manche non comincia");
+    var Q = P.__RUOTA.ultima, ID = {}; (vm(C).giocatori || []).forEach(function (x) { ID[x.id] = x.nome; });
+    // i totali diversi (la classifica: Massimiliano, Mariagiovanna, Pierfrancesco, Paky) e i riquadri coi nomi interi su tutti
+    Q.giocatori.forEach(function (g) { g.totale = { Paky: 1000, Pierfrancesco: 22300, Mariagiovanna: 45600, Massimiliano: 123450 }[g.nome] || 0; g.soldi = 12350; });
+    function az(n, a, x) { if (n === "Paky") P.__cbR.onMsg("host", { t: "azione", a: a, x: x }); else W.reteDi(n).invia({ t: "azione", a: a, x: x }); }
+    var chi = ID[vm(C).turno]; az(chi, "gira", { f: 0.5, d: 1 });
+    await finche(function () { var f = vm(C).fase; return f !== "gira" && f !== "girando"; }, 15000, "la ruota non si ferma");
+    await W.dorme(1200);
+    nomi.forEach(function (n) { var g = guaiPunti(W.finestra(n), nomi); if (g.length) no(n + ": " + g.join("; ")); });
+    await W.scatta("Pierfrancesco", "rp2-punti-in4-360");
+    // si risolve: chi è di turno scrive la frase giusta (i totali li rimette l'host: chi risolve incassa i soldi della manche)
+    chi = ID[vm(C).turno]; az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", Q.frase);
+    await finche(function () { return vm(C).fase === "finemanche"; }, 10000, "la manche non finisce");
+    var kAv = vm(C).kAv; nomi.forEach(function (n) { az(n, "avanti", kAv); });
+    await finche(function () { return vm(C).fase === "fine"; }, 15000, "la partita non finisce");
+    var t0 = Date.now(), cl = vm(C).classifica.slice(), atteso = cl.slice(1).reverse().map(function (r) { return r.nome; });
+    var visto = {}, tempi = {}, vince = {}, lista = {}, fotoR = false;
+    nomi.forEach(function (n) { visto[n] = []; tempi[n] = []; });
+    while (Date.now() - t0 < 20000 && nomi.some(function (n) { return !lista[n]; })) {
+      nomi.forEach(function (n) {
+        var w = W.finestra(n);
+        qa(w, ".ru-rivela .riga .nome").forEach(function (e) { var x = e.textContent.replace(" (tu)", ""); if (visto[n].indexOf(x) < 0) { visto[n].push(x); tempi[n].push(Date.now() - t0); if (e.scrollWidth > e.clientWidth + 1) no(n + ": nome tagliato nella classifica che si svela «" + x + "»"); } });
+        var v = w.document.querySelector(".stp-vince .chi"); if (v && !vince[n]) vince[n] = { t: Date.now() - t0, x: v.textContent };
+        if (w.document.querySelector("ol.classifica") && !lista[n]) lista[n] = Date.now() - t0;
+      });
+      if (!fotoR && visto.Paky.length === atteso.length) { fotoR = true; await W.scatta("Paky", "rp2-classifica-svelata"); }
+      if (vince.Paky && !W.__rp2Vince) { W.__rp2Vince = 1; await W.scatta("Pierfrancesco", "rp2-chi-vince"); }
+      await W.dorme(150);
+    }
+    W.__rp2Vince = 0;
+    nomi.forEach(function (n) {
+      if (JSON.stringify(visto[n]) !== JSON.stringify(atteso)) no(n + ": righe svelate " + JSON.stringify(visto[n]) + " invece di " + JSON.stringify(atteso));
+      for (var j = 1; j < tempi[n].length; j++) { var d = tempi[n][j] - tempi[n][j - 1]; if (d < 1500 || d > 3200) no(n + ": tra una riga e l'altra " + d + " ms"); }
+      if (!vince[n] || vince[n].x.indexOf(cl[0].nome) < 0) no(n + ": chi vince non si vede (" + JSON.stringify(vince[n]) + ")");
+      if (vince[n].t < tempi[n][tempi[n].length - 1]) no(n + ": chi vince prima della fine delle righe");
+      if (!lista[n] || lista[n] > 16000) no(n + ": la classifica coi tasti arriva a " + lista[n] + " ms");
+    });
+    await W.scatta("Massimiliano", "rp2-classifica-finale");
+    nomi.forEach(function (n) { out.push(n + ": righe a " + tempi[n].map(function (x) { return (x / 1000).toFixed(1); }).join("/") + " s, vince a " + (vince[n].t / 1000).toFixed(1) + " s, lista a " + (lista[n] / 1000).toFixed(1) + " s"); });
+    return "ordine " + atteso.join(" → ") + " → " + cl[0].nome + " · " + out.join(" · ");
+  } });
+
+  COPIONE.aggiungi("rp3", { nome: "Ruota: mai due frasi una dentro l'altra, l'ordine delle frasi viste, niente nomi protetti", fai: async function () {
+    var w = await W.apriTel("Prova", { x: 0 }); if (!w.__RUOTA && w.SGCuore && w.SGCuore.scaricaGioco) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));
+    var R = w.__RUOTA, vere = w.SG_RUOTA_FRASI, tempo = w.SG_RUOTA_TEMPO, out = [];
+    // niente nomi protetti
+    var PROT = /MONOPOLI|SCARABEO|RISIKO|CLUEDO|RUOTA DELLA FORTUNA|PREZZO È GIUSTO/;
+    var brutte = vere.concat(tempo || []).map(function (x) { return x.f; }).concat((w.SG_RUOTA_CRUCI || []).map(function (x) { return x.c + " " + x.p.join(" "); })).filter(function (f) { return PROT.test(String(f).toUpperCase()); });
+    if (brutte.length) no("nomi protetti: " + brutte.join(" / "));
+    out.push("nomi protetti: nessuno (" + vere.length + " frasi)");
+    var gg = [{ id: "a", nome: "Paky" }, { id: "b", nome: "Luca" }];
+    function partita(amici) { return R.creaPartita(gg, 6, { prenota: false, express: false, veloce: false, finale: false, mistero: false, cruci: false, modo: "online", visteAmici: function () { return amici || {}; } }); }
+    try {
+      w.SG_RUOTA_TEMPO = [];
+      // una dentro l'altra: mai insieme
+      w.SG_RUOTA_FRASI = [{ c: "Luoghi", f: "LA TORRE DI PISA" }, { c: "Arte", f: "LA TORRE DI PISA È PENDENTE" }, { c: "Film", f: "IL GATTO E LA VOLPE" }, { c: "Cibo", f: "PIZZA MARGHERITA" }, { c: "Cibo2", f: "PIZZA" }, { c: "Sport", f: "IL GIRO D'ITALIA" }, { c: "Musica", f: "UN GIORNO DI SOLE" }];
+      for (var r = 0; r < 25; r++) {
+        w.localStorage.setItem("sg-ruota-viste", "[]");
+        var Q = partita(), uscite = [];
+        for (var m = 0; m < 4; m++) { Q.nuovaManche(); uscite.push(Q.frase); }
+        var t = uscite.join("|");
+        if (uscite.indexOf("LA TORRE DI PISA") >= 0 && uscite.indexOf("LA TORRE DI PISA È PENDENTE") >= 0) no("una dentro l'altra nella stessa partita: " + t);
+        if (uscite.indexOf("PIZZA") >= 0 && uscite.indexOf("PIZZA MARGHERITA") >= 0) no("una dentro l'altra nella stessa partita: " + t);
+      }
+      out.push("una dentro l'altra: mai (25 partite da 4 manche)");
+      // l'ordine: D mai vista, C vista solo dagli amici, A e B viste da me (A da più tempo)
+      w.SG_RUOTA_FRASI = [{ c: "Uno", f: "ALFA BETA GAMMA" }, { c: "Due", f: "BRAVO CHARLIE DELTA" }, { c: "Tre", f: "CIAO COME STAI" }, { c: "Quattro", f: "DOMANI È UN ALTRO GIORNO" }];
+      for (var r2 = 0; r2 < 10; r2++) {
+        w.localStorage.setItem("sg-ruota-viste", JSON.stringify([impronta("ALFA BETA GAMMA"), impronta("BRAVO CHARLIE DELTA")]));
+        var amici = {}; amici[impronta("CIAO COME STAI")] = 1;
+        var Q2 = partita(amici), ord = [];
+        for (var m2 = 0; m2 < 4; m2++) { Q2.nuovaManche(); ord.push(Q2.frase); }
+        var giusto = ["DOMANI È UN ALTRO GIORNO", "CIAO COME STAI", "ALFA BETA GAMMA", "BRAVO CHARLIE DELTA"];
+        if (JSON.stringify(ord) !== JSON.stringify(giusto)) no("ordine delle frasi " + JSON.stringify(ord));
+      }
+      out.push("ordine: mai vista → vista dagli amici → la mia più vecchia → la mia più nuova (10 volte)");
+    } finally { w.SG_RUOTA_FRASI = vere; w.SG_RUOTA_TEMPO = tempo; w.localStorage.setItem("sg-ruota-viste", "[]"); }
+    return out.join(" · ");
+  } });
+})();

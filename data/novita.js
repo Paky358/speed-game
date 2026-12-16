@@ -9,6 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 622,
+    data: "15 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: finale con la suspense e nomi sempre interi",
+    descrizione: [
+      "🏁 Alla fine la classifica si svela dall’ultimo al secondo, una riga alla volta, poi «E chi vince è…» e il vincitore grande a tutto schermo. Online la vedono tutti uguale.",
+      "✂️ Nomi e punti mai tagliati, anche in 4 sui telefoni stretti: quando lo spazio è poco «Manche» e «Totale» si scrivono una volta sola a sinistra. «+1.000» e «−250» compaiono sopra il numero, non sopra il nome.",
+      "🎡 Sui telefoni alti, mentre scegli la consonante, la ruota resta piccola sopra la tastiera, ferma sullo spicchio preso.",
+      "🔒 Negli ultimi secondi del giro «La so!» e le faccine si tolgono di mezzo: la ruota si vede tutta.",
+      "📳 Meno vibrazioni: niente più a ogni lettera scritta, e quando la ruota si ferma vibra solo il telefono di chi l’ha girata.",
+      "🔁 Se chi tiene la partita sparisce, l’amico che la prende non rimostra la spiegazione e non aspetta chi se n’è andato.",
+      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi e tolti i nomi di giochi di marca."
+    ]
+  },
+  {
     v: 620,
     data: "15 dicembre 2026",
     titolo: "🏷️ Indovina il prezzo: si gioca su un palco vero",
