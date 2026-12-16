@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 623,
+    data: "16 dicembre 2026",
+    titolo: "⚽ Mini Asta: il podio in tanti sempre intero",
+    descrizione: [
+      "🏆 Dai 5 ai 10 giocatori il podio, la classifica degli altri e i tasti stanno tutti nello schermo, anche sui telefoni bassi: i numeri 1, 2 e 3 non escono più dai gradini.",
+      "🖥️ Sul computer la classifica degli altri va su due colonne e il podio resta grande.",
+      "🏷️ Nomi e punti sopra i gradini hanno un cartellino scuro: si leggono bene anche davanti ai tifosi colorati."
+    ]
+  },
+  {
     v: 621,
     data: "15 dicembre 2026",
     titolo: "⚽ Mini Asta: stadi nuovi e il quarto uomo in campo",
