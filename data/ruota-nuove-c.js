@@ -221,6 +221,7 @@
   { c: "Libri e romanzi", f: "L'AMICO RITROVATO" },
   { c: "Libri e romanzi", f: "I RAGAZZI DELLA VIA PAAL" },
   // Animali
+  { c: "Animali", f: "LA MARMOTTA DORME" },
   { c: "Animali", f: "IL CANGURO SALTA" },
   { c: "Animali", f: "IL GATTO FA LE FUSA" },
   { c: "Animali", f: "IL GATTO MIAGOLA" },
@@ -622,6 +623,7 @@
   { c: "Arte e monumenti", f: "LA GUIDA SPIEGA LA STORIA" },
   { c: "Arte e monumenti", f: "UNA VISITA ALLA GALLERIA D'ARTE" },
   // Calcio
+  { c: "Calcio", f: "LA LEGA DEL FANTACALCIO" },
   { c: "Calcio", f: "L'ESULTANZA DOPO IL GOL" },
   { c: "Calcio", f: "LAUTARO MARTINEZ" },
   { c: "Calcio", f: "LA NOTTE DI WEMBLEY" },

@@ -59,6 +59,7 @@ window.SG_RUOTA_TEMPO = [
   { anno: 1928, f: "DEBUTTA TOPOLINO" },
   { anno: 1930, f: "IL PRIMO MONDIALE DI CALCIO IN URUGUAY" },
   { anno: 1934, f: "L'ITALIA VINCE IL PRIMO MONDIALE" },
+  { anno: 1935, f: "ESCE IL GIOCO DEL MONOPOLI" },
   { anno: 1936, f: "JESSE OWENS VINCE QUATTRO ORI A BERLINO" },
   { anno: 1937, f: "ESCE BIANCANEVE DI WALT DISNEY" },
   { anno: 1939, f: "ESCE IL FILM VIA COL VENTO" },
@@ -740,5 +741,8 @@ window.SG_RUOTA_CRUCI = [
   { c: "Versi degli animali", p: ["ABBAIARE","MIAGOLARE","RUGGIRE","MUGGIRE"], w: 11, h: 7, s: [[3,4,"o"],[0,0,"o"],[7,0,"v"],[0,0,"v"]] },
   { c: "Gruppi di animali", p: ["BRANCO","GREGGE","STORMO","MANDRIA"], w: 7, h: 6, s: [[2,0,"v"],[1,1,"o"],[0,5,"o"],[0,3,"o"]] },
   { c: "Latticini", p: ["LATTE","BURRO","YOGURT","RICOTTA"], w: 7, h: 6, s: [[6,0,"v"],[0,4,"o"],[3,0,"v"],[0,1,"o"]] },
-  { c: "Parti di un vulcano", p: ["CRATERE","LAVA","MAGMA","CENERE"], w: 7, h: 6, s: [[0,1,"o"],[1,4,"o"],[2,0,"v"],[6,0,"v"]] }
+  { c: "Parti di un vulcano", p: ["CRATERE","LAVA","MAGMA","CENERE"], w: 7, h: 6, s: [[0,1,"o"],[1,4,"o"],[2,0,"v"],[6,0,"v"]] },
+  { c: "Giochi da tavolo", p: ["MONOPOLI","SCARABEO","RISIKO","CLUEDO"], w: 8, h: 6, s: [[0,5,"o"],[0,0,"o"],[3,0,"v"],[1,0,"v"]] },
+  { c: "In banca", p: ["SPORTELLO","BANCOMAT","LIBRETTO","CASSAFORTE"], w: 11, h: 9, s: [[2,5,"o"],[4,1,"v"],[6,0,"v"],[0,7,"o"]] },
+  { c: "Dal fioraio", p: ["MAZZO","NASTRO","PETALI","CORONA"], w: 8, h: 6, s: [[5,0,"v"],[0,4,"o"],[2,1,"o"],[0,0,"v"]] }
 ];

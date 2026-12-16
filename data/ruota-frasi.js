@@ -983,7 +983,6 @@ window.SG_RUOTA_FRASI = [
   { c: "Calcio", f: "IL PORTIERE PARA IL RIGORE" },
   { c: "Calcio", f: "LA SCUOLA CALCIO" },
   { c: "Calcio", f: "LE FIGURINE DEI CALCIATORI" },
-  { c: "Calcio", f: "LA SCHEDINA DEL TOTOCALCIO" },
   { c: "Calcio", f: "LO STADIO SAN SIRO" },
   { c: "Calcio", f: "LO STADIO MARADONA" },
   { c: "Calcio", f: "LA PARTITA DEL CUORE" },

@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 629,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: tornano i giochi da tavolo",
+    descrizione: [
+      "🎲 Tornano il cruciverba dei giochi da tavolo, «Esce il gioco del Monopoli» nella Ruota del tempo e qualche frase e cruciverba in più (In banca, Dal fioraio)."
+    ]
+  },
+  {
     v: 628,
     data: "16 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: il doppio di CruciRuota e GiraMondo",
@@ -70,7 +78,7 @@ window.SG_NOVITA = [
       "📖 Le finestre che spiegano si leggono per intero solo nella prima partita della serata; dalla seconda compare solo il titolo per 2 secondi. Le regole intere restano in «📖 Come si gioca».",
       "📳 Meno vibrazioni: niente più a ogni lettera scritta, e quando la ruota si ferma vibra solo il telefono di chi l’ha girata.",
       "🔁 Se chi tiene la partita sparisce, l’amico che la prende non rimostra la spiegazione e non aspetta chi se n’è andato.",
-      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi e tolti i nomi di giochi di marca."
+      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi."
     ]
   },
   {
