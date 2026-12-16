@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 622,
+    data: "16 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove stanotte",
+    descrizione: [
+      "🎮 Videogiochi ha 64 domande nuove, ora sono 202: Nintendo, Sega, PlayStation, sale giochi e come sono nati i giochi più famosi.",
+      "🗣️ Lingua e modi di dire ha 110 domande nuove, ora sono 256: falsi amici, dialetti, origini delle parole e curiosità della lingua.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; ogni categoria ha almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 5.675 domande."
+    ]
+  },
+  {
     v: 621,
     data: "15 dicembre 2026",
     titolo: "⚽ Mini Asta: stadi nuovi e il quarto uomo in campo",
