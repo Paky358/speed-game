@@ -909,6 +909,35 @@
     var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
     while (el.scrollWidth > el.clientWidth + 1 && fs > (min || 9)) { fs -= 0.5; el.style.fontSize = fs + "px"; }
   }
+  // ✂️ (17 dic 2026) il nome sotto un gettone, intero come nella saletta comune (v632): si stringe fino a 9 px; se ancora non ci sta
+  // va su due righe spezzato tra le sillabe («Pierfran/cesco»: <wbr>, il testo resta lo stesso); i puntini solo se non basta nemmeno così
+  function sillabe(nome) {
+    var s = String(nome), fr = document.createDocumentFragment(), voc = /[aeiouàèéìòùAEIOUÀÈÉÌÒÙyY]/, da = 0;
+    function lettera(c) { return !!c && /[^\s\d.,'’\-_]/.test(c); }
+    function cons(c) { return lettera(c) && !voc.test(c); }
+    for (var i = 1; i < s.length; i++) {
+      var ini = s.lastIndexOf(" ", i - 1) + 1, fine = s.indexOf(" ", i); if (fine < 0) fine = s.length;
+      if (i - ini < 3 || fine - i < 3) continue;
+      var a = s[i - 1], b = s[i], c = s[i + 1], prima = s[i - 2];
+      var taglio = (voc.test(a) && cons(b) && voc.test(c || "")) || (cons(a) && cons(b) && voc.test(prima || "") && voc.test(c || "") && (a.toLowerCase() === b.toLowerCase() || /[lmnr]/i.test(a)) && !/^(gn|ch|gh|sc)$/i.test(a + b));
+      if (taglio) { fr.appendChild(document.createTextNode(s.slice(da, i))); fr.appendChild(document.createElement("wbr")); da = i; }
+    }
+    fr.appendChild(document.createTextNode(s.slice(da)));
+    return fr;
+  }
+  // (la larghezza vera del testo: con text-overflow i puntini fanno sembrare che ci stia)
+  function largoTesto(el) { try { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; } catch (e) { return el.scrollWidth; } }
+  function nomeIntero(el) {
+    if (el._txt == null) el._txt = el.textContent;
+    if (el.classList.contains("due")) { el.classList.remove("due"); el.textContent = el._txt; }
+    el.style.fontSize = ""; if (!el.clientWidth) return;
+    var cw = el.clientWidth, fs0 = parseFloat(getComputedStyle(el).fontSize) || 12, lg = largoTesto(el);
+    if (lg <= cw - 0.5) return;
+    if (lg * 9 / fs0 <= cw - 0.5) { el.style.fontSize = Math.max(9, fs0 * (cw - 0.5) / lg * 0.97).toFixed(2) + "px"; return; }
+    el.style.fontSize = ""; el.textContent = ""; el.appendChild(sillabe(el._txt)); el.classList.add("due");
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
+    for (var k = 0; k < 12 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && fs > 8; k++) { fs = Math.max(8, fs - 0.5); el.style.fontSize = fs + "px"; }
+  }
   function mostraSe(el, si) { var d = si ? "" : "none"; if (el.style.display !== d) el.style.display = d; }
 
   function creaSchermo(t, cb) {
@@ -1206,7 +1235,15 @@
         }
         if (ui.gente.children[i] !== d) ui.gente.insertBefore(d, ui.gente.children[i] || null);   // (al suo posto, senza toccare gli altri)
       });
-      nuovi.forEach(function (d) { var x = d.querySelector(".me-gn"); if (x) stringi(x, 9); });
+      nuovi.forEach(function (d) { var x = d.querySelector(".me-gn"); if (x) nomeIntero(x); });
+      // (i gettoni nascono anche mentre la fila è nascosta: lì non si può misurare. Quando compare, o cambia larghezza, si rimisurano)
+      if (!ui.roGente && window.ResizeObserver) {
+        var largo = -1;
+        ui.roGente = new ResizeObserver(function () { var w = ui.gente.clientWidth; if (!w || w === largo) return; largo = w; [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); });
+        ui.roGente.observe(ui.gente);
+        // (il carattere dell'app arriva dopo: più largo di quello di riserva, i nomi si rimisurano quando c'è)
+        try { document.fonts.ready.then(function () { [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); }); document.fonts.addEventListener("loadingdone", function () { [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); }); } catch (e) {}
+      }
     }
     vivi.forEach(function (p) { var d = ui.gPer[p.id]; if (d) d.classList.toggle("fatto", !!p.fatto); });
   }
@@ -1449,6 +1486,7 @@
       ".me-gav{width:50px;height:50px;display:block}.me-gav svg{width:100%;height:100%;display:block}",
       ".me-g>b{display:none;position:absolute;top:-5px;right:0;font-size:1rem;line-height:1}.me-g.fatto>b{display:block;animation:meSu .4s cubic-bezier(.2,1.5,.4,1)}",
       ".me-gn{max-width:78px;font-size:.74rem;font-weight:800;color:var(--o-testo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".me-gn.due{width:78px;white-space:normal;text-align:center;line-height:1.15;max-height:2.35em;overflow-wrap:normal;word-break:normal}",
       // scrivere
       ".me-scrivi{flex:none;display:flex;flex-direction:column;gap:8px}",
       ".me-riga{display:flex;align-items:center;gap:8px}",

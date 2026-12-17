@@ -114,6 +114,7 @@
       var v = V(), file = run + "-" + String(++nf).padStart(3, "0") + "-" + nome + "-" + String(cosa).replace(/[^\w-]/g, "");
       var g = guai(w, o.pc); if (g.length) W.__ripGuai.push({ file: file, t: ts(), g: g });
       W.__pfLog.push({ file: file, nome: nome, t: ts(), fase: v.fase, stato: v.stato, giro: v.giro, ruolo: ruoloDi(nome, v), testo: (w.document.body.innerText || "").replace(/\s+/g, " ").slice(0, 400), guai: g });
+      try { var gns = [].slice.call(w.document.querySelectorAll(".me-gente .me-gn")); if (gns.length && w.getComputedStyle(w.document.querySelector(".me-gente")).display !== "none") nota("✂️ nomi (" + nome + " " + cosa + "): " + gns.map(function (e) { var rg = w.document.createRange(); rg.selectNodeContents(e); return e.textContent + " " + e.clientWidth + "/" + Math.round(rg.getBoundingClientRect().width) + " " + w.getComputedStyle(e).fontSize + (e.classList.contains("due") ? " due" : ""); }).join(" · ")); } catch (e) {}
       await W.scatta(nome, file);
     }
 
