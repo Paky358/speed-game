@@ -3629,7 +3629,7 @@
       var nt = p.via ? "non c'è" : (p.nota || ""), mn = p.via ? "" : (p.manca || "");   // sotto: fin dove può arrivare (e nel fanta i posti che gli mancano)
       if (q.nota && q.nota.textContent !== nt) q.nota.textContent = nt;   // (nella panchina dello stadio ci sono solo le faccine)
       if (q.manca && q.manca.textContent !== mn) q.manca.textContent = mn;
-      var conPasso = !fuori && !guida && d.puoPassare !== false;   // (stesso telefono: il posto del tasto resta, così le file non ballano)
+      var conPasso = !fuori && !guida && d.puoPassare !== false && !p.bot;   // (stesso telefono: il posto del tasto resta, così le file non ballano; 🤖 i Bot passano da soli)
       if (d.io == null) { q.passo.style.display = ""; q.passo.style.visibility = conPasso ? "" : "hidden"; } else q.passo.style.display = "none";
     });
   }
@@ -13735,8 +13735,8 @@
     if (vm.formato !== "fanta" || !cb.sonoHost || !cb.onBot || !botFantaOn()) return null;
     var el = t.el, nb = (vm.giocatori || []).filter(function (g) { return g.bot; }).length, pieni = (vm.giocatori || []).length >= MAX_FANTA;
     return el("div", { class: "as-sal-bot", style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0" }, [
-      el("button", { class: "btn btn-fantasma", type: "button", text: "🤖 + Bot", disabled: pieni ? "disabled" : null, onclick: function () { cb.onBot(1); } }),
-      nb ? el("button", { class: "btn btn-fantasma", type: "button", text: "🤖 − Bot", onclick: function () { cb.onBot(-1); } }) : null
+      el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 + Bot", disabled: pieni ? "disabled" : null, onclick: function () { cb.onBot(1); } }),
+      nb ? el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 − Bot", onclick: function () { cb.onBot(-1); } }) : null
     ].filter(Boolean));
   }
   function lobbyAsta(t, vm, cb) {
@@ -14259,8 +14259,11 @@
   }
   // i Bot del tavolo: n Bot diversi dal gruppo fisso, a giro 1 difficile, 1 medio, 1 facile (presi a caso; R: il caso). escludi: i nomi già in partita
   function prendiBotFanta(n, escludi, R, primo) {
-    var tutti = window.SG && SG.bot ? SG.bot.prendi(8, { escludi: escludi || [] }) : [], out = [], liv = ["difficile", "medio", "facile"];
-    for (var i = 0; i < n && tutti.length; i++) {
+    var tutti = window.SG && SG.bot ? SG.bot.prendi(8 + n, { escludi: escludi || [] }) : [], out = [], liv = ["difficile", "medio", "facile"];
+    var anonimi = tutti.filter(function (b) { return /^bot\d+$/.test(b.id); });   // («Bot 9», «Bot 10»…: solo quando il gruppo fisso è finito)
+    tutti = tutti.filter(function (b) { return anonimi.indexOf(b) < 0; });
+    for (var i = 0; i < n && (tutti.length || anonimi.length); i++) {
+      if (!tutti.length) { out.push(anonimi.shift()); continue; }
       var stessi = tutti.filter(function (b) { return b.livello === liv[(i + (primo || 0)) % 3]; }), da = stessi.length ? stessi : tutti, b = da[Math.floor((R || Math.random)() * da.length)];
       tutti = tutti.filter(function (x) { return x !== b; }); out.push(b);
     }
@@ -14398,7 +14401,7 @@
       var pieno = !!a && ruoloPieno(g, a.ruolo), pass = !!a && !!a.passati[i];
       return { id: i, nome: g.nome, omino: g.omino || null, num: i + 1, crediti: g.crediti, kit: g.kit, stato: pieno ? "fuori" : pass ? "passato" : "gara",
         nota: pieno ? notaPieno(a.ruolo) : pass ? "ha passato" : notaCrediti(g.crediti, maxFanta(g)), manca: iconeMancano(g.conta),
-        puo: !!a && !pieno && !pass && maxFanta(g) >= prezzo && !g.bot };   // (🤖 i Bot offrono da soli: la loro faccina non si tocca)
+        puo: !!a && !pieno && !pass && maxFanta(g) >= prezzo && !g.bot, bot: g.bot ? 1 : 0 };   // (🤖 i Bot offrono e passano da soli: la loro faccina non si tocca)
     });
     botLoc(t, st);   // 🤖 (i Bot pensano: un piano nuovo a ogni giro dell'asta)
     stadio(t, { chiave: "f|" + st.sessione, fase: a ? "asta" : "esito",
