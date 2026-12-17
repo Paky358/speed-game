@@ -63,8 +63,7 @@
     var wa = await tel("Acceso", true, 412, 915, 440);
     var ac = tessereHome(wa);
     ok(JSON.stringify(ac) === JSON.stringify(DIECI), "acceso: i 10 in ordine (" + ac.join(",") + ")");
-    var lt = wa.document.querySelector('.griglia-giochi .tessera[data-gioco="lanterne"]');
-    ok(!!lt, "acceso: Lanterne c'è nella griglia (" + (lt ? (vis(lt) ? "visibile" : "nascosta dal suo stile: non è Mario") : "manca") + ")");
+    ok(!wa.document.querySelector('.griglia-giochi:not(.arrivo-griglia) .tessera[data-gioco="lanterne"]'), "acceso: Lanterne non è tra i giochi in vista");
     var ten = [].map.call(wa.document.querySelectorAll(".tess-etich.tendenza"), function (e) { return e.closest(".tessera").getAttribute("data-gioco"); });
     var nov = [].map.call(wa.document.querySelectorAll(".griglia-giochi:not(.arrivo-griglia) .tess-etich.novita"), function (e) { return e.closest(".tessera").getAttribute("data-gioco"); });
     ok(ten.join() === "astafanta,quiz,impostore", "acceso: 🔥 Di tendenza su " + ten.join());
@@ -75,10 +74,10 @@
     var bt = sez.querySelector(".arrivo-apri"); scorriA(wa, bt, 400); await W.dorme(200);
     var y0 = bt.getBoundingClientRect().top; bt.click(); await W.dorme(400); var y1 = bt.getBoundingClientRect().top;
     ok(Math.abs(y1 - y0) < 2 && !gr.hidden, "acceso: si apre senza salti (" + Math.round(y0) + "→" + Math.round(y1) + ")");
-    var arr = [].map.call(gr.querySelectorAll(".tessera"), function (t) { return t.getAttribute("data-gioco"); });
+    var arr = [].map.call(gr.querySelectorAll(".tessera"), function (t) { return t.getAttribute("data-arrivo"); });
     log("in arrivo (" + arr.length + "): " + arr.join(","));
-    ok(arr.length && !arr.some(function (id) { return NASCOSTI.indexOf(id) >= 0 || DIECI.indexOf(id) >= 0 || id === "lanterne"; }), "acceso: «in arrivo» senza i nascosti, senza i 10 e senza Lanterne");
-    var tutti = sp.filter(function (id) { return id !== "lanterne"; });
+    ok(arr.length && !arr.some(function (id) { return NASCOSTI.indexOf(id) >= 0 || DIECI.indexOf(id) >= 0; }) && arr.indexOf("lanterne") >= 0 && vis(gr.querySelector('[data-arrivo="lanterne"]')), "acceso: «in arrivo» senza i nascosti né i 10, con Lanterne visibile");
+    var tutti = sp;
     ok(tutti.every(function (id) { return DIECI.indexOf(id) >= 0 || arr.indexOf(id) >= 0; }), "acceso: ogni gioco di oggi è nei 10 o in arrivo");
     ok(gr.querySelectorAll(".tessera .icona img, .tessera img").length >= arr.length * 0.8, "acceso: le tessere in arrivo hanno la copertina");
     // toccare una «in arrivo» non apre niente
@@ -116,7 +115,7 @@
       var sc = await W.aspetta(function () { return W.clicca(wsa, /Scegli (un|il primo) gioco|Prossimo gioco/); }, 5000);
       await W.dorme(800);
       var sala = [].filter.call(wsa.document.querySelectorAll(".tessera[data-gioco]"), vis).map(function (t) { return t.getAttribute("data-gioco"); });
-      ok(sc && sala.length && sala.every(function (id) { return DIECI.indexOf(id) >= 0 || id === "lanterne"; }), "Sala: propone " + sala.join(","));
+      ok(sc && sala.length && sala.every(function (id) { return DIECI.indexOf(id) >= 0; }), "Sala: propone " + sala.join(","));
     }
     // 6) il proprietario vede tutto anche ad acceso
     var wp = await tel("Pap", true, 412, 915, 4100, { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } });
@@ -139,4 +138,11 @@ COPIONE.aggiungi("hlsolo", { nome: "Prima schermata, una foto per misura", fai: 
     (window.__pfLog = window.__pfLog || []).push(mis[i].join("x") + ": " + g);
   }
   return "ok";
+} });
+COPIONE.aggiungi("hllant", { nome: "Lanterne tra gli in arrivo: foto", fai: async function () {
+  var w = await window.apriTel("Acceso", { x: 0, prima: function (w) { w.__lancio = true; } }); window.misuraTel("Acceso", 412, 915, 0);
+  await window.aspetta(function () { return w.document.querySelector(".home-arrivo"); }, 8000); await window.dorme(800);
+  w.document.querySelector(".arrivo-apri").click(); await window.dorme(600);
+  var t = w.document.querySelector('[data-arrivo="lanterne"]'); t.scrollIntoView({ block: "center" }); await window.dorme(500);
+  await window.scatta("Acceso", "lanterne-in-arrivo-412x915"); return "ok";
 } });

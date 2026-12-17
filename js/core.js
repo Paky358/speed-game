@@ -364,6 +364,7 @@
         lista.forEach(function (g) {
           var t = tesseraGioco(g, function () { toccaInArrivo(t); }, true);
           t.classList.add("in-arrivo", "con-etich"); t.setAttribute("aria-label", g.nome + ": in arrivo");
+          t.setAttribute("data-arrivo", g.id); t.removeAttribute("data-gioco");   // (qui non è un gioco da aprire; e così la regola che nasconde la tessera di Lanterne a chi non la prova non la toglie dalla lista)
           t.appendChild(el("span", { class: "tess-etich arrivo", text: "🔜 In arrivo" }));
           t.appendChild(el("span", { class: "arrivo-msg", "aria-hidden": "true", text: "🔜 Arriva presto!" }));
           corpo.appendChild(t);
@@ -1241,7 +1242,7 @@
   var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata"];
   var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
   var LANCIO_NOVITA = ["memata", "ordine"];
-  var LANCIO_ANCHE = ["lanterne"];   // (Lanterne di Mario: resta dov'è, undicesima. Per toglierla dalla vista: [] — lo decide il proprietario)
+  var LANCIO_ANCHE = [];   // (altri giochi in vista dopo i 10. 17 dic 2026, il proprietario su Lanterne di Mario: «Va in arrivo»; per rimetterla in vista: ["lanterne"])
   function lancioAcceso() { var o = window.__lancio; return (o === true || (o !== false && LANCIO)) && !eProprietario(); }
   function lancioFuori(id) { return lancioAcceso() && LANCIO_GIOCHI.indexOf(id) < 0 && LANCIO_ANCHE.indexOf(id) < 0; }
   // i giochi «in arrivo»: quelli visibili che col lancio non sono in vista (mai i nascosti), nell'ordine del proprietario
