@@ -14230,7 +14230,7 @@
     var max = maxFanta(g), base = o.leaderNo ? o.offerta - 1 : o.offerta, ms = tempoBot(C, R, o.resta);
     if (max < base + 1) return null;
     if (o.mio) return C.rialza && R() < C.rialza(c) && W > base ? { ms: ms, prezzo: base + 1 } : null;   // 🤡 il rialzo da solo (permesso, sempre)
-    if (W < base + 1) return o.leaderNo || R() < 0.6 ? { ms: ms, passa: 1 } : null;
+    if (W < base + 1) return { ms: Math.min(ms, 600 + R() * 2400), passa: 1 };   // (chi non lo vuole passa presto: chi ha già passato non resta ad aspettare la fine del tempo)
     var s = C.salto ? C.salto(g, c, base, R) : 1;
     if (base + s > W + 1 && !C.azzardo) s = 1;   // (solo Ciro va oltre quello che vale)
     while (s > 1 && base + s > max) s = s === 5 ? 2 : 1;   // (i salti sono +1, +2 e +5: il più grande a cui arriva)
