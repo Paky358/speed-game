@@ -70,7 +70,7 @@
       if (!(nn >= 1 && nn <= 99)) no(k + " ha il numero " + nn); perSq[sq] = perSq[sq] || {}; if (perSq[sq][nn]) no("il " + nn + " due volte nel " + sq + ": " + perSq[sq][nn] + " e " + k); perSq[sq][nn] = k; });
     // il cambio di stagione nel motore vero (il gioco col suo file, tre funzioni portate fuori)
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
-    src = src.replace(ag, "FUORI.mazzo = costruisciMazzoFanta; FUORI.usa = usaStagione; FUORI.rose = roseSerieA; FUORI.stadi = function () { return STADI_COMUNI; }; " + ag);
+    src = src.replace(ag, "FUORI.mazzo = costruisciMazzoFanta; FUORI.avanzo = typeof avanzoFanta === 'function' ? avanzoFanta : function () { return 0; }; FUORI.usa = usaStagione; FUORI.rose = roseSerieA; FUORI.stadi = function () { return STADI_COMUNI; }; " + ag);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     var oggiQ = w.SG_FANTA_QUOTAZIONI;
     F.usa(S17);
@@ -79,7 +79,7 @@
     if (JSON.stringify(F.stadi()).indexOf("Chievo") < 0) no("gli stadi in comune non sono quelli della 2017-18");
     for (var i = 0; i < 3000; i++) {
       var n = 2 + (i % 11), m = F.mazzo(n), P = m.filter(function (c) { return c.ruolo === "P"; }), sq = {};
-      if (P.length !== n) no("con " + n + " giocatori i portieri sono " + P.length);
+      if (P.length !== n + F.avanzo(n)) no("con " + n + " giocatori i portieri sono " + P.length + " (ne aspettavo " + (n + F.avanzo(n)) + ")");   // (dalla v618: in 2 e in 3 uno in più per ruolo, avanzoFanta)
       P.forEach(function (c) { if (sq[c.squadra]) no("due portieri del " + c.squadra); sq[c.squadra] = 1; });
       m.forEach(function (c) { if (!K[c.nome + " (" + c.squadra + ")"]) no(c.nome + " (" + c.squadra + ") esce all'asta ma non è nel listone 2017-18"); });
     }
@@ -267,7 +267,7 @@
       if (colOggi.indexOf(s) < 0 && (!S.squadre20.colori[s] || !S.squadre20.maglie[s])) no(s + " senza colori o maglia"); });
     if (Math.abs(gf - gs) > 0.15) no("gol fatti " + gf.toFixed(2) + " e subiti " + gs.toFixed(2) + " non tornano");
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
-    src = src.replace(ag, "FUORI.mazzo = costruisciMazzoFanta; FUORI.usa = usaStagione; FUORI.rose = roseSerieA; FUORI.stadi = function () { return STADI_COMUNI; }; " + ag);
+    src = src.replace(ag, "FUORI.mazzo = costruisciMazzoFanta; FUORI.avanzo = typeof avanzoFanta === 'function' ? avanzoFanta : function () { return 0; }; FUORI.usa = usaStagione; FUORI.rose = roseSerieA; FUORI.stadi = function () { return STADI_COMUNI; }; " + ag);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     var oggiQ = w.SG_FANTA_QUOTAZIONI; F.usa(ST);
     if (w.SG_FANTA_QUOTAZIONI !== S.QUOTAZIONI) no("usaStagione non mette i dati della " + ST);
@@ -275,7 +275,7 @@
     var stc = JSON.stringify(F.stadi()); [["Inter", "Milan"], ["Roma", "Lazio"], ["Chievo", "Verona"], ["Genoa", "Sampdoria"]].forEach(function (c) { if (SQ.indexOf(c[0]) >= 0 && SQ.indexOf(c[1]) >= 0 && stc.indexOf(JSON.stringify(c)) < 0) no("stadio in comune mancante: " + c.join("-")); });
     for (var i = 0; i < 2000; i++) {
       var n = 2 + (i % 11), m = F.mazzo(n), P = m.filter(function (c) { return c.ruolo === "P"; }), sq = {};
-      if (P.length !== n) no("con " + n + " giocatori i portieri sono " + P.length);
+      if (P.length !== n + F.avanzo(n)) no("con " + n + " giocatori i portieri sono " + P.length + " (ne aspettavo " + (n + F.avanzo(n)) + ")");   // (dalla v618: in 2 e in 3 uno in più per ruolo, avanzoFanta)
       P.forEach(function (c) { if (sq[c.squadra]) no("due portieri del " + c.squadra); sq[c.squadra] = 1; });
       m.forEach(function (c) { if (!K[c.nome + " (" + c.squadra + ")"]) no(c.nome + " (" + c.squadra + ") esce all'asta ma non è nel listone"); });
     }
