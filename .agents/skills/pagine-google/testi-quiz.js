@@ -92,10 +92,10 @@ module.exports = {
     ]
   },
   ruota: {
-    titolo: "La Ruota Fortunata: il gioco della ruota online gratis",
-    descr: "Indovina la frase nascosta: gira la ruota, chiama le consonanti e compra le vocali. Gratis, online o sullo stesso telefono, anche coi Bot. Più di {N} giochi.",
-    h1: "La Ruota Fortunata: il gioco della ruota online, indovina la frase",
-    intro: "Una frase nascosta, una ruota da far girare e tanta suspense. Chiama le consonanti, compra le vocali e prova a risolvere prima degli altri. Ispirato ai quiz della televisione, ora sul tuo telefono.",
+    titolo: "La Ruota Fortunata online: indovina la frase",   // (17 dic 2026: più clic da Google, il proprietario «Sì, falli»)
+    descr: "Gira la ruota e indovina la frase nascosta: gioca subito, gratis dal telefono, senza scaricare niente. Con gli amici online, su un telefono solo o coi Bot.",
+    h1: "La Ruota Fortunata online: gira la ruota e indovina la frase",
+    intro: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase nascosta prima degli altri. Si gioca subito e gratis dal telefono, senza scaricare niente: con gli amici online, su un telefono solo o contro i Bot. Ispirato ai quiz della televisione, con tanta suspense.",
     sezioni: [
       { t: "Come si gioca", p: ["Si sa solo la categoria della frase. Nel tuo turno giri la ruota e chiami una consonante: guadagni quello che dice lo spicchio per ogni lettera presente. Se non c'è, il turno passa."], li: ["Bancarotta: perdi i soldi della manche.", "Passa: perdi il turno.", "Raddoppia: i soldi della manche diventano il doppio.", "Con abbastanza soldi puoi comprare una vocale.", "Quando credi di saperla, risolvi."] },
       { t: "Giochi veloci, CruciRuota ed Express", p: ["Si comincia con la frase lampo; poi prima di ogni manche ci sono due giochi veloci senza ruota. Le lettere compaiono da sole e chi la sa prenota. Uno è a tema (una parola straniera, gli animali, il titolo di una canzone, le feste, il titolo di un libro), l'altro è la frase lampo, che decide chi comincia. Sulla ruota ci sono anche 3 spicchi Express, per i coraggiosi: si chiamano consonanti senza girare finché non se ne sbaglia una. Poi una manche col cruciverba e nell'ultima manche il giro finale. Vince chi alla fine ha più soldi."] },
@@ -103,10 +103,10 @@ module.exports = {
     ]
   },
   asta: {
-    "titolo": "Gioco dell'asta online: zombie o colpo in banca",
-    "descr": "Il gioco dell'asta gratis con gli amici, online o su un telefono solo: compra il kit contro gli zombie o la banda per il colpo in banca. Più di {N} giochi.",
-    "h1": "L'Asta: compra all'asta, poi scopri chi ce la fa",
-    "intro": "Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
+    "titolo": "Gioco dell'asta online gratis con gli amici",   // (17 dic 2026: più clic da Google, il proprietario «Sì, falli»)
+    "descr": "Il gioco dell'asta gratis dal telefono, senza scaricare niente: da 2 a 10 amici, online o su un telefono solo. Compra il kit anti-zombie o la banda.",
+    "h1": "Il gioco dell'asta con gli amici: zombie o colpo in banca",
+    "intro": "Il gioco dell'asta da fare con gli amici, gratis dal telefono e senza scaricare niente: da 2 a 10, online o su un telefono solo. Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
       {
         "t": "Come funziona l'asta",

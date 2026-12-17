@@ -29,6 +29,12 @@ module.exports = {
     ]
   },
 
+  // 🚀 da acceso (LANCIO in fai-pagine.js) le due descrizioni col numero dei giochi in vista ({K}, preso dalla lista dell'app)
+  lancio: {
+    ingresso: "Giochi da fare con gli amici online, gratis dal telefono: {K} party game pronti per le serate e tanti in arrivo, ognuno dal suo o passandovelo. La Mini Asta, L'Infiltrato e altri.",
+    tutti: "{K} giochi pronti e tanti in arrivo da fare con gli amici, gratis dal telefono: online ognuno dal suo o passandovi un telefono solo. Quiz, carte, bluff, disegni e asta."
+  },
+
   // le categorie (come nella home dell'app), nell'ordine della pagina di tutti i giochi
   categorie: [
     { id: "festa", nome: "🎉 Giochi da festa", sotto: "Bluff, risate e chi la pensa come gli amici" },
