@@ -180,11 +180,13 @@ function vetrina(g) {
 }
 
 // 🚀 «🔜 Arriva presto: intanto prova…» con 4 giochi in vista (prima quelli vicini) (solo da acceso, sui giochi in arrivo)
+// il primo gioco proposto, dove è deciso (17 dic 2026: nella pagina de L'Asta la Mini Asta del Fanta)
+var PRIMA_ARRIVO = { asta: "astafanta" };
 function avvisoArrivo(g) {
   if (!inArrivo(g)) return "";
   var l = [], dentro = {};
   function metti(x) { if (x && !dentro[x.id] && l.length < 4) { l.push(x); dentro[x.id] = 1; } }
-  (VICINI[g.id] || []).forEach(function (id) { metti(vetrinabili.filter(function (x) { return x.id === id; })[0]); });
+  [PRIMA_ARRIVO[g.id]].concat(VICINI[g.id] || []).forEach(function (id) { metti(vetrinabili.filter(function (x) { return x.id === id; })[0]); });
   vetrinabili.filter(function (x) { return x.cat === g.cat; }).forEach(metti); vetrinabili.forEach(metti);
   return '  <section class="gc-arrivo" aria-label="In arrivo">\n    <p class="gc-arrivo-tit">🔜 ' + h(g.nome) + " arriva presto: intanto prova…</p>\n" +
     '    <div class="gc-griglia">' + l.map(function (x) { return scheda(x); }).join("") + "</div>\n  </section>\n";
