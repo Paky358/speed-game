@@ -2092,8 +2092,15 @@
   Object.keys(ALL_VERI).forEach(function (s) { ALLENATORI[s] = ALL_VERI[s].v; });
   function hexMix(c, t, f) { var a = parseInt(String(c).slice(1), 16) || 0, b = parseInt(String(t).slice(1), 16) || 0, m = function (s) { return Math.round((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * f); }; return "#" + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1); }
   function lumi(c) { var n = parseInt(String(c).slice(1), 16) || 0; return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255); }
+  // 📅 (17 dic 2026, il proprietario: «Vogliamo mettere anche un altra chat alla ricerca degli allenatori degli altri anni?») nelle annate del passato
+  // l'allenatore di allora: sta nel pezzo della stagione (S.allenatori, data/fanta-AAAA.js, stesse voci di ALL_VERI; caso: 1 = senza foto libera da
+  // guardare, faccia qualsiasi ma sempre la stessa per quel nome). Con «Oggi» resta ALL_VERI. Cambia solo come si vede. → docs/giochi/astafanta-facce.md
+  function allenatoreDi(sq) {
+    if (!STAG_ATT) return ALL_VERI[sq] || null;
+    var S = datiStagione(STAG_ATT); return (S && S.allenatori && S.allenatori[sq]) || null;
+  }
   function vestitoAllenatore(sq) {   // la «maglia» e i pezzi in più dell'omino allenatore (tutti colori #rrggbb: omino() li scurisce)
-    var c = coloriSquadra(sq) || ["#2b3550", "#9aa5bd"], tipo = ALLENATORI[sq] || "abito", h = hashNome("all|" + sq) >>> 0, c0 = c[0], c1 = c[1];
+    var c = coloriSquadra(sq) || ["#2b3550", "#9aa5bd"], tipo = STAG_ATT ? ((allenatoreDi(sq) || {}).v || "abito") : (ALLENATORI[sq] || "abito"), h = hashNome("all|" + sq) >>> 0, c0 = c[0], c1 = c[1];
     if (tipo === "tuta") {   // la tuta della squadra: la giacca del primo colore, i pantaloni scuri, la zip e il colletto del secondo
       var tr = lumi(c1) < lumi(c0) ? hexMix(c1, "#000000", 0.25) : hexMix(c0, "#000000", 0.55), zip = Math.abs(lumi(c1) - lumi(c0)) > 40 ? c1 : (lumi(c0) > 128 ? "#1b1b1b" : "#ffffff");
       return { tipo: tipo, kit: { a: c0, b: zip, righe: false, pant: tr, calz: tr, coll: zip }, o: { lunghi: tr, maniche: c0, tuta: zip, scarpe: "#f4f4f4" } };
@@ -2121,8 +2128,8 @@
     return (sc.risc = out);
   }
   function facciaAllenatore(sq) {   // la faccia vera dell'allenatore (ALL_VERI); chi non c'è, una faccia qualsiasi, sempre la stessa per ogni squadra
-    var d = ALL_VERI[sq]; if (d) { var a = coloriAspetto(d); if (d.occ) a.occhiali = 1; return a; }
-    var h = hashNome("faccia|" + sq) >>> 0, cap = ["#9c9a98", "#6e4627", "#c9c6c2", "#8a6a4a"][h % 4];
+    var d = allenatoreDi(sq); if (d && !d.caso) { var a = coloriAspetto(d); if (d.occ) a.occhiali = 1; return a; }
+    var h = hashNome("faccia|" + (d ? d.n : sq)) >>> 0, cap = ["#9c9a98", "#6e4627", "#c9c6c2", "#8a6a4a"][h % 4];
     return { pelle: ["#e8b896", "#d9a47c", "#f0c8a8", "#c98e66"][(h >>> 3) % 4], capelli: cap, taglio: ["riga di lato", "corti"][(h >>> 5) % 2], barba: "niente", colBarba: cap };   // (senza barba: piccola com'è, la faccia si scurisce tutta)
   }
   function caricaRec() {
@@ -10390,7 +10397,7 @@
             if (as && as.alt) uk = UU * as.alt;
           }
           if (A.pv) bb(bs[0], bs[1]); else { ctx.save(); ctx.setTransform(A.d * CAM.z, 0, 0, A.d * CAM.z, A.d * (A.w / 2 - CAM.cx * CAM.z), A.d * (A.h / 2 - CAM.cy * CAM.z)); }
-          var cp = g.all && ALL_VERI[g.s === "c" ? sc.sqCasa : sc.sqFuori], lg = cp ? (cp.corp === "robusto" ? 1.1 : cp.corp === "magro" ? 0.94 : 1) : 1;   // (robusto un po' più largo, magro un po' più stretto)
+          var cp = g.all && allenatoreDi(g.s === "c" ? sc.sqCasa : sc.sqFuori), lg = cp ? (cp.corp === "robusto" ? 1.1 : cp.corp === "magro" ? 0.94 : 1) : 1;   // (robusto un po' più largo, magro un po' più stretto)
           if (lg !== 1) { ctx.translate(bs[0], bs[1]); ctx.scale(lg, 1); ctx.translate(-bs[0], -bs[1]); }
           omino(bs[0], bs[1], uk, g.dir, kit, o); if (g.q4) tabelloneQ(bs[0], bs[1], uk, sc.quarto); ctx.restore();
         });
