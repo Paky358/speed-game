@@ -409,11 +409,45 @@
     postoPillole();
   }
   // (21 nov 2026) in partita le pillole stanno SOTTO la fila dei punteggi in alto (prima la coprivano: «Sei dentro!» sopra i nomi)
-  function postoPillole() {
+  function postoPillole(dopo) {
     var B = PILLOLE.box; if (!B) return;
     var f = [].filter.call(document.querySelectorAll(".stp-punti:not(.via)"), function (x) { return x.isConnected && x.offsetHeight > 0; })[0];
-    var top = f ? Math.round(f.getBoundingClientRect().bottom + 6) + "px" : "";
+    var giu = f ? f.getBoundingClientRect().bottom : barraInAlto();
+    var top = giu ? Math.round(giu + 6) + "px" : "";
     if (B.style.top !== top) B.style.top = top;
+    // (17 dic 2026) chi arriva tardi: la schermata del gioco si disegna un attimo dopo la pillola: si riguarda dov'è la barra
+    if (!dopo && B.childNodes.length) { clearTimeout(PILLOLE.tp); PILLOLE.tp = setTimeout(function () { postoPillole(1); PILLOLE.tp = setTimeout(function () { postoPillole(1); }, 600); }, 250); }
+  }
+  // 📏 (17 dic 2026, «📏 Saletta: le misure»; il ripasso di Memata: «🎉 Sei dentro! Giochi tra poco» copriva la barra in alto) nei giochi
+  // senza la fila dei punteggi la pillola va sotto la barra in alto del gioco: la riga del ‹ (l'uscita in alto a sinistra). 0 = in cima
+  function barraInAlto() {
+    var b = [].filter.call(document.querySelectorAll("#app button"), function (x) {
+      if (!x.isConnected || !x.offsetWidth || x.closest(".saletta-schermo, .sg-pillole")) return false;
+      if (x.textContent.trim() !== "‹" && x.getAttribute("aria-label") !== "Esci") return false;
+      var r = x.getBoundingClientRect(); return r.top >= -1 && r.top < 90 && r.left < 90 && r.bottom > 0;
+    })[0];
+    if (!b) return 0;
+    var r = b.getBoundingClientRect(), giu = r.bottom, p = b.parentElement;
+    for (var i = 0; i < 3 && p && p.id !== "app"; i++, p = p.parentElement) {
+      var rp = p.getBoundingClientRect();
+      if (rp.height > 110 || rp.top < -1) break;
+      if (rp.width >= window.innerWidth * 0.5) { giu = Math.max(giu, rp.bottom); break; }
+    }
+    if (giu >= 140) return 0;
+    // sotto la barra spesso c'è dell'altro (i punteggi del Quiz, le squadre di Parole in Codice): si cerca la prima fascia libera,
+    // alta quanto una pillola, fino a poco sotto la metà dello schermo; se non c'è, la pillola resta dov'era sempre (in cima)
+    var Wd = window.innerWidth, xs = [0.22, 0.5, 0.78].map(function (k) { return Wd * k; }), lim = window.innerHeight * 0.45;
+    function libero(x, y) {
+      var e = document.elementFromPoint(x, y); if (!e || e === document.body || e === document.documentElement) return true;
+      if (e.closest("button, img, canvas, svg, input, textarea, video, [role=button]")) return false;
+      var re = e.getBoundingClientRect(); return re.height >= 150 && re.width >= Wd * 0.6;
+    }
+    for (var y = giu; y < lim; y += 6) {
+      var ok = true;
+      for (var j = 0; j < 3 && ok; j++) for (var dy = 2; dy <= 44 && ok; dy += 14) ok = libero(xs[j], y + dy);
+      if (ok) return y;
+    }
+    return 0;
   }
   // "⏳ Aspettiamo l'host…": l'host è uscito un attimo dall'app (chi è dentro lo aspetta 2 minuti)
   var hostVia = {};

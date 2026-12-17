@@ -5075,3 +5075,18 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pw-r-dopo{ margin-left:auto; background:transparent; color:var(--o-tenue, #a6acc8); }
 .pw-r-si{ background:rgba(224,34,90,.16); color:#ff5c8a; box-shadow:inset 0 0 0 1px rgba(224,34,90,.5); }
 .pw-ricorda button:active{ transform:scale(.96); }
+
+/* 📏 (17 dic 2026) SALETTA: LE MISURE (js/cuore/saletta.js, adattaNome e strettaSaletta).
+   - I nomi sul palco interi: se non ci stanno si stringono un poco (dal codice), poi vanno su due righe tra le sillabe.
+   - Quando il centro della saletta non ci sta (tanti giocatori e un gioco con tanta roba, es. le squadre di Parole in Codice in 12
+     a 360x640) la saletta si fa «stretta»: pallini dei colori un po' più piccoli; e il riquadro «Sei dentro!» resta sempre
+     attaccato sopra i tasti (mai sotto), anche se il centro dovesse ancora scorrere di qualche pixel. */
+.sl-targhe > .sl-nome{ width:max-content; }   /* (vicino al bordo destro la targa si stringeva da sola fino al bordo: ora è larga quanto il nome, al massimo maxWidth, e il codice la tiene dentro la stanza) */
+.sl-nome.due{ white-space:normal; text-overflow:clip; text-wrap:balance; overflow-wrap:normal; word-break:normal; line-height:1.12; padding:2px 4px;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; text-align:center; }
+.sl-nome.due .sl-ricollega{ white-space:nowrap; }
+.saletta-schermo.sl-stretta .sl-colori{ gap:4px 4px; padding-top:0; }
+.saletta-schermo.sl-stretta .sl-col{ max-width:26px; }
+.saletta-schermo.sl-stretta .sl-attesa{ position:sticky; bottom:0; z-index:7; background:linear-gradient(var(--o-carta, rgba(255,255,255,.06)), var(--o-carta, rgba(255,255,255,.06))), var(--o-carta-piena, #151a2e); }
+.saletta-schermo.sl-stretta > .contenuto{ gap:4px; }
+.saletta-schermo.sl-stretta > .contenuto::before{ margin-bottom:-4px; } .saletta-schermo.sl-stretta > .contenuto::after{ margin-top:-4px; }

@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 632,
+    data: "17 dicembre 2026",
+    titolo: "📏 Saletta online: nomi interi e tutto nello schermo",
+    descrizione: [
+      "🏷️ Nella saletta i nomi sotto i gettoni non si tagliano più: se sono lunghi si stringono un poco o vanno su due righe (anche in 10 o 12 su un telefono piccolo).",
+      "✅ «Sei dentro!» si vede sempre, sopra i tasti, anche quando siete in tanti: niente più da scorrere.",
+      "🎉 Chi arriva a partita cominciata legge «Sei dentro!» sotto la barra in alto, senza coprire il round, il tempo o i punteggi."
+    ]
+  },
+  {
     v: 631,
     data: "16 dicembre 2026",
     titolo: "😂 Memata: i meme in grande e «📥 Salva tutti»",
