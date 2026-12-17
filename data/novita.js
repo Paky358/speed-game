@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 633,
+    data: "17 dicembre 2026",
+    titolo: "⚽ Mini Asta: gli allenatori di allora nelle annate del passato",
+    descrizione: [
+      "🧔 Quando giocate un’annata del passato, in panchina c’è l’allenatore che guidava davvero quella squadra in quel campionato: Sarri al Napoli del 2017-18, Conte all’Inter del 2019-20, Mourinho alla Roma.",
+      "📅 Se a metà anno una squadra ha cambiato allenatore, c’è chi ha fatto più partite in panchina.",
+      "🎽 Ognuno col suo aspetto di quegli anni e vestito come in panchina: giacca e cravatta, tuta o maglione."
+    ]
+  },
+  {
     v: 632,
     data: "17 dicembre 2026",
     titolo: "📏 Saletta online: nomi interi e tutto nello schermo",
