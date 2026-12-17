@@ -1239,7 +1239,8 @@
   //   Le etichette sulle tessere: LANCIO_TENDENZA («🔥 Di tendenza») e LANCIO_NOVITA («✨ Novità»). Per le prove: window.__lancio = true/false
   //   vince sull'interruttore. Tutto in docs/home.md (17 dic 2026)
   var LANCIO = false;
-  var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata"];
+  var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata",
+    "scopa", "scopa2v2", "scopone", "blackjack"];   // (17 dic 2026, il proprietario: «oltre ai giochi di punta possiamo metterci anche quelli di carte»; il Poker resta in arrivo finché non è sistemato: per metterlo in vista si aggiunge "poker" qui)
   var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
   var LANCIO_NOVITA = ["memata", "ordine"];
   var LANCIO_ANCHE = [];   // (altri giochi in vista dopo i 10. 17 dic 2026, il proprietario su Lanterne di Mario: «Va in arrivo»; per rimetterla in vista: ["lanterne"])
