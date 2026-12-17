@@ -10,7 +10,7 @@
     f.style.transform = "none"; f.style.width = L + "px"; f.style.height = Al + "px"; f.style.left = (x || 0) + "px"; f.style.top = "0px";
     try { var w = f.contentWindow; void w.document.documentElement.offsetHeight; w.dispatchEvent(new w.Event("resize")); } catch (e) {}
   };
-  var DIECI = ["astafanta","quiz","impostore","prezzo","ruota","scarabocchio","timeline","balla","ordine","memata"];
+  var DIECI = ["astafanta","quiz","impostore","prezzo","ruota","scarabocchio","timeline","balla","ordine","memata","scopa","scopa2v2","scopone","blackjack"];
   var NASCOSTI = ["garapesca","navale","pendolo","taboo","tombola","tabellone","rime"];
   function log(x) { (W.__pfLog = W.__pfLog || []).push(x); console.log("[pf] " + (typeof x === "string" ? x : JSON.stringify(x))); }
   function vis(e) { if (!e || !e.getClientRects().length) return false; var w = e.ownerDocument.defaultView, cs = w.getComputedStyle(e); return cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; }
@@ -33,7 +33,7 @@
       var wa = await tel("Acceso", true, L, A, L + 20);
       await W.scatta("Spento", "prima-" + tag); await W.scatta("Acceso", "dopo-" + tag);
       // la sezione chiusa, poi aperta, poi una tessera «in arrivo» toccata
-      var sez = wa.document.querySelector(".home-arrivo"); if (!sez) no("acceso: niente sezione «in arrivo» a " + tag);
+    var sez = wa.document.querySelector(".home-arrivo"); if (!sez) no("acceso: niente sezione «in arrivo» a " + tag);
       scorriA(wa, sez, A * 0.55); await W.dorme(300); await W.scatta("Acceso", "sezione-chiusa-" + tag);
       sez.querySelector(".arrivo-apri").click(); await W.dorme(500);
       scorriA(wa, sez, 70); await W.dorme(300); await W.scatta("Acceso", "sezione-aperta-" + tag);
@@ -62,12 +62,14 @@
     // 2) acceso: i 10 in ordine, le etichette, la sezione chiusa
     var wa = await tel("Acceso", true, 412, 915, 440);
     var ac = tessereHome(wa);
-    ok(JSON.stringify(ac) === JSON.stringify(DIECI), "acceso: i 10 in ordine (" + ac.join(",") + ")");
+    ok(JSON.stringify(ac) === JSON.stringify(DIECI), "acceso: i 14 in ordine (" + ac.join(",") + ")");
     ok(!wa.document.querySelector('.griglia-giochi:not(.arrivo-griglia) .tessera[data-gioco="lanterne"]'), "acceso: Lanterne non è tra i giochi in vista");
     var ten = [].map.call(wa.document.querySelectorAll(".tess-etich.tendenza"), function (e) { return e.closest(".tessera").getAttribute("data-gioco"); });
     var nov = [].map.call(wa.document.querySelectorAll(".griglia-giochi:not(.arrivo-griglia) .tess-etich.novita"), function (e) { return e.closest(".tessera").getAttribute("data-gioco"); });
     ok(ten.join() === "astafanta,quiz,impostore", "acceso: 🔥 Di tendenza su " + ten.join());
     ok(nov.sort().join() === "memata,ordine", "acceso: ✨ Novità su " + nov.join());
+      var cats = [].map.call(wa.document.querySelectorAll("button, [role=button]"), function (b) { return (b.innerText || "").trim(); });
+    ok(cats.indexOf("Carte") >= 0, "acceso: c'è il filtro «Carte»");
     var sez = wa.document.querySelector(".home-arrivo"), gr = sez && sez.querySelector(".arrivo-griglia");
     ok(sez && gr && gr.hidden, "acceso: la sezione «in arrivo» c'è ed è chiusa");
     // aprirla non fa saltare la pagina
