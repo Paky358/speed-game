@@ -11,6 +11,7 @@
   var TOT_ROUND = 4;
   var SECONDI = 10;      // conto alla rovescia dopo ogni rilancio
   var FANTA_VUOTO_MS = 6000, FANTA_RILANCIO_MS = 8000;   // fantacalcio: 6 secondi finché nessuno offre, 8 dopo ogni offerta
+  var BOT_FANTA = "proprietario";   // 🤖 (17 dic 2026) i Bot della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spenti (vedi «🤖 I BOT DELLA MINI ASTA»)
   var SCELTA_MS = 20000;  // (online) tempo per scegliere la carta da mettere all'asta: poi ne esce una a caso
   var AUTO_ESITO_MS = 4000, AUTO_ROUND_MS = 4500;   // temi: l'esito e l'inizio round vanno avanti da soli (c'è anche il tasto)
   var AUTO_ROUND_TIPO_MS = 7500, AUTO_BUSTE_MS = 6500;   // un round speciale da spiegare; l'esito con le buste aperte una alla volta
@@ -547,7 +548,9 @@
       // 📒 (27 nov 2026) l'album delle figurine: i numeri «con te» di ogni calciatore della rosa, per stagione; 📦 (28 nov 2026) +1 pacchetto.
       // SOLO dalle partite ONLINE con almeno 2 persone (il proprietario, 28 nov 2026 notte: «altrimenti uno si avvia le partite da solo e se li
       // prende»): sullo stesso telefono (e in «Prova da solo») niente figurine, niente numeri, niente pacchetti; i trofei come prima.
-      var vale = online && righe.length >= 2, al = vale ? albumDati(me, A, st) : { set: [], nuove: [] }, pk = vale ? pacchettoDiOggi(st) : null, pu = vale && PUPILLI ? puDati(me, st) : [];   // ⭐ (12 dic 2026) i pupilli, con l'album
+      // 👥 (17 dic 2026, pezzo 2 di «Trova la partita») contano le PERSONE VERE (extra.veri, dalla foto: niente Bot, profili e telefoni diversi,
+      // presenti alla fine); una foto di prima senza il conto: le righe della classifica, come prima
+      var vale = online && (extra && extra.veri != null ? +extra.veri : righe.length) >= 2, al = vale ? albumDati(me, A, st) : { set: [], nuove: [] }, pk = vale ? pacchettoDiOggi(st) : null, pu = vale && PUPILLI ? puDati(me, st) : [];   // ⭐ (12 dic 2026) i pupilli, con l'album
       var ab = null; if (vale) try { ab = alboPodio(me, righe, st); } catch (e) { ab = null; }   // 🏅 l'albo d'oro (solo online in 2 o più)
       SGNube.salvaProgressi(null, "astafanta", c.incr.concat(pk && pk.ok ? [["pk." + chiaveStag(STAG_ATT), 1]] : []), c.rec, c.set.concat(al.set).concat(pk ? pk.set : []).concat(pu).concat(ab ? ab.set : []).concat([["ultimaPartitaTrofei", sessione]]));
       if (ab) try { scriviAlbo(ab); } catch (e) {}
@@ -2659,7 +2662,8 @@
       : "Compra all'asta il kit contro gli zombie o la banda per il colpo in banca: il racconto dirà chi ce la fa.",
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca la sua faccina" : "Vi passate il telefono per rilanciare", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca la sua faccina" : "Vi passate il telefono per rilanciare", amici: true }]
+      .concat(f === "fanta" && BOT_FANTA ? [Object.assign({ modo: "bot", icona: "🤖", nome: "Gioca coi Bot", sotto: "Tu contro 3 Bot, subito", min: 1 }, BOT_FANTA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : []),   // 🤖 (17 dic 2026) i Bot: per ora solo IL PAPPONE (BOT_FANTA)
     giocatoriMax: f === "fanta" ? MAX_FANTA : MAX_GIOCATORI,
     postiOnline: f === "fanta" ? MAX_FANTA : MAX_GIOCATORI,   // posti online (10; la Mini Asta 12)
     ritardatari: "partita",   // chi arriva ad asta cominciata la guarda ed entra alla prossima partita
@@ -3625,7 +3629,7 @@
       var nt = p.via ? "non c'è" : (p.nota || ""), mn = p.via ? "" : (p.manca || "");   // sotto: fin dove può arrivare (e nel fanta i posti che gli mancano)
       if (q.nota && q.nota.textContent !== nt) q.nota.textContent = nt;   // (nella panchina dello stadio ci sono solo le faccine)
       if (q.manca && q.manca.textContent !== mn) q.manca.textContent = mn;
-      var conPasso = !fuori && !guida && d.puoPassare !== false;   // (stesso telefono: il posto del tasto resta, così le file non ballano)
+      var conPasso = !fuori && !guida && d.puoPassare !== false && !p.bot;   // (stesso telefono: il posto del tasto resta, così le file non ballano; 🤖 i Bot passano da soli)
       if (d.io == null) { q.passo.style.display = ""; q.passo.style.visibility = conPasso ? "" : "hidden"; } else q.passo.style.display = "none";
     });
   }
@@ -4777,7 +4781,7 @@
     var persone = vm.giocatori.map(function (g, i) {
       var pieno = a ? (g.conta[a.ruolo] || 0) >= FANTA_SLOT[a.ruolo] : false, pass = !!a && a.passati.indexOf(g.id) >= 0;
       return { id: g.id, nome: g.nome, omino: g.omino || null, num: i + 1, crediti: g.crediti, kit: g.kit || [], via: !!g.via, stato: pieno ? "fuori" : pass ? "passato" : "gara",
-        nota: pieno ? notaPieno(a.ruolo) : pass ? "ha passato" : notaCrediti(g.crediti, g.max), manca: iconeMancano(g.conta),
+        nota: pieno ? notaPieno(a.ruolo) : pass ? "ha passato" : g.sost ? g.sost + " al suo posto" : notaCrediti(g.crediti, g.max), manca: iconeMancano(g.conta),   // (🤖 chi è uscito: il Bot che gioca per lui)
         puo: g.id === myId && inGara && !hoPassato && max >= prezzo };
     });
     stadio(t, {
@@ -13361,7 +13365,7 @@
     }
     function collega() {
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei() }); chiediOra(5);
+        onAperto: function (id) { S.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei(), dev: devTelefono() }); chiediOra(5);
           setTimeout(function () { if (!S.vm && S.msg) S.msg.textContent = "Non trovo la partita. Controlla il codice, o l'host non ha ancora aperto la stanza…"; }, 8000); },
         onMsg: function (m) {
           if (!m) return;
@@ -13726,12 +13730,21 @@
   }
 
   function avatarOk(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
+  // 🤖 (saletta della Mini Asta, chi tiene la partita, solo con l'interruttore BOT_FANTA) i tasti per aggiungere e togliere i Bot
+  function salettaBot(t, vm, cb) {
+    if (vm.formato !== "fanta" || !cb.sonoHost || !cb.onBot || !botFantaOn()) return null;
+    var el = t.el, nb = (vm.giocatori || []).filter(function (g) { return g.bot; }).length, pieni = (vm.giocatori || []).length >= MAX_FANTA;
+    return el("div", { class: "as-sal-bot", style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0" }, [
+      el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 + Bot", disabled: pieni ? "disabled" : null, onclick: function () { cb.onBot(1); } }),
+      nb ? el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 − Bot", onclick: function () { cb.onBot(-1); } }) : null
+    ].filter(Boolean));
+  }
   function lobbyAsta(t, vm, cb) {
     // (6 nov 2026: niente più il riquadro «Modalità» / «Si gioca così» qui: lo dice già la riga «📜 Si gioca così» della saletta, e lo spazio
     // va agli avatar; il proprietario: «dobbiamo recuperare spazio… si devono vedere bene gli avatar»)
     t.lobby({ host: cb.sonoHost, codice: vm.codice, min: 2, spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
       giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
-      extra: [coronaSaletta(t, vm, cb)].filter(Boolean), attesa: "Aspetta che l'host cominci l'asta 💰",
+      extra: [coronaSaletta(t, vm, cb), salettaBot(t, vm, cb)].filter(Boolean), attesa: "Aspetta che l'host cominci l'asta 💰",
       onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
 
@@ -14137,7 +14150,7 @@
   // proprio quelli che servono, e dopo 2 rifiuti di tutti. Da 4 in su come prima. FANTA_AVANZO = false: come prima
   var FANTA_AVANZO = true;
   function avanzoFanta(n) { return FANTA_AVANZO && n >= 2 && n <= 3 ? 1 : 0; }
-  function bisognoRuolo(giocatori, r) { var b = 0; giocatori.forEach(function (g) { if (!g.via) b += Math.max(0, FANTA_SLOT[r] - ((g.conta || {})[r] || 0)); }); return b; }
+  function bisognoRuolo(giocatori, r) { var b = 0; giocatori.forEach(function (g) { if (!fuoriFanta(g)) b += Math.max(0, FANTA_SLOT[r] - ((g.conta || {})[r] || 0)); }); return b; }
   function carteDi(mazzo, r) { return mazzo.filter(function (c) { return c.ruolo === r; }).length; }
   var NOMI_RUOLO_PIENO = { P: "🧤 Portieri tutti presi", D: "🛡️ Difensori tutti presi", C: "🎽 Centrocampisti tutti presi", A: "⚽ Attaccanti tutti presi" };
   function fuoriTesto(carta) { return (NOMI_RUOLO_PIENO[carta.ruolo] || "Ruolo pieno") + ": " + nomeCampo(carta.nome) + " (" + carta.squadra + ") resta fuori dall'asta"; }
@@ -14157,6 +14170,158 @@
     g.crediti -= prezzo; g.kit.push(cK); g.conta[carta.ruolo] = (g.conta[carta.ruolo] || 0) + 1;
   }
 
+  // =========================================================
+  //  🤖 I BOT DELLA MINI ASTA (17 dic 2026, chat «🔎 Trova la partita», pezzi 1-3 del piano D:/SG-trova-partita/piano.md; decisioni in
+  //  docs/giochi/astafanta-bot.md). Sullo stesso telefono «🤖 Gioca coi Bot» (tu + 3 Bot: 1 difficile, 1 medio, 1 facile); online chi tiene la
+  //  partita aggiunge i Bot in saletta, e un Bot prende il posto di chi esce a partita cominciata (se torna, riprende il suo posto).
+  //  I Bot fanno le STESSE mosse delle persone (online rilanciaO / passaO / bustaFO / scambioO; sullo stesso telefono rilanciaFanta…): l'asta,
+  //  la giornata e i punti non cambiano. Tutto lo decide chi tiene la partita, col seme (sessione, lotto, giro, Bot): i Bot stanno nella copia
+  //  per il vice (g.bot; g.sost per chi è stato sostituito) e chi riprende la partita rifà gli stessi piani. Sempre 🤖 accanto al nome e i nomi
+  //  del gruppo fisso (SG.bot). Il rialzo da soli resta permesso (Peppe e Ciro ogni tanto lo fanno).
+  //  INTERRUTTORE BOT_FANTA: "proprietario" = li vede solo IL PAPPONE (il modo «🤖 Gioca coi Bot», il tasto in saletta, il Bot al posto di chi
+  //  esce quando la partita la tiene lui); "tutti"; false = spenti. window.__botFanta: solo per le prove.
+  // =========================================================
+  function botFantaOn() { return BOT_FANTA === "tutti" || (BOT_FANTA === "proprietario" && eIlProprietario()) || !!window.__botFanta; }
+  var BOT_TK = 0, BOT_STACCO = 400;   // (il numero dei tocchi dei Bot; mai due Bot a meno di 0,4 s)
+  function rngBot(s) {   // un numero a caso col seme (sempre lo stesso per lo stesso testo)
+    var h = 2166136261 >>> 0; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return function () { h = (h + 0x6D2B79F5) >>> 0; var x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  }
+  function gaussBot(R) { var u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  // il «prezzo giusto» di un calciatore in crediti (quotazione 3 → 1, la più alta → 12), sulla scala dell'anno che si gioca
+  var QMAX_BOT = {};
+  function giustoBot(c) {
+    var k = STAG_ATT || "oggi", m = QMAX_BOT[k];
+    if (!m) { var V = (window.SG_FANTA_QUOTAZIONI || {}).valori || {}, mx = 0; Object.keys(V).forEach(function (x) { if (+V[x] > mx) mx = +V[x]; }); m = QMAX_BOT[k] = mx > 0 ? mx : 40; }
+    return 1 + Math.max(0, valoreCalc(c) * 40 / m - 3) / 37 * 11;
+  }
+  // tenersi i crediti: chi ha speso troppo presto rallenta (2 crediti a posto come riserva)
+  function pianoBot(g) { var resta = slotVuoti(g); if (resta <= 1) return 1.2; var media = (g.crediti - resta) / resta; return media < 2 ? 0.6 : media > 5 ? 1.15 : 1; }
+  // i caratteri (la simulazione: D:/SG-trova-partita/strumenti/sim-bot.js). vuole: fin dove arriva per quel calciatore; rit: dopo quanto offre (ms);
+  // salto: +1, +2 o +5; rialza: quante volte su cento rialza da solo quando è già in testa; cecchino: offre negli ultimi 2 secondi
+  var CAR_BOT = {
+    matt: { vuole: function (g, c, R) { return giustoBot(c) * 1.1 * (1 + 0.1 * gaussBot(R)) * pianoBot(g); }, rit: [600, 2000], salto: function (g, c, p, R) { return giustoBot(c) > p + 4 && R() < 0.3 ? 2 : 1; } },   // 🦁 veloce e preciso
+    angela: { vuole: function (g, c) { return (c.tier === "C" ? 1 : giustoBot(c) * 1.15) * pianoBot(g); }, rit: [1500, 3500] },   // 🔮 punta solo i forti
+    ciro: { vuole: function (g, c, R) { return giustoBot(c) * (c.ruolo === "A" || c.tier === "A" ? 1.6 : 0.8) * (1 + 0.25 * gaussBot(R)); }, rit: [400, 1500],   // ⚽ gli attaccanti a tutti i costi, salti grossi
+      salto: function (g, c, p, R) { var x = R(); return x < 0.12 ? 5 : x < 0.4 ? 2 : 1; }, rialza: function () { return 0.06; }, azzardo: true },
+    toto: { vuole: function (g, c, R) { return giustoBot(c) * 0.95 * (1 + 0.15 * gaussBot(R)); }, rit: [5000, 7500], cecchino: true },   // 🦉 all'ultimo secondo
+    peppe: { vuole: function (g, c, R) { return giustoBot(c) * (c.tier === "A" ? 1.25 : 0.9) * (1 + 0.2 * gaussBot(R)); }, rit: [1000, 3000],   // 🦊 spinge il prezzo dei big
+      salto: function (g, c, p, R) { return c.tier === "A" && R() < 0.25 ? 2 : 1; }, rialza: function (c) { return c.tier === "A" ? 0.08 : 0; } },
+    rosa: { vuole: function (g, c, R) { return giustoBot(c) * (1 + 0.5 * gaussBot(R)); }, rit: [1000, 4000], salto: function (g, c, p, R) { return R() < 0.2 ? 2 : 1; } },   // 🌺 d'istinto
+    lella: { vuole: function (g, c, R) { return R() < 0.25 ? 0 : giustoBot(c) * (1 + 0.3 * gaussBot(R)); }, rit: [2000, 6000] },   // 🦄 si distrae
+    gina: { vuole: function (g, c, R) { return giustoBot(c) * (g.kit.length < 2 ? 1.3 : 0.85) * (1 + 0.15 * gaussBot(R)); }, rit: [1000, 3000] }   // 🍕 spende subito
+  };
+  function carBot(b) { return CAR_BOT[b && b.id] || CAR_BOT[{ difficile: "matt", medio: "gina", facile: "rosa" }[b && b.liv] || "gina"]; }
+  // chi gioca col cervello di un Bot: un Bot, o chi è uscito e ha un Bot al suo posto. Torna { id, liv } o null
+  function botDi(g) { return !g ? null : g.bot ? g.bot : g.via && g.sost ? g.sost : null; }
+  function fuoriFanta(g) { return !!g.via && !g.sost; }   // (chi è uscito e non ha nessuno al suo posto)
+  // fin dove arriva per il calciatore di questo lotto (uguale per tutto il lotto: il seme non ha il giro)
+  function limiteBot(g, carta, seme) { var R = rngBot(seme); return Math.max(0, Math.floor(carBot(botDi(g)).vuole(g, carta, R) + 0.5)); }
+  function tempoBot(C, R, resta) {
+    var ms = C.cecchino ? resta - (500 + R() * 1400) : C.rit[0] + R() * (C.rit[1] - C.rit[0]);
+    return Math.max(BOT_STACCO, Math.min(ms, resta - 350 - R() * 400));
+  }
+  // la mossa di un Bot adesso: { ms, prezzo } (offre fra ms), { ms, passa: 1 }, o null (aspetta). o: { g, carta, offerta, leaderNo, mio, passato, resta, W, R }
+  function mossaBot(o) {
+    var g = o.g, c = o.carta, C = carBot(botDi(g)), R = o.R, W = o.W;
+    if (ruoloPieno(g, c.ruolo) || o.passato) return null;
+    var max = maxFanta(g), base = o.leaderNo ? o.offerta - 1 : o.offerta, ms = tempoBot(C, R, o.resta);
+    if (max < base + 1) return null;
+    if (o.mio) return C.rialza && R() < C.rialza(c) && W > base ? { ms: ms, prezzo: base + 1 } : null;   // 🤡 il rialzo da solo (permesso, sempre)
+    if (W < base + 1) return o.leaderNo || R() < 0.6 ? { ms: ms, passa: 1 } : null;
+    var s = C.salto ? C.salto(g, c, base, R) : 1;
+    if (base + s > W + 1 && !C.azzardo) s = 1;   // (solo Ciro va oltre quello che vale)
+    while (s > 1 && base + s > max) s = s === 5 ? 2 : 1;   // (i salti sono +1, +2 e +5: il più grande a cui arriva)
+    return { ms: ms, prezzo: base + s };
+  }
+  // la busta di un Bot: quanto scrive (0 = passo). sp: nello spareggio l'offerta pari di prima
+  function bustaBot(g, carta, sp, W, R) {
+    var max = maxFanta(g), min = sp ? sp + 1 : 1;
+    if (W < min || max < min) return 0;
+    if (sp) return Math.min(max, min + (R() < 0.3 ? 1 : 0));
+    return Math.max(min, Math.min(max, Math.round(Math.min(W, max) * (0.7 + R() * 0.3))));
+  }
+  // uno scambio proposto a un Bot: lo accetta se gli sembra che ci guadagna (la sua stima, non le quotazioni esatte)
+  function scambioBot(g, riceve, da, R) {
+    function stima(l) { return l.reduce(function (s, c) { return s + giustoBot(c) * (1 + 0.25 * gaussBot(R)); }, 0); }
+    return stima(riceve) >= stima(da) * 1.05;
+  }
+  // il pilota: a ogni cambio (chiave nuova) rifà il piano di tutti i Bot; i tempi mai insieme (almeno 0,4 s tra uno e l'altro)
+  function pilotaBot() {
+    var P = { tm: [], k: null };
+    P.ferma = function () { P.tm.forEach(clearTimeout); P.tm = []; P.k = null; };
+    P.piano = function (k, mosse) {
+      if (k === P.k) return; P.ferma(); P.k = k;
+      var ult = -1e9; mosse.sort(function (a, b) { return a.ms - b.ms; });
+      mosse.forEach(function (m) { var ms = Math.max(m.ms, ult + BOT_STACCO); ult = ms; P.tm.push(setTimeout(m.fai, ms)); });
+    };
+    return P;
+  }
+  // i Bot del tavolo: n Bot diversi dal gruppo fisso, a giro 1 difficile, 1 medio, 1 facile (presi a caso; R: il caso). escludi: i nomi già in partita
+  function prendiBotFanta(n, escludi, R, primo) {
+    var tutti = window.SG && SG.bot ? SG.bot.prendi(8 + n, { escludi: escludi || [] }) : [], out = [], liv = ["difficile", "medio", "facile"];
+    var anonimi = tutti.filter(function (b) { return /^bot\d+$/.test(b.id); });   // («Bot 9», «Bot 10»…: solo quando il gruppo fisso è finito)
+    tutti = tutti.filter(function (b) { return anonimi.indexOf(b) < 0; });
+    for (var i = 0; i < n && (tutti.length || anonimi.length); i++) {
+      if (!tutti.length) { out.push(anonimi.shift()); continue; }
+      var stessi = tutti.filter(function (b) { return b.livello === liv[(i + (primo || 0)) % 3]; }), da = stessi.length ? stessi : tutti, b = da[Math.floor((R || Math.random)() * da.length)];
+      tutti = tutti.filter(function (x) { return x !== b; }); out.push(b);
+    }
+    return out;
+  }
+  function nomeBot(b) { return "🤖 " + b.nome; }
+  function logBot(chi, n, cosa) { if (window.__botLog) window.__botLog.push({ t: Date.now(), chi: chi, n: n, cosa: cosa }); }   // (solo per le prove: le mosse dei Bot)
+  function idPersona(g, m) {   // 👥 (online) chi è davvero: il profilo (uid, lo manda il core nel «join») e il telefono (dev)
+    if (m && typeof m.uid === "string" && m.uid) g.uid = m.uid.slice(0, 64);
+    if (m && typeof m.dev === "string" && /^[a-z0-9]{6,16}$/.test(m.dev)) g.dev = m.dev;
+    return g;
+  }
+  function nuovoBotFanta(b, id) {
+    var g = { nome: nomeBot(b), bot: { id: b.id, liv: b.livello }, crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: b.omino || null };
+    if (id) g.id = id;
+    return g;
+  }
+  function nomiInPartita(st) { var l = []; st.giocatori.forEach(function (g) { l.push(g.nome.replace(/^🤖 /, "")); if (g.sost) l.push(g.sost.nome); }); return l; }
+  // 👥 (pezzo 2) le persone vere alla fine: non i Bot, presenti, con profilo (uid) e telefono (dev) diversi: due profili sullo stesso telefono contano una volta
+  function personeVere(st) {
+    var u = {}, d = {}, n = 0;
+    st.giocatori.forEach(function (g) {
+      if (g.bot || g.via) return;
+      var ku = g.uid ? String(g.uid) : null, kd = g.dev ? String(g.dev) : null;
+      if ((ku && u[ku]) || (kd && d[kd])) return;
+      if (ku) u[ku] = 1; if (kd) d[kd] = 1; n++;
+    });
+    return n;
+  }
+  function devTelefono() {   // il codice di questo telefono (lo stesso della Sala, js/cuore/sala.js)
+    var x = null; try { x = localStorage.getItem("sg-dev"); } catch (e) {}
+    if (!x || !/^[a-z0-9]{6,16}$/.test(x)) { x = "d" + Math.random().toString(36).slice(2, 10); try { localStorage.setItem("sg-dev", x); } catch (e) {} }
+    return x;
+  }
+  function mioUidFanta() { try { var C = window.SGCuore; return (C && C.mioUidOnline && C.mioUidOnline()) || null; } catch (e) { return null; } }
+  // (stesso telefono) i Bot pensano: a ogni giro nuovo dell'asta il piano di tutti
+  function botLoc(t, st) {
+    var BP = st._bp || (st._bp = pilotaBot()), a = st.asta;
+    if (!a || st.finita) return BP.ferma();
+    if (!st.giocatori.some(function (g) { return g.bot; })) return;
+    var k = "a|" + st.nCarta + "|" + a.giro; if (BP.k === k) return;
+    var resta = Math.max(0, (a.scadenza || 0) - Date.now()), mosse = [];
+    st.giocatori.forEach(function (g, i) {
+      if (!g.bot) return;
+      var m = mossaBot({ g: g, carta: a.carta, offerta: a.offerta, leaderNo: a.leader === null, mio: a.leader === i, passato: !!a.passati[i], resta: resta,
+        W: limiteBot(g, a.carta, st.sessione + "|" + st.nCarta + "|" + i), R: rngBot(st.sessione + "|" + k + "|" + i) });
+      if (!m) return;
+      mosse.push({ ms: m.ms, fai: function () {
+        if (st.finita || st.asta !== a) return;
+        logBot(g.nome, st.nCarta, m.passa ? "passa" : m.prezzo);
+        if (m.passa) return passaFanta(t, st, i);
+        var s0 = st.salto; st.salto = m.prezzo - (a.leader === null ? a.offerta - 1 : a.offerta);
+        rilanciaFanta(t, st, i); st.salto = s0; aggSel(st);   // (il salto scelto da chi gioca resta il suo)
+      } });
+    });
+    BP.piano(k, mosse);
+  }
+
   // ---------- SINGOLO TELEFONO ----------
   function avviaFanta(t) {
     precaricaSfondiFanta();   // 🌌🏟️
@@ -14171,6 +14336,8 @@
       compra: compraDi(t.impostazioni),   // 💰 come si compra: l'asta normale (di partenza), tutta a buste, buste solo per i big
       giocatori: (function (OL) { return t.giocatori.map(function (n, i) { return { nome: n, crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: OL[i] }; }); })(ominiLocali(t.giocatori))
     };
+    if (t.impostazioni && t.impostazioni.modo === "bot") prendiBotFanta(3, t.giocatori).forEach(function (b) { st.giocatori.push(nuovoBotFanta(b)); });   // 🤖 «Gioca coi Bot»: tu + 3 Bot (1 difficile, 1 medio, 1 facile)
+    if (window.__botLog) window.__stFanta = st;   // (solo per le prove)
     usaStagione(st.stagione);   // 📅 (i dati dell'anno scelto: il pezzo è già arrivato, vedi conStagione)
     st.mazzo = costruisciMazzoFanta(st.giocatori.length);
     st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null; COPPIE_ORA = st.coppie;   // 🆚 le partite si sorteggiano adesso
@@ -14234,8 +14401,9 @@
       var pieno = !!a && ruoloPieno(g, a.ruolo), pass = !!a && !!a.passati[i];
       return { id: i, nome: g.nome, omino: g.omino || null, num: i + 1, crediti: g.crediti, kit: g.kit, stato: pieno ? "fuori" : pass ? "passato" : "gara",
         nota: pieno ? notaPieno(a.ruolo) : pass ? "ha passato" : notaCrediti(g.crediti, maxFanta(g)), manca: iconeMancano(g.conta),
-        puo: !!a && !pieno && !pass && maxFanta(g) >= prezzo };
+        puo: !!a && !pieno && !pass && maxFanta(g) >= prezzo && !g.bot, bot: g.bot ? 1 : 0 };   // (🤖 i Bot offrono e passano da soli: la loro faccina non si tocca)
     });
+    botLoc(t, st);   // 🤖 (i Bot pensano: un piano nuovo a ogni giro dell'asta)
     stadio(t, { chiave: "f|" + st.sessione, fase: a ? "asta" : "esito",
       info: postiPresi(st.giocatori) + " · " + (a ? ru.nome + " all'asta" : esito.tipo === "accollo" ? "Nessuno lo vuole" : "Aggiudicato!"),
       carta: { nome: carta.nome, squadra: carta.squadra, ruolo: carta.ruolo }, giroCarta: st.nCarta, prezzo: a ? a.offerta : esito.prezzo, base: !!a && a.leader === null,
@@ -14245,7 +14413,7 @@
       avviso: a ? avvisoFanta(eleggN === 2 && carteRuolo === 2 && carteRuolo === bisognoRuolo(st.giocatori, carta.ruolo), ultimaChiamata(st.mazzo, carta), carta.ruolo) || st.fuoriTx || "" : "",
       nota: !a ? "" : a.leader === null ? "Scegli il salto e tocca il tuo avatar: +1 lo prende a " + a.offerta + ". Se nessuno lo vuole torna in fondo al mazzo." : "Scegli il salto e tocca il tuo avatar per rilanciare (chi ha l'offerta può rialzare).",
       sel: a ? selettoreSalti(t.el, st, SALTI_FANTA) : null, kPiede: a ? "sel|" + (a.leader === null ? 0 : 1) : null,
-      onRilancia: function (i) { rilanciaFanta(t, st, i); }, onPassa: function (i) { passaFanta(t, st, i); }, onIndietro: function () { esciAsta(t, st); },
+      onRilancia: function (i) { if (!st.giocatori[i] || !st.giocatori[i].bot) rilanciaFanta(t, st, i); }, onPassa: function (i) { if (!st.giocatori[i] || !st.giocatori[i].bot) passaFanta(t, st, i); }, onIndietro: function () { esciAsta(t, st); },
       extra: { testo: "👕 Tutte", apri: function () { formazioni(t, st.giocatori); } } });
   }
 
@@ -14322,6 +14490,10 @@
       if (st.finita || st.bustaF !== B) return;
       if (B.k >= ordine.length) return apriBusteFantaLocale(t, st);
       var i = ordine[B.k];
+      if (st.giocatori[i].bot) {   // 🤖 il Bot scrive la sua busta senza farsi passare il telefono
+        B.offerte[i] = bustaBot(st.giocatori[i], carta, B.sp, limiteBot(st.giocatori[i], carta, st.sessione + "|" + st.nCarta + "|" + i), rngBot(st.sessione + "|b" + B.n + "|" + i));
+        B.k++; return avanti();
+      }
       t.passaA(st.giocatori[i].nome, function () {
         schermoBustaFanta(t, st, i, function (q) { if (st.bustaF !== B || B.offerte[i] != null) return; B.offerte[i] = q; B.k++; avanti(); });
       });
@@ -14884,6 +15056,12 @@
       corpo.appendChild(tavoloScambio(el, { A: A, B: B, da: L.da, db: L.db, locale: true,
         onTocca: function (k) { var l = A.kit.some(function (c) { return chiaveKit(c) === k; }) ? L.da : L.db, i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else l.push(k); tavolo(); },
         onOk: function () {
+          var bB = A.bot ? A : B.bot ? B : null;   // 🤖 con un Bot: lo scambio lo deve volere anche lui
+          if (bB) {
+            var kd = bB === A ? L.da : L.db, kr = bB === A ? L.db : L.da, altro = bB === A ? B : A;
+            var daL = bB.kit.filter(function (c) { return kd.indexOf(chiaveKit(c)) >= 0; }), riL = altro.kit.filter(function (c) { return kr.indexOf(chiaveKit(c)) >= 0; });
+            if (!scambioBot(bB, riL, daL, rngBot(st.sessione + "|sc|" + kd.concat(kr).join(",")))) { L.a = L.b = null; lista(); corpo.insertBefore(el("p", { class: "sc-nota", text: bB.nome + " dice di no 🙅" }), corpo.firstChild); return; }
+          }
           var r = faiScambio(A, B, L.da, L.db);
           M.tavN = 1; annunciaScambio(M, { tav: 1, na: A.nome, nb: B.nome, ca: r.va.map(function (c) { return nomeCampo(c.nome); }), cb: r.vb.map(function (c) { return nomeCampo(c.nome); }) }, true);
           L.a = L.b = null; setTimeout(function () { M.tavN = null; lista(); }, 900);
@@ -14908,14 +15086,14 @@
       scambiOn: scambiOn(t.impostazioni),   // 🔄 gli scambi a fine asta (di partenza sì)
       compra: compraDi(t.impostazioni),   // 💰 come si compra: l'asta normale (di partenza), tutta a buste, buste solo per i big
       fase: "lobby", iniziata: false, codice: "…", scadenza: null, _to: null, giriVuoti: 0, giro: 0, nCarta: 0, nEsiti: 0,
-      giocatori: [{ id: IO, nome: (t.giocatori && t.giocatori[0]) || "Host", crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: t.mioOmino ? t.mioOmino() : null, pu: t.guarda ? null : pupilliMiei() }]
+      giocatori: [{ id: IO, nome: (t.giocatori && t.giocatori[0]) || "Host", crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: t.mioOmino ? t.mioOmino() : null, pu: t.guarda ? null : pupilliMiei(), uid: mioUidFanta(), dev: devTelefono() }]   // (👥 uid e dev: per contare le persone vere)
     };
     // la partita di prima (t.ripresa): stesse rose, stessi crediti, stesso mazzo (vedi riprendi)
     var R0 = prendiRipresa(t, "fanta"), ripresa = !!R0, attesi = {}, tAttesi = null;
     if (ripresa) {
       ripristina(st, R0, t.ripresa && t.ripresa.soloQui && t.ripresa.soloQui.omini);
       var mioG = perId(st, IO); if (mioG && !mioG.omino && t.mioOmino) mioG.omino = avatarOk(t.mioOmino(mioG.nome));   // (il mio avatar, se la copia non l'aveva)
-      st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via) attesi[g.id] = 1; });
+      st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via && !g.bot) attesi[g.id] = 1; });   // (🤖 i Bot non devono rientrare: sono qui)
     }
     // ⏱️ l'orologio della partita adesso è il mio (il vice che prende il posto porta sul suo orologio le ore scritte da quello di prima)
     if (ripresa && st.cron && t.ripresa && t.ripresa.daRiserva) spostaPiano(st, OROLOGIO.misurato ? function (h) { return h - OROLOGIO.off; } : t.ripresa.ora);
@@ -14940,6 +15118,7 @@
         if (!st.iniziata) { st.giocatori = st.giocatori.filter(function (x) { return x.id !== id; }); return bd(); }
         // a partita cominciata chi perde la connessione tiene la sua rosa: passa da solo finché non rientra
         g.via = true;
+        if (botFantaOn() && !g.bot && !g.sost && st.fase !== "fine") { var bS = prendiBotFanta(1, nomiInPartita(st))[0]; if (bS) g.sost = { id: bS.id, nome: bS.nome, liv: bS.livello }; }   // 🤖 (pezzo 3) un Bot gioca al suo posto finché non torna
         if (st.fase === "asta" && verifica()) return;
         if (st.fase === "busta" && bustaFPiena()) return chiudiBustaF();   // ✉️ (chi se n'è andato non scrive: se mancava solo lui si aprono)
         if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
@@ -14950,9 +15129,9 @@
         if (m.t === "join") {
           delete attesi[id];   // (dopo una ripresa: è tornato)
           var gj = perId(st, id);
-          if (gj) { gj.via = false; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); }   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
+          if (gj) { gj.via = false; delete gj.sost; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); idPersona(gj, m); }   // (🤖 se c'era un Bot al suo posto, se ne va)   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
           else if (!st.iniziata && st.giocatori.length < MAX_FANTA && (!t.puoSedersi || t.puoSedersi(id, m.nome)))   // (chi non è tra chi gioca guarda)
-            st.giocatori.push({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu) });
+            st.giocatori.push(idPersona({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu) }, m));
           bd();
           if (gj && st.fase === "busta" && st.bustaF && st.bustaF.offerte[id] != null) rete.inviaA(id, { t: "tuaBustaF", a: id, n: st.bustaF.n, q: st.bustaF.offerte[id] });   // ✉️ (rientrato, dopo la foto) la busta che aveva già chiuso
         }
@@ -14981,7 +15160,48 @@
       var s = statoDaRicordare(st, "fanta"); t.ricorda(s, s.senzaOmini ? { omini: ominiDi(st) } : null);   // (gli avatar tolti dalla copia restano su questo telefono)
     }
     var dopoTM = TM.dopo; TM.dopo = function (fn, ms) { dopoTM(fn, ms); ricorda(); };   // (anche l'ora del prossimo passo)
-    function bd() { invia(); disegna(); }
+    function bd() { invia(); disegna(); botPensa(); }
+    // 🤖 i Bot (chi tiene la partita li fa giocare con le mosse delle persone): a ogni foto, se è cambiato qualcosa, il piano di tutti
+    var BP = pilotaBot();
+    function botPensa() {
+      if (st.morto || (cb && cb._uscito) || !st.iniziata) return BP.ferma();
+      var bots = st.giocatori.filter(function (g) { return botDi(g); }); if (!bots.length) return BP.ferma();
+      var a = st.asta, mosse = [], k;
+      if (st.fase === "asta" && a) {   // l'asta: offre, passa o aspetta (un piano nuovo a ogni offerta)
+        k = "a|" + st.nCarta + "|" + st.giro; if (BP.k === k) return;
+        var resta = Math.max(0, (st.scadenza || 0) - Date.now()), n = st.nCarta;
+        bots.forEach(function (g) {
+          var m = mossaBot({ g: g, carta: a.carta, offerta: a.offerta, leaderNo: a.leader === null, mio: a.leader === g.id, passato: !!a.passati[g.id], resta: resta,
+            W: limiteBot(g, a.carta, st.sessione + "|" + n + "|" + g.id), R: rngBot(st.sessione + "|" + k + "|" + g.id) });
+          if (!m) return;
+          mosse.push({ ms: m.ms, fai: function () {
+            var A2 = st.asta; if (st.morto || st.fase !== "asta" || !A2 || st.nCarta !== n || !botDi(g)) return;
+            logBot(g.sost && g.via ? g.nome + "/" + g.sost.nome : g.nome, n, m.passa ? "passa" : m.prezzo);
+            if (m.passa) return passaO(g.id, { n: n });
+            rilanciaO(g.id, { n: n, prezzo: m.prezzo, vista: A2.offerta, vl: A2.leader == null ? "" : String(A2.leader), tk: ++BOT_TK });
+          } });
+        });
+      }
+      else if (st.fase === "busta" && st.bustaF) {   // ✉️ la busta: ognuno la chiude in un momento diverso
+        var B = st.bustaF, restaB = Math.max(0, B.fine - Date.now()); k = "b|" + B.n; if (BP.k === k) return;
+        bots.forEach(function (g) {
+          if (B.gara.indexOf(g.id) < 0 || B.offerte[g.id] != null) return;
+          var R = rngBot(st.sessione + "|" + k + "|" + g.id), q = bustaBot(g, B.carta, B.sp, limiteBot(g, B.carta, st.sessione + "|" + st.nCarta + "|" + g.id), R);
+          mosse.push({ ms: Math.min(1500 + R() * Math.max(0, restaB - 4500), Math.max(BOT_STACCO, restaB - 1500)), fai: function () { if (!st.morto && st.bustaF === B && botDi(g)) bustaFO(g.id, { n: B.n, q: q }); } });
+        });
+      }
+      else if (st.fase === "scambi" && st.scambi) {   // 🔄 gli scambi: il Bot non propone, ma risponde a chi gli propone (dopo 2-5 s)
+        var S = st.scambi, mie = S.prop.filter(function (p) { return botDi(perId(st, p.a)); });
+        k = "s|" + mie.map(function (p) { return p.n; }).join(","); if (BP.k === k) return;
+        mie.forEach(function (p) {
+          var gb = perId(st, p.a), gd = perId(st, p.da), R = rngBot(st.sessione + "|sc" + p.n);
+          var ok = !!gd && scambioBot(gb, gd.kit.filter(function (c) { return p.dai.indexOf(chiaveKit(c)) >= 0; }), gb.kit.filter(function (c) { return p.vuoi.indexOf(chiaveKit(c)) >= 0; }), R);
+          mosse.push({ ms: 2000 + R() * 3000, fai: function () { if (!st.morto && st.scambi === S) scambioO(gb.id, { a: ok ? "accetta" : "rifiuta", n: p.n }); } });
+        });
+      }
+      else return BP.ferma();
+      BP.piano(k, mosse);
+    }
     // la ripresa: rose e crediti restano; il calciatore all'asta riparte da capo (nessuno l'ha ancora pagato),
     // l'esito resta il tempo che gli restava (almeno 5 secondi)
     function riprendi() {
@@ -15070,7 +15290,7 @@
     function verifica() {   // si chiude subito se non resta nessuno che possa offrire (chi non c'è o non ha i crediti conta come passato)
       var a = st.asta; if (!a) return false;
       var prezzo = a.leader === null ? a.offerta : a.offerta + 1;
-      var attivi = st.giocatori.filter(function (g) { return !ruoloPieno(g, a.ruolo) && !a.passati[g.id] && (g.id === a.leader || (!g.via && maxFanta(g) >= prezzo)); });
+      var attivi = st.giocatori.filter(function (g) { return !ruoloPieno(g, a.ruolo) && !a.passati[g.id] && (g.id === a.leader || (!fuoriFanta(g) && maxFanta(g) >= prezzo)); });   // (🤖 chi ha un Bot al suo posto è ancora in gara)
       if (a.leader === null) { if (attivi.length === 0) { accollo(); return true; } return false; }
       if (!attivi.some(function (g) { return g.id !== a.leader; })) { chiudi(); return true; }
       return false;
@@ -15085,7 +15305,7 @@
       if (bustaFPiena()) return chiudiBustaF();
       TM.dopo(chiudiBustaF, ms + 700); bd();   // (0,7 s in più della barra: la busta chiusa all'ultimo istante fa in tempo ad arrivare)
     }
-    function bustaFPiena() { var B = st.bustaF; return !!B && B.gara.every(function (id) { var g = perId(st, id); return B.offerte[id] != null || !g || g.via; }); }
+    function bustaFPiena() { var B = st.bustaF; return !!B && B.gara.every(function (id) { var g = perId(st, id); return B.offerte[id] != null || !g || fuoriFanta(g); }); }
     function bustaFO(id, m) {   // m: { n (quale busta), q (0 = passo; nello spareggio 0 = resto dov'ero) }: una busta a testa, che non si cambia
       var B = st.bustaF; if (st.fase !== "busta" || !B || !m || m.n !== B.n || B.gara.indexOf(id) < 0 || B.offerte[id] != null) return;
       var g = perId(st, id); if (!g) return;
@@ -15163,7 +15383,7 @@
     function apriScambi() {
       stopTo(); st.asta = null; st.esito = null; st.scadenza = null;
       if (st.giornata && !st.coppie) st.coppie = coppieGiornate(st.giornate);   // ⚽ (le partite si vedono già nel mercato: sono quelle che si giocheranno)
-      st.scambi = { fine: Date.now() + SCAMBI_MS, durata: SCAMBI_MS, prop: [], esiti: [], n: 0, nf: 0, pronti: [], storia: [], h: IO };   // (h: chi tiene la partita, che non conta tra i pronti)
+      st.scambi = { fine: Date.now() + SCAMBI_MS, durata: SCAMBI_MS, prop: [], esiti: [], n: 0, nf: 0, pronti: st.giocatori.filter(function (g) { return g.bot && g.id !== IO; }).map(function (g) { return g.id; }), storia: [], h: IO };   // (h: chi tiene la partita, che non conta tra i pronti; 🤖 i Bot sono subito pronti)
       st.fase = "scambi"; TM.dopo(fineScambi, SCAMBI_MS); bd();
     }
     function fineScambi() { if (st.fase !== "scambi" || !st.scambi) return; stopTo(); st.scambi.prop = []; st.scambi.chiuso = true; st.scambi.storia = null; fine(); }   // (📋 le proposte non servono più: la copia per il vice resta leggera)
@@ -15215,6 +15435,8 @@
       st.serieA = st.giornata ? {} : null;
       st.classifica = classificaFanta(st.giocatori, st.serieA, st.giornate, st.giornata && st.coppie ? st.coppie : null);   // (⚽ con la giornata: la gioca l'host e la vedono tutti uguale; le partite già sorteggiate, per il 🆚 o per il mercato)
       st.titoli = titoliFine(st.giocatori, FANTA_BUDGET, st.classifica);   // 🏅 i titoli scherzosi
+      st.classifica.forEach(function (r) { var gr = perId(st, r.id); if (gr && gr.bot) r.bot = 1; });   // 🤖 (le righe dei Bot: non vanno nei «Giocato di recente»)
+      st.veri = personeVere(st);   // 👥 (pezzo 2) le persone vere alla fine: figurine, pacchetti e albo solo da 2 in su
       st.passi = {}; st.nomeCapo = nomeDi(st, IO);   // (le pagelle: fin dove sono arrivato, e il mio nome per «Aspettiamo…»)
       st.cron = pianoNuovo(Date.now() + PARTENZA_MS, velPref());   // ⏱️ il piano: tutti i telefoni (anche il mio) cominciano tra 2 secondi, insieme
       // (15 nov 2026: anche dopo gli scambi le rose si scoprono, a figurine, dalla più scarsa: niente più salto)
@@ -15233,6 +15455,13 @@
     var cb = {
       myId: IO, sonoHost: true,
       onComincia: comincia, onNuova: nuovaInLobby,
+      onBot: function (piu) {   // 🤖 (in saletta, solo con l'interruttore) aggiungo o tolgo un Bot: a giro 1 difficile, 1 medio, 1 facile
+        if (st.iniziata || !botFantaOn()) return;
+        var nb = st.giocatori.filter(function (g) { return g.bot; }).length;
+        if (piu > 0) { if (st.giocatori.length >= MAX_FANTA) return; var b = prendiBotFanta(1, nomiInPartita(st), null, nb)[0]; if (b) st.giocatori.push(nuovoBotFanta(b, "bot-" + b.id)); }
+        else { for (var i = st.giocatori.length - 1; i >= 0; i--) if (st.giocatori[i].bot) { st.giocatori.splice(i, 1); break; } }
+        bd();
+      },
       onRilancia: function (x) { rilanciaO(IO, x); }, onPassa: function (x) { passaO(IO, x); },
       onBustaF: function (x) { bustaFO(IO, x); },   // ✉️ la mia busta
       onGufo: function (x) { gufoO(IO, x); },   // 🦉 / 🍀 i miei tocchi
@@ -15250,7 +15479,7 @@
       onVel: function (v) { if (!st.cron) return; aggiungiVel(st.cron, Date.now() + ANTICIPO_PASSO, v); invia(); },   // ⏩ vale per tutti
       onSalta: function () { if (!st.cron) return null; if (!st.cron.salta) { st.cron.salta = Date.now() + ANTICIPO_PASSO; invia(); } return st.cron.salta; },   // ⏭ le rose: si salta tutti insieme
       onEsci: function () { if (st.fase === "fine" && st.serieA) { st.passi = st.passi || {}; st.passi.libero = 1; invia(); }   // (gli amici non mi aspettano più nelle pagelle)
-        stopTo(); clearTimeout(tAttesi); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); t.esci(); }
+        stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); t.esci(); }
     };
     function disegna() { if (!st.morto && !cb._uscito) disegnaFantaVM(t, vmFanta(st), cb); }
     if (ripresa) riprendi(); else disegna();
@@ -15282,7 +15511,7 @@
       corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },
-          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: !!g.via, creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
+          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: fuoriFanta(g), sost: g.via && g.sost ? nomeBot(g.sost) : undefined, bot: g.bot ? 1 : undefined, creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
           kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined, abp: st.fase === "lobby" && g.ab ? g.ab.p : undefined };   // (abp: il record che ho di lui, così sa se rimandarlo)   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
       }),
       asta: a ? {
@@ -15307,6 +15536,7 @@
       ovrAsta: st.ovrAsta ? 1 : 0,   // ⭐
       stagione: st.stagione || null,   // 📅 l'anno della Serie A (null = oggi)
       classifica: st.classifica || null,
+      veri: st.fase === "fine" && st.veri != null ? st.veri : undefined,   // 👥 (pezzo 2) le persone vere della partita (figurine e pacchetti da 2 in su)
 
       serieA: st.fase === "fine" ? (st.serieA || null) : null,   // ⚽ la giornata di Serie A finta (la vedono tutti uguale)
       titoli: st.fase === "fine" ? titoliConGufo(st) : null,   // (🦉 il gufo della serata si aggiunge quando c'è)
@@ -15343,7 +15573,7 @@
       return rivelaFanta(t, vm.classifica || [], { chiave: "ro|" + (vm.codice || "") + "|" + vm.sessione, titoli: vm.titoli || [], mio: io ? io.id : null, serieA: vm.serieA || null,
         capo: !!cb.sonoHost, onPasso: cb.onPasso || null, passi: vm.passi || {}, nomeCapo: vm.nomeCapo || ((vm.giocatori || [])[0] || {}).nome || "",
         cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, prova: proprietario(t),
-        onPodio: function (R) { salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
+        onPodio: function (R) { salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)
         onEsci: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },

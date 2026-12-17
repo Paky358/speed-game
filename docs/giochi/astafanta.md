@@ -9,6 +9,7 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 - **docs/giochi/astafanta-azioni.md**: le azioni in campo (prospettiva, stadio, piazzati, terzini, telecamera larga e vicina, azioni nuove dei gruppi 1-3, ritocchi, parata alta, fuorigioco e guardalinee, difesa in linea, lati del campo, azione del rigore, pressing, tutti in area, nome del portiere, scheda e quadretti, doppioni e campetti, velocità sola, nessuno nascosto, parate vere, tifosi e suoni).
 - **docs/giochi/astafanta-facce.md**: le facce e i tagli dei calciatori.
 - **docs/giochi/astafanta-trofei.md**: i trofei della Mini Asta.
+- **docs/giochi/astafanta-bot.md**: 🤖 i Bot (stesso telefono e online, il Bot al posto di chi esce, le persone vere per i premi): «🔎 Trova la partita», pezzi 1-3.
 - **docs/giochi/astafanta-album.md**: l'album delle figurine, lo scaffale, il catalogo, la scheda «con te», il libro a pagine (spento) e i pacchetti.
 - **docs/giochi/astafanta-classifica.md**: 🏅 l'albo d'oro dei record (il punteggio più alto di una giornata coi 5 calciatori; settimana e di sempre, tutti e amici; in Classifica e amici → «🏅 Mini Asta»).
 - L'Asta coi temi (stesso motore, js/games/asta.js): docs/giochi/asta.md.
