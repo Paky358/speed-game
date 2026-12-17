@@ -72,8 +72,9 @@
       var vinta = posizione >= 0 && (classifica[posizione].pos || posizione + 1) === 1, formato = vm.formato === "fanta" ? "Fanta" : "Temi";
       var incr = [["partite", 1], ["partite" + formato, 1], ["asteVinte", Math.max(0, +me.asteVinte || 0)],
         ["creditiSpesi", Math.max(0, +me.creditiSpesi || 0)], ["stelleRicevute", Math.max(0, +(me.cinque != null ? me.cinque : me.stelle) || 0)]];
-      if (online) incr.push(["partiteOnline", 1]);
-      if (vinta) { incr.push(["vinte", 1], ["vinte" + formato, 1]); if (online) incr.push(["vinteOnline", 1]); }
+      var onVero = online && !vm.soloBot;   // (🤖 coi Bot la partita è quella online, ma non conta come partita online)
+      if (onVero) incr.push(["partiteOnline", 1]);
+      if (vinta) { incr.push(["vinte", 1], ["vinte" + formato, 1]); if (onVero) incr.push(["vinteOnline", 1]); }
       var s = SGNube.statGioco ? (SGNube.statGioco("asta") || {}) : {};
       if (s.ultimaPartitaTrofei === vm.sessione) return;
       PARTITE_SALVATE[chiave] = 1;
@@ -3053,11 +3054,12 @@
       pulisciCache();
       var formato = formatoDi(t, t.impostazioni);
       var rs = RIP_USATA !== t && t.ripresa && t.ripresa.stato;
-      if (rs && rs.formato && t.impostazioni && t.impostazioni.modo === "online") formato = rs.formato;   // (la partita ripresa decide la modalità)
+      if (rs && rs.formato && t.impostazioni && (t.impostazioni.modo === "online" || t.impostazioni.modo === "bot")) formato = rs.formato;   // (la partita ripresa decide la modalità)
       if (formato === "fanta") {
         var sgF = stagioneDi(rs && rs.formato === "fanta" ? rs : t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
         return conStagione(t, sgF, function () {
           if (t.impostazioni && t.impostazioni.modo === "online") return hostFanta(t);
+          if (t.impostazioni && t.impostazioni.modo === "bot") return hostFanta(t, true);   // 🤖 (17 dic 2026, il proprietario: «Dammi la visuale che vedrei come se stessi giocando online») coi Bot la partita è quella online, senza rete
           return avviaFanta(t);
         });
       }
@@ -14182,7 +14184,7 @@
   //  esce quando la partita la tiene lui); "tutti"; false = spenti. window.__botFanta: solo per le prove.
   // =========================================================
   function botFantaOn() { return BOT_FANTA === "tutti" || (BOT_FANTA === "proprietario" && eIlProprietario()) || !!window.__botFanta; }
-  var BOT_TK = 0, BOT_STACCO = 400;   // (il numero dei tocchi dei Bot; mai due Bot a meno di 0,4 s)
+  var BOT_TK = 0, BOT_STACCO = 450;   // (il numero dei tocchi dei Bot; mai due Bot a meno di 0,4 s: 0,45 col margine per i ritardi del telefono)
   function rngBot(s) {   // un numero a caso col seme (sempre lo stesso per lo stesso testo)
     var h = 2166136261 >>> 0; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return function () { h = (h + 0x6D2B79F5) >>> 0; var x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
@@ -15071,8 +15073,8 @@
     lista(); t.mostra(s);
   }
 
-  function hostFanta(t) {
-    if (!(window.SGNet && SGNet.disponibile())) return senzaRete(t);
+  function hostFanta(t, soloBot) {   // (soloBot: 🤖 «Gioca coi Bot», io e 3 Bot: la stessa partita e le stesse schermate dell'online, senza rete né saletta)
+    if (!soloBot && !(window.SGNet && SGNet.disponibile())) return senzaRete(t);
     var IO = t.mioId || "host";   // io che tengo la partita ("host", o l'amico che ha preso il posto dell'host)
     var st = {
       formato: "fanta", stagione: stagioneDi(t.impostazioni), crediti: FANTA_BUDGET, sessione: null, mazzo: [], asta: null, esito: null, classifica: null,
@@ -15150,7 +15152,8 @@
         erroreSchermo(t, "Non riesco ad aprire la stanza. Controlla la connessione e riprova.");
       }
     };
-    var rete = ospitaAsta(cbRete, { ripresa: ripresa }, "astafanta");   // (il codice della stanza porta alla Mini Asta Fantacalcio)   // (con la ripresa gli amici non tornano in saletta)
+    var rete = soloBot ? { invia: function () {}, inviaVeloce: function () {}, inviaA: function () {}, chiudi: function () {} }   // 🤖 (coi Bot: nessuno da avvisare)
+      : ospitaAsta(cbRete, { ripresa: ripresa }, "astafanta");   // (il codice della stanza porta alla Mini Asta Fantacalcio)   // (con la ripresa gli amici non tornano in saletta)
 
     function invia() { rete.invia({ t: "vm", vm: vmFanta(st) }); ricorda(); }
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
@@ -15450,7 +15453,15 @@
       st.giocatori.sort(function (a, b) { return (b.id === IO) - (a.id === IO); });   // (chi tiene la partita è il primo: in saletta ha la corona)
       st.giocatori.forEach(function (g) { g.crediti = FANTA_BUDGET; g.kit = []; g.conta = { P: 0, D: 0, C: 0, A: 0 }; g.stelle = 0; g.asteVinte = 0; g.st = statNuove(); });
       st.titoli = null; st.gufi = null; st.scambi = null;   // 🔄
+      if (soloBot) return conBot();   // 🤖 (coi Bot niente saletta: si riparte subito)
       bd();
+    }
+    // 🤖 «Gioca coi Bot»: tre Bot (un difficile, un medio, un facile del gruppo fisso) e si parte subito
+    function conBot() {
+      st.codice = ""; st.pronta = true; st.soloBot = true;
+      if (!st.giocatori.some(function (g) { return g.bot; })) prendiBotFanta(3, nomiInPartita(st)).forEach(function (b) { st.giocatori.push(nuovoBotFanta(b, "bot-" + b.id)); });
+      if (window.__botLog) { window.__stFanta = st; window.__vmFanta = function () { return vmFanta(st); }; }   // (solo per le prove)
+      comincia();
     }
     var cb = {
       myId: IO, sonoHost: true,
@@ -15482,7 +15493,7 @@
         stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); t.esci(); }
     };
     function disegna() { if (!st.morto && !cb._uscito) disegnaFantaVM(t, vmFanta(st), cb); }
-    if (ripresa) riprendi(); else disegna();
+    if (ripresa) riprendi(); else if (soloBot) conBot(); else disegna();
   }
 
   // 🦉 «Il gufo della serata»: chi ha gufato più tiri finiti fuori (rigore parato o sbagliato, punizione che non entra, gol annullato); a pari
@@ -15507,7 +15518,7 @@
   function vmFanta(st) {
     var a = st.asta, e = st.esito;
     return {
-      formato: "fanta", fase: st.fase, codice: st.codice, sessione: st.sessione,
+      formato: "fanta", fase: st.fase, codice: st.codice, sessione: st.sessione, soloBot: st.soloBot ? 1 : undefined,
       corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },

@@ -12,11 +12,18 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
   SOLO IL PAPPONE; per tutti gli altri la Mini Asta resta identica (prova `bt0`). Niente novità in `data/novita.js` finché non è aperto a tutti.
   Per aprirlo a tutti: `BOT_FANTA = "tutti"` e rifare le schede (`.agents/skills/nuovo-gioco/elenco-giochi.js`).
 - **Il conto delle persone vere** (pezzo 2) è dentro PRIMA che un Bot possa stare in una partita online.
+- **«Gioca coi Bot» si vede come l'online** (17 dic 2026, il proprietario dal suo telefono: «se questi sono bot, perché me la fa visualizzare come se
+  fossimo più persone sullo stesso telefono? Dammi la visuale che vedrei come se stessi giocando online, non così»): «🤖 Gioca coi Bot» è la partita
+  online di chi la tiene (`hostFanta(t, true)`), senza rete e senza saletta: si parte subito con 3 Bot, i propri tasti per offrire («Lo prendo a…»,
+  +2, +5, Passo), la propria busta, gli scambi, la giornata, le pagelle e il podio come online; i Bot non hanno mai un tasto da toccare. È la stessa
+  strada di chi arriverà da «Trova la partita». «Nuova partita» riparte subito coi Bot. Non conta come partita online nei trofei (`vm.soloBot`), e se
+  la pagina si ricarica la partita coi Bot non si riprende (come prima sullo stesso telefono). Il vecchio stadio dello stesso telefono coi Bot
+  (`botLoc`) non si usa più.
 
 ## Come sono fatti
 
 - **Gli stessi tasti delle persone.** Un Bot non ha regole sue: online chi tiene la partita gli fa fare le mosse di tutti (offro, passo, la busta,
-  rispondo a uno scambio); sullo stesso telefono le stesse funzioni dei tocchi. L'asta, la giornata e i punti non cambiano.
+  rispondo a uno scambio), anche in «Gioca coi Bot». L'asta, la giornata e i punti non cambiano.
 - **Il tavolo misto**: «🤖 Gioca coi Bot» mette 3 Bot, uno difficile, uno medio e uno facile, presi a caso nel gruppo fisso. In saletta online il
   tasto «🤖 + Bot» li aggiunge a giro (difficile, medio, facile), «🤖 − Bot» toglie l'ultimo. Il nome è sempre «🤖 Matt», «🤖 Gina»… col loro gettone.
 - **I caratteri** (le cifre nella simulazione `D:/SG-trova-partita/strumenti/sim-bot2.js`):
@@ -31,9 +38,8 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
 - **Il seme**: ogni scelta di un Bot viene da un numero a caso «col seme» (partita, lotto, giro, Bot): chi riprende la partita (ricarica o vice) rifà
   gli stessi piani. I Bot stanno nella copia della partita (`g.bot`), quindi il vice li porta avanti.
 - **Gli scambi**: il Bot non propone; a chi gli propone uno scambio risponde dopo 2-5 secondi, sì se secondo la sua stima ci guadagna. In saletta i Bot
-  sono subito «pronti». Sullo stesso telefono, uno scambio con un Bot lo deve volere anche lui («🤖 Matt dice di no 🙅»).
-- **Le buste**: il Bot scrive la sua (un po' sotto quello che vale per lui) e la chiude in un momento a caso; sullo stesso telefono non si passa il
-  telefono ai Bot.
+  sono subito «pronti».
+- **Le buste**: il Bot scrive la sua (un po' sotto quello che vale per lui) e la chiude in un momento a caso.
 
 ## Il Bot al posto di chi esce (pezzo 3)
 
@@ -47,11 +53,11 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
   con profilo (uid) e telefono («sg-dev», lo stesso della Sala) diversi. Due profili sullo stesso telefono contano una volta.
 - Lo conta chi tiene la partita a fine asta (`personeVere`, nella foto `veri`); una foto di un telefono vecchio, senza il conto, vale come prima
   (le righe della classifica).
-- I trofei restano come prima: anche da soli coi Bot sullo stesso telefono (come «Prova da solo»).
+- I trofei restano come prima: anche da soli in «Gioca coi Bot» (come «Prova da solo»), ma non contano come partite online.
 
 ## Le prove
 
-- `D:/SG-trova-partita/strumenti/bot.js` (scenari `bt0` l'interruttore, `bt1` stesso telefono, `bto` online con ricarica, chi esce e rientra, il vice,
+- `D:/SG-trova-partita/strumenti/bot.js` (scenari `bt0` l'interruttore, `bt1` «Gioca coi Bot» (la stessa prova di `bto`, senza rete), `bto` online con ricarica, chi esce e rientra, il vice,
   le figurine), con `foto.js`; foto e tempi in `D:/SG-trova-partita/foto/bot/`.
 - La simulazione coi Bot veri: `node D:/SG-trova-partita/strumenti/sim-bot2.js 1500 persona,matt,gina,rosa`.
 
