@@ -54,3 +54,14 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
 - `D:/SG-trova-partita/strumenti/bot.js` (scenari `bt0` l'interruttore, `bt1` stesso telefono, `bto` online con ricarica, chi esce e rientra, il vice,
   le figurine), con `foto.js`; foto e tempi in `D:/SG-trova-partita/foto/bot/`.
 - La simulazione coi Bot veri: `node D:/SG-trova-partita/strumenti/sim-bot2.js 1500 persona,matt,gina,rosa`.
+
+## 🔎 Trova la partita: le scelte già decise (per i pezzi 4-9, che aspettano il via)
+
+- **S1 (17 dic 2026): niente tasto in cima alla prima schermata.** Il proprietario, vista la bozza: «ma mica la ricerca sta sopra a tutto, per trovare
+  la partita devi entrare nella mini asta e da là cerchi la partita». La prima schermata non cambia; «🔎 Trova la partita» sta solo dentro la Mini Asta,
+  in «Come giocate?» (tessera Mini Asta → Trova la partita: due tocchi). Il link `#trova` per i video porta lì.
+- **S6 (17 dic 2026): in «Trova la partita» si gioca solo «Oggi», tra amici tutte le annate.** Il proprietario: «Sì, facciamo che quando si trova la
+  partita allora si gioca solo oggi, mentre invece se organizzi con gli amici che crei la tua stanza privata e mandi il link puoi giocare qualsiasi
+  anno». Una coda sola, sempre su «Oggi»; tra amici «📅 Stagione» resta com'è, con tutte le annate. L'annata del giorno a rotazione NON si fa (resta
+  solo come studio nella sezione 7 del piano, `D:/SG-trova-partita/piano.md`).
+- **S2-S5**: portate dal Cervello coi consigli (tutti sì), nessuna obiezione; il via ai pezzi 4-9 lo dà il Cervello.
