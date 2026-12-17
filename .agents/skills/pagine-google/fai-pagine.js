@@ -18,6 +18,12 @@ function leggi(f) { return fs.readFileSync(path.join(R, f), "utf8"); }
 function scrivi(f, s) { var p = path.join(R, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 
 var T = require("./sito-testi.js"), SITO = T.sito;
+// 🚀 IL LANCIO (17 dic 2026, il proprietario col Cervello; SPENTO): si accende insieme a LANCIO in js/core.js, il giorno della pubblicità
+// (prima quello dell'app, poi questo, poi si rifanno le pagine e si pubblica). Da spento le pagine escono identiche a prima.
+// Da acceso: «più di N giochi» → «K giochi pronti e tanti in arrivo» (K = i giochi di LANCIO_GIOCHI in js/core.js, mai scritto a mano);
+// le pagine dei giochi in arrivo restano (anche nella mappa del sito) con «🔜 Arriva presto: intanto prova…» e i tasti alla prima schermata;
+// le vetrine e «Altri giochi» mostrano solo i giochi in vista; la pagina di tutti i giochi li mette prima, poi «🔜 Altri giochi in arrivo».
+var LANCIO = false;
 // i giochi SENZA pagina oltre ai nascosti: Lanterne è di Mario (non si tocca); Palla a Pendolo e Taboo stanno per essere nascosti
 // arena: gioco nuovo (dic 2026), la sua pagina non è ancora scritta: quando ci sarà il testo, via da qui e un posto in PAGINE
 var NO_PAGINA = { lanterne: 1, pendolo: 1, taboo: 1, arena: 1 };
@@ -77,8 +83,22 @@ var giochi = PAGINE.filter(function (p) { return visibili.indexOf(p[0]) >= 0; })
 // 🎮 (7 dic 2026) «più di N giochi»: N si calcola dai giochi visibili nell app (le schede meno i nascosti), MAI scritto a mano:
 // le decine sotto il conto (37 → 30, 40 → 30: «più di» dev essere sempre vero). {N} nei testi diventa questo numero.
 var QUANTI = Object.keys(SCHEDE).filter(function (id) { return !NASCOSTI[id]; }).length, PIU_DI = Math.floor((QUANTI - 1) / 10) * 10;
-function conN(s) { return String(s).split("{N}").join(PIU_DI); }
+function conN(s) { return LANCIO ? conK(s) : String(s).split("{N}").join(PIU_DI); }
 var FRASE_N = "🎮 Su Revel House ci sono più di " + PIU_DI + " giochi da fare con gli amici";
+// 🚀 da acceso: i giochi in vista e il loro numero, dalla lista dell'app
+var IN_VISTA = (function () { var m = /var LANCIO_GIOCHI = (\[[^\]]*\])/.exec(core); if (!m) throw new Error("Non trovo LANCIO_GIOCHI in js/core.js"); return Function("return " + m[1])(); })()
+  .filter(function (id) { return !NASCOSTI[id]; });
+var K = IN_VISTA.length, FRASE_K = K + " giochi pronti e tanti in arrivo";
+if (LANCIO) FRASE_N = "🎮 Su Revel House ci sono " + FRASE_K;
+// la frase col numero: si toglie il pezzo che dice «più di N» (dall'ultima virgola o dai due punti, o tutta la frase) e la frase nuova va dopo
+function conK(s) {
+  s = String(s); var i = s.indexOf("{N}"); if (i < 0) return s;
+  var fine = s.indexOf(".", i); if (fine < 0) fine = s.length; else fine++;
+  var ini = Math.max(s.lastIndexOf(". ", i) + 2, s.lastIndexOf("! ", i) + 2, s.lastIndexOf("? ", i) + 2, 0);
+  var pezzo = Math.max(s.lastIndexOf(", ", i), s.lastIndexOf(": ", i));
+  var prima = pezzo >= ini ? s.slice(0, pezzo) + ". " : s.slice(0, ini);
+  return (prima + FRASE_K + "." + (fine < s.length ? " " + s.slice(fine).trim() : "")).replace(/\s+$/, "");
+}
 // i giochi vicini: gli stessi della riga «Prova anche» a fine partita (PROVA_ANCHE in js/cuore/consigliati.js)
 var VICINI = (function () {
   var c = leggi("js/cuore/consigliati.js"), a = c.indexOf("var PROVA_ANCHE = {"), b = c.indexOf("};", a);
@@ -86,8 +106,12 @@ var VICINI = (function () {
   return Function("return " + c.slice(a + "var PROVA_ANCHE = ".length, b + 1))();
 })();
 giochi.forEach(function (g) { g.t.descr = conN(g.t.descr); });
+if (LANCIO) { T.tutti.descr = T.lancio.tutti.split("{K}").join(K); T.ingresso.descr = T.lancio.ingresso.split("{K}").join(K); }
 T.tutti.descr = conN(T.tutti.descr); T.ingresso.descr = conN(T.ingresso.descr);
 var pubblici = giochi.filter(function (g) { return !IN_ATTESA[g.id]; });   // quelli che vanno online (gli altri: sito-in-attesa/)
+// 🚀 quelli da mostrare nelle vetrine (da acceso solo i giochi in vista, nell'ordine dell'app) e quelli in arrivo
+function inArrivo(g) { return LANCIO && IN_VISTA.indexOf(g.id) < 0; }
+var vetrinabili = LANCIO ? IN_VISTA.map(function (id) { return pubblici.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean) : pubblici;
 visibili.forEach(function (id) { if (!giochi.some(function (g) { return g.id === id; })) throw new Error("Il gioco " + id + " è visibile ma non ha il suo posto in PAGINE (fai-pagine.js)"); });
 
 // ---- aiuti per l'HTML ----
@@ -136,30 +160,41 @@ function fatti(g) {
   return '  <ul class="gc-fatti">' + l.map(function (x) { return "<li>" + h(x) + "</li>"; }).join("") + "</ul>\n";
 }
 // (7 dic 2026) &da=g: l'app sa che si arriva da una pagina per Google e in «Come giocate?» mette «🎮 Tutti i giochi»
-function gioca(g, testo) { return '<a class="gc-gioca" href="/#gioco=' + g.id + '&amp;da=g">' + h(testo || "▶ Gioca ora") + "</a>"; }
+function gioca(g, testo) { if (inArrivo(g)) return '<a class="gc-gioca" href="/">▶ Apri Revel House</a>'; return '<a class="gc-gioca" href="/#gioco=' + g.id + '&amp;da=g">' + h(testo || "▶ Gioca ora") + "</a>"; }
 // ▶ (7 dic 2026) «Gioca subito contro il Bot»: il link porta il modo (&modo=bot), l'app salta «Come giocate?» e parte con le regole
 // di sempre (chi apre per la prima volta passa prima dall'ingresso). Solo i giochi col modo Bot (mai Parole in Codice: il suo è «Prova da solo»)
 function modoBot(g) { return g.id === "ordine" ? null : (g.s.modi || []).filter(function (m) { return !m.soloPer && !m.amici && /^bot/.test(m.modo); })[0] || null; }
 function giocaBot(g) {
-  var m = modoBot(g); if (!m) return "";
+  var m = modoBot(g); if (!m || inArrivo(g)) return "";
   return '<a class="gc-gioca gc-bot" href="/#gioco=' + g.id + "&amp;modo=" + m.modo + '&amp;da=g">▶ Gioca subito ' + (/i Bot/.test(m.nome) ? "contro i Bot" : "contro il Bot") + "</a>";
 }
 // 🎮 (7 dic 2026) la striscia sotto «Gioca ora»: «più di N giochi» e le copertine che scorrono (prima i vicini, poi i più amati), poi «Vedi tutti ›»
 function vetrina(g) {
   var l = [], dentro = {}; dentro[g.id] = 1;
   function metti(x) { if (x && !dentro[x.id] && l.length < 9) { l.push(x); dentro[x.id] = 1; } }
-  (VICINI[g.id] || []).forEach(function (id) { metti(pubblici.filter(function (x) { return x.id === id; })[0]); });
-  pubblici.filter(function (x) { return x.cat === g.cat; }).slice(0, 3).forEach(metti);
-  pubblici.forEach(metti);
+  (VICINI[g.id] || []).forEach(function (id) { metti(vetrinabili.filter(function (x) { return x.id === id; })[0]); });
+  vetrinabili.filter(function (x) { return x.cat === g.cat; }).slice(0, 3).forEach(metti);
+  vetrinabili.forEach(metti);
   return '  <section class="gc-vetrina" aria-label="Altri giochi di Revel House">\n    <p class="gc-vetrina-tit">' + h(FRASE_N) + "</p>\n" +
     '    <div class="gc-scorri">' + l.map(function (x) { return scheda(x, false); }).join("") + '<a class="gc-scorri-tutti" href="/giochi/">Vedi tutti ›</a></div>\n  </section>\n';
+}
+
+// 🚀 «🔜 Arriva presto: intanto prova…» con 4 giochi in vista (prima quelli vicini) (solo da acceso, sui giochi in arrivo)
+function avvisoArrivo(g) {
+  if (!inArrivo(g)) return "";
+  var l = [], dentro = {};
+  function metti(x) { if (x && !dentro[x.id] && l.length < 4) { l.push(x); dentro[x.id] = 1; } }
+  (VICINI[g.id] || []).forEach(function (id) { metti(vetrinabili.filter(function (x) { return x.id === id; })[0]); });
+  vetrinabili.filter(function (x) { return x.cat === g.cat; }).forEach(metti); vetrinabili.forEach(metti);
+  return '  <section class="gc-arrivo" aria-label="In arrivo">\n    <p class="gc-arrivo-tit">🔜 ' + h(g.nome) + " arriva presto: intanto prova…</p>\n" +
+    '    <div class="gc-griglia">' + l.map(function (x) { return scheda(x); }).join("") + "</div>\n  </section>\n";
 }
 
 // ---- la pagina di ogni gioco ----
 ["sito/giochi", "sito-in-attesa"].forEach(function (d) { fs.rmSync(path.join(R, d), { recursive: true, force: true }); });   // (via le pagine vecchie)
 giochi.forEach(function (g, i) {
   var t = g.t, url = SITO + g.url;
-  var altri = pubblici.filter(function (x) { return x !== g && x.cat === g.cat; }).concat(pubblici.filter(function (x) { return x !== g && x.cat !== g.cat; })).slice(0, 6);
+  var altri = vetrinabili.filter(function (x) { return x !== g && x.cat === g.cat; }).concat(vetrinabili.filter(function (x) { return x !== g && x.cat !== g.cat; })).slice(0, 6);
   var dati = [
     { "@context": "https://schema.org", "@type": "Game", name: g.nome, description: t.descr, url: url, inLanguage: "it",
       image: SITO + (g.foto || "/app/anteprima.png"), numberOfPlayers: { "@type": "QuantitativeValue", minValue: g.min, maxValue: g.max },
@@ -170,9 +205,9 @@ giochi.forEach(function (g, i) {
       { "@type": "ListItem", position: 3, name: g.nome, item: url }] }
   ];
   var html = testa({ titolo: t.titolo + " · Revel House", ogTitolo: g.nome + " · Revel House", descr: t.descr, url: g.url, foto: g.foto, extra: ld(dati) + "\n" }) +
-    '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="/#gioco=' + g.id + '&amp;da=g">▶ Gioca</a>\n  </header>\n' +
+    '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="' + (inArrivo(g) ? "/" : "/#gioco=" + g.id + "&amp;da=g") + '">▶ Gioca</a>\n  </header>\n' +
     '  <nav class="gc-briciole" aria-label="Dove sei"><a href="/">Revel House</a> › <a href="/giochi/">Giochi</a> › <span>' + h(g.nome) + "</span></nav>\n" +
-    "  <h1>" + h(t.h1) + "</h1>\n" +
+    "  <h1>" + h(t.h1) + "</h1>\n" + avvisoArrivo(g) +
     (g.foto ? '  <figure class="gc-foto"><img src="' + g.foto + '" alt="' + h(g.nome) + ': la copertina del gioco" width="800" height="500" fetchpriority="high"></figure>\n'
             : '  <figure class="gc-foto gc-foto-senza"><span aria-hidden="true">' + h(g.icona) + "</span></figure>\n") +
     (modoBot(g) ? '  <div class="gc-due">' + gioca(g) + giocaBot(g) + "</div>\n" : "  " + gioca(g) + "\n") + '  <p class="gc-sotto"><span class="gc-tel">Si apre subito sul telefono: niente da scaricare.</span><span class="gc-pc">Si gioca dal browser, anche dal computer: gli amici entrano dal loro telefono.</span></p>\n' +
@@ -192,9 +227,11 @@ giochi.forEach(function (g, i) {
   var t = T.tutti, url = "/giochi/";
   var dati = { "@context": "https://schema.org", "@type": "ItemList", name: t.h1, itemListElement: pubblici.map(function (g, i) { return { "@type": "ListItem", position: i + 1, name: g.nome, url: SITO + g.url }; }) };
   var gruppi = T.categorie.map(function (c) {
-    var l = pubblici.filter(function (g) { return g.cat === c.id; }); if (!l.length) return "";
+    var l = vetrinabili.filter(function (g) { return g.cat === c.id; }); if (!l.length) return "";
     return '  <section class="gc-cat">\n    <h2>' + h(c.nome) + '</h2>\n    <p class="tenue">' + h(c.sotto) + '</p>\n    <div class="gc-griglia">' + l.map(function (g) { return scheda(g, false); }).join("") + "</div>\n  </section>\n";
   }).join("");
+  var arrivo = pubblici.filter(inArrivo);
+  if (arrivo.length) gruppi += '  <section class="gc-cat">\n    <h2>🔜 Altri giochi in arrivo</h2>\n    <p class="tenue">Li stiamo rifinendo: arrivano presto</p>\n    <div class="gc-griglia">' + arrivo.map(function (g) { return scheda(g, false); }).join("") + "</div>\n  </section>\n";
   var html = testa({ titolo: t.titolo + " · Revel House", descr: t.descr, url: url, extra: ld(dati) + "\n" }) +
     '<body>\n<main class="pg gc">\n  <header class="pg-testa">\n    ' + MARCHIO + '\n    <a class="pg-torna" href="/">▶ Gioca</a>\n  </header>\n' +
     "  <h1>" + h(t.h1) + '</h1>\n  <p class="pg-intro">' + h(t.intro) + '</p>\n  <p class="gc-vetrina-tit">' + h(FRASE_N) + "</p>\n  " + '<a class="gc-gioca" href="/">▶ Apri Revel House</a>\n' +
@@ -215,7 +252,7 @@ giochi.forEach(function (g, i) {
     '<script>document.documentElement.classList.add("sg-js")</script>\n' +
     "<style>.sg-js #sito{display:none!important}#sito{max-width:720px;margin:0 auto;padding:24px 16px 40px;color:#f4f5fb;background:#0d1020;font:16px/1.55 system-ui,sans-serif}#sito a{color:#ff6d97}#sito h1{font-size:1.7rem;line-height:1.2}#sito li{margin:0 0 8px}</style>\n" +
     '<div id="sito">\n  <h1>' + h(I.h1) + "</h1>\n  <p>" + h(FRASE_N) + "</p>\n" + I.p.map(function (p) { return "  <p>" + h(p) + "</p>\n"; }).join("") +
-    "  <h2>I giochi</h2>\n  <ul>\n" + pubblici.map(function (g) { return '    <li><a href="' + g.url + '">' + h(g.nome) + "</a> · " + h(g.t.intro.split(/(?<=[.!?])\s/)[0]) + "</li>\n"; }).join("") +
+    "  <h2>I giochi</h2>\n  <ul>\n" + vetrinabili.concat(pubblici.filter(inArrivo)).map(function (g) { return '    <li><a href="' + g.url + '">' + h(g.nome) + "</a>" + (inArrivo(g) ? " (in arrivo)" : "") + " · " + h(g.t.intro.split(/(?<=[.!?])\s/)[0]) + "</li>\n"; }).join("") +
     '  </ul>\n  <p><a href="/giochi/">Tutti i giochi</a> · <a href="/privacy.html">Privacy</a> · <a href="/regole.html">Regole d\'uso</a> · <a href="/crediti.html">Crediti</a></p>\n</div>\n' +
     ld(dati) + "\n";
   scrivi("app/ingresso.html", s);
@@ -236,4 +273,4 @@ giochi.forEach(function (g, i) {
   scrivi("sito/robots.txt", "# Revel House: tutto si può leggere, tranne i pezzi di pagina che l'app usa per costruirsi\nUser-agent: *\nDisallow: /app/testa.html\nDisallow: /app/ingresso.html\n\nSitemap: " + SITO + "/sitemap.xml\n");
 })();
 
-console.log("Fatte " + pubblici.length + " pagine dei giochi (più " + (giochi.length - pubblici.length) + " in attesa in sito-in-attesa/), la pagina di tutti i giochi, sitemap.xml (" + (pubblici.length + 5) + " indirizzi), robots.txt e app/ingresso.html");
+console.log((LANCIO ? "🚀 LANCIO ACCESO: " + K + " giochi in vista. " : "") + "Fatte " + pubblici.length + " pagine dei giochi (più " + (giochi.length - pubblici.length) + " in attesa in sito-in-attesa/), la pagina di tutti i giochi, sitemap.xml (" + (pubblici.length + 5) + " indirizzi), robots.txt e app/ingresso.html");
