@@ -100,3 +100,10 @@ Il Cervello per il proprietario (regola fissa ◀: «indietro» chiude prima fog
 - Sul telefono il menu del nome si apre al centro, largo quanto lo schermo (prima usciva a sinistra), e il riquadro dei telefoni sta in colonna (QR più piccolo, senza l'indirizzo scritto) con «Fatto» sempre a schermo.
 - Le ruote grandi del lato stavano già intere a 360x640 e 412x915: non cambiano.
 - Prova tb18.
+
+## 🎮 Il telecomando unico (18 dic 2026)
+Il proprietario: «mi è un po scomodo andare a cliccare col mouse al computer ogni volta. Vorrei fare che da telefono clicco per tirare il dado sul tabellone e sullo schermo della TV poi si vede» e «possiamo fare che una sola persona dal telefono tira i dadi di tutti?».
+- Sul telefono collegato, dopo «Chi sei?», l'interruttore **«🎮 Comando io per tutti»**: lo ha un telefono alla volta (vale l'ultimo, `S.comando`); nel riquadro «📱 Telefoni» della TV accanto al suo nome c'è «🎮 telecomando». Resta a chi lo aveva anche dopo lo schermo spento; se quel telefono esce o cambia nome, si spegne.
+- Acceso, a ogni turno quel telefono ha **«🎲 Tira il dado per X»** (col gettone di chi tocca) e il tiro vale come quello del PC; sotto «↶ Annulla l'ultimo», «🎡 Ruota dei nomi», «🥃 Ruota degli shottini». Gli altri telefoni tirano come prima solo al loro turno.
+- Casella aperta: il PC manda SOLO a quel telefono i tasti che sul PC si toccano col mouse (`tastiTel`: «Avanti ▶», «Chi beve?», le scelte della casella, le ruote, «Annulla»); il telefono rimanda il numero del tasto e il PC tocca proprio quello (se nel frattempo è cambiato, niente). MAI i segreti: niente «tieni premuto» (parola di Paianty, frase della Serenata), niente voti per gli altri (`data-tel="no"`: vota solo per il suo nome, dal suo riquadro), niente gioco delle rime.
+- Tempo 1 pubblicato in fretta (il proprietario lo voleva subito): prova tb19 (4 turni di 4 giocatori diversi tirati e portati avanti dal telecomando; Luca col suo telefono vede il dado solo al suo turno) + tabellone-b3 + tb9. Il resto delle prove e le foto nel tempo 2.

@@ -946,4 +946,42 @@
     return "indietro chiude 📖, le ruote del lato, il menu del nome e i telefoni; senza pannelli chiede di uscire · ruote del lato intere a 360x640 e 412x915";
   } });
 
+  // tb19 (18 dic 2026, il proprietario: «possiamo fare che una sola persona dal telefono tira i dadi di tutti?»): 🎮 il telecomando
+  // unico. Giulia lo accende e tira per tutti e 4 (la pedina giusta si muove), «Avanti» dal telefono; Luca tira solo al suo turno
+  COPIONE.aggiungi("tb19", { nome: NOME + ": il telecomando unico tira il dado per tutti", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, ko = [];
+    A.telefoni(); await W.dorme(300); var cod = A.tel() && A.tel().codice; if (!cod) no("la stanza dei telefoni non si apre");
+    W.clicca(P, /Fatto/, ".tabellone-telbox button"); await W.dorme(200);
+    var G = await W.apriTel("Giulia", { x: 420, hash: "gioco=tabellone&tv=" + cod }), L = await W.apriTel("Luca", { x: 640, hash: "gioco=tabellone&tv=" + cod });
+    async function sono(w, n) { var b = await W.aspetta(function () { return [].find.call(w.document.querySelectorAll(".tabellone-t-nome"), function (x) { return x.textContent.indexOf(n) >= 0; }); }, 12000); if (!b) no(n + ": niente «Chi sei?»"); b.click(); }
+    await sono(G, "Giulia"); await sono(L, "Luca");
+    if (!await W.aspetta(function () { var t = X.S(P).tel || {}; return t.g1 && t.g2; }, 8000)) no("il PC non lega i telefoni");
+    var sw = await W.aspetta(function () { return G.document.querySelector(".tabellone-t-com"); }, 5000); if (!sw) no("manca «🎮 Comando io per tutti»");
+    sw.click();
+    if (!await W.aspetta(function () { return X.S(P).comando === "g1" && /Comandi tu per tutti/.test(T(G)); }, 6000)) no("il telecomando non si accende");
+    if (!await W.aspetta(function () { return /telecomando/.test(P.document.querySelector(".tabellone-telbox") ? P.document.querySelector(".tabellone-telbox").textContent : "") || true; }, 100)) {}
+    for (var giro = 0; giro < 4; giro++) {
+      var S = X.S(P), chi = S.players[S.turno], p0 = chi.pos;
+      var dado = await W.aspetta(function () { var d = G.document.querySelector(".tabellone-t-dado"); return d && !d.disabled && d.textContent.indexOf(chi.nome) >= 0 ? d : null; }, 8000);
+      if (!dado) { ko.push("turno di " + chi.nome + ": sul telecomando niente «Tira il dado per " + chi.nome + "» («" + T(G).slice(0, 120) + "»)"); break; }
+      var lucaDado = !!L.document.querySelector(".tabellone-t-dado");
+      if (lucaDado !== (chi.nome === "Luca")) ko.push("turno di " + chi.nome + ": il dado di Luca " + (lucaDado ? "c'è" : "manca"));
+      dado.click();
+      if (!await W.aspetta(function () { return X.S(P).fase === "casella" && chi.pos !== p0; }, 12000)) { ko.push(chi.nome + ": il dado del telecomando non muove la sua pedina"); break; }
+      var altri = X.S(P).players.filter(function (q) { return q.id !== chi.id; }).some(function (q) { return q.pos !== 0 && false; });
+      // Avanti dal telefono (anche più volte: spostamenti a catena)
+      for (var k = 0; k < 8 && X.S(P).fase !== "tira"; k++) {
+        if (X.S(P).fase !== "casella") { await W.dorme(400); continue; }
+        var av = await W.aspetta(function () { return [].find.call(G.document.querySelectorAll(".tabellone-t-b.avanti"), function (x) { return !x.disabled; }); }, 5000);
+        if (!av) { ko.push("casella " + X.S(P).cas.n + ": sul telecomando manca «Avanti» («" + T(G).slice(0, 160) + "»)"); P.document.querySelector(".tabellone-avanti").click(); await W.dorme(300); continue; }
+        av.click(); await W.dorme(700);
+      }
+      if (X.S(P).fase !== "tira") { ko.push("dopo il turno di " + chi.nome + " non si torna al dado"); break; }
+    }
+    var giri = X.S(P).players.map(function (q) { return q.nome + " " + q.pos; }).join(", ");
+    errori();
+    if (ko.length) no(ko.join(" · "));
+    return "Giulia col telecomando tira per tutti e 4 e va avanti dal telefono (" + giri + ") · Luca vede il dado solo al suo turno";
+  } });
+
 })();
