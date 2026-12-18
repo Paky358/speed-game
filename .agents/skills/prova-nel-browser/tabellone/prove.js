@@ -984,4 +984,68 @@
     return "Giulia col telecomando tira per tutti e 4 e va avanti dal telefono (" + giri + ") · Luca vede il dado solo al suo turno";
   } });
 
+  // tb20 (18 dic 2026): 🎮 una serata col telecomando, senza un clic sul PC: 10 turni di 4, con «Chi beve?» (Re te gui), il voto
+  // (il telecomando vota solo per sé), Paianty (la parola NON gli arriva se non tocca a lui); il telefono a 360x640 non scorre
+  COPIONE.aggiungi("tb20", { nome: NOME + ": 10 turni col telecomando, senza mouse", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, ko = [], dove = [], scorre = 0, scorreDove = "";
+    A.telefoni(); await W.dorme(300); var cod = A.tel() && A.tel().codice;
+    P.__tabellone.fai({ t: "set", set: {} }); var tb = P.document.querySelector(".tabellone-telbox.su"); if (tb) [].find.call(tb.querySelectorAll("button"), function (x) { return /Fatto/.test(x.textContent); }).click();   // (il riquadro dei telefoni: chiuso dal suo tasto, come col telecomando)
+    var G = await W.apriTel("Giulia", { x: 420, hash: "gioco=tabellone&tv=" + cod }), L = await W.apriTel("Luca", { x: 640, hash: "gioco=tabellone&tv=" + cod });
+    var fg = document.getElementById("tel-Giulia"); fg.style.width = "360px"; fg.style.height = "640px";
+    async function sono(w, n) { var b = await W.aspetta(function () { return [].find.call(w.document.querySelectorAll(".tabellone-t-nome"), function (x) { return x.textContent.indexOf(n) >= 0; }); }, 12000); if (!b) no(n + ": niente «Chi sei?»"); b.click(); }
+    await sono(G, "Giulia"); await sono(L, "Luca");
+    (await W.aspetta(function () { return G.document.querySelector(".tabellone-t-com"); }, 6000)).click();
+    if (!await W.aspetta(function () { return X.S(P).comando === "g1"; }, 6000)) no("il telecomando non si accende");
+    // nessun clic sul PC da qui in poi: conto i clic veri nella finestra del PC
+    var clicPC = 0; P.document.addEventListener("click", function (e) { if (e.isTrusted) clicPC++; }, true);
+    function misura(cosa) { var d = G.document.scrollingElement, o = d.scrollHeight - G.innerHeight; if (o > scorre) { scorre = o; scorreDove = cosa; } }
+    function tasti() { return [].filter.call(G.document.querySelectorAll(".tabellone-t-b"), function (x) { return !x.disabled; }); }
+    async function tocca(re, cosa) { var b = await W.aspetta(function () { return tasti().filter(function (x) { return re.test(x.textContent); })[0]; }, 6000); if (!b) { ko.push(cosa + ": sul telecomando manca «" + re.source + "» («" + T(G).slice(0, 200) + "»)"); return false; } misura(cosa); b.click(); await W.dorme(500); return true; }
+    async function finoAlDado() { for (var k = 0; k < 10 && X.S(P).fase !== "tira"; k++) { if (X.S(P).fase === "cammina") { await W.dorme(400); continue; } if (!await tocca(/Avanti|La sfida della casella|Passa il turno/, "casella " + (X.S(P).cas && X.S(P).cas.n))) return; } }
+    var forzate = { 1: 39, 3: 42, 5: 12, 7: 3, 8: 27 };   // (turno → casella: Re te gui, Voto segreto, Paianty con Paky, President e Democrazia: i più tasti)
+    for (var giro = 0; giro < 10; giro++) {
+      var S = X.S(P), chi = S.players[S.turno];
+      if (forzate[giro]) {
+        if (giro === 5) { S.turno = 0; chi = S.players[0]; }
+        A.vai(forzate[giro]); await W.dorme(500);
+      } else {
+        var dado = await W.aspetta(function () { var d = G.document.querySelector(".tabellone-t-dado"); return d && !d.disabled && d.textContent.indexOf(chi.nome) >= 0 ? d : null; }, 8000);
+        if (!dado) { ko.push("turno " + (giro + 1) + " (" + chi.nome + "): niente dado sul telecomando"); break; }
+        misura("il dado"); dado.click();
+        if (!await W.aspetta(function () { return X.S(P).fase === "casella"; }, 15000)) { ko.push("turno " + (giro + 1) + ": la casella non si apre"); break; }
+        await W.dorme(400);
+      }
+      var c = X.S(P).cas, k = c && sfidaK(c);
+      dove.push(chi.nome + "→" + (c ? c.n : "?"));
+      if (giro === 1) {   // «Chi beve?»: il tasto pronto e un nome
+        var s0 = X.S(P).players[1].shot; await tocca(/Re te gui|beve 4/, "Re te gui"); await tocca(/^Giulia \+1/, "Chi beve?");
+        if (X.S(P).players[1].shot - s0 < 1) ko.push("Chi beve? dal telecomando: Giulia non beve");
+      } else if (giro === 3) {   // il voto: Giulia vota per sé dal suo riquadro, Luca dal suo telefono, poi «Svela» dal telecomando
+        var mv = await W.aspetta(function () { return G.document.querySelector(".tabellone-t-mio-voto"); }, 6000); if (!mv) ko.push("il telecomando non può votare per sé");
+        else { misura("il voto"); [].find.call(mv.querySelectorAll("button"), function (x) { return /Marco/.test(x.textContent); }).click(); }
+        var lv = await W.aspetta(function () { return [].find.call(L.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Marco/.test(x.textContent); }); }, 6000); if (lv) lv.click();
+        if (!await W.aspetta(function () { var v = X.S(P).cas.d.voti || {}; return v.g1 && v.g2; }, 6000)) ko.push("i voti dai telefoni non arrivano");
+        if (tasti().some(function (x) { return /^Sono |^Salta |Vota dal PC/.test(x.textContent); })) ko.push("sul telecomando ci sono i voti degli altri");
+        await tocca(/Svela/, "il voto"); await tocca(/Beve Marco/, "il voto");
+      } else if (giro === 5) {   // Paianty di Paky: la parola NON arriva al telecomando
+        await tocca(/Pesca la parola/, "Paianty");
+        var par = X.S(P).cas.d.parola; await W.dorme(800);
+        if (par && G.document.body.textContent.indexOf(par) >= 0) ko.push("la parola di Paianty arriva al telecomando («" + par + "»)");
+        await tocca(/Via/, "Paianty"); await tocca(/Hanno capito/, "Paianty");
+      } else {   // le altre: un nome di «Chi beve?», se c'è
+        await W.dorme(300); misura("casella " + (c && c.n));
+        var nm = tasti().filter(function (x) { return x.classList.contains("nome"); })[0]; if (nm) { nm.click(); await W.dorme(400); }
+      }
+      await finoAlDado();
+      if (X.S(P).fase !== "tira" && X.S(P).fase !== "fine") { ko.push("turno " + (giro + 1) + ": non si torna al dado (" + X.S(P).fase + ")"); break; }
+      if (X.S(P).fase === "fine") break;
+    }
+    if (clicPC) ko.push(clicPC + " clic sul PC");
+    if (scorre > 2) ko.push("il telecomando a 360x640 scorre di " + scorre + " punti (" + scorreDove + ")");
+    errori();
+    if (ko.length) no(ko.join(" · "));
+    return "10 turni senza mouse: " + dove.join(", ") + " · Chi beve, voto (solo il suo), Paianty senza parola · a 360x640 non scorre";
+  } });
+  function sfidaK(c) { return c.k; }
+
 })();

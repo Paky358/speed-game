@@ -496,6 +496,7 @@
         var g = "tasto", tx = (b.textContent || "").replace(/\s+/g, " ").trim(), al = b.getAttribute("aria-label") || "";
         if (b.classList.contains("tabellone-tes")) { g = "nome"; var tn = b.querySelector(".tabellone-tnome"), tc = b.querySelector(".tabellone-tn"); tx = (tn ? tn.textContent : tx) + " +1" + (tc ? " · 🥃" + tc.textContent : ""); }
         else if (b.classList.contains("tabellone-meno") || b.classList.contains("tabellone-nb-meno")) { g = "meno"; tx = "−"; }
+        else if (b.closest(".tabellone-arg")) g = "corto";   // (argomenti e temi: tanti, corti, in griglia fitta)
         else if (b.classList.contains("tabellone-nb")) { g = "nome"; tx = tx.replace(/−$/, "").trim(); }
         else if (b.classList.contains("tabellone-avanti")) g = "avanti";
         else if (b.classList.contains("tabellone-annulla")) g = "piccolo";
@@ -1637,11 +1638,12 @@
     }
     // 🎮 il telecomando: il dado di chiunque, e la casella coi tasti del PC (arrivano col messaggio «com», solo a questo telefono)
     function comando(me, chiTocca, v, msg) {
-      var vm = T.vm;
-      if (v && !v.fatto && !(v.demo && !v.tema) && (v.votati || []).indexOf(me) < 0) {   // (il mio voto, segreto: solo per me)
+      var vm = T.vm, mioVoto = false;
+      if (v && !v.fatto && !(v.demo && !v.tema) && (v.votati || []).indexOf(me) < 0) {
+        mioVoto = true;   // (il mio voto, segreto: solo per me)
         var gv = el("div", { class: "tabellone-t-nomi piccoli" + (v.demo ? " due" : "") });
         if (v.demo) v.opz.forEach(function (o, i) { gv.appendChild(el("button", { class: "tabellone-t-nome", onclick: function () { invia({ t: "vota", per: i + 1 }); vibra(20); } }, [el("b", { text: o })])); });
-        else vm.players.forEach(function (p) { gv.appendChild(el("button", { class: "tabellone-t-nome", onclick: function () { invia({ t: "vota", per: p.id }); vibra(20); } }, [disco(p.gt, 28), el("b", { text: p.nome })])); });
+        else vm.players.forEach(function (p) { gv.appendChild(el("button", { class: "tabellone-t-nome", onclick: function () { invia({ t: "vota", per: p.id }); vibra(20); } }, [disco(p.gt, 22), el("b", { text: p.nome })])); });
         box.appendChild(el("div", { class: "tabellone-t-mio-voto" }, [el("b", { text: v.demo ? "🗳️ Il tuo voto: " + v.tema : "🤫 Il tuo voto: chi vuoi far bere?" }), gv]));
       }
       if (vm.f === "tira" && !vm.ruota) {
@@ -1660,9 +1662,10 @@
       var corpo = el("div", { class: "tabellone-t-tasti" }), piede = el("div", { class: "tabellone-t-riga piede" }), griglia = null, ultimo = null;
       L.forEach(function (x, i) {
         function clic() { invia({ t: "clic", k: k, i: i }); vibra(15); }
+        if (mioVoto && (x.g === "nome" || x.g === "meno")) return;   // (prima il mio voto: «Chi beve?» dopo, così sta tutto senza scorrere)
         if (x.g === "meno") { if (ultimo) ultimo.appendChild(el("span", { class: "tabellone-t-meno", role: "button", "aria-label": "Togli uno shottino", text: "−", onclick: function (e) { e.stopPropagation(); clic(); } })); return; }
         var b = el("button", { class: "tabellone-t-b " + x.g + (x.s ? " scelto" : ""), text: x.tx, onclick: clic });
-        if (x.g === "nome") { if (!griglia) { griglia = el("div", { class: "tabellone-t-griglia" }); corpo.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
+        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" : "") }); griglia._g = x.g; corpo.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
         griglia = null; ultimo = null;
         if (x.g === "avanti" || x.g === "piccolo") piede.appendChild(b); else corpo.appendChild(b);
       });
@@ -1838,14 +1841,14 @@
       ".tabellone-avanti{width:auto!important;min-width:220px;margin:0!important;font-size:1.2em!important}",
       // 🎮 il telecomando unico (18 dic 2026): l'interruttore, il dado per chiunque, i tasti della casella (niente scorrimento a 360x640)
       ".tabellone-t-com{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;border-radius:16px;border:1px dashed var(--o-filo-oro);background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}.tabellone-t-com b{font-size:1.05em}.tabellone-t-com small{opacity:.7;font-weight:700}" +
-      ".tabellone-t-com.su{border:2px solid var(--n-lampone);background:var(--o-carta-viva)}" +
-      ".tabellone-tel .tabellone-t:has(.tabellone-t-com.su){gap:8px}.tabellone-t:has(.tabellone-t-com.su) .tabellone-t-dado{min-height:200px}.tabellone-t-dado .tabellone-disco{display:block}" +
+      ".tabellone-t-com.su{border:2px solid var(--n-lampone);background:var(--o-carta-viva);padding:6px 12px;flex-direction:row;align-items:baseline;gap:8px}.tabellone-t-com.su small{font-size:.8em}" +
+      ".tabellone-tel .tabellone-t:has(.tabellone-t-com.su){gap:6px;min-height:calc(var(--alt,100dvh) - 56px);padding-bottom:8px}.tabellone-t:has(.tabellone-t-com.su) .tabellone-t-dado{min-height:160px}.tabellone-t-dado .tabellone-disco{display:block}" +
       ".tabellone-t-riga{display:flex;gap:6px}.tabellone-t-riga>*{flex:1}.tabellone-t-pic{padding:10px 6px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.85em;font-weight:800;cursor:pointer}" +
       ".tabellone-t-cas{display:flex;align-items:center;gap:8px;font-size:1.05em}.tabellone-t-cas span{font-size:1.6em}.tabellone-t-cas small{margin-left:auto;font-weight:800;opacity:.8}" +
-      ".tabellone-t-tasti{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}" +
-      ".tabellone-t-b{position:relative;padding:10px 12px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.95em;font-weight:800;text-align:center;cursor:pointer;line-height:1.2}" +
+      ".tabellone-t-tasti{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.tabellone-t-tasti>.tabellone-t-b{flex:1 1 40%;min-width:0}.tabellone-t-tasti>.tabellone-t-griglia{flex:1 1 100%}.tabellone-t-griglia.corti{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tabellone-t-griglia.corti .tabellone-t-b{padding:5px 3px;font-size:.76em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".tabellone-t-b{position:relative;padding:8px 10px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.95em;font-weight:800;text-align:center;cursor:pointer;line-height:1.2}" +
       ".tabellone-t-b.forte{border:2px solid var(--n-lampone)}.tabellone-t-b.scelto{background:var(--o-carta-viva);border-color:var(--n-lampone)}" +
-      ".tabellone-t-griglia{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tabellone-t-griglia .tabellone-t-b{padding:8px 26px 8px 8px;font-size:.88em;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".tabellone-t-griglia{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tabellone-t-griglia .tabellone-t-b{padding:6px 26px 6px 8px;font-size:.88em;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".tabellone-t-meno{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}" +
       ".tabellone-t-riga.piede .tabellone-t-b.avanti{flex:2;background:var(--n-lampone);border-color:var(--n-lampone);font-size:1.1em}.tabellone-t-riga.piede .tabellone-t-b.piccolo{font-size:.85em}" +
       ".tabellone-t-mio-voto{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;border:2px solid var(--n-lampone)}.tabellone-t-nomi.piccoli{gap:6px}.tabellone-t-nomi.piccoli .tabellone-t-nome{min-height:0;padding:6px;flex-direction:row;font-size:.95em}",
