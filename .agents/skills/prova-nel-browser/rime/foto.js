@@ -83,8 +83,8 @@ async function turno() {
       }, [colpo]);
     }
     async function riparti() { await ev(async () => { const r = window.finestra("Paky").__rime; await window.finestra("Paky").AudioContext.prototype.resume.call(r.ctx); }); }
-    await fermaA(1.4); await due("03-conto-alla-rovescia"); await riparti();
-    // il foglio di una barra: la barra 2 (colpi 8-12) a ogni mezzo colpo, a 360x640
+    await fermaA(5.4); await due("03-conto-alla-rovescia"); await riparti();
+    // il foglio di una barra: la prima con le parole, dopo le 2 d'attesa (colpi 8-12) a ogni mezzo colpo, a 360x640
     const fot = [];
     for (let k = 0; k <= 8; k++) {
       const b = await fermaA(8 + k * 0.5);
@@ -92,9 +92,9 @@ async function turno() {
       await scatta(f, 360, 640); fot.push({ f, b });
       await riparti();
     }
-    await fermaA(4 + 4 * 5 + 1.3); await due("04-griglia-a-meta"); await riparti();
+    await fermaA(8 + 4 * 5 + 1.3); await due("04-griglia-a-meta"); await riparti();
     // il cambio di turno: Luca comincia alla barra 5 (2 a testa: Paky 1-2, Giulia 3-4, Luca 5-6) = colpo 4 + 16 → nome in grande al 19,5
-    await fermaA(4 + 4 * 8 - 0.6); await due("05-cambio-turno"); await riparti();
+    await fermaA(8 + 4 * 8 - 0.6); await due("05-cambio-turno"); await riparti();
     await ev(async () => { const P = window.finestra("Paky"); for (let i = 0; i < 400 && !P.document.querySelector(".rime-numeri"); i++) await new Promise(r => setTimeout(r, 250)); });
     await dorme(600);
     await due("06-riepilogo");

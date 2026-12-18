@@ -162,8 +162,25 @@
     tocca(P, bf);
     if (!await W.aspetta(function () { return url; }, 10000)) no("la foto per WhatsApp non si fa");
     W.__fotoMemata = url;
+    // 📥 «Salva tutti» (16 dic 2026): tutti i meme della partita, uno per foto
+    var nTutti = (fin.tutti || []).length, presi = null;
+    if (nTutti < 3 * 3) no("a fine partita mancano i meme della partita (" + nTutti + ")");
+    P.__MEMATA.tuttiFinti = function (fs) { presi = fs; };
+    var bs = null;
+    if (!await W.aspetta(function () { bs = [].filter.call(P.document.querySelectorAll("button.me-salva"), function (b) { return /Salva tutti/.test(b.textContent); })[0]; return bs; }, 20000)) no("«📥 Salva tutti» non diventa pronto");
+    tocca(P, bs);
+    if (!await W.aspetta(function () { return presi; }, 5000)) no("«📥 Salva tutti» non manda le foto");
+    if (presi.length !== nTutti) no("«📥 Salva tutti»: " + presi.length + " foto su " + nTutti + " meme");
+    // 🔍 il meme della serata si apre a tutto schermo e si chiude col ✕
+    var mz = P.document.querySelector(".me-serata .me-meme"); mz.click();
+    if (!await W.aspetta(function () { var g = P.document.querySelector(".me-grande .me-img"); return g && g.naturalWidth > 0; }, 5000)) no("il meme della serata non si apre grande");
+    var qg = P.document.querySelector(".me-grande .me-quadro").getBoundingClientRect(), qp = P.document.querySelector(".me-serata .me-quadro").getBoundingClientRect();
+    if (qg.width * qg.height < qp.width * qp.height * 1.3) no("il meme grande non è più grande (" + Math.round(qg.width) + "x" + Math.round(qg.height) + " contro " + Math.round(qp.width) + "x" + Math.round(qp.height) + ")");
+    P.document.querySelector(".me-grande-x").click(); await W.dorme(200);
+    if (P.document.querySelector(".me-grande")) no("il ✕ non chiude il meme grande");
+    if (!presi.every(function (x) { return x.type === "image/jpeg" && x.size > 20000 && /^memata-\d\d-round\d-/.test(x.name); })) no("«📥 Salva tutti»: foto sbagliate " + presi.map(function (x) { return x.name + " " + x.size; }).join(", "));
     if (!await W.aspetta(function () { return A.tastiFineDi(P) && A.tastiFineDi(G); }, 5000)) no("a fine partita mancano i tasti del core");
-    return "4 giocatori, 3 round (l'ultimo uguale per tutti: " + uguale + "); voto anonimo, " + n4 + " meme per round; primo round a " + top.nome + " (+" + top.pt + ", vibrato); punti dopo il primo " + JSON.stringify(p1) + "; meme della serata di " + fin.serata.nome + " (" + fin.serata.pt + "); foto " + Math.round(url.length / 1024) + " KB";
+    return "4 giocatori, 3 round (l'ultimo uguale per tutti: " + uguale + "); voto anonimo, " + n4 + " meme per round; primo round a " + top.nome + " (+" + top.pt + ", vibrato); punti dopo il primo " + JSON.stringify(p1) + "; meme della serata di " + fin.serata.nome + " (" + fin.serata.pt + "); foto " + Math.round(url.length / 1024) + " KB; Salva tutti: " + presi.length + " foto (" + Math.round(presi.reduce(function (a, x) { return a + x.size; }, 0) / 1024) + " KB)";
   } });
 
   COPIONE.aggiungi("mm2", { nome: "Memata: chi arriva tardi entra dal round dopo, chi ricarica ritrova meme e testo, chi non tocca «Fatto» vale lo stesso", fai: async function () {
@@ -283,7 +300,7 @@
     var d = w.document, err = [];
     var se = d.scrollingElement; if (se && se.scrollHeight > w.innerHeight + 2) err.push("la pagina scorre (" + se.scrollHeight + " > " + w.innerHeight + ")");
     var sc = d.querySelector(".me-scena"); if (sc && sc.offsetParent && sc.scrollHeight > sc.clientHeight + 2) err.push("la scena scorre");
-    [".me-barra", ".me-titolo", ".me-quadro", ".me-campo", ".me-primario", ".me-voto", ".me-rivchi", ".me-vai", ".me-conto", ".me-punti", ".fine-tasti button", ".classifica li", ".me-foto"].forEach(function (q) {
+    [".me-barra", ".me-titolo", ".me-quadro", ".me-campo", ".me-primario", ".me-voto", ".me-rivchi", ".me-vai", ".me-conto", ".me-punti", ".fine-tasti button", ".classifica li", ".me-clas li", ".me-foto", ".me-salva"].forEach(function (q) {
       [].forEach.call(d.querySelectorAll(q), function (e) {
         if (!e.offsetParent) return; var r = e.getBoundingClientRect();
         if (r.top < -1 || r.bottom > w.innerHeight + 1 || r.left < -1 || r.right > w.innerWidth + 1) err.push(q + " esce (" + Math.round(r.top) + "-" + Math.round(r.bottom) + " su " + w.innerHeight + ")");
@@ -332,7 +349,7 @@
     if (vm(C).stato !== "scrivi" || vm(C).giro !== 1) no("dopo due ricariche si è a «" + vm(C).stato + "» del round " + vm(C).giro + " invece di scrivere nel round 1");
     if (F("Giulia").document.querySelector(".me-img").src !== imgG) no("Giulia ha un altro meme");
     // (il campo mostra il riquadro scelto per ultimo: il testo del primo si guarda sull'anteprima)
-    function primo() { var q = F("Giulia").document.querySelector(".me-q .me-qt"); return q ? q.textContent.replace(/s+/g, " ").toLowerCase() : ""; }
+    function primo() { var q = F("Giulia").document.querySelector(".me-q .me-qt"); return q ? q.textContent.replace(/\s+/g, " ").toLowerCase() : ""; }
     if (!await W.aspetta(function () { return campo(F("Giulia")) && primo() === "giulia prima"; }, 5000)) no("Giulia non ritrova il testo («" + primo() + "»)");
     return "due ricariche di fila: si continua a scrivere nel round 1, stesso meme e stesso testo";
   } });

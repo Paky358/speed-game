@@ -349,6 +349,8 @@
       U2.ro = new ResizeObserver(function () { if (!document.body.contains(U2.s)) { U2.ro.disconnect(); return; } disponiSaletta(U2, false); });
       U2.ro.observe(U2.stanza);
     }
+    // (17 dic 2026) anche quando cresce quello che il gioco mette sotto la stanza (squadre, colori): la saletta si fa «stretta» se serve
+    if (U2.ro) setTimeout(function () { if (U2.extra) U2.ro.observe(U2.extra); if (U2.box) U2.ro.observe(U2.box); }, 0);
     // le faccine: il mio avatar le fa sui telefoni di tutti (al massimo una al secondo).
     // (7 nov 2026, il proprietario: «le reazioni mi piacciono, però occupano spazio»: niente più fila sotto la stanza.
     // Si aprono a ventaglio toccando il PROPRIO avatar, vedi toccoAvatar e ventaglio; i tasti restano qui, nascosti)
@@ -546,7 +548,7 @@
         f.sig = sig; f.tu = !!p.tu; f.cfg = cfg;
         disegnaFigura(f); if (gettoniSl()) f.targa.style.setProperty("--pc", SGGettone.colore(SGGettone.daQualsiasi(cfg, p.nome)));   // (il filo del nome: il suo colore)
         svuota(f.targa); f.targa.classList.toggle("tu", !!p.tu);
-        [ f.ricollega, p.host ? el("span", { class: "sl-cor", text: "👑" }) : null, document.createTextNode(p.tu ? "Tu" : (p.nome || "…")), p.bot ? el("span", { text: " 🤖" }) : null ].forEach(function (x) { if (x) f.targa.appendChild(x); });
+        [ f.ricollega, p.host ? el("span", { class: "sl-cor", text: "👑" }) : null, nomeTarga(f.targa, p.tu ? "Tu" : (p.nome || "…")), p.bot ? el("span", { text: " 🤖" }) : null ].forEach(function (x) { if (x) f.targa.appendChild(x); });
       }
       // 🏅 il segno che un gioco mette sul gettone (p.segno: un'emoji; es. la Mini Asta il record più alto tra i presenti). Si cambia solo
       // il segno, mai la figura (niente lampeggio); un gioco che non lo usa non ha niente di diverso
@@ -629,6 +631,60 @@
   //  Si vedono tutti i visi e tutti i nomi, anche in 10. Chi cambia posto ci scivola da dov'era (solo transform: niente scatti).
   //  (w è la larghezza del disegno dell'avatar: la persona ne occupa circa i due terzi)
   var SL_SOPRA = 30;   // sopra la testa più alta: lo spazio per i fumetti (6 nov 2026: niente più insegna, più spazio agli avatar)
+  // ✂️ I NOMI SUL PALCO INTERI (17 dic 2026, «📏 Saletta: le misure»; prima a 360 px «Pierfra…», «Mariag…»): se il nome non ci sta
+  // si stringe un poco (fino a NOME_MIN px); se ancora non ci sta va su due righe, spezzato tra le sillabe («Mariagio/vanna»).
+  // Le sillabe sono <wbr> (il testo del nome resta lo stesso: textContent uguale per le prove); i puntini solo se non basta nemmeno così
+  var NOME_MIN = 9, CTX_NOME = null;
+  function nomeSpezzabile(nome) {
+    var s = String(nome), fr = document.createDocumentFragment(), voc = /[aeiouàèéìòùAEIOUÀÈÉÌÒÙyY]/, da = 0;
+    function lettera(c) { return !!c && /[^\s\d.,'’\-_]/.test(c); }
+    function cons(c) { return lettera(c) && !voc.test(c); }
+    // dove si può andare a capo: V|CV (Ma|ria), tra due consonanti uguali o dopo l, m, n, r (van|na, Gian|luigi); mai nelle prime
+    // né nelle ultime 3 lettere di una parola (niente «Pi|…»)
+    for (var i = 1; i < s.length; i++) {
+      var ini = s.lastIndexOf(" ", i - 1) + 1, fine = s.indexOf(" ", i); if (fine < 0) fine = s.length;
+      if (i - ini < 3 || fine - i < 3) continue;
+      var a = s[i - 1], b = s[i], c = s[i + 1], prima = s[i - 2];
+      var taglio = (voc.test(a) && cons(b) && voc.test(c || "")) || (cons(a) && cons(b) && voc.test(prima || "") && voc.test(c || "") && (a.toLowerCase() === b.toLowerCase() || /[lmnr]/i.test(a)) && !/^(gn|ch|gh|sc)$/i.test(a + b));
+      if (taglio) { fr.appendChild(document.createTextNode(s.slice(da, i))); fr.appendChild(document.createElement("wbr")); da = i; }
+    }
+    fr.appendChild(document.createTextNode(s.slice(da)));
+    return fr;
+  }
+  // il nome nella targa: un pezzo suo (span.sl-nm), così le sillabe si mettono e si tolgono senza toccare il resto della targa
+  function nomeTarga(t, nome) { var nm = el("span", { class: "sl-nm", text: nome }); nm._txt = nome; t._nm = nm; t._fit = 0; return nm; }
+  // quanto è largo il nome (senza il riquadro) con le lettere a fs px
+  function largoNome(t, fs) {
+    try {
+      CTX_NOME = CTX_NOME || document.createElement("canvas").getContext("2d");
+      var cs = getComputedStyle(t); CTX_NOME.font = cs.fontWeight + " " + fs + "px " + cs.fontFamily;
+      var r = t.querySelector(".sl-ricollega"), tx = t.textContent.replace(r ? r.textContent : "", "");
+      return CTX_NOME.measureText(tx).width + (/👑/.test(tx) ? fs * 0.35 : 0);   // (l'emoji disegnata è un po' più larga del carattere)
+    } catch (e) { return 0; }
+  }
+  // il nome sta nella sua targa (larga al massimo come dice maxWidth): com'è, più stretto, o su due righe. Restituisce i px in più di
+  // altezza. Le sillabe (<wbr>) si mettono solo per le due righe (il telefono va a capo lì anche quando non dovrebbe); il resto del
+  // tempo il nome è il testo semplice. La pagina si tocca solo se cambia qualcosa (niente lampeggio)
+  function adattaNome(t) {
+    var nm = t._nm, mx = parseFloat(t.style.maxWidth) || 0;
+    if (t.style.fontSize) t.style.fontSize = "";
+    if (t.classList.contains("due")) t.classList.remove("due");
+    var cs = getComputedStyle(t), fs = parseFloat(cs.fontSize) || 10, pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + 1;
+    var lg = mx ? largoNome(t, fs) : 0, dentro = mx - pad;
+    var stato = !lg || lg <= dentro ? 0 : (lg * NOME_MIN / fs <= dentro ? 1 : 2);
+    if (stato === 1) t.style.fontSize = (fs * dentro / lg * 0.97).toFixed(2) + "px";
+    if (nm && stato === 2 && !nm._spez) { svuota(nm); nm.appendChild(nomeSpezzabile(nm._txt)); nm._spez = true; }
+    else if (nm && stato !== 2 && nm._spez) { nm.textContent = nm._txt; nm._spez = false; }
+    t._fit = stato;
+    if (stato !== 2) return 0;
+    var h1 = fs * 1.35 + 2;
+    t.classList.add("due");
+    // su due righe una sillaba lunga può ancora non starci (o servirebbe la terza riga): si stringe un poco anche qui (fino a 8 px)
+    for (var f = fs, k = 0; k < 6 && (t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1) && f > 8; k++) {
+      f = Math.max(8, f - 0.5); t.style.fontSize = f.toFixed(2) + "px";
+    }
+    return Math.max(0, t.offsetHeight - h1);
+  }
   function disponiSaletta(U, anima) {
     var st = U.stanza, W = st.clientWidth, H = st.clientHeight, nodi = U.ordine || [], tot = nodi.length;
     if (!W || !H || !tot) return;   // (la saletta non è ancora sullo schermo: ci pensa l'osservatore della stanza)
@@ -674,9 +730,17 @@
     // dà i gettoni più grandi (al massimo 150 px); l'ultima fila, se è più corta, sta al centro. La nota in cima non va coperta
     if (gettoniSl()) {
       var GA = 1.28, NOME = 18, aW = W - 16, sopraG = Math.max(sopra, 44), aH = H - sopraG - 10, migl = null;
-      for (var gc = 1; gc <= tot; gc++) {
-        var gr = Math.ceil(tot / gc), gd = Math.min(aW / gc - 12, (aH / gr - NOME) / GA, 150);
-        if (!migl || gd > migl.d + 0.5) migl = { c: gc, r: gr, d: gd };
+      // (17 dic 2026) se un nome, anche stretto, non ci sta in una riga, sotto ogni fila si tiene il posto per due righe
+      for (var giro = 0; giro < 2; giro++) {
+        migl = null;
+        for (var gc = 1; gc <= tot; gc++) {
+          var gr = Math.ceil(tot / gc), gd = Math.min(aW / gc - 12, (aH / gr - NOME) / GA, 150);
+          if (!migl || gd > migl.d + 0.5) migl = { c: gc, r: gr, d: gd };
+        }
+        if (giro) break;
+        var tmG = Math.max(44, aW / migl.c - 6) - 14;
+        if (!nodi.some(function (nd) { return nd._targa && largoNome(nd._targa, NOME_MIN) > tmG; })) break;
+        NOME = 31;
       }
       var gdd = Math.max(30, Math.floor(migl.d)), cella = gdd * GA + NOME, yTop = sopraG + Math.max(0, (aH - migl.r * cella) / 2), passoG = aW / migl.c;
       for (var gi = 0; gi < tot; gi++) {
@@ -712,7 +776,9 @@
         // sta davanti e sembrava il suo nome. Ripasso del 12 nov 2026, S4)
         var suTesta = p.dietro && illustrati() && nd.offsetHeight > 20;
         t.classList.toggle("su-testa", !!suTesta);
-        t.style.bottom = (suTesta ? p.b + nd.offsetHeight * 0.97 : p.b - 9).toFixed(1) + "px"; t.style.maxWidth = Math.max(40, Math.round(p.tmax)) + "px"; t.style.setProperty("--w", p.w.toFixed(1) + "px");
+        t.style.maxWidth = Math.max(40, Math.round(p.tmax)) + "px"; t.style.setProperty("--w", p.w.toFixed(1) + "px");
+        var piu = adattaNome(t);   // (17 dic 2026) il nome intero: più stretto o su due righe (la seconda riga va sotto, non sul gettone)
+        t.style.bottom = (suTesta ? p.b + nd.offsetHeight * 0.97 : p.b - 9 - piu).toFixed(1) + "px";
         // il nome di chi sta sul bordo non esce dalla stanza (stanza bassa: gli avatar piccoli vanno vicino al bordo)
         var mz = (t.offsetWidth || 0) / 2 + 2, tx = mz * 2 < W ? Math.max(mz, Math.min(W - mz, p.x)) : p.x;
         t.style.left = tx.toFixed(1) + "px";
@@ -731,6 +797,15 @@
     [].forEach.call(U.bolle.childNodes, function (b) { mettiBolla(U, b); });   // i fumetti seguono chi parla
     // (20 nov 2026) e si rimettono quando i nomi sono arrivati al loro posto (scivolano in .55 s): così non ne coprono nessuno
     clearTimeout(U.tBolle); U.tBolle = setTimeout(function () { [].forEach.call(U.bolle.childNodes, function (b) { mettiBolla(U, b); }); }, 620);
+    strettaSaletta(U);
+  }
+  // 📏 (17 dic 2026) la saletta «stretta»: se il centro non ci sta, pallini un po' più piccoli e «Sei dentro!» attaccato sopra i tasti
+  // (styles.css, «SALETTA: LE MISURE»). Si toglie solo quando la stanza ha di nuovo spazio in più (niente avanti e indietro)
+  function strettaSaletta(U) {
+    var s = U.s, c = s && s._contenuto; if (!c || !U.stanza || !c.clientHeight) return;
+    var si = s.classList.contains("sl-stretta");
+    if (!si && c.scrollHeight > c.clientHeight + 1) s.classList.add("sl-stretta");
+    else if (si && c.scrollHeight <= c.clientHeight + 1 && U.stanza.clientHeight > (parseFloat(getComputedStyle(U.stanza).minHeight) || 150) + 30) s.classList.remove("sl-stretta");
   }
   function togliNodo(n) { if (n && n.parentNode) n.parentNode.removeChild(n); }
   // il disegno dell'avatar: con la mano alzata quando è pronto (il braccio passa davanti ai capelli), l'anello sotto i piedi
@@ -1916,6 +1991,7 @@
   // porta d'ingresso a un gioco dalla home: profilo → come giocate → (amici) → impostazioni
   function apriGioco(g) {
     if (!profiloAttivo()) return cuore.schermataAccesso(function () { apriGioco(g); });
+    if (cuore.lancioFuori && cuore.lancioFuori(g.id)) return cuore.lancioRespingi(g);   // 🚀 (17 dic 2026) col lancio acceso un gioco «in arrivo» non si apre
     cuore.precarica(g);   // (📦 il gioco comincia ad arrivare già adesso: intanto si sceglie come giocare)
     if (modiDi(g).length > 1 || giocoOnline(g)) return schermataModo(g);   // online c'è sempre la scelta: apro io la stanza o entro con un codice
     var solo = modiDi(g)[0];

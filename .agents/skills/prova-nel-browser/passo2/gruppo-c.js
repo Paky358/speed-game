@@ -153,7 +153,7 @@
     asta: { nome: "L'Asta",
       seduti: function (v) { return (v.giocatori || []).map(function (g) { return g.nome; }); },
       inGioco: function (v) { return v.fase && v.fase !== "lobby" && v.fase !== "fine"; },
-      guarda: function (w) { return !w.document.querySelector(".saletta-schermo") && /Stai guardando la partita|ROUND 1/i.test(W.testo(w)); },
+      guarda: function (w) { return !w.document.querySelector(".saletta-schermo") && /Stai guardando la partita|Guardi questa partita|ROUND 1/i.test(W.testo(w)); },
       vecchiHost: /Nuova partita \(cambia argomento\)/, vecchiOsp: /In attesa dell'host/, nuovaVecchia: /Nuova partita \(cambia argomento\)/,
       dopoNuova: function (v) { return v.fase === "lobby"; },
       gioca: async function (C, umani) {

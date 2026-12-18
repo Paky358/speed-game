@@ -9,6 +9,205 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 633,
+    data: "17 dicembre 2026",
+    titolo: "⚽ Mini Asta: gli allenatori di allora nelle annate del passato",
+    descrizione: [
+      "🧔 Quando giocate un’annata del passato, in panchina c’è l’allenatore che guidava davvero quella squadra in quel campionato: Sarri al Napoli del 2017-18, Conte all’Inter del 2019-20, Mourinho alla Roma.",
+      "📅 Se a metà anno una squadra ha cambiato allenatore, c’è chi ha fatto più partite in panchina.",
+      "🎽 Ognuno col suo aspetto di quegli anni e vestito come in panchina: giacca e cravatta, tuta o maglione."
+    ]
+  },
+  {
+    v: 632,
+    data: "17 dicembre 2026",
+    titolo: "📏 Saletta online: nomi interi e tutto nello schermo",
+    descrizione: [
+      "🏷️ Nella saletta i nomi sotto i gettoni non si tagliano più: se sono lunghi si stringono un poco o vanno su due righe (anche in 10 o 12 su un telefono piccolo).",
+      "✅ «Sei dentro!» si vede sempre, sopra i tasti, anche quando siete in tanti: niente più da scorrere.",
+      "🎉 Chi arriva a partita cominciata legge «Sei dentro!» sotto la barra in alto, senza coprire il round, il tempo o i punteggi."
+    ]
+  },
+  {
+    v: 631,
+    data: "16 dicembre 2026",
+    titolo: "😂 Memata: i meme in grande e «📥 Salva tutti»",
+    descrizione: [
+      "📥 A fine partita, accanto a «📸 WhatsApp», c'è «Salva tutti»: in un tocco ti tieni tutti i meme della partita, non solo quello vincente (sul telefono si apre «condividi», sul computer si scaricano).",
+      "⭐ Il meme della serata è molto più grande e la classifica sta sotto, coi nomi interi.",
+      "🥁 Prima del 1° posto 3 secondi di suspense, e il meme del vincitore si vede più grande; dopo la rivelazione si riparte in 8 secondi invece di 12.",
+      "🖥️ Sul computer il meme è grande a sinistra, tasti e voti a destra.",
+      "✍️ «Scrivono: …» e i nomi lunghi non si tagliano più."
+    ]
+  },
+  {
+    v: 630,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: il mazzo 🌶️ Serata quasi raddoppiato",
+    descrizione: [
+      "🌶️ 239 parole nuove nel mazzo Serata: ora sono 490, tra coppia, telefono, festa e malizia.",
+      "🃏 I tabelloni della Serata si ripetono molto meno da una partita all'altra."
+    ]
+  },
+  {
+    v: 629,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: tornano i giochi da tavolo",
+    descrizione: [
+      "🎲 Tornano il cruciverba dei giochi da tavolo, «Esce il gioco del Monopoli» nella Ruota del tempo e qualche frase e cruciverba in più (In banca, Dal fioraio)."
+    ]
+  },
+  {
+    v: 628,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: il doppio di CruciRuota e GiraMondo",
+    descrizione: [
+      "🧩 Il CruciRuota ha più del doppio dei cruciverba: da 129 a 271 temi, tutti nuovi e con parole che conoscono tutti.",
+      "🌍 Il GiraMondo ha 126 parole straniere curiose in più (274 in tutto): dal tedesco al giapponese, dal brasiliano all’hawaiano."
+    ]
+  },
+  {
+    v: 627,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: la saletta in tanti senza scorrere",
+    descrizione: [
+      "↕️ Anche in 12 a 3 squadre sul telefono piccolo la saletta sta tutta nello schermo, «🔀 Squadre a caso» compreso: le squadre si fanno un po' più fitte da sole."
+    ]
+  },
+  {
+    v: 626,
+    data: "16 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: mai più partite ferme e nomi interi",
+    descrizione: [
+      "⏳ Senza clessidre non c’è fretta, ma la partita non resta mai ferma: se per 3 minuti il capo non dà l’indizio (o la squadra non finisce), compare la clessidra dell’ultimo minuto e poi il turno passa.",
+      "✂️ In saletta i nomi lunghi non si tagliano più: se serve, «CAPO» diventa solo 👑.",
+      "✨ Niente più lampeggi quando un amico entra o esce: indizio, chat e carte restano ferme.",
+      "📣 «Tocca ai Blu», «Di nessuno», «Degli altri»: le scritte del cambio turno restano un po’ di più, così si leggono.",
+      "🖥️ Sul computer l’indizio si vede in grande.",
+    ]
+  },
+  {
+    v: 625,
+    data: "16 dicembre 2026",
+    titolo: "⚽ Mini Asta: il podio in tanti sempre intero",
+    descrizione: [
+      "🏆 Dai 5 ai 10 giocatori il podio, la classifica degli altri e i tasti stanno tutti nello schermo, anche sui telefoni bassi: i numeri 1, 2 e 3 non escono più dai gradini.",
+      "🖥️ Sul computer la classifica degli altri va su due colonne e il podio resta grande.",
+      "🏷️ Nomi e punti sopra i gradini hanno un cartellino scuro: si leggono bene anche davanti ai tifosi colorati."
+    ]
+  },
+  {
+    v: 624,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: più di 600 frasi nuove",
+    descrizione: [
+      "🎄 I giochi veloci a tema hanno il triplo delle frasi: Feste 162, Libri 168, Animali 176, Canzoni 168. Prima di rivedere la stessa frase passano circa 200 partite.",
+      "📚 Le categorie più corte (Al bar, A scuola, Nel frigorifero, Dal dottore…) hanno frasi nuove, e una quarantina di frasi di altri tempi sono diventate frasi di oggi.",
+      "👀 Chi arriva a partita cominciata la guarda fino alla fine e legge che entra nella prossima."
+    ]
+  },
+  {
+    v: 623,
+    data: "16 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: finale con la suspense, via «La so!» e partite più veloci",
+    descrizione: [
+      "🏁 Alla fine la classifica si svela dall’ultimo al secondo, una riga alla volta, poi «E chi vince è…» e il vincitore grande a tutto schermo. Online la vedono tutti uguale.",
+      "✂️ Nomi e punti mai tagliati, anche in 4 sui telefoni stretti: quando lo spazio è poco «Manche» e «Totale» si scrivono una volta sola a sinistra. «+1.000» e «−250» compaiono sopra il numero, non sopra il nome.",
+      "🎡 Sui telefoni alti, mentre scegli la consonante, la ruota resta piccola sopra la tastiera, ferma sullo spicchio preso.",
+      "🔒 Via «La so!»: nel tuo turno giochi e fai punti, senza scorciatoie. E in partita niente più faccine: la ruota e il tabellone si vedono meglio.",
+      "❓ Il Mistero ora vale 5.000 (non più 10.000): rischia sempre la Bancarotta, ma non decide più da solo la partita.",
+      "📖 Le finestre che spiegano si leggono per intero solo nella prima partita della serata; dalla seconda compare solo il titolo per 2 secondi. Le regole intere restano in «📖 Come si gioca».",
+      "📳 Meno vibrazioni: niente più a ogni lettera scritta, e quando la ruota si ferma vibra solo il telefono di chi l’ha girata.",
+      "🔁 Se chi tiene la partita sparisce, l’amico che la prende non rimostra la spiegazione e non aspetta chi se n’è andato.",
+      "📚 Frasi: mai due una dentro l’altra nella stessa partita, prima quelle che nessuno ha visto, poi quelle viste solo dagli amici, poi le tue più vecchie. Sistemate alcune frasi."
+    ]
+  },
+  {
+    v: 622,
+    data: "16 dicembre 2026",
+    titolo: "💡 Il Quiz: domande nuove stanotte",
+    descrizione: [
+      "🎮 Videogiochi ha 98 domande nuove, ora sono 236: Nintendo, Sega, PlayStation, sale giochi e come sono nati i giochi più famosi.",
+      "🗣️ Lingua e modi di dire ha 110 domande nuove, ora sono 256: falsi amici, dialetti, origini delle parole e curiosità della lingua.",
+      "💻 Tecnologia ha 88 domande nuove, ora sono 233: sigle che tutti vedono, app famose, invenzioni di casa e da dove vengono.",
+      "📜 Storia ha 112 domande nuove, ora sono 260: curiosità vere da tutto il mondo, dalla guerra dei pasticcini all'anno senza estate.",
+      "⚖️ Diritto e leggi ha 92 domande nuove, ora sono 240: Costituzione, leggi curiose, tribunali famosi e regole della strada.",
+      "🐾 Animali e natura ha 66 domande nuove, ora sono 219: animali strani, piante sorprendenti e da dove vengono i fiori e i frutti che conosciamo.",
+      "🏎️ Motori e viaggi ha 78 domande nuove, ora sono 233: da dove vengono i nomi e i simboli delle marche, auto famose dei film e storie della Formula 1.",
+      "🌍 Geografia ha 71 domande nuove, ora sono 228: confini strani, enclavi, isole divise in due, cascate, laghi e bandiere particolari.",
+      "⚽ Calcio ha 81 domande nuove, ora sono 242: Mondiali ed Europei del passato, finali storiche e da dove vengono nomi e colori delle squadre.",
+      "🍝 Cucina ha 112 domande nuove, ora sono 274: le uve dei vini famosi, da dove vengono spezie e distillati, cosa succede davvero in cucina e cosa vogliono dire i nomi dei cibi.",
+      "🎬 Cinema ha 38 domande nuove, ora sono 240: battute, oggetti e luoghi dei film che tutti hanno visto.",
+      "🏅 Altri sport ha 40 domande nuove, ora sono 242: Olimpiadi del passato, imprese storiche e soprannomi dei campioni.",
+      "🎨 Arte ha 40 domande nuove, ora sono 242: furti celebri, fotografie famose, street art e da dove vengono i nomi dei colori.",
+      "🎸 Musica dal mondo ha 43 domande nuove, ora sono 247: grandi canzoni, gruppi, videoclip celebri e chitarre famose.",
+      "📚 Libri e scrittori ha 46 domande nuove, ora sono 251: personaggi delle fiabe, dei classici e delle saghe che tutti conoscono.",
+      "🔬 Scienza ha 44 domande nuove, ora sono 248: perché succedono le cose di tutti i giorni, scoperte per caso e da dove vengono i nomi degli elementi.",
+      "🫀 Corpo umano e biologia ha 38 domande nuove, ora sono 243: perché succedono brividi e tosse, ossa, organi e nomi delle parti del corpo.",
+      "🪐 Spazio e astronomia ha 33 domande nuove, ora sono 238: eclissi, comete, missioni storiche e le foto più famose della Terra vista da lontano.",
+      "👗 Moda e stile ha 32 domande nuove, ora sono 238: scarpe e marchi famosi, da dove vengono i nomi dei capi e le città della moda e dei gioielli.",
+      "🐭 Cartoni animati ha 30 domande nuove, ora sono 237: Disney, Pixar, DreamWorks e anime giapponesi, con i nomi italiani dei personaggi.",
+      "🎲 Giochi e passatempi ha 24 domande nuove, ora sono 230: regole di briscola, scopa e tressette, biliardo, freccette, bowling e la storia degli scacchi.",
+      "🦸 Fumetti e supereroi ha 27 domande nuove, ora sono 236: nemici e identità segrete dei supereroi, manga famosi, Topolino, Diabolik e Dylan Dog.",
+      "🏛️ Miti e leggende ha 25 domande nuove, ora sono 235: dei greci e nordici, l'Odissea e l'Eneide, creature leggendarie e fiabe.",
+      "✅ Ogni domanda è stata controllata su due fonti diverse; tutte e 29 le categorie hanno almeno 200 domande, con almeno 60 facili, 60 medie e 60 difficili. Il Quiz ha ora 6.869 domande."
+    ]
+  },
+  {
+    v: 621,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: stadi nuovi e il quarto uomo in campo",
+    descrizione: [
+      "🏟️ Al fischio d’inizio, all’intervallo e al fischio finale lo stadio visto dall’alto è nuovo, come il campo della partita, anche sul computer.",
+      "🏆 Dietro il podio c’è la tribuna piena vista da bordo campo, e i gradini stanno dove comincia il prato.",
+      "⏱️ Il quarto uomo dei minuti di recupero ora sta a bordo campo tra le due panchine, disegnato come l’arbitro, col tabellone luminoso alzato."
+    ]
+  },
+  {
+    v: 620,
+    data: "15 dicembre 2026",
+    titolo: "🏷️ Indovina il prezzo: si gioca su un palco vero",
+    descrizione: [
+      "💡 Dietro la partita ora c'è uno studio TV coi fari viola e lampone in alto e il palco coi gradini luminosi in basso, su ogni telefono.",
+      "🖥️ Sul computer il palco riempie tutta la finestra, dietro al gioco."
+    ]
+  },
+  {
+    v: 619,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: pagelle finali più leggibili",
+    descrizione: [
+      "📋 Le pagelle finali hanno il fondo scuro pieno: niente campo o barra che si vede sotto, i voti si leggono bene.",
+      "✂️ Nessun nome tagliato nelle pagelle: i nomi lunghi si rimpiccioliscono quanto serve per stare interi.",
+      "🔥 Sul podio l’avviso del nuovo record compare più in alto, senza coprire «Nuova partita» ed «Esci»."
+    ]
+  },
+  {
+    v: 618,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: il vincitore in oro e il finale con la suspense",
+    descrizione: [
+      "🏆 Alla fine niente più mezzi busti: l’ultima pagella è quella di chi vince, che si accende in oro con «🏆 Vince» (a pari merito tutti insieme), coriandoli e poi il podio.",
+      "🙈 Dal 75’ i punti in alto si coprono: niente corona né sorpassi, si scopre chi ha vinto solo con le pagelle. I gol si vedono come sempre.",
+      "➕ In 2 e in 3 c’è un calciatore in più per ogni ruolo: l’ultimo che deve ancora prenderlo sceglie se prenderlo o aspettare l’altro, e a ruolo pieno uno resta fuori (lo dice l’asta).",
+      "📺 Dopo un gol si resta sull’esultanza di chi ha segnato: la panchina che esulta si vede molto di rado, solo nei gol che contano, e per abbastanza tempo da capirla.",
+      "🌫️ Nebbia, pioggia e neve coprono tutto il campo, da un bordo all’altro, anche sui telefoni larghi e sul computer."
+    ]
+  },
+  {
+    v: 617,
+    data: "15 dicembre 2026",
+    titolo: "⚽ Mini Asta: le pagelle a tutto schermo e un podio più chiaro",
+    descrizione: [
+      "📋 Le pagelle prendono tutto lo schermo anche quando giocate in due: sfondo scuro, il campo che si intravede dietro, voti e nomi più grandi quando le rose sono poche, «Avanti ▶» sempre in fondo.",
+      "🏆 Sul podio il maxischermo mostra il campione coi suoi punti per tutto il tempo; gli avvisi dei record non coprono più né il campione né il podio.",
+      "👀 Chi arriva a partita cominciata legge in grande «Guardi questa partita · entri nella prossima» e alla fine trova «Ci sto!» già pronto.",
+      "✉️ A busta chiusa, con una sola offerta, l’ultima busta resta chiusa fino in fondo: può essere l’offerta o un altro «passo». Le scritte delle buste ora stanno intere anche sui telefoni piccoli.",
+      "🔨 Dopo «Aggiudicato» niente più spazio vuoto: si vede chi l’ha preso e per quanto, e quanto ti resta.",
+      "💬 Tante frasi nuove per parate, pali, traverse e tiri fuori, e per il banditore all’asta."
+    ]
+  },
+  {
     v: 616,
     data: "14 dicembre 2026",
     titolo: "🏷️ Indovina il prezzo: il prezzo sale e il cuore batte",

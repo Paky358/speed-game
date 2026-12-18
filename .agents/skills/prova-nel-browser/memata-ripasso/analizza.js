@@ -1,0 +1,30 @@
+// tempi e attività di una partita del ripasso di Memata: node analizza.js <cartella con <nome>-diario.json>
+const fs = require("fs"), path = require("path");
+const dir = process.argv[2], f = fs.readdirSync(dir).find(x => x.endsWith("-diario.json"));
+const L = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), R = L.filter(x => x.run).pop();
+const out = [];
+out.push("# " + f + " · durata " + R.totale + " s (" + (R.totale / 60).toFixed(1) + " min) · classifica " + JSON.stringify((R.classifica || []).map(r => r.nome + " " + r.punti)) + " · meme della serata " + JSON.stringify(R.serata));
+const sc = {};
+const nome = k => k.replace(/^vota-\d+$/, "vota (un meme)").replace(/^rivela-(\d+)$/, (a, b) => "rivela passo " + b);
+R.fasi.forEach((x, i) => { const nx = R.fasi[i + 1]; const d = (nx ? nx.t : R.totale) - x.t; const k = nome(x.f); (sc[k] = sc[k] || []).push(d); });
+out.push("\n| scena | volte | media s | min | max | totale s |\n|---|---|---|---|---|---|");
+Object.keys(sc).forEach(k => { const a = sc[k], s = a.reduce((p, c) => p + c, 0); out.push(`| ${k} | ${a.length} | ${(s / a.length).toFixed(1)} | ${Math.min(...a).toFixed(1)} | ${Math.max(...a).toFixed(1)} | ${s.toFixed(0)} |`); });
+// per round: scrivere, votare, rivelare, aspettare il prossimo
+const giri = {}; R.fasi.forEach((x, i) => { const nx = R.fasi[i + 1]; const d = (nx ? nx.t : R.totale) - x.t; const g = giri[x.giro] = giri[x.giro] || { scrivi: 0, vota: 0, rivela: 0, avanti: 0, altro: 0, cat: x.cat }; const k = /^vota/.test(x.f) ? "vota" : /^rivela/.test(x.f) ? "rivela" : x.f === "scrivi" ? "scrivi" : x.f === "avanti" ? "avanti" : "altro"; g[k] += d; });
+out.push("\n| round | categoria | scrivere | votare | rivelazione | «Prossimo round» | altro |\n|---|---|---|---|---|---|---|");
+Object.keys(giri).filter(g => +g > 0).forEach(g => { const x = giri[g]; out.push(`| ${g} | ${x.cat} | ${x.scrivi.toFixed(0)} | ${x.vota.toFixed(0)} | ${x.rivela.toFixed(0)} | ${x.avanti.toFixed(0)} | ${x.altro.toFixed(0)} |`); });
+const K = ["scrive", "aspetta", "vota", "votato", "autore", "rivela", "avanti", "guarda", "ripresa", "fine", "saletta"];
+out.push("\n| telefono | " + K.join(" | ") + " | campioni |\n|---|" + K.map(() => "---|").join("") + "---|");
+Object.keys(R.att).forEach(n => { const a = R.att[n], t = Object.values(a).reduce((p, c) => p + c, 0); const pc = k => Math.round(100 * (a[k] || 0) / t) + "%"; out.push(`| ${n} | ${K.map(pc).join(" | ")} | ${t} |`); });
+out.push("\n(scrive = ha il meme davanti e scrive; aspetta = ha consegnato e aspetta gli altri; vota = deve votare; votato = ha votato e aspetta; autore = si vota il suo; avanti = rivelazione finita, aspetta il round dopo)");
+out.push("\nnote:\n" + R.note.map(x => "- " + x).join("\n"));
+out.push("\nguai (" + R.guai.length + " foto):");
+const g = {}; R.guai.forEach(x => x.g.forEach(y => { const k = y.replace(/«.*»/, "«…»").replace(/\d+(\.\d)?px/, "Npx").replace(/SCORRE \d+/, "SCORRE"); (g[k] = g[k] || []).push(x.file + ((y.match(/«.*»/) || [""])[0])); }));
+Object.keys(g).forEach(k => out.push("- " + k + " ×" + g[k].length + " (es. " + g[k].slice(0, 3).join(" ; ") + ")"));
+out.push("\nscritta del meme più piccola per misura: " + JSON.stringify(R.font));
+out.push("vibrazioni: " + R.vib.length + " · " + R.vib.filter(v => v.p !== "10").slice(0, 14).map(v => v.t + "s " + v.n + " " + v.stato + " " + v.p).join(" / ") + " (più " + R.vib.filter(v => v.p === "10").length + " tocchi da 10 ms)");
+out.push("lampeggi (>40 nodi rifatti in 120 ms): " + R.flash.length + " · " + R.flash.slice(0, 30).map(v => v.t + "s " + v.n + " " + v.stato + (v.k != null ? " k" + v.k : "") + (v.passo != null ? " p" + v.passo : "") + " " + v.nodi + (v.chi ? " " + v.chi : "")).join(" / "));
+out.push("categorie dei round: " + JSON.stringify(R.memi));
+out.push("meme in memoria per telefono: " + JSON.stringify(R.viste));
+out.push("errori: " + (R.errori.length ? R.errori.join(" / ") : "nessuno"));
+console.log(out.join("\n"));

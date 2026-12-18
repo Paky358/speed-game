@@ -652,7 +652,8 @@
       var ora = Date.now(), att = null, cl = null;
       if (H.fase === "gioco" && H.attesa) att = { k: H.attesa.k, chi: H.attesa.chi || "", ms: Math.max(0, H.attesa.fino - ora), capo: H.attesa.capo ? 1 : 0, scad: H.attesa.scaduta ? 1 : 0, usc: H.attesa.usc ? 1 : undefined };
       // (⏸ ferma: l'host ha fermato la clessidra, ms = quanto mancava)
-      if (H.fase === "gioco" && H.cless && !H.attesa) cl = { ms: Math.max(0, H.cless.resta != null ? H.cless.resta : H.cless.fino - ora), p: H.cless.p, doppio: H.cless.doppio ? 1 : 0, ferma: H.ferma ? 1 : undefined };
+      // (⏳ la clessidra di sicurezza, con «Senza»: si vede solo nell'ultimo minuto)
+      if (H.fase === "gioco" && H.cless && !H.attesa && !(H.cless.sic && !H.ferma && H.cless.resta == null && H.cless.fino - ora > SIC_VEDI * 1000)) cl = { ms: Math.max(0, H.cless.resta != null ? H.cless.resta : H.cless.fino - ora), p: H.cless.p, doppio: H.cless.doppio ? 1 : 0, ferma: H.ferma ? 1 : undefined };
       var pg = poolGruppo();
       return { fase: H.fase, codice: H.codice, pronta: H.pronta, nsq: H.nsq, gruppoN: pg.l.length, gruppoDa: pg.da, quante: H.quante, tempo: H.tempo || 0, tempoInd: H.tempoInd || 0, mazzo: mazzoDa(H.mazzo),
         ritmo: H.ritmo, vsBot: !!H.vsBot, serie: H.serie && H.serie.n ? { v: H.serie.v.slice(0, H.nsq), n: H.serie.n } : null, rivModo: H.rivModo || "capo",
@@ -803,7 +804,7 @@
       if (m.t === "chiudi" && id === IO) return chiudiPartita();   // 🏁 solo l'host: finisce qui, vince chi ha meno parole da trovare
       // ⏸ l'host tocca la clessidra: si ferma per tutti (la pizza, il citofono); un altro tocco la fa ripartire da dove era
       if (m.t === "pausa" && id === IO) {
-        if (!H.tempo && !H.tempoInd) return;
+        if (!H.tempo && !H.tempoInd && !(H.cless && H.cless.sic)) return;   // (con «Senza» si ferma solo la clessidra dell'ultimo minuto)
         H.ferma = !H.ferma;
         scrivi({ t: "sis", testo: H.ferma ? "⏸ " + p.nome + " ha fermato la clessidra" : "▶ La clessidra riparte" });
         oraClessidra(); bd(); return;
@@ -1138,18 +1139,26 @@
     // ⏳ le clessidre (se l'host le ha accese): quella del capo per l'indizio e quella della squadra per indovinare.
     // Il primo indizio della partita ha il tempo doppio (anche per chi indovina). Allo scadere il turno passa da solo
     var tCless = null;
+    // ⏳ «Senza» tempo non vuol dire una partita ferma per sempre (ripasso del 16 dic 2026: un capo che non scriveva più ha
+    // tenuto fermi 10 amici per 2 minuti e mezzo, e sarebbe andata avanti così. Regola fissa: online nessuna schermata resta
+    // ferma). Senza clessidra non si vede niente per 3 minuti; poi compare la clessidra dell'ultimo minuto e, se non succede
+    // niente, il turno passa come con le clessidre. Il primo indizio non ha il tempo doppio (3 minuti bastano a tutti)
+    var SIC_TOT = 240, SIC_VEDI = 60, tSicVedi = null;
     function oraClessidra() {
-      clearTimeout(tCless); tCless = null;
-      var p = H.passo, sec = p === "indizio" ? H.tempo : p === "indovina" ? H.tempoInd : 0;
+      clearTimeout(tCless); tCless = null; clearTimeout(tSicVedi); tSicVedi = null;
+      var p = H.passo, sec = p === "indizio" ? H.tempo : p === "indovina" ? H.tempoInd : 0, sic = false;
+      if (!sec && !prova && (p === "indizio" || p === "indovina")) { sec = SIC_TOT; sic = true; }
       if (!sec || H.fase !== "gioco") { H.cless = null; return; }
       // 🎬 durante la presentazione il tabellone non si vede: la clessidra parte dopo, quando torna in vista (p13)
       if (H.presFino && Date.now() < H.presFino - 50 && !H.cless) {
         tCless = setTimeout(function () { tCless = null; if (!spento() && H.fase === "gioco" && !H.cless) { oraClessidra(); bd(); } }, H.presFino - Date.now() + 30);
         return;
       }
-      var doppio = H.storia.length === (p === "indizio" ? 0 : 1);
+      var doppio = !sic && H.storia.length === (p === "indizio" ? 0 : 1);
       var key = H.turno + "|" + H.nTurni + "|" + p;
-      if (!H.cless || H.cless.key !== key) H.cless = { key: key, p: p, doppio: doppio, fino: Date.now() + sec * (doppio ? 2 : 1) * 1000 };
+      if (!H.cless || H.cless.key !== key) H.cless = { key: key, p: p, doppio: doppio, fino: Date.now() + sec * (doppio ? 2 : 1) * 1000, sic: sic ? 1 : undefined };
+      // (la clessidra di sicurezza compare da sola all'ultimo minuto: una foto nuova in quel momento)
+      if (H.cless.sic && !H.ferma) { var vedi = H.cless.fino - SIC_VEDI * 1000 - Date.now(); if (vedi > 0) tSicVedi = setTimeout(function () { tSicVedi = null; if (!spento() && H.fase === "gioco" && H.cless && H.cless.key === key) bd(); }, vedi + 40); }
       // ⏸ ferma (l'host l'ha toccata): resta quello che mancava, niente scadenza. Riparte da lì (anche dopo una ricarica: resta)
       if (H.ferma) { if (H.cless.resta == null) H.cless.resta = Math.max(0, H.cless.fino - Date.now()); return; }
       if (H.cless.resta != null) { H.cless.fino = Date.now() + H.cless.resta; delete H.cless.resta; }
@@ -1576,6 +1585,8 @@
   }
   // quanti avatar ci sono (le chiavi dei pezzi da ridisegnare: cambiano anche quando un avatar arriva dopo, es. dopo una ripresa)
   function nAvatar(om) { var n = 0; for (var k in om || {}) if (om[k]) n++; return n; }
+  // gli id (tra questi) che hanno già l'avatar: la chiave per ridisegnare una faccina solo quando arriva la SUA (niente lampeggi)
+  function conOm(cb, ids) { var om = (cb.omini && cb.omini()) || {}; return ids.filter(function (id) { return !!om[id]; }).sort().join(","); }
   function trova(vm, id) { for (var i = 0; i < vm.players.length; i++) if (vm.players[i].id === id) return vm.players[i]; return null; }
   function nomeBot(vm) { var b = (vm.players || []).filter(function (p) { return p.id === BOT_ID; })[0]; return b ? b.nome : "Bot"; }
   function nomeSq(vm, k) { return vm.vsBot && k === 1 ? nomeBot(vm) : SQ[k].nome; }   // contro il Bot i Blu si chiamano col suo nome
@@ -1729,6 +1740,26 @@
       box.appendChild(riga);
     }
     if (cb.sonoHost) box.appendChild(el("div", { class: "or-sq-tasti" }, [ el("button", { class: "or-sq-b", text: "🔀 Squadre a caso", onclick: function () { cb.manda({ t: "mischia" }); } }) ]));
+    stringiNomi(box);
+  }
+  // ✂️ niente nomi tagliati nelle squadre della saletta (ripasso del 16 dic 2026: a 360 «Mariagio…», «Massimil…» accanto a
+  // «👑 CAPO»): se un nome non ci sta, prima «👑 CAPO» diventa solo «👑», poi la scritta si stringe (fino a 9 px)
+  function stringiNomi(box) {
+    function fai() {
+      [].forEach.call(box.querySelectorAll(".or-campo-n"), function (n) {
+        if (!n.clientWidth || n.scrollWidth <= n.clientWidth + 1) return;
+        var sm = n.parentNode && n.parentNode.querySelector("small");
+        if (sm && sm.textContent !== "👑") sm.textContent = "👑";
+        var f = parseFloat(getComputedStyle(n).fontSize) || 13;
+        while (n.scrollWidth > n.clientWidth + 1 && f > 9) { f -= 0.5; n.style.fontSize = f + "px"; }
+      });
+      // ↕️ niente scorrimento nella saletta (ripasso del 16 dic 2026: in 12 a 3 squadre a 360x640 «🔀 Squadre a caso» usciva di
+      // 11 px): se la saletta non ci sta, le squadre si fanno più fitte (prima spazi, poi faccine e tasti più piccoli)
+      var cont = box.closest && box.closest(".contenuto");
+      if (!cont || !cont.clientHeight) return;
+      ["fitto", "fitto2"].forEach(function (c) { if (cont.scrollHeight > cont.clientHeight + 1) box.classList.add(c); });
+    }
+    if (window.requestAnimationFrame) requestAnimationFrame(fai); else setTimeout(fai, 0);
   }
   // Lo schermo di gioco nello STUDIO TV (come gli altri giochi di Quiz & parole):
   // - in alto, ai lati del maxischermo, i capi sui loro podi (del colore della squadra);
@@ -1934,10 +1965,13 @@
   // la faccia per la scritta grande: chi ha girato, o il capo di una squadra
   function facDi(vm, id, f) { var p = trova(vm, id); return p ? { id: id, nome: p.nome, f: f || null } : null; }
   // la scritta di una mossa (dalla riga nuova della chat): solo quando cambia qualcosa che non si vede da sé
+  // (ripasso del 16 dic 2026: la scritta che chiude un turno, «😐 DISCO: di nessuno · Tocca ai Blu», restava 1,5 s, uno stacco
+  // troppo breve per leggerla tutta: ora 2,3 s. Il gioco intanto va avanti sotto: il capo di turno può già scrivere)
+  var CAMBIO_MS = 2300;
   function cartelloMossa(ui, vm, e) {
     var col = SQ[e.k] ? SQ[e.k].col : "#fff", dopo = e.dopo != null ? toccaA(vm, e.dopo) : "", capo = vm.capo[e.k];
-    if (e.t === "passo") return cartello(ui, vm.vsBot ? "✋ Passate" : "✋ I " + SQ[e.k].nome + " passano", dopo, col, 0, facDi(vm, e.id));
-    if (e.t === "sis" && e.ban) return cartello(ui, e.ban[0], e.ban[1], SQ[e.k] ? SQ[e.k].col : "#fff");
+    if (e.t === "passo") return cartello(ui, vm.vsBot ? "✋ Passate" : "✋ I " + SQ[e.k].nome + " passano", dopo, col, CAMBIO_MS, facDi(vm, e.id));
+    if (e.t === "sis" && e.ban) return cartello(ui, e.ban[0], e.ban[1], SQ[e.k] ? SQ[e.k].col : "#fff", CAMBIO_MS);
     if (e.t !== "gira") return;
     if (vm.fase === "fine" && e.c !== "x") return;   // (l'ultima parola che chiude la partita: lo dice la fine, in alto)
     if (e.id === BOT_ID && vm.vsBot) return cartello(ui, "🤖 " + nomeBot(vm) + " scopre " + e.w, e.r != null ? (e.r === 1 ? "Gliene manca una!" : "Gliene mancano " + e.r) : "", SQ[1].col, 0, facDi(vm, BOT_ID, "esulta"));
@@ -1950,9 +1984,9 @@
       }, 1700);
       return;
     }
-    if (e.c === e.k) { if (e.fin) cartello(ui, "✅ " + e.w + ": giusta!", "Finiti i tentativi · " + dopo, col, 0, facDi(vm, e.id, "esulta")); return; }
-    if (e.c === "n") return cartello(ui, "😐 " + e.w + ": di nessuno", dopo, "#a39c88", 0, facDi(vm, capo, "triste"));
-    if (SQ[e.c]) return cartello(ui, "😬 " + e.w + " era " + (vm.vsBot && e.c === 1 ? "di " + nomeBot(vm) : "dei " + SQ[e.c].nome) + "!", dopo, SQ[e.c].col, 0, facDi(vm, capo, "arrabbiato"));
+    if (e.c === e.k) { if (e.fin) cartello(ui, "✅ " + e.w + ": giusta!", "Finiti i tentativi · " + dopo, col, CAMBIO_MS, facDi(vm, e.id, "esulta")); return; }
+    if (e.c === "n") return cartello(ui, "😐 " + e.w + ": di nessuno", dopo, "#a39c88", CAMBIO_MS, facDi(vm, capo, "triste"));
+    if (SQ[e.c]) return cartello(ui, "😬 " + e.w + " era " + (vm.vsBot && e.c === 1 ? "di " + nomeBot(vm) : "dei " + SQ[e.c].nome) + "!", dopo, SQ[e.c].col, CAMBIO_MS, facDi(vm, capo, "arrabbiato"));
   }
   // 👑 l'indizio appena dato esce grande sopra il tabellone (la telecamera non va più sul podio del capo: p9): la faccia del capo
   // e l'indizio sulla fascia del colore della squadra col numero dorato, per un secondo e mezzo; poi resta lì sotto, nell'indizio
@@ -2507,7 +2541,7 @@
       var mem = vm.players.filter(function (p) { return p.team === k; });
       mem.sort(function (a, b) { return (b.id === vm.capo[k]) - (a.id === vm.capo[k]); });   // il capo per primo
       // (📶 chi si sta ricollegando, 👀 chi guarda il resto della partita perché ha visto la mappa)
-      var kf = mem.map(function (p) { return p.id + (p.via ? "-" : "") + (p.id === vm.capo[k] ? "*" : "") + (p.fs ? "~" : "") + (p.gu ? "g" : ""); }).join(",") + "|" + cb.myId + "|" + nAvatar(cb.omini && cb.omini());
+      var kf = mem.map(function (p) { return p.id + (p.via ? "-" : "") + (p.id === vm.capo[k] ? "*" : "") + (p.fs ? "~" : "") + (p.gu ? "g" : ""); }).join(",") + "|" + cb.myId + "|" + conOm(cb, mem.map(function (p) { return p.id; }));
       if (P.kf !== kf) {
         P.kf = kf;
         while (P.facce.firstChild) P.facce.removeChild(P.facce.firstChild);
@@ -2520,7 +2554,7 @@
     var capoT = !fine && vm.turno >= 0 ? trova(vm, vm.capo[vm.turno]) : null;
     if (fine) ki = "f|" + vm.vince + "|" + JSON.stringify(vm.fineCome || null) + "|" + testoSerie(vm) + "|" + JSON.stringify(vm.punti || null) + "|" + (r.io ? r.team : "g");
     else if (vm.passo === "bot") ki = "b|" + vm.turno + "|" + nAvatar(cb.omini && cb.omini());
-    else if (vm.passo === "indizio") ki = "a|" + vm.turno + "|" + (r.mioTurno && r.capo) + "|" + !!vm.cless + "|" + (vm.cless ? vm.cless.doppio + (vm.cless.ferma ? "f" : "") : "") + "|" + (capoT ? capoT.id + (capoT.via ? "-" : "") + (capoT.esc ? "e" : "") : "") + "|" + nAvatar(cb.omini && cb.omini()) + "|" + !!cb.sonoHost;
+    else if (vm.passo === "indizio") ki = "a|" + vm.turno + "|" + (r.mioTurno && r.capo) + "|" + !!vm.cless + "|" + (vm.cless ? vm.cless.doppio + (vm.cless.ferma ? "f" : "") : "") + "|" + (capoT ? capoT.id + (capoT.via ? "-" : "") + (capoT.esc ? "e" : "") : "") + "|" + conOm(cb, capoT ? [capoT.id] : []) + "|" + !!cb.sonoHost;
     else ki = "i|" + vm.turno + "|" + vm.indizio.parola + "|" + vm.indizio.n + "|" + (vm.indizio.z ? "z" : "") + "|" + vm.tentativi + "|" + !!vm.cless + "|" + (vm.cless ? vm.cless.doppio + (vm.cless.ferma ? "f" : "") : "") + "|" + (r.team === vm.turno) + "|" + !!cb.sonoHost;
     if (ui.kInd !== ki) {
       ui.kInd = ki; var el = ui.el, I = ui.ind;
@@ -2596,7 +2630,7 @@
         if (key && !c.g && !eraX && / cx(\s|$)/.test(cls) && ui.avviato) { void C.b.offsetWidth; C.b.classList.add("appena"); }
       }
       var l = c.g ? [] : chi[i] || [];
-      var kp = l.join(",") + "|" + nAvatar(cb.omini && cb.omini());   // si ridisegna anche quando arrivano gli avatar
+      var kp = l.join(",") + "|" + conOm(cb, l);   // si ridisegna anche quando arriva l'avatar di chi l'ha segnata (non quando entra o esce un altro)
       if (C.kp !== kp) {
         C.kp = kp;
         while (C.pr.firstChild) C.pr.removeChild(C.pr.firstChild);
@@ -2619,9 +2653,12 @@
     if (vm.sospeso && vm.sospeso.n !== ui.sospN) { ui.sospN = vm.sospeso.n; if (ui.avviato) scenaSospeso(ui, vm, vm.sospeso); }
     // ---- la chat: si aggiungono solo le righe nuove, e si scende in fondo; con le righe nuove partono anche le scene ----
     // (se arrivano gli avatar dopo le righe, es. chi rientra, le righe già scritte si rifanno una volta con le facce giuste)
-    var nOm = nAvatar(cb.omini && cb.omini());
+    // (ripasso del 16 dic 2026: prima si rifaceva TUTTA la chat, e le faccine delle carte, a ogni avatar in più o in meno, cioè
+    // ogni volta che uno entrava o usciva: 300 pezzi rifatti su tutti i telefoni. Ora solo se arriva una faccia che mancava)
+    var idsLog = []; (vm.log || []).forEach(function (e) { if (e.id && e.n <= ui.logN && idsLog.indexOf(e.id) < 0) idsLog.push(e.id); });
+    var nOm = conOm(cb, idsLog), nuovaFaccia = ui.logOm != null && nOm.split(",").some(function (x) { return x && ("," + ui.logOm + ",").indexOf("," + x + ",") < 0; });
     if (ui.logOm !== nOm) {
-      if (ui.logOm != null && ui.logN) {
+      if (nuovaFaccia && ui.logN) {
         while (ui.log.firstChild) ui.log.removeChild(ui.log.firstChild);
         (vm.log || []).forEach(function (e) { if (e.n <= ui.logN) ui.log.appendChild(rigaLog(ui, vm, e)); });
         giuChat(ui);
@@ -3510,6 +3547,8 @@
       ".or-campo-vuoto{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.55);padding:2px 5px}",
       ".or-campo-b{border:0;border-radius:10px;min-height:32px;padding:3px 6px;font:inherit;font-size:.76rem;font-weight:900;line-height:1.1;color:#fff;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;touch-action:manipulation}",
       ".or-campo-b.capo{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}",
+      ".or-campi.fitto .or-campo{gap:2px;padding:4px 5px}.or-campi.fitto .or-campo-altri{gap:1px}.or-campi.fitto .or-campo-capo{padding:1px 5px}.or-campi.fitto .or-campo-b,.or-campi.fitto .or-campo-qui{min-height:28px}",   // ↕️ (stringiNomi)
+      ".or-campi.fitto2 .or-campo-p .or-f,.or-campi.fitto2 .or-campo-capo .or-f{width:18px;height:18px;flex-basis:18px}.or-campi.fitto2 .or-campo-b,.or-campi.fitto2 .or-campo-qui{min-height:26px}",
       ".or-campo-qui{min-height:32px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:900;color:#ffd43b}",
       // ---- le tue parole nelle impostazioni: una alla volta, ognuna con la sua ✕ ----
       ".or-aggiungi{display:flex;gap:6px;align-items:center}.or-aggiungi .link-campo{flex:1;min-width:0;margin:0}",
@@ -3638,8 +3677,8 @@
       ".or-studio .or-tit{background:rgba(255,255,255,.06);box-shadow:inset 4px 0 var(--c,#888),inset 0 0 0 1px var(--on-filo)}",
       ".or-studio .or-tit.mio{background:var(--o-carta-viva,rgba(224,34,90,.16));box-shadow:inset 4px 0 var(--c,#888),0 0 0 2px var(--n-monete,#ffc247)}",
       ".or-studio .or-tit-nome,.or-studio .or-tit-tx small{color:var(--on-sec)}",
-      // 🖥️ sul computer il tabellone largo (vedi PC_LARGO)
-      (PC_LARGO || window.__pcLargo === true) ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.g-ordine .or-tab){max-width:var(--col-largo,1320px)}}" : ""
+      // 🖥️ sul computer il tabellone largo (vedi PC_LARGO) e, dal ripasso del 16 dic 2026, l'indizio più grande (era piccolo sopra un tabellone enorme)
+      (PC_LARGO || window.__pcLargo === true) ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){#app:has(> .schermata.g-ordine .or-tab){max-width:var(--col-largo,1320px)}.or-ind>.or-fascia{padding:5px 8px 5px 16px;border-radius:16px}.or-ind>.or-fascia .or-fascia-w{font-size:2.3rem}.or-ind>.or-fascia.media .or-fascia-w{font-size:2rem}.or-ind>.or-fascia.lunga .or-fascia-w{font-size:1.7rem}.or-ind>.or-fascia.lunghissima .or-fascia-w{font-size:1.4rem}.or-ind>.or-fascia .or-sg{font-size:2rem}.or-ind>.or-fascia .n{font-size:1.6rem;min-width:40px;border-radius:12px}.or-ind .or-ind-tent{font-size:.92rem}.or-ind .or-ind-stato{font-size:1.35rem}}" : ""
     ].join("");
     document.head.appendChild(st);
   }
@@ -3664,7 +3703,7 @@
       "✍️ <b>L'indizio</b>: una parola, o un nome fino a 3 parole (SAN GENNARO, NEW YORK, L'AQUILA). Non vale una parola del tabellone né una sua forma: niente <b>MAREA</b> se c'è MARE, niente <b>GATTI</b> se c'è GATTO, niente <b>CAGNOLINO</b> se c'è CANE, niente <b>ASTRONAVE</b> se c'è NAVE (le parole composte che finiscono con una del tabellone). Se somiglia a una parola del tabellone ma è un'altra parola (<b>CANESTRO</b> con CANE, CASO con CASA) il gioco chiede «è un'altra parola?» e il capo conferma toccando di nuovo Invia. I numeri si scrivono in lettere (OTTO).",
       "🔢 <b>Il numero</b>: da 1 a 9, quante parole della squadra c'entrano. Il capo può dare anche «<b>0</b>» (nessuna parola della squadra c'entra: serve a tenerla lontana da una parola) o «<b>∞</b>»: con tutti e due i tentativi sono liberi.",
       "🤖 <b>In 2 o 3? Contro il Bot.</b> Siete tutti nella stessa squadra (uno fa il capo, gli altri indovinano) e dall'altra parte c'è un Bot: dopo ogni vostro turno scopre da solo una sua parola. Trovate tutte le vostre prima che lui finisca le sue!",
-      "⏳ <b>Clessidre</b> (se l'host le accende): il capo ha 90 secondi o 2 minuti per l'indizio, la squadra 1 o 2 minuti per indovinare. Il primo indizio della partita ha il <b>tempo doppio</b>; negli ultimi 10 secondi la clessidra diventa rossa. Allo zero il turno passa. L'host può <b>fermare la clessidra</b> toccandola (⏸: la pizza, il citofono) e farla ripartire con un altro tocco.",
+      "⏳ <b>Clessidre</b> (se l'host le accende): il capo ha 90 secondi o 2 minuti per l'indizio, la squadra 1 o 2 minuti per indovinare. Il primo indizio della partita ha il <b>tempo doppio</b>; negli ultimi 10 secondi la clessidra diventa rossa. Allo zero il turno passa. L'host può <b>fermare la clessidra</b> toccandola (⏸: la pizza, il citofono) e farla ripartire con un altro tocco. <b>Senza clessidre</b> non c'è fretta, ma la partita non resta mai ferma: se per 3 minuti non arriva l'indizio (o la squadra non finisce di indovinare), compare la clessidra dell'ultimo minuto.",
       "👑 <b>Se il capo esce</b> un attimo (WhatsApp, telefono bloccato…) la sua squadra lo aspetta; se dopo 3 minuti non è tornato, un compagno può prendere il suo posto (👑 Faccio io il capo). Se invece tocca «Esci» ed esce dalla partita, un compagno lo sostituisce subito; se poi torna, la mappa l'ha vista: guarda il resto della partita e gioca alla prossima.",
       "🎬 <b>Ritmo</b>: con «Show» la suspense lunga c'è sulle parole che contano (la prima di ogni indizio, l'ultimo tentativo, l'ultima parola che manca); con «⚡ Veloce» si scopre tutto in un attimo.",
       "⭐ <b>Parola d'oro</b> (se l'host la lascia accesa): tra le parole di nessuno una è d'oro, e non lo sa nessuno, nemmeno i capi. Chi la gira non perde il turno: la squadra continua a indovinare con lo stesso indizio, senza consumare un tentativo.",

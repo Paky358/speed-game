@@ -5075,3 +5075,48 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pw-r-dopo{ margin-left:auto; background:transparent; color:var(--o-tenue, #a6acc8); }
 .pw-r-si{ background:rgba(224,34,90,.16); color:#ff5c8a; box-shadow:inset 0 0 0 1px rgba(224,34,90,.5); }
 .pw-ricorda button:active{ transform:scale(.96); }
+
+/* 📏 (17 dic 2026) SALETTA: LE MISURE (js/cuore/saletta.js, adattaNome e strettaSaletta).
+   - I nomi sul palco interi: se non ci stanno si stringono un poco (dal codice), poi vanno su due righe tra le sillabe.
+   - Quando il centro della saletta non ci sta (tanti giocatori e un gioco con tanta roba, es. le squadre di Parole in Codice in 12
+     a 360x640) la saletta si fa «stretta»: pallini dei colori un po' più piccoli; e il riquadro «Sei dentro!» resta sempre
+     attaccato sopra i tasti (mai sotto), anche se il centro dovesse ancora scorrere di qualche pixel. */
+.sl-targhe > .sl-nome{ width:max-content; }   /* (vicino al bordo destro la targa si stringeva da sola fino al bordo: ora è larga quanto il nome, al massimo maxWidth, e il codice la tiene dentro la stanza) */
+.sl-nome.due{ white-space:normal; text-overflow:clip; text-wrap:balance; overflow-wrap:normal; word-break:normal; line-height:1.12; padding:2px 4px;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; text-align:center; }
+.sl-nome.due .sl-ricollega{ white-space:nowrap; }
+.saletta-schermo.sl-stretta .sl-colori{ gap:4px 4px; padding-top:0; }
+.saletta-schermo.sl-stretta .sl-col{ max-width:26px; }
+.saletta-schermo.sl-stretta .sl-attesa{ position:sticky; bottom:0; z-index:7; background:linear-gradient(var(--o-carta, rgba(255,255,255,.06)), var(--o-carta, rgba(255,255,255,.06))), var(--o-carta-piena, #151a2e); }
+.saletta-schermo.sl-stretta > .contenuto{ gap:4px; }
+.saletta-schermo.sl-stretta > .contenuto::before{ margin-bottom:-4px; } .saletta-schermo.sl-stretta > .contenuto::after{ margin-top:-4px; }
+
+/* 🚀 (17 dic 2026) LA PRIMA SCHERMATA PER IL LANCIO (interruttore LANCIO in js/core.js; docs/home.md): le etichette in alto a destra sulle
+   tessere («🔥 Di tendenza», «✨ Novità», «🔜 In arrivo») e la sezione chiusa «🔜 Altri giochi in arrivo» sotto i giochi. Con LANCIO spento
+   niente di questo compare: la home è quella di prima. */
+.tess-etich{ position:absolute; z-index:5; top:9px; right:9px; display:flex; align-items:center; gap:3px; padding:3px 8px; border-radius:99px; pointer-events:none;
+  font-size:.66rem; font-weight:700; line-height:1.4; letter-spacing:0; white-space:nowrap; color:var(--o-testo, #fff);
+  background:linear-gradient(rgba(9,11,22,.72), rgba(9,11,22,.72)); box-shadow:inset 0 0 0 1px var(--c-etich, rgba(255,255,255,.2)), 0 4px 12px rgba(0,0,0,.35); }
+.tess-etich.tendenza{ --c-etich:var(--o-oro-chiaro, #ff9a4a); color:var(--o-oro-chiaro, #ff9a4a); }
+.tess-etich.novita{ --c-etich:var(--o-ambra, #ffb547); color:var(--o-ambra, #ffb547); }
+.tess-etich.arrivo{ --c-etich:var(--o-filo-oro, rgba(255,255,255,.16)); color:var(--o-tenue, #a6acc8); }
+.home-arrivo{ margin-top:14px; }
+.home-arrivo[hidden]{ display:none; }
+.arrivo-apri{ display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:10px 16px; border:0; border-radius:var(--o-raggio, 18px); cursor:pointer; text-align:left;
+  font:inherit; color:var(--o-testo, #fff); background:var(--o-carta, rgba(255,255,255,.06)); box-shadow:inset 0 0 0 1px var(--o-filo-oro, rgba(255,255,255,.16)), var(--o-ombra, none); }
+.arrivo-apri:active{ transform:scale(.985); }
+.arrivo-tit{ flex:1 1 auto; font-family:var(--o-tit, inherit); font-size:1.02rem; font-weight:700; }
+.arrivo-quanti{ flex:0 0 auto; font-size:.8rem; font-weight:600; color:var(--o-tenue, #a6acc8); }
+.arrivo-freccia{ flex:0 0 auto; font-size:1.5rem; line-height:1; color:var(--o-tenue, #a6acc8); transition:transform .25s ease; }
+.arrivo-apri.aperta .arrivo-freccia{ transform:rotate(90deg); }
+.arrivo-griglia{ margin-top:11px; }
+.arrivo-griglia[hidden]{ display:none !important; }
+.tessera.in-arrivo{ cursor:default; }
+.tessera.in-arrivo > .icona, .tessera.in-arrivo > .info{ opacity:.55; filter:saturate(.45); transition:opacity .2s ease; }
+.arrivo-msg{ position:absolute; z-index:6; left:50%; top:38%; transform:translate(-50%, -50%) scale(.9); padding:6px 12px; border-radius:99px; pointer-events:none; white-space:nowrap;
+  font-size:.86rem; font-weight:800; color:var(--o-testo, #fff); background:var(--o-carta-piena, #151a2e); box-shadow:inset 0 0 0 1px var(--o-filo-oro, rgba(255,255,255,.16)), 0 8px 22px rgba(0,0,0,.5);
+  opacity:0; transition:opacity .2s ease, transform .2s ease; }
+.tessera.in-arrivo.toccata .arrivo-msg{ opacity:1; transform:translate(-50%, -50%) scale(1); }
+@media (prefers-reduced-motion:reduce){ .arrivo-msg, .arrivo-freccia{ transition:none; } }
+/* dove c'è l'etichetta in alto a destra (🔥 / ✨ / 🔜) la categoria in alto a sinistra non c'è: sulle tessere strette si toccherebbero */
+.oro:is(.home, .scelta-giochi) .griglia-giochi:not(.tess-righe) .tessera.con-etich[data-cat]:not([data-cat=""])::after{ display:none; }

@@ -87,7 +87,8 @@
     // 🏁 il fischio finale (12 dic 2026, il proprietario: «facciamo così: pagelle di prima e busti solo al campione»): pagella per pagella, Luca aspetta
     // Paky; dopo l'ultima UNA schermata col campione a mezzi busti, uguale per tutti e senza tasti, che va da sola al podio; dal podio «📋 Le pagelle»
     if (!await W.aspetta(function () { return pagelle(P) && pagelle(P).classList.contains("fin") && pagelle(L) && pagelle(L).classList.contains("fin"); }, 150000)) no("le pagelle finali non arrivano su Paky e Luca");
-    function camp(w) { var p = q(w, ".st-pag.st-bfc.on"), n = p && p.querySelector(".st-bf-nome"); return n ? n.textContent : null; }
+    // 🏆 (15 dic 2026, giro 2) niente più mezzi busti: chi vince si accende in oro nella sua pagella (l'ultima), «🏆 Vince», poi da solo il podio
+    function camp(w) { var o = q(w, ".st-pag.on .st-pfb.st-oro"), n = o && o.querySelector(".st-pf-testa span"); return n ? n.textContent : null; }
     var carte = 0, campione = null;
     for (var giro = 0; giro < 6; giro++) {
       var av = await W.aspetta(function () { return bott(P, ".st-pag.on:not(.st-bf) .st-pag-av", /Avanti/); }, 15000);   // (dopo che i voti sono usciti tutti)
@@ -101,15 +102,18 @@
       if (!await W.aspetta(function () { return titoloPag(L) !== prima || camp(L); }, 5000)) no("Paky va avanti ma Luca resta sulla stessa pagella (" + prima + ")");
       if (await W.aspetta(function () { return camp(P) && camp(L); }, 4000)) { campione = camp(L); break; }
     }
-    if (!campione) no("dopo le pagelle finali non arriva il campione a mezzi busti");
+    if (!campione) no("dopo le pagelle finali chi vince non si accende in oro");
+    if (q(P, ".st-bfc") || q(L, ".st-bfc")) no("ci sono ancora i mezzi busti del campione");
+    var poso = q(L, ".st-pag.on .st-pfb.st-oro .st-pf-pos"); if (!poso || !/🏆 (Vince|Pari merito)/.test(poso.textContent)) no("accanto al totale non c'è «🏆 Vince»: «" + (poso && poso.textContent) + "»");
     var vinc = (vm(C).classifica || []).filter(function (r) { return r.pos === 1; }).map(function (r) { return r.nome; });
     if (vinc.indexOf(campione) < 0 || camp(P) !== campione) no("il campione: Paky «" + camp(P) + "», Luca «" + campione + "», vince " + vinc.join(" e "));
-    if (qa(P, ".st-bfc .btn").length || qa(L, ".st-bfc .btn").length) no("nella schermata del campione ci sono dei tasti");
-    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 20000)) no("dopo il campione il podio non arriva per tutti");
+    var tOro = performance.now();
+    if (!await W.aspetta(function () { return q(P, ".st-gradini") && q(L, ".st-gradini"); }, 20000)) no("dopo la pagella d'oro il podio non arriva per tutti");
+    var dOro = Math.round((performance.now() - tOro) / 100) / 10;
     var bpg = q(P, ".st-pagelle-tasto"); if (!bpg) no("sul podio non c'è «📋 Le pagelle»");
     bpg.click(); if (!await W.aspetta(function () { return q(P, ".st-pagf"); }, 3000)) no("«📋 Le pagelle» non si aprono");
     nBon += bonusOk(P, "pagelle dal podio (Paky)");
-    x.push("fischio finale: " + carte + " pagelle, ognuna aspettata da Luca e passata al tocco di Paky; poi il campione «" + campione + "» a mezzi busti su tutti, senza tasti, e da solo il podio; «📋 Le pagelle» dal podio");
+    x.push("fischio finale: " + carte + " pagelle, ognuna aspettata da Luca e passata al tocco di Paky; poi «" + campione + "» in oro con «🏆 Vince» su tutti e da solo il podio dopo " + dOro + " s; «📋 Le pagelle» dal podio");
     // 📺 (12 dic 2026, lavoro N) lo stacco sulla panchina: gli stessi gol, la stessa panchina e lo stesso tempo su tutti i telefoni (al massimo 4)
     var sP = P.__stacchi.join(" / "), sL = L.__stacchi.join(" / ");
     if (sP !== sL) no("lo stacco sulla panchina non è uguale: Paky «" + sP + "», Luca «" + sL + "»");

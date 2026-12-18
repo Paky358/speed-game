@@ -343,6 +343,47 @@
     r.hidden = true;
     return r;
   }
+  // 🚀 (17 dic 2026) LA PRIMA SCHERMATA PER IL LANCIO: l'etichetta in alto a destra sulla tessera (vedi LANCIO)
+  function etichettaLancio(tess, id) {
+    if (!lancioAcceso()) return;
+    var k = LANCIO_TENDENZA.indexOf(id) >= 0 ? "tendenza" : (LANCIO_NOVITA.indexOf(id) >= 0 ? "novita" : "");
+    if (k) tess.classList.add("con-etich");
+    if (k) tess.appendChild(el("span", { class: "tess-etich " + k, text: k === "tendenza" ? "🔥 Di tendenza" : "✨ Novità" }));
+  }
+  // «🔜 Altri giochi in arrivo»: chiusa; un tocco la apre sotto (la pagina non salta: si aggiunge solo sotto quello che si vede).
+  // Le tessere si fanno alla prima apertura (le foto arrivano solo allora), un po' spente; un tocco: «🔜 Arriva presto!» sulla tessera
+  function sezioneInArrivo() {
+    var lista = giochiInArrivo(); if (!lista.length) return null;
+    var corpo = el("div", { class: "griglia-giochi compatta tess-" + HOME_TESSERE + " arrivo-griglia", hidden: "hidden" }), fatte = false;
+    var bt = el("button", { class: "arrivo-apri", type: "button", "aria-expanded": "false" }, [
+      el("span", { class: "arrivo-tit", text: "🔜 Altri giochi in arrivo" }), el("small", { class: "arrivo-quanti", text: lista.length + " giochi" }), el("span", { class: "arrivo-freccia", "aria-hidden": "true", text: "›" }) ]);
+    bt.onclick = function () {
+      var apri = !!corpo.hidden;
+      if (apri && !fatte) {
+        fatte = true;
+        lista.forEach(function (g) {
+          var t = tesseraGioco(g, function () { toccaInArrivo(t); }, true);
+          t.classList.add("in-arrivo", "con-etich"); t.setAttribute("aria-label", g.nome + ": in arrivo");
+          t.setAttribute("data-arrivo", g.id); t.removeAttribute("data-gioco");   // (qui non è un gioco da aprire; e così la regola che nasconde la tessera di Lanterne a chi non la prova non la toglie dalla lista)
+          t.appendChild(el("span", { class: "tess-etich arrivo", text: "🔜 In arrivo" }));
+          t.appendChild(el("span", { class: "arrivo-msg", "aria-hidden": "true", text: "🔜 Arriva presto!" }));
+          corpo.appendChild(t);
+        });
+      }
+      corpo.hidden = !apri; bt.setAttribute("aria-expanded", String(apri)); bt.classList.toggle("aperta", apri);
+    };
+    return el("div", { class: "home-arrivo" }, [ bt, corpo ]);
+  }
+  function toccaInArrivo(t) {
+    clearTimeout(t._tA); t.classList.remove("toccata"); void t.offsetWidth; t.classList.add("toccata");
+    t._tA = setTimeout(function () { t.classList.remove("toccata"); }, 1600);
+  }
+  // un gioco «in arrivo» raggiunto da un'altra strada (link vecchio, pagina per Google…): un messaggio chiaro e la prima schermata
+  function lancioRespingi(g) {
+    try { cuore.dimenticaLinkSessione(); } catch (e) {}
+    schermataHome();
+    pillola("arrivo", "🔜 " + g.nome + " è in arrivo: per ora gioca a uno di questi!", "grigia", 5000);
+  }
   // una tessera-gioco, usata sia in home sia in "cambia gioco"
   // compatta (la home, dal 29 ott 2026): niente descrizione, solo foto, nome, categoria e giocatori (il proprietario: «la gente si scoccia di scorrere»)
   function tesseraGioco(g, onclick, compatta) {
@@ -409,11 +450,45 @@
     postoPillole();
   }
   // (21 nov 2026) in partita le pillole stanno SOTTO la fila dei punteggi in alto (prima la coprivano: «Sei dentro!» sopra i nomi)
-  function postoPillole() {
+  function postoPillole(dopo) {
     var B = PILLOLE.box; if (!B) return;
     var f = [].filter.call(document.querySelectorAll(".stp-punti:not(.via)"), function (x) { return x.isConnected && x.offsetHeight > 0; })[0];
-    var top = f ? Math.round(f.getBoundingClientRect().bottom + 6) + "px" : "";
+    var giu = f ? f.getBoundingClientRect().bottom : barraInAlto();
+    var top = giu ? Math.round(giu + 6) + "px" : "";
     if (B.style.top !== top) B.style.top = top;
+    // (17 dic 2026) chi arriva tardi: la schermata del gioco si disegna un attimo dopo la pillola: si riguarda dov'è la barra
+    if (!dopo && B.childNodes.length) { clearTimeout(PILLOLE.tp); PILLOLE.tp = setTimeout(function () { postoPillole(1); PILLOLE.tp = setTimeout(function () { postoPillole(1); }, 600); }, 250); }
+  }
+  // 📏 (17 dic 2026, «📏 Saletta: le misure»; il ripasso di Memata: «🎉 Sei dentro! Giochi tra poco» copriva la barra in alto) nei giochi
+  // senza la fila dei punteggi la pillola va sotto la barra in alto del gioco: la riga del ‹ (l'uscita in alto a sinistra). 0 = in cima
+  function barraInAlto() {
+    var b = [].filter.call(document.querySelectorAll("#app button"), function (x) {
+      if (!x.isConnected || !x.offsetWidth || x.closest(".saletta-schermo, .sg-pillole")) return false;
+      if (x.textContent.trim() !== "‹" && x.getAttribute("aria-label") !== "Esci") return false;
+      var r = x.getBoundingClientRect(); return r.top >= -1 && r.top < 90 && r.left < 90 && r.bottom > 0;
+    })[0];
+    if (!b) return 0;
+    var r = b.getBoundingClientRect(), giu = r.bottom, p = b.parentElement;
+    for (var i = 0; i < 3 && p && p.id !== "app"; i++, p = p.parentElement) {
+      var rp = p.getBoundingClientRect();
+      if (rp.height > 110 || rp.top < -1) break;
+      if (rp.width >= window.innerWidth * 0.5) { giu = Math.max(giu, rp.bottom); break; }
+    }
+    if (giu >= 140) return 0;
+    // sotto la barra spesso c'è dell'altro (i punteggi del Quiz, le squadre di Parole in Codice): si cerca la prima fascia libera,
+    // alta quanto una pillola, fino a poco sotto la metà dello schermo; se non c'è, la pillola resta dov'era sempre (in cima)
+    var Wd = window.innerWidth, xs = [0.22, 0.5, 0.78].map(function (k) { return Wd * k; }), lim = window.innerHeight * 0.45;
+    function libero(x, y) {
+      var e = document.elementFromPoint(x, y); if (!e || e === document.body || e === document.documentElement) return true;
+      if (e.closest("button, img, canvas, svg, input, textarea, video, [role=button]")) return false;
+      var re = e.getBoundingClientRect(); return re.height >= 150 && re.width >= Wd * 0.6;
+    }
+    for (var y = giu; y < lim; y += 6) {
+      var ok = true;
+      for (var j = 0; j < 3 && ok; j++) for (var dy = 2; dy <= 44 && ok; dy += 14) ok = libero(xs[j], y + dy);
+      if (ok) return y;
+    }
+    return 0;
   }
   // "⏳ Aspettiamo l'host…": l'host è uscito un attimo dall'app (chi è dentro lo aspetta 2 minuti)
   var hostVia = {};
@@ -926,10 +1001,12 @@
     var tessere = giochi.map(function (g) {
       var tess = tesseraGioco(g, function () { preparaVolo(g, tess); cuore.apriGioco(g); }, true);   // (🎬 la copertina vola da qui)
       if (padrone) tienPremuto(tess, schermataOrdineGiochi);
+      etichettaLancio(tess, g.id);   // 🚀 «🔥 Di tendenza» / «✨ Novità» (solo col lancio acceso)
       griglia.appendChild(tess);
       return { g: g, nodo: tess, modi: modiTessera(g).map(function (m) { return m.k; }) };
     });
-    griglia.appendChild(presto);
+    var arrivo = lancioAcceso() ? sezioneInArrivo() : null;   // 🚀 col lancio, al posto del segnaposto: «🔜 Altri giochi in arrivo»
+    if (!arrivo) griglia.appendChild(presto);
     var nessuno = rigaNessunGioco(function () { filtriModi = {}; filtri.aggiorna(); riempiGriglia(); });
     function riempiGriglia() {
       var accesi = MODI_TESSERA.filter(function (m) { return filtriModi[m.k]; }).map(function (m) { return m.k; }), quanti = 0;
@@ -940,6 +1017,7 @@
       });
       var pr = catAttiva === "tutti" && !accesi.length;   // il segnaposto solo in "Tutti" e senza filtri
       if ((presto.style.display !== "none") !== pr) presto.style.display = pr ? "" : "none";
+      if (arrivo && arrivo.hidden !== !pr) arrivo.hidden = !pr;
       if (nessuno.hidden !== !!quanti) nessuno.hidden = !!quanti;   // mai la pagina vuota
     }
     var filtri = rigaFiltriModi(giochi, riempiGriglia);
@@ -960,6 +1038,7 @@
     s._contenuto.appendChild(filtri);   // (🌐 📱 ⚔️ 🤖: dicono cosa vogliono dire i simbolini in fondo alle tessere, e filtrano)
     s._contenuto.appendChild(griglia);
     s._contenuto.appendChild(nessuno);
+    if (arrivo) s._contenuto.appendChild(arrivo);
 
     // Riga di tasti piccoli: Proposte · Bug (Novità è accanto al nome utente, in alto)
     var azioni = el("div", { class: "home-azioni" });
@@ -1152,11 +1231,37 @@
   //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
   var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, tombola: 1, tabellone: 1, rime: 1 };   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // (Il Quiz e Indovina il Numero, nati nascosti il 4 dic 2026, visibili a tutti dal 6 dic 2026; 🎱 il Biliardo, nato nascosto il 4 dic 2026, visibile a tutti dal 6 dic 2026 sera: il proprietario tramite il Cervello)   // tabellone: nato nascosto (crea-gioco.js, 13 dic 2026)   // rime: nato nascosto (crea-gioco.js, 14 dic 2026)
   var NASCOSTI_AL_PROPRIETARIO = false;
+  // 🚀 LA PRIMA SCHERMATA PER IL LANCIO (17 dic 2026, il proprietario per il lancio su TikTok: «tenere sull'app giusto i giochi migliori e
+  //   mini asta come gioco di punta»; «facciamo vedere solo i 10 giochi e poi magari una sezione con scritto altri giochi in arrivo»).
+  //   L'INTERRUTTORE è LANCIO: false = l'app identica a prima; true = chi non è IL PAPPONE vede (in home, nella Sala, nel torneo, in
+  //   «Scegliamo insieme», nei trofei) solo i giochi di LANCIO_GIOCHI in quest'ordine, più quelli di LANCIO_ANCHE dopo; gli altri giochi
+  //   visibili stanno chiusi in «🔜 Altri giochi in arrivo» (non giocabili). IL PAPPONE vede e gioca tutto come prima.
+  //   Le etichette sulle tessere: LANCIO_TENDENZA («🔥 Di tendenza») e LANCIO_NOVITA («✨ Novità»). Per le prove: window.__lancio = true/false
+  //   vince sull'interruttore. Tutto in docs/home.md (17 dic 2026)
+  var LANCIO = false;
+  var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata",
+    "scopa", "scopa2v2", "scopone", "blackjack"];   // (17 dic 2026, il proprietario: «oltre ai giochi di punta possiamo metterci anche quelli di carte»; il Poker resta in arrivo finché non è sistemato: per metterlo in vista si aggiunge "poker" qui)
+  var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
+  var LANCIO_NOVITA = ["memata", "ordine"];
+  var LANCIO_ANCHE = [];   // (altri giochi in vista dopo i 10. 17 dic 2026, il proprietario su Lanterne di Mario: «Va in arrivo»; per rimetterla in vista: ["lanterne"])
+  function lancioAcceso() { var o = window.__lancio; return (o === true || (o !== false && LANCIO)) && !eProprietario(); }
+  function lancioFuori(id) { return lancioAcceso() && LANCIO_GIOCHI.indexOf(id) < 0 && LANCIO_ANCHE.indexOf(id) < 0; }
+  // i giochi «in arrivo»: quelli visibili che col lancio non sono in vista (mai i nascosti), nell'ordine del proprietario
+  function giochiInArrivo() {
+    if (!lancioAcceso()) return [];
+    var pos = {}, n = ordineAttivo ? ordineAttivo.length : 0;
+    (ordineAttivo || []).forEach(function (id, i) { pos[id] = i; });
+    return giochiReg.map(function (g, i) { return { g: g, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : n + i, i: i }; })
+      .filter(function (x) { return !giocoNascosto(x.g.id) && lancioFuori(x.g.id); })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.g; });
+  }
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {
     var pos = {}, n = ordineAttivo ? ordineAttivo.length : 0;
     (ordineAttivo || []).forEach(function (id, i) { pos[id] = i; });
-    var l = giochiReg.map(function (g, i) { return { g: g, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : n + i, i: i }; }).filter(function (x) { return !giocoNascosto(x.g.id); });
+    var l = giochiReg.map(function (g, i) { return { g: g, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : n + i, i: i }; }).filter(function (x) { return !giocoNascosto(x.g.id) && !lancioFuori(x.g.id); });
+    // 🚀 col lancio i 10 nel loro ordine fisso (Mini Asta prima), poi LANCIO_ANCHE
+    if (lancioAcceso()) l.forEach(function (x) { var a = LANCIO_GIOCHI.indexOf(x.g.id); x.k = a >= 0 ? a : LANCIO_GIOCHI.length + LANCIO_ANCHE.indexOf(x.g.id); });
     l.sort(function (a, b) { return a.k - b.k || a.i - b.i; });
     giochi.length = 0;
     l.forEach(function (x) { giochi.push(x.g); });
@@ -2793,7 +2898,7 @@
     var ultimo = 0;
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest && e.target.closest("button, .btn, [role=button]");
-      if (!t || t.disabled) return;
+      if (!t || t.disabled || t.closest("[data-novibra]")) return;   // (data-novibra: i tasti dove si scrive, es. la soluzione della Ruota)
       var ora = Date.now();
       if (ora - ultimo < 40) return;   // niente vibrazioni doppie ravvicinate
       ultimo = ora;
@@ -2989,6 +3094,8 @@
           try { sessionStorage.setItem("sg-tv", JSON.stringify({ gioco: g.id, tv: tvc, t: Date.now() })); } catch (e) {}
           return cuore.aspettaGioco(g, function () { if (g.telecomando) g.telecomando(tvc); else cuore.apriGioco(g); });
         }
+        // 🚀 col lancio un gioco «in arrivo» non si apre da un link (nemmeno la stanza di un link vecchio): messaggio e prima schermata
+        if (g && !linkParams.tv && lancioFuori(g.id)) { linkParams = {}; return lancioRespingi(g); }
         // Con un codice stanza si entra come OSPITE; altrimenti si apre la preparazione
         if (g && linkParams.stanza) avviaPartita(g, [], {});
         else if (g && linkParams.modo && partiSubito(g, linkParams.modo)) return;   // ▶ «Gioca subito contro il Bot» (#gioco=scopa&modo=bot)
@@ -3050,7 +3157,7 @@
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
-  cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
+  cuore.lancioAcceso = lancioAcceso; cuore.lancioFuori = lancioFuori; cuore.lancioRespingi = lancioRespingi; cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;
   cuore.leggiL = leggiL; cuore.listaProfilo = listaProfilo; cuore.medaglieAPari = medaglieAPari; cuore.minDi = minDi;
   cuore.mioUidOnline = mioUidOnline; cuore.mischia = mischia; cuore.modiDi = modiDi; cuore.mostra = mostra; cuore.nomiGruppo = nomiGruppo;

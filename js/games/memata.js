@@ -21,8 +21,11 @@
   var RITARDATARI = "turno";  // chi arriva a partita cominciata entra dal round dopo, con 0 punti
   var VOTO_S = 12;            // i secondi per votare un meme (si va avanti prima se hanno votato tutti)
   var ANTICIPO = 2000;        // l'host chiude scrittura e voto 2 s dopo lo zero (l'ultimo testo o voto deve arrivare)
-  var PASSO_RIV = 2200;       // la rivelazione: ogni meme svelato resta 2,2 s; il rullo prima dura 1,2 s (il primo posto 2 s)
-  var AVANTI_S = 12;          // dopo la rivelazione: si va avanti da soli
+  var PASSO_RIV = 2200;       // la rivelazione: ogni meme svelato resta 2,2 s; il rullo prima dura 1,2 s (il primo posto RULLO_PRIMO)
+  // 🥁 (16 dic 2026, il proprietario: sì alla scelta B1 del ripasso) la suspense solo prima del 1° posto: 3 secondi (prima 2); gli altri
+  //   restano 1,2 s. Il rullo è uguale in ogni esito (stesse scritte, stesso tempo, chiunque vinca): si sa solo che è l'ultimo, cioè il 1°.
+  var RULLO_PRIMO = 3000;
+  var AVANTI_S = 8;           // dopo la rivelazione: si va avanti da soli (16 dic 2026, ripasso A4: 8 s invece di 12; l'host può andare avanti prima)
   var PUNTI = [0, 100, 200];  // 😐 meh, 🙂 carino, 😂 fortissimo
   var BONUS = 200;            // 💯 tutti 😂
   var MAX_TESTO = 90;
@@ -281,6 +284,111 @@
     try { var a = document.createElement("a"); a.href = url; a.download = nomeFile; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); } catch (e2) {}
   }
 
+  // ---------- 📥 «Salva tutti»: tutti i meme della partita (16 dic 2026, il proprietario) ----------
+  // Ogni meme diventa una foto JPG (larga 1080, sopra chi l'ha fatto e il round, sotto il nome del gioco e il sito). Le foto si
+  // preparano da sole poco dopo la fine (una alla volta, senza fermare niente), così il tocco le manda subito:
+  //  - sul telefono: il foglio «condividi» con tutte le foto insieme (su iPhone «Salva immagini», su Android Foto, Drive, WhatsApp…);
+  //  - sul computer (SG.computer()) o dove il foglio non c'è o non le prende: si scaricano una per una.
+  // I meme di Imgflip sono tutti foto ferme (jpg e png, nessuno animato): esce l'immagine così com'è, col testo sopra.
+  function slug(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20) || "meme"; }
+  function fotoSingola(img, m) {
+    // (larga 720: i modelli di Imgflip sono quasi tutti più stretti, e così le foto si preparano in fretta anche sui telefoni lenti)
+    var DM = dim(m.r), W = 720, k = W / 1080, mw = W - 54, mh = Math.round(mw * DM.h / DM.w);
+    if (mh > 870) { mh = 870; mw = Math.round(mh * DM.w / DM.h); }
+    var H = mh + Math.round(250 * k), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    function px(n) { return Math.round(n * k) + "px "; }
+    var x = cv.getContext("2d"), F = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#151a2e"); g.addColorStop(1, "#0d1020"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.textAlign = "center"; x.fillStyle = "#f4f5fb"; x.font = "900 " + px(40) + F; x.fillText("di " + m.n, W / 2, 62 * k);
+    x.fillStyle = "#ffc247"; x.font = "800 " + px(28) + F; x.fillText("Round " + m.g + " · " + fmtN(m.pt) + " punti", W / 2, 104 * k);
+    disegnaMeme(x, img, m.r, m.x, (W - mw) / 2, 130 * k, mw, mh);
+    x.fillStyle = "rgba(255,255,255,.92)"; x.font = "900 " + px(30) + F; x.fillText("😂 Memata · Revel House", W / 2, H - 66 * k);
+    x.fillStyle = "rgba(166,172,200,.95)"; x.font = "700 " + px(22) + F; x.fillText(SITO + " · modello da imgflip.com", W / 2, H - 30 * k);
+    return cv;
+  }
+  // prepara le foto una alla volta; fatto(file pronti) alla fine (le immagini che non arrivano si saltano)
+  function preparaTutti(lista, vivo, fatto, passo) {
+    var files = [], i = 0;
+    function prossimo() {
+      if (!vivo()) return;
+      if (i >= lista.length) return fatto(files);
+      var m = lista[i], n = ++i, img = new Image(), finito = false;
+      if (passo) passo(n, lista.length);
+      function via() { if (finito) return; finito = true; setTimeout(prossimo, 30); }
+      var to = setTimeout(via, 8000);
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        clearTimeout(to); if (finito) return;
+        try {
+          var cv = fotoSingola(img, m), nome = "memata-" + String(n).padStart(2, "0") + "-round" + m.g + "-" + slug(m.n) + ".jpg";
+          cv.toBlob(function (b) {
+            if (b && typeof File === "function") try { files.push(new File([b], nome, { type: "image/jpeg" })); } catch (e) {}
+            via();
+          }, "image/jpeg", 0.9);
+        } catch (e) { via(); }
+      };
+      img.onerror = function () { clearTimeout(to); via(); };
+      img.src = urlDi(m.r);
+    }
+    prossimo();
+  }
+  function scaricaFile(files) {
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        try {
+          var u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name;
+          document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+        } catch (e) {}
+      }, i * 350);
+    });
+  }
+  // il foglio «condividi» del telefono con tutte le foto; sul computer (o se non va) lo scaricamento. fatto("condiviso" | "scaricato" | "annullato")
+  function salvaFile(files, fatto) {
+    if (window.__MEMATA && window.__MEMATA.tuttiFinti) { window.__MEMATA.tuttiFinti(files); return fatto("condiviso"); }   // (le prove)
+    var pc = !!(window.SG && SG.computer && SG.computer());
+    try {
+      if (!pc && navigator.share && navigator.canShare && navigator.canShare({ files: files })) {
+        navigator.share({ files: files }).then(function () { fatto("condiviso"); }, function (e) {
+          if (e && e.name === "AbortError") return fatto("annullato");
+          scaricaFile(files); fatto("scaricato");
+        });
+        return;
+      }
+    } catch (e) {}
+    scaricaFile(files); fatto("scaricato");
+  }
+  // un tasto piccolo a due righe: l'emoji sopra, la parola sotto
+  function tastoDue(t, classe, emo, testo, fn) {
+    var b = bottone(t, "me-due " + (classe || ""), "", fn);
+    b.appendChild(t.el("span", { class: "me-de", text: emo })); b.appendChild(t.el("span", { class: "me-dt", text: testo }));
+    return b;
+  }
+  function etichetta(b, emo, testo) { tx(b.children[0], emo); tx(b.children[1], testo); }
+  function tastoSalva(t, s, lista) {
+    var pronti = null, chiesto = false;
+    var b = tastoDue(t, "me-salva", "⏳", "Preparo…", function () {
+      if (!pronti) { chiesto = true; return; }
+      if (!pronti.length) return;
+      b.disabled = true;
+      salvaFile(pronti, function (com) {
+        b.disabled = false;
+        etichetta(b, com === "annullato" ? "📥" : "✅", com === "condiviso" ? "Fatto!" : com === "scaricato" ? "Scaricati" : "Salva tutti");
+        if (com !== "annullato") setTimeout(function () { if (s.isConnected) etichetta(b, "📥", "Salva tutti"); }, 4000);
+      });
+    });
+    b.title = "Salva tutti i meme della partita (" + lista.length + ")";
+    b.setAttribute("aria-label", b.title);
+    // si comincia poco dopo, così la classifica compare subito
+    setTimeout(function () {
+      preparaTutti(lista, function () { return s.isConnected; }, function (files) {
+        pronti = files;
+        if (window.__MEMATA) window.__MEMATA.tutti = files;   // (per le prove)
+        etichetta(b, files.length ? "📥" : "📶", files.length ? (chiesto ? "Pronti!" : "Salva tutti") : "Non arrivano");
+      }, function (n, tot) { if (tot > 4) etichetta(b, "⏳", "Preparo " + n + "/" + tot); });
+    }, 1200);
+    return b;
+  }
+
   // =========================================================
   //  LA SCELTA DEI MEMI (sul telefono di chi tiene la partita)
   // =========================================================
@@ -362,6 +470,7 @@
       vot: null,         // { ord: [id autori], k, voti: { autore: { votante: v } } }
       riv: null,         // { lista: [...], passo }
       migliori: [],      // il meme migliore di ogni round (per «il meme della serata»)
+      tutti: [],         // 📥 tutti i meme della partita (per «Salva tutti» alla fine): { n: nome, id, g: round, r: rec, x: testi, pt }
       usati: [],
       cats: catValide(imp.cat), cat: null,   // le categorie scelte dall'host ([] = a sorte a ogni round) e quella del round
       classifica: null, serata: null,
@@ -370,7 +479,7 @@
     var R = t.ripresa, riprendo = !!(R && R.stato && R.stato.fase && R.stato.fase !== "lobby" && R.stato.players), attesi = [];
     if (riprendo) {
       H = R.stato;
-      H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = []; H.cats = H.cats || [];
+      H.to = null; H.pronta = false; H.rip = H.rip || 0; H.prossimi = []; H.cats = H.cats || []; H.tutti = H.tutti || [];
       H.players.forEach(function (p) {
         if (p.id !== IO && !p.via && p.id !== (R.daRiserva && R.vecchioHost)) attesi.push(p.id);
         p.forse = false; p.via = p.id !== IO; if (p.id === IO) p.omino = t.mioOmino(p.nome);
@@ -473,7 +582,7 @@
         v.voto = { k: H.vot.k, n: H.vot.ord.length, rec: x.r, testi: x.x, hanno: Object.keys(H.vot.voti[a] || {}).length };
       }
       if (H.stato === "rivela" && H.riv) v.riv = H.riv;
-      if (H.fase === "fine") v.serata = H.serata;
+      if (H.fase === "fine") { v.serata = H.serata; v.tutti = H.tutti || []; }
       return v;
     }
     function privato(id, m) {
@@ -523,7 +632,7 @@
     // ----- la partita -----
     function comincia() {
       if (H.fase !== "lobby" || presenti().length < MIN) return;
-      H.fase = "gioco"; H.giro = 0; H.partita++; H.classifica = null; H.serata = null; H.migliori = []; H.usati = [];
+      H.fase = "gioco"; H.giro = 0; H.partita++; H.classifica = null; H.serata = null; H.migliori = []; H.usati = []; H.tutti = [];
       H.players.forEach(function (p) { p.punti = 0; p.cu = 0; });
       prossimoGiro();
     }
@@ -651,6 +760,9 @@
       lista.forEach(function (r) { var p = pById(r.id); if (p) p.punti += r.pt; });
       var top = lista[lista.length - 1];
       if (top && top.pt > 0) H.migliori.push({ rec: top.rec, testi: top.testi, nome: top.nome, id: top.id, pt: top.pt, giro: H.giro });
+      // 📥 tutti i meme del round, dal più votato (per «Salva tutti» a fine partita; viaggiano solo nella foto della fine)
+      H.tutti = H.tutti || [];
+      lista.slice().reverse().forEach(function (r) { if (H.tutti.length < 120) H.tutti.push({ n: r.nome, id: r.id, g: H.giro, r: r.rec, x: r.testi, pt: r.pt }); });
       // si svelano prima tutti insieme quelli sotto il podio, poi il 3°, il 2° e il 1°
       // ogni meme del podio in due tempi: prima si vede (passo pari), poi si scopre di chi è (passo dispari)
       var prima = Math.max(0, lista.length - 3);
@@ -667,7 +779,7 @@
       var p = H.riv.passo;
       if (p >= H.riv.tot - 1) return fineRivela();   // l'ultimo (il primo posto) è svelato
       var primo = H.riv.podio + Math.floor(p / 2) === H.riv.lista.length - 1;
-      var ms = p % 2 === 0 ? (primo ? 2000 : 1200) : PASSO_RIV;
+      var ms = p % 2 === 0 ? (primo ? RULLO_PRIMO : 1200) : PASSO_RIV;
       if (H.riv.due) return dopo(PASSO_RIV, function () { H.riv.passo += 2; bd(); passoRivela(); });   // (il rullo del primo posto è un po' più lungo; il proprietario, 31 ott: «ci mette troppo»)
       dopo(ms, function () { H.riv.passo++; bd(); passoRivela(); });
     }
@@ -791,6 +903,41 @@
     return b;
   }
   function tx(el, s) { if (el.textContent !== s) el.textContent = s; }
+  // un nome che non ci sta si stringe un poco invece di tagliarsi (16 dic 2026, ripasso A3)
+  function stringi(el, min) {
+    el.style.fontSize = ""; if (!el.clientWidth) return;
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > (min || 9)) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  }
+  // ✂️ (17 dic 2026) il nome sotto un gettone, intero come nella saletta comune (v632): si stringe fino a 9 px; se ancora non ci sta
+  // va su due righe spezzato tra le sillabe («Pierfran/cesco»: <wbr>, il testo resta lo stesso); i puntini solo se non basta nemmeno così
+  function sillabe(nome) {
+    var s = String(nome), fr = document.createDocumentFragment(), voc = /[aeiouàèéìòùAEIOUÀÈÉÌÒÙyY]/, da = 0;
+    function lettera(c) { return !!c && /[^\s\d.,'’\-_]/.test(c); }
+    function cons(c) { return lettera(c) && !voc.test(c); }
+    for (var i = 1; i < s.length; i++) {
+      var ini = s.lastIndexOf(" ", i - 1) + 1, fine = s.indexOf(" ", i); if (fine < 0) fine = s.length;
+      if (i - ini < 3 || fine - i < 3) continue;
+      var a = s[i - 1], b = s[i], c = s[i + 1], prima = s[i - 2];
+      var taglio = (voc.test(a) && cons(b) && voc.test(c || "")) || (cons(a) && cons(b) && voc.test(prima || "") && voc.test(c || "") && (a.toLowerCase() === b.toLowerCase() || /[lmnr]/i.test(a)) && !/^(gn|ch|gh|sc)$/i.test(a + b));
+      if (taglio) { fr.appendChild(document.createTextNode(s.slice(da, i))); fr.appendChild(document.createElement("wbr")); da = i; }
+    }
+    fr.appendChild(document.createTextNode(s.slice(da)));
+    return fr;
+  }
+  // (la larghezza vera del testo: con text-overflow i puntini fanno sembrare che ci stia)
+  function largoTesto(el) { try { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; } catch (e) { return el.scrollWidth; } }
+  function nomeIntero(el) {
+    if (el._txt == null) el._txt = el.textContent;
+    if (el.classList.contains("due")) { el.classList.remove("due"); el.textContent = el._txt; }
+    el.style.fontSize = ""; if (!el.clientWidth) return;
+    var cw = el.clientWidth, fs0 = parseFloat(getComputedStyle(el).fontSize) || 12, lg = largoTesto(el);
+    if (lg <= cw - 0.5) return;
+    if (lg * 9 / fs0 <= cw - 0.5) { el.style.fontSize = Math.max(9, fs0 * (cw - 0.5) / lg * 0.97).toFixed(2) + "px"; return; }
+    el.style.fontSize = ""; el.textContent = ""; el.appendChild(sillabe(el._txt)); el.classList.add("due");
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
+    for (var k = 0; k < 12 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && fs > 8; k++) { fs = Math.max(8, fs - 0.5); el.style.fontSize = fs + "px"; }
+  }
   function mostraSe(el, si) { var d = si ? "" : "none"; if (el.style.display !== d) el.style.display = d; }
 
   function creaSchermo(t, cb) {
@@ -982,7 +1129,7 @@
     var el = ui.t.el, io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
     var guardo = !io || io.via, aspetto = (vm.prossimi || []).some(function (p) { return p.id === cb.myId; });
     var st = vm.stato, R = ui.root;
-    R.className = "me-scena st-" + st + (ui.targa ? " me-con-targa" : "") + (R.classList.contains("scrive") ? " scrive" : "") + (vm.fin ? " fin" : "");
+    R.className = "me-scena st-" + st + (ui.targa ? " me-con-targa" : "") + (R.classList.contains("scrive") ? " scrive" : "") + (vm.fin ? " fin" : "") + (st === "rivela" && ui.rivPrimo ? " primo" : "");
     tx(ui.giro, (guardo ? "👀 Guardi · " : "") + (vm.fin ? "🔥 Ultimo round" : "Round " + vm.giro + " di " + vm.giri));
     tempo(ui);
     var titolo = "", nota = "", mioMeme = null;
@@ -1025,7 +1172,8 @@
     } else if (st === "rivela" && vm.riv) {
       mostraSe(ui.riv, true);
       rivelazione(ui, vm, cb);
-      titolo = ui.rivTitolo || "";
+      // (16 dic 2026, ripasso A1) il posto va nella barra in alto, al posto del round: la riga del titolo lascia lo spazio al meme
+      tx(ui.giro, (guardo ? "👀 " : "") + (ui.rivTitolo || "") + (vm.fin ? "" : " · round " + vm.giro + " di " + vm.giri));
     } else if (st === "vuoto") {
       ui.P.metti(null); titolo = "😅 Nessuno ha scritto niente!"; nota = "Si passa al round dopo…";
     } else if (st === "ripresa") {
@@ -1071,14 +1219,31 @@
     var vivi = vm.players.filter(function (p) { return !p.via; });
     var k = vivi.map(function (p) { return p.id + (p.omino ? "o" : ""); }).join(",");
     if (ui.kGente !== k) {
-      ui.kGente = k; ui.gPer = {};
-      while (ui.gente.firstChild) ui.gente.removeChild(ui.gente.firstChild);
-      vivi.forEach(function (p) {
-        var cfg = p.omino || (window.SGOmino && SGOmino.casuale ? SGOmino.casuale(p.nome) : null), html = "";
-        try { html = cfg && window.SGOmino ? SGOmino.svg(cfg, { quadrato: true }) : ""; } catch (e) {}
-        var d = ui.t.el("div", { class: "me-g" }, [ui.t.el("span", { class: "me-gav", html: html }), ui.t.el("b", { text: "✅" }), ui.t.el("span", { class: "me-gn", text: p.id === cb.myId ? "Tu" : p.nome })]);
-        ui.gente.appendChild(d); ui.gPer[p.id] = d;
+      // (16 dic 2026, ripasso A6) quando uno entra o esce si toglie o si aggiunge solo il suo gettone: prima si rifacevano tutti
+      // (~50 pezzi su ogni telefono a ogni ingresso). Un gettone si rifà solo se prima non aveva l'avatar vero e ora sì.
+      ui.kGente = k; ui.gPer = ui.gPer || {}; ui.gAv = ui.gAv || {};
+      var resta = {}; vivi.forEach(function (p) { resta[p.id] = 1; });
+      Object.keys(ui.gPer).forEach(function (id) { if (!resta[id] || (!ui.gAv[id] && vivi.some(function (p) { return p.id === id && p.omino; }))) { var d0 = ui.gPer[id]; if (d0.parentNode) d0.parentNode.removeChild(d0); delete ui.gPer[id]; } });
+      var nuovi = [];
+      vivi.forEach(function (p, i) {
+        var d = ui.gPer[p.id];
+        if (!d) {
+          var cfg = p.omino || (window.SGOmino && SGOmino.casuale ? SGOmino.casuale(p.nome) : null), html = "";
+          try { html = cfg && window.SGOmino ? SGOmino.svg(cfg, { quadrato: true }) : ""; } catch (e) {}
+          d = ui.t.el("div", { class: "me-g" }, [ui.t.el("span", { class: "me-gav", html: html }), ui.t.el("b", { text: "✅" }), ui.t.el("span", { class: "me-gn", text: p.id === cb.myId ? "Tu" : p.nome })]);
+          ui.gPer[p.id] = d; ui.gAv[p.id] = !!p.omino; nuovi.push(d);
+        }
+        if (ui.gente.children[i] !== d) ui.gente.insertBefore(d, ui.gente.children[i] || null);   // (al suo posto, senza toccare gli altri)
       });
+      nuovi.forEach(function (d) { var x = d.querySelector(".me-gn"); if (x) nomeIntero(x); });
+      // (i gettoni nascono anche mentre la fila è nascosta: lì non si può misurare. Quando compare, o cambia larghezza, si rimisurano)
+      if (!ui.roGente && window.ResizeObserver) {
+        var largo = -1;
+        ui.roGente = new ResizeObserver(function () { var w = ui.gente.clientWidth; if (!w || w === largo) return; largo = w; [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); });
+        ui.roGente.observe(ui.gente);
+        // (il carattere dell'app arriva dopo: più largo di quello di riserva, i nomi si rimisurano quando c'è)
+        try { document.fonts.ready.then(function () { [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); }); document.fonts.addEventListener("loadingdone", function () { [].forEach.call(ui.gente.querySelectorAll(".me-gn"), nomeIntero); }); } catch (e) {}
+      }
     }
     vivi.forEach(function (p) { var d = ui.gPer[p.id]; if (d) d.classList.toggle("fatto", !!p.fatto); });
   }
@@ -1095,9 +1260,14 @@
     while (ui.altri.firstChild) ui.altri.removeChild(ui.altri.firstChild);
     L.slice(0, RV.podio).forEach(function (x) { ui.altri.appendChild(el("span", { class: "me-pchip" + (x.id === cb.myId ? " io" : ""), text: (x.id === cb.myId ? "Tu" : x.nome) + " +" + fmtN(x.pt) })); });
     ui.altri.style.visibility = rullo ? "hidden" : "";   // (il posto resta: il meme non salta)
-    mostraSe(ui.altri, RV.podio > 0 && !RV.finito);   // (a rivelazione finita ci sono i totali di tutti)
+    // (16 dic 2026, ripasso A1) al 1° posto i chip degli altri spariscono (si sono già visti): il meme del vincitore più grande
+    mostraSe(ui.altri, RV.podio > 0 && !RV.finito && !primo);   // (a rivelazione finita ci sono i totali di tutti)
     ui.P.metti(r.rec, r.testi, {});
-    ui.rivTitolo = (pos === 1 ? "🏆 1° posto" : pos === 2 ? "🥈 2° posto" : pos === 3 ? "🥉 3° posto" : pos + "° posto") + (vm.fin ? " · 🔥 punti doppi" : "");
+    // (16 dic 2026) durante il rullo il posto è quello in fila (3°, 2°, 1°): un pari al primo posto si scopre solo allo svelamento,
+    // prima il titolo era «🏆 1° posto» già sul rullo del penultimo e diceva che c'era un pari
+    var pr = rullo ? Math.min(3, L.length - i) : pos;
+    ui.rivTitolo = (pr === 1 ? "🏆 1° posto" : pr === 2 ? "🥈 2° posto" : pr === 3 ? "🥉 3° posto" : pr + "° posto") + (vm.fin ? " · 🔥 punti doppi" : "");
+    ui.rivPrimo = primo; ui.root.classList.toggle("primo", primo);
     ui.rivChi.className = "me-rivchi" + (rullo ? " rullo" : " su") + (primo && !rullo ? " primo" : "");
     tx(ui.rivChi, rullo ? (primo ? "🥁 Il meme più divertente è di…" : "Di chi sarà?") : (r.id === cb.myId ? "Il tuo! 🎉" : r.nome) + " · +" + fmtN(r.pt));
     while (ui.rivVoti.firstChild) ui.rivVoti.removeChild(ui.rivVoti.firstChild);
@@ -1122,7 +1292,7 @@
     var ctx = SG.audioCtx && SG.audioCtx(); if (!ctx) return;
     try {
       if (tipo === "rullo") {   // il rullo di tamburi: tanti colpi brevi
-        for (var i = 0; i < 22; i++) colpo(ctx, ctx.currentTime + i * 0.07, 0.05, 140 + (i % 2) * 20, "triangle", 0.05 + i * 0.004);
+        for (var i = 0; i < 40; i++) colpo(ctx, ctx.currentTime + i * 0.07, 0.05, 140 + (i % 2) * 20, "triangle", 0.04 + i * 0.0028);   // (2,8 s: il rullo del 1° posto dura 3 s)
         return;
       }
       var note = tipo === "vince" ? [[523, 0], [659, 0.1], [784, 0.2], [1046, 0.32]] : [[660, 0], [880, 0.08]];
@@ -1148,32 +1318,52 @@
     if (vm.serata && vm.serata.rec) s.classList.add("me-fine-meme");   // (il titolo grande lascia il posto al meme)
     var targa = !!t.guarda && !t.eliminazione, cl = vm.classifica || [], fac = targa ? null : t.faccine();
     if (targa) s.classList.add("me-fine-targa");
-    // il meme della serata, in alto, con la foto per WhatsApp
-    if (vm.serata && vm.serata.rec) {
+    var conMeme = !!(vm.serata && vm.serata.rec);
+    // 📥 (16 dic 2026, il proprietario: «dà la possibilità di far scaricare tutte le immagini») tutti i meme della partita in un tocco
+    var tutti = (Array.isArray(vm.tutti) ? vm.tutti : []).filter(function (m) { return m && Array.isArray(m.r) && Array.isArray(m.x); });
+    var salva = tutti.length ? tastoSalva(t, s, tutti) : null;
+    // il meme della serata, in alto e GRANDE (16 dic 2026, ripasso A1: prima in 8 era largo 180 px), con la foto per WhatsApp (resta: piace)
+    if (conMeme) {
       var box = t.el("div", { class: "me-serata" }), P = pannelloMeme(t);
-      var foto = bottone(t, "me-vetro me-foto", "📸 WhatsApp", function () {
-        foto.disabled = true; tx(foto, "📸 Preparo…");
-        fotoMeme(vm.serata, vm.serata.nome, function (ok) { foto.disabled = false; tx(foto, ok ? "📸 WhatsApp" : "📶 Riprova"); });
+      var foto = tastoDue(t, "me-foto", "📸", "WhatsApp", function () {
+        foto.disabled = true; etichetta(foto, "📸", "Preparo…");
+        fotoMeme(vm.serata, vm.serata.nome, function (ok) { foto.disabled = false; etichetta(foto, ok ? "📸" : "📶", ok ? "WhatsApp" : "Riprova"); });
       });
       box.appendChild(t.el("div", { class: "me-serata-riga" }, [
         t.el("div", { class: "me-serata-tit" }, [t.el("b", { text: "⭐ Il meme della serata" }), t.el("span", { text: vm.serata.id === cb.myId ? "Il tuo! 🎉" : "di " + vm.serata.nome + " · " + fmtN(vm.serata.pt) + " punti" })]),
-        foto ]));
+        foto ].concat(salva ? [salva] : [])));
       box.appendChild(P.el);
       s._contenuto.appendChild(box);
       setTimeout(function () { P.metti(vm.serata.rec, vm.serata.testi, {}); }, 0);
+      // 🔍 (16 dic 2026) un tocco sul meme della serata lo apre a tutto schermo, con tutte le frasi (sotto il meme, qui, al massimo 3 righe)
+      P.el.addEventListener("click", function (e) { if (e.target === P.cred) return; apriGrande(t, s, vm.serata.rec, vm.serata.testi, "⭐ di " + vm.serata.nome); });
       window.addEventListener("resize", function rs() { if (!s.isConnected) return window.removeEventListener("resize", rs); P.adatta(); });
+    } else if (salva) {
+      s._contenuto.appendChild(t.el("div", { class: "me-salva-sola" }, [salva]));
     }
-    var fitta = cl.length > 4 || (!!(vm.serata && vm.serata.rec) && cl.length > 2);   // (col meme della serata: su due colonne, il meme resta grande)
-    // in tanti col meme della serata: tre colonne basse, così il meme resta grande anche sul telefono piccolo
-    var tre = fitta && !!(vm.serata && vm.serata.rec) && cl.length > 6;
-    var ol = t.el("ol", { class: "classifica" + (fitta ? " fitta" : "") + (tre ? " me-tre" : "") }), med = medaglie(cl.map(function (r) { return r.pos; }));
-    cl.forEach(function (r, i) {
-      ol.appendChild(t.el("li", { class: (r.pos === 1 ? "vincitore" : "") + (r.id === cb.myId ? " me-io" : "") }, [
-        t.el("span", { class: "pos", text: med[i] }),
-        t.el("span", { class: "nome", text: r.id === cb.myId ? (fitta ? "Tu" : r.nome + " (tu)") : r.nome }),
-        t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
-    });
+    // la classifica: col meme della serata sta in pochi «gettoni» coi nomi INTERI (16 dic 2026, ripasso A3: prima in tre colonne
+    // i nomi lunghi si tagliavano, «Pierfranc…»); senza meme la lista di sempre
+    var med = medaglie(cl.map(function (r) { return r.pos; })), ol;
+    if (conMeme && cl.length > 2) {
+      ol = t.el("ol", { class: "me-clas" });
+      cl.forEach(function (r, i) {
+        ol.appendChild(t.el("li", { class: (r.pos === 1 ? "primo" : "") + (r.id === cb.myId ? " io" : "") }, [
+          t.el("span", { class: "pos", text: med[i] }),
+          t.el("span", { class: "nome", text: r.id === cb.myId ? "Tu" : r.nome }),
+          t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
+      });
+    } else {
+      var fitta = cl.length > 4 || conMeme;
+      ol = t.el("ol", { class: "classifica" + (fitta ? " fitta" : "") });
+      cl.forEach(function (r, i) {
+        ol.appendChild(t.el("li", { class: (r.pos === 1 ? "vincitore" : "") + (r.id === cb.myId ? " me-io" : "") }, [
+          t.el("span", { class: "pos", text: med[i] }),
+          t.el("span", { class: "nome", text: r.id === cb.myId ? (fitta ? "Tu" : r.nome + " (tu)") : r.nome }),
+          t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
+      });
+    }
     s._contenuto.appendChild(ol);
+    if (ol.className === "me-clas") setTimeout(function () { [].forEach.call(ol.querySelectorAll(".nome"), function (x) { stringi(x, 9); }); }, 0);
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
     if (!cl.some(function (r) { return r.id === cb.myId; })) s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:6px", text: "Questa partita l'hai guardata." }));
     if (!t.tastiFine(s._piede, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) {
@@ -1186,6 +1376,17 @@
     var io = cl.filter(function (r) { return r.id === cb.myId; })[0];
     if (io && io.pos === 1) vibra([60, 40, 60, 40, 140]);
     return s;
+  }
+  // il meme a tutto schermo (si chiude col ✕, toccando o col tasto «indietro» del telefono: il ✕ ha aria-label «Chiudi»)
+  function apriGrande(t, s, rec, testi, sotto) {
+    var vecchio = s.querySelector(".me-grande"); if (vecchio) vecchio.parentNode.removeChild(vecchio);
+    var sf = t.el("div", { class: "me-grande" }), P = pannelloMeme(t);
+    function chiudi() { if (sf.parentNode) sf.parentNode.removeChild(sf); }
+    sf.appendChild(P.el); sf.appendChild(t.el("div", { class: "me-grande-sotto", text: sotto || "" }));
+    sf.appendChild(t.el("button", { class: "me-grande-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }));
+    sf.addEventListener("click", function (e) { if (e.target !== P.cred && !(e.target.classList && e.target.classList.contains("me-grande-x"))) chiudi(); });
+    s.appendChild(sf);
+    setTimeout(function () { P.metti(rec, testi, {}); }, 0);
   }
   function errore(t, testo) {
     var s = t.schermata({ icona: "⚠️", titolo: "Ops" });
@@ -1205,6 +1406,38 @@
     s._contenuto.appendChild(t.el("p", { style: "font-size:1.05rem;line-height:1.5", text: "Memata si gioca online: funziona quando l'app è aperta dal sito pubblicato." }));
     s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "Ok", onclick: t.esci }));
     t.mostra(s);
+  }
+
+  // ---- 🖥️ SUL COMPUTER (16 dic 2026, ripasso A2; il proprietario: sì) ----
+  // Solo col mouse e lo schermo largo (la stessa media di SG.computer()): la colonna larga (--col-largo), il meme GRANDE a sinistra,
+  // alto quanto lo schermo, e a destra titolo, tasti, voti, rivelazione e punti; la fine col meme della serata a sinistra e la classifica
+  // a destra. La saletta, l'attesa senza meme e la fine senza meme restano nella colonna. Sul telefono e sul tablet non cambia niente.
+  // PC_LARGO = false: la colonna di prima (window.__pcLargo = true la riaccende per le prove).
+  var PC_LARGO = true;
+  var MQ_PC = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){";
+  function cssPc() {
+    var G = ".me-scena:not(.attesa)";
+    return [
+      "#app:has(> .schermata.g-memata:is(.me-piena,.me-fine-meme)){max-width:var(--col-largo,1320px)}",
+      G + "{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30%,440px);grid-template-rows:auto 1fr repeat(9,auto) 1fr;column-gap:28px;row-gap:0;padding:14px 24px 18px}",
+      G + ">*{grid-column:2;margin-bottom:12px}",
+      G + ">.me-barra{grid-column:1/-1;grid-row:1}",
+      G + ">.me-meme{grid-column:1;grid-row:2/-1;margin:0;align-items:center}",
+      G + "::before{content:'';grid-column:2;grid-row:2}",
+      ".me-scena.scrive .me-titolo{display:block}",
+      ".me-titolo{font-size:1.45rem}.me-rivchi{font-size:1.8rem}.me-rivchi.primo{font-size:2.1rem}",
+      ".me-scena.st-rivela .me-titolo{display:none}.me-scena.st-rivela .me-giro{font-size:1.15rem}",
+      ".me-aspetta{font-size:.95rem}.me-nota{font-size:1rem}.me-chiaro{font-size:1rem}",
+      ".me-scena.st-rivela .me-punti .me-pchip{font-size:.9rem;padding:5px 10px}",
+      ".me-gente{max-width:640px}",
+      // la fine: il meme della serata a sinistra (grande), la classifica a destra
+      ".schermata.me-fine-meme>.contenuto{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,32%,460px);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:28px}",
+      ".schermata.me-fine-meme>.contenuto>*{grid-column:2}",
+      ".schermata.me-fine-meme>.contenuto>.me-serata,.schermata.g-memata.me-fine-meme:has(.ft-rec:not([hidden]))>.contenuto>.me-serata{grid-column:1;grid-row:1/-1;margin:0;min-height:calc(var(--alt,100vh) * .62)}",
+      ".schermata.me-fine-meme>.contenuto::before{content:'';grid-column:2;grid-row:1}",
+      ".schermata.me-fine-meme .me-clas{justify-content:flex-start}.schermata.me-fine-meme .me-clas li{font-size:1rem}",
+      ".schermata.me-fine-meme>.piede{max-width:760px;width:100%;margin-left:auto;margin-right:auto}"
+    ].join("");
   }
 
   var cssFatto = false;
@@ -1249,10 +1482,11 @@
       // i gettoni di chi gioca, per chi aspetta (scelta C)
       ".me-gente{display:none;flex:none;flex-wrap:wrap;justify-content:center;align-self:center;gap:12px 8px;max-width:380px;padding:16px 0 6px}",
       ".me-scena.attesa.st-scrivi .me-gente{display:flex}",
-      ".me-g{position:relative;width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.5;transition:opacity .3s}.me-g.fatto{opacity:1}",
+      ".me-g{position:relative;width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.5;transition:opacity .3s}.me-g.fatto{opacity:1}",
       ".me-gav{width:50px;height:50px;display:block}.me-gav svg{width:100%;height:100%;display:block}",
       ".me-g>b{display:none;position:absolute;top:-5px;right:0;font-size:1rem;line-height:1}.me-g.fatto>b{display:block;animation:meSu .4s cubic-bezier(.2,1.5,.4,1)}",
-      ".me-gn{max-width:62px;font-size:.74rem;font-weight:800;color:var(--o-testo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".me-gn{max-width:78px;font-size:.74rem;font-weight:800;color:var(--o-testo);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".me-gn.due{width:78px;white-space:normal;text-align:center;line-height:1.15;max-height:2.35em;overflow-wrap:normal;word-break:normal}",
       // scrivere
       ".me-scrivi{flex:none;display:flex;flex-direction:column;gap:8px}",
       ".me-riga{display:flex;align-items:center;gap:8px}",
@@ -1271,7 +1505,7 @@
       ".me-scena.scrive .me-invia{height:38px}",
       ".me-cambia:disabled{opacity:.5}",
       ".me-vetro{flex:none;padding:10px 14px;border-radius:14px;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
-      ".me-aspetta{flex:1;min-width:0;font-size:.88rem;color:var(--o-tenue);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".me-aspetta{flex:1;min-width:0;font-size:.84rem;line-height:1.25;color:var(--o-tenue);font-weight:700;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}",   // (16 dic 2026, A3: i nomi interi su due righe; prima «Scrivono: Annamaria, Gia…»)
       // con la tastiera aperta: via il titolo e la riga dei crediti, il meme si stringe
       ".me-scena.scrive .me-titolo,.me-scena.scrive .me-cred{display:none}",
       // ⌨️ con la tastiera aperta (12 nov 2026): solo il campo col suo tasto (Avanti / Invia); i riquadri si scelgono toccando il meme, «Cambia» e «Invia meme» tornano chiudendo la tastiera: il meme resta più grande
@@ -1289,6 +1523,8 @@
       ".me-riv{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}",
       ".me-rivchi{font-weight:900;font-size:1.35rem;text-align:center;min-height:1.6em;line-height:1.6em}",
       ".me-scena.st-rivela .me-meme{min-height:34%}",
+      // (16 dic 2026, A1) nella rivelazione il posto sta nella barra in alto: niente riga del titolo, il meme più grande
+      ".me-scena.st-rivela .me-titolo{display:none}.me-scena.st-rivela .me-giro{font-size:1.02rem;color:var(--n-monete)}",
       ".me-scena.st-rivela .me-punti .me-pchip{font-size:.78rem;padding:4px 8px}",
       ".me-rivchi.rullo{color:var(--o-tenue);animation:meRullo .5s ease-in-out infinite alternate}@keyframes meRullo{to{transform:scale(1.04)}}",
       ".me-rivchi.su{animation:meSu .5s cubic-bezier(.2,1.5,.4,1)}@keyframes meSu{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}",
@@ -1306,16 +1542,33 @@
       // la fine: il meme della serata in alto, la classifica sotto
       ".schermata.me-fine>.contenuto{display:flex;flex-direction:column;min-height:0;padding-bottom:6px}",   // (padding: il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
       ".schermata.me-fine-meme>.testa{display:none}",
-      ".me-serata{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:max(170px,calc(var(--alt,100vh) * .4));margin-bottom:10px}",
+      ".me-serata{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:max(170px,calc(var(--alt,100vh) * .42));margin-bottom:10px}",
+      // 👥 (16 dic 2026) con la riga «Avete giocato con» del cuore il meme cede un po' di posto, così la riga ci sta (a 360x640 in 8 mancavano 3 px)
+      ".schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata{min-height:max(160px,calc(var(--alt,100vh) * .38));gap:6px;margin-bottom:6px}.schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata .me-chiaro{max-height:2.5em}",
+      // la classifica in gettoni coi nomi interi (A3), stretta: il meme della serata si prende lo spazio (A1)
+      ".me-clas{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:none}",
+      ".me-clas li{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 10px 4px 7px;border-radius:999px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font-weight:800;font-size:.86rem;line-height:1.2;color:var(--o-testo)}",
+      ".me-clas li.primo{box-shadow:inset 0 0 0 1.5px var(--n-monete);background:var(--o-carta-2)}.me-clas li.io{box-shadow:inset 0 0 0 2px var(--o-oro)}",
+      ".me-clas .pos{flex:none;font-size:.9rem}.me-clas .nome{flex:1;min-width:0;white-space:nowrap;overflow:hidden}.me-clas .punti{flex:none;color:var(--o-tenue);font-variant-numeric:tabular-nums}",
+      // i tasti piccoli della fine: 📸 WhatsApp e 📥 Salva tutti (emoji sopra, parola sotto)
+      ".me-due{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:60px;padding:5px 6px;border-radius:14px;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
+      ".me-due .me-de{font-size:1.2rem;line-height:1}.me-due .me-dt{font-size:.7rem;line-height:1.1;white-space:nowrap}.me-due:disabled{opacity:.6}",
+      ".me-salva-sola{display:flex;justify-content:center;margin:0 0 10px}",
+      // 🔍 il meme della serata si tocca per vederlo grande; sotto, le frasi in chiaro al massimo 3 righe
+      ".me-serata .me-meme{cursor:zoom-in}.me-serata .me-chiaro{max-height:3.75em;overflow:hidden}",
+      ".me-serata .me-quadro::after{content:'🔍';position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:rgba(13,16,32,.7);font-size:.8rem;line-height:26px;text-align:center}",
+      ".me-grande{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));background:rgba(6,8,18,.96)}",
+      ".me-grande .me-meme{flex:1 1 0;min-height:0}.me-grande-sotto{flex:none;text-align:center;font-weight:900;font-size:1.05rem;color:var(--n-monete)}",
+      ".me-grande-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:var(--o-carta);color:var(--o-testo);font:inherit;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       ".classifica.me-tre{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.classifica.me-tre li{padding:4px 6px}.classifica.me-tre .pos{font-size:.9rem;width:1.3em}.classifica.me-tre .nome{font-size:.82rem}",
       ".classifica.fitta li.me-io{box-shadow:inset 0 0 0 1.5px var(--o-oro)}",
-      ".me-serata-riga{display:flex;align-items:center;gap:10px;flex:none}",
+      ".me-serata-riga{display:flex;align-items:center;gap:8px;flex:none}",
       ".me-serata-tit{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}",
-      ".me-serata-tit b{color:var(--n-monete);font-size:1.05rem}.me-serata-tit span{color:var(--o-tenue);font-weight:700;font-size:.85rem;overflow-wrap:anywhere}",
+      ".me-serata-tit b{color:var(--n-monete);font-size:.98rem;white-space:nowrap}.me-serata-tit span{color:var(--o-tenue);font-weight:700;font-size:.8rem;overflow-wrap:anywhere}",
       ".me-serata .me-meme{width:100%}",
-      ".me-foto{flex:none;padding:9px 12px;font-size:.9rem}",
+      
       ".schermata.me-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}"
-    ].join("");
+    ].join("") + (PC_LARGO || window.__pcLargo === true ? MQ_PC + cssPc() + "}" : "");
     document.head.appendChild(st);
   }
 
@@ -1337,7 +1590,7 @@
       "A ogni round esce una <b>categoria</b> (animali, cartoni, film e serie…: a sorte, o quelle scelte dall'host) e ognuno riceve un <b>meme famoso coi riquadri vuoti</b>: tocca un riquadro, scrivi il tuo testo e guarda subito come viene. Se non ti ispira, puoi toccare <b>🔄 Cambia meme</b> (quante volte in tutta la partita lo sceglie l'host: di solito 3).",
       "Poi i meme passano uno alla volta, <b>senza nome</b>: vota quanto fa ridere (😂 fortissimo 200 punti, 🙂 carino 100, 😐 meh 0). Il tuo non lo voti. Se piace a tutti con 😂: <b>💯 +200</b>.",
       "Alla rivelazione si scopre chi li ha scritti, dal meno votato al più votato. L'<b>ultimo round</b> è uguale per tutti: lo stesso meme, punti doppi!",
-      "Alla fine il <b>⭐ meme della serata</b> si manda su WhatsApp. I modelli dei meme arrivano da imgflip.com."
+      "Alla fine il <b>⭐ meme della serata</b> si manda su WhatsApp, e con <b>📥 Salva tutti</b> ti tieni tutti i meme della partita. I modelli dei meme arrivano da imgflip.com."
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;

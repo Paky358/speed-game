@@ -68,32 +68,12 @@
     L.push("CruciRuota «" + Lp.cat + "» ok");
     P.dopoLampo();
     if (P.fase !== "gira" || P.giocatori[P.turno].id !== "b") no("dopo il CruciRuota non comincia chi ha trovato più parole");
-    // 🔒 La so!
-    if (P.puoSegreta("b")) no("chi è di turno può bloccare la soluzione");
-    var vAtteso = R.valoreSeg(R.quotaTab(P.vista().tab));
-    if (P.puoSegreta("a")) no("«La so!» con 0 punti");   // (27 nov 2026: servono almeno i punti che si perderebbero sbagliando)
+    // 🚫 (16 dic 2026) «La so!» è spento
     P.trova("a").totale += 1000;
-    if (!P.puoSegreta("a") || !P.segreta("a", P.frase) || P.segreta("a", P.frase)) no("«La so!» non va (o va due volte)");
-    if (P.segrete.a.v !== vAtteso) no("«La so!»: l'host dà " + P.segrete.a.v + ", il tasto diceva " + vAtteso);
-    P.trova("c").totale += 1000;
-    var vC = R.valoreSeg(R.quotaTab(P.vista().tab));
-    P.segreta("c", P.frase.replace(/[A-Z]/, "Q"));
-    var v = P.vista();
-    if (JSON.stringify(v).indexOf(P.frase) >= 0) no("la frase (o la soluzione segreta) è nella foto");
-    if (!v.lock || v.lock.indexOf("a") < 0 || v.lock.indexOf("c") < 0) no("nella foto manca chi ha bloccato");
-    var ta = P.trova("a").totale, tc = P.trova("c").totale, mezzoC = Math.round(vC / 20) * 10;
-    P.esce("c");   // (Bea esce prima della fine: la sua soluzione sbagliata le costa lo stesso)
-    P.risolvi(); P.soluzione(P.frase); P.torna("c");
-    if (P.trova("a").totale !== ta + vAtteso || P.trova("c").totale !== tc - mezzoC) no("premi della soluzione segreta sbagliati: Paky " + (P.trova("a").totale - ta) + " (doveva +" + vAtteso + "), Bea " + (P.trova("c").totale - tc) + " (doveva −" + mezzoC + ")");
-    if (P.msg.indexOf("Paky l'aveva capita: +" + vAtteso) < 0 || P.msg.indexOf("Bea ha sbagliato: −" + mezzoC) < 0) no("il messaggio di fine manche: " + P.msg);
-    tc = P.trova("c").totale;
-    // il 40%: con più lettere scoperte non si blocca più, e il valore scende dritto
-    var Q = R.creaPartita(gg, 1, {}); Q.nuovaManche(); Q.turno = 0;
-    var lettere = R.solo(Q.frase).split(""), k0 = 0;
-    while (R.quotaTab(Q.vista().tab) < 0.4 && k0 < lettere.length) Q.rivelate[lettere[k0++]] = 1;
-    if (Q.puoSegreta("b")) no("«La so!» si può bloccare col " + Math.round(R.quotaTab(Q.vista().tab) * 100) + "% di lettere scoperte");
-    if (R.valoreSeg(0) !== 500 || R.valoreSeg(0.2) !== 250 || R.valoreSeg(0.1) !== 380 || R.valoreSeg(0.4) !== 0 || R.valoreSeg(0.39) !== 10) no("valori di «La so!»: " + [0, 0.1, 0.2, 0.39, 0.4].map(R.valoreSeg).join(","));
-    L.push("La so! ok (Paky +" + vAtteso + ", Bea sbaglia −" + mezzoC + ", niente oltre il 40%)");
+    if (P.puoSegreta("a") || P.segreta("a", P.frase)) no("«La so!» c'è ancora");
+    P.risolvi(); P.soluzione(P.frase);
+    var tc = P.trova("c").totale;
+    L.push("La so! spento");
     // 🎯 Triplete
     P.dopoManche();
     if (P.lampo.tipo !== "triplete") no("il secondo gioco non è il Triplete");
@@ -232,30 +212,18 @@
       return false;
     }, 40000);
     if (!ok) no("il CruciRuota non finisce (fase " + P.__RUOTA.ultima.fase + ")");
-    // 🔒 La so! di Luca mentre tocca a Paky (o a chi tocca: se tocca a Luca, Paky gira e sbaglia per passargli il turno)
+    // 🚫 (16 dic 2026) «La so!» non c'è più: mentre tocca a Paky Luca non ha il tasto
     Pp = P.__RUOTA.ultima;
     if (Pp.giocatori[Pp.turno].id === idL) { az("risolvi"); await W.dorme(400); az("soluzione", "SBAGLIATA"); await W.dorme(600); }
     v = await finche(C, function (x) { return x.fase === "gira" && x.turno !== idL; }, null, 8000, "non tocca a Paky");
-    if (!await W.aspetta(function () { return W.clicca(Lw, /La so!/); }, 5000)) no("Luca non ha «🔒 La so!» mentre tocca a Paky");
-    az("segreta", Pp.frase);
-    v = await finche(C, function (x) { return x.lock && x.lock.indexOf(idL) >= 0; }, null, 5000, "nella foto non c'è il lucchetto di Luca");
-    // (la copia per il vice, __ris, contiene già la partita intera: è il punto #5 del registro; qui si guardano le foto)
-    var foto = (W.BR.storia || []).filter(function (x) { return x.topic.indexOf("/" + C + "/") >= 0 && x.p.indexOf(Pp.frase) >= 0 && x.p.indexOf('"__ris"') < 0; });
-    if (foto.length) no("la frase è passata sul broker prima della fine della manche: " + foto[0].p.slice(0, 120));
-    if (!await W.aspetta(function () { return /Soluzione bloccata/.test(W.testo(Lw)); }, 4000)) no("Luca non legge «Soluzione bloccata»");
-    L.push("«La so!»: lucchetto nella foto, frase mai sul broker");
-    var prima = v.giocatori.filter(function (g) { return g.id === idL; })[0].totale;
+    await W.dorme(1500); if (/La so!/.test(W.testo(Lw))) no("Luca ha ancora «La so!»");
+    L.push("niente «La so!» per Luca");
     // l'host risolve con la tastiera
     await W.aspetta(function () { return W.clicca(P, /💡 Risolvi/) || P.__RUOTA.ultima.fase === "risolvi"; }, 3000);
     var Q = P.__RUOTA.ultima, tab = Q.vista().tab;
     for (var k = 0; k < tab.length; k++) if (tab.charAt(k) === "_") W.clicca(P, new RegExp("^" + Q.frase.charAt(k).normalize("NFD").charAt(0) + "$"));
     W.clicca(P, /✓ Risolvi/);
     v = await finche(C, function (x) { return x.fase === "finemanche"; }, null, 8000, "la manche non finisce");
-    var dopo = v.giocatori.filter(function (g) { return g.id === idL; })[0].totale;
-    var seg = (v.vince && v.vince.seg || []).filter(function (s) { return s.id === idL; })[0];
-    if (!seg || !seg.b || dopo !== prima + seg.b) no("Luca non ha il premio della soluzione segreta (" + prima + " → " + dopo + ")");
-    if (!await W.aspetta(function () { return /l'aveva capita/.test(W.testo(Lw)); }, 4000)) no("sul telefono di Luca non si legge «l'aveva capita»");
-    L.push("premio a Luca +" + seg.b + " (" + seg.pct + "% di lettere)");
     var segnata = await W.aspetta(function () { try { return (JSON.parse(Lw.localStorage.getItem("sg-ruota-viste") || "[]")).length >= 3; } catch (e) { return false; } }, 4000);
     if (!segnata) no("il telefono di Luca non si segna le frasi risolte");
     L.push("frasi risolte segnate anche sul telefono di Luca");

@@ -29,6 +29,17 @@ window.SGRimeBasi = [
     file: "suoni/rime/mystery-go-brrrr.mp3", segno: 0.1, battute: 16, licenza: "CC0 · Fupi · https://opengameart.org/content/mystery-go-brrrr",
     cassa:   "x......x..x.....", rullante: "........x.......", piatti: "xxxxxxx.xxxxxxxo",
     basso:   "x......x..x.....", note: [41.2, 41.2, 49, 36.71] },
+  // «Coins» di Holizna, dalla raccolta «Gamer Beats» (CC0, https://opengameart.org/content/gamer-beats-collection): era a 160 BPM,
+  // rallentata a 150 come la Trap; il giro = 16 barre dal colpo 128 al 256 dell'originale (si ripete quasi identico). 827 KB.
+  { id: "arcade", nome: "Arcade", icona: "🕹️", genere: "Hip hop", bpm: 150, rimbalzi: 75,
+    file: "suoni/rime/coins.mp3", segno: 0.1, battute: 16, licenza: "CC0 · Holizna · https://opengameart.org/content/gamer-beats-collection",
+    cassa:   "x.....x...x.....", rullante: "........x.......", piatti: "x.x.x.x.x.x.x.xo",
+    basso:   "x.....x...x.....", note: [36.71, 36.71, 43.65, 41.2] },
+  // «Hard Mode» di Holizna, dalla stessa raccolta: 150 BPM già giusta (non toccata); il giro = 16 barre dal colpo 184 al 312. 825 KB.
+  { id: "boss", nome: "Boss", icona: "👾", genere: "Trap", bpm: 150, rimbalzi: 75,
+    file: "suoni/rime/hard-mode.mp3", segno: 0.1, battute: 16, licenza: "CC0 · Holizna · https://opengameart.org/content/gamer-beats-collection",
+    cassa:   "x.....x.x.....x.", rullante: "........x.......", piatti: "xxxxxxxxxxxxxxxo",
+    basso:   "x.....x.x.....x.", note: [41.2, 41.2, 36.71, 46.25] },
   { id: "notte", nome: "Notte", icona: "🌌", genere: "Trap", bpm: 140, rimbalzi: 70,
     cassa:   "x.....x.x.......", rullante: "........x.......", piatti: "x.x.x.x.x.xxx.xo",
     basso:   "x.....x.x.......", note: [43.65, 43.65, 38.89, 49] },
