@@ -142,3 +142,29 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
   insieme: chi è da solo va dal gruppo).
 - Finita la partita il gruppo torna nella sua saletta (chi tiene la stanza ha «Nuova partita» come sempre); chi era arrivato da sconosciuto
   può uscire.
+
+## 👥 I 50 personaggi di «Trova la partita» (19 dic 2026 sera)
+
+Il proprietario, dopo una partita classificata con «Tommy_75», che credeva una persona vera: «col fatto che pensavo che questo Tommy75
+fosse un giocatore online… ero molto più felice di fare l'asta». E: «per ovviare al problema che sembra che a ogni orario ci sono sempre le
+stesse persone, facciamo dei bot che giocano solo a determinate ore e ne facciamo tanti… Possiamo fare anche 50 nomi inventati, che
+chiaramente subentrano solo nel momento in cui non ci sono persone vere da far collegare… magari ce ne sono 3, si deve giocare a 4, quindi
+viene riempita col bot la lobby.» Per ora nell'app NON si scrive che i tavoli si completano coi Bot («più avanti lo scriviamo»).
+
+- **50 personaggi fissi** (`PERSONAGGI` in asta.js, uguali su tutti i telefoni, niente Firebase): nome, gettone (emoji e due colori),
+  come fa l'asta (uno degli 8 caratteri dei Bot), squadra del cuore, dispetti, innamorato degli scarsi o tirchio, quanto parla e le SUE
+  frasi. 32 nomi «particolari» come quelli veri (Tommy_75, dado_rm, Ciccio_Pasticcio, lalla.99, Presidente_Ale…) e 18 come quelli che
+  l'ingresso dà a chi arriva (Panda Pigro, Gufo Brontolone…): tanti quanti ne hanno davvero le persone nuove. Tutti passano dal filtro
+  dei nomi, nessuno è il nome di una persona famosa. Tommy_75 è rimasto: è quello che il proprietario ha incontrato.
+- **Gli orari**: ognuno gioca solo nelle sue ore (mattina, pausa pranzo, pomeriggio, sera, dopocena, tardi, notte, presto la mattina;
+  alcuni solo nel fine settimana, dal venerdì sera, altri solo nei giorni di lavoro). Si pesca prima tra quelli in orario (la sera tardi
+  circa 30, a pranzo 12, alle 4 di notte nessuno: allora i meno visti). Dopo mezzanotte conta ancora la sera prima.
+- **Non sempre gli stessi**: ogni telefono si segna gli ultimi 30 nomi incontrati e li manda entrando; chi tiene la partita non rimette
+  quelli degli ultimi 3 tavoli di nessuno dei presenti (poi sempre meno). In 10 tavoli di fila il sabato sera tornano solo dopo 7 tavoli.
+- **Riconoscibili**: ognuno ha sempre lo stesso modo di fare l'asta, i suoi dispetti, la sua squadra e il suo modo di parlare (le frasi
+  generali sono metà per ciascuno; le sue le dice 6 volte su 10 quando tocca a quel momento; c'è chi parla tanto e chi quasi mai).
+- **Il gradino** sotto il nome: dal personaggio e dal giorno, uguale per tutti; parte basso a inizio mese e sale piano, al massimo
+  Eccellenza (`PG_GRADO_MAX`): nella classifica ci sono solo le persone vere. Si scelgono quelli col gradino vicino al mio.
+- **Niente bugie scritte**: nessun segno «Bot», ma nemmeno scritte che dicano che sono persone (l'attesa dice «i posti vuoti si
+  riempiono prima di partire», niente «persone online»). Entrano solo quando mancano persone vere, come prima. Tutto resta solo per
+  IL PAPPONE (interruttore `TROVA`).
