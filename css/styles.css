@@ -5261,3 +5261,4 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-es-box.sceso .al-es-annuncio{ color:var(--o-tenue); }
 .al-es-chiudi{ margin-top:6px; min-width:140px; }
 @media (prefers-reduced-motion: reduce){ .al-es-box, .al-es-box .al-stemma, .al-esito{ transition:none; animation:none !important; } }
+.al-rifiuto{ margin:10px 0 0; padding:10px 12px; border-radius:12px; font-size:.84rem; color:var(--o-testo); background:color-mix(in srgb, var(--n-lampone) 16%, transparent); border:1px solid color-mix(in srgb, var(--n-lampone) 45%, transparent); }

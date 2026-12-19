@@ -101,6 +101,7 @@
   }
 
   // ---- la partita (la chiama il gioco) ----
+  var K_RIFIUTO = "sg-allenatori-rifiuto";   // l'ora dell'ultima scrittura dei punti rifiutata da Firebase (0 = l'ultima è passata)
   var K_FATTE = "sg-allenatori-fatte";   // { id: esito } delle ultime partite (anche prima che arrivi il profilo)
   var ultimaSenzaId = {};
   function fatte() { var f = leggiL(K_FATTE, null); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
@@ -132,7 +133,12 @@
     if (P) { P.allenatori = P.allenatori || {}; P.allenatori[gioco] = nuovo; }   // (subito nel profilo che ho in mano)
     try { if (N.salvaAllenatori) N.salvaAllenatori(gioco, nuovo); } catch (e) {}
     var campi = {}; campi["al_" + gioco] = numMese(nuovo.m) * 100000 + Math.min(99999, nuovo.p); campi["alx_" + gioco] = { m: numMese(nuovo.m), n: nuovo.n };
-    try { if (N.scriviScheda) N.scriviScheda(campi).catch(function () {}); } catch (e) {}
+    campi.al_t = { __ora: 1 };   // l'ora del server: la regola di Firebase contro chi bara la vuole a ogni cambio di punti (docs/giochi/astafanta-classifica.md)
+    try {
+      if (N.scriviScheda) N.scriviScheda(campi).then(function () { scriviL(K_RIFIUTO, 0); }, function (e) {
+        if (e && /permission/i.test(String(e.code || e.message || ""))) scriviL(K_RIFIUTO, Date.now());   // Firebase l'ha rifiutata: lo vede IL PAPPONE nella pagina
+      });
+    } catch (e) {}
     cacheMese = {};
   }
 
@@ -253,6 +259,8 @@
     }
     var m = mio(gioco);
     c.appendChild(riquadroMio(gioco));
+    var rif = +leggiL(K_RIFIUTO, 0) || 0;   // (solo IL PAPPONE: per controllare la regola di Firebase dopo una partita vera)
+    if (rif && eIlPadrone()) c.appendChild(el("p", { class: "al-rifiuto", text: "⚠️ Firebase ha rifiutato i punti della tua ultima partita (" + new Date(rif).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + "): nella classifica di tutti sei rimasto ai punti di prima." }));
     c.appendChild(scala(m.g));
     var tabs = el("div", { class: "am-schede al-schede" });
     [["mese", "📅 " + cap(nomeMese(M))], ["albo", "🏅 Albo d'oro"], ["gradini", "🪜 I gradini"]].forEach(function (x) {

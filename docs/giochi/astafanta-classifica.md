@@ -66,9 +66,64 @@
 - **Il pezzo del cuore** `js/cuore/allenatori.js` (`SGCuore.allenatori`): `partita({ gioco, id, posto, posti, uscito, mostra, attesa })` a fine partita, una volta per `id` (anche chiamata due volte: niente punti doppi; senza id, una sola chiamata ogni 2 minuti); `mio(gioco)`, `etichetta(n)`, `classifica(gioco)`, `albo(gioco)`, `pagina()`, `rigaModo(g)`, `perJoin(gioco)`, `sottoNome(n)`, `mostraEsito(esito)`. Un gioco nuovo = una riga in `GIOCHI`.
 - **I dati**: nel profilo privato `allenatori.<gioco> = { m: "2026-12", p punti, n partite, s partite di protezione, u: gli id delle ultime 20 partite, x gradino più alto }` (una lista di testi: niente liste dentro le liste); nella scheda pubblica `al_<gioco>` = mese×100.000 + punti (un campo solo per tutti i mesi, letto con minimo e massimo: nessun indice nuovo) e `alx_<gioco> = { m, n }`.
 - **Le letture**: la classifica = i primi 50 del mese (50 letture, tenute 3 minuti); se non ci sono, fino a 150 letture per il mio posto (poi «oltre il 150°»); l'albo = i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre). Il mese è quello di Roma, dall'ora del sito.
-- **Contro chi bara** (chi legge scarta le righe impossibili): più di 40 punti a partita oltre la partenza, più di 60 partite al giorno, il mese delle partite diverso da quello dei punti. **Una protezione vera servirebbe su Firebase** (NON messa: la decide il proprietario dalla console): nelle regole di `pubblici/{uid}` permettere a `al_astafanta` di cambiare solo di −42…+40 a scrittura (o di ripartire al mese nuovo) e al più una scrittura ogni 5 minuti, con un `al_t: request.time`.
+- **Contro chi bara** (chi legge scarta le righe impossibili): più di 40 punti a partita oltre la partenza, più di 60 partite al giorno, il mese delle partite diverso da quello dei punti. La protezione vera è la regola di Firebase qui sotto («🔒 La regola di Firebase»).
 - **Dove si vede**: la voce «Classifica» del menu sotto (`schermataAmici()` senza scheda → la pagina nuova, con «👥 Amici e trofei» in fondo per la classifica di prima); la riga «Allenatore di Eccellenza · ti mancano 115 punti per la Serie D» in «Come giocate?» della Mini Asta (sopra i riquadri); il grado nel «join» (`msg.al`, rete.js) e sotto il nome in saletta (`p.grado`, saletta.js: lo mette sul giocatore la Mini Asta, che è di «Trova la partita»); lo svelamento a fine partita (+N punti che contano, la barra che va al bordo, poi «🎉 Promosso in Serie D!» o «Retrocesso…», lo stesso ritmo qualunque sia l'esito).
 - **La pagina è la lista, niente podio** (19 dic 2026, il proprietario, tramite il Cervello: «A me non è che fa molto impazzire in realtà il podio, cioè mi piace la classifica che si vede normale per tutti»): delle due proposte (foto 360x640 in D:/SG-allenatori/foto: A = la lista, B = il podio dei primi tre e poi la lista) resta la A, uguale per tutti; il podio è tolto dal codice (niente interruttore). I primi tre restano nella lista con 🥇🥈🥉.
 - **Gli stemmi dei gradini**: finché non arrivano quelli di Gemini (`carte/allenatori/stemma-0.webp` … `stemma-9.webp`, poi `STEMMI_FOTO = true`) c'è lo scudetto col CSS col colore del gradino e la sigla.
 - **Interruttore** `ALLENATORI` in allenatori.js: `"proprietario"` = solo IL PAPPONE (per tutti gli altri l'app è quella di prima: menu, «Come giocate?», join, nessun punto), `"tutti"`, `false`. Si apre a tutti insieme a «Trova la partita», quando lo dice il proprietario.
-- **Prove** `prova-nel-browser/allenatori/prove.js`: al1 (un amico: tutto come prima), al2 (punti, niente doppi, scheda, svelamento, promozione), al3 (protezioni e mese nuovo), al4 (la pagina con 70 allenatori finti, albo, gradini, «Come giocate?»), al5 (le foto).
+- **Prove** `prova-nel-browser/allenatori/prove.js`: al1 (un amico: tutto come prima), al2 (punti, niente doppi, scheda, svelamento, promozione), al3 (protezioni e mese nuovo), al4 (la pagina con 70 allenatori finti, albo, gradini, «Come giocate?»), al5 (le foto), al6 (la regola di Firebase copiata in JS: 60 partite vere, il mese nuovo, la prima volta, il 3° a zero, una vittoria troppo vicina rifiutata e sistemata dopo, le altre scritture, 8 trucchi).
+
+## 🔒 La regola di Firebase contro chi bara (19 dic 2026)
+Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console; nessuna chat tocca Firebase. **Prima la app, poi la regola**: la app che scrive `al_t` (l'ora del server) a ogni scrittura dei punti è online dal 19 dic sera (master, senza novità); la regola va messa dopo.
+- **Cosa dice**: i punti `al_astafanta` di una scheda possono cambiare solo così: **giù** quanto si vuole (non aiuta a barare); **su** al massimo **40 punti ogni 5 minuti** passati dall'ultima volta (8 al minuto) e mai più di **200** in una volta; a un **mese nuovo** (o la prima volta) si riparte con al massimo **920** (Champions meno due gradini = 880, più una vittoria). Ogni cambio di punti deve portare `al_t` = l'ora del server; `al_t` non si può mettere a un'altra ora né togliere finché ci sono i punti. Non è il «−42…+40, una scrittura ogni 5 minuti» chiesto all'inizio, ma la stessa cosa detta in un modo che non blocca mai chi gioca davvero: con «una scrittura ogni 5 minuti» una partita persa o rifiutata lasciava la scheda indietro rispetto al telefono e da lì in poi ogni scrittura usciva dai limiti (bloccato per tutto il mese); così invece la partita dopo recupera da sola. Chi bara con un programma sale al massimo come uno che vince sempre, una partita ogni 5 minuti (e chi legge scarta più di 60 partite al giorno).
+- **Le scritture di oggi che devono passare sempre** (la regola le guarda una a una): la scheda che si pubblica (nome, gettone, livello, trofei) e tutti i `scriviScheda` (record e vittorie della Mini Asta, la casa, la commessa) non toccano `al_astafanta` né `al_t` → passano; chi non ha mai giocato alla classifica (niente `al_astafanta`) → passa; la prima scheda di un profilo nuovo (il documento non c'è) → passa; la cancellazione dell'account (scheda cancellata o sostituita con `{ cancellato: true }`) → passa; la prima partita in assoluto → passa (fino a 920); il mese nuovo → passa; il 3° che fa 0 punti (punti uguali, ora nuova) → passa; una partita persa o uscito a metà → passa (giù); la app vecchia ancora aperta senza `al_t` → SOLO la scrittura dei punti è rifiutata (è un invio a parte, il resto della scheda non c'entra), e con la app nuova la partita dopo si sistema; oggi la classifica la usa solo IL PAPPONE.
+- **Il testo** (si incolla nella scheda «Regole» di Firestore al posto del blocco `match /pubblici/{uid}` di oggi, se è quello che ci aspettiamo: lettura per chi ha fatto l'accesso, scrittura solo del padrone; se è diverso il proprietario lo incolla in chat e si rifà):
+```
+    // 🏆 Classifica degli allenatori: i punti (al_astafanta) salgono piano. Le scritture che non toccano i punti passano come prima.
+    function alOk() {
+      return (resource == null && alVa(request.resource.data, {}))
+        || (resource != null && alVa(request.resource.data, resource.data));
+    }
+    function alVa(dopo, prima) {
+      return alOra(dopo, prima) && (alUguale(dopo, prima) || alCambia(dopo, prima));
+    }
+    function alOra(dopo, prima) {
+      return (!('al_t' in dopo) || dopo.al_t == request.time || ('al_t' in prima && dopo.al_t == prima.al_t))
+        && (!('al_t' in prima) || !('al_astafanta' in dopo) || ('al_t' in dopo));
+    }
+    function alUguale(dopo, prima) {
+      return !('al_astafanta' in dopo)
+        || ('al_astafanta' in prima && dopo.al_astafanta == prima.al_astafanta);
+    }
+    function alCambia(dopo, prima) {
+      return dopo.al_astafanta is int && dopo.al_astafanta > 0
+        && ('al_t' in dopo) && dopo.al_t == request.time
+        && (alMeseNuovo(dopo.al_astafanta, prima) || alStessoMese(dopo.al_astafanta, prima));
+    }
+    function alMese(x) {
+      return x - x % 100000;
+    }
+    function alMeseNuovo(x, prima) {
+      return x % 100000 <= 920
+        && (!('al_astafanta' in prima) || !(prima.al_astafanta is int) || alMese(x) > alMese(prima.al_astafanta));
+    }
+    function alStessoMese(x, prima) {
+      return ('al_astafanta' in prima) && (prima.al_astafanta is int)
+        && alMese(x) == alMese(prima.al_astafanta)
+        && (x <= prima.al_astafanta || alSale(x - prima.al_astafanta, prima));
+    }
+    function alSale(d, prima) {
+      return d <= 200
+        && ((!('al_t' in prima) && d <= 40)
+          || (('al_t' in prima) && (prima.al_t is timestamp) && d * 7500 <= request.time.toMillis() - prima.al_t.toMillis()));
+    }
+
+    match /pubblici/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid && alOk();
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+```
+- **La copia in JS** `regolaAl` in `prova-nel-browser/allenatori/prove.js` (al6) è la stessa logica: se si cambia una, si cambia anche l'altra.
+- **Come si controlla**: nel «Rules Playground» della console (niente account veri: un uid inventato, `prova-regola`) i casi che si possono simulare (una scheda normale passa, i punti senza l'ora o 99.999 punti no, leggere sì, senza accesso no); la scrittura vera dei punti col `request.time` il Playground non la sa fare, quindi la prova vera è una partita di «Trova la partita» di IL PAPPONE: se Firebase rifiuta i suoi punti, nella pagina «Classifica» compare «⚠️ Firebase ha rifiutato i punti della tua ultima partita» (`sg-allenatori-rifiuto`, solo IL PAPPONE) e nella lista è rimasto ai punti di prima.
+- **Tornare indietro**: nella scheda «Regole» della console, a sinistra, l'elenco delle versioni pubblicate: si apre quella di prima e si ripubblica.

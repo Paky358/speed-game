@@ -9,6 +9,10 @@
 // al4: la pagina «Classifica» di IL PAPPONE con 70 allenatori finti: i primi 50, io più giù col mio posto, i numeri impossibili scartati,
 //      l'albo d'oro del mese prima, la scheda dei gradini; niente fuori di lato.
 // al5: (solo foto) la pagina a 360x640 (la lista: il podio è stato scartato il 19 dic) e lo svelamento di una promozione.
+// al6: la regola di Firebase contro chi bara (copiata in JS da `regolaAl`, uguale al testo in docs/giochi/astafanta-classifica.md):
+//      le partite vere passano tutte (anche il mese nuovo, la prima volta, il 3° a 0 punti), una vittoria troppo vicina è rifiutata e
+//      si sistema da sola alla partita dopo (e IL PAPPONE vede l'avviso ⚠️ finché non passa), le altre scritture della scheda passano
+//      tutte, i trucchi no (99.999 punti, +201, l'ora finta, senza l'ora, l'ora tolta).
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -229,5 +233,121 @@
       if (errori(w).length) no(nome + " errori: " + errori(w).join(" | "));
     }
     return "ok: foto fatte";
+  } });
+
+  // ---- al6: la regola di Firebase, copiata in JS (stessa logica, stesso ordine) ----
+  // prima / dopo = la scheda prima e dopo la scrittura (null = non c'è); ora = l'ora del server in ms; al_t è salvato in ms.
+  function regolaAl(prima, dopo, ora) {
+    prima = prima || {};
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    var isInt = function (x) { return typeof x === "number" && Math.floor(x) === x; };
+    var alMese = function (x) { return x - x % 100000; };
+    var alOra = (!has(dopo, "al_t") || dopo.al_t === ora || (has(prima, "al_t") && dopo.al_t === prima.al_t))
+      && (!has(prima, "al_t") || !has(dopo, "al_astafanta") || has(dopo, "al_t"));
+    var alUguale = !has(dopo, "al_astafanta") || (has(prima, "al_astafanta") && dopo.al_astafanta === prima.al_astafanta);
+    function alSale(d) {
+      return d <= 200 && ((!has(prima, "al_t") && d <= 40) || (has(prima, "al_t") && typeof prima.al_t === "number" && d * 7500 <= ora - prima.al_t));
+    }
+    function alCambia() {
+      var x = dopo.al_astafanta;
+      if (!(isInt(x) && x > 0 && has(dopo, "al_t") && dopo.al_t === ora)) return false;
+      var meseNuovo = x % 100000 <= 920 && (!has(prima, "al_astafanta") || !isInt(prima.al_astafanta) || alMese(x) > alMese(prima.al_astafanta));
+      var stesso = has(prima, "al_astafanta") && isInt(prima.al_astafanta) && alMese(x) === alMese(prima.al_astafanta)
+        && (x <= prima.al_astafanta || alSale(x - prima.al_astafanta));
+      return meseNuovo || stesso;
+    }
+    return alOra && (alUguale || alCambia());
+  }
+  // mette la regola davanti a scriviScheda del telefono finto: se dice no, la scheda resta com'era e la scrittura fallisce come su Firebase
+  function conRegola(w, uid, log) {
+    var vera = w.SGNube.scriviScheda;
+    w.SGNube.scriviScheda = function (campi) {
+      var B = W.BR; B.pubblici = B.pubblici || {};
+      var prima = B.pubblici[uid] ? JSON.parse(JSON.stringify(B.pubblici[uid])) : null, ora = Date.now() + (B.oraServerOff || 0);
+      return vera(campi).then(function () {
+        var dopo = JSON.parse(JSON.stringify(B.pubblici[uid])), ok = regolaAl(prima, dopo, ora);
+        log.push({ campi: Object.keys(campi).join(","), al: dopo.al_astafanta, ok: ok });
+        if (ok) return;
+        if (prima) B.pubblici[uid] = prima; else delete B.pubblici[uid];
+        var e = new Error("Missing or insufficient permissions."); e.code = "permission-denied"; throw e;
+      });
+    };
+  }
+  COPIONE.aggiungi("al6", { nome: "La regola di Firebase contro chi bara: le partite vere passano, i trucchi no", fai: async function () {
+    W.BR.pubblici = {}; W.BR.oraServerOff = 0;
+    var w = await apri("Padrone6", PAPPONE), uid = PAPPONE.uid;
+    var AL = w.SGCuore.allenatori, Pr = w.SGNube.profilo(), M = AL._.meseDi(Date.now()), base = AL._.numMese(M) * 100000, log = [], id = 0;
+    delete Pr.allenatori; try { w.localStorage.removeItem("sg-allenatori-fatte"); w.localStorage.removeItem("sg-allenatori-rifiuto"); } catch (e) {}
+    conRegola(w, uid, log);
+    var MIN = 60000;
+    async function gioca(posto, dopoMin, uscito) {
+      W.BR.oraServerOff += dopoMin * MIN;
+      var e = await AL.partita({ gioco: "astafanta", id: "r" + (++id), posto: posto, posti: 4, uscito: !!uscito, mostra: false });
+      await W.dorme(60);
+      return e;
+    }
+    function ultima() { return log[log.length - 1] || {}; }
+    function sch() { return W.BR.pubblici[uid] || {}; }
+    // 1) un mese giocato da uno bravo: 60 partite, una ogni 7-8 minuti (Trova la partita dura 7,3 minuti), posti misti, qualcuno esce
+    var posti = [1, 2, 1, 3, 1, 4, 2, 1, 1, 3, 2, 1, 4, 1, 2, 1, 3, 1, 1, 2];
+    for (var i = 0; i < 60; i++) {
+      var e = await gioca(posti[i % posti.length], 7 + (i % 3) * 0.5, i % 17 === 16);
+      if (!ultima().ok) no("partita vera rifiutata (n. " + (i + 1) + ", " + JSON.stringify(e && e.dopo) + "): " + JSON.stringify(log.slice(-2)));
+    }
+    var m = AL.mio("astafanta");
+    if (sch().al_astafanta !== base + m.p) no("la scheda (" + sch().al_astafanta + ") non è come il profilo (" + (base + m.p) + ")");
+    if (m.g < 5) no("in 60 partite il bravo è arrivato solo al gradino " + m.g);
+    // il 3° a 0 punti (nei gradini alti): i punti restano uguali, l'ora cambia: passa
+    var p0 = sch().al_astafanta; await gioca(3, 8);
+    if (!ultima().ok || sch().al_astafanta !== p0) no("il 3° a zero punti: " + JSON.stringify(ultima()));
+    // 2) una vittoria troppo vicina (1 minuto dopo): rifiutata, l'avviso per IL PAPPONE, poi si sistema da sola
+    var prima = sch().al_astafanta; await gioca(1, 1);
+    if (ultima().ok) no("una vittoria 1 minuto dopo è passata");
+    if (sch().al_astafanta !== prima) no("dopo il rifiuto la scheda è cambiata");
+    await W.dorme(100);
+    if (!(+w.localStorage.getItem("sg-allenatori-rifiuto") > 0)) no("il rifiuto non è segnato");
+    w.SGCuore.schermataAmici(); await W.dorme(400);
+    if (!w.document.querySelector(".al-rifiuto")) no("IL PAPPONE non vede l'avviso del rifiuto");
+    await gioca(1, 8);
+    if (!ultima().ok) no("la partita dopo il rifiuto non si sistema: " + JSON.stringify(log.slice(-2)));
+    if (sch().al_astafanta !== base + AL.mio("astafanta").p) no("dopo il rifiuto la scheda non torna uguale al profilo");
+    await W.dorme(100);
+    if (+w.localStorage.getItem("sg-allenatori-rifiuto")) no("l'avviso resta dopo una scrittura passata");
+    w.SGCuore.schermataAmici(); await W.dorme(400);
+    if (w.document.querySelector(".al-rifiuto")) no("l'avviso si vede ancora");
+    // 3) le altre scritture della scheda (record, vittorie, gettone, la scheda intera): tutte passano
+    var altre = [{ aV: { __piu: 1 } }, { gettone: { g: 1, e: "🦊", c: ["a", "b"] } }, { nome: "IL PAPPONE", trofei: 12, livello: 7, agg: Date.now() },
+      { aRs: { p: 41, q: 300, n: 4, t: 1, w: 1, k: ["a|b|c|6|"], ts: { __ora: 1 } }, aS: 82701 }];
+    for (var a of altre) { await w.SGNube.scriviScheda(a).catch(function () {}); if (!ultima().ok) no("scrittura normale rifiutata: " + ultima().campi); }
+    var s = sch();
+    if (!regolaAl(s, { cancellato: true }, Date.now() + W.BR.oraServerOff)) no("la scheda svuotata (account cancellato) è rifiutata");
+    if (!regolaAl(null, { uid: "nuovo", nome: "Nuovo", trofei: 0 }, 5)) no("la prima scheda di un profilo nuovo è rifiutata");
+    if (!regolaAl({ nome: "Vecchio", trofei: 3 }, { nome: "Vecchio", trofei: 4 }, 5)) no("una scheda senza classifica è rifiutata");
+    // 4) i trucchi: no
+    var ora = Date.now() + W.BR.oraServerOff + 10 * MIN, c = function (o) { return Object.assign(JSON.parse(JSON.stringify(s)), o); };
+    var trucchi = [
+      ["99.999 punti", c({ al_astafanta: base + 99999, al_t: ora })],
+      ["+201 dopo un giorno", c({ al_astafanta: s.al_astafanta + 201, al_t: ora + 1440 * MIN })],
+      ["l'ora finta", c({ al_astafanta: s.al_astafanta + 40, al_t: ora - 60 * MIN })],
+      ["senza l'ora (app vecchia)", c({ al_astafanta: s.al_astafanta + 10, al_t: s.al_t })],
+      ["l'ora tolta", (function () { var d = c({}); delete d.al_t; return d; })()],
+      ["un numero non intero", c({ al_astafanta: s.al_astafanta + 0.5, al_t: ora })],
+      ["il mese prima", c({ al_astafanta: base - 100000 + 500, al_t: ora })],
+      ["mese nuovo a 921", c({ al_astafanta: base + 100000 + 921, al_t: ora })]
+    ];
+    trucchi.forEach(function (x) { var o = x[0] === "+201 dopo un giorno" ? ora + 1440 * MIN : ora; if (regolaAl(s, x[1], o)) no("trucco passato: " + x[0]); });
+    if (!regolaAl(s, c({ al_astafanta: s.al_astafanta + 40, al_t: ora }), ora)) no("+40 dopo 10 minuti è rifiutato");
+    // 5) il mese nuovo: da Champions (1.500 punti il mese prima) la prima partita del mese riparte da 880 (+28 al primo): passa
+    var Mp = mesePrima(M), bp = AL._.numMese(Mp) * 100000;
+    Pr.allenatori = { astafanta: { m: Mp, p: 1500, n: 90, s: 0, u: [], x: 9 } };
+    W.BR.pubblici[uid] = Object.assign(sch(), { al_astafanta: bp + 1500, alx_astafanta: { m: AL._.numMese(Mp), n: 90 }, al_t: Date.now() + W.BR.oraServerOff });
+    var en = await gioca(1, 2);
+    if (!ultima().ok || sch().al_astafanta !== base + en.dopo.p) no("la prima partita del mese nuovo: " + JSON.stringify(ultima()) + " " + JSON.stringify(en && en.dopo));
+    // 6) la prima volta in assoluto (niente classifica nella scheda): passa
+    delete Pr.allenatori; delete W.BR.pubblici[uid].al_astafanta; delete W.BR.pubblici[uid].al_t; delete W.BR.pubblici[uid].alx_astafanta;
+    await gioca(1, 1);
+    if (!ultima().ok || sch().al_astafanta !== base + 40) no("la prima partita in assoluto: " + JSON.stringify(ultima()));
+    if (errori(w).length) no("errori: " + errori(w).join(" | "));
+    return "ok: " + log.filter(function (x) { return x.ok; }).length + " scritture passate, " + log.filter(function (x) { return !x.ok; }).length + " rifiutata (quella voluta), " + trucchi.length + " trucchi fermati; arrivato al gradino " + m.g;
   } });
 })();
