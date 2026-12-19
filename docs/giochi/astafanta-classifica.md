@@ -55,11 +55,12 @@
 |---|---|---|---|---|
 | Terza → Prima | +40 | +25 | +10 | −5 |
 | Promozione → Serie D | +35 | +18 | 0 | −15 |
-| Serie C → Serie B | +30 | +10 | −8 | −26 |
-| Serie A → Champions | +30 | +8 | −12 | −30 |
+| Serie C → Serie B | +30 | +10 | 0 | −34 |
+| Serie A → Champions | +28 | +8 | 0 | −42 |
 
 - **Protezioni**: sotto 0 non si va; fino a Prima Categoria il gradino raggiunto non si perde; dopo ogni promozione 3 partite in cui non si scende. A inizio mese si riparte 2 gradini più giù (per ogni mese passato), coi punti della soglia.
-- **Simulazione** (4.000 persone per tipo, 30 giorni; «bravo» = 1° il 40% delle volte, «medio» = 25% come contro 3 Bot): a 3 partite al giorno il bravo è in Serie A il giorno 22, Champions il 23%; il fortissimo (1° il 50%) Serie A il giorno 18, Champions 84%; il medio finisce in Serie C. A 10 al giorno il medio arriva in Serie A (62%) ma in Champions solo il 6%. A 1 al giorno tutti tra Eccellenza e Serie D: nessuno sprofonda.
+- **Il terzo non perde mai** (19 dic, il Cervello, dalle parole del proprietario: «tanti punti al primo, un po' di meno al secondo, un po' di meno al terzo, e l'ultimo li deve perdere»): nei gradini alti il 3° fa 0 e la difficoltà sta sul 4°.
+- **Simulazione** (4.000 persone per tipo, 30 giorni; «bravo» = 1° il 40% delle volte, «medio» = 25% come contro 3 Bot): a 3 partite al giorno il bravo è in Serie A il giorno 21, Champions il 29%; il fortissimo (1° il 50%) Serie A il giorno 18, Champions 86%; il medio finisce in Serie C. A 10 al giorno il medio arriva in Serie A (59%) ma in Champions solo il 7%. A 1 al giorno tutti tra Eccellenza e Serie D: nessuno sprofonda.
 
 ## Com'è fatto
 - **Il pezzo del cuore** `js/cuore/allenatori.js` (`SGCuore.allenatori`): `partita({ gioco, id, posto, posti, uscito, mostra, attesa })` a fine partita, una volta per `id` (anche chiamata due volte: niente punti doppi; senza id, una sola chiamata ogni 2 minuti); `mio(gioco)`, `etichetta(n)`, `classifica(gioco)`, `albo(gioco)`, `pagina()`, `rigaModo(g)`, `perJoin(gioco)`, `sottoNome(n)`, `mostraEsito(esito)`. Un gioco nuovo = una riga in `GIOCHI`.

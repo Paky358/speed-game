@@ -5183,6 +5183,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-tab-punti .f{ color:var(--o-testo); }
 .al-tab-punti .n{ text-align:center; font-weight:800; color:var(--o-verde); font-variant-numeric:tabular-nums; }
 .al-tab-punti .n.meno{ color:var(--o-rosso-testo); }
+.al-tab-punti .n.zero{ color:var(--o-tenue); }
 .al-gradi-lista{ display:flex; flex-direction:column; gap:4px; }
 .al-gradi-riga{ display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:12px; }
 .al-gradi-riga b{ flex:1; font-weight:600; } .al-gradi-riga span{ color:var(--o-tenue); font-size:.82rem; }

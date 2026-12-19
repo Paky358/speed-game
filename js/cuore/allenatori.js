@@ -38,8 +38,8 @@
     { nome: "Serie A", sigla: "A", soglia: 1050 },
     { nome: "Champions", sigla: "★", soglia: 1400 }
   ];
-  // i punti a tavolo da 4 (1°, 2°, 3°, 4°): più su si sale, meno si prende e più si perde
-  var FASCE = [ { fino: 2, p: [40, 25, 10, -5] }, { fino: 5, p: [35, 18, 0, -15] }, { fino: 7, p: [30, 10, -8, -26] }, { fino: 9, p: [30, 8, -12, -30] } ];
+  // i punti a tavolo da 4 (1°, 2°, 3°, 4°): più su si sale, meno si prende e più perde l'ultimo; il terzo non perde mai
+  var FASCE = [ { fino: 2, p: [40, 25, 10, -5] }, { fino: 5, p: [35, 18, 0, -15] }, { fino: 7, p: [30, 10, 0, -34] }, { fino: 9, p: [28, 8, 0, -42] } ];   // (il 3° non perde mai: parole del proprietario)
   var SCUDO_GRADI = 2;       // fino a Prima Categoria il gradino raggiunto non si perde
   var SCUDO_PARTITE = 3;     // dopo una promozione: 3 partite senza scendere
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
@@ -324,8 +324,8 @@
     var t = el("div", { class: "al-tab-punti" }, [ el("span", { class: "h", text: "" }), el("span", { class: "h", text: "1°" }), el("span", { class: "h", text: "2°" }), el("span", { class: "h", text: "3°" }), el("span", { class: "h", text: "4°" }) ]);
     FASCE.forEach(function (F, i) {
       var da = i ? FASCE[i - 1].fino + 1 : 0;
-      t.appendChild(el("span", { class: "f", text: GRADI[da].nome.replace(" Categoria", "") + " → " + GRADI[F.fino].nome.replace(" Categoria", "") }));
-      F.p.forEach(function (x) { t.appendChild(el("span", { class: "n" + (x < 0 ? " meno" : ""), text: (x > 0 ? "+" : "") + x })); });
+      t.appendChild(el("span", { class: "f", text: (GRADI[da].nome.replace(" Categoria", "") + " → " + GRADI[F.fino].nome.replace(" Categoria", "")).replace(/Serie /g, "Serie\u00a0") }));
+      F.p.forEach(function (x) { t.appendChild(el("span", { class: "n" + (x < 0 ? " meno" : x === 0 ? " zero" : ""), text: (x > 0 ? "+" : "") + x })); });
     });
     box.appendChild(t);
     var l = el("div", { class: "al-gradi-lista" });

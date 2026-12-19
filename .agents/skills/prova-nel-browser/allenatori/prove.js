@@ -123,15 +123,16 @@
     metti({ p: 0 }); var e = await gioca(4); if (e.dopo.p !== 0) no("sotto 0: " + e.dopo.p);
     // Prima Categoria (180) a 182, ultimo: −5 → 177 ma il gradino non si perde (180)
     metti({ p: 182 }); e = await gioca(4); if (e.dopo.p !== 180 || e.dopo.g !== 2 || !e.protetto) no("Prima Categoria protetta: " + JSON.stringify(e.dopo) + " " + e.protetto);
-    // Serie C (720) a 725 senza scudo, ultimo: −26 → 699 = Serie D (retrocesso)
-    metti({ p: 725 }); e = await gioca(4); if (!e.giu || e.dopo.p !== 699 || e.dopo.g !== 5) no("Serie C senza scudo: " + JSON.stringify(e));
+    // Serie C (720) a 725 senza scudo, ultimo: −34 → 691 = Serie D (retrocesso)
+    metti({ p: 725 }); e = await gioca(4); if (!e.giu || e.dopo.p !== 691 || e.dopo.g !== 5) no("Serie C senza scudo: " + JSON.stringify(e));
     // Serie C appena raggiunta (scudo 3): ultimo → resta a 720 (protetto)
     metti({ p: 725, s: 3 }); e = await gioca(4); if (e.giu || e.dopo.p !== 720 || !e.protetto) no("Serie C con lo scudo: " + JSON.stringify(e));
     if (AL._.stato("astafanta").s !== 2) no("lo scudo non scende: " + AL._.stato("astafanta").s);
     // una promozione dà lo scudo
     metti({ p: 860 }); e = await gioca(1); if (!e.su || e.dopo.g !== 7 || AL._.stato("astafanta").s !== 3) no("promosso in Serie B con lo scudo: " + JSON.stringify(e) + " s=" + AL._.stato("astafanta").s);
-    // Champions: +30 e si continua a salire
-    metti({ p: 1500 }); e = await gioca(1); if (e.dopo.p !== 1530 || e.dopo.g !== 9) no("Champions: " + JSON.stringify(e.dopo));
+    // Champions: +28 e si continua a salire; il terzo resta uguale
+    metti({ p: 1500 }); e = await gioca(1); if (e.dopo.p !== 1528 || e.dopo.g !== 9) no("Champions: " + JSON.stringify(e.dopo));
+    metti({ p: 1500 }); e = await gioca(3); if (e.delta !== 0) no("il terzo in Champions perde: " + e.delta);
     // il mese nuovo: Serie A (1.100) a dicembre → a gennaio Serie C (720), 0 partite
     metti({ m: Mp, p: 1100, n: 40 }); var m = AL.mio("astafanta");
     if (m.g !== 6 || m.p !== 720 || m.n !== 0) no("il mese nuovo da Serie A: " + JSON.stringify(m));
@@ -223,8 +224,8 @@
         await W.dorme(2400); await W.scatta(nome, "svelamento-2-promosso");
         w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
         P.allenatori = { astafanta: { m: M, p: 900, n: 30, s: 0, u: [], x: 7 } };
-        w.SGCuore.allenatori.partita({ gioco: "astafanta", id: "foto-2", posto: 3, posti: 4, attesa: 0 });
-        await W.dorme(3800); await W.scatta(nome, "svelamento-3-terzo");
+        w.SGCuore.allenatori.partita({ gioco: "astafanta", id: "foto-2", posto: 4, posti: 4, attesa: 0 });
+        await W.dorme(3800); await W.scatta(nome, "svelamento-3-retrocesso");
       }
       if (errori(w).length) no(nome + " errori: " + errori(w).join(" | "));
     }
