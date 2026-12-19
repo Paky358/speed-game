@@ -15387,7 +15387,7 @@
     var el = t.el, p = d.p || TROVA_POSTI;
     if (!VT || VT.k !== d.k || !document.body.contains(VT.s)) {
       if (VT) clearInterval(VT.iv);
-      var s = t.schermata({ icona: "🔎", titolo: "Trova la partita", sotto: "⚽ Mini Asta del Fanta · Serie A di oggi", indietro: function () { var x = VT && VT.d; if (x && x.onEsci) x.onEsci(); } });
+      var s = t.schermata({ chiara: true, icona: "🔎", titolo: "Trova la partita", sotto: "⚽ Mini Asta del Fanta · Serie A di oggi", indietro: function () { var x = VT && VT.d; if (x && x.onEsci) x.onEsci(); } });
       s.classList.add("tp-attesa");
       VT = { k: d.k, s: s, d: d, fine: 0, posti: [], ultN: -1 };
       VT.conta = el("div", { class: "tp-conta" }); VT.titolo = el("div", { class: "tp-tit" });

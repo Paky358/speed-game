@@ -511,7 +511,7 @@ window.apriStanza = async function (w, nomeGioco) {
   const tess = await aspetta(() => [...w.document.querySelectorAll(".tessera")].find(t => (t.querySelector("h2") || {}).textContent === nomeGioco), 5000);
   if (!tess) throw new Error("non trovo la tessera " + nomeGioco);
   tess.click(); await dorme(200);
-  if (!clicca(w, /apro io/)) throw new Error("non trovo 'Online: apro io la stanza'");
+  if (!clicca(w, /apro io/) && !clicca(w, /Con gli amici/, ".modo-grande")) throw new Error("non trovo 'Online: apro io la stanza'");   // (🔎 con «Trova la partita» in cima si chiama «Con gli amici»)
   await dorme(200);
   if (!clicca(w, /Apri la stanza/)) throw new Error("non trovo 'Apri la stanza'");
   const cod = await aspetta(() => { const b = w.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 5000);

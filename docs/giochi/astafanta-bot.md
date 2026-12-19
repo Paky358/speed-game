@@ -130,3 +130,15 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
 - **Le prove**: `D:/SG-trova-partita/strumenti/trova.js` (scenario `tp`, con foto.js; foto in `D:/SG-trova-partita/foto/trova/`): 3 telefoni
   uno dopo l'altro, 3 nello stesso istante (due tavoli uniti), «Parti subito», chi arriva a partita cominciata, senza rete, partita intera.
   La bacheca finta capisce gli indirizzi con «+» (telefoni-finti.js).
+
+## 👥 Trova la partita in gruppo (fase 3, 19 dic 2026)
+
+- Due o tre amici nella saletta della loro stanza (Online «Con gli amici») toccano **🔎 Cercate altri giocatori** (lo vede chi tiene la stanza,
+  da 2 a 3 persone, solo con l'interruttore `TROVA`): la stanza diventa un tavolo di «Trova la partita» con l'attesa, i 25 secondi e i posti che
+  mancano presi da chi cerca o dai Bot. I Bot messi in saletta col «🤖 + Bot» escono (li rimette la partenza, coi nomi da persone).
+- È una **partita AMICHEVOLE** (`amichevole` nella foto, «👥 Partita amichevole: non conta per la classifica» nell'attesa): niente classifica degli
+  allenatori per nessuno al tavolo. Si gioca come in «Trova la partita» (Oggi, niente scambi, tempi corti).
+- Un gruppo non si sposta mai in un altro tavolo: sono gli altri a venire (chi cerca preferisce i tavoli con più gente; due tavoli aperti
+  insieme: chi è da solo va dal gruppo).
+- Finita la partita il gruppo torna nella sua saletta (chi tiene la stanza ha «Nuova partita» come sempre); chi era arrivato da sconosciuto
+  può uscire.
