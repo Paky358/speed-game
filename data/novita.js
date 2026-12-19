@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 635,
+    data: "19 dicembre 2026",
+    titolo: "⏱️ Dal link di un amico si entra prima",
+    descrizione: [
+      "📲 Apri il link di un amico (o arrivi da Google) e il telefono non ha ancora il gioco: comincia a scaricarlo subito, mentre scegli nome e colore, e non dopo «▶ Gioca». Così di solito salti la schermata «Un attimo: la prima volta il gioco si scarica» e sei nella saletta quasi un secondo prima."
+    ]
+  },
+  {
     v: 634,
     data: "19 dicembre 2026",
     titolo: "⚽ Mini Asta: il d’ufficio più svelto",

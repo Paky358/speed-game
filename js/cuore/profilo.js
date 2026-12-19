@@ -667,7 +667,12 @@
     mostra(s); agg(false);
   }
   // il benvenuto di prima (nome + password, poi l'avatar): resta solo se gli avatar si riaccendono (GETTONI spento)
-  function schermataBenvenuto(dopo, o) { return schermataIngresso(dopo, o); }
+  // ⏱️ (19 dic 2026) arrivato dal link di un gioco (l'invito di un amico, la pagina per Google): il gioco comincia a scaricarsi
+  // GIÀ ADESSO, mentre si guarda l'ingresso, e non dopo «▶ Gioca» (era 1 secondo di «Un attimo: il gioco si scarica»)
+  function schermataBenvenuto(dopo, o) {
+    try { var lp = cuore.linkParams, g = lp && lp.gioco && cuore.giocoDa(lp.gioco); if (g && !(cuore.lancioFuori && cuore.lancioFuori(g.id))) cuore.precarica(g); } catch (e) {}
+    return schermataIngresso(dopo, o);
+  }
   function schermataBenvenutoVecchio(dopo, o) {
     o = o || {};
     var s = schermataProfiloBase(), c = s._contenuto;
