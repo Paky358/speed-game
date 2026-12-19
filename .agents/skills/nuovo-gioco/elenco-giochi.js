@@ -61,11 +61,15 @@ pezzi.forEach(p => carica(p.nome));
 
 // ---- le schede ----
 const schede = registrati.filter(r => pezzoDi[r.file]).map((r, i) => ({ r, i })).sort((a, b) => posto[a.r.file] - posto[b.r.file] || a.i - b.i).map(x => x.r);
+// 🔨 (19 dic 2026) un gioco che scarica un pezzo in più oltre a quello del suo file (che lo vuole prima, "dopo"): L'Asta = il gioco + i suoi temi;
+// la Mini Asta, dallo stesso file, scarica solo il gioco
+const PEZZO_DEL_GIOCO = { asta: "asta-temi" };
+Object.keys(PEZZO_DEL_GIOCO).forEach(id => { const p = perNome[PEZZO_DEL_GIOCO[id]]; if (!p) errori.push("PEZZO_DEL_GIOCO: il pezzo «" + PEZZO_DEL_GIOCO[id] + "» di «" + id + "» non c'è"); });
 const visti = {};
 const righe = schede.filter(r => !visti[r.g.id] && (visti[r.g.id] = 1)).map(r => {
   const d = {};
   Object.keys(r.g).forEach(k => { const v = r.g[k]; if (k === "id" || SENZA[k] || /^_/.test(k) || typeof v === "function" || v === undefined) return; d[k] = v; });
-  return "  scheda(" + JSON.stringify(r.g.id) + ", " + JSON.stringify(pezzoDi[r.file]) + ", " + JSON.stringify(d) + ");";
+  return "  scheda(" + JSON.stringify(r.g.id) + ", " + JSON.stringify(PEZZO_DEL_GIOCO[r.g.id] || pezzoDi[r.file]) + ", " + JSON.stringify(d) + ");";
 });
 const blocco = "  // >>> SCHEDE\n" + righe.join("\n") + (righe.length ? "\n" : "") + "  // <<< SCHEDE";
 const crlf = /\r\n/.test(testo);
