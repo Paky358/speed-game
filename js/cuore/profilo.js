@@ -649,7 +649,7 @@
           ricordaProfilo();
           try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
           dopo();
-          pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 3000);
+          pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 2000);
         });
       }).catch(function (e) {
         mettiPwAuto(n, null);
@@ -704,10 +704,10 @@
             SGNube.salvaOmino(cfg, [cfg, SGOmino.norm(cuore.secondoOmino(cfg, n))], 0);
           }
           ricordaProfilo();
-          if (cuore.GETTONI && cuore.schermataGettone) return cuore.schermataGettone(function () { dopo(); pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 3500); }, null, { benvenuto: true });   // 😀 (se chiude l'app adesso, alla prossima apertura glielo richiede: niente gettone scelto)
+          if (cuore.GETTONI && cuore.schermataGettone) return cuore.schermataGettone(function () { dopo(); pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 2000); }, null, { benvenuto: true });   // 😀 (se chiude l'app adesso, alla prossima apertura glielo richiede: niente gettone scelto)
           scriviL("sg-primo-avatar", n);   // (l'avatar è ancora da scegliere: se chiude l'app adesso, alla prossima apertura glielo richiede)
           if (!window.SGOmino) return dopo();
-          cuore.schermataOmino(function () { dopo(); pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 3500); }, null, { benvenuto: true });
+          cuore.schermataOmino(function () { dopo(); pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 2000); }, null, { benvenuto: true });
         });
       }).catch(function (e) { bAvanti.disabled = false; avviso.textContent = erroreProfilo(e, n); });
     }

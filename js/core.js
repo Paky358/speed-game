@@ -434,6 +434,7 @@
   //  "📶 Mi ricollego…", "⏳ Aspettiamo l'host…", "👀 entri alla prossima", "🎉 è tornato", "🔁 Riapro la tua stanza"
   var PILLOLE = { box: null, n: {}, t: {} }, ORDINE_PILLOLE = ["rete", "host", "prossima", "tornato", "riapro", "ripresa", "riserva", "sala", "saletta"];
   function pillola(k, testo, colore, durata) {
+    if (k === "benvenuto") return pillolaGiu(testo, colore, durata);
     var n = PILLOLE.n[k];
     clearTimeout(PILLOLE.t[k]); delete PILLOLE.t[k];
     if (!testo) { if (n && n.parentNode) n.parentNode.removeChild(n); delete PILLOLE.n[k]; return; }
@@ -448,6 +449,29 @@
     n.className = "sg-pillola" + (colore ? " " + colore : "");
     if (durata) PILLOLE.t[k] = setTimeout(function () { pillola(k, null); }, durata);
     postoPillole();
+  }
+  // 🎉 (19 dic 2026, il Cervello: «il Benvenuto copre il nome del gioco in saletta, il logo e "Installa l'app"») il benvenuto di chi
+  // ha appena fatto il profilo non sta in alto: sta in basso, appena SOPRA i tasti di sotto (il menu della home, il piede della
+  // schermata, in saletta il riquadro «Sei dentro!»), dove ci sono solo tessere o colori che si vedono anche dopo; non si tocca
+  var GIU = { box: null, t: 0, tp: 0 };
+  function pillolaGiu(testo, colore, durata) {
+    clearTimeout(GIU.t); clearTimeout(GIU.tp);
+    if (GIU.box && GIU.box.parentNode) GIU.box.parentNode.removeChild(GIU.box);
+    GIU.box = null; if (!testo) return;
+    var B = GIU.box = el("div", { class: "sg-pillole sg-pillole-giu", "aria-live": "polite" }, [ el("div", { class: "sg-pillola" + (colore ? " " + colore : ""), text: testo }) ]);
+    document.body.appendChild(B);
+    function posto() {
+      if (GIU.box !== B) return;
+      var H = window.innerHeight, su = H;
+      [].forEach.call(document.querySelectorAll("#app .menu-sotto, #app .piede, #app [class*='piede'], #app .sl-attesa"), function (x) {
+        if (!x.isConnected || !x.offsetHeight || x.closest(".sg-pillole")) return;
+        var r = x.getBoundingClientRect(); if (r.top > H * 0.55 && r.top < su) su = r.top;
+      });
+      var giu = Math.round(H - su + 10) + "px";
+      if (B.style.bottom !== giu) B.style.bottom = giu;
+    }
+    posto(); GIU.tp = setTimeout(function () { posto(); GIU.tp = setTimeout(posto, 500); }, 200);   // (la schermata sotto può disegnarsi un attimo dopo)
+    GIU.t = setTimeout(function () { pillolaGiu(null); }, durata || 2000);
   }
   // (21 nov 2026) in partita le pillole stanno SOTTO la fila dei punteggi in alto (prima la coprivano: «Sei dentro!» sopra i nomi)
   function postoPillole(dopo) {

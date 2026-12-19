@@ -880,7 +880,7 @@
   // =========================================================
   var FACCINE_SL = ["👋", "😂", "😱", "🔥", "👏", "😴"];
   var GESTO_FACCINA = { "👋": "saluta", "😂": "ride", "😱": "trema", "🔥": "salta", "👏": "applaude", "😴": "dorme" };
-  var VIA_MS = 2400;   // il 3-2-1: 0,8 secondi per numero, poi "Via!"
+  var VIA_MS = 1500;   // il 3-2-1: 0,5 secondi per numero, poi "Via!" (⏱️ 19 dic 2026: era 0,8 = 2,4 s; la regola dell'11 nov: i tempi morti si accorciano)
   var SVH = {};        // le stanze aperte da questo telefono (codice → SV): per chi si ricollega (evento sg-forse)
   var MENU_AV = null;  // il menu "Fai uscire" aperto: { nodo, f }
   var VIA = null;      // il 3-2-1 sullo schermo: { nodo, U, host, timer }
@@ -1632,7 +1632,7 @@
     function via() {
       if (!viva()) return;
       mostraN("Via!", "via"); suonoSl("via"); scintille(nodo);
-      V.timer.push(setTimeout(function () { if (!viva()) return; nodo.classList.add("fine"); V.timer.push(setTimeout(function () { if (viva()) togliVia(); }, 380)); }, 560));
+      V.timer.push(setTimeout(function () { if (!viva()) return; nodo.classList.add("fine"); V.timer.push(setTimeout(function () { if (viva()) togliVia(); }, 360)); }, 420));
       if (fine) fine();
     }
     [3, 2, 1].forEach(function (n, i) {

@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 636,
+    data: "19 dicembre 2026",
+    titolo: "⏱️ Si parte prima, e il benvenuto non copre più",
+    descrizione: [
+      "🚦 Online il 3-2-1 prima della partita è più svelto: mezzo secondo per numero invece di quasi uno (1,5 secondi in tutto invece di 2,4), in tutti i giochi. Si parte ancora tutti insieme.",
+      "🎉 Il «Benvenuto» di chi ha appena fatto il profilo compare in basso, sopra i tasti, e dura 2 secondi: non copre più il nome del gioco nella saletta né il logo e «Installa l'app» nella prima schermata."
+    ]
+  },
+  {
     v: 635,
     data: "19 dicembre 2026",
     titolo: "⏱️ Dal link di un amico si entra prima",
