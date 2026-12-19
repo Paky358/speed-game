@@ -11,7 +11,8 @@
    - nella scheda pubblica (la leggono tutti, la scrive solo lui: le regole di Firebase di oggi): al_<gioco> = mese×100.000 + punti
      (un campo solo per tutti i mesi: Firestore lo mette in fila da solo, la lettura prende solo il mese) e alx_<gioco> =
      { m: 202612, n partite } per scartare i numeri impossibili.
-   - la classifica: i primi N_CLASSIFICA del mese (N letture, tenute TIENI_MS); il mio posto, se sono più giù, fino a N_SOPRA
+   - la classifica: i primi N_CLASSIFICA (10) del mese (N letture, tenute TIENI_MS) più la mia riga; il mio posto, se sono più giù, fino a N_SOPRA
+   - decimo(gioco): i punti del decimo del mese, subito, da quello che c'è in memoria (per tenere i Bot di «Trova la partita» sotto il decimo)
      letture; l'albo d'oro: i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre).
    L'INTERRUTTORE ALLENATORI: "proprietario" = la vede e la usa solo IL PAPPONE (per tutti gli altri l'app è quella di prima),
    "tutti", false = spenta. Gli stemmi dei gradini li fa Gemini (carte/allenatori/stemma-<n>.webp): finché STEMMI_FOTO è false
@@ -42,7 +43,8 @@
   var SCUDO_GRADI = 2;       // fino a Prima Categoria il gradino raggiunto non si perde
   var SCUDO_PARTITE = 3;     // dopo una promozione: 3 partite senza scendere
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
-  var N_CLASSIFICA = 50, N_SOPRA = 150, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 180000;
+  var N_CLASSIFICA = 10, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
+  var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 180000;
   var MAX_PUNTI = 40, MAX_PARTITE_GIORNO = 60;   // per scartare i numeri impossibili (chi bara col telefono)
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
@@ -173,7 +175,26 @@
       return N.classificaCampo(campo, N_SOPRA, { sopra: mioN, max: L.max, pagine: 1, valido: valido(gioco, M) }).then(function (s) {
         var oltre = s.length >= N_SOPRA; return { righe: righe, mio: mia, pos: oltre ? null : s.length + 1, oltre: oltre };
       }, function () { return { righe: righe, mio: mia, pos: null, oltre: false }; });
-    }).then(function (r) { cacheMese[k] = { t: Date.now(), r: r }; return r; });
+    }).then(function (r) { cacheMese[k] = { t: Date.now(), r: r }; segnaDecimo(gioco, M, r); return r; });
+  }
+  // i punti del decimo di questo mese (un numero), o null se in classifica ci sono meno di dieci persone o il dato non c'è ancora.
+  // Non aspetta mai: dà quello che c'è in memoria (anche dal giro di prima dell'app) e, se è vecchio, lo rinfresca dietro le quinte.
+  var K_DECIMO = "sg-allenatori-decimo", decimoMem = null, decimoProva = {};
+  function memDecimo() { if (!decimoMem) { var d = leggiL(K_DECIMO, null); decimoMem = d && typeof d === "object" && !Array.isArray(d) ? d : {}; } return decimoMem; }
+  function segnaDecimo(gioco, M, r) {
+    if (!r || M !== meseDi(ora())) return;
+    var D = memDecimo(); D[gioco] = { m: M, v: r.righe.length >= 10 ? r.righe[9].p : null, t: Date.now() }; scriviL(K_DECIMO, D);
+  }
+  function decimo(gioco) {
+    gioco = gioco || "astafanta";
+    try {
+      var M = meseDi(ora()), d = memDecimo()[gioco], vale = d && d.m === M;
+      if ((!vale || Date.now() - d.t > DECIMO_MS) && GIOCHI[gioco] && profilo() && !(Date.now() - (decimoProva[gioco] || 0) < 60000)) {
+        decimoProva[gioco] = Date.now();   // (al massimo un tentativo al minuto, anche se non c'è internet)
+        setTimeout(function () { try { classifica(gioco, M).catch(function () {}); } catch (e) {} }, 0);
+      }
+      return vale && typeof d.v === "number" ? d.v : null;
+    } catch (e) { return null; }
   }
   // l'albo d'oro: i primi 3 dei mesi chiusi (dal più recente), tenuti sul telefono (un mese chiuso non cambia più)
   var K_ALBO = "sg-allenatori-albo";
@@ -278,8 +299,8 @@
         if (!qui()) return; svuota(corpo);
         if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota", text: "Nessuno in classifica questo mese: la prima partita di «🔎 Trova la partita» ti mette in cima." })); return; }
         var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
-        r.righe.forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });
-        if (r.mio && !r.righe.some(function (x) { return x.io; })) {
+        r.righe.slice(0, 10).forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });   // solo i primi dieci (19 dic)
+        if (r.mio && !(r.pos && r.pos <= 10 && r.righe.slice(0, 10).some(function (x) { return x.io; }))) {   // e sotto, staccata, la mia riga
           lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
           var rm = rigaClassifica(r.mio, r.pos); if (r.oltre) rm.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(rm);
         }
@@ -408,7 +429,7 @@
   //  AL CUORE
   // =========================================================
   cuore.allenatori = {
-    visibile: visibile, partita: partita, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo,
+    visibile: visibile, partita: partita, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
     _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };

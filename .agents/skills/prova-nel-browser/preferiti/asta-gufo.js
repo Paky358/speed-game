@@ -190,8 +190,8 @@
     } finally { W.BR.ritardo = vecchio; }
   } });
 
-  // gf2 Stesso telefono, fanta in 3: niente tasti né conto, solo «🤞 Dita incrociate!» al rigore (messo apposta al 3') e alla punizione (al 6')
-  COPIONE.aggiungi("gf2", { nome: "Fanta sullo stesso telefono: al rigore e alla punizione solo «🤞 Dita incrociate!» (niente tasti né conto)", fai: async function () {
+  // gf2 Stesso telefono, fanta in 3: al rigore (messo apposta al 3') e alla punizione (al 6') niente tasti né conto, e (19 dic 2026) nemmeno più «🤞 Dita incrociate!»
+  COPIONE.aggiungi("gf2", { nome: "Fanta sullo stesso telefono: al rigore e alla punizione niente in basso (né tasti, né conto, né «🤞 Dita incrociate!»)", fai: async function () {
     var NOMI = ["Paky", "Giulia", "Luca"], visti = [], sbagli = [];
     var P = await W.apriTel("Paky", { x: 0 });
     P.SG_PROVA_SERIEA = function (Aq, h) {
@@ -207,7 +207,7 @@
       if (cosa !== "apri") return;
       var b = q(P, ".st-gufo.on"), top = q(P, ".sa-testa.gufo");
       visti.push(b ? b.textContent : "(niente)");
-      if (!b || !b.classList.contains("dita") || b.textContent !== "🤞 Dita incrociate!") sbagli.push("al tiro «" + (b ? b.textContent : "niente") + "»");
+      if (b) sbagli.push("al tiro in basso c'è «" + b.textContent + "»");
       if (top) sbagli.push("in alto c'è il conto");
       if (d.mio) sbagli.push("c'è un tasto da toccare (" + d.mio + ")");
     };
