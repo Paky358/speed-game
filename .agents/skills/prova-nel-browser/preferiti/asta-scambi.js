@@ -311,6 +311,54 @@
     x.push("«Fine scambi ▶» → classifica delle rose");
     return x.join(" · ");
   } });
+  // sc6 (20 dic 2026, il proprietario: «ho mandato un'offerta a un mio amico per dei giocatori. Lui quei giocatori però li aveva appena tolti facendo uno
+  //     scambio… a lui la proposta non è mai arrivata, solo che a me faceva aspettare») Online in 3: 1) Giulia dà il suo portiere a Paky; la proposta di Luca
+  //     per quel portiere, partita prima di saperlo, arriva dopo: Luca legge «Scambio annullato: Giulia non ha più …» e non aspetta; 2) due proposte
+  //     incrociate sullo stesso difensore di Giulia (prima Luca, poi Paky): Giulia accetta quella di Luca, Paky legge la riga e non aspetta; 3) una proposta
+  //     senza risposta: Luca vede «risponde entro … s», poi la proposta si chiude da sola con «non ha risposto in tempo» (45 s)
+  COPIONE.aggiungi("sc6", { nome: "Mini Asta Fantacalcio online in 3: la proposta che non può più arrivare si chiude subito con la riga «Scambio annullato: …», le incrociate, quella senza risposta scade", fai: async function () {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoni(NOMI, { formato: "fanta", scambi: true }), P = o.P, C = o.C, x = [], iG = idDi("Giulia"), iL = idDi("Luca");
+    await asta(P, C);
+    var G = W.finestra("Giulia"), L = W.finestra("Luca"), avvisi = { P: [], L: [] };
+    if (!await W.aspetta(function () { return q(P, ".mc-mia .mc-p") && q(G, ".mc-mia .mc-p") && q(L, ".mc-mia .mc-p"); }, 8000)) no("il mercato non arriva");
+    var iv = setInterval(function () { [["P", P], ["L", L]].forEach(function (y) { qa(y[1], ".mc-avviso").forEach(function (n) { if (avvisi[y[0]].indexOf(n.textContent) < 0) avvisi[y[0]].push(n.textContent); }); }); }, 100);
+    function attesa(w) { var b = q(w, ".mc-barra"); return !!b && /Hai proposto/.test(b.textContent); }
+    function luca(m) { W.reteDi("Luca").invia(Object.assign({ t: "sc" }, m)); }
+    try {
+      // 1) la proposta in viaggio mentre i calciatori cambiano padrone
+      var kPG = kDi(C, "Giulia", "P"), kPL = kDi(C, "Luca", "P"), nPG = kPG.split("|")[0];
+      await clic(P, iG, kPG); bott(P, ".mc-barra .sc-ok", /Proponi/).click();
+      if (!await W.aspetta(function () { return q(G, ".mc-pop"); }, 6000)) no("la proposta di Paky non arriva a Giulia");
+      W.clicca(G, /Accetta/);
+      if (!await W.aspetta(function () { return kDi(C, "Giulia", "P") !== kPG; }, 6000)) no("lo scambio Paky-Giulia non si fa");
+      luca({ a: "proponi", con: iG, dai: [kPL], vuoi: [kPG] });
+      if (!await W.aspetta(function () { return avvisi.L.some(function (t) { return /Scambio annullato: Giulia non ha più/.test(t); }); }, 6000)) no("Luca non legge «Scambio annullato: Giulia non ha più…» (" + avvisi.L.join(" / ") + ")");
+      await W.dorme(600); if (attesa(L)) no("Luca resta ad aspettare una proposta che non può arrivare");
+      x.push("in viaggio: Luca legge «" + avvisi.L.filter(function (t) { return /annullato/.test(t); })[0] + "»");
+      // 2) due proposte incrociate sullo stesso difensore di Giulia
+      var kDG = kDi(C, "Giulia", "D"), kDL = kDi(C, "Luca", "D");
+      luca({ a: "proponi", con: iG, dai: [kDL], vuoi: [kDG] });
+      if (!await W.aspetta(function () { return (vm(C).scambi.prop || []).some(function (p) { return p.da === iL; }); }, 6000)) no("la proposta di Luca per il difensore non c'è");
+      if (!await W.aspetta(function () { return attesa(L) && /risponde entro \d+ s/.test(q(L, ".mc-barra").textContent); }, 4000)) no("Luca non vede quanto manca alla risposta («" + (q(L, ".mc-barra") || {}).textContent + "»)");
+      await clic(P, iG, kDG); bott(P, ".mc-barra .sc-ok", /Proponi/).click();
+      if (!await W.aspetta(function () { return attesa(P); }, 6000)) no("la proposta di Paky per lo stesso difensore non parte");
+      if (!await W.aspetta(function () { var p = q(G, ".mc-pop"); return p && /Luca/.test(p.textContent); }, 6000)) no("a Giulia non arriva prima la proposta di Luca");
+      W.clicca(G, /Accetta/);
+      if (!await W.aspetta(function () { return avvisi.P.some(function (t) { return /Scambio annullato: Giulia non ha più/.test(t); }); }, 6000)) no("Paky non legge «Scambio annullato: Giulia non ha più…» (" + avvisi.P.join(" / ") + ")");
+      await W.dorme(600); if (attesa(P)) no("Paky resta ad aspettare");
+      x.push("incrociate: Paky legge «" + avvisi.P.filter(function (t) { return /annullato/.test(t); })[0] + "»");
+      // 3) senza risposta: si chiude da sola
+      var kAG = kDi(C, "Giulia", "A"), kAL = kDi(C, "Luca", "A"), t0 = Date.now();
+      luca({ a: "proponi", con: iG, dai: [kAL], vuoi: [kAG] });
+      if (!await W.aspetta(function () { return attesa(L); }, 6000)) no("la proposta di Luca per l'attaccante non parte");
+      if (!await W.aspetta(function () { return avvisi.L.some(function (t) { return /non ha risposto in tempo/.test(t); }); }, 60000)) no("la proposta senza risposta non si chiude da sola");
+      var sec = Math.round((Date.now() - t0) / 1000); if (sec < 40) no("si è chiusa troppo presto (" + sec + " s)");
+      await W.dorme(600); if (attesa(L) || q(G, ".mc-pop")) no("dopo la scadenza Luca aspetta ancora o Giulia ha ancora il pop-up");
+      x.push("senza risposta: chiusa da sola dopo " + sec + " s («" + avvisi.L.filter(function (t) { return /tempo/.test(t); })[0] + "»)");
+    } finally { clearInterval(iv); }
+    var e = W.erroriTel ? W.erroriTel() : []; if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
+    return x.join(" · ");
+  } });
 })();
 
 // gr1 (13 nov 2026, gli amici del proprietario: «quando fai gioca ancora le partite si ripetono… l'Atalanta gioca sempre contro la Roma»)
