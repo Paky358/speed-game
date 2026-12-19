@@ -1024,6 +1024,64 @@
       tMax = setTimeout(fine, 6000);
     },
 
+    // 🔎 LA BACHECA (19 dic 2026, «Trova la partita» della Mini Asta): un indirizzo fisso dove chi tiene una partita che si sta
+    // riempiendo lascia scritto il suo annuncio, trattenuto e sotto un indirizzo suo (trova/<canale>/<io>), e chi cerca li legge tutti
+    // con un'iscrizione sola (trova/<canale>/+). Un annuncio sparisce quando chi l'ha scritto lo toglie o quando il suo telefono
+    // sparisce (il testamento lo cancella). Sta su TUTTI gli uffici postali: chi scrive scrive su tutti, chi legge legge da tutti
+    // (lo stesso testo che arriva da due uffici passa una volta sola). Non è una stanza: chiudiGiochi non la chiude, niente avvisi di rete.
+    // cb = { onPronta(): un ufficio è collegato e iscritto (gli annunci trattenuti arrivano subito dopo);
+    //        onAnnuncio(chi, m, trattenuto): l'annuncio di chi (m = null: tolto); trattenuto = era lì da prima (può essere vecchio);
+    //        onErrore(): nessun ufficio risponde entro opz.attesa ms (8 s) }
+    // opz = { io: il mio indirizzo (lettere minuscole e cifre, 4-24: solo chi scrive), attesa }
+    // Restituisce { scrivi(m), togli(), chiudi(togliAnnuncio = true) } o null.
+    bacheca: function (canale, cb, opz) {
+      cb = cb || {}; opz = opz || {};
+      if (!this.disponibile() || !/^[a-z0-9-]{3,30}$/.test(String(canale || ""))) return null;
+      var io = opz.io && impOk(String(opz.io)) ? String(opz.io) : null, PRE = BASE + "trova/" + canale + "/", TUTTI = PRE + "+", MIO = io ? PRE + io : null;
+      var chiusa = false, pronta = false, mio = null, visti = {}, nVisti = 0;
+      var L = uffici().map(function (url, n) { return { url: url, n: n, client: null, col: null }; });
+      function su(x) { return !!(x.client && x.client.connected); }
+      function scriviSu(x) { if (su(x) && MIO && mio != null) try { x.client.publish(MIO, mio, { retain: true }); } catch (e) {} }
+      function arriva(topic, payload, pk) {
+        if (chiusa || topic.indexOf(PRE) !== 0) return;
+        var chi = topic.slice(PRE.length), tx = payload.toString(), trat = !!(pk && pk.retain), ora = Date.now();
+        if (!impOk(chi)) return;
+        var k = chi + "|" + (trat ? "r" : "") + tx; if (visti[k] && ora - visti[k] < 1500) return;   // (lo stesso da due uffici)
+        visti[k] = ora; if (++nVisti > 300) { nVisti = 0; Object.keys(visti).forEach(function (q) { if (ora - visti[q] > 5000) delete visti[q]; }); }
+        var m = null;
+        if (tx) { try { m = JSON.parse(tx); } catch (e) { return; } if (!m || typeof m !== "object") return; }
+        try { if (cb.onAnnuncio) cb.onAnnuncio(chi, m, trat); } catch (e) {}
+      }
+      L.forEach(function (x) {
+        var o = { clean: true, reconnectPeriod: 4000, keepalive: KEEPALIVE };
+        if (MIO) o.will = { topic: MIO, payload: "", retain: true };   // (il telefono sparisce: l'annuncio si cancella da solo)
+        x.col = collega(o, function (c) {
+          x.client = c; vivi.push(c);
+          if (chiusa) { try { c.end(); } catch (e) {} return; }
+          function dentro() {
+            if (chiusa) return;
+            try { c.subscribe(TUTTI, function () { if (chiusa) return; scriviSu(x); if (!pronta) { pronta = true; try { if (cb.onPronta) cb.onPronta(); } catch (e) {} } }); } catch (e) {}
+          }
+          c.on("connect", dentro);   // (ricollegato dopo un buco: di nuovo iscritto, e il mio annuncio di nuovo scritto)
+          c.on("message", arriva);
+          dentro();
+        }, null, { url: x.url });   // (collegamento muto: niente «📶 Mi ricollego…»)
+      });
+      var tErr = setTimeout(function () { if (!pronta && !chiusa) try { if (cb.onErrore) cb.onErrore(); } catch (e) {} }, +opz.attesa || 8000);
+      var B = {
+        scrivi: function (m) { if (chiusa || !MIO || !m) return; mio = JSON.stringify(m); L.forEach(scriviSu); },
+        togli: function () { if (chiusa || !MIO) return; mio = null; L.forEach(function (x) { if (su(x)) try { x.client.publish(MIO, "", { retain: true }); } catch (e) {} }); },
+        pronta: function () { return pronta; },
+        chiudi: function (togliAnnuncio) {
+          if (chiusa) return;
+          if (togliAnnuncio !== false) B.togli();
+          chiusa = true; clearTimeout(tErr);
+          L.forEach(function (x) { if (x.col) x.col.chiudi(); vivi = vivi.filter(function (y) { return y !== x.client; }); try { if (x.client) x.client.end(); } catch (e) {} });
+        }
+      };
+      return B;
+    },
+
     // L'impronta di un profilo (uid): 12 caratteri (cifre e lettere minuscole), sempre uguale per lo stesso uid,
     // e dall'impronta non si torna all'uid. È l'"indirizzo" della presenza: seratagiochi/v1/u/<impronta>/…
     impronta: function (uid) { var x = fnv64(uid == null ? "" : uid); return sei36(x[0]) + sei36(x[1]); },

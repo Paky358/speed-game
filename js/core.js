@@ -1979,14 +1979,22 @@
     // se non ci sta, scorre solo il centro. Niente avatar sotto.
     s.classList.add("prima-fissa", "modo-fissa");
     var griglia = el("div", { class: "modo-scelta" });
-    var modi = modiDi(g), ultimo = ultimoModo(g);
+    var modi = modiDi(g), ultimo = ultimoModo(g), piccoli = [];
+    // 🔎 (19 dic 2026, il proprietario: «Il menu deve essere stra chiaro») un modo «primo» (Trova la partita della Mini Asta) è il tasto
+    // lampone e sta in cima, poi Online e Su questo telefono, grandi; tutti gli altri sotto, piccoli
+    var mPrimo = modi.filter(function (m) { return m.primo; })[0];
+    if (mPrimo) {
+      var testa = [mPrimo].concat(modi.filter(function (m) { return m.modo === "online"; }), modi.filter(function (m) { return m.modo === "telefono"; }));
+      piccoli = modi.filter(function (m) { return testa.indexOf(m) < 0; });
+      modi = testa.concat(piccoli);
+    }
     if (giocoOnline(g) && !pagina) conCodice(modi);   // subito sotto "Online": chi è invitato entra col codice (con la pagina del gioco è una scritta: vedi sotto)
-    var primo = pagina ? modoPrimo(modi, ultimo) : null;   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
+    var primo = mPrimo || (pagina ? modoPrimo(modi, ultimo) : null);   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
     modi.forEach(function (m) {
       var tit = el("div", { class: "mg-tit", text: m.nome });
-      if (m.modo === ultimo && modi.length > 1) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
+      if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
       var sotto = el("div", { class: "mg-sotto", text: m.sotto || "" });
-      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
+      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         el("div", { class: "mg-ico", text: m.icona }),
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
         el("div", { class: "mg-freccia", text: "›" })

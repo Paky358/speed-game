@@ -77,6 +77,15 @@ if (!window.__autoConferma) window.__autoConferma = setInterval(() => {
 }, 100);
 // un telefono congelato (tutto, o solo su un ufficio: congela(nome, n))
 const gelato = (nome, n) => { const g = BR.congelati && BR.congelati[nome]; return g === true || !!(g && g[n]); };
+// 🔎 (19 dic 2026, la bacheca di «Trova la partita») le iscrizioni con + e # come nel broker vero: «a/b/+» prende «a/b/x»
+window.combacia = function (sub, topic) {
+  if (sub === topic) return true;
+  if (sub.indexOf("+") < 0 && sub.indexOf("#") < 0) return false;
+  const a = sub.split("/"), b = topic.split("/");
+  for (let i = 0; i < a.length; i++) { if (a[i] === "#") return true; if (i >= b.length || (a[i] !== "+" && a[i] !== b[i])) return false; }
+  return a.length === b.length;
+};
+window.iscritto = function (k, topic) { if (k.subs.has(topic)) return true; for (const s of k.subs) if (combacia(s, topic)) return true; return false; };
 // url = l'ufficio a cui si collega (il finto mqtt.connect(url, o) lo passa; senza: il primo)
 window.creaClient = function (nome, opts, url) {
   const n0 = numeroUfficio(url), U = () => ufficio(n0), segno = n0 ? " [u" + (n0 + 1) + "]" : "";
@@ -86,7 +95,7 @@ window.creaClient = function (nome, opts, url) {
     subscribe(topic, cb) {
       const lista = Array.isArray(topic) ? topic : [topic];
       lista.forEach(t => this.subs.add(t));
-      setTimeout(() => { if (cb) cb(null, lista.map(t => ({ topic: t, qos: 0 }))); lista.forEach(t => { const r = U().retained[t]; if (r != null) this.deliver(t, r, true); }); }, 5);
+      setTimeout(() => { if (cb) cb(null, lista.map(t => ({ topic: t, qos: 0 }))); lista.forEach(t => { const R = U().retained; if (/[+#]/.test(t)) { Object.keys(R).forEach(k => { if (combacia(t, k)) this.deliver(k, R[k], true); }); return; } const r = R[t]; if (r != null) this.deliver(t, r, true); }); }, 5);
       return this;
     },
     unsubscribe(topic) { (Array.isArray(topic) ? topic : [topic]).forEach(t => this.subs.delete(t)); return this; },
@@ -97,7 +106,7 @@ window.creaClient = function (nome, opts, url) {
       BR.log.push(nome + " → " + topic.split("/").slice(2).join("/") + " " + String(payload).slice(0, 80) + segno);
       if (BR.log.length > 400) BR.log.splice(0, 100);
       segnaStoria(nome, topic, payload, o && o.retain, n0);
-      u.clients.forEach(k => { if (k.connected && !k.frozen && k.subs.has(topic)) k.deliver(topic, payload, false); });
+      u.clients.forEach(k => { if (k.connected && !k.frozen && iscritto(k, topic)) k.deliver(topic, payload, false); });
       return this;
     },
     deliver(topic, payload, ret) { setTimeout(() => { if (this.connected && !this.frozen) this.emit("message", topic, { toString: () => payload }, { retain: ret }); }, BR.ritardo); },
@@ -119,7 +128,7 @@ window.creaClient = function (nome, opts, url) {
       if (w.retain) { if (w.payload === "") delete u.retained[w.topic]; else u.retained[w.topic] = w.payload; }
       BR.log.push(nome + " ✝ " + w.topic.split("/").slice(2).join("/") + " " + String(w.payload).slice(0, 60) + segno);
       segnaStoria(nome + " ✝", w.topic, w.payload, w.retain, n0);
-      u.clients.forEach(k => { if (k.connected && !k.frozen && k.subs.has(w.topic)) k.deliver(w.topic, w.payload, false); });
+      u.clients.forEach(k => { if (k.connected && !k.frozen && iscritto(k, w.topic)) k.deliver(w.topic, w.payload, false); });
     },
     // sparisci() = telefono che si spegne all'improvviso (il broker manda il "testamento"); torna() = si riaccende
     sparisci() { if (!this.connected) return; delete this.__gelo; this.connected = false; this.frozen = true; const u = U(); u.clients = u.clients.filter(x => x !== this); this.testamento(); this.emit("close"); this.emit("offline"); },
