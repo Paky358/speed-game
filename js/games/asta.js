@@ -975,6 +975,18 @@
     ".st-gr-carte{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;}.st-gr-carte.due{grid-template-rows:1fr;}.st-gr-carte.uno{grid-template-columns:1fr;grid-template-rows:1fr;}",
     ".st-sq{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:4px;border-radius:12px;background:rgba(6,12,30,.8);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.4);}",
     ".st-sq-testa{flex:none;display:flex;align-items:center;gap:5px;min-width:0;padding:0 2px 4px;}",
+    // 💬 (19 dic 2026) le frasi da asta: il fumetto sulla squadra di chi parla (3,4 s, solo opacità e spostamento) e il pannello del 💬
+    ".st-frase{position:absolute;left:5px;right:5px;top:32px;z-index:6;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.97);color:#141a33;font-weight:800;font-size:12.5px;line-height:1.2;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.5);pointer-events:none;animation:stFrase 3.4s ease-out forwards;}",
+    ".st-frase::before{content:'';position:absolute;left:16px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:rgba(255,255,255,.97);}",
+    ".st-frase.alto{position:absolute;left:14px;right:14px;top:calc(54px + env(safe-area-inset-top));z-index:30;font-size:14px;}",
+    ".st-frase.alto::before{display:none;}",
+    "@keyframes stFrase{0%{opacity:0;transform:translateY(6px) scale(.92);}8%{opacity:1;transform:none;}85%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(-4px);}}",
+    ".st-frasi{position:absolute;z-index:40;left:10px;right:10px;top:calc(52px + env(safe-area-inset-top));display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px 10px 10px;border-radius:16px;background:rgba(14,18,40,.97);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 16px 34px rgba(0,0,0,.65);}",
+    ".st-frasi-b{border:0;border-radius:12px;min-height:44px;padding:8px 6px;background:rgba(255,255,255,.09);color:var(--o-testo);font-family:inherit;font-weight:800;font-size:14px;line-height:1.15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}",
+    ".st-frasi-b:active{background:rgba(255,255,255,.2);}",
+    ".st-frasi-x{position:absolute;top:-12px;right:-6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(21,26,46,.98);color:var(--o-testo);font-weight:900;font-size:14px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.5);}",
+    ".sa-tasto.sa-frasi{min-width:44px;padding:0 10px;}",
+    ".sa-tasto.sa-frasi:disabled{opacity:.45;}",
     ".st-sq-faccia{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.16);}",
     ".st-sq-nomi{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;}",
     ".st-sq-nomi b{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.st-sq-nomi small{font-size:.68rem;font-weight:800;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
@@ -3618,6 +3630,7 @@
     return el("div", { class: "sa-testa" }, [
       el("button", { class: "sa-tasto", text: "‹", "aria-label": "Esci", onclick: function () { S.ultimiDati.onIndietro(); } }),
       S.info = el("div", { class: "sa-info" }),
+      "frasi" in d ? (S.btFr = el("button", { class: "sa-tasto sa-frasi", text: "💬", "aria-label": "Frasi", onclick: function () { apriFrasi(S); } })) : null,
       d.extra ? el("button", { class: "sa-tasto sa-extra", text: d.extra.testo, onclick: function () { var e = S.ultimiDati.extra; if (e) e.apri(); } }) : el("span", { class: "sa-vuoto" })
     ]);
   }
@@ -4401,6 +4414,9 @@
     if (offerta && S.sq[d.leader]) rianima(S.sq[d.leader].nodo, "batte");
     if (d.fase === "asta" && d.leader != null && (S.banK !== d.leader + "|" + d.prezzo)) { var primaK = S.banK; S.banK = d.leader + "|" + d.prezzo; if (primaK !== undefined) banOfferta(S, d); }   // 🎙️
     piedeAsta(S, d);
+    if (S.btFr) S.btFr.style.display = d.frasi ? "" : "none";   // 💬
+    if (S.panFr && (!d.frasi || S.panFr._fase !== d.frasi.fase)) chiudiFrasi(S);
+    mostraFrase(S, d);
   }
   // tutte le squadre (anche quelle delle altre pagine: così cambiando pagina sono già pronte). volo: { chi, slot } la maglia in volo
   function disegnaSquadre(S, d, volo) {
@@ -4804,6 +4820,7 @@
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { if (a) cb.onPassa({ n: a.nCarta }); },
       onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+      frasi: frasiVM(t, vm, cb, io, a ? "a" : "e"), frase: vm.frase || null,   // 💬
       extra: { testo: "👕 Tutte", apri: function () { formazioni(t, vm.giocatori); } }
     });
   }
@@ -4833,9 +4850,11 @@
         : mia.chiusa ? "" : (sp ? "⚔️ Eravate pari a " + sp + " 💰: almeno " + min + " per prenderlo" : "✉️ Scrivi in segreto quanto offri: vince la più alta") + " · hai " + io.crediti + " 💰, max " + Math.max(0, max),
       onRilancia: function () {}, onPassa: function () {},
       onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+      frasi: frasiVM(t, vm, cb, io, B ? "a" : "e"), frase: vm.frase || null,   // 💬
       extra: { testo: "👕 Tutte", apri: function () { formazioni(t, vm.giocatori); } }
     });
   }
+  function frasiVM(t, vm, cb, io, fase) { return vm.frasi && io && !t.guarda && cb.onFrase ? { fase: fase, manda: function (i) { cb.onFrase(i); } } : null; }   // 💬 (chi gioca, non chi guarda)
   // sotto l'avatar nel fantacalcio: i crediti e fin dove può arrivare; sotto ancora i posti che gli mancano (🧤🛡️🎽⚽)
   function notaCrediti(crediti, max) { return crediti + " 💰" + (max != null && max < crediti ? " · max " + Math.max(0, max) : ""); }   // sotto l'avatar: i crediti e fin dove può arrivare (nel fanta sotto ancora i posti che gli mancano)
   function iconeMancano(conta) {
@@ -13343,6 +13362,7 @@
       onGufo: function (x) { manda({ t: "gufo", k: x.k, n: x.n, tipo: x.tipo }); },   // 🦉 / 🍀 (fanta: quante volte ho toccato in questo momento)
       onAlbo: function (ab) { manda({ t: "ab", ab: ab }); },   // 🏅 (fanta, in saletta) il mio record di sempre, per la corona
       onScambio: function (x) { manda({ t: "sc", a: x.a, n: x.n, con: x.con, dai: x.dai, vuoi: x.vuoi, si: x.si }); },   // 🔄 (fanta) una mossa negli scambi
+      onFrase: function (i) { manda({ t: "frase", i: i }); },   // 💬 (fanta) una frase da asta
       onEsci: function () { cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); t.esci(); }
     };
     function disegna() {
@@ -14220,7 +14240,99 @@
   function botDi(g) { return !g ? null : g.bot ? g.bot : g.via && g.sost ? g.sost : null; }
   function fuoriFanta(g) { return !!g.via && !g.sost; }   // (chi è uscito e non ha nessuno al suo posto)
   // fin dove arriva per il calciatore di questo lotto (uguale per tutto il lotto: il seme non ha il giro)
-  function limiteBot(g, carta, seme) { var R = rngBot(seme); return Math.max(0, Math.floor(carBot(botDi(g)).vuole(g, carta, R) + 0.5)); }
+  // 🎭 (19 dic 2026, il proprietario: «con i bot sono semplicemente dei numeri che si alzano… i più forti è normale che si alzino, il difensore
+  // del Torino bronzo è normale che non venga alzato, quindi è relativamente scontata») LE FISSE: ogni Bot ha il suo carattere, sempre lo
+  // stesso. tifo = la squadra del cuore (strapaga i suoi); amore = in ogni partita si innamora di un calciatore scarso (col seme: chi è lo
+  // decide la sessione); tirchio = mai oltre il giusto; dispetto = quante volte su cento fa pagare caro chi ci tiene (vedi dispettoBot).
+  // E poi a ogni lotto, col seme, un Bot ogni tanto «ci vede qualcosa» in uno qualsiasi, o lascia un big perché «costa troppo».
+  var FISSE_BOT = {
+    matt: { dispetto: 0.3, amore: 1 }, angela: { tirchio: 1, dispetto: 0.15 }, ciro: { tifo: "Napoli", dispetto: 0.3 }, toto: { tifo: "Roma", dispetto: 0.25 },
+    peppe: { tifo: "Juventus", dispetto: 0.6 }, rosa: { amore: 1, dispetto: 0.2 }, lella: { amore: 1, tifo: "Lazio", dispetto: 0.1 }, gina: { tifo: "Milan", dispetto: 0.3 }
+  };
+  function fissaBot(g) { var b = botDi(g); return FISSE_BOT[b && b.id] || FISSE_BOT[{ difficile: "matt", medio: "gina", facile: "rosa" }[b && b.liv] || "gina"]; }
+  // perché un Bot vuole tanto QUESTO calciatore: "tifo", "amore" o "" (sess: la sessione della partita)
+  function fissaDi(g, carta, sess) {
+    var F = fissaBot(g), b = botDi(g) || {};
+    if (F.tifo && carta.squadra === F.tifo) return "tifo";
+    if (F.amore && carta.tier && carta.tier !== "A" && rngBot((sess || "") + "|amore|" + b.id + "|" + carta.nome)() < (carta.tier === "C" ? 0.2 : 0.06)) return "amore";
+    return "";
+  }
+  function limiteBot(g, carta, seme, sess) {
+    var R = rngBot(seme), F = fissaBot(g), giu = giustoBot(carta), w = carBot(botDi(g)).vuole(g, carta, R), x = R(), y = R(), fi = fissaDi(g, carta, sess);
+    if (fi === "tifo") w = Math.max(w, giu) * 1.5 + 2;   // ❤️ uno dei suoi
+    else if (fi === "amore") w = giu + 5 + y * 5;   // 💘 il suo pupillo scarso
+    else if (x < 0.13 && carta.tier !== "A") w = Math.max(w, giu + 2 + y * 4);   // 👀 ci vede qualcosa
+    else if (x > 0.84 && carta.tier === "A") w = w * 0.65;   // 💸 costa troppo
+    if (F.tirchio && !fi) w = Math.min(w, giu);
+    return Math.max(0, Math.floor(w + 0.5));
+  }
+  // 💬 LE FRASI DA ASTA (19 dic 2026, il proprietario: «i bot che dicono le frasi, mettiamole, almeno hanno un po' più di senso»). Frasi
+  // scritte e corte da amici che si sfottono (MAI faccine, MAI insulti). I Bot le dicono nei momenti giusti (chi tiene la partita sceglie quale,
+  // col seme; mai a raffica: 6 s fra una frase e l'altra, 15 s per lo stesso Bot; prima quelle non ancora dette); chi gioca le manda con
+  // un tocco dal 💬 in alto (FRASI_TOCCO). Si vedono in un fumetto sulla squadra di chi parla, per 3 secondi: niente tasti coperti, niente
+  // scorrere. Per ora solo nelle partite tenute da chi vede i Bot (BOT_FANTA).
+  var FRASI_FANTA = {
+    parte: ["Preparate i portafogli", "Stasera vi lascio le briciole", "Chi tocca i miei, paga", "Che vinca il più furbo", "Ho già la squadra in testa", "Occhio, oggi non regalo niente"],
+    rilancio: ["Questo è mio", "Non ci pensare nemmeno", "Lascia stare, è roba mia", "Troppo poco, amico", "Ci provi?", "Mettiti comodo", "E io rilancio", "Hai sbagliato serata", "Ancora qui?", "Dai, che ci divertiamo"],
+    dispetto: ["Quanto ci tieni?", "Te lo faccio pagare caro", "Dai, un altro sforzo", "Lo vuoi davvero? Allora paga", "Ti serve, eh?", "Senza di lui come fai?", "Vediamo fin dove arrivi", "Mica è gratis", "Sento odore di disperazione", "Su, metti mano al portafoglio"],
+    molla: ["Te lo lascio", "Tienilo, è tutto tuo", "Auguri con quello lì", "Volevo solo vederti soffrire", "Ok, basta, è tuo", "Missione compiuta", "Goditelo, se ci riesci", "Contento tu…", "Ti ho fatto spendere, mi basta", "Prego, è tutto tuo"],
+    incastrato: ["Ops… e adesso?", "Dovevo fermarmi prima", "Va be', lo volevo comunque", "Mi sono fregato da solo", "Non dite niente, per favore"],
+    vinta: ["Grazie, troppo gentili", "Lo sapevo che era mio", "Affare fatto", "Questo me lo incornicio", "Già vedo i gol", "Uno in più per me", "Nessuno ci credeva, io sì", "Venduto! A me", "Chi dorme non piglia calciatori", "Avanti il prossimo"],
+    ultimo: ["All'ultimo secondo, come piace a me", "Sveglia, ragazzi!", "Tic tac… mio", "Bisogna stare attenti fino alla fine", "Ve l'ho soffiato sotto il naso"],
+    strapagato: ["L'hai strapagato", "Con quei soldi prendevi due titolari", "Ti hanno visto arrivare", "Spero ti faccia almeno un gol", "Quella cifra me la segno", "Hai fatto un mutuo?", "Ricco tu", "Lo pagherai in panchina", "Che spreco", "Bel colpo… per chi te l'ha venduto"],
+    regalato: ["Regalato!", "Furto con destrezza", "Ma nessuno lo voleva?", "A quel prezzo lo prendevo anch'io", "Ci siamo distratti tutti", "Che affare, accidenti", "Mi è sfuggito", "Questa me la paghi"],
+    nessuno: ["Nemmeno gratis", "Ma chi l'ha messo nel listone?", "Lui lo lascio a voi", "Silenzio in sala…", "Prima o poi toccherà a qualcuno", "Passo, grazie"],
+    ufficio: ["Ti è toccato, auguri", "D'ufficio! Che fortuna", "Ecco il tuo regalo", "Almeno costa poco", "È destino", "Te l'hanno dato a forza"],
+    tifo: ["Uno dei miei non me lo porta via nessuno", "Per la mia squadra questo e altro", "Il cuore non si discute", "Lui gioca nella mia squadra del cuore", "I colori prima di tutto", "Questo lo prendo per amore della maglia"],
+    amore: ["Lui è il mio pupillo", "Lo so, ma io ci credo", "Ridete pure, quest'anno esplode", "Io questo lo seguo da anni", "Fidatevi, è un fenomeno", "Amore a prima vista"]
+  };
+  // quelle che chi gioca manda con un tocco: q "a" mentre si offre, "e" dopo l'aggiudicazione (l'indice è quello che viaggia)
+  var FRASI_TOCCO = [
+    { s: "Questo è mio", q: "a" }, { s: "Quanto ci tieni?", q: "a" }, { s: "Lascia stare", q: "a" }, { s: "Non ci arrivi", q: "a" }, { s: "Te lo lascio", q: "a" }, { s: "Dai, alza!", q: "a" },
+    { s: "L'hai strapagato", q: "e" }, { s: "Regalato!", q: "e" }, { s: "Auguri con quello lì", q: "e" }, { s: "Che affare", q: "e" }, { s: "Me l'hai soffiato", q: "e" }, { s: "Ben ti sta", q: "e" }
+  ];
+  var FRASE_ULT = "";
+  // il fumetto sulla squadra di chi parla (se la sua squadra è in un'altra pagina: in alto, col nome); f.v = frase vecchia (chi rientra non la rivede)
+  function mostraFrase(S, d) {
+    var f = d.frase; if (!f) return;
+    var k = (d.chiave || "") + "|" + f.n; if (k === FRASE_ULT) return; FRASE_ULT = k;
+    if (f.v) return;
+    if (S.fraseEl && S.fraseEl.parentNode) S.fraseEl.parentNode.removeChild(S.fraseEl);
+    var q = S.sq && S.sq[f.id], b = document.createElement("div");
+    if (q && q.nodo.isConnected && q.nodo.style.display !== "none") { b.className = "st-frase"; b.textContent = f.tx; q.nodo.appendChild(b); }
+    else { b.className = "st-frase alto"; b.textContent = ((S.squadre[f.id] || {}).nome || "") + ": " + f.tx; S.radice.appendChild(b); }
+    S.fraseEl = b; setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 3400);
+  }
+  // il 💬 in alto: le 6 frasi del momento; un tocco la manda e chiude (poi 2,5 s di pausa)
+  function apriFrasi(S) {
+    var f = S.ultimiDati && S.ultimiDati.frasi; if (!f) return;
+    if (S.panFr && S.panFr.parentNode) return chiudiFrasi(S);
+    var p = document.createElement("div"); p.className = "st-frasi"; p._fase = f.fase;
+    FRASI_TOCCO.forEach(function (x, i) {
+      if (x.q !== f.fase) return;
+      var b = document.createElement("button"); b.className = "st-frasi-b"; b.textContent = x.s;
+      b.onclick = function () {
+        var dd = S.ultimiDati; if (dd && dd.frasi) dd.frasi.manda(i);
+        chiudiFrasi(S); if (S.btFr) { S.btFr.disabled = true; setTimeout(function () { S.btFr.disabled = false; }, 2500); }
+      };
+      p.appendChild(b);
+    });
+    var x = document.createElement("button"); x.className = "st-frasi-x"; x.textContent = "✕"; x.setAttribute("aria-label", "Chiudi"); x.onclick = function () { chiudiFrasi(S); };
+    p.appendChild(x); S.panFr = p; S.radice.appendChild(p);
+  }
+  function chiudiFrasi(S) { if (S.panFr && S.panFr.parentNode) S.panFr.parentNode.removeChild(S.panFr); S.panFr = null; }
+  // 😈 I DISPETTI: un Bot vede che a una squadra manca un ruolo (restano solo i calciatori che servono) o che uno ci tiene (ha già rilanciato
+  // 2 volte su questo lotto) e rilancia apposta, anche se a lui non interessa: 1-3 rilanci a lotto, mai oltre il doppio del giusto più 3; poi
+  // molla. Il rischio è vero: se l'altro passa, il calciatore resta a lui. Torna quanti rilanci di dispetto fa in questo lotto (0 = niente)
+  function dispettoBot(g, a, mazzo, giocatori, sess, n) {
+    var F = fissaBot(g), L = a.leader != null ? perIdBot(giocatori, a.leader) : null;
+    if (!F.dispetto || !L || L === g) return 0;
+    var tiene = ((a.ril || {})[L.id] || 0) >= 2, manca = carteDi(mazzo, a.ruolo) <= bisognoRuolo(giocatori, a.ruolo);
+    if (!tiene && !manca) return 0;
+    var R = rngBot(sess + "|" + n + "|" + g.id + "|disp"), p = F.dispetto * (botDi(L) ? 0.5 : 1.4);
+    return R() < p ? 1 + Math.floor(R() * 3) : 0;
+  }
+  function perIdBot(gioc, id) { for (var i = 0; i < gioc.length; i++) if (gioc[i].id === id) return gioc[i]; return null; }
   function tempoBot(C, R, resta) {
     var ms = C.cecchino ? resta - (500 + R() * 1400) : C.rit[0] + R() * (C.rit[1] - C.rit[0]);
     return Math.max(BOT_STACCO, Math.min(ms, resta - 350 - R() * 400));
@@ -14232,7 +14344,10 @@
     var max = maxFanta(g), base = o.leaderNo ? o.offerta - 1 : o.offerta, ms = tempoBot(C, R, o.resta);
     if (max < base + 1) return null;
     if (o.mio) return C.rialza && R() < C.rialza(c) && W > base ? { ms: ms, prezzo: base + 1 } : null;   // 🤡 il rialzo da solo (permesso, sempre)
-    if (W < base + 1) return { ms: Math.min(ms, 600 + R() * 2400), passa: 1 };   // (chi non lo vuole passa presto: chi ha già passato non resta ad aspettare la fine del tempo)
+    if (W < base + 1) {
+      if (o.disp && (o.fatti || 0) < o.disp && !o.leaderNo && base + 1 <= Math.floor(giustoBot(c) * 2 + 3)) return { ms: Math.max(BOT_STACCO, Math.min(Math.max(ms, 1200), o.resta - 400)), prezzo: base + 1, dispetto: 1 };   // 😈
+      return { ms: Math.min(ms, 600 + R() * 2400), passa: 1 };   // (chi non lo vuole passa presto: chi ha già passato non resta ad aspettare la fine del tempo)
+    }
     var s = C.salto ? C.salto(g, c, base, R) : 1;
     if (base + s > W + 1 && !C.azzardo) s = 1;   // (solo Ciro va oltre quello che vale)
     while (s > 1 && base + s > max) s = s === 5 ? 2 : 1;   // (i salti sono +1, +2 e +5: il più grande a cui arriva)
@@ -15094,6 +15209,7 @@
     };
     // la partita di prima (t.ripresa): stesse rose, stessi crediti, stesso mazzo (vedi riprendi)
     var R0 = prendiRipresa(t, "fanta"), ripresa = !!R0, attesi = {}, tAttesi = null;
+    st.frasiOn = botFantaOn() ? 1 : 0;   // 💬 (le frasi da asta: per ora con l'interruttore dei Bot)
     if (ripresa) {
       ripristina(st, R0, t.ripresa && t.ripresa.soloQui && t.ripresa.soloQui.omini);
       var mioG = perId(st, IO); if (mioG && !mioG.omino && t.mioOmino) mioG.omino = avatarOk(t.mioOmino(mioG.nome));   // (il mio avatar, se la copia non l'aveva)
@@ -15145,6 +15261,7 @@
         else if (m.t === "ora") rete.inviaVeloce({ t: "ora", a: id, c: m.c, h: Date.now() });   // ⏱️ il botta e risposta dell'orologio
         else if (m.t === "gufo") gufoO(id, m);   // 🦉 / 🍀 un tocco nella giornata (solo spettacolo)
         else if (m.t === "sc") scambioO(id, m);   // 🔄 una mossa negli scambi a fine asta
+        else if (m.t === "frase") frasO(id, m);   // 💬
         else if (m.t === "ab") { var ga = perId(st, id); if (ga && !st.iniziata) { ga.ab = abGrezzo(m.ab); bd(); } }   // 🏅 il suo record, per la corona in saletta
       },
       onErrore: function (e) {
@@ -15166,6 +15283,37 @@
     }
     var dopoTM = TM.dopo; TM.dopo = function (fn, ms) { dopoTM(fn, ms); ricorda(); };   // (anche l'ora del prossimo passo)
     function bd() { invia(); disegna(); botPensa(); }
+    // 💬 le frasi (vedi FRASI_FANTA): quella di un Bot la sceglie chi tiene la partita col seme; mai a raffica
+    function frFR() { return st.fr || (st.fr = { ult: 0, bot: {}, pers: {}, usate: {}, n: 0 }); }
+    function diciFrase(id, tx) { var FR = frFR(), ora = Date.now(); FR.ult = ora; st.frase = { n: ++FR.n, id: id, tx: tx, at: ora }; invia(); disegna(); }
+    function fraseBot(g, cat, p) {
+      if (!st.frasiOn || st.morto || !g || !botDi(g) || fuoriFanta(g)) return;
+      var FR = frFR(), ora = Date.now(), l = FRASI_FANTA[cat];
+      if (!l || ora - FR.ult < 6000 || ora - (FR.bot[g.id] || 0) < 15000) return;
+      var R = rngBot(st.sessione + "|fr|" + st.nCarta + "|" + st.giro + "|" + g.id + "|" + cat + "|" + FR.n); if (R() >= p) return;
+      var libere = l.filter(function (s) { return !FR.usate[s]; }); if (!libere.length) libere = l;
+      var tx = libere[Math.floor(R() * libere.length)]; FR.usate[tx] = 1; FR.bot[g.id] = ora;
+      logBot(g.nome, st.nCarta, "💬 " + tx); diciFrase(g.id, tx);
+    }
+    function frasO(id, m) {   // la frase di chi gioca (al massimo una ogni 2,5 s)
+      if (!st.frasiOn || st.morto || !st.iniziata || !m || typeof m.i !== "number" || !FRASI_TOCCO[m.i] || !perId(st, id)) return;
+      if (["asta", "esito", "busta", "apri", "ruota"].indexOf(st.fase) < 0) return;
+      var FR = frFR(), ora = Date.now(); if (ora - (FR.pers[id] || 0) < 2500) return;
+      FR.pers[id] = ora; diciFrase(id, FRASI_TOCCO[m.i].s);
+    }
+    function frasiEsito(e) {   // dopo l'aggiudicazione (quando tutti l'hanno già visto): il commento di un Bot, ogni tanto
+      if (!st.frasiOn) return;
+      setTimeout(function () {
+        if (st.morto || st.esito !== e) return;
+        var R = rngBot(st.sessione + "|fe|" + e.n), vince = e.chiId != null ? perId(st, e.chiId) : null;
+        var altri = st.giocatori.filter(function (g) { return botDi(g) && !fuoriFanta(g) && g !== vince; }), chi = altri.length ? altri[Math.floor(R() * altri.length)] : null, giu = giustoBot(e.carta);
+        if (e.tipo === "accollo") return fraseBot(chi, "nessuno", 0.3);
+        if (e.tipo === "forzata") return vince && !botDi(vince) ? fraseBot(chi, "ufficio", 0.45) : null;
+        if (vince && botDi(vince)) return fraseBot(vince, e.disp ? "incastrato" : e.ultimo ? "ultimo" : "vinta", e.disp ? 0.7 : 0.35);
+        if (e.prezzo >= giu + 3) fraseBot(chi, "strapagato", 0.6);
+        else if (e.prezzo <= 2 && giu >= 4) fraseBot(chi, "regalato", 0.5);
+      }, 900);
+    }
     // 🤖 i Bot (chi tiene la partita li fa giocare con le mosse delle persone): a ogni foto, se è cambiato qualcosa, il piano di tutti
     var BP = pilotaBot();
     function botPensa() {
@@ -15176,14 +15324,20 @@
         k = "a|" + st.nCarta + "|" + st.giro; if (BP.k === k) return;
         var resta = Math.max(0, (st.scadenza || 0) - Date.now()), n = st.nCarta;
         bots.forEach(function (g) {
+          var W = limiteBot(g, a.carta, st.sessione + "|" + n + "|" + g.id, st.sessione);
           var m = mossaBot({ g: g, carta: a.carta, offerta: a.offerta, leaderNo: a.leader === null, mio: a.leader === g.id, passato: !!a.passati[g.id], resta: resta,
-            W: limiteBot(g, a.carta, st.sessione + "|" + n + "|" + g.id), R: rngBot(st.sessione + "|" + k + "|" + g.id) });
+            W: W, R: rngBot(st.sessione + "|" + k + "|" + g.id), disp: dispettoBot(g, a, st.mazzo, st.giocatori, st.sessione, n), fatti: (a.dispF || {})[g.id] || 0 });
           if (!m) return;
           mosse.push({ ms: m.ms, fai: function () {
             var A2 = st.asta; if (st.morto || st.fase !== "asta" || !A2 || st.nCarta !== n || !botDi(g)) return;
-            logBot(g.sost && g.via ? g.nome + "/" + g.sost.nome : g.nome, n, m.passa ? "passa" : m.prezzo);
-            if (m.passa) return passaO(g.id, { n: n });
+            logBot(g.sost && g.via ? g.nome + "/" + g.sost.nome : g.nome, n, m.passa ? "passa" : m.prezzo + (m.dispetto ? " 😈" : ""));
+            if (m.passa) { var mollo = !!(A2.dispF && A2.dispF[g.id]); passaO(g.id, { n: n }); if (mollo) fraseBot(g, "molla", 0.65); return; }
+            var primaL = A2.leader, fi = fissaDi(g, A2.carta, st.sessione);
             rilanciaO(g.id, { n: n, prezzo: m.prezzo, vista: A2.offerta, vl: A2.leader == null ? "" : String(A2.leader), tk: ++BOT_TK });
+            if (st.asta !== A2 || A2.leader !== g.id) return;   // (non è passato, o il lotto si è già chiuso)
+            if (m.dispetto) { A2.dispF = A2.dispF || {}; A2.dispF[g.id] = (A2.dispF[g.id] || 0) + 1; fraseBot(g, "dispetto", A2.dispF[g.id] === 1 ? 0.6 : 0.25); }
+            else if (fi && !(A2.fiDetto || {})[g.id]) { A2.fiDetto = A2.fiDetto || {}; A2.fiDetto[g.id] = 1; fraseBot(g, fi, 0.55); }
+            else if (primaL != null && primaL !== g.id && !botDi(perId(st, primaL))) fraseBot(g, "rilancio", 0.14);
           } });
         });
       }
@@ -15191,7 +15345,7 @@
         var B = st.bustaF, restaB = Math.max(0, B.fine - Date.now()); k = "b|" + B.n; if (BP.k === k) return;
         bots.forEach(function (g) {
           if (B.gara.indexOf(g.id) < 0 || B.offerte[g.id] != null) return;
-          var R = rngBot(st.sessione + "|" + k + "|" + g.id), q = bustaBot(g, B.carta, B.sp, limiteBot(g, B.carta, st.sessione + "|" + st.nCarta + "|" + g.id), R);
+          var R = rngBot(st.sessione + "|" + k + "|" + g.id), q = bustaBot(g, B.carta, B.sp, limiteBot(g, B.carta, st.sessione + "|" + st.nCarta + "|" + g.id, st.sessione), R);
           mosse.push({ ms: Math.min(1500 + R() * Math.max(0, restaB - 4500), Math.max(BOT_STACCO, restaB - 1500)), fai: function () { if (!st.morto && st.bustaF === B && botDi(g)) bustaFO(g.id, { n: B.n, q: q }); } });
         });
       }
@@ -15244,6 +15398,10 @@
       var gIo = perId(st, IO); if (gIo && !t.guarda) gIo.pu = pupilliMiei() || gIo.pu || null;   // ⭐ (i miei pupilli di adesso: il profilo può essere arrivato dopo la stanza)
       st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null;   // 🆚 le partite si sorteggiano adesso (le decide chi tiene la partita)
       FX.round(); prossima();
+      if (st.frasiOn) setTimeout(function () {   // 💬 un Bot apre la serata
+        var bs = st.giocatori.filter(function (g) { return botDi(g); }); if (!bs.length || st.morto) return;
+        fraseBot(bs[Math.floor(rngBot(st.sessione + "|parte")() * bs.length)], "parte", 0.7);
+      }, 1800);
     }
     function prossima() {
       stopTo();
@@ -15279,6 +15437,7 @@
       if (prezzo === "doppio" || prezzo === "attesa") return;
       if (prezzo == null || maxFanta(g) < prezzo) { if (m.tk != null) bd(); return; }   // (la foto dice al suo telefono che il tocco è arrivato)
       if (a.leader === id) trDi(g).rialzi++;   // 🤡 (trofeo «Il Mio Peggior Nemico»)
+      a.ril = a.ril || {}; a.ril[id] = (a.ril[id] || 0) + 1;   // 😈 (chi ci tiene: i Bot lo vedono)
       segnaRilancio(g, prezzo - (senza ? a.offerta - 1 : a.offerta), 5);
       a.ultimoSec = st.scadenza && st.scadenza - Date.now() < 2000 ? id : null;   // 🎯 all'ultimo secondo
       a.offerta = prezzo; a.leader = id; delete a.passati[id];
@@ -15355,7 +15514,7 @@
       var g = perId(st, a.leader); if (!g) { st.asta = null; return prossima(); }
       var carta = st.mazzo.shift(); assegnaFanta(g, carta, a.offerta); g.asteVinte = (g.asteVinte || 0) + 1; st.giriVuoti = 0;
       segnaVinta(g, a.offerta, carta, a.ultimoSec === g.id, false);
-      FX.aggiudicato(); esito({ chiId: g.id, chiNome: g.nome, carta: carta, prezzo: a.offerta, tipo: "vinta" });
+      FX.aggiudicato(); esito({ chiId: g.id, chiNome: g.nome, carta: carta, prezzo: a.offerta, tipo: "vinta", ultimo: a.ultimoSec === g.id ? 1 : 0, disp: a.dispF && a.dispF[g.id] ? 1 : 0 });
     }
     function accollo() {
       stopTo();
@@ -15365,7 +15524,7 @@
     function esito(e) {   // l'esito resta a schermo un attimo (la maglia vola nel campetto), poi da solo il prossimo calciatore
       e.n = ++st.nEsiti; e.nCarta = st.nCarta; st.fuoriTx = "";
       st.esito = e; st.asta = null; st.scadenza = null; st.fase = "esito";
-      bd();
+      bd(); frasiEsito(e);
       TM.dopo(prossima, e.tipo === "accollo" ? ACCOLLO_MS : e.tipo === "forzata" ? ESITO_MS + UFF_MS : ESITO_MS);   // (📋 d'ufficio: prima 3 s per leggerlo)
     }
     // 🦉 / 🍀 i tocchi della giornata (m: { k: "partita|momento", n: quante volte ha toccato, tipo }): tengo il conto (per «🦉 Il gufo della
@@ -15479,6 +15638,7 @@
       onBustaF: function (x) { bustaFO(IO, x); },   // ✉️ la mia busta
       onGufo: function (x) { gufoO(IO, x); },   // 🦉 / 🍀 i miei tocchi
       onScambio: function (x) { scambioO(IO, x); },   // 🔄 le mie mosse negli scambi
+      onFrase: function (i) { frasO(IO, { i: i }); },   // 💬 la mia frase
       onFischio: function () { if (st.fase === "fine" && !st.morto && !cb._uscito) bd(); },   // (fischio finale: la foto col gufo della serata, anche per il mio podio)
       // (le pagelle: sono andato avanti) torna l'ora dell'host in cui la pagina gira per tutti (anche per me): ANTICIPO_PASSO dopo il tocco
       onPasso: function (quale, n) {
@@ -15521,6 +15681,7 @@
     var a = st.asta, e = st.esito;
     return {
       formato: "fanta", fase: st.fase, codice: st.codice, sessione: st.sessione, soloBot: st.soloBot ? 1 : undefined,
+      frasi: st.frasiOn ? 1 : undefined, frase: st.frasiOn && st.frase ? { n: st.frase.n, id: st.frase.id, tx: st.frase.tx, v: Date.now() - st.frase.at > 3500 ? 1 : undefined } : undefined,   // 💬
       corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },

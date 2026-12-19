@@ -19,6 +19,26 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
   strada di chi arriverà da «Trova la partita». «Nuova partita» riparte subito coi Bot. Non conta come partita online nei trofei (`vm.soloBot`), e se
   la pagina si ricarica la partita coi Bot non si riprende (come prima sullo stesso telefono). Il vecchio stadio dello stesso telefono coi Bot
   (`botLoc`) non si usa più.
+- **19 dic 2026 — i Bot fanno i dispetti, hanno le loro fisse e parlano** (fase 1 del via al pacchetto «Trova la partita»). Il parere del proprietario
+  sui Bot di prima: «La partita con i bot è noiosa dall'inizio alla fine, almeno per me, perché io gioco con i miei amici e ci insultiamo per prendere
+  i giocatori all'asta. Con i bot sono semplicemente dei numeri che si alzano… i più forti è normale che si alzino, il difensore del Torino bronzo è
+  normale che non venga alzato, quindi è relativamente scontata, ecco perché è noiosa». Quindi:
+  - **😈 I dispetti** (`dispettoBot`): se a chi ha l'offerta più alta manca un ruolo (restano solo i calciatori che servono a tutti) o se ci tiene
+    (ha già rilanciato 2 volte su quel lotto), un Bot col carattere dispettoso rilancia apposta 1-3 volte, anche se il calciatore a lui non serve,
+    mai oltre il doppio del giusto più 3; poi molla. Contro le persone vere lo fa più spesso che contro gli altri Bot. Il rischio è vero: se l'altro
+    passa, il calciatore resta al Bot (e il Bot lo dice: «Mi sono fregato da solo»).
+  - **🎭 Le fisse** (`FISSE_BOT`, sempre le stesse per ogni Bot): il tifoso strapaga quelli della sua squadra (Ciro il Napoli, Totò la Roma, Peppe la
+    Juventus, Lella la Lazio, Gina il Milan); chi si innamora in ogni partita di un calciatore scarso (Matt, Rosa, Lella: quale lo decide il seme);
+    Angela la tirchia, mai oltre il giusto; Totò sempre all'ultimo secondo. E a ogni lotto, col seme, un Bot ogni tanto «ci vede qualcosa» in un
+    calciatore qualsiasi, o lascia andare un big perché «costa troppo»: l'asta non è più scontata.
+  - **💬 Le frasi da asta** (`FRASI_FANTA`: 98 frasi in 13 situazioni, più le 12 da mandare con un tocco). Il proprietario: «i bot che dicono le frasi, mettiamole, almeno hanno un po'
+    più di senso». Frasi scritte e corte da amici che si sfottono, MAI faccine (non gli piacciono le reazioni con le faccine), mai insulti razzisti
+    né contro gay e lesbiche. Le dicono i Bot nei momenti giusti (apertura, rilancio su una persona, dispetto, quando mollano, la loro fissa,
+    quando vincono, quando uno strapaga o prende a poco, nessuno lo vuole, il d'ufficio): mai a raffica (6 s fra una frase e l'altra, 15 s per lo
+    stesso Bot), prima quelle non ancora dette, scelte da chi tiene la partita col seme. Chi gioca le manda con un tocco dal 💬 in alto: 6 frasi
+    mentre si offre e 6 dopo l'aggiudicazione (`FRASI_TOCCO`, al massimo una ogni 2,5 s), anche online tra persone vere. Si leggono in un fumetto
+    sulla squadra di chi parla, per 3 secondi: non coprono i tasti e non si scorre. Per ora con l'interruttore dei Bot (solo nelle partite tenute
+    da IL PAPPONE).
 
 ## Come sono fatti
 
