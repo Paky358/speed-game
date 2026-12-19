@@ -4474,7 +4474,9 @@
     if (n >= 4 && L[n - 1] === L[n - 3] && L[n - 2] === L[n - 4] && L[n - 1] !== L[n - 2]) { var pa = trova(d.persone, L[n - 1]), pb = trova(d.persone, L[n - 2]); return battutaBan(S, "guerra", { a: pa ? pa.nome : "", b: pb ? pb.nome : "", nome: d.carta ? nomeCampo(d.carta.nome) : "", prezzo: d.prezzo }); }
     if (salto >= 5) battutaBan(S, "salto", { chi: chi, prezzo: d.prezzo });
   }
-  var UFF_MS = 3000;   // 📋 (8 nov 2026) d'ufficio: quanto resta in vista il calciatore, con le sue scritte e a chi va, prima del timbro
+  var UFF_MS = 2000;   // 📋 (8 nov 2026) d'ufficio: quanto resta in vista il calciatore, con le sue scritte e a chi va, prima del timbro.
+  // (19 dic 2026, il proprietario: «quando un giocatore va d'ufficio ad uno mi sono accorto che resta troppi secondi e dà fastidio, secondo me possiamo
+  // tagliare mezzo secondo o anche uno»: da 3 a 2 secondi; vale per tutti e due i d'ufficio, «unico» e «ufficio», stesso telefono, online e coi Bot)
   function esitoStadio(S, d) {   // aggiudicato: timbro sul maxischermo e la maglia vola nel campetto di chi l'ha preso; nessuno: torna in fondo al mazzo
     var e = d.esito;
     if (e.tipo === "forzata" && S.uffFatto !== e.n) {   // 📋 d'ufficio (il proprietario: «il timbro arriva subito e copre tutto»): prima si legge chi è e a chi va, poi il timbro

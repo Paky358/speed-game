@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 634,
+    data: "19 dicembre 2026",
+    titolo: "⚽ Mini Asta: il d’ufficio più svelto",
+    descrizione: [
+      "📋 Quando un calciatore va d’ufficio a qualcuno, il cartello resta 2 secondi invece di 3: si legge ancora con calma chi è e a chi va, ma si riparte prima. Vale sullo stesso telefono, online e coi Bot."
+    ]
+  },
+  {
     v: 633,
     data: "17 dicembre 2026",
     titolo: "⚽ Mini Asta: gli allenatori di allora nelle annate del passato",
