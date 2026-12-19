@@ -91,3 +91,42 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
   anno». Una coda sola, sempre su «Oggi»; tra amici «📅 Stagione» resta com'è, con tutte le annate. L'annata del giorno a rotazione NON si fa (resta
   solo come studio nella sezione 7 del piano, `D:/SG-trova-partita/piano.md`).
 - **S2-S5**: portate dal Cervello coi consigli (tutti sì), nessuna obiezione; il via ai pezzi 4-9 lo dà il Cervello.
+
+## 🔎 Trova la partita: com'è fatta (fase 2, 19 dic 2026, il via del proprietario tramite il Cervello)
+
+Il proprietario: «La partita con i bot è noiosa dall'inizio alla fine» → i Bot dispettosi e le frasi (fase 1), poi la ricerca della partita tra
+sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima ad asta.js: `"proprietario"`, `"tutti"`, `false`), finché lui non dice di aprire.
+
+- **Dove**: solo in «Come giocate?» della Mini Asta (S1). Il proprietario: «Il menu deve essere stra chiaro». In cima il tasto lampone
+  **🔎 Trova la partita** («Si gioca subito in 4 con chi c'è»), poi grandi **Con gli amici** (è «Online», col nome cambiato solo quando c'è
+  Trova la partita) e **Su questo telefono**; gli altri (🤖 Gioca coi Bot) piccoli sotto. Nel core: un modo con `primo: true` fa tutto questo
+  (`schermataModo`, classe `mg-piccolo`). Il link dei video `revelhouse.it/#trova` apre la Mini Asta.
+- **Si gioca solo «Oggi»** (S6), scambi spenti, tempi più corti (S3): 5 secondi finché nessuno offre e 6 dopo ogni offerta (`TROVA_VUOTO_MS`,
+  `TROVA_RILANCIO_MS`; tra amici restano 6 e 8). Una partita intera dura circa 8-9 minuti.
+- **Il tavolo è SEMPRE da `TROVA_POSTI` = 4** (il numero sta solo lì; il proprietario: «tra i 2 e i 6, 6 è proprio il massimo», il Cervello gli ha
+  consigliato 4 fisso). Le persone trovate più i Bot che riempiono.
+- **Come ci si incontra** (`trovaFanta`): la **bacheca** (`SGNet.bacheca` in net.js, canale `astafanta-oggi`): chi tiene un tavolo che si sta
+  riempiendo ci lascia il suo annuncio (codice della stanza, quante persone, quando è nato) e lo riscrive ogni 2 secondi; se il telefono sparisce
+  l'annuncio si cancella da solo. Chi cerca legge per 2,6 s: un tavolo vivo con un posto → entra (come un amico col codice); se no apre il suo.
+  **Due tavoli aperti insieme**: resta quello nato prima (poi il telefono, poi la sessione: la stessa regola su tutti i telefoni, anche con gli
+  orologi diversi) e chi perde ci porta i suoi (`trovaVai`), se ci stanno. Un tavolo pieno o sparito: si cerca di nuovo (3 volte, poi coi Bot).
+- **L'attesa** (`vistaTrova`): i 4 posti che si riempiono, il conto alla rovescia grande (25 s, `TROVA_ATTESA`), sotto il nome il gradino della
+  classifica degli allenatori. Si parte quando il tavolo è pieno o finito il tempo. **S4**: dopo 10 s compare **▶ Parti subito** (per tutti al tavolo).
+- **I Bot hanno nomi da persone, senza 🤖** (il proprietario: non si deve capire chi è un Bot, «come Fortnite»): metà nomi come quelli che dà
+  l'ingresso («Matita Pasciuta», col gettone dell'animale o della cosa), metà nomi di persone («Teo», «Simo», a volte con due cifre), mai simili a
+  quelli di chi gioca; gettone con due colori, un gradino vicino a quello di chi tiene il tavolo. Sotto giocano coi caratteri, i dispetti e le
+  frasi del gruppo fisso. Chi esce a metà: un Bot gioca al suo posto senza la scritta «🤖 al suo posto».
+- **S2: chi arriva nei primi 2 minuti prende il posto di un Bot** (`TROVA_POSTO_BOT`): il tavolo resta sulla bacheca finché ha Bot; chi entra
+  prende il posto al calciatore dopo, con la rosa e i crediti del Bot (lo stadio si rifà una volta).
+- **S5: il filtro sui nomi** (`nomeBrutto`): parolacce, bestemmie e insulti (anche con numeri al posto delle lettere, punti e lettere ripetute);
+  se il nome non passa, agli altri si mostra un nome a caso. Tra amici il nome resta com'è.
+- **Senza rete** (la bacheca non risponde in 7 s): «📶 Non riesco a cercare adesso: giochi coi Bot» e parte «Gioca coi Bot» sul telefono.
+- **Alla fine**: **🔎 Un'altra partita** (lampone, per tutti: tra sconosciuti niente rivincita) e 🏠 Esci.
+- **La classifica degli allenatori** (della chat «📊 Numeri», `docs/giochi/astafanta-classifica.md`): sul podio (niente spoiler) ogni telefono
+  chiama `SGCuore.allenatori.partita({ gioco: "astafanta", id: sessione, posto, posti })`; chi esce a metà conta ultimo. Mai tra amici, in «Gioca
+  coi Bot» o in gruppo.
+- **I numeri** (`cuore.numeriTrova`, riquadro «🔎 Trova la partita» nella pagina 📊 Numeri): ricerche, persone diverse, partite partite con 1-4
+  persone vere, finite, «Un'altra partita», usciti prima del via e a metà, entrati al posto di un Bot, tavoli uniti, senza rete.
+- **Le prove**: `D:/SG-trova-partita/strumenti/trova.js` (scenario `tp`, con foto.js; foto in `D:/SG-trova-partita/foto/trova/`): 3 telefoni
+  uno dopo l'altro, 3 nello stesso istante (due tavoli uniti), «Parti subito», chi arriva a partita cominciata, senza rete, partita intera.
+  La bacheca finta capisce gli indirizzi con «+» (telefoni-finti.js).
