@@ -86,6 +86,7 @@
   }
 
   function schermataAmici(scheda) {
+    if (!scheda && cuore.allenatori && cuore.allenatori.visibile()) return cuore.allenatori.pagina();   // 🏆 (19 dic 2026) «Classifica» = la classifica degli allenatori (js/cuore/allenatori.js); i trofei da «👥 Amici e trofei»
     scheda = scheda || "generale";
     var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
     var s = schermata({ icona: "👥", titolo: "Classifica e amici", sotto: "Chi ha più trofei", indietro: tornaHome }); s._menu = "classifica";

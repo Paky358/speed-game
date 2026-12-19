@@ -2012,7 +2012,8 @@
     if (pagina) s._contenuto.appendChild(el("div", { class: "pg-link" }, [
       giocoOnline(g) ? el("button", { class: "pg-codice", text: "🔑 Ho un codice", onclick: function () { sceltoModo(g, MODO_CODICE); } }) : null, come ]));
     else s._contenuto.appendChild(come);
-    var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
+    var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);
+    try { var alR = cuore.allenatori && cuore.allenatori.rigaModo(g); if (alR) s._contenuto.insertBefore(alR, griglia); } catch (e) {}   // 🏆 (19 dic 2026) il mio gradino nella classifica degli allenatori (js/cuore/allenatori.js)   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
     // 🔎 (7 dic 2026, il proprietario: «se io cerco scopa online, penso che sul sito ci sia solo scopa») chi arriva da una pagina per
     // Google (#…&da=g) trova in fondo, sempre a vista, «🎮 Tutti i giochi»: porta alla prima schermata coi giochi
     // (nella pagina del gioco sta in alto a destra, di fronte al ‹: sempre in vista, non toglie posto ai riquadri)
