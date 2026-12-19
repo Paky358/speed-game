@@ -377,6 +377,13 @@
       profilo.scavi = dati;
       return db.collection("profili").doc(utente.uid).update({ scavi: dati }).catch(function () {});
     },
+    // 🏆 (19 dic 2026) la Classifica degli allenatori (js/cuore/allenatori.js): allenatori.<gioco> = { m, p, n, s, u: [testi], x }
+    salvaAllenatori: function (gioco, dati) {
+      if (!auth || !utente || !profilo) return Promise.resolve();
+      profilo.allenatori = profilo.allenatori || {}; profilo.allenatori[gioco] = dati;
+      var patch = {}; patch["allenatori." + gioco] = dati;
+      return db.collection("profili").doc(utente.uid).update(patch).catch(function () {});
+    },
     salvaLista: function (nome, lista) {
       if (!auth || !utente || !profilo) return Promise.resolve();
       profilo.liste = profilo.liste || {}; profilo.liste[nome] = lista;

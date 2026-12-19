@@ -5121,3 +5121,115 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 @media (prefers-reduced-motion:reduce){ .arrivo-msg, .arrivo-freccia{ transition:none; } }
 /* dove c'è l'etichetta in alto a destra (🔥 / ✨ / 🔜) la categoria in alto a sinistra non c'è: sulle tessere strette si toccherebbero */
 .oro:is(.home, .scelta-giochi) .griglia-giochi:not(.tess-righe) .tessera.con-etich[data-cat]:not([data-cat=""])::after{ display:none; }
+
+/* =========================================================
+   🏆 LA CLASSIFICA DEGLI ALLENATORI (19 dic 2026, js/cuore/allenatori.js): i colori dei dieci gradini (solo qui, nelle variabili),
+   lo scudetto col CSS finché non arrivano gli stemmi di Gemini, la pagina «Classifica», la riga in «Come giocate?», il gradino
+   sotto il nome in saletta e lo svelamento a fine partita. Solo transform e opacity nelle animazioni.
+   ========================================================= */
+:root{
+  --n-al0:#8a8f9e; --n-al1:#a8835e; --n-al2:#c9935a; --n-al3:#3ec27d; --n-al4:#27c2b8;
+  --n-al5:#4aa3ff; --n-al6:#8f7bff; --n-al7:#e0225a; --n-al8:#ffc247; --n-al9:#9fe7ff;
+  --n-al-buio:rgba(8,10,22,.82);
+}
+.al-g0{ --al:var(--n-al0); } .al-g1{ --al:var(--n-al1); } .al-g2{ --al:var(--n-al2); } .al-g3{ --al:var(--n-al3); } .al-g4{ --al:var(--n-al4); }
+.al-g5{ --al:var(--n-al5); } .al-g6{ --al:var(--n-al6); } .al-g7{ --al:var(--n-al7); } .al-g8{ --al:var(--n-al8); } .al-g9{ --al:var(--n-al9); }
+/* lo scudetto: forma a stemma, il colore del gradino, la sigla in mezzo */
+.al-stemma{ position:relative; display:inline-grid; place-items:center; flex:none; width:22px; height:26px; color:var(--o-scuro-testo);
+  background:linear-gradient(160deg, color-mix(in srgb, var(--al) 70%, #fff) 0%, var(--al) 45%, color-mix(in srgb, var(--al) 55%, #000) 100%);
+  clip-path:polygon(50% 0, 100% 14%, 100% 55%, 50% 100%, 0 55%, 0 14%); font-family:var(--o-tit); font-weight:800; font-size:10px; line-height:1; }
+.al-stemma b{ position:relative; z-index:1; margin-top:-2px; }
+.al-stemma.grande{ width:74px; height:86px; font-size:26px; filter:drop-shadow(0 8px 18px color-mix(in srgb, var(--al) 45%, transparent)); }
+.al-stemma.mini{ width:14px; height:16px; font-size:7px; vertical-align:-3px; }
+.al-stemma.foto{ background:none; clip-path:none; }
+.al-stemma.foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.al-stemma.foto b{ display:none; }
+.al-g9.al-stemma{ background:conic-gradient(from 200deg, var(--n-al9), #fff, var(--n-al5), var(--n-al9), #fff, var(--n-al6), var(--n-al9)); }
+/* la pagina */
+.al-mio{ display:flex; align-items:center; gap:14px; padding:16px; border-radius:var(--o-raggio); border:1px solid color-mix(in srgb, var(--al, var(--n-al0)) 45%, transparent);
+  background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--al, var(--n-al0)) 22%, transparent), transparent 60%), var(--o-carta); box-shadow:var(--o-ombra); }
+.al-mio-t{ display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
+.al-mio-t small{ color:var(--o-tenue); font-size:.8rem; }
+.al-mio-nome{ font-size:1.45rem; line-height:1.1; color:var(--o-testo); }
+.al-mio-punti{ color:var(--o-tenue); font-size:.85rem; }
+.al-mio-manca{ color:var(--o-testo); font-size:.85rem; }
+.al-barra{ height:8px; border-radius:99px; background:var(--o-fondo-2); overflow:hidden; margin:4px 0 2px; box-shadow:inset 0 0 0 1px var(--o-filo); }
+.al-barra i{ display:block; height:100%; transform-origin:left center; border-radius:inherit; background:linear-gradient(90deg, var(--al, var(--o-oro)), color-mix(in srgb, var(--al, var(--o-oro)) 55%, #fff)); }
+.al-scala{ display:flex; gap:4px; margin:10px 2px 2px; }
+.al-scala i{ flex:1; height:6px; border-radius:99px; background:var(--o-carta-2); opacity:.55; }
+.al-scala i.fatto{ background:var(--al); opacity:.9; }
+.al-scala i.qui{ background:var(--al); opacity:1; transform:scaleY(1.7); box-shadow:0 0 10px var(--al); }
+.al-schede{ margin:14px 0 8px; }
+.al-fine{ margin:2px 0 10px; font-size:.82rem; color:var(--o-tenue); }
+.al-vuota, .al-spiega{ color:var(--o-tenue); font-size:.9rem; line-height:1.4; }
+.al-lista{ display:flex; flex-direction:column; gap:6px; }
+.al-riga{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:14px; background:var(--o-carta); border:1px solid var(--o-filo); }
+.al-riga.p1{ border-color:color-mix(in srgb, var(--n-monete) 60%, transparent); }
+.al-riga.p2, .al-riga.p3{ border-color:var(--o-filo-oro); }
+.al-riga.io{ background:linear-gradient(180deg, var(--o-carta-viva), var(--o-crema)), var(--o-carta); border-color:color-mix(in srgb, var(--o-oro) 65%, transparent); }
+.al-pos{ width:30px; text-align:center; font-weight:800; color:var(--o-tenue); flex:none; }
+.al-pos.c3{ font-size:.8rem; } .al-riga.podio .al-pos{ font-size:1.35rem; }
+.al-fac{ width:36px; height:36px; flex:none; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:var(--o-carta-2); }
+.al-fac svg{ width:100%; height:100%; }
+.al-nome{ display:flex; flex-direction:column; min-width:0; flex:1; }
+.al-nome b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.al-nome small{ display:flex; align-items:center; gap:5px; color:var(--o-tenue); font-size:.76rem; }
+.al-punti{ font-weight:800; font-variant-numeric:tabular-nums; color:var(--o-testo); }
+.al-salto{ text-align:center; color:var(--o-tenue); letter-spacing:4px; }
+.al-albo{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+.al-albo-t{ color:var(--o-oro-testo); font-size:.9rem; margin:4px 2px; }
+.al-tab-punti{ display:grid; grid-template-columns:1fr repeat(4, 42px); gap:4px 6px; align-items:center; margin:10px 0 14px; font-size:.85rem; }
+.al-tab-punti .h{ color:var(--o-tenue); text-align:center; font-weight:700; }
+.al-tab-punti .f{ color:var(--o-testo); }
+.al-tab-punti .n{ text-align:center; font-weight:800; color:var(--o-verde); font-variant-numeric:tabular-nums; }
+.al-tab-punti .n.meno{ color:var(--o-rosso-testo); }
+.al-gradi-lista{ display:flex; flex-direction:column; gap:4px; }
+.al-gradi-riga{ display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:12px; }
+.al-gradi-riga b{ flex:1; font-weight:600; } .al-gradi-riga span{ color:var(--o-tenue); font-size:.82rem; }
+.al-gradi-riga.qui{ background:var(--o-carta-viva); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--o-oro) 55%, transparent); }
+/* «Come giocate?» della Mini Asta */
+.al-riga-modo{ display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:7px 12px; border-radius:14px; font:inherit; text-align:left; cursor:pointer; color:var(--o-testo);
+  border:1px solid color-mix(in srgb, var(--al) 45%, transparent); background:linear-gradient(135deg, color-mix(in srgb, var(--al) 18%, transparent), transparent 70%), var(--o-carta); }
+.al-riga-modo .al-stemma{ width:24px; height:28px; font-size:10px; }
+.al-riga-modo .t{ display:flex; flex-direction:column; flex:1; min-width:0; line-height:1.2; }
+.al-riga-modo .t b, .al-riga-modo .t small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.al-riga-modo b{ font-size:.92rem; }
+.al-riga-modo small{ color:var(--o-tenue); font-size:.8rem; }
+.al-riga-modo .va{ font-size:1.4rem; color:var(--o-tenue); }
+/* sotto il nome in saletta */
+.sl-grado{ display:flex; align-items:center; justify-content:center; gap:3px; width:100%; margin-top:1px; font-size:9.5px; line-height:1.1; color:var(--al); font-weight:700; white-space:nowrap; }
+/* lo svelamento a fine partita */
+.al-esito{ position:fixed; inset:0; z-index:9000; display:grid; place-items:center; padding:20px; background:var(--n-al-buio); opacity:0; transition:opacity .3s; }
+.al-esito.on{ opacity:1; }
+.al-es-box{ width:min(340px, 100%); display:flex; flex-direction:column; align-items:center; gap:8px; padding:22px 18px 16px; border-radius:22px; text-align:center;
+  color:var(--o-testo); font-family:var(--o-tit); background:var(--o-carta-piena); border:1px solid var(--o-filo-oro); box-shadow:var(--o-ombra-alta); transform:translateY(16px) scale(.96); transition:transform .35s cubic-bezier(.3,1.4,.5,1); }
+.al-esito.on .al-es-box{ transform:none; }
+.al-es-testa{ color:var(--o-tenue); font-size:.85rem; }
+.al-es-box .al-stemma{ transition:transform .6s cubic-bezier(.3,1.5,.5,1), opacity .4s; }
+.al-es-box.cambia .al-stemma{ transform:scale(.55) rotate(-8deg); opacity:.35; }
+.al-es-box.salito .al-stemma{ animation:al-su 1s cubic-bezier(.3,1.5,.5,1); }
+.al-es-box.sceso .al-stemma{ animation:al-giu .8s ease-out; }
+@keyframes al-su{ 0%{ transform:scale(.4) translateY(30px); opacity:0; } 60%{ transform:scale(1.18); opacity:1; } 100%{ transform:none; } }
+@keyframes al-giu{ 0%{ transform:translateY(-24px); opacity:0; } 100%{ transform:none; opacity:1; } }
+.al-es-nome{ font-size:1.5rem; }
+.al-es-delta{ font-size:2rem; font-variant-numeric:tabular-nums; color:var(--o-tenue); }
+.al-es-delta.piu{ color:var(--o-verde); } .al-es-delta.meno{ color:var(--o-rosso-testo); }
+.al-es-box .al-barra{ width:100%; }
+.al-es-sotto{ color:var(--o-tenue); font-size:.85rem; }
+.al-es-annuncio{ min-height:1.4em; font-weight:700; font-size:1.02rem; }
+.al-es-box.salito .al-es-annuncio{ color:var(--n-monete); animation:al-giu .5s ease-out; }
+.al-es-box.sceso .al-es-annuncio{ color:var(--o-tenue); }
+.al-es-chiudi{ margin-top:6px; min-width:140px; }
+@media (prefers-reduced-motion: reduce){ .al-es-box, .al-es-box .al-stemma, .al-esito{ transition:none; animation:none !important; } }
+/* (proposta B) il podio dei primi tre */
+.al-podio{ display:grid; grid-template-columns:1fr 1.1fr 1fr; align-items:end; gap:8px; margin:4px 0 12px; }
+.al-pd{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; text-align:center; }
+.al-pd-fac .al-fac{ width:50px; height:50px; box-shadow:0 0 0 2px var(--o-filo-oro); }
+.al-pd.p1 .al-pd-fac .al-fac{ width:64px; height:64px; box-shadow:0 0 0 3px var(--n-monete), 0 0 22px color-mix(in srgb, var(--n-monete) 45%, transparent); }
+.al-pd-nome{ max-width:100%; font-size:.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.al-pd small{ display:flex; align-items:center; gap:4px; color:var(--o-tenue); font-size:.76rem; font-variant-numeric:tabular-nums; }
+.al-pd-gradino{ width:100%; display:grid; place-items:center; margin-top:4px; border-radius:12px 12px 4px 4px; font-weight:800; font-size:1.3rem; color:var(--o-tenue);
+  background:linear-gradient(180deg, var(--o-carta-2), var(--o-carta)); border:1px solid var(--o-filo); }
+.al-pd.p1 .al-pd-gradino{ height:70px; color:var(--n-monete); border-color:color-mix(in srgb, var(--n-monete) 50%, transparent); }
+.al-pd.p2 .al-pd-gradino{ height:50px; } .al-pd.p3 .al-pd-gradino{ height:36px; }
+.al-pd.io .al-pd-nome{ color:var(--o-oro-testo); }

@@ -22,3 +22,52 @@
   - **Come**: niente letture nuove su Firebase. Ogni telefono manda a chi tiene la partita il suo record di sempre, preso dalla copia nel profilo (`stat.astafanta.recS`), con un messaggio `{ t: "ab" }` finché nella foto non vede il suo (`abp` nella foto: i punti che chi tiene la partita ha di lui; se manca o è diverso lo rimanda, al massimo ogni 4,5 s). Chi tiene la partita lo ricontrolla coi controlli della classifica (`recordValido`: 5 calciatori veri, punti = somma, al massimo 80…), sceglie e lo mette nella foto (`corona: { id, nome, p }`). Chi ricarica o prende il posto riparte senza record in mano: gli altri li rimandano da soli (provato: dopo 1 s il segno torna).
   - **La saletta comune** (js/cuore/saletta.js) ha solo un aggancio generico: `p.segno` (un'emoji) su un giocatore di `t.lobby` → un segno sul gettone (`.sl-segno`), che si cambia senza rifare la figura. Un gioco che non lo usa non ha niente di diverso (nemmeno l'elemento). La riga sotto arriva dal gioco in `extra`.
   - **Interruttore**: `ALBO_CORONA` in js/games/asta.js (false = la saletta di prima). Prove cr1, cr2 (`preferiti/asta-corona.js`).
+
+---
+
+# 🏆 La classifica degli allenatori (19 dic 2026, chat «📊 Numeri», dal Cervello)
+
+## Le decisioni del proprietario (le sue parole tra virgolette, riportate dal Cervello)
+- «la classifica da scalare mi piace tantissimo…»; «deve essere fatta veramente bene», «deve essere proprio bella da vedere». Il motivo per giocare da soli con «🔎 Trova la partita» (lancio su TikTok).
+- **Mensile**, dieci gradini dal basso: Terza Categoria, Seconda Categoria, Prima Categoria, Promozione, Eccellenza, Serie D, Serie C, Serie B, Serie A, Champions.
+- Punti per il posto: tanti al 1°, meno al 2°, meno al 3°, **l'ultimo perde punti**; chi esce a metà = ultimo.
+- Contano **SOLO** le partite di «Trova la partita» (tavolo da 4): niente punti in stanza privata, in «Gioca coi Bot» o entrando in gruppo con gli amici.
+- Il grado si vede in saletta sotto il nome, in partita e nella Mini Asta (il proprio, «con i punti che ti mancano»).
+- La voce «Classifica» del menu sotto diventa questa pagina: «togliere la classifica dei trofei» (resta raggiungibile da «👥 Amici e trofei»; la pagina Trofei non cambia).
+- Una classifica per gioco in futuro; ora solo la Mini Asta.
+- Proposta del Cervello (da confermare col proprietario): a inizio mese si scende di 2 gradini invece di ripartire da zero; i primi del mese nell'albo d'oro.
+
+## I numeri (simulazione: D:/SG-allenatori/sim.js, risultati in sim-risultati.txt)
+| Gradino | Punti per entrarci |
+|---|---|
+| Terza Categoria | 0 |
+| Seconda Categoria | 80 |
+| Prima Categoria | 180 |
+| Promozione | 300 |
+| Eccellenza | 430 |
+| Serie D | 570 |
+| Serie C | 720 |
+| Serie B | 880 |
+| Serie A | 1.050 |
+| Champions | 1.400 (poi si continua a salire, per il primo posto del mese) |
+
+| Dove sei | 1° | 2° | 3° | 4° |
+|---|---|---|---|---|
+| Terza → Prima | +40 | +25 | +10 | −5 |
+| Promozione → Serie D | +35 | +18 | 0 | −15 |
+| Serie C → Serie B | +30 | +10 | −8 | −26 |
+| Serie A → Champions | +30 | +8 | −12 | −30 |
+
+- **Protezioni**: sotto 0 non si va; fino a Prima Categoria il gradino raggiunto non si perde; dopo ogni promozione 3 partite in cui non si scende. A inizio mese si riparte 2 gradini più giù (per ogni mese passato), coi punti della soglia.
+- **Simulazione** (4.000 persone per tipo, 30 giorni; «bravo» = 1° il 40% delle volte, «medio» = 25% come contro 3 Bot): a 3 partite al giorno il bravo è in Serie A il giorno 22, Champions il 23%; il fortissimo (1° il 50%) Serie A il giorno 18, Champions 84%; il medio finisce in Serie C. A 10 al giorno il medio arriva in Serie A (62%) ma in Champions solo il 6%. A 1 al giorno tutti tra Eccellenza e Serie D: nessuno sprofonda.
+
+## Com'è fatto
+- **Il pezzo del cuore** `js/cuore/allenatori.js` (`SGCuore.allenatori`): `partita({ gioco, id, posto, posti, uscito, mostra, attesa })` a fine partita, una volta per `id` (anche chiamata due volte: niente punti doppi; senza id, una sola chiamata ogni 2 minuti); `mio(gioco)`, `etichetta(n)`, `classifica(gioco)`, `albo(gioco)`, `pagina()`, `rigaModo(g)`, `perJoin(gioco)`, `sottoNome(n)`, `mostraEsito(esito)`. Un gioco nuovo = una riga in `GIOCHI`.
+- **I dati**: nel profilo privato `allenatori.<gioco> = { m: "2026-12", p punti, n partite, s partite di protezione, u: gli id delle ultime 20 partite, x gradino più alto }` (una lista di testi: niente liste dentro le liste); nella scheda pubblica `al_<gioco>` = mese×100.000 + punti (un campo solo per tutti i mesi, letto con minimo e massimo: nessun indice nuovo) e `alx_<gioco> = { m, n }`.
+- **Le letture**: la classifica = i primi 50 del mese (50 letture, tenute 3 minuti); se non ci sono, fino a 150 letture per il mio posto (poi «oltre il 150°»); l'albo = i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre). Il mese è quello di Roma, dall'ora del sito.
+- **Contro chi bara** (chi legge scarta le righe impossibili): più di 40 punti a partita oltre la partenza, più di 60 partite al giorno, il mese delle partite diverso da quello dei punti. **Una protezione vera servirebbe su Firebase** (NON messa: la decide il proprietario dalla console): nelle regole di `pubblici/{uid}` permettere a `al_astafanta` di cambiare solo di −30…+40 a scrittura (o di ripartire al mese nuovo) e al più una scrittura ogni 5 minuti, con un `al_t: request.time`.
+- **Dove si vede**: la voce «Classifica» del menu sotto (`schermataAmici()` senza scheda → la pagina nuova, con «👥 Amici e trofei» in fondo per la classifica di prima); la riga «Allenatore di Eccellenza · ti mancano 115 punti per la Serie D» in «Come giocate?» della Mini Asta (sopra i riquadri); il grado nel «join» (`msg.al`, rete.js) e sotto il nome in saletta (`p.grado`, saletta.js: lo mette sul giocatore la Mini Asta, che è di «Trova la partita»); lo svelamento a fine partita (+N punti che contano, la barra che va al bordo, poi «🎉 Promosso in Serie D!» o «Retrocesso…», lo stesso ritmo qualunque sia l'esito).
+- **Due proposte della pagina** (foto 360x640 in D:/SG-allenatori/foto): A = la lista; B = il podio dei primi tre e poi la lista. Si sceglie con `PROPOSTA` in allenatori.js.
+- **Gli stemmi dei gradini**: finché non arrivano quelli di Gemini (`carte/allenatori/stemma-0.webp` … `stemma-9.webp`, poi `STEMMI_FOTO = true`) c'è lo scudetto col CSS col colore del gradino e la sigla.
+- **Interruttore** `ALLENATORI` in allenatori.js: `"proprietario"` = solo IL PAPPONE (per tutti gli altri l'app è quella di prima: menu, «Come giocate?», join, nessun punto), `"tutti"`, `false`. Si apre a tutti insieme a «Trova la partita», quando lo dice il proprietario.
+- **Prove** `prova-nel-browser/allenatori/prove.js`: al1 (un amico: tutto come prima), al2 (punti, niente doppi, scheda, svelamento, promozione), al3 (protezioni e mese nuovo), al4 (la pagina con 70 allenatori finti, albo, gradini, «Come giocate?»), al5 (le foto).
