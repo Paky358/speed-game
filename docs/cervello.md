@@ -1,4 +1,5 @@
-﻿# 🧠 Cervello di SPeeD GAME — il registro
+﻿- 19 dic 2026 · 📏 Saletta e misure · PUBBLICATO · «Come giocate?»: copertina sempre larga quanto lo schermo, riquadri dei modi più bassi, tutto subito sotto la descrizione, «Con gli amici» su una riga (novità v637) · lavori-in-corso + master
+# 🧠 Cervello di SPeeD GAME — il registro
 
 Lo tiene la chat «🧠 Cervello». Le altre chat ci scrivono solo una riga nel **🗒️ Diario** (in fondo) quando finiscono un lavoro, salvano o pubblicano.
 Ultimo aggiornamento: **12 dic 2026, 23:45** (ora italiana). **Dall'11 dic sera c'è un Cervello nuovo su Fable 5.2** (il proprietario: «tanto non devi mai lavorare ma solo dirigere e pensare con me»). Quello di prima (🧠 Cervello, `local_83d1d9ab`, dal 7 nov) era diventato troppo lungo: rileggeva circa 260.000 parti di testo a ogni passo. Il Cervello lavora nella cartella principale `C:\Users\joetr\Desktop\SG` e salva il registro su `lavori-in-corso`. **Leggi prima la sezione 0 qui sotto: le sezioni 1 e 3 sono ferme al 7 nov, da rifare.**

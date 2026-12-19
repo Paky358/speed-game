@@ -1995,7 +1995,7 @@
       var conAmici = mPrimo && m.modo === "online";   // 🔎 (con «Trova la partita» in cima, Online si chiama «Con gli amici»: la differenza si capisce subito)
       var tit = el("div", { class: "mg-tit", text: conAmici ? "Con gli amici" : m.nome });
       if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
-      var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono: li inviti col tasto 📤" : m.sotto || "" });
+      var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono, col link" : m.sotto || "" });
       griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         el("div", { class: "mg-ico", text: m.icona }),
         el("div", { class: "mg-testo" }, [ tit, sotto ]),

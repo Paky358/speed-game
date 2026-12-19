@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 637,
+    data: "19 dicembre 2026",
+    titolo: "🎮 «Come giocate?» più bella, senza scorrere",
+    descrizione: [
+      "La copertina del gioco è sempre larga quanto lo schermo: niente più immagine rimpicciolita coi vuoti ai lati.",
+      "I tasti per scegliere come giocare sono più bassi e con le scritte più fini: tutto sta in una schermata, anche sui telefoni piccoli.",
+      "«Come giocate?» sta subito sotto la descrizione del gioco, senza un buco in mezzo."
+    ]
+  },
+  {
     v: 636,
     data: "19 dicembre 2026",
     titolo: "⏱️ Si parte prima, e il benvenuto non copre più",

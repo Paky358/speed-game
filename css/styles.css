@@ -4798,8 +4798,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .schermata.pg .alb-entra{ margin-top:4px; padding:8px 12px; gap:10px; border-radius:14px; }
 .schermata.pg .alb-entra .ic{ font-size:1.45rem; } .schermata.pg .alb-entra b{ font-size:.95rem; } .schermata.pg .alb-entra span{ font-size:.76rem; }
 /* con pochi modi avanza spazio: la copertina cresce in altezza (sempre larga quanto la colonna, si taglia appena ai lati) fino a
-   1,12 volte la sua altezza; il resto va sopra e sotto i riquadri come prima. Con tanti modi resta com'è o si taglia sopra e sotto */
-.pg-hero{ flex:1 2000 auto; max-height:calc(min(100vw, var(--col, 600px)) * .5588 * 1.12); }
+   1,15 volte la sua altezza; il resto va in fondo. Con tanti modi resta com'è o si taglia sopra e sotto */
+.pg-hero{ flex:1 2000 auto; max-height:calc(min(100vw, var(--col, 600px)) * .5588 * 1.15); }
+/* (19 dic, il Cervello) «Come giocate?» e i riquadri stanno SUBITO sotto la descrizione: lo spazio che avanza ancora resta in fondo, niente buco in mezzo */
+.schermata.pg > .contenuto{ margin:0 0 auto; }
 /* gli schermi bassi (sotto i 700 punti): la frase su una riga, tutto un filo più stretto */
 @media (max-height:700px){
   .pg-frase{ -webkit-line-clamp:1; }
