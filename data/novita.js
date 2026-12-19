@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 638,
+    data: "19 dicembre 2026",
+    titolo: "⚽ Mini Asta: in zona Cesarini le squadre si mischiano, via le «Dita incrociate»",
+    descrizione: [
+      "🔀 Dal 75’, quando i punti diventano «?», anche le squadre in alto si mischiano: dall’ordine non si capisce più chi è davanti. Restano ferme lì fino alle pagelle e chi vince si scopre solo alla fine.",
+      "📱 Lo stesso ordine su tutti i telefoni, online e sullo stesso telefono.",
+      "🤞 Sullo stesso telefono, a rigori e punizioni, sparisce la scritta «Dita incrociate» in basso: il campo resta libero. Online 🦉 Gufa! e 🍀 Portafortuna restano come sono."
+    ]
+  },
+  {
     v: 637,
     data: "19 dicembre 2026",
     titolo: "🎮 «Come giocate?» più bella, senza scorrere",

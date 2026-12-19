@@ -6585,7 +6585,7 @@
     if (e.t === "ribP" && P && P.ev[x.ei]) op.lato = semeDi({ e: P.ev[x.ei], p: x.p }) % 2 ? 1 : -1;   // (come la ribattuta che entra: x.ei è il rigore)
     if (e.t === "gol" && e.v === "ribattuta" && P && P.ev[x.ei - 1]) op.lato = semeDi({ e: P.ev[x.ei - 1], p: x.p }) % 2 ? 1 : -1;   // (la ribattuta dalla stessa parte del rigore: il rigore non sa come andrà)   // (il rigore e la sua ribattuta: anche lo stesso lato)
     var gufo = nega ? null : gufoMomento(R, x, t, v, esito, op);
-    R.gufoBasso = gufo ? (gufo.locale ? 46 : 96) : 0; R.gufoAlto = gufo && !gufo.locale ? 48 : 0;   // (quanto spazio prendono il tasto in basso e il conto in alto: le scritte di questo momento stanno in mezzo)   // 🦉 / 🍀 a ogni rigore e a ogni punizione dal limite (sempre, qualunque cosa succeda)
+    R.gufoBasso = gufo && !gufo.locale ? 96 : 0; R.gufoAlto = gufo && !gufo.locale ? 48 : 0;   // (quanto spazio prendono il tasto in basso e il conto in alto: le scritte di questo momento stanno in mezzo)   // 🦉 / 🍀 a ogni rigore e a ogni punizione dal limite (sempre, qualunque cosa succeda)
     // 👥 (8 nov 2026) i calciatori del listone di questa squadra che NESSUNO ha comprato, per ruolo, in un ordine fisso dalla partita
     // (dal nome e dalle due squadre: MAI dall'esito). Riempiono i posti degli altri col loro aspetto e il loro numero, senza nome:
     // non fanno MAI gol, assist o altro a loro nome
@@ -6814,7 +6814,10 @@
     var q = gufoNodi(R); R.gufoOra = G; G.aperta = true;
     var ang = (G.basso ? "b " : "a ") + (G.sx ? "sx" : "dx");
     q.tasto.className = "st-gufo " + ang; q.top.className = "st-gufo-top a dx"; G.ang = ang;   // (il tasto in basso, il conto in alto a destra)
-    if (G.locale) { q.tasto.classList.add("dita"); q.et.textContent = "🤞 Dita incrociate!"; void q.tasto.offsetWidth; q.tasto.classList.add("on"); return provaGufo(R, "apri", G); }
+    // 🤞 (19 dic 2026, il proprietario: «se si gioca a mini asta tutti e due sullo stesso telefono, sui rigori, sulle punizioni, quel dita incrociate in
+    // basso allo schermo, rimuoviamolo del tutto, non ha senso… non si può neanche cliccare ed è brutto solo da vedere»): sullo stesso telefono niente
+    // più, e niente posto tenuto in basso (R.gufoBasso 0). Online 🦉 e 🍀 come prima. → docs/giochi/astafanta-azioni.md
+    if (G.locale) return provaGufo(R, "apri", G);
     if (G.mio) {
       var f = G.mio === "f";
       q.tasto.classList.add(f ? "f" : "g"); q.em.textContent = f ? "🍀" : "🦉"; q.et.textContent = f ? "Portafortuna" : "Gufa!";
@@ -6955,7 +6958,20 @@
   // deciso» né ribaltone prima delle pagelle; le schede dal vivo coi voti coperti. I gol e gli eventi si vedono come prima: si copre solo il conto. I conti
   // (R.capi, i trofei) vanno avanti uguali, solo non si vedono. Si scopre tutto con le pagelle finali (dal peggiore al migliore). PUNTI_COPERTI = false: come prima
   var PUNTI_COPERTI = true;
-  function copriPunti(R) { if (!PUNTI_COPERTI || R.coperti) return; R.coperti = true; R.radice.classList.add("ptc"); listaGio(R).forEach(function (g) { if (g.zn) g.zn.textContent = (R.gioCols || 4) <= 2 ? "🙈 alle pagelle" : "🙈"; }); }
+  // 🔀 (19 dic 2026, il proprietario: «con la zona Cesarini mettiamo i punti interrogativi ai voti di tutti, ma praticamente l'ordine rimane uguale… basta
+  // semplicemente vedere l'ordine dei giocatori e si capisce chi è primo. Io direi che dalla zona Cesarini si mischiano tutte le posizioni e alla fine si
+  // scopre chi ha vinto»): coi punti coperti i quadretti si mischiano UNA volta, in un ordine fatto col seme (le partite di quella giornata e chi gioca:
+  // uguale su tutti i telefoni, mai Math.random), e restano fermi fino allo svelamento (pagelle, poi oro e podio). Anche «👥 Chi gioca» e «Gli altri»
+  // (da 9 in su) seguono quell'ordine. MISTO_CESARINI = false: come prima (fermi nell'ordine dei punti del 75')
+  var MISTO_CESARINI = true;
+  function ordineMisto(R) {
+    var A = R.opz.serieA || {}, P = R.gk != null && A.prima && A.prima[R.gk] ? A.prima[R.gk] : A, l = listaGio(R), h = {};
+    var k = "misto|" + (R.gk || 0) + "|" + (P.partite || []).map(function (p) { return p.c + "-" + p.f; }).join(",") + "|" + l.map(function (g) { return String(g.r.id); }).sort().join(",");
+    l.forEach(function (g) { h[g.r.id] = hashNome(k + "|" + g.r.id + "|" + g.r.nome); });
+    return function (a, b) { return (h[a.r.id] - h[b.r.id]) || (a.ord - b.ord); };
+  }
+  function copriPunti(R) { if (!PUNTI_COPERTI || R.coperti) return; R.coperti = true; R.radice.classList.add("ptc"); listaGio(R).forEach(function (g) { if (g.zn) g.zn.textContent = (R.gioCols || 4) <= 2 ? "🙈 alle pagelle" : "🙈"; });
+    if (MISTO_CESARINI) { R.misto = ordineMisto(R); ordinaGiornata(R, R.misto); } }
   function scopriPunti(R) { if (!R || !R.coperti) return; R.coperti = false; R.radice.classList.remove("ptc"); }
   // ⏳ il 75': la Zona Cesarini (sempre, in ogni giornata: non dice niente di quello che succederà). I voti di adesso nei quadretti
   function zonaCesarini(R, poi) {
@@ -11510,7 +11526,7 @@
     svuotaNodo(pag); pag.className = "st-pag uno live tutti"; pagSopra(R, pag, false);
     pag.appendChild(el("div", { class: "st-pag-tit", text: (R.coperti ? "👥 Chi gioca · 🙈 i punti alle pagelle" : "👥 La classifica di adesso" + (R.gk ? " · punti sommati" : "")) }));
     var lista = el("div", { class: "st-tl" });
-    listaGio(R).sort(R.coperti ? function (a, b) { return a.ord - b.ord; } : perTotale).forEach(function (g, i) {   // (🙈 coi punti coperti: sempre lo stesso ordine, senza posti né punti)
+    listaGio(R).sort(R.coperti ? R.misto || function (a, b) { return a.ord - b.ord; } : perTotale).forEach(function (g, i) {   // (🙈 coi punti coperti: sempre lo stesso ordine, senza posti né punti)
       lista.appendChild(el("div", { class: "st-tl-r" + (R.opz.mio != null && g.r.id === R.opz.mio ? " mio" : "") + (g.fuori ? "" : " su"), onclick: function (ev) { ev.stopPropagation(); schedaLive(R, g); } }, [
         el("b", { class: "st-tl-pos", text: R.coperti ? "·" : (i + 1) + "°" }), el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }),
         g.nodo.classList.contains("incampo") ? el("i", { text: "👟" }) : null, el("b", { class: "st-tl-pt", text: R.coperti ? "?" : numFanta(totGio(g)) }) ]));
