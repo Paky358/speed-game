@@ -8,7 +8,7 @@
 //      il mese nuovo riparte due gradini più giù (Serie A → Serie C, con i punti della soglia).
 // al4: la pagina «Classifica» di IL PAPPONE con 70 allenatori finti: i primi 50, io più giù col mio posto, i numeri impossibili scartati,
 //      l'albo d'oro del mese prima, la scheda dei gradini; niente fuori di lato.
-// al5: (solo foto) le due proposte della pagina a 360x640 (A = la lista, B = il podio) e lo svelamento di una promozione.
+// al5: (solo foto) la pagina a 360x640 (la lista: il podio è stato scartato il 19 dic) e lo svelamento di una promozione.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -145,7 +145,7 @@
     return "ok: le protezioni e il mese nuovo";
   } });
 
-  async function preparaPagina(nome, proposta) {
+  async function preparaPagina(nome) {
     var w = await apri(nome, PAPPONE);
     var AL = w.SGCuore.allenatori, M = AL._.meseDi(Date.now()), Mp = mesePrima(M), P = w.SGNube.profilo();
     riempi(w, 70, M);
@@ -158,11 +158,10 @@
       W.BR.pubblici["finto-albo-" + i] = { uid: "finto-albo-" + i, nome: x[0], emoji: x[2], al_astafanta: Np * 100000 + x[1], alx_astafanta: { m: Np, n: 70 } };
     });
     try { w.localStorage.removeItem("sg-allenatori-albo"); } catch (e) {}
-    w.__alProposta = proposta || "A";
     return w;
   }
   COPIONE.aggiungi("al4", { nome: "La pagina «Classifica» di IL PAPPONE", fai: async function () {
-    var w = await preparaPagina("Padrone4", "A");
+    var w = await preparaPagina("Padrone4");
     w.SGCuore.schermataAmici();
     if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 50; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
     var righe = w.document.querySelectorAll(".al-lista .al-riga"), mia = w.document.querySelector(".al-riga.io");
@@ -200,9 +199,9 @@
     return "ok: 50 + io (" + pos + "), albo, gradini, «Come giocate?»";
   } });
 
-  COPIONE.aggiungi("al5", { nome: "(foto) Le due proposte della pagina e lo svelamento", fai: async function () {
-    for (var pr of ["A", "B"]) {
-      var nome = "Foto" + pr, w = await preparaPagina(nome, pr);
+  COPIONE.aggiungi("al5", { nome: "(foto) La pagina e lo svelamento", fai: async function () {
+    for (var pr of ["A"]) {
+      var nome = "Foto" + pr, w = await preparaPagina(nome);
       W.misuraTel(nome, 360, 640, 0); await W.dorme(400);
       w.SGCuore.schermataAmici();
       await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 10; }, 6000);

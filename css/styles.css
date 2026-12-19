@@ -5261,15 +5261,3 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-es-box.sceso .al-es-annuncio{ color:var(--o-tenue); }
 .al-es-chiudi{ margin-top:6px; min-width:140px; }
 @media (prefers-reduced-motion: reduce){ .al-es-box, .al-es-box .al-stemma, .al-esito{ transition:none; animation:none !important; } }
-/* (proposta B) il podio dei primi tre */
-.al-podio{ display:grid; grid-template-columns:1fr 1.1fr 1fr; align-items:end; gap:8px; margin:4px 0 12px; }
-.al-pd{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; text-align:center; }
-.al-pd-fac .al-fac{ width:50px; height:50px; box-shadow:0 0 0 2px var(--o-filo-oro); }
-.al-pd.p1 .al-pd-fac .al-fac{ width:64px; height:64px; box-shadow:0 0 0 3px var(--n-monete), 0 0 22px color-mix(in srgb, var(--n-monete) 45%, transparent); }
-.al-pd-nome{ max-width:100%; font-size:.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.al-pd small{ display:flex; align-items:center; gap:4px; color:var(--o-tenue); font-size:.76rem; font-variant-numeric:tabular-nums; }
-.al-pd-gradino{ width:100%; display:grid; place-items:center; margin-top:4px; border-radius:12px 12px 4px 4px; font-weight:800; font-size:1.3rem; color:var(--o-tenue);
-  background:linear-gradient(180deg, var(--o-carta-2), var(--o-carta)); border:1px solid var(--o-filo); }
-.al-pd.p1 .al-pd-gradino{ height:70px; color:var(--n-monete); border-color:color-mix(in srgb, var(--n-monete) 50%, transparent); }
-.al-pd.p2 .al-pd-gradino{ height:50px; } .al-pd.p3 .al-pd-gradino{ height:36px; }
-.al-pd.io .al-pd-nome{ color:var(--o-oro-testo); }

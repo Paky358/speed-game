@@ -22,8 +22,7 @@
   "use strict";
   var cuore = window.SGCuore;
   var ALLENATORI = "proprietario";   // "proprietario" | "tutti" | false
-  var STEMMI_FOTO = false;
-  var PROPOSTA = "A";               // la pagina: "A" = la lista, "B" = il podio dei primi tre e poi la lista (window.__alProposta per le foto)           // true quando ci sono le 10 immagini di Gemini in carte/allenatori/
+  var STEMMI_FOTO = false;           // true quando ci sono le 10 immagini di Gemini in carte/allenatori/
   var GIOCHI = { astafanta: { nome: "Mini Asta del Fanta", da: "2026-12" } };   // da = il primo mese (l'albo parte da lì)
   // i dieci gradini: soglia = i punti per entrarci (vedi la simulazione in D:/SG-allenatori/sim.js)
   var GRADI = [
@@ -270,9 +269,8 @@
       classifica(gioco, M).then(function (r) {
         if (!qui()) return; svuota(corpo);
         if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota", text: "Nessuno in classifica questo mese: la prima partita di «🔎 Trova la partita» ti mette in cima." })); return; }
-        var lista = el("div", { class: "al-lista" }), da = 0;
-        if ((window.__alProposta || PROPOSTA) === "B" && r.righe.length >= 3) { corpo.appendChild(podio(r.righe.slice(0, 3))); da = 3; }
-        r.righe.forEach(function (x, i) { if (i >= da) lista.appendChild(rigaClassifica(x, i + 1)); });
+        var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
+        r.righe.forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });
         if (r.mio && !r.righe.some(function (x) { return x.io; })) {
           lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
           var rm = rigaClassifica(r.mio, r.pos); if (r.oltre) rm.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(rm);
@@ -297,19 +295,6 @@
     s._piede.appendChild(el("button", { class: "btn btn-primario al-gioca", text: "⚽ Gioca e sali", onclick: function () { apriGioco(gioco); } }));
     s._piede.appendChild(el("button", { class: "btn btn-fantasma al-trofei", text: "👥 Amici e trofei", onclick: function () { cuore.schermataAmici("generale"); } }));
     mostra(s);
-  }
-  // (proposta B) il podio: il secondo, il primo più in alto, il terzo
-  function podio(tre) {
-    var p = el("div", { class: "al-podio" });
-    [1, 0, 2].forEach(function (i) {
-      var x = tre[i];
-      p.appendChild(el("div", { class: "al-pd p" + (i + 1) + (x.io ? " io" : "") }, [
-        el("span", { class: "al-pd-fac" }, [ faccina(x) ]), el("b", { class: "al-pd-nome", text: x.io ? "Tu" : x.nome }),
-        el("small", {}, [ stemma(x.g, "mini"), el("span", { text: cifre(x.p) }) ]),
-        el("div", { class: "al-pd-gradino", text: String(i + 1) })
-      ]));
-    });
-    return p;
   }
   function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
