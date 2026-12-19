@@ -167,9 +167,9 @@
   COPIONE.aggiungi("al4", { nome: "La pagina «Classifica» di IL PAPPONE", fai: async function () {
     var w = await preparaPagina("Padrone4");
     w.SGCuore.schermataAmici();
-    if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 50; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
+    if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 11; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
     var righe = w.document.querySelectorAll(".al-lista .al-riga"), mia = w.document.querySelector(".al-riga.io");
-    if (righe.length !== 51) no("righe: " + righe.length + " (50 + io)");
+    if (righe.length !== 11) no("righe: " + righe.length + " (10 + io)");
     if (/Furbetto/.test(T(w))) no("il numero impossibile non è scartato");
     if (!mia || !/IL PAPPONE/.test(mia.textContent)) no("non mi trovo");
     var pos = mia && mia.querySelector(".al-pos").textContent;
@@ -200,7 +200,7 @@
     var rm = w.document.querySelector(".al-riga-modo");
     if (!rm || !/Allenatore di Eccellenza/.test(rm.textContent) || !/115 punti/.test(rm.textContent)) no("la riga in «Come giocate?»: «" + (rm && rm.textContent) + "»");
     if (errori(w).length) no("errori: " + errori(w).join(" | "));
-    return "ok: 50 + io (" + pos + "), albo, gradini, «Come giocate?»";
+    return "ok: 10 + io (" + pos + "), albo, gradini, «Come giocate?»";
   } });
 
   COPIONE.aggiungi("al5", { nome: "(foto) La pagina e lo svelamento", fai: async function () {
@@ -245,6 +245,58 @@
     return "ok: foto fatte";
   } });
 
+  // ---- al7: i primi dieci più la mia riga, e decimo() per i Bot di «Trova la partita» (19 dic 2026) ----
+  COPIONE.aggiungi("al7", { nome: "La classifica corta (dieci più me) e i punti del decimo", fai: async function () {
+    function contaLetture(w) { var vera = w.SGNube.classificaCampo, c = { n: 0 }; w.SGNube.classificaCampo = function () { c.n++; return vera.apply(this, arguments); }; return c; }
+    function righe(w) { return [].slice.call(w.document.querySelectorAll(".al-lista .al-riga")); }
+    async function apriPagina(w) { w.SGCuore.schermataAmici(); if (!await W.aspetta(function () { return w.document.querySelector(".al-lista") || w.document.querySelector(".al-vuota"); }, 6000)) no("la pagina non si carica («" + T(w).slice(0, 160) + "»)"); await W.dorme(200); }
+    // 1) io più giù (455 punti, 52°): dieci righe, poi staccata la mia; decimo() prima null, poi 1.413 senza far aspettare, una lettura sola
+    var w = await preparaPagina("Padrone7"), AL = w.SGCuore.allenatori, M = AL._.meseDi(Date.now());
+    try { w.localStorage.removeItem("sg-allenatori-decimo"); } catch (e) {}
+    var c = contaLetture(w), t0 = performance.now(), d0 = AL.decimo("astafanta"), dt = performance.now() - t0;
+    if (d0 !== null) no("decimo() prima che arrivi il dato: " + d0);
+    if (dt > 20) no("decimo() fa aspettare: " + dt.toFixed(1) + " ms");
+    if (!await W.aspetta(function () { return AL.decimo("astafanta") !== null; }, 6000)) no("decimo() non arriva mai");
+    var d1 = AL.decimo("astafanta"), lett = c.n;
+    if (d1 !== 1413) no("decimo(): " + d1 + " (atteso 1413)");
+    for (var i = 0; i < 50; i++) AL.decimo("astafanta");
+    await W.dorme(300);
+    if (c.n !== lett) no("decimo() rilegge Firebase: " + lett + " → " + c.n);
+    if (AL.decimo("nonesiste") !== null) no("decimo() di un gioco che non c'è");
+    await apriPagina(w);
+    var R = righe(w), mia = w.document.querySelector(".al-riga.io");
+    if (R.length !== 11) no("righe: " + R.length + " (10 + io)");
+    if (!w.document.querySelector(".al-lista .al-salto")) no("la mia riga non è staccata");
+    if (!mia || R.indexOf(mia) !== 10 || mia.querySelector(".al-pos").textContent !== "52°") no("la mia riga: «" + (mia && mia.textContent) + "»");
+    if (!/1\.413/.test(R[9].textContent) || R[9].querySelector(".al-pos").textContent !== "10°") no("il decimo: «" + R[9].textContent + "»");
+    if (/iscritt|vedi tutti|Furbetto/i.test(T(w))) no("scritte di troppo: «" + T(w).slice(0, 300) + "»");
+    if (errori(w).length) no("errori: " + errori(w).join(" | "));
+    // 2) io tra i dieci (1.500 punti): dieci righe, io dentro, niente riga staccata
+    var w2 = await preparaPagina("Padrone7b"), A2 = w2.SGCuore.allenatori, N2 = A2._.numMese(M), P2 = w2.SGNube.profilo();
+    P2.allenatori = { astafanta: { m: M, p: 1500, n: 60, s: 0, u: [], x: 8 } };
+    W.BR.pubblici["finto-pappone"].al_astafanta = N2 * 100000 + 1500; W.BR.pubblici["finto-pappone"].alx_astafanta = { m: N2, n: 60 };
+    await apriPagina(w2);
+    var R2 = righe(w2), mia2 = w2.document.querySelector(".al-riga.io");
+    if (R2.length !== 10 || w2.document.querySelector(".al-salto")) no("io tra i dieci: " + R2.length + " righe" + (w2.document.querySelector(".al-salto") ? " e la riga staccata" : ""));
+    if (!mia2 || mia2.querySelector(".al-pos").textContent !== "6°") no("io tra i dieci, il posto: «" + (mia2 && mia2.textContent) + "»");
+    var d2 = A2.decimo("astafanta"); if (d2 !== 1428) no("decimo() con me dentro: " + d2 + " (atteso 1428)");
+    if (errori(w2).length) no("errori: " + errori(w2).join(" | "));
+    // 3) meno di dieci persone (4 più me): si vedono quelle che ci sono; decimo() null
+    var w3 = await preparaPagina("Padrone7c"), A3 = w3.SGCuore.allenatori;
+    riempi(w3, 4, M); W.BR.pubblici["finto-pappone"].al_astafanta = A3._.numMese(M) * 100000 + 455; W.BR.pubblici["finto-pappone"].alx_astafanta = { m: A3._.numMese(M), n: 24 };
+    try { w3.localStorage.setItem("sg-allenatori-decimo", JSON.stringify({ astafanta: { m: M, v: 999, t: Date.now() - 3600000 } })); } catch (e) {}
+    await apriPagina(w3);
+    var R3 = righe(w3), mia3 = w3.document.querySelector(".al-riga.io");
+    if (R3.length !== 5 || w3.document.querySelector(".al-salto") || !mia3 || mia3.querySelector(".al-pos").textContent !== "5°") no("meno di dieci: " + R3.length + " righe «" + R3.map(function (x) { return x.textContent; }).join(" | ") + "»");
+    if (A3.decimo("astafanta") !== null) no("decimo() con meno di dieci: " + A3.decimo("astafanta"));
+    if (errori(w3).length) no("errori: " + errori(w3).join(" | "));
+    // 4) il dato vecchio del mese prima non vale
+    try { w3.localStorage.setItem("sg-allenatori-decimo", JSON.stringify({ astafanta: { m: mesePrima(M), v: 777, t: Date.now() } })); } catch (e) {}
+    var w4 = await apri("Padrone7d", PAPPONE), c4 = contaLetture(w4);
+    if (w4.SGCuore.allenatori.decimo("astafanta") !== null) no("decimo() col dato del mese prima");
+    return "ok: dieci + io (52°) con decimo 1.413 senza aspettare e con una lettura sola; io 6° tra i dieci (decimo 1.428); in cinque: cinque righe e decimo null; il mese prima non vale";
+  } });
+
   // ---- al6: la regola di Firebase, copiata in JS (stessa logica, stesso ordine) ----
   // prima / dopo = la scheda prima e dopo la scrittura (null = non c'è); ora = l'ora del server in ms; al_t è salvato in ms.
   function regolaAl(prima, dopo, ora) {
@@ -275,7 +327,10 @@
       var B = W.BR; B.pubblici = B.pubblici || {};
       var prima = B.pubblici[uid] ? JSON.parse(JSON.stringify(B.pubblici[uid])) : null, ora = Date.now() + (B.oraServerOff || 0);
       return vera(campi).then(function () {
-        var dopo = JSON.parse(JSON.stringify(B.pubblici[uid])), ok = regolaAl(prima, dopo, ora);
+        var dopo = JSON.parse(JSON.stringify(B.pubblici[uid]));
+        // (in Firebase request.time e l'ora scritta sono la stessa; qui il finto la prende un attimo dopo: col PC carico 1 ms bastava a un NO finto)
+        if (campi.al_t && campi.al_t.__ora && typeof dopo.al_t === "number" && Math.abs(dopo.al_t - ora) < 2000) ora = dopo.al_t;
+        var ok = regolaAl(prima, dopo, ora);
         log.push({ campi: Object.keys(campi).join(","), al: dopo.al_astafanta, ok: ok });
         if (ok) return;
         if (prima) B.pubblici[uid] = prima; else delete B.pubblici[uid];
