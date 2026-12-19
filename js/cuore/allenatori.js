@@ -22,7 +22,7 @@
   "use strict";
   var cuore = window.SGCuore;
   var ALLENATORI = "proprietario";   // "proprietario" | "tutti" | false
-  var STEMMI_FOTO = false;           // true quando ci sono le 10 immagini di Gemini in carte/allenatori/
+  var STEMMI_FOTO = true;            // gli stemmi di Gemini (carte/allenatori/stemma-0…9.webp, 19 dic 2026); false = lo scudetto col CSS
   var GIOCHI = { astafanta: { nome: "Mini Asta del Fanta", da: "2026-12" } };   // da = il primo mese (l'albo parte da lì)
   // i dieci gradini: soglia = i punti per entrarci (vedi la simulazione in D:/SG-allenatori/sim.js)
   var GRADI = [
@@ -205,7 +205,7 @@
   // lo stemma del gradino: lo scudetto col CSS (colore del gradino, sigla), o la foto di Gemini se STEMMI_FOTO
   function stemma(n, cls) {
     var E = etichetta(n), s = el("span", { class: "al-stemma al-g" + E.n + (cls ? " " + cls : ""), "aria-hidden": "true" }, [ el("b", { text: E.sigla }) ]);
-    if (STEMMI_FOTO) { var i = el("img", { src: "carte/allenatori/stemma-" + E.n + ".webp", alt: "" }); i.onerror = function () { i.remove(); }; s.appendChild(i); s.classList.add("foto"); }
+    if (STEMMI_FOTO) { var i = el("img", { src: "carte/allenatori/stemma-" + E.n + ".webp", alt: "" }); i.onerror = function () { i.remove(); s.classList.remove("foto"); }; s.appendChild(i); s.classList.add("foto"); }
     return s;
   }
   function faccina(x) {   // (come la classifica dei trofei: il gettone, o l'avatar, o l'emoji)

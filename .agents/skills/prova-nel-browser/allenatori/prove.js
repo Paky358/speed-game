@@ -217,6 +217,7 @@
       W.misuraTel(nome, 360, 640, 0); await W.dorme(300);
       if (pr === "A") {
         [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[2].click(); await W.dorme(400); await W.scatta(nome, "gradini");
+        W.misuraTel(nome, 360, 1500, 0); await W.dorme(500); await W.scatta(nome, "gradini-intera"); W.misuraTel(nome, 360, 640, 0); await W.dorme(300);
         var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
         w.SGCuore.schermataModo(g); await W.dorme(700); await W.scatta(nome, "come-giocate");
         // lo svelamento di una promozione: da 560 (Eccellenza) primo → 595 = Serie D
@@ -229,6 +230,15 @@
         P.allenatori = { astafanta: { m: M, p: 900, n: 30, s: 0, u: [], x: 7 } };
         w.SGCuore.allenatori.partita({ gioco: "astafanta", id: "foto-2", posto: 4, posti: 4, attesa: 0 });
         await W.dorme(3800); await W.scatta(nome, "svelamento-3-retrocesso");
+        w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
+        // il gradino sotto il nome (saletta e attesa di «Trova la partita»): le dieci targhe con la classe vera della saletta
+        var box = w.document.createElement("div"), nomi = ["Gianluca", "Martina", "Ciro", "Sofia", "Tonino", "Bea", "Mimmo", "Giada", "Rocco", "Ilaria"];
+        box.style.cssText = "position:fixed;inset:0;z-index:9999;background:var(--o-fondo, #0d1230);display:grid;grid-template-columns:repeat(3,1fr);gap:18px 6px;padding:24px 8px;align-content:start";
+        for (var gi = 0; gi < 10; gi++) {
+          var tg = w.document.createElement("div"); tg.className = "sl-nome"; tg.style.cssText = "position:static;transform:none;opacity:1";
+          tg.appendChild(w.document.createTextNode(nomi[gi])); tg.appendChild(w.SGCuore.allenatori.sottoNome(gi)); box.appendChild(tg);
+        }
+        w.document.body.appendChild(box); await W.dorme(600); await W.scatta(nome, "sotto-il-nome"); box.remove();
       }
       if (errori(w).length) no(nome + " errori: " + errori(w).join(" | "));
     }

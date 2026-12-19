@@ -5180,10 +5180,14 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-stemma b{ position:relative; z-index:1; margin-top:-2px; }
 .al-stemma.grande{ width:74px; height:86px; font-size:26px; filter:drop-shadow(0 8px 18px color-mix(in srgb, var(--al) 45%, transparent)); }
 .al-stemma.mini{ width:14px; height:16px; font-size:7px; vertical-align:-3px; }
-.al-stemma.foto{ background:none; clip-path:none; }
+.al-g9.al-stemma{ background:conic-gradient(from 200deg, var(--n-al9), #fff, var(--n-al5), var(--n-al9), #fff, var(--n-al6), var(--n-al9)); }
+/* gli stemmi di Gemini (19 dic 2026): quadrati, lo scudo largo il 70% e in basso, sopra lo spazio per la corona (uguale in tutti: nella lista non saltano) */
+.al-stemma.foto, .al-g9.al-stemma.foto{ width:30px; height:30px; background:none; clip-path:none; }
 .al-stemma.foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .al-stemma.foto b{ display:none; }
-.al-g9.al-stemma{ background:conic-gradient(from 200deg, var(--n-al9), #fff, var(--n-al5), var(--n-al9), #fff, var(--n-al6), var(--n-al9)); }
+.al-stemma.foto.grande{ width:104px; height:104px; }
+.al-stemma.foto.grande.al-g9{ filter:drop-shadow(0 0 10px color-mix(in srgb, var(--n-al9) 55%, transparent)) drop-shadow(0 8px 18px color-mix(in srgb, var(--n-al9) 35%, transparent)); }
+.al-stemma.foto.mini{ width:20px; height:20px; vertical-align:-5px; }
 /* la pagina */
 .al-mio{ display:flex; align-items:center; gap:14px; padding:16px; border-radius:var(--o-raggio); border:1px solid color-mix(in srgb, var(--al, var(--n-al0)) 45%, transparent);
   background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--al, var(--n-al0)) 22%, transparent), transparent 60%), var(--o-carta); box-shadow:var(--o-ombra); }
@@ -5231,6 +5235,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-riga-modo{ display:flex; align-items:center; gap:10px; width:100%; margin:0 0 10px; padding:7px 12px; border-radius:14px; font:inherit; text-align:left; cursor:pointer; color:var(--o-testo);
   border:1px solid color-mix(in srgb, var(--al) 45%, transparent); background:linear-gradient(135deg, color-mix(in srgb, var(--al) 18%, transparent), transparent 70%), var(--o-carta); }
 .al-riga-modo .al-stemma{ width:24px; height:28px; font-size:10px; }
+.al-riga-modo .al-stemma.foto{ width:36px; height:36px; }
 .al-riga-modo .t{ display:flex; flex-direction:column; flex:1; min-width:0; line-height:1.2; }
 .al-riga-modo .t b, .al-riga-modo .t small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .al-riga-modo b{ font-size:.92rem; }
@@ -5262,3 +5267,5 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-es-chiudi{ margin-top:6px; min-width:140px; }
 @media (prefers-reduced-motion: reduce){ .al-es-box, .al-es-box .al-stemma, .al-esito{ transition:none; animation:none !important; } }
 .al-rifiuto{ margin:10px 0 0; padding:10px 12px; border-radius:12px; font-size:.84rem; color:var(--o-testo); background:color-mix(in srgb, var(--n-lampone) 16%, transparent); border:1px solid color-mix(in srgb, var(--n-lampone) 45%, transparent); }
+.al-gradi-riga .al-stemma.foto{ width:38px; height:38px; }
+.sl-grado .al-stemma.foto{ width:16px; height:16px; vertical-align:-3px; }
