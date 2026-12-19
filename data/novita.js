@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 639,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: niente più proposte di scambio che fanno aspettare",
+    descrizione: [
+      "🔄 Se proponi uno scambio e l’altro quei calciatori non li ha più (li ha appena scambiati con qualcun altro), la proposta si chiude subito e leggi perché, per esempio «Scambio annullato: Giulia non ha più Baturina». Puoi farne subito un’altra.",
+      "⏱️ Mentre aspetti vedi quanto tempo ha l’altro per rispondere: se non risponde entro 45 secondi, la proposta si chiude da sola. Lo stesso se l’altro esce dalla partita."
+    ]
+  },
+  {
     v: 638,
     data: "19 dicembre 2026",
     titolo: "⚽ Mini Asta: in zona Cesarini le squadre si mischiano, via le «Dita incrociate»",
