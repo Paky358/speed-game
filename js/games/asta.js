@@ -15376,11 +15376,23 @@
   }
   function pvOk(l) { return Array.isArray(l) ? l.filter(function (x) { return typeof x === "string" && /^[a-z]{1,24}$/.test(x); }).slice(0, PG_VISTI_N) : []; }
   // chi si siede: n personaggi, prima quelli in orario, non visti di recente da chi è al tavolo, col gradino vicino al mio (col seme della partita)
-  function scegliPg(n, R, usati, visti, gm, ms) {
+  // 🏆 (19 dic 2026, il proprietario: «Sì, i primi dieci più me, coi Bot sotto il decimo») il gradino più alto che un Bot può avere: i suoi
+  // punti sempre MENO di quelli del decimo della classifica di questo mese (cuore.allenatori.decimo). Senza il decimo (meno di dieci
+  // persone, dato non arrivato, funzione che non c'è): il primo gradino, come gente appena arrivata. Solo il gradino scritto: all'asta e
+  // nella giornata i Bot giocano come sempre (la bravura non dipende dal gradino)
+  function tettoDecimo() {
+    var A = window.SGCuore && SGCuore.allenatori, d = null;
+    try { d = A && A.decimo ? A.decimo("astafanta") : null; } catch (e) { d = null; }
+    if (typeof d !== "number" || !(d > 0) || !A.etichetta) return 0;
+    var g = 0; for (var i = 1; i < 10; i++) { var e = A.etichetta(i); if (e && e.n === i && e.soglia <= d - 1) g = i; }
+    return Math.min(PG_GRADO_MAX, g);
+  }
+  function scegliPg(n, R, usati, visti, gm, ms, tetto) {
+    if (tetto == null) tetto = PG_GRADO_MAX;
     var u = (usati || []).map(basePg), pos = {};
     (visti || []).forEach(function (l) { (l || []).forEach(function (x, i) { if (pos[x] == null || i < pos[x]) pos[x] = i; }); });
     var c = PERSONAGGI.filter(function (p) { return u.indexOf(basePg(p.n)) < 0; }).map(function (p) {
-      var i = pos[basePg(p.n)], gr = gradoPg(p, ms), v = 0;
+      var i = pos[basePg(p.n)], gr = Math.min(tetto, gradoPg(p, ms)), v = 0;
       v += inOrarioPg(p, ms) ? 0 : 60;
       if (i != null) v += i < 9 ? 100 - i : Math.max(0, 30 - i);   // (gli ultimi 3 tavoli: quasi mai; poi sempre meno)
       v += Math.abs(gr - (gm == null ? 1 : Math.min(gm, PG_GRADO_MAX))) * 2.5 + R() * 14;   // (vicino al mio gradino, ma non sempre gli stessi)
@@ -15789,7 +15801,7 @@
     }
     function prossima() {
       stopTo();
-      if (st.trova) cambiTrova();   // 🔎 chi è arrivato dopo prende il posto di un Bot adesso, tra un calciatore e l'altro
+      if (st.trova) { cambiTrova(); coloriBot(); }   // 🔎 chi è arrivato dopo prende il posto di un Bot adesso, tra un calciatore e l'altro (🎨 e se ha il colore di un Bot, il Bot cambia)
       if (!st.mazzo.length) return fine();
       var carta = st.mazzo[0];
       var elegg = st.giocatori.filter(function (g) { return !ruoloPieno(g, carta.ruolo); });
@@ -16078,14 +16090,31 @@
     function botTrova(n) {   // 👥 n personaggi coi loro nomi, gettoni, orari e caratteri (niente 🤖: non si deve capire chi è un Bot)
       var R = rngBot(st.sessione + "|pg"), ms = Date.now(), visti = [vistiPg()];
       st.giocatori.forEach(function (g) { if (!g.bot && ANN.pv[g.id]) visti.push(ANN.pv[g.id]); });
-      scegliPg(n, R, nomiInPartita(st), visti, gradoOk(st.giocatori[0].al), ms).forEach(function (x) {
+      scegliPg(n, R, nomiInPartita(st), visti, gradoOk(st.giocatori[0].al), ms, tettoDecimo()).forEach(function (x) {
         var p = x.p, g = nuovoBotFanta({ id: p.s, livello: PG_LIV[p.s] || "medio", nome: p.n }, "bot-" + p.k);
         g.bot.pg = p.k; g.nome = p.n; g.al = x.g;
         g.omino = gettonePg(p);
         st.giocatori.push(g);
       });
       if (st.giocatori.length < st.trova.p) prendiBotFanta(st.trova.p - st.giocatori.length, nomiInPartita(st)).forEach(function (b) {   // (se mai i personaggi non bastassero)
-        var g = nuovoBotFanta(b, "bot-" + b.id), u = botUmano(Math.random, nomiInPartita(st)); g.nome = u.nome; g.omino = u.omino; st.giocatori.push(g);
+        var g = nuovoBotFanta(b, "bot-" + b.id), u = botUmano(Math.random, nomiInPartita(st)); g.nome = u.nome; g.omino = u.omino; g.al = 0; st.giocatori.push(g);
+      });
+      coloriBot();
+    }
+    // 🎨 (19 dic 2026, il proprietario: «il bot aveva il mio stesso colore giallo. Questa cosa non deve mai succedere… Lo stesso bot può avere
+    // più colori in base alla partita») un Bot non ha MAI il colore di un altro al tavolo: prima le persone (il loro non si tocca mai), poi i
+    // Bot in fila; chi ce l'ha già preso prende il suo secondo colore, se no uno libero col seme della partita (lo decide chi tiene la partita)
+    function coloriBot() {
+      var G = window.SGGettone, presi = {}; if (!G || !G.chiaveColore || !G.norm) return;
+      st.giocatori.forEach(function (g) { if (!g.bot) { var k = G.chiaveColore(g.omino); if (k) presi[k] = 1; } });
+      st.giocatori.forEach(function (g) {
+        if (!g.bot || !G.eGettone(g.omino)) return;
+        var k = G.chiaveColore(g.omino); if (k && !presi[k]) { presi[k] = 1; return; }
+        var P = pgDi(g), pref = (P ? P.c : []).concat(g.omino.c || []).filter(function (x) { return !presi[x]; });
+        var liberi = G.COLORI.map(function (x) { return x.k; }).filter(function (x) { return !presi[x]; }), R = rngBot(st.sessione + "|col|" + g.id);
+        var nk = pref[0] || liberi[Math.floor(R() * liberi.length)]; if (!nk) return;
+        var c2 = (P ? P.c : g.omino.c || []).filter(function (x) { return x !== nk; })[0];
+        g.omino = G.norm({ g: 1, e: g.omino.e, c: c2 ? [nk, c2] : [nk], k: nk }); presi[nk] = 1;
       });
     }
     function partiTrova() {

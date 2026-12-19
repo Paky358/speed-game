@@ -168,3 +168,18 @@ viene riempita col bot la lobby.» Per ora nell'app NON si scrive che i tavoli s
 - **Niente bugie scritte**: nessun segno «Bot», ma nemmeno scritte che dicano che sono persone (l'attesa dice «i posti vuoti si
   riempiono prima di partire», niente «persone online»). Entrano solo quando mancano persone vere, come prima. Tutto resta solo per
   IL PAPPONE (interruttore `TROVA`).
+- **🎨 Il colore** (19 dic 2026, il proprietario: «quando ho fatto trova partita, il bot aveva il mio stesso colore giallo. Questa cosa non
+  deve mai succedere… Lo stesso bot può avere più colori in base alla partita in cui si trova. Se gioco con qualcuno che ha il giallo,
+  cerchiamo di non far rimettere il giallo.»): del personaggio restano fissi nome, emoji e carattere; il colore (quello del gettone, che è
+  anche quello della squadra nell'asta e nella giornata) lo decide chi tiene la partita, partita per partita (`coloriBot`): prima le
+  persone, che non cambiano MAI, poi i Bot in fila; chi trova il suo colore già preso prende il suo secondo, se no uno libero col seme.
+  Si rifà quando una persona prende il posto di un Bot (cambia il Bot, mai la persona). Tra due persone vere i colori li tiene diversi
+  già il cuore (la mappa dei colori della stanza): nelle prove non è mai successo.
+- **🏆 Il gradino dei Bot e la classifica** (19 dic 2026, il proprietario: «Sì, i primi dieci più me, coi Bot sotto il decimo»; e poi:
+  «non è che poi i bot non possono mai fare punteggi alti per questa regola?» No): la pagina Classifica mostrerà i primi dieci più la
+  riga di chi guarda (la cambia la chat della classifica). I punti di un Bot, e quindi il gradino sotto il suo nome, sono sempre MENO di
+  quelli del decimo di questo mese (`cuore.allenatori.decimo("astafanta")`, `tettoDecimo`): con il decimo a 300 punti al massimo Prima
+  Categoria. Se il decimo non c'è (meno di dieci persone, dato non arrivato), tutti al primo gradino, come gente appena arrivata. Questa
+  regola vince su «vicino al gradino di chi gioca». Lo decide chi tiene la partita e lo mette nella foto: al tavolo tutti vedono lo stesso.
+  Il tavolo non aspetta mai quel dato. Riguarda SOLO il gradino scritto: all'asta e nella giornata i Bot giocano come prima e possono
+  vincere il tavolo (la bravura dipende dal loro carattere, mai dal gradino).
