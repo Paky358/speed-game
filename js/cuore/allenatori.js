@@ -22,8 +22,7 @@
   "use strict";
   var cuore = window.SGCuore;
   var ALLENATORI = "proprietario";   // "proprietario" | "tutti" | false
-  var STEMMI_FOTO = false;
-  var PROPOSTA = "A";               // la pagina: "A" = la lista, "B" = il podio dei primi tre e poi la lista (window.__alProposta per le foto)           // true quando ci sono le 10 immagini di Gemini in carte/allenatori/
+  var STEMMI_FOTO = true;            // gli stemmi di Gemini (carte/allenatori/stemma-0…9.webp, 19 dic 2026); false = lo scudetto col CSS
   var GIOCHI = { astafanta: { nome: "Mini Asta del Fanta", da: "2026-12" } };   // da = il primo mese (l'albo parte da lì)
   // i dieci gradini: soglia = i punti per entrarci (vedi la simulazione in D:/SG-allenatori/sim.js)
   var GRADI = [
@@ -102,6 +101,7 @@
   }
 
   // ---- la partita (la chiama il gioco) ----
+  var K_RIFIUTO = "sg-allenatori-rifiuto";   // l'ora dell'ultima scrittura dei punti rifiutata da Firebase (0 = l'ultima è passata)
   var K_FATTE = "sg-allenatori-fatte";   // { id: esito } delle ultime partite (anche prima che arrivi il profilo)
   var ultimaSenzaId = {};
   function fatte() { var f = leggiL(K_FATTE, null); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
@@ -133,7 +133,12 @@
     if (P) { P.allenatori = P.allenatori || {}; P.allenatori[gioco] = nuovo; }   // (subito nel profilo che ho in mano)
     try { if (N.salvaAllenatori) N.salvaAllenatori(gioco, nuovo); } catch (e) {}
     var campi = {}; campi["al_" + gioco] = numMese(nuovo.m) * 100000 + Math.min(99999, nuovo.p); campi["alx_" + gioco] = { m: numMese(nuovo.m), n: nuovo.n };
-    try { if (N.scriviScheda) N.scriviScheda(campi).catch(function () {}); } catch (e) {}
+    campi.al_t = { __ora: 1 };   // l'ora del server: la regola di Firebase contro chi bara la vuole a ogni cambio di punti (docs/giochi/astafanta-classifica.md)
+    try {
+      if (N.scriviScheda) N.scriviScheda(campi).then(function () { scriviL(K_RIFIUTO, 0); }, function (e) {
+        if (e && /permission/i.test(String(e.code || e.message || ""))) scriviL(K_RIFIUTO, Date.now());   // Firebase l'ha rifiutata: lo vede IL PAPPONE nella pagina
+      });
+    } catch (e) {}
     cacheMese = {};
   }
 
@@ -200,7 +205,7 @@
   // lo stemma del gradino: lo scudetto col CSS (colore del gradino, sigla), o la foto di Gemini se STEMMI_FOTO
   function stemma(n, cls) {
     var E = etichetta(n), s = el("span", { class: "al-stemma al-g" + E.n + (cls ? " " + cls : ""), "aria-hidden": "true" }, [ el("b", { text: E.sigla }) ]);
-    if (STEMMI_FOTO) { var i = el("img", { src: "carte/allenatori/stemma-" + E.n + ".webp", alt: "" }); i.onerror = function () { i.remove(); }; s.appendChild(i); s.classList.add("foto"); }
+    if (STEMMI_FOTO) { var i = el("img", { src: "carte/allenatori/stemma-" + E.n + ".webp", alt: "" }); i.onerror = function () { i.remove(); s.classList.remove("foto"); }; s.appendChild(i); s.classList.add("foto"); }
     return s;
   }
   function faccina(x) {   // (come la classifica dei trofei: il gettone, o l'avatar, o l'emoji)
@@ -254,6 +259,8 @@
     }
     var m = mio(gioco);
     c.appendChild(riquadroMio(gioco));
+    var rif = +leggiL(K_RIFIUTO, 0) || 0;   // (solo IL PAPPONE: per controllare la regola di Firebase dopo una partita vera)
+    if (rif && eIlPadrone()) c.appendChild(el("p", { class: "al-rifiuto", text: "⚠️ Firebase ha rifiutato i punti della tua ultima partita (" + new Date(rif).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + "): nella classifica di tutti sei rimasto ai punti di prima." }));
     c.appendChild(scala(m.g));
     var tabs = el("div", { class: "am-schede al-schede" });
     [["mese", "📅 " + cap(nomeMese(M))], ["albo", "🏅 Albo d'oro"], ["gradini", "🪜 I gradini"]].forEach(function (x) {
@@ -270,9 +277,8 @@
       classifica(gioco, M).then(function (r) {
         if (!qui()) return; svuota(corpo);
         if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota", text: "Nessuno in classifica questo mese: la prima partita di «🔎 Trova la partita» ti mette in cima." })); return; }
-        var lista = el("div", { class: "al-lista" }), da = 0;
-        if ((window.__alProposta || PROPOSTA) === "B" && r.righe.length >= 3) { corpo.appendChild(podio(r.righe.slice(0, 3))); da = 3; }
-        r.righe.forEach(function (x, i) { if (i >= da) lista.appendChild(rigaClassifica(x, i + 1)); });
+        var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
+        r.righe.forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });
         if (r.mio && !r.righe.some(function (x) { return x.io; })) {
           lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
           var rm = rigaClassifica(r.mio, r.pos); if (r.oltre) rm.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(rm);
@@ -297,19 +303,6 @@
     s._piede.appendChild(el("button", { class: "btn btn-primario al-gioca", text: "⚽ Gioca e sali", onclick: function () { apriGioco(gioco); } }));
     s._piede.appendChild(el("button", { class: "btn btn-fantasma al-trofei", text: "👥 Amici e trofei", onclick: function () { cuore.schermataAmici("generale"); } }));
     mostra(s);
-  }
-  // (proposta B) il podio: il secondo, il primo più in alto, il terzo
-  function podio(tre) {
-    var p = el("div", { class: "al-podio" });
-    [1, 0, 2].forEach(function (i) {
-      var x = tre[i];
-      p.appendChild(el("div", { class: "al-pd p" + (i + 1) + (x.io ? " io" : "") }, [
-        el("span", { class: "al-pd-fac" }, [ faccina(x) ]), el("b", { class: "al-pd-nome", text: x.io ? "Tu" : x.nome }),
-        el("small", {}, [ stemma(x.g, "mini"), el("span", { text: cifre(x.p) }) ]),
-        el("div", { class: "al-pd-gradino", text: String(i + 1) })
-      ]));
-    });
-    return p;
   }
   function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }

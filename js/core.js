@@ -1995,7 +1995,7 @@
       var conAmici = mPrimo && m.modo === "online";   // 🔎 (con «Trova la partita» in cima, Online si chiama «Con gli amici»: la differenza si capisce subito)
       var tit = el("div", { class: "mg-tit", text: conAmici ? "Con gli amici" : m.nome });
       if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
-      var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono: li inviti col tasto 📤" : m.sotto || "" });
+      var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono, col link" : m.sotto || "" });
       griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         el("div", { class: "mg-ico", text: m.icona }),
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
@@ -2088,10 +2088,10 @@
   }
   function prendiVolo(g) { var v = voloDa; voloDa = null; return v && v.id === g.id && Date.now() - v.t < 1500 && !fermo() && v.r.width > 4 ? v : null; }
   // il volo vero e proprio: chi lo chiama ha già mostrato la pagina (i tasti si toccano subito)
-  // dove sta davvero la copertina dentro il suo spazio (intera: se lo spazio è più basso, si rimpicciolisce al centro)
+  // dove sta davvero la copertina dentro il suo spazio (📐 19 dic 2026: larga quanto lo spazio; se lo spazio è più basso si taglia sopra e sotto)
   function rettoCopertina(hero, iw, ih) {
     var r = hero.getBoundingClientRect(); if (!iw || !ih) return r;
-    var k = Math.min(r.width / iw, r.height / ih), w = iw * k, h = ih * k;
+    var k = Math.max(r.width / iw, r.height / ih), w = iw * k, h = ih * k;
     return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
   }
   function vola(s, v) {
