@@ -527,7 +527,7 @@
     gio.forEach(function (p, i) {
       var k = chiavePers(p, i), f = U.figure[k], cfg = p.omino || (window.SGOmino ? SGOmino.casuale(p.nome || k) : null);
       if (gkO && cfg && cfg.g === 1 && !p.bot && gkO[p.nome] && cfg.k !== gkO[p.nome]) cfg = Object.assign({}, cfg, { k: gkO[p.nome] });
-      var sig = JSON.stringify(cfg) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot;
+      var sig = JSON.stringify(cfg) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + (p.grado != null ? "|g" + p.grado : "");
       if (!f) {
         // l'avatar ha i suoi pezzi fissi: il disegno (con l'anello verde sul pavimento quando è pronto), il nome sotto i piedi,
         // il bollino (✓ o 📶) e "si ricollega…" (nella targa, sopra il nome: non copre i nomi degli altri); quando cambia qualcosa si rifà solo il disegno o il nome
@@ -549,6 +549,7 @@
         disegnaFigura(f); if (gettoniSl()) f.targa.style.setProperty("--pc", SGGettone.colore(SGGettone.daQualsiasi(cfg, p.nome)));   // (il filo del nome: il suo colore)
         svuota(f.targa); f.targa.classList.toggle("tu", !!p.tu);
         [ f.ricollega, p.host ? el("span", { class: "sl-cor", text: "👑" }) : null, nomeTarga(f.targa, p.tu ? "Tu" : (p.nome || "…")), p.bot ? el("span", { text: " 🤖" }) : null ].forEach(function (x) { if (x) f.targa.appendChild(x); });
+        try { var alS = p.grado != null && cuore.allenatori ? cuore.allenatori.sottoNome(p.grado) : null; if (alS) f.targa.appendChild(alS); } catch (e) {}   // 🏆 (19 dic 2026) il gradino della classifica degli allenatori, piccolo sotto il nome (p.grado: lo mette il gioco)
       }
       // 🏅 il segno che un gioco mette sul gettone (p.segno: un'emoji; es. la Mini Asta il record più alto tra i presenti). Si cambia solo
       // il segno, mai la figura (niente lampeggio); un gioco che non lo usa non ha niente di diverso

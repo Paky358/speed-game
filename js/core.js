@@ -112,6 +112,7 @@
     var out = {};
     var h = (location.hash || "").replace(/^#/, "");
     if (!h) return out;
+    if (/^trova(&|$)/.test(h)) { out.gioco = "astafanta"; h = h.slice(5); }   // 🔎 (19 dic 2026) revelhouse.it/#trova, il link dei video: la Mini Asta, dove c'è «Trova la partita»
     h.split("&").forEach(function (p) {
       var i = p.indexOf("=");
       if (i < 0) return;
@@ -1979,14 +1980,23 @@
     // se non ci sta, scorre solo il centro. Niente avatar sotto.
     s.classList.add("prima-fissa", "modo-fissa");
     var griglia = el("div", { class: "modo-scelta" });
-    var modi = modiDi(g), ultimo = ultimoModo(g);
+    var modi = modiDi(g), ultimo = ultimoModo(g), piccoli = [];
+    // 🔎 (19 dic 2026, il proprietario: «Il menu deve essere stra chiaro») un modo «primo» (Trova la partita della Mini Asta) è il tasto
+    // lampone e sta in cima, poi Online e Su questo telefono, grandi; tutti gli altri sotto, piccoli
+    var mPrimo = modi.filter(function (m) { return m.primo; })[0];
+    if (mPrimo) {
+      var testa = [mPrimo].concat(modi.filter(function (m) { return m.modo === "online"; }), modi.filter(function (m) { return m.modo === "telefono"; }));
+      piccoli = modi.filter(function (m) { return testa.indexOf(m) < 0; });
+      modi = testa.concat(piccoli);
+    }
     if (giocoOnline(g) && !pagina) conCodice(modi);   // subito sotto "Online": chi è invitato entra col codice (con la pagina del gioco è una scritta: vedi sotto)
-    var primo = pagina ? modoPrimo(modi, ultimo) : null;   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
+    var primo = mPrimo || (pagina ? modoPrimo(modi, ultimo) : null);   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
     modi.forEach(function (m) {
-      var tit = el("div", { class: "mg-tit", text: m.nome });
-      if (m.modo === ultimo && modi.length > 1) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
-      var sotto = el("div", { class: "mg-sotto", text: m.sotto || "" });
-      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
+      var conAmici = mPrimo && m.modo === "online";   // 🔎 (con «Trova la partita» in cima, Online si chiama «Con gli amici»: la differenza si capisce subito)
+      var tit = el("div", { class: "mg-tit", text: conAmici ? "Con gli amici" : m.nome });
+      if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
+      var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono: li inviti col tasto 📤" : m.sotto || "" });
+      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         el("div", { class: "mg-ico", text: m.icona }),
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
         el("div", { class: "mg-freccia", text: "›" })
@@ -2004,7 +2014,8 @@
     if (pagina) s._contenuto.appendChild(el("div", { class: "pg-link" }, [
       giocoOnline(g) ? el("button", { class: "pg-codice", text: "🔑 Ho un codice", onclick: function () { sceltoModo(g, MODO_CODICE); } }) : null, come ]));
     else s._contenuto.appendChild(come);
-    var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
+    var album = cuore.rigaAlbum && cuore.rigaAlbum(g); if (album) s._contenuto.appendChild(album);
+    try { var alR = cuore.allenatori && cuore.allenatori.rigaModo(g); if (alR) s._contenuto.insertBefore(alR, griglia); } catch (e) {}   // 🏆 (19 dic 2026) il mio gradino nella classifica degli allenatori (js/cuore/allenatori.js)   // 📒 (27 nov 2026) l'album delle figurine della Mini Asta (js/cuore/trofei.js)
     // 🔎 (7 dic 2026, il proprietario: «se io cerco scopa online, penso che sul sito ci sia solo scopa») chi arriva da una pagina per
     // Google (#…&da=g) trova in fondo, sempre a vista, «🎮 Tutti i giochi»: porta alla prima schermata coi giochi
     // (nella pagina del gioco sta in alto a destra, di fronte al ‹: sempre in vista, non toglie posto ai riquadri)

@@ -431,6 +431,22 @@
         { c: ["Entro 7 giorni", r7[1] ? cifre(n(r7[0])) + " su " + cifre(n(r7[1])) + " · " + perc(r7[0], r7[1]) : "ancora pochi dati"] },
         { c: ["Entro 28 giorni", r28[1] ? cifre(n(r28[0])) + " su " + cifre(n(r28[1])) + " · " + perc(r28[0], r28[1]) : "ancora pochi dati"] }
       ]));
+      var tp = X.tp || {};   // 🔎 «Trova la partita» della Mini Asta (19 dic 2026)
+      if (Object.keys(tp).length) {
+        var via = [1, 2, 3, 4].map(function (q) { return n(tp["via_" + q]); });
+        corpo.appendChild(riquadro("🔎 Trova la partita", [
+          { c: ["Ricerche", n(tp.cerca)] },
+          { c: ["Persone diverse che cercano (una al giorno)", n(tp.utenti)] },
+          { c: ["Partite partite: 1 · 2 · 3 · 4 persone vere", via.map(cifre).join(" · ")] },
+          { c: ["Finite", n(tp.fine)] },
+          { c: ["«🔎 Un'altra partita» alla fine", n(tp.altra)] },
+          { c: ["Usciti prima del via", n(tp.annulla)] },
+          { c: ["Usciti a metà partita", n(tp.esce)] },
+          { c: ["Entrati al posto di un Bot", n(tp.posto_bot)] },
+          { c: ["Due tavoli uniti in uno", n(tp.unione)] },
+          { c: ["Senza rete: coi Bot sul telefono", n(tp.senza_rete)] }
+        ]));
+      }
       var pg = X.pg || {}, pk = Object.keys(pg).sort(function (x, y) { return pg[y] - pg[x]; });
       if (pk.length) corpo.appendChild(riquadro("🔎 Pagine per Google lette (una al giorno a testa)", pk.map(function (x) { return { c: ["«" + x.replace(/_/g, "-") + "»", n(pg[x])] }; })));
       // giorno per giorno: gli ultimi 14
@@ -471,6 +487,10 @@
   cuore.numeriApre = NUMERI ? apre : function () {};
   cuore.numeriFase = NUMERI ? fase : function () {};
   cuore.numeriFine = NUMERI ? finita : function () {};
+  // 🔎 (19 dic 2026, chat «Trova la partita») i conti di «Trova la partita» della Mini Asta: tp_cerca, tp_utenti (una volta al giorno),
+  // tp_via_1…tp_via_4 (partite partite con N persone vere), tp_fine, tp_altra («Un'altra partita»), tp_esce, tp_unione, tp_posto_bot,
+  // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)
+  cuore.numeriTrova = NUMERI ? function (campo, una) { var m = /^tp_([a-z0-9_]{1,20})$/.exec(String(campo)); if (!m) return; if (una) unaVoltaOggi("tp." + m[1]); else conta("tp." + m[1]); } : function () {};
   cuore.schermataNumeri = schermataNumeri;
   // (le prove: la memoria e il giorno)
   window.SGNumeri = { acceso: function () { return NUMERI; }, memoria: function () { carica(); return JSON.parse(JSON.stringify(M)); }, giorno: giorno, manda: function () { manda(false); }, _ctx: function () { return ctx; } };

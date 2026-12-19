@@ -880,6 +880,7 @@
         if (msg && msg.t === "join") {
           if (!sala && msg.nome) ricordaNomeStanza(C, msg.nome);   // ricaricando si rientra con lo stesso nome
           if (profiloAttivo()) msg.pr = 1;   // chi ha il profilo tiene il suo nome
+          if (!sala && P && P.g && cuore.allenatori) try { var alG = cuore.allenatori.perJoin(P.g.id); if (alG != null) msg.al = alG; } catch (e) {}   // 🏆 il mio gradino nella classifica degli allenatori (il gioco lo mette sotto il nome in saletta)
           else if (msg.nome && msg.nome !== "Amico") try { localStorage.setItem("sg-nome-ospite", String(msg.nome).slice(0, 16)); } catch (e) {}   // la prossima volta è già scritto
           if (!sala) { var uM = mioUidOnline(); if (uM) msg.uid = uM; }   // "Giocato di recente": chi ha il profilo online si fa riconoscere
         }
