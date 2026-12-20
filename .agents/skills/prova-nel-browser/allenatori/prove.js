@@ -1,6 +1,6 @@
 // 🏆 PROVE DELLA CLASSIFICA DEGLI ALLENATORI (19 dic 2026, js/cuore/allenatori.js). Profili e schede pubbliche FINTI (BR.pubblici).
 // Uso: prova.js --carica allenatori/prove.js --prova al1,al2,al3,al4,al5
-// al1: un amico qualsiasi (non IL PAPPONE): tutto come prima: «Classifica» = la classifica dei trofei, niente riga in «Come giocate?»
+// al1: (SUPERATA il 20 dic 2026: la classifica è aperta a tutti, ora fallisce di proposito; al suo posto al8) un amico qualsiasi (non IL PAPPONE): tutto come prima: «Classifica» = la classifica dei trofei, niente riga in «Come giocate?»
 //      della Mini Asta, partita() non fa niente (niente punti, niente scheda, niente foglio), niente grado nel «join».
 // al2: IL PAPPONE: i punti a fine partita (1° = +40), la stessa partita due volte NON dà punti doppi, la scheda pubblica giusta,
 //      il foglio dello svelamento; due vittorie = promosso in Seconda Categoria (svelamento «Promosso»); l'ultimo posto in Terza non va sotto 0.
@@ -9,6 +9,7 @@
 // al4: la pagina «Classifica» di IL PAPPONE con 70 allenatori finti: i primi 50, io più giù col mio posto, i numeri impossibili scartati,
 //      l'albo d'oro del mese prima, la scheda dei gradini; niente fuori di lato.
 // al5: (solo foto) la pagina a 360x640 (la lista: il podio è stato scartato il 19 dic) e lo svelamento di una promozione.
+// al8: aperta a tutti (20 dic 2026): un amico qualsiasi vede la pagina vuota il primo giorno, la riga in «Come giocate?», prende i punti, niente avviso di Firebase.
 // al6: la regola di Firebase contro chi bara (copiata in JS da `regolaAl`, uguale al testo in docs/giochi/astafanta-classifica.md):
 //      le partite vere passano tutte (anche il mese nuovo, la prima volta, il 3° a 0 punti), una vittoria troppo vicina è rifiutata e
 //      si sistema da sola alla partita dopo (e IL PAPPONE vede l'avviso ⚠️ finché non passa), le altre scritture della scheda passano
@@ -245,6 +246,46 @@
     return "ok: foto fatte";
   } });
 
+  // ---- al8: aperta a tutti (20 dic 2026): un amico qualsiasi, il primo giorno (nessuno in classifica), con pochi nomi, i suoi punti ----
+  COPIONE.aggiungi("al8", { nome: "Aperta a tutti: un amico qualsiasi, classifica vuota e con pochi nomi", fai: async function () {
+    W.BR.pubblici = {};
+    var w = await apri("Giulia8", { nome: "Giulia", uid: "finto-giulia8" }), AL = w.SGCuore.allenatori, note = [];
+    if (!AL.visibile()) no("per Giulia la classifica non si vede");
+    // il primo giorno: nessuno in classifica
+    w.SGCuore.schermataAmici(); await W.dorme(900);
+    if (!w.document.querySelector(".al-pagina")) no("Giulia non vede la pagina della classifica («" + T(w).slice(0, 120) + "»)");
+    if (!w.document.querySelector(".al-vuota")) no("classifica vuota: manca la scritta («" + T(w).slice(0, 200) + "»)");
+    if (/Firebase/.test(T(w))) no("Giulia vede l'avviso di Firebase");
+    await W.scatta("al8-vuota", "Giulia8");
+    note.push("vuota: «" + (w.document.querySelector(".al-vuota") || {}).textContent + "»");
+    // «Come giocate?»: la riga del grado
+    var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
+    w.SGCuore.schermataModo(g); await W.dorme(600);
+    var rm = w.document.querySelector(".al-riga-modo");
+    if (!rm) no("Giulia non vede la riga del grado in «Come giocate?»");
+    note.push("riga: «" + rm.textContent.replace(/\s+/g, " ").trim() + "»");
+    if (!/Trova la partita/.test(T(w))) no("manca «Trova la partita» in «Come giocate?»");
+    if (/Firebase/.test(T(w))) no("avviso di Firebase in «Come giocate?»");
+    // pochi nomi: tre allenatori finti, poi la sua partita (1ª su 4)
+    riempi(w, 3, AL._.meseDi(Date.now())); delete W.BR.pubblici["finto-al-bara"];
+    var r = await AL.partita({ gioco: "astafanta", id: "x8", posto: 1, posti: 4 });
+    await W.dorme(3200);
+    if (!r) no("partita() non ha dato un esito a Giulia");
+    var sc = W.BR.pubblici["finto-giulia8"];
+    if (!sc || !(sc.al_astafanta % 100000 > 0)) no("la scheda di Giulia non ha i punti: " + JSON.stringify(sc));
+    note.push("dopo la vittoria: " + (sc.al_astafanta % 100000) + " punti");
+    // chiudo lo svelamento se c'è, poi la pagina con pochi nomi
+    var x = w.document.querySelector(".al-esito button"); if (x) x.click(); await W.dorme(400);
+    w.SGCuore.schermataAmici(); await W.dorme(900);
+    var righe = w.document.querySelectorAll(".al-riga");
+    if (righe.length < 4) no("con 4 allenatori la pagina ne mostra " + righe.length + " («" + T(w).slice(0, 200) + "»)");
+    if (!w.document.querySelector(".al-riga.io")) no("manca la mia riga");
+    if (/Firebase/.test(T(w))) no("Giulia vede l'avviso di Firebase");
+    if (AL.perJoin("astafanta") == null) no("Giulia non manda il grado nel join");
+    await W.scatta("al8-pochi", "Giulia8");
+    if (errori(w).length) no("errori: " + errori(w).join(" | "));
+    return "ok: " + note.join(" · ") + " · righe " + righe.length;
+  } });
   // ---- al7: i primi dieci più la mia riga, e decimo() per i Bot di «Trova la partita» (19 dic 2026) ----
   COPIONE.aggiungi("al7", { nome: "La classifica corta (dieci più me) e i punti del decimo", fai: async function () {
     function contaLetture(w) { var vera = w.SGNube.classificaCampo, c = { n: 0 }; w.SGNube.classificaCampo = function () { c.n++; return vera.apply(this, arguments); }; return c; }

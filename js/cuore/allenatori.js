@@ -22,7 +22,7 @@
 (function () {
   "use strict";
   var cuore = window.SGCuore;
-  var ALLENATORI = "proprietario";   // "proprietario" | "tutti" | false
+  var ALLENATORI = "tutti";   // "proprietario" | "tutti" | false
   var STEMMI_FOTO = true;            // gli stemmi di Gemini (carte/allenatori/stemma-0…9.webp, 19 dic 2026); false = lo scudetto col CSS
   var GIOCHI = { astafanta: { nome: "Mini Asta del Fanta", da: "2026-12" } };   // da = il primo mese (l'albo parte da lì)
   // i dieci gradini: soglia = i punti per entrarci (vedi la simulazione in D:/SG-allenatori/sim.js)

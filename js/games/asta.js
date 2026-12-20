@@ -11,11 +11,11 @@
   var TOT_ROUND = 4;
   var SECONDI = 10;      // conto alla rovescia dopo ogni rilancio
   var FANTA_VUOTO_MS = 6000, FANTA_RILANCIO_MS = 8000;   // fantacalcio: 6 secondi finché nessuno offre, 8 dopo ogni offerta
-  var TROVA = "proprietario";   // 🔎 (19 dic 2026) «Trova la partita» della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spento (vedi «🔎 TROVA LA PARTITA»)
+  var TROVA = "tutti";   // 🔎 (19 dic 2026) «Trova la partita» della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spento (vedi «🔎 TROVA LA PARTITA»)
   // il tavolo di «Trova la partita»: SEMPRE questi posti (le persone trovate più i Bot che riempiono). Il numero sta solo qui: il proprietario
   // «tra i 2 e i 6, 6 è proprio il massimo»; il Cervello gli ha consigliato 4 fisso (19 dic 2026)
   var TROVA_POSTI = 4;
-  var BOT_FANTA = "proprietario";   // 🤖 (17 dic 2026) i Bot della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spenti (vedi «🤖 I BOT DELLA MINI ASTA»)
+  var BOT_FANTA = "tutti";   // 🤖 (17 dic 2026) i Bot della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spenti (vedi «🤖 I BOT DELLA MINI ASTA»)
   var SCELTA_MS = 20000;  // (online) tempo per scegliere la carta da mettere all'asta: poi ne esce una a caso
   var AUTO_ESITO_MS = 4000, AUTO_ROUND_MS = 4500;   // temi: l'esito e l'inizio round vanno avanti da soli (c'è anche il tasto)
   var AUTO_ROUND_TIPO_MS = 7500, AUTO_BUSTE_MS = 6500;   // un round speciale da spiegare; l'esito con le buste aperte una alla volta
@@ -3270,7 +3270,7 @@
   function schermataScelta(t, st) {
     var el = t.el;
     var chi = st.senzaCarta[st.chooserPtr % st.senzaCarta.length];
-    var s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", t.esci); } }, st.roundIdx);
+    var s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", t.esci); } }, st.roundIdx);
     s.classList.add("as-fissa");   // (alta come lo schermo: le carte riempiono quello che resta)
     s._contenuto.appendChild(intestazioneRound(el, st));
     s._contenuto.appendChild(strisciaCrediti(el, st, chi));
@@ -4708,7 +4708,7 @@
       disponiCampo(c, [].slice.call(c.children));
     });
   }
-  function esciAsta(t, st) { t.conferma("Uscire dalla partita?", null, "Esci", function () { esciAstaOra(t, st); }); }   // la finestra dell'app
+  function esciAsta(t, st) { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { esciAstaOra(t, st); }); }   // la finestra dell'app
   function esciAstaOra(t, st) {
     if (st) { st.finita = true; if (st.asta && st.asta.bar && st.asta.bar._stop) st.asta.bar._stop(); if (st.pausa) clearTimeout(st.pausa); clearTimeout(st.malTo); st.malA = null; }
     fermaTutto(); t.esci();
@@ -4757,7 +4757,7 @@
       nota: !io ? GUARDI_TX : !inGara ? "Hai già la tua carta di questo round" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { cb.onPassa({ n: a.n }); },
-      onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+      onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
       extra: { testo: "🃏 Carte", apri: function () { var b = el("div", {}), pal = dettaglioPalio(el, vm.tavolo, a.carta.nome); if (pal) b.appendChild(pal); b.appendChild(pannelloKit(el, vm.giocatori)); foglioSala(t, "🃏 Le carte", b); } }
     });
   }
@@ -4847,7 +4847,7 @@
       nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? "Hai già " + (a.ruolo === "C" ? "i 2 centrocampisti" : "il " + ru.nome.toLowerCase()) + " in rosa" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { if (a) cb.onPassa({ n: a.nCarta }); },
-      onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+      onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
       frasi: frasiVM(t, vm, cb, io, a ? "a" : "e"), frase: vm.frase || null,   // 💬
       extra: { testo: "👕 Tutte", apri: function () { formazioni(t, vm.giocatori); } }
     });
@@ -4877,7 +4877,7 @@
       nota: !B ? "" : !io ? GUARDI_TX : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : "il " + (ru.nome || "").toLowerCase()) + " in rosa")
         : mia.chiusa ? "" : (sp ? "⚔️ Eravate pari a " + sp + " 💰: almeno " + min + " per prenderlo" : "✉️ Scrivi in segreto quanto offri: vince la più alta") + " · hai " + io.crediti + " 💰, max " + Math.max(0, max),
       onRilancia: function () {}, onPassa: function () {},
-      onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+      onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
       frasi: frasiVM(t, vm, cb, io, B ? "a" : "e"), frase: vm.frase || null,   // 💬
       extra: { testo: "👕 Tutte", apri: function () { formazioni(t, vm.giocatori); } }
     });
@@ -12361,7 +12361,7 @@
         faccia: facciaZombie(t.el, function (i) { return trova(vm.giocatori, r.ids[i]) || { nome: r.nomi[i] }; }),
         avanti: cb.sonoHost && cb.onPassoZ ? function (p) { cb.onPassoZ(p); } : null,
         chi: function () { return (cb._rz && cb._rz.capo) || "chi tiene la partita"; },
-        onEsci: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
+        onEsci: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); } });
       C = cb._rz = { k: k, V: V, p: -1, r: r, io: r.ids.indexOf(cb.myId) };
       t.mostra(s);
     }
@@ -13474,6 +13474,7 @@
             [].forEach.call(document.querySelectorAll(".as-msg, .sa-nota"), function (p) { if (/In attesa dell'host/.test(p.textContent)) p.textContent = "🚪 L'host ha chiuso la stanza"; });
             return;
           }
+          if (TRV) return erroreSchermo(t, (perche && perche.voluto ? "Chi teneva il tavolo è uscito" : "Collegamento perso con chi teneva il tavolo") + ": la partita finisce qui e per te non conta nella classifica.", function () { trovaFanta(t, 0); });
           erroreSchermo(t, perche && perche.voluto ? "L'host ha chiuso la partita." : "Collegamento perso. L'host potrebbe aver chiuso la partita.");
         },
         // (arriva solo se il primo collegamento non riesce: dopo, se la rete salta, il core mostra «📶 Mi ricollego…» e si continua)
@@ -13488,10 +13489,18 @@
     }
   }
 
-  function erroreSchermo(t, txt) {
+  // 🔎 (20 dic 2026) al tavolo di «Trova la partita» la partita la tiene il telefono di chi l'ha aperto: se esce lui, finisce per tutti
+  // (non c'è ancora chi la porta avanti al suo posto). Glielo si dice prima, e chi resta può cercare subito un altro tavolo
+  var USC_F = null;
+  function notaUscita() {
+    var u = USC_F, v = u && u.vm; if (!v || !v.trova || !u.cb.sonoHost || u.cb._uscito || v.fase === "lobby" || v.fase === "fine") return null;
+    return (v.giocatori || []).some(function (g) { return g.id !== u.cb.myId && !g.bot && !g.via; }) ? "Il tavolo lo tieni tu: se esci, la partita finisce anche per gli altri." : null;
+  }
+  function erroreSchermo(t, txt, altra) {
     var s = t.schermata({ chiara: true, icona: "⚠️", titolo: "Ops" });
     s._contenuto.appendChild(t.el("p", { text: txt, style: "font-size:1.05rem;line-height:1.5" }));
-    s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🏠 Torna all'inizio", onclick: t.esci }));
+    if (altra) s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🔎 Trova un'altra partita", onclick: altra }));
+    s._piede.appendChild(t.el("button", { class: altra ? "btn btn-fantasma" : "btn btn-primario", text: "🏠 Torna all'inizio", onclick: t.esci }));
     t.mostra(s);
   }
   function senzaRete(t) {
@@ -13559,6 +13568,7 @@
   }
 
   function disegnaAstaVM(t, vm, cb) {
+    USC_F = null;
     cb._vmA = vm;   // (l'ultima foto: un tocco in arrivo si ridisegna solo se si è ancora in quell'asta)
     var el = t.el, myId = cb.myId;
     if (vm.fase === "lobby") { cb._busta = null; cb._mioVoto = null; return lobbyAsta(t, vm, cb); }
@@ -13581,7 +13591,7 @@
       return aggiudica(battutaAggiudica(e0.chiNome, e0.prezzo, vm.budget), function () { cb._martello = null; if (cb._ver === ver && !cb._uscito) disegnaAstaVM(t, m.vm, cb); }, "AGGIUDICATO!");
     }
 
-    var esci = function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); };
+    var esci = function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); };
     var s = vm.fase === "scelta" ? schermataTemi(t, { indietro: esci }, vm.roundIdx)   // la scelta della carta: il tavolo prima di tutto (niente titolo)
       : schermataTemi(t, { sotto: "Stanza " + (vm.codice || ""), icona: "🔨", titolo: titoloFaseAsta(vm, myId), indietro: esci }, vm.roundIdx);   // 🌙 (11 nov 2026: col vestito della notte)
     s.classList.add("as-fissa");   // (alta come lo schermo: «Avanti ▶» sempre a vista anche a 360x640, se serve scorre solo il centro)
@@ -13657,7 +13667,7 @@
       turnoId: M.turnoId, forzato: M.forzato, giro: M.giro, resta: M.resta, durata: M.durata, io: io ? myId : "—",
       onPaga: function () { cb.onMal({ n: M.n, a: "paga", prezzo: M.prezzo + 1 }); },
       onPrendo: function () { cb.onMal({ n: M.n, a: "prendo", g: M.giro }); },
-      onIndietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
+      onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); } });
   }
 
   // =========================================================
@@ -13677,7 +13687,7 @@
     var chiave = "bus|" + (vm.codice || "") + "|" + vm.sessione + "|" + B.n;
     if (!BUS || BUS.chiave !== chiave || !document.body.contains(BUS.s)) {
       var U = BUS = { chiave: chiave, pers: {}, kP: null };
-      var s = U.s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } }, vm.roundIdx);
+      var s = U.s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); } }, vm.roundIdx);
       s.classList.add("as-bus");
       if (vm.giocatori.length > 6) s.classList.add("as-bus-fitta");
       s._contenuto.appendChild(el("div", { class: "as-bus-testa" }, [ el("span", { text: "✉️ Busta chiusa · round " + (vm.roundIdx + 1) + "/" + vm.totRound }) ]));
@@ -13760,7 +13770,7 @@
     if (cb._voto && cb._voto.k === k && document.body.contains(cb._voto.s)) return cb._voto.agg(vm);
     var V = cb._voto = { k: k }, mio = g.id === myId;
     function mioV() { return cb._mioVoto && cb._mioVoto.v ? cb._mioVoto.v[g.id] || 0 : 0; }
-    var s = V.s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
+    var s = V.s = schermataTemi(t, { indietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); } });
     s.classList.add("as-vt", "as-pas-sc");
     if (t.guarda) s.classList.add("as-targa");   // chi guarda col link: in basso il posto della targhetta del core
     s._contenuto.appendChild(nodoPasserella(el, g, P.k || 0, P.n || vm.giocatori.length, vm.scenario));
@@ -13833,7 +13843,7 @@
     if (np < 2 || np >= TROVA_POSTI) return null;
     var el = t.el;
     return el("div", { class: "as-sal-trova", style: "display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0" }, [
-      el("button", { class: "btn btn-fantasma", type: "button", style: "margin:0", text: "🔎 Cercate altri giocatori", onclick: function () { cb.onCercaAltri(); } }),
+      el("button", { class: "btn btn-fantasma", type: "button", style: "margin:0", text: "🔎 Cercate altri allenatori", onclick: function () { cb.onCercaAltri(); } }),
       el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è · partita amichevole: non conta per la classifica" })
     ]);
   }
@@ -16272,6 +16282,7 @@
 
   // ---------- DISEGNO CONDIVISO FANTACALCIO (host e ospiti) ----------
   function disegnaFantaVM(t, vm, cb) {
+    USC_F = { vm: vm, cb: cb };   // 🔎 (per l avviso su «Esci»)
     precaricaSfondiFanta();   // 🌌🏟️
     (vm.giocatori || []).forEach(function (g) { if (g.omino) OMINI_VISTI[g.id] = g.omino; });   // (se divento io il vice, gli avatar ce li ho già)
     COPPIE_ORA = vm.coppie || null;   // 🆚
@@ -16303,7 +16314,7 @@
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)
-        onEsci: function () { t.conferma("Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); },
+        onEsci: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
         bottoni: function () {
           var el = t.el, fa = t.faccine && !t.guarda ? t.faccine() : null;   // (le faccine della saletta, sul podio)
           fa = fa ? el("div", { style: "width:100%;display:flex;justify-content:center" }, [ fa ]) : null;
