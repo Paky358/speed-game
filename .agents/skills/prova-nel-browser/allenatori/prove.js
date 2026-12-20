@@ -338,6 +338,87 @@
     return "ok: dieci + io (52°) con decimo 1.413 senza aspettare e con una lettura sola; io 6° tra i dieci (decimo 1.428); in cinque: cinque righe e decimo null; il mese prima non vale";
   } });
 
+  // ---- al8: le partite online tra amici (20 dic 2026): 1° +20, 2° +10, nessuno perde, 5 al giorno, fino alla Serie D ----
+  COPIONE.aggiungi("al8", { nome: "Tra amici: meno punti, nessuno perde, 5 al giorno, fino alla Serie D", fai: async function () {
+    W.BR.pubblici = {}; W.BR.oraServerOff = 0;
+    var w = await apri("Padrone8", PAPPONE), uid = PAPPONE.uid, AL = w.SGCuore.allenatori, Pr = w.SGNube.profilo(), M = AL._.meseDi(Date.now()), log = [], k = 0;
+    try { w.localStorage.removeItem("sg-allenatori-fatte"); w.localStorage.removeItem("sg-allenatori-rifiuto"); } catch (e) {}
+    function metti(o) { Pr.allenatori = { astafanta: Object.assign({ m: M, n: 10, s: 0, u: [], x: 0 }, o) }; }
+    function st() { return Pr.allenatori.astafanta; }
+    function amici(posto, x) { return AL.partita(Object.assign({ gioco: "astafanta", id: "A" + (++k), posto: posto, posti: 4, amici: true, mostra: false }, x || {})); }
+    function att(e, d, q, mot, cosa) { if (!e || e.delta !== d || e.quante !== q || e.motivo !== mot || !e.amici) no(cosa + ": " + JSON.stringify(e)); }
+    // 1) dentro le 5 del giorno (Seconda Categoria, 2 partite protette dopo una promozione che non si consumano)
+    metti({ p: 100, s: 2 });
+    att(await amici(1), 20, 1, null, "1° tra amici");
+    att(await amici(2), 10, 2, null, "2° tra amici");
+    att(await amici(3), 0, 3, null, "3° tra amici");
+    att(await amici(4), 0, 4, null, "4° tra amici (nessuno perde)");
+    att(await amici(1, { uscito: true }), 0, 5, null, "uscito a metà tra amici");
+    if (st().p !== 130 || st().s !== 2 || st().n !== 15 || st().an !== 5 || st().ag !== AL._.giornoDi(Date.now())) no("dopo 5 partite: " + JSON.stringify(st()));
+    att(await amici(1), 0, 6, "cinque", "la sesta del giorno");
+    if (st().p !== 130) no("la sesta ha dato punti: " + st().p);
+    // la stessa partita due volte: niente doppi
+    var due = await AL.partita({ gioco: "astafanta", id: "A" + k, posto: 1, posti: 4, amici: true, mostra: false });
+    if (st().p !== 130 || st().an !== 6 || !due || due.quante !== 6) no("la stessa partita due volte: " + JSON.stringify(st()));
+    // il giorno dopo si riparte da 1
+    st().ag = "2000-01-01";
+    att(await amici(1), 20, 1, null, "il giorno dopo");
+    // in due non conta
+    if (await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 1, posti: 2, amici: true, mostra: false }) !== null) no("in due tra amici conta");
+    // 2) il tetto: un punto sotto la Serie C (719)
+    metti({ p: 710 });
+    att(await amici(1), 9, 1, "tetto", "fino a un punto sotto la Serie C");
+    if (st().p !== 719 || AL.mio("astafanta").g !== 5) no("il tetto: " + JSON.stringify(st()));
+    att(await amici(1), 0, 2, "tetto", "fermo al tetto");
+    // 3) già in Serie C (e in Serie A): 0
+    metti({ p: 800 }); att(await amici(1), 0, 1, "alto", "in Serie C tra amici");
+    metti({ p: 1100 }); att(await amici(2), 0, 1, "alto", "in Serie A tra amici");
+    // 4) la promozione tra amici (Eccellenza → Serie D) dà le 3 partite protette
+    metti({ p: 560, s: 0 }); var e = await amici(1);
+    if (!e.su || e.dopo.g !== 5 || st().p !== 580 || st().s !== 3) no("la promozione tra amici: " + JSON.stringify(e) + " " + JSON.stringify(st()));
+    // 5) nessuna retrocessione: appena entrato in Serie D, senza protezione, ultimo tra amici
+    metti({ p: 572, s: 0 }); e = await amici(4);
+    if (e.giu || e.delta !== 0 || st().p !== 572) no("tra amici si scende: " + JSON.stringify(e));
+    // 6) senza amici tutto come prima (Seconda, 4° = −5)
+    metti({ p: 100, s: 0, ag: AL._.giornoDi(Date.now()), an: 3 });
+    e = await AL.partita({ gioco: "astafanta", id: "T" + (++k), posto: 4, posti: 4, mostra: false });
+    if (!e || e.delta !== -5 || e.amici || st().p !== 95 || st().an !== 3) no("Trova la partita è cambiata: " + JSON.stringify(e) + " " + JSON.stringify(st()));
+    // 7) la regola di Firebase (la copia in JS di al6): partite tra amici ogni 3 minuti, tutte passano
+    delete Pr.allenatori; W.BR.pubblici = {}; conRegola(w, uid, log);
+    for (var i = 0; i < 5; i++) { W.BR.oraServerOff += 3 * 60000; await amici(i % 2 ? 2 : 1); await W.dorme(60); }
+    W.BR.oraServerOff += 9 * 60000; await AL.partita({ gioco: "astafanta", id: "T" + (++k), posto: 1, posti: 4, mostra: false }); await W.dorme(60);
+    if (log.length < 6 || log.some(function (x) { return !x.ok; })) no("la regola di Firebase rifiuta: " + JSON.stringify(log));
+    // 8) lo svelamento tra amici: la riga del perché, dopo i punti; e la spiegazione nei gradini
+    metti({ p: 200, s: 0, ag: "2000-01-01", an: 0 });
+    var e1 = await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 1, posti: 4, amici: true, attesa: 0 });
+    await W.dorme(600);
+    var pr = w.document.querySelector(".al-es-perche"), te = (w.document.querySelector(".al-es-testa") || {}).textContent || "";
+    if (!pr || pr.textContent) no("la riga del perché prima dei punti: «" + (pr && pr.textContent) + "»");
+    if (!/tra amici · 1° posto/.test(te)) no("la testa tra amici: «" + te + "»");
+    await W.dorme(2200); await W.scatta("Padrone8", "amici-svelamento");
+    if (!/partita 1 di 5 che contano oggi/.test(pr.textContent)) no("la riga del perché: «" + pr.textContent + "»");
+    w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
+    st().an = 5; st().ag = AL._.giornoDi(Date.now());
+    await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 1, posti: 4, amici: true, attesa: 0 }); await W.dorme(2800);
+    pr = w.document.querySelector(".al-es-perche");
+    if (!pr || !/già fatto le 5 partite tra amici di oggi/.test(pr.textContent)) no("la sesta: «" + (pr && pr.textContent) + "»");
+    await W.scatta("Padrone8", "amici-sesta"); w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
+    metti({ p: 715, s: 0 });
+    await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 2, posti: 4, amici: true, attesa: 0 }); await W.dorme(2800);
+    pr = w.document.querySelector(".al-es-perche");
+    if (!pr || !/fino alla Serie D: dalla Serie C in su si sale con «🔎 Trova la partita»/.test(pr.textContent)) no("il tetto: «" + (pr && pr.textContent) + "»");
+    if (!/Ti manca 1 punto per la\sSerie\sC/.test(w.document.querySelector(".al-es-annuncio").textContent)) no("«1 punto»: «" + w.document.querySelector(".al-es-annuncio").textContent + "»");
+    await W.scatta("Padrone8", "amici-tetto"); w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
+    await AL.partita({ gioco: "astafanta", id: "T" + (++k), posto: 1, posti: 4, attesa: 0 }); await W.dorme(2800);
+    if (w.document.querySelector(".al-es-perche")) no("in «Trova la partita» c'è la riga degli amici");
+    w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
+    AL.pagina("gradini"); await W.dorme(500);
+    if (!/Online tra amici \(almeno 3, ognuno dal suo telefono\): 1° \+20, 2° \+10, gli altri 0 e nessuno perde punti\. Contano le prime 5 partite del giorno e si sale fino alla Serie D/.test(T(w))) no("la spiegazione nei gradini: «" + T(w).slice(0, 600) + "»");
+    await W.scatta("Padrone8", "amici-gradini");
+    if (errori(w).length) no("errori: " + errori(w).join(" | "));
+    return "ok: +20/+10/0/0, uscito 0, la sesta 0, niente doppi, il giorno dopo, in due no, il tetto a 719, Serie C e A a 0, promozione con protezione, niente retrocessione, Trova uguale, la regola passa, svelamento e gradini";
+  } });
+
   // ---- al6: la regola di Firebase, copiata in JS (stessa logica, stesso ordine) ----
   // prima / dopo = la scheda prima e dopo la scrittura (null = non c'è); ora = l'ora del server in ms; al_t è salvato in ms.
   function regolaAl(prima, dopo, ora) {

@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 639,
+    v: 641,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta: 🔎 Trova la partita e la classifica degli allenatori",
     descrizione: [
@@ -19,6 +19,24 @@ window.SG_NOVITA = [
       "🏆 La classifica degli allenatori: dieci gradini, da Terza Categoria alla Champions. In «Trova la partita» il posto sul podio ti fa salire o scendere; chi esce a metà arriva ultimo.",
       "📅 È la classifica del mese: si vedono i primi dieci e la tua riga. Il tuo gradino sta in «Come giocate?» e sotto il tuo nome in saletta.",
       "🤖 «Gioca coi Bot» per tutti: tu contro 3 Bot, subito, e i Bot ora rilanciano per dispetto e parlano."
+    ]
+  },
+  {
+    v: 640,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: negli scambi si vede contro chi gioca",
+    descrizione: [
+      "🆚 Quando ti arriva una proposta di scambio, sotto ogni calciatore c’è già la sua partita, come sul maxischermo (per esempio «COMO vs Torino»): non devi più andarla a cercare.",
+      "🔄 Lo stesso mentre prepari la tua proposta e nella riga che ti resta mentre aspetti la risposta."
+    ]
+  },
+  {
+    v: 639,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: niente più proposte di scambio che fanno aspettare",
+    descrizione: [
+      "🔄 Se proponi uno scambio e l’altro quei calciatori non li ha più (li ha appena scambiati con qualcun altro), la proposta si chiude subito e leggi perché, per esempio «Scambio annullato: Giulia non ha più Baturina». Puoi farne subito un’altra.",
+      "⏱️ Mentre aspetti vedi quanto tempo ha l’altro per rispondere: se non risponde entro 45 secondi, la proposta si chiude da sola. Lo stesso se l’altro esce dalla partita."
     ]
   },
   {

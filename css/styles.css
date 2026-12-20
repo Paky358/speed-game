@@ -5262,6 +5262,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-es-box .al-barra{ width:100%; }
 .al-es-sotto{ color:var(--o-tenue); font-size:.85rem; }
 .al-es-annuncio{ min-height:1.4em; font-weight:700; font-size:1.02rem; }
+.al-es-perche{ min-height:2.6em; color:var(--o-tenue); font-size:.8rem; line-height:1.3; }
 .al-es-box.salito .al-es-annuncio{ color:var(--n-monete); animation:al-giu .5s ease-out; }
 .al-es-box.sceso .al-es-annuncio{ color:var(--o-tenue); }
 .al-es-chiudi{ margin-top:6px; min-width:140px; }

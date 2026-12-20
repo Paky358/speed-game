@@ -2,18 +2,20 @@
    PEZZO DEL CUORE — 🏆 LA CLASSIFICA DEGLI ALLENATORI (19 dic 2026, chat «📊 Numeri», dal Cervello; decisioni del proprietario
    in docs/giochi/astafanta-classifica.md). Una classifica da SCALARE, mensile, a dieci gradini (Terza Categoria … Champions):
    «sono un allenatore di Serie B». Per ora solo la Mini Asta del Fanta, fatta in modo che un altro gioco si aggiunga con una riga
-   in GIOCHI. Valgono SOLO le partite di «🔎 Trova la partita» (tavolo da 4): il gioco chiama a fine partita
+   in GIOCHI. Valgono le partite di «🔎 Trova la partita» (tavolo da 4): il gioco chiama a fine partita
      SGCuore.allenatori.partita({ gioco: "astafanta", id, posto, posti, uscito })
-   (mai tra amici in stanza privata, in «Gioca coi Bot» o in gruppo). Ogni telefono scrive i suoi punti, una volta per partita (id).
+   e, dal 20 dic 2026, quelle online tra amici (stanza privata, almeno 3 persone vere col profilo, ognuna dal suo telefono) con
+   amici: true: 1° +20, 2° +10, gli altri 0, nessuno perde; solo le prime 5 del giorno; mai oltre un punto sotto la Serie C
+   (mai in «Gioca coi Bot» né sullo stesso telefono). Ogni telefono scrive i suoi punti, una volta per partita (id).
    I DATI
    - nel profilo (privato): allenatori.<gioco> = { m: "2026-12" il mese, p punti, n partite del mese, s partite di protezione
-     rimaste dopo una promozione, u: gli id delle ultime 20 partite contate (testi), x il gradino più alto del mese }
+     rimaste dopo una promozione, u: gli id delle ultime 20 partite contate (testi), x il gradino più alto del mese,
+     ag: il giorno delle partite tra amici ("2026-12-20", ora di Roma), an: quante tra amici quel giorno }
    - nella scheda pubblica (la leggono tutti, la scrive solo lui: le regole di Firebase di oggi): al_<gioco> = mese×100.000 + punti
      (un campo solo per tutti i mesi: Firestore lo mette in fila da solo, la lettura prende solo il mese) e alx_<gioco> =
      { m: 202612, n partite } per scartare i numeri impossibili.
    - la classifica: i primi N_CLASSIFICA (10) del mese (N letture, tenute TIENI_MS) più la mia riga; il mio posto, se sono più giù, fino a N_SOPRA
-   - decimo(gioco): i punti del decimo del mese, subito, da quello che c'è in memoria (per tenere i Bot di «Trova la partita» sotto il decimo)
-     letture; l'albo d'oro: i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre).
+     letture; decimo(gioco): i punti del decimo del mese, subito, da quello che c'è in memoria (per i Bot di «Trova la partita»); l'albo d'oro: i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre).
    L'INTERRUTTORE ALLENATORI: "proprietario" = la vede e la usa solo IL PAPPONE (per tutti gli altri l'app è quella di prima),
    "tutti", false = spenta. Gli stemmi dei gradini li fa Gemini (carte/allenatori/stemma-<n>.webp): finché STEMMI_FOTO è false
    c'è lo scudetto disegnato col CSS (.al-stemma).
@@ -45,6 +47,8 @@
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
   var N_CLASSIFICA = 10, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
   var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 180000;
+  // 👥 tra amici (20 dic 2026, il proprietario: «O facciamo che danno meno punti»; «fai contare le prime 5»)
+  var AMICI_PUNTI = [20, 10], AMICI_GIORNO = 5, AMICI_FINO = 5;   // 1° e 2° (gli altri 0, nessuno perde); 5 partite al giorno; fino alla Serie D (= un punto sotto la Serie C)
   var MAX_PUNTI = 40, MAX_PARTITE_GIORNO = 60;   // per scartare i numeri impossibili (chi bara col telefono)
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
@@ -68,6 +72,7 @@
   function mesiTra(a, b) { var x = String(a).split("-"), y = String(b).split("-"); return (+y[0] - +x[0]) * 12 + (+y[1] - +x[1]); }
   function mesePrima(m, n) { var x = String(m).split("-"), t = +x[0] * 12 + (+x[1] - 1) - (n || 1); return Math.floor(t / 12) + "-" + ("0" + (t % 12 + 1)).slice(-2); }
   function nomeMese(m) { var x = String(m).split("-"); return MESI[+x[1] - 1] || ""; }
+  function giornoDi(ms) { var p = partiRoma(ms); return p.year + "-" + ("0" + p.month).slice(-2) + "-" + ("0" + p.day).slice(-2); }
   function giorniAllaFine() {
     var p = partiRoma(ora()), ult = new Date(Date.UTC(p.year, p.month, 0)).getUTCDate();
     return ult - p.day + 1;
@@ -88,10 +93,10 @@
   function grezzo(gioco) { var p = profilo(), a = p && p.allenatori && p.allenatori[gioco]; return a && typeof a === "object" ? a : null; }
   function stato(gioco) {
     var M = meseDi(ora()), a = grezzo(gioco);
-    if (!a || !a.m) return { m: M, p: 0, n: 0, s: 0, u: [], x: 0 };
-    var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0 };
+    if (!a || !a.m) return { m: M, p: 0, n: 0, s: 0, u: [], x: 0, ag: "", an: 0 };
+    var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0, ag: String(a.ag || ""), an: +a.an || 0 };
     var passati = mesiTra(st.m, M);
-    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g }; }
+    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g, ag: st.ag, an: st.an }; }
     return st;
   }
   // il mio gradino come lo vuole chi disegna: { g, nome, sigla, p, manca, prossimo, perc, n }
@@ -117,13 +122,29 @@
       if (!id) { var t = ultimaSenzaId[gioco] || 0; if (Date.now() - t < 120000) return Promise.resolve(null); ultimaSenzaId[gioco] = Date.now(); }
       var st = stato(gioco);
       if (id && st.u.indexOf(id) >= 0) return Promise.resolve(null);
-      var posti = Math.max(2, +o.posti || 4), posto = o.uscito ? posti : Math.min(posti, Math.max(1, +o.posto || posti));
-      var g0 = gradoDi(st.p), d = puntiPer(g0, posto, posti), np = Math.max(0, st.p + d), g1 = gradoDi(np), protetto = false;
-      if (g1 < g0 && (g0 <= SCUDO_GRADI || st.s > 0)) { np = GRADI[g0].soglia; g1 = g0; protetto = true; }   // 🛡️ la protezione
-      var s = g1 > g0 ? SCUDO_PARTITE : Math.max(0, st.s - 1);
+      var posti = Math.max(2, +o.posti || 4), posto = o.uscito ? posti : Math.min(posti, Math.max(1, +o.posto || posti)), amici = !!o.amici;
+      if (amici && posti < 3) return Promise.resolve(null);   // (tra amici almeno 3 persone)
+      var g0 = gradoDi(st.p), d, np, g1, protetto = false, s, oggi = "", an = st.an, quante = 0, motivo = null;
+      if (amici) {
+        // 👥 tra amici: mai punti tolti, solo le prime AMICI_GIORNO del giorno, mai oltre un punto sotto la Serie C
+        oggi = giornoDi(ora()); if (st.ag !== oggi) an = 0; quante = an + 1; an = quante;
+        d = o.uscito ? 0 : (AMICI_PUNTI[posto - 1] || 0);
+        var tetto = GRADI[AMICI_FINO + 1].soglia - 1;
+        if (quante > AMICI_GIORNO) { d = 0; motivo = "cinque"; }
+        else if (g0 > AMICI_FINO) { d = 0; motivo = "alto"; }
+        else if (st.p + d > tetto) { d = Math.max(0, tetto - st.p); motivo = "tetto"; }
+        np = st.p + d; g1 = gradoDi(np);
+        s = g1 > g0 ? SCUDO_PARTITE : st.s;   // (tra amici non si consumano le partite protette)
+      } else {
+        d = puntiPer(g0, posto, posti); np = Math.max(0, st.p + d); g1 = gradoDi(np);
+        if (g1 < g0 && (g0 <= SCUDO_GRADI || st.s > 0)) { np = GRADI[g0].soglia; g1 = g0; protetto = true; }   // 🛡️ la protezione
+        s = g1 > g0 ? SCUDO_PARTITE : Math.max(0, st.s - 1);
+      }
       var nuovo = { m: st.m, p: np, n: st.n + 1, s: s, u: st.u.concat(id ? [id] : []).slice(-20), x: Math.max(st.x || 0, g1) };
+      if (amici) { nuovo.ag = oggi; nuovo.an = an; } else if (st.ag) { nuovo.ag = st.ag; nuovo.an = st.an; }
       var esito = { gioco: gioco, id: id, posto: posto, posti: posti, uscito: !!o.uscito, prima: { p: st.p, g: g0 }, dopo: { p: np, g: g1 },
         delta: np - st.p, su: g1 > g0, giu: g1 < g0, protetto: protetto, mese: st.m };
+      if (amici) { esito.amici = true; esito.quante = quante; esito.motivo = motivo; }
       if (id) { F[gioco + "|" + id] = esito; var ks = Object.keys(F); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(function (k) { delete F[k]; }); scriviL(K_FATTE, F); }
       salva(gioco, nuovo);
       if (o.mostra !== false) setTimeout(function () { mostraEsito(esito); }, o.attesa != null ? +o.attesa : 2500);
@@ -244,10 +265,11 @@
         el("b", { class: "al-mio-nome", text: E.nome }),
         el("span", { class: "al-mio-punti", text: cifre(m.p) + " punti" + (m.n ? " · " + cifre(m.n) + (m.n === 1 ? " partita" : " partite") : "") }),
         barra,
-        el("span", { class: "al-mio-manca", text: m.prossimo ? "Ti mancano " + cifre(m.manca) + " punti per " + articolo(m.prossimo) : "Sei in cima: ogni punto vale per il primo posto del mese" })
+        el("span", { class: "al-mio-manca", text: m.prossimo ? mancano(m.manca, "Ti") + articolo(m.prossimo) : "Sei in cima: ogni punto vale per il primo posto del mese" })
       ])
     ]);
   }
+  function mancano(n, ti) { return n === 1 ? ti + " manca 1 punto per " : ti + " mancano " + cifre(n) + " punti per "; }
   function articolo(nome) { return articolo0(nome).replace(/ /g, " "); }   // (niente «Serie» a fine riga e «D» sotto)
   function articolo0(nome) { return /^Serie/.test(nome) ? "la " + nome : /^Champions/.test(nome) ? "la Champions" : /^(Promozione|Eccellenza|Seconda|Prima|Terza)/.test(nome) ? (/^(Eccellenza)/.test(nome) ? "l'" + nome : "la " + nome) : nome; }
   // i dieci gradini in fila (dove sono io)
@@ -334,7 +356,7 @@
   }
   function spiegaGradini(gMio) {
     var box = el("div", { class: "al-gradini" });
-    box.appendChild(el("p", { class: "al-spiega", text: "Contano solo le partite di «🔎 Trova la partita», a tavolo da 4. Più sali, meno prendi e più rischi:" }));
+    box.appendChild(el("p", { class: "al-spiega", text: "🔎 In «Trova la partita», a tavolo da 4: più sali, meno prendi e più rischi:" }));
     var t = el("div", { class: "al-tab-punti" }, [ el("span", { class: "h", text: "" }), el("span", { class: "h", text: "1°" }), el("span", { class: "h", text: "2°" }), el("span", { class: "h", text: "3°" }), el("span", { class: "h", text: "4°" }) ]);
     FASCE.forEach(function (F, i) {
       var da = i ? FASCE[i - 1].fino + 1 : 0;
@@ -342,13 +364,14 @@
       F.p.forEach(function (x) { t.appendChild(el("span", { class: "n" + (x < 0 ? " meno" : x === 0 ? " zero" : ""), text: (x > 0 ? "+" : "") + x })); });
     });
     box.appendChild(t);
+    box.appendChild(el("p", { class: "al-spiega", text: "👥 Online tra amici (almeno 3, ognuno dal suo telefono): 1° +" + AMICI_PUNTI[0] + ", 2° +" + AMICI_PUNTI[1] + ", gli altri 0 e nessuno perde punti. Contano le prime " + AMICI_GIORNO + " partite del giorno e si sale fino alla " + GRADI[AMICI_FINO].nome + ": dalla " + GRADI[AMICI_FINO + 1].nome + " in su solo con «Trova la partita»." }));
     var l = el("div", { class: "al-gradi-lista" });
     GRADI.slice().reverse().forEach(function (G, j) {
       var i = GRADI.length - 1 - j;
       l.appendChild(el("div", { class: "al-gradi-riga" + (i === gMio ? " qui" : "") }, [ stemma(i, "mini"), el("b", { text: G.nome }), el("span", { text: cifre(G.soglia) + " punti" }) ]));
     });
     box.appendChild(l);
-    box.appendChild(el("p", { class: "al-spiega", text: "🛡️ Fino alla Prima Categoria il gradino raggiunto non si perde; dopo ogni promozione hai 3 partite senza scendere. Chi esce a metà partita conta come ultimo. Ogni mese si riparte due gradini più giù." }));
+    box.appendChild(el("p", { class: "al-spiega", text: "🛡️ Fino alla Prima Categoria il gradino raggiunto non si perde; dopo ogni promozione hai 3 partite senza scendere. In «Trova la partita» chi esce a metà conta come ultimo. Ogni mese si riparte due gradini più giù." }));
     return box;
   }
 
@@ -358,7 +381,7 @@
     var m = mio(g.id);
     return el("button", { class: "al-riga-modo al-g" + m.g, onclick: function () { pagina("mese", g.id); } }, [
       stemma(m.g, "mini"),
-      el("span", { class: "t" }, [ el("b", { text: "Allenatore di " + m.nome }), el("small", { text: m.prossimo ? "ti mancano " + cifre(m.manca) + " punti per " + articolo(m.prossimo) : cifre(m.p) + " punti: sei in cima" }) ]),
+      el("span", { class: "t" }, [ el("b", { text: "Allenatore di " + m.nome }), el("small", { text: m.prossimo ? mancano(m.manca, "ti") + articolo(m.prossimo) : cifre(m.p) + " punti: sei in cima" }) ]),
       el("span", { class: "va", text: "›" })
     ]);
   }
@@ -368,6 +391,13 @@
   function sottoNome(n) { if (n == null || !visibile() || !(n >= 0)) return null; var E = etichetta(n); return el("small", { class: "sl-grado al-g" + E.n }, [ stemma(E.n, "mini"), el("span", { text: E.corto }) ]); }
 
   // ---- lo svelamento a fine partita: i punti presi o persi; salire o scendere di gradino in grande, con un po' di suspense ----
+  // la riga sotto l'annuncio tra amici: perché i punti sono quelli (più esiti: dentro le 5, la sesta, il tetto, già in Serie C)
+  function perchePunti(es) {
+    var C = GRADI[AMICI_FINO + 1].nome;
+    if (es.motivo === "cinque") return "Hai già fatto le " + AMICI_GIORNO + " partite tra amici di oggi: da domani contano di nuovo";
+    if (es.motivo === "alto" || es.motivo === "tetto") return "Con gli amici si arriva fino alla " + GRADI[AMICI_FINO].nome + ": dalla " + C + " in su si sale con «🔎 Trova la partita»";
+    return "Tra amici nessuno perde punti · partita " + es.quante + " di " + AMICI_GIORNO + " che contano oggi";
+  }
   function mostraEsito(es) {
     if (!es || !es.prima || document.querySelector(".al-esito")) return;
     var vibra = function (x) { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) {} };
@@ -376,11 +406,12 @@
     var barraI = el("i"), barra = el("div", { class: "al-barra" }, [ barraI ]);
     barraI.style.transform = "scaleX(" + perc(p0, es.prima.g).toFixed(3) + ")";
     var numero = el("b", { class: "al-es-delta", text: "…" }), nomeG = el("b", { class: "al-es-nome", text: G0.nome });
-    var st = stemma(es.prima.g, "grande"), testa = el("div", { class: "al-es-testa", text: es.uscito ? "Sei uscito a metà: conta come ultimo" : "🏆 Classifica allenatori · " + es.posto + "° posto" });
+    var st = stemma(es.prima.g, "grande"), testa = el("div", { class: "al-es-testa", text: es.amici ? (es.uscito ? "👥 Tra amici · sei uscito a metà" : "👥 Classifica allenatori · tra amici · " + es.posto + "° posto")
+      : es.uscito ? "Sei uscito a metà: conta come ultimo" : "🏆 Classifica allenatori · " + es.posto + "° posto" });
     var sotto = el("div", { class: "al-es-sotto", text: cifre(p0) + " punti" });
-    var annuncio = el("div", { class: "al-es-annuncio" });
+    var annuncio = el("div", { class: "al-es-annuncio" }), perche = el("div", { class: "al-es-perche" });
     var chiudi = el("button", { class: "btn btn-fantasma al-es-chiudi", type: "button", text: "Avanti", onclick: function () { via(); } });
-    var box = el("div", { class: "al-es-box al-g" + es.prima.g, role: "dialog", "aria-live": "polite" }, [ testa, st, nomeG, numero, barra, sotto, annuncio, chiudi ]);
+    var box = el("div", { class: "al-es-box al-g" + es.prima.g, role: "dialog", "aria-live": "polite" }, [ testa, st, nomeG, numero, barra, sotto, annuncio ].concat(es.amici ? [perche] : [], [chiudi]));
     var fondo = el("div", { class: "al-esito" }, [ box ]);
     fondo.addEventListener("click", function (e) { if (e.target === fondo) via(); });
     document.body.appendChild(fondo);
@@ -406,6 +437,7 @@
     });
     // 2) il momento: promosso, retrocesso, salvato dalla protezione, o la riga di quanto manca
     poi(1900, function () {
+      if (es.amici) perche.textContent = perchePunti(es);   // (il perché dei punti tra amici: arriva insieme all'annuncio, dopo i punti)
       if (es.su || es.giu) {
         box.classList.add("cambia");
         poi(650, function () {
@@ -420,7 +452,7 @@
       } else {
         var N = GRADI[es.dopo.g + 1];
         annuncio.textContent = es.protetto ? "🛡️ Protetto: resti in " + GRADI[es.dopo.g].nome
-          : N ? "Ti mancano " + cifre(N.soglia - p1) + " punti per " + articolo(N.nome) : "Sei in Champions: ogni punto vale per il primo posto";
+          : N ? mancano(N.soglia - p1, "Ti") + articolo(N.nome) : "Sei in Champions: ogni punto vale per il primo posto";
       }
     });
   }
@@ -431,7 +463,7 @@
   cuore.allenatori = {
     visibile: visibile, partita: partita, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
-    _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
+    _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };
   window.SGAllenatori = cuore.allenatori;
 })();

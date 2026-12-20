@@ -1236,7 +1236,7 @@
     ".mc-prop-vuota{margin:18px 8px;text-align:center;color:#a6acc8;font-size:.86rem;line-height:1.35;}.mc-pr-it{flex:none;border-radius:12px;background:#151a2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:7px 10px;font-size:.84rem;}.mc-pr-it.mio{background:#1b2140;}.mc-pr-it.in{box-shadow:inset 0 0 0 1.5px #4fd8ff;}",
     ".mc-pr-it .ri{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}.mc-pr-it .ri b{min-width:0;font-weight:900;}.mc-pr-it .st{flex:none;font-size:.74rem;font-weight:800;}.mc-pr-it.in .st{color:#4fd8ff;}.mc-pr-it.ok .st{color:#69db7c;}.mc-pr-it.no .st{color:#ff8787;}.mc-pr-it.rit .st,.mc-pr-it.via .st{color:#a6acc8;}.mc-pr-it.rit,.mc-pr-it.via{opacity:.8;}",
     ".mc-pr-it .cc{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:3px;line-height:1.3;}.mc-pr-it .cc>small{width:44px;color:#a6acc8;font-size:.72rem;}.mc-pc{display:inline-flex;align-items:center;gap:4px;font-weight:800;}.mc-pc i{width:15px;height:15px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.6rem;font-weight:900;color:#0d1020;}",
-    ".mc-riass{margin:0;text-align:center;font-size:.84rem;line-height:1.3;}.mc-riass.no{color:#ffe066;font-weight:800;}.mc-riass.invito{font-size:.8rem;line-height:1.25;}.mc-riass.attesa{color:#a5d8ff;}.mc-riga{display:flex;gap:8px;}.mc-riga .sc-ok{flex:1;}.mc-annulla{flex:none;width:52px;min-height:52px;}",
+    ".mc-riass{margin:0;text-align:center;font-size:.84rem;line-height:1.3;}.mc-riass.no{color:#ffe066;font-weight:800;}.mc-riass.invito{font-size:.8rem;line-height:1.25;}.mc-riass.attesa{color:#a5d8ff;}.mc-vs{font-size:.72em;font-weight:700;opacity:.75;white-space:nowrap;}.mc-riga{display:flex;gap:8px;}.mc-riga .sc-ok{flex:1;}.mc-annulla{flex:none;width:52px;min-height:52px;}",
     ".mc-pop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,.62);}.mc-pop-in{width:100%;max-width:380px;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#151a2e;color:#fff;box-shadow:0 0 0 2px #34d17a,0 18px 40px rgba(0,0,0,.6);animation:mcPop .35s cubic-bezier(.2,1.3,.4,1);}@keyframes mcPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}",
     ".mc-pop-t{display:flex;align-items:center;gap:8px;font-size:1.05rem;}.mc-pop-et{margin-top:4px;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}.mc-pop-c{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.07);}",
     ".mc-pop-c i{grid-row:1/3;font-style:normal;font-size:.6rem;font-weight:900;padding:2px 5px;border-radius:6px;color:#fff;}.mc-pop-c small{font-size:.7rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.mc-pop-tasti{display:flex;gap:8px;margin-top:6px;}.mc-pop-tasti .btn{flex:1;min-height:52px;}",
@@ -14945,7 +14945,7 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (MERC === M) adattaMerc(M); });   // (col carattere vero le misure cambiano)
       M.iv = setInterval(function () {
         if (!document.body.contains(M.s)) return clearInterval(M.iv);
-        tempoMerc(M);
+        tempoMerc(M); tempoProp(M);
         var T0 = M.capo.parentNode; if (M.capo.firstChild && T0 && T0.clientWidth && T0.clientWidth + "|" + M.tempo.textContent.length !== M.testaK) testaMerc(M);   // (la testata si misura quando si vede davvero, e di nuovo se cambia)
       }, 250);
     }
@@ -14957,7 +14957,7 @@
     nuovi.forEach(function (f) {
       if (f.ok) annunciaScambio(M, f, io != null && (io === f.da || io === f.a));
       else if (io != null && io === f.da && !f.perso) avvisoMerc(M, "😅 " + f.nb + " ha rifiutato lo scambio");
-      else if (io != null && io === f.da && f.perso) avvisoMerc(M, "La tua proposta a " + f.nb + " non vale più: quei calciatori sono già stati scambiati");
+      else if (io != null && io === f.da && f.perso) avvisoMerc(M, f.mot || "La tua proposta a " + f.nb + " non vale più: quei calciatori sono già stati scambiati");   // 🚫 (20 dic 2026) con chi non ha più chi
     });
     popupMerc(M);
   }
@@ -15075,6 +15075,27 @@
     var o = R.getBoundingClientRect().bottom - M.barra.getBoundingClientRect().top; if (o > 0) R.style.paddingBottom = Math.ceil(o + 6) + "px";
     mcGiu(M);
   }
+  // 🆚 (20 dic 2026, il proprietario: «nello scambio inserire già il giocatore contro chi gioca, perché a volte mi arrivano le proposte e devo andarmi a
+  // cercare sotto chi gioca contro chi. Se invece c'è già il nome nello scambio, quando mi arriva la proposta già mi piace di più») contro chi gioca un
+  // calciatore, dalle partite del mercato (ci sono sempre, anche senza «🆚» all'asta). Corto: «COM vs TOR» (la prossima giornata), per la riga della
+  // scelta e per quella di chi aspetta; lungo: «COMO vs Torino», come il maxischermo, e con più giornate anche le altre («· poi Inter, Lazio»)
+  function vsMerc(M, sq, lungo) {
+    var cp = (M.vm.scambi || {}).coppie || M.vm.coppie || null; if (!cp || !cp.length || !sq) return lungo ? [] : "";
+    var avv = cp.map(function (gio) { for (var i = 0; i < gio.length; i++) { if (gio[i][0] === sq) return gio[i][1]; if (gio[i][1] === sq) return gio[i][0]; } return null; });
+    if (!avv[0]) return lungo ? [] : "";
+    if (!lungo) return sigla(sq) + " vs " + sigla(avv[0]);
+    var t = String(sq).toUpperCase() + " vs " + avv[0], poi = avv.slice(1).filter(Boolean);
+    return poi.length ? [ t + " · poi " + poi.join(", "), t ] : [ t ];   // (la versione lunga, e quella con la sola prossima se non ci sta)
+  }
+  function nomiVs(M, gg, keys) {   // «Muric COM vs TOR e Ostigard GEN vs LAZ» (il nome, poi piccolo contro chi gioca)
+    var el = M.t.el, out = [];
+    keys.forEach(function (kk, i) {
+      var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0];
+      if (i) out.push(i === keys.length - 1 ? " e " : ", ");
+      out.push(el("b", { text: c ? nomeCampo(c.nome) : "?" })); var v = c ? vsMerc(M, c.squadra) : ""; if (v) out.push(" ", el("span", { class: "mc-vs", text: v }));
+    });
+    return out;
+  }
   function barraMerc(M) {
     var el = M.t.el, cb = M.cb, vm = M.vm, S = vm.scambi || {}, io = cb.myId, me = trova(vm.giocatori, io), sel = M.sel, b = M.barra;
     svuotaNodo(b); b.classList.remove("su", "att"); if (M.rose) M.rose.style.paddingBottom = "";
@@ -15085,13 +15106,13 @@
     if (g && sel.loro.length) {
       var v = scambioValido(me, g, sel.miei, sel.loro), manca = null;
       if (!v.ok) { var serve = {}; sel.loro.forEach(function (kk) { var c = g.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (c) serve[c.ruolo] = (serve[c.ruolo] || 0) + 1; }); Object.keys(serve).forEach(function (r) { if (!manca && me.kit.filter(function (x) { return x.ruolo === r; }).length > serve[r]) manca = r; }); }
-      b.appendChild(el("p", { class: "mc-riass" + (v.ok ? "" : " no") }, v.ok ? [ "Dai ", el("b", { text: nomi(me, sel.miei) }), " · ricevi ", el("b", { text: nomi(g, sel.loro) }) ] : [ manca ? "👆 Tocca quale " + (FANTA_RUOLI[manca] || {}).nome.toLowerCase() + " dai" : v.msg ]));
+      b.appendChild(el("p", { class: "mc-riass" + (v.ok ? "" : " no") }, v.ok ? [ "Dai " ].concat(nomiVs(M, me, sel.miei), [ " · ricevi " ], nomiVs(M, g, sel.loro)) : [ manca ? "👆 Tocca quale " + (FANTA_RUOLI[manca] || {}).nome.toLowerCase() + " dai" : v.msg ]));
       // (13 nov 2026 sera: con le rose che si scorrono la mia può essere andata su) i miei da scegliere sono anche qui, come tasti
       var serveR = {}; sel.loro.forEach(function (kk) { var c = g.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (c) serveR[c.ruolo] = (serveR[c.ruolo] || 0) + 1; });
       var daScegliere = me.kit.filter(function (x) { return serveR[x.ruolo] && me.kit.filter(function (y) { return y.ruolo === x.ruolo; }).length > serveR[x.ruolo]; });
       if (daScegliere.length) b.appendChild(el("div", { class: "mc-scelta" }, daScegliere.map(function (c) {
         var kk = chiaveKit(c);
-        return el("button", { class: "mc-mini" + (sel.miei.indexOf(kk) >= 0 ? " on" : ""), onclick: function () { toccaMio(M, kk, c); } }, [ el("i", { class: "as-rb-" + c.ruolo }), " " + nomeCampo(c.nome) + " ", el("small", { text: String(valoreMostrato(c)) }) ]);
+        return el("button", { class: "mc-mini" + (sel.miei.indexOf(kk) >= 0 ? " on" : ""), onclick: function () { toccaMio(M, kk, c); } }, [ el("i", { class: "as-rb-" + c.ruolo }), " " + nomeCampo(c.nome) + " ", el("small", { text: String(valoreMostrato(c)) }) ].concat(vsMerc(M, c.squadra) ? [ " ", el("span", { class: "mc-vs", text: vsMerc(M, c.squadra) }) ] : []));
       })));
       var bp = el("button", { class: "btn btn-verde sc-ok", text: "📨 Proponi a " + g.nome, onclick: function () { if (!v.ok) return; var mossa = { a: "proponi", con: g.id, dai: sel.miei.slice(), vuoi: sel.loro.slice() }; sel.con = null; sel.loro = []; sel.miei = []; segnaSel(M); barraMerc(M); cb.onScambio(mossa); } });   // (prima si toglie la scelta: chi tiene la partita ridisegna subito)
       bp.disabled = !v.ok; b.classList.add("su");   // (sale sopra le partite)
@@ -15100,7 +15121,8 @@
     }
     if (mia) {
       var ga = trova(vm.giocatori, mia.a);
-      b.appendChild(el("div", { class: "mc-att" }, [ el("p", { class: "mc-riass attesa" }, [ "⏳ Hai proposto a ", el("b", { text: ga ? ga.nome : "…" }), ": ", el("b", { text: nomi(me, mia.dai) }), " per ", el("b", { text: ga ? nomi(ga, mia.vuoi) : "…" }) ]),
+      var prR = S.pr && S.pr[mia.n]; M.propFine = prR != null ? Date.now() + prR : null; M.propTx = el("span", { class: "mc-att-t" }); tempoProp(M);   // ⏱️ (20 dic 2026) quanto manca alla risposta
+      b.appendChild(el("div", { class: "mc-att" }, [ el("p", { class: "mc-riass attesa" }, [ "⏳ Hai proposto a ", el("b", { text: ga ? ga.nome : "…" }), ": " ].concat(nomiVs(M, me, mia.dai), [ " per " ], ga ? nomiVs(M, ga, mia.vuoi) : [ el("b", { text: "…" }) ], [ M.propTx ])),
         el("button", { class: "mc-mini sc-chiudi", text: "✕ Ritira", "aria-label": "Ritira la proposta", onclick: function () { cb.onScambio({ a: "ritira", n: mia.n }); } }) ]));
       b.classList.add("su", "att"); return barraSu(M);   // ✅ (27 nov 2026: sopra la riga dei pronti, che resta in fondo)
     }
@@ -15111,14 +15133,16 @@
     if (M.pop && (!p || M.pop.n !== p.n)) { if (M.pop.nodo.parentNode) M.pop.nodo.parentNode.removeChild(M.pop.nodo); M.pop = null; }
     if (!p || M.pop) return;
     var da = trova(vm.giocatori, p.da); if (!da) return;
-    function righe(gg, keys) { return keys.map(function (kk) { var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (!c) return null; var ru = FANTA_RUOLI[c.ruolo] || {}; return el("div", { class: "mc-pop-c" }, [ el("i", { class: "as-rb-" + c.ruolo, text: ru.breve || "" }), el("b", { text: nomeCampo(c.nome) }), el("small", { text: c.squadra + (avversariDi(c.squadra) ? " · 🆚 " + avversariDi(c.squadra) : "") + " · quotazione " + valoreMostrato(c) }) ]); }); }
+    function righe(gg, keys) { return keys.map(function (kk) { var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (!c) return null; var ru = FANTA_RUOLI[c.ruolo] || {}; return el("div", { class: "mc-pop-c" }, [ el("i", { class: "as-rb-" + c.ruolo, text: ru.breve || "" }), el("b", { text: nomeCampo(c.nome) }), el("small", { class: "mc-pop-vs", "data-alt": JSON.stringify(vsMerc(M, c.squadra, true).slice(1).map(function (x) { return x + " · quotazione " + valoreMostrato(c); })), text: (vsMerc(M, c.squadra, true)[0] || c.squadra) + " · quotazione " + valoreMostrato(c) }) ]); }); }
     var nodo = el("div", { class: "mc-pop" }, [ el("div", { class: "mc-pop-in" }, [
       el("div", { class: "mc-pop-t" }, [ imgAv(el, "sc-faccia", cfgDi(da.nome, da.omino)), el("b", { text: da.nome + " ti propone uno scambio" }) ]),
       el("small", { class: "mc-pop-et", text: "Ti dà" }) ].concat(righe(da, p.dai)).concat([ el("small", { class: "mc-pop-et", text: "Vuole" }) ]).concat(righe(me, p.vuoi)).concat([
       el("div", { class: "mc-pop-tasti" }, [ el("button", { class: "btn btn-rosso mc-no", text: "❌ Rifiuta", onclick: function () { cb.onScambio({ a: "rifiuta", n: p.n }); } }), el("button", { class: "btn btn-verde sc-ok", text: "✅ Accetta", onclick: function () { cb.onScambio({ a: "accetta", n: p.n }); } }) ]) ])) ]);
     M.s.appendChild(nodo); M.pop = { n: p.n, nodo: nodo };
+    [].forEach.call(nodo.querySelectorAll(".mc-pop-vs"), function (sm) { var alt = JSON.parse(sm.getAttribute("data-alt") || "[]"); if (alt.length && sm.scrollWidth > sm.clientWidth + 1) sm.textContent = alt[0]; });   // 🆚 (le altre giornate solo se ci stanno: se no solo la prossima)
     if (!M.visti[p.n]) { M.visti[p.n] = 1; vibra(60); }
   }
+  function tempoProp(M) { if (!M.propTx) return; var r = M.propFine ? Math.max(0, Math.ceil((M.propFine - Date.now()) / 1000)) : null; var tx = r != null ? " · risponde entro " + r + " s" : ""; if (M.propTx.textContent !== tx) M.propTx.textContent = tx; }
   function tempoMerc(M) { var r = Math.max(0, Math.ceil((M.fine - Date.now()) / 1000)); M.tempo.textContent = "⏱ " + Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2); M.tempo.classList.toggle("poco", r <= 20); }
   function testaMerc(M) {   // il tasto in alto per intero; se non ci sta, corto; se ancora non ci sta, senza il titolo
     var T = M.capo && M.capo.parentNode, p = M.capo && M.capo.querySelector(".mc-piu"); if (!T || !p) return;
@@ -15659,7 +15683,7 @@
         if ((botFantaOn() || st.trova) && !g.bot && !g.sost && st.fase !== "fine") { var bS = prendiBotFanta(1, nomiInPartita(st))[0]; if (bS) g.sost = { id: bS.id, nome: bS.nome, liv: bS.livello }; }   // 🤖 (pezzo 3) un Bot gioca al suo posto finché non torna
         if (st.fase === "asta" && verifica()) return;
         if (st.fase === "busta" && bustaFPiena()) return chiudiBustaF();   // ✉️ (chi se n'è andato non scrive: se mancava solo lui si aprono)
-        if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
+        if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); if (x.a === id) esitoSc(x, false, true, null, "Scambio annullato: " + g.nome + " è uscito dalla partita"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
         bd();
       },
       onMsg: function (id, m) {
@@ -15791,7 +15815,7 @@
       st.scadenza = null;
       if (f === "esito") { bd(); return TM.dopo(prossima, ms); }
       if (f === "scambi" && st.scambi) {   // 🔄 il mercato riprende (almeno 30 secondi), con le proposte di prima
-        var rs = Math.max(30000, ms); st.scambi.fine = Date.now() + rs; st.scambi.h = IO; st.scambi.pronti = (st.scambi.pronti || []).filter(function (x) { return x !== IO; }); TM.dopo(fineScambi, rs); return bd();   // (✅ i pronti e 📋 le proposte restano)
+        var rs = Math.max(30000, ms); st.scambi.fine = Date.now() + rs; st.scambi.h = IO; (st.scambi.prop || []).forEach(function (p) { scadeProp(p.n, PROP_MS); }); st.scambi.pronti = (st.scambi.pronti || []).filter(function (x) { return x !== IO; }); TM.dopo(fineScambi, rs); return bd();   // (✅ i pronti e 📋 le proposte restano)
       }
       if ((f === "busta" || f === "apri" || f === "ruota") && st.mazzo.length) {   // ✉️ la busta si riapre da capo (le offerte segrete non si ricordano)
         var cB = st.mazzo[0]; st.bustaF = st.apri = st.ruota = st.esito = null;
@@ -15980,23 +16004,56 @@
     // partita, che ha «⚽ Inizia la giornata». Chi propone uno scambio non è più pronto (vuole ancora scambiare). 📋 S.storia: tutte le proposte della
     // partita ({ n, da, a, dai, vuoi, s }; s = "in" in corso, "ok" accettata, "no" rifiutata, "rit" ritirata, "via" non più valida), per la pagina «Le proposte»
     function statoProp(n, stato) { (st.scambi.storia || []).forEach(function (x) { if (x.n === n && x.s === "in") x.s = stato; }); }
+    // 🚫 PROPOSTE CHE NON POSSONO PIÙ ARRIVARE (20 dic 2026, il proprietario: «ho mandato un'offerta a un mio amico per dei giocatori. Lui quei giocatori però li
+    // aveva appena tolti facendo uno scambio e quindi a lui la proposta non è mai arrivata, solo che a me faceva aspettare. Dobbiamo trovare un modo per
+    // risolvere»). Lo decide chi tiene la partita e chi ha proposto legge una riga chiara (avvisoMerc), poi ne può fare un'altra: la proposta che arriva quando
+    // i calciatori non ci sono più, quelle con gli stessi calciatori di uno scambio appena fatto (anche due proposte incrociate), chi esce. ⏱️ E nessuno aspetta
+    // per sempre: una proposta senza risposta si chiude da sola dopo PROP_MS (chi ha proposto vede quanto manca; online i millisecondi, mai l'ora)
+    var PROP_MS = 45000;   // (st.scambi.pf: n → l'ora di chi tiene la partita in cui scade; nella foto vanno solo i millisecondi che mancano, propResta)
+    function motivoProp(p) {
+      var ga = perId(st, p.da), gb = perId(st, p.a);
+      function mancano(gg, l) { return (l || []).filter(function (k) { return !(gg && gg.kit.some(function (c) { return chiaveKit(c) === k; })); }).map(function (k) { return nomeCampo(String(k).split("|")[0]); }); }
+      if (gb && gb.via) return "Scambio annullato: " + gb.nome + " è uscito dalla partita";
+      var lb = mancano(gb, p.vuoi), la = mancano(ga, p.dai);
+      if (lb.length) return "Scambio annullato: " + (gb ? gb.nome : "l'altro") + " non ha più " + elencoNomi(lb);
+      if (la.length) return "Scambio annullato: non hai più " + elencoNomi(la);
+      return null;
+    }
+    function scadeProp(n, ms) {
+      var S0 = st.scambi; (S0.pf = S0.pf || {})[n] = Date.now() + ms;
+      setTimeout(function () {
+        if (st.morto || st.scambi !== S0 || st.fase !== "scambi") return;
+        var p = S0.prop.filter(function (x) { return x.n === n; })[0]; if (!p) return;
+        S0.prop = S0.prop.filter(function (x) { return x !== p; }); statoProp(n, "via");
+        var gb = perId(st, p.a); esitoSc(p, false, true, null, "Scambio annullato: " + (gb ? gb.nome : "l'altro") + " non ha risposto in tempo"); bd();
+      }, ms);
+    }
+    function esitoSc(p, ok, perso, r, mot) {   // (lo stesso di scambioO, per chi esce e per le proposte che scadono)
+      var S = st.scambi, ga = perId(st, p.da), gb = perId(st, p.a);
+      S.esiti.push({ n: ++S.nf, ok: ok, perso: !!perso, da: p.da, a: p.a, na: ga ? ga.nome : "", nb: gb ? gb.nome : "", ca: [], cb: [], kd: p.dai, kv: p.vuoi, mot: mot || null });
+      if (S.esiti.length > 8) S.esiti.shift();
+    }
     // una mossa (m.a): proponi (con, dai, vuoi), ritira (n), accetta (n), rifiuta (n); chi tiene la partita: fine, piu
     function scambioO(id, m) {
       var S = st.scambi, g = perId(st, id); if (st.fase !== "scambi" || !S || !m || !g) return;
       function chiavi(gg, l) { return Array.isArray(l) ? l.filter(function (k, i) { return typeof k === "string" && l.indexOf(k) === i && gg.kit.some(function (c) { return chiaveKit(c) === k; }); }) : []; }
       function nc(c) { return nomeCampo(c.nome); }
-      function esito(p, ok, perso, r) {
+      function esito(p, ok, perso, r, mot) {
         var ga = perId(st, p.da), gb = perId(st, p.a);
-        S.esiti.push({ n: ++S.nf, ok: ok, perso: !!perso, da: p.da, a: p.a, na: ga ? ga.nome : "", nb: gb ? gb.nome : "", ca: r ? r.va.map(nc) : [], cb: r ? r.vb.map(nc) : [], kd: p.dai, kv: p.vuoi });
+        S.esiti.push({ n: ++S.nf, ok: ok, perso: !!perso, da: p.da, a: p.a, na: ga ? ga.nome : "", nb: gb ? gb.nome : "", ca: r ? r.va.map(nc) : [], cb: r ? r.vb.map(nc) : [], kd: p.dai, kv: p.vuoi, mot: mot || null });
         if (S.esiti.length > 8) S.esiti.shift();
       }
       var a = m.a;
       if (a === "proponi") {
-        var gc = perId(st, m.con); if (!gc || gc.via || m.con === id) return bd();
+        var gc = perId(st, m.con); if (!gc || m.con === id) return bd();
+        var pp = { da: id, a: m.con, dai: Array.isArray(m.dai) ? m.dai : [], vuoi: Array.isArray(m.vuoi) ? m.vuoi : [] };
+        // 🚫 (20 dic 2026) la proposta non si può più fare (l'altro ha appena scambiato quei calciatori, o è uscito): prima spariva in silenzio, ora
+        // chi l'ha mandata legge perché («Scambio annullato: Giulia non ha più Baturina») e ne può fare un'altra
+        if (gc.via) { esito(pp, false, true, null, "Scambio annullato: " + gc.nome + " è uscito dalla partita"); return bd(); }
         var dai = chiavi(g, m.dai), vuoi = chiavi(gc, m.vuoi);
-        if (!vuoi.length || dai.length !== (m.dai || []).length || vuoi.length !== (m.vuoi || []).length || !scambioValido(g, gc, dai, vuoi).ok) return bd();
+        if (!vuoi.length || dai.length !== pp.dai.length || vuoi.length !== pp.vuoi.length || !scambioValido(g, gc, dai, vuoi).ok) { esito(pp, false, true, null, motivoProp(pp) || "Scambio annullato: non si può più fare"); return bd(); }
         S.prop = S.prop.filter(function (p) { if (p.da === id) { statoProp(p.n, "rit"); return false; } return true; });   // (una proposta a testa: la nuova prende il posto di quella di prima, che risulta ritirata)
-        S.prop.push({ n: ++S.n, da: id, a: m.con, dai: dai, vuoi: vuoi });
+        S.prop.push({ n: ++S.n, da: id, a: m.con, dai: dai, vuoi: vuoi }); scadeProp(S.n, PROP_MS);   // ⏱️
         if (!S.storia) S.storia = [];
         S.storia.push({ n: S.n, da: id, a: m.con, dai: dai, vuoi: vuoi, s: "in" }); if (S.storia.length > STORIA_MAX) S.storia.shift();   // 📋
         S.pronti = (S.pronti || []).filter(function (x) { return x !== id; });   // ✅ (vuole ancora scambiare: non è più pronto)
@@ -16007,10 +16064,10 @@
       else if (a === "accetta") {
         var pa = S.prop.filter(function (p) { return p.n === m.n && p.a === id; })[0]; if (!pa) return bd();
         var gd = perId(st, pa.da); S.prop = S.prop.filter(function (p) { return p !== pa; });
-        if (!gd || gd.via || chiavi(gd, pa.dai).length !== pa.dai.length || chiavi(g, pa.vuoi).length !== pa.vuoi.length || !scambioValido(gd, g, pa.dai, pa.vuoi).ok) { statoProp(pa.n, "via"); esito(pa, false, true); return bd(); }
+        if (!gd || gd.via || chiavi(gd, pa.dai).length !== pa.dai.length || chiavi(g, pa.vuoi).length !== pa.vuoi.length || !scambioValido(gd, g, pa.dai, pa.vuoi).ok) { statoProp(pa.n, "via"); esito(pa, false, true, null, motivoProp(pa) || "Scambio annullato: non si può più fare"); return bd(); }
         var r = faiScambio(gd, g, pa.dai, pa.vuoi); statoProp(pa.n, "ok"); esito(pa, true, false, r);
         var via = {}; pa.dai.concat(pa.vuoi).forEach(function (k) { via[k] = 1; });   // (le altre proposte con quei calciatori non valgono più)
-        S.prop = S.prop.filter(function (p) { if (p.dai.concat(p.vuoi).some(function (k) { return via[k]; })) { statoProp(p.n, "via"); esito(p, false, true); return false; } return true; });
+        S.prop = S.prop.filter(function (p) { if (p.dai.concat(p.vuoi).some(function (k) { return via[k]; })) { statoProp(p.n, "via"); esito(p, false, true, null, motivoProp(p)); return false; } return true; });   // (🚫 con la scritta di chi non ha più chi)
       }
       else if (a === "fine") { if (id === IO) return fineScambi(); return; }
       else if (a === "piu") { if (id !== IO) return; S.fine = Math.max(S.fine, Date.now()) + SCAMBI_PIU; TM.dopo(fineScambi, S.fine - Date.now()); }
@@ -16234,6 +16291,7 @@
     return { icona: "🦉", titolo: "Il gufo della serata", chi: elencoNomi(top.map(function (id) { return nomeDi(st, id); })), dett: n === 1 ? "1 gufata riuscita" : numIt(n) + " gufate riuscite" };
   }
   function titoliConGufo(st) { var g = gufoDellaSerata(st), l = st.titoli || []; return g ? [g].concat(l) : l; }
+  function propResta(S) { var o = {}, F = (S && S.pf) || {}; ((S && S.prop) || []).forEach(function (p) { if (F[p.n]) o[p.n] = Math.max(0, F[p.n] - Date.now()); }); return o; }   // ⏱️ (20 dic 2026) quanto manca a ogni proposta
   function vmFanta(st) {
     var a = st.asta, e = st.esito;
     return {
@@ -16263,7 +16321,7 @@
       ruota: st.fase === "ruota" && st.ruota ? { n: st.ruota.n, carta: st.ruota.carta, nCarta: st.ruota.nCarta, ids: st.ruota.ids, nomi: st.ruota.nomi, vince: st.ruota.vince, piano: st.ruota.piano, parte: st.ruota.parte, dur: RUOTA_MS, resta: Math.max(0, st.ruota.fine - Date.now()), massimo: st.ruota.massimo || 0 } : null,
       restano: st.mazzo ? st.mazzo.length : 0, presi: postiPresi(st.giocatori),
       coppie: st.vs && st.giornata && st.coppie ? st.coppie : null,   // 🆚 le partite già sorteggiate (solo con l'opzione accesa)
-      scambi: st.fase === "scambi" && st.scambi ? { resta: Math.max(0, st.scambi.fine - Date.now()), durata: st.scambi.durata, prop: st.scambi.prop, esiti: st.scambi.esiti, nf: st.scambi.nf, coppie: st.coppie || null, pronti: st.scambi.pronti || [], h: st.scambi.h, storia: (st.scambi.storia || []).slice(-STORIA_MAX).reverse() } : null,   // (✅ h: chi tiene la partita, che non conta tra i pronti; 📋 le proposte, le più recenti per prime)   // 🔄 (i millisecondi che mancano, non l'ora; le partite della giornata)
+      scambi: st.fase === "scambi" && st.scambi ? { resta: Math.max(0, st.scambi.fine - Date.now()), durata: st.scambi.durata, prop: st.scambi.prop, pr: propResta(st.scambi), esiti: st.scambi.esiti, nf: st.scambi.nf, coppie: st.coppie || null, pronti: st.scambi.pronti || [], h: st.scambi.h, storia: (st.scambi.storia || []).slice(-STORIA_MAX).reverse() } : null,   // (✅ h: chi tiene la partita, che non conta tra i pronti; 📋 le proposte, le più recenti per prime)   // 🔄 (i millisecondi che mancano, non l'ora; le partite della giornata)
       nomiChi: st.nomiChi ? 1 : 0,   // 🏷️
       ban: st.ban === false ? 0 : 1,   // 🎙️
       ovrAsta: st.ovrAsta ? 1 : 0,   // ⭐
