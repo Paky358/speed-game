@@ -1,0 +1,201 @@
+#cloud-config
+# =====================================================================
+#  REVEL HOUSE - l'ufficio postale delle partite online (broker MQTT)
+#  Il proprietario incolla TUTTO questo testo nel riquadro
+#  "Cloud config" (o "User data") quando crea il server (Ubuntu 24.04).
+#  Il server si installa da solo: nessuno deve entrarci.
+#  Qui dentro non c'e' nessuna password ne' chiave: e' pubblico.
+#  Spiegazione per intero: docs/server.md
+# =====================================================================
+timezone: Europe/Rome
+package_update: true
+package_upgrade: true
+packages:
+  - mosquitto
+  - caddy
+  - ufw
+  - unattended-upgrades
+  - curl
+
+write_files:
+  # ---- l'ufficio postale (Mosquitto): solo dentro il server, dietro il lucchetto https di Caddy ----
+  - path: /etc/revel/mosquitto.conf
+    content: |
+      pid_file /run/mosquitto/mosquitto.pid
+      persistence false
+      log_dest file /var/log/mosquitto/mosquitto.log
+      log_type error
+      log_type warning
+      connection_messages false
+      per_listener_settings false
+      allow_anonymous true
+      acl_file /etc/mosquitto/revel.acl
+      max_packet_size 262144
+      max_inflight_messages 50
+      max_queued_messages 1000
+      sys_interval 10
+      set_tcp_nodelay true
+      # (la porta 9001 la chiude il muro: da fuori si entra solo da Caddy, porta 443)
+      listener 9001
+      protocol websockets
+      max_connections 30000
+
+  # ---- cosa possono fare i telefoni: SOLO i canali di Revel House (+ leggere quanti sono collegati) ----
+  - path: /etc/mosquitto/revel.acl
+    content: |
+      topic readwrite seratagiochi/v1/#
+      topic read $SYS/broker/clients/connected
+      topic read $SYS/broker/uptime
+      topic read $SYS/broker/load/#
+
+  # ---- il lucchetto https (Caddy prende da solo il certificato gratuito) ----
+  - path: /etc/revel/Caddyfile
+    content: |
+      mqtt.revelhouse.it {
+        handle /mqtt {
+          reverse_proxy 127.0.0.1:9001
+        }
+        handle /stato.json {
+          header Access-Control-Allow-Origin *
+          header Cache-Control no-store
+          root * /var/www/revel
+          file_server
+        }
+        handle {
+          header Access-Control-Allow-Origin *
+          respond "Revel House: ufficio postale acceso" 200
+        }
+      }
+
+  # ---- prima che il nome porti qui: una pagina semplice senza lucchetto (cosi' non si sprecano tentativi del certificato) ----
+  - path: /etc/revel/Caddyfile-attesa
+    content: |
+      :80 {
+        respond "Revel House: aspetto il nome mqtt.revelhouse.it" 200
+      }
+
+  # ---- piu' collegamenti insieme (ogni telefono ne apre 2-3) ----
+  - path: /etc/sysctl.d/90-revel.conf
+    content: |
+      fs.file-max = 1000000
+      net.core.somaxconn = 8192
+      net.ipv4.tcp_max_syn_backlog = 8192
+      net.ipv4.ip_local_port_range = 10000 65000
+      net.ipv4.tcp_tw_reuse = 1
+      net.ipv4.tcp_keepalive_time = 300
+  - path: /etc/systemd/system/mosquitto.service.d/revel.conf
+    content: |
+      [Service]
+      LimitNOFILE=200000
+      Restart=always
+      RestartSec=2
+  - path: /etc/systemd/system/caddy.service.d/revel.conf
+    content: |
+      [Service]
+      LimitNOFILE=400000
+      Restart=always
+      RestartSec=2
+
+  # ---- aggiornamenti di sicurezza da soli; se serve riavviare, alle 5:30 di notte ----
+  - path: /etc/apt/apt.conf.d/52revel
+    content: |
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "05:30";
+
+  # ---- la pagina dello stato: https://mqtt.revelhouse.it/stato.json (ogni 15 secondi) ----
+  - path: /usr/local/bin/revel-stato
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      mkdir -p /var/www/revel
+      while true; do
+        L=$(cut -d' ' -f1-3 /proc/loadavg)
+        MEM=$(free -m | awk '/Mem:/{printf "%d", $3*100/$2}')
+        DISCO=$(df -P / | awk 'NR==2{gsub("%","",$5); print $5}')
+        CONN=$(ss -Htn state established '( sport = :443 )' | wc -l)
+        MQ=$(systemctl is-active mosquitto)
+        CA=$(systemctl is-active caddy)
+        REG=$(cat /etc/mosquitto/revel.versione 2>/dev/null || echo base)
+        printf '{"ora":"%s","processori":%s,"carico":"%s","memoria_pct":%s,"disco_pct":%s,"collegamenti":%s,"ufficio":"%s","lucchetto":"%s","regole":"%s"}\n' \
+          "$(date +%FT%T%z)" "$(nproc)" "$L" "$MEM" "$DISCO" "$CONN" "$MQ" "$CA" "$REG" > /var/www/revel/stato.tmp
+        mv /var/www/revel/stato.tmp /var/www/revel/stato.json
+        sleep 15
+      done
+  - path: /etc/systemd/system/revel-stato.service
+    content: |
+      [Unit]
+      Description=Revel House: pagina dello stato
+      [Service]
+      ExecStart=/usr/local/bin/revel-stato
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+
+  # ---- le regole dei canali si aggiornano da sole dal progetto (file server/regole-ufficio.txt su master) ----
+  # Solo righe "topic read|write|readwrite <canale>": niente altro passa. Se il file e' strano si tiene quello di prima.
+  - path: /usr/local/bin/revel-regole
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      URL="https://raw.githubusercontent.com/Paky358/speed-game/master/server/regole-ufficio.txt"
+      T=$(mktemp)
+      curl -fsS --max-time 20 "$URL" -o "$T" || { rm -f "$T"; exit 0; }
+      tr -d '\r' < "$T" | grep -vE '^[[:space:]]*(#.*)?$' > "$T.r"
+      if grep -qvE '^topic (read|write|readwrite) [A-Za-z0-9/_#+$.-]+$' "$T.r"; then rm -f "$T" "$T.r"; exit 0; fi
+      grep -qx 'topic readwrite seratagiochi/v1/#' "$T.r" || { rm -f "$T" "$T.r"; exit 0; }
+      if ! cmp -s "$T.r" /etc/mosquitto/revel.acl; then
+        cp "$T.r" /etc/mosquitto/revel.acl
+        chmod 644 /etc/mosquitto/revel.acl
+        sha1sum "$T.r" | cut -c1-8 > /etc/mosquitto/revel.versione
+        systemctl kill -s HUP mosquitto
+      fi
+      rm -f "$T" "$T.r"
+  - path: /etc/systemd/system/revel-regole.service
+    content: |
+      [Unit]
+      Description=Revel House: regole dei canali dal progetto
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/revel-regole
+  - path: /etc/systemd/system/revel-regole.timer
+    content: |
+      [Unit]
+      Description=Revel House: regole dei canali ogni 10 minuti
+      [Timer]
+      OnBootSec=2min
+      OnUnitActiveSec=10min
+      [Install]
+      WantedBy=timers.target
+
+  # ---- il lucchetto parte quando mqtt.revelhouse.it porta davvero a questo server ----
+  - path: /usr/local/bin/revel-aspetta-dns
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}')
+      for i in $(seq 1 5760); do
+        resolvectl flush-caches 2>/dev/null
+        if getent ahostsv4 mqtt.revelhouse.it | awk '{print $1}' | grep -qx "$IP"; then
+          sleep 20
+          cp /etc/revel/Caddyfile /etc/caddy/Caddyfile
+          systemctl restart caddy
+          echo "dns ok $(date)" > /var/www/revel/dns.txt
+          exit 0
+        fi
+        sleep 30
+      done
+  - path: /etc/systemd/system/revel-aspetta-dns.service
+    content: |
+      [Unit]
+      Description=Revel House: aspetto il nome mqtt.revelhouse.it
+      After=network-online.target
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/revel-aspetta-dns
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - [bash, -c, "exec >>/var/log/revel-installa.log 2>&1; set -x; sysctl --system; mkdir -p /var/www/revel; cp /etc/revel/mosquitto.conf /etc/mosquitto/mosquitto.conf; cp /etc/revel/Caddyfile-attesa /etc/caddy/Caddyfile; echo base > /etc/mosquitto/revel.versione; chmod 644 /etc/mosquitto/revel.acl /etc/mosquitto/revel.versione; systemctl daemon-reload; systemctl enable --now mosquitto; systemctl restart mosquitto; systemctl enable caddy; systemctl restart caddy; systemctl enable --now revel-stato.service revel-regole.timer revel-aspetta-dns.service; systemctl enable --now unattended-upgrades"]
+  # porte: aperte solo quelle del sito sicuro (80 e 443); tutto il resto chiuso, anche l'entrata da remoto (ssh)
+  - [bash, -c, "exec >>/var/log/revel-installa.log 2>&1; ufw default deny incoming; ufw default allow outgoing; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable; systemctl disable --now ssh.socket ssh.service || true; echo FATTO > /var/www/revel/installato.txt"]

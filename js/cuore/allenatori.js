@@ -230,13 +230,25 @@
     if (!r || M !== meseDi(ora())) return;
     var D = memDecimo(); D[gioco] = { m: M, v: r.righe.length >= 10 ? r.righe[9].p : null, t: Date.now() }; scriviL(K_DECIMO, D);
   }
+  // (20 dic 2026, prima del video) per il decimo bastano i primi dieci: niente conta di chi ho davanti (fino a 150 letture
+  // ogni 10 minuti a chi gioca alla Mini Asta). La lettura è la stessa della classifica (stessa memoria di un minuto in SGNube).
+  function primiDieci(gioco, M) {
+    var N = window.SGNube, k = gioco + "|" + M, c = cacheMese[k];
+    if (c && Date.now() - c.t < TIENI_MS) { segnaDecimo(gioco, M, c.r); return Promise.resolve(c.r); }
+    if (!N || !N.classificaCampo) return Promise.reject(new Error("offline"));
+    var L = limiti(M);
+    return N.classificaCampo("al_" + gioco, N_CLASSIFICA, { min: L.min, max: L.max, valido: valido(gioco, M) }).then(function (l) {
+      var r = { righe: l.map(function (x) { return riga(x, gioco, M); }).filter(Boolean) };
+      segnaDecimo(gioco, M, r); return r;
+    });
+  }
   function decimo(gioco) {
     gioco = gioco || "astafanta";
     try {
       var M = meseDi(ora()), d = memDecimo()[gioco], vale = d && d.m === M;
       if ((!vale || Date.now() - d.t > DECIMO_MS) && GIOCHI[gioco] && profilo() && !(Date.now() - (decimoProva[gioco] || 0) < 60000)) {
         decimoProva[gioco] = Date.now();   // (al massimo un tentativo al minuto, anche se non c'è internet)
-        setTimeout(function () { try { classifica(gioco, M).catch(function () {}); } catch (e) {} }, 0);
+        setTimeout(function () { try { primiDieci(gioco, M).catch(function () {}); } catch (e) {} }, 0);
       }
       return vale && typeof d.v === "number" ? d.v : null;
     } catch (e) { return null; }
