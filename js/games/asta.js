@@ -1236,7 +1236,7 @@
     ".mc-prop-vuota{margin:18px 8px;text-align:center;color:#a6acc8;font-size:.86rem;line-height:1.35;}.mc-pr-it{flex:none;border-radius:12px;background:#151a2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:7px 10px;font-size:.84rem;}.mc-pr-it.mio{background:#1b2140;}.mc-pr-it.in{box-shadow:inset 0 0 0 1.5px #4fd8ff;}",
     ".mc-pr-it .ri{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}.mc-pr-it .ri b{min-width:0;font-weight:900;}.mc-pr-it .st{flex:none;font-size:.74rem;font-weight:800;}.mc-pr-it.in .st{color:#4fd8ff;}.mc-pr-it.ok .st{color:#69db7c;}.mc-pr-it.no .st{color:#ff8787;}.mc-pr-it.rit .st,.mc-pr-it.via .st{color:#a6acc8;}.mc-pr-it.rit,.mc-pr-it.via{opacity:.8;}",
     ".mc-pr-it .cc{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:3px;line-height:1.3;}.mc-pr-it .cc>small{width:44px;color:#a6acc8;font-size:.72rem;}.mc-pc{display:inline-flex;align-items:center;gap:4px;font-weight:800;}.mc-pc i{width:15px;height:15px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.6rem;font-weight:900;color:#0d1020;}",
-    ".mc-riass{margin:0;text-align:center;font-size:.84rem;line-height:1.3;}.mc-riass.no{color:#ffe066;font-weight:800;}.mc-riass.invito{font-size:.8rem;line-height:1.25;}.mc-riass.attesa{color:#a5d8ff;}.mc-riga{display:flex;gap:8px;}.mc-riga .sc-ok{flex:1;}.mc-annulla{flex:none;width:52px;min-height:52px;}",
+    ".mc-riass{margin:0;text-align:center;font-size:.84rem;line-height:1.3;}.mc-riass.no{color:#ffe066;font-weight:800;}.mc-riass.invito{font-size:.8rem;line-height:1.25;}.mc-riass.attesa{color:#a5d8ff;}.mc-vs{font-size:.72em;font-weight:700;opacity:.75;white-space:nowrap;}.mc-riga{display:flex;gap:8px;}.mc-riga .sc-ok{flex:1;}.mc-annulla{flex:none;width:52px;min-height:52px;}",
     ".mc-pop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,20,.62);}.mc-pop-in{width:100%;max-width:380px;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#151a2e;color:#fff;box-shadow:0 0 0 2px #34d17a,0 18px 40px rgba(0,0,0,.6);animation:mcPop .35s cubic-bezier(.2,1.3,.4,1);}@keyframes mcPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}",
     ".mc-pop-t{display:flex;align-items:center;gap:8px;font-size:1.05rem;}.mc-pop-et{margin-top:4px;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}.mc-pop-c{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.07);}",
     ".mc-pop-c i{grid-row:1/3;font-style:normal;font-size:.6rem;font-weight:900;padding:2px 5px;border-radius:6px;color:#fff;}.mc-pop-c small{font-size:.7rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.mc-pop-tasti{display:flex;gap:8px;margin-top:6px;}.mc-pop-tasti .btn{flex:1;min-height:52px;}",
@@ -15065,6 +15065,27 @@
     var o = R.getBoundingClientRect().bottom - M.barra.getBoundingClientRect().top; if (o > 0) R.style.paddingBottom = Math.ceil(o + 6) + "px";
     mcGiu(M);
   }
+  // 🆚 (20 dic 2026, il proprietario: «nello scambio inserire già il giocatore contro chi gioca, perché a volte mi arrivano le proposte e devo andarmi a
+  // cercare sotto chi gioca contro chi. Se invece c'è già il nome nello scambio, quando mi arriva la proposta già mi piace di più») contro chi gioca un
+  // calciatore, dalle partite del mercato (ci sono sempre, anche senza «🆚» all'asta). Corto: «COM vs TOR» (la prossima giornata), per la riga della
+  // scelta e per quella di chi aspetta; lungo: «COMO vs Torino», come il maxischermo, e con più giornate anche le altre («· poi Inter, Lazio»)
+  function vsMerc(M, sq, lungo) {
+    var cp = (M.vm.scambi || {}).coppie || M.vm.coppie || null; if (!cp || !cp.length || !sq) return lungo ? [] : "";
+    var avv = cp.map(function (gio) { for (var i = 0; i < gio.length; i++) { if (gio[i][0] === sq) return gio[i][1]; if (gio[i][1] === sq) return gio[i][0]; } return null; });
+    if (!avv[0]) return lungo ? [] : "";
+    if (!lungo) return sigla(sq) + " vs " + sigla(avv[0]);
+    var t = String(sq).toUpperCase() + " vs " + avv[0], poi = avv.slice(1).filter(Boolean);
+    return poi.length ? [ t + " · poi " + poi.join(", "), t ] : [ t ];   // (la versione lunga, e quella con la sola prossima se non ci sta)
+  }
+  function nomiVs(M, gg, keys) {   // «Muric COM vs TOR e Ostigard GEN vs LAZ» (il nome, poi piccolo contro chi gioca)
+    var el = M.t.el, out = [];
+    keys.forEach(function (kk, i) {
+      var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0];
+      if (i) out.push(i === keys.length - 1 ? " e " : ", ");
+      out.push(el("b", { text: c ? nomeCampo(c.nome) : "?" })); var v = c ? vsMerc(M, c.squadra) : ""; if (v) out.push(" ", el("span", { class: "mc-vs", text: v }));
+    });
+    return out;
+  }
   function barraMerc(M) {
     var el = M.t.el, cb = M.cb, vm = M.vm, S = vm.scambi || {}, io = cb.myId, me = trova(vm.giocatori, io), sel = M.sel, b = M.barra;
     svuotaNodo(b); b.classList.remove("su", "att"); if (M.rose) M.rose.style.paddingBottom = "";
@@ -15075,13 +15096,13 @@
     if (g && sel.loro.length) {
       var v = scambioValido(me, g, sel.miei, sel.loro), manca = null;
       if (!v.ok) { var serve = {}; sel.loro.forEach(function (kk) { var c = g.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (c) serve[c.ruolo] = (serve[c.ruolo] || 0) + 1; }); Object.keys(serve).forEach(function (r) { if (!manca && me.kit.filter(function (x) { return x.ruolo === r; }).length > serve[r]) manca = r; }); }
-      b.appendChild(el("p", { class: "mc-riass" + (v.ok ? "" : " no") }, v.ok ? [ "Dai ", el("b", { text: nomi(me, sel.miei) }), " · ricevi ", el("b", { text: nomi(g, sel.loro) }) ] : [ manca ? "👆 Tocca quale " + (FANTA_RUOLI[manca] || {}).nome.toLowerCase() + " dai" : v.msg ]));
+      b.appendChild(el("p", { class: "mc-riass" + (v.ok ? "" : " no") }, v.ok ? [ "Dai " ].concat(nomiVs(M, me, sel.miei), [ " · ricevi " ], nomiVs(M, g, sel.loro)) : [ manca ? "👆 Tocca quale " + (FANTA_RUOLI[manca] || {}).nome.toLowerCase() + " dai" : v.msg ]));
       // (13 nov 2026 sera: con le rose che si scorrono la mia può essere andata su) i miei da scegliere sono anche qui, come tasti
       var serveR = {}; sel.loro.forEach(function (kk) { var c = g.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (c) serveR[c.ruolo] = (serveR[c.ruolo] || 0) + 1; });
       var daScegliere = me.kit.filter(function (x) { return serveR[x.ruolo] && me.kit.filter(function (y) { return y.ruolo === x.ruolo; }).length > serveR[x.ruolo]; });
       if (daScegliere.length) b.appendChild(el("div", { class: "mc-scelta" }, daScegliere.map(function (c) {
         var kk = chiaveKit(c);
-        return el("button", { class: "mc-mini" + (sel.miei.indexOf(kk) >= 0 ? " on" : ""), onclick: function () { toccaMio(M, kk, c); } }, [ el("i", { class: "as-rb-" + c.ruolo }), " " + nomeCampo(c.nome) + " ", el("small", { text: String(valoreMostrato(c)) }) ]);
+        return el("button", { class: "mc-mini" + (sel.miei.indexOf(kk) >= 0 ? " on" : ""), onclick: function () { toccaMio(M, kk, c); } }, [ el("i", { class: "as-rb-" + c.ruolo }), " " + nomeCampo(c.nome) + " ", el("small", { text: String(valoreMostrato(c)) }) ].concat(vsMerc(M, c.squadra) ? [ " ", el("span", { class: "mc-vs", text: vsMerc(M, c.squadra) }) ] : []));
       })));
       var bp = el("button", { class: "btn btn-verde sc-ok", text: "📨 Proponi a " + g.nome, onclick: function () { if (!v.ok) return; var mossa = { a: "proponi", con: g.id, dai: sel.miei.slice(), vuoi: sel.loro.slice() }; sel.con = null; sel.loro = []; sel.miei = []; segnaSel(M); barraMerc(M); cb.onScambio(mossa); } });   // (prima si toglie la scelta: chi tiene la partita ridisegna subito)
       bp.disabled = !v.ok; b.classList.add("su");   // (sale sopra le partite)
@@ -15091,7 +15112,7 @@
     if (mia) {
       var ga = trova(vm.giocatori, mia.a);
       var prR = S.pr && S.pr[mia.n]; M.propFine = prR != null ? Date.now() + prR : null; M.propTx = el("span", { class: "mc-att-t" }); tempoProp(M);   // ⏱️ (20 dic 2026) quanto manca alla risposta
-      b.appendChild(el("div", { class: "mc-att" }, [ el("p", { class: "mc-riass attesa" }, [ "⏳ Hai proposto a ", el("b", { text: ga ? ga.nome : "…" }), ": ", el("b", { text: nomi(me, mia.dai) }), " per ", el("b", { text: ga ? nomi(ga, mia.vuoi) : "…" }), M.propTx ]),
+      b.appendChild(el("div", { class: "mc-att" }, [ el("p", { class: "mc-riass attesa" }, [ "⏳ Hai proposto a ", el("b", { text: ga ? ga.nome : "…" }), ": " ].concat(nomiVs(M, me, mia.dai), [ " per " ], ga ? nomiVs(M, ga, mia.vuoi) : [ el("b", { text: "…" }) ], [ M.propTx ])),
         el("button", { class: "mc-mini sc-chiudi", text: "✕ Ritira", "aria-label": "Ritira la proposta", onclick: function () { cb.onScambio({ a: "ritira", n: mia.n }); } }) ]));
       b.classList.add("su", "att"); return barraSu(M);   // ✅ (27 nov 2026: sopra la riga dei pronti, che resta in fondo)
     }
@@ -15102,12 +15123,13 @@
     if (M.pop && (!p || M.pop.n !== p.n)) { if (M.pop.nodo.parentNode) M.pop.nodo.parentNode.removeChild(M.pop.nodo); M.pop = null; }
     if (!p || M.pop) return;
     var da = trova(vm.giocatori, p.da); if (!da) return;
-    function righe(gg, keys) { return keys.map(function (kk) { var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (!c) return null; var ru = FANTA_RUOLI[c.ruolo] || {}; return el("div", { class: "mc-pop-c" }, [ el("i", { class: "as-rb-" + c.ruolo, text: ru.breve || "" }), el("b", { text: nomeCampo(c.nome) }), el("small", { text: c.squadra + (avversariDi(c.squadra) ? " · 🆚 " + avversariDi(c.squadra) : "") + " · quotazione " + valoreMostrato(c) }) ]); }); }
+    function righe(gg, keys) { return keys.map(function (kk) { var c = gg.kit.filter(function (x) { return chiaveKit(x) === kk; })[0]; if (!c) return null; var ru = FANTA_RUOLI[c.ruolo] || {}; return el("div", { class: "mc-pop-c" }, [ el("i", { class: "as-rb-" + c.ruolo, text: ru.breve || "" }), el("b", { text: nomeCampo(c.nome) }), el("small", { class: "mc-pop-vs", "data-alt": JSON.stringify(vsMerc(M, c.squadra, true).slice(1).map(function (x) { return x + " · quotazione " + valoreMostrato(c); })), text: (vsMerc(M, c.squadra, true)[0] || c.squadra) + " · quotazione " + valoreMostrato(c) }) ]); }); }
     var nodo = el("div", { class: "mc-pop" }, [ el("div", { class: "mc-pop-in" }, [
       el("div", { class: "mc-pop-t" }, [ imgAv(el, "sc-faccia", cfgDi(da.nome, da.omino)), el("b", { text: da.nome + " ti propone uno scambio" }) ]),
       el("small", { class: "mc-pop-et", text: "Ti dà" }) ].concat(righe(da, p.dai)).concat([ el("small", { class: "mc-pop-et", text: "Vuole" }) ]).concat(righe(me, p.vuoi)).concat([
       el("div", { class: "mc-pop-tasti" }, [ el("button", { class: "btn btn-rosso mc-no", text: "❌ Rifiuta", onclick: function () { cb.onScambio({ a: "rifiuta", n: p.n }); } }), el("button", { class: "btn btn-verde sc-ok", text: "✅ Accetta", onclick: function () { cb.onScambio({ a: "accetta", n: p.n }); } }) ]) ])) ]);
     M.s.appendChild(nodo); M.pop = { n: p.n, nodo: nodo };
+    [].forEach.call(nodo.querySelectorAll(".mc-pop-vs"), function (sm) { var alt = JSON.parse(sm.getAttribute("data-alt") || "[]"); if (alt.length && sm.scrollWidth > sm.clientWidth + 1) sm.textContent = alt[0]; });   // 🆚 (le altre giornate solo se ci stanno: se no solo la prossima)
     if (!M.visti[p.n]) { M.visti[p.n] = 1; vibra(60); }
   }
   function tempoProp(M) { if (!M.propTx) return; var r = M.propFine ? Math.max(0, Math.ceil((M.propFine - Date.now()) / 1000)) : null; var tx = r != null ? " · risponde entro " + r + " s" : ""; if (M.propTx.textContent !== tx) M.propTx.textContent = tx; }

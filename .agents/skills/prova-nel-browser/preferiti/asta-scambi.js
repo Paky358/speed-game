@@ -359,6 +359,47 @@
     var e = W.erroriTel ? W.erroriTel() : []; if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
     return x.join(" · ");
   } });
+  // sc7 (20 dic 2026, il proprietario: «nello scambio inserire già il giocatore contro chi gioca… quando mi arriva la proposta già mi piace di più») Online
+  //     in 3 senza «🆚» all'asta: nella scelta di Paky («Dai … · ricevi …»), nella sua riga d'attesa e nella proposta che arriva a Giulia ogni calciatore dice
+  //     contro chi gioca (la prossima giornata del mercato); nella proposta di Giulia come il maxischermo, «COMO vs Torino». Le due barre non diventano più
+  //     alte di prima di più di una riga e la proposta non esce dallo schermo. Con foto.js: W.scatta("Giulia", "proposta") e la scelta di Paky
+  COPIONE.aggiungi("sc7", { nome: "Mini Asta Fantacalcio online in 3: nello scambio accanto a ogni calciatore contro chi gioca (scelta, attesa, proposta che arriva)", fai: async function () {
+    var NOMI = ["Paky", "Giulia", "Luca"], o = await telefoni(NOMI, { formato: "fanta", scambi: true, vs: false, vsScelto: true }), P = o.P, C = o.C, x = [], iG = idDi("Giulia");
+    await asta(P, C);
+    var G = W.finestra("Giulia");
+    if (!await W.aspetta(function () { return q(P, ".mc-mia .mc-p") && q(G, ".mc-mia .mc-p"); }, 8000)) no("il mercato non arriva");
+    if (W.misuraTel) { W.misuraTel("Paky", 360, 697, 1000); W.misuraTel("Giulia", 360, 697, 1400); await W.dorme(800); }
+    var cp = ((vm(C).scambi || {}).coppie || [])[0] || []; if (!cp.length) no("il mercato non ha le partite");
+    function avv(sq) { for (var j = 0; j < cp.length; j++) { if (cp[j][0] === sq) return cp[j][1]; if (cp[j][1] === sq) return cp[j][0]; } return null; }
+    function sg(sq) { return String(sq).slice(0, 3).toUpperCase(); }
+    var cG = rosa(C, "Giulia").filter(function (y) { return y.ruolo === "C"; })[0], cP = rosa(C, "Paky").filter(function (y) { return y.ruolo === "C"; }), kG = cG.nome + "|" + cG.squadra;
+    await clic(P, iG, kG);
+    if (cP.length > 1) await clic(P, "host", cP[0].nome + "|" + cP[0].squadra);
+    var mioC = cP[0], rb = q(P, ".mc-barra .mc-riass");
+    if (!rb || !/Dai .* · ricevi /.test(rb.textContent)) no("la scelta non è pronta («" + (rb || {}).textContent + "»)");
+    var atteso = sg(cG.squadra) + " vs " + sg(avv(cG.squadra)), mio = sg(mioC.squadra) + " vs " + sg(avv(mioC.squadra));
+    if (rb.textContent.indexOf(atteso) < 0 || rb.textContent.indexOf(mio) < 0) no("nella scelta manca contro chi giocano («" + rb.textContent + "», aspettavo " + atteso + " e " + mio + ")");
+    var hRb = rb.getBoundingClientRect().height; if (hRb > 44) no("la riga della scelta è troppo alta (" + Math.round(hRb) + " px)");
+    x.push("scelta: «" + rb.textContent + "» (" + Math.round(hRb) + " px)");
+    if (W.scatta) await W.scatta("Paky", "sc7-scelta");
+    bott(P, ".mc-barra .sc-ok", /Proponi/).click();
+    if (!await W.aspetta(function () { return q(G, ".mc-pop"); }, 6000)) no("la proposta non arriva a Giulia");
+    await W.dorme(500);
+    var righe = qa(G, ".mc-pop-c small").map(function (n) { return n.textContent; });
+    var lungo = String(cG.squadra).toUpperCase() + " vs " + avv(cG.squadra), lungoMio = String(mioC.squadra).toUpperCase() + " vs " + avv(mioC.squadra);
+    if (!righe.some(function (r) { return r.indexOf(lungo) === 0; }) || !righe.some(function (r) { return r.indexOf(lungoMio) === 0; })) no("nella proposta di Giulia manca contro chi giocano (" + righe.join(" / ") + "; aspettavo " + lungo + " e " + lungoMio + ")");
+    var pin = q(G, ".mc-pop-in").getBoundingClientRect(); if (pin.top < 0 || pin.bottom > G.innerHeight) no("la proposta esce dallo schermo");
+    qa(G, ".mc-pop-c small").forEach(function (n) { if (n.scrollWidth > n.clientWidth + 1) no("una riga della proposta è tagliata («" + n.textContent + "»)"); });
+    x.push("proposta: " + righe.join(" / "));
+    if (W.scatta) await W.scatta("Giulia", "sc7-proposta");
+    var ra = q(P, ".mc-barra .mc-riass.attesa");
+    if (!ra || ra.textContent.indexOf(atteso) < 0 || ra.textContent.indexOf(mio) < 0) no("nella riga d'attesa manca contro chi giocano («" + (ra || {}).textContent + "»)");
+    x.push("attesa: «" + ra.textContent + "» (" + Math.round(ra.getBoundingClientRect().height) + " px)");
+    if (W.scatta) await W.scatta("Paky", "sc7-attesa");
+    W.clicca(G, /Rifiuta/); await W.dorme(400);
+    var e = W.erroriTel ? W.erroriTel() : []; if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
+    return x.join(" · ");
+  } });
 })();
 
 // gr1 (13 nov 2026, gli amici del proprietario: «quando fai gioca ancora le partite si ripetono… l'Atalanta gioca sempre contro la Roma»)
