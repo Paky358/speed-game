@@ -3387,7 +3387,7 @@
     Object.keys(CACHE_AV).forEach(function (k) { if (k.indexOf("arte|maglia|") === 0) delete CACHE_AV[k]; });   // (le maglie disegnate con l'anno di prima)
 
     // (i conti già fatti con i dati di prima)
-    ROSE_SA = null; OVR.scala = null; OVR_SQ = {}; XI_SQ = {}; REP_SQ = {}; REP_MED = null; FIG_URL = {}; FIG_CACHE = {}; BUSTI_URL = {}; TESTE_CACHE = {}; TESTE_N = 0; COPPIE_ORA = null;
+    ROSE_SA = null; OVR.scala = null; OVR_SQ = {}; XI_SQ = {}; REP_SQ = {}; REP_MED = null; FIG_URL = {}; FIG_CACHE = {}; BUSTI_URL = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; COPPIE_ORA = null;
     STAG_ATT = id;
   }
   // 📅 la scritta dell'anno («⚽ Serie A 2017-18»): all'asta e nella giornata, così si capisce subito che anno è (niente con la stagione di oggi)
@@ -5817,13 +5817,36 @@
     var cima = righe - vis;   // (la riga più in alto in vista: si parte dal fondo)
     function sali(r) { cima = r; tela.style.transform = "translateY(" + (-cima * (rh + GAP)) + "px)"; }
     tela.style.transition = "none"; sali(cima); void tela.offsetWidth; tela.style.transition = "";
-    var FIGS = {};
+    var FIGS = {}, ATT = {};   // (ATT: le figurine che aspettano la loro foto in preparazione)
     function figurina(c) {   // (l'immagine arriva quando esce la rosa: cinque alla volta, il telefono non si ferma)
       var img = el("img", { class: "cr-fimg", alt: nomeCampo(c.nome) }); img.__c = c; return img;
     }
+    // 🎞️ (20 dic 2026, gli scatti, il proprietario: «ogni tanto frame lag») prima, quando la carta saliva, le sue figurine si disegnavano
+    // e diventavano foto tutte nello stesso fotogramma (fino a 0,7 s fermi col processore rallentato). Ora si preparano prima, nell'ordine
+    // in cui escono, una ogni 30 ms (prepara); la foto si fa da sola, fuori dal disegno (toBlob). Quelle che al momento della carta non sono
+    // ancora pronte si fanno una per fotogramma, prima delle altre (urgenti): mai tutte insieme.
+    var URG = [];
+    function chiaveFig(img) { var c = img.__c; return c.nome + "|" + c.squadra + "|" + figW; }
+    function faiFig(img) {
+      var c = img.__c, kk = chiaveFig(img); if (FIGS[kk] !== undefined) return;
+      var cv = null; try { cv = figurinaCanvas(c, valoreMostrato(c), figW); } catch (e) {}
+      function arrivata(u) { FIGS[kk] = u; var l = ATT[kk] || []; delete ATT[kk]; l.forEach(mettiFig); }
+      function dati() { try { return cv ? cv.toDataURL("image/png") : null; } catch (e) { return null; } }
+      if (cv && cv.toBlob && window.URL && URL.createObjectURL) { FIGS[kk] = false; cv.toBlob(function (b) { arrivata(b ? URL.createObjectURL(b) : dati()); }, "image/png"); }
+      else arrivata(dati());
+    }
+    function pompaUrg() {   // (una per fotogramma)
+      if (!URG.length) return; if (!vivoRivela(R)) { URG = []; return; }
+      var img = URG.shift(); faiFig(img);
+      if (URG.length) requestAnimationFrame(pompaUrg);
+    }
     function disegnaFig(img) {
-      var c = img.__c, k = c.nome + "|" + c.squadra + "|" + figW;
-      if (FIGS[k] === undefined) { var cv = null; try { cv = figurinaCanvas(c, valoreMostrato(c), figW); FIGS[k] = cv ? cv.toDataURL("image/png") : null; } catch (e) { FIGS[k] = null; } }
+      var k = chiaveFig(img);
+      if (FIGS[k] === undefined || FIGS[k] === false) { (ATT[k] = ATT[k] || []).push(img); if (FIGS[k] === undefined) { if (URG.push(img) === 1) requestAnimationFrame(pompaUrg); } return; }   // (la sua foto arriva tra un attimo)
+      mettiFig(img);
+    }
+    function mettiFig(img) {
+      var c = img.__c, k = chiaveFig(img);
       if (FIGS[k]) img.src = FIGS[k]; else { var t = el("b", { class: "cr-fnome", text: nomeCampo(c.nome) + " " + valoreMostrato(c) }); if (img.parentNode) img.parentNode.replaceChild(t, img); }   // (se la figurina non si disegna: il nome e la quotazione)
     }
     var carte = ordine.map(function (r, k) {
@@ -5840,6 +5863,11 @@
       return { nodo: nodo, riga: riga, ultima: k === n - 1, figs: [].slice.call(form.querySelectorAll("img")) };
     });
     var k = 0;
+    var daFare = []; carte.forEach(function (c) { c.figs.forEach(function (img) { daFare.push(img); }); });
+    (function prepara() {   // (le figurine preparate prima: una ogni 30 ms, nell'ordine in cui escono)
+      if (!vivoRivela(R) || R.saltato || !daFare.length) return;
+      faiFig(daFare.shift()); setTimeout(prepara, 30);
+    })();
     function prossima() {
       if (!vivoRivela(R) || R.saltato) return;
       if (k >= carte.length) return R.dopo(CR_FINE, function () { if (vivoRivela(R) && !R.saltato) poi(); });
@@ -7232,7 +7260,19 @@
     var fs = Math.max(9, Math.min(pcLargo() ? 36 : pag.classList.contains("maxi") ? 30 : pag.classList.contains("grande") ? 23 : 17.5, Math.floor((c.clientWidth - 3) / Math.max(1, lw) * 2) / 2));
     if (pag.__pvf !== fs) { pag.__pvf = fs; pag.style.setProperty("--pvf", fs + "px"); }
     nomiPv(pag);
-    [].forEach.call(pag.querySelectorAll(".st-pv-ic"), function (e) { e.style.fontSize = ""; e.style.whiteSpace = ""; var f = parseFloat(getComputedStyle(e).fontSize) || 10; while (e.scrollWidth > e.clientWidth + 1 && f > 9) { f -= 0.5; e.style.fontSize = f + "px"; } if (e.scrollWidth > e.clientWidth + 1) e.style.whiteSpace = "normal"; });   // (🧾 tanti simboli: prima tutti un po' più piccoli, poi a capo; mai tagliati)   // (bonus e malus: tutti visibili)
+    // 🎞️ (20 dic 2026, gli scatti all'apertura delle pagelle) prima ogni casella si rimpiccioliva di mezzo pixel alla volta e a ogni passo
+    // il telefono rifaceva tutta la pagina (centinaia di volte). Ora si misurano tutte insieme: la misura giusta si calcola in proporzione
+    // (il testo è largo in proporzione al carattere) e si ricontrolla tutte insieme, di mezzo pixel, finché serve.
+    var ic = [].slice.call(pag.querySelectorAll(".st-pv-ic")), ff = [];
+    ic.forEach(function (e) { e.style.fontSize = ""; e.style.whiteSpace = ""; });
+    ic.forEach(function (e, i) { var f = parseFloat(getComputedStyle(e).fontSize) || 10, sw = e.scrollWidth, cw = e.clientWidth; ff[i] = sw > cw + 1 && f > 9 ? Math.max(9, Math.min(f - 0.5, Math.floor(f * cw / sw * 2) / 2)) : 0; });
+    ic.forEach(function (e, i) { if (ff[i]) e.style.fontSize = ff[i] + "px"; });
+    for (var giri = 0; giri < 6; giri++) {
+      var ancora = ic.map(function (e, i) { return ff[i] && ff[i] > 9 && e.scrollWidth > e.clientWidth + 1; });
+      if (ancora.indexOf(true) < 0) break;
+      ic.forEach(function (e, i) { if (ancora[i]) { ff[i] -= 0.5; e.style.fontSize = ff[i] + "px"; } });
+    }
+    ic.map(function (e) { return e.scrollWidth > e.clientWidth + 1; }).forEach(function (tr, i) { if (tr) ic[i].style.whiteSpace = "normal"; });   // (🧾 tanti simboli: prima tutti un po' più piccoli, poi a capo; mai tagliati)   // (🧾 tanti simboli: prima tutti un po' più piccoli, poi a capo; mai tagliati)   // (bonus e malus: tutti visibili)
   }
   // 📄 (18 nov 2026, il proprietario: «a volte stanno tutte in una pagina e a volte no»: si misurava UNA rosa sola, e quando i simboli dei bonus
   // andavano a capo la misura cambiava) le pagine delle pagelle: si misurano TUTTE le rose vere. Fino a 6 rose sempre una pagina sola (se serve
@@ -8988,7 +9028,7 @@
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
 
-    grafica: function (v) { if (v != null) { GRAF2.on = !!v; FIG_CACHE = {}; TESTE_CACHE = {}; TESTE_N = 0; BUSTI_URL = {}; } return GRAF2.on; }, formazione: function (v) { if (v) { FORM_STILE = v; BUSTI_URL = {}; } return FORM_STILE; }, busto: function (c, w) { return bustoCanvas(c, w); }, overall: function (v) { if (v != null) { OVR.on = !!v; FIG_CACHE = {}; } return OVR.on; }, ovr: function (c) { return overallDi(c); }, testa: function (cv, a, fronte) { disegnaTestina(cv, a, fronte); }, figurina: function (c, prezzo, w) { return figurinaCanvas(c, prezzo, w); } };   // (per le prove e per aprire l'editor da fuori)
+    grafica: function (v) { if (v != null) { GRAF2.on = !!v; FIG_CACHE = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; BUSTI_URL = {}; } return GRAF2.on; }, formazione: function (v) { if (v) { FORM_STILE = v; BUSTI_URL = {}; } return FORM_STILE; }, busto: function (c, w) { return bustoCanvas(c, w); }, overall: function (v) { if (v != null) { OVR.on = !!v; FIG_CACHE = {}; } return OVR.on; }, ovr: function (c) { return overallDi(c); }, testa: function (cv, a, fronte) { disegnaTestina(cv, a, fronte); }, figurina: function (c, prezzo, w) { return figurinaCanvas(c, prezzo, w); } };   // (per le prove e per aprire l'editor da fuori)
   // 🧑 la TESTA con l'aspetto vero, disegnata nelle coordinate di chi la chiama: centro (0, cy), raggio r, lo (1/-1: il lato in ombra).
   // fronte: vista davanti (figurina, anteprima) con due occhi e il sorriso; se no di profilo come gli omini del campo (un occhio, verso dove guarda)
   var LINEA_CAP = null;   // ✂️ (15 nov 2026) l'attaccatura dell'ultimo taglio disegnato davanti (la usa testaStrati per i fili sulla fronte)
@@ -9467,12 +9507,29 @@
     else { v.beginPath(); v.arc(X, Y + R * 0.38, R * 0.22, PI * 0.22, PI * 0.78); v.stroke();   // (il sorriso)
       v.strokeStyle = "rgba(255,255,255,.18)"; v.lineWidth = R * 0.04; v.beginPath(); v.arc(X, Y + R * 0.45, R * 0.12, PI * 0.3, PI * 0.7); v.stroke(); }
   }
-  function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
+  // 🎞️ (20 dic 2026, gli scatti della giornata, il proprietario: «ogni tanto frame lag») in campo la telecamera cambia di continuo la
+  // misura delle teste: prima ogni misura un po' diversa rifaceva la testa (4-5 tele) e a 400 teste la memoria si svuotava TUTTA, e
+  // subito dopo si rifacevano tutte insieme (colpi fino a 1-3 s col processore rallentato). Ora in campo le misure vanno a gradini più
+  // larghi (sempre la più grande: si rimpicciolisce e resta nitida); la memoria butta via solo le teste usate meno di recente; e al
+  // massimo 2 teste nuove per fotogramma: le altre, finché non tocca a loro, si disegnano con la stessa testa già pronta a un'altra misura.
+  var TESTE_FATTE = { t: 0, n: 0 }, TESTE_ULT = {};
+  function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
-    var q = Math.exp(Math.round(Math.log(R) / 0.07) * 0.07), k = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + "|" + q.toFixed(2);
+    var q = campo ? Math.exp(Math.ceil(Math.log(R) / 0.22) * 0.22) : Math.exp(Math.round(Math.log(R) / 0.07) * 0.07);
+    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0), k = kb + "|" + q.toFixed(2);
     var T = TESTE_CACHE[k];
-    if (!T) { if (TESTE_N > 400) { TESTE_CACHE = {}; TESTE_N = 0; } T = TESTE_CACHE[k] = testaStrati(q, ca, lo, fronte, ricco); TESTE_N++; }
-    var f = r / q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
+    if (T) { delete TESTE_CACHE[k]; TESTE_CACHE[k] = T; }   // (usata adesso: va in fondo, sarà tra le ultime a essere buttate)
+    else {
+      if (!TESTE_FATTE.t) { TESTE_FATTE.t = 1; requestAnimationFrame(function () { TESTE_FATTE.t = 0; TESTE_FATTE.n = 0; }); }   // (il conto riparte al fotogramma dopo)
+      var vec = TESTE_ULT[kb];
+      if (campo && vec && TESTE_CACHE[vec.k] === vec && TESTE_FATTE.n >= 2) T = vec;   // (in questo fotogramma ne ho già fatte 2: per ora quella di prima)
+      else if (campo && TESTE_FATTE.n >= 2) return false;   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
+      else {
+        if (TESTE_N >= 500) { var via = Object.keys(TESTE_CACHE).slice(0, 100); via.forEach(function (kk) { delete TESTE_CACHE[kk]; }); TESTE_N -= via.length; }
+        T = TESTE_CACHE[k] = testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
+      }
+    }
+    var f = r / T.q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
     return true;
   }
   function occhiali(u, X, Y, R, ca, fronte) {   // 👓 la montatura scura sopra la testa finita (di profilo: la lente davanti all'occhio e la stanghetta fino all'orecchio)
@@ -9490,7 +9547,7 @@
   function testaCampo(ctx, hy, r, ca, lo) {   // in campo: la scala la dice la trasformazione del campo (telecamera, salto, schermo)
     if (!ctx.getTransform) return false;
     var m = ctx.getTransform(), s = Math.sqrt(m.a * m.a + m.b * m.b);
-    return s > 0 && testaBitmap(ctx, 0, hy, r, ca, lo, false, false, s);
+    return s > 0 && testaBitmap(ctx, 0, hy, r, ca, lo, false, false, s, true);
   }
   function bustoBello(cx, r, hy, kit, num, pelle, giu) {   // il busto della figurina nuova: collo con l'ombra del mento, maglia morbida, il colletto fatto bene
     var top = hy + r * 0.92, bot = giu, coll = kit.coll || kit.b, PI = Math.PI;
@@ -15180,7 +15237,7 @@
     if (!M.visti[p.n]) { M.visti[p.n] = 1; vibra(60); }
   }
   function tempoProp(M) { if (!M.propTx) return; var r = M.propFine ? Math.max(0, Math.ceil((M.propFine - Date.now()) / 1000)) : null; var tx = r != null ? " · risponde entro " + r + " s" : ""; if (M.propTx.textContent !== tx) M.propTx.textContent = tx; }
-  function tempoMerc(M) { var r = Math.max(0, Math.ceil((M.fine - Date.now()) / 1000)); M.tempo.textContent = "⏱ " + Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2); M.tempo.classList.toggle("poco", r <= 20); }
+  function tempoMerc(M) { var r = Math.max(0, Math.ceil((M.fine - Date.now()) / 1000)), tx = "⏱ " + Math.floor(r / 60) + ":" + ("0" + r % 60).slice(-2); if (M.tempo.textContent !== tx) { M.tempo.textContent = tx; M.tempo.classList.toggle("poco", r <= 20); } }   // 🎞️ (20 dic 2026) si scrive solo quando cambia il secondo: prima 4 volte al secondo, e la testata si rimisurava ogni volta
   function testaMerc(M) {   // il tasto in alto per intero; se non ci sta, corto; se ancora non ci sta, senza il titolo
     var T = M.capo && M.capo.parentNode, p = M.capo && M.capo.querySelector(".mc-piu"); if (!T || !p) return;
     if (!T.clientWidth) { M.testaK = null; return; }   // (non ancora sullo schermo: lo rimisura l'orologio, appena si vede)

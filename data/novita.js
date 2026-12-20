@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 644,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta più fluida",
+    descrizione: [
+      "🎞️ Durante la giornata le scene in campo non si fermano più all'improvviso: le facce dei calciatori si preparano un po' alla volta invece che tutte insieme.",
+      "🃏 La classifica delle rose a figurine scorre liscia: le figurine sono pronte prima che la carta salga.",
+      "📋 Le pagelle si aprono più in fretta e l'orologio degli scambi non affatica il telefono."
+    ]
+  },
+  {
     v: 643,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta: la partita continua anche se cade la connessione",

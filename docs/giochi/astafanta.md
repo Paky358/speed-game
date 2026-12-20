@@ -12,6 +12,7 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 - **docs/giochi/astafanta-bot.md**: 🤖 i Bot (stesso telefono e online, il Bot al posto di chi esce, le persone vere per i premi): «🔎 Trova la partita», pezzi 1-3.
 - **docs/giochi/astafanta-album.md**: l'album delle figurine, lo scaffale, il catalogo, la scheda «con te», il libro a pagine (spento) e i pacchetti.
 - **docs/giochi/astafanta-classifica.md**: 🏅 l'albo d'oro dei record (il punteggio più alto di una giornata coi 5 calciatori; settimana e di sempre, tutti e amici; in Classifica e amici → «🏅 Mini Asta»).
+- **docs/giochi/astafanta-fluidita.md**: 🎞️ gli scatti (20 dic 2026): come si misurano i fotogrammi lunghi, cosa è stato sistemato (teste in campo, figurine della classifica, orologio del mercato, pagelle) e cosa è rimasto com’era.
 - L'Asta coi temi (stesso motore, js/games/asta.js): docs/giochi/asta.md.
 
 ## Le regole generali
