@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 640,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: negli scambi si vede contro chi gioca",
+    descrizione: [
+      "🆚 Quando ti arriva una proposta di scambio, sotto ogni calciatore c’è già la sua partita, come sul maxischermo (per esempio «COMO vs Torino»): non devi più andarla a cercare.",
+      "🔄 Lo stesso mentre prepari la tua proposta e nella riga che ti resta mentre aspetti la risposta."
+    ]
+  },
+  {
     v: 639,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta: niente più proposte di scambio che fanno aspettare",
