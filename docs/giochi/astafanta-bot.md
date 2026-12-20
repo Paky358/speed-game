@@ -201,3 +201,22 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
   «Trova la partita» non usa la riserva del core). Prima di uscire gli si dice «Il tavolo lo tieni tu: se esci, la partita finisce anche
   per gli altri»; chi resta legge «Chi teneva il tavolo è uscito: la partita finisce qui e per te non conta nella classifica» con
   «🔎 Trova un'altra partita» (se perde la rete: «Collegamento perso con chi teneva il tavolo…», non provato). Da fare: il passaggio del tavolo a un altro al tavolo.
+
+## 💬 Le frasi pronte (notte del 20 dic 2026, novità v642)
+
+Il proprietario: «mica i bot dicono le frasi nella lobby online quando si cerca la partita, perché non ha senso. Se sono bot nessuno può
+parlare, non possono parlare neanche loro. Magari per tutti possiamo mettere delle frasi predefinite che si possono dire all’asta, così ci
+sono delle frasi base, però ovviamente tutte molto gentili.»
+- **La lista** (`FRASI_TOCCO` in asta.js, 11 frasi, tutte gentili e sportive, mai prese in giro né faccine): mentre si offre «Questo lo
+  volevo io», «Troppo caro per me», «Ci penso…», «Dai, ancora uno!», «Te lo lascio»; dopo il martello «Bel colpo!», «Complimenti»,
+  «Affare fatto!», «Me l’hai soffiato!»; sempre «Che asta!», «Buona partita!». Prende il posto della lista di prima (che aveva «Ben ti sta»,
+  «L’hai strapagato»…).
+- **Chi gioca** la manda dal 💬 piccolo in alto durante l’asta (il pannello si chiude dopo il tocco); compare nel fumetto sulla sua squadra,
+  uguale su tutti i telefoni. **Freno**: una ogni 5 secondi (`FRASE_FRENO`: il tasto si spegne e chi tiene la partita scarta quelle in più).
+  Online in «Trova la partita» e nelle stanze tra amici; sullo stesso telefono no.
+- **I personaggi di «Trova la partita»** dicono SOLO frasi di questa lista (`FRASI_TROVA`: per ogni momento quelle che hanno senso), come
+  una persona: uno su quattro non scrive mai (secondo il personaggio, col seme), gli altri di rado (mai prima di 25 s dalla sua ultima, 7 s
+  fra una frase e l’altra), e la frase arriva 1,5-4 s dopo il momento, il tempo di toccarla. Niente più frasi loro né dispettose. I
+  dispetti all’asta (i rilanci cattivi) restano.
+- **Le frasi libere e dispettose** (`FRASI_FANTA`, e le frasi fisse dei personaggi) restano in «Gioca coi Bot» e coi «🤖 + Bot» nelle
+  stanze tra amici: lì si vede che sono Bot.

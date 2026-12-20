@@ -14371,11 +14371,23 @@
     tifo: ["Uno dei miei non me lo porta via nessuno", "Per la mia squadra questo e altro", "Il cuore non si discute", "Lui gioca nella mia squadra del cuore", "I colori prima di tutto", "Questo lo prendo per amore della maglia"],
     amore: ["Lui è il mio pupillo", "Lo so, ma io ci credo", "Ridete pure, quest'anno esplode", "Io questo lo seguo da anni", "Fidatevi, è un fenomeno", "Amore a prima vista"]
   };
-  // quelle che chi gioca manda con un tocco: q "a" mentre si offre, "e" dopo l'aggiudicazione (l'indice è quello che viaggia)
+  // 💬 LE FRASI PRONTE (20 dic 2026, il proprietario: «Se sono bot nessuno può parlare, non possono parlare neanche loro. Magari per tutti
+  // possiamo mettere delle frasi predefinite che si possono dire all'asta, così ci sono delle frasi base, però ovviamente tutte molto gentili»).
+  // Quelle che chi gioca manda con un tocco dal 💬 (online: «Trova la partita» e le stanze tra amici; sullo stesso telefono no): q "a" mentre
+  // si offre, "e" dopo l'aggiudicazione, "t" sempre (l'indice è quello che viaggia). Tutte gentili e sportive: MAI prese in giro né faccine.
+  // In «Trova la partita» anche i personaggi dicono SOLO queste (FRASI_TROVA), così parlano come le persone
   var FRASI_TOCCO = [
-    { s: "Questo è mio", q: "a" }, { s: "Quanto ci tieni?", q: "a" }, { s: "Lascia stare", q: "a" }, { s: "Non ci arrivi", q: "a" }, { s: "Te lo lascio", q: "a" }, { s: "Dai, alza!", q: "a" },
-    { s: "L'hai strapagato", q: "e" }, { s: "Regalato!", q: "e" }, { s: "Auguri con quello lì", q: "e" }, { s: "Che affare", q: "e" }, { s: "Me l'hai soffiato", q: "e" }, { s: "Ben ti sta", q: "e" }
+    { s: "Questo lo volevo io", q: "a" }, { s: "Troppo caro per me", q: "a" }, { s: "Ci penso…", q: "a" }, { s: "Dai, ancora uno!", q: "a" }, { s: "Te lo lascio", q: "a" },
+    { s: "Bel colpo!", q: "e" }, { s: "Complimenti", q: "e" }, { s: "Affare fatto!", q: "e" }, { s: "Me l'hai soffiato!", q: "e" },
+    { s: "Che asta!", q: "t" }, { s: "Buona partita!", q: "t" }
   ];
+  var FRASE_FRENO = 5000;   // (chi gioca: al massimo una frase ogni 5 secondi)
+  // i personaggi di «Trova la partita»: per ogni momento le frasi della lista che hanno senso (vuoto = in quel momento stanno zitti)
+  var FRASI_TROVA = {
+    parte: ["Buona partita!"], rilancio: ["Questo lo volevo io", "Dai, ancora uno!"], dispetto: ["Dai, ancora uno!", "Ci penso…"],
+    molla: ["Te lo lascio", "Troppo caro per me"], incastrato: ["Che asta!"], vinta: ["Affare fatto!", "Questo lo volevo io"], ultimo: ["Affare fatto!", "Che asta!"],
+    strapagato: ["Che asta!", "Complimenti"], regalato: ["Bel colpo!", "Me l'hai soffiato!"], nessuno: [], ufficio: [], tifo: ["Questo lo volevo io"], amore: ["Questo lo volevo io"]
+  };
   var FRASE_ULT = "";
   // il fumetto sulla squadra di chi parla (se la sua squadra è in un'altra pagina: in alto, col nome); f.v = frase vecchia (chi rientra non la rivede)
   function mostraFrase(S, d) {
@@ -14388,17 +14400,17 @@
     else { b.className = "st-frase alto"; b.textContent = ((S.squadre[f.id] || {}).nome || "") + ": " + f.tx; S.radice.appendChild(b); }
     S.fraseEl = b; setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 3400);
   }
-  // il 💬 in alto: le 6 frasi del momento; un tocco la manda e chiude (poi 2,5 s di pausa)
+  // il 💬 in alto: le frasi del momento; un tocco la manda e chiude (poi 5 s di pausa)
   function apriFrasi(S) {
     var f = S.ultimiDati && S.ultimiDati.frasi; if (!f) return;
     if (S.panFr && S.panFr.parentNode) return chiudiFrasi(S);
     var p = document.createElement("div"); p.className = "st-frasi"; p._fase = f.fase;
     FRASI_TOCCO.forEach(function (x, i) {
-      if (x.q !== f.fase) return;
+      if (x.q !== f.fase && x.q !== "t") return;
       var b = document.createElement("button"); b.className = "st-frasi-b"; b.textContent = x.s;
       b.onclick = function () {
         var dd = S.ultimiDati; if (dd && dd.frasi) dd.frasi.manda(i);
-        chiudiFrasi(S); if (S.btFr) { S.btFr.disabled = true; setTimeout(function () { S.btFr.disabled = false; }, 2500); }
+        chiudiFrasi(S); if (S.btFr) { S.btFr.disabled = true; setTimeout(function () { S.btFr.disabled = false; }, FRASE_FRENO); }
       };
       p.appendChild(b);
     });
@@ -15351,7 +15363,7 @@
   // online… ero molto più felice di fare l'asta»; «facciamo dei bot che giocano solo a determinate ore e ne facciamo tanti… 50 nomi inventati,
   // che chiaramente subentrano solo nel momento in cui non ci sono persone vere»). 50 personaggi FISSI, uguali su tutti i telefoni: nome,
   // gettone (e = emoji, c = i due colori), s = come fa l'asta (uno dei caratteri di CAR_BOT), t = la squadra del cuore, d = i dispetti,
-  // a = s'innamora di uno scarso, ti = tirchio, pa = quanto parla (×), fr = le SUE frasi (le dice spesso: chi gioca lo riconosce),
+  // a = s'innamora di uno scarso, ti = tirchio, pa = quanto parla (×), fr = le SUE frasi (dal 20 dic NON si dicono più: in «Trova la partita» solo le frasi pronte, FRASI_TROVA),
   // o = gli orari (lettere di PG_ORE), gg = "fs" solo nel fine settimana (dal venerdì sera), "fer" solo dal lunedì al venerdì, f = la forza
   // (il gradino che raggiunge nel mese, vedi gradoPg). 32 nomi «particolari» come quelli veri e 18 come quelli che l'ingresso dà a chi arriva.
   // Entrano SOLO quando mancano persone vere per fare 4; nessun segno che dica «Bot», nessuna scritta che dica che sono persone.
@@ -15749,6 +15761,7 @@
     function diciFrase(id, tx) { var FR = frFR(), ora = Date.now(); FR.ult = ora; st.frase = { n: ++FR.n, id: id, tx: tx, at: ora }; invia(); disegna(); }
     function fraseBot(g, cat, p) {
       if (!st.frasiOn || st.morto || !g || !botDi(g) || fuoriFanta(g)) return;
+      if (st.trova) return fraseTrova(g, cat, p);   // 🔎 (in «Trova la partita» solo le frasi pronte, come le persone)
       var FR = frFR(), ora = Date.now(), l = FRASI_FANTA[cat], P = pgDi(g);
       if (!l || ora - FR.ult < 6000 || ora - (FR.bot[g.id] || 0) < 15000) return;
       var R = rngBot(st.sessione + "|fr|" + st.nCarta + "|" + st.giro + "|" + g.id + "|" + cat + "|" + FR.n); if (R() >= (P ? Math.min(0.95, p * (P.pa || 1)) : p)) return;
@@ -15757,10 +15770,25 @@
       var tx = mia && !FR.usate[mia] && R() < 0.6 ? mia : libere[Math.floor(R() * libere.length)]; FR.usate[tx] = 1; FR.bot[g.id] = ora;
       logBot(g.nome, st.nCarta, "💬 " + tx); diciFrase(g.id, tx);
     }
-    function frasO(id, m) {   // la frase di chi gioca (al massimo una ogni 2,5 s)
+    // 🔎 un personaggio di «Trova la partita» parla come una persona: solo le frasi pronte (FRASI_TROVA), qualcuno non parla mai (secondo il
+    // carattere), gli altri di rado (mai prima di 25 s dalla sua ultima), e la frase arriva dopo 1,5-4 s, il tempo di toccarla. Tutto col seme
+    function fraseTrova(g, cat, p) {
+      var FR = frFR(), ora = Date.now(), l = FRASI_TROVA[cat], P = pgDi(g), k = P ? P.k : g.nome;
+      if (!l || !l.length || ora - FR.ult < 7000 || ora - (FR.bot[g.id] || 0) < 25000) return;
+      if (rngBot("muto|" + k)() < 0.25) return;   // (uno su quattro non scrive mai)
+      var R = rngBot(st.sessione + "|frt|" + st.nCarta + "|" + st.giro + "|" + g.id + "|" + cat + "|" + FR.n); if (R() >= Math.min(0.7, p * 0.6 * (P ? P.pa || 1 : 1))) return;
+      var tx = l[Math.floor(R() * l.length)], dopo = 1500 + Math.floor(R() * 2500), fase0 = st.fase, n0 = st.nCarta;
+      FR.ult = ora; FR.bot[g.id] = ora;
+      setTimeout(function () {
+        if (st.morto || fuoriFanta(g) || !botDi(g) || st.nCarta !== n0 && fase0 === "asta") return;
+        if (["asta", "esito", "busta", "apri", "ruota"].indexOf(st.fase) < 0) return;
+        logBot(g.nome, st.nCarta, "💬 " + tx); diciFrase(g.id, tx);
+      }, dopo);
+    }
+    function frasO(id, m) {   // la frase di chi gioca (al massimo una ogni FRASE_FRENO)
       if (!st.frasiOn || st.morto || !st.iniziata || !m || typeof m.i !== "number" || !FRASI_TOCCO[m.i] || !perId(st, id)) return;
       if (["asta", "esito", "busta", "apri", "ruota"].indexOf(st.fase) < 0) return;
-      var FR = frFR(), ora = Date.now(); if (ora - (FR.pers[id] || 0) < 2500) return;
+      var FR = frFR(), ora = Date.now(); if (ora - (FR.pers[id] || 0) < FRASE_FRENO - 300) return;
       FR.pers[id] = ora; diciFrase(id, FRASI_TOCCO[m.i].s);
     }
     function frasiEsito(e) {   // dopo l'aggiudicazione (quando tutti l'hanno già visto): il commento di un Bot, ogni tanto

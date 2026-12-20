@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 642,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: 💬 le frasi pronte",
+    descrizione: [
+      "💬 All’asta online c’è un tasto piccolo 💬: un tocco e scegli una frase già scritta, tutte gentili («Bel colpo!», «Troppo caro per me», «Che asta!», «Buona partita!»…). Compare accanto al tuo nome, sui telefoni di tutti.",
+      "⏱️ Una frase ogni 5 secondi, così nessuno riempie lo schermo. Vale in «🔎 Trova la partita» e nelle stanze con gli amici."
+    ]
+  },
+  {
     v: 641,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta: 🔎 Trova la partita e la classifica degli allenatori",
