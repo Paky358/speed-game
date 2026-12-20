@@ -19,7 +19,7 @@
   var CAMPIONE = 1;      // conta 1 telefono su N (la pagina moltiplica): per stringere se le scritture diventano troppe.
                          // (lo stesso numero sta in pagine/conta.js, le pagine per Google)
   var PEZZI = 4;         // il foglio del giorno è diviso in 4 (con tanta gente le scritture non si pestano i piedi)
-  var OGNI = 180000;     // al massimo un invio ogni 3 minuti (più quello quando l'app va in secondo piano)
+  var OGNI = 600000;     // (20 dic: 10 minuti, non 3: Firebase gratis dura di più) al massimo un invio ogni 10 minuti (più quello quando l'app va in secondo piano)
   var K = "sg-numeri";
   var PROGETTO = "speed-game-33c5b", CHIAVE = "AIzaSyCxCbBMyn8Y_Xjfl2raDwGw-YmfgVeZj4g";   // (la chiave è pubblica per natura: è quella di nube.js)
   var SITI = /^(www\.)?revelhouse\.it$|^paky358\.github\.io$/i;

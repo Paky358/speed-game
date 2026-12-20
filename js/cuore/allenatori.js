@@ -46,7 +46,7 @@
   var SCUDO_PARTITE = 3;     // dopo una promozione: 3 partite senza scendere
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
   var N_CLASSIFICA = 10, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
-  var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 180000;
+  var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 600000;   // (20 dic: 10 minuti, non 3: Firebase gratis dura di più)
   // 👥 tra amici (20 dic 2026, il proprietario: «O facciamo che danno meno punti»; «fai contare le prime 5»)
   var AMICI_PUNTI = [20, 10], AMICI_GIORNO = 5, AMICI_FINO = 5;   // 1° e 2° (gli altri 0, nessuno perde); 5 partite al giorno; fino alla Serie D (= un punto sotto la Serie C)
   var MAX_PUNTI = 40, MAX_PARTITE_GIORNO = 60;   // per scartare i numeri impossibili (chi bara col telefono)
