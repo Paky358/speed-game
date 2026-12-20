@@ -15,8 +15,8 @@ window.SG_NOVITA = [
     descrizione: [
       "🔎 In «Come giocate?» della Mini Asta c’è «Trova la partita»: un tocco e sei a un tavolo da 4 con altri allenatori, senza codici né inviti.",
       "⏱️ Si parte dopo 25 secondi, o prima con «▶ Parti subito». Partita veloce: Serie A di oggi, 20 crediti, circa 8 minuti.",
-      "👥 Volete stare allo stesso tavolo? Toccate «Trova la partita» quasi insieme. Con gli amici in una stanza, «🔎 Cercate altri allenatori» riempie i posti che mancano (partita amichevole: non conta per la classifica).",
-      "🏆 La classifica degli allenatori: dieci gradini, da Terza Categoria alla Champions. In «Trova la partita» il posto sul podio ti fa salire o scendere; chi esce a metà arriva ultimo.",
+      "👥 Volete stare allo stesso tavolo? Toccate «Trova la partita» quasi insieme. Con gli amici in una stanza, «🔎 Cercate altri allenatori» riempie i posti che mancano.",
+      "🏆 La classifica degli allenatori: dieci gradini, da Terza Categoria alla Champions. In «Trova la partita» il posto sul podio ti fa salire o scendere; chi esce a metà arriva ultimo. Anche le partite online con gli amici contano (da 3 di voi in su, ognuno dal suo telefono): meno punti, e nessuno ne perde.",
       "📅 È la classifica del mese: si vedono i primi dieci e la tua riga. Il tuo gradino sta in «Come giocate?» e sotto il tuo nome in saletta.",
       "🤖 «Gioca coi Bot» per tutti: tu contro 3 Bot, subito, e i Bot ora rilanciano per dispetto e parlano."
     ]

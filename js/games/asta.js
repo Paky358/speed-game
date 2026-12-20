@@ -13836,7 +13836,7 @@
     ].filter(Boolean));
   }
   // 🔎 (fase 3, 19 dic 2026) in saletta, da 2 a 3 amici: «Cercate altri giocatori» e la stanza diventa un tavolo di «Trova la partita»
-  // (i posti che mancano li prendono sconosciuti o Bot). È una partita AMICHEVOLE: non conta per la classifica degli allenatori
+  // (i posti che mancano li prendono sconosciuti o Bot). È una partita AMICHEVOLE: per la classifica conta come «tra amici» (meno punti, da 3 persone in su: allenatoriAmici)
   function salettaTrova(t, vm, cb) {
     if (vm.formato !== "fanta" || !cb.sonoHost || !cb.onCercaAltri || !trovaOn() || vm.soloBot) return null;
     var np = (vm.giocatori || []).filter(function (g) { return !g.bot; }).length;
@@ -13844,7 +13844,7 @@
     var el = t.el;
     return el("div", { class: "as-sal-trova", style: "display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0" }, [
       el("button", { class: "btn btn-fantasma", type: "button", style: "margin:0", text: "🔎 Cercate altri allenatori", onclick: function () { cb.onCercaAltri(); } }),
-      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è · partita amichevole: non conta per la classifica" })
+      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è · partita tra amici: in classifica vale meno (da 3 di voi in su)" })
     ]);
   }
   function lobbyAsta(t, vm, cb) {
@@ -15326,6 +15326,22 @@
     ALL_FATTO[vm.sessione] = 1;
     try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: o.posto, posti: o.posti, uscito: !!o.uscito }); } catch (e) {}
   }
+  // 👥🏆 (20 dic 2026, con l'apertura a tutti) le partite online tra amici contano anche loro, ma meno (le regole le fa la chat della
+  // classifica: `partita({ …, amici: true })`, 1° +20, 2° +10, prime 5 del giorno, mai sopra la Serie D). Valgono se a fine partita ci sono
+  // almeno 3 persone vere col profilo, ognuna dal suo telefono (chi esce prima non conta), mai «Gioca coi Bot» né lo stesso telefono.
+  // Il conto lo fa chi tiene la partita (`amiciAl` nella foto); il posto è quello della classifica finale (Bot compresi)
+  function amiciAl(st) {
+    if (st.soloBot || (st.trova && !st.amichevole)) return 0;
+    var tel = {}; st.giocatori.forEach(function (g) { if (!g.bot && !g.via && g.al != null) tel[g.dev || g.id] = 1; });
+    var n = Object.keys(tel).length; return n >= 3 ? n : 0;
+  }
+  function allenatoriAmici(vm, myId, t) {
+    var C = window.SGCuore; if (!vm || vm.soloBot || !(vm.amiciAl >= 3) || !vm.sessione || ALL_FATTO[vm.sessione] || (t && t.guarda)) return;
+    if (!(C && C.allenatori && C.allenatori.partita)) return;
+    var cl = vm.classifica || [], r = cl.filter(function (x) { return x.id === myId; })[0]; if (!r) return;
+    ALL_FATTO[vm.sessione] = 1;
+    try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: r.pos || (cl.indexOf(r) + 1), posti: cl.length, amici: true }); } catch (e) {}
+  }
   function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo)
     if (!vm || !vm.trova || vm.fase === "lobby" || vm.fase === "fine") return;
     var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
@@ -15617,7 +15633,7 @@
     var tr = vm.trova || {};
     vistaTrova(t, { k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta, subito: !!tr.subito && !!cb.onSubito, onSubito: cb.onSubito || null,
       posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al }; }),
-      nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : vm.amichevole ? "👥 Partita amichevole: non conta per la classifica" : "", onEsci: function () { cb.onEsci(); } });
+      nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : vm.amichevole ? "👥 Partita tra amici: in classifica vale meno (da 3 di voi in su)" : "", onEsci: function () { cb.onEsci(); } });
   }
 
   function hostFanta(t, soloBot, TRV) {   // (soloBot: 🤖 «Gioca coi Bot», io e 3 Bot: la stessa partita e le stesse schermate dell'online, senza rete né saletta;
@@ -16327,6 +16343,7 @@
       ovrAsta: st.ovrAsta ? 1 : 0,   // ⭐
       stagione: st.stagione || null,   // 📅 l'anno della Serie A (null = oggi)
       classifica: st.classifica || null,
+      amiciAl: st.fase === "fine" ? amiciAl(st) : undefined,   // 👥🏆 (quanti valgono per la classifica tra amici: 0 = non vale)
       veri: st.fase === "fine" && st.veri != null ? st.veri : undefined,   // 👥 (pezzo 2) le persone vere della partita (figurine e pacchetti da 2 in su)
 
       serieA: st.fase === "fine" ? (st.serieA || null) : null,   // ⚽ la giornata di Serie A finta (la vedono tutti uguale)
@@ -16368,6 +16385,7 @@
         cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, prova: proprietario(t),
         onPodio: function (R) {
           var rT = vm.trova ? (vm.classifica || []).filter(function (r) { return r.id === cb.myId; })[0] : null;   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
+          if (!vm.trova || vm.amichevole) allenatoriAmici(vm, cb.myId, t);   // 👥🏆 tra amici (meno punti, nessuno perde)
           if (rT) allenatoriPartita(vm, { posto: rT.pos || (vm.classifica.indexOf(rT) + 1), posti: vm.classifica.length });
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)

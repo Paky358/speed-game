@@ -184,7 +184,7 @@ viene riempita col bot la lobby.» Per ora nell'app NON si scrive che i tavoli s
   Il tavolo non aspetta mai quel dato. Riguarda SOLO il gradino scritto: all'asta e nella giornata i Bot giocano come prima e possono
   vincere il tavolo (la bravura dipende dal loro carattere, mai dal gradino).
 
-## 🌍 Aperto a tutti (notte tra il 19 e il 20 dic 2026, novità v639)
+## 🌍 Aperto a tutti (notte tra il 19 e il 20 dic 2026, novità v641)
 
 Il proprietario: «metti online per tutti quanti questa cosa di trovare la partita e i gradi di ogni allenatore, così provo con la mia
 fidanzata, se mi riesco a trovare nella partita.» Interruttori `TROVA = "tutti"` e `BOT_FANTA = "tutti"` (asta.js), `ALLENATORI = "tutti"`
@@ -194,7 +194,7 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
   sempre allo stesso: chi cerca entra nel tavolo che c'è, e due tavoli aperti nello stesso istante si uniscono da soli in 1-2 secondi.
   Se il tavolo è già partito, l'altro entra lo stesso nei primi 2 minuti di partita al posto di un avversario (con la sua squadra e i
   suoi crediti). Conta per la classifica di tutti e due. Meglio non toccare «▶ Parti subito» finché non si vede l'altro al tavolo. Con
-  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro, ma è amichevole e non conta.
+  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: conta come partita tra amici (meno punti e nessuno perde, se le persone col profilo sono almeno 3; vedi astafanta-classifica.md).
 - Senza accesso non si arriva al tavolo: chi apre l'app la prima volta passa dall'ingresso, e «▶ Gioca» gli fa il profilo da solo.
 - **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. **Limite (20 dic): se esce chi tiene
   il tavolo** (il primo che l'ha aperto) la partita finisce per tutti: non c'è ancora chi la porta avanti al suo posto (il tavolo di

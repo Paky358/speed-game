@@ -27,7 +27,7 @@
 
 # 🏆 La classifica degli allenatori (19 dic 2026, chat «📊 Numeri», dal Cervello)
 
-**Aperta a tutti il 20 dic 2026** (novità v639, insieme a «🔎 Trova la partita»; il proprietario: «metti online per tutti quanti questa cosa di trovare la partita e i gradi di ogni allenatore»): `ALLENATORI = "tutti"`. L'avviso «⚠️ Firebase ha rifiutato i punti…» resta solo per IL PAPPONE; la regola di Firebase contro chi bara non c'è ancora (la mette il proprietario).
+**Aperta a tutti il 20 dic 2026** (novità v641, insieme a «🔎 Trova la partita»; il proprietario: «metti online per tutti quanti questa cosa di trovare la partita e i gradi di ogni allenatore»): `ALLENATORI = "tutti"`. L'avviso «⚠️ Firebase ha rifiutato i punti…» resta solo per IL PAPPONE; la regola di Firebase contro chi bara non c'è ancora (la mette il proprietario). Con l'apertura la Mini Asta chiama anche `partita({ …, amici: true })` (chat di «Trova la partita», `allenatoriAmici` in asta.js): a fine partita online tra amici (anche la stanza che ha toccato «🔎 Cercate altri allenatori») chi tiene la partita conta le persone vere col profilo ancora al tavolo, una per telefono (`amiciAl` nella foto); da 3 in su ogni telefono chiede i suoi punti col posto della classifica finale (Bot compresi). Mai in «Gioca coi Bot» né sullo stesso telefono.
 
 ## Le decisioni del proprietario (le sue parole tra virgolette, riportate dal Cervello)
 - «la classifica da scalare mi piace tantissimo…»; «deve essere fatta veramente bene», «deve essere proprio bella da vedere». Il motivo per giocare da soli con «🔎 Trova la partita» (lancio su TikTok).
