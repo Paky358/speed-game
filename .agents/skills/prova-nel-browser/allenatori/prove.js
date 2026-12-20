@@ -10,7 +10,7 @@
 //      l'albo d'oro del mese prima, la scheda dei gradini; niente fuori di lato.
 // al5: (solo foto) la pagina a 360x640 (la lista: il podio è stato scartato il 19 dic) e lo svelamento di una promozione.
 // al9: aperta a tutti (20 dic 2026): un amico qualsiasi vede la pagina vuota il primo giorno, la riga in «Come giocate?», prende i punti, niente avviso di Firebase.
-// al6: la regola di Firebase contro chi bara (copiata in JS da `regolaAl`, uguale al testo in docs/giochi/astafanta-classifica.md):
+// al6: la regola di Firebase contro chi bara (copiata in JS da `regolaAl`, uguale al testo VERO pubblicato il 20 dic 2026 in docs/giochi/astafanta-classifica.md: create → alNuova, update → alVa):
 //      le partite vere passano tutte (anche il mese nuovo, la prima volta, il 3° a 0 punti), una vittoria troppo vicina è rifiutata e
 //      si sistema da sola alla partita dopo (e IL PAPPONE vede l'avviso ⚠️ finché non passa), le altre scritture della scheda passano
 //      tutte, i trucchi no (99.999 punti, +201, l'ora finta, senza l'ora, l'ora tolta).
@@ -421,10 +421,15 @@
 
   // ---- al6: la regola di Firebase, copiata in JS (stessa logica, stesso ordine) ----
   // prima / dopo = la scheda prima e dopo la scrittura (null = non c'è); ora = l'ora del server in ms; al_t è salvato in ms.
+  // Segue il testo VERO pubblicato il 20 dic 2026: scheda che non c'è (create) → alNuova(dopo); scheda che c'è (update) → alVa(dopo, prima).
   function regolaAl(prima, dopo, ora) {
-    prima = prima || {};
     var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
     var isInt = function (x) { return typeof x === "number" && Math.floor(x) === x; };
+    if (prima == null) {   // alNuova
+      return (!has(dopo, "al_t") || dopo.al_t === ora)
+        && (!has(dopo, "al_astafanta")
+          || (isInt(dopo.al_astafanta) && dopo.al_astafanta > 0 && has(dopo, "al_t") && dopo.al_astafanta % 100000 <= 920));
+    }
     var alMese = function (x) { return x - x % 100000; };
     var alOra = (!has(dopo, "al_t") || dopo.al_t === ora || (has(prima, "al_t") && dopo.al_t === prima.al_t))
       && (!has(prima, "al_t") || !has(dopo, "al_astafanta") || has(dopo, "al_t"));
@@ -510,6 +515,13 @@
     if (!regolaAl(s, { cancellato: true }, Date.now() + W.BR.oraServerOff)) no("la scheda svuotata (account cancellato) è rifiutata");
     if (!regolaAl(null, { uid: "nuovo", nome: "Nuovo", trofei: 0 }, 5)) no("la prima scheda di un profilo nuovo è rifiutata");
     if (!regolaAl({ nome: "Vecchio", trofei: 3 }, { nome: "Vecchio", trofei: 4 }, 5)) no("una scheda senza classifica è rifiutata");
+    // la scheda che non c'è ancora (create, alNuova del testo vero): la prima partita passa fino a 920 con l'ora del server, il resto no
+    var Mn = AL._.numMese(M) * 100000;
+    if (!regolaAl(null, { uid: "n2", al_astafanta: Mn + 920, al_t: 7 }, 7)) no("create: la prima partita (920) è rifiutata");
+    if (!regolaAl(null, { uid: "n2", al_astafanta: Mn + 1, al_t: 7, alx_astafanta: { m: 1, n: 1 } }, 7)) no("create: 1 punto è rifiutato");
+    [["921", { al_astafanta: Mn + 921, al_t: 7 }], ["senza al_t", { al_astafanta: Mn + 100 }], ["al_t sbagliato", { al_astafanta: Mn + 100, al_t: 6 }],
+      ["al_t sbagliato senza punti", { nome: "x", al_t: 6 }], ["zero", { al_astafanta: 0, al_t: 7 }], ["non intero", { al_astafanta: Mn + 1.5, al_t: 7 }]]
+      .forEach(function (x) { if (regolaAl(null, x[1], 7)) no("create: trucco passato: " + x[0]); });
     // 4) i trucchi: no
     var ora = Date.now() + W.BR.oraServerOff + 10 * MIN, c = function (o) { return Object.assign(JSON.parse(JSON.stringify(s)), o); };
     var trucchi = [
