@@ -80,16 +80,18 @@
 - **Interruttore** `ALLENATORI` in allenatori.js: `"proprietario"` = solo IL PAPPONE (per tutti gli altri l'app è quella di prima: menu, «Come giocate?», join, nessun punto), `"tutti"`, `false`. Si apre a tutti insieme a «Trova la partita», quando lo dice il proprietario.
 - **Prove** `prova-nel-browser/allenatori/prove.js`: al1 (un amico: tutto come prima), al2 (punti, niente doppi, scheda, svelamento, promozione), al3 (protezioni e mese nuovo), al4 (la pagina con 70 allenatori finti, albo, gradini, «Come giocate?»), al5 (le foto), al6 (la regola di Firebase copiata in JS: 60 partite vere, il mese nuovo, la prima volta, il 3° a zero, una vittoria troppo vicina rifiutata e sistemata dopo, le altre scritture, 8 trucchi), al8 (tra amici: 1° +20, 2° +10, 3° e 4° a 0, chi esce 0, la sesta del giorno 0, niente doppi, il giorno dopo, in due non conta, il tetto a 719, Serie C e A a 0, la promozione con la protezione, niente retrocessione, «Trova la partita» uguale, la copia della regola di Firebase, lo svelamento e la scheda dei gradini; foto amici-*.png), al7 (dieci più me staccato al 52°; io 6° tra i dieci senza riga staccata; in cinque si vedono cinque righe; `decimo` prima `null` e subito, poi il numero giusto con una lettura sola anche chiamato 50 volte, `null` con meno di dieci e col dato del mese prima).
 
-## 🔒 La regola di Firebase contro chi bara (19 dic 2026)
-Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console; nessuna chat tocca Firebase. **Prima la app, poi la regola**: la app che scrive `al_t` (l'ora del server) a ogni scrittura dei punti è online dal 19 dic sera (master, senza novità); la regola va messa dopo.
+## 🔒 La regola di Firebase contro chi bara (19 dic 2026, PUBBLICATA il 20 dic 2026)
+**PUBBLICATA il 20 dic 2026**: l'ha messa il proprietario dalla console (risposta «Success»), col testo qui sotto. Nella stessa pubblicazione è entrata anche la regola dei «📊 Numeri» (`match /numeri/{id}`, docs/regole-comuni.md); `profili`, `richieste` e `traslochi` sono rimasti uguali. Il testo pubblicato ha la stessa logica di quello preparato il 19 dic, scritto senza `alOk` e senza la mappa vuota: la creazione (`allow create`, la scheda che non c'è ancora) passa da `alNuova`, l'aggiornamento (`allow update`) da `alVa`. Rifatto il conto caso per caso: per chi gioca è identico (anche la prima partita in assoluto su una scheda nuova, fino a 920 con l'ora del server).
+Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console; nessuna chat tocca Firebase. **Prima la app, poi la regola**: la app che scrive `al_t` (l'ora del server) a ogni scrittura dei punti è online dal 19 dic sera (master, senza novità); la regola è stata messa dopo.
 - **Cosa dice**: i punti `al_astafanta` di una scheda possono cambiare solo così: **giù** quanto si vuole (non aiuta a barare); **su** al massimo **40 punti ogni 5 minuti** passati dall'ultima volta (8 al minuto) e mai più di **200** in una volta; a un **mese nuovo** (o la prima volta) si riparte con al massimo **920** (Champions meno due gradini = 880, più una vittoria). Ogni cambio di punti deve portare `al_t` = l'ora del server; `al_t` non si può mettere a un'altra ora né togliere finché ci sono i punti. Non è il «−42…+40, una scrittura ogni 5 minuti» chiesto all'inizio, ma la stessa cosa detta in un modo che non blocca mai chi gioca davvero: con «una scrittura ogni 5 minuti» una partita persa o rifiutata lasciava la scheda indietro rispetto al telefono e da lì in poi ogni scrittura usciva dai limiti (bloccato per tutto il mese); così invece la partita dopo recupera da sola. Chi bara con un programma sale al massimo come uno che vince sempre, una partita ogni 5 minuti (e chi legge scarta più di 60 partite al giorno).
 - **Le scritture di oggi che devono passare sempre** (la regola le guarda una a una): la scheda che si pubblica (nome, gettone, livello, trofei) e tutti i `scriviScheda` (record e vittorie della Mini Asta, la casa, la commessa) non toccano `al_astafanta` né `al_t` → passano; chi non ha mai giocato alla classifica (niente `al_astafanta`) → passa; la prima scheda di un profilo nuovo (il documento non c'è) → passa; la cancellazione dell'account (scheda cancellata o sostituita con `{ cancellato: true }`) → passa; la prima partita in assoluto → passa (fino a 920); il mese nuovo → passa; il 3° che fa 0 punti (punti uguali, ora nuova) → passa; una partita persa o uscito a metà → passa (giù); la app vecchia ancora aperta senza `al_t` → SOLO la scrittura dei punti è rifiutata (è un invio a parte, il resto della scheda non c'entra), e con la app nuova la partita dopo si sistema; oggi la classifica la usa solo IL PAPPONE.
-- **Il testo** (si incolla nella scheda «Regole» di Firestore al posto del blocco `match /pubblici/{uid}` di oggi, se è quello che ci aspettiamo: lettura per chi ha fatto l'accesso, scrittura solo del padrone; se è diverso il proprietario lo incolla in chat e si rifà):
+- **Il testo VERO, pubblicato il 20 dic 2026** (nella scheda «Regole» di Firestore, al posto del vecchio blocco `match /pubblici/{uid}`: lettura per chi ha fatto l'accesso, scrittura solo del padrone):
 ```
-    // 🏆 Classifica degli allenatori: i punti (al_astafanta) salgono piano. Le scritture che non toccano i punti passano come prima.
-    function alOk() {
-      return (resource == null && alVa(request.resource.data, {}))
-        || (resource != null && alVa(request.resource.data, resource.data));
+    function alNuova(dopo) {
+      return (!('al_t' in dopo) || dopo.al_t == request.time)
+        && (!('al_astafanta' in dopo)
+          || (dopo.al_astafanta is int && dopo.al_astafanta > 0
+            && ('al_t' in dopo) && dopo.al_astafanta % 100000 <= 920));
     }
     function alVa(dopo, prima) {
       return alOra(dopo, prima) && (alUguale(dopo, prima) || alCambia(dopo, prima));
@@ -127,10 +129,11 @@ Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console;
 
     match /pubblici/{uid} {
       allow read: if request.auth != null;
-      allow create, update: if request.auth != null && request.auth.uid == uid && alOk();
+      allow create: if request.auth != null && request.auth.uid == uid && alNuova(request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == uid && alVa(request.resource.data, resource.data);
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 ```
-- **La copia in JS** `regolaAl` in `prova-nel-browser/allenatori/prove.js` (al6) è la stessa logica: se si cambia una, si cambia anche l'altra.
+- **La copia in JS** `regolaAl` in `prova-nel-browser/allenatori/prove.js` (al6, al8) segue il testo vero (dal 20 dic: scheda che non c'è → `alNuova`, scheda che c'è → `alVa`): se si cambia una, si cambia anche l'altra.
 - **Come si controlla**: nel «Rules Playground» della console (niente account veri: un uid inventato, `prova-regola`) i casi che si possono simulare (una scheda normale passa, i punti senza l'ora o 99.999 punti no, leggere sì, senza accesso no); la scrittura vera dei punti col `request.time` il Playground non la sa fare, quindi la prova vera è una partita di «Trova la partita» di IL PAPPONE: se Firebase rifiuta i suoi punti, nella pagina «Classifica» compare «⚠️ Firebase ha rifiutato i punti della tua ultima partita» (`sg-allenatori-rifiuto`, solo IL PAPPONE) e nella lista è rimasto ai punti di prima.
 - **Tornare indietro**: nella scheda «Regole» della console, a sinistra, l'elenco delle versioni pubblicate: si apre quella di prima e si ripubblica.

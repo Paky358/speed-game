@@ -21,7 +21,7 @@ Deciso dal proprietario il 13 dic 2026 («Sì, prepara i primi due passi»): pri
 - **La pagina «📊 Numeri»**: solo IL PAPPONE, nel Profilo sotto «🤖 I Bot». Schede Oggi / 7 giorni / 28 giorni, tabelle semplici, numeri col punto. Legge 56 giorni × 4 pezzi (circa 224 letture ogni volta che si apre, per un minuto non rilegge).
 - **Costi** (Spark gratis: 20.000 scritture al giorno, condivise con profili, XP e trofei): circa 2-3 scritture a persona al giorno. 100 persone ≈ 300, 1.000 ≈ 3.000 (gratis), 10.000 ≈ 30.000 (oltre il gratuito: a quel punto serve comunque Blaze, e i numeri costano circa 1,5-2 € al mese; o `CAMPIONE` più alto).
 - **Prove**: `.agents/skills/prova-nel-browser/numeri/prove.js` (nu1-nu8; `window.__numeriProva` nei telefoni finti manda i «+1» a `W.__NU.invii` al posto di Firebase). Foto in D:/SG-numeri-prove/foto.
-- **La regola di Firebase (la mette il proprietario, una volta)**. Senza, i telefoni tengono i conti da parte e la pagina dice che manca la regola; niente errori per chi gioca.
+- **La regola di Firebase (la mette il proprietario, una volta): messa il 20 dic 2026** (dalla console, insieme alla regola della classifica degli allenatori; il testo qui sotto). Senza, i telefoni tengono i conti da parte e la pagina dice che manca la regola; niente errori per chi gioca.
   1. Dal computer apri https://console.firebase.google.com ed entra col tuo account Google del progetto.
   2. Scegli il progetto «speed-game-33c5b».
   3. Nel menu a sinistra: «Firestore Database», poi la scheda «Regole» (Rules).
