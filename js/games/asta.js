@@ -3068,7 +3068,9 @@
         if (m && m.t === "join" && !P.entrati.some(function (e) { return e.id === id; })) P.entrati.push({ id: id, m: m });
         if (P.cb.onMsg) P.cb.onMsg(id, m);
       },
-      onErrore: function (e) { if (P.cb.onErrore) P.cb.onErrore(e); }
+      onErrore: function (e) { if (P.cb.onErrore) P.cb.onErrore(e); },
+      onForse: function (id) { if (P.cb.onForse) P.cb.onForse(id); },   // 🔎 (sparito senza salutare: 📶)
+      onTornato: function (id) { if (P.cb.onTornato) P.cb.onTornato(id); }   // (tornato in tempo)
     }, opz || {});
     if (!P.vera) { PONTE = null; return null; }
     P.maniglia = {
@@ -13385,7 +13387,15 @@
     pulisciCache();
     if (!(window.SGNet && SGNet.disponibile())) return senzaRete(t);
     // 🔎 il tavolo non c'è più, è pieno o non risponde: si cerca di nuovo (al massimo 3 volte, poi coi Bot)
-    function cercaAncora() { if (cb._via) return; cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} trovaFanta(t, ((TRV && TRV.tent) || 0) + 1); }
+    function cercaAncora() { if (cb._via) return; if (TRV && TRV.rientro && !S.dentro) return finitoRientro(); cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} trovaFanta(t, ((TRV && TRV.tent) || 0) + 1); }
+    // 🔁 rientravo nella partita (ricaricata la pagina, riaperta l'app) ma non c'è più, o è finita sul podio senza di me
+    function finitoRientro() { if (cb._via) return; cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} rientroFinito(t, codice); }
+    // 🔁 il tavolo di «Trova la partita» in cui giocavo: ci rientro (anche se arrivo dal «Rientra» del cuore, senza saperlo)
+    if (!TRV && trovaTav(codice)) TRV = { trova: 1, tent: 0, rientro: 1 };
+    function conTrova() {   // (🔎 il vice prende il posto di chi teneva il tavolo in 2,5 s, e intanto si legge «Un attimo…»)
+      if (t.subentro) t.subentro({ ms: 2500, pausa: 15000, testo: "⏳ Un attimo: la partita continua…" });
+    }
+    if (TRV) conTrova();
     var el = t.el, S = { myId: null, vm: null, rete: null, nome: "", msg: null };
     function manda(m) { if (S.rete) S.rete.invia(m); }
     // ⏱️ il botta e risposta con l'orologio dell'host: 5 subito, poi uno ogni 4 secondi (e 3 quando il telefono si risveglia)
@@ -13411,9 +13421,9 @@
       onFrase: function (i) { manda({ t: "frase", i: i }); },   // 💬 (fanta) una frase da asta
       onSubito: function () { manda({ t: "subito" }); },   // 🔎 «▶ Parti subito»
       onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { trovaFanta(t); }); },   // 🔎 «Un'altra partita»
-      onEsci: function (poi) { if (TRV) escoDaTrova(S.vm, S.myId); cb._via = true; cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
+      onEsci: function (poi) { if (TRV) { escoDaTrova(S.vm, S.myId); dimenticaRientro(codice); } cb._via = true; cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
     };
-    if (!TRV) delete cb.onAncora;
+    var ancoraT = cb.onAncora; if (!TRV) delete cb.onAncora;
     function disegna() {
       if (!S.vm || cb._uscito) return;
       cb.myId = S.myId;
@@ -13422,9 +13432,10 @@
     }
 
     if (TRV) {   // 🔎 niente schermata del nome: si entra col nome del profilo, e intanto si vede la ricerca
-      vistaTrova(t, { cerca: true, k: "entro|" + codice, nota: "Ho trovato un tavolo: entro…", onEsci: function () { cb.onEsci(); } });
+      vistaTrova(t, { cerca: true, k: "entro|" + codice, nota: TRV.rientro ? "🔁 Rientro nella partita…" : "Ho trovato un tavolo: entro…", onEsci: function () { cb.onEsci(); } });
       S.nome = (t.nomeProfilo && t.nomeProfilo()) || "Giocatore"; S.msg = null; collega();
       setTimeout(function () { if (!S.vm && !cb._uscito) cercaAncora(); }, 7000);
+      if (TRV.rientro) setTimeout(function () { if (!S.dentro && !cb._uscito) finitoRientro(); }, 15000);   // (chi teneva il tavolo non mi rimette al mio posto: è finita)
     } else schermaNome();
     function schermaNome() {
       var s = t.schermata({ chiara: true, icona: "🔨", titolo: "Entra all'asta", sotto: "Stanza " + codice.toUpperCase(), indietro: t.esci });
@@ -13442,7 +13453,7 @@
     }
     function collega() {
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; S.rete.invia({ t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei(), dev: devTelefono(), al: gradoMio(), pv: vistiPg() }); chiediOra(5);
+        onAperto: function (id) { S.myId = id; S.rete.invia(S.join = { t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei(), dev: devTelefono(), al: gradoMio(), pv: vistiPg() }); chiediOra(5);
           setTimeout(function () { if (!S.vm && S.msg && !TRV) S.msg.textContent = "Non trovo la partita. Controlla il codice, o l'host non ha ancora aperto la stanza…"; }, 8000); },
         onMsg: function (m) {
           if (!m) return;
@@ -13452,8 +13463,20 @@
             S.vm = m.vm; disegna(); cb._via = true; cb._uscito = true; var vai = m.vm.trovaVai;
             return setTimeout(function () { fermaTutto(); try { S.rete.chiudi(); } catch (e) {} ospiteAsta(t, vai, { trova: 1, tent: TRV.tent || 0 }); }, 300);
           }
+          if (m.t === "vm" && m.vm && m.vm.trova && !TRV && m.vm.fase !== "lobby") {   // (in saletta no: è la stanza tra amici che cerca altri allenatori)
+            TRV = { trova: 1, tent: 0, rientro: S.vm ? 0 : 1 };   // (S.vm: ero già in saletta, un amico che cerca insieme: non è un rientro)
+            if (ancoraT) cb.onAncora = ancoraT; conTrova(); }   // 🔁 (sono rientrato col codice in un tavolo di «Trova la partita»)
+          if (m.t === "vm" && m.vm && TRV && m.vm.fase !== "lobby") {   // 🔁 sono al mio posto: se perdo la rete o chiudo l'app, rientro qui
+            var gM = trova(m.vm.giocatori, S.myId);
+            if (gM && !gM.via && !gM.fuori) { if (!S.dentro && TRV.rientro) numeriTrova("tp_rientro"); S.dentro = true; if (!S.salvato) { S.salvato = 1; salvaRientro(codice, m.vm, null); } }
+            else if (TRV.rientro && !S.dentro && gM && (gM.via || gM.fuori) && m.vm.podio) return finitoRientro();   // (la partita è finita sul podio mentre ero via)
+            // 🔁 (20 dic 2026) sono qui ma chi tiene la partita mi crede via (il mio «sono entrato» è partito mentre il tavolo passava a un
+            // altro: la rete mi crede dentro perché il mio id è nella foto e non lo ripete): lo ridico io, al massimo ogni 2 s
+            if (gM && (gM.via || gM.fuori) && !m.vm.podio && S.join && S.rete && Date.now() - (S.rijoin || 0) > 2000) { S.rijoin = Date.now(); S.rete.invia(S.join); }
+          }
+          if (m.t === "vm" && m.vm && TRV && TRV.rientro && !S.dentro && m.vm.fase === "lobby") return finitoRientro();   // (la mia partita non c'è più: il tavolo è tornato in saletta)
           if (m.t === "vm") {
-            if (m.vm && m.vm.oraDi && m.vm.oraDi !== OROLOGIO.di) { azzeraOrologio(m.vm.oraDi); chiediOra(5); }   // (chi tiene la partita è cambiato: si rimisura)
+            if (m.vm && m.vm.oraDi && m.vm.oraDi !== OROLOGIO.di) { if (OROLOGIO.di && TRV && S.join && S.rete && m.vm.fase !== "lobby") { S.rijoin = Date.now(); S.rete.invia(S.join); } azzeraOrologio(m.vm.oraDi); chiediOra(5); }   // (chi tiene la partita è cambiato: si rimisura; 🔁 in «Trova la partita» gli ridico subito che ci sono)
             if (m.vm) stimaOra(m.vm.ora);
             S.vm = m.vm; disegna();
           }
@@ -13463,6 +13486,11 @@
           else if (m.t === "tuaBustaF" && m.a === S.myId && m.n != null) { cb._bustaF = { n: m.n, q: m.q, chiusa: true }; disegna(); }   // ✉️ (fanta, rientrato) la busta che avevo già chiuso
           else if (m.t === "tuaBusta" && m.a === S.myId && m.n != null) { cb._busta = { n: m.n, q: m.q, chiusa: true }; disegna(); }   // ✉️ (rientrato) la busta che avevo già chiuso
           else if (m.t === "tuoVoto" && m.a === S.myId && m.s === (S.vm && S.vm.sessione)) { if (!cb._mioVoto || cb._mioVoto.s !== m.s) cb._mioVoto = { s: m.s, v: {} }; if (m.per != null && m.v) cb._mioVoto.v[m.per] = m.v; disegna(); }   // ⭐ (rientrato) il voto che avevo dato al kit in passerella
+        },
+        // 🔎 chi teneva il tavolo è sparito in saletta (prima di partire non c'è la copia per il vice): si cerca subito un altro tavolo
+        onHostVia: function (via) {
+          S.hostVia = !!via;
+          if (via && TRV && !TRV.rientro && (!S.vm || S.vm.fase === "lobby") && !cb._via) setTimeout(function () { if (S.hostVia && !cb._via && (!S.vm || S.vm.fase === "lobby")) cercaAncora(); }, 1500);
         },
         onChiuso: function (perche) {
           if (cb._via) return;
@@ -13474,7 +13502,7 @@
             [].forEach.call(document.querySelectorAll(".as-msg, .sa-nota"), function (p) { if (/In attesa dell'host/.test(p.textContent)) p.textContent = "🚪 L'host ha chiuso la stanza"; });
             return;
           }
-          if (TRV) return erroreSchermo(t, (perche && perche.voluto ? "Chi teneva il tavolo è uscito" : "Collegamento perso con chi teneva il tavolo") + ": la partita finisce qui e per te non conta nella classifica.", function () { trovaFanta(t, 0); });
+          if (TRV) { dimenticaRientro(codice); return erroreSchermo(t, "La partita si è interrotta per un problema di collegamento: per te non conta nella classifica.", function () { trovaFanta(t, 0); }); }
           erroreSchermo(t, perche && perche.voluto ? "L'host ha chiuso la partita." : "Collegamento perso. L'host potrebbe aver chiuso la partita.");
         },
         // (arriva solo se il primo collegamento non riesce: dopo, se la rete salta, il core mostra «📶 Mi ricollego…» e si continua)
@@ -13489,13 +13517,10 @@
     }
   }
 
-  // 🔎 (20 dic 2026) al tavolo di «Trova la partita» la partita la tiene il telefono di chi l'ha aperto: se esce lui, finisce per tutti
-  // (non c'è ancora chi la porta avanti al suo posto). Glielo si dice prima, e chi resta può cercare subito un altro tavolo
+  // 🔎 (20 dic 2026, notte) la nota sotto «Uscire dalla partita?». Prima diceva a chi teneva il tavolo di «Trova la partita» che uscendo
+  // la partita finiva per tutti; adesso il tavolo passa da solo a un altro telefono (passaTrova) e la partita continua: niente nota
   var USC_F = null;
-  function notaUscita() {
-    var u = USC_F, v = u && u.vm; if (!v || !v.trova || !u.cb.sonoHost || u.cb._uscito || v.fase === "lobby" || v.fase === "fine") return null;
-    return (v.giocatori || []).some(function (g) { return g.id !== u.cb.myId && !g.bot && !g.via; }) ? "Il tavolo lo tieni tu: se esci, la partita finisce anche per gli altri." : null;
-  }
+  function notaUscita() { return null; }
   function erroreSchermo(t, txt, altra) {
     var s = t.schermata({ chiara: true, icona: "⚠️", titolo: "Ops" });
     s._contenuto.appendChild(t.el("p", { text: txt, style: "font-size:1.05rem;line-height:1.5" }));
@@ -15354,9 +15379,41 @@
     ALL_FATTO[vm.sessione] = 1;
     try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: r.pos || (cl.indexOf(r) + 1), posti: cl.length, amici: true }); } catch (e) {}
   }
-  function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo)
-    if (!vm || !vm.trova || vm.fase === "lobby" || vm.fase === "fine") return;
+  function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo; anche durante la giornata, prima del podio)
+    if (!vm || !vm.trova || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
     var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
+  }
+  // 🔁 (20 dic 2026, notte; il proprietario: «se io durante la partita perdo la connessione e poi la riprendo subito, deve darmi la possibilità
+  // di continuare la partita che avevo iniziato») chi perde la rete o chiude l'app per sbaglio torna al suo posto: ricaricando rientra da
+  // solo, riaprendo l'app in home c'è «🔁 Rientra nella partita» (le stesse del cuore: ricordaStanza e segnaLinkSessione). Il tavolo
+  // ricordato: { c: codice, s: sessione, n: quanti al tavolo, am: tra amici } (serve se intanto la partita è finita: conta come ultimo)
+  var K_TAV = "sg-trova-tav";
+  function trovaTav(codice) {
+    try { var o = JSON.parse(localStorage.getItem(K_TAV) || "null"); if (o && o.c && Date.now() - (+o.t || 0) < 3 * 3600e3 && (!codice || o.c === String(codice).toUpperCase())) return o; } catch (e) {}
+    return null;
+  }
+  function salvaRientro(codice, st, io) {   // (st: la foto o lo stato: sessione, giocatori, amichevole)
+    var C = window.SGCuore, cod = String(codice || "").toUpperCase(); if (!/^[A-Z0-9]{4,8}$/.test(cod)) return;
+    try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, n: (st.giocatori || []).length, am: st.amichevole ? 1 : 0, t: Date.now() })); } catch (e) {}
+    try { if (io && window.SGNet && SGNet.ricordaId) SGNet.ricordaId(cod, io); } catch (e) {}   // (chi teneva il tavolo rientra col suo posto)
+    try { if (!st.amichevole && st.sessione && C && C.allenatori && C.allenatori.sospesa) C.allenatori.sospesa({ gioco: "astafanta", id: st.sessione, posti: (st.giocatori || []).length }); } catch (e) {}   // (se sparisco e non torno: ultimo, alla prossima apertura)
+    try { if (C && C.ricordaStanza) { C.ricordaStanza({ gioco: "astafanta", stanza: cod }); C.segnaLinkSessione({ gioco: "astafanta", stanza: cod }); } } catch (e) {}
+  }
+  function dimenticaRientro(codice) {
+    var o = trovaTav(), C = window.SGCuore; if (codice && o && o.c !== String(codice).toUpperCase()) return;
+    try { localStorage.removeItem(K_TAV); } catch (e) {}
+    try { var rs = C && C.stanzaRecente && C.stanzaRecente(); if (rs && rs.stanza && (!o || rs.stanza === o.c || rs.stanza === String(codice || "").toUpperCase())) C.dimenticaStanza(); } catch (e) {}
+  }
+  // tornato quando la partita era già finita (o finita sul podio senza di me): lo si dice e conta come ultimo (tra amici: non conta)
+  function rientroFinito(t, codice) {
+    var o = trovaTav(codice), C = window.SGCuore;
+    if (o && o.s && !o.am && !ALL_FATTO[o.s] && C && C.allenatori && C.allenatori.partita) { ALL_FATTO[o.s] = 1; numeriTrova("tp_esce"); try { C.allenatori.partita({ gioco: "astafanta", id: o.s, posto: o.n || 4, posti: o.n || 4, uscito: true }); } catch (e) {} }
+    dimenticaRientro(codice); numeriTrova("tp_rientro_tardi");
+    var s = t.schermata({ chiara: true, icona: "🏁", titolo: "La partita è finita" });
+    s._contenuto.appendChild(t.el("p", { text: "È finita mentre eri via" + (o && !o.am ? ": per te conta come ultimo posto." : "."), style: "font-size:1.05rem;line-height:1.5" }));
+    s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🔎 Trova un'altra partita", onclick: function () { trovaFanta(t, 0); } }));
+    s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "🏠 Torna all'inizio", onclick: t.esci }));
+    t.mostra(s);
   }
   function regoleTrova(im) { return Object.assign({}, im || {}, { formato: "fanta", modo: "trova", stagione: null, scambi: false, giornata: true, giornate: 1, compra: "normale" }); }
   // 👥 I PERSONAGGI DI «TROVA LA PARTITA» (19 dic 2026, il proprietario: «col fatto che pensavo che questo Tommy75 fosse un giocatore
@@ -15714,13 +15771,25 @@
         if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); if (x.a === id) esitoSc(x, false, true, null, "Scambio annullato: " + g.nome + " è uscito dalla partita"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
         bd();
       },
+      // 🔎 (20 dic 2026) in «Trova la partita» chi sparisce senza salutare (📶) lascia SUBITO il posto a un Bot, che gioca col suo nome e la
+      // sua rosa; se torna in tempo (o rientra dopo) riprende il suo posto. Fuori da «Trova la partita» si aspettano i 20 s di sempre
+      onForse: function (id) {
+        if (!st.trova || !st.iniziata || st.fase === "lobby" || st.fase === "fine" || st.morto) return;
+        var g = perId(st, id); if (!g || g.bot || g.via) return;
+        g.via = true; g.forse = 1;
+        if (!g.sost) { var bS = prendiBotFanta(1, nomiInPartita(st))[0]; if (bS) g.sost = { id: bS.id, nome: bS.nome, liv: bS.livello }; }
+        if (st.fase === "asta" && verifica()) return;
+        bd();
+      },
+      onTornato: function (id) { var g = perId(st, id); if (!g || !g.forse || st.morto) return; delete g.forse; g.via = false; delete g.sost; bd(); },
       onMsg: function (id, m) {
         if (!m || !m.t) return;
         if (m.t === "join") {
           delete attesi[id];   // (dopo una ripresa: è tornato)
           if (m.pv) ANN.pv[id] = pvOk(m.pv);   // 👥 (gli ultimi che ha incontrato: i personaggi non glieli rimetto subito davanti)
           var gj = perId(st, id);
-          if (gj) { gj.via = false; delete gj.sost; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); idPersona(gj, m); }   // (🤖 se c'era un Bot al suo posto, se ne va)   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
+          if (gj && st.trova && st.fase === "fine" && st.podio && gj.via) return bd();   // 🔁 (tornato dopo il podio: è finita, resta fuori)
+          if (gj) { gj.via = false; delete gj.sost; delete gj.forse; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); idPersona(gj, m); }   // (🤖 se c'era un Bot al suo posto, se ne va)   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
           else if (st.trova) { arrivaTrova(id, m); return; }   // 🔎 (il tavolo di «Trova la partita»: posti fissi, nomi col filtro)
           else if (!st.iniziata && st.giocatori.length < MAX_FANTA && (!t.puoSedersi || t.puoSedersi(id, m.nome)))   // (chi non è tra chi gioca guarda)
             st.giocatori.push(idPersona({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu), al: gradoOk(m.al) }, m));   // 🏆 (al: il gradino della classifica degli allenatori, sotto il nome in saletta)
@@ -15747,7 +15816,12 @@
     var rete = soloBot ? { invia: function () {}, inviaVeloce: function () {}, inviaA: function () {}, chiudi: function () {} }   // 🤖 (coi Bot: nessuno da avvisare)
       : ospitaAsta(cbRete, { ripresa: ripresa }, "astafanta");   // (il codice della stanza porta alla Mini Asta Fantacalcio)   // (con la ripresa gli amici non tornano in saletta)
 
-    function invia() { rete.invia({ t: "vm", vm: vmFanta(st) }); ricorda(); }
+    function invia() {
+      rete.invia({ t: "vm", vm: vmFanta(st) }); ricorda();
+      // 🔁 (20 dic 2026) il tavolo di «Trova la partita» con altre persone: se ricarico o chiudo l'app, rientro come giocatore (il tavolo
+      // intanto lo prende un altro telefono)
+      if (st.trova && st.iniziata && st.fase !== "lobby" && !st.podio && !ANN.rientro && !soloBot && st.codice && st.codice !== "…" && st.giocatori.some(function (g) { return g.id !== IO && !g.bot; })) { ANN.rientro = 1; salvaRientro(st.codice, st, IO); }
+    }
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
     function ricorda() {
       if (st.morto || !t.ricorda) return;
@@ -15761,6 +15835,7 @@
     function diciFrase(id, tx) { var FR = frFR(), ora = Date.now(); FR.ult = ora; st.frase = { n: ++FR.n, id: id, tx: tx, at: ora }; invia(); disegna(); }
     function fraseBot(g, cat, p) {
       if (!st.frasiOn || st.morto || !g || !botDi(g) || fuoriFanta(g)) return;
+      if (st.trova && !g.bot) return;   // 🔎 (20 dic 2026) il Bot al posto di chi è uscito non parla (una persona caduta non scrive)
       if (st.trova) return fraseTrova(g, cat, p);   // 🔎 (in «Trova la partita» solo le frasi pronte, come le persone)
       var FR = frFR(), ora = Date.now(), l = FRASI_FANTA[cat], P = pgDi(g);
       if (!l || ora - FR.ult < 6000 || ora - (FR.bot[g.id] || 0) < 15000) return;
@@ -15816,7 +15891,7 @@
         bots.forEach(function (g) {
           var W = limiteBot(g, a.carta, st.sessione + "|" + n + "|" + g.id, st.sessione);
           var m = mossaBot({ g: g, carta: a.carta, offerta: a.offerta, leaderNo: a.leader === null, mio: a.leader === g.id, passato: !!a.passati[g.id], resta: resta,
-            W: W, R: rngBot(st.sessione + "|" + k + "|" + g.id), disp: dispettoBot(g, a, st.mazzo, st.giocatori, st.sessione, n), fatti: (a.dispF || {})[g.id] || 0 });
+            W: W, R: rngBot(st.sessione + "|" + k + "|" + g.id), disp: st.trova && !g.bot ? 0 : dispettoBot(g, a, st.mazzo, st.giocatori, st.sessione, n), fatti: (a.dispF || {})[g.id] || 0 });
           if (!m) return;
           mosse.push({ ms: m.ms, fai: function () {
             var A2 = st.asta; if (st.morto || st.fase !== "asta" || !A2 || st.nCarta !== n || !botDi(g)) return;
@@ -15854,7 +15929,9 @@
     // la ripresa: rose e crediti restano; il calciatore all'asta riparte da capo (nessuno l'ha ancora pagato),
     // l'esito resta il tempo che gli restava (almeno 5 secondi)
     function riprendi() {
-      tAttesi = setTimeout(function () { Object.keys(attesi).forEach(function (id) { cbRete.onAddio(id); }); }, 10000);
+      tAttesi = setTimeout(function () { Object.keys(attesi).forEach(function (id) { cbRete.onAddio(id); }); }, st.trova ? 4000 : 10000);   // (🔎 «Trova la partita»: chi non torna subito lascia il posto a un Bot)
+      if (st.trova && t.ripresa && t.ripresa.daRiserva) numeriTrova("tp_passa");   // 📊 il tavolo è passato a questo telefono
+      if (window.__botLog && st.trova) { window.__stFanta = st; window.__vmFanta = function () { return vmFanta(st); }; }   // (solo per le prove)
       var f = st.fase, ms = Math.max(5000, ((t.ripresa.ora(R0.toAt) || 0) - Date.now()));
       st.scadenza = null;
       if (f === "esito") { bd(); return TM.dopo(prossima, ms); }
@@ -16309,9 +16386,26 @@
       onVel: function (v) { if (!st.cron) return; aggiungiVel(st.cron, Date.now() + ANTICIPO_PASSO, v); invia(); },   // ⏩ vale per tutti
       onSalta: function () { if (!st.cron) return null; if (!st.cron.salta) { st.cron.salta = Date.now() + ANTICIPO_PASSO; invia(); } return st.cron.salta; },   // ⏭ le rose: si salta tutti insieme
       onEsci: function (poi) { if (st.fase === "fine" && st.serieA) { st.passi = st.passi || {}; st.passi.libero = 1; invia(); }   // (gli amici non mi aspettano più nelle pagelle)
-        if (st.trova) { escoDaTrova(vmFanta(st), IO); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); }   // 🔎 (esco a metà: conto ultimo)
-        stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto(); rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
+        if (st.trova) { escoDaTrova(vmFanta(st), IO); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); dimenticaRientro(st.codice); }   // 🔎 (esco a metà: conto ultimo)
+        var passato = passaTrova();   // 🔎 (20 dic 2026) la partita continua: il tavolo passa a un altro telefono
+        stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto();
+        if (passato) { st.morto = true; PONTE = null; } else rete.chiudi();   // (passato: sono già uscito come se fossi sparito, senza chiudere la stanza)
+        if (typeof poi === "function") poi(); else t.esci(); },
+      onPodioHost: function () { if (st.trova && !st.podio && !st.morto) { st.podio = Date.now(); invia(); } }   // 🔁 (dal podio in poi chi torna non rientra)
     };
+    // 🔎 (20 dic 2026, notte; il proprietario: «se l'host abbandona o perde la rete, la partita la mantiene un altro giocatore… il giocatore
+    // uscito viene sostituito immediatamente da un bot che comanda comunque il suo profilo fino alla fine di quella partita») esco dal tavolo
+    // di «Trova la partita» che tengo io e ci sono altre persone: un Bot al mio posto (col mio nome e la mia rosa), la copia con me fuori al
+    // primo vice e il tavolo passa a lui (t.passaTavolo: il core). false = niente da passare (si chiude come prima)
+    function passaTrova() {
+      if (!st.trova || !st.iniziata || st.fase === "lobby" || st.morto || soloBot || !t.passaTavolo) return false;
+      if (!st.giocatori.some(function (g) { return g.id !== IO && !g.bot && !g.via; })) return false;
+      var gI = perId(st, IO);
+      if (gI) { gI.via = true; if (st.fase !== "fine" && !gI.sost) { var bS = prendiBotFanta(1, nomiInPartita(st))[0]; if (bS) gI.sost = { id: bS.id, nome: bS.nome, liv: bS.livello }; } }
+      ricorda();
+      var si = !!t.passaTavolo(); if (si) numeriTrova("tp_lascia");
+      return si;
+    }
     function disegna() { if (!st.morto && !cb._uscito) disegnaFantaVM(t, vmFanta(st), cb); }
     if (ripresa) riprendi(); else if (soloBot) conBot(); else disegna();
   }
@@ -16341,12 +16435,12 @@
     return {
       formato: "fanta", fase: st.fase, codice: st.codice, sessione: st.sessione, soloBot: st.soloBot ? 1 : undefined,
       trova: st.trova ? (st.fase === "lobby" ? { p: st.trova.p, resta: Math.max(0, st.trova.fine - Date.now()), subito: Date.now() >= st.trova.subito ? 1 : 0 } : 1) : undefined,   // 🔎
-      trovaVai: st.trovaVai || undefined, ril: st.trova ? TROVA_RILANCIO_MS : undefined, amichevole: st.amichevole ? 1 : undefined,
+      trovaVai: st.trovaVai || undefined, ril: st.trova ? TROVA_RILANCIO_MS : undefined, amichevole: st.amichevole ? 1 : undefined, podio: st.trova && st.podio ? 1 : undefined,   // 🔁 (podio: chi torna adesso non rientra più)
       frasi: st.frasiOn ? 1 : undefined, frase: st.frasiOn && st.frase ? { n: st.frase.n, id: st.frase.id, tx: st.frase.tx, v: Date.now() - st.frase.at > 3500 ? 1 : undefined } : undefined,   // 💬
       corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },
-          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: fuoriFanta(g), al: g.al != null && (st.trova || st.fase === "lobby") ? g.al : undefined, sost: g.via && g.sost && !st.trova ? nomeBot(g.sost) : undefined, bot: g.bot && !st.trova ? 1 : undefined,   /* 🔎 (in «Trova la partita» non si vede chi è un Bot) */ creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
+          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: fuoriFanta(g), al: g.al != null && (st.trova || st.fase === "lobby") ? g.al : undefined, sost: g.via && g.sost && !st.trova ? nomeBot(g.sost) : undefined, bot: g.bot && !st.trova ? 1 : undefined,   /* 🔎 (in «Trova la partita» non si vede chi è un Bot) */ fuori: st.trova && g.via && !g.bot ? 1 : undefined,   /* 🔁 (20 dic) chi non è al tavolo, anche se gioca qualcuno al suo posto: non si mostra, serve per rientrare e per la classifica */ creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
           kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined, abp: st.fase === "lobby" && g.ab ? g.ab.p : undefined };   // (abp: il record che ho di lui, così sa se rimandarlo)   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
       }),
       asta: a ? {
@@ -16412,9 +16506,15 @@
         capo: !!cb.sonoHost, onPasso: cb.onPasso || null, passi: vm.passi || {}, nomeCapo: vm.nomeCapo || ((vm.giocatori || [])[0] || {}).nome || "",
         cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, prova: proprietario(t),
         onPodio: function (R) {
+          if (cb.sonoHost && cb.onPodioHost) cb.onPodioHost();   // 🔁 (chi torna dopo il podio non rientra più: è finita)
+          if (vm.trova) dimenticaRientro(vm.codice);   // (la partita è finita: niente più «Rientra»)
+          var gMe = vm.trova && !t.guarda ? trova(vm.giocatori, cb.myId) : null;
+          if (gMe && (gMe.via || gMe.fuori)) { escoDaTrova(vm, cb.myId); return; }   // 🔎 (20 dic 2026) non ero al tavolo alla fine (giocava un Bot al mio posto): ultimo, e niente trofei, figurine né record
           var rT = vm.trova ? (vm.classifica || []).filter(function (r) { return r.id === cb.myId; })[0] : null;   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           if (!vm.trova || vm.amichevole) allenatoriAmici(vm, cb.myId, t);   // 👥🏆 tra amici (meno punti, nessuno perde)
-          if (rT) allenatoriPartita(vm, { posto: rT.pos || (vm.classifica.indexOf(rT) + 1), posti: vm.classifica.length });
+          // (🔁 20 dic 2026: chi non è al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
+          var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== cb.myId; };
+          if (rT) allenatoriPartita(vm, { posto: vm.classifica.some(fuoriT) ? vm.classifica.slice(0, vm.classifica.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (vm.classifica.indexOf(rT) + 1), posti: vm.classifica.length });
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)

@@ -196,11 +196,8 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
   suoi crediti). Conta per la classifica di tutti e due. Meglio non toccare «▶ Parti subito» finché non si vede l'altro al tavolo. Con
   una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: conta come partita tra amici (meno punti e nessuno perde, se le persone col profilo sono almeno 3; vedi astafanta-classifica.md).
 - Senza accesso non si arriva al tavolo: chi apre l'app la prima volta passa dall'ingresso, e «▶ Gioca» gli fa il profilo da solo.
-- **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. **Limite (20 dic): se esce chi tiene
-  il tavolo** (il primo che l'ha aperto) la partita finisce per tutti: non c'è ancora chi la porta avanti al suo posto (il tavolo di
-  «Trova la partita» non usa la riserva del core). Prima di uscire gli si dice «Il tavolo lo tieni tu: se esci, la partita finisce anche
-  per gli altri»; chi resta legge «Chi teneva il tavolo è uscito: la partita finisce qui e per te non conta nella classifica» con
-  «🔎 Trova un'altra partita» (se perde la rete: «Collegamento perso con chi teneva il tavolo…», non provato). Da fare: il passaggio del tavolo a un altro al tavolo.
+- **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. Anche se esce chi tiene il tavolo:
+  vedi «Il tavolo che passa» qui sotto (prima del 20 dic la partita finiva per tutti).
 
 ## 💬 Le frasi pronte (notte del 20 dic 2026, novità v642)
 
@@ -220,3 +217,39 @@ sono delle frasi base, però ovviamente tutte molto gentili.»
   dispetti all’asta (i rilanci cattivi) restano.
 - **Le frasi libere e dispettose** (`FRASI_FANTA`, e le frasi fisse dei personaggi) restano in «Gioca coi Bot» e coi «🤖 + Bot» nelle
   stanze tra amici: lì si vede che sono Bot.
+
+## 👑 Il tavolo che passa (notte del 20 dic 2026, novità v643)
+
+Il proprietario: «se l'host abbandona o perde la rete, la partita la mantiene un altro giocatore… il criterio sceglilo tu, scegli il
+migliore, il più veloce che faccia direttamente questo passaggio, e il giocatore uscito viene sostituito immediatamente da un bot che
+comanda comunque il suo profilo fino alla fine di quella partita… Ovviamente i dati non vengono portati a quel giocatore, cioè se il bot
+che gioca al posto mio fa il record, anche se ho perso la connessione, il record non conta. Al contrario però, se io durante la partita perdo
+la connessione e poi la riprendo subito, deve darmi la possibilità di continuare la partita che avevo iniziato.»
+- **Chi prende il tavolo**: la riserva del core (`docs/online.md`), niente sistema nuovo. I vici sono le prime due persone arrivate e
+  ancora al tavolo (`viciDi`): il nome lo scrive chi tiene la partita nella copia, quindi è lo stesso su tutti i telefoni, senza
+  trattative. Il tavolo di «Trova la partita» prima non aveva la copia (`t.ricorda` saltava il modo `"trova"`): sistemato nel core.
+- **Quanto ci mette** (`t.subentro({ ms: 2500, pausa: 15000 })` dal lato di chi entra): chi tiene il tavolo tocca Esci → passa subito
+  (`t.passaTavolo`: il vice parte dopo 0,3 s; nelle prove il lotto nuovo è in tavola 2-3 s dopo il tocco); chiude l'app o la rete cade e il telefono se ne accorge → 2,5 s;
+  app solo messa da parte → 15 s. Sui telefoni veri una rete che muore in silenzio (tunnel, telefono spento di colpo) il collegamento la
+  scopre in 20-40 s: lì il passaggio arriva dopo quel tempo. Non ho messo un «chi tiene il tavolo tace da X secondi» perché se è la MIA
+  rete a cadere crederei sparito l'altro e si farebbero due tavoli. Chi resta legge «⏳ Un attimo: la partita continua…», poi «👑 Ora la
+  partita la tiene …» (o «… la partita la porti avanti tu»).
+- **Il lotto in corso riparte** da capo quando il tavolo passa (come in tutti i giochi con la riserva): le offerte di quel lotto si
+  perdono, i lotti chiusi e le rose restano. Le scene della giornata riprendono dal punto in cui erano.
+- **Chi esce** (Esci, rete, app chiusa; chiunque, non solo chi tiene il tavolo): al suo posto SUBITO un Bot col suo nome, il suo gettone,
+  la sua rosa e i suoi crediti. In «Trova la partita» quel Bot NON dice frasi e NON fa dispetti nuovi (una persona caduta non parla).
+  Fuori da «Trova la partita» (stanze tra amici) resta come prima.
+- **Niente dati a chi è uscito**: a fine partita, se non è al tavolo, non prende trofei, figurine, pacchetti né record, e nella
+  classifica degli allenatori conta ultimo (come chi esce a metà), e chi gli stava dietro sale di un posto. Se il suo telefono è morto e
+  non torna più, lo scrive il telefono stesso alla prossima apertura dell'app (passati 45 minuti: `cuore.allenatori.sospesa`, la
+  partita «in sospeso» che la fine vera o l'Esci tolgono), così sparire non salva da una sconfitta.
+- **Chi torna riprende**: ricarica, rete che torna, app riaperta → stesso posto, la squadra com'è adesso (il Bot gliela ridà), e la partita
+  conta normale se è al tavolo alla fine. Ricarica = rientra da solo; app riaperta = «🔁 Rientra nella partita» in home (3 ore). Il
+  telefono si ricorda la partita (`sg-trova-tav`) solo quando al tavolo ci sono altre persone. Se intanto è arrivato il podio: «🏁 La
+  partita è finita … per te conta come ultimo posto». Chi teneva il tavolo e torna rientra come giocatore normale (non se lo riprende).
+- **Nessuna persona rimasta → la partita finisce**: chi tiene il tavolo da solo coi personaggi e ricarica non lo passa a nessuno (non
+  c'è nessuno): la partita finisce, e se rientra legge che è finita (conta ultimo). Tolto l'avviso «Il tavolo lo tieni tu: se esci la
+  partita finisce anche per gli altri».
+- **Prima della partenza** (nei 25 s di attesa) non c'è copia: se sparisce chi tiene il tavolo, gli altri ricominciano subito a cercare e
+  si ritrovano da soli in un tavolo nuovo (1-2 s).
+- Le stanze tra amici della Mini Asta avevano già la riserva del core: non toccate.

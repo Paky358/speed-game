@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 643,
+    data: "20 dicembre 2026",
+    titolo: "⚽ Mini Asta: la partita continua anche se cade la connessione",
+    descrizione: [
+      "📶 In «🔎 Trova la partita», se cade la connessione a qualcuno (anche a chi ha aperto il tavolo) la partita continua per gli altri: dopo «⏳ Un attimo…» la porta avanti un altro telefono, da dove era.",
+      "🔁 Chi torna rientra: se ricarichi o riapri l’app ritrovi il tuo posto e la tua squadra, con «🔁 Rientra nella partita». Se sei al tavolo alla fine, la partita conta come sempre.",
+      "🏁 Chi non torna prima della fine conta come ultimo, e quello che succede mentre è via (record, trofei, figurine) non va sul suo profilo."
+    ]
+  },
+  {
     v: 642,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta: 💬 le frasi pronte",

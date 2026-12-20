@@ -112,9 +112,33 @@
   var K_FATTE = "sg-allenatori-fatte";   // { id: esito } delle ultime partite (anche prima che arrivi il profilo)
   var ultimaSenzaId = {};
   function fatte() { var f = leggiL(K_FATTE, null); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
+  // 🔁 (20 dic 2026) le partite cominciate e non ancora finite («Trova la partita» con altre persone): se chi gioca sparisce e non torna,
+  // all'apertura dell'app dopo SOSPESA_MS contano come ultimo posto (come chi esce a metà). La fine vera o l'uscita con Esci le tolgono
+  var K_SOSPESE = "sg-allenatori-sospese", SOSPESA_MS = 45 * 60000;
+  function sospese() { var S = leggiL(K_SOSPESE, null); return S && typeof S === "object" && !Array.isArray(S) ? S : {}; }
+  function sospesa(o) {
+    try {
+      var id = o && o.id != null ? String(o.id).slice(0, 60) : "", k = (o && o.gioco) + "|" + id; if (!id || !GIOCHI[o.gioco] || fatte()[k]) return;
+      var S = sospese(); if (S[k]) return;
+      S[k] = { gioco: o.gioco, id: id, posti: +o.posti || 4, amici: o.amici ? 1 : 0, t: Date.now() };
+      var ks = Object.keys(S); if (ks.length > 5) ks.slice(0, ks.length - 5).forEach(function (x) { delete S[x]; });
+      scriviL(K_SOSPESE, S);
+    } catch (e) {}
+  }
+  function togliSospesa(gioco, id) { try { var S = sospese(), k = gioco + "|" + id; if (S[k]) { delete S[k]; scriviL(K_SOSPESE, S); } } catch (e) {} }
+  function chiudiSospese(volte) {
+    try {
+      var S = sospese(), vecchie = Object.keys(S).filter(function (k) { return Date.now() - (+S[k].t || 0) > SOSPESA_MS; });
+      if (!vecchie.length) return;
+      if (!profilo()) { if ((volte || 0) < 6) setTimeout(function () { chiudiSospese((volte || 0) + 1); }, 10000); return; }
+      vecchie.forEach(function (k) { var x = S[k]; partita({ gioco: x.gioco, id: x.id, posto: x.posti, posti: x.posti, uscito: true, amici: !!x.amici, mostra: false }); togliSospesa(x.gioco, x.id); });
+    } catch (e) {}
+  }
+  setTimeout(chiudiSospese, 8000);
   function partita(o) {
     o = o || {};
     try {
+      if (o.id != null && o.gioco) togliSospesa(String(o.gioco), String(o.id).slice(0, 60));   // 🔁 (finita: non è più in sospeso)
       var gioco = String(o.gioco || ""), G = GIOCHI[gioco], P = profilo();
       if (!G || !visibile() || !P || !P.nome) return Promise.resolve(null);
       var id = o.id != null ? String(o.id).slice(0, 60) : "", F = fatte();
@@ -461,7 +485,7 @@
   //  AL CUORE
   // =========================================================
   cuore.allenatori = {
-    visibile: visibile, partita: partita, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
+    visibile: visibile, partita: partita, sospesa: sospesa, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
     _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };

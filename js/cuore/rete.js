@@ -398,8 +398,11 @@
     return !!h1 && h1 !== h2 && (!h2 || String(h1) < String(h2));
   }
   // (solo per le prove: window.__sgSubentroMs = lo stesso tempo per tutti i vice)
-  function attesaVice(k, pausa) {
+  // (P.subentro: un gioco può chiedere tempi suoi con t.subentro({ ms, pausa }), es. 🔎 «Trova la partita» della Mini Asta: 2,5 s)
+  function attesaVice(k, pausa, P) {
     if (typeof window.__sgSubentroMs === "number") return window.__sgSubentroMs;
+    var S = P && P.subentro;
+    if (S && S.ms > 0) return pausa ? (S.pausa || SUBENTRO_PAUSA) + S.ms * k : S.ms * (k + 1);
     return pausa ? SUBENTRO_PAUSA + SUBENTRO_MS * k : SUBENTRO_MS * (k + 1);
   }
 
@@ -634,7 +637,24 @@
     var k = c.vici.indexOf(io); if (k < 0) return;
     var pausa = (!!RR.pausaVista && Date.now() - RR.pausaVista < cuore.VICE_PAUSA) ||
       (RR.hid === "host" && R.P.salaCtx && cuore.salaG && !!cuore.salaG.pausaVista && Date.now() - cuore.salaG.pausaVista < cuore.VICE_PAUSA);   // (l'host della Sala è uscito un attimo)
-    RR.tVice = setTimeout(function () { RR.tVice = null; subentraGioco(R); }, attesaVice(k, pausa));
+    // (l'host ha passato il tavolo apposta, __passa: il primo vice subito, il secondo poco dopo se il primo non c'è)
+    var passa = !!RR.passa && Date.now() - RR.passa < 8000;
+    RR.tVice = setTimeout(function () { RR.tVice = null; subentraGioco(R); }, passa ? 300 + 1500 * k : attesaVice(k, pausa, R.P));
+  }
+  // 🔎 (20 dic 2026, «Trova la partita» della Mini Asta) chi tiene la partita esce apposta ma gli altri continuano: la copia di adesso
+  // subito ai vice, "__passa" (il primo vice prende il posto subito, senza aspettare) e poi esco come se fossi sparito (sparisci: gli
+  // altri non leggono «stanza chiusa»). Solo quando il gioco lo chiede (t.passaTavolo) e c'è un vice. true = passato
+  function passaTavolo(P) {
+    var RS = P && P.viva() ? P.riserva : null;
+    if (!RS || RS.ceduto || !RS.h || RS.h._chiusa || !RS.ult) return false;
+    RS.vici = viciDi(RS); if (!RS.vici.length) return false;
+    mandaCopia(RS); if (!RS.mandata) return false;
+    var h = RS.h, C = h.codice;
+    try { h.inviaVeloce({ t: "__passa", g: RS.gen }); } catch (e) {}
+    RS.ceduto = true; fermaRiserva(RS);
+    try { if (h.sparisci) h.sparisci(); else h.lascia(); } catch (e) {}
+    scordaRipresa(C); dimenticaMiaStanza(C);
+    return true;
   }
   // prendo il posto dell'host sparito: lascio la stanza da ospite e la riapro da host con lo stesso codice e la copia
   // (il gioco parte da host con t.ripresa.daRiserva: nessun codice nuovo nei giochi)
@@ -787,6 +807,7 @@
         if (RR && m && typeof m === "object") {
           if (m.t === "__ris") { prendiCopia(R, m); return; }
           if (m.t === "__rp") { RR.pausaVista = m.p ? Date.now() : 0; return; }
+          if (m.t === "__passa") { if (+m.g === RR.gen) RR.passa = Date.now(); return; }   // 🔎 l'host passa il tavolo apposta: il vice subito
           if (m._g != null && !delCore(m) && !fotoRiserva(R, m)) return;   // (di chi ha perso il posto: il gioco non la vede)
         }
         if (m && m.t === "__esito") {
@@ -1057,7 +1078,7 @@
 
   // ---- al cuore: quello di questo pezzo che usano il cuore e gli altri pezzi ----
   cuore.agganciaRete = agganciaRete; cuore.chiaveDi = chiaveDi; cuore.chipGuardo = chipGuardo; cuore.controllaVici = controllaVici;
-  cuore.copiaRiserva = copiaRiserva; cuore.ctxGiocoAmico = ctxGiocoAmico; cuore.dimenticaLinkSessione = dimenticaLinkSessione;
+  cuore.copiaRiserva = copiaRiserva; cuore.passaTavolo = passaTavolo; cuore.ctxGiocoAmico = ctxGiocoAmico; cuore.dimenticaLinkSessione = dimenticaLinkSessione;
   cuore.dimenticaMiaSala = dimenticaMiaSala; cuore.dimenticaMiaStanza = dimenticaMiaStanza; cuore.dimenticaSalaIeri = dimenticaSalaIeri;
   cuore.dimenticaStanza = dimenticaStanza; cuore.fermaRiserva = fermaRiserva; cuore.impSalvabili = impSalvabili; cuore.linkSessione = linkSessione;
   cuore.miaSalaRecente = miaSalaRecente; cuore.miaStanzaRecente = miaStanzaRecente; cuore.nomeStanza = nomeStanza;

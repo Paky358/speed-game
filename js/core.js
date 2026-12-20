@@ -520,7 +520,8 @@
   window.addEventListener("sg-host", function (e) {
     var d = e.detail || {};
     if (d.via) hostVia[d.stanza] = 1; else delete hostVia[d.stanza];
-    pillola("host", Object.keys(hostVia).length ? "⏳ Aspettiamo l'host: è uscito un attimo dall'app…" : null);
+    var Pv = partitaCorrente && partitaCorrente.viva() ? partitaCorrente : null, txV = Pv && Pv.subentro && Pv.subentro.testo;   // (🔎 un gioco può dire la sua: t.subentro({ testo }))
+    pillola("host", Object.keys(hostVia).length ? txV || "⏳ Aspettiamo l'host: è uscito un attimo dall'app…" : null);
     cuore.vivaOra();   // in saletta l'avatar dell'host diventa grigio con 📶
   });
   // "📶 Mi ricollego…": la rete è saltata dopo il collegamento (la partita non si chiude: mqtt riprova da solo).
@@ -2556,7 +2557,7 @@
     // chi guarda soltanto (fuori dalla Sala e dal torneo): se la pagina si ricarica torna a guardare (niente "Rientra" in home)
     else if (lp.stanza && lp.guarda && !salaCtx) cuore.segnaLinkSessione({ gioco: g.id, stanza: lp.stanza, guarda: 1 });
     // online (host, ospite o dalla Sala): lo schermo resta acceso, così il collegamento non si ferma
-    cuore.tieniAcceso(!!(salaCtx || lp.stanza || (impostazioni && impostazioni.modo === "online")));
+    cuore.tieniAcceso(!!(salaCtx || lp.stanza || (impostazioni && (impostazioni.modo === "online" || impostazioni.modo === "trova"))));   // (🔎 anche «Trova la partita»)
     if (salaCtx || lp.stanza || (impostazioni && impostazioni.modo === "online")) amiciStato("gioco");   // (per gli amici: "🎮 sta giocando")
     var contenitore = el("div");
     var schermo = el("div");
@@ -2795,7 +2796,8 @@
       // null = niente da riprendere (saletta, o uscito apposta). Si salva al massimo ogni mezzo secondo, e subito quando
       // l'app va in secondo piano. Vale solo per l'host online nella sua stanza (altrimenti non fa niente)
       ricorda: function (stato, soloQui) {
-        if (!viva() || !g.riprende || (tavolo.impostazioni || {}).modo !== "online") return;   // (solo i giochi con riprende: true)
+        var modoR = (tavolo.impostazioni || {}).modo;
+        if (!viva() || !g.riprende || (modoR !== "online" && modoR !== "trova")) return;   // (solo i giochi con riprende: true; 🔎 anche il tavolo di «Trova la partita», per la copia ai vice)
         if (stato == null) {
           RIP.ult = null; RIP.ris = null; clearTimeout(RIP.t); RIP.t = null;
           var h0 = reteRip(); if (h0) cuore.scordaRipresa(h0.codice); else if (P.forza) cuore.scordaRipresa(P.forza);
@@ -2806,6 +2808,11 @@
         if (reteRip()) inCodaRip();   // (se la stanza non c'è ancora: appena ha il codice, vedi P.ripAperta)
         if (P.riserva) cuore.copiaRiserva(P.riserva, stato);   // (host di riserva: la copia ai vice, mai soloQui)
       },
+      // 🔎 (20 dic 2026) il gioco chiede tempi suoi per il vice che prende il posto dell'host sparito ({ ms, pausa }) e la scritta
+      // d'attesa (testo); vale su questo telefono, finché c'è questa partita (oggi: «Trova la partita» della Mini Asta)
+      subentro: function (o) { if (viva()) P.subentro = o || null; },
+      // 🔎 chi tiene la partita esce apposta ma la partita continua: la passa subito al primo vice (true = passata; vedi passaTavolo)
+      passaTavolo: function () { return viva() && cuore.passaTavolo ? cuore.passaTavolo(P) : false; },
       // (host di riserva) chi porta avanti la partita se l'host sparisce: il gioco può sceglierlo lui (es. prima chi guarda).
       // lista di id in ordine; null = i primi due arrivati (di partenza)
       vici: function (lista) {
