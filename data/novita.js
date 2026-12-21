@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 649,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: le quotazioni di oggi",
+    descrizione: [
+      "📈 Le quotazioni dei calciatori sono quelle del listone di oggi e restano queste per le feste: 216 sono cambiate. Salgono di più Isaksen, Barella, Mandragora e Thorstvedt, scendono Svilar, Ramos G. e Mastantuono.",
+      "🔄 Chi è sceso troppo in basso non va più all'asta ma gioca ancora in campo con la sua squadra (come Locatelli, Sutalo e Juan Jesus); chi è salito torna all'asta (Pasalic, Vojvoda, Comert).",
+      "🎯 Ogni squadra ha sempre almeno un rigorista all'asta.",
+      "👕 Joao Mario della Fiorentina ha il suo numero di maglia vero, il 17: era l'unico senza."
+    ]
+  },
+  {
     v: 648,
     data: "21 dicembre 2026",
     titolo: "👤 Si gioca subito, senza profilo",
