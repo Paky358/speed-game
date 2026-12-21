@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 669,
+    data: "21 dicembre 2026",
+    titolo: "🦶 Mini Asta: chi batte punizioni e angoli conta di più",
+    descrizione: [
+      "Nella giornata nascono più gol da calcio d'angolo e da punizione messa in mezzo (i gol in tutto sono gli stessi): l'assist va a chi batte, e la punizione diretta la segna chi la batte. Il 1° degli angoli fa un assist circa ogni 7-8 partite: come nel fantacalcio vero, chi batte tutto vale di più all'asta."
+    ]
+  },
+  {
     v: 668,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta: le teste giuste dal primo istante",
