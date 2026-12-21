@@ -4992,10 +4992,10 @@
   // (o in un pulsante con la sua etichetta: l'etichetta resta, il tasto «indietro» del telefono lo trova come prima); nei testi resta il segno.
   var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella",
     "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
-    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione" };
+    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione", "📒": "album", "📦": "busta" };
   // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
   // sicurezza si azzerava a ogni fotogramma: col telefono bloccato i fotogrammi si fermano ma la partita online continua a scrivere, il conto
   // passava 60 e le faccine si spegnevano fino a ricaricare la pagina. Ora il conto è a tempo (60 giri in 0,1 s = davvero un giro a vuoto) e
@@ -5004,7 +5004,7 @@
   var FX_VER = 2;
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
-    var r = [".fx{text-shadow:none;}"];
+    var r = [".fx{text-shadow:none;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
     Object.keys(FX_EMO).forEach(function (e) {
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
       r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
@@ -5025,14 +5025,17 @@
     if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|svg|text|tspan)$/i.test(p.nodeName) || p.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
     if (t.__fx) { if (t.nodeValue === t.__fxV) return; t.__fx.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); t.__fx = null; }   // (il testo è cambiato davvero, non da noi: via quelle di prima)
     var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
-    var fuori = !p.closest(".g-asta, .g-astafanta"); if (fuori && !/🔎/.test(v)) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
+    var fuori = !p.closest(".g-asta, .g-astafanta"), alb = !!p.closest(FX_ALB); if (fuori && !/🔎/.test(v) && !(alb && /📒|📦/.test(v))) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
+    // 📒 📦 (21 dic 2026, il proprietario: «vedo ancora il libro come emoticon nell'album e la scatola… al posto della figurina»): l'album di Gemini e la
+    //  nostra bustina SOLO nelle cose dell'album (il riquadro di «Come giocate?», l'album, i pacchetti, la linguetta nei Trofei, gli avvisi dopo il podio);
+    //  altrove restano emoji (il 📦 «lotto doppio» dell'Asta coi temi non è un pacchetto). Lì fuori dal gioco solo loro: ‹, 🏆, ⭐… restano come sono.
     var solo = /^\s*‹\s*$/.test(v) && (p.nodeName === "BUTTON" || p.hasAttribute("aria-label"));   // (il ‹ solo da solo in un tasto)
-    var pun = /PUNIZION/i.test(v), v2 = v.replace(/‹/g, ""); if (!pun) v2 = v2.replace(/🦶/g, "");
+    var pun = /PUNIZION/i.test(v), v2 = v.replace(/‹/g, ""); if (!pun) v2 = v2.replace(/🦶/g, ""); if (!alb) v2 = v2.replace(/📒|📦/g, "");
     if (!solo && !FX_RE.test(v2)) return;
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop();
     pezzi.forEach(function (x, i) {
       if (!x) return; var n;
-      if (i % 2 && !(x === "‹" && !solo) && !(x === "🦶" && !pun) && !(fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
+      if (i % 2 && !(x === "‹" && !solo) && !(x === "🦶" && !pun) && !((x === "📒" || x === "📦") ? !alb : fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
       else n = document.createTextNode(x);
       p.insertBefore(n, t); fatti.push(n);
     });
@@ -16916,14 +16919,14 @@
   function avvisoSoloOnline() {
     var C = window.SGCuore, k = "sg-alb-solo-online", oggi = dataOggi(); if (!C || !C.codaTrofei) return;
     try { if (localStorage.getItem(k) === oggi) return; localStorage.setItem(k, oggi); } catch (e) {}
-    C.codaTrofei.push({ tipo: "xp", cls: "tl-oro", icona: "📒", su: "Album", nome: "Figurine e pacchetti si vincono online", sotto: "Gioca la Mini Asta online con gli amici" });
+    C.codaTrofei.push({ tipo: "xp", cls: "tl-oro tl-album", icona: "📒", su: "Album", nome: "Figurine e pacchetti si vincono online", sotto: "Gioca la Mini Asta online con gli amici" });
     if (C.prossimoAvviso) C.prossimoAvviso();
   }
   // dopo il podio: «📒 2 figurine nuove» (come gli avvisi di XP: non conta tra i 3 dei trofei; a partita in corso il tocco chiude e basta)
   function avvisoAlbum(nuove, pacchi, tetto) {   // (📦 28 nov 2026: «+1 pacchetto», non blocca niente: si apre quando vuoi dall'album)
     var C = window.SGCuore; nuove = nuove || []; if ((!nuove.length && !pacchi && !tetto) || !C || !C.codaTrofei) return;
     var n = nuove.length, nomi = nuove.slice(0, 2).map(function (c) { return c.nome; }), pk = pacchi ? "📦 +" + pacchi + " pacchetto" : tetto ? "📦 Hai preso tutti i pacchetti di oggi, torna domani" : "";
-    C.codaTrofei.push({ tipo: "xp", cls: "tl-oro", icona: "📒", su: "Nell'album", nome: n ? (n === 1 ? "1 figurina nuova" : n + " figurine nuove") : pk, sotto: n ? nomi.join(" e ") + (n > 2 ? " e altre " + (n - 2) : "") + (pk ? " · " + pk : "") : "Aprilo quando vuoi dall'album" });
+    C.codaTrofei.push({ tipo: "xp", cls: "tl-oro tl-album", icona: "📒", su: "Nell'album", nome: n ? (n === 1 ? "1 figurina nuova" : n + " figurine nuove") : pk, sotto: n ? nomi.join(" e ") + (n > 2 ? " e altre " + (n - 2) : "") + (pk ? " · " + pk : "") : "Aprilo quando vuoi dall'album" });
     if (C.prossimoAvviso) C.prossimoAvviso();
   }
 

@@ -54,5 +54,7 @@ window.SG_FANTA_RUOLI = {
   // 9 dic 2026: i calciatori entrati col listone del 9 dicembre
   "Traorè Hj. (Genoa)": "W;T", "Brescianini (Fiorentina)": "C;T", "Oulai (Fiorentina)": "M;C", "Luis Henrique (Inter)": "E;W", "Carboni A. (Monza)": "Ds;Dc", "Koulierakis (Roma)": "Dc",
   // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
-  "Dominguez B. (Sassuolo)": "W;A"
+  "Dominguez B. (Sassuolo)": "W;A",
+  // 21 dic 2026: entra Pessina (il proprietario: «Fai entrare anche Pessina»)
+  "Pessina (Monza)": "M;C"
 };

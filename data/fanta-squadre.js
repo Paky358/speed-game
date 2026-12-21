@@ -6,8 +6,8 @@
    solo calciatori che giocano davvero in quella squadra quest'anno; 2 nov 2026, col proprietario: al posto di chi non è all'asta
    Gallo al Lecce, Messias agli angoli del Genoa, tolti Ilic, Neres, Basic e Perez K.),
    21 dic 2026, il proprietario: «su Fantalab invece sono tutte aggiornate le cose»: rigori, punizioni e angoli come li dà Fantalab, nel suo
-   ordine, saltando chi nel gioco non c'è (Pessina, Rovella, Cataldi, Ilic, Neres, Nicolussi Caviglia, Mitaj, Berisha M., Ciurria); il Monza
-   resta com'era: senza Pessina non avrebbe un rigorista all'asta),
+   ordine, saltando chi nel gioco non c'è (Rovella, Cataldi, Ilic, Neres, Nicolussi Caviglia, Mitaj, Berisha M., Ciurria);
+   per il Monza è entrato Pessina, il proprietario: «Fai entrare anche Pessina»),
    ognuno con [nome, rigori segnati, rigori tirati] l'anno scorso (per la sua percentuale).
    Per aggiornarli: chiedere a Claude "aggiorna le statistiche" (insieme alle quotazioni).
    ========================================================= */
@@ -27,7 +27,7 @@ window.SG_FANTA_SQUADRE = {
     "Lazio": { gf: 1.03, gs: 1.05, rigori: [["Zaccagni",0,1],["Taylor K.",0,0],["Pinamonti",0,1]], punizioni: ["Zaccagni"], angoli: ["Zaccagni","Taylor K."] },
     "Lecce": { gf: 0.76, gs: 1.32, rigori: [["Geubbels",0,0],["Stulic",1,1],["Pierotti",0,0]], punizioni: ["Gallo"], angoli: ["Gallo"] },
     "Milan": { gf: 1.39, gs: 0.92, rigori: [["Pulisic",0,1],["Ramos G.",0,0],["Modric",0,0]], punizioni: ["Modric","Pulisic"], angoli: ["Modric","Pulisic","Bartesaghi"] },
-    "Monza": { gf: 0.95, gs: 1.45, rigori: [["Varela G.",0,0],["Cutrone",0,0],["Ngonge",0,0]], punizioni: ["Colpani","Ngonge","Zeballos"], angoli: ["Birindelli","Forson O.","Colpani"] },
+    "Monza": { gf: 0.95, gs: 1.45, rigori: [["Pessina",0,0],["Cutrone",0,0]], punizioni: ["Colpani","Pessina"], angoli: ["Pessina","Colpani"] },
     "Napoli": { gf: 1.58, gs: 0.95, rigori: [["De Bruyne",3,3],["Hojlund",1,1],["Politano",0,0]], punizioni: ["De Bruyne","Politano"], angoli: ["De Bruyne","Politano"] },
     "Parma": { gf: 0.68, gs: 1.21, rigori: [["Bernabè",0,0],["Valeri",0,0],["Sierro",0,0]], punizioni: ["Bernabè"], angoli: ["Bernabè","Valeri"] },
     "Roma": { gf: 1.53, gs: 0.82, rigori: [["Malen",3,4],["Dybala",0,1],["Soulè",0,0]], punizioni: ["Dybala","Soulè"], angoli: ["Dybala","Soulè","Wesley"] },
