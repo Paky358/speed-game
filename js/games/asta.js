@@ -569,6 +569,7 @@
   // false = com'era; per le foto e le prove window.__pcLargo = true prima del gioco
   var PC_LARGO = true;
   function pcLargoAcceso() { return PC_LARGO || window.__pcLargo === true; }
+  function sulComputer() { try { return !!(window.SG && SG.computer && SG.computer()); } catch (e) { return false; } }
   function pcLargo() { return pcLargoAcceso() && !!(window.SG && SG.computer && SG.computer()); }
   // --- Aspetto specifico del gioco ---
   var stile = document.createElement("style");
@@ -7280,7 +7281,11 @@
   var PAG_STRETTE = ["", "stretta", "strettissima"];
   function pagineRose(pag, blocchi, tM, bM, base) {   // base: la classe della pagina («st-pag» o «st-pag fin»). Torna { per: rose per pagina, liv }
     var n = blocchi.length, scelta = null, voluto = n;   // (voluto: quante per pagina; fino a 6 tutte, se no quelle che ci stanno senza bonus: sempre le stesse su questo telefono)
-    var livelli = (PAG_PIENE && n <= 4 ? PAG_GRANDI : []).concat(PAG_STRETTE);   // 📋 (15 dic 2026: con poche rose prima si provano le misure grandi, se ci stanno tutte in una pagina)
+    // 🔠 (21 dic 2026, il proprietario dopo una partita in 2: «penso di averlo detto 150 volte che non voglio le scritte così grandi che sembrano
+    // un gioco per vecchi di 90 anni») sul telefono in 2 e in 3 le pagelle hanno la STESSA misura che hanno in 4 («grande»): mai «maxi»,
+    // lo spazio che avanza resta vuoto. «maxi» solo sul computer (le pagelle grandi al centro della v556)
+    var grandi = PAG_PIENE && n <= 4 ? (sulComputer() ? PAG_GRANDI : PAG_GRANDI.filter(function (l) { return l !== "maxi"; })) : [];
+    var livelli = grandi.concat(PAG_STRETTE);   // 📋 (15 dic 2026: con poche rose prima si provano le misure grandi, se ci stanno tutte in una pagina)
     for (var li = 0; li < livelli.length; li++) {
       var liv = livelli[li], grande = PAG_GRANDI.indexOf(liv) >= 0; svuotaNodo(pag); pag.className = base + (liv ? " " + liv : "");
       pag.appendChild(tM); blocchi.forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); misuraPv(pag);

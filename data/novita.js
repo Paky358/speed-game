@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 645,
+    data: "21 dicembre 2026",
+    titolo: "📋 Mini Asta: pagelle a misura anche in pochi",
+    descrizione: [
+      "In 2 e in 3 le pagelle di metà tempo e quelle finali non si gonfiano più: nomi, voti e totali hanno la stessa misura della partita in 4."
+    ]
+  },
+  {
     v: 644,
     data: "20 dicembre 2026",
     titolo: "⚽ Mini Asta più fluida",
