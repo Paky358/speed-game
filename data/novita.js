@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 667,
+    data: "21 dicembre 2026",
+    titolo: "🏅 Mini Asta: i record di nuovo con nomi e punti",
+    descrizione: [
+      "Nella Classifica, linguetta «Mini Asta», ogni riga dei record mostra di nuovo il nome e il punteggio, anche dopo aver guardato l'album o aperto un pacchetto: prima a volte restavano solo l'avatar e la data.",
+      "In alto, su quella linguetta, ora c'è scritto «I record della Mini Asta»."
+    ]
+  },
+  {
     v: 666,
     data: "21 dicembre 2026",
     titolo: "👟 Mini Asta: scarpino e cartellini nuovi",
