@@ -16,32 +16,39 @@
      non è tra i più forti, ma se è di qualcuno gioca davanti (ordineRuolo in js/games/asta.js usa questo elenco anche per i vostri che non sono titolari).
    - Con la difesa a tre, l'ultimo elenco dice quali difensori del fantacalcio sono gli esterni a tutta fascia (es. Dimarco nell'Inter):
      vanno sulle fasce, mai in mezzo alla difesa.
-   Formato: "Squadra": ["modulo", difensori, centrocampisti, attaccanti, [centrocampisti che giocano davanti], [esterni a tutta fascia]]
+   Formato: "Squadra": ["modulo", difensori, centrocampisti, attaccanti, [centrocampisti che giocano davanti], [difensori esterni a tutta fascia],
+     [centrocampisti esterni a tutta fascia]]
    (più 1 portiere: 11)
+   - 🧩 (21 dic 2026, il proprietario: «al fantacalcio giocano in attacco a volte anche i centrocampisti, o a volte i difensori giocano a
+     centrocampo… Dimarco oltre a essere listato difensore è listato anche esterno»; sulla forza: «Contali in attacco») moduli, numeri ed elenchi
+     dalla «Guida all'Asta» di Fantalab (20 dic 2026, ruoli Classic), posto per posto come nelle sue formazioni. L'undici più forte si sceglie
+     per posti: davanti gli attaccanti e i centrocampisti dell'elenco «davanti»; sulle fasce (difesa a tre) solo gli esterni degli elenchi;
+     in mezzo gli altri centrocampisti; dietro i difensori. ATTACCO = chi gioca davanti, CENTROCAMPO = chi sta in mezzo e sulle fasce,
+     DIFESA = il portiere e i difensori centrali (con la difesa a quattro tutti e quattro).
    Per aggiornarli: chiedere a Claude "aggiorna i moduli" (insieme alle quotazioni).
    ========================================================= */
 window.SG_FANTA_MODULI = {
   aggiornati: "21 dicembre 2026 (Fantalab, Guida all'Asta del 20 dic)",
   squadre: {
     "Atalanta": ["4-2-3-1", 4, 4, 2, ["Zalewski", "Elmas"]],
-    "Bologna": ["3-4-3", 5, 4, 1, ["Orsolini", "Cambiaghi", "Odgaard"], ["Zortea", "Miranda J."]],   // (21 dic 2026: Fantalab 3-4-3 con Cambiaghi, Odgaard e Orsolini davanti, tutti centrocampisti: 5-5-0; da noi resta almeno un attaccante, la regola: 5-4-1, la punta al centro e due centrocampisti ai lati)
-    "Cagliari": ["4-3-3", 4, 4, 2],
-    "Como": ["4-2-3-1", 4, 4, 2, ["Paz N.", "Baturina"]],
-    "Fiorentina": ["4-3-3", 4, 5, 1, ["Mastantuono", "Njie"]],
+    "Bologna": ["3-4-3", 5, 5, 0, ["Cambiaghi", "Odgaard", "Orsolini"], ["Miranda J.", "Zortea"]],   // (Fantalab: nessun attaccante, Cambiaghi, Odgaard e Orsolini davanti: in attacco contano loro, 21 dic 2026)
+    "Cagliari": ["4-3-3", 4, 4, 2, ["Adopo"]],
+    "Como": ["4-2-3-1", 4, 4, 2, ["Baturina", "Paz N."]],
+    "Fiorentina": ["4-3-3", 4, 5, 1, ["Njie", "Mastantuono"]],
     "Frosinone": ["4-2-3-1", 4, 3, 3, ["Schmid"]],
-    "Genoa": ["3-4-2-1", 4, 5, 1, ["Messias", "Baldanzi"], ["Ehizibue"]],
-    "Inter": ["3-5-2", 4, 4, 2, [], ["Dimarco"]],
-    "Juventus": ["4-2-3-1", 4, 4, 2, ["Conceicao", "McKennie"]],
-    "Lazio": ["4-3-3", 4, 5, 1, ["Isaksen", "Zaccagni"]],
-    "Lecce": ["4-3-3", 4, 4, 2],
-    "Milan": ["3-4-2-1", 3, 6, 1, ["Pulisic", "Moreira"]],
+    "Genoa": ["3-4-2-1", 4, 5, 1, ["Messias", "Baldanzi"], ["Ehizibue"], ["Ellertsson"]],
+    "Inter": ["3-5-2", 4, 4, 2, [], ["Dimarco"], ["Diouf"]],
+    "Juventus": ["4-2-3-1", 4, 4, 2, ["McKennie", "Conceicao"]],
+    "Lazio": ["4-3-3", 4, 5, 1, ["Zaccagni", "Isaksen"]],
+    "Lecce": ["4-3-3", 4, 4, 2, ["Monteiro J."]],
+    "Milan": ["3-4-2-1", 3, 6, 1, ["Rabiot", "Pulisic"], [], ["Moreira", "Hutchinson"]],
     "Monza": ["3-4-2-1", 5, 2, 3, [], ["Mangas", "Birindelli"]],
     "Napoli": ["4-3-3", 4, 4, 2, ["Politano"]],
-    "Parma": ["3-5-2", 5, 3, 2, [], ["Britschgi", "Valeri"]],
+    "Parma": ["3-5-2", 5, 3, 2, [], ["Valeri", "Britschgi"]],
     "Roma": ["3-4-2-1", 5, 2, 3, [], ["Wesley", "Molina N."]],
     "Sassuolo": ["4-3-3", 4, 3, 3],
-    "Torino": ["3-4-1-2", 4, 4, 2, ["Vlasic"], ["Belghali"]],
-    "Udinese": ["3-4-2-1", 5, 4, 1, ["Zaniolo", "Ekkelenkamp"], ["Kamara H.", "Vojvoda"]],
-    "Venezia": ["3-5-2", 5, 3, 2, [], ["Hainaut", "Mazzocchi"]]
+    "Torino": ["3-4-1-2", 4, 4, 2, ["Vlasic"], ["Belghali"], ["Cacciamani"]],
+    "Udinese": ["3-4-2-1", 5, 4, 1, ["Ekkelenkamp", "Zaniolo"], ["Kamara H.", "Vojvoda"]],
+    "Venezia": ["3-5-2", 5, 3, 2, [], ["Haps", "Hainaut"]]
   }
 };
