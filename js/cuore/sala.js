@@ -1666,6 +1666,12 @@
       indietro: function () { chiudiSalaOspite(); schermataHome(); } });
     salaG._msg = el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" });
     s._contenuto.appendChild(salaG._msg);
+    // 👤 (v674) subito la Sala col mio gettone; se la Sala non si trova, la schermata di prima con la scritta
+    var S = salaG;
+    if (cuore.anteprimaSaletta(s, function () {
+      return cuore.saletta(gSala(false, null, S.comp), { host: false, anteprima: true, codice: S.codice, link: linkSala(S.codice), sotto: "Codice " + S.codice, attesa: "Un attimo…",
+        giocatori: [{ id: "__io", nome: S.nome, omino: S.omino || null, tu: true }], onEsci: function () { chiudiSalaOspite(); schermataHome(); } });
+    }, function () { if (salaG === S) mostra(s); })) return;
     mostra(s);
   }
   // la Compagnia senza nessuno dentro, per chi non ha il profilo (aprirla serve il profilo): si resta collegati e si

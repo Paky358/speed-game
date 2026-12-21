@@ -269,6 +269,25 @@
     if (o.sala) return o.host ? "Sala · la stanza è tua" : "Sala di " + (o.sala.host || "un amico");
     return o.host ? "Online · la stanza è tua" : "Online · stanza " + String(o.codice || "").toUpperCase();
   }
+  // 👤 (21 dic 2026 sera, v674; il proprietario: «il tuo nome non esce subito, ma ci mette tipo un paio di secondi ad uscire») chi entra in una saletta (la
+  // Sala, il link di un amico, un gioco della Sala) vede SUBITO la saletta col suo gettone («⏳ Sto entrando…»), presa dal telefono; quando risponde la rete
+  // è la stessa schermata che si riempie: io resto dove sono. s = la vecchia schermata «Collegamento in corso…» del gioco, che resta nascosta: appena dice
+  // altro («Non trovo la partita…») si mostra lei. disegna() = apre la saletta con { anteprima: true }; vera() = mostra s
+  function anteprimaSaletta(s, disegna, vera) {
+    function aspetta() { return /Collegamento in corso/.test(s.textContent); }
+    if (!s || !(aspetta() || s.querySelector('.link-campo[placeholder="Il tuo nome"]'))) return null;
+    var nodo = disegna(), U = SL.ultimo, oss = null, tm = 0; if (!nodo || !U || U.s !== nodo) return null;
+    if (U.ossAnt) U.ossAnt();
+    U.ossAnt = function () { if (oss) oss.disconnect(); clearTimeout(tm); U.ossAnt = null; };
+    function controlla() {
+      if (!U.o.anteprima || SL.ultimo !== U || !document.body.contains(U.s)) return U.ossAnt && U.ossAnt();
+      if (aspetta()) return;
+      U.ossAnt(); SL.ultimo = null; vera();
+    }
+    if (window.MutationObserver) { oss = new MutationObserver(controlla); oss.observe(s, { childList: true, subtree: true, characterData: true }); }
+    tm = setTimeout(controlla, 400);
+    return nodo;
+  }
   function saletta(g, o, R) {
     o = o || {};
     var U = SL.ultimo;
@@ -276,6 +295,8 @@
     if (U && U.gid === g.id && (U.chiaveG || U.nomeG) === (g.chiave || g.nome) && U.host === !!o.host && document.body.contains(U.s)) {
       U.gObj = g;
       if (U.nomeG !== g.nome) { U.nomeG = g.nome; var h1 = U.s.querySelector(".testa h1"); if (h1 && h1.textContent !== g.nome) h1.textContent = g.nome; }
+      // (dall'anteprima alla saletta vera: stessa schermata, i «pronto» partono adesso, chi c'è già compare senza saluti)
+      if (U.o.anteprima && !o.anteprima) { if (U.ossAnt) U.ossAnt(); U.rete = o._rete || U.rete; U.visti = false; nuovoGiroSaletta(U); }
       if (R) U.R = R; aggiornaSaletta(U, o, false); return U.s;
     }
     if (U && U.ro) try { U.ro.disconnect(); } catch (e) {}   // (la saletta di prima non serve più)
@@ -420,7 +441,7 @@
   // "⏳ Sto entrando…" finché non succede; nei giochi a due, se giocano già in due: "👀 Giocano in due: tu guardi".
   // Si cambia solo se è diverso (niente lampeggio). true = sono dentro
   function titoloSaletta(U, gio, st) {
-    var io = gio.filter(function (p) { return p.tu; })[0], dentro = !!io && (!st || st.presente);
+    var io = gio.filter(function (p) { return p.tu; })[0], dentro = !!io && (!st || st.presente) && !(U.o && U.o.anteprima);
     var altri = gio.filter(function (p) { return !p.bot && !p.tu; }).length;
     var guardi = !dentro && !!st && st.vivo && st.foto && altri >= 2 && cuore.aDue(giocoDa(U.gid)) && (st.presente || Date.now() - (st.entrato || 0) > 2500);
     // il gioco dice che questo telefono guarda soltanto (t.lobby({ spettatore: true }), es. partita piena): "👀 Guardi questa partita"
@@ -516,6 +537,9 @@
     // i personaggi: chi c'è già resta (niente lampeggio), chi arriva entra col saltello e "Ciao Luca! 👋",
     // chi esce saluta e sfuma. Dove sta ognuno (e quanto è grande) lo decide disponiSaletta, qui sotto
     var tieni = {}, n = gio.length, vuoti = Math.max(0, o.vuoti || 0), arrivati = [], usciti = 0, ordine = [];
+    // 👤 (v674) il mio gettone dell'anteprima resta finché l'host non mi ha messo nella foto
+    if (o.anteprima) { U.io = gio[0]; U.ioDa = Date.now(); }
+    else if (U.io && !gio.some(function (p) { return p.tu; }) && U.statoTit === "entrando" && Date.now() - U.ioDa < 12000) { gio.push(U.io); n = gio.length; }
     vuoti = Math.max(0, vuoti - attesi.length);   // (le sagome di chi manca prendono il posto dei posti liberi)
     // 🏛️ coi gettoni (15 nov 2026): in pochi il palco non resta vuoto, ci sono posti liberi col «+» fino a 4 (toccandoli si invita),
     // mai più di quanti ne può avere il gioco; solo dove c'è «Invita gli amici»
@@ -526,6 +550,7 @@
     var gkO = gkSaletta(U);   // 🎨 (i colori cambiati in saletta: dal riassunto dell'host, o i miei se la tengo io)
     gio.forEach(function (p, i) {
       var k = chiavePers(p, i), f = U.figure[k], cfg = p.omino || (window.SGOmino ? SGOmino.casuale(p.nome || k) : null);
+      if (!f && p.tu && k !== "__io" && U.figure.__io) { f = U.figure[k] = U.figure.__io; f.k = k; delete U.figure.__io; }   // (sono sempre io: ora con l'id vero)
       if (gkO && cfg && cfg.g === 1 && !p.bot && gkO[p.nome] && cfg.k !== gkO[p.nome]) cfg = Object.assign({}, cfg, { k: gkO[p.nome] });
       var sig = JSON.stringify(cfg) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + (p.grado != null ? "|g" + p.grado : "");
       if (!f) {
@@ -606,6 +631,7 @@
       x.classList.add("esce"); x._targa.classList.add("esce");
       setTimeout(function () { togliNodo(x); togliNodo(x._targa); }, 450);
     });
+    if (U.io) { var ioN = null; Object.keys(U.figure).forEach(function (k) { if (U.figure[k].p && U.figure[k].p.tu) ioN = U.figure[k].nodo; }); if (ioN && ordine.indexOf(ioN) > 0) ordine.unshift(ordine.splice(ordine.indexOf(ioN), 1)[0]); }   // (v674: io resto al posto dell'anteprima)
     U.ordine = ordine.concat(attOrd, U.vuoti);
     coloriSaletta(U, gio, attesi);   // 🎨 i pallini per cambiare colore
     disponiSaletta(U, !nuova);
@@ -2006,7 +2032,7 @@
   cuore.aggiornaFine = aggiornaFine; cuore.aggiornaSaletta = aggiornaSaletta; cuore.apriGioco = apriGioco; cuore.condividiLink = condividiLink;
   cuore.contoVia = contoVia; cuore.dadoNelleSchermate = dadoNelleSchermate; cuore.dadoNome = dadoNome; cuore.fermaPubblico = fermaPubblico;
   cuore.fuoriDallaStanza = fuoriDallaStanza; cuore.haRegole = haRegole; cuore.insieme = insieme; cuore.mioIdSV = mioIdSV;
-  cuore.mostraFaccina = mostraFaccina; cuore.nuovoSV = nuovoSV; cuore.saletta = saletta; cuore.senzaTuFalso = senzaTuFalso; cuore.svAddio = svAddio;
+  cuore.mostraFaccina = mostraFaccina; cuore.nuovoSV = nuovoSV; cuore.saletta = saletta; cuore.anteprimaSaletta = anteprimaSaletta; cuore.senzaTuFalso = senzaTuFalso; cuore.svAddio = svAddio;
   cuore.svArrivato = svArrivato; cuore.svDaOspite = svDaOspite; cuore.svGuardo = svGuardo; cuore.svPartita = svPartita;
   cuore.svRiassunto = svRiassunto; cuore.svRifiuta = svRifiuta; cuore.tastiFineCore = tastiFineCore; cuore.titoloSaletta = titoloSaletta;
   cuore.togliNodo = togliNodo; cuore.togliVia = togliVia; cuore.vassoioFaccine = vassoioFaccine; cuore.vivaOra = vivaOra;

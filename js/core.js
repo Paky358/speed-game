@@ -225,6 +225,7 @@
 
   // 🤍 le schermate del mondo (città, casa, casinò, negozio, bacheca, edifici) hanno i loro disegni: restano come sono
   var SCENE_MONDO = /\b(citta-vista|casino-sale|casa-vista|ne-vista|nb-vista|edificio|carica-extra|pe-vista|sv-vista|gd-vista)\b/;
+  var MOSTRA_VERA = {};   // (segno per tavolo.mostra: la schermata del gioco così com'è, senza l'anteprima della saletta)
   function mostra(schermo) {
     if (voloVia) voloVia();   // 🎬 un volo a metà (la pagina del gioco) si chiude subito
     svuota(app);
@@ -2657,8 +2658,16 @@
         else if (g.tema === "oro") s.classList.add("sg-dal-gioco");   // (gioco convertito: le sue emoji restano emoji e dietro niente sfondo animato, vedi js/stile.js)
         return s;
       },
-      mostra: function (s) {
+      mostra: function (s, vera) {
+        vera = vera === MOSTRA_VERA;
         if (!viva()) return;
+        // 👤 (v674) entro nella stanza di un amico: subito la saletta col mio gettone, invece di «Collegamento in corso…» (vedi anteprimaSaletta)
+        if (lp.stanza && !lp.guarda && !vera && !(salaCtx && salaCtx.tabellone)) {
+          var nA = tavolo.nomeProfilo();
+          if (nA && cuore.anteprimaSaletta(s, function () {
+            return tavolo.lobby({ host: false, anteprima: true, codice: lp.stanza, giocatori: [{ id: "__io", nome: nA, omino: tavolo.mioOmino(nA), tu: true }], attesa: "Un attimo…", onEsci: function () { tavolo.esci(); } });
+          }, function () { if (viva()) tavolo.mostra(s, MOSTRA_VERA); })) return;
+        }
         // (🌙 una schermata del gioco: mostra() non le dà il vestito dell'app, tranne nei giochi convertiti (tema: "oro") o se il gioco l'ha già fatta .oro)
         if (s && s.classList) {
           s.classList.add("g-" + g.id);
@@ -2713,7 +2722,7 @@
           if (sS) o = Object.assign({}, o, { sala: { codice: sS.codice, link: cuore.linkSala(sS.codice), host: sS.host || "" } });
         } else if (o && salaCtx && salaCtx.tabellone && !o.host) o = Object.assign({}, o, { senzaInvito: true });
         // un gioco della Sala: chi della Sala non è ancora arrivato ("Arrivano: 3 su 4", le sagome, "Comincia senza Marco")
-        if (o && salaCtx && !salaCtx.tabellone) o = Object.assign({}, o, { _attesiDi: function (gio, SVg) { return viva() ? cuore.attesiSala(g, gio, SVg, tavolo) : []; } });
+        if (o && salaCtx && !salaCtx.tabellone && !o.anteprima) o = Object.assign({}, o, { _attesiDi: function (gio, SVg) { return viva() ? cuore.attesiSala(g, gio, SVg, tavolo) : []; } });
         // 🎮 (14 dic 2026, #81) chi tiene la Sala, nella saletta del gioco: «Cambia gioco» (il tasto e il ‹) porta tutti nella Sala
         // e lui nell'elenco dei giochi, come «Cambia gioco» a fine partita. Niente nel torneo a eliminazione né per chi tiene il
         // gioco da vice (la Sala non è sua)
@@ -2877,6 +2886,8 @@
         if (P.riserva) cuore.fermaRiserva(P.riserva);
         lasciaPartita();   // da qui il gioco non disegna più (un suo timer rimasto acceso non copre la Sala o la home)
         (salaCtx ? salaCtx.esci : tornaHome)();   // entrato da un edificio della città: si torna lì
+        // (21 dic 2026, v674) uscendo da un gioco la schermata c'è SUBITO, senza sfumare dal nero (lo schermo restava scuro) e con le copertine già pronte
+        var sU = app.lastElementChild; if (sU && sU.classList && sU.classList.contains("schermata") && !sU._gioco) { sU.classList.add("gia-qui"); [].slice.call(sU.querySelectorAll("img[loading=lazy]"), 0, 10).forEach(function (im) { im.loading = "eager"; im.decoding = "sync"; }); }
       }
     };
     P.tavolo = tavolo;
