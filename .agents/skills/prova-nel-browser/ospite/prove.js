@@ -83,7 +83,7 @@
     var gia = [].find.call(d.querySelectorAll(".bp-ing-link"), function (b) { return /Ho già un profilo/.test(b.textContent) && vis(b); });
     if (!gia) no("manca «Ho già un profilo: entra» piccolo sotto");
     if (parseFloat(getComputedStyle(gia).fontSize) > fG) no("«Ho già un profilo» non è più piccolo di «Gioca»");
-    // (v674) la domanda su una riga sola, anche stretta a 360; il codice per il profilo in fondo e più piccolo
+    // (v677) la domanda su una riga sola, anche stretta a 360; il codice per il profilo in fondo e più piccolo
     var h1 = s.querySelector(".bp-testa h1"), rH = h1.getBoundingClientRect(), lh = parseFloat(getComputedStyle(h1).lineHeight) || 30;
     if (rH.height > lh * 1.5 || h1.scrollWidth > h1.clientWidth + 1) no("«Come ti chiami?» non sta su una riga: alto " + Math.round(rH.height));
     if (/trasloco/i.test(s.textContent)) no("c'è ancora la parola «trasloco»");

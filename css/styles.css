@@ -4459,7 +4459,7 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .sl-att-reg.salta{ animation:slRegSalta .5s cubic-bezier(.3,1.6,.5,1); }
 @media (max-height:720px){
   .saletta-schermo.con-reg-box .sl-att-testo{ display:none; }
-  .sl-att-reg{ font-size:.76rem; line-height:1.2; }   /* (v674) due righe piccole: su una le regole erano tagliate */
+  .sl-att-reg{ font-size:.76rem; line-height:1.2; }   /* (v677) due righe piccole: su una le regole erano tagliate */
   .saletta-schermo.sl-stretta .sl-att-reg{ -webkit-line-clamp:1; }
 }
 /* in fondo: ⓘ piccolo e tondo a sinistra, poi Regole e Comincia (o «Sono pronto!») */
@@ -4498,7 +4498,7 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 @keyframes slVentBoing{ 50%{ transform:translate(var(--dx), var(--dy)) scale(1.3); } }
 @media (prefers-reduced-motion: reduce){ .sl-ventaglio .sl-fa, .sl-ventaglio .sl-fa.boing{ animation:none; } }
 /* il fumetto della prima volta («Tocca il tuo avatar per le reazioni») */
-.sl-fumetto.consiglio{ background:var(--o-lampone, #e0225a); color:#fff; font-weight:800; white-space:normal; width:max-content; max-width:190px; text-align:center; font-size:.82rem; }   /* (v674) su due righe: su una toccava il bordo della stanza */
+.sl-fumetto.consiglio{ background:var(--o-lampone, #e0225a); color:#fff; font-weight:800; white-space:normal; width:max-content; max-width:190px; text-align:center; font-size:.82rem; }   /* (v677) su due righe: su una toccava il bordo della stanza */
 .sl-fumetto.consiglio::after{ border-top-color:var(--o-lampone, #e0225a); }
 
 /* ⌨️ Tastiera aperta (11 nov 2026): la pagina sta ferma, alta quanto la parte che si vede sopra la tastiera.
@@ -5279,7 +5279,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
    è un tasto come gli altri (la classe bp-gioca resta per le prove), il nome scritto in grande quanto un campo */
 .bp-come .bp-gioca{ min-height:var(--tocco); font-size:1.05rem !important; }
 .bp-come .bp-ing-campo{ margin-top:16px; }
-/* (v674) logo, domanda e spiegazione uno sotto l'altro: di fianco «Come ti chiami?» andava a capo su 2-3 righe */
+/* (v677) logo, domanda e spiegazione uno sotto l'altro: di fianco «Come ti chiami?» andava a capo su 2-3 righe */
 .bp-come .bp-ing-testa{ flex-direction:column; gap:0; }
 .bp-come .bp-ing-testa h1{ white-space:nowrap; margin-top:10px; }
 .bp-come .bp-ing-testa .bp-logo img{ width:52px; height:52px; }
