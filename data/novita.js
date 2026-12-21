@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 678,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
+    descrizione: [
+      "Adesso ogni partita online della Mini Asta, ognuno dal suo telefono, dà gli stessi punti: con «Trova la partita» o in una stanza con gli amici, anche in due.",
+      "Non ci sono più limiti: contano tutte le partite del giorno e con gli amici si sale fino alla Champions.",
+      "Il primo prende gli stessi punti in qualunque numero siate, in mezzo si scala e perde punti solo l'ultimo. Chi esce a metà conta come ultimo.",
+      "Restano fuori «Gioca coi Bot» e le partite sullo stesso telefono."
+    ]
+  },
+  {
     v: 677,
     data: "22 dicembre 2026",
     titolo: "👤 Il tuo nome c'è subito",
