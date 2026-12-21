@@ -6862,7 +6862,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var stV = !inRitardo(R) && !!R.az.stacco; if (window.SG_PROVA_STACCO) try { window.SG_PROVA_STACCO({ casa: P.c, m: e.m, ms: q.ms * vv, visto: stV }); } catch (er) {}   // (solo le prove: pg1)
         if (stV) R.az.stacco(sc, R, q.ms * vv);
       }
-      if (q.avviso) { if (q.fermo) { if (q.fermoP != null) R.az.foto(q.fermo, q.fermoP); else R.az.fermo(q.fermo); } avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
+      if (q.avviso) { if (q.fermo) { R.az.fermo(q.fermo, q.fermoP); /* 🗣️ (anche la scena ferma a metà: le teste pronte prima che compaia) */ } avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
       if (gufo && q.gufoApri != null) R.dopo(q.gufoApri * vv, function () { gufoApri(R, gufo); });
       if (gufo && q.gufoEsito) R.dopo(300 * vv, function () { gufoEsito(R, gufo); });
       R.dopo(q.ms * vv, function () { if (!vivoRivela(R)) return; if (q.avviso && !q.resta) viaAvviso(R); esegui(i + 1); });
@@ -9664,6 +9664,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // subito dopo si rifacevano tutte insieme (colpi fino a 1-3 s col processore rallentato). Ora in campo le misure vanno a gradini più
   // larghi (sempre la più grande: si rimpicciolisce e resta nitida); la memoria butta via solo le teste usate meno di recente; e al
   // massimo 2 teste nuove per fotogramma: le altre, finché non tocca a loro, si disegnano con la stessa testa già pronta a un'altra misura.
+  // 🗣️ (21 dic 2026, il proprietario: «le teste dei giocatori appena inizi che leggi l'azione sono tipo piccolissime e poi diventano più grandi… devono
+  // essere grandi dall'inizio») la scena ferma sotto «… attacca» si disegna UNA volta sola: col limite di 2 teste nuove per fotogramma le altre restavano
+  // la testa di riserva (più piccola, senza contorno) per tutto l'annuncio. TESTE_TUTTE: nel disegno fermo (A.fermo, A.foto) e nel primo fotogramma
+  // dell'azione si preparano tutte le teste che mancano (la scena è ferma: un fotogramma un po' più lungo non si vede). false = come prima
+  var TESTE_TUTTE = true, TESTE_LIBERE = false, TESTE_MANCANO = false, TESTE_FINO = 0;   // (TESTE_FINO: a schermo fermo si fanno teste nuove fino a quest'ora, non solo 2)
+  function senzaLimite(f) { if (!TESTE_TUTTE) return f(); TESTE_LIBERE = true; try { return f(); } finally { TESTE_LIBERE = false; } }
   var TESTE_FATTE = { t: 0, n: 0 }, TESTE_ULT = {};
   function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
@@ -9674,8 +9680,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else {
       if (!TESTE_FATTE.t) { TESTE_FATTE.t = 1; requestAnimationFrame(function () { TESTE_FATTE.t = 0; TESTE_FATTE.n = 0; }); }   // (il conto riparte al fotogramma dopo)
       var vec = TESTE_ULT[kb];
-      if (campo && vec && TESTE_CACHE[vec.k] === vec && TESTE_FATTE.n >= 2) T = vec;   // (in questo fotogramma ne ho già fatte 2: per ora quella di prima)
-      else if (campo && TESTE_FATTE.n >= 2) return false;   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
+      if (campo && vec && TESTE_CACHE[vec.k] === vec && TESTE_FATTE.n >= 2 && !TESTE_LIBERE && !(TESTE_FINO && performance.now() < TESTE_FINO)) { T = vec; TESTE_MANCANO = true; }   // (in questo fotogramma ne ho già fatte 2: per ora quella di prima)
+      else if (campo && TESTE_FATTE.n >= 2 && !TESTE_LIBERE && !(TESTE_FINO && performance.now() < TESTE_FINO)) { TESTE_MANCANO = true; return false; }   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
       else {
         if (TESTE_N >= 500) { var via = Object.keys(TESTE_CACHE).slice(0, 100); via.forEach(function (kk) { delete TESTE_CACHE[kk]; }); TESTE_N -= via.length; }
         T = TESTE_CACHE[k] = testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
@@ -11608,7 +11614,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // l'azione col piano della giornata: ogni fotogramma si calcola dal tempo di gioco (uguale su tutti i telefoni) e la fine ha la sua ora
     A.giocaPiano = function (sc, dur, R, alDunque, poi) {
       A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc);
-      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = A.durata(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0, pFine = 1;
+      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = A.durata(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0, pFine = 1, primoF = 0;
       if (sc.corto != null) { var lc = A.fino(sc, dur, sc.dunque) + sc.corto; if (lc < lungo) { lungo = lc; pFine = pDiT(T, (lungo + inizio) / dur); } }   // ⏱️ (DOPO_CORTO: il tiro che non entra si chiude poco dopo l'esito, sull'immagine di quell'istante)
       while (sentiti < suoni.length && suoni[sentiti].t < (sc.parti || 0)) sentiti++;
       function dunque() { if (fatto) return; fatto = true; var pt = R.pt; R.pt = Math.min(R.g(), g0 + lungo); alDunque(); R.pt = pt; }   // (puntuale: niente «ritardo»)
@@ -11616,7 +11622,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (finita || !document.body.contains(cv)) { A.raf = 0; return; }
         var dg = R.g() - g0, p = Math.min(pFine, pDiT(T, (Math.max(0, dg) + inizio) / dur)), tardi = dg > lungo + 300;
         while (sentiti < suoni.length && p >= suoni[sentiti].t) { if (!tardi && p - suoni[sentiti].t < 0.06) suoni[sentiti].f(); sentiti++; }   // (chi recupera non sente i suoni già passati)
-        disegna(sc, p);
+        if (!primoF) { primoF = 1; senzaLimite(function () { disegna(sc, p); }); } else disegna(sc, p);   // 🗣️ (TESTE_TUTTE: il primo fotogramma con tutte le teste)
         if (p >= sc.dunque) dunque();
         A.raf = p < 1 ? requestAnimationFrame(passo) : 0;
       }
@@ -11626,7 +11632,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     A.gioca = function (sc, dur, alDunque, poi) {
       A.ferma(); A.sc = sc;
       if (!sc.folla) sc.folla = comparse(sc);
-      var T = tempi(sc, dur), tab = T.tab, N = T.N, prima = 0, passato = (sc.parti || 0) * dur, fatto = false, suoni = suoniDi(sc), sentiti = 0;
+      var T = tempi(sc, dur), tab = T.tab, N = T.N, prima = 0, prima0 = 0, passato = (sc.parti || 0) * dur, fatto = false, suoni = suoniDi(sc), sentiti = 0;
       var tot = T.tot;
       while (sentiti < suoni.length && suoni[sentiti].t < (sc.parti || 0)) sentiti++;
       function pDi(r) { return pDiT(T, r * tot); }   // (dal tempo vero al tempo dell'azione: nel rallentatore scorre più piano)
@@ -11635,7 +11641,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (prima) passato += Math.min(100, ora - prima) * (A.vel || 1); prima = ora;   // (dopo una pausa dell'app si riprende da dove era)   // (col ⏩ il tempo corre il doppio)
         var r = Math.min(1, passato / (dur * tot)), p = Math.min(1, pDi(r));
         while (sentiti < suoni.length && p >= suoni[sentiti].t) { suoni[sentiti].f(); sentiti++; }
-        disegna(sc, p);
+        if (!prima0) { prima0 = 1; senzaLimite(function () { disegna(sc, p); }); } else disegna(sc, p);   // 🗣️ (TESTE_TUTTE)
         if (!fatto && p >= sc.dunque) { fatto = true; alDunque(); }
         if (r < 1) A.raf = requestAnimationFrame(passo);
         else { A.raf = 0; poi(); }
@@ -11660,13 +11666,32 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       [300, 420, 540, 660, 780].forEach(function (ms) { setTimeout(function () { if (A.recN && A.sc === null && !A.raf && document.body.contains(cv)) disegna(null, 0); }, ms + 5); });
       return true;
     };
-    A.fermo = function (sc) { A.ferma(); A.sc = sc; if (sc && !sc.folla) sc.folla = comparse(sc); disegna(sc, sc ? sc.parti || 0 : 0);
+    A.fermo = function (sc, pF) { A.ferma(); A.sc = sc; if (sc && !sc.folla) sc.folla = comparse(sc);
+      if (sc && TESTE_TUTTE) { scalda(sc, pF != null ? pF : sc.parti || 0); return; }   // 🗣️ (TESTE_TUTTE: la scena compare quando le sue teste sono pronte)
+      disegna(sc, sc ? sc.parti || 0 : 0);
       if (!sc && (A.pv || ALTO.pc) && (A.umoreM === "inizio" || A.umoreM === "fine")) { var ult = 0, t0 = Date.now(); (function vivo(t) {   // 🏟️ (lo stadio che si riempie o si svuota: per 20 secondi, al massimo 30 disegni al secondo)
         if (!document.body.contains(cv) || A.sc !== null || Date.now() - t0 > 20000) { A.raf = 0; return; }
         if (t - ult >= 33) { ult = t; disegna(null, 0); } A.raf = requestAnimationFrame(vivo); })(0); }
     };   // la scena ferma (prima dell'azione), o il campo intero vuoto
+    // 🗣️ (TESTE_TUTTE) la scena ferma sotto «… attacca»: se mancano teste, si preparano di nascosto 2 per fotogramma (si disegna la scena, poi si
+    // rimette l'immagine di prima: sullo schermo resta quella) e la scena compare quando sono tutte pronte, della misura giusta. Al massimo SCALDA_MS:
+    // poi le ultime tutte insieme. Se intanto parte l'azione, il suo primo fotogramma prepara quelle che mancano ancora
+    var SCALDA_MS = 400, SCALDA_F = 50, SCALDA_CV = null;   // (SCALDA_F: quanti ms di teste nuove a fotogramma: su un telefono veloce bastano al primo, e la scena compare subito)
+    function scalda(sc, p) {
+      var t0 = Date.now();
+      (function giro() {
+        A.raf = 0; if (A.sc !== sc || !document.body.contains(cv)) return;
+        TESTE_MANCANO = false; var ok = cv.width > 0 && cv.height > 0, cp = null;
+        if (ok) { cp = SCALDA_CV || (SCALDA_CV = document.createElement("canvas")); if (cp.width !== cv.width || cp.height !== cv.height) { cp.width = cv.width; cp.height = cv.height; } var g = cp.getContext("2d"); g.clearRect(0, 0, cp.width, cp.height); g.drawImage(cv, 0, 0); }
+        if (Date.now() - t0 >= SCALDA_MS || !ok || window.__testeSubito) { /* (__testeSubito: solo per le prove, tutte nel primo disegno) */ senzaLimite(function () { disegna(sc, p); }); return; }
+        TESTE_FINO = performance.now() + SCALDA_F; try { disegna(sc, p); } finally { TESTE_FINO = 0; }
+        if (!TESTE_MANCANO) return;   // (tutte pronte: la scena resta)
+        var x = cv.getContext("2d"); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "copy"; x.drawImage(cp, 0, 0); x.restore();   // (sullo schermo l'immagine di prima)
+        A.raf = requestAnimationFrame(giro);
+      })();
+    }
     A.comparse = comparse;   // (solo per le prove: chi c'è in campo, senza disegnare)
-    A.foto = function (sc, p) { A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc); disegna(sc, p); };
+    A.foto = function (sc, p) { A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc); senzaLimite(function () { disegna(sc, p); }); };   // 🗣️ (TESTE_TUTTE)
     A.camera = function (sc, p) { return camera(sc, p); };
     A.sagoma = { punti: SAG_P, dentro: inSagoma, schermo: function (sc, t) { return sepSchermo(sc, t, A.u * 1.12); }, vis: sepVis };   // (per le prove: la sagoma degli omini)   // (per le prove: la telecamera a un momento, senza disegnare)
     A.festaDopo = function (sc, sq, R, pp) {   // 📣 (11 dic 2026) dopo la decisione del VAR: l'ultimo istante dell'azione, fermo, e chi l'ha avuta vinta esulta (tifosi, allenatore,
