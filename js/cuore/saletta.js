@@ -978,6 +978,8 @@
   function coloriSaletta(U, gio, attesi) {
     var SV = U.rete && U.rete._sv, io = gio.filter(function (p) { return p.tu; })[0];
     var si = gettoniSl() && SGGettone.VISTA && !!SV && !!io && !(U.o && U.o.spettatore) && !!(cuore.gtSiSceglie && cuore.gtSiSceglie(SV));
+    // (v677) i pallini hanno il loro posto già nell'anteprima (si toccano solo da dentro): se arrivassero dopo, la stanza si stringe e io mi sposto
+    if (!si && U.io && Date.now() - U.ioDa < 12000 && U.statoTit === "entrando") si = gettoniSl() && SGGettone.VISTA && !!io;
     if (!si) { if (U.colori && !U.colori.hidden) { U.colori.hidden = true; disponiSaletta(U, false); } return; }
     if (!U.colori) {
       U.colori = el("div", { class: "sl-colori", role: "group", "aria-label": "Il tuo colore stasera" });

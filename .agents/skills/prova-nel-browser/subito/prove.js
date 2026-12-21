@@ -22,6 +22,7 @@
         if (e) {
           if (r.io == null) r.io = Math.round(t);
           if (nodo && nodo !== e) r.cambi++;
+          var st = d.querySelector(".sl-stanza"); if (st) { var alt = [".sl-stanza", ".sl-colori", ".sl-attesa", ".sl-extra", ".piede"].map(function (q) { var z = d.querySelector(q); return z ? Math.round(z.getBoundingClientRect().height) : 0; }).join("/") + " x" + d.querySelectorAll(".sl-av").length; r.alt = r.alt || []; if (r.alt[r.alt.length - 1] !== alt) r.alt.push(alt); }
           nodo = e; var p = e.closest(posto) || e, b = p.getBoundingClientRect(), c = [b.left + b.width / 2, b.top + b.height / 2];
           if (t - r.io > 900) { if (!x0) x0 = c; r.mosso = Math.max(r.mosso, Math.round(Math.hypot(c[0] - x0[0], c[1] - x0[1]))); }
         } else if (r.io != null && s) r.spariti++;
@@ -30,12 +31,12 @@
     })();
     return r;
   }
-  function dice(r) { return "schermata " + r.scher + " ms, il mio nome " + r.io + " ms (dopo " + (r.io == null ? "MAI" : r.io - (r.scher || 0)) + "), sparito per " + r.spariti + " disegni, rifatto " + r.cambi + " volte, spostato di " + r.mosso + " px" + (r.testi.collegamento ? ", «Collegamento in corso…» visibile" : ""); }
+  function dice(r) { return "schermata " + r.scher + " ms, il mio nome " + r.io + " ms (dopo " + (r.io == null ? "MAI" : r.io - (r.scher || 0)) + "), sparito per " + r.spariti + " disegni, rifatto " + r.cambi + " volte, spostato di " + r.mosso + " px" + (r.testi.collegamento ? ", «Collegamento in corso…» visibile" : "") + (r.alt ? " [stanza/colori/riquadro/extra/piede: " + r.alt.join(" → ") + "]" : ""); }
   function giudica(r, cosa, px) {
     if (r.io == null) return no(cosa + ": il mio nome non compare mai");
     if (r.io - r.scher > 120) no(cosa + ": il mio nome arriva " + (r.io - r.scher) + " ms dopo la schermata");
     if (r.spariti || r.cambi) no(cosa + ": lampeggia (" + dice(r) + ")");
-    if (r.mosso > px) no(cosa + ": mi sposto di " + r.mosso + " px");
+    if (r.mosso > px) no(cosa + ": mi sposto di " + r.mosso + " px (" + dice(r) + ")");
   }
   var IOS = ".sl-nome.tu", IOT = ".tp-posto.tu";
 

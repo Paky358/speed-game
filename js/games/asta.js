@@ -1029,7 +1029,7 @@
     ".tp-chi .sl-grado{width:auto;justify-content:flex-start;font-size:11px;margin:0;}",
     ".tp-tu{flex:none;padding:3px 9px;border-radius:99px;background:var(--o-tasto,#e0225a);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em;}",
     ".tp-sotto{display:flex;flex-direction:column;gap:6px;text-align:center;}",
-    ".tp-nota{margin:0;font-size:.9rem;font-weight:600;opacity:.86;line-height:1.3;min-height:1.3em;}",
+    ".tp-nota{margin:0;font-size:.9rem;font-weight:600;opacity:.86;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;}",
     ".tp-come{margin:0;font-size:.8rem;opacity:.6;line-height:1.35;}",
     "@media (max-height:700px){.tp-attesa .tp-box{gap:9px;}.tp-orol{padding:7px 12px 9px;}.tp-conta{font-size:1.45rem;}.tp-posti{gap:6px;}.tp-come{font-size:.76rem;}}",
     "@keyframes tpGira{to{transform:rotate(360deg);}}",
@@ -16111,8 +16111,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function segnaConta() {
     if (!VT) return;
     var x = VT.fine ? Math.max(0, Math.ceil((VT.fine - Date.now()) / 1000)) : null, tx = x == null ? "" : String(x);
-    if (VT.conta.textContent !== tx) VT.conta.textContent = tx;
-    VT.conta.style.display = x == null ? "none" : "";
+    if (x == null) tx = "0"; if (VT.conta.textContent !== tx) VT.conta.textContent = tx;
+    VT.conta.style.visibility = x == null ? "hidden" : "";   // (il posto del numero c'è sempre: così i nomi sotto non si spostano quando arriva)
     if (VT.fine && VT.tot) VT.barra.style.transform = "scaleX(" + Math.max(0, Math.min(1, (VT.fine - Date.now()) / VT.tot)).toFixed(3) + ")";
     else VT.barra.style.transform = "";
   }
