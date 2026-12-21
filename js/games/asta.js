@@ -5005,6 +5005,7 @@
   // dopo 2 s si riaccende da solo. Le immagini: se una non arriva si riprova (fino a 6 volte, sempre più piano), ognuna per conto suo.
   // FX_VER nel nome: quando un'immagine cambia (VS, lente, mano e macchina rifatte) si alza, così nessun telefono tiene quella vecchia.
   var FX_VER = 2;
+var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
     var r = [".fx{text-shadow:none;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
@@ -5014,6 +5015,10 @@
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
+    // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
+    //  grandezze e nient'altro»): i bonus e malus DISEGNATI (ICONE_BONUS: pagelle, rose, podio…) prendono la stessa immagine di Gemini della giornata,
+    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. Senza immagine nostra restano disegnati 👟 🧤 ❌ 🟨 🟥
+    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-ok-" + n + " .ic-b." + c + "{background-image:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ");}"); });
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {

@@ -9,11 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 661,
+    v: 662,
     data: "21 dicembre 2026",
     titolo: "⏱️ Mini Asta: rilanci più svelti",
     descrizione: [
       "Quando esce un calciatore hai 6 secondi per la prima offerta, poi ogni rilancio fa ripartire il conto da 5 secondi: l'asta corre di più. Vale per tutta la Mini Asta, anche in «Trova la partita» e coi Bot."
+    ]
+  },
+  {
+    v: 661,
+    data: "21 dicembre 2026",
+    titolo: "🧾 Mini Asta: le pagelle con le icone nuove",
+    descrizione: [
+      "Nelle pagelle (primo tempo, fine partita, dal podio) e nella scheda del calciatore nell’album, gol, gol subito, porta inviolata e autogol hanno le stesse icone nuove della giornata, alla stessa misura di prima."
     ]
   },
   {
