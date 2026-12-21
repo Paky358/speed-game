@@ -9,11 +9,27 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 656,
+    v: 657,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: l’album e la bustina nostri",
     descrizione: [
       "Nel riquadro «Il tuo album», dentro l’album, nei pacchetti e negli avvisi dopo la partita il libro del telefono diventa il nostro album lampone con la figurina d’oro, e la scatola dei pacchetti diventa la nostra bustina."
+    ]
+  },
+  {
+    v: 656,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: entra Pessina",
+    descrizione: [
+      "Nella Mini Asta c'è anche Pessina del Monza: si può comprare all'asta, è nell'album ed è il primo a tirare i rigori e gli angoli del Monza."
+    ]
+  },
+  {
+    v: 655,
+    data: "21 dicembre 2026",
+    titolo: "🎯 Mini Asta: rigoristi, punizioni e angoli aggiornati",
+    descrizione: [
+      "Chi tira i rigori, chi batte le punizioni e chi batte gli angoli in ogni squadra sono quelli di adesso, nell'ordine giusto: lo vedi sul maxischermo e succede nella giornata dopo l'asta."
     ]
   },
   {
