@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 674,
+    data: "21 dicembre 2026",
+    titolo: "🧤 Mini Asta: guanto, rigore sbagliato e X nuovi",
+    descrizione: [
+      "Le parate e la porta inviolata persa hanno il guanto nuovo, il rigore sbagliato è un pallone con la X sopra, e gol annullato e niente rigore hanno la X nuova: nella giornata, nelle pagelle, sul podio e nell’album, alla stessa misura di prima."
+    ]
+  },
+  {
     v: 673,
     data: "21 dicembre 2026",
     titolo: "🎯 Mini Asta: il rigorista resta il più prezioso",
