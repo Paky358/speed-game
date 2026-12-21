@@ -15430,7 +15430,7 @@
   //  annuncio (il codice della sua stanza, quanti ci sono già) e lo riscrive ogni 2 secondi; chi cerca legge per 2,6 s: se c'è un
   //  tavolo vivo con un posto entra (come un amico col codice), se no apre il suo. Due tavoli aperti insieme: resta quello nato prima
   //  (poi il telefono, poi la sessione: la stessa regola su tutti i telefoni) e chi perde ci porta i suoi.
-  //  IL TAVOLO: sempre TROVA_POSTI posti; si parte quando è pieno o dopo 25 s, o prima col «▶ Parti subito» (dopo 10 s); i posti vuoti
+  //  IL TAVOLO: sempre TROVA_POSTI posti; si parte quando è pieno o allo scadere del conto (niente «Parti subito» dal 21 dic 2026); i posti vuoti
   //  li prendono i Bot, con nomi da persone e senza 🤖 (il proprietario: non si deve capire chi è un Bot, «come Fortnite»). Nei primi
   //  2 minuti chi cerca può prendere il posto di un Bot (al prossimo calciatore, con la sua rosa e i suoi crediti). Si gioca solo
   //  «Oggi», scambi spenti e tempi più corti (partita veloce, circa 8 minuti). I nomi di chi cerca passano da un filtro.
