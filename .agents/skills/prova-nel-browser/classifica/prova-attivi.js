@@ -4,19 +4,20 @@
 // cl2 400 schede, un terzo vecchie: 100 posti, tutti attivi, in ordine di trofei, nessuno saltato tra quelli attivi.
 // cl3 pochi profili (120, 50 attivi): tutti i 50, una pagina sola.
 // cl4 1.000 schede quasi tutte vecchie: si ferma a 6 pagine (900 letture) con quelli trovati.
-// cl5 la seconda volta entro un minuto non rilegge niente; dopo un minuto sì; cambiando profilo sì.
+// cl6 (20 dic 2026) la scheda pubblica: riaprendo l'app la stessa scheda scritta da meno di 24 ore non si riscrive; cambiata o vecchia sì.
+// cl5 la seconda volta entro dieci minuti (dal 20 dic 2026; prima uno) non rilegge niente; dopo sì; cambiando profilo sì.
 "use strict";
 const fs = require("fs");
 const GIORNO = 864e5, ORA = Date.now();
 let errori = 0;
 function ok(cond, msg) { console.log((cond ? "  OK  " : "  NO  ") + msg); if (!cond) errori++; }
 function carica(schede) {
-  const letture = { pagine: 0, doc: 0 };
+  const letture = { pagine: 0, doc: 0, scritte: 0 };
   let cb = null;
   const user = { uid: "U0", email: "prova@sg.local" };
   const docs = { "profili/U0": { uid: "U0", nome: "Prova" } };
   schede.forEach((d, i) => { docs["pubblici/S" + i] = d; });
-  function ref(p) { return { path: p, get: () => Promise.resolve({ exists: !!docs[p], data: () => docs[p] }), set: () => Promise.resolve(), update: () => Promise.resolve(), delete: () => Promise.resolve() }; }
+  function ref(p) { return { path: p, get: () => Promise.resolve({ exists: !!docs[p], data: () => docs[p] }), set: () => { letture.scritte++; return Promise.resolve(); }, update: () => Promise.resolve(), delete: () => Promise.resolve() }; }
   function query(c, ordine, dopo, quanti) {
     return {
       orderBy(f, dir) { return query(c, [f, dir], dopo, quanti); },
@@ -78,19 +79,32 @@ function schede(n, vecchia) {   // trofei da n in giù; vecchia(i) = la scheda i
     ok(letture.pagine === 6 && letture.doc === 900, "si ferma a 6 pagine (" + letture.pagine + ", " + letture.doc + " schede)");
     ok(r.length === 45 && r.every(x => +x.uid.slice(1) % 20 === 0), "dà quelli trovati: " + r.length);
   }
-  console.log("cl5 · un minuto senza rileggere");
+  console.log("cl5 · dieci minuti senza rileggere");
   { const l = schede(200, () => false), { N, letture, cambia } = await carica(l);
     await N.classificaGenerale(100); const p1 = letture.pagine;
     const r2 = await N.classificaGenerale(100);
     ok(letture.pagine === p1 && r2.length === 100, "seconda volta: nessuna lettura in più");
     r2.length = 0; const r3 = await N.classificaGenerale(100);
     ok(r3.length === 100, "la lista tenuta non si rovina se chi la usa la cambia");
-    const vero = Date.now; Date.now = () => vero() + 61000;
+    const vero = Date.now; Date.now = () => vero() + 601000;
     await N.classificaGenerale(100); Date.now = vero;
-    ok(letture.pagine === p1 + 1, "dopo un minuto rilegge");
+    ok(letture.pagine === p1 + 1, "dopo dieci minuti rilegge");
     cambia(); await new Promise(r => setTimeout(r, 30));
     await N.classificaGenerale(100);
     ok(letture.pagine === p1 + 2, "con un altro profilo rilegge");
+  }
+  console.log("cl6 · la scheda non si riscrive a ogni apertura");
+  { const mem = {}; global.localStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+    let x = await carica([]); await new Promise(r => setTimeout(r, 30));
+    await x.N.pubblica({ trofei: 3 }); ok(x.letture.scritte === 1, "prima apertura: scritta (" + x.letture.scritte + ")");
+    await x.N.pubblica({ trofei: 3 }); ok(x.letture.scritte === 1, "stessa scheda: niente");
+    x = await carica([]); await new Promise(r => setTimeout(r, 30));
+    await x.N.pubblica({ trofei: 3 }); ok(x.letture.scritte === 0, "app riaperta, stessa scheda: niente (" + x.letture.scritte + ")");
+    await x.N.pubblica({ trofei: 4 }); ok(x.letture.scritte === 1, "un trofeo in più: scritta");
+    x = await carica([]); await new Promise(r => setTimeout(r, 30));
+    const vero = Date.now; Date.now = () => vero() + 25 * 36e5;
+    await x.N.pubblica({ trofei: 4 }); Date.now = vero; ok(x.letture.scritte === 1, "dopo 25 ore: scritta (così resta tra gli attivi)");
+    delete global.localStorage;
   }
   console.log(errori ? "\nNO: " + errori + " errori" : "\nTUTTO OK");
   process.exit(errori ? 1 : 0);

@@ -31,7 +31,7 @@
   function finoAMezzanotte() { var d = new Date(); d.setHours(24, 0, 0, 0); return Math.max(0, d.getTime() - Date.now()); }
   var cacheCampo = {}, oraOff = null, oraP = null;   // 🏅 (gli albi d'oro: le classifiche lette, lo scarto dell'ora del sito)
   var auth = null, db = null, pronto = false, utente = null, profilo = null, ascolta = [], ultimaScheda = null,
-    cacheClass = null, ASSENTE_MS = 60 * 864e5;   // 🕰️ la classifica letta (un minuto) e i 60 giorni di assenza che la nascondono
+    cacheClass = null, ASSENTE_MS = 60 * 864e5, TIENI_CLASS = 600000;   // 🕰️ la classifica letta (tenuta 10 minuti dal 20 dic, prima 1: Firebase gratis dura di più) e i 60 giorni di assenza che la nascondono
   // il saldo che il gioco del Casinò in corso "conosce" (letto all'inizio o salvato l'ultima volta):
   // i giochi salvano il loro saldo e qui si aggiunge solo la differenza, così le monete prese
   // intanto (livelli, bonus) non si cancellano mai
@@ -449,9 +449,18 @@
       if (profilo.gettone) sch.gettone = profilo.gettone;   // (solo il proprietario: la commessa del negozio)
       var firma = JSON.stringify(sch);
       if (firma === ultimaScheda) return Promise.resolve();   // niente di nuovo: non riscrive
+      // (20 dic 2026) anche riaprendo l'app: la stessa scheda già scritta nelle ultime 24 ore non si riscrive (un salvataggio in meno a
+      // ogni apertura; «agg» serve solo a nascondere dalla classifica chi manca da 60 giorni)
+      var K_SCH = "sg-scheda-scritta", uidS = utente.uid;
+      if (ultimaScheda === null) try {
+        var g = JSON.parse(localStorage.getItem(K_SCH) || "null");
+        if (g && g.u === uidS && g.f === firma && Date.now() - g.t < 864e5) { ultimaScheda = firma; return Promise.resolve(); }
+      } catch (e) {}
       ultimaScheda = firma;
       sch.agg = Date.now();
-      return db.collection("pubblici").doc(utente.uid).set(sch, { mergeFields: Object.keys(sch) }).catch(function () { ultimaScheda = null; });   // riscrive solo i suoi campi: la casa per gli amici resta
+      return db.collection("pubblici").doc(uidS).set(sch, { mergeFields: Object.keys(sch) }).then(function () {
+        try { localStorage.setItem(K_SCH, JSON.stringify({ u: uidS, f: firma, t: sch.agg })); } catch (e) {}
+      }, function () { ultimaScheda = null; try { localStorage.removeItem(K_SCH); } catch (e) {} });   // riscrive solo i suoi campi: la casa per gli amici resta
     },
     // la commessa del negozio: il proprietario la salva nel suo profilo e nella sua scheda pubblica, tutti la leggono da lì
     salvaCommessa: function (cfg) {
@@ -497,7 +506,7 @@
     classificaGenerale: function (n) {
       if (!auth || !utente) return Promise.reject(new Error("offline"));
       n = n || 100;
-      if (cacheClass && cacheClass.n === n && Date.now() - cacheClass.t < 60000) return Promise.resolve(cacheClass.l.slice());
+      if (cacheClass && cacheClass.n === n && Date.now() - cacheClass.t < TIENI_CLASS) return Promise.resolve(cacheClass.l.slice());
       var ora = Date.now(), tenuti = [], PAG = Math.max(n + 50, 150), giri = 0;
       function pagina(dopo) {
         var q = db.collection("pubblici").orderBy("trofei", "desc");
@@ -537,7 +546,7 @@
       opz = opz || {};
       var k = [campo, n, opz.min, opz.max, opz.sopra].join("|"), c = cacheCampo[k], valido = opz.valido || function () { return true; };
       function fuori(l) { var v = l.filter(function (x) { return valido(x); }); return v.slice(0, n); }
-      if (c && Date.now() - c.t < 60000) return Promise.resolve(fuori(c.l));
+      if (c && Date.now() - c.t < TIENI_CLASS) return Promise.resolve(fuori(c.l));
       var base = db.collection("pubblici"), letti = [], giri = 0, max = opz.pagine || 4;
       if (opz.min != null) base = base.where(campo, ">=", opz.min);
       if (opz.sopra != null) base = base.where(campo, ">", opz.sopra);

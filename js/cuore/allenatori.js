@@ -46,7 +46,7 @@
   var SCUDO_PARTITE = 3;     // dopo una promozione: 3 partite senza scendere
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
   var N_CLASSIFICA = 10, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
-  var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 180000;
+  var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 600000;   // (20 dic: 10 minuti, non 3: Firebase gratis dura di più)
   // 👥 tra amici (20 dic 2026, il proprietario: «O facciamo che danno meno punti»; «fai contare le prime 5»)
   var AMICI_PUNTI = [20, 10], AMICI_GIORNO = 5, AMICI_FINO = 5;   // 1° e 2° (gli altri 0, nessuno perde); 5 partite al giorno; fino alla Serie D (= un punto sotto la Serie C)
   var MAX_PUNTI = 40, MAX_PARTITE_GIORNO = 60;   // per scartare i numeri impossibili (chi bara col telefono)
@@ -230,13 +230,25 @@
     if (!r || M !== meseDi(ora())) return;
     var D = memDecimo(); D[gioco] = { m: M, v: r.righe.length >= 10 ? r.righe[9].p : null, t: Date.now() }; scriviL(K_DECIMO, D);
   }
+  // (20 dic 2026, prima del video) per il decimo bastano i primi dieci: niente conta di chi ho davanti (fino a 150 letture
+  // ogni 10 minuti a chi gioca alla Mini Asta). La lettura è la stessa della classifica (stessa memoria di un minuto in SGNube).
+  function primiDieci(gioco, M) {
+    var N = window.SGNube, k = gioco + "|" + M, c = cacheMese[k];
+    if (c && Date.now() - c.t < TIENI_MS) { segnaDecimo(gioco, M, c.r); return Promise.resolve(c.r); }
+    if (!N || !N.classificaCampo) return Promise.reject(new Error("offline"));
+    var L = limiti(M);
+    return N.classificaCampo("al_" + gioco, N_CLASSIFICA, { min: L.min, max: L.max, valido: valido(gioco, M) }).then(function (l) {
+      var r = { righe: l.map(function (x) { return riga(x, gioco, M); }).filter(Boolean) };
+      segnaDecimo(gioco, M, r); return r;
+    });
+  }
   function decimo(gioco) {
     gioco = gioco || "astafanta";
     try {
       var M = meseDi(ora()), d = memDecimo()[gioco], vale = d && d.m === M;
       if ((!vale || Date.now() - d.t > DECIMO_MS) && GIOCHI[gioco] && profilo() && !(Date.now() - (decimoProva[gioco] || 0) < 60000)) {
         decimoProva[gioco] = Date.now();   // (al massimo un tentativo al minuto, anche se non c'è internet)
-        setTimeout(function () { try { classifica(gioco, M).catch(function () {}); } catch (e) {} }, 0);
+        setTimeout(function () { try { primiDieci(gioco, M).catch(function () {}); } catch (e) {} }, 0);
       }
       return vale && typeof d.v === "number" ? d.v : null;
     } catch (e) { return null; }

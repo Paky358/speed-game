@@ -1,0 +1,8 @@
+# Revel House - cosa possono fare i telefoni sul NOSTRO ufficio postale (mqtt.revelhouse.it).
+# Il server rilegge questo file da master ogni 10 minuti (revel-regole): valgono SOLO le righe
+# "topic read|write|readwrite <canale>"; se c'e' altro, o manca la prima riga, il server tiene le regole di prima.
+# Ogni telefono e' anonimo: i dati di collegamento stanno nell'app e sono pubblici, quindi qui si apre solo il necessario.
+topic readwrite seratagiochi/v1/#
+topic read $SYS/broker/clients/connected
+topic read $SYS/broker/uptime
+topic read $SYS/broker/load/#
