@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 655,
+    data: "21 dicembre 2026",
+    titolo: "🎯 Mini Asta: rigoristi, punizioni e angoli aggiornati",
+    descrizione: [
+      "Chi tira i rigori, chi batte le punizioni e chi batte gli angoli in ogni squadra sono quelli di adesso, nell'ordine giusto: lo vedi sul maxischermo e succede nella giornata dopo l'asta."
+    ]
+  },
+  {
     v: 654,
     data: "21 dicembre 2026",
     titolo: "📐 Mini Asta: rigori, punizioni e angoli in colonna",
