@@ -9,11 +9,28 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 662,
+    v: 664,
     data: "21 dicembre 2026",
     titolo: "🩹 Mini Asta: il prezzo pagato torna nel suo riquadrino",
     descrizione: [
       "Sul campetto dell’asta il numero di quanto hai pagato il calciatore sta di nuovo dentro il riquadrino sopra la maglia, accanto al sacchetto, anche coi prezzi a due cifre."
+    ]
+  },
+  {
+    v: 663,
+    data: "21 dicembre 2026",
+    titolo: "🏙️ Mini Asta: la città dietro le carte",
+    descrizione: [
+      "Dietro ogni calciatore della Serie A di quest’anno ora c’è la sua città, la stessa dell’album: il Vesuvio per il Napoli, il Duomo per l’Inter, il Colosseo per la Roma, e così per tutte le 20 squadre.",
+      "La vedi nella carta che vola all’«AGGIUDICATO!», nelle rose, nell’album e nei pacchetti. Le annate del passato restano come prima."
+    ]
+  },
+  {
+    v: 662,
+    data: "21 dicembre 2026",
+    titolo: "⏱️ Mini Asta: rilanci più svelti",
+    descrizione: [
+      "Quando esce un calciatore hai 6 secondi per la prima offerta, poi ogni rilancio fa ripartire il conto da 5 secondi: l'asta corre di più. Vale per tutta la Mini Asta, anche in «Trova la partita» e coi Bot."
     ]
   },
   {
