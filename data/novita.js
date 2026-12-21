@@ -9,11 +9,21 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 665,
+    v: 666,
     data: "21 dicembre 2026",
     titolo: "👟 Mini Asta: scarpino e cartellini nuovi",
     descrizione: [
       "L’assist, il cartellino giallo e il cartellino rosso hanno le icone nuove, come gol e porta inviolata: nelle pagelle, sul podio, nella scheda del calciatore nell’album e durante la giornata, alla stessa misura di prima."
+    ]
+  },
+  {
+    v: 665,
+    data: "21 dicembre 2026",
+    titolo: "🏆 Mini Asta: i punti da allenatore restano a vista",
+    descrizione: [
+      "A fine partita di «Trova la partita» la schermata dei punti da allenatore resta finché non tocchi «Avanti»: si vedono i punti che si sommano e la barra che sale, anche se proprio in quel momento stavi toccando «Esci».",
+      "Chi esce dal podio subito, prima che i punti si contino, prende i punti del suo posto e non quelli dell'ultimo.",
+      "Gli avvisi di trofei e figurine aspettano che chiudi i punti, invece di comparire sopra mentre li guardi."
     ]
   },
   {
