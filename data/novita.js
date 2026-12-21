@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 660,
+    data: "21 dicembre 2026",
+    titolo: "🧾 Mini Asta: le pagelle con le icone nuove",
+    descrizione: [
+      "Nelle pagelle (primo tempo, fine partita, dal podio) e nella scheda del calciatore nell’album, gol, gol subito, porta inviolata e autogol hanno le stesse icone nuove della giornata, alla stessa misura di prima."
+    ]
+  },
+  {
     v: 659,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: il pacchetto di figurine vero",
