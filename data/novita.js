@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 646,
+    data: "21 dicembre 2026",
+    titolo: "🔎 Trova la partita: l'attesa tutta nuova",
+    descrizione: [
+      "I posti del tavolo adesso sono uno sotto l'altro: ogni nome si legge per intero, col suo gradino in classifica.",
+      "I posti ancora liberi si muovono piano mentre aspettano qualcuno, e quando arriva un allenatore cambia solo la sua riga.",
+      "Il conto alla rovescia sta in una riga, con una barra che si accorcia: niente più scritte giganti e niente mezza schermata vuota.",
+      "Niente più «▶ Parti subito»: si aspetta sempre fino alla fine del conto, così chi cerca nello stesso momento finisce al tuo tavolo.",
+      "Gli avversari si siedono a poco a poco mentre aspetti, e l'ultimo lo trovi al tavolo quando si comincia."
+    ]
+  },
+  {
     v: 645,
     data: "21 dicembre 2026",
     titolo: "📋 Mini Asta: pagelle a misura anche in pochi",

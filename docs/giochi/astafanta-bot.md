@@ -110,8 +110,16 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
   l'annuncio si cancella da solo. Chi cerca legge per 2,6 s: un tavolo vivo con un posto → entra (come un amico col codice); se no apre il suo.
   **Due tavoli aperti insieme**: resta quello nato prima (poi il telefono, poi la sessione: la stessa regola su tutti i telefoni, anche con gli
   orologi diversi) e chi perde ci porta i suoi (`trovaVai`), se ci stanno. Un tavolo pieno o sparito: si cerca di nuovo (3 volte, poi coi Bot).
-- **L'attesa** (`vistaTrova`): i 4 posti che si riempiono, il conto alla rovescia grande (25 s, `TROVA_ATTESA`), sotto il nome il gradino della
-  classifica degli allenatori. Si parte quando il tavolo è pieno o finito il tempo. **S4**: dopo 10 s compare **▶ Parti subito** (per tutti al tavolo).
+- **L'attesa** (`vistaTrova`): i 4 posti che si riempiono, il conto alla rovescia (25 s, `TROVA_ATTESA`), sotto il nome il gradino della
+  classifica degli allenatori. **Rifatta il 21 dic 2026** (il proprietario, dalla foto del suo telefono: «la schermata fa letteralmente schifo, ma perché
+  ce l'abbiamo in 4 così? Mettiamo 4 uno sotto all'altro così abbiamo i nomi liberi per tutti. E mettiamo anche uno sfondo, fammelo fare da Gemini… fa
+  schifo che uno entra e vede sta roba»): testata piccola nostra su due righe (niente titolo grande del core), il conto in una riga con la barra lampone
+  che si accorcia, i posti UNO SOTTO L'ALTRO a tutta larghezza (gettone, nome intero che va a capo invece di tagliarsi, gradino sotto, «Tu» in un
+  bollino), i posti vuoti vivi (cerchio tratteggiato che gira, pallino che respira, una luce che passa: solo transform/opacity), le righe si
+  allargano a riempire lo schermo (da 42 a 74 px: ci stanno anche 6 posti su un telefono basso, senza scorrere). Quando un posto si riempie cambia
+  solo quella riga. Lo **sfondo** è lo stadio di notte di Gemini `carte/asta/trova-sfondo.webp` col velo scuro (più scuro nella fascia centrale):
+  si accende da solo SOLO se il file c'è (`sfondoTrova`), finché manca resta il fondo scuro. Prova: `ta` in D:/SG-trova-partita/strumenti/attesa.js
+  (`giro-attesa.sh`: telefono, telefono basso con 6 posti, computer). Si parte quando il tavolo è pieno di persone o finito il tempo. (**S4**, «▶ Parti subito» dopo 10 s: TOLTO il 21 dic 2026, vedi «🪑 I personaggi si siedono durante l'attesa».)
 - **I Bot hanno nomi da persone, senza 🤖** (il proprietario: non si deve capire chi è un Bot, «come Fortnite»): metà nomi come quelli che dà
   l'ingresso («Matita Pasciuta», col gettone dell'animale o della cosa), metà nomi di persone («Teo», «Simo», a volte con due cifre), mai simili a
   quelli di chi gioca; gettone con due colori, un gradino vicino a quello di chi tiene il tavolo. Sotto giocano coi caratteri, i dispetti e le
@@ -193,7 +201,7 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
 - **Due che vogliono giocare insieme**: toccano «🔎 Trova la partita» più o meno insieme. Prima che il tavolo parta (25 secondi) finiscono
   sempre allo stesso: chi cerca entra nel tavolo che c'è, e due tavoli aperti nello stesso istante si uniscono da soli in 1-2 secondi.
   Se il tavolo è già partito, l'altro entra lo stesso nei primi 2 minuti di partita al posto di un avversario (con la sua squadra e i
-  suoi crediti). Conta per la classifica di tutti e due. Meglio non toccare «▶ Parti subito» finché non si vede l'altro al tavolo. Con
+  suoi crediti). Conta per la classifica di tutti e due. (Dal 21 dic 2026 «▶ Parti subito» non c'è più: si aspetta sempre il conto intero.) Con
   una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: conta come partita tra amici (meno punti e nessuno perde, se le persone col profilo sono almeno 3; vedi astafanta-classifica.md).
 - Senza accesso non si arriva al tavolo: chi apre l'app la prima volta passa dall'ingresso, e «▶ Gioca» gli fa il profilo da solo.
 - **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. Anche se esce chi tiene il tavolo:
@@ -253,3 +261,19 @@ la connessione e poi la riprendo subito, deve darmi la possibilità di continuar
 - **Prima della partenza** (nei 25 s di attesa) non c'è copia: se sparisce chi tiene il tavolo, gli altri ricominciano subito a cercare e
   si ritrovano da soli in un tavolo nuovo (1-2 s).
 - Le stanze tra amici della Mini Asta avevano già la riserva del core: non toccate.
+
+## 🪑 I personaggi si siedono durante l'attesa, niente «Parti subito» (21 dic 2026)
+- Il proprietario: «il parti subito non deve esistere, tanto alla fine sono solo 20 secondi di attesa. Se vediamo che proprio non entra
+  nessuno, negli ultimi 5 secondi facciamo entrare un bot e poi in partita trovi anche il quarto». (Il Cervello in più: con poca gente
+  quei secondi sono l'unica finestra in cui due persone vere si incontrano; i momenti non devono essere sempre gli stessi.)
+- **Niente «▶ Parti subito»**: si aspetta sempre il conto intero (25 s). Si parte prima solo se il tavolo è pieno di persone. Tra amici,
+  in saletta, non cambia niente.
+- **I personaggi si siedono a poco a poco** (`sediTrova`, `siedeTrova` in `hostFanta`): uno negli ultimi secondi (tra 6,5 e 2 s dalla
+  fine) se restano almeno 2 posti liberi; a volte (55%) uno prima, tra un terzo e i due terzi dell'attesa, se ne restano almeno 3. L'ultimo
+  posto lo trova già occupato chi comincia (lo riempie la partenza, come prima). I momenti li decide chi tiene il tavolo col seme del suo
+  annuncio (`ANN.id`): cambiano da una partita all'altra e tutti vedono la stessa cosa nella foto.
+- **La persona vera prende sempre il posto prima di un personaggio** (`arrivaTrova`): se c'è un posto libero lo prende; se i posti sono
+  pieni di personaggi, prende quello dell'ultimo personaggio seduto (nella stessa riga: cambia solo quella). Un personaggio non tiene mai il
+  colore di una persona (`coloriBot` anche all'arrivo). L'annuncio sulla bacheca conta solo le persone, quindi due tavoli si uniscono come
+  prima; chi esce durante l'attesa libera il posto; se sparisce chi tiene il tavolo, i personaggi spariscono col tavolo.
+- Nella schermata niente che dica Bot o persone vere, nessun «X è entrato»: si vede solo la riga che si riempie.
