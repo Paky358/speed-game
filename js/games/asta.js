@@ -4884,7 +4884,7 @@
       kPiede: a ? [a.nCarta, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|") : e && io && !t.guarda && ESITO_PIENO ? "es|" + e.n : null,   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       esito: e ? { n: e.n, nCarta: e.nCarta, tipo: e.tipo, motivo: e.motivo || "", chiId: e.chiId, chiNome: e.chiNome, carta: e.carta, prezzo: e.prezzo } : null,
       avviso: a ? avvisoFanta(a.ultimoDuello, a.ultimaChiamata, a.ruolo) || a.fuori || "" : "",
-      nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? "Hai già " + (a.ruolo === "C" ? "i 2 centrocampisti" : "il " + ru.nome.toLowerCase()) + " in rosa" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
+      nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? (io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai già " + (a.ruolo === "C" ? "i 2 centrocampisti" : (a.ruolo === "A" ? "l'" : "il ") + ru.nome.toLowerCase()) + " in rosa") : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { if (a) cb.onPassa({ n: a.nCarta }); },
       onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
@@ -4914,7 +4914,7 @@
       carta: carta, giroCarta: X.nCarta, prezzo: 0, base: false, leader: null, budget: FANTA_BUDGET, grosso: 5, piedeAlto: io ? "onl" : "", pupillo: pupilloCarta(vm.giocatori, carta),
       persone: persone, io: myId || "—", mie: mie, giro: B ? "b" + B.n : null, resta: B ? B.resta : 0, durata: B ? B.durata : 0, puoPassare: false,
       kPiede: B ? ["bf", B.n, inGara ? 1 : 0, mia && mia.chiusa ? 1 : 0, mia && mia.q != null && mia.chiusa ? mia.q : ""].join("|") : "bf", esito: null, avviso: "", sp: sp, apri: Ap ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ap) : null, ruota: Ru ? Object.assign({ orologio: cb.sonoHost ? null : "host" }, Ru) : null,
-      nota: !B ? "" : !io ? GUARDI_TX : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : "il " + (ru.nome || "").toLowerCase()) + " in rosa")
+      nota: !B ? "" : !io ? GUARDI_TX : !inGara ? (sp ? "⚔️ Spareggio tra chi era pari: guardi" : io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai già " + (carta.ruolo === "C" ? "i 2 centrocampisti" : (carta.ruolo === "A" ? "l'" : "il ") + (ru.nome || "").toLowerCase()) + " in rosa")
         : mia.chiusa ? "" : (sp ? "⚔️ Eravate pari a " + sp + " 💰: almeno " + min + " per prenderlo" : "✉️ Scrivi in segreto quanto offri: vince la più alta") + " · hai " + io.crediti + " 💰, max " + Math.max(0, max),
       onRilancia: function () {}, onPassa: function () {},
       onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
@@ -12214,7 +12214,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // poco, poi si toglie «fantapunti» (il numero accanto lo dice già)
   function rigaVince(R) {
     var c = R.chi, s = c.style, f; s.whiteSpace = "nowrap"; s.fontSize = "";
-    function sta() { return !c.clientWidth || c.scrollWidth <= c.clientWidth + 1; }
+    function sta() {   // (la coppa diventa un'immagine un po' più larga del carattere: si tiene mezza lettera libera, se no arrivano i puntini)
+      if (!c.clientWidth) return true; if (c.scrollWidth > c.clientWidth + 1) return false;
+      var g = document.createRange(), z; g.selectNodeContents(c); z = c.getBoundingClientRect(); if (!z.width) return true;
+      return g.getBoundingClientRect().width / z.width * c.offsetWidth <= c.clientWidth - (parseFloat(getComputedStyle(c).fontSize) || 12) * 0.6;
+    }
     function stringi() { f = parseFloat(getComputedStyle(c).fontSize) || 12; for (var i = 0; i < 8 && !sta() && f > 10; i++) { f -= 0.5; s.fontSize = f + "px"; } return sta(); }
     if (!stringi()) { c.textContent = c.textContent.replace(/^fantapunti · /, ""); s.fontSize = ""; stringi(); }
   }
