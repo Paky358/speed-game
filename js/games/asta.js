@@ -930,8 +930,9 @@
     ".st-rig.stretta,.st-pun.stretta{font-size:.62rem;padding:2px 5px;letter-spacing:0;}",
     ".st-rig.media,.st-pun.media{font-size:.56rem;padding:1px 4px;}.st-rig.minima,.st-pun.minima{font-size:.5rem;padding:1px 3px;}",
     // 🎯 🦶 🚩 (2 nov 2026, il proprietario: «la maglietta la voglio assolutamente tenere… a destra, in piccolo, più in basso»): uno sotto l'altro
-    // a destra dall'altezza del nome in giù, sempre col numero e la scritta intera; nome e prezzo gli lasciano posto
-    ".st-dati{position:relative;}.st-tiri-d{position:absolute;right:6px;top:0;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:2px;pointer-events:none;}.st-tiri-d .st-rig,.st-tiri-d .st-pun{text-align:center;line-height:1.2;}",
+    // a destra dall'altezza del nome in giù, sempre col numero e la scritta intera; nome e prezzo gli lasciano posto;
+    // larghe uguali e la scritta a SINISTRA (21 dic 2026, il proprietario: «angoli… parte da più avanti»): icona sopra icona, numero sopra numero
+    ".st-dati{position:relative;}.st-tiri-d{position:absolute;right:6px;top:0;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:2px;pointer-events:none;}.st-tiri-d .st-rig,.st-tiri-d .st-pun{text-align:left;line-height:1.2;}",
     ".st-prezzo b{font-weight:800;}.st-prezzo span{font-size:.78rem;font-weight:700;}.st-ticker{font-weight:800;font-size:.82rem;letter-spacing:.01em;}",
     // il palco (la classifica finale delle rose): il campo grande con la formazione e, a bordo campo, l'avatar in piedi (l'allenatore).
     // Le misure delle maglie (--mg) e dell'allenatore (--all) le mette misuraPalco, dalla grandezza vera del campo

@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 654,
+    data: "21 dicembre 2026",
+    titolo: "📐 Mini Asta: rigori, punizioni e angoli in colonna",
+    descrizione: [
+      "Sul maxischermo le etichette di chi tira rigori, punizioni e angoli cominciano tutte dallo stesso punto: icona sotto icona e numero sotto numero, anche quando una scritta è più corta."
+    ]
+  },
+  {
     v: 653,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta: il pallone a giro di chi batte le punizioni",
