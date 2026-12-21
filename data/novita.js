@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 675,
+    v: 676,
     data: "22 dicembre 2026",
     titolo: "🤫 Mini Asta: nessuno sa chi ha vinto prima del podio",
     descrizione: [
@@ -17,6 +17,15 @@ window.SG_NOVITA = [
       "Finiti gli scambi la prima rosa della classifica si vede dopo un secondo, senza lo stadio vuoto.",
       "Il finale è in ordine: fischio finale, il gol della giornata, le pagelle. Nel replay il nome e la frase stanno sotto il campo e non coprono più «GOL!».",
       "Negli «ultimi secondi…» dietro il campo non si vedono più i sedili dello stadio."
+    ]
+  },
+  {
+    v: 675,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: tredici icone nuove",
+    descrizione: [
+      "Nella giornata le scritte hanno le icone nuove: il pallone con la scia per i tiri fuori, quello che sbatte sul palo, i pugni e la parata di piede del portiere, il monitor del VAR, il fischietto, il cronometro, la pausa, la bandierina del guardalinee, il razzo e la radio.",
+      "Nuovi anche la spunta verde e il diamante, pure nell’album. Le misure sono quelle di prima."
     ]
   },
   {
