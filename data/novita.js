@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 653,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: il pallone a giro di chi batte le punizioni",
+    descrizione: [
+      "Sul maxischermo, accanto a «PUNIZIONI», il piede del telefono diventa un pallone nostro con la scia dorata a giro, come il bersaglio dei rigoristi e la bandierina degli angoli."
+    ]
+  },
+  {
     v: 652,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: entra Dominguez",

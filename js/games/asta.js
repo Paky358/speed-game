@@ -4991,9 +4991,10 @@
   // (o in un pulsante con la sua etichetta: l'etichetta resta, il tasto «indietro» del telefono lo trova come prima); nei testi resta il segno.
   var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella",
     "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
-    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro" };
+    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione" };
+  // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
   // sicurezza si azzerava a ogni fotogramma: col telefono bloccato i fotogrammi si fermano ma la partita online continua a scrivere, il conto
   // passava 60 e le faccine si spegnevano fino a ricaricare la pagina. Ora il conto è a tempo (60 giri in 0,1 s = davvero un giro a vuoto) e
@@ -5025,11 +5026,12 @@
     var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
     var fuori = !p.closest(".g-asta, .g-astafanta"); if (fuori && !/🔎/.test(v)) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
     var solo = /^\s*‹\s*$/.test(v) && (p.nodeName === "BUTTON" || p.hasAttribute("aria-label"));   // (il ‹ solo da solo in un tasto)
-    if (!solo && !FX_RE.test(v.replace(/‹/g, ""))) return;
+    var pun = /PUNIZION/i.test(v), v2 = v.replace(/‹/g, ""); if (!pun) v2 = v2.replace(/🦶/g, "");
+    if (!solo && !FX_RE.test(v2)) return;
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop();
     pezzi.forEach(function (x, i) {
       if (!x) return; var n;
-      if (i % 2 && !(x === "‹" && !solo) && !(fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
+      if (i % 2 && !(x === "‹" && !solo) && !(x === "🦶" && !pun) && !(fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
       else n = document.createTextNode(x);
       p.insertBefore(n, t); fatti.push(n);
     });
