@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 662,
+    data: "21 dicembre 2026",
+    titolo: "🏙️ Mini Asta: la città dietro le carte",
+    descrizione: [
+      "Dietro ogni calciatore della Serie A di quest’anno ora c’è la sua città, la stessa dell’album: il Vesuvio per il Napoli, il Duomo per l’Inter, il Colosseo per la Roma, e così per tutte le 20 squadre.",
+      "La vedi nella carta che vola all’«AGGIUDICATO!», nelle rose, nell’album e nei pacchetti. Le annate del passato restano come prima."
+    ]
+  },
+  {
     v: 659,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: il pacchetto di figurine vero",
