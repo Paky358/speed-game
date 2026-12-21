@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 673,
+    data: "21 dicembre 2026",
+    titolo: "🎯 Mini Asta: il rigorista resta il più prezioso",
+    descrizione: [
+      "Chi batte le punizioni guadagna un po' meno di prima (un gol o un assist circa ogni 10 partite): il rigorista resta il calciatore che vale di più per i tiri da fermo."
+    ]
+  },
+  {
     v: 672,
     data: "21 dicembre 2026",
     titolo: "🧩 Mini Asta: chi gioca davanti conta in attacco",
