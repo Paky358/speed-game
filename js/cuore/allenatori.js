@@ -53,6 +53,7 @@
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
   // ---- dal cuore ----
+  var emoFx = function (t) { return cuore.emoFx ? cuore.emoFx(t) : t; };   // 🎨 (21 dic 2026) la lente della Mini Asta: vedi emoFx in trofei.js
   var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, cifre = cuore.cifre, leggiL = cuore.leggiL, scriviL = cuore.scriviL;
 
   function eIlPadrone() { try { return !!(cuore.eProprietario && cuore.eProprietario()); } catch (e) { return false; } }
@@ -355,7 +356,7 @@
       nota("Carico la classifica…");
       classifica(gioco, M).then(function (r) {
         if (!qui()) return; svuota(corpo);
-        if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota", text: "Nessuno in classifica questo mese: la prima partita di «🔎 Trova la partita» ti mette in cima." })); return; }
+        if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota" }, [ "Nessuno in classifica questo mese: la prima partita di «", emoFx("🔎"), " Trova la partita» ti mette in cima." ])); return; }
         var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
         r.righe.slice(0, 10).forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });   // solo i primi dieci (19 dic)
         if (r.mio && !(r.pos && r.pos <= 10 && r.righe.slice(0, 10).some(function (x) { return x.io; }))) {   // e sotto, staccata, la mia riga
@@ -392,7 +393,7 @@
   }
   function spiegaGradini(gMio) {
     var box = el("div", { class: "al-gradini" });
-    box.appendChild(el("p", { class: "al-spiega", text: "🔎 In «Trova la partita», a tavolo da 4: più sali, meno prendi e più rischi:" }));
+    box.appendChild(el("p", { class: "al-spiega" }, [ emoFx("🔎"), " In «Trova la partita», a tavolo da 4: più sali, meno prendi e più rischi:" ]));
     var t = el("div", { class: "al-tab-punti" }, [ el("span", { class: "h", text: "" }), el("span", { class: "h", text: "1°" }), el("span", { class: "h", text: "2°" }), el("span", { class: "h", text: "3°" }), el("span", { class: "h", text: "4°" }) ]);
     FASCE.forEach(function (F, i) {
       var da = i ? FASCE[i - 1].fino + 1 : 0;

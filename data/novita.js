@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 669,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: l’album nuovo si vede sempre",
+    descrizione: [
+      "Nella schermata «Come giocate?» della Mini Asta il riquadro «Il tuo album» mostra sempre l’album e il pacchetto nuovi, anche appena aperta l’app: prima a volte restavano le emoji vecchie finché non si rientrava. Lo stesso nella linguetta «Album» dei Trofei e nella classifica degli allenatori."
+    ]
+  },
+  {
     v: 668,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta: le teste giuste dal primo istante",

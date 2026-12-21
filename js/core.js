@@ -2011,7 +2011,7 @@
       if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
       var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono, col link" : m.sotto || "" });
       griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
-        el("div", { class: "mg-ico", text: m.icona }),
+        m.primo && cuore.emoFx ? el("div", { class: "mg-ico" }, [ cuore.emoFx(m.icona) ]) : el("div", { class: "mg-ico", text: m.icona }),   // 🎨 (21 dic 2026) la lente di «Trova la partita»: vedi emoFx in js/cuore/trofei.js
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
         el("div", { class: "mg-freccia", text: "›" })
       ]));

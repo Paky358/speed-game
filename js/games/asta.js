@@ -5017,6 +5017,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
       r.push(".fx-ok-" + n + " " + (FX_TASTO[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
+      r.push(".fx-in-" + n + " .fx-" + n + "{color:transparent;-webkit-text-fill-color:transparent;}");   // (🎨 21 dic: mentre arriva, vedi fxCarica)
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
@@ -5026,9 +5027,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {
-    var im = new Image();
-    im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); };
-    im.onerror = function () { if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
+    var im = new Image(), H = document.documentElement;
+    // 🎨 (21 dic 2026) mentre l’immagine arriva l’emoji non si vede (al massimo 2,5 s la prima volta): mai l’emoji che compare e poi cambia; se non arriva, torna l’emoji
+    if (!k) { H.classList.add("fx-in-" + n); setTimeout(function () { H.classList.remove("fx-in-" + n); }, 2500); }
+    im.onload = function () { FXC.img[n] = im; H.classList.add("fx-ok-" + n); H.classList.remove("fx-in-" + n); };
+    im.onerror = function () { H.classList.remove("fx-in-" + n); if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
     im.src = u;   // (una non arrivata non resta in memoria: si richiede uguale)
   }
   function fxNome(x) { return Array.from(x)[0]; }   // (🙋 con la pelle o il genere, ▶️, ⏭️…: conta il primo segno)
@@ -5052,6 +5055,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       p.insertBefore(n, t); fatti.push(n);
     });
     t.__fx = fatti; t.__fxV = coda; t.nodeValue = coda;
+    var asp = p.closest(".fx-aspetta"); if (asp) asp.classList.remove("fx-aspetta");   // (🎨 21 dic: l’emoji scritta dal cuore prima che arrivasse il gioco, ora cambiata: si mostra)
   }
   function fxLavora() {
     FXC.prev = false; var l = FXC.coda; FXC.coda = [];
@@ -5080,7 +5084,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (FXC.coda.length && !FXC.prev) { FXC.prev = true; (window.queueMicrotask || function (f) { Promise.resolve().then(f); })(fxLavora); }
     });
     FXC.oss.observe(document.body, { childList: true, subtree: true, characterData: true });
-    var g = document.querySelectorAll(".schermata.g-asta, .schermata.g-astafanta"); for (var k = 0; k < g.length; k++) FXC.coda.push(g[k]);
+    // 🎨 (21 dic 2026, il proprietario: «a me non si vede sempre il libro nuovo… ogni tanto rivedo il nuovo libro… altrimenti vedo sempre l’emoticon vecchia»)
+    //  si ripassa TUTTO quello che c’è già sullo schermo, non solo le schermate del gioco: «Come giocate?» (il riquadro dell’album, la lente), la linguetta dei
+    //  Trofei, la classifica degli allenatori si disegnano quasi sempre PRIMA che arrivi il gioco (dalla home il gioco comincia ad arrivare al tocco), e prima
+    //  si ripassavano solo le schermate del gioco: l’emoji restava finché non si rientrava. Vale anche quando si riaccende dopo il 🛟 qui sotto.
+    if (document.body) FXC.coda.push(document.body);
     if (FXC.coda.length) fxLavora();
   }
   var ICONE_DISEGNATE = { "👟": "ic ic-scarpa", "🟨": "ic ic-carta gialla", "🟥": "ic ic-carta rossa" };
