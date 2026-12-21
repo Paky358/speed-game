@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 650,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: le faccine nuove restano anche dopo il blocco del telefono",
+    descrizione: [
+      "Se bloccavi il telefono durante una partita, al rientro potevano tornare le emoji di prima (anche nelle partite dopo). Ora le faccine restano, e se un'immagine non arriva subito il telefono la richiede da solo."
+    ]
+  },
+  {
     v: 649,
     data: "21 dicembre 2026",
     titolo: "🎨 Mini Asta: altre 18 faccine nostre",
