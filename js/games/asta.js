@@ -4985,27 +4985,39 @@
   // il CSS la rende trasparente e ci mette dietro l'immagine, della STESSA misura dell'emoji (mai più grande). Solo quando l'immagine è
   // arrivata (fx-ok-… sulla pagina): se non arriva resta l'emoji di prima, mai un quadratino vuoto. Le emoji disegnate nel campo (canvas) restano.
   // Si guarda solo dentro le schermate del gioco (.g-asta, .g-astafanta), una volta per giro (prima del disegno: niente lampeggio).
-  var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella" };
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳|⚽\uFE0F?|👑|⭐\uFE0F?)/, FX_SU = ".g-asta, .g-astafanta", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, raf: false, rotto: false, img: {} };
+  // 🎨 giro 2 (21 dic 2026, altre 18 immagini di Gemini dal proprietario): 🆚 ⏩ ⏭ 🙋 🔎 🔒 🥅 🙈 ▶ 💬 👕 📋 🏅 🏠 📸 🎯 🚩 e il ‹ dei tasti.
+  // Il lucchetto è quello dei riquadri della giornata (nelle pagelle c'è già il nostro disegnato, che resta). I segni da tasto (‹ ▶ ⏩ ⏭) sono più
+  // stretti di un'emoji: la loro immagine sta in un quadratino alto quanto la scritta (FX_TASTO). Il ‹ cambia SOLO quando è da solo in un tasto
+  // (o in un pulsante con la sua etichetta: l'etichetta resta, il tasto «indietro» del telefono lo trova come prima); nei testi resta il segno.
+  var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella",
+    "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
+    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro" };
+  var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, raf: false, rotto: false, img: {} };
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
     var r = [".fx{text-shadow:none;}"];
     Object.keys(FX_EMO).forEach(function (e) {
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp", im = new Image();
-      r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;}");
+      r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
+        + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
       im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); }; im.src = u;   // (una volta sola; se non arriva, niente classe: resta l'emoji)
     });
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
+  function fxNome(x) { return Array.from(x)[0]; }   // (🙋 con la pelle o il genere, ▶️, ⏭️…: conta il primo segno)
   function fxTesto(t) {   // un pezzo di testo con le emoji → le emoji avvolte (il nodo di testo resta, con la coda: chi lo tiene può ancora cambiarlo)
     var p = t.parentNode; if (!p || p.nodeType !== 1 || !p.closest || p.closest(".fx, .emo")) return;   // (già nostra, o già un simbolo dello stile dell'app: mai tutti e due, se no si avvolgono a vicenda all'infinito)
     if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|svg|text|tspan)$/i.test(p.nodeName) || p.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
     if (t.__fx) { if (t.nodeValue === t.__fxV) return; t.__fx.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); t.__fx = null; }   // (il testo è cambiato davvero, non da noi: via quelle di prima)
     var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
+    var fuori = !p.closest(".g-asta, .g-astafanta"); if (fuori && !/🔎/.test(v)) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
+    var solo = /^\s*‹\s*$/.test(v) && (p.nodeName === "BUTTON" || p.hasAttribute("aria-label"));   // (il ‹ solo da solo in un tasto)
+    if (!solo && !FX_RE.test(v.replace(/‹/g, ""))) return;
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop();
     pezzi.forEach(function (x, i) {
       if (!x) return; var n;
-      if (i % 2) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[x.replace(/\uFE0F$/, "")]; n.textContent = x; }
+      if (i % 2 && !(x === "‹" && !solo) && !(fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
       else n = document.createTextNode(x);
       p.insertBefore(n, t); fatti.push(n);
     });
@@ -5013,14 +5025,14 @@
   }
   function fxLavora() {
     FXC.prev = false; var l = FXC.coda; FXC.coda = [];
+    if (!document.querySelector(FX_SU)) return;   // (fuori dall'Asta e da «Come giocate?» della Mini Asta non si guarda niente)
     if (++FXC.giri > 60) { if (FXC.oss) FXC.oss.disconnect(); FXC.oss = null; FXC.rotto = true; return; }   // (🛟 se mai si rincorresse da solo: si spegne e restano le emoji)
     if (!FXC.raf) { FXC.raf = true; requestAnimationFrame(function () { FXC.raf = false; FXC.giri = 0; }); }
-    if (!document.querySelector(FX_SU)) return;   // (fuori dall'Asta non si tocca niente)   // (fuori dall'Asta non si guarda niente: si riaccende alla prossima partita)
     l.forEach(function (n) {
-      var el = n.nodeType === 1 ? n : n.parentNode; if (!el || !el.isConnected || !el.closest || !el.closest(FX_SU)) return;
+      var el = n.nodeType === 1 ? n : n.parentNode; if (!el || !el.isConnected || !el.closest || (!el.closest(FX_SU) && !(n.nodeType === 1 && n.querySelector(FX_SU)))) return;   // (anche una schermata intera che ha dentro la lente)
       if (n.nodeType === 3) return fxTesto(n);
       var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), x, ll = [];
-      while ((x = w.nextNode())) if (FX_RE.test(x.nodeValue)) ll.push(x);
+      while ((x = w.nextNode())) if (FX_RE.test(x.nodeValue) && x.parentNode && x.parentNode.closest && x.parentNode.closest(FX_SU)) ll.push(x);
       ll.forEach(fxTesto);
     });
   }
@@ -18710,6 +18722,7 @@
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,
     ovrSq: function (sq) { return overallSquadra(sq); } };   // (per le foto: 16 = 4×4, 15 = 3×5)   // (per le prove: il tetto del giorno)
 
+  try { fxAccendi(); } catch (e) {}   // 🎨 (giro 2) acceso già all'arrivo del gioco: la lente di «Trova la partita» in «Come giocate?»
   SG.registra(gioco);
   SG.registra(giocoFanta);   // (dopo L'Asta: nella lista dei giochi arriva in fondo)
 })();
