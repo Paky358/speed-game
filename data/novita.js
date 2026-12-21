@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 658,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: parate più svelte e panchine a posto",
+    descrizione: [
+      "⏱️ Quando un tiro non entra (parata, fuori, palo, traversa, rigore parato) la scena si chiude subito dopo: niente più secondi fermi a guardare il portiere.",
+      "🪑 Quando la panchina esulta, allenatore e riserve stanno sotto il tetto e non sembrano più in piedi sopra."
+    ]
+  },
+  {
     v: 657,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: l’album e la bustina nostri",
