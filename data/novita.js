@@ -9,11 +9,19 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 669,
+    v: 670,
     data: "21 dicembre 2026",
     titolo: "🩹 Mini Asta: l’album nuovo si vede sempre",
     descrizione: [
       "Nella schermata «Come giocate?» della Mini Asta il riquadro «Il tuo album» mostra sempre l’album e il pacchetto nuovi, anche appena aperta l’app: prima a volte restavano le emoji vecchie finché non si rientrava. Lo stesso nella linguetta «Album» dei Trofei e nella classifica degli allenatori."
+    ]
+  },
+  {
+    v: 669,
+    data: "21 dicembre 2026",
+    titolo: "🦶 Mini Asta: chi batte punizioni e angoli conta di più",
+    descrizione: [
+      "Nella giornata nascono più gol da calcio d'angolo e da punizione messa in mezzo (i gol in tutto sono gli stessi): l'assist va a chi batte, e la punizione diretta la segna chi la batte. Il 1° degli angoli fa un assist circa ogni 7-8 partite: come nel fantacalcio vero, chi batte tutto vale di più all'asta."
     ]
   },
   {
