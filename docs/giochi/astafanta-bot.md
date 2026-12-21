@@ -131,8 +131,8 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
 - **Senza rete** (la bacheca non risponde in 7 s): «📶 Non riesco a cercare adesso: giochi coi Bot» e parte «Gioca coi Bot» sul telefono.
 - **Alla fine**: **🔎 Un'altra partita** (lampone, per tutti: tra sconosciuti niente rivincita) e 🏠 Esci.
 - **La classifica degli allenatori** (della chat «📊 Numeri», `docs/giochi/astafanta-classifica.md`): sul podio (niente spoiler) ogni telefono
-  chiama `SGCuore.allenatori.partita({ gioco: "astafanta", id: sessione, posto, posti })`; chi esce a metà conta ultimo. Mai tra amici, in «Gioca
-  coi Bot» o in gruppo.
+  chiama `SGCuore.allenatori.partita({ gioco: "astafanta", id: sessione, posto, posti })`; chi esce a metà conta ultimo. Dal 22 dic
+  2026 vale uguale anche in gruppo e in stanza privata (vedi quel file); mai in «Gioca coi Bot».
 - **I numeri** (`cuore.numeriTrova`, riquadro «🔎 Trova la partita» nella pagina 📊 Numeri): ricerche, persone diverse, partite partite con 1-4
   persone vere, finite, «Un'altra partita», usciti prima del via e a metà, entrati al posto di un Bot, tavoli uniti, senza rete.
 - **Le prove**: `D:/SG-trova-partita/strumenti/trova.js` (scenario `tp`, con foto.js; foto in `D:/SG-trova-partita/foto/trova/`): 3 telefoni
@@ -202,7 +202,7 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
   sempre allo stesso: chi cerca entra nel tavolo che c'è, e due tavoli aperti nello stesso istante si uniscono da soli in 1-2 secondi.
   Se il tavolo è già partito, l'altro entra lo stesso nei primi 2 minuti di partita al posto di un avversario (con la sua squadra e i
   suoi crediti). Conta per la classifica di tutti e due. (Dal 21 dic 2026 «▶ Parti subito» non c'è più: si aspetta sempre il conto intero.) Con
-  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: conta come partita tra amici (meno punti e nessuno perde, se le persone col profilo sono almeno 3; vedi astafanta-classifica.md).
+  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: dal 22 dic 2026 vale gli stessi punti di tutte (vedi astafanta-classifica.md).
 - Senza accesso non si arriva al tavolo: chi apre l'app la prima volta passa dall'ingresso, e «▶ Gioca» gli fa il profilo da solo.
 - **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. Anche se esce chi tiene il tavolo:
   vedi «Il tavolo che passa» qui sotto (prima del 20 dic la partita finiva per tutti).

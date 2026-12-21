@@ -13786,7 +13786,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onScambio: function (x) { manda({ t: "sc", a: x.a, n: x.n, con: x.con, dai: x.dai, vuoi: x.vuoi, si: x.si }); },   // 🔄 (fanta) una mossa negli scambi
       onFrase: function (i) { manda({ t: "frase", i: i }); },   // 💬 (fanta) una frase da asta
       onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { trovaFanta(t); }); },   // 🔎 «Un'altra partita»
-      onEsci: function (poi) { if (TRV) { escoDaTrova(S.vm, S.myId); dimenticaRientro(codice); } cb._via = true; cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
+      onEsci: function (poi) { if (!t.guarda) escoDaTrova(S.vm, S.myId); if (TRV) dimenticaRientro(codice); cb._via = true; cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
     };
     var ancoraT = cb.onAncora; if (!TRV) delete cb.onAncora;
     function disegna() {
@@ -13842,6 +13842,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           if (m.t === "vm" && m.vm && TRV && TRV.rientro && !S.dentro && m.vm.fase === "lobby") return finitoRientro();   // (la mia partita non c'è più: il tavolo è tornato in saletta)
           if (m.t === "vm") {
             if (m.vm && m.vm.oraDi && m.vm.oraDi !== OROLOGIO.di) { if (OROLOGIO.di && TRV && S.join && S.rete && m.vm.fase !== "lobby") { S.rijoin = Date.now(); S.rete.invia(S.join); } azzeraOrologio(m.vm.oraDi); chiediOra(5); }   // (chi tiene la partita è cambiato: si rimisura; 🔁 in «Trova la partita» gli ridico subito che ci sono)
+            segnaCorso(m.vm, S.myId, t.guarda);
             if (m.vm) stimaOra(m.vm.ora);
             S.vm = m.vm; disegna();
           }
@@ -13867,7 +13868,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
             [].forEach.call(document.querySelectorAll(".as-msg, .sa-nota"), function (p) { if (/In attesa dell'host/.test(p.textContent)) p.textContent = "🚪 L'host ha chiuso la stanza"; });
             return;
           }
-          if (TRV) { dimenticaRientro(codice); return erroreSchermo(t, "La partita si è interrotta per un problema di collegamento: per te non conta nella classifica.", function () { trovaFanta(t, 0); }); }
+          finisciCorso();   // (la stanza si è chiusa per tutti: per me non conta)
+          if (TRV) { try { SGCuore.allenatori.togliSospesa("astafanta", S.vm.sessione); } catch (e) {} dimenticaRientro(codice); return erroreSchermo(t, "La partita si è interrotta per un problema di collegamento: per te non conta nella classifica.", function () { trovaFanta(t, 0); }); }
           erroreSchermo(t, perche && perche.voluto ? "L'host ha chiuso la partita." : "Collegamento perso. L'host potrebbe aver chiuso la partita.");
         },
         // (arriva solo se il primo collegamento non riesce: dopo, se la rete salta, il core mostra «📶 Mi ricollego…» e si continua)
@@ -14226,7 +14228,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     ].filter(Boolean));
   }
   // 🔎 (fase 3, 19 dic 2026) in saletta, da 2 a 3 amici: «Cercate altri giocatori» e la stanza diventa un tavolo di «Trova la partita»
-  // (i posti che mancano li prendono sconosciuti o Bot). È una partita AMICHEVOLE: per la classifica conta come «tra amici» (meno punti, da 3 persone in su: allenatoriAmici)
+  // (i posti che mancano li prendono sconosciuti o Bot). Dal 22 dic 2026 per la classifica vale come tutte
   function salettaTrova(t, vm, cb) {
     if (vm.formato !== "fanta" || !cb.sonoHost || !cb.onCercaAltri || !trovaOn() || vm.soloBot) return null;
     var np = (vm.giocatori || []).filter(function (g) { return !g.bot; }).length;
@@ -14234,7 +14236,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var el = t.el;
     return el("div", { class: "as-sal-trova", style: "display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0" }, [
       el("button", { class: "btn btn-fantasma", type: "button", style: "margin:0", text: "🔎 Cercate altri allenatori", onclick: function () { cb.onCercaAltri(); } }),
-      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è · partita tra amici: in classifica vale meno (da 3 di voi in su)" })
+      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è" })
     ]);
   }
   function lobbyAsta(t, vm, cb) {
@@ -15743,30 +15745,41 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var TROVA_VUOTO_MS = FANTA_VUOTO_MS, TROVA_RILANCIO_MS = FANTA_RILANCIO_MS;   // ⏩ (S3, partita veloce: prima 5 e 6) ⏱️ (21 dic 2026: come tutta la Mini Asta, 6 e 5)
   function trovaOn() { return TROVA === "tutti" || (TROVA === "proprietario" && eIlProprietario()) || !!window.__trovaProva; }
   function numeriTrova(campo, una) { var C = window.SGCuore; try { if (C && C.numeriTrova) C.numeriTrova(campo, una); } catch (e) {} }   // 📊 (solo «+1», come gli altri numeri)
-  // 🏆 la classifica degli allenatori (la fa la chat dei Numeri, js/cuore: cuore.allenatori). Solo «Trova la partita»: non con gli amici,
-  // non «Gioca coi Bot», non in gruppo (amichevole). Una volta sola per partita; chi esce a metà conta come ultimo
+  // 🏆 la classifica degli allenatori (js/cuore/allenatori.js). Dal 22 dic 2026 vale OGNI partita online, ognuno dal suo telefono, con gli
+  // stessi punti: «Trova la partita», il gruppo di amici che cerca altri, la stanza privata (almeno 2 persone vere). Mai «Gioca coi Bot». Una volta sola per partita; chi esce a metà conta come ultimo
   var ALL_FATTO = {};
   function allenatoriPartita(vm, o) {
-    var C = window.SGCuore; if (!vm || !vm.trova || vm.soloBot || vm.amichevole || !vm.sessione || ALL_FATTO[vm.sessione]) return;
+    var C = window.SGCuore; if (!valeVm(vm) || !vm.sessione || ALL_FATTO[vm.sessione]) return;
     if (!(C && C.allenatori && C.allenatori.partita)) return;
     ALL_FATTO[vm.sessione] = 1;
     try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: o.posto, posti: o.posti, uscito: !!o.uscito }); } catch (e) {}
   }
-  // 👥🏆 (20 dic 2026, con l'apertura a tutti) le partite online tra amici contano anche loro, ma meno (le regole le fa la chat della
-  // classifica: `partita({ …, amici: true })`, 1° +20, 2° +10, prime 5 del giorno, mai sopra la Serie D). Valgono se a fine partita ci sono
-  // almeno 3 persone vere col profilo, ognuna dal suo telefono (chi esce prima non conta), mai «Gioca coi Bot» né lo stesso telefono.
-  // Il conto lo fa chi tiene la partita (`amiciAl` nella foto); il posto è quello della classifica finale (Bot compresi)
-  function amiciAl(st) {
-    if (st.soloBot || (st.trova && !st.amichevole)) return 0;
-    var tel = {}; st.giocatori.forEach(function (g) { if (!g.bot && !g.via && g.al != null) tel[g.dev || g.id] = 1; });
-    var n = Object.keys(tel).length; return n >= 3 ? n : 0;
+  // 🏆 la partita vale per la classifica? Lo dice chi tiene la partita (`vale` nella foto): in «Trova la partita» sempre; in una stanza privata se
+  // l'hanno cominciata almeno 2 persone vere, ognuna dal suo telefono (da soli coi Bot è «Gioca coi Bot»). Chi è uscito a metà conta ancora
+  function valeStanza(st) {
+    if (st.soloBot || !st.iniziata) return 0; if (st.trova) return 1;
+    var tel = {}; st.giocatori.forEach(function (g) { if (!g.bot) tel[g.dev || g.id] = 1; });
+    return Object.keys(tel).length >= 2 ? 1 : 0;
   }
-  function allenatoriAmici(vm, myId, t) {
-    var C = window.SGCuore; if (!vm || vm.soloBot || !(vm.amiciAl >= 3) || !vm.sessione || ALL_FATTO[vm.sessione] || (t && t.guarda)) return;
-    if (!(C && C.allenatori && C.allenatori.partita)) return;
-    var cl = vm.classifica || [], r = cl.filter(function (x) { return x.id === myId; })[0]; if (!r) return;
-    ALL_FATTO[vm.sessione] = 1;
-    try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: r.pos || (cl.indexOf(r) + 1), posti: cl.length, amici: true }); } catch (e) {}
+  function valeVm(vm) { return !!(vm && !vm.soloBot && (vm.vale || vm.trova)); }
+  // 🔁 la partita in stanza privata che sto giocando: se il telefono sparisce e non torna conta come ultimo (cuore.allenatori.sospesa). Se invece
+  // si chiude per tutti (l'host la chiude, si cambia gioco, si torna in saletta) non è colpa mia: si toglie
+  var CORSO = null;
+  function finisciCorso() {
+    if (!CORSO) return; var id = CORSO.id, C = window.SGCuore; clearInterval(CORSO.iv); CORSO = null;
+    if (!ALL_FATTO[id]) try { C.allenatori.togliSospesa("astafanta", id); } catch (e) {}
+  }
+  function segnaCorso(vm, myId, guarda) {
+    var id = valeVm(vm) && !vm.trova && vm.fase !== "lobby" && !guarda && vm.sessione || null, C = window.SGCuore;
+    if (CORSO && CORSO.id !== id) finisciCorso();
+    if (!id || CORSO || ALL_FATTO[id] || !trova(vm.giocatori || [], myId) || !(C && C.allenatori && C.allenatori.sospesa)) return;
+    var X = CORSO = { id: id, vuoti: 0 };
+    try { C.allenatori.sospesa({ gioco: "astafanta", id: id, posti: vm.giocatori.length }); } catch (e) {}
+    X.iv = setInterval(function () {
+      if (ALL_FATTO[id]) return finisciCorso();
+      if (document.hidden) return;
+      if (document.querySelector(".schermata.g-astafanta")) X.vuoti = 0; else if (++X.vuoti >= 3) finisciCorso();
+    }, 2000);
   }
   // ✋ (21 dic 2026) il mio posto sul podio di «Trova la partita» (null = non ero al tavolo alla fine: conto ultimo). (🔁 20 dic 2026: chi non è
   // al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
@@ -15778,14 +15791,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return { posto: cl.some(fuoriT) ? cl.slice(0, cl.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (cl.indexOf(rT) + 1), posti: cl.length };
   }
   function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo; anche durante la giornata, prima del podio)
-    if (!vm || !vm.trova || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
+    if (!valeVm(vm) || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
     if (vm.fase === "fine" && vm.sessione && PODIO_TROVA[vm.sessione]) return allenatoriPartita(vm, PODIO_TROVA[vm.sessione]);   // ✋ (21 dic 2026) dal podio, anche prima che i punti si contino: il mio posto, mai ultimo
-    var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
+    var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { if (vm.trova) numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
   }
   // 🔁 (20 dic 2026, notte; il proprietario: «se io durante la partita perdo la connessione e poi la riprendo subito, deve darmi la possibilità
   // di continuare la partita che avevo iniziato») chi perde la rete o chiude l'app per sbaglio torna al suo posto: ricaricando rientra da
   // solo, riaprendo l'app in home c'è «🔁 Rientra nella partita» (le stesse del cuore: ricordaStanza e segnaLinkSessione). Il tavolo
-  // ricordato: { c: codice, s: sessione, n: quanti al tavolo, am: tra amici } (serve se intanto la partita è finita: conta come ultimo)
+  // ricordato: { c: codice, s: sessione, n: quanti al tavolo } (serve se intanto la partita è finita: conta come ultimo)
   var K_TAV = "sg-trova-tav";
   function trovaTav(codice) {
     try { var o = JSON.parse(localStorage.getItem(K_TAV) || "null"); if (o && o.c && Date.now() - (+o.t || 0) < 3 * 3600e3 && (!codice || o.c === String(codice).toUpperCase())) return o; } catch (e) {}
@@ -15793,9 +15806,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function salvaRientro(codice, st, io) {   // (st: la foto o lo stato: sessione, giocatori, amichevole)
     var C = window.SGCuore, cod = String(codice || "").toUpperCase(); if (!/^[A-Z0-9]{4,8}$/.test(cod)) return;
-    try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, n: (st.giocatori || []).length, am: st.amichevole ? 1 : 0, t: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, n: (st.giocatori || []).length, t: Date.now() })); } catch (e) {}
     try { if (io && window.SGNet && SGNet.ricordaId) SGNet.ricordaId(cod, io); } catch (e) {}   // (chi teneva il tavolo rientra col suo posto)
-    try { if (!st.amichevole && st.sessione && C && C.allenatori && C.allenatori.sospesa) C.allenatori.sospesa({ gioco: "astafanta", id: st.sessione, posti: (st.giocatori || []).length }); } catch (e) {}   // (se sparisco e non torno: ultimo, alla prossima apertura)
+    try { if (st.sessione && C && C.allenatori && C.allenatori.sospesa) C.allenatori.sospesa({ gioco: "astafanta", id: st.sessione, posti: (st.giocatori || []).length }); } catch (e) {}   // (se sparisco e non torno: ultimo, alla prossima apertura)
     try { if (C && C.ricordaStanza) { C.ricordaStanza({ gioco: "astafanta", stanza: cod }); C.segnaLinkSessione({ gioco: "astafanta", stanza: cod }); } } catch (e) {}
   }
   function dimenticaRientro(codice) {
@@ -15803,13 +15816,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     try { localStorage.removeItem(K_TAV); } catch (e) {}
     try { var rs = C && C.stanzaRecente && C.stanzaRecente(); if (rs && rs.stanza && (!o || rs.stanza === o.c || rs.stanza === String(codice || "").toUpperCase())) C.dimenticaStanza(); } catch (e) {}
   }
-  // tornato quando la partita era già finita (o finita sul podio senza di me): lo si dice e conta come ultimo (tra amici: non conta)
+  // tornato quando la partita era già finita (o finita sul podio senza di me): lo si dice e conta come ultimo
   function rientroFinito(t, codice) {
     var o = trovaTav(codice), C = window.SGCuore;
-    if (o && o.s && !o.am && !ALL_FATTO[o.s] && C && C.allenatori && C.allenatori.partita) { ALL_FATTO[o.s] = 1; numeriTrova("tp_esce"); try { C.allenatori.partita({ gioco: "astafanta", id: o.s, posto: o.n || 4, posti: o.n || 4, uscito: true }); } catch (e) {} }
+    if (o && o.s && !ALL_FATTO[o.s] && C && C.allenatori && C.allenatori.partita) { ALL_FATTO[o.s] = 1; numeriTrova("tp_esce"); try { C.allenatori.partita({ gioco: "astafanta", id: o.s, posto: o.n || 4, posti: o.n || 4, uscito: true }); } catch (e) {} }
     dimenticaRientro(codice); numeriTrova("tp_rientro_tardi");
     var s = t.schermata({ chiara: true, icona: "🏁", titolo: "La partita è finita" });
-    s._contenuto.appendChild(t.el("p", { text: "È finita mentre eri via" + (o && !o.am ? ": per te conta come ultimo posto." : "."), style: "font-size:1.05rem;line-height:1.5" }));
+    s._contenuto.appendChild(t.el("p", { text: "È finita mentre eri via" + (o ? ": per te conta come ultimo posto." : "."), style: "font-size:1.05rem;line-height:1.5" }));
     s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🔎 Trova un'altra partita", onclick: function () { trovaFanta(t, 0); } }));
     s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "🏠 Torna all'inizio", onclick: t.esci }));
     t.mostra(s);
@@ -16131,7 +16144,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var tr = vm.trova || {};
     vistaTrova(t, { k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta,
       posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al }; }),
-      nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : vm.amichevole ? "👥 Partita tra amici: in classifica vale meno (da 3 di voi in su)" : "", onEsci: function () { cb.onEsci(); } });
+      nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : "", onEsci: function () { cb.onEsci(); } });
   }
 
   function hostFanta(t, soloBot, TRV) {   // (soloBot: 🤖 «Gioca coi Bot», io e 3 Bot: la stessa partita e le stesse schermate dell'online, senza rete né saletta;
@@ -16245,7 +16258,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       : ospitaAsta(cbRete, { ripresa: ripresa }, "astafanta");   // (il codice della stanza porta alla Mini Asta Fantacalcio)   // (con la ripresa gli amici non tornano in saletta)
 
     function invia() {
-      rete.invia({ t: "vm", vm: vmFanta(st) }); ricorda();
+      var vF = vmFanta(st); rete.invia({ t: "vm", vm: vF }); segnaCorso(vF, IO); ricorda();
       // 🔁 (20 dic 2026) il tavolo di «Trova la partita» con altre persone: se ricarico o chiudo l'app, rientro come giocatore (il tavolo
       // intanto lo prende un altro telefono)
       if (st.trova && st.iniziata && st.fase !== "lobby" && !st.podio && !ANN.rientro && !soloBot && st.codice && st.codice !== "…" && st.giocatori.some(function (g) { return g.id !== IO && !g.bot; })) { ANN.rientro = 1; salvaRientro(st.codice, st, IO); }
@@ -16830,7 +16843,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onVel: function (v) { if (!st.cron) return; aggiungiVel(st.cron, Date.now() + ANTICIPO_PASSO, v); invia(); },   // ⏩ vale per tutti
       onSalta: function () { if (!st.cron) return null; if (!st.cron.salta) { st.cron.salta = Date.now() + ANTICIPO_PASSO; invia(); } return st.cron.salta; },   // ⏭ le rose: si salta tutti insieme
       onEsci: function (poi) { if (st.fase === "fine" && st.serieA) { st.passi = st.passi || {}; st.passi.libero = 1; invia(); }   // (gli amici non mi aspettano più nelle pagelle)
-        if (st.trova) { escoDaTrova(vmFanta(st), IO); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); dimenticaRientro(st.codice); }   // 🔎 (esco a metà: conto ultimo)
+        escoDaTrova(vmFanta(st), IO);
+        if (st.trova) { clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); dimenticaRientro(st.codice); }   // 🔎 (esco a metà: conto ultimo)
         var passato = passaTrova();   // 🔎 (20 dic 2026) la partita continua: il tavolo passa a un altro telefono
         stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto();
         if (passato) { st.morto = true; PONTE = null; } else rete.chiudi();   // (passato: sono già uscito come se fossi sparito, senza chiudere la stanza)
@@ -16909,7 +16923,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       ovrAsta: st.ovrAsta ? 1 : 0,   // ⭐
       stagione: st.stagione || null,   // 📅 l'anno della Serie A (null = oggi)
       classifica: st.classifica || null,
-      amiciAl: st.fase === "fine" ? amiciAl(st) : undefined,   // 👥🏆 (quanti valgono per la classifica tra amici: 0 = non vale)
+      vale: valeStanza(st) || undefined,   // 🏆 (la partita vale per la classifica degli allenatori)
       veri: st.fase === "fine" && st.veri != null ? st.veri : undefined,   // 👥 (pezzo 2) le persone vere della partita (figurine e pacchetti da 2 in su)
 
       serieA: st.fase === "fine" ? (st.serieA || null) : null,   // ⚽ la giornata di Serie A finta (la vedono tutti uguale)
@@ -16952,17 +16966,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         onPodio: function (R) {
           if (cb.sonoHost && cb.onPodioHost) cb.onPodioHost();   // 🔁 (chi torna dopo il podio non rientra più: è finita)
           if (vm.trova) dimenticaRientro(vm.codice);   // (la partita è finita: niente più «Rientra»)
-          var gMe = vm.trova && !t.guarda ? trova(vm.giocatori, cb.myId) : null;
-          if (gMe && (gMe.via || gMe.fuori)) { escoDaTrova(vm, cb.myId); return; }   // 🔎 (20 dic 2026) non ero al tavolo alla fine (giocava un Bot al mio posto): ultimo, e niente trofei, figurine né record
-          if (!vm.trova || vm.amichevole) allenatoriAmici(vm, cb.myId, t);   // 👥🏆 tra amici (meno punti, nessuno perde)
-          var pT = vm.trova ? postoTrova(vm, cb.myId) : null; if (pT) allenatoriPartita(vm, pT);   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
+          var gMe = valeVm(vm) && !t.guarda ? trova(vm.giocatori, cb.myId) : null;
+          if (gMe && (gMe.via || gMe.fuori)) { escoDaTrova(vm, cb.myId); if (vm.trova) return; }   // 🔎 (20 dic 2026) non ero al tavolo alla fine (giocava un Bot al mio posto): ultimo, e niente trofei, figurine né record
+          var pT = valeVm(vm) && !t.guarda ? postoTrova(vm, cb.myId) : null; if (pT) allenatoriPartita(vm, pT);   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)
         onEsci: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
         bottoni: function () {
           var el = t.el, fa = t.faccine && !t.guarda ? t.faccine() : null;   // (le faccine della saletta, sul podio)
-          if (vm.trova && !t.guarda && vm.sessione && !(vm.sessione in PODIO_TROVA)) PODIO_TROVA[vm.sessione] = postoTrova(vm, cb.myId);   // ✋ (il podio si vede: da qui chi esce ha il suo posto)
+          if (valeVm(vm) && !t.guarda && vm.sessione && !(vm.sessione in PODIO_TROVA)) PODIO_TROVA[vm.sessione] = postoTrova(vm, cb.myId);   // ✋ (il podio si vede: da qui chi esce ha il suo posto)
           fa = fa ? el("div", { style: "width:100%;display:flex;justify-content:center" }, [ fa ]) : null;
           // chi guarda col link: faccine e uscita nella targhetta del core; alla prossima partita entra da solo
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
