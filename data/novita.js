@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 649,
+    v: 650,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: le quotazioni di oggi",
     descrizione: [
@@ -17,6 +17,15 @@ window.SG_NOVITA = [
       "🔄 Chi è sceso troppo in basso non va più all'asta ma gioca ancora in campo con la sua squadra (come Locatelli, Sutalo e Juan Jesus); chi è salito torna all'asta (Pasalic, Vojvoda, Comert).",
       "🎯 Ogni squadra ha sempre almeno un rigorista all'asta.",
       "👕 Joao Mario della Fiorentina ha il suo numero di maglia vero, il 17: era l'unico senza."
+    ]
+  },
+  {
+    v: 649,
+    data: "21 dicembre 2026",
+    titolo: "🎨 Mini Asta: altre 18 faccine nostre",
+    descrizione: [
+      "Nella Mini Asta e nell'Asta coi temi altri simboli del telefono diventano disegni nostri: la scritta VS, la mano di «Lo prendo», la lente di «Trova la partita», la porta, il lucchetto e la scimmietta nei riquadri dei punti, il bersaglio e la bandierina dei rigoristi e degli angoli, la cartellina delle pagelle, la medaglia, la casetta, la macchina fotografica, il fumetto e la maglietta.",
+      "Anche i tasti ‹ indietro, ▶ avanti, ⏩ veloce e ⏭ salta hanno le frecce nuove. Tutto alla stessa misura di prima."
     ]
   },
   {
