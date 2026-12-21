@@ -5179,7 +5179,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // fantacalcio reale») PALLE_FERME: i gol (e le occasioni, con gli STESSI pesi) nascono più spesso da calcio d'angolo, da punizione dalla fascia e
   // da punizione diretta, al posto delle scene d'azione: i gol a partita non cambiano, cambia a chi vanno (la punizione diretta la segna chi la batte,
   // l'assist dell'angolo e della punizione dalla fascia è di chi lo batte: tiriPiazzati). Misurato con la simulazione: vedi docs/giochi/astafanta-giornata.md
-  var PALLE_FERME = { angolo: 3.6, laterale: 3.6, punizione: 1 };
+  var PALLE_FERME = { angolo: 3.3, laterale: 2.7, punizione: 1 }   // (21 dic 2026 notte, il proprietario: «Abbassalo un po'»: la punizione dalla fascia da 3,6 a 2,7 perché il rigorista resti davanti; l'angolo 3,3 tiene gli angoli come nella v669);
   function piuPalle(l) { l.forEach(function (x) { if (PALLE_FERME[x[0]]) x[1] *= PALLE_FERME[x[0]]; }); return l; }
   piuPalle(SCENE_ASS); piuPalle(SCENE_SOLO);
   var SCENE_OCC = SCENE_ASS.concat(SCENE_SOLO).filter(function (x) { return x[1] >= 1; });   // (le rarità hanno le loro occasioni a parte)
