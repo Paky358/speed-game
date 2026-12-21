@@ -5005,10 +5005,13 @@
 var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
-    var r = [".fx{text-shadow:none;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
+    // 🩹 (21 dic 2026, il proprietario: «il numero di quanto hai pagato… esce fuori dal riquadro») la nostra faccina è uno <span>: le regole dei giochi
+    //  per gli span (es. «.st-slot span», la targhetta col nome sotto la maglia) la facevano diventare un riquadro a capo e il numero usciva. Qui si
+    //  rimette com'era l'emoji scritta nel testo (le misure del tasto, FX_TASTO, restano più forti)
+    var r = [".fx{text-shadow:none;}", "span.fx.fx.fx.fx{display:inline;position:static;float:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;max-width:none;min-width:0;width:auto;height:auto;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;vertical-align:baseline;transform:none;background-color:transparent;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
     Object.keys(FX_EMO).forEach(function (e) {
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
-      r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
+      r.push(".fx-ok-" + n + " " + (FX_TASTO[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });

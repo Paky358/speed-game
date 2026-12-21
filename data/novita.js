@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 662,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: il prezzo pagato torna nel suo riquadrino",
+    descrizione: [
+      "Sul campetto dell’asta il numero di quanto hai pagato il calciatore sta di nuovo dentro il riquadrino sopra la maglia, accanto al sacchetto, anche coi prezzi a due cifre."
+    ]
+  },
+  {
     v: 661,
     data: "21 dicembre 2026",
     titolo: "🧾 Mini Asta: le pagelle con le icone nuove",
