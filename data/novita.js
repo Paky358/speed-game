@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 666,
+    data: "21 dicembre 2026",
+    titolo: "👟 Mini Asta: scarpino e cartellini nuovi",
+    descrizione: [
+      "L’assist, il cartellino giallo e il cartellino rosso hanno le icone nuove, come gol e porta inviolata: nelle pagelle, sul podio, nella scheda del calciatore nell’album e durante la giornata, alla stessa misura di prima."
+    ]
+  },
+  {
     v: 665,
     data: "21 dicembre 2026",
     titolo: "🏆 Mini Asta: i punti da allenatore restano a vista",
