@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 660,
+    data: "21 dicembre 2026",
+    titolo: "🏆 Mini Asta: i punti da allenatore restano a vista",
+    descrizione: [
+      "A fine partita di «Trova la partita» la schermata dei punti da allenatore resta finché non tocchi «Avanti»: si vedono i punti che si sommano e la barra che sale, anche se proprio in quel momento stavi toccando «Esci».",
+      "Chi esce dal podio subito, prima che i punti si contino, prende i punti del suo posto e non quelli dell'ultimo.",
+      "Gli avvisi di trofei e figurine aspettano che chiudi i punti, invece di comparire sopra mentre li guardi."
+    ]
+  },
+  {
     v: 659,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: il pacchetto di figurine vero",

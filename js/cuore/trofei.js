@@ -1017,6 +1017,7 @@
   }
   function prossimoAvviso() {
     if (avvisoAttivo) return;
+    if (document.querySelector(".al-esito")) return;   // ✋ (21 dic 2026) sopra i punti da allenatore: aspettano in fila, li fa partire «Avanti»
     if (!codaTrofei.length) { filaTrofei = 0; riassunto = null; return; }   // la fila è finita: la prossima riparte da 3
     avvisoAttivo = true;
     var t = codaTrofei.shift(), g = null, xp = t.tipo === "xp";   // xp = avviso di XP / livello / Prestigio

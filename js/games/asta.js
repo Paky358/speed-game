@@ -15582,8 +15582,18 @@
     ALL_FATTO[vm.sessione] = 1;
     try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: r.pos || (cl.indexOf(r) + 1), posti: cl.length, amici: true }); } catch (e) {}
   }
+  // ✋ (21 dic 2026) il mio posto sul podio di «Trova la partita» (null = non ero al tavolo alla fine: conto ultimo). (🔁 20 dic 2026: chi non è
+  // al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
+  var PODIO_TROVA = {};
+  function postoTrova(vm, myId) {
+    var gMe = trova(vm.giocatori || [], myId); if (!gMe || gMe.via || gMe.fuori) return null;
+    var cl = vm.classifica || [], rT = cl.filter(function (r) { return r.id === myId; })[0]; if (!rT) return null;
+    var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== myId; };
+    return { posto: cl.some(fuoriT) ? cl.slice(0, cl.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (cl.indexOf(rT) + 1), posti: cl.length };
+  }
   function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo; anche durante la giornata, prima del podio)
     if (!vm || !vm.trova || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
+    if (vm.fase === "fine" && vm.sessione && PODIO_TROVA[vm.sessione]) return allenatoriPartita(vm, PODIO_TROVA[vm.sessione]);   // ✋ (21 dic 2026) dal podio, anche prima che i punti si contino: il mio posto, mai ultimo
     var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
   }
   // 🔁 (20 dic 2026, notte; il proprietario: «se io durante la partita perdo la connessione e poi la riprendo subito, deve darmi la possibilità
@@ -16744,17 +16754,15 @@
           if (vm.trova) dimenticaRientro(vm.codice);   // (la partita è finita: niente più «Rientra»)
           var gMe = vm.trova && !t.guarda ? trova(vm.giocatori, cb.myId) : null;
           if (gMe && (gMe.via || gMe.fuori)) { escoDaTrova(vm, cb.myId); return; }   // 🔎 (20 dic 2026) non ero al tavolo alla fine (giocava un Bot al mio posto): ultimo, e niente trofei, figurine né record
-          var rT = vm.trova ? (vm.classifica || []).filter(function (r) { return r.id === cb.myId; })[0] : null;   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           if (!vm.trova || vm.amichevole) allenatoriAmici(vm, cb.myId, t);   // 👥🏆 tra amici (meno punti, nessuno perde)
-          // (🔁 20 dic 2026: chi non è al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
-          var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== cb.myId; };
-          if (rT) allenatoriPartita(vm, { posto: vm.classifica.some(fuoriT) ? vm.classifica.slice(0, vm.classifica.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (vm.classifica.indexOf(rT) + 1), posti: vm.classifica.length });
+          var pT = vm.trova ? postoTrova(vm, cb.myId) : null; if (pT) allenatoriPartita(vm, pT);   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)
         onEsci: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
         bottoni: function () {
           var el = t.el, fa = t.faccine && !t.guarda ? t.faccine() : null;   // (le faccine della saletta, sul podio)
+          if (vm.trova && !t.guarda && vm.sessione && !(vm.sessione in PODIO_TROVA)) PODIO_TROVA[vm.sessione] = postoTrova(vm, cb.myId);   // ✋ (il podio si vede: da qui chi esce ha il suo posto)
           fa = fa ? el("div", { style: "width:100%;display:flex;justify-content:center" }, [ fa ]) : null;
           // chi guarda col link: faccine e uscita nella targhetta del core; alla prossima partita entra da solo
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
