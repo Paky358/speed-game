@@ -4996,17 +4996,20 @@
   // (o in un pulsante con la sua etichetta: l'etichetta resta, il tasto «indietro» del telefono lo trova come prima); nei testi resta il segno.
   var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella",
     "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
-    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione", "📒": "album", "📦": "pacchetto", "👟": "scarpino", "🟨": "giallo", "🟥": "rosso" };
+    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione", "📒": "album", "📦": "pacchetto", "👟": "scarpino", "🟨": "giallo", "🟥": "rosso", "🧤": "guanto", "❌": "ics", "❌rig": "rigoreno" };
+  // 🧤 ❌ (21 dic 2026, le ultime tre di Gemini) la ❌ è due cose: il RIGORE SBAGLIATO è il pallone con la X (il titolo e il malus accanto ai nomi, «❌ −3», e nei
+  //  quadretti, da sola), il resto (gol annullato, niente rigore, scambio rifiutato) la X da sola. Si guarda quello che la segue nella scritta.
+  var FX_RIG = /^\s*(RIGORE (ALTO|SBAGLIATO)|[−-]\s?\d|⚽|👟|🧤|❌|🙈|🟨|🟥|🥅|🔒|$)/;
   // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦|👟|🟨|🟥)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦|👟|🟨|🟥|🧤|❌)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album, .alb-velo", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
   // sicurezza si azzerava a ogni fotogramma: col telefono bloccato i fotogrammi si fermano ma la partita online continua a scrivere, il conto
   // passava 60 e le faccine si spegnevano fino a ricaricare la pagina. Ora il conto è a tempo (60 giri in 0,1 s = davvero un giro a vuoto) e
   // dopo 2 s si riaccende da solo. Le immagini: se una non arriva si riprova (fino a 6 volte, sempre più piano), ognuna per conto suo.
   // FX_VER nel nome: quando un'immagine cambia (VS, lente, mano e macchina rifatte) si alza, così nessun telefono tiene quella vecchia.
   var FX_VER = 2;
-var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta", "ic-scarpa": "scarpino", "ic-carta.gialla": "giallo", "ic-carta.rossa": "rosso" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
+var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta", "ic-scarpa": "scarpino", "ic-carta.gialla": "giallo", "ic-carta.rossa": "rosso", "ic-guanto": "guanto", "ic-rigsb": "rigoreno" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
     // 🩹 (21 dic 2026, il proprietario: «il numero di quanto hai pagato… esce fuori dal riquadro») la nostra faccina è uno <span>: le regole dei giochi
@@ -5022,8 +5025,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
     //  grandezze e nient'altro»): i bonus e malus DISEGNATI (ICONE_BONUS: pagelle, rose, podio…) prendono la stessa immagine di Gemini della giornata,
-    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. Senza immagine nostra restano disegnati 🧤 ❌ (21 dic: arrivati anche 👟 🟨 🟥)
-    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-ok-" + n + " .ic." + c + "{background:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ") center/contain no-repeat;" + (/carta/.test(c) ? "transform:none;box-shadow:none;border-radius:0;" : "") + "}"); });   // (👟 🟨 🟥 21 dic 2026: lo scarpino e i cartellini di Gemini, ritagliati della forma della loro casella)
+    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. (21 dic: arrivati anche 👟 🟨 🟥, poi 🧤 ❌: adesso tutti); mentre arriva non si vede niente (mai il disegno di prima che poi cambia)
+    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-in-" + n + " .ic." + c + "{opacity:0;}"); r.push(".fx-ok-" + n + " .ic." + c + "{background:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ") center/contain no-repeat;" + (/carta/.test(c) ? "transform:none;box-shadow:none;border-radius:0;" : "") + "}"); });   // (👟 🟨 🟥 21 dic 2026: lo scarpino e i cartellini di Gemini, ritagliati della forma della loro casella)
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {
@@ -5040,7 +5043,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|svg|text|tspan)$/i.test(p.nodeName) || p.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
     if (t.__fx) { if (t.nodeValue === t.__fxV) return; t.__fx.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); t.__fx = null; }   // (il testo è cambiato davvero, non da noi: via quelle di prima)
     var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
-    var fuori = !p.closest(".g-asta, .g-astafanta"), alb = !!p.closest(FX_ALB); if (fuori && !/🔎/.test(v) && !(alb && /📒|📦/.test(v))) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
+    var fuori = !p.closest(".g-asta, .g-astafanta"), alb = !!p.closest(FX_ALB); if (fuori && !/🔎/.test(v) && !(alb && /📒|📦|🧤/.test(v))) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
     // 📒 📦 (21 dic 2026, il proprietario: «vedo ancora il libro come emoticon nell'album e la scatola… al posto della figurina»): l'album di Gemini e la
     //  il pacchetto di figurine di Gemini (21 dic, il proprietario: «bisogna mettere l'immagine del pacchetto proprio»: la busta resta solo per l'offerta in busta chiusa) SOLO nelle cose dell'album (il riquadro di «Come giocate?», l'album, i pacchetti, la linguetta nei Trofei, gli avvisi dopo il podio);
     //  altrove restano emoji (il 📦 «lotto doppio» dell'Asta coi temi non è un pacchetto). Lì fuori dal gioco solo loro: ‹, 🏆, ⭐… restano come sono.
@@ -5050,7 +5053,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop();
     pezzi.forEach(function (x, i) {
       if (!x) return; var n;
-      if (i % 2 && !(x === "‹" && !solo) && !(x === "🦶" && !pun) && !((x === "📒" || x === "📦") ? !alb : fuori && x !== "🔎")) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[fxNome(x)]; n.textContent = x; }
+      if (i % 2 && !(x === "‹" && !solo) && !(x === "🦶" && !pun) && !((x === "📒" || x === "📦") ? !alb : fuori && x !== "🔎" && !(alb && x === "🧤"))) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[x === "❌" && p.closest(".g-astafanta") && FX_RIG.test(pezzi.slice(i + 1).join("") + coda) ? "❌rig" : fxNome(x)]; n.textContent = x; }
       else n = document.createTextNode(x);
       p.insertBefore(n, t); fatti.push(n);
     });
