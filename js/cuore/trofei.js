@@ -805,7 +805,7 @@
   function tabTrofei(s, quale) {
     s._contenuto.appendChild(el("div", { class: "alb-tab" }, [
       el("button", { class: quale === "trofei" ? "on" : "", text: "🏆 Trofei", onclick: function () { if (quale !== "trofei") schermataSfide(); } }),
-      el("button", { class: quale === "album" ? "on" : "", text: "📒 Album", onclick: function () { if (quale !== "album") apriAlbum(); } }, pacchiAlbum() ? [ el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) ] : null)
+      el("button", { class: quale === "album" ? "on" : "", onclick: function () { if (quale !== "album") apriAlbum(); } }, [ emoFx("📒"), " Album", pacchiAlbum() ? el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) : null ])
     ]));
   }
   // 📦 (28 nov 2026) i pacchetti da aprire, di tutte le stagioni (stat.astafanta.pk.<stagione>): il pallino sull'album
@@ -820,13 +820,23 @@
     function vai() { var gg = giocoAlbum(); if (gg && gg.album) gg.album({ menu: opz.menu === undefined ? "trofei" : opz.menu, tabs: opz.tabs === undefined ? function (s) { tabTrofei(s, "album"); } : opz.tabs, indietro: opz.indietro || schermataSfide }); }
     if (!(cuore.aspettaGioco && cuore.aspettaGioco(g, vai, { indietro: opz.indietro || schermataSfide }))) vai();
   }
+  // 🎨 (21 dic 2026, il proprietario: «a me non si vede sempre il libro nuovo… altrimenti vedo sempre l’emoticon vecchia») un’emoji che la Mini Asta
+  //  cambia nella sua immagine (📒 📦 🔎), scritta dal cuore in una schermata che può comparire PRIMA che il gioco sia arrivato: se il gioco non c’è ancora,
+  //  la si chiede subito e intanto l’emoji non si vede (mai l’emoji che poi cambia); quando arriva, la Mini Asta la cambia e la mostra. Se in 3 s non è
+  //  arrivato niente, torna l’emoji (mai un buco). Col gioco già arrivato è un pezzo di testo come prima.
+  function emoFx(t) {
+    var g = cuore.giocoDa && cuore.giocoDa(GIOCO_ALBUM);
+    var n = el("i", { class: "fx-e" + (g && cuore.giocoPronto && !cuore.giocoPronto(g) ? " fx-aspetta" : ""), text: t });
+    if (/fx-aspetta/.test(n.className)) { if (cuore.precarica) cuore.precarica(g); setTimeout(function () { n.classList.remove("fx-aspetta"); }, 3000); }
+    return n;
+  }
   // la riga «📒 Il tuo album» nella prima schermata della Mini Asta (sotto «Come si gioca»): solo col profilo
   function rigaAlbum(g) {
     if (!g || g.id !== GIOCO_ALBUM) return null;
     var p = (window.SGNube && SGNube.disponibile && SGNube.disponibile()) ? SGNube.profilo() : null; if (!p) return null;
     var st = SGNube.statGioco ? (SGNube.statGioco(GIOCO_ALBUM) || {}) : {}, n = Object.keys(st.al_oggi || {}).length;
     return el("button", { class: "alb-entra", onclick: function () { apriAlbum({ menu: null, tabs: null, indietro: function () { cuore.schermataModo(g); } }); } }, [
-      el("div", { class: "ic", text: "📒" }, pacchiAlbum() ? [ el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) ] : null), el("div", {}, [ el("b", { text: "Il tuo album" }), el("span", { text: pacchiAlbum() ? "📦 " + (pacchiAlbum() === 1 ? "1 pacchetto" : pacchiAlbum() + " pacchetti") + " da aprire" : n ? (n === 1 ? "1 figurina" : n + " figurine") + " nella Serie A di oggi" : "Compra i calciatori e attacca le figurine" }) ]), el("div", { class: "fr", text: "›" })
+      el("div", { class: "ic" }, [ emoFx("📒"), pacchiAlbum() ? el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) : null ]), el("div", {}, [ el("b", { text: "Il tuo album" }), pacchiAlbum() ? el("span", {}, [ emoFx("📦"), " " + (pacchiAlbum() === 1 ? "1 pacchetto" : pacchiAlbum() + " pacchetti") + " da aprire" ]) : el("span", { text: n ? (n === 1 ? "1 figurina" : n + " figurine") + " nella Serie A di oggi" : "Compra i calciatori e attacca le figurine" }) ]), el("div", { class: "fr", text: "›" })
     ]);
   }
   // schermata di un singolo gioco: platino in cima + trofei per livello
@@ -1070,7 +1080,7 @@
   }
 
   // ---- al cuore: quello di questo pezzo che usano il cuore e gli altri pezzi ----
-  cuore.apriAlbum = apriAlbum; cuore.rigaAlbum = rigaAlbum; cuore.controllaGiorno = controllaGiorno; cuore.controllaTrofei = controllaTrofei; cuore.fuocoGiorni = fuocoGiorni;
+  cuore.apriAlbum = apriAlbum; cuore.rigaAlbum = rigaAlbum; cuore.emoFx = emoFx; cuore.controllaGiorno = controllaGiorno; cuore.controllaTrofei = controllaTrofei; cuore.fuocoGiorni = fuocoGiorni;
   cuore.prossimoAvviso = prossimoAvviso; cuore.prossimoPremioGiorni = prossimoPremioGiorni; cuore.schermataSfide = schermataSfide;
   cuore.schermataSfideGioco = schermataSfideGioco; cuore.trofeiDi = trofeiDi; cuore.trofeiSbloccati = trofeiSbloccati;
   cuore.avvisiTrofei = function () { return avvisoAttivo || codaTrofei.length > 0 || !!document.querySelector(".avviso-trofeo"); };   // 🔒 (7 dic 2026) il promemoria della password aspetta che finiscano

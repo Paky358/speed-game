@@ -2692,7 +2692,7 @@
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
-      "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno.",
+      "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -5017,6 +5017,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
       r.push(".fx-ok-" + n + " " + (FX_TASTO[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
+      r.push(".fx-in-" + n + " .fx-" + n + "{color:transparent;-webkit-text-fill-color:transparent;}");   // (🎨 21 dic: mentre arriva, vedi fxCarica)
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
@@ -5026,9 +5027,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {
-    var im = new Image();
-    im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); };
-    im.onerror = function () { if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
+    var im = new Image(), H = document.documentElement;
+    // 🎨 (21 dic 2026) mentre l’immagine arriva l’emoji non si vede (al massimo 2,5 s la prima volta): mai l’emoji che compare e poi cambia; se non arriva, torna l’emoji
+    if (!k) { H.classList.add("fx-in-" + n); setTimeout(function () { H.classList.remove("fx-in-" + n); }, 2500); }
+    im.onload = function () { FXC.img[n] = im; H.classList.add("fx-ok-" + n); H.classList.remove("fx-in-" + n); };
+    im.onerror = function () { H.classList.remove("fx-in-" + n); if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
     im.src = u;   // (una non arrivata non resta in memoria: si richiede uguale)
   }
   function fxNome(x) { return Array.from(x)[0]; }   // (🙋 con la pelle o il genere, ▶️, ⏭️…: conta il primo segno)
@@ -5052,6 +5055,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       p.insertBefore(n, t); fatti.push(n);
     });
     t.__fx = fatti; t.__fxV = coda; t.nodeValue = coda;
+    var asp = p.closest(".fx-aspetta"); if (asp) asp.classList.remove("fx-aspetta");   // (🎨 21 dic: l’emoji scritta dal cuore prima che arrivasse il gioco, ora cambiata: si mostra)
   }
   function fxLavora() {
     FXC.prev = false; var l = FXC.coda; FXC.coda = [];
@@ -5080,7 +5084,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (FXC.coda.length && !FXC.prev) { FXC.prev = true; (window.queueMicrotask || function (f) { Promise.resolve().then(f); })(fxLavora); }
     });
     FXC.oss.observe(document.body, { childList: true, subtree: true, characterData: true });
-    var g = document.querySelectorAll(".schermata.g-asta, .schermata.g-astafanta"); for (var k = 0; k < g.length; k++) FXC.coda.push(g[k]);
+    // 🎨 (21 dic 2026, il proprietario: «a me non si vede sempre il libro nuovo… ogni tanto rivedo il nuovo libro… altrimenti vedo sempre l’emoticon vecchia»)
+    //  si ripassa TUTTO quello che c’è già sullo schermo, non solo le schermate del gioco: «Come giocate?» (il riquadro dell’album, la lente), la linguetta dei
+    //  Trofei, la classifica degli allenatori si disegnano quasi sempre PRIMA che arrivi il gioco (dalla home il gioco comincia ad arrivare al tocco), e prima
+    //  si ripassavano solo le schermate del gioco: l’emoji restava finché non si rientrava. Vale anche quando si riaccende dopo il 🛟 qui sotto.
+    if (document.body) FXC.coda.push(document.body);
     if (FXC.coda.length) fxLavora();
   }
   var ICONE_DISEGNATE = { "👟": "ic ic-scarpa", "🟨": "ic ic-carta gialla", "🟥": "ic ic-carta rossa" };
@@ -5166,6 +5174,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var CON_PASSA = { cross: 1, angolo: 1, unodue: 1, contro: 1, pallonetto: 1, mischia: 1, testa: 1, incrocio: 1, miracolo: 1, assedio: 1, ultimo: 1,
     secondopalo: 1, presa: 1, tre: 1, vuota: 1, filtrante: 1, rasoterra: 1, tuffo: 1, laterale: 1, fuga: 1, rimessa: 1, rimessalunga: 1, cambio: 1,
     adue: 1, tikitaka: 1, sponda: 1, centrovuota: 1, lampo: 1 };   // (le scene dove si vede chi passa; 22 nov 2026, gruppo 2)
+  // 🦶 (21 dic 2026, il proprietario col Cervello: «battitori di punizioni e i battitori di calci d'angolo influiscono praticamente del niente sulla
+  // partita, però comunque vorrei che avessero anche loro il loro perché… è giusto che i centrocampisti che battono tutto valgano di più, come nel
+  // fantacalcio reale») PALLE_FERME: i gol (e le occasioni, con gli STESSI pesi) nascono più spesso da calcio d'angolo, da punizione dalla fascia e
+  // da punizione diretta, al posto delle scene d'azione: i gol a partita non cambiano, cambia a chi vanno (la punizione diretta la segna chi la batte,
+  // l'assist dell'angolo e della punizione dalla fascia è di chi lo batte: tiriPiazzati). Misurato con la simulazione: vedi docs/giochi/astafanta-giornata.md
+  var PALLE_FERME = { angolo: 3.6, laterale: 3.6, punizione: 1 };
+  function piuPalle(l) { l.forEach(function (x) { if (PALLE_FERME[x[0]]) x[1] *= PALLE_FERME[x[0]]; }); return l; }
+  piuPalle(SCENE_ASS); piuPalle(SCENE_SOLO);
   var SCENE_OCC = SCENE_ASS.concat(SCENE_SOLO).filter(function (x) { return x[1] >= 1; });   // (le rarità hanno le loro occasioni a parte)
   // 🏃 I TERZINI SULLA FASCIA (19 nov 2026, il proprietario: difensori centrali come Ramon che salgono, crossano e fanno l'assist: «quella è più una
   // cosa da terzini»). I ruoli Mantra dei difensori (data/fanta-ruoli.js, e in ogni stagione RUOLI; Fantacalcio.it li scrive in ordine fisso
@@ -5202,6 +5218,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // lunga, o la ribattuta in area; quasi mai lo slalom o il contropiede. Le STESSE scene con gli STESSI pesi per i gol e per i tiri che non
   // entrano (anti-spoiler: «il difensore va di testa sull'angolo» deve poter finire in tutti e due i modi)
   var SCENE_DIF_ASS = [["angolo", 34], ["laterale", 14], ["cross", 14], ["secondopalo", 10], ["tuffo", 7], ["rimessalunga", 6], ["unodue", 4], ["rasoterra", 4], ["presa", 4], ["tre", 3]];
+  piuPalle(SCENE_DIF_ASS);   // 🦶 (PALLE_FERME: anche i gol dei difensori sull'angolo e sulla punizione dalla fascia)
   var SCENE_DIF_SOLO = [["tapin", 40], ["fuori", 22], ["volee", 14], ["muro", 12], ["corta", 6], ["giro", 6]];
   function scenaDif(conAss, senzaPiazzati, y, as) { return pescaScena(conAss ? SCENE_DIF_ASS : SCENE_DIF_SOLO, function (x) { return senzaPiazzati && (x[0] === "angolo" || x[0] === "laterale") ? 0 : x[1] * pesoAlt(x[0], y); }, as)[0]; }
   function scenaDi(y, conAss, as) { return y && y.ruolo === "D" ? scenaDif(conAss, false, y, as) : scenaGol(conAss, y, as); }   // (la scena di un gol: quella dei difensori se segna un difensore)
