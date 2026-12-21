@@ -1,5 +1,7 @@
 // PROVE DELL'INGRESSO FACILE E DEL COLORE IN SALETTA (7 dic 2026, chat «🚪 Ingresso facile»).
 // Uso: await COPIONE.carica("emoji/gettone.js"); await COPIONE.carica("emoji/ingresso.js"); await COPIONE.prova("gt6")
+// ⚠️ (21 dic 2026) gt6-gt9 provano l'ingresso del 7 dic, sostituito da «Come ti chiami?» e dall'ospite (ospite/prove.js, os1-os5):
+//    il primo ingresso non crea più il profilo su Firebase e non ha emoji e colori da scegliere. Non valgono più (danno NO).
 // gt6:  l'ingresso in un tocco: nome, emoji e colore già scelti a caso (col 🎲), niente password; «▶ Gioca» = dentro; la password
 //       la tiene il telefono; ricaricando si entra; se la sessione sparisce si rientra da soli (niente «Bentornato»).
 // gt7:  dal link di un amico: l'ingresso dice chi ti aspetta e con «▶ Gioca» si è nella stanza (un tocco).

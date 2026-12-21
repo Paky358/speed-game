@@ -5270,3 +5270,11 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-rifiuto{ margin:10px 0 0; padding:10px 12px; border-radius:12px; font-size:.84rem; color:var(--o-testo); background:color-mix(in srgb, var(--n-lampone) 16%, transparent); border:1px solid color-mix(in srgb, var(--n-lampone) 45%, transparent); }
 .al-gradi-riga .al-stemma.foto{ width:38px; height:38px; }
 .sl-grado .al-stemma.foto{ width:16px; height:16px; vertical-align:-3px; }
+
+/* 👤 «COME TI CHIAMI?» (21 dic 2026): la prima apertura da ospite. Misure normali (niente tasti o scritte giganti): il «▶ Gioca»
+   è un tasto come gli altri (la classe bp-gioca resta per le prove), il nome scritto in grande quanto un campo */
+.bp-come .bp-gioca{ min-height:var(--tocco); font-size:1.05rem !important; }
+.bp-come .bp-ing-campo{ margin-top:16px; }
+.bp-ingresso.bp-come > .contenuto{ justify-content:center; }
+.bp-come .bp-ing-sotto{ margin-top:6px; }
+.st-tasto.st-salva-ospite.da-fare{ box-shadow:inset 0 0 0 1.5px rgba(224,34,90,.7); }

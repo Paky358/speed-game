@@ -50,6 +50,8 @@
   }
 
   function schermataAccesso(dopo) {
+    var osp = !(window.SGNube && SGNube.profilo && SGNube.profilo()) && ospite();
+    if (osp) return schermataOspite(dopo, osp);   // 👤 chi gioca da ospite: il suo profilo sul telefono, con «Salva il tuo profilo»
     if (window.SGNube && SGNube.disponibile()) return schermataAccessoCloud(dopo);
     var lista = profili();
     var s = schermata({ icona: "👤", titolo: "Il tuo profilo", sotto: "Crea il tuo oppure accedi", indietro: schermataHome });
@@ -348,6 +350,8 @@
     return "🔒 Hai già giocato " + cifre(partite) + " partite: metti una password così non perdi il profilo";
   }
   function promemoriaPassword(home) {
+    var osp = !(window.SGNube && SGNube.profilo && SGNube.profilo()) && ospite();
+    if (osp && home && home.isConnected) return invitoOspite(home, osp);   // 👤 l'ospite: «Salva il profilo»
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
     if (!p || !senzaPassword(p) || !home || !home.isConnected) return;
     var c = contiPw(p), prima = leggiL(K_PW_CONTI, null), mai = false;
@@ -369,12 +373,12 @@
       rigaPassword(home, p, testoPw(cosa, c, partite));
     })();
   }
-  function rigaPassword(home, p, testo) {
+  function rigaPassword(home, p, testo, siTesto, siFai) {
     var vecchia = home.querySelector(".pw-ricorda"); if (vecchia) vecchia.remove();
     var box = el("div", { class: "pw-ricorda", role: "status" }, [
       el("div", { class: "pw-r-testo", text: testo }),
       el("button", { class: "pw-r-dopo", type: "button", text: "Dopo", onclick: chiudi }),
-      el("button", { class: "pw-r-si", type: "button", text: "🔒 Mettila ora", onclick: function () { box.remove(); schermataPassword(p, schermataHome); } })
+      el("button", { class: "pw-r-si", type: "button", text: siTesto || "🔒 Mettila ora", onclick: function () { box.remove(); if (siFai) siFai(); else schermataPassword(p, schermataHome); } })
     ]);
     var m = home.querySelector(".menu-sotto");
     box.style.bottom = ((m ? m.offsetHeight : 0) + 10) + "px";
@@ -410,12 +414,14 @@
       if (window.SGOmino && io.nome && leggiL("sg-primo-avatar", null) === io.nome) return cuore.schermataOmino(dopo, null, { benvenuto: true });   // (aveva chiuso l'app prima di scegliere l'avatar)
       return dopo();
     }
-    if (!N || !N.disponibile()) return ric ? dopo() : senzaInternet(dopo, o);   // la parte dei profili non si è caricata: niente rete
+    if (!N || !N.disponibile()) { if (ric) return dopo(); try { if (cuore.numeriMuro) cuore.numeriMuro(); } catch (e) {} return schermataBenvenuto(dopo, o); }   // la parte dei profili non si è caricata: si gioca da ospite (👤 21 dic 2026: prima «Serve internet»)
+    // 👤 (21 dic 2026) un telefono nuovo (mai un profilo qui): niente attesa di Firebase, subito «Come ti chiami?»
+    if (!N.pronto() && !ric && !(N.haSessione && N.haSessione()) && !(N.utente && N.utente())) { try { if (cuore.numeriMuro) cuore.numeriMuro(); } catch (e) {} return schermataBenvenuto(dopo, o); }
     if (!N.pronto()) {   // Firebase sta ancora ritrovando la sessione: si aspetta un po', poi chi ha il profilo entra lo stesso
       schermataCaricamento();
       var fatto = false;
       N.onCambio(function () { if (!fatto && N.pronto()) { fatto = true; garantisciProfilo(dopo, o); } });
-      setTimeout(function () { if (!fatto) { fatto = true; if (ric || (N.utente && N.utente())) dopo(); else senzaInternet(dopo, o); } }, 8000);
+      setTimeout(function () { if (!fatto) { fatto = true; if (ric || (N.utente && N.utente())) dopo(); else schermataBenvenuto(dopo, o); } }, 8000);   // (👤 senza profilo: si gioca da ospite)
       return;
     }
     if (N.utente && N.utente()) return dopo();   // dentro, ma il profilo non arriva (rete): si entra lo stesso, arriverà
@@ -553,64 +559,72 @@
     return L[0];
   }
 
-  // l'ingresso: st = com'era (tornando da «Scegli tu»), se no tutto a caso
-  function schermataIngresso(dopo, o, st) {
+  // =========================================================
+  //  👤 PRIMA APERTURA: «COME TI CHIAMI?» E SI GIOCA DA OSPITE (21 dic 2026, deciso dal proprietario col Cervello per chi arriva
+  //  da TikTok: «possiamo dare un nome provvisorio a chiunque che poi va cambiato nel profilo», «noi nomi casuali inventati già ce
+  //  l'abbiamo, possiamo usare quelli»). UNA schermata: il nome già scritto a caso (lo stile dei personaggi di «Trova la partita»,
+  //  mai uno di loro né un Bot), un solo tasto lampone «▶ Gioca», sotto piccolo «Ho già un profilo: entra». Niente password né
+  //  scelta del gettone (a caso: si cambia dal Profilo). Da ospite niente va su Firebase (js/nube.js, «L'OSPITE»): il profilo vero
+  //  nasce quando salva (nome + password), con quello che ha guadagnato. Chi ha già un profilo non vede niente di nuovo.
+  // =========================================================
+  var NOMI_PERSONAGGI = ["panda pigro", "volpe golosa", "koala assonnato", "pinguino stonato", "tigre testarda", "gufo brontolone", "lontra scatenata",
+    "riccio arruffato", "lama permaloso", "polpo distratto", "ape canterina", "squalo affamato", "orso musone", "rana birichina", "gatto pasciuto",
+    "canguro sbadato", "aquila curiosona", "bradipo lento"];   // (i 18 personaggi coi nomi come questi: PERSONAGGI in js/games/asta.js)
+  function nomeDiAltri(n) {
+    var k = String(n || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (NOMI_PERSONAGGI.indexOf(k) >= 0) return true;
+    try { return (cuore.botTutti ? cuore.botTutti() : []).some(function (b) { return b && String(b.nome || "").trim().toLowerCase() === k; }); } catch (e) { return false; }
+  }
+  function nomeOspite(prima) {
+    for (var i = 0; i < 40; i++) { var n = nomeCaso(prima); if (!nomeDiAltri(n.nome)) return n; prima = n.nome; }
+    return nomeCaso(prima);
+  }
+  function nomeBuono(n, avviso, campo) {
+    if (n.length < 2) { avviso.textContent = "Scrivi il tuo nome (almeno 2 lettere), o tocca 🎲."; campo.focus(); return false; }
+    if (!/[a-z0-9]/i.test(n)) { avviso.textContent = "Nel nome serve almeno una lettera o un numero."; campo.focus(); return false; }
+    if (cuore.nomeRiservato && cuore.nomeRiservato(n)) { avviso.textContent = "Questo nome è già di un altro profilo: scegline un altro, o tocca «Ho già un profilo»."; campo.focus(); return false; }
+    return true;
+  }
+  // l'ospite che c'è su questo telefono ({ id, nome, … } o null)
+  function ospite() { try { var o = window.SGNube && SGNube.ospite ? SGNube.ospite() : leggiL("sg-ospite", null); return o && o.id && o.nome ? o : null; } catch (e) { return null; } }
+  // il gettone si tiene per nome (js/cuore/gettone.js): cambiando nome lo si porta dietro
+  function portaGettone(da, a) {
+    try { var t = leggiL("sg-gettone", null), kd = String(da || "").trim().toLowerCase(), ka = String(a || "").trim().toLowerCase();
+      if (t && typeof t === "object" && t[kd] && kd !== ka) { t[ka] = t[kd]; scriviL("sg-gettone", t); } } catch (e) {}
+  }
+
+  function schermataIngresso(dopo, o) {
     o = o || {};
     var G = window.SGGettone;
     if (!G || !cuore.GETTONI) return schermataBenvenutoVecchio(dopo, o);   // (con gli avatar accesi: il benvenuto di prima)
-    if (!st) { var nc = nomeCaso(); st = { nome: o.nome || nc.nome, aCaso: !o.nome, e: (!o.nome && nc.e) || emojiCaso(), eDalNome: !o.nome && !!nc.e, k: coloreCaso() }; }
-    var s = schermataProfiloBase("bp-ingresso"), c = s._contenuto;
-    s.classList.add("gt-ingresso");
-    c.appendChild(el("div", { class: "bp-ing-testa" }, [ el("img", { class: "bp-ing-logo", src: "app/icona.svg", alt: "" }), el("b", { text: "Revel House" }) ]));
+    var nc = o.nome ? { nome: String(o.nome).slice(0, 16), e: null } : nomeOspite(), eNome = nc.e;
+    var s = schermataProfiloBase("bp-come"), c = s._contenuto;
+    s.classList.add("bp-ingresso");   // (la classe dell'ingresso di prima: la cercano le prove e i pezzi che lo riconoscono)
+    var testa = testaProfilo("Come ti chiami?", "Tieni questo nome o scrivi il tuo: lo cambi quando vuoi.");
+    testa.classList.add("bp-ing-testa");   // (con la tastiera aperta, o il link di un amico su uno schermo basso, il titolo lascia il posto)
+    c.appendChild(testa);
     if (o.invito) { c.appendChild(el("div", { class: "bp-invito", text: o.invito })); s.classList.add("con-invito"); }
     var app = aiutoApp(o, true); if (app) { c.appendChild(app); s.classList.add("con-app"); }
-    // il gettone grande (sul piedistallo, come nella saletta) e accanto i suoi tasti: 🎲 un'altra emoji, «Scegli tu» (la griglia)
-    var ant = el("div", { class: "bp-ing-gettone", "aria-hidden": "true" });
-    var bEmo = el("button", { class: "bp-ing-tasto", type: "button", "aria-label": "Un'altra emoji a caso", onclick: function () {
-      st.e = emojiCaso(st.e); st.eDalNome = false; rianima(bEmo); agg(true);
-    } }, [ el("span", { class: "bp-ing-dado", text: "🎲" }), el("span", { text: "Emoji" }) ]);
-    var bScegli = el("button", { class: "bp-ing-tasto", type: "button", onclick: function () {
-      var bz = { nome: st.nome, gettone: { g: 1, e: st.e, c: [st.k] } };
-      cuore.schermataGettone(function () {
-        var g = bz.gettone || {}; if (g.e) { st.e = g.e; st.eDalNome = false; } if (g.c && g.c[0]) st.k = g.c[0];
-        schermataIngresso(dopo, o, st);
-      }, function () { schermataIngresso(dopo, o, st); }, { bozza: bz, ingresso: true });
-    } }, [ el("span", { class: "bp-ing-dado", text: "👆" }), el("span", { text: "Scegli tu" }) ]);
-    c.appendChild(el("div", { class: "bp-ing-palco" }, [ bEmo, ant, bScegli ]));   // (i due tasti ai lati del gettone: più posto in altezza)
-    // il nome (col 🎲 alla fine della barra: un altro nome a caso; se l'emoji era quella dell'animale del nome, cambia anche lei)
-    var nome = el("input", { class: "link-campo bp-ing-nome", type: "text", maxlength: "16", placeholder: "Come ti chiami?", name: "username", autocomplete: "off",
+    var nome = el("input", { class: "link-campo bp-ing-nome", type: "text", maxlength: "16", placeholder: "Il tuo nome", name: "nickname", autocomplete: "off",
       autocapitalize: "words", spellcheck: "false", enterkeyhint: "go", "aria-label": "Il tuo nome" });
-    nome.value = st.nome;
-    var bDado = el("button", { class: "sl-dado", type: "button", "aria-label": "Un nome a caso", text: "🎲", onclick: function () {
-      var n = nomeCaso(nome.value.trim()); st.nome = n.nome; st.aCaso = true; nome.value = n.nome;
-      if (st.eDalNome && n.e) st.e = n.e; else if (st.eDalNome && !n.e) st.eDalNome = false;
-      rianima(bDado, "gira"); avviso.textContent = ""; agg(true);
+    nome.value = nc.nome;
+    var bDado = el("button", { class: "sl-dado", type: "button", "aria-label": "Un altro nome a caso", text: "🎲", onclick: function () {
+      var n = nomeOspite(nome.value.trim()); nome.value = n.nome; nc = n; eNome = n.e;
+      bDado.classList.remove("gira"); void bDado.offsetWidth; bDado.classList.add("gira"); avviso.textContent = "";
     } });
-    nome.addEventListener("input", function () { st.nome = nome.value; st.aCaso = false; avviso.textContent = ""; });
+    nome.addEventListener("input", function () { avviso.textContent = ""; });
     nome.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); try { nome.blur(); } catch (x) {} gioca(); } });
     c.appendChild(el("div", { class: "sl-nome-campo bp-ing-campo" }, [ nome, bDado ]));
-    // il colore: i 20 pallini (uno solo) e il 🎲
-    var rigaCol = el("div", { class: "bp-ing-colori", role: "group", "aria-label": "Il tuo colore" });
-    var pallini = {};
-    G.VISTA.forEach(function (k) {
-      var b = el("button", { class: "gt-col bp-ing-col", type: "button", style: "--c:" + G.coloreDi(k), "aria-label": G.nomeColore(k), onclick: function () {
-        st.k = k; try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} agg(true);
-      } });
-      pallini[k] = b; rigaCol.appendChild(b);
-    });
-    var bCol = el("button", { class: "bp-ing-coldado", type: "button", "aria-label": "Un colore a caso", text: "🎲", onclick: function () { st.k = coloreCaso(st.k); rianima(bCol, "gira"); agg(true); } });
-    c.appendChild(el("div", { class: "bp-ing-colbox" }, [ el("div", { class: "bp-ing-colt" }, [ el("span", { text: "Il tuo colore" }), bCol ]), rigaCol ]));
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
     c.appendChild(avviso);
     var bGioca = el("button", { class: "btn btn-primario bp-gioca", type: "button", text: "▶ Gioca", onclick: function () { gioca(); } });
     s._piede.appendChild(bGioca);
-    // 🔑 «Ho già un profilo» GRANDE sotto «Gioca» (7 dic 2026 sera, il proprietario: «mettiamo in grande anche ho già un profilo»),
-    // in vetro (il lampone pieno è solo «Gioca»). Chi è uscito da questo telefono lo trova col suo nome: «Entra come Paky»
-    // (Bentornato, basta la password) o «Rientra come Paky» (senza password: la sa ancora il telefono, un tocco)
-    var usc = profiloUscito(), pwU = usc && pwAuto(usc.nome), qui = function () { schermataIngresso(dopo, o, st); };
-    var bGia = el("button", { class: "btn bp-gia-grande", type: "button", text: usc ? (pwU ? "🔑 Rientra come " : "🔑 Entra come ") + usc.nome : "🔑 Ho già un profilo", onclick: function () {
+    // sotto, piccolo: «Ho già un profilo: entra» (chi è uscito da questo telefono: «Entra come Paky» o «Rientra come Paky»)
+    var usc = profiloUscito(), pwU = usc && pwAuto(usc.nome), qui = function () { schermataIngresso(dopo, o); };
+    var sotto = el("div", { class: "bp-ing-sotto" });
+    var bGia = el("button", { class: "bp-ing-link bp-gia-link bp-gia-grande", type: "button", text: usc ? (pwU ? "🔑 Rientra come " : "🔑 Entra come ") + usc.nome : "🔑 Ho già un profilo: entra", onclick: function () {
       if (bGia.disabled) return;
-      if (!usc) return schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" }));
+      if (!usc) return schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "", indietro: qui }));
       if (!pwU) return schermataBentornato(dopo, usc, Object.assign({}, o, { indietro: qui }));
       bGia.disabled = bGioca.disabled = true; avviso.textContent = "Un attimo…"; audioCtx();
       SGNube.accedi(usc.nome, pwU).then(function () { attendiProfilo(function () { ricordaProfilo(); dimenticaUscito(); dopo(); }); })
@@ -620,52 +634,149 @@
           schermataBentornato(dopo, usc, Object.assign({}, o, { indietro: qui }));   // (intanto ha messo la password da un altro telefono)
         });
     } });
-    s._piede.appendChild(bGia);
-    var sotto = el("div", { class: "bp-ing-sotto" });
-    if (usc) sotto.appendChild(el("button", { class: "bp-ing-link bp-altro", type: "button", text: "Un altro profilo", onclick: function () { schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "" })); } }));
+    sotto.appendChild(bGia);
+    if (usc) sotto.appendChild(el("button", { class: "bp-ing-link bp-altro", type: "button", text: "Un altro profilo", onclick: function () { schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "", indietro: qui })); } }));
     if (window.SGTrasloco && SGTrasloco.acceso()) sotto.appendChild(el("button", { class: "bp-ing-link bp-trasloco", type: "button", text: "📦 Ho un codice di trasloco", onclick: function () { schermataCodiceTrasloco(dopo, o); } }));
-    if (sotto.children.length) s._piede.appendChild(sotto);
-    var firma = "";
-    function agg(salta) {
-      var g = { g: 1, e: st.e, c: [st.k] }, f = st.e + "|" + st.k;
-      if (f !== firma) { firma = f; ant.innerHTML = G.palco(g); if (salta) rianima(ant, "salta"); }
-      Object.keys(pallini).forEach(function (k) { pallini[k].classList.toggle("on", k === st.k); pallini[k].setAttribute("aria-pressed", k === st.k ? "true" : "false"); });
-    }
-    function rianima(n, cls) { cls = cls || "salta"; if (!n) return; n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); }
-    var tentativi = 0;
+    s._piede.appendChild(sotto);
     function gioca() {
       if (bGioca.disabled) return;
       var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16);
-      if (n.length < 2) { avviso.textContent = "Scrivi il tuo nome (almeno 2 lettere), o tocca 🎲."; nome.focus(); return; }
-      if (!/[a-z0-9]/i.test(n)) { avviso.textContent = "Nel nome serve almeno una lettera o un numero."; nome.focus(); return; }
-      bGioca.disabled = true; avviso.textContent = "Un attimo…";
+      if (!nomeBuono(n, avviso, nome)) return;
+      bGioca.disabled = true;
       audioCtx();   // (il tocco sblocca i suoni per dopo)
-      var pw = pwCasuale();
-      mettiPwAuto(n, pw);   // (prima di creare: se l'app si chiude a metà, il telefono la conosce già)
+      var e = (n === nc.nome && eNome) || emojiCaso(), k = coloreCaso();
+      diventaOspite(n);
+      try { if (cuore.salvaMioGettone) cuore.salvaMioGettone({ g: 1, e: e, c: G.conRiserva(k) }); } catch (x) {}
+      try { if (cuore.numeriOspite) cuore.numeriOspite("gioca"); } catch (x) {}
+      try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (x) {}
+      dopo();
+      pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 2000);
+    }
+    // (un telefono che aveva un profilo ma niente memoria di Firebase sul telefono: se intanto il profilo arriva, si entra con quello)
+    try { if (window.SGNube && SGNube.onCambio) SGNube.onCambio(function () { if (s.isConnected && !bGioca.disabled && SGNube.profilo && SGNube.profilo()) { bGioca.disabled = true; ricordaProfilo(); dopo(); } }); } catch (e) {}
+    mostra(s);
+  }
+  function diventaOspite(n) {
+    if (window.SGNube && SGNube.diventaOspite) return SGNube.diventaOspite(n);
+    var o = leggiL("sg-ospite", null); if (!o || !o.id) o = { id: "o" + Math.random().toString(36).slice(2, 12), nato: Date.now(), level: 1, xp: 0, coins: 1000, prestige: 0, xpTot: 0, giocato: {} };
+    o.nome = n; scriviL("sg-ospite", o); return o;
+  }
+
+  // 👤 il Profilo di chi gioca da ospite: in cima «💾 Salva il tuo profilo», poi gettone, nome, livello e statistiche
+  function schermataOspite(dopo, osp) {
+    var gIco = cuore.mioGettone && cuore.mioGettone(), torna = function () { schermataAccesso(dopo); };
+    var sp = schermata({ icona: (gIco && gIco.e) || "👤", titolo: osp.nome, sotto: "Giochi come ospite", indietro: function () { (dopo || schermataHome)(); } });
+    if (!dopo || dopo === schermataHome) sp._menu = "profilo";
+    sp._contenuto.appendChild(el("button", { class: "st-tasto st-password st-salva-ospite da-fare in-cima", onclick: function () { schermataSalvaOspite(osp, torna, torna); } }, [
+      el("span", { class: "st-tasto-ico", text: "💾" }),
+      el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Salva il tuo profilo" }), el("small", { text: "Per non perdere i punti e salire in classifica: serve solo una password" }) ]),
+      el("span", { class: "st-tasto-va", text: "›" })
+    ]));
+    if (window.SGGettone) sp._contenuto.appendChild(el("div", { class: "omino-profilo gt-profilo" }, [
+      el("div", { class: "omino-palco gt-palco", html: SGGettone.svg(gIco || SGGettone.riserva(osp.nome), { quadrato: true }) }),
+      el("button", { class: "btn btn-fantasma", text: "✏️ Cambia emoji e colore", onclick: function () { cuore.schermataGettone(torna, torna); } })
+    ]));
+    sp._contenuto.appendChild(el("button", { class: "st-tasto st-nome-ospite", onclick: function () { schermataNomeOspite(osp, torna); } }, [
+      el("span", { class: "st-tasto-ico", text: "✏️" }),
+      el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Cambia il nome" }), el("small", { text: "Adesso sei «" + osp.nome + "»" }) ]),
+      el("span", { class: "st-tasto-va", text: "›" })
+    ]));
+    if (window.SGLivelli && SGNube.progressione) {
+      sp._contenuto.appendChild(el("div", { class: "etichetta", text: "⭐ Livello e Speed Coins" }));
+      sp._contenuto.appendChild(riquadroLivello(SGNube.progressione()));
+    }
+    var tot = cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {});
+    sp._contenuto.appendChild(el("button", { class: "st-tasto", onclick: function () { cuore.schermataStatistiche(torna); } }, [
+      el("span", { class: "st-tasto-ico", text: "📊" }),
+      el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Le tue statistiche" }), el("small", { text: tot.p ? cifre(tot.p) + (tot.p === 1 ? " partita" : " partite") + " · " + cuore.tempoGiocato(tot.t) + " giocati" : "Vittorie, sconfitte e tempo di ogni gioco" }) ]),
+      el("span", { class: "st-tasto-va", text: "›" })
+    ]));
+    sp._contenuto.appendChild(cuore.lineaLegale ? cuore.lineaLegale("pf-legale") : el("div"));
+    sp._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🔑 Ho già un profilo: entra", onclick: function () {
+      chiediConferma("Entrare con il tuo profilo?", "Quello che hai fatto qui da ospite (livello e statistiche) non passa nel tuo profilo.", "🔑 Entra", function () {
+        schermataEntraProfilo(dopo || schermataHome, { nome: "", indietro: torna });
+      });
+    } }));
+    mostra(sp);
+  }
+  // ✏️ il nome dell'ospite (resta sul telefono)
+  function schermataNomeOspite(osp, indietro) {
+    var s = schermataProfiloBase("bp-nome-ospite", indietro), c = s._contenuto;
+    c.appendChild(testaProfilo("Come ti chiami?", "Il nome che vedono gli altri quando giochi."));
+    var nome = el("input", { class: "link-campo bp-ing-nome", type: "text", maxlength: "16", placeholder: "Il tuo nome", autocomplete: "off", autocapitalize: "words", spellcheck: "false", enterkeyhint: "done" });
+    nome.value = osp.nome;
+    var bDado = el("button", { class: "sl-dado", type: "button", "aria-label": "Un nome a caso", text: "🎲", onclick: function () { nome.value = nomeOspite(nome.value.trim()).nome; avviso.textContent = ""; } });
+    c.appendChild(el("div", { class: "sl-nome-campo bp-ing-campo" }, [ nome, bDado ]));
+    var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
+    c.appendChild(avviso);
+    function salva() {
+      var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16);
+      if (!nomeBuono(n, avviso, nome)) return;
+      if (n !== osp.nome) { portaGettone(osp.nome, n); diventaOspite(n); }
+      indietro();
+    }
+    nome.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); salva(); } });
+    s._piede.appendChild(el("button", { class: "btn btn-primario", text: "Fatto", onclick: salva }));
+    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Indietro", onclick: indietro }));
+    mostra(s);
+  }
+  // 💾 salvare il profilo: nome (già scritto, si può cambiare) + password. Il profilo nasce con quello che l'ospite ha guadagnato
+  function schermataSalvaOspite(osp, fatto, indietro) {
+    var s = schermataProfiloBase("bp-salva-ospite", indietro), c = s._contenuto;
+    c.appendChild(testaProfilo("Salva il tuo profilo", "Con il tuo nome e una password tieni livello e statistiche, sali in classifica e ritrovi tutto su ogni telefono."));
+    var nome = el("input", { class: "link-campo", type: "text", maxlength: "16", placeholder: "Il tuo nome", name: "username", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
+    var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "Scegli una password (almeno 6)", name: "password", autocomplete: "new-password", enterkeyhint: "go" });
+    nome.value = osp.nome;
+    var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
+    var invia = modulo(c, [nome, pwd], salva); c.appendChild(avviso);
+    var bSalva = el("button", { class: "btn btn-primario", text: "💾 Salva il profilo", onclick: function () { invia(); } });
+    function salva() {
+      if (bSalva.disabled) return;
+      var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16), pw = pwd.value || "";
+      if (!nomeBuono(n, avviso, nome)) return;
+      if (pw.length < 6) { avviso.textContent = "La password deve avere almeno 6 caratteri."; pwd.focus(); return; }
+      if (!(window.SGNube && SGNube.disponibile())) { avviso.textContent = "Serve internet: controlla il Wi-Fi o i dati e riprova."; return; }
+      bSalva.disabled = true; avviso.textContent = "Salvo il tuo profilo…";
+      audioCtx();
+      var g = cuore.mioGettone && cuore.mioGettone();   // (il gettone dell'ospite: si tiene per nome, il nome può cambiare)
       SGNube.crea(n, pw, "🙂").then(function () {
         attendiProfilo(function () {
-          if (!SGNube.profilo()) { bGioca.disabled = false; avviso.textContent = "Il profilo è creato ma non arriva: controlla la rete e riprova."; return; }
-          try { if (cuore.salvaMioGettone) cuore.salvaMioGettone({ g: 1, e: st.e, c: G.conRiserva(st.k) }); } catch (e) {}
+          if (!SGNube.profilo()) { bSalva.disabled = false; avviso.textContent = "Il profilo è salvato ma non arriva: controlla la rete e tocca «Ho già un profilo: entra»."; return; }
+          try { if (g && cuore.salvaMioGettone) cuore.salvaMioGettone(g); } catch (e) {}
           ricordaProfilo();
+          try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
+          try { if (cuore.numeriOspite) cuore.numeriOspite("salva"); } catch (e) {}
           try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
-          dopo();
-          pillola("benvenuto", "🎉 Benvenuto, " + n + "!", "verde", 2000);
+          pillola("salvato", "💾 Fatto! Il profilo «" + n + "» è salvato: entri col nome e la password anche su un altro telefono.", "verde", 4200);
+          fatto();
         });
       }).catch(function (e) {
-        mettiPwAuto(n, null);
-        bGioca.disabled = false;
-        // il nome a caso è già di un altro: un altro a caso, senza dirlo (al massimo 6 volte)
-        if (e && e.code === "auth/email-already-in-use" && st.aCaso && tentativi++ < 6) {
-          var nn = nomeCaso(n); st.nome = nn.nome; nome.value = nn.nome; if (st.eDalNome && nn.e) { st.e = nn.e; agg(false); }
-          return gioca();
-        }
-        avviso.textContent = e && e.code === "auth/email-already-in-use"
-          ? "Il nome «" + n + "» è già preso: scegline un altro (tocca 🎲). Se è il tuo, tocca «🔑 Ho già un profilo»."
-          : erroreProfilo(e, n);
+        bSalva.disabled = false;
+        if (e && e.code === "auth/email-already-in-use") { avviso.textContent = "Il nome «" + n + "» è già di un altro profilo: scegline un altro."; nome.focus(); try { nome.select(); } catch (x) {} return; }
+        avviso.textContent = erroreProfilo(e, n);
       });
     }
-    mostra(s); agg(false);
+    invioCampi(nome, pwd, function () { invia(); });
+    s._piede.appendChild(bSalva);
+    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Dopo", onclick: indietro }));
+    mostra(s);
+    setTimeout(function () { try { pwd.focus(); } catch (e) {} }, 300);
   }
+  // 💾 l'invito a salvare, sopra il menu della home: dopo la prima partita finita, poi al massimo una volta al giorno
+  var K_OSP_GIORNO = "sg-ospite-invito";
+  function invitoOspite(home, osp) {
+    var partite = ((cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : null) || {}).p || 0;
+    if (partite < 1 || leggiL(K_OSP_GIORNO, null) === oggiPw()) return;
+    var giri = 0;
+    (function prova() {
+      if (!home.isConnected || !ospite()) return;
+      if ((cuore.avvisiTrofei && cuore.avvisiTrofei()) || document.querySelector(".conferma-sfondo")) { if (++giri < 60) setTimeout(prova, 1000); return; }
+      scriviL(K_OSP_GIORNO, oggiPw());
+      rigaPassword(home, null, "💾 Salva il profilo per non perdere i punti e salire in classifica", "💾 Salva", function () { schermataSalvaOspite(osp, schermataHome, schermataHome); });
+    })();
+  }
+  // il pallino sul «Profilo» del menu: l'ospite che ha già giocato e non ha salvato
+  function ospiteDaSalvare() { var o = ospite(); return !!(o && o.giocato && Object.keys(o.giocato).length); }
   // il benvenuto di prima (nome + password, poi l'avatar): resta solo se gli avatar si riaccendono (GETTONI spento)
   // ⏱️ (19 dic 2026) arrivato dal link di un gioco (l'invito di un amico, la pagina per Google): il gioco comincia a scaricarsi
   // GIÀ ADESSO, mentre si guarda l'ingresso, e non dopo «▶ Gioca» (era 1 secondo di «Un attimo: il gioco si scarica»)
@@ -772,7 +883,7 @@
   // "Hai già un profilo? Entra" (per chi cambia telefono): nome + password, poi dritto dove doveva andare
   function schermataEntraProfilo(dopo, o) {
     o = o || {};
-    var s = schermataProfiloBase("bp-entra"), c = s._contenuto;
+    var s = schermataProfiloBase("bp-entra", o.indietro || null), c = s._contenuto;
     c.appendChild(testaProfilo("Entra col tuo profilo", "Scrivi il nome e la password che hai scelto quando l'hai creato."));
     if (o.invito) c.appendChild(el("div", { class: "bp-invito", text: o.invito }));
     var app = aiutoApp(o); if (app) { c.appendChild(app); s.classList.add("con-app"); }
@@ -794,7 +905,7 @@
     invioCampi(nome, pwd, function () { invia(); });
     s._piede.appendChild(bEntra);
     if (window.SGTrasloco && SGTrasloco.acceso()) s._piede.appendChild(tastoCodiceTrasloco(dopo, o));   // 🏠📦 (password dimenticata, o l'app reinstallata su iPhone)
-    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Non ho un profilo: lo creo", onclick: function () { schermataBenvenuto(dopo, o); } }));
+    s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: o.indietro ? "‹ Indietro" : "‹ Non ho un profilo", onclick: function () { if (o.indietro) o.indietro(); else schermataBenvenuto(dopo, o); } }));
     mostra(s);
   }
 
@@ -868,6 +979,6 @@
   cuore.garantisciProfilo = garantisciProfilo; cuore.invitoDi = invitoDi; cuore.profiloRicordato = profiloRicordato;
   cuore.ricordaProfilo = ricordaProfilo; cuore.salvaProfilo = salvaProfilo; cuore.schermataAccesso = schermataAccesso;
   cuore.schermataCaricamento = schermataCaricamento; cuore.schermataProfiloBase = schermataProfiloBase;
-  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
+  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.ospiteDaSalvare = ospiteDaSalvare; cuore.nomeOspite = nomeOspite; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
   Object.defineProperty(cuore, "senzaRete", { get: function () { return senzaRete; }, configurable: true });
 })();

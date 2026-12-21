@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 647,
+    data: "21 dicembre 2026",
+    titolo: "👤 Si gioca subito, senza profilo",
+    descrizione: [
+      "Chi apre Revel House la prima volta trova solo «Come ti chiami?» col nome già scritto: tocca «▶ Gioca» ed è dentro. Niente password, niente scelte: il nome e l'emoji si cambiano quando vuoi dal Profilo.",
+      "💾 Quando vuoi tenere i punti e salire in classifica, salva il profilo con una password: livello e statistiche delle partite fatte passano nel profilo.",
+      "Chi ha già il profilo non trova niente di diverso."
+    ]
+  },
+  {
     v: 645,
     data: "21 dicembre 2026",
     titolo: "📋 Mini Asta: pagelle a misura anche in pochi",

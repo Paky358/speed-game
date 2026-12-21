@@ -223,6 +223,8 @@
       var cc = [].find.call(b.querySelectorAll(".bp-ing-col"), function (x) { return x.getAttribute("aria-label") === (colore || "Oro"); }); if (cc) cc.click();
       if (!W.clicca(w, /Gioca/, ".bp-gioca")) no("nell'ingresso non c'è «▶ Gioca»");
       if (!await W.aspetta(function () { return !w.document.querySelector(".bp-ingresso"); }, 6000)) no("toccato «▶ Gioca», l'ingresso resta («" + T(w).slice(0, 80) + "»)");
+      // 👤 (21 dic 2026) «▶ Gioca» fa un OSPITE (niente profilo): le prove che vogliono il profilo lo salvano subito, con la password data
+      if (w.SGNube && w.SGNube.ospite && w.SGNube.ospite()) { try { await w.SGNube.crea(usatoI, pwd || "segreto1", "🙂"); } catch (e) { no("salvando l'ospite: " + (e && e.message)); } }
       return usatoI;
     }
     var campi = b.querySelectorAll("input.link-campo");

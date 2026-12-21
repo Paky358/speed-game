@@ -691,7 +691,7 @@
       var RIS = !sala && P && P.g.id === giocoId && riservaPer(P) ? preparaRiserva(P, cb, opz) : null;
       if (RIS) opz = RIS.opz;
       var nomi = seme || {}, conPr = {}, salva = null;
-      var io = profiloAttivo(); if (io && io.nome) { nomi.__io = String(io.nome).trim().slice(0, 16); conPr.__io = 1; }   // il nome dell'host è suo
+      var io = profiloAttivo(); if (io && io.nome) { nomi.__io = String(io.nome).trim().slice(0, 16); if (!io.ospite) conPr.__io = 1; }   // il nome dell'host è suo (👤 anche da ospite: chi entra con lo stesso nome diventa «2», vedi nomeUnico)
       // la saletta viva di questa stanza: chi è dentro, chi è pronto, chi si ricollega, chi è stato fatto uscire, la porta
       var SV = cuore.nuovoSV(true, "", sala); SV.nomi = nomi; SV.porta = portaSeme;
       GT_ATTIVA = SV;   // 😀 (i colori dei gettoni: questa serata la tengo io)
@@ -900,7 +900,7 @@
       h.invia = function (msg) {
         if (msg && msg.t === "join") {
           if (!sala && msg.nome) ricordaNomeStanza(C, msg.nome);   // ricaricando si rientra con lo stesso nome
-          if (profiloAttivo()) msg.pr = 1;   // chi ha il profilo tiene il suo nome
+          if (profiloAttivo() && !profiloAttivo().ospite) msg.pr = 1;   // chi ha il profilo tiene il suo nome (👤 l'ospite no: allo stesso tavolo due «Panda Pigro» diventano «Panda Pigro 2»)
           if (!sala && P && P.g && cuore.allenatori) try { var alG = cuore.allenatori.perJoin(P.g.id); if (alG != null) msg.al = alG; } catch (e) {}   // 🏆 il mio gradino nella classifica degli allenatori (il gioco lo mette sotto il nome in saletta)
           else if (msg.nome && msg.nome !== "Amico") try { localStorage.setItem("sg-nome-ospite", String(msg.nome).slice(0, 16)); } catch (e) {}   // la prossima volta è già scritto
           if (!sala) { var uM = mioUidOnline(); if (uM) msg.uid = uM; }   // "Giocato di recente": chi ha il profilo online si fa riconoscere

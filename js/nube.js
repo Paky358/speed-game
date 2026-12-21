@@ -38,6 +38,37 @@
   var visto = null;
 
   function notifica() { ascolta.forEach(function (cb) { try { cb(profilo); } catch (e) {} }); }
+  // 👤 L'OSPITE (21 dic 2026, deciso col proprietario per chi arriva da TikTok): chi apre l'app la prima volta gioca SUBITO col
+  // solo nome, senza profilo su Firebase. Tutto resta su questo telefono (localStorage «sg-ospite»): un id fisso, il nome, e quello
+  // che guadagna giocando (livello, XP, Speed Coins dei livelli, le statistiche dei giochi). Quando salva il profilo (crea, con la
+  // password) queste cose entrano nel profilo nuovo con UNA scrittura sola, poi l'ospite si cancella. Finché è ospite niente si
+  // scrive su Firebase e non è nelle classifiche (Firebase gratis regge di più). Con un profilo dentro l'ospite non c'è mai.
+  var K_OSPITE = "sg-ospite";
+  function ospite() {
+    if (utente || profilo) return null;
+    try { var o = JSON.parse(localStorage.getItem(K_OSPITE) || "null"); return o && typeof o === "object" && o.id && o.nome ? o : null; } catch (e) { return null; }
+  }
+  function salvaOspite(o) { try { localStorage.setItem(K_OSPITE, JSON.stringify(o)); } catch (e) {} }
+  function togliOspite() { try { localStorage.removeItem(K_OSPITE); } catch (e) {} }
+  function idOspite() {
+    var A = "abcdefghijkmnpqrstuvwxyz23456789", s = "o";
+    try { var u = new Uint32Array(10); crypto.getRandomValues(u); for (var i = 0; i < u.length; i++) s += A.charAt(u[i] % A.length); }
+    catch (e) { s += Math.random().toString(36).slice(2, 12); }
+    return s;
+  }
+  // quello che l'ospite porta nel profilo nuovo (p = il profilo che sta per nascere)
+  function conOspite(p, o) {
+    if (!o) return p;
+    var q = JSON.parse(JSON.stringify(p));
+    if (+o.level > 0) q.level = Math.round(+o.level);
+    if (+o.xp >= 0) q.xp = Math.round(+o.xp || 0);
+    if (+o.prestige > 0) q.prestige = Math.round(+o.prestige);
+    if (+o.xpTot > 0) q.xpTot = Math.round(+o.xpTot);
+    if (o.xpGiorno) q.xpGiorno = String(o.xpGiorno).slice(0, 12);
+    if (+o.coins > MONETE_START) q.coins = Math.round(+o.coins);
+    if (o.giocato && typeof o.giocato === "object") q.giocato = o.giocato;
+    return q;
+  }
   function getNested(o, path) { var p = path.split("."); for (var i = 0; i < p.length; i++) { if (o == null) return undefined; o = o[p[i]]; } return o; }
   function setNested(o, path, v) { var p = path.split("."); for (var i = 0; i < p.length - 1; i++) { if (o[p[i]] == null) o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = v; }
   // dal nome utente ricava un'email interna stabile (non mostrata a nessuno)
@@ -137,6 +168,7 @@
   function caricaProfilo(uid) {
     db.collection("profili").doc(uid).get().then(function (doc) {
       profilo = conGettone(doc.exists ? doc.data() : null);
+      if (profilo) togliOspite();   // 👤 (con un profilo vero l'ospite non serve più)
       unisciMonete();
       pronto = true; notifica();
     }).catch(function () { pronto = true; notifica(); });
@@ -155,7 +187,7 @@
   }
   function monete() { return (profilo && profilo.coins) || 0; }
   function progressione() {
-    var p = profilo || {};
+    var p = profilo || ospite() || {};   // (👤 l'ospite: dal telefono)
     return { level: p.level || 1, xp: p.xp || 0, coins: p.coins || 0, prestige: p.prestige || 0, xpTot: p.xpTot || 0, xpGiorno: p.xpGiorno || "" };
   }
   // aggiunge (o toglie) monete: in cloud con "increment", così non si perde niente
@@ -182,6 +214,7 @@
 
     crea: function (nome, pwd, emoji) {
       if (!auth) return Promise.reject(new Error("offline"));
+      var osp = ospite();   // 👤 (preso PRIMA: appena nasce l'utente l'ospite non si vede più)
       return auth.createUserWithEmailAndPassword(emailDa(nome), pwd).then(function (cred) {
         var p = {
           uid: cred.user.uid, nome: String(nome).trim().slice(0, 20), emoji: emoji || "🙂",
@@ -189,9 +222,21 @@
           level: 1, xp: 0, coins: MONETE_START, prestige: 0,   // livello, XP, Speed Coins e Prestigio (regole in livelli.js)
           moneteUnite: true   // una moneta sola: niente fiches a parte
         };
-        return db.collection("profili").doc(cred.user.uid).set(p).then(function () { profilo = conGettone(p); notifica(); return p; });
+        var ref = db.collection("profili").doc(cred.user.uid), pO = conOspite(p, osp);
+        // 👤 con quello che l'ospite ha guadagnato; se Firebase lo rifiutasse, il profilo nasce lo stesso (come prima)
+        return ref.set(pO).then(function () { return pO; }, function (e) { if (pO === p) throw e; return ref.set(p).then(function () { return p; }); })
+          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); return fatto; });
       });
     },
+    // 👤 l'ospite (vedi sopra): ospite() = { id, nome, … } o null; diventaOspite(nome) lo crea (o gli cambia il nome); lasciaOspite() lo cancella
+    ospite: ospite,
+    diventaOspite: function (nome) {
+      var o = ospite() || { id: idOspite(), nato: Date.now(), level: 1, xp: 0, coins: MONETE_START, prestige: 0, xpTot: 0, giocato: {} };
+      o.nome = String(nome || "").replace(/\s+/g, " ").trim().slice(0, 16);
+      salvaOspite(o); return o;
+    },
+    lasciaOspite: togliOspite,
+    haSessione: function () { return !!riserva(); },   // (questo telefono è mai entrato con un profilo e non è uscito? Subito, senza aspettare Firebase)
     accedi: function (nome, pwd) {
       if (!auth) return Promise.reject(new Error("offline"));
       return auth.signInWithEmailAndPassword(emailDa(nome), pwd);
@@ -276,6 +321,13 @@
     progressione: progressione,
     // aggiunge gli XP al profilo e salva tutto in un colpo; ritorna { stato, eventi } (livelli saliti, prestigio)
     aggiungiXp: function (punti, giorno) {
+      var osp = !profilo && ospite();
+      if (osp && window.SGLivelli && punti > 0) {   // 👤 l'ospite: sul telefono (passa nel profilo quando lo salva)
+        var ro = window.SGLivelli.aggiungi(progressione(), punti), so = ro.stato;
+        osp.level = so.level; osp.xp = so.xp; osp.coins = so.coins; osp.prestige = so.prestige; osp.xpTot = (+osp.xpTot || 0) + Math.round(punti);
+        if (giorno) osp.xpGiorno = giorno;
+        salvaOspite(osp); return ro;
+      }
       if (!auth || !utente || !profilo || !window.SGLivelli || !(punti > 0)) return null;
       var r = window.SGLivelli.aggiungi(progressione(), punti), s = r.stato, n = Math.round(punti);
       var piuMonete = s.coins - monete();   // i premi dei livelli: aggiunti, mai riscritti (il Casinò può averle cambiate intanto)
@@ -327,17 +379,19 @@
     // ---- le statistiche di ogni gioco (le scrive core.js a fine partita, per tutti i giochi):
     //      giocato.<gioco> = { p: partite, v: vinte, s: perse, t: secondi giocati, serie, serieMax, u: l'ultima volta }
     //      esito: "vinta", "persa" oppure null (partita sullo stesso telefono senza il tuo nome in classifica) ----
-    giocato: function () { return (profilo && profilo.giocato) || {}; },
+    giocato: function () { var p = profilo || ospite(); return (p && p.giocato) || {}; },
     contaPartita: function (gioco, esito, secondi, punti) {   // punti: il tuo punteggio (per il record), se il gioco lo dà
-      if (!auth || !utente || !profilo || !gioco) return;
-      var FV = firebase.firestore.FieldValue, b = "giocato." + gioco + ".", patch = {}, sec = Math.max(0, Math.min(7200, Math.round(secondi || 0)));
-      function piu(k, n) { if (!n) return; patch[b + k] = FV.increment(n); setNested(profilo, b + k, (getNested(profilo, b + k) || 0) + n); }
-      function metti(k, v) { patch[b + k] = v; setNested(profilo, b + k, v); }
+      var osp = !profilo && gioco && ospite();   // 👤 l'ospite: le statistiche sul telefono (passano nel profilo quando lo salva)
+      if (!osp && (!auth || !utente || !profilo || !gioco)) return;
+      var P = osp || profilo, FV = osp ? null : firebase.firestore.FieldValue, b = "giocato." + gioco + ".", patch = {}, sec = Math.max(0, Math.min(7200, Math.round(secondi || 0)));
+      function piu(k, n) { if (!n) return; if (FV) patch[b + k] = FV.increment(n); setNested(P, b + k, (getNested(P, b + k) || 0) + n); }
+      function metti(k, v) { patch[b + k] = v; setNested(P, b + k, v); }
       piu("p", 1); piu("t", sec);
-      if (esito === "vinta") { piu("v", 1); var serie = (getNested(profilo, b + "serie") || 0) + 1; metti("serie", serie); if (serie > (getNested(profilo, b + "serieMax") || 0)) metti("serieMax", serie); }
+      if (esito === "vinta") { piu("v", 1); var serie = (getNested(P, b + "serie") || 0) + 1; metti("serie", serie); if (serie > (getNested(P, b + "serieMax") || 0)) metti("serieMax", serie); }
       if (esito === "persa") { piu("s", 1); metti("serie", 0); }
-      if (typeof punti === "number" && isFinite(punti) && punti > 0 && punti > (getNested(profilo, b + "rec") || 0)) metti("rec", Math.round(punti));   // il record del punteggio
+      if (typeof punti === "number" && isFinite(punti) && punti > 0 && punti > (getNested(P, b + "rec") || 0)) metti("rec", Math.round(punti));   // il record del punteggio
       metti("u", Date.now());
+      if (osp) return salvaOspite(osp);
       db.collection("profili").doc(utente.uid).update(patch).catch(function () {});
     },
     // ---- la casa da arredare (js/casa.js): sta tutta in un campo del profilo, così non si perde cambiando telefono ----

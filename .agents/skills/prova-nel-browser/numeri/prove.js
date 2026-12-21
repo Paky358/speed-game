@@ -71,7 +71,7 @@
     if (!W.clicca(P, /Gioca/, ".bp-gioca")) no("non c'è «▶ Gioca»");
     if (!await W.aspetta(function () { return P.document.querySelector(".home"); }, 10000)) no("dopo «▶ Gioca» non si arriva ai giochi («" + T(P).slice(0, 80) + "»)");
     await svuota(P);
-    attesi("dopo il profilo", tutti("Nuovo1"), { n: 1, "m.v": 1, "m.f": 1, "m.e": 0, ap: 1 });
+    attesi("dopo «▶ Gioca» (👤 dal 21 dic 2026 da ospite: niente profilo)", tutti("Nuovo1"), { n: 1, "m.v": 1, "m.o": 1, "m.f": 0, "m.e": 0, ap: 0 });
     if (!di("Nuovo1", g, "n")) no("il nuovo non è sul foglio di oggi (" + g + ")");
     var M = P.SGNumeri.memoria();
     if (M.p !== g || M.f !== "diretto") no("memoria: " + JSON.stringify(M));

@@ -80,6 +80,10 @@
     if (!M.q || typeof M.q !== "object") M.q = {};
     if (!M.st || typeof M.st !== "object") M.st = {};
     if (M.v) { delete M.v; }   // (un invio partito quando la pagina si è chiusa: lo si dà per arrivato, mai due volte)
+    // 🔧 (21 dic 2026) i conti di «Trova la partita» stavano sotto «tp», che la regola di Firebase non accetta (hasOnly): il foglio
+    // intero veniva rifiutato e il telefono non mandava più niente (nemmeno l'arrivo «da tiktok»). Ora stanno in «m.tp_…»:
+    // quelli rimasti in coda si spostano lì
+    Object.keys(M.q).forEach(function (g) { var q = M.q[g]; if (!q || typeof q !== "object") return; Object.keys(q).forEach(function (c) { if (/^tp\./.test(c)) { var n = "m.tp_" + c.slice(3); q[n] = (q[n] || 0) + q[c]; delete q[c]; } }); });
     return M;
   }
   function salva() { try { localStorage.setItem(K, JSON.stringify(M)); } catch (e) {} }
@@ -251,6 +255,8 @@
 
   // ---- il muro del profilo ----
   function muro() { try { if (spento() || M.mv) return; M.mv = 1; conta("m.v"); } catch (e) {} }
+  // 👤 (21 dic 2026) l'ospite: ha toccato «Gioca» col nome (m.o), poi ha salvato il profilo (m.s). Una volta per telefono
+  function ospite(cosa) { try { if (spento()) return; if (cosa === "salva") { if (M.os) return; M.os = 1; conta("m.s"); } else { if (M.oo) return; M.oo = 1; conta("m.o"); } } catch (e) {} }
   function avvolgi(nome, campo) {
     var N = window.SGNube; if (!N || typeof N[nome] !== "function" || N[nome].__nu) return;
     var f = N[nome];
@@ -396,11 +402,13 @@
         { c: ["… di cui tornati (non nuovi)", Math.max(0, a - ia)] },
         { c: ["… di cui col profilo", n(X.ap)] }
       ]));
-      var fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e));
+      var fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e) - n(m.o) + n(m.s));   // (chi salva da ospite è già tra «Profilo fatto»)
       corpo.appendChild(riquadro("🚪 Il profilo al primo ingresso", [
         { c: ["L'hanno visto", n(m.v)] },
         { c: ["Profilo fatto", n(m.f)] },
         { c: ["Entrati col profilo che avevano", n(m.e)] },
+        { c: ["Giocano da ospiti (solo il nome)", n(m.o)] },
+        { c: ["… ospiti che poi salvano il profilo", n(m.s)] },
         { c: ["Fermi lì (non sono entrati)", fermi], cls: fermi ? "male" : "" }
       ]));
       var f = X.f || {}, fk = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; });
@@ -431,7 +439,9 @@
         { c: ["Entro 7 giorni", r7[1] ? cifre(n(r7[0])) + " su " + cifre(n(r7[1])) + " · " + perc(r7[0], r7[1]) : "ancora pochi dati"] },
         { c: ["Entro 28 giorni", r28[1] ? cifre(n(r28[0])) + " su " + cifre(n(r28[1])) + " · " + perc(r28[0], r28[1]) : "ancora pochi dati"] }
       ]));
-      var tp = X.tp || {};   // 🔎 «Trova la partita» della Mini Asta (19 dic 2026)
+      var tp = {};   // 🔎 «Trova la partita» della Mini Asta (19 dic 2026; dal 21 dic in m.tp_…, la regola di Firebase non vuole «tp»)
+      Object.keys(X.tp || {}).forEach(function (x) { tp[x] = (tp[x] || 0) + X.tp[x]; });
+      Object.keys(X.m || {}).forEach(function (x) { if (/^tp_/.test(x)) tp[x.slice(3)] = (tp[x.slice(3)] || 0) + X.m[x]; });
       if (Object.keys(tp).length) {
         var via = [1, 2, 3, 4].map(function (q) { return n(tp["via_" + q]); });
         corpo.appendChild(riquadro("🔎 Trova la partita", [
@@ -484,13 +494,14 @@
   cuore.numeriAcceso = function () { return NUMERI; };
   cuore.numeriArrivo = NUMERI ? arrivo : function () {};
   cuore.numeriMuro = NUMERI ? muro : function () {};
+  cuore.numeriOspite = NUMERI ? ospite : function () {};
   cuore.numeriApre = NUMERI ? apre : function () {};
   cuore.numeriFase = NUMERI ? fase : function () {};
   cuore.numeriFine = NUMERI ? finita : function () {};
   // 🔎 (19 dic 2026, chat «Trova la partita») i conti di «Trova la partita» della Mini Asta: tp_cerca, tp_utenti (una volta al giorno),
   // tp_via_1…tp_via_4 (partite partite con N persone vere), tp_fine, tp_altra («Un'altra partita»), tp_esce, tp_unione, tp_posto_bot,
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)
-  cuore.numeriTrova = NUMERI ? function (campo, una) { var m = /^tp_([a-z0-9_]{1,20})$/.exec(String(campo)); if (!m) return; if (una) unaVoltaOggi("tp." + m[1]); else conta("tp." + m[1]); } : function () {};
+  cuore.numeriTrova = NUMERI ? function (campo, una) { var m = /^tp_([a-z0-9_]{1,20})$/.exec(String(campo)); if (!m) return; if (una) unaVoltaOggi("m.tp_" + m[1]); else conta("m.tp_" + m[1]); } : function () {};
   cuore.schermataNumeri = schermataNumeri;
   // (le prove: la memoria e il giorno)
   window.SGNumeri = { acceso: function () { return NUMERI; }, memoria: function () { carica(); return JSON.parse(JSON.stringify(M)); }, giorno: giorno, manda: function () { manda(false); }, _ctx: function () { return ctx; } };

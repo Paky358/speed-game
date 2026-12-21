@@ -217,6 +217,7 @@ window.preparaFinestra = function (w, nome, opz) {
   let nube = null;
   def("SGNube", () => nube, v => {
     nube = v;
+    const vero = { ospite: v.ospite, aggiungiXp: v.aggiungiXp, contaPartita: v.contaPartita };   // 👤 (21 dic 2026) l'ospite resta quello vero di js/nube.js (sul telefono)
     const ascolta = [], avvisa = () => ascolta.slice().forEach(cb => { try { cb(v.profilo()); } catch (e) {} });
     const chiave = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "amico";
     const errore = code => Promise.reject(Object.assign(new Error(code), { code }));
@@ -242,6 +243,8 @@ window.preparaFinestra = function (w, nome, opz) {
       if (BR.conti[chiave(n)]) return errore("auth/email-already-in-use");
       if (String(pwd || "").length < 6) return errore("auth/weak-password");
       const p = { uid: "finto-" + chiave(n), nome: String(n).trim().slice(0, 20), emoji: emoji || "🙂", fiches: {}, omino: null, coins: 1000, level: 1, xp: 0, __nuovo: true };
+      const osp = v.ospite && v.ospite();   // 👤 come js/nube.js: quello che l'ospite ha guadagnato entra nel profilo, poi l'ospite si cancella
+      if (osp) { ["level", "xp", "prestige", "xpTot", "xpGiorno"].forEach(k => { if (osp[k] != null) p[k] = osp[k]; }); if (+osp.coins > 1000) p.coins = osp.coins; if (osp.giocato) p.giocato = JSON.parse(JSON.stringify(osp.giocato)); p.__daOspite = JSON.parse(JSON.stringify(osp)); v.lasciaOspite(); BR.log.push("OSPITE salvato da " + nome + ": " + osp.nome + " → " + p.nome); }
       BR.conti[chiave(n)] = { pwd: String(pwd), profilo: p };
       mem.fp = p; BR.log.push("PROFILO creato da " + nome + ": " + p.nome);
       setTimeout(avvisa, 5); return Promise.resolve(p);
@@ -273,6 +276,10 @@ window.preparaFinestra = function (w, nome, opz) {
     v.salvaLista = (n, lista) => { const u = uidMio(); if (u) nubeDi(u).liste[n] = JSON.parse(JSON.stringify(lista == null ? [] : lista)); return Promise.resolve(); };
     v.monete = () => 5000; v.cambiaMonete = () => Promise.resolve(5000);
     v.contaPartita = () => {}; v.aggiungiXp = () => null; v.pubblica = () => {};
+    // 👤 l'ospite (21 dic 2026): mai con un profilo finto; da ospite XP e statistiche vanno sul telefono come nell'app vera
+    v.ospite = () => (mem.fp ? null : (vero.ospite ? vero.ospite() : null));
+    v.aggiungiXp = (...a) => (!mem.fp && v.ospite() && vero.aggiungiXp ? vero.aggiungiXp(...a) : null);
+    v.contaPartita = (...a) => { if (!mem.fp && v.ospite() && vero.contaPartita) vero.contaPartita(...a); };
     // amici finti: opz.profilo.amici = ["finto-Giulia", …] o BR.nube[uid].amici (vince questa); le schede pubbliche
     // prendono il nome dall'uid (BR.schede = quante letture)
     v.amici = () => { const u = uidMio(), n = u && BR.nube && BR.nube[u]; return n && n.amici ? copia(n.amici) : (mem.fp && mem.fp.amici) || []; };
@@ -343,7 +350,7 @@ window.apriTel = async function (nome, opz) {
   if (BR.congelati) delete BR.congelati[nome];   // (un telefono che si apre non è più fermo)
   if (BR.spenti) delete BR.spenti[nome];         // (né spento)
   const f = document.createElement("iframe"); f.id = "tel-" + nome;
-  f.src = "/index.html?v=prova" + (opz.hash ? "#" + opz.hash : "");
+  f.src = "/index.html?v=prova" + (opz.cerca ? "&" + opz.cerca : "") + (opz.hash ? "#" + opz.hash : "");   // (cerca: «da=tiktok», come il link dei video)
   const x = opz.x != null ? opz.x : 185 * Object.keys(BR.tel).length;
   f.style.cssText = "position:absolute;top:0;left:" + x + "px;width:360px;height:740px;border:0;background:#000;transform-origin:0 0;transform:scale(.5)";
   document.body.appendChild(f);
@@ -351,7 +358,7 @@ window.apriTel = async function (nome, opz) {
   if (nuovo || chiesto) { const l = BR.mem[nome].l; if (opz.salaSempre) delete l["sg-sala-sempre"]; else l["sg-sala-sempre"] = "0"; }
   // l'ufficio di riserva: acceso, salvo opz.riserva = false o BR.riserva = false (vale a ogni apertura, anche le ricariche)
   { const l = BR.mem[nome].l, no = opz.riserva === false || (opz.riserva == null && BR.riserva === false); if (no) l["sg-riserva"] = "0"; else delete l["sg-riserva"]; }
-  BR.tel[nome] ={ f, opz: Object.assign({}, opz, { hash: null, x }) };
+  BR.tel[nome] ={ f, opz: Object.assign({}, opz, { hash: null, cerca: null, x }) };
   await new Promise(r => { f.onload = r; });
   const w = f.contentWindow;
   // i collegamenti da ospite di questo telefono (per mandare mosse a mano: reteDi(nome).invia({...}))

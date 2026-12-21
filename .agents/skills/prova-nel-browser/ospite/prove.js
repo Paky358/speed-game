@@ -1,0 +1,241 @@
+// 👤 PROVE DELL'OSPITE (21 dic 2026, chat «🖥️ Server per il lancio», dal Cervello: chi arriva da TikTok gioca SUBITO col solo nome).
+// Uso: prova.js --carica numeri/prove.js,ospite/prove.js --prova os1,os2,os3,os4,os5
+// (numeri/prove.js serve: i telefoni finti mandano i «+1» dei Numeri a W.__NU.invii al posto di Firebase)
+// os1: il link dei video (?da=tiktok#trova) su un telefono nuovo: «Come ti chiami?» subito (senza aspettare Firebase), nome a caso
+//      nello stile dei personaggi (mai uno di loro né un Bot), niente password né scelta del gettone, misure normali, un solo tasto
+//      lampone; «▶ Gioca» → «Come giocate?» della Mini Asta con «🔎 Trova la partita» lampone in cima; niente su Firebase;
+//      nei Numeri: nuovo, «da tiktok», muro visto, ospite. Ricaricando si entra da soli, con lo stesso id.
+// os2: l'ospite finisce una partita (Scopa col Bot): XP e statistiche sul telefono; nella home l'invito «💾 Salva il profilo» e il
+//      pallino sul Profilo; «Salva»: col nome già di un altro lo dice, con un altro nome il profilo nasce coi punti dell'ospite e
+//      col suo gettone; l'ospite sparisce; nei Numeri «ospite che salva».
+// os3: il link della stanza di un amico aperto da ospite: «Come ti chiami?» con chi ti aspetta, «▶ Gioca» e si è nella stanza.
+//      Un secondo ospite con lo stesso nome nella stessa stanza diventa «… 2».
+// os4: il Profilo dell'ospite: «Salva il tuo profilo» in cima, cambia nome (il gettone resta), Classifica e Trofei senza errori;
+//      «IL PAPPONE» non si può usare come nome da ospite.
+// os5: chi ha già il profilo: niente di nuovo (dritto ai giochi, mai «Come ti chiami?»).
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
+  var NOME_OK = /^[A-Z][a-zA-Zàèéìòù-]+ [A-Z][a-zàèéìòù]+$/;
+  var PERSONAGGI = ["panda pigro", "volpe golosa", "koala assonnato", "pinguino stonato", "tigre testarda", "gufo brontolone", "lontra scatenata",
+    "riccio arruffato", "lama permaloso", "polpo distratto", "ape canterina", "squalo affamato", "orso musone", "rana birichina", "gatto pasciuto",
+    "canguro sbadato", "aquila curiosona", "bradipo lento"];
+  function come(w) { return w.document.querySelector(".bp-come"); }
+  function nomeCome(w) { var i = w.document.querySelector(".bp-come .bp-ing-nome"); return i ? i.value : ""; }
+  function home(w) { return w.document.querySelector(".tessera"); }
+  function ospite(w) { try { return JSON.parse(w.localStorage.getItem("sg-ospite") || "null"); } catch (e) { return null; } }
+  function vis(e) { if (!e || !e.getClientRects().length) return false; var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; }
+  function firebaseScritto(nome) { return (W.BR.log || []).filter(function (x) { return typeof x === "string" && x.indexOf(nome) >= 0 && /^(PROFILO|SCHEDA|GETTONE|PASSWORD)/.test(x); }); }
+  function totali(tel) {
+    var o = {};
+    (W.__NU ? W.__NU.invii : []).forEach(function (x) { if (tel && x.tel !== tel) return; Object.keys(x.lotto).forEach(function (g) { Object.keys(x.lotto[g]).forEach(function (c) { o[c] = (o[c] || 0) + x.lotto[g][c]; }); }); });
+    return o;
+  }
+  async function svuota(w) { await W.dorme(300); try { w.SGNumeri.manda(); } catch (e) {} await W.dorme(700); }
+  function attesi(cosa, t, ecc) { Object.keys(ecc).forEach(function (c) { if ((t[c] || 0) !== ecc[c]) no(cosa + ": «" + c + "» è " + (t[c] || 0) + " invece di " + ecc[c] + " (" + JSON.stringify(t) + ")"); }); }
+  function errori(w) {
+    w.__erroriOs = w.__erroriOs || [];
+    if (!w.__spiaOs) { w.__spiaOs = 1; w.addEventListener("error", function (e) { w.__erroriOs.push(String(e.message)); }); w.addEventListener("unhandledrejection", function (e) { w.__erroriOs.push("promessa: " + String(e.reason && e.reason.message || e.reason)); }); }
+    return w.__erroriOs;
+  }
+  function spiaTavolo() {
+    if (W.__prepOs) return;
+    W.__prepOs = W.preparaFinestra;
+    W.preparaFinestra = function (w, nome, opz) {
+      W.__prepOs(w, nome, opz);
+      var d = Object.getOwnPropertyDescriptor(w, "SG");
+      Object.defineProperty(w, "SG", { configurable: true, get: d.get, set: function (v) {
+        d.set(v);
+        var reg = v.registra;
+        v.registra = function (g) { if (g && !g.__osAv) { g.__osAv = 1; var av = g.avvia; g.avvia = function (t) { w.__tav = t; return av.apply(this, arguments); }; } return reg.apply(this, arguments); };
+      } });
+    };
+  }
+  function azzeraNu() { if (W.__NU) { W.__NU.invii = []; W.__NU.giu = false; } }
+  function scrivi(w, campo, v) { campo.value = v; campo.dispatchEvent(new w.Event("input", { bubbles: true })); }
+
+  COPIONE.aggiungi("os1", { nome: "Il link dei video su un telefono nuovo: «Come ti chiami?», «▶ Gioca», Trova la partita, Numeri «da tiktok»", fai: async function () {
+    azzeraNu();
+    var t0 = Date.now();
+    var P = await W.apriTel("Tik", { x: 0, profilo: false, cerca: "da=tiktok", hash: "trova" }); errori(P);
+    if (!await W.aspetta(function () { return come(P); }, 8000)) no("il link dei video non apre «Come ti chiami?» («" + T(P).slice(0, 100) + "»)");
+    var dopo = Date.now() - t0, d = P.document, s = come(P);
+    if (!/Come ti chiami/.test(s.textContent)) no("la schermata non chiede «Come ti chiami?»");
+    if (s.querySelector("input[type=password]")) no("c'è un campo password");
+    if (s.querySelector(".bp-ing-col, .bp-ing-gettone, .bp-ing-tasto")) no("c'è ancora la scelta del gettone o dei colori");
+    var n0 = nomeCome(P);
+    if (!NOME_OK.test(n0) || n0.length > 16) no("il nome a caso è strano: «" + n0 + "»");
+    // il 🎲: nomi nuovi, mai un personaggio né un Bot
+    var bot = (P.SGCuore.botTutti ? P.SGCuore.botTutti() : []).map(function (b) { return String(b.nome).toLowerCase(); }), visti = {};
+    var dado = s.querySelector(".sl-dado"); if (!dado) no("manca il 🎲 del nome");
+    for (var i = 0; i < 40; i++) {
+      var n = i ? (dado.click(), nomeCome(P)) : n0; visti[n] = 1;
+      if (PERSONAGGI.indexOf(n.toLowerCase()) >= 0) no("il nome a caso è un personaggio di Trova la partita: «" + n + "»");
+      if (bot.indexOf(n.toLowerCase()) >= 0) no("il nome a caso è un Bot: «" + n + "»");
+      if (!NOME_OK.test(n) || n.length > 16) no("nome a caso strano: «" + n + "»");
+    }
+    if (Object.keys(visti).length < 30) no("il 🎲 ripete troppo: " + Object.keys(visti).length + " nomi diversi su 40");
+    // un solo tasto lampone, misure normali
+    var pieni = [].filter.call(d.querySelectorAll(".btn-primario"), vis);
+    if (pieni.length !== 1 || !/Gioca/.test(pieni[0].textContent)) no("i tasti pieni sono " + pieni.length + " (" + pieni.map(function (b) { return b.textContent; }).join(", ") + ")");
+    var bG = pieni[0], hG = bG.getBoundingClientRect().height, fG = parseFloat(getComputedStyle(bG).fontSize);
+    if (hG > 58 || fG > 18) no("«▶ Gioca» è gigante: alto " + Math.round(hG) + ", scritta " + fG + " px");
+    var gia = [].find.call(d.querySelectorAll(".bp-ing-link"), function (b) { return /Ho già un profilo/.test(b.textContent) && vis(b); });
+    if (!gia) no("manca «Ho già un profilo: entra» piccolo sotto");
+    if (parseFloat(getComputedStyle(gia).fontSize) > fG) no("«Ho già un profilo» non è più piccolo di «Gioca»");
+    await W.scatta("Tik", "os1-come-ti-chiami");
+    // «▶ Gioca» col nome a caso
+    var nome = nomeCome(P);
+    bG.click();
+    var cg = await W.aspetta(function () { return /Come giocate/.test(T(P)) && P.document.querySelector(".modo-grande"); }, 15000);
+    if (!cg) no("dopo «▶ Gioca» non arriva «Come giocate?» della Mini Asta («" + T(P).slice(0, 120) + "»)");
+    var primo = P.document.querySelector(".modo-grande");
+    if (!/Trova la partita/.test(primo.textContent) || !/primo/.test(primo.className)) no("il primo riquadro non è «🔎 Trova la partita» lampone: «" + primo.className + " | " + primo.textContent.replace(/\s+/g, " ").slice(0, 60) + "»");
+    await W.scatta("Tik", "os1-come-giocate");
+    var o = ospite(P), io = P.SGCuore.profiloAttivo();
+    if (!o || !o.id || o.nome !== nome) no("l'ospite sul telefono non c'è o ha un altro nome: " + JSON.stringify(o));
+    if (!io || !io.ospite || io.nome !== nome || io.id !== o.id) no("per l'app non sono l'ospite: " + JSON.stringify(io));
+    if (!io.omino || io.omino.g !== 1) no("l'ospite non ha il gettone");
+    if (P.__fp) no("si è creato un profilo su Firebase: " + JSON.stringify(P.__fp));
+    if (firebaseScritto("Tik").length) no("qualcosa è andato su Firebase: " + firebaseScritto("Tik").join(" | "));
+    // i Numeri
+    await svuota(P);
+    attesi("Numeri", totali("Tik"), { n: 1, "f.da_tiktok": 1, "m.v": 1, "m.o": 1, "m.f": 0, ap: 0 });
+    if (P.location.search.indexOf("da=") >= 0) no("«da=tiktok» è rimasto nell'indirizzo");
+    // ricaricando: dentro da soli, stesso ospite
+    P = await W.ricarica("Tik"); errori(P);
+    if (!await W.aspetta(function () { return home(P) || /Come giocate/.test(T(P)); }, 10000)) no("ricaricando non si entra («" + T(P).slice(0, 100) + "»)");
+    if (come(P)) no("ricaricando richiede il nome");
+    var o2 = ospite(P); if (!o2 || o2.id !== o.id || o2.nome !== nome) no("ricaricando l'ospite è cambiato: " + JSON.stringify(o2));
+    await svuota(P);
+    attesi("Numeri dopo la ricarica", totali("Tik"), { n: 1, "m.o": 1 });
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    return "«" + n0 + "» in " + dopo + " ms; «▶ Gioca» → Come giocate? con Trova la partita in cima; ospite " + o.id + "; Numeri " + JSON.stringify(totali("Tik"));
+  } });
+
+  COPIONE.aggiungi("os2", { nome: "Ospite: partita finita, invito a salvare, profilo salvato coi punti", fai: async function () {
+    azzeraNu(); spiaTavolo();
+    var P = await W.apriTel("Osp2", { x: 0, profilo: false, hash: "gioco=scopa&modo=bot" }); errori(P);
+    if (!await W.aspetta(function () { return come(P); }, 8000)) no("non si apre «Come ti chiami?»");
+    var nome = nomeCome(P);
+    W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return P.__tav; }, 15000)) no("la Scopa col Bot non parte («" + T(P).slice(0, 80) + "»)");
+    if (P.document.querySelector(".pw-ricorda")) no("l'invito a salvare c'è già prima di giocare");
+    await W.dorme(2500);   // (la partita dura un po': gli XP sono 1 al secondo)
+    var cl = [{ nome: nome, pos: 1, punti: 11 }, { nome: "Bot", pos: 2, punti: 4, bot: true }];
+    P.__tav.risultato(cl); await W.dorme(200); P.__tav.fine(cl);
+    await W.dorme(600);
+    var o = ospite(P), gs = o && o.giocato && o.giocato.scopa;
+    if (!gs || gs.p !== 1 || gs.v !== 1 || gs.rec !== 11) no("le statistiche dell'ospite: " + JSON.stringify(o && o.giocato));
+    if (!(o.xpTot > 0)) no("nessun XP all'ospite: " + JSON.stringify(o));
+    var xp = o.xpTot;
+    // nella home: l'invito e il pallino
+    P.SGCuore.tornaHome();
+    var riga = await W.aspetta(function () { var r = P.document.querySelector(".pw-ricorda"); return r && /Salva il profilo/.test(r.textContent) && r; }, 8000);
+    if (!riga) no("nella home non arriva l'invito «Salva il profilo» («" + T(P).slice(0, 100) + "»)");
+    if (!P.document.querySelector(".ms-io .pallino")) no("niente pallino sul «Profilo»");
+    await W.scatta("Osp2", "os2-invito");
+    // «Salva»: il nome è già di un altro
+    W.contoFinto(nome, "altrui9");
+    W.clicca(P, /Salva/, ".pw-r-si");
+    var pwd = await W.aspetta(function () { return P.document.querySelector(".bp-salva-ospite input[type=password]"); }, 5000);
+    if (!pwd) no("«Salva» non apre la schermata col nome e la password");
+    var cn = P.document.querySelector(".bp-salva-ospite input[name=username]");
+    if (!cn || cn.value !== nome) no("il nome non è già scritto (" + (cn && cn.value) + ")");
+    await W.scatta("Osp2", "os2-salva");
+    scrivi(P, pwd, "segreto9");
+    W.clicca(P, /Salva il profilo/, ".bp-salva-ospite .btn-primario");
+    var av = await W.aspetta(function () { var x = P.document.querySelector(".bp-salva-ospite .bp-avviso"); return x && /già di un altro/.test(x.textContent) && x.textContent; }, 5000);
+    if (!av) no("col nome già preso non lo dice («" + T(P).slice(0, 120) + "»)");
+    if (P.__fp) no("col nome preso si è creato un profilo");
+    var gt = P.SGCuore.mioGettone();
+    scrivi(P, cn, "Ospite Salvato");
+    W.clicca(P, /Salva il profilo/, ".bp-salva-ospite .btn-primario");
+    if (!await W.aspetta(function () { return P.__fp && P.__fp.nome === "Ospite Salvato" && home(P); }, 8000)) no("il profilo non si salva («" + T(P).slice(0, 120) + "»)");
+    var fp = P.__fp, da = fp.__daOspite || {};
+    if (!fp.giocato || !fp.giocato.scopa || fp.giocato.scopa.v !== 1) no("le statistiche non sono passate nel profilo: " + JSON.stringify(fp.giocato));
+    if (fp.xpTot !== xp) no("gli XP non sono passati: " + fp.xpTot + " invece di " + xp);
+    if (!fp.gettone || fp.gettone.e !== gt.e || fp.gettone.c[0] !== gt.c[0]) no("il gettone non è passato: " + JSON.stringify(fp.gettone) + " invece di " + JSON.stringify(gt));
+    if (ospite(P)) no("l'ospite c'è ancora dopo il salvataggio");
+    var io = P.SGCuore.profiloAttivo(); if (!io || io.ospite || !io.cloud) no("dopo il salvataggio non sono il profilo: " + JSON.stringify(io));
+    await svuota(P);
+    attesi("Numeri", totali("Osp2"), { "m.o": 1, "m.s": 1, "m.f": 1 });
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    return "ospite «" + nome + "» → Scopa vinta (" + xp + " XP) → invito → nome preso detto → «Ospite Salvato» coi punti e il gettone " + gt.e + "; Numeri " + JSON.stringify(totali("Osp2"));
+  } });
+
+  COPIONE.aggiungi("os3", { nome: "Il link di un amico aperto da ospite; due ospiti con lo stesso nome", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "Tris");
+    var L = await W.apriTel("Luca", { hash: "gioco=tris&stanza=" + C, x: 185, profilo: false }); errori(L);
+    if (!await W.aspetta(function () { return come(L); }, 8000)) no("dal link non si apre «Come ti chiami?» («" + T(L).slice(0, 80) + "»)");
+    var inv = L.document.querySelector(".bp-come .bp-invito"); if (!inv || !/Tris/.test(inv.textContent)) no("non dice chi ti aspetta («" + (inv && inv.textContent) + "»)");
+    await W.scatta("Luca", "os3-link");
+    if (A.vm(C).avvId) no("Luca è entrato prima di toccare «Gioca»");
+    var nome = nomeCome(L);
+    W.clicca(L, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return A.avatarDi(P, nome); }, 8000)) no(nome + " non entra nella saletta del Tris («" + T(L).slice(0, 80) + "»)");
+    if (firebaseScritto("Luca").length) no("Firebase: " + firebaseScritto("Luca").join(" | "));
+    // un altro ospite che si chiama uguale (nella Sala del Tris ci stanno solo 2 giocatori: provo con la Linea del tempo)
+    // (un'altra persona apre la stanza: Paky riaprendo tornerebbe nel suo Tris; due ospiti nuovi scrivono lo stesso nome)
+    var S = await W.apriTel("Sara", { x: 0 }), C2 = await W.apriStanza(S, "La linea del tempo"), doppio = "Gufo Matto";
+    L = await W.apriTel("Nina", { hash: "gioco=timeline&stanza=" + C2, x: 185, profilo: false }); errori(L);
+    if (!await W.aspetta(function () { return come(L); }, 8000)) no("Nina: niente «Come ti chiami?»");
+    scrivi(L, L.document.querySelector(".bp-come .bp-ing-nome"), doppio); W.clicca(L, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return A.avatarDi(S, doppio); }, 8000)) no(doppio + " non entra nella Linea del tempo (" + T(S).slice(0, 160) + ")");
+    var M = await W.apriTel("Marco", { hash: "gioco=timeline&stanza=" + C2, x: 370, profilo: false }); errori(M);
+    if (!await W.aspetta(function () { return come(M); }, 8000)) no("Marco: niente «Come ti chiami?»");
+    scrivi(M, M.document.querySelector(".bp-come .bp-ing-nome"), doppio);
+    W.clicca(M, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return A.avatarDi(S, doppio + " 2"); }, 8000)) no("il secondo «" + doppio + "» non diventa «" + doppio + " 2» (" + T(S).slice(0, 160) + ")");
+    await W.scatta("Sara", "os3-due-uguali");
+    if (errori(L).length || errori(M).length) no("errori: " + errori(L).concat(errori(M)).join(" | "));
+    return nome + ": link → «▶ Gioca» → nel Tris " + C + "; nella Linea del tempo il secondo «" + doppio + "» è «" + doppio + " 2»";
+  } });
+
+  COPIONE.aggiungi("os4", { nome: "Il Profilo dell'ospite: salva, cambia nome, Classifica e Trofei", fai: async function () {
+    var P = await W.apriTel("Osp4", { x: 0, profilo: false }); errori(P);
+    if (!await W.aspetta(function () { return come(P); }, 8000)) no("non si apre «Come ti chiami?»");
+    // «IL PAPPONE» non si può
+    var campo = P.document.querySelector(".bp-come .bp-ing-nome");
+    scrivi(P, campo, "IL PAPPONE"); W.clicca(P, /Gioca/, ".bp-gioca");
+    await W.dorme(400);
+    if (!come(P) || ospite(P)) no("da ospite ci si può chiamare IL PAPPONE");
+    scrivi(P, campo, "Sara"); W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return home(P); }, 8000)) no("non arriva la home");
+    var gt = P.SGCuore.mioGettone();
+    if (!await W.aspetta(function () { return W.clicca(P, /Profilo/, ".menu-sotto button"); }, 4000)) no("non trovo «Profilo»");
+    var sal = await W.aspetta(function () { return P.document.querySelector(".st-salva-ospite"); }, 4000);
+    if (!sal) no("nel Profilo non c'è «Salva il tuo profilo» («" + T(P).slice(0, 120) + "»)");
+    if (P.document.querySelector(".st-salva-ospite") !== P.document.querySelector(".contenuto .st-tasto")) no("«Salva il tuo profilo» non è in cima");
+    await W.scatta("Osp4", "os4-profilo");
+    W.clicca(P, /Cambia il nome/);
+    var c2 = await W.aspetta(function () { return P.document.querySelector(".bp-nome-ospite .bp-ing-nome"); }, 4000);
+    if (!c2) no("«Cambia il nome» non si apre");
+    scrivi(P, c2, "Sara Bella"); W.clicca(P, /Fatto/);
+    if (!await W.aspetta(function () { return P.document.querySelector(".st-salva-ospite") && /Sara Bella/.test(T(P)); }, 4000)) no("il nome nuovo non si vede nel Profilo");
+    if (ospite(P).nome !== "Sara Bella") no("l'ospite non ha il nome nuovo");
+    var gt2 = P.SGCuore.mioGettone(); if (!gt2 || gt2.e !== gt.e) no("cambiando nome il gettone è cambiato: " + JSON.stringify(gt) + " → " + JSON.stringify(gt2));
+    // Classifica e Trofei
+    if (!W.clicca(P, /Classifica/, ".menu-sotto button")) no("non trovo «Classifica»");
+    await W.dorme(1200);
+    if (!/profilo/i.test(T(P))) no("la Classifica non dice che serve il profilo («" + T(P).slice(0, 120) + "»)");
+    if (!W.clicca(P, /Trofei/, ".menu-sotto button")) no("non trovo «Trofei»");
+    await W.dorme(1200);
+    if (firebaseScritto("Osp4").length) no("Firebase: " + firebaseScritto("Osp4").join(" | "));
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    return "IL PAPPONE rifiutato; Sara → Sara Bella col gettone " + gt.e + "; Classifica e Trofei senza errori";
+  } });
+
+  COPIONE.aggiungi("os5", { nome: "Chi ha il profilo: niente di nuovo", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0 }); errori(P);
+    if (!await W.aspetta(function () { return home(P); }, 8000)) no("chi ha il profilo non arriva ai giochi («" + T(P).slice(0, 80) + "»)");
+    if (come(P)) no("chi ha il profilo vede «Come ti chiami?»");
+    var io = P.SGCuore.profiloAttivo(); if (!io || io.ospite || !io.cloud) no("profilo: " + JSON.stringify(io));
+    if (ospite(P)) no("c'è un ospite col profilo");
+    var G = await W.apriTel("Giulia", { x: 185, hash: "trova" }); errori(G);
+    if (!await W.aspetta(function () { return /Come giocate/.test(T(G)); }, 15000)) no("col profilo il link dei video non arriva a «Come giocate?»");
+    if (come(G)) no("col profilo il link dei video chiede il nome");
+    if (errori(P).length || errori(G).length) no("errori: " + errori(P).concat(errori(G)).join(" | "));
+    return "profilo: dritto ai giochi; link dei video: dritto a «Come giocate?»";
+  } });
+})();
