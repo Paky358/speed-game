@@ -9,13 +9,54 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 660,
+    v: 665,
     data: "21 dicembre 2026",
     titolo: "🏆 Mini Asta: i punti da allenatore restano a vista",
     descrizione: [
       "A fine partita di «Trova la partita» la schermata dei punti da allenatore resta finché non tocchi «Avanti»: si vedono i punti che si sommano e la barra che sale, anche se proprio in quel momento stavi toccando «Esci».",
       "Chi esce dal podio subito, prima che i punti si contino, prende i punti del suo posto e non quelli dell'ultimo.",
       "Gli avvisi di trofei e figurine aspettano che chiudi i punti, invece di comparire sopra mentre li guardi."
+    ]
+  },
+  {
+    v: 664,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: il prezzo pagato torna nel suo riquadrino",
+    descrizione: [
+      "Sul campetto dell’asta il numero di quanto hai pagato il calciatore sta di nuovo dentro il riquadrino sopra la maglia, accanto al sacchetto, anche coi prezzi a due cifre."
+    ]
+  },
+  {
+    v: 663,
+    data: "21 dicembre 2026",
+    titolo: "🏙️ Mini Asta: la città dietro le carte",
+    descrizione: [
+      "Dietro ogni calciatore della Serie A di quest’anno ora c’è la sua città, la stessa dell’album: il Vesuvio per il Napoli, il Duomo per l’Inter, il Colosseo per la Roma, e così per tutte le 20 squadre.",
+      "La vedi nella carta che vola all’«AGGIUDICATO!», nelle rose, nell’album e nei pacchetti. Le annate del passato restano come prima."
+    ]
+  },
+  {
+    v: 662,
+    data: "21 dicembre 2026",
+    titolo: "⏱️ Mini Asta: rilanci più svelti",
+    descrizione: [
+      "Quando esce un calciatore hai 6 secondi per la prima offerta, poi ogni rilancio fa ripartire il conto da 5 secondi: l'asta corre di più. Vale per tutta la Mini Asta, anche in «Trova la partita» e coi Bot."
+    ]
+  },
+  {
+    v: 661,
+    data: "21 dicembre 2026",
+    titolo: "🧾 Mini Asta: le pagelle con le icone nuove",
+    descrizione: [
+      "Nelle pagelle (primo tempo, fine partita, dal podio) e nella scheda del calciatore nell’album, gol, gol subito, porta inviolata e autogol hanno le stesse icone nuove della giornata, alla stessa misura di prima."
+    ]
+  },
+  {
+    v: 660,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: la parata si vede un attimo in più",
+    descrizione: [
+      "Quando un tiro non entra (parata, fuori, palo, traversa, rigore parato) la scena resta un secondo e poco più: la parata si vede bene, poi si va avanti."
     ]
   },
   {
