@@ -6071,7 +6071,9 @@
   // ancora DOPO_AZ ms, poi niente esito fermo (T[3]) e la pausa è DOPO_PAUSA: circa 0,65 s in tutto (prima circa 3 s: 2 s di azione, 0,65 s di esito
   // fermo, 0,45 s di pausa). Fino all'esito tutto resta uguale in ogni esito (si accorcia solo quello che viene dopo); il gol non cambia. Le stime della
   // giornata (taglioGiornata, sceltaVeloce) restano quelle di prima: i momenti scelti e i punti sono gli stessi. false = come prima
-  var DOPO_CORTO = true, DOPO_AZ = 450, DOPO_PAUSA = 200;
+  // ⏱️ (21 dic 2026 sera, dopo una partita vera; il proprietario: «vedi la parata e subito si stacca, troppo poco… lasciamo 1,2 secondi o 1,3 secondi…
+  // il doppio di adesso è il giusto») 1,3 s in tutto: 1 s di azione viva dopo l'esito (la parata si vede) e 0,3 s fermi sull'ultima immagine (prima 0,45 + 0,2)
+  var DOPO_CORTO = true, DOPO_AZ = 1000, DOPO_PAUSA = 300;
   var TEMPI_AZ = {   // [annuncio, pausa, azione, esito] in millisecondi
     gol: [1800, 300, 4200, 900], ann: [1800, 300, 4200, 1500], occ: [1800, 300, 4200, 1400], aut: [1800, 300, 4200, 900], spz: [1800, 300, 4200, 900], rig: [2000, 300, 4000, 1300],
     amm: [1500, 300, 2900, 800], esp: [1500, 300, 2900, 900], rec: [1500, 300, 2900, 800], inv: [1100, 200, 1700, 700] };   // (l'esito si vede già durante l'esultanza: dopo resta poco)

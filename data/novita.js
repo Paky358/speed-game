@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 660,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: la parata si vede un attimo in più",
+    descrizione: [
+      "Quando un tiro non entra (parata, fuori, palo, traversa, rigore parato) la scena resta un secondo e poco più: la parata si vede bene, poi si va avanti."
+    ]
+  },
+  {
     v: 659,
     data: "21 dicembre 2026",
     titolo: "📒 Mini Asta: il pacchetto di figurine vero",
