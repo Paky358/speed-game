@@ -466,7 +466,7 @@
           el("div", { class: "am-nome", text: x.nome + (mia ? " (tu)" : "") }),
           el("div", { class: "am-dett", text: dataLunga(r.t) })   // (solo il giorno del record: niente vittorie, «fa solo confondere», 13 dic)
         ]),
-        el("div", { class: "am-num alb-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])
+        el("div", { class: "am-num albo-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])   // (🩹 21 dic 2026: «albo-num», non «alb-num» che è dei numeri dell'album: aperto l'album, il suo stile prendeva tutta la riga e spariva il nome)
       ]);
     }
     function disegna(o, sett, w) {
@@ -496,7 +496,7 @@
       ".alb-sw button{border:0;border-radius:10px;padding:8px 2px;font:inherit;font-weight:700;font-size:.86rem;color:var(--o-tenue,#aab);background:transparent;cursor:pointer;white-space:nowrap;}",
       ".alb-sw button.on{background:var(--o-scuro,#1c2240);color:var(--o-scuro-testo,#fff);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);}",
       ".alb-lista{display:flex;flex-direction:column;gap:inherit;transition:opacity .2s;}.alb-lista.carica{opacity:.45;}",
-      ".alb-riga{cursor:pointer;}.alb-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.alb-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.alb-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
+      ".alb-riga{cursor:pointer;}.albo-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.albo-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.albo-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
       ".alb-nota{margin-top:10px;}",
       ".alb-corona{margin:0;text-align:center;font-weight:800;font-size:.92rem;color:var(--o-oro, #ffd75e);letter-spacing:.01em;}",
       // la formazione del record: la schermata del campione, sul palco, in un foglio sopra la pagina
@@ -3421,6 +3421,7 @@
     // (i conti già fatti con i dati di prima)
     ROSE_SA = null; OVR.scala = null; OVR_SQ = {}; XI_SQ = {}; REP_SQ = {}; REP_MED = null; FIG_URL = {}; FIG_CACHE = {}; BUSTI_URL = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; COPPIE_ORA = null;
     STAG_ATT = id;
+    if (!id && CITTA_CARTE) { try { cittaCarta("Napoli"); } catch (e) {} }   // 🏙️ (la stagione di oggi: le città dietro le carte cominciano ad arrivare subito, così la prima carta le ha già)
   }
   // 📅 la scritta dell'anno («⚽ Serie A 2017-18»): all'asta e nella giornata, così si capisce subito che anno è (niente con la stagione di oggi)
   function bollinoStagione(el, id, classe) { return id && STAGIONI[id] ? el("div", { class: "as-stagione " + (classe || ""), text: "⚽ " + STAGIONI[id].nome }) : null; }
@@ -4183,7 +4184,7 @@
   }
   var FIG_URL = {};
   function figurinaURL(c) {   // (l'immagine della figurina della formazione finale, ricordata: così le cinque della rosa sono già pronte quando si gira)
-    var k = c.nome + "|" + c.squadra + "|" + (c.prezzo || "") + "|" + (OVR.on ? 1 : 0) + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
+    var k = c.nome + "|" + c.squadra + "|" + (c.prezzo || "") + "|" + (OVR.on ? 1 : 0) + (cittaCarta(c.squadra) ? "|cit" : "") + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
     if (FIG_URL[k] === undefined) { var fc = figurinaCanvas(c, c.prezzo || null, 120); try { FIG_URL[k] = fc ? fc.toDataURL("image/png") : null; } catch (e) { FIG_URL[k] = null; } }
     return FIG_URL[k];
   }
@@ -4638,7 +4639,7 @@
   }
   function figurinaCanvas(c, prezzo, w, coperto) {   // (coperto: l'overall è un «?»: all'asta il valore resta segreto fino alla fine)   // c: { nome, squadra, ruolo }. Torna il canvas (w px di larghezza) o null
     if (!c || !c.squadra) return null;
-    var k = c.nome + "|" + c.squadra + "|" + prezzo + "|" + Math.round(w) + "|" + fasciaDi(c) + (GRAF2.on ? "|2" : "") + (OVR.on ? (coperto ? "|o?" : "|o") : "");
+    var k = c.nome + "|" + c.squadra + "|" + prezzo + "|" + Math.round(w) + "|" + fasciaDi(c) + (GRAF2.on ? "|2" : "") + (OVR.on ? (coperto ? "|o?" : "|o") : "") + (GRAF2.on && cittaCarta(c.squadra) ? "|cit" : "");
     if (FIG_CACHE[k]) return FIG_CACHE[k];
     if (FIG_N > 30) { FIG_CACHE = {}; FIG_N = 0; }   // (non se ne tengono troppe: sono foto grandi)
     var d = Math.min(3, window.devicePixelRatio || 1), h = Math.round(w * 1.36), cv = document.createElement("canvas");
@@ -4995,30 +4996,33 @@
   // (o in un pulsante con la sua etichetta: l'etichetta resta, il tasto «indietro» del telefono lo trova come prima); nei testi resta il segno.
   var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella",
     "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
-    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione", "📒": "album", "📦": "pacchetto" };
+    "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro", "🦶": "punizione", "📒": "album", "📦": "pacchetto", "👟": "scarpino", "🟨": "giallo", "🟥": "rosso" };
   // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦|👟|🟨|🟥)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
   // sicurezza si azzerava a ogni fotogramma: col telefono bloccato i fotogrammi si fermano ma la partita online continua a scrivere, il conto
   // passava 60 e le faccine si spegnevano fino a ricaricare la pagina. Ora il conto è a tempo (60 giri in 0,1 s = davvero un giro a vuoto) e
   // dopo 2 s si riaccende da solo. Le immagini: se una non arriva si riprova (fino a 6 volte, sempre più piano), ognuna per conto suo.
   // FX_VER nel nome: quando un'immagine cambia (VS, lente, mano e macchina rifatte) si alza, così nessun telefono tiene quella vecchia.
   var FX_VER = 2;
-var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
+var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta", "ic-scarpa": "scarpino", "ic-carta.gialla": "giallo", "ic-carta.rossa": "rosso" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
-    var r = [".fx{text-shadow:none;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
+    // 🩹 (21 dic 2026, il proprietario: «il numero di quanto hai pagato… esce fuori dal riquadro») la nostra faccina è uno <span>: le regole dei giochi
+    //  per gli span (es. «.st-slot span», la targhetta col nome sotto la maglia) la facevano diventare un riquadro a capo e il numero usciva. Qui si
+    //  rimette com'era l'emoji scritta nel testo (le misure del tasto, FX_TASTO, restano più forti)
+    var r = [".fx{text-shadow:none;}", "span.fx.fx.fx.fx{display:inline;position:static;float:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;max-width:none;min-width:0;width:auto;height:auto;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;vertical-align:baseline;transform:none;background-color:transparent;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
     Object.keys(FX_EMO).forEach(function (e) {
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
-      r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
+      r.push(".fx-ok-" + n + " " + (FX_TASTO[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
     //  grandezze e nient'altro»): i bonus e malus DISEGNATI (ICONE_BONUS: pagelle, rose, podio…) prendono la stessa immagine di Gemini della giornata,
-    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. Senza immagine nostra restano disegnati 👟 🧤 ❌ 🟨 🟥
-    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-ok-" + n + " .ic-b." + c + "{background-image:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ");}"); });
+    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. Senza immagine nostra restano disegnati 🧤 ❌ (21 dic: arrivati anche 👟 🟨 🟥)
+    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-ok-" + n + " .ic." + c + "{background:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ") center/contain no-repeat;" + (/carta/.test(c) ? "transform:none;box-shadow:none;border-radius:0;" : "") + "}"); });   // (👟 🟨 🟥 21 dic 2026: lo scarpino e i cartellini di Gemini, ritagliati della forma della loro casella)
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {
@@ -9180,6 +9184,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
 
+    citta: function (v) { if (v != null) { CITTA_CARTE = !!v; FIG_CACHE = {}; FIG_URL = {}; } return CITTA_CARTE; }, cittaPronte: function () { return Object.keys(CC_IMG).filter(function (k) { return CC_IMG[k].ok; }).length; },   // (🏙️ per le prove della città dietro le carte)
     grafica: function (v) { if (v != null) { GRAF2.on = !!v; FIG_CACHE = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; BUSTI_URL = {}; } return GRAF2.on; }, formazione: function (v) { if (v) { FORM_STILE = v; BUSTI_URL = {}; } return FORM_STILE; }, busto: function (c, w) { return bustoCanvas(c, w); }, overall: function (v) { if (v != null) { OVR.on = !!v; FIG_CACHE = {}; } return OVR.on; }, ovr: function (c) { return overallDi(c); }, testa: function (cv, a, fronte) { disegnaTestina(cv, a, fronte); }, figurina: function (c, prezzo, w) { return figurinaCanvas(c, prezzo, w); } };   // (per le prove e per aprire l'editor da fuori)
   // 🧑 la TESTA con l'aspetto vero, disegnata nelle coordinate di chi la chiama: centro (0, cy), raggio r, lo (1/-1: il lato in ombra).
   // fronte: vista davanti (figurina, anteprima) con due occhi e il sorriso; se no di profilo come gli omini del campo (un occhio, verso dove guarda)
@@ -10125,6 +10130,27 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var CITTA_SPAZIO = 0.32;   // (lo spazio sopra la carta per la città, in altezza dell'immagine, uguale per tutte le squadre: sui telefoni bassi la carta si stringe)
   var ALB_IMG = { cartella: "carte/album/", copertina: "copertina-stadio", pacchetto: true, pacchettiStagione: [], festa: Object.keys(ALB_CITTA) };   // (festa: le città di Gemini già arrivate, carte/album/festa/<Squadra>.webp)
   function albImg(nome) { return ALB_IMG.cartella + nome + ".webp"; }
+  // 🏙️ LA CITTÀ DIETRO LA CARTA (21 dic 2026, il proprietario: «Sì, vai, mettiamo la città dietro le carte. Mi raccomando, solo sull'asta
+  //  di quest'anno»). Dietro il calciatore di ogni carta e figurina della stagione di OGGI (2026/27: STAG_ATT null), al posto dei raggi e
+  //  della curva a tinta della squadra, la città di Gemini dell'album, già ritagliata sul monumento alla misura della foto della carta
+  //  (carte/album/carta/<file>.webp, 420x477, circa 21 KB l'una, fatte da D:/SG-citta-carte/ritaglia.js) e scurita qui sopra. Le stagioni passate restano come
+  //  prima. Le immagini si scaricano alla prima carta di oggi (tutte e 20, piccole); finché una non c'è la carta ha il fondo di prima.
+  //  Interruttore: CITTA_CARTE = false → tutto come prima.
+  var CITTA_CARTE = true, CC_IMG = {}, CC_VIA = false;
+  function cittaCarta(sq) {
+    if (!CITTA_CARTE || STAG_ATT || !sq || !ALB_CITTA[sq]) return null;
+    if (!CC_VIA) { CC_VIA = true; Object.keys(ALB_CITTA).forEach(caricaCittaCarta); }
+    var o = CC_IMG[sq]; return o && o.ok ? o.im : null;
+  }
+  function caricaCittaCarta(sq) {
+    if (CC_IMG[sq]) return;
+    var im = new Image(), o = CC_IMG[sq] = { im: im, ok: false };
+    im.decoding = "async"; im.onload = function () { o.ok = !!im.naturalWidth; }; im.src = albImg("carta/" + (ALB_CITTA[sq].file || sq));
+  }
+  function cittaDietro(cx, im, x, y, w, h) {   // la città dentro la foto della carta, poi il velo scuro: il calciatore stacca, il nome si legge
+    cx.drawImage(im, x, y, w, h);
+    var g = cx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "rgba(8,10,24,.38)"); g.addColorStop(0.55, "rgba(8,10,24,.5)"); g.addColorStop(1, "rgba(8,10,24,.82)"); cx.fillStyle = g; cx.fillRect(x, y, w, h);
+  }
   function metalloDi(f) { return METALLI[ALB_SPECIALI[f] || f] || null; }
   function luce(x) { var s = String(x), m = s.indexOf("rgb") === 0 ? s.replace(/[^0-9,]/g, "").split(",") : null, n = m ? 0 : parseInt(s.slice(1), 16) || 0, v = m ? [+m[0], +m[1], +m[2]] : [n >> 16, n >> 8 & 255, n & 255]; v = v.map(function (y) { y /= 255; return y <= 0.03928 ? y / 12.92 : Math.pow((y + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
   function contrasto(a, b) { var x = luce(a), y = luce(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
@@ -10165,8 +10191,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     cx.save(); tondo(m, m, iw, ih, w * 0.04); cx.clip();
     var g = cx.createLinearGradient(0, m, 0, m + ih); g.addColorStop(0, scuro(c0, 1.0)); g.addColorStop(1, scuro(c0, 0.45)); cx.fillStyle = g; cx.fillRect(m, m, iw, ih);
     var gr = cx.createRadialGradient(w / 2, m + ih * 0.36, 0, w / 2, m + ih * 0.36, iw * 0.7); gr.addColorStop(0, "rgba(255,255,255,.42)"); gr.addColorStop(0.5, "rgba(255,255,255,.1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = gr; cx.fillRect(m, m, iw, ih);   // (la luce dietro il calciatore)
+    var cit = cittaCarta(c.squadra); if (cit) cittaDietro(cx, cit, m, m, iw, ih); else {   // 🏙️ (21 dic 2026) la città, solo per le carte di oggi
     cx.globalAlpha = 0.1; cx.fillStyle = c1; for (var a = 0; a < 14; a++) { var an = PI * (1.05 + a * 0.065); cx.beginPath(); cx.moveTo(w / 2, m + ih * 0.42); cx.lineTo(w / 2 + Math.cos(an) * iw * 1.2, m + ih * 0.42 + Math.sin(an) * iw * 1.2); cx.lineTo(w / 2 + Math.cos(an + 0.03) * iw * 1.2, m + ih * 0.42 + Math.sin(an + 0.03) * iw * 1.2); cx.closePath(); cx.fill(); } cx.globalAlpha = 1;   // (i raggi)
     for (var fy = 0; fy < 3; fy++) { cx.fillStyle = "rgba(0,0,0," + (0.18 + fy * 0.08) + ")"; var yy = m + ih * (0.62 + fy * 0.07), rr = w * 0.028; for (var fx = m - rr; fx < m + iw + rr; fx += rr * 1.7) { cx.beginPath(); cx.arc(fx + (fy % 2) * rr * 0.85, yy, rr, PI, 0); cx.fill(); } cx.fillRect(m, yy, iw, ih); }   // (la curva sullo sfondo)
+    }
     cx.fillStyle = "rgba(0,0,0,.09)"; var pz = w * 0.032; for (var py = m; py < m + ih; py += pz) for (var px = m + ((py / pz) % 2) * pz / 2; px < m + iw; px += pz) { var rp = pz * 0.14 * (0.5 + (py - m) / ih); cx.beginPath(); cx.arc(px, py, rp, 0, PI * 2); cx.fill(); }   // (i puntini della stampa)
     var B = Math.round(w * 1.03), bc = null; try { bc = bustoCanvas(c, B); } catch (e) {}   // 🧑 (9 nov 2026) lo stesso mezzo busto della formazione: braccia, posa, faccia
     if (bc) cx.drawImage(bc, w / 2 - B / 2, m + ih * 0.36 - B * 0.235, B, B);
@@ -15618,8 +15646,18 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     ALL_FATTO[vm.sessione] = 1;
     try { C.allenatori.partita({ gioco: "astafanta", id: vm.sessione, posto: r.pos || (cl.indexOf(r) + 1), posti: cl.length, amici: true }); } catch (e) {}
   }
+  // ✋ (21 dic 2026) il mio posto sul podio di «Trova la partita» (null = non ero al tavolo alla fine: conto ultimo). (🔁 20 dic 2026: chi non è
+  // al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
+  var PODIO_TROVA = {};
+  function postoTrova(vm, myId) {
+    var gMe = trova(vm.giocatori || [], myId); if (!gMe || gMe.via || gMe.fuori) return null;
+    var cl = vm.classifica || [], rT = cl.filter(function (r) { return r.id === myId; })[0]; if (!rT) return null;
+    var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== myId; };
+    return { posto: cl.some(fuoriT) ? cl.slice(0, cl.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (cl.indexOf(rT) + 1), posti: cl.length };
+  }
   function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo; anche durante la giornata, prima del podio)
     if (!vm || !vm.trova || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
+    if (vm.fase === "fine" && vm.sessione && PODIO_TROVA[vm.sessione]) return allenatoriPartita(vm, PODIO_TROVA[vm.sessione]);   // ✋ (21 dic 2026) dal podio, anche prima che i punti si contino: il mio posto, mai ultimo
     var n = (vm.giocatori || []).length; if (trova(vm.giocatori || [], myId)) { numeriTrova("tp_esce"); allenatoriPartita(vm, { posto: n, posti: n, uscito: true }); }
   }
   // 🔁 (20 dic 2026, notte; il proprietario: «se io durante la partita perdo la connessione e poi la riprendo subito, deve darmi la possibilità
@@ -16780,17 +16818,15 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           if (vm.trova) dimenticaRientro(vm.codice);   // (la partita è finita: niente più «Rientra»)
           var gMe = vm.trova && !t.guarda ? trova(vm.giocatori, cb.myId) : null;
           if (gMe && (gMe.via || gMe.fuori)) { escoDaTrova(vm, cb.myId); return; }   // 🔎 (20 dic 2026) non ero al tavolo alla fine (giocava un Bot al mio posto): ultimo, e niente trofei, figurine né record
-          var rT = vm.trova ? (vm.classifica || []).filter(function (r) { return r.id === cb.myId; })[0] : null;   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           if (!vm.trova || vm.amichevole) allenatoriAmici(vm, cb.myId, t);   // 👥🏆 tra amici (meno punti, nessuno perde)
-          // (🔁 20 dic 2026: chi non è al tavolo alla fine conta ultimo, quindi chi gli stava dietro sale di un posto)
-          var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== cb.myId; };
-          if (rT) allenatoriPartita(vm, { posto: vm.classifica.some(fuoriT) ? vm.classifica.slice(0, vm.classifica.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (vm.classifica.indexOf(rT) + 1), posti: vm.classifica.length });
+          var pT = vm.trova ? postoTrova(vm, cb.myId) : null; if (pT) allenatoriPartita(vm, pT);   // 🔎 la classifica degli allenatori (sul podio: niente spoiler)
           salvaTrofeiAsta(t, vm, cb.myId, true); var gT = trova(vm.giocatori, cb.myId); salvaTrofeiFanta(t, vm.classifica || [], vm.serieA || null, cb.myId, true, vm.sessione, { tr: gT && gT.tr, gufi: (R && R.gufi) || vm.gufi || null, veri: vm.veri }); },   // 🏆 (24 nov 2026) i trofei sul podio, mai all inizio della giornata
         gufi: vm.gufi || null, onGufo: io && !t.guarda ? (cb.onGufo || null) : null, onFischio: cb.onFischio || null,   // 🦉 / 🍀 (chi guarda vede i gufetti ma non tocca)
         foto: function () { fotoRose(vm.classifica || [], io ? io.nome : null); },   // 📸 la mia rosa (chi guarda: tutte)
         onEsci: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
         bottoni: function () {
           var el = t.el, fa = t.faccine && !t.guarda ? t.faccine() : null;   // (le faccine della saletta, sul podio)
+          if (vm.trova && !t.guarda && vm.sessione && !(vm.sessione in PODIO_TROVA)) PODIO_TROVA[vm.sessione] = postoTrova(vm, cb.myId);   // ✋ (il podio si vede: da qui chi esce ha il suo posto)
           fa = fa ? el("div", { style: "width:100%;display:flex;justify-content:center" }, [ fa ]) : null;
           // chi guarda col link: faccine e uscita nella targhetta del core; alla prossima partita entra da solo
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
@@ -17075,7 +17111,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     s.classList.add("alb"); if (o.menu) s._menu = o.menu; if (o.tabs) o.tabs(s);
     return s;
   }
-  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
+  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); try { if (!STAG_ATT) cittaCarta("Napoli"); } catch (e) {}   /* 🏙️ (le città dietro le carte di oggi cominciano ad arrivare mentre si guarda lo scaffale) */ if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
   // ⏳ una stagione passata che il telefono non ha ancora: si scarica (come quando si gioca)
   function albPronta(stag, fn) {
     if (stagionePronta(stag)) return fn();

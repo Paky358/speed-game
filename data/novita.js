@@ -9,6 +9,50 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 667,
+    data: "21 dicembre 2026",
+    titolo: "🏅 Mini Asta: i record di nuovo con nomi e punti",
+    descrizione: [
+      "Nella Classifica, linguetta «Mini Asta», ogni riga dei record mostra di nuovo il nome e il punteggio, anche dopo aver guardato l'album o aperto un pacchetto: prima a volte restavano solo l'avatar e la data.",
+      "In alto, su quella linguetta, ora c'è scritto «I record della Mini Asta»."
+    ]
+  },
+  {
+    v: 666,
+    data: "21 dicembre 2026",
+    titolo: "👟 Mini Asta: scarpino e cartellini nuovi",
+    descrizione: [
+      "L’assist, il cartellino giallo e il cartellino rosso hanno le icone nuove, come gol e porta inviolata: nelle pagelle, sul podio, nella scheda del calciatore nell’album e durante la giornata, alla stessa misura di prima."
+    ]
+  },
+  {
+    v: 665,
+    data: "21 dicembre 2026",
+    titolo: "🏆 Mini Asta: i punti da allenatore restano a vista",
+    descrizione: [
+      "A fine partita di «Trova la partita» la schermata dei punti da allenatore resta finché non tocchi «Avanti»: si vedono i punti che si sommano e la barra che sale, anche se proprio in quel momento stavi toccando «Esci».",
+      "Chi esce dal podio subito, prima che i punti si contino, prende i punti del suo posto e non quelli dell'ultimo.",
+      "Gli avvisi di trofei e figurine aspettano che chiudi i punti, invece di comparire sopra mentre li guardi."
+    ]
+  },
+  {
+    v: 664,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: il prezzo pagato torna nel suo riquadrino",
+    descrizione: [
+      "Sul campetto dell’asta il numero di quanto hai pagato il calciatore sta di nuovo dentro il riquadrino sopra la maglia, accanto al sacchetto, anche coi prezzi a due cifre."
+    ]
+  },
+  {
+    v: 663,
+    data: "21 dicembre 2026",
+    titolo: "🏙️ Mini Asta: la città dietro le carte",
+    descrizione: [
+      "Dietro ogni calciatore della Serie A di quest’anno ora c’è la sua città, la stessa dell’album: il Vesuvio per il Napoli, il Duomo per l’Inter, il Colosseo per la Roma, e così per tutte le 20 squadre.",
+      "La vedi nella carta che vola all’«AGGIUDICATO!», nelle rose, nell’album e nei pacchetti. Le annate del passato restano come prima."
+    ]
+  },
+  {
     v: 662,
     data: "21 dicembre 2026",
     titolo: "⏱️ Mini Asta: rilanci più svelti",

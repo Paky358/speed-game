@@ -104,7 +104,7 @@
     [chi, quando].forEach(function (k) { if (!b[voci[k]].classList.contains("on")) b[voci[k]].click(); });
     await W.aspetta(function () { return !q(P, ".alb-lista.carica"); }, 8000); await W.dorme(250);
   }
-  function righe(P) { return qa(P, ".alb-lista .alb-riga").map(function (b) { return (b.querySelector(".am-pos").textContent + " " + b.querySelector(".am-nome").textContent.replace(" (tu)", "*") + " " + b.querySelector(".alb-num b").textContent).trim(); }); }
+  function righe(P) { return qa(P, ".alb-lista .alb-riga").map(function (b) { return (b.querySelector(".am-pos").textContent + " " + b.querySelector(".am-nome").textContent.replace(" (tu)", "*") + " " + b.querySelector(".albo-num b").textContent).trim(); }); }
 
   COPIONE.aggiungi("ab3", { nome: "Albo d'oro: la pagina nelle 4 combinazioni, l'ordine con lo spareggio, i finti fuori, la mia riga, la formazione, niente lampeggio", fai: async function () {
     BR.pubblici = {};

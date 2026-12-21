@@ -446,15 +446,25 @@
       : es.uscito ? "Sei uscito a metà: conta come ultimo" : "🏆 Classifica allenatori · " + es.posto + "° posto" });
     var sotto = el("div", { class: "al-es-sotto", text: cifre(p0) + " punti" });
     var annuncio = el("div", { class: "al-es-annuncio" }), perche = el("div", { class: "al-es-perche" });
+    // ✋ (21 dic 2026, il proprietario: «clicco esci, per mezzo secondo… appare la schermata dei punti… ma poi sparisce subito e mi riporta
+    // l'altra volta alla schermata del podio… ti deve rimanere quella schermata e si deve vedere il punteggio che avanza») la schermata arriva
+    // da sola sul podio, spesso proprio mentre il dito va su «🏠 Esci»: quel tocco finiva sul velo scuro e la chiudeva. Ora la chiude SOLO
+    // chi gioca: «Avanti» (o «indietro» del telefono, che tocca il velo: i suoi tocchi non sono del dito), mai il velo toccato col dito, e
+    // nei primi istanti (i punti che si sommano, e il cambio di gradino) nessun tocco la chiude
+    var nata = Date.now(), FERMA_MS = es.su || es.giu ? 2700 : 1500;
     var chiudi = el("button", { class: "btn btn-fantasma al-es-chiudi", type: "button", text: "Avanti", onclick: function () { via(); } });
     var box = el("div", { class: "al-es-box al-g" + es.prima.g, role: "dialog", "aria-live": "polite" }, [ testa, st, nomeG, numero, barra, sotto, annuncio ].concat(es.amici ? [perche] : [], [chiudi]));
     var fondo = el("div", { class: "al-esito" }, [ box ]);
-    fondo.addEventListener("click", function (e) { if (e.target === fondo) via(); });
+    fondo.addEventListener("click", function (e) { if (e.target === fondo && !e.isTrusted) via(); });
     document.body.appendChild(fondo);
     requestAnimationFrame(function () { fondo.classList.add("on"); });
-    var tempi = [];
+    var tempi = [], andata = false;
     function poi(ms, f) { tempi.push(setTimeout(f, ms)); }
-    function via() { tempi.forEach(clearTimeout); fondo.classList.remove("on"); setTimeout(function () { if (fondo.parentNode) fondo.parentNode.removeChild(fondo); }, 300); }
+    function via() {
+      if (andata || Date.now() - nata < FERMA_MS) return;
+      andata = true; tempi.forEach(clearTimeout); fondo.classList.remove("on");
+      setTimeout(function () { if (fondo.parentNode) fondo.parentNode.removeChild(fondo); if (cuore.prossimoAvviso) try { cuore.prossimoAvviso(); } catch (e) {} }, 300);   // (gli avvisi tenuti in fila: ora)
+    }
     // 1) i punti che arrivano (sempre lo stesso ritmo, qualunque sia l'esito)
     poi(500, function () {
       var d = es.delta, t0 = performance.now(), dur = 900;
