@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 656,
+    data: "21 dicembre 2026",
+    titolo: "📒 Mini Asta: l’album e la bustina nostri",
+    descrizione: [
+      "Nel riquadro «Il tuo album», dentro l’album, nei pacchetti e negli avvisi dopo la partita il libro del telefono diventa il nostro album lampone con la figurina d’oro, e la scatola dei pacchetti diventa la nostra bustina."
+    ]
+  },
+  {
     v: 654,
     data: "21 dicembre 2026",
     titolo: "📐 Mini Asta: rigori, punizioni e angoli in colonna",
