@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 659,
+    data: "21 dicembre 2026",
+    titolo: "📒 Mini Asta: il pacchetto di figurine vero",
+    descrizione: [
+      "Accanto ai pacchetti da aprire (nel riquadro dell’album, nei Trofei, nella schermata dei pacchetti e nell’avviso dopo la partita) ora c’è il nostro pacchetto di figurine lampone col pallone d’oro, non più la busta dell’offerta in busta chiusa."
+    ]
+  },
+  {
     v: 658,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta: parate più svelte e panchine a posto",
