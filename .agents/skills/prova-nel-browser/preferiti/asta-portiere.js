@@ -137,12 +137,20 @@
     // ⚔️ (11 nov sera) attacco, centrocampo e difesa coi ruoli del fantacalcio (il proprietario: «Pulisic fa il centrocampista, quindi ha solo Ramos
     // in attacco»): l'attacco del Milan (un attaccante solo nel suo 4-3-3) è l'overall del suo attaccante più forte
     var rp = {}; sq.forEach(function (s) { var r = fuori.reparti(s); rp[s] = r; ["att", "cen", "dif"].forEach(function (k) { if (!(r[k] >= 60 && r[k] <= 95)) ko.push(s + ": " + k + " " + r[k]); }); });
-    var milA = fuori.rose()["Milan"].filter(function (c) { return c.ruolo === "A"; }).sort(function (x, y) { return y.q - x.q; })[0];
-    if (fuori.modulo("Milan").A === 1 && (!milA || Math.abs(rp.Milan.att - fuori.ovrQ("A", milA.q)) > 0.01)) ko.push("il Milan: l'attacco è " + rp.Milan.att + ", non quello di " + (milA && milA.nome));
+    // 🧩 (21 dic 2026, il proprietario: «Contali in attacco») l'attacco è chi gioca davanti (attaccanti e centrocampisti dell'elenco «davanti»), il
+    // centrocampo chi sta in mezzo e gli esterni della difesa a tre, la difesa il portiere e i centrali: nel Milan l'attacco è la media di Ramos, Pulisic e Rabiot
+    var milF = fuori.rose()["Milan"].filter(function (c) { return /^(Ramos G\.|Pulisic|Rabiot)$/.test(c.nome); });
+    var milAtt = milF.reduce(function (t, c) { return t + fuori.ovrQ(c.ruolo, c.q); }, 0) / Math.max(1, milF.length);
+    if (milF.length !== 3 || Math.abs(rp.Milan.att - milAtt) > 0.01) ko.push("il Milan: l'attacco è " + rp.Milan.att + ", non la media di Ramos, Pulisic e Rabiot (" + milAtt + ")");
+    if (fuori.modulo("Bologna").A !== 0) ko.push("il Bologna: Fantalab non mette attaccanti veri");
     // 👕 (11 nov notte, il proprietario: «il Milan con il 4-3-3, chi sta a destra e a sinistra?») in campo i titolari al loro posto: chi gioca davanti
     // nella linea d'attacco, gli esterni a tutta fascia sulle fasce (mai in mezzo alla difesa), l'attaccante più forte di punta; tutti diversi
     var linea = function (s, nomi) { var p = fuori.posti(s, true), t = fuori.titolari(s, p), n = fuori.modulo(s).linee.length, l = {}; p.forEach(function (o, i) { if (t[i]) l[t[i].nome] = o; }); return { l: l, n: n, t: t }; };
-    var M1 = linea("Milan"); ["Pulisic", "Moreira"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li < M1.n - 2) ko.push("il Milan: " + x + " non è davanti (linea d'attacco o dietro la punta)"); });   // (21 dic 2026: col 3-4-2-1 di Fantalab dietro Ramos)
+    var M1 = linea("Milan"); ["Pulisic", "Rabiot"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li < M1.n - 2) ko.push("il Milan: " + x + " non è davanti (dietro Ramos)"); });   // (21 dic 2026: il 3-4-2-1 di Fantalab)
+    ["Moreira", "Hutchinson"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li !== 1 || Math.abs(M1.l[x].y - 0.5) < 0.3) ko.push("il Milan: " + x + " non è esterno sulla fascia"); });
+    var B0 = linea("Bologna"); ["Cambiaghi", "Odgaard", "Orsolini"].forEach(function (x) { if (!B0.l[x] || B0.l[x].li !== B0.n - 1) ko.push("il Bologna: " + x + " non è nei tre davanti"); });
+    ["Miranda J.", "Zortea"].forEach(function (x) { if (!B0.l[x] || B0.l[x].li !== 1 || Math.abs(B0.l[x].y - 0.5) < 0.3) ko.push("il Bologna: " + x + " non è esterno"); });
+    var I0 = linea("Inter"); if (!I0.l["Diouf"] || I0.l["Diouf"].li !== 1 || Math.abs(I0.l["Diouf"].y - 0.5) < 0.3) ko.push("l'Inter: Diouf non è esterno sulla fascia");
     // ⚽ (1 dic 2026, il proprietario: Odgaard «facciamolo giocare bello in avanti») nel Bologna Orsolini e Cambiaghi dietro la punta; Odgaard non è titolare,
     // ma un vostro centrocampista dell'elenco «davanti» va prima nei posti da centrocampista della linea d'attacco (in attacco e in difesa)
     var B1 = linea("Bologna"); ["Orsolini", "Cambiaghi"].forEach(function (x) { if (!B1.l[x] || B1.l[x].li < B1.n - 2) ko.push("il Bologna: " + x + " non è dietro la punta"); });

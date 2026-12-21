@@ -5179,7 +5179,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // fantacalcio reale») PALLE_FERME: i gol (e le occasioni, con gli STESSI pesi) nascono più spesso da calcio d'angolo, da punizione dalla fascia e
   // da punizione diretta, al posto delle scene d'azione: i gol a partita non cambiano, cambia a chi vanno (la punizione diretta la segna chi la batte,
   // l'assist dell'angolo e della punizione dalla fascia è di chi lo batte: tiriPiazzati). Misurato con la simulazione: vedi docs/giochi/astafanta-giornata.md
-  var PALLE_FERME = { angolo: 3.6, laterale: 3.6, punizione: 1 };
+  var PALLE_FERME = { angolo: 3.3, laterale: 2.7, punizione: 1 }   // (21 dic 2026 notte, il proprietario: «Abbassalo un po'»: la punizione dalla fascia da 3,6 a 2,7 perché il rigorista resti davanti; l'angolo 3,3 tiene gli angoli come nella v669);
   function piuPalle(l) { l.forEach(function (x) { if (PALLE_FERME[x[0]]) x[1] *= PALLE_FERME[x[0]]; }); return l; }
   piuPalle(SCENE_ASS); piuPalle(SCENE_SOLO);
   var SCENE_OCC = SCENE_ASS.concat(SCENE_SOLO).filter(function (x) { return x[1] >= 1; });   // (le rarità hanno le loro occasioni a parte)
@@ -9935,7 +9935,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🧩 IL MODULO DI OGNI SQUADRA (11 nov 2026, il proprietario: «ogni squadra ha il suo modulo… la formazione più forte possibile… e si prende
   // l'overall di quella»; data/fanta-moduli.js): le linee del modulo (3-5-2: 3, 5, 2) e quanti difensori, centrocampisti e attaccanti CON I RUOLI
   // DEL FANTACALCIO ci sono negli 11 (gli esterni a tutta fascia spesso D, le ali spesso C). Senza dati: 4-3-3
-  function moduloDi(sq) { var M = (((window.SG_FANTA_MODULI || {}).squadre) || {})[sq]; return M ? { mod: M[0], linee: String(M[0]).split("-").map(Number), D: M[1], C: M[2], A: M[3], davanti: M[4] || [], esterni: M[5] || [] } : { mod: "4-3-3", linee: [4, 3, 3], D: 4, C: 3, A: 3, davanti: [], esterni: [] }; }
+  function moduloDi(sq) { var M = (((window.SG_FANTA_MODULI || {}).squadre) || {})[sq]; return M ? { mod: M[0], linee: String(M[0]).split("-").map(Number), D: M[1], C: M[2], A: M[3], davanti: M[4] || [], esterni: M[5] || [], esterniC: M[6] || [] } : { mod: "4-3-3", linee: [4, 3, 3], D: 4, C: 3, A: 3, davanti: [], esterni: [], esterniC: [] }; }   // (esterniC: i centrocampisti esterni a tutta fascia, 21 dic 2026)
   // 🧩 (11 nov 2026) i posti in campo dal modulo della squadra: le linee dalla difesa all'attacco, i difensori nella prima (quelli in più, gli
   // esterni, ai lati della seconda), gli attaccanti nell'ultima (quelli in più ai lati della penultima), i centrocampisti nel resto. Chi attacca
   // ha le linee alte, chi difende basse; il portiere per primo. Ogni posto sa il suo ruolo (ru): gli attaccanti stanno davanti, i difensori dietro
@@ -9981,12 +9981,31 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // (1 portiere e i difensori, centrocampisti e attaccanti del suo modulo: la formazione più forte, anche con chi è infortunato), compresi quelli solo per il campo; se in un ruolo non ce ne sono abbastanza, il
   // posto va al migliore rimasto (mai un portiere fuori dalla porta). Si rifà da solo con le quotazioni nuove. Con un decimale (q1: vero)
   var OVR_SQ = {}, XI_SQ = {}, REP_SQ = {}, REP_MED = null;
-  function undiciPiuForti(sq) {   // la formazione più forte nel suo modulo: [{ r: ruolo, o: overall }]
+  // 🧩 (21 dic 2026, il proprietario: «al fantacalcio giocano in attacco a volte anche i centrocampisti, o a volte i difensori giocano a centrocampo…
+  // Dimarco oltre a essere listato difensore è listato anche esterno»; sulla forza: «Contali in attacco») l'undici più forte si sceglie POSTO PER POSTO
+  // come nelle formazioni di Fantalab (data/fanta-moduli.js): DAVANTI (g "F") i migliori tra gli attaccanti e i centrocampisti dell'elenco «davanti»;
+  // sulle FASCE della difesa a tre (g "W") gli esterni degli elenchi (difensori e centrocampisti); DIETRO (g "D") i difensori centrali; IN MEZZO (g "M")
+  // gli altri centrocampisti. Se in un gruppo non ce ne sono abbastanza, il posto va al migliore rimasto (mai un portiere fuori dalla porta).
+  // Ognuno tiene il suo ruolo del fantacalcio (x.r): per l'overall della squadra conta solo quanto è forte
+  function undiciPiuForti(sq) {   // la formazione più forte nel suo modulo: [{ k, nome, q, r: ruolo, o: overall, g: il posto (P, F, W, M, D) }]
     if (!XI_SQ[sq]) {
       var l = (roseSerieA()[sq] || []).concat(campoDi(sq)).map(function (c) { return { k: c.k, nome: c.nome, q: c.q, r: c.ruolo, o: ovrDaQ(c.ruolo, c.q) }; });
-      var mo = moduloDi(sq), NUM = { P: 1, D: mo.D, C: mo.C, A: mo.A }, xi = [], resto = [], giu = function (a, b) { return b.o - a.o || (a.k < b.k ? -1 : 1); };   // 🧩 (nel suo modulo)
-      ["P", "D", "C", "A"].forEach(function (r) { var lr = l.filter(function (x) { return x.r === r; }).sort(giu); xi = xi.concat(lr.slice(0, NUM[r])); resto = resto.concat(lr.slice(NUM[r])); });
-      XI_SQ[sq] = xi.concat(resto.filter(function (x) { return x.r !== "P"; }).sort(giu).slice(0, Math.max(0, 11 - xi.length)));
+      var mo = moduloDi(sq), giu = function (a, b) { return b.o - a.o || (a.k < b.k ? -1 : 1); }, xi = [], preso = {};
+      var dav = mo.davanti.map(normNome), est = mo.esterni.map(normNome), estC = mo.esterniC.map(normNome), nome = function (x) { return normNome(x.nome); };
+      var gruppi = [
+        ["P", 1, function (x) { return x.r === "P"; }],
+        ["F", mo.A + mo.davanti.length, function (x) { return x.r === "A" || (x.r === "C" && dav.indexOf(nome(x)) >= 0); }],
+        ["W", mo.esterni.length + mo.esterniC.length, function (x) { return (x.r === "D" && est.indexOf(nome(x)) >= 0) || (x.r === "C" && estC.indexOf(nome(x)) >= 0); }],
+        ["D", mo.D - mo.esterni.length, function (x) { return x.r === "D"; }],
+        ["M", mo.C - mo.davanti.length - mo.esterniC.length, function (x) { return x.r === "C"; }]
+      ], manca = [];
+      gruppi.forEach(function (gr) {
+        var ok = l.filter(function (x) { return !preso[x.k] && gr[2](x); }).sort(giu).slice(0, Math.max(0, gr[1]));
+        ok.forEach(function (x) { preso[x.k] = 1; xi.push(Object.assign({}, x, { g: gr[0] })); });
+        for (var i = ok.length; i < gr[1]; i++) manca.push(gr[0]);
+      });
+      l.filter(function (x) { return !preso[x.k] && x.r !== "P"; }).sort(giu).slice(0, manca.length).forEach(function (x, i) { xi.push(Object.assign({}, x, { g: manca[i] })); });
+      XI_SQ[sq] = xi;
     }
     return XI_SQ[sq];
   }
@@ -10001,7 +10020,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function repartiSquadra(sq) {
     if (!REP_SQ[sq]) {
       var g = { att: [], cen: [], dif: [] };
-      undiciPiuForti(sq).forEach(function (x) { (x.r === "A" ? g.att : x.r === "C" ? g.cen : g.dif).push(x.o); });
+      undiciPiuForti(sq).forEach(function (x) { (x.g === "F" ? g.att : x.g === "M" || x.g === "W" ? g.cen : g.dif).push(x.o); });   // 🧩 (21 dic 2026, «Contali in attacco»: chi gioca davanti conta nell'attacco, gli esterni della difesa a tre nel centrocampo)
       var med = function (l) { return l.length ? l.reduce(function (t, x) { return t + x; }, 0) / l.length : overallSquadra(sq, true); };
       REP_SQ[sq] = { att: med(g.att), cen: med(g.cen), dif: med(g.dif) };
     }
@@ -10049,20 +10068,26 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     fuori.forEach(function (z, k) { var p = (lato === "A" ? dietroA : fuoriD)[k] || [0.6, 0.5]; z.o.x = p[0]; z.o.y = p[1] + (R() - 0.5) * 0.04; z.o.dietro = true; });
     resto.forEach(function (z, k) { var p = slot[k % slot.length]; z.o.x = p[0] + (R() - 0.5) * 0.012; z.o.y = p[1] + (R() - 0.5) * 0.03; });
   }
-  function titolariIn(sq, posti) {
-    var m = moduloDi(sq), n = m.linee.length, dav = m.davanti.map(normNome), per = { P: [], D: [], C: [], A: [] }, out = [];
-    undiciPiuForti(sq).forEach(function (x) { per[x.r].push(x); });
-    if (GK_PARTITA[sq]) per.P = [{ k: GK_PARTITA[sq], nome: splitCalc(GK_PARTITA[sq]).nome, r: "P" }];   // 🧤 (coi portieri gemelli: quello della partita)
-    var cDav = per.C.filter(function (x) { return dav.indexOf(normNome(x.nome)) >= 0; }), cAltri = per.C.filter(function (x) { return cDav.indexOf(x) < 0; });
-    var est = m.esterni.map(normNome), dEst = per.D.filter(function (x) { return est.indexOf(normNome(x.nome)) >= 0; }), dAltri = per.D.filter(function (x) { return dEst.indexOf(x) < 0; });   // (gli esterni a tutta fascia sulle fasce)
+  function titolariIn(sq, posti) {   // 🧩 (21 dic 2026) ogni gruppo dell'undici al suo posto: davanti, sulle fasce, dietro, in mezzo; poi chi resta, nel suo ruolo
+    var m = moduloDi(sq), n = m.linee.length, gr = { P: [], F: [], W: [], D: [], M: [] }, out = [];
+    undiciPiuForti(sq).forEach(function (x) { gr[x.g || (x.r === "P" ? "P" : x.r === "A" ? "F" : x.r === "D" ? "D" : "M")].push(x); });
+    if (GK_PARTITA[sq]) gr.P = [{ k: GK_PARTITA[sq], nome: splitCalc(GK_PARTITA[sq]).nome, r: "P" }];   // 🧤 (coi portieri gemelli: quello della partita)
     var avanti = function (p) { return p.li != null && (p.li === n - 1 || (n >= 4 && p.li === n - 2)); };
-    posti.forEach(function (p, i) { out[i] = p.ru === "C" && avanti(p) ? cDav.shift() || null : p.ru === "D" && p.li > 0 ? dEst.shift() || null : null; });
-    posti.map(function (p, i) { return i; }).filter(function (i) { return posti[i].ru === "A"; }).sort(function (a, b) { return (posti[b].li || 0) - (posti[a].li || 0) || Math.abs(posti[a].y - 0.5) - Math.abs(posti[b].y - 0.5); })
-      .forEach(function (i) { out[i] = per.A.shift() || null; });   // (l'attaccante più forte il più avanti: la punta)
-    posti.forEach(function (p, i) { if (!out[i]) out[i] = p.ru === "C" ? cAltri.shift() || cDav.shift() || null : p.ru === "D" ? dAltri.shift() || dEst.shift() || null : (per[p.ru] || []).shift() || null; });
-    var resto = dAltri.concat(dEst, per.A, cAltri, cDav);   // (se un ruolo non bastava: il migliore rimasto, mai il portiere)
-    posti.forEach(function (p, i) { if (!out[i] && p.ru !== "P") out[i] = resto.shift() || null; });
-    return out.map(function (x) { return x ? { k: x.k, nome: x.nome, asp: aspCampo(x.k), num: numeroMaglia(splitCalc(x.k)).n } : null; });
+    var fascia = function (p) { return p.li != null && p.li > 0 && !avanti(p) && m.linee[0] === 3 && Math.abs(p.y - 0.5) > 0.3; };   // (le fasce del centrocampo, con la difesa a tre)
+    var liberi = function (f) { return posti.map(function (p, i) { return i; }).filter(function (i) { return !out[i] && posti[i].ru !== "P" && f(posti[i]); }); };
+    var metti = function (idx, gente) { idx.forEach(function (i) { if (gente.length) out[i] = gente.shift(); }); };
+    posti.forEach(function (p, i) { if (p.ru === "P" || p.gk) out[i] = gr.P.shift() || null; });
+    // davanti: gli attaccanti ai posti da attaccante (il più forte il più avanti: la punta), poi gli altri
+    var fP = liberi(avanti).sort(function (a, b) { return (posti[a].ru === "A" ? 0 : 1) - (posti[b].ru === "A" ? 0 : 1) || (posti[b].li || 0) - (posti[a].li || 0) || Math.abs(posti[a].y - 0.5) - Math.abs(posti[b].y - 0.5); });
+    metti(fP, gr.F.filter(function (x) { return x.r === "A"; }).concat(gr.F.filter(function (x) { return x.r !== "A"; })));
+    var wP = liberi(fascia).sort(function (a, b) { return (posti[a].ru === "D" ? 0 : 1) - (posti[b].ru === "D" ? 0 : 1); });
+    metti(wP, gr.W.filter(function (x) { return x.r === "D"; }).concat(gr.W.filter(function (x) { return x.r !== "D"; })));
+    metti(liberi(function (p) { return p.ru === "D" && !fascia(p); }), gr.D);
+    metti(liberi(function (p) { return p.ru === "C" && !avanti(p) && !fascia(p); }), gr.M);
+    var resto = gr.F.concat(gr.W, gr.D, gr.M);   // (chi non ha trovato il suo posto, es. sul rigore: prima nel suo ruolo, poi dove c'è posto, mai in porta)
+    ["A", "D", "C"].forEach(function (ru) { metti(liberi(function (p) { return p.ru === ru; }), resto.filter(function (x) { return x.r === ru; }).filter(function (x) { return out.indexOf(x) < 0; })); });
+    resto = resto.filter(function (x) { return out.indexOf(x) < 0; }); metti(liberi(function () { return true; }), resto);
+    return posti.map(function (p, i) { var x = out[i]; return x ? { k: x.k, nome: x.nome, asp: aspCampo(x.k), num: numeroMaglia(splitCalc(x.k)).n } : null; });
   }
   function repartiMedi() {   // la media delle 20 squadre, reparto per reparto
     if (!REP_MED) { var l = Object.keys(((window.SG_FANTA_SQUADRE || {}).squadre) || {}), t = { att: 0, cen: 0, dif: 0 }; l.forEach(function (sq) { var r = repartiSquadra(sq); t.att += r.att; t.cen += r.cen; t.dif += r.dif; }); REP_MED = { att: t.att / Math.max(1, l.length), cen: t.cen / Math.max(1, l.length), dif: t.dif / Math.max(1, l.length) }; }
