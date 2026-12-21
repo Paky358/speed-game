@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 675,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: tredici icone nuove",
+    descrizione: [
+      "Nella giornata le scritte hanno le icone nuove: il pallone con la scia per i tiri fuori, quello che sbatte sul palo, i pugni e la parata di piede del portiere, il monitor del VAR, il fischietto, il cronometro, la pausa, la bandierina del guardalinee, il razzo e la radio.",
+      "Nuovi anche la spunta verde e il diamante, pure nell’album. Le misure sono quelle di prima."
+    ]
+  },
+  {
     v: 674,
     data: "21 dicembre 2026",
     titolo: "🧤 Mini Asta: guanto, rigore sbagliato e X nuovi",
