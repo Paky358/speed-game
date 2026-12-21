@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 672,
+    data: "21 dicembre 2026",
+    titolo: "🧩 Mini Asta: chi gioca davanti conta in attacco",
+    descrizione: [
+      "Nelle squadre di Serie A della giornata ognuno sta dove gioca davvero: i centrocampisti che giocano in avanti, come Pulisic, Rabiot e Orsolini, stanno davanti e contano nella forza dell'attacco; gli esterni a tutta fascia, come Dimarco, giocano sulla fascia e contano nel centrocampo.",
+      "Anche il Venezia ha il suo modulo aggiornato, con Haps e Hainaut sulle fasce."
+    ]
+  },
+  {
     v: 671,
     data: "21 dicembre 2026",
     titolo: "🧩 Mini Asta: i moduli nuovi delle squadre",
