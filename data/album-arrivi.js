@@ -22,6 +22,8 @@ window.SG_ALBUM_ARRIVI = {
     "Udinese": ["D|Palma"],
     // 9 dic 2026: squadre nuove in questa lista
     "Genoa": ["C|Traorè Hj."],
-    "Inter": ["C|Luis Henrique"]
+    "Inter": ["C|Luis Henrique"],
+    // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
+    "Sassuolo": ["C|Dominguez B."]
   }
 };

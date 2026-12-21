@@ -34,5 +34,7 @@ window.SG_FANTA_ALTEZZE = {
   // 1 dic 2026: entrano i calciatori del listone nuovi (il proprietario: «solo chi gioca»)
   "Almqvist (Parma)": 183, "Sierro (Parma)": 185, "De Roon (Roma)": 185, "Odgaard (Bologna)": 188, "Fadera (Cagliari)": 182, "Zerbin (Frosinone)": 182, "Gineitis (Torino)": 187, "Cabal (Juventus)": 186, "Joao Mario (Fiorentina)": 178, "Leite (Lazio)": 188, "Darmian (Bologna)": 183, "Comert (Torino)": 183, "Palma (Udinese)": 194, "Tornqvist (Monza)": 195,
   // 9 dic 2026: i calciatori entrati col listone del 9 dicembre
-  "Traorè Hj. (Genoa)": 184, "Brescianini (Fiorentina)": 188, "Oulai (Fiorentina)": 173, "Luis Henrique (Inter)": 181, "Carboni A. (Monza)": 187, "Koulierakis (Roma)": 188
+  "Traorè Hj. (Genoa)": 184, "Brescianini (Fiorentina)": 188, "Oulai (Fiorentina)": 173, "Luis Henrique (Inter)": 181, "Carboni A. (Monza)": 187, "Koulierakis (Roma)": 188,
+  // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
+  "Dominguez B. (Sassuolo)": 172
 };

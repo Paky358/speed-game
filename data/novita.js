@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 651,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: entra Dominguez",
+    descrizione: [
+      "🆕 Benjamín Dominguez del Sassuolo, centrocampista, va all'asta: quotazione 6, maglia numero 25.",
+      "📒 Nell'album ha il suo posto nella pagina del Sassuolo."
+    ]
+  },
+  {
     v: 650,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: le quotazioni di oggi",

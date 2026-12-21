@@ -57,5 +57,7 @@ window.SG_FANTA_NUMERI = {
   // 9 dic 2026: i calciatori entrati col listone del 9 dicembre
   "Traorè Hj. (Genoa)": 25, "Brescianini (Fiorentina)": 4, "Oulai (Fiorentina)": 42, "Luis Henrique (Inter)": 11, "Carboni A. (Monza)": 44, "Koulierakis (Roma)": 3,
   // 21 dic 2026: il numero che mancava (Wikipedia it e en, rosa e scheda: 17; ESPN mette al 17 un Joao Victor che non è in rosa)
-  "Joao Mario (Fiorentina)": 17
+  "Joao Mario (Fiorentina)": 17,
+  // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
+  "Dominguez B. (Sassuolo)": 25
 };

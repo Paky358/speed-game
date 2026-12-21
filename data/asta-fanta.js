@@ -134,7 +134,7 @@ window.SG_FANTA_CALCIATORI = {
       "Almqvist (Parma)", "Winks (Cagliari)", "Rowe (Atalanta)",
       "Busio (Venezia)", "Casadei (Torino)", "Mkhitaryan (Inter)",
       "Monteiro J. (Lecce)", "De Roon (Roma)", "Fadera (Cagliari)",
-      "Luis Henrique (Inter)", "Pasalic (Atalanta)"
+      "Luis Henrique (Inter)", "Pasalic (Atalanta)", "Dominguez B. (Sassuolo)"
     ],
     // X = SOLO IN CAMPO (10 nov 2026, il proprietario): fuori dall'asta per la quotazione bassa (da 5 in giù), ma giocano nella giornata
     // con la loro squadra, con faccia e numero. Il mazzo dell'asta pesca solo da A, B e C

@@ -339,13 +339,15 @@ window.SG_FANTA_QUOTAZIONI = {
     "Darmian (Bologna)": 9,
     "Comert (Torino)": 5,
     "Palma (Udinese)": 6,
-    "Tornqvist (Monza)": 4,
+    "Tornqvist (Monza)": 4,
     // 9 dic 2026: entrano i calciatori del listone saliti sopra la soglia dell'asta che giocano (il proprietario: «se hanno la soglia, mettili»)
     "Traorè Hj. (Genoa)": 9,
     "Brescianini (Fiorentina)": 5,
     "Oulai (Fiorentina)": 5,
     "Luis Henrique (Inter)": 6,
     "Carboni A. (Monza)": 6,
-    "Koulierakis (Roma)": 4
+    "Koulierakis (Roma)": 4,
+    // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
+    "Dominguez B. (Sassuolo)": 6
   }
 };
