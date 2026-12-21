@@ -5827,6 +5827,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       nuoviPassi(RIVELA); if (RIVELA.finito) { piedeRivela(RIVELA); if (RIVELA.adPodio) RIVELA.adPodio(); } return;
     }
     fermaRivela(RIVELA);
+    GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
@@ -6773,6 +6774,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }); }); });
       campoDi(sq).forEach(function (c) { if (out[c.ruolo] && !presi[c.k]) out[c.ruolo].push({ k: c.k, h: hashNome(c.k + "|" + P.c + "|" + P.f), num: numeroMaglia(c).n, asp: aspCampo(c.k) }); });   // (➕ solo per il campo)
       ["P", "D", "C", "A"].forEach(function (ru) { out[ru].sort(function (a, b) { return a.h - b.h || (a.k < b.k ? -1 : 1); }); });
+      // 🧤 (21 dic 2026) in porta, quando nessuno l'ha comprato, il portiere titolare (prima uno qualsiasi della squadra, anche la riserva); coi gemelli quello della partita, l'altro mai
+      var tit = GK_PARTITA[sq] || ((undiciPiuForti(sq).filter(function (x) { return x.r === "P"; })[0]) || {}).k;
+      out.P = out.P.filter(function (x) { return !GK_NO[x.k]; }); out.P.sort(function (a, b) { return (b.k === tit ? 1 : 0) - (a.k === tit ? 1 : 0); });
       return out;
     }
     function prepara(sc) {   // le maglie e i vostri che non c'entrano (al posto del loro ruolo)
@@ -10031,6 +10035,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function titolariIn(sq, posti) {
     var m = moduloDi(sq), n = m.linee.length, dav = m.davanti.map(normNome), per = { P: [], D: [], C: [], A: [] }, out = [];
     undiciPiuForti(sq).forEach(function (x) { per[x.r].push(x); });
+    if (GK_PARTITA[sq]) per.P = [{ k: GK_PARTITA[sq], nome: splitCalc(GK_PARTITA[sq]).nome, r: "P" }];   // 🧤 (coi portieri gemelli: quello della partita)
     var cDav = per.C.filter(function (x) { return dav.indexOf(normNome(x.nome)) >= 0; }), cAltri = per.C.filter(function (x) { return cDav.indexOf(x) < 0; });
     var est = m.esterni.map(normNome), dEst = per.D.filter(function (x) { return est.indexOf(normNome(x.nome)) >= 0; }), dAltri = per.D.filter(function (x) { return dEst.indexOf(x) < 0; });   // (gli esterni a tutta fascia sulle fasce)
     var avanti = function (p) { return p.li != null && (p.li === n - 1 || (n >= 4 && p.li === n - 2)); };
@@ -12650,7 +12655,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
   function finePartita(t, st) {
     if (st && st.formato === "fanta") {   // fantacalcio: si scoprono le quotazioni, dalla rosa che vale meno a quella che vale di più
-      if (!st.classifica) { st.serieA = st.giornata ? {} : null; st.classifica = classificaFanta(st.giocatori, st.serieA, st.giornate, st.vs && st.giornata ? st.coppie : null); }   // (⚽ la giornata si gioca una volta sola)
+      if (!st.classifica) { st.serieA = st.giornata ? { gk: portieriPartita(st.sessione) } : null; st.classifica = classificaFanta(st.giocatori, st.serieA, st.giornate, st.vs && st.giornata ? st.coppie : null); }   // (⚽ la giornata si gioca una volta sola)
       var righe = st.classifica;
       st.titoli = titoliFine(st.giocatori, FANTA_BUDGET, righe);
       return rivelaFanta(t, righe, { chiave: "rl|" + st.sessione, onEsci: function () { esciAsta(t, st); }, titoli: st.titoli, serieA: st.serieA, saltaRose: !!(st.scambiFatto && st.giornata),
@@ -14506,12 +14511,29 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function ordinaRosa(kit) { return kit.slice().sort(function (a, b) { return FANTA_ORD.indexOf(a.ruolo) - FANTA_ORD.indexOf(b.ruolo); }); }
 
+  // 🧤 I PORTIERI GEMELLI (21 dic 2026, il proprietario: «possiamo far uscire sia Thiam che Tornqvist e seguiamo la regola che se esce uno non può
+  // uscire l'altro, cioè hanno la stessa quotazione»): i portieri all'asta della stessa squadra con la stessa quotazione più alta. In ogni partita
+  // ne vale UNO solo, scelto dal seme della partita (la sessione: lo stesso per tutti online): solo lui può uscire all'asta e solo lui gioca in porta
+  // (serieA.gk, nella foto della giornata). Mai più l'ordine alfabetico
+  function gemelliP() {   // { squadra: [chiavi] } le squadre con due o più portieri all'asta alla stessa quotazione più alta
+    var DB = (window.SG_FANTA_CALCIATORI || {}).P || {}, per = {}, out = {};
+    ["A", "B", "C"].forEach(function (fa) { (DB[fa] || []).forEach(function (s) { var c = splitCalc(s); (per[c.squadra] = per[c.squadra] || []).push({ k: chiaveCalc(c), q: valoreCalc(c) }); }); });
+    Object.keys(per).forEach(function (sq) { var l = per[sq], mx = Math.max.apply(null, l.map(function (x) { return x.q; })), top = l.filter(function (x) { return x.q === mx; }).map(function (x) { return x.k; }).sort(); if (top.length > 1) out[sq] = top; });
+    return out;
+  }
+  function portieriPartita(sessione) {   // { squadra: la chiave del portiere che vale in questa partita } (solo le squadre coi gemelli)
+    var G = gemelliP(), out = {}; Object.keys(G).forEach(function (sq) { var R = rngBot("gk|" + (sessione || "") + "|" + sq); out[sq] = G[sq][Math.floor(R() * G[sq].length)]; }); return out;
+  }
+  function gemelliFuori(sessione) {   // le chiavi dei gemelli che in questa partita NON valgono
+    var G = gemelliP(), sc = portieriPartita(sessione), no = {}; Object.keys(G).forEach(function (sq) { G[sq].forEach(function (k) { if (k !== sc[sq]) no[k] = 1; }); }); return no;
+  }
+  var GK_PARTITA = {}, GK_NO = {};   // (la giornata che si guarda: il portiere di ogni squadra coi gemelli e quelli che non giocano)
   // pesca N calciatori di un ruolo mescolando le fasce (A/B/C) di nascosto
-  function pescaRuolo(dbRuolo, n, ruolo) {
+  function pescaRuolo(dbRuolo, n, ruolo, fuori) {
     var id = "fanta_" + ruolo, visti = elencoVisti(id);
     function fresco(lista) {
       var nuove = [], viste = [];
-      (lista || []).forEach(function (s) { var c = splitCalc(s); (visti.indexOf(c.nome) < 0 ? nuove : viste).push(c); });
+      (lista || []).forEach(function (s) { var c = splitCalc(s); if (fuori && fuori[chiaveCalc(c)]) return; (visti.indexOf(c.nome) < 0 ? nuove : viste).push(c); });   // (🧤 il gemello che in questa partita non vale)
       return mischia(nuove).concat(mischia(viste));
     }
     var pool = { A: fresco(dbRuolo.A), B: fresco(dbRuolo.B), C: fresco(dbRuolo.C) };
@@ -14554,11 +14576,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var NOMI_RUOLO_PIENO = { P: "🧤 Portieri tutti presi", D: "🛡️ Difensori tutti presi", C: "🎽 Centrocampisti tutti presi", A: "⚽ Attaccanti tutti presi" };
   function fuoriTesto(carta) { return (NOMI_RUOLO_PIENO[carta.ruolo] || "Ruolo pieno") + ": " + nomeCampo(carta.nome) + " (" + carta.squadra + ") resta fuori dall'asta"; }
   function costruisciMazzoFanta(n) {
-    var db = window.SG_FANTA_CALCIATORI || {};
+    var sessione = arguments[1], db = window.SG_FANTA_CALCIATORI || {}, fuori = gemelliFuori(sessione);   // (sessione: la partita, per i 🧤 portieri gemelli; la prima riga resta com'era, ci si agganciano le prove)
     var av = avanzoFanta(n), need = { P: n + av, D: n + av, C: 2 * n + av, A: n + av }, tutti = [];
     FANTA_ORD.forEach(function (r) {
       if (!db[r]) return;
-      tutti = tutti.concat(pescaRuolo(db[r], need[r], r));
+      tutti = tutti.concat(pescaRuolo(db[r], need[r], r, r === "P" ? fuori : null));
     });
     var m = mischia(tutti); if (window.__fantaMazzoProva) window.__fantaMazzoProva(m);   // (solo per le prove: i primi calciatori scelti dalla prova)
     return m;
@@ -14847,7 +14869,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (t.impostazioni && t.impostazioni.modo === "bot") prendiBotFanta(3, t.giocatori).forEach(function (b) { st.giocatori.push(nuovoBotFanta(b)); });   // 🤖 «Gioca coi Bot»: tu + 3 Bot (1 difficile, 1 medio, 1 facile)
     if (window.__botLog) window.__stFanta = st;   // (solo per le prove)
     usaStagione(st.stagione);   // 📅 (i dati dell'anno scelto: il pezzo è già arrivato, vedi conStagione)
-    st.mazzo = costruisciMazzoFanta(st.giocatori.length);
+    st.mazzo = costruisciMazzoFanta(st.giocatori.length, st.sessione);
     st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null; COPPIE_ORA = st.coppie;   // 🆚 le partite si sorteggiano adesso
     NOME_CHI = st.nomiChi; BANDITORE = st.ban; OVR_ASTA = !!st.ovrAsta;
     if (st.compra !== "normale") st.giocatori.forEach(function (g) { avBmp(cfgDi(g.nome, g.omino)); });   // 🖼️ (le faccine delle buste, in foto)
@@ -16252,7 +16274,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (st.iniziata || st.giocatori.length < 2) return;
       if (!stagionePronta(st.stagione)) { if (!st._aspettoStag) { st._aspettoStag = 1; caricaStagione(st.stagione, function () { st._aspettoStag = 0; if (!st.morto) comincia(); }); } return; }   // 📅 (prima arriva la stagione)
       usaStagione(st.stagione);
-      st.iniziata = true; st.sessione = nuovaSessione(); st.mazzo = costruisciMazzoFanta(st.giocatori.length);
+      st.iniziata = true; st.sessione = nuovaSessione(); st.mazzo = costruisciMazzoFanta(st.giocatori.length, st.sessione);
       var gIo = perId(st, IO); if (gIo && !t.guarda) gIo.pu = pupilliMiei() || gIo.pu || null;   // ⭐ (i miei pupilli di adesso: il profilo può essere arrivato dopo la stanza)
       st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null;   // 🆚 le partite si sorteggiano adesso (le decide chi tiene la partita)
       FX.round(); prossima();
@@ -16490,7 +16512,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (st.trova && st.fase !== "fine") numeriTrova("tp_fine");   // 📊🔎
       if (st.scambiOn !== false && !st.scambi && st.giocatori.filter(function (g) { return !g.via; }).length >= 2) return apriScambi();   // 🔄 prima gli scambi
       st.asta = null; st.esito = null; st.scadenza = null; st.gufi = {};
-      st.serieA = st.giornata ? {} : null;
+      st.serieA = st.giornata ? { gk: portieriPartita(st.sessione) } : null;   // (🧤 il portiere dei gemelli di questa partita)
       st.classifica = classificaFanta(st.giocatori, st.serieA, st.giornate, st.giornata && st.coppie ? st.coppie : null);   // (⚽ con la giornata: la gioca l'host e la vedono tutti uguale; le partite già sorteggiate, per il 🆚 o per il mercato)
       st.titoli = titoliFine(st.giocatori, FANTA_BUDGET, st.classifica);   // 🏅 i titoli scherzosi
       st.classifica.forEach(function (r) { var gr = perId(st, r.id); if (gr && gr.bot) r.bot = 1; });   // 🤖 (le righe dei Bot: non vanno nei «Giocato di recente»)

@@ -40,9 +40,9 @@
     var rose = M.rose(), inRosa = {}; Object.keys(rose).forEach(function (sq) { rose[sq].forEach(function (c) { inRosa[c.nome + "|" + c.squadra] = 1; }); });
     Object.keys(X).forEach(function (k) { if (!inRosa[k]) no(k + " non gioca nella giornata"); });
     for (var i = 0; i < 3000; i++) {
-      var n = 2 + (i % 9), m = M.mazzo(n), P = m.filter(function (c) { return c.ruolo === "P"; }), sq = {};
+      var n = 2 + (i % 9), m = M.mazzo(n, "prova" + i), P = m.filter(function (c) { return c.ruolo === "P"; }), sq = {};
       m.forEach(function (c) { if (X[c.nome + "|" + c.squadra]) no(c.nome + " (" + c.squadra + ") è «solo in campo» ma esce all'asta"); });
-      if (P.length !== n) no("con " + n + " giocatori i portieri sono " + P.length);
+      if (P.length !== n + (n <= 3 ? 1 : 0)) no("con " + n + " giocatori i portieri sono " + P.length);
       P.forEach(function (c) { if (sq[c.squadra]) no("due portieri del " + c.squadra + " nello stesso mazzo: " + P.map(function (y) { return y.nome; }).join(", ")); sq[c.squadra] = 1; visti[c.nome] = 1; });
     }
     var tutti = 0; ["A", "B", "C"].forEach(function (t) { tutti += (db[t] || []).length; });
@@ -142,7 +142,7 @@
     // 👕 (11 nov notte, il proprietario: «il Milan con il 4-3-3, chi sta a destra e a sinistra?») in campo i titolari al loro posto: chi gioca davanti
     // nella linea d'attacco, gli esterni a tutta fascia sulle fasce (mai in mezzo alla difesa), l'attaccante più forte di punta; tutti diversi
     var linea = function (s, nomi) { var p = fuori.posti(s, true), t = fuori.titolari(s, p), n = fuori.modulo(s).linee.length, l = {}; p.forEach(function (o, i) { if (t[i]) l[t[i].nome] = o; }); return { l: l, n: n, t: t }; };
-    var M1 = linea("Milan"); ["Pulisic", "Moreira"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li !== M1.n - 1) ko.push("il Milan: " + x + " non è nella linea d'attacco"); });
+    var M1 = linea("Milan"); ["Pulisic", "Moreira"].forEach(function (x) { if (!M1.l[x] || M1.l[x].li < M1.n - 2) ko.push("il Milan: " + x + " non è davanti (linea d'attacco o dietro la punta)"); });   // (21 dic 2026: col 3-4-2-1 di Fantalab dietro Ramos)
     // ⚽ (1 dic 2026, il proprietario: Odgaard «facciamolo giocare bello in avanti») nel Bologna Orsolini e Cambiaghi dietro la punta; Odgaard non è titolare,
     // ma un vostro centrocampista dell'elenco «davanti» va prima nei posti da centrocampista della linea d'attacco (in attacco e in difesa)
     var B1 = linea("Bologna"); ["Orsolini", "Cambiaghi"].forEach(function (x) { if (!B1.l[x] || B1.l[x].li < B1.n - 2) ko.push("il Bologna: " + x + " non è dietro la punta"); });

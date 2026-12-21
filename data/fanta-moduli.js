@@ -21,21 +21,21 @@
    Per aggiornarli: chiedere a Claude "aggiorna i moduli" (insieme alle quotazioni).
    ========================================================= */
 window.SG_FANTA_MODULI = {
-  aggiornati: "11 novembre 2026",
+  aggiornati: "21 dicembre 2026 (Fantalab, Guida all'Asta del 20 dic)",
   squadre: {
-    "Atalanta": ["4-2-3-1", 4, 4, 2, ["Zalewski", "Rowe"]],
-    "Bologna": ["3-4-2-1", 5, 4, 1, ["Orsolini", "Cambiaghi", "Odgaard"], ["Zortea", "Miranda J."]],   // (1 dic 2026: Orsolini e Cambiaghi dietro la punta come nelle probabili formazioni di Fantacalcio.it; Odgaard, se è di qualcuno, gioca davanti)
-    "Cagliari": ["4-4-2", 4, 4, 2],
-    "Como": ["4-2-3-1", 4, 5, 1, ["Paz N.", "Baturina"]],
-    "Fiorentina": ["4-2-3-1", 4, 5, 1, ["Mastantuono", "Goncalves P.", "Njie"]],
+    "Atalanta": ["4-2-3-1", 4, 4, 2, ["Zalewski", "Elmas"]],
+    "Bologna": ["3-4-3", 5, 4, 1, ["Orsolini", "Cambiaghi", "Odgaard"], ["Zortea", "Miranda J."]],   // (21 dic 2026: Fantalab 3-4-3 con Cambiaghi, Odgaard e Orsolini davanti, tutti centrocampisti: 5-5-0; da noi resta almeno un attaccante, la regola: 5-4-1, la punta al centro e due centrocampisti ai lati)
+    "Cagliari": ["4-3-3", 4, 4, 2],
+    "Como": ["4-2-3-1", 4, 4, 2, ["Paz N.", "Baturina"]],
+    "Fiorentina": ["4-3-3", 4, 5, 1, ["Mastantuono", "Njie"]],
     "Frosinone": ["4-2-3-1", 4, 3, 3, ["Schmid"]],
-    "Genoa": ["3-4-2-1", 4, 5, 1, ["Messias", "El Shaarawy"], ["Ehizibue"]],
-    "Inter": ["3-5-2", 5, 3, 2, [], ["Dimarco", "Spence"]],
-    "Juventus": ["3-4-2-1", 4, 4, 2, ["Zhegrova"], ["Kalulu"]],
+    "Genoa": ["3-4-2-1", 4, 5, 1, ["Messias", "Baldanzi"], ["Ehizibue"]],
+    "Inter": ["3-5-2", 4, 4, 2, [], ["Dimarco"]],
+    "Juventus": ["4-2-3-1", 4, 4, 2, ["Conceicao", "McKennie"]],
     "Lazio": ["4-3-3", 4, 5, 1, ["Isaksen", "Zaccagni"]],
-    "Lecce": ["4-3-3", 4, 3, 3],
-    "Milan": ["4-3-3", 4, 5, 1, ["Pulisic", "Moreira"]],
-    "Monza": ["3-4-2-1", 4, 3, 3, [], ["Mangas"]],
+    "Lecce": ["4-3-3", 4, 4, 2],
+    "Milan": ["3-4-2-1", 3, 6, 1, ["Pulisic", "Moreira"]],
+    "Monza": ["3-4-2-1", 5, 2, 3, [], ["Mangas", "Birindelli"]],
     "Napoli": ["4-3-3", 4, 4, 2, ["Politano"]],
     "Parma": ["3-5-2", 5, 3, 2, [], ["Britschgi", "Valeri"]],
     "Roma": ["3-4-2-1", 5, 2, 3, [], ["Wesley", "Molina N."]],
