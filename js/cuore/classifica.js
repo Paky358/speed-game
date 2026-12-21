@@ -89,7 +89,7 @@
     if (!scheda && cuore.allenatori && cuore.allenatori.visibile()) return cuore.allenatori.pagina();   // 🏆 (19 dic 2026) «Classifica» = la classifica degli allenatori (js/cuore/allenatori.js); i trofei da «👥 Amici e trofei»
     scheda = scheda || "generale";
     var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
-    var s = schermata({ icona: "👥", titolo: "Classifica e amici", sotto: "Chi ha più trofei", indietro: tornaHome }); s._menu = "classifica";
+    var s = schermata({ icona: "👥", titolo: "Classifica e amici", sotto: scheda === "albo" ? "I record della Mini Asta" : "Chi ha più trofei", indietro: tornaHome });   // (🩹 21 dic 2026: sulla linguetta della Mini Asta non si parla di trofei) s._menu = "classifica";
     if (!prof) {
       s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "Ti serve il profilo per entrare in classifica, aggiungere amici e confrontare i trofei." }));
       s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(function () { schermataAmici(scheda); }); } }));

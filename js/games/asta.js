@@ -466,7 +466,7 @@
           el("div", { class: "am-nome", text: x.nome + (mia ? " (tu)" : "") }),
           el("div", { class: "am-dett", text: dataLunga(r.t) })   // (solo il giorno del record: niente vittorie, «fa solo confondere», 13 dic)
         ]),
-        el("div", { class: "am-num alb-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])
+        el("div", { class: "am-num albo-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])   // (🩹 21 dic 2026: «albo-num», non «alb-num» che è dei numeri dell'album: aperto l'album, il suo stile prendeva tutta la riga e spariva il nome)
       ]);
     }
     function disegna(o, sett, w) {
@@ -496,7 +496,7 @@
       ".alb-sw button{border:0;border-radius:10px;padding:8px 2px;font:inherit;font-weight:700;font-size:.86rem;color:var(--o-tenue,#aab);background:transparent;cursor:pointer;white-space:nowrap;}",
       ".alb-sw button.on{background:var(--o-scuro,#1c2240);color:var(--o-scuro-testo,#fff);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);}",
       ".alb-lista{display:flex;flex-direction:column;gap:inherit;transition:opacity .2s;}.alb-lista.carica{opacity:.45;}",
-      ".alb-riga{cursor:pointer;}.alb-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.alb-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.alb-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
+      ".alb-riga{cursor:pointer;}.albo-num{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;}.albo-num b{font-size:1.25rem;font-variant-numeric:tabular-nums;}.albo-num span{font-size:.74rem;opacity:.75;white-space:nowrap;}",
       ".alb-nota{margin-top:10px;}",
       ".alb-corona{margin:0;text-align:center;font-weight:800;font-size:.92rem;color:var(--o-oro, #ffd75e);letter-spacing:.01em;}",
       // la formazione del record: la schermata del campione, sul palco, in un foglio sopra la pagina
