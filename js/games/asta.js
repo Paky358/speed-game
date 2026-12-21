@@ -1331,7 +1331,7 @@
     ".st-flash i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px rgba(255,255,255,.75);opacity:0;animation:stFlash 3.2s ease-out infinite;}",
     "@keyframes stFlash{0%,80%{opacity:0}83%{opacity:1}100%{opacity:0}}",
     "@media (prefers-reduced-motion:reduce){.st-flash{display:none!important}}",
-    ".st-az-box.attesa{background:#060b1c;}.st-az-box.attesa canvas{opacity:.5;transition:opacity .5s;}.st-rep-salta{position:absolute;inset:0;z-index:4;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;}.st-rep-salta span{position:absolute;right:8px;bottom:8px;padding:6px 11px;border-radius:999px;background:rgba(6,12,30,.8);font-size:.8rem;font-weight:800;}.st-rep-salta.su span{bottom:auto;top:8px;}",
+    ".st-az-box.attesa{background:#060b1c;}.st-az-box.attesa canvas{opacity:.5;transition:opacity .5s;}",
     // 🦉 Gufa! / 🍀 Portafortuna (30 ott 2026): il tasto rotondo in un angolo del campo (dalla parte della porta, lontano da chi tira e dalle scritte),
     // il conto in alto al posto della scritta della testata, i gufetti e i quadrifogli che salgono dai quadretti (solo transform e opacità)
     ".st-gufo{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:scale(.6);transition:opacity .22s,transform .3s cubic-bezier(.2,1.3,.4,1);pointer-events:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}",
@@ -7244,7 +7244,6 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
 
   // 🎬 il gol della giornata: al fischio finale si rivede il gol più bello dei vostri calciatori, da vicino e al rallentatore
-  var REP_TITOLO = 350, REP_PRIMA = 0.3, REP_DOPO = 1800;
   function golDellaGiornata(R, poi) {
     var b = null; (R.belli || []).forEach(function (c) { if (!b || c.b > b.b || (c.b === b.b && c.x.e.m > b.x.e.m)) b = c; });
     // 🎬 se chi vince è passato in testa nella Zona Cesarini, si rivede QUEL momento (l'ultimo in cui è passato davanti)
@@ -7257,41 +7256,27 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     for (var k in x.sc) sc[k] = x.sc[k];
     // (13 nov 2026, il proprietario: «se il gol viene fatto nella metà campo di sopra, il replay viene mostrato nella metà campo sotto… non deve
     // succedere mai») il replay resta nella metà campo del gol vero (sc.verso come nell'azione); la rete in primo piano sta dalla parte della porta
-    // ⏱️ (21 dic 2026, prima del video) il replay era 10 s: adesso circa 4,5. Parte poco prima del tiro (REP_PRIMA), un rallentatore più corto, e si
-    // chiude REP_DOPO ms dopo la rete. Chi ha segnato, il minuto e la frase della diretta stanno nella fascia del titolo dal primo istante (prima un
-    // riquadro in mezzo copriva «GOL!»). La barra in alto resta sul fischio finale. Chi guida le pagelle lo salta con un tocco, per tutti alla stessa ora
-    var tG = sc.rete != null ? sc.rete : sc.dunque;
-    sc.replay = true; sc.dietro = true; sc.abb = null; sc.zoomFine = Math.max(sc.zoomFine || 0, 0.7); sc.tz = Math.min(sc.tz || 0.55, 0.4);
-    sc.parti = Math.min(Math.max(sc.parti || 0, tG - REP_PRIMA), tG); sc.lento = [Math.max(0, tG - 0.13), Math.min(1, tG + 0.06), 0.5]; sc.corto = null;
-    sc.corto = Math.max(0, A_fino(tG) + REP_DOPO - A_fino(sc.dunque));   // (giocaPiano conta dal dunque)
-    var lungo = REP_TITOLO + Math.min(A_fino(tG) + REP_DOPO, R.az.durata(sc, 4200)) + 200, fatto = false, tasto = null, gia = cercaPasso(R, "rep", 1);
-    function A_fino(p) { return R.az.fino(sc, 4200, p); }
-    if (gia == null && R.g() > R.pt + lungo + 250) return R.dopo(lungo, poi);   // (chi recupera: il replay è già passato)
+    // 🎬 (21 dic 2026, il proprietario: il replay dopo il fischio finale è voluto, durata di sempre) chi ha segnato, il minuto e la frase della DIRETTA
+    // stanno nella fascia del titolo dal primo istante: il riquadro in mezzo copriva «GOL!» e la frase era un'altra. La barra in alto resta sul fischio finale
+    sc.replay = true; sc.dietro = true; sc.abb = null; sc.zoomFine = Math.max(sc.zoomFine || 0, 0.7); sc.tz = Math.min(sc.tz || 0.55, 0.4); sc.lento = [Math.max(0, sc.dunque - 0.2), Math.min(1, sc.dunque + 0.12), 0.42];   /* ⏱️ (27 nov 2026) il replay ha sempre il suo rallentatore, più lento di quello dei tiri */   // (🎬 da dietro la porta: la porta in basso, davanti a chi guarda)
+    var lungo = 1400 + R.az.durata(sc, 4200) + 2200 + 400;
+    if (R.g() > R.pt + lungo + 250) return R.dopo(lungo, poi);   // (chi recupera: il replay è già passato)
     sc.titRep = b.dec ? "🎬 IL MOMENTO CHE HA DECISO" : "🎬 IL GOL DELLA GIORNATA";   // (13 nov 2026, dopo la prova del proprietario, il proprietario: «esce scritto il gol della giornata quando in realtà è il momento decisivo»)
     sc.repRighe = [ q ? nomeCampo(q.c.nome) + " (" + q.c.squadra + ") di " + q.r.nome + " · " + minTxt(e.m) : x.P.c + " – " + x.P.f + " · " + minTxt(e.m),
       b.dec ? "🔁 " + R.gr[w].r.nome + " passa in testa e ci resta!" : x.frase || fraseGolDi(e.v || (e.t === "rig" ? "rig" : "cross"), semeDi(x), e.chi) ];
     R.provaM = b.dec ? "momento che ha deciso" : "gol della giornata"; provaPiano(R, "replay");
+    avvisoCampo(R, 50, [sc.titRep, x.P.c + " – " + x.P.f + " · " + minTxt(e.m)]);
     R.az.fermo(sc); if (R.linea) R.linea.style.visibility = "hidden";   // (📏 durante il replay la linea si toglie: c'è la scritta del replay)
-    function via() {   // (finito o saltato: una volta sola)
-      if (fatto || !vivoRivela(R)) return; fatto = true; delete R.attese["rep|1"];
-      if (tasto && tasto.parentNode) tasto.parentNode.removeChild(tasto);
-      provaPiano(R, "replayFine"); poi();
-    }
-    if (R.opz.cron && !(R.opz.passi || {}).libero) R.attese["rep|1"] = via;   // (lo salta chi tiene la partita: per tutti alla sua ora)
-    if (guidoIo(R)) {
-      tasto = R.el("button", { class: "st-rep-salta" + (sc.verso < 0 ? " su" : ""), "aria-label": "Salta il replay", onclick: function () {
-        if (fatto || tasto.disabled) return; tasto.disabled = true; tasto.style.opacity = "0";
-        var h = R.opz.cron && R.opz.onPasso && !(R.opz.passi || {}).libero ? R.opz.onPasso("rep", 1) : null;
-        if (h == null) R.alleOra(R.ora(), via); else nuoviPassi(R); R.tic();
-      } }, [ R.el("span", { text: "Salta ⏭" }) ]);
-      R.azBox.appendChild(tasto);
-    }
-    R.dopo(REP_TITOLO, function () {
-      if (!vivoRivela(R) || fatto) return;
+    R.dopo(1400, function () {
+      if (!vivoRivela(R)) return;
+      viaAvviso(R);
       if (window.SG_PROVA_LATO) try { window.SG_PROVA_LATO({ p: x.p, c: x.P.c, f: x.P.f, gk: R.gk, m: e.m, t: e.t, A: sc.sqN && sc.sqN.A, verso: sc.verso, replay: true }); } catch (er) {}   // (solo le prove nel browser)
-      R.az.giocaPiano(sc, 4200, R, function () { if (q && !fatto && !inRitardo(R)) vibra(25); }, function () { if (!fatto) R.dopo(200, via); });
+      R.az.giocaPiano(sc, 4200, R, function () {}, function () {
+        if (!vivoRivela(R)) return;
+        if (q && !inRitardo(R)) { FX.posto(); vibra(25); }
+        R.dopo(2200, function () { if (!vivoRivela(R)) return; R.risN.forEach(function (z) { z.nodo.classList.remove("ora"); }); R.dopo(400, poi); });
+      });
     });
-    nuoviPassi(R);   // (già saltato da chi tiene la partita: chi recupera va avanti alla sua ora)
   }
   function segnaInCampo(R, noti) {   // nei punteggi: chi ha calciatori in campo in questo momento (il quadrettino si accende col 👟)
     listaGio(R).forEach(function (g) {
@@ -11610,8 +11595,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var rgR = (sc.repRighe || []).filter(Boolean), hR = 34 + rgR.length * 19; if (rSu) yR = h - hR;
         ctx.fillStyle = "rgba(6,12,30,.84)"; ctx.fillRect(0, yR, w, hR); scritta(tR, w / 2, yR + 23, fR, "#ffe066");
         ctx.save(); ctx.textAlign = "center"; rgR.forEach(function (tx, iR) { var fr = 14; ctx.font = "800 14px system-ui,sans-serif"; var lx = ctx.measureText(tx).width; if (lx > w - 16) { fr = Math.max(11, Math.floor(14 * (w - 16) / lx)); ctx.font = "800 " + fr + "px system-ui,sans-serif"; } ctx.fillStyle = iR ? "#cfd6ee" : "#ffffff"; ctx.fillText(tx, w / 2, yR + 45 + iR * 19); }); ctx.restore();
-        var xP = 8, yP = rSu ? yR - 26 : hR + 6; ctx.font = "900 11px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(6,12,30,.84)"; ctx.fillRect(xP, yP, ctx.measureText("REPLAY").width + 26, 20);   // (su un fondo scuro: sulla riga bianca del campo non si leggeva)
-        ctx.fillStyle = "#ff4d5e"; ctx.beginPath(); ctx.arc(xP + 10, yP + 10, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText("REPLAY", xP + 19, yP + 14);
+        var xP = 8, yP = rSu ? yR - 26 : hR + 6; ctx.font = "900 11px system-ui,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "rgba(6,12,30,.84)"; ctx.fillRect(xP, yP, ctx.measureText("REPLAY · RALLENTATORE").width + 26, 20);   // (su un fondo scuro: sulla riga bianca del campo non si leggeva)
+        ctx.fillStyle = "#ff4d5e"; ctx.beginPath(); ctx.arc(xP + 10, yP + 10, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText("REPLAY · RALLENTATORE", xP + 19, yP + 14);
       }
       var ultima = null; if (!sc.stacco) sc.scritte.forEach(function (s) { if (p >= s.t && (!ultima || s.t >= ultima.t)) ultima = s; });   // (📺 nello stacco niente scritta sul campo)
       [ultima].forEach(function (s) {   // GOL!, PARATO!… che entrano grandi (solo l'ultima)
