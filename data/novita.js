@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 671,
+    data: "21 dicembre 2026",
+    titolo: "🧩 Mini Asta: i moduli nuovi delle squadre",
+    descrizione: [
+      "Le squadre di Serie A della giornata scendono in campo coi moduli aggiornati di questi giorni: per esempio il Milan col 3-4-2-1, Pulisic e Moreira dietro Ramos, la Fiorentina e il Cagliari col 4-3-3, il Bologna col 3-4-3.",
+      "Thiam e Tornqvist del Monza hanno la stessa quotazione: in ogni partita ne può uscire all'asta uno solo, a sorte, ed è lui a giocare in porta.",
+      "Quando nessuno ha comprato il portiere di una squadra, in porta c'è sempre il titolare."
+    ]
+  },
+  {
     v: 670,
     data: "21 dicembre 2026",
     titolo: "🩹 Mini Asta: l’album nuovo si vede sempre",
