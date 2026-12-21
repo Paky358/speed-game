@@ -2952,6 +2952,7 @@
 
     avvia: function (t) {
       caricaAspettoProp();   // 🎨 le correzioni di IL PAPPONE sull'aspetto dei calciatori
+      try { fxAccendi(); } catch (e) {}   // 🎨 le nostre faccine al posto delle emoji (vedi FX_EMO)
       t._formato = f;   // (il gioco della tessera: le regole di prima, se dicono altro, vincono)
       // Chi entra da un link è sempre un ospite: la modalità (temi o
       // fantacalcio) la decide l'host e arriva dentro la "foto" (vm).
@@ -4599,7 +4600,11 @@
   function cartellino(cx, w, prezzo) {   // il cartellino del prezzo, in alto a destra
     var m = w * 0.045; cx.font = "900 " + Math.round(w * 0.085) + "px system-ui,sans-serif"; var pt = prezzo + " 💰", pw = cx.measureText(pt).width + w * 0.08, x = w - m - pw - w * 0.03, y = m + w * 0.03, hh = w * 0.12, rr = w * 0.06;
     cx.beginPath(); cx.moveTo(x + rr, y); cx.arcTo(x + pw, y, x + pw, y + hh, rr); cx.arcTo(x + pw, y + hh, x, y + hh, rr); cx.arcTo(x, y + hh, x, y, rr); cx.arcTo(x, y, x + pw, y, rr); cx.closePath();
-    cx.fillStyle = "#ffc247"; cx.fill(); cx.lineWidth = Math.max(1, w * 0.008); cx.strokeStyle = "rgba(0,0,0,.25)"; cx.stroke(); cx.fillStyle = "#16161a"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(pt, w - m - pw / 2 - w * 0.03, m + w * 0.093);
+    cx.fillStyle = "#ffc247"; cx.fill(); cx.lineWidth = Math.max(1, w * 0.008); cx.strokeStyle = "rgba(0,0,0,.25)"; cx.stroke(); cx.fillStyle = "#16161a"; cx.textBaseline = "middle";
+    var xc = w - m - pw / 2 - w * 0.03, yc = m + w * 0.093, sac = FXC.img.crediti;
+    if (!sac) { cx.textAlign = "center"; cx.fillText(pt, xc, yc); return; }
+    var tw = cx.measureText(pt).width, x0 = xc - tw / 2, tn = prezzo + " ", ew = cx.measureText("💰").width, fs = w * 0.085, lato = Math.min(ew, fs * 1.15);   // 🎨 (le nostre faccine: il sacchetto disegnato, della misura dell'emoji)
+    cx.textAlign = "left"; cx.fillText(tn, x0, yc); cx.drawImage(sac, x0 + cx.measureText(tn).width + (ew - lato) / 2, yc - lato / 2, lato, lato);
   }
   function figurinaCanvas(c, prezzo, w, coperto) {   // (coperto: l'overall è un «?»: all'asta il valore resta segreto fino alla fine)   // c: { nome, squadra, ruolo }. Torna il canvas (w px di larghezza) o null
     if (!c || !c.squadra) return null;
@@ -4948,6 +4953,65 @@
   var EV_GIO = { gol: "⚽", ass: "👟", amm: "🟨", esp: "🟥", sub: "🥅", par: "🧤", inv: "🔒", rig: "❌", aut: "🙈" };   // (15 nov 2026: niente 👏 per l'intervento pulito: alza il voto, ma non è un bonus)
   // 👟🟨🟥 (9 nov 2026, il proprietario: «l'assist… la scarpetta con il tacco rialzato… il cartellino un rettangolino piuttosto che un quadrato»): nei quadretti e
   // nelle pagelle l'assist e i cartellini sono disegnati da noi (la scarpetta da calcio grande come il pallone, i cartellini in piedi come quelli veri)
+  // 🎨 LE NOSTRE FACCINE (21 dic 2026, il proprietario guardando il video per TikTok: le emoji del telefono sembrano «da computer», vanno rifatte
+  // «con le nostre»; le ha fatte con Gemini) in tutte le schermate dell'Asta e della Mini Asta, al posto di 💰 ✉️ 🔨 🏆 ⏳ ⚽ 👑 ⭐ le immagini di
+  // carte/asta-faccine (webp da 96 px, 3-5 KB). L'emoji RESTA nel testo (le scritte e le prove non cambiano) dentro <span class="fx fx-…">:
+  // il CSS la rende trasparente e ci mette dietro l'immagine, della STESSA misura dell'emoji (mai più grande). Solo quando l'immagine è
+  // arrivata (fx-ok-… sulla pagina): se non arriva resta l'emoji di prima, mai un quadratino vuoto. Le emoji disegnate nel campo (canvas) restano.
+  // Si guarda solo dentro le schermate del gioco (.g-asta, .g-astafanta), una volta per giro (prima del disegno: niente lampeggio).
+  var FX_EMO = { "💰": "crediti", "✉": "busta", "🔨": "martello", "🏆": "coppa", "⏳": "clessidra", "⚽": "pallone", "👑": "corona", "⭐": "stella" };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳|⚽\uFE0F?|👑|⭐\uFE0F?)/, FX_SU = ".g-asta, .g-astafanta", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, raf: false, rotto: false, img: {} };
+  function fxCss() {
+    if (FXC.css) return; FXC.css = true;
+    var r = [".fx{text-shadow:none;}"];
+    Object.keys(FX_EMO).forEach(function (e) {
+      var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp", im = new Image();
+      r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;}");
+      im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); }; im.src = u;   // (una volta sola; se non arriva, niente classe: resta l'emoji)
+    });
+    var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
+  }
+  function fxTesto(t) {   // un pezzo di testo con le emoji → le emoji avvolte (il nodo di testo resta, con la coda: chi lo tiene può ancora cambiarlo)
+    var p = t.parentNode; if (!p || p.nodeType !== 1 || !p.closest || p.closest(".fx, .emo")) return;   // (già nostra, o già un simbolo dello stile dell'app: mai tutti e due, se no si avvolgono a vicenda all'infinito)
+    if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|svg|text|tspan)$/i.test(p.nodeName) || p.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
+    if (t.__fx) { if (t.nodeValue === t.__fxV) return; t.__fx.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); t.__fx = null; }   // (il testo è cambiato davvero, non da noi: via quelle di prima)
+    var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
+    var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop();
+    pezzi.forEach(function (x, i) {
+      if (!x) return; var n;
+      if (i % 2) { n = document.createElement("span"); n.className = "fx fx-" + FX_EMO[x.replace(/\uFE0F$/, "")]; n.textContent = x; }
+      else n = document.createTextNode(x);
+      p.insertBefore(n, t); fatti.push(n);
+    });
+    t.__fx = fatti; t.__fxV = coda; t.nodeValue = coda;
+  }
+  function fxLavora() {
+    FXC.prev = false; var l = FXC.coda; FXC.coda = [];
+    if (++FXC.giri > 60) { if (FXC.oss) FXC.oss.disconnect(); FXC.oss = null; FXC.rotto = true; return; }   // (🛟 se mai si rincorresse da solo: si spegne e restano le emoji)
+    if (!FXC.raf) { FXC.raf = true; requestAnimationFrame(function () { FXC.raf = false; FXC.giri = 0; }); }
+    if (!document.querySelector(FX_SU)) return;   // (fuori dall'Asta non si tocca niente)   // (fuori dall'Asta non si guarda niente: si riaccende alla prossima partita)
+    l.forEach(function (n) {
+      var el = n.nodeType === 1 ? n : n.parentNode; if (!el || !el.isConnected || !el.closest || !el.closest(FX_SU)) return;
+      if (n.nodeType === 3) return fxTesto(n);
+      var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), x, ll = [];
+      while ((x = w.nextNode())) if (FX_RE.test(x.nodeValue)) ll.push(x);
+      ll.forEach(fxTesto);
+    });
+  }
+  function fxAccendi() {
+    if (!window.MutationObserver || FXC.oss || FXC.rotto) return; fxCss();
+    FXC.oss = new MutationObserver(function (rec) {
+      for (var i = 0; i < rec.length; i++) {
+        var r = rec[i];
+        if (r.type === "characterData") { if (FX_RE.test(r.target.nodeValue) || r.target.__fx) FXC.coda.push(r.target); }
+        else for (var j = 0; j < r.addedNodes.length; j++) { var a = r.addedNodes[j]; if (a.nodeType === 1 ? !a.classList.contains("fx") : a.nodeType === 3) FXC.coda.push(a); }
+      }
+      if (FXC.coda.length && !FXC.prev) { FXC.prev = true; (window.queueMicrotask || function (f) { Promise.resolve().then(f); })(fxLavora); }
+    });
+    FXC.oss.observe(document.body, { childList: true, subtree: true, characterData: true });
+    var g = document.querySelectorAll(".schermata.g-asta, .schermata.g-astafanta"); for (var k = 0; k < g.length; k++) FXC.coda.push(g[k]);
+    if (FXC.coda.length) fxLavora();
+  }
   var ICONE_DISEGNATE = { "👟": "ic ic-scarpa", "🟨": "ic ic-carta gialla", "🟥": "ic ic-carta rossa" };
   function iconeNodi(t) {   // il testo con le icone → i pezzi da mettere nella pagina (le icone disegnate al posto di quelle emoji)
     var fr = document.createDocumentFragment(), buf = "";

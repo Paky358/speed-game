@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 646,
+    data: "21 dicembre 2026",
+    titolo: "🎨 Mini Asta con le nostre faccine",
+    descrizione: [
+      "Nella Mini Asta e nell'Asta coi temi crediti, buste, martello, coppa, clessidra, pallone, corona e stella sono disegni nostri al posto delle emoji del telefono: stessa misura, uguali su ogni telefono."
+    ]
+  },
+  {
     v: 645,
     data: "21 dicembre 2026",
     titolo: "📋 Mini Asta: pagelle a misura anche in pochi",
