@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 668,
+    data: "21 dicembre 2026",
+    titolo: "⚽ Mini Asta: le teste giuste dal primo istante",
+    descrizione: [
+      "Nella giornata, quando compare «… attacca», i calciatori hanno già la testa della misura giusta: niente più teste piccole che si ingrandiscono appena parte l'azione."
+    ]
+  },
+  {
     v: 667,
     data: "21 dicembre 2026",
     titolo: "🏅 Mini Asta: i record di nuovo con nomi e punti",
