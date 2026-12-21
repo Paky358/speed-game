@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 661,
+    data: "21 dicembre 2026",
+    titolo: "⏱️ Mini Asta: rilanci più svelti",
+    descrizione: [
+      "Quando esce un calciatore hai 6 secondi per la prima offerta, poi ogni rilancio fa ripartire il conto da 5 secondi: l'asta corre di più. Vale per tutta la Mini Asta, anche in «Trova la partita» e coi Bot."
+    ]
+  },
+  {
     v: 660,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta: la parata si vede un attimo in più",

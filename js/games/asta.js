@@ -10,7 +10,10 @@
 
   var TOT_ROUND = 4;
   var SECONDI = 10;      // conto alla rovescia dopo ogni rilancio
-  var FANTA_VUOTO_MS = 6000, FANTA_RILANCIO_MS = 8000;   // fantacalcio: 6 secondi finché nessuno offre, 8 dopo ogni offerta
+  // ⏱️ (21 dic 2026 sera, il proprietario, saputo che erano 6 e 8: «È così poco il tempo? E allora dobbiamo fare il contrario, facciamo che appena esce
+  // un giocatore per la prima volta dura 6 secondi. E per ogni rilancio poi hai 5 secondi.») una regola sola per tutta la Mini Asta: online, stesso
+  // telefono, coi Bot e «Trova la partita» (TROVA_* qui sotto, prima 5 e 6). L'Asta coi temi (SECONDI) non cambia
+  var FANTA_VUOTO_MS = 6000, FANTA_RILANCIO_MS = 5000;   // fantacalcio: 6 secondi finché nessuno offre, 5 dopo ogni offerta
   var TROVA = "tutti";   // 🔎 (19 dic 2026) «Trova la partita» della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spento (vedi «🔎 TROVA LA PARTITA»)
   // il tavolo di «Trova la partita»: SEMPRE questi posti (le persone trovate più i Bot che riempiono). Il numero sta solo qui: il proprietario
   // «tra i 2 e i 6, 6 è proprio il massimo»; il Cervello gli ha consigliato 4 fisso (19 dic 2026)
@@ -2687,7 +2690,7 @@
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
-      "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>8</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
+      "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
@@ -14660,8 +14663,9 @@
     return R() < p ? 1 + Math.floor(R() * 3) : 0;
   }
   function perIdBot(gioc, id) { for (var i = 0; i < gioc.length; i++) if (gioc[i].id === id) return gioc[i]; return null; }
-  function tempoBot(C, R, resta) {
-    var ms = C.cecchino ? resta - (500 + R() * 1400) : C.rit[0] + R() * (C.rit[1] - C.rit[0]);
+  function tempoBot(C, R, resta) {   // ⏱️ (21 dic 2026: 5 secondi dopo un rilancio) i tempi di ognuno si stringono quando il conto è più corto di 6 s, così non arrivano tutti all'ultimo istante
+    var k = Math.min(1, Math.max(0.5, resta / 6000));
+    var ms = C.cecchino ? resta - (500 + R() * 1400) : (C.rit[0] + R() * (C.rit[1] - C.rit[0])) * k;
     return Math.max(BOT_STACCO, Math.min(ms, resta - 350 - R() * 400));
   }
   // la mossa di un Bot adesso: { ms, prezzo } (offre fra ms), { ms, passa: 1 }, o null (aspetta). o: { g, carta, offerta, leaderNo, mio, passato, resta, W, R }
@@ -15556,7 +15560,7 @@
   // =========================================================
   var CANALE_TROVA = "astafanta-oggi";
   var TROVA_ATTESA = 25000, TROVA_SUBITO = 10000, TROVA_POSTO_BOT = 120000, TROVA_LEGGO = 2600;
-  var TROVA_VUOTO_MS = 5000, TROVA_RILANCIO_MS = 6000;   // ⏩ (S3, partita veloce) invece di 6 e 8 secondi
+  var TROVA_VUOTO_MS = FANTA_VUOTO_MS, TROVA_RILANCIO_MS = FANTA_RILANCIO_MS;   // ⏩ (S3, partita veloce: prima 5 e 6) ⏱️ (21 dic 2026: come tutta la Mini Asta, 6 e 5)
   function trovaOn() { return TROVA === "tutti" || (TROVA === "proprietario" && eIlProprietario()) || !!window.__trovaProva; }
   function numeriTrova(campo, una) { var C = window.SGCuore; try { if (C && C.numeriTrova) C.numeriTrova(campo, una); } catch (e) {} }   // 📊 (solo «+1», come gli altri numeri)
   // 🏆 la classifica degli allenatori (la fa la chat dei Numeri, js/cuore: cuore.allenatori). Solo «Trova la partita»: non con gli amici,
