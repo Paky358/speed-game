@@ -6062,6 +6062,13 @@
   // sempre lungo uguale: RALL_W dell'azione da 4,2 s (RALL_MS0) a velocità RALL_V, che finisce poco dopo l'arrivo del pallone (lentoFino)
   var VEL_MIN = 0.5;   // ⏱️ (la giornata lunga: annunci, pause ed esiti al massimo a metà, mai l'azione)
   var RALL_W = 0.16, RALL_V = 0.5, RALL_DOPO = 0.06, RALL_MS0 = 4200, RALL_PIU = RALL_MS0 * (RALL_W + 0.05) * (1 / RALL_V - 1);   // (RALL_PIU: quanti ms in più, circa, per le stime della giornata)
+  // ⏱️ (21 dic 2026, il proprietario: «un calciatore tira, il portiere la para e rimane molto tempo la parata del portiere, che non ha senso vedere… da
+  // quando para il portiere, mezzo secondo, 0,75 secondi, e si deve togliere l'azione») DOPO_CORTO: in ogni tiro che NON finisce in gol (parata, fuori,
+  // alto, palo, traversa, sulla linea, rigore parato o sbagliato, punizione parata, ribattuta che non entra) dal momento dell'esito l'azione va avanti
+  // ancora DOPO_AZ ms, poi niente esito fermo (T[3]) e la pausa è DOPO_PAUSA: circa 0,65 s in tutto (prima circa 3 s: 2 s di azione, 0,65 s di esito
+  // fermo, 0,45 s di pausa). Fino all'esito tutto resta uguale in ogni esito (si accorcia solo quello che viene dopo); il gol non cambia. Le stime della
+  // giornata (taglioGiornata, sceltaVeloce) restano quelle di prima: i momenti scelti e i punti sono gli stessi. false = come prima
+  var DOPO_CORTO = true, DOPO_AZ = 450, DOPO_PAUSA = 200;
   var TEMPI_AZ = {   // [annuncio, pausa, azione, esito] in millisecondi
     gol: [1800, 300, 4200, 900], ann: [1800, 300, 4200, 1500], occ: [1800, 300, 4200, 1400], aut: [1800, 300, 4200, 900], spz: [1800, 300, 4200, 900], rig: [2000, 300, 4000, 1300],
     amm: [1500, 300, 2900, 800], esp: [1500, 300, 2900, 900], rec: [1500, 300, 2900, 800], inv: [1100, 200, 1700, 700] };   // (l'esito si vede già durante l'esultanza: dopo resta poco)
@@ -6772,6 +6779,8 @@
     if (unita) { var uF = primaM.sc.fest.pts[primaM.sc.fest.pts.length - 1]; op.daFesta = [uF[1], uF[2]]; }
     var sc = prepara(scena(t, v, esito, e.fin || null, et, op));
     if (unita) sc.daFesta = true;
+    var corto = DOPO_CORTO && !nega && (t === "occ" || t === "rig") && esito !== "gol" && esito !== "cucchiaio";   // ⏱️ (vedi DOPO_CORTO: il tiro che non entra si chiude subito dopo l'esito)
+    if (corto) { sc.corto = DOPO_AZ; pausa = DOPO_PAUSA; }
     x.sc = sc; R.momPrima = { x: x, sc: sc };   // (👕 il momento appena visto: la maglia tolta lo continua)
     if (R.soloScene) { R.soloScene(sc, t === "rig" ? prepara(scena("frig", null, null, null, et, { verso: op.verso, lato: op.lato, seme: seme + 9, come: e.come, lento: true })) : null, x); return; }   // (solo le prove: le scene di un momento, senza disegnarle; doppioni in campo, preferiti/asta-doppioni.js)
     barraPartita(R, x); segnaInCampo(R, noti);
@@ -6814,17 +6823,22 @@
         passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); festaVar("A", 0); }, ms: T[3], resta: true, gufoEsito: true });
       }
     } else if (STACCO_RARO && x.stacco && !nega) { passi.push({ ms: T[3], resta: true }); passi.push({ ms: STACCO_MS, resta: true, stacco: true }); }   // 📺 (lo stacco raro: dopo l'esito di sempre, abbastanza da capirlo)
-    else passi.push({ ms: T[3], resta: true, stacco: !!x.stacco && !nega });   // (l'esito resta un po')   // 📺 (nei gol decisivi: lo stacco sulla panchina, nello stesso tempo)
+    else if (!corto) passi.push({ ms: T[3], resta: true, stacco: !!x.stacco && !nega });   // (l'esito resta un po')   // ⏱️ (il tiro che non entra: niente esito fermo, vedi DOPO_CORTO)   // 📺 (nei gol decisivi: lo stacco sulla panchina, nello stesso tempo)
     }
     function esegui(i) {
       if (!vivoRivela(R)) return;
-      if (i >= passi.length) { viaAvviso(R); segnaInCampo(R, []); if (gufo) gufoVia(R); R.dopo(pausa, poi); return; }
+      if (i >= passi.length) {
+        viaAvviso(R); segnaInCampo(R, []);
+        if (gufo && corto) { var G0 = R.gufoOra; R.dopo(1800 * vv, function () { if (R.gufoOra === G0) gufoVia(R); }); }   // ⏱️ (la scritta dei gufi si legge anche se l'azione si chiude subito: via dopo, se intanto non ne è arrivata un'altra)
+        else if (gufo) gufoVia(R);
+        R.dopo(pausa, poi); return;
+      }
       var q = passi[i];
       if (q.sc) {
         var dq = Math.round(q.dur);   // ⏱️ (27 nov 2026) l'azione mai più svelta: la velocità della giornata (vv) accorcia annunci, pause ed esiti, non l'azione
         if (gufo) {   // 🦉 il tasto si chiude quando parte il tiro; la scritta arriva poco dopo l'esito (col gol annullato: dopo il VAR)
           if (q.sc.calcio != null) R.dopo(R.az.fino(q.sc, dq, q.sc.calcio), function () { gufoChiudi(R, gufo); });
-          if (q.dunque && t !== "ann" && !varOk) R.dopo(R.az.fino(q.sc, dq, q.sc.dunque) + 700 * vv, function () { gufoEsito(R, gufo); });
+          if (q.dunque && t !== "ann" && !varOk) R.dopo(R.az.fino(q.sc, dq, q.sc.dunque) + (corto ? 250 : 700) * vv, function () { gufoEsito(R, gufo); });   // ⏱️ (il tiro che non entra: la scritta dei gufi insieme all'esito, e resta un attimo anche dopo)
         }
         if (window.SG_PROVA_LATO) try { window.SG_PROVA_LATO({ p: x.p, c: P.c, f: P.f, gk: R.gk, m: e.m, t: e.t, A: q.sc.sqN && q.sc.sqN.A, verso: q.sc.verso }); } catch (er) {}   // (solo le prove nel browser)
         R.az.giocaPiano(q.sc, dq, R, q.dunque || function () {}, function () { esegui(i + 1); }); return;
@@ -10515,7 +10529,7 @@
           if (dentro) riempi([Q(X, u0, v0, h0), e, b, a], c[1]); else riempi([Q(X, u0, v1, h0), d, cc, f], c[3] || c[2]);
           riempi([e, f, cc, b], c[2]);
         }
-        var gente = [];
+        var gente = [], tetti = [];
         lista.forEach(function (b) {
           var X = b.X, g0 = Q(X, -L2 - 1.2, 0, 0), g1 = Q(X, L2 + 1.2, 0, 0), g2 = Q(X, L2 + 1.2, V1 + 0.3, 3), g3 = Q(X, -L2 - 1.2, V1 + 0.3, 3);
           var xs = [g0[0], g1[0], g2[0], g3[0]], ys = [g0[1], g1[1], g2[1], g3[1]];
@@ -10547,7 +10561,10 @@
             });
           }
           [-L2 + 0.08, L2 - 0.08].forEach(function (up) { scatola(X, up - 0.06, up + 0.06, V0 - 0.32, V0 - 0.2, 0.12, 2.0, MU); });   // i due pali davanti
-          // il tetto: la curva dalla parete verso il campo, col telo (le strisce del tetto, da dietro in avanti; più chiare quelle girate verso il campo)
+          // 🪑 (21 dic 2026, il proprietario: «si vedono i giocatori che sembra siano sopra la panchina… sembra che sia sopra il tetto») il tetto si disegna
+          // DOPO l'allenatore e le riserve (tetti, in fondo): chi sta vicino alla panchina resta sotto il tetto, al massimo spuntano le braccia
+          var sTb = sT, dentroB = dentro;
+          tetti.push(function () { sT = sTb; dentro = dentroB;
           var T = b.c[0], T2 = b.c[1], R = [[V1, 2.3], [V1 - 0.75, 2.37], [V1 - 1.45, 2.33], [V1 - 2.05, 2.2], [V0 - 0.4, 2.0]], k;
           var ordine = dentro ? [0, 1, 2, 3] : [3, 2, 1, 0];
           ordine.forEach(function (k) {
@@ -10561,10 +10578,11 @@
           // la fine del tetto verso la telecamera: il telo visto di taglio (sopra la curva, sotto lo spessore, davanti la mantovana che scende)
           var uN = L2 + 0.05, sez = R.map(function (r) { return Q(X, uN, r[0], r[1]); }).concat([Q(X, uN, V0 - 0.4, 1.78), Q(X, uN, V0 - 0.3, 1.78)]).concat(R.slice().reverse().map(function (r) { return Q(X, uN, Math.max(r[0], V0 - 0.3), r[1] - 0.1); }));
           riempi(sez, hexMix(T, "#000000", 0.32));
+          });
           gente.push({ X: X + (0.5 + 1.6 * Math.sin((T0 + (b.s === "c" ? 0 : 7)) * 0.33)) / 111.7, v: 1.45, s: b.s, all: true });
         });
-        if (!lista[0].vista && !lista[1].vista && !sc.secondo) return;
-        persone(gente);
+        if (lista[0].vista || lista[1].vista || sc.secondo) persone(gente);
+        tetti.forEach(function (t) { t(); });   // 🪑 (i tetti sopra le persone: vedi sopra)
       }
       function panchinePC(sc, p) {   // 🖥️ le due panchine sul computer: sul lato lontano del campo (in alto), viste di fronte come dalla telecamera della TV, con lo
         // stesso posto lungo il campo (PAN_DX), gli stessi colori (sedili della squadra di casa, il tetto trasparente del colore della squadra della panchina) e
@@ -11577,19 +11595,20 @@
     // l'azione col piano della giornata: ogni fotogramma si calcola dal tempo di gioco (uguale su tutti i telefoni) e la fine ha la sua ora
     A.giocaPiano = function (sc, dur, R, alDunque, poi) {
       A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc);
-      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = A.durata(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0;
+      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = A.durata(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0, pFine = 1;
+      if (sc.corto != null) { var lc = A.fino(sc, dur, sc.dunque) + sc.corto; if (lc < lungo) { lungo = lc; pFine = pDiT(T, (lungo + inizio) / dur); } }   // ⏱️ (DOPO_CORTO: il tiro che non entra si chiude poco dopo l'esito, sull'immagine di quell'istante)
       while (sentiti < suoni.length && suoni[sentiti].t < (sc.parti || 0)) sentiti++;
       function dunque() { if (fatto) return; fatto = true; var pt = R.pt; R.pt = Math.min(R.g(), g0 + lungo); alDunque(); R.pt = pt; }   // (puntuale: niente «ritardo»)
       function passo() {
         if (finita || !document.body.contains(cv)) { A.raf = 0; return; }
-        var dg = R.g() - g0, p = pDiT(T, (Math.max(0, dg) + inizio) / dur), tardi = dg > lungo + 300;
+        var dg = R.g() - g0, p = Math.min(pFine, pDiT(T, (Math.max(0, dg) + inizio) / dur)), tardi = dg > lungo + 300;
         while (sentiti < suoni.length && p >= suoni[sentiti].t) { if (!tardi && p - suoni[sentiti].t < 0.06) suoni[sentiti].f(); sentiti++; }   // (chi recupera non sente i suoni già passati)
         disegna(sc, p);
         if (p >= sc.dunque) dunque();
         A.raf = p < 1 ? requestAnimationFrame(passo) : 0;
       }
       A.raf = requestAnimationFrame(passo);
-      R.dopo(lungo, function () { finita = true; if (A.sc !== sc) { if (!fatto) { fatto = true; alDunque(); } return poi(); } if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; if (document.body.contains(cv)) disegna(sc, 1); /* (📺 se intanto è partito lo stacco, lo si lascia andare) */ if (!fatto) { fatto = true; alDunque(); } poi(); });
+      R.dopo(lungo, function () { finita = true; if (A.sc !== sc) { if (!fatto) { fatto = true; alDunque(); } return poi(); } if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; if (document.body.contains(cv)) disegna(sc, pFine); /* (📺 se intanto è partito lo stacco, lo si lascia andare) */ if (!fatto) { fatto = true; alDunque(); } poi(); });
     };
     A.gioca = function (sc, dur, alDunque, poi) {
       A.ferma(); A.sc = sc;
