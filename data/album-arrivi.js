@@ -24,6 +24,8 @@ window.SG_ALBUM_ARRIVI = {
     "Genoa": ["C|Traorè Hj."],
     "Inter": ["C|Luis Henrique"],
     // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
-    "Sassuolo": ["C|Dominguez B."]
+    "Sassuolo": ["C|Dominguez B."],
+    // 21 dic 2026: entra Pessina (il proprietario: «Fai entrare anche Pessina»)
+    "Monza": ["C|Pessina"]
   }
 };

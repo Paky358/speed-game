@@ -59,5 +59,7 @@ window.SG_FANTA_NUMERI = {
   // 21 dic 2026: il numero che mancava (Wikipedia it e en, rosa e scheda: 17; ESPN mette al 17 un Joao Victor che non è in rosa)
   "Joao Mario (Fiorentina)": 17,
   // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
-  "Dominguez B. (Sassuolo)": 25
+  "Dominguez B. (Sassuolo)": 25,
+  // 21 dic 2026: entra Pessina (il proprietario: «Fai entrare anche Pessina»)
+  "Pessina (Monza)": 32
 };

@@ -348,6 +348,8 @@ window.SG_FANTA_QUOTAZIONI = {
     "Carboni A. (Monza)": 6,
     "Koulierakis (Roma)": 4,
     // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
-    "Dominguez B. (Sassuolo)": 6
+    "Dominguez B. (Sassuolo)": 6,
+    // 21 dic 2026: entra Pessina (il proprietario: «Fai entrare anche Pessina»)
+    "Pessina (Monza)": 11
   }
 };

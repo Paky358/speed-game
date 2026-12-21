@@ -36,5 +36,7 @@ window.SG_FANTA_ALTEZZE = {
   // 9 dic 2026: i calciatori entrati col listone del 9 dicembre
   "Traorè Hj. (Genoa)": 184, "Brescianini (Fiorentina)": 188, "Oulai (Fiorentina)": 173, "Luis Henrique (Inter)": 181, "Carboni A. (Monza)": 187, "Koulierakis (Roma)": 188,
   // 21 dic 2026: entra Dominguez B. (il proprietario: «Fai entrare solo Dominguez»)
-  "Dominguez B. (Sassuolo)": 172
+  "Dominguez B. (Sassuolo)": 172,
+  // 21 dic 2026: entra Pessina (il proprietario: «Fai entrare anche Pessina»)
+  "Pessina (Monza)": 187
 };
