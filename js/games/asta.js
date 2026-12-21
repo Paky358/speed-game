@@ -4993,17 +4993,29 @@
     "🆚": "vs", "⏩": "avanti", "⏭": "salta", "🙋": "mano", "🔎": "lente", "🔒": "lucchetto", "🥅": "porta", "🙈": "scimmietta", "▶": "triangolo",
     "💬": "fumetto", "👕": "maglietta", "📋": "cartellina", "🏅": "medaglia", "🏠": "casetta", "📸": "macchina", "🎯": "bersaglio", "🚩": "bandierina", "‹": "indietro" };
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
-  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, raf: false, rotto: false, img: {} };
+  var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹)/, FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega", FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
+  // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
+  // sicurezza si azzerava a ogni fotogramma: col telefono bloccato i fotogrammi si fermano ma la partita online continua a scrivere, il conto
+  // passava 60 e le faccine si spegnevano fino a ricaricare la pagina. Ora il conto è a tempo (60 giri in 0,1 s = davvero un giro a vuoto) e
+  // dopo 2 s si riaccende da solo. Le immagini: se una non arriva si riprova (fino a 6 volte, sempre più piano), ognuna per conto suo.
+  // FX_VER nel nome: quando un'immagine cambia (VS, lente, mano e macchina rifatte) si alza, così nessun telefono tiene quella vecchia.
+  var FX_VER = 2;
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
     var r = [".fx{text-shadow:none;}"];
     Object.keys(FX_EMO).forEach(function (e) {
-      var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp", im = new Image();
+      var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
       r.push(".fx-ok-" + n + " .fx-" + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
-      im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); }; im.src = u;   // (una volta sola; se non arriva, niente classe: resta l'emoji)
+      fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
+  }
+  function fxCarica(n, u, k) {
+    var im = new Image();
+    im.onload = function () { FXC.img[n] = im; document.documentElement.classList.add("fx-ok-" + n); };
+    im.onerror = function () { if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
+    im.src = u;   // (una non arrivata non resta in memoria: si richiede uguale)
   }
   function fxNome(x) { return Array.from(x)[0]; }   // (🙋 con la pelle o il genere, ▶️, ⏭️…: conta il primo segno)
   function fxTesto(t) {   // un pezzo di testo con le emoji → le emoji avvolte (il nodo di testo resta, con la coda: chi lo tiene può ancora cambiarlo)
@@ -5026,8 +5038,11 @@
   function fxLavora() {
     FXC.prev = false; var l = FXC.coda; FXC.coda = [];
     if (!document.querySelector(FX_SU)) return;   // (fuori dall'Asta e da «Come giocate?» della Mini Asta non si guarda niente)
-    if (++FXC.giri > 60) { if (FXC.oss) FXC.oss.disconnect(); FXC.oss = null; FXC.rotto = true; return; }   // (🛟 se mai si rincorresse da solo: si spegne e restano le emoji)
-    if (!FXC.raf) { FXC.raf = true; requestAnimationFrame(function () { FXC.raf = false; FXC.giri = 0; }); }
+    var ora = Date.now(); if (ora - FXC.t0 > 100) { FXC.t0 = ora; FXC.giri = 0; }
+    if (++FXC.giri > 60) {   // (🛟 se mai si rincorresse da solo: si ferma 2 s, restano le emoji, poi si riaccende e riguarda tutto)
+      if (FXC.oss) FXC.oss.disconnect(); FXC.oss = null; FXC.rotto = true;
+      setTimeout(function () { FXC.rotto = false; FXC.giri = 0; fxAccendi(); }, 2000); return;
+    }
     l.forEach(function (n) {
       var el = n.nodeType === 1 ? n : n.parentNode; if (!el || !el.isConnected || !el.closest || (!el.closest(FX_SU) && !(n.nodeType === 1 && n.querySelector(FX_SU)))) return;   // (anche una schermata intera che ha dentro la lente)
       if (n.nodeType === 3) return fxTesto(n);

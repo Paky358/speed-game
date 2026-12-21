@@ -9,12 +9,20 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 651,
+    v: 652,
     data: "21 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: entra Dominguez",
     descrizione: [
       "🆕 Benjamín Dominguez del Sassuolo, centrocampista, va all'asta: quotazione 6, maglia numero 25.",
       "📒 Nell'album ha il suo posto nella pagina del Sassuolo."
+    ]
+  },
+  {
+    v: 651,
+    data: "21 dicembre 2026",
+    titolo: "🩹 Mini Asta: le faccine nuove restano anche dopo il blocco del telefono",
+    descrizione: [
+      "Se bloccavi il telefono durante una partita, al rientro potevano tornare le emoji di prima (anche nelle partite dopo). Ora le faccine restano, e se un'immagine non arriva subito il telefono la richiede da solo."
     ]
   },
   {
