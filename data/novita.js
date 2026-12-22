@@ -9,6 +9,50 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 683,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
+    descrizione: [
+      "Adesso ogni partita online della Mini Asta, ognuno dal suo telefono, dà gli stessi punti: con «Trova la partita» o in una stanza con gli amici, anche in due.",
+      "Non ci sono più limiti: contano tutte le partite del giorno e con gli amici si sale fino alla Champions.",
+      "Il primo prende gli stessi punti in qualunque numero siate, in mezzo si scala e perde punti solo l'ultimo. Chi esce a metà conta come ultimo.",
+      "Restano fuori «Gioca coi Bot» e le partite sullo stesso telefono."
+    ]
+  },
+  {
+    v: 682,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: scritte a posto dappertutto",
+    descrizione: [
+      "I punti della domanda prima non ricompaiono più sopra i nomi quando comincia la domanda dopo.",
+      "All’inizio i tuoi 8 poteri si leggono bene, su due file: prima i nomi finivano uno sull’altro.",
+      "Sui telefoni piccoli «Giusta!» col nome del più veloce non finisce più sopra le risposte, e i nomi lunghi non si spezzano quando scegli a chi mandare un potere.",
+      "Classifica finale più pulita, e le note e le impronte adesso si vedono anche sul fondo scuro."
+    ]
+  },
+  {
+    v: 681,
+    data: "22 dicembre 2026",
+    titolo: "📒 Album della Mini Asta: niente più attese",
+    descrizione: [
+      "Le figurine nuove compaiono al loro posto in un attimo, tutte insieme, e intanto puoi scorrere e toccare quello che vuoi.",
+      "Sopra ogni figurina nuova c’è il segno «NUOVA».",
+      "Quando completi una squadra la festa c’è ancora, ma sparisce appena tocchi lo schermo."
+    ]
+  },
+  {
+    v: 680,
+    data: "22 dicembre 2026",
+    titolo: "👤 Il tuo nome c'è subito",
+    descrizione: [
+      "Quando cerchi una partita, o entri nella stanza di un amico, vedi subito il tuo nome e il tuo gettone: non aspettano più il collegamento.",
+      "Mini Asta, «Trova la partita»: gli altri arrivano a poco a poco durante l'attesa, e i posti ancora vuoti dicono «Posto libero».",
+      "La prima schermata di chi arriva è più ordinata: «Come ti chiami?» sta su una riga anche sui telefoni piccoli.",
+      "Negli scambi i nomi lunghi dei calciatori si leggono interi, sul podio niente si copre più e, a rosa piena, l'asta ti dice che la tua rosa è completa.",
+      "Quando esci da un gioco torni ai giochi subito, senza lo schermo scuro."
+    ]
+  },
+  {
     v: 679,
     data: "22 dicembre 2026",
     titolo: "⚽ Mini Asta: scritte intere e niente che si copre",

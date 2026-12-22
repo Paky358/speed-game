@@ -63,6 +63,7 @@ body{
 }
 /* (entra rimpicciolita appena, non spostata in giù: spostata, sporgeva 8 px sotto lo schermo e per un attimo la pagina scorreva) */
 @keyframes entra{ from{opacity:0; transform:scale(.985);} to{opacity:1; transform:none;} }
+.schermata.gia-qui{ animation:none; }   /* (uscendo da un gioco: niente sfumata dal nero) */
 
 .testa{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
 .testa h1{ font-size:1.35rem; margin:0; line-height:1.1; }
@@ -4454,17 +4455,20 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .sl-att-reg{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:100%; margin:1px 0 0; padding:0; border:0; background:none;
   font:inherit; font-size:.82rem; font-weight:700; line-height:1.25; color:var(--o-tenue,#cdd6ff); text-align:center; cursor:pointer; touch-action:manipulation; }
 .sl-att-reg[hidden]{ display:none; }
+.sl-att-reg.posto{ visibility:hidden; white-space:pre-line; }   /* (v680) il posto delle regole mentre si entra */
 .sl-att-reg.cambiate{ color:var(--o-oro,#ffd43b); }
 .sl-att-reg.salta{ animation:slRegSalta .5s cubic-bezier(.3,1.6,.5,1); }
 @media (max-height:720px){
   .saletta-schermo.con-reg-box .sl-att-testo{ display:none; }
-  .sl-att-reg{ -webkit-line-clamp:1; }
+  .sl-att-reg{ font-size:.76rem; line-height:1.2; }   /* (v680) due righe piccole: su una le regole erano tagliate */
+  .saletta-schermo.sl-stretta .sl-att-reg{ -webkit-line-clamp:1; }
 }
 /* in fondo: ⓘ piccolo e tondo a sinistra, poi Regole e Comincia (o «Sono pronto!») */
 .saletta-schermo .sl-tasti .sl-info{ flex:0 0 46px; width:46px; min-width:46px; padding:0; border-radius:50%; font-size:1.35rem; font-weight:900; line-height:1;
   background:rgba(255,255,255,.1); color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16); }
 .oro.saletta-schermo .sl-tasti .sl-info{ background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)), var(--o-carta); color:var(--o-testo); box-shadow:inset 0 0 0 1px var(--o-filo-oro), var(--o-ombra); }
 .saletta-schermo .sl-tasti .sl-pronto{ flex:1 1 auto; min-width:0; }
+.saletta-schermo.in-arrivo .sl-tasti .sl-pronto[hidden]{ display:block !important; visibility:hidden; }   /* (v680) mentre si entra il posto del tasto c'e' gia' */
 .saletta-schermo .sl-tasti .sl-regole[hidden]{ display:none; }
 .sl-tasti .sl-regole.salta{ animation:slRegSalta .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes slRegSalta{ 40%{ transform:translateY(-5px) scale(1.06); } }
@@ -4496,7 +4500,7 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 @keyframes slVentBoing{ 50%{ transform:translate(var(--dx), var(--dy)) scale(1.3); } }
 @media (prefers-reduced-motion: reduce){ .sl-ventaglio .sl-fa, .sl-ventaglio .sl-fa.boing{ animation:none; } }
 /* il fumetto della prima volta («Tocca il tuo avatar per le reazioni») */
-.sl-fumetto.consiglio{ background:var(--o-lampone, #e0225a); color:#fff; font-weight:800; }
+.sl-fumetto.consiglio{ background:var(--o-lampone, #e0225a); color:#fff; font-weight:800; white-space:normal; width:max-content; max-width:190px; text-align:center; font-size:.82rem; }   /* (v680) su due righe: su una toccava il bordo della stanza */
 .sl-fumetto.consiglio::after{ border-top-color:var(--o-lampone, #e0225a); }
 
 /* ⌨️ Tastiera aperta (11 nov 2026): la pagina sta ferma, alta quanto la parte che si vede sopra la tastiera.
@@ -5280,6 +5284,13 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bp-come .bp-ing-testa > :last-child{ flex:1 0 100%; text-align:center; text-wrap:balance; }
 .bp-come .bp-gioca{ min-height:var(--tocco); font-size:1.05rem !important; }
 .bp-come .bp-ing-campo{ margin-top:16px; }
+/* (v680) logo, domanda e spiegazione uno sotto l'altro: di fianco «Come ti chiami?» andava a capo su 2-3 righe */
+.bp-come .bp-ing-testa{ flex-direction:column; gap:0; }
+.bp-come .bp-ing-testa h1{ white-space:nowrap; margin-top:10px; }
+.bp-come .bp-ing-testa .bp-logo img{ width:52px; height:52px; }
+.bp-come .bp-ing-testa .bp-sotto{ font-weight:500; font-size:.92rem; }
+.bp-come .bp-ing-sotto{ flex-direction:column; align-items:center; }
+.bp-come .bp-ing-sotto .bp-trasloco{ font-size:.8rem; font-weight:500; opacity:.75; min-height:34px; text-decoration:none; }
 .bp-ingresso.bp-come > .contenuto{ justify-content:center; }
 .bp-come .bp-ing-sotto{ margin-top:6px; }
 .st-tasto.st-salva-ospite.da-fare{ box-shadow:inset 0 0 0 1.5px rgba(224,34,90,.7); }
