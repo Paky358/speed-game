@@ -907,7 +907,7 @@
     [].forEach.call(g.querySelectorAll(".sp-carta"), function (b) {
       var tx = b.firstChild, h = b.clientHeight;
       if (!h) return;
-      var f = Math.max(10, Math.min(15.5, h / 5));
+      var f = 15.5;   // (si parte dalla misura grande: si scende solo se la carta non ci sta)
       tx.style.fontSize = f + "px";
       var spazio = b.clientHeight - 12 - (b.classList.contains("segnata") ? 12 : 0);   // (la carta segnata tiene sotto il posto per le faccine)
       while (tx.offsetHeight > spazio && f > 9.5) { f -= 0.5; tx.style.fontSize = f + "px"; }
