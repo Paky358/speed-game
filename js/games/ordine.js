@@ -2036,9 +2036,15 @@
       // parole in più diventano «+2»
       var alto = ui.indZona.offsetHeight + 1;
       if (P.offsetHeight > alto) bat.style.display = "none";
-      var tolte = 0;
-      while (P.offsetHeight > alto && chips.length > 1) { tit.removeChild(chips.pop()); tolte++; }
-      if (tolte) { var piu = el("span", { class: "or-pens-c s" + e.k, text: "+" + tolte + " ✓" }); if (segr) tit.insertBefore(piu, segr); else tit.appendChild(piu); }
+      // (22 dic 2026: prima di togliere le parole si toglie il nome, c'è già la sua faccia: in due parole a 360 px si leggeva
+      // «GORGONZOLA +1». E il «+1» si conta mentre si misura: messo dopo mandava la riga a capo sul tabellone)
+      if (P.offsetHeight > alto) tit.querySelector("b").textContent = "💭";
+      var tolte = 0, piu = null;
+      while (P.offsetHeight > alto && chips.length > 1) {
+        tit.removeChild(chips.pop()); tolte++;
+        if (!piu) { piu = el("span", { class: "or-pens-c s" + e.k }); if (segr) tit.insertBefore(piu, segr); else tit.appendChild(piu); }
+        piu.textContent = "+" + tolte + " ✓";
+      }
       P.classList.add("su"); suona(ok.length && !n ? "giusta" : "indizio");
       if (ok.length && !n) { var io = trova(ui.vm, ui.cb.myId); if (io && io.team === e.k) try { if (navigator.vibrate) navigator.vibrate(30); } catch (x) {} }   // sintonia perfetta: un colpetto alla squadra
       ui.tPens2 = setTimeout(function () { P.classList.remove("su"); }, ui.veloce ? 2600 : 3600);
@@ -2164,7 +2170,8 @@
     ST.vuota(S.sch);
     S.sch.appendChild(el("div", { class: "or-sch" }, [ pannelli, ui.indZona, ui.tab, ui.chat ]));
     // le scritte delle caselle si rimisurano quando il tabellone cambia misura (la barra in basso cresce o cala)
-    try { if (window.ResizeObserver) { ui.roTab = new ResizeObserver(function () { if (!ui.S.vivo()) { ui.roTab.disconnect(); return; } adattaScritte(ui); interiStriscia(ui); }); ui.roTab.observe(ui.tab); } } catch (e) {}
+    try { if (window.ResizeObserver) { ui.roTab = new ResizeObserver(function () { if (!ui.S.vivo()) { ui.roTab.disconnect(); return; } adattaScritte(ui); interiStriscia(ui); if (ui.cart && ui.cart.classList.contains("su")) posCartello(ui); });   // (22 dic 2026: la scritta grande si prendeva il posto PRIMA che il tabellone cambiasse misura, chiusa la tastiera del capo: finiva sul ruolo in alto o sulla prima riga)
+      ui.roTab.observe(ui.tab); } } catch (e) {}
     // i banconi delle squadre e la vignetta del capo, nello studio
     ui.banchiEl = el("div", { class: "or-banchi" }); S.mondo.appendChild(ui.banchiEl);
     for (k = 0; k < (ST.piatto ? 0 : vm.nsq); k++) {   // (senza studio niente banconi: le squadre sono sul tabellone)

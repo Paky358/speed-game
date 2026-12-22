@@ -354,7 +354,7 @@
         var wz = W.finestra(fotoDi[z]), bz = bottone(wz, /Cosa intendevi/);
         if (bz) { bz.click(); await W.dorme(900); await foto(fotoDi[z], "cosa-intendevi"); var bc2 = bottone(wz, /Chiudi|✕|Avanti|Torna/); if (bc2) { bc2.click(); await W.dorme(500); } }
       }
-      var tabPrima = (V().tab || []).map(function (c) { return c.w; }), br = bottone(wh, /Rivincita|Altra partita|Nuova partita|Stessi capi|Cambia il capo/);
+      var tabPrima = (V().tab || []).map(function (c) { return c.w; }), br = bottone(wh, /Rivincita|Altra partita|Nuova partita/);
       nota("rivincita: tasto «" + (br ? br.textContent.trim() : "non trovato") + "»");
       if (br) {
         var tV = Date.now(); br.click(); await W.dorme(1200);
