@@ -1,7 +1,7 @@
 /* =========================================================
    DATI — «Chi di Noi?», autore 1: Avventure e guai
    Posti: prigione, bosco, treno, villa, isola.
-   {P} = nome di chi è sotto torchio. {o|a} = finale maschile|femminile secondo il suo avatar.
+   {P} = nome di chi è sotto torchio. Coi gettoni non si sa se è lui o lei: scrivere frasi che vanno bene per tutti ({o|a} diventa «o/a»).
    ========================================================= */
 window.SG_CHIDINOI = window.SG_CHIDINOI || { posti: [], comuni: [] };
 
@@ -12,9 +12,9 @@ SG_CHIDINOI.posti.push({
   id: "prigione", cod: "pri", nome: "In prigione", emoji: "🔒",
   adesivi: "🛏️🪑🚽🧻🥄🕯️🖼️🪴📺🐀🔑⛓️",
   entrata: [
-    "Cella 17, vista cortile. Nuovo detenuto: {P}. Reato: ha finito il caffè.",
+    "Cella 17, vista cortile. Nuovo arrivo: {P}. Reato: ha finito il caffè.",
     "Condanna per {P}: resta dentro finché non rimette a posto il carrello.",
-    "Silenzio in cella! È arrivat{o|a} {P}, e ha già chiesto a che ora si cena."
+    "Silenzio in cella! Ecco {P}, e ha già chiesto a che ora si cena."
   ],
   immagini: [
     { id: "pri-i01", q: "Chi sarebbe il compagno di cella di {P}?", carte: [
@@ -125,7 +125,7 @@ SG_CHIDINOI.posti.push({
       { e: "🥺", t: "Cambia tavolo e ci rimane male" },
       { e: "🍮😈", t: "Gli ruba il budino per vendetta" }
     ] },
-    { id: "pri-i19", q: "{P} riesce a evadere! Dopo tre ore l{o|a} ritrovano. Dove?", carte: [
+    { id: "pri-i19", q: "{P} riesce a evadere! Dopo tre ore si scopre il nascondiglio. Qual è?", carte: [
       { e: "👵🍝", t: "A tavola dalla mamma" },
       { e: "🍕🧾", t: "In pizzeria, col conto da pagare" },
       { e: "🚗🔄", t: "Gira a vuoto nel parcheggio" },
@@ -201,7 +201,7 @@ SG_CHIDINOI.posti.push({
   scrivi: [
     { id: "pri-s01", q: "{P} fa l'unica telefonata dalla prigione. Cosa dice?",
       riserve: ["Mamma, non dire niente alla nonna", "Una margherita alla cella 17", "Pronto, pizzeria? Consegnate in cella?"] },
-    { id: "pri-s02", q: "Sul muro della cella, {P} incide: «Qui è passat{o|a} {P}, e ___»",
+    { id: "pri-s02", q: "Sul muro della cella, {P} incide: «Qui ha dormito {P}, e ___»",
       riserve: ["ha lasciato i piatti sporchi", "ha finito la carta igienica del braccio", "tornerà per la pizza del venerdì"], voto: "lui" },
     { id: "pri-s03", q: "Sul verbale c'è il reato di {P}: «Il soggetto ___»",
       riserve: ["ha spoilerato il finale a tutto il bus", "ha preso l'ultimo cornetto alla crema", "ha suonato tutti i citofoni del palazzo"] },
@@ -227,13 +227,13 @@ SG_CHIDINOI.posti.push({
       riserve: ["Nonna, è un hotel col cancello", "Sto girando un film, questa è la scena", "Faccio un corso: si chiama ora d'aria"] },
     { id: "pri-s14", q: "La canzone che {P} canta ogni sera dietro le sbarre si chiama «___»",
       riserve: ["Minestrone, amore mio", "Cucchiaino, scava con me", "Libero (venerdì alle dieci)"] },
-    { id: "pri-s15", q: "{P} vince il premio «Detenut{o|a} del mese». Sulla targa c'è scritto il motivo: ___",
+    { id: "pri-s15", q: "{P} vince il premio «Miglior galeotto del mese». Sulla targa c'è scritto il motivo: ___",
       riserve: ["ha imparato il nome di ogni topo", "ha rifatto il letto anche al secondino", "non scava tunnel da martedì"] },
     { id: "pri-s16", q: "Il secondino trova un biglietto nascosto nella branda di {P}. Cosa c'è scritto?",
       riserve: ["Se lo trovi, la merendina è mia", "Lista della spesa: lima, torta, corda", "Caro diario, oggi il topo mi ha sorriso"] },
     { id: "pri-s17", q: "Il giudice concede a {P} una sola cosa da tenere in cella. Cosa chiede?",
       riserve: ["Una vasca idromassaggio, piccolina", "Il gatto, almeno nel weekend", "La mamma, ma solo per stirare"] },
-    { id: "pri-s18", q: "Il secondino chiede a {P} perché ride da sol{o|a} alle 3 di notte. Cosa risponde?",
+    { id: "pri-s18", q: "Il secondino chiede a {P} perché ride nel buio alle 3 di notte. Cosa risponde?",
       riserve: ["Ho sognato il minestrone che scappava", "Pensavo alla faccia del giudice", "Il topo mi ha detto una barzelletta"] }
   ],
   disegna: [
@@ -292,7 +292,7 @@ SG_CHIDINOI.posti.push({
       { chi: "zia", faccia: "estasi", t: "Ha portato frigo e tovaglia" },
       { chi: "dj", faccia: "esulta", t: "Ha portato la cassa e le luci" }
     ] },
-    { id: "bos-i03", q: "{P} si perde nel bosco. Chi l{o|a} ritrova?", carte: [
+    { id: "bos-i03", q: "{P} si perde nel bosco. Chi arriva in soccorso?", carte: [
       { chi: "scout", faccia: "indifferente", t: "Uno scout di 8 anni: «Era di là»" },
       { chi: "contadino", faccia: "sorpreso", t: "Un contadino: eri a 50 metri" },
       { chi: "nonna", faccia: "arrabbiato", t: "La nonna dei funghi, che sgrida" },
@@ -799,7 +799,7 @@ SG_CHIDINOI.posti.push({
   id: "villa", cod: "vil", nome: "Nella villa stregata", emoji: "🕯️",
   adesivi: "👻🕯️🕸️🦇🪞🔮🗝️🎃🐈‍⬛🧹📜🪑",
   entrata: [
-    "Villa Brividi, mezzanotte. Una porta cigola: è entrat{o|a} {P}.",
+    "Villa Brividi, mezzanotte. Una porta cigola: ecco {P}.",
     "Le candele tremano, il quadro sorride. Sotto torchio stanotte: {P}.",
     "Il fantasma di casa vi dà il benvenuto. Ha chiesto di conoscere {P}."
   ],
@@ -864,7 +864,7 @@ SG_CHIDINOI.posti.push({
       { e: "🚪🛡️", t: "Resta all'ingresso, «di guardia»" },
       { e: "🎬☝️", t: "«Mai dividersi, come nei film!»" }
     ] },
-    { id: "vil-i11", q: "In soffitta {P} trova una bambola di porcellana che non smette di fissarl{o|a}. Cosa fa?", carte: [
+    { id: "vil-i11", q: "In soffitta c'è una bambola di porcellana che non smette di fissare {P}. Cosa fa {P}?", carte: [
       { e: "🪆↩️", t: "La gira verso il muro" },
       { e: "📸📱", t: "Foto, e la manda a tutti" },
       { e: "🎒🪆", t: "Se la porta a casa come ricordo" },
@@ -986,11 +986,11 @@ SG_CHIDINOI.posti.push({
       riserve: ["Ce n'è uno che mi ha finito il latte", "Venite, ma portate le pizze", "Non è urgente: è simpatico"] },
     { id: "vil-s06", q: "{P} mette in vendita la villa stregata. L'annuncio dice: «___»",
       riserve: ["Vendo villa con coinquilino gratis", "Ottima acustica: si sentono le urla", "Risparmio: le luci si accendono da sole"] },
-    { id: "vil-s07", q: "Il fantasma si lamenta di {P} con gli altri fantasmi: «Quest{o|a} qui ___»",
+    { id: "vil-s07", q: "Il fantasma si lamenta di {P} con gli altri fantasmi: «Una persona così ___»",
       riserve: ["non si spaventa: mi offre il tè", "russa più forte delle mie catene", "mi chiede di stirare le sue camicie"] },
     { id: "vil-s08", q: "{P} trova un passaggio segreto. In fondo c'è una porta con scritto: «___»",
       riserve: ["Bagno. Finalmente.", "Solo per chi ha i biscotti", "Uscita. Ah no, scherzo"] },
-    { id: "vil-s09", q: "Uscit{o|a} dalla villa, {P} scrive al gruppo: «Ragazzi, ve lo giuro, ___»",
+    { id: "vil-s09", q: "Appena fuori dalla villa, {P} scrive al gruppo: «Ragazzi, ve lo giuro, ___»",
       riserve: ["il quadro mi ha fatto l'occhiolino", "il fantasma aveva le ciabatte", "ho sentito ridere il lampadario"] },
     { id: "vil-s10", q: "{P} interroga lo specchio magico della villa. Lo specchio risponde: «___»",
       riserve: ["Non ora: sto riflettendo", "Chiedimelo dopo il caffè", "Prima pulisci me, poi ne parliamo"] },
@@ -1079,7 +1079,7 @@ SG_CHIDINOI.posti.push({
       { chi: "scout", faccia: "esulta", t: "Uno scout: è lì per il distintivo" },
       { chi: "vichingo", faccia: "sorpreso", t: "Un vichingo: ha sbagliato mare" }
     ] },
-    { id: "iso-i05", q: "Tornat{o|a} a casa, chi intervista {P} sul naufragio?", carte: [
+    { id: "iso-i05", q: "Di nuovo a casa: chi intervista {P} sul naufragio?", carte: [
       { chi: "presentatore", faccia: "estasi", t: "Ti fa piangere in prima serata" },
       { chi: "presentatore", f: "d", faccia: "sonno", t: "Ti chiede solo cosa mangiavi" },
       { chi: "cugino", faccia: "furbo", piu: { mano: "telefono" }, t: "Il cugino, in diretta dal telefono" },

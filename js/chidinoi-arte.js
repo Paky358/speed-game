@@ -169,13 +169,53 @@
     metti(cfg, piuOk(carta.piu));
     return svgSrc(cfg, { busto: true });
   }
+  // (22 dic 2026) con gli avatar spenti il disegno dei personaggi era un gettone qualsiasi (il vigile era un panda, un cactus…):
+  // lì la figura della carta è fatta di emoji, chi è e che faccia fa. [lui o tutti e due, lei]
+  var CHI_EMOJI = {
+    nonna: ["👵"], nonno: ["👴"], mamma: ["👩"], papa: ["👨"], zia: ["👩‍🦱"], zio: ["🧔"], bimbo: ["👦", "👧"], cugino: ["👱‍♂️", "👱‍♀️"], vicino: ["🏠"],
+    detenuto: ["⛓️"], secondino: ["🗝️"], poliziotto: ["👮‍♂️", "👮‍♀️"], giudice: ["👨‍⚖️", "👩‍⚖️"], avvocato: ["💼"], vigile: ["👮‍♂️", "👮‍♀️"],
+    cuoco: ["👨‍🍳", "👩‍🍳"], cameriere: ["🍽️"], dottore: ["👨‍⚕️", "👩‍⚕️"], infermiere: ["💉"], prof: ["👨‍🏫", "👩‍🏫"], bidello: ["🧹"], controllore: ["🎫"],
+    autista: ["🚌"], corriere: ["📦"], capo: ["👨‍💼", "👩‍💼"], impiegato: ["👨‍💻", "👩‍💻"], contadino: ["👨‍🌾", "👩‍🌾"], meccanico: ["👨‍🔧", "👩‍🔧"],
+    cantante: ["👨‍🎤", "👩‍🎤"], rockstar: ["🎸"], dj: ["🎧"], ballerino: ["🕺", "💃"], animatore: ["🎈"], clown: ["🤡"], mago: ["🧙‍♂️", "🧙‍♀️"], presentatore: ["🎤"],
+    influencer: ["🤳"], sposo: ["🤵", "👰"], elegante: ["🎩", "👗"], buttafuori: ["🕶️"], calciatore: ["⚽"], arbitro: ["🏁"], allenatore: ["📋"], bagnino: ["🏖️"],
+    capitano: ["👨‍✈️", "👩‍✈️"], pirata: ["🏴‍☠️"], pescatore: ["🎣"], scout: ["⛺"], turista: ["📸"], cowboy: ["🤠"], vichingo: ["🪓"], supereroe: ["🦸‍♂️", "🦸‍♀️"],
+    re: ["🤴", "👸"], babbo: ["🎅"]
+  };
+  function personaEmoji(carta, seme) {
+    var l = CHI_EMOJI[carta.chi]; if (!l) return "";
+    var lei = carta.f === "d" || (carta.f !== "u" && hash(seme) % 2 === 1);   // (come nel disegno di persona)
+    return (lei && l[1] || l[0]) + (FACCE_EMOJI[carta.faccia] || "");
+  }
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
   // =========================================================
   //  LE SCENE (sfondi su canvas, disegnati una volta e tenuti)
   // =========================================================
+  // (22 dic 2026) le emoji degli ultimi anni sui telefoni e sui computer più vecchi (Android 11, Windows 10…) uscivano come quadratini vuoti:
+  // lì, e solo lì, se ne mostra una più vecchia che dice la stessa cosa. Quella vera resta nei dati e agli altri telefoni non cambia niente.
+  var NUOVE = {
+    "🫐": { "🥸": "🧔", "🪞": "💄", "🪴": "🌿", "🪥": "🦷", "🩴": "👡", "🪙": "💰", "🪚": "🔨", "🪢": "🧵", "🪵": "🌳", "🪨": "⛰️", "🫐": "🍇", "🪶": "🐦",
+      "🪟": "🖼️", "🪧": "📋", "🪆": "🧸", "🪤": "🧀", "🛖": "🏠", "🪝": "🎣", "🪣": "🧺", "🪜": "🧗", "🫕": "🍲", "🪖": "⛑️", "🪗": "🎹", "🪄": "✨" },
+    "🫠": { "🫵": "👉", "🫣": "🙈", "🛟": "🍩", "🪩": "🎶", "🫠": "🥴", "🪺": "🥚", "🫧": "💧", "🫙": "🥫", "🩼": "🩹", "🩻": "🦴", "🫡": "💂", "🛞": "⚙️" },
+    "🪼": { "🪼": "🐙" }
+  }, CAMBI = null;
+  function aColori(e) {
+    try {
+      var t = document.createElement("canvas"); t.width = t.height = 32;
+      var x = t.getContext("2d"); x.fillStyle = "#000"; x.textBaseline = "top"; x.font = "24px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; x.fillText(e, 2, 2);
+      var d = x.getImageData(0, 0, 32, 32).data;
+      for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 40 && (Math.abs(d[i] - d[i + 1]) > 30 || Math.abs(d[i + 1] - d[i + 2]) > 30)) return true;
+      return false;
+    } catch (er) { return true; }
+  }
+  function vedi(s) {
+    if (!CAMBI) { CAMBI = {}; for (var k in NUOVE) if (!aColori(k)) for (var n in NUOVE[k]) CAMBI[n] = NUOVE[k][n]; }
+    s = String(s == null ? "" : s);
+    for (var v in CAMBI) if (s.indexOf(v) >= 0) s = s.split(v).join(CAMBI[v]);
+    return s;
+  }
   function em(c, e, x, y, s, rot) {
-    c.save(); c.translate(x, y); if (rot) c.rotate(rot);
+    e = vedi(e); c.save(); c.translate(x, y); if (rot) c.rotate(rot);
     c.font = Math.round(s) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
     c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(e, 0, 0); c.restore();
   }
@@ -395,7 +435,7 @@
   }
 
   window.SG_CDN_ARTE = {
-    COSTUMI: COSTUMI, PERSONAGGI: PERSONAGGI, FACCE: FACCE, FACCE_EMOJI: FACCE_EMOJI, FESTA: FESTA,
+    COSTUMI: COSTUMI, PERSONAGGI: PERSONAGGI, FACCE: FACCE, FACCE_EMOJI: FACCE_EMOJI, personaEmoji: personaEmoji, vedi: vedi, FESTA: FESTA,
     faccia: faccia, persona: persona, scena: scena, scenaSrc: scenaSrc, emoji: em, hash: hash,
     foto: (window.SG_CDN_ARTE && SG_CDN_ARTE.foto) || null   // la riempie js/chidinoi-foto.js: function (id, o, p) → src del ritratto con la foto, o null
   };

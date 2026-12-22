@@ -9,13 +9,24 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 704,
+    v: 705,
     data: "22 dicembre 2026",
     titolo: "🖼️ Più spazio alle copertine",
     descrizione: [
       "🏷️ Sulle tessere dei giochi niente più categoria: le copertine si vedono meglio (le categorie restano nei filtri in alto)",
       "🔥 «Di tendenza» e «Novità» più piccole, sempre nell'angolo",
       "📱 Sui telefoni più stretti «Revel House» in alto resta su una riga, anche col tasto «Installa l'app»"
+    ]
+  },
+  {
+    v: 704,
+    data: "22 dicembre 2026",
+    titolo: "🐑 In arrivo: Tutti d'Accordo ancora più curato",
+    descrizione: [
+      "Il gioco arriverà più avanti: intanto l'abbiamo giocato per intero e sistemato.",
+      "Le risposte lunghe si leggono intere, anche quelle di chi è rimasto da solo.",
+      "Sullo stesso telefono in partita c'è il gettone che hai scelto prima di cominciare.",
+      "Dopo aver mandato la risposta i gettoni degli amici restano fermi al loro posto."
     ]
   },
   {
