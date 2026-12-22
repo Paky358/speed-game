@@ -22,6 +22,7 @@ Corretti solo difetti di come si vede:
 - **Scopa in tre**: i nomi in testa alla tabella finale stanno sopra i loro numeri (prima erano spostati a sinistra).
 
 ## Da decidere (proposte, 22 dic 2026)
+- Nella Scopa in tre la carta parte al primo tocco, nelle altre al secondo (il primo la alza e fa vedere cosa prende): farla uguale?
 - La Scopa in tre ha ancora il tavolo verde di prima e la tabella semplice, senza il conto a passi: portarla al tavolo viola delle altre?
 - Scopa in tre, «Pareggio!» con la coppa anche per chi è ultimo: meglio «Pareggio tra Peppe e Gina».
 - Online in due la Scopa non ha un tempo per giocare (nello Scopone e in tre dopo 60 secondi gioca il Bot).

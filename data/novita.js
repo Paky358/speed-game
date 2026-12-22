@@ -9,13 +9,24 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 705,
+    v: 706,
     data: "22 dicembre 2026",
     titolo: "🖼️ Più spazio alle copertine",
     descrizione: [
       "🏷️ Sulle tessere dei giochi niente più categoria: le copertine si vedono meglio (le categorie restano nei filtri in alto)",
       "🔥 «Di tendenza» e «Novità» più piccole, sempre nell'angolo",
       "📱 Sui telefoni più stretti «Revel House» in alto resta su una riga, anche col tasto «Installa l'app»"
+    ]
+  },
+  {
+    v: 705,
+    data: "22 dicembre 2026",
+    titolo: "🃏 Scopa, Scopa 2 vs 2 e Scopone: più ordinati",
+    descrizione: [
+      "«Hai vinto» e i punti nuovi arrivano solo quando il conto a fine mano è finito: prima svelavano tutto.",
+      "Sui telefoni piccoli il riepilogo si legge intero, anche coi nomi lunghi.",
+      "Nella Scopa 2 vs 2 «Tocca a te!» si accende solo quando tocca davvero a te.",
+      "Nello Scopone i nomi lunghi ai lati del tavolo non si spezzano più."
     ]
   },
   {
