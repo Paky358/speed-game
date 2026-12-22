@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 699,
+    data: "22 dicembre 2026",
+    titolo: "🏷️ Indovina il Prezzo: tutto al suo posto",
+    descrizione: [
+      "I punti già presi non ricompaiono più sopra i nomi, e «PREZZO GIUSTO!» e «VINCI TUTTO!» stanno su una riga sola.",
+      "Se nei giochi a premi arrivate pari, adesso si leggono i nomi di tutti: prima ne compariva uno solo.",
+      "La Spesa: il carrello si ferma dove deve, dentro o fuori dalla fascia verde. La Cassaforte: niente più macchia verde in mezzo alle cifre.",
+      "I nomi delle vetrine si leggono interi, e in classifica trovi subito la tua riga: c'è scritto «Tu»."
+    ]
+  },
+  {
     v: 698,
     data: "22 dicembre 2026",
     titolo: "😂 Memata: controllato da cima a fondo",
