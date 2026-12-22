@@ -43,3 +43,9 @@ Deciso dal proprietario il 13 dic 2026 («Sì, prepara i primi due passi»): pri
   5. Tocca «Pubblica» (Publish) e aspetta un minuto.
   6. Per controllare: apri l'app come IL PAPPONE → Profilo → «📊 Numeri». Deve mostrare le tabelle (all'inizio quasi vuote), non «manca la regola».
   - Limite onesto: chi conosce il trucco può gonfiare un contatore (le regole non sanno controllare che ogni numero salga di 1). Non può leggere niente e non tocca nient'altro.
+
+## 🔒 Quello che scrivono gli altri: solo come testo (22 dic 2026)
+- Tutto quello che arriva da un altro telefono (nomi, emoji, nomi delle squadre, campi delle schede pubbliche, messaggi dell'online, numeri della foto di chi ospita) entra nella pagina **solo come testo**: `el(…, { text })`, oppure, dentro un pezzo `html`, passato da `cuore.testoSicuro(x)` (o dall'`esc` del gioco).
+- Le emoji degli altri con `cuore.emojiSicura(e)`: valgono solo se sono corte e fatte di soli simboli, se no 🙂. I numeri con `+x` (o il `numS` del gioco) prima di metterli in un pezzo `html`.
+- Gettoni e avatar degli altri: sempre col loro disegno (`SGOmino.svg`, `SGGettone`), che controlla da solo emoji e colori.
+- Con dati normali non cambia niente di quello che si vede. Prova: `.agents/skills/prova-nel-browser/sicurezza/prove.js` (sx1 classifica, giocatore, amicizia, Allenatori, record; sx2 saletta; sx3 la scheda del proprietario per uid).

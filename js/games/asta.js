@@ -456,7 +456,7 @@
         }).catch(function () { return { righe: righe, tutti: true, io: me, ioPos: null }; });
       });
     }
-    function faccina(x) { return el("span", { class: "am-fac", html: x.omino && window.SGOmino ? SGOmino.svg(x.omino, { busto: true }) : "<span class='am-emo'>" + (x.emoji || "🙂") + "</span>" }); }
+    function faccina(x) { return el("span", { class: "am-fac", html: x.omino && window.SGOmino ? SGOmino.svg(x.omino, { busto: true }) : "<span class='am-emo'>" + (window.SGCuore && SGCuore.emojiSicura ? escA(SGCuore.emojiSicura(x.emoji)) : "🙂") + "</span>" }); }
     function rigaNodo(y, pos, sett) {
       var x = y.x, r = y.r, mia = x.uid === io, med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
       return el("button", { class: "am-riga alb-riga" + (mia ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : ""), "aria-label": (pos ? pos + "° " : "") + x.nome + ", " + numFanta(r.p) + " punti in " + r.n, onclick: function () { vediRecord(r, x, { sett: sett }); } }, [

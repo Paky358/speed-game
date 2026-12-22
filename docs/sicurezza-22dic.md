@@ -27,7 +27,7 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
 ## 🔴 GRAVE
 
 ### G1. Testi degli altri giocatori nelle classifiche e nelle schede
-- Difetto di pulizia dei dati scritti da altri giocatori. **Dettagli tolti finché non è chiuso** (il progetto su GitHub è pubblico). In chiusura la notte del 22-23 dic 2026.
+- **Chiuso il 22 dic 2026** (la parte del codice; resta da mettere in console la regola di Firebase sulla lunghezza di nome ed emoji).
 
 ---
 
@@ -65,7 +65,7 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
   - Contro chi si finge host anche con il codice: una chiave della stanza che solo l'host conosce e con cui firma le sue foto. È lavoro grande (2-3 giorni sul motore dell'online), da fare solo se capita davvero.
 
 ### M4. La scheda del proprietario letta da chi ha il profilo
-- **Dettagli tolti finché non è chiuso.** In chiusura la notte del 22-23 dic 2026 (la scheda letta per uid anche coi profili) più una regola di Firebase da mettere in console.
+- **Chiuso il 22 dic 2026** (la parte del codice: la scheda si legge per uid anche coi profili); resta da mettere in console la regola di Firebase della chiave.
 
 ### M5. Le classifiche si possono gonfiare
 - **Cosa può succedere.** Il profilo è scritto **tutto** dal telefono del padrone, così come la scheda pubblica tranne i punti Allenatori. Chi sa usare gli strumenti del browser può:
@@ -125,9 +125,9 @@ Un profilo può mandare tante richieste: ognuna è un salvataggio. È fastidio, 
 ---
 
 ## Ordine consigliato del lavoro
-1. **G1** (in chiusura).
+1. **G1** (chiuso il 22 dic 2026; manca la regola di Firebase).
 2. **M2: `CAMPIONE` dei Numeri** (1 riga) prima del prossimo video.
-3. **M4 e M1**: le due schede del proprietario per identificativo anche ai profili, poi come file del sito; la regola della chiave.
+3. **M4** chiuso il 22 dic 2026 (manca la regola della chiave); **M1**: le due schede come file del sito.
 4. **App Check** insieme al proprietario.
 5. M5 e P1-P4 con calma. M3 quando si accende il nostro ufficio postale.
 

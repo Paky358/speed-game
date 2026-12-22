@@ -50,6 +50,10 @@
   function pesca(a) { return a[Math.floor(Math.random() * a.length)]; }
   function nomeCarta(c) { return (c.v === 1 ? "A" : c.v === 8 ? "F" : c.v === 9 ? "C" : c.v === 10 ? "R" : c.v) + (SEMI_TXT[c.s] || ""); }
   function corto(n) { n = String(n || ""); return n.length > 8 ? n.slice(0, 7) + "…" : n; }
+  // 🔒 (22 dic 2026) i nomi e i numeri che arrivano dall'online entrano nella pagina solo come testo e come numeri
+  function escS(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function cortoH(n) { return escS(corto(n)); }
+  function numS(x) { x = +x; return isFinite(x) ? x : 0; }
   function regoleDa(imp) { imp = imp || {}; return { napola: !!imp.napola, ultima: !!imp.ultima }; }
   function prendiBot(n, livello, escludi) {   // i bot del gruppo fisso (SG.bot: sempre gli stessi nomi e avatar in tutti i giochi)
     var b = null;
@@ -1494,8 +1498,8 @@
       mont.guardo = guardo;
       var mioTurno = (!guardo && st.turno === 0 && st.fase === "gioco" && !st.presa && !st.resto);
       var testoPunti = guardo   // chi guarda: i nomi delle coppie (da che parte sta lui non conta)
-        ? corto(st.nomi[0]) + "+" + corto(st.nomi[2]) + " <b style='color:var(--o-verde)'>" + st.punti.noi + "</b> — <b>" + st.punti.loro + "</b> " + corto(st.nomi[1]) + "+" + corto(st.nomi[3])
-        : "Noi <b style='color:var(--o-verde)'>" + st.punti.noi + "</b> — Loro <b>" + st.punti.loro + "</b> <span class='tenue' style='font-weight:600'>(" + C().testoTraguardo(st.traguardo) + ")</span>";
+        ? cortoH(st.nomi[0]) + "+" + cortoH(st.nomi[2]) + " <b style='color:var(--o-verde)'>" + numS(st.punti.noi) + "</b> — <b>" + numS(st.punti.loro) + "</b> " + cortoH(st.nomi[1]) + "+" + cortoH(st.nomi[3])
+        : "Noi <b style='color:var(--o-verde)'>" + numS(st.punti.noi) + "</b> — Loro <b>" + numS(st.punti.loro) + "</b> <span class='tenue' style='font-weight:600'>(" + C().testoTraguardo(st.traguardo) + ")</span>";
       if (mont.testoPunti !== testoPunti) { mont.testoPunti = testoPunti; mont.punti.innerHTML = testoPunti; }
 
       // --- i tre posti: faccia, fumetto, targa di turno, carte in mano, ultima carta giocata ---
@@ -1631,8 +1635,8 @@
         e.classList.toggle("sp-puo", illumina && mioTurno && sel.carta !== c.id && C().catture(c.v, st.tavolo).length > 0);
       });
       var mie = st.prese[0].concat(st.prese[2]), scNoi = st.scope[0] + st.scope[2], preseTxt;
-      if (guardo) preseTxt = "👀 Guardi le carte di <b>" + st.nomi[0] + "</b>" + (turno0 ? " · è il suo turno" : "") + " · 🔄 cambia";
-      else preseTxt = (mioTurno && opz.online ? "<span class='sp-tocca'>👉 Tocca a te!</span>" : "") + "prese coppia: <b>" + mie.length + "</b>" + (trova(mie, "D7") ? " · 7💰" : "") + (scNoi ? " · scope " + scNoi : "") + (mioTurno && !opz.online ? " · <b style='color:var(--n-mini)'>tocca a te</b>" : "");
+      if (guardo) preseTxt = "👀 Guardi le carte di <b>" + escS(st.nomi[0]) + "</b>" + (turno0 ? " · è il suo turno" : "") + " · 🔄 cambia";
+      else preseTxt = (mioTurno && opz.online ? "<span class='sp-tocca'>👉 Tocca a te!</span>" : "") + "prese coppia: <b>" + mie.length + "</b>" + (trova(mie, "D7") ? " · 7💰" : "") + (scNoi ? " · scope " + numS(scNoi) : "") + (mioTurno && !opz.online ? " · <b style='color:var(--n-mini)'>tocca a te</b>" : "");
       if (mont.preseTxt !== preseTxt) { mont.preseTxt = preseTxt; mont.preseEl.innerHTML = preseTxt; mont.preseEl.classList.toggle("sp-guardo", guardo); }
       // 🤫 il tasto dei messaggi al compagno (solo online, chi gioca, e se il compagno non è un Bot) e il pannellino delle frasi
       var resto = st.psstResto, vedi = !guardo && resto != null && resto >= 0 && st.fase === "gioco";
@@ -1736,8 +1740,8 @@
       var K = C(), guardo = !!st.guardo;
       var tr = " <span class='tenue' style='font-weight:600'>(" + K.testoTraguardo(st.traguardo) + ")</span>";
       var riga = function (n) {
-        return guardo ? cortoN(st.nomi[0], n) + "+" + cortoN(st.nomi[2], n) + " <b style='color:var(--o-verde)'>" + st.punti.noi + "</b> — <b>" + st.punti.loro + "</b> " + cortoN(st.nomi[1], n) + "+" + cortoN(st.nomi[3], n)
-          : "Noi <b style='color:var(--o-verde)'>" + st.punti.noi + "</b> — Loro <b>" + st.punti.loro + "</b>";
+        return guardo ? cortoN(st.nomi[0], n) + "+" + cortoN(st.nomi[2], n) + " <b style='color:var(--o-verde)'>" + numS(st.punti.noi) + "</b> — <b>" + numS(st.punti.loro) + "</b> " + cortoN(st.nomi[1], n) + "+" + cortoN(st.nomi[3], n)
+          : "Noi <b style='color:var(--o-verde)'>" + numS(st.punti.noi) + "</b> — Loro <b>" + numS(st.punti.loro) + "</b>";
       };
       K.adattaRiga(m.punti, [riga(12) + tr, riga(12), riga(8), riga(5)]);
     }
@@ -1888,7 +1892,7 @@
       if (K.rinfrescaAnteprima) K.rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
       var scNoi = st.scope[0] + st.scope[2], preseTxt;
       if (guardo) preseTxt = "👀 Guardi le carte di <b>" + escP(st.nomi[0]) + "</b>" + (turno0 ? " · è il suo turno" : "") + " · 🔄 cambia";
-      else preseTxt = (mioTurno && opz.online ? "<span class='sp-tocca'>👉 Tocca a te!</span>" : "") + "prese coppia: <b>" + mie.length + "</b>" + (trova(mie, "D7") ? " · 7💰" : "") + (scNoi ? " · scope " + scNoi : "") + (mioTurno && !opz.online ? " · <b style='color:var(--n-mini)'>tocca a te</b>" : "");
+      else preseTxt = (mioTurno && opz.online ? "<span class='sp-tocca'>👉 Tocca a te!</span>" : "") + "prese coppia: <b>" + mie.length + "</b>" + (trova(mie, "D7") ? " · 7💰" : "") + (scNoi ? " · scope " + numS(scNoi) : "") + (mioTurno && !opz.online ? " · <b style='color:var(--n-mini)'>tocca a te</b>" : "");
       if (mont.preseTxt !== preseTxt) { mont.preseTxt = preseTxt; mont.preseEl.innerHTML = preseTxt; mont.preseEl.classList.toggle("sp-guardo", guardo); }
       // 🤫 il tasto dei messaggi al compagno (solo online, chi gioca, e se il compagno non è un Bot) e il pannellino delle frasi
       var resto = st.psstResto, vedi = !guardo && resto != null && resto >= 0 && st.fase === "gioco";

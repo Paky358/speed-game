@@ -293,7 +293,7 @@
   }
   function faccina(x) {   // (come la classifica dei trofei: il gettone, o l'avatar, o l'emoji)
     var o = x.omino || x.gettone;
-    return el("span", { class: "al-fac", html: o && window.SGOmino ? SGOmino.svg(o, { busto: true }) : "<span class='am-emo'>" + ((x.gettone && x.gettone.e) || x.emoji || "🙂") + "</span>" });
+    return el("span", { class: "al-fac", html: o && window.SGOmino ? SGOmino.svg(o, { busto: true }) : "<span class='am-emo'>" + cuore.testoSicuro(cuore.emojiSicura((x.gettone && x.gettone.e) || x.emoji)) + "</span>" });
   }
   // il riquadro grande del mio grado (nella pagina Classifica)
   function riquadroMio(gioco) {
