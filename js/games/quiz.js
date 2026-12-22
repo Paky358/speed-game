@@ -1503,6 +1503,7 @@
       bar: el("i"), opz: el("div", { class: "quiz-opzs" }), card: [], k: null, kLuce: null, luce: null, lit: -1, vinto: false, mio: null };
     v.barra = el("div", { class: "quiz-vbar" }, [v.bar]);
     [v.tit, v.barra, v.opz, v.sotto].forEach(function (n) { box.appendChild(n); });
+    if (window.ResizeObserver) new ResizeObserver(function () { strettoVoto(ui); }).observe(box);   // (anche quando la schermata compare)
     return v;
   }
   function aggiornaVoto(ui, vm, cb) {
@@ -1517,11 +1518,12 @@
           v.mio = id; v.mioT = Date.now(); segnaVoto(ui);
           ui.cb.onMossa({ a: "voto", c: id });
           suona("voto");
-        } }, [ico(ui.el, a.em, a.icona, "", true), ui.el("span", { class: "tt" }, [ui.el("span", { class: "nm", text: a.nome }), vt]), n]);
+        } }, [ui.el("span", { class: "tt" }, [ico(ui.el, a.em, a.icona, "", true), ui.el("span", { class: "nm", text: a.nome }), n]), vt]);
         varsCat(b, a.colore);   // (🎨 ogni carta col colore della sua categoria)
-        v.opz.appendChild(b); v.card.push({ b: b, n: n, vt: vt, id: id });
+        v.opz.appendChild(b); v.card.push({ b: b, n: n, vt: vt, id: id, k: "" });
       });
       v.box.classList.remove("entra"); void v.box.offsetWidth; v.box.classList.add("entra");
+      strettoVoto(ui);
     }
     if (vm.voti && vm.voti[cb.myId]) v.mio = vm.voti[cb.myId];
     // chi ha votato cosa (i voti sono a vista)
@@ -1529,8 +1531,14 @@
       var chi = vm.players.filter(function (p) { return !p.via && vm.voti && vm.voti[p.id] === c.id; });
       var n = chi.length ? String(chi.length) : "";
       if (c.n.textContent !== n) c.n.textContent = n;
-      var t2 = chi.map(function (p) { return p.id === cb.myId ? "tu" : p.nome; }).join(", ");
-      if (c.vt.textContent !== t2) c.vt.textContent = t2;
+      // 👥 (21 dic 2026) ogni nome nella sua etichetta, prima il mio; si ridisegna solo la scheda dove è cambiato qualcosa
+      chi.sort(function (x, y) { return (y.id === cb.myId) - (x.id === cb.myId); });
+      var kn = chi.map(function (p) { return p.id + ":" + p.nome; }).join("|");
+      if (c.k !== kn) {
+        c.k = kn; vuota(c.vt);
+        chi.forEach(function (p) { c.vt.appendChild(ui.el("span", { class: "v" + (p.id === cb.myId ? " io" : ""), text: p.id === cb.myId ? "tu" : p.nome })); });
+        nomiVoto(c, ui.el);
+      }
       c.b.disabled = ui.guardo || vm.passo !== "voto";
     });
     segnaVoto(ui);
@@ -1542,6 +1550,25 @@
       var kl = k + "|" + vm.nq;
       if (v.kLuce !== kl) { v.kLuce = kl; v.luce = { seq: vm.luce.seq, dur: vm.luce.dur, t0: Date.now() - Math.max(0, vm.luce.dur - (vm.luce.resta || 0)) }; v.lit = -1; v.vinto = false; }
     }
+  }
+  // 👥 (21 dic 2026, il proprietario: «quando molte persone scelgono una categoria si bugga graficamente e i nomi e la categoria vanno fuori
+  //    scala») la scheda è sempre alta uguale, in 2 come in 10: sotto il nome della categoria due righe per chi l'ha votata. I nomi che non ci
+  //    stanno diventano «+3» (quanti sono in tutto lo dice il numero a destra); il mio c'è sempre.
+  function nomiVoto(c, el) {
+    var vt = c.vt, L = [].filter.call(vt.children, function (x) { return !x.classList.contains("piu"); }), piu = vt.querySelector(".piu");
+    if (piu) vt.removeChild(piu);
+    L.forEach(function (x) { x.style.display = ""; });
+    if (!vt.clientHeight || vt.scrollHeight <= vt.clientHeight + 1) return;
+    piu = el("span", { class: "v piu" }); vt.appendChild(piu);
+    for (var i = L.length - 1, n = 0; i > 0 && vt.scrollHeight > vt.clientHeight + 1; i--) { L[i].style.display = "none"; piu.textContent = "+" + (++n); }
+  }
+  // sui telefoni molto bassi (le barre del browser aperte) la riga dei nomi è una sola; se lo schermo cambia misura si rifà tutto
+  function strettoVoto(ui) {
+    var v = ui.vVoto, b = v.box; if (!b.classList.contains("on")) return;
+    // (lo decide l'altezza dello schermo, non quanti si è: in 2 le schede sono alte come in 10; la misura vera è solo la riserva)
+    b.classList.toggle("stretta", window.innerHeight < 620);
+    if (b.scrollHeight > b.clientHeight + 1) b.classList.add("stretta");
+    v.card.forEach(function (c) { nomiVoto(c, ui.el); });
   }
   function segnaVoto(ui) { var v = ui.vVoto; v.card.forEach(function (c) { c.b.classList.toggle("mio", !!v.mio && c.id === v.mio); }); }
   function tempoVoto(ui) {
@@ -3170,7 +3197,7 @@
     bers.forEach(function (b) {
       var gt = el("div", { class: "quiz-pgt" }); gettone(gt, om[b.p.id], b.p.nome);
       g.appendChild(el("button", { class: "quiz-ptok", "data-id": b.p.id, disabled: b.perche ? "disabled" : null, onclick: function () { mandaPot(ui, tp, b.p.id); } },
-        [gt, el("span", { class: "nm", text: b.p.nome }), b.perche ? el("span", { class: "pc", text: b.perche }) : null]));
+        [gt, el("span", { class: "tx" }, [el("span", { class: "nm", text: b.p.nome }), b.perche ? el("span", { class: "pc", text: bers.length > 6 ? b.perche.split(":")[0] : b.perche }) : null])]));
     });
     mezzo.appendChild(g);
     mezzo.appendChild(el("button", { class: "quiz-pindietro", text: "‹ Indietro", onclick: function () { ui.selP = null; aggiornaPot(ui, ui.vm, ui.cb); } }));
@@ -3213,9 +3240,13 @@
     if (v.kT === k) return;
     v.kT = k; vuota(v.tiri);
     if (guarda) {   // 🏆 chi ha mandato cosa a chi, piccolo, sotto la riga (si ridisegna solo questa parte quando arriva un tiro)
-      colpi.forEach(function (c) { v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
+      // 👥 (21 dic 2026) in tanti (da 7 in su) gli ultimi 4 tiri, il più nuovo per primo, e «e altri 5»: coi poteri di tutti e 10 le righe dei
+      //    tiri tagliavano la classifica qui sopra
+      var tanti = vm.players.length > 6, mostra = tanti ? colpi.slice(-4).reverse() : colpi;
+      mostra.forEach(function (c) { v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })])); });
       if (!colpi.length) v.tiri.appendChild(el("span", { class: "t vuoto", text: "Ancora nessun potere" }));
-      if (sc.length) v.tiri.appendChild(el("span", { class: "t att", text: "⏳ Scelgono: " + sc.join(", ") }));
+      if (colpi.length > mostra.length) v.tiri.appendChild(el("span", { class: "t att", text: "e altri " + (colpi.length - mostra.length) }));
+      if (sc.length) v.tiri.appendChild(el("span", { class: "t att", text: tanti && sc.length > 3 ? "⏳ Scelgono ancora in " + sc.length : "⏳ Scelgono: " + sc.join(", ") }));
       return;
     }
     colpi.filter(function (c) { return c.da !== my; }).forEach(function (c) {   // (il mio lo dice già la riga sopra)
@@ -3454,12 +3485,17 @@
       ".quiz-vtitolo{flex:none;text-align:center;font-weight:900;font-size:1.4rem;line-height:1.2}",
       ".quiz-vbar{flex:none;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}",
       ".quiz-vbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0225a,#ffc247);transform-origin:left center}",
-      ".quiz-opzs{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}",
-      ".quiz-opz{position:relative;flex:1 1 0;min-height:62px;max-height:124px;display:flex;align-items:center;gap:14px;padding:8px 16px 8px 12px;border-radius:18px;border:0;border-left:8px solid var(--qc,#e0225a);background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 60%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.34);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,opacity .3s}",
-      ".quiz-opz img,.quiz-opz .quiz-emo{flex:none;width:54px;height:54px;font-size:44px}",
-      ".quiz-opz .tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
-      ".quiz-opz .nm{font-weight:900;font-size:1.25rem;line-height:1.12}",
-      ".quiz-opz .vt{font-weight:700;font-size:.8rem;color:#cdd1e6;margin-top:3px;line-height:1.2}.quiz-opz .vt:empty{display:none}",
+      ".quiz-opzs{flex:none;display:flex;flex-direction:column;gap:10px}",
+      ".quiz-opz{position:relative;flex:none;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 14px 9px 10px;border-radius:18px;border:0;border-left:8px solid var(--qc,#e0225a);background:linear-gradient(90deg,var(--qa,rgba(224,34,90,.36)),rgba(43,46,76,0) 60%),linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.2),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.34);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .15s,opacity .3s}",
+      // 👥 sopra: immagine, nome della categoria (sempre intero, sempre grande uguale) e quanti voti; sotto: due righe per i nomi, sempre
+      //    tenute (vuote dicono «Ancora nessun voto»), così le schede non cambiano altezza e niente si sposta mentre si vota
+      ".quiz-opz .tt{flex:none;height:46px;display:flex;align-items:center;gap:11px}",
+      ".quiz-opz img,.quiz-opz .quiz-emo{flex:none;width:46px;height:46px;font-size:38px}",
+      ".quiz-opz .nm{flex:1 1 auto;min-width:0;font-weight:900;font-size:1.25rem;line-height:1.12}",
+      ".quiz-opz .vt{flex:none;height:42px;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;font-weight:700;font-size:.76rem;line-height:19px;color:#e6e8f5}",
+      ".quiz-opz .vt .v{flex:none;height:19px;padding:0 7px;border-radius:7px;background:rgba(255,255,255,.12);white-space:nowrap}.quiz-opz .vt .io{background:#ffc247;color:#1a1c33;font-weight:900}.quiz-opz .vt .piu{color:#ffc247;font-weight:900}",
+      ".quiz-opz .vt:empty::before{content:\"Ancora nessun voto\";color:#aab0cc;padding-left:2px}",
+      ".quiz-vvoto.stretta{gap:7px}.quiz-vvoto.stretta .quiz-opzs{gap:8px}.quiz-vvoto.stretta .quiz-opz{gap:3px;padding-top:4px;padding-bottom:6px}.quiz-vvoto.stretta .vt{height:19px}",
       ".quiz-opz .n{flex:none;min-width:1.2em;text-align:center;font-weight:900;font-size:1.45rem;color:#ffc247}",
       ".quiz-opz:disabled{cursor:default;color:#fff}",
       ".quiz-opz.mio{box-shadow:0 0 0 3px #ffc247,inset 0 1.5px 0 rgba(255,255,255,.28),0 5px 0 #0b0c1a,0 9px 16px rgba(0,0,0,.34)}",
@@ -3633,14 +3669,17 @@
       ".quiz-pchi{flex:none;font-weight:900;font-size:1.3rem;text-align:center}",
       ".quiz-ptoks{flex:0 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:6px}",
       ".quiz-ptoks.n1{grid-template-columns:minmax(0,150px);justify-content:center}.quiz-ptoks.n2{grid-template-columns:repeat(2,minmax(0,150px));justify-content:center}",
-      ".quiz-ptoks.tanti{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
+      // 👥 (21 dic 2026) da 8 giocatori in su due colonne di righe basse, gettone e nome accanto: prima quattro colonne di riquadri alti, e in 10 su
+      //    un telefono basso l'ultima fila finiva sotto lo schermo e i nomi lunghi si spezzavano a metà («Mariantoni-etta»)
+      ".quiz-ptoks.tanti{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(33px,46px);gap:7px 6px}",
       ".quiz-ptok{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--qb,rgba(255,255,255,.25));background:linear-gradient(180deg,#2b2e4c,#1a1c33);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),0 4px 0 #0b0c1a,0 8px 14px rgba(0,0,0,.3);color:#fff;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer}",
+      ".quiz-ptok .tx{max-width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}",
       ".quiz-ptok .nm{max-width:100%;overflow-wrap:anywhere;line-height:1.15}",
       ".quiz-ptok .pc{font-size:.68rem;font-weight:700;color:#ffb3c2;line-height:1.15}",
       ".quiz-ptok:disabled{opacity:.45;cursor:default}",
       ".quiz-pgt{width:60px;height:60px;flex:none}.quiz-pgt svg{width:100%;height:100%;display:block}",
       ".quiz-pgt.ini{border-radius:50%;background:#7a5be0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.6rem}",
-      ".quiz-ptoks.tanti .quiz-pgt{width:44px;height:44px}.quiz-ptoks.tanti .quiz-ptok{font-size:.82rem;padding:7px 2px}",
+      ".quiz-ptoks.tanti .quiz-pgt{width:26px;height:26px}.quiz-ptoks.tanti .quiz-pgt.ini{font-size:.9rem}.quiz-ptoks.tanti .quiz-ptok{flex-direction:row;gap:6px;font-size:.8rem;padding:0 5px 0 7px;border-radius:12px;text-align:left}.quiz-ptoks.tanti .tx{align-items:flex-start;gap:0}.quiz-ptoks.tanti .pc{white-space:nowrap}",
       ".quiz-pindietro{flex:none;align-self:center;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(6,7,18,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}",
       ".quiz-pvetrina{display:none;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}",
       ".quiz-vpot.guarda .quiz-pcarte,.quiz-vpot.guarda .quiz-pscelta{display:none}.quiz-vpot.guarda .quiz-pvetrina{display:flex}",
@@ -3687,8 +3726,8 @@
       ".schermata.quiz-fine .classifica li:not(.vincitore){box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1.5px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
       ".schermata.quiz-fine .classifica li.vincitore{box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.75),inset 0 1.5px 0 rgba(255,255,255,.2),0 4px 0 rgba(70,48,0,.6),0 12px 26px -10px rgba(255,194,71,.4)}",
       // telefono alto, poi basso, poi la domanda che non ci sta: tutto un po' più stretto
-      "@media (min-height:760px){.quiz-q{font-size:1.32rem;padding:14px 16px}.quiz-r{font-size:1.2rem}.quiz-risp{gap:10px}.quiz-opz .nm{font-size:1.35rem}.quiz-opz img{width:62px;height:62px}}",
-      "@media (max-height:700px){.quiz-q{font-size:1.1rem;padding:10px 12px}.quiz-r{font-size:1.02rem;min-height:42px}.quiz-scena{gap:6px}.quiz-vtitolo{font-size:1.25rem}.quiz-opz{min-height:56px}.quiz-opz img{width:46px;height:46px}.quiz-aico img{width:min(28vw,104px);height:min(28vw,104px)}.quiz-anome{font-size:1.65rem}}",
+      "@media (min-height:760px){.quiz-q{font-size:1.32rem;padding:14px 16px}.quiz-r{font-size:1.2rem}.quiz-risp{gap:10px}}",
+      "@media (max-height:700px){.quiz-q{font-size:1.1rem;padding:10px 12px}.quiz-r{font-size:1.02rem;min-height:42px}.quiz-scena{gap:6px}.quiz-vtitolo{font-size:1.25rem}.quiz-aico img{width:min(28vw,104px);height:min(28vw,104px)}.quiz-anome{font-size:1.65rem}}",
       ".quiz-vdom.stretta .quiz-riga{height:38px}.quiz-vdom.stretta .quiz-pt{font-size:2rem}.quiz-vdom.strettissima .quiz-riga{height:34px}.quiz-vdom.strettissima .quiz-pt{font-size:1.8rem}.quiz-vdom.strettissima .quiz-ptu{margin-bottom:4px}",
       ".quiz-vdom.stretta .quiz-q{font-size:1.02rem;padding:8px 10px}.quiz-vdom.stretta .quiz-r{min-height:38px;font-size:.98rem;padding:4px 10px}.quiz-vdom.stretta .quiz-risp{gap:6px}",
       ".quiz-vdom.strettissima .quiz-q{font-size:.95rem;padding:6px 10px;line-height:1.22}.quiz-vdom.strettissima .quiz-r{min-height:34px;font-size:.92rem;padding:3px 8px}.quiz-vdom.strettissima .quiz-risp{gap:5px}.quiz-vdom.strettissima .quiz-chi{font-size:.68rem}.quiz-vdom.strettissima .quiz-tiri{display:none!important}",

@@ -38,6 +38,7 @@
 // quiz-b17 ½ (13 dic 2026) se non rispondi perdi la metà: giù fino alla metà, la Fretta, la linea che cade (sotto, accanto alla prova).
 // quiz-b18 👀 (13 dic 2026) lo svelamento in due tempi: prima tutti i gettoni, poi si accende tutto insieme (niente spoiler; sotto).
 // quiz-b19 💣🔦👻 (13 dic 2026) le bombe che corrono e scoppiano (fumo 1,5 s), il Buio col tocco secco, Una alla volta, tre poteri insieme (sotto).
+// quiz-b21 🗳️ (21 dic 2026) il voto della categoria in 10 con nomi lunghi: niente esce dalle schede, che non cambiano mai altezza (sotto, accanto alla prova).
 // quiz-b16 👥 (8 dic 2026) le domande già viste da tutti: ospita Paky, poi Giulia: nessuna domanda ripetuta.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
 //    partita: le prove li tirano lì (X.tira: il potere, poi la persona) e X.gioca tocca «Non tiro» per chi non ha un compito (opz.poteri
@@ -226,7 +227,25 @@
           if (sc == null || !w) return;
           X.rispondi(w, sc);
         });
-        if (opz.domanda && g != null && !controllati["d" + v.nq]) { controllati["d" + v.nq] = 1; await opz.domanda(v, g); }
+        if (opz.domanda && g != null && !controllati["d" + v.nq]) {
+          controllati["d" + v.nq] = 1;
+          // (22 dic 2026: se durante il compito della prova, per esempio chi tiene la partita che ricarica, passa un risultato, i suoi punti si contano
+          //  lo stesso: prima la prova b10 lo perdeva e diceva «i punti non tornano»)
+          var errP = null, visto = null, spia = setInterval(function () {
+            var x = vm(C); if (errP || controllati["r" + x.nq]) return;
+            // chi tiene la partita ha ricaricato proprio al risultato: i punti sono già dati (una volta sola) ma il risultato non si è visto
+            if (x.passo === "ripresa" && (x.players || []).some(function (p) { return p.punti !== (saldo[p.id] || 0); })) {
+              controllati["r" + x.nq] = 1;
+              x.players.forEach(function (p) { var d = p.punti - (saldo[p.id] || 0); if (d % 10 || Math.abs(d) > 700) errP = new Error("dopo la ricarica punti strani a " + p.nome + ": " + d); saldo[p.id] = p.punti; });
+              return;
+            }
+            if (x.passo !== "risultato" || !x.ris) return;
+            visto = x;   // (se è ancora lì quando il compito finisce lo guarda per bene il giro qui sotto)
+          }, 50);
+          try { await opz.domanda(v, g); } finally { clearInterval(spia); }
+          if (!errP && visto && !controllati["r" + visto.nq] && !(vm(C).passo === "risultato" && vm(C).nq === visto.nq)) { controllati["r" + visto.nq] = 1; controllaPunti(C, visto, saldo); }
+          if (errP) throw errP;
+        }
       }
       if (v.passo === "risultato" && v.ris && !controllati["r" + v.nq]) {
         controllati["r" + v.nq] = 1; controllaPunti(C, v, saldo);
@@ -1428,8 +1447,58 @@
     return nomiTesto(w, b, b.querySelector(".quiz-chi"), " · ", function (x) { return x.replace(/\s*[+−-]?[\d.]+\s*$/, "").trim(); });
   }
   function nomiVoto(w) {   // categoria (in ordine) → i nomi di chi l'ha votata (anche qui «✂» se non si vedono)
-    return [].map.call(w.document.querySelectorAll(".quiz-vvoto.on .quiz-opz"), function (b) { return nomiTesto(w, b, b.querySelector(".vt"), ", ", function (x) { return x.trim(); }); });
+    return [].map.call(w.document.querySelectorAll(".quiz-vvoto.on .quiz-opz"), function (b) {
+      return [].map.call(b.querySelectorAll(".vt .v"), function (x) { return x.textContent + (tagliato(w, x, x.getBoundingClientRect()) ? "✂" : ""); });   // (👥 21 dic 2026: ogni nome la sua etichetta)
+    });
   }
+  // 🗳️ (21 dic 2026, il proprietario: «quando molte persone scelgono una categoria si bugga graficamente e i nomi e la categoria vanno fuori scala»)
+  //   in 10 con nomi lunghi e con le emoji, su telefoni di misure diverse: tutti sulla stessa categoria, in due gruppi, in tre. Ogni volta: niente
+  //   esce dalla sua scheda, il nome della categoria sempre grande uguale, le schede alte come prima di votare (niente si sposta), «tu» si vede,
+  //   i nomi che si vedono più il «+3» fanno il numero dei voti, niente scorre; poi in 2 le schede sono alte come in 10.
+  COPIONE.aggiungi(ID + "-b21", { nome: NOME + ": 🗳️ il voto della categoria in tanti: nomi e categoria sempre dentro la scheda, che non cambia altezza", fai: async function () {
+    var AMICI = ["Mariantonietta B", "Luca 🦊", "Marco Antonio 🎸", "Francescopaolo77", "Giovannibattista", "Sara", "Teo", "Ugo 🍕🍕", "Elisabetta"], alte = {}, piu = 0;
+    var MIS = [[360, 640], [375, 560], [412, 915], [360, 780]];
+    var vecchi = { voto: TEMPI.voto, tutti: TEMPI.tutti }; TEMPI.voto = 90000; TEMPI.tutti = 90000;
+    try {
+      for (var gi = 0; gi < 2; gi++) {
+        var am = gi ? AMICI.slice(0, 1) : AMICI, TEL = ["Paky"].concat(am);
+        if (gi) A.pulisci();
+        var r = await X.stanza(am, 1), C = r.C; await X.comincia(C, r.P);
+        TEL.forEach(function (n, i) { var fr = W.document.getElementById("tel-" + n), m = MIS[i % 4]; fr.style.width = m[0] + "px"; fr.style.height = m[1] + "px"; });
+        await W.dorme(900);
+        var guarda = function (dove) {
+          TEL.forEach(function (n, i) {
+            var w = F(n), m = MIS[i % 4].join("x"), box = w.document.querySelector(".quiz-vvoto.on"), qui = " (" + dove + ", in " + TEL.length + ", su " + n + " " + m + ")"; if (!box) no("niente voto" + qui);
+            if (box.scrollHeight > box.clientHeight + 1) no("la schermata è più lunga dello schermo di " + (box.scrollHeight - box.clientHeight) + " px" + qui);
+            [].forEach.call(box.querySelectorAll(".quiz-opz"), function (b) {
+              var R = b.getBoundingClientRect(), nm = b.querySelector(".nm"), voti = +(b.querySelector(".n").textContent || 0), vis = 0, nasc = 0;
+              if (nm.scrollWidth > nm.clientWidth + 1 || fuori(nm.getBoundingClientRect(), R)) no("«" + nm.textContent + "» esce dalla scheda" + qui);
+              if (Math.abs(parseFloat(w.getComputedStyle(nm).fontSize) - 20) > 0.6) no("«" + nm.textContent + "» scritto a " + w.getComputedStyle(nm).fontSize + qui);
+              [].forEach.call(b.querySelectorAll(".vt .v"), function (x) {
+                if (w.getComputedStyle(x).display === "none") return;
+                if (tagliato(w, x, x.getBoundingClientRect())) no("«" + x.textContent + "» tagliato sotto «" + nm.textContent + "»" + qui);
+                if (x.classList.contains("piu")) { nasc = +x.textContent.slice(1); piu++; } else vis++;
+              });
+              if (vis + nasc !== voti) no("«" + nm.textContent + "» dice " + voti + " voti ma se ne contano " + vis + "+" + nasc + qui);
+              if (b.classList.contains("mio") && !b.querySelector(".vt .io")) no("non vedo il mio voto" + qui);
+              if (alte[m] == null) alte[m] = R.height; else if (Math.abs(alte[m] - R.height) > 1) no("la scheda «" + nm.textContent + "» è alta " + Math.round(R.height) + " invece di " + Math.round(alte[m]) + qui);
+            });
+          });
+        };
+        guarda("nessun voto");
+        var giri = [["tutti sulla stessa", 1], ["in due gruppi", 2], ["in tre", 3]];
+        for (var q = 0; q < 3; q++) {
+          var d = giri[q][1];
+          var ok = await W.aspetta(function () { TEL.forEach(function (n, i) { X.vota(F(n), i % d); }); var h = H(C); return h && TEL.every(function (n, i) { var p = chi(C, n); return p && h.voti[p.id] === h.opz[i % d]; }); }, 8000);
+          if (!ok) no("i voti non arrivano (" + giri[q][0] + ")");
+          await W.dorme(500); guarda(giri[q][0]);
+        }
+      }
+    } finally { TEMPI.voto = vecchi.voto; TEMPI.tutti = vecchi.tutti; }
+    if (!piu) no("con 10 nomi lunghi sulla stessa categoria non è mai uscito il «+3»");
+    errori();
+    return "in 10 e in 2, 4 misure: schede alte " + Object.keys(alte).map(function (m) { return Math.round(alte[m]) + " (" + m + ")"; }).join(", ") + "; niente esce";
+  } });
   COPIONE.aggiungi(ID + "-b10", { nome: NOME + ": 👀 a ogni categoria tutti vedono le scelte di tutti, chi tiene la partita compreso (online in 3 + chi guarda, 4 categorie, due ricariche)", fai: async function () {
     var r = await X.stanza(["Giulia", "Luca"], 4), C = r.C, P = r.P;
     await X.comincia(C, P);
@@ -1522,7 +1591,7 @@
       risultato: risultato
     });
     if (visti.voti < 4) no("voti guardati solo " + visti.voti + " volte su 4");
-    if (visti.ris < 11) no("risultati guardati solo " + visti.ris + " volte (dovevano essere almeno 11 su 12)");
+    if (visti.ris < 10) no("risultati guardati solo " + visti.ris + " volte (dovevano essere almeno 10 su 12: due possono passare mentre si ricarica)");
     if (!marco) no("Marco, arrivato tardi, non è mai entrato a giocare");
     errori();
     if (tiri.length < 4) no("poteri tirati solo " + tiri.length + " volte (" + tiri.join(", ") + ")");

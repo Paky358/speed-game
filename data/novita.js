@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 677,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: a posto anche quando siete in tanti",
+    descrizione: [
+      "🗳️ Quando in tanti scegliete la stessa categoria, i nomi e il titolo restano dentro la scheda: ogni nome ha la sua etichetta, e se non ci stanno tutti vedi «+3».",
+      "⚡ Coi poteri, in «A chi lo mandi?» si vedono tutti gli amici anche in 10, e la classifica di chi aspetta non viene più coperta."
+    ]
+  },
+  {
     v: 676,
     data: "22 dicembre 2026",
     titolo: "🤫 Mini Asta: nessuno sa chi ha vinto prima del podio",
