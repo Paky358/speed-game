@@ -669,7 +669,7 @@
     ".as-kits .as-kit h3{grid-column:1/-1;font-size:.92rem;margin:0 0 2px;}",
     ".as-kits .as-kit .riga{min-width:0;padding:1px 0;gap:5px;font-size:.76rem;line-height:1.2;}",
     ".as-kits .as-kit .riga>span[style]{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}",
-    ".as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
+    ".as-kits .as-kit.temi .riga>span[style]{-webkit-line-clamp:3;}.as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
     ".as-stelle{display:flex;gap:6px;justify-content:center;margin-top:10px;}",
     ".as-stelle button{border:0;background:transparent;font-size:1.9rem;line-height:1;cursor:pointer;",
       "filter:grayscale(1);opacity:.4;padding:2px;}",
@@ -1639,7 +1639,7 @@
     // 🌙 Notte vivace: le schermate di servizio (classifica finale, fasce svelate, titoli) hanno la classe .oro: qui i pezzi del gioco coi colori dell'app
     ".oro .as-scen{background:var(--o-carta-viva);border:1px solid var(--o-filo-oro);box-shadow:var(--o-ombra);}",   // (lo scenario: era viola)
     ".oro .as-scen small{color:var(--o-oro-testo);}",
-    ".oro .as-tit{background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);}",   // (i titoli scherzosi: vetro come il resto, non viola)
+    ".g-asta .as-tit .t{white-space:normal;line-height:1.2;}.oro .as-tit{background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);}",   // (i titoli scherzosi: vetro come il resto, non viola)
     ".oro .tier-A{background:linear-gradient(135deg,var(--o-m-oro-i),var(--n-monete));color:var(--o-m-oro-a);}",   // (la fascia A resta d'oro: col lampone diventava salmone)
     // 🌙 Notte vivace: SOLO la sala dei temi (.sa-sala senza lo stadio del fantacalcio, che resta com'era). Gli avatar, le sedie e il banditore non cambiano; il banco resta marrone. Niente animazioni nuove.
     ".sa-sala:not(.st-stadio){background:var(--o-fondo);}",
@@ -1656,7 +1656,7 @@
     ".sa-sala:not(.st-stadio) .sa-sotto{color:var(--o-tenue);opacity:1;font-weight:600;}",
     ".sa-sala:not(.st-stadio) .sa-prezzo small{color:var(--o-tenue);font-weight:800;}",
     ".sa-sala:not(.st-stadio) .sa-prezzo b{color:var(--n-monete);text-shadow:0 0 18px rgba(255,194,71,.35);}",
-    ".sa-sala:not(.st-stadio) .sa-prezzo span{margin-top:3px;padding:2px 10px;border-radius:99px;background:var(--n-lampone);color:#fff;font-weight:800;font-size:.72rem;opacity:1;box-shadow:0 4px 12px rgba(224,34,90,.45);}",
+    ".sa-sala:not(.st-stadio) .sa-prezzo>span{margin-top:3px;padding:2px 10px;border-radius:99px;background:var(--n-lampone);color:#fff;font-weight:800;font-size:.72rem;opacity:1;box-shadow:0 4px 12px rgba(224,34,90,.45);}",
     ".sa-sala:not(.st-stadio) .sa-avviso{background:rgba(21,26,46,.88);color:var(--n-monete);box-shadow:inset 0 0 0 1px rgba(255,194,71,.45);}",
     ".sa-sala:not(.st-stadio) .sa-tempo{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}",
     ".sa-sala:not(.st-stadio) .sa-tempo i{background:linear-gradient(90deg,var(--n-lampone),var(--o-oro-chiaro));}",
@@ -1677,7 +1677,7 @@
     ".sa-sala:not(.st-stadio) .sa-bolla.conta{background:var(--n-lampone);color:#fff;box-shadow:0 8px 20px rgba(224,34,90,.5);}",
     ".sa-sala:not(.st-stadio) .sa-bolla.conta::after{border-top-color:var(--n-lampone);}",
     ".sa-sala:not(.st-stadio) .sa-bolla.lato::after{border-top-color:transparent;border-right-color:var(--o-carta-piena);}.sa-sala:not(.st-stadio) .sa-bolla.lato.conta::after{border-top-color:transparent;border-right-color:var(--n-lampone);}",
-    ".sa-sala:not(.st-stadio) .sa-nota{color:#d6d9ea;opacity:1;font-weight:600;}",
+    ".sa-sala:not(.st-stadio) .sa-nota:not(.as-guardi){text-wrap:balance;}.sa-sala:not(.st-stadio) .sa-nota{color:#d6d9ea;opacity:1;font-weight:600;}",
     ".sa-sala:not(.st-stadio) .as-sel span{color:var(--o-testo);font-weight:700;}",
     ".sa-sala:not(.st-stadio) .as-sel button{background:rgba(21,26,46,.84);color:var(--o-testo);font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}",
     ".sa-sala:not(.st-stadio) .as-sel button.on{background:var(--o-tasto);color:var(--o-tasto-testo);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px rgba(224,34,90,.45);}",
@@ -1734,7 +1734,7 @@
     ".as-notte .as-pt{background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);}",
     ".as-notte .as-pt .n{color:var(--o-tenue);}.as-notte .as-pt .c{color:var(--n-monete);}",
     ".as-notte .as-pt.attivo{border-color:var(--n-lampone);background:var(--o-carta-viva);}.as-notte .as-pt.attivo .n{color:#fff;}",
-    ".as-notte .as-msg{color:var(--o-tenue);}",
+    ".as-notte .as-msg{color:var(--o-tenue);}.g-asta .as-notte .as-msg,.g-asta.as-notte .as-msg{text-wrap:balance;}",
     ".as-notte .as-tbar{background:rgba(255,255,255,.1);}.as-notte .as-tbar i{background:linear-gradient(90deg,var(--n-lampone),var(--o-oro-chiaro));}",
     ".as-notte .as-tipo{background:linear-gradient(180deg,rgba(var(--tc),.22),rgba(var(--tc),.06)),var(--o-carta-piena);border-color:rgba(var(--tc),.5);}",
     // 🃏 la carta di un oggetto: niente foto, ma una carta curata: vetro scuro, l'emoji grande dentro un medaglione che prende la luce del round
@@ -1756,7 +1756,7 @@
     // (la scelta non ha il titolo: la riga «Round 1 di 4» è alta quanto il tasto ‹, così il tasto non copre il primo round)
     ".as-notte.senza-tit .as-testa-round>.as-round:first-child{min-height:44px;display:flex;align-items:center;justify-content:center;margin:2px 0 4px !important;}",
     // (la scelta: una riga sola per «Paky sta scegliendo la carta» e la barra del tempo sempre al suo posto: niente sopra la griglia cambia altezza)
-    ".as-notte .as-msg.una{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.as-notte .as-tbar.vuota{visibility:hidden;}",
+    ".as-notte .as-msg.una{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.g-asta .as-notte .as-msg.una,.g-asta.as-notte .as-msg.una{white-space:normal;text-wrap:balance;line-height:1.25;}.as-notte .as-tbar.vuota{visibility:hidden;}",
     ".as-notte .as-griglia{flex:1 1 auto;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(var(--righe,1),minmax(min-content,1fr));gap:10px;max-height:calc(var(--righe,1) * 128px);min-height:0;align-content:start;}",
     ".as-notte .as-griglia.tante{grid-template-columns:1fr 1fr;max-height:calc(var(--righe,1) * 190px);gap:9px;}",
     ".as-notte .as-griglia.molte{grid-template-columns:1fr 1fr 1fr;max-height:calc(var(--righe,1) * 168px);gap:7px;}",
@@ -1868,8 +1868,8 @@
     ".schermata.sa-sala.ab .sa-prezzo b{display:inline-block;font-size:2.5rem;line-height:1.05;}",
     ".schermata.sa-sala.ab .sa-prezzo b.su{animation:abSu .45s cubic-bezier(.3,1.6,.5,1);}",
     "@keyframes abSu{0%{transform:scale(1.32)}100%{transform:scale(1)}}",
-    ".schermata.sa-sala.ab .sa-prezzo span{margin-top:0;padding:4px 13px;font-size:.86rem;max-width:60%;}",
-    ".schermata.sa-sala.ab .sa-prezzo span.vuoto{background:rgba(255,255,255,.1);color:var(--o-tenue);box-shadow:none;}",
+    ".schermata.sa-sala.ab{font-family:var(--o-tit);}.schermata.sa-sala.ab .sa-carta-in .nm{text-wrap:balance;}.schermata.sa-sala.ab .sa-prezzo>span{margin-top:0;padding:4px 13px;font-size:.86rem;max-width:60%;}",
+    ".schermata.sa-sala.ab .sa-prezzo>span.vuoto{background:rgba(255,255,255,.1);color:var(--o-tenue);box-shadow:none;}",
     // la riga delle battute e del conto alla rovescia («5 e uno…»): solo scritta, al posto del fumetto del banditore
     ".schermata.sa-sala.ab .ab-voce-riga{flex:none;height:40px;max-width:100%;display:flex;align-items:center;justify-content:center;}",
     ".schermata.sa-sala.ab .ab-voce{max-width:100%;padding:5px 14px;border-radius:16px;background:rgba(21,26,46,.9);color:var(--o-testo);font-weight:800;font-size:.84rem;line-height:1.15;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.45);opacity:0;}",
@@ -5070,6 +5070,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // 📏 i simboli scritti dallo stile (non passano da fxTesto): lo scarpino «è in campo adesso» e la corona nel quadretto, il lucchetto sulla busta chiusa
     var su = function (n) { return "carte/asta-faccine/" + n + ".webp?v=" + FX_VER; };
     r.push(".fx-ok-scarpino .st-gio-riga.incampo::after{content:'';" + fxForma("scarpino", su("scarpino")) + "margin:0;}");
+    r.push(".fx-ok-crediti .g-asta .fx-crediti .emo::before{display:none;}");   // (22 dic 2026) nelle schermate con lo stile dell'app il simbolo lampone si stampava SOPRA il sacchetto disegnato: sembrava rosa
     r.push(".fx-ok-corona .st-gio-riga.capo::before{content:'';width:1.2em;height:1.2em;background:url(" + su("corona") + ") center/contain no-repeat;}");
     r.push(".fx-ok-lucchetto .as-env.chiusa::after{content:'';background:url(" + su("lucchetto") + ") center/1.4rem no-repeat,radial-gradient(circle at 38% 32%,#ef5a6c,#a3162a 70%);}");
     r.push(".st-linea-e span.fx.fx.fx.fx.fx{margin:-.1em 0;}");   // (nei tondini della linea del tempo: niente spazio ai lati, se no diventano ovali)
@@ -12484,7 +12485,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var s = schermataTemi(t, {}, st.roundIdx), ms = opz.buste ? AUTO_BUSTE_MS : AUTO_ESITO_MS;
     s._contenuto.appendChild(el("div", { style: "flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px" },
       nodiEsitoTemi(el, { chiNome: nome, carta: carta, prezzo: prezzo, automatica: opz.automatica, buste: opz.buste }, null).concat([
-      el("p", { class: "as-msg", text: st.giocatori[chi].crediti === 1 ? "Gli resta 1 credito." : "Gli restano " + st.giocatori[chi].crediti + " crediti." }) ])));
+      el("p", { class: "as-msg", text: st.giocatori[chi].crediti === 1 ? "Adesso ha 1 credito." : "Adesso ha " + st.giocatori[chi].crediti + " crediti." }) ])));
     var vai = autoAvanti(st, s, function () { prossimaAsta(t, st); }, ms);
     s._piede.appendChild(tastoAuto(el, "Avanti ▶", ms, vai));
     t.mostra(s);
@@ -12587,7 +12588,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
   function nodoKit(el, g, st, rivela) {
     var fanta = st && st.formato === "fanta";
-    var box = el("div", { class: "as-kit" });
+    var box = el("div", { class: "as-kit" + (fanta ? "" : " temi") });
     box.appendChild(el("h3", { text: g.nome + " · " + avanzati(g.crediti) }));
     if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessuno gli ha dato 5 ⭐" }));   // chi gli ha dato il voto più alto
     (fanta ? ordinaRosa(g.kit) : g.kit).forEach(function (c) {
@@ -12907,7 +12908,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     prova("🎯", "Il cecchino dell'ultimo secondo", function (x) { return x.s.cecchino; }, 1, function (v) { return v === 1 ? "ha vinto un'asta all'ultimo secondo" : v + " aste vinte all'ultimo secondo"; });
     prova("💸", "Lo sprecone", function (x) { return x.spesi; }, 2, function (v) { return "ha speso " + v + " 💰"; });
-    prova("🧊", "Il braccino corto", function (x) { return x.avanzo; }, 2, function (v) { return v === 1 ? "gli resta 1 💰" : "gli restano " + v + " 💰"; });
+    prova("🧊", "Il braccino corto", function (x) { return x.avanzo; }, 2, function (v) { return "ha ancora " + v + " 💰"; });
     if (righe) prova("🤡", "Il bidone", function (x) { return migliorCarta(x, function (c) { return c.valore != null && c.prezzo ? c.prezzo - c.valore : null; }); }, 3,
       function (v, x, d) { return nomeCampo(d.c.nome) + " pagato " + d.c.prezzo + " 💰 (" + (OVR.on && d.c.ovr != null ? "overall " + d.c.ovr : "vale " + d.c.valore) + ")"; });
     if (!righe) {   // temi: chi ha preso il pacco a sorpresa (fortuna o sfortuna)
@@ -14003,7 +14004,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return wrap;
   }
   function nodoKitVm(el, g, rivela) {
-    var box = el("div", { class: "as-kit" });
+    var box = el("div", { class: "as-kit temi" });
     box.appendChild(el("h3", { text: g.nome + " · " + avanzati(g.crediti) }));
     if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessuno gli ha dato 5 ⭐" }));   // chi gli ha dato il voto più alto
     g.kit.forEach(function (c) {
@@ -14321,7 +14322,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var li = el("li", { class: pos === 1 ? "vincitore" : "" }, [
         el("span", { class: "pos", text: med[gruppo - 1] || pos + "°" }),
         el("span", { class: "nome" }, [ document.createTextNode(r.nome), kitInBreve(el, vm.formato !== "fanta" ? trova(vm.giocatori || [], r.id) : null) ]),   // ⭐ (11 nov 2026) sotto il nome gli oggetti del kit
-        el("span", { class: "punti", text: r.punti })
+        el("span", { class: "punti", style: "white-space:nowrap", text: r.punti })
       ]);
       li.style.animationDelay = (i * 0.12) + "s";
       ol.appendChild(li);
