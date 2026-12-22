@@ -79,6 +79,7 @@
   }
   // il foglio dei temi: un tocco sceglie e chiude (il ✕ e il tasto indietro del telefono chiudono)
   function foglioTemi(el, cats, ora, scelto) {
+    stile();   // (22 dic 2026: si apre anche da «Prepariamo la partita», prima della prima partita: senza, i temi erano riquadri bianchi)
     var velo, l = temi(cats), tutte = 0;
     l.forEach(function (t) { if (!t.spento) tutte += t.n; });
     function chiudi() { if (velo && velo.parentNode) velo.parentNode.removeChild(velo); }
@@ -232,8 +233,9 @@
       passi.push([t0 + (conRullo ? RULLO_CARTA : 0), function () { c.querySelector(".p").classList.remove("im-puntini"); r.classList.add("su"); if (w) w.classList.add("su"); if (conRullo) fanfara(true); }]);
       ms = t0 + (conRullo ? RULLO_CARTA : 0) + 500;
     }
-    if (!o.impVisto) carta("imp", o.altro ? "E l'altro infiltrato era" : o.imps.length > 1 ? "Gli infiltrati erano" : "L'infiltrato era", o.imps.join(" e ").toUpperCase() + " 🕵️", null, true);
-    if (o.sim) carta("spia", (o.impVisto ? SIM.Il : "E " + SIM.il) + " era", o.sim.toUpperCase() + " " + SIM.ico, [el("b", { text: o.parola }), el("i", { text: "↔" }), el("b", { text: o.simile })], true);
+    var tu = o.imps.indexOf("Tu") >= 0;   // (online, sul telefono di chi lo era: «L'infiltrato eri TU», mai «era TU»)
+    if (!o.impVisto) carta("imp", o.altro ? "E l'altro infiltrato " + (tu ? "eri" : "era") : o.imps.length > 1 ? "Gli infiltrati " + (tu ? "eravate" : "erano") : "L'infiltrato " + (tu ? "eri" : "era"), o.imps.join(" e ").toUpperCase() + " 🕵️", null, true);
+    if (o.sim) carta("spia", (o.impVisto ? SIM.Il : "E " + SIM.il) + (o.sim === "Tu" ? " eri" : " era"), o.sim.toUpperCase() + " " + SIM.ico, [el("b", { text: o.parola }), el("i", { text: "↔" }), el("b", { text: o.simile })], true);
     else carta("par", "La parola era", o.parola, o.aiuto === "simile" ? [el("i", { text: "l'infiltrato aveva" }), el("b", { text: o.simile })] : null, false);
     passi.forEach(function (p) { setTimeout(function () { if (!vivo || vivo()) p[1](); }, p[0]); });
     return { nodo: nodo, ms: ms };
@@ -326,6 +328,7 @@
     ],
 
     impostazioni: function (box, dove, aiuti) {
+      stile();
       var el = aiuti.el, cats = categorie(), online = aiuti.modo === "online", TEMI = temi(cats);
       var r = regoleDa(Object.assign({}, leggi(CHIAVE_REGOLE) || {}, dove));
       for (var k in r) dove[k] = r[k];
@@ -600,12 +603,12 @@
   // ---- si parla: chi inizia, il giro e (se scelto) il tempo ----
   function siComincia(t, st) {
     var el = t.el, n = st.g.length, R = st.R, elim = st.elim;
-    var sotto = elim ? (st.turno > 1 ? "Stessa parola, chi resta rifà il giro" : "Tutti hanno visto la parola") : "Mano " + manoDi(st.mano, R.mani) + " · tutti hanno visto la parola";
+    var sotto = elim ? (st.turno > 1 ? "Stessa parola" : "Tutti hanno visto la parola") : "Mano " + manoDi(st.mano, R.mani) + " · tutti hanno visto la parola";
     if (elim) sotto += " · mano " + manoDi(st.mano, R.mani);
     var s = t.schermata({ icona: elim ? "🔪" : "🎬", titolo: elim ? "Giro " + st.turno : "Si comincia!", indietro: uscita(t), sotto: sotto });
     centro(s);
     var nImp = st.imps.length;
-    var ruoli = "🕵️ " + nImp + (nImp > 1 ? " infiltrati" : " infiltrato") + (st.spia >= 0 ? " · " + SIM.ico + " " + SIM.un + (R.spia === "nonsa" ? " (non lo sa!)" : "") : "");
+    var ruoli = "🕵️ " + nImp + (nImp > 1 ? " infiltrati" : " infiltrato") + (st.spia >= 0 ? " · " + SIM.ico + " " + SIM.un + (R.spia === "nonsa" ? " (non\u00a0lo\u00a0sa!)" : "") : "");
     // il giro dei turni, partendo da chi inizia (a eliminazione: solo chi è dentro, e a ogni giro parte il seguente)
     var giroIdx = [];
     for (var k = 0; k < n; k++) { var ix = (st.iniziante + k) % n; if (!elim || !fuoriL(st, ix)) giroIdx.push(ix); }
@@ -692,7 +695,7 @@
     var verdetto = el("div", { style: "text-align:center;margin-top:14px;opacity:0;transform:scale(.9);transition:opacity .3s, transform .3s" });
     var esito1 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" });
     var esito2 = el("div", { class: "im-v2l v2", style: "line-height:1.2;margin-top:4px;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s" });
-    verdetto.className = "im-verdetto";
+    verdetto.className = "im-verdetto posto";
     verdetto.appendChild(esito1); verdetto.appendChild(esito2);
     s._contenuto.appendChild(verdetto);
     var avanti = tasto(t, "Avanti ▶", "btn-primario", function () {
@@ -842,7 +845,7 @@
     var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px;margin-top:8px" });
     if (st.spia >= 0) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpia(accImp && st.indovinato) }));
     dopoV.appendChild(tabellaPunti(el, st, n, function (gg, k) {
-      var voto = gg.voto == null ? "" : "→ " + st.g[gg.voto].nome;
+      var voto = gg.voto == null ? "" : "→\u00a0" + st.g[gg.voto].nome;
       var esitoV = gg.voto == null || st.imps.indexOf(k) >= 0 ? "" : st.imps.indexOf(gg.voto) >= 0 ? "✅" : gg.voto === st.spia ? SIM.ico : "❌";
       return { voto: voto, se: esitoV };
     }));
@@ -856,10 +859,10 @@
     var testa = inTesta(st.g.map(function (gg) { return gg.punti; }));
     st.g.forEach(function (gg, k) {
       var x = riga(gg, k), r = ruoloL(st, k), segno = r === "imp" ? "🕵️" : r === "spia" ? SIM.ico : "";
-      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 1.4em auto 3ch" +
+      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 3ch" +
         ";padding:" + (n > 6 ? "3px" : "7px") + " 10px;font-size:" + (n > 6 ? ".9rem" : "1rem") }, [
-        el("span", { style: "font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: (testa[k] ? "👑 " : "") + (segno ? segno + " " : "") + gg.nome }),
-        el("span", { class: "modulo-nota", style: "margin:0;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: x.voto }),
+        el("span", { class: n > 6 ? "" : "due", style: "font-weight:700", text: (testa[k] ? "👑 " : "") + (segno ? segno + " " : "") + gg.nome }),
+        el("span", { class: "modulo-nota" + (n > 6 ? "" : " due"), style: "margin:0;font-size:inherit", text: x.voto }),
         el("span", { style: "text-align:center", text: x.se || "" }),
         el("span", { style: "font-weight:900;color:" + (gg.piu ? "var(--verde)" : "var(--testo-tenue)"), text: "+" + gg.piu }),
         el("span", { style: "font-weight:900;text-align:right", text: fmtN(gg.punti) })
@@ -960,7 +963,7 @@
       griglia.appendChild(riga); bolle[k] = { bolla: bolla, riga: riga, da: da };
     });
     s._contenuto.appendChild(griglia);
-    var verdetto = el("div", { style: "text-align:center;margin-top:14px;opacity:0;transform:scale(.9);transition:opacity .3s, transform .3s" });
+    var verdetto = el("div", { style: "text-align:center;margin-top:14px;min-height:5.4rem;opacity:0;transform:scale(.9);transition:opacity .3s, transform .3s" });
     var esito1 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" });
     var esito2 = el("div", { class: "im-v2l", style: "line-height:1.2;margin-top:4px;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;overflow-wrap:anywhere" });
     verdetto.appendChild(esito1); verdetto.appendChild(esito2);
@@ -1059,7 +1062,7 @@
     var s = t.schermata({ indietro: uscita(t) });
     s._contenuto.style.cssText = "display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px";
     s._contenuto.appendChild(el("div", { style: "font-size:3.6rem;line-height:1", text: iconaRuolo(r) }));
-    s._contenuto.appendChild(el("div", { style: "font-size:1.8rem;font-weight:900;line-height:1.15;overflow-wrap:anywhere", text: fraseRuolo(st.g[chi].nome, r, st.imps.length) }));
+    s._contenuto.appendChild(el("div", { style: "font-size:1.8rem;font-weight:900;line-height:1.15;overflow-wrap:anywhere", text: fraseRuolo(st.g[chi].nome, r, st.imps.length).replace(/ \S+$/, "") }));
     if (r === "imp") s._contenuto.appendChild(el("div", { class: "modulo-nota", style: "margin:0;font-weight:700", text: "E non ha indovinato la parola" }));
     s._contenuto.appendChild(el("div", { class: "modulo-nota", style: "margin:6px 0 0;font-weight:700;font-size:1rem",
       text: "Restano in " + vivi.length + " · " + (impDentro > 1 ? "🕵️ 2 infiltrati ancora dentro" : r === "imp" ? "🕵️ ma c'è ancora un infiltrato!" : "🕵️ l'infiltrato è ancora dentro") }));
@@ -1088,7 +1091,7 @@
     if (st.spia >= 0) dopoV.appendChild(el("p", { class: "im-punti", text: puntiSpiaElim() }));
     dopoV.appendChild(tabellaPunti(el, st, n, function (gg, k) {
       var f = st.fuori.filter(function (x) { return x.i === k; })[0];
-      return { voto: f ? "🚪 fuori al " + f.turno + "° giro" : "🏁 fino alla fine", se: "" };
+      return { voto: f ? "🚪 " + f.turno + "° giro" : "🏁 alla fine", se: "" };
     }));
     s._contenuto.appendChild(dopoV);
     piedeMano(t, st, s, cr.ms, dopoV);
@@ -1929,8 +1932,8 @@
     var passo = (vm.passo === "indizi" && vm.giri > 1 ? "✍️ Indizio " + vm.giro + " di " + vm.giri : vm.passo === "voto" && vm.ballo ? "⚖️ Ballottaggio" : (TESTI_PASSO[vm.passo] || "")) +
       (vm.passo === "discuti" && vm.indizi === "voce" ? " a voce" : "");
     var corta = guardo || me.fuori;   // (chi guarda o è fuori ha già la sua icona davanti: si tolgono le parole)
-    if (vm.elim && vm.passo !== "esito") passo = (corta ? "🔪" + vm.turno : "🔪 Giro " + vm.turno) + " · " + passo;   // a eliminazione: il giro
-    setTx(ui.stato, (guardo ? "👀 · " : me.fuori ? "🚪 · " : "") + (vm.mani > 0 ? (corta ? vm.mano + "/" + vm.mani : "Mano " + vm.mano + "/" + vm.mani) : (corta ? "" : "Mano ") + vm.mano) + " · " + passo);
+    if (vm.elim && vm.passo !== "esito") passo = (me && me.fuori ? "" : "🔪 ") + "Giro " + vm.turno + " · " + passo;   // a eliminazione conta il giro (la mano si legge a fine mano: insieme non ci stavano, e a chi è fuori restava «🚪 · 1 · 🔪2»)
+    setTx(ui.stato, (guardo ? "👀 " : me.fuori ? "🚪 " : "") + (vm.elim && vm.passo !== "esito" ? "" : (vm.mani > 0 ? (corta ? vm.mano + "/" + vm.mani : "Mano " + vm.mano + "/" + vm.mani) : (corta ? "" : "Mano ") + vm.mano) + " · ") + passo);
     // il tempo: si riparte a ogni momento nuovo (e si corregge se l'host l'ha accorciato)
     var conTempo = vm.passo === "indizi" || vm.passo === "discuti" || vm.passo === "voto" || (vm.passo === "ultima" && vm.ultima && vm.ultima.scelto == null);
     if (!conTempo) ui.tempoFine = 0;
@@ -2040,7 +2043,7 @@
   }
   // "In gioco: 🕵️ 1 infiltrato · 🎭 1 spia" (a eliminazione anche quanti sono ancora dentro)
   function testoRuoli(vm) {
-    var n = vm.nImp || 1, s = "In gioco: 🕵️ " + n + (n > 1 ? " infiltrati" : " infiltrato") + (vm.conSpia ? " · " + SIM.ico + " " + SIM.un + (vm.spiaNonSa ? " (non lo sa!)" : "") : "");
+    var n = vm.nImp || 1, s = "In gioco: 🕵️ " + n + (n > 1 ? " infiltrati" : " infiltrato") + (vm.conSpia ? " · " + SIM.ico + " " + SIM.un + (vm.spiaNonSa ? " (non\u00a0lo\u00a0sa!)" : "") : "");
     if (vm.elim && (vm.fuori || []).length) s += " · 🚪 " + vm.fuori.length + " fuori";
     return s;
   }
@@ -2179,7 +2182,7 @@
       griglia.appendChild(r); righe[id] = { r: r, bolla: bolla, da: da };
     });
     ui.corpo.appendChild(griglia);
-    var v0 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" }), v1 = el("div", { class: "v1" }), v2 = el("div", { class: "v2" }), ver = el("div", { class: "im-verdetto" }, [v0, v1, v2]);
+    var v0 = el("div", { class: "modulo-nota", style: "margin:0;font-weight:700" }), v1 = el("div", { class: "v1" }), v2 = el("div", { class: "v2" }), ver = el("div", { class: "im-verdetto posto" + (sp.elim ? " elim" : "") }, [v0, v1, v2]);
     ui.corpo.appendChild(ver);
     if (!me) piedeGuarda(ui, vm, cb);
     function vivo() { return UI === ui && ui.k === k && document.body.contains(ui.s); }
@@ -2309,7 +2312,7 @@
     var visti = imps.indexOf(e.acc) >= 0 ? [e.acc] : [], altri = imps.filter(function (id) { return visti.indexOf(id) < 0; });
     var kE = ui.k, cr = carteRivela(el, { imps: altri.map(nome), impVisto: !altri.length, altro: visti.length > 0,
       sim: ps && e.acc !== e.spia ? nome(e.spia) : null, parola: e.parola, simile: e.simile, aiuto: e.aiuto }, function () { return UI === ui && ui.k === kE; });
-    if (ps && e.acc === e.spia) cr.nodo.insertBefore(el("p", { class: "im-punti", style: "margin:0", text: SIM.ico + " " + nome(e.spia) + " aveva «" + e.simile + "»" }), cr.nodo.firstChild);
+    if (ps && e.acc === e.spia) cr.nodo.insertBefore(el("p", { class: "im-punti", style: "margin:0", text: SIM.ico + " " + nome(e.spia) + (e.spia === cb.myId ? " avevi «" : " aveva «") + e.simile + "»" }), cr.nodo.firstChild);
     ui.corpo.appendChild(cr.nodo);
     var dopoV = el("div", { class: "im-dopo giu", style: "display:flex;flex-direction:column;gap:6px" });
     ui.corpo.appendChild(dopoV);
@@ -2321,7 +2324,7 @@
     lista.appendChild(el("div", { class: "im-es-t" }, [el("span"), el("span"), el("span"), el("span", { text: "mano" }), el("span", { text: "tot." })]));
     ids.forEach(function (id, j) {
       var p = trova(vm, id), imp = imps.indexOf(id) >= 0, segno = imp ? "🕵️ " : id === e.spia ? SIM.ico + " " : "", vo = e.voti ? e.voti[id] : null, vp = vo ? trova(vm, vo) : null;
-      var voto = vp ? "→ " + (vo === cb.myId ? "te" : vp.nome) : "";
+      var voto = vp ? "→\u00a0" + (vo === cb.myId ? "te" : vp.nome) : "";
       // ✅/❌ in una colonnina sua: coi nomi lunghi il voto si taglia, il segno no
       var esitoV = !vp || imp ? "" : imps.indexOf(vo) >= 0 ? "✅" : vo === e.spia ? SIM.ico : "❌";
       lista.appendChild(el("div", { class: "im-es-r cse" + (id === cb.myId ? " io" : "") }, [
@@ -2339,6 +2342,7 @@
     var ripC = contoRip(ui, conto, vm, T_ESITO, "im-esito");
     var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "Un'altra mano", e.ultima ? "✅ Classifica" : "✅ Un'altra mano") : null;
     piedeHost(ui, vm, cb, e);
+    dopoLeCarte(ui, kE, cr.ms);
     if (me) faccine(ui); else piedeGuarda(ui, vm, cb);
     // i trofei: ognuno conta i suoi, una volta per mano
     var km = vm.codice + "|" + vm.k;
@@ -2354,6 +2358,13 @@
     }
     if (me && me.piu >= 3) setTimeout(function () { if (UI === ui && ui.k === kE) vibra(20); }, cr.ms);   // tanti punti
     return { agg: function (v) { if (tp) tp.agg(v); ripC(v); } };
+  }
+  // (22 dic 2026) i tasti di fine mano compaiono quando le carte sono tutte svelate, come sullo stesso telefono: prima bastava che
+  // tutti toccassero in fretta «Un'altra mano» e nessuno vedeva chi era l'infiltrato. Il posto c'è già (niente salti)
+  function dopoLeCarte(ui, k, ms) {
+    var l = [].slice.call(ui.piede.querySelectorAll(".im-pronto,.im-fine-t"));
+    l.forEach(function (x) { x.style.visibility = "hidden"; });
+    setTimeout(function () { if (UI === ui && ui.k === k) l.forEach(function (x) { x.style.visibility = ""; }); }, ms);
   }
   // 🏁 a fine mano, solo chi tiene la partita: il tema della prossima mano (un tocco) e «🏁 Basta così» (la classifica).
   // Se nessuno tocca, la mano dopo parte da sola col conto (online nessuna schermata resta ferma)
@@ -2378,7 +2389,7 @@
 
   // ---- 🔪 il ruolo di chi esce, in grande ("Luca era un cittadino 😇") ----
   function rivelaRuolo(el, ruolo, testo, sotto, piccolo) {
-    return el("div", { class: "im-riv " + ruolo + (piccolo ? " piccolo" : "") }, [el("span", { class: "ic", text: iconaRuolo(ruolo) }), el("b", { text: testo }), sotto ? el("small", { text: sotto }) : null]);
+    return el("div", { class: "im-riv " + ruolo + (piccolo ? " piccolo" : "") }, [el("span", { class: "ic", text: iconaRuolo(ruolo) }), el("b", { text: testo.replace(/ [^ a-zà-ù]+$/i, "") }), sotto ? el("small", { text: sotto }) : null]);
   }
   function righeFuori(vm, cb) {
     return (vm.fuori || []).map(function (f) { var p = trova(vm, f.id); return (f.id === cb.myId ? "tu" : p ? p.nome : "?") + " " + iconaRuolo(f.ruolo); }).join(", ");
@@ -2424,7 +2435,7 @@
       var r = (e.imps || []).indexOf(id) >= 0 ? "imp" : id === e.spia ? "spia" : "cit";
       lista.appendChild(el("div", { class: "im-es-r" + (id === cb.myId ? " io" : "") }, [
         el("span", { class: "nm", text: (testa[j] ? "👑 " : "") + (r !== "cit" ? iconaRuolo(r) + " " : "") + (id === cb.myId ? "Tu" : p.nome) }),
-        el("span", { class: "vo", text: f ? "🚪 fuori al " + f.turno + "° giro" : "🏁 fino alla fine" }),
+        el("span", { class: "vo", text: f ? "🚪 " + f.turno + "° giro" : "🏁 alla fine" }),
         el("span", { class: "pi" + (p.piu ? "" : " zero"), text: "+" + p.piu }),
         el("span", { class: "tot", text: fmtN(p.punti) })]));
     });
@@ -2435,6 +2446,7 @@
     var ripC = contoRip(ui, conto, vm, T_ESITO, "im-esito");
     var tp = me && !me.via ? tastoPronti(ui, vm, cb, e.ultima ? "🏆 Classifica" : "Un'altra mano", e.ultima ? "✅ Classifica" : "✅ Un'altra mano") : null;
     piedeHost(ui, vm, cb, e);
+    dopoLeCarte(ui, kE, cr.ms);
     if (me) faccine(ui); else piedeGuarda(ui, vm, cb);
     // i trofei: ognuno conta i suoi, una volta per mano
     var km = vm.codice + "|" + vm.k;
@@ -2557,7 +2569,7 @@
       ".im-lista{display:grid;gap:5px;align-content:start;min-height:0;overflow:hidden}.im-lista.fitta{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}",
       ".im-riga{display:flex;align-items:center;gap:4px 8px;padding:5px 10px;border-radius:12px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);min-width:0}",
       ".im-lista.fitta .im-riga{flex-wrap:wrap;padding:4px 7px;font-size:.88rem;gap:2px 5px}.im-lista.fitta .im-nome{flex:1;max-width:none}.im-lista.fitta .im-ind{order:3;flex:1 1 100%}.im-lista.fitta .im-ind:empty{display:none}.im-riga.via{opacity:.45}.im-riga.io{background:var(--o-carta-viva);box-shadow:inset 0 0 0 1.5px var(--o-oro)}",
-      ".im-nome{flex:none;max-width:42%;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".im-nome{flex:none;max-width:48%;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".im-ind{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.88rem;line-height:1.25;overflow-wrap:anywhere}",
       ".im-lista.fitta .im-ind{font-size:.78rem}",
       ".im-w{display:inline;font-weight:800}.im-w+.im-w::before{content:\" · \";font-weight:400;opacity:.6}.im-w.ultimo{color:var(--accento)}.im-w.vuota{opacity:.55}",
@@ -2585,7 +2597,7 @@
       // 🗳️ chi ha votato chi (scelta E): sotto il nome, compare insieme al numero (il posto c'è da subito: niente salti)
       ".im-sp-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}",
       ".im-da{font-size:.76rem;line-height:1.2;font-weight:650;opacity:0;transition:opacity .3s;overflow-wrap:anywhere}",
-      ".im-da.su{opacity:.85}.im-da:empty{display:none}.im-sp.fitta .im-da{font-size:.7rem}",
+      ".im-da.su{opacity:.85}.im-da:empty::before{content:'\\00a0'}.im-sp.fitta .im-da{font-size:.7rem}",
       // 🎯 al centro quando c'è posto (scelta A): i margini automatici centrano e, se non c'è posto, si parte dall'alto senza tagliare
       ".im-corpo.im-centro>:first-child{margin-top:auto!important}.im-corpo.im-centro>:last-child{margin-bottom:auto!important}",
       ".schermata.im-centro>.contenuto{display:flex;flex-direction:column}.schermata.im-centro>.contenuto>:first-child{margin-top:auto!important}.schermata.im-centro>.contenuto>:last-child{margin-bottom:auto!important}",
@@ -2593,7 +2605,7 @@
       ".im-punti{margin:0 0 6px;text-align:center;font-size:.76rem;line-height:1.3;font-weight:650;opacity:.85;flex:none}",
       ".im-bolla{min-width:30px;text-align:center;padding:1px 8px;border-radius:999px;background:var(--carta-2);font-weight:900;transition:transform .2s}",
       ".im-verdetto{text-align:center;opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s;flex:none}.im-verdetto.su{opacity:1;transform:none}",
-      ".im-verdetto .v1{font-weight:700;opacity:.9}",
+      ".im-verdetto .v1{font-weight:700;opacity:.9}.im-verdetto.posto{min-height:4.9rem}.im-verdetto.posto.elim{min-height:6.2rem}",
       ".im-verdetto .v2{font-size:1.45rem;font-weight:900;line-height:1.2;margin-top:2px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.im-verdetto .v2.su{opacity:1;transform:none}",
       // l'ultima possibilità
       ".im-scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
@@ -2609,8 +2621,10 @@
       ".im-es-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto 2.6ch;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);font-size:.94rem}",
       ".im-es.fitta .im-es-r{padding:2px 8px;font-size:.85rem}.im-es-r.io{background:var(--o-carta-viva);box-shadow:inset 0 0 0 1.5px var(--o-oro)}",
       ".im-es-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.im-es-r .nm{font-weight:800}.im-es-r .vo{opacity:.85}",
-      ".im-es-r .se{text-align:center;overflow:visible}.im-es-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 1.4em auto 2.6ch;gap:8px;padding:0 10px;font-size:.68rem;font-weight:800;opacity:.6;text-align:right;line-height:1;flex:none}",
-      ".im-es-r.cse{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 1.4em auto 2.6ch}",
+      // (22 dic 2026) fino a 6 in partita i nomi lunghi vanno su due righe invece di finire coi puntini («👑 🕵️ Sus…»)
+      ".im-es:not(.fitta) .im-es-r .nm,.im-es:not(.fitta) .im-es-r .vo,.im-es-r .due{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}",
+      ".im-es-r .se{text-align:center;overflow:visible}.im-es-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch;gap:8px;padding:0 10px;font-size:.68rem;font-weight:800;opacity:.6;text-align:right;line-height:1;flex:none}",
+      ".im-es-r.cse{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch}",
       "@media (max-height:700px){.im-es.fitta .im-es-r{padding:1px 8px;font-size:.82rem}}.im-es{overflow-y:auto}",
       ".im-es-r .pi{font-weight:900;color:var(--verde)}.im-es-r .pi.zero{color:var(--testo-tenue)}.im-es-r .tot{font-weight:900;text-align:right}",
       ".im-avviso{position:absolute;left:12px;right:12px;top:42%;text-align:center;font-weight:900;font-size:1.05rem;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:10px 18px;border-radius:999px;background:var(--o-scuro);color:var(--o-scuro-testo);box-shadow:var(--o-ombra-alta);opacity:0;pointer-events:none}",
@@ -2708,7 +2722,7 @@
       ".oro.g-impostore .im-verdetto .v2.r-spia,.im-verdetto .v2.r-spia{color:var(--o-oro,#ffc94d);font-size:2.2rem;letter-spacing:.02em}",
       ".im-verdetto .v2.su.r-imp,.im-verdetto .v2.su.r-cit,.im-verdetto .v2.su.r-spia{animation:imBum .5s ease both}",
       "@keyframes imBum{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none;opacity:1}}",
-      ".im-puntini::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:imPun 1s steps(4) infinite}",
+      ".im-puntini::after{content:'';display:inline-block;width:1.2em;white-space:nowrap;text-align:left;animation:imPun 1s steps(4) infinite}",
       "@keyframes imPun{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}",
       // le rivelazioni di fine mano: una carta alla volta (chi era l'infiltrato, chi aveva la parola simile), poi i punti
       ".im-rv{display:flex;flex-direction:column;gap:6px;flex:none}",
@@ -2721,7 +2735,7 @@
       // il totale sempre in vista e 👑 a chi è in testa
       ".im-re{font-size:.9em}",
       ".im-fine-t{display:flex;gap:8px;flex:none}.im-fine-t>.btn{flex:1}",
-      ".im-tema-p{display:block;margin:0 auto 6px;padding:6px 12px;border-radius:999px;border:1px solid var(--o-filo-oro,rgba(255,255,255,.2));background:none;color:inherit;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;opacity:.9}",
+      ".im-tema-p{display:block;margin:8px auto 6px;padding:6px 12px;border-radius:999px;border:1px solid var(--o-filo-oro,rgba(255,255,255,.2));background:none;color:inherit;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;opacity:.9}",
     ].join("");
     document.head.appendChild(st);
   }

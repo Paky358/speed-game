@@ -59,14 +59,15 @@ module.exports = {
   },
   stima: {
     titolo: "Indovina il numero: il gioco delle stime online",
-    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto, puntate sulla migliore e scoprite il numero vero. Da 2 a 10. Più di {N} giochi.",
+    descr: "Indovina il numero online con gli amici, gratis: date una stima in segreto e scoprite chi va più vicino al numero vero. Da 2 a 10. Più di {N} giochi.",
     h1: "Indovina il Numero: chi ci va più vicino?",
-    intro: "Quante volte al minuto batte il cuore di un colibrì? E quanti anni è vissuto il cavallo più vecchio della storia? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si punta sulla stima che sembra migliore e si scopre il numero vero.",
+    intro: "Quante volte al minuto batte il cuore di un colibrì? E quanti anni è vissuto il cavallo più vecchio della storia? Nessuno lo sa di preciso, ma tutti possono provarci. Ognuno dà il suo numero in segreto, poi si scopre il numero vero e vince chi ci va più vicino.",
     sezioni: [
-      { t: "Come si gioca", p: ["A ogni domanda tutti scrivono un numero di nascosto. Poi le stime si mettono in fila, dalla più alta alla più bassa, e ognuno punta 2 fiche su quelle che pensa siano più vicine al vero, anche sulla sua."], li: ["Le stime in mezzo pagano 2 volte, quelle verso i capi 3 e 4 volte.", "Poi il numero vero sale piano tra le stime e si ferma.", "La stima più vicina prende 300 punti; chi ci va entro l'1% fa centro e ne prende altri 200.", "Ogni fiche sulla stima più vicina vale 100 punti, moltiplicati per quanto paga.", "L'ultima domanda vale doppio."] },
+      { t: "Come si gioca", p: ["A ogni domanda tutti scrivono un numero di nascosto. Poi le stime si mettono in fila, dalla più alta alla più bassa."], li: ["Il numero vero sale piano tra le stime e si ferma.", "La stima più vicina prende 300 punti; chi ci va entro l'1% fa centro e ne prende altri 200.", "Da 4 giocatori in su, prima del numero vero ognuno punta 2 fiche sulle stime che gli sembrano migliori, anche la sua: ogni fiche giusta vale da 200 a 400 punti.", "L'ultima domanda vale doppio."] },
       { t: "Le domande su di voi", p: ["Ogni tanto la domanda è sul gruppo: «Che percentuale di noi…?». Ognuno scrive una percentuale e vince chi va più vicino alla media di tutti. Chi apre la partita può spegnerle. Dopo ogni numero vero c'è una curiosità da leggere: «Lo sapevi?»."] },
+      { t: "Gli italiani, il calcio e tutto il resto", p: ["Le domande hanno un tema: gli animali, il corpo umano, il cibo, lo spazio, i record. Ci sono anche le abitudini degli italiani («Quanti italiani su 100 dormono col loro animale nel letto?») e i numeri del calcio, dalla Serie A ai Mondiali."] },
       { t: "Online o passandosi il telefono", p: ["Si gioca da 2 a 10. Online ognuno usa il suo telefono: chi apre la partita manda il codice o il link su WhatsApp. Se siete insieme potete anche passarvi un telefono solo, e ognuno scrive il suo numero di nascosto. Partite da 5, 7 o 10 domande, su centinaia di numeri veri e curiosi, tutti controllati."] },
-      { t: "Perché piace", p: ["Non serve sapere la risposta: basta ragionarci e puntare bene. Anche chi sbaglia la sua stima può vincere puntando su quella giusta di un amico. Gratis e senza pubblicità."] }
+      { t: "Perché piace", p: ["Non serve sapere la risposta: basta ragionarci. E quando si è in tanti, anche chi sbaglia la sua stima può vincere puntando su quella giusta di un amico. Gratis e senza pubblicità."] }
     ]
   },
   muro: {

@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
 const run = process.argv[2], per = +(process.argv[3] || 12), filtro = process.argv[4] ? new RegExp(process.argv[4]) : null, tutte = process.argv[5] === "tutte";
-const dir = "D:/SG-ordine-ripasso/" + (process.env.BASE || "foto/prima") + "/" + run;
+const dir = (process.env.DIR || "D:/SG-ordine-ripasso/" + (process.env.BASE || "foto/prima")) + "/" + run;
 let files = fs.readdirSync(dir).filter(f => f.endsWith(".png")).sort();
 if (filtro) files = files.filter(f => filtro.test(f));
 if (!tutte) { const visti = {}; files = files.filter(f => { const m = /^[^-]+-\d+-([^-]+)-(.+?)(-fg)?\.png$/.exec(f); if (!m) return true; if (m[3]) return false; const k = m[1] + "|" + m[2]; if (visti[k] && !/fine/.test(f)) { visti[k]++; return visti[k] <= 2; } visti[k] = 1; return true; }); }

@@ -226,7 +226,7 @@
     // «✋ Scegli tu l'anno» prima di aver toccato un posto: i posti liberi si accendono un attimo e la linea va su quello di chi gioca
     ".tl-scroll.tl-pulsa .tl-slot:not(.sel) .lab{border-style:solid;border-color:#ff6d97;background:rgba(255,109,151,.18);color:#fff}",
     ".tl-scroll.tl-pulsa .tl-slot:not(.sel) .lab,.tl-scroll.tl-pulsa .tl-slot:not(.sel) .piu{animation:tlPulsa .5s ease-in-out 3}",
-    ".tl-attesa{color:var(--testo-tenue);text-align:center;font-weight:700;margin:0}",
+    ".tl-attesa{color:var(--testo-tenue);text-align:center;font-weight:700;margin:0;text-wrap:balance}",
     // (30 nov 2026: chi aspetta legge al massimo una riga piccola; il punteggio di chi gioca, in alto, pulsa piano)
     ".tl-attesa.piccola{font-size:.82rem;line-height:1.25}",
     ".st-vista.tl-aspetta .stp-chip.acceso{animation:tlTurno 1.8s ease-in-out infinite}",
@@ -338,13 +338,13 @@
     // (il passaggio svelto del telefono per rubare, sullo stesso telefono: «📱 Passa a Luca» e basta)
     ".tl-passa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;text-align:center}",
     ".tl-passa .ic{font-size:3rem}.tl-passa .tx{font-size:1.7rem;font-weight:900}",
-    ".tl-dove{width:100%;max-width:340px;display:flex;flex-direction:column;gap:3px;animation:tlPop .4s ease 1.5s both}",
+    ".tl-dove{width:calc(100% - 8px);max-width:340px;display:flex;flex-direction:column;gap:3px;animation:tlPop .4s ease 1.5s both}",
     ".tl-dove .tt{font-size:.75rem;font-weight:900;color:var(--testo-tenue);text-transform:uppercase;letter-spacing:.08em}",
     ".tl-dove .x{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.07);font-size:.8rem;font-weight:700;text-align:left;min-width:0}",
     ".tl-dove .x b{flex:0 0 auto;min-width:46px;text-align:right;font-weight:900}",
     ".tl-dove .x span{min-width:0;overflow:hidden;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",   // (21 nov 2026: i vicini su due righe al massimo, non tagliati a metà titolo)
     ".tl-dove .x.qui{background:rgba(224,34,90,.22);box-shadow:0 0 0 2px var(--accento);animation:tlQui .75s ease-in-out 1.9s 2 both}",
-    "@keyframes tlQui{0%,100%{transform:scale(1)}50%{transform:scale(1.04);box-shadow:0 0 0 3px var(--accento),0 0 18px rgba(224,34,90,.6)}}",
+    "@keyframes tlQui{0%,100%{transform:scale(1)}50%{transform:scale(1.012);box-shadow:0 0 0 3px var(--accento),0 0 18px rgba(224,34,90,.6)}}",
     ".tl-righe{list-style:none;padding:0;margin:0 auto;width:100%;max-width:340px;display:flex;flex-direction:column;gap:3px;animation:tlPop .4s ease 1.6s both}",
     ".tl-righe li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:10px;padding:3px 8px;font-size:.8rem;font-weight:700;text-align:left}",
     ".tl-righe li .nm{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}",   // (14 dic 2026: va a capo, mai tagliata quando sono in tanti)
@@ -355,7 +355,7 @@
     ".tl-tutti .an{flex:0 0 auto;font-size:.72rem;font-weight:800;color:var(--testo-tenue)}",
     ".tl-ricordo{font-size:.72rem;font-weight:800;opacity:.92;margin-top:4px;position:relative}",
     // «📸 I nostri ricordi»: il tasto in saletta e il foglio per scriverli
-    ".tl-ric-btn{width:100%;margin-top:6px}",
+    ".tl-ric-btn{width:100%;margin:6px 0 10px}",
     ".tl-ric-form{display:flex;gap:6px;align-items:stretch}",
     ".tl-ric-form .link-campo{margin:0}",
     ".tl-ric-form .t{flex:1;min-width:0}",
@@ -1454,7 +1454,7 @@
     }
     var no = (es.rubate || []).filter(function (x) { return !x.giusto; });
     if (no.length) r.push(el("li", { class: "no" }, [
-      el("span", { class: "nm", text: "✋ " + (es.giusto ? "Volevano rubarla: " : "Posto sbagliato: ") + elenco(no.map(function (x) { return x.nome; })) }),
+      el("span", { class: "nm", text: "✋ " + (es.giusto ? (no.length > 1 ? "Volevano" : "Voleva") + " rubarla: " : "Posto sbagliato: ") + elenco(no.map(function (x) { return x.nome; })) }),
       el("span", { class: "d", text: "−" + fmtN(Math.abs(no[0].delta)) + (no.length > 1 ? " a testa" : "") }) ]));
     return r.length ? el("ul", { class: "tl-righe" }, r) : null;
   }
@@ -1532,7 +1532,8 @@
     if (gia < SV_STOP[0]) FX.rullo((SV_REV - gia) / 1000);
     return new Promise(function (fatto) {
       setTimeout(function () {
-        if (card._vuota) card._row.style.transform = "translateX(-.32em)";   // (gli anni con 3 cifre: al centro)
+        // (gli anni con 3 cifre: al centro; con «a.C.» si centra tutto insieme, «509 a.C.», non solo il numero)
+        if (card._vuota || card._ac) card._row.style.transform = "translateX(calc(" + (card._vuota ? "-.32em" : "0em") + " - " + (card._ac ? Math.round(card._ac.offsetWidth / 2 + 4) : 0) + "px))";
         if (card._ac) card._ac.classList.add("su");
         if (card._tx) card._tx.textContent = annoTesto(card._anno) + " ";
         card.classList.add(ok ? "ok" : "ko");
@@ -1918,7 +1919,7 @@
         : (imp.carte || 5) + " carte a testa" + (imp.gara === "auto" ? " (da " + TANTI + " in su ⚡ tutti insieme)" : "");
       // «🧍 Ognuno la sua linea»: niente anno né ricordi
       if (imp.linee) testo = "🧍 Ognuno la sua linea · vince chi arriva a " + vinciDi(imp) + " carte";
-      if (imp.anno !== false && !imp.linee) testo += " · 📅 l'anno";
+      if (imp.anno !== false && !imp.linee) testo += " · 📅\u00a0l'anno";
       if (testoEpoca(imp)) testo += " · 📆 " + testoEpoca(imp);
       if (imp.ricordi === "no" && !imp.linee) testo += " · 📸 senza ricordi";
       if (tutteLeCategorie(imp) || !nomi.length) return testo + " · tutte le categorie";
@@ -2282,10 +2283,12 @@
         detto: gap != null && detto != null ? detto : null, bonusAnno: bonus,
         rubate: rubate, ladro: ladri.length ? elenco(ladri) : null, ladri: ladri.length, presa: PUNTI * molt } });
     if (!S.vivo()) return;
-    if (g.restano === 0 && N > 1) { terzo(S, gi, "🎉 " + g.nome + " ha finito le carte!", "Complimenti", "🎉"); await dorme(1600); viaTerzo(S); }
+    // («… ha finito le sue carte!» sta già nel risultato: niente cartello con la stessa cosa sopra, 22 dic 2026)
     var finita = attivi(stato) === 0 || stato.mazzo.length === 0;
-    if (finita) return fineTel(t, stato);
-    if (uno) await aspettaTasto(S, "Avanti ▶");
+    // (22 dic 2026: in più persone il risultato spariva da solo dopo 2 secondi, prima di averlo letto: ora aspetta il tocco come negli altri modi)
+    if (finita) { await aspettaTasto(S, "🏁 La classifica ▶"); return S.vivo() ? fineTel(t, stato) : null; }
+    await aspettaTasto(S, "Avanti ▶");
+    if (!S.vivo()) return;
     stato.turno += 1;
     turnoTel(t, stato);
   }
@@ -2504,7 +2507,7 @@
   //  arrivare sul risultato e il contatore; dopo, l'esito resta almeno 8 s e comunque 2,5 s dopo che hanno finito di girarsi i cartellini)
   function durataEsito(nVoti, finito, nGioc, lungo) {
     var dopo = (lungo ? 1500 : 900) + 650 + 1300 + (nVoti ? (nGioc > 4 ? 2 * 1800 + 900 + 800 : 900 + 350 + 420 * nVoti + 1300) : 0);
-    return 700 + SV_REV + Math.max(LEGGI, dopo + 2500) + (finito && nGioc > 1 ? 1600 : 0);
+    return 700 + SV_REV + Math.max(LEGGI, dopo + 2500);
   }
   // «⚡ Tutti insieme» e «🧍 Ognuno la sua linea»: dopo l'esito i cartellini di tutti (e gli annunci di chi arriva in fondo)
   function durataEsitoT(n, annunci) {
@@ -3552,7 +3555,6 @@
         // chi ha provato a rubarla: il suo cartellino si gira ✋ (verde se l'ha presa, rosso se no)
         (es.voti || []).forEach(function (v) { var i = idxDi(vm, v.id); if (i >= 0) voti.push({ i: i, d: !!v.giusto, giusto: !!v.giusto, delta: v.delta, ruba: true, presa: !!v.giusto }); });
         await rivelazione(S, { gi: gi, voti: voti, dopo: vm.giocatori.map(function (g) { return g.punti; }), es: Object.assign({}, es, { tuo: !!mioTurno }), gia: giaPassati(vm) });   // (tuo: «Il tuo posto…» o «Il posto di Paky…»)
-        if (S.vivo() && es.finito && vm.giocatori.length > 1) { terzo(S, gi, "🎉 " + es.nome + " ha finito le carte!", "Complimenti", "🎉"); await dorme(1500); viaTerzo(S); }
         return true;
       }
       if (R.mostrato !== kE) {
@@ -3893,7 +3895,7 @@
     var box = el("div", { class: "tl-esito tl-esito-t tl-sosp" + (molti ? " molti" : "") }, [
       nodoCarta(el, { anno: es.anno, titolo: es.titolo, cat: es.cat, cls: "corta" }),   // (🎰 il contatore, 14 dic 2026: verde o rossa solo alla fine)
       el("div", { class: "tl-verdetto " + (festaT ? "giusto" : "sbagliato"), text: verd }),
-      es.doppio ? el("div", { class: "tl-delta su", text: "🔥 Punti doppi!" }) : null,
+      es.doppio && festaT ? el("div", { class: "tl-delta su", text: "🔥 Punti doppi!" }) : null,   // (a chi ha sbagliato no: non ha preso niente)
       vicini.length ? el("div", { class: "tl-delta su", text: "🎯 Il più vicino: " + vicini.join(", ") }) : null,
       (!molti && !vicini.length && es.fatto) ? el("div", { class: "tl-desc-es", text: es.fatto }) : null
     ]);

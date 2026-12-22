@@ -5419,7 +5419,7 @@
     if (!await W.aspetta(function () { return P.SGAmiciOnline.online().length === 1; }, 5000)) no("Paky non vede Marco online");
     // Marco: Classifica → Amici → spegne l'interruttore
     if (!W.clicca(Mk, /Classifica/, ".home-amici")) no("Marco non trova «👥 Classifica»");
-    if (!await W.aspetta(function () { return W.clicca(Mk, /👥 Amici/, ".am-tab"); }, 3000)) no("non trovo la scheda «👥 Amici»");
+    if (!await W.aspetta(function () { return W.clicca(Mk, /👥 Amici/, ".cl-amici"); }, 3000)) no("nella Classifica non trovo «👥 Amici»");
     var chk = await W.aspetta(function () { return Mk.document.querySelector(".am-presenza input"); }, 3000);
     if (!chk || !chk.checked || !/Fatti vedere online dagli amici/.test(Mk.document.querySelector(".am-presenza").textContent)) no("nella scheda Amici non c'è «🟢 Fatti vedere online dagli amici» acceso");
     chk.click();

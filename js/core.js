@@ -1243,6 +1243,17 @@
   //      come i bot e la commessa; ogni telefono ne tiene una copia (sg-ordine-giochi) e la usa subito all'avvio, così la home
   //      non salta. I giochi che non sono nella lista (quelli nuovi) vanno in fondo, nell'ordine di sempre ----
   var ORDINE_K = "sg-ordine-giochi", ordineAttivo = null, ordineSalvatoA = 0;
+  // 👤 (22 dic 2026, il Cervello per il primo video su TikTok) L'ORDINE DI PARTENZA = l'ordine del proprietario di oggi, scritto qui.
+  //   Chi non ha mai ricevuto la sua scheda (l'ospite, che non legge Firebase, o un telefono nuovo nei primi istanti) vede subito questo:
+  //   la Mini Asta per prima, senza tessere che si spostano. L'ordine che il proprietario salva dopo continua a vincere per chi lo riceve
+  //   (profili); per gli ospiti vale questa lista finché non la si aggiorna qui. I giochi che non ci sono vanno in fondo, nell'ordine di sempre.
+  var ORDINE_PARTENZA = ["astafanta", "impostore", "scarabocchio", "timeline", "ordine", "prezzo", "quiz", "ruota", "balla", "memata"];   // (22 dic 2026: i primi 6 = il suo ordine di oggi; poi gli altri del lancio. Il proprietario: «hai il mio permesso per spostare i giochi»)
+  function ordineVale() { return ordineAttivo || ORDINE_PARTENZA; }
+  function idPartenza() {   // gli id di tutti i giochi nell'ordine di partenza (per «↩️ Ordine di partenza» e per riconoscerlo)
+    var pos = {}; ORDINE_PARTENZA.forEach(function (id, i) { pos[id] = i; });
+    return giochiReg.map(function (g, i) { return { id: g.id, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : ORDINE_PARTENZA.length + i, i: i }; })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.id; });
+  }
   function pulisciOrdine(l) {
     var visti = {};
     return (Array.isArray(l) ? l : []).filter(function (x) {
@@ -1266,7 +1277,7 @@
   //   visibili stanno chiusi in «🔜 Altri giochi in arrivo» (non giocabili). IL PAPPONE vede e gioca tutto come prima.
   //   Le etichette sulle tessere: LANCIO_TENDENZA («🔥 Di tendenza») e LANCIO_NOVITA («✨ Novità»). Per le prove: window.__lancio = true/false
   //   vince sull'interruttore. Tutto in docs/home.md (17 dic 2026)
-  var LANCIO = false;
+  var LANCIO = true;   // ACCESO il 22 dic 2026 (il proprietario: «la schermata nuova, quella con mini asta di tendenze, eccetera, la pubblichiamo per stasera prima dell'uscita del video»)
   var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata",
     "scopa", "scopa2v2", "scopone", "blackjack"];   // (17 dic 2026, il proprietario: «oltre ai giochi di punta possiamo metterci anche quelli di carte»; il Poker resta in arrivo finché non è sistemato: per metterlo in vista si aggiunge "poker" qui)
   var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
@@ -1277,16 +1288,16 @@
   // i giochi «in arrivo»: quelli visibili che col lancio non sono in vista (mai i nascosti), nell'ordine del proprietario
   function giochiInArrivo() {
     if (!lancioAcceso()) return [];
-    var pos = {}, n = ordineAttivo ? ordineAttivo.length : 0;
-    (ordineAttivo || []).forEach(function (id, i) { pos[id] = i; });
+    var ord = ordineVale(), pos = {}, n = ord.length;
+    ord.forEach(function (id, i) { pos[id] = i; });
     return giochiReg.map(function (g, i) { return { g: g, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : n + i, i: i }; })
       .filter(function (x) { return !giocoNascosto(x.g.id) && lancioFuori(x.g.id); })
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.g; });
   }
   function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
   function ordinaGiochi() {
-    var pos = {}, n = ordineAttivo ? ordineAttivo.length : 0;
-    (ordineAttivo || []).forEach(function (id, i) { pos[id] = i; });
+    var ord = ordineVale(), pos = {}, n = ord.length;
+    ord.forEach(function (id, i) { pos[id] = i; });
     var l = giochiReg.map(function (g, i) { return { g: g, k: Object.prototype.hasOwnProperty.call(pos, g.id) ? pos[g.id] : n + i, i: i }; }).filter(function (x) { return !giocoNascosto(x.g.id) && !lancioFuori(x.g.id); });
     // 🚀 col lancio i 10 nel loro ordine fisso (Mini Asta prima), poi LANCIO_ANCHE
     if (lancioAcceso()) l.forEach(function (x) { var a = LANCIO_GIOCHI.indexOf(x.g.id); x.k = a >= 0 ? a : LANCIO_GIOCHI.length + LANCIO_ANCHE.indexOf(x.g.id); });
@@ -1298,7 +1309,7 @@
   // un ordine nuovo (salvato qui o arrivato dalla scheda): [] o null = di partenza
   function usaOrdine(l) {
     l = pulisciOrdine(l);
-    if (l.join("|") === idGiochi(giochiReg).join("|")) l = [];   // (uguale a quello di partenza: è quello di partenza)
+    if (l.join("|") === idPartenza().join("|")) l = [];   // (uguale a quello di partenza: è quello di partenza)
     ordineAttivo = l.length ? l : null;
     try { if (l.length) localStorage.setItem(ORDINE_K, JSON.stringify(l)); else localStorage.removeItem(ORDINE_K); } catch (e) {}
     ordinaGiochi();
@@ -1382,7 +1393,7 @@
     annullaLungo();
     var s = schermata({ icona: "🧩", titolo: "Ordine dei giochi", sotto: "Trascina ⠿ · vale per tutti", indietro: function () { esci(); } });
     s.classList.add("og-sc");
-    var lista = el("div", { class: "og-lista", role: "list" }), righe = {}, firma0 = idGiochi(giochi).join("|"), partenza = idGiochi(giochiReg).join("|"), toccato = false;
+    var lista = el("div", { class: "og-lista", role: "list" }), righe = {}, firma0 = idGiochi(giochi).join("|"), partenza = idPartenza().join("|"), toccato = false;
     function attuale() { return [].map.call(lista.children, function (r) { return r.getAttribute("data-gioco"); }); }
     function riga(g) {
       var ic = el("span", { class: "og-ic", "aria-hidden": "true" }, [ el("span", { text: g.icona || "🎲" }) ]);
@@ -1491,7 +1502,7 @@
     } });
     var bPartenza = el("button", { class: "btn btn-fantasma og-partenza", type: "button", text: "↩️ Ordine di partenza", onclick: function () {
       chiediConferma("Rimettere l'ordine di partenza?", "I giochi tornano nell'ordine di sempre. Poi tocca «💾 Salva per tutti».", "↩️ Rimetti", function () {
-        toccato = true; metti(idGiochi(giochiReg)); lista.scrollTop = 0;
+        toccato = true; metti(idPartenza()); lista.scrollTop = 0;
       });
     } });
     s._contenuto.appendChild(lista);

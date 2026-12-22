@@ -9,6 +9,136 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 695,
+    data: "22 dicembre 2026",
+    titolo: "🔥 La prima schermata si fa bella",
+    descrizione: [
+      "In cima i giochi migliori: la Mini Asta del Fanta per prima, poi Il Quiz e L'Infiltrato «🔥 Di tendenza», e Parole in Codice e Memata «✨ Novità».",
+      "Sotto ci sono anche i giochi di carte: Scopa, Scopa 2 vs 2, Scopone e Black Jack.",
+      "In fondo, «🔜 Altri giochi in arrivo»: li sistemiamo per bene e tornano uno alla volta."
+    ]
+  },
+  {
+    v: 694,
+    data: "22 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: controllato da cima a fondo",
+    descrizione: [
+      "Nello spoglio non si capisce più in anticipo chi ha preso voti: tutte le righe sono uguali finché non esce il numero.",
+      "A fine mano le carte si vedono sempre tutte: prima chi toccava in fretta saltava la rivelazione.",
+      "A eliminazione si legge sempre a che giro siete e in quale giro è uscito ognuno, senza scritte tagliate.",
+      "Il foglio dei temi si vede bene anche alla prima partita."
+    ]
+  },
+  {
+    v: 693,
+    data: "22 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: i giochi veloci sempre puliti",
+    descrizione: [
+      "Se la stessa persona prenota due giochi veloci di fila, nel secondo gli altri non vedono più le lettere scritte nel primo, e chi scrive ha di nuovo il tasto «Rinuncio».",
+      "«Hai vinto» arriva solo dopo che la classifica ha svelato il vincitore: prima lo diceva in anticipo.",
+      "Sullo stesso telefono ognuno gioca col gettone che ha scelto.",
+      "I punti appena vinti si leggono senza coprire il totale."
+    ]
+  },
+  {
+    v: 692,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Classifica: tutto in una pagina sola",
+    descrizione: [
+      "⚽ «Classifica» nel menu ora ha tre sezioni in alto: Allenatori, Record e Trofei. Un tocco e cambi, senza più girare tra una schermata e l'altra.",
+      "📈 In Record trovi le migliori squadre della Mini Asta, della settimana o di sempre, di tutti o solo dei tuoi amici.",
+      "♾️ In Allenatori, sotto «Di sempre», restano i primi tre di ogni mese: i primi arrivano alla fine di dicembre.",
+      "👥 Gli amici hanno il loro tasto, in alto a destra: lì li cerchi, rispondi alle richieste e ti fai vedere online."
+    ]
+  },
+  {
+    v: 691,
+    data: "22 dicembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",
+    descrizione: [
+      "Sullo stesso telefono, a squadre, alla fine si legge chi ha vinto.",
+      "In 2 o in 3 l'avviso all'inizio non copre più i punteggi e l'orologio.",
+      "A squadre i nomi sotto i punti si vedono interi in altezza, e a pari merito nessuno viene preso in giro con «Fuori frequenza»."
+    ]
+  },
+  {
+    v: 690,
+    data: "22 dicembre 2026",
+    titolo: "☝️ Una parola sola: indizi che si leggono sempre bene",
+    descrizione: [
+      "Gli indizi lunghi stanno interi sulla carta oppure vanno a capo col trattino: in tanti, sui telefoni piccoli, restava una lettera da sola sotto.",
+      "Sotto le carte cancellate si legge sempre tutto il motivo: «doppione», «non vale» o «simili».",
+      "Indizi e risposte si vedono sempre in maiuscolo, comunque li scrivi.",
+      "In 3 giocatori chi indovina legge che gli indizi sono due a testa.",
+      "Chi arriva a partita cominciata legge subito «Entri al prossimo turno»."
+    ]
+  },
+  {
+    v: 689,
+    data: "22 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",
+    descrizione: [
+      "🛵 «Quanti italiani su 100 dormono col loro animale nel letto?»: arrivano 66 domande sulle abitudini degli italiani, con la colonna da 0 a 100.",
+      "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
+      "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
+      "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
+    v: 688,
+    data: "22 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
+    descrizione: [
+      "Mentre si scelgono le parole, il tasto indietro ti chiede se vuoi davvero lasciare la partita: prima uscivi subito, e in due finiva anche per l'altro.",
+      "A ogni turno riparti con la matita in mano: il secchiello rimasto acceso non ti colora più tutto il foglio al primo tocco.",
+      "Quando compare la parola svelata, niente le passa più sopra.",
+      "I colori della prima fila si vedono puliti, e i punti stanno sempre accanto al loro nome."
+    ]
+  },
+  {
+    v: 687,
+    data: "22 dicembre 2026",
+    titolo: "📜 La linea del tempo: il risultato si legge con calma",
+    descrizione: [
+      "Quando vi passate il telefono, il risultato non sparisce più dopo due secondi: resta finché non toccate «Avanti».",
+      "Sui telefoni piccoli il riquadro «Andava qui» si vede intero, e gli anni avanti Cristo stanno al centro della carta.",
+      "«Ha finito le sue carte» si legge una volta sola, senza un cartello sopra che copriva la scritta."
+    ]
+  },
+  {
+    v: 686,
+    data: "22 dicembre 2026",
+    titolo: "🍹 Indovina il Paese: indizi sempre al loro posto",
+    descrizione: [
+      "Due squadre sullo stesso telefono: dopo un errore adesso si vedono la distanza, la freccia e il nuovo indizio. Prima restava scritto «I vostri tentativi arrivano…».",
+      "Online vedi cosa sta scrivendo il tuo compagno in tutti e tre i tentativi, non solo nel primo.",
+      "I nomi lunghi, come Repubblica Dominicana, si leggono interi anche sui telefoni piccoli."
+    ]
+  },
+  {
+    v: 685,
+    data: "22 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: tutto più ordinato",
+    descrizione: [
+      "In pochi le scritte non diventano più enormi: notizia, risposte e classifica hanno la stessa misura che si giochi in 3 o in 8.",
+      "I nomi lunghi non coprono più le risposte, e «(tu)» in classifica si legge sempre.",
+      "Sullo stesso telefono la notizia e le risposte restano ferme quando compare il tasto, e in partita ognuno ha il gettone che ha scelto.",
+      "La risposta vera non si riconosce più dalla lettera maiuscola."
+    ]
+  },
+  {
+    v: 684,
+    data: "22 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: scritte che non si coprono",
+    descrizione: [
+      "L'indizio appena dato e «Tocca ai Rossi» compaiono sempre tra le squadre e le carte: sul telefono del capo coprivano il suo ruolo o la prima riga di parole.",
+      "«💭 Paky pensava a…» fa leggere tutte le parole anche sui telefoni piccoli, invece di «+1».",
+      "Nel mazzo Serata due parole quasi uguali, come LETTO e MERLETTO, non escono più insieme sullo stesso tabellone.",
+      "Con la chat aperta, il tasto indietro del telefono chiude la chat invece di chiederti se vuoi uscire.",
+      "In tutte le stanze il consiglio sulle reazioni non copre più quanti giocatori servono per cominciare."
+    ]
+  },
+  {
     v: 683,
     data: "22 dicembre 2026",
     titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
