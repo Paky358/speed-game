@@ -22,3 +22,4 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
   - «💭 Paky pensava a:»: se non ci sta, prima se ne va la battuta, poi il nome (c'è la faccia), e solo dopo le parole diventano «+1».
   - 59 «sorelle» nuove per le parole della Serata aggiunte il 16 dic (LETTO/MERLETTO, SBRONZA/SBORNIA…): prima potevano uscire sullo stesso tabellone.
   - Saletta (di tutti i giochi): il fumetto «Tocca il tuo avatar per le reazioni» aspetta che se ne vada la nota «Almeno N giocatori».
+  - Il tasto indietro del telefono con la chat aperta chiude la chat (`TOCCA_PER_CHIUDERE` in js/cuore/indietro.js); prima chiedeva di uscire dalla partita.

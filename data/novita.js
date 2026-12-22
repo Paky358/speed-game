@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 681,
+    data: "22 dicembre 2026",
+    titolo: "🕵️ Parole in Codice: scritte che non si coprono",
+    descrizione: [
+      "L'indizio appena dato e «Tocca ai Rossi» compaiono sempre tra le squadre e le carte: sul telefono del capo coprivano il suo ruolo o la prima riga di parole.",
+      "«💭 Paky pensava a…» fa leggere tutte le parole anche sui telefoni piccoli, invece di «+1».",
+      "Nel mazzo Serata due parole quasi uguali, come LETTO e MERLETTO, non escono più insieme sullo stesso tabellone.",
+      "Con la chat aperta, il tasto indietro del telefono chiude la chat invece di chiederti se vuoi uscire.",
+      "In tutte le stanze il consiglio sulle reazioni non copre più quanti giocatori servono per cominciare."
+    ]
+  },
+  {
     v: 680,
     data: "22 dicembre 2026",
     titolo: "👤 Il tuo nome c'è subito",

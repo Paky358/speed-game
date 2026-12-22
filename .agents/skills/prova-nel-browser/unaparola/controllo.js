@@ -150,9 +150,9 @@
     var base = W.__pfOpz, out = [], log = [];
     for (var i = 0; i < base.quali.length; i++) {
       try { Object.keys(W.BR.tel).forEach(function (n) { try { W.spegni(n); } catch (e) {} }); } catch (e) {} await W.dorme(1200); W.__pfLog = [];
-      try { out.push(base.quali[i].nome + ": " + await gioca(base.quali[i])); } catch (e) { out.push(base.quali[i].nome + " NO " + e.message); }
+      try { W.__pfOpz = base.quali[i]; out.push(base.quali[i].nome + ": " + (base.quali[i].scen ? await COPIONE.prova(base.quali[i].scen) : await gioca(base.quali[i]))); console.log("[pf] " + out[out.length - 1]); } catch (e) { out.push(base.quali[i].nome + " NO " + e.message); }
       log.push({ nome: base.quali[i].nome, log: W.__pfLog });
     }
-    W.__pfLog = log; return out.join("\n");
+    W.__pfOpz = base; W.__pfLog = log; return out.join("\n");
   } });
 })();

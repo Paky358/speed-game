@@ -3503,7 +3503,7 @@
       ".or-cart.ind .or-fascia .n{font-size:1.3rem}",
       // 💭 a fine turno, al posto dell'indizio (non copre le parole né i punteggi): le parole a cui pensava il capo
       ".or-pens{position:absolute;left:0;right:0;top:0;min-height:100%;box-sizing:border-box;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 10px;border-radius:14px;background:#fff;color:#1f1f1f;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18),inset 0 -3px var(--c,#1f1f1f);opacity:0;transform:scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}",
-      ".or-pens.su{opacity:1;transform:none}",
+      ".or-pens.su{opacity:1;transform:none}.or-ind-zona:has(>.or-pens.su)>.or-ind{opacity:0}",   // (la faccia di sotto spuntava sopra e sotto la riga)
       ".or-pens-tit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 5px;font-size:.84rem;line-height:1.2}.or-pens-tit .or-f{width:22px;height:22px;box-shadow:none}",
       ".or-pens-c{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-weight:900;font-size:.82rem;background:var(--c,#1f1f1f);color:#fff}.or-pens-c .or-sg{width:.7em;height:.7em}",
       ".or-pens-c.s0{background:" + F0 + "}.or-pens-c.s1{background:" + F1 + "}.or-pens-c.s2{background:" + F2 + "}.or-pens-c.segreta{background:#ebe7da;color:#6b6658}",
@@ -3731,7 +3731,8 @@
       if (imp.intendi !== false) x.push("🤔 Cosa intendevi?");
       var n = leggiGruppo(imp.gruppo).length;
       if (imp.usaMie !== false && (n || quanteDa(imp.quante) !== 5)) {   // (di partenza, senza parole dell'host, non lo dice: è la solita regola)
-        x.push("📝 parole vostre: " + nomeQuante(quanteDa(imp.quante)) + (n ? " (" + n + " dell'host + quelle di chi entra)" : ""));
+        var qv = quanteDa(imp.quante);   // (corta: «parole vostre: 10 per tabellone» nella saletta finiva coi puntini)
+        x.push((qv === "meta" ? "📝 metà parole vostre" : qv === "tutte" ? "📝 tutte le parole vostre" : "📝 " + qv + " parole vostre") + (n ? " (" + n + " dell'host + quelle di chi entra)" : ""));
       }
       return x.join(" · ");
     },
