@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 698,
+    data: "22 dicembre 2026",
+    titolo: "😂 Memata: controllato da cima a fondo",
+    descrizione: [
+      "Dopo il voto il meme resta fermo al suo posto: prima si ingrandiva e copriva la frase.",
+      "Le scritte nere si leggono bene in tutti i meme: in 51 erano una macchia.",
+      "Il meme della serata è più grande, e niente copre più il titolo.",
+      "Le frasi ripetute sotto il meme gli stanno attaccate."
+    ]
+  },
+  {
     v: 697,
     data: "22 dicembre 2026",
     titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
