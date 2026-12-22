@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 704,
+    data: "22 dicembre 2026",
+    titolo: "🖼️ Più spazio alle copertine",
+    descrizione: [
+      "🏷️ Sulle tessere dei giochi niente più categoria: le copertine si vedono meglio (le categorie restano nei filtri in alto)",
+      "🔥 «Di tendenza» e «Novità» più piccole, sempre nell'angolo",
+      "📱 Sui telefoni più stretti «Revel House» in alto resta su una riga, anche col tasto «Installa l'app»"
+    ]
+  },
+  {
     v: 703,
     data: "22 dicembre 2026",
     titolo: "🃏 Black Jack più chiaro",
