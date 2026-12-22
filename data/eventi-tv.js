@@ -49,7 +49,7 @@
     { anno: 2022, titolo: "Muore Piero Angela", fatto: "Con «Quark» e «Superquark» aveva spiegato la scienza a generazioni di italiani." },
     { anno: 1959, titolo: "Topo Gigio compare per la prima volta in TV", fatto: "Il topolino di gommapiuma creato da Maria Perego." },
     { anno: 1961, titolo: "Nasce il secondo canale della Rai", fatto: "Fino ad allora in Italia c'era un canale solo." },
-    { anno: 1977, titolo: "La Rai comincia a trasmettere a colori", fatto: "Molti altri Paesi europei lo facevano già da anni." },
+    { anno: 1977, titolo: "La Rai comincia a trasmettere a colori", fatto: "Dopo mesi di prove parte il servizio regolare: molti altri Paesi europei ce l'avevano già da anni." },
     { anno: 1977, titolo: "Debutta «Portobello» con Enzo Tortora", fatto: "Il mercatino della TV, col pappagallo che non voleva parlare." },
     { anno: 1979, titolo: "Nasce Rai 3", fatto: "La terza rete, con i telegiornali delle regioni." },
     { anno: 1982, titolo: "Debutta il «Maurizio Costanzo Show»", fatto: "Il talk show va avanti per moltissime puntate, da un teatro di Roma, il Parioli." },

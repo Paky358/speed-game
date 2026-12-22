@@ -104,7 +104,7 @@
     { anno: 1966, titolo: "In Italia torna l'ora legale ogni estate", fatto: "Da allora d'estate si spostano le lancette avanti di un'ora." },
     { anno: 1967, titolo: "Arriva il CAP, il codice postale", fatto: "Cinque numeri sulle buste per far arrivare prima la posta." },
     { anno: 1978, titolo: "Nasce il Servizio sanitario nazionale", fatto: "Medici e ospedali per tutti, pagati con le tasse." },
-    { anno: 1988, titolo: "Diventa obbligatoria la cintura di sicurezza in auto", fatto: "All'inizio solo davanti; quella dietro arriva qualche anno dopo." },
+    { anno: 1989, titolo: "Diventa obbligatoria la cintura di sicurezza in auto", fatto: "Dopo la legge scatta l'obbligo di allacciarla, ma solo sui sedili davanti: per quelli dietro arriva più tardi." },
     { anno: 1989, titolo: "Apre il primo IKEA in Italia", fatto: "A Cinisello Balsamo, vicino a Milano." },
     { anno: 2000, titolo: "Il casco diventa obbligatorio anche per i maggiorenni in motorino", fatto: "Fino ad allora bastava avere più di 18 anni per guidare senza." },
     { anno: 2005, titolo: "Finisce il servizio militare obbligatorio", fatto: "Niente più «naja» per i ragazzi: l'esercito diventa di volontari." },
