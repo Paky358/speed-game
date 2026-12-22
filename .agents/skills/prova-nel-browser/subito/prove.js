@@ -1,4 +1,4 @@
-// 👤 IL TUO NOME SUBITO (21 dic 2026 sera, v678; il proprietario: «quando cerchi una partita il tuo nome non esce subito»).
+// 👤 IL TUO NOME SUBITO (21 dic 2026 sera, v680; il proprietario: «quando cerchi una partita il tuo nome non esce subito»).
 // La rete finta ci mette 2 secondi a collegarsi: il mio gettone deve esserci dal primo disegno della schermata, e restare lo stesso
 // (stesso nodo, stesso posto) quando la rete risponde. ×1 (misura i millisecondi). Con W.__soloMisura = 1 misura e basta (versione di prima).
 //   sb1 Trova la partita · sb2 il link della Sala di un amico, poi il gioco lanciato nella Sala · sb3 il link di un gioco · sb4 codice sbagliato

@@ -178,7 +178,7 @@
       K.nodo = el("button", { class: "sl-torneo-corto", type: "button", onclick: function () { foglioTorneo(C, K.nodo.closest(".schermata"), true); } },
         [ K.tx, el("span", { class: "sl-tc-freccia", "aria-hidden": "true", text: "›" }) ]);
     }
-    K.nodo.style.visibility = T.finta ? "hidden" : "";   // (v678: chi sta entrando nella Sala tiene il posto della riga, così il suo nome non si sposta quando arriva)
+    K.nodo.style.visibility = T.finta ? "hidden" : "";   // (v680: chi sta entrando nella Sala tiene il posto della riga, così il suo nome non si sposta quando arriva)
     var cl = classificaT(T), tx;
     if (T.finito && cl.length) tx = "🏆 Serata finita · 👑 " + cl[0].nome + " " + cifre(cl[0].punti);
     else if (!T.n) tx = "🏆 Serata: ancora nessuna partita";
@@ -1667,7 +1667,7 @@
       indietro: function () { chiudiSalaOspite(); schermataHome(); } });
     salaG._msg = el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" });
     s._contenuto.appendChild(salaG._msg);
-    // 👤 (v678) subito la Sala col mio gettone; se la Sala non si trova, la schermata di prima con la scritta
+    // 👤 (v680) subito la Sala col mio gettone; se la Sala non si trova, la schermata di prima con la scritta
     var S = salaG;
     if (cuore.anteprimaSaletta(s, function () {
       return cuore.saletta(gSala(false, null, S.comp), { host: false, anteprima: true, codice: S.codice, link: linkSala(S.codice), sotto: "Codice " + S.codice, attesa: "Un attimo…", extra: salaSempre() && !S.elim ? [boxTorneoCorto({ finta: true, n: 0, nomi: [], punti: {} }, S)] : [],
