@@ -194,4 +194,48 @@
     if (esiti.some(function (e) { return /^NO/.test(e); })) A.no(esiti.join("\n"));
     return esiti.join(" · ");
   } });
+  // et1 (22 dic 2026, le etichette più piccole sulle tessere): la home degli ospiti (lancio acceso) e del proprietario a 412 e 360, in cima.
+  //      W.__pfOpz = { tag: "prima"|"dopo"|"senza-cat", senzaCat: true = le etichette di categoria tolte (solo per la foto) }
+  COPIONE.aggiungi("et1", { nome: "Etichette sulle tessere: foto della home a 412 e 360", fai: async function () {
+    var o = W.__pfOpz || {}, tag = o.tag || "foto", mis = [[412, 915], [360, 640]], misure = [];
+    for (var i = 0; i < mis.length; i++) {
+      var L = mis[i][0], Al = mis[i][1];
+      var G = await ospite("Osp" + L, L, Al, i * 900);
+      W.clicca(G, /Gioca/, ".bp-gioca"); await W.aspetta(function () { return tessere(G).length; }, 8000);
+      var P = await W.apriTel("Pap" + L, { x: i * 900 + L + 20, profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); misura("Pap" + L, L, Al, i * 900 + L + 20);
+      await W.aspetta(function () { return tessere(P).length; }, 8000);
+      [G, P].forEach(function (w) { var st = w.document.createElement("style"); st.textContent = ".sg-pillola{display:none!important}" + (o.senzaCat ? ".tessera[data-cat]::after{display:none!important}" : ""); w.document.head.appendChild(st); });
+      await W.dorme(1500); suCima(G); suCima(P); await W.dorme(300);
+      var e = G.document.querySelector(".home .tess-etich"), c = P.document.querySelector(".home .tessera[data-cat]");
+      if (e) { var r = e.getBoundingClientRect(); misure.push(L + " etichetta " + Math.round(r.width) + "x" + Math.round(r.height) + " " + G.getComputedStyle(e).fontSize); }
+      if (c) { var cs = P.getComputedStyle(c, "::after"); misure.push(L + " categoria " + cs.fontSize + " alta " + cs.height); }
+      await W.scatta("Osp" + L, "et-" + tag + "-ospite-" + L); await W.scatta("Pap" + L, "et-" + tag + "-proprietario-" + L);
+    }
+    return misure.join(" · ");
+  } });
+  // et2 (22 dic 2026, il Cervello: «Revel House» su una riga sola anche a 360 e 320 col tasto «Installa l'app»): ospite e profilo,
+  //      con e senza il tasto, a 320, 360 e 412. W.__pfOpz = { tag: "prima"|"dopo" }. Esito: righe del titolo, scorrimento di lato.
+  COPIONE.aggiungi("et2", { nome: "La testata della home: «Revel House» su una riga a 320, 360 e 412", fai: async function () {
+    var o = W.__pfOpz || {}, tag = o.tag || "foto", righe = [], tutto = true, n = 0;
+    var mis = [[320, 640], [360, 640], [412, 915]];
+    for (var i = 0; i < mis.length; i++) for (var chi = 0; chi < 2; chi++) for (var ins = 0; ins < 2; ins++) {
+      var L = mis[i][0], Al = mis[i][1], nome = (chi ? "Pro" : "Osp") + L + (ins ? "i" : "a"), x = (n++ % 4) * 430;
+      var app = !ins, prima = function (ww) { ww.__lancio = true; if (app) { var mm = ww.matchMedia.bind(ww); ww.matchMedia = function (q) { return /standalone/.test(q) ? { matches: true, addListener: function () {}, addEventListener: function () {} } : mm(q); }; } };
+      var w;
+      if (chi) { w = await W.apriTel(nome, { x: x, profilo: { nome: "IL PAPPONE", uid: "finto-pappone" }, prima: prima }); misura(nome, L, Al, x); }
+      else { w = await W.apriTel(nome, { x: x, profilo: false, prima: prima }); misura(nome, L, Al, x); await W.aspetta(function () { return w.document.querySelector(".bp-gioca"); }, 10000); W.clicca(w, /Gioca/, ".bp-gioca"); }
+      await W.aspetta(function () { return w.document.querySelector(".home .home-titolo"); }, 10000); await W.dorme(900); suCima(w);
+      var d = w.document, h = d.querySelector(".home .home-titolo"), b = d.querySelector(".home .ms-installa"), hero = d.querySelector(".home .home-hero");
+      var lh = parseFloat(w.getComputedStyle(h).lineHeight) || parseFloat(w.getComputedStyle(h).fontSize) * 1.05, r = h.getBoundingClientRect();
+      var nr = Math.round(r.height / lh), lato = d.scrollingElement.scrollWidth > w.innerWidth + 1 || hero.scrollWidth > hero.clientWidth + 1;
+      var sopra = b && b.getBoundingClientRect().left < r.right - 1;
+      var buono = nr === 1 && !lato && !sopra && (ins ? !!b : !b);
+      if (!buono) tutto = false;
+      righe.push(nome + ": " + nr + " riga/e, titolo " + w.getComputedStyle(h).fontSize + (b ? ", tasto " + Math.round(b.getBoundingClientRect().width) + "px " + w.getComputedStyle(b).fontSize : ", senza tasto") + (lato ? ", SCORRE DI LATO" : "") + (sopra ? ", SI TOCCANO" : "") + (buono ? "" : " ✗"));
+      await W.scatta(nome, "tt-" + tag + "-" + (chi ? "profilo" : "ospite") + "-" + L + (ins ? "-installa" : "-app"));
+      var fr = document.getElementById("tel-" + nome); if (fr) fr.remove();
+    }
+    if (tag === "dopo") ok(tutto, righe.join(" · ")); else nota(righe.join(" · "));
+    return righe.join(" · ");
+  } });
 })();

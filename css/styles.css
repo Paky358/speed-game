@@ -3662,9 +3662,9 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .oro:is(.home, .scelta-giochi) .tessera .info .meta{ color:var(--c, var(--o-oro-testo)); font-weight:700; font-size:.78rem; }
 .oro .tessera .info .meta .emo{ --emo-tinta:currentColor; }
 /* la targhetta della categoria, in alto a sinistra sulla foto */
-.oro:is(.home, .scelta-giochi) .tessera[data-cat]:not([data-cat=""])::after{ display:flex; position:absolute; z-index:4; top:9px; left:9px; margin:0; padding:3px 9px 3px 21px;
-  border-radius:99px; font-size:.68rem; font-weight:600; line-height:1.4; color:#fff; letter-spacing:0; opacity:1;
-  background:radial-gradient(circle at 11px 50%, var(--c) 0 3.5px, transparent 4px), rgba(9,11,22,.74);
+.oro:is(.home, .scelta-giochi) .tessera[data-cat]:not([data-cat=""])::after{ display:flex; position:absolute; z-index:4; top:8px; left:8px; margin:0; padding:2px 8px 2px 18px;
+  border-radius:99px; font-size:.6rem; font-weight:600; line-height:1.3; color:#fff; letter-spacing:0; opacity:1;   /* (22 dic 2026: più piccola, il proprietario «così è un po' più in risalto alle belle immagini»; .6rem = la scritta piccola più piccola dell'app) */
+  background:radial-gradient(circle at 9.5px 50%, var(--c) 0 3px, transparent 3.5px), rgba(9,11,22,.74);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
 .oro:is(.home, .scelta-giochi) .tessera[data-cat="carte"]::after{ content:"Carte"; }
 .oro:is(.home, .scelta-giochi) .tessera[data-cat="sfida"]::after{ content:"1 contro 1"; }
@@ -4220,6 +4220,20 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .oro.home.home-menu-sotto .ms-installa{ flex:0 0 auto; display:flex; align-items:center; min-height:44px; padding:0 14px; border:0; border-radius:99px;
   font:700 .86rem var(--o-tit); color:#fff; background:rgba(224,34,90,.18); box-shadow:inset 0 0 0 1.5px #e0225a; white-space:nowrap; }
 .oro.home .ms-installa .emo{ --emo-tinta:#fff; --emo-col:#fff; margin-right:6px; }
+/* (22 dic 2026, il Cervello: a 360 col tasto «Installa l'app» «House» andava a capo sotto l'icona) «Revel House» sempre su una riga:
+   sotto i 400 px il tasto un po' più stretto e la scritta un filo più piccola; a 412 e sul computer non cambia niente */
+@media (max-width:400px){
+  .oro.home.home-menu-sotto .home-hero{ gap:8px; }
+  .oro.home.home-menu-sotto .home-titolo{ white-space:nowrap; min-width:0; }
+  .oro.home.home-menu-sotto .home-hero:has(.ms-installa) .home-titolo{ font-size:1.45rem; }
+  .oro.home.home-menu-sotto .ms-installa{ padding:0 11px; font-size:.8rem; }
+  .oro.home .ms-installa .emo{ margin-right:5px; }
+}
+@media (max-width:345px){
+  .oro.home.home-menu-sotto .home-hero:has(.ms-installa) .home-titolo{ font-size:1.25rem; }
+  .oro.home.home-menu-sotto .ms-installa{ padding:0 10px; font-size:.74rem; }
+  .oro.home .ms-installa .emo{ margin-right:4px; }
+}
 
 /* 📦 «Arriva il gioco…»: la prima volta un gioco si scarica (js/cuore/scarica.js). Solo transform/opacity nelle animazioni */
 .schermata.arriva-gioco .contenuto{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; min-height:40vh; }
@@ -5140,8 +5154,8 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 /* 🚀 (17 dic 2026) LA PRIMA SCHERMATA PER IL LANCIO (interruttore LANCIO in js/core.js; docs/home.md): le etichette in alto a destra sulle
    tessere («🔥 Di tendenza», «✨ Novità», «🔜 In arrivo») e la sezione chiusa «🔜 Altri giochi in arrivo» sotto i giochi. Con LANCIO spento
    niente di questo compare: la home è quella di prima. */
-.tess-etich{ position:absolute; z-index:5; top:9px; right:9px; display:flex; align-items:center; gap:3px; padding:3px 8px; border-radius:99px; pointer-events:none;
-  font-size:.66rem; font-weight:700; line-height:1.4; letter-spacing:0; white-space:nowrap; color:var(--o-testo, #fff);
+.tess-etich{ position:absolute; z-index:5; top:8px; right:8px; display:flex; align-items:center; gap:2px; padding:2px 7px; border-radius:99px; pointer-events:none;   /* (22 dic 2026: più piccola, come la categoria) */
+  font-size:.6rem; font-weight:700; line-height:1.3; letter-spacing:0; white-space:nowrap; color:var(--o-testo, #fff);
   background:linear-gradient(rgba(9,11,22,.72), rgba(9,11,22,.72)); box-shadow:inset 0 0 0 1px var(--c-etich, rgba(255,255,255,.2)), 0 4px 12px rgba(0,0,0,.35); }
 .tess-etich.tendenza{ --c-etich:var(--o-oro-chiaro, #ff9a4a); color:var(--o-oro-chiaro, #ff9a4a); }
 .tess-etich.novita{ --c-etich:var(--o-ambra, #ffb547); color:var(--o-ambra, #ffb547); }
@@ -5166,6 +5180,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 @media (prefers-reduced-motion:reduce){ .arrivo-msg, .arrivo-freccia{ transition:none; } }
 /* dove c'è l'etichetta in alto a destra (🔥 / ✨ / 🔜) la categoria in alto a sinistra non c'è: sulle tessere strette si toccherebbero */
 .oro:is(.home, .scelta-giochi) .griglia-giochi:not(.tess-righe) .tessera.con-etich[data-cat]:not([data-cat=""])::after{ display:none; }
+/* (22 dic 2026, il proprietario: «facciamo senza le categorie attorno, lasciamo solamente il di tendenza più piccolo come l'hai fatto, vai»)
+   sulle tessere della prima schermata niente targhetta della categoria (Festa, Quiz & parole, Carte…): le categorie sono nei filtri in alto;
+   restano solo «Di tendenza», «Novità» e «In arrivo». Ospiti e profili, telefono e computer */
+.oro.home .griglia-giochi:not(.tess-righe) .tessera[data-cat]::after{ display:none; }
 
 /* =========================================================
    🏆 LA CLASSIFICA DEGLI ALLENATORI (19 dic 2026, js/cuore/allenatori.js): i colori dei dieci gradini (solo qui, nelle variabili),

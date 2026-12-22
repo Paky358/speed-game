@@ -9,12 +9,17 @@
    Ogni telefono scrive i suoi punti, una volta per partita (id).
    I DATI
    - nel profilo (privato): allenatori.<gioco> = { m: "2026-12" il mese, p punti, n partite del mese, s partite di protezione
-     rimaste dopo una promozione, u: gli id delle ultime 20 partite contate (testi), x il gradino più alto del mese }
+     rimaste dopo una promozione, u: gli id delle ultime 20 partite contate (testi), x il gradino più alto del mese,
+     c l'ultimo mese chiuso in cui ha giocato: { m, p, n } }
    - nella scheda pubblica (la leggono tutti, la scrive solo lui: le regole di Firebase di oggi): al_<gioco> = mese×100.000 + punti
      (un campo solo per tutti i mesi: Firestore lo mette in fila da solo, la lettura prende solo il mese) e alx_<gioco> =
      { m: 202612, n partite } per scartare i numeri impossibili.
+   - 🔒 (22 dic 2026) IL MESE CHIUSO RESTA: quel campo solo si copre alla prima partita del mese nuovo, e chi era sul podio spariva da «Di
+     sempre». Ora ogni partita scrive nella scheda anche la copia dell'ultimo mese chiuso in cui ha giocato: alm_<gioco>_<202612> = punti e
+     aln_<gioco>_<202612> = partite (campi a parte: la regola di Firebase non cambia). L'albo legge tutti e due: chi non ha più rigiocato
+     ha ancora il campo di sempre, chi ha rigiocato ha la copia.
    - la classifica: i primi N_CLASSIFICA (10) del mese (N letture, tenute TIENI_MS) più la mia riga; il mio posto, se sono più giù, fino a N_SOPRA
-     letture; decimo(gioco): i punti del decimo del mese, subito, da quello che c'è in memoria (per i Bot di «Trova la partita»); l'albo d'oro: i primi 3 di ogni mese chiuso (3 letture a mese, tenute sul telefono per sempre).
+     letture; decimo(gioco): i punti del decimo del mese, subito, da quello che c'è in memoria (per i Bot di «Trova la partita»); l'albo d'oro: i primi 3 di ogni mese chiuso (circa 6 letture a mese, tenute sul telefono per sempre).
    L'INTERRUTTORE ALLENATORI: "proprietario" = la vede e la usa solo IL PAPPONE (per tutti gli altri l'app è quella di prima),
    "tutti", false = spenta. Gli stemmi dei gradini li fa Gemini (carte/allenatori/stemma-<n>.webp): finché STEMMI_FOTO è false
    c'è lo scudetto disegnato col CSS (.al-stemma).
@@ -94,9 +99,9 @@
   function stato(gioco) {
     var M = meseDi(ora()), a = grezzo(gioco);
     if (!a || !a.m) return { m: M, p: 0, n: 0, s: 0, u: [], x: 0 };
-    var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0 };
+    var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0, c: a.c && a.c.m ? a.c : null };
     var passati = mesiTra(st.m, M);
-    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g }; }
+    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g, c: st.n ? { m: st.m, p: st.p, n: st.n } : st.c }; }   // (c: il mese che si chiude)
     return st;
   }
   // il mio gradino come lo vuole chi disegna: { g, nome, sigla, p, manca, prossimo, perc, n }
@@ -151,6 +156,7 @@
       if (g1 < g0 && (g0 <= SCUDO_GRADI || st.s > 0)) { np = GRADI[g0].soglia; g1 = g0; protetto = true; }   // 🛡️ la protezione
       s = g1 > g0 ? SCUDO_PARTITE : Math.max(0, st.s - 1);
       var nuovo = { m: st.m, p: np, n: st.n + 1, s: s, u: st.u.concat(id ? [id] : []).slice(-20), x: Math.max(st.x || 0, g1) };
+      if (st.c) nuovo.c = st.c;   // 🔒 il mese chiuso: si riscrive uguale a ogni partita (se una scrittura non passa, ci pensa la prossima)
       var esito = { gioco: gioco, id: id, posto: posto, posti: posti, uscito: !!o.uscito, prima: { p: st.p, g: g0 }, dopo: { p: np, g: g1 },
         delta: np - st.p, su: g1 > g0, giu: g1 < g0, protetto: protetto, mese: st.m };
       if (id) { F[gioco + "|" + id] = esito; var ks = Object.keys(F); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(function (k) { delete F[k]; }); scriviL(K_FATTE, F); }
@@ -164,6 +170,7 @@
     if (P) { P.allenatori = P.allenatori || {}; P.allenatori[gioco] = nuovo; }   // (subito nel profilo che ho in mano)
     try { if (N.salvaAllenatori) N.salvaAllenatori(gioco, nuovo); } catch (e) {}
     var campi = {}; campi["al_" + gioco] = numMese(nuovo.m) * 100000 + Math.min(99999, nuovo.p); campi["alx_" + gioco] = { m: numMese(nuovo.m), n: nuovo.n };
+    if (nuovo.c) { var kc = gioco + "_" + numMese(nuovo.c.m); campi["alm_" + kc] = Math.min(99999, nuovo.c.p); campi["aln_" + kc] = nuovo.c.n; }   // 🔒 la copia del mese chiuso
     campi.al_t = { __ora: 1 };   // l'ora del server: la regola di Firebase contro chi bara la vuole a ogni cambio di punti (docs/giochi/astafanta-classifica.md)
     try {
       if (N.scriviScheda) N.scriviScheda(campi).then(function () { scriviL(K_RIFIUTO, 0); }, function (e) {
@@ -237,8 +244,10 @@
       return vale && typeof d.v === "number" ? d.v : null;
     } catch (e) { return null; }
   }
-  // l'albo d'oro: i primi 3 dei mesi chiusi (dal più recente), tenuti sul telefono (un mese chiuso non cambia più)
-  var K_ALBO = "sg-allenatori-albo";
+  // l'albo d'oro: i primi 3 dei mesi chiusi (dal più recente), tenuti sul telefono (un mese chiuso non cambia più).
+  // 🔒 (22 dic 2026) si leggono in due posti: il campo di sempre (chi dopo quel mese non ha più giocato) e la copia del mese chiuso (chi ha
+  // rigiocato, e il campo di sempre l'ha coperto). Il primo giorno del mese nuovo il podio non si tiene ancora: può arrivare un'ultima scrittura.
+  var K_ALBO = "sg-allenatori-albo2";
   function albo(gioco) {
     gioco = gioco || "astafanta";
     var G = GIOCHI[gioco], M = meseDi(ora()), mesi = [], N = window.SGNube;
@@ -249,16 +258,28 @@
       if (A[k]) return Promise.resolve({ m: m, righe: A[k] });
       if (!N || !N.classificaCampo) return Promise.resolve({ m: m, righe: null });
       var L = limiti(m);
-      return N.classificaCampo("al_" + gioco, N_ALBO, { min: L.min, max: L.max, pagine: 1, valido: function (x) { return !!rigaPassata(x, gioco, m); } }).then(function (l) {
-        var r = l.map(function (x) { return rigaPassata(x, gioco, m); }).filter(Boolean).slice(0, N_ALBO);
-        A[k] = r; scriviL(K_ALBO, A); return { m: m, righe: r };
-      }, function () { return { m: m, righe: null }; });
+      function leggi(campo, min, max, fa) {
+        return N.classificaCampo(campo, N_ALBO, { min: min, max: max, pagine: 2, valido: function (x) { return !!fa(x, gioco, m); } }).then(function (l) { return l.map(function (x) { return fa(x, gioco, m); }).filter(Boolean); });
+      }
+      return Promise.all([ leggi("al_" + gioco, L.min, L.max, rigaPassata), leggi("alm_" + gioco + "_" + numMese(m), 0, 99999, rigaCopia) ]).then(function (d) {
+        var r = d[0].concat(d[1]).sort(function (a, b) { return b.p - a.p || (a.uid < b.uid ? 1 : -1); }).slice(0, N_ALBO);   // (a pari punti l'ordine di Firestore: lo stesso su tutti i telefoni)
+        if (mesiTra(m, M) > 1 || partiRoma(ora()).day > 1) { A[k] = r; scriviL(K_ALBO, A); }
+        return { m: m, righe: r };
+      }).catch(function () { return { m: m, righe: null }; });
     }));
   }
   function rigaPassata(x, gioco, m) {
-    var v = +x["al_" + gioco], mm = Math.floor(v / 100000), p = v - mm * 100000, info = x["alx_" + gioco] || {}, n = +info.n || 0;
-    if (mm !== numMese(m) || +info.m !== mm || n < 1 || p > GRADI[GRADI.length - 1 - GIU_MESE].soglia + MAX_PUNTI * n || n > MAX_PARTITE_GIORNO * 31) return null;
-    return { nome: x.nome, gettone: x.gettone || null, emoji: x.emoji, p: p, g: gradoDi(p) };
+    var v = +x["al_" + gioco], mm = Math.floor(v / 100000), info = x["alx_" + gioco] || {};
+    return mm === numMese(m) && +info.m === mm ? rigaMese(x, v - mm * 100000, +info.n || 0) : null;
+  }
+  // la copia del mese chiuso: vale solo se il campo di sempre non è più di quel mese (se lo è, conta quello, che Firebase protegge)
+  function rigaCopia(x, gioco, m) {
+    var k = gioco + "_" + numMese(m);
+    return Math.floor(+x["al_" + gioco] / 100000) > numMese(m) ? rigaMese(x, +x["alm_" + k], +x["aln_" + k] || 0) : null;
+  }
+  function rigaMese(x, p, n) {   // (null = un numero impossibile)
+    if (!(p >= 0) || n < 1 || p > GRADI[GRADI.length - 1 - GIU_MESE].soglia + MAX_PUNTI * n || n > MAX_PARTITE_GIORNO * 31) return null;
+    return { uid: x.uid || "", nome: x.nome, gettone: x.gettone || null, emoji: x.emoji, p: p, g: gradoDi(p) };
   }
 
   // =========================================================
