@@ -189,7 +189,7 @@
 
   // ===================== up1: le regole =====================
   COPIONE.aggiungi("up1", { nome: "Una parola sola: regole senza grafica, parole, riassunto, impostazioni fuori pagina", fai: async function () {
-    var w = await W.apriTel("Paky", { x: 0 }), U = w.__unaparola, g = null;
+    var w = await W.apriTel("Paky", { x: 0 }), g = null; if (w.SG.scaricaGioco) await w.SG.scaricaGioco("unaparola"); var U = w.__unaparola;
     if (!U) no("non vedo le regole (window.__unaparola)");
     var ok = function (c, m) { if (!c) no(m); };
     // doppioni e normalizzazione

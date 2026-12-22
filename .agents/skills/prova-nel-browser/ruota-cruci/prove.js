@@ -191,7 +191,7 @@
     await W.dorme(500);
     var tempo = vm(C).tempoTot, tabR = vm(C).tab, R = Gw.__RUOTA;
     if (tempo !== R.tempoCruci(tabR)) no("il tempo per scrivere è " + tempo + " (doveva essere " + R.tempoCruci(tabR) + ")");
-    if (!/scrivi TUTTE le parole/.test(Gw.document.body.innerText)) no("Giulia non legge «scrivi TUTTE le parole»");
+    if (!/scrivi TUTTE le parole/i.test(Gw.document.body.innerText)) no("Giulia non legge «scrivi TUTTE le parole»");
     var frase = Q().frase;
     // le prime lettere: il cursore va lungo la parola 1 e chi guarda le vede dal vivo
     if (!await scriviTutto(Gw, frase, tabR, R)) no("Giulia non riesce a scrivere");

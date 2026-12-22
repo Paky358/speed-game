@@ -756,9 +756,10 @@
   function aggiorna(ui, vm, cb) {
     var ruolo = ruoloDi(vm, cb), coop = vm.stile === "insieme";
     var aspetto = (vm.prossimi || []).some(function (p) { return p.id === cb.myId; });
-    var info = (aspetto ? "✋ Entri al prossimo turno · " : ruolo === "guarda" && !trova(vm, cb.myId) ? "👀 Guardi · " : "") +
+    var info = (ruolo === "guarda" && !trova(vm, cb.myId) ? "👀 Guardi · " : "") +
       (coop ? "🤝 Parola " + Math.min(vm.coop.tot, vm.coop.fatte + (vm.passo === "esito" ? 0 : 1)) + " di " + vm.coop.tot + " · ⭐ " + vm.coop.punti
         : "Giro " + vm.giro + " di " + vm.giri) + " · 🎯 " + nomeVm(vm, vm.chi, cb);
+    if (aspetto) info = "✋ Entri al prossimo turno";   // (da solo: col giro e il nome finiva coi puntini; chi indovina lo dice la riga sotto la parola)
     setTx(ui.info, info);
     chips(ui, vm, cb, coop);
     // la parte del turno si ricostruisce solo quando cambia il momento (o il mio ruolo, o dopo una ripresa)
@@ -810,13 +811,39 @@
   function setCarta(c, o) {
     var cl = "up-carta " + (o.stato || "coperta") + (o.tocca ? " tocca" : "") + (o.sel ? " sel" : "") + (o.stella ? " stella" : "") + (o.extra ? " " + o.extra : "");
     if (c.className.replace(/ (gira|boom)/g, "") !== cl) c.className = cl + (/ gira/.test(c.className) ? " gira" : "") + (/ boom/.test(c.className) ? " boom" : "");
-    setTx(c.children[0], o.w || ""); setTx(c.children[1], o.a || ""); setTx(c.children[2], o.b || "");
+    setTx(c.children[0], o.w || ""); etichetta(c.children[1], o.a || ""); setTx(c.children[2], o.b || "");
+    if (o.stato === "aperta" || o.stato === "canc") staInRiga(c.children[0]);
+  }
+  // sotto la carta «Cometa Golosa · doppione»: se non ci sta si accorcia il nome, mai la nota (22 dic 2026)
+  function etichetta(n, tx) {
+    if (n.textContent === tx) return;
+    var i = tx.lastIndexOf(" · "), d = n.ownerDocument; n.textContent = i < 0 ? tx : "";
+    if (i >= 0) [["n", tx.slice(0, i)], ["q", tx.slice(i)]].forEach(function (p) { var x = d.createElement("span"); x.className = p[0]; x.textContent = p[1]; n.appendChild(x); });
+  }
+  // una parola lunga non si spezza a caso (INTERNAZIONA-LE): prima perde lo spazio tra le lettere, poi scende fino alla misura delle
+  // altre carte (1.02rem, mai sotto), e se ancora non ci sta va a capo col trattino, a una sillaba
+  function staInRiga(w) {
+    var W = w.parentNode.clientWidth - 11, tx = w.textContent; if (!W || w._mis === tx + W) return; w._mis = tx + W;
+    w.style.cssText = ""; var cs = getComputedStyle(w), max = parseFloat(cs.fontSize), min = Math.min(max, 1.02 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    w.style.whiteSpace = "nowrap"; w.style.display = "inline-block";
+    function largo() { return w.offsetWidth; }
+    if (largo() > W) { w.style.letterSpacing = "0"; for (var m = max; largo() > W && m > min;) { m = Math.max(min, m - 0.5); w.style.fontSize = m + "px"; } }
+    var entra = largo() <= W; w.style.whiteSpace = ""; w.style.display = "";
+    if (!entra && !/[\s\u00AD]/.test(tx)) {
+      var meta = tx.length / 2, taglio = 0; for (var i = 3; i < tx.length - 3; i++) if (/[aeiouàèéìòù][^aeiouàèéìòù][aeiouàèéìòù]/i.test(tx.slice(i - 1, i + 2)) && Math.abs(i - meta) < Math.abs(taglio - meta)) taglio = i;
+      var pezzi = taglio ? [tx.slice(0, taglio), tx.slice(taglio)] : [tx];
+      w.style.whiteSpace = "nowrap"; w.style.display = "inline-block";
+      var lungo = pezzi.some(function (p) { w.textContent = p + "-"; return largo() > W; });   // (STRAORDI-NARIAMENTE in 10 a 360: la seconda metà non ci sta, si aggiungono le altre sillabe)
+      w.style.whiteSpace = ""; w.style.display = "";
+      if (lungo) pezzi = tx.replace(/([aeiouàèéìòù])(?=[^aeiouàèéìòù][aeiouàèéìòù])/gi, "$1|").split("|").reduce(function (a, p, i, l) { if (a.length && (a[a.length - 1].length < 3 || (i === l.length - 1 && p.length < 3))) a[a.length - 1] += p; else a.push(p); return a; }, []);
+      w.textContent = pezzi.join("\u00AD"); w._mis = w.textContent + W;
+    }
   }
   // com'è una carta indizio già girata (x: { id, canc, gr, testo })
   function infoCarta(vm, lista, x, cb, tutto) {
     var nomeDi = function (id) { return nomeVm(vm, id, cb); };
     if (!x.canc) return { stato: "aperta", w: x.testo || "", a: nomeDi(x.id) };
-    var nota = x.canc === "nonvale" ? "🚫 non vale" : x.canc === "simile" ? "🤝 si somigliano" : "💥 doppione";
+    var nota = x.canc === "nonvale" ? "non vale" : x.canc === "simile" ? "si somigliano" : "doppione";
     return { stato: "canc", w: tutto && x.testo ? x.testo : (x.canc === "nonvale" ? "🚫" : "💥"), a: tutto && x.testo ? nomeDi(x.id) + " · " + nota : nomeDi(x.id) + " · " + nota };
   }
   function dopoUi(ui, ms, fn) {
@@ -837,7 +864,7 @@
           puf();
           if (x.gr != null && !detti[x.canc + x.gr]) {
             detti[x.canc + x.gr] = 1;
-            var nomi = nomiGruppo(lista, x.gr, function (id) { return nomeVm(vm, id, cb); });
+            var nomi = nomiGruppo(lista, x.gr, function (id) { return nomeVm(vm, id, cb); }).replace(/(, | e )Tu(?=$|, | e )/, "$1tu");
             avviso(x.canc === "simile" ? "🤝 " + nomi + ": quasi uguali!" : /,| e /.test(nomi) ? "💥 " + nomi + ": stessa idea!" : "💥 " + nomi + ": due volte uguale!");
           } else if (x.canc === "nonvale") avviso("🚫 " + nomeVm(vm, x.id, cb) + ": non vale!");
         } else tic(620 + i * 40);
@@ -854,7 +881,7 @@
   // ✍️ si scrive l'indizio (chi indovina aspetta)
   FASI.scrivi = function (ui, vm, cb, ruolo) {
     var el = ui.t.el, nomeChi = nomeVm(vm, vm.chi, cb), q = vm.doppio ? 2 : 1, pal;
-    if (ruolo === "indovina") pal = parolaCarta(ui, "❓", "Indovini tu! Gli altri scrivono un indizio di una parola sola…");
+    if (ruolo === "indovina") pal = parolaCarta(ui, "❓", vm.doppio ? "Indovini tu! Gli altri scrivono due indizi a testa, una parola ciascuno…" : "Indovini tu! Gli altri scrivono un indizio di una parola sola…");
     else pal = parolaCarta(ui, "…", ruolo === "scrive" ? (vm.doppio ? "Scrivi DUE indizi per " + nomeChi + " (una parola ciascuno)" : "Scrivi un indizio per " + nomeChi + ": una parola sola") : "👀 La parola che deve indovinare " + nomeChi);
     var slots = [];
     (vm.scrittori || []).forEach(function (id) { for (var n = 0; n < q; n++) slots.push({ id: id, n: n }); });
@@ -881,7 +908,7 @@
     }
     function rigaScrivi(n, w, sg) {
       if (w) {
-        return el("div", { class: "up-fatto" }, [el("span", { text: "✅ «" + w + "»" }),
+        return el("div", { class: "up-fatto" }, [el("span", { text: "✅ «" + w.toUpperCase() + "»" }),
           el("button", { class: "up-cambia", type: "button", text: "✏️ Cambia", onclick: function () { var l = cb.mie[vm.sk] || []; l[n] = null; stati[n] = null; cb.cambia = n; zonaScrivi(); } })]);
       }
       var inp = el("input", { type: "text", class: "up-input", maxlength: String(LUNGO), placeholder: q > 1 ? (n ? "Secondo indizio" : "Primo indizio") : "Il tuo indizio", autocomplete: "off", autocapitalize: "characters", enterkeyhint: "send", spellcheck: "false" });
@@ -956,7 +983,7 @@
       (v.indizi || []).forEach(function (x, i) {
         if (!carte[i]) return;
         if (!vede || !testi) { setCarta(carte[i], { stato: "coperta", w: "🔍", a: nomeVm(v, x.id, cb) }); return; }
-        var o = { stato: x.canc ? "canc" : "aperta", w: testi[i] || "", a: nomeVm(v, x.id, cb) + (x.canc === "nonvale" ? " · 🚫 non vale" : x.canc === "doppio" ? " · 💥 doppione" : x.canc === "simile" ? " · 🤝 simili" : ""),
+        var o = { stato: x.canc ? "canc" : "aperta", w: testi[i] || "", a: nomeVm(v, x.id, cb) + (x.canc === "nonvale" ? " · non vale" : x.canc === "doppio" ? " · doppione" : x.canc === "simile" ? " · simili" : ""),
           tocca: ruolo === "scrive" && (!x.canc || x.canc === "simile"), sel: sel === i };
         setCarta(carte[i], o);
       });
@@ -1009,7 +1036,7 @@
       function stato() {
         var r = cb.risp && cb.risp.k === vm.k ? cb.risp : null;
         inp.disabled = b.disabled = pas.disabled = !!r;
-        setTx(detto, r ? (r.w ? "🗣️ Hai detto «" + r.w + "»…" : "🤷 Hai passato…") : "");
+        setTx(detto, r ? (r.w ? "🗣️ Hai detto «" + r.w.toUpperCase() + "»…" : "🤷 Hai passato…") : "");
       }
       b.addEventListener("click", function () { var w = inp.value.trim(); if (!w) { inp.focus(); return; } manda(w); });
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var w = inp.value.trim(); if (w) manda(w); } });
@@ -1031,7 +1058,7 @@
   FASI.risposta = function (ui, vm, cb, ruolo) {
     var el = ui.t.el, nomeChi = ruolo === "indovina" ? "Tu" : nomeVm(vm, vm.chi, cb);
     ui.palco.classList.add("suspense");
-    var bolla = el("div", { class: "up-bolla", text: vm.passato ? (vm.saltato ? "📶 Turno saltato" : "🤷 " + (ruolo === "indovina" ? "Hai passato" : nomeChi + " passa")) : "🗣️ «" + (vm.risposta || "") + "»" });
+    var bolla = el("div", { class: "up-bolla", text: vm.passato ? (vm.saltato ? "📶 Turno saltato" : "🤷 " + (ruolo === "indovina" ? "Hai passato" : nomeChi + " passa")) : "🗣️ «" + (vm.risposta || "").toUpperCase() + "»" });
     var esito = el("div", { class: "up-verdetto" });
     var w = el("div", { class: "up-parola piccola nascosta", text: vm.parola || "" });
     ui.palco.appendChild(el("div", { class: "up-sotto", text: vm.passato ? "" : (ruolo === "indovina" ? "Hai detto:" : nomeChi + " dice:") }));
@@ -1069,7 +1096,7 @@
   FASI.esito = function (ui, vm, cb, ruolo) {
     var el = ui.t.el, coop = vm.stile === "insieme", nomeChi = nomeVm(vm, vm.chi, cb), tu = ruolo === "indovina";
     var testa = vm.saltato ? "📶 " + nomeChi + " è uscito: turno saltato" : vm.giusta ? "✅ " + (tu ? "Hai indovinato!" : nomeChi + " ha indovinato!")
-      : vm.passato ? "🤷 " + (tu ? "Hai passato" : nomeChi + " ha passato") : "❌ " + (tu ? "Hai detto" : nomeChi + " ha detto") + " «" + (vm.risposta || "") + "»";
+      : vm.passato ? "🤷 " + (tu ? "Hai passato" : nomeChi + " ha passato") : "❌ " + (tu ? "Hai detto" : nomeChi + " ha detto") + " «" + (vm.risposta || "").toUpperCase() + "»";
     var sotto = coop ? "🤝 Squadra: " + vm.coop.punti + " punti · " + Math.max(0, vm.coop.tot - vm.coop.fatte) + " parole rimaste" + (vm.persa ? " · 💸 persa anche «" + vm.persa + "»" : "")
       : vm.giusta ? "+3 a " + (tu ? "te" : nomeChi) + " · +1 a ogni indizio rimasto" + (vm.stella != null ? " · ⭐ +2" : "") : "Nessun punto questa volta";
     ui.palco.appendChild(el("div", { class: "up-testa " + (vm.giusta ? "si" : "no"), text: testa }));
@@ -1273,7 +1300,7 @@
       }
       function disegnaC() {
         st.indizi.forEach(function (x, i) {
-          setCarta(carte[i], { stato: x.canc ? "canc" : "aperta", w: x.testo, a: st.g[x.id].nome + (x.canc === "nonvale" ? " · 🚫 non vale" : x.canc === "doppio" ? " · 💥 doppione" : x.canc === "simile" ? " · 🤝 simili" : ""),
+          setCarta(carte[i], { stato: x.canc ? "canc" : "aperta", w: x.testo, a: st.g[x.id].nome + (x.canc === "nonvale" ? " · non vale" : x.canc === "doppio" ? " · doppione" : x.canc === "simile" ? " · simili" : ""),
             tocca: !x.canc || x.canc === "simile", sel: sel === i });
         });
       }
@@ -1383,7 +1410,7 @@
       ".up-parola::before{content:'';position:absolute;inset:4px;border:1px solid var(--o-filo);border-radius:12px;pointer-events:none}",
       ".up-parola.piccola{font-size:clamp(1.3rem,6.8vw,1.85rem);padding:7px 18px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,79,134,.6),inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px -12px rgba(0,0,0,.8)}.up-parola.piccola::before{inset:3px;border-radius:11px}",
       ".up-parola.nascosta{opacity:0;transform:scale(.7)}",
-      ".up-sotto{font-size:.86rem;font-weight:600;color:var(--o-tenue);line-height:1.3;max-width:34em}.up-sotto.forte{font-size:1.05rem;font-weight:700;color:var(--o-oro-testo)}",
+      ".up-sotto{font-size:.86rem;font-weight:600;color:var(--o-tenue);line-height:1.3;max-width:34em;text-wrap:balance}.up-sotto.forte{font-size:1.05rem;font-weight:700;color:var(--o-oro-testo)}",
       ".up-testa{font-size:1.05rem;font-weight:800}.up-testa.si{color:var(--o-verde)}.up-testa.no{color:var(--o-rosso-testo)}",
       ".up-bolla{background:var(--o-carta);color:var(--o-testo);border-radius:18px;padding:8px 18px;box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra);font-family:var(--o-tit);font-size:clamp(1.4rem,7.5vw,1.95rem);font-weight:700;animation:upPop .35s ease}",
       ".up-verdetto{min-height:1.4em;font-size:1.25rem;font-weight:800}.up-verdetto.si{color:var(--o-verde);animation:upPop .4s ease}.up-verdetto.no{color:var(--o-rosso-testo);animation:upPop .4s ease}",
@@ -1391,7 +1418,7 @@
       ".up-carta{position:relative;box-sizing:border-box;min-height:56px;max-height:92px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 5px;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}",
       ".up-carte.tante .up-carta{min-height:48px}.up-palco.centro~.up-carte:empty{display:none}",
       ".up-carta .w{font-weight:800;font-size:1.02rem;line-height:1.1;overflow-wrap:anywhere;text-transform:uppercase}",
-      ".up-carta .a{font-size:.7rem;font-weight:650;opacity:.85;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".up-carta .a{font-size:.7rem;font-weight:650;opacity:.85;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up-carta .a:has(.q){display:flex}.up-carta .a .n{min-width:0;overflow:hidden;text-overflow:ellipsis}.up-carta .a .q{flex:none;white-space:pre}",
       ".up-carta .b{position:absolute;top:-7px;right:-4px;font-size:.72rem;font-weight:800;background:var(--o-tasto);color:var(--o-tasto-testo);border-radius:999px;padding:1px 6px;box-shadow:0 1px 3px rgba(0,0,0,.4)}.up-carta .b:empty{display:none}",
       ".up-carta.coperta{background:var(--o-crema);color:var(--o-oro-testo);box-shadow:inset 0 0 0 1px var(--o-oro),var(--o-ombra)}",
       ".up-carta.coperta::before{content:'';position:absolute;inset:3px;border:1px solid rgba(255,79,134,.4);border-radius:10px;pointer-events:none}",   // (il filetto dentro la carta coperta era arancio: avanzo dell'oro)
@@ -1405,20 +1432,20 @@
       "@keyframes upPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}",
       ".up-azione{flex:none;display:flex;flex-direction:column;gap:6px}",
       ".up-zona{display:flex;flex-direction:column;gap:6px}.up-rigainp{display:flex;flex-direction:column;gap:2px}",
-      ".up-riga{display:flex;gap:8px;align-items:center}",
+      ".up-riga{display:flex;gap:8px;align-items:center}.up-riga:has(.up-passo){justify-content:center}.up-riga .up-detto:empty{display:none}",
       ".up-input{flex:1;min-width:0;height:46px;box-sizing:border-box;border-radius:14px;border:1.5px solid var(--o-filo-oro);background:var(--o-carta);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);color:var(--o-testo);font:inherit;font-size:1.1rem;font-weight:700;padding:0 12px;text-transform:uppercase}",
       ".up-input:focus{outline:none;border-color:var(--o-oro);box-shadow:0 0 0 3px rgba(255,79,134,.18)}.up-input:disabled{opacity:.5}",
       ".up-invia{width:auto;margin:0;flex:none;min-width:92px}.up-passo{width:auto;margin:0;flex:none}.up-ok{margin:0}",
       ".up-hint{min-height:1em;font-size:.75rem;font-weight:700;color:var(--o-ambra);padding-left:4px}",
-      ".up-fatto{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--o-verde-tenue);color:var(--o-verde);border-radius:12px;padding:8px 10px;font-weight:800}",
-      ".up-cambia{border:0;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font:inherit;font-weight:700;border-radius:10px;padding:6px 10px;cursor:pointer}",
+      ".up-fatto{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--o-verde-tenue);color:var(--o-verde);border-radius:12px;padding:8px 10px;font-weight:800}.up-fatto span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".up-cambia{flex:none;white-space:nowrap;border:0;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font:inherit;font-weight:700;border-radius:10px;padding:6px 10px;cursor:pointer}",
       ".up-detto{margin:0;flex:1;font-weight:700;color:var(--o-tenue);text-align:center}",
       ".up-conto{margin:0;text-align:center;font-weight:700;color:var(--o-tenue);font-size:.88rem;min-height:1.2em}",
       ".up-fac{flex:none;display:flex;justify-content:center}",
       ".up-punti{flex:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}",
       ".up-chip{padding:4px 9px;border-radius:999px;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo);font-weight:700;font-size:.76rem;transition:background .3s}",
       ".up-chip.chi{background:var(--o-scuro);color:var(--o-scuro-testo);box-shadow:none}.up-chip.piu{background:var(--o-verde);color:var(--o-verde-testo);box-shadow:none}.up-chip.via{opacity:.45}",
-      ".up-avviso{position:absolute;left:12px;right:12px;top:30%;box-sizing:border-box;padding:10px 12px;border-radius:16px;background:var(--o-carta-piena);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta);text-align:center;font-weight:800;font-size:1.1rem;color:var(--o-oro-testo);opacity:0;pointer-events:none}",   // (vetro pieno: sotto ci sono le carte e non devono trasparire)
+      ".up-avviso{position:absolute;left:12px;right:12px;top:30%;box-sizing:border-box;padding:10px 12px;border-radius:16px;background:var(--o-carta-piena);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta);text-align:center;font-weight:800;font-size:1.1rem;color:var(--o-oro-testo);opacity:0;pointer-events:none;text-wrap:balance}",   // (vetro pieno: sotto ci sono le carte e non devono trasparire)
       ".up-avviso.su{animation:upAvviso 1.9s ease}",
       "@keyframes upAvviso{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1.06)}80%{opacity:1}100%{opacity:0}}",
       ".up-scena.up-con-targa{padding-bottom:calc(62px + env(safe-area-inset-bottom))}",

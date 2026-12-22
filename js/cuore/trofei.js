@@ -551,10 +551,10 @@
     { gioco: "stima", livello: "argento",  icona: "🎯", nome: "Mira Sicura",        desc: "Fai centro 5 volte",                                  stat: "centri",       meta: 5 },
     { gioco: "stima", livello: "oro",      icona: "🎯", nome: "Cecchino",           desc: "Fai centro 15 volte",                                 stat: "centri",       meta: 15 },
     { gioco: "stima", livello: "diamante", icona: "🎯", nome: "Occhio Bionico",     desc: "Fai centro 40 volte",                                 stat: "centri",       meta: 40 },
-    { gioco: "stima", livello: "bronzo",   icona: "🪙", nome: "Scommettitore",      desc: "Punta 5 fiche sulla stima più vicina",                stat: "ficheGiuste",  meta: 5 },
-    { gioco: "stima", livello: "argento",  icona: "🪙", nome: "Puntata Furba",      desc: "Punta 25 fiche sulla stima più vicina",               stat: "ficheGiuste",  meta: 25 },
-    { gioco: "stima", livello: "oro",      icona: "🪙", nome: "Banco Battuto",      desc: "Punta 100 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 100 },
-    { gioco: "stima", livello: "diamante", icona: "🪙", nome: "Re delle Fiche",     desc: "Punta 300 fiche sulla stima più vicina",              stat: "ficheGiuste",  meta: 300 },
+    { gioco: "stima", livello: "bronzo",   icona: "🪙", nome: "Scommettitore",      desc: "Punta 5 fiche sulla stima più vicina (si punta da 4 giocatori in su)",                stat: "ficheGiuste",  meta: 5 },
+    { gioco: "stima", livello: "argento",  icona: "🪙", nome: "Puntata Furba",      desc: "Punta 25 fiche sulla stima più vicina (si punta da 4 giocatori in su)",               stat: "ficheGiuste",  meta: 25 },
+    { gioco: "stima", livello: "oro",      icona: "🪙", nome: "Banco Battuto",      desc: "Punta 100 fiche sulla stima più vicina (si punta da 4 giocatori in su)",              stat: "ficheGiuste",  meta: 100 },
+    { gioco: "stima", livello: "diamante", icona: "🪙", nome: "Re delle Fiche",     desc: "Punta 300 fiche sulla stima più vicina (si punta da 4 giocatori in su)",              stat: "ficheGiuste",  meta: 300 },
     { gioco: "stima", livello: "bronzo",   icona: "🦅", nome: "Occhio di Falco",    desc: "Vinci la tua prima partita",                          stat: "vittorie",     meta: 1 },
     { gioco: "stima", livello: "argento",  icona: "🦅", nome: "Stimatore",          desc: "Vinci 5 partite",                                     stat: "vittorie",     meta: 5 },
     { gioco: "stima", livello: "oro",      icona: "🦅", nome: "Calcolatrice Umana", desc: "Vinci 20 partite",                                    stat: "vittorie",     meta: 20 },
@@ -1027,11 +1027,12 @@
   }
   // 🤫 (21 dic 2026) NIENTE SPOILER: mentre si guarda la giornata della Mini Asta gli avvisi restano in fila e partono dal podio (.st-finita, js/games/asta.js).
   // Chi esce prima del podio li vede appena è fuori, ma senza «hai vinto»: gli altri stanno ancora guardando
-  var fermiT = null, viaDa = 0;
+  // (22 dic 2026) lo stesso per la Ruota Fortunata: .sg-suspense sullo studio finché la classifica finale non ha svelato chi vince (poi .st-finita)
+  var fermiT = null, viaDa = 0, FERMI = ".st-rivela:not(.st-finita), .sg-suspense:not(.st-finita)";
   function avvisiFermi() {
-    if (!document.querySelector(".st-rivela:not(.st-finita)")) return !!fermiT && !document.querySelector(".st-finita");
+    if (!document.querySelector(FERMI)) return !!fermiT && !document.querySelector(".st-finita");
     if (!fermiT) { viaDa = 0; fermiT = setInterval(function () {
-      if (document.querySelector(".st-rivela:not(.st-finita)")) { viaDa = 0; return; }
+      if (document.querySelector(FERMI)) { viaDa = 0; return; }
       var podio = !!document.querySelector(".st-finita"); if (!podio && ++viaDa < 2) return;
       clearInterval(fermiT); fermiT = null;
       if (!podio) codaTrofei.forEach(function (t) { if (t.su) t.su = t.su.replace(" · hai vinto", ""); });

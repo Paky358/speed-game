@@ -9,6 +9,61 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 693,
+    data: "22 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: i giochi veloci sempre puliti",
+    descrizione: [
+      "Se la stessa persona prenota due giochi veloci di fila, nel secondo gli altri non vedono più le lettere scritte nel primo, e chi scrive ha di nuovo il tasto «Rinuncio».",
+      "«Hai vinto» arriva solo dopo che la classifica ha svelato il vincitore: prima lo diceva in anticipo.",
+      "Sullo stesso telefono ognuno gioca col gettone che ha scelto.",
+      "I punti appena vinti si leggono senza coprire il totale."
+    ]
+  },
+  {
+    v: 692,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Classifica: tutto in una pagina sola",
+    descrizione: [
+      "⚽ «Classifica» nel menu ora ha tre sezioni in alto: Allenatori, Record e Trofei. Un tocco e cambi, senza più girare tra una schermata e l'altra.",
+      "📈 In Record trovi le migliori squadre della Mini Asta, della settimana o di sempre, di tutti o solo dei tuoi amici.",
+      "♾️ In Allenatori, sotto «Di sempre», restano i primi tre di ogni mese: i primi arrivano alla fine di dicembre.",
+      "👥 Gli amici hanno il loro tasto, in alto a destra: lì li cerchi, rispondi alle richieste e ti fai vedere online."
+    ]
+  },
+  {
+    v: 691,
+    data: "22 dicembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",
+    descrizione: [
+      "Sullo stesso telefono, a squadre, alla fine si legge chi ha vinto.",
+      "In 2 o in 3 l'avviso all'inizio non copre più i punteggi e l'orologio.",
+      "A squadre i nomi sotto i punti si vedono interi in altezza, e a pari merito nessuno viene preso in giro con «Fuori frequenza»."
+    ]
+  },
+  {
+    v: 690,
+    data: "22 dicembre 2026",
+    titolo: "☝️ Una parola sola: indizi che si leggono sempre bene",
+    descrizione: [
+      "Gli indizi lunghi stanno interi sulla carta oppure vanno a capo col trattino: in tanti, sui telefoni piccoli, restava una lettera da sola sotto.",
+      "Sotto le carte cancellate si legge sempre tutto il motivo: «doppione», «non vale» o «simili».",
+      "Indizi e risposte si vedono sempre in maiuscolo, comunque li scrivi.",
+      "In 3 giocatori chi indovina legge che gli indizi sono due a testa.",
+      "Chi arriva a partita cominciata legge subito «Entri al prossimo turno»."
+    ]
+  },
+  {
+    v: 689,
+    data: "22 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",
+    descrizione: [
+      "🛵 «Quanti italiani su 100 dormono col loro animale nel letto?»: arrivano 66 domande sulle abitudini degli italiani, con la colonna da 0 a 100.",
+      "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
+      "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
+      "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
     v: 688,
     data: "22 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
