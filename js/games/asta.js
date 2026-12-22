@@ -5030,6 +5030,21 @@
   var FX_VER = 2;
   var FX_IN_ALB = /📒|📦|🧤|💎|⚽/;   // (nell'album, fuori dalle schermate del gioco, si cambiano solo queste)
 var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucchetto", "ic-aut": "scimmietta", "ic-scarpa": "scarpino", "ic-carta.gialla": "giallo", "ic-carta.rossa": "rosso", "ic-guanto": "guanto", "ic-rigsb": "rigoreno" };   // 🧾 i bonus disegnati che hanno già l'immagine nostra
+  // 📏 TUTTI ALTI UGUALE (22 dic 2026, il proprietario: «la porta inviolata e il gol… sono molto più grandi rispetto al cartellino giallo. Vorrei che tutto
+  //  avesse la stessa grandezza»): ogni immagine ha un margine vuoto suo. Qui dov'è il disegno dentro l'immagine [larga, alta, sinistra, sopra, larghezza e
+  //  altezza del disegno]: la casella è alta FX_ALTO e larga quanto il disegno, quindi il DISEGNO è alto uguale per tutti, sulla stessa riga e con lo
+  //  stesso spazio. Un'immagine nuova: si aggiunge qui la sua riga. I margini sopra e sotto negativi non fanno crescere la riga del testo
+  var FX_ALTO = 1.05, FX_SPAZIO = 0.1, FX_FORMA = {
+    pallone: [96, 96, 2, 3, 92, 90], porta: [96, 96, 3, 11, 91, 74], lucchetto: [96, 96, 16, 3, 64, 91], scimmietta: [96, 96, 3, 10, 91, 76], scarpino: [128, 98, 2, 7, 124, 84],
+    giallo: [92, 128, 2, 8, 89, 113], rosso: [92, 128, 2, 8, 89, 113], guanto: [128, 128, 17, 2, 94, 124], rigoreno: [128, 128, 2, 2, 124, 124], ics: [128, 128, 2, 2, 124, 124],
+    scia: [128, 128, 2, 11, 124, 106], palo: [128, 128, 2, 3, 124, 123], pausa: [128, 128, 2, 2, 124, 124], cronometro: [128, 128, 13, 2, 103, 124], fischietto: [128, 128, 2, 10, 124, 108],
+    guardalinee: [128, 128, 2, 5, 124, 118], razzo: [128, 128, 8, 2, 113, 124], pugni: [128, 128, 9, 2, 110, 124], monitor: [128, 128, 2, 2, 124, 124], spunta: [128, 128, 2, 9, 124, 110],
+    diamante: [128, 128, 2, 12, 124, 105], radio: [128, 128, 2, 6, 124, 116], piede: [128, 128, 2, 7, 124, 114], punizione: [96, 96, 4, 3, 89, 90], bandierina: [96, 96, 9, 3, 78, 91] };
+  function fxForma(n, u) {   // le regole della casella
+    var F = FX_FORMA[n], pc = function (v) { return (v * 100).toFixed(1) + "%"; };
+    return "display:inline-block;box-sizing:content-box;height:" + FX_ALTO + "em;width:" + (FX_ALTO * F[4] / F[5]).toFixed(3) + "em;line-height:" + FX_ALTO + "em;margin:-.1em " + FX_SPAZIO + "em;vertical-align:-.02em;overflow:hidden;"
+      + "background:url(" + u + ") " + pc(F[2] / (F[0] - F[4])) + " " + pc(F[3] / (F[1] - F[5])) + "/" + pc(F[0] / F[4]) + " " + pc(F[1] / F[5]) + " no-repeat;";
+  }
   function fxCss() {
     if (FXC.css) return; FXC.css = true;
     // 🩹 (21 dic 2026, il proprietario: «il numero di quanto hai pagato… esce fuori dal riquadro») la nostra faccina è uno <span>: le regole dei giochi
@@ -5038,15 +5053,21 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var r = [".fx{text-shadow:none;}", "span.fx.fx.fx.fx{display:inline;position:static;float:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;max-width:none;min-width:0;width:auto;height:auto;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;vertical-align:baseline;transform:none;background-color:transparent;}", ".alb-entra span.fx,.schermata.pg .alb-entra span.fx{font-size:inherit;}"];   // (📒 📦 la riga dell'album rimpicciolisce i suoi span: le nostre restano grandi come l'emoji)
     Object.keys(FX_EMO).forEach(function (e) {
       var n = FX_EMO[e], u = "carte/asta-faccine/" + n + ".webp?v=" + FX_VER;
-      r.push(".fx-ok-" + n + " " + (FX_TASTO[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
-        + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : "") + "}");
+      r.push(".fx-ok-" + n + " " + (FX_TASTO[n] || FX_FORMA[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
+        + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : FX_FORMA[n] ? fxForma(n, u) : "") + "}");
       r.push(".fx-in-" + n + " .fx-" + n + "{color:transparent;-webkit-text-fill-color:transparent;}");   // (🎨 21 dic: mentre arriva, vedi fxCarica)
       fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
     //  grandezze e nient'altro»): i bonus e malus DISEGNATI (ICONE_BONUS: pagelle, rose, podio…) prendono la stessa immagine di Gemini della giornata,
-    //  nella stessa casella (.ic-b, 1,2 em); finché l'immagine non è arrivata resta il disegno di prima. (21 dic: arrivati anche 👟 🟨 🟥, poi 🧤 ❌: adesso tutti); mentre arriva non si vede niente (mai il disegno di prima che poi cambia)
-    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-in-" + n + " .ic." + c + "{opacity:0;}"); r.push(".fx-ok-" + n + " .ic." + c + "{background:url(carte/asta-faccine/" + n + ".webp?v=" + FX_VER + ") center/contain no-repeat;" + (/carta/.test(c) ? "transform:none;box-shadow:none;border-radius:0;" : "") + "}"); });   // (👟 🟨 🟥 21 dic 2026: lo scarpino e i cartellini di Gemini, ritagliati della forma della loro casella)
+    //  nella casella di fxForma (alta uguale per tutti); finché l'immagine non è arrivata resta il disegno di prima. (21 dic: arrivati anche 👟 🟨 🟥, poi 🧤 ❌: adesso tutti); mentre arriva non si vede niente (mai il disegno di prima che poi cambia)
+    Object.keys(FX_BONUS).forEach(function (c) { var n = FX_BONUS[c]; r.push(".fx-in-" + n + " .ic." + c + "{opacity:0;}"); r.push(".fx-ok-" + n + " .ic.ic." + c + "{" + fxForma(n, "carte/asta-faccine/" + n + ".webp?v=" + FX_VER) + (/carta/.test(c) ? "transform:none;box-shadow:none;border-radius:0;" : "") + "}"); });   // (👟 🟨 🟥 21 dic 2026: lo scarpino e i cartellini di Gemini, ritagliati della forma della loro casella)
+    // 📏 i simboli scritti dallo stile (non passano da fxTesto): lo scarpino «è in campo adesso» e la corona nel quadretto, il lucchetto sulla busta chiusa
+    var su = function (n) { return "carte/asta-faccine/" + n + ".webp?v=" + FX_VER; };
+    r.push(".fx-ok-scarpino .st-gio-riga.incampo::after{content:'';" + fxForma("scarpino", su("scarpino")) + "margin:0;}");
+    r.push(".fx-ok-corona .st-gio-riga.capo::before{content:'';width:1.2em;height:1.2em;background:url(" + su("corona") + ") center/contain no-repeat;}");
+    r.push(".fx-ok-lucchetto .as-env.chiusa::after{content:'';background:url(" + su("lucchetto") + ") center/1.4rem no-repeat,radial-gradient(circle at 38% 32%,#ef5a6c,#a3162a 70%);}");
+    r.push(".st-linea-e span.fx.fx.fx.fx.fx{margin:-.1em 0;}");   // (nei tondini della linea del tempo: niente spazio ai lati, se no diventano ovali)
     var st = document.createElement("style"); st.textContent = r.join(""); document.head.appendChild(st);
   }
   function fxCarica(n, u, k) {
@@ -11644,9 +11665,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var lv = fs * 10.4, vx = Math.max(lv / 2 + 4, Math.min(w - lv / 2 - 4, A.doveVar[0])), vy = Math.min(h - 6, A.doveVar[1] + fs * 1.8);
         // 📺 (21 dic 2026) non copre nessuno: tra i posti lungo la linea (e ai bordi) quello con meno calciatori sotto
         var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto, f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
-        [vy, A.doveVar[1] - fs * 0.6, vy + fs * 2.2, vy + fs * 4.4].forEach(function (y, iy) { [vx, lv / 2 + 4, w - lv / 2 - 4, vx - lv * 0.75, vx + lv * 0.75].forEach(function (x, ix) {
+        [vy, A.doveVar[1] - fs * 0.6, vy + fs * 1.1, vy + fs * 2.2, vy + fs * 3.3, vy + fs * 4.4, vy + fs * 6].forEach(function (y, iy) { [vx, vx - lv * 0.4, vx + lv * 0.4, vx - lv * 0.75, vx + lv * 0.75, lv / 2 + 4, w - lv / 2 - 4, w * 0.35, w * 0.5, w * 0.65].forEach(function (x, ix) {
           if (x - lv / 2 < 3 || x + lv / 2 > w - 3 || y > h - 6 || y - fs * 1.6 < BARRA_GIU + 2) return; var r = { x0: x - lv / 2, x1: x + lv / 2, y0: y - fs * 1.6, y1: y + fs * 0.2 };
-          var c = omi.filter(function (q) { return tocca(r, q); }).length * 100 + iy * 6 + ix; if (!megl || c < megl.c) megl = { c: c, x: x, y: y }; }); });
+          var c = omi.filter(function (q) { return tocca(r, q); }).length * 100 + iy * 5 + ix; if (!megl || c < megl.c) megl = { c: c, x: x, y: y }; }); });
         if (megl) { vx = megl.x; vy = megl.y; }
         ctx.fillStyle = "rgba(10,10,20,.86)"; ctx.fillRect(vx - lv / 2, vy - fs * 1.6, lv, fs * 1.8); scritta("📺 FUORIGIOCO?", vx, vy - fs * 0.32, fs, "#ff3b5c");   // (14 nov 2026: col punto di domanda, la decisione arriva dopo)
       }

@@ -18,7 +18,7 @@
       var SA = {}, righe = F.cl(gl, SA, 1, null), facce = {}, colP = {}; righe.forEach(function (r, i) { facce[r.id] = null; colP[r.id] = ["#e0225a", "#ffd24a", "#4fd8ff", "#3ee0a8"][i]; });
       F.lista(SA, righe, function (r) { return r.gio; }, false).forEach(function (x) {
         if (!x || !x.e || x.sp) return; var fg = x.e.perche === "fuorigioco" || x.e.varOk === "fuorigioco";
-        try { F.momento({ righe: righe, fuori: {}, facce: facce, colP: colP, gk: null, opz: {}, az: az, gioVel: 1, gufi: {}, soloScene: function (sc) { if (fg && sc.varT != null && scene.length < 6) scene.push(sc); if (!ang && /angolo/.test(sc.v || "")) ang = sc; } }, x, 0, null); } catch (er) { no("errore: " + er.message); }
+        try { F.momento({ righe: righe, fuori: {}, facce: facce, colP: colP, gk: null, opz: {}, az: az, gioVel: 1, gufi: {}, soloScene: function (sc) { if (fg && sc.varT != null && scene.length < (opz && opz.quante || 6)) scene.push(sc); if (!ang && /angolo/.test(sc.v || "")) ang = sc; } }, x, 0, null); } catch (er) { no("errore: " + er.message); }
       });
       await W.dorme(0);
     }
