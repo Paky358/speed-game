@@ -5208,7 +5208,22 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-scala i{ flex:1; height:6px; border-radius:99px; background:var(--o-carta-2); opacity:.55; }
 .al-scala i.fatto{ background:var(--al); opacity:.9; }
 .al-scala i.qui{ background:var(--al); opacity:1; transform:scaleY(1.7); box-shadow:0 0 10px var(--al); }
-.al-schede{ margin:14px 0 8px; }
+/* 🏆 (22 dic 2026) la Classifica a sezioni (js/cuore/classifica.js, SEZIONI): in alto le sezioni, sotto le scelte piccole di ognuna */
+.am-schede.cl-sezioni{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; margin-bottom:12px; }
+.cl-sezioni .am-tab{ display:flex; flex-direction:column; align-items:center; gap:1px; padding:8px 2px 7px; font-size:.88rem; line-height:1.2; white-space:nowrap; }
+.cl-sezioni .am-tab small{ font-size:.72rem; font-weight:500; opacity:.75; }
+.cl-corpo[hidden], .cl-tasto[hidden], .cl-amici .am-conta[hidden]{ display:none; }
+.cl-sw{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; padding:4px; margin:12px 0 10px; border-radius:13px; background:var(--o-fondo-2); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.cl-corpo > .cl-sw:first-child{ margin-top:0; }
+.cl-sw button{ border:0; border-radius:10px; padding:8px 2px; font:inherit; font-weight:700; font-size:.86rem; color:var(--o-tenue); background:transparent; cursor:pointer; white-space:nowrap; }
+.cl-sw button.on{ background:var(--o-scuro); color:var(--o-scuro-testo); box-shadow:0 6px 16px -6px rgba(0,0,0,.6); }
+.al-corpo, .cl-trofei .am-corpo{ transition:opacity .2s; } .cl-carica{ opacity:.45; }
+.cl-ico{ flex:none; width:64px; font-size:2.6rem; line-height:1; text-align:center; }
+.cl-amici{ position:relative; margin-left:auto; flex:none; padding:8px 14px; border-radius:99px; border:1px solid var(--o-filo); background:var(--o-carta); color:var(--o-testo); font:inherit; font-weight:700; font-size:.88rem; cursor:pointer; }
+.cl-pagina .testa{ gap:8px; } .cl-pagina .testa h1{ font-size:1.6rem; }
+.cl-record{ display:flex; flex-direction:column; gap:8px; } .cl-record > .alb-scelte{ margin-bottom:2px; } .cl-record > .alb-nota{ margin-top:2px; } .cl-record .alb-sw button{ font-size:.8rem; }
+.al-lista + .al-fine{ margin-top:12px; }
+.cl-pagina-amici .am-presenza{ margin:16px 0 0; }
 .al-fine{ margin:2px 0 10px; font-size:.82rem; color:var(--o-tenue); }
 .al-vuota, .al-spiega{ color:var(--o-tenue); font-size:.9rem; line-height:1.4; }
 .al-lista{ display:flex; flex-direction:column; gap:6px; }
