@@ -864,7 +864,7 @@
       ".sc-riep{max-width:440px;margin:0 auto}",
       ".sc-rg{display:grid;grid-template-columns:1fr 31% 31%;align-items:center;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05);margin-bottom:4px;font-size:.92rem;animation:scRiga .35s ease-out backwards}",
       ".sc-rg > span:not(:first-child){text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".sc-rg.testa{background:none;font-weight:800;font-size:.8rem;padding-top:0;padding-bottom:0}",
+      ".sc-rg.testa{background:none;gap:0;font-weight:800;font-size:.8rem;padding-top:0;padding-bottom:0}",
       ".sc-rg .vinto{color:#69db7c;font-weight:900}",
       ".sc-rg .manca{font-size:.68rem;opacity:.75}",
       ".sc-piu{display:inline-block;font-size:.66rem;font-weight:900;background:#2b8a3e;color:#fff;border-radius:999px;padding:0 5px;margin-left:4px;vertical-align:1px}",
@@ -883,6 +883,8 @@
       ".fs-testa b{text-align:center;font-weight:800;white-space:nowrap;overflow:hidden;font-size:var(--fs-tf,1em)}",
       ".fs-testa.a-capo b{white-space:normal;overflow-wrap:normal}",
       ".fs .c0{color:#8ce99a}.fs .c1{color:#ffa8a8}",
+      ".fs-testa.fuori b{overflow:visible;width:min-content;text-align:center}.fs-testa.fuori .c0{justify-self:end}.fs-testa.fuori .c1{justify-self:start}",   // (un nome lungo senza spazi: esce dalla sua colonna, ai lati c'è posto)
+      ".schermata.sc-fs.fine-piede-giu>.piede{position:static;background:none;box-shadow:none}",   // (niente rettangolo scuro dietro i tasti: qui la schermata è già alta giusta)
       ".fs-voci{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:6px}",
       ".fs-v{flex:0 0 auto;height:var(--fs-h,48px);padding:0 10px;border-radius:14px;background:rgba(18,9,30,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateY(12px)}",
       ".fs-v.vista{opacity:1;transform:none;transition:opacity .26s ease-out,transform .26s ease-out}",
@@ -1272,11 +1274,12 @@
     S.box.style.left = S.ax + "px"; S.box.style.top = S.ay + "px";
     if (S.dove !== "su") {   // il nome in verticale solo se ci sta intero (con la cartina dell'ultima sotto c'è meno posto)
       S.targa.classList.remove("oriz");
-      if (S.nome.offsetHeight > (S.ult ? 84 : 104)) S.targa.classList.add("oriz");
+      var hN = S.nome.offsetHeight, lungoN = S.ult && hN > 84 ? hN - 84 : 0;   // (22 dic 2026: un nome lungo resta in verticale e la cartina «ultima» scende: prima diventava «Mar/iagi/ova/nna»)
+      if (hN > 130) { S.targa.classList.add("oriz"); lungoN = 0; }
     }
     if (S.ult) {
       if (S.dove === "su") { S.ult.style.left = Math.round(-S.targa.offsetWidth / 2 - 22) + "px"; S.ult.style.top = "18px"; }
-      else { S.ult.style.left = (S.dove === "sx" ? 21 : -21) + "px"; S.ult.style.top = "128px"; }
+      else { S.ult.style.left = (S.dove === "sx" ? 21 : -21) + "px"; S.ult.style.top = (128 + lungoN) + "px"; }
     }
   }
   // le carte coperte che ha in mano: dietro la pillola (in alto) o di traverso dietro il nome (ai lati). Torna quelle nuove (la distribuzione)
@@ -1305,6 +1308,7 @@
     if (!testo) return;
     var sinistra = S.dove === "dx", lungo = testo.length > 9;
     var f = S.fum = el("div", { class: "sc-fumetto" + (cls ? " " + cls : "") + (sinistra ? " " + dxCls : "") + (lungo ? " lungo" : ""), text: testo });
+    if (lungo) f.style.width = "max-content";   // (il posto dei giocatori è largo zero: senza, andava a capo a ogni parola e quello di destra copriva il gettone uscendo dallo schermo)
     S.box.appendChild(f);
     var x0 = S.dove === "su" ? Math.round(S.targa.offsetWidth / 2 + 8) : S.dove === "sx" ? 46 : -46;
     if (!sinistra) { f.style.left = x0 + "px"; if (lungo) f.style.maxWidth = Math.max(96, W - S.ax - x0 - 8) + "px"; }
@@ -2675,7 +2679,7 @@
   function fineSmazzata(el, d) {
     var n = d.voci.length, prima = [d.tot[0] - d.mano[0], d.tot[1] - d.mano[1]];
     var box = el("div", { class: "fs" });
-    var testa = el("div", { class: "fs-testa" }, [el("span"), el("span"), el("b", { class: "c0", text: d.nomi[0] }), el("b", { class: "c1", text: d.nomi[1] })]);
+    var testa = el("div", { class: "fs-testa" }, [el("span"), el("span"), el("b", { class: "c0", text: String(d.nomi[0]).replace(/ e /g, " e\u00a0") }), el("b", { class: "c1", text: String(d.nomi[1]).replace(/ e /g, " e\u00a0") })]);
     var voci = el("div", { class: "fs-voci" }), righe = [];
     d.voci.forEach(function (v) {
       var x = [0, 1].map(function (i) {
@@ -2723,10 +2727,27 @@
       var tot = box.clientHeight; if (!tot) return;
       var altri = 0; [].forEach.call(box.children, function (c) { if (c !== voci) altri += c.offsetHeight; });
       var H = tot - altri - 6 * (box.children.length - 1);
-      var h = Math.max(30, Math.min(64, Math.floor((H - (n - 1) * 6) / n))), sim = Math.min(Math.round(h * 0.95), 56), col = 25, fnt = 1.02, tf = 1;
+      var giusta = Math.floor((H - (n - 1) * 6) / n);
+      // (22 dic 2026: la fascia «Prova anche» arriva dopo e sui telefoni piccoli i nomi, la riga «Carte» o l'ultima riga finivano
+      // tagliati.) Se non ci si sta si toglie una cosa per volta e si rimisura: la fascia piccola, i gettoni in festa dello
+      // Scopone, la fascia intera, la strada verso il traguardo
+      if (giusta < 30) {
+        var sch = box.closest(".schermata"), pa = sch && sch.querySelector(".prova-anche");
+        if (pa && !pa.classList.contains("pa-piccola")) { pa.classList.add("pa-piccola"); return misura(); }
+        if (sch && sch.querySelector(".sp-avs") && !sch.classList.contains("sp-stretto")) { sch.classList.add("sp-stretto"); return misura(); }
+        if (pa) {   // (data-pa: il cuore non la rimette)
+          [pa.parentNode, pa.nextElementSibling].forEach(function (x) { if (x) x.setAttribute("data-pa", "no"); });
+          pa.parentNode.removeChild(pa); return misura();
+        }
+        if (strada && strada.style.display !== "none") { strada.style.display = "none"; return misura(); }
+        // coi nomi lunghissimi (titolo su tre righe) via anche le righe di contorno, dall'ultima: lo storico delle coppie, le medaglie, le scope
+        var giu = sch ? [].slice.call(sch.querySelectorAll(".sp-storico, .fs-sotto")).filter(function (x) { return x.style.display !== "none"; }) : [];
+        if (giu.length) { giu[giu.length - 1].style.display = "none"; return misura(); }
+      }
+      var h = Math.max(30, Math.min(64, giusta)), sim = Math.min(Math.round(h * 0.95), 56), col = 25, fnt = 1.02, tf = 1;
       function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); }
       function lunga(e) { return e.scrollWidth > e.clientWidth + 1; }
-      testa.classList.remove("a-capo"); metti();
+      testa.classList.remove("a-capo"); testa.classList.remove("fuori"); testa.style.transform = ""; metti();
       for (var g = 0; g < 14 && righe.some(function (r) { return lunga(r.children[1]); }); g++) {
         if (sim > 34) sim -= 6; else if (col > 21) col -= 1; else if (fnt > 0.8) fnt -= 0.04; else break;
         metti();
@@ -2734,8 +2755,15 @@
       var nomiT = [testa.children[2], testa.children[3]];
       for (g = 0; g < 4 && nomiT.some(lunga); g++) { tf -= 0.05; metti(); }   // (al massimo un po' più piccoli, poi a capo)
       if (nomiT.some(lunga)) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
+      if (nomiT.some(lunga)) {   // (22 dic 2026: «Mariagiovanna» sul telefono piccolo finiva tagliato: niente spazi dove andare a capo)
+        testa.classList.add("fuori");
+        var esce = nomiT[1].offsetLeft + nomiT[1].offsetWidth - (box.offsetLeft + box.clientWidth);
+        if (esce > 0) testa.style.transform = "translateX(" + (-Math.ceil(esce)) + "px)";
+      }
     }
     requestAnimationFrame(function () { misura(); requestAnimationFrame(misura); });
+    // (quello che arriva dopo sopra i tasti toglie altezza: si rimisura)
+    if (window.ResizeObserver) { var alto = 0; new ResizeObserver(function () { if (box.clientHeight !== alto) { alto = box.clientHeight; requestAnimationFrame(misura); } }).observe(box); }
     window.addEventListener("resize", function rz() { if (!box.isConnected) { window.removeEventListener("resize", rz); return; } misura(); });
     return { nodo: box, misura: misura };
   }

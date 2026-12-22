@@ -106,7 +106,7 @@ window.SG_PREZZO.vetrine.push(
     { e: "🏨", nome: "Tre notti in una suite in via Veneto", desc: "Hotel di lusso, per due", prezzo: 2400 },
     { e: "🛵", nome: "Tour in Vespa per Roma", desc: "Tre ore con la guida, come in Vacanze romane", prezzo: 150 },
     { e: "🏛️", nome: "Biglietto del Colosseo", desc: "Con Foro Romano e Palatino", prezzo: 18 },
-    { e: "🖼️", nome: "Biglietto dei Musei Vaticani", desc: "Con la Cappella Sistina", prezzo: 25 },
+    { e: "🖼️", nome: "Biglietto dei Musei Vaticani", desc: "Con la Cappella Sistina, prenotato online", prezzo: 25 },
     { e: "🍙", nome: "Supplì", desc: "Quello col filo di mozzarella", prezzo: 2.5 }
   ] },
   { id: "a5-v-venezia", titolo: "Weekend a Venezia", e: "🛶", pezzi: [
@@ -178,13 +178,13 @@ window.SG_PREZZO.vetrine.push(
     { e: "📽️", nome: "Proiettore 4K", desc: "Per un film come al cinema", prezzo: 2000 },
     { e: "🔊", nome: "Impianto audio 5.1", desc: "Cinque casse e il subwoofer", prezzo: 900 },
     { e: "🖼️", nome: "Telo motorizzato da 120 pollici", desc: "Scende dal soffitto col telecomando", prezzo: 600 },
-    { e: "📺", nome: "Un anno di Netflix Premium", desc: "In 4K, su quattro schermi", prezzo: 240 },
+    { e: "📺", nome: "Un anno di Netflix Premium", desc: "In 4K, su quattro schermi", prezzo: 264 },   // 22 dic 2026: 21,99 al mese (263,88).
     { e: "🍿", nome: "Macchina per i popcorn", desc: "Come quella del cinema, ma piccola", prezzo: 60 }
   ] },
   { id: "a5-v-lettore", titolo: "Il topo di biblioteca", e: "📚", pezzi: [
     { e: "📚", nome: "Libreria a muro su misura", desc: "Dal pavimento al soffitto", prezzo: 2500 },
     { e: "🛋️", nome: "Poltrona da lettura", desc: "In velluto, col poggiapiedi", prezzo: 600 },
-    { e: "📱", nome: "Kindle Paperwhite", desc: "Migliaia di libri in tasca", prezzo: 180 },
+    { e: "📱", nome: "Kindle Paperwhite", desc: "Migliaia di libri in tasca", prezzo: 209.99 },   // 22 dic 2026: come il prodotto a2-kindle.
     { e: "🔖", nome: "Segnalibro in pelle", desc: "Fatto a mano", prezzo: 10 }
   ] },
   { id: "a5-v-chef", titolo: "Cena da chef stellato", e: "👨‍🍳", pezzi: [

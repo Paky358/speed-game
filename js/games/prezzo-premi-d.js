@@ -484,7 +484,7 @@
         banner.className = "pz-banner oro pzd-bn";
         banner.textContent = dentro.length === 1 ? (eTu(A, dentro[0].id) ? "🎯 Preso! Il prezzo è nella tua finestrella" : "🎯 Preso da " + A.nome(dentro[0].id) + "!") : "🎯 Preso da " + elenco(A, dentro.map(function (x) { return x.id; })) + "!";
       } else {
-        var vic = g.slice().sort(function (x, y) { return x.d - y.d; })[0], vicini = vic ? g.filter(function (x) { return Math.abs(x.d - vic.d) < 1e-9; }) : [];
+        var vic = g.slice().sort(function (x, y) { return x.d - y.d; })[0], vicini = vic ? g.filter(function (x) { return x.pt === vic.pt && Math.abs(x.d - vic.d) < 0.008; }) : [];   // (a meno di un puntino di schermo le finestrelle si vedono uguali: sono pari)
         banner.className = "pz-banner pzd-bn";
         banner.textContent = !vic ? "😅 Nessuno l'ha preso!" : "😅 Nessuno l'ha preso: " + piuVicino(A, vicini.map(function (x) { return x.id; }));
         A.ST.pubblico(A.S, vic && vic.pt ? "applauso" : "ohh"); if (!(vic && vic.pt)) A.FX.trombone();

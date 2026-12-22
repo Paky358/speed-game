@@ -7,7 +7,7 @@
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, T = A.T;
   function q(w, s) { return w.document.querySelector(s); }
-  function fum(w) { var f = q(w, ".bjr-fum.batt"); return f ? f.textContent : ""; }
+  function fum(w) { var f = q(w, ".bjr-fum.batt"); return f && f.style.visibility !== "hidden" ? f.textContent : ""; }   // (22 dic 2026: finché la telecamera si muove la battuta c'è ma non si vede)
   // il fumetto non deve stare sopra niente che conta
   function copre(w) {
     var f = q(w, ".bjr-fum.batt"); if (!f) return "";

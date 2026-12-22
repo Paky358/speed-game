@@ -1168,9 +1168,10 @@
   function aiutaFacce() { var io = profiloAttivo(); return !!(io && io.nome && !io.ospite) && chiaveDi(io.nome) === chiaveDi(AIUTO_FACCE); }
   function nomeRiservato(n) { var k = String(n || "").trim().toUpperCase(); return k === PROPRIETARIO || chiaveDi(n) === chiaveDi(AIUTO_FACCE); }   // (👤 l'ospite non può chiamarsi così)
   var schedaAiuto = null;
-  function schedaAiutoFacce() {   // (come la scheda del proprietario: una lettura per 5 s)
+  function schedaAiutoFacce(opz) {   // (come la scheda del proprietario: una lettura per 5 s; l'ospite: vedi schedaOspite)
     var N = window.SGNube;
     if (!(N && N.cercaNome)) return Promise.resolve(null);
+    if (senzaAccesso()) return schedaOspite("s", UID_AIUTO_FACCE, opz);
     if (schedaAiuto && Date.now() - schedaAiuto.t < 5000) return schedaAiuto.p;
     var p; try { p = Promise.resolve(N.cercaNome(AIUTO_FACCE)); } catch (e) { p = Promise.reject(e); }
     p.catch(function () {}); schedaAiuto = { t: Date.now(), p: p }; return p;
@@ -1226,15 +1227,47 @@
   // ---- la scheda pubblica del proprietario, letta una volta per tutti quelli che la chiedono insieme (i bot e l'ordine dei
   //      giochi all'avvio: una lettura sola). Per 5 s si riusa la stessa risposta ----
   var schedaProp = null;
-  function schedaDelProprietario() {
+  function schedaDelProprietario(opz) {
     var N = window.SGNube;
     if (!(N && N.cercaNome)) return Promise.resolve(null);
+    if (senzaAccesso()) return schedaOspite("p", UID_PROPRIETARIO, opz);
     if (schedaProp && Date.now() - schedaProp.t < 5000) return schedaProp.p;
     var p;
     try { p = Promise.resolve(N.cercaNome(PROPRIETARIO)); } catch (e) { p = Promise.reject(e); }
     p.catch(function () {});   // (chi la usa ha il suo catch: questa non resta "senza risposta")
     schedaProp = { t: Date.now(), p: p };
     return p;
+  }
+
+  // ---- 👤 LE DUE SCHEDE PER CHI NON HA FATTO L'ACCESSO (22 dic 2026, dal Cervello: il fratello del proprietario, entrato da ospite,
+  //      vedeva le facce dei calciatori diverse dagli altri). L'ospite non ha un utente di Firebase e cercaNome non parte: legge SOLO la
+  //      scheda di IL PAPPONE e quella di chi fa le facce, per uid (SGNube.schedaUid), UNA lettura ciascuna, e la tiene sul telefono 6 ore
+  //      (sg-scheda-pub-p / -s). Rifiutata (manca la regola) o senza rete: resta l'ultima copia (o niente: tutto come prima), in silenzio, e
+  //      si riprova solo dopo le 6 ore. Con gli uid vuoti non parte nessuna lettura. NIENTE A METÀ: per l'ospite ordine e Bot valgono solo
+  //      dalla copia già sul telefono (soloCopia: la lettura nuova vale dalla prossima apertura); le facce della Mini Asta solo se arrivano
+  //      prima che la partita cominci (caricaAspettoProp in asta.js). La regola da mettere: docs/giochi/astafanta-facce.md ----
+  //   QUI gli uid, li dà il proprietario dalla console di Firebase (Authentication → Users → la colonna «User UID» di il-pappone@sg.local
+  //   e della sua aiutante per le facce): finché sono vuoti l'ospite non legge niente.
+  var UID_PROPRIETARIO = "EA560ZDIvog1JSKC7U8SQE0Af2q2";   // il-pappone@sg.local (22 dic 2026, dalla console)
+  var UID_AIUTO_FACCE = "czpRu2SDTuMlQyvlzRXUdBZAZlJ3";   // sery@sg.local (22 dic 2026, dalla console)
+  var SCH_OSP_K = "sg-scheda-pub-", SCH_OSP_VITA = 6 * 3600 * 1000, schOsp = {};
+  function senzaAccesso() { var N = window.SGNube; return !!(N && N.conAccesso && !N.conAccesso()); }
+  function copiaOspite(chi, uid) { try { var c = JSON.parse(localStorage.getItem(SCH_OSP_K + chi) || "null"); return c && c.u === uid ? c : null; } catch (e) { return null; } }
+  function schedaOspite(chi, uid, opz) {
+    var pr = window.__uidSchede; if (pr && pr[chi] !== undefined) uid = pr[chi];   // (solo per le prove: gli uid del Firebase finto)
+    if (!uid) return Promise.resolve(null);
+    var c = copiaOspite(chi, uid), vecchia = c ? c.d || null : null, N = window.SGNube;
+    if (!(c && Date.now() - c.t < SCH_OSP_VITA) && !schOsp[chi] && N && N.schedaUid) {
+      var segna = function (d) { try { localStorage.setItem(SCH_OSP_K + chi, JSON.stringify({ u: uid, t: Date.now(), d: d })); } catch (e) {} return d; };
+      var p; try { p = Promise.resolve(N.schedaUid(uid)); } catch (e) { p = Promise.reject(e); }
+      schOsp[chi] = p.then(function (d) {
+        // (l'ordine dei giochi va subito dove l'app lo legge all'avvio: dalla prossima apertura vale dal primo istante, senza tessere che si spostano)
+        if (chi === "p" && d && Array.isArray(d.ordineGiochi)) try { var l = pulisciOrdine(d.ordineGiochi); if (l.join("|") === idPartenza().join("|")) l = []; if (l.length) localStorage.setItem(ORDINE_K, JSON.stringify(l)); else localStorage.removeItem(ORDINE_K); } catch (e) {}
+        return segna(d || null);
+      }, function () { return segna(vecchia); });
+    }
+    if ((opz && opz.soloCopia) || !schOsp[chi]) return Promise.resolve(vecchia);
+    return schOsp[chi];
   }
 
   // ---- 🧩 L'ORDINE DEI GIOCHI: lo decide il proprietario (IL PAPPONE) ed è uguale per tutti, in home (anche nelle categorie),
@@ -1338,7 +1371,7 @@
     var t0 = Date.now();
     function fine(c) { if (poi) try { poi(c); } catch (e) {} }
     try {
-      schedaDelProprietario().then(function (sch) {
+      schedaDelProprietario({ soloCopia: true }).then(function (sch) {   // (👤 l'ospite: solo la copia sul telefono, niente tessere che si spostano)
         // (nessuna scheda o mai salvato, o salvato qui nel frattempo: vale quello che c'è. [] salvato = ordine di partenza)
         if (!sch || !Array.isArray(sch.ordineGiochi) || t0 < ordineSalvatoA) return fine(false);
         var l = pulisciOrdine(sch.ordineGiochi), prima = idGiochi(giochi).join("|");
@@ -3151,6 +3184,7 @@
       function vai() {
         stileAvatar();   // (il profilo ora c'è di sicuro, anche se appena creato)
         cuore.caricaBot();   // i bot come li ha fatti il proprietario (in sottofondo: intanto valgono gli ultimi visti)
+        if (senzaAccesso()) schedaAiutoFacce({ soloCopia: true });   // 👤 (l'ospite: la scheda delle facce comincia ad arrivare già adesso)
         caricaOrdine();   // e l'ordine dei giochi (stessa lettura della sua scheda; la home aperta si rimette in fila da sola)
         amiciAvvia();   // il pallino verde degli amici e i loro inviti (solo col profilo)
         // pagina ricaricata (o app riaperta) senza link: la mia stanza o la mia Sala si riaprono, o si torna in quella dell'amico
@@ -3240,7 +3274,7 @@
   cuore.mioUidOnline = mioUidOnline; cuore.mischia = mischia; cuore.modiDi = modiDi; cuore.mostra = mostra; cuore.nomiGruppo = nomiGruppo;
   cuore.novitaTutteViste = novitaTutteViste; cuore.oggiStr = oggiStr; cuore.pillola = pillola; cuore.premiaPartita = premiaPartita;
   cuore.profili = profili; cuore.profiloAttivo = profiloAttivo; cuore.profiloVero = profiloVero; cuore.nomeRiservato = nomeRiservato; cuore.riempiRigaRec = riempiRigaRec; cuore.riquadroLivello = riquadroLivello;
-  cuore.salvaListaProfilo = salvaListaProfilo; cuore.sceltoModo = sceltoModo; cuore.schedaDelProprietario = schedaDelProprietario;
+  cuore.salvaListaProfilo = salvaListaProfilo; cuore.sceltoModo = sceltoModo; cuore.schedaDelProprietario = schedaDelProprietario; cuore.senzaAccesso = senzaAccesso;
   cuore.aiutaFacce = aiutaFacce; cuore.schedaAiutoFacce = schedaAiutoFacce; cuore.AIUTO_FACCE = AIUTO_FACCE;   // 🎨 (chi aiuta a fare le facce della Mini Asta)
   cuore.schermata = schermata; cuore.schermataHome = schermataHome; cuore.schermataModo = schermataModo; cuore.schermataNovita = schermataNovita;
   cuore.schermataPreGioco = schermataPreGioco; cuore.schermataRegole = schermataRegole; cuore.schermataSala = schermataSala; cuore.scriviL = scriviL;
