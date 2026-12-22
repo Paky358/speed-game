@@ -529,6 +529,14 @@
     },
     amici: function () { return (profilo && profilo.amici) || []; },
     // cerca un giocatore col nome esatto (maiuscole e spazi non contano)
+    // 👤 (22 dic 2026) chi NON ha fatto l'accesso (l'ospite) legge una scheda pubblica solo così, per uid: una lettura, niente scritture.
+    //   Serve la regola di Firestore che lascia leggere a tutti quelle due schede (il proprietario e chi fa le facce): senza, è rifiutata
+    //   e il chiamante resta com'era. conAccesso(): c'è un utente di Firebase (un profilo vero)?
+    conAccesso: function () { return !!utente; },
+    schedaUid: function (uid) {
+      if (!db || !uid) return Promise.reject(new Error("offline"));
+      return db.collection("pubblici").doc(uid).get().then(function (d) { var x = d.exists && d.data(); return x && !x.cancellato ? conGettone(x) : null; });
+    },
     cercaNome: function (nome) {
       if (!auth || !utente) return Promise.reject(new Error("offline"));
       return db.collection("pubblici").where("chiave", "==", SGNube.chiaveNome(nome)).limit(1).get()

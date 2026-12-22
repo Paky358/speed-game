@@ -43,8 +43,8 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-treccia-bufala", cat: "spesa", e: "🧀", nome: "Treccia di bufala, 1 kg", desc: "Fresca di giornata", dove: "al mercato, in Campania", prezzo: 15 },   // 24 ott 2026: Un «caseificio» non è un supermercato né un mercato: dove riscritto.
   { id: "a1-pistacchi-bronte", cat: "spesa", e: "🥜", nome: "Pistacchi di Bronte, 1 kg", desc: "DOP, già sgusciati", dove: "al mercato, in Sicilia", prezzo: 65, wow: 1, cur: "Il pistacchio di Bronte si raccoglie solo un anno sì e uno no" },   // 24 ott 2026: Il «dal produttore» non torna con la categoria spesa.
   { id: "a1-ferrero-30", cat: "spesa", e: "🍫", nome: "Ferrero Rocher, 30 praline", desc: "La confezione grande da regalo", dove: "al supermercato, a Natale", prezzo: 12.9 },
-  { id: "a1-moet", cat: "spesa", e: "🍾", nome: "Champagne Moët & Chandon", desc: "Brut Impérial, bottiglia da 75 cl", dove: "al supermercato", prezzo: 49 },   // 24 ott 2026: Categoria spesa: si compra al supermercato, non in enoteca.
-  { id: "a1-ferrari-brut", cat: "spesa", e: "🥂", nome: "Spumante Ferrari Brut, 75 cl", desc: "Il Trentodoc dei brindisi (non l'auto!)", dove: "al supermercato", prezzo: 24 },
+  { id: "a1-moet", cat: "spesa", e: "🍾", nome: "Champagne Moët & Chandon", desc: "Brut Impérial, bottiglia da 75 cl", dove: "al supermercato", prezzo: 39.9 },   // 22 dic 2026: al supermercato 36,50-39,90 (Esselunga, Dodecà): 49 è da enoteca.
+  { id: "a1-ferrari-brut", cat: "spesa", e: "🥂", nome: "Spumante Ferrari Brut, 75 cl", desc: "Il Trentodoc dei brindisi (non l'auto!)", dove: "al supermercato", prezzo: 17 },   // 22 dic 2026: scaffale 14,90-17,10 (Carrefour, Unes, Conad).
   { id: "a1-aperol", cat: "spesa", e: "🍊", nome: "Aperol, 1 litro", desc: "La bottiglia per fare lo spritz a casa", dove: "al supermercato", prezzo: 15.9 },
   { id: "a1-brunello", cat: "spesa", e: "🍷", nome: "Brunello di Montalcino, 75 cl", desc: "Una bottiglia di annata recente", dove: "al supermercato", prezzo: 35 },   // 24 ott 2026: Per la categoria spesa il «dove» non può essere l'enoteca.
   { id: "a1-montenegro", cat: "spesa", e: "🥃", nome: "Amaro Montenegro, 70 cl", desc: "La bottiglia da tenere in credenza", dove: "al supermercato", prezzo: 14 },
@@ -105,7 +105,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-crazy-pizza", cat: "bar", e: "🍕", nome: "Margherita da Briatore", desc: "Una margherita da Crazy Pizza, il locale di Briatore", dove: "a Milano", prezzo: 17, wow: 1, cur: "Nel 2022 costava 14 €: le polemiche fecero il giro d'Italia" },   // controllo 16 ott: 17 € dal 2024 (ANSA, Gambero Rosso)
   { id: "a1-capodanno", cat: "bar", e: "🥂", nome: "Cenone di Capodanno", desc: "Menù di pesce con brindisi, a persona", dove: "al ristorante", prezzo: 90 },
   { id: "a1-cena-pesce-due", cat: "bar", e: "🐟", nome: "Cena di pesce per due", desc: "Antipasti, primo, grigliata e vino, in un buon ristorante di mare", dove: "in un ristorante sul mare in Puglia", prezzo: 130 },   // 14 dic 2026, ripasso: testo più chiaro (prezzo uguale)
-  { id: "a1-francescana", cat: "bar", e: "⭐", nome: "Menù di Massimo Bottura", desc: "Il menù degustazione per una persona, vini esclusi", dove: "all'Osteria Francescana", prezzo: 330, wow: 1, cur: "È stato due volte il miglior ristorante del mondo, nel 2016 e nel 2018" },
+  { id: "a1-francescana", cat: "bar", e: "⭐", nome: "Menù di Massimo Bottura", desc: "Il menù degustazione per una persona, vini esclusi", dove: "all'Osteria Francescana", prezzo: 350, wow: 1, cur: "È stato due volte il miglior ristorante del mondo, nel 2016 e nel 2018" },   // 22 dic 2026: menù ufficiale del ristorante.
 
   // ---------- 🧾 SERVIZI E BOLLETTE ----------
   { id: "a1-bagno-venezia", cat: "servizi", e: "🚻", nome: "Bagno pubblico", desc: "Un ingresso, in centro", dove: "a Venezia", prezzo: 1.5, wow: 1 },
@@ -141,7 +141,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a1-accordatura", cat: "servizi", e: "🎹", nome: "Accordare il pianoforte", desc: "Un pianoforte verticale, a domicilio", prezzo: 100 },
   { id: "a1-spazzacamino", cat: "servizi", e: "🧹", nome: "Lo spazzacamino", desc: "Pulizia della canna fumaria del camino", prezzo: 100, wow: 1, cur: "Il mestiere esiste ancora: camini e stufe vanno puliti con regolarità" },
   { id: "a1-divano", cat: "servizi", e: "🛋️", nome: "Pulizia del divano", desc: "A domicilio, tre posti in tessuto", prezzo: 100 },
-  { id: "a1-passaporto", cat: "servizi", e: "🛂", nome: "Passaporto nuovo", desc: "Contributo e marca da bollo, vale 10 anni", prezzo: 115 },
+  { id: "a1-passaporto", cat: "servizi", e: "🛂", nome: "Passaporto nuovo", desc: "Contributo e marca da bollo, vale 10 anni", prezzo: 116.2 },   // 22 dic 2026: 73,50 di marca + 42,70 del libretto.
   { id: "a1-otturazione", cat: "servizi", e: "🦷", nome: "Otturazione di un dente", desc: "Una carie piccola, dal dentista privato", prezzo: 120 },
   { id: "a1-lavatrice-rotta", cat: "servizi", e: "🧰", nome: "Riparare la lavatrice", desc: "Uscita del tecnico e pompa nuova", prezzo: 120 },
   { id: "a1-animatore", cat: "servizi", e: "🤡", nome: "Animatore per una festa", desc: "Due ore di giochi per bambini", prezzo: 130 },
@@ -208,7 +208,7 @@ window.SG_PREZZO.vetrine.push(
   ] },
   { id: "a1-v-meglio-italia", titolo: "Il meglio d'Italia", e: "🍷", pezzi: [
     { e: "🍷", nome: "Dodici bottiglie di Sassicaia", desc: "Il famoso rosso toscano, annata recente", dove: "in enoteca", prezzo: 3600 },
-    { e: "🧀", nome: "Forma intera di Parmigiano", desc: "Quaranta chili, stagionata 24 mesi", dove: "dal caseificio", prezzo: 700 },
+    { e: "🧀", nome: "Forma intera di Parmigiano", desc: "Quaranta chili, stagionata 24 mesi", dove: "dal caseificio", prezzo: 870 },   // 22 dic 2026: negozio del Consorzio, 24 mesi: 20 kg a 440 €, forma 21,62-24 €/kg.
     { e: "🍶", nome: "Aceto balsamico tradizionale", desc: "Di Modena DOP, invecchiato 25 anni, 100 ml", dove: "in acetaia", prezzo: 90 }
   ] },
   { id: "a1-v-vivere-milano", titolo: "Vivere a Milano", e: "🏙️", pezzi: [

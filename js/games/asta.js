@@ -9043,6 +9043,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     setTimeout(fine, 4000);   // (la rete lenta non tiene fermo l'editor)
     Promise.all(chi.map(function (w) { var p; try { p = Promise.resolve(w[1]()); } catch (e) { p = Promise.resolve(null); }
       return p.then(function (sch) {
+        if (fatto && C.senzaAccesso && C.senzaAccesso()) return;   // 👤 (22 dic 2026) l'ospite: arrivate a partita già cominciata valgono dalla prossima (mai facce che cambiano a metà)
         if (!sch || !sch.fantaAspetto || typeof sch.fantaAspetto !== "object" || (ASP_SALVA.t && mioAsp() === w[0])) return;   // (la mia, mentre la sto salvando, resta quella del telefono)
         ASP_MAPPE[w[0]] = sch.fantaAspetto; try { localStorage.setItem(ASP_LS[w[0]], JSON.stringify(sch.fantaAspetto)); } catch (e) {}
       }, function () {}); })).then(function () { unisciAspetto(); fine(); }, fine);

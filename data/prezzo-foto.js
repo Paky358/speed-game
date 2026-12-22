@@ -1096,7 +1096,7 @@ window.SG_PREZZO_FOTO = {
   "a7-cartier-tank-must-quarzo": "d/df/Cartier_Tank.jpg|2726",   // Cartier Tank Must, quarzo
   "a7-cartier-love-bracciale-medio": "f/fa/Cartier_love_collection_re_launched.jpg|155",   // Cartier LOVE, bracciale medio
   "a7-tank-louis-cartier-oro-giallo": "d/df/Cartier_Tank.jpg|2726",   // Tank Louis Cartier, oro giallo, modello piccolo
-  "a7-bus-a-roma-biglietto-da-100-minuti": "a/ab/ATAC_Iveco_Bus_Urbanway_(230).jpg|3900",   // Bus a Roma, biglietto da 100 minuti
+  // 22 dic 2026, messo da parte: prodotto messo da parte → "a7-bus-a-roma-biglietto-da-100-minuti": "a/ab/ATAC_Iveco_Bus_Urbanway_(230).jpg|3900",   // Bus a Roma, biglietto da 100 minuti
   "a7-biglietto-della-metro-di-parigi": "0/01/Pont_de_Bir-Hakeim,_may_2025.jpg|3000",   // Biglietto della metro di Parigi
   "a7-ingresso-alla-basilica-di-san-marco": "6/61/Venezia_Basilica_di_San_Marco_Fassade_2.jpg|4574",   // Ingresso alla Basilica di San Marco
   "a7-traghetto-napoli-capri-nave-lenta": "3/33/Capri_coastline.jpg|3072",   // Traghetto Napoli-Capri, nave lenta
@@ -1214,7 +1214,7 @@ window.SG_PREZZO_FOTO = {
   "a7-lavaggio-a-secco-di-un-abito": "3/3b/Dry_cleaned_clothes_(Unsplash).jpg|7003",   // Lavaggio a secco di un abito
   "a7-personal-trainer-un-ora": "7/7c/Dumbells_and_free_weights_in_a_gym.jpg|4041",   // Personal trainer, un'ora
   "a7-zeppola-di-san-giuseppe": "b/b8/Zeppole_di_San_Giuseppe.jpg|960",   // Zeppola di San Giuseppe
-  "a7-pani-ca-meusa": "e/e3/Pani_ca_meusa.jpg|3968",   // Pani ca' meusa
+  // 22 dic 2026, messo da parte: prodotto messo da parte → "a7-pani-ca-meusa": "e/e3/Pani_ca_meusa.jpg|3968",   // Pani ca' meusa
   "a7-pasta-di-gragnano-igp-500-g": "e/e9/Spaghetti_di_Gragnano_e_colatura_di_alici.jpg|2800",   // Pasta di Gragnano IGP, 500 g
   "a7-pomodori-san-marzano-dop-400-g": "4/4f/San_Marzano_Tomatoes.jpg|698",   // Pomodori San Marzano DOP, 400 g (22 nov 2026, ripasso: Pomodori allungati sulla pianta: tipo San Marzano riconoscibile, ma non i pelati in…; prima TomateSanMarzano.jpg)
   "a7-cioccolato-di-modica-igp-100-g": "9/98/Cioccolato_di_Modica.jpg|5472",   // Cioccolato di Modica IGP, 100 g

@@ -695,7 +695,7 @@
       ".pz-desc{font-size:13.5px;font-weight:600;color:#4c4a66;line-height:1.28}",
       ".pz-dove{font-size:12.5px;font-weight:800;color:#b0184f}",
       ".pz-cur{margin-top:4px;font-size:12.5px;font-weight:700;color:#5c3c00;background:rgba(224,34,90,.12);border-radius:10px;padding:4px 8px;line-height:1.3}",
-      ".pz-scheda .pz-tag{margin-top:4px}",
+      ".pz-scheda .pz-nome{text-wrap:balance}.pz-scheda .pz-tag{margin-top:4px}",
       ".pz-scheda.piccola{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:6px 10px;border-radius:14px;width:min(360px,96%)}",
       ".pz-scheda.piccola .pz-emo{font-size:30px;width:auto;height:auto;background:none}.pz-scheda.piccola .pz-nome{font-size:16px}.pz-scheda.piccola .pz-cat{display:none}",
       ".pz-scheda.piccola .pz-desc{width:100%;font-size:12px;line-height:1.22}.pz-scheda.piccola .pz-dove{width:100%;font-size:11.5px}",
@@ -973,7 +973,7 @@
       ".pz-sc.mist{background:linear-gradient(#ffe3f3,#ffb8de)}.pz-sc.mist.sel{background:linear-gradient(#ffe6ee,#ffc4d6)}",
       ".pz-tot{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:#fff}",
       ".pz-indizio{font-size:14px;font-weight:800;color:var(--o-testo);background:rgba(224,34,90,.18);box-shadow:inset 0 0 0 1px var(--o-filo-oro);border-radius:12px;padding:5px 10px;line-height:1.3}.pz-indizio small{display:block;font-size:12px;font-weight:600}",
-      ".pz-tutto{font-size:32px;font-weight:900;color:var(--o-oro-testo);text-shadow:0 0 22px rgba(255,79,134,.8),0 3px 0 #a85c00;animation:pzPulsa .5s ease-in-out 4}",
+      ".pz-tutto{white-space:nowrap;font-size:min(32px,calc(10.4vw / var(--pz-z,1)));font-weight:900;color:var(--o-oro-testo);text-shadow:0 0 22px rgba(255,79,134,.8),0 3px 0 #a85c00;animation:pzPulsa .5s ease-in-out 4}",
       // ⏩ Avanti
       ".pz-avanti{display:flex;align-items:center;justify-content:center;gap:10px}.pz-avanti .quanti{font-size:14px;font-weight:800;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px}",
       ".pz-attesa{margin:0;text-align:center;font-weight:800;color:var(--o-tenue)}",
