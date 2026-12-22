@@ -62,7 +62,51 @@
     await tessera(P); if (!W.clicca(P, /apro io|Con gli amici/, ".modo-grande")) no("niente online"); await W.dorme(500); W.clicca(P, /Apri la stanza/);
     var c = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 25000); if (!c) no("la stanza non si apre"); return c;
   }
-  COPIONE.aggiungi("so2", { nome: "Mini Asta, lancio: la regola ricordata con un anno passato, e il proprietario che ospita la 2017-18", fai: async function () {
+  // so3 Gli amici del proprietario (ANNI_ANCHE): «Il Duce» e « IL  DUCE 2 » (profili finti) vedono gli anni; Mario, «Il Duce 3» e un ospite che si
+  //     chiama «il duce» no; IL PAPPONE sì; «Trova la partita» senza anni. Poi «Il Duce» ospita la 2017-18: un amico e un ospite nuovo la giocano.
+  COPIONE.aggiungi("so3", { nome: "Mini Asta, lancio: gli anni anche agli amici del proprietario", fai: async function () {
+    var casi = [["Il Duce", "Il Duce", true], ["Il Duce 2", " IL  DUCE 2 ", true], ["Pap", "IL PAPPONE", true], ["Mario", "Mario", false], ["Il Duce 3", "Il Duce 3", false], ["Ospite", null, false]];
+    var vie = [["telefono", /Su questo telefono/], ["trova", /Trova la partita/]], out = [];
+    for (var i = 0; i < casi.length; i++) {
+      var K = casi[i], id = "D" + i, L = i % 2 ? 360 : 412, H = i % 2 ? 640 : 915, w;
+      if (!K[1]) {   // (un ospite che si scrive «il duce»)
+        chiudi(); w = await W.apriTel(id, opz(id, true, "ospite")); misura(id, L, H);
+        var b = await W.aspetta(function () { return w.document.querySelector(".bp-gioca"); }, 25000), c = w.document.querySelector(".bp-ing-nome"); if (!b || !c) no("ospite: manca «Come ti chiami?»");
+        c.value = "il duce"; c.dispatchEvent(new w.Event("input", { bubbles: true })); await W.dorme(200); b.click(); await W.dorme(1000);
+      }
+      for (var j = 0; j < 2; j++) {
+        if (!K[1]) w = await apri(id, true, "ospite", L, H);
+        else { chiudi(); w = await W.apriTel(id, Object.assign(opz(id, true, ""), { profilo: { nome: K[1], uid: "finto-" + i } })); misura(id, L, H); }
+        var io = w.SGCuore.profiloAttivo() || {};
+        if (K[1] ? io.ospite || io.nome !== K[1] : !io.ospite || io.nome !== "il duce") no(K[0] + ": il profilo di prova è «" + io.nome + "», ospite " + !!io.ospite);
+        await tessera(w); if (!W.clicca(w, vie[j][1], ".modo-grande")) no(K[0] + ": manca " + vie[j][0]);
+        await W.dorme(1200); await foto(id, ["so3", K[0], vie[j][0]].join("-"));
+        if (!j && !/Come si compra|Asta normale/.test(w.document.body.textContent)) no(K[0] + ": non sono alle regole");
+        var a = anni(w.document); if (!!a !== (!j && K[2])) no(K[0] + ", " + vie[j][0] + ": " + (a ? "si vede «" + a + "»" : "la scelta dell'anno non c'è"));
+        if ((w.__err || []).length) no(K[0] + ": " + w.__err[0]);
+      }
+      out.push(K[0] + (K[2] ? " sì" : " no"));
+    }
+    chiudi();
+    var P = await W.apriTel("Duce", Object.assign(opz("Duce", true, "", { formato: "fanta", stagione: S17 }), { profilo: { nome: "Il Duce", uid: "finto-duce" } })), C = await stanza(P);
+    await W.apriTel("Luca", Object.assign(opz("", true, "profilo"), { hash: "gioco=astafanta&stanza=" + C, x: 185 }));
+    var n = await W.apriTel("Nina", Object.assign(opz("", true, "ospite"), { hash: "gioco=astafanta&stanza=" + C, x: 370 }));
+    var g = await W.aspetta(function () { return n.document.querySelector(".bp-gioca"); }, 15000); if (g) g.click();
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 20000)) no("non sono in 3 ma in " + (vm(C).giocatori || []).length);
+    if (vm(C).stagione !== S17) no("nella saletta del Duce la stagione è " + vm(C).stagione);
+    W.clicca(P, /Comincia/);
+    if (!await W.aspetta(function () { return vm(C).fase === "asta" && vm(C).asta && vm(C).asta.carta; }, 30000)) no("l'asta del Duce non comincia");
+    await W.dorme(1500);
+    ["Duce", "Luca", "Nina"].forEach(function (k) {
+      var f = W.finestra(k), S = (f.SG_FANTA_STAGIONI || {})[S17];
+      if (!S || f.SG_FANTA_QUOTAZIONI !== S.QUOTAZIONI || !f.document.querySelector(".as-stagione")) no("su " + k + " non è la 2017-18");
+    });
+    await foto("Nina", "so3-ospite-in-partita");
+    var e = W.erroriTel(); if (e.length) no(e.slice(0, 2).join(" | "));
+    out.push("Il Duce ospita la 2017-18, la giocano un amico e un ospite (" + vm(C).asta.carta.nome + ")");
+    chiudi(); return out.join("; ");
+  } });
+  COPIONE.aggiungi("so2",{ nome: "Mini Asta, lancio: la regola ricordata con un anno passato, e il proprietario che ospita la 2017-18", fai: async function () {
     var x = [], i, IMP = { formato: "fanta", stagione: S17 }, casi = [["Giulia", "", null], ["Pap", "pap", S17]];
     for (i = 0; i < 2; i++) {
       chiudi(); var K = casi[i], P = await W.apriTel(K[0], opz(K[0], true, K[1], IMP)), C = await stanza(P);
