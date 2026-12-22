@@ -23,7 +23,7 @@ async function gioca(M, tel, opz) {
       else if (tasto && slots.length && !conf && u.f === 1 && t > u.a + 2500) { u.f = 2; tasto.click(); }
     } catch (e) { S.note.push(n + ": " + e.message); } }), 90);
   }, tel);
-  const firma = () => M.ev(tel => { const f = x => { const d = window.finestra(x).document, b = d.querySelector(".tl-stato"), v = !!d.querySelector(".fine-tasti"); return (v ? "FINE " : "") + ((b || {}).textContent || "").slice(0, 60) + ([].some.call(d.querySelectorAll(".tl-esito,.tl-verd"), e => e.offsetParent) ? " [esito]" : ""); }; return { k: f(tel[0]), note: window.__TLG.note.splice(0, 3) }; }, tel);
+  const firma = () => M.ev(tel => { const f = x => { const d = window.finestra(x).document, b = d.querySelector(".tl-stato"), v = !!d.querySelector(".fine-tasti") || /Classifica finale|Partita finita/.test(d.body.innerText); return (v ? "FINE " : "") + ((b || {}).textContent || "").slice(0, 60) + ([].some.call(d.querySelectorAll(".tl-esito,.tl-verd"), e => e.offsetParent) ? " [esito]" : ""); }; return { k: f(tel[0]), note: window.__TLG.note.splice(0, 3) }; }, tel);
   let ult = "", t1 = 0, tp = Date.now(), t0 = Date.now(), fatto = 0;
   for (;;) {
     const v = await firma(); v.note.forEach(n => M.scrivi("nota copione: " + n));

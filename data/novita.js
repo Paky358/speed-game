@@ -9,6 +9,59 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 689,
+    data: "22 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",
+    descrizione: [
+      "🛵 «Quanti italiani su 100 dormono col loro animale nel letto?»: arrivano 66 domande sulle abitudini degli italiani, con la colonna da 0 a 100.",
+      "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
+      "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
+      "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
+    v: 688,
+    data: "22 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
+    descrizione: [
+      "Mentre si scelgono le parole, il tasto indietro ti chiede se vuoi davvero lasciare la partita: prima uscivi subito, e in due finiva anche per l'altro.",
+      "A ogni turno riparti con la matita in mano: il secchiello rimasto acceso non ti colora più tutto il foglio al primo tocco.",
+      "Quando compare la parola svelata, niente le passa più sopra.",
+      "I colori della prima fila si vedono puliti, e i punti stanno sempre accanto al loro nome."
+    ]
+  },
+  {
+    v: 687,
+    data: "22 dicembre 2026",
+    titolo: "📜 La linea del tempo: il risultato si legge con calma",
+    descrizione: [
+      "Quando vi passate il telefono, il risultato non sparisce più dopo due secondi: resta finché non toccate «Avanti».",
+      "Sui telefoni piccoli il riquadro «Andava qui» si vede intero, e gli anni avanti Cristo stanno al centro della carta.",
+      "«Ha finito le sue carte» si legge una volta sola, senza un cartello sopra che copriva la scritta."
+    ]
+  },
+  {
+    v: 686,
+    data: "22 dicembre 2026",
+    titolo: "🍹 Indovina il Paese: indizi sempre al loro posto",
+    descrizione: [
+      "Due squadre sullo stesso telefono: dopo un errore adesso si vedono la distanza, la freccia e il nuovo indizio. Prima restava scritto «I vostri tentativi arrivano…».",
+      "Online vedi cosa sta scrivendo il tuo compagno in tutti e tre i tentativi, non solo nel primo.",
+      "I nomi lunghi, come Repubblica Dominicana, si leggono interi anche sui telefoni piccoli."
+    ]
+  },
+  {
+    v: 685,
+    data: "22 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: tutto più ordinato",
+    descrizione: [
+      "In pochi le scritte non diventano più enormi: notizia, risposte e classifica hanno la stessa misura che si giochi in 3 o in 8.",
+      "I nomi lunghi non coprono più le risposte, e «(tu)» in classifica si legge sempre.",
+      "Sullo stesso telefono la notizia e le risposte restano ferme quando compare il tasto, e in partita ognuno ha il gettone che ha scelto.",
+      "La risposta vera non si riconosce più dalla lettera maiuscola."
+    ]
+  },
+  {
     v: 684,
     data: "22 dicembre 2026",
     titolo: "🕵️ Parole in Codice: scritte che non si coprono",

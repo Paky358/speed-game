@@ -281,6 +281,13 @@ Il proprietario tramite il Cervello: «vai prima con il Quiz, fuori le domande c
 - La memoria delle domande già viste va sul testo della domanda: chi ha cambiato solo le risposte resta «già vista»; quelle col testo cambiato tornano come nuove una volta.
 - Facili per categoria (partenza | tenute | riscritte | fuori | restano): Anni 80, 90 e 2000 77 42 6 29 48 · Arte 70 38 5 27 43 · Calcio 72 43 2 27 45 · Cartoni animati 75 30 16 29 46 · Cinema 81 47 6 28 53 · Corpo umano e biologia 78 26 13 39 39 · Cucina 93 48 6 39 54 · Diritto e leggi 69 37 17 15 54 · Personaggi famosi 67 37 5 25 42 · Fumetti e supereroi 76 41 8 27 49 · Geografia 83 46 0 37 46 · Giochi e passatempi 69 28 11 30 39 · Italia e tradizioni 66 40 4 22 44 · Libri e scrittori 83 41 19 23 60 · Miti e leggende 76 36 10 30 46 · Moda e stile 77 43 7 27 50 · Motori e viaggi 83 40 12 31 52 · Musica italiana 66 47 4 15 51 · Musica dal mondo 81 60 1 20 61 · Animali e natura 72 22 19 31 41 · Numeri e logica 85 43 2 40 45 · Lingua e modi di dire 96 23 33 40 56 · Scienza 87 46 2 39 48 · Serie e programmi TV 60 34 17 9 51 · Spazio e astronomia 73 44 5 24 49 · Altri sport 82 53 5 24 58 · Storia 77 46 3 28 49 · Tecnologia e invenzioni 77 32 9 36 41 · Videogiochi 77 38 11 28 49.
 
+## ➕ 61 facili nuove per le 7 categorie corte (22 dic 2026)
+Via del proprietario tramite il Cervello: «scrivi le 61 domande facili nuove per le 7 categorie più corte».
+- Corpo umano 11, Giochi 11, Natura 9, Tecnologia 9, Personaggi famosi 8, Arte 7, Italia 6: ora ognuna ha circa 50 facili. In tutto **5.987 domande, 1.470 facili**.
+- Scritte 104, scelte 61: fuori quelle che alla lettura alla cieca «sanno tutti» (10 amici su 10) o che si capiscono dalla domanda. Niente doppioni con quelle che ci sono né con le scartate.
+- Le fonti (due per domanda) stanno in `D:/SG-quiz-prove/domande/nuove4/<categoria>.json`; il lavoro in `D:/SG-quiz-prove/ripasso/facili-nuove/`.
+- Le 10 in bilico (Annibale, il doge, gli alcolici del Proibizionismo, Raffaella Carrà, «Albachiara», il Santo Graal, Nadal, Del Piero, la regina degli scacchi, il ramen) restano fuori finché il proprietario non risponde.
+
 ## 🗳️ Il voto della categoria in tanti (21 dic 2026, novità v677)
 - Il proprietario: «quando molte persone scelgono una categoria si bugga graficamente e i nomi e la categoria vanno fuori scala, bisogna vedere sta cosa».
 - **La causa**: le tre schede restavano basse (62-124 punti) anche con lo schermo mezzo vuoto, e i nomi di chi votava erano una riga di testo che andava a capo senza limite: spingeva il nome della categoria fuori dalla scheda, sopra e sotto. Si vedeva già da 6 giocatori coi nomi lunghi.

@@ -471,6 +471,8 @@
       var cod = piano[k] === "si" ? c.p[0] : sbagliato(c, gia); gia.push(cod);
       await rispondi(P, cod, k === 0);
       await W.dorme(250);
+      // (22 dic 2026) dopo un errore si vedono il tentativo e l'indizio nuovo: a due squadre restava «I vostri tentativi arrivano…»
+      if (piano[k] !== "si" && k < 2 && (P.document.querySelectorAll(".dd-tent .dd-slot.no").length !== k + 1 || !P.document.querySelector(k ? ".dd-ind.n.su" : ".dd-ind.p.su"))) no("dopo l'errore " + (k + 1) + " non si vedono tentativi e indizi («" + (P.document.querySelector(".dd-tent") || {}).textContent + "»)");
     }
     var b = await W.aspetta(function () { return P.document.querySelector(".dd-avanti"); }, 6000);
     if (!b) no("dopo il piatto non c'è la scheda con «Prossima portata»");
