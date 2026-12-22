@@ -146,6 +146,7 @@
     }
   }
   COPIONE.aggiungi("upmisto", { nome: "Una parola sola: controllo prima del lancio", fai: async function () {
+    clearInterval(W.__autoConferma);   // (i telefoni finti dicono «sì» da soli alle domande: qui il tasto indietro si prova davvero)
     var base = W.__pfOpz, out = [], log = [];
     for (var i = 0; i < base.quali.length; i++) {
       try { Object.keys(W.BR.tel).forEach(function (n) { try { W.spegni(n); } catch (e) {} }); } catch (e) {} await W.dorme(1200); W.__pfLog = [];

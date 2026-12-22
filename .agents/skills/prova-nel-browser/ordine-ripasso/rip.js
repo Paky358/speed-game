@@ -107,7 +107,7 @@
       var mie = o.mie && o.mie[nome], osp = (o.ospiti || []).indexOf(nome) >= 0; if (osp) opz = Object.assign({}, opz || {}, { profilo: false });
       var w = await W.apriTel(nome, Object.assign({ x: 3000 }, opz || {}, mie ? { prima: function (ww) { try { var pr = (opz && opz.prima); if (pr) pr(ww); } catch (e) {} } } : {}));
       if (mie) { try { w.SG.salvaListaProfilo("ordine", mie); } catch (e) { nota("parole di " + nome + " non salvate: " + e.message); } }
-      metti(nome); spia(nome); if (osp) await entraOspite(nome, w); return w;
+      metti(nome); spia(nome); if (osp && !Object.keys(alias).some(function (k) { return alias[k] === nome; })) await entraOspite(nome, w); return w;
     }
     function ruoloDi(nome, v) {
       var p = chiDi(nome); if (!p || v.fase !== "gioco") return v.fase === "fine" ? "fine" : "guarda";

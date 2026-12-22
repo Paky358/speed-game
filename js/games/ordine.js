@@ -3054,7 +3054,7 @@
         return fineServizio();
       }
       // (il capo: lo si aspetta; passati i 3 minuti niente più conto, e i suoi compagni possono fare loro il capo)
-      var d = stato("⏳ " + (vm.attesa.k === r.team ? "" : "I " + SQ[vm.attesa.k].nome + ": ") + "aspettiamo " + (vm.attesa.capo ? "il capo, " : "") + vm.attesa.chi + "… ");
+      var d = stato("⏳ " + (vm.attesa.k === r.team ? "Aspettiamo " : "I " + SQ[vm.attesa.k].nome + ": aspettiamo ") + (vm.attesa.capo ? "il capo, " : "") + vm.attesa.chi + "… ");
       if (!vm.attesa.scad) d.appendChild(conto(ui, "attesa", vm.attesa.ms));
       if (r.prendi) stato("Il vostro capo non è ancora tornato: se volete, uno di voi può prendere il suo posto.");
       return fineServizio();
