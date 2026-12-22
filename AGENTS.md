@@ -75,6 +75,7 @@ Il proprietario lavora con Claude da due computer, tenuti allineati da GitHub. Q
 - Scene animate grandi: animare solo transform/opacity, sfondi e luci su canvas.
 - **Sopra le cose che si muovono o si ridisegnano spesso le faccine vanno in FOTO, mai come SVG** (l'apertura delle buste della Mini Asta scattava su tutti i telefoni). → `docs/giochi/astafanta-asta.md`
 - **Le immagini ferme le fa Gemini** (regola fissa del proprietario, 3 dic 2026: «se nello sfondo l'immagine non si deve muovere, facciamolo fare a Gemini che lo fa meglio»). Sfondi dei temi, copertine e scene di fondo NON si disegnano col codice. La chat prepara il testo da dare a Gemini (misure, dove resta lo spazio libero, niente scritte) e il posto dove mettere il file; il proprietario la genera e la manda. Finché non arriva, sotto c'è un fondo scuro semplice. Col codice si disegna solo quello che si muove o cambia durante la partita.
+- **🔤 Nei titoli dei giochi la maiuscola alle parole importanti** (22 dic 2026, il proprietario: «vai, sistema le parole importanti in maiuscolo»): minuscole solo le paroline (del, il, la, e, a, di, in, d'), es. «La Linea del Tempo», «Indovina il Prezzo»; cambia solo quello che si legge, mai id, chiavi o file. → `docs/regole-comuni.md`
 - **MAI nelle scritte il nome di un gioco protetto** (Pictionary, Codenames, Taboo, Red Flags…) né di programmi di altri. → `docs/revel-house.md`
 - **Ogni scritta ha più di un esito** (il proprietario, 14 nov 2026: «se un'azione con una scritta ha come risultato sempre la stessa cosa, vuol dire che è uno spoiler»): ogni annuncio deve poter finire in almeno due modi, e fino all'esito scene, tempi e scritte sono identiche. **Niente spoiler**: online nessuno vede come va a finire prima degli altri. → `docs/giochi/astafanta-giornata.md`
 - **Online, quello che vedono tutti lo decide chi tiene la partita**: frasi, scene e ordini col seme, MAI `Math.random()` per una cosa che vedono tutti; MAI l'ora dei telefoni presa così com'è (gli orologi sono diversi: nella foto i secondi che mancano, o l'ora di chi tiene la partita convertita). → `docs/online.md`, `docs/giochi/astafanta-giornata.md`
@@ -120,9 +121,9 @@ Ogni gioco ha (o avrà) il suo file `docs/giochi/<id>.md`, con l'id di `js/elenc
 |---|---|---|
 | 🔨 L'Asta (temi: Zombie, Colpo in Banca) | `asta` | `docs/giochi/asta.md` |
 | ⚽ Mini Asta del Fanta | `astafanta` | `docs/giochi/astafanta.md` (indice) → `-asta`, `-giornata`, `-azioni`, `-facce`, `-trofei`, `-album`; anche `docs/diario-stagione-2017.md` |
-| 📜 La linea del tempo | `timeline` | `docs/giochi/timeline.md`; anche `docs/diario-linea-tempo-16nov.md` |
+| 📜 La Linea del Tempo | `timeline` | `docs/giochi/timeline.md`; anche `docs/diario-linea-tempo-16nov.md` |
 | 🎡 La Ruota Fortunata | `ruota` | `docs/giochi/ruota.md`; senza studio in `docs/stile.md`; anche `docs/ruota-giro3-piano.md` |
-| 🏷️ Indovina il prezzo | `prezzo` | `docs/giochi/prezzo.md` |
+| 🏷️ Indovina il Prezzo | `prezzo` | `docs/giochi/prezzo.md` |
 | 📡 Stessa Lunghezza d'Onda | `lunghezza` | `docs/giochi/lunghezza.md` |
 | 🤨 Una Vita Perfetta… Quasi | `sipero` | `docs/giochi/sipero.md` |
 | 😂 Memata | `memata` | `docs/giochi/memata.md` |

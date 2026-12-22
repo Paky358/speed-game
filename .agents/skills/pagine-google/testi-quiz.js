@@ -23,9 +23,9 @@ module.exports = {
     ]
   },
   unaparola: {
-    titolo: "Una parola sola online: il gioco degli indizi",
-    descr: "Una parola sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10. Più di {N} giochi.",
-    h1: "Una parola sola: dai l'indizio giusto, ma non uguale agli altri",
+    titolo: "Una Parola Sola online: il gioco degli indizi",
+    descr: "Una Parola Sola online con gli amici, gratis: scrivete un indizio di una parola sola, ma gli indizi uguali si cancellano! Da 3 a 10. Più di {N} giochi.",
+    h1: "Una Parola Sola: dai l'indizio giusto, ma non uguale agli altri",
     intro: "Uno di voi deve indovinare una parola misteriosa. Tutti gli altri gli danno un aiuto di una sola parola, scritta di nascosto. C'è un trucco: gli indizi uguali si cancellano!",
     sezioni: [
       { t: "Come si gioca", p: ["A turno uno indovina. Gli altri vedono la parola misteriosa e scrivono di nascosto un indizio di una parola sola (in 3 giocatori, due a testa)."], li: ["Gli indizi uguali si cancellano, anche al plurale, e anche quelli che contengono la parola stessa.", "Chi ha scritto può cancellare anche i quasi uguali, come «pane» e «panino».", "Gli indizi rimasti si girano uno alla volta.", "Chi indovina ha un solo tentativo, oppure passa."] },
@@ -82,9 +82,9 @@ module.exports = {
     ]
   },
   prezzo: {
-    titolo: "Indovina il prezzo online gratis: il quiz dei prezzi",
+    titolo: "Indovina il Prezzo online gratis: il quiz dei prezzi",
     descr: "Quanto costa? Indovina il prezzo di cose vere prima degli amici: online, sullo stesso telefono o contro i Bot. Gratis, tra più di {N} giochi.",
-    h1: "Indovina il prezzo: quanto costa? Scoprilo prima degli amici",
+    h1: "Indovina il Prezzo: quanto costa? Scoprilo prima degli amici",
     intro: "Compare un prodotto vero, tu scrivi quanto pensi che costi. Vince chi ci va più vicino senza sforare! Ispirato ai quiz della televisione, ma da fare tra amici, dal telefono.",
     sezioni: [
       { t: "Come si gioca", p: ["Si parte con l'Offerta: si apre il sipario, esce un prodotto e avete 20 secondi per scrivere il prezzo. Vince chi ci va più vicino senza superarlo. Se sforate tutti, si rifà una volta sola."], li: ["Chi vince l'Offerta sceglie un gioco a premi, e giocate tutti insieme.", "La Ruota del 100: vince chi si avvicina di più a 100 senza superarlo.", "La Vetrina finale: tanti premi insieme, offerta segreta sul totale, vince chi si avvicina di più.", "In alternativa c'è la modalità Solo il prezzo: un oggetto dopo l'altro."] },

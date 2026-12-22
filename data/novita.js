@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 696,
+    data: "22 dicembre 2026",
+    titolo: "🔤 Nomi dei giochi in ordine",
+    descrizione: [
+      "Tutti i giochi hanno la maiuscola alle parole importanti: ora si legge «La Linea del Tempo», «Indovina il Prezzo» e «Una Parola Sola»."
+    ]
+  },
+  {
     v: 695,
     data: "22 dicembre 2026",
     titolo: "🔥 La prima schermata si fa bella",

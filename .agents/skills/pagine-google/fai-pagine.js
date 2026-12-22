@@ -36,7 +36,7 @@ var IN_ATTESA = { arena: 1 };   // 🏟️ L'Arena (3 dic 2026): pubblicata per 
 var NOMI = {
   scarabocchio: "Disegna e Indovina", impostore: "L'Infiltrato", pecoranera: "Tutti d'Accordo", ordine: "Parole in Codice",
   drop4: "Quattro in Fila", calciobiliardo: "Calcio a Dischi", dadoveviene: "Indovina il Paese", sipero: "Una Vita Perfetta… Quasi",
-  horto: "Al Galoppo!", ruota: "La Ruota Fortunata", prezzo: "Indovina il prezzo", astafanta: "Mini Asta del Fanta", hockey: "Air Hockey"
+  horto: "Al Galoppo!", ruota: "La Ruota Fortunata", prezzo: "Indovina il Prezzo", astafanta: "Mini Asta del Fanta", hockey: "Air Hockey"
 };
 // l'ordine delle pagine (i più forti prima) e l'indirizzo di ognuna: revelhouse.it/giochi/<indirizzo>/ (NON cambiarli: Google li ricorda)
 var PAGINE = [
@@ -63,7 +63,7 @@ fs.readdirSync(__dirname).filter(function (f) { return /^testi-.*\.js$/.test(f);
 
 // ---- i giochi, dalle schede (js/elenco-giochi.js) e da js/core.js ----
 var SCHEDE = {};
-leggi("js/elenco-giochi.js").replace(/^\s*scheda\("([a-z0-9]+)", "[a-z0-9]+", (\{.*\})\);\s*$/gm, function (_, id, j) { SCHEDE[id] = JSON.parse(j); });
+leggi("js/elenco-giochi.js").replace(/^\s*scheda\("([a-z0-9]+)", "[a-z0-9-]+", (\{.*\})\);\s*$/gm, function (_, id, j) { SCHEDE[id] = JSON.parse(j); });
 var core = leggi("js/core.js");
 function oggetto(nome) { var m = new RegExp("var " + nome + " = (\\{[^}]*\\})").exec(core); if (!m) throw new Error("Non trovo " + nome + " in js/core.js"); return Function("return " + m[1])(); }
 var NASCOSTI = oggetto("GIOCHI_NASCOSTI"), ONLINE = oggetto("GIOCHI_ONLINE"), CAT = oggetto("CAT_GIOCO");

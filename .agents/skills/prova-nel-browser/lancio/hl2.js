@@ -166,4 +166,32 @@
     if (esiti.some(function (e) { return /^NO/.test(e); })) A.no(esiti.join("\n"));
     return esiti.join("\n");
   } });
+  // mt1 (22 dic 2026, 🔤 le maiuscole nei titoli): a 360x640 La Linea del Tempo, Indovina il Prezzo e Una Parola Sola si leggono interi
+  //      sulla tessera (ospite col lancio acceso: Una Parola Sola è tra gli «in arrivo») e nella home del proprietario (tutti in vista)
+  COPIONE.aggiungi("mt1", { nome: "Maiuscole nei titoli: i nomi nuovi interi sulla tessera a 360", fai: async function () {
+    esiti.length = 0;
+    var NOMI = { timeline: "La Linea del Tempo", prezzo: "Indovina il Prezzo", unaparola: "Una Parola Sola" };
+    function guarda(w, chi) {
+      Object.keys(NOMI).forEach(function (id) {
+        var t = w.document.querySelector('.tessera[data-gioco="' + id + '"], .tessera[data-arrivo="' + id + '"]'), h = t && t.querySelector("h2");
+        if (!h) return ok(false, chi + ": niente tessera di " + NOMI[id]);
+        var lh = parseFloat(w.getComputedStyle(h).lineHeight) || parseFloat(w.getComputedStyle(h).fontSize) * 1.2, righe = Math.round(h.getBoundingClientRect().height / lh);
+        var r = w.document.createRange(); r.selectNodeContents(h); var pezzi = [].map.call(r.getClientRects(), function (x) { return Math.round(x.top); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+        ok(h.textContent.trim() === NOMI[id] && h.scrollWidth <= h.clientWidth + 1 && h.scrollHeight <= h.clientHeight + 2 && righe <= 2 && h.getBoundingClientRect().right <= t.getBoundingClientRect().right,
+          chi + ": «" + h.textContent.trim() + "» intero, " + righe + " righe");
+      });
+    }
+    var G = await ospite("Osp", 360, 640, 0);
+    W.clicca(G, /Gioca/, ".bp-gioca"); await W.aspetta(function () { return tessere(G).length; }, 8000); await W.dorme(1200);
+    var sez = G.document.querySelector(".home-arrivo"); if (sez) { sez.querySelector(".arrivo-apri").click(); await W.dorme(500); }
+    guarda(G, "ospite");
+    var tl = G.document.querySelector('.tessera[data-gioco="timeline"]'); scorriA(G, tl, 200); await W.dorme(300); await W.scatta("Osp", "mt-360-linea-prezzo");
+    var up = G.document.querySelector('.tessera[data-arrivo="unaparola"]'); if (up) { scorriA(G, up, 200); await W.dorme(300); await W.scatta("Osp", "mt-360-una-parola"); }
+    var P = await W.apriTel("Pap", { x: 400, profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); misura("Pap", 360, 640, 400);
+    await W.aspetta(function () { return tessere(P).length; }, 8000); await W.dorme(1200);
+    guarda(P, "proprietario");
+    var u2 = P.document.querySelector('.tessera[data-gioco="unaparola"]'); if (u2) { scorriA(P, u2, 200); await W.dorme(300); await W.scatta("Pap", "mt-360-proprietario-una-parola"); }
+    if (esiti.some(function (e) { return /^NO/.test(e); })) A.no(esiti.join("\n"));
+    return esiti.join(" · ");
+  } });
 })();
