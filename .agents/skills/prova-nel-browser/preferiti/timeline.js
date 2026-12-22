@@ -368,7 +368,7 @@
           if (!await W.aspetta(function () { return re.test(T(G)) && /Andava qui/i.test(T(G)) && T(G).indexOf(annoTx(piano.Y)) >= 0; }, 9000)) no("Giulia non vede l'anno vero, «" + re.source + "» e «Andava qui» («" + T(G).slice(0, 200) + "»)");
           if (!misurato.esito) { var m3 = await misure(G, "Giulia"); if (m3) no("sul risultato sbagliato: " + m3); misurato.esito = true; }
         }
-        if ((es.voti || []).some(function (x) { return !x.giusto; }) && !await W.aspetta(function () { return /Volevano rubarla|Posto sbagliato/.test(T(G)); }, 9000)) no("Giulia non legge chi ha provato a rubarla senza riuscirci");
+        if ((es.voti || []).some(function (x) { return !x.giusto; }) && !await W.aspetta(function () { return /Vole(va|vano) rubarla|Posto sbagliato/.test(T(G)); }, 9000)) no("Giulia non legge chi ha provato a rubarla senza riuscirci");
         piano = null;
         await W.aspetta(function () { return W.clicca(P, /Avanti/, ".st-barra button"); }, 25000);
         continue;
@@ -489,7 +489,7 @@
     if (vm(C).fase !== "fine") no("non finisce (fase " + vm(C).fase + ", carta " + carte + ")");
     if (carte !== 10) no("le carte giocate sono " + carte);
     if (noi.length !== 3) no("i ricordi usciti sono " + noi.length + " (" + noi.join(", ") + ")");
-    if (tempi[0] < 12 || tempi[0] > 18) no("senza tocchi il risultato dura " + tempi[0] + " s");
+    if (tempi[0] < 7 || tempi[0] > 14) no("senza tocchi il risultato dura " + tempi[0] + " s");
     confrontaClassifica(C, punti);
     senzaErrori();
     return "10 carte tutti insieme, ricordi usciti: " + noi.join(" | ") + "; risultato senza tocchi " + tempi[0] + " s; " + note.join(", ") +
@@ -533,7 +533,7 @@
     var fino = Date.now() + 260000, turni = 0, sbagliate = 0, kOld = "", fatti = {};
     while (Date.now() < fino) {
       if (/Classifica finale/.test(T(P))) return turni;
-      if (W.clicca(P, /tocca a me/)) { await W.dorme(300); continue; }
+      if (W.clicca(P, /tocca a me|La classifica ▶|Avanti ▶/)) { await W.dorme(300); continue; }
       var slots = P.document.querySelectorAll(".tl-slot"), mano = P.document.querySelector(".st-sch-in .tl-mano .tit");
       if (slots.length && mano && P.document.querySelector(".tl-conferma") && kOld !== mano.textContent + "|" + slots.length) {
         var tit = mano.textContent; kOld = tit + "|" + slots.length; titoli.push(tit);
@@ -575,7 +575,7 @@
           if (sbagliate === 1) { var m = await misure(P, "Paky"); if (m) no("sul risultato sbagliato: " + m); }
         } else {
           if (!await W.aspetta(function () { return /Esatto!/.test(T(P)) && /🎯/.test(T(P)); }, 10000)) no("giusta con l'anno esatto: non vedo «🎯 Esatto!» («" + T(P).slice(0, 200) + "»)");
-          if (rubo != null && !/Volevano rubarla/.test(T(P))) no("il furto sbagliato non si legge («Volevano rubarla»)");
+          if (rubo != null && !/Vole(va|vano) rubarla/.test(T(P))) no("il furto sbagliato non si legge («Volevano rubarla»)");
         }
         continue;
       }
@@ -759,6 +759,7 @@
     while (Date.now() < fino) {
       if (/Classifica finale/.test(T(P))) break;
       if (W.clicca(P, /📱 Sono /)) { await W.dorme(300); continue; }
+      if (W.clicca(P, /La classifica ▶|Avanti ▶/)) { await W.dorme(300); continue; }   // (22 dic 2026: il risultato aspetta il tocco)
       // 1) chi gioca mette la carta (una sbagliata e una giusta, a turno)
       var conf = P.document.querySelector(".st-barra .tl-conferma"), slots = P.document.querySelectorAll(".st-sch-in .tl-slot"), mano = P.document.querySelector(".st-sch-in .tl-mano .tit");
       var mT = /Tocca a te, (\S+)!/.exec(stato());
@@ -935,7 +936,7 @@
     function stato() { var s = P.document.querySelector(".st-sch-in .tl-stato"); return s ? s.textContent : ""; }
     while (Date.now() < fino) {
       if (/Classifica finale/.test(T(P))) break;
-      if (W.clicca(P, /tocca a me/)) { await W.dorme(300); continue; }
+      if (W.clicca(P, /tocca a me|La classifica ▶|Avanti ▶/)) { await W.dorme(300); continue; }
       if (W.clicca(P, /Nessuno la ruba/)) { await W.dorme(300); continue; }
       var mT = /Tocca a te, (\S+)!/.exec(stato()), mano = P.document.querySelector(".st-sch-in .tl-mano .tit"), slots = P.document.querySelectorAll(".st-sch-in .tl-slot");
       if (mT && mano && slots.length && P.document.querySelector(".tl-conferma") && kOld !== mano.textContent) {
@@ -1046,7 +1047,7 @@
     function foto(tit) { return TIT[tit]; }
     while (Date.now() < fino) {
       if (/Classifica finale/.test(T(P))) break;
-      if (W.clicca(P, /tocca a me/)) { await W.dorme(300); continue; }
+      if (W.clicca(P, /tocca a me|La classifica ▶|Avanti ▶/)) { await W.dorme(300); continue; }
       if (W.clicca(P, /Nessuno la ruba/)) { await W.dorme(300); continue; }
       var mano = P.document.querySelector(".st-sch-in .tl-mano"), tit = mano && mano.querySelector(".tit"), slots = P.document.querySelectorAll(".st-sch-in .tl-slot");
       if (/Tocca a te/.test(stato()) && tit && slots.length && P.document.querySelector(".tl-conferma") && kOld !== tit.textContent) {
