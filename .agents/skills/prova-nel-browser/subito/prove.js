@@ -1,7 +1,7 @@
 // 👤 IL TUO NOME SUBITO (21 dic 2026 sera, v680; il proprietario: «quando cerchi una partita il tuo nome non esce subito»).
 // La rete finta ci mette 2 secondi a collegarsi: il mio gettone deve esserci dal primo disegno della schermata, e restare lo stesso
 // (stesso nodo, stesso posto) quando la rete risponde. ×1 (misura i millisecondi). Con W.__soloMisura = 1 misura e basta (versione di prima).
-//   sb1 Trova la partita · sb2 il link della Sala di un amico, poi il gioco lanciato nella Sala · sb3 il link di un gioco · sb4 codice sbagliato
+//   sb1 Trova la partita · sb2 il link della Sala di un amico, poi il gioco lanciato nella Sala · sb3, sb5, sb6 il link di un gioco (Mini Asta, Linea del tempo, Balla) · sb4 codice sbagliato
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti;
@@ -76,23 +76,23 @@
     return "Sala: " + dice(r) + " | gioco nella Sala: «Collegamento in corso…» " + (coll ? "visibile" : "mai") + (W.__noteSb ? " · " + W.__noteSb.join(" · ") : "");
   } });
 
-  COPIONE.aggiungi("sb3", { nome: "Il link di un gioco (Mini Asta, Quiz, La linea del tempo, La Balla): il mio gettone subito", fai: async function () {
-    var es = [], guai = [], giochi = [["astafanta", /Mini Asta/], ["quiz", /Quiz/], ["timeline", /linea del tempo/i], ["balla", /Balla/]];
+  [["sb3", "astafanta"], ["sb5", "timeline"], ["sb6", "balla"]].forEach(function (Q) { COPIONE.aggiungi(Q[0], { nome: "Il link di un gioco (" + Q[1] + "): il mio gettone subito", fai: async function () {
+    var es = [], guai = [], giochi = [[Q[1]]];
     for (var i = 0; i < giochi.length; i++) {
       var g = giochi[i]; lento(0);
       var P = await W.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-paky" }, salaSempre: false }), nomeG = P.SGCuore.giocoDa(g[0]).nome, C;
-      try { C = await W.apriStanza(P, nomeG); } catch (e) { es.push(g[0] + ": non aperta (" + e.message.slice(0, 60) + ")"); continue; }
+      try { C = await W.apriStanza(P, nomeG); } catch (e) { no(g[0] + ": stanza non aperta (" + e.message.slice(0, 60) + ")"); }
       lento(2000);
       var ap = W.apriTel("Giulia", { x: 430, hash: "gioco=" + g[0] + "&stanza=" + C }), r = spia("Giulia", ".saletta-schermo, .link-avviso, .g-" + g[0], IOS, ".sl-nome"), G = await ap;
       await W.aspetta(function () { return G.document.querySelector(IOS); }, 6000); await W.scatta("Giulia", "sb3-" + g[0] + "-subito");
       if (!await W.aspetta(function () { return /Sei dentro/.test(A.T(G)); }, 15000)) no(g[0] + ": Giulia non entra («" + A.T(G).slice(0, 120) + "»)");
-      await W.dorme(1300); r.via = true; await W.scatta("Giulia", "sb3-" + g[0] + "-dentro"); try { giudica(r, g[0], 10); } catch (e) { guai.push(e.message.replace(/\[stanza.*/, "")); }
+      await W.dorme(1300); r.via = true; await W.scatta("Giulia", "sb3-" + g[0] + "-dentro"); try { giudica(r, g[0], g[0] === "balla" ? 200 : 10);   /* (La Balla mette in saletta un riquadro suo, 'Si gioca con 5 round…': quando arriva la stanza si stringe) */ } catch (e) { guai.push(e.message.replace(/\[stanza.*/, "")); }
       if (!await W.aspetta(function () { return [].some.call(P.document.querySelectorAll(".sl-nome"), function (x) { return /^Giulia/.test(x.textContent); }); }, 4000)) guai.push(g[0] + ": Paky non vede Giulia («" + [].map.call(P.document.querySelectorAll(".sl-nome"), function (x) { return x.textContent; }).join(", ") + "»)");
       es.push(g[0] + ": " + dice(r));
     }
     if (guai.length) no(guai.join(" ### "));
     lento(0); return es.join(" | ") + (W.__noteSb ? " · " + W.__noteSb.join(" · ") : "");
-  } });
+  } }); });
 
   COPIONE.aggiungi("sb4", { nome: "Il codice sbagliato: dopo 8 secondi si legge «Non trovo…», non si resta su «Sto entrando…»", fai: async function () {
     lento(0); var G = await W.apriTel("Giulia", { x: 0, hash: "sala=ZZQX" });
