@@ -9,6 +9,36 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 698,
+    data: "22 dicembre 2026",
+    titolo: "😂 Memata: controllato da cima a fondo",
+    descrizione: [
+      "Dopo il voto il meme resta fermo al suo posto: prima si ingrandiva e copriva la frase.",
+      "Le scritte nere si leggono bene in tutti i meme: in 51 erano una macchia.",
+      "Il meme della serata è più grande, e niente copre più il titolo.",
+      "Le frasi ripetute sotto il meme gli stanno attaccate."
+    ]
+  },
+  {
+    v: 697,
+    data: "22 dicembre 2026",
+    titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
+    descrizione: [
+      "Le carte in mano si leggono sempre intere, anche sui telefoni piccoli, e il numero di quella scelta non copre più le parole.",
+      "Chi guarda o arriva a round iniziato vede gli scenari grandi e completi, come il giudice.",
+      "All'arringa si riparte dalla prima carta, così chi parla e chi ascolta leggono dall'inizio.",
+      "I nomi lunghi e i titoli delle fasi non vengono più tagliati."
+    ]
+  },
+  {
+    v: 696,
+    data: "22 dicembre 2026",
+    titolo: "🔤 Nomi dei giochi in ordine",
+    descrizione: [
+      "Tutti i giochi hanno la maiuscola alle parole importanti: ora si legge «La Linea del Tempo», «Indovina il Prezzo» e «Una Parola Sola»."
+    ]
+  },
+  {
     v: 695,
     data: "22 dicembre 2026",
     titolo: "🔥 La prima schermata si fa bella",

@@ -333,7 +333,7 @@
   } });
 
   // ===================== spn7: la memoria delle uscite =====================
-  COPIONE.aggiungi("spn7", { nome: "Sì… però: la memoria delle carte uscite (mazzo nuovo con le mai viste in cima; l'host segna quelle arrivate in mano)", fai: async function () {
+  COPIONE.aggiungi("spn7", { nome: "Sì… però: la memoria delle carte uscite (mazzo nuovo con le mai viste in cima; host e ospiti segnano quelle arrivate in mano)", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0 });
     if (P.SGCuore && P.SGCuore.precarica) P.SGCuore.precarica("sipero");   // (il gioco si scarica quando serve)
     await W.aspetta(function () { return P.__sipero && P.SG_SIPERO; }, 15000);
@@ -356,7 +356,8 @@
     var m = JSON.parse(Pk.localStorage.getItem("sg-sipero-uscite") || "{}");
     if (!(m.bonus && m.bonus.length >= 7 && m.malus && m.malus.length >= 7)) no("l'host non ha segnato le carte arrivate in mano (" + JSON.stringify({ b: m.bonus && m.bonus.length, m: m.malus && m.malus.length }) + ")");
     var mg = JSON.parse(W.finestra("Giulia").localStorage.getItem("sg-sipero-uscite") || "null");
-    if (mg) no("anche chi non tiene il mazzo scrive la memoria");
+    // (dall'8 dic 2026 anche gli ospiti segnano le carte che vedono: così chi ospita dopo non le ripete)
+    if (!(mg && mg.bonus && mg.bonus.length >= 7)) no("l'ospite non segna le carte che gli arrivano in mano");
     return "mai viste in cima, viste da più tempo dopo; in partita l'host ricorda " + m.bonus.length + " Bonus e " + m.malus.length + " Malus";
   } });
 

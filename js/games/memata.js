@@ -79,10 +79,13 @@
     return (r && r[4] && r[4].length ? r[4] : CLASSICO);
   }
   function urlDi(r) { return "https://i.imgflip.com/" + r[0] + "." + (r[1] || "jpg"); }
+  function luce(c) { var m = /^#([0-9a-f]{6})$/i.exec(c), n = m ? parseInt(m[1], 16) : 0; return m ? 0.3 * (n >> 16) + 0.59 * (n >> 8 & 255) + 0.11 * (n & 255) : null; }
   function stileDi(q) {
     var o = q[4] || {}, f = o.f || "i";
-    return { f: f, font: f === "a" ? FONT_B : FONT_A, peso: f === "a" ? "700" : "400",
-      c: o.c || (f === "a" ? "#000000" : "#ffffff"), o: o.o || (f === "a" ? "#ffffff" : "#000000"),
+    var c = o.c || (f === "a" ? "#000000" : "#ffffff"), b = o.o || (f === "a" ? "#ffffff" : "#000000");
+    // (22 dic 2026) scritta e bordo dello stesso colore (51 meme: nero su nero) = una macchia: il bordo si rovescia
+    var lc = luce(c), lb = luce(b); if (lc != null && lb != null && Math.abs(lc - lb) < 60) b = lc < 128 ? "#ffffff" : "#000000";
+    return { f: f, font: f === "a" ? FONT_B : FONT_A, peso: f === "a" ? "700" : "400", c: c, o: b,
       cp: o.cp != null ? !!o.cp : f !== "a", al: o.al || "center", va: o.va || "middle", r: o.r || 0, lh: f === "a" ? 1.18 : 1.08 };
   }
 
@@ -185,7 +188,7 @@
     P.adatta = function () {
       if (!P.rec || !box.isConnected) return;
       var aw = box.clientWidth, ah = box.clientHeight; if (!aw || !ah) return;
-      var fsMin = disponi(aw, ah);
+      quadro.style.alignSelf = ""; quadro.style.marginTop = "0px"; var fsMin = disponi(aw, ah);
       // sotto gli 11 px le scritte sul meme sono una macchia: si ripetono in chiaro sotto (una volta accese restano per quel meme)
       var chiave = P.rec[0] + "|" + P.testi.join("|");
       if (!P.modifica && (fsMin < 11 || P.chiaroK === chiave)) {
@@ -195,7 +198,11 @@
         chiaro.textContent = vere.map(function (x, i) { return x ? (piene > 1 ? (i + 1) + " · " : "") + x : ""; }).filter(Boolean).join("   ");
         chiaro.style.display = "block";
         var ch = chiaro.offsetHeight + 4;
-        if (ah - ch > 40) { disponi(aw, ah - ch); quadro.style.marginBottom = (parseFloat(quadro.style.marginBottom) || 0) + ch + "px"; box.classList.add("con-chiaro"); }
+        if (ah - ch > 40) {   // (22 dic 2026: meme e frasi attaccati e insieme al centro; prima il meme stava in cima e le frasi lontane in fondo)
+          disponi(aw, ah - ch); box.classList.add("con-chiaro");
+          var qh = parseFloat(quadro.style.height) || 0, cr = parseFloat(quadro.style.marginBottom) || 0, su = Math.max(0, Math.floor((ah - ch - cr - qh) / 2));
+          quadro.style.alignSelf = "flex-start"; quadro.style.marginTop = su + "px"; chiaro.style.bottom = Math.max(0, ah - su - qh - cr - ch) + "px";
+        }
       } else { chiaro.style.display = "none"; box.classList.remove("con-chiaro"); }
       // i crediti sotto il meme, a destra (dopo che il meme ha preso il suo posto)
       cred.style.top = (quadro.offsetTop + quadro.offsetHeight + 1) + "px"; cred.style.right = Math.max(0, aw - quadro.offsetLeft - quadro.offsetWidth) + "px";
@@ -384,7 +391,7 @@
         pronti = files;
         if (window.__MEMATA) window.__MEMATA.tutti = files;   // (per le prove)
         etichetta(b, files.length ? "📥" : "📶", files.length ? (chiesto ? "Pronti!" : "Salva tutti") : "Non arrivano");
-      }, function (n, tot) { if (tot > 4) etichetta(b, "⏳", "Preparo " + n + "/" + tot); });
+      }, function (n, tot) { if (tot > 4) etichetta(b, "⏳", n + "/" + tot); });
     }, 1200);
     return b;
   }
@@ -1103,7 +1110,7 @@
     if (ui.zeroVoto === k) return;   // (il tempo è finito: il voto non arriverebbe in tempo)
     ui.votato = { k: k, v: v };
     ui.cb.manda({ t: "voto", g: vm.giro, k: vm.voto.k, v: v });
-    aggiorna(ui, vm, ui.cb);
+    aggiorna(ui, ui.vm, ui.cb);   // (la foto di adesso: con quella di prima chi tiene la partita leggeva «Voti arrivati: 0»)
   }
 
   // il conto del tempo nella barra (scende da solo tra una foto e l'altra)
@@ -1129,13 +1136,17 @@
     var el = ui.t.el, io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
     var guardo = !io || io.via, aspetto = (vm.prossimi || []).some(function (p) { return p.id === cb.myId; });
     var st = vm.stato, R = ui.root;
-    R.className = "me-scena st-" + st + (ui.targa ? " me-con-targa" : "") + (R.classList.contains("scrive") ? " scrive" : "") + (vm.fin ? " fin" : "") + (st === "rivela" && ui.rivPrimo ? " primo" : "");
+    R.className = "me-scena st-" + st + (ui.targa ? " me-con-targa" : "") + (R.classList.contains("scrive") ? " scrive" : "") + (vm.fin ? " fin" : "") + (st === "scrivi" && ui.mio && ui.mio.fatto ? " consegnato" : "") + (st === "rivela" && ui.rivPrimo ? " primo" : "");
     tx(ui.giro, (guardo ? "👀 Guardi · " : "") + (vm.fin ? "🔥 Ultimo round" : "Round " + vm.giro + " di " + vm.giri));
     tempo(ui);
     var titolo = "", nota = "", mioMeme = null;
-    mostraSe(ui.scrivi, false); mostraSe(ui.vota, false); mostraSe(ui.riv, false);
+    // (22 dic 2026: si nasconde solo quello che non serve più. Nascondere tutto e rimettere i tasti faceva misurare il meme col posto
+    //  più alto: dopo il voto si ingrandiva e copriva la frase sotto)
+    var scrivo = st === "scrivi" && !guardo && ui.mio && ui.mio.g === vm.giro && ui.mio.p === vm.partita;
+    if (!scrivo) mostraSe(ui.scrivi, false);
+    mostraSe(ui.vota, st === "vota" && !!vm.voto && !guardo); if (st !== "rivela" || !vm.riv) mostraSe(ui.riv, false);
     if (st === "scrivi") {
-      if (!guardo && ui.mio && ui.mio.g === vm.giro && ui.mio.p === vm.partita) {
+      if (scrivo) {
         mostraSe(ui.scrivi, true);
         var fatto = !!ui.mio.fatto;
         var ct = vm.cat && CAT_DI[vm.cat];
@@ -1163,7 +1174,6 @@
       titolo = "Meme " + (vm.voto.k + 1) + " di " + vm.voto.n + (vm.fin ? " · 🔥 punti doppi" : "");
       var votato = ui.votato && ui.votato.k === chiaveVoto(vm), chiuso = ui.zeroVoto === chiaveVoto(vm);
       if (!guardo) {
-        mostraSe(ui.vota, true);
         ui.vb.forEach(function (b, i) { var v = [2, 1, 0][i]; b.disabled = !!votato || mio || chiuso; b.classList.toggle("scelto", !mio && !!votato && ui.votato.v === v); b.classList.toggle("spento", mio || (chiuso && !votato) || (!!votato && ui.votato.v !== v)); });
         if (mio) nota = "🤫 È il tuo: fai finta di niente!";
         else
@@ -1212,6 +1222,7 @@
     if (guardo && !ui.targa && !ui.faccine && st !== "scrivi") { ui.faccine = ui.t.faccine(); if (ui.faccine) R.appendChild(ui.faccine); }
     if (ui.faccine) mostraSe(ui.faccine, guardo);
     mostraSe(ui.cred, !!ui.P.rec && ui.P.el.style.visibility !== "hidden");
+    ui.P.adatta();   // (tasti e righe sono al loro posto: il meme prende la misura vera)
   }
 
   // i gettoni di chi gioca mentre si scrive: si rifanno solo se cambia chi c'è, la ✅ si accende e basta (niente lampeggio)
@@ -1456,7 +1467,7 @@
       ".me-giro{flex:1;min-width:0;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".me-tempo{flex:none;min-width:58px;text-align:center;padding:6px 10px;border-radius:999px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font-weight:900;font-variant-numeric:tabular-nums}",
       ".me-tempo:empty{visibility:hidden}.me-tempo.poco{background:var(--n-lampone);color:#fff;box-shadow:none}",
-      ".me-titolo{flex:none;text-align:center;font-weight:900;font-size:1.15rem;min-height:1.4em;color:var(--o-testo)}",
+      ".me-titolo{flex:none;text-align:center;text-wrap:balance;font-weight:900;font-size:1.15rem;min-height:1.4em;color:var(--o-testo)}",
       ".me-scena.fin .me-titolo{color:var(--n-festa)}",
       // il meme: prende tutto il posto che resta, l'immagine si vede intera
       ".me-meme{position:relative;flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}",
@@ -1478,7 +1489,7 @@
       // si aspetta chi scrive (niente meme): titolo e riga al centro dello spazio
       ".me-scena.attesa .me-meme{display:none}.me-scena.attesa .me-titolo{margin-top:auto}.me-scena.attesa .me-nota{margin-bottom:auto}",
       // mentre si scrive il meme sta in basso, appoggiato sopra i tasti (scelta A, 24 nov 2026): occhio e pollice vicini
-      ".me-scena.st-scrivi .me-meme{align-items:flex-end}",
+      ".me-scena.st-scrivi .me-meme{align-items:flex-end}.me-scena.st-scrivi.consegnato .me-meme{align-items:center}",   // (consegnato: al centro, dove resta anche al voto)
       // i gettoni di chi gioca, per chi aspetta (scelta C)
       ".me-gente{display:none;flex:none;flex-wrap:wrap;justify-content:center;align-self:center;gap:12px 8px;max-width:380px;padding:16px 0 6px}",
       ".me-scena.attesa.st-scrivi .me-gente{display:flex}",
@@ -1524,7 +1535,7 @@
       ".me-rivchi{font-weight:900;font-size:1.35rem;text-align:center;min-height:1.6em;line-height:1.6em}",
       ".me-scena.st-rivela .me-meme{min-height:34%}",
       // (16 dic 2026, A1) nella rivelazione il posto sta nella barra in alto: niente riga del titolo, il meme più grande
-      ".me-scena.st-rivela .me-titolo{display:none}.me-scena.st-rivela .me-giro{font-size:1.02rem;color:var(--n-monete)}",
+      ".me-scena.st-rivela .me-titolo{display:none}.me-scena.st-rivela .me-tempo{display:none}.me-scena.st-rivela .me-giro{font-size:1.02rem;color:var(--n-monete)}",
       ".me-scena.st-rivela .me-punti .me-pchip{font-size:.78rem;padding:4px 8px}",
       ".me-rivchi.rullo{color:var(--o-tenue);animation:meRullo .5s ease-in-out infinite alternate}@keyframes meRullo{to{transform:scale(1.04)}}",
       ".me-rivchi.su{animation:meSu .5s cubic-bezier(.2,1.5,.4,1)}@keyframes meSu{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}",
@@ -1542,9 +1553,10 @@
       // la fine: il meme della serata in alto, la classifica sotto
       ".schermata.me-fine>.contenuto{display:flex;flex-direction:column;min-height:0;padding-bottom:6px}",   // (padding: il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
       ".schermata.me-fine-meme>.testa{display:none}",
+      ".schermata.me-fine-meme.fine-piede-giu>.contenuto{flex:1 1 auto}",   // (22 dic 2026: lo spazio che avanzava sotto i tasti va al meme della serata)
       ".me-serata{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:max(170px,calc(var(--alt,100vh) * .42));margin-bottom:10px}",
       // 👥 (16 dic 2026) con la riga «Avete giocato con» del cuore il meme cede un po' di posto, così la riga ci sta (a 360x640 in 8 mancavano 3 px)
-      ".schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata{min-height:max(160px,calc(var(--alt,100vh) * .38));gap:6px;margin-bottom:6px}.schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata .me-chiaro{max-height:2.5em}",
+      ".schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata{min-height:max(160px,calc(var(--alt,100vh) * .38));gap:6px;margin-bottom:6px}.schermata.g-memata:has(.ft-rec:not([hidden])) .me-serata .me-chiaro{max-height:calc(2.5em + 4px)}",
       // la classifica in gettoni coi nomi interi (A3), stretta: il meme della serata si prende lo spazio (A1)
       ".me-clas{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:none}",
       ".me-clas li{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 10px 4px 7px;border-radius:999px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo-oro);font-weight:800;font-size:.86rem;line-height:1.2;color:var(--o-testo)}",
@@ -1555,7 +1567,7 @@
       ".me-due .me-de{font-size:1.2rem;line-height:1}.me-due .me-dt{font-size:.7rem;line-height:1.1;white-space:nowrap}.me-due:disabled{opacity:.6}",
       ".me-salva-sola{display:flex;justify-content:center;margin:0 0 10px}",
       // 🔍 il meme della serata si tocca per vederlo grande; sotto, le frasi in chiaro al massimo 3 righe
-      ".me-serata .me-meme{cursor:zoom-in}.me-serata .me-chiaro{max-height:3.75em;overflow:hidden}",
+      ".me-serata .me-meme{cursor:zoom-in}.me-serata .me-chiaro{max-height:calc(3.75em + 4px);overflow:hidden}",
       ".me-serata .me-quadro::after{content:'🔍';position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:rgba(13,16,32,.7);font-size:.8rem;line-height:26px;text-align:center}",
       ".me-grande{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));background:rgba(6,8,18,.96)}",
       ".me-grande .me-meme{flex:1 1 0;min-height:0}.me-grande-sotto{flex:none;text-align:center;font-weight:900;font-size:1.05rem;color:var(--n-monete)}",
