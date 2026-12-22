@@ -124,6 +124,9 @@
       await foto("Paky", "home"); g = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".tessera"), function (t) { return /Una parola sola/.test(t.textContent); })[0]; }, 8000); if (!g) throw new Error("NO: niente tessera");
       g.click(); await W.dorme(900); await foto("Paky", "come-giocate"); if (W.clicca(P, /Come si gioca/)) { await W.dorme(700); await foto("Paky", "regole"); P.SGCuore.indietro.azione()(); await W.dorme(600); }
       if (!W.clicca(P, /Su questo telefono/i, ".modo-grande") && !W.clicca(P, /Su questo telefono/i)) throw new Error("NO: niente «Su questo telefono»"); await W.dorme(1000); await foto("Paky", "chi-gioca");
+      var ri = function () { return P.document.querySelectorAll(".sala-riga input"); };   // (la lista vera sta sotto la schermata «Prepariamo la partita»)
+      for (var y = 0; y < 12 && ri().length < o.locale.length; y++) { [].slice.call(P.document.querySelectorAll("button")).filter(function (b) { return /Aggiungi giocatore/.test(b.textContent); })[0].click(); await W.dorme(150); }
+      o.locale.forEach(function (nn, h) { batti(P, ri()[h], nn); }); await W.dorme(700); await foto("Paky", "chi-gioca-pieno");
       for (var z = 0; z < 8 && !P.document.querySelector(".up-scena"); z++) {
         [].slice.call(P.document.querySelectorAll("input[type=text]")).filter(vis).forEach(function (c, h) { if (!c.value && o.locale[h]) batti(P, c, o.locale[h]); });
         if (!W.clicca(P, /^\s*(▶ ?)?(Gioca|Comincia|Avanti|Si gioca|Via)/)) { nota("nessun tasto avanti: " + [].filter.call(P.document.querySelectorAll("button"), vis).map(function (b) { return b.textContent.trim(); }).join(" | ").slice(0, 300)); var piu = [].filter.call(P.document.querySelectorAll("button"), vis).filter(function (b) { return /\+|Aggiungi/.test(b.textContent); })[0]; if (piu) piu.click(); }
@@ -149,7 +152,7 @@
     clearInterval(W.__autoConferma);   // (i telefoni finti dicono «sì» da soli alle domande: qui il tasto indietro si prova davvero)
     var base = W.__pfOpz, out = [], log = [];
     for (var i = 0; i < base.quali.length; i++) {
-      try { Object.keys(W.BR.tel).forEach(function (n) { try { W.spegni(n); } catch (e) {} }); } catch (e) {} await W.dorme(1200); W.__pfLog = [];
+      try { Object.keys(W.BR.tel).forEach(function (n) { try { W.spegni(n); } catch (e) {} }); } catch (e) {} await W.dorme(i ? 1200 : 0); W.BR.mem = {}; W.__pfLog = [];   // (memoria pulita: la partita di prima ripartiva da sola)
       try { W.__pfOpz = base.quali[i]; out.push(base.quali[i].nome + ": " + (base.quali[i].scen ? await COPIONE.prova(base.quali[i].scen) : await gioca(base.quali[i]))); console.log("[pf] " + out[out.length - 1]); } catch (e) { out.push(base.quali[i].nome + " NO " + e.message); }
       log.push({ nome: base.quali[i].nome, log: W.__pfLog });
     }

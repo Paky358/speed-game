@@ -1027,11 +1027,12 @@
   }
   // 🤫 (21 dic 2026) NIENTE SPOILER: mentre si guarda la giornata della Mini Asta gli avvisi restano in fila e partono dal podio (.st-finita, js/games/asta.js).
   // Chi esce prima del podio li vede appena è fuori, ma senza «hai vinto»: gli altri stanno ancora guardando
-  var fermiT = null, viaDa = 0;
+  // (22 dic 2026) lo stesso per la Ruota Fortunata: .sg-suspense sullo studio finché la classifica finale non ha svelato chi vince (poi .st-finita)
+  var fermiT = null, viaDa = 0, FERMI = ".st-rivela:not(.st-finita), .sg-suspense:not(.st-finita)";
   function avvisiFermi() {
-    if (!document.querySelector(".st-rivela:not(.st-finita)")) return !!fermiT && !document.querySelector(".st-finita");
+    if (!document.querySelector(FERMI)) return !!fermiT && !document.querySelector(".st-finita");
     if (!fermiT) { viaDa = 0; fermiT = setInterval(function () {
-      if (document.querySelector(".st-rivela:not(.st-finita)")) { viaDa = 0; return; }
+      if (document.querySelector(FERMI)) { viaDa = 0; return; }
       var podio = !!document.querySelector(".st-finita"); if (!podio && ++viaDa < 2) return;
       clearInterval(fermiT); fermiT = null;
       if (!podio) codaTrofei.forEach(function (t) { if (t.su) t.su = t.su.replace(" · hai vinto", ""); });

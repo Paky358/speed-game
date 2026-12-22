@@ -51,7 +51,7 @@
 
   // ---- dal cuore ----
   var emoFx = function (t) { return cuore.emoFx ? cuore.emoFx(t) : t; };   // 🎨 (21 dic 2026) la lente della Mini Asta: vedi emoFx in trofei.js
-  var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, cifre = cuore.cifre, leggiL = cuore.leggiL, scriviL = cuore.scriviL;
+  var el = cuore.el, cifre = cuore.cifre, leggiL = cuore.leggiL, scriviL = cuore.scriviL;
 
   function eIlPadrone() { try { return !!(cuore.eProprietario && cuore.eProprietario()); } catch (e) { return false; } }
   function visibile() { return ALLENATORI === "tutti" || (ALLENATORI === "proprietario" && eIlPadrone()) || !!window.__allenatori; }
@@ -308,65 +308,55 @@
     ]);
   }
 
-  // la pagina «🏆 Classifica» (dal menu sotto)
-  function pagina(scheda, gioco) {
-    gioco = gioco || "astafanta"; scheda = scheda || "mese";
-    var M = meseDi(ora()), P = profilo();
-    var s = schermata({ icona: "🏆", titolo: "Classifica", sotto: "Allenatori della Mini Asta · " + nomeMese(M), indietro: cuore.tornaHome || cuore.schermataHome });
-    s._menu = "classifica"; s.classList.add("al-pagina");
-    var c = s._contenuto;
-    if (!P) {
-      c.appendChild(el("div", { class: "al-mio vuoto" }, [ stemma(0, "grande"), el("div", { class: "al-mio-t" }, [ el("b", { class: "al-mio-nome", text: "Scala i dieci gradini" }), el("span", { class: "al-mio-manca", text: "Dalla Terza Categoria alla Champions: per entrare in classifica serve il profilo." }) ]) ]));
-      s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(function () { pagina(scheda, gioco); }); } }));
-      mostra(s); return;
-    }
-    var m = mio(gioco);
+  // la sezione «⚽ Allenatori» della Classifica (22 dic 2026: la pagina a sezioni sta in js/cuore/classifica.js, SEZIONI). Il mio riquadro e
+  // i gradini, poi le scelte piccole: 📅 il mese · ♾️ di sempre (i primi tre di ogni mese chiuso, l'ex «Albo d'oro») · 🪜 i gradini.
+  // Cambiando scelta si rifà solo la lista, e quella di prima resta finché non è pronta la nuova (niente lampeggio).
+  function sezioneOspite(c) {
+    c.appendChild(el("div", { class: "al-mio vuoto" }, [ stemma(0, "grande"), el("div", { class: "al-mio-t" }, [ el("b", { class: "al-mio-nome", text: "Scala i dieci gradini" }), el("span", { class: "al-mio-manca", text: "Dalla Terza Categoria alla Champions: per entrare in classifica serve il profilo." }) ]) ]));
+  }
+  function sezione(c, gioco, qui) {
+    var M = meseDi(ora()), m = mio(gioco), giro = 0;
     c.appendChild(riquadroMio(gioco));
     var rif = +leggiL(K_RIFIUTO, 0) || 0;   // (solo IL PAPPONE: per controllare la regola di Firebase dopo una partita vera)
     if (rif && eIlPadrone()) c.appendChild(el("p", { class: "al-rifiuto", text: "⚠️ Firebase ha rifiutato i punti della tua ultima partita (" + new Date(rif).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + "): nella classifica di tutti sei rimasto ai punti di prima." }));
     c.appendChild(scala(m.g));
-    var tabs = el("div", { class: "am-schede al-schede" });
-    [["mese", "📅 " + cap(nomeMese(M))], ["albo", "🏅 Albo d'oro"], ["gradini", "🪜 I gradini"]].forEach(function (x) {
-      tabs.appendChild(el("button", { class: "am-tab" + (x[0] === scheda ? " attiva" : ""), onclick: function () { if (x[0] !== scheda) pagina(x[0], gioco); } }, [ el("span", { text: x[1] }) ]));
-    });
-    c.appendChild(tabs);
-    var corpo = el("div", { class: "al-corpo" }); c.appendChild(corpo);
-    function qui() { return !!s.parentNode; }
-    function nota(t) { corpo.appendChild(el("p", { class: "modulo-nota al-nota", text: t })); }
-    if (scheda === "mese") {
-      var gf = giorniAllaFine();
-      corpo.appendChild(el("p", { class: "al-fine", text: "⏳ Il mese finisce tra " + gf + (gf === 1 ? " giorno" : " giorni") + ": poi si riparte due gradini più giù e i primi tre entrano nell'albo d'oro." }));
-      nota("Carico la classifica…");
+    var corpo = el("div", { class: "al-corpo" });
+    c.appendChild(cuore.scelteClassifica([["mese", "📅 " + cap(nomeMese(M))], ["sempre", "♾️ Di sempre"], ["gradini", "🪜 I gradini"]], "mese", apri));
+    c.appendChild(corpo);
+    function nota(t, cls) { return el("p", { class: cls || "modulo-nota al-nota", text: t }); }
+    function apri(voce) {
+      var mioGiro = ++giro;
+      function metti(l) { if (!qui() || mioGiro !== giro) return false; svuota(corpo); corpo.classList.remove("cl-carica"); l.forEach(function (n) { corpo.appendChild(n); }); return true; }
+      if (voce === "gradini") { metti([ spiegaGradini(m.g) ]); return; }
+      if (corpo.firstChild) corpo.classList.add("cl-carica"); else corpo.appendChild(nota("Carico la classifica…"));
+      if (voce === "sempre") {
+        albo(gioco).then(function (l) {
+          var pieni = l.filter(function (x) { return x.righe && x.righe.length; });
+          if (!pieni.length) return metti([ nota("Qui restano per sempre i primi tre di ogni mese, coi loro punti: si comincia alla fine di " + nomeMese(M) + ".", "al-vuota") ]);
+          metti(pieni.map(function (x) {
+            return el("div", { class: "al-albo" }, [ el("b", { class: "al-albo-t", text: cap(nomeMese(x.m)) + " " + x.m.slice(0, 4) }) ].concat(x.righe.map(function (r, i) { return rigaClassifica(r, i + 1); })));
+          }));
+        });
+        return;
+      }
+      var gf = giorniAllaFine(), fine = nota("⏳ Il mese finisce tra " + gf + (gf === 1 ? " giorno" : " giorni") + ": poi si riparte due gradini più giù e i primi tre restano in «Di sempre».", "al-fine");
       classifica(gioco, M).then(function (r) {
-        if (!qui()) return; svuota(corpo);
-        if (!r.righe.length && !r.mio) { corpo.appendChild(el("p", { class: "al-vuota" }, [ "Nessuno in classifica questo mese: la prima partita di «", emoFx("🔎"), " Trova la partita» ti mette in cima." ])); return; }
+        if (!r.righe.length && !r.mio) { metti([ el("p", { class: "al-vuota" }, [ "Nessuno in classifica questo mese: la prima partita online ti mette in cima." ]), fine ]); return; }
         var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
         r.righe.slice(0, 10).forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });   // solo i primi dieci (19 dic)
         if (r.mio && !(r.pos && r.pos <= 10 && r.righe.slice(0, 10).some(function (x) { return x.io; }))) {   // e sotto, staccata, la mia riga
           lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
           var rm = rigaClassifica(r.mio, r.pos); if (r.oltre) rm.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(rm);
         }
-        corpo.appendChild(lista);
-        var mp = s.querySelector(".al-mio-punti");   // il mio posto anche nel riquadro grande (senza scorrere fino in fondo)
+        metti([ lista, fine ]);
+        var mp = c.querySelector(".al-mio-punti");   // il mio posto anche nel riquadro grande (senza scorrere fino in fondo)
         if (mp && r.mio) mp.textContent = cifre(r.mio.p) + " punti · " + (r.pos ? r.pos + "° del mese" : r.oltre ? "oltre il " + N_SOPRA + "° posto" : cifre(r.mio.n) + " partite");
-      }, function () { if (!qui()) return; svuota(corpo); nota("Serve internet per vedere la classifica: riprova tra un attimo."); });
-    } else if (scheda === "albo") {
-      nota("Carico l'albo d'oro…");
-      albo(gioco).then(function (l) {
-        if (!qui()) return; svuota(corpo);
-        var pieni = l.filter(function (x) { return x.righe && x.righe.length; });
-        if (!pieni.length) { corpo.appendChild(el("p", { class: "al-vuota", text: "🏅 L'albo d'oro si apre alla fine di " + nomeMese(M) + ": i primi tre del mese restano qui per sempre." })); return; }
-        pieni.forEach(function (x) {
-          corpo.appendChild(el("div", { class: "al-albo" }, [ el("b", { class: "al-albo-t", text: cap(nomeMese(x.m)) + " " + x.m.slice(0, 4) }) ].concat(x.righe.map(function (r, i) { return rigaClassifica(r, i + 1); }))));
-        });
-      });
-    } else {
-      corpo.appendChild(spiegaGradini(m.g));
+      }, function () { metti([ nota("Serve internet per vedere la classifica: riprova tra un attimo.") ]); });
     }
-    s._piede.appendChild(el("button", { class: "btn btn-primario al-gioca", text: "⚽ Gioca e sali", onclick: function () { apriGioco(gioco); } }));
-    s._piede.appendChild(el("button", { class: "btn btn-fantasma al-trofei", text: "👥 Amici e trofei", onclick: function () { cuore.schermataAmici("generale"); } }));
-    mostra(s);
+    apri("mese");
   }
+  // la Classifica aperta su questa sezione (la riga in «Come giocate?»)
+  function pagina() { cuore.schermataClassifica("allenatori"); }
   function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function apriGioco(gioco) {
@@ -399,7 +389,7 @@
   function rigaModo(g) {
     if (!g || !GIOCHI[g.id] || !visibile() || !profilo()) return null;
     var m = mio(g.id);
-    return el("button", { class: "al-riga-modo al-g" + m.g, onclick: function () { pagina("mese", g.id); } }, [
+    return el("button", { class: "al-riga-modo al-g" + m.g, onclick: function () { pagina(null, g.id); } }, [
       stemma(m.g, "mini"),
       el("span", { class: "t" }, [ el("b", { text: "Allenatore di " + m.nome }), el("small", { text: m.prossimo ? mancano(m.manca, "ti") + articolo(m.prossimo) : cifre(m.p) + " punti: sei in cima" }) ]),
       el("span", { class: "va", text: "›" })
@@ -483,7 +473,7 @@
   // =========================================================
   cuore.allenatori = {
     visibile: visibile, partita: partita, sospesa: sospesa, togliSospesa: togliSospesa, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
-    pagina: pagina, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
+    pagina: pagina, sezione: sezione, sezioneOspite: sezioneOspite, apriGioco: apriGioco, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
     _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };
   window.SGAllenatori = cuore.allenatori;
