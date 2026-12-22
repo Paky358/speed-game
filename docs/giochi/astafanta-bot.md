@@ -131,8 +131,8 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
 - **Senza rete** (la bacheca non risponde in 7 s): «📶 Non riesco a cercare adesso: giochi coi Bot» e parte «Gioca coi Bot» sul telefono.
 - **Alla fine**: **🔎 Un'altra partita** (lampone, per tutti: tra sconosciuti niente rivincita) e 🏠 Esci.
 - **La classifica degli allenatori** (della chat «📊 Numeri», `docs/giochi/astafanta-classifica.md`): sul podio (niente spoiler) ogni telefono
-  chiama `SGCuore.allenatori.partita({ gioco: "astafanta", id: sessione, posto, posti })`; chi esce a metà conta ultimo. Mai tra amici, in «Gioca
-  coi Bot» o in gruppo.
+  chiama `SGCuore.allenatori.partita({ gioco: "astafanta", id: sessione, posto, posti })`; chi esce a metà conta ultimo. Dal 22 dic
+  2026 vale uguale anche in gruppo e in stanza privata (vedi quel file); mai in «Gioca coi Bot».
 - **I numeri** (`cuore.numeriTrova`, riquadro «🔎 Trova la partita» nella pagina 📊 Numeri): ricerche, persone diverse, partite partite con 1-4
   persone vere, finite, «Un'altra partita», usciti prima del via e a metà, entrati al posto di un Bot, tavoli uniti, senza rete.
 - **Le prove**: `D:/SG-trova-partita/strumenti/trova.js` (scenario `tp`, con foto.js; foto in `D:/SG-trova-partita/foto/trova/`): 3 telefoni
@@ -202,7 +202,7 @@ avanti lo scriviamo») né «persone vere» o numeri di gente online: «altri al
   sempre allo stesso: chi cerca entra nel tavolo che c'è, e due tavoli aperti nello stesso istante si uniscono da soli in 1-2 secondi.
   Se il tavolo è già partito, l'altro entra lo stesso nei primi 2 minuti di partita al posto di un avversario (con la sua squadra e i
   suoi crediti). Conta per la classifica di tutti e due. (Dal 21 dic 2026 «▶ Parti subito» non c'è più: si aspetta sempre il conto intero.) Con
-  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: conta come partita tra amici (meno punti e nessuno perde, se le persone col profilo sono almeno 3; vedi astafanta-classifica.md).
+  una stanza tra amici e «🔎 Cercate altri allenatori» si sta insieme di sicuro: dal 22 dic 2026 vale gli stessi punti di tutte (vedi astafanta-classifica.md).
 - Senza accesso non si arriva al tavolo: chi apre l'app la prima volta passa dall'ingresso, e «▶ Gioca» gli fa il profilo da solo.
 - **Chi esce a metà** conta ultimo e al suo posto gioca un Bot; la partita va avanti per gli altri. Anche se esce chi tiene il tavolo:
   vedi «Il tavolo che passa» qui sotto (prima del 20 dic la partita finiva per tutti).
@@ -277,3 +277,5 @@ la connessione e poi la riprendo subito, deve darmi la possibilità di continuar
   colore di una persona (`coloriBot` anche all'arrivo). L'annuncio sulla bacheca conta solo le persone, quindi due tavoli si uniscono come
   prima; chi esce durante l'attesa libera il posto; se sparisce chi tiene il tavolo, i personaggi spariscono col tavolo.
 - Nella schermata niente che dica Bot o persone vere, nessun «X è entrato»: si vede solo la riga che si riempie.
+- **⏱️ L'attesa resta di circa 28 secondi: VOLUTI** (21 dic 2026 sera; il proprietario: «per cercare di far trovare più giocatori possibili rimane più tempo in attesa»). Quasi 3 s di ricerca + 25 di tavolo (`TROVA_ATTESA`): non si accorciano. Novità v680: gli arrivi sono sparsi (se non entra nessuno, uno in mezzo all'attesa SEMPRE, prima il 55% delle volte, e uno negli ultimi 5 secondi; il quarto si trova quando si comincia). I posti vuoti dicono «Posto libero» (prima «In arrivo…» fino all'ultimo) e sotto «Si gioca sempre in 4: se resta un posto libero, si riempie quando si comincia»: è quello che succede davvero; nessuna scritta dice che sono Bot, e nessuna dice che sono persone.
+- **👤 Il tuo posto c'è dal primo istante** (21 dic 2026 sera, novità v680; il proprietario: «quando cerchi una partita il tuo nome non esce subito, ma ci mette tipo un paio di secondi ad uscire»). Nome, gettone e gradino si prendono dal telefono (`mioPosto`), sempre al primo posto sul proprio schermo; «cerco», «entro» e il tavolo sono la STESSA schermata (prima si rifaceva due volte) e quando risponde la rete io non mi sposto.

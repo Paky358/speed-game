@@ -258,7 +258,7 @@
   function comeInstallare(codice, scade) {
     if (iPhone()) return [
       { t: "📲 Rimetti l'app sul telefono: in Safari tocca Condividi (il quadrato con la freccia ⬆️), poi «Aggiungi alla schermata Home»." },
-      codice ? { t: "Su iPhone l'app nuova si apre vuota: tocca «📦 Ho un codice di trasloco» e scrivi " + codice.replace("-", "‑") + " (vale fino alle " + ora(scade) + ").", cls: "trasloco-codice" } : null,
+      codice ? { t: "Su iPhone l'app nuova si apre vuota: tocca «Ho un codice per il mio profilo» e scrivi " + codice.replace("-", "‑") + " (vale fino alle " + ora(scade) + ").", cls: "trasloco-codice" } : null,
       { t: "Poi la vecchia app SPeeD GAME la puoi togliere." }
     ];
     return [

@@ -116,7 +116,7 @@
   }
 
   // ---- 2) i fogli dentro la schermata (la scheda di un calciatore, la guida del poker, i pannelli col ✕ «Chiudi») ----
-  var TOCCA_PER_CHIUDERE = [".st-pag.live.on", ".pk-guida", ".sb-grande"];
+  var TOCCA_PER_CHIUDERE = [".st-pag.live.on", ".pk-guida", ".sb-grande", ".or-chat.aperta .or-log"];
   function foglioDentro(s) {
     for (var i = 0; i < TOCCA_PER_CHIUDERE.length; i++) {
       var p = s.querySelector(TOCCA_PER_CHIUDERE[i]); if (p && visto(p)) return (function (p) { return function () { clicca(p); }; })(p);

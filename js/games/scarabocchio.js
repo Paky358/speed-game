@@ -357,7 +357,7 @@
     var dw = 960, dh = 1152, dx = 60, dy = 60;
     x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(dx + 6, dy + 10, dw, dh);
     x.drawImage(disegnoIntero(g.tratti), dx, dy, dw, dh);
-    var font = "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    var font = "'SG Testo', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     x.textAlign = "center"; x.textBaseline = "alphabetic";
     var parola = g.parola.toUpperCase(), f = 76;
     x.font = "900 " + f + "px " + font; while (x.measureText(parola).width > W - 100 && f > 30) { f -= 4; x.font = "900 " + f + "px " + font; }
@@ -519,6 +519,7 @@
       ".sb-fig svg,.sb-chip-fig svg{display:block;width:170%;height:auto;margin:-6% 0 0 -35%}",
       ".sb-fig svg.gettone,.sb-chip-fig svg.gettone{width:100%;height:100%;margin:0}",   // il gettone intero (non la testa ritagliata dell avatar di prima)
       ".sb-riga{flex:0 0 auto;padding:5px 6px 2px}",
+      ".sb-riga,.sb-chat{position:relative;z-index:1}",   // (22 dic 2026) sopra l'ombra della lavagna: scuriva la prima fila dei colori e il bianco sembrava grigio
       ".sb-strumenti{display:flex;flex-direction:column;gap:6px;align-items:stretch}",
       ".sb-strumenti[hidden],.sb-gente[hidden]{display:none}",
       // i 17 colori in due file da 9 e 8 (il bianco accanto al nero) (accanto annulla, ripeti, gomma e cestino); sotto le 5 grandezze e matita, linea, tondo, secchiello
@@ -540,7 +541,7 @@
       ".sb-nolett{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;white-space:nowrap;font-size:.82rem;font-weight:900;padding:6px 12px;border-radius:999px;",
         "background:rgba(21,26,46,.88);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .6s}",
       ".sb-nolett.via{opacity:0}",
-      ".sb-lett{position:absolute;top:6px;right:6px;z-index:3;border:0;border-radius:999px;padding:5px 10px;font:inherit;font-size:.74rem;font-weight:900;cursor:pointer;",
+      ".sb-lett{position:absolute;top:6px;right:calc(var(--sb-bordo,0px) + 6px);z-index:3;border:0;border-radius:999px;padding:5px 10px;font:inherit;font-size:.74rem;font-weight:900;cursor:pointer;",
         "background:rgba(21,26,46,.78);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);touch-action:manipulation}",
       ".sb-lett[hidden]{display:none}",
       ".sb-lett.fatto{background:rgba(224,49,49,.9)}",
@@ -579,6 +580,8 @@
       ".sb-chip.ok .sb-chip-nome:after{content:' ✅'}",
       ".sb-chat{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 12px;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}",
       ".sb-msg{font-size:.92rem;line-height:1.3;word-break:break-word;user-select:text;-webkit-user-select:text}",
+      ".sb-tit,.sb-righe,.sb-msg.sys,.sb-msg.ok,.sb-msg.quasi{text-wrap:balance}.sb-intero{white-space:nowrap}",   // (niente parola sola a capo, il nome mai staccato dai suoi punti)
+      ".sb-scena:not(.pc)>.sb-chat{-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}",   // (la riga in alto sfuma invece di restare tagliata a metà)
       ".sb-msg.sys{color:#b9b3ef;font-size:.8rem;text-align:center}",
       ".sb-msg.ok{color:#69db7c;font-weight:900;text-align:center}",
       ".sb-msg.quasi{color:#ffa94d;font-weight:800;text-align:center}",
@@ -687,7 +690,8 @@
       // la classifica finale e la galleria degli scarabocchi
       ".oro.g-scarabocchio .sb-perche{color:var(--o-ambra)}",
       ".oro.g-scarabocchio .sb-gal img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
-      ".oro.g-scarabocchio.sb-grande{background:rgba(9,11,22,.94);color:var(--o-testo)}",   // (il disegno ingrandito: velo scuro, come tutto il resto della notte)
+      ".oro.g-scarabocchio.fine-piede-giu>.piede{box-shadow:0 -12px 14px -8px var(--o-fondo),0 6px 0 var(--o-fondo)}",   // (sotto i tasti non spunta un filo di disegni)
+      ".oro.g-scarabocchio.sb-grande{background:rgba(9,11,22,.98);color:var(--o-testo)}",   // (il disegno ingrandito: velo scuro, come tutto il resto della notte)
       ".oro.g-scarabocchio.sb-grande img{box-shadow:0 0 0 1px var(--o-filo-oro),var(--o-ombra-alta)}",
       // 🖥️ sul computer (classe «pc», la mette misura() solo con pcLargo()): la lavagna a sinistra, a destra strumenti, giocatori e chat
       "#app:has(> .schermata .sb-scena.pc){max-width:var(--col-largo,1320px)}",
@@ -959,6 +963,7 @@
       }
       var dpr = Math.min(2.5, window.devicePixelRatio || 1);
       cv.style.width = cw + "px"; cv.style.height = ch + "px"; lav.style.height = ch + "px"; sopra.style.width = cw + "px";
+      lav.style.setProperty("--sb-bordo", Math.max(0, Math.round((lav.clientWidth - cw) / 2)) + "px");   // («🔤 Ha scritto!» sta dentro la lavagna anche quando è più stretta dello schermo)
       cv.width = Math.round(cw * dpr); cv.height = Math.round(cw * dpr * LH / LW);
       mostraTutto();   // basta ricopiare la tela: il disegno non cambia
       if (chatGiu) chat.scrollTop = chat.scrollHeight;   // la chat è cambiata di misura (tastiera): resta sull'ultimo messaggio
@@ -1095,10 +1100,15 @@
       var dis = vm.disegnatore === io, me = vm.players.filter(function (p) { return p.id === io && !p.via; })[0];
       faseOra = vm.fase;
       if (vm.turno !== turnoVisto) {   // turno nuovo: lavagna pulita
-        turnoVisto = vm.turno; inp.classList.remove("quasi"); tratti = []; mio = null; forma = null; attesa = []; cestinati = null; rifare = []; mioOkPrima = false; ultimoTic = -1; ridisegna(); aggStrumenti();
+        turnoVisto = vm.turno; inp.classList.remove("quasi"); tratti = []; mio = null; forma = null; attesa = []; cestinati = null; rifare = []; mioOkPrima = false; ultimoTic = -1; ridisegna();
+        scelta.modo = "matita"; if (scelta.c === GOMMA) scelta.c = 0;   // (si riparte sempre con la matita: col secchiello del turno prima il primo tocco riempiva tutto il foglio, con la gomma non si vedeva niente)
+        aggStrumenti();
         if (avviata) FX.turno();
       }
-      if (vm.fase === "punti" && ultimaFase === "disegno") salvaFoto(vm);
+      if (vm.fase === "punti" && ultimaFase === "disegno") {
+        salvaFoto(vm);
+        [].forEach.call(lav.querySelectorAll(".sb-evviva,.sb-primo,.sb-quasi"), function (n) { n.parentNode.removeChild(n); });   // (la festa di chi indovina non copre la parola svelata: i suoi punti sono già lì)
+      }
       // tempo
       scad = (vm.fase === "scelta" || vm.fase === "disegno" || vm.fase === "scelte") ? Date.now() + (vm.rimMs || 0) : 0;
       tempo.hidden = !scad;
@@ -1218,7 +1228,7 @@
         sopra.appendChild(el("div", { class: "sb-tit", text: (vm.ultimo.lettere ? "🔤 Ha scritto sulla lavagna! La parola era" : vm.ultimo.tutti ? "Avete indovinato tutti! 🎉" : "La parola era") + (vm.ultimo.nostra ? " · 📝 una parola vostra" : "") }));
         sopra.appendChild(el("div", { class: "sb-parola", text: vm.ultimo.parola }));
         if (vm.ultimo.fuoco) sopra.appendChild(el("div", { class: "sb-righe", html: "🔥 <b>Parola difficile: +50% di punti</b>" }));
-        var righe = (vm.ultimo.righe || []).map(function (r) { return esc(r.id === io ? "Tu" : r.nome) + " <b>+" + fmtN(r.pts) + "</b>" + (r.dis ? " ✏️" : ""); });
+        var righe = (vm.ultimo.righe || []).map(function (r) { return "<span class='sb-intero'>" + esc(r.id === io ? "Tu" : r.nome) + " <b>+" + fmtN(r.pts) + "</b>" + (r.dis ? " ✏️" : "") + "</span>"; });
         sopra.appendChild(el("div", { class: "sb-righe", html: righe.length ? righe.join(" · ") : "Nessuno l'ha indovinata 😅" }));
         if (vm.ultimo.lettere) sopra.appendChild(el("div", { class: "sb-righe", html: "🔤 Lettere sulla lavagna: <b style='color:#ff8787'>0 punti</b> a " + esc(nomeDi(vm, vm.disegnatore) === "Tu" ? "te" : nomeDi(vm, vm.disegnatore)) }));
         if (vm.ultimo.prossimo) sopra.appendChild(el("div", { class: "sb-righe", html: "Adesso disegna: <b>" + esc(vm.ultimo.prossimo === io ? "tu!" : vm.ultimo.prossimoNome) + "</b>" }));
@@ -1335,7 +1345,7 @@
       var lista = GALLERIA.id === vm.partitaId ? GALLERIA.lista : [];
       galBox.innerHTML = "";
       if (!lista.length) return;
-      galBox.appendChild(el("div", { class: "sb-gal-tit", text: "🖼️ I vostri scarabocchi" }));
+      galBox.appendChild(el("div", { class: "sb-gal-tit", text: "🖼️ I vostri disegni" }));
       var gr = el("div", { class: "sb-gal" });
       galBox.appendChild(gr);
       // quanto spazio resta sotto (con la galleria vuota) e la griglia coi disegni più grandi che ci stanno
@@ -1987,7 +1997,7 @@
     var cb = {
       sonoHost: false, myId: null,
       onEsci: function () {   // a partita in corso si chiede prima (la "‹" sta vicino al tempo: è facile toccarla per sbaglio)
-        if (S.vm && (S.vm.fase === "scelta" || S.vm.fase === "disegno" || S.vm.fase === "punti")) return conferma(t, "Vuoi lasciare la partita?", "🚪 Esci", esci);
+        if (S.vm && (S.vm.fase === "scelte" || S.vm.fase === "scelta" || S.vm.fase === "disegno" || S.vm.fase === "punti")) return conferma(t, "Vuoi lasciare la partita?", "🚪 Esci", esci);
         esci();
       },
       onTratto: function (m) { if (S.rete) S.rete.invia({ t: "tr", id: m.id, c: m.c, w: m.w, f: m.f ? 1 : 0, p: m.p }); },

@@ -77,7 +77,12 @@
   // le scelte del round: la verità più le balle (quelle uguali diventano una sola, con tutti i loro autori), mescolate.
   // Se le risposte sono poche (pochi giocatori, chi non ha scritto, balle uguali) la redazione aggiunge le sue balle (casa: true)
   var MIN_SCELTE = 5;
+  // (22 dic 2026) «Un gatto» scritto con la maiuscola si riconosceva subito fra le risposte: l'articolo davanti diventa minuscolo
+  // per tutti (anche per la verità di «Parliamo di te»); se la notizia vuole un titolo («Il Gladiatore») non si tocca niente
+  var ART = /^(?:(?:Il|Lo|La|I|Gli|Le|Un|Uno|Una|Del|Dello|Della|Dei|Degli|Delle|Di|Da|In|Con|Per|A|Al|Alla|Ai|Due|Tre)(?= )|(?:L|Un|Dell|All)(?=['’]))/;
+  function minuscoli(s) { return String(s || "").split("‖").map(function (p) { return p.trim().replace(ART, function (x) { return x.toLowerCase(); }); }).join(SEP); }
   function preparaScelte(vera, balle, casa, doppia) {
+    if (!(casa || []).some(function (c) { return String(c || "").split(/[‖,]/).some(function (p) { return ART.test(p.trim()); }); })) { vera = minuscoli(vera); balle = balle.map(function (b) { return b ? minuscoli(b) : b; }); }
     var scelte = [{ testo: vera, vera: true, autori: [] }];
     balle.forEach(function (b, i) {
       if (!b) return;
@@ -331,12 +336,15 @@
       if (t.linkParams && t.linkParams.stanza) return ospiteB(t, t.linkParams.stanza);   // entrato da un invito
       if ((t.impostazioni || {}).modo === "online") { assicuraStile(); return hostB(t); }
       var imp = t.impostazioni || {};
-      var g = t.giocatori.map(function (n) { return { nome: n, punti: 0, tot: nuoviTot() }; });
+      var C = window.SGCuore, gr = (C && C.gruppo) || [];   // (22 dic 2026: i gettoni scelti in «Prepariamo la partita»; prima in partita ne comparivano altri)
+      var g = t.giocatori.map(function (n, i) { var o = null; try { if (gr[i] && String(gr[i].nome || "").trim() === n && C.prepara && C.prepara.gettoneDi) o = C.prepara.gettoneDi(gr[i], i); } catch (e) {} return { nome: n, omino: o, punti: 0, tot: nuoviTot() }; });
+      try { window.SGGettone.preparaGente(g.map(function (x) { return x.omino; })); } catch (e) {}
       var domande = domandeLocali(imp.round || 5, imp.amici, g, imp.sceglie !== false);
       if (!domande.length) return niente(t);
       assicuraStile();
       var st = { t: t, domande: domande, giri: domande.length, giro: 0, g: g, ride: imp.ride !== false };
-      st.S = ST.crea(t, st.g.map(function (g) { return { nome: g.nome }; }), { io: -1, esci: t.esci, titolo: "La Balla Colossale", logo: ["LA BALLA", "COLOSSALE"] }); chipStretti(st.S);
+      st.S = ST.crea(t, st.g.map(function (g) { return { nome: g.nome, omino: g.omino }; }), { io: -1, esci: t.esci, titolo: "La Balla Colossale", logo: ["LA BALLA", "COLOSSALE"] }); chipStretti(st.S);
+      st.S.vista.classList.add("bc-loc");   // (il posto del tasto in basso resta sempre libero: prima, quando compariva, tutto saltava e cambiava misura)
       ST.apertura(st.S).then(function () { round(st); });
     }
   });
@@ -387,7 +395,9 @@
     var nodi = [];
     parti.forEach(function (tx, n) {
       if (n) {   // un buco (e lo spazio prima del testo che segue, tranne davanti alla punteggiatura)
-        nodi.push(el("span", { class: "bc-buco" + (r[n - 1] ? " pieno" : ""), text: r[n - 1] || "" }));
+        var buco = el("span", { class: "bc-buco" + (r[n - 1] ? " pieno" : ""), text: r[n - 1] || "" }), segno = r[n - 1] ? null : /^[,.;:!?)»]+/.exec(tx || "");
+        if (segno) { nodi.push(el("span", { style: "white-space:nowrap" }, [ buco, document.createTextNode(segno[0]) ])); tx = tx.slice(segno[0].length).replace(/^\s+/, ""); }   // (la virgola non va a capo da sola)
+        else nodi.push(buco);
         if (tx) nodi.push(document.createTextNode((/^[,.;:!?)»]/.test(tx) ? "" : " ") + tx + (n < parti.length - 1 ? " " : "")));
       } else if (tx) nodi.push(document.createTextNode(tx + " "));
     });
@@ -396,7 +406,7 @@
   function ritaglio(el, st, risposta, grande) {
     var am = !!st.d.amici, fin = !!st.d.doppia;
     if (am) return el("div", { class: "bc-ritaglio" + (grande ? " grande" : "") + " amici" }, [
-      el("div", { class: "bc-testata", text: "👥 Parliamo di " + (st.d.protNome || "te") + " · round " + (st.giro + 1) + " di " + st.giri }),
+      el("div", { class: "bc-testata", text: "👥 Parliamo di " + (st.d.protNome || "te") + " · " + (String(st.d.protNome || "").length > 9 ? "" : "round ") + (st.giro + 1) + " di " + st.giri }),
       titoloNotizia(el, st.d.domanda, risposta) ]);
     var cat = st.d.cat ? catDi(st.d.cat) : null;
     var colonne = grande ? el("div", { class: "bc-colonne" }, [0, 1, 2].map(function () { return el("div", {}, [0, 1, 2, 3, 4].map(function () { return el("i"); })); })) : null;
@@ -553,8 +563,13 @@
       var lim = limiteBasso(), rb = box.getBoundingClientRect();
       if (lim != null && rb.height && rb.bottom > lim) box.style.paddingBottom = Math.round(rb.bottom - lim) + "px";
     }
+    // (22 dic 2026) coi nomi lunghi, su due righe, l'annuncio copriva la prima: sotto si tiene libero il suo posto vero
+    if (box.isConnected && box.classList.contains("con-terzo")) {
+      var alto = (window.innerHeight || 640) - 172, rt = box.getBoundingClientRect(), gia = parseFloat(box.style.paddingBottom) || 0;
+      if (rt.height && rt.bottom - alto > gia) box.style.paddingBottom = Math.round(rt.bottom - alto) + "px";
+    }
     // 📰 (20 nov 2026) la notizia grande quanto lo spazio permette (prima restava piccola in mezzo a tanto vuoto)
-    var fs = Math.round(Math.max(pg.classList.contains("amici") ? 23 : 26, Math.min(40, (box.clientHeight || 0) / 17))), cs = getComputedStyle(box);
+    var fs = Math.round(Math.max(pg.classList.contains("amici") ? 23 : 26, Math.min(SG.computer && SG.computer() ? 40 : 28, (box.clientHeight || 0) / 17))), cs = getComputedStyle(box);
     var troppo = function () {
       var k = [].filter.call(box.children, function (c) { return c.offsetHeight > 0; }); if (!k.length || !box.clientHeight) return false;
       var ul = k[k.length - 1], alto = ul.offsetTop + ul.offsetHeight - k[0].offsetTop + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
@@ -576,11 +591,11 @@
       if (o.voti) chiHaVotato(st, k).forEach(function (v) { r._voti.appendChild(fac(el, st.g[v])); });
       return r;
     });
-    var box = el("div", { class: "bc-sch tab", "data-fsmax": String(Math.min(30, Math.max(18, Math.round((window.innerHeight || 640) * 0.028)))) }, [ ritaglio(el, st, null, false), o.titolo ? el("div", { class: "bc-chi-sch", text: o.titolo }) : null, el("div", { class: "bc-tab" }, righe) ].concat(o.sotto || []));
+    var box = el("div", { class: "bc-sch tab", "data-fsmax": String(SG.computer && SG.computer() ? Math.min(30, Math.max(18, Math.round((window.innerHeight || 640) * 0.028))) : Math.min(21, Math.max(18, Math.round((window.innerHeight || 640) * 0.028)))) }, [ ritaglio(el, st, null, false), o.titolo ? el("div", { class: "bc-chi-sch", text: o.titolo }) : null, el("div", { class: "bc-tab" }, righe) ].concat(o.sotto || []));
     S.sch.appendChild(box);
     // tante risposte su un telefono piccolo: le scritte si stringono quanto basta per starci tutte
     // (si tiene già il posto per il tasto in basso, che compare quasi sempre col tabellone)
-    stringiTab(box, S.vista.classList.contains("con-barra") ? 0 : 94);
+    stringiTab(box, S.vista.classList.contains("con-barra") || S.vista.classList.contains("bc-loc") ? 0 : 94);
     if (window.ResizeObserver) { var rifT = 0; new ResizeObserver(function () { if (rifT) return; rifT = requestAnimationFrame(function () { rifT = 0; if (box.isConnected) stringiTab(box, 0); }); }).observe(box); }
     [350, 1000, 2200].forEach(function (ms) { setTimeout(function () { if (box.isConnected) stringiTab(box, 0); }, ms); });
     return righe;
@@ -683,7 +698,7 @@
     var S = st.S, g = st.g[i];
     schermoTurno(st, i, "scrive");
     await ST.stacco(S, i, "Passa il telefono a " + g.nome);
-    await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶");
+    await ST.aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶"));
     if (!S.vivo()) return;
     ST.accendiSolo(S, i); ST.testoLeggio(S, i, eProt(st, i) ? "🤫 la verità" : "✍️ scrive");
     await ST.suLeggio(S, i, 400);
@@ -702,7 +717,7 @@
     var S = st.S, g = st.g[i];
     schermoTurno(st, i, "vota");
     await ST.stacco(S, i, "Passa il telefono a " + g.nome);
-    await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶");
+    await ST.aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶"));
     if (!S.vivo()) return;
     ST.accendiSolo(S, i); ST.testoLeggio(S, i, "🗳️ vota");
     await ST.suLeggio(S, i, 400);
@@ -760,7 +775,7 @@
     var troppo = function () { return v.carta.offsetHeight > v.velo.clientHeight - pad; }, fs = 16;
     var stringi = function () { fs = 16; v.carta.style.setProperty("--fs", fs + "px"); while (troppo() && fs > 12) { fs--; v.carta.style.setProperty("--fs", fs + "px"); } };
     (function () {
-      if (!tante && v.carta.querySelector(".bc-scelta")) {
+      if (!tante && SG.computer && SG.computer() && v.carta.querySelector(".bc-scelta")) {   // (22 dic 2026: solo sul computer; sul telefono la misura è quella della partita piena, anche in 3)
         var g = 22; v.carta.classList.add("larga"); v.carta.style.setProperty("--fsg", g + "px");
         while (!troppo() && g < 30) { g++; v.carta.style.setProperty("--fsg", g + "px"); }
         if (troppo() && g > 22) { g--; v.carta.style.setProperty("--fsg", g + "px"); }
@@ -1012,7 +1027,7 @@
     }
     if (!p.votanti.length) p.gente.appendChild(el("span", { class: "bc-nessuno", text: "Nessuno l'ha votata" }));
   }
-  function scrittaTimbro(st, sc) { return sc.vera ? "Verità!" : !sc.casa && (sc.autori || []).length ? "Balla di " + nomi(st, sc.autori) : "Balla della redazione"; }
+  function scrittaTimbro(st, sc) { var di = "Balla di " + nomi(st, sc.autori || []); return sc.vera ? "Verità!" : sc.casa || !(sc.autori || []).length ? "Balla della redazione" : di.length > 27 ? "Balla!" : di; }   // (coi nomi lunghi basta «Balla!»: chi l'ha scritta si legge subito sotto)
 
   function chiHaVotato(st, k) { var l = []; st.voti.forEach(function (v, i) { if (v === k) l.push(i); }); return l; }
   function quanti(n) { return ["", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"][n] || String(n); }
@@ -1270,10 +1285,10 @@
       frase = pari.length === ord.length ? "⚖️ Tutti appaiati in testa!" : pari.length > 3 ? "⚖️ In " + pari.length + " appaiati in testa!"
         : "⚖️ " + nn.slice(0, -1).join(", ") + " e " + nn[nn.length - 1] + " appaiati in testa!";
     }
-    else if (testa && secondo) frase = "👑 " + testa.nome + " in testa · " + secondo.nome + " a −" + fmtP(testa.punti - secondo.punti);
+    else if (testa && secondo) frase = "👑 " + testa.nome + " in testa · " + secondo.nome + " a\u00a0−" + fmtP(testa.punti - secondo.punti);
     var sale = ord.filter(function (x) { return pos(x, "prima") - pos(x, "punti") >= 2; })[0];
     if (sale && sale !== testa) frase += (frase ? " · " : "") + "🚀 " + sale.nome + " vola su!";
-    var box = el("div", { class: "bc-clas bc-clas2" + (lista.length > 5 ? " tanti" : "") }, [
+    var box = el("div", { class: "bc-clas bc-clas2" + (lista.length > 5 || !(SG.computer && SG.computer()) ? " tanti" : "") }, [
       el("div", { class: "bc-giro", text: "Dopo il round " + o.giro + " di " + o.giri }),
       el("h2", { text: "🏁 Classifica" }),
       frase ? el("div", { class: "bc-frase", text: frase }) : null ]);
@@ -1282,7 +1297,7 @@
       var p1 = pos(x, "punti"), p0 = pos(x, "prima"), d = tuttiZero ? 0 : p0 - p1;
       var r = el("div", { class: "bc-cl" + (p1 === 1 ? " primo" : "") }, [
         el("span", { class: "barra", style: "width:" + Math.round(100 * Math.max(0, x.punti) / max) + "%" }),
-        el("span", { class: "pos", text: p1 + "°" }), fac(el, x.g || x), el("span", { class: "nm" }, [ el("b", { text: x.nome + (x.tu ? " (tu)" : "") }),
+        el("span", { class: "pos", text: p1 + "°" }), fac(el, x.g || x), el("span", { class: "nm" }, [ el("b", { class: "bc-nt" }, [ el("span", { class: "nt", text: x.nome }), x.tu ? el("span", { class: "tu", text: " (tu)" }) : null ]),
           el("small", { text: x.ultimo ? "+" + fmtP(x.ultimo) + " in questo round" : "niente in questo round" }) ]),
         d ? el("span", { class: d > 0 ? "su" : "giu", text: (d > 0 ? "↑" : "↓") + Math.abs(d) }) : null,
         el("span", { class: "pt", text: fmtP(x.punti) }) ]);
@@ -1340,7 +1355,7 @@
     function libera() { if (barra && barra.style.top) { barra.style.top = ""; barra.style.bottom = ""; } }
     function limite() {
       var b = S.barraEl, v = S.vista || document.body;
-      var lim = b && b.classList.contains("on") ? v.getBoundingClientRect().top + b.offsetTop : window.innerHeight;
+      var lim = b && b.classList.contains("on") ? v.getBoundingClientRect().top + b.offsetTop : window.innerHeight - (v.classList.contains("bc-loc") && dove !== "su" ? 86 : 0);
       var gu = document.querySelector(".sg-guardo"); if (gu && gu.offsetHeight) lim = Math.min(lim, gu.getBoundingClientRect().top - 4);
       return lim;
     }
@@ -2326,8 +2341,8 @@
     clas.forEach(function (r) {
       var p = vm.players[idxDi(vm, r.id)] || r;
       box.appendChild(el("div", { class: "bc-cl" + (r.pos === 1 ? " primo" : "") }, [
-        el("span", { class: "pos", text: medaglia(r.pos) }), fac(el, p), el("span", { class: "nm", text: r.nome + (r.id === cb.myId ? " (tu)" : "") + (r.via ? " (uscito)" : "") }),
-        el("span", { class: "pt", text: fmtP(r.punti) + " punti" }) ]));
+        el("span", { class: "pos", text: medaglia(r.pos) }), fac(el, p), el("span", { class: "nm bc-nt" }, [ el("span", { class: "nt", text: r.nome }), r.id === cb.myId || r.via ? el("span", { class: "tu", text: r.id === cb.myId ? " (tu)" : " (uscito)" }) : null ]),
+        el("span", { class: "pt", text: fmtP(r.punti) + ((window.innerWidth || 400) < 400 && clas.some(function (q) { return q.nome.length > 11; }) ? "" : " punti") }) ]));
     });
     s._contenuto.appendChild(box);
     // i tasti di fine comuni (all'host e a chi ha giocato), se li disegna il core: allora niente tasti nostri né "Aspetta l'host"
@@ -2357,6 +2372,15 @@
   //   SG.computer()): telefoni e tablet non cambiano. Niente zoom né transform: le cose sono più larghe e le scritte più grandi.
   //   PC_LARGO = false: la colonna di prima
   var PC_LARGO = true;
+  // 🔠 (22 dic 2026, la partita di controllo; regola del 21 dic: «non voglio le scritte così grandi che sembrano un gioco per vecchi
+  // di 90 anni») sul telefono le risposte da votare hanno anche in 3 la misura della partita in 8. Sul computer resta tutto com'era
+  var CSS_TEL = "@media not all and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" + [
+    ".bc-scelta{font-size:clamp(17px,calc(var(--alt,640px) * .0197),18px)}",
+    ".bc-chi b{line-height:1.1;min-width:0}.bc-chi small{white-space:nowrap;flex:0 0 auto}.bc-chi:has(small){padding-right:12px}",
+    ".bc-ritaglio.amici .bc-testata{letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bc-duello>.bc-giro{letter-spacing:.07em}",
+    ".bc-frase,.bc-annuncio small{text-wrap:balance}.bc-loc:not(.con-barra) .st-sch-in{padding-bottom:104px}.bc-loc:not(.con-barra) .st-terzo{bottom:calc(24px + env(safe-area-inset-bottom))}",
+    ".bc-gradino .nm{line-height:1.1;white-space:normal;text-align:center;overflow-wrap:anywhere}"
+  ].join("") + "}";
   var CSS_PC = "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){" + [
     "#app:has(> .schermata.g-balla .st-vista){max-width:min(var(--col-largo),1180px)} .g-balla .st-barra{padding-left:max(14px,calc(50% - 410px));padding-right:max(14px,calc(50% - 410px))}",
     ".g-balla .st-vista{max-width:none}",
@@ -2408,14 +2432,14 @@
       ".bc-aiuto-et{width:100%;text-align:center;font-size:13px;font-weight:800;color:var(--o-tenue)}",
       ".bc-aiuto-b{border:0;border-radius:12px;padding:7px 12px;font:inherit;font-size:15px;font-weight:800;background:#f5efe0;color:#1b1610;max-width:100%;cursor:pointer}.bc-aiuto-b.sel{box-shadow:0 0 0 3px #e0225a}",
       ".bc-carta.tastiera .bc-aiuto{padding:4px 12px;font-size:12px}.bc-carta.tastiera .bc-aiuto-et{display:none}.bc-carta.tastiera .bc-aiuto-b{font-size:13px;padding:4px 10px}",
-      ".bc-sch.riv2 .bc-big .bc-timbro.lungo,.bc-timbro.lungo{font-size:clamp(15px,calc(var(--alt,640px) * .026),21px);max-width:82%;text-align:center;line-height:1.05;padding:3px 10px}",
-      ".bc-duello{gap:8px}.bc-sch.riv2.bc-duello>.bc-giro{margin:2px 0 16px}",
+      ".bc-sch.riv2 .bc-big .bc-timbro.lungo,.bc-timbro.lungo{font-size:clamp(14px,calc(var(--alt,640px) * .022),17px);white-space:nowrap;text-align:center;line-height:1.05;padding:3px 10px;top:-24px;letter-spacing:.02em}",
+      ".bc-duello{gap:8px}.bc-sch.riv2.bc-duello>.bc-giro{margin:2px 0 16px}.bc-duello>*{flex:0 0 auto}",
       ".bc-coppia{display:flex;flex-direction:column;gap:clamp(26px,calc(var(--alt,640px) * .05),44px);width:100%;align-items:center}",
       ".bc-duo{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:460px;padding-top:20px}",
       ".bc-sch.riv2.bc-duello .bc-big .bc-timbro,.bc-sch.riv2.bc-duello .bc-big .bc-timbro.lungo{font-size:clamp(13px,calc(var(--alt,640px) * .022),19px);top:-30px;right:4px;border-width:3px;padding:2px 8px}",
       ".bc-sch.riv2.bc-duello .bc-big{padding-top:clamp(20px,calc(var(--alt,640px) * .034),32px)}",
       ".bc-sch.riv2.bc-duello .bc-big.con-ride{margin-bottom:24px}",
-      ".bc-sch.riv2.bc-duello .bc-big{padding:clamp(20px,calc(var(--alt,640px) * .034),32px) 16px clamp(14px,calc(var(--alt,640px) * .026),28px)}",
+      ".bc-sch.riv2.bc-duello .bc-big{padding:clamp(20px,calc(var(--alt,640px) * .034),32px) 16px clamp(14px,calc(var(--alt,640px) * .026),28px)}.bc-sch.riv2.bc-duello .bc-big.con-ride{padding-bottom:26px}",
       ".bc-sch.riv2.bc-duello .bc-big .tx,.bc-sch.riv2.bc-duello .bc-big.lunga .tx{font-size:clamp(19px,calc(var(--alt,640px) * .032),30px)}.bc-sch.riv2.bc-duello .bc-big.lunghissima .tx{font-size:clamp(16px,calc(var(--alt,640px) * .026),24px)}",
       ".bc-duello .bc-votante.grande{font-size:15px;padding:2px 10px 2px 2px}.bc-duello .bc-votante.grande .fac{width:30px;height:30px}",
       ".bc-duello .bc-autore-sch{padding:6px 12px 6px 6px}.bc-duello .bc-autore-sch .fac{width:38px;height:38px}.bc-duello .bc-autore-sch .pp{font-size:20px}.bc-duello .bc-autore-sch b{font-size:17px}",
@@ -2496,10 +2520,10 @@
       ".bc-sch.riv{gap:22px}",
       ".bc-big{position:relative;width:100%;max-width:420px;box-sizing:border-box;padding:22px 16px 30px;border-radius:16px;background:#f5efe0;color:#1b1610;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(-1deg);animation:bcEntra .5s cubic-bezier(.2,1.2,.4,1) both}",
       ".bc-big .tx{font-family:" + TESTO + ";font-size:28px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}",
-      ".bc-timbro{position:absolute;right:8px;bottom:-26px;padding:2px 14px;border:5px solid currentColor;border-radius:10px;font-family:system-ui,sans-serif;font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.88);transform:rotate(12deg) scale(3);opacity:0;pointer-events:none}",
+      ".bc-timbro{position:absolute;right:8px;bottom:-26px;padding:2px 14px;border:5px solid currentColor;border-radius:10px;font-family:system-ui,sans-serif;font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.88);--giro:12deg;transform:rotate(12deg) scale(3);opacity:0;pointer-events:none}.bc-timbro.lungo{--giro:6deg}",
       ".bc-timbro.balla{color:#e03131}.bc-timbro.vero{color:#2b8a3e}",
       ".bc-timbro.on{animation:bcTimbro .45s cubic-bezier(.3,1.5,.5,1) forwards}",
-      "@keyframes bcTimbro{from{transform:rotate(12deg) scale(3);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}",
+      "@keyframes bcTimbro{from{transform:rotate(var(--giro)) scale(3);opacity:0}to{transform:rotate(var(--giro)) scale(1);opacity:1}}",
       ".bc-gente,.bc-autori{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}",
       ".bc-votante{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px 3px 3px;animation:bcPop .35s cubic-bezier(.3,1.6,.5,1) both}",
       ".bc-votante .fac{width:34px;height:34px}",
@@ -2579,7 +2603,7 @@
       ".bc-premio.oro{background:var(--n-monete);color:#3b2a00;font-family:inherit}",
       // «⏩ Avanti» sulla classifica del round
       ".bc-avanti{display:flex;align-items:center;justify-content:center;gap:10px}.bc-avanti .quanti{font-size:14px;font-weight:800;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px}",
-      "@media (prefers-reduced-motion:reduce){.bc-carta,.bc-big,.bc-votante,.bc-timbro.on,.bc-cl,.bc-ign,.bc-ride,.bc-vola,.bc-coppa{animation:none}.bc-timbro.on{transform:rotate(12deg);opacity:1}}",
+      "@media (prefers-reduced-motion:reduce){.bc-carta,.bc-big,.bc-votante,.bc-timbro.on,.bc-cl,.bc-ign,.bc-ride,.bc-vola,.bc-coppa{animation:none}.bc-timbro.on{transform:rotate(var(--giro));opacity:1}}",
       // 🎬 LA BALLA RIFATTA (20 nov 2026): rivelazione «A», classifica coi sorpassi, podio coi premi, voto pieno
       ".bc-sch.riv2{justify-content:flex-start;gap:12px;padding:6px 6px 8px;width:100%;box-sizing:border-box}",
       ".bc-riv-testa{width:100%;max-width:460px}.bc-riv-testa .bc-ritaglio{max-width:none;padding:7px 12px 9px}.bc-riv-testa .bc-notizia{font-size:clamp(14px,calc(var(--alt,640px) * .024),19px)}",
@@ -2639,6 +2663,7 @@
       ".bc-chi-cat .fac{width:clamp(46px,calc(var(--alt,640px) * .07),64px);height:clamp(46px,calc(var(--alt,640px) * .07),64px)}.bc-perche{font-size:clamp(15px,calc(var(--alt,640px) * .02),19px)}",
       ".bc-carta:not(.piccola):not(.stretta):not(.mini):not(.tastiera)>.bc-ritaglio .bc-notizia{font-size:clamp(19px,calc(var(--alt,640px) * .03),28px)}",
       ".bc-carta:not(.tastiera) .bc-scrivi:not(.doppia) .bc-penna{font-size:clamp(22px,calc(var(--alt,640px) * .032),30px)}",
+      ".bc-nt{display:flex;min-width:0}.bc-nt .nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bc-nt .tu{flex:0 0 auto;white-space:pre}.bc-oro-cl small{white-space:nowrap;letter-spacing:.05em!important}",
       ".bc-clas2{gap:clamp(8px,calc(var(--alt,640px) * .012),14px)}.bc-clas2 h2{font-size:clamp(24px,calc(var(--alt,640px) * .034),32px)}.bc-clas2:not(.tanti) .bc-cl .fac{width:clamp(40px,calc(var(--alt,640px) * .058),56px);height:clamp(40px,calc(var(--alt,640px) * .058),56px)}.bc-clas2:not(.tanti) .bc-cl .nm b{font-size:clamp(17px,calc(var(--alt,640px) * .024),22px)}.bc-clas2 .bc-cl .nm small{font-size:clamp(12px,calc(var(--alt,640px) * .016),15px)}",
       ".bc-fine{padding-bottom:12px}.bc-fine .bc-premio-riga .cosa b{font-size:clamp(18px,calc(var(--alt,640px) * .024),22px)}.bc-fine .bc-premio-riga .cosa small{font-size:clamp(13px,calc(var(--alt,640px) * .016),15px)}.bc-gradino .nm{font-size:clamp(15px,calc(var(--alt,640px) * .02),19px)}",
       // 🏆 la Balla d'oro del round dentro la classifica
@@ -2648,7 +2673,7 @@
       ".bc-oro-cl .fc{display:flex;flex:0 0 auto}.bc-oro-cl .fc .fac{width:38px;height:38px;border-radius:50%;overflow:hidden;margin-left:-8px;box-shadow:0 0 0 2px var(--n-monete)}",
       // 🤝 due hanno scritto la stessa balla
       ".bc-stessa{font-size:clamp(15px,calc(var(--alt,640px) * .022),19px);font-weight:900;color:#ffd36b;background:rgba(255,194,71,.14);box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.55);border-radius:99px;padding:6px 14px;animation:bcPop .4s .1s both}"
-    ].join("") + (PC_LARGO || window.__pcLargo === true ? CSS_PC : "");
+    ].join("") + CSS_TEL + (PC_LARGO || window.__pcLargo === true ? CSS_PC : "");
     document.head.appendChild(s);
   }
 

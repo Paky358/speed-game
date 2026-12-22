@@ -38,6 +38,7 @@
 // quiz-b17 ½ (13 dic 2026) se non rispondi perdi la metà: giù fino alla metà, la Fretta, la linea che cade (sotto, accanto alla prova).
 // quiz-b18 👀 (13 dic 2026) lo svelamento in due tempi: prima tutti i gettoni, poi si accende tutto insieme (niente spoiler; sotto).
 // quiz-b19 💣🔦👻 (13 dic 2026) le bombe che corrono e scoppiano (fumo 1,5 s), il Buio col tocco secco, Una alla volta, tre poteri insieme (sotto).
+// quiz-b22 📐 (22 dic 2026) a 360 px niente scritte montate, spezzate o fuori dalla riga (sotto, accanto alla prova).
 // quiz-b21 🗳️ (21 dic 2026) il voto della categoria in 10 con nomi lunghi: niente esce dalle schede, che non cambiano mai altezza (sotto, accanto alla prova).
 // quiz-b16 👥 (8 dic 2026) le domande già viste da tutti: ospita Paky, poi Giulia: nessuna domanda ripetuta.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
@@ -430,6 +431,8 @@
       },
       domanda: async function (v, g) {
         if (v.nq === 1 && (v.colpi || []).length) no("alla prima domanda c'è già un malus");
+        // (22 dic 2026) la bolla «+380» della domanda prima non riparte quando i punteggi tornano dopo la schermata dei poteri
+        ["Paky", "Luca"].forEach(function (n) { if (W.finestra(n).document.querySelector(".quiz-bolla.su")) no("domanda " + v.nq + ", " + n + ": in alto riparte la bolla dei punti di prima"); });
         if (v.nq === 1) {   // Ugo arriva adesso (mentre si risponde): guarda e entra alla categoria dopo
           await W.apriTel("Ugo", { hash: "gioco=" + ID + "&stanza=" + C, x: 740, prima: prima(2) });
           if (!await W.aspetta(function () { return (vm(C).prossimi || []).some(function (p) { return p.nome === "Ugo"; }) || chi(C, "Ugo"); }, 8000)) no("Ugo arrivato a metà non aspetta la categoria dopo");
@@ -1455,6 +1458,51 @@
   //   in 10 con nomi lunghi e con le emoji, su telefoni di misure diverse: tutti sulla stessa categoria, in due gruppi, in tre. Ogni volta: niente
   //   esce dalla sua scheda, il nome della categoria sempre grande uguale, le schede alte come prima di votare (niente si sposta), «tu» si vede,
   //   i nomi che si vedono più il «+3» fanno il numero dei voti, niente scorre; poi in 2 le schede sono alte come in 10.
+  // quiz-b22 📐 (22 dic 2026, la partita intera di controllo): in 3 su telefoni da 360x640, una col nome lungo che è sempre la più veloce. All'annuncio i
+  //   nomi degli 8 poteri stanno nei riquadri e non si toccano; «A chi lo mandi?» non spezza il nome a metà parola; alla domanda dopo i poteri la bolla
+  //   dei punti di prima non riparte; «Giusta! · ⚡ Nome +100» sta su una riga; in classifica «N giuste» non si spezza e la barra dei tasti non ha il
+  //   rettangolo scuro.
+  COPIONE.aggiungi(ID + "-b22", { nome: NOME + ": 📐 a 360 px niente scritte montate, spezzate o fuori dalla riga", fai: async function () {
+    var LU = "Mariantonietta B", TEL = ["Paky", "Giulia", LU], r = await X.stanza(["Giulia", LU], 1), C = r.C, visti = {};
+    TEL.forEach(function (n) { var fr = W.document.getElementById("tel-" + n); fr.style.width = "360px"; fr.style.height = "640px"; });
+    await X.comincia(C, r.P);
+    function righe(w, n) { var g = w.document.createRange(); g.selectNodeContents(n); var y = {}; [].forEach.call(g.getClientRects(), function (q) { if (q.width) y[Math.round(q.top / 6)] = 1; }); return Object.keys(y).length; }
+    await X.gioca(C, {
+      argomento: async function () {
+        await W.dorme(500);
+        TEL.forEach(function (n) {
+          var c = [].slice.call(F(n).document.querySelectorAll(".quiz-vassoio .quiz-carta")); if (c.length !== 8) no("su " + n + " all'annuncio " + c.length + " poteri invece di 8");
+          c.forEach(function (x) { var s = x.lastChild, g = F(n).document.createRange(); g.selectNodeContents(s); if (fuori(g.getBoundingClientRect(), x.getBoundingClientRect())) no("su " + n + " «" + s.textContent + "» esce dal riquadro del potere"); });
+          visti.poteri = 1;
+        });
+      },
+      poteri: async function () {
+        var w = F("Giulia"), b = await W.aspetta(function () { return [].find.call(w.document.querySelectorAll(".quiz-vpot.on button.quiz-pcarta:not(.quiz-pnon)"), function (x) { return x.offsetParent && !x.disabled; }); }, 1500);
+        if (b) { b.click(); await W.dorme(350); var nm = [].find.call(w.document.querySelectorAll(".quiz-ptok .nm"), function (x) { return x.textContent === LU; }); if (!nm) no("niente «" + LU + "» tra chi colpire");
+          if (righe(w, nm) > 2 || nm.scrollWidth > nm.clientWidth + 1 || w.getComputedStyle(nm).overflowWrap !== "normal") no("«" + LU + "» si spezza a metà parola"); visti.chi = parseFloat(w.getComputedStyle(nm).fontSize); w.document.querySelector(".quiz-pindietro").click(); }
+        TEL.forEach(function (n) { X.nonTiro(F(n)); });
+      },
+      scegli: function () { return null; },
+      domanda: async function (v, g) {
+        TEL.forEach(function (n) { if (F(n).document.querySelector(".quiz-bolla.su")) no("domanda " + v.nq + ", " + n + ": in alto riparte la bolla dei punti di prima"); });
+        for (var k = 0; k < 3; k++) { var n = [LU, "Giulia", "Paky"][k]; if (!await W.aspetta(function () { X.rispondi(F(n), k === 2 ? (g + 1) % 4 : g); return risposto(C, chi(C, n).id); }, 9000)) no(n + " non risponde"); await W.dorme(120); }
+      },
+      risultato: async function () {
+        var fatti = {};
+        await W.aspetta(function () { TEL.forEach(function (n) { var x = F(n).document.querySelector(".quiz-vdom.ris .quiz-esito"); if (!x || !x.textContent) return; if (x.scrollWidth > x.clientWidth + 1 || righe(F(n), x) > 1) no("su " + n + " «" + x.textContent + "» non sta su una riga"); fatti[n] = x.textContent; }); return Object.keys(fatti).length === 3; }, 6000);
+        if (Object.keys(fatti).length !== 3) no("manca la riga dell'esito"); visti.esito = fatti.Giulia;
+      }
+    });
+    await W.dorme(900);
+    TEL.forEach(function (n) {
+      var w = F(n), gi = w.document.querySelectorAll(".quiz-giuste"), pi = w.document.querySelector(".quiz-fine>.piede"); if (!gi.length || !pi) no("su " + n + " niente classifica");
+      [].forEach.call(gi, function (x) { if (righe(w, x) > 1) no("su " + n + " «" + x.textContent + "» si spezza"); });
+      var st = w.getComputedStyle(pi); if (st.backgroundColor !== "rgba(0, 0, 0, 0)" || st.backgroundImage !== "none") no("su " + n + " c'è ancora il rettangolo scuro dietro i tasti");
+    });
+    if (!visti.poteri || !visti.chi) no("non ho visto l'annuncio o la scelta della persona");
+    errori();
+    return "nome lungo a " + visti.chi + " px, esito «" + visti.esito + "»";
+  } });
   COPIONE.aggiungi(ID + "-b21", { nome: NOME + ": 🗳️ il voto della categoria in tanti: nomi e categoria sempre dentro la scheda, che non cambia altezza", fai: async function () {
     var AMICI = ["Mariantonietta B", "Luca 🦊", "Marco Antonio 🎸", "Francescopaolo77", "Giovannibattista", "Sara", "Teo", "Ugo 🍕🍕", "Elisabetta"], alte = {}, piu = 0;
     var MIS = [[360, 640], [375, 560], [412, 915], [360, 780]];
