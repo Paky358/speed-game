@@ -374,6 +374,7 @@ window.apriTel = async function (nome, opz) {
   if (!opz.spiega) w.__RUOTA_SPIEGA = false;
   if (opz.prima) opz.prima(w);   // (per le prove: es. un gioco finto registrato prima che parta l'app)
   if (!opz.senzaVecchiaSala) vecchiaSala(w);
+  if (window.__lancioTel != null && w.__lancio == null) w.__lancio = window.__lancioTel;   // 🚀 dal lancio (22 dic 2026) i giochi «in arrivo» non si aprono: le prove li aprono con --carica .agents/skills/prova-nel-browser/senza-lancio.js
   if (window.__preparaTel && w.__prepara == null) w.__prepara = window.__preparaTel;   // (per confrontare: «no» = tutti i giochi con le schermate di prima)
   w.__permesso = true; w.SG.avviaApp();
   await dorme(300);

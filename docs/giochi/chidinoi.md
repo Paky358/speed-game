@@ -1,0 +1,13 @@
+# 🫵 Chi di Noi?
+
+## 22 dic 2026 · Partite intere di controllo (chat del controllo della notte)
+- **Le frasi vanno bene per tutti**: coi gettoni non si sa se chi gioca è un lui o una lei, e tutto usciva al maschile («È arrivato Giulia»). Le frasi di `data/chidinoi-1…5.js` sono scritte senza maschile né femminile riferito a chi è sotto torchio: quelle nuove si scrivono così, senza `{o|a}` (il segno resta riconosciuto; coi gettoni diventa «o/a»).
+- **I gettoni nei tondini si vedono interi** (`segnaGt`, classe `cn-gt`): i ritagli erano fatti per le facce degli avatar e per le foto vere, che restano come prima.
+- **«Che faccia fa…?» coi gettoni**: il gettone non cambia espressione e le quattro carte erano uguali; la figura della carta è la faccina. Con la foto vera o gli avatar resta la faccia col costume.
+- **Emoji dal 2020 in poi** (🩴 🪣 🥸 🪩 🫠…): dove il telefono o il computer non le conosce (Android vecchi, Windows 10) uscivano quadratini vuoti anche tra gli adesivi: `vedi()` in `js/chidinoi-arte.js` ne mostra una più vecchia, solo lì. Una nuova emoji recente va aggiunta alla lista `NUOVE`.
+- Nomi lunghi interi nella sfilata, nome del posto su due righe se non ci sta, scritte più piccole portate da 10 a 11-11,5 punti.
+- **I personaggi delle carte** (`{ chi: "vigile", faccia: "sonno" }`, circa 800 carte): con gli avatar spenti erano gettoni a caso (un vigile panda). Coi gettoni la figura è fatta di due emoji, chi è e che faccia fa (`CHI_EMOJI` in `js/chidinoi-arte.js`); un personaggio nuovo va aggiunto anche lì.
+- **La Voce non parla della persona sbagliata**: in «Chi di noi…?», nelle battute e nei disegni l'accordo non è su chi sta sotto torchio («Su Paky non ci sono dubbi» dopo aver scelto tutti Massimiliano): lì escono solo le frasi senza `{P}` e senza «carta».
+- **In 7 o più**: la classifica tra un posto e l'altro è su una colonna sola (su due i nomi diventavano «M…», «L…»); i nomi lunghissimi sotto le facce si stringono di un filo invece di tagliarsi.
+- **Medaglie finali** come nel resto dell'app: contano i posti da gara (dopo due secondi a pari merito c'è il 4°, senza bronzo).
+- Tempi misurati a ×1 (robot che rispondono in 3-6 secondi): in 3 giocatori 13 minuti e 37, in 8 giocatori 15 minuti.
