@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 703,
+    data: "22 dicembre 2026",
+    titolo: "🃏 Black Jack più chiaro",
+    descrizione: [
+      "◀ In alto a sinistra c'è il tasto per alzarsi dal tavolo, sempre in vista (prima chiede conferma)",
+      "🛡️ A fine mano si legge anche l'assicurazione, pagata o persa",
+      "✂️ Con tre o quattro mani divise le carte non coprono più i tasti",
+      "👥 In tanti al tavolo si leggono i nomi e le monete di tutti, anche con un nome lungo",
+      "😀 Al tavolo ognuno ha la stessa emoji che ha scelto prima della partita"
+    ]
+  },
+  {
     v: 702,
     data: "22 dicembre 2026",
     titolo: "📜 La Linea del Tempo: carte rilette una per una",

@@ -982,6 +982,7 @@
     ".bj-hcentro{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}",
     ".bj-hcarte{flex-wrap:nowrap}.bj-hcarte .cc{flex:none}",
     ".bj-mani{flex-wrap:nowrap;gap:8px}.bj-mano .bj-pt{white-space:nowrap}",
+    ".bj-mani.strette{gap:3px}.bj-mani.strette .bj-mano{padding:2px 1px}.bj-mani.strette .bj-pt{padding:0 5px;text-align:center}.bj-ptp{font-size:.7rem;font-weight:800;color:#ffe58a;text-align:center;white-space:nowrap;margin:2px -8px 0}",
     ".bj-col{flex:0 0 24%}",
     ".bj-esiti{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.78rem;color:#ffe58a;max-height:62px;overflow:hidden}.bj-esiti b{color:#fff}",
     // IL BLACK JACK OCCUPA ESATTAMENTE LO SCHERMO: niente da scorrere; sotto altezza fissa, il tavolo prende il resto
@@ -1144,6 +1145,7 @@
     // la scritta grande in alto ha il suo fondino: niente della scena le passa sopra o la confonde
     ".bj-wrap .bj-turno{z-index:7;background:rgba(9,11,22,.78);padding:3px 14px 4px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.bj-wrap .bj-turno:empty{display:none}.bj-wrap .bj-turno.lunga{font-size:1.12rem}",   // (2 nov 2026: sopra le carte la pila delle fiches lo copriva)
     ".bjr-matt-carte{position:absolute;left:8px;top:8px;z-index:6;display:flex;align-items:center;gap:3px;padding:3px 5px 3px 4px;border-radius:9px;background:rgba(9,11,22,.72);box-shadow:inset 0 0 0 1px var(--o-filo-oro);pointer-events:none}.bjr-matt-carte span{font-size:.8rem;line-height:1}.bjr-matt-carte .bjr-carta{width:24px}",
+    ".bj-esci{position:absolute;left:8px;top:8px;z-index:8;width:40px;height:40px;padding:0 0 3px;border:0;border-radius:50%;background:rgba(9,11,22,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;font:inherit;font-size:1.4rem;font-weight:900;line-height:1;cursor:pointer}",
     ".bj-wrap .bjr-matt-carte{top:66px}.bj-wrap.bj-in-gara .bjr-matt-carte{top:92px}",
     ".bj-wrap .bjr-matt .bj-av{width:64px;height:64px;background:radial-gradient(circle at 50% 35%,#2a3160,#141a33);border-color:var(--o-filo-oro)}",
     ".bj-wrap .bj-av{background:radial-gradient(circle at 50% 35%,#2a3160,#141a33)}",
@@ -1266,7 +1268,9 @@
     return (svgCache[k] = [-1, 1].map(function (l) { return "<div class='br" + (batte && l === 1 ? " tap" : "") + "'>" + SGOmino.svg(c, { gesto: "bjBracci", parte: "braccio", latoParte: l }) + "</div>"; }).join(""));
   }
   var VESTE_BANCO = { capo: "gilet", maglia: 7, collo: "papillon", colCollo: 0 };   // il banco: camicia chiara e gilet scuro (si stacca dallo sfondo notte)
-  function mioAvatar(nome) {
+  // (22 dic 2026: dal core, che conosce anche l'ospite: prima chi giocava da ospite si trovava al tavolo un'emoji diversa dalla sua)
+  function mioAvatar(nome, t) {
+    if (t && t.mioOmino) return t.mioOmino(nome);
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
     if (p && p.omino) return p.omino;
     return window.SGOmino ? SGOmino.casuale(nome || "io") : null;
@@ -1459,6 +1463,9 @@
     ]);
     wrap.appendChild(mazzo);
     mazzo.style.visibility = "hidden";   // il mazzo non si vede (spazio al tavolo): le carte partono da Bot
+    // (22 dic 2026) il ‹ sul tavolo: quello della testata resta sotto il tavolo a tutto schermo e non si vedeva né si toccava (sull'iPhone, senza
+    // tasto «indietro», non si usciva più). Chi guarda col link esce dalla targhetta del core
+    if (!t.guarda) zBanco.appendChild(el("button", { class: "bj-esci", type: "button", "aria-label": "Esci", text: "‹", onclick: function (ev) { ev.stopPropagation(); chiediUscita(); } }));
     s._contenuto.appendChild(wrap); t.mostra(s);
     document.body.classList.add("bj-verde");
     // il core può portarci via dal tavolo senza passare da qui (la Sala che passa a un amico, «Cambia gioco»): appena il
@@ -1709,10 +1716,12 @@
     // i tagli delle fiches (1 nov 2026, il proprietario: «se punto 10.000 ce ne deve stare una da 10.000»): la pila si fa coi tagli più grandi
     var FICHE = [[100000, "f100k"], [50000, "f50k"], [10000, "f10k"], [5000, "f5k"], [1000, "f1k"], [500, "f500"], [100, "f100"], [50, "f50"], [10, "f10"]];
     function puntataDi(g) { return g.mani && g.mani.length ? g.mani.reduce(function (s, m) { return s + m.puntata; }, 0) : (g.puntata || 0); }
+    // l'assicurazione nel conto della mano (22 dic 2026: prima mancava, e si leggeva «−100» con le stesse fiches di prima): +2 volte se il banco ha Black Jack, se no è persa
+    function assicEsito(g) { return g.assicura > 0 ? (BJ.eBlackjack(vm.banco) ? g.assicura * 2 : -g.assicura) : 0; }
     function nettoDi(g) {
       var n = 0; g.mani.forEach(function (m) { n += m.vincita - m.puntata; }); if (g.coppiaEsito) n += g.coppiaEsito.vincita - (g.coppia || 0);
       Object.keys(g.exEsito || {}).forEach(function (k) { n += g.exEsito[k].vincita - ((g.ex || {})[k] || 0); });
-      return n;
+      return n + assicEsito(g);
     }
     function facciaDi(g, idx) {
       var m = g.mani[g.attiva] || g.mani[0];
@@ -1772,15 +1781,43 @@
     function spostaBatt() {
       if (!fumEl || ill() || !fumEl.classList.contains("batt") || !document.body.contains(fumEl)) return;   // (illustrati: la battuta sta sul ritratto del banco)
       var zr = zBanco.getBoundingClientRect();
+      if (fumEl._base == null) fumEl._base = fumEl.style.top; else fumEl.style.top = fumEl._base;   // (si riparte sempre dal suo posto accanto al banco: se era salita mentre le carte passavano, poi ridiscende)
       for (var k = 0; k < 4; k++) {
         var a = fumEl.getBoundingClientRect(), su = null;
         [].forEach.call(zBanco.querySelectorAll(".bjr-carta, .bjr-cc, .bjr-punti, .bjr-fiche, .bjr-pila, .bjr-fval, .bjr-nome, .bjr-matt-carte" + (ill() && vm.giocatori.length === 1 ? ", .bjr-gioc" : "")), function (e) {
           var b = e.getBoundingClientRect(); if (!b.width || !b.height) return;
           if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) su = su == null ? b.top : Math.min(su, b.top);
         });
-        if (su == null || su - zr.top - 4 < a.height) return;
-        fumEl.style.top = Math.round(su - zr.top - 4) + "px";
+        if (su == null) return;
+        // (22 dic 2026) mai sopra la scritta grande in alto né la classifica della gara: se lì non c'è posto resta appena sotto
+        var tetto = 0; [capt, garaEl, zBanco.querySelector(".bj-esci")].forEach(function (e) { if (!e) return; var b = e.getBoundingClientRect(); if (b.height && Math.min(a.right, b.right) > Math.max(a.left, b.left)) tetto = Math.max(tetto, b.bottom - zr.top + 4); });
+        var giu = su - zr.top - 4;
+        if (giu < tetto + a.height) { if (tetto) fumEl.style.top = Math.round(tetto + a.height) + "px"; return; }
+        fumEl.style.top = Math.round(giu) + "px";
       }
+    }
+    // la battuta compare quando la telecamera si è fermata (al massimo dopo 1,3 s): prima si metteva mentre le carte passavano sotto di
+    // lei, saliva fino in cima e ci restava. I suoi 3,8 s partono da quando si vede
+    var battVista = -1;
+    // la nuvoletta di chi siede a sinistra non finisce sotto le carte piccole del banco in alto (22 dic 2026: si leggeva «oppio!»)
+    function scostaBolla() {
+      var b = R.sopra.querySelector(".bjr-bolla"), mc = zBanco.querySelector(".bjr-matt-carte"); if (!b || !mc || ill()) return;
+      var c = cam.getBoundingClientRect(), z = c.width / (cam.offsetWidth || c.width), m = mc.getBoundingClientRect(), x = parseFloat(b.style.left), y = c.top + parseFloat(b.style.top) * z;
+      var sx = c.left + (x - b.offsetWidth / 2) * z;
+      if (sx < m.right + 5 && y > m.top - 4 && y - b.offsetHeight * z < m.bottom + 4) b.style.left = Math.round(x + (m.right + 5 - sx) / z) + "px";
+    }
+    function seguiBatt() {
+      var f = fumEl, base = f.style.top, da = Date.now(), fermi = 0, prima = "", fino = da + 2500;
+      if (ill() || battVista === battId) { (function giro() { if (fumEl !== f) return; spostaBatt(); if (Date.now() < fino) requestAnimationFrame(giro); })(); return; }
+      f.style.visibility = "hidden";
+      (function attesa() {
+        if (fumEl !== f || chiuso) return;
+        var r = cam.getBoundingClientRect(), k = [r.left, r.top, r.width].map(Math.round).join(); fermi = k === prima ? fermi + 1 : 0; prima = k;
+        if (Date.now() - da < 1300 && (fermi < 6 || Date.now() - da < 250)) return requestAnimationFrame(attesa);
+        battVista = battId; f.style.top = base; spostaBatt(); f.style.visibility = ""; f.style.animation = "none"; void f.offsetWidth; f.style.animation = "";
+        spostaBatt(); fino = Date.now() + 1500; (function giro() { if (fumEl !== f) return; spostaBatt(); if (Date.now() < fino) requestAnimationFrame(giro); })();
+        clearTimeout(battTimer); battTimer = setTimeout(function () { batt = null; if (!chiuso && vm && document.body.contains(wrap)) disegnaScena(); }, 3800);
+      })();
     }
     function hudLargo(W) { return Math.round(Math.min(W * 0.27, 108)); }   // (illustrati: il croupier in basso a sinistra, piccolo)
     function costruisci() {
@@ -1973,7 +2010,7 @@
           s.ccW = totW * ((s.carte && s.carte.sc) || 1);   // quanto sono larghe sullo schermo (per lo zoom)
         }
       });
-      if (nomiCambiati && (N > 6 || (ill() && N > 4))) sistemaNomi();
+      if (nomiCambiati && (N > 6 || (ill() ? N > 4 : N > 1 && !R.larga))) sistemaNomi();   // (22 dic 2026: anche fino a 6; un nome lungo copriva il nome e le monete del vicino)
       // le carte di Bot (vicino a noi): la coperta si gira solo quando la telecamera è arrivata
       var scoperta = (vm.fase === "banco" || vm.fase === "esito" || vm.fase === "fine") && !scopri.attesa;
       var kb = vm.banco.map(function (c) { return c.v + "" + c.s; }).join(",") + "|" + scoperta;
@@ -1997,13 +2034,13 @@
         var mc = zBanco.querySelector(".bjr-matt-carte"); if (mc) mc.remove();   // (in alto a sinistra: nello zoom su chi gioca lì non c'è niente)
         if (conCarte) { mc = el("div", { class: "bjr-matt-carte" }, [ el("span", { text: "🎩" }) ]); vm.banco.forEach(function (c, k) { mc.appendChild(el("div", { class: "bjr-carta", html: BJ.cartaHTML(c, k === 1 && !scoperta) })); }); zBanco.appendChild(mc); }
         if (fumEl) fumEl.remove(); fumEl = null;
-        if (fm.fum) { fumEl = el("div", { class: "bjr-fum" + (fm.oro ? " bj-doro" : "") + (fm.batt ? " batt" : ""), style: ill() ? "" : R.larga ? "right:calc(50% + " + Math.round(hud.offsetWidth / 2 + 10) + "px);top:" + ((parseFloat(hud.style.top) || 60) + 50) + "px" : "left:8px;top:" + (R.H - 96) + "px", text: fm.fum }); (ill() ? hud : zBanco).appendChild(fumEl); if (fm.batt) { var fino = Date.now() + 2500; (function giro() { spostaBatt(); if (Date.now() < fino && fumEl && fumEl.classList.contains("batt")) requestAnimationFrame(giro); })(); } }   // il fumetto sta sopra la testa di Bot, lontano dalle carte
+        if (fm.fum) { fumEl = el("div", { class: "bjr-fum" + (fm.oro ? " bj-doro" : "") + (fm.batt ? " batt" : ""), style: ill() ? "" : R.larga ? "right:calc(50% + " + Math.round(hud.offsetWidth / 2 + 10) + "px);top:" + ((parseFloat(hud.style.top) || 60) + 50) + "px" : "left:8px;top:calc(100% - 96px)", text: fm.fum }); (ill() ? hud : zBanco).appendChild(fumEl); if (fm.batt) seguiBatt(); }   // il fumetto sta sopra la testa di Bot, lontano dalle carte
       }
       // la nuvoletta della mossa sopra la testa di chi l'ha detta
       [].forEach.call(R.sopra.querySelectorAll(".bjr-bolla"), function (b) { if (!bolla || +b.dataset.id !== bollaId) b.remove(); });
       if (bolla && R.seg[bolla.seat] && !R.sopra.querySelector(".bjr-bolla")) {
         var sb = R.seg[bolla.seat], tb = bolla.testo, tipo = /sball/i.test(tb) ? " rossa" : (/black|21/i.test(tb) ? " bj-doro" : "");
-        R.sopra.appendChild(el("div", { class: "bjr-bolla" + tipo, "data-id": bollaId, style: "left:" + Math.round(sb.x) + "px;top:" + (sb.nome.style.visibility !== "hidden" ? Math.max(20, Math.round(parseFloat(sb.nome.style.top) - sb.nome.offsetHeight - 3)) : Math.max(20, sb.testa - (ill() ? 16 : 6))) + "px", text: tb }));   // (illustrati: la nuvoletta sta SOPRA il cartellino del nome, mai sopra le lettere)
+        R.sopra.appendChild(el("div", { class: "bjr-bolla" + tipo, "data-id": bollaId, style: "left:" + Math.round(sb.x) + "px;top:" + (sb.nome.style.visibility !== "hidden" ? Math.max(20, Math.round(parseFloat(sb.nome.style.top) - sb.nome.offsetHeight - 3)) : Math.max(20, sb.testa - (ill() ? 16 : 6))) + "px", text: tb })); scostaBolla();   // (illustrati: la nuvoletta sta SOPRA il cartellino del nome, mai sopra le lettere)
       }
       // in grande sulla parete: chi sta giocando
       var gt = vm.giocatori[vm.turno], scritta = "", sotto = "", quale = vm.maniTot ? "mano " + Math.min(vm.maniTot, vm.mano + (vm.fase === "esito" ? 0 : 1)) + " di " + vm.maniTot : "";
@@ -2033,6 +2070,19 @@
       var fatti = [];
       // (23 nov 2026) coi gettoni piccoli, da 7 in su: un nome sì e uno no un gradino più su, sempre attaccato al suo gettone (prima si impilavano a scala lontano dalla faccia)
       if (!ill() && R.N > 6) { R.seg.forEach(function (s, i) { s.nome.style.top = (s.top0 - (i % 2 ? s.nome.offsetHeight + 2 : 0)) + "px"; }); return; }
+      // (22 dic 2026) fino a 6, coi gettoni: prima si posano uno sì e uno no, poi gli altri salgono sopra solo quanto serve (in fila salivano a scala fin sotto la scritta grande)
+      if (!ill()) {
+        [0, 1].forEach(function (d) { R.seg.forEach(function (s, i) {
+          if (i % 2 !== d) return;
+          var w = s.nome.offsetWidth, h = s.nome.offsetHeight, x0 = parseFloat(s.nome.style.left) - w / 2, top = s.top0;
+          for (var giro = 0; giro < 3; giro++) {
+            var su = top; fatti.forEach(function (f) { if (x0 < f.x1 - 1 && f.x0 < x0 + w - 1 && top - h < f.y1 - 1 && f.y0 < top - 1) su = Math.min(su, f.y0 - 2); });
+            if (su === top) break; top = su;
+          }
+          s.nome.style.top = top + "px"; fatti.push({ x0: x0, x1: x0 + w, y0: top - h, y1: top });
+        }); });
+        return;
+      }
       R.seg.forEach(function (s) {
         var w = s.nome.offsetWidth, h = s.nome.offsetHeight, x0 = parseFloat(s.nome.style.left) - w / 2, top = s.top0;
         for (var giro = 0; giro < 3; giro++) {
@@ -2327,7 +2377,7 @@
         if (!drv.mioIdx && drv.onFine) zHero.appendChild(el("div", { class: "bj-azioni" }, [ tasto("🏁 Classifica", "bj-b-carta", function () { bloccaTasti(); drv.onFine(); }) ]));
         return;
       }
-      zHero.appendChild(el("div", { class: "bj-hnome", text: drv.mioIdx ? "Hai finito le monete 😅" : "Monete finite per tutti! 😅" }));
+      zHero.appendChild(el("div", { class: "bj-hnome", text: drv.mioIdx || vm.giocatori.length === 1 ? "Hai finito le monete 😅" : "Monete finite per tutti! 😅" }));
       var az = el("div", { class: "bj-azioni" });
       if (drv.puoRuota && drv.puoRuota()) az.appendChild(tasto("🎡 Ruota del giorno", "bj-b-dividi", function () { drv.onRuota(); }));
       az.appendChild(tasto("♻️ 500 di prova", "bj-b-carta", function () { bloccaTasti(); drv.onRicarica(-1); }));
@@ -2434,6 +2484,14 @@
       g.mani.forEach(function (m) { tot += m.carte.length; });
       var w = Math.max(30, Math.min(62, Math.floor((larga - nm * 18 - tot * 6) / Math.max(1, tot))));   // piccole: le carte si vedono già in grande nello zoom
       var serve = tot * (w + 6) + nm * 18, sovr = tot > nm && serve > larga ? Math.ceil((serve - larga) / (tot - nm)) : 0;
+      // (22 dic 2026) mani divise tra i tasti: se i cartellini non ci stanno resta solo il punteggio, la puntata solo sotto la mano che si gioca (col 360 coprivano i tasti)
+      var largaPt = 0; g.mani.forEach(function (m) { largaPt += (BJ.testo(m.carte, m.divisa) + " · " + fmt(m.puntata) + "00").length * 5.6 + 26; });
+      var strette = !!dove && nm > 1 && largaPt + 8 * (nm - 1) > larga; 
+      if (strette) {   // le carte di ogni mano una sull'altra quanto serve, mai fuori dal loro posto (con 4 mani una carta finiva sopra «Dividi»)
+        box.className += " strette"; w = nm > 3 ? 26 : 30;
+        sovr = tot > nm ? Math.max(6, w + 6 - Math.floor((larga + 4 - nm * (w + 4) - 3 * (nm - 1)) / (tot - nm))) : 0;
+      }
+      sovr = Math.min(sovr, w - 2);   // (tra le carte c'è già uno spazio di 6)
       g.mani.forEach(function (m, i) {
         var mano = el("div", { class: "bj-mano" + (i === g.attiva && vm.fase === "gioca" && g.mani.length > 1 ? " attiva" : "") });
         var cc = el("div", { class: "bj-hcarte" });
@@ -2447,9 +2505,10 @@
         });
         mano.appendChild(cc);
         var pm = BJ.punteggio(m.carte);
-        var ptEl = el("div", { class: "bj-pt " + (pm > 21 ? "bust" : (m.esito === "vince" || m.esito === "blackjack" ? "win" : "")), style: "display:block;margin:6px auto 0;width:fit-content", text: BJ.testo(m.carte, m.divisa) + " · " + fmt(m.puntata) + "🪙" });
+        var ptEl = el("div", { class: "bj-pt " + (pm > 21 ? "bust" : (m.esito === "vince" || m.esito === "blackjack" ? "win" : "")), style: "display:block;margin:6px auto 0;width:fit-content", text: BJ.testo(m.carte, m.divisa) + (strette ? "" : " · " + fmt(m.puntata) + "🪙") });
         if (extra && i === g.attiva) { ptEl.style.margin = "0"; mano.appendChild(el("div", { class: "bj-ptriga" }, [ptEl, extra])); }
         else mano.appendChild(ptEl);
+        if (strette && i === g.attiva) mano.appendChild(el("div", { class: "bj-ptp", text: fmt(m.puntata) + "🪙" }));
         box.appendChild(mano);
       });
       (dove || zHero).appendChild(box);
@@ -2497,6 +2556,8 @@
       // (gara con la quota) se sono a zero, al posto delle monete di tutti il tasto per rientrare: c'è tempo fino alla prossima puntata
       var rt = tastoRientro();
       zHero.appendChild(rt ? el("div", { class: "bj-azioni" }, [ rt ]) : riga);
+      var ass = vm.giocatori.filter(function (g) { return assicEsito(g); }).map(function (g) { var a = assicEsito(g); return (vm.giocatori.length > 1 ? g.nome + " " : "") + (a > 0 ? "+" : "−") + fmt(Math.abs(a)); });
+      if (ass.length) zHero.appendChild(el("div", { class: "bj-hmini", text: "🛡️ Assicurazione " + (BJ.eBlackjack(vm.banco) ? "pagata" : "persa") + ": " + ass.join(" · ") }));
       if (vm.rimescolato) zHero.appendChild(el("div", { class: "bj-hmini", text: "🔀 Mazzo rimescolato" }));
       // online con gli amici al tavolo la mano nuova parte da sola dopo 12 secondi (l'host la può far partire prima):
       // nessuno resta ad aspettare un host distratto
@@ -2507,7 +2568,7 @@
         if (finita) az.appendChild(vai = tasto("🏁 Classifica ▶", "bj-b-carta", function () { bloccaTasti(); drv.onFine(); }));
         else {
           az.appendChild(vai = tasto("Nuova mano ▶", "bj-b-carta", function () { bloccaTasti(); drv.onNuova(); }));
-          if (!drv.mioIdx && !vm.uguali && vm.giocatori.some(function (g) { return g.fiches <= 0; })) az.appendChild(tasto("♻️ 500 a chi è a zero", "bj-b-dividi", function () { drv.onRicarica(-1); }));
+          if (!drv.mioIdx && !vm.uguali && vm.giocatori.some(function (g) { return g.fiches <= 0; })) az.appendChild(tasto(vm.giocatori.length === 1 ? "♻️ 500 di prova" : "♻️ 500 a chi è a zero", "bj-b-dividi", function () { drv.onRicarica(-1); }));
           az.appendChild(tasto("🏁 Basta così", "bj-b-no", function () { bloccaTasti(); drv.onFine(); }));
         }
         zHero.appendChild(az);
@@ -2627,7 +2688,8 @@
     var M = BJ.creaMotore(nomi, t.mischia, fichesIniz, RG), st = M.st, tav;
     st.giocatori[0].prova = prova;
     st.croupier = croupierDa(nomi);   // il banco: uno dei bot fissi
-    var avatari = nomi.map(function (n, i) { return i === 0 ? mioAvatar(n) : null; });   // gli altri: faccia fissa legata al nome
+    var PR = window.SGCuore && SGCuore.prepara;   // (i gettoni che si vedono in «Prepariamo la partita»)
+    var avatari = nomi.map(function (n, i) { return PR && PR.gettoneScelto && PR.gettoneScelto(n, i) || (i === 0 ? mioAvatar(n, t) : null); });   // gli altri senza gettone: faccia fissa legata al nome
     var maniFinite = 0, detto = false, salvato = st.giocatori[0].fiches;
     // torneo a fiches uguali in due o più sullo stesso telefono: a fine partita i punti vanno nella Classifica della serata
     function serata() { return RG.uguali && nomi.length >= 2; }
@@ -2761,7 +2823,7 @@
     var provaHost = false, mieFiches = prof ? SGNube.fiches("blackjack") : null;
     if (prof && (mieFiches == null || mieFiches <= 0)) { provaHost = true; mieFiches = BJ.FICHES_INIZIALI; }
     var seats = [{ id: IO, nome: (prof ? prof.nome : (t.giocatori && t.giocatori[0])) || "Host", fiches: mieFiches, prova: provaHost }];
-    seats[0].omino = mioAvatar(seats[0].nome);
+    seats[0].omino = mioAvatar(seats[0].nome, t);
     var seatHost = seats[0];   // (il mio posto: nella gara con la quota posso restarne fuori una volta e tornare alla prossima)
     var M = null, rete = null, codice = "…", tav = null, pronta = false, finito = false;
     var guardano = [];   // chi è entrato ma non è tra chi gioca (scelti nella Sala): guarda il tavolo senza sedersi
@@ -2970,7 +3032,7 @@
         maniFinite = +RIP.maniFinite || 0; detto = !!RIP.detto;
         // (il saldo del profilo l'ho già salvato dal tavolo prima di ricaricare: si risalva solo se è diverso)
         salvato = prof ? SGNube.fiches("blackjack") : null;
-        if (seats[mio()] && !seats[mio()].omino) seats[mio()].omino = mioAvatar(seats[mio()].nome);
+        if (seats[mio()] && !seats[mio()].omino) seats[mio()].omino = mioAvatar(seats[mio()].nome, t);
         seats.forEach(function (x) { if (x.id !== IO) attesi[x.id] = 1; });
       } else M = null;
     }
@@ -3104,7 +3166,7 @@
     // chi guarda soltanto (link con guarda=1): niente join, niente puntate, niente ruota (il core butta comunque le sue mosse)
     S.guarda = !!t.guarda;
     function pieno(vm) { return (vm && vm.pieni || []).indexOf(S.mioId) >= 0; }
-    function mandaJoin() { S.ultimoJoin = Date.now(); if (S.guarda) return; invia({ t: "join", nome: S.nome, fiches: S.fiches, prova: S.prova, omino: mioAvatar(S.nome) }); }
+    function mandaJoin() { S.ultimoJoin = Date.now(); if (S.guarda) return; invia({ t: "join", nome: S.nome, fiches: S.fiches, prova: S.prova, omino: mioAvatar(S.nome, t) }); }
     // il saldo del profilo segue il tavolo: la puntata si toglie subito (uscendo a metà mano non torna indietro)
     function salvaMio(vm) {
       var me = vm.giocatori[S.mioSeat];
@@ -3255,7 +3317,7 @@
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     // le regole in una riga, per la saletta ("📜 Si gioca così"): col torneo "🏆 Torneo: tutti con 1.000 fiches finte · …"
     riassunto: function (imp) { return testoRegole(regoleDa(imp || {}), true); },
-    modi: [{ modo: "locale", icona: "📱", nome: "Su questo telefono", sotto: "Siete insieme e vi passate il telefono (fino a 10)", amici: true }],
+    modi: [{ modo: "locale", icona: "📱", nome: "Su questo telefono", sotto: "Da soli contro il banco, o insieme passandovi il telefono", amici: true }],
     regole: [
       "Obiettivo: avvicinarti a <b>21</b> più del banco, senza superarlo. Le figure valgono 10, l'Asso 1 o 11.",
       "Ogni mano <b>punti le monete</b>; poi ricevi due carte. Il banco ne mostra una sola. Chi ha meno della puntata minima punta tutto quello che ha.",
