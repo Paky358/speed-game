@@ -14,6 +14,8 @@
 //      le partite vere passano tutte (anche il mese nuovo, la prima volta, il 3° a 0 punti), una vittoria troppo vicina è rifiutata e
 //      si sistema da sola alla partita dopo (e IL PAPPONE vede l'avviso ⚠️ finché non passa), le altre scritture della scheda passano
 //      tutte, i trucchi no (99.999 punti, +201, l'ora finta, senza l'ora, l'ora tolta).
+// al20: (22 dic 2026) cambia il mese: il podio di dicembre resta lo stesso anche se chi c'era sopra rigioca a gennaio e a febbraio; dati di prima
+//      della correzione, regola di Firebase accesa, numeri finti, l'ospite.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
@@ -479,6 +481,70 @@
       });
     };
   }
+  // ---- al20: il podio di un mese chiuso resta quello, anche quando chi c'era rigioca nel mese nuovo (22 dic 2026) ----
+  COPIONE.aggiungi("al20", { nome: "Cambia il mese: il podio di dicembre resta anche se chi c'era sopra rigioca a gennaio", fai: async function () {
+    W.BR.pubblici = {};
+    function vaiA(aaaa, mm, gg, ore) { W.BR.oraServerOff = Date.UTC(aaaa, mm - 1, gg, ore) - Date.now(); }
+    var DIC = 202612 * 100000, S = W.BR.pubblici, log = [];
+    // i dati COM'ERANO prima della correzione: solo al_ e alx_ (Ada, Ciro, Dora, Ezio, Furio); Bea invece gioca ancora a dicembre con l'app nuova
+    function vecchia(uid, nome, p, n) { S[uid] = { uid: uid, nome: nome, emoji: "🦊", al_astafanta: DIC + p, alx_astafanta: { m: 202612, n: n }, al_t: Date.UTC(2026, 11, 20) }; }
+    vaiA(2026, 12, 28, 20);
+    vecchia("finto-ada13", "Ada", 1500, 60); vecchia("finto-bea13", "Bea", 1374, 58); vecchia("finto-al-ciro", "Ciro", 1300, 55); vecchia("finto-al-dora", "Dora", 1200, 50); vecchia("finto-al-ezio", "Ezio", 700, 30);
+    var A = await apri("Ada13", { nome: "Ada", uid: "finto-ada13" }), B = await apri("Bea13", { nome: "Bea", uid: "finto-bea13" }, 420), G = await apri("Gio13", { nome: "Gio", uid: "finto-gio13" }, 840);
+    [A, B, G].forEach(function (w) { ["sg-allenatori-fatte", "sg-allenatori-albo", "sg-allenatori-albo2", "sg-allenatori-rifiuto"].forEach(function (k) { try { w.localStorage.removeItem(k); } catch (e) {} }); });
+    A.SGNube.profilo().allenatori = { astafanta: { m: "2026-12", p: 1500, n: 60, s: 0, u: [], x: 9 } };
+    B.SGNube.profilo().allenatori = { astafanta: { m: "2026-12", p: 1374, n: 58, s: 0, u: [], x: 8 } };
+    delete G.SGNube.profilo().allenatori;
+    conRegola(A, "finto-ada13", log); conRegola(B, "finto-bea13", log);
+    var id = 0;
+    async function gioca(w, posto) { var e = await w.SGCuore.allenatori.partita({ gioco: "astafanta", id: "m" + (++id), posto: posto, posti: 4, mostra: false }); await W.dorme(80); if (!log[log.length - 1].ok) no("la regola di Firebase ha rifiutato una partita vera: " + JSON.stringify(log.slice(-1))); return e; }
+    // il podio di un mese come lo legge un telefono che non l'ha mai visto
+    async function podio(m, tieni) {
+      if (!tieni) ["sg-allenatori-albo", "sg-allenatori-albo2"].forEach(function (k) { try { G.localStorage.removeItem(k); } catch (e) {} });
+      var l = await G.SGCuore.allenatori.albo("astafanta"), x = l.filter(function (y) { return y.m === m; })[0];
+      return x && x.righe ? x.righe.map(function (r) { return r.nome + " " + r.p; }).join(", ") : "(niente)";
+    }
+    // 1) dicembre: Bea vince ancora una volta (1.374 → 1.402)
+    var eb = await gioca(B, 1); if (eb.dopo.p !== 1402) no("Bea a dicembre: " + JSON.stringify(eb.dopo));
+    if ((await G.SGCuore.allenatori.albo("astafanta")).length) no("a dicembre c'è già un mese chiuso");
+    // 2) il 1° gennaio, prima che qualcuno rigiochi
+    vaiA(2027, 1, 1, 9);
+    var GIUSTO = "Ada 1500, Bea 1402, Ciro 1300", p1 = await podio("2026-12");
+    if (p1 !== GIUSTO) no("il 1° gennaio, prima che qualcuno rigiochi: " + p1);
+    var r0 = await G.SGCuore.allenatori.classifica("astafanta"); if (r0.righe.length) no("gennaio non parte vuoto: " + r0.righe.length);
+    // 3) Ada (prima) rigioca a gennaio: riparte due gradini più giù (Serie B, 880) e non deve sparire da dicembre
+    var ea = await gioca(A, 1), p2 = await podio("2026-12");
+    if (ea.prima.p !== 880 || ea.dopo.p !== 910 || ea.mese !== "2027-01") no("Ada a gennaio non riparte da 880: " + JSON.stringify(ea));
+    if (p2 !== GIUSTO) no("Ada ha rigiocato a gennaio e il podio di dicembre è diventato «" + p2 + "» invece di «" + GIUSTO + "»");
+    // 4) rigioca anche Bea, e Ada ancora (due volte): sempre lo stesso; gennaio ha solo i punti nuovi
+    vaiA(2027, 1, 9, 20); await gioca(B, 1); await gioca(A, 1); vaiA(2027, 1, 9, 21); await gioca(A, 4);
+    var p3 = await podio("2026-12"); if (p3 !== GIUSTO) no("dopo che hanno rigiocato Ada e Bea: " + p3);
+    if (await podio("2026-12", true) !== GIUSTO) no("quello tenuto sul telefono è diverso");
+    vaiA(2027, 1, 31, 20);
+    // 5) febbraio: Ada rigioca, Bea no. Dicembre e gennaio restano tutti e due
+    var genAda = A.SGCuore.allenatori.mio("astafanta").p, genBea = B.SGCuore.allenatori.mio("astafanta").p;
+    vaiA(2027, 2, 3, 20); await gioca(A, 1);
+    var p4 = await podio("2026-12"), p5 = await podio("2027-01"), GEN = [["Ada", genAda], ["Bea", genBea]].sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x.join(" "); }).join(", ");
+    if (p4 !== GIUSTO) no("a febbraio, dicembre: " + p4); if (p5 !== GEN) no("a febbraio, gennaio: «" + p5 + "» invece di «" + GEN + "»");
+    // 6) i numeri impossibili nella copia del mese chiuso non entrano; né quelli di chi quel mese ha ancora i suoi punti veri
+    S["finto-al-bara"] = { uid: "finto-al-bara", nome: "Furbetto", emoji: "😈", alm_astafanta_202612: 90000, aln_astafanta_202612: 2 };
+    S["finto-al-dora"].alm_astafanta_202612 = 1600; S["finto-al-dora"].aln_astafanta_202612 = 50;
+    var p6 = await podio("2026-12"); if (p6 !== GIUSTO) no("coi furbi: " + p6);
+    // 7) come si vede, e l'ospite non vede niente di diverso
+    G.SGCuore.schermataClassifica("allenatori"); await W.aspetta(function () { return G.document.querySelectorAll(".cl-allenatori > .cl-sw button").length; }, 4000);
+    G.document.querySelectorAll(".cl-allenatori > .cl-sw button")[1].click();
+    if (!await W.aspetta(function () { return G.document.querySelectorAll(".al-albo").length === 2; }, 4000)) no("«Di sempre» non mostra i due mesi: «" + T(G).slice(0, 250) + "»");
+    var testo = [].map.call(G.document.querySelectorAll(".al-albo"), function (x) { return x.textContent.replace(/\s+/g, " "); }).join(" // ");
+    if (!/Dicembre 2026.*Ada.*1\.500.*Bea.*1\.402.*Ciro.*1\.300/.test(testo)) no("«Di sempre»: " + testo);
+    await W.scatta("al20-di-sempre", "Gio13");
+    var O = await W.apriTel("Ospite13", { x: 1260, profilo: false });
+    await W.aspetta(function () { return O.SGCuore && O.SGCuore.schermataClassifica; }, 12000);
+    O.SGCuore.schermataClassifica("allenatori"); await W.dorme(600);
+    if (!/Scala i dieci gradini/.test(T(O)) || O.document.querySelector(".al-albo, .al-lista")) no("l'ospite vede altro: «" + T(O).slice(0, 200) + "»");
+    [A, B, G, O].forEach(function (w) { if (errori(w).length) no("errori: " + errori(w).join(" | ")); });
+    W.BR.oraServerOff = 0;
+    return "ok: dicembre resta «" + GIUSTO + "» · gennaio «" + GEN + "» · " + log.length + " scritture passate dalla regola di Firebase";
+  } });
   COPIONE.aggiungi("al6", { nome: "La regola di Firebase contro chi bara: le partite vere passano, i trucchi no", fai: async function () {
     W.BR.pubblici = {}; W.BR.oraServerOff = 0;
     var w = await apri("Padrone6", PAPPONE), uid = PAPPONE.uid;
