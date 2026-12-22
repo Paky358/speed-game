@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 692,
+    v: 693,
     data: "22 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: i giochi veloci sempre puliti",
     descrizione: [
@@ -17,6 +17,17 @@ window.SG_NOVITA = [
       "«Hai vinto» arriva solo dopo che la classifica ha svelato il vincitore: prima lo diceva in anticipo.",
       "Sullo stesso telefono ognuno gioca col gettone che ha scelto.",
       "I punti appena vinti si leggono senza coprire il totale."
+    ]
+  },
+  {
+    v: 692,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Classifica: tutto in una pagina sola",
+    descrizione: [
+      "⚽ «Classifica» nel menu ora ha tre sezioni in alto: Allenatori, Record e Trofei. Un tocco e cambi, senza più girare tra una schermata e l'altra.",
+      "📈 In Record trovi le migliori squadre della Mini Asta, della settimana o di sempre, di tutti o solo dei tuoi amici.",
+      "♾️ In Allenatori, sotto «Di sempre», restano i primi tre di ogni mese: i primi arrivano alla fine di dicembre.",
+      "👥 Gli amici hanno il loro tasto, in alto a destra: lì li cerchi, rispondi alle richieste e ti fai vedere online."
     ]
   },
   {

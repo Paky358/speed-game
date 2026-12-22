@@ -58,7 +58,7 @@
     // il menu «Classifica»: la classifica dei trofei di prima
     w.SGCuore.schermataAmici();
     await W.dorme(500);
-    if (w.document.querySelector(".al-pagina")) no("Giulia vede la pagina nuova");
+    if (w.document.querySelector(".cl-pagina")) no("Giulia vede la pagina nuova");
     if (!w.document.querySelector(".am-tab")) no("Giulia non vede la classifica dei trofei («" + T(w).slice(0, 120) + "»)");
     // «Come giocate?» della Mini Asta: niente riga
     var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
@@ -180,21 +180,25 @@
     if (w.document.documentElement.scrollWidth > w.innerWidth + 1) no("la pagina va fuori di lato");
     if (w.document.querySelectorAll(".btn-primario").length !== 1) no("i tasti lampone: " + w.document.querySelectorAll(".btn-primario").length);
     // l'albo d'oro: il primo mese (dicembre 2026) non ha ancora mesi chiusi: la scritta; poi, col mese prima, i primi tre
-    [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[1].click();
-    if (!await W.aspetta(function () { return /si apre alla fine di/.test(T(w)); }, 4000)) no("l'albo vuoto: «" + T(w).slice(0, 200) + "»");
+    [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[1].click();
+    if (!await W.aspetta(function () { return /si comincia alla fine di/.test(T(w)); }, 4000)) no("l'albo vuoto: «" + T(w).slice(0, 200) + "»");
     var AL = w.SGCuore.allenatori, daPrima = AL._.GIOCHI.astafanta.da; AL._.GIOCHI.astafanta.da = mesePrima(AL._.meseDi(Date.now()));
-    [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[0].click(); await W.dorme(200);
-    [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[1].click();
+    [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[0].click(); await W.dorme(200);
+    [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[1].click();
     if (!await W.aspetta(function () { return w.document.querySelector(".al-albo"); }, 4000)) no("l'albo non si apre («" + T(w).slice(0, 160) + "»)");
     var albo = (w.document.querySelector(".al-albo") || {}).textContent || "";
     AL._.GIOCHI.astafanta.da = daPrima;
     if (!/Gianluca/.test(albo) || !/Sofia/.test(albo) || !/Ciro/.test(albo) || /Rocco/.test(albo)) no("l'albo: «" + albo + "»");
     // i gradini
-    [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[2].click(); await W.dorme(300);
+    [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[2].click(); await W.dorme(300);
     if (w.document.querySelectorAll(".al-gradi-riga").length !== 10 || !w.document.querySelector(".al-gradi-riga.qui")) no("la scheda dei gradini");
-    // «Amici e trofei» porta alla classifica di prima
-    var b = w.document.querySelector(".al-trofei"); b.click(); await W.dorme(400);
-    if (!w.document.querySelector(".am-tab") || w.document.querySelector(".al-pagina")) no("«Amici e trofei» non porta ai trofei");
+    // un tocco e si cambia sezione, senza rifare la schermata (22 dic 2026); tornando agli Allenatori la lista è ancora lì
+    var sch0 = w.document.querySelector(".cl-pagina"), sez = [].slice.call(w.document.querySelectorAll(".cl-sezioni .am-tab"));
+    if (sez.length !== 3 || !/Allenatori/.test(sez[0].textContent) || !/Record/.test(sez[1].textContent) || !/Trofei/.test(sez[2].textContent) || !sez[0].classList.contains("attiva")) no("le sezioni: " + sez.map(function (x) { return x.textContent; }).join(", "));
+    w.SGNube.classificaGenerale = function () { return Promise.resolve([{ uid: "finto-t1", nome: "Rita", trofei: 9, emoji: "🦊" }]); };   // (i telefoni finti non ce l'hanno)
+    sez[2].click(); if (!await W.aspetta(function () { return w.document.querySelector(".cl-trofei .am-riga.io"); }, 4000)) no("la sezione Trofei non si riempie");
+    if (w.document.querySelector(".cl-pagina") !== sch0) no("cambiando sezione si è rifatta la schermata");
+    sez[0].click(); if (w.document.querySelector(".cl-allenatori").hidden || !w.document.querySelector(".cl-trofei").hidden) no("tornando agli Allenatori si vede la sezione sbagliata");
     // «Come giocate?» della Mini Asta: la riga del grado
     var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
     w.SGCuore.schermataModo(g); await W.dorme(500);
@@ -217,7 +221,7 @@
       W.misuraTel(nome, 360, Math.min(alta, 4200), 0); await W.dorme(600); await W.scatta(nome, "proposta-" + pr + "-intera");
       W.misuraTel(nome, 360, 640, 0); await W.dorme(300);
       if (pr === "A") {
-        [].slice.call(w.document.querySelectorAll(".al-schede .am-tab"))[2].click(); await W.dorme(400); await W.scatta(nome, "gradini");
+        [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[2].click(); await W.dorme(400); await W.scatta(nome, "gradini");
         W.misuraTel(nome, 360, 1500, 0); await W.dorme(500); await W.scatta(nome, "gradini-intera"); W.misuraTel(nome, 360, 640, 0); await W.dorme(300);
         var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
         w.SGCuore.schermataModo(g); await W.dorme(700); await W.scatta(nome, "come-giocate");
@@ -253,7 +257,7 @@
     if (!AL.visibile()) no("per Giulia la classifica non si vede");
     // il primo giorno: nessuno in classifica
     w.SGCuore.schermataAmici(); await W.dorme(900);
-    if (!w.document.querySelector(".al-pagina")) no("Giulia non vede la pagina della classifica («" + T(w).slice(0, 120) + "»)");
+    if (!w.document.querySelector(".cl-pagina")) no("Giulia non vede la pagina della classifica («" + T(w).slice(0, 120) + "»)");
     if (!w.document.querySelector(".al-vuota")) no("classifica vuota: manca la scritta («" + T(w).slice(0, 200) + "»)");
     if (/Firebase/.test(T(w))) no("Giulia vede l'avviso di Firebase");
     await W.scatta("al9-vuota", "Giulia8");
@@ -285,6 +289,35 @@
     await W.scatta("al9-pochi", "Giulia8");
     if (errori(w).length) no("errori: " + errori(w).join(" | "));
     return "ok: " + note.join(" · ") + " · righe " + righe.length;
+  } });
+  // ---- al12: si arriva dove si deve coi tocchi veri del menu, col profilo e da ospite (22 dic 2026) ----
+  COPIONE.aggiungi("al12", { nome: "I tocchi veri: menu Classifica, menu Trofei, riquadro in «Come giocate?»", fai: async function () {
+    var w, chi = "", note = [];
+    function menu(re) { var b = [].slice.call(w.document.querySelectorAll(".menu-sotto button")).filter(function (x) { return re.test(x.textContent); })[0]; if (!b) no(chi + "nel menu manca " + re); b.click(); }
+    async function attiva(re, dove) {
+      if (!await W.aspetta(function () { var a = w.document.querySelector(".cl-pagina .cl-sezioni .am-tab.attiva"); return a && re.test(a.textContent); }, 5000)) no(chi + dove + ": non si apre la sezione giusta (" + re + ") — " + T(w).slice(0, 160));
+      if (w.document.querySelectorAll(".cl-corpo:not([hidden])").length !== 1) no(chi + dove + ": sezioni visibili " + w.document.querySelectorAll(".cl-corpo:not([hidden])").length);
+    }
+    async function giro() {
+      menu(/Classifica/); await attiva(/Allenatori/, "menu Classifica");
+      [].slice.call(w.document.querySelectorAll(".cl-sezioni .am-tab"))[2].click(); await attiva(/Trofei/, "sezione Trofei");
+      menu(/Trofei/); if (!await W.aspetta(function () { return !w.document.querySelector(".cl-pagina") && /Colleziona i trofei/.test(T(w)); }, 5000)) no(chi + "il menu Trofei non apre i trofei di chi gioca");
+      if (w.document.querySelector(".cl-sezioni")) no(chi + "nei Trofei del menu c'è la classifica");
+      menu(/Giochi/); await W.dorme(500);
+      var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
+      w.SGCuore.schermataModo(g); await W.aspetta(function () { return /Come giocate/.test(T(w)); }, 4000); await W.dorme(500);
+      var rm = w.document.querySelector(".al-riga-modo");
+      if (rm) { rm.click(); await attiva(/Allenatori/, "riquadro dell'allenatore"); }
+      note.push(chi + (rm ? "riquadro ok" : "senza riquadro"));
+      if (errori(w).length) no(chi + "errori: " + errori(w).join(" | "));
+      return !!rm;
+    }
+    w = await preparaPagina("Padrone12"); chi = "profilo: "; if (!await giro()) no("col profilo manca il riquadro dell'allenatore");
+    w = await W.apriTel("Ospite12", { x: 420, profilo: false }); chi = "ospite: ";
+    if (!await W.aspetta(function () { return w.SGCuore && w.SGCuore.allenatori && w.document.querySelector("#app > *"); }, 15000)) no("l'app dell'ospite non arriva");
+    w.SGNube.diventaOspite("Vale"); w.SGCuore.schermataAmici(); await W.dorme(600);
+    await giro();
+    return "ok: " + note.join(" · ");
   } });
   // ---- al7: i primi dieci più la mia riga, e decimo() per i Bot di «Trova la partita» (19 dic 2026) ----
   COPIONE.aggiungi("al7", { nome: "La classifica corta (dieci più me) e i punti del decimo", fai: async function () {

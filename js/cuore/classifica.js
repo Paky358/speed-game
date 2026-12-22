@@ -17,7 +17,7 @@
   // ---- Amici e classifica trofei ----
   // Gli amici si aggiungono scrivendo il loro nome del profilo. La classifica
   // mette in fila te e i tuoi amici, da chi ha più trofei a chi ne ha meno.
-  var ALBO_ASTA = true;   // 🏅 (12 dic 2026) la scheda «🏅 Mini Asta» (l'albo d'oro dei record, js/games/asta.js); false = sparisce
+  var ALBO_ASTA = true;   // 🏅 (12 dic 2026) i record della Mini Asta (js/games/asta.js): dal 22 dic la sezione «📈 Record»; false = sparisce
   var cacheAmici = null;   // ultime schede lette: la lista compare subito, poi si aggiorna
   function totTrofeiTutti() { return cuore.TROFEI.length + giochi.filter(function (g) { return cuore.trofeiDi(g.id).length; }).length; }
   // 🔢 (13 dic 2026, il proprietario: «si ferma a 69 ma ce ne sono 10 che sono 69esimi») ognuno il SUO posto: a pari trofei passa
@@ -85,181 +85,234 @@
     return io;
   }
 
-  function schermataAmici(scheda) {
-    if (!scheda && cuore.allenatori && cuore.allenatori.visibile()) return cuore.allenatori.pagina();   // 🏆 (19 dic 2026) «Classifica» = la classifica degli allenatori (js/cuore/allenatori.js); i trofei da «👥 Amici e trofei»
-    scheda = scheda || "generale";
-    var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
-    var s = schermata({ icona: "👥", titolo: "Classifica e amici", sotto: scheda === "albo" ? "I record della Mini Asta" : "Chi ha più trofei", indietro: tornaHome });   // (🩹 21 dic 2026: sulla linguetta della Mini Asta non si parla di trofei) s._menu = "classifica";
-    if (!prof) {
-      s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "Ti serve il profilo per entrare in classifica, aggiungere amici e confrontare i trofei." }));
-      s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(function () { schermataAmici(scheda); }); } }));
-      mostra(s); return;
-    }
-    cuore.controllaTrofei();   // la mia scheda pubblica è aggiornata prima di leggere le altre
-    var io = laMiaScheda(prof), tot = totTrofeiTutti();
-    var schede = el("div", { class: "am-schede" });
-    var tabRich = null;
-    var gAlbo = ALBO_ASTA ? giochi.filter(function (g) { return g.id === "astafanta"; })[0] : null;   // 🏅 (12 dic 2026) l'albo d'oro della Mini Asta
-    if (gAlbo) schede.classList.add("q4");
-    [["generale", "🌍 Generale"], ["amici", "👥 Amici"], ["richieste", "📨 Richieste"]].concat(gAlbo ? [["albo", "🏅 Mini Asta"]] : []).forEach(function (x) {
-      var b = el("button", { class: "am-tab" + (x[0] === scheda ? " attiva" : ""), onclick: function () { if (x[0] !== scheda) schermataAmici(x[0]); } }, [ el("span", { text: x[1] }) ]);
-      if (x[0] === "richieste") tabRich = b;
-      schede.appendChild(b);
+  // 🏆 LA CLASSIFICA A SEZIONI (22 dic 2026, il proprietario: «per vedere i migliori della settimana o di sempre della mini asta devi andare su
+  // classifica, poi classifica, poi su albo d'oro e fai amici e trofei… c'è molta confusione… ci inventiamo una classifica che si apre a sezioni»).
+  // «Classifica» nel menu sotto apre UNA pagina: in alto le sezioni, un tocco e si cambia (si rifà solo il pezzo sotto, mai la schermata).
+  // UNA SEZIONE IN PIÙ = UNA RIGA QUI: { id, nome, sotto (la scritta piccola), si() si vede?, disegna(corpo, qui) riempie il suo pezzo,
+  // ospite(corpo) per chi non ha il profilo, tasto (facoltativo) quello in fondo }. Per un altro gioco con le partite classificate (es. la Scopa):
+  // una riga in GIOCHI di js/cuore/allenatori.js e qui  sezAllenatori("scopa", "🃏 Scopa", "classificate", "scopa").
+  var SEZIONI = [
+    sezAllenatori("allenatori", "⚽ Allenatori", "Mini Asta", "astafanta"),
+    { id: "record", nome: "📈 Record", sotto: "Mini Asta", si: function () { return ALBO_ASTA && !!giocoRecord(); }, disegna: sezRecord,
+      ospite: serveProfilo("📈", "I punteggi più alti", "Il punteggio più alto fatto in una giornata, della settimana e di sempre. Per vederli ed entrarci serve il profilo."),
+      tasto: { testo: "⚽ Gioca e batti il record", fai: function () { cuore.allenatori.apriGioco("astafanta"); } } },
+    { id: "trofei", nome: "🏆 Trofei", sotto: "Tutti i giochi", disegna: sezTrofei,
+      ospite: serveProfilo("🏆", "Chi ha più trofei", "I trofei di tutti i giochi, tra tutti e tra i tuoi amici. Per vederli ed entrarci serve il profilo.") }
+  ];
+  function sezAllenatori(id, nome, sotto, gioco) {
+    return { id: id, nome: nome, sotto: sotto, gioco: gioco, si: function () { return !!(cuore.allenatori && cuore.allenatori.visibile()); },
+      disegna: function (corpo, qui) { cuore.allenatori.sezione(corpo, gioco, qui); }, ospite: function (corpo) { cuore.allenatori.sezioneOspite(corpo); },
+      tasto: { testo: "⚽ Gioca e sali", fai: function () { cuore.allenatori.apriGioco(gioco); } } };
+  }
+  function serveProfilo(icona, titolo, testo) {
+    return function (corpo) { corpo.appendChild(el("div", { class: "al-mio vuoto" }, [ el("span", { class: "cl-ico", "aria-hidden": "true", text: icona }), el("div", { class: "al-mio-t" }, [ el("b", { class: "al-mio-nome", text: titolo }), el("span", { class: "al-mio-manca", text: testo }) ]) ])); };
+  }
+  function giocoRecord() { return giochi.filter(function (g) { return g.id === "astafanta"; })[0] || null; }
+  // le scelte piccole dentro una sezione («📅 Dicembre · ♾️ Di sempre»): stessa forma di quelle dei record della Mini Asta (.alb-sw)
+  function scelte(voci, accesa, fai) {
+    var g = el("div", { class: "cl-sw", role: "group" });
+    voci.forEach(function (v) {
+      g.appendChild(el("button", { class: v[0] === accesa ? "on" : "", "aria-pressed": v[0] === accesa ? "true" : "false", onclick: function () {
+        if (this.className === "on") return;
+        [].forEach.call(g.children, function (b, i) { var s = voci[i][0] === v[0]; b.className = s ? "on" : ""; b.setAttribute("aria-pressed", s ? "true" : "false"); });
+        fai(v[0]);
+      } }, [ el("span", { text: v[1] }) ]));
     });
-    function segnaRichieste() {
-      var n = cacheRich ? cacheRich.arrivate.length : 0, p = tabRich.querySelector(".am-conta");
-      if (n && !p) tabRich.appendChild(el("span", { class: "am-conta", text: "" + n }));
-      else if (p) { if (n) p.textContent = "" + n; else tabRich.removeChild(p); }
+    return g;
+  }
+  var ultimaSezione = null;   // (dagli amici e dai trofei di un giocatore si torna qui; dal menu si apre sempre la prima)
+  function schermataClassifica(quale) {
+    var vedo = SEZIONI.filter(function (z) { return !z.si || z.si(); });
+    var ora = vedo.filter(function (z) { return z.id === quale; })[0] || vedo[0];
+    var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
+    var s = schermata({ icona: "🏆", titolo: "Classifica", indietro: tornaHome }); s._menu = "classifica"; s.classList.add("cl-pagina");
+    var conta = el("span", { class: "am-conta", hidden: "hidden" });
+    function segna() { var n = cacheRich ? cacheRich.arrivate.length : 0; conta.textContent = "" + n; conta.hidden = !n; }
+    if (prof) {
+      s.querySelector(".testa").appendChild(el("button", { class: "cl-amici", onclick: function () { paginaAmici(); } }, [ el("span", { text: "👥 Amici" }), conta ]));
+      segna(); aggiornaRichieste().then(segna);
+      cuore.controllaTrofei();   // la mia scheda pubblica è aggiornata prima di leggere le altre
     }
-    segnaRichieste();
-    s._contenuto.appendChild(schede);
+    var fila = el("div", { class: "am-schede cl-sezioni", role: "group" }), corpi = {}, tasti = {}, mostrata = false;
+    s._contenuto.appendChild(fila);
+    if (prof) s._piede.appendChild(el("button", { class: "btn btn-primario cl-tasto", onclick: function () { if (ora.tasto) ora.tasto.fai(); } }));
+    else s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(function () { schermataClassifica(ora.id); }); } }));
+    vedo.forEach(function (z) {
+      tasti[z.id] = el("button", { class: "am-tab", onclick: function () { if (z !== ora) apri(z); } }, [ el("span", { text: z.nome }), el("small", { text: z.sotto }) ]);
+      fila.appendChild(tasti[z.id]);
+    });
+    function apri(z) {   // si cambia solo il pezzo sotto; una sezione già aperta è ancora lì, senza ricaricarla
+      if (corpi[ora.id]) corpi[ora.id].hidden = true;
+      ora = z; ultimaSezione = z.id;
+      vedo.forEach(function (y) { tasti[y.id].classList.toggle("attiva", y === z); tasti[y.id].setAttribute("aria-pressed", y === z ? "true" : "false"); });
+      var t = s._piede.querySelector(".cl-tasto");
+      if (t) { t.hidden = !z.tasto; if (z.tasto) t.textContent = z.tasto.testo; }
+      var c = corpi[z.id];
+      if (c) { c.hidden = false; return; }
+      c = corpi[z.id] = el("div", { class: "cl-corpo cl-" + z.id }); s._contenuto.appendChild(c);
+      if (prof) z.disegna(c, function () { return !mostrata || !!s.parentNode; }); else z.ospite(c);   // (la prima si disegna prima di mostrare la pagina)
+    }
+    apri(ora);
+    mostra(s); mostrata = true;
+  }
+
+  // ---- 📈 i record della Mini Asta: la lista la disegna il gioco (arriva al primo tocco, coi calciatori e i mezzi busti) ----
+  function sezRecord(corpo, qui) {
+    var g = giocoRecord(), attesa = el("p", { class: "modulo-nota am-carica", text: "Carico i record…" });
+    function vai() { if (!qui()) return; svuota(corpo); if (g.albo) g.albo(corpo, {}); else corpo.appendChild(el("p", { class: "link-avviso", text: "Qualcosa è andato storto, riprova." })); }
+    if (!cuore.giocoPronto || cuore.giocoPronto(g)) { vai(); return; }
+    corpo.appendChild(attesa);
+    cuore.scaricaGioco(g).then(vai, function () {   // (non arriva: la schermata d'attesa di tutti i giochi, che riprova da sola e sa se è uscita una versione nuova)
+      if (!qui() || corpo.hidden) { if (qui()) attesa.textContent = "I record non sono arrivati: torna tra un attimo."; return; }
+      if (!cuore.aspettaGioco(g, function () { schermataClassifica("record"); }, { indietro: function () { schermataClassifica(); } })) vai();
+    });
+  }
+
+  // ---- 🏆 chi ha più trofei: tra tutti o tra gli amici ----
+  // una riga; pos = il posto (0 = «–», null = senza posto); alPiu = cosa fare dopo ➕ / ✓ (se manca, niente tasto dell'amicizia)
+  function rigaTrofei(x, pos, torna, alPiu) {
+    var medaglia = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
+    var l = x.liv || {};
+    var dett = [["💠", l.platino], ["💎", l.diamante], ["🥇", l.oro], ["🥈", l.argento], ["🥉", l.bronzo]]
+      .filter(function (d) { return d[1]; }).map(function (d) { return d[0] + " " + d[1]; }).join("   ");   // (🌙 spazio che non va a capo: il metallo resta attaccato al suo numero)
+    var rap = rapporto(x.uid), azione = null;
+    if (alPiu) {
+      if (rap === "amico") azione = el("span", { class: "am-stato", text: "👥" });
+      else if (rap === "inviata") azione = el("span", { class: "am-stato", text: "⏳" });
+      else if (rap === "arrivata" || rap === "nessuno") {
+        azione = el("button", { class: "am-piu" + (rap === "arrivata" ? " si" : ""), text: rap === "arrivata" ? "✓" : "➕", "aria-label": "Amicizia con " + x.nome, onclick: function (e) {
+          e.stopPropagation(); azione.disabled = true;
+          chiediA(x, alPiu).catch(function (er) { azione.disabled = false; alert(erroreAmici(er)); });
+        } });
+      }
+    }
+    return el("button", { class: "am-riga" + (x.io ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : ""), onclick: function () { schermataTrofeiAmico(x, torna); } }, [
+      pos === null ? null : el("span", { class: "am-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: medaglia }),   // (🕰️ fino al 100°: a 2 e 3 cifre più piccolo)
+      faccina(x, "am-fac"),
+      el("div", { class: "am-info" }, [
+        el("div", { class: "am-nome", text: x.nome + (x.io ? " (tu)" : "") }),
+        el("div", { class: "am-dett", text: dett || "Nessun trofeo ancora" })
+      ]),
+      el("div", { class: "am-num" }, [ el("b", { text: "" + (x.trofei || 0) }), el("span", { text: "/" + totTrofeiTutti() }) ]),
+      azione
+    ]);
+  }
+  var TROFEI_VISTA = "tutti";   // tutti | amici (resta quella finché l'app è aperta)
+  function sezTrofei(corpo, qui) {
+    var io = laMiaScheda(SGNube.profilo()), lista = el("div", { class: "am-corpo" }), giro = 0;
+    corpo.appendChild(scelte([["tutti", "🌍 Tutti"], ["amici", "👥 Amici"]], TROFEI_VISTA, function (v) { TROFEI_VISTA = v; carica(); }));
+    corpo.appendChild(lista);
+    // la lista vecchia resta (più chiara) finché non è pronta la nuova: niente lampeggio
+    function metti(righe, nota) {
+      svuota(lista); lista.classList.remove("cl-carica");
+      righe.forEach(function (n) { lista.appendChild(n); });
+      lista.appendChild(el("p", { class: "modulo-nota am-nota", text: nota }));
+    }
+    function carica() {
+      var mio = ++giro, amici = TROFEI_VISTA === "amici";
+      if (lista.firstChild) lista.classList.add("cl-carica"); else lista.appendChild(el("p", { class: "modulo-nota am-carica", text: "Carico la classifica…" }));
+      (amici ? leggiAmici() : Promise.all([SGNube.classificaGenerale(100), aggiornaRichieste()]).then(function (rr) { return rr[0]; })).then(function (l) {
+        if (!qui() || mio !== giro) return;
+        // mette in fila e numera: ognuno il suo posto, numeri mai ripetuti (vedi ordinaClassifica)
+        function inFila(ll, piu) { return ordinaClassifica(ll).map(function (x, i) { return rigaTrofei(x, i + 1, "generale", piu); }); }
+        var altri = l.filter(function (x) { return x.uid !== io.uid; });
+        if (amici) return metti(inFila(altri.concat([io])), altri.length ? "Tocca un nome per vedere i suoi trofei." : "Non hai ancora amici: aggiungili da «👥 Amici», qui in alto.");
+        var dentro = l.length > altri.length || l.length < 100, piu = function () { if (qui()) carica(); };
+        metti(dentro ? inFila(altri.concat([io]), piu) : inFila(altri, piu).concat([ el("div", { class: "am-sep", text: "…" }), rigaTrofei(io, 0, "generale") ]),   // (non sono tra i primi 100: la classifica e poi io in fondo)
+          "Tocca ➕ per chiedere l'amicizia, o un nome per vedere i suoi trofei. Chi non apre l'app da 2 mesi non compare, finché non torna.");
+      }).catch(function (e) { if (!qui() || mio !== giro) return; metti([], erroreAmici(e)); });
+    }
+    carica();
+  }
+
+  // ---- 👥 gli amici: le richieste, cercarne uno, la lista ----
+  function leggiAmici(forza) {   // (prima le richieste: intanto si sistemano le amicizie accettate/tolte dagli altri)
+    return aggiornaRichieste(forza).then(function () { var u = SGNube.amici(); return u.length ? SGNube.schede(u) : []; }).then(function (l) { cacheAmici = l; return l; });
+  }
+  // le strade di prima: dal menu la Classifica (sezione Allenatori); «generale» i trofei, «albo» i record, «amici» e «richieste» gli amici
+  function schermataAmici(scheda) {
+    if (scheda === "amici" || scheda === "richieste") return paginaAmici();
+    schermataClassifica(scheda === "generale" ? "trofei" : scheda === "albo" ? "record" : null);
+  }
+  function paginaAmici() {
+    var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
+    if (!prof) return schermataClassifica(ultimaSezione);
+    var s = schermata({ icona: "👥", titolo: "Amici", indietro: function () { schermataClassifica(ultimaSezione); } }); s._menu = "classifica"; s.classList.add("cl-pagina-amici");
     var corpo = el("div", { class: "am-corpo" });
+    function qui() { return !!s.parentNode; }
+    var campo = el("input", { class: "link-campo", type: "text", maxlength: "20", placeholder: "Cerca un nome…" });
+    var bCerca = el("button", { class: "btn btn-primario am-agg", text: "➕ Chiedi" });
+    var avviso = el("div", { class: "link-avviso" });
+    function cerca() {
+      var n = (campo.value || "").trim();
+      if (n.length < 2) { avviso.textContent = "Scrivi il nome del profilo del tuo amico."; return; }
+      if (SGNube.chiaveNome(n) === SGNube.chiaveNome(prof.nome)) { avviso.textContent = "Quello sei tu 😄"; return; }
+      bCerca.disabled = true; avviso.textContent = "Cerco…";
+      SGNube.cercaNome(n).then(function (sch) {
+        if (!sch) { bCerca.disabled = false; avviso.textContent = "Non trovo nessuno con questo nome. Deve aver aperto l'app almeno una volta dopo l'aggiornamento."; return; }
+        var rap = rapporto(sch.uid);
+        if (rap === "amico") { bCerca.disabled = false; avviso.textContent = sch.nome + " è già tuo amico."; return; }
+        if (rap === "inviata") { bCerca.disabled = false; avviso.textContent = "Hai già mandato la richiesta a " + sch.nome + ": aspetta che accetti."; return; }
+        return chiediA(sch, function (msg) { bCerca.disabled = false; campo.value = ""; avviso.textContent = msg; carica(); });
+      }).catch(function (e) { bCerca.disabled = false; avviso.textContent = erroreAmici(e); });
+    }
+    bCerca.onclick = cerca;
+    campo.addEventListener("keydown", function (e) { if (e.key === "Enter") cerca(); });
+    s._contenuto.appendChild(el("div", { class: "am-cerca-box" }, [ el("div", { class: "am-cerca" }, [campo, bCerca]), avviso ]));
     s._contenuto.appendChild(corpo);
-    function ancoraQui() { return !!s.parentNode; }
-    function carica(testo) { corpo.appendChild(el("p", { class: "modulo-nota am-carica", text: testo })); }
-    function errore(e) { var c = corpo.querySelector(".am-carica"); if (c) c.textContent = erroreAmici(e); else corpo.appendChild(el("p", { class: "link-avviso", text: erroreAmici(e) })); }
-
-    // una riga di classifica; "azione" = il tasto a destra per chiedere/accettare l'amicizia
-    function riga(x, pos, conAzione) {
-      var medaglia = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
-      var l = x.liv || {};
-      var dett = [["💠", l.platino], ["💎", l.diamante], ["🥇", l.oro], ["🥈", l.argento], ["🥉", l.bronzo]]
-        .filter(function (d) { return d[1]; }).map(function (d) { return d[0] + " " + d[1]; }).join("   ");   // (🌙 spazio che non va a capo: il metallo resta attaccato al suo numero)
-      var rap = rapporto(x.uid), azione = null;
-      if (conAzione) {
-        if (rap === "amico") azione = el("span", { class: "am-stato", text: "👥" });
-        else if (rap === "inviata") azione = el("span", { class: "am-stato", text: "⏳" });
-        else if (rap === "arrivata" || rap === "nessuno") {
-          azione = el("button", { class: "am-piu" + (rap === "arrivata" ? " si" : ""), text: rap === "arrivata" ? "✓" : "➕", "aria-label": "Amicizia con " + x.nome, onclick: function (e) {
-            e.stopPropagation(); azione.disabled = true;
-            chiediA(x, function () { if (ancoraQui()) schermataAmici(scheda); }).catch(function (er) { azione.disabled = false; alert(erroreAmici(er)); });
-          } });
-        }
-      }
-      return el("button", { class: "am-riga" + (x.io ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : ""), onclick: function () { schermataTrofeiAmico(x, scheda); } }, [
-        el("span", { class: "am-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: medaglia }),   // (🕰️ fino al 100°: a 2 e 3 cifre più piccolo)
-        faccina(x, "am-fac"),
-        el("div", { class: "am-info" }, [
-          el("div", { class: "am-nome", text: x.nome + (x.io ? " (tu)" : "") }),
-          el("div", { class: "am-dett", text: dett || "Nessun trofeo ancora" })
-        ]),
-        el("div", { class: "am-num" }, [ el("b", { text: "" + (x.trofei || 0) }), el("span", { text: "/" + tot }) ]),
-        azione
-      ]);
-    }
-    // mette in fila e numera: ognuno il suo posto, numeri mai ripetuti (vedi ordinaClassifica)
-    function classifica(lista, conAzione) {
-      ordinaClassifica(lista).forEach(function (x, i) {
-        corpo.appendChild(riga(x, i + 1, conAzione));
+    function persona(nome, omino, emoji) { return { nome: nome || "?", omino: omino || null, emoji: emoji }; }
+    function titolo(t) { corpo.appendChild(el("div", { class: "etichetta am-etich", text: t })); }
+    function disegna(amici) {
+      svuota(corpo);
+      var r = cacheRich || { arrivate: [], inviate: [] };
+      if (r.arrivate.length) titolo("Vogliono essere tuoi amici");
+      r.arrivate.forEach(function (q) {
+        var bSi = el("button", { class: "am-piu si", text: "✓", "aria-label": "Accetta", onclick: function () {
+          bSi.disabled = true;
+          SGNube.accetta(q).then(function () { return aggiornaRichieste(true); }).then(carica).catch(function (e) { bSi.disabled = false; alert(erroreAmici(e)); });
+        } });
+        var bNo = el("button", { class: "am-togli", text: "✕", "aria-label": "Rifiuta", onclick: function () {
+          SGNube.rifiuta(q).then(function () { return aggiornaRichieste(true); }).then(carica).catch(function () {});
+        } });
+        corpo.appendChild(el("div", { class: "am-riga" }, [
+          faccina(persona(q.daNome, q.daOmino, q.daEmoji), "am-fac"),
+          el("div", { class: "am-info" }, [ el("div", { class: "am-nome", text: q.daNome || "?" }), el("div", { class: "am-dett", text: "vuole essere tuo amico" }) ]),
+          bNo, bSi
+        ]));
+      });
+      titolo("I tuoi amici");
+      if (!amici.length) corpo.appendChild(el("p", { class: "modulo-nota am-nota", text: "Non hai ancora amici. Cerca il loro nome qui sopra, oppure chiedi l'amicizia dalla classifica dei Trofei." }));
+      ordinaClassifica(amici).forEach(function (x) { corpo.appendChild(rigaTrofei(x, null, "amici")); });
+      if (r.inviate.length) titolo("Mandate da te");
+      r.inviate.forEach(function (q) {
+        corpo.appendChild(el("div", { class: "am-riga" }, [
+          el("span", { class: "am-fac" }, [ el("span", { class: "am-emo", text: "⏳" }) ]),
+          el("div", { class: "am-info" }, [ el("div", { class: "am-nome", text: q.aNome || "?" }), el("div", { class: "am-dett", text: "in attesa che accetti" }) ]),
+          el("button", { class: "am-togli", text: "✕", "aria-label": "Annulla", onclick: function () {
+            SGNube.annulla(q).then(function () { return aggiornaRichieste(true); }).then(carica).catch(function () {});
+          } })
+        ]));
       });
     }
-
-    if (scheda === "albo" && gAlbo) {
-      // 🏅 l'albo d'oro della Mini Asta: la pagina la disegna il gioco (arriva al primo tocco, coi calciatori e i mezzi busti)
-      carica("Carico l'albo d'oro…");
-      var vaiAlbo = function () { if (!ancoraQui()) { schermataAmici("albo"); return; } svuota(corpo); if (gAlbo.albo) gAlbo.albo(corpo, {}); else corpo.appendChild(el("p", { class: "link-avviso", text: "Qualcosa è andato storto, riprova." })); };
-      setTimeout(function () {   // (dopo che la schermata è sullo schermo: l'attesa del gioco guarda quella)
-        if (ancoraQui() && !(cuore.aspettaGioco && cuore.aspettaGioco(gAlbo, vaiAlbo, { indietro: function () { schermataAmici("albo"); } }))) vaiAlbo();
-      }, 0);
-    } else if (scheda === "generale") {
-      carica("Carico la classifica…");
-      Promise.all([SGNube.classificaGenerale(100), aggiornaRichieste()]).then(function (rr) {
-        if (!ancoraQui()) return;
-        svuota(corpo); segnaRichieste();
-        var lista = rr[0].filter(function (x) { return x.uid !== io.uid; }), dentro = rr[0].length > lista.length || rr[0].length < 100;
-        if (dentro) classifica(lista.concat([io]), true);
-        else {   // non sono tra i primi 100: la classifica e poi io in fondo
-          classifica(lista, true);
-          corpo.appendChild(el("div", { class: "am-sep", text: "…" }));
-          corpo.appendChild(riga(io, 0, false));
-        }
-        corpo.appendChild(el("p", { class: "modulo-nota am-nota", text: "Tocca ➕ per chiedere l'amicizia, o un nome per vedere i suoi trofei. Chi non apre l'app da 2 mesi non compare, finché non torna." }));
-      }).catch(errore);
-    } else if (scheda === "amici") {
-      var campo = el("input", { class: "link-campo", type: "text", maxlength: "20", placeholder: "Cerca un nome…" });
-      var bCerca = el("button", { class: "btn btn-primario am-agg", text: "➕ Chiedi" });
-      var avviso = el("div", { class: "link-avviso" });
-      function cerca() {
-        var n = (campo.value || "").trim();
-        if (n.length < 2) { avviso.textContent = "Scrivi il nome del profilo del tuo amico."; return; }
-        if (SGNube.chiaveNome(n) === SGNube.chiaveNome(prof.nome)) { avviso.textContent = "Quello sei tu 😄"; return; }
-        bCerca.disabled = true; avviso.textContent = "Cerco…";
-        SGNube.cercaNome(n).then(function (sch) {
-          if (!sch) { bCerca.disabled = false; avviso.textContent = "Non trovo nessuno con questo nome. Deve aver aperto l'app almeno una volta dopo l'aggiornamento."; return; }
-          var rap = rapporto(sch.uid);
-          if (rap === "amico") { bCerca.disabled = false; avviso.textContent = sch.nome + " è già tuo amico."; return; }
-          if (rap === "inviata") { bCerca.disabled = false; avviso.textContent = "Hai già mandato la richiesta a " + sch.nome + ": aspetta che accetti."; return; }
-          return chiediA(sch, function (msg) { bCerca.disabled = false; campo.value = ""; avviso.textContent = msg; });
-        }).catch(function (e) { bCerca.disabled = false; avviso.textContent = erroreAmici(e); });
-      }
-      bCerca.onclick = cerca;
-      campo.addEventListener("keydown", function (e) { if (e.key === "Enter") cerca(); });
-      s._contenuto.insertBefore(el("div", { class: "am-cerca-box" }, [ el("div", { class: "am-cerca" }, [campo, bCerca]), avviso ]), corpo);
-      // "🟢 Fatti vedere online dagli amici" (Passo 6): spento, gli amici non ti vedono col pallino verde (gli inviti arrivano lo stesso)
-      if (window.SGAmiciOnline && SGAmiciOnline.visibile) {
-        var chkOn = el("input", { type: "checkbox", "aria-label": "Fatti vedere online dagli amici" });
-        chkOn.checked = SGAmiciOnline.visibile();
-        chkOn.addEventListener("change", function () { SGAmiciOnline.visibile(!!chkOn.checked); });
-        s._contenuto.insertBefore(el("div", { class: "sl-viva-opz am-presenza" }, [
-          el("label", { class: "sl-interruttore" }, [ el("span", { text: "🟢 Fatti vedere online dagli amici" }), chkOn ]),
-          el("small", { text: "Vedono quando hai l'app aperta e ti chiamano nella loro Sala. Spento non ti vedono, ma i loro inviti ti arrivano lo stesso." })
-        ]), corpo);
-      }
-      var mieiUid = SGNube.amici();
-      var giaNoti = (cacheAmici || []).filter(function (x) { return mieiUid.indexOf(x.uid) >= 0; });
-      function disegnaAmici(l) {
-        svuota(corpo);
-        classifica(l.concat([io]), false);
-        if (!l.length) corpo.appendChild(el("p", { class: "modulo-nota am-nota", text: "Non hai ancora amici. Cerca il loro nome qui sopra, oppure chiedi l'amicizia dalla classifica Generale." }));
-      }
-      disegnaAmici(giaNoti);
-      aggiornaRichieste().then(function () {   // intanto si sistemano le amicizie accettate/tolte dagli altri
-        segnaRichieste();
-        var uids = SGNube.amici();
-        if (!uids.length) { cacheAmici = []; if (ancoraQui()) disegnaAmici([]); return; }
-        if (!giaNoti.length) carica("Carico gli amici…");
-        return SGNube.schede(uids).then(function (l) { cacheAmici = l; if (ancoraQui()) disegnaAmici(l); });
-      }).catch(errore);
-    } else {
-      carica("Carico le richieste…");
-      aggiornaRichieste(true).then(function (r) {
-        if (!ancoraQui()) return;
-        svuota(corpo); segnaRichieste();
-        if (!r) { errore(errRich || { code: "unavailable" }); return; }
-        function persona(nome, omino, emoji) { return { nome: nome || "?", omino: omino || null, emoji: emoji }; }
-        corpo.appendChild(el("div", { class: "etichetta am-etich", text: "Arrivate a te" }));
-        if (!r.arrivate.length) corpo.appendChild(el("p", { class: "modulo-nota am-nota", text: "Nessuna richiesta nuova." }));
-        r.arrivate.forEach(function (q) {
-          var bSi = el("button", { class: "am-piu si", text: "✓", "aria-label": "Accetta", onclick: function () {
-            bSi.disabled = true;
-            SGNube.accetta(q).then(function () { return aggiornaRichieste(true); }).then(function () { schermataAmici("richieste"); })
-              .catch(function (e) { bSi.disabled = false; alert(erroreAmici(e)); });
-          } });
-          var bNo = el("button", { class: "am-togli", text: "✕", "aria-label": "Rifiuta", onclick: function () {
-            SGNube.rifiuta(q).then(function () { return aggiornaRichieste(true); }).then(function () { schermataAmici("richieste"); }).catch(function () {});
-          } });
-          corpo.appendChild(el("div", { class: "am-riga" }, [
-            faccina(persona(q.daNome, q.daOmino, q.daEmoji), "am-fac"),
-            el("div", { class: "am-info" }, [ el("div", { class: "am-nome", text: q.daNome || "?" }), el("div", { class: "am-dett", text: "vuole essere tuo amico" }) ]),
-            bNo, bSi
-          ]));
-        });
-        if (r.inviate.length) {
-          corpo.appendChild(el("div", { class: "etichetta am-etich", text: "Mandate da te" }));
-          r.inviate.forEach(function (q) {
-            corpo.appendChild(el("div", { class: "am-riga" }, [
-              el("span", { class: "am-fac" }, [ el("span", { class: "am-emo", text: "⏳" }) ]),
-              el("div", { class: "am-info" }, [ el("div", { class: "am-nome", text: q.aNome || "?" }), el("div", { class: "am-dett", text: "in attesa che accetti" }) ]),
-              el("button", { class: "am-togli", text: "✕", "aria-label": "Annulla", onclick: function () {
-                SGNube.annulla(q).then(function () { return aggiornaRichieste(true); }).then(function () { schermataAmici("richieste"); }).catch(function () {});
-              } })
-            ]));
-          });
-        }
-      });
+    function carica() {
+      return leggiAmici(true).then(function (l) { if (!qui()) return; if (errRich && !cacheRich) throw errRich; disegna(l); })
+        .catch(function (e) { if (!qui()) return; var c = corpo.querySelector(".am-carica"); if (c) c.textContent = erroreAmici(e); else avviso.textContent = erroreAmici(e); });
     }
-    s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Torna alla home", onclick: schermataHome }));
+    // quello che si sa già si vede subito, poi si aggiorna
+    var miei = SGNube.amici(), noti = (cacheAmici || []).filter(function (x) { return miei.indexOf(x.uid) >= 0; });
+    if (cacheRich && noti.length === miei.length) disegna(noti); else corpo.appendChild(el("p", { class: "modulo-nota am-carica", text: "Carico gli amici…" }));
+    // "🟢 Fatti vedere online dagli amici" (Passo 6): spento, gli amici non ti vedono col pallino verde (gli inviti arrivano lo stesso)
+    if (window.SGAmiciOnline && SGAmiciOnline.visibile) {
+      var chkOn = el("input", { type: "checkbox", "aria-label": "Fatti vedere online dagli amici" });
+      chkOn.checked = SGAmiciOnline.visibile();
+      chkOn.addEventListener("change", function () { SGAmiciOnline.visibile(!!chkOn.checked); });
+      s._contenuto.appendChild(el("div", { class: "sl-viva-opz am-presenza" }, [
+        el("label", { class: "sl-interruttore" }, [ el("span", { text: "🟢 Fatti vedere online dagli amici" }), chkOn ]),
+        el("small", { text: "Vedono quando hai l'app aperta e ti chiamano nella loro Sala. Spento non ti vedono, ma i loro inviti ti arrivano lo stesso." })
+      ]));
+    }
     mostra(s);
+    carica();
   }
   // i trofei di un giocatore, gioco per gioco (+ il tasto per l'amicizia)
   function schermataTrofeiAmico(x, torna) {
@@ -307,7 +360,7 @@
         chiediConferma("Togliere " + x.nome + " dagli amici?", "Sparirete dalla lista amici l'uno dell'altro. Potrai sempre richiedere l'amicizia.", "✕ Togli", function () {
           SGNube.togliAmico(x.uid).catch(function () {});
           cacheAmici = (cacheAmici || []).filter(function (y) { return y.uid !== x.uid; });
-          schermataAmici("amici");
+          paginaAmici();
         });
       } }));
     }
@@ -455,6 +508,7 @@
 
   // ---- al cuore: quello di questo pezzo che usano il cuore e gli altri pezzi ----
   cuore.aggiornaRichieste = aggiornaRichieste; cuore.chiediA = chiediA; cuore.rapporto = rapporto; cuore.schermataAmici = schermataAmici;
+  cuore.schermataClassifica = schermataClassifica; cuore.scelteClassifica = scelte;
   cuore.schermataBug = schermataBug; cuore.schermataProposte = schermataProposte; cuore.schermataStatistiche = schermataStatistiche;
   cuore.schermataTrofeiAmico = schermataTrofeiAmico; cuore.tempoGiocato = tempoGiocato; cuore.totaliGiocato = totaliGiocato;
   Object.defineProperty(cuore, "cacheRich", { get: function () { return cacheRich; }, configurable: true });
