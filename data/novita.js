@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 686,
+    data: "22 dicembre 2026",
+    titolo: "🍹 Indovina il Paese: indizi sempre al loro posto",
+    descrizione: [
+      "Due squadre sullo stesso telefono: dopo un errore adesso si vedono la distanza, la freccia e il nuovo indizio. Prima restava scritto «I vostri tentativi arrivano…».",
+      "Online vedi cosa sta scrivendo il tuo compagno in tutti e tre i tentativi, non solo nel primo.",
+      "I nomi lunghi, come Repubblica Dominicana, si leggono interi anche sui telefoni piccoli."
+    ]
+  },
+  {
     v: 685,
     data: "22 dicembre 2026",
     titolo: "🤥 La Balla Colossale: tutto più ordinato",
