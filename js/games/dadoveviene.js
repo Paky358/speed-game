@@ -816,7 +816,7 @@
     if (x.tempo) return el("div", { class: "dd-slot no" }, [el("b", { text: "⏱ Tempo!" }), el("span", { text: "tentativo perso" })]);
     if (x.ok) return el("div", { class: "dd-slot si" }, [el("b", { text: bandiera(x.c) + " " + nomePaese(x.c) }), el("span", { text: "✅ Giusto! +" + (pz || puntiPer(i + 1)) })]);
     var g = GRADI[x.gr] || GRADI[4];
-    return el("div", { class: "dd-slot no g" + x.gr }, [el("b", { text: bandiera(x.c) + " " + nomePaese(x.c) }), el("span", { text: g[1] + " " + fmtKm(x.km) + " " + x.d })]);
+    return el("div", { class: "dd-slot no g" + x.gr }, [el("b", { text: bandiera(x.c) + " " + nomePaese(x.c) }), el("span", {}, [el("i", { class: "dd-gr", text: g[1] + " " }), document.createTextNode(fmtKm(x.km) + " " + x.d)])]);
   }
   function righeSlot(t, nodo, tent, pz) {
     t.svuota(nodo);
@@ -906,7 +906,7 @@
     az.appendChild(conto);
     function datiMiei(v) {   // i miei tentativi e indizi (a due squadre arrivano a parte)
       var s = miaSq(v, cb); if (!s) return null;
-      if (!due) return { tent: s.tent || [], prep: s.prep, nome: s.nome, s: s };
+      if (!due || cb.locale) return { tent: s.tent || [], prep: s.prep, nome: s.nome, s: s };   // (sullo stesso telefono i tentativi sono già qui: prima, a due squadre, restava «arrivano…» e gli indizi non comparivano mai)
       var sg = cb.seg && cb.seg.k === chiaveSeg(v, s) ? cb.seg : null;
       if (sg) return { tent: sg.tent || [], prep: sg.prep, nome: sg.nome, s: s };
       if (!s.n) return { tent: [], s: s };
@@ -932,7 +932,7 @@
         if (tl && tl.length > nVisti) {
           var x = tl[tl.length - 1]; nVisti = tl.length;
           var ult = !x.ok && tl.length >= TENTATIVI;
-          avviso(ui, testoTentativo(x) + (ult ? " · era l'ultimo!" : !x.ok ? " · nuovo indizio!" : ""), x.ok ? "si" : "no");
+          avviso(ui, testoTentativo(x) + (ult ? "\nera l'ultimo tentativo!" : !x.ok ? "\nnuovo indizio!" : ""), x.ok ? "si" : "no");
           if (x.ok) { suonoGiusto(); vibra(40); } else { suonoNo(); if (ult) vibra([40, 60, 40]); }
           if (x.ok || ult) ui.festa_k = v.k;   // (sulla scheda non si rifà)
           var cell = riga.children[tl.length - 1]; if (cell) cell.classList.add("nuovo");
@@ -965,7 +965,7 @@
       faccineSe(ui, ruolo !== "cap" && !cb.locale);
     }
     function bozzaTx(m) {
-      var s = mia || (!due ? (vm.sq || [])[0] : null); if (!s) { setTx(boz, due ? "👀 Le squadre stanno pensando…" : ""); return; }
+      var s = miaSq(vm, cb) || (!due ? (vm.sq || [])[0] : null); if (!s) { setTx(boz, due ? "👀 Le squadre stanno pensando…" : ""); return; }
       if (s.fatto) { setTx(boz, ""); return; }
       var b = m || cb.bz, nc = nomeVm(vm, s.cap, cb), ok = b && b.k === vm.k + "|" + s.id + "|" + s.n;
       var tx = ok && b.sel ? "👉 " + nc + " propone " + bandiera(b.sel) + " " + nomePaese(b.sel) + "…" : ok && b.q ? "✍️ " + nc + " scrive «" + b.q + "»" : "🗣️ Discutete a voce: risponde " + nc;
@@ -1025,6 +1025,7 @@
     function stato() { ok.disabled = !sel || bloccato; setTx(ok, sel ? bandiera(sel) + " Rispondi" : "Rispondi"); inp.disabled = bloccato; }
     function disegnaChips() {
       t.svuota(chips);
+      if (bloccato) return;   // (risposta già data: niente «Questo l'avete già provato!» sotto quella appena data)
       var q = inp.value.trim(), l = q ? cerca(q, no).slice(0, 6) : [];
       if (!q) { chips.appendChild(el("span", { class: "dd-hint", text: "🌍 Scrivi le prime lettere: Messico, USA, Olanda…" })); return; }
       if (!l.length) { chips.appendChild(el("span", { class: "dd-hint", text: no.indexOf(esatto(q)) >= 0 ? "Questo l'avete già provato!" : "Nessun paese con questo nome" })); return; }
@@ -1256,13 +1257,16 @@
       ".dd-tent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}",
       ".dd-tent.con-nome{grid-template-columns:auto minmax(0,1fr);align-items:center}.dd-tent .dd-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}",
       ".dd-chi{font-weight:900;font-size:.85rem;white-space:nowrap}",
-      ".dd-slot{min-width:0;box-sizing:border-box;height:48px;border-radius:12px;padding:5px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.1)}",
-      ".dd-slot b{max-width:100%;font-size:.78rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".dd-slot span{max-width:100%;font-size:.7rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}",
+      ".dd-slot{min-width:0;box-sizing:border-box;height:48px;border-radius:12px;padding:2px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.1)}",
+      ".dd-slot b{max-width:100%;font-size:.78rem;font-weight:900;line-height:1.08;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;flex:none}",
+      ".dd-slot span{max-width:100%;line-height:1.15;font-size:.7rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}",
       ".dd-slot.vuoto{opacity:.55;border:2px dashed rgba(255,255,255,.25);background:none}.dd-slot.largo{grid-column:1/-1}",
       ".dd-slot.si{background:linear-gradient(135deg,#2f9e44,#237a34)}.dd-slot.no{background:rgba(0,0,0,.3)}",
       ".dd-slot.g0{box-shadow:inset 0 0 0 2px #ff6b6b}.dd-slot.g1{box-shadow:inset 0 0 0 2px #ffa94d}.dd-slot.g2{box-shadow:inset 0 0 0 2px #ffe066}.dd-slot.g3{box-shadow:inset 0 0 0 2px #74c0fc}.dd-slot.g4{box-shadow:inset 0 0 0 2px #d0ebff}",
-      ".dd-slot.nuovo{animation:ddPop .45s ease}",
+      ".dd-slot.nuovo{animation:ddPop .45s ease}.dd-gr{font-style:normal}",
+      // (22 dic 2026) a due squadre sul telefono stretto la freccia della direzione restava fuori: il grado lo dice gia il colore del bordo
+      "@media (max-width:389px){.dd-tent.con-nome .dd-gr{display:none}}",
+      ".g-dadoveviene .classifica.fitta .nome{white-space:normal;line-height:1.1;overflow-wrap:anywhere}",
       ".dd-altre{font-size:.76rem;font-weight:800;opacity:.85;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".dd-azione{display:flex;flex-direction:column;gap:5px}",
       ".dd-campo{display:flex;flex-direction:column;gap:6px}",
@@ -1290,7 +1294,7 @@
       // sul computer non c'è la tastiera del telefono: mentre si scrive la foto resta grande
       "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.dd-scena.dd-scrivo .dd-foto{flex:1 1 auto;min-height:120px}.dd-scena.dd-scrivo .dd-ind{-webkit-line-clamp:2}}",
       ".dd-fac{flex:none;display:flex;justify-content:center}",
-      ".dd-avviso{position:absolute;left:12px;right:12px;top:24%;text-align:center;font-weight:900;font-size:1.25rem;color:#ffd43b;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;pointer-events:none}",
+      ".dd-avviso{position:absolute;left:12px;right:12px;top:24%;white-space:pre-line;text-align:center;font-weight:900;font-size:1.25rem;color:#ffd43b;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;pointer-events:none}",
       ".dd-avviso.si{color:#8ce99a}.dd-avviso.no{color:#ffe3e3}",
       ".dd-avviso.su{animation:ddAvviso 2.2s ease}",
       "@keyframes ddAvviso{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1.06)}80%{opacity:1}100%{opacity:0}}",
@@ -1307,7 +1311,7 @@
       // fine partita: la fila delle portate
       ".dd-fila{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:2px 0 8px}",
       ".dd-pt{font-size:.85rem;font-weight:900;background:rgba(0,0,0,.08);border-radius:999px;padding:3px 8px}.dd-pt.si{background:rgba(47,158,68,.22)}.dd-pt.chi{background:none}",
-      "@media (max-height:680px){.dd-indizi{font-size:.76rem;padding:6px 9px}.dd-slot{height:44px}.dd-chips{height:62px}.dd-input{height:42px}.dd-cose,.dd-curio{font-size:.76rem}.dd-band{font-size:1.6rem}}",
+      "@media (max-height:680px){.dd-indizi{font-size:.76rem;padding:6px 9px}.dd-slot{height:47px}.dd-chips{height:62px}.dd-input{height:42px}.dd-cose,.dd-curio{font-size:.76rem}.dd-band{font-size:1.6rem}}",
       // ---------------------------------------------------------
       // 🌙 NOTTE VIVACE: la partita. Vetro scuro al posto del verde petrolio; la foto del piatto è la protagonista,
       // con una cornice sottile (bordo bianco + filo d'oro) e un'ombra morbida. Solo colori, bordi e ombre.

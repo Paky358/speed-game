@@ -636,7 +636,7 @@
     } });
     sotto.appendChild(bGia);
     if (usc) sotto.appendChild(el("button", { class: "bp-ing-link bp-altro", type: "button", text: "Un altro profilo", onclick: function () { schermataEntraProfilo(dopo, Object.assign({}, o, { nome: "", indietro: qui })); } }));
-    if (window.SGTrasloco && SGTrasloco.acceso()) sotto.appendChild(el("button", { class: "bp-ing-link bp-trasloco", type: "button", text: "📦 Ho un codice di trasloco", onclick: function () { schermataCodiceTrasloco(dopo, o); } }));
+    if (window.SGTrasloco && SGTrasloco.acceso()) sotto.appendChild(el("button", { class: "bp-ing-link bp-trasloco", type: "button", text: "Ho un codice per il mio profilo", onclick: function () { schermataCodiceTrasloco(dopo, o); } }));
     s._piede.appendChild(sotto);
     function gioca() {
       if (bGioca.disabled) return;
@@ -830,14 +830,14 @@
     if (window.SGTrasloco && SGTrasloco.acceso()) s._piede.appendChild(tastoCodiceTrasloco(dopo, o));
     mostra(s);
   }
-  // 🏠📦 (26 nov 2026, Revel House) «Ho un codice di trasloco»: il profilo arriva da un altro telefono (o dalla vecchia app SPeeD GAME)
+  // 🏠📦 (26 nov 2026, Revel House; dal 21 dic 2026 si chiama «Ho un codice per il mio profilo»: «trasloco» confondeva chi è nuovo): il profilo arriva da un altro telefono (o dalla vecchia app SPeeD GAME)
   // senza password. Il codice lo dà la vecchia app (porta di trasloco) o «📲 Porta il profilo su un altro telefono» nel profilo.
   function tastoCodiceTrasloco(dopo, o) {
-    return el("button", { class: "btn btn-fantasma bp-gia bp-trasloco", text: "📦 Ho un codice di trasloco", onclick: function () { schermataCodiceTrasloco(dopo, o); } });
+    return el("button", { class: "btn btn-fantasma bp-gia bp-trasloco", text: "📦 Ho un codice per il mio profilo", onclick: function () { schermataCodiceTrasloco(dopo, o); } });
   }
   function schermataCodiceTrasloco(dopo, o) {
     var s = schermataProfiloBase("bp-trasloco"), c = s._contenuto;
-    c.appendChild(testaProfilo("Ho un codice di trasloco", "Scrivi il codice di 8 lettere che ti ha dato la vecchia app SPeeD GAME (o il tuo altro telefono): entri col tuo profilo, senza password."));
+    c.appendChild(testaProfilo("Il codice del tuo profilo", "Scrivi il codice di 8 lettere che ti ha dato la vecchia app SPeeD GAME (o il tuo altro telefono): entri col tuo profilo, senza password."));
     var campo = el("input", { class: "link-campo bp-codice", type: "text", maxlength: "9", placeholder: "ABCD-EFGH", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", enterkeyhint: "go" });
     var avviso = el("div", { class: "link-avviso bp-avviso", "aria-live": "polite" });
     c.appendChild(campo); c.appendChild(avviso);
@@ -869,9 +869,9 @@
     if (bottone) bottone.disabled = true;
     SGTrasloco.prepara({ altroTelefono: true }).then(function (r) {
       if (bottone) bottone.disabled = false;
-      SGTrasloco.riquadro("📲 Il tuo codice di trasloco", [
+      SGTrasloco.riquadro("📲 Il codice del tuo profilo", [
         { t: r.codice, cls: "trasloco-codice grande" },
-        "Sull'altro telefono apri revelhouse.it (o l'app Revel House), tocca «📦 Ho un codice di trasloco» e scrivilo: entri col tuo profilo, senza password.",
+        "Sull'altro telefono apri revelhouse.it (o l'app Revel House), tocca «Ho un codice per il mio profilo» e scrivilo: entri col tuo profilo, senza password.",
         "Vale fino alle " + SGTrasloco.ora(r.scade) + ". Non mandarlo a nessuno: è come la tua password."
       ], "Fatto 👍");
     }).catch(function () {
