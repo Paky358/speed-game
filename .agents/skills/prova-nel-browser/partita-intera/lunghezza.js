@@ -28,6 +28,8 @@ const online = async (M, primo, nomi, opz) => {
 };
 const uscite = (M, n) => async () => {
   await M.ev(() => { clearInterval(window.__autoConferma); window.__autoConferma = null; window.__siFermo = true; });
+  // (la cronologia è una sola per tutti i telefoni finti: la voce di «indietro» solo su quello che si prova, come in indietro/prove.js)
+  await M.ev(n => { [].forEach.call(document.querySelectorAll("iframe"), f => { f.contentWindow.__SG_INDIETRO_NO = true; }); const w = window.finestra(n); w.__SG_INDIETRO_NO = false; w.__SG_INDIETRO_PROVA = true; w.SGCuore.indietro.sync(); }, n); await M.dorme(600);
   await M.ev(n => window.finestra(n).history.back(), n); await M.dorme(600); await M.foto("tasto-indietro"); M.scrivi("dopo «indietro»: " + (await M.testo(n)).slice(-200));
   if (!await M.clicca(n, /Resta|Annulla|Continua/)) M.scrivi("❗ niente tasto per restare"); await M.dorme(500);
   await M.ev(n => { const b = window.finestra(n).document.querySelector(".lu-esci"); if (b) b.click(); }, n); await M.dorme(600); await M.foto("tasto-esci"); M.scrivi("tasto ‹: " + (await M.testo(n)).slice(-200)); await M.restaTutti();
@@ -40,7 +42,7 @@ module.exports = { carica: ["passo2/lunghezza.js"], giri: {
     await M.apri("Paky", 1, {}); await tessera(M, "Paky"); await M.clicca("Paky", /Sullo stesso telefono/); await M.dorme(1000); await M.foto("prepara");
     for (let i = 1; i < 4; i++) { await M.ev(n => { const p = window.finestra(n).document.querySelector(".pp-piu"); if (p && !p.hidden && window.finestra(n).document.querySelectorAll(".pp-gioc,.pp-chi,.pp-g").length < 4) p.click(); }, "Paky"); await M.dorme(600); await M.clicca("Paky", /^\s*(Fatto|Aggiungi)\s*$/, ".pp-foglio button"); await M.dorme(300); }
     await M.foto("prepara-pronti"); M.scrivi("prepara: " + (await M.testo("Paky")).slice(0, 400)); await M.clicca("Paky", /Si gioca|Comincia|Gioca|Inizia/, ".btn-primario"); await M.dorme(900); await M.foto("si-comincia");
-    await giro(M, () => M.ev(() => { const w = window.finestra("Paky"), d = w.document; if ([].some.call(d.querySelectorAll(".fine-tasti"), e => e.offsetParent)) return "fine"; return [].filter.call(d.querySelectorAll("button"), b => b.offsetParent).map(b => b.textContent.trim().slice(0, 18)).join(" | ").slice(0, 120); }), () => M.ev(async () => {
+    await giro(M, () => M.ev(() => { const w = window.finestra("Paky"), d = w.document; if ([].some.call(d.querySelectorAll(".fine-tasti"), e => e.offsetParent) || /Ti è piaciuta\?|Rigioca/.test(d.body.innerText)) return "fine"; return [].filter.call(d.querySelectorAll("button"), b => b.offsetParent).map(b => b.textContent.trim().slice(0, 18)).join(" | ").slice(0, 120); }), () => M.ev(async () => {
       const W = window, w = W.finestra("Paky"), d = w.document, bt = re => [].find.call(d.querySelectorAll("button"), b => b.offsetParent && !b.disabled && re.test(b.textContent)), L = W.COPIONE.lu;
       const c = d.querySelector(".lu-carta"); if (c && c.offsetParent) return c.click();
       const p = [].find.call(d.querySelectorAll(".lu-btn.parola"), b => b.offsetParent); if (p) return p.click();

@@ -222,7 +222,7 @@
         requestAnimationFrame(agg);
       } });
       function agg() {
-        var tutte = chips.every(function (c) { return c.classList.contains("attiva") || c.hidden; }), t = tutte ? "✓ Tutte" : "Tutte";
+        var tutte = chips.every(function (c) { return c.classList.contains("attiva") || c.hidden; }), par = G.getAttribute("data-pp-parola") || "Tutte", t = tutte ? "✓ " + par : par;   // (data-pp-parola="Tutti": i temi)
         if (b.textContent !== t) b.textContent = t;
         b.classList.toggle("si", tutte);
       }
@@ -448,6 +448,11 @@
     // (le faccine gialle di «La sala» non sono gettoni: al loro posto un animaletto, sempre lo stesso per quel posto)
     return { g: 1, e: (largo || EMO).indexOf(p.emoji) >= 0 ? p.emoji : EMO[i % EMO.length], c: [COL[i % COL.length]] };
   }
+  // (22 dic 2026) il gettone che «nome» ha scelto qui (sullo stesso telefono): i giochi lo usano in partita, se no ne comparirebbe un altro
+  function gettoneScelto(nome, i) {
+    var p = (cuore.gruppo || [])[i];
+    try { return p && String(p.nome || "").trim() === String(nome || "").trim() ? gettoneDi(p, i) : null; } catch (e) { return null; }
+  }
   function disco(cfg, px) {
     var G = window.SGGettone;
     if (!G) return el("span", { class: "pp-disco", text: cfg.e });
@@ -540,5 +545,5 @@
     return velo;
   }
 
-  cuore.prepara = { on: variante, gettoneDi: gettoneDi, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
+  cuore.prepara = { on: variante, gettoneDi: gettoneDi, gettoneScelto: gettoneScelto, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
 })();

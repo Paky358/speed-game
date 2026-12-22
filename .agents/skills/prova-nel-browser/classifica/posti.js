@@ -3,7 +3,7 @@
 // Telefono «Luca» 360x780, profili FINTI (niente account veri): 70 schede, in fondo 12 a ZERO trofei con livelli diversi
 // (prima erano tutti «55°»), due gemelli uguali in tutto (due numeri di fila: mai numeri ripetuti, 13 dic), un gruppo a pari trofei con metalli diversi.
 // po1 (Generale): posti mai ripetuti, nemmeno tra i gemelli, a pari trofei prima i metalli più rari, poi Prestigio e livello, poi il nome.
-// po2 (Amici): le stesse regole con «tu» in mezzo a un pari merito. po3: non tra i primi 100 = «–» in fondo.
+// po2 (Trofei → 👥 Amici): le stesse regole con «tu» in mezzo a un pari merito. po3: non tra i primi 100 = «–» in fondo.
 const path = require("path"), fs = require("fs");
 const { chromium } = require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core");
 const arg = {}; for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith("--")) { const v = process.argv[i + 1]; arg[process.argv[i].slice(2)] = (v === undefined || v.startsWith("--")) ? "1" : v; }
@@ -106,7 +106,7 @@ const SCATOLA = "(function(w){var d=w.document;return [].slice.call(d.querySelec
     // ---- po2: Amici, «tu» a pari trofei coi tuoi amici ----
     const mio = await ev(() => { const w = window.finestra("Luca"), N = w.SGNube, p = N.profilo(), io = w.SGCuore.trofeiSbloccati ? Object.keys(w.SGCuore.trofeiSbloccati(p)).length : 0, t = w.__tutte;
       const amici = [Object.assign({}, t[60], { uid: "A1", nome: "Sotto", trofei: io, livello: 1 }), Object.assign({}, t[60], { uid: "A2", nome: "Sopra", trofei: io, livello: 99 }), Object.assign({}, t[0], { uid: "A3", nome: "Capo", trofei: io + 20 })];
-      N.amici = () => amici.map(a => a.uid); N.schede = () => Promise.resolve(amici); w.SGCuore.schermataAmici("amici"); return { io: io, liv: p.level };
+      N.amici = () => amici.map(a => a.uid); N.schede = () => Promise.resolve(amici); w.SGCuore.schermataAmici("generale"); w.document.querySelectorAll(".cl-trofei .cl-sw button")[1].click(); return { io: io, liv: p.level };
     });
     await ev(() => window.aspetta(() => window.finestra("Luca").document.querySelectorAll(".am-corpo .am-riga").length >= 4, 8000));
     await page.waitForTimeout(500);
