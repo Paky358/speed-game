@@ -9,6 +9,25 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 701,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: domande rilette una per una",
+    descrizione: [
+      "Fuori le domande troppo scontate e quelle con la risposta già scritta dentro.",
+      "In centinaia di domande le risposte sbagliate sono più credibili: non si scartano più a colpo d'occhio.",
+      "71 domande facili in più, tra corpo umano, giochi, natura, tecnologia, storia, musica e altro. In tutto sono 5.997."
+    ]
+  },
+  {
+    v: 700,
+    data: "22 dicembre 2026",
+    titolo: "📦 Mini Asta: i pacchetti si scorrono sempre",
+    descrizione: [
+      "Aprendo tanti pacchetti insieme le figurine potevano bloccarsi su qualche telefono: adesso si va avanti e indietro senza fermarsi.",
+      "Nel riassunto la frase in fondo non copre più l'ultima fila di figurine."
+    ]
+  },
+  {
     v: 699,
     data: "22 dicembre 2026",
     titolo: "🏷️ Indovina il Prezzo: tutto al suo posto",
