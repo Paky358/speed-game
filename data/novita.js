@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 680,
+    data: "22 dicembre 2026",
+    titolo: "📒 Album della Mini Asta: niente più attese",
+    descrizione: [
+      "Le figurine nuove compaiono al loro posto in un attimo, tutte insieme, e intanto puoi scorrere e toccare quello che vuoi.",
+      "Sopra ogni figurina nuova c’è il segno «NUOVA».",
+      "Quando completi una squadra la festa c’è ancora, ma sparisce appena tocchi lo schermo."
+    ]
+  },
+  {
     v: 679,
     data: "22 dicembre 2026",
     titolo: "⚽ Mini Asta: scritte intere e niente che si copre",
