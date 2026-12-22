@@ -274,7 +274,7 @@
     };
   }
   async function apriOspite(nome, x, opz) {
-    var P = await W.apriTel(nome, { x: x, profilo: false, prima: function (w) { w.__lancio = false; if (opz.uid) w.__uidSchede = { p: "uid-pap", s: "uid-sery" }; if (opz.concessa) w.__schedaUid = schedaFinta(w); } });
+    var P = await W.apriTel(nome, { x: x, profilo: false, prima: function (w) { w.__lancio = false; w.__uidSchede = opz.uid ? { p: "uid-pap", s: "uid-sery" } : { p: "", s: "" }; /* (os9: come con le costanti vuote) */ if (opz.concessa) w.__schedaUid = schedaFinta(w); } });
     errori(P);
     var ordini = [], tess = function () { return [].map.call(P.document.querySelectorAll(".home .griglia-giochi .tessera[data-gioco]"), function (t) { return t.getAttribute("data-gioco"); }).join(); };
     var mo = new P.MutationObserver(function () { var o = tess(); if (o && ordini[ordini.length - 1] !== o) ordini.push(o); });

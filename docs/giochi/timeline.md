@@ -20,3 +20,22 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 ## 🔎 La partita intera di controllo (22 dic 2026, prima di TikTok)
 Partite vere a ×1 guardate foto per foto a 412x915 e 360x640: in 4 a turno con ospiti, in 2, in 4 «Tutti insieme», in 3 sullo stesso telefono, da soli. Foto e tempi: D:/SG-linea-ripasso/partita-intera. Copione: `.agents/skills/prova-nel-browser/partita-intera/timeline.js`.
 - **Sistemati**: 1) sullo stesso telefono in più persone il risultato spariva da solo 2 secondi dopo l'esito: ora aspetta «Avanti ▶» (e «🏁 La classifica ▶» all'ultima carta), come negli altri modi; 2) «🎉 … ha finito le carte!» compariva due volte, col cartello sopra la riga uguale: via il cartello (e l'attesa di 1,6 s); 3) a 360 il riquadro «Andava qui» era tagliato ai lati; 4) «509 a.C.» era spostato a destra: si centra numero e «a.C.» insieme; 5) a chi sbagliava l'ultima carta compariva in verde «🔥 Punti doppi!»: solo a chi l'ha presa; 6) «Volevano rubarla: Luca» → «Voleva» con uno solo; 7) «✓ Tutte» toccava la prima fila di categorie (parte comune, vale in ogni gioco) e «I nostri ricordi» era attaccato al riquadro sotto; 8) 83 testi delle carte con gli apici ('Blade Runner') ora hanno « » come gli altri: nelle carte nuove si usano sempre « ». I titoli cambiati (47) sono chiavi anche in `data/linea-foto.js`: si cambiano insieme.
+
+## 📚 La rilettura generale delle carte (22 dic 2026, novità v702)
+Il proprietario tramite il Cervello: «falle partire così abbiamo una rilettura generale», per i nuovi arrivi dal primo video TikTok. Lette tutte le 1.918 carte con l'anno davanti; poi gli aiutanti hanno cercato l'anno alla cieca (senza vedere il nostro) e uno script ha controllato che il nostro anno si legga nelle fonti. Ora sono **1.908**. Lavoro, fonti e attrezzi in `D:/SG-linea-rilettura` (`esito/`, `scartate.json`, `mod-*.json`).
+- **Fonti**: circa 190 carte col web (più le 145 già controllate il 14 dic); le altre sulle voci di Wikipedia italiana e inglese scaricate quel giorno, perché le 200 ricerche del turno erano finite. Le due lingue di Wikipedia NON sono due fonti indipendenti.
+- **Corrette 80 carte** (quasi tutte solo la spiegazione). Anni cambiati 4: il primo sito web «aperto al pubblico» (1991), «Ohi Maria» che vince «Un disco per l'estate» (1995), la cintura obbligatoria davanti (1989), e la carta dei Barbapapà, che ora parla del primo libro (1970).
+- **REGOLE per le carte nuove**: un cartone giapponese dice «il cartone di…» (il fumetto è uscito prima); un primato dice di cosa («nel singolare», «di una finale degli Europei»); niente date di epoche antiche che gli studiosi danno «circa»; un'opera, una legge o un acquisto dice QUALE momento (approvata o in vigore, annunciato o concluso).
+- **La memoria delle carte viste** è «categoria|titolo», senza l'anno: cambiando anno o spiegazione la carta resta già vista; cambiando il titolo torna nuova (successo a 7 carte). La stessa chiave è in `data/linea-foto.js`: si cambia insieme.
+- **Due carte dello stesso anno** vanno bene in qualunque ordine: nessuna coppia dà un risultato sbagliato.
+- **Messe da parte (10), col motivo** (non cancellate: riga intera in `scartate.json`):
+  - Entra in uso il calendario gregoriano (1582): doppione di «Entra in vigore il calendario gregoriano» (storia, stesso anno)
+  - Compaiono testimonianze dell'uso della ruota per il trasporto (-3500): data archeologica approssimata (tra il 3600 e il 3200 a.C.)
+  - Si sviluppa la scrittura protocuneiforme in Mesopotamia (-3200): si sviluppa in più secoli (3350-3200 a.C.)
+  - Gli Egizi utilizzano il papiro come supporto (-3000): dura millenni, nessun anno preciso (2900-2500 a.C.)
+  - Viene copiato il papiro medico Edwin Smith (-1600): data incerta (1600 o 1550 a.C.), non si mette in ordine col papiro Rhind
+  - In Lidia si diffondono le prime monete in elettro (-650): data incerta (tra il 650 e il 600 a.C.)
+  - Viene realizzato il meccanismo di Anticitera (-150): datazione discussa, lo diceva la carta stessa (tra il 205 e l'87 a.C.)
+  - Un testo alchemico cinese descrive una miscela simile alla polvere da sparo (850): nessun anno preciso (metà del IX secolo)
+  - Bi Sheng sviluppa caratteri mobili in ceramica (1040): data incerta (tra il 1039 e il 1048)
+  - Si colloca convenzionalmente l'invenzione degli occhiali in Italia (1286): data incerta, lo diceva la carta stessa (tra il 1286 e il 1290)
