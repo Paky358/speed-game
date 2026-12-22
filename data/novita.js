@@ -9,6 +9,58 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 701,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: domande rilette una per una",
+    descrizione: [
+      "Fuori le domande troppo scontate e quelle con la risposta già scritta dentro.",
+      "In centinaia di domande le risposte sbagliate sono più credibili: non si scartano più a colpo d'occhio.",
+      "71 domande facili in più, tra corpo umano, giochi, natura, tecnologia, storia, musica e altro. In tutto sono 5.997."
+    ]
+  },
+  {
+    v: 700,
+    data: "22 dicembre 2026",
+    titolo: "📦 Mini Asta: i pacchetti si scorrono sempre",
+    descrizione: [
+      "Aprendo tanti pacchetti insieme le figurine potevano bloccarsi su qualche telefono: adesso si va avanti e indietro senza fermarsi.",
+      "Nel riassunto la frase in fondo non copre più l'ultima fila di figurine."
+    ]
+  },
+  {
+    v: 699,
+    data: "22 dicembre 2026",
+    titolo: "🏷️ Indovina il Prezzo: tutto al suo posto",
+    descrizione: [
+      "I punti già presi non ricompaiono più sopra i nomi, e «PREZZO GIUSTO!» e «VINCI TUTTO!» stanno su una riga sola.",
+      "Se nei giochi a premi arrivate pari, adesso si leggono i nomi di tutti: prima ne compariva uno solo.",
+      "La Spesa: il carrello si ferma dove deve, dentro o fuori dalla fascia verde. La Cassaforte: niente più macchia verde in mezzo alle cifre.",
+      "I nomi delle vetrine si leggono interi, e in classifica trovi subito la tua riga: c'è scritto «Tu»."
+    ]
+  },
+  {
+    v: 698,
+    data: "22 dicembre 2026",
+    titolo: "😂 Memata: controllato da cima a fondo",
+    descrizione: [
+      "Dopo il voto il meme resta fermo al suo posto: prima si ingrandiva e copriva la frase.",
+      "Le scritte nere si leggono bene in tutti i meme: in 51 erano una macchia.",
+      "Il meme della serata è più grande, e niente copre più il titolo.",
+      "Le frasi ripetute sotto il meme gli stanno attaccate."
+    ]
+  },
+  {
+    v: 697,
+    data: "22 dicembre 2026",
+    titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
+    descrizione: [
+      "Le carte in mano si leggono sempre intere, anche sui telefoni piccoli, e il numero di quella scelta non copre più le parole.",
+      "Chi guarda o arriva a round iniziato vede gli scenari grandi e completi, come il giudice.",
+      "All'arringa si riparte dalla prima carta, così chi parla e chi ascolta leggono dall'inizio.",
+      "I nomi lunghi e i titoli delle fasi non vengono più tagliati."
+    ]
+  },
+  {
     v: 696,
     data: "22 dicembre 2026",
     titolo: "🔤 Nomi dei giochi in ordine",

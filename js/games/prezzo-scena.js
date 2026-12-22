@@ -680,10 +680,10 @@
       ".st-vista.pz-vista.st-con-targa.con-barra:not(.pz-con-pan) .st-sch-in{padding-bottom:max(152px,calc(var(--pz-barra,152px) + 6px))}",   // (in alto i tasti tondi: il titolo resta sotto)
       // (la scritta grande in basso, «E per voi…», non copre la lista: le si lascia il suo spazio)
       ".pz-sch.con-terzo{padding-bottom:calc(170px + env(safe-area-inset-bottom))}",   // (la scritta in basso dello studio sta a 104 px dal fondo ed è alta circa 58: i riquadri si fermano sopra)
-      ".pz-testa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:30px;margin:0 40px;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--o-oro-testo)}",
+      ".pz-testa{text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:8px;min-height:30px;margin:0 40px;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--o-oro-testo)}",
       ".pz-testa .x2{background:#ff3ea5;color:#fff;border-radius:99px;padding:2px 9px;letter-spacing:.04em;animation:pzPulsa 1s ease-in-out infinite}",
-      ".pz-titolo{font-size:22px;font-weight:900;color:#fff;line-height:1.15}",
-      ".pz-sotto{font-size:14px;font-weight:800;color:var(--o-tenue);line-height:1.3}",
+      ".pz-titolo{text-wrap:balance;font-size:22px;font-weight:900;color:#fff;line-height:1.15}",
+      ".pz-desc,.pz-attesa{text-wrap:balance}.pz-sotto{text-wrap:balance;font-size:14px;font-weight:800;color:var(--o-tenue);line-height:1.3}",
       "@keyframes pzPulsa{50%{transform:scale(1.08)}}",
       "@keyframes pzPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}",
       "@keyframes pzSu{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}",
@@ -695,7 +695,7 @@
       ".pz-desc{font-size:13.5px;font-weight:600;color:#4c4a66;line-height:1.28}",
       ".pz-dove{font-size:12.5px;font-weight:800;color:#b0184f}",
       ".pz-cur{margin-top:4px;font-size:12.5px;font-weight:700;color:#5c3c00;background:rgba(224,34,90,.12);border-radius:10px;padding:4px 8px;line-height:1.3}",
-      ".pz-scheda .pz-tag{margin-top:4px}",
+      ".pz-scheda .pz-nome{text-wrap:balance}.pz-scheda .pz-tag{margin-top:4px}",
       ".pz-scheda.piccola{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:6px 10px;border-radius:14px;width:min(360px,96%)}",
       ".pz-scheda.piccola .pz-emo{font-size:30px;width:auto;height:auto;background:none}.pz-scheda.piccola .pz-nome{font-size:16px}.pz-scheda.piccola .pz-cat{display:none}",
       ".pz-scheda.piccola .pz-desc{width:100%;font-size:12px;line-height:1.22}.pz-scheda.piccola .pz-dove{width:100%;font-size:11.5px}",
@@ -760,9 +760,9 @@
       ".pz-pan-testa{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;min-height:26px}",
       ".pz-pan-testa .fac{width:28px;height:28px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.15);flex:0 0 auto}.pz-pan-testa .fac svg{width:100%;height:100%;display:block}",
       ".pz-pan-testa .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".pz-pan-testa.due .tx{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:13.5px;line-height:1.15}",   // (20 nov 2026: su due righe invece dei puntini)
+      ".pz-pan-testa.due .tx{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;font-size:13.5px;line-height:1.15}",   // (20 nov 2026: su due righe invece dei puntini)
       ".pz-pan-testa .pz-tempo{flex:0 0 42%}.pz-pan-testa.due .pz-tempo{flex-basis:32%}",   // (21 nov 2026: col titolo su due righe la barra lascia più posto alle parole)
-      ".pz-nota{margin:0;text-align:center;font-weight:800;color:var(--o-tenue);font-size:14px;line-height:1.35}",
+      ".pz-nota,.pz-anno{text-wrap:balance}.pz-nota{margin:0;text-align:center;font-weight:800;color:var(--o-tenue);font-size:14px;line-height:1.35}",
       ".pz-nota.forte{color:var(--o-oro-testo);font-size:16px}",
       // il tastierino
       ".pz-tast{display:flex;flex-direction:column;gap:7px}",
@@ -785,9 +785,9 @@
       ".pz-k,.pz-ok{height:clamp(40px,calc(var(--alt,640px) * .07),56px);border:0;border-radius:13px;font:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}",
       ".pz-passa .pz-sch{opacity:.12;transition:opacity .25s}",
       // (14 dic 2026, ripasso giro 2) lo svelamento col contatore: le offerte non ancora raggiunte spente, quella in testa d'oro
-      ".pz-riga.su.attesa{opacity:.42}.pz-riga.testa{background:rgba(255,212,59,.2);box-shadow:0 0 0 2px #ffd43b}.pz-riga.testa .bd{background:#ffd43b;color:#1a1300}",
+      ".pz-riga.su.attesa{opacity:.42}.pz-riga.prima{background:rgba(255,212,59,.2);box-shadow:0 0 0 2px #ffd43b}.pz-riga.prima .bd{background:#ffd43b;color:#1a1300}",
       ".pz-corsa{gap:0}.pz-corsa .n{display:inline-block;text-align:right;white-space:nowrap}.pz-corsa .eu{white-space:pre}.pz-corsa.fermo{animation:pzPop .4s both}",
-      ".g-prezzo .stp-punti.due .stp-chip{gap:3px;padding:0 4px 0 2px}.g-prezzo .stp-punti.due .stp-chip canvas{width:24px;height:24px}.g-prezzo .stp-punti.due .stp-chip .p{font-size:13px;letter-spacing:-.02em}",   // (14 dic 2026: da 4 giocatori i punteggi su due file: la faccina più piccola, così i punti si leggono interi a 360 px)
+      ".g-prezzo .stp-punti.due .stp-chip{gap:3px;padding:0 4px 0 9px}.g-prezzo .stp-punti.due .stp-chip canvas{width:24px;height:24px}.g-prezzo .stp-punti.due .stp-chip .p{font-size:13px;letter-spacing:-.02em}",   // (14 dic 2026: da 4 giocatori i punteggi su due file: la faccina più piccola, così i punti si leggono interi a 360 px)
       ".pz-sch .pz-scheda.grande.senza-foto{flex:0 1 auto}.pz-scheda.grande.senza-foto .pz-emo{flex:0 0 auto;height:clamp(80px,calc(var(--alt,640px) * .16),150px)}",   // (14 dic 2026: senza foto la scheda grande è alta quanto serve, non un riquadro bianco a tutto schermo)   // (14 dic 2026: sullo stesso telefono, mentre si passa il telefono)
       ".pz-k{font-size:23px;color:#fff;background:linear-gradient(#2f3763,#222849);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}",
       ".pz-k.fn{font-size:19px;background:linear-gradient(#232944,#181c33)}",
@@ -818,8 +818,8 @@
       ".pz-riga .pt{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--o-verde-testo);background:var(--o-verde);border-radius:99px;padding:1px 7px;animation:pzPop .35s both}",   // (20 nov 2026: dentro la sua riga; prima stava a cavallo del bordo e sembrava della riga sopra)
       ".pz-righe.due .pz-riga{flex-wrap:wrap;row-gap:0;justify-content:flex-start}.pz-righe.due .pz-riga .nm{flex:1 1 calc(100% - 30px)}.pz-clas.due .pz-cl{flex-wrap:wrap;row-gap:0}.pz-clas.due .pz-cl .nm{flex:1 1 calc(100% - 52px)}.pz-clas.due .pz-cl .pt{margin-left:auto}",
       ".pz-righe.due .pz-riga .nm{font-size:12.5px}.pz-righe.due .pz-riga .v{font-size:13px}.pz-righe.due .pz-riga .fac{width:22px;height:22px}.pz-righe.due .pz-riga .bd{font-size:9.5px;padding:1px 5px}",
-      ".pz-banner{font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:pzPop .45s cubic-bezier(.3,1.6,.5,1) both}",
-      ".pz-banner.oro{color:var(--o-oro-testo);font-size:30px;font-family:inherit}.pz-banner.no{color:var(--o-rosso-testo)}",
+      ".pz-banner{text-wrap:balance;font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:pzPop .45s cubic-bezier(.3,1.6,.5,1) both}",
+      ".pz-banner.oro{color:var(--o-oro-testo);font-size:min(30px,calc(9vw / var(--pz-z,1)));font-family:inherit}.pz-banner.no{color:var(--o-rosso-testo)}",
       ".pz-miniprod{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;font-weight:900;font-size:16px;color:#fff}",
       ".pz-miniprod .e{font-size:28px}.pz-miniprod .tx{display:flex;flex-direction:column;min-width:0;text-align:left}.pz-miniprod .n{overflow-wrap:anywhere}",
       ".pz-miniprod .tx small{font-size:12px;font-weight:700;color:var(--o-tenue);line-height:1.2}",
@@ -963,17 +963,17 @@
       // la vetrina (il pacco della misteriosa è un riquadro anche lui)
       ".pz-te .pz-tag{font-size:14px;padding:3px 9px 3px 16px;opacity:0;transform:scale(.4);transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .2s}.pz-te .pz-tag.su{opacity:1;transform:none}",
       ".pz-te.mist{background:rgba(224,34,90,.14);border:2px dashed var(--o-oro-testo);box-shadow:none;color:var(--o-testo)}.pz-te.mist .tx small{color:var(--o-tenue);font-weight:700}",
-      ".pz-vtit{font-size:22px;font-weight:900;color:var(--o-oro-testo);padding:0 40px;line-height:1.15}",
+      ".pz-vtit{text-wrap:balance;font-size:22px;font-weight:900;color:var(--o-oro-testo);padding:0 40px;line-height:1.15}",
       // la Vetrina misteriosa: il pacco, il titolo rosa della misteriosa, le due vetrine in breve nella rivelazione
       ".pz-vbox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:480px}.pz-vtit.mist{color:var(--o-oro-testo)}",
       ".pz-mist{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;padding:6px 12px;border-radius:14px;border:2px dashed var(--o-oro-testo);background:rgba(224,34,90,.14);text-align:left;animation:pzPop .45s cubic-bezier(.3,1.6,.5,1) both}",
       ".pz-mist .i{font-size:30px;flex:0 0 auto}.pz-mist b{display:block;font-size:15px;color:var(--o-testo)}.pz-mist small{font-size:11.5px;font-weight:700;color:var(--o-tenue)}",
       ".pz-due{display:flex;flex-direction:column;gap:6px;width:100%;max-width:420px}",
-      ".pz-vt{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.1);animation:pzPop .4s both}.pz-vt .i{font-size:22px}.pz-vt .t{flex:1;min-width:0;text-align:left;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pz-vt b{font-size:17px;color:var(--o-oro-testo);white-space:nowrap}",
+      ".pz-vt{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.1);animation:pzPop .4s both}.pz-vt .i{font-size:22px}.pz-vt .t{flex:1;min-width:0;text-align:left;font-weight:800;line-height:1.15;text-wrap:balance}.pz-vt b{font-size:17px;color:var(--o-oro-testo);white-space:nowrap}",
       ".pz-sc.mist{background:linear-gradient(#ffe3f3,#ffb8de)}.pz-sc.mist.sel{background:linear-gradient(#ffe6ee,#ffc4d6)}",
       ".pz-tot{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:#fff}",
       ".pz-indizio{font-size:14px;font-weight:800;color:var(--o-testo);background:rgba(224,34,90,.18);box-shadow:inset 0 0 0 1px var(--o-filo-oro);border-radius:12px;padding:5px 10px;line-height:1.3}.pz-indizio small{display:block;font-size:12px;font-weight:600}",
-      ".pz-tutto{font-size:32px;font-weight:900;color:var(--o-oro-testo);text-shadow:0 0 22px rgba(255,79,134,.8),0 3px 0 #a85c00;animation:pzPulsa .5s ease-in-out 4}",
+      ".pz-tutto{white-space:nowrap;font-size:min(32px,calc(10.4vw / var(--pz-z,1)));font-weight:900;color:var(--o-oro-testo);text-shadow:0 0 22px rgba(255,79,134,.8),0 3px 0 #a85c00;animation:pzPulsa .5s ease-in-out 4}",
       // ⏩ Avanti
       ".pz-avanti{display:flex;align-items:center;justify-content:center;gap:10px}.pz-avanti .quanti{font-size:14px;font-weight:800;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px}",
       ".pz-attesa{margin:0;text-align:center;font-weight:800;color:var(--o-tenue)}",

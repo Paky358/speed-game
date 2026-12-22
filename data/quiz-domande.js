@@ -1,4 +1,4 @@
-// 💡 IL QUIZ — le domande (5987), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
+// 💡 IL QUIZ — le domande (5997), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
 // NON modificarlo a mano. Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata, sbagliata]; il gioco mescola le risposte.
 // Le prime vengono dal Muro (data/muro-domande.js, con le sbagliate che mancavano aggiunte), le altre sono nuove con la fonte
 // (D:/SG-quiz-prove/domande/nuove), tutte rilette da un critico (D:/SG-quiz-prove/domande/critica).
@@ -67,6 +67,7 @@ window.SG_QUIZ_DOM = {
     [2,"Quanti Mondiali ha vinto l'Italia?","4","3","5","2"],
     [1,"Quale Nazionale vinse il suo quinto Mondiale nel 2002?","Brasile","Germania","Argentina","Francia"],
     [2,"Quanti Mondiali ha vinto Pelé con il Brasile?","3","2","4","5"],
+    [1,"Con quale squadra ha giocato per 19 anni Alessandro Del Piero?","Juventus","Milan","Inter","Padova"],
     [1,"Come si chiama la Nazionale di calcio francese?","Les Bleus","La Roja","Oranje","Die Mannschaft"],
     [2,"Come si chiama la Nazionale di calcio spagnola?","La Roja","Les Bleus","La Celeste","La Albiceleste"],
     [1,"Come si chiama il derby tra Real Madrid e Barcellona?","El Clásico","Derby della Madonnina","Old Firm","Derby della Mole"],
@@ -405,6 +406,7 @@ window.SG_QUIZ_DOM = {
     [1,"Come si chiama il ciclista che aiuta il capitano della squadra?","Gregario","Velocista","Direttore sportivo","Massaggiatore"],
     [1,"In quale città si svolsero le prime Olimpiadi dell'era moderna, nel 1896?","Atene","Parigi","Londra","Roma"],
     [1,"Come si chiama il regista della squadra d'attacco nel football americano?","Quarterback","Linebacker","Running back","Kicker"],
+    [1,"Quale tennista è soprannominato «il Re della terra rossa»?","Rafael Nadal","Roger Federer","Novak Djokovic","Andre Agassi"],
     [1,"Quale sport praticano gli Harlem Globetrotters?","Pallacanestro","Baseball","Pallavolo","Football americano"],
     [2,"Come si chiama il materassino di paglia su cui si pratica il judo?","Tatami","Futon","Obi","Kimono"],
     [2,"In quale città si corre la maratona che parte da Staten Island?","New York","Boston","Chicago","Londra"],
@@ -440,6 +442,7 @@ window.SG_QUIZ_DOM = {
   storia: [
     [2,"Chi fu il primo imperatore di Roma?","Augusto","Giulio Cesare","Tiberio","Agrippa"],
     [1,"In che anno cadde il Muro di Berlino?","1989","1991","1985","1987"],
+    [1,"Quale generale attraversò le Alpi con gli elefanti?","Annibale","Pirro","Amilcare","Scipione"],
     [2,"Quale re di Francia era detto il Re Sole?","Luigi XIV","Luigi XIII","Luigi XV","Luigi XVI"],
     [2,"In quale battaglia del 1815 fu sconfitto definitivamente Napoleone?","Waterloo","Lipsia","Austerlitz","Borodino"],
     [2,"Quale imperatore romano si dice suonasse la lira durante l'incendio di Roma?","Nerone","Caligola","Domiziano","Commodo"],
@@ -451,6 +454,7 @@ window.SG_QUIZ_DOM = {
     [2,"In che anno fu proclamato il Regno d'Italia?","1861","1860","1865","1859"],
     [2,"In che anno gli italiani scelsero la Repubblica con il referendum?","1946","1945","1947","1948"],
     [3,"Quale senatore, amico di Cesare, partecipò alla congiura delle Idi di marzo?","Bruto","Marco Antonio","Cicerone","Lepido"],
+    [1,"Come si chiamava il capo della Repubblica di Venezia?","Doge","Gonfaloniere","Podestà","Console"],
     [2,"In che anno ci fu il crollo della Borsa di Wall Street?","1929","1927","1931","1924"],
     [2,"Quale città insorse contro gli austriaci nelle Cinque Giornate del 1848?","Milano","Torino","Palermo","Napoli"],
     [2,"In che anno i bersaglieri entrarono a Roma con la Breccia di Porta Pia?","1870","1871","1866","1868"],
@@ -569,6 +573,7 @@ window.SG_QUIZ_DOM = {
     [1,"Quale re di Francia fu ghigliottinato nel 1793?","Luigi XVI","Luigi XIV","Luigi XV","Carlo X"],
     [1,"Chi fu condannato a morire bevendo la cicuta nell'antica Atene?","Socrate","Platone","Aristotele","Pericle"],
     [1,"Quale popolo costruì la città di Machu Picchu, sulle Ande?","Gli Inca","I Maya","Gli Aztechi","Gli Olmechi"],
+    [1,"Che cosa vietò il Proibizionismo negli Stati Uniti degli anni Venti?","Gli alcolici","Il gioco d'azzardo","Il tabacco","I locali da ballo"],
     [1,"Chi fondò nel 331 a.C. la città egiziana famosa per il suo Faro?","Alessandro Magno","Giulio Cesare","Augusto","Ramses II"],
     [1,"Quale delle sette meraviglie del mondo antico esiste ancora oggi?","La Grande Piramide di Giza","Il Colosso di Rodi","Il Faro di Alessandria","I Giardini pensili"],
     [1,"In quale città americana agì il gangster Al Capone?","Chicago","New York","Detroit","Boston"],
@@ -1312,6 +1317,7 @@ window.SG_QUIZ_DOM = {
     [2,"Chi ha scritto l'opera «La traviata»?","Giuseppe Verdi","Giacomo Puccini","Gioachino Rossini","Gaetano Donizetti"],
     [2,"Chi ha scritto e cantato «La donna cannone»?","Francesco De Gregori","Lucio Battisti","Fabrizio De André","Lucio Dalla"],
     [3,"Chi ha composto la musica dell'Inno di Mameli?","Michele Novaro","Giuseppe Verdi","Goffredo Mameli","Giovanni Paisiello"],
+    [1,"Chi canta «Albachiara»?","Vasco Rossi","Luciano Ligabue","Zucchero","Antonello Venditti"],
     [2,"Chi ha cantato «Il ragazzo della via Gluck»?","Adriano Celentano","Gianni Morandi","Lucio Dalla","Little Tony"],
     [2,"Chi ha cantato «Tintarella di luna»?","Mina","Patty Pravo","Ornella Vanoni","Milva"],
     [2,"Chi ha cantato «La bambola»?","Patty Pravo","Mina","Caterina Caselli","Rita Pavone"],
@@ -1460,6 +1466,7 @@ window.SG_QUIZ_DOM = {
     [2,"Chi canta «Non ti scordar mai di me» (2008)?","Giusy Ferreri","Emma","Alessandra Amoroso","Noemi"],
     [2,"Chi ha vinto le Nuove Proposte di Sanremo 2009 con «Sincerità»?","Arisa","Giusy Ferreri","Malika Ayane","Noemi"],
     [2,"Chi canta «Non dirgli mai»?","Gigi D'Alessio","Nino D'Angelo","Marco Masini","Biagio Antonacci"],
+    [1,"Chi canta «A far l'amore comincia tu»?","Raffaella Carrà","Loretta Goggi","Heather Parisi","Donatella Rettore"],
     [2,"Chi canta «Iris (Tra le tue poesie)»?","Biagio Antonacci","Marco Masini","Max Pezzali","Tiziano Ferro"],
     [2,"Chi canta «Fotoromanza»?","Gianna Nannini","Loredana Bertè","Donatella Rettore","Anna Oxa"],
     [1,"Chi canta «Vamos a bailar (Esta vida nueva)»?","Paola e Chiara","Jalisse","Zero Assoluto","Sonohra"],
@@ -2392,6 +2399,7 @@ window.SG_QUIZ_DOM = {
     [1,"Quali sono gli ingredienti principali della maionese?","Uovo e olio","Panna e limone","Latte e burro","Yogurt e aceto"],
     [1,"Quale salume è il simbolo di Bologna?","Mortadella","Bresaola","Speck","Nduja"],
     [1,"Di quale carne è fatta la cotoletta alla milanese?","Vitello","Maiale","Pollo","Agnello"],
+    [1,"Quale piatto giapponese è una zuppa di noodles, spesso servita con carne e uovo?","Ramen","Yakisoba","Zuppa di miso","Pho"],
     [1,"Da quale legume si ricava il tofu?","Soia","Ceci","Lenticchie","Piselli"],
     [1,"Con quali ingredienti si preparano gli gnocchi classici?","Patate e farina","Ricotta e spinaci","Pane e latte","Riso e uova"],
     [1,"Cosa significa «lessare» un alimento?","Cuocerlo in acqua bollente","Friggerlo in olio","Arrostirlo nel forno","Affumicarlo"],
@@ -4913,6 +4921,7 @@ window.SG_QUIZ_DOM = {
     [2,"Come si chiama la dea egizia con la testa di gatto?","Bastet","Iside","Sekhmet","Nut"],
     [1,"Su quale colle Romolo fondò Roma, secondo la leggenda?","Il Palatino","Il Campidoglio","L'Aventino","Il Quirinale"],
     [1,"Come si chiama il castello di Re Artù?","Camelot","Avalon","Tintagel","Carbonek"],
+    [1,"Che cosa cercavano i cavalieri della Tavola Rotonda?","Il Santo Graal","La spada Excalibur","L'Arca dell'Alleanza","Il Vello d'oro"],
     [2,"Come si chiama la dea romana della casa e del focolare?","Vesta","Cerere","Diana","Giunone"],
     [1,"Quale dea romana proteggeva i campi di grano e il raccolto?","Cerere","Vesta","Pomona","Flora"],
     [2,"Quale dio romano aveva due facce?","Giano","Giove","Saturno","Plutone"],
@@ -5918,6 +5927,7 @@ window.SG_QUIZ_DOM = {
     [3,"In quale lingua «jenga» significa «costruisci»?","Swahili","Giapponese","Zulu","Hindi"],
     [2,"In quale paese nacquero i tarocchi, come gioco di carte, nel Quattrocento?","Italia","Egitto","Francia","Cina"],
     [3,"Come si chiamava il bingo prima di prendere questo nome?","Beano","Keno","Lotto","Tombolino"],
+    [1,"Quale pezzo degli scacchi è il più potente?","La regina","Il re","La torre","L'alfiere"],
     [1,"Come si chiama la mossa che minaccia direttamente il re?","Scacco","Gambetto","Arrocco","Stallo"],
     [1,"Nel Texas hold'em, quante carte coperte riceve ogni giocatore?","2","1","3","5"],
     [1,"Di che nazionalità è il campione di scacchi Magnus Carlsen?","Norvegese","Svedese","Russa","Danese"],

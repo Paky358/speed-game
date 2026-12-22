@@ -309,7 +309,7 @@
         if (A.io != null && (p.fermi || []).indexOf(A.io) < 0) return;
         (p.fermi || []).forEach(function (fid) {
           if (visti[fid]) return; visti[fid] = 1;
-          fermi.appendChild(el("div", { class: "pz-och" }, [ A.fac(fid, "pensa"), el("span", { class: "nm", text: "✋ " + A.nome(fid).slice(0, 8) }) ]));
+          fermi.appendChild(el("div", { class: "pz-och" }, [ A.fac(fid, "pensa"), el("span", { class: "nm", text: "✋ " + A.nome(fid).split(" ")[0].slice(0, 9) }) ]));
           A.FX.clic(0.8);
         });
       }
