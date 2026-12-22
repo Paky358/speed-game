@@ -1025,8 +1025,23 @@
       setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); avvisoAttivo = false; prossimoAvviso(); }, 380);
     }
   }
+  // 🤫 (21 dic 2026) NIENTE SPOILER: mentre si guarda la giornata della Mini Asta gli avvisi restano in fila e partono dal podio (.st-finita, js/games/asta.js).
+  // Chi esce prima del podio li vede appena è fuori, ma senza «hai vinto»: gli altri stanno ancora guardando
+  var fermiT = null, viaDa = 0;
+  function avvisiFermi() {
+    if (!document.querySelector(".st-rivela:not(.st-finita)")) return !!fermiT && !document.querySelector(".st-finita");
+    if (!fermiT) { viaDa = 0; fermiT = setInterval(function () {
+      if (document.querySelector(".st-rivela:not(.st-finita)")) { viaDa = 0; return; }
+      var podio = !!document.querySelector(".st-finita"); if (!podio && ++viaDa < 2) return;
+      clearInterval(fermiT); fermiT = null;
+      if (!podio) codaTrofei.forEach(function (t) { if (t.su) t.su = t.su.replace(" · hai vinto", ""); });
+      prossimoAvviso();
+    }, 700); }
+    return true;
+  }
   function prossimoAvviso() {
     if (avvisoAttivo) return;
+    if (avvisiFermi()) return;   // 🤫 (21 dic 2026) la giornata della Mini Asta: XP, livelli e trofei si vedono solo dal podio («hai vinto» prima del fischio d'inizio svelava tutto)
     if (document.querySelector(".al-esito")) return;   // ✋ (21 dic 2026) sopra i punti da allenatore: aspettano in fila, li fa partire «Avanti»
     if (!codaTrofei.length) { filaTrofei = 0; riassunto = null; return; }   // la fila è finita: la prossima riparte da 3
     avvisoAttivo = true;

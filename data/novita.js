@@ -9,6 +9,62 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 679,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: scritte intere e niente che si copre",
+    descrizione: [
+      "Durante l’asta le scritte in alto si leggono intere, e l’avviso «Ultimo duello» compare sopra senza più spostare il tabellone.",
+      "Nella giornata i nomi dei calciatori non finiscono più uno sull’altro, e «FUORIGIOCO?» non copre più i giocatori.",
+      "La squadra in trasferta ha la stessa maglia bianca sul tabellone e in campo, e il portiere tiene la stessa maglia per tutta la partita."
+    ]
+  },
+  {
+    v: 678,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: simboli tutti alti uguale",
+    descrizione: [
+      "Gol, porta inviolata, cartellini, assist e tutti gli altri simboli di bonus e malus ora hanno la stessa altezza, stanno sulla stessa linea e hanno lo stesso spazio in mezzo: accanto ai nomi, nelle pagelle, nelle rose, sul podio e nell’album.",
+      "Immagini nuove anche per la scarpetta di chi ha un calciatore in campo, la corona di chi è primo e il lucchetto della busta chiusa."
+    ]
+  },
+  {
+    v: 677,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: a posto anche quando siete in tanti",
+    descrizione: [
+      "🗳️ Quando in tanti scegliete la stessa categoria, i nomi e il titolo restano dentro la scheda: ogni nome ha la sua etichetta, e se non ci stanno tutti vedi «+3».",
+      "⚡ Coi poteri, in «A chi lo mandi?» si vedono tutti gli amici anche in 10, e la classifica di chi aspetta non viene più coperta."
+    ]
+  },
+  {
+    v: 676,
+    data: "22 dicembre 2026",
+    titolo: "🤫 Mini Asta: nessuno sa chi ha vinto prima del podio",
+    descrizione: [
+      "I punti esperienza, il livello, i trofei e le figurine arrivano dopo il podio: prima un avviso poteva far capire chi aveva vinto.",
+      "Finiti gli scambi la prima rosa della classifica si vede dopo un secondo, senza lo stadio vuoto.",
+      "Il finale è in ordine: fischio finale, il gol della giornata, le pagelle. Nel replay il nome e la frase stanno sotto il campo e non coprono più «GOL!».",
+      "Negli «ultimi secondi…» dietro il campo non si vedono più i sedili dello stadio."
+    ]
+  },
+  {
+    v: 675,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: tredici icone nuove",
+    descrizione: [
+      "Nella giornata le scritte hanno le icone nuove: il pallone con la scia per i tiri fuori, quello che sbatte sul palo, i pugni e la parata di piede del portiere, il monitor del VAR, il fischietto, il cronometro, la pausa, la bandierina del guardalinee, il razzo e la radio.",
+      "Nuovi anche la spunta verde e il diamante, pure nell’album. Le misure sono quelle di prima."
+    ]
+  },
+  {
+    v: 674,
+    data: "21 dicembre 2026",
+    titolo: "🧤 Mini Asta: guanto, rigore sbagliato e X nuovi",
+    descrizione: [
+      "Le parate e la porta inviolata persa hanno il guanto nuovo, il rigore sbagliato è un pallone con la X sopra, e gol annullato e niente rigore hanno la X nuova: nella giornata, nelle pagelle, sul podio e nell’album, alla stessa misura di prima."
+    ]
+  },
+  {
     v: 673,
     data: "21 dicembre 2026",
     titolo: "🎯 Mini Asta: il rigorista resta il più prezioso",

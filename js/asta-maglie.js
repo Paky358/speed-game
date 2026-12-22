@@ -201,6 +201,9 @@
     if (!CACHE[id]) CACHE[id] = disegna(k < 0 ? GRIGIA : DATI[A.SQUADRE[k]], "asm" + id);
     return CACHE[id];
   };
+  A.biancaSrc = function (colore) {   // la maglia bianca da trasferta, col colletto e i polsini del colore della squadra
+    var id = "b" + colore; return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: "#f4f4f4", col: { t: "tondo", c: colore }, pol: [[colore, 2.4]] }, "asb" + String(colore).replace(/\W/g, ""))));
+  };
   A.magliaSrc = function (squadra) {   // pronta per <img src> o background-image: url("...")
     var id = chiave(squadra);
     return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(A.maglia(squadra)));
