@@ -83,7 +83,7 @@
     var gq = gr.filter(function (g) { return /qwerty/i.test(g.t); })[0];
     if (!gq || gq.ids.length !== 2) no("«Qwerty» e «il qwerty» non stanno insieme");
     // Luca unisce Zorbak e Zorbak-Cola
-    if (!await W.aspetta(function () { return carta(L, "Zorbak") && carta(L, "Zorbak-Cola"); }, 4000)) no("Luca non vede le carte dei gruppi");
+    if (!await W.aspetta(function () { return L.document.querySelector(".pn-palco.gruppi .tocca") && carta(L, "Zorbak") && carta(L, "Zorbak-Cola"); }, 6000)) no("Luca non vede le carte dei gruppi");
     carta(L, "Zorbak").click(); carta(L, "Zorbak-Cola").click();
     if (!await W.aspetta(function () { return (vm(C).unioni || []).length === 1; }, 4000)) no("l'unione di Luca non arriva");
     if (!await W.aspetta(function () { return /unite da Luca/.test(T(G)); }, 4000)) no("Giulia non legge «unite da Luca» («" + T(G).slice(0, 160) + "»)");
