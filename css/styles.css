@@ -4220,6 +4220,20 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .oro.home.home-menu-sotto .ms-installa{ flex:0 0 auto; display:flex; align-items:center; min-height:44px; padding:0 14px; border:0; border-radius:99px;
   font:700 .86rem var(--o-tit); color:#fff; background:rgba(224,34,90,.18); box-shadow:inset 0 0 0 1.5px #e0225a; white-space:nowrap; }
 .oro.home .ms-installa .emo{ --emo-tinta:#fff; --emo-col:#fff; margin-right:6px; }
+/* (22 dic 2026, il Cervello: a 360 col tasto «Installa l'app» «House» andava a capo sotto l'icona) «Revel House» sempre su una riga:
+   sotto i 400 px il tasto un po' più stretto e la scritta un filo più piccola; a 412 e sul computer non cambia niente */
+@media (max-width:400px){
+  .oro.home.home-menu-sotto .home-hero{ gap:8px; }
+  .oro.home.home-menu-sotto .home-titolo{ white-space:nowrap; min-width:0; }
+  .oro.home.home-menu-sotto .home-hero:has(.ms-installa) .home-titolo{ font-size:1.45rem; }
+  .oro.home.home-menu-sotto .ms-installa{ padding:0 11px; font-size:.8rem; }
+  .oro.home .ms-installa .emo{ margin-right:5px; }
+}
+@media (max-width:345px){
+  .oro.home.home-menu-sotto .home-hero:has(.ms-installa) .home-titolo{ font-size:1.25rem; }
+  .oro.home.home-menu-sotto .ms-installa{ padding:0 10px; font-size:.74rem; }
+  .oro.home .ms-installa .emo{ margin-right:4px; }
+}
 
 /* 📦 «Arriva il gioco…»: la prima volta un gioco si scarica (js/cuore/scarica.js). Solo transform/opacity nelle animazioni */
 .schermata.arriva-gioco .contenuto{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; min-height:40vh; }
