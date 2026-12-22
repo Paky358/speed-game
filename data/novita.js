@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 695,
+    data: "22 dicembre 2026",
+    titolo: "🔥 La prima schermata si fa bella",
+    descrizione: [
+      "In cima i giochi migliori: la Mini Asta del Fanta per prima, poi Il Quiz e L'Infiltrato «🔥 Di tendenza», e Parole in Codice e Memata «✨ Novità».",
+      "Sotto ci sono anche i giochi di carte: Scopa, Scopa 2 vs 2, Scopone e Black Jack.",
+      "In fondo, «🔜 Altri giochi in arrivo»: li sistemiamo per bene e tornano uno alla volta."
+    ]
+  },
+  {
     v: 694,
     data: "22 dicembre 2026",
     titolo: "🕵️ L'Infiltrato: controllato da cima a fondo",
