@@ -864,7 +864,7 @@
       ".sc-riep{max-width:440px;margin:0 auto}",
       ".sc-rg{display:grid;grid-template-columns:1fr 31% 31%;align-items:center;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05);margin-bottom:4px;font-size:.92rem;animation:scRiga .35s ease-out backwards}",
       ".sc-rg > span:not(:first-child){text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".sc-rg.testa{background:none;font-weight:800;font-size:.8rem;padding-top:0;padding-bottom:0}",
+      ".sc-rg.testa{background:none;gap:0;font-weight:800;font-size:.8rem;padding-top:0;padding-bottom:0}",
       ".sc-rg .vinto{color:#69db7c;font-weight:900}",
       ".sc-rg .manca{font-size:.68rem;opacity:.75}",
       ".sc-piu{display:inline-block;font-size:.66rem;font-weight:900;background:#2b8a3e;color:#fff;border-radius:999px;padding:0 5px;margin-left:4px;vertical-align:1px}",
@@ -2740,6 +2740,9 @@
           pa.parentNode.removeChild(pa); return misura();
         }
         if (strada && strada.style.display !== "none") { strada.style.display = "none"; return misura(); }
+        // coi nomi lunghissimi (titolo su tre righe) via anche le righe di contorno, dall'ultima: lo storico delle coppie, le medaglie, le scope
+        var giu = sch ? [].slice.call(sch.querySelectorAll(".sp-storico, .fs-sotto")).filter(function (x) { return x.style.display !== "none"; }) : [];
+        if (giu.length) { giu[giu.length - 1].style.display = "none"; return misura(); }
       }
       var h = Math.max(30, Math.min(64, giusta)), sim = Math.min(Math.round(h * 0.95), 56), col = 25, fnt = 1.02, tf = 1;
       function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); }
@@ -2754,7 +2757,7 @@
       if (nomiT.some(lunga)) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
       if (nomiT.some(lunga)) {   // (22 dic 2026: «Mariagiovanna» sul telefono piccolo finiva tagliato: niente spazi dove andare a capo)
         testa.classList.add("fuori");
-        var esce = nomiT[1].offsetLeft + nomiT[1].offsetWidth - (box.offsetLeft + box.clientWidth + 10);   // (10 = il bordo a destra che si può usare)
+        var esce = nomiT[1].offsetLeft + nomiT[1].offsetWidth - (box.offsetLeft + box.clientWidth);
         if (esce > 0) testa.style.transform = "translateX(" + (-Math.ceil(esce)) + "px)";
       }
     }

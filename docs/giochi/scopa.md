@@ -1,5 +1,34 @@
 # 🃏 Scopa, Scopa 2 vs 2 e Scopone (id `scopa`, `scopa2v2`, `scopone`)
 
+Il tavolo, il conto a fine mano e il riepilogo sono comuni (stanno nel file della Scopa).
+
+## Decisioni già prese dal proprietario (non si toccano)
+- I tempi delle carte sono definitivi (`TEMPI` in js/games/scopa.js), panno viola e sponda di noce, al massimo 4 carte per fila in tavola.
+- Primo tocco = la carta si alza e si vede cosa prende, secondo tocco = si gioca.
+- Il conto a fine mano a passi (Carte, Denari, Settebello, Primiera, Scope; un tocco lo fa correre), poi il riepilogo a riquadri.
+
+## Partita intera di controllo (22 dic 2026, ordinata dal proprietario tramite il Cervello)
+Corretti solo difetti di come si vede:
+- **Fine partita sul telefono piccolo**: la fascia «Prova anche» tagliava i nomi e la riga «Carte»; nello Scopone l'ultima riga finiva sotto
+  il tasto. `misura()` di `fineSmazzata` si rifà quando cambia l'altezza e, se non ci si sta, toglie una cosa per volta (fascia piccola,
+  gettoni in festa, fascia, strada verso il traguardo). Le righe dei punti restano sempre intere.
+- **Niente spoiler**: «+… XP · hai vinto» aspetta la fine del conto (js/cuore/trofei.js, `prossimoAvviso`: finché c'è il tavolo `.sc-terra`);
+  nella Scopa a coppie il punteggio in alto resta quello di prima finché il conto non è finito.
+- **Nomi lunghi** nel riepilogo sempre interi (`.fs-testa.fuori`); niente rettangolo scuro dietro i tasti di fine online.
+- **«Tocca a te!» nella Scopa a coppie** restava acceso 2-4 secondi mentre giocavano gli altri (`toggle` con un valore non definito): ora si
+  accende solo al tuo turno.
+- **Ai lati dello Scopone** un nome lungo si spezzava in quattro righe («Mar/iagi/ova/nna»): resta in verticale e la cartina «ultima»
+  scende un poco. Il fumetto dell'avversario di destra non copre più il suo gettone.
+- **Scopa in tre**: i nomi in testa alla tabella finale stanno sopra i loro numeri (prima erano spostati a sinistra).
+
+## Da decidere (proposte, 22 dic 2026)
+- La Scopa in tre ha ancora il tavolo verde di prima e la tabella semplice, senza il conto a passi: portarla al tavolo viola delle altre?
+- Scopa in tre, «Pareggio!» con la coppa anche per chi è ultimo: meglio «Pareggio tra Peppe e Gina».
+- Online in due la Scopa non ha un tempo per giocare (nello Scopone e in tre dopo 60 secondi gioca il Bot).
+- Scopa 2 vs 2 online: nessun tempo per chi non gioca.
+- Primiera: nella Scopa a chi manca un seme non vale; nella Scopa a coppie e nello Scopone sì. Da rendere uguale?
+
+
 ## Studio della classificata, 22 dic: da decidere
 
 Solo carta: nel gioco non è cambiato niente. Il proprietario: «prima ne parliamo». Le scelte segnate ✅ sono consigli, non decisioni.
@@ -110,4 +139,15 @@ Letto nel codice, non provato. Il punteggio di ognuno sta in un posto solo per t
 5. **Gradini**: coi nomi delle carte, dal Due al Settebello, o gli stessi degli Allenatori?
 6. **Chi esce in 2**: dopo 60 secondi l'altro ha vinto coi punti pieni, va bene?
 
-I conti: `D:/SG-scopa-classificata/` (`durata.js`, `durata.txt`, `punti.js`, `punti.txt`; nel file dei punti la strada C qui sopra si chiama «D»). Manca la lista della chat «balla-ripasso» su cosa stonerebbe in classificata: si aggiunge quando arriva.
+I conti: `D:/SG-scopa-classificata/` (`durata.js`, `durata.txt`, `punti.js`, `punti.txt`; nel file dei punti la strada C qui sopra si chiama «D»).
+
+### Cosa stonerebbe in classificata, visto giocando le partite di controllo (22 dic 2026)
+- **Chi esce in 2**: l'altro legge «ha lasciato la partita. Se rientra, si riprende da qui» e ha solo «Chiudi la partita»: niente tempo, niente vittoria da sola.
+- **Chi non gioca**: in 2 e nel 2 vs 2 si aspetta senza fine. Nello Scopone dopo 60 secondi si va avanti (provato), ma un minuto fermi è lungo.
+- **Il Bot al posto di chi esce** (2 vs 2, Scopone): entra subito, bravura media, e chi esce può tornare al suo posto col link (provato). La coppia però è cambiata a metà.
+- **Pareggi**: «Una mano» può finire pari; a punti, se si arriva pari oltre il traguardo, si gioca un'altra mano.
+- **Punti da raggiungere**: li sceglie chi apre (una mano, 7, 11, 21 o da 1 a 99): in classificata deve essere uno solo.
+- **Primiera**: nella Scopa chi non ha un seme non la vince, nel 2 vs 2 e nello Scopone conta solo la somma: due regole diverse per una classifica sola.
+- **Chi ospita tiene la partita sul suo telefono**: se ricarica torna in circa un secondo (provato), se sparisce in 2 la partita si ferma.
+- **Il conto a fine mano** dura circa 20 secondi e chi vince o perde lo vede solo lì: bello con gli amici, lungo se ripetuto con sconosciuti.
+- **Messaggi e reazioni**: con sconosciuti servono solo frasi pronte.
