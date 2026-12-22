@@ -49,3 +49,12 @@ Il proprietario, dal Cervello: «Mi piacciono questi miglioramenti che vuoi appo
   - le balle date a chi ha toccato il tasto (la scelta e quella scartata) non tornano in tavola come balle della redazione. Se nessuno lo tocca restano alla redazione;
   - online le balle partono solo quando si tocca il tasto, solo per quel telefono (`aiuto` → messaggio privato). Nella foto c'è solo chi può chiedere l'aiuto (`o.aiuto`).
 - Restano **NO**: la foto della serata da mandare e i punti alla redazione.
+
+## 🔎 La partita intera di controllo prima di TikTok (22 dic 2026)
+Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono in 3 e 4, a 360x640 e 412x915.
+- **Misure uguali in pochi e in tanti** (regola del 21 dic): sul telefono risposte da votare, prima pagina e classifica fra un round e l'altro hanno sempre la misura della partita in 8 (`CSS_TEL`; classe `tanti` sempre sul telefono). Sul computer niente è cambiato.
+- **Il timbro coi nomi lunghi** sta su una riga ed è meno inclinato (6 gradi). Se «Balla di …» supera 27 caratteri dice solo «Balla!»: i nomi sono già sotto, in «L'ha scritta».
+- **Stesso telefono**: il posto del tasto in basso è sempre riservato (classe `bc-loc`), quindi notizia e risposte non saltano più quando il tasto arriva; gli annunci stanno in quel posto. In partita ci sono i gettoni scelti in «Prepariamo la partita» (`cuore.prepara.gettoneDi`).
+- **La verità non si riconosce dalla maiuscola**: l'articolo davanti diventa minuscolo per tutte le risposte (`minuscoli`), tranne quando le balle della redazione sono titoli.
+- «(tu)» e «(uscito)» non si tagliano mai: si accorcia il nome. La virgola dopo un pezzo mancante non va a capo da sola.
+- **Da far decidere al proprietario**: circa 30 notizie dove la verità si riconosce dalla forma; il podio seguito da una seconda classifica quasi uguale; i 10 secondi di classifica se nessuno tocca «Avanti»; la grandezza delle risposte allo svelamento sui telefoni alti (uguale in 3 e in 8).

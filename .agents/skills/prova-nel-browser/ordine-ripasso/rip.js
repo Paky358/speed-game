@@ -73,7 +73,21 @@
     var HOST = o.host || "Paky", T0 = Date.now(), nf = 0, xFoto = 0, hostNome = HOST, C = null, morto = {}, giocano = [];
     function ts() { return +((Date.now() - T0) / 1000).toFixed(1); }
     function nota(s) { W.__ripNote.push(ts() + " s · " + s); console.log("[pf] " + run + " " + ts() + "s " + s); }
-    function V() { return (C && A.vm(C)) || {}; }
+    // (22 dic) gli ospiti hanno un nome a caso: nella foto li chiamo col nome del loro telefono (W.__ripAlias[nome vero] = telefono)
+    var alias = W.__ripAlias = {}, visto = W.__ripVisto = {};
+    function V() {
+      var v = (C && A.vm(C)) || {}; if (!Object.keys(alias).length || !v.players) return v;
+      return Object.assign({}, v, { players: v.players.map(function (p) { return alias[p.nome] ? Object.assign({}, p, { nome: alias[p.nome] }) : p; }) });
+    }
+    async function entraOspite(nome, w) {   // «Come ti chiami?» → «▶ Gioca» (nome a caso, o o.nomiOspiti[telefono])
+      if (!await W.aspetta(function () { return w.document.querySelector(".bp-come .bp-gioca, .bp-come .btn-primario"); }, 12000)) no(nome + ": niente «Come ti chiami?»");
+      metti(nome); await W.dorme(600);
+      var campo = w.document.querySelector(".bp-come .bp-ing-nome"), vuole = o.nomiOspiti && o.nomiOspiti[nome];
+      if (vuole) { campo.value = vuole; campo.dispatchEvent(new w.Event("input", { bubbles: true })); }
+      alias[campo.value.trim()] = nome; nota(nome + " è l'ospite «" + campo.value + "»");
+      await foto(nome, "ospite-come-ti-chiami");
+      w.document.querySelector(".bp-come .bp-gioca, .bp-come .btn-primario").click(); await W.dorme(900); await foto(nome, "ospite-dopo-gioca");
+    }
     var posX = {};
     function metti(nome) { var m = misure[nome] || misure["*"]; if (!m) return; if (posX[nome] == null) { posX[nome] = xFoto; xFoto += m[0] + 16; } W.misuraTel(nome, m[0], m[1], posX[nome]); }
     function chiDi(nome) { return ((V().players || []).filter(function (p) { return p.nome === nome; }))[0] || null; }
@@ -90,10 +104,10 @@
       } catch (e) {}
     }
     async function apri(nome, opz) {
-      var mie = o.mie && o.mie[nome];
+      var mie = o.mie && o.mie[nome], osp = (o.ospiti || []).indexOf(nome) >= 0; if (osp) opz = Object.assign({}, opz || {}, { profilo: false });
       var w = await W.apriTel(nome, Object.assign({ x: 3000 }, opz || {}, mie ? { prima: function (ww) { try { var pr = (opz && opz.prima); if (pr) pr(ww); } catch (e) {} } } : {}));
       if (mie) { try { w.SG.salvaListaProfilo("ordine", mie); } catch (e) { nota("parole di " + nome + " non salvate: " + e.message); } }
-      metti(nome); spia(nome); return w;
+      metti(nome); spia(nome); if (osp && !Object.keys(alias).some(function (k) { return alias[k] === nome; })) await entraOspite(nome, w); return w;
     }
     function ruoloDi(nome, v) {
       var p = chiDi(nome); if (!p || v.fase !== "gioco") return v.fase === "fine" ? "fine" : "guarda";
@@ -134,6 +148,7 @@
     await W.dorme(1500);
     for (var j = 0; j < fotoDi.length; j++) if (W.finestra(fotoDi[j])) await foto(fotoDi[j], "saletta");
     if (o.soloSaletta) return "solo saletta: " + fotoDi.length + " foto";
+    if (o.vsBotTasto) { var bb = bottone(wP, /contro il Bot/); if (bb) { bb.click(); await W.dorme(1200); for (j = 0; j < fotoDi.length; j++) await foto(fotoDi[j], "saletta-bot"); } else nota("⚠️ niente tasto «contro il Bot»"); }
     var tC = Date.now();
     if (!await W.aspetta(function () { return W.clicca(wP, /Comincia/); }, 8000)) no("niente «Comincia»");
     if (!await W.aspetta(function () { return V().fase === "gioco" && V().tab; }, 20000)) no("la partita non comincia (" + V().fase + ")");
@@ -154,13 +169,22 @@
       if (key !== ultF) { ultF = key; W.__ripFasi.push({ t: ts(), f: f, turno: v.turno, nt: v.nt || 0, ind: v.indizio ? v.indizio.parola + " " + v.indizio.n : null, girate: v.girate }); }
       // ⚠️ spoiler: i colori delle carte coperte nella foto per tutti (prima della fine)
       if (v.fase === "gioco" && v.tab && v.tab.some(function (c) { return !c.g && c.c != null; }) && W.__ripNote.indexOf("SPOILER colori") < 0) { W.__ripNote.push("SPOILER colori"); nota("⚠️ SPOILER: colori di carte coperte nella foto per tutti"); }
+      if (v.fase === "gioco" && v.tab) giocano.forEach(function (n) {
+        var w = W.finestra(n); if (!w || !w.document || morto[n]) return;
+        var p = chiDi(n), capo = p && v.capo && v.capo.indexOf(p.id) >= 0;
+        [].forEach.call(carte(w), function (b, i) {
+          var g = / g(\s|$)/.test(" " + b.className);
+          if (g) { var k = v.tab[i].w; visto[k] = visto[k] || {}; if (visto[k][n] == null) visto[k][n] = Date.now() - T0; }
+          else if (!capo && p && !p.gu && / c(\d|n|x)(\s|$)/.test(" " + b.className) && !visto["!" + n]) { visto["!" + n] = 1; nota("⚠️ SPOILER nella pagina di " + n + ": " + v.tab[i].w + " è «" + b.className + "»"); }
+        });
+      });
       if (++giro % 2) return;
       giocano.forEach(function (n) {
         var w = W.finestra(n); if (!w || !w.document || morto[n]) return;
         var s = ruoloDi(n, v), a = W.__ripAtt[n] = W.__ripAtt[n] || {};
         a[s] = (a[s] || 0) + 1;
       });
-    }, 125);
+    }, o.passo || 125);
 
     // ================= le foto a ogni cambio di schermata =================
     var fk = {}, fFatte = {};
@@ -168,7 +192,7 @@
       var v = V(), w = W.finestra(n), x = "";
       try { var c = w.document.querySelector(".or-cart.su"); x = c ? "cartello-" + (c.textContent.match(/[A-Za-zÀ-ù]+/) || [""])[0].slice(0, 8) : ""; if (w.document.querySelector(".conferma-sfondo")) x += "domanda"; if (w.document.querySelector(".or-scrive")) x += "tastiera"; } catch (e) {}
       var p = chiDi(n), mio = p && p.team === v.turno ? "mio" : "altro";
-      return [passoDi(v), ruoloDi(n, v), mio, x].join("|");
+      return [o.denso && (v.nt || 0) < o.denso ? "t" + (v.nt || 0) + "g" + (v.girate || 0) : "", passoDi(v), ruoloDi(n, v), mio, x].join("|");
     }
     async function fotoCambi() {
       for (var i = 0; i < fotoDi.length; i++) {
@@ -324,11 +348,30 @@
     for (var z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "fine");
     await W.dorme(4000);
     for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "fine-dopo");
+    if (o.dopoFine) {
+      var wh = W.finestra(hostNome), tastiF = [].filter.call(wh.document.querySelectorAll("button"), vis).map(function (b) { return b.textContent.trim(); }); nota("tasti a fine partita (" + hostNome + "): " + tastiF.join(" · "));
+      for (z = 0; z < fotoDi.length; z++) {
+        var wz = W.finestra(fotoDi[z]), bz = bottone(wz, /Cosa intendevi/);
+        if (bz) { bz.click(); await W.dorme(900); await foto(fotoDi[z], "cosa-intendevi"); var bc2 = bottone(wz, /Chiudi|✕|Avanti|Torna/); if (bc2) { bc2.click(); await W.dorme(500); } }
+      }
+      var tabPrima = (V().tab || []).map(function (c) { return c.w; }), br = bottone(wh, /Rivincita|Altra partita|Nuova partita/);
+      nota("rivincita: tasto «" + (br ? br.textContent.trim() : "non trovato") + "»");
+      if (br) {
+        var tV = Date.now(); br.click(); await W.dorme(1200);
+        for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "rivincita-1");
+        var b2 = bottone(wh, /Comincia|Stessi capi|Cambi/); if (V().fase !== "gioco" && b2) { b2.click(); }
+        if (await W.aspetta(function () { return V().fase === "gioco" && V().tab && V().tab[0].w !== tabPrima[0]; }, 15000)) {
+          var tab2 = V().tab.map(function (c) { return c.w; }); nota("seconda partita dopo " + ((Date.now() - tV) / 1000).toFixed(1) + " s; parole ripetute: " + (tab2.filter(function (w) { return tabPrima.indexOf(w) >= 0; }).join(", ") || "nessuna"));
+          await W.dorme(700); for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "rivincita-inizio");
+          await W.dorme(5000); for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "rivincita-tabellone");
+        } else { nota("⚠️ la seconda partita non parte"); for (z = 0; z < fotoDi.length; z++) await foto(fotoDi[z], "rivincita-ferma"); }
+      }
+    }
     clearInterval(idF);
     var vf = V(), viste = {};
     giocano.concat(fotoDi).forEach(function (n) { try { viste[n] = Object.keys(JSON.parse(((W.BR.mem[n] || {}).l || {})["sg-ordine-uscite"] || "{}")).length; } catch (e) {} });
-    W.__pfLog.push({ run: run, fasi: W.__ripFasi, att: W.__ripAtt, guai: W.__ripGuai, note: W.__ripNote, vib: W.__ripVib, flash: W.__ripFlash, carta: W.__ripCarta, viste: viste, totale: fineT, tab: vf.tab ? vf.tab.map(function (c) { return c.w; }) : null, fineCome: vf.fineCome || null, vince: vf.vince, errori: W.erroriTel() });
-    if (vf.fase !== "fine") no("la partita non arriva alla fine (fase " + vf.fase + ")");
+    W.__pfLog.push({ run: run, fasi: W.__ripFasi, att: W.__ripAtt, guai: W.__ripGuai, note: W.__ripNote, vib: W.__ripVib, flash: W.__ripFlash, carta: W.__ripCarta, viste: viste, totale: fineT, tab: vf.tab ? vf.tab.map(function (c) { return c.w; }) : null, fineCome: vf.fineCome || null, vince: vf.vince, visto: visto, errori: W.erroriTel() });
+    if (vf.fase !== "fine" && !o.dopoFine) no("la partita non arriva alla fine (fase " + vf.fase + ")");
     return nf + " foto · " + fineT + " s · vince " + vf.vince + " (" + JSON.stringify(vf.fineCome || {}).slice(0, 80) + ") · " + (W.erroriTel().length ? "ERRORI: " + W.erroriTel().slice(0, 4).join(" / ") : "nessun errore");
   } });
 })();
