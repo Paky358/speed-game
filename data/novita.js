@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 691,
+    data: "22 dicembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",
+    descrizione: [
+      "Sullo stesso telefono, a squadre, alla fine si legge chi ha vinto.",
+      "In 2 o in 3 l'avviso all'inizio non copre più i punteggi e l'orologio.",
+      "A squadre i nomi sotto i punti si vedono interi in altezza, e a pari merito nessuno viene preso in giro con «Fuori frequenza»."
+    ]
+  },
+  {
     v: 690,
     data: "22 dicembre 2026",
     titolo: "☝️ Una parola sola: indizi che si leggono sempre bene",
