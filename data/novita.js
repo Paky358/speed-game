@@ -17,6 +17,9 @@ window.SG_NOVITA = [
       "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
       "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
       "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
     v: 688,
     data: "22 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
