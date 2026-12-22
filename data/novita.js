@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 677,
+    v: 678,
     data: "22 dicembre 2026",
     titolo: "👤 Il tuo nome c'è subito",
     descrizione: [
@@ -18,6 +18,15 @@ window.SG_NOVITA = [
       "La prima schermata di chi arriva è più ordinata: «Come ti chiami?» sta su una riga anche sui telefoni piccoli.",
       "Negli scambi i nomi lunghi dei calciatori si leggono interi, sul podio niente si copre più e, a rosa piena, l'asta ti dice che la tua rosa è completa.",
       "Quando esci da un gioco torni ai giochi subito, senza lo schermo scuro."
+    ]
+  },
+  {
+    v: 677,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: a posto anche quando siete in tanti",
+    descrizione: [
+      "🗳️ Quando in tanti scegliete la stessa categoria, i nomi e il titolo restano dentro la scheda: ogni nome ha la sua etichetta, e se non ci stanno tutti vedi «+3».",
+      "⚡ Coi poteri, in «A chi lo mandi?» si vedono tutti gli amici anche in 10, e la classifica di chi aspetta non viene più coperta."
     ]
   },
   {
