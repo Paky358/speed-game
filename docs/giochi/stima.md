@@ -29,8 +29,8 @@ La freccia sulla scala che va da 1 a 10.000.000 (`creaInput`): si trascina, si f
 la stessa scala da 0 a 100%, senza lente. Online allo scadere vale la stima che c'è (se si è toccata la scala).
 
 ## Le domande
-- Vere: domanda, risposta INTERA, unità, curiosità «Lo sapevi?», DUE fonti indipendenti d'accordo (Wikipedia conta una), mai anni né
-  percentuali come risposta, niente morti, guerre, politica, religione, soldi di persone vere. Regole per chi le scrive:
+- Vere: domanda, risposta INTERA, unità, curiosità «Lo sapevi?», DUE fonti indipendenti d'accordo (Wikipedia conta una), mai anni
+  (e, fino al 22 dic 2026, mai percentuali) come risposta, niente morti, guerre, politica, religione, soldi di persone vere. Regole per chi le scrive:
   `D:/SG-stima-prove/domande/ISTRUZIONI.md`. Memoria delle uscite sul telefono di chi tiene la partita (`sg-stima-uscite`): prima le
   mai uscite, mai due della stessa categoria di fila; quando finiscono, le uscite da più tempo.
 - Quante (5 dic 2026): **303 vere** e 137 sul gruppo. Scritte da aiutanti Sonnet con le ricerche, ognuna con due fonti, rilette da un critico
@@ -167,3 +167,29 @@ Accesa per tutti: `GRAFICA = "B"` in js/games/stima.js ("oggi" = com'era; per le
 
 ## 👀 Visibile a tutti (6 dic 2026, novità v537, il proprietario tramite il Cervello)
 - Fuori da `GIOCHI_NASCOSTI` (js/core.js) insieme al Quiz; pagina per Google revelhouse.it/giochi/indovina-il-numero/ (testo in `.agents/skills/pagine-google/testi-quiz.js`). Prove: stima-b1 vuole la tessera anche per chi non è IL PAPPONE; stima-b4 riscritta (i trofei si vedono a tutti); qv1 e qv2 in `prova-nel-browser/visibili/prove.js` (tessera, «Come giocate?», Sala, «Chi gioca?», «Scegliamo insieme», trofei).
+
+## 🔄 Il giro 4 delle domande, le percentuali, il calcio e le fiche da 4 in su (21-22 dic 2026, il proprietario tramite il Cervello)
+Il proprietario: «quel gioco è veramente noioso ogni volta che lo gioco», «le domande sono troppo scontate», «quelle interessanti sulle
+curiosità non mi sono mai uscite», «magari potremmo fare domande anche inerenti alle percentuali»; sul lavoro pronto: «le idee mi piacciono».
+- **Le domande vere sono 356**: 222 tenute dal ripasso delle 284 (11 riscritte), 66 percentuali sugli italiani, 68 di calcio. Le 62 scartate
+  (compiti di scienze, misure secche, doppioni) stanno con il motivo in `D:/SG-stima-prove/domande/giro4/ripasso/scartate.md`. Tutto il
+  lavoro in `D:/SG-stima-prove/domande/giro4/` (LEGGIMI): `node giro4/unisci4.js` e poi `node fai-dati.js critica/vere-tutte.jsonl`.
+- **Cade la vecchia regola «mai percentuali come risposta»** (22 dic 2026): le percentuali vere si fanno, sempre «quanti … su 100», su cose di tutti
+  i giorni. Bastano DUE pagine d'accordo o UNA ufficiale (Istat, Istituto Superiore di Sanità): 28 hanno solo quella ufficiale. Restano tutte le altre
+  regole. Anche il calcio (prima tolto come «sport da tifosi») ora c'è, da numeri chiusi e per chi fa il fantacalcio.
+- **La percentuale vera sullo schermo**: campo `p` nei dati e nella foto; la colonna va dritta da 0 a 100 (`scalaDi`, la stessa delle domande su
+  di noi ma senza il segno %, perché la domanda dice «su 100»), dal tocco vuoto parte da 50; 🎯 Centro entro **1 punto** (`tolleranza`).
+- **I temi** (`c`): uno per domanda, col suo colore e la sua emoji 3D; nuovi 🦁 Animali, ⚽ Calcio, 🛵 Gli italiani; 🌿 Natura e 🏅 Sport hanno cambiato
+  emoji. La scelta dei temi nelle regole della partita NON c'è (non decisa).
+- **⭐ Il sorteggio sa quali sono belle**: ogni domanda ha un voto (`v`: 3 bella, 2 buona, 1 passabile; oggi 104, 193, 59). Due posti su tre vanno alle
+  belle (sempre la prima e l'ultima), le passabili escono di rado (`RARA`); mai due dello stesso tema di fila e al massimo due dello stesso
+  tema (tre in 10 domande). Le regole delle già viste restano: prima le mai viste da nessuno, poi quelle viste solo dagli amici, poi le più
+  vecchie. Sullo stesso telefono le belle bastano per circa 21 partite da 7. Prova veloce: `node giro4/simula.js <cartella del gioco>`.
+- **Una domanda è «vista» solo quando compare** (`segnaVista`, su ogni telefono, anche sullo stesso telefono): prima chi ospitava le segnava tutte
+  all'inizio, e uscendo alla 2ª si bruciavano anche le altre.
+- **I tempi**: 35 secondi per stimare («portiamoli a 35»), 15 per puntare.
+- **Le fiche solo da 4 in su** («toglile a 2 e 3 giocatori»; `MIN_FICHE`): in 2 e in 3 dalla stima si passa subito al numero vero, senza quote. Conta
+  chi c'è a quella domanda: se si diventa 4 a metà partita, dalla domanda dopo si punta. I trofei delle fiche dicono «si punta da 4 in su».
+- **Da decidere (proposta, non fatta)**: in 2 e in 3 senza fiche capita il pari al primo posto (simulato: in 2 circa 12 partite da 7 su 100, in 3 circa 14). In 3
+  +150 al secondo più vicino lo dimezza (7 su 100) e nessuno resta a zero; in 2 si potrebbe fare una domanda di spareggio.
+Prove: stima-b1, b3, b7, b9 aggiornate, **stima-b11** nuova (in 2: percentuale vera, 35 s, niente fiche, viste solo quando compaiono). Foto in 2: `stima/foto.js --due`.

@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 680,
+    data: "22 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",
+    descrizione: [
+      "🛵 «Quanti italiani su 100 dormono col loro animale nel letto?»: arrivano 66 domande sulle abitudini degli italiani, con la colonna da 0 a 100.",
+      "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
+      "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
+      "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
     v: 679,
     data: "22 dicembre 2026",
     titolo: "⚽ Mini Asta: scritte intere e niente che si copre",
