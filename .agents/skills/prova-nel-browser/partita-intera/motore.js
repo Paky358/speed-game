@@ -23,7 +23,7 @@ async function giro(nome, fn) {
   const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--disable-gpu", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"] });
   let finito = false;
   try {
-    const page = await (await browser.newContext({ viewport: { width: 1560, height: 920 }, deviceScaleFactor: 1.5, serviceWorkers: "block" })).newPage();
+    const page = await (await browser.newContext({ viewport: { width: (G.telefoni || 4) > 4 ? 2340 : 1560, height: 920 }, deviceScaleFactor: 1.5, serviceWorkers: "block" })).newPage();
     page.on("pageerror", e => scrivi("❗ errore pagina: " + e.message));
     page.on("console", m => { if (m.type() === "error" && !/vibrate|favicon/.test(m.text())) scrivi("❗ console: " + m.text().slice(0, 200)); });
     await page.goto(BASE + "/sw.js", { waitUntil: "load" });
@@ -59,16 +59,16 @@ async function giro(nome, fn) {
     let nf = 0, occupato = Promise.resolve(); const giaDetto = {};
     const M = {
       page, ev, dorme, scrivi, tel, DOVE,
-      // apre un telefono al posto k (0 e 2 grandi 412x915, 1 e 3 piccoli 360x640)
+      // apre un telefono al posto k (0, 2 e 4 grandi 412x915, 1, 3 e 5 piccoli 360x640; fino a 6 se il gioco ha «telefoni: 6»)
       apri: async (n, k, opz, primaSrc) => {
-        const x = [0, 416, 780, 1196][k], big = k % 2 === 0;
+        const x = [0, 416, 780, 1196, 1560, 1976][k], big = k % 2 === 0;
         await ev(async ([n, opz, src, x, L, H]) => { if (src) opz.prima = (0, eval)("(" + src + ")"); opz.x = x; opz.spiega = true; opz.senzaVecchiaSala = true; const p = window.apriTel(n, opz), f = document.getElementById("tel-" + n); Object.assign(f.style, { transform: "none", width: L + "px", height: H + "px", left: x + "px" }); await p; }, [n, opz || {}, primaSrc && primaSrc.toString(), x, big ? 412 : 360, big ? 915 : 640]);
         if (!tel[k]) tel[k] = n; scrivi("📱 si apre " + n + " (" + (big ? "412x915" : "360x640") + ")");
       },
       // la foto: coppie di telefoni (A = 0 e 1, B = 2 e 3)
       foto: (nome, quali) => (occupato = occupato.then(async () => {
         const k = String(++nf).padStart(3, "0");
-        for (const c of (quali || "AB")) { const i = c === "A" ? 0 : 2; if (!tel[i] && !tel[i + 1]) continue; await page.screenshot({ path: path.join(DOVE, k + c + "-" + sec() + "-" + nome + ".jpg"), type: "jpeg", quality: 82, clip: { x: i ? 780 : 0, y: 0, width: i ? 776 : 776, height: 916 } }); }
+        for (const c of (quali || "ABC")) { const i = "ABC".indexOf(c) * 2; if (!tel[i] && !tel[i + 1]) continue; await page.screenshot({ path: path.join(DOVE, k + c + "-" + sec() + "-" + nome + ".jpg"), type: "jpeg", quality: 82, clip: { x: i * 390, y: 0, width: 776, height: 916 } }); }
         for (const n of tel) if (n) for (const g of await guai(n)) { const z = n + g.replace(/\d+/g, "#"); if (giaDetto[z]) continue; giaDetto[z] = 1; scrivi("⚠️ foto " + k + " " + n + ": " + g); }
       }).catch(e => scrivi("foto: " + e.message.slice(0, 100)))),
       // («indietro» in un telefono muove la cronologia di tutti e quattro: la conferma può uscire anche sugli altri)

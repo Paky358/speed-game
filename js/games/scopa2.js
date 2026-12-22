@@ -413,6 +413,8 @@
         var v2 = {}; for (var k in vm) v2[k] = vm[k];
         v2.fase = "gioco"; v2.turno = -1; v2.mano = [];
         if (!vm.presa) { v2.tavolo = vm.resti ? vm.resti.carte : []; }
+        // (22 dic 2026) il punteggio in alto resta quello di prima finché non finisce il conto: se no svelava com'era andata la mano
+        var uR = vm.ultimoRound; if (uR && uR.tot && uR.punti) v2.punti = { mia: uR.tot[0] - uR.punti[0], altra: uR.tot[1] - uR.punti[1] };
         Cl._fino = Date.now() + (vm.presa ? C().presaMs(vm.presa) + 100 : C().TEMPI.cade + 300);   // (7 dic 2026, più calma: prima 1.500, 1.150 e 900)
         Cl.vm = v2; Cl.disegna();
         Cl._pend = setTimeout(function () { Cl._pend = null; Cl.vm = vm; Cl.disegna(); }, Cl._fino - Date.now());
@@ -857,7 +859,7 @@
     var tocca0 = vm.spett && vm.turno === io && vm.fase === "gioco" && !vm.presa;
     var tTxt = vm.spett ? "Tocca a " + String(vm.nomi[io] || "").slice(0, 12) : "Tocca a te!";
     if (mont.tocca.textContent !== tTxt) mont.tocca.textContent = tTxt;
-    mont.box.classList.toggle("tuo", mioTurno || tocca0);
+    mont.box.classList.toggle("tuo", !!(mioTurno || tocca0));   // (22 dic 2026: tocca0 poteva essere «undefined» e toggle accendeva e spegneva a caso: «Tocca a te!» mentre giocavano gli altri)
     mont.mensola.classList.toggle("tuo", mioTurno);
 
     // ---- il tavolo: le carte restano dove arrivano finché non vengono prese ----
