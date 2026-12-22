@@ -1463,6 +1463,9 @@
         var sx0 = (sfR0.righe || []).filter(function (x) { return x.id === p.id; })[0];
         if (sx0 && sx0.pt) mw = Math.max(fmtN(p.punti).length, conSegno(sx0.pt).length + 0.8) + 0.3 + "ch";
       }
+      // (22 dic 2026: la bolla dei punti si toglie finita la rivelazione. Restava «su» e ripartiva da capo quando i punteggi, nascosti nella
+      //  schermata dei poteri, tornavano: alla domanda dopo si rivedeva «+380» di prima, sopra i nomi)
+      if (vm.passo !== "risultato" && !sfR0) c.bolla.classList.remove("su");
       if (c.pt.style.minWidth !== mw) { c.pt.style.minWidth = mw; c.pt.style.textAlign = mw ? "right" : ""; }
       c.pt.classList.toggle("neg", punti < 0);
       c.box.classList.toggle("io", p.id === cb.myId);
@@ -2518,6 +2521,9 @@
     else if (mia === ris.g) { es = mioV ? "✅ Giusta! " + conSegno(n - mioV) + " · ⚡ più veloce " + conSegno(mioV) : "✅ Giusta! " + conSegno(n) + (D.velNomi ? " · " + D.velNomi : ""); v.esito.className = "quiz-esito si"; }
     else { es = "❌ Sbagliata: " + conSegno(n) + (D.velNomi ? " · " + D.velNomi : ""); v.esito.className = "quiz-esito no"; }
     v.esito.textContent = es;
+    // (22 dic 2026: a 360 px col nome lungo del più veloce andava a capo, sopra la domanda e la prima risposta: il nome allora si toglie, il suo ⚡
+    //  è già accanto a lui sulla risposta)
+    if (D.velNomi && v.esito.scrollWidth > v.esito.clientWidth + 1) v.esito.textContent = es.replace(" · " + D.velNomi, "");
     chips(ui, vm, cb);   // (adesso i punti in alto cambiano, con la bolla)
   }
   function attesaRipresa(ui, vm) {
@@ -3048,7 +3054,7 @@
     box.appendChild(manoMuta(ui));
   }
   function manoMuta(ui) {
-    var el = ui.el, row = el("div", { class: "quiz-carte muta" });
+    var el = ui.el, row = el("div", { class: "quiz-carte muta" + (MIA.mano.length > 5 ? " due" : "") });   // (22 dic 2026: con 8 poteri in fila i nomi si montavano uno sull'altro, «GiostraGhiaccio»: due file da 4)
     MIA.mano.forEach(function (tp) { row.appendChild(el("span", { class: "quiz-carta" }, [icoP(el, tp), el("span", { text: MALUS[tp].nome })])); });
     return row;
   }
@@ -3202,6 +3208,12 @@
     mezzo.appendChild(g);
     mezzo.appendChild(el("button", { class: "quiz-pindietro", text: "‹ Indietro", onclick: function () { ui.selP = null; aggiornaPot(ui, ui.vm, ui.cb); } }));
     v.scelta.appendChild(mezzo);
+    // (22 dic 2026) solo il nome con una parola più larga del riquadro si fa appena più piccolo, invece di spezzarsi («Mariantoniet-ta B»)
+    [].forEach.call(g.querySelectorAll(".nm"), function (n) {
+      n.style.overflowWrap = "normal";
+      for (var px = parseFloat(getComputedStyle(n).fontSize); n.scrollWidth > n.clientWidth + 1 && px > 11.5; ) { px -= 0.5; n.style.fontSize = px + "px"; }
+      if (n.scrollWidth > n.clientWidth + 1) n.style.overflowWrap = "";
+    });
   }
   function gettone(box, om, nome) {
     if (om && window.SGOmino) { try { box.innerHTML = SGOmino.svg(om, { quadrato: true }); return; } catch (e) {} }
@@ -3418,6 +3430,9 @@
       if (!targa) s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     }
     t.mostra(s);
+    function scorre() { if (s.isConnected) s.classList.toggle("scorre", s.getBoundingClientRect().height > window.innerHeight + 2 || s.scrollHeight > s.clientHeight + 2); }
+    scorre();
+    if (window.ResizeObserver) { var ro = new ResizeObserver(scorre); ro.observe(s); ro.observe(s._piede); }
     return s;
   }
   function errore(t, testo) {
@@ -3454,6 +3469,8 @@
       ".quiz-wm{position:absolute;right:-34px;top:96px;width:200px;height:200px;opacity:.2;transform:rotate(-12deg);object-fit:contain;font-size:160px;line-height:200px;text-align:center;transition:opacity .6s}",
       ".quiz-scena[data-v=arg] .quiz-wm{opacity:0}",   // (nell'annuncio l'emoji è già grande in mezzo)
       ".quiz-emo{display:inline-block;line-height:1}",
+      // (22 dic 2026) le note e le impronte sono quasi nere: sul fondo scuro non si vedevano, qui si schiariscono
+      ".quiz-scena img[src*='/1f3b6.'],.quiz-scena img[src*='/1f43e.']{filter:brightness(2.6)}",
       ".quiz-barra{display:flex;align-items:center;gap:10px;flex:none}",
       ".quiz-esci{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(6,7,18,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer}",
       ".quiz-info{flex:1 1 auto;min-width:0;font-weight:800;font-size:.9rem;line-height:1.2;color:#e6e8f5}",
@@ -3544,7 +3561,7 @@
       ".quiz-riga.preso .quiz-pt{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}.quiz-riga.preso .quiz-rok{display:block;font-weight:900;font-size:1.7rem;color:#3ee0a8}.quiz-riga.preso .quiz-rfr{display:none}",
       ".quiz-riga.zero .quiz-pt{color:#8a90ad;text-shadow:none}",
       ".quiz-riga.fretta{border-color:rgba(255,59,92,.85);box-shadow:inset 0 0 14px rgba(0,0,0,.7),0 0 18px rgba(255,59,92,.35),0 4px 0 rgba(0,0,0,.4)}.quiz-riga.preso{border-color:rgba(62,224,168,.8)}.quiz-riga.zero{border-color:rgba(160,166,196,.45)}",
-      ".quiz-esito{flex:none;height:28px;display:none;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem}",
+      ".quiz-esito{flex:none;height:28px;display:none;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;white-space:nowrap}",
       ".quiz-esito.si{color:#3ee0a8}.quiz-esito.no{color:#ff6b86}.quiz-esito.zero{color:#cdd1e6}",
       ".quiz-tiri{flex:none;display:none;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:.76rem;font-weight:800;color:#d6d9ea}",
       ".quiz-tiri .t{display:inline-flex;align-items:center;gap:4px}.quiz-tiri img,.quiz-tiri .quiz-emo{width:16px;height:16px;font-size:13px}",
@@ -3625,13 +3642,14 @@
       ".quiz-vtit{font-size:.82rem;font-weight:700;color:#cdd1e6;text-align:center;line-height:1.25}.quiz-vtit b{color:#fff}.quiz-vtit img,.quiz-vtit .quiz-emo{width:18px;height:18px;font-size:15px;vertical-align:-4px}",
       ".quiz-carte{display:flex;gap:6px;justify-content:center}",
       ".quiz-carta{flex:1 1 0;max-width:118px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border-radius:14px;border:1.5px solid rgba(224,34,90,.6);background:rgba(224,34,90,.16);color:#fff;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer;line-height:1.1}",
+      ".quiz-carte.due{display:grid;grid-template-columns:repeat(4,1fr)}.quiz-carte.due .quiz-carta{max-width:none;text-align:center}",
       ".quiz-carta img,.quiz-carta .quiz-emo{width:28px;height:28px;font-size:23px;flex:none}",
       ".quiz-carte.muta .quiz-carta{opacity:.55;cursor:default;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}",
       ".quiz-bers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}",
       ".quiz-ber{padding:8px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}",
       ".quiz-ber.no{padding:8px 12px;color:#cdd1e6}",
       ".quiz-ber:disabled{opacity:.4;cursor:default}",
-      ".quiz-vnota{font-size:.88rem;font-weight:700;color:#e6e8f5;text-align:center;line-height:1.3}.quiz-vnota.ok{color:#3ee0a8}.quiz-vnota.piccola{font-size:.76rem;color:#cdd1e6}",
+      ".quiz-vnota{font-size:.88rem;font-weight:700;color:#e6e8f5;text-align:center;line-height:1.3;text-wrap:balance}.quiz-vnota.ok{color:#3ee0a8}.quiz-vnota.piccola{font-size:.76rem;color:#cdd1e6}",
       // ⚡ la schermata dei poteri
       ".quiz-vpot{justify-content:flex-start;align-items:stretch;gap:8px}",
       ".quiz-vpot.entra .quiz-pcorpo{animation:quizSale .35s ease-out}",
@@ -3721,8 +3739,11 @@
       ".quiz-scena>.sl-faccine{align-self:center;flex:none}",
       ".quiz-giuste{font-weight:700;opacity:.7;font-size:.8em}",
       ".classifica .punti.quiz-neg{color:#ff8fa3}",
+      ".quiz-giuste{white-space:nowrap}",   // (22 dic 2026: a 360 px «14 giuste» si spezzava in «14» e «giuste»)
       ".schermata.quiz-fine>.contenuto{padding-bottom:6px}",   // (il cerchietto delle faccine sporgeva di 3 px e la classifica scorreva)
       ".schermata.quiz-fine{background:radial-gradient(110% 45% at 88% 0%,rgba(122,91,224,.34),rgba(122,91,224,0) 70%),radial-gradient(90% 40% at 0% 104%,rgba(224,34,90,.2),rgba(224,34,90,0) 72%),linear-gradient(180deg,#1c1942 0%,#11142e 70%)}",
+      // (22 dic 2026) la barra dei tasti ha il fondo solo quando la classifica le scorre sotto: sennò era un rettangolo scuro in mezzo allo schermo
+      ".schermata.quiz-fine.fine-piede-giu:not(.scorre)>.piede{background:none;box-shadow:none}.schermata.quiz-fine.fine-piede-giu.scorre>.piede{background:#11142e;box-shadow:0 -12px 14px -8px #11142e}",
       ".schermata.quiz-fine .classifica li:not(.vincitore){box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1.5px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.35)}",
       ".schermata.quiz-fine .classifica li.vincitore{box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.75),inset 0 1.5px 0 rgba(255,255,255,.2),0 4px 0 rgba(70,48,0,.6),0 12px 26px -10px rgba(255,194,71,.4)}",
       // telefono alto, poi basso, poi la domanda che non ci sta: tutto un po' più stretto
@@ -3776,7 +3797,7 @@
       ".quiz-smgr{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}.quiz-smgr .nm{flex:0 0 32%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quiz-smgr .br{flex:1 1 auto;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.quiz-smgr .br i{display:block;height:100%;width:100%;background:#3ee0a8;transform-origin:left center;transform:scaleX(0);transition:transform .3s}.quiz-smgr b{flex:none;min-width:2.6em;text-align:right;color:#ffc247}",
       ".quiz-smris{gap:10px;align-items:stretch;justify-content:center}",
       ".quiz-smtit{flex:none;text-align:center;font-weight:900;font-size:1.3rem;line-height:1.2}",
-      ".quiz-smrighe{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}",
+      ".quiz-smrighe{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px;margin:-2px}",   // (22 dic 2026: i 2 px lasciano intero il bordo dorato della tua riga)
       ".quiz-smriga{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(6,7,18,.45);font-weight:800}.quiz-smriga.io{box-shadow:0 0 0 2px rgba(255,194,71,.75)}",
       ".quiz-smriga .md{flex:none;width:1.8em;text-align:center}.quiz-smriga .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quiz-smriga .gs{flex:none;font-size:.82rem;color:#cdd1e6;font-weight:700}",
       ".quiz-smriga b{flex:none;min-width:3.6em;text-align:right;color:#3ee0a8;font-weight:900}.quiz-smriga b.neg{color:#ff8fa3}.quiz-smriga b.zero{color:#cdd1e6}",
@@ -3818,7 +3839,7 @@
     ritardatari: RITARDATARI,
     riprende: true,
     riserva: true,
-    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande · " + (UNO_PER_CAT ? "un potere per categoria" : MANO_L[l] + " poteri a testa") + niente(imp); },
+    riassunto: function (imp) { var l = LUNGHEZZE[imp.lung] ? imp.lung : "normale"; return NOMI_L[l] + " · " + LUNGHEZZE[l] + " categorie da 3 domande" + (UNO_PER_CAT ? "" : " · " + MANO_L[l] + " poteri a testa") + niente(imp); },
     regole: [
       "Prima di ogni giro escono <b>3 categorie</b>: votate dal telefono e si gioca la più votata. Arrivano <b>3 domande</b>: ⭐ facile, ⭐⭐ media, ⭐⭐⭐ difficile.",
       "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende" + (META ? " fino alla metà (200, 250, 300)." : " fino a 0."),
@@ -3838,7 +3859,7 @@
       ["corta", "normale", "lunga"].forEach(function (k) {
         var b = el("button", { class: "modo-chip" + (k === "normale" ? " attiva" : ""), style: "justify-content:center;flex-direction:column", onclick: function () {
           dove.lung = k; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva");
-        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: LUNGHEZZE[k] * DOM_GIRO + " domande · " + (UNO_PER_CAT ? LUNGHEZZE[k] + " tiri" : MANO_L[k] + " poteri") })]);
+        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: LUNGHEZZE[k] * DOM_GIRO + " domande · " + (UNO_PER_CAT ? LUNGHEZZE[k] + " poteri" : MANO_L[k] + " poteri") })]);
         g.appendChild(b);
       });
       box.appendChild(g);
