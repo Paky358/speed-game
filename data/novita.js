@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 694,
+    data: "22 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: controllato da cima a fondo",
+    descrizione: [
+      "Nello spoglio non si capisce più in anticipo chi ha preso voti: tutte le righe sono uguali finché non esce il numero.",
+      "A fine mano le carte si vedono sempre tutte: prima chi toccava in fretta saltava la rivelazione.",
+      "A eliminazione si legge sempre a che giro siete e in quale giro è uscito ognuno, senza scritte tagliate.",
+      "Il foglio dei temi si vede bene anche alla prima partita."
+    ]
+  },
+  {
     v: 693,
     data: "22 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: i giochi veloci sempre puliti",
