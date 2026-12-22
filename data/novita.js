@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 708,
+    data: "23 dicembre 2026",
+    titolo: "📦 Mini Asta: i pacchetti si scorrono meglio su iPhone",
+    descrizione: [
+      "Su alcuni iPhone la figurina poteva tornare al suo posto invece di scorrere: adesso segue il dito fino in fondo, avanti e indietro."
+    ]
+  },
+  {
     v: 707,
     data: "22 dicembre 2026",
     titolo: "🫵 In arrivo: Chi di Noi? con le carte giuste",
