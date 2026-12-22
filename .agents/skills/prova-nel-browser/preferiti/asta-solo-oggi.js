@@ -1,0 +1,89 @@
+// 🚀 MINI ASTA: SOLO LA STAGIONE DI QUEST'ANNO COL LANCIO ACCESO (22 dic 2026, il proprietario: «gli anni passati sono nascosti. Quando
+// pubblichiamo l'app a tutti l'asta si può fare solamente per i giocatori di quest'anno»). Caricare: preferiti/asta.js,preferiti/asta-solo-oggi.js
+// so1 Dove si scelgono le regole (stesso telefono, coi Bot, la saletta con gli amici) a 412 e 360: ospite nuovo e profilo finto non vedono gli anni
+//     né il titolino «📅 Stagione»; IL PAPPONE (finto) sì; col lancio spento il profilo finto li vede come prima. «Trova la partita»: mai anni.
+// so2 Una regola ricordata dice 2017-18: col lancio acceso Giulia apre la stanza e coi Bot e trova quest'anno (foto e riga delle regole), si
+//     comincia senza errori; IL PAPPONE con la 2017-18 ospita Giulia e Luca (lancio acceso anche da loro): giocano tutti la 2017-18.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no, S17 = "2017-18", ANNI = /📅 Stagione|20(1[5-9]|2[0-5])-\d\d/;
+  var foto = W.scatta || async function () {};
+  function vis(e) { return !!e && e.getClientRects().length > 0; }
+  function vm(C) { return W.vmDi(C) || {}; }
+  function misura(nome, L, H) { var f = document.getElementById("tel-" + nome); f.style.cssText = "position:absolute;top:0;left:0;border:0;width:" + L + "px;height:" + H + "px"; f.contentWindow.dispatchEvent(new Event("resize")); }
+  function chiudi() { [].forEach.call(document.querySelectorAll("iframe"), function (f) { f.remove(); }); W.BR.tel = {}; }
+  // il testo delle regole a vista, anche dentro «Altre regole» (chiuse)
+  function anni(d) { var m = ANNI.exec(d.body.textContent || ""); return m ? m[0] : null; }
+  async function tessera(w) {
+    var t = await W.aspetta(function () { return w.document.querySelector('.tessera[data-gioco="astafanta"]'); }, 25000); if (!t) no("niente tessera della Mini Asta");
+    t.click(); await W.aspetta(function () { return w.document.querySelector(".modo-grande"); }, 25000); await W.dorme(500);
+  }
+  function modi(w) { return [].filter.call(w.document.querySelectorAll(".modo-grande"), vis).map(function (b) { return b.textContent.trim().slice(0, 24); }).join(" / "); }
+  function opz(nome, lancio, tipo, altro) {
+    return Object.assign({ x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__lancio = lancio; if (altro) w.__imp = altro; } }, tipo === "ospite" ? { profilo: false } : tipo === "pap" ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {});
+  }
+  async function apri(nome, lancio, tipo, L, H) {
+    chiudi(); var w = await W.apriTel(nome, opz(nome, lancio, tipo)); misura(nome, L, H);
+    if (tipo === "ospite") {   // (la prima volta «Come ti chiami?», poi è già ospite)
+      var g = await W.aspetta(function () { return w.document.querySelector(".bp-gioca") || w.document.querySelector(".tessera"); }, 25000); if (!g) no("ospite: non si apre");
+      if (g.classList.contains("bp-gioca")) { g.click(); await W.dorme(800); }
+      var io = await W.aspetta(function () { return w.SGCuore.profiloAttivo(); }, 8000); if (!io || !io.ospite) no("non è un ospite");
+    }
+    return w;
+  }
+  COPIONE.aggiungi("so1", { nome: "Mini Asta, lancio: chi vede la scelta dell'anno", fai: async function () {
+    var casi = [["Nuovo", true, "ospite", false], ["Giulia", true, "profilo", false], ["Pap", true, "pap", true], ["Sara", false, "profilo", true]], out = [];
+    for (var m = 0; m < 2; m++) for (var i = 0; i < casi.length; i++) {
+      var K = casi[i], L = m ? 360 : 412, H = m ? 640 : 915, et = K[0] + " " + L;
+      var vie = [["telefono", /Su questo telefono/], ["bot", /Gioca coi Bot/], ["amici", /apro io|Con gli amici/], ["trova", /Trova la partita/]];
+      for (var j = 0; j < vie.length; j++) {
+        var V = vie[j], nm = K[0] + L + j, w = await apri(nm, K[1], K[2], L, H); await tessera(w);
+        if (!W.clicca(w, V[1], ".modo-grande")) no(et + ": manca il modo " + V[0] + " (" + modi(w) + ")");
+        await W.dorme(1200);
+        if (V[0] === "amici") {   // le regole prima della stanza, se ci sono, poi quelle dentro la saletta
+          var a0 = anni(w.document); if (/Apri la stanza/.test(w.document.body.textContent) && !!a0 !== K[3]) no(et + ", regole prima della stanza: " + (a0 || "niente anni"));
+          W.clicca(w, /Apri la stanza/);
+          if (!await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".sl-regole"), vis)[0]; }, 25000)) no(et + ": niente ⚙️ Regole in saletta");
+          await W.dorme(500); [].filter.call(w.document.querySelectorAll(".sl-regole"), vis)[0].click(); await W.dorme(700);
+        }
+        var a = anni(w.document), vuole = V[0] === "trova" ? false : K[3];
+        var regole = V[0] === "trova" || /Come si compra|Asta normale/.test(w.document.body.textContent);
+        await foto(nm, [L, K[0], V[0]].join("-"));
+        if (V[0] === "bot" && !regole) { regole = true; vuole = !!a && K[3]; }   // (coi Bot si può partire dritti, senza regole)
+        if (!regole) no(et + ", " + V[0] + ": non sono alle regole («" + A.T(w).slice(0, 90) + "»)");
+        if (!!a !== vuole) no(et + ", " + V[0] + ": " + (a ? "si vede «" + a + "»" : "la scelta dell'anno non c'è"));
+        if ((w.__err || []).length) no(et + ", " + V[0] + ": " + w.__err[0]);
+      }
+      out.push(et + (K[3] ? " vede gli anni" : " niente anni"));
+    }
+    chiudi(); return out.join("; ");
+  } });
+  async function stanza(P) {
+    await tessera(P); if (!W.clicca(P, /apro io|Con gli amici/, ".modo-grande")) no("niente online"); await W.dorme(500); W.clicca(P, /Apri la stanza/);
+    var c = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 25000); if (!c) no("la stanza non si apre"); return c;
+  }
+  COPIONE.aggiungi("so2", { nome: "Mini Asta, lancio: la regola ricordata con un anno passato, e il proprietario che ospita la 2017-18", fai: async function () {
+    var x = [], i, IMP = { formato: "fanta", stagione: S17 }, casi = [["Giulia", "", null], ["Pap", "pap", S17]];
+    for (i = 0; i < 2; i++) {
+      chiudi(); var K = casi[i], P = await W.apriTel(K[0], opz(K[0], true, K[1], IMP)), C = await stanza(P);
+      for (var j = 0; j < 2; j++) await W.apriTel(["Luca", "Marta"][j], Object.assign(opz("", true, "profilo"), { hash: "gioco=astafanta&stanza=" + C, x: 185 * (j + 1) }));
+      if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 15000)) no("non sono in 3");
+      if ((vm(C).stagione || null) !== K[2]) no(K[0] + ": in saletta la stagione è " + vm(C).stagione);
+      var r = P.__giochiAsta.astafanta.riassunto(P.__t.impostazioni); if (/2017-18/.test(r) !== !!K[2]) no(K[0] + ": la riga delle regole dice «" + r + "»");
+      W.clicca(P, /Comincia/);
+      if (!await W.aspetta(function () { return vm(C).fase === "asta" && vm(C).asta && vm(C).asta.carta; }, 30000)) no(K[0] + ": l'asta non comincia");
+      await W.dorme(1500);
+      [K[0], "Luca", "Marta"].forEach(function (n) { var w = W.finestra(n), s = !!w.document.querySelector(".as-stagione"), S = (w.SG_FANTA_STAGIONI || {})[S17];
+        if (s !== !!K[2]) no(K[0] + " ospita: su " + n + " la scritta dell'anno " + (s ? "c'è" : "non c'è"));
+        if ((!!S && w.SG_FANTA_QUOTAZIONI === S.QUOTAZIONI) !== !!K[2]) no(K[0] + " ospita: su " + n + " i calciatori non sono dell'anno giusto"); });
+      var e = W.erroriTel(); if (e.length) no(e.slice(0, 2).join(" | "));
+      x.push(K[0] + " ospita: " + (K[2] || "quest'anno") + " su 3 telefoni (" + vm(C).asta.carta.nome + ")");
+    }
+    // coi Bot, con la regola ricordata
+    chiudi(); var B = await W.apriTel("Bice", opz("Bice", true, "", IMP)); await tessera(B); W.clicca(B, /Gioca coi Bot/, ".modo-grande"); await W.dorme(1000); W.clicca(B, /Comincia|Gioca ▶/, ".btn-primario");
+    if (!await W.aspetta(function () { return B.__t && B.document.querySelector(".st-stadio"); }, 20000)) no("coi Bot non comincia («" + A.T(B).slice(0, 90) + "»)");
+    if (B.document.querySelector(".as-stagione") || B.__t.impostazioni.stagione) no("coi Bot è partito un anno passato");
+    x.push("coi Bot quest'anno"); if (W.erroriTel().length) no(W.erroriTel()[0]);
+    chiudi(); return x.join("; ");
+  } });
+})();
