@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 692,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Classifica: tutto in una pagina sola",
+    descrizione: [
+      "⚽ «Classifica» nel menu ora ha tre sezioni in alto: Allenatori, Record e Trofei. Un tocco e cambi, senza più girare tra una schermata e l'altra.",
+      "📈 In Record trovi le migliori squadre della Mini Asta, della settimana o di sempre, di tutti o solo dei tuoi amici.",
+      "♾️ In Allenatori, sotto «Di sempre», restano i primi tre di ogni mese: i primi arrivano alla fine di dicembre.",
+      "👥 Gli amici hanno il loro tasto, in alto a destra: lì li cerchi, rispondi alle richieste e ti fai vedere online."
+    ]
+  },
+  {
     v: 691,
     data: "22 dicembre 2026",
     titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",

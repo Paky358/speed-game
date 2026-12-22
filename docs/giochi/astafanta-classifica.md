@@ -156,7 +156,7 @@ Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console;
 
 ---
 
-# 🗂️ La Classifica a sezioni (22 dic 2026, dal Cervello; PRONTA, NON pubblicata: aspetta il sì del proprietario sulle foto)
+# 🗂️ La Classifica a sezioni (22 dic 2026, dal Cervello; PUBBLICATA il 22 dic 2026, novità v692, dopo il sì del proprietario sulle foto: «sì, la classifica a sezioni falla mettere online»)
 - **Il perché**, le parole del proprietario dopo una serata con gli amici: «per vedere i migliori della settimana o di sempre della mini asta devi andare su classifica, poi classifica, poi su albo d'oro e fai amici e trofei… ma se vai solo su trofei i record di mini asta non li puoi vedere… C'è molta confusione… dà molto fastidio. O ci inventiamo una classifica che si apre a sezioni». La struttura proposta dal Cervello: «vanno bene».
 - **«Classifica» nel menu sotto = UNA pagina con le sezioni in alto**: ⚽ Allenatori (📅 il mese · ♾️ Di sempre · 🪜 I gradini) · 📈 Record (Tutti / Amici, Settimana / Di sempre) · 🏆 Trofei (Tutti / Amici). Dal menu si apre sempre sugli Allenatori; un tocco e si cambia sezione, rifacendo solo il pezzo sotto (una sezione già vista è ancora lì). Ogni classifica sta a due tocchi dalla prima schermata. Lista normale per tutti, niente podio, i punti sempre nella riga.
 - **«Trofei» nel menu resta solo roba di chi gioca** (i suoi trofei, il suo album): nessuna classifica lì dentro.
