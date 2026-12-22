@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 688,
+    data: "22 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
+    descrizione: [
+      "Mentre si scelgono le parole, il tasto indietro ti chiede se vuoi davvero lasciare la partita: prima uscivi subito, e in due finiva anche per l'altro.",
+      "A ogni turno riparti con la matita in mano: il secchiello rimasto acceso non ti colora più tutto il foglio al primo tocco.",
+      "Quando compare la parola svelata, niente le passa più sopra.",
+      "I colori della prima fila si vedono puliti, e i punti stanno sempre accanto al loro nome."
+    ]
+  },
+  {
     v: 687,
     data: "22 dicembre 2026",
     titolo: "📜 La linea del tempo: il risultato si legge con calma",
