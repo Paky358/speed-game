@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 692,
+    data: "22 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: i giochi veloci sempre puliti",
+    descrizione: [
+      "Se la stessa persona prenota due giochi veloci di fila, nel secondo gli altri non vedono più le lettere scritte nel primo, e chi scrive ha di nuovo il tasto «Rinuncio».",
+      "«Hai vinto» arriva solo dopo che la classifica ha svelato il vincitore: prima lo diceva in anticipo.",
+      "Sullo stesso telefono ognuno gioca col gettone che ha scelto.",
+      "I punti appena vinti si leggono senza coprire il totale."
+    ]
+  },
+  {
     v: 691,
     data: "22 dicembre 2026",
     titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",
