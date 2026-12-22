@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 705,
+    data: "22 dicembre 2026",
+    titolo: "🫵 In arrivo: Chi di Noi? con le carte giuste",
+    descrizione: [
+      "Il gioco arriverà più avanti: intanto l'abbiamo giocato per intero e sistemato.",
+      "Sulle carte si vedono di nuovo i personaggi e le facce giuste, tutte diverse tra loro.",
+      "Le frasi vanno bene per tutti, ragazze e ragazzi.",
+      "Nomi lunghi, gettoni e classifica si leggono interi anche in tanti.",
+      "Niente più quadratini vuoti al posto delle emoji sui telefoni meno recenti."
+    ]
+  },
+  {
     v: 704,
     data: "22 dicembre 2026",
     titolo: "🐑 In arrivo: Tutti d'Accordo ancora più curato",
