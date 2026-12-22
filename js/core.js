@@ -1248,8 +1248,8 @@
   //      prima che la partita cominci (caricaAspettoProp in asta.js). La regola da mettere: docs/giochi/astafanta-facce.md ----
   //   QUI gli uid, li dà il proprietario dalla console di Firebase (Authentication → Users → la colonna «User UID» di il-pappone@sg.local
   //   e della sua aiutante per le facce): finché sono vuoti l'ospite non legge niente.
-  var UID_PROPRIETARIO = "";
-  var UID_AIUTO_FACCE = "";
+  var UID_PROPRIETARIO = "EA560ZDIvog1JSKC7U8SQE0Af2q2";   // il-pappone@sg.local (22 dic 2026, dalla console)
+  var UID_AIUTO_FACCE = "czpRu2SDTuMlQyvlzRXUdBZAZlJ3";   // sery@sg.local (22 dic 2026, dalla console)
   var SCH_OSP_K = "sg-scheda-pub-", SCH_OSP_VITA = 6 * 3600 * 1000, schOsp = {};
   function senzaAccesso() { var N = window.SGNube; return !!(N && N.conAccesso && !N.conAccesso()); }
   function copiaOspite(chi, uid) { try { var c = JSON.parse(localStorage.getItem(SCH_OSP_K + chi) || "null"); return c && c.u === uid ? c : null; } catch (e) { return null; } }
