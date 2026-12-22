@@ -86,7 +86,7 @@ window.SG_PREZZO.vetrine.push(
     { e: "🍫", nome: "Scatola di Baci Perugina", desc: "Coi bigliettini d'amore", prezzo: 8.4 }
   ] },
   { id: "a6-v-mamma", titolo: "Festa della mamma", e: "💐", pezzi: [
-    { e: "💨", nome: "Asciugacapelli Dyson Supersonic", desc: "Quello che sembra un'astronave", prezzo: 399 },   // 22 dic 2026: come il prodotto a2-supersonic.
+    { e: "💨", nome: "Asciugacapelli Dyson Supersonic", desc: "Quello che sembra un'astronave", prezzo: 450 },   // 22 dic 2026: modello base, consigliato 449 (Unieuro): resta com'era.
     { e: "💎", nome: "Bracciale Pandora con ciondoli", desc: "Argento, con tre charm", prezzo: 210 },
     { e: "🧖", nome: "Una giornata alle terme", desc: "Ingresso e massaggio", prezzo: 200 },
     { e: "🌸", nome: "Orchidea in vaso", desc: "Bianca, dal fiorista", prezzo: 30 },
@@ -230,7 +230,7 @@ window.SG_PREZZO.vetrine.push(
   ] },
   { id: "a6-v-harry-potter", titolo: "Un viaggio magico a Londra", e: "⚡", pezzi: [
     { e: "🏨", nome: "Tre notti a Londra", desc: "Hotel vicino a King's Cross, per due", prezzo: 900 },
-    { e: "🏰", nome: "LEGO castello di Hogwarts", desc: "Il set grande, da collezione", prezzo: 500 },
+    { e: "🏰", nome: "LEGO castello di Hogwarts", desc: "Il set grande, da collezione", prezzo: 469.99 },   // 22 dic 2026: lego.com/it-it.
     { e: "✈️", nome: "Due voli per Londra", desc: "Andata e ritorno", prezzo: 400 },
     { e: "🎬", nome: "Visita agli studi di Harry Potter", desc: "Dove hanno girato i film", prezzo: 65 },
     { e: "🪄", nome: "Bacchetta magica", desc: "Nella sua scatola", prezzo: 40 }

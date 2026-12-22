@@ -178,7 +178,7 @@ window.SG_PREZZO.vetrine.push(
     { e: "📽️", nome: "Proiettore 4K", desc: "Per un film come al cinema", prezzo: 2000 },
     { e: "🔊", nome: "Impianto audio 5.1", desc: "Cinque casse e il subwoofer", prezzo: 900 },
     { e: "🖼️", nome: "Telo motorizzato da 120 pollici", desc: "Scende dal soffitto col telecomando", prezzo: 600 },
-    { e: "📺", nome: "Un anno di Netflix Premium", desc: "In 4K, su quattro schermi", prezzo: 240 },
+    { e: "📺", nome: "Un anno di Netflix Premium", desc: "In 4K, su quattro schermi", prezzo: 264 },   // 22 dic 2026: 21,99 al mese (263,88).
     { e: "🍿", nome: "Macchina per i popcorn", desc: "Come quella del cinema, ma piccola", prezzo: 60 }
   ] },
   { id: "a5-v-lettore", titolo: "Il topo di biblioteca", e: "📚", pezzi: [

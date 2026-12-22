@@ -72,7 +72,7 @@ window.SG_PREZZO.vetrine.push(
   { id: "a4-v-fuorisede", titolo: "Fuorisede a Milano", e: "🎓", pezzi: [
     { e: "🎓", nome: "Un anno all'università Bocconi", desc: "La retta piena del primo anno di triennale", prezzo: 17000 },
     { e: "🛏️", nome: "Dieci mesi di stanza singola", desc: "In un appartamento con altri studenti", dove: "a Milano", prezzo: 7000 },
-    { e: "💻", nome: "MacBook Air 13 pollici", desc: "Per gli appunti e per le serie TV", prezzo: 1249 },   // 22 dic 2026: come il prodotto a2-macbook-air.
+    { e: "💻", nome: "MacBook Air 13 pollici", desc: "Per gli appunti e per le serie TV", prezzo: 1449 },   // 22 dic 2026: apple.com/it letto oggi.
     { e: "🧺", nome: "Lavatrice a gettone, 8 kg", desc: "Il bucato della domenica sera, un lavaggio", dove: "in lavanderia self-service", prezzo: 4 }
   ] },
   { id: "a4-v-parigi", titolo: "Fotografo a Parigi", e: "📸", pezzi: [
