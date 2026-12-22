@@ -1666,7 +1666,7 @@
       indietro: function () { chiudiSalaOspite(); schermataHome(); } });
     salaG._msg = el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: "Collegamento in corso…" });
     s._contenuto.appendChild(salaG._msg);
-    // 👤 (v677) subito la Sala col mio gettone; se la Sala non si trova, la schermata di prima con la scritta
+    // 👤 (v678) subito la Sala col mio gettone; se la Sala non si trova, la schermata di prima con la scritta
     var S = salaG;
     if (cuore.anteprimaSaletta(s, function () {
       return cuore.saletta(gSala(false, null, S.comp), { host: false, anteprima: true, codice: S.codice, link: linkSala(S.codice), sotto: "Codice " + S.codice, attesa: "Un attimo…",

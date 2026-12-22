@@ -12210,7 +12210,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function scendi() { var k = 1; P.style.setProperty("--pk", "1"); while (alto() > H && k > 0.45) { k = Math.round((k - 0.05) * 100) / 100; P.style.setProperty("--pk", String(k)); } return k; }
     if (scendi() < 0.8 && al && !al.classList.contains("due")) { al.classList.add("stretto"); scendi(); }   // (16 dic 2026: in tanti sul telefono basso l'elenco più fitto lascia i gradini più grandi)
   }
-  // (v677) «fantapunti · vince! 🏆» su una riga sola: a 360 la coppa andava a capo e «CLASSIFICA» finiva tagliata in alto. Se non ci sta si stringe un
+  // (v678) «fantapunti · vince! 🏆» su una riga sola: a 360 la coppa andava a capo e «CLASSIFICA» finiva tagliata in alto. Se non ci sta si stringe un
   // poco, poi si toglie «fantapunti» (il numero accanto lo dice già)
   function rigaVince(R) {
     var c = R.chi, s = c.style, f; s.whiteSpace = "nowrap"; s.fontSize = "";
@@ -15436,7 +15436,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     st.setProperty("--mcc", L.c); st.setProperty("--mch", L.hC + "px"); st.setProperty("--mcf", Math.max(7, L.f).toFixed(1) + "px");
     st.setProperty("--mct", Math.max(11, Math.min(14.5, L.f)).toFixed(1) + "px"); st.setProperty("--mca", L.hT + "px");
     M.rose.classList.toggle("alta", L.hC / 5 >= L.f * 2.4);   // (file alte: sotto il nome anche la squadra vera)
-    // (v677) i nomi interi: solo quello che non ci sta («Milinkovic-Savic», «Carlos Augusto» a 360) si stringe un poco, mai tagliato di netto; e nella testata
+    // (v678) i nomi interi: solo quello che non ci sta («Milinkovic-Savic», «Carlos Augusto» a 360) si stringe un poco, mai tagliato di netto; e nella testata
     // prima di accorciare il nome di un amico va via la parola «tratta…» (resta il simbolo)
     [].forEach.call(M.rose.querySelectorAll(".mc-nm"), function (n) { n.style.fontSize = ""; var w = n.clientWidth, s = n.scrollWidth; if (w && s > w + 0.5) n.style.fontSize = Math.max(0.66, Math.floor(w / (s + 1) * 100) / 100) + "em"; });
     [].forEach.call(M.rose.querySelectorAll(".mc-rosa-t"), function (x) { var b = x.querySelector("b"); x.classList.remove("corta"); if (b && b.scrollWidth > b.clientWidth + 1) x.classList.add("corta"); });
@@ -16067,7 +16067,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function vistaTrova(t, d) {
     var el = t.el, p = window.__tpPostiProva || d.p || TROVA_POSTI;   // (__tpPostiProva: solo per le foto delle prove, es. 6 posti)
-    // 👤 (21 dic 2026 sera, v677; il proprietario: «il tuo nome non esce subito, ma ci mette tipo un paio di secondi») il mio posto è il primo e c'è dal
+    // 👤 (21 dic 2026 sera, v678; il proprietario: «il tuo nome non esce subito, ma ci mette tipo un paio di secondi») il mio posto è il primo e c'è dal
     // primo istante, preso dal telefono; quando risponde la rete resta dov'è (la schermata non si rifà passando da «cerco» al tavolo)
     if (d.cerca && !d.posti) d.posti = [mioPosto(t)];
     else if (d.posti) d.posti = d.posti.filter(function (g) { return g.tu; }).concat(d.posti.filter(function (g) { return !g.tu; }));
@@ -16781,7 +16781,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     // 🪑 (21 dic 2026, il proprietario: «se vediamo che proprio non entra nessuno, negli ultimi 5 secondi facciamo entrare un bot e poi in partita
     // trovi anche il quarto») i personaggi si siedono a poco a poco durante l'attesa: uno negli ultimi 5 secondi (tra 5 e 1,5 s dalla fine) se
-    // restano almeno 2 posti liberi, e uno prima, in mezzo all'attesa, se ne restano almeno 3 (v677: sempre, prima solo il 55% delle volte e sembrava
+    // restano almeno 2 posti liberi, e uno prima, in mezzo all'attesa, se ne restano almeno 3 (v678: sempre, prima solo il 55% delle volte e sembrava
     // che non arrivasse nessuno); l'ultimo posto lo trova già occupato chi comincia. I momenti cambiano da una partita all'altra, col seme di chi tiene il tavolo (poi lo vedono tutti nella foto).
     function sediTrova() {
       fermaSiede(); if (!st.trova || st.iniziata) return;
@@ -17135,7 +17135,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       requestAnimationFrame(function () {
         var p = riga.querySelector(".ft-primo"); if (!p || !p.parentNode) { riga.appendChild(b); b.classList.add("sotto"); return; }
         var box = p.parentNode; if (getComputedStyle(box).position === "static") box.style.position = "relative";
-        // 📦 (15 dic 2026, ripasso: in mezzo ai due tasti copriva «stessi amici» e «Ci sto!»: sta sull'angolo del suo tasto; v677: la riga «Serata: …» arriva
+        // 📦 (15 dic 2026, ripasso: in mezzo ai due tasti copriva «stessi amici» e «Ci sto!»: sta sull'angolo del suo tasto; v678: la riga «Serata: …» arriva
         // dopo e il bollino restava dov'era, sopra il nome del primo: adesso segue il tasto, e tra la riga e i tasti c'è lo spazio per lui)
         box.style.marginTop = "14px"; box.style.rowGap = "16px"; box.appendChild(b);
         var metti = function () { b.style.left = Math.round(p.offsetLeft + p.offsetWidth - 28) + "px"; b.style.top = Math.round(p.offsetTop - 14) + "px"; };

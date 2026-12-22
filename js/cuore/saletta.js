@@ -269,7 +269,7 @@
     if (o.sala) return o.host ? "Sala · la stanza è tua" : "Sala di " + (o.sala.host || "un amico");
     return o.host ? "Online · la stanza è tua" : "Online · stanza " + String(o.codice || "").toUpperCase();
   }
-  // 👤 (21 dic 2026 sera, v677; il proprietario: «il tuo nome non esce subito, ma ci mette tipo un paio di secondi ad uscire») chi entra in una saletta (la
+  // 👤 (21 dic 2026 sera, v678; il proprietario: «il tuo nome non esce subito, ma ci mette tipo un paio di secondi ad uscire») chi entra in una saletta (la
   // Sala, il link di un amico, un gioco della Sala) vede SUBITO la saletta col suo gettone («⏳ Sto entrando…»), presa dal telefono; quando risponde la rete
   // è la stessa schermata che si riempie: io resto dove sono. s = la vecchia schermata «Collegamento in corso…» del gioco, che resta nascosta: appena dice
   // altro («Non trovo la partita…») si mostra lei. disegna() = apre la saletta con { anteprima: true }; vera() = mostra s
@@ -537,7 +537,7 @@
     // i personaggi: chi c'è già resta (niente lampeggio), chi arriva entra col saltello e "Ciao Luca! 👋",
     // chi esce saluta e sfuma. Dove sta ognuno (e quanto è grande) lo decide disponiSaletta, qui sotto
     var tieni = {}, n = gio.length, vuoti = Math.max(0, o.vuoti || 0), arrivati = [], usciti = 0, ordine = [];
-    // 👤 (v677) il mio gettone dell'anteprima resta finché l'host non mi ha messo nella foto
+    // 👤 (v678) il mio gettone dell'anteprima resta finché l'host non mi ha messo nella foto
     if (o.anteprima) { U.io = gio[0]; U.ioDa = Date.now(); }
     else if (U.io && !gio.some(function (p) { return p.tu; }) && U.statoTit === "entrando" && Date.now() - U.ioDa < 12000) { gio.push(U.io); n = gio.length; }
     vuoti = Math.max(0, vuoti - attesi.length);   // (le sagome di chi manca prendono il posto dei posti liberi)
@@ -631,7 +631,7 @@
       x.classList.add("esce"); x._targa.classList.add("esce");
       setTimeout(function () { togliNodo(x); togliNodo(x._targa); }, 450);
     });
-    if (U.io) { var ioN = null; Object.keys(U.figure).forEach(function (k) { if (U.figure[k].p && U.figure[k].p.tu) ioN = U.figure[k].nodo; }); if (ioN && ordine.indexOf(ioN) > 0) ordine.unshift(ordine.splice(ordine.indexOf(ioN), 1)[0]); }   // (v677: io resto al posto dell'anteprima)
+    if (U.io) { var ioN = null; Object.keys(U.figure).forEach(function (k) { if (U.figure[k].p && U.figure[k].p.tu) ioN = U.figure[k].nodo; }); if (ioN && ordine.indexOf(ioN) > 0) ordine.unshift(ordine.splice(ordine.indexOf(ioN), 1)[0]); }   // (v678: io resto al posto dell'anteprima)
     U.ordine = ordine.concat(attOrd, U.vuoti);
     coloriSaletta(U, gio, attesi);   // 🎨 i pallini per cambiare colore
     disponiSaletta(U, !nuova);
@@ -978,7 +978,7 @@
   function coloriSaletta(U, gio, attesi) {
     var SV = U.rete && U.rete._sv, io = gio.filter(function (p) { return p.tu; })[0];
     var si = gettoniSl() && SGGettone.VISTA && !!SV && !!io && !(U.o && U.o.spettatore) && !!(cuore.gtSiSceglie && cuore.gtSiSceglie(SV));
-    // (v677) i pallini hanno il loro posto già nell'anteprima (si toccano solo da dentro): se arrivassero dopo, la stanza si stringe e io mi sposto
+    // (v678) i pallini hanno il loro posto già nell'anteprima (si toccano solo da dentro): se arrivassero dopo, la stanza si stringe e io mi sposto
     if (!si && U.io && Date.now() - U.ioDa < 12000 && U.statoTit === "entrando") si = gettoniSl() && SGGettone.VISTA && !!io;
     if (!si) { if (U.colori && !U.colori.hidden) { U.colori.hidden = true; disponiSaletta(U, false); } return; }
     if (!U.colori) {
