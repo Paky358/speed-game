@@ -286,7 +286,7 @@ Via del proprietario tramite il Cervello: «scrivi le 61 domande facili nuove pe
 - Corpo umano 11, Giochi 11, Natura 9, Tecnologia 9, Personaggi famosi 8, Arte 7, Italia 6: ora ognuna ha circa 50 facili. In tutto **5.987 domande, 1.470 facili**.
 - Scritte 104, scelte 61: fuori quelle che alla lettura alla cieca «sanno tutti» (10 amici su 10) o che si capiscono dalla domanda. Niente doppioni con quelle che ci sono né con le scartate.
 - Le fonti (due per domanda) stanno in `D:/SG-quiz-prove/domande/nuove4/<categoria>.json`; il lavoro in `D:/SG-quiz-prove/ripasso/facili-nuove/`.
-- Le 10 in bilico (Annibale, il doge, gli alcolici del Proibizionismo, Raffaella Carrà, «Albachiara», il Santo Graal, Nadal, Del Piero, la regina degli scacchi, il ramen) restano fuori finché il proprietario non risponde.
+- **Le 10 in bilico sono tornate dentro come facili** (22 dic, il proprietario: «Mettile tutte e 10»): Annibale, il doge, gli alcolici del Proibizionismo, Raffaella Carrà, «Albachiara», il Santo Graal, Nadal, Del Piero, la regina degli scacchi, il ramen. Risposte sbagliate rifatte in 8 su 10, più credibili (mai Asdrubale con Annibale: passò anche lui le Alpi; mai udon o soba col ramen). In tutto **5.997 domande, 1.480 facili**. Si fanno con `D:/SG-quiz-prove/ripasso/rimetti-10.js`.
 
 ## 🗳️ Il voto della categoria in tanti (21 dic 2026, novità v677)
 - Il proprietario: «quando molte persone scelgono una categoria si bugga graficamente e i nomi e la categoria vanno fuori scala, bisogna vedere sta cosa».

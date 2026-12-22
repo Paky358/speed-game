@@ -17448,6 +17448,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       ".pk-gira{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(180deg);will-change:transform}",
       ".pk-faccia{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7%/5%;overflow:hidden}",
       ".pk-faccia canvas{width:100%;height:100%;display:block}",
+      ".pk-senza{width:100%;height:100%;box-sizing:border-box;padding:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#2b3157,#151a2e);color:#fff}.pk-senza b{font-size:1.05rem;line-height:1.15}.pk-senza span{font-size:.8rem;color:#c9cfe6}.pk-carta.mini .pk-senza b{font-size:.5rem}.pk-carta.mini .pk-senza span{display:none}",
       ".pk-carta.in-mazzo .pk-faccia{box-shadow:0 0 0 2px #b9774a}.pk-carta.in-mazzo.argento .pk-faccia{box-shadow:0 0 0 2px #e4e9f6,0 0 8px rgba(220,228,250,.45)}.pk-carta.in-mazzo.oro .pk-faccia{box-shadow:0 0 0 2.5px #ffd84a,0 0 14px rgba(255,216,74,.75)}.pk-carta.in-mazzo.rara .pk-faccia{box-shadow:0 0 0 2.5px var(--pk-rara,#a97de8),0 0 14px var(--pk-rara,#a97de8)}.pk-carta.in-mazzo.ex .pk-faccia{box-shadow:0 0 0 2.5px var(--pk-ex,#d7dde8),0 0 14px var(--pk-ex,#d7dde8)}",
       ".pk-carta.rara.girata .pk-raggi,.pk-carta.ex.girata .pk-raggi{opacity:1;transition:opacity .4s;background:radial-gradient(circle,var(--pk-luce,#c9a8ff),rgba(0,0,0,0) 66%)}",
       ".pk-luccica{position:absolute;inset:0;overflow:hidden;pointer-events:none}.pk-luccica i{position:absolute;top:-20%;bottom:-20%;left:25%;width:50%;opacity:0;transform:skewX(-14deg);background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45) 50%,rgba(255,255,255,0))}",
@@ -18298,6 +18299,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var cric = 0; function prog(p) { var q = Math.floor(p * 5); if (q > cric && p < 1) libSuono("cric"); cric = q; linea.style.transform = "scaleX(" + p.toFixed(3) + ")"; if (m) luce.style.opacity = (Math.min(1, p * 1.6) * (m === 2 ? 1 : 0.55)).toFixed(3); if (lu2) lu2.style.opacity = Math.min(1, p * 1.6).toFixed(3); }
       G.giu = function (ev) { if (aperto) return; d = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d || aperto) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; if (Math.abs(dx) < Math.abs(dy)) return; prog(Math.max(0, Math.min(1, Math.abs(dx) / (b.clientWidth * 0.8)))); };
+      G.no = function () { if (!d || aperto) return; d = null; prog(0); };
       G.su = function (ev) {
         if (!d || aperto) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; d = null;
         if (Math.abs(dx) > b.clientWidth * 0.45 && Math.abs(dx) > Math.abs(dy)) { aperto = true; prog(1); apri(b, carte, m).then(function () { if (vivo()) mazzetto(carte, e); }); }
@@ -18323,10 +18325,23 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       });
     }
     var G = {};   // (i gesti della fase di adesso: un ascoltatore solo sulla scena, le fasi cambiano solo G)
-    scena.addEventListener("pointerdown", function (ev) { if (G.giu) G.giu(ev); }); scena.addEventListener("pointermove", function (ev) { if (G.muovi) G.muovi(ev); }); scena.addEventListener("pointerup", function (ev) { if (G.su) G.su(ev); }); scena.addEventListener("pointercancel", function (ev) { if (G.su) G.su(ev); });
+    scena.addEventListener("pointerdown", function (ev) { if (G.giu) G.giu(ev); }); scena.addEventListener("pointermove", function (ev) { if (G.muovi) G.muovi(ev); }); scena.addEventListener("pointerup", function (ev) { if (G.su) G.su(ev); }); scena.addEventListener("pointercancel", function () { if (G.no) G.no(); });   // (il telefono si è preso il dito: tutto torna al suo posto, mai una carta via per sbaglio)
     var pronte = {}, tocco = false;
     scena.addEventListener("pointerdown", function () { tocco = true; }, true); ["pointerup", "pointercancel"].forEach(function (t) { scena.addEventListener(t, function () { setTimeout(function () { tocco = false; }, 300); }, true); });   // (le figurine delle carte già disegnate: id|metallo|larghezza → canvas; le mini sono la stessa, più piccola)
-    function sorgente(o, w) { var c = o.c, k = o.id + "|" + o.met + "|" + w; if (!pronte[k]) { var fig = { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, metFisso: o.met }, src = conStag(c.stag, function () { return figurinaCanvas(fig, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); pronte[k] = cv; } } return pronte[k] || null; }
+    // 📱 (22 dic 2026, un amico del proprietario da iPhone: con «Aprili tutti» le figurine non scorrevano «né a destra né a sinistra») certi iPhone
+    // hanno un tetto alla memoria dei disegni: oltre, getContext dà null, il disegno della figurina dopo andava in errore e il nastro restava fermo.
+    // Ora se ne tengono poche (PK_PRONTE, le altre si liberano subito) e una figurina che non si disegna diventa un cartoncino col nome: si scorre SEMPRE.
+    var PK_PRONTE = 14, pronteK = [];
+    function copiaTela(src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; var cx = cv.getContext("2d"); if (!cx) { cv.width = 0; return null; } cx.drawImage(src, 0, 0); return cv; }
+    function liberaPronte(n) { while (pronteK.length > n) { var k = pronteK.shift(); if (pronte[k]) { pronte[k].width = 0; delete pronte[k]; } } }
+    function liberaNodo(n) { [].forEach.call(n.querySelectorAll("canvas"), function (cv) { cv.width = 0; }); n.remove(); }   // (Safari ridà la memoria solo quando la tela è vuota)
+    function sorgente(o, w) {
+      var c = o.c, k = o.id + "|" + o.met + "|" + w; if (pronte[k]) return pronte[k];
+      function fai() { try { var src = conStag(c.stag, function () { return figurinaCanvas({ nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, metFisso: o.met }, null, w, false); }); return src ? copiaTela(src) : null; } catch (er) { return null; } }
+      if (FIG_N > 12) { FIG_CACHE = {}; FIG_N = 0; }   // (qui le copie le teniamo noi)
+      var cv = fai(); if (!cv) { liberaPronte(0); FIG_CACHE = {}; FIG_N = 0; cv = fai(); }
+      if (cv) { pronte[k] = cv; pronteK.push(k); liberaPronte(PK_PRONTE); } return cv;
+    }
     function prepara(lista, w, fatto) {   // a pacchetto chiuso: una figurina per volta, quando il telefono è libero
       var q = lista.slice(), fs0 = festa, dopo = window.requestIdleCallback ? function (f) { requestIdleCallback(f); } : function (f) { setTimeout(f, 60); };   // (solo quando il telefono è davvero libero: mai in mezzo a un movimento)
       (function uno() { if (fs0 !== LIB.festa || !q.length) { if (fatto) fatto(); return; } if (tocco) return setTimeout(uno, 250); sorgente(q.shift(), w); dopo(uno); })();   // (col dito sul vetro si aspetta: la striscia prima di tutto)
@@ -18334,7 +18349,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function cartaNodo(o, w, coperta, daW) {
       var src = sorgente(o, daW || w);
       var fronte = el("div", { class: "pk-faccia" }, [ el("div", { class: "pk-luccica" }, [ el("i") ]) ]);   // (dal 29 nov 2026 niente dorso: le carte escono di faccia)
-      if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); fronte.insertBefore(cv, fronte.firstChild); }
+      var cv = src ? copiaTela(src) : null;
+      if (cv) fronte.insertBefore(cv, fronte.firstChild); else fronte.insertBefore(el("div", { class: "pk-senza" }, [ el("b", { text: o.c.nome }), el("span", { text: o.c.squadra }) ]), fronte.firstChild);
       var gira = el("div", { class: "pk-gira", style: "transform:none" }, [ fronte ]), MTo = metalloDi(o.met), n = el("div", { class: "pk-carta " + o.met + (o.nuova ? " nuova" : o.sale ? " sale" : " doppia") + (coperta ? "" : " girata"), style: "width:" + w + "px" + (ALB_NOME_SPECIALE[o.met] && MTo ? ";--pk-luce:" + MTo.ovr : "") }, [ el("div", { class: "pk-raggi" }), gira ]);
       n.appendChild(el("span", { class: "pk-tag", text: o.nuova ? "NUOVA!" : o.sale ? "⬆ " + o.met.toUpperCase() + "!" : "Ce l'hai già" }));
       if (o.copie >= 2) n.appendChild(el("span", { class: "pk-copie", text: "×" + o.copie }));
@@ -18395,6 +18411,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       G.giu = function (ev) { if (via) return; d = { x: ev.clientX, y: ev.clientY, t: performance.now() }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; d.max = Math.max(d.max || 0, Math.abs(dx), Math.abs(dy));
         if (Math.abs(dy) > Math.abs(dx) * 1.2) { posa(0); inclina(nodi[top], dx, dy, w); } else { piatta(nodi[top]); posa(Math.max(-1, Math.min(1, dx / (w * 0.5))), dx); } };
+      G.no = function () { if (!d || via) return; d = null; posa(0); piatta(nodi[top]); };
       G.su = function (ev) {
         if (!d || via) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y, dt = Math.max(1, performance.now() - d.t), tocco = Math.abs(dx) < 8 && Math.abs(dy) < 8 && !(d.max > 12); d = null;   // (chi ha sbirciato e torna al punto di partenza non butta via la carta)
         if (tocco || Math.abs(dx) > Math.abs(dy) && (Math.abs(dx) > w * 0.7 || Math.abs(dx) > 45 && Math.abs(dx) / dt > 0.55)) butta(dx >= 0 ? 1 : -1); else { posa(0); piatta(nodi[top]); }
@@ -18414,12 +18431,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function riassunto(carte, tante) {
       pulisci(); var W = scena.clientWidth - 28, H = scena.clientHeight - 80, nuove = carte.filter(function (o) { return o.nuova; }).length, ori = carte.filter(function (o) { return o.met === "oro"; }).length;
       var mostra = tante ? carte.filter(function (o) { return o.nuova || o.sale || o.met === "oro"; }).slice(0, 12) : carte; if (!mostra.length) mostra = carte.slice(0, 6);
+      if (tante && mostra.length < carte.length) H -= 62;   // (il posto della frase in fondo: sullo schermo basso di Safari copriva l'ultima fila)
       var col = Math.min(tante ? 4 : 3, mostra.length), rows = Math.ceil(mostra.length / col), w = Math.floor(Math.min((W - 14 * (col - 1)) / col, (H - 22 * rows) / rows / 1.36, 150));
       scena.appendChild(el("div", { class: "pk-somma" }, [ el("b", { text: carte.length + (carte.length === 1 ? " figurina" : " figurine") }), el("span", { text: (nuove ? "✨ " + nuove + (nuove === 1 ? " nuova" : " nuove") : "nessuna nuova") + (ori ? " · 🥇 " + ori + (ori === 1 ? " oro" : " ori") : "") }) ]));
       var gr = el("div", { class: "pk-griglia", style: "grid-template-columns:repeat(" + col + "," + w + "px)" }); scena.appendChild(gr);
       var daW = tante ? largaNastro() : largaMazzo();   // (le figurine già disegnate per il mazzetto o il nastro: si copiano, non si ridisegnano)
       mostra.forEach(function (o) { gr.appendChild(cartaNodo(o, w, false, daW)); });
-      if (tante && mostra.length < carte.length) scena.appendChild(el("p", { class: "pk-dito", text: "Qui le nuove e le più belle: tutte le altre sono già nel tuo album" }));
+      if (tante && mostra.length < carte.length) scena.appendChild(el("p", { class: "pk-dito", style: "position:static;transform:none;margin:12px 0 0", text: "Qui le nuove e le più belle: tutte le altre sono già nel tuo album" }));
       tasti(true);
     }
     // ---- «📦 Aprili tutti»: una striscia, l'onda dei pacchetti (al massimo 6 in vista, sempre più veloce, un tocco salta alla fine),
@@ -18436,6 +18454,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var d = null, parte = false, salta = false;
       G.giu = function (ev) { if (parte) { salta = true; return; } d = { x: ev.clientX, y: ev.clientY }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d || parte) return; var dx = ev.clientX - d.x; nodi[0].querySelector(".pk-taglio i").style.transform = "scaleX(" + Math.min(1, Math.abs(dx) / (nodi[0].clientWidth * 0.8)).toFixed(3) + ")"; };
+      G.no = function () { if (!d || parte) return; d = null; nodi[0].querySelector(".pk-taglio i").style.transform = "scaleX(0)"; };
       G.su = function (ev) { if (!d || parte) return; var dx = ev.clientX - d.x, dy = ev.clientY - d.y; d = null; if (Math.abs(dx) > nodi[0].clientWidth * 0.45 && Math.abs(dx) > Math.abs(dy)) { parte = true; dito.textContent = "👆 Tocca per saltare alla fine"; via(0); } else nodi[0].querySelector(".pk-taglio i").style.transform = "scaleX(0)"; };
       var passo = 460;
       function via(i) {   // il pacchetto i si apre (l'oro si accende senza fermare la fila), la fila avanza
@@ -18460,7 +18479,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var vicine = 0;
       function disegna(off) {
         slot(i); for (var j = i - vicine; j <= i + vicine; j++) slot(j);
-        Object.keys(posti).forEach(function (k) { var j = +k, n = posti[k]; if (Math.abs(j - i) > 3) { n.remove(); delete posti[k]; return; } var p = (j - i) * (w + gap) + off, z = 1 - Math.min(1, Math.abs(p) / (w + gap)) * 0.14; n.style.transform = "translateX(" + p.toFixed(1) + "px) scale(" + z.toFixed(3) + ")"; n.style.opacity = (1 - Math.min(0.6, Math.abs(p) / (w + gap) * 0.45)).toFixed(3); });
+        Object.keys(posti).forEach(function (k) { var j = +k, n = posti[k]; if (Math.abs(j - i) > 3) { liberaNodo(n); delete posti[k]; return; } var p = (j - i) * (w + gap) + off, z = 1 - Math.min(1, Math.abs(p) / (w + gap)) * 0.14; n.style.transform = "translateX(" + p.toFixed(1) + "px) scale(" + z.toFixed(3) + ")"; n.style.opacity = (1 - Math.min(0.6, Math.abs(p) / (w + gap) * 0.45)).toFixed(3); });
         conto.textContent = (i + 1) + " / " + carte.length + " · ↔ scorri col dito" + (i === carte.length - 1 ? " · ✓ ultima" : "");
       }
       function vai(j) {
@@ -18473,6 +18492,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var avanti = function () { prepara(carte.slice(i + 1, i + 4), w); };
       G.giu = function (ev) { d = { x: ev.clientX, y: ev.clientY }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d) return; var dx = ev.clientX - d.x; disegna(dx); };
+      G.no = function () { if (!d) return; d = null; disegna(0); };
       G.su = function (ev) { if (!d) return; var dx = ev.clientX - d.x; d = null; if (dx < -40) { if (i >= carte.length - 1) return fine(); vai(i + 1); } else if (dx > 40) vai(i - 1); else { disegna(0); if (Math.abs(dx) < 8) { if (i >= carte.length - 1) return fine(); vai(i + 1); } } };
       piede.appendChild(el("button", { class: "btn", text: "⏩ Vai al riassunto", onclick: fine }));
       function fine() { libVisto(e.t || (albStat().pkUltimo || {}).t); riassunto(carte, true); }
@@ -18523,6 +18543,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     clearTimeout(LIB.tRes);
     LIB.tRes = setTimeout(function () {
       if (!LIB.s || !LIB.s.isConnected) { libChiudiAperto(); return; }
+      if (LIB.cat) return;   // (📚 il catalogo si misura da sé: qui dava un errore ogni volta che su iPhone si muoveva la barra di Safari)
       if (LIB.giro || LIB.scena.querySelector(".lb-cop")) return;
       var o = libOrizz();
       if (o) libAperto(LIB.i);

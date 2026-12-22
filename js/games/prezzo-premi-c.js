@@ -34,6 +34,13 @@
   }
   function svuota(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function eTu(A, id) { return A.nome(id) === "Tu"; }
+  // («ci va più vicino Luca», «ci vai più vicino tu», «ci andate più vicino tu e Sara», «ci vanno più vicino in 4»: a pari merito si dicono tutti)
+  function piuVicino(A, ids) {
+    var io = ids.some(function (id) { return eTu(A, id); }), n = ids.filter(function (id) { return !eTu(A, id); }).map(function (id) { return A.nome(id); });
+    if (io) n.unshift("tu");
+    if (n.length < 2) return (io ? "ci vai" : "ci va") + " più vicino " + (n[0] || "");
+    return (io ? "ci andate" : "ci vanno") + " più vicino " + (n.length > 3 ? "in " + n.length : n.slice(0, -1).join(", ") + " e " + n[n.length - 1]);
+  }
   function mioTelefono(A, id) { return A.locale === "telefono" || id === A.io; }
   // («Tutte giuste per te e Luca», mai «per Tu e Luca»)
   function elenco(A, ids) { var n = ids.map(function (id) { var x = A.nome(id); return x === "Tu" && ids.length > 1 ? "te" : x; }); return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " e " + n[n.length - 1]; }
@@ -208,13 +215,13 @@
       // le corsie: da 0 € a un po' più del carrello più caro (almeno 30 €), con la fascia verde
       var alto = Math.min(60, Math.max(30, Math.ceil(Math.max.apply(null, g.map(function (x) { return x.T; }).concat([0])) * 1.08)));
       var righe = g.map(function (x, j) {
-        var carr = el("span", { class: "pzc-carr", text: "🛒" }), lab = el("span", { class: "pzc-lab" }), banda = el("span", { class: "pzc-banda" });
+        var carr = el("span", { class: "pzc-carr", text: "🛒" }), lab = el("span", { class: "pzc-lab" }), pt = el("span", { class: "pt", style: "visibility:hidden" }), banda = el("span", { class: "pzc-banda" });
         banda.style.left = (100 * min / alto) + "%"; banda.style.width = (100 * (max - min) / alto) + "%";
         carr.style.setProperty("--col", COLORI[j % COLORI.length]);
         var trk = el("span", { class: "pzc-trk" }, [ banda, carr ]);
-        var r = el("div", { class: "pzc-lane" }, [ A.fac(x.id), el("span", { class: "nm", text: A.nome(x.id) }), trk, lab ]);
+        var r = el("div", { class: "pzc-lane" }, [ A.fac(x.id), el("span", { class: "nm", text: A.nome(x.id) }), trk, lab, pt ]);   // (il posto dei punti c'è da subito: se arriva dopo, la corsia si stringe e il carrello esce dalla fascia)
         corsie.appendChild(r);
-        return { x: x, r: r, carr: carr, trk: trk, lab: lab };
+        return { x: x, r: r, carr: carr, trk: trk, lab: lab, pt: pt };
       });
       fila.adatta();
       A.ST.FX.rullo(0.9);
@@ -225,9 +232,9 @@
       corsie.classList.add("su");
       A.ST.FX.rullo(1.6);
       righe.forEach(function (c) {
-        var w = c.trk.clientWidth - c.carr.offsetWidth;
+        var w = c.trk.clientWidth, cw = c.carr.offsetWidth;
         c.carr.style.transitionDelay = (Math.random() * 0.25).toFixed(2) + "s";
-        c.carr.style.transform = "translateX(" + Math.max(0, Math.round(w * Math.min(1, c.x.T / alto))) + "px)";
+        c.carr.style.transform = "translateX(" + Math.max(0, Math.min(w - cw, Math.round(w * c.x.T / alto - cw / 2))) + "px)";
       });
       await A.dorme(TS.corsa); if (!A.vivo()) return;
       var dentro = [];
@@ -235,7 +242,7 @@
         var x = c.x, pt = (A.punti || {})[x.id] != null ? A.punti[x.id] : x.pt;
         c.lab.textContent = pezzi(x.q) ? A.fmtE(x.T) : "—";
         c.r.classList.add(!pezzi(x.q) ? "male" : x.d === 0 ? "dentro" : pt ? "bene" : "male");
-        if (pt) c.r.appendChild(el("span", { class: "pt", text: "+" + A.fmtN(pt) }));
+        if (pt) { c.pt.textContent = "+" + A.fmtN(pt); c.pt.style.visibility = ""; }
         if (pezzi(x.q) && x.d === 0) dentro.push(x);
         var f = c.r.querySelector(".fac"); if (f) f.parentNode.replaceChild(A.fac(x.id, x.d === 0 && pezzi(x.q) ? "evviva" : pt ? "esulta" : "triste"), f);
       });
@@ -248,7 +255,7 @@
         banner.textContent = dentro.length === 1 ? (eTu(A, dentro[0].id) ? "🛒 Spesa perfetta!" : "🛒 Spesa perfetta per " + A.nome(dentro[0].id) + "!") : "🛒 Spesa perfetta per " + elenco(A, dentro.map(function (x) { return x.id; })) + "!";
       } else if (vicino) {
         banner.className = "pz-banner pzc-bn";
-        banner.textContent = "😅 Nessuno nella fascia: " + (eTu(A, vicino.id) ? "ci vai più vicino tu" : "ci va più vicino " + A.nome(vicino.id)) + " (" + A.fmtE(vicino.T) + ")";
+        banner.textContent = "😅 Nessuno nella fascia: " + piuVicino(A, g.filter(function (x) { return pezzi(x.q) && Math.abs(x.d - vicino.d) < 0.005; }).map(function (x) { return x.id; })) + " (" + A.fmtE(vicino.T) + ")";
         A.ST.pubblico(A.S, "applauso");
       } else {
         banner.className = "pz-banner no pzc-bn"; banner.textContent = "🛒 Carrelli vuoti!";
@@ -404,7 +411,7 @@
       A.sch.appendChild(cbox); A.sch.appendChild(righe); A.sch.appendChild(banner);
       var rr = g.map(function (x) {
         var cif = el("span", { class: "pzc-comb" }), testo = x.c ? conPunto(x.c) : null;
-        if (testo) testo.forEach(function (c) { cif.appendChild(el("span", { class: c === "." ? "pt" : "c", text: c })); });
+        if (testo) testo.forEach(function (c) { cif.appendChild(el("span", { class: c === "." ? "dot" : "c", text: c })); });
         else cif.appendChild(el("span", { class: "vuota", text: A.nome(x.id) === "Tu" ? "non l'hai toccata" : "non l'ha toccata" }));   // (20 nov 2026: «Tu… non l'hai toccata»)
         var r = el("div", { class: "pzc-cassa" }, [ A.fac(x.id), el("span", { class: "nm", text: A.nome(x.id) }), cif, el("span", { class: "lucc", text: "🔒" }) ]);
         return { x: x, r: r, cif: cif };
@@ -435,7 +442,7 @@
       } else {
         var best = g.filter(function (x) { return x.c; }).sort(function (a, b) { return b.n - a.n || a.ms - b.ms; })[0];
         banner.className = best && best.n ? "pz-banner pzc-bn" : "pz-banner no pzc-bn";
-        banner.textContent = best && best.n ? "🔒 Resta chiusa: " + (eTu(A, best.id) ? "ci vai più vicino tu" : "ci va più vicino " + A.nome(best.id)) + " (" + best.n + " cifre su " + vero.length + ")" : "🔒 Resta chiusa per tutti!";
+        banner.textContent = best && best.n ? "🔒 Resta chiusa: " + piuVicino(A, g.filter(function (x) { return x.c && x.n === best.n; }).map(function (x) { return x.id; })) + " (" + best.n + " cifre su " + vero.length + ")" : "🔒 Resta chiusa per tutti!";
         A.ST.pubblico(A.S, best && best.n ? "applauso" : "ohh"); if (!(best && best.n)) A.FX.trombone();
       }
       await A.dorme(TC.esito + TC.fine);
@@ -469,6 +476,7 @@
       ".pzc-corsie{display:flex;flex-direction:column;gap:5px;width:100%;max-width:460px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}.pzc-corsie.su{opacity:1;transform:none}",
       ".pzc-lane{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;border-radius:12px;background:rgba(255,255,255,.08)}",
       ".pzc-lane .fac{width:26px;height:26px;flex:0 0 auto}.pzc-lane .nm{flex:0 0 62px;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".pzc-lane .pt{box-sizing:border-box;min-width:44px;text-align:center}.pzc-lane .nm{text-align:left}",
       ".pzc-trk{position:relative;flex:1;min-width:60px;height:24px;border-radius:12px;background:rgba(255,255,255,.12);overflow:hidden}",
       ".pzc-banda{position:absolute;top:0;bottom:0;background:rgba(105,240,174,.45);box-shadow:inset 0 0 0 2px var(--o-verde)}",
       ".pzc-carr{position:absolute;left:0;top:1px;font-size:18px;line-height:22px;filter:drop-shadow(0 0 3px var(--col,#fff));transition:transform 2.1s cubic-bezier(.25,.8,.3,1)}",
@@ -488,9 +496,9 @@
       ".pzc-dial.chiuso .pzc-cifra{opacity:.75}",
       ".pzc-casse{display:flex;flex-direction:column;gap:5px;width:100%;max-width:440px}",
       ".pzc-cassa{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 3px;border-radius:12px;background:rgba(255,255,255,.08);animation:pzSu .35s both}",
-      ".pzc-cassa .fac{width:26px;height:26px;flex:0 0 auto}.pzc-cassa .nm{flex:1;min-width:0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".pzc-cassa .fac{width:26px;height:26px;flex:0 0 auto}.pzc-cassa .nm{text-align:left;flex:1;min-width:0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".pzc-comb{display:flex;gap:2px;flex:0 0 auto}.pzc-comb .c{min-width:17px;text-align:center;font-weight:900;font-size:15px;border-radius:5px;background:#05030f;color:#ffd43b;padding:1px 0;transition:background .3s,color .3s}",
-      ".pzc-comb .c.si{background:var(--o-verde);color:var(--o-verde-testo)}.pzc-comb .c.no{background:#c92a2a;color:#fff}.pzc-comb .pt{font-weight:900;color:var(--o-oro)}.pzc-comb .vuota{font-size:11px;color:var(--o-tenue)}",
+      ".pzc-comb .c.si{background:var(--o-verde);color:var(--o-verde-testo)}.pzc-comb .c.no{background:#c92a2a;color:#fff}.pzc-comb .dot{font-weight:900;color:var(--o-oro)}.pzc-comb .vuota{font-size:11px;color:var(--o-tenue)}",
       ".pzc-cassa .lucc{flex:0 0 auto;font-size:18px}.pzc-cassa.aperta{background:rgba(105,240,174,.22);box-shadow:0 0 0 2px var(--o-verde)}",
       ".pzc-casse.fitto .pzc-cassa{padding:1px 6px 1px 2px}.pzc-casse.fitto .fac{width:22px;height:22px}.pzc-casse.fitto .pzc-comb .c{font-size:13px;min-width:15px}",
       "@media (prefers-reduced-motion:reduce){.pzc-carr,.pzc-corsie{transition:none}.pzc-cifra.giro,.pzc-cassa{animation:none}}"

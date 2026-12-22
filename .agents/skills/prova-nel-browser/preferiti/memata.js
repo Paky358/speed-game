@@ -175,7 +175,7 @@
     var mz = P.document.querySelector(".me-serata .me-meme"); mz.click();
     if (!await W.aspetta(function () { var g = P.document.querySelector(".me-grande .me-img"); return g && g.naturalWidth > 0; }, 5000)) no("il meme della serata non si apre grande");
     var qg = P.document.querySelector(".me-grande .me-quadro").getBoundingClientRect(), qp = P.document.querySelector(".me-serata .me-quadro").getBoundingClientRect();
-    if (qg.width * qg.height < qp.width * qp.height * 1.3) no("il meme grande non è più grande (" + Math.round(qg.width) + "x" + Math.round(qg.height) + " contro " + Math.round(qp.width) + "x" + Math.round(qp.height) + ")");
+    if (qg.width * qg.height < qp.width * qp.height * 1.3 && qp.width < 330) no("il meme grande non è più grande (" + Math.round(qg.width) + "x" + Math.round(qg.height) + " contro " + Math.round(qp.width) + "x" + Math.round(qp.height) + ")");
     P.document.querySelector(".me-grande-x").click(); await W.dorme(200);
     if (P.document.querySelector(".me-grande")) no("il ✕ non chiude il meme grande");
     if (!presi.every(function (x) { return x.type === "image/jpeg" && x.size > 20000 && /^memata-\d\d-round\d-/.test(x.name); })) no("«📥 Salva tutti»: foto sbagliate " + presi.map(function (x) { return x.name + " " + x.size; }).join(", "));

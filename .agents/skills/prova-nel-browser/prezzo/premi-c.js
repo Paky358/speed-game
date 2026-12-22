@@ -157,7 +157,9 @@
     if (!P2._fatti.a || P2._fatti.b || P2._fatti.c) no("Cassaforte: «fatto» solo con «🔓 Apri!» e una combinazione valida");
     var f2 = cf.fine(s2, P2), n = s2.vero.length;
     if (f2.punti.a !== 60 * n + 400) no("Cassaforte aperta = " + (60 * n + 400) + ", invece " + f2.punti.a);
-    if (f2.punti.b !== 0 || f2.punti.c !== 0 || f2.punti.d !== 0) no("Cassaforte: combinazione di partenza (nessuna cifra a posto), mosse cattive e chi non tocca = 0: " + JSON.stringify(f2.punti));
+    // con cifre ripetute o uno 0 una cifra può essere per forza già al suo posto: la combinazione di partenza vale quelle
+    var giaLi = s2.mix.filter(function (c, i) { return c === s2.vero[i]; }).length;
+    if (f2.punti.b !== 60 * giaLi || f2.punti.c !== 0 || f2.punti.d !== 0) no("Cassaforte: combinazione di partenza = " + 60 * giaLi + ", mosse cattive e chi non tocca = 0: " + JSON.stringify(f2.punti));
     if (!f2.carrello.a || f2.carrello.b) no("Cassaforte: a casa il premio solo chi apre");
     var dur2 = cf.durata(f2.riv, P2); if (!(dur2 > 6000 && dur2 < 16000)) no("Cassaforte: durata della rivelazione " + dur2);
     function aperte(liv) { var c = 0; for (var q = 0; q < 200; q++) { var Pq = Pfinto(["x"]), s = cf.prepara(Pq), m = cf.bot(s, { id: "x", livello: liv }, Pq); if (m.some(function (x) { return x.ms > 30000; })) no("Cassaforte: mossa del Bot dopo il tempo"); m.forEach(function (x) { cf.mossa(s, "x", x.m, Pq); }); var fin = cf.fine(s, Pq); if (fin.riv.g[0].aperta) c++; } return c; }
