@@ -113,7 +113,7 @@
     blackjack:       ["Arriva a 21 senza sballare e batti il banco.", "10 min"],
     poker:           ["Texas Hold'em o all'italiana, con le tue Speed Coins.", "15 min"],
     ruota:           ["Gira la ruota, chiama le lettere e indovina la frase.", "15 min"],
-    ordine:          ["Il capo dà un indizio, la squadra trova le sue parole.", "10 min"],
+    ordine:          ["Un indizio, e la squadra trova le parole.", "10 min"],
     scarabocchio:    ["Uno disegna, gli altri indovinano: più in fretta, più punti.", "10 min"],
     taboo:           ["Spiega la parola senza dire quelle vietate.", "15 min"],
     balla:           ["Inventa una balla credibile e scova la notizia vera.", "15 min"],
