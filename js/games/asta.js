@@ -3392,7 +3392,17 @@
   // 🚀 (22 dic 2026, il proprietario: «Quando pubblichiamo l'app a tutti l'asta si può fare solamente per i giocatori di quest'anno») col lancio
   // acceso chi non è IL PAPPONE non sceglie l'anno: la scelta non c'è, e una partita NUOVA parte da oggi anche se le regole ricordate dicono un
   // anno passato. Le partite già aperte (la foto, la ripresa, il vice) tengono il loro: è nascosta la scelta, non la partita. → docs/giochi/astafanta.md
-  function soloOggi() { var C = window.SGCuore; try { return !!(C && C.lancioAcceso && C.lancioAcceso()); } catch (e) { return false; } }
+  // 👥 (22 dic 2026 sera, il proprietario: «All'account il duce e all'account il duce 2 puoi far vedere le altre annate del fantacalcio perché sono gli
+  // amici miei che ci giocano») ANNI_ANCHE: gli altri profili che scelgono l'anno (un altro amico = un altro nome qui). Solo profili VERI, mai un ospite
+  // che si scrive quel nome; il confronto è come quello dell'accesso (emailDa di js/nube.js): maiuscole, spazi e segni non contano, i numeri sì
+  var ANNI_ANCHE = ["il duce", "il duce 2"];
+  function chiaveProfilo(n) { return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function anniAnche(C) {
+    if (!(C.profiloVero && C.profiloVero())) return false;
+    var k = chiaveProfilo((C.profiloAttivo() || {}).nome);
+    return ANNI_ANCHE.some(function (n) { return chiaveProfilo(n) === k; });
+  }
+  function soloOggi() { var C = window.SGCuore; try { return !!(C && C.lancioAcceso && C.lancioAcceso()) && !anniAnche(C); } catch (e) { return false; } }
   function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
 
