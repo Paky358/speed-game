@@ -2776,7 +2776,7 @@
       dove.nomiChi = false;   // 🏷️ (8 nov 2026, il proprietario: in campo SOLO il colore) la regola «In campo, di chi è» non c'è più: chi l'aveva accesa torna come tutti
       dove.giornate = giornateDi(dove);   // 🏆 quante giornate (30 ott 2026): di base 1, com'era; 3 = due veloci e la terza intera (spente dal 16 nov 2026: sempre 1, vedi TRE_GIORNATE)
       dove.compra = compraDi(dove);   // 💰 come si compra (2 nov 2026): di base l'asta normale
-      dove.stagione = stagioneDi(dove);   // 📅 la stagione (16 nov 2026): di base oggi (null)
+      dove.stagione = stagioneNuova(dove);   // 📅 la stagione (16 nov 2026): di base oggi (null)
       // contenitori che compaiono/spariscono in base alla modalità scelta
       var wrapCrediti = el("div", {}), wrapTema = el("div", {}), wrapFanta = el("div", { hidden: "hidden" }), wrapMal = el("div", {}), wrapRound = el("div", {});
 
@@ -2896,8 +2896,8 @@
       [["oggi", "📅", "Oggi", "I calciatori di quest'anno"]].concat(ELENCO_STAGIONI.slice().sort().reverse().map(function (s) { return [s, "🕰️", s, DETTO_STAGIONE[s] || "Serie A " + s]; })).forEach(function (o) {
         bS[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliStagione(o[0] === "oggi" ? null : o[0]); } }, [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
       });
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));
-      wrapFanta.appendChild(el("div", { class: COPPIA, "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
+      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));   // (🚀 col lancio l'anno lo sceglie solo il proprietario)
+      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: COPPIA, "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
 
       scegliStagione(dove.stagione);
       // 💰 come si compra (2 nov 2026, il proprietario): l'asta di sempre, tutta a buste chiuse, o le buste solo per i più forti
@@ -3128,7 +3128,7 @@
       var rs = RIP_USATA !== t && t.ripresa && t.ripresa.stato;
       if (rs && rs.formato && t.impostazioni && (t.impostazioni.modo === "online" || t.impostazioni.modo === "bot")) formato = rs.formato;   // (la partita ripresa decide la modalità)
       if (formato === "fanta") {
-        var sgF = stagioneDi(rs && rs.formato === "fanta" ? rs : t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
+        var sgF = rs && rs.formato === "fanta" ? stagioneDi(rs) : stagioneNuova(t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
         if (t.impostazioni && t.impostazioni.modo === "trova") {   // 🔎 (in «Trova la partita» si gioca solo «Oggi»: la partita ripresa riprende)
           if (rs && rs.formato === "fanta") return conStagione(t, null, function () { hostFanta(t, false, { ripreso: 1 }); });
           return trovaFanta(t);
@@ -3389,6 +3389,11 @@
     if (im && !("stagione" in im)) s = stagioneProva();   // 🧪 (solo le prove: tutte le prove dell'asta rifatte con la 2017-18, vedi preferiti/asta-stagione.js)
     return s && STAGIONI[s] ? s : null;
   }
+  // 🚀 (22 dic 2026, il proprietario: «Quando pubblichiamo l'app a tutti l'asta si può fare solamente per i giocatori di quest'anno») col lancio
+  // acceso chi non è IL PAPPONE non sceglie l'anno: la scelta non c'è, e una partita NUOVA parte da oggi anche se le regole ricordate dicono un
+  // anno passato. Le partite già aperte (la foto, la ripresa, il vice) tengono il loro: è nascosta la scelta, non la partita. → docs/giochi/astafanta.md
+  function soloOggi() { var C = window.SGCuore; try { return !!(C && C.lancioAcceso && C.lancioAcceso()); } catch (e) { return false; } }
+  function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
 
   function datiStagione(id) { return id ? ((window.SG_FANTA_STAGIONI || {})[id] || null) : null; }
@@ -16243,7 +16248,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     t.onRegole = function (im) {
       if (st.trova) return;   // 🔎 (in «Trova la partita» le regole sono quelle: Oggi, niente scambi, tempi corti)
       if (!st.iniziata && formatoDi(t, im) !== "fanta") { st.morto = true; TM.smetti(); avviaAsta(t); return; }
-      if (!st.iniziata) { st.stagione = stagioneDi(im); caricaStagione(st.stagione); }   // 📅 (il pezzo della stagione comincia ad arrivare subito)
+      if (!st.iniziata) { st.stagione = stagioneNuova(im); caricaStagione(st.stagione); }   // 📅 (il pezzo della stagione comincia ad arrivare subito)
       if (!st.iniziata) { st.giornata = im.giornata !== false; st.giornate = giornateDi(im);
  st.vs = vsDi(im); st.nomiChi = false; st.ban = im.ban !== false; st.compra = compraDi(im); st.ovrAsta = im.ovrAsta === true; st.scambiOn = scambiOn(im); }   // ⚽ la giornata (e 🏆 quante): si decide in saletta
     };
@@ -16710,6 +16715,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.giocatori.sort(function (a, b) { return (b.id === IO) - (a.id === IO); });   // (chi tiene la partita è il primo: in saletta ha la corona)
       st.giocatori.forEach(function (g) { g.crediti = FANTA_BUDGET; g.kit = []; g.conta = { P: 0, D: 0, C: 0, A: 0 }; g.stelle = 0; g.asteVinte = 0; g.st = statNuove(); });
       st.titoli = null; st.gufi = null; st.scambi = null;   // 🔄
+      if (soloOggi()) st.stagione = null;   // 🚀 (un amico che ha preso il posto del proprietario: la partita dopo è di quest'anno)
       if (soloBot) return conBot();   // 🤖 (coi Bot niente saletta: si riparte subito)
       if (st.trova && st.amichevole) { st.trova = null; st.amichevole = 0; chiudiAnn(); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); st.trovaVai = null; st.giocatori = st.giocatori.filter(function (g) { return !g.bot; }); }   // 👥 (il gruppo torna nella sua saletta)
       else if (st.trova) return cb.onAncora();   // 🔎 (si cerca un'altra partita)
