@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 702,
+    data: "22 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: carte rilette una per una",
+    descrizione: [
+      "Abbiamo ricontrollato tutte le carte: in circa 80 la spiegazione è più precisa o più chiara.",
+      "Via 10 carte: una doppia e nove molto antiche con una data su cui gli studiosi non sono d'accordo."
+    ]
+  },
+  {
     v: 701,
     data: "22 dicembre 2026",
     titolo: "💡 Il Quiz: domande rilette una per una",

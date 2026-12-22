@@ -13,7 +13,7 @@
     { anno: 2003, titolo: "Caparezza si fa conoscere al grande pubblico", fatto: "Con l'album «Verità supposte» e brani come «Fuori dal tunnel» il rapper pugliese ottiene il primo grande successo." },
     { anno: 2006, titolo: "Fabri Fibra apre il rap italiano al mainstream", fatto: "L'album «Tradimento», il suo primo con una major, porta l'hip hop italiano a un pubblico molto più ampio." },
     { anno: 2008, titolo: "Marracash pubblica il suo album d'esordio", fatto: "Il disco omonimo, con la hit «Badabum Cha Cha», lancia la carriera solista del rapper siciliano." },
-    { anno: 2012, titolo: "Emis Killa debutta con un album da disco di platino", fatto: "«L'erba cattiva» segna l'esordio discografico del rapper lombardo con collaborazioni tra i big del genere." },
+    { anno: 2012, titolo: "Emis Killa debutta con un album da disco di platino", fatto: "«L'erba cattiva» è il primo album in studio del rapper lombardo, con collaborazioni tra i big del genere." },
     { anno: 2015, titolo: "Sfera Ebbasta pubblica il disco che apre l'era della trap italiana", fatto: "Esce «XDVR», realizzato con il producer Charlie Charles e diventato un punto di svolta per il genere in Italia." },
     { anno: 2017, titolo: "J-Ax e Fedez pubblicano il loro album in coppia", fatto: "«Comunisti col Rolex» diventa uno dei dischi italiani più venduti dell'anno, trainato da singoli di grande successo." },
     { anno: 2018, titolo: "Ghali conquista le classifiche con un nuovo singolo", fatto: "«Cara Italia» diventa uno dei brani italiani più ascoltati e discussi dell'anno." },
@@ -24,7 +24,7 @@
     { anno: 2003, titolo: "I Club Dogo pubblicano «Mi Fist»", fatto: "L'album d'esordio del gruppo diventa un manifesto dello street rap milanese." },
     { anno: 2011, titolo: "Guè Pequeno pubblica il suo primo disco da solista", fatto: "Esce «Il ragazzo d'oro», primo album fuori dai Club Dogo." },
     { anno: 2019, titolo: "Marracash pubblica l'album «Persona»", fatto: "Concept album sulle diverse facce dell'artista, acclamato da critica e pubblico." },
-    { anno: 1994, titolo: "Gli Articolo 31 sfondano con «Ohi Maria»", fatto: "Il singolo, dall'album «Messa di vespiri», diventa il tormentone dell'estate e porta il rap in tutte le radio." },
+    { anno: 1995, titolo: "Gli Articolo 31 vincono «Un disco per l'estate» con «Ohi Maria»", fatto: "Il singolo, dall'album «Messa di vespiri», porta il rap in tutte le radio." },
     { anno: 1990, titolo: "Onda Rossa Posse pubblica «Batti il tuo tempo»", fatto: "Il disco nasce nell'ambiente del rap militante romano." },
     { anno: 1991, titolo: "Gli Isola Posse All Stars pubblicano «Stop al panico»", fatto: "Il collettivo bolognese porta su disco il suo rap di protesta." },
     { anno: 1992, titolo: "Frankie hi-nrg mc debutta con «Fight da faida»", fatto: "Il singolo affronta mafie, violenza e corruzione." },
@@ -201,10 +201,10 @@
     { anno: 2024, titolo: "Geolier arriva secondo a Sanremo con «I p' me, tu p' te»", fatto: "Canta in napoletano: vince la serata delle cover, poi lo batte solo Angelina Mango." },
     { anno: 2024, titolo: "Ghali porta un alieno sul palco di Sanremo", fatto: "Si chiama Rich Ciolino e lo accompagna mentre canta «Casa mia»." },
     { anno: 2024, titolo: "Anna canta «30°C»", fatto: "Il tormentone dell'estate della rapper di La Spezia." },
-    { anno: 2024, titolo: "Sfera Ebbasta fa il suo primo concerto a San Siro", fatto: "Due sere di fila per il ragazzo di Cinisello Balsamo: è il primo rapper italiano a farlo." },
+    { anno: 2024, titolo: "Sfera Ebbasta fa il suo primo concerto a San Siro", fatto: "Due sere di fila nello stadio di Milano per il ragazzo di Cinisello Balsamo." },
     { anno: 2025, titolo: "Marracash fa il primo tour negli stadi di un rapper italiano", fatto: "Due sere di fila a San Siro, nella sua Milano." },
     { anno: 2026, titolo: "Sayf arriva secondo a Sanremo con «Tu mi piaci tanto»", fatto: "Il rapper ligure era alla sua prima volta al Festival." },
     { anno: 2026, titolo: "Fedez e Marco Masini cantano «Male necessario» a Sanremo", fatto: "Arrivano tra i primi cinque." },
-    { anno: 2026, titolo: "Ghali legge una poesia di Gianni Rodari all'apertura delle Olimpiadi invernali, a San Siro", fatto: "È «Promemoria», una poesia contro la guerra: nello stesso momento c'è sul palco l'attrice Charlize Theron." }
+    { anno: 2026, titolo: "Ghali legge una poesia di Gianni Rodari all'apertura delle Olimpiadi invernali, a San Siro", fatto: "È «Promemoria», una poesia contro la guerra: nella cerimonia c'è anche l'attrice Charlize Theron." }
   ]
 });
