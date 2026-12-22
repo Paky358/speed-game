@@ -194,4 +194,23 @@
     if (esiti.some(function (e) { return /^NO/.test(e); })) A.no(esiti.join("\n"));
     return esiti.join(" · ");
   } });
+  // et1 (22 dic 2026, le etichette più piccole sulle tessere): la home degli ospiti (lancio acceso) e del proprietario a 412 e 360, in cima.
+  //      W.__pfOpz = { tag: "prima"|"dopo"|"senza-cat", senzaCat: true = le etichette di categoria tolte (solo per la foto) }
+  COPIONE.aggiungi("et1", { nome: "Etichette sulle tessere: foto della home a 412 e 360", fai: async function () {
+    var o = W.__pfOpz || {}, tag = o.tag || "foto", mis = [[412, 915], [360, 640]], misure = [];
+    for (var i = 0; i < mis.length; i++) {
+      var L = mis[i][0], Al = mis[i][1];
+      var G = await ospite("Osp" + L, L, Al, i * 900);
+      W.clicca(G, /Gioca/, ".bp-gioca"); await W.aspetta(function () { return tessere(G).length; }, 8000);
+      var P = await W.apriTel("Pap" + L, { x: i * 900 + L + 20, profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); misura("Pap" + L, L, Al, i * 900 + L + 20);
+      await W.aspetta(function () { return tessere(P).length; }, 8000);
+      [G, P].forEach(function (w) { var st = w.document.createElement("style"); st.textContent = ".sg-pillola{display:none!important}" + (o.senzaCat ? ".tessera[data-cat]::after{display:none!important}" : ""); w.document.head.appendChild(st); });
+      await W.dorme(1500); suCima(G); suCima(P); await W.dorme(300);
+      var e = G.document.querySelector(".home .tess-etich"), c = P.document.querySelector(".home .tessera[data-cat]");
+      if (e) { var r = e.getBoundingClientRect(); misure.push(L + " etichetta " + Math.round(r.width) + "x" + Math.round(r.height) + " " + G.getComputedStyle(e).fontSize); }
+      if (c) { var cs = P.getComputedStyle(c, "::after"); misure.push(L + " categoria " + cs.fontSize + " alta " + cs.height); }
+      await W.scatta("Osp" + L, "et-" + tag + "-ospite-" + L); await W.scatta("Pap" + L, "et-" + tag + "-proprietario-" + L);
+    }
+    return misure.join(" · ");
+  } });
 })();
