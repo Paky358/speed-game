@@ -9,6 +9,28 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 691,
+    data: "22 dicembre 2026",
+    titolo: "📡 Stessa Lunghezza d'Onda: tutto si legge meglio",
+    descrizione: [
+      "Sullo stesso telefono, a squadre, alla fine si legge chi ha vinto.",
+      "In 2 o in 3 l'avviso all'inizio non copre più i punteggi e l'orologio.",
+      "A squadre i nomi sotto i punti si vedono interi in altezza, e a pari merito nessuno viene preso in giro con «Fuori frequenza»."
+    ]
+  },
+  {
+    v: 690,
+    data: "22 dicembre 2026",
+    titolo: "☝️ Una parola sola: indizi che si leggono sempre bene",
+    descrizione: [
+      "Gli indizi lunghi stanno interi sulla carta oppure vanno a capo col trattino: in tanti, sui telefoni piccoli, restava una lettera da sola sotto.",
+      "Sotto le carte cancellate si legge sempre tutto il motivo: «doppione», «non vale» o «simili».",
+      "Indizi e risposte si vedono sempre in maiuscolo, comunque li scrivi.",
+      "In 3 giocatori chi indovina legge che gli indizi sono due a testa.",
+      "Chi arriva a partita cominciata legge subito «Entri al prossimo turno»."
+    ]
+  },
+  {
     v: 689,
     data: "22 dicembre 2026",
     titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",

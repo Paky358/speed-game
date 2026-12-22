@@ -124,7 +124,7 @@
     lunghezza:       ["Trova il bersaglio sulla scala: indovina cosa pensano gli amici.", "10 min"],
     chidinoi:        ["A turno uno è sotto torchio: vince chi la pensa come gli amici.", "15 min"],
     prezzo:          ["Quanto costa? Chi ci va più vicino vince, come in TV.", "15 min"],
-    unaparola:       ["Un indizio di una parola sola a testa: quelli uguali si cancellano.", "10 min"],
+    unaparola:       ["Un indizio a testa: quelli uguali si cancellano.", "10 min"],
     dadoveviene:     ["Da che paese viene questo piatto? Hai tre tentativi.", "10 min"],
     memata:          ["Scrivi la battuta sul meme: vince chi fa ridere di più.", "10 min"],
     muro:            ["Uno risponde, il compagno scommette le palline sul muro.", "15 min"],
