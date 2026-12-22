@@ -1,6 +1,6 @@
 // 🎞️ La linea del tempo, partite intere di controllo (vedi motore.js). ospite: uno arrivato da TikTok apre la stanza, in 4 online (regole di partenza);
 //   due: online in 2; insieme: online in 4 «⚡ Tutti insieme»; solo: da solo sul telefono; locale: in 3 sullo stesso telefono.
-const TIT = "La linea del tempo";
+const TIT = "La Linea del Tempo";
 async function gioca(M, tel, opz) {
   opz = opz || {};
   await M.ev(tel => {
