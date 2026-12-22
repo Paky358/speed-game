@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 683,
+    v: 684,
     data: "22 dicembre 2026",
     titolo: "🕵️ Parole in Codice: scritte che non si coprono",
     descrizione: [
@@ -18,6 +18,17 @@ window.SG_NOVITA = [
       "Nel mazzo Serata due parole quasi uguali, come LETTO e MERLETTO, non escono più insieme sullo stesso tabellone.",
       "Con la chat aperta, il tasto indietro del telefono chiude la chat invece di chiederti se vuoi uscire.",
       "In tutte le stanze il consiglio sulle reazioni non copre più quanti giocatori servono per cominciare."
+    ]
+  },
+  {
+    v: 683,
+    data: "22 dicembre 2026",
+    titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
+    descrizione: [
+      "Adesso ogni partita online della Mini Asta, ognuno dal suo telefono, dà gli stessi punti: con «Trova la partita» o in una stanza con gli amici, anche in due.",
+      "Non ci sono più limiti: contano tutte le partite del giorno e con gli amici si sale fino alla Champions.",
+      "Il primo prende gli stessi punti in qualunque numero siate, in mezzo si scala e perde punti solo l'ultimo. Chi esce a metà conta come ultimo.",
+      "Restano fuori «Gioca coi Bot» e le partite sullo stesso telefono."
     ]
   },
   {
