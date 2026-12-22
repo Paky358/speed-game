@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 678,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: simboli tutti alti uguale",
+    descrizione: [
+      "Gol, porta inviolata, cartellini, assist e tutti gli altri simboli di bonus e malus ora hanno la stessa altezza, stanno sulla stessa linea e hanno lo stesso spazio in mezzo: accanto ai nomi, nelle pagelle, nelle rose, sul podio e nell’album.",
+      "Immagini nuove anche per la scarpetta di chi ha un calciatore in campo, la corona di chi è primo e il lucchetto della busta chiusa."
+    ]
+  },
+  {
     v: 677,
     data: "22 dicembre 2026",
     titolo: "💡 Il Quiz: a posto anche quando siete in tanti",
