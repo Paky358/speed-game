@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 704,
+    data: "22 dicembre 2026",
+    titolo: "🃏 Scopa, Scopa 2 vs 2 e Scopone: più ordinati",
+    descrizione: [
+      "«Hai vinto» e i punti nuovi arrivano solo quando il conto a fine mano è finito: prima svelavano tutto.",
+      "Sui telefoni piccoli il riepilogo si legge intero, anche coi nomi lunghi.",
+      "Nella Scopa 2 vs 2 «Tocca a te!» si accende solo quando tocca davvero a te.",
+      "Nello Scopone i nomi lunghi ai lati del tavolo non si spezzano più."
+    ]
+  },
+  {
     v: 703,
     data: "22 dicembre 2026",
     titolo: "🃏 Black Jack più chiaro",
