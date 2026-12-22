@@ -1322,7 +1322,7 @@
     ".st-gio-ev{font-size:.66rem;white-space:nowrap;overflow:hidden;letter-spacing:-.04em;}",
     // ⏳ la Zona Cesarini (30 ott 2026): la barra rossa che pulsa, la cornice del campo che si scalda, la striscia della radio e del sorpasso,
     // la 👑 su chi è in testa, la scritta di cosa serve al posto delle icone, la freccina del voto (solo transform e opacità)
-    ".st-bar{position:relative;}.st-radio{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;background:#0b3550;color:#fff;font-family:var(--o-tit);font-weight:800;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(-115%);transition:opacity .25s,transform .3s cubic-bezier(.2,1.2,.4,1);pointer-events:none;}",
+    ".st-bar{position:relative;}.st-radio{position:absolute;inset:0;z-index:4;display:flex;gap:5px;align-items:center;justify-content:center;padding:0 10px;border-radius:10px;background:#0b3550;color:#fff;font-family:var(--o-tit);font-weight:800;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(-115%);transition:opacity .25s,transform .3s cubic-bezier(.2,1.2,.4,1);pointer-events:none;}",
     ".st-radio.on{opacity:1;transform:none;}.st-radio.radio{background:linear-gradient(90deg,#0b3550,#14506f);box-shadow:inset 0 0 0 1.5px #4fd8ff;}.st-radio.sorp{background:var(--o-tasto);box-shadow:0 6px 16px rgba(224,34,90,.45);}",
     ".st-rivela.zona .st-bar::after{content:'';position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 2px #ff3d5e;pointer-events:none;animation:stZona 1s ease-in-out infinite alternate;}",
     ".st-rivela.zona .st-az-box::before{content:'';position:absolute;inset:0;z-index:2;border-radius:12px;box-shadow:inset 0 0 22px 3px rgba(255,61,94,.55);pointer-events:none;animation:stZona 1.3s ease-in-out infinite alternate;}",
@@ -1686,7 +1686,7 @@
     // al campo; campo, spalti e calciatori restano come sono»): vetro scuro col filo di luce, testo chiaro, il lampone per il minuto, il ⏩ acceso
     // e «Avanti ▶» (l'unico tasto pieno), il carattere dell'app. I colori di ognuno (quadretti, nomi) e delle squadre restano
     ".st-rivela .sa-testa .sa-tasto{background:var(--o-carta-piena);color:var(--o-testo);font-family:var(--o-tit);font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px var(--o-filo-oro),0 8px 18px -6px rgba(0,0,0,.7);}",
-    ".st-stadio .sa-info{white-space:pre-line;line-height:1.2;}.st-stadio .sa-avviso{position:absolute;z-index:30;left:8px;right:8px;top:6px;margin:0;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:stEntra .35s ease-out;}",   // ⚠️ (21 dic 2026) l'avviso (ultimo duello, ultima chiamata) sta sopra la testata per qualche secondo: il tabellone non si sposta più
+    ".st-stadio .sa-info{white-space:pre-line;line-height:1.2;}.st-stadio .sa-avviso{position:absolute;z-index:30;left:8px;right:8px;top:6px;margin:0;pointer-events:none;background:#ffd43b;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:stEntra .35s ease-out;}",   // ⚠️ (21 dic 2026) l'avviso (ultimo duello, ultima chiamata) sta sopra la testata per qualche secondo: il tabellone non si sposta più
     ".st-tv .st-tv-dx span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;line-height:1.1;overflow-wrap:anywhere;}.st-tv .st-tv-altri{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-bottom:0;margin-bottom:0;}",   // 📐 (i nomi interi, su due righe)
     ".st-rivela.ptc .st-gio-zona{display:none!important;}",   // 🙈 (coi punti coperti lo dice già il «?»: la scimmietta da sola faceva una riga in più)
     ".st-rivela .sa-info{color:var(--o-testo);font-family:var(--o-tit);font-weight:800;}",
@@ -4469,6 +4469,7 @@
     }
     if (/^⚠️ Ultim[oa] (duello|chiamata)/.test(d.avviso || "")) S.info.textContent = S.info.textContent.split("\n")[0] + "\n" + (/^⚠️ Ultimo duello/.test(d.avviso) ? "⚠️ Ultimo duello" : "⚠️ Ultima chiamata");
     if (capo && S.corto && !(d.io != null && capo.id === d.io) && S.chi.scrollWidth > S.chi.clientWidth) S.chi.textContent = "di " + String(capo.nome).split(/[\s_.\-]+/)[0];   // (con le tre etichette: «di Volpe», intero)
+    if (capo && S.corto && !(d.io != null && capo.id === d.io) && S.chi.scrollWidth > S.chi.clientWidth) S.chi.textContent = String(capo.nome).split(/[\s_.\-]+/)[0];   // (non ci sta nemmeno così: «Martina», senza il «di»)
     aggiornaPubblico(S, d);
     d.persone.forEach(function (p) { var q = S.pers[p.id]; if (q && q.pal && p.id === d.leader && q.pal.textContent !== String(d.prezzo)) q.pal.textContent = d.prezzo; });   // in panchina il cartellino col prezzo
     // la pagina delle squadre va da sola dove c'è chi ha appena offerto (con le frecce si guardano le altre)
@@ -11642,7 +11643,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (sc.segnaVar && A.doveVar) {   // 📺 la scritta del VAR (sopra i nomi, mai tagliata dal bordo)
         var lv = fs * 10.4, vx = Math.max(lv / 2 + 4, Math.min(w - lv / 2 - 4, A.doveVar[0])), vy = Math.min(h - 6, A.doveVar[1] + fs * 1.8);
         // 📺 (21 dic 2026) non copre nessuno: tra i posti lungo la linea (e ai bordi) quello con meno calciatori sotto
-        var omi = figure.map(function (f) { var q = vS(f.x, f.y), t = vS(f.alto, f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
+        var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto, f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
         [vy, A.doveVar[1] - fs * 0.6, vy + fs * 2.2, vy + fs * 4.4].forEach(function (y, iy) { [vx, lv / 2 + 4, w - lv / 2 - 4, vx - lv * 0.75, vx + lv * 0.75].forEach(function (x, ix) {
           if (x - lv / 2 < 3 || x + lv / 2 > w - 3 || y > h - 6 || y - fs * 1.6 < BARRA_GIU + 2) return; var r = { x0: x - lv / 2, x1: x + lv / 2, y0: y - fs * 1.6, y1: y + fs * 0.2 };
           var c = omi.filter(function (q) { return tocca(r, q); }).length * 100 + iy * 6 + ix; if (!megl || c < megl.c) megl = { c: c, x: x, y: y }; }); });
