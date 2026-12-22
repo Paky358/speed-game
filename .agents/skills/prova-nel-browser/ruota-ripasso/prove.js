@@ -229,4 +229,46 @@
     var mo = W.finestra("Dina").__RUOTA; if (mo && mo.creaPartita) { var Q = mo.creaPartita([{ id: "a", nome: "A" }, { id: "b", nome: "B" }], 3, { mistero: true, modo: "online" }); if (Q.puoSegreta && Q.puoSegreta("b")) no("il motore accetta ancora «La so!»"); }
     return out.join(" · ");
   } });
+  // rp5 (22 dic 2026) due giochi veloci di fila presi dalla stessa persona: nel secondo gli altri NON vedono le lettere scritte nel primo e
+  // chi scrive ha di nuovo «Rinuncio»; alla fine «hai vinto» (XP, livelli) esce solo dopo «X vince!»
+  COPIONE.aggiungi("rp5", { nome: "Ruota: secondo gioco veloce pulito, «hai vinto» dopo la classifica svelata", fai: async function () {
+    var out = [], imp = { manche: 1, prenota: true, veloce: false, mistero: false, cruci: false, express: false };
+    var P = await W.apriTel("Paky", { x: 0, spiaRv: true, prima: function (w) { w.__impR = imp; } }), C = await W.apriStanza(P, "La Ruota Fortunata");
+    var G = await W.apriTel("Giulia", { hash: "gioco=ruota&stanza=" + C, x: 380 }); W.misuraTel("Paky", 360, 640, 0); W.misuraTel("Giulia", 360, 640, 380);
+    await finche(function () { return A.contaDentro(vm(C)) === 2; }, 20000, "in saletta non sono in 2"); await W.dorme(500);
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/); }, 6000)) no("niente «Comincia»");
+    var Q = await finche(function () { var x = P.__RUOTA && P.__RUOTA.ultima; return x && x.fase === "lampo" && x.lampo ? x : null; }, 60000, "la frase lampo non parte");
+    Q.lampoCoda = ["classica"]; Q.lampo.poi = 1;   // (come prima delle manche dalla seconda in poi: due giochi veloci di fila)
+    function tasto(w, re) { return qa(w, "button").filter(function (b) { return re.test(b.textContent) && !b.disabled && b.offsetParent; })[0]; }
+    async function prenota(n) {
+      await finche(function () { return Q.fase === "lampo" && Q.lampo && !Q.lampo.chi && Q.lampo.n >= 2 && tasto(G, /PRENOTO/); }, 60000, "gioco veloce " + n + ": niente «PRENOTO»");
+      W.toccaDito ? W.toccaDito(G, tasto(G, /PRENOTO/)) : (function (b) { ["pointerdown", "pointerup"].forEach(function (t) { b.dispatchEvent(new G.PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 5, pointerType: "touch", isPrimary: true })); }); b.click(); })(tasto(G, /PRENOTO/));
+      await finche(function () { return Q.lampo.chi; }, 5000, "gioco veloce " + n + ": Giulia non prenota"); await W.dorme(900);
+      if (qa(P, ".ru-cella.vivo").length) no("gioco veloce " + n + ": Paky vede lettere che Giulia non ha scritto («" + (vm(C).scr || {}).s + "»)");
+      if (!tasto(G, /Rinuncio|Indietro/)) no("gioco veloce " + n + ": a Giulia manca «Rinuncio»");
+      await W.scatta("Paky", "rp5-lampo" + n + "-guarda"); await W.scatta("Giulia", "rp5-lampo" + n + "-scrive");
+    }
+    async function scrive(frase, tab, n) {
+      var let2 = []; for (var i = 0; i < tab.length; i++) if (tab.charAt(i) === "_") let2.push(frase.charAt(i).normalize("NFD").charAt(0));
+      for (i = 0; i < let2.length; i++) { var b = qa(G, ".ru-qwerty .ru-btn.lettera").filter(function (x) { return x.textContent === let2[i] && x.offsetParent; })[0]; if (!b) no("manca il tasto " + let2[i]); b.dispatchEvent(new G.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerId: 5, pointerType: "touch", isPrimary: true })); b.dispatchEvent(new G.PointerEvent("pointerup", { bubbles: true, cancelable: true, pointerId: 5, pointerType: "touch", isPrimary: true })); b.click(); await W.dorme(130); if (i === 3 && n) { await W.dorme(700); if (!qa(P, ".ru-cella.vivo").length) no("Paky non vede dal vivo quello che scrive Giulia"); } }
+      tasto(G, /✓ Risolvi/).click();
+    }
+    await prenota(1); await scrive(Q.lampo.frase, Q.lampoTab(), 1);
+    await finche(function () { return Q.fase === "lampo" && Q.lampo.bis; }, 30000, "il secondo gioco veloce non arriva");
+    await prenota(2); await scrive(Q.lampo.frase, Q.lampoTab(), 0);
+    out.push("due giochi veloci di fila a Giulia: nel secondo tabellone pulito e «Rinuncio» c'è");
+    await finche(function () { return Q.fase === "gira"; }, 30000, "la manche non comincia"); await W.dorme(600);
+    var br = await finche(function () { return tasto(G, /Risolvi/); }, 8000, "niente «Risolvi»"); br.click();
+    await finche(function () { return Q.fase === "risolvi"; }, 8000, "non si risolve"); await W.dorme(500); await scrive(Q.frase, Q.vista().tab, 0);
+    var visto = null, prima = null, t0 = Date.now();
+    while (Date.now() - t0 < 45000 && (visto == null || prima == null)) {
+      [P, G].forEach(function (w) { var b = tasto(w, /Avanti/); if (b && !b.__t) { b.__t = 1; b.click(); } });
+      if (prima == null && qa(G, ".stp-vince").length) prima = Date.now();
+      if (visto == null && qa(G, ".avviso-trofeo").length) { visto = Date.now(); if (prima == null) no("l'avviso «" + qa(G, ".avviso-trofeo")[0].textContent.slice(0, 40) + "» esce prima che si sappia chi ha vinto"); }
+      await W.dorme(60);
+    }
+    if (prima == null) no("«X vince!» non si vede");
+    out.push(visto ? "avviso degli XP " + ((visto - prima) / 1000).toFixed(1) + " s dopo «X vince!»" : "nessun avviso di XP (partita troppo corta)");
+    return out.join(" · ");
+  } });
 })();
