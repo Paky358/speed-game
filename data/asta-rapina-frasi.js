@@ -1371,7 +1371,7 @@ window.SG_ASTA_RAPINA = {
           "Un abito da sposa con lo strascico al blocco: la polizia lascia passare {A} per non rovinare la festa."],
         perde: ["{A} passa il blocco, ma lo strascico resta nella portiera e si strappa: l'abito va lasciato per strada."],
         ferito: ["Il velo copre tutto, ma {A} lo alza per baciare uno sposo inesistente: ora cercano quel volto."],
-        male: ["L'agente chiede dove sia lo sposo e {A} indica la volante. Nessuna cerimonia, solo manette. ¦ Sì, lo voglio... evadere."]
+        male: ["L'agente chiede dove sia lo sposo e {A} indica la volante. Nessuna cerimonia, solo manette. ¦ Sì, lo voglio… evadere."]
       },
       identikit: {
         ok: ["Il telegiornale mostra una sposa in fuga: tutti ricordano il velo, nessuno la faccia. Nessuno riconosce {A}.",
