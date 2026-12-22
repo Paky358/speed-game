@@ -9,6 +9,27 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 703,
+    data: "22 dicembre 2026",
+    titolo: "🃏 Black Jack più chiaro",
+    descrizione: [
+      "◀ In alto a sinistra c'è il tasto per alzarsi dal tavolo, sempre in vista (prima chiede conferma)",
+      "🛡️ A fine mano si legge anche l'assicurazione, pagata o persa",
+      "✂️ Con tre o quattro mani divise le carte non coprono più i tasti",
+      "👥 In tanti al tavolo si leggono i nomi e le monete di tutti, anche con un nome lungo",
+      "😀 Al tavolo ognuno ha la stessa emoji che ha scelto prima della partita"
+    ]
+  },
+  {
+    v: 702,
+    data: "22 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: carte rilette una per una",
+    descrizione: [
+      "Abbiamo ricontrollato tutte le carte: in circa 80 la spiegazione è più precisa o più chiara.",
+      "Via 10 carte: una doppia e nove molto antiche con una data su cui gli studiosi non sono d'accordo."
+    ]
+  },
+  {
     v: 701,
     data: "22 dicembre 2026",
     titolo: "💡 Il Quiz: domande rilette una per una",
@@ -47,17 +68,6 @@ window.SG_NOVITA = [
       "Le scritte nere si leggono bene in tutti i meme: in 51 erano una macchia.",
       "Il meme della serata è più grande, e niente copre più il titolo.",
       "Le frasi ripetute sotto il meme gli stanno attaccate."
-    ]
-  },
-  {
-    v: 697,
-    data: "22 dicembre 2026",
-    titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
-    descrizione: [
-      "Le carte in mano si leggono sempre intere, anche sui telefoni piccoli, e il numero di quella scelta non copre più le parole.",
-      "Chi guarda o arriva a round iniziato vede gli scenari grandi e completi, come il giudice.",
-      "All'arringa si riparte dalla prima carta, così chi parla e chi ascolta leggono dall'inizio.",
-      "I nomi lunghi e i titoli delle fasi non vengono più tagliati."
     ]
   },
   {

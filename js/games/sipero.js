@@ -348,6 +348,7 @@
       ".sp-turno{flex:0 0 auto;font-size:.86rem;font-weight:700;text-align:center;line-height:1.3}",
       ".sp-turno:empty{display:none}",
       ".sp-azione{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}",
+      ".sp-scena:not(.largo) .sp-azione:has(>.sp-mano){flex-basis:0}",   // (lo spazio della mano non dipende dalle scritte: se no, rimpicciolendole, il tavolo si riallargava e tagliava le carte già misurate)
       ".sp-scena.largo .sp-azione{flex:0 0 auto}",
       ".sp-giud-nota{text-align:center;font-weight:800;font-size:.86rem;color:var(--o-tenue)}",
       ".sp-azione:empty{display:none}",
@@ -898,8 +899,8 @@
     var sc = g.closest ? g.closest(".sp-scena") : null, tav = sc && !sc.classList.contains("largo") ? sc.querySelector(".sp-tavolo") : null;
     if (tav) tav.style.maxHeight = "";
     for (var giri = 0; giri < 12; giri++) {
-      if (misuraCarte(g) || !tav || tav.offsetHeight <= 116) return;
-      tav.style.maxHeight = Math.max(116, tav.offsetHeight - 14) + "px";
+      if (misuraCarte(g) || !tav || tav.offsetHeight <= 100) return;
+      tav.style.maxHeight = Math.max(100, tav.offsetHeight - 14) + "px";
     }
   }
   function misuraCarte(g) {   // true = ogni carta si legge intera
@@ -907,7 +908,7 @@
     [].forEach.call(g.querySelectorAll(".sp-carta"), function (b) {
       var tx = b.firstChild, h = b.clientHeight;
       if (!h) return;
-      var f = Math.max(10, Math.min(15.5, h / 5));
+      var f = 15.5;   // (si parte dalla misura grande: si scende solo se la carta non ci sta)
       tx.style.fontSize = f + "px";
       var spazio = b.clientHeight - 12 - (b.classList.contains("segnata") ? 12 : 0);   // (la carta segnata tiene sotto il posto per le faccine)
       while (tx.offsetHeight > spazio && f > 9.5) { f -= 0.5; tx.style.fontSize = f + "px"; }
@@ -3134,7 +3135,7 @@
   }
 
   // per le prove (skill prova-nel-browser): le regole di «Ognuno per sé» e della carta bianca senza grafica
-  window.__sipero = { roundSolo: roundSolo, giocaSolo: giocaSolo, quanteSolo: quanteSolo, presDopo: presDopo, pulisciScritta: pulisciScritta,
+  window.__sipero = { adattaCarte: adattaCarte, roundSolo: roundSolo, giocaSolo: giocaSolo, quanteSolo: quanteSolo, presDopo: presDopo, pulisciScritta: pulisciScritta,
     riassunto: riassuntoImp, voce: voce, firmeDi: firmeDi,
     // 🧠 la memoria delle uscite: la pila di un mazzo nuovo, l'impronta di una carta, la memoria da rileggere (dopo averla cambiata a mano)
     pilaFresca: pilaFresca, impronta: impronta, rileggiMemoria: function () { memoria = null; return leggiMemoria(); } };

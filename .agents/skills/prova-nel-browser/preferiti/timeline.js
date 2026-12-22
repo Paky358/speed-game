@@ -142,8 +142,8 @@
   // momento con il telefono di Paky a grandezza vera in alto a sinistra (poi si fa la foto dello schermo) ----
   COPIONE.tlFoto = async function (cosa, larg, alt) {
     A.pulisci();
-    var Z = await sala("La linea del tempo", ["Giulia"]);
-    var C = await A.lanciaDallaSala("Paky", Z.S, "La linea del tempo"), P = W.finestra("Paky");
+    var Z = await sala("La Linea del Tempo", ["Giulia"]);
+    var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky");
     await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 10000);
     function grande() { var f = document.getElementById("tel-Paky"); f.style.width = (larg || 360) + "px"; f.style.height = (alt || 640) + "px"; f.style.transform = "none"; f.style.zIndex = 99; P.dispatchEvent(new P.Event("resize")); }
     if (cosa === "ricordi") { grande(); await W.dorme(400); W.clicca(P, /Regole/, ".sl-tasti .sl-regole"); await W.dorme(200); W.clicca(P, /I nostri ricordi/, ".tl-ric-btn"); return C; }
@@ -217,8 +217,8 @@
 
   // =================== tp1: a turno con ✋ Rubala e l'anno ===================
   COPIONE.aggiungi("tp1", { nome: "Linea del tempo a turno in 3: ✋ Rubala (posto giusto, in tanti sullo stesso, in segreto), Passo, anno svelato, Dimmi l'anno, ultima carta doppia", fai: async function () {
-    var Z = await sala("La linea del tempo", ["Giulia", "Luca"]);
-    var C = await A.lanciaDallaSala("Paky", Z.S, "La linea del tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia");
+    var Z = await sala("La Linea del Tempo", ["Giulia", "Luca"]);
+    var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia");
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 10000)) no("nella saletta non arrivano in 3");
     if (!await W.aspetta(function () { return /da 5 in su ⚡ tutti insieme/.test(A.regoleDi(G)); }, 6000)) no("di partenza Giulia legge «" + A.regoleDi(G) + "» (manca «da 5 in su ⚡ tutti insieme»)");
     if (vm(C).insieme) no("in 3 la saletta dice «insieme»");
@@ -387,10 +387,10 @@
   // =================== tp2: tutti insieme da 5, ricordi, anno al più vicino ===================
   COPIONE.aggiungi("tp2", { nome: "Linea del tempo nella Sala in 5: si parte ⚡ tutti insieme, 📸 I nostri ricordi, 🎯 il più vicino, Avanti di tutti", fai: async function () {
     var amici = ["Giulia", "Luca", "Marco", "Bea"];
-    var Z = await sala("La linea del tempo", amici);
+    var Z = await sala("La Linea del Tempo", amici);
     RIC = { "Il viaggio a Ibiza dei cugini": 2019, "La prima asta del fanta di Marco": 2021, "Luca rompe la Panda": 2016 };
     W.BR.nube["finto-Giulia"] = { liste: { "timeline-ricordi": ["2019|Il viaggio a Ibiza dei cugini", "2021|La prima asta del fanta di Marco"] } };
-    var C = await A.lanciaDallaSala("Paky", Z.S, "La linea del tempo"), P = W.finestra("Paky"), L = W.finestra("Luca"), B = W.finestra("Bea");
+    var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), L = W.finestra("Luca"), B = W.finestra("Bea");
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 5; }, 12000)) no("nella saletta non arrivano in 5");
     if (!vm(C).insieme) no("in 5 la saletta non dice «insieme»");
     if (vm(C).carte !== 10) no("in 5 le carte sono " + vm(C).carte + " invece di 10");
@@ -499,7 +499,7 @@
   // =================== tp3: sullo stesso telefono ===================
   async function localeTl(P, nomi, conRicordo, opz) {
     opz = opz || {};
-    var tess = await W.aspetta(function () { return A.tessera(P, "La linea del tempo"); }, 6000); if (!tess) no("non trovo la tessera");
+    var tess = await W.aspetta(function () { return A.tessera(P, "La Linea del Tempo"); }, 6000); if (!tess) no("non trovo la tessera");
     tess.click(); await W.dorme(400);
     if (!W.clicca(P, /Su questo telefono/, ".modo-grande")) no("non c'è «Su questo telefono»");
     if (await W.aspetta(function () { return P.document.querySelector(".sala-riga input"); }, 3000)) {
@@ -672,7 +672,7 @@
   // =================== tp4: rientri, ripresa, chi guarda, tempo scaduto ===================
   COPIONE.aggiungi("tp4", { nome: "Linea del tempo a turno con ✋ Rubala: chi ruba ricarica, l'host ricarica nel furto, chi guarda, tempo scaduto", fai: async function () {
     // (la stanza di un gioco solo, col link: in questo ramo la Sala riporta tutti nella Sala quando l'host ricarica)
-    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La linea del tempo");
+    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La Linea del Tempo");
     await W.apriTel("Giulia", { hash: "gioco=timeline&stanza=" + C, x: 185 });
     await W.apriTel("Luca", { hash: "gioco=timeline&stanza=" + C, x: 370 });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 10000)) no("nella saletta non arrivano in 3");
@@ -888,8 +888,8 @@
   } });
 
   COPIONE.aggiungi("tp7", { nome: "Linea del tempo online: 📆 Epoca dal ⚙️ della saletta (Scegli tu, poi Il Novecento), la riga delle regole, carte negli anni", fai: async function () {
-    var Z = await sala("La linea del tempo", ["Giulia"]);
-    var C = await A.lanciaDallaSala("Paky", Z.S, "La linea del tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia"), note = [];
+    var Z = await sala("La Linea del Tempo", ["Giulia"]);
+    var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia"), note = [];
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 10000)) no("nella saletta non arrivano in 2");
     if (/📆/.test(A.regoleDi(G))) no("di partenza la riga delle regole dice già un'epoca («" + A.regoleDi(G) + "»)");
     await regola(P, async function (f) {
@@ -968,7 +968,7 @@
   } });
 
   COPIONE.aggiungi("tp9", { nome: "Linea del tempo online: 🔄 Cambia carta (a messaggio e col tasto), una volta sola, solo al proprio turno, gli altri lo vedono", fai: async function () {
-    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La linea del tempo"), note = [];
+    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La Linea del Tempo"), note = [];
     await W.apriTel("Giulia", { hash: "gioco=timeline&stanza=" + C, x: 185 });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 10000)) no("nella saletta non arrivano in 2");
     await regola(P, async function (f) { var meno = f.querySelector(".stepper button"); meno.click(); meno.click(); });
@@ -1091,7 +1091,7 @@
   // gioca da sola una partita online coi messaggi (scelta giusta, nessuno ruba); a metà arriva Nino: aspetta in «prossimi»,
   // legge «✋ Entri al …», ed entra all'inizio del giro dopo (a turno) o alla carta dopo (⚡ tutti insieme) con 0 punti
   async function partitaConRitardatario(gara, nomi, quando) {
-    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La linea del tempo"), note = [];
+    var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La Linea del Tempo"), note = [];
     for (var i = 1; i < nomi.length; i++) await W.apriTel(nomi[i], { hash: "gioco=timeline&stanza=" + C, x: 185 * i });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === nomi.length; }, 10000)) no("nella saletta non arrivano in " + nomi.length);
     await regola(P, async function (f) {
@@ -1381,7 +1381,7 @@
   // apre la stanza (un gioco solo) con Paky host e gli amici, sceglie «Ognuno la sua linea» con vinci carte, e comincia
   async function stanzaLinee(nomi, vinci) {
     A.spiaTavolo();
-    var P = await W.apriTel("Paky", { x: 0, spiaTav: ["timeline"] }), C = await W.apriStanza(P, "La linea del tempo");
+    var P = await W.apriTel("Paky", { x: 0, spiaTav: ["timeline"] }), C = await W.apriStanza(P, "La Linea del Tempo");
     for (var i = 1; i < nomi.length; i++) await W.apriTel(nomi[i], { hash: "gioco=timeline&stanza=" + C, x: 185 * i, spiaTav: ["timeline"] });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === nomi.length; }, 10000)) no("nella saletta non arrivano in " + nomi.length);
     await regolaLinee(P, vinci);
@@ -1718,7 +1718,7 @@
     await COPIONE.carica("passo5/riserva.js");
     var nomi = ["Paky", "Giulia", "Luca", "Sara"], ids = { Paky: "host" }, vivi = nomi.slice(), note = [];
     var P = await W.apriTel("Paky", { x: 0, spiaR: true, prima: function (w) { w.__imp = { linee: true, vinci: 5 }; } });
-    var C = await W.apriStanza(P, "La linea del tempo");
+    var C = await W.apriStanza(P, "La Linea del Tempo");
     for (var i = 1; i < nomi.length; i++) {
       await W.apriTel(nomi[i], { hash: "gioco=timeline&stanza=" + C, x: 185 * i, spiaR: true });
       if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === i + 1; }, 10000)) no(nomi[i] + " non entra in saletta");

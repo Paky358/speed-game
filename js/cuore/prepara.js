@@ -451,7 +451,7 @@
   // (22 dic 2026) il gettone che «nome» ha scelto qui (sullo stesso telefono): i giochi lo usano in partita, se no ne comparirebbe un altro
   function gettoneScelto(nome, i) {
     var p = (cuore.gruppo || [])[i];
-    try { return p && String(p.nome || "").trim() === String(nome || "").trim() ? gettoneDi(p, i) : null; } catch (e) { return null; }
+    try { return p && (String(p.nome || "").trim() || "Giocatore " + (i + 1)) === String(nome || "").trim() ? gettoneDi(p, i) : null; } catch (e) { return null; }
   }
   function disco(cfg, px) {
     var G = window.SGGettone;

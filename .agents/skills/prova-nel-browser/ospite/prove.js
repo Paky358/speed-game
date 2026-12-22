@@ -261,4 +261,76 @@
     if (errori(P).length) no("errori: " + errori(P).join(" | "));
     return "dal primo istante: " + primo.slice(0, 6).join(", ") + "… (un ordine solo in 4 s)";
   } });
+
+  // 👤 os7-os9 (22 dic 2026): l'ospite legge SOLO le due schede (IL PAPPONE e chi fa le facce) per uid, una lettura ciascuna, copia per
+  // 6 ore; niente a metà (ordine e Bot dalla copia: valgono dalla prossima apertura). Col lancio spento (w.__lancio = false) per vedere
+  // l'ordine. os7 = lettura concessa, os8 = rifiutata (manca la regola), os9 = uid vuoti (nessuna lettura)
+  var FACCE_FINTE = { "provaportiere|2026": { p: 7, c: "biondo", t: "rasato", b: "piena", ts: 1 } };
+  function schedaFinta(w) {
+    return function (uid) {
+      if (uid === "uid-sery") return Promise.resolve({ nome: "Sery", fantaAspetto: { "provadifensore|2026": { p: 1, c: "rosso", t: "corti", b: "niente", ts: 1 } } });
+      var bot = w.SG && w.SG.bot ? w.SG.bot.tutti().map(function (b, i) { return { id: b.id, nome: i === 0 ? "Zorro" : b.nome, livello: b.livello, frase: b.frase }; }) : [];
+      return Promise.resolve({ nome: "IL PAPPONE", ordineGiochi: ["quiz", "ruota", "astafanta"], bot: bot, fantaAspetto: FACCE_FINTE });
+    };
+  }
+  async function apriOspite(nome, x, opz) {
+    var P = await W.apriTel(nome, { x: x, profilo: false, prima: function (w) { w.__lancio = false; w.__uidSchede = opz.uid ? { p: "uid-pap", s: "uid-sery" } : { p: "", s: "" }; /* (os9: come con le costanti vuote) */ if (opz.concessa) w.__schedaUid = schedaFinta(w); } });
+    errori(P);
+    var ordini = [], tess = function () { return [].map.call(P.document.querySelectorAll(".home .griglia-giochi .tessera[data-gioco]"), function (t) { return t.getAttribute("data-gioco"); }).join(); };
+    var mo = new P.MutationObserver(function () { var o = tess(); if (o && ordini[ordini.length - 1] !== o) ordini.push(o); });
+    mo.observe(P.document.body, { childList: true, subtree: true }); var o0 = tess(); if (o0) ordini.push(o0);
+    if (await W.aspetta(function () { return come(P) || tess(); }, 8000) && come(P)) W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return tess(); }, 8000)) no(nome + ": non arriva la home");
+    await W.dorme(3000); mo.disconnect(); if (!ordini.length) ordini.push(tess());   // (riaperto: la home c'era già prima di guardarla)
+    return { w: P, ordini: ordini };
+  }
+  function lette() { return (W.BR.letteUid || []).slice(); }
+  function copia(P, chi) { try { return JSON.parse(P.localStorage.getItem("sg-scheda-pub-" + chi) || "null"); } catch (e) { return null; } }
+  COPIONE.aggiungi("os7", { nome: "L'ospite legge le due schede (concessa): ordine, Bot e facce del proprietario, mai a metà", fai: async function () {
+    W.BR.letteUid = [];
+    var a = await apriOspite("Osp7", 0, { uid: true, concessa: true });
+    var l1 = lette();
+    if (l1.length !== 2 || l1.indexOf("Osp7:uid-pap") < 0 || l1.indexOf("Osp7:uid-sery") < 0) no("prima apertura: letture " + JSON.stringify(l1) + " (ne aspettavo 2, una per scheda)");
+    if (a.ordini.length !== 1) no("prima apertura: le tessere si spostano (" + a.ordini.length + " ordini)");
+    if (a.ordini[0].split(",")[0] !== "astafanta") no("prima apertura: l'ordine è cambiato subito (" + a.ordini[0].split(",").slice(0, 3) + "): doveva valere dalla prossima");
+    var cp = copia(a.w, "p"), cs = copia(a.w, "s");
+    if (!(cp && cp.d && cp.d.fantaAspetto && cs && cs.d && cs.d.fantaAspetto)) no("la copia delle due schede non è sul telefono");
+    if (a.w.SG.bot.tutti()[0].nome === "Zorro") no("i Bot sono cambiati nella prima apertura (dovevano valere dalla prossima)");
+    // riaperto: dalla copia, subito, senza leggere di nuovo
+    var b = await apriOspite("Osp7", 0, { uid: true, concessa: true });
+    var l2 = lette();
+    if (l2.length !== 2) no("riaprendo entro 6 ore ha letto di nuovo: " + JSON.stringify(l2));
+    if (b.ordini.length !== 1 || b.ordini[0].split(",").slice(0, 3).join() !== "quiz,ruota,astafanta") no("riaprendo: ordine " + b.ordini.map(function (o) { return o.split(",").slice(0, 3).join("/"); }).join(" → ") + " (aspettavo quiz/ruota/astafanta dal primo istante)");
+    if (b.w.SG.bot.tutti()[0].nome !== "Zorro") no("riaprendo: i Bot del proprietario non ci sono (" + b.w.SG.bot.tutti()[0].nome + ")");
+    // le facce: la Mini Asta le prende all'avvio del gioco
+    var sch = await b.w.SGCuore.schedaDelProprietario(), ss = await b.w.SGCuore.schedaAiutoFacce();
+    if (!(sch && sch.fantaAspetto && sch.fantaAspetto["provaportiere|2026"] && ss && ss.fantaAspetto && ss.fantaAspetto["provadifensore|2026"])) no("la Mini Asta non riceve le facce delle due schede");
+    var l3 = lette(); if (l3.length !== 2) no("chiedere le schede ha letto di nuovo: " + JSON.stringify(l3));
+    if (errori(b.w).length) no("errori: " + errori(b.w).join(" | "));
+    return "1ª apertura: 2 letture, nessun cambio a metà; riaperto: ordine quiz/ruota/astafanta, Bot «Zorro», facce delle due schede, 0 letture in più";
+  } });
+  COPIONE.aggiungi("os8", { nome: "L'ospite: lettura rifiutata (manca la regola) = tutto come oggi, niente errori, niente raffica", fai: async function () {
+    W.BR.letteUid = [];
+    var a = await apriOspite("Osp8", 0, { uid: true, concessa: false });
+    var l1 = lette();
+    if (l1.length !== 2) no("letture " + JSON.stringify(l1) + " (ne aspettavo 2)");
+    if (a.ordini.length !== 1 || a.ordini[0].split(",")[0] !== "astafanta") no("ordine: " + a.ordini.map(function (o) { return o.split(",").slice(0, 3).join("/"); }).join(" → "));
+    var pil = [].map.call(a.w.document.querySelectorAll(".sg-pillola"), function (p) { return p.textContent.trim(); }).filter(function (t) { return !/Benvenut/.test(t); });
+    if (pil.length) no("a schermo: " + pil.join(" | "));
+    if (errori(a.w).length) no("errori: " + errori(a.w).join(" | "));
+    var sch = await a.w.SGCuore.schedaDelProprietario(); if (sch) no("una scheda c'è lo stesso?");
+    var b = await apriOspite("Osp8", 0, { uid: true, concessa: false });
+    if (lette().length !== 2) no("riaprendo ha riprovato subito: " + JSON.stringify(lette()));
+    if (b.ordini.length !== 1 || b.ordini[0].split(",")[0] !== "astafanta") no("riaprendo: ordine cambiato");
+    return "rifiutata: 2 tentativi, poi nessuno fino alle 6 ore; home come oggi, nessun errore né scritta";
+  } });
+  COPIONE.aggiungi("os9", { nome: "L'ospite con gli uid vuoti: nessuna lettura", fai: async function () {
+    W.BR.letteUid = [];
+    var a = await apriOspite("Osp9", 0, { uid: false, concessa: true });
+    await a.w.SGCuore.schedaDelProprietario(); await a.w.SGCuore.schedaAiutoFacce();
+    if (lette().length) no("ha letto: " + JSON.stringify(lette()));
+    if (a.ordini.length !== 1 || a.ordini[0].split(",")[0] !== "astafanta") no("ordine cambiato");
+    if (errori(a.w).length) no("errori: " + errori(a.w).join(" | "));
+    return "uid vuoti: 0 letture, tutto come oggi";
+  } });
 })();
