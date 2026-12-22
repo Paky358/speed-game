@@ -1,7 +1,7 @@
 /* =========================================================
    DATI — «Chi di Noi?», autore 3: Vacanze e riflettori
    Posti: crociera, reality, gita, spiaggia, appuntamento.
-   {P} = nome di chi è sotto torchio. {o|a} = finale maschile|femminile secondo il suo avatar.
+   {P} = nome di chi è sotto torchio. Coi gettoni non si sa se è lui o lei: scrivere frasi che vanno bene per tutti ({o|a} diventa «o/a»).
    ========================================================= */
 window.SG_CHIDINOI = window.SG_CHIDINOI || { posti: [], comuni: [] };
 
@@ -175,7 +175,7 @@ SG_CHIDINOI.posti.push({
     ] }
   ],
   scrivi: [
-    { id: "cro-s01", q: "Il capitano trova {P} da sol{o|a} sul ponte di comando. {P} si giustifica: «___»",
+    { id: "cro-s01", q: "Il capitano trova {P} al timone, senza nessun altro. {P} si giustifica: «___»",
       riserve: ["Cercavo il bagno, giuro", "Le ho portato un cornetto, capitano", "Il timone era lì, solo, triste"] },
     { id: "cro-s02", q: "{P} lascia una recensione della crociera: una stella sola. Perché?",
       riserve: ["Non mi hanno fatto guidare la nave", "Troppa acqua, poca terra", "Il mare si muoveva troppo"] },
@@ -207,7 +207,7 @@ SG_CHIDINOI.posti.push({
       riserve: ["Ponte 7, cabina boh", "Mamma, sono in mezzo al mare", "Capitano di lungo divano"] },
     { id: "cro-s16", q: "Primo giorno: {P} ferma un cameriere e chiede: «Scusi, ___»",
       riserve: ["la nave fa anche retromarcia?", "si può scendere un attimo?", "da che parte è il mare?"], voto: "lui" },
-    { id: "cro-s17", q: "Ultima sera: {P} saluta il cameriere che l'ha servit{o|a} per una settimana. Cosa gli dice?",
+    { id: "cro-s17", q: "Ultima sera: {P} saluta il cameriere che ha servito il suo tavolo per una settimana. Cosa gli dice?",
       riserve: ["Ti porto a casa con me, in valigia", "Mi mancherai più del buffet. Quasi", "L'anno prossimo, stesso tavolo"] },
     { id: "cro-s18", q: "Allo sbarco, il controllo apre la valigia di {P}. Cosa trova dentro?",
       riserve: ["Venti asciugamani a forma di cigno", "Le bustine di zucchero del buffet", "Un delfino gonfiabile di due metri"], voto: "lui" }
@@ -268,7 +268,7 @@ SG_CHIDINOI.posti.push({
       { chi: "nonna", faccia: "sorpreso", t: "La nonna: «Ma siamo in diretta?»" },
       { e: "🐶🎀", t: "Il cane, col papillon" }
     ] },
-    { id: "rea-i03", q: "Chi conduce il reality in cui è finito {P}?", carte: [
+    { id: "rea-i03", q: "Chi conduce il reality di {P}?", carte: [
       { chi: "presentatore", faccia: "finto", t: "Ride per finta a ogni battuta" },
       { chi: "nonna", faccia: "arrabbiato", t: "Sgrida i concorrenti in diretta" },
       { chi: "mago", faccia: "furbo", t: "Fa sparire chi esce. Davvero" },
@@ -334,7 +334,7 @@ SG_CHIDINOI.posti.push({
       { e: "⏰🛏️", t: "Mette la sveglia e torna a letto" },
       { e: "🙅🌅", t: "Rifiuta: «Io alle 6 non esisto»" }
     ] },
-    { id: "rea-i14", q: "Va in onda {P} che balla da sol{o|a} in cucina alle 3 di notte. Come reagisce {P}?", carte: [
+    { id: "rea-i14", q: "Va in onda {P} che balla in cucina senza nessuno alle 3 di notte. Come reagisce {P}?", carte: [
       { e: "💃🏆", t: "Diventa il suo balletto ufficiale" },
       { e: "🙅📺", t: "«Non ero io, era un altro»" },
       { e: "🚪🙈", t: "Non esce di stanza per un giorno" },
@@ -444,7 +444,7 @@ SG_CHIDINOI.posti.push({
       riserve: ["Ve l'avevo detto: dormire paga", "Avete votato voi? Siete pazzi", "Offro io le pizze. Con calma"] },
     { id: "rea-s15", q: "Voce fuori campo del riassunto: «Questa settimana, {P} ___»",
       riserve: ["ha litigato con la lavatrice e ha perso", "ha nominato la macchinetta del caffè", "ha dormito 90 ore su 168"] },
-    { id: "rea-s16", q: "Prova di coppia: {P} resta legat{o|a} a un altro concorrente per una settimana. Dopo un giorno dice: «___»",
+    { id: "rea-s16", q: "Prova di coppia: {P} ha il polso legato a un altro concorrente per una settimana. Dopo un giorno dice: «___»",
       riserve: ["Tagliate. Tagliate tutto", "Almeno scelgo io cosa mangiamo", "Ci siamo già detti tutto. Due volte"] },
     { id: "rea-s17", q: "Nomination segreta: {P} scrive il nome e la motivazione. «Nomino ___»",
       riserve: ["il frigorifero, sempre vuoto", "chi mi ha rubato le ciabatte", "la sveglia delle 7, ovvio"] },
@@ -462,7 +462,7 @@ SG_CHIDINOI.posti.push({
     { id: "rea-d08", q: "Disegna su {P} il costume per la festa a tema «animali della giungla»", su: "ritratto", adesivi: "🦁🐒🦓🌿" },
     { id: "rea-d09", q: "Disegna su {P} il costume da supereroe fatto con le cose di casa", su: "ritratto", adesivi: "🧺🍳🧻🥄" },
     { id: "rea-d10", q: "Disegna su {P} la faccia dipinta coi colori del suo fan club", su: "ritratto", adesivi: "💖⭐📣" },
-    { id: "rea-d11", q: "Disegna su {P} com'è uscit{o|a} dalla prova «tuffo nella gelatina»", su: "ritratto", adesivi: "🍮🍓🫧" },
+    { id: "rea-d11", q: "Disegna su {P} l'aspetto che aveva dopo la prova «tuffo nella gelatina»", su: "ritratto", adesivi: "🍮🍓🫧" },
     { id: "rea-d12", q: "Disegna su {P} il look per vincere la finale in diretta", su: "ritratto", adesivi: "🏆🕶️🎤👑" }
   ],
   chi: [
@@ -733,7 +733,7 @@ SG_CHIDINOI.posti.push({
   id: "spiaggia", cod: "spi", nome: "In spiaggia a Ferragosto", emoji: "🏖️",
   adesivi: "⛱️🩴🕶️🧴🍉🏐🦀🐚🪣🌊🍦🩱",
   entrata: [
-    "Ferragosto, 38 gradi, zero posti. {P} si è portat{o|a} l'ombrellone da casa.",
+    "Ferragosto, 38 gradi, zero posti. {P} ha portato l'ombrellone da casa.",
     "Bagnasciuga pieno come un concerto. {P} arriva con la borsa frigo.",
     "Il bagnino ha già fischiato tre volte. Non si sa perché, ma guarda {P}."
   ],
@@ -834,7 +834,7 @@ SG_CHIDINOI.posti.push({
       { e: "🦀👉", t: "Dà la colpa a un granchio" },
       { e: "🩹🙏", t: "Lo rattoppa con un cerotto" }
     ] },
-    { id: "spi-i17", q: "Gli amici buttano {P} in mare vestit{o|a}, col telefono in tasca. Come reagisce?", carte: [
+    { id: "spi-i17", q: "Gli amici buttano {P} in mare coi vestiti addosso, col telefono in tasca. Come reagisce?", carte: [
       { e: "😂📱", t: "Ride: il telefono era vecchio" },
       { e: "🤐🌅", t: "Non parla con nessuno fino a sera" },
       { e: "🍚🙏", t: "Telefono nel riso, e prega" },
@@ -1140,7 +1140,7 @@ SG_CHIDINOI.posti.push({
     ] }
   ],
   scrivi: [
-    { id: "app-s01", q: "Il giorno dopo {P} scrive: «Ieri mi sono divertit{o|a} tantissimo, soprattutto quando ___»",
+    { id: "app-s01", q: "Il giorno dopo {P} scrive: «Ieri è stato divertentissimo, soprattutto quando ___»",
       riserve: ["ci hanno portato il conto sbagliato", "hai riso alla mia barzelletta sul tonno", "il cameriere è inciampato nella borsa"] },
     { id: "app-s02", q: "Il violinista chiede a {P} una dedica. {P} gli sussurra: «Suona ___»",
       riserve: ["quella della pubblicità della pasta", "più forte: mi brontola lo stomaco", "più piano, sto per dire una cosa"] },

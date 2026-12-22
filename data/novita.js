@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 704,
+    data: "22 dicembre 2026",
+    titolo: "🐑 In arrivo: Tutti d'Accordo ancora più curato",
+    descrizione: [
+      "Il gioco arriverà più avanti: intanto l'abbiamo giocato per intero e sistemato.",
+      "Le risposte lunghe si leggono intere, anche quelle di chi è rimasto da solo.",
+      "Sullo stesso telefono in partita c'è il gettone che hai scelto prima di cominciare.",
+      "Dopo aver mandato la risposta i gettoni degli amici restano fermi al loro posto."
+    ]
+  },
+  {
     v: 703,
     data: "22 dicembre 2026",
     titolo: "🃏 Black Jack più chiaro",
