@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 681,
+    v: 683,
     data: "22 dicembre 2026",
     titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
     descrizione: [
@@ -17,6 +17,27 @@ window.SG_NOVITA = [
       "Non ci sono più limiti: contano tutte le partite del giorno e con gli amici si sale fino alla Champions.",
       "Il primo prende gli stessi punti in qualunque numero siate, in mezzo si scala e perde punti solo l'ultimo. Chi esce a metà conta come ultimo.",
       "Restano fuori «Gioca coi Bot» e le partite sullo stesso telefono."
+    ]
+  },
+  {
+    v: 682,
+    data: "22 dicembre 2026",
+    titolo: "💡 Il Quiz: scritte a posto dappertutto",
+    descrizione: [
+      "I punti della domanda prima non ricompaiono più sopra i nomi quando comincia la domanda dopo.",
+      "All’inizio i tuoi 8 poteri si leggono bene, su due file: prima i nomi finivano uno sull’altro.",
+      "Sui telefoni piccoli «Giusta!» col nome del più veloce non finisce più sopra le risposte, e i nomi lunghi non si spezzano quando scegli a chi mandare un potere.",
+      "Classifica finale più pulita, e le note e le impronte adesso si vedono anche sul fondo scuro."
+    ]
+  },
+  {
+    v: 681,
+    data: "22 dicembre 2026",
+    titolo: "📒 Album della Mini Asta: niente più attese",
+    descrizione: [
+      "Le figurine nuove compaiono al loro posto in un attimo, tutte insieme, e intanto puoi scorrere e toccare quello che vuoi.",
+      "Sopra ogni figurina nuova c’è il segno «NUOVA».",
+      "Quando completi una squadra la festa c’è ancora, ma sparisce appena tocchi lo schermo."
     ]
   },
   {

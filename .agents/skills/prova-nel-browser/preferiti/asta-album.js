@@ -207,7 +207,7 @@
     return x.join(" · ");
   } });
 
-  COPIONE.aggiungi("al3", { nome: "Album (catalogo): la figurina nuova vola una volta sola, «NUOVO» sull'indice, la squadra appena completa fa festa, il reparto completo fa la sua festa, col telefono girato 6 per riga", fai: async function () {
+  COPIONE.aggiungi("al3", { nome: "Album (catalogo): la figurina nuova compare da sola una volta sola, «NUOVO» sull'indice, la squadra appena completa fa festa, il reparto completo fa la sua festa, col telefono girato 6 per riga", fai: async function () {
     var x = [], stat = {};
     W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
     try {
@@ -226,17 +226,18 @@
       if (nu.join(",") !== "Inter,Lecce") no("«NUOVO» su " + nu.join(", ") + " (voluto Inter, Lecce)");
       // 3. il Lecce: vola il portiere, poi la festa
       await salta(P, "Lecce");
-      if (!await W.aspetta(function () { return q(P, ".lb-vola"); }, 6000)) no("la figurina nuova del Lecce non vola");
+      if (!await W.aspetta(function () { return sezione(P, "Lecce").querySelector(".cat-tag"); }, 6000)) no("la figurina nuova del Lecce non compare col segno «NUOVA»");
+      if (q(P, ".lb-vola")) no("c'è ancora il volo di prima");
       if (!await W.aspetta(function () { return /Lecce completa/.test(testo(P, ".lb-banda")); }, 8000)) no("niente «⭐ Lecce completa!»");
       await W.aspetta(function () { return !q(P, ".lb-banda") && !pr.cat.festeggia; }, 10000);
       var sl = sezione(P, "Lecce"); if (!sl.classList.contains("completa") || sl.querySelector(".lb-vuoto")) no("dopo la festa il Lecce non ha la cornice d'oro o ha ancora sagome");
       if (q(P, ".cat-ind button[data-sq=Lecce] .cat-nuovo")) no("dopo il volo il Lecce ha ancora «NUOVO»");
       if (q(P, ".cat-lista").style.overflowY === "hidden") no("dopo la festa il catalogo non scorre più");
-      x.push("Lecce: vola il portiere, poi «Lecce completa!», la cornice d'oro");
+      x.push("Lecce: compare il portiere, poi «Lecce completa!», la cornice d'oro");
       // 4. di nuovo: niente voli né feste; «NUOVO» solo sull'Inter (Dimarco non ancora visto)
       q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await apriCatalogo(P, "oggi");
       nu = qa(P, ".cat-ind button .cat-nuovo").length; if (nu !== 1) no("riaprendo, «NUOVO» su " + nu + " squadre (voluta 1: l'Inter)");
-      await salta(P, "Lecce"); await W.dorme(1800); if (q(P, ".lb-vola") || q(P, ".lb-banda")) no("riaprendo il Lecce vola o festeggia di nuovo");
+      await salta(P, "Lecce"); await W.dorme(1800); if (sezione(P, "Lecce").querySelector(".cat-tag") || q(P, ".lb-banda")) no("riaprendo il Lecce vola o festeggia di nuovo");
       // 5. il reparto completo: tutti i portieri (già visti: solo la festa del reparto)
       var por = ab.tutte.filter(function (c) { return c.ruolo === "P"; }); por.forEach(function (c) { if (!stat.al_oggi[c.id]) stat.al_oggi[c.id] = v(); });
       if (!pr.segnaViste(null, por.map(function (c) { return c.id; }))) no("non riesco a segnare i portieri come già visti");   // (già visti: solo la festa del reparto)
@@ -258,6 +259,43 @@
     return x.join(" · ");
   } });
 
+  // al13 (22 dic 2026, il proprietario: «sei obbligato a guardare l'animazione di una singola figurina… tu scorri e le figurine appaiono molto
+  //      velocemente, anche le nuove, e sei libero di scorrere»): 60 nuove; quelle in vista tutte accese in fretta, si scorre e si tocca subito,
+  //      quelle sotto si accendono quando ci arrivi (non prima), il segno «NUOVA», la festa sparisce al primo tocco. (a ×1: misura i tempi)
+  COPIONE.aggiungi("al13", { nome: "Album: 60 figurine nuove compaiono in fretta e insieme, si scorre e si tocca subito, la festa sparisce al primo tocco", fai: async function () {
+    var x = [], stat = {}; W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      var d = datiFinti(P); stat.al_oggi = {}; stat.al_oggi[d.id("Dimarco (Inter)")] = d.st.al_oggi[d.id("Dimarco (Inter)")] || [1, 3, 3, 3, 0, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-20|Inter|0", 0, 0, 0]; pulisciViste(P); senzaScelte(P);
+      var pr = album(P), ab = pr.lista(null), v = function () { return [1, 3, 3, 3, 0, 0, 1, 60, 60, 0, 0, 0, 0, 0, 60, "2026-11-20|Inter|0", 0, 0, 0]; };
+      await apriCatalogo(P, "oggi"); await W.dorme(700); q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000);
+      ab.per.Atalanta.concat(ab.per.Bologna, ab.per.Napoli.slice(0, 20)).forEach(function (c) { stat.al_oggi[c.id] = v(); });
+      var L, t0, vis = function () { var R = L.getBoundingClientRect(); return qa(P, ".cat-lista .lb-cas").filter(function (b) { var r = b.getBoundingClientRect(); return r.height && r.top < R.bottom - r.height * 0.4 && r.bottom > R.top + r.height * 0.4 && b.__c.x; }); }, spente = function () { return vis().filter(function (b) { return b.classList.contains("in-arrivo"); }); };
+      await apriCatalogo(P, "oggi"); L = q(P, ".cat-lista"); t0 = performance.now();
+      if (vis().length < 8) no("in vista solo " + vis().length + " figurine mie"); var n = vis().length;
+      if (!await W.aspetta(function () { return !spente().length; }, 6000)) no("dopo 6 s in vista ne restano spente " + spente().length);
+      var t = Math.round(performance.now() - t0); W.__al13 = { t: t, n: n }; if (t > 1500) no(n + " figurine in vista accese in " + t + " ms (voluti al massimo 1500)");
+      if (P.getComputedStyle(L).overflowY !== "auto") no("mentre compaiono la lista non scorre");
+      var sotto = qa(P, ".lb-cas.in-arrivo").length; if (sotto < 20) no("si sono accese anche quelle fuori dallo schermo (ne restano " + sotto + ")");
+      x.push(n + " in vista accese in " + t + " ms, " + sotto + " aspettano sotto");
+      // si tocca subito: la scheda si apre
+      vis()[0].click(); if (!await W.aspetta(function () { return q(P, ".alb-velo"); }, 1500)) no("appena comparsa, il tocco non apre la scheda"); q(P, ".alb-velo").click(); await W.dorme(60); if (q(P, ".alb-velo")) q(P, ".alb-velo").remove();
+      // si scorre senza fermarsi: a ogni passo quello che si vede si accende
+      var mosse = 0, y0 = L.scrollTop; for (var k = 0; k < 40; k++) { L.scrollTop += 30; await W.dorme(16); if (L.scrollTop > y0) mosse++; y0 = L.scrollTop; }
+      if (mosse < 35) no("scorrendo si è fermata (" + mosse + " passi su 40)"); t0 = performance.now();
+      if (!await W.aspetta(function () { return !spente().length; }, 4000)) no("fermandosi restano spente " + spente().length); t = Math.round(performance.now() - t0); if (t > 900) no("dopo lo scorrimento ancora " + t + " ms"); x.push("scorrendo: tutte accese " + t + " ms dopo");
+      if (!qa(P, ".cat-tag").length) no("manca il segno «NUOVA»");
+      // la festa: parte a lista ferma, non blocca, sparisce al tocco
+      for (var g = 0; g < 40 && !q(P, ".lb-banda"); g++) { var re = P.document.querySelector(".lb-cas.in-arrivo"); if (re && g % 6 === 5) { L.scrollTop = Math.max(0, L.scrollTop + re.getBoundingClientRect().top - 200); } await W.dorme(300); }
+      if (!await W.aspetta(function () { return q(P, ".lb-banda"); }, 4000)) no("niente festa della squadra completa: " + JSON.stringify({ spente: qa(P, ".lb-cas.in-arrivo").length, st: L.scrollTop, fermo: pr.cat.festeggia, viste: Object.keys(P.localStorage).filter(function (k) { return /viste/.test(k); }).map(function (k) { return JSON.stringify(JSON.parse(P.localStorage[k]).c); }), sez: qa(P, ".cat-sq").slice(0, 3).map(function (z) { return [z.__sq, z.__festa, z.__lista.length, z.__lista.filter(function (c) { return c.x; }).length, z.offsetTop, z.offsetHeight, z.className]; }) }));
+      await W.dorme(300); if (P.getComputedStyle(L).overflowY !== "auto") no("durante la festa la lista non scorre");
+      L.dispatchEvent(new P.PointerEvent("pointerdown", { bubbles: true })); await W.dorme(120); var im = q(P, ".lb-festa-img") || q(P, ".lb-banda"); if (im && +P.getComputedStyle(im).opacity > 0.05) no("al tocco la festa resta"); x.push("festa: sparisce al tocco");
+      await W.aspetta(function () { return !pr.cat.festeggia; }, 8000);
+      var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    } finally { W.__statFinte = null; }
+    return x.join(" · ");
+  } });
   COPIONE.aggiungi("al4", { nome: "Album fisso: ordine per ruolo e numero di maglia, chi esce resta (📦 sulla sagoma se non l'hai), chi entra va al suo ruolo, niente aggiornamenti in fondo", fai: async function () {
     var x = [], stat = {};
     W.__statFinte = function (nome, g) { return g === "astafanta" ? stat : {}; };
