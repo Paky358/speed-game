@@ -243,4 +243,22 @@
     if (errori(P).length || errori(G).length) no("errori: " + errori(P).concat(errori(G)).join(" | "));
     return "profilo: dritto ai giochi; link dei video: dritto a «Come giocate?»";
   } });
+  // os6 (22 dic 2026) l'ospite nuovo vede l'ordine del proprietario DAL PRIMO ISTANTE (la Mini Asta per prima), e le tessere non si
+  //     spostano dopo: l'ospite non legge la scheda del proprietario, vale l'ordine di partenza scritto nel gioco (ORDINE_PARTENZA)
+  COPIONE.aggiungi("os6", { nome: "L'ospite nuovo vede subito l'ordine del proprietario, senza tessere che si spostano", fai: async function () {
+    var P = await W.apriTel("Osp6", { x: 0, profilo: false }); errori(P);
+    if (!await W.aspetta(function () { return come(P); }, 8000)) no("non si apre «Come ti chiami?»");
+    var ordini = [], tess = function () { return [].map.call(P.document.querySelectorAll(".home .griglia-giochi .tessera[data-gioco]"), function (t) { return t.getAttribute("data-gioco"); }).join(); };
+    var mo = new P.MutationObserver(function () { var o = tess(); if (o && ordini[ordini.length - 1] !== o) ordini.push(o); });
+    mo.observe(P.document.body, { childList: true, subtree: true });
+    W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return tess(); }, 8000)) no("non arriva la home");
+    await W.dorme(4000); mo.disconnect();
+    var primo = (ordini[0] || "").split(",");
+    if (primo[0] !== "astafanta") no("la prima tessera è «" + primo[0] + "», non la Mini Asta");
+    if (ordini.length !== 1) no("le tessere si spostano: " + ordini.length + " ordini diversi (" + ordini.map(function (o) { return o.split(",").slice(0, 3).join("/"); }).join(" → ") + ")");
+    await W.scatta("Osp6", "os6-home-ospite");
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    return "dal primo istante: " + primo.slice(0, 6).join(", ") + "… (un ordine solo in 4 s)";
+  } });
 })();

@@ -68,7 +68,7 @@ const gruppi = [];
     const x = R.linea[t]; const cosa = Array.from(new Set(x.usi.map(k => k.split("|").slice(1).join("|")))).join(" · ");
     f.push(voce("linea", t, x.info, cosa));
   });
-  gruppi.push({ id: "linea", nome: "🕰️ La linea del tempo", nota: "Le foto delle carte.", f });
+  gruppi.push({ id: "linea", nome: "🕰️ La Linea del Tempo", nota: "Le foto delle carte.", f });
 }
 // 🍹 Da dove viene?
 {

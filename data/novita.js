@@ -9,6 +9,35 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 697,
+    data: "22 dicembre 2026",
+    titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
+    descrizione: [
+      "Le carte in mano si leggono sempre intere, anche sui telefoni piccoli, e il numero di quella scelta non copre più le parole.",
+      "Chi guarda o arriva a round iniziato vede gli scenari grandi e completi, come il giudice.",
+      "All'arringa si riparte dalla prima carta, così chi parla e chi ascolta leggono dall'inizio.",
+      "I nomi lunghi e i titoli delle fasi non vengono più tagliati."
+    ]
+  },
+  {
+    v: 696,
+    data: "22 dicembre 2026",
+    titolo: "🔤 Nomi dei giochi in ordine",
+    descrizione: [
+      "Tutti i giochi hanno la maiuscola alle parole importanti: ora si legge «La Linea del Tempo», «Indovina il Prezzo» e «Una Parola Sola»."
+    ]
+  },
+  {
+    v: 695,
+    data: "22 dicembre 2026",
+    titolo: "🔥 La prima schermata si fa bella",
+    descrizione: [
+      "In cima i giochi migliori: la Mini Asta del Fanta per prima, poi Il Quiz e L'Infiltrato «🔥 Di tendenza», e Parole in Codice e Memata «✨ Novità».",
+      "Sotto ci sono anche i giochi di carte: Scopa, Scopa 2 vs 2, Scopone e Black Jack.",
+      "In fondo, «🔜 Altri giochi in arrivo»: li sistemiamo per bene e tornano uno alla volta."
+    ]
+  },
+  {
     v: 694,
     data: "22 dicembre 2026",
     titolo: "🕵️ L'Infiltrato: controllato da cima a fondo",

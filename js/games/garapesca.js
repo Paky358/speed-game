@@ -332,7 +332,7 @@
       });
     }
     function attesa(testo) {
-      var s = t.schermata({ icona: "🎣", titolo: "⏳ Sto entrando…", sotto: "Gara di pesca · stanza " + String(codice).toUpperCase(), indietro: t.esci });
+      var s = t.schermata({ icona: "🎣", titolo: "⏳ Sto entrando…", sotto: "Gara di Pesca · stanza " + String(codice).toUpperCase(), indietro: t.esci });
       s._contenuto.appendChild(t.el("p", { class: "modulo-nota", style: "text-align:center;margin-top:24px", text: testo }));
       t.mostra(s);
     }
@@ -457,7 +457,7 @@
       garaS: ["👀 Gara in corso", "Questa volta pescano gli altri", "Intanto guardi la classifica e fai il tifo!"],
       link: ["👀 Gara in corso", "Guardi la gara", "Quando l'host fa un'altra gara entri anche tu nella saletta."],   // (chi guarda col link)
       pieno: ["Stanza piena", "Al massimo " + MAX + " pescatori", "Ci sono già " + MAX + " pescatori: appena si libera un posto entri da solo."],
-      entro: ["⏳ Sto entrando…", "Gara di pesca", "Un attimo: l'host ti sta facendo entrare."] }[tipo];
+      entro: ["⏳ Sto entrando…", "Gara di Pesca", "Un attimo: l'host ti sta facendo entrare."] }[tipo];
     var s = t.schermata({ icona: "🎣", titolo: T[0], sotto: T[1] });
     var link = tipo === "link";   // chi guarda col link: faccine e uscita nella targhetta del core (la schermata le lascia il posto)
     if (link) { stile(); s.classList.add("gp-targa"); }
@@ -603,13 +603,13 @@
   }
   function senzaRete(t) {
     var s = t.schermata({ icona: "🔗", titolo: "Serve il sito pubblicato", indietro: t.esci });
-    s._contenuto.appendChild(t.el("p", { style: "font-size:1.05rem;line-height:1.5", text: "La gara di pesca si gioca online: funziona quando l'app è aperta dal sito pubblicato." }));
+    s._contenuto.appendChild(t.el("p", { style: "font-size:1.05rem;line-height:1.5", text: "La Gara di Pesca si gioca online: funziona quando l'app è aperta dal sito pubblicato." }));
     s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "Ok", onclick: t.esci }));
     t.mostra(s);
   }
 
   SG.registra({
-    id: ID, nome: "Gara di pesca", icona: "🎣",
+    id: ID, nome: "Gara di Pesca", icona: "🎣",
     tema: "oro",   // 🤍 Bianco e oro: saletta, classifica e schermate di servizio chiare; il laghetto resta scuro (sg-scura), incorniciato
     descrizione: "Tutti nello stesso laghetto, ognuno dal suo telefono: in pochi minuti vince chi pesca più chili!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
