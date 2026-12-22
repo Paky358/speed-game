@@ -5,7 +5,7 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
 ## In 5 righe (da leggere all'amico)
 1. **Dove sta tutto.** Il sito è statico su GitHub Pages (revelhouse.it). Profili e classifiche stanno in **Firebase di Google** (Authentication + Firestore), piano gratuito «Spark». Le partite online passano da due server MQTT pubblici e gratuiti (HiveMQ ed EMQX). Non abbiamo un server nostro.
 2. **Dati personali: quasi niente.** Non c'è un'email o un telefono veri: si entra con nome e password, e l'email è finta («nome@sg.local»). Il profilo lo legge solo il suo padrone. La scheda pubblica (nome, gettone, punti) la leggono solo gli utenti col profilo; gli ospiti, da stasera, solo quelle del proprietario e di Sery.
-3. **Il punto più serio** è nelle classifiche. Un utente esperto può nascondere un pezzo di codice nella sua scheda al posto dell'emoji: chi apre la classifica lo esegue sul proprio telefono, e lui può prendergli il profilo. Si chiude con una correzione piccola, da fare subito.
+3. **Il punto più serio** era nella pulizia dei testi scritti dagli altri giocatori nelle classifiche: in chiusura la notte del 22-23 dic.
 4. **Tenuta.** Il primo limite è la quota gratuita di Firebase: 20.000 salvataggi e 50.000 letture al giorno per tutta l'app, circa 2.000-3.000 persone al giorno. Chiunque può anche consumarla apposta con un programmino. Si chiude con App Check e, quando serve, con il piano a consumo (Blaze) e un avviso di spesa.
 5. **Classifiche.** I punti li calcola il telefono, quindi chi sa farlo può gonfiare i suoi numeri. Solo i punti degli Allenatori hanno un freno nelle regole di Firebase. Non ci sono soldi veri in gioco: il danno è di immagine, non di denaro.
 
@@ -26,40 +26,15 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
 
 ## 🔴 GRAVE
 
-### G1. Codice nascosto nelle classifiche: chi guarda può perdere il profilo
-- **Cosa può succedere.** Un utente col profilo scrive nella **sua** scheda pubblica, al posto dell'emoji, un pezzo di codice e poi toglie il gettone. Tutti quelli che aprono le classifiche lo eseguono sul proprio telefono senza toccare niente. Quel codice può:
-  - leggere la password dell'app tenuta nel telefono e la copia dell'accesso, quindi prendersi il profilo di chi guarda;
-  - cambiargli monete, trofei e nome;
-  - mandare richieste o messaggi a suo nome.
-- **Dove si apre**:
-  - la classifica dei 🏆 Trofei, quella di tutti (js/cuore/classifica.js:38, usata alla riga 191: basta mettersi in cima con un numero di trofei inventato);
-  - la pagina di quel giocatore (classifica.js:321, più i numeri non controllati alle righe 325 e 343);
-  - una **richiesta di amicizia** mandata apposta a una persona (classifica.js:278);
-  - la classifica degli ⚽ Allenatori (js/cuore/allenatori.js:296);
-  - i record della Mini Asta (js/games/asta.js:459).
-
-  In tutti questi punti l'emoji o il numero della scheda di un altro finisce nella pagina **così com'è**: non c'è un limite di lunghezza e niente lo pulisce.
-- **Online c'è un caso simile ma più debole.** In Disegna e Indovina il numero del giro arriva da chi tiene la partita e va nella pagina senza controllo (js/games/scarabocchio.js:1133 e 1235). Si apre solo a chi conosce il codice della stanza e si finge l'host (vedi M3).
-- **Quanto è probabile.** Oggi bassa: serve qualcuno che sappia usare gli strumenti del browser e che abbia voglia di farlo. Sale con il pubblico di TikTok, perché un ragazzino esperto basta. L'effetto è il più pesante di tutta la lista.
-- **Come si chiude.**
-  - Una funzione sola per «pulire» il testo, usata per ogni emoji che arriva da un altro (6 punti), e i numeri degli altri trasformati sempre in numero (`Number(...)`). Meglio ancora: l'emoji messa come testo e non come pagina.
-  - In più, una regola di Firebase che vieti un'emoji più lunga di 16 caratteri e un nome più lungo di 20.
-  - **Lavoro**: circa 1 ora più le prove per il codice, 10 minuti in console per la regola. **Da fare per primo, prima della prossima uscita.**
-- **Altri due punti da tenere a mente:**
-  - Arena (js/games/arena.js:45): un'«emoji» sconosciuta entra così com'è, ma tagliata a 16 caratteri. Bastano per un piccolo disegno, difficilmente per un attacco.
-  - Scopone (js/games/scopone.js:1497 e 1634): nomi non puliti nel tavolo vecchio, oggi spento (`TAVOLO_PIATTO`). Vanno sistemati prima di riaccenderlo.
+### G1. Testi degli altri giocatori nelle classifiche e nelle schede
+- Difetto di pulizia dei dati scritti da altri giocatori. **Dettagli tolti finché non è chiuso** (il progetto su GitHub è pubblico). In chiusura la notte del 22-23 dic 2026.
 
 ---
 
 ## 🟠 MEDIO
 
 ### M1. Chiunque può finire apposta la quota gratuita di Firebase
-- **Cosa può succedere.**
-  - La quota Spark (50.000 letture, 20.000 salvataggi, 1 GB di spazio, 10 GB al mese di traffico) è **una sola per tutta l'app**.
-  - **Anche senza profilo** un programmino può chiedere decine di migliaia di volte la scheda del proprietario, aperta da stasera agli ospiti: ogni volta sono 64 KB. In pochi minuti finisce la quota di letture del giorno e un terzo del traffico del mese.
-  - Con un profilo qualunque può fare lo stesso con tutte le schede.
-  - Con un profilo può riempire lo spazio a colpi di traslochi da 1 MB, o di profili e schede gonfiati fino a 1 MB l'uno (i profili si creano liberamente).
-  - Il risultato, fino alle 9 del mattino dopo (quando la quota si azzera): niente salvataggi né classifiche, e chi deve entrare col profilo non ci riesce. **Si gioca lo stesso**, perché i giochi e l'online non passano da Firebase.
+- **Cosa può succedere.** La quota gratuita è una sola per tutta l'app, e un programmino fatto apposta può consumarla in poco tempo (dettagli tolti: il progetto è pubblico). Fino alle 9 del mattino dopo niente salvataggi né classifiche, e chi deve entrare col profilo non ci riesce. **Si gioca lo stesso.**
 - **Quanto è probabile.** Bassa: serve cattiveria, perché non si guadagna niente. Ma è facile, e il danno si vede da tutti.
 - **Come si chiude.**
   - **Le facce dei calciatori, l'ordine e i Bot del proprietario come file del sito** invece che come lettura di Firebase. Si rigenerano quando lui li cambia. Così gli ospiti non leggono più niente da Firebase e le due schede si possono richiudere. Circa 1-2 ore.
@@ -89,15 +64,8 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
   - Il nostro ufficio postale, già pronto (docs/server.md, circa 12 € al mese), con le regole scritte per impedire l'«ascolta tutto» (concedere solo `…/<codice>/stato` e `…/<codice>/azioni`, mai il `#`). È mezza giornata, più la prova di carico.
   - Contro chi si finge host anche con il codice: una chiave della stanza che solo l'host conosce e con cui firma le sue foto. È lavoro grande (2-3 giorni sul motore dell'online), da fare solo se capita davvero.
 
-### M4. Una finta «scheda del proprietario» per chi ha il profilo
-- **Cosa può succedere.** Chi ha il profilo prende ordine dei giochi, nomi dei Bot e facce dei calciatori **cercando per nome** la scheda con chiave «il-pappone» (js/core.js, `schedaDelProprietario` → `cercaNome`; lo stesso per Sery). Il campo `chiave` però lo scrive ognuno nella propria scheda come vuole.
-  - Un impostore che si mette la stessa chiave può far arrivare ai profili **i suoi** nomi dei Bot (che poi tutti vedono in partita, anche brutti), il suo ordine e le sue facce.
-  - Allo stesso modo può farsi trovare al posto di un altro in «👥 Amici → cerca».
-  - Chi si rinomina «IL PAPPONE» nel **suo** profilo apre sul **suo** telefono le cose del proprietario (giochi nascosti, ordine). Ai dati degli altri non arriva: i Numeri restano chiusi, perché la regola guarda l'email vera.
-- **Quanto è probabile.** Bassa.
-- **Come si chiude.**
-  - Anche i profili leggono le due schede per identificativo, come gli ospiti: gli identificativi sono già nel gioco da stasera. Circa 30 minuti.
-  - Una regola che vieti una chiave diversa da quella del proprio accesso (`request.resource.data.chiave + '@sg.local' == request.auth.token.email`). 10 minuti in console.
+### M4. La scheda del proprietario letta da chi ha il profilo
+- **Dettagli tolti finché non è chiuso.** In chiusura la notte del 22-23 dic 2026 (la scheda letta per uid anche coi profili) più una regola di Firebase da mettere in console.
 
 ### M5. Le classifiche si possono gonfiare
 - **Cosa può succedere.** Il profilo è scritto **tutto** dal telefono del padrone, così come la scheda pubblica tranne i punti Allenatori. Chi sa usare gli strumenti del browser può:
@@ -157,7 +125,7 @@ Un profilo può mandare tante richieste: ognuna è un salvataggio. È fastidio, 
 ---
 
 ## Ordine consigliato del lavoro
-1. **G1, la pulizia delle emoji e dei numeri** (1 ora più le prove) e la regola sulla lunghezza dell'emoji e del nome. Prima di tutto.
+1. **G1** (in chiusura).
 2. **M2: `CAMPIONE` dei Numeri** (1 riga) prima del prossimo video.
 3. **M4 e M1**: le due schede del proprietario per identificativo anche ai profili, poi come file del sito; la regola della chiave.
 4. **App Check** insieme al proprietario.
@@ -169,4 +137,4 @@ Un profilo può mandare tante richieste: ognuna è un salvataggio. È fastidio, 
 - **I limiti veri dei server MQTT pubblici** e il traffico reale di GitHub Pages: non sono pubblici, oppure servono gli accessi.
 - **Nessun attacco provato davvero**, né sul sito né sul database veri (per regola). G1 è confermato leggendo il codice, non eseguendolo.
 - **js/games/lanterne.js** (di Mario) non l'ho aperto.
-- Non ho guardato uno per uno tutti i numeri che arrivano dall'online in ogni gioco: lo stesso difetto di Disegna e Indovina potrebbe esserci in qualche altro posto, da cercare insieme a G1.
+- 
