@@ -4455,6 +4455,7 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .sl-att-reg{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; width:100%; margin:1px 0 0; padding:0; border:0; background:none;
   font:inherit; font-size:.82rem; font-weight:700; line-height:1.25; color:var(--o-tenue,#cdd6ff); text-align:center; cursor:pointer; touch-action:manipulation; }
 .sl-att-reg[hidden]{ display:none; }
+.sl-att-reg.posto{ visibility:hidden; white-space:pre-line; }   /* (v678) il posto delle regole mentre si entra */
 .sl-att-reg.cambiate{ color:var(--o-oro,#ffd43b); }
 .sl-att-reg.salta{ animation:slRegSalta .5s cubic-bezier(.3,1.6,.5,1); }
 @media (max-height:720px){
@@ -4467,6 +4468,7 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
   background:rgba(255,255,255,.1); color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16); }
 .oro.saletta-schermo .sl-tasti .sl-info{ background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)), var(--o-carta); color:var(--o-testo); box-shadow:inset 0 0 0 1px var(--o-filo-oro), var(--o-ombra); }
 .saletta-schermo .sl-tasti .sl-pronto{ flex:1 1 auto; min-width:0; }
+.saletta-schermo.in-arrivo .sl-tasti .sl-pronto[hidden]{ display:block !important; visibility:hidden; }   /* (v678) mentre si entra il posto del tasto c'e' gia' */
 .saletta-schermo .sl-tasti .sl-regole[hidden]{ display:none; }
 .sl-tasti .sl-regole.salta{ animation:slRegSalta .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes slRegSalta{ 40%{ transform:translateY(-5px) scale(1.06); } }

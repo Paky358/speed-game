@@ -149,6 +149,8 @@
     if (U.rTesto.textContent !== tx) U.rTesto.textContent = tx;
     if (U.rRiga.hidden !== !tx) U.rRiga.hidden = !tx;
     var conOsp = !!tx || nodiRegole(U).length > 0;
+    var posto = !tx && postoRegole(U); if (posto) conOsp = true;
+    if (U.bRegoleOsp) U.bRegoleOsp.style.visibility = posto ? "hidden" : "";
     if (U.bRegoleOsp && U.bRegoleOsp.hidden !== !conOsp) U.bRegoleOsp.hidden = !conOsp;   // (chi entra: «📜 Regole» solo se l'host ne ha scelte)
     if (cambiate && tx && U.bRegoleOsp) rianima(U.bRegoleOsp, "salta");   // l'host le ha appena cambiate: il tasto saltella (cosa è cambiato lo dice il riquadro, rigaRegoleBox)
     rigaRegoleBox(U, tx, cambiate);
@@ -159,6 +161,14 @@
       clearTimeout(U.tRc);
       U.tRc = setTimeout(function () { U.rRiga.classList.remove("cambiate"); }, 2500);
     }
+  }
+  // (22 dic 2026, v678) chi sta entrando dal link: le regole dell'host arrivano un attimo dopo. Il loro posto (due righe e il tasto) c'è già, vuoto,
+  // così la stanza non si stringe e il mio gettone non si sposta. Se in 5 secondi non arrivano, il posto si toglie
+  function postoRegole(U) {
+    if (U.host || !U.io || U.gid === "__sala" || Date.now() - U.ioDa > 5000) return false;
+    var g = giocoDa(U.gid); if (!g || typeof g.impostazioni !== "function") return false;
+    if (!U.tPosto) U.tPosto = setTimeout(function () { if (document.body.contains(U.s)) rigaRegole(U, false); }, 5100);
+    return true;
   }
   // (21 nov 2026) chi entra: le regole nel riquadro «Sei dentro!»; appena cambiate, per 5 s solo quello che è cambiato
   function rigaRegoleBox(U, tx, cambiate) {
@@ -171,6 +181,7 @@
       clearTimeout(U.tRb); U.tRb = setTimeout(function () { B.classList.remove("cambiate"); rigaRegoleBox(U, U.rBoxTx || "", false); }, 5000);
     } else if (B.classList.contains("cambiate") && U.tRb && tx === prima) return;   // (sta ancora dicendo cosa è cambiato)
     U.rBoxTx = tx;
+    var posto = !tx && postoRegole(U); if (posto) mostra = "\u00a0\n\u00a0"; B.classList.toggle("posto", posto);
     if (B.textContent !== mostra) B.textContent = mostra;
     if (B.hidden !== !mostra) B.hidden = !mostra;
     if (U.s) U.s.classList.toggle("con-reg-box", !!mostra);
@@ -459,6 +470,7 @@
   function aggiornaSaletta(U, o, nuova) {
     U.o = o;
     if (o._rete) U.rete = o._rete;
+    if (U.s) U.s.classList.toggle("in-arrivo", !!o.anteprima && U.gid !== "__sala");   // (v678: il posto di «✋ Sono pronto!» c'è già)
     if (U.bCambia && U.bCambia.hidden !== !o.cambiaGioco) { U.bCambia.hidden = !o.cambiaGioco; if (U.s) U.s.classList.toggle("con-cambia", !!o.cambiaGioco); }
     var gio = (o.giocatori || []).slice();
     // nei giochi della Sala: chi della Sala manca ancora (sagome grigie col suo nome, "Arrivano: 3 su 4", "Comincia senza Marco")
@@ -538,8 +550,9 @@
     // chi esce saluta e sfuma. Dove sta ognuno (e quanto è grande) lo decide disponiSaletta, qui sotto
     var tieni = {}, n = gio.length, vuoti = Math.max(0, o.vuoti || 0), arrivati = [], usciti = 0, ordine = [];
     // 👤 (v678) il mio gettone dell'anteprima resta finché l'host non mi ha messo nella foto
-    if (o.anteprima) { U.io = gio[0]; U.ioDa = Date.now(); }
+    if (o.anteprima) { U.io = gio[0]; U.ioDa = Date.now(); rigaRegole(U, false); }
     else if (U.io && !gio.some(function (p) { return p.tu; }) && U.statoTit === "entrando" && Date.now() - U.ioDa < 12000) { gio.push(U.io); n = gio.length; }
+    if (U.io && n === 1 && U.gid !== "__sala" && U.statoTit === "entrando" && !o.spettatore) vuoti = Math.max(1, vuoti);   // (v678: nella stanza di un amico c'è almeno lui: il suo posto è già lì)
     vuoti = Math.max(0, vuoti - attesi.length);   // (le sagome di chi manca prendono il posto dei posti liberi)
     // 🏛️ coi gettoni (15 nov 2026): in pochi il palco non resta vuoto, ci sono posti liberi col «+» fino a 4 (toccandoli si invita),
     // mai più di quanti ne può avere il gioco; solo dove c'è «Invita gli amici»

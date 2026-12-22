@@ -2665,7 +2665,7 @@
         if (lp.stanza && !lp.guarda && !vera && !(salaCtx && salaCtx.tabellone)) {
           var nA = tavolo.nomeProfilo();
           if (nA && cuore.anteprimaSaletta(s, function () {
-            return tavolo.lobby({ host: false, anteprima: true, codice: lp.stanza, giocatori: [{ id: "__io", nome: nA, omino: tavolo.mioOmino(nA), tu: true }], attesa: "Un attimo…", onEsci: function () { tavolo.esci(); } });
+            return tavolo.lobby({ host: false, anteprima: true, codice: lp.stanza, giocatori: [{ id: "__io", nome: nA, omino: tavolo.mioOmino(nA), tu: true, grado: cuore.allenatori && cuore.allenatori.perJoin ? cuore.allenatori.perJoin(g.id) : null }], attesa: "Un attimo…", onEsci: function () { tavolo.esci(); } });
           }, function () { if (viva()) tavolo.mostra(s, MOSTRA_VERA); })) return;
         }
         // (🌙 una schermata del gioco: mostra() non le dà il vestito dell'app, tranne nei giochi convertiti (tema: "oro") o se il gioco l'ha già fatta .oro)
