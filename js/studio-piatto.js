@@ -573,6 +573,8 @@
     X.delta.textContent = (delta > 0 ? "+" : "−") + punti(Math.abs(delta));
     X.delta.style.color = delta > 0 ? "#6ff0a6" : "#ff8d98";
     X.delta.classList.remove("on"); void X.delta.offsetWidth; X.delta.classList.add("on");
+    // (22 dic 2026: finito il volo la classe se ne va: se restava, ogni volta che la fila dei punteggi tornava a vista il «+800» di prima ripartiva da solo)
+    clearTimeout(X.tDelta); X.tDelta = setTimeout(function () { X.delta.classList.remove("on"); }, 1550);
     var t0 = performance.now();
     (function passo() { if (X.valore !== valore) return; var p = Math.min(1, (performance.now() - t0) / 700); scrivi(Math.round(da + (valore - da) * p)); if (p < 1) requestAnimationFrame(passo); })();
     setTimeout(function () { if (X.valore === valore) scrivi(valore); }, 800);

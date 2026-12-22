@@ -375,7 +375,9 @@
         if (vetta.some(function (x) { return mioTelefono(A, x.id); })) A.vibra([30, 40, 70]);
       } else if (primo && !primo.giu) {
         banner.className = "pz-banner pza-bn";
-        banner.textContent = "🧗 " + frase(A, primo.id, "Sei il re della montagna!", "è il re della montagna!");
+        var re = ord.filter(function (x) { return !x.giu && x.tot === primo.tot; }), io = re.some(function (x) { return eTu(A, x.id); });
+        re = re.sort(function (a, b) { return eTu(A, b.id) - eTu(A, a.id); }).map(function (x) { return eTu(A, x.id) ? "Tu" : A.nome(x.id); });   // (a pari passi tutti: hanno gli stessi punti)
+        banner.textContent = "🧗 " + (re.length > 1 ? re.slice(0, -1).join(", ") + " e " + re[re.length - 1] + (io ? " siete" : " sono") + " i re della montagna!" : frase(A, primo.id, "Sei il re della montagna!", "è il re della montagna!"));
         A.ST.pubblico(A.S, "applauso");
       } else {
         banner.className = "pz-banner no pza-bn";
@@ -561,12 +563,14 @@
       var tags = fila.tessere.map(function (t, pos) { t.style.animationDelay = (pos * 0.07) + "s"; return t._tag; });
       // le corsie del minigolf (una per giocatore)
       var corsie = g.map(function (x, j) {
-        var palla = el("span", { class: "pza-palla" }), lab = el("span", { class: "pza-lab" });
+        var palla = el("span", { class: "pza-palla" }), lab = el("span", { class: "pza-lab", text: "0/" + ORD.n });
+        // (22 dic 2026: il posto di «5/5» e «+450» c'è già da prima, nascosto: se compariva dopo, la corsia si accorciava e la pallina finiva sopra la scritta)
+        var ptn = el("span", { class: "pt", text: "+450" }); lab.style.visibility = ptn.style.visibility = "hidden";
         palla.style.setProperty("--col", COLORI[j % COLORI.length]);
         var trk = el("span", { class: "pza-trk" }, [ el("span", { class: "pza-buca" }), palla ]);
-        var r = el("div", { class: "pza-lane" }, [ A.fac(x.id), el("span", { class: "nm", text: A.nome(x.id) }), trk, lab ]);
+        var r = el("div", { class: "pza-lane" }, [ A.fac(x.id), el("span", { class: "nm", text: A.nome(x.id) }), trk, lab, ptn ]);
         golf.appendChild(r);
-        return { x: x, r: r, palla: palla, trk: trk, lab: lab };
+        return { x: x, r: r, palla: palla, trk: trk, lab: lab, ptn: ptn };
       });
       golf.classList.toggle("fitto", g.length > 5);
       fila.adatta();
@@ -592,8 +596,8 @@
       var buche = [];
       corsie.forEach(function (c, q) {
         var x = c.x, pt = (A.punti || {})[x.id] != null ? A.punti[x.id] : x.pt;
-        c.lab.textContent = x.l ? x.n + "/" + ORD.n : "—";
-        if (pt) c.r.appendChild(el("span", { class: "pt", text: "+" + A.fmtN(pt) }));
+        c.lab.textContent = x.l ? x.n + "/" + ORD.n : "—"; c.lab.style.visibility = "";
+        if (pt) { c.ptn.textContent = "+" + A.fmtN(pt); c.ptn.style.visibility = ""; }
         c.r.classList.add(x.n === ORD.n ? "buca" : x.n >= 3 ? "bene" : "male");
         if (x.n === ORD.n) { c.palla.classList.add("dentro"); buche.push(x); }
         var f = c.r.querySelector(".fac"); if (f) { var nf = A.fac(x.id, x.n === ORD.n ? "evviva" : x.n >= 3 ? "esulta" : "triste"); f.parentNode.replaceChild(nf, f); }
@@ -607,7 +611,8 @@
         banner.textContent = buche.length === 1 ? "⛳ Buca in uno! " + (eTu(A, buche[0].id) ? "Che colpo!" : A.nome(buche[0].id) + "!") : "⛳ Buca in uno per " + buche.length + "!";
       } else if (best && best.n >= 3) {
         banner.className = "pz-banner pza-bn";
-        banner.textContent = "🏌️ " + frase(A, best.id, "Ci vai più vicino tu: " + best.n + " su 5!", "ci va più vicino: " + best.n + " su 5!");
+        var pari = g.filter(function (x) { return x.n === best.n; });
+        banner.textContent = pari.length > 1 ? "🏌️ I più vicini in " + pari.length + ": " + best.n + " su 5!" : "🏌️ " + frase(A, best.id, "Ci vai più vicino tu: " + best.n + " su 5!", "ci va più vicino: " + best.n + " su 5!");
         A.ST.pubblico(A.S, "applauso");
       } else {
         banner.className = "pz-banner no pza-bn";

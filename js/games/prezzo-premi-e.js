@@ -122,6 +122,13 @@
   function giuste5(s, ok) { var n = 0; if (!s) return 0; ok.forEach(function (g, i) { if (s[i] != null && (s[i] === 1) === !!g) n++; }); return n; }
   function durata5(riv) { return TP.prima + ((riv && riv.prod) || []).length * TP.giro + TP.esito + TP.fine + 300; }
 
+  // chi ha fatto meglio (a pari merito tutti; se sono pari proprio tutti, senza l'elenco dei nomi)
+  function fraseMeglio(A, pari, quanti, meglio, n) {
+    var ns = meglio.n + " su " + n;
+    if (pari.length > 2 && pari.length === quanti) return "👏 Tutti pari: " + ns;
+    if (pari.length > 1) return "👏 I più bravi: " + elenco(A, pari).replace(/(^| )te(?=,| e |$)/, "$1tu") + " (" + ns + ")";
+    return "👏 " + (eTu(A, meglio.id) ? "Fai meglio di tutti tu" : "Fa meglio di tutti " + A.nome(meglio.id)) + ": " + ns;
+  }
   PREMI.prova5 = {
     nome: "La Prova del 5", icona: "✅", ordine: 10,
     regola: "Cinque cartellini: per ognuno, il prezzo è giusto o sbagliato? Quanti sono giusti non si sa!",
@@ -269,7 +276,7 @@
         banner.textContent = tutte.length === 1 ? (eTu(A, tutte[0].id) ? "🏆 Tutti e 5 giusti!" : "🏆 Tutti e 5 per " + A.nome(tutte[0].id) + "!") : "🏆 Tutti e 5 per " + elenco(A, tutte.map(function (x) { return x.id; })) + "!";
       } else if (meglio && meglio.n >= 3) {
         banner.className = "pz-banner pze-bn";
-        banner.textContent = "👏 " + (pari.length > 1 ? "Fanno meglio di tutti " + elenco(A, pari) : eTu(A, meglio.id) ? "Fai meglio di tutti tu" : "Fa meglio di tutti " + A.nome(meglio.id)) + ": " + meglio.n + " su " + n;
+        banner.textContent = fraseMeglio(A, pari, righe.length, meglio, n);
         A.ST.pubblico(A.S, "applauso");
       } else {
         banner.className = "pz-banner no pze-bn"; banner.textContent = "😱 Cartellini difficili!";
@@ -486,7 +493,7 @@
         banner.textContent = tutti.length === 1 ? (eTu(A, tutti[0].id) ? "🏆 Tutti e tre giusti!" : "🏆 Tutti e tre per " + A.nome(tutti[0].id) + "!") : "🏆 Tutti e tre per " + elenco(A, tutti.map(function (x) { return x.id; })) + "!";
       } else if (meglio && meglio.n) {
         banner.className = "pz-banner pze-bn";
-        banner.textContent = "👏 " + (pari.length > 1 ? "Fanno meglio di tutti " + elenco(A, pari) : eTu(A, meglio.id) ? "Fai meglio di tutti tu" : "Fa meglio di tutti " + A.nome(meglio.id)) + ": " + meglio.n + " su " + n;
+        banner.textContent = fraseMeglio(A, pari, righe.length, meglio, n);
         A.ST.pubblico(A.S, "applauso");
       } else {
         banner.className = "pz-banner no pze-bn"; banner.textContent = "😱 Nessun prezzo giusto!";

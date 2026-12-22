@@ -55,6 +55,13 @@
   }
   function svuota(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function eTu(A, id) { return A.nome(id) === "Tu"; }
+  // («ci va più vicino Luca», «ci vai più vicino tu», «ci andate più vicino tu e Sara», «ci vanno più vicino in 4»: a pari merito si dicono tutti)
+  function piuVicino(A, ids) {
+    var io = ids.some(function (id) { return eTu(A, id); }), n = ids.filter(function (id) { return !eTu(A, id); }).map(function (id) { return A.nome(id); });
+    if (io) n.unshift("tu");
+    if (n.length < 2) return (io ? "ci vai" : "ci va") + " più vicino " + (n[0] || "");
+    return (io ? "ci andate" : "ci vanno") + " più vicino " + (n.length > 3 ? "in " + n.length : n.slice(0, -1).join(", ") + " e " + n[n.length - 1]);
+  }
   function mioTelefono(A, id) { return A.locale === "telefono" || id === A.io; }
   // («Tutte giuste per te e Luca», mai «per Tu e Luca»)
   function elenco(A, ids) { var n = ids.map(function (id) { var x = A.nome(id); return x === "Tu" && ids.length > 1 ? "te" : x; }); return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " e " + n[n.length - 1]; }
@@ -284,7 +291,7 @@
         var best = g.filter(function (x) { return x.s; }).sort(function (a, b) { return b.n - a.n || b.pt - a.pt; })[0];
         var pari = best ? g.filter(function (x) { return x.s && x.n === best.n && x.pt === best.pt; }) : [];
         banner.className = best && best.n ? "pz-banner pzd-bn" : "pz-banner no pzd-bn";
-        banner.textContent = !(best && best.n) ? "🎲 Nessuna cifra giusta!" : pari.length > 1 ? "🎲 I più bravi: " + elenco(A, pari.map(function (x) { return x.id; })) + " (" + best.n + " su " + dd.length + ")"
+        banner.textContent = !(best && best.n) ? "🎲 Nessuna cifra giusta!" : pari.length > 2 && pari.length === g.length ? "🎲 Tutti pari: " + best.n + " su " + dd.length + "!" : pari.length > 1 ? "🎲 I più bravi: " + elenco(A, pari.map(function (x) { return x.id; })).replace(/(^| )te(?=,| e |$)/, "$1tu") + " (" + best.n + " su " + dd.length + ")"
           : "🎲 Il più bravo: " + (eTu(A, best.id) ? "tu" : A.nome(best.id)) + " (" + best.n + " su " + dd.length + ")";
         A.ST.pubblico(A.S, best && best.n ? "applauso" : "ohh"); if (!(best && best.n)) A.FX.trombone();
       }
@@ -479,8 +486,7 @@
       } else {
         var vic = g.slice().sort(function (x, y) { return x.d - y.d; })[0], vicini = vic ? g.filter(function (x) { return Math.abs(x.d - vic.d) < 1e-9; }) : [];
         banner.className = "pz-banner pzd-bn";
-        banner.textContent = !vic ? "😅 Nessuno l'ha preso!" : vicini.length > 1 ? "😅 Nessuno l'ha preso: i più vicini sono " + elenco(A, vicini.map(function (x) { return x.id; }))
-          : "😅 Nessuno l'ha preso: " + (eTu(A, vic.id) ? "ci vai più vicino tu" : "ci va più vicino " + A.nome(vic.id));
+        banner.textContent = !vic ? "😅 Nessuno l'ha preso!" : "😅 Nessuno l'ha preso: " + piuVicino(A, vicini.map(function (x) { return x.id; }));
         A.ST.pubblico(A.S, vic && vic.pt ? "applauso" : "ohh"); if (!(vic && vic.pt)) A.FX.trombone();
       }
       await A.dorme(TM.esito + TM.fine);
