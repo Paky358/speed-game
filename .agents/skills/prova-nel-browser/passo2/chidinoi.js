@@ -292,7 +292,7 @@
       if (!df.getElementById("cn-noanim")) { var st2 = df.createElement("style"); st2.id = "cn-noanim"; st2.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; df.head.appendChild(st2); }
       await W.dorme(100);
       if (df.documentElement.scrollHeight > dim2[1] + 2) no("la classifica finale scorre a " + dim2.join("x") + " (" + df.documentElement.scrollHeight + ")");
-      var cont = df.querySelector(".schermata .contenuto"); if (cont && cont.scrollHeight > cont.clientHeight + 2) no("la classifica finale non entra a " + dim2.join("x"));
+      var cont = df.querySelector(".schermata .contenuto"); if (cont && cont.scrollHeight > cont.clientHeight + 2) no("la classifica finale non entra a " + dim2.join("x") + " (" + cont.scrollHeight + " > " + cont.clientHeight + ")");
     }
     fG.style.width = "360px"; fG.style.height = "740px";
     senzaErrori();
@@ -594,7 +594,7 @@
     await W.dorme(1500);
     ["Paky", "Giulia", "Luca"].forEach(function (n) { if (camAperto(W.finestra(n))) no("alla Rivincita a " + n + " si riapre il camerino"); });
     await vedonoTutti(C, ["Paky", "Giulia", "Luca"], ["Paky", "Giulia"], 8000);
-    if (vm(C).fase === "lobby" && !/solo entrando dal link/.test(testoBox(W.finestra("Bea")))) no("Bea in saletta legge «" + testoBox(W.finestra("Bea")) + "»");
+    if (vm(C).fase === "lobby" && !/Foto solo dal link/.test(testoBox(W.finestra("Bea")))) no("Bea in saletta legge «" + testoBox(W.finestra("Bea")) + "»");
     var R = await controllaRete(Z.k);
     // Cambia gioco: dopo pochi secondi le foto degli altri spariscono dalla memoria, e la mia dalla scheda
     if (vm(C).fase === "lobby") W.clicca(P, /Comincia/, ".sl-go");

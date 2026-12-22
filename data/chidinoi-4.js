@@ -1,7 +1,7 @@
 /* =========================================================
    DATI — «Chi di Noi?», autore 4: Gli amici di sempre
    Posti: calcetto, sabato, ufficio.
-   {P} = nome di chi è sotto torchio. {o|a} = finale maschile|femminile secondo il suo avatar.
+   {P} = nome di chi è sotto torchio. Coi gettoni non si sa se è lui o lei: scrivere frasi che vanno bene per tutti ({o|a} diventa «o/a»).
    ========================================================= */
 window.SG_CHIDINOI = window.SG_CHIDINOI || { posti: [], comuni: [] };
 
@@ -12,7 +12,7 @@ SG_CHIDINOI.posti.push({
   id: "calcetto", cod: "cal", nome: "Al calcetto del giovedì", emoji: "⚽",
   adesivi: "⚽🥅🧤👟🏆🧃📣🟨🟥🩹🍕🎽",
   entrata: [
-    "Giovedì, ore 21, campo 3. Eravamo in nove: per fortuna è arrivat{o|a} {P}.",
+    "Giovedì, ore 21, campo 3. Eravamo in nove: per fortuna adesso c'è {P}.",
     "Squadre col bim bum bam: {P} è già in porta, e non l'ha chiesto.",
     "Fari accesi, rete rotta, borsoni in panchina: entra {P}, si comincia."
   ],
@@ -247,7 +247,7 @@ SG_CHIDINOI.posti.push({
   adesivi: "🪩🕺💃🎧🕶️💄👟🧥🍕🚕📱✨",
   entrata: [
     "Sabato, ore 23. Da tre ore si decide dove andare: ora tocca a {P}.",
-    "Fila all'ingresso, cassa che pompa: {P} è pront{o|a} da martedì.",
+    "Fila all'ingresso, cassa che pompa: {P} aspetta questo momento da martedì.",
     "Pizzeria aperta fino alle 4 e pista piena: stasera la serata è di {P}."
   ],
   immagini: [
@@ -482,7 +482,7 @@ SG_CHIDINOI.posti.push({
   entrata: [
     "Lunedì, 9:02. {P} timbra il badge e sogna già il venerdì.",
     "Riunione delle 10, spostata alle 12. {P} è in sala dalle 9.",
-    "La stampante lampeggia, la macchinetta borbotta: è arrivat{o|a} {P}."
+    "La stampante lampeggia, la macchinetta borbotta: ecco {P}."
   ],
   immagini: [
     { id: "uff-i01", q: "Chi è il capo di {P}?", carte: [
@@ -678,7 +678,7 @@ SG_CHIDINOI.posti.push({
     { id: "uff-d01", q: "Disegna la scrivania di {P} difesa dai colleghi che rubano le penne", su: "scena", adesivi: "🖊️🔒🪤📎🚧" },
     { id: "uff-d02", q: "Disegna su {P} il look del primo giorno di lavoro, per fare colpo", su: "ritratto", adesivi: "🎀🌟👑💼🌹" },
     { id: "uff-d03", q: "Disegna come {P} arreda l'ufficio quando il capo è in ferie", su: "scena", adesivi: "🏓🛋️🍦🐶🎈" },
-    { id: "uff-d04", q: "Disegna su {P} il trucco per sembrare svegli{o|a} alle 8 di lunedì", su: "ritratto", adesivi: "👀⚡🕶️🌞" },
+    { id: "uff-d04", q: "Disegna su {P} il trucco per nascondere il sonno alle 8 di lunedì", su: "ritratto", adesivi: "👀⚡🕶️🌞" },
     { id: "uff-d05", q: "Disegna cosa esce dalla stampante quando {P} preme «stampa»", su: "scena", adesivi: "📄🐦🌈🍝🎉" },
     { id: "uff-d06", q: "Disegna su {P} il costume per la gara di Halloween dell'ufficio", su: "ritratto", adesivi: "🎃🦇🕸️👻" },
     { id: "uff-d07", q: "Disegna la sala riunioni dopo quattro ore di riunione con {P}", su: "scena", adesivi: "🍕😴📊🧻💤" },
