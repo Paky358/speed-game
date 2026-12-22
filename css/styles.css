@@ -5180,6 +5180,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 @media (prefers-reduced-motion:reduce){ .arrivo-msg, .arrivo-freccia{ transition:none; } }
 /* dove c'è l'etichetta in alto a destra (🔥 / ✨ / 🔜) la categoria in alto a sinistra non c'è: sulle tessere strette si toccherebbero */
 .oro:is(.home, .scelta-giochi) .griglia-giochi:not(.tess-righe) .tessera.con-etich[data-cat]:not([data-cat=""])::after{ display:none; }
+/* (22 dic 2026, il proprietario: «facciamo senza le categorie attorno, lasciamo solamente il di tendenza più piccolo come l'hai fatto, vai»)
+   sulle tessere della prima schermata niente targhetta della categoria (Festa, Quiz & parole, Carte…): le categorie sono nei filtri in alto;
+   restano solo «Di tendenza», «Novità» e «In arrivo». Ospiti e profili, telefono e computer */
+.oro.home .griglia-giochi:not(.tess-righe) .tessera[data-cat]::after{ display:none; }
 
 /* =========================================================
    🏆 LA CLASSIFICA DEGLI ALLENATORI (19 dic 2026, js/cuore/allenatori.js): i colori dei dieci gradini (solo qui, nelle variabili),
