@@ -5295,15 +5295,13 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 /* 👤 «COME TI CHIAMI?» (21 dic 2026): la prima apertura da ospite. Misure normali (niente tasti o scritte giganti): il «▶ Gioca»
    è un tasto come gli altri (la classe bp-gioca resta per le prove), il nome scritto in grande quanto un campo */
 /* (22 dic 2026) il titolo su una riga e la spiegazione sotto: affiancati, a 375 px «Come ti chiami?» andava a capo tre volte */
-.bp-come .bp-ing-testa{ flex-wrap:wrap; }
-.bp-come .bp-ing-testa > :last-child{ flex:1 0 100%; text-align:center; text-wrap:balance; }
 .bp-come .bp-gioca{ min-height:var(--tocco); font-size:1.05rem !important; }
 .bp-come .bp-ing-campo{ margin-top:16px; }
 /* (v680) logo, domanda e spiegazione uno sotto l'altro: di fianco «Come ti chiami?» andava a capo su 2-3 righe */
 .bp-come .bp-ing-testa{ flex-direction:column; gap:0; }
 .bp-come .bp-ing-testa h1{ white-space:nowrap; margin-top:10px; }
 .bp-come .bp-ing-testa .bp-logo img{ width:52px; height:52px; }
-.bp-come .bp-ing-testa .bp-sotto{ font-weight:500; font-size:.92rem; }
+.bp-come .bp-ing-testa .bp-sotto{ font-weight:500; font-size:.92rem; text-align:center; text-wrap:balance; }
 .bp-come .bp-ing-sotto{ flex-direction:column; align-items:center; }
 .bp-come .bp-ing-sotto .bp-trasloco{ font-size:.8rem; font-weight:500; opacity:.75; min-height:34px; text-decoration:none; }
 .bp-ingresso.bp-come > .contenuto{ justify-content:center; }
