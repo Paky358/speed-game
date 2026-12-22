@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 683,
+    data: "22 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: tutto più ordinato",
+    descrizione: [
+      "In pochi le scritte non diventano più enormi: notizia, risposte e classifica hanno la stessa misura che si giochi in 3 o in 8.",
+      "I nomi lunghi non coprono più le risposte, e «(tu)» in classifica si legge sempre.",
+      "Sullo stesso telefono la notizia e le risposte restano ferme quando compare il tasto, e in partita ognuno ha il gettone che ha scelto.",
+      "La risposta vera non si riconosce più dalla lettera maiuscola."
+    ]
+  },
+  {
     v: 682,
     data: "22 dicembre 2026",
     titolo: "💡 Il Quiz: scritte a posto dappertutto",

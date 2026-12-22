@@ -540,5 +540,5 @@
     return velo;
   }
 
-  cuore.prepara = { on: variante, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
+  cuore.prepara = { on: variante, gettoneDi: gettoneDi, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
 })();
