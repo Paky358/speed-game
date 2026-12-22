@@ -21,7 +21,7 @@
 (function () {
   "use strict";
 
-  var ID = "prezzo", NOME = "Indovina il prezzo", LOGO = ["INDOVINA", "IL PREZZO"];
+  var ID = "prezzo", NOME = "Indovina il Prezzo", LOGO = ["INDOVINA", "IL PREZZO"];
   var ST = window.SGStudio;
   function Z() { return window.SGPrezzoScena; }
   function E(v) { return Z().fmtE(v); }
@@ -1319,6 +1319,8 @@
     R.pan.giu(); ST.viaBarra(R.S); ST.viaTerzo(R.S);
   }
   // in basso, per chi aspetta o guarda: una riga e le faccine
+  // il nome per le etichette piccole (22 dic 2026: prima si tagliava a 8 lettere, «Luna Mus»): la prima parola, se no coi puntini
+  function corto(n) { n = String(n || ""); if (n.length <= 9) return n; var p = n.split(" ")[0]; return p.length > 2 && p.length <= 9 ? p : n.slice(0, 8) + "…"; }
   function attesa(R, testo) {
     var el = R.t.el, vm = R.vm; R.pan.giu();
     // i secondi che mancano (niente attesa senza tempo): una barretta muta sotto la riga
@@ -1327,7 +1329,7 @@
     R.tempoAttesa = tb;
     // (20 nov 2026) la scritta di chi guarda o arriva tardi si aggiorna appena chi tiene la partita lo registra (aggiornaFase):
     // prima restava «Stai guardando: alla prossima partita…» per tutto il passo anche a chi entrava al prossimo oggetto
-    var p = el("p", { class: "pz-attesa", text: testo }); R.pGuarda = testo === guardaTesto(R) ? p : null;
+    var p = el("p", { class: "pz-attesa", text: String(testo).replace(/ · /g, "\u00a0· ") }); R.pGuarda = testo === guardaTesto(R) ? p : null;
     ST.barra(R.S, [ p, tb ? tb.el : null, faccine(R) ]);
   }
   function guardaTesto(R) {
@@ -1510,7 +1512,7 @@
     if (vista) lista.sort(function (a, b) { var x = off[a.id], y = off[b.id]; return (x == null) - (y == null) || (x || 0) - (y || 0); });
     lista.forEach(function (p) {
       var c = U.chips[p.id];
-      if (!c) { c = U.chips[p.id] = el("div", { class: "pz-och" }, [ fac(el, p), el("span", { class: "nm", text: p.id === R.cb.myId ? "Tu" : p.nome.slice(0, 8) }), el("span", { class: "v" }) ]); setTimeout(function () { c.style.animation = "none"; }, 500); }
+      if (!c) { c = U.chips[p.id] = el("div", { class: "pz-och" }, [ fac(el, p), el("span", { class: "nm", text: p.id === R.cb.myId ? "Tu" : corto(p.nome) }), el("span", { class: "v" }) ]); setTimeout(function () { c.style.animation = "none"; }, 500); }
       var ha = vista ? off[p.id] != null : fatti.indexOf(p.id) >= 0, tx = vista ? (ha ? E(off[p.id]) : "…") : (ha ? "✅" : "…");
       var v = c.querySelector(".v"); if (v.textContent !== tx) v.textContent = tx;
       c.classList.toggle("aspetta", !ha); c.classList.toggle("ok", ha && !vista);
@@ -1626,7 +1628,7 @@
     await ST.suSchermo(S, 400); if (!vivoK(R, k)) return;
     var tab = el("div", { class: "pz-tab" + (vm.players.length > 5 ? " fitto" : "") });
     Object.keys(off).sort(function (a, b) { return off[a] - off[b]; }).forEach(function (id) {
-      tab.appendChild(el("div", { class: "pz-och" }, [ fac(el, gDi(vm, id), "triste"), el("span", { class: "nm", text: id === R.cb.myId ? "Tu" : nomeDi(vm, id).slice(0, 8) }), el("span", { class: "v", text: E(off[id]) }) ]));
+      tab.appendChild(el("div", { class: "pz-och" }, [ fac(el, gDi(vm, id), "triste"), el("span", { class: "nm", text: id === R.cb.myId ? "Tu" : corto(nomeDi(vm, id)) }), el("span", { class: "v", text: E(off[id]) }) ]));
     });
     schermo(R, [ testa(R), el("div", { class: "pz-banner no", text: "😱 Tutti sopra!" }), miniProd(el, vm.prod), tab,
       el("div", { class: "pz-sotto", text: "Avete superato tutti il prezzo. Si rifà una volta sola: tutti sotto i " + E(vm.limite) + "!" }) ]);
@@ -1684,7 +1686,7 @@
       nodi.forEach(function (n) { var r = n._r; n.classList.toggle("attesa", !vicino && r.v > v + 1e-9); });
       if (h === testaV) return;
       testaV = h;
-      nodi.forEach(function (n) { var su = h != null && Math.abs(n._r.v - h) < 1e-9; n.classList.toggle("testa", su); n._bd.textContent = su ? "👑 in testa" : ""; });
+      nodi.forEach(function (n) { var su = h != null && Math.abs(n._r.v - h) < 1e-9; n.classList.toggle("prima", su); n._bd.textContent = su ? "👑 in testa" : ""; });
       if (h != null) { Z().FX.toc(640 + C.vals.indexOf(h) * 40); if (nodi.some(function (n) { return n._r.id === me && Math.abs(n._r.v - h) < 1e-9; })) Z().vibra(10); }
     }
     ST.FX.rullo(Math.min(2, C.tStop / 1000));
@@ -1705,13 +1707,13 @@
     await ST.dorme(450); if (!vivoK(R, k)) return;
     // le offerte troppo alte (o di poco: valgono ancora), poi chi vince
     nodi.forEach(function (n) {
-      var r = n._r; n.classList.remove("attesa", "testa");
-      if (r.giusto && r.pos) { n.classList.add("giusto"); n._bd.textContent = "🎯 GIUSTO"; }
+      var r = n._r; n.classList.remove("attesa", "prima");
+      if (r.giusto && r.pos) { n.classList.add("giusto"); n._bd.textContent = due ? "🎯" : "🎯 GIUSTO"; }
       else if (r.sopra && !vicino) { n.classList.add("sopra"); n._bd.textContent = due ? "❌" : "❌ troppo alta"; }
       else if (r.v > e.prezzo + 1e-9) { n.classList.add("sotto"); n._bd.textContent = vicino ? (due ? "⬆️" : "⬆️ sopra") : (due ? "👌" : "👌 di poco, vale!"); }
       else { n.classList.add("sotto"); n._bd.textContent = vicino ? (due ? "⬇️" : "⬇️ sotto") : ""; }
       if (r.pos === 1) n.classList.add("vince");
-      if (r.punti) n.appendChild(el("span", { class: "pt", text: "+" + N(r.punti) }));
+      if (r.punti) { var pt = el("span", { class: "pt", text: "+" + N(r.punti) }); n.appendChild(pt); if (n._bd.textContent && pt.offsetTop > n._bd.offsetTop + 6) n._bd.textContent = n._bd.textContent.split(" ")[0]; }   // (se i punti andrebbero a capo, resta solo il simbolo)
     });
     if (giusti.length) {
       scopri(banner); Z().FX.din(); ST.pubblico(S, "ovazione"); ST.coriandoli(); ST.lampo(S);
@@ -1960,7 +1962,7 @@
     ST.accendiSolo(S, -1); ST.tutteNormali(S);
     await ST.suSchermo(S, RV.cam); if (!vivoK(R, k)) return;
     var box = schermo(R, []);
-    await ST.dorme(400);
+    await ST.dorme(ST.piatto ? 0 : 400);   // (22 dic 2026: senza studio non c'è camera da aspettare, il palco restava vuoto)
     if (g && g.rivela) { try { await g.rivela(apiTel(R, { sch: box })); } catch (e) { try { console.error("[prezzo] rivela", e); } catch (x) {} } }
     if (!vivoK(R, k)) return;
     await leggiiDelta(R, k, pr.punti || {});
@@ -1975,7 +1977,7 @@
     lista.forEach(function (x, i) {
       var d = (vm.ultimo || {})[x.p.id] || 0;
       var r = el("div", { class: "pz-cl" + (x.pos === 1 ? " primo" : "") }, [ el("span", { class: "pos", text: medaglia(x.pos) }), fac(el, x.p),
-        el("span", { class: "nm", text: x.p.nome + (x.p.id === R.cb.myId ? " (tu)" : "") }), el("span", { class: "pt", text: N(x.p.punti) }), el("span", { class: "pi", text: d ? "+" + N(d) : "" }) ]);
+        el("span", { class: "nm", text: x.p.id === R.cb.myId ? "Tu" : x.p.nome }), el("span", { class: "pt", text: N(x.p.punti) }), el("span", { class: "pi", text: d ? "+" + N(d) : "" }) ]);
       r.style.animationDelay = (i * 0.08) + "s"; box.appendChild(r);
     });
     var dopo = vm.dopo === "vetrina" ? "Poi: 🛍️ la Vetrina finale!" : vm.dopo === "ruota" ? "Poi: 🎡 la Ruota del 100!" : vm.dopo === "carrello" ? "Poi: 🛒 cosa vi portate a casa" : vm.dopo === "oggetto" && vm.iOff + 1 === vm.nOff && vm.formato === "solo" ? "Poi: 🔥 l'ultimo oggetto, vale doppio!" : "";
@@ -2406,7 +2408,7 @@
     ST.vuota(box);
     vm.players.forEach(function (p) {
       if (p.via) return; var ok = fatti.indexOf(p.id) >= 0;
-      var c = el("div", { class: "pz-och" + (ok ? " ok" : " aspetta") }, [ fac(el, p), el("span", { class: "nm", text: p.id === R.cb.myId ? "Tu" : p.nome.slice(0, 8) }), el("span", { class: "v", text: ok ? "✅" : "…" }) ]);
+      var c = el("div", { class: "pz-och" + (ok ? " ok" : " aspetta") }, [ fac(el, p), el("span", { class: "nm", text: p.id === R.cb.myId ? "Tu" : corto(p.nome) }), el("span", { class: "v", text: ok ? "✅" : "…" }) ]);
       c.style.animation = "none"; box.appendChild(c);
     });
   }
@@ -2428,7 +2430,7 @@
     });
     var tutto = null;
     if (e.tutti && e.tutti.length) {
-      tutto = nascondi(el("div", {}, [ el("div", { class: "pz-tutto", text: "⭐ VINCI TUTTO! ⭐" }) ]));
+      tutto = nascondi(el("div", {}, [ el("div", { class: "pz-tutto", text: "⭐ VINCI TUTTO!" }) ]));
       // «VINCI TUTTO!» porta a casa anche l'altra vetrina
       if (B) e.tutti.slice(0, 3).forEach(function (id) {
         var altra = perId[id] && perId[id].w === "b" ? { e: V.e, titolo: V.titolo, tot: e.prezzo } : { e: (usaB ? "" : "la vetrina misteriosa ") + "🎁", titolo: B.titolo, tot: e.totB };
@@ -2471,6 +2473,7 @@
         ST.vuota(box); box.style.flex = "0 0 auto";
         box.appendChild(el("div", { class: "pz-due" }, [ rigaTotVet(el, V.e, V.titolo, e.prezzo), rigaTotVet(el, "🎁", B.titolo, e.totB) ]));
         sotto(); riempi(R);
+        nodiR.forEach(function (n) { var pt = n.querySelector(".pt"), bd = n.querySelector(".bd"); if (pt && bd && bd.textContent && pt.offsetTop > bd.offsetTop + 6) bd.textContent = ""; });   // (i punti non vanno a capo: chi vince si vede già dal verde)
         await ST.dorme(RVET.riass); if (!vivoK(R, k)) return;
       }
     }
@@ -2515,7 +2518,7 @@
       else {
         var raggr = []; x.c.forEach(function (c) { var g = raggr.filter(function (y) { return y.nome === c.nome; })[0]; if (g) g.n++; else raggr.push({ e: c.e, nome: c.nome, n: 1 }); });
         cosa = [ el("b", { text: x.p.id === R.cb.myId ? "Tu" : x.p.nome }), el("span", { class: "figs" }, x.c.slice(0, 12).map(function (c) { return Z().figura(el, c, "e"); })),
-          el("small", { text: raggr.map(function (g) { return quanti(g.n) + g.nome; }).join(" · ") }) ];   // (20 nov 2026: «·» tra i premi, perché alcuni nomi hanno la virgola: «I libri delle medie, un anno»)
+          el("small", { text: raggr.map(function (g) { return quanti(g.n) + g.nome; }).join("\u00a0· ") }) ];   // (20 nov 2026: «·» tra i premi, perché alcuni nomi hanno la virgola: «I libri delle medie, un anno»)
       }
       return box.appendChild(nascondi(el("div", { class: "pz-car" }, [ fac(el, x.p, x.c.length ? "esulta" : "triste"), el("div", { class: "cosa" }, cosa), el("span", { class: "tot", text: x.c.length ? E(Math.round(x.tot)) : "" }) ])));
     });

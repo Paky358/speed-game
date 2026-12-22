@@ -557,7 +557,7 @@
     apertura = ST.apertura, stacco = ST.stacco, avatarDi = ST.avatarDi, mioAvatar = ST.mioAvatar, avatarValido = ST.avatarValido,
     coriandoli = ST.coriandoli, dorme = ST.dorme, vuota = ST.vuota, durataApertura = ST.durataApertura, STACCO = ST.STACCO;
   FX.applauso = ST.FX.applauso; FX.ohh = ST.FX.ohh; FX.rullo = ST.FX.rullo;
-  var OPZ_STUDIO = { titolo: "La linea del tempo", logo: ["LA LINEA", "DEL TEMPO"], punti: "riga" };   // (📺 senza studio: i punteggi su una riga sola che scorre di lato, come la vecchia barra: la linea resta alta anche in 10)
+  var OPZ_STUDIO = { titolo: "La Linea del Tempo", logo: ["LA LINEA", "DEL TEMPO"], punti: "riga" };   // (📺 senza studio: i punteggi su una riga sola che scorre di lato, come la vecchia barra: la linea resta alta anche in 10)
 
   function ordina(linea) { linea.sort(function (a, b) { return a.anno - b.anno; }); }
   // «📆 Scegli l'epoca» (26 ott 2026): gli anni delle carte in gioco. imp.epoca = "tutta", "antica", "900", "80" o "mia"
@@ -1902,7 +1902,7 @@
     id: "timeline",
     riprende: true,   // se l'host ricarica a metà partita, la partita riprende da dove era (il core lo dice agli amici)
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
-    nome: "La linea del tempo",
+    nome: "La Linea del Tempo",
     icona: "📜",
     descrizione: "Metti gli avvenimenti nell'ordine giusto e sfida gli amici a punti.",
     giocatoriMin: 1,

@@ -1247,7 +1247,7 @@
   //   Chi non ha mai ricevuto la sua scheda (l'ospite, che non legge Firebase, o un telefono nuovo nei primi istanti) vede subito questo:
   //   la Mini Asta per prima, senza tessere che si spostano. L'ordine che il proprietario salva dopo continua a vincere per chi lo riceve
   //   (profili); per gli ospiti vale questa lista finché non la si aggiorna qui. I giochi che non ci sono vanno in fondo, nell'ordine di sempre.
-  var ORDINE_PARTENZA = ["astafanta", "impostore", "scarabocchio", "timeline", "ordine", "prezzo"];
+  var ORDINE_PARTENZA = ["astafanta", "impostore", "scarabocchio", "timeline", "ordine", "prezzo", "quiz", "ruota", "balla", "memata"];   // (22 dic 2026: i primi 6 = il suo ordine di oggi; poi gli altri del lancio. Il proprietario: «hai il mio permesso per spostare i giochi»)
   function ordineVale() { return ordineAttivo || ORDINE_PARTENZA; }
   function idPartenza() {   // gli id di tutti i giochi nell'ordine di partenza (per «↩️ Ordine di partenza» e per riconoscerlo)
     var pos = {}; ORDINE_PARTENZA.forEach(function (id, i) { pos[id] = i; });
@@ -1277,7 +1277,7 @@
   //   visibili stanno chiusi in «🔜 Altri giochi in arrivo» (non giocabili). IL PAPPONE vede e gioca tutto come prima.
   //   Le etichette sulle tessere: LANCIO_TENDENZA («🔥 Di tendenza») e LANCIO_NOVITA («✨ Novità»). Per le prove: window.__lancio = true/false
   //   vince sull'interruttore. Tutto in docs/home.md (17 dic 2026)
-  var LANCIO = false;
+  var LANCIO = true;   // ACCESO il 22 dic 2026 (il proprietario: «la schermata nuova, quella con mini asta di tendenze, eccetera, la pubblichiamo per stasera prima dell'uscita del video»)
   var LANCIO_GIOCHI = ["astafanta", "quiz", "impostore", "prezzo", "ruota", "scarabocchio", "timeline", "balla", "ordine", "memata",
     "scopa", "scopa2v2", "scopone", "blackjack"];   // (17 dic 2026, il proprietario: «oltre ai giochi di punta possiamo metterci anche quelli di carte»; il Poker resta in arrivo finché non è sistemato: per metterlo in vista si aggiunge "poker" qui)
   var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
