@@ -222,7 +222,7 @@
         requestAnimationFrame(agg);
       } });
       function agg() {
-        var tutte = chips.every(function (c) { return c.classList.contains("attiva") || c.hidden; }), t = tutte ? "✓ Tutte" : "Tutte";
+        var tutte = chips.every(function (c) { return c.classList.contains("attiva") || c.hidden; }), par = G.getAttribute("data-pp-parola") || "Tutte", t = tutte ? "✓ " + par : par;   // (data-pp-parola="Tutti": i temi)
         if (b.textContent !== t) b.textContent = t;
         b.classList.toggle("si", tutte);
       }
