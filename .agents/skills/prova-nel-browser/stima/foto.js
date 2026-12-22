@@ -26,10 +26,11 @@ async function turno() {
     await new Promise(r => setTimeout(r, 2000));
   }
 }
-const DOMANDE = ["Quanti centimetri misurava in tutto la barba di Hans Langseth, la più lunga mai misurata?", "Quante piastrelle di ceramica coprono il tetto dell'Opera House di Sydney?",
+const DUE = !!arg.due;   // (22 dic 2026) --due: in 2 senza fiche: la domanda più lunga, la risposta più lunga, una percentuale vera
+const DOMANDE = DUE ? ["Quanti giorni furono «saltati» nel calendario", "Quante piastrelle di ceramica coprono il tetto", "Nel 2015, quanti italiani su 100, dai 12 anni in su, avevano un tatuaggio"] : ["Quanti centimetri misurava in tutto la barba di Hans Langseth, la più lunga mai misurata?", "Quante piastrelle di ceramica coprono il tetto dell'Opera House di Sydney?",
   "Che percentuale di noi sopravviverebbe a un'apocalisse zombie?", "Quanti giorni terrestri dura un giorno su Venere"];
 // le stime di ognuno, domanda per domanda (Giulia la 2ª la mette col dito nel video)
-const STIME = [{ Paky: 350, Giulia: 480, Luca: 1200, Marco: 260 }, { Paky: 500000, Giulia: 1050000, Luca: 3000000, Marco: 80000 },
+const STIME = DUE ? [{ Paky: 30, Giulia: 12 }, { Paky: 5000000, Giulia: 1050000 }, { Paky: 45, Giulia: 14 }] : [{ Paky: 350, Giulia: 480, Luca: 1200, Marco: 260 }, { Paky: 500000, Giulia: 1050000, Luca: 3000000, Marco: 80000 },
   { Paky: 30, Giulia: 55, Luca: 70, Marco: 20 }, { Paky: 30, Giulia: 120, Luca: 365, Marco: 500 }];
 const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { Paky: [2, 2], Giulia: [1, 1], Luca: [1, 2], Marco: [3, 3] },
   {}, { Paky: [2, 3], Giulia: [3, 3], Luca: [1, 2], Marco: [0, 1] }];
@@ -83,7 +84,7 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
       for (const [L, H] of (solo ? MIS.slice(0, 1) : MIS)) await scatta(n, k + "-" + f + "-" + (L === 360 ? H : L + "x" + H), L, H);
     }
     fs.writeFileSync(DIARIO, "Indovina il Numero in 4 + chi guarda · " + new Date().toISOString() + "\n");
-    const AMICI = ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
+    const AMICI = DUE ? ["Giulia"] : ["Giulia", "Luca", "Marco"], NOMI = ["Paky"].concat(AMICI);
     // la stanza
     await ev(([a, dom]) => (async () => {
       const P = await window.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-il-pappone" } });
@@ -93,7 +94,7 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
     })(), [AMICI, DOMANDE]);
     const vm = () => ev(() => COPIONE.aiuti.vm(window.__C) || {});
     const finoA = async (cond, ms) => { const t = Date.now() + (ms || 60000); while (Date.now() < t) { const v = await vm(); if (cond(v)) return v; await dorme(150); } return null; };
-    await finoA(v => (v.players || []).length === 4, 15000);
+    await finoA(v => (v.players || []).length === NOMI.length, 15000);
     await dorme(800);
     await due("Paky", "saletta-host", true);
     await ev(() => window.clicca(window.finestra("Paky"), /Comincia/));
@@ -157,13 +158,13 @@ const FICHE = [{ Paky: [1, 1], Giulia: [2, 2], Luca: [1, 2], Marco: [2, 3] }, { 
       for (const n of NOMI) {
         if (n === "Giulia" && video) { const messo = await ditoGiulia(STIME[q].Giulia); scriviD("🎬 Giulia ha messo " + messo); await dorme(700); }
         else await ev(([n, x, g]) => window.__metti(window.finestra(n), x, g), [n, STIME[q][n], gruppo]);
-        if (n === "Giulia" && q === 0) { await dorme(300); await due("Giulia", "d1-stima-messa"); }
+        if (n === "Giulia" && (q === 0 || DUE)) { await dorme(300); await due("Giulia", "d" + (q + 1) + "-stima-messa"); }
         if (n === "Giulia" && gruppo) { await dorme(300); await due("Giulia", "d" + (q + 1) + "-percentuale"); }
         await ev(n => window.__fatto(window.finestra(n)), n);
         if (n === "Giulia" && q === 0) { await dorme(500); await due("Giulia", "d1-aspetta-gli-altri"); await due("Dina", "d1-dina-guarda", true); }
         await dorme(video ? 700 : 250);
       }
-      if (!gruppo) {
+      if (!gruppo && !DUE) {
         v = await finoA(v => v.passo === "fiche" && v.qi === q, 15000);
         await dorme(video ? 1200 : 600);
         for (const n of NOMI) {

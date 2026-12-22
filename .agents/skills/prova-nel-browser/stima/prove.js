@@ -1,6 +1,7 @@
 // PROVE di «Indovina il Numero» (id stima), 4 dic 2026. Partite intere giocate dai telefoni finti col dito finto sulla scala.
 //   (la cartella del progetto servita da un server statico sulla porta 8991, poi)
 //   "C:\Program Files\nodejs\node.exe" C:\Users\joetr\sg-strumenti\prova.js --porta 8991 --carica stima/prove.js --prova stima-b1,stima-b2,stima-b3,stima-b4
+// (22 dic 2026) le fiche solo da 4 in su: b1, b3, b7, b9 lo controllano; stima-b11 la percentuale vera, 35 s, le viste.
 // stima-b1 online: la tessera la vede anche un amico qualunque (visibile a tutti dal 6 dic 2026); saletta, «Comincia», partita intera in 3 domande (una sul
 //          gruppo): la stima segreta (mai nella foto), le stime in fila con le quote, le fiche, il numero vero, i punti giusti
 //          (+300 al più vicino, 🎯 Centro, fiche × quota, ultima doppia); Dina guarda col link (niente scala, targhetta del
@@ -112,8 +113,8 @@
     if (es.k === "v") {
       var best = Math.min.apply(null, v.linea.map(function (s) { return Math.abs(s.v - es.r); }));
       v.linea.forEach(function (s, i) {
-        if (Math.abs(s.v - es.r) === best) { s.ids.forEach(function (id) { dai(id, 300); }); Object.keys(es.fiche).forEach(function (id) { es.fiche[id].forEach(function (x) { if (x === s.v) dai(id, 100 * s.q); }); }); }
-        if (Math.abs(s.v - es.r) <= es.r * 0.01) s.ids.forEach(function (id) { dai(id, 200); });
+        if (Math.abs(s.v - es.r) === best) { s.ids.forEach(function (id) { dai(id, 300); }); Object.keys(es.fiche).forEach(function (id) { es.fiche[id].forEach(function (x) { if (x === s.v) dai(id, 100 * (s.q || 0)); }); }); }
+        if (Math.abs(s.v - es.r) <= (v.q.p ? 1 : es.r * 0.01)) s.ids.forEach(function (id) { dai(id, 200); });
       });
     } else {
       // (6 dic 2026) in 2 il secondo prende 0: conta chi gioca la domanda (presente, o che ha dato il numero)
@@ -143,10 +144,11 @@
     if (!await W.aspetta(function () { return (vm(C).prossimi || []).some(function (p) { return p.nome === "Ugo"; }); }, 8000)) no("Ugo arrivato a metà non aspetta la domanda dopo");
     if (chi(C, "Ugo")) no("Ugo arrivato a metà è entrato subito in partita");
     if (!await W.aspetta(function () { return /Entri alla (domanda \d|prossima)/.test(T(F("Ugo"))); }, 6000)) no("Ugo non legge quando entra («" + T(F("Ugo")).slice(0, 120) + "»)");
-    var prima = {}, rivelazioni = 0, gruppo = 0, entrato = false, spoiler = [], salvati = [];
+    var fichePassi = {}, prima = {}, rivelazioni = 0, gruppo = 0, entrato = false, spoiler = [], salvati = [];
     // 🏆 i trofei: si salvano solo a fine partita, una volta, mai per chi guarda (Dina)
     W.__spiaProgressi = function (nome, a) { if (a && a[1] === ID) salvati.push({ nome: nome, incr: a[2] || [], set: a[4] || [], fase: vm(C).fase }); };
     await X.gioca(C, {
+      giro: function (v) { if (v.passo === "fiche") fichePassi[v.qi] = 1; },
       ogni: function (v) {
         var s = JSON.stringify(v);
         if (v.esito || /"r":/.test(s) || /"stime"/.test(s)) spoiler.push("domanda " + (v.qi + 1) + " " + v.passo);
@@ -162,6 +164,9 @@
     });
     if (spoiler.length) no("nella foto della partita c'erano cose segrete: " + spoiler.slice(0, 3).join(", "));
     if (rivelazioni !== 3) no("le domande rivelate sono " + rivelazioni + " invece di 3");
+    // (22 dic 2026) le fiche solo da 4 in su: alla 1ª domanda sono in 3, all'ultima in 4 (c'è Ugo)
+    if (fichePassi[0]) no("in 3 si puntano ancora le fiche");
+    if (!fichePassi[2]) no("in 4 (con Ugo) non si puntano le fiche");
     if (gruppo !== 1) no("domande sul gruppo: " + gruppo + " invece di 1");
     if (!entrato) no("Ugo non è entrato alla domanda dopo");
     if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
@@ -247,6 +252,7 @@
     }
     if (!/Fine partita/.test(T(P))) no("non arriva la classifica del core («" + T(P).slice(0, 160) + "»)");
     if (stime < 9) no("le stime fatte sono " + stime + " invece di 9");
+    if (fiche) no("in 3 sullo stesso telefono si puntano ancora le fiche (" + fiche + ")");
     if (passaggi < 6) no("il telefono è passato di mano " + passaggi + " volte");
     if (avanti < 2) no("«Avanti» toccato " + avanti + " volte");
     errori();
@@ -496,7 +502,7 @@
       if (q.m < 1.25 * q.r) segna("«" + q.d.slice(0, 40) + "…»: il massimo " + q.m + " è troppo vicino alla risposta " + q.r);
       var k = q.m / Math.pow(10, Math.floor(Math.log10(q.m) + 1e-9));
       if (![1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5].some(function (s) { return Math.abs(s - k) < 1e-9; })) segna("«" + q.d.slice(0, 40) + "…»: il massimo " + q.m + " non è tondo");
-      var Sq = scala({ k: "v", mx: q.m }), pq = Sq.pos(q.r); fasce[Math.min(9, Math.floor(pq * 10))]++;
+      var Sq = scala({ k: "v", mx: q.m, p: q.p }), pq = Sq.pos(q.r); fasce[Math.min(9, Math.floor(pq * 10))]++;
       if (Math.abs(Sq.val(pq) - q.r) > Math.max(1, q.r * 0.01)) segna("«" + q.d.slice(0, 40) + "…»: la colonna non torna sul numero giusto");
     });
     var nq = Q.length, quattro = [fasce[1] + fasce[2], fasce[3] + fasce[4], fasce[5] + fasce[6], fasce[7] + fasce[8]];
@@ -517,7 +523,7 @@
   // arriva durante la 2ª ed entra alla 3ª: in 3 l'ultima domanda su di noi resta (300/150/50, doppia).
   COPIONE.aggiungi(ID + "-b7", { nome: NOME + ": online in 2 (su di noi diventa vera, stime uguali e diverse), Dina guarda, Ugo arriva", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
-    P.__stimaForza = ["Che percentuale di noi sopravviverebbe", "Quante paia di nervi escono direttamente dal cervello", "Da quante ossa è fatto il cranio vero e proprio", "Che percentuale di noi saprebbe montare"];
+    P.__stimaForza = ["Che percentuale di noi sopravviverebbe", "Quanti autogol ha fatto in Serie A Riccardo Ferri", "Quanti gol fece l'Australia alle Samoa", "Che percentuale di noi saprebbe montare"];
     var C = await W.apriStanza(P, NOME);
     await W.apriTel("Giulia", { hash: "gioco=" + ID + "&stanza=" + C, x: 185 });
     if (!await W.aspetta(function () { return !!chi(C, "Giulia"); }, 8000)) no("Giulia non entra in saletta");
@@ -544,8 +550,8 @@
     if (!r1.linea || r1.linea.length !== 1 || r1.linea[0].ids.length !== 2) no("le due stime uguali non sono una riga sola con due nomi (" + JSON.stringify(r1.linea) + ")");
     ["Paky", "Giulia"].forEach(function (n) { var p = r1.players.filter(function (x) { return x.nome === n || (n === "Paky" && x.nome === "IL PAPPONE"); })[0]; if (!p || (r1.esito.punti[p.id] || 0) < 300) no(n + " con la stima uguale non prende +300"); });
     if (!r2.linea || r2.linea.length !== 2) no("alla 2ª domanda le stime in fila non sono 2 (" + (r2.linea || []).length + ")");
-    else if (r2.linea.some(function (s) { return s.q !== 2; })) no("in 2 le quote non sono tutte e due ×2 (" + r2.linea.map(function (s) { return s.q; }).join(", ") + ")");
-    if ((passi[1] || []).indexOf("fiche") < 0) no("alla 2ª domanda (stime diverse) non si puntano le fiche");
+    else if (r2.linea.some(function (s) { return s.q; })) no("in 2 si vedono ancora le quote delle fiche");
+    if (Object.keys(passi).some(function (k) { return passi[k].indexOf("fiche") >= 0; })) no("in 2 o in 3 si puntano ancora le fiche");
     if (ugoQi !== 2) no("Ugo non è entrato alla 3ª domanda (entrato alla " + (ugoQi + 1) + ")");
     if (r4.q.k !== "g") no("in 3 l'ultima domanda su di noi è stata cambiata");
     else if (!r4.esito.doppia) no("l'ultima domanda non vale doppio");
@@ -554,7 +560,7 @@
     if (!await W.aspetta(function () { return tutti.concat(["Ugo", "Dina"]).every(function (n) { return F(n) && /Classifica/.test(T(F(n))); }); }, 8000)) no("non tutti vedono la classifica");
     if (F("Dina") && F("Dina").document.querySelector(".stima-zona") && vis(F("Dina"), ".stima-zona")) no("Dina che guarda ha la colonna");
     errori();
-    return "in 2: su di noi → vera · stime uguali = una riga, niente fiche, +300 a tutti e due · stime diverse ×2 e ×2 · Ugo dentro alla 3ª · in 3 su di noi resta (doppia) · conti giusti · Dina guarda";
+    return "in 2: su di noi → vera · stime uguali = una riga, niente fiche, +300 a tutti e due · stime diverse senza fiche né quote · Ugo dentro alla 3ª · in 3 su di noi resta (doppia) · conti giusti · Dina guarda";
   } });
 
   // stima-b8 online in 2: 3 domande (con «su di noi» acceso: in 2 non ne esce nessuna), l'host ricarica mentre si stima e la partita
@@ -618,6 +624,7 @@
       if (X.avanti(P)) avanti++;
     }
     if (!/Fine partita/.test(T(P))) no("non arriva la classifica del core («" + T(P).slice(0, 160) + "»)");
+    if (fiche) no("in 2 sullo stesso telefono si puntano ancora le fiche (" + fiche + ")");
     if (stime !== 6) no("le stime fatte sono " + stime + " invece di 6");
     if (passaggi < 4) no("il telefono è passato di mano " + passaggi + " volte");
     if (gruppo) no("in 2 sullo stesso telefono è uscita una domanda su di noi");
@@ -655,5 +662,45 @@
     if (rip.length) no("nella 2ª partita (ospita Giulia) " + rip.length + " domande della 1ª: " + rip.join(", "));
     errori();
     return "1ª partita ospitata da Paky: " + uno.join(", ") + " (Giulia da ospite le ricorda) · 2ª ospitata da Giulia: " + due.join(", ") + ", nessuna ripetuta";
+  } });
+  // stima-b11 (22 dic 2026): online in 2 con una percentuale vera, la domanda più lunga e la risposta più lunga: la colonna della
+  //   percentuale va da 0 a 100 senza il segno % e › parte da 51; 🎯 Centro a 1 punto; si stima in 35 s; niente fiche, niente quote, niente
+  //   «fiche» scritto da nessuna parte; una domanda è «vista» solo quando compare (su tutti e due i telefoni).
+  COPIONE.aggiungi(ID + "-b11", { nome: NOME + ": in 2 senza fiche, la percentuale vera, 35 s, viste solo quando compaiono", fai: async function () {
+    var DOM = ["Quanti italiani su 100, dai 6 anni in su, in un anno non leggono", "Quanti giorni furono «saltati»", "Quante piastrelle di ceramica coprono"];
+    function mem(w) { try { return (JSON.parse(w.localStorage.getItem("sg-stima-uscite") || "{}").v) || []; } catch (e) { return []; } }
+    var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
+    P.__stimaForza = DOM.slice(); P.__stimaDomande = 3;
+    var C = await W.apriStanza(P, NOME);
+    await W.apriTel("Giulia", { hash: "gioco=" + ID + "&stanza=" + C, x: 185 });
+    if (!await W.aspetta(function () { return !!chi(C, "Giulia"); }, 8000)) no("Giulia non entra in saletta");
+    await X.comincia(C, P);
+    var G = F("Giulia"), z = await W.aspetta(function () { return vis(G, ".stima-zona") && vis(P, ".stima-zona") && vis(G, ".stima-et") ? vis(G, ".stima-zona") : null; }, 8000);
+    if (!z) no("la colonna non si vede");
+    if (vm(C).resta > 35 || vm(C).resta < 25) no("per stimare restano " + vm(C).resta + " s (dovevano essere 35)");
+    var ets = [].map.call(z.querySelectorAll(".stima-et"), function (e) { return e.textContent; });
+    if (ets.indexOf("0") < 0 || ets.indexOf("100") < 0 || /%/.test(ets.join(""))) no("la colonna della percentuale non va da 0 a 100 (" + ets.join(" ") + ")");
+    if (Math.abs(z.__y(50) - (z.__y(0) + z.__y(100)) / 2) > 1) no("il 50 non sta a metà della colonna");
+    G.document.querySelector(".stima-fr[aria-label='Più']").click();
+    if (G.document.querySelector(".stima-num").textContent !== "51") no("› dal tocco vuoto non dà 51 («" + G.document.querySelector(".stima-num").textContent + "»)");
+    var id0 = vm(C).q.id;
+    ["Paky", "Giulia"].forEach(function (n) { var m = mem(F(n)); if (m.length !== 1 || m[0] !== id0) no(n + ": alla 1ª domanda ne ha segnate viste " + m.length); });
+    // Giulia mette 61 (il vero è 60: Centro a 1 punto)
+    for (var i = 0; i < 10; i++) G.document.querySelector(".stima-fr[aria-label='Più']").click();
+    vis(G, ".stima-fatto").click();
+    var passi = {}, parole = 0, rivs = [];
+    await X.gioca(C, {
+      giro: function (v) { passi[v.passo] = 1; ["Paky", "Giulia"].forEach(function (n) { if (/fiche|puntat|×[234]\b(?!.*Domanda)/i.test(T(F(n)).replace(/×2/, ""))) parole++; }); },
+      rivela: function (v) { rivs.push(v); controllaConti(v, v.esito.prima); }
+    });
+    if (passi.fiche) no("in 2 c'è ancora la puntata");
+    if (parole) no("in 2 si legge ancora di fiche o di quote (" + parole + " volte)");
+    var g = chi(C, "Giulia"), e0 = rivs[0] && rivs[0].esito;
+    if (!e0 || e0.r !== 60 || e0.centro.indexOf(g.id) < 0) no("Giulia col 61 non fa Centro (vero " + (e0 && e0.r) + ")");
+    ["Paky", "Giulia"].forEach(function (n) { if (mem(F(n)).length !== 3) no(n + " a fine partita ricorda " + mem(F(n)).length + " domande invece di 3"); });
+    if (!await W.aspetta(function () { return ["Paky", "Giulia"].every(function (n) { return /Classifica/.test(T(F(n))); }); }, 8000)) no("non vedono la classifica");
+    if (/fiche/i.test(T(P) + T(G))) no("la classifica parla di fiche");
+    errori();
+    return "percentuale da 0 a 100, › dà 51, Centro a 1 punto · 35 s · niente fiche né quote · viste solo quando compaiono";
   } });
 })();

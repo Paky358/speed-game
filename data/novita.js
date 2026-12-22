@@ -9,6 +9,40 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 690,
+    data: "22 dicembre 2026",
+    titolo: "☝️ Una parola sola: indizi che si leggono sempre bene",
+    descrizione: [
+      "Gli indizi lunghi stanno interi sulla carta oppure vanno a capo col trattino: in tanti, sui telefoni piccoli, restava una lettera da sola sotto.",
+      "Sotto le carte cancellate si legge sempre tutto il motivo: «doppione», «non vale» o «simili».",
+      "Indizi e risposte si vedono sempre in maiuscolo, comunque li scrivi.",
+      "In 3 giocatori chi indovina legge che gli indizi sono due a testa.",
+      "Chi arriva a partita cominciata legge subito «Entri al prossimo turno»."
+    ]
+  },
+  {
+    v: 689,
+    data: "22 dicembre 2026",
+    titolo: "🎯 Indovina il Numero: domande nuove sugli italiani e sul calcio",
+    descrizione: [
+      "🛵 «Quanti italiani su 100 dormono col loro animale nel letto?»: arrivano 66 domande sulle abitudini degli italiani, con la colonna da 0 a 100.",
+      "⚽ E 68 domande di calcio, dalla Serie A ai Mondiali. Fuori le più noiose: in ogni partita ora escono soprattutto le curiosità più belle, e mai due dello stesso tema di fila.",
+      "⏱️ Partite più veloci: 35 secondi per dare il numero e 15 per puntare.",
+      "🪙 Le fiche ci sono da 4 giocatori in su: in 2 e in 3 si passa subito al numero vero."
+    ]
+  },
+  {
+    v: 688,
+    data: "22 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: controllato da cima a fondo",
+    descrizione: [
+      "Mentre si scelgono le parole, il tasto indietro ti chiede se vuoi davvero lasciare la partita: prima uscivi subito, e in due finiva anche per l'altro.",
+      "A ogni turno riparti con la matita in mano: il secchiello rimasto acceso non ti colora più tutto il foglio al primo tocco.",
+      "Quando compare la parola svelata, niente le passa più sopra.",
+      "I colori della prima fila si vedono puliti, e i punti stanno sempre accanto al loro nome."
+    ]
+  },
+  {
     v: 687,
     data: "22 dicembre 2026",
     titolo: "📜 La linea del tempo: il risultato si legge con calma",
