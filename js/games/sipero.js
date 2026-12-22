@@ -328,7 +328,7 @@
       ".sp-fase{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.2}",
       ".sp-fase b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".sp-fase small{font-size:.74rem;color:var(--testo-tenue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".sp-giudice{flex:0 1 auto;max-width:44%;padding:5px 10px;border-radius:999px;background:rgba(255,202,58,.16);color:#ffe08a;font-weight:800;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".sp-giudice{flex:0 8 auto;max-width:44%;padding:5px 10px;border-radius:999px;background:rgba(255,202,58,.16);color:#ffe08a;font-weight:800;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".sp-tavolo{flex:0 1 auto;min-height:74px;max-height:36%;display:grid;grid-template-columns:1fr 1fr;gap:6px}",
       ".sp-scena.largo .sp-tavolo{flex:1 1 auto;max-height:none}",
       ".sp-col{min-height:0;min-width:0;display:flex;flex-direction:column;border-radius:12px;padding:6px;background:rgba(255,255,255,.06);border:2px solid transparent;cursor:pointer;transition:border-color .25s,background-color .25s,box-shadow .25s}",
@@ -338,7 +338,7 @@
       ".sp-col.vince{border-color:#ffca3a;box-shadow:0 0 18px rgba(255,202,58,.45)}",
       ".sp-col-testa{flex:0 0 auto;font-size:.74rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 2px 4px;color:var(--sq)}",
       ".sp-lista{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;font-size:.7rem}",
-      ".sp-mini{flex:0 0 auto;line-height:1.25;padding:4px 6px;border-radius:7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#fff}",
+      ".sp-mini{flex:0 0 auto;line-height:1.25;padding:4px 6px 2px;border-radius:7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#fff}",
       ".sp-mini.b{background:rgba(55,212,126,.24)}.sp-mini.m{background:rgba(255,93,108,.28)}",
       ".sp-scena.largo .sp-mini{display:block;-webkit-line-clamp:unset;padding:3px 5px}",
       ".sp-col{position:relative}.sp-col.altre::after{content:'altre ↓';position:absolute;left:6px;right:6px;bottom:4px;padding:10px 0 2px;text-align:center;font-size:.72rem;font-weight:900;color:var(--o-oro-testo,#ffca3a);background:linear-gradient(rgba(21,26,46,0),var(--o-carta-piena,#151a2e) 70%);border-radius:0 0 10px 10px;pointer-events:none}",
@@ -360,6 +360,7 @@
       ".sp-carta.su{transform:translateY(-3px) scale(1.03);border-color:#ffca3a;box-shadow:0 8px 18px rgba(0,0,0,.45);z-index:1}",
       ".sp-n{position:absolute;top:3px;right:4px;min-width:18px;height:18px;border-radius:9px;background:#ffca3a;color:#241f00;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s}",
       ".sp-carta.su .sp-n{opacity:1;transform:none}",
+      ".sp-carta[role=button] .sp-tx::before{content:'';float:right;width:13px;height:1.1em}",   // (il posto del numero: non copre più le parole)
       ".sp-altre{min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border-radius:12px;border:2px dashed rgba(255,255,255,.28);color:var(--testo-tenue);font-weight:800;font-size:.78rem;cursor:pointer;line-height:1.25}",
       ".sp-piede{flex:0 0 auto;display:flex;gap:8px;align-items:center}",
       ".sp-piede:empty{display:none}",
@@ -546,7 +547,7 @@
       // 30 ott 2026: faccine, capo, luce del verdetto, stella, presentazione del round (colori solo con le variabili --o-*)
       // ---------------------------------------------------------------------------------------------------------
       // la pillola del giudice con la sua faccina
-      ".sp-giudice{display:flex;align-items:center;gap:5px}.sp-giudice>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}",
+      ".sp-giudice{display:flex;align-items:center;gap:5px}.sp-giudice>span:last-child{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.1}",
       ".sp-gav{flex:0 0 auto;width:22px;height:22px;margin:-3px 0 -3px -6px;border-radius:50%;overflow:hidden;background:var(--o-carta-2)}.sp-gav svg{width:100%;height:auto;display:block}.sp-gav[hidden]{display:none}",
       // le faccine in testa alle colonne (una sopra l'altra di poco)
       ".sp-facce{display:inline-flex;flex:0 0 auto;padding-right:5px}.sp-facce[hidden]{display:none}",
@@ -616,7 +617,9 @@
       ".sp-rc-testa{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:900;font-size:.98rem;line-height:1.15;color:var(--rc);padding:2px 0 8px}.sp-rc-ic{font-size:1.35rem;line-height:1}",
       ".sp-rc-lista{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px}",
       ".sp-rc-p{display:flex;align-items:center;gap:5px;font-weight:700;font-size:.82rem;min-width:0;background:rgba(255,255,255,.07);border-radius:10px;padding:3px 5px;text-align:left}",
-      ".sp-rc-p.io{background:rgba(255,255,255,.16)}.sp-rc-p .sp-av{width:26px;height:26px;flex:0 0 26px}.sp-rc-p span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".sp-rc-p.io{background:rgba(255,255,255,.16)}.sp-rc-p .sp-av{width:26px;height:26px;flex:0 0 26px}.sp-rc-p span:last-child{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}",
+      "@media (max-width:380px){.sp-rc-p{gap:4px;padding:3px 4px}.sp-rc-p .sp-av{width:22px;height:22px;flex-basis:22px}}",
+      ".sp-turno,.sp-nota,.sp-avviso,.sp-msg,.sp-rc-guida,.sp-rc-liberi,.sp-rc-punti,.sp-capo small,.sp-pres-sotto{text-wrap:balance}",
       ".sp-rc-stato{font-size:.74rem;font-weight:800;color:var(--o-tenue,#a6acc8);padding-top:6px;min-height:1.3em}.sp-rc.mio .sp-rc-stato{color:var(--rc)}",
       ".sp-rc-liberi,.sp-rc-punti{flex:0 0 auto;margin:6px 12px 0;text-align:center;font-size:.82rem;color:var(--o-tenue,#a6acc8)}.sp-rc-punti:empty{display:none}",
       ".sp-rc-nota.no{color:#ffb3b3}.sp-rc-chi{font-weight:700;margin-top:2px}",
@@ -825,6 +828,7 @@
   function largo(ui, si) {
     var era = ui.scena.classList.contains("largo");
     ui.scena.classList.toggle("largo", !!si);
+    if (si) ui.tavolo.style.maxHeight = "";
     if (era && !si) colonneUi(ui).forEach(function (c) { c.lista.style.fontSize = ""; });
   }
   // un messaggio al posto delle carte
@@ -872,6 +876,8 @@
         onclick: function () { lente(t, tt, o.altre.carte.map(function (c) { return { tipo: o.altre.tipo, testo: c }; })); } }));
     }
     if (o.quante && o.presel) { o.presel.forEach(function (c) { if (o.carte.indexOf(c) >= 0 && sel.length < o.quante) sel.push(c); }); if (sel.length) segna(); }
+    // (ogni volta che lo spazio della mano cambia, per qualunque motivo, le carte si rimisurano prima che si veda)
+    if (window.ResizeObserver) new ResizeObserver(function () { adattaCarte(g); }).observe(g);
     return { nodo: g, sel: function () { return sel.slice(); }, adatta: function () { adattaCarte(g); },
       // 👆 chi ha segnato ogni carta: { testo: [{ id, nome, omino, capo }] } (si rifà solo la carta che cambia)
       marche: function (mappa) {
@@ -889,14 +895,25 @@
   // ogni carta col carattere più grande che ci sta
   function adattaCarte(g) {
     if (!g || !document.body.contains(g)) return;
+    var sc = g.closest ? g.closest(".sp-scena") : null, tav = sc && !sc.classList.contains("largo") ? sc.querySelector(".sp-tavolo") : null;
+    if (tav) tav.style.maxHeight = "";
+    for (var giri = 0; giri < 12; giri++) {
+      if (misuraCarte(g) || !tav || tav.offsetHeight <= 116) return;
+      tav.style.maxHeight = Math.max(116, tav.offsetHeight - 14) + "px";
+    }
+  }
+  function misuraCarte(g) {   // true = ogni carta si legge intera
+    var bene = true;
     [].forEach.call(g.querySelectorAll(".sp-carta"), function (b) {
       var tx = b.firstChild, h = b.clientHeight;
       if (!h) return;
       var f = Math.max(10, Math.min(15.5, h / 5));
       tx.style.fontSize = f + "px";
-      var spazio = b.clientHeight - 10 - (b.classList.contains("segnata") ? 12 : 0);   // (la carta segnata tiene sotto il posto per le faccine)
+      var spazio = b.clientHeight - 12 - (b.classList.contains("segnata") ? 12 : 0);   // (la carta segnata tiene sotto il posto per le faccine)
       while (tx.offsetHeight > spazio && f > 9.5) { f -= 0.5; tx.style.fontSize = f + "px"; }
+      if (tx.offsetHeight > spazio) bene = false;
     });
+    return bene;
   }
 
   // il conto alla rovescia dell'arringa (facoltativo)
@@ -2544,7 +2561,7 @@
       spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
       giocatori: pres.map(function (g) { return { id: g.id, nome: g.nome, omino: g.omino || null, host: g.id === (vm.hostId || "host"), tu: g.id === cb.myId }; }),
       extra: [V.lobbyNodo], nota: cb.sonoHost && pres.length >= MIN && !ok ? nota : null,
-      attesa: r.squadre === "ruoli" ? "Aspetta che si cominci: poi scegliete chi fa il giudice e le squadre. 🤨" : r.squadre === "mano" ? "Aspetta: chi organizza sta scegliendo il giudice e le squadre. 🤨" : "Aspetta che si cominci: giudice e squadre li decide la sorte. 🤨",
+      attesa: r.squadre === "ruoli" ? "Poi scegliete il giudice e le squadre. 🤨" : r.squadre === "mano" ? "Aspetta: chi organizza sta scegliendo il giudice e le squadre. 🤨" : "Aspetta che si cominci: giudice e squadre li decide la sorte. 🤨",
       onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
 
@@ -2603,7 +2620,7 @@
     var liberi = pres.filter(function (g) { var r = sc[g.id]; return r !== "g" && r !== 0 && r !== 1; });
     testoSe(R.liberi, liberi.length ? "Devono ancora scegliere: " + liberi.map(function (g) { return g.id === cb.myId ? "tu" : g.nome; }).join(", ") : "✓ Hanno scelto tutti");
     var conPunti = vm.round > 0 ? pres.slice().sort(function (a, b) { return b.punti - a.punti; }) : [];
-    testoSe(R.punti, conPunti.length ? "🏆 " + conPunti.map(function (g) { return (g.id === cb.myId ? "Tu" : g.nome) + " " + g.punti; }).join(" · ") : "");
+    testoSe(R.punti, conPunti.length ? "🏆 " + conPunti.map(function (g) { return ((g.id === cb.myId ? "Tu" : g.nome) + " " + g.punti).replace(/ /g, "\u00a0"); }).join(" · ") : "");
     // il piede: il tasto di chi tiene la partita (spento col perché) o chi aspetta
     var pz = vm.piano || { ok: false, perche: "" }, host = vm.giocatori.filter(function (g) { return g.id === (vm.hostId || "host"); })[0];
     // (se si parte adesso) chi fa il giudice scelto dal gioco e chi va nella squadra più piccola: detto a chi tocca
@@ -2662,7 +2679,7 @@
     testoSe(ui.mio, mioTx); ui.mio.hidden = false;
     // il tavolo (in testa a ogni scenario le faccine di chi lo gioca, 👑 accanto al capo)
     // (il giudice, mentre si giocano le carte, ha il tavolo grande: deve solo leggere, e prima aveva mezzo schermo vuoto)
-    var giudTavolo = vm.fase === "gioco" && !!step && !!me.giudice;
+    var giudTavolo = vm.fase === "gioco" && !!step && (!!me.giudice || (me.sq < 0 && !(me.guarda && !t.guarda && io && !io.via && !vm.manuale && !vm.ruoli)));   // (e chi guarda: idem)
     largo(ui, vm.fase !== "gioco" || giudTavolo);
     var aggiunte = 0, ultimoTipo = null;
     [0, 1].forEach(function (k) {
@@ -2693,7 +2710,8 @@
     } else if (vm.fase === "arringa") turno = "🎤 " + emoSq(vm.parla) + " Parla la " + nomeSq(vm.parla) + (me.sq === vm.parla ? " (voi!)" : "") + ": convincete il giudice!";
     else if (vm.fase === "giudizio") turno = me.decide ? "⚖️ Quale scenario è il migliore da vivere?" : (vm.giudiceVia || !vm.giudiceId ? "⚖️ Il giudice è uscito: decide chi organizza…" : "⚖️ Il giudice sta decidendo…");
     else if (vm.fase === "esito") turno = susp ? "🥁 Il giudice ha deciso…" : (vm.sorte ? "🎲 Nessuno ha deciso: la sorte dà il round alla " : "🏅 Il round va alla ") + nomeSq(vm.vincitore) + "!";
-    testoSe(ui.turno, turno);
+    var rimisura = aggiunte > 0 || ui.turnoTx !== turno, manoPrima = ui.manoM;
+    ui.turnoTx = turno; testoSe(ui.turno, turno);
 
     // azione e piede: si rifanno solo quando cambia la situazione (la selezione resta)
     var chiave, fai;
@@ -2764,7 +2782,7 @@
               var sotto = el("small");
               ui.piede.appendChild(el("div", { class: "sp-capo" }, [el("span", { class: "sp-fa", html: avatarHtml(capo.nome, cb.omino(capo.id)) }),
                 el("div", {}, [el("span", { text: "👑 Decide " + capo.nome }), sotto])]));
-              if (vm.resta) conto(sotto, null, "Segna le tue preferite · si gioca tra "); else sotto.textContent = "Segna le tue preferite";
+              if (vm.resta) conto(sotto, null, "Segna le tue preferite\u00a0· si gioca tra "); else sotto.textContent = "Segna le tue preferite";
             } else notaPiede(ui, quante ? "👆 Segna già le carte per il vostro turno. Ora gioca la " + nomeSq(step.sq) + "." : "Le tue carte per dopo (tocca per leggerle). Ora gioca la " + nomeSq(step.sq) + ".");
             m.adatta();
           };
@@ -2839,8 +2857,12 @@
       ui.segniVisti = firma;
       ui.manoM.marche(mappa);
     }
+    // (il tavolo è cresciuto o la riga del turno è andata su due righe: la mano che resta ha un altro spazio e si rimisura)
+    if (rimisura && ui.manoM && ui.manoM === manoPrima) ui.manoM.adatta();
     if (vm.fase === "esito" && ui.pronti) ui.pronti.agg(vm);   // ⏩ si aggiorna solo il numero
     if (vm.fase !== "gioco" || giudTavolo) adattaTavolo(ui);
+    // 🎤 all'arringa si rilegge dalla prima carta (sui telefoni bassi restava in fondo)
+    if (vm.fase === "arringa" && ui.dallAlto !== vm.round) { ui.dallAlto = vm.round; ui.cols.forEach(function (c) { c.lista.scrollTop = 0; segnaAltre(c.lista); }); }
   }
 
   // ---------- 🙋 Ognuno per sé online (uguale per host e ospiti) ----------
