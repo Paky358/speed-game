@@ -21,7 +21,7 @@
 (function () {
   "use strict";
 
-  var ID = "prezzo", NOME = "Indovina il prezzo", LOGO = ["INDOVINA", "IL PREZZO"];
+  var ID = "prezzo", NOME = "Indovina il Prezzo", LOGO = ["INDOVINA", "IL PREZZO"];
   var ST = window.SGStudio;
   function Z() { return window.SGPrezzoScena; }
   function E(v) { return Z().fmtE(v); }

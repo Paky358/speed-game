@@ -26,9 +26,9 @@ module.exports = {
   },
 
   timeline: {
-    titolo: "Linea del tempo online: in che anno è successo?",
+    titolo: "Linea del Tempo online: in che anno è successo?",
     descr: "Metti gli avvenimenti nell'ordine giusto sulla linea del tempo e sfida gli amici a punti. Gratis dal telefono, online o su un telefono solo. Più di {N} giochi.",
-    h1: "La linea del tempo: in che anno è successo?",
+    h1: "La Linea del Tempo: in che anno è successo?",
     intro: "Esce un avvenimento senza data: scoperte, canzoni, film, eventi storici. Tocca a te decidere dove va nella linea del tempo. Indovini il posto giusto e prendi punti, sbagli e li perdi. Si gioca con gli amici, da soli o in tanti.",
     sezioni: [
       { t: "Come si gioca", p: ["Al tuo turno hai 30 secondi per scegliere il posto della carta. I posti ti dicono tra quali anni stanno, per esempio «Tra il 1982 e il 1994» oppure «Dopo il 2010»."],

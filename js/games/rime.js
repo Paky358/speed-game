@@ -655,7 +655,7 @@
   }
 
   SG.registra({
-    id: ID, nome: "Rime a ritmo", icona: "🎤", tema: "oro",
+    id: ID, nome: "Rime a Ritmo", icona: "🎤", tema: "oro",
     descrizione: "Una pallina salta a tempo di musica: chiudi la frase sulla parola giusta.",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Lo appoggiate o ve lo passate", amici: true, min: 1 }],

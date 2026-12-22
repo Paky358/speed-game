@@ -1456,7 +1456,7 @@
   }
 
   SG.registra({
-    id: ID, nome: "Una parola sola", icona: "☝️", tema: "oro",   // 🤍 tutto il gioco è chiaro (Bianco e oro)
+    id: ID, nome: "Una Parola Sola", icona: "☝️", tema: "oro",   // 🤍 tutto il gioco è chiaro (Bianco e oro)
     descrizione: "Uno indovina, gli altri scrivono di nascosto un indizio di una parola sola. Ma gli indizi uguali si cancellano!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: chi indovina non guarda", amici: true, min: MIN }],
