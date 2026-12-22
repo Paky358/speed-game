@@ -292,7 +292,7 @@
       if (!df.getElementById("cn-noanim")) { var st2 = df.createElement("style"); st2.id = "cn-noanim"; st2.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; df.head.appendChild(st2); }
       await W.dorme(100);
       if (df.documentElement.scrollHeight > dim2[1] + 2) no("la classifica finale scorre a " + dim2.join("x") + " (" + df.documentElement.scrollHeight + ")");
-      var cont = df.querySelector(".schermata .contenuto"); if (cont && cont.scrollHeight > cont.clientHeight + 2) no("la classifica finale non entra a " + dim2.join("x") + " (" + cont.scrollHeight + " > " + cont.clientHeight + ")");
+      var cont = df.querySelector(".schermata .contenuto"); if (cont && cont.scrollHeight > cont.clientHeight + 2) no("la classifica finale non entra a " + dim2.join("x") + " (" + cont.scrollHeight + " > " + cont.clientHeight + ") · sporge: " + [].filter.call(cont.querySelectorAll("*"), function (x) { return x.getBoundingClientRect().bottom > cont.getBoundingClientRect().bottom + 1; }).map(function (x) { return x.className; }).join(", ") + " · fondo " + Math.round(cont.getBoundingClientRect().bottom) + ", tasti da " + Math.round(((df.querySelector(".schermata .piede") || cont).getBoundingClientRect()).top));
     }
     fG.style.width = "360px"; fG.style.height = "740px";
     senzaErrori();
