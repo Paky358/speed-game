@@ -59,17 +59,6 @@ window.SG_NOVITA = [
     ]
   },
   {
-    v: 697,
-    data: "22 dicembre 2026",
-    titolo: "🤨 Una Vita Perfetta… Quasi: tutto si legge per intero",
-    descrizione: [
-      "Le carte in mano si leggono sempre intere, anche sui telefoni piccoli, e il numero di quella scelta non copre più le parole.",
-      "Chi guarda o arriva a round iniziato vede gli scenari grandi e completi, come il giudice.",
-      "All'arringa si riparte dalla prima carta, così chi parla e chi ascolta leggono dall'inizio.",
-      "I nomi lunghi e i titoli delle fasi non vengono più tagliati."
-    ]
-  },
-  {
     v: 696,
     data: "22 dicembre 2026",
     titolo: "🔤 Nomi dei giochi in ordine",
