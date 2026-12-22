@@ -384,9 +384,10 @@
     async function esci(w) {
       // (la finestra «Uscire dalla partita?» c'è solo nell'asta: nella saletta il ‹ esce subito. Si aspetta lo stadio)
       var b = await W.aspetta(function () { return !w.document.querySelector(".saletta-schermo") && [].filter.call(w.document.querySelectorAll(".sa-tasto[aria-label=Esci]"), function (x) { return x.getClientRects().length; })[0]; }, 15000);
-      if (!b) no("niente tasto per uscire: «" + w.document.body.innerText.replace(/\s+/g, " ").slice(0, 200) + "»"); var dia = [], t0 = Date.now(), seg = function (x) { dia.push((Date.now() - t0) + " " + x); }, oss = new w.MutationObserver(function (l) { l.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) seg("+" + (n.className || n.tagName) + " «" + (n.textContent || "").slice(0, 60) + "»"); }); [].forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1) seg("-" + (n.className || n.tagName)); }); }); }); oss.observe(w.document.body, { childList: true });
-      w.addEventListener("popstate", function () { seg("popstate"); }); w.document.addEventListener("click", function (e) { seg("clic " + (e.target.textContent || "").slice(0, 20)); }, true);
-      b.click(); var c = await W.aspetta(function () { return tasto(w, /^Esci$/); }, 4000); oss.disconnect(); if (!c) no("niente «Esci» [" + dia.join(" | ").slice(0, 900) + "]: «" + w.document.body.innerText.replace(/\s+/g, " ").slice(-260) + "»"); c.click(); await W.dorme(1500);
+      if (!b) no("niente tasto per uscire: «" + w.document.body.innerText.replace(/\s+/g, " ").slice(0, 200) + "»"); b.click();
+      // (la domanda deve comparire; a premere «Esci» ci pensa il telefono finto, che dice sì da solo appena il tasto si accende)
+      if (!await W.aspetta(function () { return /Uscire dalla partita/.test((w.document.querySelector(".conferma-sfondo") || {}).textContent || ""); }, 1500, 20)) no("uscendo dall'asta non chiede «Uscire dalla partita?»");
+      if (!await W.aspetta(function () { return !w.document.querySelector(".conferma-sfondo"); }, 4000)) no("la conferma resta aperta"); await W.dorme(1500);
     }
     var a = await stanza(1, true); if (!a.v.vale) no("in due non vale per la classifica"); if (!sosp(a.G)) no("la partita in corso non è segnata");
     await esci(a.G); var c1 = chiam.filter(function (c) { return c.chi === "amica"; });
