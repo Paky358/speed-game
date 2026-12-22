@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 687,
+    data: "22 dicembre 2026",
+    titolo: "📜 La linea del tempo: il risultato si legge con calma",
+    descrizione: [
+      "Quando vi passate il telefono, il risultato non sparisce più dopo due secondi: resta finché non toccate «Avanti».",
+      "Sui telefoni piccoli il riquadro «Andava qui» si vede intero, e gli anni avanti Cristo stanno al centro della carta.",
+      "«Ha finito le sue carte» si legge una volta sola, senza un cartello sopra che copriva la scritta."
+    ]
+  },
+  {
     v: 686,
     data: "22 dicembre 2026",
     titolo: "🍹 Indovina il Paese: indizi sempre al loro posto",
