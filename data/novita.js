@@ -9,6 +9,28 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 681,
+    data: "22 dicembre 2026",
+    titolo: "📒 Album della Mini Asta: niente più attese",
+    descrizione: [
+      "Le figurine nuove compaiono al loro posto in un attimo, tutte insieme, e intanto puoi scorrere e toccare quello che vuoi.",
+      "Sopra ogni figurina nuova c’è il segno «NUOVA».",
+      "Quando completi una squadra la festa c’è ancora, ma sparisce appena tocchi lo schermo."
+    ]
+  },
+  {
+    v: 680,
+    data: "22 dicembre 2026",
+    titolo: "👤 Il tuo nome c'è subito",
+    descrizione: [
+      "Quando cerchi una partita, o entri nella stanza di un amico, vedi subito il tuo nome e il tuo gettone: non aspettano più il collegamento.",
+      "Mini Asta, «Trova la partita»: gli altri arrivano a poco a poco durante l'attesa, e i posti ancora vuoti dicono «Posto libero».",
+      "La prima schermata di chi arriva è più ordinata: «Come ti chiami?» sta su una riga anche sui telefoni piccoli.",
+      "Negli scambi i nomi lunghi dei calciatori si leggono interi, sul podio niente si copre più e, a rosa piena, l'asta ti dice che la tua rosa è completa.",
+      "Quando esci da un gioco torni ai giochi subito, senza lo schermo scuro."
+    ]
+  },
+  {
     v: 679,
     data: "22 dicembre 2026",
     titolo: "⚽ Mini Asta: scritte intere e niente che si copre",
