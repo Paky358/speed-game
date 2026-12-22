@@ -861,7 +861,7 @@
       var n = H.players.length;
       H.avviso = null;
       H.formula = H.imp.formula === "insieme" ? "insieme" : H.imp.formula === "solo" || n < 4 ? "solo" : "squadre";
-      if (H.imp.formula === "squadre" && n < 4) avvisa("In " + n + " si gioca ognuno per sé: ognuno la sua lancetta!");
+      if (H.imp.formula === "squadre" && n < 4) avvisa("In " + n + " ognuno ha la sua lancetta!");
       if (H.formula === "squadre" && (membri(0).length < 2 || membri(1).length < 2)) distribuisci(H.players);
       H.fase = "gioco"; H.partita++; H.pid = nuovoId();
       H.sqPunti = [0, 0]; H.tot = 0; H.giocati = 0; H.turno = 0; H.stat = {}; H.storia = []; H.spareggio = 0; H.stessa = false; H.inRimonta = false; H.fine = null;
@@ -1130,14 +1130,14 @@
         if (s.nDati) {
           var m = s.ptDati / s.nDati;
           if (m >= 2 && (!mg || m > mg.m)) mg = { nome: p.nome, m: m };
-          if (m < 2 && (!ff || m < ff.m)) ff = { nome: p.nome, m: m };
+          if (m < 2 && (!ff || m < ff.m)) ff = { nome: p.nome, m: m }; else if (ff && m === ff.m) ff.pari = true;
         }
       });
       if (best) x.push("🎯 Cecchino: " + best.nome + " (" + (best.n === 1 ? "1 centro" : best.n + " centri") + ")");
       if (mg) x.push("🧠 Mente gemella: " + mg.nome + ", il sensitivo più chiaro");
       H.storia.forEach(function (s) { if (s.modo === "cosa" && s.err >= 25 && (!op || s.err > op.err)) op = s; });
       if (op) x.push("😱 L'opinione più strana. Per " + op.nome + ": " + op.parola + " → " + doveSta(op.bers, op.scala));
-      if (x.length < 3 && ff && H.formula !== "insieme" && (!mg || ff.nome !== mg.nome)) x.push("📻 Fuori frequenza: " + ff.nome + " (detto con affetto)");
+      if (x.length < 3 && ff && !ff.pari && H.formula !== "insieme" && (!mg || ff.nome !== mg.nome)) x.push("📻 Fuori frequenza: " + ff.nome + " (detto con affetto)");
       return x.slice(0, 3);
     }
     function fine() {
@@ -1697,7 +1697,7 @@
       } else if (tipo === "pausa") {
         ui.pan.appendChild(el("div", { class: "lu-nota", text: "📶 Il sensitivo si sta ricollegando: il tempo è fermo. Se non torna, si passa al prossimo." }));
       } else if (tipo === "attesa") {
-        ui.pan.appendChild(el("div", { class: "lu-nota", text: r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : vm.scala ? "Intanto guardate la scala: preparatevi a discutere!" : "Il sensitivo sta scegliendo la scala…" }));
+        ui.pan.appendChild(el("div", { class: "lu-nota", text: r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : vm.scala ? (vm.formula === "solo" ? "Intanto guarda la scala: tra poco tocca a te!" : "Intanto guardate la scala: preparatevi a discutere!") : "Il sensitivo sta scegliendo la scala…" }));
       } else if (tipo === "guarda") {
         var tg = r.sensIo ? (r.sq ? (r.ins ? "🤐 Muto come un pesce: guarda gli altri cercare il bersaglio" : "🤐 Muto come un pesce: guarda la tua squadra cercare il bersaglio") : "🤐 Muto come un pesce: guarda dove mettono la lancetta gli altri") : r.aspetto ? "✋ Entri dal prossimo turno, con 0 punti: intanto guarda!" : r.guardo ? (ui.t.guarda ? "👀 Guardi la partita" : "👀 Guardi la partita: entri alla prossima.") :
           vm.passo === "scommette" ? "Aspettate la scommessa della Squadra " + SQ[1 - vm.sensSq] + "…" :
@@ -1869,7 +1869,7 @@
     cl.forEach(function (r, i) {
       ol.appendChild(t.el("li", { class: r.pos === 1 ? "vincitore" : "" }, [
         t.el("span", { class: "pos", text: med[i] }),
-        t.el("span", { class: "nome", text: (r.id === cb.myId ? r.nome + " (tu)" : r.nome) + (sq ? " · " + SQ[r.sq] : "") }),
+        t.el("span", { class: "nome", text: (sq ? SQ[r.sq] + " · " : "") + (r.id === cb.myId ? r.nome + " (tu)" : r.nome) }),
         t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
     });
     s._contenuto.appendChild(ol);
@@ -2105,6 +2105,7 @@
         if (L.spareggio) { L.spareggio--; if (!L.spareggio) fine = true; }
         else if (a >= tr || b >= tr) { if (a !== b) fine = true; else { L.spareggio = 2; righe.push(["b", "⚖️ Pari al traguardo! Spareggio: un turno a squadra"]); } }
         if (L.turno >= 80) fine = true;
+        if (fine) righe.unshift(["b", a === b ? "🤝 Pareggio!" : "🏆 Vince la Squadra " + SQ[a > b ? 0 : 1] + "!"]);   // (sullo stesso telefono non si leggeva mai chi aveva vinto, 22 dic 2026)
         T.giusta = giusta;
       } else {
         L.tot += pt;
@@ -2173,7 +2174,7 @@
       ".schermata.lu-piena>.contenuto{height:100%;margin:0;padding:0;max-width:none}",
       ".lu{position:relative;height:var(--alt,100dvh);box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;background:radial-gradient(120% 65% at 50% 42%,#3b2a8f 0%,#1b1455 46%,#0c0924 100%)}",
       ".lu::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.4px 1.4px at 9% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 72%,#fffa,transparent),radial-gradient(1.2px 1.2px at 78% 9%,#fff,transparent),radial-gradient(1px 1px at 91% 58%,#fffa,transparent),radial-gradient(1.3px 1.3px at 56% 4%,#fff,transparent),radial-gradient(1px 1px at 4% 46%,#fff8,transparent),radial-gradient(1px 1px at 67% 88%,#fff8,transparent)}",
-      ".lu>*{position:relative}",
+      ".lu>*{position:relative}.lu{font-family:var(--o-tit)}",   // (il carattere dell'app anche in partita, 22 dic 2026)
       ".lu-barra{flex:none;display:grid;grid-template-columns:36px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}",
       ".lu-barra{grid-template-columns:36px minmax(0,1fr) auto}",
       ".lu-punti{min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.lu-punti::-webkit-scrollbar{display:none}",
@@ -2183,7 +2184,7 @@
       ".lu-c b{display:block;font-size:18px;font-weight:1000;white-space:nowrap;font-variant-numeric:tabular-nums}",
       ".lu-c i{position:absolute;right:2px;top:1px;font-style:normal;font-size:12px;line-height:1}",
       ".lu-c small{display:block;font-size:10px;font-weight:750;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.16em;margin-bottom:-.16em}.lu-c small .tu{color:#ffd43b}.lu-c small .via{opacity:.5}",
-      ".lu-c.con-sub{padding-top:1px;padding-bottom:1px}.lu-c.con-sub b{font-size:16px}",
+      ".lu-c.con-sub{height:52px;padding-top:1px;padding-bottom:3px}.lu-c.con-sub b{font-size:16px}",   // (coi nomi della squadra sotto: 52, a 44 il filo colorato tagliava i nomi, 22 dic 2026)
       ".lu-c.tu{outline:2px solid #ffd43b;outline-offset:-2px}.lu-c.tu .n{color:#fff}.lu-c.via{opacity:.45}.lu-c.sens{background:rgba(151,117,250,.28)}",
       ".lu-c.sq.a{box-shadow:inset 0 -3px #f06595}.lu-c.sq.b{box-shadow:inset 0 -3px #5c7cfa}.lu-c.mia{outline:2px solid #ffd43b;outline-offset:-2px}.lu-c.tocca{background:rgba(255,212,59,.2)}",
       ".lu-c.sale b{animation:luSale .35s ease infinite alternate}",
@@ -2252,7 +2253,7 @@
       ".lu-frasi{position:absolute;left:10px;right:10px;bottom:calc(54px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;border-radius:16px;background:#2b2266;box-shadow:0 10px 30px #0009}",
       ".lu-fum{position:absolute;left:50%;z-index:4;max-width:80%;overflow:hidden;text-overflow:ellipsis;padding:6px 12px;border-radius:14px;background:#fff;color:#2b1d6b;font-weight:900;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px #0007;pointer-events:none;animation:luFum 2.6s ease forwards}",
       "@keyframes luFum{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,-6px)}100%{opacity:0;transform:translate(-50%,-14px)}}",
-      ".lu-banner{position:absolute;left:10px;right:10px;top:calc(46px + env(safe-area-inset-top));z-index:6;padding:8px 12px;border-radius:14px;background:#ffd43b;color:#3b2a00;font-weight:900;text-align:center;font-size:14px;box-shadow:0 8px 20px #0007;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s;pointer-events:none}.lu-banner.vis{opacity:1;transform:none}",
+      ".lu-banner{position:absolute;left:10px;right:10px;top:calc(110px + env(safe-area-inset-top));z-index:6;padding:8px 12px;border-radius:14px;background:#ffd43b;color:#3b2a00;font-weight:900;text-align:center;font-size:14px;box-shadow:0 8px 20px #0007;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s;pointer-events:none}.lu-banner.vis{opacity:1;transform:none}",
       ".lu-squad-box{display:flex;flex-direction:column;gap:4px;margin:2px 0}.lu-sq-testa{display:flex;align-items:center;gap:8px;min-height:28px}",
       ".lu-squad-lista{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;border-radius:12px;padding:4px 6px;background:rgba(0,0,0,.05)}.lu-squad-lista::-webkit-scrollbar{display:none}.lu-squad-lista>*{flex:none}",
       ".lu-squad-lista.a{border-left:4px solid #e64980}.lu-squad-lista.b{border-left:4px solid #4263eb}.lu-squad-lista b{font-size:13px;min-width:2.4em;white-space:nowrap}",
@@ -2376,7 +2377,7 @@
       visibili();
       // i temi delle scale (l'host li sceglie prima di cominciare): almeno 3
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Temi delle scale" }));
-      var gT = el("div", { class: "cat-griglia" });
+      var gT = el("div", { class: "cat-griglia", "data-pp-parola": "Tutti" });
       var notaT = el("div", { class: "link-avviso", hidden: "hidden", text: "Accendine almeno 3." });
       (dati().temi || []).forEach(function (te) {
         var c = el("button", { class: "cat-chip" + (dove.temi.indexOf(te.id) >= 0 ? " attiva" : ""), onclick: function () {
