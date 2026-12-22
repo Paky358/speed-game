@@ -159,6 +159,9 @@
     // ---- Rivincita ----
     if (!await W.aspetta(function () { return A.tastiFineDi(W.finestra("Paky")); }, 8000)) no("Paky non ha i tasti di fine");
     W.clicca(W.finestra("Paky"), /Rivincita/, ".fine-tasti button");
+    // (dal 22 nov 2026 la Rivincita torna in saletta e «Comincia» lo tocca chi tiene la partita)
+    if (!await W.aspetta(function () { return vm(C).fase === "lobby" || vm(C).fase === "gioco" && vm(C).partita === 2; }, 12000)) no("la Rivincita non torna in saletta (" + vm(C).fase + ")");
+    if (vm(C).fase === "lobby") await cn().comincia(C);
     if (!await W.aspetta(function () { return vm(C).fase === "gioco" && vm(C).partita === 2; }, 20000)) no("la Rivincita non riparte (" + vm(C).fase + ")");
     if (!/"tiene":"host"/.test(JSON.stringify(vm(C)))) no("nella foto manca chi tiene la partita");
     var R = await cn().controllaRete(Z.k);

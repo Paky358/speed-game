@@ -2,7 +2,7 @@
    DATI — «Chi di Noi?», autore 5: Le feste e la strada
    Posti: 🎂 Alla festa di compleanno (cmp) · 🚗 In viaggio in macchina (mac)
    Più i comuni: 110 missioni del gran finale «Passa il ritratto!» e 40 righe della Voce.
-   {P} = nome di chi è sotto torchio. {o|a} = finale maschile|femminile secondo il suo avatar.
+   {P} = nome di chi è sotto torchio. Coi gettoni non si sa se è lui o lei: scrivere frasi che vanno bene per tutti ({o|a} diventa «o/a»).
    ========================================================= */
 window.SG_CHIDINOI = window.SG_CHIDINOI || { posti: [], comuni: [] };
 
@@ -609,8 +609,8 @@ SG_CHIDINOI.comuni.push(
   { id: "fin-102", tipo: "missione", q: "il semaforo che non sa più che colore fare" },
   { id: "fin-103", tipo: "missione", q: "il cactus che vuole un abbraccio" },
   { id: "fin-104", tipo: "missione", q: "il fantino arrivato ultimo, ma con stile" },
-  { id: "fin-105", tipo: "missione", q: "l'alunn{o|a} dell'asilo truccat{o|a} coi pennarelli" },
-  { id: "fin-106", tipo: "missione", q: "l{o|a} spos{o|a} pien{o|a} di coriandoli" },
+  { id: "fin-105", tipo: "missione", q: "una faccia truccata coi pennarelli da un bimbo dell'asilo" },
+  { id: "fin-106", tipo: "missione", q: "una persona appena sposata, piena di coriandoli" },
   { id: "fin-107", tipo: "missione", q: "il prof che cerca gli occhiali (sulla testa)" },
   { id: "fin-108", tipo: "missione", q: "il fuoco d'artificio che non vuole partire" },
   { id: "fin-109", tipo: "missione", q: "l'orco che fa il pane in casa" },
@@ -646,7 +646,7 @@ SG_CHIDINOI.comuni.push(
   { id: "voc-28", tipo: "voce", quando: "sintonia", q: "Stessa carta per {P} e per il gruppo. Che armonia." },
   { id: "voc-29", tipo: "voce", quando: "sintonia", q: "Anche {P} ha scelto quella. Almeno nessuno si offende." },
   { id: "voc-30", tipo: "voce", quando: "sintonia", q: "{P} è d'accordo con voi. Era una confessione?" },
-  { id: "voc-31", tipo: "voce", quando: "sintonia", q: "Perfetta sintonia: {P} sa benissimo di che pasta è fatt{o|a}." },
+  { id: "voc-31", tipo: "voce", quando: "sintonia", q: "Perfetta sintonia: {P} si conosce benissimo." },
   { id: "voc-32", tipo: "voce", quando: "sintonia", q: "{P} conferma. Il gruppo ha sempre ragione." },
   { id: "voc-33", tipo: "voce", quando: "sintonia", q: "{P} e voi sulla stessa carta: ci sta un selfie di gruppo." },
   { id: "voc-34", tipo: "voce", quando: "solo", q: "{P}, questa scelta è solo tua. Chi ti conosce davvero?" },
@@ -655,5 +655,5 @@ SG_CHIDINOI.comuni.push(
   { id: "voc-37", tipo: "voce", quando: "solo", q: "Solo {P} ha scelto quella. Gli amici non ci credono." },
   { id: "voc-38", tipo: "voce", quando: "solo", q: "{P}, ti stai raccontando una bella favola." },
   { id: "voc-39", tipo: "voce", quando: "solo", q: "Nessuno ti vede così, {P}. Neanche la mamma." },
-  { id: "voc-40", tipo: "voce", quando: "solo", q: "{P} ha scelto da sol{o|a}. Il mistero resta." }
+  { id: "voc-40", tipo: "voce", quando: "solo", q: "{P} ha scelto per conto suo. Il mistero resta." }
 );

@@ -1,7 +1,7 @@
 /* =========================================================
    DATI — «Chi di Noi?», autore 2: La vita all'italiana
    Posti: matrimonio, pranzo, condominio, sagra, pronto.
-   {P} = nome di chi è sotto torchio. {o|a} = finale maschile|femminile secondo il suo avatar.
+   {P} = nome di chi è sotto torchio. Coi gettoni non si sa se è lui o lei: scrivere frasi che vanno bene per tutti ({o|a} diventa «o/a»).
    ========================================================= */
 window.SG_CHIDINOI = window.SG_CHIDINOI || { posti: [], comuni: [] };
 
@@ -362,7 +362,7 @@ SG_CHIDINOI.posti.push({
       { e: "🚪😔", t: "Chiude il frigo e soffre" },
       { e: "📣🍰", t: "Sveglia tutti: «Tiramisù!»" }
     ] },
-    { id: "pra-i20", q: "{P} spezza gli spaghetti prima di buttarli. La nonna lo vede. Cosa fa {P}?", carte: [
+    { id: "pra-i20", q: "{P} spezza gli spaghetti prima di buttarli. La nonna vede tutto. Cosa fa {P}?", carte: [
       { e: "🧪🤓", t: "«Era un esperimento»" },
       { e: "🧎🙏", t: "Chiede perdono in ginocchio" },
       { e: "👉🧑", t: "Dà la colpa al cugino" },
@@ -563,7 +563,7 @@ SG_CHIDINOI.posti.push({
       { chi: "contadino", faccia: "felice", t: "Tiene sei galline sul balcone" },
       { chi: "dj", faccia: "esulta", t: "Un DJ che prova le serate" }
     ] },
-    { id: "con-i14", q: "Nel gruppo del condominio: «Chi ha lasciato il portone aperto?». È stat{o|a} {P}. Cosa fa?", carte: [
+    { id: "con-i14", q: "Nel gruppo del condominio: «Chi ha lasciato il portone aperto?». Il colpevole è {P}. Cosa fa?", carte: [
       { e: "🙋😅", t: "Confessa, con tre faccine" },
       { e: "🙈📵", t: "Non risponde e spera" },
       { e: "✋🙅", t: "Scrive «Io no!» per primo" },
@@ -647,7 +647,7 @@ SG_CHIDINOI.posti.push({
       riserve: ["almeno impara le parole", "accetti anche le richieste?", "domani canto anch'io, più forte"] },
     { id: "con-s02", q: "{P} attacca un foglio sul portone: «Chi ha ___ si presenti all'interno 7»",
       riserve: ["rubato il mio zerbino", "parcheggiato un triciclo in ascensore", "mangiato il mio basilico"] },
-    { id: "con-s03", q: "{P} si presenta ai vicini nuovi: «Piacere, sono {P}, quell{o|a} che ___»",
+    { id: "con-s03", q: "{P} si presenta ai vicini nuovi: «Piacere, sono {P}, la persona che ___»",
       riserve: ["canta in ascensore, ma piano", "ha il gatto più curioso del palazzo", "perde le chiavi ogni martedì"] },
     { id: "con-s04", q: "{P} suona a tutti i campanelli: «Ho trovato sulle scale ___. È vostro?»",
       riserve: ["un mestolo con dentro il ragù", "una pantofola sola, numero 47", "un criceto che sa già la strada"] },

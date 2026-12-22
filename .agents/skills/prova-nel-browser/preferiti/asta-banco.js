@@ -163,7 +163,7 @@
       if (!await W.aspetta(function () { return q(W.finestra("Giulia"), ".sa-aggiudicato") && q(W.finestra("Bea"), ".sa-aggiudicato"); }, 9000)) x.push("niente «AGGIUDICATO!» (asta " + (aste + 1) + ")");
       else {
         var voce = (q(W.finestra("Giulia"), ".ab-voce") || {}).textContent || "";
-        if (!/Aggiudicat|Regalato|affare|Follia/.test(voce)) x.push("la riga non dice a chi va («" + voce + "»)");
+        if (!NOMI.some(function (n) { return voce.indexOf(n) >= 0; })) x.push("la riga non dice a chi va («" + voce + "»)");
         var tb = q(W.finestra("Giulia"), ".sa-aggiudicato").getBoundingClientRect(), pn = q(W.finestra("Giulia"), ".ab-pannello").getBoundingClientRect();
         if (!(tb.top >= pn.top - 20 && tb.bottom <= pn.bottom + 20)) x.push("«AGGIUDICATO!» non è sopra l'oggetto");
       }

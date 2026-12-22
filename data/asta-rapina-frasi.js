@@ -3566,7 +3566,7 @@ window.SG_ASTA_RAPINA = {
         "Una voce dice «ultima chiamata, un posto»: {A} e {B} si guardano e corrono verso l'aeroporto.",
         "Un solo posto sull'ultimo volo per l'isola lontana: {A} e {B} lasciano il tavolo e si fiondano al gate."],
       corsa: {
-        con: ["Il mezzo di {A} brucia i semafori e arriva all'aeroporto con cinque minuti di vantaggio: {B} deve ancora parcheggiare.",
+        con: ["Il mezzo di {A} brucia i semafori e arriva all'aeroporto con cinque minuti di vantaggio: {B} è ancora per strada.",
           "Con il mezzo giusto {A} taglia per i campi e arriva al terminal quando {B} è ancora nel traffico.",
           "Il motore di {A} urla fino all'aeroporto: il gate è già raggiunto quando {B} imbocca la tangenziale."],
         senza: ["A piedi {A} scorge un camion di passaggio e si fa dare un passaggio fino all'aeroporto: {B} arriva dopo.",

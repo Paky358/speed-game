@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 704,
+    v: 705,
     data: "22 dicembre 2026",
     titolo: "🃏 Scopa, Scopa 2 vs 2 e Scopone: più ordinati",
     descrizione: [
@@ -17,6 +17,17 @@ window.SG_NOVITA = [
       "Sui telefoni piccoli il riepilogo si legge intero, anche coi nomi lunghi.",
       "Nella Scopa 2 vs 2 «Tocca a te!» si accende solo quando tocca davvero a te.",
       "Nello Scopone i nomi lunghi ai lati del tavolo non si spezzano più."
+    ]
+  },
+  {
+    v: 704,
+    data: "22 dicembre 2026",
+    titolo: "🐑 In arrivo: Tutti d'Accordo ancora più curato",
+    descrizione: [
+      "Il gioco arriverà più avanti: intanto l'abbiamo giocato per intero e sistemato.",
+      "Le risposte lunghe si leggono intere, anche quelle di chi è rimasto da solo.",
+      "Sullo stesso telefono in partita c'è il gettone che hai scelto prima di cominciare.",
+      "Dopo aver mandato la risposta i gettoni degli amici restano fermi al loro posto."
     ]
   },
   {
