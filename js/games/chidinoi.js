@@ -2579,7 +2579,7 @@
       ".cn-dis .cn-azione{min-height:46px}.cn-dis-stato{flex:1;font-size:12px;font-weight:800;opacity:.85}.cn-dis .cn-azione .vai{flex:0 0 46%}",
       ".cn-dis-corpo{flex:1;min-height:0;display:flex;flex-direction:column}",
       ".cn-centro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;font-weight:800}.cn-guarda-scena{width:62%;border-radius:16px}",
-      ".cn-fine-s .cn-podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:2px 0 8px}",
+      ".cn-fine-s .cn-podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:0 0 5px}",
       ".cn-gradino{display:flex;flex-direction:column;align-items:center;width:31%;max-width:130px;min-width:0}",
       ".cn-gradino .f{width:56%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 38%;background:rgba(255,255,255,.2);border:3px solid #fff;animation:cnPop .6s both}",
       ".cn-gradino.g1 .f{width:72%;border-color:#ffcf3f;box-shadow:0 0 18px rgba(255,207,63,.6)}",
