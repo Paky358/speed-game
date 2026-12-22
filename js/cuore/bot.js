@@ -120,7 +120,7 @@
     function fine(c) { if (poi) try { poi(c); } catch (e) {} }
     if (!(N && N.cercaNome)) return fine(false);
     try {
-      schedaDelProprietario().then(function (sch) {
+      schedaDelProprietario({ soloCopia: true }).then(function (sch) {   // (👤 l'ospite: solo la copia sul telefono, mai Bot che cambiano a metà)
         if (!sch || !Array.isArray(sch.bot) || t0 < botSalvatoA) return fine(false);   // (salvati qui nel frattempo: valgono quelli)
         var nuovi = botDaSalvati(sch.bot);
         if (JSON.stringify(nuovi) === JSON.stringify(botTutti())) return fine(false);

@@ -223,6 +223,10 @@ window.preparaFinestra = function (w, nome, opz) {
     const errore = code => Promise.reject(Object.assign(new Error(code), { code }));
     // w.__offline = true: la parte dei profili non si è caricata (niente internet all'apertura)
     v.disponibile = () => !w.__offline; v.pronto = () => true; v.utente = () => (mem.fp ? { uid: mem.fp.uid || "finto-" + nome } : null);
+    // 👤 (22 dic 2026) chi ha fatto l'accesso = un profilo finto; l'ospite legge le due schede per uid (w.__schedaUid finta: senza, è
+    // rifiutata come quando manca la regola di Firestore). BR.letteUid conta le letture
+    v.conAccesso = () => !!mem.fp;
+    v.schedaUid = uid => { BR.letteUid = (BR.letteUid || []); BR.letteUid.push(nome + ":" + uid); return w.__schedaUid ? w.__schedaUid(uid) : Promise.reject(new Error("permission-denied")); };
     // 😀 i gettoni (13 nov 2026): ogni profilo finto ha già scelto il suo gettone (emoji e 2 colori dal nome, sempre gli stessi),
     // così le prove di prima non si fermano su «Scegli la tua emoji»; opz.senzaGettone = deve ancora sceglierlo (le prove della scelta)
     const gtFinto = () => { const G = w.SGGettone; if (!G || !G.acceso()) return null; const r = G.riserva(nome), i = Math.max(0, G.COLORI.findIndex(x => x.k === r.c[0])); return { g: 1, e: r.e, c: [0, 6].map(d => G.COLORI[(i + d) % G.COLORI.length].k) }; };
