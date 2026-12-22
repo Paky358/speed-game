@@ -4982,7 +4982,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 /* il tasto pieno per aggiungere le parole vostre: dentro le regole è leggero (il tasto pieno è uno solo, «Comincia») */
 .oro .pp-regole .btn-primario.btn-piccolo{ background:transparent; color:var(--o-oro-testo); box-shadow:inset 0 0 0 1px rgba(255,79,134,.55); }
 .oro .pp-sottotit{ margin:9px 2px 5px; font-size:.7rem; font-weight:700; color:var(--o-tenue); }
-.oro .pp-tutte{ position:absolute; top:6px; right:8px; z-index:1; font:inherit; font-size:.74rem; font-weight:800; line-height:1; padding:6px 11px; border-radius:99px; cursor:pointer;
+.oro .pp-tutte{ position:absolute; top:4px; right:8px; z-index:1; font:inherit; font-size:.74rem; font-weight:800; line-height:1; padding:5px 11px; border-radius:99px; cursor:pointer;
   color:var(--o-oro-testo); background:transparent; border:1px solid rgba(255,79,134,.55); }
 .oro .pp-tutte.si{ color:var(--o-testo); background:rgba(255,79,134,.2); border-color:rgba(255,79,134,.8); }
 /* gli altri pezzi dei giochi dentro i riquadri: solo un po' di respiro */
@@ -5057,7 +5057,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pp-altre:not(.aperta) > .pp-altre-c{ display:none; }
 .oro .pp-altre-c{ padding:0 10px 3px; }
 .oro .pp-regole .pp-altre-c > .pp-riq{ background:none; border:0; border-top:1px solid rgba(255,255,255,.075); border-radius:0; box-shadow:none; padding:8px 0 7px; margin:0; }
-.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:6px; right:0; }
+.oro .pp-regole .pp-altre-c > .pp-riq.pp-con-tutte > .pp-tutte{ top:4px; right:0; }
 /* i gruppi di scelte che si accendono una per una (data-pp="multi", es. i round speciali della Ruota): come le categorie */
 .oro .pp-regole .pp-cat > .modo-chip{ width:auto; flex-direction:column; justify-content:center; gap:2px; min-width:0; min-height:52px; margin:0; padding:5px 3px; border-radius:12px;
   text-align:center; overflow-wrap:anywhere; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); box-shadow:none; color:var(--o-tenue); opacity:.62; }

@@ -2036,9 +2036,15 @@
       // parole in più diventano «+2»
       var alto = ui.indZona.offsetHeight + 1;
       if (P.offsetHeight > alto) bat.style.display = "none";
-      var tolte = 0;
-      while (P.offsetHeight > alto && chips.length > 1) { tit.removeChild(chips.pop()); tolte++; }
-      if (tolte) { var piu = el("span", { class: "or-pens-c s" + e.k, text: "+" + tolte + " ✓" }); if (segr) tit.insertBefore(piu, segr); else tit.appendChild(piu); }
+      // (22 dic 2026: prima di togliere le parole si toglie il nome, c'è già la sua faccia: in due parole a 360 px si leggeva
+      // «GORGONZOLA +1». E il «+1» si conta mentre si misura: messo dopo mandava la riga a capo sul tabellone)
+      if (P.offsetHeight > alto) tit.querySelector("b").textContent = "💭";
+      var tolte = 0, piu = null;
+      while (P.offsetHeight > alto && chips.length > 1) {
+        tit.removeChild(chips.pop()); tolte++;
+        if (!piu) { piu = el("span", { class: "or-pens-c s" + e.k }); if (segr) tit.insertBefore(piu, segr); else tit.appendChild(piu); }
+        piu.textContent = "+" + tolte + " ✓";
+      }
       P.classList.add("su"); suona(ok.length && !n ? "giusta" : "indizio");
       if (ok.length && !n) { var io = trova(ui.vm, ui.cb.myId); if (io && io.team === e.k) try { if (navigator.vibrate) navigator.vibrate(30); } catch (x) {} }   // sintonia perfetta: un colpetto alla squadra
       ui.tPens2 = setTimeout(function () { P.classList.remove("su"); }, ui.veloce ? 2600 : 3600);
@@ -2164,7 +2170,8 @@
     ST.vuota(S.sch);
     S.sch.appendChild(el("div", { class: "or-sch" }, [ pannelli, ui.indZona, ui.tab, ui.chat ]));
     // le scritte delle caselle si rimisurano quando il tabellone cambia misura (la barra in basso cresce o cala)
-    try { if (window.ResizeObserver) { ui.roTab = new ResizeObserver(function () { if (!ui.S.vivo()) { ui.roTab.disconnect(); return; } adattaScritte(ui); interiStriscia(ui); }); ui.roTab.observe(ui.tab); } } catch (e) {}
+    try { if (window.ResizeObserver) { ui.roTab = new ResizeObserver(function () { if (!ui.S.vivo()) { ui.roTab.disconnect(); return; } adattaScritte(ui); interiStriscia(ui); if (ui.cart && ui.cart.classList.contains("su")) posCartello(ui); });   // (22 dic 2026: la scritta grande si prendeva il posto PRIMA che il tabellone cambiasse misura, chiusa la tastiera del capo: finiva sul ruolo in alto o sulla prima riga)
+      ui.roTab.observe(ui.tab); } } catch (e) {}
     // i banconi delle squadre e la vignetta del capo, nello studio
     ui.banchiEl = el("div", { class: "or-banchi" }); S.mondo.appendChild(ui.banchiEl);
     for (k = 0; k < (ST.piatto ? 0 : vm.nsq); k++) {   // (senza studio niente banconi: le squadre sono sul tabellone)
@@ -3047,7 +3054,7 @@
         return fineServizio();
       }
       // (il capo: lo si aspetta; passati i 3 minuti niente più conto, e i suoi compagni possono fare loro il capo)
-      var d = stato("⏳ " + (vm.attesa.k === r.team ? "" : "I " + SQ[vm.attesa.k].nome + ": ") + "aspettiamo " + (vm.attesa.capo ? "il capo, " : "") + vm.attesa.chi + "… ");
+      var d = stato("⏳ " + (vm.attesa.k === r.team ? "Aspettiamo " : "I " + SQ[vm.attesa.k].nome + ": aspettiamo ") + (vm.attesa.capo ? "il capo, " : "") + vm.attesa.chi + "… ");
       if (!vm.attesa.scad) d.appendChild(conto(ui, "attesa", vm.attesa.ms));
       if (r.prendi) stato("Il vostro capo non è ancora tornato: se volete, uno di voi può prendere il suo posto.");
       return fineServizio();
@@ -3496,7 +3503,7 @@
       ".or-cart.ind .or-fascia .n{font-size:1.3rem}",
       // 💭 a fine turno, al posto dell'indizio (non copre le parole né i punteggi): le parole a cui pensava il capo
       ".or-pens{position:absolute;left:0;right:0;top:0;min-height:100%;box-sizing:border-box;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 10px;border-radius:14px;background:#fff;color:#1f1f1f;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18),inset 0 -3px var(--c,#1f1f1f);opacity:0;transform:scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}",
-      ".or-pens.su{opacity:1;transform:none}",
+      ".or-pens.su{opacity:1;transform:none}.or-ind-zona:has(>.or-pens.su)>.or-ind{opacity:0}",   // (la faccia di sotto spuntava sopra e sotto la riga)
       ".or-pens-tit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 5px;font-size:.84rem;line-height:1.2}.or-pens-tit .or-f{width:22px;height:22px;box-shadow:none}",
       ".or-pens-c{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-weight:900;font-size:.82rem;background:var(--c,#1f1f1f);color:#fff}.or-pens-c .or-sg{width:.7em;height:.7em}",
       ".or-pens-c.s0{background:" + F0 + "}.or-pens-c.s1{background:" + F1 + "}.or-pens-c.s2{background:" + F2 + "}.or-pens-c.segreta{background:#ebe7da;color:#6b6658}",
@@ -3724,7 +3731,8 @@
       if (imp.intendi !== false) x.push("🤔 Cosa intendevi?");
       var n = leggiGruppo(imp.gruppo).length;
       if (imp.usaMie !== false && (n || quanteDa(imp.quante) !== 5)) {   // (di partenza, senza parole dell'host, non lo dice: è la solita regola)
-        x.push("📝 parole vostre: " + nomeQuante(quanteDa(imp.quante)) + (n ? " (" + n + " dell'host + quelle di chi entra)" : ""));
+        var qv = quanteDa(imp.quante);   // (corta: «parole vostre: 10 per tabellone» nella saletta finiva coi puntini)
+        x.push((qv === "meta" ? "📝 metà parole vostre" : qv === "tutte" ? "📝 tutte le parole vostre" : "📝 " + qv + " parole vostre") + (n ? " (" + n + " dell'host + quelle di chi entra)" : ""));
       }
       return x.join(" · ");
     },

@@ -18,12 +18,16 @@
   var RESPIRO = 5;                     // i secondi di respiro quando la partita riprende (gli amici intanto rientrano)
   var RITARDATARI = "turno";           // chi arriva a partita cominciata entra alla domanda dopo, con 0 punti
   // i tempi (online)
-  var T_STIMA = 45, T_FICHE = 25, T_AVANTI = 15, ANIM = 5600, GRAZIA = 900;
+  // (22 dic 2026, il proprietario: «portiamoli a 35» per stimare, prima 45; 15 per puntare, prima 25)
+  var T_STIMA = 35, T_FICHE = 15, T_AVANTI = 15, ANIM = 5600, GRAZIA = 900;
   // i punti
   var CENTRO = 0.01, P_VICINO = 300, P_CENTRO = 200, P_FICHE = 100, P_GRUPPO = [300, 150, 50];
   var MAXV = 10000000;
-  var CAT = { italia: "📍 Italia", arte: "🎨 Arte", cibo: "🍝 Cibo", corpo: "🫀 Corpo umano", natura: "🦁 Natura", spazio: "🚀 Spazio",
-    scienza: "🔬 Scienza", record: "🏆 Record", sport: "⚽ Sport", spettacolo: "🎬 Spettacolo", storia: "📜 Storia" };
+  // (22 dic 2026, il proprietario: le fiche «toglile a 2 e 3 giocatori») si punta solo da 4 in su, contando chi c'è a quella domanda
+  var MIN_FICHE = 4;
+  var CAT = { italia: "📍 Italia", arte: "🎨 Arte", cibo: "🍝 Cibo", corpo: "🫀 Corpo umano", natura: "🌿 Natura", spazio: "🚀 Spazio",
+    scienza: "🔬 Scienza", record: "🏆 Record", sport: "🏅 Sport", spettacolo: "🎬 Spettacolo", storia: "📜 Storia",
+    animali: "🦁 Animali", calcio: "⚽ Calcio", italiani: "🛵 Gli italiani" };
   var COLORI = ["#ff4f86", "#4fd8ff", "#ffc247", "#3ee0a8", "#b39bff", "#ff9a4a", "#8be36b", "#ff7ad9", "#6fa8ff", "#e6e8f2"];
 
   function fmtN(n) { var s = String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }   // 1.000
@@ -64,13 +68,14 @@
   function tra(a, x, b) { return Math.max(a, Math.min(b, x)); }
   // la scala di una domanda (q = quella della foto: k e mx, il massimo): pos(v) = altezza da 0 a 1, val(p) = il numero a quell'altezza
   function scalaDi(q) {
-    if (q && q.k === "g") return { pct: true, lo: 0, hi: 100, pos: function (v) { return tra(0, v / 100, 1); }, val: function (p) { return tra(0, p * 100, 100); } };
+    // (22 dic 2026) le percentuali vere, «quanti italiani su 100…» (p): la stessa scala dritta, senza il segno % (la domanda dice «su 100»)
+    if (q && (q.k === "g" || q.p)) return { pct: true, sg: q.k === "g" ? "%" : "", lo: 0, hi: 100, pos: function (v) { return tra(0, v / 100, 1); }, val: function (p) { return tra(0, p * 100, 100); } };
     var mx = q && +q.mx;
     if (mx > 1) return { pct: false, lo: 1, hi: mx, pos: function (v) { return tra(0, posCurva(v, mx), 1); }, val: function (p) { return tra(1, valCurva(p, mx), mx); } };
     // (una domanda senza massimo: la scala di prima, da 1 a 10.000.000 a logaritmo; non dice niente della risposta)
     return { pct: false, lo: 1, hi: MAXV, pos: function (v) { return tra(0, Math.log10(Math.max(1, v)) / 7, 1); }, val: function (p) { return Math.pow(10, tra(0, p, 1) * 7); } };
   }
-  function etichetta(S, v) { return S.pct ? Math.round(v) + "%" : fmtN(v); }
+  function etichetta(S, v) { return S.pct ? Math.round(v) + S.sg : fmtN(v); }
   // le tacche della colonna, alte h px: [{ v, et (con la scritta), forte (i numeri tondi: 1, 10, 100, 1.000…, il massimo; nelle
   // percentuali le decine) }]. Mai due tacche più vicine di 9 px, le scritte ad almeno «spazio» px. Solo dalla scala, mai dalla risposta.
   function taccheDi(S, h, spazio) {
@@ -123,7 +128,7 @@
   function trova(ref) {
     if (!ref) return null;
     var l = ref.k === "g" ? gruppo() : vere();
-    for (var i = 0; i < l.length; i++) if (l[i].id === ref.id) return { k: ref.k, id: l[i].id, c: l[i].c, d: l[i].d, r: l[i].r, m: l[i].m, u: l[i].u, x: l[i].x };
+    for (var i = 0; i < l.length; i++) if (l[i].id === ref.id) return { k: ref.k, id: l[i].id, c: l[i].c, d: l[i].d, r: l[i].r, m: l[i].m, p: l[i].p, u: l[i].u, x: l[i].x };
     return null;
   }
   function leggiMem() { try { var m = JSON.parse(localStorage.getItem(MEM) || "{}"); return { v: m.v || [], g: m.g || [] }; } catch (e) { return { v: [], g: [] }; } }
@@ -137,15 +142,42 @@
   function vistePerJoin() { var m = leggiMem(); return { v: m.v.slice(-VISTE_AMICI), g: m.g.slice(-VISTE_AMICI) }; }
   function amiciDa(H) { var a = H && H.visteAmici || {}; return { v: a.v || {}, g: a.g || {} }; }
   var ULTIMA_VISTA = null;
+  // (22 dic 2026) è l'UNICO posto dove una domanda diventa «vista»: quando compare sullo schermo, su ogni telefono, anche quello di chi
+  // ospita e sullo stesso telefono. Prima chi ospitava le segnava tutte all'inizio: a uscire alla 2ª si bruciavano anche le altre.
   function segnaVista(vm) {
-    var q = vm && vm.q; if (!q || !q.id || vm.loc) return;
+    var q = vm && vm.q; if (!q || !q.id || vm.passo === "ripresa") return;
+    if (vm.loc && vm.mano && vm.presa !== vm.mano) return;   // (sullo stesso telefono, «Passa il telefono»: la domanda non si vede ancora)
     var k = q.k + "|" + q.id; if (k === ULTIMA_VISTA) return; ULTIMA_VISTA = k;
     var mem = leggiMem(), l = q.k === "g" ? "g" : "v", tot = (q.k === "g" ? gruppo() : vere()).length, resta = q.k === "g" ? 12 : 25;
     mem[l] = mem[l].filter(function (id) { return id !== q.id; }).concat(q.id).slice(-Math.max(0, tot - resta));   // (come segna: ne restano sempre «resta» mai uscite)
     try { localStorage.setItem(MEM, JSON.stringify(mem)); } catch (e) {}
   }
-  // sceglie le domande della partita: prima quelle mai uscite su questo telefono (mescolate, mai due della stessa categoria di fila),
-  // poi le uscite da più tempo. Le domande sul gruppo stanno in mezzo, mai l'ultima (che vale doppio)
+  // sceglie le domande della partita: prima quelle mai uscite su questo telefono, poi quelle viste solo dagli amici, poi le uscite da
+  // più tempo. Le domande sul gruppo stanno in mezzo, mai l'ultima (che vale doppio)
+  // ⭐ IL SORTEGGIO CHE SA QUALI SONO BELLE (22 dic 2026, il proprietario: «quelle interessanti sulle curiosità non mi sono mai uscite»; in
+  // 10 partite simulate ne usciva poco più di una su 6). Il voto (v) sta nei dati: 3 bella, 2 buona, 1 passabile. Due posti su tre sono
+  // per le belle (sempre il primo e l'ultimo), gli altri per le buone; una passabile ogni tanto (RARA). Mai due dello stesso tema di
+  // fila e, finché si può, al massimo due dello stesso tema (tre in 10 domande), così il calcio non riempie la partita.
+  var RARA = 0.12;
+  function postiBelli(n) {   // quali posti vanno alle belle: 2 su 3, sparsi, il primo e l'ultimo sempre
+    var q = Math.round(n * 2 / 3), out = [], i;
+    for (i = 0; i < n; i++) out.push(false);
+    for (i = 0; i < q; i++) out[q < 2 ? n - 1 : Math.round(i * (n - 1) / (q - 1))] = true;
+    return out;
+  }
+  // una domanda vera: gia = le domande già nella partita, voto = quello che serve qui, vicini = i temi che non può avere
+  function pescaVera(gia, voto, vicini, usate, viste, tetto) {
+    var L = vere().filter(function (d) { return gia.indexOf(d) < 0; }), l = L.filter(function (d) { return vicini.indexOf(d.c) < 0; });
+    if (l.length) L = l;
+    function stesse(d) { return gia.filter(function (x) { return x.c === d.c; }).length; }
+    var nuove = L.filter(function (d) { return usate.indexOf(d.id) < 0; }), mai = nuove.filter(function (d) { return !viste[d.id]; });
+    if (mai.length) nuove = mai;
+    l = nuove.filter(function (d) { return stesse(d) < tetto; }); if (l.length) nuove = l;
+    if (!nuove.length) return L.sort(function (a, b) { return usate.indexOf(a.id) - usate.indexOf(b.id); })[0] || null;   // (tutte uscite: quella uscita da più tempo)
+    function dist(d) { return Math.abs((d.v || 2) - voto) + ((d.v || 2) === 1 ? 0.5 : 0); }   // (finite quelle del voto giusto: le più simili, le passabili per ultime)
+    var m = Math.min.apply(null, nuove.map(dist));
+    return mischia(nuove.filter(function (d) { return dist(d) === m; }))[0];
+  }
   function scegliDomande(n, conGruppo, amici) {
     var V = vere(), G = gruppo(), mem = leggiMem(); amici = amici || { v: {}, g: {} };
     if (window.__stimaForza) return window.__stimaForza.map(function (d) {   // (solo le prove e le foto: le domande scelte, per testo)
@@ -154,32 +186,22 @@
       return null;
     }).filter(Boolean);
     var ng = conGruppo && G.length ? Math.min(quanteGruppo(n), G.length) : 0, nv = n - ng;
-    function pesca(lista, usate, quante, varia, viste) {
-      var nuove = mischia(lista.filter(function (d) { return usate.indexOf(d.id) < 0 && !viste[d.id]; }));
-      var soloAmici = mischia(lista.filter(function (d) { return usate.indexOf(d.id) < 0 && viste[d.id]; }));   // 👥 viste solo dagli amici
-      var vecchie = usate.map(function (id) { for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i]; return null; }).filter(Boolean);
-      var tutte = nuove.concat(soloAmici, vecchie), out = [];
-      while (out.length < quante && tutte.length) {
-        var i = 0;
-        if (varia && out.length) { i = -1; for (var k = 0; k < tutte.length; k++) if (tutte[k].c !== out[out.length - 1].c) { i = k; break; } if (i < 0) i = 0; }
-        out.push(tutte.splice(i, 1)[0]);
-      }
-      return out;
+    var gg = mischia(G.filter(function (d) { return mem.g.indexOf(d.id) < 0 && !amici.g[d.id]; }))
+      .concat(mischia(G.filter(function (d) { return mem.g.indexOf(d.id) < 0 && amici.g[d.id]; })),   // 👥 viste solo dagli amici
+        mem.g.map(function (id) { return G.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean)).slice(0, ng);
+    var vv = [], belli = postiBelli(nv), i;
+    for (i = 0; i < nv; i++) {
+      var d = pescaVera(vv, belli[i] ? 3 : Math.random() < RARA ? 1 : 2, i ? [vv[i - 1].c] : [], mem.v, amici.v, n >= 10 ? 3 : 2);
+      if (!d) break;
+      vv.push(d);
     }
-    var vv = pesca(V, mem.v, nv, true, amici.v), gg = pesca(G, mem.g, ng, true, amici.g), pos = [];
+    var pos = [], lista = [], iv = 0, ig = 0;
     for (var j = 0; j < ng; j++) pos.push(Math.floor((j + 1) * (n - 1) / (ng + 1)));
-    var lista = [], iv = 0, ig = 0;
-    for (var i = 0; i < n; i++) {
+    for (i = 0; i < n; i++) {
       if (pos.indexOf(i) >= 0 && gg[ig]) lista.push({ k: "g", id: gg[ig++].id });
       else if (vv[iv]) lista.push({ k: "v", id: vv[iv++].id });
       else if (gg[ig]) lista.push({ k: "g", id: gg[ig++].id });
     }
-    function segna(usate, prese, tot, resta) {
-      var ids = prese.map(function (d) { return d.id; });
-      return usate.filter(function (id) { return ids.indexOf(id) < 0; }).concat(ids).slice(-Math.max(0, tot - resta));
-    }
-    mem.v = segna(mem.v, vv, V.length, 25); mem.g = segna(mem.g, gg, G.length, 12);
-    try { localStorage.setItem(MEM, JSON.stringify(mem)); } catch (e) {}
     return lista;
   }
 
@@ -195,19 +217,21 @@
     var vals = Object.keys(per).map(Number).sort(function (a, b) { return b - a; }), q = quote(vals.length);
     return vals.map(function (v, i) { return { v: v, ids: per[v], q: q[i] }; });
   }
+  // 🎯 Centro: entro l'1% del numero vero; nelle percentuali entro 1 punto su 100 (l'1% di 40 sarebbe solo il 40 preciso)
+  function tolleranza(dom) { return dom.p ? 1 : dom.r * CENTRO; }
   function esitoVero(dom, linea, fiche, doppia) {
     var r = dom.r, best = Infinity, k = doppia ? 2 : 1, punti = {}, centro = [], vinc = [], vinti = [], fichePt = {};
     linea.forEach(function (s) { best = Math.min(best, Math.abs(s.v - r)); });
     linea.forEach(function (s, i) { if (Math.abs(s.v - r) === best) vinti.push(i); });
     function dai(id, n) { punti[id] = (punti[id] || 0) + n * k; }
     vinti.forEach(function (i) { linea[i].ids.forEach(function (id) { vinc.push(id); dai(id, P_VICINO); }); });
-    linea.forEach(function (s) { if (Math.abs(s.v - r) <= r * CENTRO) s.ids.forEach(function (id) { centro.push(id); dai(id, P_CENTRO); }); });
+    linea.forEach(function (s) { if (Math.abs(s.v - r) <= tolleranza(dom)) s.ids.forEach(function (id) { centro.push(id); dai(id, P_CENTRO); }); });
     Object.keys(fiche).forEach(function (id) {
       (fiche[id] || []).forEach(function (v) {
         for (var i = 0; i < linea.length; i++) if (linea[i].v === v && vinti.indexOf(i) >= 0) { dai(id, P_FICHE * linea[i].q); fichePt[id] = (fichePt[id] || 0) + P_FICHE * linea[i].q * k; }
       });
     });
-    return { k: "v", r: r, x: dom.x || "", u: dom.u || "", vinti: vinti, vinc: vinc, centro: centro, punti: punti, fichePt: fichePt, fiche: fiche, doppia: !!doppia };
+    return { k: "v", r: r, x: dom.x || "", u: dom.u || "", vinti: vinti, vinc: vinc, centro: centro, tol: tolleranza(dom), punti: punti, fichePt: fichePt, fiche: fiche, doppia: !!doppia };
   }
   function esitoGruppo(stime, players, doppia) {
     var ids = players.map(function (p) { return p.id; }).filter(function (id) { return stime[id] != null; });
@@ -259,15 +283,13 @@
     }
     function ferma() { if (H.to) { clearTimeout(H.to); H.to = null; } }
     function dom() { return trova(H.lista[H.qi]); }
-    // una domanda vera che non c'è già nella partita (prima quelle mai uscite su questo telefono), segnata come uscita
+    // una domanda vera che non c'è già nella partita (prima quelle mai uscite su questo telefono)
     function unaVera() {
-      var gia = H.lista.map(function (x) { return x && x.k === "v" ? x.id : null; }), mem = leggiMem();
-      var am = amiciDa(H).v, V = vere().filter(function (d) { return gia.indexOf(d.id) < 0; }), nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0 && !am[d.id]; });
-      if (!nuove.length) nuove = V.filter(function (d) { return mem.v.indexOf(d.id) < 0; });   // (👥 poi quelle viste solo dagli amici)
-      var l = nuove.length ? nuove : V, d = l[Math.floor(Math.random() * l.length)];
+      var gia = H.lista.map(function (x) { return x && x.k === "v" ? trova(x) : null; }), V = vere();
+      function dati(x) { return x ? V.filter(function (d) { return d.id === x.id; })[0] : null; }
+      var vicini = [gia[H.qi - 1], gia[H.qi + 1]].filter(Boolean).map(function (x) { return x.c; });
+      var d = pescaVera(gia.map(dati).filter(Boolean), 3, vicini, leggiMem().v, amiciDa(H).v, H.n >= 10 ? 3 : 2);
       if (!d) return null;
-      mem.v = mem.v.filter(function (id) { return id !== d.id; }).concat(d.id);
-      try { localStorage.setItem(MEM, JSON.stringify(mem)); } catch (e) {}
       return { k: "v", id: d.id };
     }
 
@@ -329,7 +351,7 @@
       return { fase: H.fase, codice: H.codice, pronta: H.pronta, partita: H.partita, passo: H.passo, classifica: H.classifica,
         tiene: IO, rip: H.rip, loc: LOC, n: H.n, gruppo: H.gruppo, qi: H.qi, mano: H.mano, presa: H.presa,
         resta: H.scad ? Math.max(0, Math.ceil((H.scad - Date.now()) / 1000)) : 0,
-        q: q ? { k: q.k, id: q.id, c: q.c, d: q.d, u: q.u, mx: q.k === "v" ? q.m : undefined } : null,   // mx = il massimo della scala (non dice niente della risposta)
+        q: q ? { k: q.k, id: q.id, c: q.c, d: q.d, u: q.u, mx: q.k === "v" ? q.m : undefined, p: q.p || undefined } : null,   // mx = il massimo della scala (non dice niente della risposta)
         stat: H.fase === "fine" ? H.statFine : null, pid: H.fase === "fine" ? H.pid : null,
         fattiS: H.fattiS, fattiF: H.fattiF,
         linea: H.passo === "fiche" || riv || (H.passo === "ripresa" && H.linea) ? H.linea : null,
@@ -415,7 +437,8 @@
       if (q.k === "g") return rivela();
       H.linea = lineaDa(H.stime, H.players);
       // con una stima sola in fila (tutti lo stesso numero, o uno solo l'ha dato) non c'è niente da scegliere: si va dritti al numero vero
-      if (H.linea.length < 2) return rivela();
+      // in meno di 4 niente fiche (MIN_FICHE): dalla stima si passa al numero vero, e le quote ×2, ×3 non si vedono
+      if (H.linea.length < 2 || presenti().length < MIN_FICHE) { H.linea.forEach(function (s) { delete s.q; }); return rivela(); }
       H.passo = "fiche"; H.fiche = {}; H.fattiF = [];
       H.scad = LOC ? 0 : Date.now() + T_FICHE * 1000;
       if (LOC) passaA(primoSenza(H.fattiF));
@@ -445,7 +468,7 @@
         if (H.fattiS.indexOf(p.id) >= 0) return;
         var q = dom(), v = Math.round(+m.v);
         if (!isFinite(v)) return;
-        v = q.k === "g" ? Math.max(0, Math.min(100, v)) : Math.max(1, Math.min(q.m || MAXV, v));
+        v = q.k === "g" || q.p ? Math.max(0, Math.min(100, v)) : Math.max(1, Math.min(q.m || MAXV, v));
         H.stime[p.id] = v;
         if (m.ok) H.fattiS.push(p.id);
         if (LOC) { passaA(primoSenza(H.fattiS)); if (!H.mano) return chiudiStima(); return bd(); }
@@ -1098,7 +1121,7 @@
       if (g) L.righe.forEach(function (x) { if (x.s.ids.some(function (id) { return (es.ord || []).some(function (o) { return o.id === id && o.pos === 1; }); })) { x.nodo.classList.add("vinta"); x.punto.classList.add("preso"); } });
       else {
         es.vinti.forEach(function (i) { if (L.righe[i]) L.righe[i].nodo.classList.add("vinta"); });
-        L.righe.forEach(function (x) { if (Math.abs(x.s.v - es.r) <= es.r * CENTRO) x.nodo.classList.add("centro"); });
+        L.righe.forEach(function (x) { if (Math.abs(x.s.v - es.r) <= es.tol) x.nodo.classList.add("centro"); });
       }
       segno.classList.add("fermo"); pill.textContent = testo(meta, true); metti(meta);
       scopri(sotto, finto, esBox);
@@ -1146,7 +1169,7 @@
     function mostra() {
       zona.classList.toggle("tocca", I.tocc);
       if (!I.tocc) return;
-      if (PCT) { num.textContent = I.val + "%"; return; }
+      if (PCT) { num.textContent = I.val + S.sg; return; }
       var s = fmtN(I.val);
       if (I.val < 1000) { num.textContent = s; return; }   // la 3ª cifra (quella di ‹ ›) accesa, dai numeri da 4 cifre in su
       var e = Math.round(Math.log10(passo3(I.val))), place = 0, h = "";
@@ -1347,10 +1370,11 @@
   }
   // le categorie: nome, emoji 3D (carte/emoji-grandi), emoji, colore (12 colori lontani tra loro)
   var CATG = {
-    cibo: ["Cibo", "1f35d", "🍝", "#ff7a2f"], record: ["Record", "1f3c6", "🏆", "#e6b422"], natura: ["Natura", "1f981", "🦁", "#7cbf3a"],
-    sport: ["Sport", "26bd", "⚽", "#22b35a"], scienza: ["Scienza", "1f52c", "🔬", "#1fb59a"], gruppo: ["Su di noi", "1f4ca", "📊", "#3fc7f0"],
+    cibo: ["Cibo", "1f35d", "🍝", "#ff7a2f"], record: ["Record", "1f3c6", "🏆", "#e6b422"], natura: ["Natura", "1f33f", "🌿", "#a3a832"], animali: ["Animali", "1f981", "🦁", "#7cbf3a"],
+    calcio: ["Calcio", "26bd", "⚽", "#22b35a"], sport: ["Sport", "1f3c5", "🏅", "#2b8fd0"], scienza: ["Scienza", "1f52c", "🔬", "#1fb59a"], gruppo: ["Su di noi", "1f4ca", "📊", "#3fc7f0"],
     italia: ["Italia", "1f3db", "🏛️", "#3a6bff"], spazio: ["Spazio", "1f680", "🚀", "#7a5be0"], arte: ["Arte", "1f3a8", "🎨", "#c04bd6"],
-    spettacolo: ["Spettacolo", "1f3ac", "🎬", "#ff5fa2"], corpo: ["Corpo umano", "1fac0", "🫀", "#e8434a"], storia: ["Storia", "1f4dc", "📜", "#b07a4a"]
+    spettacolo: ["Spettacolo", "1f3ac", "🎬", "#ff5fa2"], corpo: ["Corpo umano", "1fac0", "🫀", "#e8434a"], storia: ["Storia", "1f4dc", "📜", "#b07a4a"],
+    italiani: ["Gli italiani", "1f6f5", "🛵", "#3a6bff"]
   };
   function catDi(q) {
     if (!q) return null;
@@ -1658,7 +1682,7 @@
 
   SG.registra({
     id: ID, nome: "Indovina il Numero", icona: "🎯", tema: "oro",
-    descrizione: "Quante volte al minuto batte il cuore di un colibrì? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.",
+    descrizione: "Quante volte al minuto batte il cuore di un colibrì? Tutti danno un numero in segreto, poi il numero vero sale: vince chi ci va più vicino.",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova anche da solo: sullo stesso telefono (minDi del core) e online (MINIMO)
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: ognuno dà il suo numero di nascosto", amici: true, min: 2 }],
@@ -1670,8 +1694,8 @@
     riassunto: function (imp) { return (+imp.domande || 7) + " domande" + (imp.gruppo === false ? "" : " · anche su di noi"); },
     regole: [
       "A ogni domanda c'è un <b>numero</b> da indovinare. Ognuno dà il suo <b>in segreto</b>: <b>riempi la colonna</b> col dito (va da 1 a un numero assurdo per quella domanda); fermati un attimo per la <b>precisione</b>, e con ‹ › sistemi l'ultima cifra.",
-      "Poi le stime si mettono <b>in fila</b> e ognuno punta <b>2 fiche</b> su quella che secondo lui va più vicino (anche la sua). Le stime ai lati pagano di più: <b>×3</b> e <b>×4</b>.",
-      "Il numero vero <b>sale</b> tra le stime: la più vicina prende <b>+300</b>, e chi ci va entro l'1% fa <b>🎯 Centro! +200</b>. Ogni fiche giusta vale <b>100 × la quota</b>.",
+            "Il numero vero <b>sale</b> tra le stime: la più vicina prende <b>+300</b>, e chi ci va entro l'1% fa <b>🎯 Centro! +200</b> (nelle domande «su 100» basta sbagliare di 1).",
+      "<b>Da 4 giocatori in su</b> ci sono anche le <b>fiche</b>: prima del numero vero ognuno ne punta <b>2</b> sulla stima che secondo lui va più vicino (anche la sua). Ogni fiche giusta vale <b>100 × la quota</b>: <b>×2</b> in mezzo, <b>×3</b> e <b>×4</b> verso i lati.",
       "<b>Domande su di noi</b>: «Che percentuale di noi…?». Vince chi va più vicino alla <b>media</b> di tutti: +300, +150, +50. In due non ci sono: sareste sempre pari.",
       "L'<b>ultima domanda vale doppio</b>."
     ],

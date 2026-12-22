@@ -113,7 +113,7 @@
     blackjack:       ["Arriva a 21 senza sballare e batti il banco.", "10 min"],
     poker:           ["Texas Hold'em o all'italiana, con le tue Speed Coins.", "15 min"],
     ruota:           ["Gira la ruota, chiama le lettere e indovina la frase.", "15 min"],
-    ordine:          ["Il capo dà un indizio, la squadra trova le sue parole.", "10 min"],
+    ordine:          ["Un indizio, e la squadra trova le parole.", "10 min"],
     scarabocchio:    ["Uno disegna, gli altri indovinano: più in fretta, più punti.", "10 min"],
     taboo:           ["Spiega la parola senza dire quelle vietate.", "15 min"],
     balla:           ["Inventa una balla credibile e scova la notizia vera.", "15 min"],
@@ -131,7 +131,7 @@
     pecoranera:      ["Scrivi la risposta più scontata: vince chi la pensa come il gregge.", "10 min"],
     tombola:         ["Le cartelle sul telefono, il cartellone e la smorfia.", "15 min"],
     arena:           ["24 sfidanti su un'isola: fate le coppie e guardate chi resta.", "10 min"],
-    stima:           ["Spara il tuo numero, punta sul più vicino.", "10 min"],
+    stima:           ["Spara il tuo numero: vince chi ci va più vicino.", "10 min"],
     quiz:            ["Rispondi in fretta e manda i poteri agli amici.", "10 min"],
     tabellone:       ["Tira il dado e scopri chi beve", "60 min"],
     rime:            ["Improvvisa in rima sulla base", "5 min"]
@@ -193,7 +193,7 @@
   scheda("pecoranera", "pecoranera", {"nome":"Tutti d'Accordo","icona":"🐑","tema":"oro","descrizione":"Tutti rispondono alla stessa domanda: vince chi scrive la cosa più scontata, come il resto del gregge!","giocatoriMin":3,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno scrive di nascosto","amici":true,"min":3}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("tombola", "tombola", {"nome":"Tombola","icona":"🧺","tema":"oro","descrizione":"La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"cartellone","icona":"📺","nome":"Il cartellone","sotto":"Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta","diretto":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
   scheda("arena", "arena", {"nome":"L'Arena","icona":"🏟️","tema":"oro","descrizione":"24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.","giocatoriMin":1,"giocatoriMax":12,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Ognuno fa la sua coppia, poi si guarda tutti insieme","amici":true,"min":1}],"postiOnline":12,"ritardatari":"partita","riprende":true,"riserva":true});
-  scheda("stima", "stima", {"nome":"Indovina il Numero","icona":"🎯","tema":"oro","descrizione":"Quante volte al minuto batte il cuore di un colibrì? Tutti danno un numero in segreto, poi si punta sulla stima migliore: vince chi ci va più vicino.","giocatoriMin":2,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno dà il suo numero di nascosto","amici":true,"min":2}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
+  scheda("stima", "stima", {"nome":"Indovina il Numero","icona":"🎯","tema":"oro","descrizione":"Quante volte al minuto batte il cuore di un colibrì? Tutti danno un numero in segreto, poi il numero vero sale: vince chi ci va più vicino.","giocatoriMin":2,"giocatoriMax":10,"difficolta":1,"provaDaSolo":true,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Vi passate il telefono: ognuno dà il suo numero di nascosto","amici":true,"min":2}],"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("quiz", "quiz", {"nome":"Il Quiz","icona":"💡","tema":"oro","descrizione":"Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto mandate i poteri agli amici!","giocatoriMin":2,"giocatoriMax":10,"difficolta":2,"modi":[{"modo":"prova","icona":"🧪","nome":"Prova da solo","sotto":"Solo per te: tu contro 3 Bot, 15 domande","soloPer":"IL PAPPONE","diretto":true}],"soloOnline":true,"postiOnline":10,"ritardatari":"turno","riprende":true,"riserva":true});
   scheda("tabellone", "tabellone", {"nome":"Il Tabellone","icona":"🎲","tema":"oro","descrizione":"Il percorso a caselle da bere: dado, pedine e una sfida per casella","giocatoriMin":2,"giocatoriMax":12,"difficolta":1,"faccine":"tutte","modi":[{"modo":"telefono","icona":"🖥️","nome":"Sul computer","sotto":"Tutti davanti alla TV","amici":true,"min":2}]});
   scheda("rime", "rime", {"nome":"Rime a ritmo","icona":"🎤","tema":"oro","descrizione":"Una pallina salta a tempo di musica: chiudi la frase sulla parola giusta.","giocatoriMin":1,"giocatoriMax":10,"difficolta":1,"modi":[{"modo":"telefono","icona":"📱","nome":"Su questo telefono","sotto":"Lo appoggiate o ve lo passate","amici":true,"min":1}]});

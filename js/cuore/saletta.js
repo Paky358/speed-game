@@ -1508,6 +1508,8 @@
     setTimeout(function () {
       if (SL.ultimo !== U || !document.body.contains(U.s) || !mio.nodo.parentNode || VENT) return;
       try { if (localStorage.getItem("sg-reazioni")) return; } catch (e) {}
+      // (22 dic 2026) c'è la nota «Almeno 4 giocatori…» nella stanza: le due scritte si coprivano. Il fumetto aspetta che se ne vada
+      if (U.nota && U.nota.offsetHeight && U.stanza.contains(U.nota)) { U.suggerito = false; return; }
       fumetto(U, mio, "Tocca il tuo avatar per le reazioni 😂", "consiglio", 5000);
     }, 1800);
   }

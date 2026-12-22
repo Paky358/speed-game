@@ -1,4 +1,4 @@
-// 💡 IL QUIZ — le domande (5926), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
+// 💡 IL QUIZ — le domande (5987), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
 // NON modificarlo a mano. Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata, sbagliata]; il gioco mescola le risposte.
 // Le prime vengono dal Muro (data/muro-domande.js, con le sbagliate che mancavano aggiunte), le altre sono nuove con la fonte
 // (D:/SG-quiz-prove/domande/nuove), tutte rilette da un critico (D:/SG-quiz-prove/domande/critica).
@@ -2137,7 +2137,18 @@ window.SG_QUIZ_DOM = {
     [2,"A che cosa servono i villi dell'intestino?","Ad assorbire i nutrienti","A spingere il cibo","A produrre la bile","A uccidere i batteri"],
     [2,"Quando sbatti il «gomito» e senti la scossa fino al mignolo, che cosa hai colpito?","Un nervo","Un osso","Un muscolo","Un tendine"],
     [3,"Quale parte del cervello contiene la maggior parte dei neuroni, pur essendo piccola?","Cervelletto","Corteccia cerebrale","Talamo","Ippocampo"],
-    [3,"Che cosa crea i «quadrotti» degli addominali scolpiti?","Le intersezioni tendinee","Le costole","Il grasso sottopelle","Le ossa del bacino"]
+    [3,"Che cosa crea i «quadrotti» degli addominali scolpiti?","Le intersezioni tendinee","Le costole","Il grasso sottopelle","Le ossa del bacino"],
+    [1,"Quale medico si occupa dei reni?","Nefrologo","Neurologo","Pneumologo","Epatologo"],
+    [1,"In quale articolazione si trova il menisco?","Nel ginocchio","Nella caviglia","Nella spalla","Nel gomito"],
+    [1,"In quale articolazione si trova la cuffia dei rotatori?","Nella spalla","Nel ginocchio","Nell'anca","Nel polso"],
+    [1,"In quale parte del corpo si trova il metatarso?","Nel piede","Nella mano","Nella gamba","Nel collo"],
+    [1,"Che cosa si rompe sotto la pelle quando esce un livido?","Piccoli vasi sanguigni","Fibre dei muscoli","Piccoli tendini","Terminazioni dei nervi"],
+    [1,"Che cos'è il lattosio, che alcune persone non digeriscono?","Uno zucchero","Una proteina","Un grasso","Una vitamina"],
+    [1,"Quale di questi cereali può mangiare chi è celiaco?","Il riso","L'orzo","Il farro","La segale"],
+    [1,"In quale punto della pancia si trova di solito l'appendice?","In basso a destra","In basso a sinistra","In alto a destra","In alto a sinistra"],
+    [1,"Quale organo colpisce l'epatite?","Il fegato","I reni","Lo stomaco","Il pancreas"],
+    [1,"Quante settimane dura di solito una gravidanza?","Circa 40","Circa 32","Circa 36","Circa 46"],
+    [1,"Che cosa vede male una persona miope?","Le cose lontane","Le cose vicine","I colori","Le cose ai lati"]
   ],
   natura: [
     [1,"Qual è l'animale terrestre più veloce?","Ghepardo","Leone","Antilocapra","Levriero"],
@@ -2317,7 +2328,16 @@ window.SG_QUIZ_DOM = {
     [3,"Quale albero forma il grande bosco di Pando, nello Utah, in realtà un unico organismo?","Il pioppo tremulo","Il faggio","La betulla","Il salice"],
     [2,"Con quale di questi fiori è imparentato il melo?","La rosa","Il tulipano","La margherita","Il giglio"],
     [1,"Con quale di questi ortaggi è imparentato il pomodoro?","La patata","La carota","La zucchina","Il cavolo"],
-    [3,"Quale di questi animali ha i globuli rossi di forma ovale?","Il cammello","Il cavallo","L'elefante","Il cane"]
+    [3,"Quale di questi animali ha i globuli rossi di forma ovale?","Il cammello","Il cavallo","L'elefante","Il cane"],
+    [1,"Di quale animale è la femmina la giumenta?","Del cavallo","Del bue","Del cervo","Del cammello"],
+    [1,"Quale di questi animali è un rettile?","La tartaruga","La salamandra","Il rospo","Il tritone"],
+    [1,"Quale di questi animali è un crostaceo?","Il gambero","Il calamaro","La vongola","La seppia"],
+    [1,"Quale fiore giallo diventa il soffione su cui si soffia?","Il tarassaco","Il ranuncolo","La primula","La calendula"],
+    [1,"Quale di questi animali NON va in letargo?","La volpe","Il riccio","La marmotta","Il ghiro"],
+    [1,"Quale razza di gatto è famosa perché sembra senza pelo?","Sphynx","Persiano","Siamese","Maine Coon"],
+    [1,"Quale di questi animali è un marsupiale?","Il koala","Il panda","Il bradipo","Il procione"],
+    [1,"Quale di questi uccelli non sa volare?","L'emù","Il pavone","Il fenicottero","Il tacchino selvatico"],
+    [1,"Quale di questi animali è un roditore?","Lo scoiattolo","Il riccio","La talpa","La donnola"]
   ],
   cucina: [
     [2,"Quale ingrediente si usa nella carbonara tradizionale?","Guanciale","Panna","Cipolla","Prosciutto cotto"],
@@ -2740,7 +2760,13 @@ window.SG_QUIZ_DOM = {
     [2,"Quale abbazia piemontese su una rupe avrebbe ispirato «Il nome della rosa» di Umberto Eco?","Sacra di San Michele","Abbazia di Staffarda","Abbazia di Novalesa","Abbazia di Vezzolano"],
     [2,"Qual era il nome della regione da cui il Molise si staccò nel 1963?","Abruzzi e Molise","Sannio e Molise","Puglie e Molise","Lucania e Molise"],
     [3,"In quale film Marvel il Forte di Bard, in Valle d'Aosta, fa da base dell'Hydra?","Avengers: Age of Ultron","Thor: The Dark World","Captain America: Civil War","Guardiani della Galassia"],
-    [2,"Come si chiamano i due rioni dei Sassi di Matera?","Barisano e Caveoso","Sasso Grande e Sasso Piccolo","Sasso Alto e Sasso Basso","Sasso Nero e Sasso Bianco"]
+    [2,"Come si chiamano i due rioni dei Sassi di Matera?","Barisano e Caveoso","Sasso Grande e Sasso Piccolo","Sasso Alto e Sasso Basso","Sasso Nero e Sasso Bianco"],
+    [1,"Pantalone è la maschera tipica di quale città?","Venezia","Bergamo","Napoli","Torino"],
+    [1,"Balanzone è la maschera tipica di quale città?","Bologna","Milano","Firenze","Genova"],
+    [1,"In quale di queste città si dice «arancina», al femminile?","Palermo","Catania","Messina","Acireale"],
+    [1,"Gli abitanti di quale città sono detti anche «meneghini»?","Milano","Torino","Genova","Bologna"],
+    [1,"In quale regione si trova San Gimignano, il borgo delle torri?","Toscana","Umbria","Marche","Lazio"],
+    [1,"Quale regione ha sulla bandiera quattro teste con la benda?","Sardegna","Sicilia","Liguria","Puglia"]
   ],
   tecnologia: [
     [1,"Come si chiama il protagonista della serie di videogiochi The Legend of Zelda?","Link","Zelda","Ganon","Navi"],
@@ -2931,7 +2957,16 @@ window.SG_QUIZ_DOM = {
     [1,"In quale Paese fu sviluppato il minicomputer economico Raspberry Pi?","Regno Unito","Stati Uniti","Giappone","Germania"],
     [3,"In quale anno fu lanciato Google Maps?","2005","2001","2008","2011"],
     [1,"In quale anno fu lanciato il primo computer Macintosh di Apple?","1984","1977","1981","1991"],
-    [2,"In quale anno fu lanciata l'app di incontri Tinder?","2012","2006","2009","2015"]
+    [2,"In quale anno fu lanciata l'app di incontri Tinder?","2012","2006","2009","2015"],
+    [1,"Di quale parte di un telefono parla la sigla mAh?","Della batteria","Della memoria","Dello schermo","Del processore"],
+    [1,"Quale app ha preso il posto di Musical.ly nel 2018?","TikTok","Snapchat","Instagram","Vine"],
+    [1,"Quale browser ha preso il posto di Internet Explorer su Windows?","Edge","Firefox","Opera","Chrome"],
+    [1,"Quale di queste invenzioni è arrivata per prima?","Il telegrafo","Il telefono","La radio","La televisione"],
+    [1,"Quale presa per la ricarica ha l'iPhone dal modello 15?","USB-C","Lightning","Micro USB","Mini USB"],
+    [1,"Di quale Paese è l'azienda Xiaomi?","Cina","Giappone","Corea del Sud","Taiwan"],
+    [1,"Che cosa sono i «cookie» dei siti?","Piccoli file salvati dal browser","Pubblicità che si aprono da sole","Virus nascosti nelle pagine","Copie di riserva del sito"],
+    [1,"Che cosa si faceva sul computer con il programma Nero?","Si masterizzavano i CD","Si ritoccavano le foto","Si scaricava la musica","Si toglievano i virus"],
+    [1,"Quale di questi apparecchi è arrivato per ultimo?","Il lettore MP3","Il lettore CD","Il Walkman","Il videoregistratore"]
   ],
   arte: [
     [1,"Chi dipinse il soffitto della Cappella Sistina?","Michelangelo","Raffaello","Leonardo da Vinci","Donatello"],
@@ -3138,7 +3173,14 @@ window.SG_QUIZ_DOM = {
     [2,"Da quale piccolo animale si ricava il colore rosso carminio?","Un insetto, la cocciniglia","Un mollusco marino","Una lumaca di terra","Un piccolo crostaceo"],
     [3,"Su quale lago italiano Christo costruì nel 2016 i pontili galleggianti gialli?","Lago d'Iseo","Lago di Garda","Lago di Como","Lago Maggiore"],
     [2,"Che cos'era il Louvre alla fine del XII secolo, quando fu costruito?","Una fortezza","Un monastero","Un teatro","Un mercato coperto"],
-    [3,"Dove tenne Napoleone la Gioconda, portandola alle Tuileries?","Nella sua camera da letto","Nel salone dei ricevimenti","In una cappella del palazzo","In un deposito del Louvre"]
+    [3,"Dove tenne Napoleone la Gioconda, portandola alle Tuileries?","Nella sua camera da letto","Nel salone dei ricevimenti","In una cappella del palazzo","In un deposito del Louvre"],
+    [1,"In quale Paese nacque Vincent van Gogh?","Paesi Bassi","Francia","Belgio","Germania"],
+    [1,"Di quale Paese era il pittore Gustav Klimt?","Austria","Germania","Svizzera","Polonia"],
+    [1,"In quale città si trova il Manneken Pis, il bambino che fa pipì?","Bruxelles","Amsterdam","Parigi","Lussemburgo"],
+    [1,"Per i pittori, quale di questi NON è un colore primario?","Il verde","Il rosso","Il giallo","Il blu"],
+    [1,"Quale artista è famoso per gli omini stilizzati dai contorni neri?","Keith Haring","Andy Warhol","Jean-Michel Basquiat","Joan Miró"],
+    [1,"In quale stile è costruito il Duomo di Milano?","Gotico","Barocco","Romanico","Neoclassico"],
+    [1,"Quale città dipingeva soprattutto Canaletto?","Venezia","Firenze","Roma","Napoli"]
   ],
   libri: [
     [1,"Chi scrisse «Il Piccolo Principe»?","Antoine de Saint-Exupéry","Jules Verne","Victor Hugo","Alexandre Dumas"],
@@ -4142,7 +4184,15 @@ window.SG_QUIZ_DOM = {
     [1,"Quale strumento ad arco suonava fin da ragazzo Albert Einstein?","Il violino","Il violoncello","La viola","Il contrabbasso"],
     [3,"In quale sport Abraham Lincoln si guadagnò da giovane fama di forzuto, con una sfida famosa?","La lotta","Il pugilato","La scherma","Il tiro con l'arco"],
     [2,"In quale materia si laureò Ernesto «Che» Guevara?","Medicina","Giurisprudenza","Agraria","Architettura"],
-    [2,"Che lavoro faceva J. R. R. Tolkien a Oxford, oltre a scrivere?","Professore universitario","Bibliotecario","Archeologo","Giornalista"]
+    [2,"Che lavoro faceva J. R. R. Tolkien a Oxford, oltre a scrivere?","Professore universitario","Bibliotecario","Archeologo","Giornalista"],
+    [1,"Di quale regione è lo chef Antonino Cannavacciuolo?","Campania","Puglia","Sicilia","Calabria"],
+    [1,"Quale mago ha reso famosa in TV la formula «Sim sala bim»?","Silvan","Mago Forest","Giucas Casella","Antonio Casanova"],
+    [1,"Con quale nome è famoso il rapper Marshall Mathers?","Eminem","50 Cent","Jay-Z","Snoop Dogg"],
+    [1,"Quale campione di basket si faceva chiamare «Black Mamba»?","Kobe Bryant","Michael Jordan","Shaquille O'Neal","Magic Johnson"],
+    [1,"Quale regista amava comparire per pochi secondi nei suoi film gialli?","Alfred Hitchcock","Stanley Kubrick","Steven Spielberg","Billy Wilder"],
+    [1,"Quale strumento suona Giovanni Allevi?","Il pianoforte","Il violino","Il violoncello","L'arpa"],
+    [1,"Di quale Paese è l'attore Jean-Claude Van Damme?","Belgio","Francia","Canada","Svizzera"],
+    [1,"Di quale Paese è l'attrice Charlize Theron?","Sudafrica","Australia","Svezia","Regno Unito"]
   ],
   motori: [
     [1,"Quale animale c'è nel logo della Lamborghini?","Un toro","Un bufalo","Un cavallo","Un leone"],
@@ -5986,6 +6036,17 @@ window.SG_QUIZ_DOM = {
     [2,"Il soprannome «Balilla» era di un giovane patriota di quale città?","Genova","Napoli","Torino","Venezia"],
     [2,"Nel bowling, come si chiamano tre strike consecutivi?","Turkey","Eagle","Falcon","Ostrich"],
     [3,"A che altezza dal pavimento sta il centro del bersaglio delle freccette?","173 cm","160 cm","183 cm","150 cm"],
-    [3,"Qual è il minimo di freccette per chiudere una partita da 501?","9","7","8","10"]
+    [3,"Qual è il minimo di freccette per chiudere una partita da 501?","9","7","8","10"],
+    [1,"Nel Monopoli italiano, quale strada ha lo stesso colore di Vicolo Corto?","Vicolo Stretto","Vicolo Lungo","Vicolo Largo","Vicolo Cieco"],
+    [1,"Quante stazioni ci sono sul tabellone del Monopoli?","4","2","3","6"],
+    [1,"Quale di queste è un'arma del Cluedo?","Il candeliere","La balestra","Il martello","La fionda"],
+    [1,"Qual è il numero più alto della roulette?","36","30","40","42"],
+    [1,"A biliardo, con le palle piene e quelle a strisce, quale va mandata in buca per ultima?","La 8","La 1","La 9","La 15"],
+    [1,"Nel solitario classico del computer, con quale carta comincia ogni pila in alto?","Con l'asso","Con il re","Con il due","Con la donna"],
+    [1,"Quante carte servono almeno per fare un burraco?","7","5","6","8"],
+    [1,"Che cosa indica il «40» nel nome del gioco Scala 40?","I punti per aprire","Le carte del mazzo","I punti per vincere","Il numero massimo di mani"],
+    [1,"Su quali caselle si muovono le pedine della dama italiana?","Solo su quelle scure","Solo su quelle chiare","Su tutte","Solo su quelle del bordo"],
+    [1,"Quale di queste combinazioni di poker vale di più?","Full","Tris","Scala","Doppia coppia"],
+    [1,"Nel Black Jack, quanto può valere l'asso?","1 oppure 11","Solo 11","Solo 1","10 oppure 11"]
   ]
 };
