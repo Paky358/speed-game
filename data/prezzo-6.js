@@ -29,7 +29,7 @@ window.SG_PREZZO.vetrine.push(
   { id: "a6-v-cavallo", titolo: "A cavallo", e: "🐎", pezzi: [
     { e: "🐴", nome: "Un anno di pensione per un cavallo", desc: "Box, fieno e paddock al maneggio", prezzo: 3600 },
     { e: "🏇", nome: "Venti lezioni di equitazione", desc: "Col maestro, in maneggio", prezzo: 600 },
-    { e: "👢", nome: "Stivali da equitazione e casco", desc: "In pelle, su misura", prezzo: 350 },
+    { e: "👢", nome: "Stivali da equitazione e casco", desc: "Stivali di pelle e caschetto da equitazione", prezzo: 350 },
     { e: "🥕", nome: "Un sacco di carote", desc: "Dieci chili, per farsi degli amici", prezzo: 10 }
   ] },
   { id: "a6-v-sposa", titolo: "L'abito da sposa", e: "👰", pezzi: [
@@ -55,7 +55,7 @@ window.SG_PREZZO.vetrine.push(
   { id: "a6-v-carnevale", titolo: "Carnevale da Viareggio a Rio", e: "🎭", pezzi: [
     { e: "🇧🇷", nome: "Viaggio al Carnevale di Rio, per due", desc: "Volo, una settimana in hotel e la tribuna al Sambodromo", prezzo: 4500 },
     { e: "🤡", nome: "Costume da Arlecchino", desc: "Coi rombi colorati e la maschera", prezzo: 80 },
-    { e: "🎟️", nome: "Biglietto per i corsi mascherati", desc: "Per vedere sfilare i carri", prezzo: 20 },
+    { e: "🎟️", nome: "Biglietto per i corsi mascherati", desc: "Per vedere sfilare i carri a Viareggio, in piedi", prezzo: 16.5 },   // 22 dic 2026: come il prodotto a3-carnevale-viareggio.
     { e: "🥨", nome: "Un vassoio di chiacchiere", desc: "Fritte, con lo zucchero a velo", prezzo: 15 },
     { e: "🎊", nome: "Coriandoli e stelle filanti", desc: "Il sacchetto grande", prezzo: 8 }
   ] },
@@ -86,7 +86,7 @@ window.SG_PREZZO.vetrine.push(
     { e: "🍫", nome: "Scatola di Baci Perugina", desc: "Coi bigliettini d'amore", prezzo: 8.4 }
   ] },
   { id: "a6-v-mamma", titolo: "Festa della mamma", e: "💐", pezzi: [
-    { e: "💨", nome: "Asciugacapelli Dyson Supersonic", desc: "Quello che sembra un'astronave", prezzo: 450 },
+    { e: "💨", nome: "Asciugacapelli Dyson Supersonic", desc: "Quello che sembra un'astronave", prezzo: 399 },   // 22 dic 2026: come il prodotto a2-supersonic.
     { e: "💎", nome: "Bracciale Pandora con ciondoli", desc: "Argento, con tre charm", prezzo: 210 },
     { e: "🧖", nome: "Una giornata alle terme", desc: "Ingresso e massaggio", prezzo: 200 },
     { e: "🌸", nome: "Orchidea in vaso", desc: "Bianca, dal fiorista", prezzo: 30 },
@@ -166,7 +166,7 @@ window.SG_PREZZO.vetrine.push(
   { id: "a6-v-mugello", titolo: "MotoGP al Mugello", e: "🏍️", pezzi: [
     { e: "🦺", nome: "Tuta in pelle da moto", desc: "Intera, con le protezioni", prezzo: 1500 },
     { e: "⛑️", nome: "Casco integrale da pista", desc: "In carbonio, come i piloti", prezzo: 1300 },
-    { e: "🏟️", nome: "Tribuna al Mugello", desc: "Il giorno della gara", prezzo: 300 },
+    { e: "🏟️", nome: "Tribuna al Mugello", desc: "Il giorno della gara", prezzo: 210 },   // 22 dic 2026: sito del circuito, domenica 2027: da 175 a 260 €.
     { e: "🚩", nome: "Bandiera del pilota", desc: "Da sventolare in curva", prezzo: 20 }
   ] },
   { id: "a6-v-erasmus", titolo: "Erasmus a Valencia", e: "🇪🇸", pezzi: [
@@ -185,7 +185,7 @@ window.SG_PREZZO.vetrine.push(
   ] },
   { id: "a6-v-concerto", titolo: "Il concerto a San Siro", e: "🎸", pezzi: [
     { e: "🏨", nome: "Una notte a Milano", desc: "Hotel vicino allo stadio", prezzo: 300 },
-    { e: "🚄", nome: "Frecciarossa per Milano", desc: "Andata e ritorno", prezzo: 120 },
+    { e: "🚄", nome: "Frecciarossa per Milano", desc: "Andata e ritorno da Roma", prezzo: 120 },
     { e: "🎟️", nome: "Pacchetto VIP per due", desc: "Posto sotto il palco e il saluto all'artista", prezzo: 1500 },
     { e: "👕", nome: "Maglietta del tour", desc: "Con le date dietro", prezzo: 35 },
     { e: "🌭", nome: "Panino con la salamella", desc: "Dal furgoncino fuori dallo stadio", prezzo: 7 }

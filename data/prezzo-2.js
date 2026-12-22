@@ -106,8 +106,8 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-iphone-17", cat: "tech", e: "📱", nome: "iPhone 17", desc: "Il modello base, 256 GB, nuovo", dove: "all'Apple Store", prezzo: 1129, wow: 1, cur: "A settembre 2026 è salito di 150 €: prima costava 979 €" },   // controllo 16 ott: 979 -> 1.129 dal 9 set 2026 (Smartworld)
   { id: "a2-macbook-air", cat: "tech", e: "💻", nome: "MacBook Air 13 pollici", desc: "Il modello base, nuovo", dove: "all'Apple Store", prezzo: 1249 },   // 24 ott 2026: Il modello base da 13 pollici costa 1.249 €, non 1.449 (+16%).
   { id: "a2-galaxy-ultra", cat: "tech", e: "📱", nome: "Samsung Galaxy S26 Ultra", desc: "Quello con la pennina dentro, 256 GB", prezzo: 1599 },   // 1.499 → 1.599 dopo il rincaro
-  { id: "a2-iphone-pro-max", cat: "tech", e: "📱", nome: "iPhone Pro Max", desc: "L'ultimo modello, 256 GB", dove: "all'Apple Store", prezzo: 1639, wow: 1, cur: "Il modello dell'anno prima costava 150 € in meno" },   // iPhone 18 Pro Max 256 GB: 1.639
-  { id: "a2-iphone-2tb", cat: "tech", e: "📱", nome: "iPhone Pro Max da 2 TB", desc: "Lo stesso, ma con la memoria più grande che esiste", dove: "all'Apple Store", prezzo: 3139, wow: 1 },   // 2 TB: 3.139
+  { id: "a2-iphone-pro-max", cat: "tech", e: "📱", nome: "iPhone 18 Pro Max", desc: "L'ultimo modello, 256 GB", dove: "all'Apple Store", prezzo: 1639, wow: 1, cur: "Il modello dell'anno prima costava 150 € in meno" },   // iPhone 18 Pro Max 256 GB: 1.639
+  { id: "a2-iphone-2tb", cat: "tech", e: "📱", nome: "iPhone 18 Pro Max da 2 TB", desc: "Lo stesso, ma con la memoria più grande che esiste", dove: "all'Apple Store", prezzo: 3139, wow: 1 },   // 2 TB: 3.139
 
   // ---------- 👟 VESTITI E ACCESSORI ----------
   { id: "a2-cappello-babbo", cat: "vestiti", e: "🎅", nome: "Cappello da Babbo Natale", desc: "Rosso col pon pon bianco", dove: "alla bancarella, a dicembre", prezzo: 2.5 },   // stima
@@ -122,7 +122,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-jeans-primark", cat: "vestiti", e: "👖", nome: "Jeans Primark", desc: "Da uomo, taglio dritto, blu", dove: "da Primark", prezzo: 14 },   // stima
   { id: "a2-grembiule", cat: "vestiti", e: "🎒", nome: "Grembiule della scuola", desc: "Quello nero o blu delle elementari, col fiocco", dove: "in un negozio per bambini", prezzo: 15 },   // stima
   { id: "a2-body-neonato", cat: "vestiti", e: "👶", nome: "Body per neonato, 5 pezzi", desc: "Di cotone, a maniche corte, coi bottoncini sotto", prezzo: 20 },   // stima
-  { id: "a2-sciarpa-squadra", cat: "vestiti", e: "🧣", nome: "Sciarpa della squadra", desc: "Quella ufficiale, da sventolare allo stadio", dove: "allo store della squadra", prezzo: 20 },   // stima
+  { id: "a2-sciarpa-squadra", cat: "vestiti", e: "🧣", nome: "Sciarpa della squadra", desc: "Quella ufficiale, da sventolare allo stadio", dove: "allo store della squadra", prezzo: 25 },   // 22 dic 2026: come nella vetrina «Notte da campioni».
   { id: "a2-havaianas", cat: "vestiti", e: "🩴", nome: "Infradito Havaianas Top", desc: "Le classiche brasiliane di gomma, tinta unita", prezzo: 22, cur: "Nascono in Brasile nel 1962" },   // 24 ott 2026: 25 non coincide con nessuno dei due modelli classici: la Top tinta unita è 22, la Brasil Logo (col logo) è cir
   { id: "a2-camicia", cat: "vestiti", e: "👔", nome: "Camicia bianca da uomo", desc: "Di cotone, quella dei colloqui e dei matrimoni", prezzo: 25 },   // stima
   { id: "a2-canottiera", cat: "vestiti", e: "🎽", nome: "Canottiera della salute", desc: "Di lana e cotone, quella che metteva il nonno", dove: "in merceria", prezzo: 15 },   // stima

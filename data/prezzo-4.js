@@ -65,18 +65,18 @@ window.SG_PREZZO.prodotti.push(
   { id: "a4-louvre", cat: "viaggi", e: "🖼️", nome: "Biglietto del Louvre", desc: "Per vedere la Gioconda, biglietto intero", dove: "a Parigi", prezzo: 22, cur: "Dal 2026 chi arriva da fuori Europa paga 32 €" },   // AP, gennaio 2026: 22 per UE, 32 extra UE
   { id: "a4-acropoli", cat: "viaggi", e: "🏛️", nome: "Biglietto dell'Acropoli", desc: "Per salire al Partenone, biglietto intero", dove: "ad Atene", prezzo: 30, cur: "Nel 2024 è passato da 20 a 30 €" },   // AGI 2023, guide 2026: 30
   { id: "a4-torre-eiffel", cat: "viaggi", e: "🗼", nome: "Salita sulla Torre Eiffel", desc: "In ascensore fino in cima, biglietto intero", dove: "a Parigi", prezzo: 37, cur: "In cima si sta a 276 metri d'altezza" },   // guide 2026: 36,70
-  { id: "a4-dolomiti-superski", cat: "viaggi", e: "⛷️", nome: "Skipass di sei giorni", desc: "Dolomiti Superski: 1.200 km di piste con un pass solo", dove: "in alta stagione", prezzo: 455 }   // il Dolomiti 2026: 6 giorni alta stagione 453
+  { id: "a4-dolomiti-superski", cat: "viaggi", e: "⛷️", nome: "Skipass di sei giorni", desc: "Dolomiti Superski: 1.200 km di piste con un pass solo", dove: "in alta stagione", prezzo: 453 }   // 22 dic 2026: listino Dolomiti Superski 2026/27, alta stagione.
 );
 
 window.SG_PREZZO.vetrine.push(
   { id: "a4-v-fuorisede", titolo: "Fuorisede a Milano", e: "🎓", pezzi: [
     { e: "🎓", nome: "Un anno all'università Bocconi", desc: "La retta piena del primo anno di triennale", prezzo: 17000 },
     { e: "🛏️", nome: "Dieci mesi di stanza singola", desc: "In un appartamento con altri studenti", dove: "a Milano", prezzo: 7000 },
-    { e: "💻", nome: "MacBook Air 13 pollici", desc: "Per gli appunti e per le serie TV", prezzo: 1449 },
+    { e: "💻", nome: "MacBook Air 13 pollici", desc: "Per gli appunti e per le serie TV", prezzo: 1249 },   // 22 dic 2026: come il prodotto a2-macbook-air.
     { e: "🧺", nome: "Lavatrice a gettone, 8 kg", desc: "Il bucato della domenica sera, un lavaggio", dove: "in lavanderia self-service", prezzo: 4 }
   ] },
   { id: "a4-v-parigi", titolo: "Fotografo a Parigi", e: "📸", pezzi: [
-    { e: "📷", nome: "Fotocamera Leica Q3", desc: "La compatta tedesca col bollino rosso", prezzo: 5950 },
+    { e: "📷", nome: "Fotocamera Leica Q3", desc: "La compatta tedesca col bollino rosso", prezzo: 6550 },   // 22 dic 2026: come il prodotto a4-leica-q3 (5.950 era il prezzo del 2023).
     { e: "🚁", nome: "Drone DJI Mavic 4 Pro", desc: "Per le foto dall'alto, con tre batterie", prezzo: 2750 },
     { e: "🗼", nome: "Salita sulla Torre Eiffel", desc: "In ascensore fino in cima", dove: "a Parigi", prezzo: 37 },
     { e: "🖼️", nome: "Biglietto del Louvre", desc: "Per fotografare la Gioconda… da lontano", dove: "a Parigi", prezzo: 22 }
