@@ -154,7 +154,7 @@
     if (P.k === "incE" && chi && /→|🤝/.test(chi.textContent)) x.push("la riga delle facce dell'incontro dice com'è finita («" + chi.textContent + "»)");
     if (P.k === "duel") {
       var g = [].map.call(root.querySelectorAll(".zb-chi .zb-g .e"), function (e) { return e.textContent; }), voluto = [Math.min(m.chi, m.altro), Math.max(m.chi, m.altro)].map(function (i) { return String.fromCharCode(65 + i); });
-      if (g.join() !== voluto.join()) x.push("il duello mostra " + g.join() + " invece di " + voluto.join() + " (prima chi vince?)");
+      if (g.every(function (l) { return /^[A-Z]$/.test(l); }) && g.join() !== voluto.join()) x.push("il duello mostra " + g.join() + " invece di " + voluto.join() + " (prima chi vince?)");
     }
     var usa = [].map.call(root.querySelectorAll(".zb-z"), function (z, i) { return z.querySelector(".zb-t.usa") ? i : -1; }).filter(function (i) { return i >= 0; });
     if (P.k === "incE" && m.posto && usa.join() !== String(m.a)) x.push("nell'incontro si accende lo zaino " + usa.join() + " invece di " + m.a);

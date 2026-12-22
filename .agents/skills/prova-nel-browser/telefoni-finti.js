@@ -374,6 +374,7 @@ window.apriTel = async function (nome, opz) {
   if (!opz.spiega) w.__RUOTA_SPIEGA = false;
   if (opz.prima) opz.prima(w);   // (per le prove: es. un gioco finto registrato prima che parta l'app)
   if (!opz.senzaVecchiaSala) vecchiaSala(w);
+  if (window.__lancioTel != null && w.__lancio == null) w.__lancio = window.__lancioTel;   // 🚀 dal lancio (22 dic 2026) i giochi «in arrivo» non si aprono: le prove li aprono con --carica .agents/skills/prova-nel-browser/senza-lancio.js
   if (window.__preparaTel && w.__prepara == null) w.__prepara = window.__preparaTel;   // (per confrontare: «no» = tutti i giochi con le schermate di prima)
   w.__permesso = true; w.SG.avviaApp();
   await dorme(300);
@@ -524,7 +525,7 @@ window.apriStanza = async function (w, nomeGioco) {
   tess.click(); await dorme(200);
   if (!clicca(w, /apro io/) && !clicca(w, /Con gli amici/, ".modo-grande")) throw new Error("non trovo 'Online: apro io la stanza'");   // (🔎 con «Trova la partita» in cima si chiama «Con gli amici»)
   await dorme(200);
-  if (!clicca(w, /Apri la stanza/)) throw new Error("non trovo 'Apri la stanza'");
+  if (!await aspetta(() => clicca(w, /Apri la stanza/), 6000)) throw new Error("non trovo 'Apri la stanza'");
   const cod = await aspetta(() => { const b = w.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 5000);
   if (!cod) throw new Error("la stanza non ha il codice");
   return cod;

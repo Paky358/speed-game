@@ -139,8 +139,9 @@ Ogni gioco ha (o avrà) il suo file `docs/giochi/<id>.md`, con l'id di `js/elenc
 | 🧺 Tombola (nascosta) | `tombola` | `docs/giochi/tombola.md`; la voce del nonno anche in `D:/SG-tombola-prove/voce/` |
 | ⚽ Calcio a Dischi | `calciobiliardo` | `docs/giochi/calciobiliardo.md` |
 | 🎨 Disegna e Indovina | `scarabocchio` | `docs/giochi/scarabocchio.md` |
+| 🫵 Chi di Noi? | `chidinoi` | `docs/giochi/chidinoi.md` |
 | 🧱 Il Muro | `muro` | `docs/muro/` |
 | 🎲 Il Tabellone (nascosto) | `tabellone` | `docs/giochi/tabellone.md`; lavoro in `D:/SG-tabellone-prove/` |
 | 🎤 Rime a ritmo (nascosto) | `rime` | `docs/giochi/rime.md` |
 | 🏮 Lanterne | `lanterne` | di Mario: le nostre chat non lo toccano |
-| ✍️ Nomi, Cose e Città · 🪜 La Scalinata · 🐎 Al Galoppo! · 🎯 Palla a Pendolo · 💣 La Patata Bollente · 🏒 Air Hockey · ⭕ Tris · ❌ Tris Gigante · 🟡 Quattro in Fila · 🚢 Battaglia Navale · 🃏 Scopa, Scopa 2 vs 2, Scopone · ♠️ Poker · 🤐 Taboo · 🔴 Palla Matta · 🎣 Gara di pesca · 🫵 Chi di Noi? · ☝️ Una parola sola · 🧺 Tombola · 🏟️ L'Arena | `nomicose`, `scalinata`, `horto`, `pendolo`, `patata`, `hockey`, `tris`, `trisgigante`, `drop4`, `navale`, `scopa`, `scopa2v2`, `scopone`, `poker`, `taboo`, `pallamatta`, `garapesca`, `chidinoi`, `unaparola`, `tombola`, `arena` | ancora nessun file: si crea `docs/giochi/<id>.md` alla prima decisione |
+| ✍️ Nomi, Cose e Città · 🪜 La Scalinata · 🐎 Al Galoppo! · 🎯 Palla a Pendolo · 💣 La Patata Bollente · 🏒 Air Hockey · ⭕ Tris · ❌ Tris Gigante · 🟡 Quattro in Fila · 🚢 Battaglia Navale · 🃏 Scopa, Scopa 2 vs 2, Scopone · ♠️ Poker · 🤐 Taboo · 🔴 Palla Matta · 🎣 Gara di pesca · ☝️ Una parola sola · 🧺 Tombola · 🏟️ L'Arena | `nomicose`, `scalinata`, `horto`, `pendolo`, `patata`, `hockey`, `tris`, `trisgigante`, `drop4`, `navale`, `scopa`, `scopa2v2`, `scopone`, `poker`, `taboo`, `pallamatta`, `garapesca`, `unaparola`, `tombola`, `arena` | ancora nessun file: si crea `docs/giochi/<id>.md` alla prima decisione |

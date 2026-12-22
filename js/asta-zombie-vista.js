@@ -46,7 +46,7 @@
       ".zb-zaini{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;--th:44px;--te:26px;--tf:11.5px;--tl:3;}",
       ".zb-zaini.lx{--th:84px;--te:46px;--tf:15px;--tl:3;gap:10px;}.zb-zaini.l0{--th:68px;--te:38px;--tf:13.5px;--tl:3;gap:8px;}",
       ".zb-zaini.lx .zb-n{font-size:1.25rem;}.zb-zaini.l0 .zb-n{font-size:1.1rem;}.zb-zaini.lx .zb-z,.zb-zaini.l0 .zb-z{gap:7px;padding:9px 10px 10px;}.zb-zaini.lx .zb-p,.zb-zaini.l0 .zb-p{gap:7px;}.zb-zaini.lx .zb-t,.zb-zaini.l0 .zb-t{gap:10px;padding:0 10px 0 8px;border-radius:14px;}",
-      ".zb-zaini.l1{--th:56px;--te:32px;--tf:12.5px;--tl:3;}.zb-zaini.l2{--th:46px;--te:27px;--tf:11.5px;--tl:3;}.zb-zaini.l3{--th:36px;--te:22px;--tf:10.5px;--tl:2;}",
+      ".zb-zaini.l1{--th:56px;--te:32px;--tf:12.5px;--tl:3;}.zb-zaini.l2{--th:46px;--te:27px;--tf:11.5px;--tl:3;}.zb-zaini.l3{--th:36px;--te:22px;--tf:10.5px;--tl:3;}.zb-zaini.l3 .zb-t{height:auto;min-height:var(--th);}",
       ".zb-zaini::-webkit-scrollbar{display:none;}",
       ".zb-z{flex:none;display:flex;flex-direction:column;gap:5px;padding:7px 8px 8px;border-radius:14px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);transition:opacity .4s;}",
       ".zb-z.ora{box-shadow:inset 0 0 0 1.5px var(--n-lampone),0 8px 18px -10px rgba(224,34,90,.7);background:var(--o-carta-viva);}",
@@ -121,7 +121,7 @@
       ".zb-carta.fase{align-items:center;text-align:center;gap:6px;padding:20px 14px 14px;}",
       ".zb-carta.fase .em{font-size:3rem;line-height:1;}",
       ".zb-carta.fase .t{font-size:1.5rem;font-weight:900;}",
-      ".zb-carta.fase .s{font-size:1rem;font-weight:700;color:var(--o-tenue);}",
+      ".zb-carta.fase .s,.zb-carta.fase .t{text-wrap:balance;}.zb-carta.fase .s{font-size:1rem;font-weight:700;color:var(--o-tenue);}",
       ".zb-carta.fase .zb-piede{align-self:stretch;}",
       ".zb.notte{--zb-cielo:rgba(79,110,255,.18);}",
       ".zb-carta.fine{align-items:center;text-align:center;}.zb-carta .zb-piede{align-self:stretch;}",
@@ -305,7 +305,7 @@
         ct.appendChild(el("span", "zb-chip", P.k === "deciso" ? "🎬 Il momento che ha deciso" : T.posto[mm.posto]));
         if (P.k !== "deciso") ct.appendChild(el("span", "zb-num", (p + 1) + " / " + tot));
         corpo.appendChild(ct);
-        if (mm.att) corpo.appendChild(el("div", "zb-att", T.att + mm.att.toLowerCase()));
+        if (mm.att) corpo.appendChild(el("div", "zb-att", T.att + mm.att));
         if (mm.allea != null && nomi[mm.allea]) corpo.appendChild(el("div", "zb-att allea", T.coppia + nomi[mm.allea]));
         // senza l'oggetto (perso prima, o il compagno scappato): si vede quello che non c'è più, sbarrato
         var vuoto = !mm.ogg && (r.inizio ? (statoAl(r, P.i - 1, N)[mm.chi] || { via: {} }).via[mm.posto] :

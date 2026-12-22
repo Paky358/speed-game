@@ -307,7 +307,7 @@
         { nome: "L'Ubriacone Molesto", emoji: "🍺" },
         { nome: "Il Furfante che Ti Ruba le Scorte", emoji: "🦝" },
         { nome: "Quello che Starnutisce Fortissimo", emoji: "🤧" },
-        { nome: "La Signora con Venti Gatti Dietro", emoji: "🐈‍⬛" },
+        { nome: "La Signora con Venti Gatti Dietro", emoji: "🐈" },
         { nome: "Quello che Si Fida degli Zombie", emoji: "🤝" },
         { nome: "Quello Sempre in Ritardo", emoji: "⏰" },
         { nome: "Il Cugino Sfortunato", emoji: "🙄" }
