@@ -18,16 +18,16 @@ window.SG_PREZZO.prodotti.push(
   { id: "a3-autostrada-mi-rm", cat: "motori", e: "🛣️", nome: "Autostrada Milano-Roma", desc: "Il pedaggio in auto, tutto il viaggio in autostrada", prezzo: 46 },   // ricerca: 45,60
   { id: "a3-telepass", cat: "motori", e: "📟", nome: "Telepass per un anno", desc: "Il canone del dispositivo base, dodici mesi", prezzo: 47, cur: "Fino a giugno 2024 il canone era di 1,83 € al mese: poi è più che raddoppiato", wow: 1 },   // ricerca: 3,90 al mese
   { id: "a3-cambio-gomme", cat: "motori", e: "🔧", nome: "Cambio gomme di stagione", desc: "Smontare e montare le 4 ruote, con l'equilibratura", dove: "dal gommista", prezzo: 50 },   // ricerca: 40-60
-  { id: "a3-traforo-monte-bianco", cat: "motori", e: "⛰️", nome: "Traforo del Monte Bianco", desc: "In auto, solo andata, dall'Italia alla Francia", prezzo: 55, cur: "La galleria è lunga 11,6 km" },   // ricerca: 52-56 (dubbio)
+  { id: "a3-traforo-monte-bianco", cat: "motori", e: "⛰️", nome: "Traforo del Monte Bianco", desc: "In auto, solo andata, dall'Italia alla Francia", prezzo: 56.4, cur: "La galleria è lunga 11,6 km" },   // 22 dic 2026: tariffa 2026, auto solo andata.
   { id: "a3-revisione", cat: "motori", e: "📋", nome: "Revisione dell'auto", desc: "Quella obbligatoria ogni due anni, in un centro autorizzato", prezzo: 79, cur: "La tariffa è la stessa in tutta Italia" },   // ricerca: 79,02
   { id: "a3-pieno-benzina", cat: "motori", e: "⛽", nome: "Pieno di benzina, 40 litri", desc: "Benzina verde, alla pompa self service", dove: "nell'autunno del 2026", prezzo: 80 },   // ricerca: self 2,036 al litro (12 ott 2026); prezzo che cambia (dubbio)
-  { id: "a3-casco-nolan", cat: "motori", e: "⛑️", nome: "Casco Nolan N21 Visor", desc: "Il casco jet col visierino, per lo scooter", prezzo: 200 },   // ricerca: 199,99
+  { id: "a3-casco-nolan", cat: "motori", e: "⛑️", nome: "Casco Nolan N20-2 Visor", desc: "Il casco jet col visierino, per lo scooter", prezzo: 209.99 },   // 22 dic 2026: l'N21 non si fa più, al suo posto c'è l'N20-2 (come nella vetrina della moto).
   { id: "a3-tagliando-panda", cat: "motori", e: "🛠️", nome: "Tagliando della Panda", desc: "Olio, filtri e controlli, come dice il libretto", dove: "in un'officina Fiat", prezzo: 220 },   // ricerca: 200-250 (dubbio)
   { id: "a3-gomme-nuove", cat: "motori", e: "🚗", nome: "Quattro gomme nuove", desc: "Estive, per una Panda, montate ed equilibrate", dove: "dal gommista", prezzo: 300 },   // ricerca: 200-250 di gomme + 40-100 di montaggio (dubbio)
   { id: "a3-corso-guida-sicura", cat: "motori", e: "🚨", nome: "Corso di guida sicura", desc: "Una giornata in pista con l'istruttore, con la tua auto", dove: "in un centro ACI", prezzo: 400 },   // ricerca: circa 400 (dubbio)
   { id: "a3-monopattino-xiaomi", cat: "motori", e: "🛴", nome: "Monopattino elettrico Xiaomi", desc: "L'Electric Scooter 5, quello che si vede in ogni città", prezzo: 400 },   // ricerca: circa 400 (dubbio, forse 450)
   { id: "a3-rc-auto", cat: "motori", e: "📄", nome: "Assicurazione dell'auto", desc: "RC auto per un anno, la media di tutta Italia", prezzo: 420 },   // ricerca: media IVASS 422
-  { id: "a3-brompton", cat: "motori", e: "🚲", nome: "Bici pieghevole Brompton C Line", desc: "Quella inglese che si chiude in un attimo", prezzo: 1899, cur: "Si piega in circa 20 secondi e sta sotto la scrivania" },   // 24 ott 2026: listino C Line da 1.899 €
+  { id: "a3-brompton", cat: "motori", e: "🚲", nome: "Bici pieghevole Brompton C Line", desc: "Quella inglese che si chiude in un attimo", prezzo: 1699, cur: "Si piega in circa 20 secondi e sta sotto la scrivania" },   // 22 dic 2026: sito italiano Brompton: C Line da 1.699 €.
   { id: "a3-kymco-agility", cat: "motori", e: "🛵", nome: "Kymco Agility 125", desc: "Scooter a ruote alte da 16 pollici, nuovo, versione base R16+", dove: "dal concessionario", prezzo: 2290 },   // 24 ott 2026: La versione base a ruote alte è la R16+ a 2.290 €; 2.590 era il vecchio listino della S.
   { id: "a3-liberty-125", cat: "motori", e: "🛵", nome: "Piaggio Liberty 125", desc: "Lo scooter a ruote alte della Piaggio, nuovo", dove: "dal concessionario", prezzo: 3050 },
   { id: "a3-sh-125", cat: "motori", e: "🛵", nome: "Honda SH 125", desc: "Lo scooter che si vede a ogni semaforo, nuovo", dove: "dal concessionario", prezzo: 4090, cur: "Da anni è lo scooter più venduto in Italia" },
@@ -140,7 +140,7 @@ window.SG_PREZZO.prodotti.push(
 window.SG_PREZZO.vetrine.push(
   { id: "a3-v-estate-vespa", titolo: "L'estate in Vespa", e: "🛵", pezzi: [
     { e: "🛵", nome: "Vespa Primavera 125", desc: "Nuova, la Vespa 125 di città, in versione blu", dove: "dal concessionario", prezzo: 5350 },   // 24 ott 2026: Il prezzo di 5.350 € è confermato.
-    { e: "⛑️", nome: "Casco Nolan N21 Visor", desc: "Il casco jet col visierino, dello stesso colore", prezzo: 200 },
+    { e: "⛑️", nome: "Casco Nolan N20-2 Visor", desc: "Il casco jet col visierino, dello stesso colore", prezzo: 209.99 },   // 22 dic 2026: come il prodotto a3-casco-nolan.
     { e: "⛱️", nome: "Ombrellone a Rimini", desc: "Ombrellone e due lettini per una settimana, in pieno agosto", dove: "in uno stabilimento balneare", prezzo: 160 },   // 24 ott 2026: Il prezzo di 160 € resta giusto (158 € trovato).
     { e: "⛽", nome: "Il pieno della Vespa", desc: "Otto litri di benzina per partire", prezzo: 16 }
   ] },
@@ -157,7 +157,7 @@ window.SG_PREZZO.vetrine.push(
     { e: "🌲", nome: "Arbre Magique", desc: "Gusto «auto nuova», da appendere allo specchietto", prezzo: 2.9 }
   ] },
   { id: "a3-v-sportivo", titolo: "Lo sportivo di casa", e: "🏆", pezzi: [
-    { e: "🚲", nome: "Bici pieghevole Brompton", desc: "Per andare in ufficio pedalando", prezzo: 1749 },
+    { e: "🚲", nome: "Bici pieghevole Brompton", desc: "Per andare in ufficio pedalando", prezzo: 1699 },   // 22 dic 2026: come il prodotto a3-brompton.
     { e: "⚽", nome: "Calciobalilla Garlando", desc: "Quello da bar, per il salotto", prezzo: 580 },
     { e: "🏟️", nome: "Abbonamento in curva", desc: "Tutte le partite in casa dell'Inter", prezzo: 399 },
     { e: "📺", nome: "DAZN per un anno", desc: "Per le partite in trasferta, dal divano", prezzo: 379 },

@@ -56,14 +56,14 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-porta-blindata", cat: "casa", e: "🚪", nome: "Porta blindata", desc: "Per l'ingresso di un appartamento, montata", prezzo: 1600 },   // stima
   { id: "a2-stufa-pellet", cat: "casa", e: "🔥", nome: "Stufa a pellet", desc: "Da salotto, 9 kW, senza il montaggio", prezzo: 1500 },   // stima
   { id: "a2-bimby", cat: "casa", e: "🥣", nome: "Bimby", desc: "Il robot da cucina Vorwerk, l'ultimo modello (TM7)", prezzo: 1599, wow: 1, cur: "Non lo trovi nei negozi di elettrodomestici: lo vende solo Vorwerk" },   // lancio TM7: 1.599
-  { id: "a2-smeg-frigo", cat: "casa", e: "🧊", nome: "Frigorifero Smeg anni '50", desc: "Quello tondo colorato, una porta, alto un metro e mezzo", prezzo: 1800, wow: 1 },   // FAB28: 1.800-1.900
+  { id: "a2-smeg-frigo", cat: "casa", e: "🧊", nome: "Frigorifero Smeg anni '50", desc: "Quello tondo colorato, una porta, alto un metro e mezzo", prezzo: 1499, wow: 1 },   // 22 dic 2026: FAB28 sul sito Smeg e da MediaWorld (consigliato).
   { id: "a2-caldaia", cat: "casa", e: "♨️", nome: "Caldaia nuova", desc: "A condensazione, per un appartamento, montata", dove: "con l'idraulico", prezzo: 2000, wow: 1 },   // stima: caldaia 700-1.400 + posa 400-800
 
   // ---------- 📱 TECNOLOGIA ----------
   { id: "a2-pile-bottone", cat: "tech", e: "🔋", nome: "Pile a bottone, 2 pezzi", desc: "Quelle piatte e tonde, per la bilancia e le chiavi dell'auto", dove: "al supermercato", prezzo: 4.5 },   // stima
   { id: "a2-pile-aa", cat: "tech", e: "🔋", nome: "Pile stilo, 4 pezzi", desc: "Duracell, quelle normali (AA), nel blister", dove: "al supermercato", prezzo: 6.99 },   // stima
   { id: "a2-caricatore-usb", cat: "tech", e: "🔌", nome: "Caricatore USB da muro", desc: "Il cubetto bianco senza marca famosa", dove: "nel negozio sotto casa", prezzo: 8 },   // stima
-  { id: "a2-netflix", cat: "tech", e: "📺", nome: "Netflix per un mese", desc: "Abbonamento Standard, senza pubblicità", prezzo: 13.99 },   // listino Italia 2026
+  { id: "a2-netflix", cat: "tech", e: "📺", nome: "Netflix per un mese", desc: "Abbonamento Standard, senza pubblicità", prezzo: 14.99 },   // 22 dic 2026: listino Netflix Italia.
   { id: "a2-mouse", cat: "tech", e: "🖱️", nome: "Mouse senza fili", desc: "Logitech, quello piccolo da portatile", prezzo: 15 },   // stima
   { id: "a2-telecomando", cat: "tech", e: "📺", nome: "Telecomando universale", desc: "Va bene per tutti i televisori di casa", dove: "al centro commerciale", prezzo: 15 },   // stima
   { id: "a2-cavo-hdmi", cat: "tech", e: "🔌", nome: "Cavo HDMI da 2 metri", desc: "Per attaccare la console al televisore", dove: "al centro commerciale", prezzo: 14 },   // 24 ott 2026: 12 € è circa 14% sotto il prezzo del negozio.
@@ -92,7 +92,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-kindle", cat: "tech", e: "📖", nome: "Kindle Paperwhite", desc: "Il lettore di libri di Amazon, modello nuovo, 16 GB", dove: "su Amazon", prezzo: 209.99 },   // gamma Kindle 2026
   { id: "a2-airpods-pro", cat: "tech", e: "🎧", nome: "AirPods Pro", desc: "Gli auricolari Apple che cancellano il rumore, ultimi", dove: "all'Apple Store", prezzo: 249 },   // AirPods Pro 3: 249
   { id: "a2-ps-portal", cat: "tech", e: "🎮", nome: "PlayStation Portal", desc: "Lo schermo per giocare alla PS5 da un'altra stanza", prezzo: 249.99 },   // da aprile 2026: 249,99
-  { id: "a2-quest", cat: "tech", e: "🥽", nome: "Visore Meta Quest 3S", desc: "Per la realtà virtuale, 128 GB, senza fili", prezzo: 329.99 },   // listino 329,99
+  { id: "a2-quest", cat: "tech", e: "🥽", nome: "Visore Meta Quest 3S", desc: "Per la realtà virtuale, 128 GB, senza fili", prezzo: 359.99 },   // 22 dic 2026: listino salito ad aprile 2026 (consigliato Unieuro).
   { id: "a2-sony-cuffie", cat: "tech", e: "🎧", nome: "Cuffie Sony WH-1000XM6", desc: "Le cuffie grandi che cancellano il rumore", prezzo: 449 },   // stima: lancio 449
   { id: "a2-apple-watch", cat: "tech", e: "⌚", nome: "Apple Watch", desc: "Il modello base più nuovo, cassa da 42 mm", dove: "all'Apple Store", prezzo: 459 },   // Series 11: 459
   { id: "a2-switch-2", cat: "tech", e: "🎮", nome: "Nintendo Switch 2", desc: "Solo la console, senza giochi", prezzo: 499.99, cur: "Da settembre 2026 costa 30 € in più di quando è uscita" },   // 469,99 → 499,99 dal 1 set 2026
@@ -104,10 +104,10 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-dyson-v15", cat: "tech", e: "🧹", nome: "Aspirapolvere Dyson V15", desc: "Senza fili, quello con la luce verde che mostra la polvere", prezzo: 699 },   // listino 699, spesso 599
   { id: "a2-macbook-neo", cat: "tech", e: "💻", nome: "MacBook Neo", desc: "Il portatile Apple più semplice, 256 GB", dove: "all'Apple Store", prezzo: 799 },   // 24 ott 2026: Prezzo esatto.
   { id: "a2-iphone-17", cat: "tech", e: "📱", nome: "iPhone 17", desc: "Il modello base, 256 GB, nuovo", dove: "all'Apple Store", prezzo: 1129, wow: 1, cur: "A settembre 2026 è salito di 150 €: prima costava 979 €" },   // controllo 16 ott: 979 -> 1.129 dal 9 set 2026 (Smartworld)
-  { id: "a2-macbook-air", cat: "tech", e: "💻", nome: "MacBook Air 13 pollici", desc: "Il modello base, nuovo", dove: "all'Apple Store", prezzo: 1249 },   // 24 ott 2026: Il modello base da 13 pollici costa 1.249 €, non 1.449 (+16%).
+  { id: "a2-macbook-air", cat: "tech", e: "💻", nome: "MacBook Air 13 pollici", desc: "Il modello base, nuovo", dove: "all'Apple Store", prezzo: 1449 },   // 22 dic 2026: apple.com/it letto oggi: il 13 pollici parte da 1.449 (il 15 da 1.749).
   { id: "a2-galaxy-ultra", cat: "tech", e: "📱", nome: "Samsung Galaxy S26 Ultra", desc: "Quello con la pennina dentro, 256 GB", prezzo: 1599 },   // 1.499 → 1.599 dopo il rincaro
-  { id: "a2-iphone-pro-max", cat: "tech", e: "📱", nome: "iPhone Pro Max", desc: "L'ultimo modello, 256 GB", dove: "all'Apple Store", prezzo: 1639, wow: 1, cur: "Il modello dell'anno prima costava 150 € in meno" },   // iPhone 18 Pro Max 256 GB: 1.639
-  { id: "a2-iphone-2tb", cat: "tech", e: "📱", nome: "iPhone Pro Max da 2 TB", desc: "Lo stesso, ma con la memoria più grande che esiste", dove: "all'Apple Store", prezzo: 3139, wow: 1 },   // 2 TB: 3.139
+  { id: "a2-iphone-pro-max", cat: "tech", e: "📱", nome: "iPhone 18 Pro Max", desc: "L'ultimo modello, 256 GB", dove: "all'Apple Store", prezzo: 1639, wow: 1, cur: "Il modello dell'anno prima costava 150 € in meno" },   // iPhone 18 Pro Max 256 GB: 1.639
+  { id: "a2-iphone-2tb", cat: "tech", e: "📱", nome: "iPhone 18 Pro Max da 2 TB", desc: "Lo stesso, ma con la memoria più grande che esiste", dove: "all'Apple Store", prezzo: 3139, wow: 1 },   // 2 TB: 3.139
 
   // ---------- 👟 VESTITI E ACCESSORI ----------
   { id: "a2-cappello-babbo", cat: "vestiti", e: "🎅", nome: "Cappello da Babbo Natale", desc: "Rosso col pon pon bianco", dove: "alla bancarella, a dicembre", prezzo: 2.5 },   // stima
@@ -122,7 +122,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-jeans-primark", cat: "vestiti", e: "👖", nome: "Jeans Primark", desc: "Da uomo, taglio dritto, blu", dove: "da Primark", prezzo: 14 },   // stima
   { id: "a2-grembiule", cat: "vestiti", e: "🎒", nome: "Grembiule della scuola", desc: "Quello nero o blu delle elementari, col fiocco", dove: "in un negozio per bambini", prezzo: 15 },   // stima
   { id: "a2-body-neonato", cat: "vestiti", e: "👶", nome: "Body per neonato, 5 pezzi", desc: "Di cotone, a maniche corte, coi bottoncini sotto", prezzo: 20 },   // stima
-  { id: "a2-sciarpa-squadra", cat: "vestiti", e: "🧣", nome: "Sciarpa della squadra", desc: "Quella ufficiale, da sventolare allo stadio", dove: "allo store della squadra", prezzo: 20 },   // stima
+  { id: "a2-sciarpa-squadra", cat: "vestiti", e: "🧣", nome: "Sciarpa della squadra", desc: "Quella ufficiale, da sventolare allo stadio", dove: "allo store della squadra", prezzo: 25 },   // 22 dic 2026: come nella vetrina «Notte da campioni».
   { id: "a2-havaianas", cat: "vestiti", e: "🩴", nome: "Infradito Havaianas Top", desc: "Le classiche brasiliane di gomma, tinta unita", prezzo: 22, cur: "Nascono in Brasile nel 1962" },   // 24 ott 2026: 25 non coincide con nessuno dei due modelli classici: la Top tinta unita è 22, la Brasil Logo (col logo) è cir
   { id: "a2-camicia", cat: "vestiti", e: "👔", nome: "Camicia bianca da uomo", desc: "Di cotone, quella dei colloqui e dei matrimoni", prezzo: 25 },   // stima
   { id: "a2-canottiera", cat: "vestiti", e: "🎽", nome: "Canottiera della salute", desc: "Di lana e cotone, quella che metteva il nonno", dove: "in merceria", prezzo: 15 },   // stima
@@ -155,7 +155,7 @@ window.SG_PREZZO.prodotti.push(
   { id: "a2-golden-goose", cat: "vestiti", e: "👟", nome: "Golden Goose Super-Star", desc: "Le scarpe da ginnastica con la stella, già «sporche» apposta", prezzo: 530, wow: 1, cur: "Sono nate a Venezia nel 2000: l'aria «vissuta» gliela danno a mano" },   // rivenditori 485-595
   { id: "a2-tods", cat: "vestiti", e: "👞", nome: "Mocassini Tod's Gommino", desc: "Quelli coi pallini di gomma sotto, in camoscio", prezzo: 550 },   // stima
   { id: "a2-moncler", cat: "vestiti", e: "🧥", nome: "Piumino Moncler", desc: "Il modello Maya, da uomo, lucido", prezzo: 1450, wow: 1, cur: "Il nome viene da Monestier-de-Clermont, un paesino vicino a Grenoble" },   // stima
-  { id: "a2-louis-vuitton", cat: "vestiti", e: "👜", nome: "Borsa Louis Vuitton Neverfull", desc: "In tela marrone con le iniziali, misura media", prezzo: 2100 },   // stima
+  { id: "a2-louis-vuitton", cat: "vestiti", e: "👜", nome: "Borsa Louis Vuitton Neverfull", desc: "In tela marrone con le iniziali, misura media", prezzo: 1550 },   // 22 dic 2026: Neverfull MM Monogram classica nei listini europei LV; i 2.100 sono di un'edizione speciale.
   { id: "a2-max-mara", cat: "vestiti", e: "🧥", nome: "Cappotto Max Mara 101801", desc: "Il cappotto color cammello, lana e cashmere", prezzo: 2300, wow: 1, cur: "È lo stesso modello dal 1981" },   // Net-a-Porter Spagna 2.300
   { id: "a2-burberry", cat: "vestiti", e: "🧥", nome: "Trench Burberry", desc: "Il Kensington color sabbia, col tessuto a quadri dentro", prezzo: 2150, cur: "Il trench lo indossavano gli ufficiali inglesi nelle trincee: da qui il nome" },   // Breuninger 2.150
   { id: "a2-chanel", cat: "vestiti", e: "👜", nome: "Borsa Chanel Classic", desc: "Quella nera trapuntata, con la catenella, misura media", prezzo: 11000, wow: 1, cur: "Chanel alza il prezzo di questa borsa quasi ogni anno" },   // guide 2026: 10.500-11.000 in Europa
