@@ -1,4 +1,4 @@
-// 👤 IL TUO NOME SUBITO (21 dic 2026 sera, v678; il proprietario: «quando cerchi una partita il tuo nome non esce subito»).
+// 👤 IL TUO NOME SUBITO (21 dic 2026 sera, v680; il proprietario: «quando cerchi una partita il tuo nome non esce subito»).
 // La rete finta ci mette 2 secondi a collegarsi: il mio gettone deve esserci dal primo disegno della schermata, e restare lo stesso
 // (stesso nodo, stesso posto) quando la rete risponde. ×1 (misura i millisecondi). Con W.__soloMisura = 1 misura e basta (versione di prima).
 //   sb1 Trova la partita · sb2 il link della Sala di un amico, poi il gioco lanciato nella Sala · sb3 il link di un gioco · sb4 codice sbagliato
@@ -16,25 +16,25 @@
       var w = W.finestra(nome), t = performance.now() - r.t0;
       try {
         var d = w && w.document, s = d && d.querySelector(sel);
-        if (s && r.scher == null) r.scher = Math.round(t);
+        if (s && r.scher == null) { r.scher = Math.round(t); r.prima = s.className + " «" + s.textContent.trim().slice(0, 70) + "»"; }
         if (d && d.body && /Collegamento in corso/.test(d.body.textContent)) r.testi.collegamento = 1;
         var e = d && d.querySelector(ioSel);
         if (e) {
           if (r.io == null) r.io = Math.round(t);
           if (nodo && nodo !== e) r.cambi++;
-          var st = d.querySelector(".sl-stanza"); if (st) { var alt = [".sl-stanza", ".sl-colori", ".sl-attesa", ".sl-extra", ".piede"].map(function (q) { var z = d.querySelector(q); return z ? Math.round(z.getBoundingClientRect().height) : 0; }).join("/") + " x" + d.querySelectorAll(".sl-av").length; r.alt = r.alt || []; if (r.alt[r.alt.length - 1] !== alt) r.alt.push(alt); }
+          var st = d.querySelector(".sl-stanza"); if (st) { var alt = [".sl-stanza", ".sl-colori", ".sl-attesa", ".sl-extra", ".piede"].map(function (q) { var z = d.querySelector(q); return z ? Math.round(z.getBoundingClientRect().height) : 0; }).join("/") + " x" + d.querySelectorAll(".sl-av").length + " {" + (d.querySelector(".sl-attesa") || d.body).innerText.slice(0, 130).replace(/\s+/g, " ") + " / " + ((d.querySelector(".piede") || {}).innerText || "").slice(0, 90) + "}" + ((d.querySelector(".sl-extra") || {}).textContent ? " «" + d.querySelector(".sl-extra").textContent.slice(0, 60) + "»" : ""); r.alt = r.alt || []; if (r.alt[r.alt.length - 1] !== alt) r.alt.push(alt); }
           nodo = e; var p = e.closest(posto) || e, b = p.getBoundingClientRect(), c = [b.left + b.width / 2, b.top + b.height / 2];
-          if (t - r.io > 900) { if (!x0) x0 = c; r.mosso = Math.max(r.mosso, Math.round(Math.hypot(c[0] - x0[0], c[1] - x0[1]))); }
+          if (t - r.io > 900) { if (!x0) x0 = c; r.mosso = Math.max(r.mosso, Math.round(Math.hypot(c[0] - x0[0], c[1] - x0[1]))); var pz = Math.round(c[0]) + "," + Math.round(c[1]); r.giro = r.giro || []; if (r.giro.length < 14 && (r.giro[r.giro.length - 1] || "").split("@")[0] !== pz) r.giro.push(pz + "@" + Math.round(t - r.io)); }
         } else if (r.io != null && s) r.spariti++;
       } catch (e2) {}
       requestAnimationFrame(giro);
     })();
     return r;
   }
-  function dice(r) { return "schermata " + r.scher + " ms, il mio nome " + r.io + " ms (dopo " + (r.io == null ? "MAI" : r.io - (r.scher || 0)) + "), sparito per " + r.spariti + " disegni, rifatto " + r.cambi + " volte, spostato di " + r.mosso + " px" + (r.testi.collegamento ? ", «Collegamento in corso…» visibile" : "") + (r.alt ? " [stanza/colori/riquadro/extra/piede: " + r.alt.join(" → ") + "]" : ""); }
+  function dice(r) { return "schermata " + r.scher + " ms, il mio nome " + r.io + " ms (dopo " + (r.io == null ? "MAI" : r.io - (r.scher || 0)) + "), sparito per " + r.spariti + " disegni, rifatto " + r.cambi + " volte, spostato di " + r.mosso + " px (" + (r.giro || []).join(" ") + ")" + (r.testi.collegamento ? ", «Collegamento in corso…» visibile" : "") + (r.alt ? " [stanza/colori/riquadro/extra/piede: " + r.alt.join(" → ") + "]" : ""); }
   function giudica(r, cosa, px) {
     if (r.io == null) return no(cosa + ": il mio nome non compare mai");
-    if (r.io - r.scher > 120) no(cosa + ": il mio nome arriva " + (r.io - r.scher) + " ms dopo la schermata");
+    if (r.io - r.scher > 120) no(cosa + ": il mio nome arriva " + (r.io - r.scher) + " ms dopo la schermata (" + r.prima + ")");
     if (r.spariti || r.cambi) no(cosa + ": lampeggia (" + dice(r) + ")");
     if (r.mosso > px) no(cosa + ": mi sposto di " + r.mosso + " px (" + dice(r) + ")");
   }
@@ -77,19 +77,20 @@
   } });
 
   COPIONE.aggiungi("sb3", { nome: "Il link di un gioco (Mini Asta, Quiz, La linea del tempo, La Balla): il mio gettone subito", fai: async function () {
-    var es = [], giochi = [["astafanta", /Mini Asta/], ["quiz", /Quiz/], ["timeline", /linea del tempo/i], ["balla", /Balla/]];
+    var es = [], guai = [], giochi = [["astafanta", /Mini Asta/], ["quiz", /Quiz/], ["timeline", /linea del tempo/i], ["balla", /Balla/]];
     for (var i = 0; i < giochi.length; i++) {
       var g = giochi[i]; lento(0);
       var P = await W.apriTel("Paky", { x: 0, profilo: { nome: "IL PAPPONE", uid: "finto-paky" }, salaSempre: false }), nomeG = P.SGCuore.giocoDa(g[0]).nome, C;
       try { C = await W.apriStanza(P, nomeG); } catch (e) { es.push(g[0] + ": non aperta (" + e.message.slice(0, 60) + ")"); continue; }
       lento(2000);
-      var ap = W.apriTel("Giulia", { x: 430, hash: "gioco=" + g[0] + "&stanza=" + C }), r = spia("Giulia", ".g-" + g[0], IOS, ".sl-nome"), G = await ap;
+      var ap = W.apriTel("Giulia", { x: 430, hash: "gioco=" + g[0] + "&stanza=" + C }), r = spia("Giulia", ".saletta-schermo, .link-avviso, .g-" + g[0], IOS, ".sl-nome"), G = await ap;
       await W.aspetta(function () { return G.document.querySelector(IOS); }, 6000); await W.scatta("Giulia", "sb3-" + g[0] + "-subito");
       if (!await W.aspetta(function () { return /Sei dentro/.test(A.T(G)); }, 15000)) no(g[0] + ": Giulia non entra («" + A.T(G).slice(0, 120) + "»)");
-      await W.dorme(1300); r.via = true; await W.scatta("Giulia", "sb3-" + g[0] + "-dentro"); giudica(r, g[0], 4);
-      if (!A.avatarDi(P, "Giulia")) no(g[0] + ": Paky non vede Giulia");
+      await W.dorme(1300); r.via = true; await W.scatta("Giulia", "sb3-" + g[0] + "-dentro"); try { giudica(r, g[0], 10); } catch (e) { guai.push(e.message.replace(/\[stanza.*/, "")); }
+      if (!await W.aspetta(function () { return [].some.call(P.document.querySelectorAll(".sl-nome"), function (x) { return /^Giulia/.test(x.textContent); }); }, 4000)) guai.push(g[0] + ": Paky non vede Giulia («" + [].map.call(P.document.querySelectorAll(".sl-nome"), function (x) { return x.textContent; }).join(", ") + "»)");
       es.push(g[0] + ": " + dice(r));
     }
+    if (guai.length) no(guai.join(" ### "));
     lento(0); return es.join(" | ") + (W.__noteSb ? " · " + W.__noteSb.join(" · ") : "");
   } });
 

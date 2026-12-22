@@ -2661,11 +2661,11 @@
       mostra: function (s, vera) {
         vera = vera === MOSTRA_VERA;
         if (!viva()) return;
-        // 👤 (v678) entro nella stanza di un amico: subito la saletta col mio gettone, invece di «Collegamento in corso…» (vedi anteprimaSaletta)
+        // 👤 (v680) entro nella stanza di un amico: subito la saletta col mio gettone, invece di «Collegamento in corso…» (vedi anteprimaSaletta)
         if (lp.stanza && !lp.guarda && !vera && !(salaCtx && salaCtx.tabellone)) {
           var nA = tavolo.nomeProfilo();
           if (nA && cuore.anteprimaSaletta(s, function () {
-            return tavolo.lobby({ host: false, anteprima: true, codice: lp.stanza, giocatori: [{ id: "__io", nome: nA, omino: tavolo.mioOmino(nA), tu: true }], attesa: "Un attimo…", onEsci: function () { tavolo.esci(); } });
+            return tavolo.lobby({ host: false, anteprima: true, codice: lp.stanza, giocatori: [{ id: "__io", nome: nA, omino: tavolo.mioOmino(nA), tu: true, grado: cuore.allenatori && cuore.allenatori.perJoin ? cuore.allenatori.perJoin(g.id) : null }], attesa: "Un attimo…", onEsci: function () { tavolo.esci(); } });
           }, function () { if (viva()) tavolo.mostra(s, MOSTRA_VERA); })) return;
         }
         // (🌙 una schermata del gioco: mostra() non le dà il vestito dell'app, tranne nei giochi convertiti (tema: "oro") o se il gioco l'ha già fatta .oro)
@@ -2886,7 +2886,7 @@
         if (P.riserva) cuore.fermaRiserva(P.riserva);
         lasciaPartita();   // da qui il gioco non disegna più (un suo timer rimasto acceso non copre la Sala o la home)
         (salaCtx ? salaCtx.esci : tornaHome)();   // entrato da un edificio della città: si torna lì
-        // (21 dic 2026, v678) uscendo da un gioco la schermata c'è SUBITO, senza sfumare dal nero (lo schermo restava scuro) e con le copertine già pronte
+        // (21 dic 2026, v680) uscendo da un gioco la schermata c'è SUBITO, senza sfumare dal nero (lo schermo restava scuro) e con le copertine già pronte
         var sU = app.lastElementChild; if (sU && sU.classList && sU.classList.contains("schermata") && !sU._gioco) { sU.classList.add("gia-qui"); [].slice.call(sU.querySelectorAll("img[loading=lazy]"), 0, 10).forEach(function (im) { im.loading = "eager"; im.decoding = "sync"; }); }
       }
     };

@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 679,
+    v: 681,
     data: "22 dicembre 2026",
     titolo: "🏆 Mini Asta: punti da allenatore anche contro gli amici",
     descrizione: [
@@ -20,7 +20,7 @@ window.SG_NOVITA = [
     ]
   },
   {
-    v: 678,
+    v: 680,
     data: "22 dicembre 2026",
     titolo: "👤 Il tuo nome c'è subito",
     descrizione: [
@@ -29,6 +29,25 @@ window.SG_NOVITA = [
       "La prima schermata di chi arriva è più ordinata: «Come ti chiami?» sta su una riga anche sui telefoni piccoli.",
       "Negli scambi i nomi lunghi dei calciatori si leggono interi, sul podio niente si copre più e, a rosa piena, l'asta ti dice che la tua rosa è completa.",
       "Quando esci da un gioco torni ai giochi subito, senza lo schermo scuro."
+    ]
+  },
+  {
+    v: 679,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: scritte intere e niente che si copre",
+    descrizione: [
+      "Durante l’asta le scritte in alto si leggono intere, e l’avviso «Ultimo duello» compare sopra senza più spostare il tabellone.",
+      "Nella giornata i nomi dei calciatori non finiscono più uno sull’altro, e «FUORIGIOCO?» non copre più i giocatori.",
+      "La squadra in trasferta ha la stessa maglia bianca sul tabellone e in campo, e il portiere tiene la stessa maglia per tutta la partita."
+    ]
+  },
+  {
+    v: 678,
+    data: "22 dicembre 2026",
+    titolo: "⚽ Mini Asta: simboli tutti alti uguale",
+    descrizione: [
+      "Gol, porta inviolata, cartellini, assist e tutti gli altri simboli di bonus e malus ora hanno la stessa altezza, stanno sulla stessa linea e hanno lo stesso spazio in mezzo: accanto ai nomi, nelle pagelle, nelle rose, sul podio e nell’album.",
+      "Immagini nuove anche per la scarpetta di chi ha un calciatore in campo, la corona di chi è primo e il lucchetto della busta chiusa."
     ]
   },
   {
