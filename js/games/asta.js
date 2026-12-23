@@ -6651,7 +6651,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return R.gk != null && primi.length === 1 && p != null && w.id !== p && R.gr[p] ? R.gr[p].r.nome : "";
   }
   // la barra sopra il campo: il minuto e la partita del momento (o una scritta)
-  function orologio(R, m, proprio) { if (!proprio) { m = Math.max(m, R.minMax || 0); R.minMax = m; } R.barMin.textContent = minTxt(m); if (R.lineaF && !proprio) R.lineaF.style.transform = "scaleX(" + Math.min(1, m / 95).toFixed(3) + ")"; }   // (proprio: il gol della giornata, che torna indietro apposta)
+  function orologio(R, m, proprio) { if (!proprio) { m = Math.max(m, R.minMax || 0); R.minMax = m; } var mt = minTxt(m), largo = mt.length !== R.barMin.textContent.length; R.barMin.textContent = mt; if (largo) strettaBarra(R); if (R.lineaF && !proprio) R.lineaF.style.transform = "scaleX(" + Math.min(1, m / 95).toFixed(3) + ")"; }   // (proprio: il gol della giornata, che torna indietro apposta; largo: «90'+3» prende più posto di «81'» e le squadre si rimisurano, 23 dic 2026)
   // ⏱️ nella Zona Cesarini il minuto corre fino a quello del momento (76', 77', 78'…), come un cronometro (passi del piano: uguale su tutti)
   function orologioCorre(R, m) {
     var da = Math.round(R.minMax || 0), a = Math.round(m);
