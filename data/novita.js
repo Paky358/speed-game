@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 737,
+    data: "23 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 244 coppie di parole",
+    descrizione: [
+      "Le coppie ora sono 2.835: ancora più serate senza parole ripetute.",
+      "Il tema 🛍️ Marche e negozi cresce di quasi la metà.",
+      "Tante scene in cui ti riconosci: «Capello nel piatto» o «Moscerino nel bicchiere»?"
+    ]
+  },
+  {
     v: 736,
     data: "23 dicembre 2026",
     titolo: "🎨 I giochi hanno le loro immagini",
