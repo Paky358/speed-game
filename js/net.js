@@ -414,7 +414,8 @@
           }
           // (stanza vuota davvero: né foto né "host sparito" trattenuti = qualcuno l'ha chiusa apposta. Chi riprende una
           // partita lo sa con cb.onVuota: se torna false non pubblico niente, la partita è finita senza di me)
-          if (vuota && cb.onVuota) { var va = true; try { va = cb.onVuota() !== false; } catch (e) {} if (!va) { ceduto = true; return; } }
+          // (23 dic 2026: se su un altro ufficio sto già parlando la stanza è viva: questo è vuoto solo perché la partita qui non era arrivata)
+          if (vuota && cb.onVuota && !U.some(function (x) { return x !== u && x.pronto && puoParlare(x); })) { var va = true; try { va = cb.onVuota() !== false; } catch (e) {} if (!va) { ceduto = true; return; } }
           if (chiusa) return;
           tutti.forEach(function (x) { if (su(x)) parla(x, x === u && x.client === c); });
         };

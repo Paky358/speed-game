@@ -1058,6 +1058,8 @@
     ".st-sq-campo .st-slot span{padding:0 4px;border-width:1px;border-radius:5px;}",
     // (ripasso del 12 nov 2026: sul telefono piccolo i nomi erano di 3-4 lettere e le maglie si coprivano) campetto basso: ogni calciatore è la sua
     // targhetta col prezzo davanti, larga quasi metà campetto; il posto vuoto resta il cerchio tratteggiato
+    "@media (max-height:700px){.as-costruisci p.as-msg{margin:0;}}",
+    ".st-gr-carte.basso .st-sq-campo.tre .st-slot span{line-height:1.12;}",   // (vedi disponiCampo: tre file nei campetti bassissimi)
     ".st-gr-carte.basso .st-slot:not(.vuoto){width:48%;}.st-gr-carte.basso .st-slot:not(.vuoto) .st-slot-fig{display:none;}",
     ".st-gr-carte.basso .st-slot span{font-size:.64rem;padding:0 4px 0 2px;line-height:1.35;margin-top:0;}.st-gr-carte.basso .st-slot.vuoto span{display:none;}.st-gr-carte.basso .st-slot span[data-p]::before{content:attr(data-p);display:inline-block;margin-right:3px;padding:0 3px;border-radius:4px;background:rgba(10,14,30,.86);color:#ffe066;}",
     ".st-sq.guida{background:linear-gradient(180deg,rgba(255,212,59,.42),rgba(6,12,30,.82) 34%);box-shadow:inset 0 0 0 2.5px #ffd43b,0 0 16px rgba(255,212,59,.5);}",
@@ -1214,6 +1216,7 @@
     ".st-pag:not(.on),.st-pag:not(.on) *{pointer-events:none!important;}",   // (le pagelle nascoste non prendono i tocchi)
     // (ripasso del 12 nov 2026: il foglio delle regole era lungo tre schermi) le scelte a due nel ⚙️, una accanto all'altra
     // 🔄 il mercato degli scambi (13 nov 2026)
+    ".sc-merc.sc-loc .sc-corpo{flex:1 0 auto;}",
     ".sc-merc .contenuto{display:flex;flex-direction:column;gap:10px;min-height:0;}.sc-corpo{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;}",
     ".sc-testa.senza-tit>b{display:none;}.sc-testa>b,.sc-testa .sc-tempo{flex:none;white-space:nowrap;}.sc-testa .mc-capo{display:flex;gap:6px;min-width:0;}.sc-testa .mc-capo .mc-mini{flex:none;white-space:nowrap;}",
     ".sc-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.15rem;font-weight:900;}.sc-tempo{padding:3px 11px;border-radius:12px;background:rgba(255,255,255,.1);font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums;}.sc-tempo.poco{background:#e0225a;color:#fff;}",
@@ -4092,6 +4095,10 @@
   var FILA_M = 2;   // (lo spazio minimo tra la riga di metà campo e un posto, in px)
   function disponiCampo(campo, nodi, alto) {
     var w = campo.clientWidth, h = campo.clientHeight; if (!w || !h || !nodi || nodi.length !== POSTI_M.length) return;
+    // 🔤 (23 dic 2026) campetto bassissimo (in 7-12 sullo stesso telefono, schermo piccolo): 4 file di nomi non ci stanno e si coprivano. Solo lì
+    // sono 3: attaccante, centrocampisti, difensore e portiere affiancati
+    var tre = h < 52 && !!campo.closest(".basso"); if (campo.classList.contains("tre") !== tre) campo.classList.toggle("tre", tre);
+    if (tre) { [[50, 17.5], [25, 50], [75, 50], [25, 82.5], [75, 82.5]].forEach(function (p, i) { nodi[i].style.left = p[0] + "%"; nodi[i].style.top = p[1] + "%"; }); return; }
     var G = window.SGAstaArte && SGAstaArte.campoGeo ? SGAstaArte.campoGeo(Math.round(w / h * 20) / 20) : { sx: 250 / 68, sy: 2.62 };
     var cx = w / 2, ym = h / 2, rx = 9.75 * G.sx / 300 * w, ry = 9.75 * G.sy / 300 * h, M = FILA_M, basso = !!campo.closest(".basso");
     var forme = nodi.map(function (n) {   // i pezzi del posto rispetto al suo centro: [sinistra, sopra, destra, sotto]
@@ -15118,7 +15125,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var s = t.schermata({});
     // (ripasso del 12 nov 2026: sul telefono piccolo «Comincia l'asta» finiva sotto il bordo) la schermata è alta quanto lo schermo, le spiegazioni
     // (più corte) scorrono e il tasto resta sempre in fondo
-    s.style.height = "var(--alt, 100dvh)"; s._contenuto.style.cssText = "min-height:0;overflow-y:auto;display:flex;flex-direction:column;";
+    // (23 dic 2026: coi testi lunghi, in 2 a 360x640, la schermata cresceva lo stesso e il tasto usciva sotto: prima-fissa la tiene ferma)
+    s.classList.add("prima-fissa", "as-costruisci"); s._contenuto.style.cssText = "display:flex;flex-direction:column;";
     var scopre = ovrAcceso() ? "si scopre l'overall dei calciatori" : "si scoprono le quotazioni vere";
     s._contenuto.appendChild(el("div", { style: "margin:auto 0;display:flex;flex-direction:column;text-align:center;gap:12px;padding:4px 0" }, [
       el("div", { style: "font-size:3.2rem;line-height:1", text: "⚽" }),
@@ -15830,7 +15838,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function scambiLocale(t, st) {
     var el = t.el, L = { a: null, b: null, da: [], db: [] };
     st.scambiFatto = true;
-    var s = t.schermata({ chiara: true }); s.classList.add("sc-merc");
+    var s = t.schermata({ chiara: true }); s.classList.add("sc-merc", "prima-fissa", "sc-loc");   // (23 dic 2026: in 12 «Fine scambi» finiva sotto lo schermo: scorre solo la lista)
     s._contenuto.appendChild(el("div", { class: "sc-testa" }, [ el("b", { text: "🔄 Scambi a fine asta" }) ]));
     var corpo = el("div", { class: "sc-corpo" }); s._contenuto.appendChild(corpo);
     var M = { t: t, s: s, corpo: corpo, tavN: null };

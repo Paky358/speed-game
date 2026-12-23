@@ -9,6 +9,35 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 722,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta: la partita non si ferma più",
+    descrizione: [
+      "Trova la partita: se chi tiene il tavolo ricarica la pagina o sparisce durante la giornata, la partita va avanti per tutti fino al podio. Prima l'altro giocatore poteva finire nella schermata iniziale.",
+      "Su questo telefono, in tanti e su uno schermo piccolo: i nomi dei calciatori nei campetti non si coprono più e «Fine scambi» è sempre a portata di dito.",
+      "Su questo telefono, in 2: il tasto «Comincia l'asta» si vede intero e a fine partita i nomi lunghi non si spezzano più in tre righe."
+    ]
+  },
+  {
+    v: 721,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz: più di 700 altre domande nuove",
+    descrizione: [
+      "Tante in più in tutte le categorie: anni 80, 90 e 2000, calcio, serie TV, videogiochi, musica italiana, cucina, miti e fiabe, moda, patente e leggi di tutti i giorni.",
+      "In tutto ora sono quasi 7.700, in 31 categorie."
+    ]
+  },
+  {
+    v: 720,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz: quasi 1.000 domande nuove",
+    descrizione: [
+      "Due categorie nuove: 📲 Internet e social (app, meme, emoji, gergo) e 🛒 Marche e pubblicità (slogan, mascotte, loghi, spot).",
+      "Domande nuove in tutte le altre: serie TV e film, tormentoni e Sanremo, Serie A, videogiochi, cartoni, cucina, viaggi, leggi di tutti i giorni.",
+      "In tutto ora sono quasi 7.000, in 31 categorie."
+    ]
+  },
+  {
     v: 719,
     data: "23 dicembre 2026",
     titolo: "🏆 Fine partita: i nomi lunghi si leggono interi",
