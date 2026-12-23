@@ -3,7 +3,7 @@
 // SECONDO tiro; alla partenza si passava a quella del primo e portiere e tiratore cambiavano posto da un fotogramma all'altro.
 // Uso con Edge invisibile: prova.js --porta 8995 --carica preferiti/asta-rigore-ripetuto.js --prova rr1,rr1p
 //
-// rr1  Tutti i rigori di 80 giornate (segnati, parati, sbagliati; ogni parato anche «da ripetere»): la scena ferma sotto ogni scritta prima di un
+// rr1  Tutti i rigori di 600 giornate (segnati, parati, sbagliati; ogni parato anche «da ripetere»): la scena ferma sotto ogni scritta prima di un
 //      tiro è la stessa che parte subito dopo; nei rigori da ripetere si vedono due tiri diversi, il secondo dopo «🔁 SI RIPETE!».
 //      E la scena ferma non dice niente: le stesse scritte e gli stessi tempi fino al primo tiro in ogni esito.
 // rr1p La stessa prova col gioco di prima: deve trovare il salto, se no la prova non guarda.
@@ -34,7 +34,7 @@
       return l;
     }
     var primaTiro = {};
-    for (var g = 0; g < 80 && ko.length < 12; g++) {
+    for (var g = 0; g < 600 && ko.length < 12; g++) {
       var gl = rose([2, 4, 8][g % 3]), SA = {}, rr = F.cl(gl, SA, 1, null);
       F.lista(SA, rr, function (r) { return r.gio; }, false).forEach(function (x) {
         if (!x || !x.e || x.sp || !/^rig[PF]?$/.test(x.e.t)) return;
@@ -54,7 +54,7 @@
     return { ko: ko, conta: conta };
   }
   COPIONE.aggiungi("rr1", { nome: "Mini Asta, il rigore da ripetere: sotto «RIGORE!» c'è già la scena del primo tiro, il portiere non salta", fai: async function () {
-    var r = await giro(false); if (r.conta.rip < 10) no("pochi rigori guardati: " + JSON.stringify(r.conta));
+    var r = await giro(false); if (r.conta.rip < 30) no("pochi rigori guardati: " + JSON.stringify(r.conta));
     if (r.ko.length) no(r.ko.length + ": " + r.ko.slice(0, 5).join(" · "));
     return "rigori segnati " + r.conta.rig + ", parati " + r.conta.rigP + " (e gli stessi da ripetere " + r.conta.rip + "), sbagliati " + r.conta.rigF + ": nessun salto, stesse scritte e stessi tempi fino al primo tiro";
   } });

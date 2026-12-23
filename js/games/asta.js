@@ -3123,6 +3123,10 @@
   // (formato, anche quelle ricordate da prima, quando era un gioco solo), se no la tessera da cui si è partiti (t._formato)
   function formatoDi(t, im) { var f = im && im.formato; return f === "fanta" || f === "temi" ? f : (t && t._formato) || "temi"; }
 
+  // 🔁 (23 dic 2026) la partita da solo coi Bot ripresa dopo la ricarica; se quello che era salvato non va più bene: la prima schermata, mai fermi lì
+  function riprendiSola(t) {
+    try { hostFanta(t, true); } catch (e) { if (window.console) console.warn("Mini Asta: la partita salvata non si riapre", e); t.esci(); if (window.SGCuore && SGCuore.pillola) SGCuore.pillola("sola", "⌛ La partita che avevi lasciato non si può riaprire", "blu", 4500); }
+  }
   function avviaAsta(t) {
       pulisciCache();
       var formato = formatoDi(t, t.impostazioni);
@@ -3131,12 +3135,12 @@
       if (formato === "fanta") {
         var sgF = rs && rs.formato === "fanta" ? stagioneDi(rs) : stagioneNuova(t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
         if (t.impostazioni && t.impostazioni.modo === "trova") {   // 🔎 (in «Trova la partita» si gioca solo «Oggi»: la partita ripresa riprende)
-          if (rs && rs.formato === "fanta") return conStagione(t, null, function () { hostFanta(t, !!t.ripresa.sola, { ripreso: 1 }); });   // (🔁 sola: la partita coi soli Bot ripresa dopo la ricarica, senza rete)
+          if (rs && rs.formato === "fanta") return conStagione(t, null, function () { if (t.ripresa.sola) riprendiSola(t); else hostFanta(t, false, { ripreso: 1 }); });   // (🔁 sola: la partita coi soli Bot ripresa dopo la ricarica, senza rete)
           return trovaFanta(t);
         }
         return conStagione(t, sgF, function () {
           if (t.impostazioni && t.impostazioni.modo === "online") return hostFanta(t);
-          if (t.impostazioni && t.impostazioni.modo === "bot") return hostFanta(t, true);   // 🤖 (17 dic 2026, il proprietario: «Dammi la visuale che vedrei come se stessi giocando online») coi Bot la partita è quella online, senza rete
+          if (t.impostazioni && t.impostazioni.modo === "bot") return rs && t.ripresa.sola ? riprendiSola(t) : hostFanta(t, true);   // 🤖 (17 dic 2026, il proprietario: «Dammi la visuale che vedrei come se stessi giocando online») coi Bot la partita è quella online, senza rete
           return avviaFanta(t);
         });
       }
