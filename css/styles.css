@@ -1208,6 +1208,7 @@ button.am-riga:active{ transform:scale(.985); }
 .sl-elim-guarda{ margin-left:auto; border:0; border-radius:10px; padding:6px 10px; background:#ffe066; color:#2b2b33; font:inherit; font-size:.8rem; font-weight:900; cursor:pointer; }
 .tab-elim{ position:absolute; top:calc(6px + env(safe-area-inset-top)); right:max(6px, env(safe-area-inset-right)); z-index:30; min-height:34px; padding:4px 10px; border:0; border-radius:12px; background:rgba(0,0,0,.35); color:#fff; font:inherit; font-size:.9rem; font-weight:800; cursor:pointer; }
 .tab-elim.in-testa{ position:static; margin-left:auto; flex:0 0 auto; background:rgba(255,255,255,.12); }
+@media (max-width:390px){ :is(.pp-testa, .sc-fs) .tab-elim-tx{ display:none; } }   /* (telefono stretto: solo la coppa, se no copre il codice della Sala o spezza «Ha vinto Paky») */
 .guarda-riga{ text-align:center; font-size:.9rem; font-weight:800; opacity:.85; margin:0 0 2px; }
 .guarda-attesa{ text-align:center; font-size:1.05rem; margin-top:30vh; }
 .schermata.sc-piena > .tab-elim{ top:calc(48px + env(safe-area-inset-top)); }   /* Scopa: in alto a destra c'è la musica */
@@ -2185,6 +2186,15 @@ input, textarea, [contenteditable="true"]{ -webkit-user-select:text; user-select
 .tn-chips .modo-chip .mt{ font-size:.9rem; }
 .tn-nota{ margin:0; text-align:center; }
 @media (max-height:680px){ .tn-scelta{ min-height:64px; padding-top:8px; padding-bottom:8px; } .tn-testo small{ font-size:.78rem; } }
+/* con tre scelte (Scopa in 3, Calcio a Dischi) e le opzioni del torneo, su uno schermo corto finivano sotto i tasti */
+@media (max-height:760px){
+  .torneino-sc > .contenuto{ gap:8px; overflow-y:auto; margin:0 -4px; padding:2px 4px; }
+  .torneino-sc .tn-scelte{ flex:none; gap:7px; }
+  .torneino-sc .tn-scelta{ padding-top:5px; padding-bottom:5px; }
+  .torneino-sc .tn-opz{ flex:none; }
+  .torneino-sc .tn-opz .etichetta{ margin:4px 0 5px; }
+  .torneino-sc .piede{ margin-top:8px; }
+}
 /* nella saletta di un gioco a due: "🏆 Fate il torneino in 5" (host) */
 .sl-torneino{ width:100%; min-height:46px; padding:8px 14px; border:0; border-radius:16px; font-weight:900; font-size:1rem; color:#2b2b33;
   background:linear-gradient(135deg,#ffe066,#f59f00); box-shadow:0 4px 12px rgba(245,159,0,.3); }

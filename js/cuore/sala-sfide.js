@@ -107,7 +107,7 @@
     function rifai() {
       [cTre, cSq, cT, cS].filter(Boolean).forEach(function (c) { var si = c._id === scelta; c.classList.toggle("scelta", si); c.setAttribute("aria-pressed", si ? "true" : "false"); });
       if (opz) opz.hidden = scelta !== "torneino";
-      var tx = scelta === "tre" ? "Una partita sola, tutti e tre allo stesso tavolo." : scelta === "squadre" ? (n <= sqMax ? "Una partita sola, tutti insieme: nella saletta ognuno sceglie la squadra." : "Poi scegli chi gioca.") : scelta === "sfida" ? "Poi scegli i due che giocano." : T.coppie === "scelte" ? "Ognuno si siede dove e con chi vuole: poi parti tu." : (dispari ? (T.resto === "passa" ? "Siete dispari: uno a sorte passa il turno." : "Siete dispari: chi resta gioca col Bot. Se lo batte va avanti, se no va avanti il Bot!") : "Siete pari: giocano tutti subito.");
+      var tx = scelta === "tre" ? "Una partita sola, tutti e tre allo stesso tavolo." : scelta === "squadre" ? (n <= sqMax ? "Una partita sola, tutti insieme: nella saletta ognuno sceglie la squadra." : "Poi scegli chi gioca.") : scelta === "sfida" ? "Poi scegli i due che giocano." : T.coppie === "scelte" ? "Ognuno si siede dove e con chi vuole: poi parti tu." : (dispari ? (T.resto === "passa" ? "Siete dispari: uno a sorte passa il turno." : "Siete dispari: uno gioca col Bot.") : "Siete pari: giocano tutti subito.");
       if (nota.textContent !== tx) nota.textContent = tx;
       var tv = scelta === "tre" ? "▶ Si gioca in tre" : scelta === "squadre" ? (n <= sqMax ? "👥 Si gioca a squadre" : "👥 Scegli chi gioca") : scelta === "sfida" ? "🤺 Scegli chi gioca" : "⚔️ Via al torneo";
       if (via.textContent !== tv) via.textContent = tv;

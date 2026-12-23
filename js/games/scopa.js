@@ -883,15 +883,12 @@
       ".fs{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%;max-width:460px;margin:0 auto}",
       ".fs-testa,.fs-v,.fs-tot,.fs-strada{display:grid;grid-template-columns:var(--fs-s,44px) minmax(0,1fr) var(--fs-c,25%) var(--fs-c,25%);align-items:center;column-gap:8px}",
       ".fs-testa{flex:0 0 auto;padding:0 10px;font-size:.88rem;line-height:1.15}",
-      ".fs-testa b{text-align:center;font-weight:800;white-space:nowrap;overflow:hidden;font-size:var(--fs-tf,1em)}",
-      ".fs-testa.a-capo b{white-space:normal;overflow-wrap:normal}",
+      ".fs-testa{align-items:end}.fs-testa b{justify-self:center;width:max-content;text-align:center;font-weight:800;white-space:pre;font-size:var(--fs-tf,1em)}",   // (i nomi mai spezzati: il posto lo dà sistemaNomi)
+      ".fs-testa.scala .c1{align-self:start;margin-bottom:1.25em}",   // (in tre con due nomi lunghi: quello di mezzo sta una riga più su)
       ".fs .c0{color:#8ce99a}.fs .c1{color:#ffa8a8}.fs .c2{color:#a5d8ff}",
-      ".fs-testa.fuori b{overflow:visible;width:min-content;text-align:center}.fs-testa.fuori .c0{justify-self:end}.fs-testa.fuori .c1{justify-self:start}",   // (un nome lungo senza spazi: esce dalla sua colonna, ai lati c'è posto)
       ".schermata.sc-fs.fine-piede-giu>.piede{position:static;background:none;box-shadow:none}",   // (niente rettangolo scuro dietro i tasti: qui la schermata è già alta giusta)
-      // in tre (la Scopa ognuno per sé): tre colonne, la terza azzurra; un nome lunghissimo va a capo
+      // in tre (la Scopa ognuno per sé): tre colonne, la terza azzurra
       ".fs-tre .fs-testa,.fs-tre .fs-v,.fs-tre .fs-tot,.fs-tre .fs-strada{grid-template-columns:var(--fs-s,40px) minmax(0,1fr) repeat(3,var(--fs-c,18%));column-gap:5px}",
-      ".fs-tre .fs-testa b{display:flex;justify-content:center;overflow:visible}",   // (un nome lungo esce ai due lati, se i vicini lasciano posto)
-      ".fs-tre .fs-testa.a-capo b{display:block;overflow-wrap:anywhere}",
       ".fs-tre .fs-n{padding-left:5px}",
       ".fs-tre .fs-x em{margin-left:3px;padding:1px 5px}",
       ".fs-v.su2.vista{background:rgba(20,38,62,.62);box-shadow:inset 0 0 0 1.5px rgba(116,192,252,.8),0 0 16px rgba(116,192,252,.2),0 4px 12px rgba(0,0,0,.3)}",
@@ -1014,7 +1011,7 @@
       ".sc-pf-sc{height:20px;border-radius:999px;background:var(--n-carte);color:#05281a;font-size:.72rem;font-weight:900;display:inline-flex;align-items:center;padding:0 7px;box-shadow:0 2px 4px rgba(0,0,0,.45)}",
       ".sc-pf-sc[hidden],.sc-pf-n[hidden]{display:none}",
       ".sc-pf-et{font-size:.66rem;font-weight:900;letter-spacing:.08em;color:rgba(255,255,255,.62)}",
-      ".sc-pf-mu.sx .sc-pf-et{position:absolute;left:24px;bottom:100%;margin-bottom:2px}",   // (in basso «NOI» sta sopra il mazzetto: accanto, con le scope, toccava «Mazzo 24»)
+      ".sc-pf-mu.sx .sc-pf-et{position:absolute;left:24px;bottom:100%;margin-bottom:6px}",   // (in basso «NOI» sta sopra il mazzetto: accanto, con le scope, toccava «Mazzo 24»)
       // la riga sopra la mano: «Mazzo 30» (e «Tocca a te!» a destra)
       ".sc-pf-linea{position:absolute;left:0;right:0;height:24px;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}",
       ".sc-pf .sc-pf-linea .sc-mazzino{background:none;border:0;box-shadow:none;padding:0;color:rgba(255,255,255,.72);font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;gap:6px}",
@@ -2719,7 +2716,7 @@
   function fineSmazzata(el, d) {
     var n = d.voci.length, prima = d.tot.map(function (x, i) { return x - d.mano[i]; }), chi = d.nomi.map(function (x, i) { return i; }), tre = chi.length === 3;
     var box = el("div", { class: "fs" + (tre ? " fs-tre" : "") });
-    var nomiT = chi.map(function (i) { return el("b", { class: "c" + i, text: String(d.nomi[i]).replace(/ e /g, " e\u00a0") }); });
+    var nomiT = chi.map(function (i) { return el("b", { class: "c" + i, text: String(d.nomi[i]) }); });
     var testa = el("div", { class: "fs-testa" }, [el("span"), el("span")].concat(nomiT));
     var voci = el("div", { class: "fs-voci" }), righe = [];
     d.voci.forEach(function (v) {
@@ -2785,28 +2782,41 @@
         var giu = sch ? [].slice.call(sch.querySelectorAll(".sp-storico, .fs-sotto")).filter(function (x) { return x.style.display !== "none"; }) : [];
         if (giu.length) { giu[giu.length - 1].style.display = "none"; return misura(); }
       }
-      var h = Math.max(30, Math.min(tre ? 50 : 64, giusta)), sim = Math.min(Math.round(h * 0.95), tre ? 44 : 56), col = tre ? 18 : 25, fnt = 1.02, tf = 1;
-      function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); }
+      var h = Math.max(30, Math.min(tre ? 50 : 64, giusta)), sim = Math.min(Math.round(h * 0.95), tre ? 44 : 56), col = tre ? 18 : 25, fnt = 1.02;
+      function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); }
       function lunga(e) { return e.scrollWidth > e.clientWidth + 1; }
-      testa.classList.remove("a-capo"); testa.classList.remove("fuori"); testa.style.transform = ""; metti();
+      metti();
       for (var g = 0; g < 14 && righe.some(function (r) { return lunga(r.children[1]); }); g++) {
         if (sim > 34) sim -= 6; else if (col > (tre ? 17 : 21)) col -= 1; else if (fnt > 0.8) fnt -= 0.04; else break;
         metti();
       }
-      function stretti() {   // (in tre: due nomi che si toccano, o l'ultimo che esce dal riquadro)
-        var q = nomiT.map(function (b) { var g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect(); });
-        return q[1].left - q[0].right < 6 || q[2].left - q[1].right < 6 || q[2].right > box.getBoundingClientRect().right;
+      sistemaNomi();
+    }
+    // i nomi in testa alle colonne: sempre interi, sopra i loro numeri. Se due si toccano si scostano (mai fuori dal riquadro); una
+    // coppia si divide su due righe tra un nome e l'altro; in tre, se scostarli li porta via dai numeri, quello di mezzo sale di una riga
+    function sistemaNomi() {
+      function scrivi(aCapo) { nomiT.forEach(function (b, i) { var x = String(d.nomi[i]), t = aCapo && !tre ? x.replace(/ e (?=\S)/, "\ne ") : x; if (b.textContent !== t) b.textContent = t; }); }
+      function prova(tf, scala, forza) {
+        box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); testa.classList.toggle("scala", !!scala);
+        nomiT.forEach(function (b) { b.style.transform = ""; });
+        var R = box.getBoundingClientRect(), z = R.width / (box.offsetWidth || R.width) || 1;   // (lo zoom della schermata, se c'è)
+        var q = nomiT.map(function (b) { var g = b.getBoundingClientRect(); return { a: (g.left - R.left) / z, w: g.width / z, x: 0 }; }), W = R.width / z;
+        (scala ? [[0, 2], [1]] : [chi]).forEach(function (fila) {
+          var dx = W; fila.slice().reverse().forEach(function (k) { q[k].x = Math.min(q[k].a, dx - q[k].w); dx = q[k].x - 8; });
+          var sx = 0; fila.forEach(function (k) { q[k].x = Math.max(q[k].x, sx); sx = q[k].x + q[k].w + 8; });
+        });
+        var ult = q[q.length - 1], ok = ult.x + ult.w <= W + 1 && q.every(function (k) { return forza || Math.abs(k.x - k.a) <= Math.max(6, k.w * 0.25); });
+        if (ok) nomiT.forEach(function (b, k) { var m = q[k].x - q[k].a; if (Math.abs(m) > 0.5) b.style.transform = "translateX(" + m.toFixed(1) + "px)"; });
+        return ok;
       }
-      function nonVa() { return tre ? stretti() : nomiT.some(lunga); }
-      for (g = 0; g < 4 && nonVa(); g++) { tf -= 0.05; metti(); }   // (al massimo un po' più piccoli, poi a capo)
-      if (nonVa()) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
-      if (!tre && nomiT.some(lunga)) {   // (22 dic 2026: «Mariagiovanna» sul telefono piccolo finiva tagliato: niente spazi dove andare a capo)
-        testa.classList.add("fuori");
-        var esce = nomiT[1].offsetLeft + nomiT[1].offsetWidth - (box.offsetLeft + box.clientWidth);
-        if (esce > 0) testa.style.transform = "translateX(" + (-Math.ceil(esce)) + "px)";
-      }
+      scrivi(false);
+      if (prova(1) || prova(0.9)) return;
+      scrivi(true);
+      if (!tre && (prova(1) || prova(0.9))) return;
+      for (var tf = 1; tf > 0.55; tf -= 0.1) if (prova(tf, tre, true)) return;
     }
     requestAnimationFrame(function () { misura(); requestAnimationFrame(misura); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(misura);   // (il carattere vero può arrivare dopo)
     // (quello che arriva dopo sopra i tasti toglie altezza: si rimisura)
     if (window.ResizeObserver) { var alto = 0; new ResizeObserver(function () { if (box.clientHeight !== alto) { alto = box.clientHeight; requestAnimationFrame(misura); } }).observe(box); }
     window.addEventListener("resize", function rz() { if (!box.isConnected) { window.removeEventListener("resize", rz); return; } misura(); });
@@ -2870,6 +2880,13 @@
         if (fine && cb.spettatore) s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
         if (!fine && !vm.bot && t.contoAvanti) t.contoAvanti(pg, 12, null, kConto);   // (la partita col Bot va avanti quando tocca chi gioca)
       }
+    } else if (fine && t.eliminazione) {   // nel torneo: chi vince va avanti (niente «Nuova partita»); se è pari si rigioca, da soli dopo 12 secondi
+      if (!pari) nota("Tra poco si torna al tabellone…");
+      else if (cb.sonoHost || cb.locale) {
+        var bR = el("button", { class: "btn btn-primario", text: "Pareggio: si rigioca ▶", onclick: function () { cb.onNuova(); } });
+        s._piede.appendChild(bR);
+        if (t.contoAvanti) t.contoAvanti(bR, 12, cb.onNuova, kConto + "|pari");
+      } else nota("Pareggio: si rigioca!");
     } else if (fine) {
       // online: i tasti di fine uguali per tutti, se li disegna il core (se no quelli di sempre)
       if (!(!cb.locale && t.tastiFine && t.tastiFine(s._piede, { host: !!cb.sonoHost, nuova: cb.sonoHost ? cb.onSaletta : null, esci: cb.onEsci }))) {
@@ -2985,6 +3002,7 @@
     C.mostraAvviso = function () { applicaAvviso(C); };
     // si esce: niente più disegni, attese o musica (anche se un'attesa vecchia scatta dopo)
     C.esci = function () {
+      if (C._esito) C._esito();   // (esce durante il conto: il risultato parte lo stesso)
       C.uscito = true;
       if (C._pend) { clearTimeout(C._pend); C._pend = null; }
       clearTimeout(C._invT);
@@ -3085,6 +3103,8 @@
   function segnoTempo(C, tp, o) {
     if (!ST || ST.C !== C) ST = { C: C, n: tp && tp.u ? tp.u.n : 0, riga: null, finoRiga: 0 };
     ST.tp = tp || null; ST.t0 = Date.now(); ST.o = o || {};
+    // ho appena toccato per tornare e per chi tiene la partita dormo ancora: il mio «sono qui» si è perso, lo ridico
+    if (tp && tp.dorme && !ST.o.guarda && ST.o.qui && Date.now() - (ST.tocco || 0) < 10000) { tp.dorme = false; var q = ST.o.qui; setTimeout(q, 0); }
     var u = tp && tp.u;
     if (u && u.n !== ST.n) {
       ST.n = u.n; ST.finoRiga = Date.now() + 4200;
@@ -3116,7 +3136,7 @@
   }
   document.addEventListener("pointerdown", function () {   // il Bot giocava per me: un tocco qualunque e torno a giocare io
     if (!ST || !ST.tp || !ST.tp.dorme || !ST.o.qui || ST.o.guarda || !document.querySelector(".sc-pf-linea, .sc-mensola1")) return;
-    ST.tp.dorme = false; ST.o.qui(); stTic();
+    ST.tocco = Date.now(); ST.tp.dorme = false; ST.o.qui(); stTic();
   }, true);
 
   // =====================================================================
@@ -4477,7 +4497,7 @@
       },
       onMossa: function (id, presa) { mossaUmano(id, presa); },
       onAvanti: function () { if (M.st.fase !== "fineround") return; M.prossimoRound(); aggiorna(); seTuraBot(); },
-      onNuova: function () { M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), altro(M.st.primoPartita)); aggiorna(); seTuraBot(); },   // nella partita dopo comincia l'altro
+      onNuova: function () { if (C._esito) C._esito(); M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), altro(M.st.primoPartita)); aggiorna(); seTuraBot(); },   // nella partita dopo comincia l'altro
       onEsci: function () { C.esci(); clearTimeout(botT); t.esci(); }
     });
     var omini = { A: mioAvatar(nomi.A), B: ilBot.omino || AVATAR_BOT };
@@ -4491,7 +4511,9 @@
       if (!detto && t.risultato) {
         detto = true;
         var a = M.st.punti.A, b = M.st.punti.B;
-        t.risultato(a >= b ? [{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: a === b ? 1 : 2, bot: true }] : [{ nome: nomi.B, pos: 1, bot: true }, { nome: nomi.A, pos: 2 }]);   // (la riga del Bot: bot: true)
+        var cl = a >= b ? [{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: a === b ? 1 : 2, bot: true }] : [{ nome: nomi.B, pos: 1, bot: true }, { nome: nomi.A, pos: 2 }], m0 = M;   // (la riga del Bot: bot: true)
+        if (t.eliminazione) dopoIlConto(C, function () { return !C.uscito && M === m0 && M.st.fase === "fine"; }, RIEPILOGO_TORNEO, function () { t.risultato(cl); });
+        else t.risultato(cl);
       }
     }
     window.__SCOPAloc = { M: function () { return M; }, aggiorna: aggiorna };   // (per le prove) la partita col Bot su questo telefono
@@ -4515,6 +4537,21 @@
     aggiorna();
     seTuraBot(); // se comincia il bot
   }
+
+  // il risultato alla Sala (torneo, «Chi vince resta», una sfida) parte quando il conto è finito e c'è il riepilogo: mandato subito, dopo
+  // 2-3 secondi la Sala portava tutti sul tabellone col vincitore, a conto appena cominciato. extra = quanto resta lì il riepilogo
+  function dopoIlConto(C, vivo, extra, fn) {
+    var t0 = Date.now(), visto = 0;
+    var iv = setInterval(function () {
+      if (!vivo()) { clearInterval(iv); document.removeEventListener("visibilitychange", via); C._esito = null; return; }
+      if (!visto && document.querySelector(".fs-voci") && !document.querySelector(".sc-cm")) visto = Date.now();
+      if ((visto && Date.now() - visto >= extra) || Date.now() - t0 > 45000) C._esito();
+    }, 200);
+    function via() { if (document.hidden && C._esito) C._esito(); }   // (questo telefono va in tasca: il risultato non resta fermo qui)
+    document.addEventListener("visibilitychange", via);
+    C._esito = function () { clearInterval(iv); document.removeEventListener("visibilitychange", via); C._esito = null; fn(); };
+  }
+  var RIEPILOGO_TORNEO = 3500;   // (poi il torneo aspetta altri 2,5 secondi prima di tornare al tabellone)
 
   // ---------- ONLINE : host = A, ospite = B ----------
   // R = la stanza condivisa con la Scopa in tre (vedi presaHost; senza, se ne apre una sua)
@@ -4554,7 +4591,7 @@
       onAvantiDaSolo: function () { if (!C.avviso) avanti(); },
       // 🧮 il conto a fine mano: un tocco dell'host lo fa correre anche sul telefono dell'altro
       onConto: function () { if (M && (M.st.fase === "fineround" || M.st.fase === "fine") && M.st.contoVia !== M.st.nRound) { M.st.contoVia = M.st.nRound; bcast(); } },
-      onNuova: function () { if (!M) return; M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), altro(M.st.primoPartita)); bcast(); },   // nella partita dopo comincia l'altro
+      onNuova: function () { if (!M) return; if (C._esito) C._esito(); M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), altro(M.st.primoPartita)); bcast(); },   // nella partita dopo comincia l'altro
       onSaletta: function () { allaSaletta(); },
       onEsci: function () { ricorda(null); C.esci(); if (rete) rete.chiudi(); t.esci(); }
     });
@@ -4588,7 +4625,8 @@
       else if (!detto && t.risultato) {   // per il torneo online: chi è arrivato prima al traguardo
         detto = true;
         var a = M.st.punti.A, b = M.st.punti.B;
-        t.risultato(a >= b ? [{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: a === b ? 1 : 2 }] : [{ nome: nomi.B, pos: 1 }, { nome: nomi.A, pos: 2 }]);
+        var cl = a >= b ? [{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: a === b ? 1 : 2 }] : [{ nome: nomi.B, pos: 1 }, { nome: nomi.A, pos: 2 }], m0 = M;
+        dopoIlConto(C, function () { return !C.uscito && M === m0 && M.st.fase === "fine"; }, t.eliminazione ? RIEPILOGO_TORNEO : 0, function () { t.risultato(cl); });
       }
       // (finita la smazzata, la prossima parte da sola: il conto è sul tasto "Continua ▶", vedi renderFine)
     }
@@ -4620,6 +4658,7 @@
     function sveglia(s) { if (M && orol.sveglia(s)) bcast(); }
     // l'avversario se n'è andato e l'host chiude: si torna in sala (chi abbandona perde a tavolino)
     function chiudiPartita() {
+      if (C._esito) C._esito();
       if (M && M.st.fase !== "fine" && !detto && t.risultato) { detto = true; t.risultato([{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: 2 }]); }
       M = null; avvId = null; avvVia = false; nomi.B = "Avversario"; omini.B = null; C.avviso = null; C.vm = null;
       aggiornaLobby();
