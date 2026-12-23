@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 716,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta: nomi interi e partita solo tua",
+    descrizione: [
+      "🔤 Sui telefoni piccoli i nomi dei calciatori in campo si leggono interi, e nella giornata i nomi in alto non escono più dal riquadro.",
+      "🔁 La partita coi Bot lasciata a metà la ritrovi solo tu: se sul telefono entra un altro profilo non gli compare.",
+      "👤 Se giochi da ospite e salvi il profilo a metà partita, la ritrovi lo stesso, col nome nuovo.",
+      "🏆 Ricaricando poco prima del podio con la rete lenta i trofei non si perdono più."
+    ]
+  },
+  {
     v: 715,
     data: "23 dicembre 2026",
     titolo: "📖 L'Asta: storie più varie",
