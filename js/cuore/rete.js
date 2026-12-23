@@ -598,9 +598,8 @@
     // (solo se avevo già mandato una foto: prima della prima foto la stanza vuota l'ho pulita io)
     cb.onVuota = function () {
       if (P.salaCtx || RS.ceduto || !(P.ripresa || RS.ultFoto)) return true;
-      // 🔁 (23 dic 2026) sto prendendo ADESSO il posto di chi è sparito (ho la sua copia, se avesse chiuso apposta l'avrei saputo): la stanza sembra
-      // vuota solo perché la foto non è ancora arrivata (nella giornata della Mini Asta è pesante). Si va avanti: prima chi subentrava finiva in home
-      // e la partita si fermava per tutti
+      // 🔁 (23 dic 2026) sto prendendo ADESSO il posto di chi è sparito (ho la sua copia, se avesse chiuso apposta l'avrei saputo): se sembra
+      // vuota è un ufficio postale dove la partita non era arrivata. Si va avanti: prima chi subentrava finiva in home e la partita si fermava per tutti
       if (P.ripresa && P.ripresa.daRiserva && Date.now() - RS.nata < 15000) return true;
       RS.ceduto = true; fermaRiserva(RS);
       setTimeout(function () {

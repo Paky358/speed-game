@@ -311,9 +311,10 @@ Visti giocando da ospite dall'ingresso al podio: solo difetti chiari, niente sce
   anche il nome e si rifà quando la freccina compare e sparisce); «Ricky_NoPa…» intero (`nomiInteri`).
 
 ## 🌙 Terzo giro (23 dic 2026, novità v721)
-- **Chi tiene il tavolo sparisce nella giornata**: il vice, prendendo il posto, credeva la stanza vuota (la foto trattenuta non arriva nei 400 ms
-  di `guarda` in net.js) e il core lo mandava in home con «La partita è finita mentre eri via»: per tutti la partita restava senza nessuno a
-  portarla avanti. Ora nei primi 15 s del subentro (`RS.nata`, `cb.onVuota` in js/cuore/rete.js) una stanza che sembra vuota si prende lo stesso.
+- **Chi tiene il tavolo sparisce nella giornata**: il vice, prendendo il posto, trovava vuoto uno dei due uffici postali (sull'altro c'era «host
+  sparito»), credeva la stanza chiusa apposta e il core lo mandava in home con «La partita è finita mentre eri via»: per tutti la partita restava senza nessuno a
+  portarla avanti. Ora nei primi 15 s del subentro (`RS.nata`, `cb.onVuota` in js/cuore/rete.js) una stanza che sembra vuota si prende lo stesso, e un ufficio vuoto non conta mai
+  se su un altro sto già parlando (`guarda` in js/net.js).
 - **Su questo telefono**: «Costruisci la rosa» e gli scambi usano `prima-fissa` (il tasto sempre in vista, scorre solo il testo o la lista). Nei
   campetti più bassi di 52 px (in 7-12 a 360x640) 4 file di nomi non ci stanno: solo lì sono 3 (attaccante; centrocampisti; difensore e portiere
   affiancati, classe `tre` in `disponiCampo`). Da 52 px in su la formazione a 4 file resta com'è.
@@ -321,7 +322,7 @@ Visti giocando da ospite dall'ingresso al podio: solo difetti chiari, niente sce
   i punti vanno sotto il nome.
 - Guardate e a posto, a 360x640 coi nomi da 16 lettere: 11 e 12 coi Bot (le schermate dell'online), 2 e 12 sullo stesso telefono, dall'asta al podio.
 - Prove in `prova-nel-browser/ritrovata/`: `prova.js` pr7 e pr8 (l'ospite salva il profilo col podio aperto), `quanti.js` (in quanti si vuole, foto e
-  misure), `insieme.js` (due ospiti insieme, uno ricarica: `ospite`, `host`, `giornata`; rete vera ma in un canale di prova).
+  misure), `insieme.js` (due ospiti insieme, uno ricarica: `ospite`, `host`, `giornata`, `vuota` = la giornata con gli uffici che sembrano vuoti; rete vera ma in un canale di prova).
 
 ## 🐣 Prima asta, «Tu», «8 min» (23 dic 2026, novità v711, approvate dal proprietario)
 - **La riga della prima asta** (`rigaPrima`): «Ti servono 5 calciatori: tieni almeno 1 credito per ognuno», per 15 secondi, al posto di «puoi arrivare
