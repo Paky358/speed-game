@@ -2203,7 +2203,7 @@
   }
   function lobby(t, vm, cb) {
     var el = t.el, sp = nomiRound(vm.regole);
-    var extra = [el("p", { class: "modulo-nota", text: "Da 2 a 4 alla ruota · " + vm.mancheTot + " manche" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + ". I posti vuoti li possono prendere i bot." })];
+    var extra = [el("p", { class: "modulo-nota", text: "Da 2 a 4 alla ruota · " + vm.mancheTot + " manche" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + "." })];
     var dentro = vm.giocatori.some(function (p) { return p.id === cb.myId; });
     if (cb.sonoHost) {
       var nb = vm.giocatori.filter(function (p) { return p.bot; }).length;
@@ -4440,6 +4440,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-btn.express{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta-piena);box-shadow:inset 0 0 0 1.5px #d6338f}",
       ".ru-btn.busta{background:linear-gradient(160deg,#fff4d6,#f2d48a);color:#7a4b00;min-height:52px;font-size:.95rem;padding:0}",
       ".ru-btn.prenoto{background:var(--o-tasto);min-height:56px;font-size:1.05rem;color:var(--o-tasto-testo);letter-spacing:.02em}",
+      ".ru-prenoti .ru-btn.prenoto{white-space:normal;line-height:1.1;padding-left:8px;padding-right:8px;letter-spacing:0;overflow-wrap:anywhere}",   // (23 dic 2026: «Mela Curioso…»: il nome va a capo, mai coi puntini)
       ".ru-btn.prenoto.grande{min-height:72px;font-size:1.45rem;color:#fff;border-radius:999px;background:var(--o-tasto);box-shadow:0 6px 0 #7a0f33,0 0 0 2px rgba(255,255,255,.28) inset}",
       ".ru-btn.prenoto.grande:active{transform:translateY(4px);box-shadow:0 2px 0 #7a0f33,0 0 0 2px rgba(255,255,255,.28) inset}",
       ".ru-prenoti{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ru-prenoti .ru-btn{min-height:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}",
@@ -4735,7 +4736,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     modi: [
       { modo: "bot", icona: "🤖", nome: "Contro i Bot", sotto: "Tu contro i Bot, come in TV" },
-      { modo: "telefono", icona: "📱", nome: "Sullo stesso telefono", sotto: "Da 2 a 4, tutti davanti allo stesso schermo", amici: true }
+      { modo: "telefono", icona: "📱", nome: "Sullo stesso telefono", sotto: "Da 2 a 4, tutti davanti allo stesso schermo", min: 2, amici: true }
     ],
     regole: [
       "Si indovina una <b>frase nascosta</b>: si sa solo la categoria.",
@@ -4751,9 +4752,9 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "🔔 <b>Giro finale</b>: nell'ultima manche la ruota gira una volta sola. Ogni consonante vale quella cifra più " + fmtN(BONUS_VELOCE) + ", le vocali sono gratis ma non valgono niente. A turno si chiama una lettera e, se c'è, hai 5 secondi per decidere se risolvere.",
       FINALE && "🏆 <b>Finale</b>: dopo l'ultima manche giocano tutti insieme, ognuno sul suo telefono, Bot compresi: 3 tabelloni con la stessa frase per tutti. 1) <b>Le tue lettere</b>: vedi R S T L N E e scegli in segreto 3 consonanti e una vocale (10 secondi), poi hai 30 secondi; 2) <b>Testacoda</b>: vedi la prima e l'ultima lettera di ogni parola, 30 secondi; 3) <b>Rubasecondi</b>: chiami le lettere che vuoi (una vocale sola), ma ogni lettera che non c'è ti toglie 3 secondi, 40 secondi. Ogni tabellone risolto vale da " + fmtN(FIN_BASE) + " a " + fmtN(FIN_BASE + FIN_BONUS) + ": più tempo ti restava, più prendi. Se sbagli riprovi; puoi anche passare. I punti vanno nel totale e possono cambiare chi vince. Online e contro i Bot (sullo stesso telefono non c'è).",
       BUSTA && "✉️ <b>La busta</b>: alla fine chi vince la partita (se non è un Bot) sceglie una busta tra cinque: da 500 a 5.000 Speed Coins. A pari merito al primo posto, una busta a testa (uno dopo l'altro). Le Speed Coins vanno a chi ha un profilo; contro i Bot e sullo stesso telefono le buste valgono un decimo.",
-      "❓ <b>Mistero</b>: nelle ultime due manche (non nel round veloce né nel CruciRuota) uno spicchio è il Mistero. Ci cadi e chiami una consonante da " + fmtN(MIST_V) + ": se c'è, scegli se tenerti i soldi o <b>aprire il Mistero</b>. Metà delle volte vale " + fmtN(MIST_PREMIO) + " in più, metà delle volte è <b>Bancarotta</b>! Aperto una volta, torna uno spicchio da " + fmtN(MIST_V) + ".",
-      "✍️ <b>Le vostre frasi</b>: con «Frasi: Anche le nostre» l'host scrive nelle impostazioni fino a 5 frasi della compagnia (restano sul suo telefono). Online anche chi guarda può mandarne una con «✍️ Scrivi una frase»: nessuno la vede prima e, se gioca, chi l'ha scritta non la riceve. Escono al massimo una manche su due, con la firma accanto alla categoria.",
-      "Online hai " + (T_MOSSA / 1000) + " secondi per ogni mossa e " + (T_RISOLVI / 1000) + " per risolvere: la barretta sopra i tasti ti dice quanto tempo resta. A fine manche si riparte da soli dopo 10 secondi, o subito se più di metà di chi gioca tocca «⏩ Avanti». I round speciali si accendono e si spengono nelle impostazioni."
+      "❓ <b>Mistero</b>: verso la fine (mai nel giro finale né nel CruciRuota) uno spicchio è il Mistero. Ci cadi e chiami una consonante da " + fmtN(MIST_V) + ": se c'è, scegli se tenerti i soldi o <b>aprire il Mistero</b>. Metà delle volte vale " + fmtN(MIST_PREMIO) + " in più, metà delle volte è <b>Bancarotta</b>! Aperto una volta, torna uno spicchio da " + fmtN(MIST_V) + ".",
+      "✍️ <b>Le vostre frasi</b>: con «Frasi: Anche le nostre» chi ospita scrive nelle impostazioni fino a 5 frasi della compagnia (restano sul suo telefono). Online anche chi guarda può mandarne una con «✍️ Scrivi una frase»: nessuno la vede prima e, se gioca, chi l'ha scritta non la riceve. Escono al massimo una manche su due, con la firma accanto alla categoria.",
+      "Online hai " + (T_MOSSA / 1000) + " secondi per ogni mossa e " + (T_RISOLVI / 1000) + " per risolvere (nel giro finale 12 e 35): la barretta sopra i tasti ti dice quanto tempo resta. A fine manche si riparte da soli dopo 10 secondi, o subito se più di metà di chi gioca tocca «⏩ Avanti». I round speciali si accendono e si spengono nelle impostazioni."
     ].filter(Boolean),   // (🚫 la finale e la busta, spente: FINALE, BUSTA)
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
