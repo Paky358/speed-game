@@ -5113,6 +5113,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     scia: [128, 128, 2, 11, 124, 106], palo: [128, 128, 2, 3, 124, 123], pausa: [128, 128, 2, 2, 124, 124], cronometro: [128, 128, 13, 2, 103, 124], fischietto: [128, 128, 2, 10, 124, 108],
     guardalinee: [128, 128, 2, 5, 124, 118], razzo: [128, 128, 8, 2, 113, 124], pugni: [128, 128, 9, 2, 110, 124], monitor: [128, 128, 2, 2, 124, 124], spunta: [128, 128, 2, 9, 124, 110],
     diamante: [128, 128, 2, 12, 124, 105], radio: [128, 128, 2, 6, 124, 116], piede: [128, 128, 2, 7, 124, 114], punizione: [96, 96, 4, 3, 89, 90], bandierina: [96, 96, 9, 3, 78, 91] };
+  // 🎨 giro 3 (23 dic 2026): le immagini nuove, in comune con gli altri giochi (MAPPA e FORMA di js/cuore/figure.js): solo nella Mini Asta e nel suo
+  //  album, chieste la prima volta che servono. Quello che c'era già qui resta com'era (🏁 è il fischietto). 📤 e 🔗 no: sono comandi dell'app
+  var FX_NUOVE = {};
+  (function () {
+    var F = window.SGCuore && window.SGCuore.figure, l = []; if (!F || window.__figNo) return;
+    Object.keys(F.MAPPA).forEach(function (e) {
+      if (FX_EMO[e] || FX_RE.test(e) || e === "📤" || e === "🔗") return; var n = F.MAPPA[e];
+      FX_EMO[e] = n; FX_NUOVE[e] = 1; l.push(e + "\uFE0F?"); if (!FX_FORMA[n]) FX_FORMA[n] = F.FORMA[n];
+    });
+    FX_RE = new RegExp(FX_RE.source.replace(/\)$/, "|" + l.join("|") + ")"));
+  })();
   function fxForma(n, u) {   // le regole della casella
     var F = FX_FORMA[n], pc = function (v) { return (v * 100).toFixed(1) + "%"; };
     return "display:inline-block;box-sizing:content-box;height:" + FX_ALTO + "em;width:" + (FX_ALTO * F[4] / F[5]).toFixed(3) + "em;line-height:" + FX_ALTO + "em;margin:-.1em " + FX_SPAZIO + "em;vertical-align:-.02em;overflow:hidden;"
@@ -5129,7 +5140,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       r.push(".fx-ok-" + n + " " + (FX_TASTO[n] || FX_FORMA[n] ? "span.fx.fx.fx.fx-" : ".fx-") + n + "{color:transparent !important;-webkit-text-fill-color:transparent !important;background:url(" + u + ") center/contain no-repeat;"
         + (FX_TASTO[n] ? "display:inline-block;width:" + FX_TASTO[n] + "em;height:" + FX_TASTO[n] + "em;line-height:" + FX_TASTO[n] + "em;vertical-align:" + (-0.1 - FX_TASTO[n] * 0.05).toFixed(2) + "em;overflow:hidden;text-align:center;" : FX_FORMA[n] ? fxForma(n, u) : "") + "}");
       r.push(".fx-in-" + n + " .fx-" + n + "{color:transparent;-webkit-text-fill-color:transparent;}");   // (🎨 21 dic: mentre arriva, vedi fxCarica)
-      fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
+      if (!FX_NUOVE[e]) fxCarica(n, u, 0);   // (se non arriva, niente classe: resta l'emoji, e si riprova)
     });
     // 🧾 (21 dic 2026, il proprietario: «quando si vedono le pagelle, si vedono ancora le vecchie… Dobbiamo mettere anche qui le nuove, senza modificare
     //  grandezze e nient'altro»): i bonus e malus DISEGNATI (ICONE_BONUS: pagelle, rose, podio…) prendono la stessa immagine di Gemini della giornata,
@@ -5172,7 +5183,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|svg|text|tspan)$/i.test(p.nodeName) || p.namespaceURI !== "http://www.w3.org/1999/xhtml") return;
     if (t.__fx) { if (t.nodeValue === t.__fxV) return; t.__fx.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); t.__fx = null; }   // (il testo è cambiato davvero, non da noi: via quelle di prima)
     var v = t.nodeValue; if (!v || !FX_RE.test(v)) return;
-    var fuori = !p.closest(".g-asta, .g-astafanta"), alb = !!p.closest(FX_ALB); if (fuori && !/🔎/.test(v) && !(alb && FX_IN_ALB.test(v))) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
+    var fuori = !p.closest(".g-asta, .g-astafanta"), alb = !!p.closest(FX_ALB); if (fuori && !/🔎/.test(v) && !alb) return;   // (fuori dal gioco, in «Come giocate?» e nella classifica degli allenatori, solo la lente di «Trova la partita»)
     // 📒 📦 (21 dic 2026, il proprietario: «vedo ancora il libro come emoticon nell'album e la scatola… al posto della figurina»): l'album di Gemini e la
     //  il pacchetto di figurine di Gemini (21 dic, il proprietario: «bisogna mettere l'immagine del pacchetto proprio»: la busta resta solo per l'offerta in busta chiusa) SOLO nelle cose dell'album (il riquadro di «Come giocate?», l'album, i pacchetti, la linguetta nei Trofei, gli avvisi dopo il podio);
     //  altrove restano emoji (il 📦 «lotto doppio» dell'Asta coi temi non è un pacchetto). Lì fuori dal gioco solo loro: ‹, 🏆, ⭐… restano come sono.
@@ -5181,6 +5192,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!solo && !FX_RE.test(v2)) return;
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop(), fanta = !!p.closest(".g-astafanta");
     function quale(x, dopo) {   // l'immagine per questa emoji in questa scritta ("" = resta l'emoji). dopo: quello che la segue
+      var nu = FX_NUOVE[fxNome(x)]; if (nu) { if (!fanta && !alb) return ""; nu = FX_EMO[fxNome(x)]; if (!FXC.img[nu] && !FXC["_" + nu]) { FXC["_" + nu] = 1; fxCarica(nu, "carte/asta-faccine/" + nu + ".webp?v=" + FX_VER, 0); } return nu; }
       if (fuori && x !== "🔎" && !(alb && FX_IN_ALB.test(x))) return "";
       if (x === "‹") return solo ? "indietro" : "";
       if (x === "🦶") return pun ? "punizione" : fanta && /DI PIEDE/.test(v) ? "piede" : "";   // (la parata di piede: lo scarpino che respinge; accanto a PUNIZIONI il pallone a giro)
@@ -5191,8 +5203,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (x === "🙌" && !/RIMESSA/.test(v)) return "";
       return FX_EMO[fxNome(x)] || "";
     }
+    var qq = pezzi.map(function (x, i) { return i % 2 ? quale(x, pezzi.slice(i + 1).join("") + coda) : ""; });
+    if (!qq.some(Boolean)) return;   // (niente da cambiare: la scritta non si spezza)
     pezzi.forEach(function (x, i) {
-      if (!x) return; var n, q = i % 2 ? quale(x, pezzi.slice(i + 1).join("") + coda) : "";
+      if (!x) return; var n, q = qq[i];
       if (q) { n = document.createElement("span"); n.className = "fx fx-" + q; n.textContent = x; }
       else n = document.createTextNode(x);
       p.insertBefore(n, t); fatti.push(n);
