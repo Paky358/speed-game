@@ -245,7 +245,7 @@
     { anno: 2000, titolo: "Luís Figo passa dal Barcellona al Real Madrid", fatto: "Tornato al Camp Nou da avversario, si vide lanciare in campo perfino una testa di maiale." },
     { anno: 2001, titolo: "Buffon passa dal Parma alla Juventus", fatto: "Fu per molto tempo il portiere più pagato di sempre." },
     { anno: 2003, titolo: "David Beckham passa dal Manchester United al Real Madrid", fatto: "Scelse la maglia numero ventitré." },
-    { anno: 2004, titolo: "Lionel Messi debutta nel Barcellona", fatto: "Entrò contro l'Espanyol col numero trenta." },
+    { anno: 2004, titolo: "Lionel Messi debutta in campionato col Barcellona", fatto: "Entrò contro l'Espanyol col numero trenta." },
     { anno: 2006, titolo: "Zidane dà una testata a Materazzi in finale mondiale", fatto: "Era l'ultima partita della sua carriera." },
     { anno: 2006, titolo: "Fabio Cannavaro vince il Pallone d'oro", fatto: "Era il capitano della Nazionale." },
     { anno: 2007, titolo: "A Londra riapre il nuovo stadio di Wembley", fatto: "Le due vecchie torri sono state sostituite da un grande arco." },
@@ -259,8 +259,8 @@
     { anno: 2016, titolo: "L'Islanda elimina l'Inghilterra dagli Europei", fatto: "I tifosi islandesi resero famoso il battimani vichingo, tutti insieme." },
     { anno: 2018, titolo: "Il VAR debutta a un Mondiale", fatto: "In Russia i rigori assegnati toccarono un numero da record." },
     { anno: 2019, titolo: "Il Liverpool ribalta il Barcellona con un 4-0", fatto: "Il gol decisivo nacque da un calcio d'angolo battuto di furbizia." },
-    { anno: 2019, titolo: "L'Italia femminile arriva ai quarti del Mondiale", fatto: "Le Azzurre tennero milioni di italiani davanti alla tv." },
-    { anno: 2020, titolo: "Il calcio permette cinque cambi a partita invece di tre", fatto: "La misura doveva essere provvisoria, poi è rimasta." },
+    { anno: 2019, titolo: "L'Italia femminile arriva ai quarti del Mondiale in Francia", fatto: "Le Azzurre tennero milioni di italiani davanti alla tv." },
+    { anno: 2020, titolo: "Nel calcio si usano per la prima volta cinque cambi a partita", fatto: "La misura doveva essere provvisoria, poi è rimasta." },
     { anno: 2021, titolo: "La UEFA abolisce la regola dei gol in trasferta", fatto: "Prima un gol segnato fuori casa valeva di più in caso di parità." },
     { anno: 2022, titolo: "Erling Haaland passa al Manchester City", fatto: "Nella prima stagione batté il record di gol in Premier." },
     { anno: 2022, titolo: "Il fuorigioco semiautomatico debutta a un Mondiale", fatto: "Telecamere dedicate seguono i giocatori e il pallone ha un sensore." },
@@ -269,7 +269,7 @@
     { anno: 2024, titolo: "Rodri del Manchester City vince il Pallone d'oro", fatto: "Il Real Madrid disertò la cerimonia." },
     { anno: 2025, titolo: "Il Bologna vince la Coppa Italia battendo il Milan", fatto: "Non alzava un trofeo così importante da oltre cinquant'anni." },
     { anno: 2025, titolo: "Il Mondiale per club si allarga a 32 squadre", fatto: "Lo vinse il Chelsea, negli Stati Uniti." },
-    { anno: 2025, titolo: "L'Italia femminile raggiunge la semifinale degli Europei", fatto: "L'Inghilterra pareggiò all'ultimo respiro e vinse ai supplementari." },
+    { anno: 2025, titolo: "L'Italia femminile sfiora la finale degli Europei in Svizzera", fatto: "L'Inghilterra pareggiò all'ultimo respiro e vinse ai supplementari." },
     { anno: 2026, titolo: "La Bosnia elimina l'Italia ai rigori: niente Mondiale", fatto: "La partita decisiva si giocò a Zenica." },
     { anno: 2026, titolo: "La Spagna vince il secondo Mondiale della sua storia", fatto: "In finale superò l'Argentina di Messi." }
   ]

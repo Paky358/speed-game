@@ -177,7 +177,7 @@
     // 23 dic 2026: carte nuove, ogni anno visto su due fonti
     { anno: 1839, titolo: "Parte il primo treno italiano, da Napoli a Portici", fatto: "Il re Ferdinando di Borbone salì sul convoglio inaugurale." },
     { anno: 1857, titolo: "Nasce ad Alessandria la fabbrica di cappelli Borsalino", fatto: "La fondò Giuseppe Borsalino, tornato dalla Francia." },
-    { anno: 1859, titolo: "A Udine nasce la birra Moretti", fatto: "L'uomo coi baffi dell'etichetta è diventato il simbolo del marchio." },
+    { anno: 1859, titolo: "Luigi Moretti fonda a Udine la sua fabbrica di birra", fatto: "L'uomo coi baffi dell'etichetta è diventato il simbolo del marchio." },
     { anno: 1880, titolo: "Si inaugura la funicolare che sale sul Vesuvio", fatto: "Per lanciarla fu scritta la canzone «Funiculì funiculà»." },
     { anno: 1885, titolo: "Edoardo Bianchi apre la sua officina di biciclette a Milano", fatto: "Cominciò come piccola officina in via Nirone." },
     { anno: 1894, titolo: "A Milano nasce il Touring Club", fatto: "All'inizio riuniva soprattutto appassionati di bicicletta." },
