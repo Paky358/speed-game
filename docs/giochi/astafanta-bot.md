@@ -310,7 +310,7 @@ Visti giocando da ospite dall'ingresso al podio: solo difetti chiari, niente sce
 - **I riquadri della giornata**: con tante iconcine e la freccina del voto si facevano tre righe e il nome usciva tagliato in alto (`evAdatta` ora guarda
   anche il nome e si rifà quando la freccina compare e sparisce); «Ricky_NoPa…» intero (`nomiInteri`).
 
-## 🌙 Terzo giro (23 dic 2026, novità v721)
+## 🌙 Terzo giro (23 dic 2026, novità v722)
 - **Chi tiene il tavolo sparisce nella giornata**: il vice, prendendo il posto, trovava vuoto uno dei due uffici postali (sull'altro c'era «host
   sparito»), credeva la stanza chiusa apposta e il core lo mandava in home con «La partita è finita mentre eri via»: per tutti la partita restava senza nessuno a
   portarla avanti. Ora nei primi 15 s del subentro (`RS.nata`, `cb.onVuota` in js/cuore/rete.js) una stanza che sembra vuota si prende lo stesso, e un ufficio vuoto non conta mai
