@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 723,
+    data: "23 dicembre 2026",
+    titolo: "🔤 In tanti si legge chi è chi",
+    descrizione: [
+      "L'Asta in 10: sotto i gettoni i nomi lunghi si leggono interi, coi crediti di tutti a vista.",
+      "L'Infiltrato in 10, la Ruota Fortunata, la Balla Colossale e la Linea del Tempo: niente più nomi tagliati a metà sul telefono piccolo.",
+      "Parole in Codice: l'indizio lungo non finisce più coi puntini. Indovina il Prezzo: niente scritte fuori dal riquadro."
+    ]
+  },
+  {
     v: 722,
     data: "23 dicembre 2026",
     titolo: "⚽ Mini Asta: la partita non si ferma più",
