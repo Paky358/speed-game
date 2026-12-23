@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 710,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: si vede subito chi disegna",
+    descrizione: [
+      "A ogni turno sul foglio di tutti compare in grande chi disegna, per esempio «Alessio disegna»; a chi tocca, «Disegni tu!» con la sua parola.",
+      "Il tempo parte quando la scritta è andata via: nessuno perde secondi. Se chi disegna comincia prima, la scritta lascia subito il posto al disegno."
+    ]
+  },
+  {
     v: 709,
     data: "23 dicembre 2026",
     titolo: "🚪 Si entra subito, e i nomi interi",
