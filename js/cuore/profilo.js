@@ -744,6 +744,7 @@
           if (!SGNube.profilo()) { bSalva.disabled = false; avviso.textContent = "Il profilo è salvato ma non arriva: controlla la rete e tocca «Ho già un profilo: entra»."; return; }
           try { if (g && cuore.salvaMioGettone) cuore.salvaMioGettone(g); } catch (e) {}
           ricordaProfilo();
+          try { if (cuore.passaSola) cuore.passaSola(osp.id, profiloAttivo().id); } catch (e) {}   // 🔁 (la partita da solo lasciata a metà resta sua)
           try { localStorage.setItem("sg-pw-promemoria", "1"); } catch (e) {}
           try { if (cuore.numeriOspite) cuore.numeriOspite("salva"); } catch (e) {}
           try { if (navigator.vibrate) navigator.vibrate([12, 40, 12]); } catch (e) {}
