@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 741,
+    data: "23 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: date ricontrollate",
+    descrizione: [
+      "Abbiamo cercato da capo l'anno di tutte le 722 carte nuove: erano tutti giusti.",
+      "17 carte ora sono più chiare, così la data può essere una sola. Due le abbiamo tolte.",
+      "In «Come si gioca» c'è scritto che per film, serie, dischi e videogiochi conta la prima uscita nel loro Paese."
+    ]
+  },
+  {
     v: 740,
     data: "23 dicembre 2026",
     titolo: "🎨 Due immagini nuove nei giochi",

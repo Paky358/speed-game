@@ -1943,6 +1943,7 @@
       "🔄 <b>Cambia carta</b>: una volta a partita, al tuo turno, puoi cambiare la carta che ti è uscita col tasto sulla carta (e il tempo riparte). Solo a turno: in «⚡ Tutti insieme» la carta è la stessa per tutti.",
       "📸 <b>I nostri ricordi</b>: scrivete fatti del gruppo con l'anno («Il viaggio a Ibiza», 2019): online ognuno nella saletta, sullo stesso telefono nelle regole prima di cominciare. Diventano carte della partita (online il tuo non lo giochi tu) e restano per le prossime sere.",
       "📆 <b>Epoca</b>: prima di cominciare scegli gli anni delle carte: tutta la storia, prima del 1900, il Novecento, dal 1980 a oggi, oppure <b>«Scegli tu gli anni»</b> e muovi la linea (per esempio dal 476 al 1800).",
+      "🌍 Per film, serie, dischi e videogiochi conta la <b>prima uscita</b>, nel loro Paese: in Italia a volte sono arrivati l'anno dopo. Se conta un altro Paese, lo dice la carta.",
       "Le carte già uscite non tornano per un bel po': prima escono quelle che non avete mai visto.",
       "Sullo stesso telefono si ruba <b>tutti insieme</b> (chi vuole tocca il suo avatar e poi il posto), <b>uno alla volta</b> (in segreto, passandosi il telefono) o si gioca <b>senza</b>: si sceglie prima di cominciare.",
       "La <b>classifica</b> è sempre in alto. Vince chi ha più punti quando tutti hanno finito le carte.",
