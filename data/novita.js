@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 715,
+    data: "23 dicembre 2026",
+    titolo: "📖 L'Asta: storie più varie",
+    descrizione: [
+      "🧟 Sopravvivenza Zombie e 🏦 Il Colpo in Banca: tante frasi nuove e 12 finali diversi per ogni tema (prima erano 4).",
+      "✨ Nella stessa storia una frase non torna mai due volte."
+    ]
+  },
+  {
     v: 714,
     data: "23 dicembre 2026",
     titolo: "🃏 Scopa in tre sul tavolo viola",
