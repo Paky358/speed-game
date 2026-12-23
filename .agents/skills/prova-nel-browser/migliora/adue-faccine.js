@@ -368,6 +368,7 @@
   // 807. Torneo a eliminazione (Tris in 3, uno passa il turno e guarda): chi guarda manda 👏 e i due che giocano la vedono
   //      col suo nome; la frase di chi gioca arriva a chi guarda sotto l'avatar giusto
   COPIONE.aggiungi(807, { nome: "Torneo a eliminazione: chi guarda manda faccine, chi gioca frasi, tutti le vedono", fai: async function () {
+    window.__lancioTel = false;   // (dal lancio il Tris è tra i giochi in arrivo: qui i telefoni li vedono tutti)
     var Sa = await A.salaConAmici(["Giulia", "Luca"]), S = Sa.S, P = Sa.w.Paky;
     var tn = function () { var e = A.vm(S).elim; return e && e.torneino ? e : null; };
     var nomeTn = function (E, id) { return id === "bot" ? "Bot" : (E.nomi || {})[id]; };
@@ -389,6 +390,9 @@
     bg.click();
     // (dal Passo 6 chi guarda non ha il 💬 del gioco, che il core butterebbe: ha la fila delle faccine del core, t.faccine())
     var faG = function () { return [].find.call(wG.document.querySelectorAll(".sl-fa"), function (b) { return b.textContent === "👏" && b.offsetParent !== null; }); };
+    // (le faccine adesso sono chiuse nel ventaglio: si apre col tasto 😂)
+    var apG = await W.aspetta(function () { return wG.document.querySelectorAll(".tr-cella").length === 9 && [].filter.call(wG.document.querySelectorAll(".sl-fa-apri"), function (b) { return b.offsetParent !== null; })[0]; }, 8000);
+    if (apG && !faG()) apG.click();
     if (!await W.aspetta(function () { return wG.document.querySelectorAll(".tr-cella").length === 9 && faG(); }, 8000)) no(nG + " guarda ma non ha le faccine («" + T(wG).slice(0, 80) + "»)");
     // chi guarda: solo faccine (niente 💬 né frasi)
     if (tasto(wG)) no("chi guarda ha ancora il 💬 del gioco");

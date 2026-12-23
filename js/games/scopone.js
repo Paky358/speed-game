@@ -1961,6 +1961,7 @@
       var finale = st.fase === "fine", online = !!opz.online, guardo = !!st.guardo;
       var kF = (st.pid || "") + "|" + st.manoN + "|" + st.fase + "|" + (st.io || 0);
       if (FIN && FIN.k === kF && document.body.contains(FIN.s)) { FIN.st = st; if (!finale) avanti(); return; }
+      stileScopone();   // (chi ricarica durante il conto non è passato dal tavolo)
       var r = st.ultimoRound, vinto = st.punti.noi > st.punti.loro, pari = st.punti.noi === st.punti.loro;
       function coppia(tm) { return tm === "noi" ? st.nomi[0] + " e " + st.nomi[2] : st.nomi[1] + " e " + st.nomi[3]; }
       var titolo = "Fine mano";

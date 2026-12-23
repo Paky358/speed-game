@@ -275,6 +275,9 @@
       }
       return null;
     }
+    // (23 dic 2026) chi ospita ha ricaricato a torneo cominciato: le regole restano quelle di E.imp. Rifare il riquadro del gioco le riportava
+    // a quelle di partenza (Scopa: da «una mano» a 11 punti dal secondo turno); il riquadro torna a torneo finito, per il prossimo
+    if (E.iniziato && !E.finito && !cuore.sala._regoleBox && (!cuore.sala.regoleElim || cuore.sala.regoleElim.E !== E)) return null;
     if (!cuore.sala.regoleElim || cuore.sala.regoleElim.E !== E) {
       var gbox = cuore.sala._regoleBox || null, imp = E.imp || {};
       cuore.sala._regoleBox = null;

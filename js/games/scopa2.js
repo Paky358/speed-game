@@ -1013,7 +1013,7 @@
       if (memo.avBox && vm.fase === "fineround") avantiRiga(t, vm, cb);
       return;
     }
-    memo.avBox = null; memo.avNodo = null;
+    memo.avBox = null; memo.avNodo = null; stileS2();   // (chi ricarica durante il conto non è passato dal tavolo)
     var el = t.el, r = vm.ultimoRound, sq = vm.squadre || { mia: ["Noi", ""], altra: ["Loro", ""] };
     function nomiSq(a) { return a.filter(Boolean).join(" e "); }
     function lato2(x) { return x === "mia" ? 0 : x === "altra" ? 1 : null; }
