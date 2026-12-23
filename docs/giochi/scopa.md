@@ -21,6 +21,19 @@ Scopone (prima: 60 secondi in tre e nello Scopone, nessun limite in due e nel 2 
 - Com'è fatto: `orologioTurno` e `segnoTempo` in js/games/scopa.js, usati da tutti e tre i giochi. Il tempo lo tiene chi ospita; nella
   foto vanno i secondi che mancano (`tempo.r`), mai un'ora. Le prove lo accorciano con `window.__scopaTurno` (sul telefono di chi ospita).
 
+## Terzo giro della notte (23 dic 2026, ordinato dal proprietario tramite il Cervello: solo difetti chiari)
+- **Nel torneo il conto si vede tutto**: il risultato arriva al tabellone solo a conto finito e dopo 3,5 secondi di riepilogo (`dopoIlConto` in
+  js/games/scopa.js, usato nella Scopa a due e contro il Bot). Prima la Sala riportava tutti al tabellone, col vincitore già scritto, dopo 2-3
+  secondi di conto. Se chi tiene la partita esce, mette via il telefono o ricomincia, il risultato parte subito; al massimo dopo 45 secondi.
+- **Fine partita nel torneo**: niente «Nuova partita», si legge «Tra poco si torna al tabellone…»; se è pari si rigioca da soli dopo 12 secondi
+  (prima restava tutto fermo finché qualcuno non toccava).
+- **«Tocca lo schermo per tornare»**: se il «sono qui» si perde per strada, il telefono lo ripete (`segnoTempo`, `ST.tocco`).
+- **I nomi lunghi nel riepilogo non vanno mai a capo** (due, tre, 2 vs 2, Scopone, a 360 e 412): `sistemaNomi` in `fineSmazzata` li sposta
+  dentro il riquadro; le coppie stanno su due righe divise alla «e»; in tre il nome di mezzo sale di una riga. Le scritte non rimpiccioliscono.
+- **«NOI» sopra il proprio mazzetto** (2 vs 2 e Scopone): non è più coperto dalle carte delle scope.
+- **Scopa in 3 → Torneo** sul telefono corto: le scelte non finiscono più sotto i tasti; nella saletta del torneo il tasto del tabellone non
+  copre più il codice (telefono stretto: solo la coppa).
+
 ## Partita intera di controllo (22 dic 2026, ordinata dal proprietario tramite il Cervello)
 Corretti solo difetti di come si vede:
 - **Fine partita sul telefono piccolo**: la fascia «Prova anche» tagliava i nomi e la riga «Carte»; nello Scopone l'ultima riga finiva sotto

@@ -95,10 +95,25 @@
   var K_SOLA = "sg-partita-sola", K_SOLA_V = "sg-partita-sola-v";
   function scriviSola(o) { try { localStorage.setItem(K_SOLA, JSON.stringify(o)); return true; } catch (e) { scriviM(localStorage, K_SOLA, null); return false; } }   // (non ci sta: meglio niente che una vecchia)
   function segnaSola() { scriviM(localStorage, K_SOLA_V, Date.now()); }
-  function scordaSola() { scriviM(localStorage, K_SOLA, null); scriviM(localStorage, K_SOLA_V, null); }
+  // (23 dic 2026, secondo giro) DI CHI È: chi = { id, nome } di chi giocava (profilo o ospite). Con un altro profilo la partita non compare; l'ospite che
+  // salva il profilo se la porta dietro (passaSola: K_SOLA_P = { da, a }). DUE SCHEDE: K_SOLA_T = la scheda che la tiene (l'ultima che l'ha
+  // aperta): le altre non la scrivono e non la buttano più
+  var K_SOLA_P = "sg-partita-sola-passa", K_SOLA_T = "sg-partita-sola-scheda", SCHEDA_SOLA = Math.random().toString(36).slice(2, 10);
+  function chiSola() { var io = profiloAttivo(); return io && io.nome ? { id: io.id || "ricordo", nome: io.nome } : null; }
+  function passaSola(da, a) { if (da && a) scriviM(localStorage, K_SOLA_P, { da: da, a: a }); }
+  function solaPassata(chi, io) { var p = leggiM(localStorage, K_SOLA_P); return !!(p && p.da === chi.id && p.a === io.id); }
+  function solaDiAltri(o) {   // (senza rete il profilo è quello ricordato, senza uid: vale il nome)
+    var c = o.chi, io = chiSola(); if (!c) return false; if (!io) return true;
+    return !(c.id === io.id || ((c.id === "ricordo" || io.id === "ricordo") && c.nome === io.nome) || solaPassata(c, io));
+  }
+  function prendiSola() { scriviM(localStorage, K_SOLA_T, SCHEDA_SOLA); }
+  function solaQui() { var t = leggiM(localStorage, K_SOLA_T); return !t || t === SCHEDA_SOLA; }
+  function scordaSola(soloMia) { if (soloMia && !solaQui()) return; [K_SOLA, K_SOLA_V, K_SOLA_T].forEach(function (k) { scriviM(localStorage, k, null); }); }
   // la partita da riprendere; null = non c'è. { scaduta: true } = c'era, ma è passato troppo tempo
   function partitaSola() {
     var o = leggiM(localStorage, K_SOLA); if (!o || !o.gioco || o.stato == null || !giocoDa(o.gioco)) return null;
+    if (solaDiAltri(o)) return null;   // (di un altro profilo: non gli compare)
+    o.passato = !!(o.chi && chiSola() && o.chi.id !== chiSola().id && solaPassata(o.chi, chiSola()));   // (l'ospite che ha salvato il profilo: il nome può essere nuovo)
     o.v = +leggiM(localStorage, K_SOLA_V) || +o.t || 0;
     var via = Date.now() - o.v;
     if (via >= (+o.dura || DURATA_RIPRESA) || (+o.r || 0) >= 3) return o.dura || via > 864e5 ? null : { scaduta: true };
@@ -1099,7 +1114,7 @@
   cuore.dimenticaStanza = dimenticaStanza; cuore.fermaRiserva = fermaRiserva; cuore.impSalvabili = impSalvabili; cuore.linkSessione = linkSessione;
   cuore.miaSalaRecente = miaSalaRecente; cuore.miaStanzaRecente = miaStanzaRecente; cuore.nomeStanza = nomeStanza;
   cuore.ricordaMiaSala = ricordaMiaSala; cuore.ricordaNomeStanza = ricordaNomeStanza; cuore.ricordaSalaIeri = ricordaSalaIeri;
-  cuore.ricordaStanza = ricordaStanza; cuore.rientraStanza = rientraStanza; cuore.ripresaDi = ripresaDi; cuore.scriviSola = scriviSola; cuore.segnaSola = segnaSola; cuore.scordaSola = scordaSola; cuore.partitaSola = partitaSola; cuore.ripresaValida = ripresaValida;
+  cuore.ricordaStanza = ricordaStanza; cuore.rientraStanza = rientraStanza; cuore.ripresaDi = ripresaDi; cuore.scriviSola = scriviSola; cuore.segnaSola = segnaSola; cuore.scordaSola = scordaSola; cuore.chiSola = chiSola; cuore.passaSola = passaSola; cuore.prendiSola = prendiSola; cuore.solaQui = solaQui; cuore.partitaSola = partitaSola; cuore.ripresaValida = ripresaValida;
   cuore.riservaPer = riservaPer; cuore.salaDiIeri = salaDiIeri; cuore.scordaRipresa = scordaRipresa; cuore.scriviRipresa = scriviRipresa;
   cuore.gtMio = gtMio; cuore.gtBot = gtBot; cuore.gtMappaFoto = gtMappaFoto;   // 😀 il mio gettone col colore della serata che tengo
   cuore.gtCambia = gtCambia; cuore.gtSiSceglie = gtSiSceglie; cuore.gtScelti = gtScelti;   // 🎨 il colore scelto in saletta

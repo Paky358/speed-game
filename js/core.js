@@ -2689,7 +2689,7 @@
   // il gioco aperto adesso: uno già lasciato (es. si è tornati al tabellone) non può più disegnare, uscire o dare risultati
   var partitaN = 0, partitaCorrente = null;   // partitaCorrente: { g, giocatori, impostazioni, opts, salaCtx, viva, tavolo, miaStanza }
   // (anche la musica della Scopa si ferma: Scopa 2 vs 2 e Scopone non sanno di essere stati lasciati)
-  function lasciaPartita() { partitaN++; solaSubito = null; if (cuore.scordaSola) cuore.scordaSola(); if (window.SGMusica && SGMusica.ferma) try { SGMusica.ferma(); } catch (e) {} }
+  function lasciaPartita() { partitaN++; solaSubito = null; if (cuore.scordaSola) cuore.scordaSola(true); if (window.SGMusica && SGMusica.ferma) try { SGMusica.ferma(); } catch (e) {} }
   function avviaPartita(g, giocatori, impostazioni, opts, salaCtx) {
     var questa = ++partitaN;
     solaSubito = null; if (cuore.scordaSola && !(opts && opts.sola)) cuore.scordaSola();   // 🔁 (un'altra partita: quella di prima coi Bot non si riprende più)
@@ -2722,6 +2722,7 @@
     var ripresa = rip ? { stato: rip.stato, soloQui: rip.soloQui != null ? rip.soloQui : null, io: rip.io || "host", gen: +rip.gen || 1,
       daRiserva: !!rip.daRiserva, vecchioHost: rip.vecchioHost || null, eta: Math.max(0, Date.now() - (+rip.t || Date.now())),
       sola: !!rip.sola,   // 🔁 la partita da solo coi Bot, ripresa dopo una ricarica (niente stanza né rete)
+      nome: (rip.sola && rip.nome) || null,   // (l'ospite ha salvato il profilo a metà partita: come si chiama adesso)
       // un'ora salvata (orologio dell'host di prima) nell'orologio di questo telefono
       // (🔁 sola: la partita è rimasta ferma da quando la guardavo; lo scarto si prende alla prima domanda, quando il gioco è arrivato davvero)
       ora: function (x) { if (rip.sola && rip.scarto == null) rip.scarto = Math.max(0, Date.now() - (+rip.t || Date.now())) + 800; return x == null ? x : x + (+rip.scarto || 0); } } : null;
@@ -2748,11 +2749,11 @@
       ripresaSubito = function () { if (RIP.ult && viva()) salvaRip(); };
       RIP.t = setTimeout(salvaRip, Math.max(0, 500 - (Date.now() - RIP.quando)));
     }
-    var SO = { u: null, t: null, iv: null, quando: 0, vista: 0 };   // 🔁 la partita da solo coi Bot (t.ricordaSola)
+    var SO = { u: null, t: null, iv: null, quando: 0, vista: 0, chi: null };   // 🔁 la partita da solo coi Bot (t.ricordaSola)
     function salvaSola() {
-      clearTimeout(SO.t); SO.t = null; if (!viva() || !SO.u) return;
+      clearTimeout(SO.t); SO.t = null; if (!viva() || !SO.u || !cuore.solaQui()) return;   // (solaQui: se l'ha ripresa un'altra scheda la tiene lei)
       SO.quando = Date.now();
-      cuore.scriviSola({ gioco: g.id, t: Date.now(), stato: SO.u.stato, soloQui: SO.u.soloQui, dura: SO.u.dura, imp: tavolo.impostazioni, nome: (giocatori && giocatori[0]) || "", xp: Date.now() - xpOrologio.t0 });
+      cuore.scriviSola({ gioco: g.id, chi: SO.chi, t: Date.now(), stato: SO.u.stato, soloQui: SO.u.soloQui, dura: SO.u.dura, imp: tavolo.impostazioni, nome: (giocatori && giocatori[0]) || "", xp: Date.now() - xpOrologio.t0 });
     }
     P.ripAperta = function () { if (RIP.ult && viva()) inCodaRip(); };
     // la classifica è la stessa già data prima della ricarica? (true = niente XP né punti di nuovo)
@@ -2978,12 +2979,12 @@
       // ricaricando si riparte da lì con t.ripresa (sola: true). null = niente da riprendere; dura: quanti ms vale (0 = 20 minuti)
       ricordaSola: function (stato, soloQui, dura) {
         if (!viva() || !g.riprende || !cuore.scriviSola) return;
-        if (stato == null) { if (!SO.u && !(ripresa && ripresa.sola)) return; SO.u = null; clearTimeout(SO.t); clearInterval(SO.iv); SO.t = SO.iv = null; solaSubito = null; cuore.scordaSola(); return; }
+        if (stato == null) { if (!SO.u && !(ripresa && ripresa.sola)) return; SO.u = null; clearTimeout(SO.t); clearInterval(SO.iv); SO.t = SO.iv = null; solaSubito = null; cuore.scordaSola(true); return; }
         SO.u = { stato: stato, soloQui: soloQui || null, dura: dura || 0 };
         if (!SO.iv) {
-          SO.vista = Date.now(); cuore.segnaSola();
-          SO.iv = setInterval(function () { if (!viva()) return clearInterval(SO.iv); if (!document.hidden) { SO.vista = Date.now(); cuore.segnaSola(); } }, 1000);
-          solaSubito = function () { if (!viva() || !SO.u) return; if (Date.now() - SO.vista < 1500) cuore.segnaSola(); salvaSola(); };   // (in secondo piano da un pezzo: vale il momento in cui sono uscito)
+          SO.chi = cuore.chiSola(); cuore.prendiSola(); SO.vista = Date.now(); cuore.segnaSola();
+          SO.iv = setInterval(function () { if (!viva()) return clearInterval(SO.iv); if (!document.hidden && cuore.solaQui()) { SO.vista = Date.now(); cuore.segnaSola(); } }, 1000);
+          solaSubito = function () { if (!viva() || !SO.u || !cuore.solaQui()) return; if (Date.now() - SO.vista < 1500) cuore.segnaSola(); salvaSola(); };   // (in secondo piano da un pezzo: vale il momento in cui sono uscito)
         }
         if (!SO.t) SO.t = setTimeout(salvaSola, Math.max(0, 500 - (Date.now() - SO.quando)));
       },
@@ -3010,6 +3011,9 @@
         // "Giocato di recente" (solo online): prima __chi, così anche chi è entrato per ultimo sa chi ha il profilo
         var SVr = reteXp && reteXp._P === P ? reteXp._sv : null;
         if (SVr && !SVr.sala) try { inviaChi(SVr, true); segnaRecentiDa(classifica, SVr, P); } catch (e) {}
+        // 🔁 (la partita da solo riaperta anche in un'altra scheda, o il telefono spento di colpo proprio qui: gli XP una volta sola per partita)
+        var ses = SO.u && SO.u.stato && SO.u.stato.sessione;
+        if (ses && leggiL("sg-partita-sola-xp", null) === ses) return; if (ses) scriviL("sg-partita-sola-xp", ses);
         premiaPartita(classifica, false);   // questo telefono ha giocato davvero (host o contro il computer): XP anche se il nome è diverso
         if (reteXp && reteXp.inviaVeloce) try { reteXp.inviaVeloce({ t: "__esito", c: classifica.map(function (r) { var x = { nome: r.nome, pos: r.pos }; if (r.bot) x.bot = true; return x; }) }); } catch (e) {}
         if (salaCtx && salaCtx.risultato) salaCtx.risultato(g, classifica);
@@ -3072,11 +3076,11 @@
     return cand[0].vai;
   }
   function riprendiSola(o) {
-    var g = giocoDa(o.gioco); linkParams = {};
-    var r = {}; Object.keys(o).forEach(function (k) { if (k !== "v") r[k] = o[k]; }); r.r = (+o.r || 0) + 1; cuore.scriviSola(r);   // (se riaprendola qualcosa si rompe, dopo 3 volte si lascia perdere: mai bloccati lì)
-    cuore.RIPRESA_SEME = { stato: o.stato, soloQui: o.soloQui, io: "host", gen: 1, t: o.v, sola: true };
+    var g = giocoDa(o.gioco), io = profiloAttivo(); linkParams = {};
+    var r = {}; Object.keys(o).forEach(function (k) { if (k !== "v" && k !== "passato") r[k] = o[k]; }); r.r = (+o.r || 0) + 1; cuore.scriviSola(r);   // (se riaprendola qualcosa si rompe, dopo 3 volte si lascia perdere: mai bloccati lì)
+    cuore.RIPRESA_SEME = { stato: o.stato, soloQui: o.soloQui, io: "host", gen: 1, t: o.v, sola: true, nome: o.passato ? io.nome : null };
     pillola("sola", "🔁 Eccoti di nuovo nella tua partita", "blu", 3500);
-    avviaPartita(g, [o.nome || "Giocatore 1"], o.imp || {}, { modo: (o.imp || {}).modo, sola: true, xp: +o.xp || 0 });
+    avviaPartita(g, [(o.passato && io.nome) || o.nome || "Giocatore 1"], o.imp || {}, { modo: (o.imp || {}).modo, sola: true, xp: +o.xp || 0 });
   }
   // l'host riapre la sua stanza: stesso gioco, stesso codice, stesse regole (il gruppo resta; la partita in corso riprende
   // se il gioco lo sa fare, t.ripresa: anche senza profilo, col nome di prima)

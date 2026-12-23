@@ -9,6 +9,28 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 717,
+    data: "23 dicembre 2026",
+    titolo: "🃏 Scopa: nel torneo si vede tutto il conto",
+    descrizione: [
+      "Nel torneo di Scopa i punti si contano fino in fondo e si vede il riepilogo, poi si torna al tabellone.",
+      "Se nel torneo finisce pari, dopo pochi secondi si rigioca da soli.",
+      "I nomi lunghi nel riepilogo finale si leggono interi, in tutte le versioni.",
+      "Nella Scopa 2 vs 2 e nello Scopone la scritta «NOI» non finisce più sotto le carte."
+    ]
+  },
+  {
+    v: 716,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta: nomi interi e partita solo tua",
+    descrizione: [
+      "🔤 Sui telefoni piccoli i nomi dei calciatori in campo si leggono interi, e nella giornata i nomi in alto non escono più dal riquadro.",
+      "🔁 La partita coi Bot lasciata a metà la ritrovi solo tu: se sul telefono entra un altro profilo non gli compare.",
+      "👤 Se giochi da ospite e salvi il profilo a metà partita, la ritrovi lo stesso, col nome nuovo.",
+      "🏆 Ricaricando poco prima del podio con la rete lenta i trofei non si perdono più."
+    ]
+  },
+  {
     v: 715,
     data: "23 dicembre 2026",
     titolo: "📖 L'Asta: storie più varie",

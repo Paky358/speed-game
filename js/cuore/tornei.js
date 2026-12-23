@@ -373,7 +373,7 @@
     if (!s || s.querySelector(".tab-elim")) return;
     var b = el("button", { class: "tab-elim", "aria-label": "Tabellone del torneo", text: "⚔️", onclick: function () { apriTabelloneElim(S); } });
     var testa = s.querySelector(".testa");
-    if (testa && !s.classList.contains("senza-testa")) { b.classList.add("in-testa"); b.textContent = "🏆 Tabellone"; testa.appendChild(b); }
+    if (testa && !s.classList.contains("senza-testa")) { b.classList.add("in-testa"); b.textContent = "🏆"; b.appendChild(el("span", { class: "tab-elim-tx", text: " Tabellone" })); testa.appendChild(b); }
     else s.appendChild(b);   // nei giochi (senza titolo): piccolo, nell'angolo in alto a destra
   }
   function apriTabelloneElim(S) {
