@@ -393,6 +393,7 @@
       ".sp-lente-r{font-size:1.08rem;line-height:1.4;padding:10px 12px;border-radius:12px;margin-bottom:8px}",
       ".sp-lente-r.b{background:rgba(55,212,126,.24)}.sp-lente-r.m{background:rgba(255,93,108,.28)}",
       ".sp-lente-box .btn{width:100%;margin-top:4px}",
+      ".sp-lente-box:not(.sp-scrivi)>.btn-primario:last-child{position:sticky;bottom:0;z-index:2}",   // (24 dic 2026: «Chiudi» si vede sempre, anche con tante carte)
       // schermata del round (stesso telefono)
       ".sp-round{display:flex;flex-direction:column;gap:10px}",
       ".sp-giudbox{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,202,58,.14);font-weight:800}",
@@ -997,7 +998,8 @@
   }
   function avatarHtml(nome, omino) {
     var cfg = omino || ominoProfilo(nome) || (window.SGOmino && SGOmino.casuale ? SGOmino.casuale(nome) : null);
-    try { return cfg && window.SGOmino ? SGOmino.svg(cfg) : ""; } catch (e) { return ""; }
+    try { return cfg && window.SGOmino ? SGOmino.svg(cfg, { busto: true }) : ""; }   // (24 dic 2026: il disco intero; prima il gettone usciva piccolo e in basso nel cerchio)
+     catch (e) { return ""; }
   }
   function avatar(t, nome, omino) { return t.el("span", { class: "sp-av", html: avatarHtml(nome, omino) }); }
   // ✍️ la carta bianca: si scrive una carta propria (al massimo 60 lettere).
