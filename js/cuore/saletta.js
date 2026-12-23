@@ -187,7 +187,7 @@
     if (U.s) U.s.classList.toggle("con-reg-box", !!mostra);
   }
   function rigaRegoleNodi(U, tocco) {
-    U.rTesto = el("span", { class: "sl-rr-testo" });
+    U.rTesto = el("span", { class: "sl-rr-testo" + (cuore.figure ? cuore.figure.si(U.gid) : "") });
     U.rRiga = el("button", { class: "sl-regole-riga", type: "button", hidden: "hidden", onclick: tocco }, [
       el("span", { class: "sl-rr-et", text: "📜 Si gioca così:" }), U.rTesto,
       el("span", { class: "sl-rr-cambiate", "aria-hidden": "true", text: "✨ Regole cambiate" }) ]);
@@ -201,7 +201,7 @@
       el("div", { class: "sl-foglio" }, [
         el("div", { class: "sl-foglio-testa" }, [ el("b", { text: "📜 Si gioca così" }), el("button", { class: "sl-foglio-x", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
         el("div", { class: "sl-foglio-corpo" }, [
-          U.rFoglioP = el("p", { class: "sl-reg-tutto", text: U.rTesto.textContent }),
+          U.rFoglioP = el("p", { class: "sl-reg-tutto" + (cuore.figure ? cuore.figure.si(U.gid) : ""), text: U.rTesto.textContent }),
           el("p", { class: "modulo-nota", text: "Le regole le sceglie l'host: se le cambia, qui si aggiornano da sole." }),
           null ].concat(nodiRegole(U))),   // (come si gioca: il tasto ⓘ accanto)
         el("button", { class: "btn btn-primario", text: "👍 Ho capito", onclick: chiudi })
@@ -389,7 +389,7 @@
     U2.faccine = vassoioFaccine(function () { return U2.rete && U2.rete._sv; });
     U2.faccine.hidden = true; U2.faccine.classList.add("sl-fa-palco");
     s._contenuto.appendChild(U2.faccine);
-    U2.extra = el("div", { class: "sl-extra" });
+    U2.extra = el("div", { class: "sl-extra" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🎨 le squadre e le scelte del gioco: con le nostre immagini)
     s._contenuto.appendChild(U2.extra);
     // (7 nov 2026, il proprietario: «spazio, spazio, spazio per gli avatar»: niente più «📜 Si gioca così», note, «Pronti 2 su 3»
     // coi pallini (basta la spunta verde sugli avatar). In fondo ⓘ (come si gioca), Regole e Comincia)
@@ -402,7 +402,7 @@
       U2.consiglio = el("div", { class: "sl-consiglio" });
       // (21 nov 2026) le regole scelte dall'host, dentro il riquadro «Sei dentro!» (niente spazio tolto agli avatar):
       // «📜 5 carte · Tutti insieme»; quando l'host le cambia, per 5 s «✨ Cambiate: 3 carte». Un tocco: il foglio intero
-      U2.rBox = el("button", { class: "sl-att-reg", type: "button", hidden: "hidden", onclick: function () { foglioRegoleOspite(U2); } });
+      U2.rBox = el("button", { class: "sl-att-reg" + (cuore.figure ? cuore.figure.si(g) : ""), type: "button", hidden: "hidden", onclick: function () { foglioRegoleOspite(U2); } });
       U2.box = el("div", { class: "sl-attesa" }, [ U2.titolo, U2.rBox, U2.attesa, U2.consiglio ]);
       // le regole scelte dall'host: non più una riga, ma il tasto «📜 Regole» in fondo (il foglio col riassunto intero)
       // (la riga resta nella pagina, nascosta: il suo testo serve al foglio e alle prove)
