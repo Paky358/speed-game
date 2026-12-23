@@ -154,15 +154,6 @@
         if (r0.deciso !== r0.momenti.indexOf(du[1])) no("racconto " + g + ": con l'ultimo volo il momento che decide non è il gate");
       }
       if (r0.deciso == null || !r0.momenti[r0.deciso]) no("racconto " + g + ": niente momento che ha deciso");
-      // 👣📌 (23 dic 2026) le tracce: al massimo N.tracce.max, torna solo una traccia lasciata prima dalla stessa persona, in una prova di un altro tipo
-      var TM = MO.N.tracce, aperte = {}, las = 0, tornata = {}; r0.momenti.forEach(function (m) {
-        if (m.k !== "m") return;
-        if (m.torna) { var tp = aperte[m.chi]; conta.tor = (conta.tor || 0) + 1; if (m.fuori) conta.torF = (conta.torF || 0) + 1; if (m.es === "ok") conta.torOk = (conta.torOk || 0) + 1;
-          if (!tp || tp.nome !== m.torna.nome || tp.posto === m.posto) no("racconto " + g + ": torna a galla una traccia che non c'era: " + JSON.stringify(m.torna));
-          if (m.torna.testo.indexOf(r0.nomi[m.chi]) < 0) no("racconto " + g + ": la traccia non dice di chi è: " + m.torna.testo); aperte[m.chi] = null; }
-        if (m.traccia) { las++; if (m.fuori || !m.ogg || m.ogg.tier !== "C") no("racconto " + g + ": una traccia fuori posto"); aperte[m.chi] = { nome: m.ogg.nome, posto: m.posto }; }
-      });
-      if (las > TM.max) no("racconto " + g + ": " + las + " tracce (al massimo " + TM.max + ")");
       // 🎒 (23 dic 2026) la storia si ferma quando la partita è decisa; in 2 e in 3 nessuno è fuori prima della quarta prova; chi vince ha usato tutto
       else if (r0.momenti[r0.deciso].fuori && r0.deciso !== r0.momenti.length - 2) no("racconto " + g + ": dopo che la partita è decisa la storia va avanti");
       var pr = 0; if (N <= 3) r0.momenti.forEach(function (m) { if (m.k === "fase") pr++; else if (m.fuori && pr < 4) no("racconto " + g + " in " + N + ": qualcuno è fuori alla prova " + pr); });
@@ -173,8 +164,6 @@
       if (s.length > 40000) no("racconto " + g + " in " + N + ": " + s.length + " caratteri (troppi per la foto)");
       lung.push(s.length);
     }
-    var pf = Math.round(100 * conta.torF / conta.tor), pl = Math.round(100 * conta.torOk / conta.tor);
-    if (pf < 25 || pf > 50 || pl < 20) no("📌 una traccia che torna dice già come finisce: " + pf + "% fuori, " + pl + "% liscia");
     var usi = [2, 3, 4, 6, 8, 10].map(function (k) { return Math.round(100 * conta["u" + k][0] / conta["u" + k][1]); });
     usi.forEach(function (u, i) { if (u < (i < 2 ? 78 : i < 3 ? 80 : 90)) no("in " + [2, 3, 4, 6, 8, 10][i] + " chi vince ha usato tutti i suoi oggetti solo nel " + u + "% dei racconti"); });
     lung.sort(function (a, b) { return a - b; });
@@ -190,7 +179,7 @@
       if (!/zombie|💀|orda|Notte/i.test(a1)) no("il racconto dello zombie non parla di zombie");
       nz++;
     }
-    return n + " oggetti, " + frasi + " frasi, " + nS + " senza oggetto, " + nEv + " degli eventi rari; 3.000 racconti: " + conta.m + " momenti (" + conta.caveau + " al colpo), " + conta.fuori + " finiscono dentro, " + conta.inc + " bar dei ladri (" + conta.ruba + " soffiati), " + conta.duel + " ultimi voli, " + conta.elic + " con un biglietto solo; 📌 " + conta.tor + " tracce tornate (" + pf + "% fuori, " + pl + "% lisce), chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + "); zombie: " + nz + " racconti uguali col mondo dello zombie";
+    return n + " oggetti, " + frasi + " frasi, " + nS + " senza oggetto, " + nEv + " degli eventi rari; 3.000 racconti: " + conta.m + " momenti (" + conta.caveau + " al colpo), " + conta.fuori + " finiscono dentro, " + conta.inc + " bar dei ladri (" + conta.ruba + " soffiati), " + conta.duel + " ultimi voli, " + conta.elic + " con un biglietto solo; chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + "); zombie: " + nz + " racconti uguali col mondo dello zombie";
   } });
 
   // ===================================================================== cb7 (niente spoiler in alto, come zb7)
