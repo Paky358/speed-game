@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 740,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Due immagini nuove nei giochi",
+    descrizione: [
+      "Disegna e Indovina: un aeroplanino di carta sul tasto «Manda» dei vostri disegni.",
+      "Il Quiz sul computer: un mouse accanto alle istruzioni delle sfide."
+    ]
+  },
+  {
     v: 739,
     data: "23 dicembre 2026",
     titolo: "🔥 La Balla Colossale: 91 Balle Finali nuove",
