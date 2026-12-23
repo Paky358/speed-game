@@ -179,7 +179,50 @@
     "calza della Befana|pallina di Natale/palla di Natale|pandoro|lucine di Natale/luci di Natale|Arlecchino|crema solare|materassino|braccioli|" +
     "batteria musicale/batteria/batteria rock|concerto|cappello da festa/cappellino da festa|" +
     "corno portafortuna/cornetto portafortuna/corno rosso/cornicello/corno|tamburello|barbecue/griglia/grigliata/braciolata|pigiama party|Halloween|" +
-    "Carnevale|falò/fuoco sulla spiaggia|safari"
+    "Carnevale|falò/fuoco sulla spiaggia|safari",
+    // (23 dic 2026, secondo giro) altre parole nuove, col doppio controllo
+    // · mestieri (4)
+    "sputafuoco/mangiafiamme|mangiaspade/mangiatore di spade|alpino|sceriffo|" +
+    // · modi di dire (10)
+    "acqua alla gola/con l'acqua alla gola|coda tra le gambe|sassolino nella scarpa|testa sotto la sabbia/fare lo struzzo/testa nella sabbia|" +
+    "benzina sul fuoco|asso nella manica|asino che vola/asini volano/asini che volano|grilli per la testa|occhi dietro la testa|cuore in mano|" +
+    // · emozioni e corpo (19)
+    "coda di cavallo|pelato/calvo/testa pelata|ciuffo|monociglio/monosopracciglio|occhiaie|lentiggini/efelidi|occhi storti/strabico/strabismo|" +
+    "dente mancante/sdentato/finestrella|bernoccolo/bozzo|incinta/pancione/gravidanza/donna incinta|ascella|gambe pelose/peli sulle gambe|bava/sbavare|" +
+    "mangiarsi le unghie/mangiare le unghie|schiaffo/sberla/ceffone|pizzicotto|facepalm/mano in faccia|cuore con le mani|" +
+    "pollice in su/mi piace/like/pollice in alto/pollice alzato|" +
+    // · calcio e sport (16)
+    "palo/traversa|striscione|barella|invasione di campo|pallone sul tetto/palla sul tetto|bocce|curling|yoga|cronometro|traguardo|bandiera a scacchi|" +
+    "salto con gli sci/salto dal trampolino|sci nautico|ginocchiere/ginocchiera|fiaccola olimpica/torcia olimpica/fiaccola|pallonata/pallonata in faccia|" +
+    // · azioni e momenti (21)
+    "correre/corsa/corre|bussare/bussa|telefono nel water/cellulare nel water|tagliare la torta/taglio della torta|autografo|" +
+    "testa o croce/lancio della moneta|rovesciare il bicchiere/bicchiere rovesciato|sonnambulo/sonnambulismo|saltare sul letto|puntura di zanzara|" +
+    "sepolto nella sabbia/sotto la sabbia|pantaloni strappati/pantaloni rotti|finestra rotta/vetro rotto|lavare la macchina/lavare l'auto|" +
+    "fare la valigia/fare le valigie|stendere i panni/panni stesi/bucato steso/bucato|buttare la spazzatura|martellata sul dito/martellata|dito nella porta|" +
+    "sedia rotta|ginocchio sbucciato|" +
+    // · cibo (17)
+    "torta nuziale/torta di nozze|kinder sorpresa/ovetto Kinder/ovetto/uovo Kinder|mela caramellata|tramezzino|bacchette/bacchette cinesi|" +
+    "carrello dei gelati/carretto dei gelati|caraffa/brocca|cesto di frutta|cereali/scatola di cereali|latte e biscotti|spiedo/girarrosto|" +
+    "fontana di cioccolato|scatola di cioccolatini/cioccolatini|macchina del caffè|mela col verme/mela bacata|lisca/lisca di pesce/spina di pesce|" +
+    "rompere un uovo/uovo rotto|" +
+    // · posti e città (5)
+    "pista ciclabile/ciclabile|skatepark|autoscontro/autoscontri/macchine a scontro|casa stregata/casa infestata|pista da sci|" +
+    // · feste e vita italiana (12)
+    "candeline/soffiare le candeline|bastoncino di zucchero|bue e asinello|caccia alle uova|gratta e vinci/grattino|tovaglia a quadri/tovaglia|" +
+    "ombrellino da cocktail/ombrellino|coccarda|trenino di Capodanno/trenino|limbo|mosca cieca|corsa nei sacchi/corsa coi sacchi|" +
+    // · veicoli (7)
+    "Ape Car/Ape Piaggio/apecar|pulmino hippy/pulmino|decappottabile/cabriolet|monster truck|Formula Uno/F1/formula 1/monoposto/auto da corsa/macchina da corsa|" +
+    "carrozza di zucca|autobus a due piani/bus inglese|" +
+    // · internet e tecnologia (6)
+    "batteria scarica|robot aspirapolvere/Roomba|hashtag/cancelletto|cursore/freccia del mouse/puntatore|tasto di accensione/accensione|occhi a cuore|" +
+    // · natura (3)
+    "albero secco/albero spoglio|ceppo/ceppo d'albero/tronco tagliato|alga|" +
+    // · animali (5)
+    "gatto in una scatola|cane poliziotto|chihuahua|pesce martello/squalo martello|pesce volante|" +
+    // · oggetti (20)
+    "portaombrelli|guanti di gomma|spruzzino/spray|tergicristallo/tergicristalli|specchietto retrovisore/specchietto|ruota di scorta|boccaglio|boa|bidet|" +
+    "pinzetta/pinzette|scolapiatti|tagliapizza/rotella per pizza|calzino bucato/calza bucata|zampirone|microonde/forno a microonde|" +
+    "mascherina per dormire/mascherina|lenti a contatto|post it/foglietto adesivo/postit|carta di credito/bancomat|portamatite"
   ].join("|");
   window.SG_SCARA_FACILI = FACILI_TESTO;   // (🎲 Il Tabellone: la casella «Paianty» pesca da qui una parola da disegnare)
   var DIFFICILI_TESTO = [
@@ -321,7 +364,51 @@
     "coniglio di Pasqua|cornamusa/zampogna|armonica/armonica a bocca|triangolo musicale/triangolo|tombola|processione dei Re Magi/Re Magi|Monopoly/monopoli|" +
     "cesto di Natale|bomboniera/confetti|salvagente a fenicottero/gonfiabile a fenicottero/fenicottero gonfiabile|" +
     "occhiali col naso finto/occhiali con baffi|mercatino di Natale|San Valentino|Festa della donna/festa delle donne/otto marzo|" +
-    "Sanremo/festival di Sanremo|vendemmia/pigiare l'uva/pigiatura"
+    "Sanremo/festival di Sanremo|vendemmia/pigiare l'uva/pigiatura",
+    // (23 dic 2026, secondo giro) altre parole nuove, col doppio controllo
+    // · mestieri (14)
+    "fantino|saldatore|gommista|rapper|psicologo/psicologa/psicanalista/strizzacervelli|meteorologo/meteo/previsioni del tempo|sommelier|ventriloquo|" +
+    "lanciatore di coltelli|ipnotizzatore/ipnotista/ipnosi|spia/agente segreto|carabiniere|giullare/buffone di corte/buffone|cercatore d'oro|" +
+    // · modi di dire (34)
+    "a gonfie vele|attaccare bottone|ali ai piedi|puzza sotto il naso|mani in pasta/avere le mani in pasta|spalle al muro/con le spalle al muro|" +
+    "latte alle ginocchia|gatta ci cova|dormire come un ghiro/ghiro|dormire sugli allori|in punta di piedi|dito nella piaga|" +
+    "mettere una pietra sopra/pietra sopra|nascere con la camicia/nato con la camicia|prendere un granchio|remi in barca/tirare i remi in barca|" +
+    "toccare ferro|toccare il fondo|gatta da pelare|sale in zucca|fiato sul collo|far ridere i polli/ridere i polli|muto come un pesce|" +
+    "rosso come un peperone|sordo come una campana|bagnato come un pulcino|fuori come un balcone|buco nell'acqua|" +
+    "piedi di piombo/coi piedi di piombo/andare coi piedi di piombo|tallone d'Achille|sul filo del rasoio/filo del rasoio|scoprire l'acqua calda|" +
+    "sulle spine/stare sulle spine|conto salato|" +
+    // · emozioni e corpo (4)
+    "caschetto/taglio a caschetto|riporto|raffreddore/raffreddato|braccia conserte/braccia incrociate|" +
+    // · calcio e sport (14)
+    "esultanza/esultare|guardalinee|scambio di maglie/scambio delle maglie|fumogeno|spalti/tribuna/gradinata|fascia da capitano|colpo di tacco|wrestling|" +
+    "plank|pit stop/cambio gomme|windsurf|paradenti|pallonetto|fallo di mano|" +
+    // · azioni e momenti (13)
+    "sbattere il mignolo/mignolo|telefono in faccia/cellulare in faccia|baciamano|imboccare|ninna nanna|favola della buonanotte/favola/fiaba|" +
+    "colazione a letto|angelo nella neve|bloccato in ascensore/chiuso in ascensore|tamponamento/incidente|lavorare a maglia/fare la maglia/sferruzzare|" +
+    "raccolta differenziata/differenziata|prendere la scossa/scossa|" +
+    // · cibo (6)
+    "anelli di cipolla|zolletta di zucchero/zolletta|friggitrice|chicco di caffè|stappare lo spumante/stappare/stappare una bottiglia|" +
+    "sac à poche/tasca da pasticciere|" +
+    // · posti e città (18)
+    "area cani|sala operatoria|cimitero delle auto/sfasciacarrozze|pista di atletica|Ponte Vecchio|" +
+    "Piazza di Spagna/Trinità dei Monti/scalinata di Piazza di Spagna|Mole Antonelliana/Mole|Faraglioni di Capri/Faraglioni|Castel Sant'Angelo|" +
+    "Stretto di Messina|Opera di Sydney/Sydney|Moai/Isola di Pasqua/teste dell'Isola di Pasqua|sauna|skilift/sciovia|Polo Nord|Africa|Tower Bridge|" +
+    "Golden Gate|" +
+    // · feste e vita italiana (8)
+    "tirare le orecchie/tirata d'orecchie|carbone/carbone della Befana|dolcetto o scherzetto|mimosa/mazzo di mimose|corona d'alloro/alloro/corona di alloro|" +
+    "albero della cuccagna/cuccagna|tiro ai barattoli|toro meccanico|" +
+    // · veicoli (6)
+    "bisarca|Fiat Cinquecento/Cinquecento|peschereccio|aereo con striscione|bob|velocipede/bicicletta antica|" +
+    // · internet e tecnologia (8)
+    "password|videochiamata|virus del computer/virus|caricamento/buffering/barra di caricamento|riconoscimento facciale/face ID|messaggio vocale/vocale|" +
+    "chiocciola della mail/chiocciola email|telefono pieghevole|" +
+    // · natura (2)
+    "dirupo/burrone/precipizio|sabbie mobili|" +
+    // · animali (3)
+    "cane San Bernardo/San Bernardo|pecora tosata|gatto col pelo dritto/gatto che soffia|" +
+    // · oggetti (10)
+    "album di foto/album fotografico|arbre magique/alberello profumato|cric/cricco|triangolo di emergenza|parasole/parasole da auto|" +
+    "scopino del water/scopino|tappo per lavandino/tappo della vasca|paravento|metro a nastro/metro da sarta|registratore di cassa"
   ].join("|");
   var SINONIMI = Object.create(null), TUTTE = Object.create(null);   // le altre risposte buone; tutte le parole (per non scambiare "pesca" con "pesce")
   function leggiParole(testo) {

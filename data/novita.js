@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 738,
+    v: 739,
     data: "23 dicembre 2026",
     titolo: "🔥 La Balla Colossale: 91 Balle Finali nuove",
     descrizione: [
       "La Balla Finale è l'ultima notizia della partita, quella coi due pezzi mancanti e i punti tripli: ora ce ne sono 205, prima erano 114.",
       "Tante sull'Italia: carnevali, inventori e personaggi un po' matti.",
       "Chi gioca trova prima quelle che non ha ancora visto."
+    ]
+  },
+  {
+    v: 738,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: altre 285 parole",
+    descrizione: [
+      "Le parole da disegnare ora sono 2.122.",
+      "Tanti modi di dire da disegnare alla lettera: «asso nella manica», «grilli per la testa», «sassolino nella scarpa».",
+      "E le cose che capitano a tutti: il telefono nel water, il dito nella porta, il pallone sul tetto."
     ]
   },
   {
