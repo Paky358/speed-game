@@ -108,7 +108,7 @@
     { anno: 1997, titolo: "Esce il primo «Age of Empires»", fatto: "Villaggi, soldati e meraviglie da costruire prima degli avversari." },
     { anno: 1998, titolo: "Esce «Half-Life»", fatto: "Lo scienziato Gordon Freeman non dice mai una parola." },
     { anno: 1998, titolo: "Esce «StarCraft»", fatto: "In Corea del Sud diventa uno sport seguito in TV." },
-    { anno: 1999, titolo: "Esce «Counter-Strike»", fatto: "La prima versione è gratis: la fanno due ragazzi modificando un altro gioco." },
+    { anno: 1999, titolo: "Esce la prima versione di «Counter-Strike»", fatto: "La prima versione è gratis: la fanno due ragazzi modificando un altro gioco." },
     { anno: 2002, titolo: "Esce il primo «Kingdom Hearts»", fatto: "I personaggi di Final Fantasy incontrano Topolino, Paperino e Pippo." },
     { anno: 2004, titolo: "In Giappone esce la PSP", fatto: "La prima console da tenere in mano della Sony." },
     { anno: 2005, titolo: "Esce «Nintendogs»", fatto: "Un cucciolo da accarezzare con la penna e chiamare col microfono." },
