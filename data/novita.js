@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 720,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta: la partita non si ferma più",
+    descrizione: [
+      "Trova la partita: se chi tiene il tavolo ricarica la pagina o sparisce durante la giornata, la partita va avanti per tutti fino al podio. Prima l'altro giocatore poteva finire nella schermata iniziale.",
+      "Su questo telefono, in tanti e su uno schermo piccolo: i nomi dei calciatori nei campetti non si coprono più e «Fine scambi» è sempre a portata di dito.",
+      "Su questo telefono, in 2: il tasto «Comincia l'asta» si vede intero e a fine partita i nomi lunghi non si spezzano più in tre righe."
+    ]
+  },
+  {
     v: 719,
     data: "23 dicembre 2026",
     titolo: "🏆 Fine partita: i nomi lunghi si leggono interi",

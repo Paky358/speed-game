@@ -2403,6 +2403,11 @@
     function gradini() {
       if (!ol.isConnected || !s._piede) return;
       var ce = ol.classList, p, k = 0;
+      // (23 dic 2026) in pochi, coi punti lunghi accanto («29,5 fantapunti · valore 70»), un nome lungo si spezzava in tre righe: i punti vanno sotto
+      if (!ce.contains("fitta") && !ce.contains("bj-chiusa") && [].some.call(ol.querySelectorAll(".nome"), function (n) {
+        var q = n.parentNode.querySelector(".punti"); if (!q || !/\S \S/.test(q.textContent)) return false;
+        return n.offsetHeight > parseFloat(window.getComputedStyle(n).fontSize) * (/\s/.test(n.textContent.trim()) ? 3.2 : 2);
+      })) ce.add("bj-chiusa");
       function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
       while (copre() && k++ < 3) {
         if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
