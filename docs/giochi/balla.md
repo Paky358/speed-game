@@ -65,6 +65,7 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - I motivi di scarto più comuni: la risposta si indovina dalla frase, la sanno in tanti, la vera si riconosce dalla forma, le fonti danno versioni diverse.
 - Prova `ballaN3` in `migliora/balla.js`: chi ha già visto tutte le prime 733 notizie ne trova una nuova.
 - Risultato: 495 scritte, 392 tenute, 103 scartate; il gioco passa da 733 a 1.125 notizie. Gli Ig Nobel sono già 21 solo fra le nuove: basta così, altri temi.
+- Terzo controllo (notte del 23 dic): 388 notizie rilette da un aiutante nuovo aprendo la pagina della fonte (le altre 4 avevano già avuto la seconda fonte): 376 giuste, 12 corrette in un dettaglio, nessuna tolta. La fonte di ognuna è in `D:/SG-balla-frasi/terzo/esiti/`.
 
 ## 🔥 Le Balle Finali nuove del 23 dicembre 2026 (dal Cervello)
 - Da 114 a 205: 196 scritte in due giri, 91 tenute, 105 scartate. Istruzioni e fonti: `D:/SG-balla-frasi/ISTRUZIONI-FINALE.md`, `controlla-finale.js`, `inserisci-finale.js` (le fonti sono anche nei dati, sopra ogni notizia).

@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 742,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: nomi interi e icone al loro posto",
+    descrizione: [
+      "I nomi lunghi si leggono interi anche sul telefono piccolo: all'asta, negli scambi, nella classifica delle rose, nei quadretti della giornata e quando segni.",
+      "Quando esce «GOL!», l'annuncio non gli finisce più sopra.",
+      "In tanti, la corona e il bordo non coprono più il nome di chi ha tanti bonus.",
+      "Nei premi della giornata i gettoni sono tornati rotondi, e la mano di «SOLO FALLO!» è quella nuova."
+    ]
+  },
+  {
     v: 741,
     data: "23 dicembre 2026",
     titolo: "📜 La Linea del Tempo: date ricontrollate",
