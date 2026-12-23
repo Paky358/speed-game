@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 23 dic 2026 21:05 · 🎡 Ruota Fortunata, frasi verificate sul web (dal Cervello) · PUBBLICATO · delle 2.601 frasi nuove 823 guardate da aiutanti diversi da chi le ha scritte (tutti i titoli, nomi, luoghi, proverbi e modi di dire delle loro categorie più quelli sparsi nelle altre): 2 corrette, 2 tolte, ora 6.279 frasi. Prova rp6 OK. Esiti in D:/SG-ruota-ripasso/giro5/web · master e lavori-in-corso
 - 23 dic 2026 20:16 · 🤥 La Balla Colossale, le Balle Finali (dal Cervello) · PUBBLICATO · **91 Balle Finali nuove** (novità v739): da 114 a 205; 105 scartate su 196. Le 4 notizie con la conferma debole hanno la seconda fonte e restano (ai gerbilli tolti gli aeroporti).
 - 23 dic 2026 20:15 · 🎨 Disegna e Indovina: parole nuove, secondo giro · PUBBLICATO · altre 285 parole col doppio controllo (145 facili, 140 difficili; 99 scartate), ora 2.122 (novità v738) · questo salvataggio
 - 23 dic 2026 19:54 · 👋 L'ospite nuovo gioco per gioco (dal Cervello) · salvato, il sito non cambia · **la prova «imn1» dell'Infiltrato online non dà più il falso NO su «Basta così»**: i telefoni finti dicono «sì» da soli alle conferme e a volte arrivavano prima della prova; il gioco era giusto (9 volte su 9 a ×1). Chi ha una copia sua della prova la aggiorna da lavori-in-corso · questo salvataggio
