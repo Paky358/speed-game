@@ -1660,7 +1660,7 @@
     var imp = t.impostazioni || {};
     var nomeHost = (t.giocatori && t.giocatori[0]) || "Host";
     var IO = t.mioId || "host";   // io che tengo la partita ("host", o l'amico che ha preso il posto dell'host)
-    var H = { fase: "lobby", codice: "…", pronta: false, secondi: imp.secondi || 80, giri: imp.giri || 2, difficili: !!imp.difficili,
+    var H = { fase: "lobby", codice: "…", pronta: false, secondi: imp.secondi || 80, giri: imp.giri || 2, difficili: imp.difficili !== false,   // (23 dic 2026: accese di partenza, una delle 3 parole è difficile)
       players: [{ id: IO, nome: nomeHost, omino: mioAvatar(nomeHost), punti: 0, col: COL_GIOC[0] }],
       giro: 0, idx: -1, ordine: [], turno: 0, disegnatore: null, parola: null, opzioni: null, usate: {},
       scadenza: 0, indovinati: [], scoperte: [], guad: {}, tratti: [], chat: [], nMsg: 0, ultimo: null, classifica: null, to: null, toInd: [],
@@ -1701,7 +1701,7 @@
     // "⚙️ Regole" in saletta
     t.onRegole = function (im) {
       if (H.fase !== "lobby") return;
-      H.secondi = im.secondi || 80; H.giri = im.giri || 2; H.difficili = !!im.difficili;
+      H.secondi = im.secondi || 80; H.giri = im.giri || 2; H.difficili = im.difficili !== false;
       var l = Array.isArray(im.nostre) ? im.nostre : nostreDelProfilo();
       preparaNostre(l, modoNostre(im, l.length));
       bd();
@@ -2448,7 +2448,7 @@
       "Quando ha indovinato più di metà del gruppo, restano <b>20 secondi</b>. Chi ha già indovinato vede la parola e può chiacchierare con chi la sa.",
       "Chi disegna ha 17 colori (il bianco e 4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
       "Il tempo è poco: mentre passa si scoprono alcune lettere della parola (mai tutte).",
-      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: nella scelta ha la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
+      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: di solito è una delle tre da scegliere (l'host può spegnerle nelle regole), con la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
       "A fine partita la <b>galleria</b> coi disegni di tutti: si toccano per vederli grandi, e si possono <b>salvare</b> o <b>mandare</b> agli amici.",
       "Chi disegna <b>non può scrivere lettere o numeri</b> sulla lavagna. Se lo fa, gli altri toccano <b>«🔤 Ha scritto!»</b>: quando lo dice più di metà di chi indovina, il turno finisce e chi disegnava prende 0 punti (da 3 giocatori in su).",
       "Le parole uscite non tornano per 30 giorni (le ricorda il telefono di chi apre la partita).",
@@ -2459,13 +2459,13 @@
     riassunto: function (imp) {
       imp = imp || {};
       var n = Array.isArray(imp.nostre) ? leggiNostre(imp.nostre).length : 0, m = modoNostre(imp, n);
-      return (imp.secondi || 80) + " secondi · " + (imp.giri || 2) + ((imp.giri || 2) === 1 ? " giro" : " giri") + " · " + (imp.difficili ? "anche parole difficili" : "parole facili") +
+      return (imp.secondi || 80) + " secondi · " + (imp.giri || 2) + ((imp.giri || 2) === 1 ? " giro" : " giri") + " · " + (imp.difficili !== false ? "anche parole difficili" : "parole facili") +
         (n && m !== "no" ? " · 📝 " + fmtN(n) + (n === 1 ? " parola vostra" : " parole vostre") + (m === "solo" ? " (solo quelle)" : " (mescolate)") : "");
     },
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
       iniettaCSS();
-      dove.modo = "online"; dove.secondi = 80; dove.giri = 2; dove.difficili = false;
+      dove.modo = "online"; dove.secondi = 80; dove.giri = 2; dove.difficili = true;   // (23 dic 2026, il proprietario: «ne mettiamo una difficile che si può scegliere se uno la clicca o no»)
       function riga(titolo, valori, chiave, nota) {
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
         var g = el("div", { class: "modo-griglia", style: "grid-template-columns:repeat(" + valori.length + ",1fr)" }), tasti = [];

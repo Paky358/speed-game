@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 731,
+    data: "23 dicembre 2026",
+    titolo: "🔥 Disegna e Indovina: una parola difficile tra le tre",
+    descrizione: [
+      "Ora di partenza una delle tre parole da scegliere è difficile 🔥 e vale il 50% in più. La prende solo chi vuole.",
+      "Preferite solo quelle facili? Nelle regole mettete «🙂 Facili»."
+    ]
+  },
+  {
     v: 730,
     data: "23 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 222 notizie nuove",
