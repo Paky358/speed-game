@@ -55,3 +55,11 @@ Ora le carte sono **2.628**. Gli aiutanti hanno cercato sul web l'anno di ogni c
 - **La prima uscita**: in «Come si gioca» ora è scritto che per film, serie, dischi e videogiochi conta la prima uscita nel loro Paese.
 - **Le 12 dubbie**: fonti e consigli in `D:/SG-linea-notte/dubbie-esito.md`; nel gioco non sono cambiate, decide il proprietario.
 - Attrezzi in `D:/SG-linea-notte/`: `prepara.js` (gruppi senza l'anno), `ISTRUZIONI.md`, `confronta.js`, `mod.json`, `applica.js`.
+
+## 🔎 Anche le 1.896 carte vecchie controllate alla cieca (notte del 23 dic 2026, dal Cervello)
+Ora le carte sono **2.616**. Stesso metodo delle 722 nuove, ma con una fonte DIVERSA da Wikipedia (là erano già state controllate il 22 dic): **1.896 su 1.896**, 18 hanno trovato solo Wikipedia.
+- **Un solo anno corretto**: Dalton e gli atomi (1803 → 1808, l'anno del suo libro).
+- **Altre 27 carte precisate**, quasi tutte perché il fatto si è ripetuto (Sinner a Wimbledon anche nel 2026, il Milan di Sacchi con due coppe di fila, Bebe Vio, Bagnaia…) o la spiegazione aveva un dettaglio sbagliato.
+- **12 tolte**: 11 antiche con la data solo stimata (Hammurabi, Qadesh, Euclide, Tolomeo…) e il forno a microonde (1946 o 1947 secondo la fonte). La Grande Piramide resta: è «circa», ma la carta dopo è molto lontana.
+- **REGOLA**: niente carte con la data «circa» se ce ne sono altre vicine.
+- Le 12 dubbie non sono state toccate. Attrezzi ed esiti in `D:/SG-linea-vecchie/`.
