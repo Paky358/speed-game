@@ -283,7 +283,7 @@
       cuore.sala._regoleBox = null;
       if (!gbox && g.impostazioni) {
         if (!E.torneino) imp = {};   // (il torneino riaperto dopo una ricarica tiene le regole che aveva)
-        gbox = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
+        gbox = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 roba del gioco: le sue emoji restano emoji)
         cuore.faiRegole(g, gbox, imp, { el: el, sala: true, modo: "online", giocatori: cuore.sala.membri.map(function (m) { return m.nome; }) });
       }
       delete imp.scelti; imp.modo = "online"; E.imp = imp;

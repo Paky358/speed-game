@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 736,
+    data: "23 dicembre 2026",
+    titolo: "🎨 I giochi hanno le loro immagini",
+    descrizione: [
+      "Al posto delle faccine del telefono ci sono 62 immagini nuove, disegnate apposta coi colori di Revel House: il campanello di «PRENOTO!», il detective dell'Infiltrato, la moneta del Black Jack, le medaglie, il dado, il fuoco…",
+      "Si vedono in tutti i giochi accesi, uguali su ogni telefono. Le mani sono color pelle, non più gialle.",
+      "Sui computer con Windows 10 la moneta non è più un quadratino vuoto né un sacchetto."
+    ]
+  },
+  {
     v: 735,
     data: "23 dicembre 2026",
     titolo: "👋 Più facile la prima volta",

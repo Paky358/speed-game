@@ -1936,7 +1936,7 @@
       if (modo) impostazioni.modo = modo;
       s._contenuto.appendChild(box);
     } else if (typeof g.impostazioni === "function") {
-      box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
+      box = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 roba del gioco: le sue emoji restano emoji)
       faiRegole(g, box, impostazioni, { el: el, torneo: torn, sala: inSala, modo: modo, giocatori: vivi || chiGioca.slice(),
         alCambioGiocatori: function (fn) { if (typeof fn === "function") ascolta.push(fn); } });
       if (modo) impostazioni.modo = modo;   // il modo l'avete scelto prima: qui non si cambia
@@ -2333,7 +2333,7 @@
     if (cuore.aspettaGioco(g, function () { schermataRegole(g, indietro); }, { indietro: indietro })) return;   // (📦 le regole arrivano col gioco)
     var s = schermata({ icona: g.icona, titolo: "Come si gioca", sotto: g.nome, indietro: indietro });
     var righe = g.regole || ["(regole non ancora scritte)"];
-    var box = el("div", { class: "sg-dal-gioco" });   // (🤍 le regole del gioco: le sue emoji restano emoji)
+    var box = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 le regole del gioco: le sue emoji restano emoji)
     righe.forEach(function (r) {
       box.appendChild(el("p", { class: "", html: r, style: "font-size:1.05rem; line-height:1.5; margin:0 0 14px" }));
     });
@@ -3107,7 +3107,7 @@
     }
     var imp = {}, box = null;
     if (typeof g.impostazioni === "function") {
-      box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
+      box = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 roba del gioco: le sue emoji restano emoji)
       try { faiRegole(g, box, imp, { el: el, modo: "online", giocatori: [mioNome] }); } catch (e) {}
     }
     Object.keys(o.imp || {}).forEach(function (k) { imp[k] = o.imp[k]; });   // le regole scelte prima (il foglio ⚙️ mostra le scelte di partenza)
@@ -3199,7 +3199,7 @@
     function uno(n) {
       var p = n.parentNode; if (!p || SALTA.test(p.nodeName) || p.isContentEditable) return;
       var v = n.nodeValue; if (!v || !(/occ|dito/i.test(v) || (MON_NO && v.indexOf("🪙") >= 0))) return;
-      var w = cliccaTesto(v); if (MON_NO) w = w.split("🪙").join("💰");
+      var w = cliccaTesto(v); if (MON_NO && !(cuore.figure && cuore.figure.qui(p))) w = w.split("🪙").join("💰");   // (🎨 23 dic 2026: dentro i giochi la moneta è la nostra immagine, il 💰 non serve più)
       if (w !== v) n.nodeValue = w;
     }
     // 🪙 la moneta è un'emoji del 2020: Windows 10 non la conosce e la mostra come un quadratino vuoto. Lì (solo sul computer) diventa 💰.
