@@ -9,6 +9,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 726,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz supera le 8.000 domande",
+    descrizione: [
+      "Altre 400 e più domande nuove, in tutte le categorie: dalle serie TV ai videogiochi, dalla cucina alla moda, dai cartoni ai conti a mente."
+    ]
+  },
+  {
     v: 725,
     data: "23 dicembre 2026",
     titolo: "🎒 L'Asta: nella storia entrano tutti i tuoi oggetti",
