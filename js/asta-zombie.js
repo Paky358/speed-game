@@ -143,6 +143,14 @@
     return base;
   }
 
+  // (23 dic 2026, il giro sulle storie) quando l'oggetto ha già detto tutte le sue frasi in questo racconto arrivano quelle di riserva (F.ancora):
+  // niente si ripete uguale. E nella notte in coppia niente «senza nessuno accanto» (accanto c'è l'alleato)
+  function listaDi(F, ctx, l, tipo, chiave, ogg, coppia) {
+    if (coppia && !ogg && l) { var c = l.filter(function (t) { return !/nessuno (a |accanto|con )|senza (nessuno|aiuto|compagnia)/i.test(t); }); if (c.length) l = c; }
+    var A = ((F.ancora || {})[tipo] || {})[chiave];
+    return ogg && A && l && l.length && l.every(function (t) { return ctx.usate[t]; }) ? A : l;
+  }
+
   // ---------------- la partita ----------------
   // opz: { seme, tema, frasi, mondo (facoltativo: il mondo del tema; senza, lo zombie) } → { momenti, classifica, deciso, zaini, … }
   function gioca(giocatori, opz) {
@@ -208,7 +216,7 @@
           if (!modi.length) es = vivi().length > 1 && f >= NN.grazia ? "male" : "ok";   // (nelle fasi di grazia si salva comunque)
           else eff = pesca(R, modi);
         }
-        var chiave = es === "cava" ? eff : es, testo = frase(R, ctx, fr[chiave], s);
+        var chiave = es === "cava" ? eff : es, testo = frase(R, ctx, listaDi(F, ctx, fr[chiave], tipo, chiave, ogg, alleato != null), s);
         if (!testo) testo = { fatto: s.nome + (es === "male" ? " è fuori." : " se la cava."), battuta: "" };   // (non deve succedere: le prove lo controllano)
         var m = { k: "m", chi: s.i, tipo: tipo, posto: E.posto, ogg: mini(ogg),
           es: es, eff: eff, fatto: testo.fatto, battuta: testo.battuta, att: s.att >= 1 && s.causa ? s.causa : null };

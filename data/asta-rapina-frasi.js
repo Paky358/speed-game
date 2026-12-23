@@ -55,7 +55,7 @@ window.SG_ASTA_RAPINA = {
         ferito: ["L'hacker oscura la banca intera, ma lo sportello esterno ha un cavo suo. Registra {A} che sorride."]
       },
       indagine: {
-        ok: ["L'hacker riscrive i log del commissario: per i computer della polizia {A} è sempre stato in vacanza. ¦ Con tanto di selfie.",
+        ok: ["L'hacker riscrive i log del commissario: per i computer della polizia {A} era in vacanza. ¦ Con tanto di selfie.",
           "L'hacker riempie il database con migliaia di sospetti falsi. Il nome di {A} annega in mezzo."],
         scappa: ["L'hacker legge i messaggi del commissario e scopre che parlano di lui, non di {A}. Si dilegua coi cavi."],
         ferito: ["L'hacker cancella tutto, ma il commissario ha una stampa su carta. Il nome di {A} è sottolineato in rosso."],
@@ -254,7 +254,7 @@ window.SG_ASTA_RAPINA = {
         ok: ["Il ladro gentiluomo invita il commissario a prendere il tè: due ore di giardinaggio e {A} se la cava.",
           "Il ladro gentiluomo recapita al commissario una pista cortese e dettagliata: tocca seguirla. {A} sorride."],
         scappa: ["Il ladro gentiluomo decide che la banda di {A} non è all'altezza del suo smoking e se ne va."],
-        ferito: ["Il tè è delizioso, ma il commissario nota due tazze sporche: ora cerca il secondo bevitore, cioè {A}."],
+        ferito: ["Il tè è delizioso, ma il commissario nota due tazze sporche: ora cerca chi ha bevuto dalla seconda, cioè {A}."],
         male: ["Il ladro gentiluomo serve il tè al commissario, che sorseggia e chiede di {A}. A fine tazza, manette."]
       } },
     "Scassinatore Svizzero": { tag: "s",
@@ -302,7 +302,7 @@ window.SG_ASTA_RAPINA = {
     "Truccatore del Cinema": { tag: "",
       caveau: {
         ok: ["Il truccatore dà a {A} la faccia del direttore con matita e cipria: il custode saluta e apre il caveau.",
-          "Il truccatore invecchia {A} di trent'anni con matita e cipria. Il custode lascia passare un nonnino."],
+          "Il truccatore invecchia {A} di trent'anni con matita e cipria. Il custode tiene pure aperta la porta."],
         scappa: ["Il truccatore riceve un ruolo da protagonista a teatro e lascia la banda di {A} tra cipria e applausi."],
         ferito: ["Il trucco è perfetto, ma si scioglie sotto un faretto e una telecamera riprende il vero viso di {A}."]
       },
@@ -993,7 +993,7 @@ window.SG_ASTA_RAPINA = {
     "Divisa delle Pulizie col Carrello": { tag: "s",
       blocco: {
         ok: ["Il carrello di {A} passa il blocco fra due volanti: nessun agente controlla chi spinge un secchio.",
-          "L'agente guarda carrello e straccio e fa cenno di passare: {A} è l'unico che qui lavora. ¦ Solidarietà."],
+          "L'agente guarda carrello e straccio e fa cenno di passare: qui l'unica persona che lavora è {A}. ¦ Solidarietà."],
         perde: ["{A} passa il blocco, ma il carrello perde una ruota e la divisa, zuppa di detersivo, va buttata in un fosso."],
         ferito: ["La divisa convince tutti, ma una telecamera riprende {A} mentre spinge il carrello: ora cercano quel volto."],
         male: ["Un agente solleva il coperchio del secchio e dentro trova il bottino. Manette per {A}. ¦ Un detersivo costoso."]
@@ -1218,7 +1218,7 @@ window.SG_ASTA_RAPINA = {
     "Uniforme da Facchino d'Albergo": { tag: "",
       blocco: {
         ok: ["{A} spinge un carrello di valigie e dice di consegnare i bagagli di un ospite: l'agente apre il cancello.",
-          "Il berretto con il bottone dorato e un carrello pieno: la polizia fa passare {A} come fosse il portiere. ¦ Mancia di silenzio."],
+          "Il berretto con il bottone dorato e un carrello pieno: la polizia fa passare {A} e chiede una camera. ¦ Mancia di silenzio."],
         perde: ["{A} passa il blocco, ma il carrello si ribalta e l'uniforme resta sporca di olio: da buttare."],
         ferito: ["L'uniforme regge, ma {A} lascia il biglietto dell'albergo con la prenotazione: ora cercano quella camera."],
         male: ["L'agente apre una valigia di {A} e trova il bottino al posto dei vestiti: manette. ¦ Bagaglio non reclamato."]
@@ -1473,7 +1473,7 @@ window.SG_ASTA_RAPINA = {
     "Sciarpa e Cappellino da Tifoso": { tag: "r",
       blocco: {
         ok: ["{A} canta un coro stonato e agita la sciarpa: l'agente si ricorda la partita e lascia passare. ¦ Forza, ragazzi!",
-          "In sciarpa e cappellino in una sera di campionato: la polizia fa passare {A} come un normale tifoso. ¦ Derby del cuore."],
+          "In sciarpa e cappellino in una sera di campionato: la polizia fa passare {A} e chiede solo il risultato. ¦ Derby del cuore."],
         perde: ["{A} passa il blocco, ma la sciarpa resta impigliata nel cancello e il cappellino rotola sotto la volante."],
         ferito: ["Il cappellino funziona, ma {A} lo toglie per cantare davanti alla telecamera: ora cercano quel volto."],
         male: ["L'agente tifa l'altra squadra e sfotte {A} a lungo, poi guarda i documenti con attenzione: manette."]
@@ -1712,9 +1712,9 @@ window.SG_ASTA_RAPINA = {
       } },
     "Sacchetto del Pane in Testa": { tag: "",
       blocco: {
-        ok: ["Con un sacchetto del pane in testa {A} sembra strano, ma l'agente non vuole guardare e fa passare.",
+        ok: ["Con un sacchetto del pane in testa {A} fa uno strano effetto, ma l'agente non vuole guardare e fa passare.",
           "Mollica sul sacchetto e un buon profumo: l'agente chiede dove si compra il pane e scorda {A}."],
-        perde: ["{A} passa il blocco, ma il sacchetto si strappa e la mollica lo fa riconoscere dai piccioni: da buttare."],
+        perde: ["{A} passa il blocco, ma il sacchetto si strappa e le briciole attirano tutti i piccioni della via: da buttare."],
         ferito: ["Il sacchetto è trasparente da un lato: la telecamera vede un occhio e un naso e ora cercano {A}."],
         male: ["L'agente chiede di togliere il sacchetto: dentro c'è una faccia, ma non un filone. Le manette scattano su {A}."]
       },
@@ -2056,7 +2056,7 @@ window.SG_ASTA_RAPINA = {
     "Utilitaria Rubata": { tag: "s",
       inseguimento: {
         ok: ["L'utilitaria rubata è la più comune del mondo: la volante ne incrocia dieci uguali e nessuno nota {A}.",
-          "{A} guida l'utilitaria rubata a trenta all'ora con il gomito fuori. ¦ Sembra uno che va al mercato."],
+          "{A} guida l'utilitaria rubata a trenta all'ora con il gomito fuori. ¦ Come chi va al mercato."],
         perde: ["Il proprietario vero denuncia online il furto dell'utilitaria: {A} la molla in un parcheggio e va a piedi."],
         ferito: ["Il benzinaio ricorda chi ha pagato il pieno dell'utilitaria rubata con la propria carta: ora cercano {A}."],
         male: ["L'utilitaria rubata si spegne davanti alla caserma: i poliziotti escono col caffè e ammanettano {A}."]
@@ -2403,7 +2403,7 @@ window.SG_ASTA_RAPINA = {
           "{A} usa la mongolfiera sgonfia come un telo sul prato: la volante passa accanto a un mucchio di stoffa."],
         perde: ["La mongolfiera sgonfia si affloscia sul prato e non si rialza: {A} la lascia lì e va via a piedi."],
         ferito: ["La mongolfiera sgonfia lascia una scia di tessuto colorato sulla collina: la polizia la segue fino a {A}."],
-        male: ["La mongolfiera sgonfia atterra nel cortile della questura: per {A} sono pronti manette e una tazza di tè."]
+        male: ["La mongolfiera sgonfia atterra nel cortile della questura: per {A} sono pronte le manette e una tazza di tè."]
       } },
 
     // ---------------- 🏚️ IL NASCONDIGLIO ----------------
@@ -3253,7 +3253,7 @@ window.SG_ASTA_RAPINA = {
           "La polizia guarda nella cuccia e vede un osso e una coperta. {A}, nel fondo, si finge un cuscino peloso."],
         perde: ["La cuccia non rivela {A}, ma il cane abbaia a lungo e i vicini notano: il nascondiglio non regge più."],
         ferito: ["Un agente fotografa il giardino e nell'ingresso della cuccia spunta una faccia: è {A}. ¦ Casa dolce cuccia."],
-        male: ["Il cane si sposta, l'agente guarda dentro la cuccia e trova {A} a palla sulla paglia. Manette. ¦ Il cane ha ceduto."]
+        male: ["Il cane si sposta, l'agente guarda dentro la cuccia e trova {A} che dorme sulla paglia. Manette. ¦ Il cane ha ceduto."]
       },
       retata: {
         ok: ["I cani poliziotto si fermano: quello di casa ringhia e nessuno vuole rissa. {A} ascolta nella cuccia.",
@@ -3405,96 +3405,170 @@ window.SG_ASTA_RAPINA = {
       ok: ["Senza la Mente {A} trova il manuale del caveau in un cassetto: la prima combinazione è quella giusta.",
         "{A} prova la data di nascita del direttore, scritta su un biglietto vicino al telefono: il caveau si apre. ¦ Che fantasia.",
         "Il caveau è vecchio e {A} lo apre con un cacciavite e tanta pazienza: nessun allarme, nessun testimone.",
-        "{A} aspetta il cambio di turno e apre il caveau mentre le guardie sono alla macchinetta del caffè."],
+        "{A} aspetta il cambio di turno e apre il caveau mentre le guardie sono alla macchinetta del caffè.",
+        "La porta del caveau è socchiusa per le pulizie: {A} saluta, entra ed esce con un sacco in più."],
       ferito: ["Nel caveau {A} appoggia la mano sul vetro per sbaglio: l'impronta resterà lì fino a domani.",
         "La telecamera del caveau si riaccende un secondo prima dell'uscita e inquadra bene la faccia di {A}.",
         "{A} dimentica un guanto sul bancone del caveau: sul polsino c'è ricamato il nome. ¦ Un regalo della nonna.",
-        "Fatto il colpo, {A} lascia un bigliettino «grazie» per la banca: la calligrafia è subito riconoscibile."]
+        "Fatto il colpo, {A} lascia un bigliettino «grazie» per la banca: la calligrafia è subito riconoscibile.",
+        "{A} firma il registro delle visite per educazione. Il commissario apprezza la bella grafia."]
     },
     indagine: {
       ok: ["Senza la Mente {A} cancella le tracce con un panno e candeggina: il commissario trova solo odore di pulito.",
         "{A} si costruisce un alibi al cinema: biglietto, scontrino dei popcorn e foto col cassiere sono perfetti.",
         "Il commissario cerca prove, ma {A} ha pulito ogni angolo e rifatto il letto. ¦ Sembra la casa di una nonna.",
-        "{A} manda il commissario sulla pista di un pensionato con la stessa giacca: indizio sbagliato."],
+        "{A} manda il commissario sulla pista di un pensionato con la stessa giacca: indizio sbagliato.",
+        "{A} porta i pasticcini in commissariato e chiede come va l'indagine. ¦ Va malissimo, per fortuna.",
+        "Il commissario bussa per due domande: {A} ne fa venti a lui, e la visita finisce lì."],
       ferito: ["Il commissario trova per terra un biglietto della metro: dietro c'è scritto il numero di telefono di {A}.",
         "{A} cancella tutte le impronte tranne una: quella sul bicchiere dell'acqua, ora al laboratorio.",
         "Un vicino racconta che di notte {A} usciva con un borsone: ora la polizia ha un testimone.",
-        "{A} dimentica di cancellare la cronologia del telefono: c'è scritto «come aprire un caveau». ¦ Con tanto di punto interrogativo."],
+        "{A} dimentica di cancellare la cronologia del telefono: c'è scritto «come aprire un caveau». ¦ Con tanto di punto interrogativo.",
+        "Nella tasca di una giacca in lavanderia c'è la pianta della banca: la ricevuta porta il nome di {A}.",
+        "Il commissario interroga il pappagallo dei vicini, che ripete due parole: «caveau» e {A}."],
       male: ["Il commissario mette insieme le tracce, sorride e invita {A} a sedersi: manette alla fine del caffè.",
         "Senza una mente che pianifichi, l'alibi di {A} regge dieci minuti: il commissario lo smonta con una domanda.",
         "L'alibi di {A} è un film, ma quella sera il cinema era chiuso: il commissario sorride e scattano le manette.",
-        "L'impronta di una scarpa nel fango del giardino porta dritta a {A}: il commissario prepara le manette."]
+        "L'impronta di una scarpa nel fango del giardino porta dritta a {A}: il commissario prepara le manette.",
+        "Il commissario fa finta di andarsene, poi si gira: «Un'ultima domanda». Per {A} è davvero l'ultima.",
+        "{A} ha un alibi per ogni ora della notte, tranne quella giusta. Manette.",
+        "{A} butta via la prova nel cestino sotto casa. È il cestino che il commissario stava guardando."]
     },
     blocco: {
       ok: ["{A} arriva al blocco col grembiule da panettiere e la borsa del pane: vedono un fattorino in ritardo.",
         "Con il traffico fermo al blocco, {A} chiede a un poliziotto la strada per il mare. ¦ Lui gliela spiega.",
         "{A} si accoda a una comitiva di turisti: i poliziotti controllano il primo e il resto del gruppo passa.",
-        "{A} finge una telefonata e si allontana con il telefono incollato all'orecchio: nessuno ferma chi parla così."],
+        "{A} finge una telefonata e si allontana con il telefono incollato all'orecchio: nessuno ferma chi parla così.",
+        "{A} offre caffè caldo a tutto il posto di blocco: i bicchieri tornano indietro, i documenti nessuno li chiede.",
+        "Al blocco comincia a diluviare: gli agenti restano in macchina e {A} passa sotto un ombrello."],
       ferito: ["Al blocco il poliziotto chiede i documenti, ma {A} finge di cercarli: il volto è già nella foto di servizio.",
         "{A} supera il blocco a viso scoperto: un agente guarda due secondi di troppo e prende appunti.",
         "Un poliziotto scatta una foto al posto di blocco: sullo sfondo, nitido, si riconosce {A}.",
-        "Al blocco {A} dà un nome falso: l'agente lo scrive sul registro con tanto di descrizione."],
+        "Al blocco {A} dà un nome falso: l'agente lo scrive sul registro con tanto di descrizione.",
+        "L'agente chiede a {A} di sorridere per una foto ricordo del turno: la foto finisce in bacheca.",
+        "{A} passa il blocco, ma lascia cadere la tessera della biblioteca: ora la polizia ha un nome."],
       male: ["Al blocco nessun travestimento copre {A}: il poliziotto confronta la foto e scattano le manette.",
         "{A} cerca di nascondersi tra le auto del blocco, ma il cane poliziotto abbaia e fa strada alle manette.",
         "Il capo del blocco ha buona memoria per le facce: guarda {A}, sorride e prende le manette dal cruscotto.",
-        "{A} si fa strada tra le auto in coda: per i poliziotti è una scorciatoia sospetta e arrivano le manette."]
+        "{A} si fa strada tra le auto in coda: per i poliziotti è una scorciatoia sospetta e arrivano le manette.",
+        "{A} saluta l'agente con troppo entusiasmo: borsa aperta, bottino in vista, manette.",
+        "Il cane del blocco si siede davanti a {A} e non si sposta più. Gli agenti capiscono: manette.",
+        "{A} fischietta passando il blocco. È la sigla dell'allarme della banca: manette."]
     },
     identikit: {
       ok: ["Il telegiornale mostra un identikit così vago che somiglia a mezza città: nessuno guarda {A}.",
         "In tv appare una foto sfocata del colpo: {A} si guarda allo specchio e non si riconosce nemmeno.",
         "La telecamera ha ripreso solo il cappuccio di {A}: l'identikit è una felpa grigia, come ne portano in tremila.",
-        "{A} guarda il telegiornale sul divano: l'identikit mostra una persona più alta e con i baffi."],
+        "{A} guarda il telegiornale sul divano: l'identikit mostra una persona più alta e con i baffi.",
+        "Il disegnatore della polizia ha avuto una brutta giornata: l'identikit di {A} sembra una patata.",
+        "In tv l'identikit va in onda durante la finale: nessuno lo guarda e {A} cena in pace."],
       ferito: ["Il telegiornale mostra uno zaino con una toppa riconoscibile: è di {A} e le telefonate alla polizia sono tre.",
         "Un telespettatore chiama in diretta: ha visto {A} al bar e ricorda la giacca. ¦ Voleva il premio in denaro.",
         "L'identikit è sbagliato in tutto tranne gli occhiali: ora la polizia guarda tutti quelli che somigliano a {A}.",
-        "Un negoziante riconosce il cappotto venduto a {A} la settimana scorsa e chiama il numero in sovrimpressione."],
+        "Un negoziante riconosce il cappotto venduto a {A} la settimana scorsa e chiama il numero in sovrimpressione.",
+        "Una vecchia compagna di classe vede l'identikit e tira fuori l'annuario: a pagina dodici c'è {A}.",
+        "Al telegiornale si vede il passo di chi scappa: il barista dice che cammina così solo {A}."],
       male: ["Il telegiornale mostra una foto nitida di {A}: dopo cinque minuti la volante è sotto casa. Manette.",
         "Il commissario mette l'identikit accanto a {A} al bar: la somiglianza è perfetta e scattano le manette.",
         "{A} vede la propria foto in tv a casa di un amico, che telefona subito alla polizia. ¦ Che amici.",
-        "Il volto di {A} è al telegiornale: il giornalaio, che ce l'ha davanti all'edicola, chiama la polizia. Manette."]
+        "Il volto di {A} è al telegiornale: il giornalaio, che ce l'ha davanti all'edicola, chiama la polizia. Manette.",
+        "L'identikit finisce sul cartone del latte: a colazione tutto il condominio riconosce {A}. Manette.",
+        "La foto passa sul maxischermo dello stadio. Sotto il maxischermo c'è {A} col panino. Manette.",
+        "Il ritratto è così riuscito che {A} si ferma ad ammirarlo in vetrina. Alle spalle, la volante."]
     },
     inseguimento: {
       ok: ["{A} corre dietro un camion in manovra e svolta in un cortile: la volante, che non entra, frena alla cieca.",
         "La sirena si avvicina e {A} entra in un negozio, compra una sciarpa e ne esce con l'aria da cliente.",
         "{A} si infila in un parco pieno di runner: la volante cerca uno che scappa e ne vede cento che corrono.",
-        "{A} sale sul primo autobus e si siede in fondo: la volante lo sorpassa. ¦ Biglietto vidimato."],
+        "{A} sale sul primo autobus e si siede in fondo: la volante lo sorpassa. ¦ Biglietto vidimato.",
+        "{A} si siede al tavolino di un bar e apre un giornale: la volante sfreccia via a sirene accese.",
+        "Passa un corteo con la banda: {A} si mette in coda al trombone e la volante perde il conto."],
       ferito: ["{A} scavalca una recinzione e perde il portafoglio: un passante lo raccoglie e lo porta al commissariato.",
         "Un negoziante vede {A} correre e dà alla polizia una descrizione completa: persino il colore dei lacci.",
         "{A} corre sotto una telecamera di quartiere: l'immagine è nitida e il commissario la fa stampare.",
-        "Una signora al balcone urla «è lì!» e indica {A} alla volante: tutta la via sa chi cercare."],
+        "Una signora al balcone urla «è lì!» e indica {A} alla volante: tutta la via sa chi cercare.",
+        "Nella corsa {A} perde una scarpa: la polizia la fa provare a mezza città. ¦ Come nelle favole.",
+        "{A} salta su un bus turistico: la foto ricordo del giro finisce dritta sul tavolo del commissario."],
       male: ["{A} corre bene, ma la volante conosce il quartiere e aspetta in fondo al vicolo con le manette.",
         "A piedi {A} non ha scampo: il cane poliziotto trova la pista e il commissario arriva con le manette.",
         "{A} imbocca un vicolo che sembra la salvezza, ma è il retro della questura: il commissario apre la porta.",
-        "Il fiatone arriva prima della sirena: {A} si ferma a respirare davanti alla volante e scattano le manette."]
+        "Il fiatone arriva prima della sirena: {A} si ferma a respirare davanti alla volante e scattano le manette.",
+        "{A} chiede un passaggio alla prima auto che si ferma. Ha il lampeggiante spento, ma ce l'ha: manette.",
+        "A piedi {A} prende la scala mobile nel verso sbagliato: in cima gli agenti aspettano senza fretta.",
+        "Il sacco del bottino ha un buco: la volante segue le monete e in fondo alla fila trova {A}."]
     },
     perquisizione: {
       ok: ["La polizia bussa e {A} apre in pigiama con un'aria assonnata: il poliziotto si scusa e passa alla porta dopo.",
         "Bussano alla porta mentre {A} è al supermercato: il poliziotto lascia un biglietto e se ne va.",
         "{A} nasconde il bottino nella lavatrice, tra i panni: la polizia guarda sotto il letto, ma non nel cestello.",
-        "{A} finge un trasloco con scatoloni ovunque: i poliziotti aprono i primi tre, pieni di libri, e passano oltre."],
+        "{A} finge un trasloco con scatoloni ovunque: i poliziotti aprono i primi tre, pieni di libri, e passano oltre.",
+        "{A} apre la porta con un bambolotto in braccio: «Si è appena addormentato». Gli agenti escono piano piano.",
+        "La polizia bussa durante il pranzo della domenica: {A} riempie i piatti e nessuno apre un cassetto."],
       ferito: ["La polizia non trova niente, ma sul tavolo c'è un biglietto della banca con il nome di {A}.",
         "Niente bottino, ma una scarpa con la polvere del caveau: la polizia nota che combacia con quella di {A}.",
         "Il vicino di casa dice alla polizia che di notte {A} esce con un borsone e rientra all'alba.",
-        "Nella spazzatura di {A} c'è un sacchetto con le istruzioni di un trapano: il poliziotto le prende come prova."],
+        "Nella spazzatura di {A} c'è un sacchetto con le istruzioni di un trapano: il poliziotto le prende come prova.",
+        "Gli agenti non trovano il bottino, ma il salvadanaio di {A} contiene lingotti piccoli piccoli: prendono nota.",
+        "Un agente si siede sul divano e sente frusciare. {A} parla di foglie secche: lui lo scrive nel verbale."],
       male: ["{A} tiene il bottino sul tavolo come centrotavola: il poliziotto lo nota entrando e le manette scattano.",
         "La polizia perquisisce e trova una borsa piena di banconote sotto il letto di {A}: la prova è fatta.",
         "Senza nascondiglio il bottino sta nell'armadio di {A}: il cane poliziotto lo trova prima che la porta si apra.",
-        "Il poliziotto apre il frigorifero e trova, tra le uova, una mazzetta di banconote: per {A} la cena è finita."]
+        "Il poliziotto apre il frigorifero e trova, tra le uova, una mazzetta di banconote: per {A} la cena è finita.",
+        "Il bottino è nel forno. L'agente ha freddo e chiede a {A} di accenderlo. ¦ Banconote gratinate.",
+        "{A} giura di non avere niente da nascondere, poi il lampadario cede sotto il peso dei sacchi. Manette.",
+        "L'agente chiede un bicchiere d'acqua: {A} apre la credenza sbagliata e cadono le mazzette. Manette."]
     },
     retata: {
       ok: ["{A} spegne le luci quando bussano le torce e resta in silenzio sul divano: i poliziotti passano oltre.",
         "Il blitz parte dal palazzo accanto: {A} dorme e l'abbaiare del cane poliziotto è un rumore dei vicini.",
         "Durante il blitz {A} esce in pigiama tra i vicini in strada: i poliziotti cercano una fuga, non una vestaglia.",
-        "I poliziotti irrompono nello scantinato sbagliato di un altro palazzo: {A} dorme e si sveglia a sirene finite."],
+        "I poliziotti irrompono nello scantinato sbagliato di un altro palazzo: {A} dorme e si sveglia a sirene finite.",
+        "Il blitz suona al campanello sbagliato: risponde il vicino del terzo piano. {A} ascolta dal quinto.",
+        "Alle torce {A} risponde col citofono: «Pizza non ne ho ordinata». La squadra va a chiedere al civico dopo."],
       ferito: ["Il cane poliziotto abbaia davanti alla porta di {A}: nessuno entra, ma ora la polizia osserva quell'indirizzo.",
         "Durante il blitz un poliziotto fotografa l'ingresso del palazzo: nello specchio c'è il riflesso di {A}.",
         "Le torce passano sul volto di {A} che dorme sul divano: un agente ricorda quel viso.",
-        "Il blitz non trova niente, ma lascia un verbale con il nome di {A} sotto la voce «sospettati»."],
+        "Il blitz non trova niente, ma lascia un verbale con il nome di {A} sotto la voce «sospettati».",
+        "Una torcia passa sulla cassetta delle lettere: il cognome di {A} finisce nel verbale.",
+        "Il blitz va a vuoto, ma il cane poliziotto porta via una pantofola di {A} come ricordo."],
       male: ["Il cane poliziotto punta dritto al divano: sotto i cuscini c'è il bottino e sopra c'è {A}. Manette.",
         "I poliziotti sfondano la porta del retro proprio dove {A} cerca di uscire con la borsa: sorrisi e manette.",
         "La torcia illumina {A} che scende le scale con il sacco dei rifiuti pieno di banconote: manette.",
-        "Il blitz arriva alle quattro: {A} guarda il telefono mentre le luci blu lampeggiano e scattano le manette."]
+        "Il blitz arriva alle quattro: {A} guarda il telefono mentre le luci blu lampeggiano e scattano le manette.",
+        "{A} esce dalla finestra con le lenzuola annodate e atterra tra le braccia della squadra. Manette.",
+        "Le torce si spengono, {A} tira un sospiro di sollievo. Troppo forte: si riaccendono tutte. Manette.",
+        "Il cane poliziotto porta alla squadra una banconota, poi un'altra: la fila finisce sotto il letto di {A}."]
     }
+  },
+
+  // ---------------- le frasi di riserva: quando un oggetto ha già detto tutte le sue in questo racconto (così niente si ripete uguale) ----------------
+  ancora: {
+    caveau: { ok: ["Il colpo fila liscio: {A} esce dal caveau senza lasciare nemmeno un'impronta."],
+      ferito: ["Il colpo riesce, ma nel vetro della porta resta il riflesso di {A}."] },
+    indagine: { ok: ["Il commissario rilegge gli appunti e torna al punto di partenza: su {A} non c'è una riga.",
+        "La pista è fredda, il caffè pure: il commissario lascia stare {A} e va a casa."],
+      ferito: ["Il commissario sottolinea un nome sul taccuino, due volte: è quello di {A}.",
+        "Un dettaglio non torna, e il commissario attacca la foto di {A} alla lavagna."] },
+    blocco: { ok: ["Stessi agenti, stesso saluto: ormai {A} al blocco è di casa.",
+        "L'agente ha già visto {A} passare e non ha voglia di ricominciare: avanti."],
+      ferito: ["Al blocco {A} passa, ma un agente rilegge il registro e segna una crocetta.",
+        "La telecamera del casello riprende {A} da vicino: la foto è fin troppo buona."] },
+    identikit: { ok: ["Al telegiornale la notizia dura dieci secondi: nessuno fa in tempo a pensare a {A}.",
+        "In tv parlano del colpo, poi del meteo: di {A} non si ricorda nessuno."],
+      ferito: ["Il nuovo identikit è più preciso del vecchio: ora somiglia davvero a {A}.",
+        "Un testimone telefona al telegiornale e descrive {A} fino alle scarpe."] },
+    inseguimento: { ok: ["La volante perde {A} nello stesso punto dell'altra volta. ¦ È un punto sfortunato.",
+        "{A} conosce ogni scorciatoia, la volante no: la sirena si spegne in lontananza."],
+      ferito: ["{A} semina la volante, ma un passante filma tutta la scena dal balcone.",
+        "La volante resta indietro, ma l'agente ha visto bene {A} col binocolo."] },
+    perquisizione: { ok: ["Gli agenti sono già stati qui: guardano dove hanno già guardato e {A} resta al sicuro.",
+        "La polizia controlla in fretta, è quasi ora di cena: di {A} non trova traccia."],
+      ferito: ["La polizia non trova {A}, ma trova una tazza di caffè tiepida: qualcuno c'è, e lo scrive nel verbale.",
+        "Un agente raccoglie un bottone da terra: è della giacca di {A}."] },
+    retata: { ok: ["Il blitz fa un gran baccano e non trova niente: {A} non si sveglia nemmeno.",
+        "Le torce girano, i cani sbadigliano: anche stanotte {A} dorme in pace."],
+      ferito: ["Il blitz va via a mani vuote, ma una torcia ha illuminato {A} per un secondo.",
+        "Un cane si ferma a guardare verso {A}. L'agente non capisce, però prende nota del posto."] }
   },
 
   // ---------------- il finale (alba: l'ultima persona libera; elicottero: più d'una libera, un biglietto solo) ----------------
@@ -3502,9 +3576,18 @@ window.SG_ASTA_RAPINA = {
     alba: ["All'alba {A} è l'unica persona libera: amaca, noce di cocco e un'isola intera da godere in pace. ¦ Il commissario manda una cartolina.",
       "{A} apre un chiosco di gelati sull'isola con il bottino: il primo cliente paga con le conchiglie.",
       "Il sole sorge sulla spiaggia e {A} conta le monete: il bottino pesa meno della sabbia che ha nelle tasche.",
-      "{A} spedisce una cartolina al commissario: «Qui il mare è bellissimo, la banca un po' meno»."],
+      "{A} spedisce una cartolina al commissario: «Qui il mare è bellissimo, la banca un po' meno».",
+        "{A} compra la palma più alta dell'isola e ci appende l'amaca: la vista è libera, come chi ci dorme.",
+        "Il commissario chiude il fascicolo con un sospiro. Dall'altra parte del mondo {A} apre un cocco. ¦ Rumore simile.",
+        "{A} manda un mazzo di fiori alla banca: «Grazie di tutto». Il mittente non c'è. ¦ I fiori sono pagati, stavolta.",
+        "Al bar dei ladri c'è una sedia vuota e una targhetta: «Qui sedeva {A}. L'ha fatta franca».",
+        "Il giornale titola «Bottino svanito nel nulla». {A} lo usa per coprirsi dal sole.",
+        "Sull'isola tutti salutano {A} per nome. Un nome diverso ogni settimana. ¦ Meglio così.",
+        "{A} impara a pescare, a cucinare e a non rispondere al telefono. Il bottino basta per tutte e tre le cose.",
+        "Un aereo lascia una scia bianca sopra la spiaggia. {A} alza il bicchiere: non manca nessuna banconota."],
     elicottero: ["Un solo biglietto per l'isola lontana: parte {A} con il sorriso e il bottino. A terra, a salutare: {B}.",
-      "L'ultimo elicottero ha un solo posto libero e lo prende {A}. Sul prato, con la mano alzata: {B}."]
+      "L'ultimo elicottero ha un solo posto libero e lo prende {A}. Sul prato, con la mano alzata: {B}.",
+        "Resta un posto sul motoscafo e lo prende {A}, col bottino sulle ginocchia. Sul molo, col fazzoletto: {B}."]
   },
 
   // ---------------- 🍻✈️ gli eventi rari: {A} e {B} sono due persone ----------------
@@ -3514,28 +3597,36 @@ window.SG_ASTA_RAPINA = {
   // gate, col travestimento o senza; prima = {A} era arrivato per primo, dopo = {B} era arrivato prima ma al controllo fermano {B})
   eventi: {
     incontro: {
-      intro: ["Nel bar dei ladri {A} e {B} alzano gli occhi dallo stesso bicchiere: si guardano senza sbattere le palpebre.",
+      intro: ["Nel bar dei ladri {A} e {B} alzano gli occhi dal bicchiere nello stesso momento: si guardano senza sbattere le palpebre.",
         "Al bancone del bar dei ladri {A} ordina un succo e {B} fa lo stesso: sorrisi tesi e occhi sulle borse.",
-        "Il barista del bar dei ladri spegne la musica: {A} e {B} si riconoscono dalla stessa fama.",
+        "Il barista del bar dei ladri spegne la musica: {A} e {B} si riconoscono al primo sguardo.",
         "La porta del bar dei ladri si apre e {A} incontra {B}: un lungo silenzio e un tavolo con due sedie.",
-        "{A} e {B} si ritrovano al tavolo accanto nel bar dei ladri: tutti e due studiano di sbieco le borse sul tavolo."],
+        "{A} e {B} si ritrovano al tavolo accanto nel bar dei ladri: gli sguardi vanno di sbieco alle borse.",
+        "Al bar dei ladri c'è un solo tavolo libero: {A} e {B} lo prendono insieme, ognuno con la borsa tra i piedi.",
+        "Al bar dei ladri {A} racconta il colpo un po' troppo forte. Dal tavolo accanto {B} ascolta ogni parola.",
+        "{A} entra nel bar dei ladri per un panino. {B} ha già mangiato, ma la borsa sul tavolo mette appetito."],
       ruba: {
         mente: ["{B} offre un caffè alla Mente di {A} e una parte in più del bottino: a fine caffè la Mente cambia banda.",
           "{B} sussurra un piano migliore alla Mente di {A}: la Mente prende appunti, si alza e va a sedersi con {B}.",
-          "Alla Mente di {A} piace la proposta di {B}: un contratto scritto su un tovagliolo e una stretta di mano."],
+          "Alla Mente di {A} piace la proposta di {B}: un contratto scritto su un tovagliolo e una stretta di mano.",
+        "{B} mostra alla Mente di {A} un piano con le figure a colori: la Mente si commuove e cambia tavolo.",
+        "{B} fa i complimenti giusti alla Mente di {A}. Nessuno glieli faceva da anni: la banda è cambiata."],
         travestimento: ["{B} si fa prestare il travestimento di {A} «per una foto» ed esce dal retro: ora è suo.",
           "{B} scambia la borsa del travestimento di {A} con una identica piena di stracci: il travestimento ora è suo.",
-          "{B} propone una scommessa e la vince: premio, il travestimento di {A}, da indossare subito."],
+          "{B} propone una scommessa e la vince: premio, il travestimento di {A}, da indossare subito.",
+        "{B} esce dal bagno del bar col travestimento di {A} addosso. Sta così bene che nessuno dice niente."],
         fuga: ["{B} chiede di vedere le chiavi del mezzo di {A} per curiosità: un attimo dopo le chiavi sono in tasca a {B}.",
           "{B} offre di tenere d'occhio il mezzo mentre {A} ordina da bere: quando torna, il mezzo è già partito con {B}.",
-          "{B} paga da bere a tutto il bar e vince il mezzo di {A} a una partita di carte: lo scambio è regolare."],
+          "{B} paga da bere a tutto il bar e vince il mezzo di {A} a una partita di carte: lo scambio è regolare.",
+        "{A} lascia il mezzo in doppia fila davanti al bar. {B} si offre di spostarlo, e lo sposta davvero tanto."],
         nascondiglio: ["{B} scopre l'indirizzo del nascondiglio di {A} da una cartolina lasciata sul bancone e va a prenderne possesso.",
           "{B} convince il proprietario del nascondiglio di {A} che è tutto in regola e si fa dare le chiavi.",
-          "Il nascondiglio di {A} passa a {B} con una stretta di mano e un'aria innocente. ¦ Il contratto era a voce."]
+          "Il nascondiglio di {A} passa a {B} con una stretta di mano e un'aria innocente. ¦ Il contratto era a voce.",
+        "{B} chiede a {A} un posto tranquillo per una notte. Al mattino il posto è occupato, e la serratura è nuova."]
       },
       guai: {
         mente: ["La Mente scarsa di {A} si lascia sfuggire il piano con {B} dopo un bicchiere: ora la Mente lavora per {B}.",
-          "La Mente di {A} sbaglia tavolo, si siede con {B} e comincia a pianificare con loro: il piano ora è di {B}."],
+          "La Mente di {A} sbaglia tavolo, si siede con {B} e comincia a pianificare: il piano ora è di {B}."],
         travestimento: ["La Mente di {A} presta il travestimento a {B} per una foto ricordo: il travestimento resta a {B}.",
           "La Mente di {A} scambia le borse al guardaroba: il travestimento finisce nella borsa di {B}."],
         fuga: ["La Mente di {A} firma per sbaglio un foglio che cede il mezzo a {B}: sembrava un autografo.",
@@ -3546,52 +3637,78 @@ window.SG_ASTA_RAPINA = {
       difende: {
         nascondiglio: ["{B} chiede di vedere le cose di {A}, ma sono al sicuro nel nascondiglio: al bar non c'è niente da portare via.",
           "{B} fruga nella borsa di {A} e trova solo panini: il bottino e il resto stanno nel nascondiglio, lontano.",
-          "{B} prova a sbirciare nelle tasche di {A}: il prezioso è nel nascondiglio e le tasche hanno solo un fazzoletto."],
+          "{B} prova a sbirciare nelle tasche di {A}: il prezioso è nel nascondiglio e le tasche hanno solo un fazzoletto.",
+        "{B} segue {A} con lo sguardo fino alla porta, ma il nascondiglio non è scritto da nessuna parte. ¦ Nemmeno sul tovagliolo."],
         mente: ["{B} prova un trucco vecchio, ma la Mente di {A} lo riconosce al volo e sorride: niente passa di mano.",
           "{B} finge di inciampare nel tavolo per distrarre il bar: la Mente di {A} capisce il gioco e controlla ogni cosa.",
-          "{B} chiede a {A} di tenere una borsa: la Mente fiuta la trappola e rifiuta con cortesia."],
+          "{B} chiede a {A} di tenere una borsa: la Mente fiuta la trappola e rifiuta con cortesia.",
+        "{B} propone un brindisi per fare confusione. La Mente di {A} brinda ad acqua e conta le borse: ci sono tutte.",
+        "La Mente di {A} ha già previsto la mossa di {B}: sul tavolo c'è una borsa finta, piena di sale."],
         fortuna: ["Una volante si ferma davanti al bar dei ladri: {A} e {B} escono da uscite diverse, ognuno con le sue cose.",
           "Un poliziotto entra a prendere il caffè e il bar si svuota: {A} e {B} se ne vanno ognuno per la sua strada.",
-          "Salta la luce in tutto il bar: quando torna, {A} e {B} hanno ancora le proprie cose e un gran mal di testa."]
+          "Salta la luce in tutto il bar: quando torna, {A} e {B} hanno ancora le proprie cose e un gran mal di testa.",
+        "{B} prende la borsa sbagliata: dentro ci sono i panni della barista. {A} si tiene la sua, e anche una risata.",
+        "{B} allunga la mano proprio quando il gatto del bar salta sul tavolo: {A} si gira e riprende la borsa."]
       },
       allea: ["{A} e {B} brindano nel bar dei ladri: stanotte si coprono a vicenda, domani si vedrà.",
         "{B} avvisa del posto di blocco e {A} ricambia indicando un vicolo sicuro: patto fatto con una stretta di mano.",
         "{A} e {B} scrivono un patto sul tovagliolo: stanotte si coprono a vicenda. Il barista fa da testimone.",
         "{A} e {B} si scambiano i numeri: stanotte, se suona un campanello, ci si avvisa a vicenda.",
-        "Al bar dei ladri {A} e {B} decidono che la polizia è un nemico più grosso: stanotte stanno dalla stessa parte."]
+        "Al bar dei ladri {A} e {B} decidono che la polizia è un nemico più grosso: stanotte stanno dalla stessa parte.",
+        "Il conto lo paga {A}, la mancia {B}: per stanotte la società è fondata.",
+        "{A} e {B} scoprono di avere lo stesso commissario alle calcagna: stanotte si dividono la guardia."]
     },
     duello: {
       intro: ["Il tabellone dice: ultimo volo, un solo posto. {A} e {B} lo leggono insieme e partono di corsa.",
         "Un biglietto, due aspiranti: {A} e {B} filano verso l'aeroporto.",
         "Una voce dice «ultima chiamata, un posto»: {A} e {B} si guardano e corrono verso l'aeroporto.",
-        "Un solo posto sull'ultimo volo per l'isola lontana: {A} e {B} lasciano il tavolo e si fiondano al gate."],
+        "Un solo posto sull'ultimo volo per l'isola lontana: {A} e {B} lasciano il tavolo e si fiondano al gate.",
+        "Un aereo scalda i motori, un sedile libero: {A} e {B} hanno visto lo stesso annuncio.",
+        "Sciopero dei voli, ne parte uno solo e c'è un solo sedile. {A} e {B} corrono con le borse in spalla.",
+        "L'ultimo biglietto per l'isola è al banco 7. {A} e {B} arrivano da due ingressi opposti della città."],
       corsa: {
-        con: ["Il mezzo di {A} brucia i semafori e arriva all'aeroporto con cinque minuti di vantaggio: {B} è ancora per strada.",
-          "Con il mezzo giusto {A} taglia per i campi e arriva al terminal quando {B} è ancora nel traffico.",
-          "Il motore di {A} urla fino all'aeroporto: il gate è già raggiunto quando {B} imbocca la tangenziale."],
-        senza: ["A piedi {A} scorge un camion di passaggio e si fa dare un passaggio fino all'aeroporto: {B} arriva dopo.",
+        con: ["Il mezzo di {A} arriva all'aeroporto con cinque minuti di vantaggio: {B} è ancora per strada.",
+          "Con il mezzo giusto {A} evita la coda e arriva al terminal quando {B} è ancora nel traffico.",
+          "Il mezzo di {A} fa il suo dovere: il gate è già raggiunto quando {B} imbocca la tangenziale.",
+        "Il mezzo di {A} trova la strada libera fino alle partenze. {B} trova una fila che non finisce più.",
+        "{A} lascia il mezzo davanti alle partenze senza nemmeno parcheggiare. {B} cerca ancora l'uscita giusta."],
+        senza: ["A piedi {A} scorge un camion di passaggio e sale al volo fino all'aeroporto: {B} arriva dopo.",
           "{A} sale sull'autobus giusto e scende al terminal con un minuto di vantaggio su {B}.",
-          "{A} taglia per i giardini correndo tra i passanti e arriva al terminal con il fiatone, mentre {B} è ancora al semaforo."]
+          "{A} taglia per i giardini correndo tra i passanti e arriva al terminal con il fiatone, mentre {B} è ancora al semaforo.",
+        "{A} si aggrappa al trenino dei bagagli e arriva al banco. {B} segue i cartelli, che portano al parcheggio.",
+        "{A} trova un taxi con un autista che ama le sfide. {B} al terminal arriva dopo, e di parecchio."]
       },
       scaletta: {
         prima: {
           con: ["Al gate il controllore guarda il passaporto e il travestimento di {A} gli sembra perfetto: si sale mentre {B} arriva col fiatone.",
             "Il travestimento di {A} convince il metal detector e il poliziotto: l'aereo parte e {B} arriva al banco a porte chiuse.",
-            "Con il travestimento addosso {A} passa il controllo come se andasse in vacanza: {B} arriva quando la scaletta è alzata."],
+            "Con il travestimento addosso {A} passa il controllo come se andasse in vacanza: {B} arriva quando la scaletta è alzata.",
+        "L'agente al gate saluta il travestimento di {A} e non guarda oltre: la porta si chiude davanti a {B}.",
+        "Nel travestimento {A} non sbaglia una battuta e il controllo finisce subito. {B} vede l'aereo dalla vetrata."],
           senza: ["{A} passa il controllo con un sorriso e un passaporto fortunato: {B} arriva quando la porta è già chiusa.",
-            "Il metal detector non suona per {A}, che sale sull'aereo: {B} arriva ancora senza fiato."]
+            "Il metal detector non suona per {A}, che sale sull'aereo: {B} arriva ancora senza fiato.",
+        "Il controllore ha finito il turno e timbra senza guardare: {A} sale, {B} trova la luce spenta.",
+        "{A} si mescola a una squadra di pallavolo in partenza. {B} arriva quando l'ultima borsa è già a bordo."]
         },
         dopo: {
           con: ["Al controllo fermano {B} per una valigia sospetta: col travestimento {A} passa senza un sospiro e sale a bordo.",
             "Il poliziotto ferma {B} per un'impronta già registrata: {A} cammina dietro, con il travestimento, e passa.",
-            "La polizia ferma {B} al metal detector: {A} aspetta in coda, col travestimento addosso, e supera il cancello."],
+            "La polizia ferma {B} al metal detector: {A} aspetta in coda, col travestimento addosso, e supera il cancello.",
+        "Nella borsa di {B} suona la sveglia rubata alla banca. Dietro, col travestimento, {A} passa e non si volta.",
+        "{B} litiga col controllore per una bottiglietta d'acqua: {A} passa accanto, travestimento perfetto, e sale."],
           senza: ["Al gate fermano {B} per un documento scaduto: {A} passa per un soffio, senza travestimento e con il fiato corto.",
-            "La polizia ferma {B} e {A} approfitta della confusione: passa il controllo e sale a bordo prima della chiusura."]
+            "La polizia ferma {B} e {A} approfitta della confusione: passa il controllo e sale a bordo prima della chiusura.",
+        "{B} è al gate, ma il biglietto è nell'altra giacca. {A} arriva col suo in mano e prende il posto.",
+        "Chiamano «l'ultimo passeggero» e {B} alza la mano sbagliata: quella col bottino. {A} sale al suo posto."]
         }
       },
       fine: ["L'aereo decolla con {A} al finestrino: {B} resta al gate e la polizia arriva con il caffè e le manette.",
         "Mentre l'aereo sale tra le nuvole, {A} brinda con un succo: sulla pista {B} saluta e un agente prende appunti.",
-        "{A} guarda dal finestrino la città che si allontana: al gate la polizia raggiunge {B} con le manette e un sorriso."]
+        "{A} guarda dal finestrino la città che si allontana: al gate la polizia raggiunge {B} con le manette e un sorriso.",
+        "L'aereo di {A} diventa un puntino. {B} chiede quando parte il prossimo, e risponde un agente.",
+        "{A} chiede il posto finestrino e due noccioline. {B}, giù in sala d'attesa, ha due agenti accanto.",
+        "L'aereo buca le nuvole con {A} a bordo. {B} fa cadere la borsa, e la borsa si apre davanti alla polizia.",
+        "A terra {B} racconta ogni cosa al commissario. In cielo {A} abbassa lo schienale e chiude gli occhi."]
     }
   }
 };
