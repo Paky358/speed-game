@@ -345,16 +345,23 @@
         if (r0.deciso !== r0.momenti.indexOf(du[1])) no("racconto " + g + ": col duello il momento che decide non è la scaletta");
       }
       if (r0.deciso == null || !r0.momenti[r0.deciso]) no("racconto " + g + ": niente momento che ha deciso");
+      // 🎒 (23 dic 2026) la storia si ferma quando la partita è decisa; in 2 e in 3 nessuno è fuori prima della quarta prova; chi vince ha usato tutto
+      else if (r0.momenti[r0.deciso].fuori && r0.deciso !== r0.momenti.length - 2) no("racconto " + g + ": dopo che la partita è decisa la storia va avanti");
+      var pr = 0; if (N <= 3) r0.momenti.forEach(function (m) { if (m.k === "fase") pr++; else if (m.fuori && pr < 4) no("racconto " + g + " in " + N + ": qualcuno è fuori alla prova " + pr); });
+      var iw = r0.ids.indexOf(r0.classifica[0].id), us = conta["u" + N] = conta["u" + N] || [0, 0]; us[1]++;
+      if (gio[iw].kit.filter(function (c) { return !c.maledetta; }).every(function (c) { return r0.momenti.some(function (m) { return m.ogg && m.ogg.nome === c.nome && (m.chi === iw || m.a === iw || m.b === iw); }); })) us[0]++;
       var fuoriVisti = r0.momenti.filter(function (m) { return m.fuori; }).length;
       if (fuoriVisti < N - 1 && !fine.elic) no("racconto " + g + ": in " + N + " escono solo in " + fuoriVisti);
       if (s.length > 40000) no("racconto " + g + " in " + N + ": " + s.length + " caratteri (troppi per la foto)");
       lung.push(s.length);
     }
     if ((conta.bis || 0) > 10) no("frasi uguali due volte nello stesso racconto: " + conta.bis + " su 3.000 racconti (al massimo 10)");
+    var usi = [2, 3, 4, 6, 8, 10].map(function (k) { return Math.round(100 * conta["u" + k][0] / conta["u" + k][1]); });
+    usi.forEach(function (u, i) { if (u < (i < 2 ? 78 : i < 3 ? 80 : 90)) no("in " + [2, 3, 4, 6, 8, 10][i] + " chi vince ha usato tutti i suoi oggetti solo nel " + u + "% dei racconti"); });
     lung.sort(function (a, b) { return a - b; });
     if (conta.inc < 450 || conta.inc > 1200) no("l'incontro capita in " + conta.inc + " racconti su 3.000 (atteso circa 1 su 3)");
     if (conta.duel < 400 || conta.duel > 1000) no("il duello dell'elicottero capita in " + conta.duel + " racconti su 3.000 (atteso circa 1 su 4)");
-    return n + " oggetti, " + frasi + " frasi, " + nEv + " frasi degli eventi rari; 3.000 racconti: " + conta.m + " momenti, " + conta.elic + " con l'elicottero (" + conta.duel + " col duello), " + conta.inc + " incontri (" + conta.ruba + " furti), grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + ")";
+    return n + " oggetti, " + frasi + " frasi, " + nEv + " frasi degli eventi rari; 3.000 racconti: " + conta.m + " momenti, " + conta.elic + " con l'elicottero (" + conta.duel + " col duello), " + conta.inc + " incontri (" + conta.ruba + " furti), chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + ")";
   } });
 
   // ---- stesso telefono: dall'home fino all'asta ----

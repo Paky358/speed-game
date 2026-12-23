@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 725,
+    data: "23 dicembre 2026",
+    titolo: "🎒 L'Asta: nella storia entrano tutti i tuoi oggetti",
+    descrizione: [
+      "Zombie e Colpo in Banca: la storia chiama gli oggetti che non si sono ancora visti. Chi arriva in fondo li usa quasi sempre tutti e quattro.",
+      "I quattro tipi di oggetto valgono uguale: nessun acquisto conta meno degli altri.",
+      "In 2 e in 3 nessuno esce prima della quarta prova. E quando la partita è decisa, si va dritti al finale."
+    ]
+  },
+  {
     v: 724,
     data: "23 dicembre 2026",
     titolo: "🃏 Black Jack e Scopa: nomi interi e torneo più sicuro",
