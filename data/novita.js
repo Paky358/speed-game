@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 710,
+    data: "23 dicembre 2026",
+    titolo: "🔁 La partita ti aspetta",
+    descrizione: [
+      "⚽ Mini Asta del Fanta: se giochi da solo e la pagina si ricarica o si chiude, riaprendo il sito torni dentro la tua partita, allo stesso punto. Ti aspetta 20 minuti.",
+      "🐣 Alla prima asta una riga ti spiega come non restare senza crediti.",
+      "👤 Durante la giornata sul tuo riquadro c'è scritto «Tu».",
+      "🧤 Nei rigori da ripetere il portiere non salta più di lato prima del tiro."
+    ]
+  },
+  {
     v: 709,
     data: "23 dicembre 2026",
     titolo: "🚪 Si entra subito, e i nomi interi",

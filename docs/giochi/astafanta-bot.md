@@ -279,3 +279,23 @@ la connessione e poi la riprendo subito, deve darmi la possibilità di continuar
 - Nella schermata niente che dica Bot o persone vere, nessun «X è entrato»: si vede solo la riga che si riempie.
 - **⏱️ L'attesa resta di circa 28 secondi: VOLUTI** (21 dic 2026 sera; il proprietario: «per cercare di far trovare più giocatori possibili rimane più tempo in attesa»). Quasi 3 s di ricerca + 25 di tavolo (`TROVA_ATTESA`): non si accorciano. Novità v680: gli arrivi sono sparsi (se non entra nessuno, uno in mezzo all'attesa SEMPRE, prima il 55% delle volte, e uno negli ultimi 5 secondi; il quarto si trova quando si comincia). I posti vuoti dicono «Posto libero» (prima «In arrivo…» fino all'ultimo) e sotto «Si gioca sempre in 4: se resta un posto libero, si riempie quando si comincia»: è quello che succede davvero; nessuna scritta dice che sono Bot, e nessuna dice che sono persone.
 - **👤 Il tuo posto c'è dal primo istante** (21 dic 2026 sera, novità v680; il proprietario: «quando cerchi una partita il tuo nome non esce subito, ma ci mette tipo un paio di secondi ad uscire»). Nome, gettone e gradino si prendono dal telefono (`mioPosto`), sempre al primo posto sul proprio schermo; «cerco», «entro» e il tavolo sono la STESSA schermata (prima si rifaceva due volte) e quando risponde la rete io non mi sposto.
+
+## 🔁 La partita coi soli Bot si ritrova dopo la ricarica (23 dic 2026, novità v710)
+Il proprietario, dalle proposte per chi arriva da TikTok (chat «🔎 Trova la partita»): chi ricarica o chiude la pagina a metà torna dentro la SUA
+partita, allo stesso punto, senza passaggi in più.
+- **Quando vale**: «Trova la partita» senza altre persone al tavolo, la partita coi Bot senza rete e «Gioca coi Bot». Con anche solo un'altra
+  persona al tavolo resta «Rientra» di prima (`salvaRientro`): i due modi non valgono mai insieme.
+- **Dove sta**: `t.ricordaSola(stato, soloQui, dura)` (core.js) scrive sul telefono (`sg-partita-sola`; l'ultimo momento in cui la si guardava in
+  `sg-partita-sola-v`, ogni secondo). `rientroAutomatico` la riapre con `t.ripresa` (`sola: true`), senza rete: a un tavolo ripreso non entra nessuno.
+- **Allo stesso punto**: all'asta lo stesso calciatore con la stessa offerta e chi aveva passato (riparte solo il tempo); nella giornata il tempo si
+  ferma mentre la pagina è chiusa (`spostaPiano` con lo scarto). Punti, trofei e classifica degli allenatori contano una volta sola (la sessione è la stessa).
+- **Quanto dura**: 20 minuti da quando si è usciti, come le stanze; sul podio 5. Scaduta: si apre la prima schermata con «⌛ La partita che avevi
+  lasciato è scaduta». Uscendo con ‹ o cominciando un'altra partita si butta. Un link che apre un altro gioco vince lui.
+- **Non fatto, per scelta del proprietario**: la ricerca che riprende da sola dopo la ricarica nell'attesa; l'invito a salvare il profilo sul podio.
+- **Prova**: `D:/SG-ospite-tiktok/ricarica.js` (fai "tutto": ricarica a metà asta, chiude a metà giornata, ricarica sul podio).
+
+## 🐣 Prima asta, «Tu», «8 min» (23 dic 2026, novità v710, approvate dal proprietario)
+- **La riga della prima asta** (`rigaPrima`): «Ti servono 5 calciatori: tieni almeno 1 credito per ognuno», per 15 secondi, al posto di «puoi arrivare
+  a…» (stessa riga e stessa misura). Solo a chi non ha mai finito un'asta (statistiche del profilo o dell'ospite) e non ha ancora comprato nessuno.
+- **«Tu»** (`.st-gio-tu`): una targhetta sul bordo del proprio riquadro nella giornata, sopra lo spazio dei nomi.
+- **«8 min»** nella tessera di Trova la partita (misurati: 7-8 minuti fino al podio); la durata del gioco in alto è «8-15 min» (con gli amici si va fino a 15).

@@ -88,6 +88,22 @@
       localStorage.setItem("sg-ripresa", tx); return true;
     } catch (e) { console.warn("Ripresa non salvata: " + (e && e.message)); return false; }
   }
+  // ---- 🔁 La partita da solo coi Bot (23 dic 2026, il proprietario, per chi arriva da TikTok): non c'è una stanza, la partita sta solo su questo
+  // telefono. t.ricordaSola (core.js) la scrive qui; ricaricando o riaprendo il sito si torna dentro, allo stesso punto. Vale 20 minuti da
+  // quando si è usciti (o meno, se il gioco lo dice: sul podio); K_SOLA_V = l'ultimo momento in cui la guardavo, ogni secondo.
+  // { gioco, t, stato, soloQui, imp, nome, xp (ms già giocati), dura, r (quante volte ho provato a riaprirla senza riuscirci) }
+  var K_SOLA = "sg-partita-sola", K_SOLA_V = "sg-partita-sola-v";
+  function scriviSola(o) { try { localStorage.setItem(K_SOLA, JSON.stringify(o)); return true; } catch (e) { scriviM(localStorage, K_SOLA, null); return false; } }   // (non ci sta: meglio niente che una vecchia)
+  function segnaSola() { scriviM(localStorage, K_SOLA_V, Date.now()); }
+  function scordaSola() { scriviM(localStorage, K_SOLA, null); scriviM(localStorage, K_SOLA_V, null); }
+  // la partita da riprendere; null = non c'è. { scaduta: true } = c'era, ma è passato troppo tempo
+  function partitaSola() {
+    var o = leggiM(localStorage, K_SOLA); if (!o || !o.gioco || o.stato == null || !giocoDa(o.gioco)) return null;
+    o.v = +leggiM(localStorage, K_SOLA_V) || +o.t || 0;
+    var via = Date.now() - o.v;
+    if (via >= (+o.dura || DURATA_RIPRESA) || (+o.r || 0) >= 3) return o.dura || via > 864e5 ? null : { scaduta: true };
+    return o;
+  }
   // c'è una partita da riprendere per questa stanza ricordata (anche senza profilo: c'è il nome dell'host)
   function ripresaValida(mt) { var g = mt && giocoDa(mt.gioco); return !!(g && g.riprende && ripresaDi(g.id, mt.codice)); }
   // la Sala che ho aperto io: si salva a ogni invio a tutti e si riapre con lo stesso codice
@@ -1083,7 +1099,7 @@
   cuore.dimenticaStanza = dimenticaStanza; cuore.fermaRiserva = fermaRiserva; cuore.impSalvabili = impSalvabili; cuore.linkSessione = linkSessione;
   cuore.miaSalaRecente = miaSalaRecente; cuore.miaStanzaRecente = miaStanzaRecente; cuore.nomeStanza = nomeStanza;
   cuore.ricordaMiaSala = ricordaMiaSala; cuore.ricordaNomeStanza = ricordaNomeStanza; cuore.ricordaSalaIeri = ricordaSalaIeri;
-  cuore.ricordaStanza = ricordaStanza; cuore.rientraStanza = rientraStanza; cuore.ripresaDi = ripresaDi; cuore.ripresaValida = ripresaValida;
+  cuore.ricordaStanza = ricordaStanza; cuore.rientraStanza = rientraStanza; cuore.ripresaDi = ripresaDi; cuore.scriviSola = scriviSola; cuore.segnaSola = segnaSola; cuore.scordaSola = scordaSola; cuore.partitaSola = partitaSola; cuore.ripresaValida = ripresaValida;
   cuore.riservaPer = riservaPer; cuore.salaDiIeri = salaDiIeri; cuore.scordaRipresa = scordaRipresa; cuore.scriviRipresa = scriviRipresa;
   cuore.gtMio = gtMio; cuore.gtBot = gtBot; cuore.gtMappaFoto = gtMappaFoto;   // 😀 il mio gettone col colore della serata che tengo
   cuore.gtCambia = gtCambia; cuore.gtSiSceglie = gtSiSceglie; cuore.gtScelti = gtScelti;   // 🎨 il colore scelto in saletta
