@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 721,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz: più di 700 altre domande nuove",
+    descrizione: [
+      "Tante in più in tutte le categorie: anni 80, 90 e 2000, calcio, serie TV, videogiochi, musica italiana, cucina, miti e fiabe, moda, patente e leggi di tutti i giorni.",
+      "In tutto ora sono quasi 7.700, in 31 categorie."
+    ]
+  },
+  {
     v: 720,
     data: "23 dicembre 2026",
     titolo: "💡 Il Quiz: quasi 1.000 domande nuove",

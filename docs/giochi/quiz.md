@@ -294,6 +294,7 @@ Via del proprietario tramite il Cervello («DOMANDE NUOVE PER IL QUIZ, scritte d
 - **Come sono fatte**: un aiutante scrive 60 domande con la fonte letta, un ALTRO le rilegge alla cieca (le quattro risposte mescolate, senza sapere la giusta), cerca lui la fonte e scarta nel dubbio. Regole in `D:/SG-quiz-prove/nuove5/SCRIVI.md` e `CONTROLLA.md`. I conti (scritte, tenute, fuori col motivo) in `scartate.md` lì; le domande con le fonti in `D:/SG-quiz-prove/domande/nuove5/<categoria>.json`.
 - Fuori anche le domande su salute, guai o vita privata di persone vere, e quelle che possono cambiare.
 - Marche e nomi veri nelle domande vanno bene (la regola dei nomi protetti vale solo per i nomi dei NOSTRI giochi).
+- **Secondo blocco, lo stesso giorno** (novità v721): 1.799 scritte in tutto, 1.700 tenute, 99 fuori; il Quiz è a 7.696 domande. I doppioni di risposta si cercano con `D:/SG-quiz-prove/nuove5/uguali.js <lotto>` (stessa risposta giusta già nel gioco): anche due domande diverse sono di troppo se una svela l'altra.
 - Prova corta: `partita-intera/motore.js --gioco quiz --giro nuove` con `QUIZ_CAT=social,marche,calcio` (le categorie che escono al voto).
 
 ## 🗳️ Il voto della categoria in tanti (21 dic 2026, novità v677)
