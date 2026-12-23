@@ -2683,19 +2683,19 @@
       "Un solo telefono <b>appoggiato al tavolo</b>: tutti vedono le carte e ognuno tocca il proprio tasto.",
       "Due temi, si sceglie nel ⚙️: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno), e <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
       "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo avatar).",
-      "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo il vincitore.</b> Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
+      "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo chi vince.</b> Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
-      "<b>📖 Alla fine il racconto</b>: giorni e notti, e a ogni fase un imprevisto mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. 🧟 Con gli zombie <b>vince l'ultimo che resta in piedi</b>. 🏦 Nel colpo in banca la prima notte si apre il caveau, poi arriva la polizia: chi finisce dentro (🚔) è fuori e <b>vince chi la fa franca</b>. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma.",
-      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. Il <b>primo che se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>).",
-      "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
+      "<b>📖 Alla fine il racconto</b>: giorni e notti, e a ogni fase un imprevisto mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. 🧟 Con gli zombie <b>vince chi resta in piedi più a lungo</b>. 🏦 Nel colpo in banca la prima notte si apre il caveau, poi arriva la polizia: chi finisce dentro (🚔) è fuori e <b>vince chi la fa franca</b>. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma.",
+      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. <b>Chi se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>).",
+      "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 mani bucate, 🧊 il braccino corto, 🎯 mira da ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
   function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
-      "Chi ha già l'offerta più alta <b>può rialzare da solo</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
+      "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
@@ -2704,7 +2704,7 @@
       "<b>🔄 Scambi a fine asta</b> (nel ⚙️, accesi di partenza): finita l'asta, prima di scoprire le rose, tutti entrano nel mercato: in alto la tua rosa, sotto quelle degli altri (4 per pagina) e le partite della giornata. Tocchi i calciatori che vuoi di un altro e i tuoi dello stesso ruolo si scelgono da soli (se ne hai più di uno, tocchi tu quale dai); «📨 Proponi» e all'altro arriva la proposta, che accetta o rifiuta. Le rose restano sempre giuste (portiere per portiere, e lo stesso numero per reparto). Il mercato ha un tempo; chi tiene la partita lo chiude o lo allunga.",
       "<b>⭐ L'overall all'asta</b> (nel ⚙️, spento di partenza): se lo accendete, l'overall di ogni calciatore si vede già sul maxischermo mentre è all'asta e, una volta comprato, nella rosa e nella formazione finale. Spento resta segreto fino alla fine.",
       "<b>🏆 3 giornate</b> (si sceglie nel ⚙️): le stesse rose giocano tre giornate di fila, ognuna con partite sorteggiate da capo. Le prime due si vedono <b>veloci</b> (solo i momenti dei vostri calciatori), con la classifica dopo ognuna; la terza si gioca <b>intera</b>, partendo dai punti delle prime due. Vince chi fa <b>più fantapunti sommati</b>.",
-      "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 lo sprecone, 🧊 il braccino corto, 🎯 il cecchino dell'ultimo secondo… e con <b>📸</b> mandi la foto della tua rosa nel gruppo."
+      "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 mani bucate, 🧊 il braccino corto, 🎯 mira da ultimo secondo… e con <b>📸</b> mandi la foto della tua rosa nel gruppo."
   ];
   // 🧟 UN TEMA ALLA VOLTA (3 dic 2026, il proprietario: «conviene far sparire gli altri argomenti dell'asta e farne uno alla volta fatto
   // benissimo come abbiamo fatto questo»): si vedono solo i temi di TEMI_VISIBILI (null = tutti, come prima). Gli altri restano nel codice
@@ -3173,7 +3173,7 @@
     if (prima == null) return null;
     var salto = prezzo - prima;
     if (budget && prezzo > budget / 2 && prima <= budget / 2) return uguale(chi + "|" + prezzo, ["Follia! " + prezzo + " da " + chi + "!", prezzo + "?! " + chi + " ha perso la testa!", "Follia pura: " + prezzo + " a " + chi + "!"]);
-    if (stesso) return uguale(chi + "|" + prezzo, [chi + " rialza da solo: " + prezzo + "! Lo vuole proprio!", chi + " rilancia su se stesso: " + prezzo + "! 😂", "Ancora " + chi + "! " + prezzo + ", chi lo ferma?"].concat([chi + " rilancia su sé stesso: " + prezzo + "!", chi + " si rilancia da solo: " + prezzo + "!", chi + " fa a gara con sé: " + prezzo + "!", chi + " alza ancora! " + prezzo + ", da solo!", chi + " sfida sé stesso: " + prezzo + "!", "Che fretta, " + chi + "! Ora " + prezzo + "!"]));   // 💬 (15 dic 2026: più frasi)
+    if (stesso) return uguale(chi + "|" + prezzo, [chi + " rialza ancora: " + prezzo + "! Lo vuole proprio!", chi + " alza la sua stessa offerta: " + prezzo + "! 😂", "Ancora " + chi + "! " + prezzo + ", e chi risponde?"].concat([chi + " era già in testa e sale: " + prezzo + "!", chi + " rilancia ancora: " + prezzo + "!", chi + " fa a gara con sé: " + prezzo + "!", chi + " alza ancora! " + prezzo + ", senza attendere!", chi + " rincara la sua offerta: " + prezzo + "!", "Che fretta, " + chi + "! Ora " + prezzo + "!"]));   // 💬 (15 dic 2026: più frasi)
     if (salto >= grosso) return uguale(chi + "|" + prezzo, ["Salto di " + salto + "! " + chi + " non scherza: " + prezzo + "!", "Boom! +" + salto + " da " + chi + ": " + prezzo + "!"].concat([chi + " salta di " + salto + ": " + prezzo + "!", "Che balzo! +" + salto + ", " + chi + " a " + prezzo + "!", chi + " alza di " + salto + "! Siamo a " + prezzo + "!", "+" + salto + " di " + chi + ": " + prezzo + "!", chi + " piazza +" + salto + ": ora " + prezzo + "!", "Colpo di " + chi + ": +" + salto + ", " + prezzo + "!"]));
     return null;
   }
@@ -4535,14 +4535,14 @@
   var DEL_SQ = { Atalanta: "dell'Atalanta", Inter: "dell'Inter", Udinese: "dell'Udinese", Fiorentina: "della Fiorentina", Juventus: "della Juventus", Lazio: "della Lazio", Roma: "della Roma" };
   function delSq(sq) { return DEL_SQ[sq] || "del " + sq; }
   var BATTUTE_BAN = {
-    rialzo: ["{chi} rialza da solo… non si fida neanche di sé stesso", "{chi} si rilancia da solo: strategia o confusione?", "Rilancio su sé stesso di {chi}: spaventare gli altri costa caro", "{chi} offre contro {chi}. Chi vincerà?"],
+    rialzo: ["{chi} rialza la sua stessa offerta… la prudenza non è mai troppa", "{chi} rilancia ancora: strategia o confusione?", "Altro rilancio di {chi}: spaventare gli altri costa caro", "{chi} offre contro {chi}. Chi vincerà?"],
     guerra: ["È guerra tra {a} e {b} per {nome}!", "{a} e {b} non mollano: qui qualcuno si fa male", "{a} contro {b}: portate i popcorn 🍿", "{a} e {b} si sono innamorati dello stesso calciatore"],
-    salto: ["{chi} butta {prezzo} sul tavolo: si fa sul serio", "Offerta pesante di {chi}! Gli altri tremano", "{chi} fa il salto: chi lo segue?"],
-    regalo: ["{nome} a {chi} per 1? Ma dormivate tutti?", "{chi} si porta a casa {nome} per 1: rapina a mano armata", "Per 1 credito {nome} va a {chi}… gli altri erano al bar", "{chi} prende {nome} al prezzo di un caffè", "Saldi di fine stagione: {nome} a {chi} per 1", "{nome} per 1? {chi} ringrazia e se ne va zitto zitto"],
+    salto: ["{chi} butta {prezzo} sul tavolo: si fa sul serio", "Offerta pesante di {chi}! Gli altri tremano", "{chi} fa il salto: chi segue?"],
+    regalo: ["{nome} a {chi} per 1? Ma dormivate tutti?", "{chi} si porta a casa {nome} per 1: rapina a mano armata", "Per 1 credito {nome} va a {chi}… gli altri erano al bar", "{chi} prende {nome} al prezzo di un caffè", "Saldi di fine stagione: {nome} a {chi} per 1", "{nome} per 1? {chi} ringrazia e se ne va in silenzio"],
     follia: ["{prezzo} per {nome}? {chi}, spero tu sappia cosa fai", "{chi} ha svuotato il portafoglio per {nome}", "Follia di {chi}! {prezzo} crediti: adesso deve segnare per forza"],
     nessuno: ["Nessuno vuole {nome}? Neanche i tifosi {del}?", "{nome} resta lì da solo… che tristezza", "Silenzio in sala per {nome}. Si accettano offerte, anche simboliche"],
     ufficio: ["{nome} va d'ufficio a {chi}: auguri!", "{chi}, {nome} te lo regala il banditore. Ringrazia", "D'ufficio a {chi}: chi tace acconsente"],
-    spiantato: ["{chi} ha finito i soldi: da adesso guarda e basta", "Portafoglio vuoto per {chi}: ora si tifa", "{chi} è al verde. Qualcuno gli offre un caffè?"]
+    spiantato: ["{chi} ha finito i soldi: da adesso guarda e basta", "Portafoglio vuoto per {chi}: ora si tifa", "{chi} è al verde. Chi offre un caffè?"]
   };
   var BAN_SEMPRE = { guerra: 1, follia: 1, nessuno: 1 };   // (questi passano anche se c'è appena stata un'altra battuta)
   function battutaBan(S, ev, x) {
@@ -12325,10 +12325,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (righe.length > 2) {   // 🍀 chi è salito di più tra la classifica del valore della rosa e quella dei punti
       var perValore = righe.slice().sort(function (a, b) { return b.totale - a.totale; });
       var fort = unico(righe, function (r) { var d = perValore.indexOf(r) + 1 - r.pos; return d > 0 ? d : null; });
-      if (fort) out.push({ icona: "🍀", titolo: "Il più fortunato", chi: fort, dett: "rosa da " + (perValore.indexOf(fort) + 1) + "° posto, punti da " + fort.pos + "°" });
+      if (fort) out.push({ icona: "🍀", titolo: "Fortuna sfacciata", chi: fort, dett: "rosa da " + (perValore.indexOf(fort) + 1) + "° posto, punti da " + fort.pos + "°" });
     }
     var turisti = righe.filter(function (r) { return !cal.some(function (x) { return x.r === r && x.ev.some(function (e) { return e.d > 0; }); }); });
-    if (turisti.length && turisti.length < righe.length) out.push({ icona: "😴", titolo: turisti.length > 1 ? "I turisti" : "Il turista", chi: turisti, dett: "neanche un bonus: tutti a guardare" + sotto });
+    if (turisti.length && turisti.length < righe.length) out.push({ icona: "😴", titolo: "In vacanza", chi: turisti, dett: "neanche un bonus: tutti a guardare" + sotto });
     return out;
   }
   function apriPremi(R, premi) {
@@ -12610,7 +12610,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var fanta = st && st.formato === "fanta";
     var box = el("div", { class: "as-kit" + (fanta ? "" : " temi") });
     box.appendChild(el("h3", { text: g.nome + " · " + avanzati(g.crediti) }));
-    if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessuno gli ha dato 5 ⭐" }));   // chi gli ha dato il voto più alto
+    if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessun voto da 5 ⭐" }));   // chi gli ha dato il voto più alto
     (fanta ? ordinaRosa(g.kit) : g.kit).forEach(function (c) {
       box.appendChild(el("div", { class: "riga" + (c.maledetta ? " maled" : "") }, fanta ? [
         el("span", { class: "em", text: (FANTA_RUOLI[c.ruolo] || {}).emoji }),
@@ -12647,7 +12647,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       gr.appendChild(el("div", { class: "as-pas-o r" + (i % 4) + (c.maledetta ? " maled" : "") }, [ el("span", icoAttr("em", c.emoji)),
         el("div", { class: "nm", text: c.nome }), c.maledetta ? el("div", { class: "ml", text: "🧨 −0,5 ⭐" }) : segnoKit(el, c) ]));
     });
-    if (!kit.length) gr.appendChild(el("p", { class: "as-msg", text: "Nessuna carta: è rimasto a mani vuote!" }));
+    if (!kit.length) gr.appendChild(el("p", { class: "as-msg", text: "Nessuna carta: si torna a casa a mani vuote!" }));
     box.appendChild(gr);
     var pall = el("div", { class: "as-pall" });
     for (var i = 0; i < n; i++) pall.appendChild(el("i", { class: i < k ? "ok" : i === k ? "on" : "" }));
@@ -12926,21 +12926,21 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }); });
       if (bomber && !pariB) cand.push({ icona: "⚽", titolo: "Il bomber", chi: bomber.r.nome, dett: nomeCampo(bomber.c.nome) + (bomber.r.prima ? (bomber.g > 1 ? " · " + bomber.g + " gol in 3 giornate" : " in gol") : bomber.g >= 4 ? " poker" : bomber.g === 3 ? " tripletta" : bomber.g === 2 ? " doppietta" : " in gol") });
     }
-    prova("🎯", "Il cecchino dell'ultimo secondo", function (x) { return x.s.cecchino; }, 1, function (v) { return v === 1 ? "ha vinto un'asta all'ultimo secondo" : v + " aste vinte all'ultimo secondo"; });
-    prova("💸", "Lo sprecone", function (x) { return x.spesi; }, 2, function (v) { return "ha speso " + v + " 💰"; });
+    prova("🎯", "Mira da ultimo secondo", function (x) { return x.s.cecchino; }, 1, function (v) { return v === 1 ? "ha vinto un'asta all'ultimo secondo" : v + " aste vinte all'ultimo secondo"; });
+    prova("💸", "Mani bucate", function (x) { return x.spesi; }, 2, function (v) { return "ha speso " + v + " 💰"; });
     prova("🧊", "Il braccino corto", function (x) { return x.avanzo; }, 2, function (v) { return "ha ancora " + v + " 💰"; });
     if (righe) prova("🤡", "Il bidone", function (x) { return migliorCarta(x, function (c) { return c.valore != null && c.prezzo ? c.prezzo - c.valore : null; }); }, 3,
       function (v, x, d) { return nomeCampo(d.c.nome) + " pagato " + d.c.prezzo + " 💰 (" + (OVR.on && d.c.ovr != null ? "overall " + d.c.ovr : "vale " + d.c.valore) + ")"; });
     if (!righe) {   // temi: chi ha preso il pacco a sorpresa (fortuna o sfortuna)
       L.forEach(function (x) { x.kit.forEach(function (c) {
-        if (c.pacco && c.tier === "A") cand.push({ icona: "🍀", titolo: "Il fortunello", chi: x.nome, dett: "nel pacco c'era " + c.nome });
+        if (c.pacco && c.tier === "A") cand.push({ icona: "🍀", titolo: "Fortuna sfacciata", chi: x.nome, dett: "nel pacco c'era " + c.nome });
         if (c.pacco && c.tier === "C") cand.push({ icona: "🤡", titolo: "Il pacco", chi: x.nome, dett: "nel pacco c'era " + c.nome });
       }); });
     }
     prova("🔥", "Il colpo di testa", function (x) { return x.s.maxPrezzo; }, 3, function (v, x) { return v + " 💰 per " + (righe ? nomeCampo(x.s.maxCarta) : x.s.maxCarta); });
-    prova("🛍️", "Il re degli affari", function (x) { return x.s.affari; }, 2, function (v) { return v + (righe ? " calciatori" : " carte") + " a 1 💰"; });
-    prova("🚀", "Il saltatore", function (x) { return x.s.salti; }, 2, function (v) { return v + " salti grossi"; });
-    prova("📣", "Il chiacchierone", function (x) { return x.s.rilanci; }, 6, function (v) { return v + " rilanci"; });
+    prova("🛍️", "Fiuto per gli affari", function (x) { return x.s.affari; }, 2, function (v) { return v + (righe ? " calciatori" : " carte") + " a 1 💰"; });
+    prova("🚀", "Salti da gigante", function (x) { return x.s.salti; }, 2, function (v) { return v + " salti grossi"; });
+    prova("📣", "Sempre la mano alzata", function (x) { return x.s.rilanci; }, 6, function (v) { return v + " rilanci"; });
     // al massimo 4, prima a persone diverse
     var out = [], usati = {};
     cand.forEach(function (c) { if (out.length < 4 && !usati[c.chi]) { out.push(c); usati[c.chi] = 1; } });
@@ -14026,7 +14026,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function nodoKitVm(el, g, rivela) {
     var box = el("div", { class: "as-kit temi" });
     box.appendChild(el("h3", { text: g.nome + " · " + avanzati(g.crediti) }));
-    if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessuno gli ha dato 5 ⭐" }));   // chi gli ha dato il voto più alto
+    if (rivela && g.votiDa) box.appendChild(el("div", { class: "as-voti-da", text: g.votiDa.length ? "🌟 5 ⭐ da " + g.votiDa.join(", ") : "nessun voto da 5 ⭐" }));   // chi gli ha dato il voto più alto
     g.kit.forEach(function (c) {
       box.appendChild(el("div", { class: "riga" + (c.maledetta ? " maled" : "") }, [
         el("span", icoAttr("em", c.emoji)),
@@ -14845,14 +14845,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // un tocco dal 💬 in alto (FRASI_TOCCO). Si vedono in un fumetto sulla squadra di chi parla, per 3 secondi: niente tasti coperti, niente
   // scorrere. Per ora solo nelle partite tenute da chi vede i Bot (BOT_FANTA).
   var FRASI_FANTA = {
-    parte: ["Preparate i portafogli", "Stasera vi lascio le briciole", "Chi tocca i miei, paga", "Che vinca il più furbo", "Ho già la squadra in testa", "Occhio, oggi non regalo niente"],
-    rilancio: ["Questo è mio", "Non ci pensare nemmeno", "Lascia stare, è roba mia", "Troppo poco, amico", "Ci provi?", "Mettiti comodo", "E io rilancio", "Hai sbagliato serata", "Ancora qui?", "Dai, che ci divertiamo"],
+    parte: ["Preparate i portafogli", "Stasera vi lascio le briciole", "Chi tocca i miei, paga", "Che vinca la testa più fina", "Ho già la squadra in testa", "Occhio, oggi non regalo niente"],
+    rilancio: ["Questo è mio", "Non ci pensare nemmeno", "Lascia stare, è roba mia", "Troppo poco, riprova", "Ci provi?", "Mettiti comodo", "E io rilancio", "Hai sbagliato serata", "Ancora qui?", "Dai, che ci divertiamo"],
     dispetto: ["Quanto ci tieni?", "Te lo faccio pagare caro", "Dai, un altro sforzo", "Lo vuoi davvero? Allora paga", "Ti serve, eh?", "Senza di lui come fai?", "Vediamo fin dove arrivi", "Mica è gratis", "Sento odore di disperazione", "Su, metti mano al portafoglio"],
-    molla: ["Te lo lascio", "Tienilo, è tutto tuo", "Auguri con quello lì", "Volevo solo vederti soffrire", "Ok, basta, è tuo", "Missione compiuta", "Goditelo, se ci riesci", "Contento tu…", "Ti ho fatto spendere, mi basta", "Prego, è tutto tuo"],
-    incastrato: ["Ops… e adesso?", "Dovevo fermarmi prima", "Va be', lo volevo comunque", "Mi sono fregato da solo", "Non dite niente, per favore"],
+    molla: ["Te lo lascio", "Tienilo, è tutto tuo", "Auguri con quello lì", "Volevo solo vederti soffrire", "Ok, basta, è tuo", "Missione compiuta", "Goditelo, se ci riesci", "Se ti piace così…", "Ti ho fatto spendere, mi basta", "Prego, è tutto tuo"],
+    incastrato: ["Ops… e adesso?", "Dovevo fermarmi prima", "Va be', lo volevo comunque", "Ho fatto tutto io", "Non dite niente, per favore"],
     vinta: ["Grazie, troppo gentili", "Lo sapevo che era mio", "Affare fatto", "Questo me lo incornicio", "Già vedo i gol", "Uno in più per me", "Nessuno ci credeva, io sì", "Venduto! A me", "Chi dorme non piglia calciatori", "Avanti il prossimo"],
-    ultimo: ["All'ultimo secondo, come piace a me", "Sveglia, ragazzi!", "Tic tac… mio", "Bisogna stare attenti fino alla fine", "Ve l'ho soffiato sotto il naso"],
-    strapagato: ["L'hai strapagato", "Con quei soldi prendevi due titolari", "Ti hanno visto arrivare", "Spero ti faccia almeno un gol", "Quella cifra me la segno", "Hai fatto un mutuo?", "Ricco tu", "Lo pagherai in panchina", "Che spreco", "Bel colpo… per chi te l'ha venduto"],
+    ultimo: ["All'ultimo secondo, come piace a me", "Sveglia, gente!", "Tic tac… mio", "Bisogna stare attenti fino alla fine", "Ve l'ho soffiato sotto il naso"],
+    strapagato: ["L'hai strapagato", "Con quei soldi prendevi due titolari", "Ti hanno visto arrivare", "Spero ti faccia almeno un gol", "Quella cifra me la segno", "Hai fatto un mutuo?", "Che lusso", "Lo pagherai in panchina", "Che spreco", "Bel colpo… per chi te l'ha venduto"],
     regalato: ["Regalato!", "Furto con destrezza", "Ma nessuno lo voleva?", "A quel prezzo lo prendevo anch'io", "Ci siamo distratti tutti", "Che affare, accidenti", "Mi è sfuggito", "Questa me la paghi"],
     nessuno: ["Nemmeno gratis", "Ma chi l'ha messo nel listone?", "Lui lo lascio a voi", "Silenzio in sala…", "Prima o poi toccherà a qualcuno", "Passo, grazie"],
     ufficio: ["Ti è toccato, auguri", "D'ufficio! Che fortuna", "Ecco il tuo regalo", "Almeno costa poco", "È destino", "Te l'hanno dato a forza"],
@@ -16289,7 +16289,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if ((botFantaOn() || st.trova) && !g.bot && !g.sost && st.fase !== "fine") { var bS = prendiBotFanta(1, nomiInPartita(st))[0]; if (bS) g.sost = { id: bS.id, nome: bS.nome, liv: bS.livello }; }   // 🤖 (pezzo 3) un Bot gioca al suo posto finché non torna
         if (st.fase === "asta" && verifica()) return;
         if (st.fase === "busta" && bustaFPiena()) return chiudiBustaF();   // ✉️ (chi se n'è andato non scrive: se mancava solo lui si aprono)
-        if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); if (x.a === id) esitoSc(x, false, true, null, "Scambio annullato: " + g.nome + " è uscito dalla partita"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
+        if (st.fase === "scambi" && st.scambi) st.scambi.prop = st.scambi.prop.filter(function (x) { if (x.da !== id && x.a !== id) return true; statoProp(x.n, "via"); if (x.a === id) esitoSc(x, false, true, null, "Scambio annullato: " + g.nome + " non è più in partita"); return false; });   // 🔄 (le sue proposte si chiudono: 📋 «non più valide»; ✅ chi esce non conta tra i pronti)
         bd();
       },
       // 🔎 (20 dic 2026) in «Trova la partita» chi sparisce senza salutare (📶) lascia SUBITO il posto a un Bot, che gioca col suo nome e la
@@ -16654,7 +16654,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function motivoProp(p) {
       var ga = perId(st, p.da), gb = perId(st, p.a);
       function mancano(gg, l) { return (l || []).filter(function (k) { return !(gg && gg.kit.some(function (c) { return chiaveKit(c) === k; })); }).map(function (k) { return nomeCampo(String(k).split("|")[0]); }); }
-      if (gb && gb.via) return "Scambio annullato: " + gb.nome + " è uscito dalla partita";
+      if (gb && gb.via) return "Scambio annullato: " + gb.nome + " non è più in partita";
       var lb = mancano(gb, p.vuoi), la = mancano(ga, p.dai);
       if (lb.length) return "Scambio annullato: " + (gb ? gb.nome : "l'altro") + " non ha più " + elencoNomi(lb);
       if (la.length) return "Scambio annullato: non hai più " + elencoNomi(la);
@@ -16690,7 +16690,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var pp = { da: id, a: m.con, dai: Array.isArray(m.dai) ? m.dai : [], vuoi: Array.isArray(m.vuoi) ? m.vuoi : [] };
         // 🚫 (20 dic 2026) la proposta non si può più fare (l'altro ha appena scambiato quei calciatori, o è uscito): prima spariva in silenzio, ora
         // chi l'ha mandata legge perché («Scambio annullato: Giulia non ha più Baturina») e ne può fare un'altra
-        if (gc.via) { esito(pp, false, true, null, "Scambio annullato: " + gc.nome + " è uscito dalla partita"); return bd(); }
+        if (gc.via) { esito(pp, false, true, null, "Scambio annullato: " + gc.nome + " non è più in partita"); return bd(); }
         var dai = chiavi(g, m.dai), vuoi = chiavi(gc, m.vuoi);
         if (!vuoi.length || dai.length !== pp.dai.length || vuoi.length !== pp.vuoi.length || !scambioValido(g, gc, dai, vuoi).ok) { esito(pp, false, true, null, motivoProp(pp) || "Scambio annullato: non si può più fare"); return bd(); }
         S.prop = S.prop.filter(function (p) { if (p.da === id) { statoProp(p.n, "rit"); return false; } return true; });   // (una proposta a testa: la nuova prende il posto di quella di prima, che risulta ritirata)

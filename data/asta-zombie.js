@@ -505,7 +505,7 @@ window.SG_ASTA_ZOMBIE = {
     "Tomahawk da Combattimento": { orda: {
         ok: ["{A} lancia il tomahawk: si pianta dove deve, lo recupera e rilancia. L'orda non fa in tempo a capire.",
           "Il tomahawk fa due giri in aria e lo zombie davanti a {A} cade. Uno alla volta, a ritmo di danza."],
-        perde: ["Il tomahawk vola oltre il muro e finisce nel fiume. {A} lo guarda affondare e scappa disarmato."],
+        perde: ["Il tomahawk vola oltre il muro e finisce nel fiume. {A} lo guarda affondare e scappa a mani vuote."],
         ferito: ["Un colpo andato storto e {A} si storce il polso sul manico del tomahawk. Si va avanti, un po' più piano."],
         male: ["Dopo il lancio {A} non ha più il tomahawk in mano e l'orda è già lì. Fuori, senza un secondo tentativo."] } },
     "Scudo Antisommossa e Manganello": { tag: "p", orda: {
@@ -1268,7 +1268,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["{A} sporge la testa per vedere se la strada è libera. Davanti al muso c'è un'orda, per niente amichevole."] } },
     "Fortino di Cuscini": { notte: {
         ok: ["{A} si seppellisce in un fortino di cuscini e coperte. L'orda cerca carne e trova un divano.",
-          "{A} costruisce un tunnel di cuscini fino al camino. Dentro fa caldo e gli zombie passano oltre senza vederlo."],
+          "{A} costruisce un tunnel di cuscini fino al camino. Dentro fa caldo e gli zombie passano oltre senza sospettare niente."],
         perde: ["Un cuscino prende fuoco da una candela e il fortino brucia in dieci secondi. {A} si getta fuori."],
         ferito: ["{A} cade da una torre di cuscini troppo alta e si storce il polso. Il fortino regge a stento."],
         male: ["Un ultimo cuscino in cima e il fortino crolla con gran fracasso. L'orda arriva e {A} non si rialza."] },
@@ -1476,7 +1476,7 @@ window.SG_ASTA_ZOMBIE = {
         ok: ["{A} lancia lo skateboard rotto contro una vetrina: l'orda corre a vedere e l'altra strada è libera.",
           "{A} manda lo skateboard rotto a strisciare per una rampa: l'orda segue lo scricchiolio e la via si libera."],
         perde: ["Lo skateboard di {A} si spacca del tutto su un gradino: restano due pezzi di legno e tanta fretta."],
-        ferito: ["{A} cade dallo skateboard sull'asfalto e si sbuccia entrambe le mani. Lo skateboard resta con lui."],
+        ferito: ["{A} cade dallo skateboard sull'asfalto e si sbuccia entrambe le mani. Lo skateboard, almeno, è salvo."],
         male: ["Lo skateboard rotto di {A} si blocca in un tombino e gli zombie arrivano in massa. Giro finito, senza rampa."] } },
     "Passeggino per Neonati": { fuga: {
         ok: ["{A} fa rotolare il passeggino vuoto giù per una discesa: l'orda lo segue e il retro è libero.",
@@ -2544,7 +2544,7 @@ window.SG_ASTA_ZOMBIE = {
         male: ["Il maestro ha un metodo per ogni ferita, tranne questa: per {A} finisce qui."] },
       panico: {
         ok: ["Il maestro posa una mano sul braccio di {A}, ordina di respirare piano e guida la fuga senza un rumore.",
-          "Il maestro spiega a {A} come muoversi a quattro zampe nell'erba alta e nessuno lo nota."],
+          "Il maestro spiega a {A} come muoversi a quattro zampe nell'erba alta e nessuno ci fa caso."],
         scappa: ["Nel panico il maestro si arrampica su un albero e sparisce nei rami, lasciando {A} con la lezione a metà."],
         ferito: ["Il maestro insegna a strisciare nella macchia e {A} esce con le braccia piene di graffi di spine."],
         male: ["Il maestro dice di restare immobili. {A} obbedisce, ma gli zombie arrivano comunque. Fine."] } },
@@ -2709,7 +2709,7 @@ window.SG_ASTA_ZOMBIE = {
           "Il gatto si infila in una fessura e {A} ci si infila dietro: nessuno li trova."],
         scappa: ["Al primo rumore il gatto si arrampica su un albero e guarda {A} da lassù, indifferente."],
         ferito: ["Il gatto schizza via spaventato e il suo artiglio lascia a {A} un bel solco sul braccio."],
-        male: ["{A} insegue il gatto in un vicolo cieco e l'orda lo trova lì: è fuori."] } },
+        male: ["{A} insegue il gatto in un vicolo cieco e l'orda chiude l'uscita: è fuori."] } },
     "Allenatore di Palestra": { fame: {
         ok: ["L'allenatore ha un armadietto pieno di barrette proteiche e ne passa tre a {A}. ¦ Zero zuccheri, molto sapore.",
           "L'allenatore ricorda un banco di integratori e ci porta {A}: lo zaino si riempie in un attimo."],
@@ -2958,7 +2958,7 @@ window.SG_ASTA_ZOMBIE = {
       "All'alba un camion dell'esercito si ferma davanti a {A}: c'è un posto, ed è suo. ¦ Il finestrino, per giunta.",
       "La radio gracchia: «Zona sicura a nord». {A} è l'unica voce a rispondere. ¦ Ultima persona in piedi."],
     elicottero: ["All'alba arriva l'elicottero dei soccorsi, ma c'è posto per una persona sola: sale {A}. A terra a salutare: {B}. ¦ Con poco entusiasmo.",
-      "L'elicottero si abbassa sul tetto: un posto solo, e sale {A}. A guardarlo andare via: {B}. ¦ Si chiama sorte."]
+      "L'elicottero si abbassa sul tetto: un posto solo, e sale {A}. A guardare da sotto: {B}. ¦ Si chiama sorte."]
   },
 
   // ---------------- 🛒🚁 gli eventi rari (3 dic 2026 sera): {A} e {B} sono due persone ----------------

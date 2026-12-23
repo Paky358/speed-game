@@ -1067,7 +1067,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Uniforme da Pilota di Linea": { tag: "",
       blocco: {
-        ok: ["L'agente vede i galloni sulla manica e un trolley: {A} è un pilota in ritardo per un volo, via libera.",
+        ok: ["L'agente vede i galloni sulla manica e un trolley: {A} ha un volo che parte tra poco, via libera.",
           "{A} dice di dover decollare entro venti minuti e la polizia apre la corsia veloce. ¦ Atterraggio morbido."],
         perde: ["{A} passa il blocco, ma il cappello da pilota vola via dal finestrino e finisce sotto un camion."],
         ferito: ["Sul tesserino da pilota c'è la foto vera di {A}: l'agente la fotografa col telefono. Ora cercano quel volto."],
@@ -1233,7 +1233,7 @@ window.SG_ASTA_RAPINA = {
     "Badge da Dipendente della Banca": { tag: "s",
       blocco: {
         ok: ["{A} mostra il badge con la foto e dice di essere dei crediti: l'agente controlla la foto e fa passare. ¦ Burocrazia salvata.",
-          "Con il badge al collo {A} sembra un impiegato qualunque di lunedì: la polizia ha pietà e lascia passare."],
+          "Con il badge al collo {A} ha la faccia da ufficio del lunedì: la polizia ha pietà e lascia passare."],
         perde: ["{A} passa il blocco, ma il badge si smagnetizza e la foto sul tesserino si scolora: lo butta dal finestrino."],
         ferito: ["Il badge funziona, ma l'agente legge a voce alta la matricola di {A}: ora cercano chi la possiede."],
         male: ["L'agente passa il badge nel lettore della banca: «inesistente». Manette per {A}."]
@@ -1262,7 +1262,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Baffi Finti": { tag: "",
       blocco: {
-        ok: ["Con i baffi finti {A} sembra un cugino qualunque. L'agente guarda baffi e documento e dice «buona serata».",
+        ok: ["Con i baffi finti {A} ha un'aria di famiglia. L'agente guarda baffi e documento e dice «buona serata».",
           "I baffi sono un po' storti, ma l'agente è distratto dal cellulare: la polizia lascia passare {A}. ¦ Baffi di fortuna."],
         perde: ["{A} passa il blocco, ma uno starnuto stacca i baffi che finiscono nel cruscotto: da buttare."],
         ferito: ["L'agente nota i baffi ma non dice niente: dopo averli visti da vicino ha una descrizione precisa e cerca {A}."],
@@ -1307,7 +1307,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Impermeabile e Cappello a Tesa": { tag: "s",
       blocco: {
-        ok: ["Con impermeabile e cappello a tesa {A} sembra un investigatore d'altri tempi: l'agente passa oltre.",
+        ok: ["Con impermeabile e cappello a tesa {A} sembra uscire da un vecchio film giallo: l'agente passa oltre.",
           "Piove e nessuno ha voglia di guardare in faccia chi ha il bavero alzato. La polizia lascia passare {A}."],
         perde: ["{A} passa il blocco, ma il cappello vola via in una raffica e l'impermeabile si impiglia nella portiera."],
         ferito: ["L'impermeabile copre tutto, ma {A} lascia una bustina di zucchero col nome del bar: ora cercano quel bar."],
@@ -1338,7 +1338,7 @@ window.SG_ASTA_RAPINA = {
     "Camicia Hawaiana da Turista": { tag: "r",
       blocco: {
         ok: ["{A} si lamenta in un italiano inventato con una mappa al contrario: l'agente ride e passa. ¦ Guardano la camicia.",
-          "Camicia hawaiana e macchina fotografica al collo: per l'agente {A} è un turista smarrito. ¦ Benvenuti in città."],
+          "Camicia hawaiana e macchina fotografica al collo: per l'agente {A} è in vacanza e cerca la spiaggia. ¦ Benvenuti in città."],
         perde: ["{A} passa il blocco, ma la camicia hawaiana si impiglia e si strappa: le palme se ne vanno una a una."],
         ferito: ["La camicia convince l'agente, ma {A} si mette in posa per la foto di un turista vero: ora cercano quel selfie."],
         male: ["Il turista falso non ha crema solare e parla il dialetto locale: la polizia capisce e ferma {A}."]
@@ -1461,7 +1461,7 @@ window.SG_ASTA_RAPINA = {
           "Nessuno obbliga un motociclista a togliere il casco al buio: la polizia lascia passare {A} dritto. ¦ Sicurezza prima di tutto."],
         perde: ["{A} passa il blocco, ma il casco cade dal portapacchi e rotola in un fosso, mezzo rotto."],
         ferito: ["Il casco copre il volto, ma {A} lo toglie davanti a una telecamera: ora cercano quel volto."],
-        male: ["L'agente chiede di togliere il casco. Sotto c'è la faccia perfetta del ricercato: manette per {A}."]
+        male: ["L'agente chiede di togliere il casco. Sotto c'è la faccia dell'avviso di ricerca: manette per {A}."]
       },
       identikit: {
         ok: ["La foto mostra un casco nero integrale: sotto non si vede niente. Nessuno riconosce {A}.",
@@ -1596,7 +1596,7 @@ window.SG_ASTA_RAPINA = {
           "Tutti gli agenti guardano la banana e nessuno la faccia: mezzo posto di blocco si fa fotografare con {A}."],
         perde: ["{A} passa il blocco, ma la banana si schiaccia nella portiera: il costume è una marmellata da lasciare."],
         ferito: ["Un agente ride, poi guarda bene sotto la buccia e fotografa la faccia: da adesso la polizia cerca {A}."],
-        male: ["L'agente fa togliere la buccia: sotto non c'è il frutto, c'è un ricercato. La polizia ferma {A}. ¦ Buccia di banana, e giù."]
+        male: ["L'agente fa togliere la buccia: sotto non c'è il frutto, c'è una faccia ricercata. La polizia ferma {A}. ¦ Buccia di banana, e giù."]
       },
       identikit: {
         ok: ["Il telegiornale mostra una banana gigante in fuga: nessuno ricorda altro. Nessuno riconosce {A}.",
@@ -1656,7 +1656,7 @@ window.SG_ASTA_RAPINA = {
           "Due righe nere sul labbro e un sorriso innocente: l'agente è distratto da una telefonata e fa passare {A}."],
         perde: ["Comincia a piovere e i baffi di {A} colano sul mento: il blocco è già passato, ma il pennarello è rovinato."],
         ferito: ["I baffi regalano un sorriso all'agente, che li fotografa: ora circolano in caserma e cercano {A}."],
-        male: ["L'agente passa un fazzoletto umido sul labbro di {A}: i baffi vanno via e resta un ricercato. Manette."]
+        male: ["L'agente passa un fazzoletto umido sul labbro di {A}: i baffi vanno via e resta una faccia ricercata. Manette."]
       },
       identikit: {
         ok: ["In tv due baffi come righe di pennarello: i testimoni cercano un baffuto. Nessuno riconosce {A}.",
@@ -1698,7 +1698,7 @@ window.SG_ASTA_RAPINA = {
     "Pigiama Intero con le Orecchie": { tag: "r",
       blocco: {
         ok: ["Un pigiama con le orecchie al blocco: l'agente si intenerisce e lascia passare {A} col cuore in mano. ¦ Dolce sonno.",
-          "L'agente pensa a un sonnambulo e non vuole svegliarlo di colpo: lascia passare {A} senza fare rumore."],
+          "L'agente pensa a una passeggiata nel sonno e non vuole interromperla: lascia passare {A} senza fare rumore."],
         perde: ["{A} passa il blocco, ma una delle orecchie resta nella portiera e il pigiama si strappa: addio pelouche."],
         ferito: ["L'agente chiede dove abita {A}, che inventa una via esistente davvero: ora la polizia cerca proprio quella."],
         male: ["L'agente fa togliere il cappuccio con le orecchie: sotto c'è un volto sveglio. Manette per {A}. ¦ Sogni d'oro."]
@@ -1727,7 +1727,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Costume da Supereroe Fatto in Casa": { tag: "r",
       blocco: {
-        ok: ["Il mantello è una tovaglia, ma l'agente ama i supereroi e saluta {A}: «Un eroe non si ferma».",
+        ok: ["Il mantello è una tovaglia, ma l'agente ama i supereroi e saluta {A}: «Gli eroi non si fermano».",
           "Calzamaglia e mantello a un posto di blocco: la polizia pensa a una festa di compleanno e fa passare {A}. ¦ In volo."],
         perde: ["{A} passa il blocco, ma il mantello si impiglia nella portiera e si strappa: l'eroe perde l'identità."],
         ferito: ["La maschera è di cartone e si piega davanti alla telecamera: ora la polizia ha il volto e cerca {A}."],
@@ -1746,7 +1746,7 @@ window.SG_ASTA_RAPINA = {
           "A un blocco gli occhiali a forma di cuore sono troppo teneri: la polizia lascia passare {A} sorridendo."],
         perde: ["{A} passa il blocco, ma un cuore si rompe sul volante: gli occhiali restano con una lente sola."],
         ferito: ["L'agente fa il verso al cuore e scatta una foto: gli occhiali non coprono la faccia e ora cercano {A}."],
-        male: ["L'agente fa togliere gli occhiali: si vedono gli occhi di un ricercato e il cuore si spezza. Manette per {A}."]
+        male: ["L'agente fa togliere gli occhiali: si vedono occhi molto ricercati e il cuore si spezza. Manette per {A}."]
       },
       identikit: {
         ok: ["In tv un paio di occhiali a cuore: i testimoni descrivono solo quelli. Nessuno riconosce {A}.",
@@ -1791,7 +1791,7 @@ window.SG_ASTA_RAPINA = {
           "L'agente guarda le piume, non la faccia di {A}: il blocco finisce in un applauso."],
         perde: ["{A} passa il blocco, ma una raffica porta via le piume e la maschera resta sul parabrezza dell'agente."],
         ferito: ["La maschera scivola un attimo davanti a una telecamera: ora cercano proprio il volto di {A}."],
-        male: ["L'agente alza la maschera: sotto non c'è un nobile ma un ricercato. Carnevale finito, manette per {A}."]
+        male: ["L'agente alza la maschera: sotto non c'è la nobiltà ma una faccia ricercata. Carnevale finito, manette per {A}."]
       },
       identikit: {
         ok: ["Il telegiornale mostra una maschera con le piume: ogni festa ne ha mille. Nessuno riconosce {A}.",
@@ -1866,7 +1866,7 @@ window.SG_ASTA_RAPINA = {
           "Un elmo da vichingo e uno sguardo fiero: la polizia pensa a un appassionato di storia e lascia passare {A}. ¦ Odino approva."],
         perde: ["{A} passa il blocco, ma un corno si incastra in un cartello stradale e si spezza: l'elmo resta lì."],
         ferito: ["Le corna sfiorano una telecamera e fanno cadere l'elmo: la faccia è ripresa in HD e ora cercano {A}."],
-        male: ["L'agente sposta un corno e l'elmo gli resta in mano: sotto c'è un ricercato. Manette per {A}."]
+        male: ["L'agente sposta un corno e l'elmo gli resta in mano: sotto c'è una faccia ricercata. Manette per {A}."]
       },
       identikit: {
         ok: ["Il telegiornale mostra un elmo con due corna: tutti ricordano il corno. Nessuno riconosce {A}.",
@@ -2080,7 +2080,7 @@ window.SG_ASTA_RAPINA = {
     "Bicicletta da Corsa": { tag: "s",
       inseguimento: {
         ok: ["La bicicletta da corsa fila nei vicoli dove le auto non entrano: la volante si perde e {A} esce dal paese.",
-          "{A} si mischia a un gruppo di ciclisti: la volante cerca un fuggitivo e vede venti maglie uguali."],
+          "{A} si mischia a un gruppo di ciclisti: la volante cerca una fuga e vede venti maglie uguali."],
         perde: ["La catena della bicicletta da corsa salta in salita e non torna più: {A} la molla a un cancello e va a piedi."],
         ferito: ["Un ciclista amatore fotografa la bicicletta da corsa e la faccia di {A}, che aveva tolto il casco."],
         male: ["La bicicletta da corsa è veloce, ma il blocco è al traguardo: i poliziotti applaudono e ammanettano {A}."]
@@ -2096,7 +2096,7 @@ window.SG_ASTA_RAPINA = {
     "Monopattino Elettrico": { tag: "s",
       inseguimento: {
         ok: ["Il monopattino elettrico scivola sul marciapiede dove la volante non può andare: {A} svanisce dietro l'angolo.",
-          "{A} piega il monopattino elettrico e lo infila sotto il braccio: per la volante è solo un turista a piedi."],
+          "{A} piega il monopattino elettrico e lo infila sotto il braccio: per la volante è solo una passeggiata in centro."],
         perde: ["Il noleggio blocca a distanza il monopattino elettrico: {A} lo lascia sul marciapiede e prosegue a piedi."],
         ferito: ["Il monopattino elettrico a noleggio registra il tragitto: la polizia ora ha il nome dell'utente, {A}."],
         male: ["Il monopattino elettrico sfila davanti a due vigili in bici: al semaforo scattano le manette per {A}."]
@@ -2112,7 +2112,7 @@ window.SG_ASTA_RAPINA = {
     "Golf Cart": { tag: "p",
       inseguimento: {
         ok: ["Il golf cart attraversa il campo da golf dove la volante non può entrare: {A} esce dal cancello sul retro.",
-          "{A} guida il golf cart tra i giocatori in visiera: la volante cerca un fuggitivo e trova solo persone in polo."],
+          "{A} guida il golf cart tra i giocatori in visiera: la volante cerca una fuga e trova solo persone in polo."],
         perde: ["Il golf cart resta senza batteria in mezzo al green: {A} lo lascia vicino a una buca e cerca un'altra strada."],
         ferito: ["Il custode del campo da golf ha visto il golf cart sfrecciare sul prato e ricorda bene {A}."],
         male: ["Il golf cart va a venti all'ora: la volante lo raggiunge con una passeggiata e ammanetta {A}. ¦ Sul green."]
@@ -2160,7 +2160,7 @@ window.SG_ASTA_RAPINA = {
     "Minibus Turistico": { tag: "p",
       inseguimento: {
         ok: ["Il minibus turistico passa con la guida che racconta la piazza: la volante si accoda e {A} esce dal centro.",
-          "{A} guida il minibus pieno di visitatori con il cappello: la polizia cerca un fuggitivo e vede trenta turisti."],
+          "{A} guida il minibus pieno di visitatori con il cappello: la polizia cerca una fuga e vede trenta turisti."],
         perde: ["Il minibus turistico resta in panne in cima al belvedere: {A} lo abbandona e scende a piedi tra i turisti."],
         ferito: ["Il cartellino del minibus turistico porta il nome di {A} in lettere grandi: la polizia ha già l'indirizzo."],
         male: ["Il minibus turistico si ferma davanti alla questura per la visita: la guida elenca i ricercati, c'è {A}."]
@@ -2168,7 +2168,7 @@ window.SG_ASTA_RAPINA = {
     "Skateboard Elettrico": { tag: "s",
       inseguimento: {
         ok: ["Lo skateboard elettrico sfreccia nei sottopassi: la volante non scende le scale e {A} esce dall'altra parte.",
-          "{A} scivola con lo skateboard tra i ragazzi del parco: la volante cerca un fuggitivo e vede ragazzini."],
+          "{A} scivola con lo skateboard tra i ragazzi del parco: la volante cerca una fuga e vede ragazzini."],
         perde: ["Lo skateboard elettrico si spacca con una ruota nel tombino: {A} lo lascia lì e prosegue a piedi."],
         ferito: ["Un ragazzo del parco filma lo skateboard elettrico per un video: nello sfondo si riconosce bene {A}."],
         male: ["Lo skateboard elettrico non sale i gradini: davanti a una scalinata la volante blocca e ammanetta {A}."]
@@ -2247,7 +2247,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Bici col Cestino": { tag: "s",
       inseguimento: {
-        ok: ["Nel cestino della bici c'è una baguette e dei fiori: chi vedrebbe un ladro? La volante lascia passare {A}.",
+        ok: ["Nel cestino della bici c'è una baguette e dei fiori: chi penserebbe a un furto? La volante lascia passare {A}.",
           "{A} pedala piano con la bici col cestino tra la gente della passeggiata: la volante non guarda neanche."],
         perde: ["La bici col cestino ha la ruota bucata e il cestino si stacca: {A} la lascia contro un muro e va a piedi."],
         ferito: ["Dal cestino della bici cade il tesserino del circolo con il nome di {A}."],
@@ -2287,7 +2287,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "Macchinina a Pedali": { tag: "",
       inseguimento: {
-        ok: ["{A} pedala sulla macchinina a pedali nel parco giochi: la volante cerca un fuggitivo e non guarda i bambini.",
+        ok: ["{A} pedala sulla macchinina a pedali nel parco giochi: la volante cerca una fuga e non guarda i bambini.",
           "La macchinina a pedali è così piccola che la volante la scambia per un giocattolo e {A} svolta."],
         perde: ["La macchinina a pedali perde una ruota vicino a un'altalena: {A} la lascia lì e continua a piedi."],
         ferito: ["Un nonno al parco scatta una foto alla macchinina a pedali: sul sedile si riconosce {A}."],
@@ -2344,7 +2344,7 @@ window.SG_ASTA_RAPINA = {
     "Pattini a Rotelle": { tag: "",
       inseguimento: {
         ok: ["{A} scivola sui pattini a rotelle tra la gente del lungomare: la volante cerca un'auto, non pattini.",
-          "Tra i ragazzi della pista di pattinaggio {A} è uno dei tanti: la volante vede solo gruppi di sconosciuti."],
+          "Tra i ragazzi della pista di pattinaggio {A} si confonde nel gruppo: la volante vede solo gruppi di sconosciuti."],
         perde: ["Una rotella dei pattini si stacca e rimbalza lontano: {A} li butta in un cassonetto e va a piedi."],
         ferito: ["Le rotelle dei pattini lasciano il segno nell'asfalto fresco: la polizia segue le tracce fino a {A}."],
         male: ["I pattini a rotelle portano {A} in discesa fino alla questura: il commissario apre il cancello e ammanetta."]
@@ -2674,7 +2674,7 @@ window.SG_ASTA_RAPINA = {
         ok: ["Il blitz notturno circonda il trullo, ma {A} ha già percorso il tunnel e dorme tre campi più in là.",
           "I cani poliziotto abbaiano contro il trullo, ma {A} è nel tunnel e risponde con un silenzio da campione."],
         perde: ["Il blitz trova il trullo vuoto ma i cani scoprono lo sbocco del tunnel: il nascondiglio di {A} è bruciato."],
-        ferito: ["Mentre esce dal tunnel, {A} incrocia una torcia lontana. L'agente scrive «sospetto in fuga»."],
+        ferito: ["Mentre esce dal tunnel, {A} incrocia una torcia lontana. L'agente scrive «persona in fuga»."],
         male: ["Il cane trova l'uscita del tunnel e la squadra aspetta nel campo: {A} esce e incontra le manette."]
       } },
     "Sottomarino Ormeggiato al Largo": { tag: "s",
@@ -2739,7 +2739,7 @@ window.SG_ASTA_RAPINA = {
       } },
     "B&B in Periferia": { tag: "",
       perquisizione: {
-        ok: ["L'albergatrice mostra il registro alla polizia: «solo turisti». Il nome di {A} è quello di un tedesco.",
+        ok: ["L'albergatrice mostra il registro alla polizia: «solo turisti». {A} è lì con un cognome tedesco.",
           "Gli agenti fanno il giro delle stanze mentre {A} sta al buffet della colazione. Nessuno guarda."],
         perde: ["La perquisizione passa, ma l'albergatrice ha raccontato tutto a una vicina: il B&B di {A} è bruciato."],
         ferito: ["Un agente legge il registro e fotocopia la pagina: il nome inventato di {A} ha la calligrafia vera. ¦ Errore da principiante."],
@@ -2817,7 +2817,7 @@ window.SG_ASTA_RAPINA = {
         ok: ["Gli agenti trovano un contadino, un trattore e mille galline. Nessuno parla. {A} sta nel fienile.",
           "La polizia chiede in giro e un vecchio risponde in dialetto stretto. {A} si finge un sacco di grano."],
         perde: ["La cascina regge, ma una gallina ruba il berretto a un agente: nel caos il fienile è scoperto e {A} trasloca."],
-        ferito: ["Un agente fotografa il cortile e sullo sfondo un uomo in tuta lavora il fieno: è {A}. ¦ Un contadino con mani troppo pulite."],
+        ferito: ["Un agente fotografa il cortile e sullo sfondo una persona in tuta lavora il fieno: è {A}. ¦ Mani troppo pulite per quel fieno."],
         male: ["Il gallo canta nel momento sbagliato e tutti guardano il pollaio. Dentro c'è {A} tra le uova. Manette."]
       },
       retata: {
@@ -2884,7 +2884,7 @@ window.SG_ASTA_RAPINA = {
         ok: ["Il blitz si perde tra le torri di container e i cani abbaiano a un gatto. {A} fa silenzio assoluto.",
           "Le torce non illuminano le fessure e i cani rinunciano dopo il quarto piano di container. {A} sorride."],
         perde: ["Il blitz non apre il container di {A}, ma un cane l'ha segnato: va abbandonato prima dell'alba."],
-        ferito: ["Un faro del porto illumina un container aperto e un uomo che si stira: nei rapporti c'è {A}."],
+        ferito: ["Un faro del porto illumina un container aperto e una persona che si stira: nei rapporti c'è {A}."],
         male: ["Un portuale apre per errore il container giusto e la squadra trova {A} tra le scarpe. Manette sul molo. ¦ Doppio sbaglio."]
       } },
     "Capanno degli Attrezzi": { tag: "",
@@ -3219,8 +3219,8 @@ window.SG_ASTA_RAPINA = {
       } },
     "Castello Gonfiabile": { tag: "r",
       perquisizione: {
-        ok: ["La polizia vede un castello gonfiabile con bambini che saltano: {A} salta con loro e nessuno lo nota. ¦ Torneo di salti.",
-          "Gli agenti cercano tra i bambini e le mamme, ma il castello è un caos di urla. {A} si finge un animatore."],
+        ok: ["La polizia vede un castello gonfiabile con bambini che saltano: {A} salta con loro e nessuno ci fa caso. ¦ Torneo di salti.",
+          "Gli agenti cercano tra i bambini e le mamme, ma il castello è un caos di urla. {A} canta e batte le mani."],
         perde: ["La perquisizione non scopre {A}, ma il castello ha una perdita d'aria: si sgonfia e il nascondiglio va perso."],
         ferito: ["Una mamma filma il compleanno e nel video {A} salta con una faccia riconoscibile. ¦ Video con tre milioni di visualizzazioni."],
         male: ["Un agente sale sul castello, rimbalza fino al soffitto e da lassù riconosce {A}. Manette tra gli applausi."]
@@ -3297,7 +3297,7 @@ window.SG_ASTA_RAPINA = {
         ok: ["Gli agenti attraversano la piazza e vedono {A} sulla panchina col giornale sulla faccia. Nessuno insiste.",
           "La polizia perquisisce i palazzi ma non la piazza, dove {A} fa la statua vivente. Applausi dai turisti."],
         perde: ["La piazza non rivela {A}, ma un vigile annota la panchina: il rifugio più scoperto d'Italia è bruciato."],
-        ferito: ["Un turista fotografa la piazza e nella foto la faccia più in vista è quella di {A}. ¦ Selfie con sfondo di ricercato."],
+        ferito: ["Un turista fotografa la piazza e nella foto la faccia più in vista è quella di {A}. ¦ Selfie con sorpresa sullo sfondo."],
         male: ["Un agente cerca un posto per sedersi e si siede proprio accanto a {A}. «Buongiorno.» «Buongiorno.» Manette."]
       },
       retata: {
@@ -3484,7 +3484,7 @@ window.SG_ASTA_RAPINA = {
     retata: {
       ok: ["{A} spegne le luci quando bussano le torce e resta in silenzio sul divano: i poliziotti passano oltre.",
         "Il blitz parte dal palazzo accanto: {A} dorme e l'abbaiare del cane poliziotto è un rumore dei vicini.",
-        "Durante il blitz {A} esce in pigiama tra i vicini in strada: i poliziotti cercano un ladro, non un curioso.",
+        "Durante il blitz {A} esce in pigiama tra i vicini in strada: i poliziotti cercano una fuga, non una vestaglia.",
         "I poliziotti irrompono nello scantinato sbagliato di un altro palazzo: {A} dorme e si sveglia a sirene finite."],
       ferito: ["Il cane poliziotto abbaia davanti alla porta di {A}: nessuno entra, ma ora la polizia osserva quell'indirizzo.",
         "Durante il blitz un poliziotto fotografa l'ingresso del palazzo: nello specchio c'è il riflesso di {A}.",
@@ -3557,7 +3557,7 @@ window.SG_ASTA_RAPINA = {
       allea: ["{A} e {B} brindano nel bar dei ladri: stanotte si coprono a vicenda, domani si vedrà.",
         "{B} avvisa del posto di blocco e {A} ricambia indicando un vicolo sicuro: patto fatto con una stretta di mano.",
         "{A} e {B} scrivono un patto sul tovagliolo: stanotte si coprono a vicenda. Il barista fa da testimone.",
-        "{A} e {B} si scambiano i numeri: stanotte, se suona un campanello, risponde uno dei due per tutti e due.",
+        "{A} e {B} si scambiano i numeri: stanotte, se suona un campanello, ci si avvisa a vicenda.",
         "Al bar dei ladri {A} e {B} decidono che la polizia è un nemico più grosso: stanotte stanno dalla stessa parte."]
     },
     duello: {
@@ -3577,7 +3577,7 @@ window.SG_ASTA_RAPINA = {
         prima: {
           con: ["Al gate il controllore guarda il passaporto e il travestimento di {A} gli sembra perfetto: si sale mentre {B} arriva col fiatone.",
             "Il travestimento di {A} convince il metal detector e il poliziotto: l'aereo parte e {B} arriva al banco a porte chiuse.",
-            "Con il travestimento addosso {A} passa il controllo come un normale passeggero: {B} arriva quando la scaletta è alzata."],
+            "Con il travestimento addosso {A} passa il controllo come se andasse in vacanza: {B} arriva quando la scaletta è alzata."],
           senza: ["{A} passa il controllo con un sorriso e un passaporto fortunato: {B} arriva quando la porta è già chiusa.",
             "Il metal detector non suona per {A}, che sale sull'aereo: {B} arriva ancora senza fiato."]
         },
