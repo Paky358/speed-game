@@ -670,7 +670,7 @@
     });
     [].forEach.call(g.children, function (b) { b.style.cssText = "font-size:1.1rem;padding:12px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block"; });
     s._contenuto.appendChild(g);
-    t.mostra(s);
+    t.mostra(s); stringiNomi(g.children, 13);
   }
 
   // conti dei voti: il più votato DA SOLO viene accusato (col pareggio nessuno)
@@ -1955,6 +1955,7 @@
       ui.fase = (f && f(ui, vm, cb)) || {};
       ui.corpo.scrollTop = 0;
       // 🎯 al centro quando c'è posto (scelta A): tutti i momenti tranne gli indizi, dove si scrive e c'è la tastiera
+      stringiNomi(ui.corpo.querySelectorAll(".im-nome,.im-vb>b"), 12);
       ui.corpo.classList.toggle("im-centro", vm.passo !== "indizi");   // (non «centro»: nello stile dell'app .centro centra anche le scritte)
     }
     if (ui.fase.agg) ui.fase.agg(vm);
@@ -2336,6 +2337,7 @@
     });
     dopoV.appendChild(lista);
     setTimeout(function () { if (UI === ui && ui.k === kE) dopoV.classList.remove("giu"); }, cr.ms);
+    tuttiInVista(ui, kE, dopoV, lista);
     // il conto per tutti ("Si va avanti tra 20…": il tempo lo tiene l'host) e «⏩ Avanti» a chi gioca
     var conto = el("p", { class: "im-conto" });
     ui.piede.appendChild(conto);
@@ -2358,6 +2360,24 @@
     }
     if (me && me.piu >= 3) setTimeout(function () { if (UI === ui && ui.k === kE) vibra(20); }, cr.ms);   // tanti punti
     return { agg: function (v) { if (tp) tp.agg(v); ripC(v); } };
+  }
+  // 📏 (23 dic 2026) in tanti sul telefono piccolo si vedevano solo 4 righe su 10: finché la tabella non ci sta va via la riga che spiega
+  // i punti, poi le righe si stringono, poi due colonne senza «chi ha votato chi» (si è appena visto allo spoglio). Prima che compaia: niente salti
+  function stringiNomi(nomi, min) {   // il nome che non ci sta: un poco più piccolo (fino a min px), i puntini solo dopo
+    [].forEach.call(nomi, function (n) {
+      for (var px = parseFloat(window.getComputedStyle(n).fontSize); n.scrollWidth > n.clientWidth && px > min; ) n.style.fontSize = (px = Math.max(min, px - 0.5)) + "px";
+    });
+  }
+  function tuttiInVista(ui, k, dopoV, lista) {
+    setTimeout(function () {
+      if (UI !== ui || ui.k !== k || !lista.lastChild || !lista.isConnected) return;
+      var spiega = dopoV.querySelector(".im-punti");
+      function troppo() { return lista.lastChild.getBoundingClientRect().bottom > Math.min(ui.corpo.getBoundingClientRect().bottom, ui.piede.getBoundingClientRect().top) + 1; }
+      [function () { if (spiega) spiega.style.display = "none"; }, function () { lista.classList.add("strette"); }, function () { lista.classList.add("coppie"); }].forEach(function (f) { if (troppo()) f(); });
+      if (!lista.classList.contains("coppie")) return;
+      if (spiega) { spiega.style.display = ""; if (troppo()) spiega.style.display = "none"; }
+      stringiNomi(lista.querySelectorAll(".nm"), 10.5);
+    }, 0);
   }
   // (22 dic 2026) i tasti di fine mano compaiono quando le carte sono tutte svelate, come sullo stesso telefono: prima bastava che
   // tutti toccassero in fretta «Un'altra mano» e nessuno vedeva chi era l'infiltrato. Il posto c'è già (niente salti)
@@ -2441,6 +2461,7 @@
     });
     dopoV.appendChild(lista);
     setTimeout(function () { if (UI === ui && ui.k === kE) dopoV.classList.remove("giu"); }, cr.ms);
+    tuttiInVista(ui, kE, dopoV, lista);
     var conto = el("p", { class: "im-conto" });
     ui.piede.appendChild(conto);
     var ripC = contoRip(ui, conto, vm, T_ESITO, "im-esito");
@@ -2626,6 +2647,8 @@
       ".im-es-r .se{text-align:center;overflow:visible}.im-es-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch;gap:8px;padding:0 10px;font-size:.68rem;font-weight:800;opacity:.6;text-align:right;line-height:1;flex:none}",
       ".im-es-r.cse{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch}",
       "@media (max-height:700px){.im-es.fitta .im-es-r{padding:1px 8px;font-size:.82rem}}.im-es{overflow-y:auto}",
+      ".im-es.strette{gap:2px}.im-es.strette .im-es-r{padding:0 8px;font-size:.8rem;line-height:1.35}",
+      ".im-es.coppie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}.im-es.coppie .im-es-t{display:none}.im-es.coppie .vo{display:none}.im-es.coppie .im-es-r,.im-es.coppie .im-es-r.cse{grid-template-columns:minmax(0,1fr) auto auto minmax(1.2ch,auto);gap:5px;padding:1px 7px}",
       ".im-es-r .pi{font-weight:900;color:var(--verde)}.im-es-r .pi.zero{color:var(--testo-tenue)}.im-es-r .tot{font-weight:900;text-align:right}",
       ".im-avviso{position:absolute;left:12px;right:12px;top:42%;text-align:center;font-weight:900;font-size:1.05rem;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:10px 18px;border-radius:999px;background:var(--o-scuro);color:var(--o-scuro-testo);box-shadow:var(--o-ombra-alta);opacity:0;pointer-events:none}",
       ".im-avviso.su{animation:imAvviso 1.8s ease}",

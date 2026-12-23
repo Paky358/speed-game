@@ -399,7 +399,7 @@
       // il NOME intero (si rimpicciolisce prima di tagliarsi, vedi nomiInteri) e i punti; il colore di chi è resta in una lineetta a sinistra
       ".stp-chip canvas,.stp-punti.due .stp-chip canvas,.stp-punti.grandi .stp-chip canvas{display:none}",
       ".stp-chip{padding-left:9px;gap:0}.stp-chip:before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--col)}",
-      ".stp-chip .n{font-size:12.5px;font-weight:800;color:var(--o-testo,#f4f5fb);text-overflow:clip}.stp-punti.due .stp-chip .n{font-size:11.5px}.stp-punti.grandi .stp-chip .n{font-size:15px}",
+      ".stp-chip .n{font-size:12.5px;font-weight:800;color:var(--o-testo,#f4f5fb);text-overflow:clip}.stp-punti.due .stp-chip .n{font-size:11.5px}.stp-punti.grandi .stp-chip .n{font-size:15px}.stp-chip .n.lungo{text-overflow:ellipsis;letter-spacing:-.03em}",
       ".stp-punti.grandi .stp-chip{padding-left:12px}.stp-punti.riga .stp-chip .n{max-width:none}.stp-punti.riga .stp-chip{min-width:72px}",
       // 🖥️ sul computer (7 dic 2026, «💻 Tutti i giochi belli sul computer»): la schermata del gioco larga quanto la colonna del computer
       // (a 1920x1080 circa 840 px), non più ferma a 520 con due fasce scure ai lati. Sul telefono e sul tablet resta 520
@@ -502,9 +502,10 @@
   function nomiInteri(S) {
     (S.L || []).forEach(function (X) {
       var e = X.nomeEl; if (!e || !e.isConnected) return;
-      e.style.fontSize = ""; if (e.scrollWidth <= e.clientWidth + 1) return;
+      e.style.fontSize = ""; e.classList.remove("lungo"); if (e.scrollWidth <= e.clientWidth + 1) return;
       var f = parseFloat(getComputedStyle(e).fontSize) || 12;
       while (f > 9 && e.scrollWidth > e.clientWidth + 1) { f -= 0.5; e.style.fontSize = f + "px"; }
+      if (e.scrollWidth > e.clientWidth + 1) e.classList.add("lungo");   // (23 dic 2026: non ci sta nemmeno piccolo: i puntini, non più una lettera tagliata a metà)
     });
   }
   function layoutStudio(S) {

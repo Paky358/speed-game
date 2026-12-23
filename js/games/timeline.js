@@ -92,6 +92,8 @@
     // tanti giocatori: avatar più piccoli, tre per riga (la linea del tempo resta visibile)
     ".tl-gvoto.molti .tl-gv{max-width:32%;font-size:.75rem;padding:2px 7px 2px 2px;gap:4px}",
     ".tl-gvoto.molti .tl-gv .av{width:24px;height:24px}",
+    ".tl-gvoto.molti .tl-gv.lungo{position:relative;padding-right:5px;gap:3px}.tl-gvoto.molti .tl-gv.lungo .nm{font-size:.63rem;line-height:1.08;white-space:normal;overflow-wrap:anywhere;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+    ".tl-gvoto.molti .tl-gv.lungo .v{position:absolute;right:-3px;top:-7px;font-size:.72rem}",   // (il segno nell'angolo: tutto il posto al nome)
     ".tl-gvoto.molti .tl-gv .v{font-size:.9rem}",
     ".tl-stato{flex:0 0 auto;text-align:center;font-weight:900;font-size:1.05rem;margin:6px 0 4px;letter-spacing:.01em}",
     ".tl-stato small{display:block;font-size:.78rem;font-weight:700;color:var(--testo-tenue);margin-top:1px}",
@@ -294,6 +296,7 @@
     // (21 nov 2026: su due colonne il nome va a capo invece di tagliarsi: «Luca (tu)» non diventa «Luca …»)
     ".tl-tutti .nm{white-space:normal;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
     ".tl-tutti .d{flex:0 0 auto;font-weight:900;color:var(--verde)}",
+    ".tl-tutti li.lungo{position:relative;gap:4px;padding-right:6px}.tl-tutti li.lungo .nm{font-size:.7rem;line-height:1.1}.tl-tutti li.lungo .d{font-size:.76rem}.tl-tutti li.si.lungo .an{position:absolute;right:7px;top:1px;font-size:.58rem;line-height:1}.tl-tutti li.si.lungo .an+.d{padding-top:8px}",
     // la barra in basso più alta (anno, Rubala): il maxischermo si stringe quanto serve
     ".st-vista.con-barra.tl-alta .st-sch-in{padding-bottom:var(--tl-barra,104px)}",
     // «📅 Dimmi l'anno»: − 10, − 1, l'anno, + 1, + 10 e la rotella (cursore) per i salti lunghi
@@ -1809,7 +1812,7 @@
       var tt = el("div", { class: "tt" }), gr = el("div", { class: "gr" });
       function aggiorna(avviso) {
         o.votanti.forEach(function (vi) {
-          var c = chips[vi], cl = "tl-gv" + (vi === attivo ? " attivo" : rube[vi] != null ? " ruba" : ""), sg = vi === attivo ? "👆" : rube[vi] != null ? "✋" : "❔";
+          var c = chips[vi], cl = "tl-gv" + (c.lungo ? " lungo" : "") + (vi === attivo ? " attivo" : rube[vi] != null ? " ruba" : ""), sg = vi === attivo ? "👆" : rube[vi] != null ? "✋" : "❔";
           if (c.b.className !== cl) c.b.className = cl;
           if (c.seg.textContent !== sg) c.seg.textContent = sg;
         });
@@ -1828,14 +1831,14 @@
       }
       o.votanti.forEach(function (vi) {
         var g = o.giocatori[vi], seg = el("span", { class: "v", text: "❔" });
-        var b = el("button", { class: "tl-gv" }, [ el("span", { class: "av", html: avatarDi(g) }), el("span", { class: "nm", text: g.nome }), seg ]);
+        var b = el("button", { class: "tl-gv" + (o.votanti.length > 4 && String(g.nome).length > 8 ? " lungo" : "") }, [ el("span", { class: "av", html: avatarDi(g) }), el("span", { class: "nm", text: g.nome }), seg ]);
         b.addEventListener("click", function () {
           FX.voto();
           if (attivo === vi) attivo = null;            // toccato di nuovo: non ruba
           else { delete rube[vi]; attivo = vi; }       // (chi aveva già scelto un posto lo cambia)
           aggiorna();
         });
-        chips[vi] = { b: b, seg: seg }; gr.appendChild(b);
+        chips[vi] = { b: b, seg: seg, lungo: b.classList.contains("lungo") }; gr.appendChild(b);
       });
       var pann = el("div", { class: "tl-gvoto" + (o.votanti.length > 4 ? " molti" : "") }, [ tt, gr ]);
       asse = schermoGioco(S, { giocatori: o.giocatori, turnoId: o.turnoId, stato: "✋ La rubate?", sotto: o.chi + " l'ha messa qui. Sbaglia? Rubategliela",
@@ -3907,7 +3910,8 @@
     var ul = el("ul", { class: "tl-tutti tl-poi" + (ris.length >= 4 ? " due" : "") });   // (come in «Ognuno la sua linea»: dopo i cartellini)
     ris.forEach(function (r) {
       var g = trovaG(vm, r.id); if (!g) return;
-      ul.appendChild(el("li", { class: r.giusto ? "si" : "no" }, [
+      var lungo = ris.length >= 4 && String(g.nome).length > 9;   // (23 dic 2026: «Mari…» e basta: il nome lungo in piccolo su due righe, l'anno sopra i punti)
+      ul.appendChild(el("li", { class: (r.giusto ? "si" : "no") + (lungo ? " lungo" : "") }, [
         el("span", { class: "av", html: avatarDi(g, r.giusto ? "esulta" : null) }),
         el("span", { class: "nm", text: (r.suo ? "📸 " : r.giusto ? "✅ " : r.scelto ? "❌ " : "⏰ ") + g.nome + (r.id === myId ? " (tu)" : "") }),
         r.anno != null ? el("span", { class: "an", text: annoTesto(r.anno) }) : null,
