@@ -9,6 +9,26 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 711,
+    data: "23 dicembre 2026",
+    titolo: "🔁 La partita ti aspetta",
+    descrizione: [
+      "⚽ Mini Asta del Fanta: se giochi da solo e la pagina si ricarica o si chiude, riaprendo il sito torni dentro la tua partita, allo stesso punto. Ti aspetta 20 minuti.",
+      "🐣 Alla prima asta una riga ti spiega come non restare senza crediti.",
+      "👤 Durante la giornata sul tuo riquadro c'è scritto «Tu».",
+      "🧤 Nei rigori da ripetere il portiere non salta più di lato prima del tiro."
+    ]
+  },
+  {
+    v: 710,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: si vede subito chi disegna",
+    descrizione: [
+      "A ogni turno sul foglio di tutti compare in grande chi disegna, per esempio «Alessio disegna»; a chi tocca, «Disegni tu!» con la sua parola.",
+      "Il tempo parte quando la scritta è andata via: nessuno perde secondi. Se chi disegna comincia prima, la scritta lascia subito il posto al disegno."
+    ]
+  },
+  {
     v: 709,
     data: "23 dicembre 2026",
     titolo: "🚪 Si entra subito, e i nomi interi",
