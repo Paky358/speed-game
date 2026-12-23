@@ -9,6 +9,43 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 729,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: 989 parole nuove",
+    descrizione: [
+      "Le parole da disegnare sono più del doppio: ora sono 1.837.",
+      "Arrivano i personaggi dei cartoni e dei videogiochi, i supereroi, i film e le serie, le persone famose, il calcio e le cose di internet.",
+      "E tanti modi di dire da disegnare alla lettera: «pesce fuor d'acqua», «mani bucate», «testa tra le nuvole».",
+      "Metà delle parole nuove sono tra quelle difficili 🔥: per trovarle, nelle regole scegli «🤔 Anche difficili»."
+    ]
+  },
+  {
+    v: 728,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz arriva a 10.000 domande",
+    descrizione: [
+      "Altre 2.000 e più domande nuove, in tutte le 31 categorie: adesso sono più di 10.000."
+    ]
+  },
+  {
+    v: 727,
+    data: "23 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: 170 notizie nuove",
+    descrizione: [
+      "170 notizie incredibili ma vere in più: ora sono 903, su animali, storia, Italia, scienza, mondo, spettacolo, sport e invenzioni.",
+      "Ognuna è stata controllata due volte, da chi non l'aveva scritta.",
+      "Le notizie che non avete ancora visto escono per prime."
+    ]
+  },
+  {
+    v: 726,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz supera le 8.000 domande",
+    descrizione: [
+      "Altre 400 e più domande nuove, in tutte le categorie: dalle serie TV ai videogiochi, dalla cucina alla moda, dai cartoni ai conti a mente."
+    ]
+  },
+  {
     v: 725,
     data: "23 dicembre 2026",
     titolo: "🎒 L'Asta: nella storia entrano tutti i tuoi oggetti",

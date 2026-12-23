@@ -58,3 +58,8 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - **La verità non si riconosce dalla maiuscola**: l'articolo davanti diventa minuscolo per tutte le risposte (`minuscoli`), tranne quando le balle della redazione sono titoli.
 - «(tu)» e «(uscito)» non si tagliano mai: si accorcia il nome. La virgola dopo un pezzo mancante non va a capo da sola.
 - **Da far decidere al proprietario**: circa 30 notizie dove la verità si riconosce dalla forma; il podio seguito da una seconda classifica quasi uguale; i 10 secondi di classifica se nessuno tocca «Avanti»; la grandezza delle risposte allo svelamento sui telefoni alti (uguale in 3 e in 8).
+
+## 📰 Le notizie nuove del 23 dicembre 2026 (dal Cervello)
+- Come si scrivono: `D:/SG-balla-frasi/ISTRUZIONI.md` (formato, cosa va bene, cosa è vietato), `controlla.js` (forma e doppioni), un aiutante scrive e uno DIVERSO controlla da capo ogni fatto su due fonti; poi si rileggono tutte prima di metterle nel gioco.
+- I motivi di scarto più comuni: la risposta si indovina dalla frase, la sanno in tanti, la vera si riconosce dalla forma, le fonti danno versioni diverse.
+- Prova `ballaN3` in `migliora/balla.js`: chi ha già visto tutte le prime 733 notizie ne trova una nuova.

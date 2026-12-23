@@ -295,6 +295,8 @@ Via del proprietario tramite il Cervello («DOMANDE NUOVE PER IL QUIZ, scritte d
 - Fuori anche le domande su salute, guai o vita privata di persone vere, e quelle che possono cambiare.
 - Marche e nomi veri nelle domande vanno bene (la regola dei nomi protetti vale solo per i nomi dei NOSTRI giochi).
 - **Secondo blocco, lo stesso giorno** (novità v721): 1.799 scritte in tutto, 1.700 tenute, 99 fuori; il Quiz è a 7.696 domande. I doppioni di risposta si cercano con `D:/SG-quiz-prove/nuove5/uguali.js <lotto>` (stessa risposta giusta già nel gioco): anche due domande diverse sono di troppo se una svela l'altra.
+- **Terzo blocco, lo stesso giorno** (novità v726): altre 448 domande in tutte le categorie; in tutta la giornata 2.279 scritte, 2.148 tenute, 131 fuori; il Quiz è a 8.144 domande. Rilette a campione da un terzo aiutante 60 delle ultime messe online: risposte tutte giuste, una frase sistemata.
+- **Quarto blocco, lo stesso giorno: le 10.000** (novità v728; il proprietario: «facciamo scrivere altre tantissime domande per il quiz», per farci un video): altre 2.092 domande in tutte le categorie; in tutta la giornata 4.516 scritte, 4.240 tenute, 276 fuori; il Quiz è a 10.236 domande.
 - Prova corta: `partita-intera/motore.js --gioco quiz --giro nuove` con `QUIZ_CAT=social,marche,calcio` (le categorie che escono al voto).
 
 ## 🗳️ Il voto della categoria in tanti (21 dic 2026, novità v677)
