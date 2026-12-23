@@ -1076,7 +1076,7 @@
     ".bj-wrap .bj-dlg .bj-b-stai{background:var(--o-rosso);color:#fff;box-shadow:0 6px 14px rgba(214,60,74,.3)}",
     // la classifica sul tavolo: titolo chiaro e righe in vetro pieno col filo (la prima con l'oro delle monete)
     ".bj-wrap .bj-podio{background:rgba(8,26,17,.88)}",
-    ".bj-wrap .bj-podio h3{color:var(--o-testo);font-family:var(--o-tit);font-weight:700;font-size:1.7rem;text-shadow:none}",
+    ".bj-wrap .bj-podio h3{color:var(--o-testo);font-family:var(--o-tit);font-weight:700;font-size:1.7rem;text-shadow:none}.bj-wrap .bj-podio.fitto h3{font-size:1.15rem;margin:0 0 2px}",   // (in 10 su un 360x640 la nuvoletta del banco copriva l'ultima riga)
     ".bj-wrap .bj-pr{background:var(--o-carta-piena);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),0 4px 12px rgba(0,0,0,.25)}",
     ".bj-wrap .bj-pr.bj-doro{background:linear-gradient(180deg,rgba(255,194,71,.2),rgba(255,194,71,.06)),var(--o-carta-piena);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,194,71,.75),0 6px 16px rgba(0,0,0,.3)}",
     ".bj-wrap .bj-pr .ff{color:var(--n-monete)}",
@@ -2140,6 +2140,8 @@
         var g = vm.giocatori[x.i]; return el("span", { text: x.t + " · " + (g ? g.nome : "") });
       })));
       zBanco.appendChild(podio);
+      // (23 dic 2026) i nomi lunghi sempre interi, mai coi puntini
+      var pod = podio; [0, 400].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(pod.querySelectorAll(".nm"), function (n) { SGCuore.nomeIntero(n); }); }, ms); });
     }
     function disegnaBanco() { disegnaScena(); }
     function disegnaTavolata() { disegnaScena(); }
@@ -3276,7 +3278,8 @@
     var aMeta = !!vm && ["esito", "fine"].indexOf(vm.fase) < 0;   // a metà mano le puntate tornano a tutti
     var righe = classifica || (vm ? vm.giocatori.map(function (g, i) { return { i: i, nome: g.nome, fiches: (g.fiches || 0) + (aMeta ? Math.max(0, puntataInGioco(g)) + (g.assicura || 0) : 0), netto: null, pos: null }; }) : []);
     if (righe.length) {
-      var md = ["🥇", "🥈", "🥉"], ol = el("ol", { class: "classifica" });
+      var md = ["🥇", "🥈", "🥉"], ol = el("ol", { class: "classifica" + (righe.some(function (r) { return String(r.nome).length > 10; }) ? " bj-chiusa" : "") });
+      s._tuttoInVista = true;   // (23 dic 2026: in 10 su un 360x640 si vedevano 4 righe; coi nomi lunghi le fiches vanno sotto il nome)
       righe.forEach(function (r, k) {
         var io = r.i === mioSeat;
         ol.appendChild(el("li", { class: r.pos === 1 ? "vincitore" : "" }, [

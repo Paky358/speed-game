@@ -1964,7 +1964,7 @@
       var r = st.ultimoRound, vinto = st.punti.noi > st.punti.loro, pari = st.punti.noi === st.punti.loro;
       function coppia(tm) { return tm === "noi" ? st.nomi[0] + " e " + st.nomi[2] : st.nomi[1] + " e " + st.nomi[3]; }
       var titolo = "Fine mano";
-      if (finale) titolo = pari ? "Pareggio!" : guardo ? "Vincono " + coppia(vinto ? "noi" : "loro") + "!" : vinto ? "Avete vinto!" : "Hanno vinto " + st.nomi[1] + " e " + st.nomi[3];
+      if (finale) titolo = pari ? "Pareggio!" : guardo ? "Vincono " + coppia(vinto ? "noi" : "loro") + "!" : vinto ? "Avete vinto!" : (st.nomi[1] + st.nomi[3]).length > 20 ? "Hanno vinto gli altri" : "Hanno vinto " + st.nomi[1] + " e " + st.nomi[3];   // (23 dic 2026: coi nomi lunghi il titolo faceva tre righe e tagliava «Punti»; i nomi sono già sopra le colonne)
       var s = t.schermata({ icona: finale ? (pari ? "🤝" : (vinto || guardo) ? "🏆" : "😮") : "🧮", titolo: titolo,
         sotto: "Scopone " + (st.variante === "scientifico" ? "scientifico" : "classico") + (guardo ? (finale ? " · 👀 questa partita l'hai guardata" : " · 👀 guardi la partita") : ""),
         indietro: function () { if (finale) cb.onEsci(); else cb.onIndietro(); } });

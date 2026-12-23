@@ -4190,6 +4190,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
         t.el("span", { class: "punti", text: fmtN(r.punti) }) ]));
     });
     s._contenuto.appendChild(ol);
+    s._tuttoInVista = true;   // (23 dic 2026: in 6 su un 360x640 la busta finiva sotto i tasti)
     // ✉️ la busta di chi ha vinto (e dove sono finite le Speed Coins) e 🏆 com'è andata la finale per tutti
     var F = vm.fin, BB = (vm.buste || []).filter(function (b) { return b.premio; }), righeF = [];
     if (BB.length) {

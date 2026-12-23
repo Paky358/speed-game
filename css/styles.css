@@ -170,6 +170,9 @@ body{
 .classifica.fitta .nome{ font-size:.9rem; line-height:1.2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .classifica.fitta .punti{ grid-column:2; max-width:none; font-size:.78rem; line-height:1.15; }
 /* (23 dic 2026) le mette core.js (classificaCiSta) solo se una riga finiva sotto i tasti: righe basse, poi due colonne, poi due colonne basse */
+.classifica.bj-chiusa:not(.fitta) li{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 14px; }
+.classifica.bj-chiusa:not(.fitta) .pos{ grid-row:span 2; }
+.classifica.bj-chiusa:not(.fitta) .punti{ grid-column:2; max-width:none; text-align:left; }
 .classifica.bassa{ gap:6px; }
 .classifica.bassa li{ padding:7px 12px; gap:10px; }
 .classifica.bassa .pos{ font-size:1.15rem; }

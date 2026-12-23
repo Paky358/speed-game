@@ -234,7 +234,7 @@
     ".tl-conferma:disabled{opacity:.55;filter:grayscale(.4)}",
     // classifica finale col podio
     ".tl-podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0 14px}",
-    ".tl-gradino{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;animation:tlPop .5s ease both}",
+    ".tl-gradino{flex:1;min-width:0;max-width:120px;display:flex;flex-direction:column;align-items:center;animation:tlPop .5s ease both}",
     ".tl-gradino .fac{width:70px;height:70px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.1)}",
     ".tl-gradino.p1 .fac{width:90px;height:90px;box-shadow:0 0 0 3px #ffd43b,0 0 26px rgba(255,212,59,.55)}",
     ".tl-gradino .fac svg{width:100%;height:100%;display:block}",
@@ -253,7 +253,7 @@
     "@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}",
     // la classifica finale sta in uno schermo: tanti giocatori = righe in due colonne
     ".tl-fila{display:flex;flex-direction:column;gap:6px}",
-    ".tl-fine.molti .tl-fila{display:grid;grid-template-columns:1fr 1fr;gap:5px}",
+    ".tl-fine.molti .tl-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}",   // (23 dic 2026: coi nomi lunghi la seconda colonna usciva dallo schermo)
     ".tl-fine.molti .tl-riga{gap:5px;padding:3px 8px 3px 3px}",
     ".tl-fine.molti .tl-riga .pos{width:auto;font-size:.8rem}",
     ".tl-fine.molti .tl-riga .fac{width:28px;height:28px}",
@@ -1642,6 +1642,8 @@
       box.appendChild(riga);
     });
     if (box.childNodes.length) s._contenuto.appendChild(box);
+    // (23 dic 2026) i nomi lunghi sempre interi, mai coi puntini
+    [0, 70, 420].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(s.querySelectorAll(".tl-podio .nm,.tl-riga .nm"), function (n) { SGCuore.nomeIntero(n, 11); }); }, ms); });
     notaFine = null;
     // online: i tasti di fine uguali per tutti (opz.tf), se li disegna il core: allora niente tasti nostri né "Aspetta l'host"
     // (la nota resta nascosta: serve solo se l'host chiude la stanza)

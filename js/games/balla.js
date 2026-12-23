@@ -2337,7 +2337,7 @@
     var primi = clas.filter(function (r) { return r.pos === 1; });
     var titolo = !primi.length ? "Fine partita" : primi.length === 1 ? "Vince " + primi[0].nome + "!" : "Pareggio!";
     var s = t.schermata({ chiara: true, icona: "🏆", titolo: titolo, sotto: "La Balla Colossale" });
-    var box = el("div", { style: "display:flex;flex-direction:column;gap:8px" });
+    var box = el("div", { class: "bc-fin" + (clas.length > 6 ? " tanti" : "") });
     clas.forEach(function (r) {
       var p = vm.players[idxDi(vm, r.id)] || r;
       box.appendChild(el("div", { class: "bc-cl" + (r.pos === 1 ? " primo" : "") }, [
@@ -2345,6 +2345,8 @@
         el("span", { class: "pt", text: fmtP(r.punti) + ((window.innerWidth || 400) < 400 && clas.some(function (q) { return q.nome.length > 11; }) ? "" : " punti") }) ]));
     });
     s._contenuto.appendChild(box);
+    // (23 dic 2026) i nomi lunghi sempre interi, mai coi puntini
+    [0, 70, 420].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(box.querySelectorAll(".nt"), function (n) { SGCuore.nomeIntero(n); }); }, ms); });
     // i tasti di fine comuni (all'host e a chi ha giocato), se li disegna il core: allora niente tasti nostri né "Aspetta l'host"
     // (la nota resta nascosta: serve solo se l'host chiude la stanza)
     // (chi guarda soltanto: i tasti di fine del core se ci sono, se no la targhetta "👀 Guardi · ✕" basta: niente Esci nostro)
@@ -2561,6 +2563,7 @@
       ".bc-clas.tanti{gap:4px;justify-content:flex-start;padding-bottom:6px}.bc-clas.tanti h2{font-size:19px;margin:0 0 2px}.bc-clas.tanti .bc-cl{padding:3px 10px 3px 4px}.bc-clas.tanti .bc-cl .fac{width:28px;height:28px}",
       ".bc-cl .nm{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".bc-cl .pt{font-weight:900;color:var(--n-monete)}",
+      ".bc-fin{display:flex;flex-direction:column;gap:8px}.bc-fin.tanti{gap:4px}.bc-fin.tanti .bc-cl{padding:3px 10px 3px 4px}.bc-fin.tanti .bc-cl .fac{width:28px;height:28px}.bc-fin .nm{line-height:1.2}",   // (in 7-8 su un 360x640 l'ultima riga finiva sotto i tasti)
       ".bc-cl .pi{font-size:12px;font-weight:800;color:var(--o-verde);margin-left:4px}",
       // la classifica finale è una schermata dell'app (Notte vivace, classe .oro): righe di vetro sollevato, il primo col filo d'oro
       // (la classifica dopo ogni round, nello studio, resta com'è: lì non c'è .oro)

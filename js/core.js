@@ -2376,27 +2376,44 @@
   // (23 dic 2026, il proprietario col Cervello: «Fine partita» in 4 su un 360x640 mostrava 3 righe su 4) la stima di sopra non sa quanto è alto il
   // piede (i giochi vicini, la Serata, i tasti): a schermata pronta si MISURA, e solo se una riga finisce sotto i tasti si stringe un gradino alla
   // volta: righe basse, due colonne, due colonne basse. Mai il contrario (in pochi non si ingrandisce niente)
-  function classificaCiSta(s, ol) {
+  // s._tuttoInVista: sotto la classifica c'è altro da vedere (la busta della Ruota, il tavolo chiuso del Black Jack): si stringe anche se la pagina scorre
+  function nomeIntero(n, min) {   // un nome che non ci sta si scrive un poco più piccolo (al minimo 12 px), se no va a capo: mai coi puntini
     // (la larghezza vera della scritta: scrollWidth arrotonda, e per mezzo punto restavano i puntini)
-    function largo(n) { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.getBoundingClientRect().width + 0.1; }
+    function largo() { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.getBoundingClientRect().width + 0.1; }
+    if (!n.isConnected || n.dataset.ok || !n.getBoundingClientRect().width) return;
+    n.dataset.ok = "1"; min = min || 12;
+    var px = parseFloat(window.getComputedStyle(n).fontSize);
+    while (largo() && px > min) n.style.fontSize = (px = Math.max(min, px - 0.5)) + "px";
+    if (largo()) n.style.cssText += ";white-space:normal;overflow-wrap:anywhere";
+  }
+  // il titolo in alto coi nomi lunghi («Hanno vinto Tizio e Caio»): se esce di lato o fa tre righe si scrive più piccolo (al minimo 18 px), poi va a capo
+  function titoloCiSta(s) {
+    var h = s && s.querySelector && s.querySelector(".testa h1"); if (!h || !h.isConnected || h.dataset.ok || h.textContent.length < 18) return;
+    function troppo() {
+      var r = document.createRange(), st = window.getComputedStyle(h); r.selectNodeContents(h); var b = r.getBoundingClientRect(), a = app.getBoundingClientRect();
+      return b.width && (b.right > a.right - 8 || b.height > parseFloat(st.fontSize) * 2.6);
+    }
+    var px = parseFloat(window.getComputedStyle(h).fontSize);
+    if (!troppo()) return;
+    h.dataset.ok = "1";
+    while (troppo() && px > 18) h.style.fontSize = (px = Math.max(18, px - 1)) + "px";
+    if (troppo()) h.style.overflowWrap = "anywhere";
+  }
+  function classificaCiSta(s, ol) {
     function gradini() {
       if (!ol.isConnected || !s._piede) return;
       var ce = ol.classList, p, k = 0;
-      function copre() { p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
+      function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
       while (copre() && k++ < 3) {
         if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
         else if (!ce.contains("fitta")) { ce.remove("bassa"); ce.add("fitta"); }
         else if (!ce.contains("bassa")) ce.add("bassa");
         else break;
       }
-      // due colonne: un nome che non ci sta si scrive un poco più piccolo (al minimo 12 px), se no va a capo: mai coi puntini
       if (ce.contains("fitta")) [].forEach.call(ol.querySelectorAll(".nome"), function (n) {
-        if (n.dataset.ok) return; n.dataset.ok = "1";
-        var px = parseFloat(window.getComputedStyle(n).fontSize);
-        while (largo(n) && px > 12) n.style.fontSize = (px = Math.max(12, px - 0.5)) + "px";
-        if (largo(n)) n.style.cssText += ";white-space:normal;overflow-wrap:anywhere";
+        if (n.dataset.ok) return; nomeIntero(n);
         var p = n.parentNode.querySelector(".punti"), q = p ? parseFloat(window.getComputedStyle(p).fontSize) : 0;   // (i punti: su una riga, se basta poco)
-        while (p && p.offsetHeight > q * 1.7 && q > 11) p.style.fontSize = (q = Math.max(11, q - 0.5)) + "px";
+        while (p && (p.offsetHeight > q * 1.7 || p.scrollWidth > p.clientWidth) && q > 11) p.style.fontSize = (q = Math.max(11, q - 0.5)) + "px";
       });
     }
     gradini();
@@ -2802,6 +2819,9 @@
         if (salaCtx && salaCtx.angolo) salaCtx.angolo(s);   // chi guarda il duello della Sala: "👥 Sala" in alto
         if (lp.stanza && !lp.guarda) cuore.dadoNelleSchermate(s, g, lp.stanza);   // chi entra senza profilo: il benvenuto, l'avatar e il 🎲
         mostra(s);
+        var olF = s && s._piede && s.querySelector && s.querySelector("ol.classifica");   // (23 dic 2026: le classifiche finali disegnate dal gioco: nomi interi e righe sopra i tasti, come quella comune)
+        titoloCiSta(s);
+        if (olF) classificaCiSta(s, olF);
         P.vista = s;   // (la schermata della partita: serve a sapere se sto giocando, vedi staGiocando)
         // chi guarda soltanto: in basso la targhetta "👀 Guardi · 😂 · ✕" (non nel torneo a eliminazione: lì c'è il tabellone)
         if (lp.guarda && !(salaCtx && salaCtx.tabellone)) cuore.chipGuardo(P);
@@ -3372,7 +3392,7 @@
   cuore.PILLOLE = PILLOLE; cuore.PROPRIETARIO = PROPRIETARIO; cuore.amiciStato = amiciStato; cuore.apriInvitaAmici = apriInvitaAmici;
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
-  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.conCodice = conCodice;
+  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.nomeIntero = nomeIntero; cuore.conCodice = conCodice;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
