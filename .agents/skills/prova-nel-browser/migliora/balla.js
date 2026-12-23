@@ -611,12 +611,12 @@
   function idDi(v, nome) { var p = (v.players || []).filter(function (x) { return x.nome === nome; })[0]; return p ? p.id : null; }
 
   // ===================== ballaN3 (23 dic 2026): le notizie nuove arrivano in partita =====================
-  // Paky ha già visto le prime 733 notizie: un round online in 3 deve pescare una di quelle aggiunte dopo, con le sue 3 balle, e arrivare ai punti.
+  // Paky ha già visto tutte le notizie vecchie (fino a quella dell'Adidas): un round online in 3 deve pescare una di quelle aggiunte dopo, con le sue 3 balle, e arrivare ai punti.
   COPIONE.aggiungi("ballaN3", { nome: "Balla online: chi ha già visto tutte le vecchie notizie ne trova una nuova, fino ai punti", fai: async function () {
     var X0 = await partita({ round: 3, amici: "no", ride: false, sceglie: true }), P = X0.P, C = X0.C;
     if (!await W.aspetta(function () { return vm(C).fase === "categoria"; }, 20000)) no("non si arriva alla scelta dell'argomento (fase " + vm(C).fase + ")");
-    var N = P.SG_BALLA, nuove = N.slice(733); if (!nuove.length) no("non ci sono notizie nuove");
-    P.localStorage.setItem("sg-balla-viste", JSON.stringify(N.slice(0, 733).map(function (d) { return String(d.domanda).slice(0, 60); })));
+    var N = P.SG_BALLA, nV = N.findIndex(function (d) { return /^Adidas viene da Adi Dassler/.test(d.domanda); }) + 1, nuove = N.slice(nV); if (nV < 600) no("non trovo l'ultima notizia vecchia"); if (!nuove.length) no("non ci sono notizie nuove");
+    P.localStorage.setItem("sg-balla-viste", JSON.stringify(N.slice(0, nV).map(function (d) { return String(d.domanda).slice(0, 60); })));
     var nC = nomeDi(vm(C), vm(C).cat.chi); if (!await W.aspetta(function () { return carteAccese(W.finestra(nC)) === 3; }, 8000)) no(nC + " non ha le 3 carte");
     W.finestra(nC).document.querySelectorAll(".bc-cat-c")[0].click();
     if (!await W.aspetta(function () { return vm(C).fase === "notizia"; }, 12000)) no("non arriva la notizia");
