@@ -3,7 +3,7 @@
 🧰 creato il 4 dic 2026 con `.agents/skills/nuovo-gioco/crea-gioco.js`: 2-10 giocatori, categoria «parole», solo online, chi arriva tardi «turno». Nasce NASCOSTO (in `GIOCHI_NASCOSTI`: lo vede solo IL PAPPONE; niente novità finché è nascosto). **Visibile a tutti dal 6 dic 2026** (novità v537). Il nome: «Lo Sapevo!» fino al 4 dic 2026 sera, poi **«Il Quiz»** (il proprietario: «Lo Sapevo mi piace, ma il quiz è più chiaro anche per i nuovi»); cambia solo quello che si legge, id e file restano `quiz`; «Si gioca al Quiz» lo fa `cuore.aGioco`.
 Le decisioni su questo gioco (regole, scelte del proprietario, prove nuove) si scrivono qui, in fondo, con la data. Il lavoro di tutti i giorni (studio dei quiz di partenza, foto, video, copertina) sta in `D:/SG-quiz-prove/` (LEGGIMI.md lì e in `gioco/`).
 
-- Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 29 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).
+- Il gioco: `js/games/quiz.js`. Le domande: `data/quiz-domande.js` (`SG_QUIZ_ARG` le 31 categorie, `SG_QUIZ_DOM` le domande `[difficoltà 1-3, domanda, GIUSTA, sbagliata ×3]`), fatte da `D:/SG-quiz-prove/domande/fai-dati.js` (non si cambiano a mano).
 - Le prove: `.agents/skills/prova-nel-browser/quiz/prove.js` (`quiz-b1` … `quiz-b16`). Foto e video di una partita: `quiz/foto.js --porta 8991 --dove … [--video]`.
 
 ## Come si gioca (4 dic 2026 sera: le decisioni del Cervello col proprietario, al posto di quelle del mattino)
@@ -287,6 +287,14 @@ Via del proprietario tramite il Cervello: «scrivi le 61 domande facili nuove pe
 - Scritte 104, scelte 61: fuori quelle che alla lettura alla cieca «sanno tutti» (10 amici su 10) o che si capiscono dalla domanda. Niente doppioni con quelle che ci sono né con le scartate.
 - Le fonti (due per domanda) stanno in `D:/SG-quiz-prove/domande/nuove4/<categoria>.json`; il lavoro in `D:/SG-quiz-prove/ripasso/facili-nuove/`.
 - **Le 10 in bilico sono tornate dentro come facili** (22 dic, il proprietario: «Mettile tutte e 10»): Annibale, il doge, gli alcolici del Proibizionismo, Raffaella Carrà, «Albachiara», il Santo Graal, Nadal, Del Piero, la regina degli scacchi, il ramen. Risposte sbagliate rifatte in 8 su 10, più credibili (mai Asdrubale con Annibale: passò anche lui le Alpi; mai udon o soba col ramen). In tutto **5.997 domande, 1.480 facili**. Si fanno con `D:/SG-quiz-prove/ripasso/rimetti-10.js`.
+
+## 📲🛒 Il giro grande del 23 dicembre 2026: due categorie nuove e quasi 1.000 domande (novità v720)
+Via del proprietario tramite il Cervello («DOMANDE NUOVE PER IL QUIZ, scritte dagli aiutanti e controllate»).
+- **Due categorie nuove**, perché nelle 29 di prima questi temi quasi non c'erano: `social` «Internet e social» (📲, #7000b0) e `marche` «Marche e pubblicità» (🛒, #f0f0c0). Colori scelti lontani da tutti gli altri (`D:/SG-quiz-prove/nuove5/colori-nuovi.js`): in `VICINI` non serve niente. Ora sono **31 categorie**.
+- **Come sono fatte**: un aiutante scrive 60 domande con la fonte letta, un ALTRO le rilegge alla cieca (le quattro risposte mescolate, senza sapere la giusta), cerca lui la fonte e scarta nel dubbio. Regole in `D:/SG-quiz-prove/nuove5/SCRIVI.md` e `CONTROLLA.md`. I conti (scritte, tenute, fuori col motivo) in `scartate.md` lì; le domande con le fonti in `D:/SG-quiz-prove/domande/nuove5/<categoria>.json`.
+- Fuori anche le domande su salute, guai o vita privata di persone vere, e quelle che possono cambiare.
+- Marche e nomi veri nelle domande vanno bene (la regola dei nomi protetti vale solo per i nomi dei NOSTRI giochi).
+- Prova corta: `partita-intera/motore.js --gioco quiz --giro nuove` con `QUIZ_CAT=social,marche,calcio` (le categorie che escono al voto).
 
 ## 🗳️ Il voto della categoria in tanti (21 dic 2026, novità v677)
 - Il proprietario: «quando molte persone scelgono una categoria si bugga graficamente e i nomi e la categoria vanno fuori scala, bisogna vedere sta cosa».

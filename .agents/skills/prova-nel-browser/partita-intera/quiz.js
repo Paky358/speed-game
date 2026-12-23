@@ -78,4 +78,13 @@ module.exports = { apriDaOspite, carica: ["quiz/prove.js", "quiz/smista.js"], gi
     await apriStanza(M, "Paky"); await M.clicca("Paky", /Corta/); await M.dorme(300); await M.foto("regole-corta", "A"); const C = await codice(M, "Paky");
     await M.apri("Luca", 1, { hash: "gioco=quiz&stanza=" + C }); await pronta(M, C, 2); await M.dorme(1200); await M.foto("saletta-in-2");
     await comincia(M, C, "Paky"); await gioca(M, C, ["Paky", "Luca"]);
+  },
+  // la prova corta di quando si aggiungono domande (23 dic 2026): in 2, tre categorie decise qui (QUIZ_CAT=social,marche,calcio), foto a tutto
+  nuove: async M => {
+    const cat = (process.env.QUIZ_CAT || "social,marche,calcio").split(","), opz = cat.map((c, i) => [c, cat[(i + 1) % cat.length], cat[(i + 2) % cat.length]]);
+    await M.apri("Paky", 0, {}); await M.dorme(1000); await M.aspetta(n => { const x = [].find.call(window.finestra(n).document.querySelectorAll(".tessera"), t0 => (t0.querySelector("h2") || {}).textContent === "Il Quiz"); if (x) x.click(); return !!x; }, "Paky", 6000, "la tessera"); await M.dorme(800);
+    await apriStanza(M, "Paky"); await M.clicca("Paky", /Corta/); await M.dorme(300); const C = await codice(M, "Paky");
+    await M.apri("Luca", 1, { hash: "gioco=quiz&stanza=" + C }); await pronta(M, C, 2);
+    await M.ev(opz => ["Paky", "Luca"].forEach(n => { const w = window.finestra(n); w.__quizOpz = opz.map(o => o.slice()); w.__QUIZ_GIRI = opz.length; }), opz);
+    await comincia(M, C, "Paky"); M.scrivi("categorie: " + await M.ev(() => (window.finestra("Paky").SG_QUIZ_ARG || []).length)); await gioca(M, C, ["Paky", "Luca"]);
   } } };
