@@ -3215,7 +3215,10 @@
       }
       [3000, 9000].forEach(function (ms) { setTimeout(function () { if (serveExtra()) caricaExtra(); try { var io0 = profiloAttivo(); if (io0 && io0.cloud) cuore.statoSfide(); } catch (e) {} }, ms); });   // chi usa la casa nuova, il casinò o la città a piedi: i loro disegni arrivano in sottofondo
       // col cloud, aspetta che Firebase ripristini la sessione (login automatico)
-      if (window.SGNube && SGNube.disponibile() && !SGNube.pronto()) {
+      // 👤 (22 dic 2026) un telefono senza nessun profilo (chi arriva la prima volta, o gioca da ospite) non aspetta niente: con la rete lenta
+      // restava fino a 6 secondi su «Sto caricando il tuo profilo…» (la stessa domanda di garantisciProfilo, js/cuore/profilo.js)
+      var senzaProfilo = !!window.SGNube && !cuore.profiloRicordato() && !(SGNube.haSessione && SGNube.haSessione()) && !(SGNube.utente && SGNube.utente());
+      if (!senzaProfilo && window.SGNube && SGNube.disponibile() && !SGNube.pronto()) {
         cuore.schermataCaricamento();
         var fatto = false;
         SGNube.onCambio(function () { if (!fatto && SGNube.pronto()) { fatto = true; parti(); } });

@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 708,
+    data: "22 dicembre 2026",
+    titolo: "🚪 Si entra subito, e i nomi interi",
+    descrizione: [
+      "⚡ Chi apre l'app la prima volta, o gioca da ospite, entra subito: su qualche telefono restava qualche secondo ad aspettare un profilo che non aveva.",
+      "📱 Sui telefoni piccoli la frase che spiega ogni gioco si legge tutta.",
+      "⚽ Mini Asta del Fanta: durante la giornata i nomi in alto si leggono interi, e sul podio c'è scritto «La classifica finale»."
+    ]
+  },
+  {
     v: 707,
     data: "22 dicembre 2026",
     titolo: "🫵 In arrivo: Chi di Noi? con le carte giuste",

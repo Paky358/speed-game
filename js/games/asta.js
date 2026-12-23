@@ -6291,6 +6291,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         el("div", { class: "st-gio-nomi" }, [ el("span", { class: "st-gio-nome", text: "👥 Gli altri" }), el("div", { class: "st-gio-sotto" }, [ altN, altIn ]) ]) ]), n: altN, inC: altIn };
       R.gioTab.appendChild(R.altri.nodo);
     } else if (!gia) R.altri = null;
+    nomiInteri(R.gioTab);
     if (gia) rimettiQuadretti(R, base);   // (🏆 la giornata dopo: stessi quadretti, i voti ripartono da 6 sopra i punti di prima)
     if (R.gioMax) ordinaGiornata(R, perTotale);   // (da 9 in su: subito al loro posto, gli altri dentro «Gli altri»)
     righe.forEach(function (r) { portaIniziale(R, R.gr[r.id]); });   // 🔒 i portieri partono col +1 della porta inviolata
@@ -6354,6 +6355,15 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🃏 (15 nov 2026) i bonus dopo il numero dei punti, a capo se serve; se non ci stanno, quelli uguali uno sull'altro a ventaglio (--ovr), poi
   // anche gli altri un po' più vicini (--ova), e solo alla fine un filo più piccoli: si vedono sempre tutti e si possono contare
   var EV_PASSI = [[0, 0, 0], [-0.25, 0, 0], [-0.42, 0, 0], [-0.55, -0.08, 0], [-0.62, -0.16, 0], [-0.66, -0.22, 1], [-0.7, -0.26, 2], [-0.72, -0.3, 3], [-0.74, -0.32, 4]];
+  // 🔤 (22 dic 2026) i nomi dei quadretti INTERI: in 4 a 360 punti «Dodo Volante» diventava «Dodo Vol…» (i nomi a caso degli ospiti sono quasi tutti
+  // così lunghi). Quello che non ci sta si scrive più piccolo, mai sotto i 9 punti (come nelle pagelle); la riga resta alta uguale, così i voti non si spostano
+  function nomiInteri(tab) {
+    var l = [].slice.call(tab.querySelectorAll(".st-gio-nome")); l.forEach(function (n) { n.style.fontSize = n.style.lineHeight = ""; });
+    l.map(function (n) { var c = getComputedStyle(n); return { n: n, ci: n.clientWidth, ne: n.scrollWidth, f: parseFloat(c.fontSize) || 14, h: n.clientHeight - (parseFloat(c.paddingBottom) || 0) }; }).forEach(function (x) {
+      if (!x.ci || x.ne <= x.ci) return;
+      x.n.style.fontSize = Math.max(9, Math.floor(x.f * (x.ci - 0.5) / x.ne * 10) / 10) + "px"; x.n.style.lineHeight = x.h + "px";
+    });
+  }
   function evAdatta(ev) {
     var ri = ev && ev.closest ? ev.closest(".st-gio-riga") : null; if (!ev || !ri || !ri.clientHeight) return;
     var l = [].slice.call(ev.children), prima = null;
@@ -12207,7 +12217,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // il tasto in alto diventa «📸 Foto» (la rosa da mandare nel gruppo); se non c'è la foto, sparisce
     if (R.opz.foto) { R.salta.textContent = "📸 Foto"; R.salta.onclick = function () { R.opz.foto(); }; R.salta.style.visibility = ""; } else R.salta.style.visibility = "hidden";   // (online gli amici non hanno «Salta», ma «📸 Foto» sì)
     var el = document.createElement.bind(document), w = R.righe[0], gio = !!(w && w.gio);
-    R.radice.classList.remove("gio"); R.info.textContent = "La classifica delle rose";
+    R.radice.classList.remove("gio"); R.info.textContent = gio ? "La classifica finale" : "La classifica delle rose";
     R.campoBox.style.display = "none"; R.gio.style.display = "none"; R.podio.style.display = "";
     if (R.clas) { R.clas.style.display = "none"; if (R.board) R.board.style.display = ""; }
     var primi = R.righe.filter(function (r) { return r.pos === 1; });   // (a pari punti (o valore) e pari crediti vincono insieme)

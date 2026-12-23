@@ -4820,9 +4820,9 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pg-hero{ flex:1 2000 auto; max-height:calc(min(100vw, var(--col, 600px)) * .5588 * 1.15); }
 /* (19 dic, il Cervello) «Come giocate?» e i riquadri stanno SUBITO sotto la descrizione: lo spazio che avanza ancora resta in fondo, niente buco in mezzo */
 .schermata.pg > .contenuto{ margin:0 0 auto; }
-/* gli schermi bassi (sotto i 700 punti): la frase su una riga, tutto un filo più stretto */
+/* gli schermi bassi (sotto i 700 punti): tutto un filo più stretto. (22 dic 2026) la frase torna su due righe: su una finiva coi puntini proprio
+   dove spiega il gioco; la riga in più la dà la copertina */
 @media (max-height:700px){
-  .pg-frase{ -webkit-line-clamp:1; }
   .oro.schermata.pg .modo-grande{ min-height:52px; padding-top:6px; padding-bottom:6px; }
   .oro.schermata.pg .modo-scelta{ gap:7px; }
   .schermata.pg .pg-link > .mg-come, .schermata.pg .pg-codice{ min-height:40px; }
