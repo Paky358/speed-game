@@ -288,4 +288,36 @@
     }
     return out.join(" · ");
   } });
+  // rp7 (23 dic 2026) TUTTE le frasi della Ruota (vecchie e nuove) messe scoperte nel tabellone vero a 360x640: righe giuste, niente parole spezzate,
+  //     ogni lettera dentro la sua casella e dentro lo schermo, la categoria intera. Con foto.js e W.__pfOpz.gruppo fotografa: "lunghe" (le 30 più lunghe, anche mentre si risolve) o
+  //     "segni" (tutte quelle con accenti o apostrofi: file s0001…, l'elenco nella console come [pf] JSON)
+  COPIONE.aggiungi("rp7", { nome: "Ruota: tutte le frasi scoperte nel tabellone a 360x640", fai: async function () {
+    var fin = {}, nuove = {}; for (var nf of ["frasi", "nuove-a", "nuove-b", "nuove-c", "nuove-d"]) { var testo = await (await fetch("data/ruota-" + nf + ".js?" + Date.now())).text(); new Function("window", testo)(fin); if (nf === "nuove-d") new Function("window", testo)(nuove); }
+    var N = fin.SG_RUOTA_FRASI, D = nuove.SG_RUOTA_FRASI, gruppo = (W.__pfOpz || {}).gruppo;
+    var w = await W.apriTel("T", { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_SPIEGA = false; w.__impR = { manche: 3, prenota: false, veloce: false, mistero: false, cruci: false, express: false }; } }); W.misuraTel("T", 360, 640, 0);
+    await stessoTelefono("T", ["Paky", "Giulia"]); var Q = w.__RUOTA.ultima, ui = w.__RUOTA.ui(), guai = [], cat = {}, prima = Q.frase, COL = 12;
+    if (!ui || !ui.cb || !ui.cb.onAzione) no("non trovo i comandi della partita");
+    function metti(x, risolvi) {   // (la mossa «annulla» senza aver scritto niente ridisegna e basta)
+      Q.frase = x.f; Q.cat = x.c; Q.chiamate = {}; Q.rivelate = {}; "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (L) { Q.rivelate[L] = 1; });
+      if (risolvi) delete Q.rivelate[w.__RUOTA.solo(x.f).slice(-1)];
+      Q.annullato = false; Q.fase = "risolvi"; ui.cb.onAzione("annulla", "vuoto"); if (Q.fase !== "gira") no("non si ridisegna: " + Q.fase);
+      if (risolvi) { Q.annullato = false; ui.cb.onAzione("risolvi"); if (Q.fase !== "risolvi") no("non si apre «Risolvi»: " + Q.fase); }
+    }
+    function misura(x, dove) {
+      var g = [], rr = w.__RUOTA.righe(x.f), lette = [];
+      for (var r = 0; r < 4; r++) { var t = ""; for (var c = 0; c < COL; c++) { var d = ui.celle[r * COL + c]; t += d.className.indexOf("vuota") >= 0 ? " " : d.textContent || "_"; } if (t.trim()) lette.push(t.trim()); }
+      if (rr.length > 4) g.push(rr.length + " righe"); if (lette.join("/").replace(/_/g, "") !== (dove ? rr.join("/").split("").filter(function (ch) { return Q.rivelate[ch.normalize("NFD").charAt(0)] || !/[A-ZÀÈÉÌÒÙ]/.test(ch); }).join("") : rr.join("/"))) g.push("righe lette «" + lette.join("/") + "»");
+      ui.celle.forEach(function (d) { if (d.hidden || d.className.indexOf("vuota") >= 0 || !d.textContent) return; var b = d.getBoundingClientRect(), rg = w.document.createRange(); rg.selectNodeContents(d); var q = rg.getBoundingClientRect();
+        if (b.left < 0 || b.right > w.innerWidth || b.top < 0 || b.bottom > w.innerHeight) g.push("casella fuori"); if (q.width > b.width + 0.5) g.push("«" + d.textContent + "» più larga della casella"); });
+      if (ui.cat && (ui.cat.scrollWidth > ui.cat.clientWidth + 1 || ui.cat.scrollHeight > ui.cat.clientHeight + 2)) g.push("categoria tagliata"); if (ui.cat && !cat[x.c]) cat[x.c] = 1;
+      if (g.length) guai.push((dove || "") + "«" + x.f + "» (" + x.c + "): " + g.filter(function (a, i) { return g.indexOf(a) === i; }).join(", "));
+    }
+    for (var i = 0; i < N.length; i++) { metti(N[i]); misura(N[i]); if (i % 40 === 0) await W.dorme(0); }
+    var perL = (gruppo ? D : N).slice().sort(function (a, b) { return w.__RUOTA.righe(b.f).length - w.__RUOTA.righe(a.f).length || b.f.length - a.f.length; }).slice().sort(function (a, b) { return b.f.length - a.f.length; }).slice(0, 30);
+    for (i = 0; i < perL.length; i++) { metti(perL[i], true); await W.dorme(60); misura(perL[i], "mentre si risolve "); if (gruppo === "lunghe") { await W.dorme(700); await W.scatta("T", "l" + String(i + 1).padStart(2, "0") + "r"); metti(perL[i]); await W.dorme(700); await W.scatta("T", "l" + String(i + 1).padStart(2, "0")); } else metti(perL[i]); }
+    if (gruppo === "segni") { var S = D.filter(function (x) { return /[ÀÈÉÌÒÙ']/.test(x.f); }); console.log("[pf] " + JSON.stringify(S.map(function (x) { return x.f; })));
+      for (i = 0; i < S.length; i++) { metti(S[i]); await W.dorme(i ? 40 : 1000); await W.scatta("T", "s" + String(i + 1).padStart(4, "0")); } }
+    if (guai.length) no(guai.length + " guai: " + guai.slice(0, 12).join(" · "));
+    return N.length + " frasi e " + Object.keys(cat).length + " categorie misurate, 30 anche mentre si risolve: nessun guaio" + (W.erroriTel().length ? " · ERRORI " + W.erroriTel().slice(0, 3).join(" / ") : "");
+  } });
 })();
