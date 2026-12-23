@@ -111,7 +111,7 @@
     { anno: 1978, titolo: "Debutta in Giappone «Capitan Harlock»", fatto: "Il cartone del pirata dello spazio con la sua nave Arcadia." },
     { anno: 1979, titolo: "Debutta in Giappone «Lady Oscar»", fatto: "Il cartone della ragazza capitano delle guardie alla corte di Maria Antonietta." },
     { anno: 1979, titolo: "Debutta in Giappone la serie più famosa di «Doraemon»", fatto: "Il gatto robot venuto dal futuro con la tasca magica." },
-    { anno: 1981, titolo: "Debutta la serie TV dei «Puffi»", fatto: "I piccoli esseri blu, Grande Puffo e il perfido Gargamella." },
+    { anno: 1981, titolo: "Debutta la serie americana dei «Puffi», quella famosa in tutto il mondo", fatto: "I piccoli esseri blu, Grande Puffo e il perfido Gargamella." },
     { anno: 1983, titolo: "Debutta in Giappone «Holly e Benji»", fatto: "Il cartone dei campi di calcio infiniti e dei tiri che durano un episodio intero." },
     { anno: 1986, titolo: "Debutta in Giappone il cartone di «Dragon Ball»", fatto: "Goku e la ricerca delle sette sfere del drago." },
     { anno: 1992, titolo: "Debutta in Giappone «Sailor Moon»", fatto: "Il cartone di Bunny e delle guerriere che combattono in nome della luna." },
