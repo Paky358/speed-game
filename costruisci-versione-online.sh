@@ -166,9 +166,13 @@ if [ -d pagine ]; then rm -rf dist/pagine && cp -r pagine dist/pagine; fi
 # Le fa .agents/skills/pagine-google/fai-pagine.js (si rifà quando cambia un testo o un gioco): qui si copiano e basta
 if [ -d sito ]; then cp -r sito/. dist/; fi
 # 📄 (23 dic 2026) le due schede pubbliche (ordine dei giochi, Bot, facce dei calciatori) come file del sito: l'ospite legge questo e non
-# Firebase. Se la lettura non riesce il file non c'è e l'app legge Firebase come prima (costruisci-schede-pubbliche.js)
+# Firebase (costruisci-schede-pubbliche.js; se Firebase non risponde tiene il file già online). Se non c'è nessun file: col giro automatico
+# (SCHEDE_OBBLIGO=1, .github/workflows/deploy.yml) la costruzione si ferma e resta online il sito di prima; altrimenti si va avanti senza
 NODO=$(command -v node || echo "/c/Program Files/nodejs/node.exe")
-"$NODO" costruisci-schede-pubbliche.js dist/schede-pub.json || echo "Schede pubbliche: niente file"
+if ! "$NODO" costruisci-schede-pubbliche.js dist/schede-pub.json; then
+  if [ "${SCHEDE_OBBLIGO:-0}" = 1 ]; then echo "Schede pubbliche: nessun file, il giro automatico si ferma (resta online il sito di prima)"; exit 1; fi
+  echo "Schede pubbliche: niente file (gli ospiti leggono Firebase, come prima)"
+fi
 
 if [ "$CITTA" = si ]; then echo "Creato $EXTRA ($VER)"; fi
 echo "Creato $OUT (cuore.$HC.js, stile.$HS.css, novita.$HN.js, $(ls dist/giochi/*.js | wc -l) pezzi dei giochi in dist/giochi)"

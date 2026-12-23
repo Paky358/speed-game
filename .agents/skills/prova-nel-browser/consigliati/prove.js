@@ -128,7 +128,9 @@
       if (!await W.aspetta(function () { return riga(P); }, 5000)) no("a fine Scopa col Bot manca «Ti è piaciuta? Prova anche:» a " + misure[i].join("x"));
       await W.dorme(900);
       var ids = nomiRiga(P);
-      if (ids.join(",") !== "scopone,blackjack,poker") no("i consigliati della Scopa sono «" + ids.join(",") + "» (attesi scopone,blackjack,poker)");
+      // (col lancio il Poker è «in arrivo»: al suo posto il primo che manca della stessa categoria, la Scopa a coppie)
+      var pokerVisto = P.SGCuore.giochi.some(function (g) { return g.id === "poker"; }), attesi = pokerVisto ? "scopone,blackjack,poker" : "scopone,blackjack,scopa2v2";
+      if (ids.join(",") !== attesi) no("i consigliati della Scopa sono «" + ids.join(",") + "» (attesi " + attesi + ")");
       var tf = tastiFine(P);
       if (tf.length < 2) no("i tasti di fine sono " + tf.length);
       tf.forEach(function (b) { if (!dentro(P, b)) no("«" + b.textContent.trim() + "» fuori dallo schermo a " + misure[i].join("x")); });
