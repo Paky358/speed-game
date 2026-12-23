@@ -11,7 +11,7 @@
   var N = {"lascia":{"C":0.7,"B":0.35},"max":4,"perProva":2,"ok":0.13,"male":0.12};
   window.SG_ASTA_TRACCE = {
   zombie: Object.assign({}, N, {
-    peso: {"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9}},
+    peso: {"pochi":{"arma":0.8,"rifugio":1.01,"trasporto":1.4,"compagno":0.88},"medi":{"arma":0.77,"rifugio":1.17,"trasporto":1.15,"compagno":0.97},"tanti":{"arma":0.93,"rifugio":0.98,"trasporto":1.29,"compagno":0.85}},
     frasi: {
       "Padella Bucata": ["La padella ha fatto un «dong» stonato che il quartiere non ha ancora dimenticato.","Il «dong» della padella rimbalza di via in via. Gli zombie in ascolto chiedono di {A}.","Uno zombie ha una frittata a metà e nessuna padella. Gli hanno detto di chiedere a {A}."],
       "Righello di Plastica": ["Il righello ha lasciato in giro trattini precisi, uno ogni centimetro.","Uno zombie pignolo misura i trattini uno per uno. L'ultimo porta a {A}.","Il righello schioccava: «tac». Ora un'orda fa «tac tac» con la lingua e cerca {A}."],
@@ -189,7 +189,7 @@
     }
   }),
   rapina: Object.assign({}, N, {
-    peso: {"pochi":{"mente":1.37,"travestimento":0.52,"fuga":1.23,"nascondiglio":1.14},"medi":{"mente":1.38,"travestimento":0.66,"fuga":0.99,"nascondiglio":1.11},"tanti":{"mente":1.28,"travestimento":0.53,"fuga":1.46,"nascondiglio":1.01}},
+    peso: {"pochi":{"mente":1.64,"travestimento":0.48,"fuga":1.37,"nascondiglio":0.92},"medi":{"mente":1.51,"travestimento":0.67,"fuga":0.88,"nascondiglio":1.12},"tanti":{"mente":1.34,"travestimento":0.54,"fuga":1.34,"nascondiglio":1.04}},
     frasi: {
       "Il Cugino che Formatta i PC": ["Il computer della banca si riaccende e saluta: «Bentornato, cugino di {A}».","Un tecnico riaccende il computer della banca: c'è ancora scritto «cugino di {A}».","Il cugino ha lasciato alla banca il biglietto da visita. Con il numero di {A}."],
       "Quello col Computer del Novantotto": ["Il vecchio computer ha stampato tutto il piano, e la stampante non si ferma più.","La stampante ha finito: l'ultima pagina, con il nome di {A}, è in mano alla polizia.","Un esperto ha aperto il vecchio computer: la parola d'ordine era «{A}»."],
