@@ -97,7 +97,9 @@
       // 🙈 l'esito (e la riga della riserva) compaiono DOPO che si è cominciata a leggere la frase: l'occhio non li vede prima (--poi dalla lunghezza)
       // 👣📌 le tracce (23 dic 2026)
       ".zb-tor{width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 11px;border-radius:12px;font-size:.88rem;line-height:1.3;background:rgba(255,194,71,.1);color:#ffe2a6;box-shadow:inset 0 0 0 1px rgba(255,194,71,.35);}",
-      ".zb-tor b{display:block;font-size:.76rem;font-weight:800;color:#ffc247;}",
+      ".zb-tor .nome{display:block;font-size:.76rem;font-weight:800;color:#ffc247;}.zb-tor b{font-weight:900;color:#fff;}",
+      // (con la traccia che torna a galla la riga di chi e con cosa è più bassa, col nome dell'oggetto accanto: gli zaini in alto restano da leggere)
+      ".zb-chi.basso{min-height:42px;gap:9px;}.zb-chi.basso .zb-g,.zb-chi.basso .zb-o{width:42px;height:42px;flex:none;font-size:1.45rem;}.zb-chi.basso .zb-con{font-size:1rem;}.zb-chi.basso .zb-ogg{margin:0;text-align:left;min-width:0;line-height:1.2;}.zb-tor+.zb-frase{min-height:0;}",
       ".zb-tra{max-width:100%;box-sizing:border-box;font-size:.84rem;line-height:1.3;color:#c9cfe6;}",
       ".zb-poi{animation:zbPoi .45s ease-out both;animation-delay:var(--poi,1.4s);}@keyframes zbPoi{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:none;}}",
       ".zb-ogg{margin-top:-4px;text-align:center;font-size:.8rem;font-weight:800;color:var(--o-tenue);}",
@@ -314,11 +316,11 @@
         // senza l'oggetto (perso prima, o il compagno scappato): si vede quello che non c'è più, sbarrato
         var vuoto = !mm.ogg && (r.inizio ? (statoAl(r, P.i - 1, N)[mm.chi] || { via: {} }).via[mm.posto] :
           (((r.zaini[mm.chi] || {}).posti || []).filter(function (q2) { return q2.posto === mm.posto; })[0] || {}).perso);
-        var chi = el("div", "zb-chi"); chi.appendChild(gettone(G, mm.chi, T.fuori)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
+        var chi = el("div", "zb-chi" + (mm.torna ? " basso" : "")); chi.appendChild(gettone(G, mm.chi, T.fuori)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
         corpo.appendChild(chi);
-        corpo.appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
+        (mm.torna ? chi : corpo).appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
         // 📌 la traccia che torna a galla: col nome dell'oggetto, prima di sapere com'è andata
-        if (mm.torna) { var tor = el("div", "zb-tor"); tor.appendChild(el("b", null, "📌 Torna a galla: " + mm.torna.nome)); tor.appendChild(nomeB(mm.torna.testo, nomi[mm.chi])); corpo.appendChild(tor); }
+        if (mm.torna) { var tor = el("div", "zb-tor"); tor.appendChild(el("span", "nome", "📌 Torna a galla: " + mm.torna.nome)); tor.appendChild(nomeB(mm.torna.testo, nomi[mm.chi])); corpo.appendChild(tor); }
         var fr = el("div", "zb-frase"); fr.appendChild(nomeB(mm.fatto, nomi[mm.chi]));
         if (mm.battuta) { var bt = el("span", "bt"); bt.appendChild(nomeB(mm.battuta, nomi[mm.chi])); fr.appendChild(bt); }
         corpo.appendChild(fr);
