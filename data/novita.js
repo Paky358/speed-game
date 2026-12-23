@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 724,
+    data: "23 dicembre 2026",
+    titolo: "🃏 Black Jack e Scopa: nomi interi e torneo più sicuro",
+    descrizione: [
+      "Black Jack: i nomi lunghi si leggono interi quando tocca a qualcuno, e a fine mano si vedono tutti i giocatori, anche in 10.",
+      "Scopa: se ricarichi la pagina durante il conto finale ritrovi il riepilogo com'era, in tutte le versioni.",
+      "Torneo di Scopa: se qualcuno ricarica durante il conto, il torneo va avanti lo stesso.",
+      "Tornei: se chi ospita ricarica la pagina, le regole scelte restano quelle fino alla finale."
+    ]
+  },
+  {
     v: 723,
     data: "23 dicembre 2026",
     titolo: "🔤 In tanti si legge chi è chi",

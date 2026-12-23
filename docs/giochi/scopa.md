@@ -21,6 +21,14 @@ Scopone (prima: 60 secondi in tre e nello Scopone, nessun limite in due e nel 2 
 - Com'è fatto: `orologioTurno` e `segnoTempo` in js/games/scopa.js, usati da tutti e tre i giochi. Il tempo lo tiene chi ospita; nella
   foto vanno i secondi che mancano (`tempo.r`), mai un'ora. Le prove lo accorciano con `window.__scopaTurno` (sul telefono di chi ospita).
 
+## Quarto giro (23 dic 2026, ordinato dal proprietario tramite il Cervello: solo difetti chiari)
+- **Chi ricarica la pagina durante il conto finale** ritrova il riepilogo com'è (prima le carte uscivano enormi e senza grafica: lo stile lo
+  metteva solo il tavolo; ora anche `fineSmazzata`, `renderFine` della 2 vs 2 e `fine` dello Scopone).
+- **Torneo: chi tiene la partita ricarica durante il conto**: il risultato arriva lo stesso al tabellone (prima il torneo restava fermo: la
+  partita ripresa credeva di averlo già dato). A partita finita ripresa la classifica si ridà sempre; se era già partita la riconosce il core
+  (`risultatoDato`: niente XP doppi) e nel torneo la ripete solo al tabellone, dove una partita già decisa non cambia.
+- **Il ritorno dopo due turni saltati, in tre**: rifatto 10 volte di fila (5 ricaricando la pagina), 10 su 10 gioca lui.
+
 ## Terzo giro della notte (23 dic 2026, ordinato dal proprietario tramite il Cervello: solo difetti chiari)
 - **Nel torneo il conto si vede tutto**: il risultato arriva al tabellone solo a conto finito e dopo 3,5 secondi di riepilogo (`dopoIlConto` in
   js/games/scopa.js, usato nella Scopa a due e contro il Bot). Prima la Sala riportava tutti al tabellone, col vincitore già scritto, dopo 2-3

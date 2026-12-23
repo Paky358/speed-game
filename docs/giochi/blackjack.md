@@ -6,6 +6,14 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 
 - **🖥️ Sul computer, il tavolo intero** (8 dic 2026, novità v558, chat «💻 Tutti i giochi belli sul computer», dal Cervello: «la telecamera che segue chi gioca solo se serve: sul computer forse basta vedere tutto il tavolo»). Solo sul computer (`largaBJ()` = `PC_LARGO` acceso, niente avatar illustrati, `SG.computer()`; classe `bj-larga` sul `.bj-wrap`; la colonna dell'app larga `--col-largo`): il tavolo largo quanto la sala (`PW` 0,96 della larghezza, `PH` 0,82 dell'altezza, inclinato 42° invece di 58°: le carte non sembrano schiacciate), i giocatori sul bordo VICINO a noi e il banco in alto al centro (`yBanco` 0,14) col nome ACCANTO alla faccina e il fumetto dall'altra parte; niente zoom (`inquadra` col tavolo intero, anche toccando una faccia) e il banco mai piccolo (`pic`); i posti alla stessa distanza da sinistra a destra (`AL` = min(0,9; 0,25 + 0,085 × giocatori), `th = acos(…)`: ad angoli uguali quelli ai lati si stringevano), le fiches davanti a chi gioca (`rFiche` 0,87) e le carte più in là (`rCarte` 0,5, 0,6 da 7 in su), grandi (92 in 2-4, 74 in 5-6, 58 in 7-8, 50 in 9-10) e quelle del banco fino a 84; il tavolo si rifà se la colonna cambia misura (`ResizeObserver`). Sul telefono identico (pc4: 98 elementi, 0 diversi). Foto: `bj-foto.js --mis 1920x1080,1366x768 --copione prop --n 5|8|10` in D:/SG-computer-prove/giro2 (copia di `bj-tavolo/foto.js` con le misure del computer).
 
+## Nomi lunghi durante la partita, in 4 e in 10 (23 dic 2026, solo difetti chiari; provato a 360x640 con nomi di 16 lettere)
+- **«Tocca a …» va a capo** quando il nome è lungo: mai tagliato, mai sotto il tempo; la misura della scritta non cambia.
+- **«aspettiamo …»** dice i nomi che ci stanno e poi «e altri 3» (`chiManca`).
+- **Sotto, quando si guarda un altro**: le carte sono un filo più basse, così «Le carte di …» e «Fermo a …» si leggono intere.
+- **A fine mano ci sono tutti**: se i nomi lunghi non ci stanno con le monete, restano nome e +/− (le monete sono sul tavolo).
+- **Da 7 in su**: ai lati il nome sale finché non è più sotto quello accanto; chi sballa ha solo il numero in rosso sotto le carte.
+- In 10 i nomi sul tavolo restano accorciati («Maria…»): lo spazio è quello; interi si leggono nel turno e a fine mano.
+
 ## Partita intera di controllo (22 dic 2026, prima del primo video TikTok)
 Partite intere a velocità normale, da ospite e con un profilo finto, a 412x915 e 360x640. Corretto solo quello che si vede e si legge: regole, pagamenti, tempi e monete NON sono cambiati.
 - **‹ sul tavolo** (`.bj-esci`): il tavolo a tutto schermo copriva il ‹ della testata, quindi sull'iPhone (che non ha il tasto «indietro») non si usciva a metà mano. Fondo scuro, perché mentre gioca il banco ci passano sotto le carte bianche. Chi guarda col link non ce l'ha (esce dalla targhetta).

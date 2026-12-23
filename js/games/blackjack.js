@@ -984,7 +984,7 @@
     ".bj-mani{flex-wrap:nowrap;gap:8px}.bj-mano .bj-pt{white-space:nowrap}",
     ".bj-mani.strette{gap:3px}.bj-mani.strette .bj-mano{padding:2px 1px}.bj-mani.strette .bj-pt{padding:0 5px;text-align:center}.bj-ptp{font-size:.7rem;font-weight:800;color:#ffe58a;text-align:center;white-space:nowrap;margin:2px -8px 0}",
     ".bj-col{flex:0 0 24%}",
-    ".bj-esiti{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.78rem;color:#ffe58a;max-height:62px;overflow:hidden}.bj-esiti b{color:#fff}",
+    ".bj-esiti{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:.78rem;color:#ffe58a;max-height:80px;overflow:hidden}.bj-esiti b{color:#fff}",
     // IL BLACK JACK OCCUPA ESATTAMENTE LO SCHERMO: niente da scorrere; sotto altezza fissa, il tavolo prende il resto
     ".bj-wrap{position:fixed;top:0;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;border-radius:0}",
     // sul computer il tavolo è largo quanto la colonna (prima restava a 560 px e dietro spuntava mezzo titolo)
@@ -998,7 +998,8 @@
     ".bjr-nome.mini{overflow:hidden;text-overflow:ellipsis;padding:0 4px}",
     ".bj-wrap .bjr-nome.mini.ill{font-size:11px;line-height:1.35;padding:0 5px;border-radius:8px}",
     // il tempo per decidere (lo tiene l'host): in alto a destra; rosso negli ultimi secondi
-    ".bj-turno{max-width:66%}",
+    // (23 dic 2026: un nome lungo va a capo, mai tagliato né sotto il tempo; la misura della scritta resta quella)
+    ".bj-turno{width:max-content;max-width:min(66%,calc(100% - 128px));white-space:normal;overflow-wrap:anywhere;text-wrap:balance}",
     ".bj-tempo{position:absolute;top:8px;right:8px;z-index:7;pointer-events:none;background:rgba(0,0,0,.62);color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:1px 9px;font-weight:900;font-size:.9rem;white-space:nowrap}",
     ".bj-tempo.urge{background:#c92a2a;border-color:#ffb3b3}",
     // il consiglio della mossa giusta: il tasto brilla
@@ -2003,7 +2004,7 @@
               var pm = BJ.punteggio(m.carte), bj = BJ.eBJ(m);
               var scc = (s.carte && s.carte.sc) || 1, gr = ill() && vm.giocatori.length > 3 ? Math.max(1, 12.5 / scc / 13) : 1;   // (illustrati, in tanti: le scritte «perde/vince» si leggono, ≥ 12 px sullo schermo)
               box.appendChild(el("span", { class: "bjr-punti" + (pm > 21 ? " bust" : (bj || m.esito === "vince" || m.esito === "blackjack" ? " win" : "")), style: gr > 1.05 ? "font-size:" + Math.round(13 * gr) + "px;line-height:" + Math.round(20 * gr) + "px;bottom:" + (-Math.round(24 * gr)) + "px" : "",
-                text: (vm.fase === "esito" || vm.fase === "fine") && m.esito ? etichettaEsito(m) : (bj ? "BJ" : BJ.testo(m.carte, m.divisa)) }));
+                text: (vm.fase === "esito" || vm.fase === "fine") && m.esito ? etichettaEsito(m) : (bj ? "BJ" : pm > 21 && vm.giocatori.length > 6 ? "" + pm : BJ.testo(m.carte, m.divisa)) }));   // (23 dic 2026: da 7 in su chi sballa ha solo il numero in rosso: «sballa 22» finiva sopra quello accanto)
             }
             s.cc.appendChild(box);
           });
@@ -2051,7 +2052,7 @@
       else if (vm.fase === "fine") scritta = "Fine partita 🏁";
       else if (vm.fase === "punta" && drv.mioIdx) {   // online si punta tutti insieme
         var manc = vm.giocatori.filter(function (x, j) { return puoPuntare(vm, j); }).map(function (x) { return x.nome; });
-        scritta = vm.segreta ? "🤫 Puntate segrete!" : "Puntate! 🪙"; sotto = manc.length ? "aspettiamo " + manc.slice(0, 3).join(", ") + (manc.length > 3 ? "…" : "") : quale;
+        scritta = vm.segreta ? "🤫 Puntate segrete!" : "Puntate! 🪙"; sotto = manc.length ? "aspettiamo " + chiManca(manc) : quale;
       }
       else if (vm.fase === "assic" && drv.mioIdx) scritta = "Assicurazione?";
       else if (vm.fase === "punta" && !gt) scritta = "Monete finite 😅";
@@ -2065,11 +2066,26 @@
       disegnaPodio();
       if (!intro.fatta) apertura(); else telecamera();
     }
+    // «Anna, Luca e altri 2»: solo i nomi che ci stanno (al massimo tre)
+    function chiManca(n) {
+      var k = 1; while (k < Math.min(3, n.length) && n.slice(0, k + 1).join(", ").length <= 26) k++;
+      var r = n.length - k; return n.slice(0, k).join(", ") + (r ? (r === 1 ? " e un altro" : " e altri " + r) : "");
+    }
     // con 7-10 giocatori i nomi sopra le teste non si devono coprire: chi tocca il vicino sale di una riga
     function sistemaNomi() {
       var fatti = [];
       // (23 nov 2026) coi gettoni piccoli, da 7 in su: un nome sì e uno no un gradino più su, sempre attaccato al suo gettone (prima si impilavano a scala lontano dalla faccia)
-      if (!ill() && R.N > 6) { R.seg.forEach(function (s, i) { s.nome.style.top = (s.top0 - (i % 2 ? s.nome.offsetHeight + 2 : 0)) + "px"; }); return; }
+      if (!ill() && R.N > 6) { 
+        // (23 dic 2026: ai lati, dove il tavolo scende, il gradino non basta e il nome finiva sotto quello accanto: lì sale ancora)
+        var pari = [];
+        [0, 1].forEach(function (d) { R.seg.forEach(function (s, i) {
+          if (i % 2 !== d) return;
+          var w = s.nome.offsetWidth, h = s.nome.offsetHeight, x0 = parseFloat(s.nome.style.left) - w / 2, top = s.top0 - (d ? h + 2 : 0);
+          pari.forEach(function (f) { if (x0 < f.x1 - 1 && f.x0 < x0 + w - 1 && top - h < f.y1 - 1 && f.y0 < top - 1) top = Math.min(top, f.y0 - 2); });
+          s.nome.style.top = top + "px"; pari.push({ x0: x0, x1: x0 + w, y0: top - h, y1: top });
+        }); });
+        return;
+      }
       // (22 dic 2026) fino a 6, coi gettoni: prima si posano uno sì e uno no, poi gli altri salgono sopra solo quanto serve (in fila salivano a scala fin sotto la scritta grande)
       if (!ill()) {
         [0, 1].forEach(function (d) { R.seg.forEach(function (s, i) {
@@ -2488,6 +2504,7 @@
       var serve = tot * (w + 6) + nm * 18, sovr = tot > nm && serve > larga ? Math.ceil((serve - larga) / (tot - nm)) : 0;
       // (22 dic 2026) mani divise tra i tasti: se i cartellini non ci stanno resta solo il punteggio, la puntata solo sotto la mano che si gioca (col 360 coprivano i tasti)
       var largaPt = 0; g.mani.forEach(function (m) { largaPt += (BJ.testo(m.carte, m.divisa) + " · " + fmt(m.puntata) + "00").length * 5.6 + 26; });
+      if (dove && drv.mioIdx && gi !== mioIdx()) w = Math.min(w, 46);   // (chi guarda ha anche «Le carte di …» sopra e «Fermo a …» sotto: con le carte più alte si tagliavano)
       var strette = !!dove && nm > 1 && largaPt + 8 * (nm - 1) > larga; 
       if (strette) {   // le carte di ogni mano una sull'altra quanto serve, mai fuori dal loro posto (con 4 mani una carta finiva sopra «Dividi»)
         box.className += " strette"; w = nm > 3 ? 26 : 30;
@@ -2558,6 +2575,8 @@
       // (gara con la quota) se sono a zero, al posto delle monete di tutti il tasto per rientrare: c'è tempo fino alla prossima puntata
       var rt = tastoRientro();
       zHero.appendChild(rt ? el("div", { class: "bj-azioni" }, [ rt ]) : riga);
+      // (nomi lunghi: se non ci stanno tutti, via le monete che si leggono già sul tavolo; prima l'ultimo nome spariva)
+      if (!rt && !fitti && riga.scrollHeight > riga.clientHeight + 2) [].forEach.call(riga.children, function (x) { [].forEach.call(x.childNodes, function (k) { if (k.nodeType === 3) k.nodeValue = x.childNodes.length > 2 ? "" : " ="; }); });
       var ass = vm.giocatori.filter(function (g) { return assicEsito(g); }).map(function (g) { var a = assicEsito(g); return (vm.giocatori.length > 1 ? g.nome + " " : "") + (a > 0 ? "+" : "−") + fmt(Math.abs(a)); });
       if (ass.length) zHero.appendChild(el("div", { class: "bj-hmini", text: "🛡️ Assicurazione " + (BJ.eBlackjack(vm.banco) ? "pagata" : "persa") + ": " + ass.join(" · ") }));
       if (vm.rimescolato) zHero.appendChild(el("div", { class: "bj-hmini", text: "🔀 Mazzo rimescolato" }));

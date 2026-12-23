@@ -2714,6 +2714,7 @@
     } catch (e) {}
   }
   function fineSmazzata(el, d) {
+    assicuraStile();   // (chi ricarica la pagina durante il conto arriva qui senza essere passato dal tavolo)
     var n = d.voci.length, prima = d.tot.map(function (x, i) { return x - d.mano[i]; }), chi = d.nomi.map(function (x, i) { return i; }), tre = chi.length === 3;
     var box = el("div", { class: "fs" + (tre ? " fs-tre" : "") });
     var nomiT = chi.map(function (i) { return el("b", { class: "c" + i, text: String(d.nomi[i]) }); });
@@ -4547,7 +4548,11 @@
       if (!visto && document.querySelector(".fs-voci") && !document.querySelector(".sc-cm")) visto = Date.now();
       if ((visto && Date.now() - visto >= extra) || Date.now() - t0 > 45000) C._esito();
     }, 200);
-    function via() { if (document.hidden && C._esito) C._esito(); }   // (questo telefono va in tasca: il risultato non resta fermo qui)
+    // questo telefono va in tasca: il risultato non resta fermo qui. Se invece la pagina si sta ricaricando (prima arriva «pagehide») no:
+    // il messaggio si perderebbe e la partita ripresa crederebbe di averlo già dato
+    var chiude = false; window.addEventListener("pagehide", function () { chiude = true; }, { once: true });
+    window.addEventListener("pageshow", function () { chiude = false; });
+    function via() { if (document.hidden && !chiude && C._esito) C._esito(); }
     document.addEventListener("visibilitychange", via);
     C._esito = function () { clearInterval(iv); document.removeEventListener("visibilitychange", via); C._esito = null; fn(); };
   }
@@ -4571,7 +4576,8 @@
       avvId = rip.avvId || null; nomi.B = rip.nomeB || "Avversario"; omini.B = avatarValido(rip.ominoB);
       M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), rip.st.primoPartita);
       M.importa(rip.st);
-      detto = M.st.fase === "fine";   // (la classifica era già stata data)
+      // (23 dic 2026) ripresa a partita finita: la classifica si ridà. Parte solo a conto finito (dopoIlConto), quindi ricaricando durante il conto
+      // non era mai partita e il torneo restava fermo; se invece era già partita la riconosce il core (risultatoDato) e niente XP doppi
       if (avvId) {
         avvVia = true;
         setTimeout(function () {

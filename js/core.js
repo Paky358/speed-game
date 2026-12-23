@@ -3012,7 +3012,11 @@
       // (la stessa classifica già data prima che l'host ricaricasse la pagina: niente XP né punti di nuovo)
       risultato: function (classifica) {
         if (!viva() || !classifica || !classifica.length) return;
-        if (risultatoDato(classifica)) return;
+        if (risultatoDato(classifica)) {
+          // (torneo a eliminazione: chi ha ricaricato proprio lì non sa se il tabellone l'ha saputo: lo ridice, una partita decisa non cambia)
+          if (salaCtx && salaCtx.tabellone && salaCtx.risultato) salaCtx.risultato(g, classifica);
+          return;
+        }
         // "Giocato di recente" (solo online): prima __chi, così anche chi è entrato per ultimo sa chi ha il profilo
         var SVr = reteXp && reteXp._P === P ? reteXp._sv : null;
         if (SVr && !SVr.sala) try { inviaChi(SVr, true); segnaRecentiDa(classifica, SVr, P); } catch (e) {}
