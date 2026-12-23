@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 719,
+    data: "23 dicembre 2026",
+    titolo: "🏆 Fine partita: i nomi lunghi si leggono interi",
+    descrizione: [
+      "Nella classifica finale dei giochi i nomi lunghi non finiscono più coi puntini.",
+      "In tanti sul telefono piccolo si vedono tutti: in 6 alla Ruota Fortunata, in 8 alla Balla Colossale, in 10 al Black Jack e alla Linea del Tempo."
+    ]
+  },
+  {
     v: 718,
     data: "23 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: il disegno non si perde più",
