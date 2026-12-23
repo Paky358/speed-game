@@ -2457,7 +2457,7 @@
       s._piede.appendChild(bS);
       var serataK = function (k) {   // (a pari punti, stesso posto: prima diceva 1°, 2°, 3° anche se erano tutti pari)
         var v = clS.slice(0, k).map(function (r, i) { var p = r.punti != null ? 1 + clS.filter(function (q) { return q.punti > r.punti; }).length : i + 1; return r.nome + " " + p + "°"; });
-        if (clS.length > k) v.push("e altri " + (clS.length - k));
+        if (clS.length > k) v.push(clS.length - k === 1 ? "e un altro" : "e altri " + (clS.length - k));
         return "🏆 Serata: " + v.join(" · ") + " ›";
       };
       var misuraS = function () {

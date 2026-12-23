@@ -604,6 +604,10 @@
       ".sb-riga.con-fac{display:flex;align-items:center;gap:6px}.sb-riga.con-fac>.sb-gente{flex:1 1 auto;min-width:0}",
       ".sb-riga>.sb-faccine{flex:0 0 auto;margin:0;padding:0;background:none;box-shadow:none}.sb-riga>.sb-faccine .sl-fa-apri{width:38px;height:38px}",
       ".sb-chip.solo{padding:5px 10px;flex-direction:column;align-items:flex-start;gap:0;justify-content:center}",
+      // (23 dic 2026, partita in 4 a 360: il quarto usciva dallo schermo, a volte proprio il mio) i nomi lunghi si accorciano, i punti e i segni no, e «Tu» è sempre il primo
+      ".sb-gente>.sb-chip.solo{flex:0 1 auto;min-width:64px}.sb-gente>.sb-chip.solo.tu{order:-1;flex-shrink:0;min-width:0}.sb-chip.solo>div{min-width:0;max-width:100%}",
+      ".sb-chip.solo .sb-chip-nome{display:flex;white-space:pre}.sb-chip.solo .sb-chip-nome>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.sb-chip.solo .sb-chip-nome:after{flex:0 0 auto}.sb-chip.solo .sb-chip-pt{white-space:nowrap}",
+      ".g-scarabocchio .classifica.fitta .nome{white-space:normal;overflow-wrap:anywhere}",   // (e in classifica il nome lungo va a capo, non si taglia)
       ".sb-podio{font-size:2rem;text-align:center;margin:0 0 6px}",
       ".sb-perche{text-align:center;font-weight:800;margin:0 0 8px;color:#ffa94d}",
       ".sb-gal-tit{font-weight:900;margin:14px 0 6px}",
@@ -1013,8 +1017,8 @@
         if (p.via) return;
         var c = chips[p.id];
         if (!c) {
-          c = chips[p.id] = { n: el("div", { class: "sb-chip solo" }), nome: el("div", { class: "sb-chip-nome" }), pt: el("div", { class: "sb-chip-pt" }) };   // solo nome e punti (24 nov 2026, il proprietario: «togliere le faccine… così si recupera spazio»)
-          c.n.appendChild(el("div", {}, [c.nome, c.pt])); gente.appendChild(c.n);
+          c = chips[p.id] = { n: el("div", { class: "sb-chip solo" }), nome: el("span"), pt: el("div", { class: "sb-chip-pt" }) };   // solo nome e punti (24 nov 2026, il proprietario: «togliere le faccine… così si recupera spazio»)
+          c.n.appendChild(el("div", {}, [el("div", { class: "sb-chip-nome" }, [c.nome]), c.pt])); if (p.id === io) c.n.classList.add("tu"); gente.appendChild(c.n);
         }
         c.nome.textContent = p.id === io ? "Tu" : p.nome;
         c.pt.textContent = fmtN(p.punti) + " pt";
@@ -1052,6 +1056,7 @@
         el("div", { text: io1 ? "⚡ Per primo! +" + fmtN(piu) : "⚡ " + nomeDi(vm, id) + " per primo!" }),
         el("small", { text: io1 ? "Hai indovinato prima di tutti" : "ha indovinato prima di tutti" }) ])]);
       lav.appendChild(n);
+      for (var f = 18; f > 11 && n.offsetWidth > lav.clientWidth - 10; f--) n.style.fontSize = f + "px";   // (un nome di 16 lettere usciva dallo schermo)
       setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2300);
       if (io1) try { navigator.vibrate && navigator.vibrate([30, 60, 50]); } catch (e) {}
     }
@@ -1241,7 +1246,7 @@
           sopra.appendChild(scG);
           sopra.appendChild(el("div", { class: "sb-righe", text: (priv.i == null ? "La disegni quando tocca a te: gli altri non la vedono!" : "Puoi ancora cambiarla. Gli altri non la vedono!") + (difG.length ? " 🔥 = parola difficile, vale il 50% in più." : "") }));
         } else sopra.appendChild(el("div", { class: "sb-tit", text: "✏️ Stanno scegliendo le parole…" }));
-        var chi = (vm.sceglie || []).map(function (id) { return (fatti.indexOf(id) >= 0 ? "✅ " : "⏳ ") + esc(nomeDi(vm, id)); });
+        var chi = (vm.sceglie || []).map(function (id) { return "<span class='sb-intero'>" + (fatti.indexOf(id) >= 0 ? "✅ " : "⏳ ") + esc(nomeDi(vm, id)) + "</span>"; });
         if (chi.length) sopra.appendChild(el("div", { class: "sb-chi", html: chi.join(" · ") }));
       } else if (vm.fase === "scelta") {
         sopra.hidden = false;
@@ -1308,6 +1313,7 @@
         nuovi.forEach(function (tr) { var m = /\.(\d+)$/.exec(tr.id); if (String(tr.id).indexOf(mieiId) === 0 && m && +m[1] > nTr) nTr = +m[1]; });
         tratti = nuovi; ridisegna();
       },
+      foglio: function () { spedisci(); return tratti.length || cestinati ? copiaTratti(tratti) : null; },   // il mio disegno com'è (null: ho ricaricato anch'io, non ce l'ho)
       quasi: function (x) { riga1("🔥 «" + x + "»: ci sei quasi!", "quasi"); inFondoChat(); FX.quasi(); cartelloQuasi(x); },
       avviso: function (x) { riga1(x, "sys"); inFondoChat(); },
       // la chat "tra chi sa" (chi ha indovinato e chi disegna): la vedono solo loro
@@ -1493,6 +1499,7 @@
         if (!m || !m.t) return;
         if (m.t === "join") return join(id, m);
         else if (m.t === "tr") tratto(id, m);
+        else if (m.t === "foglio") foglio(id, m);
         else if (m.t === "annulla") annulla(id, m.id);
         else if (m.t === "pulisci") pulisci(id);
         else if (m.t === "ripristina") ripristina(id);
@@ -1625,14 +1632,28 @@
     function ricorda() {
       if (H.fase === "lobby") return t.ricorda(null);
       var s = {}; Object.keys(H).forEach(function (k) { if (k !== "to" && k !== "toInd" && k !== "tratti" && k !== "cestino" && k !== "album") s[k] = H[k]; });
-      t.ricorda(s);
+      t.ricorda(s, DISEGNO_QUI);
     }
-    // la ripresa: chi sceglieva la parola sceglie di nuovo; chi disegnava ricomincia con la stessa parola, la lavagna
+    // il disegno del turno resta solo su questo telefono (com'è nel momento in cui si salva, anche se la pagina se ne va a metà di un tratto)
+    var DISEGNO_QUI = { toJSON: function () { return H.fase === "disegno" ? { turno: H.turno, q: H.q || 0, tratti: H.tratti } : null; } };
+    // la ripresa: chi sceglieva la parola sceglie di nuovo; se la partita passa a un altro telefono (host di riserva, che il disegno non ce l'ha) chi disegnava ricomincia con la stessa parola, la lavagna
     // vuota e il tempo intero (un turno nuovo: tutti i telefoni puliscono la lavagna); chi l'aveva già indovinata tiene i punti
     function riprendi() {
       var f = H.fase;
       tAttesi = setTimeout(function () { Object.keys(attesi).forEach(addio); }, 10000);
       if (f === "fine") return bd();
+      // chi ospita ha ricaricato mentre si disegnava (23 dic 2026): si continua lo stesso turno, col disegno fatto fin lì e i secondi che
+      // restano (almeno 10). A chi disegna si chiede il suo foglio: i tratti fatti mentre la pagina si riapriva qui non sono arrivati
+      var qui = t.ripresa.soloQui;
+      if (f === "disegno" && H.parola && qui && qui.turno === H.turno && !t.ripresa.daRiserva) {
+        H.tratti = Array.isArray(qui.tratti) ? qui.tratti : []; H.q = +qui.q || 0; H.chiediFoglio = H.disegnatore !== IO;
+        if (H.tratti.length) H.disegnato = true;
+        msg("sys", "🔁 La partita è ripresa da dove era");
+        armaDisegno(Math.max(10000, Math.min(H.secondi * 1000, H.scadenza - Date.now()))); bd();
+        if (vista) vista.tutti(H.tratti);
+        if (tuttiOk()) { ferma(); H.to = setTimeout(function () { fineTurno("tutti"); }, 1200); }
+        return;
+      }
       if (f === "scelta" || f === "disegno") {
         H.turno++; H.q = 0; H.disegnato = false; H.corti = false; H.scoperte = []; H.lett = [];
         if (f === "scelta" || !H.parola) {
@@ -1751,7 +1772,7 @@
       if (t.aCheSiamo) t.aCheSiamo("Giro " + H.giro + " di " + H.giri);
       H.opzioni = w.opzioni; H.opzNostre = w.nostre || []; H.parola = null; H.parolaNostra = false; H.fuoco = false;
       H.tratti = []; H.q = 0; H.indovinati = []; H.scoperte = []; H.guad = {}; H.ultimo = null;
-      H.cestino = null; H.disegnato = false; H.corti = false;
+      H.cestino = null; H.disegnato = false; H.corti = false; H.chiediFoglio = false;
       H.attesi = Math.max(1, presenti().length - 1);   // quanti possono indovinare in questo turno
       H.molti = presenti().length >= 6;                 // in tanti chi disegna prende di più (disegna poche volte, indovina tante)
       H.lett = [];                                      // chi ha detto «🔤 Ha scritto!» in questo turno
@@ -1775,21 +1796,25 @@
     }
     // si disegna: il tempo intero, le lettere che si scoprono col tempo, la lavagna vuota troppo a lungo
     // (anche alla ripresa, quando chi disegnava ricomincia con la stessa parola)
-    function armaDisegno() {
-      H.fase = "disegno"; H.avvioAl = Date.now() + INIZIO_MS; H.scadenza = H.avvioAl + H.secondi * 1000;   // (il tempo parte quando la scritta è andata via)
+    // resto = i millisecondi che mancano, quando si riprende un turno già avviato (niente scritta, le lettere già scoperte restano)
+    function armaDisegno(resto) {
+      if (resto == null) H.avvioAl = Date.now() + INIZIO_MS;
+      var fatti = Math.max(0, Date.now() + INIZIO_MS - H.avvioAl);   // da quanto è cominciato il turno
+      H.fase = "disegno"; H.scadenza = resto == null ? H.avvioAl + H.secondi * 1000 : Date.now() + resto;   // (il tempo parte quando la scritta è andata via)
       // col passare del tempo si scoprono alcune lettere (mai tutte)
       var lettere = []; for (var j = 0; j < H.parola.length; j++) if (/[a-zà-ù]/i.test(H.parola[j])) lettere.push(j);
       // (13 dic 2026: la prima al 35% del tempo, prima era al 45%; nelle parole lunghe una in più)
       var quante = lettere.length >= 8 ? 4 : (lettere.length >= 5 ? 2 : (lettere.length >= 3 ? 1 : 0));
-      [0.35, 0.55, 0.7, 0.85].slice(0, quante).forEach(function (f) {
+      [0.35, 0.55, 0.7, 0.85].slice(0, quante).forEach(function (f, n) {
+        if (n < H.scoperte.length) return;
         H.toInd.push(setTimeout(function () {
           var restano = lettere.filter(function (x) { return H.scoperte.indexOf(x) < 0; });
           if (restano.length > 1) { H.scoperte.push(aCaso(restano)); bd(); }
-        }, INIZIO_MS + H.secondi * 1000 * f));
+        }, Math.max(400, INIZIO_MS + H.secondi * 1000 * f - fatti)));
       });
       // chi disegna è distratto? dopo 20 secondi con la lavagna ancora vuota si passa al prossimo
-      H.toInd.push(setTimeout(function () { if (H.fase === "disegno" && !H.disegnato && !H.indovinati.length) fineTurno("vuoto"); }, INIZIO_MS + 20000));
-      H.to = setTimeout(function () { fineTurno("tempo"); }, INIZIO_MS + H.secondi * 1000);
+      H.toInd.push(setTimeout(function () { if (H.fase === "disegno" && !H.disegnato && !H.indovinati.length) fineTurno("vuoto"); }, Math.max(8000, INIZIO_MS + 20000 - fatti)));
+      H.to = setTimeout(function () { fineTurno("tempo"); }, H.scadenza - Date.now());
       var tPub = setInterval(function () { if (H.fase !== "disegno") return clearInterval(tPub); guardaArrivati(); }, 2000);
       H.toInd.push(tPub);   // (si ferma con gli altri timer del turno)
     }
@@ -1977,6 +2002,16 @@
       rete.inviaVeloce({ t: "tr", da: da, n: H.turno, q: ++H.q, id: tr.id, c: tr.c, w: tr.w, f: tr.f, p: pul });
       if (da !== IO && vista) vista.tratto({ id: tr.id, c: tr.c, w: tr.w, f: tr.f, p: pul });
     }
+    // il foglio intero da chi disegna (solo se gliel'ho chiesto, dopo una ripresa): vale il suo, e lo rimando a tutti
+    function foglio(da, m) {
+      if (H.fase !== "disegno" || da !== H.disegnatore || !H.chiediFoglio || m.turno !== H.turno || !Array.isArray(m.tratti)) return;
+      H.chiediFoglio = false; H.cestino = null;
+      H.tratti = m.tratti.slice(0, 900).filter(function (x) { return x && typeof x.id === "string" && Array.isArray(x.p) && x.p.length && x.p.length <= 8000 && x.p.length % 2 === 0; })
+        .map(function (x) { return { id: x.id.slice(0, 24), c: intIn(x.c, COLORI.length - 1), w: intIn(x.w, SPESSORI.length - 1), f: x.f ? 1 : 0, p: x.p.map(function (v, i) { return intIn(v, i % 2 ? LH : LW); }) }; });
+      if (H.tratti.length) H.disegnato = true;
+      rete.inviaVeloce({ t: "disegno", da: da, turno: H.turno, q: ++H.q, tratti: H.tratti });
+      if (vista) vista.tutti(H.tratti);
+    }
     function annulla(da, id) {
       if (H.fase !== "disegno" || da !== H.disegnatore) return;
       var tr = trova(id) || H.tratti[H.tratti.length - 1]; if (!tr) return;
@@ -2001,7 +2036,7 @@
     // chi arriva a disegno iniziato (o si ricollega) chiede tutto il disegno
     function sync(id) {
       if (!pById(id) && H.guardano.indexOf(id) < 0) return;
-      rete.inviaVeloce({ t: "disegno", to: id, turno: H.turno, q: H.q || 0, tratti: H.fase === "disegno" ? H.tratti : [], omini: mappaOmini() });
+      rete.inviaVeloce({ t: "disegno", to: id, turno: H.turno, q: H.q || 0, tratti: H.fase === "disegno" ? H.tratti : [], omini: mappaOmini(), chiedo: H.chiediFoglio && id === H.disegnatore ? 1 : undefined });
       if (id === H.disegnatore) privato(id, H.fase === "scelta" ? { t: "priv", opzioni: H.opzioni, nostre: H.opzNostre } : { t: "priv", parola: H.parola });
       else if (sa(id)) privato(id, { t: "priv", parola: H.parola });   // l'aveva già indovinata
       if (H.fase === "scelte") mandaParole(id);   // la scelta del giro: le sue 3 parole (e quella già scelta)
@@ -2134,6 +2169,8 @@
             if (m.omini) { for (var id in m.omini) if (m.omini[id]) S.omini[id] = m.omini[id]; S.vista.omini(S.omini); }
             // (kf: il disegno intero mandato a tutti per chi guarda col link ed è appena arrivato: se ho già tutti i pezzi lo ignoro)
             if (m.kf && S.pari === m.turno && S.qN === m.turno && (S.q || 0) >= (m.q || 0)) return;
+            // (chi ospita ha ricaricato la pagina mentre disegnavo: vale il mio foglio, coi tratti fatti intanto; glielo rimando)
+            if (m.chiedo && S.vm && m.turno === S.vm.turno && S.vm.disegnatore === S.myId) { var mf = S.vista.foglio(); if (mf) { S.rete.invia({ t: "foglio", turno: m.turno, tratti: mf }); return; } }
             if (S.vm && m.turno === S.vm.turno) { S.vista.tutti(m.tratti); S.qN = m.turno; S.q = m.q || 0; S.pari = m.turno; }
           }
           else if (m.t === "avviso") S.vista.avviso(m.x);
