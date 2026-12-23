@@ -2,6 +2,7 @@
 // 🏦 L'Asta · Il Colpo in Banca: il racconto del colpo al posto del voto (3 dic 2026 notte, il proprietario: «facciamo il colpo in banca…
 // meglio poche cose fatte bene che tante fatte a cazzo»). Lo stesso motore e lo stesso disegno dello zombie (js/asta-zombie.js col MONDO
 // della rapina, data/asta-rapina-frasi.js). Si carica dopo preferiti/asta.js (la spia: le regole della prova in w.__imp, tutti i temi).
+// cb20 Le tracce (data/asta-tracce.js), accese qui per i due temi: frasi e 6.000 racconti.
 // cb0 Senza telefoni: le frasi dei 260 oggetti (ogni emergenza del suo posto, ogni esito; il caveau senza «finisce dentro»), quelle senza oggetto,
 //     del finale e degli eventi rari, e 3.000 racconti (2-10 giocatori) col motore vero: la prima fase è sempre il colpo, di notte; nessuno
 //     finisce dentro nelle prime due fasi; il bar dei ladri solo il giorno dopo il colpo, al massimo uno, circa una volta su 3; l'ultimo
@@ -180,6 +181,43 @@
       nz++;
     }
     return n + " oggetti, " + frasi + " frasi, " + nS + " senza oggetto, " + nEv + " degli eventi rari; 3.000 racconti: " + conta.m + " momenti (" + conta.caveau + " al colpo), " + conta.fuori + " finiscono dentro, " + conta.inc + " bar dei ladri (" + conta.ruba + " soffiati), " + conta.duel + " ultimi voli, " + conta.elic + " con un biglietto solo; chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + "); zombie: " + nz + " racconti uguali col mondo dello zombie";
+  } });
+
+  // ===================================================================== cb20 (le tracce)
+  // 👣📌 (23 dic 2026) le tracce di data/asta-tracce.js, accese qui per i due temi: ogni bronzo e ogni argento ha la sua traccia e almeno due ritorni
+  // (col nome di chi è, senza dire come finisce); 3.000 racconti per tema: al massimo N.max, torna solo una traccia lasciata prima dalla stessa persona
+  // in una prova di un altro tipo; dopo un 📌 si può finire in tutti i modi. Senza quel file: nessuna traccia, e il racconto è uguale a prima.
+  COPIONE.aggiungi("cb20", { nome: "👣 Le tracce nei due temi: le frasi di bronzi e argenti e 6.000 racconti; spente non cambia niente", fai: async function () {
+    var X = await datiGioco(), salva = W.SG_ASTA_TRACCE, x = [], dice = [], nFr = 0;
+    try {
+      W.SG_ASTA_TRACCE = undefined; (0, eval)(await (await fetch("/data/asta-tracce.js?" + Date.now())).text()); var TT = W.SG_ASTA_TRACCE;
+      [["zombie", X.temaZ, X.FZ, null], ["rapina", X.tema, X.F, X.MO]].forEach(function (q) {
+        var id = q[0], tm = q[1], T = TT[id], R = 4242, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; };
+        tm.round.forEach(function (r) { ["B", "C"].forEach(function (k) { r[k].forEach(function (o) {
+          var l = T.frasi[o.nome]; if (!l || l.length < 3) { x.push(id + ": «" + o.nome + "» senza traccia"); return; }
+          l.forEach(function (t, i) { nFr++;
+            if (i && t.split("{A}").length !== 2) x.push(id + ": «" + o.nome + "» il ritorno non dice (una volta) di chi è: " + t);
+            if (t.length > 115) x.push(id + ": «" + o.nome + "» frase troppo lunga (" + t.length + ")");
+            if (/manette|arrestat|la fa franca|sopravvive|circondat/i.test(t)) x.push(id + ": «" + o.nome + "» dice come finisce: " + t); });
+        }); }); });
+        var c = { las: 0, tor: 0, f: 0, ok: 0, arg: 0 };
+        for (var g = 0; g < 3000; g++) {
+          var n = [2, 3, 4, 6, 8, 10][g % 6], gio = []; for (var p = 0; p < n; p++) gio.push({ id: "g" + p, nome: "Nome" + p, kit: kitCaso(tm, rnd) });
+          var o = { seme: 3 + g * 7919, tema: tm, frasi: q[2], mondo: q[3] || undefined };
+          W.SG_ASTA_TRACCE = TT; var r = X.Z.gioca(gio, o), ap = {}, las = 0;
+          if (/\{A\}/.test(JSON.stringify(r))) x.push(id + " " + g + ": un {A} rimasto");
+          r.momenti.forEach(function (m) { if (m.k !== "m") return;
+            if (m.torna) { var t = ap[m.chi]; c.tor++; if (m.fuori) c.f++; if (m.es === "ok") c.ok++; if (!t || t.nome !== m.torna.nome || t.posto === m.posto) x.push(id + " " + g + ": torna una traccia che non c'era"); if (m.torna.testo.indexOf(r.nomi[m.chi]) < 0) x.push(id + " " + g + ": non dice di chi è"); ap[m.chi] = null; }
+            if (m.traccia) { las++; c.las++; if (m.ogg && m.ogg.tier === "B") c.arg++; if (m.fuori || !m.ogg || m.ogg.tier === "A") x.push(id + " " + g + ": una traccia fuori posto"); ap[m.chi] = { nome: m.ogg.nome, posto: m.posto }; } });
+          if (las > T.max) x.push(id + " " + g + ": " + las + " tracce (al massimo " + T.max + ")");
+          if (g % 10 === 0) { W.SG_ASTA_TRACCE = undefined; if (/"(torna|traccia)":/.test(JSON.stringify(X.Z.gioca(gio, o)))) x.push(id + " " + g + ": tracce anche da spente"); }
+        }
+        var pf = Math.round(100 * c.f / c.tor), pl = Math.round(100 * c.ok / c.tor); if (pf < 25 || pf > 50 || pl < 20) x.push(id + ": 📌 dice già come finisce (" + pf + "% fuori, " + pl + "% liscia)");
+        dice.push(id + ": " + (c.las / 3000).toFixed(1) + " tracce a partita (" + Math.round(100 * c.arg / c.las) + "% d'argento), " + (c.tor / 3000).toFixed(1) + " tornano (" + pf + "% fuori, " + pl + "% lisce)");
+      });
+    } finally { W.SG_ASTA_TRACCE = salva; }
+    if (x.length) no(x.length + " difetti: " + x.slice(0, 6).join(" · "));
+    return nFr + " frasi · " + dice.join(" · ");
   } });
 
   // ===================================================================== cb7 (niente spoiler in alto, come zb7)
