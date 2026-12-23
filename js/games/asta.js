@@ -1367,6 +1367,7 @@
     ".st-gio-riga.incampo{box-shadow:inset 0 0 0 2px var(--pc),0 0 14px var(--pc);z-index:1;}",
     ".st-gio-riga.incampo::after{content:'👟';position:absolute;right:3px;top:3px;font-size:.68rem;line-height:1;}.st-gio-riga.incampo .st-gio-nome{padding-right:13px;}",   // (un suo calciatore è in campo adesso)
     ".st-gio-sotto{display:flex;align-items:baseline;gap:3px;min-width:0;}.st-gio-sotto .st-gio-ev{flex:1;min-width:0;}",
+    ".st-gio-tu{position:absolute;right:5px;top:-6px;padding:0 6px;border-radius:99px;background:var(--o-tasto,#e0225a);color:#fff;font-size:.6rem;font-weight:800;line-height:13px;letter-spacing:.02em;pointer-events:none;z-index:2;}",
     ".st-gio-tab.fitto .st-gio-riga{gap:3px;padding:0 3px 0 3px;}.st-gio-tab.fitto .st-gio-faccia{width:20px;height:20px;}.st-gio-tab.fitto .st-gio-pt{font-size:.9rem;}",
     ".st-gio-tab.fittissimo .st-gio-faccia{display:none;}.st-gio-tab.fittissimo .st-gio-riga{padding-left:5px;}",
     // 👥 «Gli altri» (da 9 in su) e la classifica di tutti che si apre toccandolo
@@ -2732,7 +2733,7 @@
       : "Compra all'asta il kit contro gli zombie o la banda per il colpo in banca: il racconto dirà chi ce la fa.",
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
-    modi: (f === "fanta" && TROVA ? [Object.assign({ modo: "trova", icona: "🔎", nome: "Trova la partita", sotto: "Si gioca subito in " + TROVA_POSTI + " con chi c'è", diretto: true, primo: true, min: 1 }, TROVA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : [])   // 🔎 (19 dic 2026) il tasto lampone, per primo
+    modi: (f === "fanta" && TROVA ? [Object.assign({ modo: "trova", icona: "🔎", nome: "Trova la partita", sotto: "Si gioca subito in " + TROVA_POSTI + " con chi c'è · 8 min", diretto: true, primo: true, min: 1 }, TROVA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : [])   // 🔎 (19 dic 2026) il tasto lampone, per primo
       .concat([{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca il suo gettone" : "Vi passate il telefono per rilanciare", amici: true }])
       .concat(f === "fanta" && BOT_FANTA ? [Object.assign({ modo: "bot", icona: "🤖", nome: "Gioca coi Bot", sotto: "Tu contro 3 Bot, subito", min: 1 }, BOT_FANTA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : []),   // 🤖 (17 dic 2026) i Bot: per ora solo IL PAPPONE (BOT_FANTA)
     giocatoriMax: f === "fanta" ? MAX_FANTA : MAX_GIOCATORI,
@@ -3123,6 +3124,10 @@
   // (formato, anche quelle ricordate da prima, quando era un gioco solo), se no la tessera da cui si è partiti (t._formato)
   function formatoDi(t, im) { var f = im && im.formato; return f === "fanta" || f === "temi" ? f : (t && t._formato) || "temi"; }
 
+  // 🔁 (23 dic 2026) la partita da solo coi Bot ripresa dopo la ricarica; se quello che era salvato non va più bene: la prima schermata, mai fermi lì
+  function riprendiSola(t) {
+    try { hostFanta(t, true); } catch (e) { if (window.console) console.warn("Mini Asta: la partita salvata non si riapre", e); t.esci(); if (window.SGCuore && SGCuore.pillola) SGCuore.pillola("sola", "⌛ La partita che avevi lasciato non si può riaprire", "blu", 4500); }
+  }
   function avviaAsta(t) {
       pulisciCache();
       var formato = formatoDi(t, t.impostazioni);
@@ -3131,12 +3136,12 @@
       if (formato === "fanta") {
         var sgF = rs && rs.formato === "fanta" ? stagioneDi(rs) : stagioneNuova(t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
         if (t.impostazioni && t.impostazioni.modo === "trova") {   // 🔎 (in «Trova la partita» si gioca solo «Oggi»: la partita ripresa riprende)
-          if (rs && rs.formato === "fanta") return conStagione(t, null, function () { hostFanta(t, false, { ripreso: 1 }); });
+          if (rs && rs.formato === "fanta") return conStagione(t, null, function () { if (t.ripresa.sola) riprendiSola(t); else hostFanta(t, false, { ripreso: 1 }); });   // (🔁 sola: la partita coi soli Bot ripresa dopo la ricarica, senza rete)
           return trovaFanta(t);
         }
         return conStagione(t, sgF, function () {
           if (t.impostazioni && t.impostazioni.modo === "online") return hostFanta(t);
-          if (t.impostazioni && t.impostazioni.modo === "bot") return hostFanta(t, true);   // 🤖 (17 dic 2026, il proprietario: «Dammi la visuale che vedrei come se stessi giocando online») coi Bot la partita è quella online, senza rete
+          if (t.impostazioni && t.impostazioni.modo === "bot") return rs && t.ripresa.sola ? riprendiSola(t) : hostFanta(t, true);   // 🤖 (17 dic 2026, il proprietario: «Dammi la visuale che vedrei come se stessi giocando online») coi Bot la partita è quella online, senza rete
           return avviaFanta(t);
         });
       }
@@ -4871,6 +4876,18 @@
     var riga = el("div", { class: "as-salti" }, [ el("button", { class: "btn btn-fantasma as-esito-b", disabled: "disabled", text: "⏳ Arriva il prossimo calciatore…" }) ]);
     return [b0, riga];
   }
+  // 🐣 (23 dic 2026, approvata dal proprietario) la prima asta: chi non ha mai finito una Mini Asta legge per 15 secondi, al posto di «puoi arrivare a…»,
+  // perché non può spendere tutto. Finché non ha comprato nessuno; poi sparisce da sola (stessa riga, stessa misura: non si sposta niente)
+  var PRIMA_MS = 15000;
+  function maiFinita() {
+    try { var N = window.SGNube, p = N && ((N.profilo && N.profilo()) || (N.ospite && N.ospite())), g = p && p.giocato && p.giocato.astafanta; return !(g && g.p > 0); } catch (e) { return false; }
+  }
+  function rigaPrima(cb, io, ridisegna) {
+    var n = 0; Object.keys(FANTA_SLOT).forEach(function (r) { n += FANTA_SLOT[r]; });
+    if (!io || io.vuoti !== n) return "";
+    if (cb._prima == null) { cb._prima = maiFinita() ? Date.now() : 0; if (cb._prima) setTimeout(function () { if (!cb._uscito) ridisegna(); }, PRIMA_MS + 50); }
+    return cb._prima && Date.now() - cb._prima < PRIMA_MS ? "Ti servono " + n + " calciatori: tieni almeno 1 credito per ognuno" : "";
+  }
   // (online, fantacalcio) lo stadio visto da questo telefono
   // (🔎 in «Trova la partita» chi arriva dopo prende il posto di un Bot: le squadre cambiano, lo stadio si rifà una volta, tra un calciatore e l altro)
   function chiaveFo(vm) { return "fo|" + (vm.codice || "") + "|" + (vm.sessione || "") + (vm.trova ? "|" + (vm.giocatori || []).map(function (g) { return g.id; }).join(",") : ""); }
@@ -4901,6 +4918,7 @@
         nota: pieno ? notaPieno(a.ruolo) : pass ? "ha passato" : g.sost ? g.sost + " al suo posto" : notaCrediti(g.crediti, g.max), manca: iconeMancano(g.conta),   // (🤖 chi è uscito: il Bot che gioca per lui)
         puo: g.id === myId && inGara && !hoPassato && max >= prezzo };
     });
+    var prima = a && inGara && !hoPassato && !t.guarda ? rigaPrima(cb, io, ridisegna) : "";   // 🐣 la prima asta
     stadio(t, {
       chiave: chiaveFo(vm), fase: a ? "asta" : "esito",
       info: (vm.presi ? vm.presi + " · " : "") + (a ? ru.nome + " all'asta" : e.tipo === "accollo" ? "Nessuno lo vuole" : "Aggiudicato!") + (vm.presi ? "" : " · " + vm.restano + " in mazzo"),
@@ -4913,7 +4931,7 @@
       kPiede: a ? [a.nCarta, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|") : e && io && !t.guarda && ESITO_PIENO ? "es|" + e.n : null,   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       esito: e ? { n: e.n, nCarta: e.nCarta, tipo: e.tipo, motivo: e.motivo || "", chiId: e.chiId, chiNome: e.chiNome, carta: e.carta, prezzo: e.prezzo } : null,
       avviso: a ? avvisoFanta(a.ultimoDuello, a.ultimaChiamata, a.ruolo) || a.fuori || "" : "",
-      nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? (io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai già " + colRuolo(a.ruolo) + " in rosa") : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
+      nota: !a ? (e && io && !t.guarda && ESITO_PIENO ? io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, io.max) : "") : !io ? GUARDI_TX : !inGara ? (io.vuoti === 0 ? "✅ La tua rosa è completa" : "Hai già " + colRuolo(a.ruolo) + " in rosa") : hoPassato ? "Hai passato: aspetti il risultato" : !tardi && prima ? prima : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
         : tardi ? "⏱ Troppo tardi di un soffio: qualcuno ha offerto prima di te. Ora è " + a.offerta + " 💰" : "Hai " + io.crediti + " 💰 · puoi arrivare a " + Math.max(0, max),
       onRilancia: function () { offri(null, 0); }, onPassa: function () { if (a) cb.onPassa({ n: a.nCarta }); },
       onIndietro: function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); },
@@ -6278,7 +6296,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var fr = el("span", { class: "st-gio-fr" }), zn = el("span", { class: "st-gio-zona" });   // (la freccina del voto che cambia; nella Zona Cesarini: cosa ti serve)
       var pt = el("b", { class: "st-gio-pt", text: numFanta(6 * r.kit.length) }), ev = el("span", { class: "st-gio-ev" }), inC = el("span", { class: "st-gio-in" }), src = srcAv(cfgDi(r.nome, r.omino), { busto: true }), pc = gtColore(r.omino) || COLORI_PERSONE[(r.ord != null ? r.ord : i) % COLORI_PERSONE.length];   // 🎨 (13 nov 2026, il proprietario: a ogni «Gioca ancora» lo stesso colore; prima andava con la classifica)
       var nodo = el("div", { class: "st-gio-riga" + (R.opz.mio != null && r.id === R.opz.mio ? " mio" : ""), style: "--pc:" + pc + ";transform:" + posQ(R, i), onclick: function () { schedaLive(R, R.gr[r.id]); } }, [   // 🔎 (18 nov 2026, il proprietario: «per massimizzare lo spazio non facciamo vedere le emoji dove stanno i voti») niente faccina: di chi è lo dicono il bordo e il nome col suo colore
-        el("div", { class: "st-gio-nomi" }, [ el("span", { class: "st-gio-nome", text: r.nome }), el("div", { class: "st-gio-sotto" }, [ pt, fr, ev, zn, inC ]) ]) ]);
+        el("div", { class: "st-gio-nomi" }, [ el("span", { class: "st-gio-nome", text: r.nome }), el("div", { class: "st-gio-sotto" }, [ pt, fr, ev, zn, inC ]) ]) ].concat(R.opz.mio != null && r.id === R.opz.mio ? [ el("span", { class: "st-gio-tu", text: "Tu" }) ] : []));   // 👤 (23 dic 2026) qual è il mio, a colpo d'occhio
       R.colP[r.id] = pc;
       R.gioTab.appendChild(nodo);
       // vv: il voto di adesso di ogni calciatore (tutti partono da 6), bon: i suoi bonus e malus, ic: le loro icone
@@ -6939,13 +6957,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else {
     // (🦉 gufoApri: il tasto compare tot ms dopo l'annuncio; gufoEsito: la scritta dopo il VAR. Le ore sono quelle del piano: uguali su tutti i telefoni)
     if (t === "rig" && e.come === "dato") passi.push({ avviso: ["✅ RIGORE CONFERMATO!", "il VAR conferma: si va sul dischetto"], ms: 1200, fermo: scF, fermoP: 0.6 });   // (nello stesso istante del «rigore tolto»)
+    // 🧤 (23 dic 2026, il proprietario: «il portiere sta fermo, poi spawna verso destra, poi ritorna al centro») nel rigore da ripetere, sotto la
+    // scritta «RIGORE!» c'è già la scena del PRIMO tiro (prima c'era quella del secondo: alla partenza portiere e tiratore saltavano di posto).
+    // Da ferma è un rigore come gli altri (la rincorsa dal seme): non dice niente
+    var scP = t === "rig" && e.rip ? prepara(scena("rig", null, "parata", null, et, { verso: op.verso, lato: op.lato, seme: seme + 5, lento: true })) : null;
     if (unita) passi.push({ avviso: ["👕 SI TOGLIE LA MAGLIA?"], ms: 0, resta: true, gufoApri: zona ? 150 : 400, fai: function () { R.dopo(1500 * vv, function () { if (vivoRivela(R) && R.msg && /MAGLIA\?/.test(R.msg.textContent)) viaAvviso(R); }); } });   // 👕 (la domanda mentre corre, poi via: niente fermo immagine)
     else {
-    passi.push({ avviso: ann, mg: magliaPartita(P, mg), sq: !neutra && (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
+    passi.push({ avviso: ann, mg: magliaPartita(P, mg), sq: !neutra && (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: scP || sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
     passi.push({ ms: T[1] });
     }
-    if (t === "rig" && e.rip) {   // il portiere si era mosso prima: si tira di nuovo
-      passi.push({ sc: prepara(scena("rig", null, "parata", null, et, { verso: op.verso, lato: op.lato, seme: seme + 5, lento: true })), dur: T[2] });   // (⏱️ allo stesso passo: prima ×0,8, più svelto)
+    if (scP) {   // il portiere si era mosso prima: si tira di nuovo
+      passi.push({ sc: scP, dur: T[2] });   // (⏱️ allo stesso passo: prima ×0,8, più svelto)
       passi.push({ avviso: ["🔁 SI RIPETE!", "il portiere si era mosso prima"], ms: 2400, fermo: sc, gufoApri: 300 });   // (🦉 si può gufare di nuovo)
       passi.push({ ms: 400 });
     }
@@ -16264,6 +16286,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via && !g.bot) attesi[g.id] = 1; });   // (🤖 i Bot non devono rientrare: sono qui)
     }
     // ⏱️ l'orologio della partita adesso è il mio (il vice che prende il posto porta sul suo orologio le ore scritte da quello di prima)
+    if (ripresa && st.cron && t.ripresa && t.ripresa.sola) spostaPiano(st, t.ripresa.ora);   // 🔁 (coi soli Bot la giornata si ferma mentre la pagina è chiusa: si riprende dal minuto in cui ero)
     if (ripresa && st.cron && t.ripresa && t.ripresa.daRiserva) spostaPiano(st, OROLOGIO.misurato ? function (h) { return h - OROLOGIO.off; } : t.ripresa.ora);
     azzeraOrologio(IO); st.oraDi = IO;
     var TM = timerHost(st, function () { return !cb._uscito && !st.morto; });   // (al risveglio del telefono recupera i tempi scaduti)
@@ -16347,8 +16370,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // la partita com'è adesso, per riprenderla se ricarico la pagina o se un amico prende il mio posto (in saletta niente)
     function ricorda() {
       if (st.morto || !t.ricorda) return;
-      if (!(st.iniziata && st.fase !== "lobby")) return t.ricorda(null);
-      var s = statoDaRicordare(st, "fanta"); t.ricorda(s, s.senzaOmini ? { omini: ominiDi(st) } : null);   // (gli avatar tolti dalla copia restano su questo telefono)
+      if (!(st.iniziata && st.fase !== "lobby")) { if (t.ricordaSola) t.ricordaSola(null); return t.ricorda(null); }
+      var s = statoDaRicordare(st, "fanta"), sq = s.senzaOmini ? { omini: ominiDi(st) } : null; t.ricorda(s, sq);   // (gli avatar tolti dalla copia restano su questo telefono)
+      // 🔁 (23 dic 2026) da solo coi Bot («Trova la partita» senza altre persone, o «Gioca coi Bot»): la partita resta su questo telefono e
+      // ricaricando si continua da dov'ero. Se al tavolo c'è anche solo un'altra persona vale invece «Rientra» (salvaRientro). Sul podio resta 5 minuti
+      if (t.ricordaSola) t.ricordaSola((soloBot || st.trova) && !st.prova && !st.giocatori.some(function (g) { return g.id !== IO && !g.bot; }) ? s : null, sq, st.podio ? 5 * 60000 : 0);
     }
     var dopoTM = TM.dopo; TM.dopo = function (fn, ms) { dopoTM(fn, ms); ricorda(); };   // (anche l'ora del prossimo passo)
     function bd() { invia(); disegna(); botPensa(); }
@@ -16463,6 +16489,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if ((f === "busta" || f === "apri" || f === "ruota") && st.mazzo.length) {   // ✉️ la busta si riapre da capo (le offerte segrete non si ricordano)
         var cB = st.mazzo[0]; st.bustaF = st.apri = st.ruota = st.esito = null;
         return apriBustaF(st.giocatori.filter(function (g) { return !ruoloPieno(g, cB.ruolo); }).map(function (g) { return g.id; }), 0);
+      }
+      if (f === "asta" && st.mazzo.length && t.ripresa.sola && st.asta && st.asta.carta) {   // 🔁 (coi soli Bot) lo stesso calciatore, con la stessa offerta e chi ha già passato: riparte solo il tempo
+        var aS = st.asta; aS.carta = st.mazzo[0]; delete aS.tk; delete aS.attesa; delete aS.ultimoSec;
+        if (!verifica()) riparti(aS.leader === null ? msVuoto() : st.trova ? TROVA_RILANCIO_MS : FANTA_RILANCIO_MS);
+        return;
       }
       if (f === "asta" && st.mazzo.length) {
         var carta = st.mazzo[0];
@@ -16928,10 +16959,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         escoDaTrova(vmFanta(st), IO);
         if (st.trova) { clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); dimenticaRientro(st.codice); }   // 🔎 (esco a metà: conto ultimo)
         var passato = passaTrova();   // 🔎 (20 dic 2026) la partita continua: il tavolo passa a un altro telefono
-        stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); TM.smetti(); cb._uscito = true; fermaTutto();
+        stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); if (t.ricordaSola) t.ricordaSola(null); TM.smetti(); cb._uscito = true; fermaTutto();
         if (passato) { st.morto = true; PONTE = null; } else rete.chiudi();   // (passato: sono già uscito come se fossi sparito, senza chiudere la stanza)
         if (typeof poi === "function") poi(); else t.esci(); },
-      onPodioHost: function () { if (st.trova && !st.podio && !st.morto) { st.podio = Date.now(); invia(); } }   // 🔁 (dal podio in poi chi torna non rientra)
+      onPodioHost: function () { if ((st.trova || soloBot) && !st.podio && !st.morto) { st.podio = Date.now(); invia(); } }   // 🔁 (dal podio in poi chi torna non rientra)
     };
     // 🔎 (20 dic 2026, notte; il proprietario: «se l'host abbandona o perde la rete, la partita la mantiene un altro giocatore… il giocatore
     // uscito viene sostituito immediatamente da un bot che comanda comunque il suo profilo fino alla fine di quella partita») esco dal tavolo
