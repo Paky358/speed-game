@@ -818,7 +818,7 @@
       ".pz-riga .pt{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--o-verde-testo);background:var(--o-verde);border-radius:99px;padding:1px 7px;animation:pzPop .35s both}",   // (20 nov 2026: dentro la sua riga; prima stava a cavallo del bordo e sembrava della riga sopra)
       ".pz-righe.due .pz-riga{flex-wrap:wrap;row-gap:0;justify-content:flex-start}.pz-righe.due .pz-riga .nm{flex:1 1 calc(100% - 30px)}.pz-clas.due .pz-cl{flex-wrap:wrap;row-gap:0}.pz-clas.due .pz-cl .nm{flex:1 1 calc(100% - 52px)}.pz-clas.due .pz-cl .pt{margin-left:auto}",
       ".pz-righe.due .pz-riga .nm{font-size:12.5px}.pz-righe.due .pz-riga .v{font-size:13px}.pz-righe.due .pz-riga .fac{width:22px;height:22px}.pz-righe.due .pz-riga .bd{font-size:9.5px;padding:1px 5px}",
-      ".pz-banner{text-wrap:balance;font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:pzPop .45s cubic-bezier(.3,1.6,.5,1) both}",
+      ".pz-banner{text-wrap:balance;overflow-wrap:anywhere;max-width:100%;font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);animation:pzPop .45s cubic-bezier(.3,1.6,.5,1) both}",
       ".pz-banner.oro{color:var(--o-oro-testo);font-size:min(30px,calc(9vw / var(--pz-z,1)));font-family:inherit}.pz-banner.no{color:var(--o-rosso-testo)}",
       ".pz-miniprod{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;font-weight:900;font-size:16px;color:#fff}",
       ".pz-miniprod .e{font-size:28px}.pz-miniprod .tx{display:flex;flex-direction:column;min-width:0;text-align:left}.pz-miniprod .n{overflow-wrap:anywhere}",
@@ -955,6 +955,7 @@
       ".pz-tes.t .pz-te .fo{flex:0 0 auto;width:40px;height:40px;aspect-ratio:auto;max-width:none;font-size:30px}.pz-tes.t .pz-te .fo img{width:100%;height:100%;object-fit:cover;border-radius:22%}",
       ".pz-tes.t .pz-te .nb{position:static;flex:0 0 auto;order:-1}",
       ".pz-tes.t1 .pz-te .fo{width:32px;height:32px;font-size:25px}.pz-tes.t2 .pz-te{padding:3px 6px 3px 4px}.pz-tes.t2 .pz-te .fo{width:24px;height:24px;font-size:19px}",
+      ".pza-svela .pz-tes.t3 .pz-te .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".pz-tes.t3{--fn:11px;--fd:10px;gap:3px}.pz-tes.t3 .pz-te{padding:2px 6px}.pz-tes.t3 .pz-te .fo{display:none}",
       // (il cartellino sotto le scritte: nelle forme con la foto di lato si allinea a sinistra)
       ".pz-te .tx .ex{margin-top:3px}.pz-tes.o .tx .ex,.pz-tes.t .tx .ex,.pz-te.largo .tx .ex{justify-content:flex-start}",

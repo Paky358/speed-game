@@ -1945,6 +1945,9 @@
     if (src) ui.cartF.appendChild(ui.el("img", { src: src, alt: "" }));
     C.className = "or-cart" + (src ? " con-f" : "") + (cls ? " " + cls : "");
     C.style.setProperty("--c", col || "#fff");
+    // (23 dic 2026: «MONTAGN…», l'indizio di 9-14 lettere larghe era tagliato sui telefoni stretti: si stringe quanto basta)
+    var pw = cls === "ind" && ui.cartB.querySelector(".or-fascia-w");
+    if (pw) for (var fz = parseFloat(getComputedStyle(pw).fontSize) || 20; fz > 14 && pw.scrollWidth > pw.clientWidth; ) { fz--; pw.style.fontSize = fz + "px"; }
     posCartello(ui);
     void C.offsetWidth; C.classList.add("su");
     clearTimeout(ui.tCart); ui.tCart = setTimeout(function () { C.classList.remove("su"); }, ms || 1500);

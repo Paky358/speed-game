@@ -8,8 +8,10 @@
 // pr4 l'ospite, con la partita a metà in un'altra scheda, salva il profilo con un ALTRO nome: ritrova la partita col nome nuovo; sul podio XP, statistiche e trofei al profilo
 // pr5 l'ospite salva il profilo dopo il podio: XP e partita passano, una volta sola
 // pr6 il profilo che arriva 25 s dopo (rete lenta), ricaricando prima del podio: trofei e classifica non si perdono
+// pr7 l'ospite salva il profilo (con un altro nome) da un'altra scheda mentre il podio è APERTO: il podio resta, anche ricaricando; premi una volta sola
+// pr8 lo stesso, ma senza ricaricare: dal podio aperto si tocca Esci
 const fs=require("fs"),path=require("path"),{chromium}=require("C:/Users/joetr/sg-strumenti/node_modules/playwright-core"),V=require("C:/Users/joetr/sg-strumenti/veloce.js");
-const U=process.argv[2]||"http://localhost:8995/",QUALI=(process.argv[3]||"pr1,pr2,pr3,pr4,pr5,pr6").split(","),N=5,CODA="C:/Users/joetr/sg-strumenti/coda",dormi=ms=>new Promise(r=>setTimeout(r,ms));
+const U=process.argv[2]||"http://localhost:8995/",QUALI=(process.argv[3]||"pr1,pr2,pr3,pr4,pr5,pr6,pr7,pr8").split(","),N=5,CODA="C:/Users/joetr/sg-strumenti/coda",dormi=ms=>new Promise(r=>setTimeout(r,ms));
 let lock=null;process.on("exit",()=>{try{fs.unlinkSync(lock)}catch(e){}});const vivo=p=>{try{process.kill(p,0);return true}catch(e){return e.code==="EPERM"}};
 // ---- il Firebase finto ----
 const FINTO=function(){
@@ -85,6 +87,16 @@ const PROF=(uid,nome)=>({uid,nome,emoji:"🙂",stat:{},creato:1,level:1,xp:0,coi
    if(o.xpTot!==o2.xpTot||o2.giocato.astafanta.p!==1)throw new Error("ricaricando sul podio da ospite: "+JSON.stringify([o,o2]));await tocca(p,/Esci/);await inHome(p);await tocca(p,/^\W*Profilo/);await tocca(p,/Salva il tuo profilo/);
    await p.locator(".bp-salva-ospite input[type=password]").fill("finta-di-prova");await tocca(p,/Salva il profilo/);const f=await finche(async()=>{const x=await X.fb();return x.u&&x.d["profili/"+x.u]&&x},15000,"il profilo");await dormi(1000);await p.reload();await inHome(p);await dormi(1500);
    if(await st(p))throw new Error("la partita finita ricompare");const c=await conti(X,f.u.slice(2));if(c.xp!==o.xpTot)throw new Error("XP "+o.xpTot+" → "+c.xp);return una(c,"nel profilo",{ospite:1,trofei:0})},
+  async pr7(o){const X=await tel(null);let p=await X.apri();await parti(p,/Trova la partita/,1);await podio2(p);await dormi(2500);const osp=JSON.parse(await X.ls("sg-ospite")),prima=await st(p);
+   const q=await X.apri("#gioco=prezzo");await finche(async()=>/Come giocate|Indovina/.test(await T(q)),15000,"Indovina il Prezzo");await dormi(1500);await q.locator("button").first().tap();await inHome(q);await tocca(q,/^\W*Profilo/);await tocca(q,/Salva il tuo profilo/);
+   await q.locator(".bp-salva-ospite input[name=username]").fill("Nome Nuovo");await q.locator(".bp-salva-ospite input[type=password]").fill("finta-di-prova");await tocca(q,/Salva il profilo/);await finche(async()=>(await X.fb()).u==="u-nome-nuovo",15000,"il profilo");await dormi(2500);
+   if(!/La classifica finale/.test(await T(p)))throw new Error("il podio è sparito dalla prima scheda: "+(await T(p)).slice(0,120));await p.bringToFront();await dormi(800);await p.screenshot({path:"D:/SG-ospite-tiktok/rit-pr7-podio.jpg",type:"jpeg"});await q.close();
+   const c0=await conti(X,"nome-nuovo");
+   if(!(o&&o.esci)){await p.reload();await podio(p);await dormi(2500);const s=await st(p);if(s.s!==prima.s)throw new Error("un'altra partita");await p.screenshot({path:"D:/SG-ospite-tiktok/rit-pr7-dopo.jpg",type:"jpeg"});await p.reload();await podio(p);await dormi(2500)}
+   await tocca(p,/Esci/);await inHome(p);await dormi(1500);const c=await conti(X,"nome-nuovo");if(c.xp-c.xpTrofei.reduce((a,b)=>a+b,0)!==osp.xpTot)throw new Error("XP dell'ospite "+osp.xpTot+", nel profilo "+c.xp+" (trofei "+c.xpTrofei+")");
+   if(c.trofei>1||c.all>1)throw new Error("contati due volte "+JSON.stringify(c));await p.reload();await inHome(p);await dormi(1000);if(await st(p))throw new Error("la partita finita ricompare");
+   return "prima "+c0.trofei+"/"+c0.all+" · "+una(c,"nel profilo",{ospite:1,trofei:0})+(X.err.length?" ERRORI "+[...new Set(X.err)].join("|"):"")},
+  async pr8(){return P.pr7({esci:1})},
   async pr6(){const X=await tel("uno");let p=await X.apri();await parti(p,/Trova la partita/);await gioca(p,s=>s.f==="fine",170000,"la fine dell'asta");
    await finche(async()=>/9\d'|FISCHIO|ULTIMI/.test(await T(p)),150000,"il 90'");await X.mem(()=>localStorage.setItem("__fbLento","25000"));await p.reload();await podio(p);await dormi(9000);return una(await conti(X,"uno"),"col profilo lento",{all:1})}
  };

@@ -3260,9 +3260,14 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     (ch._n ? [[ch._n, 8], [ch._v, 8], [ch._t, 8]] : [[ch._v, 10], [ch._t, 7]]).forEach(function (x) {   // (il nome si rimpicciolisce prima di tagliarsi; 15 dic 2026: fino a 8 px, mai tagliato)
       var e = x[0]; if (!e) return;
       e.style.fontSize = "";
+      if (e === ch._n) { e.classList.remove("due"); e.style.height = ""; }
       if (e.scrollWidth <= e.clientWidth + 1) return;
       var s = parseFloat(getComputedStyle(e).fontSize) || 14;
       while (s > x[1] && e.scrollWidth > e.clientWidth + 1) { s -= 0.5; e.style.fontSize = s + "px"; }
+      if (e === ch._n && e.scrollWidth > e.clientWidth + 1) {   // (23 dic 2026: il nome lunghissimo si tagliava a metà lettera: su due righe nella stessa altezza, i numeri non si spostano)
+        var h = e.offsetHeight; e.classList.add("due"); e.style.height = h + "px"; e.style.fontSize = "9px";
+        if (e.scrollHeight > h + 1) e.style.fontSize = "8px";
+      }
     });
   }
   // 📐 (23 nov 2026, scelta C del proprietario) senza la ruota in mezzo la striscia e la riga che spiega scendono al centro dello spazio
@@ -4630,6 +4635,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       ".ru-flat .ru-punti.leg{gap:5px}.ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg){padding-left:5px;padding-right:5px}",
       ".ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg) .r i{display:none}.ru-flat .ru-punti.leg .ru-chip.tab2 .r{justify-content:flex-end}",
       ".ru-flat .ru-punti.leg .ru-chip.tab2:not(.ru-leg) .n{text-overflow:clip}",
+      ".ru-flat .ru-punti .ru-chip.tab2:not(.ru-leg) .n.due{white-space:normal;overflow-wrap:anywhere;line-height:1.05;padding-bottom:0;box-sizing:border-box}.ru-flat .ru-chip.tab2 .n.due:before{content:none}",
       // 🏁 (15 dic 2026, ripasso) la classifica che si svela dall'ultimo al primo, poi chi vince grande
       ".ru-rivela{position:absolute;inset:0;z-index:22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top)) 16px 24px;background:#0b0d1c;opacity:0;transition:opacity .3s}",
       ".ru-rivela.on{opacity:1}",

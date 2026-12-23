@@ -577,7 +577,11 @@
     };
     pg.classList.remove("bassa"); pg.style.setProperty("--ft", fs + "px");
     if (troppo()) pg.classList.add("bassa");
-    while (troppo() && fs > 15) { fs--; pg.style.setProperty("--ft", fs + "px"); }
+    var fs0 = fs, giu = function () { while (troppo() && fs > 15) { fs--; pg.style.setProperty("--ft", fs + "px"); } }, ft = box.querySelector(".bc-fatti");
+    if (ft) ft.classList.remove("fitti");
+    giu();
+    // (23 dic 2026) in tanti coi nomi lunghi, uno per riga, la notizia finiva dietro i punteggi e l'ultimo nome sotto la scritta in basso: gettoni piccoli, due per riga
+    if (ft && troppo()) { ft.classList.add("fitti"); fs = fs0; pg.style.setProperty("--ft", fs + "px"); giu(); }
   }
 
   // ---- il TABELLONE sul maxischermo: tutte le risposte numerate, balle e verità mescolate ----
@@ -793,7 +797,7 @@
     })();
     if (buchi.length && lungo) buchi.forEach(function (b, n) { b.textContent = prima[n][0]; b.classList.toggle("pieno", prima[n][1]); });
   }
-  function testaSegreta(el, g) { return el("div", { class: "bc-chi" }, [ fac(el, g), el("b", { text: g.nome }), el("small", { text: "🤫 guarda solo tu" }) ]); }
+  function testaSegreta(el, g) { return el("div", { class: "bc-chi" }, [ fac(el, g), el("b", { style: g.nome.length > 12 ? "font-size:16px;overflow-wrap:anywhere" : "", text: g.nome }), el("small", { text: "🤫 guarda solo tu" }) ]); }
   var AVVISO_VERA = "😱 Troppo vicina alla risposta vera! Inventa una balla diversa.";
 
   // scrivere la balla: la notizia col buco, la penna, "Fatto". Restituisce la balla (o "" se il tempo finisce col foglio vuoto).
@@ -1058,6 +1062,7 @@
         el("div", { class: "bc-giro", text: "Chi l'ha votata?" }),
         el("div", { class: "bc-riv-centro" }, [ p.big ]),
         el("div", { class: "bc-riv-gente" }, [ p.gente ]), p.sotto ]);
+      if (p.votanti.length > 3 && (window.innerHeight || 640) < 760) p.gente.classList.add("fitta");   // (23 dic 2026: dal quarto voto in poi «L'ha scritta» copriva l'ultimo nome)
       S.sch.appendChild(palco); staSopraBarra(S, palco, 1, null, true);
       await mettiVotanti(st, p, 450);
       if (!S.vivo()) return fine();
@@ -2416,6 +2421,7 @@
       ".bc-fatti>span{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;background:rgba(255,255,255,.1);border-radius:99px;padding:3px 11px 3px 3px}",
       ".bc-fatti>span.ok{background:rgba(55,212,126,.25)}",
       ".bc-fatti .fac{width:30px;height:30px}",
+      ".bc-fatti.fitti{gap:5px}.bc-fatti.fitti>span{font-size:12.5px;gap:4px;padding:2px 9px 2px 2px}.bc-fatti.fitti .fac{width:22px;height:22px}",
       // il tabellone delle risposte
       ".bc-sch.tab{justify-content:flex-start;justify-content:safe center;overflow:visible;gap:10px;padding-top:46px}",
       ".bc-sch.tab .bc-notizia{font-size:calc(var(--fs,18px) + 1px)}.bc-sch.tab .bc-ritaglio{padding:9px 12px 11px}",
@@ -2526,6 +2532,7 @@
       ".bc-timbro.balla{color:#e03131}.bc-timbro.vero{color:#2b8a3e}",
       ".bc-timbro.on{animation:bcTimbro .45s cubic-bezier(.3,1.5,.5,1) forwards}",
       "@keyframes bcTimbro{from{transform:rotate(var(--giro)) scale(3);opacity:0}to{transform:rotate(var(--giro)) scale(1);opacity:1}}",
+      ".bc-gente.fitta{gap:5px}.bc-gente.fitta .bc-votante.grande{font-size:12.5px;gap:4px;padding:2px 9px 2px 2px}.bc-gente.fitta .bc-votante.grande .fac{width:24px;height:24px}",
       ".bc-gente,.bc-autori{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}",
       ".bc-votante{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;background:rgba(255,255,255,.12);border-radius:99px;padding:3px 12px 3px 3px;animation:bcPop .35s cubic-bezier(.3,1.6,.5,1) both}",
       ".bc-votante .fac{width:34px;height:34px}",

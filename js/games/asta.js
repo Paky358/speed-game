@@ -856,6 +856,8 @@
     ".as-stretto .as-top{margin-bottom:6px;padding-bottom:4px;gap:6px;}.as-stretto .as-pt{padding:3px 9px;min-width:54px;border-radius:11px;}",
     ".as-stretto .as-pt .n{font-size:.68rem;}.as-stretto .as-pt .c{font-size:.88rem;}.as-stretto .as-msg{font-size:.9rem;line-height:1.25;}",
     ".as-stretto .as-griglia.molte .as-carta .em{width:32px;height:32px;font-size:1.15rem;}",
+    ".as-top.fitta{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:4px;overflow:visible;}.as-top.fitta .as-pt{min-width:0;padding:3px 3px;border-radius:10px;}.as-top.fitta .as-pt .n{max-width:100%;}",
+    ".as-top.fitta.due .as-pt{padding:2px 3px;gap:0;}.as-top.fitta.due .as-pt .n{font-size:.68rem;line-height:1.15;}.as-top.fitta.due .as-pt .c{font-size:.82rem;line-height:1.15;}.as-top.fitta.due+.as-msg{margin-top:0;}",
     // il tempo per scegliere la carta (online) e l'avanzamento automatico: barre che si accorciano (solo transform)
     ".as-tbar{height:6px;border-radius:99px;background:var(--carta);overflow:hidden;margin:0 0 8px;}",
     ".as-tbar i{display:block;height:100%;transform-origin:left center;background:linear-gradient(90deg,#ff6b6b,var(--accento),var(--verde));}",
@@ -1056,6 +1058,8 @@
     ".st-sq-campo .st-slot span{padding:0 4px;border-width:1px;border-radius:5px;}",
     // (ripasso del 12 nov 2026: sul telefono piccolo i nomi erano di 3-4 lettere e le maglie si coprivano) campetto basso: ogni calciatore è la sua
     // targhetta col prezzo davanti, larga quasi metà campetto; il posto vuoto resta il cerchio tratteggiato
+    "@media (max-height:700px){.as-costruisci p.as-msg{margin:0;}}",
+    ".st-gr-carte.basso .st-sq-campo.tre .st-slot span{line-height:1.12;}",   // (vedi disponiCampo: tre file nei campetti bassissimi)
     ".st-gr-carte.basso .st-slot:not(.vuoto){width:48%;}.st-gr-carte.basso .st-slot:not(.vuoto) .st-slot-fig{display:none;}",
     ".st-gr-carte.basso .st-slot span{font-size:.64rem;padding:0 4px 0 2px;line-height:1.35;margin-top:0;}.st-gr-carte.basso .st-slot.vuoto span{display:none;}.st-gr-carte.basso .st-slot span[data-p]::before{content:attr(data-p);display:inline-block;margin-right:3px;padding:0 3px;border-radius:4px;background:rgba(10,14,30,.86);color:#ffe066;}",
     ".st-sq.guida{background:linear-gradient(180deg,rgba(255,212,59,.42),rgba(6,12,30,.82) 34%);box-shadow:inset 0 0 0 2.5px #ffd43b,0 0 16px rgba(255,212,59,.5);}",
@@ -1212,6 +1216,7 @@
     ".st-pag:not(.on),.st-pag:not(.on) *{pointer-events:none!important;}",   // (le pagelle nascoste non prendono i tocchi)
     // (ripasso del 12 nov 2026: il foglio delle regole era lungo tre schermi) le scelte a due nel ⚙️, una accanto all'altra
     // 🔄 il mercato degli scambi (13 nov 2026)
+    ".sc-merc.sc-loc .sc-corpo{flex:1 0 auto;}",
     ".sc-merc .contenuto{display:flex;flex-direction:column;gap:10px;min-height:0;}.sc-corpo{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;}",
     ".sc-testa.senza-tit>b{display:none;}.sc-testa>b,.sc-testa .sc-tempo{flex:none;white-space:nowrap;}.sc-testa .mc-capo{display:flex;gap:6px;min-width:0;}.sc-testa .mc-capo .mc-mini{flex:none;white-space:nowrap;}",
     ".sc-testa{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.15rem;font-weight:900;}.sc-tempo{padding:3px 11px;border-radius:12px;background:rgba(255,255,255,.1);font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums;}.sc-tempo.poco{background:#e0225a;color:#fff;}",
@@ -1773,7 +1778,7 @@
     ".as-notte .as-griglia.molte .as-carta .em{width:44px;height:44px;font-size:1.55rem;}",
     ".as-notte .as-griglia.molte .as-carta .nm{font-size:.78rem;}",
     "@media (min-height:780px){.as-notte .as-griglia.tante .as-carta .em{width:72px;height:72px;font-size:2.55rem;}.as-notte .as-griglia.molte .as-carta .em{width:56px;height:56px;font-size:2rem;}.as-notte .as-griglia.molte .as-carta .nm{font-size:.86rem;}.as-notte .as-griglia:not(.tante) .as-carta .em{width:72px;height:72px;font-size:2.6rem;}}",
-    "@media (max-height:700px){.as-notte .as-griglia.tante:not(.molte) .as-carta .em{width:46px;height:46px;font-size:1.65rem;}.as-notte.as-stretto .as-griglia.molte .as-carta .em{width:36px;height:36px;font-size:1.25rem;}}",
+    "@media (max-height:700px){.as-notte .as-griglia.tante:not(.molte) .as-carta .em{width:46px;height:46px;font-size:1.65rem;}.as-notte.as-stretto .as-griglia.molte .as-carta .em{width:36px;height:36px;font-size:1.25rem;}.as-notte.as-stretto .fitta.due~.as-griglia.molte .as-carta .em{width:28px;height:28px;font-size:1rem;}}",
     ".as-notte .as-carta.via{background:transparent;border:1.5px dashed rgba(255,255,255,.13);box-shadow:none;pointer-events:none;}",
     ".as-notte .as-carta.via>*{opacity:0;}",
     ".as-notte .as-carta.va-via>*{animation:asVia .6s ease-in both;}",
@@ -1897,6 +1902,7 @@
     ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo::after{content:'👑';position:absolute;right:-8%;top:-14%;font-size:calc(var(--ab-gt)*.34);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}",
     ".schermata.sa-sala.ab .sa-pers.salta .ab-tondo{animation:saSalta .45s ease-out;}",
     ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;font-size:.8rem;}",
+    ".schermata.sa-sala.ab .sa-pers b.lungo{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.08;padding:1px 2px;border-radius:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}",   // (23 dic 2026: il nome lungo intero su due righe; il posto è lo stesso anche per chi guida: niente si sposta)
     ".schermata.sa-sala.ab .sa-pers small{max-width:100%;white-space:normal;text-align:center;line-height:1.12;margin-top:1px;}",
     ".schermata.sa-sala.ab .sa-manca:empty{display:none;}",
     ".schermata.sa-sala.ab .sa-nuvola{top:-4%;}",
@@ -2622,7 +2628,7 @@
   }
 
   function strisciaCrediti(el, st, attivoIdx) {
-    var top = el("div", { class: "as-top" });
+    var top = el("div", filaCrediti(st.giocatori.length));
     st.giocatori.forEach(function (g, i) {
       var haCarta = st.senzaCarta.indexOf(i) < 0;
       top.appendChild(el("div", { class: "as-pt" + (i === attivoIdx ? " attivo" : "") + (haCarta ? " fatto" : "") }, [
@@ -3871,10 +3877,21 @@
     S.pers[p.id] = { nodo: nodo, nota: nota, manca: manca, passo: passo, nuvola: nuvola, puo: false };
     return nodo;
   }
+  function nomiGettoni(S) {   // il nome che non sta su una riga: un poco più piccolo (al minimo 11 px), poi su due righe
+    for (var id in S.pers) {
+      var b = S.pers[id].nodo.querySelector("b"), posto = S.pers[id].nodo.clientWidth - 18;   // (18 = i lati del riquadro lampone di chi guida)
+      if (!b || !posto) continue;
+      b.classList.remove("lungo"); b.style.fontSize = ""; b.style.maxWidth = "none";
+      var largo = function () { var g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect().width; }, px = parseFloat(window.getComputedStyle(b).fontSize);
+      while (largo() > posto && px > 11) b.style.fontSize = (px = Math.max(11, px - 0.5)) + "px";
+      b.classList.toggle("lungo", largo() > posto); b.style.maxWidth = "";
+    }
+  }
   // se non ci sta tutto (telefono basso, tanti giocatori, la riga d'aiuto lunga) la schermata si stringe un passo alla volta: mai niente
   // sopra un'altra cosa e mai si scorre. Si misura solo quando cambia qualcosa di grosso (non a ogni rilancio: «lagga durante i rilanci»)
   function adattaBanco(S) {
     var r = S && S.radice; if (!r || !document.body.contains(r)) return;
+    nomiGettoni(S);
     r.classList.remove("s1", "s2", "s3");
     var troppo = function () { return S.centro.scrollHeight > S.centro.clientHeight + 1 || r.scrollHeight > r.clientHeight + 1; };
     for (var i = 1; i <= 3 && troppo(); i++) r.classList.add("s" + i);
@@ -4078,6 +4095,10 @@
   var FILA_M = 2;   // (lo spazio minimo tra la riga di metà campo e un posto, in px)
   function disponiCampo(campo, nodi, alto) {
     var w = campo.clientWidth, h = campo.clientHeight; if (!w || !h || !nodi || nodi.length !== POSTI_M.length) return;
+    // 🔤 (23 dic 2026) campetto bassissimo (in 7-12 sullo stesso telefono, schermo piccolo): 4 file di nomi non ci stanno e si coprivano. Solo lì
+    // sono 3: attaccante, centrocampisti, difensore e portiere affiancati
+    var tre = h < 52 && !!campo.closest(".basso"); if (campo.classList.contains("tre") !== tre) campo.classList.toggle("tre", tre);
+    if (tre) { [[50, 17.5], [25, 50], [75, 50], [25, 82.5], [75, 82.5]].forEach(function (p, i) { nodi[i].style.left = p[0] + "%"; nodi[i].style.top = p[1] + "%"; }); return; }
     var G = window.SGAstaArte && SGAstaArte.campoGeo ? SGAstaArte.campoGeo(Math.round(w / h * 20) / 20) : { sx: 250 / 68, sy: 2.62 };
     var cx = w / 2, ym = h / 2, rx = 9.75 * G.sx / 300 * w, ry = 9.75 * G.sy / 300 * h, M = FILA_M, basso = !!campo.closest(".basso");
     var forme = nodi.map(function (n) {   // i pezzi del posto rispetto al suo centro: [sinistra, sopra, destra, sotto]
@@ -14049,8 +14070,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     });
     return box;
   }
+  // 📏 (23 dic 2026) da 5 in su la striscia dei crediti non scorre più di lato (non si vedevano tutti): colonne uguali, da 6 in su due file basse
+  function filaCrediti(n) { return n < 5 ? { class: "as-top" } : { class: "as-top fitta" + (n > 5 ? " due" : ""), style: "--col:" + (n > 5 ? Math.ceil(n / 2) : n) }; }
   function strisciaOnline(el, vm, myId) {
-    var top = el("div", { class: "as-top" });
+    var top = el("div", filaCrediti(vm.giocatori.length));
     vm.giocatori.forEach(function (g) {
       top.appendChild(el("div", { class: "as-pt" + (g.id === myId ? " attivo" : "") + (g.haCarta ? " fatto" : "") }, [
         el("div", { class: "n", text: g.nome }),
@@ -15102,7 +15125,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var s = t.schermata({});
     // (ripasso del 12 nov 2026: sul telefono piccolo «Comincia l'asta» finiva sotto il bordo) la schermata è alta quanto lo schermo, le spiegazioni
     // (più corte) scorrono e il tasto resta sempre in fondo
-    s.style.height = "var(--alt, 100dvh)"; s._contenuto.style.cssText = "min-height:0;overflow-y:auto;display:flex;flex-direction:column;";
+    // (23 dic 2026: coi testi lunghi, in 2 a 360x640, la schermata cresceva lo stesso e il tasto usciva sotto: prima-fissa la tiene ferma)
+    s.classList.add("prima-fissa", "as-costruisci"); s._contenuto.style.cssText = "display:flex;flex-direction:column;";
     var scopre = ovrAcceso() ? "si scopre l'overall dei calciatori" : "si scoprono le quotazioni vere";
     s._contenuto.appendChild(el("div", { style: "margin:auto 0;display:flex;flex-direction:column;text-align:center;gap:12px;padding:4px 0" }, [
       el("div", { style: "font-size:3.2rem;line-height:1", text: "⚽" }),
@@ -15814,7 +15838,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function scambiLocale(t, st) {
     var el = t.el, L = { a: null, b: null, da: [], db: [] };
     st.scambiFatto = true;
-    var s = t.schermata({ chiara: true }); s.classList.add("sc-merc");
+    var s = t.schermata({ chiara: true }); s.classList.add("sc-merc", "prima-fissa", "sc-loc");   // (23 dic 2026: in 12 «Fine scambi» finiva sotto lo schermo: scorre solo la lista)
     s._contenuto.appendChild(el("div", { class: "sc-testa" }, [ el("b", { text: "🔄 Scambi a fine asta" }) ]));
     var corpo = el("div", { class: "sc-corpo" }); s._contenuto.appendChild(corpo);
     var M = { t: t, s: s, corpo: corpo, tavN: null };
