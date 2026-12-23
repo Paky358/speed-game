@@ -47,3 +47,11 @@ Da 1.908 a 2.630 carte, nelle 10 categorie che ci sono: tv 99, invenzioni 89, ci
 - **Sono tutte senza foto** (si vedono bene: resta il testo con l'icona della categoria). L'elenco del soggetto di ogni foto che servirebbe è in `D:/SG-linea-nuove/foto-che-servono.txt` (categoria|titolo|soggetto): quando si cercano, vanno in `data/linea-foto.js` con la stessa chiave.
 - **Per un altro giro**: `REGOLE.md` (chi scrive), `VERIFICA.md` (chi controlla), `unisci.js` (toglie gli scarti, cerca i doppioni in tutte le categorie, rifiuta chi ha solo Wikipedia, scrive nei dati). Attenzione ai titoli che svelano l'anno («Italia '61», «per la pandemia»).
 - Le 12 carte dubbie segnalate dalla chat del Quiz non sono state toccate: decide il proprietario.
+
+## 🔎 Le 722 carte nuove controllate un'altra volta, alla cieca (notte del 23 dic 2026, dal Cervello)
+Ora le carte sono **2.628**. Gli aiutanti hanno cercato sul web l'anno di ogni carta SENZA vedere il nostro (per 699 la fonte è solo Wikipedia: al pomeriggio c'era già stata una fonte diversa): **722 su 722 uguali, nessun anno da correggere**.
+- **17 carte precisate** perché il fatto aveva più date (Leclerc a Monza anche nel 2024, Tamberi Mondiale indoor nel 2016, il Kit Kat nato con un altro nome…) o una spiegazione poteva ingannare. **2 tolte**: «Ben 10» e «Phineas e Ferb», anteprima in un anno e debutto vero in quello dopo.
+- **REGOLA per le carte nuove**: un campione che ha vinto più volte la stessa gara vuole «per la prima volta» o la categoria (generale, all'aperto, individuale); un programma con l'anteprima l'anno prima del debutto non si usa.
+- **La prima uscita**: in «Come si gioca» ora è scritto che per film, serie, dischi e videogiochi conta la prima uscita nel loro Paese.
+- **Le 12 dubbie**: fonti e consigli in `D:/SG-linea-notte/dubbie-esito.md`; nel gioco non sono cambiate, decide il proprietario.
+- Attrezzi in `D:/SG-linea-notte/`: `prepara.js` (gruppi senza l'anno), `ISTRUZIONI.md`, `confronta.js`, `mod.json`, `applica.js`.
