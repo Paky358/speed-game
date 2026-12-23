@@ -260,7 +260,7 @@
     { anno: 1900, titolo: "A Parigi apre la metropolitana", fatto: "Molti ingressi sono in stile Art Nouveau." },
     { anno: 1911, titolo: "Hiram Bingham arriva a Machu Picchu", fatto: "A guidarlo fin lassù fu un contadino del posto." },
     { anno: 1912, titolo: "Degli archeologi tedeschi trovano il busto di Nefertiti", fatto: "Oggi si trova a Berlino." },
-    { anno: 1914, titolo: "Apre il Canale di Panama", fatto: "Evita alle navi di girare intorno al Sud America." },
+    { anno: 1914, titolo: "Il Canale di Panama apre alle navi", fatto: "Evita alle navi di girare intorno al Sud America." },
     { anno: 1919, titolo: "Due aviatori attraversano l'Atlantico in volo senza scali", fatto: "Erano Alcock e Brown, e atterrarono in un acquitrino irlandese." },
     { anno: 1931, titolo: "A Rio si inaugura il Cristo Redentore", fatto: "La statua sta in cima al monte Corcovado." },
     { anno: 1931, titolo: "A New York si inaugura l'Empire State Building", fatto: "È il grattacielo legato per sempre al celebre film «King Kong»." },
