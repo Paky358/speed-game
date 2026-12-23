@@ -68,7 +68,7 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Terzo controllo (notte del 23 dic): 388 notizie rilette da un aiutante nuovo aprendo la pagina della fonte (le altre 4 avevano già avuto la seconda fonte): 376 giuste, 12 corrette in un dettaglio, nessuna tolta. La fonte di ognuna è in `D:/SG-balla-frasi/terzo/esiti/`.
 
 ## 🔎 Le notizie vecchie ricontrollate (notte tra il 23 e il 24 dicembre 2026, dal Cervello)
-- Le 733 notizie di prima del 23 dic riverificate aprendo la pagina della fonte (esiti in `D:/SG-balla-frasi/terzo/esiti/`, file 3-* e 4-*). Prima metà (370): 283 giuste, 84 corrette, 3 tolte (falsi miti: il miele delle tombe egizie, il bradipo e i delfini, il cuore del gamberetto).
+- Le 733 notizie di prima del 23 dic riverificate aprendo la pagina della fonte (esiti in `D:/SG-balla-frasi/terzo/esiti/`, file 3-* e 4-*). Tutte e 733: 619 giuste, 111 corrette, 3 tolte (falsi miti: il miele delle tombe egizie, il bradipo e i delfini, il cuore del gamberetto).
 - Gli errori tipici delle vecchie: frasi troppo assolute («l'unico», «sempre», «il primo»), numeri non più veri, balle della redazione che erano vere.
 
 ## 🔥 Le Balle Finali nuove del 23 dicembre 2026 (dal Cervello)
