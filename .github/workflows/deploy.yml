@@ -41,6 +41,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Costruisci il file unico (dist/index.html)
+        env:
+          SCHEDE_OBBLIGO: ${{ github.event_name == 'schedule' && '1' || '0' }}   # (giro automatico senza il file delle schede: si ferma qui)
         run: bash costruisci-versione-online.sh
 
       - name: Prepara la cartella da pubblicare
