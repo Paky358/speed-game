@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 717,
+    data: "23 dicembre 2026",
+    titolo: "🃏 Scopa: nel torneo si vede tutto il conto",
+    descrizione: [
+      "Nel torneo di Scopa i punti si contano fino in fondo e si vede il riepilogo, poi si torna al tabellone.",
+      "Se nel torneo finisce pari, dopo pochi secondi si rigioca da soli.",
+      "I nomi lunghi nel riepilogo finale si leggono interi, in tutte le versioni.",
+      "Nella Scopa 2 vs 2 e nello Scopone la scritta «NOI» non finisce più sotto le carte."
+    ]
+  },
+  {
     v: 716,
     data: "23 dicembre 2026",
     titolo: "⚽ Mini Asta: nomi interi e partita solo tua",
