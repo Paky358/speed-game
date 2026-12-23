@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 720,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz: quasi 1.000 domande nuove",
+    descrizione: [
+      "Due categorie nuove: 📲 Internet e social (app, meme, emoji, gergo) e 🛒 Marche e pubblicità (slogan, mascotte, loghi, spot).",
+      "Domande nuove in tutte le altre: serie TV e film, tormentoni e Sanremo, Serie A, videogiochi, cartoni, cucina, viaggi, leggi di tutti i giorni.",
+      "In tutto ora sono quasi 7.000, in 31 categorie."
+    ]
+  },
+  {
     v: 719,
     data: "23 dicembre 2026",
     titolo: "🏆 Fine partita: i nomi lunghi si leggono interi",
