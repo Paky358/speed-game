@@ -373,15 +373,17 @@
     cards.forEach(function (c) { if (PRIM[c.v] > best[c.s]) best[c.s] = PRIM[c.v]; });
     return best.D + best.C + best.S + best.B;
   }
-  // la primiera vale solo con tutti e quattro i semi
+  // (23 dic 2026) LA PRIMIERA, UNA REGOLA SOLA per Scopa in due, in tre, 2 vs 2 e Scopone: ci vuole almeno una carta per ogni
+  // seme; a chi ne manca uno non la prende, se manca a tutti non la prende nessuno; a pari valore nessuno → docs/giochi/scopa.md
   function tuttiSemi(cards) { var s = {}; cards.forEach(function (c) { s[c.s] = 1; }); return !!(s.D && s.C && s.S && s.B); }
+  // di chi è la primiera: il numero del mazzetto che la prende da solo, o null
+  function vincePrimiera(prese) { return primoSolo(prese.map(function (p) { return tuttiSemi(p) ? primiera(p) : -1; }), -1); }
   function contaPunti(A, B) {
     function den(x) { var n = 0; x.forEach(function (c) { if (c.s === "D") n++; }); return n; }
     var carteA = A.length, carteB = B.length, denA = den(A), denB = den(B);
     var sette = trova(A, "D7") ? "A" : (trova(B, "D7") ? "B" : null);
     var primA = primiera(A), primB = primiera(B), okA = tuttiSemi(A), okB = tuttiSemi(B);
-    // a chi manca un seme non prende la primiera; se manca a tutti e due non la prende nessuno
-    var pPrim = okA && okB ? (primA > primB ? "A" : primB > primA ? "B" : null) : okA ? "A" : okB ? "B" : null;
+    var pPrim = ["A", "B"][vincePrimiera([A, B])] || null;
     return {
       carteA: carteA, carteB: carteB, puntoCarte: carteA > carteB ? "A" : carteB > carteA ? "B" : null,
       denA: denA, denB: denB, puntoDenari: denA > denB ? "A" : denB > denA ? "B" : null,
@@ -883,9 +885,19 @@
       ".fs-testa{flex:0 0 auto;padding:0 10px;font-size:.88rem;line-height:1.15}",
       ".fs-testa b{text-align:center;font-weight:800;white-space:nowrap;overflow:hidden;font-size:var(--fs-tf,1em)}",
       ".fs-testa.a-capo b{white-space:normal;overflow-wrap:normal}",
-      ".fs .c0{color:#8ce99a}.fs .c1{color:#ffa8a8}",
+      ".fs .c0{color:#8ce99a}.fs .c1{color:#ffa8a8}.fs .c2{color:#a5d8ff}",
       ".fs-testa.fuori b{overflow:visible;width:min-content;text-align:center}.fs-testa.fuori .c0{justify-self:end}.fs-testa.fuori .c1{justify-self:start}",   // (un nome lungo senza spazi: esce dalla sua colonna, ai lati c'è posto)
       ".schermata.sc-fs.fine-piede-giu>.piede{position:static;background:none;box-shadow:none}",   // (niente rettangolo scuro dietro i tasti: qui la schermata è già alta giusta)
+      // in tre (la Scopa ognuno per sé): tre colonne, la terza azzurra; un nome lunghissimo va a capo
+      ".fs-tre .fs-testa,.fs-tre .fs-v,.fs-tre .fs-tot,.fs-tre .fs-strada{grid-template-columns:var(--fs-s,40px) minmax(0,1fr) repeat(3,var(--fs-c,18%));column-gap:5px}",
+      ".fs-tre .fs-testa b{display:flex;justify-content:center;overflow:visible}",   // (un nome lungo esce ai due lati, se i vicini lasciano posto)
+      ".fs-tre .fs-testa.a-capo b{display:block;overflow-wrap:anywhere}",
+      ".fs-tre .fs-n{padding-left:5px}",
+      ".fs-tre .fs-x em{margin-left:3px;padding:1px 5px}",
+      ".fs-v.su2.vista{background:rgba(20,38,62,.62);box-shadow:inset 0 0 0 1.5px rgba(116,192,252,.8),0 0 16px rgba(116,192,252,.2),0 4px 12px rgba(0,0,0,.3)}",
+      ".fs-x.c2.vinto{color:#a5d8ff}",
+      ".fs-x.c2 em{background:#1c6fb8;box-shadow:0 0 8px rgba(116,192,252,.45)}",
+      ".fs-b.c2 i{background:linear-gradient(90deg,#1c6fb8,#74c0fc);box-shadow:0 0 8px rgba(116,192,252,.55)}",
       ".fs-voci{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:6px}",
       ".fs-v{flex:0 0 auto;height:var(--fs-h,48px);padding:0 10px;border-radius:14px;background:rgba(18,9,30,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateY(12px)}",
       ".fs-v.vista{opacity:1;transform:none;transition:opacity .26s ease-out,transform .26s ease-out}",
@@ -948,6 +960,8 @@
       ".sc-pf .sc-targa .sc-num,.sc-pf .sc-targa4 .sc-num{display:none}",
       ".sc-pf .sc-targa .sc-nome,.sc-pf .sc-targa4 .sc-nome{font-size:.82rem;max-width:150px;overflow:hidden;text-overflow:ellipsis}",
       // a quattro: ogni posto è un punto fisso (.sc-pf-sd) con dentro carte coperte, gettone, nome (e lo Scopone l'ultima carta)
+      ".sc-fumetto.s2-dx{transform-origin:100% 100%}",
+      ".sc-fumetto.s2-dx::after{left:auto;right:-6px;border:7px solid transparent;border-left-color:#fff;border-right:0}",
       ".sc-pf .sc-pf-sd{position:absolute;left:0;top:0;width:0;height:0;z-index:4}",
       ".sc-pf .sc-pf-sd.su .sc-targa4{top:22px}",
       // ai lati niente pillola: il gettone sul bordo con l'anello della squadra (di turno: la luce), sotto il nome
@@ -1104,7 +1118,7 @@
   //  sopra la mano una riga sola: «Mazzo 30». Ogni carta in tavola resta dove arriva finché non viene presa.
   //  Interruttore: TAVOLO_PIATTO (false = la stanza in prospettiva di prima; su un telefono sg-tavolo-piatto = "0").
   //  Lo usano la Scopa a due (renderPiatto1), la Scopa a coppie (js/games/scopa2.js) e lo Scopone (js/games/scopone.js: a quattro
-  //  i posti sono sedia4, la mano di dieci carte un ventaglio su UNA fila coi numerini nell'angolo); la Scopa in tre no, per ora.
+  //  i posti sono sedia4, la mano di dieci carte un ventaglio su UNA fila coi numerini nell'angolo); la Scopa in tre i due ai lati (renderPiatto3).
   // =====================================================================
   var TAVOLO_PIATTO = true;
   function piatto() { try { if (localStorage.getItem("sg-tavolo-piatto") === "0") return false; } catch (e) {} return TAVOLO_PIATTO; }
@@ -1247,6 +1261,11 @@
     };
     box.pila = pila;
     return box;
+  }
+  // «Mazzo 24» / «Ultima mano» sta al centro della riga; con le scope il mio mazzetto si allarga e ci finiva sopra: si sposta quanto basta
+  function scostaMazzo(mz, mu) {
+    var dx = Math.max(0, mu.offsetLeft + mu.offsetWidth + 6 - mz.offsetLeft), v = dx ? dx + "px" : "";
+    if (mz.style.translate !== v) mz.style.translate = v;
   }
   // il gettone (o la faccia, senza i gettoni) tondo e piccolo
   function facciaTonda(el, cfg) {
@@ -1569,7 +1588,8 @@
     var vel = 1, vt = 0, ultimo = performance.now(), coda = [], anims = [], conte = [], finito = false, base = 0;
     var W = G.W, y0 = Math.round(Math.min(G.riga1 + 46, G.lineaY - 74));
     var x0 = G.latoW > 20 ? G.latoW - 14 : 10, spanMax = W / 2 - 8 - x0;   // (ai lati gli avatar della Scopa a coppie e dello Scopone: le carte non ci arrivano)
-    var xs = [Math.round(Math.max(W * 0.27, x0 + spanMax / 2)), 0]; xs[1] = W - xs[0];
+    var N = D.lati.length, xs = [Math.round(Math.max(W * 0.27, x0 + spanMax / 2)), 0]; xs[1] = W - xs[0];
+    if (N === 3) { spanMax = Math.floor(W / 3) - 8; xs = [1, 3, 5].map(function (k) { return Math.round(W * k / 6); }); }   // (la Scopa in tre: tre colonne; chi sta ai lati si nasconde, o.via)
     var wC = Math.max(22, Math.min(34, Math.round(W * 0.075))), hC = Math.round(wC * ASP_CARTA), yF = y0 - 70 - Math.round(hC / 2);
     function at(e, x, y) { e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y) + "px"; return e; }
     function an(e, kf, op) { if (!e.animate) return null; var a = e.animate(kf, op); a.playbackRate = vel; anims.push(a); return a; }
@@ -1578,20 +1598,23 @@
     var tit = at(el("div", { class: "sc-cm-tit" }), W / 2, yF - hC / 2 - 44), sot = at(el("div", { class: "sc-cm-sot" }), W / 2, yF - hC / 2 - 18);
     var tocca = at(el("div", { class: "sc-cm-tocca", text: "tocca per andare più veloce" }), W / 2, y0 + 92);
     ov.appendChild(velo); ov.appendChild(tit); ov.appendChild(sot); ov.appendChild(tocca);
-    var L = [0, 1].map(function (i) {
-      var x = xs[i], la = D.lati[i];
+    var L = D.lati.map(function (la, i) {
+      var x = xs[i];
       var S = { x: x, la: la, pti: 0,
         luce: at(el("div", { class: "sc-cm-luce" }), x, y0), pila: at(el("div", { class: "sc-cm-pila" }), x, y0),
         num: at(el("div", { class: "sc-cm-num" }), x, y0 - 34), nome: at(el("div", { class: "sc-cm-nome", text: la.nome }), x, y0 + 32),
-        pt: at(el("div", { class: "sc-cm-pt", text: "0 punti" }), x, y0 + 52), piu: at(el("div", { class: "sc-cm-piu" }), x + (i ? -46 : 46), y0 - 4), fuori: [] };
+        pt: at(el("div", { class: "sc-cm-pt", text: "0 punti" }), x, y0 + 52), piu: at(el("div", { class: "sc-cm-piu" }), x + (i === N - 1 ? -46 : 46), y0 - 4), fuori: [] };
       for (var k = 0; k < 3; k++) { var d = dorsoEl(el, 30); d.style.left = (10 + k * 1.5) + "px"; d.style.top = (-10 - k * 1.5) + "px"; S.pila.appendChild(d); }
+      if (N === 3) S.nome.style.maxWidth = (Math.floor(W / 3) - 6) + "px";
       [S.luce, S.pila, S.num, S.nome, S.pt, S.piu].forEach(function (e) { ov.appendChild(e); });
       return S;
     });
     box.appendChild(ov);
+    if (N === 3) L.forEach(function (S) { if (S.nome.scrollWidth > S.nome.clientWidth) { S.nome.style.fontSize = ".68rem"; S.nome.style.letterSpacing = "0"; } });   // (un nome lungo resta intero)
     ov.addEventListener("click", function () { if (o.tocco) o.tocco(); else veloce(); });
-    (o.mu || []).forEach(function (m) { if (m) m.style.visibility = "hidden"; });
-    [].forEach.call(box.querySelectorAll(".sc-pf-linea"), function (e) { e.style.visibility = "hidden"; });   // (sotto il velo «Ultima mano» e «Tocca a te!» non servono)
+    // (sotto il velo i mazzetti, «Ultima mano», «Tocca a te!» e chi sta ai lati in tre non servono)
+    var nasc = (o.mu || []).concat(o.via || [], [].slice.call(box.querySelectorAll(".sc-pf-linea"))).filter(Boolean);
+    nasc.forEach(function (e) { e.style.visibility = "hidden"; });
     // i mazzetti arrivano dal bordo
     L.forEach(function (S, i) {
       var m = o.mu && o.mu[i], da = m ? centro(m.pila || m) : null, a = centro(S.pila);
@@ -1617,7 +1640,8 @@
       S.pt.textContent = S.pti + (S.pti === 1 ? " punto" : " punti");
       an(S.pt, [{ transform: "scale(1.3)" }, { transform: "none" }], { duration: 420 });
     }
-    function chiPrende(p, cosa) { if (p === 0 || p === 1) punto(L[p], 1); else sotto("Pari: nessun punto"); }
+    // a nessuno: per la primiera può anche mancare un seme a tutti
+    function chiPrende(p, cosa) { if (L[p]) punto(L[p], 1); else sotto(cosa === "prim" && L.every(function (S) { return S.la.ok === false; }) ? "Nessuno ha tutti i semi" : "Pari: nessun punto"); }
     // le carte che escono da un mazzetto (a ventaglio sopra) e poi ci tornano: l = [[id, scritta?]], traverso = di traverso (le scope)
     function escono(S, l, traverso, w0) {
       var w = w0 || wC, h = Math.round(w * ASP_CARTA), n = l.length;
@@ -1646,7 +1670,7 @@
       titolo("Carte");
       L.forEach(function (S) { numero(S, S.la.n, 900); });
       fra(1050, function () { chiPrende(D.pC); });
-      fra(2000, function () { an(L[0].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); an(L[1].num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); });
+      fra(2000, function () { L.forEach(function (S) { an(S.num, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "both" }); }); });
       return 2250;
     });
     passi.push(function () {   // i denari
@@ -1658,7 +1682,7 @@
     });
     passi.push(function () {   // il settebello
       titolo("Settebello");
-      var S = D.pS === 0 || D.pS === 1 ? L[D.pS] : null;
+      var S = L[D.pS] || null;
       if (S) {
         var w = Math.round(wC * 1.5), h = Math.round(w * ASP_CARTA), pc = centro(S.pila);
         var im = at(el("img", { class: "sc-cm-c", src: "carte/D7.jpg", alt: "", draggable: "false", width: w, height: h }), S.x, yF - 8);
@@ -1675,11 +1699,12 @@
       titolo("Primiera");
       L.forEach(function (S) { escono(S, S.la.p); });
       fra(800, function () { L.forEach(function (S) { if (S.la.ok === false) numero(S, "manca un seme", 0, true); else numero(S, S.la.pt, 600); }); });
-      fra(1550, function () { chiPrende(D.pP); });
+      fra(1550, function () { chiPrende(D.pP, "prim"); });
       fra(2450, function () { L.forEach(tornano); });
       return 2750;
     });
-    if (L[0].la.scope || L[1].la.scope) passi.push(function () {   // le scope: le carte di traverso
+    var conScope = L.some(function (S) { return S.la.scope; });
+    if (conScope) passi.push(function () {   // le scope: le carte di traverso
       titolo("Scope");
       L.forEach(function (S) {
         var n = S.la.scope || 0; if (!n) { numero(S, 0); return; }
@@ -1725,7 +1750,7 @@
       coda.push({ at: base + d, fn: prossimo });
     }
     coda.push({ at: 700, fn: prossimo });
-    var lungo = durataConto(L[0].la.scope || L[1].la.scope, (D.extra || []).filter(function (x) { return x.v[0] || x.v[1]; }).length, true);
+    var lungo = durataConto(conScope, (D.extra || []).filter(function (x) { return x.v[0] || x.v[1]; }).length, true);
     var ritmo = lungo > CONTO_MAX ? lungo / CONTO_MAX : 1;   // (più passi: un poco più svelti, mai sopra i 20 s)
     vel = ritmo;
     var tic = setInterval(function () {
@@ -1747,11 +1772,16 @@
       anims.forEach(function (a) { try { if (a.playState !== "finished") a.playbackRate = vel; } catch (e) {} });
       tocca.style.visibility = "hidden";
     }
-    function rimetti() { (o.mu || []).forEach(function (m) { if (m) m.style.visibility = ""; }); }
+    function rimetti() { nasc.forEach(function (e) { e.style.visibility = ""; }); }
+    box._ferma = ferma;   // (vedi fermaConto)
     function ferma() { if (finito) return; finito = true; clearInterval(tic); via(ov); rimetti(); }
     function chiudi() { if (finito) return; finito = true; clearInterval(tic); rimetti(); if (o.fine) o.fine(); }
     return { veloce: veloce, ferma: ferma, finito: function () { return finito; } };
   }
+
+  // la mano nuova è già cominciata e qui il conto non è finito (un telefono rimasto indietro, o «⏩ Avanti» della maggioranza):
+  // si toglie subito, se no copriva il tavolo mentre si gioca
+  function fermaConto(box) { if (box && box._ferma) { box._ferma(); box._ferma = null; } }
 
   // ---------- avatar dell'avversario seduto al tavolo ----------
   // il bot ha sempre la stessa faccia; online arriva l'avatar vero dell'altro
@@ -2437,6 +2467,7 @@
     }
     C._schermo = m.s;
     var G = m.G;
+    fermaConto(m.scena);
     var mioTurno = !cb.guarda && vm.turno === vm.io && vm.fase === "gioco" && !vm.presa && !C.inviata && vm.mano.length > 0;
     var suoTurno = vm.turno === vm.io && vm.fase === "gioco" && !vm.presa && vm.mano.length > 0;   // (anche per chi guarda)
     var oppTurno = vm.turno !== vm.io && vm.fase === "gioco" && !vm.presa && vm.oppN > 0;
@@ -2508,6 +2539,7 @@
     // ---- le prese: i mazzetti sul bordo ----
     m.mioMu.metti({ n: vm.preseIo, scope: vm.scopeIo, sette: vm.settebelloIo, sc: vm.scIo });
     m.suoMu.metti({ n: vm.preseOpp, scope: vm.scopeOpp, sette: vm.settebelloOpp, sc: vm.scOpp });
+    scostaMazzo(m.mazzino, m.mioMu);
 
     // ---- il tavolo: POSTI FISSI, ogni carta resta dove arriva finché non viene presa ----
     var carteTav = (vm.presa && vm.presa.tavoloPrima ? vm.presa.tavoloPrima : vm.tavolo);
@@ -2685,23 +2717,24 @@
     } catch (e) {}
   }
   function fineSmazzata(el, d) {
-    var n = d.voci.length, prima = [d.tot[0] - d.mano[0], d.tot[1] - d.mano[1]];
-    var box = el("div", { class: "fs" });
-    var testa = el("div", { class: "fs-testa" }, [el("span"), el("span"), el("b", { class: "c0", text: String(d.nomi[0]).replace(/ e /g, " e\u00a0") }), el("b", { class: "c1", text: String(d.nomi[1]).replace(/ e /g, " e\u00a0") })]);
+    var n = d.voci.length, prima = d.tot.map(function (x, i) { return x - d.mano[i]; }), chi = d.nomi.map(function (x, i) { return i; }), tre = chi.length === 3;
+    var box = el("div", { class: "fs" + (tre ? " fs-tre" : "") });
+    var nomiT = chi.map(function (i) { return el("b", { class: "c" + i, text: String(d.nomi[i]).replace(/ e /g, " e\u00a0") }); });
+    var testa = el("div", { class: "fs-testa" }, [el("span"), el("span")].concat(nomiT));
     var voci = el("div", { class: "fs-voci" }), righe = [];
     d.voci.forEach(function (v) {
-      var x = [0, 1].map(function (i) {
+      var x = chi.map(function (i) {
         var p = v.punti ? v.punti[i] : (v.vince === i ? 1 : 0);
         return el("span", { class: "fs-x c" + i + (v.vince === i ? " vinto" : ""), html: (v.v[i] === "<small>manca un seme</small>" ? v.v[i] : esc(v.v[i])) + (p ? "<em>+" + numS(p) + "</em>" : "") });
       });
-      var r = el("div", { class: "fs-v k-" + v.k + (v.vince != null ? " su" + v.vince : "") }, [simbolo(v.k), el("span", { class: "fs-n", text: v.nome }), x[0], x[1]]);
+      var r = el("div", { class: "fs-v k-" + v.k + (v.vince != null ? " su" + v.vince : "") }, [simbolo(v.k), el("span", { class: "fs-n", text: v.nome })].concat(x));
       r._x = x; righe.push(r); voci.appendChild(r);
     });
-    var tots = [0, 1].map(function (i) { return el("b", { class: "fs-t c" + i, text: String(d.tot[i]) }); });
-    var piede = el("div", { class: "fs-tot" }, [el("span", { class: "fs-tl", html: d.traguardo ? "Totale" : "Punti" }), tots[0], tots[1]]);
+    var tots = chi.map(function (i) { return el("b", { class: "fs-t c" + i, text: String(d.tot[i]) }); });
+    var piede = el("div", { class: "fs-tot" }, [el("span", { class: "fs-tl", html: d.traguardo ? "Totale" : "Punti" })].concat(tots));
     var barre = [], strada = null;
     if (d.traguardo) {
-      strada = el("div", { class: "fs-strada" }, [el("span", { class: "fs-tl", text: "🏁 Verso " + d.traguardo })].concat([0, 1].map(function (i) {
+      strada = el("div", { class: "fs-strada" }, [el("span", { class: "fs-tl", text: "🏁 Verso " + d.traguardo })].concat(chi.map(function (i) {
         var b = el("i", { style: "transform:scaleX(" + Math.min(1, prima[i] / d.traguardo).toFixed(3) + ")" }); barre.push(b);
         return el("span", { class: "fs-b c" + i }, [b]);
       })));
@@ -2752,18 +2785,22 @@
         var giu = sch ? [].slice.call(sch.querySelectorAll(".sp-storico, .fs-sotto")).filter(function (x) { return x.style.display !== "none"; }) : [];
         if (giu.length) { giu[giu.length - 1].style.display = "none"; return misura(); }
       }
-      var h = Math.max(30, Math.min(64, giusta)), sim = Math.min(Math.round(h * 0.95), 56), col = 25, fnt = 1.02, tf = 1;
+      var h = Math.max(30, Math.min(tre ? 50 : 64, giusta)), sim = Math.min(Math.round(h * 0.95), tre ? 44 : 56), col = tre ? 18 : 25, fnt = 1.02, tf = 1;
       function metti() { box.style.setProperty("--fs-h", h + "px"); box.style.setProperty("--fs-s", sim + "px"); box.style.setProperty("--fs-c", col + "%"); box.style.setProperty("--fs-nf", fnt.toFixed(2) + "rem"); box.style.setProperty("--fs-tf", tf.toFixed(2) + "em"); }
       function lunga(e) { return e.scrollWidth > e.clientWidth + 1; }
       testa.classList.remove("a-capo"); testa.classList.remove("fuori"); testa.style.transform = ""; metti();
       for (var g = 0; g < 14 && righe.some(function (r) { return lunga(r.children[1]); }); g++) {
-        if (sim > 34) sim -= 6; else if (col > 21) col -= 1; else if (fnt > 0.8) fnt -= 0.04; else break;
+        if (sim > 34) sim -= 6; else if (col > (tre ? 17 : 21)) col -= 1; else if (fnt > 0.8) fnt -= 0.04; else break;
         metti();
       }
-      var nomiT = [testa.children[2], testa.children[3]];
-      for (g = 0; g < 4 && nomiT.some(lunga); g++) { tf -= 0.05; metti(); }   // (al massimo un po' più piccoli, poi a capo)
-      if (nomiT.some(lunga)) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
-      if (nomiT.some(lunga)) {   // (22 dic 2026: «Mariagiovanna» sul telefono piccolo finiva tagliato: niente spazi dove andare a capo)
+      function stretti() {   // (in tre: due nomi che si toccano, o l'ultimo che esce dal riquadro)
+        var q = nomiT.map(function (b) { var g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect(); });
+        return q[1].left - q[0].right < 6 || q[2].left - q[1].right < 6 || q[2].right > box.getBoundingClientRect().right;
+      }
+      function nonVa() { return tre ? stretti() : nomiT.some(lunga); }
+      for (g = 0; g < 4 && nonVa(); g++) { tf -= 0.05; metti(); }   // (al massimo un po' più piccoli, poi a capo)
+      if (nonVa()) testa.classList.add("a-capo");   // (un nome lunghissimo: va a capo tra le parole)
+      if (!tre && nomiT.some(lunga)) {   // (22 dic 2026: «Mariagiovanna» sul telefono piccolo finiva tagliato: niente spazi dove andare a capo)
         testa.classList.add("fuori");
         var esce = nomiT[1].offsetLeft + nomiT[1].offsetWidth - (box.offsetLeft + box.clientWidth);
         if (esce > 0) testa.style.transform = "translateX(" + (-Math.ceil(esce)) + "px)";
@@ -2789,9 +2826,9 @@
     if (C._fineK === chiave && C._schermo && document.body.contains(C._schermo)) { applicaAvviso(C); return; }   // già mostrato: niente da rifare
     C._fineK = chiave;
     var fine = vm.fase === "fine", pari = fine && vm.punti && vm.punti.io === vm.punti.opp;
-    var titolo = !fine ? "Fine smazzata" : pari ? "Pareggio!" : cb.guarda ? "Ha vinto " + (vm.vincitoreIo ? vm.nomi.io : vm.nomi.opp) : (vm.vincitoreIo ? "Hai vinto!" : "Ha vinto " + vm.nomi.opp);
+    var titolo = !fine ? "Fine smazzata" : pari ? (cb.guarda ? "Pareggio tra " + vm.nomi.io + " e " + vm.nomi.opp : "Pareggio!") : cb.guarda ? "Ha vinto " + (vm.vincitoreIo ? vm.nomi.io : vm.nomi.opp) : (vm.vincitoreIo ? "Hai vinto!" : "Ha vinto " + vm.nomi.opp);
     function esci() { if (fine || cb.guarda) return cb.onEsci(); chiediEsci(t, cb.onEsci); }
-    var s = t.schermata({ icona: fine ? "🏆" : "🧮", titolo: titolo, indietro: esci });
+    var s = t.schermata({ icona: !fine ? "🧮" : pari ? "🤝" : cb.guarda || vm.vincitoreIo ? "🏆" : "😮", titolo: titolo, indietro: esci });
     var FS = null;
     if (r) {
       var p = r.p, io = vm.io, opp = altro(io);
@@ -3105,7 +3142,7 @@
       while (st.tavolo.filter(function (c) { return c.v === 10; }).length >= 3 && ++giri < 20);
       st.rifatta = giri > 0;
       pesca();
-      st.prese = [[], [], []]; st.scope = [0, 0, 0]; st.ultimaPresa = null; st.turno = st.primo; st.fase = "gioco"; st.presa = null; st.messaGiu = null; st.nMano++;
+      st.prese = [[], [], []]; st.scope = [0, 0, 0]; st.scopeCarte = [[], [], []]; st.ultimaPresa = null; st.turno = st.primo; st.fase = "gioco"; st.presa = null; st.messaGiu = null; st.nMano++;
     }
     // una carta giocata (finite le mani NON si distribuisce subito: prima si guarda la presa, poi chiudiPresa)
     function gioca(seat, cartaId, presaIds) {
@@ -3120,7 +3157,7 @@
         st.tavolo = st.tavolo.filter(function (c) { return set.indexOf(c.id) < 0; });
         st.prese[seat] = st.prese[seat].concat(presi, [carta]);
         st.ultimaPresa = seat; ev.presa = true;
-        if (!st.tavolo.length && !(st.mazzo.length === 0 && vuote())) { st.scope[seat]++; ev.scopa = true; }   // (con l'ultima carta non è scopa)
+        if (!st.tavolo.length && !(st.mazzo.length === 0 && vuote())) { st.scope[seat]++; ev.scopa = true; if (!st.scopeCarte) st.scopeCarte = [[], [], []]; st.scopeCarte[seat].push(carta.id); }   // (con l'ultima carta non è scopa)
         st.presa = { seat: seat, carta: carta, presiIds: set, tavoloPrima: tavoloPrima, scopa: ev.scopa };
       } else { st.tavolo.push(carta); st.messaGiu = carta.id; }
       st.turno = (seat + 1) % 3;
@@ -3144,7 +3181,8 @@
       if (st.tavolo.length && st.ultimaPresa != null) { st.prese[st.ultimaPresa] = st.prese[st.ultimaPresa].concat(st.tavolo); st.tavolo = []; }
       var p = contaPunti3(st.prese), guad = [0, 1, 2].map(function (s) { return st.scope[s] + (p.pCarte === s ? 1 : 0) + (p.pDen === s ? 1 : 0) + (p.sette === s ? 1 : 0) + (p.pPrim === s ? 1 : 0); });
       for (var s = 0; s < 3; s++) st.punti[s] += guad[s];
-      st.ultimoRound = { p: p, scope: st.scope.slice(), guad: guad, tot: st.punti.slice() };
+      st.ultimoRound = { p: p, scope: st.scope.slice(), guad: guad, tot: st.punti.slice(),
+        vis: st.prese.map(visPrese), sc: st.scopeCarte ? st.scopeCarte.map(function (x) { return x.slice(); }) : null };   // (vis, sc: il conto a fine mano)
       st.fase = finita3(st.traguardo, st.punti) ? "fine" : "fineround";
     }
     function prossimoRound() { if (st.fase !== "fineround") return; st.primo = (st.primo + 1) % 3; nuovaMano(); }
@@ -3166,7 +3204,7 @@
     var ok = prese.map(tuttiSemi), prim = prese.map(primiera), sette = null;
     prese.forEach(function (p, i) { if (trova(p, "D7")) sette = i; });
     return { carte: carte, den: den, prim: prim, primOk: ok, sette: sette, pCarte: primoSolo(carte, 0), pDen: primoSolo(den, 0),
-      pPrim: primoSolo(prim.map(function (v, i) { return ok[i] ? v : -1; }), -1) };   // (la primiera vale solo con tutti e quattro i semi)
+      pPrim: vincePrimiera(prese) };
   }
   function finita3(n, punti) { if (!n) return true; var mx = Math.max.apply(null, punti); return mx >= n && punti.filter(function (x) { return x === mx; }).length === 1; }
   function vincitore3(punti) { return primoSolo(punti, -1); }   // null = in testa sono pari
@@ -3231,6 +3269,7 @@
       nomi: [st.nomi[0] || "", st.nomi[1] || "", st.nomi[2] || ""], avatari: [st.avatari[0] || null, st.avatari[1] || null, st.avatari[2] || null],
       nCarte: [st.mani[0].length, st.mani[1].length, st.mani[2].length], mano: guarda ? [] : st.mani[me].slice(), tavolo: st.tavolo.slice(), mazzoN: st.mazzo.length,
       punti: st.punti.slice(), prese: [st.prese[0].length, st.prese[1].length, st.prese[2].length], scope: st.scope.slice(), sette: sette,
+      scopeCarte: st.scopeCarte || null, contoVia: st.contoVia === st.nMano ? 1 : 0,
       messaGiu: st.messaGiu, ultimoRound: st.ultimoRound, avviso: st.avviso || null,
       presa: pr ? { seat: pr.seat, mio: pr.seat === me, carta: pr.carta, presiIds: pr.presiIds, tavoloPrima: pr.tavoloPrima, scopa: pr.scopa, resto: !!pr.resto } : null,
       vincitore: st.fase === "fine" ? vincitore3(st.punti) : null };
@@ -3263,7 +3302,7 @@
       if (prefisso(opts, p)) C.sel.presa = p; else if (prefisso(opts, [id])) C.sel.presa = [id];
       C.disegna();
     };
-    C.disegna = function () { if (!C.vm || C.uscito) return; if (C.vm.fase === "gioco") render3(t, C); else renderFine3(t, C); };
+    C.disegna = function () { if (!C.vm || C.uscito) return; if (C.vm.fase === "gioco") render3(t, C); else if (!contoPiatto3(t, C)) renderFine3(t, C); };   // (sul tavolo piatto prima il conto a passi)
     C.manda = function (id) {   // ospite: la carta toccata parte subito (in attesa che l'host risponda)
       C.inviata = id; C.disegna();
       clearTimeout(C._invT);
@@ -3343,6 +3382,7 @@
     if (window.SGMusica && !C._guarda) window.SGMusica.avvia(function () { return !C.uscito && !!S3.m && S3.m.C === C && document.body.contains(S3.m.box); });
     // chi guarda soltanto (fuori dal torneo): in basso la targhetta del core, la schermata le lascia il posto (misure a parte)
     var tg = !!(C._guarda && t.guarda && !t.eliminazione);
+    if (piatto()) return renderPiatto3(t, C, tg);   // 🟣 il tavolo piatto delle altre (vedi TAVOLO_PIATTO)
     var wH = larghezza(3, 10, 104), M = misureStanza4(tg ? "scopa3g" : "scopa3", wH, 1);
     var key = [vm.io, vm.guarda, tg, M.scW, M.scH, M.wT, wH, JSON.stringify(vm.nomi), JSON.stringify(vm.avatari || null)].join("|");
     if (!(S3.m && S3.m.C === C && S3.m.key === key && document.body.contains(S3.m.box))) {
@@ -3351,6 +3391,241 @@
     aggiorna3(t, C, vm, M);
     // con le carte in mano la mensola può crescere un poco: se la schermata esce dallo schermo, si rifà più bassa (una volta)
     if (ricontrollaStanza4(M, S3.m.cont.parentNode)) { S3.m = null; render3(t, C); }
+  }
+  // ---------- 🟣 la Scopa in tre sul tavolo piatto (23 dic 2026, il proprietario: «come le altre») ----------
+  // Panno viola e sponda di noce, i due avversari ai lati (sedia4, come nel 2 vs 2) col loro mazzetto sopra, il mio in basso a
+  // sinistra. Stesse misure, stessi tempi (TEMPI) e stessi pezzi delle altre. Si monta UNA volta, poi cambia solo quello che cambia.
+  function renderPiatto3(t, C, targa) {
+    var el = t.el, vm = C.vm, cb = C.cb, io = vm.io, m = S3.m;
+    var alt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--alt")) || window.innerHeight || 700;
+    var key = [io, vm.guarda, targa, alt, window.innerWidth || 0, JSON.stringify(vm.nomi), JSON.stringify(vm.avatari || null)].join("|");
+    var nuovo = !(m && m.piatto && m.C === C && m.key === key && document.body.contains(m.box));
+    if (nuovo) m = montaPiatto3(t, C, targa, key);
+    var G = m.G;
+    fermaConto(m.box);
+    var suo = vm.turno === io && vm.fase === "gioco" && !vm.presa && !C.inviata && (vm.guarda ? vm.nCarte[io] > 0 : vm.mano.length > 0);
+    var mioTurno = suo && !vm.guarda;
+    m.mioTurno = mioTurno;
+
+    // ---- in alto i punti di tutti e tre (prima tu): i nomi interi, poi più piccoli, poi via il traguardo, poi accorciati ----
+    m.rigaPunti = function (v) {
+      var tr = " <span class='tenue' style='font-weight:600'>(" + testoTraguardo(v.traguardo) + ")</span>";
+      var riga = function (n) {
+        return (v.guarda ? "👀 " : "") + [io, (io + 1) % 3, (io + 2) % 3].map(function (s) {
+          var tu = s === io && !v.guarda, x = esc(tu ? "Tu" : n ? corto(v.nomi[s], n) : v.nomi[s]) + " " + numS(v.punti[s]);
+          return tu ? "<b>" + x + "</b>" : x;
+        }).join(" · ");
+      };
+      adattaRiga(m.punti, [riga(0) + tr, riga(0), riga(10), riga(7), riga(5)]);
+    };
+    if (m.bCh) { var chOn = cb.locale ? true : vm.ch === 1; if (m.bCh.hidden === chOn) m.bCh.hidden = !chOn; }
+    m.rigaPunti(vm);
+
+    // ---- i due avversari: di turno, fumetto, carte coperte ----
+    sedie3(vm).forEach(function (p, i) {
+      var S = m.R.posti[i], cl = "sc-targa4 lato" + (p.turno ? " turno" : "") + (S.targa.classList.contains("oriz") ? " oriz" : "");
+      if (S.targa.className !== cl) S.targa.className = cl;
+      var num = S.targa.querySelector(".sc-num"); if (num && num.textContent !== String(p.n)) num.textContent = p.n;
+      fumettoSedia(el, S, p.fumetto, p.fumetto && /🧹/.test(p.fumetto) ? "scopa" : "", "s2-dx", G.W);
+      if (p.salta && S.fig.animate && S.saltoK !== p.chiave) { S.saltoK = p.chiave; S.fig.animate([{ transform: "none" }, { transform: "translateY(-7px) scale(1.18)" }, { transform: "none" }], { duration: 650, easing: "ease-out" }); }
+      S.nuoviDorsi = dorsiSedia(el, S, p.n);
+    });
+
+    // ---- i tre mazzetti e il mazzo ----
+    m.mu.forEach(function (u, k) { var s = (io + k) % 3; u.metti({ n: vm.prese[s], scope: vm.scope[s], sette: vm.sette === s, sc: vm.scopeCarte ? vm.scopeCarte[s] : null }); });
+    var ultima = !vm.mazzoN && (vm.nCarte[0] + vm.nCarte[1] + vm.nCarte[2]) > 0;
+    var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + numS(vm.mazzoN) + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
+    if (m.mzTxt !== mzTxt) { m.mzTxt = mzTxt; m.mazzino.innerHTML = mzTxt; m.mazzino.className = "sc-mazzino" + (ultima ? " ultima" : ""); }
+    scostaMazzo(m.mazzino, m.mu[0]);
+    var tTxt = vm.guarda ? "Tocca a " + corto(vm.nomi[io], 12) : "Tocca a te!";
+    if (m.tocca.textContent !== tTxt) m.tocca.textContent = tTxt;
+    m.box.classList.toggle("tuo", !!suo); m.mensola.classList.toggle("tuo", !!suo);
+
+    // ---- il tavolo: ogni carta resta dove arriva finché non viene presa ----
+    var cartaSel = C.sel.carta ? trova(vm.mano, C.sel.carta) : null;
+    var opts = mioTurno && cartaSel ? catture(cartaSel.v, vm.tavolo) : [], tutte = {}, verdi = {};
+    opts.forEach(function (set) {
+      var va = C.sel.presa.every(function (id) { return set.indexOf(id) >= 0; });
+      set.forEach(function (id) { tutte[id] = true; if (va && C.sel.presa.indexOf(id) < 0) verdi[id] = true; });
+    });
+    var carteTav = (vm.presa && vm.presa.tavoloPrima) ? vm.presa.tavoloPrima : vm.tavolo, P = postiPiatti(S3.posti, carteTav, G);
+    var presente = {}, nuoveTav = [], presiEls = [], cade = null;
+    carteTav.forEach(function (c) {
+      presente[c.id] = true;
+      var cel = m.tav[c.id];
+      if (!cel) {
+        cel = cartaEl(el, c, P.w, "", function () { if (cel._tocca) C.tapTavolo(c.id); });
+        m.tav[c.id] = cel; m.area.appendChild(cel);
+        if (c.id === vm.messaGiu && !vm.presa) { if (!nuovo) cade = cel; }
+        else if (!S3.prevTav[c.id] && !vm.presa) nuoveTav.push(cel);
+      }
+      mettiTav(cel, P.dove(c.id), P.w);
+      var scegli = !!tutte[c.id];
+      cel._tocca = scegli;
+      cel.style.cursor = scegli ? "pointer" : "";
+      cel.classList.toggle("presel", scegli && C.sel.presa.indexOf(c.id) >= 0);
+      cel.classList.toggle("cap", !!verdi[c.id]);
+      if (vm.presa && vm.presa.presiIds.indexOf(c.id) >= 0) presiEls.push(cel);
+    });
+    for (var id in m.tav) if (!presente[id]) { var ev = m.tav[id]; if (ev.parentNode) ev.parentNode.removeChild(ev); delete m.tav[id]; }
+    if (m.vuoto.hidden !== carteTav.length > 0) m.vuoto.hidden = carteTav.length > 0;
+    function daDove(s) { return s === io ? centro(m.manoW) : centro(m.R.posti[s === (io + 1) % 3 ? 0 : 1].fig); }
+    if (cade) { var da = daDove((vm.turno + 2) % 3); giocaDa(cade, da.x, da.y); }
+    // la presa: la carta giocata va sopra quelle che prende, poi tutte nel mazzetto di chi ha preso (una volta per presa)
+    var pKey = vm.presa ? vm.presa.seat + ":" + (vm.presa.carta ? vm.presa.carta.id : "resto") : null;
+    if (pKey !== m.presaKey) {
+      if (m.gioc && m.gioc.parentNode) m.gioc.parentNode.removeChild(m.gioc);
+      m.gioc = null; m.presaKey = pKey;
+      if (vm.presa && !nuovo) {
+        var gioc = null;
+        if (vm.presa.carta) {
+          gioc = m.gioc = cartaEl(el, vm.presa.carta, P.w, "sc-volo");
+          var cx = 0, cy = 0;
+          presiEls.forEach(function (e) { cx += e.offsetLeft; cy += e.offsetTop; });
+          if (presiEls.length) { cx /= presiEls.length; cy /= presiEls.length; } else { cx = (G.W - P.w) / 2; cy = G.riga1 - P.h / 2; }
+          gioc.style.left = Math.round(cx + 6) + "px"; gioc.style.top = Math.round(cy + 6) + "px";
+          m.area.appendChild(gioc);
+        }
+        animaPresaPiatta(gioc, presiEls, daDove(vm.presa.seat), m.mu[(vm.presa.seat - io + 3) % 3]);
+        if (vm.presa.scopa) momentoScopa(el, m.box, G, vm.presa.seat === io && !vm.guarda ? null : vm.nomi[vm.presa.seat]);   // 🧹
+      }
+    }
+
+    // ---- le scritte: le carte rimaste, i tre Re, come prendere, gli avvisi ----
+    var chiaveMano = vm.pid + ":" + vm.nMano;
+    if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.seat === io && !vm.guarda ? "Le carte rimaste sono tue! 🙌" : "Le carte rimaste vanno a " + vm.nomi[vm.presa.seat], "");
+    else if (vm.rifatta && S3.rifK !== chiaveMano) {
+      S3.rifK = chiaveMano;
+      sceltaBanner(m, "👑 Tre Re in tavola: si rimescola!", "");
+      setTimeout(function () { if (m.bannerTxt && /Tre Re/.test(m.bannerTxt)) sceltaBanner(m, null); }, 2600);
+    } else if (!(m.bannerTxt && /Tre Re/.test(m.bannerTxt) && vm.rifatta)) sceltaBanner(m, null);
+    m.aiutoFisso = mioTurno && cartaSel && opts.length >= 2 ? (opts[0].length === 1 ? "Tocca la carta verde da prendere." : "Tocca le carte verdi che sommano a " + cartaSel.v + ".") : null;
+    if (mioTurno) m.aiutoTemp = null;
+    aggiornaAiuto(m);
+    if (vm.avviso && vm.avviso.n !== S3.avvisoN) {   // (un amico è uscito o è tornato)
+      S3.avvisoN = vm.avviso.n;
+      var av = el("div", { class: "sc3-avviso", text: vm.avviso.testo }); m.box.appendChild(av);
+      setTimeout(function () { if (av.parentNode) av.parentNode.removeChild(av); }, 3300);
+    }
+
+    // ---- la mia mano (chi guarda: le carte di chi sta in basso, coperte) ----
+    var presenteM = {}, nuoveMano = [], ordine = [];
+    (vm.guarda ? [] : vm.mano).forEach(function (c) {
+      presenteM[c.id] = true;
+      var cel = m.mano[c.id];
+      if (!cel) {
+        var tocca = function () { var mm = S3.m; if (!mm || mm.C !== C || C.uscito) return; if (mm.mioTurno) C.tapMano(c.id); else if (mm.aspetta) mm.aspetta(); };
+        cel = cartaEl(el, c, G.wH, "", tocca); m.mano[c.id] = cel; m.manoW.appendChild(cel); nuoveMano.push(cel);
+        anteprimaPresa(cel, function () {   // 👀 ✋ il primo tocco la alza e accende quello che prende, il secondo la gioca
+          var mm = S3.m; if (!mm || mm.C !== C || C.uscito || !mm.mioTurno || C.sel.carta) return null;
+          var cc = trova(C.vm.mano, c.id); return cc ? daAccendere(cc, C.vm.tavolo, mm.tav) : null;
+        }, tocca);
+      }
+      ordine.push(cel);
+      cel.classList.toggle("sel", C.sel.carta === c.id);
+      cel.classList.toggle("inviata", C.inviata === c.id);
+      cel.style.cursor = mioTurno ? "pointer" : "";
+    });
+    for (var idm in m.mano) if (!presenteM[idm]) { var em = m.mano[idm]; if (em.parentNode) em.parentNode.removeChild(em); delete m.mano[idm]; }
+    if (vm.guarda) {
+      var nD = vm.nCarte[io];
+      while (m.dorsiMano.length > nD) { var d0 = m.dorsiMano.pop(); if (d0.parentNode) d0.parentNode.removeChild(d0); }
+      while (m.dorsiMano.length < nD) { var d1 = dorsoEl(el, G.wH); m.dorsiMano.push(d1); m.manoW.appendChild(d1); nuoveMano.push(d1); }
+      ordine = m.dorsiMano;
+    }
+    manoPiatta(ordine, G);
+    rinfrescaAnteprima();
+    var prTxt = (vm.guarda ? esc(corto(vm.nomi[io], 12)) + " · prese" : "le tue prese") + " <b>" + numS(vm.prese[io]) + "</b>" + (vm.sette === io ? " · settebello" : "") + (vm.scope[io] ? " · scope " + numS(vm.scope[io]) : "");
+    if (m.prTxt !== prTxt) { m.prTxt = prTxt; m.prese.innerHTML = prTxt; }
+
+    // ---- la distribuzione, dal mazzo: prima le carte in tavola, poi a giro (tu, poi gli altri due) ----
+    var nMano = vm.guarda ? vm.nCarte[io] : vm.mano.length, dealing = !vm.presa && vm.fase === "gioco" && nMano > S3.prevMano;
+    S3.prevMano = nMano;
+    S3.prevTav = {}; vm.tavolo.forEach(function (c) { S3.prevTav[c.id] = true; });
+    if (dealing) {
+      var o = centro(m.mazzino), passoD = 0.16, t0 = nuoveTav.length ? nuoveTav.length * 0.2 + 0.2 : 0;
+      nuoveTav.forEach(function (cel, i) { arrivaDa(cel, o.x, o.y, 420, i * 200); });
+      var giri = [nuoveMano, m.R.posti[0].nuoviDorsi, m.R.posti[1].nuoviDorsi], nMax = Math.max(giri[0].length, giri[1].length, giri[2].length);
+      for (var k = 0; k < nMax; k++) giri.forEach(function (g, j) { if (g[k]) arrivaDa(g[k], o.x, o.y, 420, (t0 + (k * 3 + j) * passoD) * 1000); });
+      C._dealFino = Date.now() + (t0 + nMax * 3 * passoD) * 1000 + 450;   // (il Bot aspetta che la distribuzione finisca)
+    }
+  }
+  function montaPiatto3(t, C, targa, key) {
+    var el = t.el, vm = C.vm, cb = C.cb;
+    var m = { piatto: true, C: C, key: key, tav: {}, mano: {}, dorsiMano: [], gioc: null, presaKey: null };
+    var box = m.box = m.scena = el("div", { class: "sc-pf" });
+    var head = el("div", { class: "sc-testata" }), destra = el("div", { class: "sc-destra" });
+    m.punti = el("div", { class: "sc-punti1" }); head.appendChild(m.punti);
+    // 💬 faccine e frasi (chi guarda: solo faccine); si vede solo quando si può usare
+    m.bCh = cb.onChiac ? window.SGChiacchiere.tasto({ gioco: "scopa", soloFaccine: !!vm.guarda, onScegli: function (c) { cb.onChiac(c); } }) : null;
+    if (m.bCh) { m.bCh.hidden = true; destra.appendChild(m.bCh); }
+    if (window.SGMusica && !C._guarda) destra.appendChild(window.SGMusica.bottone(el));
+    head.appendChild(destra); box.appendChild(head);
+    var posti = sedie3(vm).map(function (p, i) {
+      var S = sedia4(el, i ? "dx" : "sx", { cfg: p.cfg || (window.SGOmino ? SGOmino.casuale(p.nome) : null), nome: p.nome });
+      S.seat = p.seat; box.appendChild(S.box); return S;
+    });
+    m.R = { posti: posti };   // (chiac3 cerca lì la targa di chi parla)
+    m.mu = ["sx", "sx", "dx"].map(function (d) { return mucchio(el, d); });   // (io, chi sta a sinistra, chi sta a destra)
+    m.mu.forEach(function (u) { box.appendChild(u); });
+    m.area = el("div", { class: "sc-terra" }); box.appendChild(m.area);
+    m.vuoto = el("div", { class: "sc-pf-vuoto", text: "Tavola vuota" }); m.area.appendChild(m.vuoto);
+    var linea = el("div", { class: "sc-pf-linea" }); m.mazzino = el("div", { class: "sc-mazzino" }); m.tocca = el("div", { class: "sc-pf-tocca" });
+    linea.appendChild(m.mazzino); linea.appendChild(m.tocca); box.appendChild(linea);
+    m.mensola = el("div", { class: "sc-mensola" }); m.manoW = el("div", { class: "sc-mano-riga" }); m.prese = el("div", { class: "sc-prese" });
+    m.mensola.appendChild(m.manoW); m.mensola.appendChild(m.prese); box.appendChild(m.mensola);
+    m.aiuto = el("div", { class: "sc-aiuto" }); m.aiuto.hidden = true; box.appendChild(m.aiuto);
+    var v = S3.m;
+    if (v && v.piatto && v.C === C && v.cont && document.body.contains(v.box)) { v.cont.replaceChild(box, v.box); m.cont = v.cont; }
+    else {
+      var s = t.schermata({ scura: true, indietro: function () { if (C._guarda) cb.onEsci(); else chiediEsci(t, cb.onEsci); } });
+      s.classList.add("sc-piena"); s.classList.add("sc-pf-s");
+      if (targa) s.classList.add("sc-con-targa");   // (il posto della targhetta di chi guarda)
+      s._contenuto.appendChild(box); t.mostra(s);
+      m.cont = s._contenuto;
+    }
+    var G = m.G = misurePiatto(box.clientWidth || 360, box.clientHeight || 640, { lati: true });
+    box.style.setProperty("--riga1", G.riga1 + "px");
+    posti.forEach(function (S) { mettiSedia(S, G); });
+    var suMu = Math.max(118, Math.round(G.H * 0.2)) + "px";
+    m.mu[0].style.left = "10px"; m.mu[0].style.top = G.lineaY + "px";
+    m.mu[1].style.left = "10px"; m.mu[1].style.top = suMu;
+    m.mu[2].style.right = "10px"; m.mu[2].style.top = suMu;
+    linea.style.top = G.lineaY + "px"; m.vuoto.style.top = G.riga1 + "px";
+    m.mensola.style.top = (G.manoTop - 24) + "px"; m.manoW.style.top = "24px";
+    m.aiuto.style.top = (G.lineaY - 8) + "px";
+    box.insertBefore(sponda(el, G), m.mensola);   // 🪵
+    m.aspetta = function () {   // un tocco sulla mano quando non è il mio turno
+      var x = C.vm; if (!x || x.guarda || x.fase !== "gioco") return;
+      m.aiutoTemp = C.inviata ? "Carta giocata, un attimo…" : (x.turno !== x.io && !x.presa ? "Aspetta: tocca a " + x.nomi[x.turno] : "Aspetta un attimo…");
+      clearTimeout(m.aiutoT); m.aiutoT = setTimeout(function () { m.aiutoTemp = null; aggiornaAiuto(m); }, 1600);
+      aggiornaAiuto(m);
+    };
+    S3.m = m;
+    return m;
+  }
+  // 🧮 finita la smazzata, prima il conto a passi con tre mazzetti (contoMano), poi il riepilogo. Torna true finché è in corso.
+  // Online il tocco dell'host lo fa correre per tutti (contoVia)
+  function contoPiatto3(t, C) {
+    var vm = C.vm, cb = C.cb, r = vm.ultimoRound, m = S3.m, k = vm.pid + ":" + vm.nMano;
+    if (C._contoFatto === k) return false;
+    if (C._conto && C._conto.k === k) { if (vm.contoVia) C._conto.ctrl.veloce(); return !C._conto.ctrl.finito(); }
+    if (!(piatto() && r && r.vis && m && m.piatto && m.C === C && document.body.contains(m.box))) { C._contoFatto = k; return false; }
+    var io = vm.io, p = r.p, ord = [io, (io + 1) % 3, (io + 2) % 3], chi = function (x) { var i = ord.indexOf(x); return i < 0 ? null : i; };
+    var D = { lati: ord.map(function (s) {
+      return { nome: s === io && !vm.guarda ? "Tu" : vm.nomi[s], n: p.carte[s], d: r.vis[s].d, p: r.vis[s].p, ok: p.primOk[s], pt: p.prim[s], sc: r.sc ? r.sc[s] : null, scope: r.scope[s] || 0 };
+    }), pC: chi(p.pCarte), pD: chi(p.pDen), pS: chi(p.sette), pP: chi(p.pPrim), extra: [] };
+    spegniAnteprima(); sceltaBanner(m, null);
+    for (var id in m.tav) { if (m.tav[id].parentNode) m.tav[id].parentNode.removeChild(m.tav[id]); } m.tav = {};
+    if (m.gioc && m.gioc.parentNode) m.gioc.parentNode.removeChild(m.gioc); m.gioc = null;
+    var ctrl = contoMano(t.el, m.box, m.G, D, {
+      mu: m.mu, via: m.R.posti.map(function (S) { return S.box; }), punti: m.punti, poi: function () { m.rigaPunti(vm); },
+      tocco: function () { if (!cb.locale && cb.sonoHost && cb.onConto) cb.onConto(); else ctrl.veloce(); },
+      fine: function () { C._contoFatto = k; C._conto = null; if (!C.uscito) C.disegna(); }
+    });
+    C._conto = { k: k, ctrl: ctrl };
+    if (vm.contoVia) ctrl.veloce();
+    return true;
   }
   function monta3(t, C, M, wH, key, vm) {
     var el = t.el, cb = C.cb;
@@ -3529,6 +3804,13 @@
       [R.posti[0], R.posti[1]].map(function (p) { return [].slice.call(p.vent.children); }), R.feltro, 0.16);
   }
 
+  // chi ha più punti (anche più di uno) e come si dice un pareggio, coi nomi veri: «Pareggio tra te e Gina»
+  function primi3(punti) { var mx = Math.max.apply(null, punti), l = []; punti.forEach(function (x, i) { if (x === mx) l.push(i); }); return l; }
+  function pareggio3(l, vm) {
+    if (l.length === 3) return "Pareggio tra tutti e tre!";
+    var io = vm.guarda ? -1 : vm.io, n = l.slice().sort(function (a, b) { return (b === io) - (a === io); }).map(function (s) { return s === io ? "te" : vm.nomi[s]; });
+    return "Pareggio tra " + n.join(" e ");
+  }
   // riepilogo di fine smazzata / fine partita, con una colonna per giocatore (prima tu)
   function renderFine3(t, C) {
     var vm = C.vm, cb = C.cb, el = t.el, r = vm.ultimoRound, fine = vm.fase === "fine";
@@ -3536,34 +3818,23 @@
     if (S3.fineK === kF && S3.fineS && document.body.contains(S3.fineS)) { scriviVoti(vm); return; }   // già mostrata: cambia solo «⏩ Avanti (1 su 3)»
     S3.fineK = kF; S3.m = null; S3.prevMano = 0; S3.prevTav = {};
     var io = vm.io, w = vm.vincitore, tu = !vm.guarda;
-    var titolo = !fine ? "Fine smazzata" : w == null ? "Pareggio!" : (tu && w === io ? "Hai vinto!" : "Ha vinto " + vm.nomi[w]);
+    var testa = primi3(vm.punti), sonoPrimo = tu ? testa.indexOf(io) >= 0 : true;   // (la coppa solo a chi è tra i primi; chi guarda la vede)
+    var titolo = !fine ? "Fine smazzata" : w == null ? pareggio3(testa, vm) : (tu && w === io ? "Hai vinto!" : "Ha vinto " + vm.nomi[w]);
     function esci() { if (fine || vm.guarda) return cb.onEsci(); chiediEsci(t, cb.onEsci); }
-    var s = t.schermata({ icona: fine ? "🏆" : "🧮", titolo: titolo, sotto: "Scopa in tre", indietro: esci });
+    var s = t.schermata({ icona: !fine ? "🧮" : testa.length === 3 ? "🤝" : sonoPrimo ? "🏆" : "😮", titolo: titolo, sotto: "Scopa in tre", indietro: esci });
     if (r) {
-      var ord = [io, (io + 1) % 3, (io + 2) % 3], p = r.p, n = 0, cont = el("div", { class: "sc-riep sc3-riep" });
-      var per = function (a) { return ord.map(function (x) { return numS(a[x]); }); };
-      var riga = function (nome, vals, vinc, cls, badge) {
-        var celle = ord.map(function (x, i) { var b = badge ? badge[i] : (vinc === x ? "+1" : ""); return el("span", { class: vinc === x ? "vinto" : "", html: vals[i] + (b ? "<span class='sc-piu'>" + b + "</span>" : "") }); });
-        cont.appendChild(el("div", { class: "sc-rg" + (cls ? " " + cls : ""), style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s" }, [el("span", { text: nome })].concat(celle)));
-      };
-      cont.appendChild(el("div", { class: "sc-rg testa" }, [el("span")].concat(ord.map(function (x) { return el("span", { text: x === io && tu ? "Tu" : vm.nomi[x] }); }))));
-      riga("Carte", per(p.carte), p.pCarte);
-      riga("Denari", per(p.den), p.pDen);
-      riga("Settebello", ord.map(function (x) { return p.sette === x ? "7💰" : "—"; }), p.sette);
-      riga("Primiera", ord.map(function (x) { return p.primOk[x] ? numS(p.prim[x]) : "<span class='manca'>manca seme</span>"; }), p.pPrim);
-      var sc = per(r.scope);
-      riga("Scope", sc, null, "", sc.map(function (x) { return x ? "+" + x : ""; }));
-      riga("Punti", per(r.guad).map(function (x) { return "+" + x; }), null);
-      riga("Totale", per(r.tot), fine && w != null ? w : null, "tot", ["", "", ""]);
-      var barre = [];
-      if (vm.traguardo) {   // la strada verso il traguardo
-        var bb = ord.map(function (x, i) { var b = el("b", { style: "transform:scaleX(0);background:" + (i ? "var(--o-rosso)" : "var(--o-verde)") }); barre.push([b, Math.min(1, r.tot[x] / vm.traguardo)]); return el("div", { class: "sc-barra" }, [b]); });
-        cont.appendChild(el("div", { class: "sc-rg", style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s;font-size:.8rem" }, [el("span", { text: "Verso " + vm.traguardo })].concat(bb)));
-      }
-      if (p.pCarte == null || p.pDen == null || p.pPrim == null)
-        cont.appendChild(el("div", { class: "sc-detto", style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s;font-weight:700;font-size:.8rem", text: "A pari merito il punto non va a nessuno." }));
-      s._contenuto.appendChild(cont);
-      if (barre.length) setTimeout(function () { barre.forEach(function (x) { x[0].style.transform = "scaleX(" + x[1] + ")"; }); }, 40);
+      var ord = [io, (io + 1) % 3, (io + 2) % 3], p = r.p, per = function (a) { return ord.map(function (x) { return a[x]; }); };
+      var chi = function (x) { var i = ord.indexOf(x); return i < 0 ? null : i; }, sotto = [];
+      if (p.pCarte == null || p.pDen == null || (p.pPrim == null && p.primOk.some(Boolean))) sotto.push(el("div", { text: "A pari merito il punto non va a nessuno." }));
+      var FS = fineSmazzata(el, { nomi: ord.map(function (x) { return x === io && tu ? "Tu" : vm.nomi[x]; }), muto: !tu, traguardo: vm.traguardo, sotto: sotto,
+        tot: per(r.tot), mano: per(r.guad), voci: [
+          { k: "carte", nome: "Carte", v: per(p.carte), vince: chi(p.pCarte) },
+          { k: "denari", nome: "Denari", v: per(p.den), vince: chi(p.pDen) },
+          { k: "sette", nome: "Settebello", v: ord.map(function (x) { return p.sette === x ? "sì" : "—"; }), vince: chi(p.sette) },
+          { k: "prim", nome: "Primiera", v: ord.map(function (x) { return p.primOk[x] ? p.prim[x] : "<small>manca un seme</small>"; }), vince: chi(p.pPrim) },
+          { k: "scope", nome: "Scope", v: per(r.scope), vince: null, punti: per(r.scope) }] });
+      s.classList.add("sc-fs"); s._contenuto.appendChild(FS.nodo);
+      if (!fine) icoVentaglio(el, s);
     }
     var nota = function (txt) { var q = el("p", { class: "modulo-nota", style: "margin:0 0 6px;text-align:center", text: txt }); s._piede.appendChild(q); return q; };
     // chi guarda soltanto (fuori dal torneo) ha la targhetta del core in basso: faccine e uscita sono lì
@@ -3680,6 +3951,7 @@
     }
     S3.m = null; S3.posti = {}; S3.prevMano = 0; S3.prevTav = {};
     nuova(0); aggiorna(); giro();
+    window.__SCOPA3loc = { M: function () { return M; }, aggiorna: aggiorna };   // (per le prove) la partita coi due Bot su questo telefono
   }
 
   // ---------- ONLINE IN TRE: host = posto 0; gli amici i posti 1 e 2; i posti liberi al Bot ----------
@@ -3725,6 +3997,7 @@
       onChiac: function (c) { if (!chOn || !M || M.st.fase !== "gioco" || !CHI.valido("scopa", c)) return; chiac3(C, 0, c); if (rete) rete.inviaVeloce({ t: "chiac", k: 0, id: "host", c: c }); },
       onMossa: function (id, presa) { if (M) passo(0, id, presa); },
       onAvanti: function () { if (!chiuso && M && M.st.fase === "fineround") { M.prossimoRound(); bcast(); giro(); } },
+      onConto: function () { if (M && (M.st.fase === "fineround" || M.st.fase === "fine") && M.st.contoVia !== M.st.nMano) { M.st.contoVia = M.st.nMano; bcast(); } },
       onNuova: function () { allaSaletta(); }, onSaletta: function () { allaSaletta(); },
       onQui: function () { sveglia(0); },
       onEsci: esci
@@ -4080,7 +4353,7 @@
       "Nel tuo turno giochi una carta: se ha lo <b>stesso valore</b> di una carta sul tavolo la <b>prendi</b>. Se non c'è un valore uguale, puoi prendere <b>più carte che sommano</b> al valore della tua.",
       "Se dopo la presa il tavolo resta <b>vuoto</b> fai <b>Scopa</b> (+1 punto), tranne con l'ultima carta.",
       "A fine mazzo le carte rimaste sul tavolo vanno all'ultimo che ha preso. Se a inizio smazzata in tavola ci sono <b>tre o quattro Re</b>, si rimescola.",
-      "Punti a fine smazzata: <b>Carte</b> (chi ne prende di più), <b>Denari</b> (più carte di denari), <b>Settebello</b> (il 7 di denari), <b>Primiera</b> (serve almeno una carta per seme), più le <b>Scope</b>. Vince chi arriva per primo ai <b>punti scelti</b> (di solito " + TARGET + "; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
+      "Punti a fine smazzata: <b>Carte</b> (chi ne prende di più), <b>Denari</b> (più carte di denari), <b>Settebello</b> (il 7 di denari), <b>Primiera</b> (la carta migliore di ogni seme: chi non ha <b>almeno una carta per seme</b> non può vincerla), più le <b>Scope</b>. Vince chi arriva per primo ai <b>punti scelti</b> (di solito " + TARGET + "; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
       "<b>In tre</b>: si gioca a giro e il mazzo basta per quattro giri da tre carte. Carte, Denari e Primiera vanno a chi ne ha di più <b>da solo</b> (a pari merito il punto non va a nessuno); vince chi arriva per primo ai punti, da solo in testa.",
       "Modalità: <b>contro il Bot</b> (Facile/Medio/Difficile), <b>in tre contro due Bot</b>, oppure <b>online</b>, ognuno dal suo telefono, in due o in tre (i posti liberi li fa il Bot). Durante la partita, col tasto <b>💬</b> mandi faccine e frasi.",
       "Online hai <b>30 secondi</b> per giocare la carta (negli ultimi 10 li vedi scorrere): poi la gioca il <b>Bot</b> per te. Se salti due turni di fila continua lui, finché non tocchi lo schermo.",
@@ -4573,7 +4846,7 @@
 
   // aiuti condivisi (usati anche dallo Scopone): carte e logica di presa
   window.SGCarte = {
-    creaMazzo: creaMazzo, catture: catture, primiera: primiera, trova: trova,
+    creaMazzo: creaMazzo, catture: catture, primiera: primiera, tuttiSemi: tuttiSemi, vincePrimiera: vincePrimiera, trova: trova,
     cartaEl: cartaEl, dorsoEl: dorsoEl, manina: manina, posto: posto, assicuraStile: assicuraStile,
     mazzo: mazzo, larghezza: larghezza, ASP_CARTA: ASP_CARTA,
     validaSet: validaSet, prefisso: prefisso, PRIM: PRIM,
@@ -4583,7 +4856,7 @@
     // 🟣 il tavolo piatto (Scopa a coppie)
     fineSmazzata: fineSmazzata, icoVentaglio: icoVentaglio, piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, mettiTav: mettiTav, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
-    sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
+    sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, scostaMazzo: scostaMazzo, contoMano: contoMano, fermaConto: fermaConto,
     orologioTurno: orologioTurno, segnoTempo: segnoTempo,   // ⏱️ i 30 secondi per giocare la carta, online
     TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,
     // i punti da raggiungere (anche Scopa 2 vs 2 e Scopone)

@@ -130,9 +130,9 @@
     var scopeA = st.scope[0] + st.scope[2], scopeB = st.scope[1] + st.scope[3];
     var pCarte = carteA > carteB ? 0 : carteB > carteA ? 1 : null;
     var pDen = denA > denB ? 0 : denB > denA ? 1 : null;
-    var pPrim = primA > primB ? 0 : primB > primA ? 1 : null;
+    var pPrim = C().vincePrimiera([A, B]);   // (la regola comune: almeno una carta per seme)
     function pts(tm) { return (tm === 0 ? scopeA : scopeB) + (pCarte === tm ? 1 : 0) + (pDen === tm ? 1 : 0) + (sette === tm ? 1 : 0) + (pPrim === tm ? 1 : 0); }
-    return { carte: [carteA, carteB], den: [denA, denB], sette: sette, prim: [primA, primB],
+    return { carte: [carteA, carteB], den: [denA, denB], sette: sette, prim: [primA, primB], primOk: [C().tuttiSemi(A), C().tuttiSemi(B)],
       pCarte: pCarte, pDen: pDen, pPrim: pPrim, scope: [scopeA, scopeB], scopeSeat: st.scope.slice(), punti: [pts(0), pts(1)] };
   }
 
@@ -255,7 +255,7 @@
         return o.join(", ");
       };
       ultimo = {
-        carte: [pr.carte[m], pr.carte[a]], den: [pr.den[m], pr.den[a]], prim: [pr.prim[m], pr.prim[a]],
+        carte: [pr.carte[m], pr.carte[a]], den: [pr.den[m], pr.den[a]], prim: [pr.prim[m], pr.prim[a]], primOk: pr.primOk ? [pr.primOk[m], pr.primOk[a]] : null,
         scope: [pr.scope[m], pr.scope[a]], punti: [pr.punti[m], pr.punti[a]], tot: [pr.tot[m], pr.tot[a]],
         scopeChi: [chi(m), chi(a)],
         vis: pr.vis ? [pr.vis[m], pr.vis[a]] : null, sc: pr.sc ? [pr.sc[m], pr.sc[a]] : null,
@@ -810,6 +810,7 @@
   }
   function aggiornaPiatto2(t, Cl, vm, nuovo) {
     var el = t.el, K = C(), G = mont.G, io = vm.io;
+    K.fermaConto(mont.box);
     var mioTurno = !vm.spett && (vm.turno === io && vm.fase === "gioco" && !vm.presa);
     // ---- il punteggio in alto (i nomi interi: se non ci stanno, prima si rimpicciolisce, poi via il traguardo) ----
     var tr = " <span class='tenue' style='font-weight:600'>(" + K.testoTraguardo(vm.traguardo) + ")</span>";
@@ -858,6 +859,7 @@
     var ultima = !vm.mazzoN && vm.fase === "gioco";
     var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + numS(vm.mazzoN) + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
     if (mont.mzTxt !== mzTxt) { mont.mzTxt = mzTxt; mont.mazzino.innerHTML = mzTxt; mont.mazzino.className = "sc-mazzino" + (ultima ? " ultima" : ""); }
+    K.scostaMazzo(mont.mazzino, mont.noiMu);
     var tocca0 = vm.spett && vm.turno === io && vm.fase === "gioco" && !vm.presa;
     var tTxt = vm.spett ? "Tocca a " + String(vm.nomi[io] || "").slice(0, 12) : "Tocca a te!";
     if (mont.tocca.textContent !== tTxt) mont.tocca.textContent = tTxt;
@@ -988,7 +990,7 @@
     if (memo.conto && memo.conto.k === k) { if (vm.contoVia) memo.conto.ctrl.veloce(); return !memo.conto.ctrl.finito(); }
     if (!(K.piatto && K.piatto() && K.contoMano && r && r.vis && mont && mont.piatto && document.body.contains(mont.box))) { memo.contoFatto = k; return false; }
     var sq = vm.squadre || { mia: ["Noi"], altra: ["Loro"] };
-    function lato(i, nome) { return { nome: nome, n: r.carte[i], d: r.vis[i].d, p: r.vis[i].p, ok: true, pt: r.prim[i], sc: r.sc ? r.sc[i] : null, scope: r.scope[i] || 0 }; }
+    function lato(i, nome) { return { nome: nome, n: r.carte[i], d: r.vis[i].d, p: r.vis[i].p, ok: !(r.primOk && !r.primOk[i]), pt: r.prim[i], sc: r.sc ? r.sc[i] : null, scope: r.scope[i] || 0 }; }
     function chi(x) { return x === "mia" ? 0 : x === "altra" ? 1 : null; }
     var D = { lati: [lato(0, vm.spett ? sq.mia.filter(Boolean).join(" e ") : "Noi"), lato(1, vm.spett ? sq.altra.filter(Boolean).join(" e ") : "Loro")],
       pC: chi(r.pCarte), pD: chi(r.pDen), pS: chi(r.sette), pP: chi(r.pPrim), extra: [] };
@@ -1023,7 +1025,7 @@
       else if (cb.multi || vm.spett) titolo = "Vincono " + nomiSq(vm.vincitoreMio ? sq.mia : sq.altra) + "!";   // (chi guarda: coi nomi)
       else titolo = vm.vincitoreMio ? "Avete vinto!" : "Hanno vinto gli altri";
     }
-    var s = t.schermata({ icona: vm.fase === "fine" ? "🏆" : "🧮", titolo: titolo, sotto: "Scopa 2 vs 2",
+    var s = t.schermata({ icona: vm.fase !== "fine" ? "🧮" : vm.punti.mia === vm.punti.altra ? "🤝" : vm.vincitoreMio || cb.multi || vm.spett ? "🏆" : "😮", titolo: titolo, sotto: "Scopa 2 vs 2",
       indietro: vm.fase === "fine" ? null : function () { t.conferma(cb.guarda ? "Smetti di guardare?" : "Uscire dalla partita?", null, "Esci", function () { cb.onEsci(); }); } });
     s.classList.add("s2-fissa");   // (alta come lo schermo: «⏩ Avanti» e i tasti di fine sempre a vista)
     var nRiga = 0;
@@ -1053,7 +1055,7 @@
           { k: "carte", nome: "Carte", v: [r.carte[0], r.carte[1]], vince: lato2(r.pCarte) },
           { k: "denari", nome: "Denari", v: [r.den[0], r.den[1]], vince: lato2(r.pDen) },
           { k: "sette", nome: "Settebello", v: [r.sette === "mia" ? "sì" : "—", r.sette === "altra" ? "sì" : "—"], vince: lato2(r.sette) },
-          { k: "prim", nome: "Primiera", v: [r.prim[0], r.prim[1]], vince: lato2(r.pPrim) },
+          { k: "prim", nome: "Primiera", v: [0, 1].map(function (i) { return r.primOk && !r.primOk[i] ? "<small>manca un seme</small>" : r.prim[i]; }), vince: lato2(r.pPrim) },
           { k: "scope", nome: "Scope", v: vSc, vince: null, punti: vSc }] });
       s.classList.add("sc-fs"); s._contenuto.appendChild(memo.fs.nodo);
       if (vm.fase !== "fine") C().icoVentaglio(el, s);
@@ -1686,7 +1688,7 @@
       "Si gioca a turno alternando le squadre: <b>tu, un avversario, il tuo compagno, l'altro avversario</b>.",
       "Come la Scopa normale: tre carte in mano a testa, quattro sul tavolo, si <b>pesca</b> tre a testa quando le mani finiscono, fino a esaurire il mazzo.",
       "Prendi con una carta di <b>valore uguale</b> (se c'è) oppure con una <b>somma</b>. Svuoti il tavolo? <b>Scopa</b> (+1), tranne con l'ultima carta.",
-      "Punti a fine mano, sommando i due compagni: <b>Carte, Denari, Settebello, Primiera</b> e le <b>Scope</b>. Vince la squadra che arriva per prima ai <b>punti scelti</b> (di solito " + TARGET + "; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
+      "Punti a fine mano, sommando i due compagni: <b>Carte, Denari, Settebello, Primiera</b> (alla coppia serve <b>almeno una carta per seme</b>) e le <b>Scope</b>. Vince la squadra che arriva per prima ai <b>punti scelti</b> (di solito " + TARGET + "; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
       "A fine mano <b>🏅 Il migliore in campo</b>: in ogni coppia la medaglia va a chi ha portato di più (scope e settebello contano di più; a pari, niente medaglia).",
       "Modalità: <b>contro i Bot</b> (tu + 3 Bot) oppure <b>online</b> (ognuno dal suo telefono; i posti liberi li giocano i Bot). Nel <b>torneo sullo stesso telefono</b> giocano fino a 4 di voi passandovi il telefono.",
       "Online, a fine mano <b>⏩ Avanti</b>: se lo tocca più di metà di chi gioca si riparte subito, se no c'è il conto alla rovescia.",

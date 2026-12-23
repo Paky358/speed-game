@@ -35,12 +35,18 @@ Corretti solo difetti di come si vede:
   scende un poco. Il fumetto dell'avversario di destra non copre più il suo gettone.
 - **Scopa in tre**: i nomi in testa alla tabella finale stanno sopra i loro numeri (prima erano spostati a sinistra).
 
-## Da decidere (proposte, 22 dic 2026)
-- Nella Scopa in tre la carta parte al primo tocco, nelle altre al secondo (il primo la alza e fa vedere cosa prende): farla uguale?
-- La Scopa in tre ha ancora il tavolo verde di prima e la tabella semplice, senza il conto a passi: portarla al tavolo viola delle altre?
-- Scopa in tre, «Pareggio!» con la coppa anche per chi è ultimo: meglio «Pareggio tra Peppe e Gina».
-- Primiera: nella Scopa a chi manca un seme non vale; nella Scopa a coppie e nello Scopone sì. Da rendere uguale?
-
+## Primiera, Scopa in tre e pareggi (23 dic 2026, approvati dal proprietario tramite il Cervello)
+- **PRIMIERA, UNA REGOLA SOLA** per Scopa in due, in tre, 2 vs 2 e Scopone: ci vuole **almeno una carta per ogni seme**. A chi ne manca uno
+  (nelle coppie: alla coppia) non va, anche se la sua somma è più alta; la prende chi ha tutti i semi; se non li ha nessuno, o a pari
+  valore, non va a nessuno. Perché: è la regola più diffusa in Italia (la primiera è «una carta per seme»: https://www.pagat.com/it/fishing/scopone.html ,
+  https://www.pinkblog.it/2017/12/31/come-si-gioca-a-scopone-regole-consigli ). Prima nel 2 vs 2 e nello Scopone contava solo la somma.
+  Nel conto e nel riepilogo si legge «manca un seme». Com'è fatto: `vincePrimiera` in js/games/scopa.js, usata da tutti: mai un conto a parte.
+- **SCOPA IN TRE COME LE ALTRE**: panno viola e sponda di noce, i due avversari ai lati (gli stessi posti del 2 vs 2) ognuno col suo mazzetto,
+  la carta che parte al secondo tocco, il conto a passi con tre mazzetti e il riepilogo a riquadri con tre colonne (io verde, poi rosso e
+  azzurro). Tempi (`TEMPI`) e misure delle altre, niente ingrandito. Il tavolo verde di prima resta solo dietro l'interruttore `TAVOLO_PIATTO`.
+- **PAREGGI**: in tre «Pareggio tra Peppe e Gina» (o «tra te e Gina»; tutti pari: «Pareggio tra tutti e tre!» 🤝). La coppa 🏆 la vede solo
+  chi è tra i primi (e chi guarda), gli altri 😮, in tutte le versioni; in due e a coppie il pareggio è di tutti: «Pareggio!» 🤝.
+- **Il conto non resta sul tavolo nuovo**: se la mano dopo comincia mentre su un telefono rimasto indietro il conto corre ancora, si toglie (`fermaConto`).
 
 ## Studio della classificata, 22 dic: da decidere
 
@@ -181,7 +187,7 @@ I conti: `D:/SG-scopa-classificata/` (una mano: `mano.js`, `mano.txt`, `punti-ma
 - **Il Bot al posto di chi esce** (2 vs 2, Scopone): entra subito, bravura media, e chi esce può tornare al suo posto col link (provato). La coppia però è cambiata a metà.
 - **Pareggi**: «Una mano» può finire pari; a punti, se si arriva pari oltre il traguardo, si gioca un'altra mano.
 - **Punti da raggiungere**: li sceglie chi apre (una mano, 7, 11, 21 o da 1 a 99): in classificata deve essere uno solo.
-- **Primiera**: nella Scopa chi non ha un seme non la vince, nel 2 vs 2 e nello Scopone conta solo la somma: due regole diverse per una classifica sola.
+- **Primiera**: dal 23 dic la regola è una sola in tutti i modi (almeno una carta per seme).
 - **Chi ospita tiene la partita sul suo telefono**: se ricarica torna in circa un secondo (provato), se sparisce in 2 la partita si ferma.
 - **Il conto a fine mano** dura circa 20 secondi e chi vince o perde lo vede solo lì: bello con gli amici, lungo se ripetuto con sconosciuti.
 - **Messaggi e reazioni**: con sconosciuti servono solo frasi pronte.

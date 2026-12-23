@@ -13,14 +13,14 @@
   "use strict";
   var W = window, A = COPIONE.aiuti, T = A.T, no = A.no;
 
-  function alTavolo3(w) { return !!(w && w.document.querySelector(".sc-mensola1") && w.document.querySelectorAll(".sc-targa4").length === 2); }
+  function alTavolo3(w) { return !!(w && w.document.querySelector(".sc-mensola") && w.document.querySelectorAll(".sc-targa4").length === 2); }
   // gioca la prima carta (o la presa verde) quando tocca a lui, per "ms" millisecondi
   async function giocaPer(nomi, ms) {
     var fino = Date.now() + ms;
     while (Date.now() < fino) {
       nomi.forEach(function (n) {
         var w = W.finestra(n); if (!w) return;
-        var mens = w.document.querySelector(".sc-mensola1.tuo"); if (!mens) return;
+        var mens = w.document.querySelector(".sc-mensola.tuo"); if (!mens) return;
         var verde = w.document.querySelector(".sc-carta.cap");
         if (verde) { verde.click(); return; }
         var c = mens.querySelector(".sc-carta:not(.inviata):not(.sel)"); if (c) c.click();
@@ -28,7 +28,7 @@
       await W.dorme(350);
     }
   }
-  function manoDi(w) { return w ? w.document.querySelectorAll(".sc-mensola1 .sc-mano-riga .sc-carta").length : -1; }
+  function manoDi(w) { return w ? w.document.querySelectorAll(".sc-mensola .sc-mano-riga .sc-carta").length : -1; }
 
   COPIONE.aggiungi("c21", { nome: "Scopa in tre online: telefono spento (gioca il Bot), riacceso (riprende), chi arriva tardi, misure, host che ricarica", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0 });
@@ -81,7 +81,7 @@
     // una sola persona con «Tocca a te» (quella di turno nella foto) e la partita va avanti
     var vPrima = W.vmDi(C) || {};
     P = await W.ricarica("Paky");
-    function tuoi() { return ["Paky", "Giulia", "Luca"].filter(function (n) { return W.finestra(n).document.querySelector(".sc-mensola1.tuo"); }); }
+    function tuoi() { return ["Paky", "Giulia", "Luca"].filter(function (n) { return W.finestra(n).document.querySelector(".sc-mensola.tuo"); }); }
     var okR = await W.aspetta(function () {
       var v = W.vmDi(C) || {};
       return v.fase === "gioco" && alTavolo3(P) && alTavolo3(G) && alTavolo3(L) && manoDi(G) === v.nCarte[1] && manoDi(L) === v.nCarte[2] && manoDi(P) === v.nCarte[0] && tuoi().length <= 1;

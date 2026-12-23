@@ -418,7 +418,7 @@
     if (!await W.aspetta(function () { return P.document.querySelectorAll(".sl-av:not(.sl-vuoto)").length >= 3; }, 9000)) no("i tre non sono nella saletta a tre");
     if (!await W.aspetta(function () { return W.clicca(P, /Comincia/); }, 4000)) no("non trovo «Comincia»");
     var B = await W.apriTel("Bea", { hash: "gioco=scopa&stanza=" + C + "&guarda=1", x: 555, g1imp: true });
-    var alTavolo3 = function (w) { return !!(w.document.querySelector(".sc-mensola1") && w.document.querySelectorAll(".sc-targa4").length === 2); };
+    var alTavolo3 = function (w) { return !!(w.document.querySelector(".sc-mensola") && w.document.querySelectorAll(".sc-targa4").length === 2); };
     if (!await W.aspetta(function () { return alTavolo3(B) && /👀/.test((B.document.querySelector(".sc-punti1") || {}).textContent || ""); }, 9000)) no("Bea non vede il tavolo a tre («" + T(B).slice(0, 80) + "»)");
     await W.dorme(800);
     if (B.document.querySelectorAll(".sc-mano-riga .sc-carta").length) no("Bea vede le carte in mano di qualcuno");
