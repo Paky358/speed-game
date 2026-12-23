@@ -8,7 +8,7 @@
   icona: "📺",
   eventi: [
     // la TV italiana
-    { anno: 1955, titolo: "Mike Bongiorno conduce il primo «Lascia o raddoppia?»", fatto: "Il sabato sera i cinema si svuotano: tutti a vedere il quiz." },
+    { anno: 1955, titolo: "Mike Bongiorno conduce il primo «Lascia o raddoppia?»", fatto: "Nelle sere del quiz i cinema si svuotano: tutti davanti alla TV." },
     { anno: 1957, titolo: "Va in onda il primo «Carosello»", fatto: "Pubblicità in forma di scenette: «e dopo Carosello tutti a nanna»." },
     { anno: 1963, titolo: "Calimero compare per la prima volta in TV", fatto: "Il pulcino nero che si lamenta «è un'ingiustizia però!»." },
     { anno: 1970, titolo: "Debutta il quiz «Rischiatutto»", fatto: "Mike Bongiorno con la valletta Sabina Ciuffini e le cabine dei concorrenti." },
@@ -22,7 +22,7 @@
     { anno: 1988, titolo: "Debutta «Striscia la notizia»", fatto: "Il telegiornale satirico di Antonio Ricci, con il Gabibbo che arriva poco dopo." },
     { anno: 1990, titolo: "Debutta «Paperissima»", fatto: "Le papere e gli errori della TV fanno ridere l'Italia." },
     { anno: 1991, titolo: "Debutta «Non è la Rai»", fatto: "Il programma pieno di ragazze che cantano in playback." },
-    { anno: 1995, titolo: "Debutta «Superquark»", fatto: "Piero Angela allunga il suo programma di scienza: diventa un appuntamento d'estate." },
+    { anno: 1995, titolo: "Debutta «Superquark»", fatto: "Piero Angela allunga il suo programma di scienza: col tempo sarà un appuntamento d'estate." },
     { anno: 1996, titolo: "Va in onda la prima puntata di «Un posto al sole»", fatto: "La soap napoletana di Palazzo Palladini non si ferma più." },
     { anno: 1996, titolo: "Debutta «Uomini e donne»", fatto: "Maria De Filippi nel pomeriggio di Canale 5: all'inizio si parla d'amore e di coppie, tronisti e corteggiatori arrivano più tardi." },
     { anno: 1997, titolo: "Debutta «Le Iene»", fatto: "Conduttori vestiti di nero e scherzi ai vip." },
@@ -111,7 +111,7 @@
     { anno: 1978, titolo: "Debutta in Giappone «Capitan Harlock»", fatto: "Il cartone del pirata dello spazio con la sua nave Arcadia." },
     { anno: 1979, titolo: "Debutta in Giappone «Lady Oscar»", fatto: "Il cartone della ragazza capitano delle guardie alla corte di Maria Antonietta." },
     { anno: 1979, titolo: "Debutta in Giappone la serie più famosa di «Doraemon»", fatto: "Il gatto robot venuto dal futuro con la tasca magica." },
-    { anno: 1981, titolo: "Debutta la serie TV dei «Puffi»", fatto: "I piccoli esseri blu, Grande Puffo e il perfido Gargamella." },
+    { anno: 1981, titolo: "Debutta la serie americana dei «Puffi», quella famosa in tutto il mondo", fatto: "I piccoli esseri blu, Grande Puffo e il perfido Gargamella." },
     { anno: 1983, titolo: "Debutta in Giappone «Holly e Benji»", fatto: "Il cartone dei campi di calcio infiniti e dei tiri che durano un episodio intero." },
     { anno: 1986, titolo: "Debutta in Giappone il cartone di «Dragon Ball»", fatto: "Goku e la ricerca delle sette sfere del drago." },
     { anno: 1992, titolo: "Debutta in Giappone «Sailor Moon»", fatto: "Il cartone di Bunny e delle guerriere che combattono in nome della luna." },

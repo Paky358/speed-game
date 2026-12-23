@@ -9,6 +9,35 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 744,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: controllate anche le carte storiche",
+    descrizione: [
+      "Dopo le nuove, abbiamo ricontrollato una per una anche le 1.896 carte che c'erano già: un solo anno da correggere.",
+      "27 carte ora sono più chiare. Ne abbiamo tolte 12, quasi tutte antiche e con una data solo stimata."
+    ]
+  },
+  {
+    v: 743,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: coppie rilette",
+    descrizione: [
+      "Abbiamo riletto le 1.080 coppie nuove con gli occhi di chi gioca: via 51 troppo uguali o poco conosciute.",
+      "15 coppie sono passate nel tema giusto. In tutto ora sono 2.784."
+    ]
+  },
+  {
+    v: 742,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: nomi interi e icone al loro posto",
+    descrizione: [
+      "I nomi lunghi si leggono interi anche sul telefono piccolo: all'asta, negli scambi, nella classifica delle rose, nei quadretti della giornata e quando segni.",
+      "Quando esce «GOL!», l'annuncio non gli finisce più sopra.",
+      "In tanti, la corona e il bordo non coprono più il nome di chi ha tanti bonus.",
+      "Nei premi della giornata i gettoni sono tornati rotondi, e la mano di «SOLO FALLO!» è quella nuova."
+    ]
+  },
+  {
     v: 741,
     data: "23 dicembre 2026",
     titolo: "📜 La Linea del Tempo: date ricontrollate",

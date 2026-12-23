@@ -45,7 +45,7 @@ Il proprietario, dal Cervello: «Mi piacciono questi miglioramenti che vuoi appo
   - il tasto compare nel foglio solo a chi è ultimo in classifica, dal secondo round;
   - se gli ultimi sono più d'uno, a ognuno balle diverse; se sono tutti pari, a nessuno;
   - chi lo tocca riceve 2 balle pronte (la scelta finisce nel campo e si può anche cambiare). Vale come una balla sua, a punti pieni, e nessuno lo sa;
-  - le balle sono quelle della redazione per quella notizia: ogni notizia (1.125), ogni domanda sugli amici (140) e ogni Balla Finale (205) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
+  - le balle sono quelle della redazione per quella notizia: ogni notizia (1.122), ogni domanda sugli amici (140) e ogni Balla Finale (205) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
   - le balle date a chi ha toccato il tasto (la scelta e quella scartata) non tornano in tavola come balle della redazione. Se nessuno lo tocca restano alla redazione;
   - online le balle partono solo quando si tocca il tasto, solo per quel telefono (`aiuto` → messaggio privato). Nella foto c'è solo chi può chiedere l'aiuto (`o.aiuto`).
 - Restano **NO**: la foto della serata da mandare e i punti alla redazione.
@@ -65,6 +65,11 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - I motivi di scarto più comuni: la risposta si indovina dalla frase, la sanno in tanti, la vera si riconosce dalla forma, le fonti danno versioni diverse.
 - Prova `ballaN3` in `migliora/balla.js`: chi ha già visto tutte le prime 733 notizie ne trova una nuova.
 - Risultato: 495 scritte, 392 tenute, 103 scartate; il gioco passa da 733 a 1.125 notizie. Gli Ig Nobel sono già 21 solo fra le nuove: basta così, altri temi.
+- Terzo controllo (notte del 23 dic): 388 notizie rilette da un aiutante nuovo aprendo la pagina della fonte (le altre 4 avevano già avuto la seconda fonte): 376 giuste, 12 corrette in un dettaglio, nessuna tolta. La fonte di ognuna è in `D:/SG-balla-frasi/terzo/esiti/`.
+
+## 🔎 Le notizie vecchie ricontrollate (notte tra il 23 e il 24 dicembre 2026, dal Cervello)
+- Le 733 notizie di prima del 23 dic riverificate aprendo la pagina della fonte (esiti in `D:/SG-balla-frasi/terzo/esiti/`, file 3-* e 4-*). Tutte e 733: 619 giuste, 111 corrette, 3 tolte (falsi miti: il miele delle tombe egizie, il bradipo e i delfini, il cuore del gamberetto).
+- Gli errori tipici delle vecchie: frasi troppo assolute («l'unico», «sempre», «il primo»), numeri non più veri, balle della redazione che erano vere.
 
 ## 🔥 Le Balle Finali nuove del 23 dicembre 2026 (dal Cervello)
 - Da 114 a 205: 196 scritte in due giri, 91 tenute, 105 scartate. Istruzioni e fonti: `D:/SG-balla-frasi/ISTRUZIONI-FINALE.md`, `controlla-finale.js`, `inserisci-finale.js` (le fonti sono anche nei dati, sopra ogni notizia).
