@@ -3252,6 +3252,15 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     ids.forEach(function (id) { var ch = ui.chip[id]; if (ch.classList.contains("stretto") !== st) { ch.classList.toggle("stretto", st); ch._fk = ""; } });
     ids.forEach(function (id) { fitChip(ui.chip[id]); });
   }
+  // esce dal suo posto? (23 dic 2026) il nome si misura al decimo di punto: con un punto in più il telefono metteva già i puntini («Frisbee Pigro…»)
+  function esce(e, ch) {
+    if (e.scrollWidth > e.clientWidth + 1) return true;
+    if (e !== ch._n) return false;
+    try {
+      var r = document.createRange(), c = getComputedStyle(e); r.selectNodeContents(e);
+      return r.getBoundingClientRect().width > e.getBoundingClientRect().width - (parseFloat(c.paddingLeft) || 0) - (parseFloat(c.paddingRight) || 0) + 0.05;
+    } catch (x) { return false; }
+  }
   function fitChip(ch) {
     if (!ch || !ch._v) return;
     var w = ch.clientWidth, k = (ch._n ? ch._n.textContent : "") + "|" + ch._v.textContent + "|" + (ch._t ? ch._t.textContent : "") + "|" + w + "|" + ch.className;
@@ -3261,10 +3270,10 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       var e = x[0]; if (!e) return;
       e.style.fontSize = "";
       if (e === ch._n) { e.classList.remove("due"); e.style.height = ""; }
-      if (e.scrollWidth <= e.clientWidth + 1) return;
+      if (!esce(e, ch)) return;
       var s = parseFloat(getComputedStyle(e).fontSize) || 14;
-      while (s > x[1] && e.scrollWidth > e.clientWidth + 1) { s -= 0.5; e.style.fontSize = s + "px"; }
-      if (e === ch._n && e.scrollWidth > e.clientWidth + 1) {   // (23 dic 2026: il nome lunghissimo si tagliava a metà lettera: su due righe nella stessa altezza, i numeri non si spostano)
+      while (s > x[1] && esce(e, ch)) { s -= 0.5; e.style.fontSize = s + "px"; }
+      if (e === ch._n && esce(e, ch)) {   // (23 dic 2026: il nome lunghissimo si tagliava a metà lettera: su due righe nella stessa altezza, i numeri non si spostano)
         var h = e.offsetHeight; e.classList.add("due"); e.style.height = h + "px"; e.style.fontSize = "9px";
         if (e.scrollHeight > h + 1) e.style.fontSize = "8px";
       }
