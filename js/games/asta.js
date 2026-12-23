@@ -1176,7 +1176,7 @@
     ".st-premio{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 10px;margin:7px 0;}",
     ".st-premio .ic{font-size:1.8rem;width:38px;text-align:center;flex:none;}.st-premio .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2;}",
     ".st-premio .tx b{font-size:.86rem;font-weight:900;color:#ffc247;}.st-premio .chi{font-size:.95rem;font-weight:900;}.st-premio .d{font-size:.76rem;font-weight:700;color:#a6acc8;}",
-    ".st-premio .fc{display:flex;flex:none;}.st-premio .fc img{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid;margin-left:-8px;}",
+    ".st-premio .fc{display:flex;flex:none;}.st-premio .fc img{width:40px;height:40px;max-width:none;flex:none;box-sizing:border-box;border-radius:50%;background:#151a2e;border:3px solid;margin-left:-8px;}",
     ".st-premi-tasti{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;}",
     ".st-bar-meteo{flex:none;font-size:1rem;margin-left:4px;}",
     ".st-tv{position:absolute;z-index:4;left:6px;right:6px;bottom:6px;display:flex;align-items:stretch;min-height:68px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:0;transform:translateY(115%);transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .3s;pointer-events:none;}",
@@ -4401,12 +4401,12 @@
     var n = persone.length;
     S.perPag = PER_PAGINA; S.pagine = Math.ceil(n / S.perPag); S.pagina = 0; S.sq = {}; S.tutte = false;
     S.carte = el("div", { class: "st-gr-carte" + (n === 1 ? " uno" : n <= 2 ? " due" : "") }, persone.map(function (p) {
-      var palN = el("span"), nota = el("small"), slot = postiCampo(el), campo = el("div", { class: "st-sq-campo" }, slot.map(function (s) { return s.nodo; }));
+      var palN = el("span"), nota = el("small"), nomeB = el("b", { text: p.nome }), slot = postiCampo(el), campo = el("div", { class: "st-sq-campo" }, slot.map(function (s) { return s.nodo; }));
       var nodo = el("div", { class: "st-sq" }, [
         el("div", { class: "st-sq-testa" }, [ imgAv(el, "st-sq-faccia", cfgDi(p.nome, p.omino)),   // (🖼️ in foto: la squadra si ridisegna a ogni offerta)
-          el("div", { class: "st-sq-nomi" }, [ el("b", { text: p.nome }), nota ]), el("div", { class: "st-sq-pal" }, [ palN ]) ]),
+          el("div", { class: "st-sq-nomi" }, [ nomeB, nota ]), el("div", { class: "st-sq-pal" }, [ palN ]) ]),
         campo ]);
-      S.sq[p.id] = { nodo: nodo, nota: nota, palN: palN, campo: campo, slot: slot, k: "" };
+      S.sq[p.id] = { nodo: nodo, nota: nota, nomeB: nomeB, palN: palN, campo: campo, slot: slot, k: "" };
       return nodo;
     }));
     S.pagN = el("div", { class: "st-campo-nome" });
@@ -4432,6 +4432,16 @@
     mostraPagina(S, tutte ? 0 : Math.min(S.pagina || 0, S.pagine - 1), persone);
     return true;
   }
+  // 🔤 (23 dic 2026, il ripasso della notte) un nome lungo che non ci sta si scrive un filo più piccolo, mai sotto «min»: prima «Mariagiovan…» anche in
+  // due, con mezza riga libera. La riga resta alta uguale (niente si sposta) e i nomi che ci stanno non cambiano
+  function nomeStretto(n, min) {
+    if (!n || !n.clientWidth) return;
+    n.style.fontSize = n.style.lineHeight = n.style.letterSpacing = "";
+    var ci = n.clientWidth, ne = n.scrollWidth; if (ne <= ci) return;
+    var c = getComputedStyle(n), f = parseFloat(c.fontSize) || 13, pd = (parseFloat(c.paddingLeft) || 0) + (parseFloat(c.paddingRight) || 0);   // (pd: sul maxischermo il posto tenuto per le etichette)
+    n.style.lineHeight = (parseFloat(c.lineHeight) || f * 1.15) + "px"; n.style.fontSize = Math.max(min || 9, Math.floor(f * (ci - pd - 0.5) / (ne - pd) * 10) / 10) + "px";
+    if (n.scrollWidth > n.clientWidth) n.style.letterSpacing = "-.03em";
+  }
   function disponiGriglia(S, soloNuovi) {   // i posti di ogni campetto che si vede, sul campetto misurato (soloNuovi: cambiando pagina solo quelli mai sistemati: gli altri hanno ancora i loro posti)
     for (var k in S.sq) { var q = S.sq[k]; if (q.nodo.style.display !== "none" && !(soloNuovi && q.disposto)) { q.disposto = true; disponiCampo(q.campo, q.slot.map(function (s) { return s.nodo; })); nomiTarghe(q.slot, true); } }
   }
@@ -4441,8 +4451,9 @@
     persone.forEach(function (p, i) { var q = S.sq[p.id]; if (!q) return; var su = Math.floor(i / (S.perPag || PER_PAGINA)) === pg; if ((q.nodo.style.display !== "none") !== su) q.nodo.style.display = su ? "" : "none"; });
     var da = pg * (S.perPag || PER_PAGINA) + 1, a = Math.min(persone.length, da + (S.perPag || PER_PAGINA) - 1);
     S.pagN.textContent = "Squadre " + (da === a ? da : da + "–" + a) + " di " + persone.length;
-    if (S.carte && document.body.contains(S.carte)) disponiGriglia(S, true);
+    if (S.carte && document.body.contains(S.carte)) { disponiGriglia(S, true); nomiSquadre(S); }
   }
+  function nomiSquadre(S) { for (var k in S.sq) { var q = S.sq[k], lw = q.nomeB && q.nomeB.clientWidth; if (lw && q.nomeW !== lw) { q.nomeW = lw; nomeStretto(q.nomeB, 9); } } }   // (solo quando cambia lo spazio)
   function giraPagina(S, dir) {
     var d = S.ultimiDati; if (!d || S.pagine < 2) return;
     mostraPagina(S, (S.pagina + dir + S.pagine) % S.pagine, d.persone);
@@ -4455,6 +4466,7 @@
     if (S.ultimiDati && S.ultimiDati.persone && formaGriglia(S, S.ultimiDati.persone)) { S.rap = null; }   // 🖥️ (la finestra è cambiata: le squadre si ridispongono e i campetti si rimisurano)
     var c = null; for (var id in S.sq) if (S.sq[id].nodo.style.display !== "none") { c = S.sq[id].campo; break; }
     var w = c ? c.clientWidth : 0, h = c ? c.clientHeight : 0; if (!w || !h) return;
+    nomiSquadre(S);
     var mg = 2 * Math.round(Math.max(22, Math.min(w * 0.23, h * 0.19, 84)) / 2);
     // ⚽ (26 nov 2026) le 4 file alla stessa distanza devono starci (disponiCampo): se no maglie più piccole; sotto i 22 px il campetto basso,
     // dove il posto vuoto è solo il cerchio, alto come una fila
@@ -4531,6 +4543,7 @@
     if (capo && !S.corto && !(d.io != null && capo.id === d.io) && S.chi.scrollWidth > S.chi.clientWidth) S.chi.textContent = "di " + capo.nome;   // (23 dic 2026: «offerta di Aquila Curiosona» finiva coi puntini)
     if (capo && S.corto && !(d.io != null && capo.id === d.io) && S.chi.scrollWidth > S.chi.clientWidth) S.chi.textContent = "di " + String(capo.nome).split(/[\s_.\-]+/)[0];   // (con le tre etichette: «di Volpe», intero)
     if (capo && S.corto && !(d.io != null && capo.id === d.io) && S.chi.scrollWidth > S.chi.clientWidth) S.chi.textContent = String(capo.nome).split(/[\s_.\-]+/)[0];   // (non ci sta nemmeno così: «Martina», senza il «di»)
+    nomeStretto(S.chi, 8); nomeStretto(S.nome, 16);   // (23 dic 2026: con le tre etichette «Mariagiovanna», e «Milinkovic-Savic V.»: un filo più piccoli, interi)
     aggiornaPubblico(S, d);
     d.persone.forEach(function (p) { var q = S.pers[p.id]; if (q && q.pal && p.id === d.leader && q.pal.textContent !== String(d.prezzo)) q.pal.textContent = d.prezzo; });   // in panchina il cartellino col prezzo
     // la pagina delle squadre va da sola dove c'è chi ha appena offerto (con le frecce si guardano le altre)
@@ -5125,6 +5138,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (FX_EMO[e] || FX_RE.test(e) || e === "📤" || e === "🔗") return; var n = F.MAPPA[e];
       FX_EMO[e] = n; FX_NUOVE[e] = 1; l.push(e + "\uFE0F?"); if (!FX_FORMA[n]) FX_FORMA[n] = F.FORMA[n];
     });
+    FX_EMO["🦵"] = "piede"; FX_NUOVE["🦵"] = 1; l.push("🦵\uFE0F?");   // 🦵 (23 dic 2026) la gamba gialla del telefono nei salvataggi sulla linea: lo scarpino che calcia
     FX_RE = new RegExp(FX_RE.source.replace(/\)$/, "|" + l.join("|") + ")"));
   })();
   function fxForma(n, u) {   // le regole della casella
@@ -6174,7 +6188,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         form ]);
       form.appendChild(el("div", { class: "cr-tot" }, OVR.on ? [ el("b", { text: numFanta(mediaR) }), el("small", { text: "⭐ media" }) ] : [ el("b", { text: String(r.totale) }), el("small", { text: "💰 totale" }) ]));   // (il proprietario: niente riga, il numero in alto, accanto all'attaccante)
       var posto = el("div", { class: "cr-v0", text: "?", style: "left:" + x + "px;top:" + y + "px;width:" + cw + "px;height:" + rh + "px" });
-      tela.appendChild(posto); tela.appendChild(nodo);
+      tela.appendChild(posto); tela.appendChild(nodo); nomeStretto(nodo.querySelector(".cr-t b"), 9);
       return { nodo: nodo, posto: posto, riga: riga, ultima: k === n - 1, figs: [].slice.call(form.querySelectorAll("img")) };
     });
     var k = 0;
@@ -6433,25 +6447,32 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🔤 (22 dic 2026) i nomi dei quadretti INTERI: in 4 a 360 punti «Dodo Volante» diventava «Dodo Vol…» (i nomi a caso degli ospiti sono quasi tutti
   // così lunghi). Quello che non ci sta si scrive più piccolo, mai sotto i 9 punti (come nelle pagelle); la riga resta alta uguale, così i voti non si spostano
   function nomiInteri(tab) {
-    var l = [].slice.call(tab.querySelectorAll(".st-gio-nome")); l.forEach(function (n) { n.style.fontSize = n.style.lineHeight = n.style.letterSpacing = n.style.maxWidth = ""; });
+    var l = [].slice.call(tab.querySelectorAll(".st-gio-nome")); l.forEach(function (n) { n.style.fontSize = n.style.lineHeight = n.style.letterSpacing = n.style.maxWidth = n.style.textOverflow = n.style.overflow = ""; });
     l.map(function (n) { var c = getComputedStyle(n); return { n: n, ci: n.clientWidth, ne: n.scrollWidth, f: parseFloat(c.fontSize) || 14, h: n.clientHeight - (parseFloat(c.paddingBottom) || 0) }; }).forEach(function (x) {
       if (!x.ci || x.ne <= x.ci) return;
       x.n.style.fontSize = Math.max(9, Math.floor(x.f * (x.ci - 0.5) / x.ne * 10) / 10) + "px"; x.n.style.lineHeight = x.h + "px";
       // (23 dic 2026) a 9 punti non basta ancora («Ricky_NoPa…»): le lettere un filo più vicine e il nome fin quasi al bordo del riquadro
-      if (x.n.scrollWidth > x.n.clientWidth) { x.n.style.maxWidth = "calc(100% + 3px)"; x.n.style.letterSpacing = "-.03em"; if (x.n.scrollWidth > x.n.clientWidth) x.n.style.letterSpacing = "-.06em"; }
+      if (x.n.scrollWidth > x.n.clientWidth) { x.n.style.maxWidth = "calc(100% + 3px)"; x.n.style.letterSpacing = "-.03em"; var r = document.createRange(), pa = x.n.parentNode; r.selectNodeContents(x.n); var largo = function () { return r.getBoundingClientRect().width > pa.clientWidth + 1.5; };
+        if (largo()) x.n.style.letterSpacing = "-.06em"; for (var f = 8.7; f > 7.7 && largo(); f -= 0.3) x.n.style.fontSize = f + "px"; if (!largo()) { x.n.style.textOverflow = "clip"; x.n.style.overflow = "visible"; } }   // (23 dic: «Mariagiovanna_B» in 4, l'ultima lettera finiva sul bordo)
     });
   }
+  // (23 dic 2026) in 8 «36,5 🔒 ⚽» andava a capo e il nome saliva sotto la corona, tagliato dal bordo: lì il numero dei punti si fa un filo più piccolo
   function evAdatta(ev) {
     var ri = ev && ev.closest ? ev.closest(".st-gio-riga") : null; if (!ev || !ri || !ri.clientHeight) return;
+    var pt = ri.querySelector(".st-gio-pt"), nm = ri.querySelector(".st-gio-nome"); if (pt) pt.style.fontSize = "";
+    evMisura(ev, ri);
+    if (pt && nm && nm.getBoundingClientRect().top < ri.getBoundingClientRect().top + (ri.closest(".st-gio-tab.basso") ? 5 : 2)) { pt.style.fontSize = Math.floor((parseFloat(getComputedStyle(pt).fontSize) || 16) * 8.4) / 10 + "px"; evMisura(ev, ri); }
+  }
+  function evMisura(ev, ri) {
     var l = [].slice.call(ev.children), prima = null;
     l.forEach(function (x) { x.classList.toggle("rip", !!prima && prima.innerHTML === x.innerHTML); prima = x; });   // (lo stesso simbolo di quello prima)
     ev.style.fontSize = ""; ri.style.removeProperty("--ovr"); ri.style.removeProperty("--ova");
     if (!l.length) return;
-    var f0 = parseFloat(getComputedStyle(ev).fontSize) || 13, buono = -1, ptA = ri.querySelector(".st-gio-pt") || ri, nmA = ri.querySelector(".st-gio-nome") || ri;
+    var f0 = parseFloat(getComputedStyle(ev).fontSize) || 13, buono = -1, alto = false, ptA = ri.querySelector(".st-gio-pt") || ri, nmA = ri.querySelector(".st-gio-nome") || ri;
     for (var i = 0; i < EV_PASSI.length; i++) {
       var p = EV_PASSI[i]; ri.style.setProperty("--ovr", p[0] + "em"); ri.style.setProperty("--ova", p[1] + "em"); ev.style.fontSize = p[2] ? Math.max(8, f0 - p[2]) + "px" : "";
       var rb = ri.getBoundingClientRect(), lb = l[l.length - 1].getBoundingClientRect(), zn = ev.parentNode && ev.parentNode.querySelector(".st-gio-zona"), zb = zn && zn.offsetParent ? zn.getBoundingClientRect() : null;   // (nella Zona Cesarini sotto c'è anche cosa serve)
-      if (lb.bottom <= rb.bottom - 1 && lb.right <= rb.right - 1 && nmA.getBoundingClientRect().top >= rb.top - 1 && (!zb || !zb.height || zb.bottom <= rb.bottom - 1)) { if (buono < 0) buono = i; if (i > 4) break; if (lb.top < l[0].getBoundingClientRect().top + 4 && lb.top < ptA.getBoundingClientRect().bottom - 4) { buono = i; break; } }   // 📐 (21 dic 2026) meglio tutto su una riga, se basta stringere il ventaglio senza rimpicciolire; se no su due, come prima
+      if (lb.bottom <= rb.bottom - 1 && lb.right <= rb.right - 1 && nmA.getBoundingClientRect().top >= rb.top - 1 && (!zb || !zb.height || zb.bottom <= rb.bottom - 1)) { if (buono < 0) { buono = i; alto = nmA.getBoundingClientRect().top < rb.top + (ri.closest(".st-gio-tab.basso") ? 5 : 2); } if (i > 4 && !alto) break; if (lb.top < l[0].getBoundingClientRect().top + 4 && lb.top < ptA.getBoundingClientRect().bottom - 4) { buono = i; break; } }   // 📐 (21 dic 2026) meglio tutto su una riga, se basta stringere il ventaglio senza rimpicciolire; se no su due, come prima (23 dic 2026: ma se su due il nome sale contro il bordo, sotto la corona, si rimpiccioliscono)
     }
     if (buono >= 0 && buono !== i) { var pB = EV_PASSI[buono]; ri.style.setProperty("--ovr", pB[0] + "em"); ri.style.setProperty("--ova", pB[1] + "em"); ev.style.fontSize = pB[2] ? Math.max(8, f0 - pB[2]) + "px" : ""; }
   }
@@ -6633,7 +6654,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return R.gk != null && primi.length === 1 && p != null && w.id !== p && R.gr[p] ? R.gr[p].r.nome : "";
   }
   // la barra sopra il campo: il minuto e la partita del momento (o una scritta)
-  function orologio(R, m, proprio) { if (!proprio) { m = Math.max(m, R.minMax || 0); R.minMax = m; } R.barMin.textContent = minTxt(m); if (R.lineaF && !proprio) R.lineaF.style.transform = "scaleX(" + Math.min(1, m / 95).toFixed(3) + ")"; }   // (proprio: il gol della giornata, che torna indietro apposta)
+  function orologio(R, m, proprio) { if (!proprio) { m = Math.max(m, R.minMax || 0); R.minMax = m; } var mt = minTxt(m), largo = mt.length !== R.barMin.textContent.length; R.barMin.textContent = mt; if (largo) strettaBarra(R); if (R.lineaF && !proprio) R.lineaF.style.transform = "scaleX(" + Math.min(1, m / 95).toFixed(3) + ")"; }   // (proprio: il gol della giornata, che torna indietro apposta; largo: «90'+3» prende più posto di «81'» e le squadre si rimisurano, 23 dic 2026)
   // ⏱️ nella Zona Cesarini il minuto corre fino a quello del momento (76', 77', 78'…), come un cronometro (passi del piano: uguale su tutti)
   function orologioCorre(R, m) {
     var da = Math.round(R.minMax || 0), a = Math.round(m);
@@ -6681,7 +6702,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function strettaBarra(R) {
     var x = R.barNomi; if (!x || !x[0].parentNode) return;
     var nA = x[0], nB = x[1], P = x[2];
-    function fuori() { return nA.scrollWidth > nA.clientWidth + 1 || nB.scrollWidth > nB.clientWidth + 1; }
+    function esce(n) { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.getBoundingClientRect().width + 0.2; }   // (23 dic 2026: al decimo di punto: «COMO» ci stava per mezzo punto in meno e si leggeva «CO… 1-1 TORI…»)
+    function fuori() { return esce(nA) || esce(nB); }
     if (fuori()) { nA.textContent = sigla(P.c); nB.textContent = sigla(P.f); }
     ["img", ".st-bar-meteo"].forEach(function (sel) { if (fuori()) [].forEach.call(R.barIn.querySelectorAll(sel), function (i) { i.style.display = "none"; }); });
   }
@@ -6710,6 +6732,15 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     m.appendChild(tx); m.style.top = pos + "%";
     if (R.gufoBasso && pos > 50) { var hB = R.azBox.clientHeight, mh = m.offsetHeight, lim = hB - R.gufoBasso - 8 - mh / 2; if (hB * pos / 100 > lim) m.style.top = Math.round(Math.max(mh / 2 + 4, lim)) + "px"; }
     if (R.gufoAlto && pos < 50) { var hA = R.azBox.clientHeight, ma = m.offsetHeight, da = R.gufoAlto + 6 + ma / 2; if (hA * pos / 100 < da) m.style.top = Math.round(da) + "px"; }   // 🦉 (la scritta in alto scende sotto il conto)   // 🦉 (la scritta in basso sale sopra il tasto del gufo)
+    // 🥅 (23 dic 2026) il riquadro alto quattro righe (rigore segnato, «Porta inviolata persa») copriva mezzo «GOL!»: si sposta di quel poco che basta
+    var sb = R.az && R.az.scrBox;
+    if (sb && Date.now() - sb[2] < 300) {
+      var hS = R.azBox.clientHeight, meta = m.offsetHeight / 2, cy = m.offsetTop, su = sb[0] - 7 - meta, giu = sb[1] + 7 + meta;
+      if (cy + meta > sb[0] - 5 && cy - meta < sb[1] + 5) {
+        var okSu = su - meta >= Math.max(20, R.gufoAlto ? R.gufoAlto + 6 : 0), okGiu = giu + meta <= hS - 6 - (R.gufoBasso || 0);
+        if (okSu && (!okGiu || cy - su <= giu - cy)) m.style.top = Math.round(su) + "px"; else if (okGiu) m.style.top = Math.round(giu) + "px";
+      }
+    }
     m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
   }
   function viaAvviso(R) { R.msg.classList.remove("on"); if (R.tv) R.tv.classList.remove("on"); }
@@ -6729,7 +6760,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         d.sotto ? el("span", { class: "st-tv-sotto", text: d.sotto }) : null, d.ris ? el("span", { class: "st-tv-ris", text: d.ris }) : null, d.altri ? el("span", { class: "st-tv-altri", text: d.altri }) : null ]),
       el("div", { class: "st-tv-dx" }, [ el("img", { src: d.faccia || "", alt: "", style: "border-color:" + (d.pc || "#ffe066") }), el("span", { text: "di " + d.chi, style: "color:" + (d.pc || "#ffe066") }) ]),
       R.tvPt ]);
-    R.azBox.appendChild(R.tv); void R.tv.offsetWidth; R.tv.classList.add("on");
+    R.azBox.appendChild(R.tv); void R.tv.offsetWidth;
+    // 🔤 (23 dic 2026) «di Mariagiov…»: se il nome non ci sta il suo lato si allarga un poco e la scritta si stringe, mai i puntini
+    var dx = R.tv.querySelector(".st-tv-dx"), di = dx.querySelector("span"), nmT = R.tv.querySelector(".st-tv-nome"), kD;
+    if (di.scrollHeight > di.clientHeight + 1) {
+      dx.style.flexBasis = "88px"; di.style.maxWidth = "84px";
+      for (kD = 9.5; kD >= 8.5 && di.scrollHeight > di.clientHeight + 1; kD -= 0.5) di.style.fontSize = kD + "px";
+      nomeStretto(nmT, 12);
+    }
+    nomeStretto(R.tv.querySelector(".st-tv-tit"), 8.5);   // («GOL SU RIGORE · FROSINONE»)
+    R.tv.classList.add("on");
   }
   function voloPunti(R, da, g, testo, meno) {   // i punti volano dalla banda al quadretto di chi li prende (solo transform e opacity)
     if (!g || !g.nodo || !da || !document.body.contains(g.nodo) || !R.radice) return;
@@ -11799,7 +11839,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           var ySopra = pb3.y0 - 12 - fz * 0.25, ySotto = pb3.y1 + 12 + fz * 0.8, okSopra = ySopra - fz * 0.8 > BARRA_GIU + 4, okSotto = ySotto + fz * 0.25 < h - 4;
           yS = vrs(sc) > 0 ? (okSopra ? ySopra : ySotto) : (okSotto ? ySotto : ySopra);
         }
-        scritta(s.testo, w / 2, yS, fz, s.col);
+        scritta(s.testo, w / 2, yS, fz, s.col); A.scrBox = [yS - fz / z * 0.8, yS + fz / z * 0.25, Date.now()];   // (dove sta: il riquadro le sta alla larga, avvisoCampo)
       });
     }
     // 🏟️ LO STADIO VIVO (6 nov 2026, foto 6) e 🌦️ IL METEO (foto 9) e 🎬 LA RETE DEL REPLAY (foto 8): tutto su questo canvas, solo DOPO il gol
@@ -15601,7 +15641,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // (v680) i nomi interi: solo quello che non ci sta («Milinkovic-Savic», «Carlos Augusto» a 360) si stringe un poco, mai tagliato di netto; e nella testata
     // prima di accorciare il nome di un amico va via la parola «tratta…» (resta il simbolo)
     [].forEach.call(M.rose.querySelectorAll(".mc-nm"), function (n) { n.style.fontSize = ""; var w = n.clientWidth, s = n.scrollWidth; if (w && s > w + 0.5) n.style.fontSize = Math.max(0.66, Math.floor(w / (s + 1) * 100) / 100) + "em"; });
-    [].forEach.call(M.rose.querySelectorAll(".mc-rosa-t"), function (x) { var b = x.querySelector("b"); x.classList.remove("corta"); if (b && b.scrollWidth > b.clientWidth + 1) x.classList.add("corta"); });
+    [].forEach.call(M.rose.querySelectorAll(".mc-rosa-t"), function (x) { var b = x.querySelector("b"); x.classList.remove("corta"); if (b && b.scrollWidth > b.clientWidth + 1) x.classList.add("corta"); nomeStretto(b, 10); });   // (23 dic 2026: «Mariagiova…» un filo più piccolo, intero)
   }
   function disegnaPartite(M) {   // ⚽ le partite della giornata (con 3 giornate una alla volta), così si sa contro chi gioca chi si vuole prendere
     var el = M.t.el, cp = (M.vm.scambi || {}).coppie || M.vm.coppie || null;
