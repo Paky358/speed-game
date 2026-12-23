@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 727,
+    data: "23 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: 170 notizie nuove",
+    descrizione: [
+      "170 notizie incredibili ma vere in più: ora sono 903, su animali, storia, Italia, scienza, mondo, spettacolo, sport e invenzioni.",
+      "Ognuna è stata controllata due volte, da chi non l'aveva scritta.",
+      "Le notizie che non avete ancora visto escono per prime."
+    ]
+  },
+  {
     v: 726,
     data: "23 dicembre 2026",
     titolo: "💡 Il Quiz supera le 8.000 domande",
