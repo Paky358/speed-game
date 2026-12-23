@@ -2157,7 +2157,11 @@
       })));
       zBanco.appendChild(podio);
       // (23 dic 2026) i nomi lunghi sempre interi, mai coi puntini
-      var pod = podio; [0, 400].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(pod.querySelectorAll(".nm"), function (n) { SGCuore.nomeIntero(n); }); }, ms); });
+      var pod = podio; [0, 400].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(pod.querySelectorAll(".nm"), function (n) { SGCuore.nomeIntero(n); });
+        // (24 dic 2026) in tanti la classifica arriva fino al fumetto del banco, che copriva l'ultimo titolo: lì il fumetto non c'è
+        var fu = zBanco.querySelector(".bjr-fum"), rf = fu && fu.getBoundingClientRect();
+        if (rf && rf.width && [].some.call(pod.querySelectorAll(".bj-titoli span, .bj-pr"), function (x) { var r = x.getBoundingClientRect(); return r.bottom > rf.top && r.top < rf.bottom && r.right > rf.left && r.left < rf.right; })) fu.style.visibility = "hidden";
+      }, ms); });
     }
     function disegnaBanco() { disegnaScena(); }
     function disegnaTavolata() { disegnaScena(); }
