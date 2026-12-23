@@ -3919,7 +3919,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       // 🎡 (27 nov 2026, il proprietario: «toglierei anche il tasto Gira, che senso ha? È ovvio che bisogna girarla») niente tasto Gira né
       // scritte: la ruota si «sveglia» (luce che pulsa) e si gira col dito. Sotto, in una riga sola: le vocali (se si possono comprare) e «Risolvi».
       var pc = vm.puo && vm.puo.compra;
-      if (!vm.cons) stato((chi || "") + "Le consonanti sono finite: " + (pc ? "compra una vocale o risolvi" : "risolvi"), "aiuto");
+      if (!vm.cons) stato((chi ? chi + "le" : "Le") + " consonanti sono finite: " + (pc ? "compra una vocale o risolvi" : "risolvi"), "aiuto");
       else if (sl) stato("Tocca ancora la " + sl + " per comprarla (" + fmtN(COSTO_VOCALE) + ")", "aiuto");
       var rG = [ btn("risolvi corto", "💡 Risolvi", function () { cb.onAzione("risolvi"); }) ];
       if (ui.flat && pc) rG.unshift(ui.kb.vocEl);
