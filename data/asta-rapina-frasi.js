@@ -3731,7 +3731,7 @@ window.SG_ASTA_MONDI.rapina = {
   pesante: "inseguimento", cura: "identikit",
   inc: { arma: "nascondiglio", comp: "mente" },
   duello: { tipo: "volo", nome: "L'ultimo volo", e: "✈️", corsa: "fuga", scaletta: "travestimento" },
-  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
+  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"chiude":0.65,"libero":0.25,"folla":8,"saleFolla":0.047,"peso":{"pochi":{"mente":1.6,"travestimento":0.49,"fuga":1.33,"nascondiglio":0.97},"medi":{"mente":1.5,"travestimento":0.64,"fuga":0.93,"nascondiglio":1.12},"tanti":{"mente":1.25,"travestimento":0.54,"fuga":1.41,"nascondiglio":1.04}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     posto: { mente: "🧠 Mente", travestimento: "🎭 Travestimento", fuga: "🚗 Fuga", nascondiglio: "🏚️ Nascondiglio" },
     spiega: { caveau: "La notte del colpo: le menti aprono il caveau.", indagine: "Il commissario mette insieme gli indizi: tocca alle menti.",
