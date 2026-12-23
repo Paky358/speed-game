@@ -56,10 +56,16 @@
     var e2 = await I3.passo("esito", 30000); if (!e2) no("niente fine della mano 2 (" + I3.vm().passo + ")");
     await W.dorme(4500);
     var P = W.finestra("Paky");
+    // (23 dic 2026) i telefoni finti dicono «sì» da soli a ogni conferma, ogni 100 ms (telefoni-finti.js): si contendevano il tasto con questa
+    // prova, che ogni tanto (2 volte su 6) arrivava seconda e diceva NO a partita già chiusa bene. Qui il «sì» da solo si ferma: lo tocca la prova
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;   // (pulisci() del copione lo fa ripartire)
     if (!W.clicca(P, /Basta così/, "button")) no("Paky non trova «Basta così»");
     await W.dorme(500);
+    if (I3.vm().fase !== "gioco") no("la partita si è chiusa senza la conferma");
+    if (!P.document.querySelector(".conferma-sfondo")) no("«Basta così» non chiede la conferma");
     if (!await W.aspetta(function () { return W.clicca(P, /Basta così/, ".btn-rosso"); }, 4000)) no("niente conferma di «Basta così»: " + tx("Paky").slice(-300) + " · " + [].map.call(P.document.querySelectorAll("button"), function (b) { return b.className + ":" + b.textContent; }).filter(function (s) { return /Basta|conferma/.test(s); }).join(" | "));
     var fin = await W.aspetta(function () { var v = I3.vm(); return v.fase === "fine" ? v : null; }, 8000);
+    if (A.riprendiSiDaSolo) A.riprendiSiDaSolo();
     if (!fin) no("dopo «Basta così» la partita non finisce");
     if ((fin.classifica || []).length !== 5) no("in classifica dovevano esserci in 5: " + JSON.stringify(fin.classifica));
     await W.dorme(1500);
