@@ -311,7 +311,8 @@
     n = Math.floor(+n);
     return n >= 1 && n <= 99 ? n : TARGET;
   }
-  function testoTraguardo(n) { if (n == null) n = TARGET; return n ? "a " + n : "una mano"; }
+  function testoTraguardo(n) { if (n == null) n = TARGET; n = numS(n); return n ? "a " + n : "una mano"; }
+  function numS(x) { x = +x; return isFinite(x) ? x : 0; }   // 🔒 (22 dic 2026) i numeri che arrivano dall'online, sempre numeri
   // finita una mano, la partita è chiusa? Con una mano sola sì; altrimenti quando qualcuno arriva ai punti
   // (se arrivano tutti e due a pari punti si gioca un'altra mano)
   function partitaFinita(n, a, b) { return !n || ((a >= n || b >= n) && a !== b); }
@@ -2136,12 +2137,12 @@
     m.mioTurno = mioTurno;
 
     // ---- in alto: punti, mazzo che resta ----
-    var pTxt = (cb.guarda ? "👀 " : "") + "<b>" + esc(corto(vm.nomi.io, 9)) + " " + vm.punti.io + "</b> — " + esc(corto(vm.nomi.opp, 9)) + " " + vm.punti.opp +
+    var pTxt = (cb.guarda ? "👀 " : "") + "<b>" + esc(corto(vm.nomi.io, 9)) + " " + numS(vm.punti.io) + "</b> — " + esc(corto(vm.nomi.opp, 9)) + " " + numS(vm.punti.opp) +
       " <span class='tenue' style='font-weight:600'>(" + testoTraguardo(vm.traguardo) + ")</span>";
     if (m.pTxt !== pTxt) { m.pTxt = pTxt; m.punti.innerHTML = pTxt; }
     var ultima = !vm.mazzoN && (vm.mano.length || vm.oppN);
     if (m.chiac) { var chOn = cb.locale ? !!vm.bot : vm.ch === 1; if (m.chiac.hidden === chOn) m.chiac.hidden = !chOn; }   // 💬 (online: se l'host le ha lasciate accese)
-    var mzTxt = vm.mazzoN ? "<i></i>" + vm.mazzoN : (ultima ? "Ultima mano!" : "<i></i>0");
+    var mzTxt = vm.mazzoN ? "<i></i>" + numS(vm.mazzoN) : (ultima ? "Ultima mano!" : "<i></i>0");
     if (m.mzTxt !== mzTxt) { m.mzTxt = mzTxt; m.mazzino.innerHTML = mzTxt; m.mazzino.className = "sc-mazzino" + (ultima ? " ultima" : ""); m.mazzino.title = vm.mazzoN ? "Carte rimaste nel mazzo" : ""; }
 
     // ---- l'avversario: targa, faccia, fumetto, carte in mano ----
@@ -2163,7 +2164,7 @@
       else if (!vm.presa.mio && vm.bot && numeroDa(chiavePresa) % 2 === 0) fumetto = battuta("prende", chiavePresa);
     } else if (oppTurno) {
       faccia = "pensa";
-      var chiavePensa = chiaveRound + ":" + vm.mazzoN + ":" + vm.oppN + ":" + vm.tavolo.length;
+      var chiavePensa = chiaveRound + ":" + numS(vm.mazzoN) + ":" + vm.oppN + ":" + vm.tavolo.length;
       fumetto = vm.bot && numeroDa(chiavePensa) % 3 === 0 ? battuta("pensa", chiavePensa) : "🤔";
     }
     var cfgAvv = (vm.avatar && vm.avatar.opp) || (window.SGOmino ? SGOmino.casuale(vm.nomi.opp) : null);
@@ -2315,7 +2316,7 @@
     m.mensola.classList.toggle("tuo", suoTurno && !C.inviata);
     var tTxt = cb.guarda ? "Tocca a " + corto(vm.nomi.io, 14) : "Tocca a te!";
     if (m.tocca.textContent !== tTxt) m.tocca.textContent = tTxt;
-    var prTxt = (cb.guarda ? "le carte di " + esc(corto(vm.nomi.io, 14)) + " · prese" : "le tue prese") + " <b>" + vm.preseIo + "</b>" + (vm.settebelloIo ? " · 7💰" : "") + (vm.scopeIo ? " · scope " + vm.scopeIo : "");
+    var prTxt = (cb.guarda ? "le carte di " + esc(corto(vm.nomi.io, 14)) + " · prese" : "le tue prese") + " <b>" + numS(vm.preseIo) + "</b>" + (vm.settebelloIo ? " · 7💰" : "") + (vm.scopeIo ? " · scope " + numS(vm.scopeIo) : "");
     if (m.prTxt !== prTxt) { m.prTxt = prTxt; m.prese.innerHTML = prTxt; }
 
     // ---- aiuto in sovrimpressione sul tavolo (non sposta niente): solo per scegliere la presa ----
@@ -2438,7 +2439,7 @@
     // ---- in alto: il punteggio (i nomi interi: se non ci stanno, prima si rimpicciolisce, poi via il traguardo, poi si accorciano) ----
     m.rigaPunti = function (vm) {   // (anche il conto a fine mano la usa, alla fine, col punteggio nuovo)
       var occhi = cb.guarda ? "👀 " : "", tr = " <span class='tenue' style='font-weight:600'>(" + testoTraguardo(vm.traguardo) + ")</span>";
-      var riga = function (n) { return occhi + "<b>" + esc(n ? corto(vm.nomi.io, n) : vm.nomi.io) + " " + vm.punti.io + "</b> — " + esc(n ? corto(vm.nomi.opp, n) : vm.nomi.opp) + " " + vm.punti.opp; };
+      var riga = function (n) { return occhi + "<b>" + esc(n ? corto(vm.nomi.io, n) : vm.nomi.io) + " " + numS(vm.punti.io) + "</b> — " + esc(n ? corto(vm.nomi.opp, n) : vm.nomi.opp) + " " + numS(vm.punti.opp); };
       adattaRiga(m.punti, [riga(0) + tr, riga(0), riga(10), riga(8), riga(6)]);
     };
     m.rigaPunti(vm);
@@ -2446,7 +2447,7 @@
 
     // ---- la riga sopra la mano: il mazzo che resta (o «Ultima mano») e, quando tocca a te, «Tocca a te!» ----
     var ultima = !vm.mazzoN && (vm.mano.length || vm.oppN);
-    var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + vm.mazzoN + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
+    var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + numS(vm.mazzoN) + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
     if (m.mzTxt !== mzTxt) { m.mzTxt = mzTxt; m.mazzino.innerHTML = mzTxt; m.mazzino.className = "sc-mazzino" + (ultima ? " ultima" : ""); }
     var tTxt = cb.guarda ? "Tocca a " + corto(vm.nomi.io, 12) : "Tocca a te!";
     if (m.tocca.textContent !== tTxt) m.tocca.textContent = tTxt;
@@ -2471,7 +2472,7 @@
       if (!vm.presa.mio && conSette) { faccia = "esulta"; if (vm.bot) fumetto = battuta("settebello", chiavePresa); }
       else if (!vm.presa.mio && vm.bot && numeroDa(chiavePresa) % 2 === 0) fumetto = battuta("prende", chiavePresa);
     } else if (oppTurno) {
-      var chiavePensa = chiaveRound + ":" + vm.mazzoN + ":" + vm.oppN + ":" + vm.tavolo.length;
+      var chiavePensa = chiaveRound + ":" + numS(vm.mazzoN) + ":" + vm.oppN + ":" + vm.tavolo.length;
       fumetto = vm.bot && numeroDa(chiavePensa) % 3 === 0 ? battuta("pensa", chiavePensa) : "🤔";
     }
     if (m.fumTxt !== fumetto) {
@@ -2589,7 +2590,7 @@
     for (var mid in m.mano) if (!viviM[mid]) { m.mano[mid].remove(); delete m.mano[mid]; }
     manoPiatta(ordine, G);
     rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
-    var prTxt = (cb.guarda ? "le carte di " + esc(corto(vm.nomi.io, 14)) + " · prese" : "le tue prese") + " <b>" + vm.preseIo + "</b>" + (vm.settebelloIo ? " · settebello" : "") + (vm.scopeIo ? " · scope " + vm.scopeIo : "");
+    var prTxt = (cb.guarda ? "le carte di " + esc(corto(vm.nomi.io, 14)) + " · prese" : "le tue prese") + " <b>" + numS(vm.preseIo) + "</b>" + (vm.settebelloIo ? " · settebello" : "") + (vm.scopeIo ? " · scope " + numS(vm.scopeIo) : "");
     if (m.prTxt !== prTxt) { m.prTxt = prTxt; m.prese.innerHTML = prTxt; }
 
     // ---- l'aiuto (non sposta niente): solo per scegliere la presa ----
@@ -2684,7 +2685,7 @@
     d.voci.forEach(function (v) {
       var x = [0, 1].map(function (i) {
         var p = v.punti ? v.punti[i] : (v.vince === i ? 1 : 0);
-        return el("span", { class: "fs-x c" + i + (v.vince === i ? " vinto" : ""), html: String(v.v[i]) + (p ? "<em>+" + p + "</em>" : "") });
+        return el("span", { class: "fs-x c" + i + (v.vince === i ? " vinto" : ""), html: (v.v[i] === "<small>manca un seme</small>" ? v.v[i] : esc(v.v[i])) + (p ? "<em>+" + numS(p) + "</em>" : "") });
       });
       var r = el("div", { class: "fs-v k-" + v.k + (v.vince != null ? " su" + v.vince : "") }, [simbolo(v.k), el("span", { class: "fs-n", text: v.nome }), x[0], x[1]]);
       r._x = x; righe.push(r); voci.appendChild(r);
@@ -3301,7 +3302,7 @@
     var ord = [io, (io + 1) % 3, (io + 2) % 3];
     var pTxt = (vm.guarda ? "👀 " : "") + ord.map(function (s) {
       var tu = s === io && !vm.guarda, nome = esc(tu ? "Tu" : corto(vm.nomi[s], 7));
-      return tu ? "<b>" + nome + " " + vm.punti[s] + "</b>" : nome + " " + vm.punti[s];
+      return tu ? "<b>" + nome + " " + numS(vm.punti[s]) + "</b>" : nome + " " + numS(vm.punti[s]);
     }).join(" · ") + " <span class='tenue' style='font-weight:600'>(" + testoTraguardo(vm.traguardo) + ")</span>";
     if (m.pTxt !== pTxt) { m.pTxt = pTxt; m.punti.innerHTML = pTxt; }
     if (m.bCh) { var chOn = cb.locale ? true : vm.ch === 1; if (m.bCh.hidden === chOn) m.bCh.hidden = !chOn; }
@@ -3422,8 +3423,8 @@
     m.mensola.classList.toggle("tuo", suo && !C.inviata);
     var tTxt = vm.guarda ? "Tocca a " + corto(vm.nomi[io], 14) : "Tocca a te!";
     if (m.tocca.textContent !== tTxt) m.tocca.textContent = tTxt;
-    var prTxt = (vm.guarda ? esc(corto(vm.nomi[io], 12)) + " · prese" : "le tue prese") + " <b>" + vm.prese[io] + "</b>" + (vm.sette === io ? " · 7💰" : "") +
-      (vm.scope[io] ? " · scope " + vm.scope[io] : "") + " · " + (vm.mazzoN ? "mazzo " + vm.mazzoN : "<b style='color:var(--n-mini)'>ultimo giro!</b>");
+    var prTxt = (vm.guarda ? esc(corto(vm.nomi[io], 12)) + " · prese" : "le tue prese") + " <b>" + numS(vm.prese[io]) + "</b>" + (vm.sette === io ? " · 7💰" : "") +
+      (vm.scope[io] ? " · scope " + numS(vm.scope[io]) : "") + " · " + (vm.mazzoN ? "mazzo " + numS(vm.mazzoN) : "<b style='color:var(--n-mini)'>ultimo giro!</b>");
     if (m.prTxt !== prTxt) { m.prTxt = prTxt; m.prese.innerHTML = prTxt; }
 
     // ---- la distribuzione quando la mano si riempie (inizio mano e ogni giro) ----
@@ -3447,7 +3448,7 @@
     var s = t.schermata({ icona: fine ? "🏆" : "🧮", titolo: titolo, sotto: "Scopa in tre", indietro: esci });
     if (r) {
       var ord = [io, (io + 1) % 3, (io + 2) % 3], p = r.p, n = 0, cont = el("div", { class: "sc-riep sc3-riep" });
-      var per = function (a) { return ord.map(function (x) { return a[x]; }); };
+      var per = function (a) { return ord.map(function (x) { return numS(a[x]); }); };
       var riga = function (nome, vals, vinc, cls, badge) {
         var celle = ord.map(function (x, i) { var b = badge ? badge[i] : (vinc === x ? "+1" : ""); return el("span", { class: vinc === x ? "vinto" : "", html: vals[i] + (b ? "<span class='sc-piu'>" + b + "</span>" : "") }); });
         cont.appendChild(el("div", { class: "sc-rg" + (cls ? " " + cls : ""), style: "animation-delay:" + (n++ * 0.2).toFixed(2) + "s" }, [el("span", { text: nome })].concat(celle)));
@@ -3456,7 +3457,7 @@
       riga("Carte", per(p.carte), p.pCarte);
       riga("Denari", per(p.den), p.pDen);
       riga("Settebello", ord.map(function (x) { return p.sette === x ? "7💰" : "—"; }), p.sette);
-      riga("Primiera", ord.map(function (x) { return p.primOk[x] ? p.prim[x] : "<span class='manca'>manca seme</span>"; }), p.pPrim);
+      riga("Primiera", ord.map(function (x) { return p.primOk[x] ? numS(p.prim[x]) : "<span class='manca'>manca seme</span>"; }), p.pPrim);
       var sc = per(r.scope);
       riga("Scope", sc, null, "", sc.map(function (x) { return x ? "+" + x : ""; }));
       riga("Punti", per(r.guad).map(function (x) { return "+" + x; }), null);

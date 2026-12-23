@@ -456,7 +456,7 @@
         }).catch(function () { return { righe: righe, tutti: true, io: me, ioPos: null }; });
       });
     }
-    function faccina(x) { return el("span", { class: "am-fac", html: x.omino && window.SGOmino ? SGOmino.svg(x.omino, { busto: true }) : "<span class='am-emo'>" + (x.emoji || "🙂") + "</span>" }); }
+    function faccina(x) { return el("span", { class: "am-fac", html: x.omino && window.SGOmino ? SGOmino.svg(x.omino, { busto: true }) : "<span class='am-emo'>" + (window.SGCuore && SGCuore.emojiSicura ? escA(SGCuore.emojiSicura(x.emoji)) : "🙂") + "</span>" }); }
     function rigaNodo(y, pos, sett) {
       var x = y.x, r = y.r, mia = x.uid === io, med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
       return el("button", { class: "am-riga alb-riga" + (mia ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : ""), "aria-label": (pos ? pos + "° " : "") + x.nome + ", " + numFanta(r.p) + " punti in " + r.n, onclick: function () { vediRecord(r, x, { sett: sett }); } }, [
@@ -18337,9 +18337,22 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       });
     }
     var G = {};   // (i gesti della fase di adesso: un ascoltatore solo sulla scena, le fasi cambiano solo G)
-    scena.addEventListener("pointerdown", function (ev) { if (G.giu) G.giu(ev); }); scena.addEventListener("pointermove", function (ev) { if (G.muovi) G.muovi(ev); }); scena.addEventListener("pointerup", function (ev) { if (G.su) G.su(ev); }); scena.addEventListener("pointercancel", function () { if (G.no) G.no(); });   // (il telefono si è preso il dito: tutto torna al suo posto, mai una carta via per sbaglio)
+    // 📱 (23 dic 2026, l'amico ha un iPhone 15) IL DITO RUBATO: certi iPhone si prendono il dito a metà striscia anche con touch-action:none
+    // («pointercancel», o su iOS 27 niente del tutto) e la carta tornava al suo posto a ogni tentativo. Ora 1) i tocchi sulla scena si fermano (touchstart e
+    // touchmove con preventDefault: qui non c'è niente da scorrere né da premere), così il telefono non li prende; 2) se succede lo stesso si seguono i tocchi
+    // (touchmove) e il gesto vale fin dove è arrivato il dito, da 24 px di lato in su; sotto, tutto torna al suo posto (mai una carta via per sbaglio).
+    var DT = null, ditaSu = 0;
+    function ditoA(x, y) { DT.x = x; DT.y = y; if (G.muovi) G.muovi({ clientX: x, clientY: y }); }
+    function ditoPreso(D) { if (!D || DT !== D) return; DT = null; var dx = D.x - D.x0, dy = D.y - D.y0; if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy)) { if (G.su) G.su({ clientX: D.x, clientY: D.y }, true); } else if (G.no) G.no(); }
+    scena.addEventListener("pointerdown", function (ev) { DT = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY }; if (G.giu) G.giu(ev); });
+    scena.addEventListener("pointermove", function (ev) { if (DT && DT.id === ev.pointerId) ditoA(ev.clientX, ev.clientY); });
+    scena.addEventListener("pointerup", function (ev) { if (!DT || DT.id !== ev.pointerId) return; DT = null; if (G.su) G.su(ev); });
+    scena.addEventListener("pointercancel", function (ev) { var D = DT; if (!D || D.id !== ev.pointerId) return; if (!ditaSu) return ditoPreso(D); (function attesa() { var x = D.x; setTimeout(function () { if (DT !== D) return; if (ditaSu && D.x !== x) attesa(); else ditoPreso(D); }, 400); })(); });   // (coi tocchi ancora vivi si continua a seguirli)
+    scena.addEventListener("touchstart", function (ev) { ditaSu = ev.touches.length; if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+    scena.addEventListener("touchmove", function (ev) { if (ev.cancelable) ev.preventDefault(); var t = ev.touches[0]; if (DT && t && ev.touches.length === 1 && (t.clientX !== DT.x || t.clientY !== DT.y)) ditoA(t.clientX, t.clientY); }, { passive: false });
+    ["touchend", "touchcancel"].forEach(function (n) { scena.addEventListener(n, function (ev) { ditaSu = ev.touches.length; var D = DT; if (D && !ditaSu) setTimeout(function () { ditoPreso(D); }, 30); }); });   // (se il «pointerup» arriva, è già finito lì)
     var pronte = {}, tocco = false;
-    scena.addEventListener("pointerdown", function () { tocco = true; }, true); ["pointerup", "pointercancel"].forEach(function (t) { scena.addEventListener(t, function () { setTimeout(function () { tocco = false; }, 300); }, true); });   // (le figurine delle carte già disegnate: id|metallo|larghezza → canvas; le mini sono la stessa, più piccola)
+    scena.addEventListener("pointerdown", function () { tocco = true; }, true); ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (t) { scena.addEventListener(t, function () { setTimeout(function () { tocco = false; }, 300); }, true); });   // (le figurine delle carte già disegnate: id|metallo|larghezza → canvas; le mini sono la stessa, più piccola)
     // 📱 (22 dic 2026, un amico del proprietario da iPhone: con «Aprili tutti» le figurine non scorrevano «né a destra né a sinistra») certi iPhone
     // hanno un tetto alla memoria dei disegni: oltre, getContext dà null, il disegno della figurina dopo andava in errore e il nastro restava fermo.
     // Ora se ne tengono poche (PK_PRONTE, le altre si liberano subito) e una figurina che non si disegna diventa un cartoncino col nome: si scorre SEMPRE.
@@ -18505,7 +18518,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       G.giu = function (ev) { d = { x: ev.clientX, y: ev.clientY }; try { scena.setPointerCapture(ev.pointerId); } catch (er) {} };
       G.muovi = function (ev) { if (!d) return; var dx = ev.clientX - d.x; disegna(dx); };
       G.no = function () { if (!d) return; d = null; disegna(0); };
-      G.su = function (ev) { if (!d) return; var dx = ev.clientX - d.x; d = null; if (dx < -40) { if (i >= carte.length - 1) return fine(); vai(i + 1); } else if (dx > 40) vai(i - 1); else { disegna(0); if (Math.abs(dx) < 8) { if (i >= carte.length - 1) return fine(); vai(i + 1); } } };
+      G.su = function (ev, preso) { if (!d) return; var dx = ev.clientX - d.x, sg = preso ? 23 : 40; d = null; if (dx < -sg) { if (i >= carte.length - 1) return fine(); vai(i + 1); } else if (dx > sg) vai(i - 1); else { disegna(0); if (Math.abs(dx) < 8) { if (i >= carte.length - 1) return fine(); vai(i + 1); } } };
       piede.appendChild(el("button", { class: "btn", text: "⏩ Vai al riassunto", onclick: fine }));
       function fine() { libVisto(e.t || (albStat().pkUltimo || {}).t); riassunto(carte, true); }
     }

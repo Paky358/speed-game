@@ -1130,7 +1130,7 @@
       else { chiave = "x"; html = ""; }
       var rifai = false;
       if (chiave !== chiaveCentro) { chiaveCentro = chiave; centro.innerHTML = html; rifai = true; }
-      var g = "Giro<br>" + vm.giro + "/" + vm.giri; if (giro.innerHTML !== g) { giro.innerHTML = g; rifai = true; }
+      var g = "Giro<br>" + ((+vm.giro) || 0) + "/" + ((+vm.giri) || 0);   // (22 dic 2026: numeri, sempre) if (giro.innerHTML !== g) { giro.innerHTML = g; rifai = true; }
       if (rifai) { fittaParola(); misura(); }   // (dopo il giro: cambia lo spazio della parola)
       // chi disegna ha gli strumenti e, al posto del campo per scrivere, chi gioca; gli altri vedono chi gioca sotto la lavagna
       var primaPuoi = puoi;
@@ -1232,7 +1232,7 @@
         sopra.appendChild(el("div", { class: "sb-righe", html: righe.length ? righe.join(" · ") : "Nessuno l'ha indovinata 😅" }));
         if (vm.ultimo.lettere) sopra.appendChild(el("div", { class: "sb-righe", html: "🔤 Lettere sulla lavagna: <b style='color:#ff8787'>0 punti</b> a " + esc(nomeDi(vm, vm.disegnatore) === "Tu" ? "te" : nomeDi(vm, vm.disegnatore)) }));
         if (vm.ultimo.prossimo) sopra.appendChild(el("div", { class: "sb-righe", html: "Adesso disegna: <b>" + esc(vm.ultimo.prossimo === io ? "tu!" : vm.ultimo.prossimoNome) + "</b>" }));
-        if (vm.ultimo.nuovoGiro) sopra.appendChild(el("div", { class: "sb-righe", html: "🎨 Ora il giro " + vm.ultimo.nuovoGiro + ": si scelgono le parole!" }));
+        if (vm.ultimo.nuovoGiro) sopra.appendChild(el("div", { class: "sb-righe", html: "🎨 Ora il giro " + ((+vm.ultimo.nuovoGiro) || 0) + ": si scelgono le parole!" }));
       } else sopra.hidden = true;
       // mentre si aspetta (chi disegna sceglie la parola, i punti del turno): le faccine sulla lavagna
       if ((vm.fase === "scelta" && !dis) || (vm.fase === "punti" && vm.ultimo)) { var f = faccine(); if (f) sopra.appendChild(f); }
