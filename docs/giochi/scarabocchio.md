@@ -21,3 +21,9 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
   - Quando compare la parola svelata, «Hai indovinato!», «Per primo!» e «Ci sei quasi!» spariscono. «Ha scritto!» resta dentro la lavagna (`--sb-bordo`). L'ombra della lavagna non scurisce più la prima fila di colori. Nome e punti non si dividono mai su due righe. «I vostri disegni» (non «scarabocchi»). L'immagine salvata usa il carattere dell'app.
   - **Non è un difetto:** con 8 disegni o più la galleria finale scorre (la partita è finita).
   - Nelle prove la parola «matita» fa scattare il controllo degli spoiler: è il nome dello strumento, non la parola.
+
+- **«Alessio disegna» in mezzo al foglio a ogni turno** (23 dic 2026, dopo una partita vera con gli amici). Il proprietario: «è molto più comodo scegliere prima tutti insieme il disegno, però vorrei che appena è il turno di ad esempio Alessio esca sullo schermo di tutti "Alessio disegna" proprio dove è il foglio bianco, così si capisce chi sta disegnando […] Se esce in grande è più comodo.»
+  - Su tutti i telefoni (anche chi guarda), al centro della lavagna: gettone, nome e «disegna»; a chi tocca «Disegni tu!» con la sua parola (al posto di «Tocca a te! Disegna»). Nomi di 16 lettere su una riga (`fittaChi`).
+  - Dura 1,8 s (`INIZIO_MS`) e quanto resta lo dice chi tiene la partita (`vm.avvio`). Il tempo del turno, le lettere scoperte e i 20 s del foglio vuoto partono DOPO: nessuno perde secondi, e i punti non superano mai i secondi del turno. Si può già disegnare: al primo tratto la scritta va via (agli altri dopo almeno 0,8 s, così si legge).
+  - Chi entra o ricarica a turno avviato non la vede (la sua prima foto può essere quella vecchia dell'inizio del turno: serve `avviata`). La scelta delle parole tutti insieme NON è cambiata. Bot non ce ne sono.
+  - Prova sb10 in `migliora/scarabocchio-2.js`; foto con `D:/SG-disegna-controllo/foto-chi.js`.

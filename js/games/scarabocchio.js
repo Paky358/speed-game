@@ -175,6 +175,7 @@
   var BONUS_DIS_MOLTI = 1.5;                                   // da 6 giocatori in su chi disegna prende una volta e mezza la sua parte
   var MEM_USCITE = "sg-scara-uscite", MEM_GIORNI = 30;         // le parole uscite (anche solo proposte) si ricordano 30 giorni sul telefono di chi tiene la partita
   var BONUS_PRIMO = 10;                                        // a chi indovina per primo
+  var INIZIO_MS = 1800;   // (23 dic 2026) «Alessio disegna» sul foglio a inizio turno: il tempo del turno parte dopo
   var SCELTA_MS = 12000, PUNTI_MS = 4000, MAX_CHAT = 40;   // (13 dic 2026: i punti del turno 4 secondi, prima 6; le parole si scelgono tutti insieme a inizio giro)
   var FUOCO = 1.5;                                             // 🔥 la parola difficile vale la metà in più, a chi indovina e a chi disegna (13 dic 2026)
   var ULTIMI_MS = 20000;                                       // quando ha indovinato più di metà del gruppo, restano 20 secondi
@@ -652,10 +653,13 @@
       ".sb-chi{font-size:.84rem;line-height:1.5;opacity:.9;max-width:94%}",
       ".sb-fuoco-bar{font-size:.8em;margin-left:6px;white-space:nowrap}",
       // quando tocca a te: la tua parola in grande per un attimo (solo sul tuo telefono)
-      ".sb-tua{position:absolute;left:50%;top:50%;z-index:7;pointer-events:none;text-align:center;padding:14px 22px;border-radius:20px;background:rgba(21,26,46,.9);color:#fff;",
-        "box-shadow:0 12px 30px rgba(0,0,0,.45);animation:sbTua 1.9s ease forwards;max-width:92%}",
-      ".sb-tua small{display:block;font-size:.95rem;font-weight:800;opacity:.85}.sb-tua b{display:block;font-size:clamp(1.5rem,8vw,2.4rem);font-weight:900;color:#ffe066;text-transform:uppercase;letter-spacing:.04em;line-height:1.1;margin-top:4px}",
-      "@keyframes sbTua{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}12%{transform:translate(-50%,-50%) scale(1.05);opacity:1}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}",
+      // «Alessio disegna» in mezzo al foglio, su tutti i telefoni, a inizio turno (non si tocca: ci si può già disegnare sopra)
+      ".sb-chi-dis{position:absolute;left:50%;top:50%;z-index:7;pointer-events:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5em .8em .6em;border-radius:22px;background:rgba(21,26,46,.94);color:#fff;",
+        "box-shadow:0 12px 30px rgba(0,0,0,.45);font-weight:900;line-height:1.12;white-space:nowrap;transform:translate(-50%,-50%);animation:sbChiDis .3s ease-out;transition:opacity .22s}",
+      ".sb-chi-dis.via{opacity:0}",
+      ".sb-chi-dis .sb-chip-fig{width:2.1em;height:2.1em;margin-bottom:.15em}.sb-chi-dis b{display:block;color:#ffe066}.sb-chi-dis span{display:block}",
+      ".sb-chi-dis small{display:block;font-size:.5em;font-weight:800;opacity:.85;margin-top:.35em}.sb-chi-dis small:empty,.sb-chi-dis b:empty{display:none}",
+      "@keyframes sbChiDis{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}70%{transform:translate(-50%,-50%) scale(1.05);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}",
       ".oro.g-scarabocchio .sb-righe{color:var(--o-testo)}",
       ".oro.g-scarabocchio .sb-righe b{color:var(--o-verde)}",
       ".oro.g-scarabocchio .sb-fig,.oro.g-scarabocchio .sb-chip-fig{background:var(--o-carta-2);box-shadow:inset 0 0 0 1px var(--o-filo)}",
@@ -895,6 +899,7 @@
     cv.addEventListener("pointerdown", function (e) {
       if (!puoi) return;
       e.preventDefault();
+      togliChi();
       nuovoSegno();
       if (scelta.modo === "secchio") {   // secchiello: riempie la zona toccata col colore scelto
         var pt = coord(e), op = { id: mieiId + (++nTr), c: scelta.c, w: 0, f: 1, p: [Math.min(pt[0], LW - 1), Math.min(pt[1], LH - 1)] };
@@ -966,6 +971,7 @@
       lav.style.setProperty("--sb-bordo", Math.max(0, Math.round((lav.clientWidth - cw) / 2)) + "px");   // («🔤 Ha scritto!» sta dentro la lavagna anche quando è più stretta dello schermo)
       cv.width = Math.round(cw * dpr); cv.height = Math.round(cw * dpr * LH / LW);
       mostraTutto();   // basta ricopiare la tela: il disegno non cambia
+      if (cartChi) fittaChi();   // (il foglio ha cambiato misura mentre c'è «… disegna»)
       if (chatGiu) chat.scrollTop = chat.scrollHeight;   // la chat è cambiata di misura (tastiera): resta sull'ultimo messaggio
     }
     // la parola (o le lineette) sempre intera: le scritte si rimpiccioliscono finché ogni parola sta nella riga, al massimo su due righe
@@ -989,11 +995,11 @@
     function smonta() { clearInterval(tSped); clearInterval(tTempo); clearInterval(tMisura); if (ro) ro.disconnect(); if (roChat) roChat.disconnect(); window.removeEventListener("resize", misura); }
 
     // ----- tempo -----
-    var scad = 0, faseOra = null, ultimoTic = -1;
+    var scad = 0, scadMax = 0, faseOra = null, ultimoTic = -1;
     var tTempo = setInterval(function () {
       if (!document.body.contains(scena)) return smonta();   // il core ci ha portati via (la Sala passata a un amico, «Cambia gioco»): niente tic né invii
       if (!scad) return;
-      var r = Math.max(0, Math.ceil((scad - Date.now()) / 1000));
+      var r = Math.max(0, Math.ceil((scad - Date.now()) / 1000)); if (scadMax && r > scadMax) r = scadMax;   // (finché c'è «… disegna» il tempo resta fermo)
       tempo.textContent = "⏱ " + r;
       tempo.classList.toggle("poco", faseOra === "disegno" && r <= 10);
       if (faseOra === "disegno" && r <= 5 && r > 0 && r !== ultimoTic) { ultimoTic = r; FX.tic(); }
@@ -1049,11 +1055,40 @@
       setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2300);
       if (io1) try { navigator.vibrate && navigator.vibrate([30, 60, 50]); } catch (e) {}
     }
-    // tocca a me: la parola che avevo scelto a inizio giro, in grande per un attimo (non si tocca: si può già disegnare)
-    function tuaParola(w, f) {
-      var n = el("div", { class: "sb-tua" }, [el("small", { text: "✏️ Tocca a te! Disegna" + (f ? " · 🔥 +50%" : "") }), el("b", { text: w })]);
-      lav.appendChild(n);
-      setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 1950);
+    // a inizio turno, in mezzo al foglio di tutti: «Alessio disegna»; a chi tocca «Disegni tu!» con la sua parola (23 dic 2026, il
+    // proprietario: «appena è il turno di Alessio esca sullo schermo di tutti "Alessio disegna" proprio dove è il foglio bianco»).
+    // Quanto resta lo dice chi tiene la partita (vm.avvio); va via prima se chi disegna comincia
+    var cartChi = null;
+    function chiDisegna(vm, dis, ms) {
+      togliChi(true);
+      var id = vm.disegnatore, cfg = omini[id] || (window.SGOmino ? SGOmino.casuale(nomeDi(vm, id)) : null), fig = el("div", { class: "sb-chip-fig" });
+      if (cfg && window.SGOmino) fig.innerHTML = SGOmino.svg(cfg, { quadrato: true });
+      var n = el("div", { class: "sb-chi-dis" }, dis ? [fig, el("span", { text: "Disegni tu!" }), el("b", { class: "sb-chi-par" }), el("small", { class: "sb-chi-fuo" })]
+        : [fig, el("b", { text: nomeDi(vm, id) }), el("span", { text: "disegna" })]);
+      cartChi = { n: n, nato: Date.now(), to: setTimeout(function () { togliChi(); }, ms) };
+      lav.appendChild(n); fittaChi();
+    }
+    function parolaChi(w, f) {   // (la parola la sa solo chi disegna: arriva nel suo messaggio privato, un attimo dopo)
+      var b = cartChi && cartChi.n.querySelector(".sb-chi-par"); if (!b || b.textContent === bella(w)) return;
+      b.textContent = bella(w); cartChi.n.querySelector(".sb-chi-fuo").textContent = f ? "🔥 Parola difficile: +50%" : ""; fittaChi();
+    }
+    // la scritta più grande che sta nel foglio, su una riga (anche coi nomi di 16 lettere)
+    function fittaChi() {
+      var W = parseFloat(cv.style.width) || lav.clientWidth || 300, H1 = parseFloat(cv.style.height) || W, f = Math.min(52, W * 0.13, H1 * 0.15);
+      for (; f > 13; f -= 1) { cartChi.n.style.fontSize = f + "px"; if (cartChi.n.offsetWidth <= W * 0.94 && cartChi.n.offsetHeight <= H1 * 0.94) break; }
+    }
+    function togliChi(subito) {
+      var c = cartChi; if (!c) return;
+      cartChi = null; clearTimeout(c.to);
+      if (subito) { if (c.n.parentNode) c.n.parentNode.removeChild(c.n); return; }
+      c.n.classList.add("via"); setTimeout(function () { if (c.n.parentNode) c.n.parentNode.removeChild(c.n); }, 240);
+    }
+    // il primo tratto di chi disegna: la scritta lascia il foglio (dopo che si è fatto in tempo a leggerla)
+    function primoSegno() {
+      if (!cartChi) return;
+      var m = 800 - (Date.now() - cartChi.nato);
+      if (m <= 0) return togliChi();
+      clearTimeout(cartChi.to); cartChi.to = setTimeout(function () { togliChi(); }, m);
     }
     // «🔥 CI SEI QUASI!» in grande sulla lavagna (solo qui: agli altri non arriva niente). Sta nella fascia (in alto o in basso)
     // dove c'è meno disegno, si legge per un secondo e mezzo e non si tocca; il campo per scrivere resta arancione finché riscrivi
@@ -1084,7 +1119,7 @@
     }
 
     // ----- aggiornamento da una "foto" (vm) della partita -----
-    var tuaVista = null, ultimaFase = null, turnoVisto = null, chiaveCentro = "", mioOkPrima = false, mieiPunti = null, chiaveSopra = "", dove = "", notaVista = null, primoVisto = "";
+    var chiVisto = null, ultimaFase = null, turnoVisto = null, chiaveCentro = "", mioOkPrima = false, mieiPunti = null, chiaveSopra = "", dove = "", notaVista = null, primoVisto = "";
     function nomeDi(vm, id) { var p = vm.players.filter(function (x) { return x.id === id; })[0]; return p ? (id === io ? "Tu" : p.nome) : "…"; }
     // a fine turno mi tengo una miniatura del disegno (per la galleria della classifica finale)
     function salvaFoto(vm) {
@@ -1111,6 +1146,8 @@
       }
       // tempo
       scad = (vm.fase === "scelta" || vm.fase === "disegno" || vm.fase === "scelte") ? Date.now() + (vm.rimMs || 0) : 0;
+      scadMax = vm.fase === "disegno" ? +vm.secondi || 0 : 0;
+      if (scad) { var rT = Math.max(0, Math.ceil((scad - Date.now()) / 1000)); tempo.textContent = "⏱ " + (scadMax ? Math.min(scadMax, rT) : rT); }   // (subito: se no per un attimo si leggeva il tempo del turno prima)
       tempo.hidden = !scad;
       var ok = vm.fase === "disegno" && me && me.ok;
       // barra: cosa si vede al centro
@@ -1162,7 +1199,10 @@
       if (inp.placeholder !== ph) inp.placeholder = ph;
       // chi disegna: il promemoria all'inizio del suo turno (una volta per turno)
       if (vm.fase === "disegno" && dis && notaVista !== vm.turno) { notaVista = vm.turno; promemoria(); }
-      if (vm.fase === "disegno" && dis && priv.parola && tuaVista !== vm.turno && avviata) { tuaVista = vm.turno; tuaParola(priv.parola, vm.fuoco); }
+      // la scritta di inizio turno: una volta sola, e solo se c'è ancora il tempo di leggerla (chi arriva a turno avviato non la vede: la sua prima foto può essere quella vecchia, dell'inizio del turno)
+      if (vm.fase !== "disegno") togliChi(true);
+      else if (chiVisto !== vm.turno) { chiVisto = vm.turno; if (vm.avvio > 500 && (avviata || cb.fresca)) { chiDisegna(vm, dis, Math.min(vm.avvio, 4000)); if (dis) try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} } }
+      if (dis && priv.parola) parolaChi(priv.parola, vm.fuoco);
       // «🔤 Ha scritto!»: per chi gioca e non disegna, mentre si disegna (con quanti l'hanno già detto)
       var lt = vm.lett || [], vediL = vm.fase === "disegno" && !dis && !!me && !targa && !!vm.lettServe;
       bLett.hidden = !vediL;
@@ -1256,7 +1296,7 @@
         var da = tr.p.length;
         Array.prototype.push.apply(tr.p, m.p || []);
         disegnaDa(tr, Math.max(0, da - 2), !!tr.f);
-        nuovoPieno(tr);
+        nuovoPieno(tr); primoSegno();
       },
       annulla: function (id) { tratti = tratti.filter(function (tr) { return tr.id !== id; }); ridisegna(); },
       pulisci: function () { tratti = []; ridisegna(); },
@@ -1551,6 +1591,7 @@
       }
       if (H.fase === "disegno" && H.fuoco) o.fuoco = 1;
       if (H.fase === "disegno") {
+        o.avvio = Math.max(0, (H.avvioAl || 0) - Date.now());   // quanto resta la scritta «… disegna»
         o.indizio = maschera(H.parola, H.scoperte);
         o.primo = H.indovinati[0] || null; o.primoK = H.primoK || 0;     // chi ha indovinato per primo (la festa)
         o.lett = (H.lett || []).slice(); o.lettServe = serveLettere();   // «🔤 Ha scritto!»: chi l'ha detto e quanti ne servono
@@ -1574,7 +1615,7 @@
       if (v.fase === "lobby") { chiudiVista(); lobbyScara(t, v, cbH); }
       else if (v.fase === "fine") { chiudiVista(); finale(t, v, cbH); }
       else {
-        if (!vista) { cbH._chiaveFine = null; vista = creaVista(t, IO, cbH); vista.omini(mappaOmini()); }
+        if (!vista) { cbH._chiaveFine = null; cbH.fresca = true; vista = creaVista(t, IO, cbH); vista.omini(mappaOmini()); }
         vista.aggiorna(v, priv());
       }
     }
@@ -1735,7 +1776,7 @@
     // si disegna: il tempo intero, le lettere che si scoprono col tempo, la lavagna vuota troppo a lungo
     // (anche alla ripresa, quando chi disegnava ricomincia con la stessa parola)
     function armaDisegno() {
-      H.fase = "disegno"; H.scadenza = Date.now() + H.secondi * 1000;
+      H.fase = "disegno"; H.avvioAl = Date.now() + INIZIO_MS; H.scadenza = H.avvioAl + H.secondi * 1000;   // (il tempo parte quando la scritta è andata via)
       // col passare del tempo si scoprono alcune lettere (mai tutte)
       var lettere = []; for (var j = 0; j < H.parola.length; j++) if (/[a-zà-ù]/i.test(H.parola[j])) lettere.push(j);
       // (13 dic 2026: la prima al 35% del tempo, prima era al 45%; nelle parole lunghe una in più)
@@ -1744,11 +1785,11 @@
         H.toInd.push(setTimeout(function () {
           var restano = lettere.filter(function (x) { return H.scoperte.indexOf(x) < 0; });
           if (restano.length > 1) { H.scoperte.push(aCaso(restano)); bd(); }
-        }, H.secondi * 1000 * f));
+        }, INIZIO_MS + H.secondi * 1000 * f));
       });
       // chi disegna è distratto? dopo 20 secondi con la lavagna ancora vuota si passa al prossimo
-      H.toInd.push(setTimeout(function () { if (H.fase === "disegno" && !H.disegnato && !H.indovinati.length) fineTurno("vuoto"); }, 20000));
-      H.to = setTimeout(function () { fineTurno("tempo"); }, H.secondi * 1000);
+      H.toInd.push(setTimeout(function () { if (H.fase === "disegno" && !H.disegnato && !H.indovinati.length) fineTurno("vuoto"); }, INIZIO_MS + 20000));
+      H.to = setTimeout(function () { fineTurno("tempo"); }, INIZIO_MS + H.secondi * 1000);
       var tPub = setInterval(function () { if (H.fase !== "disegno") return clearInterval(tPub); guardaArrivati(); }, 2000);
       H.toInd.push(tPub);   // (si ferma con gli altri timer del turno)
     }
@@ -1816,7 +1857,7 @@
     function indovina(p) {
       var primo = H.indovinati.length === 0, veloci = H.scadenza - Date.now() >= H.secondi * 1000 * 0.6;
       H.indovinati.push(p.id);
-      var pts = Math.max(1, Math.ceil((H.scadenza - Date.now()) / 1000));   // tanti punti quanti secondi mancano
+      var pts = Math.max(1, Math.min(H.secondi, Math.ceil((H.scadenza - Date.now()) / 1000)));   // tanti punti quanti secondi mancano
       if (primo) { pts += BONUS_PRIMO; H.primoK = H.turno; }   // chi indovina per primo: +10 (primoK: la festa una volta sola, anche dopo una ripresa)
       if (H.fuoco) pts = Math.round(pts * FUOCO);              // 🔥 parola difficile: la metà in più (e così anche la parte di chi disegna)
       p.punti += pts; H.guad[p.id] = (H.guad[p.id] || 0) + pts;

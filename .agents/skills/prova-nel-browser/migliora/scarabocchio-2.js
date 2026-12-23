@@ -11,6 +11,7 @@
 // sb7: in 6 chi disegna prende una volta e mezza la sua parte (punti / 5 × 1,5).
 // sb9: il bianco vero (29 nov 2026): sfondo nero col secchiello, poi in bianco linea, tondo e secchiello dentro il tondo;
 //      lo vedono uguale chi indovina, chi guarda col link e chi arriva tardi; il pallino del bianco ha il filo grigio e si accende.
+// sb10: «Alessio disegna» a inizio turno sul foglio di tutti (23 dic 2026).
 // sb8: le parole uscite si ricordano: con tutte le facili «uscite ieri» tranne 8, le 3 proposte sono tra quelle 8; dopo la
 //      scelta le 3 proposte sono nella memoria e quelle più vecchie di 30 giorni spariscono.
 (function () {
@@ -118,6 +119,64 @@
         N.push(M[k].join("x") + " lavagna " + Math.round(cv.width) + "x" + Math.round(cv.height));
       }
     } finally { st.parentNode.removeChild(st); f.style.width = "360px"; f.style.height = "740px"; w.dispatchEvent(new w.Event("resize")); }
+    return N.join(" · ");
+  } });
+
+  // sb10 (23 dic 2026): a inizio turno «Alessio disegna» in mezzo al foglio di tutti, «Disegni tu!» con la parola a chi tocca; due turni
+  //      di fila, un nome di 16 lettere; il tempo parte dopo; al primo tratto va via prima; chi arriva a turno avviato non la vede.
+  //      window.__misureSb = { nome: [largo, alto] } cambia le misure dei telefoni, window.__fotoSb(nome) scatta (foto-chi.js)
+  COPIONE.aggiungi("sb10", { nome: "Scarabocchio: «Alessio disegna» sul foglio di tutti a inizio turno (tre turni, nome lungo, chi arriva dopo)", fai: async function () {
+    var LUNGO = "Massimiliano Ros", X = await stanza([LUNGO, "Giulia"]), C = X.C, N = [], M = W.__misureSb || { Paky: [412, 915], Giulia: [360, 640] }, x0 = 0;
+    M[LUNGO] = M[LUNGO] || [360, 640];
+    X.nomi.forEach(function (n) { var f = document.getElementById("tel-" + n); f.style.cssText = "position:absolute;top:0;left:" + x0 + "px;width:" + M[n][0] + "px;height:" + M[n][1] + "px;border:0;background:#000"; x0 += M[n][0] + 8; });
+    async function scatta(k) { if (W.__fotoSb) await W.__fotoSb(k); }
+    function cart(n) { return W.finestra(n).document.querySelector(".sb-chi-dis:not(.via)"); }
+    function tempo(n) { return parseInt((T(W.finestra(n)).match(/⏱\s*(\d+)/) || [])[1], 10); }
+    if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia» nella saletta");
+    var visti = [];
+    async function turno(k, disegnaSubito) {
+      if (!await W.aspetta(function () { return vm(C).fase === "disegno" && visti.indexOf(vm(C).disegnatore) < 0; }, 12000)) no("turno " + k + ": non si disegna (" + vm(C).fase + ")");
+      var v = vm(C), chi = nomeDiId(v.disegnatore, X.nomi), sec = v.secondi; visti.push(v.disegnatore);
+      if (!await W.aspetta(function () { return X.nomi.every(cart); }, 1000)) no("turno " + k + ": la scritta manca a " + X.nomi.filter(function (n) { return !cart(n); }).join(", "));
+      var nato = Date.now(), wd = W.finestra(chi), parola;
+      if (!await W.aspetta(function () { var b = cart(chi) && cart(chi).querySelector(".sb-chi-par"); parola = b && b.textContent; return !!parola; }, 900)) no("turno " + k + ": chi disegna non legge la sua parola nella scritta");
+      if (!disegnaSubito) await W.dorme(350);   // (finita l'entrata)
+      X.nomi.forEach(function (n) {
+        var c = cart(n); if (!c) return no("turno " + k + ": la scritta è già sparita a " + n);
+        var tx = c.textContent.replace(/\s+/g, " "), r = c.getBoundingClientRect(), q = W.finestra(n).document.querySelector(".sb-cv").getBoundingClientRect();
+        if (n === chi ? !/Disegni tu!/.test(tx) : tx !== chi + "disegna") no("turno " + k + ", " + n + " legge «" + tx + "»");
+        if (n !== chi && W.finestra(n).document.body.innerHTML.toLowerCase().indexOf(parola.toLowerCase()) >= 0) no("turno " + k + ": " + n + " può leggere la parola");
+        if (!c.querySelector("svg")) no("nella scritta manca il gettone");
+        if (!disegnaSubito && (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 1 || r.bottom > q.bottom + 1)) no("turno " + k + ", " + n + ": la scritta esce dal foglio");
+        if (tempo(n) !== sec) no("turno " + k + ", " + n + ": durante la scritta il tempo segna " + tempo(n) + " e non " + sec);
+        N.push(n.slice(0, 6) + " " + parseFloat(c.style.fontSize) + "px");
+      });
+      await scatta("turno" + k);
+      if (disegnaSubito) gesto(wd, [[300, 300], [500, 500], [700, 300]]);
+      var altri = X.nomi.filter(function (n) { return n !== chi; });
+      if (!await W.aspetta(function () { return !X.nomi.some(cart); }, 4000)) no("turno " + k + ": la scritta non sparisce");
+      var dur = Date.now() - nato;
+      if (disegnaSubito ? dur > 1500 : dur < 1100 || dur > 2600) if (!W.__fotoSb) no("turno " + k + ": la scritta è durata " + dur + " ms");
+      N.push("turno " + k + " via dopo " + dur + " ms");
+      if (!disegnaSubito) {
+        await W.dorme(300); if (!W.__fotoSb && tempo(altri[0]) < sec - 2) no("turno " + k + ": quando la scritta va via restano già " + tempo(altri[0]) + " secondi su " + sec);
+        N.push("restano " + tempo(altri[0]) + "/" + sec);
+      }
+      return { chi: chi, altri: altri, parola: parola };
+    }
+    await sceglieTutti(X);
+    var t1 = await turno(1, false);
+    // Tom arriva a turno avviato: niente scritta
+    await W.apriTel("Tom", { hash: "gioco=scarabocchio&stanza=" + C, x: x0 });
+    if (!await W.aspetta(function () { return W.finestra("Tom").document.querySelector(".sb-cv"); }, 8000)) no("Tom non entra");
+    await W.dorme(700); if (cart("Tom")) no("chi arriva a turno avviato vede la scritta"); N.push("Tom arriva: niente scritta");
+    prova(X, t1.altri[0], t1.parola); await W.dorme(900); prova(X, t1.altri[1], t1.parola);
+    if (!await W.aspetta(function () { return vm(C).fase === "punti"; }, 2500)) { W.reteDi("Tom").invia({ t: "prova", x: t1.parola }); if (!await W.aspetta(function () { return vm(C).fase === "punti"; }, 4000)) no("il primo turno non finisce"); }
+    X.nomi.push("Tom"); var t2 = await turno(2, true); await scatta("turno2-dopo");
+    // il terzo: così disegna di sicuro anche chi ha il nome lungo
+    for (var i = 0; i < t2.altri.length; i++) { prova(X, t2.altri[i], t2.parola); await W.dorme(300); }
+    if (!await W.aspetta(function () { return vm(C).fase === "punti"; }, 4000)) no("il secondo turno non finisce");
+    await turno(3, false);
     return N.join(" · ");
   } });
 
