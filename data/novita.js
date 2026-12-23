@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 730,
+    data: "23 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 222 notizie nuove",
+    descrizione: [
+      "222 notizie incredibili ma vere in più, dopo le prime 170: ora sono 1.125.",
+      "Tante sull'Italia: paesi, palii, musei, Sanremo e Carosello.",
+      "Come sempre, chi gioca trova prima quelle che non ha ancora visto."
+    ]
+  },
+  {
     v: 729,
     data: "23 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: 989 parole nuove",
