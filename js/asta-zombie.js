@@ -45,6 +45,18 @@
     quanti: 0.85,          // quanti vengono messi alla prova a ogni fase (sui vivi)
     grazia: 2,             // nelle prime fasi nessuno è fuori (al massimo si salva per un pelo)
     maledetta: 1,          // 🧨 chi ha la carta maledetta: un po' di attenzione in più, sempre
+    // 🎒 (23 dic 2026) la storia tocca tutto lo zaino, e i quattro tipi contano uguale
+    graziaPochi: 3,        // in 2 e in 3 nessuno è fuori prima della quarta prova: così i quattro oggetti si vedono tutti
+    quantiDopo: 0.8,       // quanti vengono messi alla prova quando chi è in gioco ha già usato tutto
+    libero: 0.25,          // in 4 e in 5: quante volte l'ordine delle prove è tutto a caso (se no si bada a farci stare tutti e quattro i tipi)
+    folla: 8, saleFolla: 0.047,   // da 8 in su la storia peggiora un po' più in fretta: dura come prima
+    chiude: 0.65,          // quando cade l'ultimo rivale e chi vince ha ancora un oggetto mai visto in quella prova: quante volte la sua scena passa prima (se no la storia finisce lì)
+    // quanto l'oggetto di ogni tipo allontana dalla media (l'argento), in 2-3, in 4-6 e da 7 in su: tarato con le partite simulate, i quattro tipi valgono uguale
+    peso: {
+      pochi: { arma: 0.69, rifugio: 1.1, trasporto: 1.47, compagno: 0.9 },
+      medi: { arma: 0.72, rifugio: 1.3, trasporto: 1.08, compagno: 0.99 },
+      tanti: { arma: 0.88, rifugio: 1.01, trasporto: 1.25, compagno: 0.9 }
+    },
     fasi: 10,              // al massimo 5 giorni e 5 notti; poi l'elicottero
     // 🛒🚁 GLI EVENTI RARI (3 dic 2026 sera, il proprietario: «mi piacciono a patto che non siano fissi… devono capitare una volta ogni tanto»)
     eventi: {
@@ -168,6 +180,30 @@
     // posto (m.resta). Nei cambi «ris» = la riserva di quel posto dopo il cambio
     function riserva(s, p) { return s.kit[p].slice(1).map(mini); }
     var riserve = S.map(function (s) { return PP.map(function (p) { return riserva(s, p); }); });
+    // 🎒 (23 dic 2026, il proprietario: «cerchiamo sempre di farli usare tutti e quattro») l'oggetto che non è ancora entrato nella storia
+    S.forEach(function (s) { s.visti = {}; });
+    var grazia = S.length <= 3 ? Math.max(NN.grazia, NN.graziaPochi || 0) : NN.grazia;
+    var sale = S.length >= (NN.folla || 99) ? NN.saleFolla : NN.sale;   // a ogni prova diventa più dura
+    function manca(s, p) { return !s.visti[p] && !!s.kit[p][0]; }
+    function tuttoVisto() { return vivi().every(function (s) { return PP.every(function (p) { return !manca(s, p); }); }); }
+    // la prova: un tipo che qualcuno in gioco non ha ancora usato, a caso tra quelli che lasciano il posto agli altri nelle prove dopo (alcune
+    // capitano solo di giorno o solo di notte). In tanti la storia è lunga e basta un tipo qualunque; in 4 e 5 ogni tanto pure
+    var usi = {}, libero = S.length >= 6 || (S.length >= 4 && R() < (NN.libero || 0));
+    function postiDi(notte) { var o = []; (notte ? M.notte : M.giorno).forEach(function (t) { var p = EMG[t].posto; if (o.indexOf(p) < 0) o.push(p); }); return o; }
+    function ciStanno(l, notte) { return !l.length || postiDi(notte).some(function (p) { return l.indexOf(p) >= 0 && ciStanno(l.filter(function (x) { return x !== p; }), !notte); }); }
+    function daVedere(lista, notte) {
+      var l = PP.filter(function (p) { return vivi().some(function (s) { return manca(s, p); }); }), qui = postiDi(notte).filter(function (p) { return l.indexOf(p) >= 0; });
+      var bene = libero ? qui : qui.filter(function (p) { return ciStanno(l.filter(function (x) { return x !== p; }), !notte); });
+      if (bene.length) qui = bene;
+      if (!l.length || !qui.length) {   // (tutto già visto: tocca al tipo chiamato meno volte quando si rischiava davvero, così contano uguale)
+        qui = postiDi(notte); var min = Math.min.apply(null, qui.map(function (p) { return usi[p] || 0; }));
+        qui = qui.filter(function (p) { return (usi[p] || 0) === min; });
+      }
+      var p = pesca(R, qui); return lista.filter(function (t) { return EMG[t].posto === p; });
+    }
+    // quanto conta l'oggetto: la distanza dall'argento per il peso del suo tipo (23 dic 2026, il proprietario: «ogni oggetto deve pesare in egual modo»)
+    var pesi = (NN.peso || {})[S.length <= 3 ? "pochi" : S.length <= 6 ? "medi" : "tanti"] || {};
+    function pesato(tab, tier, p) { return tab.B + (tab[tier] - tab.B) * (pesi[p] || 1); }
     var EV = NN.eventi || {}, FE = F.eventi || {};
     // 🛒🚁 gli eventi rari si decidono all'inizio, col seme: in quali partite e quando (mai dall'andamento del racconto)
     var incSi = R() < (EV.incontro || 0), incF = (EV.incDa || 2) + 2 * Math.floor(R() * (EV.incGiorni || 1));   // l'incontro: il Giorno 2
@@ -176,17 +212,18 @@
     for (var f = 0; f < NN.fasi && vivi().length > 1; f++) {
       var notte = M.diNotte ? f % 2 === 0 : f % 2 === 1, g = Math.floor(f / 2) + 1, ultima = f === NN.fasi - 1;
       // 🚁 l'elicottero: quando ne restano due, c'è posto per uno solo (il duello chiude il racconto)
-      if (elSi && f >= elF && vivi().length === 2 && FE.duello) { duello = duelloZ(f, notte, g); break; }
+      if (elSi && f >= elF && vivi().length === 2 && FE.duello && tuttoVisto()) { duello = duelloZ(f, notte, g); break; }
       var lista = f === 0 && M.primo ? M.primo : notte ? M.notte : M.giorno;
+      var giro = !tuttoVisto(), nuovi = daVedere(lista, notte); if (nuovi.length) lista = nuovi;
       var tipi = lista.filter(function (t) { return ultimi.indexOf(t) < 0; });   // (mai la stessa emergenza del giorno o della notte di prima)
       if (!tipi.length) tipi = lista;
       var tipo = pesca(R, tipi); ultimi[notte ? 1 : 0] = tipo;
-      var E = EMG[tipo];
+      var E = EMG[tipo]; if (f >= grazia) usi[E.posto] = (usi[E.posto] || 0) + 1;   // (le prime prove non buttano fuori nessuno: non contano)
       momenti.push({ k: "fase", notte: notte, g: g, ultima: ultima, tipo: tipo, nome: E.nome, e: E.e });
       // chi viene messo alla prova: chi non c'era nella fase di prima sempre; gli altri pesati (chi ha poco passa inosservato,
       // chi ha fatto rumore attira l'orda)
-      var V = vivi(), n = Math.max(1, Math.min(V.length, Math.round(V.length * NN.quanti))), scelti = [];
-      V.forEach(function (s) { if (s.saltato >= 1) scelti.push(s); });
+      var V = vivi(), n = Math.max(1, Math.min(V.length, Math.round(V.length * (giro ? NN.quanti : NN.quantiDopo || NN.quanti)))), scelti = [];
+      V.forEach(function (s) { if (s.saltato >= 1 || manca(s, E.posto)) scelti.push(s); });
       var resto = V.filter(function (s) { return scelti.indexOf(s) < 0; });
       while (scelti.length < n && resto.length) {
         var tot = 0, w = resto.map(function (s) { var x = NN.pesoBase + NN.pesoForza * forzaS(s) + NN.pesoAtt * s.att; tot += x; return x; }), r = R() * tot, j = 0;
@@ -195,16 +232,22 @@
       }
       V.forEach(function (s) { s.saltato = scelti.indexOf(s) < 0 ? s.saltato + 1 : 0; });
       scelti = mescola(R, scelti);
+      var chiude = -1;   // il momento in cui è caduto l'ultimo rivale
       scelti.forEach(function (s) {
         if (!s.vivo) return;
+        // (23 dic 2026) la partita è decisa: chi ha vinto non fa altre scene. Solo se il suo oggetto non si è mai visto, ogni tanto la sua scena
+        // passa davanti alla caduta (non sempre: se no la prima scena sarebbe sempre salva)
+        if (chiude < 0 && vivi().length === 1) chiude = manca(s, E.posto) && R() < (NN.chiude || 0) ? momenti.length - 1 : -2;
+        if (chiude === -2) return;
         var ogg = s.kit[E.posto][0] || null, tier = ogg ? ogg.tier : "";
-        var pOk = NN.ok[tier] - NN.sale * f - (s.ferito ? NN.ferito : 0);
-        var pMale = NN.male[tier] + NN.sale * f + (s.ferito ? NN.ferito : 0) + (tipo === M.pesante && ogg && /p/.test(ogg.tag) ? NN.pesante : 0);
+        var pOk = Math.max(0.14, Math.min(0.95, pesato(NN.ok, tier, E.posto))) - sale * f - (s.ferito ? NN.ferito : 0);
+        var pMale = pesato(NN.male, tier, E.posto) + sale * f + (s.ferito ? NN.ferito : 0) + (tipo === M.pesante && ogg && /p/.test(ogg.tag) ? NN.pesante : 0);
+        s.visti[E.posto] = 1;
         // «fuori» non lascia mai nessuno: se sarebbe l'ultimo a uscire, si salva per un pelo
         var alleato = s.alleaF === f ? s.alleaCon : null;   // 🛒 la notte in coppia dopo l'incontro: ci si copre le spalle
         if (alleato != null) { pOk += EV.alleaOk || 0; pMale = Math.max(0, pMale - (EV.alleaMale || 0)); }
         var x = R(), es = x < pOk ? "ok" : x < pOk + pMale ? "male" : "cava";
-        if (es === "male" && (vivi().length <= 1 || f < NN.grazia)) es = "cava";   // (nella prima fase nessuno esce: prima si prendono i colpi)
+        if (es === "male" && (vivi().length <= 1 || f < grazia)) es = "cava";   // (nella prima fase nessuno esce: prima si prendono i colpi)
         var fr = frasiDi(F, ogg, tipo), eff = null;
         if (es === "cava") {
           // come te la cavi: perdi l'oggetto, resti ferito, il compagno scappa (secondo le frasi che ci sono); chi è già ferito non
@@ -213,7 +256,7 @@
           if (ogg && fr.perde && fr.perde.length) modi.push("perde");
           if (ogg && fr.scappa && fr.scappa.length) modi.push("scappa");
           if (!s.ferito && fr.ferito && fr.ferito.length) modi.push("ferito");
-          if (!modi.length) es = vivi().length > 1 && f >= NN.grazia ? "male" : "ok";   // (nelle fasi di grazia si salva comunque)
+          if (!modi.length) es = vivi().length > 1 && f >= grazia ? "male" : "ok";   // (nelle fasi di grazia si salva comunque)
           else eff = pesca(R, modi);
         }
         var chiave = es === "cava" ? eff : es, testo = frase(R, ctx, listaDi(F, ctx, fr[chiave], tipo, chiave, ogg, alleato != null), s);
@@ -231,7 +274,7 @@
         s.att *= NN.attSceso;
         if (s.mal.length) s.att = Math.max(s.att, NN.maledetta);   // 🧨 la carta maledetta attira gli zombie per tutto il racconto
         if (ogg && /r/.test(ogg.tag)) { s.att += NN.rumore; s.causa = eff === "perde" || eff === "scappa" ? null : ogg.nome; }
-        momenti.push(m);
+        if (chiude >= 0) momenti.splice(chiude, 0, m); else momenti.push(m);
       });
       S.forEach(function (s) { if (s.alleaF === f) { s.alleaF = null; s.alleaCon = null; } });
       // 🛒 l'incontro: di giorno, dopo l'emergenza, se sono ancora almeno in due
