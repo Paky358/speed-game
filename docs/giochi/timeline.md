@@ -39,3 +39,10 @@ Il proprietario tramite il Cervello: «falle partire così abbiamo una rilettura
   - Un testo alchemico cinese descrive una miscela simile alla polvere da sparo (850): nessun anno preciso (metà del IX secolo)
   - Bi Sheng sviluppa caratteri mobili in ceramica (1040): data incerta (tra il 1039 e il 1048)
   - Si colloca convenzionalmente l'invenzione degli occhiali in Italia (1286): data incerta, lo diceva la carta stessa (tra il 1286 e il 1290)
+
+## 🆕 722 carte nuove (23 dic 2026, chiesto dal proprietario col Cervello)
+Da 1.908 a 2.630 carte, nelle 10 categorie che ci sono: tv 99, invenzioni 89, cinema 89, musica 86, sport 81, videogiochi 69, storia 62, Vita all'italiana 56, calcio 53, rap 38. Scritte 769, tolte 47 (data discussa, una fonte sola, doppioni, temi da evitare).
+- **Ogni anno visto da un aiutante diverso da chi l'ha scritto, su due fonti** di cui almeno una che non è Wikipedia (le fonti, carta per carta, in `D:/SG-linea-nuove/verificate/`). Le frasi sotto il titolo sono state riscritte quando un dettaglio non si trovava: alcune hanno una fonte sola.
+- **Sono tutte senza foto** (si vedono bene: resta il testo con l'icona della categoria). L'elenco del soggetto di ogni foto che servirebbe è in `D:/SG-linea-nuove/foto-che-servono.txt` (categoria|titolo|soggetto): quando si cercano, vanno in `data/linea-foto.js` con la stessa chiave.
+- **Per un altro giro**: `REGOLE.md` (chi scrive), `VERIFICA.md` (chi controlla), `unisci.js` (toglie gli scarti, cerca i doppioni in tutte le categorie, rifiuta chi ha solo Wikipedia, scrive nei dati). Attenzione ai titoli che svelano l'anno («Italia '61», «per la pandemia»).
+- Le 12 carte dubbie segnalate dalla chat del Quiz non sono state toccate: decide il proprietario.
