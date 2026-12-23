@@ -60,7 +60,9 @@
       leggi: function (w) { var m = leggiMem(w, "sg-sipero-uscite") || {}; return (m.bonus || []).concat(m.malus || []); },
       passo: function (C) { W.clicca(F("Paky"), /Si parte/); } },
     scarabocchio: { tessera: "Scarabocchio", amici: ["Giulia", "Luca"], mem: "sg-scara-uscite", mappa: true, attesa: 40000, segnaFine: true,
-      tutte: function (P) { return P.__scaraParole ? P.__scaraParole() : []; }, lascia: 70 },
+      tutte: function (P) { return P.__scaraParole ? P.__scaraParole() : []; },
+      // (23 dic 2026: 1.837 parole; entrando se ne mandano 1.500: Giulia ne ha viste 1.450, o tutte meno 70)
+      sceltiVisti: function (P) { var l = mescola(P.__scaraParole()); return l.slice(0, Math.min(1450, l.length - 70)); } },
     ordine: { tessera: "Parola d'ordine", amici: ["Giulia", "Luca", "Sara"], mem: "sg-ordine-uscite", dati: "SG_ORDINE_PAROLE", mappa: true,
       taglia: function (x) { return x.slice(0, 70); },
       tutte: function (P) { return P.SG_ORDINE_PAROLE.map(normO); }, lascia: 40 },
