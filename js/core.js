@@ -126,6 +126,18 @@
   }
 
   // ------- piccoli aiuti per costruire l'interfaccia -------
+  // 🔒 (22 dic 2026) quello che scrive un altro giocatore (le schede pubbliche, i messaggi dell'online) entra nella pagina solo come testo:
+  // testoSicuro = il testo con < > & " ' resi innocui; emojiSicura = l'emoji solo se è corta e fatta di soli simboli, se no 🙂
+  function testoSicuro(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var EMOJI_SOLO = null;
+  try { EMOJI_SOLO = new RegExp("^(?:\\p{Extended_Pictographic}|\\p{Emoji_Modifier}|\\p{Regional_Indicator}|[\\u200d\\ufe0f\\u20e3#*0-9]|[\\u{E0020}-\\u{E007F}])+$", "u"); } catch (e) {}
+  function emojiSicura(e, riserva) {
+    var r = riserva == null ? "🙂" : riserva;
+    if (typeof e !== "string") return r;
+    e = e.trim();
+    if (!e || e.length > 16) return r;
+    return (EMOJI_SOLO ? EMOJI_SOLO.test(e) : !/[A-Za-z<>&"'`=\/;:(){}\[\]\s]/.test(e)) ? e : r;
+  }
   function el(tag, attrs, figli) {
     var e = document.createElement(tag);
     if (attrs) for (var k in attrs) {
@@ -1173,7 +1185,9 @@
     if (!(N && N.cercaNome)) return Promise.resolve(null);
     if (senzaAccesso()) return schedaOspite("s", UID_AIUTO_FACCE, opz);
     if (schedaAiuto && Date.now() - schedaAiuto.t < 5000) return schedaAiuto.p;
-    var p; try { p = Promise.resolve(N.cercaNome(AIUTO_FACCE)); } catch (e) { p = Promise.reject(e); }
+    // (22 dic 2026) anche chi ha il profilo la legge per uid, non cercandola per nome (il nome lo può copiare chiunque)
+    var u = uidScheda("s", UID_AIUTO_FACCE), p;
+    try { p = Promise.resolve(u && N.schedaUid ? N.schedaUid(u) : N.cercaNome(AIUTO_FACCE)); } catch (e) { p = Promise.reject(e); }
     p.catch(function () {}); schedaAiuto = { t: Date.now(), p: p }; return p;
   }
   // 🧍 GLI AVATAR NUOVI «Mii rifinito» (29 ott 2026): lo stesso avatar di ognuno, disegnato senza contorni scuri e con occhi più veri
@@ -1233,7 +1247,8 @@
     if (senzaAccesso()) return schedaOspite("p", UID_PROPRIETARIO, opz);
     if (schedaProp && Date.now() - schedaProp.t < 5000) return schedaProp.p;
     var p;
-    try { p = Promise.resolve(N.cercaNome(PROPRIETARIO)); } catch (e) { p = Promise.reject(e); }
+    var u = uidScheda("p", UID_PROPRIETARIO);   // (22 dic 2026) per uid anche coi profili: il nome lo può copiare chiunque
+    try { p = Promise.resolve(u && N.schedaUid ? N.schedaUid(u) : N.cercaNome(PROPRIETARIO)); } catch (e) { p = Promise.reject(e); }
     p.catch(function () {});   // (chi la usa ha il suo catch: questa non resta "senza risposta")
     schedaProp = { t: Date.now(), p: p };
     return p;
@@ -1251,10 +1266,11 @@
   var UID_PROPRIETARIO = "EA560ZDIvog1JSKC7U8SQE0Af2q2";   // il-pappone@sg.local (22 dic 2026, dalla console)
   var UID_AIUTO_FACCE = "czpRu2SDTuMlQyvlzRXUdBZAZlJ3";   // sery@sg.local (22 dic 2026, dalla console)
   var SCH_OSP_K = "sg-scheda-pub-", SCH_OSP_VITA = 6 * 3600 * 1000, schOsp = {};
+  function uidScheda(chi, uid) { var pr = window.__uidSchede; return pr && pr[chi] !== undefined ? pr[chi] : uid; }   // (window.__uidSchede: solo per le prove)
   function senzaAccesso() { var N = window.SGNube; return !!(N && N.conAccesso && !N.conAccesso()); }
   function copiaOspite(chi, uid) { try { var c = JSON.parse(localStorage.getItem(SCH_OSP_K + chi) || "null"); return c && c.u === uid ? c : null; } catch (e) { return null; } }
   function schedaOspite(chi, uid, opz) {
-    var pr = window.__uidSchede; if (pr && pr[chi] !== undefined) uid = pr[chi];   // (solo per le prove: gli uid del Firebase finto)
+    uid = uidScheda(chi, uid);
     if (!uid) return Promise.resolve(null);
     var c = copiaOspite(chi, uid), vecchia = c ? c.d || null : null, N = window.SGNube;
     if (!(c && Date.now() - c.t < SCH_OSP_VITA) && !schOsp[chi] && N && N.schedaUid) {
@@ -3270,6 +3286,7 @@
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
+  cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
   cuore.lancioAcceso = lancioAcceso; cuore.lancioFuori = lancioFuori; cuore.lancioRespingi = lancioRespingi; cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;

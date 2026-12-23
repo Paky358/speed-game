@@ -226,7 +226,14 @@ window.preparaFinestra = function (w, nome, opz) {
     // 👤 (22 dic 2026) chi ha fatto l'accesso = un profilo finto; l'ospite legge le due schede per uid (w.__schedaUid finta: senza, è
     // rifiutata come quando manca la regola di Firestore). BR.letteUid conta le letture
     v.conAccesso = () => !!mem.fp;
-    v.schedaUid = uid => { BR.letteUid = (BR.letteUid || []); BR.letteUid.push(nome + ":" + uid); return w.__schedaUid ? w.__schedaUid(uid) : Promise.reject(new Error("permission-denied")); };
+    // (22 dic 2026) anche chi ha il profilo legge le due schede per uid: senza w.__schedaUid, gli uid veri del proprietario e di chi
+    // fa le facce diventano la ricerca per nome di prima (w.SGNube.cercaNome, anche quella finta delle prove), così le prove vecchie non cambiano
+    const UID_NOMI = { "EA560ZDIvog1JSKC7U8SQE0Af2q2": "IL PAPPONE", "czpRu2SDTuMlQyvlzRXUdBZAZlJ3": "Sery💗🎀" };
+    v.schedaUid = uid => {
+      if (w.__schedaUid) { BR.letteUid = (BR.letteUid || []); BR.letteUid.push(nome + ":" + uid); return w.__schedaUid(uid); }
+      if (mem.fp && UID_NOMI[uid] && w.SGNube && w.SGNube.cercaNome) return w.SGNube.cercaNome(UID_NOMI[uid]);
+      BR.letteUid = (BR.letteUid || []); BR.letteUid.push(nome + ":" + uid); return Promise.reject(new Error("permission-denied"));
+    };
     // 😀 i gettoni (13 nov 2026): ogni profilo finto ha già scelto il suo gettone (emoji e 2 colori dal nome, sempre gli stessi),
     // così le prove di prima non si fermano su «Scegli la tua emoji»; opz.senzaGettone = deve ancora sceglierlo (le prove della scelta)
     const gtFinto = () => { const G = w.SGGettone; if (!G || !G.acceso()) return null; const r = G.riserva(nome), i = Math.max(0, G.COLORI.findIndex(x => x.k === r.c[0])); return { g: 1, e: r.e, c: [0, 6].map(d => G.COLORI[(i + d) % G.COLORI.length].k) }; };

@@ -9,13 +9,21 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 708,
-    data: "22 dicembre 2026",
+    v: 709,
+    data: "23 dicembre 2026",
     titolo: "🚪 Si entra subito, e i nomi interi",
     descrizione: [
       "⚡ Chi apre l'app la prima volta, o gioca da ospite, entra subito: su qualche telefono restava qualche secondo ad aspettare un profilo che non aveva.",
       "📱 Sui telefoni piccoli la frase che spiega ogni gioco si legge tutta.",
       "⚽ Mini Asta del Fanta: durante la giornata i nomi in alto si leggono interi, e sul podio c'è scritto «La classifica finale»."
+    ]
+  },
+  {
+    v: 708,
+    data: "23 dicembre 2026",
+    titolo: "📦 Mini Asta: i pacchetti si scorrono meglio su iPhone",
+    descrizione: [
+      "Su alcuni iPhone la figurina poteva tornare al suo posto invece di scorrere: adesso segue il dito fino in fondo, avanti e indietro."
     ]
   },
   {

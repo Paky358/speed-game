@@ -35,7 +35,7 @@
     return l.slice().sort(function (a, b) { return confrontaClassifica(a, b) || String(a.nome).localeCompare(String(b.nome)); });
   }
   function faccina(sch, cls) {
-    return el("span", { class: cls, html: sch.omino && window.SGOmino ? SGOmino.svg(sch.omino, { busto: true }) : "<span class='am-emo'>" + (sch.emoji || "🙂") + "</span>" });
+    return el("span", { class: cls, html: sch.omino && window.SGOmino ? SGOmino.svg(sch.omino, { busto: true }) : "<span class='am-emo'>" + cuore.testoSicuro(cuore.emojiSicura(sch.emoji)) + "</span>" });
   }
   function erroreAmici(e) {
     var c = e && e.code || "";
@@ -322,7 +322,7 @@
     if (!x.io && CITTA_VISIBILE && window.SGCasa) s._contenuto.appendChild(el("button", { class: "btn btn-primario am-casa", text: "🏠 Vai a casa sua", onclick: function () { cuore.schermataCasaAmico(x, torna); } }));
     var l = x.liv || {};
     function cella(cls, ico, nome, f) {
-      return el("div", { class: "sm-liv " + cls }, [ el("div", { class: "sm-ico", text: ico }), el("div", { class: "sm-num", html: "<b>" + (f || 0) + "</b>" }), el("div", { class: "sm-nome", text: nome }) ]);
+      return el("div", { class: "sm-liv " + cls }, [ el("div", { class: "sm-ico", text: ico }), el("div", { class: "sm-num", html: "<b>" + ((+f) || 0) + "</b>" }), el("div", { class: "sm-nome", text: nome }) ]);
     }
     s._contenuto.appendChild(el("div", { class: "sfide-sommario" }, [
       el("div", { class: "sm-livelli" }, [
@@ -335,7 +335,7 @@
     giochi.slice().sort(function (a, b) { return (perGioco[b.id] || 0) - (perGioco[a.id] || 0); }).forEach(function (g) {
       var tot = cuore.trofeiDi(g.id).length; if (!tot) return;
       tot++;   // + il Platino del gioco
-      var f = perGioco[g.id] || 0, pct = Math.floor(f * 100 / tot), plat = f >= tot;
+      var f = (+perGioco[g.id]) || 0, pct = Math.floor(f * 100 / tot), plat = f >= tot;
       s._contenuto.appendChild(el("div", { class: "sfida-gioco" + (plat ? " platinato" : "") }, [
         el("span", { class: "sg-ico", text: g.icona || "🎮" }),
         el("div", { class: "sg-corpo" }, [

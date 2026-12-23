@@ -238,6 +238,7 @@
     } catch (e) {}
   }
 
+  function numS(x) { x = +x; return isFinite(x) ? x : 0; }   // 🔒 (22 dic 2026) i numeri che arrivano dall'online, sempre numeri
   function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   // ---------- vista per chi guarda: il tavolo da chi sta al posto 0, senza le carte in mano di nessuno ----------
   function vistaGuarda(st) { var v = vistaDa(st, 0); v.mano = []; v.spett = 1; delete v.psst; return v; }   // (chi guarda: niente 🤫, men che meno la frase al compagno: questa foto passa a tutti e resta sul server)
@@ -595,8 +596,8 @@
     var mioTurno = !vm.spett && (vm.turno === io && vm.fase === "gioco" && !vm.presa);
     // (chi guarda, vm.spett: le squadre coi nomi, la prima è quella di chi sta in basso)
     var sqP = vm.spett && vm.squadre ? function (a) { return escH(a.filter(Boolean).map(function (n) { return String(n).slice(0, 8); }).join("+")); } : null;
-    var testoPunti = (sqP ? sqP(vm.squadre.mia) + " <b style='color:var(--o-verde)'>" + vm.punti.mia + "</b> — <b>" + vm.punti.altra + "</b> " + sqP(vm.squadre.altra)
-      : "Noi <b style='color:var(--o-verde)'>" + vm.punti.mia + "</b> — Loro <b>" + vm.punti.altra + "</b>") + " <span class='tenue' style='font-weight:600'>(" + C().testoTraguardo(vm.traguardo) + ")</span>";
+    var testoPunti = (sqP ? sqP(vm.squadre.mia) + " <b style='color:var(--o-verde)'>" + numS(vm.punti.mia) + "</b> — <b>" + numS(vm.punti.altra) + "</b> " + sqP(vm.squadre.altra)
+      : "Noi <b style='color:var(--o-verde)'>" + numS(vm.punti.mia) + "</b> — Loro <b>" + numS(vm.punti.altra) + "</b>") + " <span class='tenue' style='font-weight:600'>(" + C().testoTraguardo(vm.traguardo) + ")</span>";
     if (mont.punti.innerHTML !== testoPunti) mont.punti.innerHTML = testoPunti;
 
     // gli avatar: cambio il disegno solo di chi cambia espressione (o direzione dello sguardo)
@@ -729,8 +730,8 @@
     }
     var nome0 = vm.spett ? escH(String(vm.nomi[io] || "").slice(0, 12)) : "", tocca0 = vm.spett && vm.turno === io && vm.fase === "gioco" && !vm.presa;
     var testoPrese = vm.spett && Cl.notaGuardo   // (nella Sala non sono tra gli scelti: "👀 Questa volta guardi" sempre, poi di chi è il turno o le prese)
-      ? "👀 " + Cl.notaGuardo + " · " + (tocca0 ? "tocca a <b>" + nome0 + "</b>" : "prese: <b>" + vm.preseMia + "</b>")
-      : (mioTurno ? "<span class='s2-tocca'>👉 Tocca a te!</span>" : vm.spett ? (tocca0 ? "<span class='s2-tocca'>👉 " + nome0 + "</span>" : "👀 " + nome0 + " · ") : "") + "prese squadra: <b>" + vm.preseMia + "</b>" + (vm.setteMia ? " · 7💰" : "") + (vm.scopeMia ? " · scope " + vm.scopeMia : "");
+      ? "👀 " + Cl.notaGuardo + " · " + (tocca0 ? "tocca a <b>" + nome0 + "</b>" : "prese: <b>" + numS(vm.preseMia) + "</b>")
+      : (mioTurno ? "<span class='s2-tocca'>👉 Tocca a te!</span>" : vm.spett ? (tocca0 ? "<span class='s2-tocca'>👉 " + nome0 + "</span>" : "👀 " + nome0 + " · ") : "") + "prese squadra: <b>" + numS(vm.preseMia) + "</b>" + (vm.setteMia ? " · 7💰" : "") + (vm.scopeMia ? " · scope " + numS(vm.scopeMia) : "");
     if (mont.prese.innerHTML !== testoPrese) mont.prese.innerHTML = testoPrese;
 
     // distribuzione animata quando la mano si riempie (inizio mano e ogni pescata)
@@ -813,8 +814,8 @@
     var tr = " <span class='tenue' style='font-weight:600'>(" + K.testoTraguardo(vm.traguardo) + ")</span>";
     var sqP = vm.spett && vm.squadre ? function (a, n) { return escH(a.filter(Boolean).map(function (x) { return String(x).slice(0, n); }).join("+")); } : null;
     var riga = function (n) {
-      return sqP ? sqP(vm.squadre.mia, n) + " <b style='color:var(--o-verde)'>" + vm.punti.mia + "</b> — <b>" + vm.punti.altra + "</b> " + sqP(vm.squadre.altra, n)
-        : "Noi <b style='color:var(--o-verde)'>" + vm.punti.mia + "</b> — Loro <b>" + vm.punti.altra + "</b>";
+      return sqP ? sqP(vm.squadre.mia, n) + " <b style='color:var(--o-verde)'>" + numS(vm.punti.mia) + "</b> — <b>" + numS(vm.punti.altra) + "</b> " + sqP(vm.squadre.altra, n)
+        : "Noi <b style='color:var(--o-verde)'>" + numS(vm.punti.mia) + "</b> — Loro <b>" + numS(vm.punti.altra) + "</b>";
     };
     K.adattaRiga(mont.punti, [riga(12) + tr, riga(12), riga(8), riga(5)]);
     mont.rigaPunti = function (v) { vm = v; K.adattaRiga(mont.punti, [riga(12) + tr, riga(12), riga(8), riga(5)]); };   // (il conto a fine mano: il punteggio nuovo)
@@ -854,7 +855,7 @@
     mont.noiMu.metti({ n: vm.preseMia || 0, scope: vm.scopeMia || 0, sette: !!vm.setteMia, sc: vm.scMia });
     mont.loroMu.metti({ n: vm.preseAltra || 0, scope: vm.scopeAltra || 0, sette: !!vm.setteAltra, sc: vm.scAltra });
     var ultima = !vm.mazzoN && vm.fase === "gioco";
-    var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + vm.mazzoN + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
+    var mzTxt = vm.mazzoN ? "<i></i>Mazzo <b>" + numS(vm.mazzoN) + "</b>" : (ultima ? "Ultima mano" : "Mazzo <b>0</b>");
     if (mont.mzTxt !== mzTxt) { mont.mzTxt = mzTxt; mont.mazzino.innerHTML = mzTxt; mont.mazzino.className = "sc-mazzino" + (ultima ? " ultima" : ""); }
     var tocca0 = vm.spett && vm.turno === io && vm.fase === "gioco" && !vm.presa;
     var tTxt = vm.spett ? "Tocca a " + String(vm.nomi[io] || "").slice(0, 12) : "Tocca a te!";
@@ -957,8 +958,8 @@
     if (K.rinfrescaAnteprima) K.rinfrescaAnteprima();   // (✋ la carta su resta su solo se tocca ancora a me)
     var nome0 = vm.spett ? escH(String(vm.nomi[io] || "").slice(0, 12)) : "";
     var testoPrese = vm.spett && Cl.notaGuardo
-      ? "👀 " + Cl.notaGuardo + " · " + (tocca0 ? "tocca a <b>" + nome0 + "</b>" : "prese: <b>" + vm.preseMia + "</b>")
-      : (mioTurno ? "<span class='s2-tocca'>👉 Tocca a te!</span>" : vm.spett ? (tocca0 ? "<span class='s2-tocca'>👉 " + nome0 + "</span>" : "👀 " + nome0 + " · ") : "") + "prese squadra: <b>" + vm.preseMia + "</b>" + (vm.setteMia ? " · settebello" : "") + (vm.scopeMia ? " · scope " + vm.scopeMia : "");
+      ? "👀 " + Cl.notaGuardo + " · " + (tocca0 ? "tocca a <b>" + nome0 + "</b>" : "prese: <b>" + numS(vm.preseMia) + "</b>")
+      : (mioTurno ? "<span class='s2-tocca'>👉 Tocca a te!</span>" : vm.spett ? (tocca0 ? "<span class='s2-tocca'>👉 " + nome0 + "</span>" : "👀 " + nome0 + " · ") : "") + "prese squadra: <b>" + numS(vm.preseMia) + "</b>" + (vm.setteMia ? " · settebello" : "") + (vm.scopeMia ? " · scope " + numS(vm.scopeMia) : "");
     if (mont.prese.innerHTML !== testoPrese) mont.prese.innerHTML = testoPrese;
     if (vm.spett && Cl.notaGuardo) { var nTxt = "👀 " + Cl.notaGuardo; if (mont.tocca.textContent !== nTxt && !tocca0) { mont.tocca.textContent = nTxt; mont.box.classList.add("tuo"); } }
 
@@ -1028,7 +1029,7 @@
     function riga(nome, a, b, vinc, sotto) {
       var d = el("div", { class: "s2-riga s2-voce", style: "padding:5px 8px;border-radius:8px;margin-bottom:5px;animation-delay:" + (nRiga++ * 0.22).toFixed(2) + "s" }, [
         el("div", { style: "display:flex;justify-content:space-between" }, [
-          el("span", { text: nome }), el("span", { html: "<b style='color:" + (vinc === "mia" ? "var(--o-verde)" : "inherit") + "'>" + a + "</b> — <b style='color:" + (vinc === "altra" ? "var(--o-verde)" : "inherit") + "'>" + b + "</b>" })]),
+          el("span", { text: nome }), el("span", { html: "<b style='color:" + (vinc === "mia" ? "var(--o-verde)" : "inherit") + "'>" + escH(a) + "</b> — <b style='color:" + (vinc === "altra" ? "var(--o-verde)" : "inherit") + "'>" + b + "</b>" })]),
         sotto ? el("div", { class: "tenue", style: "font-size:.75rem;margin-top:2px", text: sotto }) : null ]);
       return d;
     }
