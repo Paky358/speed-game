@@ -157,7 +157,7 @@
       if (i >= k && i !== mio) { fuori++; return; }
       pezzi.push(r.nome + " " + posti[i] + "°");   // (nome e posto mai su due righe diverse)
     });
-    if (fuori) pezzi.push("e altri " + fuori);
+    if (fuori) pezzi.push(fuori === 1 ? "e un altro" : "e altri " + fuori);
     return "🏆 Serata: " + pezzi.join(" · ");
   }
   function mioNomeT(R) {

@@ -380,7 +380,7 @@
     if (nome === "Paky") { var cb = cbHost(); if (cb && cb.scarabocchio) cb.scarabocchio.onMsg("host", { t: "prova", x: x }); }
     else { var h = W.reteDi(nome); if (h) h.invia({ t: "prova", x: x }); }
   }
-  COPIONE.aggiungi(544, { nome: "Scarabocchio: l'host ricarica in saletta, mentre si sceglie, mentre si disegna (si ridisegna, i punti restano), ai punti e alla fine", fai: async function () {
+  COPIONE.aggiungi(544, { nome: "Scarabocchio: l'host ricarica in saletta, mentre si sceglie, mentre si disegna (stesso turno, il tempo continua, i punti restano), ai punti e alla fine", fai: async function () {
     var L = N(), amici = ["Luca", "Giulia"], nomi = ["Paky"].concat(amici), sent = sentinella(nomi);
     var X = await stanza("Scarabocchio", "scarabocchio", { giri: 1, secondi: 60 }, amici), C = X.C;
     var r = await ricaricaHost(C, amici, { lobby: true }); L.nota("saletta → saletta (" + r.dt + " s)");
@@ -405,14 +405,13 @@
     r = await ricaricaHost(C, amici, { controlla: function (a, b) {
       if (b.fase !== "disegno") return "fase " + b.fase;
       if (b.disegnatore !== a.disegnatore) return "il disegnatore è cambiato";
-      if (b.turno !== a.turno + 1) return "il turno non ricomincia (turno " + a.turno + " → " + b.turno + ")";
+      if (b.turno !== a.turno) return "il turno è cambiato (turno " + a.turno + " → " + b.turno + ")";
       if (!(b.players || []).some(function (p) { return p.nome === primo && p.ok; })) return primo + " non risulta più tra chi ha indovinato";
-      if (!(b.chat || []).some(function (m) { return /ridisegna/i.test(m.x || ""); })) return "nella chat non c'è «ridisegna»";
-      return b.rimMs < 55000 ? "il tempo non è intero (" + b.rimMs + " ms)" : stessiPunti(a, b);
+      if (!(b.chat || []).some(function (m) { return /ripresa da dove era/i.test(m.x || ""); })) return "nella chat non c'è «ripresa da dove era»";
+      return b.rimMs > a.rimMs ? "il tempo è tornato indietro (" + a.rimMs + " → " + b.rimMs + " ms)" : b.rimMs < 30000 ? "manca troppo tempo (" + b.rimMs + " ms)" : stessiPunti(a, b);
     } });
-    if (!await W.aspetta(function () { return /Ridisegna: la partita è ripresa/.test(T(W.finestra(chi))); }, 6000)) no(chi + " (disegna) non legge «🔁 Ridisegna: la partita è ripresa»");
     if (!await W.aspetta(function () { return new RegExp("Disegna: " + parola, "i").test(T(W.finestra(chi))); }, 6000)) no(chi + " non ha più la parola da disegnare («" + T(W.finestra(chi)).slice(0, 80) + "»)");
-    L.nota("disegno → " + chi + " ridisegna «" + parola + "» col tempo intero, i punti di " + primo + " restano (" + r.dt + " s)");
+    L.nota("disegno → " + chi + " continua a disegnare «" + parola + "», i punti di " + primo + " restano (" + r.dt + " s)");
     // il secondo indovina: il turno finisce, punti del turno
     provaS(secondo, parola);
     await finche(C, function (x) { return x.fase === "punti"; }, null, 8000, "indovinata da tutti, non arrivano i punti");
