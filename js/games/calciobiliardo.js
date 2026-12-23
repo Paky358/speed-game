@@ -1116,7 +1116,8 @@
       return l.slice(0, SQ_MAX).map(function (x) {
         if (x === BOT) { var b = bots[kb++] || { nome: "Bot", omino: null }; return { nome: b.nome, omino: b.omino || (window.SGOmino ? SGOmino.casuale(b.nome) : null), bot: true }; }
         var mio = !mioDato && x === prof; if (mio) mioDato = true;
-        return { nome: x, omino: mio && t.mioOmino ? t.mioOmino(x) : (window.SGOmino ? SGOmino.casuale(x) : null) };
+        var PR = window.SGCuore && SGCuore.prepara, scelto = PR && PR.gettoneScelto ? PR.gettoneScelto(x, (t.giocatori || []).indexOf(x)) : null;   // (23 dic 2026: il gettone scelto prima di cominciare)
+        return { nome: x, omino: scelto ? scelto : mio && t.mioOmino ? t.mioOmino(x) : (window.SGOmino ? SGOmino.casuale(x) : null) };
       });
     }).map(function (l) { return l.length ? l : [{ nome: "Bot", omino: window.SGOmino ? SGOmino.casuale("Bot") : null, bot: true }]; });
   }
@@ -1937,7 +1938,7 @@
       "Se la partita a tempo finisce pari si va ai <b>rigori</b>: 3 a testa (poi a oltranza). Tira solo l'attaccante, il portiere si tuffa a caso. A squadre i rigori si tirano a giro.",
       "Se la palla si ferma <b>oltre la linea di porta</b> (per più di metà), è gol lo stesso: gol sulla linea!",
       "Prima di cominciare scegli la <b>formazione</b>: Classica, Catenaccio (più difesa), All'attacco, Rombo o Muro (tre difensori in fila davanti alla porta).",
-      "Online hai <b>30 secondi</b> per tirare, poi tocca all'altra squadra. Nella saletta ognuno sceglie la squadra con la freccia, e l'host mette o toglie i Bot. Chi arriva quando i posti sono presi guarda la partita in diretta."
+      "Online hai <b>30 secondi</b> per tirare, poi tocca all'altra squadra. Nella saletta ognuno sceglie la squadra con la freccia, e chi ospita mette o toglie i Bot. Chi arriva quando i posti sono presi guarda la partita in diretta."
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
@@ -1968,9 +1969,10 @@
         var posto = el("div", {});
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:8px", text: "👥 Le squadre" }));
         box.appendChild(posto);
+        var gettoneQui = function (n) { var PR = window.SGCuore && SGCuore.prepara; return PR && PR.gettoneScelto ? PR.gettoneScelto(n, (aiuti.giocatori || []).indexOf(n)) : null; };
         var disegnaSq = function () {
           dove.squadre = sq.map(function (l) { return l.slice(); });
-          var kb = 0, vista = sq.map(function (l) { return l.map(function (n) { return n === BOT ? { nome: "Bot " + (++kb), bot: true } : { nome: n, omino: window.SGOmino ? SGOmino.casuale(n) : null }; }); });
+          var kb = 0, vista = sq.map(function (l) { return l.map(function (n) { return n === BOT ? { nome: "Bot " + (++kb), bot: true } : { nome: n, omino: gettoneQui(n) || (window.SGOmino ? SGOmino.casuale(n) : null) }; }); });
           vista.forEach(function (l, q) { l.forEach(function (p, k) { p.q = q; p.k = k; }); });
           var n = sceltaSquadre(el, { sq: vista, puoiBot: true, puoiMuovere: function () { return true; },
             muovi: function (p, q) {

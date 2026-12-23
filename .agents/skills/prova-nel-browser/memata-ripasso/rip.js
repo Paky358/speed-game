@@ -85,8 +85,17 @@
       } catch (e) {}
     }
     async function apri(nome, opz) {
-      var w = await W.apriTel(nome, Object.assign({ x: 3000 }, opz || {}));
-      metti(nome); spia(nome); return w;
+      // (23 dic 2026) o.ospiti: chi arriva senza profilo passa da «Come ti chiami?» (col nome del suo telefono, così gli aiuti lo trovano)
+      var osp = (o.ospiti || []).indexOf(nome) >= 0;
+      var w = await W.apriTel(nome, Object.assign({ x: 3000 }, opz || {}, osp ? { profilo: false } : {}));
+      metti(nome); spia(nome);
+      if (osp) {
+        if (!await W.aspetta(function () { return w.document.querySelector(".bp-come .bp-gioca"); }, 12000)) no(nome + ": niente «Come ti chiami?»");
+        await W.dorme(600); await foto(nome, "ospite-come-ti-chiami");
+        var campo = w.document.querySelector(".bp-come .bp-ing-nome"); campo.value = nome; campo.dispatchEvent(new w.Event("input", { bubbles: true }));
+        w.document.querySelector(".bp-come .bp-gioca").click(); await W.dorme(900); await foto(nome, "ospite-dopo-gioca");
+      }
+      return w;
     }
     function io(nome) { var w = W.finestra(nome), d = w && w.document; return d; }
     function ruoloDi(nome, v) {

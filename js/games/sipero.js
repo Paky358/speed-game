@@ -989,7 +989,10 @@
     setTimeout(chiudi, d.ms || 3200);
   }
   // sullo stesso telefono chi ha il nome del profilo gioca col suo avatar vero (gli altri ne hanno uno a caso, sempre uguale per nome)
+  // (23 dic 2026: prima di tutto il gettone scelto in «Prepariamo la partita», QUI = i nomi di chi gioca sullo stesso telefono)
+  var QUI = null;
   function ominoProfilo(nome) {
+    if (QUI) { var PR = window.SGCuore && SGCuore.prepara, G = PR && PR.gettoneScelto ? PR.gettoneScelto(nome, QUI.indexOf(nome)) : null; if (G) return G; }
     try { var p = window.SGNube && SGNube.disponibile() && SGNube.profilo(); return p && p.omino && String(p.nome || "").trim().toLowerCase() === String(nome || "").trim().toLowerCase() ? p.omino : null; } catch (e) { return null; }
   }
   function avatarHtml(nome, omino) {
@@ -1054,13 +1057,13 @@
     // la riga "📜 Si gioca così" che gli amici leggono in saletta
     riassunto: function (imp) { return riassuntoImp(imp); },
     regole: [
-      "A ogni round uno di voi fa da <b>giudice</b> (a turno: tutti lo stesso numero di volte) e gli altri si dividono <b>a sorte</b> in due squadre. Bastano 3 giocatori.",
+      "A ogni round uno di voi fa da <b>giudice</b> e gli altri si dividono in <b>due squadre</b>: prima di ogni round scegliete voi chi fa cosa. Bastano 3 giocatori.",
       "Le squadre giocano a turno le carte: i <b>Bonus</b> rendono più bello il proprio scenario, i <b>Malus</b> rovinano quello avversario. Nella classica: 😇 <b>Paradiso</b> (2 Bonus), 💥 <b>Schianto</b> (2 Malus agli avversari), 🩹 <b>Rinforzo</b> (1 Bonus), 🪓 <b>Ghigliottina</b> (2 Malus finali). Si può anche comporre una sequenza personalizzata.",
       "Il tavolo si vede sempre: scegliete il Malus che incastra meglio i Bonus degli avversari. Tieni premuta una carta per leggerla in grande.",
       "👑 <b>Online ogni squadra ha un capo</b> (cambia a ogni round). Tutti toccano le carte che gli piacciono e sulla carta compare la loro faccina, anche mentre gioca l'altra squadra; poi il capo decide e tocca «Gioca». Se il tempo finisce, vanno le carte con più faccine.",
       "Poi l'<b>arringa</b>: ogni squadra convince a voce il giudice che il suo scenario, guai compresi, è il migliore da vivere (libera o a tempo).",
-      "Il giudice sceglie la squadra vincente (un tocco per scegliere, uno per confermare): la luce passa da uno scenario all'altro e si ferma su chi ha vinto. Chi ne fa parte prende un punto. Poi il giudice tocca ⭐ la carta che l'ha convinto: alla fine si rivedono tutte. Vince chi ha più punti. Online chi apre la stanza può anche scegliere lui squadre e giudice, per un round solo.",
-      "✋ <b>Chi arriva a partita in corso</b>, mentre si giocano le carte, sceglie la sua squadra ed entra subito (in «Ognuno per sé» entra subito se si stanno ancora scegliendo i Bonus, se no dal round dopo). Fa il giudice anche lui: la partita si allunga di un round.",
+      "Il giudice sceglie la squadra vincente (un tocco per scegliere, uno per confermare): la luce passa da uno scenario all'altro e si ferma su chi ha vinto. Chi ne fa parte prende un punto. Poi il giudice tocca ⭐ la carta che l'ha convinto: alla fine si rivedono tutte. Vince chi ha più punti.",
+      "✋ <b>Chi arriva a partita in corso</b> guarda il round e, prima di quello dopo, sceglie anche lui dove giocare. In «Ognuno per sé» entra subito se si stanno ancora scegliendo i Bonus, se no dal round dopo; fa il giudice anche lui, e la partita si allunga.",
       "🙋 <b>Ognuno per sé</b> (si sceglie nelle regole): niente squadre. Ognuno ha la sua mano (4 Bonus e 3 Malus nuovi a ogni round): prima gioca <b>in segreto 2 Bonus</b> sul suo scenario, poi, visti i Bonus di tutti, <b>1 Malus sullo scenario del vicino</b> (l'app dice a chi). Gli scenari si svelano uno alla volta, ognuno difende il suo e il giudice sceglie il migliore: <b>+1 a chi l'ha presentato</b>.",
       "🃏 <b>Carta bianca</b> (accesa di partenza): una volta a partita ognuno può toccare «✍️ Scrivi tu» e scrivere una carta sua, Bonus o Malus (al massimo 60 lettere), da giocare al posto di una della mano. Sul tavolo ha il bordo d'oro e la firma. Se non la giochi nel round, si perde."
     ],
@@ -1167,6 +1170,7 @@
     },
 
     avvia: function (t) {
+      QUI = null;
       var dati = window.SG_SIPERO || { bonus: [], malus: [] };
       if (dati.bonus.length < 20 || dati.malus.length < 20) return niente(t, "Mancano le carte del gioco.");
       if (t.linkParams && t.linkParams.stanza) return ospiteSipero(t, t.linkParams.stanza);
@@ -1187,6 +1191,7 @@
   //  STESSO TELEFONO
   // =========================================================
   function avviaLocale(t, dati) {
+    QUI = (t.giocatori || []).slice();
     var imp = t.impostazioni || {};
     var giri = [1, 2, 3].indexOf(+imp.giri) >= 0 ? +imp.giri : 1;
     var sq = seqDa(imp);

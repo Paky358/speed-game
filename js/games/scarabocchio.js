@@ -2448,11 +2448,11 @@
       "Quando ha indovinato più di metà del gruppo, restano <b>20 secondi</b>. Chi ha già indovinato vede la parola e può chiacchierare con chi la sa.",
       "Chi disegna ha 17 colori (il bianco e 4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
       "Il tempo è poco: mentre passa si scoprono alcune lettere della parola (mai tutte).",
-      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: di solito è una delle tre da scegliere (l'host può spegnerle nelle regole), con la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
+      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: di solito è una delle tre da scegliere (chi ospita può spegnerle nelle regole), con la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
       "A fine partita la <b>galleria</b> coi disegni di tutti: si toccano per vederli grandi, e si possono <b>salvare</b> o <b>mandare</b> agli amici.",
       "Chi disegna <b>non può scrivere lettere o numeri</b> sulla lavagna. Se lo fa, gli altri toccano <b>«🔤 Ha scritto!»</b>: quando lo dice più di metà di chi indovina, il turno finisce e chi disegnava prende 0 punti (da 3 giocatori in su).",
       "Le parole uscite non tornano per 30 giorni (le ricorda il telefono di chi apre la partita).",
-      "📝 <b>Le nostre parole</b>: nelle regole (⚙️) l'host può scrivere le parole del vostro gruppo (nomi di amici, posti, battute). Restano salvate sul suo profilo e si giocano <b>mescolate</b> alle altre (una delle 3 parole di ognuno è vostra, col 📝) o <b>solo quelle</b>.",
+      "📝 <b>Le nostre parole</b>: nelle regole (⚙️) chi ospita può scrivere le parole del vostro gruppo (nomi di amici, posti, battute). Restano salvate sul suo profilo e si giocano <b>mescolate</b> alle altre (una delle 3 parole di ognuno è vostra, col 📝) o <b>solo quelle</b>.",
       "Dopo tutti i giri vince chi ha <b>più punti</b>."
     ],
     // la riga "📜 Si gioca così" della saletta

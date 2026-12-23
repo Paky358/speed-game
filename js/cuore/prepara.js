@@ -489,7 +489,7 @@
     }
     // il foglio dal basso: il nome, l'emoji e (per chi c'è già) «Togli»; in fondo i profili salvati sul telefono, da aggiungere al volo
     function foglio(i) {
-      var nuovo = i < 0, p = nuovo ? { nome: "", emoji: (LARGO || EMO).filter(function (e) { return !gruppo.some(function (x) { return x.emoji === e; }); })[0] || EMO[0] } : gruppo[i];
+      var nuovo = i < 0, p = nuovo ? { nome: "", emoji: (LARGO || EMO).filter(function (e) { return !gruppo.some(function (x, j) { return x.emoji === e || gettoneDi(x, j, LARGO).e === e; }); })[0] || EMO[0] } : gruppo[i];   // (23 dic 2026: si guarda il gettone che si VEDE, se no chi ha il profilo con la volpe trovava una seconda volpe identica)
       var emo = p.emoji, campo = el("input", { type: "text", value: p.nome || "", maxlength: "16", placeholder: "Il nome", "aria-label": "Il nome" });
       var tasti = el("div", { class: "pp-emo" + (LARGO ? " largo" : "") });
       function disegnaEmo() {
