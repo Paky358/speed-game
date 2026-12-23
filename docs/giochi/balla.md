@@ -45,7 +45,7 @@ Il proprietario, dal Cervello: «Mi piacciono questi miglioramenti che vuoi appo
   - il tasto compare nel foglio solo a chi è ultimo in classifica, dal secondo round;
   - se gli ultimi sono più d'uno, a ognuno balle diverse; se sono tutti pari, a nessuno;
   - chi lo tocca riceve 2 balle pronte (la scelta finisce nel campo e si può anche cambiare). Vale come una balla sua, a punti pieni, e nessuno lo sa;
-  - le balle sono quelle della redazione per quella notizia: ogni notizia (733), ogni domanda sugli amici (140) e ogni Balla Finale (114) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
+  - le balle sono quelle della redazione per quella notizia: ogni notizia (1.125), ogni domanda sugli amici (140) e ogni Balla Finale (205) ne ha esattamente 3. Quindi un ultimo prende 2 balle; due ultimi pari ne prendono 2 e 1; dal terzo in poi niente tasto;
   - le balle date a chi ha toccato il tasto (la scelta e quella scartata) non tornano in tavola come balle della redazione. Se nessuno lo tocca restano alla redazione;
   - online le balle partono solo quando si tocca il tasto, solo per quel telefono (`aiuto` → messaggio privato). Nella foto c'è solo chi può chiedere l'aiuto (`o.aiuto`).
 - Restano **NO**: la foto della serata da mandare e i punti alla redazione.
@@ -65,3 +65,9 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - I motivi di scarto più comuni: la risposta si indovina dalla frase, la sanno in tanti, la vera si riconosce dalla forma, le fonti danno versioni diverse.
 - Prova `ballaN3` in `migliora/balla.js`: chi ha già visto tutte le prime 733 notizie ne trova una nuova.
 - Risultato: 495 scritte, 392 tenute, 103 scartate; il gioco passa da 733 a 1.125 notizie. Gli Ig Nobel sono già 21 solo fra le nuove: basta così, altri temi.
+
+## 🔥 Le Balle Finali nuove del 23 dicembre 2026 (dal Cervello)
+- Da 114 a 205: 196 scritte in due giri, 91 tenute, 105 scartate. Istruzioni e fonti: `D:/SG-balla-frasi/ISTRUZIONI-FINALE.md`, `controlla-finale.js`, `inserisci-finale.js` (le fonti sono anche nei dati, sopra ogni notizia).
+- È più difficile delle notizie normali: tutti e due i pezzi devono essere sorprendenti. Lo scarto più comune è un pezzo che si indovina dalla frase (Natale → Babbo Natale, punire → carcerati): si sposta il buco su un altro dettaglio strano della stessa storia, o si butta.
+- La prova `ballaN1` controlla anche che chi ha già visto le prime 114 ne trovi una nuova.
+- Le quattro notizie con la conferma debole hanno trovato la seconda fonte e restano; ai gerbilli dei servizi inglesi tolti gli aeroporti (una fonte dice aeroporti, l'altra interrogatori).
