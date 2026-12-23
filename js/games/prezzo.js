@@ -265,7 +265,7 @@
     var IO = (online && t.mioId) || "host";
     var H = { modo: modo, fase: "lobby", sotto: null, k: 0, partita: 0, codice: online ? "…" : "", pronta: !online, imp: imp,
       players: [], guarda: [], arrivi: [], scadenza: 0, piano: [], ip: -1, avanti: [], ultimo: {} };
-    if (modo === "telefono") H.players = (t.giocatori || []).map(function (n, i) { return { id: "p" + i, nome: n, omino: null, punti: 0, carrello: [] }; });
+    if (modo === "telefono") H.players = (t.giocatori || []).map(function (n, i) { var PR = window.SGCuore && SGCuore.prepara; return { id: "p" + i, nome: n, omino: (PR && PR.gettoneScelto && PR.gettoneScelto(n, i)) || null, punti: 0, carrello: [] }; });
     else {
       H.players = [{ id: IO, nome: nomeHost, omino: t.mioOmino(nomeHost), punti: 0, carrello: [] }];
       if (modo === "bot") {
@@ -1615,7 +1615,7 @@
     // (14 dic 2026, ripasso) mentre si passa il telefono lo schermo dietro si scurisce: il cartello «Tocca a…» non copre più a metà riquadri e caselle
     if (S.sch) S.sch.classList.add("pz-passa");
     await ST.stacco(S, i, sotto); if (!vivoK(R, k)) { if (S.sch) S.sch.classList.remove("pz-passa"); return; }
-    await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶"); if (S.sch) S.sch.classList.remove("pz-passa"); if (!vivoK(R, k)) return;
+    await ST.aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶")); if (S.sch) S.sch.classList.remove("pz-passa"); if (!vivoK(R, k)) return;
     ST.accendiSolo(S, i); await ST.suSchermo(S, 500); if (!vivoK(R, k)) return;
     apri();
     await aspettaVm(R, function (vm) { return vm.k !== k || fatto(vm); });
@@ -2679,14 +2679,14 @@
     ],
     regole: [
       "Si indovina il <b>prezzo</b> di cose vere: la spesa, il caffè al bar, lo smartphone, la Vespa, una settimana al mare… Sono prezzi medi in Italia.",
-      "📺 <b>Come in TV</b>: si apre il sipario, compare un prodotto e avete <b>20 secondi</b> per scrivere il prezzo. Vince chi ci va <b>più vicino senza superarlo</b> (se superi di pochissimo, entro il 2%, vale ancora).",
+      "📺 <b>Come in TV</b>: si apre il sipario, compare un prodotto e avete <b>20 secondi</b> per scrivere il prezzo (25 sullo stesso telefono). Vince chi ci va <b>più vicino senza superarlo</b> (se superi di pochissimo vale ancora).",
       "🤫 Di solito le offerte sono <b>segrete</b>: si scoprono tutte alla fine. Se chi ospita sceglie le offerte <b>a vista</b>, si vedono arrivare: un prezzo già detto non si può ridire, e chi offre dopo può offrire <b>1 € più di un altro</b> (10 centesimi sui prezzi sotto i 20 €), per rubargli il posto.",
       "Se <b>sforate tutti</b>, si rifà una volta sola, tutti sotto l'offerta più bassa.",
-      "Punti: <b>300</b> al primo, <b>150</b> al secondo, <b>75</b> al terzo (con almeno 4 giocatori). <b>PREZZO GIUSTO!</b> (praticamente preciso): <b>+500</b>.",
+      "Punti: <b>300</b> al primo, <b>150</b> al secondo (con almeno 3 giocatori), <b>75</b> al terzo (con almeno 4). <b>PREZZO GIUSTO!</b> (praticamente preciso): <b>+500</b>.",
       "Chi vince l'Offerta sceglie il <b>gioco a premi</b>, e si gioca tutti insieme.",
-      "🎡 <b>La Ruota del 100</b>: girate tutti, poi decidete in segreto se girare ancora (si somma). Vince chi va più vicino a 100 senza superarlo: <b>200</b> al primo, 100 al secondo, 50 al terzo (con almeno 4 giocatori). 100 esatto: <b>+300</b> e il giro bonus (100 ancora +300, uno spicchio verde +150). Chi vince la Ruota ha un <b>indizio</b> sulla Vetrina.",
-      "🛍️ <b>La Vetrina finale</b>: tanti premi insieme. Poi ognuno sceglie in segreto: <b>la tengo</b> o prendo la <b>🎁 vetrina misteriosa</b> (la scopri solo dopo averla scelta). Offerta segreta sul totale della tua: vince chi ci va più vicino (in percentuale) senza superarlo. Punti: <b>450</b> al primo, 225 al secondo, 110 al terzo (con almeno 4 giocatori) e, se ci vai vicinissimo (entro il 3%), <b>VINCI TUTTO!</b> (+1.000) e ti porti a casa anche l'altra vetrina.",
-      "🎯 <b>Solo il prezzo</b>: esce un oggetto, 20 secondi, vince chi va più vicino (sopra o sotto, a meno che chi ospita scelga «Senza sforare»). Preciso: +500. <b>L'ultimo oggetto vale doppio.</b>",
+      "🎡 <b>La Ruota del 100</b>: girate tutti, poi decidete in segreto se girare ancora (si somma). Vince chi va più vicino a 100 senza superarlo: <b>200</b> al primo, 100 al secondo (con almeno 3 giocatori), 50 al terzo (con almeno 4). 100 esatto: <b>+300</b> e il giro bonus (100 ancora +300, uno spicchio verde +150). Chi vince la Ruota (nella Serata lunga la seconda) ha un <b>indizio</b> sulla Vetrina.",
+      "🛍️ <b>La Vetrina finale</b>: tanti premi insieme. Poi ognuno sceglie in segreto: <b>la tengo</b> o prendo la <b>🎁 vetrina misteriosa</b> (la scopri solo dopo averla scelta). Offerta segreta sul totale della tua: vince chi ci va più vicino (in percentuale) senza superarlo. Punti: <b>450</b> al primo, 225 al secondo (con almeno 3 giocatori), 110 al terzo (con almeno 4) e, se ci vai vicinissimo (entro il 3%), <b>VINCI TUTTO!</b> (+1.000) e ti porti a casa anche l'altra vetrina.",
+      "🎯 <b>Solo il prezzo</b>: esce un oggetto, 20 secondi (25 sullo stesso telefono), vince chi va più vicino (sopra o sotto, a meno che chi ospita scelga «Senza sforare»). Preciso: +500. <b>L'ultimo oggetto vale doppio.</b>",
       "Alla fine il <b>carrello</b>: cosa vi portate a casa (euro finti, solo per ridere). Vince chi ha più punti.",
       "<b>Sullo stesso telefono</b> si gioca a turno: con le offerte segrete vi passate il telefono."
     ],

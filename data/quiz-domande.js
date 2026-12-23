@@ -1,4 +1,4 @@
-// 💡 IL QUIZ — le domande (10236), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
+// 💡 IL QUIZ — le domande (10231), divise per argomento. Fatto da D:/SG-quiz-prove/domande/fai-dati.js:
 // NON modificarlo a mano. Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata, sbagliata]; il gioco mescola le risposte.
 // Le prime vengono dal Muro (data/muro-domande.js, con le sbagliate che mancavano aggiunte), le altre sono nuove con la fonte
 // (D:/SG-quiz-prove/domande/nuove), tutte rilette da un critico (D:/SG-quiz-prove/domande/critica).
@@ -998,7 +998,7 @@ window.SG_QUIZ_DOM = {
     [3,"Quale spagnolo discese tra il 1541 e il 1542 tutto il Rio delle Amazzoni, partendo dalle Ande?","Francisco de Orellana","Francisco Pizarro","Vasco de Balboa","Hernando de Soto"],
     [2,"Come si chiamava la grandiosa reggia che Nerone si fece costruire dopo l'incendio di Roma?","Domus Aurea","Domus Augustana","Villa Adriana","Villa Jovis"],
     [2,"Il Colosso di Rodi, una delle sette meraviglie antiche, raffigurava quale dio?","Helios","Poseidone","Zeus","Apollo"],
-    [1,"L'antica via Appia collegava Roma a quale città pugliese?","Brindisi","Bari","Taranto","Foggia"],
+    [1,"In quale città pugliese finiva l'antica via Appia, partita da Roma?","Brindisi","Bari","Foggia","Lecce"],
     [1,"Con quale frase Giulio Cesare annunciò una vittoria lampo in Asia Minore?","«Veni, vidi, vici»","«Alea iacta est»","«Carpe diem»","«Divide et impera»"],
     [1,"Quale famiglia regnò sulla Russia dal 1613 al 1917?","I Romanov","Gli Asburgo","Gli Hohenzollern","I Borbone"],
     [2,"Su quale nave britannica avvenne il famoso ammutinamento del 1789 nel Pacifico?","Il Bounty","L'Endeavour","Il Victory","Il Beagle"],
@@ -7793,8 +7793,6 @@ window.SG_QUIZ_DOM = {
     [2,"Come si chiamavano i due rover gemelli della NASA atterrati su Marte nel 2004?","Spirit e Opportunity","Viking e Pathfinder","Curiosity e Insight","Phoenix e Sojourner"],
     [3,"Quale Paese ha messo in orbita attorno a Marte la sonda «Hope», arrivata nel 2021?","Emirati Arabi Uniti","Arabia Saudita","India","Israele"],
     [2,"Come vengono spesso chiamati in Occidente gli astronauti cinesi?","Taikonauti","Cosmonauti","Spazionauti","Vyomanauti"],
-    [1,"Come si chiamava la stazione spaziale russa fatta precipitare nel Pacifico nel 2001?","Mir","Saljut","Skylab","Tiangong"],
-    [1,"Quale pianeta è così poco denso che, in teoria, galleggerebbe sull'acqua?","Saturno","Giove","Urano","Nettuno"],
     [2,"Quale asteroide è diventato famoso per il passaggio vicinissimo alla Terra previsto per aprile 2029?","Apophis","Bennu","Vesta","Eros"],
     [2,"Come si chiama la fascia di corpi ghiacciati oltre Nettuno, dove si trova anche Plutone?","Fascia di Kuiper","Nube di Oort","Fascia di Van Allen","Fascia principale"],
     [2,"Qual è la stella più luminosa della costellazione della Vergine?","Spica","Deneb","Capella","Antares"],
@@ -8099,7 +8097,6 @@ window.SG_QUIZ_DOM = {
     [3,"Giufà, lo sciocco astuto dei racconti popolari, è tipico della tradizione di quale regione?","Sicilia","Piemonte","Veneto","Liguria"],
     [2,"In quale paese europeo si trova Hameln, la città del pifferaio magico?","Germania","Austria","Olanda","Danimarca"],
     [2,"Lo scrittore Bram Stoker, autore di «Dracula», di quale nazionalità era?","Irlandese","Romeno","Scozzese","Americano"],
-    [2,"«La regina delle nevi» e «Il brutto anatroccolo» sono fiabe di quale autore?","Andersen","Perrault","I fratelli Grimm","Collodi"],
     [2,"Quale pianta, per la radice dalla forma quasi umana, è stata a lungo ritenuta magica?","La mandragola","L'aconito","La belladonna","Il vischio"],
     [3,"Quale uccello sacro egizio è considerato l'antenato della fenice?","Il Bennu","L'ibis","Il falco","L'avvoltoio"],
     [1,"Quale di questi animali NON fa parte dei «Musicanti di Brema»?","Il maiale","Il cane","Il gatto","Il gallo"],
@@ -8423,9 +8420,8 @@ window.SG_QUIZ_DOM = {
     [2,"Il cane Braccobaldo è un personaggio di quale casa di animazione?","Hanna-Barbera","Warner Bros.","Disney","Walter Lantz"],
     [3,"Quale diavolo buono è protagonista di un fumetto italiano edito da Bianconi dal 1954?","Geppo","Trottolino","Nonna Abelarda","Soldino"],
     [2,"Il Maestro Muten di «Dragon Ball», nel doppiaggio italiano, è il Genio di quale animale?","La tartaruga","La gru","Il drago","La scimmia"],
-    [2,"Nei fumetti Disney, che animale è Gambadilegno?","Un gatto","Un cane","Un orso","Un maiale"],
+    [2,"Nei fumetti Disney, che animale è Gambadilegno?","Un gatto","Un cane","Un lupo","Un maiale"],
     [1,"Orazio, l'amico di Topolino, che animale è?","Un cavallo","Un asino","Un cane","Un bue"],
-    [1,"Nella striscia di «Lupo Alberto», che animale è la sua fidanzata Marta?","Una gallina","Una pecora","Una mucca","Un'oca"],
     [2,"Come si chiama l'azienda della famiglia di Bulma in «Dragon Ball»?","Capsule Corporation","Red Ribbon","Stark Industries","Kame Corporation"],
     [3,"Con quale disegnatore Stan Lee creò Hulk nel 1962?","Jack Kirby","Steve Ditko","Bill Everett","John Buscema"],
     [3,"Qual è il vero cognome di Quino, il papà di Mafalda?","Lavado","Breccia","Mordillo","Oesterheld"],
@@ -9365,7 +9361,6 @@ window.SG_QUIZ_DOM = {
     [1,"Se di una cosa ce n'è «a iosa», ce n'è…","In grande quantità","Appena un po'","Giusto il necessario","Nessuna traccia"],
     [1,"Chi «mette le mani avanti» che cosa fa?","Si giustifica in anticipo","Vuole passare per primo","Si offre volontario","Minaccia qualcuno"],
     [2,"Che cosa vuol dire «fare il pelo e contropelo» a qualcuno?","Criticarlo senza pietà","Riempirlo di complimenti","Imitarlo alla perfezione","Batterlo al fotofinish"],
-    [1,"Quale mese prende il nome da Giano, il dio romano con due facce?","Gennaio","Marzo","Giugno","Maggio"],
     [2,"La parola «mammut» ci è arrivata dal francese, che a sua volta l'aveva presa da quale lingua?","Dal russo","Dall'arabo","Dall'hindi","Dal norvegese"],
     [1,"Una risposta «lapidaria» com'è?","Breve e netta","Lunga e confusa","Cattiva e offensiva","Vaga ed evasiva"],
     [1,"Di chi è «logorroico» che cosa si può dire?","Che non smette di parlare","Che dimentica tutto","Che si lamenta del cibo","Che parla nel sonno"],

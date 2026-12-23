@@ -3859,7 +3859,7 @@
       ["corta", "normale", "lunga"].forEach(function (k) {
         var b = el("button", { class: "modo-chip" + (k === "normale" ? " attiva" : ""), style: "justify-content:center;flex-direction:column", onclick: function () {
           dove.lung = k; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva");
-        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: LUNGHEZZE[k] * DOM_GIRO + " domande · " + (UNO_PER_CAT ? LUNGHEZZE[k] + " poteri" : MANO_L[k] + " poteri") })]);
+        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: UNO_PER_CAT ? LUNGHEZZE[k] + " categorie · " + LUNGHEZZE[k] * DOM_GIRO + " domande" : LUNGHEZZE[k] * DOM_GIRO + " domande · " + MANO_L[k] + " poteri" })]);
         g.appendChild(b);
       });
       box.appendChild(g);

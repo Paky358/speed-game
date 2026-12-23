@@ -1599,8 +1599,8 @@
     riserva: true,
     riassunto: function (imp) { var c = imp.cambi != null ? imp.cambi : 3, k = catValide(imp.cat); return (imp.giri || 3) + " round · " + (imp.tempo || 75) + " secondi per scrivere · " + (k.length === 1 ? CAT_DI[k[0]].e + " " + CAT_DI[k[0]].n : k.length ? k.length + " categorie" : "🎲 categoria a sorte") + " · " + (c ? c + (c === 1 ? " cambio" : " cambi") + " di meme" : "cambi di meme senza limite"); },
     regole: [
-      "A ogni round esce una <b>categoria</b> (animali, cartoni, film e serie…: a sorte, o quelle scelte dall'host) e ognuno riceve un <b>meme famoso coi riquadri vuoti</b>: tocca un riquadro, scrivi il tuo testo e guarda subito come viene. Se non ti ispira, puoi toccare <b>🔄 Cambia meme</b> (quante volte in tutta la partita lo sceglie l'host: di solito 3).",
-      "Poi i meme passano uno alla volta, <b>senza nome</b>: vota quanto fa ridere (😂 fortissimo 200 punti, 🙂 carino 100, 😐 meh 0). Il tuo non lo voti. Se piace a tutti con 😂: <b>💯 +200</b>.",
+      "A ogni round esce una <b>categoria</b> (animali, cartoni, film e serie…: a sorte, o quelle scelte da chi ospita) e ognuno riceve un <b>meme famoso coi riquadri vuoti</b>: tocca un riquadro, scrivi il tuo testo e guarda subito come viene. Se non ti ispira, puoi toccare <b>🔄 Cambia</b> (quante volte in tutta la partita lo sceglie chi ospita: di solito 3; all'ultimo round no).",
+      "Poi i meme passano uno alla volta, <b>senza nome</b>: vota quanto fa ridere (😂 fortissimo 200 punti, 🙂 carino 100, 😐 meh 0). Il tuo non lo voti. Se piace a tutti con 😂: <b>💯 +200</b> (da 3 giocatori in su).",
       "Alla rivelazione si scopre chi li ha scritti, dal meno votato al più votato. L'<b>ultimo round</b> è uguale per tutti: lo stesso meme, punti doppi!",
       "Alla fine il <b>⭐ meme della serata</b> si manda su WhatsApp, e con <b>📥 Salva tutti</b> ti tieni tutti i meme della partita. I modelli dei meme arrivano da imgflip.com."
     ],

@@ -313,7 +313,7 @@
         con ? (r.spia === "sa" ? SIM.ico + " " + SIM.il + " sa di esserlo" : SIM.ico + " c'è " + SIM.il + " (non lo sa)") : null, r.mani > 0 ? r.mani + (r.mani > 1 ? " mani" : " mano") : "mano dopo mano"].filter(Boolean).join(" · ");
     },
     regole: [
-      "Uno di voi è l'<b>infiltrato</b>: non ha la parola. Tutti gli altri hanno la stessa parola segreta. <b>Sullo stesso telefono</b> il telefono passa di mano: ognuno <b>tiene premuto</b> per vederla in segreto.",
+      "Uno di voi è l'<b>infiltrato</b>: non ha la parola. Tutti gli altri hanno la stessa parola segreta (tranne il Sosia, se c'è). <b>Sullo stesso telefono</b> il telefono passa di mano: ognuno <b>tiene premuto</b> per vederla in segreto.",
       "Prima si sceglie il <b>tema</b> (Cibo, Calcio e sport, Personaggi famosi…) oppure <b>🎲 Tutti i temi</b>. 🌶️ Serata piccante esce solo se la scegliete apposta.",
       "<b>" + SIM.ico + " " + SIM.Il + "</b>: di partenza uno dei cittadini riceve una parola simile a quella degli altri (mare/lago) e <b>non lo sa</b>: crede di avere quella giusta! Nelle «Altre regole» si può fargli sapere che è " + SIM.il + " o toglierlo. C'è da 4 giocatori in su.",
       "Cosa sa l'infiltrato: solo il <b>tema</b> oppure <b>niente</b>. Senza " + SIM.il + ", si può dargli una parola <b>simile</b> alla vostra.",
@@ -321,8 +321,8 @@
       "Lo spoglio svela il più votato: «Sara era…» <b>l'infiltrato</b> oppure <b>innocente</b>. L'infiltrato scoperto ha un'<b>ultima possibilità</b>: se indovina la parola degli altri si salva e prende <b>+2</b>. In 3 giocatori ha <b>due tentativi</b>.",
       "Punti: chi vota l'infiltrato <b>+2</b>, chi vota " + SIM.il + " <b>+1</b>. L'infiltrato prende <b>+3</b> se non è il più votato (basta un pareggio per salvarsi); " + SIM.il + " <b>+2</b> se si salva. A fine mano si scopre chi era " + SIM.il + ", con le due parole.",
       "Si gioca <b>mano dopo mano</b>: i punti si sommano e a fine mano c'è il totale, con 👑 a chi è in testa. «<b>Un'altra mano</b>» riparte con gli stessi giocatori e una parola nuova; «<b>🏁 Basta così</b>» chiude con la classifica e il vincitore.",
-      "<b>Online</b>: ognuno vede la sua parola sul suo telefono. Gli <b>indizi</b> si scrivono di nascosto e si svelano <b>tutti insieme</b> (oppure si dicono a voce, se l'host sceglie così). Poi si discute e si vota sul telefono. A fine mano la mano dopo parte da sola; l'host può chiudere con «🏁 Basta così».",
-      "<b>🔪 A eliminazione</b> (se l'host lo sceglie): dopo ogni voto il più votato <b>esce</b> e si scopre chi era. Chi resta fa un altro giro di indizi con la <b>stessa parola</b>, finché l'infiltrato è fuori (vincono i cittadini) o restate in 2 con l'infiltrato dentro (vince lui). L'infiltrato scoperto ha l'ultima possibilità: se indovina la parola, vince lui. Pareggio: nessuno esce e si rifà il giro; al secondo pareggio di fila, <b>ballottaggio</b> solo tra i pari. Chi esce non vota più: guarda.",
+      "<b>Online</b>: ognuno vede la sua parola sul suo telefono. Gli <b>indizi</b> si scrivono di nascosto e si svelano <b>tutti insieme</b> (oppure si dicono a voce, se chi ospita sceglie così). Poi si discute e si vota sul telefono. A fine mano la mano dopo parte da sola; chi ospita può chiudere con «🏁 Basta così».",
+      "<b>🔪 A eliminazione</b> (se chi ospita lo sceglie): dopo ogni voto il più votato <b>esce</b> e si scopre chi era. Chi resta fa un altro giro di indizi con la <b>stessa parola</b>, finché l'infiltrato è fuori (vincono i cittadini) o restate in 2 con l'infiltrato dentro (vince lui). L'infiltrato scoperto ha l'ultima possibilità: se indovina la parola, vince lui. Pareggio: nessuno esce e si rifà il giro; al secondo pareggio di fila, <b>ballottaggio</b> solo tra i pari. Chi esce non vota più: guarda.",
       "Punti a eliminazione: <b>+2</b> a ogni cittadino se vincono (anche a chi è uscito). L'infiltrato <b>+1</b> per ogni giro in cui resta dentro e <b>+3</b> se vince; " + SIM.il + " <b>+2</b> se arriva alla fine.",
       "<b>👥 Due infiltrati</b> (da 7 giocatori, nelle «Altre regole»): si sceglie se <b>si conoscono</b> (ognuno vede chi è l'altro) o no. Col voto una volta, chi vota uno dei due prende +2. A eliminazione i cittadini vincono quando sono fuori tutti e due; gli infiltrati quando sono tanti quanti i cittadini rimasti. Con 2 infiltrati " + SIM.il + " c'è da 8 giocatori."
     ],
@@ -859,7 +859,7 @@
     var testa = inTesta(st.g.map(function (gg) { return gg.punti; }));
     st.g.forEach(function (gg, k) {
       var x = riga(gg, k), r = ruoloL(st, k), segno = r === "imp" ? "🕵️" : r === "spia" ? SIM.ico : "";
-      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 3ch" +
+      lista.appendChild(el("div", { class: "im-es-r", style: "grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 1.4em auto 3ch" +
         ";padding:" + (n > 6 ? "3px" : "7px") + " 10px;font-size:" + (n > 6 ? ".9rem" : "1rem") }, [
         el("span", { class: n > 6 ? "" : "due", style: "font-weight:700", text: (testa[k] ? "👑 " : "") + (segno ? segno + " " : "") + gg.nome }),
         el("span", { class: "modulo-nota" + (n > 6 ? "" : " due"), style: "margin:0;font-size:inherit", text: x.voto }),
@@ -2644,8 +2644,8 @@
       ".im-es-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.im-es-r .nm{font-weight:800}.im-es-r .vo{opacity:.85}",
       // (22 dic 2026) fino a 6 in partita i nomi lunghi vanno su due righe invece di finire coi puntini («👑 🕵️ Sus…»)
       ".im-es:not(.fitta) .im-es-r .nm,.im-es:not(.fitta) .im-es-r .vo,.im-es-r .due{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}",
-      ".im-es-r .se{text-align:center;overflow:visible}.im-es-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch;gap:8px;padding:0 10px;font-size:.68rem;font-weight:800;opacity:.6;text-align:right;line-height:1;flex:none}",
-      ".im-es-r.cse{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 1.4em auto 2.6ch}",
+      ".im-es-r .se{text-align:center;overflow:visible}.im-es-t{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 1.4em auto 2.6ch;gap:8px;padding:0 10px;font-size:.68rem;font-weight:800;opacity:.6;text-align:right;line-height:1;flex:none}",
+      ".im-es-r.cse{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) 1.4em auto 2.6ch}",
       "@media (max-height:700px){.im-es.fitta .im-es-r{padding:1px 8px;font-size:.82rem}}.im-es{overflow-y:auto}",
       ".im-es.strette{gap:2px}.im-es.strette .im-es-r{padding:0 8px;font-size:.8rem;line-height:1.35}",
       ".im-es.coppie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}.im-es.coppie .im-es-t{display:none}.im-es.coppie .vo{display:none}.im-es.coppie .im-es-r,.im-es.coppie .im-es-r.cse{grid-template-columns:minmax(0,1fr) auto auto minmax(1.2ch,auto);gap:5px;padding:1px 7px}",

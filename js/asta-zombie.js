@@ -184,6 +184,9 @@
     S.forEach(function (s) { s.visti = {}; });
     var grazia = S.length <= 3 ? Math.max(NN.grazia, NN.graziaPochi || 0) : NN.grazia;
     var sale = S.length >= (NN.folla || 99) ? NN.saleFolla : NN.sale;   // a ogni prova diventa più dura
+    // 👣📌 (23 dic 2026, idea del proprietario) le tracce: un oggetto non d'oro ne può lasciare una, che torna a galla in una prova di un altro tipo.
+    // Frasi, numeri e interruttore stanno in data/asta-tracce.js: se quel file non è caricato il racconto è quello di sempre
+    var TR = (radice.SG_ASTA_TRACCE || {})[M === ZOMBIE ? "zombie" : M.id] || null, lasciate = 0;
     function manca(s, p) { return !s.visti[p] && !!s.kit[p][0]; }
     function tuttoVisto() { return vivi().every(function (s) { return PP.every(function (p) { return !manca(s, p); }); }); }
     // la prova: un tipo che qualcuno in gioco non ha ancora usato, a caso tra quelli che lasciano il posto agli altri nelle prove dopo (alcune
@@ -202,7 +205,7 @@
       var p = pesca(R, qui); return lista.filter(function (t) { return EMG[t].posto === p; });
     }
     // quanto conta l'oggetto: la distanza dall'argento per il peso del suo tipo (23 dic 2026, il proprietario: «ogni oggetto deve pesare in egual modo»)
-    var pesi = (NN.peso || {})[S.length <= 3 ? "pochi" : S.length <= 6 ? "medi" : "tanti"] || {};
+    var pesi = (TR ? TR.peso : NN.peso || {})[S.length <= 3 ? "pochi" : S.length <= 6 ? "medi" : "tanti"] || {};
     function pesato(tab, tier, p) { return tab.B + (tab[tier] - tab.B) * (pesi[p] || 1); }
     var EV = NN.eventi || {}, FE = F.eventi || {};
     // 🛒🚁 gli eventi rari si decidono all'inizio, col seme: in quali partite e quando (mai dall'andamento del racconto)
@@ -232,6 +235,7 @@
       }
       V.forEach(function (s) { s.saltato = scelti.indexOf(s) < 0 ? s.saltato + 1 : 0; });
       scelti = mescola(R, scelti);
+      var tracceQui = 0;
       var chiude = -1;   // il momento in cui è caduto l'ultimo rivale
       scelti.forEach(function (s) {
         if (!s.vivo) return;
@@ -243,6 +247,9 @@
         var pOk = Math.max(0.14, Math.min(0.95, pesato(NN.ok, tier, E.posto))) - sale * f - (s.ferito ? NN.ferito : 0);
         var pMale = pesato(NN.male, tier, E.posto) + sale * f + (s.ferito ? NN.ferito : 0) + (tipo === M.pesante && ogg && /p/.test(ogg.tag) ? NN.pesante : 0);
         s.visti[E.posto] = 1;
+        // 📌 una traccia lasciata prima torna a galla: la prova è più dura, ma non è detta (e nelle prove dove nessuno è fuori non torna)
+        var torna = TR && s.traccia && s.traccia.posto !== E.posto && f >= grazia ? s.traccia : null;
+        if (torna) { s.traccia = null; pOk = Math.max(0.1, pOk - TR.ok); pMale += TR.male; }
         // «fuori» non lascia mai nessuno: se sarebbe l'ultimo a uscire, si salva per un pelo
         var alleato = s.alleaF === f ? s.alleaCon : null;   // 🛒 la notte in coppia dopo l'incontro: ci si copre le spalle
         if (alleato != null) { pOk += EV.alleaOk || 0; pMale = Math.max(0, pMale - (EV.alleaMale || 0)); }
@@ -264,6 +271,14 @@
         var m = { k: "m", chi: s.i, tipo: tipo, posto: E.posto, ogg: mini(ogg),
           es: es, eff: eff, fatto: testo.fatto, battuta: testo.battuta, att: s.att >= 1 && s.causa ? s.causa : null };
         if (alleato != null) m.allea = alleato;
+        if (torna) m.torna = { nome: torna.nome, e: torna.e, testo: torna.testo };
+        // 👣 l'oggetto lascia una traccia, anche quando salva (una per volta a testa)
+        if (TR && ogg && es !== "male" && !s.traccia && lasciate < TR.max && tracceQui < TR.perProva && f < NN.fasi - 1 && vivi().length > 1 &&
+          TR.frasi[ogg.nome] && R() < (TR.lascia[ogg.tier] || 0)) {
+          var fT = TR.frasi[ogg.nome]; lasciate++; tracceQui++;
+          s.traccia = { posto: E.posto, nome: ogg.nome, e: ogg.emoji, testo: pesca(R, fT.slice(1)).replace(/\{A\}/g, s.nome) };
+          m.traccia = fT[0].replace(/\{A\}/g, s.nome);
+        }
         // le conseguenze: l'oggetto perso (o il compagno scappato) non torna; la ferita si ricorda (e si cura col compagno giusto)
         if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = (notte ? "Notte " : "Giorno ") + g; }
         else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null;   // (perso quello che faceva rumore: non è più lui ad attirarli)

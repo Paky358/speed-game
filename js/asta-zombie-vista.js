@@ -95,6 +95,12 @@
       // 🙈 (3 dic 2026 notte) il duello: tutti e due, ognuno col suo oggetto, nell'ordine del racconto (mai prima chi vince)
       ".zb-chi.duo{gap:8px;}.zb-chi.duo .zb-g,.zb-chi.duo .zb-o{width:48px;height:48px;font-size:1.6rem;}.zb-chi.duo .zb-con{font-size:1rem;}",
       // 🙈 l'esito (e la riga della riserva) compaiono DOPO che si è cominciata a leggere la frase: l'occhio non li vede prima (--poi dalla lunghezza)
+      // 👣📌 le tracce (23 dic 2026)
+      ".zb-tor{width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 11px;border-radius:12px;font-size:.88rem;line-height:1.3;background:rgba(255,194,71,.1);color:#ffe2a6;box-shadow:inset 0 0 0 1px rgba(255,194,71,.35);}",
+      ".zb-tor .nome{display:block;font-size:.76rem;font-weight:800;color:#ffc247;}.zb-tor b{font-weight:900;color:#fff;}",
+      // (con la traccia che torna a galla la riga di chi e con cosa è più bassa, col nome dell'oggetto accanto: gli zaini in alto restano da leggere)
+      ".zb-chi.basso{min-height:42px;gap:9px;}.zb-chi.basso .zb-g,.zb-chi.basso .zb-o{width:42px;height:42px;flex:none;font-size:1.45rem;}.zb-chi.basso .zb-con{font-size:1rem;}.zb-chi.basso .zb-ogg{margin:0;text-align:left;min-width:0;line-height:1.2;}.zb-tor+.zb-frase{min-height:0;}",
+      ".zb-tra{max-width:100%;box-sizing:border-box;font-size:.84rem;line-height:1.3;color:#c9cfe6;}",
       ".zb-poi{animation:zbPoi .45s ease-out both;animation-delay:var(--poi,1.4s);}@keyframes zbPoi{0%{opacity:0;transform:translateY(6px);}100%{opacity:1;transform:none;}}",
       ".zb-ogg{margin-top:-4px;text-align:center;font-size:.8rem;font-weight:800;color:var(--o-tenue);}",
       ".zb-frase{font-size:1.14rem;line-height:1.35;font-weight:600;min-height:3.9em;}",
@@ -310,16 +316,20 @@
         // senza l'oggetto (perso prima, o il compagno scappato): si vede quello che non c'è più, sbarrato
         var vuoto = !mm.ogg && (r.inizio ? (statoAl(r, P.i - 1, N)[mm.chi] || { via: {} }).via[mm.posto] :
           (((r.zaini[mm.chi] || {}).posti || []).filter(function (q2) { return q2.posto === mm.posto; })[0] || {}).perso);
-        var chi = el("div", "zb-chi"); chi.appendChild(gettone(G, mm.chi, T.fuori)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
+        var chi = el("div", "zb-chi" + (mm.torna ? " basso" : "")); chi.appendChild(gettone(G, mm.chi, T.fuori)); chi.appendChild(el("span", "zb-con", "+")); chi.appendChild(medaglione(mm.ogg || vuoto, mm.ogg ? "" : "perso"));
         corpo.appendChild(chi);
-        corpo.appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
+        (mm.torna ? chi : corpo).appendChild(el("div", "zb-ogg", mm.ogg ? mm.ogg.nome + (mm.ogg.da != null && nomi[mm.ogg.da] ? " (era di " + nomi[mm.ogg.da] + ")" : "") : vuoto ? "Senza più: " + vuoto.nome : "Niente"));
+        // 📌 la traccia che torna a galla: col nome dell'oggetto, prima di sapere com'è andata
+        if (mm.torna) { var tor = el("div", "zb-tor"); tor.appendChild(el("span", "nome", "📌 Torna a galla: " + mm.torna.nome)); tor.appendChild(nomeB(mm.torna.testo, nomi[mm.chi])); corpo.appendChild(tor); }
         var fr = el("div", "zb-frase"); fr.appendChild(nomeB(mm.fatto, nomi[mm.chi]));
         if (mm.battuta) { var bt = el("span", "bt"); bt.appendChild(nomeB(mm.battuta, nomi[mm.chi])); fr.appendChild(bt); }
         corpo.appendChild(fr);
-        var es = esito(mm, nomi[mm.chi], T), lg = mm.fatto + (mm.battuta || "");
+        var es = esito(mm, nomi[mm.chi], T), lg = (mm.torna ? mm.torna.testo : "") + mm.fatto + (mm.battuta || "");
         if (P.k === "deciso") corpo.appendChild(el("div", "zb-es " + es[0], es[1]));   // (il momento che ha deciso: si sa già)
         else corpo.appendChild(poi(el("div", "zb-es " + es[0], es[1]), lg));
         if (mm.resta) corpo.appendChild(P.k === "deciso" ? el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome) : poi(el("div", "zb-ris", "🎒 Per fortuna c'è la riserva: " + mm.resta.nome), lg));
+        // 👣 la traccia lasciata: si vede dopo l'esito
+        if (mm.traccia && P.k !== "deciso") corpo.appendChild(poi(el("div", "zb-tra", "👣 " + mm.traccia), lg));
       } else if (DUE[P.k]) {
         // 🛒 l'incontro e 🚁 l'elicottero: le due persone (e quello che fa gola, o il mezzo e l'arma del duello)
         carta.classList.add("due");

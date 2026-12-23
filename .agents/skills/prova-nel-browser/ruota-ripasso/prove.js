@@ -271,4 +271,21 @@
     out.push(visto ? "avviso degli XP " + ((visto - prima) / 1000).toFixed(1) + " s dopo «X vince!»" : "nessun avviso di XP (partita troppo corta)");
     return out.join(" · ");
   } });
+  // rp6 le frasi nuove di data/ruota-nuove-d.js: caricate, senza doppioni, il gioco le pesca e le più lunghe stanno nel tabellone a 360x640
+  COPIONE.aggiungi("rp6", { nome: "Ruota: le frasi nuove si pescano e le più lunghe stanno nel tabellone a 360", fai: async function () {
+    var out = [], testo = await (await fetch("data/ruota-nuove-d.js?" + Date.now())).text(), fin = {}; new Function("window", testo)(fin); var N = fin.SG_RUOTA_FRASI, viste = {};
+    var lung = N.slice().sort(function (a, b) { return b.f.length - a.f.length; }), scelte = lung.slice(0, 2).concat([N.slice().sort(function (a, b) { return Math.max.apply(0, b.f.split(" ").map(function (x) { return x.length; })) - Math.max.apply(0, a.f.split(" ").map(function (x) { return x.length; })); })[0]]);
+    for (var i = 0; i < scelte.length; i++) {
+      var nome = "L" + i; await W.apriTel(nome, { x: 0, spiaRv: true, prima: function (w) { w.__RUOTA_SPIEGA = false; w.__impR = { manche: 3, prenota: false, veloce: false, mistero: false, cruci: false, express: false }; } }); W.misuraTel(nome, 360, 640, 0);
+      var w = W.finestra(nome); if (!w.__RUOTA) await w.SGCuore.scaricaGioco(w.SGCuore.giocoDa("ruota"));
+      var T = w.SG_RUOTA_FRASI; if (!i) { T.forEach(function (x) { if (viste[x.f]) no("doppia: " + x.f); viste[x.f] = 1; }); N.forEach(function (x) { if (!viste[x.f]) no("non caricata: " + x.f); }); out.push(T.length + " frasi, " + N.length + " nuove, nessuna doppia"); }
+      w.SG_RUOTA_TEMPO = []; w.SG_RUOTA_FRASI = [{ c: scelte[i].c, f: scelte[i].f }];   // (così la manche pesca per forza questa)
+      await stessoTelefono(nome, ["Paky", "Giulia"]); var Q = w.__RUOTA.ultima; if (Q.frase !== scelte[i].f) no("pescata «" + Q.frase + "»");
+      await W.dorme(600); var cas = qa(w, ".ru-tab .ru-cella:not(.vuota)"), lett = Q.frase.replace(/ /g, "").length, piene = 0;
+      cas.forEach(function (c) { var r = c.getBoundingClientRect(); if (!r.width) return; piene++; if (r.left < -0.5 || r.right > w.innerWidth + 0.5 || r.top < -0.5 || r.bottom > w.innerHeight) no("casella fuori con «" + Q.frase + "»"); });
+      if (piene < lett) no("caselle " + piene + " per " + lett + " lettere"); await W.scatta(nome, "rp6-" + i);
+      out.push("«" + Q.cat + ": " + Q.frase + "» intera");
+    }
+    return out.join(" · ");
+  } });
 })();

@@ -9,6 +9,77 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 737,
+    data: "23 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 244 coppie di parole",
+    descrizione: [
+      "Le coppie ora sono 2.835: ancora più serate senza parole ripetute.",
+      "Il tema 🛍️ Marche e negozi cresce di quasi la metà.",
+      "Tante scene in cui ti riconosci: «Capello nel piatto» o «Moscerino nel bicchiere»?"
+    ]
+  },
+  {
+    v: 736,
+    data: "23 dicembre 2026",
+    titolo: "🎨 I giochi hanno le loro immagini",
+    descrizione: [
+      "Al posto delle faccine del telefono ci sono 62 immagini nuove, disegnate apposta coi colori di Revel House: il campanello di «PRENOTO!», il detective dell'Infiltrato, la moneta del Black Jack, le medaglie, il dado, il fuoco…",
+      "Si vedono in tutti i giochi accesi, uguali su ogni telefono. Le mani sono color pelle, non più gialle.",
+      "Sui computer con Windows 10 la moneta non è più un quadratino vuoto né un sacchetto."
+    ]
+  },
+  {
+    v: 735,
+    data: "23 dicembre 2026",
+    titolo: "👋 Più facile la prima volta",
+    descrizione: [
+      "Abbiamo riaperto otto giochi come chi non li ha mai visti: L'Infiltrato, Indovina il Prezzo, La Ruota Fortunata, La Linea del Tempo, La Balla Colossale, Memata, Parole in Codice e Il Quiz.",
+      "In «Come si gioca» le regole ora dicono proprio quello che succede: punti, secondi e nomi dei tasti.",
+      "Sullo stesso telefono, in Indovina il Prezzo e nella Linea del Tempo in partita resta il gettone che avete scelto.",
+      "I nomi lunghi si leggono interi: sul punteggio e sui tasti della Ruota, nei risultati dell'Infiltrato e quando si prepara la partita.",
+      "La Ruota sullo stesso telefono comincia da 2 giocatori. Da soli c'è «Contro i Bot»."
+    ]
+  },
+  {
+    v: 734,
+    data: "23 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: 2.600 frasi nuove",
+    descrizione: [
+      "✍️ Ora le frasi sono quasi 6.300: tra manche, giochi veloci e finale ci metterete molto di più prima di rivederne una.",
+      "🆕 Trentuno categorie nuove: Internet e social, Serata tra amici, Amore e appuntamenti, Quando ero piccolo, Fantacalcio, Cani, gatti e padroni, Università ed esami, Bugie bianche, Superstizioni, Al concerto, Natale in famiglia e tante altre.",
+      "😂 Tante frasi di quelle che dite davvero: «Chi ha finito la carta igienica?», «Stiamo chiudendo, ragazzi», «Non sono un robot»."
+    ]
+  },
+  {
+    v: 733,
+    data: "23 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: 722 carte nuove",
+    descrizione: [
+      "Le carte passano da 1.908 a 2.630, in tutte e dieci le categorie.",
+      "Dentro ci sono serie e cartoni, film, tormentoni e Sanremo, videogiochi, telefoni e app, campioni, parchi divertimento e marche di casa nostra.",
+      "Ogni anno è stato controllato due volte, su fonti diverse."
+    ]
+  },
+  {
+    v: 732,
+    data: "23 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: 836 coppie di parole nuove",
+    descrizione: [
+      "Le coppie passano da 1.755 a quasi 2.600: serie TV, film, cibo, città, cantanti, calciatori e scene di tutti i giorni.",
+      "C'è un tema nuovo: 🛍️ Marche e negozi. Nike o Adidas? Chi bluffa deve stare attento.",
+      "Il tema «Film, serie e cartoni» è più che raddoppiato."
+    ]
+  },
+  {
+    v: 731,
+    data: "23 dicembre 2026",
+    titolo: "🔥 Disegna e Indovina: una parola difficile tra le tre",
+    descrizione: [
+      "Ora di partenza una delle tre parole da scegliere è difficile 🔥 e vale il 50% in più. La prende solo chi vuole.",
+      "Preferite solo quelle facili? Nelle regole mettete «🙂 Facili»."
+    ]
+  },
+  {
     v: 730,
     data: "23 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 222 notizie nuove",

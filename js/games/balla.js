@@ -294,9 +294,9 @@
       "🙏 <b>Aiutami a mentire</b>: dal secondo round, chi è ultimo in classifica può farsi dare due balle pronte e sceglierne una. Vale come una balla sua, e nessuno lo saprà.",
       "👥 <b>Parliamo di te</b>: in certi round la domanda è su uno di voi («Il cibo che Luca non mangerebbe mai è…»). Lui scrive la <b>verità</b>, gli altri le balle. Lui non vota e prende <b>+100</b> per ogni amico che trova la sua verità.",
       "😂 <b>Che balla!</b> Quando le balle si scoprono, toccate 😂 su quelle che vi fanno ridere (non sulla vostra). La balla con più risate del round (almeno 2; in 3 giocatori ne basta 1) è la <b>Balla d'oro</b>: +100 a chi l'ha scritta. A pari risate vince quella che ha ingannato più amici.",
-      "🎯 <b>Sceglie chi è ultimo</b>: prima di ogni notizia chi è ultimo in classifica sceglie l'argomento tra tre (🐾 Animali, 🏛️ Storia, 🍝 Italia…).",
-      "🔥 <b>La Balla Finale</b>: l'ultima notizia ha <b>due pezzi mancanti</b>. Si inventano tutti e due e vale il <b>triplo</b>: +600 per la verità, +300 per ogni amico ingannato. Alla fine vince chi ha più punti, e sul podio ci sono i premi: Re delle balle, Detective, Credulone e Balla d'oro.",
-      "<b>Online</b> ognuno scrive e vota dal suo telefono, tutti insieme: 75 secondi per la balla e 45 per il voto."
+      "🎯 <b>Sceglie chi è ultimo</b>: prima di ogni notizia, tranne l'ultima, chi è ultimo in classifica sceglie l'argomento tra tre (🐾 Animali, 🏛️ Storia, 🍝 Italia…).",
+      "🔥 <b>La Balla Finale</b>: l'ultima notizia ha <b>due pezzi mancanti</b>. Si inventano tutti e due e vale il <b>triplo</b>: +600 per la verità, +300 per ogni amico ingannato. (Con «👥 Solo amici» non c'è: l'ultima domanda è su uno di voi e vale il doppio.) Alla fine vince chi ha più punti, e sul podio ci sono i premi: Re delle balle, Detective, Credulone e Balla d'oro.",
+      "<b>Online</b> ognuno scrive e vota dal suo telefono, tutti insieme: 75 secondi per la balla (100 nella Balla Finale) e 45 per il voto."
     ],
 
     impostazioni: function (box, dove, aiuti) {
@@ -329,7 +329,7 @@
     riassunto: function (imp) {
       imp = imp || {};
       var am = (window.SG_BALLA_AMICI || []).length ? ({ no: "Solo notizie", solo: "Solo amici" }[imp.amici] || "Notizie e amici") : "Solo notizie";
-      return (imp.round || 5) + " round · " + am + (imp.sceglie === false ? "" : " · 🎯 sceglie chi è ultimo") + " · " + (imp.ride === false ? "senza «Che balla!»" : "😂 Che balla!");
+      return (imp.round || 5) + " round · " + am + (imp.sceglie === false || am === "Solo amici" ? "" : " · 🎯 sceglie chi è ultimo") + " · " + (imp.ride === false ? "senza «Che balla!»" : "😂 Che balla!");
     },
 
     avvia: function (t) {
@@ -2030,7 +2030,7 @@
   function testoLobby(vm) {
     var am = vm.modoAmici === "solo" ? " Ogni round una domanda su uno di voi: lui scrive la verità, gli altri le balle."
       : vm.modoAmici === "no" ? "" : " Ogni tanto la domanda è su uno di voi (👥 Parliamo di te).";
-    return "Si gioca con " + (vm.giri === 1 ? "1 round" : vm.giri + " round") + "." + am + (vm.sceglie === false ? "" : " 🎯 L'argomento lo sceglie chi è ultimo.")
+    return "Si gioca con " + (vm.giri === 1 ? "1 round" : vm.giri + " round") + "." + am + (vm.sceglie === false || vm.modoAmici === "solo" ? "" : " 🎯 L'argomento lo sceglie chi è ultimo.")
       + (vm.modoAmici === "solo" ? "" : " 🔥 L'ultima notizia è la Balla Finale, coi punti tripli.") + (vm.ride === false ? "" : " 😂 Alle balle più divertenti va la Balla d'oro.");
   }
   function lobbyB(t, vm, cb) {

@@ -347,6 +347,36 @@
     W.__sb9 = D.chi;
     return N.join(" · ");
   } });
+  // ⚙️ Regole nella saletta: il tasto «Facili» o «Anche difficili», poi si chiude il foglio
+  async function parole(X, quale) {
+    var P = X.P, D = P.document;
+    if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole, button"); }, 5000)) no("non trovo ⚙️ Regole");
+    var chip = await W.aspetta(function () { return [].filter.call(D.querySelectorAll(".modo-chip"), function (b) { return b.offsetParent && b.textContent.indexOf(quale) >= 0; })[0]; }, 4000);
+    if (!chip) no("nelle regole non c'è «" + quale + "»");
+    var accesa = [].filter.call(D.querySelectorAll(".modo-chip.attiva"), function (b) { return /Facili|Anche difficili/.test(b.textContent); }).map(function (b) { return b.textContent; }).join();
+    chip.click(); await W.dorme(150);
+    var chiudi = [].filter.call(D.querySelectorAll("button"), function (b) { return b.offsetParent && (/Fatto/.test(b.textContent) || b.getAttribute("aria-label") === "Chiudi"); })[0];
+    if (!chiudi) no("il foglio delle regole non si chiude"); chiudi.click(); await W.dorme(300);
+    return accesa;
+  }
+  // sb12: di partenza le parole difficili sono accese (una sola tra le 3 di ognuno, con 🔥 +50%); spente dalle regole, tre facili
+  [["sb12", false], ["sb12b", true]].forEach(function (c) {
+    COPIONE.aggiungi(c[0], { nome: c[1] ? "Scarabocchio: regola messa su «Facili»: tre parole facili a tutti" : "Scarabocchio: di partenza una parola su tre è difficile", fai: async function () {
+      var X = await stanza(["Luca", "Giulia"]), accesa = "";
+      if (vm(X.C).difficili !== true) no("di partenza le parole difficili sono spente");
+      if (c[1]) { accesa = await parole(X, "Facili"); if (!/Anche difficili/.test(accesa)) no("nelle regole era acceso «" + accesa + "»");
+        if (!await W.aspetta(function () { return vm(X.C).difficili === false; }, 4000)) no("la regola spenta non arriva alla partita"); }
+      var facili = X.P.SG_SCARA_FACILI.split("|").map(function (v) { return v.split("/")[0].trim(); });
+      if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia» nella saletta");
+      if (!await W.aspetta(function () { return vm(X.C).fase === "scelte" && X.nomi.every(function (n) { return W.finestra(n).document.querySelectorAll(".sb-scelte button").length === 3; }); }, 10000)) no("non si arriva alla scelta");
+      var fuochi = X.nomi.map(function (n) { return [].filter.call(W.finestra(n).document.querySelectorAll(".sb-scelte button"), function (b) { return /50%/.test(b.textContent); }).length; });
+      var off = await sceglieTutti(X), quante = X.nomi.map(function (n) { return off[n].filter(function (w) { return facili.indexOf(w) < 0; }).length; }), vuole = c[1] ? 0 : 1;
+      if (quante.some(function (q) { return q !== vuole; })) no("parole difficili a testa: " + quante.join(", ") + " (dovevano essere " + vuole + ")");
+      if (fuochi.some(function (q) { return q !== vuole; })) no("fiammette 🔥 +50% a testa: " + fuochi.join(", ") + " (dovevano essere " + vuole + ")");
+      if (!await W.aspetta(function () { return vm(X.C).fase === "disegno"; }, 6000)) no("dopo la scelta non si disegna");
+      return "difficili a testa: " + quante.join(", ") + " · " + X.nomi.map(function (n) { return off[n].join("/"); }).join(" · ");
+    } });
+  });
   COPIONE.aggiungi("sb8", { nome: "Scarabocchio: le parole uscite non tornano per 30 giorni", fai: async function () {
     var src = await (await fetch("/js/games/scarabocchio.js?" + Date.now())).text();
     var i = src.indexOf("var FACILI_TESTO"), j = src.indexOf("].join", i);
@@ -357,6 +387,7 @@
     mem[libere[0]] = vecchia;   // uscita 40 giorni fa: vale come nuova
     var X = await stanza(["Luca"], function (w) { try { w.localStorage.setItem("sg-scara-uscite", JSON.stringify(mem)); } catch (e) {} });
     var C = X.C;
+    await parole(X, "Facili");   // (dal 23 dic 2026 di partenza una è difficile)
     if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia»");
     var off = await sceglieTutti(X), offerte = off.Paky.concat(off.Luca);   // (in 2: 6 parole, tutte tra le 8 libere)
     var mm = JSON.parse(X.P.localStorage.getItem("sg-scara-uscite") || "{}");
