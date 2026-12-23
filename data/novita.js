@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 712,
+    data: "23 dicembre 2026",
+    titolo: "⏱️ Scopa online: nessuno resta ad aspettare",
+    descrizione: [
+      "Scopa, Scopa 2 vs 2 e Scopone: ognuno ha 30 secondi per giocare la carta, poi la gioca il Bot e la partita va avanti.",
+      "Negli ultimi 10 secondi il tempo si vede accanto a «Tocca a te!».",
+      "Se salti due turni di fila il Bot continua per te: tocca lo schermo e torni a giocare tu.",
+      "Nella Scopa in due, se l'altro esce puoi finire la partita col Bot."
+    ]
+  },
+  {
     v: 711,
     data: "23 dicembre 2026",
     titolo: "🔁 La partita ti aspetta",
