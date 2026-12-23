@@ -559,6 +559,7 @@
   function mioAvatar(nome) {
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
     if (p && p.omino) return p.omino;
+    var o = window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite(); if (o) return o;   // 👤 da ospite
     return window.SGOmino ? SGOmino.casuale(nome || "io") : null;
   }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }

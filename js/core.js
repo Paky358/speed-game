@@ -1779,6 +1779,17 @@
     var g = null; try { g = (leggiL("sg-gettone", null) || {})[String(o.nome).trim().toLowerCase()] || null; } catch (e) {}
     return { id: o.id, nome: o.nome, emoji: "🙂", omino: g, omini: null, ominoN: 0, cloud: false, ospite: true };
   }
+  // 😀 (23 dic 2026) il gettone di chi gioca da ospite, col colore della serata: per i giochi che prendono il mio gettone dal profilo
+  // (SGNube.profilo() da ospite è vuoto: finivano su un'emoji di riserva, diversa da quella della saletta e del Profilo).
+  // nome: solo se è il mio (dove il gioco chiede il gettone di uno qualsiasi); null = non sono ospite
+  function gettoneOspite(nome) {
+    try {
+      if (window.SGNube && SGNube.profilo && SGNube.profilo()) return null;
+      var p = profiloAttivo(); if (!p || !p.ospite || !p.omino) return null;
+      if (nome != null && String(nome).trim().toLowerCase() !== String(p.nome).trim().toLowerCase()) return null;
+      return cuore.gtMio ? cuore.gtMio(p.omino, p.nome) : p.omino;
+    } catch (e) { return null; }
+  }
   function profiloVero() { var p = profiloAttivo(); return !!(p && !p.ospite); }   // (un profilo, non un ospite)
   // ---- 👤 IL PROFILO (accesso, crea profilo, profili in cloud, profilo e avatar obbligatori, benvenuto, bentornato): in js/cuore/profilo.js ----
   // ---- AVATAR: l'editor degli avatar (e il primo avatar) sta in js/cuore/avatar.js ----
@@ -3406,6 +3417,7 @@
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.nomeIntero = nomeIntero; cuore.conCodice = conCodice;
+  cuore.gettoneOspite = gettoneOspite;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
