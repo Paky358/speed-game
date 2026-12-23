@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 718,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: il disegno non si perde più",
+    descrizione: [
+      "Se chi ospita ricarica la pagina mentre si disegna, si continua da lì: il disegno resta e il tempo va avanti. Prima il turno ricominciava da capo.",
+      "Sotto la lavagna ci sei sempre tu per primo, coi tuoi punti, e in 4 si vedono tutti. In classifica i nomi lunghi si leggono interi."
+    ]
+  },
+  {
     v: 717,
     data: "23 dicembre 2026",
     titolo: "🃏 Scopa: nel torneo si vede tutto il conto",
