@@ -1838,6 +1838,7 @@
     "@media (min-height:780px){.as-giudice .as-stelle button,.as-giudici.tanti .as-giudice .as-stelle button{width:25px;height:36px;font-size:1.2rem;}.as-giudice b{font-size:.84rem;}}",
     // la classifica finale coi kit: accanto al nome le emoji degli oggetti
     ".as-cl-kit{display:block;font-size:.82rem;line-height:1.2;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    "@media (max-width:389px){.classifica:not(.fitta)>li:has(.as-cl-kit){gap:9px;padding-left:12px;padding-right:12px;}}.classifica:not(.fitta) .nome:has(.as-cl-kit){min-width:min-content;}",   // (a 360: i 4 oggetti si vedono tutti)
 
     // 🃏 il foglio «Le carte» della sala (le carte ancora in palio e i kit): era crema coi riquadri blu di prima
     ".sa-sala:not(.st-stadio) .sa-foglio{background:var(--o-carta-piena);color:var(--o-testo);font-family:var(--o-tit);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -14px 34px rgba(0,0,0,.6);}",
