@@ -63,3 +63,4 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Come si scrivono: `D:/SG-balla-frasi/ISTRUZIONI.md` (formato, cosa va bene, cosa è vietato), `controlla.js` (forma e doppioni), un aiutante scrive e uno DIVERSO controlla da capo ogni fatto su due fonti; poi si rileggono tutte prima di metterle nel gioco.
 - I motivi di scarto più comuni: la risposta si indovina dalla frase, la sanno in tanti, la vera si riconosce dalla forma, le fonti danno versioni diverse.
 - Prova `ballaN3` in `migliora/balla.js`: chi ha già visto tutte le prime 733 notizie ne trova una nuova.
+- Risultato: 495 scritte, 392 tenute, 103 scartate; il gioco passa da 733 a 1.125 notizie. Gli Ig Nobel sono già 21 solo fra le nuove: basta così, altri temi.

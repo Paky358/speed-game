@@ -9,6 +9,45 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 733,
+    data: "23 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: 722 carte nuove",
+    descrizione: [
+      "Le carte passano da 1.908 a 2.630, in tutte e dieci le categorie.",
+      "Dentro ci sono serie e cartoni, film, tormentoni e Sanremo, videogiochi, telefoni e app, campioni, parchi divertimento e marche di casa nostra.",
+      "Ogni anno è stato controllato due volte, su fonti diverse."
+    ]
+  },
+  {
+    v: 732,
+    data: "23 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: 836 coppie di parole nuove",
+    descrizione: [
+      "Le coppie passano da 1.755 a quasi 2.600: serie TV, film, cibo, città, cantanti, calciatori e scene di tutti i giorni.",
+      "C'è un tema nuovo: 🛍️ Marche e negozi. Nike o Adidas? Chi bluffa deve stare attento.",
+      "Il tema «Film, serie e cartoni» è più che raddoppiato."
+    ]
+  },
+  {
+    v: 731,
+    data: "23 dicembre 2026",
+    titolo: "🔥 Disegna e Indovina: una parola difficile tra le tre",
+    descrizione: [
+      "Ora di partenza una delle tre parole da scegliere è difficile 🔥 e vale il 50% in più. La prende solo chi vuole.",
+      "Preferite solo quelle facili? Nelle regole mettete «🙂 Facili»."
+    ]
+  },
+  {
+    v: 730,
+    data: "23 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 222 notizie nuove",
+    descrizione: [
+      "222 notizie incredibili ma vere in più, dopo le prime 170: ora sono 1.125.",
+      "Tante sull'Italia: paesi, palii, musei, Sanremo e Carosello.",
+      "Come sempre, chi gioca trova prima quelle che non ha ancora visto."
+    ]
+  },
+  {
     v: 729,
     data: "23 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: 989 parole nuove",

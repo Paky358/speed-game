@@ -48,7 +48,7 @@
       lascia: 4,
       // il sensitivo sceglie la scala (Classico): così la vedono tutti
       passo: function (C) { var v = vm(C) || {}; if (v.passo !== "sceglie" || v.sub !== "scala") return; var p = (v.players || []).filter(function (x) { return x.id === v.sens; })[0], w = p && F(p.nome), c = w && w.document.querySelector(".lu-carta"); if (c) c.click(); } },
-    timeline: { tessera: "La linea del tempo", amici: ["Giulia", "Luca"], mem: "sg-tl-viste", dati: "SG_CATEGORIE", mappa: true,
+    timeline: { tessera: "La Linea del Tempo", amici: ["Giulia", "Luca"], mem: "sg-tl-viste", dati: "SG_CATEGORIE", mappa: true,
       taglia: function (x) { return x.map(function (c) { return Object.assign({}, c, { eventi: (c.eventi || []).slice(0, 6) }); }); },
       tutte: function (P) { var o = []; P.SG_CATEGORIE.forEach(function (c) { (c.eventi || []).forEach(function (e) { o.push(c.id + "|" + e.titolo); }); }); return o; }, lascia: 8 },
     // ---- il secondo pezzo ----
