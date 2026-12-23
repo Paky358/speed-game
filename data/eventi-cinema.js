@@ -267,7 +267,7 @@
     { anno: 2002, titolo: "Esce nei cinema il primo «Lilo & Stitch» a cartoni", fatto: "Stitch è un esperimento alieno scambiato per un cane." },
     { anno: 2002, titolo: "Esce «La leggenda di Al, John e Jack»", fatto: "Aldo, Giovanni e Giacomo diventano gangster nella New York del passato." },
     { anno: 2003, titolo: "Esce al cinema «La meglio gioventù»", fatto: "Il film dura circa sei ore." },
-    { anno: 2004, titolo: "Esce al cinema «Mean Girls»", fatto: "Le ragazze più popolari della scuola sono chiamate «le Plastics»." },
+    { anno: 2004, titolo: "Esce al cinema «Mean Girls»", fatto: "Nel doppiaggio italiano le ragazze più popolari della scuola sono «le Barbie»." },
     { anno: 2005, titolo: "Esce al cinema «Madagascar»", fatto: "I pinguini sono piaciuti tanto da avere serie e film tutti loro." },
     { anno: 2006, titolo: "Esce al cinema «Cars»", fatto: "Saetta McQueen resta bloccato nel paesino di Radiator Springs." },
     { anno: 2006, titolo: "Sacha Baron Cohen porta nelle sale «Borat»", fatto: "Molte persone riprese non sapevano di recitare in una commedia." },

@@ -1205,7 +1205,7 @@
     if (!R) {
       var imp = {}, box = null;
       if (typeof g.impostazioni === "function") {
-        box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
+        box = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 roba del gioco: le sue emoji restano emoji)
         try { cuore.faiRegole(g, box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
         catch (e) { setTimeout(function () { throw e; }, 0); }   // (si gioca lo stesso; l'errore resta in console)
       }
@@ -1294,7 +1294,7 @@
     if (cuore.aspettaGioco(g, function () { salaRiprendiGioco(g, impPrima); }, { subito: true, viva: function () { return sala === S0 && sala.gioco === g.id && sala.stanza === st0; }, indietro: disegnaSalaHost })) return;
     var imp = {}, box = null;
     if (typeof g.impostazioni === "function") {
-      box = el("div", { class: "sg-dal-gioco" });   // (🤍 roba del gioco: le sue emoji restano emoji)
+      box = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") });   // (🤍 roba del gioco: le sue emoji restano emoji)
       try { cuore.faiRegole(g, box, imp, { el: el, sala: true, modo: "online", giocatori: sala.membri.map(function (m) { return m.nome; }) }); }
       catch (e) { setTimeout(function () { throw e; }, 0); }
     }

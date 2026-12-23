@@ -9,6 +9,94 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 744,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: controllate anche le carte storiche",
+    descrizione: [
+      "Dopo le nuove, abbiamo ricontrollato una per una anche le 1.896 carte che c'erano già: un solo anno da correggere.",
+      "27 carte ora sono più chiare. Ne abbiamo tolte 12, quasi tutte antiche e con una data solo stimata."
+    ]
+  },
+  {
+    v: 743,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: coppie rilette",
+    descrizione: [
+      "Abbiamo riletto le 1.080 coppie nuove con gli occhi di chi gioca: via 51 troppo uguali o poco conosciute.",
+      "15 coppie sono passate nel tema giusto. In tutto ora sono 2.784."
+    ]
+  },
+  {
+    v: 742,
+    data: "23 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: nomi interi e icone al loro posto",
+    descrizione: [
+      "I nomi lunghi si leggono interi anche sul telefono piccolo: all'asta, negli scambi, nella classifica delle rose, nei quadretti della giornata e quando segni.",
+      "Quando esce «GOL!», l'annuncio non gli finisce più sopra.",
+      "In tanti, la corona e il bordo non coprono più il nome di chi ha tanti bonus.",
+      "Nei premi della giornata i gettoni sono tornati rotondi, e la mano di «SOLO FALLO!» è quella nuova."
+    ]
+  },
+  {
+    v: 741,
+    data: "23 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: date ricontrollate",
+    descrizione: [
+      "Abbiamo cercato da capo l'anno di tutte le 722 carte nuove: erano tutti giusti.",
+      "17 carte ora sono più chiare, così la data può essere una sola. Due le abbiamo tolte.",
+      "In «Come si gioca» c'è scritto che per film, serie, dischi e videogiochi conta la prima uscita nel loro Paese."
+    ]
+  },
+  {
+    v: 740,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Due immagini nuove nei giochi",
+    descrizione: [
+      "Disegna e Indovina: un aeroplanino di carta sul tasto «Manda» dei vostri disegni.",
+      "Il Quiz sul computer: un mouse accanto alle istruzioni delle sfide."
+    ]
+  },
+  {
+    v: 739,
+    data: "23 dicembre 2026",
+    titolo: "🔥 La Balla Colossale: 91 Balle Finali nuove",
+    descrizione: [
+      "La Balla Finale è l'ultima notizia della partita, quella coi due pezzi mancanti e i punti tripli: ora ce ne sono 205, prima erano 114.",
+      "Tante sull'Italia: carnevali, inventori e personaggi un po' matti.",
+      "Chi gioca trova prima quelle che non ha ancora visto."
+    ]
+  },
+  {
+    v: 738,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: altre 285 parole",
+    descrizione: [
+      "Le parole da disegnare ora sono 2.122.",
+      "Tanti modi di dire da disegnare alla lettera: «asso nella manica», «grilli per la testa», «sassolino nella scarpa».",
+      "E le cose che capitano a tutti: il telefono nel water, il dito nella porta, il pallone sul tetto."
+    ]
+  },
+  {
+    v: 737,
+    data: "23 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 244 coppie di parole",
+    descrizione: [
+      "Le coppie ora sono 2.835: ancora più serate senza parole ripetute.",
+      "Il tema 🛍️ Marche e negozi cresce di quasi la metà.",
+      "Tante scene in cui ti riconosci: «Capello nel piatto» o «Moscerino nel bicchiere»?"
+    ]
+  },
+  {
+    v: 736,
+    data: "23 dicembre 2026",
+    titolo: "🎨 I giochi hanno le loro immagini",
+    descrizione: [
+      "Al posto delle faccine del telefono ci sono 62 immagini nuove, disegnate apposta coi colori di Revel House: il campanello di «PRENOTO!», il detective dell'Infiltrato, la moneta del Black Jack, le medaglie, il dado, il fuoco…",
+      "Si vedono in tutti i giochi accesi, uguali su ogni telefono. Le mani sono color pelle, non più gialle.",
+      "Sui computer con Windows 10 la moneta non è più un quadratino vuoto né un sacchetto."
+    ]
+  },
+  {
     v: 735,
     data: "23 dicembre 2026",
     titolo: "👋 Più facile la prima volta",

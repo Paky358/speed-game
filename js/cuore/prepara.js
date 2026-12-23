@@ -304,7 +304,7 @@
     if (variante(g)) aiuti.prepara = true;
     if (variante(g) && box) {
       try {
-        var d = el("div", { class: "sg-dal-gioco" }), a2 = {};
+        var d = el("div", { class: "sg-dal-gioco" + (cuore.figure ? cuore.figure.si(g) : "") }), a2 = {};
         Object.keys(aiuti).forEach(function (k) { a2[k] = aiuti[k]; });
         a2.giocatori = (aiuti.giocatori || []).slice(); a2.alCambioGiocatori = function () {};
         senzaMemoria(function () { g.impostazioni(d, {}, a2); });
