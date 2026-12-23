@@ -39,6 +39,7 @@ Il proprietario tramite il Cervello: «falle partire così abbiamo una rilettura
   - Un testo alchemico cinese descrive una miscela simile alla polvere da sparo (850): nessun anno preciso (metà del IX secolo)
   - Bi Sheng sviluppa caratteri mobili in ceramica (1040): data incerta (tra il 1039 e il 1048)
   - Si colloca convenzionalmente l'invenzione degli occhiali in Italia (1286): data incerta, lo diceva la carta stessa (tra il 1286 e il 1290)
+- **🎬 L'ospite nuovo che arriva da TikTok** (23 dic 2026, lavoro approvato dal proprietario tramite il Cervello; prove in D:/SG-ospite-giochi): in partita sullo stesso telefono c'è il gettone scelto in «Prepariamo la partita»; il nome intero in «Chi vuole rubarla?» fino a 4 persone; nelle regole i ricordi anche sullo stesso telefono.
 
 ## 🆕 722 carte nuove (23 dic 2026, chiesto dal proprietario col Cervello)
 Da 1.908 a 2.630 carte, nelle 10 categorie che ci sono: tv 99, invenzioni 89, cinema 89, musica 86, sport 81, videogiochi 69, storia 62, Vita all'italiana 56, calcio 53, rap 38. Scritte 769, tolte 47 (data discussa, una fonte sola, doppioni, temi da evitare).

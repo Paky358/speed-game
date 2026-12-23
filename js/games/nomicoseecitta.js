@@ -358,14 +358,14 @@
       if (imp.modo === "online") return hostNcc(t, cats, imp);
       var st = {
         sessioneTrofei: sessioneNcc(),
-        g: t.giocatori.map(function (n) { return { nome: n, punti: 0, _trofei: nuovoProgresso() }; }),
+        g: t.giocatori.map(function (n, i) { var PR = window.SGCuore && SGCuore.prepara; return { nome: n, omino: (PR && PR.gettoneScelto && PR.gettoneScelto(n, i)) || null, punti: 0, _trofei: nuovoProgresso() }; }),
         cats: cats, secondi: imp.secondi || 60, giri: imp.round || 2, usate: [], difficili: !!imp.difficili, stop: imp.stop !== false,
         giro: 0, lettera: null, risposte: [], voti: []
       };
       // si gioca nello studio del game show: sigla, poi il primo giro
       st.t = t;
       assicuraStileN();
-      st.S = ST.crea(t, st.g.map(function (g) { return { nome: g.nome }; }), { io: -1, esci: t.esci, titolo: "Nomi, Cose e Città", logo: ["NOMI, COSE", "E CITTÀ"] });
+      st.S = ST.crea(t, st.g.map(function (g) { return { nome: g.nome, omino: g.omino }; }), { io: -1, esci: t.esci, titolo: "Nomi, Cose e Città", logo: ["NOMI, COSE", "E CITTÀ"] });
       ST.apertura(st.S).then(function () { iniziaGiro(t, st); });
     }
   });
@@ -651,7 +651,7 @@
     var S = st.S, g = st.g[i], uno = st.g.length === 1;
     schermoScrittura(st, i);
     await ST.stacco(S, i, uno ? "Tocca a te scrivere!" : "Passa il telefono a " + g.nome);
-    if (!uno) await ST.aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶");
+    if (!uno) await ST.aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶"));
     if (!S.vivo()) return;
     ST.accendiSolo(S, i); ST.testoLeggio(S, i, "✍️ scrive");
     await ST.suLeggio(S, i, 400);

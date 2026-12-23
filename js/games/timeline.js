@@ -76,6 +76,7 @@
     ".tl-gv .av svg{width:100%;height:100%;display:block}",
     ".tl-gv .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".tl-gv .v{font-size:1.05rem;flex:0 0 auto}",
+    ".tl-gvoto:not(.molti) .gr>.tl-gv{max-width:100%}",   // (23 dic 2026: in pochi c'è posto, il nome si legge intero)
     ".tl-gv.si{border-color:var(--verde);background:rgba(55,212,126,.2)}",
     ".tl-gv.no{border-color:var(--rosso);background:rgba(255,93,108,.2)}",
     // ✋ Rubala sullo stesso telefono: l'avatar toccato aspetta il posto (giallo), chi ruba è rosso
@@ -1940,7 +1941,7 @@
       "✋ <b>Rubala</b>: quando scegli, gli altri vedono dove l'hai messa. Chi pensa che hai sbagliato tocca il <b>posto giusto</b>, anche in tanti sullo stesso posto (online e uno alla volta si ruba <b>in segreto</b>). Se hai sbagliato davvero, chi ha indovinato il posto prende <b>100 punti</b> e la carta entra nella linea; chi ruba e sbaglia perde <b>50 punti</b>. Chi non è sicuro non ruba («<b>👍 Passo</b>») e non rischia niente.",
       "🔥 <b>Ultimo giro doppio</b>: l'ultima carta di ognuno vale doppio (anche per chi la ruba).",
       "🔄 <b>Cambia carta</b>: una volta a partita, al tuo turno, puoi cambiare la carta che ti è uscita col tasto sulla carta (e il tempo riparte). Solo a turno: in «⚡ Tutti insieme» la carta è la stessa per tutti.",
-      "📸 <b>I nostri ricordi</b>: in saletta ognuno può scrivere fatti del gruppo con l'anno («Il viaggio a Ibiza», 2019). Diventano carte della partita (il tuo non lo giochi tu) e restano per le prossime sere.",
+      "📸 <b>I nostri ricordi</b>: scrivete fatti del gruppo con l'anno («Il viaggio a Ibiza», 2019): online ognuno nella saletta, sullo stesso telefono nelle regole prima di cominciare. Diventano carte della partita (online il tuo non lo giochi tu) e restano per le prossime sere.",
       "📆 <b>Epoca</b>: prima di cominciare scegli gli anni delle carte: tutta la storia, prima del 1900, il Novecento, dal 1980 a oggi, oppure <b>«Scegli tu gli anni»</b> e muovi la linea (per esempio dal 476 al 1800).",
       "Le carte già uscite non tornano per un bel po': prima escono quelle che non avete mai visto.",
       "Sullo stesso telefono si ruba <b>tutti insieme</b> (chi vuole tocca il suo avatar e poi il posto), <b>uno alla volta</b> (in segreto, passandosi il telefono) o si gioca <b>senza</b>: si sceglie prima di cominciare.",
@@ -2166,6 +2167,8 @@
   // =========================================================
   //  MODALITÀ "UN TELEFONO SOLO"
   // =========================================================
+  // (23 dic 2026) il gettone scelto in «Prepariamo la partita»: prima in partita ne compariva un altro
+  function gettonePre(n, i) { var PR = window.SGCuore && SGCuore.prepara; return (PR && PR.gettoneScelto && PR.gettoneScelto(n, i)) || null; }
   function partenzaTelefono(t) {
     var imp = t.impostazioni || {};
     if (imp.linee) return partenzaLinee(t);   // «🧍 Ognuno la sua linea»
@@ -2179,7 +2182,7 @@
     var stato = {
       mazzo: mazzo, linea: linea, turno: 0, carta: null, voti: imp.voti || "insieme", carte: carte,
       anno: imp.anno !== false, anni: anniDi(mazzo.concat(linea)),
-      giocatori: t.giocatori.map(function (n) { return { nome: n, restano: carte, punti: 0 }; })
+      giocatori: t.giocatori.map(function (n, i) { return { nome: n, omino: gettonePre(n, i), restano: carte, punti: 0 }; })
     };
     // chi ha il profilo su questo telefono (i trofei contano solo le sue giocate)
     var prof = window.SGNube && SGNube.disponibile() && SGNube.profilo();
@@ -2209,7 +2212,7 @@
     // 1) stacco su chi gioca (e il telefono passa a lui)
     ST.logoSchermo(S);   // fra un turno e l'altro sul maxischermo torna il logo
     await stacco(S, gi, doppio ? "🔥 Ultima carta: vale doppio!" : (uno ? "Dove va questa carta?" : "Passa il telefono a " + g.nome));
-    if (!uno) await aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶");
+    if (!uno) await aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶"));
     if (!S.vivo()) return;
     FX.turno();
     // 2) si gioca sul maxischermo («🔄 Cambia carta»: una volta a partita la carta torna in fondo al mazzo e se ne pesca un'altra)
@@ -2319,7 +2322,7 @@
   function partenzaLinee(t) {
     var imp = t.impostazioni || {}, vinci = vinciDi(imp);
     var stato = { mazzo: mazzoNuovo(imp), linee: true, vinci: vinci, lin: {}, spar: null, giro: 0, carta: null,
-      giocatori: t.giocatori.map(function (n, i) { return { id: "p" + i, nome: n, ok: 0, fin: 0, punti: 0, restano: 1 }; }) };
+      giocatori: t.giocatori.map(function (n, i) { return { id: "p" + i, nome: n, omino: gettonePre(n, i), ok: 0, fin: 0, punti: 0, restano: 1 }; }) };
     // le carte di partenza: due a testa, diverse per ognuno
     stato.giocatori.forEach(function (g) { stato.lin[g.id] = cartePartenza(stato.mazzo); });
     var prof = window.SGNube && SGNube.disponibile() && SGNube.profilo();
@@ -2359,7 +2362,7 @@
       if (!solo) {   // (come il furto uno alla volta: i cartellini di chi ha già scelto restano su)
         accendiSolo(S, gi); await suLeggio(S, gi, 800); faccia(S, gi, "pensa");
         terzo(S, gi, "Passa il telefono a " + g.nome, "🃏 La mette nella sua linea", "📱");
-        await aspettaTasto(S, "📱 Sono " + g.nome + ", tocca a me ▶");
+        await aspettaTasto(S, "📱 Sono " + g.nome + (g.nome.length > 11 ? " ▶" : ", tocca a me ▶"));
         viaTerzo(S); faccia(S, gi, null);
       }
       if (!S.vivo()) return;
