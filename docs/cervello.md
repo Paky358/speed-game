@@ -291,6 +291,8 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 23 dic 2026 17:02 · 📜 La Linea del Tempo, carte nuove (dal Cervello) · PUBBLICATO · **722 carte nuove** (novità v733): da 1.908 a 2.630, ogni anno visto su due fonti da un aiutante diverso; 47 tolte. Sono senza foto: l'elenco dei soggetti è in D:/SG-linea-nuove/foto-che-servono.txt. Le 12 dubbie del Quiz restano da decidere.
+- 23 dic 2026 17:02 · 🕵️ L'Infiltrato, coppie nuove (dal Cervello) · PUBBLICATO · **836 coppie nuove** (novità v732): da 1.755 a 2.591, col tema nuovo «Marche e negozi»; 851 scartate dai controllori o da me. Il giro continua con le carte della Linea del Tempo.
 - 23 dic 2026 16:29 · 🎨 Disegna e Indovina · PUBBLICATO · «Anche difficili» acceso di partenza: una parola su tre è difficile, si spegne nelle regole (novità v731) · questo salvataggio
 - 23 dic 2026 16:16 · 🤥 La Balla Colossale, notizie nuove (dal Cervello) · PUBBLICATO · **altre 222 notizie nuove, secondo blocco** (novità v730; da 903 a 1.125). In tutta la giornata 495 scritte, 392 tenute, 103 scartate. Ogni fatto controllato da un aiutante diverso, su due fonti; diverse fonti lette solo dai riassunti della ricerca. Prove ballaN2 e ballaN3 OK. Diario, istruzioni e strumenti in D:/SG-balla-frasi · «La Balla Colossale: altre 222 notizie nuove»
 - 23 dic 2026 15:55 · 🎨 Disegna e Indovina: parole nuove · PUBBLICATO · 989 parole nuove col doppio controllo (482 facili, 507 difficili; 1.009 scartate), ora 1.837; il messaggio d'ingresso pesa quasi la metà (novità v729) · questo salvataggio
