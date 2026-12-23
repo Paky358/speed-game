@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 735,
+    data: "23 dicembre 2026",
+    titolo: "👋 Più facile la prima volta",
+    descrizione: [
+      "Abbiamo riaperto otto giochi come chi non li ha mai visti: L'Infiltrato, Indovina il Prezzo, La Ruota Fortunata, La Linea del Tempo, La Balla Colossale, Memata, Parole in Codice e Il Quiz.",
+      "In «Come si gioca» le regole ora dicono proprio quello che succede: punti, secondi e nomi dei tasti.",
+      "Sullo stesso telefono, in Indovina il Prezzo e nella Linea del Tempo in partita resta il gettone che avete scelto.",
+      "I nomi lunghi si leggono interi: sul punteggio e sui tasti della Ruota, nei risultati dell'Infiltrato e quando si prepara la partita.",
+      "La Ruota sullo stesso telefono comincia da 2 giocatori. Da soli c'è «Contro i Bot»."
+    ]
+  },
+  {
     v: 734,
     data: "23 dicembre 2026",
     titolo: "🎡 Ruota Fortunata: 2.600 frasi nuove",
