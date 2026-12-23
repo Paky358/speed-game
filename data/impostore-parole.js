@@ -14,7 +14,16 @@
    ========================================================= */
 window.SG_IMPOSTORE = [
   { id: "cibo", icona: "🍕", nome: "Cibo",
-    coppie: "Pizza/Focaccia|Gelato/Ghiacciolo|Caffè/Cappuccino|Tè/Camomilla|Biscotto/Fetta biscottata|Miele/Marmellata|" +
+    coppie:
+      "Fusilli/Penne|Bucatini/Linguine|Parmigiana/Moussaka|Olive ascolane/Mozzarelline fritte|Frittura di pesce/Impepata di cozze|Carpaccio/Tartare|" +
+      "Bresaola/Speck|Ricotta/Stracchino|Cous cous/Quinoa|Uramaki/Nigiri|Gyoza/Bao|Pollo alle mandorle/Maiale in agrodolce|Riso alla cantonese/Spaghetti di soia|" +
+      "Curry/Chili|Tacos/Quesadilla|Guacamole/Tzatziki|Waffle/Churros|Brownie/Tortino al cioccolato|Frittelle/Zeppole|Meringa/Macaron|Girella/Treccia|" +
+      "Orzo/Ginseng|Affogato/Crema di caffè|Sangria/Vin brulé|Zafferano/Curcuma|Alloro/Salvia|Origano/Timo|Noce moscata/Chiodi di garofano|" +
+      "Aceto balsamico/Salsa di soia|Tabasco/Paprika|Caviale/Ostriche|Acciughe/Sardine|Fish and chips/Bastoncini di pesce|Alette di pollo/Nuggets|" +
+      "All you can eat/Menu fisso|Stracciatella/Fiordilatte|Dattero/Fico|Cachi/Melograno|Mango/Papaya|Porridge/Yogurt greco|Tofu/Seitan|Arrosto/Spezzatino|" +
+      "Scaloppina/Saltimbocca|Cordon bleu/Sofficino|Caponata/Peperonata|Rucola/Valeriana|More/Ribes|Zucchero a velo/Granella|Bubble tea/Matcha latte|" +
+      "Limoncino/Mirto|Piadineria/Kebabbaro|Saliera/Oliera|Prenotazione/Lista d'attesa|Abbuffata/Indigestione|Avanzi/Doggy bag|Bollito/Brasato|" +
+      "Patate al forno/Verdure grigliate|" + "Pizza/Focaccia|Gelato/Ghiacciolo|Caffè/Cappuccino|Tè/Camomilla|Biscotto/Fetta biscottata|Miele/Marmellata|" +
       "Salame/Prosciutto|Cornetto/Ciambella|Sushi/Involtini primavera|Hamburger/Hot dog|Patatine fritte/Crocchette|" +
       "Maionese/Ketchup|Torta/Crostata|Cioccolato/Torrone|Caramella/Lecca-lecca|Gomma da masticare/Mentina|Pane/Grissino|" +
       "Panino/Tramezzino|Toast/Piadina|Spaghetti/Tagliatelle|Risotto/Paella|Minestrone/Passato di verdure|Tortellini/Ravioli|" +
@@ -39,7 +48,10 @@ window.SG_IMPOSTORE = [
       "Chinotto/Cedrata|Gazzosa/Acqua tonica|Spuma/Ginger beer|Energy drink/Bibita isotonica|Wasabi/Zenzero|Senape/Salsa barbecue" },
 
   { id: "animali", icona: "🐾", nome: "Animali",
-    coppie: "Cane/Lupo|Gatto/Tigre|Ghepardo/Leopardo|Leone/Puma|Squalo/Delfino|Balena/Orca|Ragno/Scorpione|Cavallo/Asino|" +
+    coppie:
+      "Suricato/Marmotta|Lemure/Opossum|Barracuda/Piranha|Carpa/Trota|Cobra/Vipera|Tarantola/Vedova nera|Cimice/Scarafaggio|Pulce/Zecca|Mantide religiosa/Insetto stecco|" +
+      "Cuculo/Usignolo|Pony/Mulo|Chihuahua/Barboncino|Pastore tedesco/Labrador|Persiano/Siamese|Bassotto/Carlino|Husky/Golden retriever|Volpino/Yorkshire|" +
+      "Pulcino/Anatroccolo|Guinzaglio/Museruola|Croccantini/Bocconcini|Becco/Artiglio|" + "Cane/Lupo|Gatto/Tigre|Ghepardo/Leopardo|Leone/Puma|Squalo/Delfino|Balena/Orca|Ragno/Scorpione|Cavallo/Asino|" +
       "Giraffa/Zebra|Elefante/Rinoceronte|Ape/Vespa|Zanzara/Mosca|Formica/Termite|Farfalla/Libellula|Coccinella/Lucciola|" +
       "Pinguino/Foca|Tricheco/Leone marino|Orso/Panda|Aquila/Falco|Gufo/Civetta|Pappagallo/Tucano|Gabbiano/Piccione|" +
       "Gallina/Gallo|Anatra/Oca|Mucca/Toro|Pecora/Capra|Coniglio/Lepre|Criceto/Porcellino d'India|Topo/Talpa|" +
@@ -54,7 +66,12 @@ window.SG_IMPOSTORE = [
       "Tartaruga marina/Tartaruga di terra|Seppia/Calamaro|Ostrica/Cozza nera|Cicogna/Airone" },
 
   { id: "casa", icona: "🏠", nome: "Casa e oggetti",
-    coppie: "Divano/Poltrona|Letto/Culla|Sedia/Sgabello|Tavolo/Scrivania|Armadio/Cassettiera|Frigorifero/Congelatore|" +
+    coppie:
+      "Apriscatole/Cavatappi|Vassoio/Sottopentola|Tovagliolo/Carta da cucina|Pellicola/Carta stagnola|Barattolo/Lattina|Imbuto/Mestolo|Bilancia/Metro a nastro|" +
+      "Friggitrice ad aria/Fornetto|Federa/Copridivano|Pouf/Panca|Lampadario/Abat-jour|Serratura/Allarme antifurto|Scarpiera/Portaombrelli|" +
+      "Cornice/Album di foto|Orologio a muro/Clessidra|Sturalavandini/Scopino|Bacinella/Cesta dei panni|Guanti di gomma/Presina|Scotch da pacchi/Spago|" +
+      "Chiodo/Vite|Sega/Accetta|Pinza/Chiave inglese|Carta igienica/Salviette umidificate|Stuzzicadenti/Cotton fioc|Lente d'ingrandimento/Binocolo|" +
+      "Tagliaunghie/Pinzetta|" + "Divano/Poltrona|Letto/Culla|Sedia/Sgabello|Tavolo/Scrivania|Armadio/Cassettiera|Frigorifero/Congelatore|" +
       "Forno/Microonde|Lavatrice/Lavastoviglie|Ferro da stiro/Piastra per capelli|Aspirapolvere/Scopa|Doccia/Vasca da bagno|" +
       "Lavandino/Bidet|Specchio/Finestra|Tenda/Tapparella|Tappeto/Zerbino|Cuscino/Materasso|Coperta/Lenzuolo|" +
       "Asciugamano/Accappatoio|Lampadina/Torcia|Candela/Lanterna|Sveglia/Timer da cucina|Forchetta/Cucchiaio|" +
@@ -67,7 +84,15 @@ window.SG_IMPOSTORE = [
       "Portachiavi/Calamita da frigo|Mensola/Scaffale|Comodino/Mobiletto|Tostapane/Bollitore" },
 
   { id: "luoghi", icona: "🗺️", nome: "Luoghi",
-    coppie: "Mare/Lago|Fiume/Canale|Montagna/Collina|Spiaggia/Deserto|Ospedale/Farmacia|Stazione/Aeroporto|Porto/Faro|" +
+    coppie:
+      "Profumeria/Erboristeria|Cartoleria/Fumetteria|Municipio/Tribunale|Questura/Ambasciata|Anagrafe/Motorizzazione|Cimitero/Catacombe|Canile/Gattile|" +
+      "Planetario/Osservatorio|Galleria d'arte/Casa d'aste|Marciapiede/Pista ciclabile|Vigneto/Frutteto|Londra/Parigi|Madrid/Lisbona|Berlino/Vienna|" +
+      "New York/Los Angeles|Tokyo/Pechino|Dubai/Las Vegas|Praga/Budapest|Dublino/Edimburgo|Copenaghen/Stoccolma|Il Cairo/Marrakech|Rio de Janeiro/Buenos Aires|" +
+      "Hong Kong/Singapore|Francia/Spagna|Giappone/Corea del Sud|Cina/India|Brasile/Argentina|Messico/Cuba|Norvegia/Islanda|Svizzera/Austria|" +
+      "Egitto/Marocco|Grecia/Croazia|Australia/Nuova Zelanda|Canada/Alaska|Irlanda/Scozia|Olanda/Danimarca|Kenya/Sudafrica|Statua della Libertà/Cristo Redentore|" +
+      "Sagrada Familia/Notre-Dame|Louvre/Musei Vaticani|Stonehenge/Isola di Pasqua|Machu Picchu/Petra|Hollywood/Broadway|Times Square/Piccadilly Circus|" +
+      "Empire State Building/Burj Khalifa|Portineria/Reception|Hangar/Capannone|Chiosco/Food truck|Centro sportivo/Oratorio|Studentato/Appartamento condiviso|" +
+      "Yogurteria/Creperia|Sala prove/Studio di registrazione|Piazzetta/Muretto|Toilette del treno/Bagno chimico|Ruota panoramica/Montagne russe|" + "Mare/Lago|Fiume/Canale|Montagna/Collina|Spiaggia/Deserto|Ospedale/Farmacia|Stazione/Aeroporto|Porto/Faro|" +
       "Cinema/Teatro|Biblioteca/Libreria|Museo/Mostra|Supermercato/Mercato|Centro commerciale/Outlet|" +
       "Hotel/Bed and breakfast|Scuola/Università|Chiesa/Convento|Castello/Fortezza|Zoo/Acquario|Luna park/Circo|" +
       "Parco/Giardino|Bosco/Giungla|Isola/Penisola|Grotta/Miniera|Vulcano/Geyser|Cascata/Fontana|Palestra/Piscina|" +
@@ -78,7 +103,11 @@ window.SG_IMPOSTORE = [
       "Pronto soccorso/Sala d'attesa|Sala giochi/Bowling|Gelateria/Paninoteca|Edicola/Tabaccheria" },
 
   { id: "persone", icona: "👷", nome: "Mestieri e personaggi",
-    coppie: "Dottore/Infermiere|Dentista/Oculista|Pediatra/Veterinario|Cuoco/Pizzaiolo|Pasticciere/Fornaio|Cameriere/Barista|" +
+    coppie:
+      "Babysitter/Badante|Netturbino/Lavavetri|Buttafuori/Guardia del corpo|Bagarino/Parcheggiatore abusivo|Venditore porta a porta/Centralinista|" +
+      "Agente immobiliare/Assicuratore|Sommelier/Critico gastronomico|Personal trainer/Dietologo|Stilista/Modella|Doppiatore/Speaker radiofonico|" +
+      "Regista/Sceneggiatore|Detective/Spia|Bigliettaio/Casellante|Tecnico della caldaia/Antennista|Ottico/Gioielliere|Tirchio/Scroccone|Ritardatario/Smemorato|" +
+      "Fifone/Ipocondriaco|Spaccone/Bugiardo|Fissato della palestra/Fanatico della dieta|Nerd/Otaku|Hipster/Fricchettone|Mammone/Figlio unico|" + "Dottore/Infermiere|Dentista/Oculista|Pediatra/Veterinario|Cuoco/Pizzaiolo|Pasticciere/Fornaio|Cameriere/Barista|" +
       "Poliziotto/Carabiniere|Pompiere/Guardia forestale|Astronauta/Sommozzatore|Pilota/Hostess|Autista/Tassista|" +
       "Maestra/Professore|Preside/Bidello|Giudice/Avvocato|Muratore/Imbianchino|Idraulico/Elettricista|Meccanico/Gommista|" +
       "Contadino/Pastore|Giardiniere/Fioraio|Macellaio/Salumiere|Pescatore/Marinaio|Parrucchiere/Barbiere|" +
@@ -92,7 +121,12 @@ window.SG_IMPOSTORE = [
       "Fisioterapista/Osteopata|Falegname/Carpentiere|Fabbro/Saldatore|Vetraio/Piastrellista|Orefice/Orologiaio" },
 
   { id: "sport", icona: "⚽", nome: "Sport e giochi",
-    coppie: "Calcio/Calcetto|Pallavolo/Beach volley|Basket/Pallamano|Tennis/Padel|Ping pong/Badminton|Nuoto/Pallanuoto|" +
+    coppie:
+      "Sollevamento pesi/Braccio di ferro|Panca piana/Squat|Trazioni/Flessioni|Addominali/Plank|Tapis roulant/Cyclette|Ellittica/Vogatore|" +
+      "Crossfit/Calisthenics|Zumba/Aerobica|Danza classica/Ginnastica artistica|Ginnastica ritmica/Cheerleading|Guantoni/Paradenti|Wrestling/Sumo|" +
+      "Taekwondo/Kung fu|Baseball/Cricket|Laser game/Paintball|Cerimonia di apertura/Premiazione|Podio/Traguardo|Pallina da tennis/Volano|" +
+      "Fiato corto/Crampo|Morra cinese/Testa o croce|Maglietta della squadra/Sciarpa del tifoso|Pallone bucato/Palla sul tetto|Nuoto in mare aperto/Vasche in corsia|" +
+      "Saltare l'allenamento/Sgarrare la dieta|" + "Calcio/Calcetto|Pallavolo/Beach volley|Basket/Pallamano|Tennis/Padel|Ping pong/Badminton|Nuoto/Pallanuoto|" +
       "Sci/Snowboard|Pattinaggio/Hockey su ghiaccio|Ciclismo/Spinning|Corsa/Maratona|Boxe/Karate|Judo/Lotta libera|" +
       "Scherma/Tiro con l'arco|Golf/Minigolf|Bocce/Curling|Biliardo/Biliardino|Freccette/Tiro a segno|" +
       "Formula 1/MotoGP|Rugby/Football americano|Surf/Windsurf|Vela/Canottaggio|Equitazione/Ippica|Yoga/Pilates|" +
@@ -107,7 +141,10 @@ window.SG_IMPOSTORE = [
       "Salto con gli sci/Combinata nordica" },
 
   { id: "mezzi", icona: "🚗", nome: "Mezzi e viaggi",
-    coppie: "Treno/Metropolitana|Tram/Autobus|Aereo/Elicottero|Nave/Traghetto|Barca a vela/Motoscafo|Gommone/Pedalò|" +
+    coppie:
+      "Intercity/Regionale|Turbolenza/Atterraggio|Finestrino/Posto corridoio|Zattera/Scialuppa|Carro armato/Jeep|Navicella spaziale/Disco volante|" +
+      "Ciclomotore/Minicar|Bagagliaio/Portapacchi|Cappelliera/Stiva|Frecce/Abbaglianti|Retromarcia/Parcheggio a S|Catene da neve/Gomme invernali|" +
+      "Bici senza mani/Impennata col motorino|Catena della bici saltata/Freni che fischiano|Passaggio a livello/Semaforo eterno|" + "Treno/Metropolitana|Tram/Autobus|Aereo/Elicottero|Nave/Traghetto|Barca a vela/Motoscafo|Gommone/Pedalò|" +
       "Canoa/Kayak|Macchina/Furgone|Moto/Scooter|Bicicletta/Monopattino|Trattore/Ruspa|Camion/Betoniera|" +
       "Ambulanza/Camion dei pompieri|Mongolfiera/Dirigibile|Razzo/Satellite|Funivia/Seggiovia|Carrozza/Slitta|" +
       "Limousine/Taxi|Valigia/Borsone|Passaporto/Carta d'identità|Biglietto/Abbonamento|Cartina/Navigatore|" +
@@ -120,7 +157,9 @@ window.SG_IMPOSTORE = [
       "Treno a vapore/Frecciarossa|Sacco a pelo/Tenda da campeggio" },
 
   { id: "vestiti", icona: "👕", nome: "Vestiti e accessori",
-    coppie: "Pantaloni/Gonna|Maglietta/Canottiera|Felpa/Maglione|Giacca/Cappotto|Giubbotto/Piumino|Impermeabile/Ombrello|" +
+    coppie:
+      "Gilet/Cardigan|Body/Corsetto|Kimono/Vestaglia|Mocassini/Scarpe stringate|Crocs/Zoccoli|Tuta intera/Pagliaccetto|Chiodo di pelle/Bomber|" +
+      "Pelliccia/Montone|Parrucca/Extension|Valigetta/Tracolla|Pochette/Trousse|Slip/Boxer|Reggiseno/Top|Jeans strappati/Pantaloni cargo|" + "Pantaloni/Gonna|Maglietta/Canottiera|Felpa/Maglione|Giacca/Cappotto|Giubbotto/Piumino|Impermeabile/Ombrello|" +
       "Cappello/Bandana|Berretto di lana/Paraorecchie|Sciarpa/Scaldacollo|Cravatta/Papillon|Guanti/Manopole|" +
       "Calze/Collant|Scarpe da ginnastica/Scarponi|Sandali/Infradito|Ciabatte/Pantofole|Tacchi/Ballerine|" +
       "Pigiama/Camicia da notte|Costume da bagno/Muta da sub|Abito da sposa/Abito da sera|Tuta da ginnastica/Leggings|" +
@@ -130,7 +169,9 @@ window.SG_IMPOSTORE = [
       "Portafoglio/Portamonete|Cappellino/Visiera|Elastico per capelli/Cerchietto|Smalto/Unghie finte" },
 
   { id: "natura", icona: "🌳", nome: "Natura e cielo",
-    coppie: "Sole/Stella|Stella cadente/Cometa|Marte/Giove|Pioggia/Grandine|Neve/Brina|Temporale/Uragano|Fulmine/Tuono|" +
+    coppie:
+      "Venere/Mercurio|Scogliera/Faraglione|Sorgente/Pozzo|Laguna/Atollo|Stalattite/Cristallo|Carbone/Petrolio|Ortica/Rovo|Lavanda/Rosmarino|" +
+      "Orchidea/Giglio|Mimosa/Glicine|Baobab/Sequoia|Salice piangente/Cipresso|Brezza/Maestrale|" + "Sole/Stella|Stella cadente/Cometa|Marte/Giove|Pioggia/Grandine|Neve/Brina|Temporale/Uragano|Fulmine/Tuono|" +
       "Arcobaleno/Aurora boreale|Nuvola/Nebbia|Vento/Bufera|Terremoto/Eruzione|Albero/Cespuglio|Rosa/Tulipano|" +
       "Girasole/Margherita|Cactus/Aloe|Pino/Abete|Palma/Banano|Foglia/Petalo|Erba/Muschio|Sabbia/Ghiaia|" +
       "Conchiglia/Perla|Diamante/Rubino|Oro/Argento|Ghiacciaio/Iceberg|Onda/Marea|Alba/Tramonto|Estate/Primavera|" +
@@ -151,7 +192,9 @@ window.SG_IMPOSTORE = [
       "Tombolata/Cenone|Vigilia/Santo Stefano|Calza della Befana/Sacco dei regali" },
 
   { id: "italia", icona: "🇮🇹", nome: "Italia",
-    coppie: "Napoli/Palermo|Milano/Torino|Venezia/Amsterdam|Firenze/Siena|Bologna/Modena|Roma/Atene|" +
+    coppie:
+      "Bergamo/Brescia|Catania/Messina|Pisa/Lucca|Perugia/Assisi|Trieste/Trento|Aosta/Bolzano|Matera/Alberobello|Sorrento/Positano|Taormina/Siracusa|" +
+      "Lombardia/Veneto|Abruzzo/Molise|Monviso/Monte Bianco|Cotechino/Zampone|Chiacchiere/Struffoli|" + "Napoli/Palermo|Milano/Torino|Venezia/Amsterdam|Firenze/Siena|Bologna/Modena|Roma/Atene|" +
       "Colosseo/Arena di Verona|Torre di Pisa/Torre Eiffel|Duomo di Milano/Basilica di San Pietro|Vesuvio/Etna|" +
       "Sicilia/Sardegna|Capri/Ischia|Alpi/Appennini|Po/Tevere|Lago di Garda/Lago di Como|Carbonara/Amatriciana|" +
       "Lasagne/Cannelloni|Pesto/Ragù|Arancini/Supplì|Mozzarella/Burrata|Parmigiano/Pecorino|Cannolo/Sfogliatella|" +
@@ -161,7 +204,12 @@ window.SG_IMPOSTORE = [
       "Fontana di Trevi/Bocca della Verità|Gondoliere/Vaporetto|Sagra/Fiera di paese|Riviera romagnola/Costiera amalfitana" },
 
   { id: "personaggi", icona: "🎬", nome: "Film, cartoni e fiabe",
-    coppie: "Topolino/Paperino|Pippo/Pluto|Biancaneve/Cenerentola|Cappuccetto Rosso/Riccioli d'oro|Pinocchio/Lucignolo|" +
+    coppie:
+      "Nobita/Charlie Brown|Mike Wazowski/Sulley|Saetta McQueen/Cricchetto|Ciuchino/Sid il bradipo|Fiona/Merida|Lord Farquaad/Principe Giovanni|" +
+      "Scar/Jafar|Ursula/Malefica|Crudelia De Mon/Regina di cuori|Genio della lampada/Mushu|Timon/Pumbaa|Grillo parlante/Sebastian|Scooby-Doo/Snoopy|" +
+      "La Pimpa/Barbapapà|Severus Piton/Draco Malfoy|Legolas/Katniss|Sheldon Cooper/Barney Stinson|Chandler/Joey|Daenerys/Cersei|Jon Snow/Aragorn|" +
+      "Willy Wonka/Mary Poppins|Edward mani di forbice/Beetlejuice|Chucky/Annabelle|Freddy Krueger/Michael Myers|Pennywise/Ghostface|Coniglietto pasquale/Fatina dei denti|" +
+      "Gatto e la Volpe/Banda Bassotti|Calimero/Pulcino Pio|Puffetta/Campanellino|Stewie/Maggie Simpson|Hannibal Lecter/Jigsaw|Bender/Baymax|" + "Topolino/Paperino|Pippo/Pluto|Biancaneve/Cenerentola|Cappuccetto Rosso/Riccioli d'oro|Pinocchio/Lucignolo|" +
       "Peter Pan/Capitan Uncino|Harry Potter/Mago Merlino|Superman/Batman|Spider-Man/Iron Man|Hulk/Shrek|" +
       "Super Mario/Sonic|Elsa/Olaf|Simba/Bambi|Nemo/Dory|Winnie the Pooh/Paddington|Dracula/Frankenstein|" +
       "King Kong/Godzilla|Sherlock Holmes/Montalbano|Puffi/Minions|Barbie/Cicciobello|Fata Turchina/Fata Smemorina|" +
@@ -173,7 +221,10 @@ window.SG_IMPOSTORE = [
       "Ariel/Jasmine|Belle/Aurora|Principe azzurro/Principe ranocchio|Alice/Dorothy|Cappellaio Matto/Bianconiglio" },
 
   { id: "scuola", icona: "🏫", nome: "Scuola e ufficio",
-    coppie: "Matita/Penna|Gomma/Bianchetto|Righello/Squadra|Compasso/Goniometro|Quaderno/Diario|Libro/Rivista|" +
+    coppie:
+      "Tema/Riassunto|Bigliettino/Appunti|Supplente/Tutor|Secchione/Capoclasse|Ripetizioni/Doposcuola|Occupazione/Autogestione|Palestra della scuola/Aula magna|" +
+      "Laboratorio di chimica/Aula di informatica|Fuori corso/Ripetente|Aula studio/Copisteria|Ricevimento genitori/Consiglio di classe|Latino/Greco|" +
+      "Filosofia/Psicologia|Tabellina/Alfabeto|Borsa di studio/Erasmus|Foto di classe/Annuario|" + "Matita/Penna|Gomma/Bianchetto|Righello/Squadra|Compasso/Goniometro|Quaderno/Diario|Libro/Rivista|" +
       "Dizionario/Enciclopedia|Zaino/Cartella|Lavagna/Cartellone|Gesso/Pennarello|Colla/Nastro adesivo|" +
       "Pinzatrice/Graffetta|Calcolatrice/Abaco|Interrogazione/Compito in classe|Pagella/Diploma|" +
       "Ricreazione/Gita scolastica|Banco/Cattedra|Storia/Geografia|Matematica/Geometria|Inglese/Francese|" +
@@ -186,7 +237,11 @@ window.SG_IMPOSTORE = [
       "Curriculum/Colloquio di lavoro|Lettera/Cartolina|Busta/Pacco|Evidenziatore/Pennarello indelebile" },
 
   { id: "tecno", icona: "💡", nome: "Tecnologia",
-    coppie: "Smartphone/Tablet|Computer/Portatile|Televisore/Proiettore|Giradischi/Mangianastri|Cuffie/Auricolari|" +
+    coppie:
+      "Webcam/Videocitofono|SIM/Scheda di memoria|Prolunga/Adattatore|iPhone/Samsung|Windows/Mac|Modem/Decoder|Pile/Batteria dell'auto|Vivavoce/Autoradio|" +
+      "Sensore di parcheggio/Retrocamera|Impronta digitale/Riconoscimento facciale|Cassa automatica/Totem per ordinare|Lampada a LED/Neon|" +
+      "Cover/Vetro temperato|Cartuccia finita/Carta inceppata|Telefono nel riso/Spegni e riaccendi|Vibrazione/Silenzioso|Tastiera del telefono/Correttore automatico|" +
+      "Smart TV/Chiavetta per lo streaming|Cuffie antirumore/Tappi per le orecchie|" + "Smartphone/Tablet|Computer/Portatile|Televisore/Proiettore|Giradischi/Mangianastri|Cuffie/Auricolari|" +
       "Telecomando/Joystick|Fotocamera/Videocamera|Chiavetta USB/Hard disk|Wi-Fi/Bluetooth|Messaggio/Email|" +
       "Instagram/TikTok|YouTube/Netflix|Robot/Androide|Drone/Macchinina radiocomandata|Selfie/Foto di gruppo|" +
       "Password/PIN|Power bank/Caricabatterie|Tastiera/Mouse|PlayStation/Xbox|Smartwatch/Contapassi|" +
@@ -207,7 +262,10 @@ window.SG_IMPOSTORE = [
       "Carezza/Pacca sulla spalla|Massaggio/Fisioterapia|Dieta/Digiuno|Sonno/Pisolino|Apparecchio per i denti/Otturazione" },
 
   { id: "azioni", icona: "🏃", nome: "Cose da fare",
-    coppie: "Correre/Camminare|Nuotare/Galleggiare|Dormire/Sonnecchiare|Ridere/Sorridere|Piangere/Singhiozzare|" +
+    coppie:
+      "Masticare/Deglutire|Soffiare/Sputare|Arrampicarsi/Strisciare|Inciampare/Cadere|Salutare/Presentarsi|Spingere/Tirare|Lanciare/Calciare|" +
+      "Sbirciare/Fissare|Telefonare/Citofonare|Innaffiare/Potare|Cucire/Lavorare a maglia|Impastare/Friggere|Affettare/Sbucciare|Allacciare le scarpe/Fare il nodo alla cravatta|" +
+      "Depilarsi/Farsi la barba|Meditare/Pregare|Fare le capriole/Fare la verticale|" + "Correre/Camminare|Nuotare/Galleggiare|Dormire/Sonnecchiare|Ridere/Sorridere|Piangere/Singhiozzare|" +
       "Urlare/Sussurrare|Cantare/Fischiettare|Mangiare/Assaggiare|Bere/Sorseggiare|Cucinare/Apparecchiare|" +
       "Lavare i piatti/Stendere i panni|Stirare/Piegare i vestiti|Leggere/Sfogliare|Scrivere/Disegnare|Pitturare/Colorare|" +
       "Mandare un vocale/Scrivere un messaggio|Fare la spesa/Fare shopping|Guidare/Parcheggiare|Pedalare/Pattinare|" +
@@ -219,7 +277,20 @@ window.SG_IMPOSTORE = [
       "Prendere il sole/Fare un picnic|Fischiare/Schioccare le dita|Contare/Misurare|Tuffarsi/Scivolare" },
 
   { id: "famosi", icona: "⭐", nome: "Personaggi famosi",
-    coppie: "Vasco Rossi/Ligabue|Laura Pausini/Giorgia|Gianni Morandi/Al Bano|Eros Ramazzotti/Jovanotti|Ultimo/Tiziano Ferro|" +
+    coppie:
+      "Aldo Giovanni e Giacomo/Ficarra e Picone|Luciana Littizzetto/Geppi Cucciari|Maurizio Crozza/Virginia Raffaele|Antonino Cannavacciuolo/Bruno Barbieri|" +
+      "Carlo Cracco/Giorgio Locatelli|Gordon Ramsay/Joe Bastianich|Benedetta Rossi/Antonella Clerici|Chiara Ferragni/Giulia De Lellis|MrBeast/PewDiePie|" +
+      "Kim Kardashian/Paris Hilton|Maria De Filippi/Barbara D'Urso|Ilary Blasi/Michelle Hunziker|Alessia Marcuzzi/Simona Ventura|Stefano De Martino/Alessandro Cattelan|" +
+      "Flavio Insinna/Enrico Papi|Teo Mammucari/Max Giusti|Frank Matano/Lillo|Angelo Pintus/Enrico Brignano|Pio e Amedeo/I soliti idioti|Claudio Bisio/Diego Abatantuono|" +
+      "Christian De Sica/Massimo Boldi|Pierfrancesco Favino/Alessandro Gassmann|Raoul Bova/Riccardo Scamarcio|Paolo Villaggio/Lino Banfi|Will Smith/Eddie Murphy|" +
+      "Jim Carrey/Robin Williams|Dwayne Johnson/Vin Diesel|Jackie Chan/Bruce Lee|Sylvester Stallone/Arnold Schwarzenegger|Keanu Reeves/Matt Damon|" +
+      "Robert De Niro/Al Pacino|Angelina Jolie/Scarlett Johansson|Zendaya/Margot Robbie|Timothée Chalamet/Tom Holland|Jennifer Aniston/Sandra Bullock|" +
+      "Emma Watson/Natalie Portman|Quentin Tarantino/Martin Scorsese|Steven Spielberg/Christopher Nolan|Mark Zuckerberg/Elon Musk|Neil Armstrong/Jurij Gagarin|" +
+      "Gregorio Paltrinieri/Thomas Ceccon|Gianmarco Tamberi/Marcell Jacobs|Sofia Goggia/Federica Brignone|Marco Pantani/Vincenzo Nibali|Marc Márquez/Pecco Bagnaia|" +
+      "Charles Leclerc/Max Verstappen|Ezio Greggio/Enzo Iacchetti|Luca Argentero/Can Yaman|Giorgio Panariello/Leonardo Pieraccioni|Fabio De Luigi/Nino Frassica|" +
+      "Alessandro Borghese/Iginio Massari|Belén Rodríguez/Elisabetta Canalis|Diletta Leotta/Ilaria D'Amico|Alessandro Borghi/Luca Zingaretti|" +
+      "Jason Statham/Bruce Willis|Meryl Streep/Nicole Kidman|Adam Sandler/Ben Stiller|Zac Efron/Channing Tatum|Enzo Miccio/Carla Gozzi|Cardi B/Nicki Minaj|" +
+      "Snoop Dogg/Dr. Dre|Pedro Pascal/Cillian Murphy|Jennifer Lawrence/Emma Stone|" + "Vasco Rossi/Ligabue|Laura Pausini/Giorgia|Gianni Morandi/Al Bano|Eros Ramazzotti/Jovanotti|Ultimo/Tiziano Ferro|" +
       "Totti/Del Piero|Maradona/Pelé|Messi/Cristiano Ronaldo|Sinner/Berrettini|Valentino Rossi/Max Biaggi|Senna/Schumacher|" +
       "Totò/Alberto Sordi|Bud Spencer/Terence Hill|Benigni/Verdone|Fiorello/Checco Zalone|Sophia Loren/Monica Bellucci|" +
       "Mike Bongiorno/Pippo Baudo|Paolo Bonolis/Gerry Scotti|Amadeus/Carlo Conti|Leonardo da Vinci/Michelangelo|" +
@@ -237,7 +308,13 @@ window.SG_IMPOSTORE = [
 
   // ---- 4 nov 2026: 10 temi nuovi (518 coppie, scritte e controllate da aiutanti Sonnet il 26 ott, rilette da Claude) ----
   { id: "calcio", icona: "⚽", nome: "Calcio",
-    coppie: "Fuorigioco/Fallo di mano|Calcio d'angolo/Rimessa laterale|Calcio di rigore/Punizione|Parastinchi/Calzettoni|" +
+    coppie:
+      "Lautaro Martinez/Victor Osimhen|Rafael Leão/Khvicha Kvaratskhelia|Paulo Dybala/Federico Chiesa|Romelu Lukaku/Olivier Giroud|Nicolò Barella/Sandro Tonali|" +
+      "Christian Pulisic/Theo Hernández|Mike Maignan/Wojciech Szczesny|Lamine Yamal/Jude Bellingham|Harry Kane/Robert Lewandowski|Mohamed Salah/Sadio Mané|" +
+      "Kevin De Bruyne/Luka Modric|Filippo Inzaghi/Christian Vieri|Javier Zanetti/Cafu|David Beckham/Thierry Henry|Andrés Iniesta/Xavi|Antonio Conte/Massimiliano Allegri|" +
+      "Pep Guardiola/Jürgen Klopp|Simone Inzaghi/Gian Piero Gasperini|Luciano Spalletti/Maurizio Sarri|Cagliari/Lecce|Como/Monza|Bayern Monaco/Borussia Dortmund|" +
+      "Paris Saint-Germain/Olympique Marsiglia|Manchester City/Chelsea|Atletico Madrid/Siviglia|Santiago Bernabéu/Old Trafford|Mediano/Trequartista|" +
+      "Palleggio/Stop di petto|Maglia numero 10/Fascia al braccio|Infortunio/Squalifica|Andriy Shevchenko/Hernán Crespo|Marcus Thuram/Dusan Vlahovic|" + "Fuorigioco/Fallo di mano|Calcio d'angolo/Rimessa laterale|Calcio di rigore/Punizione|Parastinchi/Calzettoni|" +
       "Portiere/Difensore|Attaccante/Centrocampista|VAR/Moviola|Serie A/Serie B|Champions League/Europa League|" +
       "Scudetto/Coppa Italia|Juventus/Lazio|Fiorentina/Atalanta|Sampdoria/Genoa|Real Madrid/Barcellona|" +
       "Manchester United/Liverpool|San Siro/Stadio Olimpico|Wembley/Camp Nou|Panchina/Tribuna|" +
@@ -255,7 +332,11 @@ window.SG_IMPOSTORE = [
       "Chiellini/Bonucci|Insigne/Immobile|Haaland/Mbappé|Neymar/Vinicius" },
 
   { id: "estate", icona: "🏖️", nome: "Estate e vacanze",
-    coppie: "Ombrellone/Gazebo|Sdraio/Lettino|Telo mare/Pareo|Crema solare/Doposole|Salvagente/Braccioli|Pinne/Boccaglio|" +
+    coppie:
+      "Paletta/Secchiello|Santorini/Corfù|Sharm el-Sheikh/Malta|Cocco bello/Gelataio|Castello di sabbia/Pista per le biglie|Costume intero/Bikini|" +
+      "Occhialini/Cuffia da piscina|Notte bianca/Silent disco|Interrail/Road trip|Borsa frigo/Thermos|Sabbia nel costume/Acqua nelle orecchie|" +
+      "Doccia a gettoni/Fontanella in spiaggia|Sabbia bollente/Scogli appuntiti|Aria condizionata a palla/Finestrini abbassati|Pennichella in spiaggia/Lettura sotto l'ombrellone|" +
+      "Lezione di acquagym/Ballo sulla spiaggia|" + "Ombrellone/Gazebo|Sdraio/Lettino|Telo mare/Pareo|Crema solare/Doposole|Salvagente/Braccioli|Pinne/Boccaglio|" +
       "Racchettoni/Frisbee|Materassino/Ciambella gonfiabile|Lido/Spiaggia libera|Spritz/Mojito|Birra/Prosecco|" +
       "Abbronzatura/Scottatura|Moto d'acqua/Banana boat|Escursione/Gita fuori porta|Trekking/Rafting|" +
       "Sentiero/Strada sterrata|Barbecue/Spiedino|Amaca/Dondolo|Pensione completa/Mezza pensione|" +
@@ -270,7 +351,12 @@ window.SG_IMPOSTORE = [
       "Apericena/Aperitivo" },
 
   { id: "social", icona: "📱", nome: "Internet e social",
-    coppie: "Facebook/Twitter|Snapchat/Pinterest|Spotify/Apple Music|Skype/Zoom|Gmail/Outlook|Storie/Reel|Post/Commento|" +
+    coppie:
+      "Sponsorizzata/Televendita|Diretta/Videomessaggio|Algoritmo/Cookie|Gruppo Facebook/Canale Telegram|Stato di WhatsApp/Nota di Instagram|" +
+      "Bloccare/Silenziare|Profilo falso/Account privato|Catfish/Bot|Bufala/Clickbait|Balletto/Lip sync|Blog/Forum|LinkedIn/Indeed|Vinted/Subito.it|" +
+      "Temu/Shein|Just Eat/TheFork|Twitch/Discord|ChatGPT/Gemini|Catena di Sant'Antonio/Gruppo dei genitori|Spoiler/Anteprima|Uscire dal gruppo/Archiviare la chat|" +
+      "Didascalia/Biografia|Match/Superlike|Too Good To Go/Groupon|CapCut/Canva|Photoshop/Paint|Google Drive/WeTransfer|Satispay/Apple Pay|" +
+      "Intelligenza artificiale/Fotomontaggio|Sta scrivendo/Sta registrando un audio|Sito che si blocca/Coda per i biglietti|" + "Facebook/Twitter|Snapchat/Pinterest|Spotify/Apple Music|Skype/Zoom|Gmail/Outlook|Storie/Reel|Post/Commento|" +
       "Chat di gruppo/Chat privata|Meme/GIF|Troll/Hater|Streamer/Gamer|Maps/Waze|Booking/Airbnb|Deliveroo/Glovo|" +
       "Foto profilo/Copertina|Nickname/Avatar|Disney+/Prime Video|Videoclip/Trailer|Codice sconto/Carta fedeltà|" +
       "Carrello/Lista dei desideri|Spedizione/Reso|PayPal/Postepay|Carta di credito/Bancomat|" +
@@ -281,7 +367,11 @@ window.SG_IMPOSTORE = [
       "Fibra/ADSL|Tutorial/Recensione|Cliccare/Scrollare|Registrazione/Accesso|Popup/Banner" },
 
   { id: "anni90", icona: "📼", nome: "Anni '80, '90 e 2000",
-    coppie: "Walkman/Discman|Tamagotchi/Furby|Cassetta/CD|Nokia/Motorola|SMS/MMS|Gettone/Scheda telefonica|" +
+    coppie:
+      "Beyblade/Bakugan|L'Allegro chirurgo/Indovina chi?|Forza 4/Battaglia navale|Micro Machines/Hot Wheels|Goleador/Fruittella|Tegolino/Kinder Brioss|" +
+      "Soldino/Buondì|Suonerie polifoniche/Loghi per il cellulare|Snake/Campo minato|Pagine Gialle/Agendina dei numeri|Televideo/Guida TV|" +
+      "Cresta col gel/Mèches|Piercing all'ombelico/Tatuaggio tribale|Sarabanda/La Corrida|Paperissima/Scherzi a parte|Tonio Cartonio/Giovanni Muciaccia|" +
+      "Super Liquidator/Gavettone|Fucile ad elastici/Cerbottana|Morositas/Mentos|Chupa Chups/Push Pop|Giubbotto bomber/Giacca di jeans|" + "Walkman/Discman|Tamagotchi/Furby|Cassetta/CD|Nokia/Motorola|SMS/MMS|Gettone/Scheda telefonica|" +
       "Bim Bum Bam/Albero Azzurro|Striscia la notizia/Le Iene|Uomini e donne/Amici|" +
       "Grande Fratello/L'isola dei famosi|Il Commissario Rex/Distretto di polizia|Beverly Hills 90210/Dawson's Creek|" +
       "Baywatch/Miami Vice|Medico in famiglia/I Cesaroni|Dragon Ball/Cavalieri dello zodiaco|Lady Oscar/Candy Candy|" +
@@ -313,7 +403,9 @@ window.SG_IMPOSTORE = [
       "Mission: Impossible/007|La Bella e la Bestia/La Sirenetta" },
 
   { id: "storia", icona: "🏛️", nome: "Storia e miti",
-    coppie: "Zeus/Poseidone|Atena/Artemide|Apollo/Dioniso|Achille/Ulisse|Ettore/Paride|Ciclope/Minotauro|Pegaso/Centauro|" +
+    coppie:
+      "Ercole/Sansone|Fenice/Grifone|Yeti/Mostro di Loch Ness|Cavernicolo/Barbaro|Ponte levatoio/Fossato|Olimpo/Valhalla|Stregone/Druido|Thomas Edison/Nikola Tesla|" +
+      "Ghigliottina/Gogna|" + "Zeus/Poseidone|Atena/Artemide|Apollo/Dioniso|Achille/Ulisse|Ettore/Paride|Ciclope/Minotauro|Pegaso/Centauro|" +
       "Icaro/Prometeo|Cavallo di Troia/Vaso di Pandora|Romolo/Enea|Augusto/Costantino|Spartaco/Annibale|" +
       "Gladiatore/Legionario|Centurione/Senatore|Acquedotto/Anfiteatro|Toga/Tunica|Faraone/Sfinge|Piramide/Obelisco|" +
       "Tutankhamon/Ramses|Geroglifici/Papiro|Spartani/Ateniesi|Partenone/Acropoli|Socrate/Platone|" +
@@ -344,7 +436,11 @@ window.SG_IMPOSTORE = [
       "Buffalo Bill/Billy the Kid" },
 
   { id: "eroi", icona: "🦸", nome: "Supereroi, fumetti e videogiochi",
-    coppie: "Capitan America/Black Panther|Wonder Woman/Supergirl|Wolverine/Deadpool|Thanos/Loki|Venom/Dottor Octopus|" +
+    coppie:
+      "Groot/Rocket Raccoon|Among Us/Fall Guys|Clash Royale/Brawl Stars|Fruit Ninja/Cut the Rope|Mario Party/Wii Sports|Super Smash Bros/Tekken|" +
+      "Pokéball/Fungo di Mario|Guscio blu/Buccia di banana|Game Over/K.O.|Vita extra/Pozione|Lag/Crash|Trucco segreto/Easter egg|Missione secondaria/Livello bonus|" +
+      "Livello impossibile/Boss finale|Solitario/Pinball|Ruzzle/Trivia Crack|Geometry Dash/Flappy Bird|Talking Tom/Pou|Perdere i salvataggi/Finire le vite|" +
+      "Mossa finale/Combo|" + "Capitan America/Black Panther|Wonder Woman/Supergirl|Wolverine/Deadpool|Thanos/Loki|Venom/Dottor Octopus|" +
       "X-Men/Avengers|Bowser/Donkey Kong|Principessa Peach/Zelda|Ash/Misty|Crash Bandicoot/Spyro|" +
       "GTA/Red Dead Redemption|Goku/Vegeta|Lupin III/Detective Conan|Dylan Dog/Diabolik|Tex Willer/Lucky Luke|" +
       "Mortal Kombat/Street Fighter|Guitar Hero/Just Dance|Joker/Lex Luthor|Luke Skywalker/Han Solo|Jedi/Sith|" +
@@ -357,7 +453,10 @@ window.SG_IMPOSTORE = [
       "Falcon/Winter Soldier|Scarlet Witch/Vision|Capitan Marvel/Valkyrie" },
 
   { id: "lavoro", icona: "💼", nome: "Lavoro e soldi",
-    coppie: "Bonifico/Assegno|Mutuo/Prestito|Scontrino/Fattura|Risparmio/Investimento|Pensione/Liquidazione|Tasse/Bollette|" +
+    coppie:
+      "Cena aziendale/Pacco di Natale|Periodo di prova/Preavviso|Corso di aggiornamento/Team building|Ferie d'agosto/Ponte festivo|Catena di montaggio/Magazzino|" +
+      "Franchising/Negozio di famiglia|Raccolta punti/Cashback|Schedina/Superenalotto|Richiamo scritto/Sospensione|730/ISEE|Magazziniere/Scaffalista|" +
+      "Programmatore/Grafico|" + "Bonifico/Assegno|Mutuo/Prestito|Scontrino/Fattura|Risparmio/Investimento|Pensione/Liquidazione|Tasse/Bollette|" +
       "Banconota/Moneta|Conto corrente/Libretto di risparmio|Affitto/Condominio|Busta paga/Contratto|Aumento/Bonus|" +
       "Licenziamento/Dimissioni|Sciopero/Manifestazione|Straordinari/Turni|Part-time/Tempo pieno|Stage/Apprendistato|" +
       "Datore di lavoro/Dipendente|Direttore/Caporeparto|Fabbrica/Laboratorio|Cantiere/Officina|Cliente/Fornitore|" +
@@ -375,7 +474,12 @@ window.SG_IMPOSTORE = [
       "Turno di notte/Reperibilità" },
 
   { id: "musica", icona: "🎵", nome: "Musica e cantanti",
-    coppie: "Pop/Rap|Jazz/Blues|Techno/House|Country/Folk|Reggaeton/Bachata|Hip hop/Trap|Ritornello/Strofa|Assolo/Coro|" +
+    coppie:
+      "Ghali/Rocco Hunt|Rose Villain/Anna Pepe|Gianna Nannini/Loredana Bertè|Toto Cutugno/Pupo|Gigi D'Alessio/Nino D'Angelo|The Kolors/Boomdabash|" +
+      "Francesca Michielin/Noemi|Olly/Alfa|Billie Eilish/Olivia Rodrigo|Dua Lipa/Ariana Grande|Lady Gaga/Miley Cyrus|Harry Styles/Zayn Malik|" +
+      "Shawn Mendes/Charlie Puth|Drake/Kanye West|Travis Scott/Post Malone|Bad Bunny/J Balvin|Enrique Iglesias/Ricky Martin|David Guetta/Avicii|" +
+      "Gabry Ponte/Bob Sinclar|Metallica/Iron Maiden|Maroon 5/OneRepublic|Imagine Dragons/Arctic Monkeys|BTS/Blackpink|Nel blu dipinto di blu/Azzurro|" +
+      "Despacito/Gangnam Style|Elettra Lamborghini/Baby K|Bon Jovi/Aerosmith|Ospite a sorpresa/Gruppo spalla|Stonato/Fuori tempo|Michael Bublé/John Legend|" + "Pop/Rap|Jazz/Blues|Techno/House|Country/Folk|Reggaeton/Bachata|Hip hop/Trap|Ritornello/Strofa|Assolo/Coro|" +
       "Duetto/Trio|Spartito/Pentagramma|Orchestra/Banda|Tormentone/Ballata|Disco d'oro/Disco di platino|" +
       "Playlist/Album|Singolo/Raccolta|Backstage/Palco|Autografo/Dedica|Giuria/Televoto|Cantautore/Interprete|" +
       "Boy band/Girl band|Beatles/Rolling Stones|Queen/Pink Floyd|Elton John/Freddie Mercury|Adele/Rihanna|" +
@@ -392,7 +496,16 @@ window.SG_IMPOSTORE = [
       "Pinguini Tattici Nucleari/Thegiornalisti|Subsonica/Afterhours|Litfiba/Timoria" },
 
   { id: "quotidiano", icona: "🏡", nome: "Vita di tutti i giorni",
-    coppie: "Vicino di casa/Coinquilino|Pianerottolo/Cortile|Raccolta differenziata/Discarica|" +
+    coppie:
+      "Cercare parcheggio/Fare benzina|Lunedì mattina/Rientro dalle ferie|Sveglia rimandata/Colazione al volo|Riunione di condominio/Cena con i parenti|" +
+      "Pacco in giacenza/Corriere che non citofona|Lavare la macchina/Cambiare le gomme|Prenotare dal medico/Rinnovare la patente|Carrello bloccato/Sacchetto rotto|" +
+      "Calzino spaiato/Maglietta ristretta|Autobus affollato/Ascensore pieno|Blackout/Guasto al Wi-Fi|Bolletta alta/Multa a sorpresa|Doccia fredda/Caffè bruciato|" +
+      "Fila al supermercato/Saldi di gennaio|Domenica sul divano/Sabato in centro|Dieta del lunedì/Iscrizione in palestra|Nonna che ti ingozza/Mamma che chiama|" +
+      "Vicino curioso/Portinaia|Parente invadente/Amico che non paga|Zanzara di notte/Allarme che suona|Numero sconosciuto/Citofonata improvvisa|" +
+      "Bagaglio smarrito/Volo cancellato|Macchinetta rotta/Bancomat fuori servizio|Cambio pannolino/Pappa del bebè|Portare fuori il cane/Dar da mangiare al gatto|" +
+      "Compleanno dimenticato/Regalo riciclato|Spesa online/Cibo a domicilio|Unghia spezzata/Doppie punte|Scossa dalla maniglia/Capelli elettrici|" +
+      "Chiusi fuori di casa/Ascensore bloccato|Fare la scarpetta/Leccare il coperchio|Unghie mangiate/Pellicine|Ciglia finte/Lenti colorate|" +
+      "Specchio appannato/Vetri ghiacciati|Gomma sotto la suola/Cacca di piccione|Traslocatori/Impresa di pulizie|Vernice fresca/Pavimento bagnato|" + "Vicino di casa/Coinquilino|Pianerottolo/Cortile|Raccolta differenziata/Discarica|" +
       "Cassonetto/Sacchetto dell'umido|Raccomandata/Telegramma|Strisce blu/Strisce gialle|" +
       "Divieto di sosta/Zona disco|Vigile/Ausiliario del traffico|Rotatoria/Incrocio|Carro attrezzi/Carrozziere|" +
       "Revisione/Tagliando|Carie/Tartaro|Analisi del sangue/Visita medica|Medico di base/Guardia medica|" +
@@ -407,8 +520,48 @@ window.SG_IMPOSTORE = [
       "Spese condominiali/Spese di riscaldamento|Ora legale/Ora solare|Weekend lungo/Settimana bianca|" +
       "Fila alla posta/Fila in banca|Box auto/Posto auto|Mal di schiena/Torcicollo" },
 
+  { id: "marche", icona: "🛍️", nome: "Marche e negozi",
+    coppie:
+      "Kinder Bueno/KitKat|Kinder Sorpresa/Smarties|Fiesta/Kinder Delice|Oreo/Ringo|Pan di Stelle/Gocciole|Baiocchi/Nutella Biscuits|Twix/Mars|" +
+      "Snickers/Bounty|Ferrero Rocher/Baci Perugina|Lindt/Milka|Vigorsol/Vivident|Fonzies/Cipster|Pringles/San Carlo|Algida/Sammontana|Fanta/Sprite|" +
+      "Red Bull/Monster|Estathé/Lipton|San Benedetto/Levissima|Heineken/Peroni|Moretti/Ichnusa|Aperol/Campari|Lavazza/Illy|Nespresso/Bialetti|" +
+      "Barilla/De Cecco|Rio Mare/Simmenthal|Calvé/Heinz|McDonald's/Burger King|KFC/Old Wild West|Domino's/Pizza Hut|Esselunga/Coop|Conad/Carrefour|" +
+      "Lidl/Eurospin|MD/Penny|Zalando/Asos|AliExpress/Wish|Zara/H&M|Bershka/Pull&Bear|Primark/OVS|Calzedonia/Intimissimi|Tezenis/Yamamay|Benetton/Terranova|" +
+      "Gucci/Prada|Louis Vuitton/Chanel|Pandora/Swarovski|Ray-Ban/Oakley|Nike/Adidas|Converse/Vans|New Balance/Asics|Foot Locker/AW LAB|Decathlon/Cisalfa|" +
+      "The North Face/Napapijri|Moncler/Woolrich|Levi's/Diesel|Ralph Lauren/Lacoste|Tommy Hilfiger/Calvin Klein|Fiat/Lancia|Audi/BMW|Volkswagen/Toyota|" +
+      "Ducati/Harley-Davidson|Tesla/Volvo|Dacia/Citroën|Smart/Mini|Xiaomi/Huawei|Canon/Nikon|JBL/Bose|AirPods/Beats|MediaWorld/Unieuro|Sephora/Douglas|" +
+      "KIKO/Wycon|Nivea/Dove|L'Oréal/Garnier|Mastro Lindo/Chanteclair|Dash/Dixan|IKEA/Mondo Convenienza|Leroy Merlin/Brico|Tigotà/Acqua & Sapone|" +
+      "Feltrinelli/Mondadori|TIM/Vodafone|WindTre/Iliad|Intesa Sanpaolo/UniCredit|Trenitalia/Italo|Ryanair/easyJet|FlixBus/BlaBlaCar|Kinder Cereali/Duplo|" +
+      "Pocket Coffee/Mon Chéri|Gatorade/Powerade|Yakult/Actimel|Danone/Müller|Nesquik/Ovomaltina|Giovanni Rana/Buitoni|Chiquita/Melinda|Absolut/Bacardi|" +
+      "Guess/Liu Jo|Michael Kors/Furla|Uniqlo/GAP|Fendi/Dior|Balenciaga/Off-White|Alfa Romeo/Maserati|Renault/Peugeot|Ford/Opel|Nissan/Mazda|" +
+      "Porsche/Mercedes|Yamaha/Kawasaki|HP/Lenovo|Trivago/Skyscanner" },
+  { id: "serie", icona: "🍿", nome: "Film, serie e programmi TV",
+    coppie:
+      "Breaking Bad/Narcos|La casa di carta/Squid Game|Game of Thrones/Vikings|Friends/How I Met Your Mother|The Big Bang Theory/Modern Family|" +
+      "Grey's Anatomy/The Good Doctor|Gossip Girl/Pretty Little Liars|Riverdale/Teen Wolf|The Vampire Diaries/Twilight|Gomorra/Suburra|Mare Fuori/SKAM Italia|" +
+      "Sex Education/Euphoria|Mercoledì/Sabrina|The Walking Dead/The Last of Us|Emily in Paris/Sex and the City|Don Matteo/Che Dio ci aiuti|" +
+      "Doc - Nelle tue mani/Braccialetti rossi|CSI/Criminal Minds|Scrubs/Brooklyn Nine-Nine|Glee/Violetta|I Griffin/American Dad|Phineas e Ferb/Due fantagenitori|" +
+      "Winx/Witch|Hamtaro/Doraemon|Holly e Benji/Inazuma Eleven|La città incantata/Il mio vicino Totoro|Toy Story/Monsters & Co.|Alla ricerca di Nemo/Shark Tale|" +
+      "Ratatouille/Kung Fu Panda|Inside Out/Soul|Coco/Encanto|Frozen/Oceania|Il re leone/Madagascar|L'era glaciale/I Croods|Cattivissimo me/Megamind|" +
+      "Zootropolis/Sing|Lilo e Stitch/Dragon Trainer|Shining/It|Saw/Final Destination|Interstellar/Gravity|Inception/Matrix|Pulp Fiction/Kill Bill|" +
+      "Il padrino/Scarface|The Wolf of Wall Street/Il grande Gatsby|Forrest Gump/The Truman Show|Quo vado?/Benvenuti al Sud|Tre uomini e una gamba/Così è la vita|" +
+      "Notte prima degli esami/Tre metri sopra il cielo|Perfetti sconosciuti/Immaturi|Fantozzi/L'allenatore nel pallone|Fast and Furious/Need for Speed|" +
+      "Una notte da leoni/Project X|American Pie/Scary Movie|Mean Girls/Il diavolo veste Prada|La La Land/The Greatest Showman|Hunger Games/Maze Runner|" +
+      "Il Signore degli Anelli/Le cronache di Narnia|Pirati dei Caraibi/La mummia|MasterChef/Bake Off Italia|X Factor/The Voice|Ciao Darwin/Avanti un altro|" +
+      "Affari tuoi/Chi vuol essere milionario|La ruota della fortuna/Reazione a catena|4 Ristoranti/Cucine da incubo|Il boss delle cerimonie/Matrimonio a prima vista|" +
+      "Italia's Got Talent/Tú sí que vales|Ballando con le stelle/Tale e quale show|Art Attack/La Melevisione|Guardiani della Galassia/Suicide Squad|" +
+      "Dexter/You|The Office/Camera Café|Zack e Cody/I maghi di Waverly|Una poltrona per due/Il Grinch|Love Actually/L'amore non va in vacanza|" +
+      "Cinquanta sfumature/After|Paranormal Activity/L'esorcista|Cast Away/Vita di Pi|Oppenheimer/The Imitation Game|Ocean's Eleven/Now You See Me|" +
+      "Belve/Verissimo|Domenica In/Pomeriggio Cinque|TG1/Studio Aperto|Il sesto senso/The Others|Mamma Mia!/Bohemian Rhapsody|Il cigno nero/Whiplash|" +
+      "Space Jam/Shaolin Soccer|Tolo Tolo/Cado dalle nubi|Io e Marley/Hachiko|Io sono leggenda/World War Z|Sole a catinelle/Che bella giornata|" +
+      "50 volte il primo bacio/Se mi lasci ti cancello|Die Hard/Arma letale|Dunkirk/1917|Il codice da Vinci/Il mistero dei Templari|Lilli e il vagabondo/La carica dei 101|" +
+      "Hercules/Il gobbo di Notre Dame|Spirit/Balto|Rio/Happy Feet|Bee Movie/Z la formica|La sposa cadavere/Coraline|Hotel Transylvania/La famiglia Addams|" +
+      "Pets/Bolt" },
   { id: "serata", icona: "🌶️", nome: "Serata", spento: true,   // 🌶️ spento di partenza: entra solo se l'host lo sceglie tra le categorie
-    coppie: "Primo appuntamento/Appuntamento al buio|Gelosia/Invidia|Tinder/Meetic|Shot/Cocktail|" +
+    coppie:
+      "Succhiotto/Segno di rossetto|Festa di laurea/Diciottesimo|Autista designato/Taxi delle tre di notte|Cornetto notturno/Kebab delle quattro|" +
+      "Imbucato/Terzo incomodo|Foto compromettente/Messaggio all'ex|Night club/Casinò|Selfie allo specchio/Foto sfocata|Profumo sulla camicia/Capello sul cuscino|" +
+      "Ballare sul tavolo/Cantare a squarciagola|Prevendita/Timbro sul polso|Gioco dei mimi/Lupus in tabula|Chiacchiere in macchina/Panchina sotto casa|" + "Primo appuntamento/Appuntamento al buio|Gelosia/Invidia|Tinder/Meetic|Shot/Cocktail|" +
       "Addio al celibato/Addio al nubilato|San Valentino/Festa della donna|Cena romantica/Cena tra amici|" +
       "Commedia romantica/Film horror|Fidanzato/Convivente|Single/Separato|Colpo di fulmine/Sbandata|" +
       "Lite di coppia/Pace fatta|Tradimento/Bugia|Ballo lento/Ballo di gruppo|DJ/Presentatore|Minigonna/Pantaloncini|" +
@@ -452,7 +605,8 @@ window.SG_IMPOSTORE_TEMI = [
   { id: "sport", icona: "⚽", nome: "Calcio e sport", cats: ["calcio", "sport"] },
   { id: "famosi", icona: "⭐", nome: "Personaggi famosi", cats: ["famosi", "musica"] },
   { id: "luoghi", icona: "🗺️", nome: "Luoghi e viaggi", cats: ["luoghi", "italia", "estate", "mezzi"] },
-  { id: "film", icona: "🎬", nome: "Film, serie e cartoni", cats: ["personaggi", "eroi", "feste"] },
+  { id: "film", icona: "🎬", nome: "Film, serie e cartoni", cats: ["serie", "personaggi", "eroi", "feste"] },
+  { id: "marche", icona: "🛍️", nome: "Marche e negozi", cats: ["marche"] },
   { id: "animali", icona: "🐾", nome: "Animali e natura", cats: ["animali", "natura"] },
   { id: "oggetti", icona: "🏠", nome: "Oggetti", cats: ["casa", "tecno", "vestiti", "scuola"] },
   { id: "mestieri", icona: "👷", nome: "Mestieri e lavoro", cats: ["persone", "lavoro"] },
