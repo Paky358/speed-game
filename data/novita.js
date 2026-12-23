@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 729,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: 989 parole nuove",
+    descrizione: [
+      "Le parole da disegnare sono più del doppio: ora sono 1.837.",
+      "Arrivano i personaggi dei cartoni e dei videogiochi, i supereroi, i film e le serie, le persone famose, il calcio e le cose di internet.",
+      "E tanti modi di dire da disegnare alla lettera: «pesce fuor d'acqua», «mani bucate», «testa tra le nuvole».",
+      "Metà delle parole nuove sono tra quelle difficili 🔥: per trovarle, nelle regole scegli «🤔 Anche difficili»."
+    ]
+  },
+  {
     v: 728,
     data: "23 dicembre 2026",
     titolo: "💡 Il Quiz arriva a 10.000 domande",
