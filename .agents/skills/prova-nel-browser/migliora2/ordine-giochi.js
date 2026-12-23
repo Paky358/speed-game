@@ -179,7 +179,7 @@
     W.BR.pubblici[PAPPONE] = { nome: PAPPONE, ordineGiochi: ord };
     // 1) Luca apre: la scheda arriva dopo 1,2 s; intanto la home ha l'ordine di sempre, poi si rimette in fila da sola
     W.__ogRitardo = 1200;
-    var L = await W.apriTel("Luca", { x: 0, prima: schedaLenta, salaSempre: true }); await home(L);
+    var L = await W.apriTel("Luca", { x: 0, prima: function (w) { w.__lancio = false; schedaLenta(w); }, salaSempre: true });   // (lancio spento: col lancio chi non è il proprietario ha l'ordine fisso del lancio) await home(L);
     var g0 = L.document.querySelector(".home .griglia-giochi"), t0 = tessere(L);
     if (t0[0] === "ordine") no("la scheda è arrivata troppo presto: la prova non dice niente");
     [].forEach.call(g0.children, function (x) { x.__segno = 1; });
