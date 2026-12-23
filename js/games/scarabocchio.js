@@ -77,7 +77,109 @@
     "lacrima|ombelico",
     // sport, feste e Italia
     "calcio|tennis|basket/pallacanestro|pallavolo|rugby|ping pong/tennis da tavolo|nuoto|sci|snowboard|surf|golf|bowling|boxe/pugilato|ciclismo|canestro|" +
-    "albero di Natale|Babbo Natale/Santa Claus|zucca|ragnatela|calderone|pozione|uovo di Pasqua|Colosseo|Torre di Pisa|moka/caffettiera"
+    "albero di Natale|Babbo Natale/Santa Claus|zucca|ragnatela|calderone|pozione|uovo di Pasqua|Colosseo|Torre di Pisa|moka/caffettiera",
+    // (23 dic 2026) le parole nuove: scritte da uno, ricontrollate da un altro (si disegna? si indovina? è scritta giusta? è al livello giusto?)
+    // · oggetti (95)
+    "comodino|sgabello|sedia a dondolo|letto a castello|lampadario|maniglia|orologio a cucù/cucù|acchiappasogni|apribottiglie/apribottiglia|saliera|" +
+    "borraccia|lattina|molletta/molletta da bucato|stendino/stendibiancheria|sturalavandini/sturalavandino|rasoio|cotton fioc/cottonfioc|dentiera|piccone|" +
+    "forcone|puntina|ago e filo/ago|gomitolo|compasso|timbro|mouse|chiavetta USB/pendrive/chiavetta/usb|mattoncini Lego/Lego/mattoncini|cubo di Rubik|" +
+    "cavallo a dondolo|matrioska|marionetta/burattino|biglie/biglia|corda per saltare/salto della corda/saltare la corda|hula hoop/hulahoop|" +
+    "Game Boy/Gameboy|palla da discoteca/palla stroboscopica/disco ball|slot machine/slot|calcio balilla/biliardino|monete/moneta/spiccioli/soldi|accendino|" +
+    "candelabro|pergamena|seggiolone|vasino|schiacciamosche|portauovo|deodorante|fiocco/nastro|sacchetto della spesa/busta della spesa/sacchetto|" +
+    "pompa da bici/pompa|asse da stiro/tavolo da stiro|balestra|barile/botte|bastone da passeggio/bastone|cannone|cannuccia|carrello della spesa/carrello|" +
+    "cerniera/zip/cerniera lampo|colonna/pilastro|cruciverba/parole crociate|dama/damiera|diamante|dinamite/candelotto/tnt|falce/falcetto|filo spinato|" +
+    "frusta|fumetto/nuvoletta|lancia|lingotto/lingotto d'oro|manette|martello pneumatico|megafono|mensola|museruola|nodo|pipa|posacenere|scaffale/libreria|" +
+    "segnalibro|spazzolone/mocio|spirale|sughero/tappo/tappo di sughero|tanica|totem|tridente|disco in vinile/vinile/disco|cavo USB/cavo/cavetto|hoverboard|" +
+    "Jenga|battaglia navale|taglierino/cutter|rullo da imbianchino/rullo|cassetta degli attrezzi/scatola degli attrezzi|" +
+    "kit del pronto soccorso/cassetta del pronto soccorso/pronto soccorso|" +
+    // · vestiti (30)
+    "canottiera|reggiseno|salopette|camicia|sandalo|tacco a spillo/scarpe col tacco/tacco/tacchi|infradito|lacci/stringhe/laccio|" +
+    "cilindro/cappello a cilindro|cappello da cuoco|sombrero|passamontagna|bretelle|marsupio|piercing|rossetto|profumo|cresta|rasta/dreadlocks/dread|codini|" +
+    "tatuaggio|gruccia/stampella per abiti/ometto/appendino|capelli afro/afro|gonna hawaiana/gonnellino hawaiano/gonna di paglia|bavaglino/bavetta/bavaglia|" +
+    "bottone|pelliccia|turbante|velo da sposa/velo|zoccolo|" +
+    // · cibo (23)
+    "calzone/panzerotto|budino|banana split|waffle/cialda|spiedino/arrosticini|pancetta/bacon|pistacchio|melagrana/melograno|carciofo|" +
+    "coca cola/cocacola/coca|birra/boccale|vino|cocktail/drink|taco/tacos|pan di zenzero/omino di pan di zenzero|buccia di banana|torsolo di mela/torsolo|" +
+    "cubetto di ghiaccio/ghiaccio/cubetto|bustina di tè|baguette|pretzel/brezel|gomma da masticare/chewing gum/cicca/gomma americana|nocciolina/arachide|" +
+    // · animali (10)
+    "puzzola/moffetta|rondine|tacchino|pesce pagliaccio/Nemo|nido|alveare|acchiappafarfalle/retino|cane bassotto/bassotto|barboncino/cane barboncino|" +
+    "dalmata|" +
+    // · natura (13)
+    "ramo|radice/radici|germoglio|cespuglio/siepe|bambù|bonsai|pianta carnivora|spiga/grano|fumo|Terra/pianeta Terra/mondo|albero di mele/melo|" +
+    "cielo stellato/notte stellata|soffione/dente di leone|" +
+    // · personaggi (60)
+    "Minnie|Paperino/Donald Duck|Shrek|gatto con gli stivali|SpongeBob/Sponge Bob|Patrick Stella/Patrick|Homer Simpson/Homer|Bart Simpson/Bart|" +
+    "Marge Simpson/Marge|Peppa Pig/Peppa|Winnie the Pooh/Winnie Pooh/Pooh|Dumbo|Stitch|Rapunzel/Raperonzolo|genio della lampada/genio|Capitan Uncino/Uncino|" +
+    "Saetta McQueen/McQueen/Saetta|Mike Wazowski/Mike|Minion/Minions|Snoopy|Hello Kitty|Doraemon|Goku/Son Goku|sfere del drago/Dragon Ball|Popeye|" +
+    "Puffi/Puffo|Puffetta|Tom e Jerry|Obelix|Spider Man/Spiderman/uomo ragno|Batman|Hulk|Iron Man/Ironman|Capitan America|Thor|Wolverine|Joker|Tarzan|" +
+    "tre porcellini|Frankenstein|lupo mannaro/licantropo|King Kong|mostro di Loch Ness/Nessie/Loch Ness|ciclope|Pegaso/cavallo alato|Baymax|Groot|" +
+    "incantatore di serpenti/incantatore|principe ranocchio/principe rospo|Topolino/Mickey Mouse/Mickey|Super Mario/Mario|Pikachu|Pac Man|" +
+    "Tartarughe Ninja/Tartaruga Ninja|Creeper|Cupido|Pokéball/Poké Ball/sfera Poké|arca di Noè/arca|Teletubbies/Teletubby|" +
+    "cavernicolo/uomo delle caverne/uomo primitivo|" +
+    // · film e serie (17)
+    "Harry Potter|boccino d'oro/boccino|cappello parlante|Titanic|spada laser|Darth Vader/Dart Fener/Darth Fener|Yoda/maestro Yoda|ET/E T l'extraterrestre|" +
+    "Ghostbusters/acchiappafantasmi|Edward mani di forbice|Il re leone/re leone|Up/casa coi palloncini|Mary Poppins|Mercoledì Addams/Mercoledì|" +
+    "Il gladiatore/gladiatore|Squid Game|Dobby|" +
+    // · famosi (9)
+    "Charlie Chaplin/Charlot/Chaplin|Michael Jackson/Jackson/Michael|Freddie Mercury/Freddie/Mercury|Albert Einstein/Einstein|Isaac Newton/Newton|" +
+    "Gioconda/Monna Lisa|Dante Alighieri/Dante|Sherlock Holmes/Sherlock|Frida Kahlo/Frida|" +
+    // · modi di dire (18)
+    "mani bucate/avere le mani bucate|testa tra le nuvole/con la testa tra le nuvole/testa fra le nuvole|" +
+    "pesce fuor d'acqua/pesce fuori d'acqua/un pesce fuor d'acqua|in bocca al lupo|lacrime di coccodrillo|pollice verde|" +
+    "piove a catinelle/piovere a catinelle/diluvio/piove a secchiate/piovere a dirotto|cane e gatto/come cane e gatto|" +
+    "scheletro nell'armadio/scheletri nell'armadio|farfalle nello stomaco/farfalle nella pancia|cuore di pietra|cuore spezzato/cuore infranto/cuore rotto|" +
+    "cuore d'oro|mani nei capelli/mettersi le mani nei capelli/disperazione/disperato|ciliegina sulla torta|colpo di fulmine|" +
+    "castelli in aria/castello in aria/fare castelli in aria|pecora nera|" +
+    // · azioni e momenti (55)
+    "lavarsi i denti/lavare i denti/spazzolarsi i denti|farsi la barba/fare la barba/radersi/rasarsi|truccarsi/trucco/make up|stirare/stiro|" +
+    "lavare i piatti/fare i piatti|portare fuori il cane/portare a spasso il cane/passeggiata col cane/portare giù il cane|dormire|foto di gruppo|" +
+    "compleanno/festa di compleanno/buon compleanno|scartare i regali/aprire i regali/scartare un regalo|" +
+    "cena romantica/cena a lume di candela/cena a lume di candele|mano nella mano/tenersi per mano/per mano|autostop|" +
+    "gomma bucata/ruota bucata/gomma a terra/foratura|prendere il sole/tintarella/abbronzatura/abbronzarsi|cambiare la lampadina/cambiare una lampadina|" +
+    "scivolare/scivolare sulla banana|inciampare/inciampo|torta in faccia|porta in faccia/porta sbattuta in faccia|fare la spesa/spesa|" +
+    "fila/coda/fare la fila/fare la coda|colazione/fare colazione|bagno al cane/fare il bagno al cane/lavare il cane/fare il bagnetto al cane|" +
+    "soffiarsi il naso/soffiare il naso|ombrello rotto/ombrello rotto dal vento/ombrello al contrario|piatto rotto/rompere un piatto|" +
+    "scoppiare un palloncino/bucare un palloncino/palloncino scoppiato/palloncino bucato|" +
+    "bruciarsi la lingua/scottarsi la lingua/lingua bruciata/lingua scottata|puzza di piedi/piedi puzzolenti/piedi che puzzano|" +
+    "sasso carta forbice/morra cinese/carta forbice sasso|spalare la neve|gavettone/gavettoni|laurea/laureato/laureata|brindisi/cin cin|" +
+    "proposta di matrimonio/proposta|lancio del bouquet/bouquet|addominali|schermo rotto/telefono rotto|cantare sotto la doccia|" +
+    "allacciarsi le scarpe/allacciare le scarpe/legare le scarpe|saltare/salto/salta|cadere/caduta/cade/caduto|camminare/cammina/passeggiare/passeggiata|" +
+    "mangiare/mangia|scavare/scava/scavo|guidare/guida/guidare la macchina|urlare/urlo/urla/gridare/grido|pensare/pensa/pensiero/pensieroso|" +
+    "rubare/ruba/furto/ladro|gattonare/gattona|vomitare/vomito/vomita|abbaiare/abbaia/abbaio|esplodere/esplosione/esplode/scoppio/boom|" +
+    "lavare le mani/lavarsi le mani|" +
+    // · mestieri (14)
+    "fabbro|barista/barman/bartender|tatuatore|spazzino/netturbino/operatore ecologico|pastore/pecoraio|taglialegna/boscaiolo|scultore|lavavetri|" +
+    "cartomante/veggente/chiromante/indovina|vigile/vigile urbano|disc jockey/dj/deejay|imbianchino|matador/torero|pizzaiolo|" +
+    // · emozioni e corpo (26)
+    "occhiolino/fare l'occhiolino/ammiccare|linguaccia/fare la linguaccia|arrabbiato/rabbia/faccia arrabbiata/arrabbiata|triste/tristezza/faccia triste|" +
+    "paura/spaventato/spavento/terrore|noia/annoiato/annoiata|piangere/pianto|innamorato/innamorata/amore/innamoramento|" +
+    "batti cinque/batti il cinque/dammi il cinque/dare il cinque|pugno/cazzotto|dita incrociate/incrociare le dita|silenzio/zitto/shh/dito sulle labbra|" +
+    "brufolo/brufoli/foruncolo|rughe/ruga|unghia/unghie|polmoni/polmone|sopracciglia/sopracciglio|freddo/brividi/brividi di freddo|" +
+    "caldo/sudore/sudato/sudare|pollice in giù/pollice verso/dislike/non mi piace|doppio mento|schiena|capelli dritti/capelli in piedi|orecchie d'asino|" +
+    "riccioli/capelli ricci/boccoli|orecchio a sventola/orecchie a sventola|" +
+    // · calcio e sport (28)
+    "calcio d'angolo/corner|rovesciata|cartellino rosso/espulsione|cartellino giallo/ammonizione|calcio di rigore/rigore|portiere|porta da calcio|" +
+    "colpo di testa|goal/gol/rete|scivolata/tackle|palleggio/palleggiare|guanti da portiere|scarpe coi tacchetti/scarpini/tacchetti|" +
+    "mazza da baseball/baseball/mazza|hockey su ghiaccio/hockey|volano/badminton|corsa a ostacoli/ostacoli|anelli olimpici/Olimpiadi/cerchi olimpici|" +
+    "pesi/manubri|sumo/lottatore di sumo|guantoni/guantoni da boxe|biliardo|campo da calcio|minigolf|pallanuoto|" +
+    "pungiball/sacco da boxe/punching ball/punchball|cheerleader/ragazza pompon/ragazza pon pon/cheer leader|motocross|" +
+    // · veicoli (21)
+    "moto d'acqua/acqua scooter|camper/roulotte|furgone|limousine|autopompa/camion dei pompieri/camion dei vigili|" +
+    "volante della polizia/macchina della polizia|camion dei rifiuti/camion della spazzatura|carro attrezzi|go kart/kart|pedalò|gommone|funivia|seggiovia|" +
+    "monociclo|tappeto volante|motoslitta|motoscafo|muletto/carrello elevatore|rullo compressore/schiacciasassi|spazzaneve|timone|" +
+    // · internet e tecnologia (18)
+    "spunte blu/doppia spunta|wifi|visore/realtà virtuale|Tetris|Minecraft|Among Us|Instagram|WhatsApp|YouTube|Apple/logo Apple|Android|McDonald's|Nike|" +
+    "Adidas|Ferrari|Mercedes|selfie stick/asta per selfie|Angry Birds|" +
+    // · posti e città (26)
+    "Duomo di Milano|Venezia|Sicilia|Sardegna|Italia/stivale|rotonda/rotatoria|incrocio|divieto di sosta|divieto di accesso/senso vietato|" +
+    "cono stradale/birillo stradale|distributore di benzina/pompa di benzina/distributore/benzina|fermata dell'autobus/fermata|cantiere|fabbrica|campanile|" +
+    "balcone/terrazzo|portapizza/fattorino/portapizze/fattorino della pizza|arco di trionfo/arco trionfale|cabina telefonica/cabina del telefono|" +
+    "idromassaggio/jacuzzi/vasca idromassaggio|sipario|città|bagno/toilette/toilet|camera da letto/cameretta/camera|garage/box auto/box|pollaio|" +
+    // · feste e vita italiana (19)
+    "calza della Befana|pallina di Natale/palla di Natale|pandoro|lucine di Natale/luci di Natale|Arlecchino|crema solare|materassino|braccioli|" +
+    "batteria musicale/batteria/batteria rock|concerto|cappello da festa/cappellino da festa|" +
+    "corno portafortuna/cornetto portafortuna/corno rosso/cornicello/corno|tamburello|barbecue/griglia/grigliata/braciolata|pigiama party|Halloween|" +
+    "Carnevale|falò/fuoco sulla spiaggia|safari"
   ].join("|");
   window.SG_SCARA_FACILI = FACILI_TESTO;   // (🎲 Il Tabellone: la casella «Paianty» pesca da qui una parola da disegnare)
   var DIFFICILI_TESTO = [
@@ -113,7 +215,113 @@
     "Statua della Libertà|Big Ben|Sfinge|Grande Muraglia|Fontana di Trevi|Vesuvio|trullo|fuochi d'artificio/fuochi|coriandoli|stelle filanti|puzzle|domino|" +
     "scacchi|podio|" +
     // (13 dic 2026) spostate qui dalle facili: personaggi delle fiabe, cose difficili da far capire col disegno
-    "Cappuccetto Rosso|Biancaneve|Cenerentola|cassetta delle lettere/buca delle lettere|casetta sull'albero|ghirlanda|presepe|mandolino|karate|frittata|mozzarella"
+    "Cappuccetto Rosso|Biancaneve|Cenerentola|cassetta delle lettere/buca delle lettere|casetta sull'albero|ghirlanda|presepe|mandolino|karate|frittata|mozzarella",
+    // (23 dic 2026) le parole nuove: scritte da uno, ricontrollate da un altro (si disegna? si indovina? è scritta giusta? è al livello giusto?)
+    // · oggetti (76)
+    "spioncino|palla di vetro/sfera di neve|guanto da forno|stuzzicadenti|vassoio|lavastoviglie|tritacarne|spugna|accappatoio|schiuma da barba|" +
+    "filo interdentale|lima per unghie/limetta/lima|tagliaunghie|livella|incudine|piede di porco|scotch/nastro adesivo|evidenziatore|leggio|" +
+    "caricabatterie/caricatore|carillon|pallottoliere|Tamagotchi|flipper|banconota|patente|fazzoletti/fazzoletto|walkman|penna d'oca|codice a barre|" +
+    "codice QR/QR code/QR|perdita d'acqua/tubo che perde/perdita|messaggio in bottiglia|lampada di Aladino/lampada magica|cintura di sicurezza|" +
+    "aeroplanino di carta/aereo di carta/aeroplanino|barchetta di carta/barca di carta|battaglia di cuscini/guerra di cuscini/lotta coi cuscini|" +
+    "telefono senza fili|gioco della sedia/sedie musicali|pentolaccia|girello|macinino/macinacaffè|grattaschiena|battipanni|" +
+    "stampino per biscotti/formina/stampino|pelapatate|irrigatore/annaffiatore da prato|anfora|banderuola/segnavento|cerbottana|clava|" +
+    "distributore automatico/macchinetta|elica|jukebox|monocolo|mortaio e pestello/mortaio/pestello|pagaia/remo|parafulmine|pendolo|pentagramma/spartito|" +
+    "persiana/tapparella|piatti musicali|pittura rupestre/graffiti|uncinetto|zuccheriera|scheda SIM/SIM|ciabatta elettrica/multipresa|metronomo|banjo|" +
+    "bongo/bonghi|Twister|Allegro chirurgo|fornello da campeggio/fornelletto/fornello|borsa frigo/borsa termica|moschettone|" +
+    // · vestiti (26)
+    "collant/calze a rete|gilet|poncho|kimono|armatura|scarponi da sci/scarponi|cuffia da piscina/cuffia|bandana|mascara|piastra per capelli/piastra|" +
+    "bigodino/bigodini|chignon|frangia|basette|pizzetto|apparecchio/apparecchio ai denti|ceretta|camerino/spogliatoio|manichino|occhio nero|" +
+    "Cappellaio Matto/cappellaio|scarpetta di cristallo|ciabatte a coniglio/pantofole a coniglio|macchia sulla camicia/macchia|tacco rotto|" +
+    "kilt/gonna scozzese|" +
+    // · cibo (20)
+    "profiterole/profiteroles|granita|marshmallow|gnocchi|caprese|bruschetta/crostino|olio/olio d'oliva|sedano|spritz|shaker|nachos|noodles/ramen|" +
+    "biscotto della fortuna|nutella|buffet|paella|macedonia|forno a legna|tagliere di salumi/tagliere/affettati|castagne arrosto/caldarroste|" +
+    // · animali (25)
+    "procione/orsetto lavatore|mantide religiosa/mantide|girino|calamaro/totano|paguro/granchio eremita|pesce gatto|proboscide|zanna/zanne|criniera|" +
+    "artiglio/artigli|becco|piuma|gobba|aculei|bozzolo/crisalide|gregge|banco di pesci/branco di pesci|ruggito|ululato|uovo di dinosauro|fossile|" +
+    "cane da guardia|cane che scodinzola/scodinzolare|gallina che cova/chioccia|serpente a sonagli|" +
+    // · natura (23)
+    "liana|salice piangente/salice|baobab|ninfea|petalo|arcipelago|canyon|cratere|lava|geyser|vento|costellazione|pepita/pepita d'oro|ombra|" +
+    "mulinello/gorgo/vortice|frana|sentiero/stradina|orto|serra|vigneto/vigna|atterraggio sulla luna/allunaggio/sbarco sulla luna|innaffiare/annaffiare|" +
+    "ramoscello d'ulivo/ramo d'ulivo|" +
+    // · personaggi (64)
+    "Paperon de Paperoni/zio Paperone/Paperone|Lisa Simpson/Lisa|Peter Griffin|Olaf|Elsa|Aladdin/Aladino|Peter Pan|Stregatto/Cheshire/gatto del Cheshire|" +
+    "Malefica|Crudelia De Mon/Crudelia|Buzz Lightyear/Buzz|Wall E/Walle|Po/Kung Fu Panda|Garfield|Charlie Brown|Naruto|Rufy/Luffy|Sailor Moon|Titti|Pimpa|" +
+    "Pantera Rosa|Asterix|Calimero|Barbapapà|Superman|Wonder Woman|Flash|Deadpool|Thanos|Catwoman|Robin Hood|Zorro|Hansel e Gretel|" +
+    "bella addormentata/Aurora|Bella e la Bestia/Bestia|Godzilla|yeti/abominevole uomo delle nevi|centauro|minotauro|fenice|omino Michelin/Michelin|Toad|" +
+    "Masha e Orso/Masha|bersagliere|fachiro|geisha|hippy/hippie/figlio dei fiori|moschettiere|naufrago|geroglifico/geroglifici|turista|Sonic|Grinch|" +
+    "cavallo di Troia|Quasimodo/gobbo di Notre Dame/gobbo|Donkey Kong|Excalibur/spada nella roccia|bat segnale/batsegnale/segnale di Batman|" +
+    "Freddy Krueger/Freddy|tubo di Super Mario/tubo verde/tubo|Napoleone|Cleopatra|Zio Fester/Fester|cavaliere senza testa|" +
+    // · film e serie (26)
+    "Gollum|hobbit/Frodo|Voldemort|Chewbacca/Chewbecca|Morte Nera|Jurassic Park|Ritorno al futuro|Indiana Jones/Indiana|Rocky|Forrest Gump|Matrix|" +
+    "Men in Black|Alla ricerca di Nemo/Nemo|L'era glaciale/era glaciale|Ratatouille|Willy Wonka/La fabbrica di cioccolato|Il mago di Oz/mago di Oz|" +
+    "Mamma ho perso l'aereo|Jack Skeletron|Pennywise/It/It il pagliaccio|Avatar/Na'vi|La casa di carta/La casa de papel|" +
+    "Il trono di spade/trono di spade/Game of Thrones|Fantozzi/ragionier Fantozzi|Mr Bean/Mister Bean|Transformers/Transformer|" +
+    // · famosi (17)
+    "Stanlio e Ollio|Marilyn Monroe/Marilyn|Elvis Presley/Elvis|Beatles|Bob Marley/Marley|Francesco Totti/Totti|Valentino Rossi/Valentino/Vale Rossi|" +
+    "Usain Bolt/Bolt|Michael Jordan/Jordan|Jannik Sinner/Sinner|Gianmarco Tamberi/Tamberi/Gimbo|Leonardo da Vinci/Leonardo/da Vinci|" +
+    "Vincent van Gogh/van Gogh|Salvador Dalì/Dalì|Cristoforo Colombo/Colombo|Guglielmo Tell|Bruce Lee|" +
+    // · modi di dire (43)
+    "braccino corto/braccino/braccio corto|rompere il ghiaccio|ago nel pagliaio/ago in un pagliaio/cercare un ago|" +
+    "toccare il cielo/cielo con un dito/toccare il cielo con un dito|tirare la cinghia/stringere la cinghia|gettare la spugna/buttare la spugna|" +
+    "due gocce d'acqua/due gocce/come due gocce d'acqua|quattrocchi/quattro occhi/quattr'occhi|diavolo per capello/un diavolo per capello|" +
+    "mangiare come un maiale/mangiare come un porco/abbuffata|vedere le stelle/vedere le stelline|mordersi le mani/mangiarsi le mani|" +
+    "arrampicarsi sui vetri/arrampicarsi sugli specchi/scalare gli specchi|pelo nell'uovo/cercare il pelo nell'uovo|" +
+    "cavolo a merenda/cavoli a merenda/come i cavoli a merenda|due piccioni una fava/due piccioni con una fava/due piccioni|scarpetta/fare la scarpetta|" +
+    "salame sugli occhi/fette di salame sugli occhi/fette di salame/prosciutto sugli occhi|topo di biblioteca|" +
+    "gallina dalle uova d'oro/gallina d'oro/oca dalle uova d'oro|memoria da elefante|fame da lupi/fame da lupo|quattro gatti|" +
+    "luna storta/avere la luna storta|sputare il rospo|tagliare la corda|legarsela al dito/legarselo al dito|" +
+    "toro per le corna/prendere il toro per le corna|cadere dalle nuvole|camminare sulle uova|piede in due scarpe/piede in due staffe|" +
+    "coda di paglia/fare la coda di paglia/avere la coda di paglia|" +
+    "lupo vestito da agnello/lupo travestito da agnello/lupo in veste d'agnello/lupo vestito da pecora|vuotare il sacco/svuotare il sacco|" +
+    "bastoni tra le ruote/bastone tra le ruote|nodo alla gola/nodo in gola/groppo in gola|pelle d'oca|sudare sette camicie/sette camicie|" +
+    "terzo incomodo/reggere il moccolo/reggimoccolo|avere le mani legate/mani legate|parlare al muro|uova nel paniere/rompere le uova|" +
+    "in ginocchio sui ceci/sui ceci|" +
+    // · azioni e momenti (58)
+    "rifare il letto/fare il letto|apparecchiare/apparecchiare la tavola|cena bruciata/bruciare la cena/arrosto bruciato|sogno/sognare|incubo/brutto sogno|" +
+    "in ritardo/svegliarsi tardi/ritardo|litigio/litigare/lite/litigata|serenata|addio al celibato/addio al nubilato|" +
+    "spiare il telefono/spiare il cellulare/sbirciare il telefono|buttafuori/security|gioco della bottiglia|mal di mare|multa/contravvenzione|" +
+    "perdere il treno/treno perso|metal detector/metaldetector|gita/gita scolastica/gita di classe|compito in classe/verifica/esame/compito|" +
+    "riunione/meeting|montare un mobile/montare i mobili/montare il mobile|allagamento/casa allagata/allagato|" +
+    "chiuso fuori casa/chiuso fuori/chiavi dimenticate|pulizie/fare le pulizie/pulire|spingere l'auto/spingere la macchina|" +
+    "cambiare il pannolino/cambio pannolino/pannolino|bagno di mezzanotte/bagno di notte/bagno notturno|trecce/treccia/farsi le trecce/fare le trecce|" +
+    "origliare|zaino pesante/zaino troppo pesante|panciata/spanciata/tuffo di pancia|chiavi nel tombino/chiave nel tombino|" +
+    "gomma sotto la scarpa/cicca sotto la scarpa|carta igienica finita/rotolo finito|" +
+    "soffiare sulla minestra/soffiare sulla zuppa/soffiare sul brodo/minestra che scotta|cerchio di fuoco/cerchio infuocato/anello di fuoco|" +
+    "coniglio nel cilindro/coniglio dal cilindro/coniglio nel cappello|corrida|decollo/decollare/aereo che decolla|rapina in banca/rapina|rubabandiera|" +
+    "interrogazione|copiare dal compagno/copiare|trazioni/trazioni alla sbarra/sbarra|due di picche|aperitivo/apericena|ballare sul tavolo|" +
+    "parcheggio/parcheggiare|tifare/tifo/tifoso/tifosi|cadere dal letto/caduta dal letto|portare in braccio/prendere in braccio/in braccio|" +
+    "fischiare/fischio/fischia/fischiettare|annusare/annusa/odorare|pagare/paga/pagamento|inseguire/inseguimento/insegue/rincorrere|" +
+    "strappare/strappo/strappa|impastare/impasta/impasto|sbucciare/sbuccia/pelare|sciogliersi/si scioglie/sciolto/scioglie|" +
+    // · mestieri (15)
+    "calzolaio/ciabattino|fruttivendolo/fruttarolo/verduraio|pescivendolo|massaggio/massaggiatore/massaggiatrice/massaggi|gioielliere/orefice|" +
+    "ottico/oculista|controllore/capotreno/bigliettaio|hostess/assistente di volo/steward|guida turistica/guida|regista|astronomo|" +
+    "babysitter/baby sitter/tata|arrotino|mungere/mungitore/mungitura|trapezista|" +
+    // · emozioni e corpo (13)
+    "broncio/muso lungo/imbronciato|sorpresa/sorpreso/faccia sorpresa/stupore|vergogna/imbarazzo/arrossire/timidezza|schifo/disgusto/disgustato/nausea|" +
+    "che vuoi/ma che vuoi/mano a pigna/gesto italiano|spallucce/alzata di spalle/alzare le spalle/fare spallucce|fossette/fossetta|ginocchio|gomito|" +
+    "caviglia|pugno sul tavolo|occhi al cielo/alzare gli occhi al cielo|alito cattivo/alito puzzolente/alitosi/fiatella|" +
+    // · calcio e sport (28)
+    "fuorigioco/offside|rimessa laterale|dribbling|allenatore/mister|parastinchi|Pallone d'oro|figurina|football americano|buca da golf/buca|schiacciata|" +
+    "salto in lungo|salto con l'asta|staffetta/testimone|lancio del peso|lancio del disco|giavellotto/lancio del giavellotto|tapis roulant|cyclette|" +
+    "flessioni/piegamenti/flessione|ring/ring da boxe|rafting|bungee jumping/bungee|kitesurf/kite surf/kite|racchette da neve/ciaspole|rodeo|slalom|" +
+    "nuotatrice sincronizzata/nuoto sincronizzato|occhiali da sci/maschera da sci|" +
+    // · internet e tecnologia (15)
+    "webcam|router/modem/router wifi|cassa bluetooth/cassa/altoparlante/speaker|smartwatch/orologio digitale|TikTok|Snapchat|Telegram|Spotify|" +
+    "Google Maps/navigatore|Windows|Lacoste|hacker|audiocassetta/musicassetta/cassetta|pannello solare|microchip|" +
+    // · posti e città (25)
+    "Taj Mahal|Cristo Redentore/Cristo di Rio|Stonehenge|Monte Rushmore|lavori in corso|casello/casello autostradale|gelateria|pizzeria|albergo/hotel|" +
+    "ufficio postale/posta|casinò|impalcatura/ponteggio|ippodromo|obelisco|pagoda|palafitta|tornello|parco/giardino/giardinetti/parchetto|salotto/soggiorno|" +
+    "ufficio|aula/classe|lavanderia|canile|osservatorio|tribunale|" +
+    // · veicoli (12)
+    "scuolabus|quad|risciò|tandem|sidecar|nave da crociera/crociera|metropolitana/metro|jetpack/zaino a razzo|marmitta/tubo di scappamento|nave fantasma|" +
+    "oblò|rompighiaccio|" +
+    // · feste e vita italiana (21)
+    "carro di Carnevale/carro allegorico|letterina a Babbo Natale/letterina|Pulcinella|trombetta di Carnevale/lingua di Menelik|colomba pasquale/colomba|" +
+    "coniglio di Pasqua|cornamusa/zampogna|armonica/armonica a bocca|triangolo musicale/triangolo|tombola|processione dei Re Magi/Re Magi|Monopoly/monopoli|" +
+    "cesto di Natale|bomboniera/confetti|salvagente a fenicottero/gonfiabile a fenicottero/fenicottero gonfiabile|" +
+    "occhiali col naso finto/occhiali con baffi|mercatino di Natale|San Valentino|Festa della donna/festa delle donne/otto marzo|" +
+    "Sanremo/festival di Sanremo|vendemmia/pigiare l'uva/pigiatura"
   ].join("|");
   var SINONIMI = Object.create(null), TUTTE = Object.create(null);   // le altre risposte buone; tutte le parole (per non scambiare "pesca" con "pesce")
   function leggiParole(testo) {
@@ -234,10 +442,19 @@
   //   tiene la partita: ora ognuno segna quello che vede (anche da ospite), entrando manda le sue ultime VISTE_AMICI (solo le
   //   impronte, poche lettere) e chi tiene la partita pesca prima quello che non ha visto nessuno, poi quello visto solo dagli amici.
   //   L'ospite segna la parola che vede a fine turno e, quando disegna, le tre che gli propongono (come chi tiene la partita).
-  var VISTE_AMICI = 900, AMICI = {};   // (tutte le parole: 848 dal 13 dic 2026, prima 882; circa 8.000 lettere nel join)
-  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-  function vistePerJoin() { var m = leggiUscite(); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, VISTE_AMICI).map(impronta); }
-  function prendiViste(m) { if (m && Array.isArray(m.viste)) m.viste.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && h.length <= 8) AMICI[h] = 1; }); }
+  //   (23 dic 2026) con le parole nuove l'elenco si allungava troppo (il «join» si ripete ogni 2 secondi finché non si entra): ora ogni
+  //   impronta è di 3 lettere, tutte attaccate in un testo solo. 1.500 parole = 4.500 lettere (prima 848 = circa 8.000).
+  //   3 lettere = 262.144 impronte diverse: con 1.500 viste, meno di una parola nuova su 100 passa per già vista, e non si nota.
+  //   Chi ha ancora l'app di prima manda una lista di impronte lunghe: vale lo stesso.
+  var VISTE_AMICI = 1500, AMICI = {}, LETTERE64 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  function corta(n) { return LETTERE64[n & 63] + LETTERE64[(n >>> 6) & 63] + LETTERE64[(n >>> 12) & 63]; }
+  function impronta(s) { s = String(s); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return corta(h >>> 0); }
+  function vistePerJoin() { var m = leggiUscite(); return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, VISTE_AMICI).map(impronta).join(""); }
+  function prendiViste(m) {
+    var v = m && m.viste, i;
+    if (typeof v === "string") { v = v.slice(0, VISTE_AMICI * 3); for (i = 0; i + 3 <= v.length; i += 3) AMICI[v.substr(i, 3)] = 1; }
+    else if (Array.isArray(v)) v.slice(0, VISTE_AMICI).forEach(function (h) { if (typeof h === "string" && /^[0-9a-z]{1,8}$/.test(h)) AMICI[corta(parseInt(h, 36) >>> 0)] = 1; });
+  }
   var ULTIMA_VISTA = null;
   function segnaVisteOspite(parole) { parole = (parole || []).filter(function (w) { return typeof w === "string"; }); if (!parole.length || parole.join("|") === ULTIMA_VISTA) return; ULTIMA_VISTA = parole.join("|"); segnaUscite(parole); }
   // (prima le parole che non ha visto nessuno: se ne restano almeno 3)
@@ -1443,7 +1660,7 @@
     var imp = t.impostazioni || {};
     var nomeHost = (t.giocatori && t.giocatori[0]) || "Host";
     var IO = t.mioId || "host";   // io che tengo la partita ("host", o l'amico che ha preso il posto dell'host)
-    var H = { fase: "lobby", codice: "…", pronta: false, secondi: imp.secondi || 80, giri: imp.giri || 2, difficili: !!imp.difficili,
+    var H = { fase: "lobby", codice: "…", pronta: false, secondi: imp.secondi || 80, giri: imp.giri || 2, difficili: imp.difficili !== false,   // (23 dic 2026: accese di partenza, una delle 3 parole è difficile)
       players: [{ id: IO, nome: nomeHost, omino: mioAvatar(nomeHost), punti: 0, col: COL_GIOC[0] }],
       giro: 0, idx: -1, ordine: [], turno: 0, disegnatore: null, parola: null, opzioni: null, usate: {},
       scadenza: 0, indovinati: [], scoperte: [], guad: {}, tratti: [], chat: [], nMsg: 0, ultimo: null, classifica: null, to: null, toInd: [],
@@ -1484,7 +1701,7 @@
     // "⚙️ Regole" in saletta
     t.onRegole = function (im) {
       if (H.fase !== "lobby") return;
-      H.secondi = im.secondi || 80; H.giri = im.giri || 2; H.difficili = !!im.difficili;
+      H.secondi = im.secondi || 80; H.giri = im.giri || 2; H.difficili = im.difficili !== false;
       var l = Array.isArray(im.nostre) ? im.nostre : nostreDelProfilo();
       preparaNostre(l, modoNostre(im, l.length));
       bd();
@@ -2231,7 +2448,7 @@
       "Quando ha indovinato più di metà del gruppo, restano <b>20 secondi</b>. Chi ha già indovinato vede la parola e può chiacchierare con chi la sa.",
       "Chi disegna ha 17 colori (il bianco e 4 chiari per gli sfondi), la gomma, 5 grandezze, la <b>linea dritta</b>, il <b>tondo</b> (cerchi e ovali) e il <b>secchiello</b> per riempire una zona chiusa con un tocco. Si può annullare e ripetere, e anche il cestino si annulla.",
       "Il tempo è poco: mentre passa si scoprono alcune lettere della parola (mai tutte).",
-      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: nella scelta ha la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
+      "🔥 <b>La parola difficile vale il 50% in più</b>, a chi indovina e a chi disegna: di solito è una delle tre da scegliere (l'host può spegnerle nelle regole), con la fiammetta, e mentre la si disegna la fiammetta si vede accanto ai trattini.",
       "A fine partita la <b>galleria</b> coi disegni di tutti: si toccano per vederli grandi, e si possono <b>salvare</b> o <b>mandare</b> agli amici.",
       "Chi disegna <b>non può scrivere lettere o numeri</b> sulla lavagna. Se lo fa, gli altri toccano <b>«🔤 Ha scritto!»</b>: quando lo dice più di metà di chi indovina, il turno finisce e chi disegnava prende 0 punti (da 3 giocatori in su).",
       "Le parole uscite non tornano per 30 giorni (le ricorda il telefono di chi apre la partita).",
@@ -2242,13 +2459,13 @@
     riassunto: function (imp) {
       imp = imp || {};
       var n = Array.isArray(imp.nostre) ? leggiNostre(imp.nostre).length : 0, m = modoNostre(imp, n);
-      return (imp.secondi || 80) + " secondi · " + (imp.giri || 2) + ((imp.giri || 2) === 1 ? " giro" : " giri") + " · " + (imp.difficili ? "anche parole difficili" : "parole facili") +
+      return (imp.secondi || 80) + " secondi · " + (imp.giri || 2) + ((imp.giri || 2) === 1 ? " giro" : " giri") + " · " + (imp.difficili !== false ? "anche parole difficili" : "parole facili") +
         (n && m !== "no" ? " · 📝 " + fmtN(n) + (n === 1 ? " parola vostra" : " parole vostre") + (m === "solo" ? " (solo quelle)" : " (mescolate)") : "");
     },
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
       iniettaCSS();
-      dove.modo = "online"; dove.secondi = 80; dove.giri = 2; dove.difficili = false;
+      dove.modo = "online"; dove.secondi = 80; dove.giri = 2; dove.difficili = true;   // (23 dic 2026, il proprietario: «ne mettiamo una difficile che si può scegliere se uno la clicca o no»)
       function riga(titolo, valori, chiave, nota) {
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: titolo }));
         var g = el("div", { class: "modo-griglia", style: "grid-template-columns:repeat(" + valori.length + ",1fr)" }), tasti = [];
