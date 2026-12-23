@@ -1334,7 +1334,7 @@
     // i tasti di fine uguali per tutti: "↻ Rivincita" (lo stesso gioco, stesse regole) e "🎮 Cambia gioco"
     if (!(P && cuore.tastiFineCore(s._piede, { host: true, rigioca: true }, { P: P })))
       s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👥 Torna alla sala", onclick: ctx.esci }));
-    mostra(s);
+    mostra(s); cuore.classificaCiSta(s, ol);   // (nessuna riga sotto i tasti)
   }
 
   // ---------- OSPITE ----------
@@ -1914,7 +1914,7 @@
     if (fac) { fac.classList.add("fine-faccine"); s._contenuto.appendChild(fac); }
     if (!cuore.tastiFineCore(s._piede, { host: host, esci: function () { if (host) ctx.esci(); else torna(false); } }, { P: P, ctx: ctx }))
       s._piede.appendChild(el("button", { class: "btn btn-primario", text: "🏠 Torna in Sala", onclick: function () { if (host) ctx.esci(); else torna(true); } }));
-    mostra(s);
+    mostra(s); cuore.classificaCiSta(s, ol);
   }
   // il duello sul telefono di chi l'apre (a): la stanza col codice scelto dalla Sala, si siedono solo i due.
   // Dice alla Sala com'è finita ogni partita (salaEsito: l'host la conta) e a che punto è (duelloFase: chi guarda la

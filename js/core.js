@@ -1269,18 +1269,43 @@
   function uidScheda(chi, uid) { var pr = window.__uidSchede; return pr && pr[chi] !== undefined ? pr[chi] : uid; }   // (window.__uidSchede: solo per le prove)
   function senzaAccesso() { var N = window.SGNube; return !!(N && N.conAccesso && !N.conAccesso()); }
   function copiaOspite(chi, uid) { try { var c = JSON.parse(localStorage.getItem(SCH_OSP_K + chi) || "null"); return c && c.u === uid ? c : null; } catch (e) { return null; } }
+  // ---- 📄 (23 dic 2026, il Cervello col sì del proprietario) LE DUE SCHEDE COME FILE DEL SITO: l'ospite non legge più Firebase. Il sito,
+  //      quando si costruisce (a ogni pubblicazione e da solo ogni 2 ore), mette in schede-pub.json l'ordine dei giochi, i Bot e le facce
+  //      dei calciatori delle due schede (costruisci-schede-pubbliche.js). L'ospite scarica quel file (una volta per apertura, solo il sito
+  //      costruito: window.SG_PEZZI_URL) e ne tiene la copia FILE_VITA; se il file manca o è più vecchio di FILE_FRESCO (il sito non si è
+  //      ricostruito) legge Firebase come prima. Tutto il resto (la copia, soloCopia, l'ordine dalla prossima apertura) è come prima ----
+  var SCHEDE_FILE = "schede-pub.json", FILE_VITA = 3 * 3600 * 1000, FILE_FRESCO = 8 * 3600 * 1000, fileSch = null;
+  function fileSchede() {   // (window.__schedeFile: solo le prove, una funzione che dà il file)
+    if (fileSch) return fileSch;
+    var prova = window.__schedeFile, p;
+    if (!prova && !window.SG_PEZZI_URL) return (fileSch = Promise.resolve(null));
+    try { p = prova ? Promise.resolve(prova()) : fetch(SCHEDE_FILE, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }); } catch (e) { p = Promise.resolve(null); }
+    fileSch = p.then(function (x) {
+      var eta = x && x.t > 0 ? Date.now() - x.t : -1;
+      return x && x.v === 1 && x.u && eta > -864e5 && eta < FILE_FRESCO ? x : null;
+    }, function () { return null; });
+    return fileSch;
+  }
   function schedaOspite(chi, uid, opz) {
     uid = uidScheda(chi, uid);
     if (!uid) return Promise.resolve(null);
     var c = copiaOspite(chi, uid), vecchia = c ? c.d || null : null, N = window.SGNube;
-    if (!(c && Date.now() - c.t < SCH_OSP_VITA) && !schOsp[chi] && N && N.schedaUid) {
-      var segna = function (d) { try { localStorage.setItem(SCH_OSP_K + chi, JSON.stringify({ u: uid, t: Date.now(), d: d })); } catch (e) {} return d; };
-      var p; try { p = Promise.resolve(N.schedaUid(uid)); } catch (e) { p = Promise.reject(e); }
-      schOsp[chi] = p.then(function (d) {
+    if (!(c && Date.now() - c.t < (c.f ? FILE_VITA : SCH_OSP_VITA)) && !schOsp[chi]) {
+      var segna = function (d, dalFile) { try { var x = { u: uid, t: Date.now(), d: d }; if (dalFile) x.f = 1; localStorage.setItem(SCH_OSP_K + chi, JSON.stringify(x)); } catch (e) {} return d; };
+      var arriva = function (d, dalFile) {
         // (l'ordine dei giochi va subito dove l'app lo legge all'avvio: dalla prossima apertura vale dal primo istante, senza tessere che si spostano)
         if (chi === "p" && d && Array.isArray(d.ordineGiochi)) try { var l = pulisciOrdine(d.ordineGiochi); if (l.join("|") === idPartenza().join("|")) l = []; if (l.length) localStorage.setItem(ORDINE_K, JSON.stringify(l)); else localStorage.removeItem(ORDINE_K); } catch (e) {}
-        return segna(d || null);
-      }, function () { return segna(vecchia); });
+        return segna(d || null, dalFile);
+      };
+      var daNube = function () {   // (come prima del file: una lettura per uid)
+        if (!(N && N.schedaUid)) return vecchia;
+        var p; try { p = Promise.resolve(N.schedaUid(uid)); } catch (e) { p = Promise.reject(e); }
+        return p.then(function (d) { return arriva(d, false); }, function () { return segna(vecchia); });
+      };
+      schOsp[chi] = fileSchede().then(function (x) {
+        if (x && x.u[chi] === uid && x[chi] && typeof x[chi] === "object") return arriva(x[chi], true);
+        return daNube();
+      });
     }
     if ((opz && opz.soloCopia) || !schOsp[chi]) return Promise.resolve(vecchia);
     return schOsp[chi];
@@ -2348,6 +2373,35 @@
   // tanti giocatori (più di 6), o righe che non starebbero nello schermo coi tasti sotto (es. 6 su un 360x640):
   // righe basse su due colonne, così i tasti restano sempre a vista. extra = altro spazio sotto la classifica (le faccine)
   function classificaFitta(n, extra) { return n > 6 || n * 71 + 262 + (extra || 0) > (window.innerHeight || 640); }
+  // (23 dic 2026, il proprietario col Cervello: «Fine partita» in 4 su un 360x640 mostrava 3 righe su 4) la stima di sopra non sa quanto è alto il
+  // piede (i giochi vicini, la Serata, i tasti): a schermata pronta si MISURA, e solo se una riga finisce sotto i tasti si stringe un gradino alla
+  // volta: righe basse, due colonne, due colonne basse. Mai il contrario (in pochi non si ingrandisce niente)
+  function classificaCiSta(s, ol) {
+    // (la larghezza vera della scritta: scrollWidth arrotonda, e per mezzo punto restavano i puntini)
+    function largo(n) { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.getBoundingClientRect().width + 0.1; }
+    function gradini() {
+      if (!ol.isConnected || !s._piede) return;
+      var ce = ol.classList, p, k = 0;
+      function copre() { p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
+      while (copre() && k++ < 3) {
+        if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
+        else if (!ce.contains("fitta")) { ce.remove("bassa"); ce.add("fitta"); }
+        else if (!ce.contains("bassa")) ce.add("bassa");
+        else break;
+      }
+      // due colonne: un nome che non ci sta si scrive un poco più piccolo (al minimo 12 px), se no va a capo: mai coi puntini
+      if (ce.contains("fitta")) [].forEach.call(ol.querySelectorAll(".nome"), function (n) {
+        if (n.dataset.ok) return; n.dataset.ok = "1";
+        var px = parseFloat(window.getComputedStyle(n).fontSize);
+        while (largo(n) && px > 12) n.style.fontSize = (px = Math.max(12, px - 0.5)) + "px";
+        if (largo(n)) n.style.cssText += ";white-space:normal;overflow-wrap:anywhere";
+        var p = n.parentNode.querySelector(".punti"), q = p ? parseFloat(window.getComputedStyle(p).fontSize) : 0;   // (i punti: su una riga, se basta poco)
+        while (p && p.offsetHeight > q * 1.7 && q > 11) p.style.fontSize = (q = Math.max(11, q - 0.5)) + "px";
+      });
+    }
+    gradini();
+    [70, 420, 1250].forEach(function (ms) { setTimeout(gradini, ms); });
+  }
   // tf (partita online): i tasti di fine uguali per tutti (tastiFineCore); se non li mette, quelli di sempre
   // (22 nov 2026, il proprietario: «quando faccio rivincita mi porta nella pagina per riscegliere le regole») sullo stesso
   // telefono e contro il Bot la Rivincita riporta alla pagina delle regole con quelle di prima già scelte (lo stesso riquadro);
@@ -2375,7 +2429,7 @@
     });
     s._contenuto.appendChild(ol);
     if (faccine) { faccine.classList.add("fine-faccine"); s._contenuto.appendChild(faccine); }   // partita online: le faccine anche qui
-    if (tf && tf(s._piede)) return mostra(s);
+    if (tf && tf(s._piede)) { mostra(s); return classificaCiSta(s, ol); }
     if (!faccine && !reteXp && cuore.provaAncheIn) cuore.provaAncheIn(s._piede, g);   // 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» (contro il Bot e sullo stesso telefono; mai online)
     // sullo stesso telefono, più giochi di fila con lo stesso gruppo: "🏆 Serata: Paky 1° · Luca 2°" (24 nov 2026: corta come online) (tocco → la classifica)
     if (!faccine && cuore.torneo && cuore.torneo.auto && cuore.torneo._fine === classifica) {
@@ -2410,6 +2464,7 @@
     azioni.appendChild(el("button", { class: "azione", text: "🏠 Home", onclick: schermataHome }));
     s._piede.appendChild(azioni);
     mostra(s);
+    classificaCiSta(s, ol);
   }
 
   // =========================================================
@@ -3317,7 +3372,7 @@
   cuore.PILLOLE = PILLOLE; cuore.PROPRIETARIO = PROPRIETARIO; cuore.amiciStato = amiciStato; cuore.apriInvitaAmici = apriInvitaAmici;
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
-  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
+  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.conCodice = conCodice;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;

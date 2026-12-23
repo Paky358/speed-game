@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 713,
+    data: "23 dicembre 2026",
+    titolo: "🏆 Fine partita, si legge tutta",
+    descrizione: [
+      "📱 Sui telefoni piccoli la classifica finale si vede intera, anche in tanti e coi nomi lunghi.",
+      "🔨 L'Asta: quando l'ultimo lotto va da solo a chi resta, si aspetta meno."
+    ]
+  },
+  {
     v: 712,
     data: "23 dicembre 2026",
     titolo: "⏱️ Scopa online: nessuno resta ad aspettare",

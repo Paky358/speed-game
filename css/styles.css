@@ -158,9 +158,9 @@ body{
 .classifica{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
 .classifica li{ display:flex; align-items:center; gap:14px; background:var(--carta);
   border-radius:var(--raggio); padding:14px 16px; box-shadow:var(--ombra); }
-.classifica .pos{ font-size:1.5rem; font-weight:800; width:1.6em; text-align:center; }
-.classifica .nome{ flex:1; font-size:1.1rem; font-weight:700; }
-.classifica .punti{ color:var(--testo-tenue); font-weight:700; }
+.classifica .pos{ flex:0 0 auto; font-size:1.5rem; font-weight:800; width:1.6em; text-align:center; }
+.classifica .nome{ flex:1; font-size:1.1rem; font-weight:700; min-width:0; overflow-wrap:anywhere; }   /* (un nome da 16 lettere larghe va a capo: i punti restano dentro) */
+.classifica .punti{ flex:0 0 auto; max-width:56%; color:var(--testo-tenue); font-weight:700; }
 .classifica li.vincitore{ background:linear-gradient(135deg,var(--accento),var(--accento-scuro)); color:#241f00; }
 .classifica li.vincitore .punti{ color:#3a3000; }
 /* più di 6 giocatori: righe basse su due colonne, così la classifica e i tasti stanno in uno schermo (anche 360x640) */
@@ -168,7 +168,20 @@ body{
 .classifica.fitta li{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 6px; align-items:center; padding:6px 9px; border-radius:14px; min-width:0; }
 .classifica.fitta .pos{ grid-row:span 2; font-size:1.05rem; width:1.5em; }
 .classifica.fitta .nome{ font-size:.9rem; line-height:1.2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.classifica.fitta .punti{ grid-column:2; font-size:.78rem; line-height:1.15; }
+.classifica.fitta .punti{ grid-column:2; max-width:none; font-size:.78rem; line-height:1.15; }
+/* (23 dic 2026) le mette core.js (classificaCiSta) solo se una riga finiva sotto i tasti: righe basse, poi due colonne, poi due colonne basse */
+.classifica.bassa{ gap:6px; }
+.classifica.bassa li{ padding:7px 12px; gap:10px; }
+.classifica.bassa .pos{ font-size:1.15rem; }
+.classifica.bassa .nome{ font-size:1rem; line-height:1.2; }
+.classifica.bassa .punti{ font-size:.88rem; line-height:1.2; text-align:right; }
+.classifica.fitta.bassa{ gap:4px; }
+.classifica.fitta.bassa li{ padding:3px 8px; gap:0 6px; }
+.classifica.fitta.bassa .pos{ font-size:1rem; }
+.classifica.fitta.bassa .nome{ font-size:.86rem; line-height:1.15; }
+.classifica.fitta.bassa .punti{ font-size:.75rem; line-height:1.1; text-align:left; }
+/* a 360 «Cambia gioco», «La sala» e «Home» stanno su una riga sola: restano visibili più righe della classifica */
+@media (max-width:389px){ .fine-piede-giu .home-azioni{ gap:6px; } .fine-piede-giu .azione{ padding:12px 9px; font-size:.88rem; gap:5px; } }
 /* le faccine sotto la classifica di fine partita (partita online) */
 .sl-faccine.fine-faccine{ margin-top:12px; }
 

@@ -52,3 +52,8 @@ La Mini Asta del Fanta (id `astafanta`) ha i suoi file: docs/giochi/astafanta.md
   - Cambiati: il banditore (js/games/asta.js, `battutaOfferta`), i titoli scherzosi (💸 Mani bucate, 🎯 Mira da ultimo secondo, 🍀 Fortuna sfacciata, 🛍️ Fiuto per gli affari, 🚀 Salti da gigante, 📣 Sempre la mano alzata, 😴 In vacanza), «non è più in partita», «nessun voto da 5 ⭐», 6 frasi dei Bot, le regole, una quarantina di righe del racconto (data/asta-zombie.js, data/asta-rapina-frasi.js).
   - I nomi dei Bot e delle squadre non si toccano. Restano al maschile solo i calciatori della Mini Asta (sono uomini) e la parola «campione».
   - Prove: ar1-ar4 (`migliora/asta-rialzo.js`) leggono le frasi del banditore con Giulia che si rialza e si fermano se torna «da solo», «sé stesso» o «lo ferma».
+- **I tre ritocchi dopo la partita di controllo** (23 dic 2026, il proprietario tramite il Cervello):
+  - **«Fine partita» si legge tutta**: a schermata pronta `classificaCiSta` (core.js) misura se una riga finisce sotto i tasti e solo allora stringe, un gradino alla volta (`.bassa`, `.fitta`, tutte e due). In pochi non cambia niente. I nomi lunghi su due colonne scendono al minimo a 12 px, poi vanno a capo: mai i puntini. Vale per la fine di tutti i giochi del cuore, per la Sala e per la «Classifica finale» dell'asta online.
+  - **Il tasto di fine online** fuori dalla Sala dice «↻ Nuova partita» (prima «Nuova partita (stessi amici)», su due righe a 360): sta in `tastiFineCore`, vale per tutti i giochi.
+  - **L'ultimo lotto assegnato da solo** resta 2 secondi (`AUTO_ULTIMO_MS`), online e sullo stesso telefono. Gli altri esiti restano a 4.
+  - **Non approvato**: togliere «max» sotto i giocatori. Resta com'è.

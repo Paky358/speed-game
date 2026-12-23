@@ -20,6 +20,7 @@
   var TROVA_POSTI = 4;
   var BOT_FANTA = "tutti";   // 🤖 (17 dic 2026) i Bot della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spenti (vedi «🤖 I BOT DELLA MINI ASTA»)
   var SCELTA_MS = 20000;  // (online) tempo per scegliere la carta da mettere all'asta: poi ne esce una a caso
+  var AUTO_ULTIMO_MS = 2000;   // (23 dic 2026, il proprietario: «l'ultimo lotto» assegnato da solo restava 3-4 secondi: 2)
   var AUTO_ESITO_MS = 4000, AUTO_ROUND_MS = 4500;   // temi: l'esito e l'inizio round vanno avanti da soli (c'è anche il tasto)
   var AUTO_ROUND_TIPO_MS = 7500, AUTO_BUSTE_MS = 6500;   // un round speciale da spiegare; l'esito con le buste aperte una alla volta
   // «🧨 La carta maledetta» (regola dell'host, solo nell'asta a temi): una volta a partita, in un round a caso tra il 2° e il 3°,
@@ -1837,6 +1838,7 @@
     "@media (min-height:780px){.as-giudice .as-stelle button,.as-giudici.tanti .as-giudice .as-stelle button{width:25px;height:36px;font-size:1.2rem;}.as-giudice b{font-size:.84rem;}}",
     // la classifica finale coi kit: accanto al nome le emoji degli oggetti
     ".as-cl-kit{display:block;font-size:.82rem;line-height:1.2;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    "@media (max-width:389px){.classifica:not(.fitta)>li:has(.as-cl-kit){gap:9px;padding-left:12px;padding-right:12px;}}.classifica:not(.fitta) .nome:has(.as-cl-kit){min-width:min-content;}",   // (a 360: i 4 oggetti si vedono tutti)
 
     // 🃏 il foglio «Le carte» della sala (le carte ancora in palio e i kit): era crema coi riquadri blu di prima
     ".sa-sala:not(.st-stadio) .sa-foglio{background:var(--o-carta-piena);color:var(--o-testo);font-family:var(--o-tit);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -14px 34px rgba(0,0,0,.6);}",
@@ -12524,7 +12526,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!opz.dopo) { opz.dopo = true; return aggiudica(battutaAggiudica(nome, prezzo, st.crediti), function () { esitoAsta(t, st, chi, carta, prezzo, opz); }); }   // prima il martello
     var el = t.el;
     FX.aggiudicato(); vibra(30);   // il martello: un momento che conta
-    var s = schermataTemi(t, {}, st.roundIdx), ms = opz.buste ? AUTO_BUSTE_MS : AUTO_ESITO_MS;
+    var s = schermataTemi(t, {}, st.roundIdx), ms = opz.buste ? AUTO_BUSTE_MS : opz.automatica ? AUTO_ULTIMO_MS : AUTO_ESITO_MS;
     s._contenuto.appendChild(el("div", { style: "flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px" },
       nodiEsitoTemi(el, { chiNome: nome, carta: carta, prezzo: prezzo, automatica: opz.automatica, buste: opz.buste }, null).concat([
       el("p", { class: "as-msg", text: st.giocatori[chi].crediti === 1 ? "Adesso ha 1 credito." : "Adesso ha " + st.giocatori[chi].crediti + " crediti." }) ])));
@@ -13544,7 +13546,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         st.tavolo = []; st.senzaCarta = [];
         st.esito = { chiId: g.id, chiNome: g.nome, carta: carta, prezzo: 1, automatica: true };
         st.asta = null; st.scadenza = null; st.fase = "esito";
-        avantiDaSolo(AUTO_ESITO_MS);
+        avantiDaSolo(AUTO_ULTIMO_MS);
         FX.aggiudicato(); return bd();
       }
       st.fase = "scelta"; st.nScelta++; st.asta = null; st.esito = null; st.scadenza = null;
@@ -14400,6 +14402,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       s._piede.appendChild(el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }));
     }
     t.mostra(s);
+    if (window.SGCuore && SGCuore.classificaCiSta) SGCuore.classificaCiSta(s, ol);   // (23 dic 2026: tutte le righe sopra i tasti)
   }
   // =========================================================
   //  MODALITÀ "MINI ASTA FANTACALCIO"

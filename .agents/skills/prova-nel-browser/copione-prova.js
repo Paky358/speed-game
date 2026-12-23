@@ -2229,11 +2229,11 @@
       if (!await trisFinoAllaFine(C, "Paky", "Giulia")) no("il Tris non finisce");
       if (!await W.aspetta(function () { return tastiFineDi(P) && tastiFineDi(G); }, 5000)) no("mancano i tasti di fine (Paky " + !!tastiFineDi(P) + ", Giulia " + !!tastiFineDi(G) + ")");
       var tP = tastiFineDi(P).join(" | "), tG = tastiFineDi(G).join(" | ");
-      if (tP !== "↻ Nuova partita (stessi amici) | 🏠 Esci") no("Paky ha «" + tP + "»");
+      if (tP !== "↻ Nuova partita | 🏠 Esci") no("Paky ha «" + tP + "»");
       if (tG !== "👍 Ci sto! | 🏠 Esci") no("Giulia ha «" + tG + "»");
       var mP = await misureFine(P, "Paky"), mG = await misureFine(G, "Giulia");
       W.clicca(G, /Ci sto/, ".fine-tasti button");
-      if (!await W.aspetta(function () { return (tastiFineDi(P) || [])[0] === "↻ Nuova partita (stessi amici) · 👍 1"; }, 3000)) no("il tasto di Paky dice «" + (tastiFineDi(P) || []).join(" | ") + "»");
+      if (!await W.aspetta(function () { return (tastiFineDi(P) || [])[0] === "↻ Nuova partita · 👍 1"; }, 3000)) no("il tasto di Paky dice «" + (tastiFineDi(P) || []).join(" | ") + "»");
       var vP = spiaVia(P), vG = spiaVia(G);
       W.clicca(P, /Nuova partita/, ".fine-tasti button");
       if (!await W.aspetta(function () { return vm(C).fase === "gioco" && !(vm(C).board || []).filter(Boolean).length || W.cominciaRiv(P); }, 10000)) no("dopo «Nuova partita» e «Comincia» la partita non ricomincia");   // (dal 22 nov 2026, novità v403, Paky tocca «Comincia»: come la 46)

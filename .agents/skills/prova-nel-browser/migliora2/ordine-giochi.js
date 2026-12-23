@@ -89,7 +89,7 @@
   function ordineDi(w) { try { return JSON.parse(w.localStorage.getItem("sg-ordine-giochi") || "null"); } catch (e) { return "rotto"; } }
   // l'ordine di sempre: quello di una home senza nessun ordine salvato
   async function diPartenza() {
-    var B = await W.apriTel("Zeta", { x: 740, prima: schedaLenta }); await home(B);
+    var B = await W.apriTel("Zeta", { x: 740, prima: function (w) { w.__lancio = false; schedaLenta(w); } });   // (lancio spento, come Luca in og2) await home(B);
     var l = tessere(B); var f = document.getElementById("tel-Zeta"); if (f) f.remove();
     (W.BR.perNome.Zeta || []).forEach(function (c) { c.morto = true; c.connected = false; }); delete W.BR.tel.Zeta;
     return l;
@@ -179,12 +179,12 @@
     W.BR.pubblici[PAPPONE] = { nome: PAPPONE, ordineGiochi: ord };
     // 1) Luca apre: la scheda arriva dopo 1,2 s; intanto la home ha l'ordine di sempre, poi si rimette in fila da sola
     W.__ogRitardo = 1200;
-    var L = await W.apriTel("Luca", { x: 0, prima: schedaLenta, salaSempre: true }); await home(L);
+    var L = await W.apriTel("Luca", { x: 0, prima: function (w) { w.__lancio = false; schedaLenta(w); }, salaSempre: true });   // (lancio spento: col lancio chi non è il proprietario ha l'ordine fisso del lancio) await home(L);
     var g0 = L.document.querySelector(".home .griglia-giochi"), t0 = tessere(L);
     if (t0[0] === "ordine") no("la scheda è arrivata troppo presto: la prova non dice niente");
     [].forEach.call(g0.children, function (x) { x.__segno = 1; });
     if (!await W.aspetta(function () { return tessere(L)[0] === "ordine"; }, 4000)) no("arrivata la scheda la home non si rimette in fila (" + tessere(L).slice(0, 3).join() + ")");
-    if (tessere(L).join() !== ord.join()) no("la home di Luca non ha l'ordine del proprietario");
+    if (tessere(L).join() !== ord.join()) no("la home di Luca non ha l'ordine del proprietario: " + tessere(L).join() + " (voluto " + ord.join() + ")");
     if (L.document.querySelector(".home .griglia-giochi") !== g0 || [].some.call(g0.children, function (x) { return !x.__segno; })) no("la home è stata ridisegnata invece di spostare le tessere");
     if ((ordineDi(L) || []).join() !== ord.join()) no("il telefono di Luca non tiene la copia dell'ordine");
     // 2) Luca ricarica e la scheda non risponde: la home ha subito l'ordine giusto (la copia), niente salti

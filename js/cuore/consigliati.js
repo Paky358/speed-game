@@ -122,7 +122,8 @@
   var NON_FINE = /saletta|stessi amici|Rivincita[?:]/;   // (online: «Nuova partita (in saletta)»; le battute del Bot)
   function tastiDiFine(radice) {
     return [].filter.call(radice.querySelectorAll("button, a"), function (b) {
-      if (b.closest(".prova-anche") || b.disabled) return false;
+      if (b.closest(".prova-anche, .fine-tasti") || b.disabled)   // (.fine-tasti = i tasti di fine online: lì mai)
+        return false;
       var x = b.textContent || "";
       return TASTO_FINE.test(x) && !NON_FINE.test(x) && b.getClientRects().length > 0;
     });

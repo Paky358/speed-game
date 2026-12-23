@@ -302,7 +302,7 @@
 
   // ---- parte B: "👑 Chi vince resta" (dopo p6-d) ----
   function nomeId(S, id) { var m = (vm(S).membri || []).filter(function (x) { return x.id === id; })[0]; return m ? m.nome : null; }
-  var TASTI_GIOCO = /Nuovo avversario|Torna alla saletta|🔄 Rivincita|🔄 Nuova partita|Nuova partita \(stessi amici\)/;
+  var TASTI_GIOCO = /Nuovo avversario|Torna alla saletta|🔄 Rivincita|🔄 Nuova partita|Nuova partita(?: \(stessi amici\))?/;
   async function parteB(gid) {
     var w = {}, nomi = ["Paky", "Giulia", "Luca", "Marco"];
     w.Paky = await tel("Paky", { x: 0, salaSempre: true });

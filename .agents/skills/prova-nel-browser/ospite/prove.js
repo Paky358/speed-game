@@ -273,8 +273,20 @@
       return Promise.resolve({ nome: "IL PAPPONE", ordineGiochi: ["quiz", "ruota", "astafanta"], bot: bot, fantaAspetto: FACCE_FINTE });
     };
   }
+  // 📄 (23 dic 2026) il file del sito con le due schede (schede-pub.json): opz.file = quante ore ha (null = il file non c'è).
+  // BR.fileLetti = quante volte un telefono l'ha scaricato
+  function fileFinto(w, ore) {
+    return function () {
+      W.BR.fileLetti = (W.BR.fileLetti || 0) + 1;
+      if (ore === null) return Promise.resolve(null);
+      var leggi = schedaFinta(w);
+      return Promise.all([leggi("uid-pap"), leggi("uid-sery")]).then(function (d) {
+        return { v: 1, t: Date.now() - ore * 3600 * 1000, u: { p: "uid-pap", s: "uid-sery" }, p: { ordineGiochi: d[0].ordineGiochi, bot: d[0].bot, fantaAspetto: d[0].fantaAspetto }, s: { fantaAspetto: d[1].fantaAspetto } };
+      });
+    };
+  }
   async function apriOspite(nome, x, opz) {
-    var P = await W.apriTel(nome, { x: x, profilo: false, prima: function (w) { w.__lancio = false; w.__uidSchede = opz.uid ? { p: "uid-pap", s: "uid-sery" } : { p: "", s: "" }; /* (os9: come con le costanti vuote) */ if (opz.concessa) w.__schedaUid = schedaFinta(w); } });
+    var P = await W.apriTel(nome, { x: x, profilo: false, prima: function (w) { w.__lancio = false; w.__uidSchede = opz.uid ? { p: "uid-pap", s: "uid-sery" } : { p: "", s: "" }; /* (os9: come con le costanti vuote) */ if (opz.concessa) w.__schedaUid = schedaFinta(w); if (opz.file !== undefined) w.__schedeFile = fileFinto(w, opz.file); } });
     errori(P);
     var ordini = [], tess = function () { return [].map.call(P.document.querySelectorAll(".home .griglia-giochi .tessera[data-gioco]"), function (t) { return t.getAttribute("data-gioco"); }).join(); };
     var mo = new P.MutationObserver(function () { var o = tess(); if (o && ordini[ordini.length - 1] !== o) ordini.push(o); });
@@ -332,5 +344,38 @@
     if (a.ordini.length !== 1 || a.ordini[0].split(",")[0] !== "astafanta") no("ordine cambiato");
     if (errori(a.w).length) no("errori: " + errori(a.w).join(" | "));
     return "uid vuoti: 0 letture, tutto come oggi";
+  } });
+  COPIONE.aggiungi("os10", { nome: "📄 L'ospite col file del sito: niente letture a Firebase, stesse facce, stesso ordine, stessi Bot", fai: async function () {
+    W.BR.letteUid = []; W.BR.fileLetti = 0;
+    var a = await apriOspite("Osp10", 0, { uid: true, concessa: true, file: 1 });
+    if (lette().length) no("prima apertura: letture a Firebase " + JSON.stringify(lette()) + " (con il file: nessuna)");
+    if (W.BR.fileLetti !== 1) no("prima apertura: il file scaricato " + W.BR.fileLetti + " volte (voluto 1)");
+    if (a.ordini.length !== 1 || a.ordini[0].split(",")[0] !== "astafanta") no("prima apertura: le tessere si spostano o l'ordine è cambiato subito (" + a.ordini.map(function (o) { return o.split(",").slice(0, 3).join("/"); }).join(" → ") + ")");
+    var cp = copia(a.w, "p"), cs = copia(a.w, "s");
+    if (!(cp && cp.f === 1 && cp.d && cp.d.fantaAspetto && cs && cs.f === 1 && cs.d && cs.d.fantaAspetto)) no("la copia delle due schede dal file non è sul telefono: " + JSON.stringify(cp).slice(0, 120));
+    var b = await apriOspite("Osp10", 0, { uid: true, concessa: true, file: 1 });
+    if (lette().length || W.BR.fileLetti !== 1) no("riaprendo: Firebase " + lette().length + ", file " + W.BR.fileLetti + " (voluti 0 e 1: la copia vale 3 ore)");
+    if (b.ordini.length !== 1 || b.ordini[0].split(",").slice(0, 3).join() !== "quiz,ruota,astafanta") no("riaprendo: ordine " + b.ordini.map(function (o) { return o.split(",").slice(0, 3).join("/"); }).join(" → "));
+    if (b.w.SG.bot.tutti()[0].nome !== "Zorro") no("riaprendo: i Bot del proprietario non ci sono (" + b.w.SG.bot.tutti()[0].nome + ")");
+    var sch = await b.w.SGCuore.schedaDelProprietario(), ss = await b.w.SGCuore.schedaAiutoFacce();
+    if (!(sch && sch.fantaAspetto && sch.fantaAspetto["provaportiere|2026"] && sch.fantaAspetto["provaportiere|2026"].c === "biondo" && ss && ss.fantaAspetto && ss.fantaAspetto["provadifensore|2026"])) no("la Mini Asta non riceve le facce dal file");
+    // dopo 3 ore e mezza: si riscarica il file (non Firebase)
+    ["p", "s"].forEach(function (k) { var c = copia(b.w, k); c.t -= 3.5 * 3600 * 1000; b.w.localStorage.setItem("sg-scheda-pub-" + k, JSON.stringify(c)); });
+    var c3 = await apriOspite("Osp10", 0, { uid: true, concessa: true, file: 1 });
+    if (lette().length || W.BR.fileLetti !== 2) no("dopo 3 ore e mezza: Firebase " + lette().length + ", file " + W.BR.fileLetti + " (voluti 0 e 2)");
+    [a.w, b.w, c3.w].forEach(function (w) { if (errori(w).length) no("errori: " + errori(w).join(" | ")); });
+    return "con il file: 0 letture a Firebase (prima 2), un file per apertura, copia 3 ore; ordine quiz/ruota/astafanta e Bot «Zorro» dalla seconda apertura come prima, facce giuste";
+  } });
+  COPIONE.aggiungi("os11", { nome: "📄 Il file vecchio (9 ore: il sito non si è ricostruito) o mancante: l'ospite legge Firebase come prima", fai: async function () {
+    var x = [];
+    for (var i = 0; i < 2; i++) {
+      W.BR.letteUid = []; W.BR.fileLetti = 0;
+      var a = await apriOspite("Osp11" + i, 0, { uid: true, concessa: true, file: i ? null : 9 });
+      if (lette().length !== 2) no((i ? "file mancante" : "file vecchio") + ": letture a Firebase " + JSON.stringify(lette()) + " (volute 2, come prima)");
+      var cp = copia(a.w, "p"); if (!(cp && !cp.f && cp.d && cp.d.fantaAspetto)) no((i ? "file mancante" : "file vecchio") + ": la copia non viene da Firebase");
+      if (errori(a.w).length) no("errori: " + errori(a.w).join(" | "));
+      x.push((i ? "mancante" : "vecchio") + ": 2 letture, file " + W.BR.fileLetti);
+    }
+    return x.join(" · ");
   } });
 })();
