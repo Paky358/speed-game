@@ -62,7 +62,7 @@
   pezzo("scopone", "js/games/scopone.js", "scopa");
   pezzo("blackjack", "js/games/blackjack.js", "tavolo");
   pezzo("poker", "js/games/poker.js", "blackjack");   // (il tavolo e le fiches del Black Jack)
-  pezzo("ruota", "data/ruota-frasi.js data/ruota-nuove-a.js data/ruota-nuove-b.js data/ruota-nuove-c.js data/ruota-speciali.js js/games/ruota.js", "studio");
+  pezzo("ruota", "data/ruota-frasi.js data/ruota-nuove-a.js data/ruota-nuove-b.js data/ruota-nuove-c.js data/ruota-nuove-d.js data/ruota-speciali.js js/games/ruota.js", "studio");
   pezzo("ordine", "data/ordine-parole.js js/games/ordine.js", "studio");
   pezzo("scarabocchio", "js/games/scarabocchio.js");
   pezzo("taboo", "data/taboo-carte.js js/games/taboo.js");

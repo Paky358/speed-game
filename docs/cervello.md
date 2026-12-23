@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 23 dic 2026 18:25 · 🎡 Ruota Fortunata, frasi nuove (dal Cervello, sì del proprietario) · PUBBLICATO · **2.601 frasi nuove** (novità v734): da 3.680 a 6.281, da 35 a 66 categorie; 790 scartate su 3.391 dai revisori (aiutanti diversi da chi scrive) e a mano; memoria delle frasi viste da 5.000 a 9.000. Prova rp6 OK (nessuna doppia, le più lunghe intere a 360x640). Strumenti in D:/SG-ruota-ripasso/giro5 · master e lavori-in-corso
 - 23 dic 2026 17:02 · 📜 La Linea del Tempo, carte nuove (dal Cervello) · PUBBLICATO · **722 carte nuove** (novità v733): da 1.908 a 2.630, ogni anno visto su due fonti da un aiutante diverso; 47 tolte. Sono senza foto: l'elenco dei soggetti è in D:/SG-linea-nuove/foto-che-servono.txt. Le 12 dubbie del Quiz restano da decidere.
 - 23 dic 2026 17:02 · 🕵️ L'Infiltrato, coppie nuove (dal Cervello) · PUBBLICATO · **836 coppie nuove** (novità v732): da 1.755 a 2.591, col tema nuovo «Marche e negozi»; 851 scartate dai controllori o da me. Il giro continua con le carte della Linea del Tempo.
 - 23 dic 2026 16:29 · 🎨 Disegna e Indovina · PUBBLICATO · «Anche difficili» acceso di partenza: una parola su tre è difficile, si spegne nelle regole (novità v731) · questo salvataggio
