@@ -292,7 +292,23 @@ partita, allo stesso punto, senza passaggi in più.
 - **Quanto dura**: 20 minuti da quando si è usciti, come le stanze; sul podio 5. Scaduta: si apre la prima schermata con «⌛ La partita che avevi
   lasciato è scaduta». Uscendo con ‹ o cominciando un'altra partita si butta. Un link che apre un altro gioco vince lui.
 - **Non fatto, per scelta del proprietario**: la ricerca che riprende da sola dopo la ricarica nell'attesa; l'invito a salvare il profilo sul podio.
-- **Prova**: `D:/SG-ospite-tiktok/ricarica.js` (fai "tutto": ricarica a metà asta, chiude a metà giornata, ricarica sul podio).
+- **Di chi è** (secondo giro, stessa notte): nel salvataggio c'è `chi` ({ id, nome }: profilo o ospite). Con un altro profilo, o da ospite nuovo, la
+  partita non compare e resta lì per il suo padrone. L'ospite che salva il profilo se la porta dietro (`cuore.passaSola`), anche se cambia nome: al
+  tavolo e in classifica prende il nome nuovo (`t.ripresa.nome`), se no i trofei del podio non lo riconoscevano.
+- **Due schede**: la tiene l'ultima che l'ha aperta (`sg-partita-sola-scheda`); l'altra non scrive e non butta più niente. Gli XP una volta sola per
+  partita (`sg-partita-sola-xp` = la sessione).
+- **Il profilo che arriva tardi** (rete lenta, ricaricando un attimo prima del podio): trofei e classifica degli allenatori lo aspettano fino a un
+  minuto e mezzo (`colProfilo` in asta.js); prima si perdevano.
+- **Prove**: `prova-nel-browser/ritrovata/prova.js` pr1-pr6 (il vero nube.js sopra un Firebase finto: i premi si contano davvero) e
+  `D:/SG-ospite-tiktok/ricarica.js` (fai "tutto").
+
+## 🔤 Nomi interi a 360 punti (23 dic 2026, secondo giro della notte)
+Visti giocando da ospite dall'ingresso al podio: solo difetti chiari, niente scelte di gusto.
+- **Le targhette in campo durante l'asta** (`nomiTarghe`): in 4 «Kolo M…», «Mandra…», «Mastant…». Ora il nome si scrive un filo più piccolo, mai sotto i 9
+  punti; restano coi puntini solo i cognomi doppi lunghissimi (Floriani Mussolini, Zambo Anguissa, Milinkovic-Savic).
+- **Il maxischermo**: se «offerta di Aquila Curiosona» non ci sta diventa «di Aquila Curiosona» (prima i puntini).
+- **I riquadri della giornata**: con tante iconcine e la freccina del voto si facevano tre righe e il nome usciva tagliato in alto (`evAdatta` ora guarda
+  anche il nome e si rifà quando la freccina compare e sparisce); «Ricky_NoPa…» intero (`nomiInteri`).
 
 ## 🐣 Prima asta, «Tu», «8 min» (23 dic 2026, novità v711, approvate dal proprietario)
 - **La riga della prima asta** (`rigaPrima`): «Ti servono 5 calciatori: tieni almeno 1 credito per ognuno», per 15 secondi, al posto di «puoi arrivare
