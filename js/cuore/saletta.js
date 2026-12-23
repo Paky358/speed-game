@@ -1713,7 +1713,7 @@
   // =========================================================
   //  FINE PARTITA UGUALE PER TUTTI (p2-f) — t.tastiFine(piede, { host, nuova, esci }): il core mette i tasti nel piede.
   //  Sala, host: "↻ Rivincita" (con "· 👍 3" appena qualcuno ci sta) e "🎮 Cambia gioco" (porta tutti nella Sala).
-  //  Sala, chi entra: "👍 Ci sto!" e "🏠 Torna in Sala". Fuori dalla Sala: host "↻ Nuova partita (stessi amici)" e "🏠 Esci",
+  //  Sala, chi entra: "👍 Ci sto!" e "🏠 Torna in Sala". Fuori dalla Sala: host "↻ Nuova partita" e "🏠 Esci",
   //  chi entra "👍 Ci sto!" e "🏠 Esci". Host solo del gioco (duello): "↻ Rivincita" della sua stanza e "🏠 Torna in Sala".
   //  false = il gioco mette i suoi tasti di sempre: sullo stesso telefono, col bot, torneo a eliminazione, chi guarda
   //  (tranne l'host della Sala). La Rivincita riporta tutti nella saletta con le regole di prima: chi tiene la partita può cambiarle e tocca «Comincia» (dal 22 nov 2026 non parte più da sola).
@@ -1749,7 +1749,7 @@
     if (host) {
       if (salaHost) { rig = ctx.rigioca || null; if (!nuova && !rig) return false; }
       else if (!nuova) return false;   // (il gioco non sa rifare la partita nella stessa stanza: i suoi tasti di sempre)
-      base = salaHost || ctx ? "↻ Rivincita" : "↻ Nuova partita (stessi amici)";
+      base = salaHost || ctx ? "↻ Rivincita" : "↻ Nuova partita";   // (23 dic 2026: era «Nuova partita (stessi amici)», a 360 andava su due righe)
       primo = el("button", { class: "btn btn-primario ft-primo", type: "button", text: base, onclick: function () {
         if (primo.disabled) return;
         primo.disabled = true;   // (un tocco solo: la saletta arriva subito; se il gioco non può, dopo un attimo si riaccende)

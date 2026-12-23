@@ -2348,6 +2348,35 @@
   // tanti giocatori (più di 6), o righe che non starebbero nello schermo coi tasti sotto (es. 6 su un 360x640):
   // righe basse su due colonne, così i tasti restano sempre a vista. extra = altro spazio sotto la classifica (le faccine)
   function classificaFitta(n, extra) { return n > 6 || n * 71 + 262 + (extra || 0) > (window.innerHeight || 640); }
+  // (23 dic 2026, il proprietario col Cervello: «Fine partita» in 4 su un 360x640 mostrava 3 righe su 4) la stima di sopra non sa quanto è alto il
+  // piede (i giochi vicini, la Serata, i tasti): a schermata pronta si MISURA, e solo se una riga finisce sotto i tasti si stringe un gradino alla
+  // volta: righe basse, due colonne, due colonne basse. Mai il contrario (in pochi non si ingrandisce niente)
+  function classificaCiSta(s, ol) {
+    // (la larghezza vera della scritta: scrollWidth arrotonda, e per mezzo punto restavano i puntini)
+    function largo(n) { var r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width > n.getBoundingClientRect().width + 0.1; }
+    function gradini() {
+      if (!ol.isConnected || !s._piede) return;
+      var ce = ol.classList, p, k = 0;
+      function copre() { p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
+      while (copre() && k++ < 3) {
+        if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
+        else if (!ce.contains("fitta")) { ce.remove("bassa"); ce.add("fitta"); }
+        else if (!ce.contains("bassa")) ce.add("bassa");
+        else break;
+      }
+      // due colonne: un nome che non ci sta si scrive un poco più piccolo (al minimo 12 px), se no va a capo: mai coi puntini
+      if (ce.contains("fitta")) [].forEach.call(ol.querySelectorAll(".nome"), function (n) {
+        if (n.dataset.ok) return; n.dataset.ok = "1";
+        var px = parseFloat(window.getComputedStyle(n).fontSize);
+        while (largo(n) && px > 12) n.style.fontSize = (px = Math.max(12, px - 0.5)) + "px";
+        if (largo(n)) n.style.cssText += ";white-space:normal;overflow-wrap:anywhere";
+        var p = n.parentNode.querySelector(".punti"), q = p ? parseFloat(window.getComputedStyle(p).fontSize) : 0;   // (i punti: su una riga, se basta poco)
+        while (p && p.offsetHeight > q * 1.7 && q > 11) p.style.fontSize = (q = Math.max(11, q - 0.5)) + "px";
+      });
+    }
+    gradini();
+    [70, 420, 1250].forEach(function (ms) { setTimeout(gradini, ms); });
+  }
   // tf (partita online): i tasti di fine uguali per tutti (tastiFineCore); se non li mette, quelli di sempre
   // (22 nov 2026, il proprietario: «quando faccio rivincita mi porta nella pagina per riscegliere le regole») sullo stesso
   // telefono e contro il Bot la Rivincita riporta alla pagina delle regole con quelle di prima già scelte (lo stesso riquadro);
@@ -2375,7 +2404,7 @@
     });
     s._contenuto.appendChild(ol);
     if (faccine) { faccine.classList.add("fine-faccine"); s._contenuto.appendChild(faccine); }   // partita online: le faccine anche qui
-    if (tf && tf(s._piede)) return mostra(s);
+    if (tf && tf(s._piede)) { mostra(s); return classificaCiSta(s, ol); }
     if (!faccine && !reteXp && cuore.provaAncheIn) cuore.provaAncheIn(s._piede, g);   // 🎮 (7 dic 2026) «Ti è piaciuta? Prova anche:» (contro il Bot e sullo stesso telefono; mai online)
     // sullo stesso telefono, più giochi di fila con lo stesso gruppo: "🏆 Serata: Paky 1° · Luca 2°" (24 nov 2026: corta come online) (tocco → la classifica)
     if (!faccine && cuore.torneo && cuore.torneo.auto && cuore.torneo._fine === classifica) {
@@ -2410,6 +2439,7 @@
     azioni.appendChild(el("button", { class: "azione", text: "🏠 Home", onclick: schermataHome }));
     s._piede.appendChild(azioni);
     mostra(s);
+    classificaCiSta(s, ol);
   }
 
   // =========================================================
@@ -3284,7 +3314,7 @@
   cuore.PILLOLE = PILLOLE; cuore.PROPRIETARIO = PROPRIETARIO; cuore.amiciStato = amiciStato; cuore.apriInvitaAmici = apriInvitaAmici;
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
-  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.conCodice = conCodice;
+  cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.conCodice = conCodice;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;

@@ -131,7 +131,7 @@
       seduti: function (v) { return (v.players || []).filter(function (p) { return !p.bot; }).map(function (p) { return p.nome; }); },
       inGioco: function (v) { return v.fase === "gioco"; },
       guarda: function (w) { return /Guardi la partita/.test(W.testo(w)); },
-      vecchiHost: /Nuova partita \(stessi amici\)/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita \(stessi amici\)/,
+      vecchiHost: /Nuova partita(?: \(stessi amici\))?/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita(?: \(stessi amici\))?/,
       dopoNuova: function (v) { return v.fase === "lobby"; },
       gioca: async function (C, umani) {
         // una mano: gli amici lasciano, Paky passa o chiama; poi Paky chiude il tavolo (🏁) e c'è la classifica
@@ -205,7 +205,7 @@
       seduti: function (v) { return (v.giocatori || []).map(function (g) { return g.nome; }); },
       inGioco: function (v) { return v.fase && v.fase !== "lobby" && v.fase !== "fine"; },
       guarda: function (w) { return /tu guardi|Intanto guardi|Stai guardando/.test(W.testo(w)); },
-      vecchiHost: /Nuova partita \(stessi amici\)/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita \(stessi amici\)/,
+      vecchiHost: /Nuova partita(?: \(stessi amici\))?/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita(?: \(stessi amici\))?/,
       dopoNuova: function (v) { return v.fase === "lobby"; },
       gioca: async function (C, umani) {
         // coi tocchi veri su ogni telefono: chi tocca gioca le prime carte, poi arringa, verdetto, prossimo round
@@ -230,7 +230,7 @@
       seduti: function (v) { return (v.players || []).filter(function (p) { return !p.via; }).map(function (p) { return p.nome; }); },
       inGioco: function (v) { return ["scelte", "scelta", "disegno", "punti"].indexOf(v.fase) >= 0; },
       guarda: function (w) { return !!w.document.querySelector(".sb-chat") && !w.document.querySelector(".saletta-schermo"); },
-      vecchiHost: /Nuova partita \(stessi amici\)/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita \(stessi amici\)/,
+      vecchiHost: /Nuova partita(?: \(stessi amici\))?/, vecchiOsp: /Esci/, nuovaVecchia: /Nuova partita(?: \(stessi amici\))?/,
       dopoNuova: function (v) { return v.fase === "lobby"; },
       gioca: async function (C, umani) {
         // chi disegna sceglie la prima parola; gli altri la scrivono (l'host nella sua chat, gli amici col messaggio)
