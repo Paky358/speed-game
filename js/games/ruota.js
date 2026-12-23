@@ -308,7 +308,7 @@
   }
   // le ultime frasi uscite su questo telefono: tra una partita e l'altra non tornano subito
   // (30 ott 2026: si ricordano TUTTE, fino a 5.000, come impronte corte; online anche quelle viste dagli amici che giocano)
-  var VISTE_KEY = "sg-ruota-viste", VISTE_MAX = 5000, VISTE_AMICI = 800;
+  var VISTE_KEY = "sg-ruota-viste", VISTE_MAX = 9000, VISTE_AMICI = 800;
   function impronta(frase) {   // 6-7 caratteri al posto della frase intera (le frasi vecchie salvate intere si convertono da sole)
     var s = String(frase || "").toUpperCase(), h = 2166136261;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }

@@ -15,7 +15,7 @@ const TEMI = { animali: ["Animali"], musica: ["Canzoni italiane"], feste: ["Fest
 
 const W = C.vmFrasi();
 let F = [];
-["ruota-frasi.js", "ruota-nuove-a.js", "ruota-nuove-b.js", "ruota-nuove-c.js"].forEach(f => F = F.concat(C.frasiDa(f)));
+["ruota-frasi.js", "ruota-nuove-a.js", "ruota-nuove-b.js", "ruota-nuove-c.js", "ruota-nuove-d.js"].forEach(f => F = F.concat(C.frasiDa(f)));
 const TEMPO = W.SG_RUOTA_TEMPO, MONDO = W.SG_RUOTA_MONDO, CRUCI = W.SG_RUOTA_CRUCI;
 const rTempo = C.righeSpeciali("ruota-speciali.js", "SG_RUOTA_TEMPO"), rMondo = C.righeSpeciali("ruota-speciali.js", "SG_RUOTA_MONDO"), rCruci = C.righeSpeciali("ruota-speciali.js", "SG_RUOTA_CRUCI");
 // come frasi() del gioco: aggiunge le frasi del tempo come categoria ANNO x, gruppo "tempo"

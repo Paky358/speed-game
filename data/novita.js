@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 734,
+    data: "23 dicembre 2026",
+    titolo: "🎡 Ruota Fortunata: 2.600 frasi nuove",
+    descrizione: [
+      "✍️ Ora le frasi sono quasi 6.300: tra manche, giochi veloci e finale ci metterete molto di più prima di rivederne una.",
+      "🆕 Trentuno categorie nuove: Internet e social, Serata tra amici, Amore e appuntamenti, Quando ero piccolo, Fantacalcio, Cani, gatti e padroni, Università ed esami, Bugie bianche, Superstizioni, Al concerto, Natale in famiglia e tante altre.",
+      "😂 Tante frasi di quelle che dite davvero: «Chi ha finito la carta igienica?», «Stiamo chiudendo, ragazzi», «Non sono un robot»."
+    ]
+  },
+  {
     v: 733,
     data: "23 dicembre 2026",
     titolo: "📜 La Linea del Tempo: 722 carte nuove",
