@@ -6,7 +6,7 @@
   icona: "🎤",
   eventi: [
     { anno: 1993, titolo: "Gli Articolo 31 pubblicano il loro primo album", fatto: "Esce «Strade di città», disco d'esordio del duo milanese tra i pionieri dell'hip hop italiano." },
-    { anno: 1994, titolo: "Esce l'album che cambia il corso del rap italiano", fatto: "I Sangue Misto pubblicano «SxM», unico disco del gruppo bolognese e pietra miliare del genere in Italia." },
+    { anno: 1994, titolo: "Esce l'album che cambia il corso del rap italiano", fatto: "I Sangue Misto pubblicano «SxM», unico album del gruppo bolognese e pietra miliare del genere in Italia." },
     { anno: 1996, titolo: "Neffa lancia il suo album d'esordio con la sua crew", fatto: "Esce «Neffa & i Messaggeri della Dopa», trainato dal singolo «Aspettando il sole»." },
     { anno: 1997, titolo: "Frankie hi-nrg mc pubblica il suo disco più famoso", fatto: "Con «La morte dei miracoli» e il singolo «Quelli che benpensano» l'artista torinese raggiunge il successo nazionale." },
     { anno: 1999, titolo: "«Supercafone» diventa il tormentone rap dell'estate", fatto: "Piotta porta il dialetto romano nella musica hip hop con un singolo che conquista le radio italiane." },
@@ -48,7 +48,7 @@
     { anno: 1998, titolo: "Bassi Maestro pubblica «Foto di gruppo»", fatto: "Il disco segue il debutto «Contro gli estimatori»." },
     { anno: 1999, titolo: "Gli Articolo 31 pubblicano «Xché sì!»", fatto: "Il disco comprende «Perché sì!», con il rapper americano Kurtis Blow." },
     { anno: 1999, titolo: "Fritz da Cat pubblica «Novecinquanta»", fatto: "Il produttore riunisce molti rapper italiani nello stesso album." },
-    { anno: 1999, titolo: "Gli Uomini di Mare, il duo di Fabri Fibra e Lato, pubblicano il loro primo album", fatto: "Fabri Fibra e Lato firmano il disco del loro duo." },
+    { anno: 1999, titolo: "Gli Uomini di Mare pubblicano «Sindrome di fine millennio»", fatto: "È il primo album ufficiale del duo di Fabri Fibra e Lato." },
     { anno: 1999, titolo: "I Colle der Fomento pubblicano «Scienza doppia H»", fatto: "L'album comprende «Il cielo su Roma»." },
     { anno: 2000, titolo: "Caparezza pubblica l'album «?!»", fatto: "È il primo album pubblicato con il nome Caparezza." },
     { anno: 2001, titolo: "I Sottotono pubblicano «…In teoria»", fatto: "Il duo prosegue la propria discografia prima della lunga pausa." },

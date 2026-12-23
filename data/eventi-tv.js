@@ -8,7 +8,7 @@
   icona: "📺",
   eventi: [
     // la TV italiana
-    { anno: 1955, titolo: "Mike Bongiorno conduce il primo «Lascia o raddoppia?»", fatto: "Il sabato sera i cinema si svuotano: tutti a vedere il quiz." },
+    { anno: 1955, titolo: "Mike Bongiorno conduce il primo «Lascia o raddoppia?»", fatto: "Nelle sere del quiz i cinema si svuotano: tutti davanti alla TV." },
     { anno: 1957, titolo: "Va in onda il primo «Carosello»", fatto: "Pubblicità in forma di scenette: «e dopo Carosello tutti a nanna»." },
     { anno: 1963, titolo: "Calimero compare per la prima volta in TV", fatto: "Il pulcino nero che si lamenta «è un'ingiustizia però!»." },
     { anno: 1970, titolo: "Debutta il quiz «Rischiatutto»", fatto: "Mike Bongiorno con la valletta Sabina Ciuffini e le cabine dei concorrenti." },
@@ -22,7 +22,7 @@
     { anno: 1988, titolo: "Debutta «Striscia la notizia»", fatto: "Il telegiornale satirico di Antonio Ricci, con il Gabibbo che arriva poco dopo." },
     { anno: 1990, titolo: "Debutta «Paperissima»", fatto: "Le papere e gli errori della TV fanno ridere l'Italia." },
     { anno: 1991, titolo: "Debutta «Non è la Rai»", fatto: "Il programma pieno di ragazze che cantano in playback." },
-    { anno: 1995, titolo: "Debutta «Superquark»", fatto: "Piero Angela allunga il suo programma di scienza: diventa un appuntamento d'estate." },
+    { anno: 1995, titolo: "Debutta «Superquark»", fatto: "Piero Angela allunga il suo programma di scienza: col tempo sarà un appuntamento d'estate." },
     { anno: 1996, titolo: "Va in onda la prima puntata di «Un posto al sole»", fatto: "La soap napoletana di Palazzo Palladini non si ferma più." },
     { anno: 1996, titolo: "Debutta «Uomini e donne»", fatto: "Maria De Filippi nel pomeriggio di Canale 5: all'inizio si parla d'amore e di coppie, tronisti e corteggiatori arrivano più tardi." },
     { anno: 1997, titolo: "Debutta «Le Iene»", fatto: "Conduttori vestiti di nero e scherzi ai vip." },
