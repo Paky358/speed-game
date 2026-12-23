@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 738,
+    data: "23 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: altre 285 parole",
+    descrizione: [
+      "Le parole da disegnare ora sono 2.122.",
+      "Tanti modi di dire da disegnare alla lettera: «asso nella manica», «grilli per la testa», «sassolino nella scarpa».",
+      "E le cose che capitano a tutti: il telefono nel water, il dito nella porta, il pallone sul tetto."
+    ]
+  },
+  {
     v: 737,
     data: "23 dicembre 2026",
     titolo: "🕵️ L'Infiltrato: altre 244 coppie di parole",
