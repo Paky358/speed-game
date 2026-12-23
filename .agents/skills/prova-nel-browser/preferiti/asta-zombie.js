@@ -308,8 +308,9 @@
       if (fine.k !== "fine" || fine.chi !== r0.ids.indexOf(r0.classifica[0].id)) no("racconto " + g + ": il finale non è di chi vince");
       r0.momenti.forEach(function (m) { if (m.k === "m") { conta.m++; if (!m.fatto) no("racconto " + g + ": momento senza frase"); if (m.fuori) conta.fuori++; } });
       if (fine.elic) conta.elic++;
-      // (23 dic 2026, il giro sulle storie) la stessa frase non torna due volte nello stesso racconto (le riserve: F.ancora)
-      var gia = {}; r0.momenti.forEach(function (m) { if (!m.fatto) return; var kk = m.fatto.replace(/Nome\d/g, "@"); if (gia[kk]) conta.bis = (conta.bis || 0) + 1; gia[kk] = 1; });
+      // (23 dic 2026, il giro sulle storie) la stessa frase non torna due volte nello stesso racconto (le riserve: F.ancora).
+      // (qui i kit sono a caso e due giocatori possono avere lo stesso oggetto, nel gioco no: quei casi non contano)
+      var gia = {}; r0.momenti.forEach(function (m) { if (!m.fatto) return; var kk = m.fatto.replace(/Nome\d/g, "@"); if (gia[kk] && !(m.k === "m" && m.ogg && gia[kk].chi !== m.chi)) conta.bis = (conta.bis || 0) + 1; gia[kk] = m; });
       // 🛒 l'incontro: al massimo uno, di giorno, mai nelle prime due fasi; l'annuncio e poi com'è finita, tra due persone in piedi
       var inc = r0.momenti.map(function (m, i) { return m.k === "inc" ? i : -1; }).filter(function (i) { return i >= 0; });
       if (inc.length > 1) no("racconto " + g + ": " + inc.length + " incontri");
