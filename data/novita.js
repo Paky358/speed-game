@@ -9,6 +9,24 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 728,
+    data: "23 dicembre 2026",
+    titolo: "💡 Il Quiz arriva a 10.000 domande",
+    descrizione: [
+      "Altre 2.000 e più domande nuove, in tutte le 31 categorie: adesso sono più di 10.000."
+    ]
+  },
+  {
+    v: 727,
+    data: "23 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: 170 notizie nuove",
+    descrizione: [
+      "170 notizie incredibili ma vere in più: ora sono 903, su animali, storia, Italia, scienza, mondo, spettacolo, sport e invenzioni.",
+      "Ognuna è stata controllata due volte, da chi non l'aveva scritta.",
+      "Le notizie che non avete ancora visto escono per prime."
+    ]
+  },
+  {
     v: 726,
     data: "23 dicembre 2026",
     titolo: "💡 Il Quiz supera le 8.000 domande",
