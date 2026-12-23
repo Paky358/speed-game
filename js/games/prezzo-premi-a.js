@@ -560,6 +560,7 @@
       var fila = A.tessere(giusto.map(function (j) { return prod[j] || {}; }), { num: true, extra: function (p, pos, t) { t._tag = A.Z.cartellino(el, A.fmtE(p.prezzo || 0)); return t._tag; } });
       var golf = el("div", { class: "pza-golf" }), banner = el("div", { class: "pz-sotto pza-bn", text: "Dal meno caro al più caro…" });
       A.sch.appendChild(testa); A.sch.appendChild(fila); A.sch.appendChild(golf); A.sch.appendChild(banner);
+      A.sch.classList.add("pza-svela");   // (23 dic 2026: riquadri bassi, la descrizione su una riga: su due usciva dal riquadro; intera si è già letta giocando)
       var tags = fila.tessere.map(function (t, pos) { t.style.animationDelay = (pos * 0.07) + "s"; return t._tag; });
       // le corsie del minigolf (una per giocatore)
       var corsie = g.map(function (x, j) {

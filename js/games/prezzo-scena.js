@@ -955,6 +955,7 @@
       ".pz-tes.t .pz-te .fo{flex:0 0 auto;width:40px;height:40px;aspect-ratio:auto;max-width:none;font-size:30px}.pz-tes.t .pz-te .fo img{width:100%;height:100%;object-fit:cover;border-radius:22%}",
       ".pz-tes.t .pz-te .nb{position:static;flex:0 0 auto;order:-1}",
       ".pz-tes.t1 .pz-te .fo{width:32px;height:32px;font-size:25px}.pz-tes.t2 .pz-te{padding:3px 6px 3px 4px}.pz-tes.t2 .pz-te .fo{width:24px;height:24px;font-size:19px}",
+      ".pza-svela .pz-tes.t3 .pz-te .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".pz-tes.t3{--fn:11px;--fd:10px;gap:3px}.pz-tes.t3 .pz-te{padding:2px 6px}.pz-tes.t3 .pz-te .fo{display:none}",
       // (il cartellino sotto le scritte: nelle forme con la foto di lato si allinea a sinistra)
       ".pz-te .tx .ex{margin-top:3px}.pz-tes.o .tx .ex,.pz-tes.t .tx .ex,.pz-te.largo .tx .ex{justify-content:flex-start}",
