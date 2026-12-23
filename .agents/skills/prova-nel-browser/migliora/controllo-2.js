@@ -101,10 +101,10 @@
     return "Giulia spenta → gioca il Bot " + visto + ", riaccesa → riprende con le sue carte; Marco guarda senza carte; misure ok; host ricarica → la partita riprende (" + C + ", mano " + vD.nMano + ") e va avanti";
   } });
 
-  // c23 Scopa in tre online: chi non gioca per troppo (telefono in tasca) riceve l'avviso e il Bot gioca UNA carta per lui;
-  //     il posto resta suo e la partita non resta ferma (il tempo qui è 8 s invece di 60: window.__scopaTurno3)
+  // c23 Scopa in tre online: chi non gioca per troppo (telefono in tasca) vede i secondi e il Bot gioca UNA carta per lui;
+  //     il posto resta suo e la partita non resta ferma (il tempo qui è 12 s invece di 30: window.__scopaTurno)
   COPIONE.aggiungi("c23", { nome: "Scopa in tre online: chi si distrae, il Bot gioca una carta per lui (la partita non resta ferma)", fai: async function () {
-    var P = await W.apriTel("Paky", { x: 0, prima: function (w) { w.__scopaTurno3 = 8; } });
+    var P = await W.apriTel("Paky", { x: 0, prima: function (w) { w.__scopaTurno = 12; } });
     var tess = await W.aspetta(function () { return A.tessera(P, "Scopa"); }, 6000); if (!tess) no("non trovo la tessera della Scopa");
     tess.click(); await W.dorme(400);
     if (!W.clicca(P, /apro io/)) no("non trovo «Online: apro io la stanza»");
@@ -124,12 +124,12 @@
     while (Date.now() < fino && !giocato) {
       await giocaPer(["Paky", "Luca"], 600);
       var v = W.vmDi(C) || {};
-      if (/tra 15 secondi gioca il Bot/.test(T(G)) || (v.avviso && /tra 15 secondi/.test(v.avviso.testo))) avvisato = true;
+      if (G.document.querySelector("[data-sec]")) avvisato = true;
       if (v.turno === 1 && n0 == null) n0 = v.nCarte[1] + ":" + v.nMano + ":" + v.mazzoN;
-      if (v.avviso && /ci pensava troppo/.test(v.avviso.testo)) giocato = true;
+      if (/Hai aspettato troppo/.test(T(G))) giocato = true;
     }
-    if (!giocato) no("Giulia non gioca e la partita resta ferma (" + JSON.stringify((W.vmDi(C) || {}).avviso) + ")");
-    if (!avvisato) no("Giulia non riceve l'avviso «tra 15 secondi gioca il Bot»");
+    if (!giocato) no("Giulia non gioca e la partita resta ferma (" + JSON.stringify((W.vmDi(C) || {}).tempo) + ")");
+    if (!avvisato) no("Giulia non vede gli ultimi secondi in «Tocca a te!»");
     var v2 = W.vmDi(C) || {};
     if (v2.nomi[1] !== "Giulia") no("dopo la carta giocata dal Bot il posto non è più di Giulia (" + v2.nomi[1] + ")");
     if (!alTavolo3(G)) no("Giulia non vede più il tavolo");

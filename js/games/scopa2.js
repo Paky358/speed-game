@@ -398,6 +398,7 @@
     Cl.azzera = function () { if (Cl._pend) clearTimeout(Cl._pend); Cl._pend = null; Cl._fino = 0; Cl.vm = null; Cl.sel = { carta: null, presa: [] }; mont = null; psstF = null; };
     Cl.setVm = function (vm) {
       if (Cl.chiuso || !vm) return;
+      if (cb.online) setTimeout(function () { if (!Cl.chiuso && Cl.vm) C().segnoTempo(Cl, vm.tempo, { guarda: !!vm.spett, qui: cb.onQui }); }, 0);   // ⏱️ (dopo il disegno)
       memo.vmT = Date.now();   // (quando è arrivata: il conto alla rovescia del riepilogo parte da qui)
       if (!cb.noTrofei && !vm.spett) tracciaS2(T, vm);   // trofei (chi guarda, vm.spett, non conta niente)
       Cl.vediPsst(vm);
@@ -1210,7 +1211,7 @@
     var avanti = {}, avKey = null, scad = 0;   // "⏩ Avanti" sul riepilogo della mano: chi l'ha toccato (per id) e quando scade il conto
     var psstCont = 0;                          // 🤫 il numero dell'ultimo messaggio al compagno
 
-    function esci() { ricorda(null); chiuso = true; Cl.chiuso = true; if (giroT) clearTimeout(giroT); if (window.SGMusica) window.SGMusica.ferma(); if (rete) rete.chiudi(); t.esci(); }
+    function esci() { ricorda(null); chiuso = true; Cl.chiuso = true; orol.ferma(); if (giroT) clearTimeout(giroT); if (window.SGMusica) window.SGMusica.ferma(); if (rete) rete.chiudi(); t.esci(); }
     // dopo ogni cambiamento la partita si ricorda (se l'host ricarica, la mano continua); in saletta niente da riprendere
     var ricordato = !!RIP;
     function ricorda(x) {
@@ -1233,8 +1234,19 @@
       onVoto: function (m, pid) { voto(IO, m, pid); },
       onPsst: function (k) { psstDa(MIO, k); },
       onNuova: function () { tornaSaletta(); },
+      onQui: function () { sveglia(MIO); },
       onEsci: esci
     });
+    // ⏱️ tocca a una persona: 30 secondi, poi la carta la gioca il Bot (il posto resta suo)
+    var orol = C().orologioTurno({
+      ora: function () { return chiuso || !st || st.fase !== "gioco" || attesa || st.presa || botSeat[st.turno] || !st.mani[st.turno].length ? null
+        : { k: st.pid + "|" + st.nMano + "|" + st.mazzo.length + "|" + [0, 1, 2, 3].map(function (s) { return st.mani[s].length; }).join(""), s: st.turno }; },
+      attesa: function () { return Math.max(C().TEMPI.cade, (Cl._dealFino || 0) - Date.now(), respiroFino - Date.now()); },
+      nome: function (s) { return st ? st.nomi[s] : ""; },
+      gioca: function (s) { var m = mossaBot(st, s, "medio"); if (m) passo(s, m.carta, m.presa); },
+      bcast: function () { bcast(); }
+    });
+    function sveglia(s) { if (st && orol.sveglia(s)) bcast(); }
     function avantiOra() { if (st && st.fase === "fineround") { prossimaMano(st); bcast(); giro(); } }
     // chi gioca davvero ed è presente (l'host e gli amici al tavolo; non i Bot né chi guarda)
     function umani() { var o = [IO]; altri().forEach(function (s) { if (posti[s] && !botSeat[s]) o.push(posti[s]); }); return o; }
@@ -1267,6 +1279,7 @@
     // quello che il core non vede nella vista di un posto: "⏩ Avanti" e quanti 🤫 restano (-1 = niente tasto)
     function conVm(v, s) {
       v.avanti = st.fase === "fineround" ? infoAvanti(s) : null;
+      v.tempo = orol.vista(s);
       v.psstResto = (st.conPsst && !botSeat[s] && !botSeat[(s + 2) % 4]) ? PSST_MAX - (st.psstN[s] || 0) : -1;
       return v;
     }
@@ -1316,6 +1329,7 @@
       if (t.aCheSiamo && st.nMano) t.aCheSiamo("mano " + st.nMano);   // (nella Sala: a che punto è, per chi è fuori)
       vici();
       Cl.setVm(conVm(vistaDa(st, MIO), MIO));
+      orol.guarda();
       if (st.fase !== "fine") { detto = false; return; }
       if (!detto && t.risultato) {   // per il torneo online: la squadra che vince, poi l'altra (pari = stesso posto)
         detto = true; ricordaOra();
@@ -1327,6 +1341,7 @@
     function passo(seat, id, presa) {
       if (chiuso || !st || st.turno !== seat || attesa) return;
       var ev = applica(st, seat, id, presa); if (ev.errore) return;
+      orol.mossa(seat);
       suonoPresa(ev.scopa); if (!ev.presa) suonoNote([[300, 0]], 0.05);
       bcast();
       if (ev.presa && st.fase === "gioco") {
@@ -1337,7 +1352,7 @@
     function giro() {
       if (chiuso || !st) return;
       if (st.fase !== "gioco") { bcast(); return; }
-      if (attesa || !botSeat[st.turno]) return;                 // tocca a un umano: aspetto la sua mossa
+      if (attesa || !botSeat[st.turno]) { orol.guarda(); return; }   // tocca a una persona: il suo tempo
       if (giroT) clearTimeout(giroT);
       giroT = setTimeout(function () {
         giroT = null;
@@ -1347,13 +1362,13 @@
     }
     function rientra(s) {   // chi era uscito a partita in corso torna al suo posto (al posto del bot)
       var v = via[s]; delete via[s];
-      posti[s] = v.id; nomiUmani[s] = v.nome; avatariUmani[s] = v.omino; botSeat[s] = false;
+      posti[s] = v.id; nomiUmani[s] = v.nome; avatariUmani[s] = v.omino; botSeat[s] = false; orol.mossa(s);
       st.nomi[s] = v.nome; st.avatari[s] = v.omino;
       avviso(v.nome + " è tornato al tavolo!");
       bcast(); giro();
     }
     function tornaSaletta() {   // "Nuova partita": tutti in saletta (chi era uscito può rientrare, l'host può cambiare regole e squadre)
-      if (giroT) clearTimeout(giroT); giroT = null;
+      if (giroT) clearTimeout(giroT); giroT = null; orol.ferma();
       st = null; via = {}; detto = false; attesa = false;
       if (MIO !== 0) {   // (avevo preso il posto dell'host sparito: in saletta torno al posto 0, chi era lì prende il mio)
         posti[MIO] = posti[0]; nomiUmani[MIO] = nomiUmani[0]; avatariUmani[MIO] = avatariUmani[0];
@@ -1426,7 +1441,7 @@
           }
           if (st) {   // a partita iniziata
             var sj = seatDi(id);
-            if (sj >= 0) { mandaVm(sj); return; }   // chi rientra al suo posto si riprende le sue carte
+            if (sj >= 0) { if (orol.sveglia(sj)) bcast(); else mandaVm(sj); return; }   // chi rientra al suo posto si riprende le sue carte
             var kv = altri().filter(function (k) { return via[k] && via[k].id === id && !posti[k]; })[0]; if (kv != null) { rientra(kv); return; }
             if (rete) rete.inviaVeloce({ t: "piena", to: id, inCorso: true });   // nessun posto per lui: glielo dico
             return;
@@ -1438,6 +1453,7 @@
           }
           aggiornaLobby();   // trasmette la sala aggiornata a tutti gli ospiti
         } else if (m.t === "gioca" && st) { var sm = seatDi(id); if (sm >= 0) passo(sm, m.carta, m.presa); }
+        else if (m.t === "qui" && st) { var sq = seatDi(id); if (sq >= 0) sveglia(sq); }   // ⏱️ è tornato: gioca di nuovo lui
         else if (m.t === "avanti" && st) voto(id, m.m, m.pid);
         else if (m.t === "psst" && st) { var sp = seatDi(id); if (sp >= 0) psstDa(sp, m.k); }
       },
@@ -1505,6 +1521,7 @@
       guarda: GUARDA, targa: TARGA, noTrofei: GUARDA,
       onMossa: function (id, presa) { if (S.rete) S.rete.invia({ t: "gioca", carta: id, presa: presa }); },
       onVoto: function (m, pid) { if (S.rete) S.rete.invia({ t: "avanti", m: m, pid: pid }); },   // "⏩ Avanti" (vale per questa smazzata)
+      onQui: function () { if (S.rete) S.rete.invia({ t: "qui" }); },
       onPsst: function (k) { if (S.rete) S.rete.invia({ t: "psst", k: k }); },                      // 🤫 al compagno (passa dall'host)
       onAvanti: function () {}, onNuova: function () {}, onEsci: esci
     });
@@ -1673,6 +1690,7 @@
       "A fine mano <b>🏅 Il migliore in campo</b>: in ogni coppia la medaglia va a chi ha portato di più (scope e settebello contano di più; a pari, niente medaglia).",
       "Modalità: <b>contro i Bot</b> (tu + 3 Bot) oppure <b>online</b> (ognuno dal suo telefono; i posti liberi li giocano i Bot). Nel <b>torneo sullo stesso telefono</b> giocano fino a 4 di voi passandovi il telefono.",
       "Online, a fine mano <b>⏩ Avanti</b>: se lo tocca più di metà di chi gioca si riparte subito, se no c'è il conto alla rovescia.",
+      "Online hai <b>30 secondi</b> per giocare la carta (negli ultimi 10 li vedi scorrere): poi la gioca il <b>Bot</b> per te. Se salti due turni di fila continua lui, finché non tocchi lo schermo.",
       "<b>🤫 Messaggio al compagno</b> (si accende nel ⚙️): online, se il compagno non è un Bot, il tasto 🤫 vicino alla mano manda una frase pronta («Ho il settebello», «Lascia, ci penso io»…). La legge solo il compagno; gli avversari vedono solo 🤫. Al massimo 2 a testa per mano."
     ],
     // la riga "📜 Si gioca così" che gli amici leggono in saletta

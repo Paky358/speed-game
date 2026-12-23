@@ -7,6 +7,20 @@ Il tavolo, il conto a fine mano e il riepilogo sono comuni (stanno nel file dell
 - Primo tocco = la carta si alza e si vede cosa prende, secondo tocco = si gioca.
 - Il conto a fine mano a passi (Carte, Denari, Settebello, Primiera, Scope; un tocco lo fa correre), poi il riepilogo a riquadri.
 
+## ⏱️ 30 secondi per giocare la carta, online (23 dic 2026)
+Il proprietario: «direi anche meno di 60 secondi, per me possiamo fare anche 30». Una regola sola per Scopa in due, in tre, 2 vs 2 e
+Scopone (prima: 60 secondi in tre e nello Scopone, nessun limite in due e nel 2 vs 2). I tempi delle carte (`TEMPI`) non c'entrano.
+- **Chi è di turno ha 30 secondi**, contati da quando la carta di prima è arrivata (e a distribuzione finita). Poi la carta la gioca il Bot
+  (livello medio) e si va avanti; il posto resta suo e dal turno dopo gioca di nuovo lui.
+- **Si vede solo alla fine**: negli ultimi 10 secondi «Tocca a te! · 7», e agli altri «Luca · 7» nello stesso punto. Cambia solo il numero:
+  niente lampeggio, suoni o vibrazioni. Chi guarda soltanto non vede i secondi.
+- **Chi è stato sostituito** legge «Hai aspettato troppo: ha giocato il Bot», gli altri «Luca ha aspettato troppo: ha giocato il Bot».
+- **Due turni saltati di fila**: il Bot gioca svelto al posto suo («Il Bot gioca per te: tocca lo schermo per tornare») finché non tocca
+  lo schermo o rientra nella partita.
+- **In due, se l'altro esce**: accanto a «Chiudi la partita» c'è «Continua col Bot»; se rientra riprende il suo posto.
+- Com'è fatto: `orologioTurno` e `segnoTempo` in js/games/scopa.js, usati da tutti e tre i giochi. Il tempo lo tiene chi ospita; nella
+  foto vanno i secondi che mancano (`tempo.r`), mai un'ora. Le prove lo accorciano con `window.__scopaTurno` (sul telefono di chi ospita).
+
 ## Partita intera di controllo (22 dic 2026, ordinata dal proprietario tramite il Cervello)
 Corretti solo difetti di come si vede:
 - **Fine partita sul telefono piccolo**: la fascia «Prova anche» tagliava i nomi e la riga «Carte»; nello Scopone l'ultima riga finiva sotto
@@ -25,8 +39,6 @@ Corretti solo difetti di come si vede:
 - Nella Scopa in tre la carta parte al primo tocco, nelle altre al secondo (il primo la alza e fa vedere cosa prende): farla uguale?
 - La Scopa in tre ha ancora il tavolo verde di prima e la tabella semplice, senza il conto a passi: portarla al tavolo viola delle altre?
 - Scopa in tre, «Pareggio!» con la coppa anche per chi è ultimo: meglio «Pareggio tra Peppe e Gina».
-- Online in due la Scopa non ha un tempo per giocare (nello Scopone e in tre dopo 60 secondi gioca il Bot).
-- Scopa 2 vs 2 online: nessun tempo per chi non gioca.
 - Primiera: nella Scopa a chi manca un seme non vale; nella Scopa a coppie e nello Scopone sì. Da rendere uguale?
 
 
@@ -41,7 +53,7 @@ Solo carta: nel gioco non è cambiato niente. Il proprietario: «prima ne parlia
 ### Com'è la Scopa oggi (letto nel codice)
 - **In 2**: chi non gioca la carta blocca la partita, non c'è nessun tempo. Se l'altro esce si aspetta finché chi tiene la partita non chiude. Se sparisce chi la tiene, nessuno la porta avanti.
 - **2 vs 2**: se uno esce gioca un Bot al posto suo e la partita passa a un altro se sparisce chi la tiene. Anche qui, però, chi è presente ma non gioca la blocca.
-- **Scopone**: ha già tutto (60 secondi per giocare, poi una carta la gioca il Bot). Anche la Scopa in 3 ha i 60 secondi, ma non passa a un altro se sparisce chi la tiene.
+- **Scopone**: ha già tutto (dal 23 dic 30 secondi per giocare, poi una carta la gioca il Bot: uguale in tutte le Scope). La Scopa in 3 però non passa a un altro se sparisce chi la tiene.
 - «Trova la partita» oggi è scritta dentro la Mini Asta: si riusa, ma va prima resa comune.
 
 ### 1) Come si trova l'avversario
@@ -165,7 +177,7 @@ I conti: `D:/SG-scopa-classificata/` (una mano: `mano.js`, `mano.txt`, `punti-ma
 
 ### Cosa stonerebbe in classificata, visto giocando le partite di controllo (22 dic 2026)
 - **Chi esce in 2**: l'altro legge «ha lasciato la partita. Se rientra, si riprende da qui» e ha solo «Chiudi la partita»: niente tempo, niente vittoria da sola.
-- **Chi non gioca**: in 2 e nel 2 vs 2 si aspetta senza fine. Nello Scopone dopo 60 secondi si va avanti (provato), ma un minuto fermi è lungo.
+- **Chi non gioca**: ✅ deciso il 23 dic: 30 secondi ovunque, poi gioca il Bot (vedi «⏱️ 30 secondi»).
 - **Il Bot al posto di chi esce** (2 vs 2, Scopone): entra subito, bravura media, e chi esce può tornare al suo posto col link (provato). La coppia però è cambiata a metà.
 - **Pareggi**: «Una mano» può finire pari; a punti, se si arriva pari oltre il traguardo, si gioca un'altra mano.
 - **Punti da raggiungere**: li sceglie chi apre (una mano, 7, 11, 21 o da 1 a 99): in classificata deve essere uno solo.

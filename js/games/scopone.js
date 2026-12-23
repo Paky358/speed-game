@@ -27,7 +27,6 @@
   function T() { return C().TEMPI; }                     // ⏱️ i tempi del tavolo (scopa.js, 7 dic 2026: più calma)
   var CONTO_S = 21;                                      // online: i secondi del conto a passi (tavolo piatto), che l'host aggiunge al riepilogo (6 dic 2026, più calma: prima 9)
   var PAUSA_MANO = 15;                                   // online: secondi del riepilogo di fine mano
-  var TEMPO_TURNO = 60;                                  // online: chi non gioca per tanto, gioca il Bot al posto suo
   // i tre bot (1 e 3 rivali, 2 il tuo compagno) sono i bot fissi uguali in tutti i giochi (SG.bot), scelti dalla bravura
   var SALVA = "sg-scopone-partita";                     // la partita in corso, salvata sul telefono
   var COPPIE = "sg-scopone-coppie";                     // 👫 lo storico delle coppie della giornata (sul telefono dell'host, per nome)
@@ -83,6 +82,7 @@
       "Online le coppie le sceglie l'host (🔀 in saletta), oppure si sorteggiano o cambiano a ogni partita. A fine mano <b>⏩ Avanti</b>: se lo tocca più di metà si riparte subito. Chi guarda vede le carte di un giocatore alla volta (🔄 per cambiare), chi gioca vede solo le sue.",
       "A fine mano <b>🏅 Il migliore in campo</b>: in ogni coppia la medaglia va a chi ha portato di più (scope e settebello contano di più; a pari, niente medaglia).",
       "Online l'host si ricorda le coppie di oggi (<b>👫 «Paky e Luca: 3 vinte, 1 persa»</b>): lo vedete in saletta e a fine partita. L'host può fare <b>🔁 Rivincita a coppie scambiate</b>: si rigioca subito, ognuno con un compagno nuovo.",
+      "Online hai <b>30 secondi</b> per giocare la carta (negli ultimi 10 li vedi scorrere): poi la gioca il <b>Bot</b> per te. Se salti due turni di fila continua lui, finché non tocchi lo schermo.",
       "<b>🤫 Messaggio al compagno</b> (si accende nel ⚙️): online, se il compagno non è un Bot, il tasto 🤫 vicino alla mano manda una frase pronta («Ho il settebello», «Lascia, ci penso io»…). La legge solo il compagno; gli avversari e chi guarda vedono solo 🤫. Al massimo 2 a testa per mano.",
       "Accanto al nome di ogni giocatore vedi l'<b>ultima carta</b> che ha giocato. Contro i Bot, se chiudi l'app a metà, la prossima volta puoi <b>riprendere la partita</b>."
     ],
@@ -712,6 +712,7 @@
       Cl.st = st;
       vediPsst(st);
       V.disegna(st, Cl.sel);
+      C().segnoTempo(Cl, st.tempo, { guarda: !!st.guardo, qui: o.qui });   // ⏱️ i secondi che mancano
     };
     Cl.ridisegna = function () { if (Cl.st && !Cl.chiuso) V.disegna(Cl.st, Cl.sel); };
     Cl.azzera = function () { Cl.st = null; Cl.sel = { carta: null, presa: [] }; Cl.attesa = null; Cl.presaN = null; Cl.mioPrima = false; clearTimeout(Cl.psstT); clearTimeout(Cl.pend); Cl.pend = null; Cl.presaFino = 0; V.azzera(); };
@@ -740,12 +741,12 @@
       via: {},                                       // via[posto] = chi è uscito a partita in corso (se torna, si riprende il suo posto)
       bot: { 0: false, 1: true, 2: true, 3: true },  // chi gioca col computer durante la partita
       guarda: [],                                    // chi guarda: { id, nome, sala } (sala = non scelto in "Chi gioca?"; se no aspetta un posto)
-      avanti: {}, scad: 0, nAvviso: 0, avviso: null, detto: false, storico: leggiCoppie(), giocateTurno: -1, psstN: 0, scambia: false,
+      avanti: {}, scad: 0, nAvviso: 0, avviso: null, detto: false, storico: leggiCoppie(), psstN: 0, scambia: false,
       rip: 0,          // quante volte la partita è ripresa (nella chiave del conto del riepilogo: riparte giusto su tutti)
       gSeat: 0 };      // (se tengo la partita guardando) di chi guardo le carte
     var timers = [], respiroFino = 0, attesi = {};
     function dopo(fn, ms) { var id = setTimeout(function () { timers = timers.filter(function (x) { return x !== id; }); if (!H.chiuso) fn(); }, ms); timers.push(id); return id; }
-    function fermaTutto() { timers.forEach(clearTimeout); timers = []; }
+    function fermaTutto() { timers.forEach(clearTimeout); timers = []; orol.ferma(); }
     function imp() { return t.impostazioni || {}; }
     function diff() { return imp().difficolta || "medio"; }
     function mioNome() { return (t.giocatori && t.giocatori[0]) || (t.nomeProfilo && t.nomeProfilo()) || "Host"; }
@@ -794,6 +795,7 @@
       gioca: function (id, presa) { if (MIO >= 0) passo(MIO, id, presa); },
       voto: function () { voto(IO, H.st && H.st.manoN); },
       psst: function (k) { if (MIO >= 0) psstDa(MIO, k); },
+      qui: function () { sveglia(MIO); },
       cambiaVista: function () { if (MIO < 0) { H.gSeat = (H.gSeat + 1) % 4; mostraMia(); } },   // (tengo la partita guardando: 🔄)
       // "🔁 Rivincita a coppie scambiate": la Rivincita di sempre (quella del core, col 3-2-1), ma prima si cambiano i compagni
       scambia: function (piede) {
@@ -814,6 +816,16 @@
         viaHost();
       }
     });
+    // ⏱️ tocca a una persona: 30 secondi, poi la carta la gioca il Bot (il posto resta suo)
+    var orol = C().orologioTurno({
+      ora: function () { var st = H.st; return H.chiuso || !st || st.fase !== "gioco" || H.attesa || st.presa || st.resto || H.bot[st.turno] || !st.mani[st.turno].length ? null
+        : { k: H.pid + "|" + st.manoN + "|" + st.giocate, s: st.turno }; },
+      attesa: function () { return Math.max(T().cade, Cl.V.dealFino() - Date.now(), respiroFino - Date.now()); },
+      nome: function (s) { return H.st ? H.st.nomi[s] : ""; },
+      gioca: function (s) { var m = mossaBot(H.st, s, "medio"); if (m) passo(s, m.carta, m.presa); },
+      bcast: function () { bcast(); }
+    });
+    function sveglia(s) { if (H.st && orol.sveglia(s)) bcast(); }
     t.onRegole = function () { if (!H.st) aggiornaLobby(); };   // l'host ha cambiato le regole in saletta: lo vedono tutti
     t.onRivincita = tornaSaletta;                                 // la "↻ Rivincita" della Sala: tutti nella stessa saletta
 
@@ -843,7 +855,7 @@
     function psstResto(s) { var st = H.st; return (s != null && st && st.conPsst && !H.bot[s] && !H.bot[(s + 2) % 4]) ? PSST_MAX - (st.psstN[s] || 0) : -1; }
     function extra(v, s) {
       v.pid = H.pid; v.rip = H.rip; v.avviso = H.avviso; v.avanti = infoAvanti(s); v.storico = H.st && H.st.fase === "fine" ? storicoTesti() : null;
-      v.psstResto = psstResto(s);
+      v.psstResto = psstResto(s); v.tempo = orol.vista(s);
       if (s != null && s === MIO) v.scambia = !!(H.st && H.st.fase === "fine" && (imp().coppie || "scelte") === "scelte" && altri().some(function (k) { return H.posti[k]; }));   // (l'host: "🔁 Rivincita a coppie scambiate")
       return v;
     }
@@ -881,6 +893,7 @@
       H.guarda.forEach(function (g) { mandaGuarda(g.id); });
       vici();
       mostraMia();
+      orol.guarda();
     }
 
     // ---- la partita ----
@@ -915,6 +928,7 @@
       var st = H.st;
       if (H.chiuso || !st || st.fase !== "gioco" || st.turno !== seat || st.presa || st.resto || H.attesa) return false;
       var ev = applica(st, seat, id, presa); if (ev.errore) return false;
+      orol.mossa(seat);
       st.fumo = null;
       if (ev.scopa) st.fumo = { s: seat, txt: pesca(FRASI.scopa), forte: true };
       else if (ev.sette) st.fumo = { s: seat, txt: pesca(FRASI.sette), forte: true };
@@ -936,20 +950,7 @@
         }, Math.max(C().pensaBot(), Cl.V.dealFino() - Date.now() + 250, respiroFino - Date.now()));   // i bot aspettano la fine della distribuzione (e il respiro dopo una ripresa)
         return;
       }
-      // tocca a un amico: se non gioca per tanto (distratto, telefono in tasca) gioca il Bot al posto suo, una carta
-      if (H.giocateTurno === g + "|" + st.manoN) return;
-      H.giocateTurno = g + "|" + st.manoN;
-      dopo(function () {
-        if (H.st !== st || st.fase !== "gioco" || st.turno !== s || st.giocate !== g || H.bot[s]) return;
-        avviso("⏱️ " + st.nomi[s] + ", tra 15 secondi gioca il Bot al posto tuo"); bcast();
-      }, (TEMPO_TURNO - 15) * 1000 + T().cade);   // (+ la carta che arriva: il tempo del turno non lo mangia)
-      dopo(function () {
-        if (H.st !== st || st.fase !== "gioco" || st.turno !== s || st.giocate !== g || H.bot[s]) return;
-        if (H.attesa) return;
-        var m = mossaBot(st, s, "medio"); if (!m) return;
-        avviso("⏱️ " + st.nomi[s] + " ci pensava troppo: il Bot ha giocato al posto suo");
-        passo(s, m.carta, m.presa);
-      }, TEMPO_TURNO * 1000 + T().cade);
+      orol.guarda();   // tocca a una persona: il suo tempo
     }
     function chiudiMano() {
       var st = H.st; if (!st) return;
@@ -994,7 +995,7 @@
     }
     function rientra(s) {   // chi era uscito a partita in corso torna al suo posto (al posto del bot)
       var v = H.via[s]; delete H.via[s];
-      H.posti[s] = v.id; H.nomi[s] = v.nome; H.avi[s] = v.omino; H.bot[s] = false;
+      H.posti[s] = v.id; H.nomi[s] = v.nome; H.avi[s] = v.omino; H.bot[s] = false; orol.mossa(s);
       H.st.nomi[s] = v.nome; H.st.omini[s] = v.omino;
       avviso(v.nome + " torna al tavolo!");
       bcast(); giro();
@@ -1003,7 +1004,7 @@
     function tornaSaletta() {
       if (!H.st || H.st.fase !== "fine") return;
       fermaTutto();
-      H.st = null; H.via = {}; H.attesa = false; H.avanti = {}; H.detto = false; H.avviso = null; H.giocateTurno = -1; attesi = {};
+      H.st = null; H.via = {}; H.attesa = false; H.avanti = {}; H.detto = false; H.avviso = null; attesi = {};
       if (MIO !== 0) {   // (tenevo la partita al posto di un altro: in saletta torno al posto 0, chi era lì prende il mio)
         var chi0 = H.posti[0] ? { id: H.posti[0], nome: H.nomi[0], omino: H.avi[0] } : null;
         var mioPrima = MIO;
@@ -1137,7 +1138,7 @@
         delete attesi[id];   // (ripresa: si è rifatto vivo)
         if (m.t === "join") {
           var nome = String(m.nome || "Amico").slice(0, 16), s = seatDi(id), g = guardaDi(id);
-          if (s >= 0) { if (H.st) mandaVm(s); else aggiornaLobby(); return; }   // chi rientra (pagina ricaricata) ritrova il suo posto e le sue carte
+          if (s >= 0) { if (H.st && !orol.sveglia(s)) mandaVm(s); else if (H.st) bcast(); else aggiornaLobby(); return; }   // chi rientra (pagina ricaricata) ritrova il suo posto e le sue carte
           if (H.st) { var kv = altri().filter(function (k) { return H.via[k] && H.via[k].id === id && !H.posti[k]; })[0]; if (kv != null) { rientra(kv); return; } }
           if (g) { if (H.st) mandaGuarda(id); else aggiornaLobby(); return; }
           // nella Sala chi non è stato scelto in "Chi gioca?" guarda (il suo id va nella foto, tra chi guarda)
@@ -1151,6 +1152,7 @@
         }
         if (!H.st) return;
         if (m.t === "gioca") { var sm = seatDi(id); if (sm >= 0 && !H.bot[sm] && !passo(sm, m.carta, m.presa)) mandaVm(sm); }   // mossa non valida: gli rimando la sua vista
+        else if (m.t === "qui") { var sq = seatDi(id); if (sq >= 0) sveglia(sq); }   // ⏱️ è tornato: gioca di nuovo lui
         else if (m.t === "avanti") voto(id, m.m);
         else if (m.t === "psst") { var sp = seatDi(id); if (sp >= 0) psstDa(sp, m.k); }
       }
@@ -1186,7 +1188,8 @@
       sonoHost: false,
       gioca: function (id, presa) { if (S.rete) S.rete.invia({ t: "gioca", carta: id, presa: presa }); },
       voto: function () { if (S.rete && Cl.st) S.rete.invia({ t: "avanti", m: Cl.st.manoN }); },
-      psst: function (k) { if (S.rete) S.rete.invia({ t: "psst", k: k }); },   // 🤫 al compagno (passa dall'host)
+      psst: function (k) { if (S.rete) S.rete.invia({ t: "psst", k: k }); },
+      qui: function () { if (S.rete) S.rete.invia({ t: "qui" }); },   // 🤫 al compagno (passa dall'host)
       onEsci: function () {
         if (Cl.st && Cl.st.fase !== "fine" && !Cl.st.guardo) return t.conferma("Uscire dalla partita?", "Al tuo posto gioca un Bot.", "Esci", via);
         via();
@@ -1197,7 +1200,7 @@
     function mostraGuardo() {
       var g = S.guardo; if (!g || !g.pieno) return;
       var v = vistaDa(g.pieno, S.seat, true);
-      v.pid = g.pid; v.rip = g.rip; v.avviso = g.avviso; v.avanti = g.avanti; v.storico = g.storico;
+      v.pid = g.pid; v.rip = g.rip; v.avviso = g.avviso; v.avanti = g.avanti; v.storico = g.storico; v.tempo = g.tempo;
       Cl.setVm(v);
     }
     if (t.nomeProfilo && t.nomeProfilo()) { S.nome = t.nomeProfilo(); collega(); } else chiediNome();   // col profilo si entra da soli
