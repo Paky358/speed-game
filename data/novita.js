@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 738,
+    data: "23 dicembre 2026",
+    titolo: "🔥 La Balla Colossale: 91 Balle Finali nuove",
+    descrizione: [
+      "La Balla Finale è l'ultima notizia della partita, quella coi due pezzi mancanti e i punti tripli: ora ce ne sono 205, prima erano 114.",
+      "Tante sull'Italia: carnevali, inventori e personaggi un po' matti.",
+      "Chi gioca trova prima quelle che non ha ancora visto."
+    ]
+  },
+  {
     v: 737,
     data: "23 dicembre 2026",
     titolo: "🕵️ L'Infiltrato: altre 244 coppie di parole",
