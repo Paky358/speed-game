@@ -713,7 +713,10 @@
     var lg = mx ? largoNome(t, fs) : 0, dentro = mx - pad;
     var stato = !lg || lg <= dentro ? 0 : (lg * NOME_MIN / fs <= dentro ? 1 : 2);
     if (stato === 1) t.style.fontSize = (fs * dentro / lg * 0.97).toFixed(2) + "px";
-    if (nm && stato === 2 && !nm._spez) { svuota(nm); nm.appendChild(nomeSpezzabile(nm._txt)); nm._spez = true; }
+    // (23 dic 2026) se basta andare a capo tra le parole niente sillabe: «Maria / Antonietta», non «Maria Anto / nietta»
+    var parole = stato === 2 && /\s/.test((nm && nm._txt) || "") && nm._txt.length <= 24 && nm._txt.trim().split(/\s+/).length === 2 && !nm._txt.trim().split(/\s+/).some(function (p) { CTX_NOME.font = cs.fontWeight + " " + fs + "px " + cs.fontFamily; return CTX_NOME.measureText(p).width * NOME_MIN / fs > dentro; });
+    if (parole) { if (nm._spez) { nm.textContent = nm._txt; nm._spez = false; } }
+    else if (nm && stato === 2 && !nm._spez) { svuota(nm); nm.appendChild(nomeSpezzabile(nm._txt)); nm._spez = true; }
     else if (nm && stato !== 2 && nm._spez) { nm.textContent = nm._txt; nm._spez = false; }
     t._fit = stato;
     if (stato !== 2) return 0;

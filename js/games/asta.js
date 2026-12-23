@@ -856,6 +856,8 @@
     ".as-stretto .as-top{margin-bottom:6px;padding-bottom:4px;gap:6px;}.as-stretto .as-pt{padding:3px 9px;min-width:54px;border-radius:11px;}",
     ".as-stretto .as-pt .n{font-size:.68rem;}.as-stretto .as-pt .c{font-size:.88rem;}.as-stretto .as-msg{font-size:.9rem;line-height:1.25;}",
     ".as-stretto .as-griglia.molte .as-carta .em{width:32px;height:32px;font-size:1.15rem;}",
+    ".as-top.fitta{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:4px;overflow:visible;}.as-top.fitta .as-pt{min-width:0;padding:3px 3px;border-radius:10px;}.as-top.fitta .as-pt .n{max-width:100%;}",
+    ".as-top.fitta.due .as-pt{padding:2px 3px;gap:0;}.as-top.fitta.due .as-pt .n{font-size:.68rem;line-height:1.15;}.as-top.fitta.due .as-pt .c{font-size:.82rem;line-height:1.15;}.as-top.fitta.due+.as-msg{margin-top:0;}",
     // il tempo per scegliere la carta (online) e l'avanzamento automatico: barre che si accorciano (solo transform)
     ".as-tbar{height:6px;border-radius:99px;background:var(--carta);overflow:hidden;margin:0 0 8px;}",
     ".as-tbar i{display:block;height:100%;transform-origin:left center;background:linear-gradient(90deg,#ff6b6b,var(--accento),var(--verde));}",
@@ -1773,7 +1775,7 @@
     ".as-notte .as-griglia.molte .as-carta .em{width:44px;height:44px;font-size:1.55rem;}",
     ".as-notte .as-griglia.molte .as-carta .nm{font-size:.78rem;}",
     "@media (min-height:780px){.as-notte .as-griglia.tante .as-carta .em{width:72px;height:72px;font-size:2.55rem;}.as-notte .as-griglia.molte .as-carta .em{width:56px;height:56px;font-size:2rem;}.as-notte .as-griglia.molte .as-carta .nm{font-size:.86rem;}.as-notte .as-griglia:not(.tante) .as-carta .em{width:72px;height:72px;font-size:2.6rem;}}",
-    "@media (max-height:700px){.as-notte .as-griglia.tante:not(.molte) .as-carta .em{width:46px;height:46px;font-size:1.65rem;}.as-notte.as-stretto .as-griglia.molte .as-carta .em{width:36px;height:36px;font-size:1.25rem;}}",
+    "@media (max-height:700px){.as-notte .as-griglia.tante:not(.molte) .as-carta .em{width:46px;height:46px;font-size:1.65rem;}.as-notte.as-stretto .as-griglia.molte .as-carta .em{width:36px;height:36px;font-size:1.25rem;}.as-notte.as-stretto .fitta.due~.as-griglia.molte .as-carta .em{width:28px;height:28px;font-size:1rem;}}",
     ".as-notte .as-carta.via{background:transparent;border:1.5px dashed rgba(255,255,255,.13);box-shadow:none;pointer-events:none;}",
     ".as-notte .as-carta.via>*{opacity:0;}",
     ".as-notte .as-carta.va-via>*{animation:asVia .6s ease-in both;}",
@@ -1897,6 +1899,7 @@
     ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo::after{content:'👑';position:absolute;right:-8%;top:-14%;font-size:calc(var(--ab-gt)*.34);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}",
     ".schermata.sa-sala.ab .sa-pers.salta .ab-tondo{animation:saSalta .45s ease-out;}",
     ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;font-size:.8rem;}",
+    ".schermata.sa-sala.ab .sa-pers b.lungo{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.08;padding:1px 2px;border-radius:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}",   // (23 dic 2026: il nome lungo intero su due righe; il posto è lo stesso anche per chi guida: niente si sposta)
     ".schermata.sa-sala.ab .sa-pers small{max-width:100%;white-space:normal;text-align:center;line-height:1.12;margin-top:1px;}",
     ".schermata.sa-sala.ab .sa-manca:empty{display:none;}",
     ".schermata.sa-sala.ab .sa-nuvola{top:-4%;}",
@@ -2622,7 +2625,7 @@
   }
 
   function strisciaCrediti(el, st, attivoIdx) {
-    var top = el("div", { class: "as-top" });
+    var top = el("div", filaCrediti(st.giocatori.length));
     st.giocatori.forEach(function (g, i) {
       var haCarta = st.senzaCarta.indexOf(i) < 0;
       top.appendChild(el("div", { class: "as-pt" + (i === attivoIdx ? " attivo" : "") + (haCarta ? " fatto" : "") }, [
@@ -3871,10 +3874,21 @@
     S.pers[p.id] = { nodo: nodo, nota: nota, manca: manca, passo: passo, nuvola: nuvola, puo: false };
     return nodo;
   }
+  function nomiGettoni(S) {   // il nome che non sta su una riga: un poco più piccolo (al minimo 11 px), poi su due righe
+    for (var id in S.pers) {
+      var b = S.pers[id].nodo.querySelector("b"), posto = S.pers[id].nodo.clientWidth - 18;   // (18 = i lati del riquadro lampone di chi guida)
+      if (!b || !posto) continue;
+      b.classList.remove("lungo"); b.style.fontSize = ""; b.style.maxWidth = "none";
+      var largo = function () { var g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect().width; }, px = parseFloat(window.getComputedStyle(b).fontSize);
+      while (largo() > posto && px > 11) b.style.fontSize = (px = Math.max(11, px - 0.5)) + "px";
+      b.classList.toggle("lungo", largo() > posto); b.style.maxWidth = "";
+    }
+  }
   // se non ci sta tutto (telefono basso, tanti giocatori, la riga d'aiuto lunga) la schermata si stringe un passo alla volta: mai niente
   // sopra un'altra cosa e mai si scorre. Si misura solo quando cambia qualcosa di grosso (non a ogni rilancio: «lagga durante i rilanci»)
   function adattaBanco(S) {
     var r = S && S.radice; if (!r || !document.body.contains(r)) return;
+    nomiGettoni(S);
     r.classList.remove("s1", "s2", "s3");
     var troppo = function () { return S.centro.scrollHeight > S.centro.clientHeight + 1 || r.scrollHeight > r.clientHeight + 1; };
     for (var i = 1; i <= 3 && troppo(); i++) r.classList.add("s" + i);
@@ -14049,8 +14063,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     });
     return box;
   }
+  // 📏 (23 dic 2026) da 5 in su la striscia dei crediti non scorre più di lato (non si vedevano tutti): colonne uguali, da 6 in su due file basse
+  function filaCrediti(n) { return n < 5 ? { class: "as-top" } : { class: "as-top fitta" + (n > 5 ? " due" : ""), style: "--col:" + (n > 5 ? Math.ceil(n / 2) : n) }; }
   function strisciaOnline(el, vm, myId) {
-    var top = el("div", { class: "as-top" });
+    var top = el("div", filaCrediti(vm.giocatori.length));
     vm.giocatori.forEach(function (g) {
       top.appendChild(el("div", { class: "as-pt" + (g.id === myId ? " attivo" : "") + (g.haCarta ? " fatto" : "") }, [
         el("div", { class: "n", text: g.nome }),
