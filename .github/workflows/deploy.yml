@@ -7,6 +7,10 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch: {}   # permette anche l'avvio manuale dal sito GitHub
+  # 📄 (23 dic 2026) da solo ogni 2 ore: rifà il file delle due schede pubbliche (schede-pub.json: ordine dei giochi, Bot, facce dei
+  # calciatori), così le modifiche del proprietario arrivano agli ospiti anche senza pubblicazioni. Il resto del sito esce identico
+  schedule:
+    - cron: "23 */2 * * *"
 
 permissions:
   contents: read
@@ -63,7 +67,7 @@ jobs:
       # Aspetta che revelhouse.it mostri la chiave (il sito si aggiorna un attimo dopo il push), poi manda gli indirizzi.
       # Se qualcosa va male la pubblicazione NON si ferma: si legge solo la risposta qui nel registro (200 o 202 = bene).
       - name: Avvisa Bing delle pagine (IndexNow)
-        if: env.FASE != 'spento'
+        if: env.FASE != 'spento' && github.event_name != 'schedule'   # (non ogni 2 ore: solo quando si pubblica)
         continue-on-error: true
         run: |
           CHIAVE=4e9e6294d93666fb03b3361a3a043939

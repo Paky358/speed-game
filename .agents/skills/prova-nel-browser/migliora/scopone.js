@@ -290,10 +290,10 @@
   } });
 
   // ===== sp6: chi si distrae e l'host che ricarica =====
-  // (il tempo del turno qui è 8 secondi invece di 60, così la prova non aspetta un minuto)
+  // (il tempo del turno qui è 12 secondi invece di 30, così la prova non aspetta un minuto)
   COPIONE.aggiungi("sp6", { nome: "Scopone online: chi non gioca per troppo (gioca il Bot per lui), l'host ricarica (la partita riprende, stesso codice)", fai: async function () {
-    await sorgente(); SRC = SRC.replace("var TEMPO_TURNO = 60;", "var TEMPO_TURNO = 8;");
-    var P = await W.apriTel("Paky", opzOn({ x: 0 }));
+    await sorgente();
+    var P = await W.apriTel("Paky", opzOn({ x: 0 })); P.__scopaTurno = 12;
     var C = await apriStanzaScopone(P);
     var G = await W.apriTel("Giulia", opzOn({ hash: "gioco=" + COME + "&stanza=" + C, x: 185 }));
     var L = await W.apriTel("Luca", opzOn({ hash: "gioco=" + COME + "&stanza=" + C, x: 370 }));
@@ -304,10 +304,10 @@
     if (hostSt(P).nomi[sL] !== "Luca") no("Luca non è al posto 2 (" + JSON.stringify(hostSt(P).nomi) + ")");
     // giocano tutti tranne Luca: quando tocca a lui, si aspetta
     if (!await giocaFinche([P, G], function () { var s = hostSt(P); return s.turno === sL && !s.presa && s.fase === "gioco"; }, 30000)) no("non arriva il turno di Luca");
-    var g0 = hostSt(P).giocate, visto = A.spiaTesto(P, /ci pensava troppo/);
-    if (!await W.aspetta(function () { return hostSt(P).giocate > g0; }, 14000)) no("dopo il tempo del turno il Bot non gioca per Luca");
+    var g0 = hostSt(P).giocate, visto = A.spiaTesto(P, /ha aspettato troppo/);
+    if (!await W.aspetta(function () { return hostSt(P).giocate > g0; }, 20000)) no("dopo il tempo del turno il Bot non gioca per Luca");
     await W.dorme(600);
-    var v = visto.stop(); if (!v) no("Paky non legge «… ci pensava troppo: ha giocato il Bot per lui»");
+    var v = visto.stop(); if (!v) no("Paky non legge «Luca ha aspettato troppo: ha giocato il Bot»");
     if (hostSt(P).nomi[sL] !== "Luca") no("il posto di Luca è passato al Bot per sempre");
     // l'host ricarica la pagina: dal 18 ott (Passo 5) la partita RIPRENDE da dove era (stesso codice, stessa mano, niente
     // saletta per nessuno), e Luca ritrova le sue carte e il suo posto

@@ -1008,6 +1008,12 @@
       ".sc-pf .sc-pf-linea .sc-mazzino.ultima{color:#ffc247}",
       ".sc-pf-tocca{position:absolute;right:10px;top:0;height:24px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--o-tasto);color:var(--o-tasto-testo,#fff);font-weight:900;font-size:.78rem;white-space:nowrap;box-shadow:0 2px 8px rgba(224,34,90,.45);opacity:0;transform:scale(.9);transition:opacity .25s,transform .25s}",
       ".sc-pf.tuo .sc-pf-tocca{opacity:1;transform:none}",
+      // ⏱️ gli ultimi secondi per giocare la carta (online): dentro «Tocca a te!», o «Luca · 8» quando si aspetta un altro
+      ".sc-pf-tocca[data-sec]::after,.sc-tocca[data-sec]::after{content:'· ' attr(data-sec);margin-left:5px;font-variant-numeric:tabular-nums}",
+      ".sc-attesa{position:absolute;right:10px;top:0;height:24px;box-sizing:border-box;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:rgba(10,12,28,.74);color:rgba(255,255,255,.86);font-weight:800;font-size:.72rem;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}",
+      ".sc-mensola1>.sc-attesa{right:auto;left:50%;top:-12px;transform:translateX(-50%);z-index:3}",
+      ".sc-attesa-riga{position:absolute;left:50%;bottom:100%;margin-bottom:22px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:94%;text-align:center;background:rgba(10,12,28,.9);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:.8rem;line-height:1.3;padding:6px 12px;border-radius:12px;pointer-events:none;z-index:8}",
+      ".sc-mensola1>.sc-attesa-riga{margin-bottom:18px}",
       // la mano: in basso, carte grandi appena a ventaglio
       ".sc-pf .sc-mensola{position:absolute;left:0;right:0;bottom:0;background:none;box-shadow:none;margin:0;padding:0;border-radius:0;min-height:0;z-index:5}",
       ".sc-pf .sc-mano-riga{position:absolute;left:0;right:0;top:0;bottom:0;display:block}",
@@ -2630,6 +2636,7 @@
     if (!k) return;
     var el = C._el, box = el("div", { class: "sc-avviso oro" }, [el("p", { text: C.avviso.testo })]);   // (oro: il tasto dentro è quello d'oro)
     if (C.avviso.tasto) box.appendChild(el("button", { class: "btn btn-primario", text: C.avviso.tasto, onclick: C.avviso.onTasto }));
+    if (C.avviso.tasto2) box.appendChild(el("button", { class: "btn btn-fantasma", text: C.avviso.tasto2, onclick: C.avviso.onTasto2 }));
     var sf = el("div", { class: "sc-avviso-sf" }, [box]); sf._k = k;
     s.appendChild(sf);
   }
@@ -2949,6 +2956,7 @@
     C._presaFino = 0; C._pend = null;
     C.setVm = function (vm) {
       if (C.uscito) return;
+      if (vm && !cb.locale) setTimeout(function () { if (!C.uscito && C.vm) segnoTempo(C, vm.tempo, { guarda: cb.guarda, qui: cb.onQui }); }, 0);   // ⏱️ (dopo il disegno)
       if (!cb.guarda) tracciaScopa(T, vm);   // trofei (chi guarda non gioca)
       if (C.inviata && (!vm || !trova(vm.mano || [], C.inviata) || vm.turno !== vm.io)) C.inviata = null;
       // pulisci la selezione se non è più il mio turno
@@ -2990,6 +2998,91 @@
   }
 
   // =====================================================================
+  //  ⏱️ IL TEMPO PER GIOCARE LA CARTA (23 dic 2026, il proprietario: «direi anche meno di 60 secondi, per me possiamo fare
+  //  anche 30»). Online, uguale per Scopa in due, in tre, 2 vs 2 e Scopone: 30 secondi, poi la carta la gioca il Bot.
+  //  Lo tiene chi tiene la partita (gli altri ricevono i SECONDI CHE MANCANO, mai un'ora); si vede solo negli ultimi 10.
+  //  Chi salta 2 turni di fila «dorme»: il Bot gioca svelto al posto suo finché non tocca lo schermo (messaggio «qui»).
+  // =====================================================================
+  var TEMPO_CARTA = 30, SEGNO_CARTA = 10, SALTI_SONNO = 2;
+  // o = { ora(): { k: chiave del turno, s: posto } o null (non si aspetta una persona), attesa(): ms prima che il tempo parta
+  //       (la carta che arriva, la distribuzione), gioca(s): il Bot gioca per s, nome(s), bcast() }
+  function orologioTurno(o) {
+    var K = null, S = null, fine = 0, mostra = false, tt = [], salti = {}, sonno = {}, ult = null, n = 0, daBot = false;
+    function ferma() { tt.forEach(clearTimeout); tt = []; K = null; mostra = false; }
+    function adesso() { var x = o.ora(); return x ? { k: x.k + (sonno[x.s] ? "|z" : ""), s: x.s } : null; }
+    function mio() { var x = adesso(); return !!x && x.k === K; }
+    function fra(fn, ms) { var k = K; tt.push(setTimeout(function () { if (K === k && mio()) fn(); }, Math.max(0, ms))); }
+    function gioca() { var s = S; daBot = true; try { o.gioca(s); } finally { daBot = false; } }
+    function guarda() {   // dopo ogni foto mandata: è cominciato il turno di una persona?
+      var x = adesso();
+      if (!x) { if (K !== null) ferma(); return; }
+      if (x.k === K) return;
+      ferma(); K = x.k; S = x.s;
+      var a = Math.max(0, o.attesa() || 0);
+      if (sonno[S]) { fra(gioca, Math.max(pensaBot(), a)); return; }
+      var sec = window.__scopaTurno || TEMPO_CARTA;   // (le prove lo accorciano)
+      fine = Date.now() + a + sec * 1000;
+      fra(function () { mostra = true; o.bcast(); }, a + (sec - SEGNO_CARTA) * 1000);
+      fra(function () {
+        var s = S; salti[s] = (salti[s] || 0) + 1;
+        if (salti[s] >= SALTI_SONNO) sonno[s] = 1;
+        ult = { n: ++n, s: s, nome: o.nome(s), dorme: !!sonno[s] };
+        if (sonno[s]) K += "|z";   // (lo stesso turno: gioca subito, non si riparte da capo)
+        gioca();
+      }, a + sec * 1000 + 700);   // (+ il tempo che la carta di un amico, partita all'ultimo, arrivi fin qui)
+    }
+    return {
+      guarda: guarda, ferma: ferma,
+      mossa: function (s) { if (!daBot) { salti[s] = 0; delete sonno[s]; } },   // ha giocato lui
+      sveglia: function (s) { if (!sonno[s]) return false; salti[s] = 0; delete sonno[s]; return true; },
+      addormenta: function (s) { salti[s] = SALTI_SONNO; sonno[s] = 1; },
+      // quello che va nella foto del posto s (null = chi guarda)
+      vista: function (s) {
+        return { r: mostra && mio() ? Math.max(0, (fine - Date.now()) / 1000) : null, mio: s != null && S === s, nome: S != null ? o.nome(S) : "",
+          dorme: s != null && !!sonno[s], u: ult ? { n: ult.n, mio: s != null && ult.s === s, nome: ult.nome, dorme: ult.dorme } : null };
+      }
+    };
+  }
+  // sul telefono di chi gioca: i secondi che mancano, «ha giocato il Bot», «il Bot gioca per te» (cambia solo la scritta, niente lampeggio)
+  var ST = null, stT = null;
+  function segnoTempo(C, tp, o) {
+    if (!ST || ST.C !== C) ST = { C: C, n: tp && tp.u ? tp.u.n : 0, riga: null, finoRiga: 0 };
+    ST.tp = tp || null; ST.t0 = Date.now(); ST.o = o || {};
+    var u = tp && tp.u;
+    if (u && u.n !== ST.n) {
+      ST.n = u.n; ST.finoRiga = Date.now() + 4200;
+      ST.riga = u.mio && !ST.o.guarda ? "Hai aspettato troppo: ha giocato il Bot"
+        : u.dorme ? u.nome + " non risponde: gioca il Bot finché non torna" : u.nome + " ha aspettato troppo: ha giocato il Bot";
+    }
+    stTic();
+    if (!stT) stT = setInterval(stTic, 250);
+  }
+  function stScrivi(box, cls, testo) {
+    var e = null; [].forEach.call(box.children, function (x) { if (x.classList.contains(cls)) e = x; });
+    if (!testo) { if (e) box.removeChild(e); return; }
+    if (!e) { e = document.createElement("div"); e.className = cls; box.appendChild(e); }
+    if (e.textContent !== testo) e.textContent = testo;
+  }
+  function stTic() {
+    var box = document.querySelector(".sc-pf-linea") || document.querySelector(".sc-mensola1"), tp = ST && ST.tp;
+    if (!box || !tp) { if (stT) { clearInterval(stT); stT = null; } return; }
+    var guarda = !!ST.o.guarda, sec = tp.r == null || guarda ? null : Math.max(1, Math.ceil(tp.r - (Date.now() - ST.t0) / 1000));
+    var tocca = box.querySelector(".sc-pf-tocca, .sc-tocca");
+    if (tocca) {
+      if (sec != null && tp.mio) { if (tocca.getAttribute("data-sec") !== String(sec)) tocca.setAttribute("data-sec", sec); }
+      else if (tocca.hasAttribute("data-sec")) tocca.removeAttribute("data-sec");
+    }
+    stScrivi(box, "sc-attesa", sec != null && !tp.mio ? tp.nome + " · " + sec : null);
+    var riga = tp.dorme && !guarda ? "Il Bot gioca per te: tocca lo schermo per tornare" : Date.now() < ST.finoRiga ? ST.riga : null;
+    stScrivi(box, "sc-attesa-riga", riga);
+    if (sec == null && !riga && stT) { clearInterval(stT); stT = null; }
+  }
+  document.addEventListener("pointerdown", function () {   // il Bot giocava per me: un tocco qualunque e torno a giocare io
+    if (!ST || !ST.tp || !ST.tp.dorme || !ST.o.qui || ST.o.guarda || !document.querySelector(".sc-pf-linea, .sc-mensola1")) return;
+    ST.tp.dorme = false; ST.o.qui(); stTic();
+  }, true);
+
+  // =====================================================================
   //  SCOPA IN TRE — ognuno per sé, come si gioca dal vero: 3 carte a testa, 4 in tavola, il mazzo basta per 4 giri.
   //  Posti 0, 1, 2 (online l'host è lo 0, gli amici l'1 e il 2 in ordine di arrivo; i posti liberi li fa il Bot).
   //  Si gioca a giro 0 → 1 → 2. A fine smazzata Carte, Denari e Primiera vanno a chi ne ha di più DA SOLO (a pari merito
@@ -2998,7 +3091,6 @@
   //  Online: a ognuno la SUA foto (inviaVeloce, "to"); nella stanza resta la foto di chi guarda (senza carte in mano).
   //  Messaggi con tre: 1 (così chi entra capisce che il tavolo è da tre: vedi ospiteScopaAuto).
   // =====================================================================
-  var TEMPO_TURNO3 = 60;   // online in tre: chi non gioca per un minuto, il Bot gioca una carta al posto suo
   function mischiaTre(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function creaMotore3(traguardo, mischia, primo) {
     var st = { traguardo: traguardo == null ? TARGET : traguardo, mazzo: [], tavolo: [], mani: [[], [], []], prese: [[], [], []], scope: [0, 0, 0],
@@ -3181,6 +3273,7 @@
     C.azzera = function () { if (C._pend) clearTimeout(C._pend); C._pend = null; C._presaFino = 0; C.vm = null; C.sel = { carta: null, presa: [] }; C.inviata = null; S3.m = null; };
     C.setVm = function (vm) {
       if (C.uscito || !vm) return;
+      if (!cb.locale) setTimeout(function () { if (!C.uscito && C.vm) segnoTempo(C, vm.tempo, { guarda: C._guarda, qui: cb.onQui }); }, 0);   // ⏱️ (dopo il disegno)
       if (C.inviata && (!trova(vm.mano || [], C.inviata) || vm.turno !== vm.io)) C.inviata = null;
       if (vm.turno !== vm.io || vm.fase !== "gioco" || vm.presa) C.sel = { carta: null, presa: [] };
       // online: quando arriva il tuo turno, un piccolo suono (non per chi guarda)
@@ -3602,7 +3695,7 @@
       ricorda(M ? { scopa: { tre: 1, diff: diff, nAvv: nAvv, posti: posti, nomiU: nomiU, avU: avU, via: via, botSeat: botSeat, st: M.esporta() } } : null);
     }
     // ---- la ripresa: stessa mano, stessi posti. Chi era seduto resta al suo posto e rientra da solo (gli si rimanda la
-    // sua mano); se non torna, al suo turno dopo un minuto gioca il Bot per lui (come sempre)
+    // sua mano); se non torna, al suo turno dopo 30 secondi gioca il Bot per lui (come sempre)
     if (rip && rip.st) {
       diff = rip.diff || diff; nAvv = +rip.nAvv || 0;
       ["posti", "nomiU", "avU"].forEach(function (k) { var x = rip[k] || {}; for (var s = 1; s <= 2; s++) ({ posti: posti, nomiU: nomiU, avU: avU })[k][s] = x[s] || null; });
@@ -3626,16 +3719,26 @@
       var b = prendiBot3(1, diff, escludi)[0]; M.st.nomi[s] = b.nome; M.st.avatari[s] = b.omino || null;
     }
     function avviso(testo) { if (M) M.st.avviso = { n: ++nAvv, testo: testo }; }
-    function esci() { if (chiuso) return; ricorda(null); chiuso = true; C.esci(); clearTimeout(botT); fermaTurno(); if (rete) rete.chiudi(); t.esci(); }
+    function esci() { if (chiuso) return; ricorda(null); chiuso = true; C.esci(); clearTimeout(botT); orol.ferma(); if (rete) rete.chiudi(); t.esci(); }
     var C = creaClient3(t, {
       sonoHost: true,
       onChiac: function (c) { if (!chOn || !M || M.st.fase !== "gioco" || !CHI.valido("scopa", c)) return; chiac3(C, 0, c); if (rete) rete.inviaVeloce({ t: "chiac", k: 0, id: "host", c: c }); },
       onMossa: function (id, presa) { if (M) passo(0, id, presa); },
       onAvanti: function () { if (!chiuso && M && M.st.fase === "fineround") { M.prossimoRound(); bcast(); giro(); } },
       onNuova: function () { allaSaletta(); }, onSaletta: function () { allaSaletta(); },
+      onQui: function () { sveglia(0); },
       onEsci: esci
     });
-    function vistaDi(s) { return vista3(M.st, s, { ch: chOn ? 1 : 0, av: votiN(), avTot: umani() }); }
+    function vistaDi(s) { return vista3(M.st, s, { ch: chOn ? 1 : 0, av: votiN(), avTot: umani(), tempo: orol.vista(s < 0 ? null : s) }); }
+    // ⏱️ tocca a una persona: 30 secondi, poi la carta la gioca il Bot (il posto resta suo)
+    var orol = orologioTurno({
+      ora: function () { var st = M && M.st; return chiuso || !st || st.fase !== "gioco" || st.presa || botSeat[st.turno] || !st.mani[st.turno].length ? null : { k: st.pid + "|" + st.nMano + "|" + nGioc, s: st.turno }; },
+      attesa: function () { return Math.max(TEMPI.cade, (C._dealFino || 0) - Date.now()); },
+      nome: function (s) { return M ? M.st.nomi[s] : ""; },
+      gioca: function (s) { var mo = mossaBot3(M.st, s, "medio"); if (mo) passo(s, mo.carta, mo.presa); },
+      bcast: function () { bcast(); }
+    });
+    function sveglia(s) { if (M && orol.sveglia(s)) bcast(); }
     // «⏩ Avanti» sul riepilogo: se lo tocca più di metà di chi gioca (persone, non Bot) si parte subito
     var voti = { k: null, ids: {} };
     function umani() { var n = 1; for (var s = 1; s <= 2; s++) if (posti[s]) n++; return n; }
@@ -3649,13 +3752,14 @@
       if (rete) rete.invia({ t: "vm", tre: 1, guarda: 1, vm: vistaDi(-1) });
       for (var s = 1; s <= 2; s++) mandaVm(s);
       C.setVm(vistaDi(0));
+      orol.guarda();
       if (M.st.fase !== "fine") { detto = false; return; }
       if (!detto && t.risultato) { detto = true; t.risultato(classifica3(M.st, botSeat)); }
     }
     function passo(seat, id, presa) {
       if (chiuso || !M || M.st.turno !== seat) return;
       var ev = M.gioca(seat, id, presa); if (ev.errore) return;
-      nGioc++; fermaTurno();
+      nGioc++; orol.mossa(seat);
       suonoPresa(ev.scopa, seat === 0);   // vibra solo la mia
       bcast();
       var m0 = M;
@@ -3663,7 +3767,7 @@
     }
     function giro() {
       if (chiuso || !M || M.st.fase !== "gioco" || M.st.presa) return;
-      if (!botSeat[M.st.turno]) return turnoUmano();
+      if (!botSeat[M.st.turno]) return orol.guarda();   // (una persona: il suo tempo)
       if (botT) return;
       var m0 = M;
       botT = setTimeout(function () {
@@ -3672,26 +3776,10 @@
         var s = M.st.turno, mo = mossaBot3(M.st, s, diff); if (mo) passo(s, mo.carta, mo.presa);
       }, Math.max(pensaBot(), (C._dealFino || 0) - Date.now() + 250));
     }
-    // tocca a una persona: se non gioca per un minuto (distratta, telefono in tasca) il Bot gioca UNA carta al posto suo
-    // (avviso 15 secondi prima); il posto resta suo. Così la partita non resta mai ferma.
-    var nGioc = 0, turnoK = null, tTurno = [];
-    function fermaTurno() { tTurno.forEach(clearTimeout); tTurno = []; turnoK = null; }
-    function turnoUmano() {
-      var k = nGioc; if (turnoK === k) return;
-      fermaTurno(); turnoK = k;
-      var m0 = M, s = M.st.turno, sec = window.__scopaTurno3 || TEMPO_TURNO3;   // (le prove lo accorciano)
-      function ancora() { return !chiuso && M === m0 && M.st.fase === "gioco" && M.st.turno === s && turnoK === k && !botSeat[s] && !M.st.presa; }
-      tTurno.push(setTimeout(function () { if (ancora()) { avviso("⏱️ " + M.st.nomi[s] + ", tra 15 secondi gioca il Bot al posto tuo"); bcast(); } }, Math.max(0, sec - 15) * 1000 + TEMPI.cade));   // (+ la carta che arriva)
-      tTurno.push(setTimeout(function () {
-        if (!ancora()) return;
-        var mo = mossaBot3(M.st, s, "medio"); if (!mo) return;
-        avviso("⏱️ " + M.st.nomi[s] + " ci pensava troppo: il Bot ha giocato al posto suo");
-        passo(s, mo.carta, mo.presa);
-      }, sec * 1000 + TEMPI.cade));
-    }
+    var nGioc = 0;
     function rientra(s) {   // chi era uscito a partita in corso torna al suo posto (al posto del bot)
       var v = via[s]; delete via[s];
-      posti[s] = v.id; nomiU[s] = v.nome; avU[s] = v.omino; botSeat[s] = false;
+      posti[s] = v.id; nomiU[s] = v.nome; avU[s] = v.omino; botSeat[s] = false; orol.mossa(s);
       M.st.nomi[s] = v.nome; M.st.avatari[s] = v.omino;
       avviso(v.nome + " è tornato al tavolo!");
       bcast(); giro();
@@ -3699,7 +3787,7 @@
     function allaSaletta() {   // "Nuova partita" / la Rivincita della Sala: tutti in saletta (poi comincia il prossimo)
       if (!M || chiuso) return;
       primoDopo = (M.st.primoPartita + 1) % 3;
-      clearTimeout(botT); botT = null; fermaTurno(); M = null; via = {}; detto = false;
+      clearTimeout(botT); botT = null; orol.ferma(); M = null; via = {}; detto = false;
       for (var s = 1; s <= 2; s++) botSeat[s] = true;
       promuovi();
       C.azzera();
@@ -3739,7 +3827,7 @@
         if (m.t === "join") {
           var nome = String(m.nome || "Amico").trim().slice(0, 16) || "Amico", sj = seatDi(id);
           if (M) {   // a partita iniziata
-            if (sj > 0) { mandaVm(sj); return; }   // chi rientra al suo posto si riprende le sue carte
+            if (sj > 0) { if (orol.sveglia(sj)) bcast(); else mandaVm(sj); return; }   // chi rientra al suo posto si riprende le sue carte
             for (var k = 1; k <= 2; k++) if (via[k] && via[k].id === id && !posti[k]) { rientra(k); return; }
             if (!guarda.some(function (g) { return g.id === id; }) && guarda.length < 12) guarda.push({ id: id, nome: nome, omino: avatarValido(m.omino) });
             if (rete) { rete.inviaVeloce({ t: "piena", tre: 1, to: id, inCorso: true }); rete.inviaVeloce({ t: "vm", tre: 1, guarda: 1, to: id, vm: vistaDi(-1) }); }   // guarda
@@ -3753,6 +3841,7 @@
           }
           aggiornaLobby();   // (anche se c'era già: la sala aggiornata a tutti)
         } else if (m.t === "gioca" && M) { var sm = seatDi(id); if (sm > 0) passo(sm, m.carta, m.presa); }
+        else if (m.t === "qui" && M) { var sq = seatDi(id); if (sq > 0) sveglia(sq); }   // ⏱️ è tornato: gioca di nuovo lui
         else if (m.t === "avanti" && M && M.st.fase === "fineround" && seatDi(id) > 0 && +m.n === M.st.nMano) {
           if (voti.k !== M.st.nMano) voti = { k: M.st.nMano, ids: {} };
           voti.ids[id] = 1;
@@ -3803,7 +3892,7 @@
         dopoMossa(M, { presa: !!s0.presa, chiudere: true }, bcast, giro, function () { return !chiuso && M === m0; });
       else giro();
     }
-    return { lascia: function () { chiuso = true; C.esci(); clearTimeout(botT); fermaTurno(); }, inSaletta: function () { return !M && !chiuso; } };
+    return { lascia: function () { chiuso = true; C.esci(); clearTimeout(botT); orol.ferma(); }, inSaletta: function () { return !M && !chiuso; } };
   }
 
   // ---------- chi entra in un tavolo a tre (P = il collegamento condiviso con la Scopa a due: vedi ospiteScopaAuto) ----------
@@ -3821,6 +3910,7 @@
         else { if (!X.valido("scopa", c)) return; chiac3(C, C.vm.io, c); S.rete.invia({ t: "chiac", c: c }); }
       },
       onVota: function () { if (S.rete && C.vm) S.rete.invia({ t: "avanti", n: C.vm.nMano }); },
+      onQui: function () { if (S.rete) S.rete.invia({ t: "qui" }); },
       onAvanti: function () {}, onNuova: function () {}, onEsci: esci
     });
     function suonoSe(vm) {   // il suono della presa appena arrivata (vibra solo la mia)
@@ -3992,7 +4082,8 @@
       "A fine mazzo le carte rimaste sul tavolo vanno all'ultimo che ha preso. Se a inizio smazzata in tavola ci sono <b>tre o quattro Re</b>, si rimescola.",
       "Punti a fine smazzata: <b>Carte</b> (chi ne prende di più), <b>Denari</b> (più carte di denari), <b>Settebello</b> (il 7 di denari), <b>Primiera</b> (serve almeno una carta per seme), più le <b>Scope</b>. Vince chi arriva per primo ai <b>punti scelti</b> (di solito " + TARGET + "; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
       "<b>In tre</b>: si gioca a giro e il mazzo basta per quattro giri da tre carte. Carte, Denari e Primiera vanno a chi ne ha di più <b>da solo</b> (a pari merito il punto non va a nessuno); vince chi arriva per primo ai punti, da solo in testa.",
-      "Modalità: <b>contro il Bot</b> (Facile/Medio/Difficile), <b>in tre contro due Bot</b>, oppure <b>online</b>, ognuno dal suo telefono, in due o in tre (i posti liberi li fa il Bot). Durante la partita, col tasto <b>💬</b> mandi faccine e frasi."
+      "Modalità: <b>contro il Bot</b> (Facile/Medio/Difficile), <b>in tre contro due Bot</b>, oppure <b>online</b>, ognuno dal suo telefono, in due o in tre (i posti liberi li fa il Bot). Durante la partita, col tasto <b>💬</b> mandi faccine e frasi.",
+      "Online hai <b>30 secondi</b> per giocare la carta (negli ultimi 10 li vedi scorrere): poi la gioca il <b>Bot</b> per te. Se salti due turni di fila continua lui, finché non tocchi lo schermo.",
     ],
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
@@ -4175,8 +4266,7 @@
         avvVia = true;
         setTimeout(function () {
           if (!avvVia || !M || C.uscito) return;
-          C.avviso = { testo: "🚪 " + nomi.B + " ha lasciato la partita. Se rientra, si riprende da qui.", tasto: "Chiudi la partita", onTasto: chiudiPartita };
-          C.mostraAvviso();
+          avvisoVia();
         }, 30000);
       }
     }
@@ -4184,10 +4274,11 @@
     var C = creaClient(t, {
       sonoHost: true,
       onChiac: function (c) { if (!chOn || !M || M.st.fase !== "gioco" || !CHI.valido("scopa", c)) return; chiacScopa(C, "A", c); if (rete) rete.inviaVeloce({ t: "chiac", k: "A", id: "host", c: c }); },
-      onMossa: function (id, presa) { if (M) dopo(M.gioca("A", id, presa), true); },
+      onMossa: function (id, presa) { if (M) mossa("A", id, presa); },
+      onQui: function () { sveglia("A"); },
       onAvanti: function () { avanti(); },
-      // finita la smazzata, il conto sul tasto "Continua ▶" fa partire la prossima da sola (se l'avversario c'è)
-      onAvantiDaSolo: function () { if (!avvVia) avanti(); },
+      // finita la smazzata, il conto sul tasto "Continua ▶" fa partire la prossima da sola (anche se l'avversario è via e gioca il Bot)
+      onAvantiDaSolo: function () { if (!C.avviso) avanti(); },
       // 🧮 il conto a fine mano: un tocco dell'host lo fa correre anche sul telefono dell'altro
       onConto: function () { if (M && (M.st.fase === "fineround" || M.st.fase === "fine") && M.st.contoVia !== M.st.nRound) { M.st.contoVia = M.st.nRound; bcast(); } },
       onNuova: function () { if (!M) return; M = creaMotore(nomi, t.mischia, traguardoDa(t.impostazioni), altro(M.st.primoPartita)); bcast(); },   // nella partita dopo comincia l'altro
@@ -4197,13 +4288,14 @@
     // la rivincita dei tasti di fine comuni: si torna nella saletta con lo stesso avversario (il core fa il 3-2-1), poi comincia l'altro
     var primoDopo = null;
     function allaSaletta() {
-      if (!M || M.st.fase !== "fine" || !avvId || avvVia || C.uscito) return;
+      if (M && M.st.fase === "fine" && avvVia && !C.uscito) return chiudiPartita();   // (l'altro non c'è più: saletta, si aspetta qualcuno)
+      if (!M || M.st.fase !== "fine" || !avvId || C.uscito) return;
       primoDopo = altro(M.st.primoPartita); M = null; C.avviso = null; C.vm = null;
       aggiornaLobby();
     }
     t.onRivincita = allaSaletta;
     function avanti() { if (!C.uscito && M && M.st.fase === "fineround") { M.prossimoRound(); bcast(); } }
-    function vistaB() { return vistaDa(M.st, "B", omini, { idB: avvId, ch: chOn ? 1 : 0 }); }
+    function vistaB() { return vistaDa(M.st, "B", omini, { idB: avvId, ch: chOn ? 1 : 0, tempo: orol.vista("B") }); }
     function aggiornaLobby() {
       ricordaAvv("scopa", codice, avvId || (riserva && Date.now() < riserva.fino ? riserva.id : null));
       ricordaOra();
@@ -4217,7 +4309,7 @@
       if (C.uscito) return;
       ricordaOra();
       // all'ospite mando la SUA vista (vede solo le proprie carte, e c'è il suo id); io disegno la mia
-      if (M) { if (rete) rete.invia({ t: "vm", vm: vistaB() }); C.setVm(vistaDa(M.st, "A", omini, { idB: avvId, ch: chOn ? 1 : 0 })); }
+      if (M) { if (rete) rete.invia({ t: "vm", vm: vistaB() }); C.setVm(vistaDa(M.st, "A", omini, { idB: avvId, ch: chOn ? 1 : 0, tempo: orol.vista("A") })); orol.guarda(); }
       else disegnaLobby();
       if (!M || M.st.fase !== "fine") detto = false;
       else if (!detto && t.risultato) {   // per il torneo online: chi è arrivato prima al traguardo
@@ -4234,13 +4326,32 @@
       var m0 = M;
       dopoMossa(M, ev, bcast, function () {}, function () { return !C.uscito && M === m0; });
     }
+    // l'avversario se n'è andato: si va avanti col Bot al posto suo (se rientra riprende lui), o si chiude
+    function avvisoVia() {
+      var finita = !M || M.st.fase === "fine";
+      C.avviso = { testo: "🚪 " + nomi.B + " ha lasciato la partita. Se rientra, si riprende da qui.", tasto: finita ? "Chiudi la partita" : "Continua col Bot",
+        onTasto: finita ? chiudiPartita : function () { C.avviso = null; C.mostraAvviso(); orol.addormenta("B"); bcast(); },
+        tasto2: finita ? null : "Chiudi la partita", onTasto2: chiudiPartita };
+      C.mostraAvviso(); orol.guarda();   // (finché si sceglie, il tempo è fermo)
+    }
+    // ⏱️ tocca a uno dei due: 30 secondi, poi la carta la gioca il Bot
+    var orol = orologioTurno({
+      ora: function () { var st = M && M.st; return C.uscito || !st || C.avviso || st.fase !== "gioco" || st.presa || !st.mani[st.turno].length ? null
+        : { k: st.idPartita + "|" + st.nRound + "|" + st.mazzo.length + "|" + st.mani.A.length + "|" + st.mani.B.length, s: st.turno }; },
+      attesa: function () { return Math.max(TEMPI.cade, (C._dealFino || 0) - Date.now()); },
+      nome: function (s) { return nomi[s]; },
+      gioca: function (s) { var mo = scegliMossaBot(M.st.mani[s], M.st.tavolo, "medio", M.st, s); if (mo) mossa(s, mo.carta, mo.presa); },
+      bcast: function () { bcast(); }
+    });
+    function mossa(s, id, presa) { var ev = M.gioca(s, id, presa); if (ev && !ev.errore) orol.mossa(s); dopo(ev, s === "A"); }
+    function sveglia(s) { if (M && orol.sveglia(s)) bcast(); }
     // l'avversario se n'è andato e l'host chiude: si torna in sala (chi abbandona perde a tavolino)
     function chiudiPartita() {
       if (M && M.st.fase !== "fine" && !detto && t.risultato) { detto = true; t.risultato([{ nome: nomi.A, pos: 1 }, { nome: nomi.B, pos: 2 }]); }
       M = null; avvId = null; avvVia = false; nomi.B = "Avversario"; omini.B = null; C.avviso = null; C.vm = null;
       aggiornaLobby();
     }
-    function tornato() { if (!avvVia) return; avvVia = false; C.avviso = null; C.mostraAvviso(); }
+    function tornato() { orol.sveglia("B"); if (!avvVia) return; avvVia = false; C.avviso = null; C.mostraAvviso(); }
     var H = {
       onCodice: function (c) { codice = c; riserva = riservaAvv("scopa", c); if (!M) aggiornaLobby(); },
       onConnesso: function () { pronta = true; problema = false; if (!M) aggiornaLobby(); },
@@ -4249,8 +4360,7 @@
         if (!M) { avvId = null; nomi.B = "Avversario"; omini.B = null; aggiornaLobby(); return; }
         // in partita: la partita NON si butta. Si aspetta che rientri (torna con lo stesso id), oppure l'host chiude
         avvVia = true;
-        C.avviso = { testo: "🚪 " + nomi.B + " ha lasciato la partita. Se rientra, si riprende da qui.", tasto: "Chiudi la partita", onTasto: chiudiPartita };
-        C.mostraAvviso();
+        avvisoVia();
       },
       onMsg: function (id, m) {
         if (!m || !m.t || C.uscito) return;
@@ -4258,11 +4368,13 @@
           // (nella Sala gioca solo chi è stato scelto: gli altri guardano)
           if (!avvId && !postoRiservato(riserva, id) && (!t.puoSedersi || t.puoSedersi(id, String(m.nome || "").slice(0, 16)))) { avvId = id; nomi.B = String(m.nome || "Avversario").slice(0, 16); omini.B = avatarValido(m.omino); }
           if (id !== avvId) { if (!M && terzo() !== terzoVisto) disegnaLobby(); return; }   // un terzo telefono: la stanza è piena (lo capisce da solo: l'id nella sala e nella partita non è il suo)
+          var via0 = avvVia || (M && orol.vista("B").dorme);
           tornato();
-          if (M) { if (rete) rete.invia({ t: "vm", vm: vistaB() }); }   // rientrato (pagina ricaricata): gli rimando la sua partita
+          if (M) { if (via0) bcast(); else if (rete) rete.invia({ t: "vm", vm: vistaB() }); }   // rientrato (pagina ricaricata): gli rimando la sua partita
           else aggiornaLobby();
         }
-        else if (m.t === "gioca" && M && id === avvId) { tornato(); dopo(M.gioca("B", m.carta, m.presa), false); }
+        else if (m.t === "gioca" && M && id === avvId) { tornato(); mossa("B", m.carta, m.presa); }
+        else if (m.t === "qui" && M && id === avvId) { tornato(); bcast(); }   // ⏱️ è tornato: gioca di nuovo lui
         else if (m.t === "chiac" && M && chOn && filtra(id)) {   // 💬 dall'avversario (o una faccina da chi guarda): a tutti
           var gioca = id === avvId, c = String(m.c || "");
           if (!CHI.valido("scopa", c, !gioca)) return;
@@ -4307,6 +4419,7 @@
     var C = creaClient(t, {
       sonoHost: false,
       onMossa: function (id, presa) { if (!S.rete) return; S.rete.invia({ t: "gioca", carta: id, presa: presa }); C.manda(id); },
+      onQui: function () { if (S.rete) S.rete.invia({ t: "qui" }); },
       // 💬 il mio fumetto subito, poi lo manda l'host a tutti (il suo "rimando" a me non si rifà)
       onChiac: function (c) { if (!S.rete || !C.vm || !window.SGChiacchiere.valido("scopa", c)) return; chiacScopa(C, C.vm.io, c); S.rete.invia({ t: "chiac", c: c }); },
       onAvanti: function () {}, onNuova: function () {},
@@ -4471,6 +4584,7 @@
     fineSmazzata: fineSmazzata, icoVentaglio: icoVentaglio, piatto: piatto, misurePiatto: misurePiatto, postiPiatti: postiPiatti, mettiTav: mettiTav, manoPiatta: manoPiatta, mucchio: mucchio, facciaTonda: facciaTonda,
     adattaRiga: adattaRiga, arrivaDa: arrivaDa, centro: centro, animaPresaPiatta: animaPresaPiatta, sedia4: sedia4, mettiSedia: mettiSedia, dorsiSedia: dorsiSedia, fumettoSedia: fumettoSedia, ultimaSedia: ultimaSedia,
     sponda: sponda, anteprimaPresa: anteprimaPresa, spegniAnteprima: spegniAnteprima, rinfrescaAnteprima: rinfrescaAnteprima, daAccendere: daAccendere, momentoScopa: momentoScopa, visPrese: visPrese, contoMano: contoMano,
+    orologioTurno: orologioTurno, segnoTempo: segnoTempo,   // ⏱️ i 30 secondi per giocare la carta, online
     TEMPI: TEMPI, pensaBot: pensaBot, presaMs: presaMs, giocaDa: giocaDa, aspettaCarta: aspettaCarta, durataConto: durataConto,
     // i punti da raggiungere (anche Scopa 2 vs 2 e Scopone)
     traguardoDa: traguardoDa, testoTraguardo: testoTraguardo, partitaFinita: partitaFinita, sceltaTraguardo: sceltaTraguardo
