@@ -263,7 +263,7 @@
       }
       if (es === "allea") { T.alleaF = L.alleaF = f + 1; T.alleaCon = L.i; L.alleaCon = T.i; }
       var lista = es === "allea" ? I.allea : es === "difende" ? (I.difende || {})[come] : (I[come] || {})[posto];
-      var tx = frase(R, ctx, lista, T, L) || { fatto: T.nome + " e " + L.nome + " vanno ognuno per la sua strada.", battuta: "" };
+      var tx = frase(R, ctx, lista, T, L) || { fatto: T.nome + " e " + L.nome + " si separano senza una parola.", battuta: "" };
       var mE = { k: "incE", a: T.i, b: L.i, posto: posto, ogg: mini(ogg), es: es, come: come, fatto: tx.fatto, battuta: tx.battuta };
       if (cambi) { mE.cambi = cambi; if (T.kit[posto][0]) mE.resta = mini(T.kit[posto][0]); }   // (a chi è derubato resta la riserva, se ce l'ha)
       if (cambi && L.kit[posto][1]) mE.tiene = mini(L.kit[posto][1]);   // (chi ruba usa la cosa rubata, che è migliore, e tiene la sua di riserva: il racconto lo dice)

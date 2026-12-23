@@ -26,7 +26,7 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
   - **😈 I dispetti** (`dispettoBot`): se a chi ha l'offerta più alta manca un ruolo (restano solo i calciatori che servono a tutti) o se ci tiene
     (ha già rilanciato 2 volte su quel lotto), un Bot col carattere dispettoso rilancia apposta 1-3 volte, anche se il calciatore a lui non serve,
     mai oltre il doppio del giusto più 3; poi molla. Contro le persone vere lo fa più spesso che contro gli altri Bot. Il rischio è vero: se l'altro
-    passa, il calciatore resta al Bot (e il Bot lo dice: «Mi sono fregato da solo»).
+    passa, il calciatore resta al Bot (e il Bot lo dice: «Ho fatto tutto io»).
   - **🎭 Le fisse** (`FISSE_BOT`, sempre le stesse per ogni Bot): il tifoso strapaga quelli della sua squadra (Ciro il Napoli, Totò la Roma, Peppe la
     Juventus, Lella la Lazio, Gina il Milan); chi si innamora in ogni partita di un calciatore scarso (Matt, Rosa, Lella: quale lo decide il seme);
     Angela la tirchia, mai oltre il giusto; Totò sempre all'ultimo secondo. E a ogni lotto, col seme, un Bot ogni tanto «ci vede qualcosa» in un

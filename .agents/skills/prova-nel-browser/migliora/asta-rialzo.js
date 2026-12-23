@@ -23,6 +23,9 @@
     W.preparaFinestra = function (w, nome, opz) {
       W.__prepAR(w, nome, opz);
       if (!opz || !opz.ar) return;
+      // 🎙️ (22 dic 2026) le frasi del banditore viste su questo telefono: devono andare bene per chiunque (mai «da solo», «sé stesso», «lo ferma»)
+      w.__frasi = [];
+      w.setInterval(function () { [].forEach.call(w.document.querySelectorAll(".st-ticker, .sa-bolla, .ab-voce"), function (n) { var x = n.textContent.trim(); if (x && w.__frasi.indexOf(x) < 0) { w.__frasi.push(x); if (n.scrollWidth > n.clientWidth + 1 && !n.classList.contains("scorre")) (w.__tagliate = w.__tagliate || []).push(x); } }); }, 60);
       var d = Object.getOwnPropertyDescriptor(w, "SG");
       Object.defineProperty(w, "SG", { configurable: true, get: d.get, set: function (v) {
         d.set(v);
@@ -43,6 +46,12 @@
   }
 
   // ---- aiuti ----
+  function frasiOk(w, nome) {
+    var l = (w.__frasi || []).filter(function (x) { return x.indexOf(nome) >= 0; }), male = l.filter(function (x) { return /da sol[oa]|s[eé] stess[oa]|lo ferma/.test(x); });
+    if (!l.length) no("nessuna frase del banditore per " + nome);
+    if (male.length) no("frase del banditore che cambia tra lui e lei: " + male.join(" / "));
+    return "🎙️ " + l.join(" / ") + ((w.__tagliate || []).length ? " · TAGLIATE: " + w.__tagliate.join(" / ") : "");
+  }
   function q(w, s) { return w.document.querySelector(s); }
   function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
   function prezzo(w) { var b = q(w, ".sa-prezzo b, .st-prezzo b"); return b ? parseInt(b.textContent, 10) : null; }   // (sala dei temi o stadio)
@@ -139,6 +148,7 @@
     if (!chiusa || Date.now() - t0 > 8000) no("il rialzo che lascia fuori tutti non chiude subito l'asta");
     note.push(unAltro + " rialza da solo finché nessuno lo segue: chiusa subito (" + tocchi + " tocchi, " + (prezzo(P) || "?") + " 💰)");
     var errori = (P.__err || []).length; if (errori) no("errori nella pagina: " + P.__err.slice(0, 2).join(" / "));
+    note.push(frasiOk(P, "Giulia"));
     return note.join(" · ");
   } });
 
@@ -150,20 +160,22 @@
     tocca(P, "Giulia"); await W.dorme(150);
     if (prezzo(P) !== 1 || capoNome(P) !== "Giulia") no("«lo prendo a 1» non va: " + prezzo(P) + " di " + capoNome(P));
     if (!persDi(P, "Giulia").classList.contains("puo")) no("Giulia (capo) non ha la luce per rialzare");
-    await W.dorme(5000);
+    await W.dorme(3500);
     tocca(P, "Giulia"); await W.dorme(150);
     tocca(P, "Giulia"); await W.dorme(150);
     if (prezzo(P) !== 3 || capoNome(P) !== "Giulia") no("2 rialzi da sola: " + prezzo(P) + " di " + capoNome(P) + " (voluto 3)");
-    await W.dorme(5000);   // 10 s dal primo tocco: senza il tempo che riparte (8 s) sarebbe già chiusa
+    await W.dorme(3500);   // 7 s dal primo tocco: senza il tempo che riparte (5 s dal 16 nov) sarebbe già chiusa
     if (q(P, ".sa-aggiudicato") || prezzo(P) !== 3 || capoNome(P) !== "Giulia") no("il tempo non è ripartito col rialzo");
     note.push("1→2→3 da Giulia, tempo ripartito");
     for (var i = 0; i < 13; i++) { if (capoNome(P) !== "Giulia") break; tocca(P, "Giulia"); await W.dorme(100); }
     // a 16 nessuno può seguirla: si chiude subito ed è sua a 16
-    var ok = await W.aspetta(function () { return /Aggiudicato/.test((q(P, ".sa-info") || {}).textContent || ""); }, 3000);
+    // (il tabellone non scrive più «Aggiudicato»: lo dice il banditore, col prezzo)
+    function preso16() { return (P.__frasi || []).some(function (x) { return x.indexOf("Giulia") >= 0 && /(Aggiudicat|Assegnat|Vendut|Battut|porta a casa|tre!|martello|È di|Chiuso)/.test(x) && /16/.test(x); }); }
+    var ok = await W.aspetta(preso16, 3000);
     if (!ok) no("arrivata a " + prezzo(P) + " l'asta non si chiude da sola («" + ((q(P, ".sa-info") || {}).textContent || "") + "»)");
-    if (prezzo(P) !== 16) no("aggiudicato a " + prezzo(P) + " invece di 16 (massimo: 20 meno 1 per ogni altro posto)");
     note.push("a 16 nessuno la segue: aggiudicato subito");
     if ((P.__err || []).length) no("errori nella pagina: " + P.__err.slice(0, 2).join(" / "));
+    note.push(frasiOk(P, "Giulia"));
     return note.join(" · ");
   } });
 
@@ -263,6 +275,7 @@
     if (!tasto(P, /Rilancio: 4/) || tasto(P, /Rilancio: 4/).disabled) no("l'host (crediti pieni) non può più rilanciare a 4");
     note.push("round 2: Giulia (5 crediti) ferma a 3, gli altri no");
     if (W.erroriTel().length) no("errori: " + W.erroriTel().slice(0, 3).join(" / "));
+    note.push(frasiOk(P, "Giulia"));
     return note.join(" · ");
   } });
 
@@ -279,11 +292,11 @@
     var g0 = vm(C).asta.giro;
     tasto(G, /Rialzo/).click();
     if (!await W.aspetta(function () { return (vm(C).asta || {}).offerta === 2; }, 3000)) no("il primo rialzo non arriva");
-    if (vm(C).asta.giro <= g0 || vm(C).asta.resta < 6500 || vm(C).asta.durata !== 8000) no("il tempo non riparte pieno (giro " + vm(C).asta.giro + ", resta " + vm(C).asta.resta + ", durata " + vm(C).asta.durata + ")");
+    if (vm(C).asta.giro <= g0 || vm(C).asta.resta < 3800 || vm(C).asta.durata !== 5000) no("il tempo non riparte pieno (giro " + vm(C).asta.giro + ", resta " + vm(C).asta.resta + ", durata " + vm(C).asta.durata + ")");
     await W.aspetta(function () { return tasto(G, /Rialzo: 3/); }, 3000); await W.dorme(600);
     tasto(G, /Rialzo: 3/).click();   // (dal 21 ott online non c'è più la panchina da toccare: si offre coi tasti)
     if (!await W.aspetta(function () { return (vm(C).asta || {}).offerta === 3 && vm(C).asta.leaderId === nG; }, 3000)) no("il secondo rialzo (tasto) non arriva");
-    note.push("1→2→3 da Giulia, tempo pieno (8 s)");
+    note.push("1→2→3 da Giulia, tempo pieno (5 s)");
     W.reteDi("Giulia").invia({ t: "rilancia", n: vm(C).asta.nCarta, prezzo: 3 }); await W.dorme(600);
     if (vm(C).asta.offerta !== 3 || /Troppo tardi/.test(T(G))) no("il messaggio doppio conta o dà «Troppo tardi»");
     W.reteDi("Giulia").invia({ t: "passa", n: vm(C).asta.nCarta }); await W.dorme(400);
@@ -297,6 +310,7 @@
     if (!e || e.chiId !== nG || e.prezzo !== 16 || e.tipo !== "vinta") no("a 16 non è subito di Giulia: " + JSON.stringify(e && [e.chiNome, e.prezzo, e.tipo]) + " fase " + vm(C).fase);
     note.push("a 16 nessuno la segue: aggiudicato subito");
     if (W.erroriTel().length) no("errori: " + W.erroriTel().slice(0, 3).join(" / "));
+    note.push(frasiOk(P, "Giulia"));
     return note.join(" · ");
   } });
 })();
