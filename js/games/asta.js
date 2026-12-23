@@ -12288,6 +12288,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       gradini.appendChild(g);
     });
     R.podio.appendChild(gradini);
+    // (23 dic 2026) i nomi lunghi sul podio interi, mai coi puntini (prima si scrivono più piccoli, poi vanno a capo)
+    setTimeout(function () { try { [].forEach.call(gradini.querySelectorAll(".st-cart b"), function (x) { SGCuore.nomeIntero(x, 10); if (x.style.fontSize) { x.style.whiteSpace = "normal"; x.style.overflowWrap = "anywhere"; x.style.textAlign = "center"; } }); if (R.adPodio) R.adPodio(); } catch (e) {} }, 0);
     if (R.righe.length > 3) {
       var altri = el("div"); altri.className = "st-altri";
       R.righe.slice(3).forEach(function (r) { var riga = el("div"); riga.textContent = r.pos + "° " + r.nome + (gio ? " · " + numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " (" + tre(r).join(" + ") + ")" : "") : "") + (r.prima ? "" : " · " + valoreRosa(r)) + (gio ? "" : " · " + r.crediti + " 💰"); altri.appendChild(riga); });
