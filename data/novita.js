@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 714,
+    data: "23 dicembre 2026",
+    titolo: "🃏 Scopa in tre sul tavolo viola",
+    descrizione: [
+      "La Scopa in tre ha lo stesso tavolo delle altre: il primo tocco alza la carta e fa vedere cosa prende, il secondo la gioca.",
+      "A fine mano i punti si contano un passo alla volta, coi mazzetti di tutti e tre.",
+      "Primiera, una regola sola: per vincerla serve almeno una carta per ogni seme, adesso anche nella Scopa 2 vs 2 e nello Scopone.",
+      "In tre, se si finisce pari, leggi tra chi: «Pareggio tra te e Gina»."
+    ]
+  },
+  {
     v: 713,
     data: "23 dicembre 2026",
     titolo: "🏆 Fine partita, si legge tutta",

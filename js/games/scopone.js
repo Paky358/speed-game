@@ -77,7 +77,7 @@
       "<b>Scientifico</b>: 10 carte a testa, niente carte sul tavolo. <b>Classico</b>: 9 a testa + 4 sul tavolo.",
       "Le carte sono date <b>tutte subito</b> (non si pesca). Nel tuo turno giochi una carta: se ha lo stesso valore di una del tavolo la <b>prendi</b>, altrimenti puoi prendere una <b>somma</b> di più carte.",
       "Svuoti il tavolo? <b>Scopa</b> (+1), tranne con l'ultima carta (se l'host non accende «Scopa all'ultima carta»). A fine mano le carte rimaste vanno all'ultima coppia che ha preso.",
-      "Punti a fine mano (sommando i due compagni): <b>Carte, Denari, Settebello, Primiera</b> e le <b>Scope</b>. Con la <b>Napola</b> accesa: asso, 2 e 3 di denari presi dalla stessa coppia valgono 3 punti, +1 per ogni denaro che segue (4, 5…).",
+      "Punti a fine mano (sommando i due compagni): <b>Carte, Denari, Settebello, Primiera</b> (alla coppia serve <b>almeno una carta per seme</b>) e le <b>Scope</b>. Con la <b>Napola</b> accesa: asso, 2 e 3 di denari presi dalla stessa coppia valgono 3 punti, +1 per ogni denaro che segue (4, 5…).",
       "Vince la coppia che arriva per prima ai <b>punti scelti</b> (di solito " + TARGET + "; lo «Scopone a trentuno» si gioca a 31 con la Napola; a pari punti si gioca un'altra mano). Si può giocare anche <b>una mano sola</b>.",
       "Online le coppie le sceglie l'host (🔀 in saletta), oppure si sorteggiano o cambiano a ogni partita. A fine mano <b>⏩ Avanti</b>: se lo tocca più di metà si riparte subito. Chi guarda vede le carte di un giocatore alla volta (🔄 per cambiare), chi gioca vede solo le sue.",
       "A fine mano <b>🏅 Il migliore in campo</b>: in ogni coppia la medaglia va a chi ha portato di più (scope e settebello contano di più; a pari, niente medaglia).",
@@ -301,10 +301,10 @@
     var scopeNoi = st.scope[0] + st.scope[2], scopeLoro = st.scope[1] + st.scope[3];
     var pCarte = carteA > carteB ? "noi" : carteB > carteA ? "loro" : null;
     var pDen = denA > denB ? "noi" : denB > denA ? "loro" : null;
-    var pPrim = primA > primB ? "noi" : primB > primA ? "loro" : null;
+    var pPrim = ["noi", "loro"][C().vincePrimiera([A, B])] || null;   // (la regola comune: almeno una carta per seme)
     var conNap = !!(st.regole && st.regole.napola), napA = conNap ? napola(A) : 0, napB = conNap ? napola(B) : 0;
     function pts(team) { return (team === "noi" ? scopeNoi + napA : scopeLoro + napB) + (pCarte === team ? 1 : 0) + (pDen === team ? 1 : 0) + (sette === team ? 1 : 0) + (pPrim === team ? 1 : 0); }
-    return { carteA: carteA, carteB: carteB, denA: denA, denB: denB, sette: sette, primA: primA, primB: primB, napola: conNap, napA: napA, napB: napB,
+    return { carteA: carteA, carteB: carteB, denA: denA, denB: denB, sette: sette, primA: primA, primB: primB, primOkA: C().tuttiSemi(A), primOkB: C().tuttiSemi(B), napola: conNap, napA: napA, napB: napB,
       pCarte: pCarte, pDen: pDen, pPrim: pPrim, scopeNoi: scopeNoi, scopeLoro: scopeLoro, scopeSeat: st.scope.slice(), puntiNoi: pts("noi"), puntiLoro: pts("loro") };
   }
 
@@ -338,7 +338,7 @@
     var u = st.ultimoRound;
     if (u) {
       v.ultimoRound = giro ? {
-        carteA: u.carteB, carteB: u.carteA, denA: u.denB, denB: u.denA, sette: sq(u.sette), primA: u.primB, primB: u.primA, napola: u.napola, napA: u.napB, napB: u.napA,
+        carteA: u.carteB, carteB: u.carteA, denA: u.denB, denB: u.denA, sette: sq(u.sette), primA: u.primB, primB: u.primA, primOkA: u.primOkB, primOkB: u.primOkA, napola: u.napola, napA: u.napB, napB: u.napA,
         pCarte: sq(u.pCarte), pDen: sq(u.pDen), pPrim: sq(u.pPrim), scopeNoi: u.scopeLoro, scopeLoro: u.scopeNoi, puntiNoi: u.puntiLoro, puntiLoro: u.puntiNoi,
         tot: u.tot ? { noi: u.tot.loro, loro: u.tot.noi } : null,
         vis: u.vis ? { noi: u.vis.loro, loro: u.vis.noi } : null, sc: u.sc ? { noi: u.sc.loro, loro: u.sc.noi } : null
@@ -1751,6 +1751,7 @@
     function aggiornaPiatto(st, sel, deal) {
       var K = C(), G = mont.G, guardo = !!st.guardo, illumina = st.aiuto != null ? st.aiuto : aiuto;
       mont.guardo = guardo;
+      K.fermaConto(mont.box);
       var turno0 = st.turno === 0 && st.fase === "gioco" && !st.presa && !st.resto;
       var mioTurno = !guardo && turno0;
       // ---- il punteggio in alto (i nomi interi prima: se non ci stanno si rimpicciolisce, poi via il traguardo, poi si accorciano) ----
@@ -1936,7 +1937,7 @@
       function lato(tm) {
         var noi = tm === "noi", v = r.vis[tm];
         return { nome: guardo ? nm(st.nomi[noi ? 0 : 1]) + " e " + nm(st.nomi[noi ? 2 : 3]) : (noi ? "Noi" : "Loro"),
-          n: noi ? r.carteA : r.carteB, d: v.d, p: v.p, ok: true, pt: noi ? r.primA : r.primB, sc: r.sc ? r.sc[tm] : null, scope: noi ? r.scopeNoi : r.scopeLoro };
+          n: noi ? r.carteA : r.carteB, d: v.d, p: v.p, ok: (noi ? r.primOkA : r.primOkB) !== false, pt: noi ? r.primA : r.primB, sc: r.sc ? r.sc[tm] : null, scope: noi ? r.scopeNoi : r.scopeLoro };
       }
       var D = { lati: [lato("noi"), lato("loro")], pC: chi(r.pCarte), pD: chi(r.pDen), pS: chi(r.sette), pP: chi(r.pPrim),
         extra: r.napola && (r.napA || r.napB) ? [{ nome: "Napola", v: [r.napA || 0, r.napB || 0] }] : [] };
@@ -1997,7 +1998,7 @@
           { k: "carte", nome: "Carte", v: [r.carteA, r.carteB], vince: lato(r.pCarte) },
           { k: "denari", nome: "Denari", v: [r.denA, r.denB], vince: lato(r.pDen) },
           { k: "sette", nome: "Settebello", v: [r.sette === "noi" ? "sì" : "—", r.sette === "loro" ? "sì" : "—"], vince: lato(r.sette) },
-          { k: "prim", nome: "Primiera", v: [r.primA, r.primB], vince: lato(r.pPrim) }];
+          { k: "prim", nome: "Primiera", v: [r.primOkA === false ? "<small>manca un seme</small>" : r.primA, r.primOkB === false ? "<small>manca un seme</small>" : r.primB], vince: lato(r.pPrim) }];
         if (r.napola) voci.push({ k: "napola", nome: "Napola", v: [r.napA ? "+" + r.napA : "—", r.napB ? "+" + r.napB : "—"], vince: r.napA ? 0 : r.napB ? 1 : null, punti: [r.napA || 0, r.napB || 0] });
         voci.push({ k: "scope", nome: "Scope", v: vSc, vince: null, punti: vSc });
         FIN.fs = C().fineSmazzata(el, { nomi: [coppia("noi"), coppia("loro")], muto: guardo, traguardo: st.traguardo || 0, sotto: sotto,

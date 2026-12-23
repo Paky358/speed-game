@@ -79,9 +79,9 @@
     var fino = Date.now() + (ms || 120000);
     while (Date.now() < fino) {
       var t = T(w);
-      if (/Hai vinto!|Ha vinto|Pareggio!/.test(t) && !/Continua/.test(t)) return true;
+      if (/Hai vinto!|Ha vinto|Pareggio/.test(t) && !/Continua/.test(t)) return true;
       if (/Fine smazzata/.test(t)) { W.clicca(w, /Continua/); await W.dorme(500); continue; }
-      var mens = w.document.querySelector(".sc-mensola1.tuo");
+      var mens = w.document.querySelector(".sc-mensola.tuo");
       if (mens) {
         var verde = w.document.querySelector(".sc-carta.cap");
         if (verde) { verde.click(); await W.dorme(250); continue; }
@@ -99,7 +99,7 @@
   COPIONE.aggiungi(801, { nome: "Scopa in tre contro due Bot: una mano intera, 💬, riepilogo a tre, a misura", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0 });
     await avviaLocale(P, "Scopa", /In tre contro due Bot/, function (w) { W.clicca(w, /^Una mano$/); });
-    if (!await W.aspetta(function () { return P.document.querySelector(".sc-mensola1") && P.document.querySelectorAll(".sc-targa4").length === 2; }, 5000)) no("il tavolo a tre non c'è («" + T(P).slice(0, 80) + "»)");
+    if (!await W.aspetta(function () { return P.document.querySelector(".sc-mensola") && P.document.querySelectorAll(".sc-targa4").length === 2; }, 5000)) no("il tavolo a tre non c'è («" + T(P).slice(0, 80) + "»)");
     var nomi = [].map.call(P.document.querySelectorAll(".sc-targa4 .sc-nome"), function (x) { return x.textContent; });
     if (nomi.some(function (n) { return /Matt/.test(n); })) no("un bot si chiama Matt");
     // a misura
@@ -114,13 +114,15 @@
     if (!await scopaFinoAllaFine(P, 150000)) no("la mano non finisce («" + T(P).slice(0, 80) + "»)");
     var t = T(P);
     if (!/Carte/.test(t) || !/Primiera/.test(t) || !/Settebello/.test(t)) no("il riepilogo non ha le righe dei punti");
-    var testa = P.document.querySelector(".sc3-riep .sc-rg.testa");
-    if (!testa || testa.children.length !== 4) no("il riepilogo non ha tre colonne");
+    var testa = P.document.querySelector(".fs-tre .fs-testa");
+    if (!testa || testa.children.length !== 5) no("il riepilogo non ha tre colonne");
     var err = await misura(P, "Paky", 360, 640, ".schermata .piede"); if (err) no("riepilogo " + err);
     rimetti("Paky");
     // «Nuova partita»: di nuovo al tavolo a tre
     P.dispatchEvent(new P.Event("resize")); await W.dorme(300);
     if (!W.clicca(P, /Nuova partita/)) no("a fine partita non c'è «Nuova partita»");
+    // (dal 22 nov si passa dalle regole, con quelle di prima già scelte)
+    if (!await W.aspetta(function () { return W.clicca(P, /^Comincia/); }, 5000)) no("«Nuova partita» non apre le regole");
     if (!await W.aspetta(function () { return alTavolo3(P); }, 5000)) no("«Nuova partita» non riporta al tavolo a tre");
     return "una mano a tre (" + nomi.join(", ") + "), «" + t.slice(0, 60) + "…», fumetto «Bella!» sopra la mensola, niente scorre";
   } });
@@ -142,7 +144,7 @@
   COPIONE.aggiungi(802, { nome: "Scopa a due contro il Bot: 💬, il Bot risponde, partita fino alla fine", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0 });
     await avviaLocale(P, "Scopa", /Contro il Bot/, function (w) { W.clicca(w, /^Una mano$/); });
-    if (!await W.aspetta(function () { return P.document.querySelector(".sc-mensola1 .sc-carta"); }, 6000)) no("il tavolo a due non c'è");
+    if (!await W.aspetta(function () { return P.document.querySelector(".sc-mensola .sc-carta"); }, 6000)) no("il tavolo a due non c'è");
     if (!tasto(P)) no("non c'è il tasto 💬");
     var e1 = await misura(P, "Paky", 360, 640, ".sc-mensola"); if (e1) no(e1);
     rimetti("Paky"); P.dispatchEvent(new P.Event("resize")); await W.dorme(400);
@@ -288,7 +290,7 @@
     await W.dorme(300);
   }
   function targaDi3(w, nome) { return [].find.call(w.document.querySelectorAll(".sc-targa4"), function (x) { return (x.querySelector(".sc-nome") || {}).textContent === nome; }) || null; }
-  function alTavolo3(w) { return !!(w.document.querySelector(".sc-mensola1") && w.document.querySelectorAll(".sc-targa4").length === 2); }
+  function alTavolo3(w) { return !!(w.document.querySelector(".sc-mensola") && w.document.querySelectorAll(".sc-targa4").length === 2); }
   function esce(w) { var b = w.document.querySelector(".testa button[aria-label=Indietro]"); if (b) b.click(); return !!b; }
 
   // 805. Scopa in tre online
@@ -451,7 +453,7 @@
     var fino = Date.now() + (ms || 120000);
     while (Date.now() < fino) {
       if (cond(w)) return true;
-      var mens = w.document.querySelector(".sc-mensola1.tuo");
+      var mens = w.document.querySelector(".sc-mensola.tuo");
       if (mens) {
         var verde = w.document.querySelector(".sc-carta.cap");
         if (verde) { verde.click(); await W.dorme(250); continue; }
@@ -506,7 +508,7 @@
   COPIONE.aggiungi(811, { nome: "Uscire a metà partita: la finestra dell'app, «Resta» e poi «Esci» (Tris, Scopa, Scopa in tre, Calcio Biliardo)", fai: async function () {
     var GIOCHI = [
       { nome: "Tris", modo: /Contro il Bot/, tavolo: ".tr-griglia" },
-      { nome: "Scopa", modo: /Contro il Bot/, tavolo: ".sc-mensola1" },
+      { nome: "Scopa", modo: /Contro il Bot/, tavolo: ".sc-mensola" },
       { nome: "Scopa", modo: /In tre contro due Bot/, tavolo: ".sc-targa4" },
       { nome: "Calcio Biliardo", modo: /Contro il Bot/, tavolo: ".cb-campo" }
     ], fatti = [];
