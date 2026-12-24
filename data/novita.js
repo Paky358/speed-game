@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 797,
+    data: "25 dicembre 2026",
+    titolo: "🤥 La Balla Colossale supera le 2.000 notizie!",
+    descrizione: [
+      "Altre 24 notizie vere ma incredibili: in tutto adesso sono 2.008.",
+      "Dalla gara tra le automobiline più piccole del mondo alla lavatrice che faceva anche un altro mestiere in cucina.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 796,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 42 notizie",
