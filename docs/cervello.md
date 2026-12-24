@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 11:58 · chat «Balla e party game» (dal Cervello) · salvato, SPENTO · La Balla Colossale in SPAGNOLO (Spagna e America Latina): 983 notizie, 137 della Balla Finale, 140 domande «Solo amici», in data/es/. Il sito non cambia. Fermi: scritte del gioco e confronto delle risposte · salvataggio di questa riga
 - 24 dic 2026 11:57 · 🎡 Ruota in spagnolo (dal Cervello) · salvato (SPENTO, il sito non cambia) · 2.631 frasi in 45 categorie, comuni a Spagna e America Latina; i quattro giochi veloci a tema sopra le 150; scritto cosa serve al gioco (Ñ, accenti, ¿ ¡) · salvataggio di questa riga.
 - 24 dic 2026 11:53 · 🇪🇸 L'Infiltrato e La Linea del Tempo in spagnolo, musica e hip hop in inglese · salvato (SPENTO, il sito non cambia) · spagnolo: 2.010 coppie e 2.020 carte in `data/es/`; inglese: Linea a 2.055 carte, con 274 nuove di musica e hip hop internazionali.
 - 24 dic 2026 11:52 · 📜 La Linea del Tempo · PUBBLICATO · tre carte più precise (Trevor Francis, Nuvolari, Il Re Leone); «Giochi senza frontiere» era giusta (novità v765).
