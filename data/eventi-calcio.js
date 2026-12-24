@@ -231,7 +231,7 @@
     { anno: 1969, titolo: "Pelé segna il suo millesimo gol", fatto: "Lo realizzò su rigore al Maracanã." },
     { anno: 1973, titolo: "Johan Cruijff passa dall'Ajax al Barcellona", fatto: "Al primo anno riportò il Barça a vincere il campionato, che mancava da molto tempo." },
     { anno: 1975, titolo: "Pelé va a giocare negli Stati Uniti, ai New York Cosmos", fatto: "Il suo arrivo riempì gli stadi americani." },
-    { anno: 1979, titolo: "Trevor Francis diventa il primo calciatore da un milione di sterline", fatto: "Pochi mesi dopo segnò il gol della finale di Coppa dei Campioni." },
+    { anno: 1979, titolo: "Trevor Francis diventa il primo calciatore britannico da un milione di sterline", fatto: "Pochi mesi dopo segnò il gol della finale di Coppa dei Campioni." },
     { anno: 1982, titolo: "Zoff, Bearzot, Causio e Pertini giocano a scopone in aereo", fatto: "Sul volo di ritorno si sfidano a carte: la foto di quella partita è diventata famosissima." },
     { anno: 1985, titolo: "Platini vince il terzo Pallone d'oro consecutivo", fatto: "In quegli anni era la stella della Juventus." },
     { anno: 1987, titolo: "Ruud Gullit arriva al Milan", fatto: "Era riconoscibile subito per le lunghe treccine." },

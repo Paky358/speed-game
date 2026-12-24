@@ -1,0 +1,215 @@
+# L'Infiltrato in spagnolo: le coppie inglesi non portate
+
+Fatto il 24 dic 2026. Le coppie cadute dopo, perché in spagnolo una parola si ripeteva o alla rilettura non reggevano, sono in `D:/SG-spagnolo/infiltrato/`.
+
+- cibo · Cracker/Rice cake — suena goffa
+- cibo · Sweet and sour pork/Kung pao chicken — poco conocido
+- cibo · Fried rice/Chow mein — poco conocido
+- cibo · Guacamole/Tzatziki — tzatziki desconocido
+- cibo · Powdered sugar/Sprinkles — nombre según país
+- cibo · Bubble tea/Matcha latte — poco conocido
+- cibo · Food coma/Indigestion — suena goffa
+- cibo · Leftovers/Doggy bag — suena goffa
+- cibo · Ice cream/Popsicle — nombre según país
+- cibo · Cake/Pie — tarta o pastel
+- cibo · Chocolate/Nougat — turrón va aparte
+- cibo · Candy/Lollipop — nombre según país
+- cibo · Meatball/Meatloaf — poco conocido
+- cibo · Lemon/Lime — lima y limón
+- cibo · Peach/Apricot — nombre según país
+- cibo · Pea/Lentil — nombre según país
+- cibo · Orange soda/Lemonade — nombre según país
+- cibo · Black pepper/Chili flakes — nombre según país
+- cibo · Slushie/Sorbet — nombre según país
+- cibo · Peanut/Cashew — nombre según país
+- cibo · Whipped cream/Mascarpone — nata o crema
+- cibo · Bacon/Pork belly — casi sinónimos
+- cibo · Pumpkin/Sweet potato — nombre según país
+- cibo · Caprese/Greek salad — palabra en común
+- cibo · Smoothie/Milkshake — nombre según país
+- cibo · Sparkling water/Tonic water — palabra en común
+- cibo · Toffee/Gummy bear — poco conocido
+- cibo · Pho/Miso soup — poco conocido
+- cibo · Biryani/Pad thai — poco conocido
+- cibo · Gravy/Salad dressing — gravy desconocido
+- cibo · Cinnamon roll/Danish pastry — poco conocido
+- cibo · Quiche/Pot pie — poco conocido
+- cibo · Kale/Cabbage — nombre según país
+- cibo · Cucumber/Pickle — misma raíz
+- cibo · Iced tea/Cold brew — poco conocido
+- animali · Stink bug/Cockroach — chinche poco claro
+- animali · Persian cat/Siamese cat — palabra en común
+- animali · Beak/Claw — palabra vetada
+- animali · Ladybug/Firefly — nombre según país
+- animali · Squirrel/Chipmunk — mismo nombre
+- animali · Goldfish/Clownfish — palabra en común
+- animali · Polar bear/Grizzly — palabra en común
+- animali · Great white shark/Hammerhead shark — palabra en común
+- animali · Sea turtle/Tortoise — palabra en común
+- casa · Nutcracker/Garlic press — poco conocido
+- casa · Yogurt maker/Ice cream machine — heladera es nevera
+- casa · Stand mixer/Hand whisk — una contiene otra
+- casa · Wine cooler/Minibar — poco conocido
+- casa · Plastic wrap/Aluminum foil — palabra en común
+- casa · Air fryer/Toaster oven — poco conocido
+- casa · Pillowcase/Sofa cover — palabra en común
+- casa · Chandelier/Bedside lamp — nombre según país
+- casa · Shoe rack/Umbrella stand — zapatero es oficio
+- casa · Plunger/Toilet brush — nombre según país
+- casa · Rubber gloves/Oven mitt — suena goffa
+- casa · Toothpick/Cotton swab — nombre según país
+- casa · Radiator/Space heater — estufa es cocina
+- casa · Bucket/Watering can — regadera es ducha
+- casa · Mop/Rag — nombre según país
+- casa · Box/Drawer — misma raíz
+- casa · Nightstand/Cabinet — nombre según país
+- luoghi · Perfume shop/Health food store — nombre según país
+- luoghi · City hall/Courthouse — nombre según país
+- luoghi · Dog shelter/Cat café — poco conocido
+- luoghi · Sidewalk/Bike lane — nombre según país
+- luoghi · Hangar/Warehouse — nombre según país
+- luoghi · Dorm/Shared apartment — nombre según país
+- luoghi · Frozen yogurt shop/Creperie — poco conocido
+- luoghi · Train toilet/Porta-potty — palabra en común
+- luoghi · Ferris wheel/Roller coaster — nombre según país
+- luoghi · Grocery store/Farmers market — una contiene otra
+- luoghi · Stadium/Arena — suena goffa
+- luoghi · Parking lot/Garage — casi sinónimos
+- luoghi · Arcade/Bowling alley — nombre según país
+- luoghi · Newsstand/Flower shop — nombre según país
+- luoghi · Diner/Food court — poco conocido
+- persone · Nitpicker/Contrarian — nombre según país
+- persone · Neat freak/Germaphobe — suena goffa
+- persone · Door-to-door salesman/Telemarketer — poco conocido
+- persone · Real estate agent/Insurance broker — palabra en común
+- persone · Cheapskate/Freeloader — nombre según país
+- persone · Gym rat/Health nut — suena goffa
+- persone · Kindergarten teacher/Professor — casi sinónimos
+- persone · Car mechanic/Tire fitter — nombre según país
+- persone · Butcher/Deli worker — nombre según país
+- sport · Dodgeball/Capture the flag — nombre según país
+- sport · Red light, green light/Simon says — nombre según país
+- sport · The splits/Cartwheel — nombre según país
+- sport · Clay court/Artificial turf — nombre según país
+- sport · Weightlifting/Arm wrestling — nombre según país
+- sport · Tennis ball/Shuttlecock — nombre según país
+- sport · Rock paper scissors/Coin toss — nombre según país
+- sport · Skipping a workout/Cheat meal — suena goffa
+- sport · Bocce/Curling — poco conocido
+- sport · Darts/Shooting gallery — casi sinónimos
+- sport · Sailing/Canoeing — suena goffa
+- sport · High jump/Pole vault — palabra en común
+- sport · Relay race/Hurdles — palabra en común
+- mezzi · Overhead bin/Cargo hold — suena goffa
+- mezzi · Turn signal/High beams — nombre según país
+- mezzi · Snow chains/Winter tires — nombre según país
+- mezzi · Wheelie/Skid — nombre según país
+- mezzi · Traffic jam/Red light — nombre según país
+- mezzi · Ticket/Season pass — nombre según país
+- mezzi · Tour bus/Shuttle — poco conocido
+- mezzi · Quad bike/Dirt bike — nombre según país
+- mezzi · Go-kart/Bumper car — nombre según país
+- mezzi · Hitchhiking/Carpooling — poco conocido
+- mezzi · Refueling/Charging — suena goffa
+- mezzi · Flat tire/Spare wheel — nombre según país
+- vestiti · Christmas sweater/Onesie — nome incerto
+- vestiti · Soccer jersey/Basketball jersey — parola ripetuta
+- vestiti · Fur coat/Sheepskin coat — stessa parola
+- vestiti · Bra/Crop top — nomi diversi
+- vestiti · T-shirt/Tank top — nomi diversi
+- vestiti · Windbreaker/Puffer jacket — nomi diversi
+- vestiti · Necktie/Bow tie — nomi diversi
+- vestiti · Gloves/Mittens — poco chiara
+- vestiti · Socks/Tights — nomi diversi
+- vestiti · Tracksuit/Leggings — nomi diversi
+- vestiti · Diamond ring/Earrings — nomi diversi
+- vestiti · Handbag/Fanny pack — nomi diversi
+- vestiti · Jeans/Overalls — nomi diversi
+- vestiti · Flannel shirt/Denim jacket — nomi diversi
+- feste · April Fools' Day/Prank show — date diverse
+- italia · Talking with your hands/Speaking loudly — stessa parola
+- italia · Cannoli/Éclair — poco noti
+- italia · Fiat 500/VW Beetle — nomi diversi
+- italia · Trevi Fountain/Spanish Steps — poco nota
+- italia · Amalfi Coast/French Riviera — stessa parola
+- italia · Baklava/Churros — poco nota
+- italia · Bagpipes/Didgeridoo — poco noto
+- personaggi · Lord Farquaad/Prince John — poco noti
+- personaggi · Edward Scissorhands/Beetlejuice — titoli diversi
+- personaggi · Smurfette/Tinker Bell — nomi diversi
+- personaggi · Heidi/Pippi Longstocking — nomi diversi
+- personaggi · Puss in Boots/Cheshire Cat — stessa parola
+- personaggi · Prince Charming/Frog Prince — stessa parola
+- scuola · Cheat sheet/Class notes — nomi diversi
+- scuola · Nerd/Class president — nomi diversi
+- scuola · Failing a class/Skipping a grade — nomi diversi
+- scuola · Final exam/Midterm — stessa parola
+- scuola · Snack time/Packed lunch — nomi diversi
+- scuola · Sick note/Detention slip — nomi diversi
+- scuola · Highlighter/Permanent marker — nomi diversi
+- scuola · Locker/Backpack — nomi diversi
+- scuola · Lunchbox/Pencil case — nomi diversi
+- tecno · Parking sensor/Backup camera — nomi diversi
+- tecno · Self-checkout/Ordering kiosk — nome incerto
+- tecno · QR code/Barcode — stessa parola
+- tecno · Wall socket/Power strip — nomi diversi
+- corpo · Goatee/Sideburns — nomi diversi
+- corpo · Band-Aid/Bandage — nomi diversi
+- corpo · Sleep/Nap — parola ripetuta
+- corpo · Braces/Tooth filling — nomi diversi
+- azioni · Bluffing/Improvising — nome incerto
+- azioni · Whisking eggs/Whipping cream — nomi diversi
+- azioni · Pushing/Pulling — nomi diversi
+- famosi · Gordon Ramsay/Jamie Oliver — poco noto
+- famosi · Oprah Winfrey/Ellen DeGeneres — poco note
+- famosi · David Attenborough/Steve Irwin — poco noto
+- famosi · Enzo Ferrari/Ferruccio Lamborghini — poco noti
+- famosi · Marie Curie/Florence Nightingale — poco nota
+- famosi · Kevin Hart/Chris Rock — poco noti
+- estate · Air mattress/Pool float — flotador ripetuto
+- estate · Ice cream cone/Ice cream cup — cono/vaso cambia
+- social · Vinted/Depop — poco conocidas
+- social · PayPal/Revolut — poco conocida
+- anni90 · The Powerpuff Girls/Kim Possible — titoli diversi
+- anni90 · Operation (board game)/Guess Who? — nomi diversi
+- anni90 · Name That Tune/The Price Is Right — titoli diversi
+- anni90 · Super Soaker/Water balloon — parola ripetuta
+- anni90 · Bomber jacket/Denim vest — nomi diversi
+- anni90 · Big Brother/Fear Factor — titoli diversi
+- anni90 · Dial-up/USB modem — poco chiara
+- anni90 · Hubba Bubba/Juicy Fruit — poco conosciute
+- anni90 · Air hockey/Foosball — nomi diversi
+- anni90 · One-strap backpack/Messenger bag — nomi diversi
+- storia · Walking the plank/Diving board — scena poco nota
+- lavoro · Warehouse worker/Shelf stocker — nomi diversi
+- lavoro · Internship/Apprenticeship — nomi diversi
+- lavoro · Furlough/Unemployment — nomi diversi
+- lavoro · Maternity leave/Paternity leave — parole in comune
+- musica · Hit single/Greatest hits — suena goffo
+- quotidiano · Postage stamp/Wax seal — nombre cambia según país
+- marche · KitchenAid/Nutribullet — poco conocidas
+- marche · Audible/Wattpad — poco conocidas
+- marche · Toblerone/Raffaello — Raffaello poco conocido
+- marche · Supreme/Fred Perry — poco conocidas
+- marche · Carhartt/Patagonia — poco conocidas
+- marche · Lipton/Twinings — poco conocidas
+- marche · Aperol/Campari — poco conocidas
+- marche · Lidl/Aldi — no en América
+- marche · Primark/Uniqlo — poco en América
+- marche · Foot Locker/JD Sports — poco conocidas
+- marche · Moncler/Canada Goose — poco conocidas
+- marche · Ryanair/easyJet — no en América
+- marche · Yakult/Actimel — poco en América
+- marche · Nesquik/Ovaltine — no en todos
+- marche · Babybel/The Laughing Cow — poco conocidas
+- marche · Beck's/Stella Artois — poco conocidas
+- serie · Wednesday/Sabrina — título cambia según país
+- serie · Pirates of the Caribbean/National Treasure — título cambia según país
+- serie · Wheel of Fortune/Jeopardy — nombre cambia según país
+- serie · Dexter/You (TV show) — poco reconocibles
+- serie · The Suite Life/Wizards of Waverly Place — título cambia según país
+- serie · Home Alone/The Grinch — título cambia según país
+- serie · Space Jam/Bend It Like Beckham — título cambia según país
+- serie · 50 First Dates/Eternal Sunshine — título cambia según país
+- serie · The Secret Life of Pets/Bolt — título cambia según país
+- serata · Straw/Cocktail umbrella — pajita cambia según país
