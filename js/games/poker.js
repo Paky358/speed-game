@@ -1579,6 +1579,27 @@
   }
   // che tipo di mossa è (per il colore della nuvoletta)
   function tipoAz(a) { return /^Lascia|^Uscito/.test(a) ? "lascia" : /^Passa/.test(a) ? "passa" : /^Chiama/.test(a) ? "chiama" : /^(Punta|Rilancia|All-in)/.test(a) ? "punta" : "cambia"; }
+  // (24 dic 2026) la nuvoletta sta sopra la faccia. Chi è in cima al tavolo non ha posto: finiva fuori schermo o sulla scritta in alto.
+  // Lì va di fianco alla faccia, dalla parte libera; se non c'entra da nessuna parte scende quanto basta
+  function postaNuvola(ui, P) {
+    var N = P.nuv, st = N.style; st.left = st.width = st.marginBottom = "";
+    var ra = P.av.getBoundingClientRect(), h = N.offsetHeight, tetto = Math.max(4, ui.info.getBoundingClientRect().bottom + 2), manca = tetto - (ra.top - 4 - h);
+    if (manca <= 0 || !ra.width) return;
+    st.width = "max-content";   // (di fianco c'è più posto: su meno righe)
+    var w = N.offsetWidth, my = ra.top + ra.height / 2; h = N.offsetHeight;
+    var libero = function (x0) {
+      if (x0 < 4 || x0 + w > window.innerWidth - 4) return false;
+      return Object.keys(ui.posti).every(function (id) {
+        if (ui.posti[id] === P) return true;
+        var r = ui.posti[id].av.getBoundingClientRect();
+        return r.left > x0 + w + 2 || r.right < x0 - 2 || r.top > my + h / 2 + 2 || r.bottom < my - h / 2 - 2;
+      });
+    };
+    var verso = libero(ra.right + 8) ? 1 : libero(ra.left - 8 - w) ? -1 : 0;
+    if (verso) { st.left = Math.round(ra.width / 2 + verso * (ra.width / 2 + 8 + w / 2)) + "px"; st.marginBottom = -Math.round(ra.height / 2 + h / 2) + "px"; return; }
+    manca = tetto - (ra.top - 4 - h);
+    if (manca > 0) st.marginBottom = Math.round(4 - manca) + "px";
+  }
   function aggiornaPosto(ui, P, p, vm, vincenti, kt) {
     var vinto = vm.vinti && vm.vinti[p.id];
     P.nodo.classList.toggle("turno", vm.turno === p.id);
@@ -1608,11 +1629,7 @@
         P.nuv.appendChild(ui.el("span", { text: p.azione + (p.inGiro > 0 && /^(Chiama|Punta|Rilancia|All-in)/.test(p.azione) ? " " + fmtN(p.inGiro) : "") }));
         if (p.frase) P.nuv.appendChild(ui.el("small", { text: "«" + p.frase + "»" }));
         P.nuv.className = "pk-nuv " + tipoAz(p.azione) + (p.frase ? " lunga" : "");
-        // (chi sta in cima al tavolo: con la battuta la nuvoletta usciva dallo schermo in alto. Se c'è posto ai lati va su meno righe, poi scende quanto basta)
-        P.nuv.style.width = P.nuv.style.marginBottom = "";
-        var ra = P.av.getBoundingClientRect(), cx = ra.left + ra.width / 2, manca = 4 - (ra.top - 4 - P.nuv.offsetHeight);
-        if (manca > 0 && p.frase && cx > 82 && cx < window.innerWidth - 82) { P.nuv.style.width = "max-content"; manca = 4 - (ra.top - 4 - P.nuv.offsetHeight); }
-        if (manca > 0) P.nuv.style.marginBottom = Math.round(4 - manca) + "px";
+        postaNuvola(ui, P);
         void P.nuv.offsetWidth; P.nuv.classList.add("su");
       }
     }
