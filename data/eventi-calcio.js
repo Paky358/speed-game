@@ -108,7 +108,7 @@
     { anno: 1987, titolo: "Il Napoli conquista il suo primo scudetto", fatto: "La squadra di Maradona vince il campionato italiano." },
     { anno: 1987, titolo: "Il Porto vince la sua prima Coppa dei Campioni", fatto: "Il colpo di tacco di Madjer contribuisce alla rimonta sul Bayern." },
     { anno: 1988, titolo: "Il PSV Eindhoven vince la Coppa dei Campioni", fatto: "La finale contro il Benfica si decide ai rigori." },
-    { anno: 1989, titolo: "Il Milan di Sacchi vince la Coppa dei Campioni", fatto: "I rossoneri battono la Steaua Bucarest in finale." },
+    { anno: 1989, titolo: "Arrigo Sacchi vince la sua prima Coppa dei Campioni col Milan", fatto: "I rossoneri battono la Steaua Bucarest in finale." },
     { anno: 1989, titolo: "Il Napoli conquista la Coppa UEFA", fatto: "La finale si disputa contro lo Stoccarda." },
     { anno: 1989, titolo: "L'Inter di Trapattoni conquista lo scudetto dei record", fatto: "I nerazzurri chiudono il campionato con un bottino storico per quel formato." },
     { anno: 1991, titolo: "La Sampdoria conquista il suo primo scudetto", fatto: "La squadra di Vialli e Mancini vince il campionato." },

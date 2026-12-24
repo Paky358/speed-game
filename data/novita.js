@@ -9,6 +9,36 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 745,
+    data: "24 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: parole rilette una per una",
+    descrizione: [
+      "Abbiamo riletto tutte le parole: via quelle che non si riuscivano a disegnare o che si confondevano con un'altra. Ora sono 2.088.",
+      "Facili e difficili 🔥 sono divise meglio.",
+      "Più risposte valgono come giuste: per esempio «jeans» per «pantaloni» e «baciare» per «bacio».",
+      "Sistemato: alcune frasi lunghe, come «gallina dalle uova d'oro», non venivano mai accettate. Ora sì.",
+      "Le parole lunghe si leggono intere anche sotto i vostri disegni, a fine partita."
+    ]
+  },
+  {
+    v: 744,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: controllate anche le carte storiche",
+    descrizione: [
+      "Dopo le nuove, abbiamo ricontrollato una per una anche le 1.896 carte che c'erano già: un solo anno da correggere.",
+      "27 carte ora sono più chiare. Ne abbiamo tolte 12, quasi tutte antiche e con una data solo stimata."
+    ]
+  },
+  {
+    v: 743,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: coppie rilette",
+    descrizione: [
+      "Abbiamo riletto le 1.080 coppie nuove con gli occhi di chi gioca: via 51 troppo uguali o poco conosciute.",
+      "15 coppie sono passate nel tema giusto. In tutto ora sono 2.784."
+    ]
+  },
+  {
     v: 742,
     data: "23 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: nomi interi e icone al loro posto",
