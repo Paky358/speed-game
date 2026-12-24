@@ -14,3 +14,7 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
 
 ## 24 dic 2026 · Rilettura una per una (dal Cervello): online solo le correzioni
 - I tagli proposti NON sono online: aspettano il sì del proprietario. Elenco coi motivi in `D:/SG-carte-tolte-24dic/`; la versione coi tagli già fatti è nel ramo `tagli-24dic`.
+
+## 🇬🇧🇪🇸 24 dic 2026 · Le carte in inglese americano e in spagnolo, SPENTE (dal Cervello: «iniziamo a fare l'inglese o lo spagnolo, sui giochi»)
+- `data/en/sipero-carte.js` e `data/es/sipero-carte.js`: 496 Bonus e 508 Malus per lingua, nello stesso ordine degli italiani online oggi (i tagli messi da parte NON sono applicati: se il proprietario dice sì, si tolgono anche qui le carte con lo stesso numero d'ordine). Nessuna lasciata fuori: codice fiscale, marca da bollo, scudetto e simili sono rifatti.
+- In spagnolo il «tú» va bene per tutti: niente aggettivi al maschile o al femminile su chi legge. Prima di accenderle servono le scritte del gioco. Non provate in partita, non lette da un madrelingua vero. Metodo in `D:/SG-carte-lingue/`.
