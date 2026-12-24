@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 785,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 92 notizie",
+    descrizione: [
+      "Altre 92 notizie vere ma incredibili: in tutto adesso sono 1.829.",
+      "Dal dolce tedesco col nome più strano al robot commesso «licenziato» dopo pochi giorni, fino ai titoli dei film tradotti in modo assurdo all'estero.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 784,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 97 notizie",
