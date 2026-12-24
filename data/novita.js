@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 756,
+    data: "24 dicembre 2026",
+    titolo: "🃏 Black Jack sul computer: si legge tutto",
+    descrizione: [
+      "Sui portatili il punteggio delle carte non finisce più sotto la puntata, anche in sei al tavolo.",
+      "I fumetti come «Carta!» e «Passo» stanno di fianco al gettone e non coprono più la faccia."
+    ]
+  },
+  {
     v: 755,
     data: "24 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: nomi interi e icone puntuali",
