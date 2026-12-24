@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 756,
+    v: 757,
     data: "24 dicembre 2026",
     titolo: "👋 Il tuo gettone ti segue in ogni gioco",
     descrizione: [
@@ -18,6 +18,15 @@ window.SG_NOVITA = [
       "I nomi lunghi si leggono interi in Tris, Tris Gigante, Quattro in Fila, Biliardo, Palla Matta e Indovina il Numero.",
       "Sui telefoni stretti le scritte delle regole non escono più dai tasti.",
       "Le regole di otto giochi sono state corrette: ora dicono proprio quello che succede in partita."
+    ]
+  },
+  {
+    v: 756,
+    data: "24 dicembre 2026",
+    titolo: "🃏 Black Jack sul computer: si legge tutto",
+    descrizione: [
+      "Sui portatili il punteggio delle carte non finisce più sotto la puntata, anche in sei al tavolo.",
+      "I fumetti come «Carta!» e «Passo» stanno di fianco al gettone e non coprono più la faccia."
     ]
   },
   {
