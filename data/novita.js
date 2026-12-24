@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 757,
+    v: 758,
     data: "24 dicembre 2026",
     titolo: "👋 Il tuo gettone ti segue in ogni gioco",
     descrizione: [
@@ -18,6 +18,16 @@ window.SG_NOVITA = [
       "I nomi lunghi si leggono interi in Tris, Tris Gigante, Quattro in Fila, Biliardo, Palla Matta e Indovina il Numero.",
       "Sui telefoni stretti le scritte delle regole non escono più dai tasti.",
       "Le regole di otto giochi sono state corrette: ora dicono proprio quello che succede in partita."
+    ]
+  },
+  {
+    v: 757,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: 79 notizie nuove",
+    descrizione: [
+      "Altre 79 notizie vere ma incredibili: in tutto adesso sono 1.201.",
+      "C'è il presidente che parlava cinese con la moglie per non farsi capire, i broccoli al gusto di gomma da masticare e il lupo robot contro gli orsi.",
+      "Ogni notizia è stata controllata tre volte, aprendo la pagina della fonte."
     ]
   },
   {
