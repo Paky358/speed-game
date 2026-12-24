@@ -19,6 +19,25 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 778,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 100 carte nuove",
+    descrizione: [
+      "34 di Storia, 33 di Invenzioni, 27 di TV e cartoni e 6 di Rap italiano: ora le carte sono 2.990.",
+      "Ci sono la bolla dei tulipani, la truffa della Torre Eiffel «venduta», il Teflon scoperto per caso, «Magnum, P.I.», «La Tata» e «Cobra Kai»."
+    ]
+  },
+  {
+    v: 777,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 281 frasi e altre 193 voci nei giochi veloci",
+    descrizione: [
+      "Frasi nuove in 30 categorie: In macchina, Al telefono, Cani, gatti e padroni, Natale in famiglia, Università ed esami e altre. Ora sono 6.804.",
+      "⏳ Ruota del Tempo: altri 131 fatti da indovinare, da Spartaco a Peppa Pig.",
+      "🌍 GiraMondo: altre 62 parole, come il tedesco KATZENSPRUNG: un posto vicinissimo, a due passi."
+    ]
+  },
+  {
     v: 776,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: altre 167 carte nuove",
