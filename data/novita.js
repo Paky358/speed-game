@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 790,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 38 notizie",
+    descrizione: [
+      "Altre 38 notizie vere ma incredibili: in tutto adesso sono 1.867.",
+      "Stavolta tanta Italia, da Caballero e Carmencita al «Gioca Jouer», più un po' di scienza: c'è perfino l'antimateria.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 789,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz supera le 12.000 domande",
