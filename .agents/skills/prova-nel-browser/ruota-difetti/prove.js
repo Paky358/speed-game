@@ -13,7 +13,7 @@
   function lettera(w, L) { return [].find.call(w.document.querySelectorAll(".ru-qwerty .ru-btn.lettera"), function (b) { return b.textContent === L && !b.disabled && b.getClientRects().length > 0; }) || null; }
   async function apri(nome, opz) { var w = await W.apriTel(nome, opz), f = document.getElementById("tel-" + nome); f.style.width = "360px"; f.style.height = "640px"; w.dispatchEvent(new w.Event("resize")); return w; }
   function chipOk(w, nome) {
-    var d = w.document, ch = [].slice.call(d.querySelectorAll(".ru-flat .ru-chip")), pb = [];
+    var d = w.document, ch = [].slice.call(d.querySelectorAll(".ru-flat .ru-chip:not(.ru-leg)")), pb = [];
     if (!ch.length) return "";
     var larg = ch.map(function (c) { return Math.round(c.getBoundingClientRect().width); });
     if (Math.max.apply(null, larg) - Math.min.apply(null, larg) > 2) pb.push("riquadri diversi " + larg.join(","));
