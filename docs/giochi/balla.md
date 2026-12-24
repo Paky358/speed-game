@@ -87,6 +87,7 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Quinto blocco (24 dic, sera): da 1.460 a 1.547, 131 scritte in quattro gruppi (polizie, alberghi e università; Italia, gare e antichità; animali, Comuni e Giappone; musica, sport e tv), 87 tenute. Le fonti: `D:/SG-balla-frasi/tenute-ZJAKAXA.json`.
 - Sesto blocco (24 dic, sera): da 1.547 a 1.640, 147 scritte in quattro gruppi (animali e scienza buffa; cucina e viaggi; storia, Italia e invenzioni; videogiochi, gare e cinema), 93 tenute. Le fonti: `D:/SG-balla-frasi/tenute-YAZAJBKB.json`. Si pubblica con `D:/SG-balla-frasi/blocco.sh`, che prende da solo il numero libero della novità.
 - Settimo blocco (24 dic, sera): da 1.640 a 1.737, 145 scritte in quattro gruppi (polizie, biblioteche e statue; lingue, giocattoli e spazio; Italia, famiglie e moda; animali, sport e uffici), 97 tenute. Le fonti: `D:/SG-balla-frasi/tenute-LAMANAOA.json`.
+- Ottavo blocco (24 dic, sera): da 1.737 a 1.829, 154 scritte in cinque gruppi (strade, case, feste e piante; scienza, musica e cibo; storia, cinema e arte; internet, geografia e invenzioni; musei, gare e piatti stranieri), 92 tenute. Le fonti: `D:/SG-balla-frasi/tenute-PAQARASATA.json`.
 - Con «più di», «almeno», «fino a» davanti a un numero, una balla più bassa diventa vera: si scrive «circa» (corrette le statue del Duomo e i koala).
 
 ## 🇬🇧 Le notizie in inglese, SPENTE (24 dicembre 2026)
