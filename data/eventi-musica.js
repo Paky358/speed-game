@@ -323,6 +323,27 @@
     { anno: 2023, titolo: "Travis Scott suona al Circo Massimo di Roma", fatto: "Oltre 60mila persone sotto il palco, tra laser e fuochi." },
     { anno: 2025, titolo: "Gli Oasis tornano in tour insieme, si parte da Cardiff", fatto: "I fratelli Gallagher risalgono sullo stesso palco dopo una lunga rottura" },
     { anno: 2025, titolo: "Kendrick Lamar è la star dell'intervallo del Super Bowl", fatto: "Si gioca a New Orleans e sul palco come ospite speciale c'è la cantante SZA." },
-    { anno: 2026, titolo: "Dara vince l'Eurovision con «Bangaranga»", fatto: "È la canzone della Bulgaria e conquista sia le giurie sia il televoto" }
+    { anno: 2026, titolo: "Dara vince l'Eurovision con «Bangaranga»", fatto: "È la canzone della Bulgaria e conquista sia le giurie sia il televoto" },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1970, titolo: "Paul McCartney annuncia che lascia i Beatles", fatto: "Tra i motivi c'erano i dissidi sugli affari del gruppo, a partire dal manager Allen Klein." },
+    { anno: 1979, titolo: "I Pink Floyd pubblicano l'album «The Wall»", fatto: "È l'ultimo disco con tutti e quattro i componenti della formazione senza Syd Barrett." },
+    { anno: 1984, titolo: "Madonna pubblica l'album «Like a Virgin»", fatto: "A produrlo è Nile Rodgers, chitarrista e cofondatore degli Chic." },
+    { anno: 1987, titolo: "Rick Astley pubblica «Never Gonna Give You Up»", fatto: "Il video è diventato uno scherzo online, il «rickroll»: apri un link e ti ritrovi a guardare lui." },
+    { anno: 1995, titolo: "Gli Oasis pubblicano l'album «(What's the Story) Morning Glory?»", fatto: "Il disco esce in piena rivalità con i Blur, i grandi avversari del gruppo dei fratelli Gallagher." },
+    { anno: 1996, titolo: "I Take That annunciano lo scioglimento", fatto: "Robbie Williams aveva già lasciato il gruppo, che si congeda con una raccolta di successi." },
+    { anno: 1998, titolo: "Britney Spears debutta col singolo «...Baby One More Time»", fatto: "La canzone era stata rifiutata prima dai Backstreet Boys e dalle TLC." },
+    { anno: 2000, titolo: "I Linkin Park debuttano con l'album «Hybrid Theory»", fatto: "Dentro c'è «In the End», e solo negli Stati Uniti ha superato i 10 milioni di copie." },
+    { anno: 2006, titolo: "Amy Winehouse pubblica l'album «Back to Black»", fatto: "Il primo singolo è «Rehab», e il disco vince poi il Grammy come miglior album pop cantato." },
+    { anno: 2006, titolo: "I Lordi, vestiti da mostri, vincono l'Eurovision", fatto: "Il gruppo finlandese canta «Hard Rock Hallelujah» con maschere horror e fuochi sul palco." },
+    { anno: 2010, titolo: "A X Factor, nel Regno Unito, nascono gli One Direction", fatto: "I cinque ragazzi si erano presentati ai provini ognuno come solista." },
+    { anno: 2010, titolo: "Don Omar e Lucenzo pubblicano «Danza Kuduro»", fatto: "Il brano è l'adattamento di una canzone di Lucenzo, «Vem Dançar Kuduro»." },
+    { anno: 2011, titolo: "Michel Teló pubblica la sua versione di «Ai se eu te pego»", fatto: "La canzone ha girato il mondo anche grazie a Cristiano Ronaldo, che ne ha ballato le mosse." },
+    { anno: 2012, titolo: "Loreen vince l'Eurovision con «Euphoria»", fatto: "In gara per la Svezia a Baku, raccoglie ben 372 punti." },
+    { anno: 2014, titolo: "Mark Ronson e Bruno Mars pubblicano «Uptown Funk»", fatto: "È il singolo che lancia «Uptown Special», il disco di Ronson." },
+    { anno: 2016, titolo: "I Pooh danno l'addio con l'ultimo concerto in cinque", fatto: "Si tiene a Casalecchio di Reno, con Riccardo Fogli tornato nel gruppo, e va in diretta nei cinema." },
+    { anno: 2017, titolo: "Ed Sheeran pubblica il singolo «Shape of You»", fatto: "L'aveva scritta pensando che potesse cantarla Rihanna." },
+    { anno: 2019, titolo: "The Weeknd pubblica il singolo «Blinding Lights»", fatto: "È arrivato in cima alle classifiche in oltre 30 Paesi." },
+    { anno: 2020, titolo: "L'Eurovision viene annullato per la prima volta", fatto: "Al posto della gara va in onda uno spettacolo senza classifica con le canzoni scelte." },
+    { anno: 2021, titolo: "I Daft Punk annunciano che si separano", fatto: "L'addio arriva con un video su YouTube intitolato «Epilogue», senza spiegare il perché." }
   ]
 });
