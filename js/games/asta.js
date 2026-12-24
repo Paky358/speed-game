@@ -2603,10 +2603,16 @@
     quota.B = n - quota.A - quota.C;
     if (quota.B < 0) { quota.B = 0; quota.A = Math.min(quota.A, n); quota.C = n - quota.A; }
 
+    // (24 dic 2026) gli oggetti simili di un round (la stessa «f»: tre capanne, due zattere) non escono insieme, finché ce ne sono altri
+    var usate = {};
+    function prossima(lista) {
+      for (var k = 0; k < lista.length; k++) if (!lista[k].f || !usate[lista[k].f]) break;
+      var c = lista.splice(k < lista.length ? k : 0, 1)[0]; if (c.f) usate[c.f] = 1; return c;
+    }
     var scelte = [];
     ["A", "B", "C"].forEach(function (t) {
       for (var i = 0; i < quota[t] && pool[t].length; i++) {
-        var c = pool[t].shift();
+        var c = prossima(pool[t]);
         scelte.push({ nome: c.nome, emoji: c.emoji, tier: t });
       }
     });
@@ -2614,7 +2620,7 @@
     var giro = 0;
     while (scelte.length < n && giro < 60) {
       var t2 = ["B", "C", "A"][giro % 3];
-      if (pool[t2].length) { var c2 = pool[t2].shift(); scelte.push({ nome: c2.nome, emoji: c2.emoji, tier: t2 }); }
+      if (pool[t2].length) { var c2 = prossima(pool[t2]); scelte.push({ nome: c2.nome, emoji: c2.emoji, tier: t2 }); }
       giro++;
     }
     segnaVisti(temaId, scelte.map(function (c) { return c.nome; }));
