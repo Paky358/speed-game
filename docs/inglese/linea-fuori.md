@@ -1,0 +1,850 @@
+# La Linea del Tempo in inglese: le carte lasciate fuori
+
+Restano tutte nel gioco italiano. Fatto il 24 dic 2026.
+
+## storia (13)
+- 1946 · Nasce la Repubblica Italiana — referendum istituzionale italiano
+- 1948 · Entra in vigore la Costituzione italiana — Costituzione italiana
+- 1978 · Le Brigate Rosse rapiscono Aldo Moro — rapimento di Aldo Moro, vicenda italiana
+- 1992 · La strage di Capaci uccide Giovanni Falcone — strage di Capaci, vicenda italiana
+- 1176 · La Lega Lombarda sconfigge Barbarossa a Legnano — battaglia di Legnano, storia italiana poco nota fuori
+- 1224 · Federico II fonda l'Università di Napoli — Università di Napoli, poco nota fuori
+- 1870 · I bersaglieri entrano a Roma da Porta Pia — presa di Porta Pia, storia italiana poco nota fuori
+- 1797 · A Reggio Emilia nasce il tricolore verde, bianco e rosso — nascita del tricolore, cosa italiana
+- 1847 · Goffredo Mameli scrive «Il Canto degli Italiani» — inno italiano
+- 1865 · Firenze diventa la capitale d'Italia — Firenze capitale, storia italiana
+- 1915 · L'Italia entra nella Prima guerra mondiale — entrata in guerra dell'Italia
+- 1946 · Le donne italiane votano per la prima volta — primo voto delle donne italiane
+- 1992 · Comincia l'inchiesta Mani Pulite con l'arresto di Mario Chiesa — inchiesta Mani Pulite, vicenda italiana
+
+## invenzioni (4)
+- 1826 · Niépce scatta la prima fotografia della storia — ferma: in attesa del proprietario
+- 1975 · L'Altair 8800 viene presentato agli appassionati di elettronica — ferma: in attesa del proprietario
+- 1986 · L'Italia si collega per la prima volta a Internet, da Pisa — fatto solo italiano (primo collegamento dell'Italia a Internet)
+- 2014 · Samantha Cristoforetti diventa la prima donna italiana nello spazio — fatto solo italiano (prima astronauta donna italiana)
+
+## cinema (39)
+- 1911 · Debutta il film muto italiano «L'inferno» — film muto italiano poco noto fuori d'Italia
+- 1975 · Debutta il primo film «Fantozzi» — personaggio comico italiano (Fantozzi)
+- 2011 · Debutta «Che bella giornata» — film comico italiano (Checco Zalone)
+- 2016 · Debutta «Quo vado?» — film comico italiano (Checco Zalone)
+- 1956 · Debutta «Totò, Peppino e la... malafemmina» — film italiano con Totò
+- 1958 · Debutta «I soliti ignoti» di Mario Monicelli — commedia italiana nota quasi solo in Italia
+- 1962 · Debutta «Il sorpasso» di Dino Risi — film italiano di Dino Risi poco noto al grande pubblico
+- 1975 · Debutta il primo «Amici miei» — commedia italiana (Amici miei)
+- 1976 · Debutta il primo «Febbre da cavallo» con Gigi Proietti — film comico italiano con Gigi Proietti
+- 1980 · Debutta «Un sacco bello», il primo film di Carlo Verdone — film italiano di Carlo Verdone
+- 1981 · Debutta «Ricomincio da tre» di Massimo Troisi — film italiano di Massimo Troisi
+- 1981 · Debutta «Il marchese del Grillo» con Alberto Sordi — commedia italiana con Alberto Sordi
+- 1983 · Debutta il primo «Vacanze di Natale» — commedia natalizia solo italiana
+- 1984 · Debutta «Non ci resta che piangere» con Benigni e Troisi — commedia italiana con Benigni e Troisi
+- 1991 · Debutta «Johnny Stecchino» di Roberto Benigni — commedia italiana di Benigni
+- 1992 · Debutta «Io speriamo che me la cavo» con Paolo Villaggio — film italiano con Paolo Villaggio
+- 1996 · Debutta «Il ciclone» di Leonardo Pieraccioni — commedia italiana di Pieraccioni
+- 1997 · Debutta «Tre uomini e una gamba» con Aldo, Giovanni e Giacomo — commedia di Aldo, Giovanni e Giacomo
+- 2000 · Debutta «Chiedimi se sono felice» con Aldo, Giovanni e Giacomo — commedia di Aldo, Giovanni e Giacomo
+- 2004 · Debutta il film «Tre metri sopra il cielo» con Riccardo Scamarcio — film italiano per adolescenti
+- 2006 · Debutta «Notte prima degli esami» — film italiano sulla maturità
+- 2010 · Debutta «Benvenuti al Sud» con Claudio Bisio — commedia italiana con Claudio Bisio
+- 2016 · Debutta «Perfetti sconosciuti» di Paolo Genovese — film italiano di Paolo Genovese, noto fuori soprattutto per i rifacimenti
+- 2020 · Debutta «Tolo Tolo» di Checco Zalone — film di Checco Zalone
+- 2023 · Debutta «C'è ancora domani» di Paola Cortellesi — film italiano di Paola Cortellesi
+- 1954 · Alberto Sordi mangia i maccheroni in «Un americano a Roma» — scena di un film italiano con Alberto Sordi
+- 1990 · Paolo Villaggio torna in «Fantozzi alla riscossa» — film di Fantozzi
+- 1995 · Esce al cinema «Viaggi di nozze» di Carlo Verdone — commedia italiana di Carlo Verdone
+- 1997 · Esce «Fuochi d'artificio» di Leonardo Pieraccioni — commedia italiana di Pieraccioni
+- 1998 · Esce il cartone italiano «La gabbianella e il gatto» — cartone italiano
+- 2001 · Esce al cinema «L'ultimo bacio» di Gabriele Muccino — film italiano di Muccino
+- 2002 · Esce «La leggenda di Al, John e Jack» — film di Aldo, Giovanni e Giacomo
+- 2003 · Esce al cinema «La meglio gioventù» — film italiano noto soprattutto ai cinefili
+- 2007 · Esce al cinema «Ho voglia di te», il film dei lucchetti a Ponte Milvio — film italiano (i lucchetti di Ponte Milvio)
+- 2008 · Esce al cinema «Scusa ma ti chiamo amore» con Raoul Bova — film italiano di Federico Moccia
+- 2009 · Checco Zalone debutta al cinema con «Cado dalle nubi» — film di Checco Zalone
+- 2011 · Esce al cinema «Immaturi», col gruppo di amici che rifà la maturità — commedia italiana sulla maturità
+- 2013 · Esce al cinema «Sole a catinelle» di Checco Zalone — film di Checco Zalone
+- 2025 · Esce a Natale «Buen Camino» con Checco Zalone — film di Checco Zalone
+
+## tv (106)
+- 1955 · Mike Bongiorno conduce la prima puntata di «Lascia o raddoppia?» — quiz della TV italiana
+- 1957 · Va in onda il primo «Carosello» — contenitore pubblicitario della TV italiana
+- 1963 · Calimero compare per la prima volta in TV — personaggio di Carosello, noto soprattutto in Italia
+- 1970 · Debutta il quiz «Rischiatutto» — quiz della TV italiana
+- 1976 · Debutta «Domenica In» — programma di Rai 1
+- 1977 · «Carosello» va in onda per l'ultima volta — contenitore pubblicitario della TV italiana
+- 1979 · Debutta il varietà «Fantastico» — varietà di Rai 1
+- 1980 · Nasce Canale 5 — televisione italiana
+- 1981 · Piero Angela porta in TV «Quark» — programma di divulgazione italiano
+- 1983 · Debutta «Pronto, Raffaella?» — programma italiano
+- 1984 · Va in onda la prima stagione della «Piovra» — sceneggiato italiano
+- 1988 · Debutta «Striscia la notizia» — programma italiano
+- 1990 · Debutta «Paperissima» — programma italiano
+- 1991 · Debutta «Non è la Rai» — programma italiano
+- 1995 · Debutta «Superquark» — programma italiano
+- 1996 · Va in onda la prima puntata di «Un posto al sole» — soap italiana
+- 1996 · Debutta «Uomini e donne» — programma italiano
+- 1997 · Debutta «Le Iene» — programma italiano
+- 1998 · Debutta «Un medico in famiglia» — serie italiana
+- 1999 · Va in onda il primo episodio del «Commissario Montalbano» — serie italiana
+- 2000 · Il «Grande Fratello» arriva in Italia — edizione italiana del Grande Fratello
+- 2000 · Debutta «Chi vuol essere miliardario?» con Gerry Scotti — edizione italiana del quiz
+- 2000 · Debutta «Don Matteo» — serie italiana
+- 2000 · Debutta «C'è posta per te» — programma italiano
+- 2001 · Debutta il talent che diventerà «Amici» — talent italiano
+- 2002 · Debutta il quiz «L'eredità» — quiz italiano
+- 2003 · Debutta «Affari tuoi» — edizione italiana dei pacchi
+- 2006 · Debutta «I Cesaroni» — serie italiana
+- 2007 · Debutta la serie «Boris» — serie italiana
+- 2008 · X Factor arriva in Italia — edizione italiana di X Factor
+- 2009 · Muore Mike Bongiorno — conduttore italiano
+- 2011 · Debutta il quiz «Avanti un altro!» — quiz italiano
+- 2011 · MasterChef arriva in Italia — edizione italiana di MasterChef
+- 2015 · Netflix arriva in Italia — arrivo di Netflix in Italia
+- 2020 · Debutta la serie «Mare fuori» — serie italiana
+- 2021 · Muore Raffaella Carrà — artista della TV italiana
+- 2022 · Muore Piero Angela — divulgatore italiano
+- 1959 · Topo Gigio compare per la prima volta in TV — ferma: in attesa del proprietario
+- 1961 · Nasce il secondo canale della Rai — televisione italiana
+- 1977 · La Rai comincia a trasmettere a colori — ferma: in attesa del proprietario
+- 1977 · Debutta «Portobello» con Enzo Tortora — programma italiano
+- 1979 · Nasce Rai 3 — rete italiana
+- 1982 · Debutta il «Maurizio Costanzo Show» — talk show italiano
+- 1982 · Debutta «Il pranzo è servito» con Corrado — quiz italiano
+- 1983 · Debutta «Drive In» — varietà italiano
+- 1983 · Debutta «Ok, il prezzo è giusto!» — edizione italiana del gioco dei prezzi
+- 1985 · Debutta «Quelli della notte» di Renzo Arbore — programma italiano
+- 1987 · Debutta «Indietro tutta!» di Renzo Arbore — programma italiano
+- 1998 · Debutta «Ciao Darwin» con Paolo Bonolis — programma italiano
+- 2003 · Debutta «L'isola dei famosi» — edizione italiana del reality
+- 2005 · Debutta «Ballando con le stelle» — edizione italiana dello show di ballo
+- 2012 · Debutta «Pechino Express» — edizione italiana del programma
+- 2017 · Debutta «Il Collegio» — edizione italiana del programma
+- 1978 · Goldrake arriva sulla TV italiana — arrivo di Goldrake sulla TV italiana
+- 1975 · Debutta in Giappone «Jeeg robot d'acciaio» — robot giapponese famoso soprattutto in Italia
+- 1983 · Debutta in Giappone il cartone che in Italia sarà «Kiss Me Licia» — titolo e successo legati all'Italia
+- 1960 · Il maestro Alberto Manzi comincia «Non è mai troppo tardi» — programma educativo della TV italiana
+- 1961 · Debutta il varietà «Studio Uno» — varietà italiano
+- 1976 · Va in onda lo sceneggiato «Sandokan» con Kabir Bedi — sceneggiato italiano
+- 1982 · Nasce Italia 1 — rete italiana
+- 1989 · Mike Bongiorno porta «La ruota della fortuna» su Canale 5 — edizione italiana della Ruota della fortuna
+- 1990 · Debutta «Mai dire Gol» della Gialappa's Band — programma italiano
+- 1992 · Va in onda il primo Tg5 — telegiornale italiano
+- 1992 · Debutta «Scherzi a parte» — programma italiano
+- 1995 · Debutta «Carràmba! Che sorpresa» con Raffaella Carrà — programma italiano
+- 1996 · Debutta «Porta a Porta» con Bruno Vespa — talk show politico italiano
+- 1997 · Nasce MTV Italia — versione italiana di MTV
+- 1999 · Debutta «Passaparola» con Gerry Scotti — quiz italiano
+- 2001 · Nasce La7 — rete italiana
+- 2003 · Nasce Sky Italia — pay TV italiana
+- 2003 · Debutta «Che tempo che fa» con Fabio Fazio — programma italiano
+- 2005 · Debutta «RIS - Delitti imperfetti» — serie italiana
+- 2008 · Debutta la serie «Romanzo criminale» — serie italiana
+- 2012 · Debutta «Tale e quale show» con Carlo Conti — programma italiano
+- 2014 · Debutta «Braccialetti rossi» — serie italiana
+- 2015 · Debutta «Alessandro Borghese - 4 ristoranti» — programma italiano
+- 2018 · Debutta «Skam Italia» — versione italiana di Skam
+- 2020 · Disney+ arriva in Italia — arrivo di Disney+ in Italia
+- 2021 · Debutta «LOL - Chi ride è fuori» — edizione italiana di LOL
+- 2021 · Debutta «Strappare lungo i bordi» di Zerocalcare — serie animata italiana
+- 2022 · Fiorello comincia «Viva Rai2!» dal glass di via Asiago — programma italiano
+- 2024 · Gerry Scotti riporta in TV «La ruota della fortuna» — ritorno del quiz sulla TV italiana
+- 2024 · Stefano De Martino diventa il conduttore di «Affari tuoi» — conduttore italiano
+- 1953 · La Rai manda in onda «La Domenica Sportiva» per la prima volta — programma sportivo italiano
+- 1970 · Va in onda per la prima volta «90º minuto» — programma sportivo italiano
+- 1985 · Su Canale 5 debutta «Forum» — programma italiano
+- 1989 · Debutta su Rai 3 «Blob» — programma italiano
+- 1989 · Debutta su Rai 3 «Chi l'ha visto?» — programma italiano
+- 1990 · Debutta su Rai 2 «I fatti vostri» — programma italiano
+- 1990 · La Rai manda in onda «L'albero azzurro» — programma italiano per bambini
+- 1993 · Debutta «Quelli che il calcio» con Fabio Fazio — programma italiano
+- 1997 · Debutta «Sarabanda», il quiz musicale di Enrico Papi — quiz italiano
+- 1999 · Su MTV Italia debutta «TRL», con i fan sotto le finestre — versione italiana di TRL
+- 1999 · Su Rai 3 debutta «La Melevisione» — programma italiano per bambini
+- 2000 · Debutta «La prova del cuoco» con Antonella Clerici — programma di cucina italiano
+- 2000 · Debutta la serie «Distretto di polizia» — serie italiana
+- 2001 · Debutta la soap italiana «CentoVetrine» — soap italiana
+- 2003 · Debutta la fiction «Elisa di Rivombrosa» — fiction italiana
+- 2003 · Debutta su Italia 1 la sitcom «Camera Café» — versione italiana della sitcom
+- 2007 · Debutta il quiz estivo «Reazione a catena» — quiz italiano
+- 2013 · «Bake Off Italia» apre per la prima volta il tendone dei pasticcieri — edizione italiana di Bake Off
+- 2014 · Debutta «Il boss delle cerimonie» — programma italiano
+- 2015 · Gerry Scotti apre le prime botole di «Caduta libera» — quiz italiano
+- 2020 · Debutta in Italia «Il cantante mascherato» — edizione italiana del Cantante mascherato
+- 2020 · Debutta la serie «Doc - Nelle tue mani» con Luca Argentero — serie italiana
+- 1954 · Iniziano le trasmissioni della TV italiana — inizio della TV italiana
+
+## calcio (35)
+- 1985 · Una tragedia funesta colpisce una finale di Coppa dei Campioni — ferma: in attesa del proprietario
+- 1898 · Si disputa il primo campionato italiano di calcio — primo campionato italiano
+- 1893 · Viene fondato il Genoa Cricket and Athletic Club — fondazione del Genoa, nota quasi solo in Italia
+- 1900 · Viene fondata la Lazio — fondazione della Lazio, nel dubbio
+- 1906 · Viene fondato il Torino — fondazione del Torino, nota quasi solo in Italia
+- 1910 · La Nazionale italiana disputa la sua prima partita — prima partita della Nazionale italiana
+- 1929 · Comincia la prima Serie A a girone unico — prima Serie A a girone unico
+- 1942 · La Roma conquista il suo primo scudetto — primo scudetto della Roma
+- 1946 · Viene fondata la Sampdoria — fondazione della Sampdoria
+- 1951 · Il Milan torna campione d'Italia col trio svedese Gre-No-Li — scudetto del Milan
+- 1958 · La Juventus conquista il decimo scudetto e la prima stella — decimo scudetto e stella della Juventus
+- 1964 · Il Bologna vince lo spareggio scudetto contro l'Inter — spareggio scudetto Bologna-Inter
+- 1974 · La Lazio conquista il suo primo scudetto — primo scudetto della Lazio
+- 1976 · Il Torino torna a vincere lo scudetto dopo Superga — scudetto del Torino
+- 1983 · La Roma conquista il secondo scudetto — secondo scudetto della Roma
+- 1985 · Il Verona conquista il suo primo scudetto — scudetto del Verona
+- 1989 · L'Inter di Trapattoni conquista lo scudetto dei record — scudetto dei record dell'Inter
+- 1991 · La Sampdoria conquista il suo primo scudetto — scudetto della Sampdoria
+- 2000 · La Lazio conquista il secondo scudetto — secondo scudetto della Lazio
+- 2001 · La Roma conquista il terzo scudetto — terzo scudetto della Roma
+- 1922 · Si gioca la prima Coppa Italia — prima Coppa Italia
+- 1947 · Il Grande Torino dà alla Nazionale dieci giocatori su undici — dieci del Torino in Nazionale, nota quasi solo in Italia
+- 1947 · In Inghilterra si vendono le prime scatole del Subbuteo — ferma: in attesa del proprietario
+- 1970 · Il Cagliari di Gigi Riva vince il suo unico scudetto — scudetto del Cagliari
+- 1980 · Il Milan finisce in Serie B per lo scandalo del Totonero — scandalo del Totonero
+- 1994 · In Serie A la vittoria comincia a valere tre punti invece di due — tre punti a vittoria in Serie A, solo italiano
+- 2002 · L'Inter perde lo scudetto all'ultima giornata: è il «5 maggio» — il 5 maggio dell'Inter
+- 2017 · In Serie A arriva il VAR — arrivo del VAR in Serie A
+- 2022 · Il calcio femminile in Italia diventa professionistico — professionismo del calcio femminile in Italia
+- 2022 · Una donna arbitra per la prima volta una partita di Serie A maschile — prima arbitra in Serie A
+- 2024 · L'Inter vince lo scudetto della seconda stella nel derby col Milan — seconda stella dell'Inter
+- 1953 · A Roma viene inaugurato lo Stadio Olimpico — inaugurazione dello Stadio Olimpico, nel dubbio
+- 1982 · Zoff, Bearzot, Causio e Pertini giocano a scopone in aereo — partita a scopone con Pertini
+- 2019 · L'Italia femminile arriva ai quarti del Mondiale in Francia — Italia femminile ai quarti del Mondiale
+- 2025 · Il Bologna vince la Coppa Italia battendo il Milan — Coppa Italia del Bologna
+
+## sport (62)
+- 1965 · Felice Gimondi vince il Tour de France — ciclismo, vittoria nota soprattutto in Italia
+- 1967 · Nino Benvenuti diventa campione del mondo dei medi — pugilato, ricordo soprattutto italiano
+- 1976 · Adriano Panatta vince il Roland Garros — tennis, impresa ricordata soprattutto in Italia
+- 1980 · Sara Simeoni vince l'oro olimpico nel salto in alto — atleta nota soprattutto in Italia
+- 1992 · Il Moro di Venezia arriva in finale di America's Cup — barca italiana, fatto solo italiano
+- 1998 · Deborah Compagnoni vince il suo terzo oro olimpico — sciatrice nota soprattutto in Italia
+- 2000 · Luna Rossa arriva per la prima volta alla finale di America's Cup — barca italiana, seguito soprattutto in Italia
+- 2008 · Federica Pellegrini vince l'oro olimpico nei 200 stile libero — nuotatrice nota soprattutto in Italia
+- 2021 · Matteo Berrettini gioca la finale di Wimbledon — primato italiano a Wimbledon
+- 1990 · La «generazione di fenomeni» vince il Mondiale di pallavolo — pallavolo italiana
+- 2010 · Francesca Schiavone vince il Roland Garros — primato italiano al Roland Garros
+- 2024 · La nazionale italiana di pallavolo femminile vince l'oro olimpico — pallavolo italiana
+- 1920 · Nedo Nadi vince cinque ori di scherma nelle stesse Olimpiadi — schermidore noto soprattutto in Italia
+- 1924 · Ottavio Bottecchia è il primo italiano a vincere il Tour de France — primato italiano al Tour
+- 1930 · Il Giro d'Italia paga Alfredo Binda per non partecipare — ciclista noto soprattutto in Italia
+- 1936 · Ondina Valla è la prima italiana a vincere un oro olimpico — primato olimpico italiano
+- 1959 · Nicola Pietrangeli vince il suo primo Roland Garros — tennista noto soprattutto in Italia
+- 1974 · Sci: cinque italiani ai primi cinque posti in Coppa del Mondo — sci italiano
+- 1982 · Saronni vince il Mondiale di ciclismo con la «fucilata di Goodwood» — ciclismo, episodio ricordato soprattutto in Italia
+- 1983 · L'Italia del basket maschile vince il suo primo Europeo — basket italiano
+- 1988 · Gelindo Bordin vince la maratona olimpica — maratoneta noto soprattutto in Italia
+- 2000 · Domenico Fioravanti vince il primo oro olimpico del nuoto italiano — nuoto italiano
+- 2002 · La pallavolo femminile italiana vince il suo primo Mondiale — pallavolo italiana
+- 2004 · Stefano Baldini vince la maratona olimpica ad Atene — maratoneta noto soprattutto in Italia
+- 2012 · Carolina Kostner vince il Mondiale di pattinaggio artistico — pattinatrice nota soprattutto in Italia
+- 2014 · Marco Belinelli vince l'NBA con i San Antonio Spurs — primato italiano in NBA
+- 2016 · Gregorio Paltrinieri vince l'oro olimpico nei 1.500 stile libero — nuoto italiano
+- 2018 · Sofia Goggia vince l'oro olimpico nella discesa libera — primato olimpico italiano nello sci
+- 2018 · Francesco Molinari vince l'Open Championship di golf — golf, primato italiano
+- 2020 · Federica Brignone vince per la prima volta la Coppa del Mondo generale di sci — primato italiano nello sci
+- 2022 · La pallavolo maschile italiana vince il suo quarto Mondiale — pallavolo italiana
+- 2025 · Jasmine Paolini vince gli Internazionali d'Italia in singolare — torneo di Roma vinto da un'italiana
+- 1973 · Novella Calligaris vince il Mondiale degli 800 stile libero — nuotatrice nota soprattutto in Italia
+- 1976 · L'Italia del tennis vince la sua prima Coppa Davis — tennis italiano
+- 1981 · Marco Lucchinelli vince il Mondiale della classe 500 — pilota noto soprattutto in Italia
+- 1992 · Il Settebello vince l'oro olimpico della pallanuoto a Barcellona — pallanuoto italiana
+- 1992 · Deborah Compagnoni vince il suo primo oro olimpico — sciatrice nota soprattutto in Italia
+- 1994 · La staffetta azzurra del fondo batte la Norvegia a Lillehammer — staffetta italiana di fondo
+- 1996 · Jury Chechi vince l'oro olimpico agli anelli — ginnasta noto soprattutto in Italia
+- 1999 · L'Italbasket di Tanjević vince l'Europeo in Francia — basket italiano
+- 2000 · Massimiliano Rosolino vince l'oro olimpico nel nuoto — nuotatore noto soprattutto in Italia
+- 2000 · Josefa Idem vince l'oro olimpico nella canoa — canoista nota soprattutto in Italia
+- 2004 · L'Italbasket conquista l'argento olimpico — basket italiano
+- 2004 · Il Setterosa vince l'oro olimpico della pallanuoto — pallanuoto italiana
+- 2004 · Aldo Montano vince l'oro olimpico nella sciabola — schermidore noto soprattutto in Italia
+- 2004 · Igor Cassina vince l'oro olimpico alla sbarra — ginnasta noto soprattutto in Italia
+- 2006 · Vanessa Ferrari diventa campionessa del mondo di ginnastica — ginnasta nota soprattutto in Italia
+- 2006 · Enrico Fabris vince due ori nel pattinaggio di velocità a Torino — pattinatore noto soprattutto in Italia
+- 2008 · Valentina Vezzali vince il terzo oro olimpico individuale di fila — schermitrice nota soprattutto in Italia
+- 2012 · Sara Errani arriva in finale al Roland Garros in singolare — tennista nota soprattutto in Italia
+- 2015 · Tania Cagnotto vince il Mondiale dei tuffi — tuffatrice nota soprattutto in Italia
+- 2019 · Dorothea Wierer vince la sua prima Coppa del Mondo generale di biathlon — biatleta nota soprattutto in Italia
+- 2021 · Le ATP Finals di tennis si giocano per la prima volta a Torino — evento ospitato in Italia
+- 2021 · Sonny Colbrelli vince la Parigi-Roubaix coperto di fango — ciclista noto soprattutto in Italia
+- 2023 · Gianmarco Tamberi vince il Mondiale all'aperto di salto in alto — titolo di Tamberi, seguito soprattutto in Italia
+- 2024 · Lorenzo Musetti vince il bronzo olimpico nel tennis — bronzo italiano nel tennis
+- 2024 · Errani e Paolini vincono l'oro olimpico nel doppio di tennis — oro italiano nel doppio di tennis
+- 2025 · Mattia Furlani vince il Mondiale di salto in lungo — saltatore noto soprattutto in Italia
+- 2025 · L'Italia del volley vince i Mondiali sia maschili sia femminili — pallavolo italiana
+- 2026 · Federica Brignone vince due ori olimpici dopo un grave infortunio — sciatrice nota soprattutto in Italia
+- 2026 · Francesca Lollobrigida vince due ori nel pattinaggio di velocità — pattinatrice nota soprattutto in Italia
+- 2026 · Arianna Fontana batte il record italiano di medaglie olimpiche — record italiano di medaglie
+
+## giochi (3)
+- 1984 · Un ricercatore russo inventa «Tetris» — ferma: in attesa del proprietario
+- 1982 · Esce «Ms. Pac-Man», la signora Pac-Man col fiocco — ferma: in attesa del proprietario
+- 1999 · In Italia arrivano i giochi «Pokémon Rosso e Blu» — è l'arrivo di Pokémon in Italia, vale solo per l'Italia
+
+## italia (110)
+- 1891 · Pellegrino Artusi pubblica il suo famoso libro di cucina — poco noto
+- 1975 · Nasce il marchio Mulino Bianco — ferma: in attesa del proprietario
+- 1827 · A Sansepolcro nasce il pastificio Buitoni — poco noto
+- 1882 · Nasce il caseificio Galbani — poco noto
+- 1894 · Domenico Melegatti brevetta il pandoro — poco noto
+- 1919 · Angelo Motta apre il suo laboratorio di panettoni — apertura locale
+- 1982 · Escono i Ferrero Rocher — ferma: in attesa del proprietario
+- 1985 · A Bolzano apre il primo McDonald's d'Italia — apertura locale
+- 1955 · Esce la Fiat 600 — modello locale
+- 1964 · L'Autostrada del Sole collega Milano a Napoli — poco noto
+- 1967 · La Piaggio fa uscire il motorino «Ciao» — modello locale
+- 1983 · Esce la Fiat Uno — modello locale
+- 1936 · Esce la Fiat 500 «Topolino» — modello locale
+- 1955 · Apre la metropolitana di Roma — poco noto
+- 1964 · Apre la metropolitana di Milano — poco noto
+- 1993 · Esce la Fiat Punto — modello locale
+- 2009 · Il Frecciarossa comincia a fare Milano-Roma in meno di tre ore — poco noto
+- 2012 · Parte il primo treno Italo — poco noto
+- 1951 · A Firenze si tiene la prima sfilata di moda italiana — poco noto
+- 1959 · Valentino apre la sua casa di moda a Roma — ferma: in attesa del proprietario
+- 1986 · Nasce Calzedonia — poco noto
+- 1876 · Esce il primo numero del Corriere della Sera — stampa italiana
+- 1896 · Esce il primo numero della Gazzetta dello Sport — stampa italiana
+- 1932 · Esce il primo numero della Settimana Enigmistica — stampa italiana
+- 1946 · Si gioca la prima schedina del Totocalcio — poco noto
+- 1948 · Esce il primo fumetto di Tex Willer — stampa italiana
+- 1949 · Esce il primo «Topolino» in formato libretto — poco noto
+- 1962 · Esce il primo fumetto di Diabolik — stampa italiana
+- 1976 · Esce il primo numero del quotidiano «la Repubblica» — stampa italiana
+- 1986 · Esce il primo fumetto di Dylan Dog — stampa italiana
+- 1994 · Arrivano i biglietti del Gratta e Vinci — poco noto
+- 1997 · Si gioca la prima estrazione del SuperEnalotto — poco noto
+- 1908 · Esce il primo Corriere dei Piccoli — poco noto
+- 1961 · Esce il primo fumetto di Zagor — stampa italiana
+- 1950 · Olivetti presenta la macchina da scrivere Lettera 22 — poco noto
+- 1957 · Apre a Milano il primo supermercato italiano — solo Italia
+- 1970 · In Italia arriva la legge sul divorzio — poco noto
+- 1973 · Arrivano le domeniche a piedi — poco noto
+- 2003 · Arriva la patente a punti — poco noto
+- 2005 · Diventa vietato fumare nei bar e nei ristoranti — poco noto
+- 1966 · In Italia l'ora legale diventa una regola fissa — poco noto
+- 1967 · Arriva il CAP, il codice postale — poco noto
+- 1978 · Nasce il Servizio sanitario nazionale — poco noto
+- 1989 · Scatta l'obbligo di allacciare la cintura sui sedili davanti — poco noto
+- 1989 · Apre il primo IKEA in Italia — solo Italia
+- 2000 · Il casco diventa obbligatorio anche per i maggiorenni in motorino — poco noto
+- 2005 · Finisce il servizio militare obbligatorio — poco noto
+- 1889 · A Torino viene finita la Mole Antonelliana — poco noto
+- 1960 · A Milano viene finito il grattacielo Pirelli — ferma: in attesa del proprietario
+- 1936 · A Milano apre la rosticceria che diventerà le patatine San Carlo — apertura locale
+- 1959 · Apre il primo Autogrill «a ponte» sopra l'autostrada — poco noto
+- 1962 · Giovanni Rana apre il Pastificio Rana — ferma: in attesa del proprietario
+- 1965 · L'aperitivo analcolico di Crodo prende il nome «Crodino» — poco noto
+- 1967 · A Verona si tiene la prima fiera del vino che diventerà il Vinitaly — poco noto
+- 1968 · La Ferrero lancia il Pocket Coffee — poco noto
+- 1972 · La Ferrero lancia l'Estathé — poco noto
+- 1983 · Mulino Bianco fa uscire i biscotti Pan di Stelle — poco noto
+- 1994 · A Perugia si tiene la prima festa del cioccolato che diventerà Eurochocolate — poco noto
+- 1971 · Esce la Fiat 127 — modello locale
+- 1988 · Il Pendolino comincia a portare passeggeri tra Roma e Milano — poco noto
+- 1994 · Arrivano le targhe «AA 000 AA» uguali in tutta Italia — poco noto
+- 1924 · Va in onda la prima trasmissione radio italiana — poco noto
+- 1974 · Lupo Alberto debutta sul Corriere dei Ragazzi — poco noto
+- 1982 · Esce il primo albo di Martin Mystère — stampa italiana
+- 1982 · Claudio Cecchetto fonda Radio Deejay — poco noto
+- 1991 · Esce il primo albo di Nathan Never — stampa italiana
+- 1983 · Nasce il Bancomat, per prelevare contanti in tutte le banche — poco noto
+- 1998 · Diventa obbligatorio fare il prefisso anche per le telefonate in città — poco noto
+- 2001 · Il 2 giugno torna a essere un giorno di festa — poco noto
+- 2011 · Nei negozi spariscono i sacchetti di plastica non biodegradabili — poco noto
+- 2017 · L'Inno di Mameli diventa per legge l'inno ufficiale d'Italia — poco noto
+- 2018 · I sacchetti per frutta e verdura al supermercato diventano a pagamento — poco noto
+- 1971 · Si tiene il primo Giffoni Film Festival — poco noto
+- 1975 · Sul lago di Garda apre Gardaland — parco italiano
+- 1992 · Apre l'Acquario di Genova — poco noto
+- 1998 · A Melpignano si balla la prima Notte della Taranta — poco noto
+- 2004 · Riapre il Teatro alla Scala dopo i lavori di restauro — apertura locale
+- 1839 · Parte il primo treno italiano, da Napoli a Portici — solo Italia
+- 1894 · A Milano nasce il Touring Club — poco noto
+- 1906 · Milano ospita una grande Esposizione internazionale — poco noto
+- 1917 · A Milano i grandi magazzini prendono il nome «La Rinascente» — poco noto
+- 1933 · Il transatlantico «Rex» vince il Nastro Azzurro — poco noto
+- 1962 · Il Parlamento approva la scuola media unica — poco noto
+- 1962 · Nasce in Italia il bambolotto Cicciobello — solo Italia
+- 1964 · Apre il traforo del Gran San Bernardo — poco noto
+- 1969 · Cambia la maturità: due scritti e un colloquio — poco noto
+- 1970 · Apre a Rimini il parco «Italia in Miniatura» — parco italiano
+- 1979 · Arriva il primo sito italiano nel patrimonio UNESCO — solo Italia
+- 1982 · Esce la moneta da 500 lire in due metalli — poco noto
+- 1984 · Si apre al traffico il traforo autostradale del Gran Sasso — apertura locale
+- 1986 · Il casco diventa obbligatorio per i minorenni in motorino — poco noto
+- 1987 · A Riccione apre il parco acquatico Aquafan — parco italiano
+- 1988 · Esce la Fiat Tipo — modello locale
+- 1992 · Vicino a Ravenna apre il parco divertimenti Mirabilandia — parco italiano
+- 1997 · La Banca d'Italia emette la banconota da 500.000 lire — poco noto
+- 2002 · A Milano apre il primo negozio Zara italiano — solo Italia
+- 2003 · A Torino apre la prima gelateria Grom — apertura locale
+- 2006 · A Torino si inaugura la metropolitana — apertura locale
+- 2007 · A Roma apre il primo Apple Store italiano — solo Italia
+- 2008 · A Venezia apre il ponte di Calatrava sul Canal Grande — apertura locale
+- 2010 · Amazon apre il suo sito italiano — solo Italia
+- 2011 · Vicino a Roma apre il parco Rainbow MagicLand — parco italiano
+- 2011 · A Gardaland apre la montagna russa «Raptor» — parco italiano
+- 2014 · A Roma apre il primo KFC italiano — solo Italia
+- 2015 · A Gardaland debutta «Oblivion», con la picchiata nel buco nero — parco italiano
+- 2018 · Arriva in Italia l'operatore telefonico Iliad — solo Italia
+- 2019 · A Milano apre il primo negozio Uniqlo italiano — solo Italia
+- 2019 · Escono in Italia i Nutella Biscuits — solo Italia
+- 2019 · Matera è la Capitale europea della cultura — poco noto
+- 2022 · La metro M4 di Milano apre il primo tratto da Linate — apertura locale
+
+## musica (222)
+- 1955 · Il Festival di Sanremo va per la prima volta in televisione — Sanremo locale
+- 1964 · Gigliola Cinquetti vince Sanremo con «Non ho l'età» — Sanremo locale
+- 1966 · Celentano porta a Sanremo «Il ragazzo della via Gluck» — Sanremo locale
+- 1967 · Luigi Tenco muore durante il Festival di Sanremo — Sanremo locale
+- 1970 · Celentano e Claudia Mori vincono Sanremo con «Chi non lavora non fa l'amore» — Sanremo locale
+- 1977 · Il Festival di Sanremo si sposta al Teatro Ariston — Sanremo locale
+- 1980 · Toto Cutugno vince Sanremo con «Solo noi» — Sanremo locale
+- 1983 · Vasco Rossi canta «Vita spericolata» a Sanremo — Sanremo locale
+- 1984 · Eros Ramazzotti vince Sanremo tra i giovani con «Terra promessa» — Sanremo locale
+- 1984 · Al Bano e Romina vincono Sanremo con «Ci sarà» — Sanremo locale
+- 1985 · I Ricchi e Poveri vincono Sanremo con «Se m'innamoro» — Sanremo locale
+- 1986 · Eros Ramazzotti vince Sanremo con «Adesso tu» — Sanremo locale
+- 1987 · Morandi, Ruggeri e Tozzi vincono Sanremo con «Si può dare di più» — Sanremo locale
+- 1987 · Fiorella Mannoia canta «Quello che le donne non dicono» a Sanremo — Sanremo locale
+- 1989 · Mia Martini canta «Almeno tu nell'universo» a Sanremo — Sanremo locale
+- 1989 · Anna Oxa e Fausto Leali vincono Sanremo con «Ti lascerò» — Sanremo locale
+- 1990 · I Pooh vincono Sanremo con «Uomini soli» — Sanremo locale
+- 1991 · Riccardo Cocciante vince Sanremo con «Se stiamo insieme» — Sanremo locale
+- 1992 · Luca Barbarossa vince Sanremo con «Portami a ballare» — Sanremo locale
+- 1993 · Enrico Ruggeri vince Sanremo con «Mistero» — Sanremo locale
+- 1994 · Andrea Bocelli vince Sanremo tra i giovani con «Il mare calmo della sera» — Sanremo locale
+- 1994 · Laura Pausini canta «Strani amori» a Sanremo — Sanremo locale
+- 1995 · Giorgia vince Sanremo con «Come saprei» — Sanremo locale
+- 1996 · Elio e le Storie Tese cantano «La terra dei cachi» a Sanremo — Sanremo locale
+- 1997 · I Jalisse vincono Sanremo con «Fiumi di parole» — Sanremo locale
+- 1997 · Nek canta «Laura non c'è» a Sanremo — Sanremo locale
+- 1999 · Anna Oxa vince Sanremo con «Senza pietà» — Sanremo locale
+- 2000 · La Piccola Orchestra Avion Travel vince Sanremo con «Sentimento» — Sanremo locale
+- 2001 · Elisa vince Sanremo con «Luce (Tramonti a nord est)» — Sanremo locale
+- 2002 · Daniele Silvestri canta «Salirò» a Sanremo — Sanremo locale
+- 2004 · Marco Masini vince Sanremo con «L'uomo volante» — Sanremo locale
+- 2005 · Francesco Renga vince Sanremo con «Angelo» — Sanremo locale
+- 2006 · Povia vince Sanremo con «Vorrei avere il becco» — Sanremo locale
+- 2007 · Simone Cristicchi vince Sanremo con «Ti regalerò una rosa» — Sanremo locale
+- 2009 · Marco Carta vince Sanremo con «La forza mia» — Sanremo locale
+- 2010 · Valerio Scanu vince Sanremo con «Per tutte le volte che…» — Sanremo locale
+- 2011 · Roberto Vecchioni vince Sanremo con «Chiamami ancora amore» — Sanremo locale
+- 2012 · Emma vince Sanremo con «Non è l'inferno» — Sanremo locale
+- 2013 · Marco Mengoni vince Sanremo con «L'essenziale» — Sanremo locale
+- 2014 · Arisa vince Sanremo con «Controvento» — Sanremo locale
+- 2015 · Il Volo vince Sanremo con «Grande amore» — Sanremo locale
+- 2016 · Gli Stadio vincono Sanremo con «Un giorno mi dirai» — Sanremo locale
+- 2017 · Francesco Gabbani vince Sanremo con «Occidentali's Karma» — Sanremo locale
+- 2018 · Ermal Meta e Fabrizio Moro vincono Sanremo con «Non mi avete fatto niente» — Sanremo locale
+- 2018 · Ultimo vince Sanremo tra i giovani con «Il ballo delle incertezze» — Sanremo locale
+- 2019 · Achille Lauro porta «Rolls Royce» a Sanremo — Sanremo locale
+- 2020 · Diodato vince Sanremo con «Fai rumore» — Sanremo locale
+- 2022 · Tananai arriva ultimo a Sanremo con «Sesso occasionale» — Sanremo locale
+- 2023 · Marco Mengoni vince Sanremo con «Due vite» — Sanremo locale
+- 2024 · Angelina Mango vince Sanremo con «La noia» — Sanremo locale
+- 2025 · Olly vince Sanremo con «Balorda nostalgia» — Sanremo locale
+- 1960 · Mina canta «Il cielo in una stanza» — musica italiana
+- 1963 · Rita Pavone canta «Il ballo del mattone» — musica italiana
+- 1964 · Gianni Morandi canta «In ginocchio da te» — musica italiana
+- 1968 · Adriano Celentano canta «Azzurro» — musica italiana
+- 1970 · Fabrizio De André pubblica «La buona novella» — musica italiana
+- 1970 · Lucio Battisti pubblica l'album «Emozioni» — musica italiana
+- 1972 · Lucio Battisti pubblica «Il mio canto libero» — musica italiana
+- 1972 · Francesco Guccini pubblica «La locomotiva» — musica italiana
+- 1972 · Mina scala le classifiche con «Grande, grande, grande» — musica italiana
+- 1977 · Pino Daniele pubblica «Napule è» — musica italiana
+- 1978 · Mina canta per l'ultima volta in pubblico — musica italiana
+- 1979 · Fabrizio De André viene rapito in Sardegna — cronaca italiana
+- 1979 · Vasco Rossi pubblica «Albachiara» — musica italiana
+- 1981 · Rino Gaetano muore in un incidente stradale — cronaca italiana
+- 1981 · Franco Battiato pubblica «La voce del padrone» — musica italiana
+- 1981 · Pino Daniele suona in piazza del Plebiscito — concerto locale
+- 1982 · Loredana Bertè canta «Non sono una signora» — musica italiana
+- 1983 · Vasco Rossi pubblica «Bollicine» — musica italiana
+- 1984 · Fabrizio De André pubblica «Crêuza de mä» — musica italiana
+- 1986 · Gianna Nannini canta «Bello e impossibile» — musica italiana
+- 1988 · Jovanotti pubblica «Gimme Five» — musica italiana
+- 1990 · Lucio Dalla pubblica «Attenti al lupo» — musica italiana
+- 1990 · A Roma si tiene il primo Concerto del Primo Maggio — musica italiana
+- 1992 · Gli 883 pubblicano «Hanno ucciso l'Uomo Ragno» — musica italiana
+- 1993 · Gli 883 pubblicano «Nord sud ovest est» — musica italiana
+- 1994 · Muore Domenico Modugno — cronaca italiana
+- 1995 · Ligabue pubblica «Certe notti» — musica italiana
+- 1995 · Muore Mia Martini — cronaca italiana
+- 1996 · Eros Ramazzotti pubblica «Più bella cosa» — musica italiana
+- 1998 · Muore Lucio Battisti — cronaca italiana
+- 1999 · Muore Fabrizio De André — cronaca italiana
+- 1999 · I Lùnapop pubblicano «…Squérez?» — musica italiana
+- 2001 · Tiziano Ferro pubblica «Xdono» — musica italiana
+- 2005 · Ligabue suona a Campovolo davanti a una folla immensa — concerto locale
+- 2005 · I Negramaro pubblicano «Mentre tutto scorre» — musica italiana
+- 2008 · Jovanotti pubblica «A te» — musica italiana
+- 2009 · Marco Mengoni vince X Factor — musica italiana
+- 2012 · Muore Lucio Dalla — cronaca italiana
+- 2015 · Muore Pino Daniele — cronaca italiana
+- 2017 · Vasco Rossi suona al Modena Park — concerto locale
+- 2021 · Muore Franco Battiato — cronaca italiana
+- 1959 · Si tiene il primo Zecchino d'Oro — gara italiana
+- 1968 · Cristina D'Avena canta «Il valzer del moscerino» allo Zecchino d'Oro — gara italiana
+- 1993 · «Il coccodrillo come fa?» vince lo Zecchino d'Oro — gara italiana
+- 1962 · Parte il primo Cantagiro — musica italiana
+- 1964 · Nasce il Festivalbar — musica italiana
+- 1961 · Celentano canta «24.000 baci» a Sanremo voltando le spalle al pubblico — Sanremo locale
+- 1962 · Gianni Morandi canta «Fatti mandare dalla mamma a prendere il latte» — musica italiana
+- 1963 · Edoardo Vianello canta «Abbronzatissima» — musica italiana
+- 1965 · I Beatles suonano per la prima e unica volta in Italia — concerto locale
+- 1966 · Caterina Caselli canta «Nessuno mi può giudicare» a Sanremo — Sanremo locale
+- 1968 · Patty Pravo canta «La bambola» — musica italiana
+- 1969 · Nada canta «Ma che freddo fa» a Sanremo — Sanremo locale
+- 1969 · Lucio Battisti canta «Acqua azzurra, acqua chiara» — musica italiana
+- 1971 · Raffaella Carrà balla il «Tuca tuca» in TV a Canzonissima — musica italiana
+- 1972 · Claudio Baglioni canta «Questo piccolo grande amore» — musica italiana
+- 1975 · Rino Gaetano canta «Ma il cielo è sempre più blu» — musica italiana
+- 1977 · Alan Sorrenti pubblica «Figli delle stelle» — musica italiana
+- 1978 · Renato Zero canta «Triangolo» — musica italiana
+- 1978 · Rino Gaetano canta «Gianna» a Sanremo — Sanremo locale
+- 1979 · Lucio Dalla e Francesco De Gregori girano gli stadi con «Banana Republic» — musica italiana
+- 1980 · Bob Marley suona allo stadio San Siro di Milano — concerto locale
+- 1981 · Alice vince Sanremo con «Per Elisa» — Sanremo locale
+- 1982 · Vasco Rossi canta «Vado al massimo» a Sanremo — Sanremo locale
+- 1983 · Antonello Venditti canta «Grazie Roma» — musica italiana
+- 1984 · Antonello Venditti canta «Notte prima degli esami» — musica italiana
+- 1985 · Bruce Springsteen fa il suo primo concerto in Italia, a San Siro — concerto locale
+- 1985 · Zucchero canta «Donne» a Sanremo — Sanremo locale
+- 1985 · Gianni Morandi canta «Uno su mille» — musica italiana
+- 1987 · Madonna fa i suoi primi concerti in Italia, a Torino e Firenze — concerto locale
+- 1988 · Massimo Ranieri vince Sanremo con «Perdere l'amore» — Sanremo locale
+- 1990 · Amedeo Minghi e Mietta cantano «Vattene amore» a Sanremo — Sanremo locale
+- 1990 · Zucchero suona al Cremlino di Mosca — concerto locale
+- 1994 · Mauro Repetto lascia gli 883 — musica italiana
+- 1995 · Jovanotti pubblica «L'ombelico del mondo» — musica italiana
+- 1996 · Ron e Tosca vincono Sanremo con «Vorrei incontrarti fra cent'anni» — Sanremo locale
+- 1998 · Annalisa Minetti vince Sanremo con «Senza te o con te» — Sanremo locale
+- 2000 · Paola e Chiara cantano «Vamos a bailar» — musica italiana
+- 2000 · I Subsonica cantano «Tutti i miei sbagli» a Sanremo — Sanremo locale
+- 2007 · Laura Pausini fa il suo primo concerto a San Siro — concerto locale
+- 2008 · Giusy Ferreri canta «Non ti scordar mai di me» — musica italiana
+- 2010 · Pupo, Emanuele Filiberto e Luca Canonici cantano «Italia amore mio» a Sanremo — Sanremo locale
+- 2012 · «Il pulcino Pio» è il tormentone dell'estate — tormentone estivo soprattutto italiano
+- 2013 · Spotify arriva in Italia — musica italiana
+- 2016 · Fabio Rovazzi pubblica «Andiamo a comandare» — musica italiana
+- 2017 · I Thegiornalisti cantano «Riccione» — musica italiana
+- 2018 · Lo Stato Sociale arriva secondo a Sanremo con «Una vita in vacanza» — Sanremo locale
+- 2019 · Parte il primo Jova Beach Party — musica italiana
+- 2020 · Bugo lascia il palco di Sanremo mentre canta con Morgan — Sanremo locale
+- 2023 · Blanco prende a calci i fiori sul palco di Sanremo — Sanremo locale
+- 2023 · Annalisa canta «Mon amour» — musica italiana
+- 2024 · John Travolta balla il «qua qua» con Fiorello a Sanremo — Sanremo locale
+- 2025 · Lucio Corsi porta «Volevo essere un duro» all'Eurovision — musica italiana
+- 2026 · Sal Da Vinci vince Sanremo con «Per sempre sì» — Sanremo locale
+- 2026 · Ultimo canta a Tor Vergata davanti a 250.000 persone — musica italiana
+- 1959 · Mina fa ballare tutti con «Tintarella di luna» — musica italiana
+- 1960 · Tony Dallara e Renato Rascel vincono Sanremo con «Romantica» — Sanremo locale
+- 1962 · Edoardo Vianello canta «Pinne fucile ed occhiali» — musica italiana
+- 1963 · Piero Focaccia canta «Stessa spiaggia, stesso mare» — musica italiana
+- 1964 · Bobby Solo canta in playback «Una lacrima sul viso» a Sanremo — Sanremo locale
+- 1964 · I Los Marcellos Ferial cantano «Sei diventata nera» — musica italiana
+- 1965 · L'Eurovision si tiene per la prima volta in Italia, a Napoli — musica italiana
+- 1967 · Claudio Villa e Iva Zanicchi vincono Sanremo con «Non pensare a me» — Sanremo locale
+- 1967 · Allo Zecchino d'Oro debutta «Popoff» — gara italiana
+- 1968 · «Quarantaquattro gatti» vince lo Zecchino d'Oro — gara italiana
+- 1971 · I Pooh conquistano le classifiche con «Tanta voglia di lei» — musica italiana
+- 1971 · «Il caffè della Peppina» conquista lo Zecchino d'Oro — gara italiana
+- 1972 · I Nomadi pubblicano «Io vagabondo» — musica italiana
+- 1973 · Peppino di Capri vince Sanremo con «Un grande amore e niente più» — Sanremo locale
+- 1974 · Riccardo Cocciante canta «Bella senz'anima» — musica italiana
+- 1975 · Francesco De Gregori pubblica l'album «Rimmel» — musica italiana
+- 1978 · I Matia Bazar vincono Sanremo con «...e dirsi ciao» — Sanremo locale
+- 1979 · Il quasi sconosciuto Mino Vergnaghi vince Sanremo con «Amare» — Sanremo locale
+- 1980 · Edoardo Bennato pubblica «Sono solo canzonette» — musica italiana
+- 1980 · Gianni Togni canta «Luna» — musica italiana
+- 1981 · Vasco Rossi pubblica «Siamo solo noi» — musica italiana
+- 1981 · Claudio Cecchetto fa ballare l'Italia con «Gioca jouer» — musica italiana
+- 1981 · Eduardo De Crescenzo canta «Ancora» a Sanremo — Sanremo locale
+- 1982 · Giuni Russo canta «Un'estate al mare» — musica italiana
+- 1982 · Riccardo Fogli vince Sanremo con «Storie di tutti i giorni» — Sanremo locale
+- 1982 · Nasce Radio Italia, con sole canzoni italiane — musica italiana
+- 1983 · Tiziana Rivale vince Sanremo con «Sarà quel che sarà» — Sanremo locale
+- 1983 · Francesco De Gregori pubblica «La donna cannone» — musica italiana
+- 1983 · Il Gruppo Italiano canta «Tropicana» — musica italiana
+- 1984 · I Queen cantano in playback al Festival di Sanremo — Sanremo locale
+- 1984 · Sandy Marton fa ballare l'estate con «People from Ibiza» — musica italiana
+- 1985 · I Righeira cantano «L'estate sta finendo» — musica italiana
+- 1986 · Loredana Bertè si esibisce a Sanremo con un finto pancione — Sanremo locale
+- 1987 · Whitney Houston incanta Sanremo e concede il bis — Sanremo locale
+- 1987 · Raf e Umberto Tozzi portano «Gente di mare» all'Eurovision — musica italiana
+- 1988 · Michael Jackson fa i suoi primi concerti in Italia — concerto locale
+- 1990 · I Litfiba pubblicano l'album «El Diablo» — musica italiana
+- 1990 · Esce «Fronte del palco», il disco dal vivo di Vasco Rossi — musica italiana
+- 1991 · L'Eurovision si tiene a Roma, negli studi di Cinecittà — musica italiana
+- 1992 · Luca Carboni canta «Mare mare» — musica italiana
+- 1993 · Esce l'album «Gli spari sopra» di Vasco Rossi — musica italiana
+- 1993 · Gli 883 cantano «Come mai» — musica italiana
+- 1994 · Aleandro Baldi vince Sanremo con «Passerà» — Sanremo locale
+- 1996 · Bruce Springsteen è ospite al Festival di Sanremo — Sanremo locale
+- 1999 · Jovanotti pubblica «Per te», dedicata alla figlia neonata — musica italiana
+- 2001 · Valeria Rossi canta il tormentone «Tre parole» — musica italiana
+- 2002 · I Matia Bazar vincono Sanremo con «Messaggio d'amore» — Sanremo locale
+- 2003 · Alexia vince Sanremo con «Per dire di no» — Sanremo locale
+- 2003 · DJ Francesco fa ballare tutti con «La canzone del capitano» — musica italiana
+- 2003 · «Le tagliatelle di nonna Pina» vince lo Zecchino d'Oro — gara italiana
+- 2005 · Povia diventa famoso con «I bambini fanno "oh..."» — musica italiana
+- 2006 · Gli Zero Assoluto cantano «Svegliarsi la mattina» a Sanremo — Sanremo locale
+- 2008 · Giò Di Tonno e Lola Ponce vincono Sanremo con «Colpo di fulmine» — Sanremo locale
+- 2008 · I Negramaro suonano per la prima volta a San Siro — concerto locale
+- 2013 · Elio e le Storie Tese secondi a Sanremo con «La canzone mononota» — Sanremo locale
+- 2016 · Francesca Michielin rappresenta l'Italia all'Eurovision — musica italiana
+- 2017 · Takagi & Ketra lanciano «L'esercito del selfie» — musica italiana
+- 2018 · Giusy Ferreri canta «Amore e capoeira» — musica italiana
+- 2018 · Calcutta pubblica il singolo «Paracetamolo» — musica italiana
+- 2019 · Ultimo fa il suo primo concerto allo Stadio Olimpico di Roma — concerto locale
+- 2019 · Boomdabash e Alessandra Amoroso cantano «Mambo salentino» — musica italiana
+- 2020 · I Pinguini Tattici Nucleari portano «Ringo Starr» a Sanremo — Sanremo locale
+- 2020 · Achille Lauro canta «Me ne frego» a Sanremo — Sanremo locale
+- 2020 · Elodie porta «Andromeda» a Sanremo — Sanremo locale
+- 2022 · Vasco Rossi suona a Trento davanti a più di 100.000 persone — concerto locale
+- 2022 · I Måneskin suonano al Circo Massimo — concerto locale
+- 2022 · Elodie canta il tormentone «Bagno a mezzanotte» — musica italiana
+- 2022 · La Rappresentante di Lista canta «Ciao ciao» a Sanremo — Sanremo locale
+- 2022 · Gianni Morandi canta «Apri tutte le porte» a Sanremo — Sanremo locale
+- 2023 · I The Kolors lanciano «Italodisco» — musica italiana
+- 2024 · Annalisa canta «Sinceramente» a Sanremo — Sanremo locale
+- 2024 · Mahmood canta «Tuta gold» a Sanremo — Sanremo locale
+- 2024 · I The Kolors portano «Un ragazzo una ragazza» a Sanremo — Sanremo locale
+- 2025 · Brunori Sas arriva terzo a Sanremo con «L'albero delle noci» — Sanremo locale
+- 2025 · I Coma_Cose cantano «Cuoricini» a Sanremo — Sanremo locale
+- 2025 · Giorgia porta «La cura per me» a Sanremo — Sanremo locale
+
+## rap (233)
+- 1993 · Gli Articolo 31 pubblicano il primo album, «Strade di città» — rap italiano
+- 1994 · I Sangue Misto pubblicano «SxM» — rap italiano
+- 1996 · Esce «Neffa & i Messaggeri della Dopa» — rap italiano
+- 1997 · Frankie hi-nrg mc pubblica «La morte dei miracoli» — rap italiano
+- 1999 · «Supercafone» diventa il tormentone rap dell'estate — rap italiano
+- 2003 · Caparezza pubblica «Verità supposte» — rap italiano
+- 2006 · Fabri Fibra sfonda con l'album «Tradimento» — rap italiano
+- 2008 · Marracash pubblica il suo primo album, «Marracash» — rap italiano
+- 2012 · Emis Killa debutta con l'album «L'erba cattiva» — rap italiano
+- 2015 · Sfera Ebbasta pubblica «XDVR», il disco che lancia la trap — rap italiano
+- 2017 · J-Ax e Fedez pubblicano insieme «Comunisti col Rolex» — rap italiano
+- 2018 · Ghali lancia il singolo «Cara Italia» — rap italiano
+- 2019 · Mahmood vince il Festival di Sanremo con «Soldi» — rap italiano
+- 2022 · Mahmood e Blanco vincono Sanremo con «Brividi» — rap italiano
+- 1992 · Gli Assalti Frontali pubblicano «Terra di nessuno» — rap italiano
+- 1999 · Le Sacre Scuole pubblicano «3 MC's al cubo» — rap italiano
+- 2003 · I Club Dogo pubblicano «Mi Fist» — rap italiano
+- 2011 · Guè Pequeno pubblica «Il ragazzo d'oro» — rap italiano
+- 2019 · Marracash pubblica l'album «Persona» — rap italiano
+- 1995 · Gli Articolo 31 vincono «Un disco per l'estate» con «Ohi Maria» — rap italiano
+- 1990 · Onda Rossa Posse pubblica «Batti il tuo tempo» — rap italiano
+- 1991 · Gli Isola Posse All Stars pubblicano «Stop al panico» — rap italiano
+- 1992 · Frankie hi-nrg mc debutta con «Fight da faida» — rap italiano
+- 1992 · Gli Articolo 31 pubblicano il singolo «Nato per rappare» — rap italiano
+- 1993 · Frankie hi-nrg mc pubblica «Verba manent» — rap italiano
+- 1993 · I 99 Posse pubblicano «Curre curre guagliò» — rap italiano
+- 1994 · Gli Articolo 31 pubblicano «Messa di vespiri» — rap italiano
+- 1994 · I Sottotono pubblicano «Soprattutto sotto» — rap italiano
+- 1995 · La Pina pubblica «Il cd della Pina» — rap italiano
+- 1995 · Lou X pubblica «A volte ritorno» — rap italiano
+- 1996 · Gli Assalti Frontali pubblicano «Conflitto» — rap italiano
+- 1996 · Gli Articolo 31 pubblicano «Così com'è» — rap italiano
+- 1996 · I Sottotono pubblicano «Sotto effetto stono» — rap italiano
+- 1996 · Kaos pubblica «Fastidio» — rap italiano
+- 1996 · Bassi Maestro pubblica «Contro gli estimatori» — rap italiano
+- 1996 · I Colle der Fomento pubblicano «Odio pieno» — rap italiano
+- 1998 · Gli Articolo 31 pubblicano «Nessuno» — rap italiano
+- 1998 · Neffa pubblica «107 elementi» — rap italiano
+- 1998 · Bassi Maestro pubblica «Foto di gruppo» — rap italiano
+- 1999 · Gli Articolo 31 pubblicano «Xché sì!» — rap italiano
+- 1999 · Fritz da Cat pubblica «Novecinquanta» — rap italiano
+- 1999 · Gli Uomini di Mare pubblicano «Sindrome di fine millennio» — rap italiano
+- 1999 · I Colle der Fomento pubblicano «Scienza doppia H» — rap italiano
+- 2000 · Caparezza pubblica l'album «?!» — rap italiano
+- 2001 · I Sottotono pubblicano «…In teoria» — rap italiano
+- 2002 · Fabri Fibra pubblica «Turbe giovanili» — rap italiano
+- 2002 · Gli Articolo 31 pubblicano «Domani smetto» — rap italiano
+- 2003 · Gli Articolo 31 pubblicano «Italiano medio» — rap italiano
+- 2003 · Frankie hi-nrg mc pubblica «Ero un autarchico» — rap italiano
+- 2004 · Fabri Fibra pubblica «Mr. Simpatia» — rap italiano
+- 2004 · Mondo Marcio pubblica l'album «Mondo Marcio» — rap italiano
+- 2004 · Bassi Maestro pubblica «L'ultimo testimone» — rap italiano
+- 2005 · Noyz Narcos pubblica «Non dormire» — rap italiano
+- 2005 · Inoki pubblica «Fabiano detto Inoki» — rap italiano
+- 2006 · Mondo Marcio pubblica «Solo un uomo» — rap italiano
+- 2006 · Caparezza pubblica «Habemus Capa» — rap italiano
+- 2006 · J-Ax pubblica «Di sana pianta» — rap italiano
+- 2006 · Clementino pubblica «Napolimanicomio» — rap italiano
+- 2006 · I Club Dogo pubblicano «Penna capitale» — rap italiano
+- 2007 · Fabri Fibra pubblica «Bugiardo» — rap italiano
+- 2007 · I Club Dogo pubblicano «Vile denaro» — rap italiano
+- 2007 · Noyz Narcos pubblica «Verano zombie» — rap italiano
+- 2007 · Kaos pubblica «Karma» — rap italiano
+- 2007 · I Colle der Fomento pubblicano «Anima e ghiaccio» — rap italiano
+- 2008 · Caparezza pubblica «Le dimensioni del mio caos» — rap italiano
+- 2008 · Frankie hi-nrg mc pubblica «DePrimoMaggio» — rap italiano
+- 2009 · Fabri Fibra pubblica «Chi vuole essere Fabri Fibra?» — rap italiano
+- 2009 · I Club Dogo pubblicano «Dogocrazia» — rap italiano
+- 2009 · J-Ax pubblica «Rap n' Roll» — rap italiano
+- 2010 · Fabri Fibra pubblica «Controcultura» — rap italiano
+- 2010 · Marracash pubblica «Fino a qui tutto bene» — rap italiano
+- 2010 · I Club Dogo pubblicano «Che bello essere noi» — rap italiano
+- 2010 · Noyz Narcos pubblica «Guilty» — rap italiano
+- 2011 · Salmo pubblica «The Island Chainsaw Massacre» — rap italiano
+- 2011 · Marracash pubblica «King del rap» — rap italiano
+- 2011 · Caparezza pubblica «Il sogno eretico» — rap italiano
+- 2011 · Fedez pubblica «Penisola che non c'è» — rap italiano
+- 2011 · Fedez pubblica «Il mio primo disco da venduto» — rap italiano
+- 2011 · J-Ax pubblica «Meglio prima (?)» — rap italiano
+- 2012 · Salmo pubblica «Death USB» — rap italiano
+- 2012 · I Club Dogo pubblicano «Noi siamo il club» — rap italiano
+- 2012 · Fabri Fibra e Clementino pubblicano «Non è gratis» — rap italiano
+- 2013 · Salmo pubblica «Midnite» — rap italiano
+- 2013 · Guè pubblica «Bravo ragazzo» — rap italiano
+- 2013 · Fabri Fibra pubblica «Guerra e pace» — rap italiano
+- 2013 · Fedez pubblica «Sig. Brainwash - L'arte di accontentare» — rap italiano
+- 2013 · Gemitaiz pubblica «L'unico compromesso» — rap italiano
+- 2013 · Noyz Narcos pubblica «Monster» — rap italiano
+- 2013 · Clementino pubblica «Mea culpa» — rap italiano
+- 2013 · Rocco Hunt pubblica «Poeta urbano» — rap italiano
+- 2013 · Jake La Furia pubblica «Musica commerciale» — rap italiano
+- 2013 · Emis Killa pubblica «Mercurio» — rap italiano
+- 2014 · I Club Dogo pubblicano «Non siamo più quelli di Mi fist» — rap italiano
+- 2014 · Caparezza pubblica «Museica» — rap italiano
+- 2014 · Fedez pubblica «Pop-Hoolista» — rap italiano
+- 2014 · Gemitaiz e MadMan pubblicano «Kepler» — rap italiano
+- 2014 · Rocco Hunt vince Sanremo Nuove Proposte con «Nu juorno buono» — rap italiano
+- 2015 · Fabri Fibra pubblica «Squallor» — rap italiano
+- 2015 · Marracash pubblica «Status» — rap italiano
+- 2015 · Guè pubblica «Vero» — rap italiano
+- 2015 · J-Ax pubblica «Il bello d'esser brutti» — rap italiano
+- 2015 · MadMan pubblica «Doppelganger» — rap italiano
+- 2016 · Salmo pubblica «Hellvisback» — rap italiano
+- 2016 · Sfera Ebbasta pubblica l'album «Sfera Ebbasta» — rap italiano
+- 2016 · Marracash e Guè pubblicano «Santeria» — rap italiano
+- 2016 · Gemitaiz pubblica «Nonostante tutto» — rap italiano
+- 2016 · Rkomi pubblica l'EP «Dasein Sollen» — rap italiano
+- 2017 · Ghali pubblica «Album» — rap italiano
+- 2017 · Fabri Fibra pubblica «Fenomeno» — rap italiano
+- 2017 · Caparezza pubblica «Prisoner 709» — rap italiano
+- 2017 · Lazza pubblica «Zzala» — rap italiano
+- 2017 · Guè pubblica «Gentleman» — rap italiano
+- 2017 · Rkomi pubblica «Io in terra» — rap italiano
+- 2018 · Sfera Ebbasta pubblica «Rockstar» — rap italiano
+- 2018 · Salmo pubblica «Playlist» — rap italiano
+- 2018 · Noyz Narcos pubblica «Enemy» — rap italiano
+- 2018 · Gemitaiz pubblica «Davide» — rap italiano
+- 2018 · Guè pubblica «Sinatra» — rap italiano
+- 2018 · Tedua pubblica «Mowgli» — rap italiano
+- 2019 · Lazza pubblica «Re Mida» — rap italiano
+- 2019 · Massimo Pericolo pubblica «Scialla semper» — rap italiano
+- 2019 · Gemitaiz e MadMan pubblicano «Scatola nera» — rap italiano
+- 2019 · tha Supreme pubblica «23 6451» — rap italiano
+- 2019 · Chadia Rodriguez pubblica l'EP «Avere 20 anni» — rap italiano
+- 2020 · Sfera Ebbasta pubblica «Famoso» — rap italiano
+- 2020 · Ghali pubblica «DNA» — rap italiano
+- 2020 · Guè pubblica «Mr. Fini» — rap italiano
+- 2020 · Ernia pubblica «Gemelli» — rap italiano
+- 2021 · Marracash pubblica «Noi, loro, gli altri» — rap italiano
+- 2021 · Salmo pubblica «Flop» — rap italiano
+- 2021 · Caparezza pubblica «Exuvia» — rap italiano
+- 2021 · Madame pubblica l'album «Madame» — rap italiano
+- 2021 · Rkomi pubblica «Taxi Driver» — rap italiano
+- 2021 · I Sottotono tornano con l'album «Originali» — rap italiano
+- 2021 · Guè pubblica «Gvesvs» — rap italiano
+- 2022 · Fabri Fibra pubblica «Caos» — rap italiano
+- 2022 · Lazza pubblica «Sirio» — rap italiano
+- 2022 · Noyz Narcos pubblica «Virus» — rap italiano
+- 2022 · Ghali pubblica «Sensazione ultra» — rap italiano
+- 2022 · Rondodasosa pubblica «Trenches Baby» — rap italiano
+- 2022 · Anna pubblica l'EP «Lista 47» — rap italiano
+- 2023 · Guè pubblica «Madreperla» — rap italiano
+- 2023 · Geolier pubblica «Il coraggio dei bambini» — rap italiano
+- 2023 · Tedua pubblica «La Divina Commedia» — rap italiano
+- 2023 · Salmo e Noyz Narcos pubblicano «Cvlt» — rap italiano
+- 2023 · Madame pubblica «L'amore» — rap italiano
+- 2023 · Kid Yugi e The Night Skinny pubblicano l'EP «Quarto di bue» — rap italiano
+- 2024 · I Club Dogo tornano con l'album «Club Dogo» — rap italiano
+- 2024 · Anna pubblica «Vera Baddie» — rap italiano
+- 2024 · Kid Yugi pubblica «I nomi del diavolo» — rap italiano
+- 2024 · Lazza pubblica «Locura» — rap italiano
+- 2024 · Geolier pubblica «Dio lo sa» — rap italiano
+- 2024 · Gli Articolo 31 pubblicano «Protomaranza» — rap italiano
+- 2024 · Marracash pubblica «È finita la pace» — rap italiano
+- 1989 · Jovanotti canta «Vasco» a Sanremo — rap italiano
+- 1992 · Jovanotti canta «Ragazzo fortunato» — rap italiano
+- 1994 · Jovanotti pubblica «Serenata rap» — rap italiano
+- 1997 · Caparezza, ancora col nome Mikimix, canta a Sanremo tra i giovani — rap italiano
+- 1998 · I Gemelli DiVersi pubblicano il loro primo album — rap italiano
+- 2001 · Neffa canta «La mia signorina» — rap italiano
+- 2001 · I Sottotono portano «Mezze verità» a Sanremo — rap italiano
+- 2003 · I Gemelli DiVersi conquistano le classifiche con «Mary» — rap italiano
+- 2012 · Debutta «MTV Spit», le sfide di freestyle condotte da Marracash — rap italiano
+- 2013 · Il rapper Moreno vince «Amici» — rap italiano
+- 2014 · Fedez debutta come giudice di X Factor — rap italiano
+- 2014 · J-Ax diventa coach di «The Voice of Italy» — rap italiano
+- 2014 · Emis Killa canta «Maracanã» — rap italiano
+- 2015 · Baby K e Giusy Ferreri cantano «Roma-Bangkok» — rap italiano
+- 2016 · Ghali pubblica «Ninna nanna» — rap italiano
+- 2016 · J-Ax e Fedez cantano «Vorrei ma non posto» — rap italiano
+- 2016 · Esce «Zeta», il film sul rap italiano — rap italiano
+- 2017 · Fedez chiede a Chiara Ferragni di sposarlo durante un concerto — rap italiano
+- 2017 · Coez canta «La musica non c'è» — rap italiano
+- 2018 · Capo Plaza pubblica «Tesla» con Sfera Ebbasta e DrefGold — rap italiano
+- 2018 · Il rapper Anastasio vince X Factor — rap italiano
+- 2019 · Daniele Silvestri e Rancore cantano «Argentovivo» a Sanremo — rap italiano
+- 2019 · Charlie Charles pubblica «Calipso» — rap italiano
+- 2020 · Rocco Hunt e Ana Mena cantano «A un passo dalla luna» — rap italiano
+- 2021 · Fedez e Francesca Michielin arrivano secondi a Sanremo — rap italiano
+- 2021 · Fedez, Achille Lauro e Orietta Berti cantano «Mille» — rap italiano
+- 2021 · Blanco e Sfera Ebbasta pubblicano «Mi fai impazzire» — rap italiano
+- 2021 · Willie Peyote vince il premio della critica a Sanremo — rap italiano
+- 2022 · Dargen D'Amico canta «Dove si balla» a Sanremo — rap italiano
+- 2022 · Salmo fa il suo primo concerto a San Siro — rap italiano
+- 2022 · J-Ax e Fedez fanno pace e cantano insieme in piazza Duomo — rap italiano
+- 2023 · Lazza arriva secondo a Sanremo con «Cenere» — rap italiano
+- 2023 · Gli Articolo 31 cantano «Un bel viaggio» a Sanremo — rap italiano
+- 2023 · Mr. Rain arriva terzo a Sanremo con «Supereroi» — rap italiano
+- 2024 · Geolier arriva secondo a Sanremo con «I p' me, tu p' te» — rap italiano
+- 2024 · Ghali porta un alieno sul palco di Sanremo — rap italiano
+- 2024 · Anna canta «30°C» — rap italiano
+- 2024 · Sfera Ebbasta fa il suo primo concerto a San Siro — rap italiano
+- 2025 · Marracash fa il primo tour negli stadi di un rapper italiano — rap italiano
+- 2026 · Sayf arriva secondo a Sanremo con «Tu mi piaci tanto» — rap italiano
+- 2026 · Fedez e Marco Masini cantano «Male necessario» a Sanremo — rap italiano
+- 2026 · Ghali legge Rodari all'apertura delle Olimpiadi invernali — rap italiano
+- 1996 · Gli Articolo 31 fanno ballare tutti con «Tranqi Funky» — rap italiano
+- 2008 · Fabri Fibra canta «In Italia» con Gianna Nannini — rap italiano
+- 2008 · Frankie hi-nrg mc porta «Rivoluzione» a Sanremo — rap italiano
+- 2010 · Fabri Fibra pubblica il singolo «Tranne te» — rap italiano
+- 2012 · I Club Dogo cantano «P.E.S.» con Giuliano Palma — rap italiano
+- 2013 · Fedez e Francesca Michielin cantano «Cigno nero» — rap italiano
+- 2014 · Fedez e Francesca Michielin cantano «Magnifico» — rap italiano
+- 2015 · J-Ax canta «Maria Salvador» con Il Cile — rap italiano
+- 2016 · Clementino canta «Quando sono lontano» a Sanremo — rap italiano
+- 2016 · Rocco Hunt porta «Wake Up» a Sanremo — rap italiano
+- 2017 · Sfera Ebbasta pubblica il singolo «Tran Tran» — rap italiano
+- 2017 · Ghali canta «Happy Days» — rap italiano
+- 2018 · J-Ax e Fedez chiudono il loro sodalizio a San Siro — rap italiano
+- 2019 · Esce «Machete Mixtape 4», il disco collettivo della crew di Salmo — rap italiano
+- 2019 · Geolier pubblica il suo primo album, «Emanuele» — rap italiano
+- 2019 · Shade e Federica Carta cantano «Senza farlo apposta» a Sanremo — rap italiano
+- 2020 · La giovanissima Anna va in cima alle classifiche con «Bando» — rap italiano
+- 2020 · Rancore porta «Eden» al Festival di Sanremo — rap italiano
+- 2020 · Anastasio canta «Rosso di rabbia» a Sanremo — rap italiano
+- 2020 · Ernia canta «Superclassico» — rap italiano
+- 2021 · Madame porta «Voce» al Festival di Sanremo — rap italiano
+- 2021 · I Coma_Cose cantano «Fiamme negli occhi» a Sanremo — rap italiano
+- 2021 · Blanco pubblica il suo primo album, «Blu celeste» — rap italiano
+- 2023 · Marracash organizza il festival rap «Marrageddon» — rap italiano
+- 2023 · Rosa Chemical canta «Made in Italy» a Sanremo — rap italiano
+- 2023 · Sfera Ebbasta pubblica «X2VR» — rap italiano
+- 2024 · Geolier riempie lo stadio Maradona per tre sere di fila — rap italiano
+- 2024 · Tony Effe e Gaia cantano il tormentone «Sesso e samba» — rap italiano
+- 2024 · BigMama debutta a Sanremo con «La rabbia non ti basta» — rap italiano
+- 2024 · Il Tre canta «Fragili» a Sanremo — rap italiano
+- 2024 · Dargen D'Amico canta «Onda alta» a Sanremo — rap italiano
+- 2025 · Fedez arriva quarto a Sanremo con «Battito» — rap italiano
+- 2025 · Shablo porta «La mia parola» a Sanremo con Guè, Joshua e Tormento — rap italiano
+- 2025 · Tony Effe debutta a Sanremo con «Damme 'na mano» — rap italiano
+- 2025 · Bresh porta «La tana del granchio» a Sanremo — rap italiano
+- 2025 · Sfera Ebbasta e Shiva pubblicano «Santana Money Gang» — rap italiano
+- 2025 · Salmo pubblica l'album «Ranch» — rap italiano
