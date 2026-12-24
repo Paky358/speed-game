@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 777,
+    v: 779,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: ancora 87 notizie",
     descrizione: [
