@@ -9,12 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 784,
+    v: 785,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 360 frasi nuove tra film, canzoni e proverbi",
     descrizione: [
       "Titoli e nomi che mancavano: film, serie, cartoni, programmi TV, videogiochi, canzoni, libri e personaggi famosi.",
       "E poi proverbi, modi di dire, luoghi, opere d'arte e scienza. Le frasi adesso sono 7.191."
+    ]
+  },
+  {
+    v: 784,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 97 notizie",
+    descrizione: [
+      "Altre 97 notizie vere ma incredibili: in tutto adesso sono 1.737.",
+      "Dalla segugia uscita solo per fare la pipì all’uomo che guidava seduto su un secchio, fino ai premi più strani per chi lavora in ufficio.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
     ]
   },
   {
