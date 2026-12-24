@@ -21,3 +21,6 @@ Partite vere a ×1: ospite appena arrivato sullo stesso telefono, online in 3 (t
 - Le fonti, scheda per scheda: `D:/SG-ddv-verifica/esiti/1.txt`-`5.txt`.
 - I nomi che dicono il paese (Singapore Sling, Pad thai…) non sono stati toccati: li decide il proprietario.
 - Nessun annuncio nelle novità: il gioco è tra quelli «in arrivo», chi gioca non lo vede ancora.
+
+## 24 dic 2026 · Seconda verifica indipendente sul web (dal Cervello)
+- Tutte le 357 schede ricontrollate da altri aiutanti con fonti diverse dalla prima verifica: delle 95 corrette nella notte **nessuna era sbagliata**; altre 7 corrette dove due fonti concordano (kleftiko, bibimbap, gallo pinto, haring, gumbo, roti canai; per il fattoush vale anche la Siria). In dubbio e lasciato com'è: gli anticuchos valgono solo per il Perù (in Bolivia sono cibo di strada tradizionale). Fonti scheda per scheda in `D:/SG-paese2/esiti/`.

@@ -65,7 +65,7 @@
       C: [
         { nome: "Telecomando della Tv", emoji: "📺" },
         { nome: "Phon", emoji: "💨" },
-        { nome: "Ciabatta Sinistra", emoji: "🩴", f: "piedi" },
+        { nome: "Ciabatta Sinistra", emoji: "👣", f: "piedi" },
         { nome: "Smoking della Serata di Gala", emoji: "🎩", f: "vestiti" },
         { nome: "Ferro da Stiro", emoji: "👔" },
         { nome: "Boccia col Pesce Rosso", emoji: "🐠" },
@@ -209,7 +209,7 @@
         { nome: "Sarta", emoji: "🧵" }
       ],
       C: [
-        { nome: "Il Turista in Ciabatte", emoji: "🩴", f: "turisti" },
+        { nome: "Il Turista in Ciabatte", emoji: "📸", f: "turisti" },
         { nome: "La Suocera", emoji: "👜", f: "parenti" },
         { nome: "Il Cugino al Primo Viaggio", emoji: "🧢", f: "parenti" },
         { nome: "Il Granchio", emoji: "🦀", f: "animali" },
@@ -303,7 +303,7 @@
         { nome: "Il Desiderio alla Stella Cadente", emoji: "🌠" },
         { nome: "Fischiare con Due Dita", emoji: "😗", f: "voce" },
         { nome: "Il Biglietto di Ritorno", emoji: "🎫" },
-        { nome: "Il Cartello «Siamo Qui»", emoji: "📌", f: "scritta" }
+        { nome: "Il Cartello «Siamo Qui»", emoji: "👇", f: "scritta" }
       ]
     }
   ]

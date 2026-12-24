@@ -57,7 +57,7 @@ SG_CHIDINOI.posti.push({
       { chi: "mamma", faccia: "esulta", piu: { mano: "bandiera" }, t: "La mamma, con lo striscione" },
       { chi: "zia", faccia: "sorpreso", t: "La zia: chiede sempre chi vince" },
       { chi: "vicino", faccia: "arrabbiato", t: "Il vicino, per lamentarsi dei fari" },
-      { chi: "influencer", faccia: "innamorato", piu: { mano: "telefono" }, t: "Fa le storie, non guarda il gioco" }
+      { chi: "influencer", faccia: "innamorato", piu: { mano: "telefono" }, t: "L'influencer: fa solo storie" }
     ] },
     { id: "cal-i08", q: "{P} porta un amico nuovo giurando che è «fortissimo». Chi entra in campo?", carte: [
       { chi: "vichingo", faccia: "arrabbiato", t: "Scivola su tutti, anche sui suoi" },
@@ -162,7 +162,7 @@ SG_CHIDINOI.posti.push({
       { lui: "pensieroso", t: "Organizza il torneo dei rigori" }
     ] },
     { id: "cal-i25", q: "Che faccia fa {P} quando si rivede nel video mentre sbaglia il gol a porta vuota?", carte: [
-      { lui: "imbarazzo", t: "«Era fuorigioco», a porta vuota" },
+      { lui: "imbarazzo", t: "«Era fuorigioco», giura" },
       { lui: "linguaccia", t: "Lo mette come foto profilo" },
       { lui: "triste", t: "Lo riguarda 40 volte di notte" },
       { lui: "esulta", t: "«Però che dribbling, prima!»" }
@@ -232,7 +232,6 @@ SG_CHIDINOI.posti.push({
     { id: "cal-c08", q: "Chi di noi, al terzo tempo, rifarebbe ogni azione della partita con le saliere e le bottiglie?", titolo: "Moviola con le saliere" },
     { id: "cal-c09", q: "Chi di noi riuscirebbe a protestare per un fallo anche in una partita senza arbitro?", titolo: "Ricorso al vento" },
     { id: "cal-c10", q: "Chi di noi arriverebbe con la maglia del suo campione, nome e numero, e poi sbaglierebbe ogni passaggio?", titolo: "Fuoriclasse solo di maglia" },
-    { id: "cal-c11", q: "Chi di noi presterebbe le sue scarpe di ricambio all'avversario rimasto in ciabatte?", titolo: "Scarpe del buon cuore" },
     { id: "cal-c12", q: "Chi di noi tirerebbe così forte da mandare il pallone nel campo da tennis accanto, per la terza volta?", titolo: "Cannone fuori mira" },
     { id: "cal-c13", q: "Chi di noi prenoterebbe il campo per il giorno sbagliato e farebbe trovare tutti davanti al cancello chiuso?", titolo: "Regista del disastro" },
     { id: "cal-c14", q: "Chi di noi, a 45 anni, continuerebbe a giocare giurando «ancora una stagione e poi smetto»?", titolo: "L'ultima stagione (bis)" }
@@ -264,7 +263,7 @@ SG_CHIDINOI.posti.push({
       { chi: "cugino", faccia: "furbo", t: "Il cugino: ignora ogni richiesta" }
     ] },
     { id: "sab-i03", q: "All'ingresso del locale, chi entra insieme a {P} e si prende tutta la scena?", carte: [
-      { chi: "re", faccia: "furbo", t: "Con la corona: inchini per lui" },
+      { chi: "re", faccia: "furbo", t: "Con la corona: tutti si inchinano" },
       { chi: "calciatore", faccia: "esulta", t: "Un calciatore: tutti a fare foto" },
       { chi: "nonna", faccia: "estasi", piu: { occhiali: "stelle" }, t: "Una nonna che va dritta in pista" },
       { chi: "cowboy", faccia: "felice", t: "Un cowboy: «Si balla il country?»" }
@@ -278,7 +277,7 @@ SG_CHIDINOI.posti.push({
     { id: "sab-i05", q: "Alle 3 c'è una sola pizzeria aperta, ed entra {P}. Chi la manda avanti?", carte: [
       { chi: "cameriere", faccia: "sonno", t: "Dorme in piedi, porta pizze a caso" },
       { chi: "cuoco", faccia: "estasi", t: "Il pizzaiolo che canta l'opera" },
-      { chi: "nonna", faccia: "arrabbiato", t: "Nonna: «Questa è l'ora di dormire»" },
+      { chi: "nonna", faccia: "arrabbiato", t: "Nonna: «A quest'ora si dorme!»" },
       { chi: "mago", faccia: "furbo", piu: { cappello: "mago" }, t: "Fa sparire metà della pizza" }
     ] },
     { id: "sab-i06", q: "In pista, chi si mette a ballare proprio accanto a {P}?", carte: [
@@ -373,7 +372,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "sab-i21", q: "Che faccia fa {P} quando, in pista, si prende il quinto pestone dallo stesso ballerino?", carte: [
       { lui: "arrabbiato", t: "Restituisce il pestone, a tempo" },
-      { lui: "finto", t: "«Nessun problema!» (è la sesta)" },
+      { lui: "finto", t: "«Tranquillo!», a denti stretti" },
       { lui: "terrore", t: "Balla ormai in punta di piedi" },
       { lui: "esulta", t: "Lo trasforma in un passo di ballo" }
     ] },
@@ -390,7 +389,7 @@ SG_CHIDINOI.posti.push({
       { lui: "innamorato", t: "Si piace troppo: foto profilo" }
     ] },
     { id: "sab-i24", q: "Che faccia fa {P} quando, all'una di notte, gli amici dicono «Dai, ora andiamo a ballare»?", carte: [
-      { lui: "sonno", t: "Era già in pigiama, con la testa" },
+      { lui: "sonno", t: "Con la testa era già in pigiama" },
       { lui: "esulta", t: "Finalmente: aspettava dalle 20" },
       { lui: "finto", t: "«Certo!» E chiama un taxi per casa" },
       { lui: "pensieroso", t: "Calcola le ore di sonno rimaste" }
@@ -437,7 +436,7 @@ SG_CHIDINOI.posti.push({
       riserve: ["Sì, sono io che ballo così", "Taxi alle 3: chi c'è firmi qui","Seguite il profumo di pizza"] },
     { id: "sab-s17", q: "{P} entra in pista e annuncia al gruppo: «Ragazzi, ___»",
       riserve: ["state indietro, mi serve spazio", "fate cerchio, sto per fare la mossa", "qualcuno mi tiene la giacca?"] },
-    { id: "sab-s18", q: "La mattina dopo, {P} trova in tasca un biglietto scritto da sé alle 3: «___»",
+    { id: "sab-s18", q: "La mattina dopo, {P} trova in tasca un biglietto che si è scritto alle 3: «___»",
       riserve: ["Ricordati: mai più il tormentone", "Hai promesso al DJ di tornare", "La giacca non è tua. Restituiscila"] }
   ],
   disegna: [
@@ -460,7 +459,7 @@ SG_CHIDINOI.posti.push({
     { id: "sab-c02", q: "Chi di noi farebbe amicizia col buttafuori e uscirebbe dal locale col suo numero di telefono?", titolo: "Spalla del buttafuori" },
     { id: "sab-c03", q: "Chi di noi si scatenerebbe in mezzo alla pista alle 23:30, quando non c'è ancora nessuno?", titolo: "Apripista ufficiale" },
     { id: "sab-c04", q: "Chi di noi passerebbe mezza serata al guardaroba a chiacchierare col signore dei cappotti?", titolo: "Habitué del guardaroba" },
-    { id: "sab-c05", q: "Chi di noi si farebbe una foto col DJ ogni volta, anche senza sapere come si chiama?", titolo: "Fan di DJ chiunque" },
+    { id: "sab-c05", q: "Chi di noi si farebbe una foto col DJ ogni volta, anche senza sapere come si chiama?", titolo: "Fan di qualsiasi DJ" },
     { id: "sab-c06", q: "Chi di noi si offrirebbe sempre per guidare e riaccompagnerebbe tutti, anche chi abita dall'altra parte?", titolo: "Taxi del cuore" },
     { id: "sab-c07", q: "Chi di noi riuscirebbe ad addormentarsi su un divanetto con la musica a tutto volume?", titolo: "Ninna nanna da cassa" },
     { id: "sab-c08", q: "Chi di noi saprebbe a memoria tutte le coreografie dei balli di gruppo, anche quelle del 2006?", titolo: "Archivio dei balli" },
@@ -468,7 +467,6 @@ SG_CHIDINOI.posti.push({
     { id: "sab-c10", q: "Chi di noi, alla pizzeria delle 3, finirebbe in cucina a sfornare pizze insieme al pizzaiolo?", titolo: "Laurea in pizza ad honorem" },
     { id: "sab-c11", q: "Chi di noi, rientrando alle 4 in punta di piedi, farebbe cadere l'ombrelliera svegliando tutto il palazzo?", titolo: "Ninja dell'ombrelliera" },
     { id: "sab-c12", q: "Chi di noi farebbe un'ora di fila e, a un passo dalla porta, deciderebbe di andare a mangiare?", titolo: "Ripensamento all'ingresso" },
-    { id: "sab-c13", q: "Chi di noi presterebbe la giacca a chi ha freddo in fila e passerebbe la serata in maglietta?", titolo: "Giacca della bontà" },
     { id: "sab-c14", q: "Chi di noi perderebbe il gruppo dentro il locale alle 23 e lo ritroverebbe solo alla pizzeria delle 3?", titolo: "Bussola persa in pista" }
   ]
 });
@@ -582,7 +580,7 @@ SG_CHIDINOI.posti.push({
       { e: "📱🎥", t: "Filma tutti per il gruppo" }
     ] },
     { id: "uff-i17", q: "L'aria condizionata dell'ufficio è a 18 gradi, a luglio. Cosa fa {P}?", carte: [
-      { e: "🧣🧤", t: "Sciarpa e guanti, a luglio" },
+      { e: "🧣🧤", t: "Sciarpa e guanti di lana" },
       { e: "🕵️🌡️", t: "Alza la temperatura di nascosto" },
       { e: "📜✍️", t: "Raccolta firme per spegnerla" },
       { e: "👕😎", t: "Sta benissimo, in maniche corte" }
@@ -607,7 +605,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "uff-i21", q: "Che faccia fa {P} quando la riunione «da dieci minuti» arriva alla seconda ora?", carte: [
       { lui: "disgusto", t: "Guarda l'orologio ogni 40 secondi" },
-      { lui: "finto", t: "Annuisce a tutto, sente niente" },
+      { lui: "finto", t: "Annuisce a tutto, non sente niente" },
       { lui: "esulta", t: "Adora le riunioni: fa domande" },
       { lui: "triste", t: "Disegna un'evasione sul taccuino" }
     ] },
@@ -626,7 +624,7 @@ SG_CHIDINOI.posti.push({
     { id: "uff-i24", q: "Che faccia fa {P} quando arriva la mail «Venerdì cena aziendale, presenza obbligatoria»?", carte: [
       { lui: "estasi", t: "Ha già scelto il vestito" },
       { lui: "disgusto", t: "Ha un impegno improvviso: la nonna" },
-      { lui: "finto", t: "«Bellissimo!» Già cerca scuse" },
+      { lui: "finto", t: "Chiede se si mangia gratis" },
       { lui: "pensieroso", t: "Studia il posto lontano dal capo" }
     ] },
     { id: "uff-i25", q: "Che faccia fa {P} quando trova il collega nuovo seduto sulla sua sedia, quella che gira bene?", carte: [
@@ -660,7 +658,7 @@ SG_CHIDINOI.posti.push({
     { id: "uff-s11", q: "{P} lavora da casa. Cosa c'è scritto sul foglio attaccato alla porta della camera?",
       riserve: ["In riunione: entrate solo con il caffè", "Silenzio, sto facendo finta di lavorare", "Chi apre questa porta pulisce il bagno"] },
     { id: "uff-s12", q: "{P} organizza il pranzo di Natale dell'ufficio. Nell'invito, alla voce «Abbigliamento»: «___»",
-      riserve: ["Maglione con le renne, obbligatorio", "Giacca sopra, pigiama sotto", "Come vi pare, tanto c'è il panettone"], voto: "lui" },
+      riserve: ["Maglione con le renne, obbligatorio", "Elegante, ma con le ciabatte", "Come vi pare, tanto c'è il panettone"], voto: "lui" },
     { id: "uff-s13", q: "{P} risponde al telefono dell'ufficio con una frase inventata. Quale?",
       riserve: ["Pizzeria Bella Napoli, prego?", "Ufficio reclami, reclamate pure", "Pronto? Se è il capo, non ci sono"] },
     { id: "uff-s14", q: "Nella mail di benvenuto al collega nuovo, {P} gli dà un consiglio: «___»",
@@ -672,7 +670,7 @@ SG_CHIDINOI.posti.push({
     { id: "uff-s17", q: "{P} si appisola in riunione e si sveglia di colpo. Cosa dice?",
       riserve: ["Sono d'accordo con tutto!", "Ottima domanda, ci risponderò per mail", "Scusate, pensavo fosse sabato"] },
     { id: "uff-s18", q: "Sul calendario condiviso, {P} blocca ogni giorno dalle 14 alle 15 con la scritta: «___»",
-      riserve: ["Riflessione strategica (pisolino)", "Pranzo lungo, ma strategico", "Non ci sono, ma faccio finta"] }
+      riserve: ["Riflessione strategica (pisolino)", "Pranzo lungo, molto lungo", "Non ci sono, ma faccio finta"] }
   ],
   disegna: [
     { id: "uff-d01", q: "Disegna la scrivania di {P} difesa dai colleghi che rubano le penne", su: "scena", adesivi: "🖊️🔒🪤📎🚧" },

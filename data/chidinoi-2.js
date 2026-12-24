@@ -21,7 +21,7 @@ SG_CHIDINOI.posti.push({
       { chi: "zia", faccia: "furbo", t: "Commenta i vestiti di tutti" },
       { chi: "nonno", faccia: "sonno", t: "Dorme dall'antipasto al dolce" },
       { chi: "bimbo", faccia: "linguaccia", t: "Ti ruba i confetti dal piatto" },
-      { chi: "cugino", faccia: "indifferente", t: "Guarda la partita, col volume" }
+      { chi: "cugino", faccia: "indifferente", t: "Guarda la partita a tutto volume" }
     ] },
     { id: "mat-i02", q: "Gli sposi passano per la foto al tavolo proprio mentre {P} ha la bocca piena. Cosa fa?", carte: [
       { e: "🗿📸", t: "Sorride a bocca chiusa, una statua" },
@@ -31,9 +31,9 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "mat-i03", q: "Che faccia fa {P} quando lo sposo annuncia: «Ora le foto di quando eravamo piccoli. Sono 400»?", carte: [
       { lui: "sonno", t: "Si sveglia alla numero 380" },
-      { lui: "finto", t: "«Che teneri!» (alla 150esima)" },
+      { lui: "finto", t: "«Che teneri!» a ogni foto" },
       { lui: "esulta", t: "Spera di essere in almeno 50" },
-      { lui: "terrore", t: "Sa che c'è quella al mare" }
+      { lui: "terrore", t: "Trema: c'è quella col costumino" }
     ] },
     { id: "mat-i04", q: "Al buffet, chi attacca bottone con {P} e va avanti per un'ora intera?", carte: [
       { chi: "zio", faccia: "felice", t: "Racconta il suo matrimonio del '79" },
@@ -44,7 +44,7 @@ SG_CHIDINOI.posti.push({
     { id: "mat-i05", q: "Il fotografo chiama tutti per la foto di gruppo. Dov'è {P}?", carte: [
       { e: "🎯📸", t: "In prima fila, al centro" },
       { e: "🫣🧍", t: "Dietro lo zio più alto, invisibile" },
-      { e: "🐰✌️", t: "Orecchie da coniglio allo zio" },
+      { e: "🐰✌️", t: "A fare le corna allo zio" },
       { e: "🚽⏳", t: "In bagno: non c'è in nessuna foto" }
     ] },
     { id: "mat-i06", q: "Il DJ cerca un volontario per il gioco delle scarpe. Chi spinge {P} al centro della pista?", carte: [
@@ -57,7 +57,7 @@ SG_CHIDINOI.posti.push({
       { e: "💪🍽️", t: "Esulta: era il riscaldamento" },
       { e: "⏸️😮‍💨", t: "Chiede mezz'ora di pausa" },
       { e: "🚶🌳", t: "Fa due giri del giardino" },
-      { e: "🍬😋", t: "Ha finito i confetti del tavolo" }
+      { e: "🍬😋", t: "Intanto attacca i confetti" }
     ] },
     { id: "mat-i08", q: "Che faccia fa {P} quando scopre che il menù del matrimonio è tutto pesce crudo?", carte: [
       { lui: "disgusto", t: "Chiede di nascosto una pasta" },
@@ -80,7 +80,7 @@ SG_CHIDINOI.posti.push({
     { id: "mat-i11", q: "Arriva un ospite che nessuno conosce e si siede proprio accanto a {P}. Chi è?", carte: [
       { chi: "re", faccia: "indifferente", t: "Un re. Invitato da chi?" },
       { chi: "babbo", faccia: "felice", t: "Babbo Natale, a giugno" },
-      { chi: "vigile", faccia: "arrabbiato", t: "«Chi ha parcheggiato sul prato?»" },
+      { chi: "vigile", faccia: "arrabbiato", t: "Un parcheggiatore: «Due euro»" },
       { chi: "mago", faccia: "furbo", t: "Un mago: fa sparire i confetti" }
     ] },
     { id: "mat-i12", q: "Proprio durante il «sì», il telefono di {P} squilla a tutto volume. Cosa fa {P}?", carte: [
@@ -91,7 +91,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "mat-i13", q: "{P} va un attimo in bagno. Al ritorno, chi si è preso il suo posto a tavola?", carte: [
       { chi: "nonno", faccia: "felice", t: "Il nonno: ha mangiato anche il suo" },
-      { chi: "bimbo", faccia: "linguaccia", t: "Un bimbo, col suo cappello" },
+      { chi: "bimbo", faccia: "linguaccia", t: "Un bimbo: «Chi va a Roma…»" },
       { chi: "sposo", f: "d", faccia: "sonno", t: "La sposa: «Mi riposo un attimo»" },
       { chi: "cameriere", faccia: "estasi", t: "Un cameriere in pausa pranzo" }
     ] },
@@ -151,7 +151,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "mat-i23", q: "La sposa affida a {P} lo strascico del vestito per tutta la cerimonia. Cosa succede?", carte: [
       { e: "👣👗", t: "Ci inciampa sopra. Due volte" },
-      { e: "💂👗", t: "Lo regge serio, come un soldato" },
+      { e: "💂👗", t: "Lo regge come un soldato in parata" },
       { e: "📸👗", t: "Lo molla per fare le foto" },
       { e: "🌿👗", t: "Lo trascina sul prato, felice" }
     ] },
@@ -170,7 +170,7 @@ SG_CHIDINOI.posti.push({
   ],
   scrivi: [
     { id: "mat-s01", q: "Nel discorso da testimone, {P} confessa: «Quando lo sposo mi ha detto che si sposava, ho pensato ___»",
-      riserve: ["che fosse un pesce d'aprile", "a chi avrebbe lasciato la console", "finalmente qualcuno che lo sopporta"] },
+      riserve: ["che fosse un pesce d'aprile", "addio serate alla console", "finalmente qualcuno che lo sopporta"] },
     { id: "mat-s02", q: "{P} fa gli auguri agli sposi: «Vi auguro una vita piena d'amore e ___»",
       riserve: ["di parenti che avvisano prima di venire", "di vicini senza trapano", "di telecomandi che non spariscono"] },
     { id: "mat-s03", q: "{P} scrive il tema come alle elementari: «Il matrimonio del cugino è stato bello perché ___»",
@@ -178,7 +178,7 @@ SG_CHIDINOI.posti.push({
     { id: "mat-s04", q: "{P} fa leggere allo sposo una promessa: «Da oggi giuro solennemente di ___»",
       riserve: ["chiudere il tubetto del dentifricio", "non dire più «lo faccio dopo»", "imparare dove sta la lavatrice"] },
     { id: "mat-s05", q: "Alla cerimonia: «Chi ha qualcosa da dire parli ora». {P} alza la mano: «___»",
-      riserve: ["A che ora si mangia, di preciso?", "Ho parcheggiato in doppia fila", "Si mangia prima o dopo il sì?"] },
+      riserve: ["A che ora si mangia, di preciso?", "Ho parcheggiato in doppia fila", "Posso andare un attimo in bagno?"] },
     { id: "mat-s06", q: "Da testimone, {P} racconta: «La sera prima del matrimonio, lo sposo ___»",
       riserve: ["ha provato il vestito sei volte", "ha chiamato la mamma alle tre di notte", "ha imparato il discorso e poi l'ha perso"] },
     { id: "mat-s07", q: "Sul libro degli ospiti, {P} lascia una dedica agli sposi. Cosa scrive?",
@@ -196,7 +196,7 @@ SG_CHIDINOI.posti.push({
     { id: "mat-s13", q: "Lo sposo chiede a {P} di fargli da testimone. {P} accetta a una condizione: «___»",
       riserve: ["il discorso lo scrivi tu", "al buffet entro per primo", "niente balletti, per nessun motivo"] },
     { id: "mat-s14", q: "{P} manda un vocale all'amico che non è venuto al matrimonio. Cosa dice?",
-      riserve: ["Hai fatto bene: siamo alla nona portata", "Ti ho tenuto un confetto. L'ho mangiato", "Piange lo sposo, la zia, e pure io"] },
+      riserve: ["Hai fatto bene: siamo alla nona portata", "Ti ho tenuto un confetto. L'ho mangiato", "Qui piangono tutti: sposo, zia e io"] },
     { id: "mat-s15", q: "Dietro la macchina degli sposi, {P} attacca un cartello: «Appena sposati, ___»",
       riserve: ["suonate se avete fame", "seguiteci: offre lo sposo", "il clacson è per la nonna"] },
     { id: "mat-s16", q: "La nonna della sposa ferma {P}: «E tu, di chi sei?». Cosa risponde {P}?",
@@ -219,9 +219,9 @@ SG_CHIDINOI.posti.push({
     { id: "mat-d12", q: "Disegna su {P} la pettinatura fatta alle 6 dalla parrucchiera della sposa", su: "ritratto", adesivi: "💇🎀🌸✨" }
   ],
   chi: [
-    { id: "mat-c01", q: "Chi di noi arriverebbe al taglio della torta già senza cravatta e con le scarpe in mano?", titolo: "Scarpe in mano alla torta" },
+    { id: "mat-c01", q: "Chi di noi arriverebbe al taglio della torta già con le scarpe in mano?", titolo: "Scarpe in mano alla torta" },
     { id: "mat-c02", q: "Chi di noi passerebbe il matrimonio a fare dirette col telefono per i parenti non invitati?", titolo: "Diretta dal matrimonio" },
-    { id: "mat-c03", q: "Chi di noi arriverebbe al matrimonio col regalo ancora da incartare, da sistemare in macchina?", titolo: "Pacchetto in corsa" },
+    { id: "mat-c03", q: "Chi di noi arriverebbe al matrimonio col regalo ancora da incartare in macchina?", titolo: "Pacchetto in corsa" },
     { id: "mat-c04", q: "Chi di noi finirebbe al tavolo dei bambini… e ci si troverebbe benissimo?", titolo: "Capotavola dei bambini" },
     { id: "mat-c05", q: "Chi di noi assaggerebbe l'antipasto e direbbe «questo catering l'ho già mangiato a un altro matrimonio»?", titolo: "Recensione del catering" },
     { id: "mat-c06", q: "Chi di noi si presenterebbe al matrimonio col vestito bianco, «senza pensarci»?", titolo: "Bianco senza pensarci" },
@@ -250,9 +250,9 @@ SG_CHIDINOI.posti.push({
   immagini: [
     { id: "pra-i01", q: "Alle 13:30 suona il campanello: un parente a sorpresa si siede accanto a {P}. Chi è?", carte: [
       { chi: "zio", faccia: "esulta", t: "Lo zio lontano, carico di regali" },
-      { chi: "cugino", faccia: "indifferente", t: "Il cugino che viene solo a pranzo" },
+      { chi: "cugino", faccia: "indifferente", t: "Il cugino, coi contenitori vuoti" },
       { chi: "vicino", faccia: "estasi", t: "Il vicino: «Sentivo il ragù»" },
-      { chi: "prof", faccia: "sorpreso", t: "Il vecchio prof, amico del nonno" }
+      { chi: "prof", faccia: "sorpreso", t: "Il vecchio prof: interroga ancora" }
     ] },
     { id: "pra-i02", q: "La nonna riempie il piatto di {P} senza chiedere: è il quarto giro di cannelloni. Cosa fa {P}?", carte: [
       { e: "😋🙏", t: "Mangia tutto, per non offenderla" },
@@ -270,7 +270,7 @@ SG_CHIDINOI.posti.push({
       { chi: "papa", faccia: "esulta", t: "Il papà: brace accesa da ieri sera" },
       { chi: "zia", faccia: "felice", t: "La zia: tutto con la panna" },
       { chi: "cugino", faccia: "indifferente", t: "Il cugino: pasta al tonno per 20" },
-      { chi: "cuoco", faccia: "finto", t: "Un cuoco vero, scelto dalla nonna" }
+      { chi: "cuoco", faccia: "finto", t: "Uno chef, con la nonna al telefono" }
     ] },
     { id: "pra-i05", q: "La mamma annuncia: «Oggi a tavola niente telefoni». Cosa fa {P}?", carte: [
       { e: "📵😣", t: "Lo consegna e soffre in silenzio" },
@@ -311,7 +311,7 @@ SG_CHIDINOI.posti.push({
     { id: "pra-i11", q: "Un parente lontano abbraccia {P}: «Ti ricordi di me? Ti tenevo in braccio!». Cosa fa {P}?", carte: [
       { e: "😃❓", t: "«Certo!» e non sa chi sia" },
       { e: "🤷", t: "Ammette di non ricordarselo" },
-      { e: "🤗🔤", t: "Lo abbraccia col nome sbagliato" },
+      { e: "🤗🔤", t: "Lo abbraccia e sbaglia il nome" },
       { e: "👀🆘", t: "Cerca la mamma con lo sguardo" }
     ] },
     { id: "pra-i12", q: "Che faccia fa {P} quando, alle 18, la nonna chiede: «Allora, cosa mangiamo stasera?»", carte: [
@@ -354,7 +354,7 @@ SG_CHIDINOI.posti.push({
       { lui: "terrore", t: "Cerca il pane per salvarsi" },
       { lui: "finto", t: "«Meglio della nonna!» (bugia)" },
       { lui: "esulta", t: "Chiede il bis per incoraggiarlo" },
-      { lui: "pensieroso", t: "Cerca di capire cosa c'è dentro" }
+      { lui: "pensieroso", t: "Studia il piatto con sospetto" }
     ] },
     { id: "pra-i19", q: "Mentre tutti dormono, {P} trova in frigo il tiramisù «per stasera». Cosa fa?", carte: [
       { e: "🥄🤏", t: "Un cucchiaino, e liscia la crema" },
@@ -400,7 +400,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "pra-i26", q: "A tavola, chi fa a {P} la domanda più imbarazzante davanti a tutti?", carte: [
       { chi: "zia", faccia: "furbo", t: "La zia: «Allora, novità?»" },
-      { chi: "nonno", faccia: "pensieroso", t: "Il nonno: «E la macchina, quando?»" },
+      { chi: "nonno", faccia: "pensieroso", t: "Il nonno: «Ma quando ti sistemi?»" },
       { chi: "cugino", faccia: "linguaccia", t: "Il cugino: «Racconta di quando…»" },
       { chi: "mamma", faccia: "estasi", t: "La mamma: «Diglielo, dai!»" }
     ] }
@@ -431,13 +431,13 @@ SG_CHIDINOI.posti.push({
     { id: "pra-s12", q: "{P} si offre di apparecchiare. La nonna guarda e dice: «___»",
       riserve: ["La forchetta va a sinistra, tesoro", "Siediti, che fai solo danni", "Bene. Ora rifallo da capo"] },
     { id: "pra-s13", q: "{P} porta un amico al pranzo per la prima volta. Prima di entrare lo avverte: «___»",
-      riserve: ["Quando dici basta, tu continua", "Mai dire «sono pieno»", "Il nonno vince sempre a carte"] },
+      riserve: ["Se dici «basta», la nonna raddoppia", "Mai dire «sono pieno»", "Il nonno vince sempre a carte"] },
     { id: "pra-s14", q: "Il telegiornale delle 13 parla del pranzo dalla nonna di {P}. Il titolo è: «___»",
       riserve: ["Nonna da record: 7 portate, 0 avanzi", "Nipote dorme sul divano dalle 15", "Ragù avvistato dal satellite"] },
     { id: "pra-s15", q: "Alle 16 {P} prova ad andare via. La nonna si piazza sulla porta: «___»",
       riserve: ["E il caffè? E la frutta? E il dolce?", "Aspetta, ti incarto due cosette", "Già? Ma c'è ancora il secondo!"] },
     { id: "pra-s16", q: "{P} scrive il menù della domenica sulla lavagnetta della cucina. Ultima riga: «___»",
-      riserve: ["Riposino obbligatorio sul divano", "Il bis non si rifiuta", "Avanzi da portare via: non trattabili"] },
+      riserve: ["Riposino obbligatorio sul divano", "Il bis non si rifiuta", "Gli avanzi si portano via. Tutti"] },
     { id: "pra-s17", q: "{P} deve fare il caffè per venti con la moka da tre. Annuncia: «___»",
       riserve: ["Il primo giro è per chi sparecchia", "Tazzine piccole, sorsi piccoli", "Tranquilli: è decaffeinato. Credo"] }
   ],
@@ -452,7 +452,7 @@ SG_CHIDINOI.posti.push({
     { id: "pra-d08", q: "Disegna su {P} l'armatura per difendersi dal quarto bis della nonna", su: "ritratto", adesivi: "🛡️⚔️🪖" },
     { id: "pra-d09", q: "Disegna su {P} la faccia dopo un peperoncino scambiato per un peperone", su: "ritratto", adesivi: "🌶️🔥💦🧯" },
     { id: "pra-d10", q: "Disegna su {P} barattoli, limoni e uova regalati dalla nonna all'uscita", su: "ritratto", adesivi: "🫙🍋🥚🧺" },
-    { id: "pra-d11", q: "Disegna su {P} sciarpa e trombetta da stadio per la partita a tavola", su: "ritratto", adesivi: "🧣📺⚽📣" },
+    { id: "pra-d11", q: "Disegna su {P} sciarpa e trombetta da stadio per guardare la partita a tavola", su: "ritratto", adesivi: "🧣📺⚽📣" },
     { id: "pra-d12", q: "Disegna su {P} il maglione della nonna, con sopra la faccia del nonno", su: "ritratto", adesivi: "🧶❤️⭐" }
   ],
   chi: [
@@ -489,7 +489,7 @@ SG_CHIDINOI.posti.push({
       { chi: "rockstar", faccia: "esulta", t: "Prova la chitarra alle 23" },
       { chi: "bimbo", faccia: "linguaccia", t: "Suona il campanello e scappa" },
       { chi: "mago", faccia: "furbo", t: "Un mago: dalla porta, colombe" },
-      { chi: "dottore", faccia: "felice", t: "Ti visita in ascensore" }
+      { chi: "dottore", faccia: "felice", t: "Un medico: ti visita in ascensore" }
     ] },
     { id: "con-i02", q: "Alle 2 di notte, dal piano di sopra, arriva un rumore di biglie che rotolano. Cosa fa {P}?", carte: [
       { e: "🧹⬆️", t: "Batte sul soffitto con la scopa" },
@@ -500,8 +500,8 @@ SG_CHIDINOI.posti.push({
     { id: "con-i03", q: "Che faccia fa {P} quando apre la porta alle 8 e c'è la vicina con un foglio «da firmare»?", carte: [
       { lui: "finto", t: "«Ma certo!» (non ha letto niente)" },
       { lui: "arrabbiato", t: "Chiude la porta a metà frase" },
-      { lui: "felice", t: "Firma tutto e offre il caffè" },
-      { lui: "sonno", t: "Firma a occhi chiusi, in pigiama" }
+      { lui: "felice", t: "Legge tutto, anche il retro" },
+      { lui: "sonno", t: "«Torno subito» e non torna più" }
     ] },
     { id: "con-i04", q: "Chi è l'amministratore del condominio di {P}?", carte: [
       { chi: "avvocato", faccia: "sonno", t: "Legge il verbale per due ore" },
@@ -543,7 +543,7 @@ SG_CHIDINOI.posti.push({
       { lui: "disgusto", t: "Non respira per cinque piani" },
       { lui: "felice", t: "Lo accarezza tutto, e si bagna" },
       { lui: "terrore", t: "Si appiattisce contro lo specchio" },
-      { lui: "indifferente", t: "Ha già un cane più bagnato" }
+      { lui: "indifferente", t: "Corre a prendergli l'asciugamano" }
     ] },
     { id: "con-i11", q: "Quando {P} non è in casa, chi ritira i suoi pacchi?", carte: [
       { chi: "nonna", faccia: "furbo", t: "La signora del primo: li apre" },
@@ -606,10 +606,10 @@ SG_CHIDINOI.posti.push({
       { e: "🚪🏃", t: "Esce dal gruppo. Per sempre" }
     ] },
     { id: "con-i21", q: "Ad agosto parte tutto il palazzo e lascia le chiavi di casa a {P}. Cosa succede?", carte: [
-      { e: "🔑🔑🔑", t: "Un portachiavi gigante con tutte" },
+      { e: "🔑🔑🔑", t: "Gira con 40 chiavi al collo" },
       { e: "🔑❓", t: "Ne perde un mazzo il primo giorno" },
       { e: "🔦🏠", t: "Fa il giro delle case ogni sera" },
-      { e: "🔑👴", t: "Le gira al portiere: troppo" }
+      { e: "🔑👴", t: "Le molla al portiere: troppa ansia" }
     ] },
     { id: "con-i22", q: "Davanti alla porta di {P}: una torta e un biglietto, «Scusa per il rumore. Il vicino». E {P}?", carte: [
       { e: "😋🍰", t: "La mangia e perdona tutti" },
@@ -631,7 +631,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "con-i25", q: "Che faccia fa {P} quando al citofono dicono «Pacco per lei!» e non ha ordinato niente?", carte: [
       { lui: "sorpreso", t: "Lo apre, poi si chiede di chi è" },
-      { lui: "esulta", t: "È Natale, chiunque sia stato" },
+      { lui: "esulta", t: "Lo tiene: è un regalo del destino" },
       { lui: "pensieroso", t: "Ripensa agli acquisti notturni" },
       { lui: "furbo", t: "Firma col nome del vicino" }
     ] },
@@ -662,7 +662,7 @@ SG_CHIDINOI.posti.push({
     { id: "con-s09", q: "{P} scrive il verbale della riunione di condominio. Cosa c'è nell'ultima riga?",
       riserve: ["Finita alle 2. Deciso niente", "La siepe resta. La pace no", "Il signor Bruno ha finito i biscotti"] },
     { id: "con-s10", q: "Il corriere lascia un avviso sulla porta di {P}: «Passato alle 10:02, ___»",
-      riserve: ["ho sentito la TV, ma va bene", "il pacco è dalla signora curiosa", "torno quando sarai sotto la doccia"] },
+      riserve: ["so che sei in casa: sento la TV", "il pacco è dalla signora curiosa", "torno quando sarai sotto la doccia"] },
     { id: "con-s11", q: "La vicina curiosa racconta a tutto il palazzo la vita di {P}. Cosa dice?",
       riserve: ["Un pacco al giorno. Ma che lavoro fa?", "Rientra alle 3 e canta sulle scale", "Ha un gatto che nessuno ha mai visto"] },
     { id: "con-s12", q: "Qualcuno blocca il garage di {P}. Sul parabrezza, {P} lascia scritto: «___»",
@@ -725,7 +725,7 @@ SG_CHIDINOI.posti.push({
     { id: "sag-i01", q: "Arriva {P} alla sagra. Chi c'è sul palco, stasera?", carte: [
       { chi: "dj", faccia: "esulta", t: "Un DJ che mette solo la polka" },
       { chi: "rockstar", faccia: "esulta", t: "La band del paese, sempre stonata" },
-      { chi: "presentatore", faccia: "furbo", t: "Chiama sul palco «quello là»" },
+      { chi: "presentatore", faccia: "furbo", t: "Un comico che cerca volontari" },
       { chi: "clown", faccia: "felice", t: "Un clown che fa bolle giganti" }
     ] },
     { id: "sag-i02", q: "Alla sagra c'è il toro meccanico, e tutti si girano verso {P}. Cosa succede?", carte: [
@@ -738,7 +738,7 @@ SG_CHIDINOI.posti.push({
       { lui: "esulta", t: "«Ancora un giro!»" },
       { lui: "disgusto", t: "Cerca una panchina, subito" },
       { lui: "terrore", t: "Le mani ancora sulla sbarra" },
-      { lui: "indifferente", t: "Ha mangiato un panino durante" }
+      { lui: "indifferente", t: "Durante il giro ha fatto merenda" }
     ] },
     { id: "sag-i04", q: "Chi riesce a vendere a {P} la cosa più inutile della sagra?", carte: [
       { chi: "contadino", faccia: "furbo", t: "Il contadino: 4 chili di zucchine" },
@@ -766,7 +766,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "sag-i08", q: "La TV locale vuole intervistare {P} sulla sagra. Chi ha il microfono?", carte: [
       { chi: "presentatore", faccia: "estasi", t: "Un presentatore in giacca lucida" },
-      { chi: "influencer", f: "d", faccia: "felice", t: "Una influencer che non sa dov'è" },
+      { chi: "influencer", f: "d", faccia: "felice", t: "Un'influencer che non sa dov'è" },
       { chi: "nonno", faccia: "furbo", t: "Un nonno che fa solo domande sue" },
       { chi: "bimbo", faccia: "esulta", t: "Un bimbo col microfono finto" }
     ] },
@@ -795,10 +795,10 @@ SG_CHIDINOI.posti.push({
       { e: "🏆☁️", t: "Tenuto in mano come un trofeo" }
     ] },
     { id: "sag-i13", q: "Che faccia fa {P} quando l'altoparlante annuncia: «È finita la porchetta»?", carte: [
-      { lui: "triste", t: "Annusa l'aria dove c'era" },
+      { lui: "triste", t: "Annusa l'aria con nostalgia" },
       { lui: "arrabbiato", t: "Vuole parlare con la Pro Loco" },
       { lui: "indifferente", t: "Ha tre panini nello zaino" },
-      { lui: "furbo", t: "Conosce il porchettaro: ce n'è" }
+      { lui: "furbo", t: "Il porchettaro ne ha da parte" }
     ] },
     { id: "sag-i14", q: "Alla sfilata, chi guida il trattore con sopra {P}?", carte: [
       { chi: "contadino", faccia: "sonno", t: "Il contadino, a tre all'ora" },
@@ -857,7 +857,7 @@ SG_CHIDINOI.posti.push({
     { id: "sag-i23", q: "Il porchettaro sparisce per un'ora e lascia a {P} lo stand, con la fila davanti. Cosa succede?", carte: [
       { e: "🥪🥪", t: "Panini giganti: stand in perdita" },
       { e: "🤫🐷", t: "Crosticina solo agli amici" },
-      { e: "😋🐷", t: "Mezza porchetta, di nascosto" },
+      { e: "😋🐷", t: "Si mangia mezza porchetta" },
       { e: "📈🏷️", t: "Alza i prezzi e raddoppia" }
     ] },
     { id: "sag-i24", q: "Il cantante della serata chiama {P} sul palco per un duetto davanti a tutto il paese. Cosa fa?", carte: [
@@ -868,7 +868,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "sag-i25", q: "Che faccia fa {P} quando il mago della sagra tira fuori dal cappello il suo portafoglio?", carte: [
       { lui: "sorpreso", t: "Si tasta tutte le tasche" },
-      { lui: "terrore", t: "Controlla che ci sia ancora tutto" },
+      { lui: "terrore", t: "Chiede al mago di rifarlo" },
       { lui: "esulta", t: "Applaude: trucco del secolo" },
       { lui: "furbo", t: "Era d'accordo col mago" }
     ] },
@@ -920,7 +920,7 @@ SG_CHIDINOI.posti.push({
     { id: "sag-d02", q: "Disegna su {P} il costume della sua contrada per il palio degli asini", su: "ritratto", adesivi: "🐴🚩🛡️🎽" },
     { id: "sag-d03", q: "Disegna su {P} il costume da ortaggio per la sfilata dei carri", su: "ritratto", adesivi: "🥕🍆🧅🌽🥬" },
     { id: "sag-d04", q: "Disegna su {P} tutti i premi vinti al tirassegno, addosso", su: "ritratto", adesivi: "🐟🦄🎈🧸" },
-    { id: "sag-d05", q: "Disegna su {P} la caricatura della sagra: esagera la sua passione", su: "ritratto", adesivi: "🎨🖌️👑" },
+    { id: "sag-d05", q: "Disegna su {P} una caricatura: esagera la sua più grande passione", su: "ritratto", adesivi: "🎨🖌️👑" },
     { id: "sag-d06", q: "Disegna la mascotte della sagra della porchetta, inventata da {P}", su: "scena", adesivi: "🐷👑🧢🎉" },
     { id: "sag-d07", q: "Disegna la giostra nuova inventata da {P}", su: "scena", adesivi: "🌀🚀🐉🎢" },
     { id: "sag-d08", q: "Disegna la pista dell'autoscontro quando guida {P}", su: "scena", adesivi: "🚗💥🚧⭐" },
@@ -1122,7 +1122,7 @@ SG_CHIDINOI.posti.push({
     { id: "pro-s05", q: "{P} compila il modulo dell'accettazione. Alla voce «Note», scrive: «___»",
       riserve: ["Mordo se mi fate la puntura", "Mi piace il budino al cioccolato", "Sono qui solo per accompagnare"] },
     { id: "pro-s06", q: "{P} racconta l'incidente sui social per fare colpo. Cosa scrive?",
-      riserve: ["Incidente in missione. Missione: cucina", "Ho salvato un gatto. Il gatto sta bene", "Non posso dire di più. Missione segreta"] },
+      riserve: ["Incidente in missione. Missione: cucina", "Ho salvato un gatto. Il gatto sta bene", "Non posso dire altro. È segreto di Stato"] },
     { id: "pro-s07", q: "L'infermiere strappa il cerotto a {P} con un colpo solo. Cosa urla {P}?",
       riserve: ["Mamma! Mammaaaa!", "Piano, era un cerotto vintage", "Ci eravamo affezionati!"] },
     { id: "pro-s08", q: "In sala d'attesa {P} fonda un gruppo WhatsApp con gli altri pazienti. Come si chiama?",
@@ -1162,7 +1162,6 @@ SG_CHIDINOI.posti.push({
   ],
   chi: [
     { id: "pro-c01", q: "Chi di noi finirebbe al pronto soccorso per una scivolata sul pavimento appena lavato dalla mamma?", titolo: "Scivolata sul bagnato" },
-    { id: "pro-c02", q: "Chi di noi, in sala d'attesa, farebbe amicizia con tutti e saprebbe la storia di ogni paziente?", titolo: "Ufficio informazioni" },
     { id: "pro-c03", q: "Chi di noi andrebbe al pronto soccorso per una scheggia nel dito e avviserebbe tutti i parenti?", titolo: "Dramma della scheggia" },
     { id: "pro-c04", q: "Chi di noi arriverebbe al pronto soccorso col pigiama dei dinosauri, senza accorgersene?", titolo: "Pigiama coi dinosauri" },
     { id: "pro-c05", q: "Chi di noi, durante l'attesa, girerebbe tutto l'ospedale e tornerebbe con la mappa dei bagni migliori?", titolo: "Mappa dei bagni migliori" },
