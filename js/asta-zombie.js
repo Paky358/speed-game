@@ -186,6 +186,8 @@
     var sale = S.length >= (NN.folla || 99) ? NN.saleFolla : NN.sale;   // a ogni prova diventa più dura
     // 👣📌 (23 dic 2026, idea del proprietario) le tracce: un oggetto non d'oro ne può lasciare una, che torna a galla in una prova di un altro tipo.
     // Frasi, numeri e interruttore stanno in data/asta-tracce.js: se quel file non è caricato il racconto è quello di sempre
+    // 🏎️ (24 dic 2026, la Scuderia) un mondo può dare un nome suo alle fasi (M.testi.fasi: «Giro 1», «Giro 7»…) al posto di Notte e Giorno
+    var FASI = M.testi && M.testi.fasi;
     var TR = (radice.SG_ASTA_TRACCE || {})[M === ZOMBIE ? "zombie" : M.id] || null, lasciate = 0;
     function manca(s, p) { return !s.visti[p] && !!s.kit[p][0]; }
     function tuttoVisto() { return vivi().every(function (s) { return PP.every(function (p) { return !manca(s, p); }); }); }
@@ -223,6 +225,7 @@
       var tipo = pesca(R, tipi); ultimi[notte ? 1 : 0] = tipo;
       var E = EMG[tipo]; if (f >= grazia) usi[E.posto] = (usi[E.posto] || 0) + 1;   // (le prime prove non buttano fuori nessuno: non contano)
       momenti.push({ k: "fase", notte: notte, g: g, ultima: ultima, tipo: tipo, nome: E.nome, e: E.e });
+      if (FASI) momenti[momenti.length - 1].titolo = FASI[f];
       // chi viene messo alla prova: chi non c'era nella fase di prima sempre; gli altri pesati (chi ha poco passa inosservato,
       // chi ha fatto rumore attira l'orda)
       var V = vivi(), n = Math.max(1, Math.min(V.length, Math.round(V.length * (giro ? NN.quanti : NN.quantiDopo || NN.quanti)))), scelti = [];
@@ -280,7 +283,7 @@
           m.traccia = fT[0].replace(/\{A\}/g, s.nome);
         }
         // le conseguenze: l'oggetto perso (o il compagno scappato) non torna; la ferita si ricorda (e si cura col compagno giusto)
-        if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = (notte ? "Notte " : "Giorno ") + g; }
+        if (es === "male") { s.vivo = false; usciti.push(s.i); m.fuori = 1; s.quando = FASI ? FASI[f] : (notte ? "Notte " : "Giorno ") + g; }
         else if (eff === "perde" || eff === "scappa") { var via = s.kit[E.posto].shift(); via._p = E.posto; s.persi.push(via); if (s.causa === via.nome) s.causa = null;   // (perso quello che faceva rumore: non è più lui ad attirarli)
           m.cambi = [{ chi: s.i, posto: E.posto, ora: mini(s.kit[E.posto][0]), via: mini(via), ris: riserva(s, E.posto) }];
           if (s.kit[E.posto][0]) m.resta = mini(s.kit[E.posto][0]); }   // (al suo posto arriva la riserva: il racconto lo dice)
@@ -341,6 +344,7 @@
     function duelloZ(f, notte, g) {
       var V = mescola(R, vivi()), D = FE.duello, MD = M.duello;
       momenti.push({ k: "fase", notte: notte, g: g, ultima: true, tipo: MD.tipo, nome: MD.nome, e: MD.e });
+      if (FASI) momenti[momenti.length - 1].titolo = M.testi.fasiDuello;
       var it = frase(R, ctx, D.intro, V[0], V[1]) || { fatto: V[0].nome + " e " + V[1].nome + " vedono l'elicottero.", battuta: "" };
       momenti.push({ k: "elic", a: V[0].i, b: V[1].i, fatto: it.fatto, battuta: it.battuta });
       function peso(x, p, piu) { var o = x.kit[p][0], v = 1 + (o ? VAL[o.tier] : 0) + (piu || 0) - 0.5 * x.ferito; return v * v; }
@@ -366,7 +370,9 @@
       elic = V2.filter(function (s) { return s !== vince; }).map(function (s) { return s.i; });
       V2.forEach(function (s) { if (s !== vince) { s.vivo = false; usciti.push(s.i); s.quando = "alba"; } });
     } else vince = V2[0];
-    var fin = frase(R, ctx, duello ? FE.duello.fine : elic ? (F.finale || {}).elicottero : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
+    // 🏝️ (24 dic 2026, i Naufraghi) in un mondo con M.finale il lieto fine lo racconta l'oggetto di quel posto (il piano per andarsene), se chi vince ce l'ha ancora
+    var oF = M.finale && !duello && !elic ? vince.kit[M.finale][0] : null, suo = oF && (F.ogg[oF.nome] || {}).finale;
+    var fin = frase(R, ctx, duello ? FE.duello.fine : elic ? (F.finale || {}).elicottero : suo && suo.length ? suo : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
     var nomiB = elic ? elic.map(function (i) { return S[i].nome; }).join(" e ") : "";
     momenti.push({ k: "fine", chi: vince.i, elic: elic, duello: duello ? 1 : 0, fatto: fin.fatto.replace(/\{B\}/g, nomiB), battuta: (fin.battuta || "").replace(/\{B\}/g, nomiB) });
     // il momento che ha deciso: quello in cui è uscito l'ultimo rivale (o l'elicottero)
