@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 09:42 · 🕵️ L'Infiltrato, Serata piccante e Marche e negozi · PUBBLICATO · **52 coppie nuove** (Serata piccante 120→150, Marche 128→150), ora 2.642 (novità v758).
 - 24 dic 2026 09:33 · chat «Balla e party game» · PUBBLICATO · La Balla Colossale: 79 notizie nuove controllate tre volte (da 1.122 a 1.201) (novità v757); prima, seconda lettura sul web di tutte le 5.996 domande vecchie del Quiz (nota per la chat del Quiz) · salvataggio di questa riga
 - 24 dic 2026 09:25 · 📚 Il Quiz, doppioni (dal Cervello) · PUBBLICATO · tolte 27 domande che chiedevano la stessa cosa di un'altra (Tetris, Mr. Bean, l'anno luce, la maratona…), tenuta la scritta meglio di ogni coppia: ora 10.204 domande. Prova corta OK. L'elenco è in D:/SG-quiz-prove/nuove5/doppioni/tolte.txt.
 - 24 dic 2026 09:06 · 🃏 Giochi di carte, giro sul computer (notte, dal Cervello) · PUBBLICATO · Black Jack a 1366x768: punteggi coperti dalla puntata, scritte del tavolo accavallate, carta del banco sotto il gettone; fumetti di fianco alla faccia; Poker (in arrivo): fumetto di chi sta in alto e battute spezzate. Gettone dell'ospite controllato in partita in Nomi, Cose e Città, Taboo, Palla a Pendolo e Una Vita Perfetta… Quasi: giusto. Telefono invariato (novità v756) · ramo claude/vigorous-chebyshev-d1fd90

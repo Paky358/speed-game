@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 758,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 52 coppie di parole",
+    descrizione: [
+      "Serata piccante: 30 coppie in più, tra appuntamenti, gelosie e figuracce.",
+      "Marche e negozi: 22 in più, dalle bibite alla colla."
+    ]
+  },
+  {
     v: 757,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: 79 notizie nuove",
