@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 770,
+    data: "24 dicembre 2026",
+    titolo: "🦉 Mini Asta: il gufo è tutto nostro",
+    descrizione: [
+      "Il gufo e il quadrifoglio di rigori e punizioni ora sono disegnati da noi, e così il muro e la faccina che dorme nei premi della giornata.",
+      "Immagini nuove anche negli altri giochi: megafono, microfono, ghiaccio, braccio, soldi, petardo e peperoncino."
+    ]
+  },
+  {
     v: 769,
     data: "24 dicembre 2026",
     titolo: "🔨 L'Asta: Scuderia e Naufraghi col loro sfondo",
