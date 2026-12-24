@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 766,
+    data: "24 dicembre 2026",
+    titolo: "🔨 L'Asta: due temi nuovi, Scuderia e Naufraghi",
+    descrizione: [
+      "🏎️ La Scuderia: compri il pilota, l'accessorio, i box e il tifo in tribuna, poi il Gran Premio si racconta giro per giro. Vince chi taglia il traguardo.",
+      "🏝️ I Naufraghi: compri quello che hai salvato, il riparo, il compagno e il piano per andartene. Vince chi torna a casa, ma c'è chi sull'isola si trova così bene che ci resta.",
+      "Il tema si sceglie nelle regole, prima di cominciare: adesso sono quattro."
+    ]
+  },
+  {
     v: 765,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: tre carte più precise",
