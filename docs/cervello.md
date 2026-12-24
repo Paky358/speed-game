@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 01:08 · 🎡 Ruota Fortunata, rilettura di qualità (notte, dal Cervello) · PUBBLICATO · tutte le 6.263 frasi rilette (categoria, si dice davvero, misura, quasi doppioni): 24 corrette, 10 spostate di categoria, 120 tolte, quasi tutte quasi doppioni; ora 6.143. Prova corta verde (tutte misurate nel tabellone a 360x640); batteria lunga in fila. Niente novità scritta · salvataggio `ruota-ripasso-salva`
 - 24 dic 2026 00:53 · 🎨 Disegna e Indovina: rilettura di tutte le parole · PUBBLICATO · 2.122 rilette (1.274 di oggi + 848 vecchie): 34 tolte, 245 cambiate di livello, più di 700 con risposte giuste in più, ora 2.088; sistemate le frasi di 5 parole che non valevano mai e tre ritocchi con le parole lunghe (novità v745) · questo salvataggio
 - 24 dic 2026 00:20 · 🤥 La Balla Colossale, notizie vecchie ricontrollate (dal Cervello) · PUBBLICATO · 733 su 733 verificate con la fonte: 619 giuste, 111 corrette (dettagli esagerati, numeri vecchi, balle che erano vere), 3 tolte (falsi miti). Ora 1.122 notizie.
 - 24 dic 2026 00:16 · 📜 La Linea del Tempo, controllo delle 1.896 carte vecchie (notte, dal Cervello) · PUBBLICATO · tutte verificate alla cieca con fonti diverse da Wikipedia (18 solo Wikipedia): 1 anno corretto, 27 precisate, 12 tolte (novità v744), ora 2.616. Le 12 dubbie NON toccate.
