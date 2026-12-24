@@ -9,3 +9,7 @@
 - Prima e dopo: `D:/SG-ddv-verifica/taboo-prima.js` e `taboo-dopo.js`.
 
 - **24 dic 2026**: in alto «Squadra A · tu» si legge intera anche mentre c'è «Pronti?», fino ai telefoni larghi 320: meno bordo ai lati del riquadro, la scritta è grande come prima.
+
+## 24 dic 2026 · Le carte in inglese e in spagnolo (dal Cervello): SPENTE
+- `data/en/taboo-carte.js` (inglese americano) e `data/es/taboo-carte.js` (uno spagnolo solo per Spagna e America Latina), nate dalle 1.353 online, stessi tre livelli. Nessuno le carica. Le vietate sono ripensate nella lingua, non tradotte; le parole solo italiane sono sostituite. Scritte da un aiutante e rilette da un altro. Elenco in `docs/inglese/` e `docs/spagnolo/taboo-patata-fuori.md`.
+- Da fare prima di accenderle: una partita di prova e un madrelingua per lingua.
