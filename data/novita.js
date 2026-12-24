@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 772,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 389 voci nuove nei giochi veloci",
+    descrizione: [
+      "⏳ Ruota del Tempo: 130 anni nuovi da indovinare, dalla Coppa del Mondo ritrovata da un cane allo schiaffo agli Oscar.",
+      "🌍 GiraMondo: 103 parole nuove dal mondo, come il giapponese IRUSU: far finta di non essere in casa.",
+      "🧩 Cruciverba: 156 temi nuovi, da One Piece ai piatti romani."
+    ]
+  },
+  {
     v: 771,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: 113 carte nuove",
