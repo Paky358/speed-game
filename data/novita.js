@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 793,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 98 carte nuove",
+    descrizione: [
+      "25 di Storia, 25 di Musica, 25 di Cinema e 23 di Invenzioni: ora le carte sono 3.329.",
+      "Ci sono il Re Sole a Versailles, la nave incastrata nel Canale di Suez, «Houston, abbiamo un problema», «Macarena», «Barbie Girl», «Shrek 2» e i Minions."
+    ]
+  },
+  {
     v: 792,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 31 notizie",

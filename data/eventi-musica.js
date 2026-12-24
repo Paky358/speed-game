@@ -344,6 +344,32 @@
     { anno: 2017, titolo: "Ed Sheeran pubblica il singolo «Shape of You»", fatto: "L'aveva scritta pensando che potesse cantarla Rihanna." },
     { anno: 2019, titolo: "The Weeknd pubblica il singolo «Blinding Lights»", fatto: "È arrivato in cima alle classifiche in oltre 30 Paesi." },
     { anno: 2020, titolo: "L'Eurovision viene annullato per la prima volta", fatto: "Al posto della gara va in onda uno spettacolo senza classifica con le canzoni scelte." },
-    { anno: 2021, titolo: "I Daft Punk annunciano che si separano", fatto: "L'addio arriva con un video su YouTube intitolato «Epilogue», senza spiegare il perché." }
+    { anno: 2021, titolo: "I Daft Punk annunciano che si separano", fatto: "L'addio arriva con un video su YouTube intitolato «Epilogue», senza spiegare il perché." },
+    // 24 dic 2026, blocco 6: anno trovato due volte da due mani diverse
+    { anno: 1964, titolo: "Parte la gara di canzoni «Un disco per l'estate»", fatto: "La prima edizione si tenne al Casinò di Saint-Vincent, in Valle d'Aosta, e la presentò Pippo Baudo." },
+    { anno: 1969, titolo: "I Beatles suonano a sorpresa sul tetto della loro casa discografica", fatto: "Durante il concerto arriva la polizia, che chiede di abbassare il volume." },
+    { anno: 1981, titolo: "Heather Parisi canta «Cicale»", fatto: "Era la sigla di un varietà del sabato sera, e il 45 giri arrivò al primo posto in classifica." },
+    { anno: 1983, titolo: "Gazebo lancia la canzone «I Like Chopin»", fatto: "Il suo vero nome è Paul Mazzolini ed è nato a Beirut." },
+    { anno: 1984, titolo: "Raf pubblica «Self Control», cantata in inglese", fatto: "La incide anche l'americana Laura Branigan, e le due versioni fanno successo in mezza Europa." },
+    { anno: 1988, titolo: "Lucio Dalla e Gianni Morandi pubblicano l'album «Dalla/Morandi»", fatto: "Dentro c'è «Vita», con il testo scritto da Mogol." },
+    { anno: 1993, titolo: "I Corona pubblicano in Italia «The Rhythm of the Night»", fatto: "Nel video e sul palco c'è la brasiliana Olga Souza, diventata il volto del progetto." },
+    { anno: 1993, titolo: "Gli spagnoli Los del Río pubblicano la prima versione di «Macarena»", fatto: "L'idea del ritornello venne a una festa in Venezuela, guardando ballare un'insegnante di flamenco." },
+    { anno: 1997, titolo: "Gli Aqua pubblicano «Barbie Girl»", fatto: "La casa della bambola fece causa per la canzone, ma i giudici le diedero torto." },
+    { anno: 1998, titolo: "Mina e Celentano pubblicano l'album «Mina Celentano»", fatto: "Dentro c'è «Acqua e sale», e nel libretto i due cantanti sono trasformati in paperi da fumetto." },
+    { anno: 1999, titolo: "Ricky Martin pubblica «Livin' la Vida Loca»", fatto: "Negli Stati Uniti la canzone resta al primo posto della classifica Billboard per cinque settimane di fila." },
+    { anno: 2002, titolo: "Cesare Cremonini pubblica «Bagus», il primo album da solista", fatto: "Tra le canzoni estratte dal disco ci sono «Latin Lover» e «PadreMadre»." },
+    { anno: 2003, titolo: "Le Vibrazioni pubblicano il singolo «Dedicato a te»", fatto: "Nel video una ragazza cammina per Milano e incontra uno alla volta i componenti del gruppo." },
+    { anno: 2005, titolo: "In Belgio si tiene il primo festival Tomorrowland", fatto: "L'idea è di due fratelli, Manu e Michiel Beers, e la festa si fa nella cittadina di Boom." },
+    { anno: 2007, titolo: "Rihanna pubblica il singolo «Umbrella»", fatto: "Nel brano c'è anche Jay-Z, e nel Regno Unito resta in testa alla classifica per 10 settimane di fila." },
+    { anno: 2008, titolo: "Lady Gaga debutta col singolo «Just Dance»", fatto: "Tra gli autori c'è anche il cantante Akon, che si sente nei cori." },
+    { anno: 2013, titolo: "La band coreana dei BTS fa il suo debutto", fatto: "Prima del successo i sette ragazzi vivevano insieme e si allenavano per ore ogni giorno." },
+    { anno: 2014, titolo: "Taylor Swift pubblica il singolo «Shake It Off»", fatto: "Con questa canzone lancia la sua svolta dal country al pop." },
+    { anno: 2016, titolo: "Bob Dylan vince il Premio Nobel per la letteratura", fatto: "Non andò a Stoccolma alla cerimonia, spiegando di avere già altri impegni." },
+    { anno: 2022, titolo: "Fedez, Tananai e Mara Sattei cantano «La dolce vita»", fatto: "Il brano è un twist, ispirato anche a «Twist and Shout» dei Beatles." },
+    { anno: 2023, titolo: "Fedez, Annalisa e gli Articolo 31 cantano «Disco Paradise»", fatto: "Nella canzone Fedez e J-Ax tornano a cantare insieme dopo una lunga pausa." },
+    { anno: 2023, titolo: "Shakira e il dj Bizarrap pubblicano la loro «Music Session»", fatto: "La collaborazione fu confermata sui social appena il giorno prima dell'uscita." },
+    { anno: 2023, titolo: "Miley Cyrus pubblica il singolo «Flowers»", fatto: "Aveva annunciato la data di uscita durante il suo speciale TV di Capodanno." },
+    { anno: 2024, titolo: "Lo svizzero Nemo vince l'Eurovision con «The Code»", fatto: "Oltre a cantare e rappare, Nemo suona anche violino, pianoforte e batteria." },
+    { anno: 2024, titolo: "I Linkin Park tornano con una nuova cantante, Emily Armstrong", fatto: "Con lei entra nel gruppo anche un nuovo batterista, Colin Brittain." }
   ]
 });
