@@ -20,7 +20,7 @@ SG_CHIDINOI.posti.push({
     { id: "pri-i01", q: "Chi sarebbe il compagno di cella di {P}?", carte: [
       { chi: "detenuto", faccia: "furbo", piu: { mano: "microfono" }, t: "Canta l'opera alle tre di notte" },
       { chi: "nonno", faccia: "felice", piu: { mano: "libro" }, t: "Dentro da 40 anni, sa tutto" },
-      { chi: "mago", faccia: "pensieroso", t: "Giura di poter sparire" },
+      { chi: "mago", faccia: "pensieroso", t: "Giura di saper attraversare i muri" },
       { chi: "contadino", faccia: "estasi", t: "Coltiva pomodori nel lavandino" }
     ] },
     { id: "pri-i02", q: "Chi è l'avvocato d'ufficio che tocca a {P}?", carte: [
@@ -30,10 +30,10 @@ SG_CHIDINOI.posti.push({
       { chi: "avvocato", f: "d", faccia: "arrabbiato", t: "Litiga col giudice, e pure con te" }
     ] },
     { id: "pri-i03", q: "Chi è il secondino del braccio dove finisce {P}?", carte: [
-      { chi: "secondino", faccia: "felice", piu: { mano: "tazza" }, t: "Ti porta il caffè e ti dice i guai" },
+      { chi: "secondino", faccia: "felice", piu: { mano: "tazza" }, t: "Ti porta il caffè e spettegola" },
       { chi: "secondino", faccia: "arrabbiato", t: "Fischia anche quando russi" },
       { chi: "secondino", f: "d", faccia: "innamorato", piu: { mano: "libro" }, t: "Legge poesie in corridoio" },
-      { chi: "secondino", faccia: "furbo", piu: { mano: "telefono" }, t: "Ha fatto il gruppo del braccio B" }
+      { chi: "secondino", faccia: "furbo", piu: { mano: "telefono" }, t: "Ha fatto la chat del braccio B" }
     ] },
     { id: "pri-i04", q: "Chi viene a trovare {P} all'ora dei colloqui?", carte: [
       { chi: "mamma", faccia: "arrabbiato", t: "La mamma: «Te l'avevo detto»" },
@@ -43,7 +43,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "pri-i05", q: "Chi è il direttore del carcere dove finisce {P}?", carte: [
       { chi: "capo", faccia: "felice", piu: { mano: "tazza" }, t: "Riunione del lunedì coi detenuti" },
-      { chi: "prof", faccia: "pensieroso", t: "Interroga i detenuti a sorpresa" },
+      { chi: "prof", faccia: "pensieroso", t: "Fa interrogazioni a sorpresa" },
       { chi: "re", faccia: "indifferente", t: "Si fa chiamare «Sua Eccellenza»" },
       { chi: "cuoco", faccia: "estasi", t: "Pensa solo al menù della domenica" }
     ] },
@@ -59,8 +59,8 @@ SG_CHIDINOI.posti.push({
       { chi: "bimbo", faccia: "furbo", piu: { mano: "lecca" }, t: "Il bambino che ha filmato tutto" },
       { chi: "vigile", faccia: "indifferente", t: "Il vigile che ti multa da 10 anni" }
     ] },
-    { id: "pri-i08", q: "Chi sceglie {P} come compagno per l'evasione?", carte: [
-      { chi: "mago", faccia: "furbo", t: "Sparire? Il trucco è quasi pronto" },
+    { id: "pri-i08", q: "Chi è il complice di {P} per l'evasione?", carte: [
+      { chi: "mago", faccia: "furbo", t: "Il mago: «Vi faccio sparire io»" },
       { chi: "scout", faccia: "esulta", t: "Ha lo zaino pronto da sei mesi" },
       { chi: "nonno", faccia: "pensieroso", t: "Il nonno: conosce ogni tombino" },
       { chi: "influencer", faccia: "estasi", t: "Vuole fare la diretta della fuga" }
@@ -85,13 +85,13 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "pri-i12", q: "In cella c'è una tv sola, due canali e un telecomando. Come lo gestisce {P}?", carte: [
       { e: "📺👑", t: "Decide sempre cosa si guarda" },
-      { e: "🤝📺", t: "Diventa amico di chi ce l'ha" },
+      { e: "🤝📺", t: "Fa amicizia con chi ce l'ha" },
       { e: "📖😤", t: "Legge e si lamenta del volume" },
       { e: "📅📺", t: "Fa i turni, scritti sul muro" }
     ] },
     { id: "pri-i13", q: "In cortile serve un soprannome da duro. Come si fa chiamare {P}?", carte: [
       { e: "🦈", t: "«Lo Squalo» (non sa nuotare)" },
-      { e: "🎓", t: "«Il Prof» (corregge i muri)" },
+      { e: "🎓", t: "«Il Prof» (corregge le scritte)" },
       { e: "🥄", t: "«Er Cucchiaino»" },
       { e: "🙋", t: "Nome e cognome, gentilmente" }
     ] },
@@ -133,7 +133,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "pri-i20", q: "«Chi fa il nome del ladro di merendine esce un mese prima». {P} lo sa. Cosa fa?", carte: [
       { e: "🗣️📅", t: "Parla subito: un mese è un mese" },
-      { e: "🤐", t: "Muto: mai fare la spia" },
+      { e: "🤐", t: "Bocca cucita: mai fare la spia" },
       { e: "🤝✌️", t: "Tratta: «Facciamo due mesi»" },
       { e: "🍫➗", t: "Si fa dare metà merendine" }
     ] },
@@ -189,7 +189,7 @@ SG_CHIDINOI.posti.push({
       { lui: "innamorato", t: "Li mette tutti e sei insieme" },
       { lui: "finto", t: "«Bellissimi!» (pungono)" },
       { lui: "felice", t: "Li baratta: un budino al paio" },
-      { lui: "imbarazzo", t: "L'ha visto tutto il braccio B" }
+      { lui: "imbarazzo", t: "Li sfoggia in tutto il braccio B" }
     ] },
     { id: "pri-i30", q: "Che faccia fa {P} quando il giudice dice «cento anni di lavori domestici»?", carte: [
       { lui: "terrore", t: "Chiede di parlare con la mamma" },
@@ -200,7 +200,7 @@ SG_CHIDINOI.posti.push({
   ],
   scrivi: [
     { id: "pri-s01", q: "{P} fa l'unica telefonata dalla prigione. Cosa dice?",
-      riserve: ["Mamma, non dire niente alla nonna", "Una margherita alla cella 17", "Pronto, pizzeria? Consegnate in cella?"] },
+      riserve: ["Mamma, non dire niente alla nonna", "Una margherita alla cella 17", "Indovina da dove chiamo!"] },
     { id: "pri-s02", q: "Sul muro della cella, {P} incide: «Qui ha dormito {P}, e ___»",
       riserve: ["ha lasciato i piatti sporchi", "ha finito la carta igienica del braccio", "tornerà per la pizza del venerdì"], voto: "lui" },
     { id: "pri-s03", q: "Sul verbale c'è il reato di {P}: «Il soggetto ___»",
@@ -210,7 +210,7 @@ SG_CHIDINOI.posti.push({
     { id: "pri-s05", q: "La lettera di {P} al direttore del carcere comincia così: «Gentile direttore, ___»",
       riserve: ["il materasso ha la forma dell'Italia", "il minestrone mi guarda", "vorrei una cella con vista mare"] },
     { id: "pri-s06", q: "{P} esce dopo dieci anni di cella. Qual è la prima cosa che dice fuori?",
-      riserve: ["Chi si è preso il mio posto sul divano?", "Qualcuno ha dato da mangiare al pesce?", "Il telefono si ricorda il PIN?"] },
+      riserve: ["Chi si è preso il mio posto sul divano?", "Qualcuno ha dato da mangiare al pesce?", "Qualcuno si ricorda il mio PIN?"] },
     { id: "pri-s07", q: "Il secondino scrive la pagella di {P}: «Condotta ottima, ma ___»",
       riserve: ["canta sotto la doccia alle 5", "ha arredato il corridoio", "chiama tutti «tesoro», anche me"] },
     { id: "pri-s08", q: "Il cartello appeso fuori dalla cella di {P} dice: «___»",
@@ -224,10 +224,10 @@ SG_CHIDINOI.posti.push({
     { id: "pri-s12", q: "Il libro che {P} scrive in cella si intitola: «___»",
       riserve: ["Cento giorni senza parmigiano", "Il minestrone: una storia vera", "Evadere per principianti, volume 3"] },
     { id: "pri-s13", q: "Per non far preoccupare la nonna, {P} le racconta una bugia. Quale?",
-      riserve: ["Nonna, è un hotel col cancello", "Sto girando un film, questa è la scena", "Faccio un corso: si chiama ora d'aria"] },
+      riserve: ["Nonna, è un hotel col cancello", "Sto girando un film: sbarre finte", "Faccio un corso: si chiama ora d'aria"] },
     { id: "pri-s14", q: "La canzone che {P} canta ogni sera dietro le sbarre si chiama «___»",
       riserve: ["Minestrone, amore mio", "Cucchiaino, scava con me", "Libero (venerdì alle dieci)"] },
-    { id: "pri-s15", q: "{P} vince il premio «Miglior galeotto del mese». Sulla targa c'è scritto il motivo: ___",
+    { id: "pri-s15", q: "{P} vince il premio «Condotta d'oro del mese». Sulla targa c'è scritto il motivo: ___",
       riserve: ["ha imparato il nome di ogni topo", "ha rifatto il letto anche al secondino", "non scava tunnel da martedì"] },
     { id: "pri-s16", q: "Il secondino trova un biglietto nascosto nella branda di {P}. Cosa c'è scritto?",
       riserve: ["Se lo trovi, la merendina è mia", "Lista della spesa: lima, torta, corda", "Caro diario, oggi il topo mi ha sorriso"] },
@@ -246,7 +246,7 @@ SG_CHIDINOI.posti.push({
     { id: "pri-d07", q: "Disegna su {P} il ladro di merendine: mascherina, sacco e bottino", su: "ritratto", adesivi: "🍫🍩🥐🎒" },
     { id: "pri-d08", q: "Disegna la cella di {P} addobbata per Natale", su: "scena", adesivi: "🎄🎁⭐🧦" },
     { id: "pri-d09", q: "Disegna la cella di {P} il giorno della visita della nonna", su: "scena", adesivi: "🧹💐🍰🧽" },
-    { id: "pri-d10", q: "Disegna l'ufficio di {P} il giorno che diventa direttore del carcere", su: "scena", adesivi: "👑🛋️🍰🏆" },
+    { id: "pri-d10", q: "Disegna l'ufficio di {P} il giorno che prende il comando del carcere", su: "scena", adesivi: "👑🛋️🍰🏆" },
     { id: "pri-d11", q: "Disegna la torta che la nonna porta a {P}, con dentro tutto per evadere", su: "scena", adesivi: "🎂🪚🪢🗺️" },
     { id: "pri-d12", q: "Disegna il topo della cella che {P} ha addestrato", su: "scena", adesivi: "🧀🎩🎪🏆" }
   ],
@@ -263,7 +263,7 @@ SG_CHIDINOI.posti.push({
     { id: "pri-c10", q: "Chi di noi farebbe una carbonara pazzesca col fornelletto della cella e la dividerebbe con tutto il corridoio?", titolo: "Carbonara da galera" },
     { id: "pri-c11", q: "Chi di noi uscirebbe in anticipo perché i secondini non ne possono più?", titolo: "Libertà per sfinimento" },
     { id: "pri-c12", q: "Chi di noi, il giorno della scarcerazione, chiederebbe di restare fino a venerdì perché c'è la pizza?", titolo: "Fine pena: dopo la pizza" },
-    { id: "pri-c13", q: "Chi di noi, alla perquisizione, verrebbe trovato con dodici merendine nascoste nei calzini?", titolo: "Calzino farcito" },
+    { id: "pri-c13", q: "Chi di noi, alla perquisizione, avrebbe dodici merendine nascoste nei calzini?", titolo: "Calzino farcito" },
     { id: "pri-c14", q: "Chi di noi farebbe di tutto per finire dentro, «solo per vedere com'è»?", titolo: "Dentro per curiosità" }
   ]
 });
@@ -290,7 +290,7 @@ SG_CHIDINOI.posti.push({
       { chi: "vicino", faccia: "felice", t: "Arriva in pantofole, con la tv" },
       { chi: "bimbo", faccia: "furbo", t: "Gioca a nascondino nella tua tenda" },
       { chi: "zia", faccia: "estasi", t: "Ha portato frigo e tovaglia" },
-      { chi: "dj", faccia: "esulta", t: "Ha portato la cassa e le luci" }
+      { chi: "dj", faccia: "esulta", t: "Monta cassa e luci da discoteca" }
     ] },
     { id: "bos-i03", q: "{P} si perde nel bosco. Chi arriva in soccorso?", carte: [
       { chi: "scout", faccia: "indifferente", t: "Uno scout di 8 anni: «Era di là»" },
@@ -302,13 +302,13 @@ SG_CHIDINOI.posti.push({
       { chi: "cowboy", faccia: "furbo", t: "Accende il fuoco con lo sguardo" },
       { chi: "prof", faccia: "pensieroso", piu: { mano: "libro" }, t: "Ha letto tutto, mai fatto niente" },
       { chi: "vichingo", faccia: "esulta", t: "Dorme senza tenda, per principio" },
-      { chi: "cugino", faccia: "finto", piu: { mano: "telefono" }, t: "Il cugino: guarda i tutorial ora" }
+      { chi: "cugino", faccia: "finto", piu: { mano: "telefono" }, t: "Il cugino, col tutorial aperto" }
     ] },
     { id: "bos-i05", q: "Alla fontanella del campeggio, la mattina presto, chi trova {P}?", carte: [
       { chi: "nonno", faccia: "felice", t: "Si fa la barba cantando l'opera" },
       { chi: "mamma", faccia: "arrabbiato", t: "Lava i piatti di quattro tende" },
       { chi: "influencer", faccia: "finto", t: "Si trucca per la diretta delle 7" },
-      { chi: "bimbo", faccia: "linguaccia", t: "Ti schizza: è il suo lavoro" }
+      { chi: "bimbo", faccia: "linguaccia", t: "Schizza tutti, per sport" }
     ] },
     { id: "bos-i06", q: "Chi controlla lo zaino di {P} prima della partenza?", carte: [
       { chi: "mamma", faccia: "arrabbiato", t: "Aggiunge tre maglioni di riserva" },
@@ -326,12 +326,12 @@ SG_CHIDINOI.posti.push({
       { chi: "vigile", faccia: "arrabbiato", t: "Multa anche gli scoiattoli" },
       { chi: "poliziotto", faccia: "sonno", t: "Si siede e chiede una salsiccia" },
       { chi: "prof", faccia: "pensieroso", t: "Lezione sugli incendi: un'ora" },
-      { chi: "arbitro", faccia: "furbo", t: "Fischia e tira fuori il giallo" }
+      { chi: "arbitro", faccia: "furbo", t: "Fischia: cartellino giallo" }
     ] },
     { id: "bos-i09", q: "Con chi divide la tenda {P}?", carte: [
       { chi: "bimbo", faccia: "linguaccia", t: "Il cuginetto: scalcia nel sonno" },
       { chi: "nonno", faccia: "sonno", t: "Russa come una motosega" },
-      { chi: "influencer", faccia: "felice", t: "Tiene la luce per i video accesa" },
+      { chi: "influencer", faccia: "felice", t: "Guarda video con la luce accesa" },
       { chi: "cugino", faccia: "furbo", t: "Mangia cracker nel sacco a pelo" }
     ] },
     { id: "bos-i10", q: "Nel bosco il bagno non c'è. Cosa fa {P}?", carte: [
@@ -378,7 +378,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "bos-i17", q: "Un ragno grande come una mano entra nella tenda di {P}. Cosa fa?", carte: [
       { e: "🏃🌙", t: "Scappa e dorme fuori" },
-      { e: "🥛🕷️", t: "Col bicchiere, e lo libera fuori" },
+      { e: "🥛🕷️", t: "Col bicchiere, e poi lo libera" },
       { e: "🕷️💬", t: "Lo chiama Gino e se lo tiene" },
       { e: "📣", t: "Urla finché non arriva qualcuno" }
     ] },
@@ -444,7 +444,7 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "bos-i28", q: "Che faccia fa {P} quando assaggia la pasta che un amico ha cotto sul fuoco per un'ora?", carte: [
       { lui: "disgusto", t: "La dà di nascosto al cane" },
-      { lui: "finto", t: "«Buonissima!» e la nasconde" },
+      { lui: "finto", t: "«Buonissima!», con le lacrime" },
       { lui: "estasi", t: "Chiede il bis (ha fame)" },
       { lui: "pensieroso", t: "Cerca di capire cos'è" }
     ] },
@@ -515,7 +515,7 @@ SG_CHIDINOI.posti.push({
     { id: "bos-c07", q: "Chi di noi metterebbe la sveglia all'alba per vedere il sole sorgere… e la spegnerebbe senza aprire gli occhi?", titolo: "Alba vista a occhi chiusi" },
     { id: "bos-c08", q: "Chi di noi presterebbe il sacco a pelo a chi ha freddo e dormirebbe dentro la giacca?", titolo: "Cuore di sacco a pelo" },
     { id: "bos-c09", q: "Chi di noi, se un cervo entrasse nell'accampamento, proverebbe subito a farci un selfie?", titolo: "Selfie col cervo" },
-    { id: "bos-c10", q: "Chi di noi finirebbe in un branco di lupi e dopo una settimana ululerebbe meglio di loro?", titolo: "Capobranco onorario" },
+    { id: "bos-c10", q: "Chi di noi finirebbe in un branco di lupi e dopo una settimana ululerebbe meglio di loro?", titolo: "A capo del branco" },
     { id: "bos-c11", q: "Chi di noi imiterebbe il verso di ogni uccello del bosco… sbagliandoli tutti con sicurezza?", titolo: "Cinguettio sbagliato" },
     { id: "bos-c12", q: "Chi di noi, dopo una notte in tenda, giurerebbe «mai più» e il mese dopo comprerebbe tutta l'attrezzatura?", titolo: "Mai più (fino a giugno)" },
     { id: "bos-c13", q: "Chi di noi laverebbe i piatti nel ruscello e guarderebbe la pentola andarsene con la corrente?", titolo: "Pentola alla deriva" },
@@ -539,7 +539,7 @@ SG_CHIDINOI.posti.push({
       { chi: "nonno", faccia: "felice", t: "Racconta la guerra… di condominio" },
       { chi: "cantante", faccia: "estasi", t: "Fa i vocalizzi alle 6" },
       { chi: "impiegato", faccia: "finto", piu: { mano: "telefono" }, t: "Al telefono col capo fino all'una" },
-      { chi: "bimbo", faccia: "linguaccia", t: "Su e giù per la scaletta, a ciclo" }
+      { chi: "bimbo", faccia: "linguaccia", t: "Su e giù dalla scaletta, sempre" }
     ] },
     { id: "tre-i02", q: "Chi è il controllore del treno notte di {P}?", carte: [
       { chi: "controllore", faccia: "sonno", t: "Ogni ora ti sveglia: «Biglietto?»" },
@@ -584,7 +584,7 @@ SG_CHIDINOI.posti.push({
       { chi: "cugino", faccia: "furbo", piu: { mano: "telefono" }, t: "Fa il video: «Addio per sempre!»" }
     ] },
     { id: "tre-i09", q: "Il treno arriva all'alba. Chi aspetta {P} sul binario?", carte: [
-      { chi: "zia", faccia: "estasi", t: "La zia, col cartello col tuo nome" },
+      { chi: "zia", faccia: "estasi", t: "La zia, con un cartello enorme" },
       { chi: "nonno", faccia: "sonno", t: "Il nonno: è lì dalle quattro" },
       { chi: "autista", faccia: "finto", t: "Un autista col nome di un altro" },
       { e: "🤷🚉", t: "Nessuno: hanno sbagliato giorno" }
@@ -617,7 +617,7 @@ SG_CHIDINOI.posti.push({
       { e: "🐶🛏️", t: "Il cane dorme nella sua cuccetta" },
       { e: "🐶🥪", t: "Si è mangiato il suo panino" },
       { e: "🐶❤️", t: "Ora non vuole più ridarlo" },
-      { e: "🐶🏃", t: "Inseguito per tre vagoni" }
+      { e: "🐶🏃", t: "Tre vagoni di inseguimento" }
     ] },
     { id: "tre-i15", q: "Nella cabina di {P} uno sconosciuto russa come una moka sul fuoco. Cosa fa {P}?", carte: [
       { e: "😗🎵", t: "Fischia finché non smette" },
@@ -626,7 +626,7 @@ SG_CHIDINOI.posti.push({
       { e: "😴🔇", t: "Tappi, e dorme come un sasso" }
     ] },
     { id: "tre-i16", q: "{P} si sveglia: il treno è fermo alla sua stazione e sta ripartendo! Cosa fa?", carte: [
-      { e: "🩳🧳", t: "Salta giù in pigiama, con valigia" },
+      { e: "🩳🧳", t: "Salta giù con valigia e pigiama" },
       { e: "🤷", t: "Resta su e scende alla prossima" },
       { e: "🧳🚀", t: "Lancia la valigia, poi salta" },
       { e: "🆘🪟", t: "Chiede aiuto dal finestrino" }
@@ -653,7 +653,7 @@ SG_CHIDINOI.posti.push({
       { e: "🔙", t: "Scende alla prima e torna" },
       { e: "🏔️😊", t: "Resta: ormai è un viaggio" },
       { e: "📞😱", t: "Chiama la mamma, nel panico" },
-      { e: "🎫🤝", t: "Amicizia col controllore austriaco" }
+      { e: "🎫🤝", t: "Fa amicizia col controllore" }
     ] },
     { id: "tre-i21", q: "Lo sconosciuto in cabina chiede a {P}: «E tu, cosa fai nella vita?». Cosa fa {P}?", carte: [
       { e: "📜", t: "La verità, con tutti i dettagli" },
@@ -701,7 +701,7 @@ SG_CHIDINOI.posti.push({
       { lui: "disgusto", t: "Sciarpa sul naso fino a Roma" },
       { lui: "innamorato", t: "Ne chiede metà" },
       { lui: "finto", t: "«Che profumino…»" },
-      { lui: "sorpreso", t: "Chi porta lo sgombro in treno?" }
+      { lui: "sorpreso", t: "«Chi porta lo sgombro in treno?»" }
     ] },
     { id: "tre-i29", q: "Che faccia fa {P} alle sei di mattina, quando il controllore accende tutte le luci?", carte: [
       { lui: "sonno", t: "Mascherina giù, e riparte" },
@@ -784,7 +784,7 @@ SG_CHIDINOI.posti.push({
     { id: "tre-c07", q: "Chi di noi chiederebbe «Siamo arrivati?» a ogni fermata, svegliando tutta la cabina?", titolo: "Siamo arrivati?" },
     { id: "tre-c08", q: "Chi di noi si metterebbe a dormire nella cuccetta di uno sconosciuto, giurando che fosse la sua?", titolo: "Cuccetta abusiva" },
     { id: "tre-c09", q: "Chi di noi, quando il controllore passa di notte, risponderebbe «Presente!» come a scuola?", titolo: "Presente, controllore!" },
-    { id: "tre-c10", q: "Chi di noi salirebbe sul treno sbagliato e convincerebbe tutto il vagone a cambiare meta?", titolo: "Capotreno abusivo" },
+    { id: "tre-c10", q: "Chi di noi salirebbe sul treno sbagliato e convincerebbe tutto il vagone a cambiare meta?", titolo: "Dirottamento in carrozza" },
     { id: "tre-c11", q: "Chi di noi cederebbe la cuccetta di sotto alla signora anziana e salirebbe in cima senza dire niente?", titolo: "Cuccetta del buon cuore" },
     { id: "tre-c12", q: "Chi di noi telefonerebbe a voce altissima alle undici di sera, nella cabina di sei persone?", titolo: "Vivavoce del vagone" },
     { id: "tre-c13", q: "Chi di noi scenderebbe dal treno con il segno del finestrino stampato su mezza faccia?", titolo: "Faccia da finestrino" },
@@ -886,7 +886,7 @@ SG_CHIDINOI.posti.push({
       { e: "😴😎", t: "Accetta e dorme benissimo" },
       { e: "🕑🏃", t: "Accetta. Alle 2 torna dagli altri" },
       { e: "🃏", t: "Rilancia con un'altra scommessa" },
-      { e: "🧸🔦", t: "Accetta, con 3 torce e il peluche" }
+      { e: "🧸🔦", t: "Solo con 3 torce e il peluche" }
     ] },
     { id: "vil-i15", q: "Al risveglio {P} trova i suoi vestiti piegati alla perfezione. Nessuno l'ha fatto. Cosa fa?", carte: [
       { e: "😍👕", t: "Chiede al fantasma di restare" },
@@ -1001,7 +1001,7 @@ SG_CHIDINOI.posti.push({
     { id: "vil-s13", q: "Prima di sparire, il fantasma regala a {P} una cosa sola. Cosa?",
       riserve: ["Una catena, usata poco", "Il telecomando del 1950", "Un lenzuolo lavato a 90 gradi"] },
     { id: "vil-s14", q: "{P} risponde al citofono della villa. Una voce dice: «___»",
-      riserve: ["Sono io. Apri. Sono dentro", "Pizza per il signor Fantasma", "Ha prenotato per trecento anni?"] },
+      riserve: ["Apri. Anzi no, sono già dentro", "Pizza per il signor Fantasma", "Ha prenotato per trecento anni?"] },
     { id: "vil-s15", q: "Il gatto nero della villa segue {P} ovunque. Cosa gli sussurra {P}?",
       riserve: ["Se vedi qualcosa, scappa per primo", "Tu sai dove sono i biscotti, vero?", "Non sono io il fantasma, giuro"] },
     { id: "vil-s16", q: "{P} fa la lista per la prossima notte nella villa. Al primo posto: ___",
@@ -1058,12 +1058,12 @@ SG_CHIDINOI.posti.push({
     { id: "iso-i01", q: "Chi naufraga sull'isola insieme a {P}?", carte: [
       { chi: "cuoco", faccia: "triste", t: "Un cuoco. Senza pentole" },
       { chi: "influencer", faccia: "finto", piu: { mano: "telefono" }, t: "Cerca il Wi-Fi sotto ogni sasso" },
-      { chi: "prof", faccia: "pensieroso", piu: { mano: "libro" }, t: "Lezioni di sopravvivenza (lette)" },
+      { chi: "prof", faccia: "pensieroso", piu: { mano: "libro" }, t: "Un esperto, ma solo sui libri" },
       { chi: "nonna", faccia: "felice", t: "Una nonna che ha salvato il ragù" }
     ] },
     { id: "iso-i02", q: "Dopo tre settimane, chi arriva a salvare {P}?", carte: [
       { chi: "capitano", faccia: "sorpreso", t: "Un capitano: si è perso pure lui" },
-      { chi: "pescatore", faccia: "indifferente", t: "Un pescatore che passava di lì" },
+      { chi: "pescatore", faccia: "indifferente", t: "Un pescatore, appena finisce" },
       { chi: "bagnino", faccia: "arrabbiato", t: "Il bagnino: «Fuori dall'acqua!»" },
       { chi: "mamma", faccia: "arrabbiato", t: "La mamma, in pedalò" }
     ] },
@@ -1094,12 +1094,12 @@ SG_CHIDINOI.posti.push({
     { id: "iso-i07", q: "Chi arriva a nuoto sull'isola di {P}, come se niente fosse?", carte: [
       { chi: "clown", faccia: "sorpreso", t: "Un clown: «Dov'è il circo?»" },
       { chi: "mago", faccia: "imbarazzo", t: "Un mago: il trucco è andato male" },
-      { chi: "impiegato", faccia: "finto", piu: { collo: "cravatta" }, t: "Un impiegato: «Sono in ferie?»" },
+      { chi: "impiegato", faccia: "finto", piu: { collo: "cravatta" }, t: "Un impiegato: «Finalmente ferie»" },
       { chi: "supereroe", faccia: "pensieroso", t: "Un supereroe: ha perso il volo" }
     ] },
     { id: "iso-i08", q: "Una nave da crociera passa davanti all'isola e non si ferma. Chi saluta {P} dal ponte?", carte: [
       { chi: "animatore", faccia: "esulta", t: "L'animatore: fa ballare il ponte" },
-      { chi: "capitano", faccia: "felice", t: "Il capitano saluta col cappello" },
+      { chi: "capitano", faccia: "felice", t: "Il capitano: saluta e tira dritto" },
       { chi: "cantante", f: "d", faccia: "estasi", piu: { mano: "microfono" }, t: "Una cantante: «Questa è per te!»" },
       { chi: "cameriere", faccia: "furbo", t: "Un cameriere ti mostra il buffet" }
     ] },
@@ -1134,7 +1134,7 @@ SG_CHIDINOI.posti.push({
       { e: "🐟🪤", t: "Ne fa una trappola per pesci" }
     ] },
     { id: "iso-i14", q: "Sull'isola bisogna dividersi i compiti. Cosa prende {P}?", carte: [
-      { e: "📣👑", t: "Il comando: e basta" },
+      { e: "📣👑", t: "Il comando, e basta" },
       { e: "🎣", t: "La pesca, lontano da tutti" },
       { e: "🍳", t: "La cucina: così assaggia tutto" },
       { e: "🪵☕", t: "La legna, con molte pause" }
@@ -1142,7 +1142,7 @@ SG_CHIDINOI.posti.push({
     { id: "iso-i15", q: "Dopo una settimana sull'isola, con chi comincia a parlare {P}?", carte: [
       { e: "🥥✏️", t: "Un cocco con la faccia disegnata" },
       { e: "🦀🦀", t: "I granchi, ognuno col suo nome" },
-      { e: "🗣️", t: "Ad alta voce, e si dà ragione" },
+      { e: "🗣️", t: "La propria ombra, e le dà ragione" },
       { e: "🌊🌅", t: "Il mare, ogni sera al tramonto" }
     ] },
     { id: "iso-i16", q: "Una tartaruga gigante passa sulla spiaggia. Cosa fa {P}?", carte: [
@@ -1256,17 +1256,17 @@ SG_CHIDINOI.posti.push({
     { id: "iso-s09", q: "A {P} arriva una bottiglia da un altro naufrago. Dentro c'è scritto: «___»",
       riserve: ["Hai un apriscatole? Io ho i fagioli", "Anche tu senza Wi-Fi? Scrivimi", "Sono sull'isola di fronte. Ciao!"] },
     { id: "iso-s10", q: "{P} vede una nave che si avvicina e prepara il discorso per i soccorritori: «___»",
-      riserve: ["Finalmente! Avete del parmigiano?", "Non siete voi. Aspettavo la pizza", "Un attimo, finisco l'abbronzatura"] },
+      riserve: ["Finalmente! Avete del parmigiano?", "Ah. Io aspettavo la pizza", "Un attimo, finisco l'abbronzatura"] },
     { id: "iso-s11", q: "{P} apre un negozio di souvenir sull'isola. Il più venduto è ___",
       riserve: ["un cocco con scritto «Ciao»", "sabbia in bottiglia, tappo di alga", "la foto col granchio, posa a scelta"] },
     { id: "iso-s12", q: "Molti anni dopo, {P} racconta il naufragio ai nipoti, esagerando un po': «___»",
-      riserve: ["Lottavo coi granchi ogni giorno", "Il mare era alto 30 metri. Forse 2", "Ho sconfitto uno squalo. Era un tonno"] },
+      riserve: ["Lottavo coi granchi ogni giorno", "Onde alte 30 metri. Forse 2", "Ho sconfitto uno squalo. Era un tonno"] },
     { id: "iso-s13", q: "Arriva un turista in canoa e chiede a {P} la strada per l'hotel. {P} risponde: «___»",
       riserve: ["Hotel? Io vivo qui da sei mesi", "Mi porti con te e ti accompagno", "Sempre dritto, a sinistra al cocco"] },
     { id: "iso-s14", q: "Per entrare nella capanna di {P} serve la parola d'ordine. Qual è?",
       riserve: ["Il cocco più bello è il tuo", "Granchio amico, granchio buono", "Piedi lavati, giuro"] },
     { id: "iso-s15", q: "Il giorno che se ne va, {P} lascia un biglietto all'isola: «___»",
-      riserve: ["Grazie per la sabbia ovunque", "Scusa per la palma: era lì", "Ti scriverei, ma non ho il francobollo"] },
+      riserve: ["Grazie per la sabbia ovunque", "Scusa per la palma che ho abbattuto", "Ti scriverei, ma non ho il francobollo"] },
     { id: "iso-s16", q: "Ogni giorno un gabbiano ruba il pesce a {P}. Oggi {P} gli urla: «___»",
       riserve: ["Almeno lasciami la lisca!", "Ti conosco: sei quello di ieri", "Facciamo società: tu peschi, io cucino"] },
     { id: "iso-s17", q: "{P} ordina al cameriere immaginario dell'isola: «Per me ___»",

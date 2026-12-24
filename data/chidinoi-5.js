@@ -50,13 +50,13 @@ SG_CHIDINOI.posti.push({
     ] },
     { id: "cmp-i06", q: "Chi prepara la torta per la festa di {P}?", carte: [
       { chi: "cuoco", faccia: "estasi", t: "Cinque piani, per sei invitati" },
-      { chi: "nonna", faccia: "felice", t: "Pan di Spagna di sempre: 4 chili" },
-      { chi: "papa", faccia: "imbarazzo", t: "Ha seguito un video: è uscita a S" },
+      { chi: "nonna", faccia: "felice", t: "Il solito pan di Spagna: 4 chili" },
+      { chi: "papa", faccia: "imbarazzo", t: "Col tutorial: sembra tutt'altro" },
       { chi: "cugino", faccia: "furbo", t: "A forma di videogioco: è crollata" }
     ] },
     { id: "cmp-i07", q: "Chi vince il premio «invitato più elegante» alla festa di {P}?", carte: [
       { chi: "elegante", faccia: "felice", piu: { collo: "papillon" }, t: "Smoking, per una festa in pizzeria" },
-      { chi: "nonno", faccia: "finto", t: "Scarpe lucidate a specchio dal '75" },
+      { chi: "nonno", faccia: "finto", t: "Scarpe lucide come specchi" },
       { chi: "rockstar", faccia: "indifferente", t: "Giubbotto di pelle anche a luglio" },
       { chi: "bimbo", faccia: "esulta", piu: { collo: "papillon" }, t: "Cravattino e scarpe che fanno luce" }
     ] },
@@ -244,7 +244,7 @@ SG_CHIDINOI.posti.push({
     { id: "cmp-c01", q: "Chi di noi si ricorderebbe il compleanno di tutti, anche del cane del vicino, ma non il proprio?", titolo: "Calendario umano" },
     { id: "cmp-c02", q: "Chi di noi ruberebbe la ciliegina dalla torta prima ancora che accendano le candeline?", titolo: "Agguato alla ciliegina" },
     { id: "cmp-c03", q: "Chi di noi regalerebbe una cosa fatta a mano, così storta da diventare bellissima?", titolo: "Bottega del cuore" },
-    { id: "cmp-c04", q: "Chi di noi si offrirebbe di fare animazione alla festa dei bambini e finirebbe in ostaggio tra le stelle filanti?", titolo: "Animazione in ostaggio" },
+    { id: "cmp-c04", q: "Chi di noi si offrirebbe di fare animazione alla festa dei bambini e finirebbe in ostaggio tra le stelle filanti?", titolo: "Ostaggio dei bambini" },
     { id: "cmp-c05", q: "Chi di noi, alla festa di un amico, passerebbe due ore a chiacchierare con sua nonna?", titolo: "Nipote d'adozione" },
     { id: "cmp-c06", q: "Chi di noi aprirebbe i regali così piano, staccando lo scotch con cura, da far impazzire tutti?", titolo: "Bradipo dei pacchetti" },
     { id: "cmp-c07", q: "Chi di noi arriverebbe alla festa con un'ora di ritardo e una torta gelato già sciolta?", titolo: "Gelato, gusto ritardo" },
@@ -289,9 +289,9 @@ SG_CHIDINOI.posti.push({
       { chi: "prof", faccia: "pensieroso", t: "Interroga: «Capitale del Molise?»" }
     ] },
     { id: "mac-i04", q: "Chi presta la macchina a {P} per il viaggio?", carte: [
-      { chi: "nonno", faccia: "felice", t: "Una Panda del '91: «Va benissimo»" },
-      { chi: "zia", faccia: "furbo", piu: { collo: "perle" }, t: "Con dodici regole sul cruscotto" },
-      { chi: "cugino", faccia: "linguaccia", t: "Stereo bloccato su Radio Liscio" },
+      { chi: "nonno", faccia: "felice", t: "Ha una Panda del '91: «Vola!»" },
+      { chi: "zia", faccia: "furbo", piu: { collo: "perle" }, t: "Ti lascia dodici regole scritte" },
+      { chi: "cugino", faccia: "linguaccia", t: "Ha lo stereo fisso su Radio Liscio" },
       { chi: "papa", faccia: "terrore", piu: { mano: "telefono" }, t: "Chiama ogni ora: «E la frizione?»" }
     ] },
     { id: "mac-i05", q: "Durante il viaggio, chi chiama {P} ogni mezz'ora?", carte: [
@@ -304,7 +304,7 @@ SG_CHIDINOI.posti.push({
       { chi: "zio", faccia: "indifferente", t: "Paga in monetine da 5 centesimi" },
       { chi: "cowboy", faccia: "arrabbiato", t: "Litiga con la sbarra, e perde" },
       { chi: "nonna", faccia: "felice", t: "Chiacchiera col casellante: 10 min" },
-      { chi: "autista", faccia: "sonno", t: "Ha sbagliato porta: fa retromarcia" }
+      { chi: "autista", faccia: "sonno", t: "Sbaglia corsia: fa retromarcia" }
     ] },
     { id: "mac-i07", q: "Dopo 500 km, chi si offre di guidare al posto di {P}?", carte: [
       { chi: "capitano", faccia: "esulta", t: "«Virare a destra, ciurma!»" },
@@ -321,7 +321,7 @@ SG_CHIDINOI.posti.push({
     { id: "mac-i09", q: "Al semaforo rosso, chi c'è nella macchina accanto a {P}?", carte: [
       { chi: "nonno", faccia: "esulta", piu: { occhiali: "sole" }, t: "Ha la musica più alta della tua" },
       { chi: "sposo", f: "d", faccia: "esulta", t: "Due sposi, con le lattine dietro" },
-      { chi: "prof", faccia: "arrabbiato", t: "Ti guarda male: musica alta" },
+      { chi: "prof", faccia: "arrabbiato", t: "Canta la tua stessa canzone" },
       { chi: "poliziotto", faccia: "finto", t: "Ti fa segno: «Cintura!»" }
     ] },
     { id: "mac-i10", q: "Al volante, la musica la sceglie {P}. Cosa si ascolta?", carte: [
@@ -346,11 +346,11 @@ SG_CHIDINOI.posti.push({
       { e: "🥪🍳", t: "Panini con la frittata, da casa" },
       { e: "🍬🌿", t: "Caramelle alla menta per 300 km" },
       { e: "🍫☀️", t: "Cioccolata sciolta sul cruscotto" },
-      { e: "🍔🍟", t: "Si ferma per ogni panino possibile" }
+      { e: "🍔🍟", t: "Tutto il bancone dell'autogrill" }
     ] },
     { id: "mac-i14", q: "Cosa c'è appeso allo specchietto della macchina di {P}?", carte: [
       { e: "🌲👃", t: "Alberello senza profumo dal 2019" },
-      { e: "🧸🔑", t: "Tre peluche e un portachiavi" },
+      { e: "🧸🔑", t: "Venti portachiavi che tintinnano" },
       { e: "🎲🎲", t: "I dadi di peluche, anni '80" },
       { e: "🌶️🍀", t: "Il cornetto rosso portafortuna" }
     ] },
@@ -545,11 +545,9 @@ SG_CHIDINOI.comuni.push(
   { id: "fin-038", tipo: "missione", q: "il nonno che fa il DJ in discoteca" },
   { id: "fin-039", tipo: "missione", q: "il ninja coi campanellini" },
   { id: "fin-040", tipo: "missione", q: "la principessa che ripara il trattore" },
-  { id: "fin-041", tipo: "missione", q: "il barboncino appena uscito dal toelettatore" },
   { id: "fin-042", tipo: "missione", q: "il gatto che ha appena rubato il pesce" },
   { id: "fin-043", tipo: "missione", q: "la Gioconda che si fa un selfie" },
   { id: "fin-044", tipo: "missione", q: "la renna di Babbo Natale col naso spento" },
-  { id: "fin-045", tipo: "missione", q: "l'unicorno con la criniera appena fatta" },
   { id: "fin-046", tipo: "missione", q: "il re di cuori con la corona storta" },
   { id: "fin-047", tipo: "missione", q: "il cavallo che ha appena vinto il Palio" },
   { id: "fin-048", tipo: "missione", q: "l'influencer col filtro gattino incollato" },
@@ -635,7 +633,7 @@ SG_CHIDINOI.comuni.push(
   { id: "voc-17", tipo: "voce", quando: "jolly", q: "Tutti questi jolly lì sopra: su {P} siete pronti a giurare." },
   { id: "voc-18", tipo: "voce", quando: "jolly", q: "Jolly a pioggia! I punti volano come coriandoli." },
   { id: "voc-19", tipo: "voce", quando: "jolly", q: "Jolly calati come assi a briscola. Colpo grosso!" },
-  { id: "voc-20", tipo: "voce", quando: "jolly", q: "Tre jolly sulla stessa carta: questo sì che è gioco di squadra." },
+  { id: "voc-20", tipo: "voce", quando: "jolly", q: "Tanti jolly sulla stessa carta: questo sì che è gioco di squadra." },
   { id: "voc-21", tipo: "voce", quando: "vuoto", q: "Nessuno ha avuto il coraggio… Andiamo avanti in silenzio." },
   { id: "voc-22", tipo: "voce", quando: "vuoto", q: "Foglio bianco. Arte moderna, dicono." },
   { id: "voc-23", tipo: "voce", quando: "vuoto", q: "Niente di niente. Stasera anche le matite fanno sciopero." },

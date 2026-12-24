@@ -12,3 +12,7 @@
 - **Medaglie finali** come nel resto dell'app: contano i posti da gara (dopo due secondi a pari merito c'è il 4°, senza bronzo).
 - Tempi misurati a ×1 (robot che rispondono in 3-6 secondi): in 3 giocatori 13 minuti e 37, in 8 giocatori 15 minuti.
 - **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): nelle regole il +100 di «Tutti d'accordo» dice «non nel gran finale» (era già così nel gioco).
+
+## 24 dic 2026 · Le voci rilette una per una (lavoro della notte ordinato dal Cervello)
+- Chi segna e chi decide sono aiutanti diversi, poi riletto da Claude: 1.623 voci (domande, carte, riserve, premi, missioni e frasi della Voce), 130 corrette e 8 tolte, ne restano 1.615. Elenco coi motivi in `D:/SG-rilettura/chidinoi/decisi/`.
+- I difetti trovati, da non rifare: **la carta deve rispondere alla domanda** (a «chi?» una persona, a «che faccia fa?» una reazione), si capisce letta una volta, le quattro carte dicono quattro cose diverse, niente maschile per chi è sotto torchio o per chi viene votato. Una carta al massimo 34 lettere, una riserva 40.
