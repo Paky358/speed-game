@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 784,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 97 notizie",
+    descrizione: [
+      "Altre 97 notizie vere ma incredibili: in tutto adesso sono 1.737.",
+      "Dalla segugia uscita solo per fare la pipì all’uomo che guidava seduto su un secchio, fino ai premi più strani per chi lavora in ufficio.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 783,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: altre 117 carte nuove",
