@@ -488,22 +488,31 @@ window.SG_IMPOSTORE = [
 
   { id: "marche", icona: "🛍️", nome: "Marche e negozi",
     coppie:
-      "Roadhouse/America Graffiti|GameStop/Toys Center|Lush/Yves Rocher|Geox/Skechers|Dr. Martens/UGG|Kappa/Champion|Superga/Golden Goose|Hogan/Tod's|" +
-      "Rolex/Omega|Tiffany/Cartier|Yankee Candle/Thun|Folletto/Dyson|Bimby/KitchenAid|Vileda/Swiffer|Ace/Napisan|Pantene/Head & Shoulders|" +
-      "Sofficini/4 Salti in Padella|Crodino/Sanbittèr|Jägermeister/Montenegro|Mulino Bianco/Balocco|Chicco/Prénatal|Uniposca/Giotto|Bic/Pilot|" +
-      "Schweppes/Lemonsoda|Audible/Wattpad|Maxibon/Viennetta|Grom/Ben & Jerry's|Toblerone/Raffaello|Tronky/Loacker|Golia/Ricola|Ceres/Guinness|" +
-      "Baileys/Malibu|Nescafé/Ciobar|Flying Tiger/Disney Store|Coin/Rinascente|Supreme/Fred Perry|Carhartt/Stone Island|Scottex/Tempo|Coccolino/Vanish|" +
-      "Viakal/Anitra WC|Pedigree/Whiskas|MSC Crociere/Alpitour|Kinder Bueno/KitKat|Kinder Sorpresa/Smarties|Fiesta/Kinder Delice|Oreo/Ringo|" +
-      "Pan di Stelle/Gocciole|Baiocchi/Nutella Biscuits|Twix/Mars|Snickers/Bounty|Ferrero Rocher/Baci Perugina|Lindt/Milka|Fonzies/Cipster|" +
-      "Pringles/San Carlo|Algida/Sammontana|Fanta/Sprite|Red Bull/Monster|Estathé/Lipton|Heineken/Peroni|Moretti/Ichnusa|Aperol/Campari|Lavazza/Illy|" +
-      "Nespresso/Bialetti|Barilla/De Cecco|Rio Mare/Simmenthal|Calvé/Heinz|McDonald's/Burger King|KFC/Old Wild West|Domino's/Pizza Hut|Esselunga/Coop|" +
-      "Conad/Carrefour|Lidl/Eurospin|Zalando/Asos|Zara/H&M|Primark/OVS|Calzedonia/Intimissimi|Benetton/Terranova|Gucci/Prada|Louis Vuitton/Chanel|" +
-      "Pandora/Swarovski|Ray-Ban/Oakley|Nike/Adidas|Converse/Vans|New Balance/Asics|Foot Locker/AW LAB|Decathlon/Cisalfa|The North Face/Napapijri|" +
-      "Moncler/Woolrich|Levi's/Diesel|Ralph Lauren/Lacoste|Fiat/Lancia|Audi/BMW|Volkswagen/Toyota|Ducati/Harley-Davidson|Tesla/Volvo|Dacia/Citroën|" +
-      "Smart/Mini|JBL/Bose|AirPods/Beats|MediaWorld/Unieuro|Nivea/Dove|L'Oréal/Garnier|Mastro Lindo/Chanteclair|IKEA/Mondo Convenienza|TIM/Vodafone|" +
-      "WindTre/Iliad|Intesa Sanpaolo/UniCredit|Trenitalia/Italo|Ryanair/easyJet|FlixBus/BlaBlaCar|Kinder Cereali/Duplo|Pocket Coffee/Mon Chéri|" +
-      "Yakult/Actimel|Danone/Müller|Nesquik/Ovomaltina|Giovanni Rana/Buitoni|Chiquita/Melinda|Absolut/Bacardi|Guess/Liu Jo|Michael Kors/Furla|Fendi/Dior|" +
-      "Balenciaga/Off-White|Alfa Romeo/Maserati|Renault/Peugeot|Ford/Opel|Porsche/Mercedes|Yamaha/Kawasaki|Trivago/Skyscanner" },
+      "Roadhouse/America Graffiti|GameStop/Toys Center|Lush/Yves Rocher|Geox/Skechers|Dr. Martens/UGG|Kappa/Champion|" +
+      "Superga/Golden Goose|Hogan/Tod's|Rolex/Omega|Tiffany/Cartier|Yankee Candle/Thun|Folletto/Dyson|Bimby/KitchenAid|" +
+      "Vileda/Swiffer|Ace/Napisan|Pantene/Head & Shoulders|Sofficini/4 Salti in Padella|Crodino/Sanbittèr|" +
+      "Jägermeister/Montenegro|Mulino Bianco/Balocco|Chicco/Prénatal|Uniposca/Giotto|Bic/Pilot|Schweppes/Lemonsoda|" +
+      "Audible/Wattpad|Maxibon/Viennetta|Grom/Ben & Jerry's|Toblerone/Raffaello|Tronky/Loacker|Golia/Ricola|" +
+      "Ceres/Guinness|Baileys/Malibu|Nescafé/Ciobar|Flying Tiger/Disney Store|Coin/Rinascente|Supreme/Fred Perry|" +
+      "Carhartt/Stone Island|Scottex/Tempo|Coccolino/Vanish|Viakal/Anitra WC|Pedigree/Whiskas|MSC Crociere/Alpitour|" +
+      "Kinder Bueno/KitKat|Kinder Sorpresa/Smarties|Fiesta/Kinder Delice|Oreo/Ringo|Pan di Stelle/Gocciole|" +
+      "Baiocchi/Nutella Biscuits|Twix/Mars|Snickers/Bounty|Ferrero Rocher/Baci Perugina|Lindt/Milka|Fonzies/Cipster|" +
+      "Pringles/San Carlo|Algida/Sammontana|Fanta/Sprite|Red Bull/Monster|Estathé/Lipton|Heineken/Peroni|" +
+      "Moretti/Ichnusa|Aperol/Campari|Lavazza/Illy|Nespresso/Bialetti|Barilla/De Cecco|Rio Mare/Simmenthal|" +
+      "Calvé/Heinz|McDonald's/Burger King|KFC/Old Wild West|Domino's/Pizza Hut|Esselunga/Coop|Conad/Carrefour|" +
+      "Lidl/Eurospin|Zalando/Asos|Zara/H&M|Primark/OVS|Calzedonia/Intimissimi|Benetton/Terranova|Gucci/Prada|" +
+      "Louis Vuitton/Chanel|Pandora/Swarovski|Ray-Ban/Oakley|Nike/Adidas|Converse/Vans|New Balance/Asics|" +
+      "Foot Locker/AW LAB|Decathlon/Cisalfa|The North Face/Napapijri|Moncler/Woolrich|Levi's/Diesel|Ralph Lauren/Lacoste|" +
+      "Fiat/Lancia|Audi/BMW|Volkswagen/Toyota|Ducati/Harley-Davidson|Tesla/Volvo|Dacia/Citroën|Smart/Mini|" +
+      "JBL/Bose|AirPods/Beats|MediaWorld/Unieuro|Nivea/Dove|L'Oréal/Garnier|Mastro Lindo/Chanteclair|IKEA/Mondo Convenienza|" +
+      "TIM/Vodafone|WindTre/Iliad|Intesa Sanpaolo/UniCredit|Trenitalia/Italo|Ryanair/easyJet|FlixBus/BlaBlaCar|" +
+      "Kinder Cereali/Duplo|Pocket Coffee/Mon Chéri|Yakult/Actimel|Danone/Müller|Nesquik/Ovomaltina|Giovanni Rana/Buitoni|" +
+      "Chiquita/Melinda|Absolut/Bacardi|Guess/Liu Jo|Michael Kors/Furla|Fendi/Dior|Balenciaga/Off-White|" +
+      "Alfa Romeo/Maserati|Renault/Peugeot|Ford/Opel|Porsche/Mercedes|Yamaha/Kawasaki|Trivago/Skyscanner|" +
+      "Kindle/iPad|Duolingo/Babbel|Poste Italiane/Bartolini|DHL/UPS|Coca-Cola/Pepsi|Ritz/Tuc|Babybel/Kiri|" +
+      "Galbani/Granarolo|Vicks/Benagol|Aspirina/Tachipirina|Armani/Versace|Dolce & Gabbana/Valentino|Q8/Agip|" +
+      "Saccottino/Flauti|Vigorsol/Daygum|Tennent's/Beck's|Sottilette/Leerdammer|Scholl/Birkenstock|Virgin Active/McFit|" +
+      "Fiordifragola/Liuk|Pritt/Vinavil|Bostik/Attak" },
   { id: "serie", icona: "🍿", nome: "Film, serie e programmi TV",
     coppie:
       "Breaking Bad/Narcos|La casa di carta/Squid Game|Game of Thrones/Vikings|Friends/How I Met Your Mother|" +
@@ -559,7 +568,16 @@ window.SG_IMPOSTORE = [
       "Figuraccia/Sbadataggine|Scusa/Alibi|Fidanzati/Sposini|Crush/Amore platonico|Amico del cuore/Compagno di bevute|" +
       "Confidente/Complice|Sedurre/Ingelosire|Fare il vago/Fare il simpatico|Provarci/Prendere il numero|" +
       "Rottura/Pausa di riflessione|Crisi di coppia/Terapia di coppia|Mettere like/Commentare|Festa a casa/Festa in locale|" +
-      "Serata in casa/Serata fuori|Festa universitaria/Serata Erasmus|Hugo/Negroni|Amaretto/Sambuca" }
+      "Serata in casa/Serata fuori|Festa universitaria/Serata Erasmus|Hugo/Negroni|Amaretto/Sambuca|Apericena/Brunch|" +
+      "Cannuccia/Ombrellino da cocktail|Ghiaccio/Fetta di limone|App di incontri/Agenzia matrimoniale|Triangolo amoroso/Storia segreta|" +
+      "Amante/Ex|Controllare il telefono/Spiare dalla finestra|Soprannome/Vocina|Spazzolino a casa sua/Cassetto nell'armadio|" +
+      "Caduta sulle scale/Drink rovesciato|Fila all'ingresso/Coda al bagno|Portachiavi di coppia/Braccialetto abbinato|" +
+      "Lucchetto sul ponte/Iniziali sull'albero|Sveglia all'alba/Notte in bianco|Migliore amica/Sorella protettiva|" +
+      "Chiamata persa/Messaggio senza risposta|Appuntamento dimenticato/Ritardo di un'ora|Fiori sul pianerottolo/Sorpresa sotto casa|" +
+      "Mordersi il labbro/Toccarsi i capelli|Balbettare/Ridacchiare|Messaggio cancellato/Foto sparita|Lasciare con un messaggio/Sparire nel nulla|" +
+      "Amica che salva/Amico spalla|Scontrino diviso/Colletta per il regalo|Cantare in bagno/Ballare allo specchio|" +
+      "Dare buca/Arrivare in anticipo|Flirtare col barista/Sorridere al cameriere|Numero sul tovagliolo/Biglietto sul parabrezza|" +
+      "Sedersi vicino/Offrire la giacca|Invito a salire/Ultimo caffè" }
 ];
 
 /* 🎲 I TEMI (13 dic 2026): le categorie qui sopra riunite in 12 temi grandi, quelli che si scelgono prima della partita.

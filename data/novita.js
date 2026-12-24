@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 758,
+    v: 759,
     data: "24 dicembre 2026",
     titolo: "👋 Il tuo gettone ti segue in ogni gioco",
     descrizione: [
@@ -18,6 +18,15 @@ window.SG_NOVITA = [
       "I nomi lunghi si leggono interi in Tris, Tris Gigante, Quattro in Fila, Biliardo, Palla Matta e Indovina il Numero.",
       "Sui telefoni stretti le scritte delle regole non escono più dai tasti.",
       "Le regole di otto giochi sono state corrette: ora dicono proprio quello che succede in partita."
+    ]
+  },
+  {
+    v: 758,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 52 coppie di parole",
+    descrizione: [
+      "Serata piccante: 30 coppie in più, tra appuntamenti, gelosie e figuracce.",
+      "Marche e negozi: 22 in più, dalle bibite alla colla."
     ]
   },
   {
