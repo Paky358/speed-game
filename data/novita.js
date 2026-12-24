@@ -9,12 +9,21 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 758,
+    v: 759,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 178 frasi nuove",
     descrizione: [
       "Più frasi nelle categorie che ne avevano meno: Al cinema, In discoteca, Dal meccanico, Quando ero piccolo, Natale in famiglia e altre quindici.",
       "Ora sono più di 6.300: prima di rivederne una ce ne vuole."
+    ]
+  },
+  {
+    v: 758,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: altre 52 coppie di parole",
+    descrizione: [
+      "Serata piccante: 30 coppie in più, tra appuntamenti, gelosie e figuracce.",
+      "Marche e negozi: 22 in più, dalle bibite alla colla."
     ]
   },
   {
