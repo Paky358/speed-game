@@ -303,7 +303,7 @@
         { nome: "Il Desiderio alla Stella Cadente", emoji: "🌠" },
         { nome: "Fischiare con Due Dita", emoji: "😗", f: "voce" },
         { nome: "Il Biglietto di Ritorno", emoji: "🎫" },
-        { nome: "Il Cartello «Siamo Qui»", emoji: "📌", f: "scritta" }
+        { nome: "Il Cartello «Siamo Qui»", emoji: "👇", f: "scritta" }
       ]
     }
   ]
