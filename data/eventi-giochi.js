@@ -254,6 +254,30 @@
     { anno: 2023, titolo: "Esce «Diablo IV»", fatto: "La grande nemica è Lilith, figlia del demone Mefisto." },
     { anno: 2024, titolo: "Esce «Balatro», il poker impazzito con i jolly", fatto: "È opera di un autore solo, che si firma LocalThunk." },
     { anno: 2024, titolo: "Esce «Astro Bot», il robottino della PlayStation", fatto: "Ha vinto il premio di gioco dell'anno ai Game Awards." },
-    { anno: 2025, titolo: "Esce il gioco francese «Clair Obscur: Expedition 33»", fatto: "È il primo gioco di un piccolo studio di Montpellier." }
+    { anno: 2025, titolo: "Esce il gioco francese «Clair Obscur: Expedition 33»", fatto: "È il primo gioco di un piccolo studio di Montpellier." },
+    // 24 dic 2026: carte nuove, anno trovato due volte da due mani diverse
+    { anno: 1979, titolo: "Nasce Activision, fondata da programmatori in fuga da Atari", fatto: "Volevano lo stesso trattamento che la casa madre di Atari riservava ai musicisti." },
+    { anno: 1979, titolo: "Esce in sala giochi «Galaxian», con gli alieni che scendono in picchiata", fatto: "È tra i primissimi videogiochi con la grafica a colori veri." },
+    { anno: 1980, titolo: "Atari pubblica «Missile Command»: bisogna fermare i missili in arrivo", fatto: "Si muove un mirino e si lanciano altri missili per intercettare quelli nemici." },
+    { anno: 1982, titolo: "Nasce Electronic Arts, la futura casa di tanti giochi sportivi", fatto: "Il fondatore, Trip Hawkins, arriva dalla Apple." },
+    { anno: 1982, titolo: "Esce in Giappone «Dig Dug», lo scavatore armato di pompa", fatto: "I mostri si gonfiano come palloncini fino a scoppiare." },
+    { anno: 1983, titolo: "In Giappone esce il primo «Bomberman», tra bombe e labirinti", fatto: "Esordisce sui computer di casa giapponesi, prima di arrivare sulle console." },
+    { anno: 1985, titolo: "Esce in sala giochi «Ghosts 'n Goblins», col cavaliere tra i mostri", fatto: "Al primo colpo l'eroe perde l'armatura e continua in mutande." },
+    { anno: 1987, titolo: "Esce «Operation Wolf», lo sparatutto col mitragliatore sul cabinato", fatto: "La mitraglietta del cabinato vibra quando si spara." },
+    { anno: 1989, titolo: "Esce «Kick Off», il calcio veloce di Dino Dini per Amiga e Atari ST", fatto: "Ebbe un grande successo, tanto da dare il via a un'intera serie di giochi di calcio." },
+    { anno: 1989, titolo: "Capcom lancia in sala giochi «Final Fight», botte per le strade", fatto: "Tra i tre eroi c'è il sindaco della città, un ex lottatore di wrestling." },
+    { anno: 2011, titolo: "Si gioca in Svezia il primo Mondiale di «League of Legends»", fatto: "Il torneo si tiene a un raduno di appassionati, il DreamHack." },
+    { anno: 2020, titolo: "Esce «The Last of Us Parte II», con Ellie in cerca di vendetta", fatto: "La storia si gioca nei panni di due personaggi le cui vite si intrecciano." },
+    { anno: 2020, titolo: "Esce «Ghost of Tsushima», il samurai contro gli invasori mongoli", fatto: "Il protagonista, Jin Sakai, difende un'isola giapponese." },
+    { anno: 2021, titolo: "Esce «Resident Evil Village», con il castello di Lady Dimitrescu", fatto: "La padrona di casa ci abita con le sue tre figlie, e non sono ospitali." },
+    { anno: 2021, titolo: "Esce «Metroid Dread», con la cacciatrice Samus su Switch", fatto: "L'idea era nata per il Nintendo DS e ha aspettato a lungo nel cassetto." },
+    { anno: 2022, titolo: "Esce «Kirby e la terra perduta», la pallina rosa in un mondo in 3D", fatto: "Il protagonista arriva a ingoiare persino un intero autoarticolato." },
+    { anno: 2022, titolo: "Escono «Pokémon Scarlatto» e «Violetto», nella regione di Paldea", fatto: "All'inizio si sceglie tra Sprigatito, Fuecoco e Quaxly." },
+    { anno: 2023, titolo: "Esce «Super Mario Bros. Wonder», dove Mario diventa un elefante", fatto: "Tra le stranezze ci sono i fiori che fanno prendere vita ai tubi." },
+    { anno: 2024, titolo: "Esce «Helldivers 2», lo sparatutto da giocare in squadra", fatto: "I soldati combattono in nome della «Super Terra»." },
+    { anno: 2025, titolo: "Esce «Death Stranding 2», il nuovo gioco di Hideo Kojima", fatto: "Nel cast c'è anche un attore italiano, Luca Marinelli." },
+    { anno: 2025, titolo: "Esce «Donkey Kong Bananza», col gorilla che spacca tutto sottoterra", fatto: "Lo accompagna una giovane cantante: Pauline." },
+    { anno: 2026, titolo: "Esce «Resident Evil Requiem», nuovo capitolo dell'horror di Capcom", fatto: "Tra le parti da giocare ci sono quelle con Leon, una vecchia conoscenza della serie." },
+    { anno: 2026, titolo: "Esce «Pokémon Pokopia», dove si costruisce un mondo tutto nuovo", fatto: "Il protagonista è un Ditto che ha preso sembianze umane." }
   ]
 });

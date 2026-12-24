@@ -9,6 +9,53 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 773,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 389 voci nuove nei giochi veloci",
+    descrizione: [
+      "⏳ Ruota del Tempo: 130 anni nuovi da indovinare, dalla Coppa del Mondo ritrovata da un cane allo schiaffo agli Oscar.",
+      "🌍 GiraMondo: 103 parole nuove dal mondo, come il giapponese IRUSU: far finta di non essere in casa.",
+      "🧩 Cruciverba: 156 temi nuovi, da One Piece ai piatti romani."
+    ]
+  },
+  {
+    v: 772,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 249 domande nuove",
+    descrizione: [
+      "Cartoni animati, Altri sport, Geografia, Diritto e leggi, Scienza, Numeri e logica, Spazio, Moda e Lingua: sono le categorie che ne avevano meno.",
+      "In tutto adesso sono 10.922.",
+      "Che cosa colpì due volte il razzo dell'Apollo 12 appena partito? E di che colore doveva essere, per legge, la margarina in alcuni Stati americani?"
+    ]
+  },
+  {
+    v: 771,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: 113 carte nuove",
+    descrizione: [
+      "41 di Vita all'italiana, 30 di Sport, 23 di Videogiochi, 18 di Rap italiano e 1 di Invenzioni: ora le carte sono 2.723.",
+      "Si va dalle palline gialle del tennis alla Postepay, dal primo Mondiale di «League of Legends» al padel inventato in un cortile."
+    ]
+  },
+  {
+    v: 770,
+    data: "24 dicembre 2026",
+    titolo: "🦉 Mini Asta: il gufo è tutto nostro",
+    descrizione: [
+      "Il gufo e il quadrifoglio di rigori e punizioni ora sono disegnati da noi, e così il muro e la faccina che dorme nei premi della giornata.",
+      "Immagini nuove anche negli altri giochi: megafono, microfono, ghiaccio, braccio, soldi, petardo e peperoncino."
+    ]
+  },
+  {
+    v: 769,
+    data: "24 dicembre 2026",
+    titolo: "🔨 L'Asta: Scuderia e Naufraghi col loro sfondo",
+    descrizione: [
+      "🏎️ La Scuderia: si fanno le offerte nel box, di notte, con la pista illuminata fuori dalla saracinesca.",
+      "🏝️ I Naufraghi: si fanno le offerte sulla spiaggia, con la nave incagliata e un granchio che guarda."
+    ]
+  },
+  {
     v: 768,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 171 domande nuove",

@@ -241,6 +241,25 @@
     { anno: 2025, titolo: "Tony Effe debutta a Sanremo con «Damme 'na mano»", fatto: "La canzone è in romanesco, un omaggio alla sua Roma." },
     { anno: 2025, titolo: "Bresh porta «La tana del granchio» a Sanremo", fatto: "Il rapper è cresciuto a Bogliasco, in Liguria, vicino a Genova." },
     { anno: 2025, titolo: "Sfera Ebbasta e Shiva pubblicano «Santana Money Gang»", fatto: "Dodici brani dei due, senza altri cantanti ospiti." },
-    { anno: 2025, titolo: "Salmo pubblica l'album «Ranch»", fatto: "Il rapper sardo è tra i fondatori della Machete." }
+    { anno: 2025, titolo: "Salmo pubblica l'album «Ranch»", fatto: "Il rapper sardo è tra i fondatori della Machete." },
+    // 24 dic 2026: carte nuove, anno trovato due volte da due mani diverse
+    { anno: 1993, titolo: "DJ Gruff pubblica il suo primo disco, «Rapadopa»", fatto: "Ci passano in tanti della scena nascente, da Neffa a Kaos e La Pina." },
+    { anno: 1998, titolo: "La Famiglia, da Napoli, debutta con l'album «41º parallelo»", fatto: "Il trio è noto per rappare in dialetto napoletano." },
+    { anno: 2000, titolo: "Al cinema esce «Zora la vampira» dei Manetti Bros., con rapper romani", fatto: "Un Dracula lascia la Transilvania e finisce in un centro sociale di Roma." },
+    { anno: 2011, titolo: "Al cinema esce «Scialla!», con la colonna sonora del rapper Amir", fatto: "Il film di Francesco Bruni, con Fabrizio Bentivoglio, ha poi vinto un David di Donatello." },
+    { anno: 2011, titolo: "Guè Pequeno fonda con DJ Harsh l'etichetta Tanta Roba", fatto: "È un'etichetta indipendente tutta dedicata all'hip hop." },
+    { anno: 2015, titolo: "Esce «Numero zero», il documentario sulle origini del rap italiano", fatto: "Il regista Enrico Bisi intervista i rapper che hanno fatto la scena." },
+    { anno: 2017, titolo: "Il rapper Shade fa ballare l'estate con «Bene ma non benissimo»", fatto: "L'autore, torinese, di mestiere fa anche il doppiatore." },
+    { anno: 2017, titolo: "Debutta la serie «Suburra», con la sigla «7 vizi capitale» di Piotta", fatto: "È la prima serie italiana prodotta da Netflix." },
+    { anno: 2018, titolo: "La Dark Polo Gang pubblica l'album «Trap Lovers»", fatto: "È il primo disco del gruppo romano senza Side Baby." },
+    { anno: 2019, titolo: "Fred De Palma e Ana Mena cantano «Una volta ancora»", fatto: "Lui è un rapper italiano, lei una cantante spagnola." },
+    { anno: 2019, titolo: "Rocco Hunt canta «Ti volevo dedicare» con J-Ax e i Boomdabash", fatto: "Il brano sta nel suo album «Libertà», tra gli ospiti del disco ci sono anche Clementino, Achille Lauro e Neffa." },
+    { anno: 2020, titolo: "Emis Killa e Jake La Furia pubblicano insieme l'album «17»", fatto: "Nel brano «Sparami» ci sono anche Salmo e Fabri Fibra." },
+    { anno: 2021, titolo: "Mace pubblica «La canzone nostra» con Blanco e Salmo", fatto: "Il brano sta nel disco «OBE» del produttore milanese." },
+    { anno: 2022, titolo: "Salmo fa l'attore nella serie Sky «Blocco 181»", fatto: "Del telefilm, ambientato nella periferia di Milano, cura anche le musiche." },
+    { anno: 2024, titolo: "Rose Villain porta «Click boom!» al Festival di Sanremo", fatto: "Il brano è il secondo estratto dal suo album «Radio Sakura»." },
+    { anno: 2024, titolo: "Debutta su Netflix «Nuova Scena», la gara tra rapper emergenti", fatto: "In giuria Fabri Fibra, Geolier e Rose Villain; al vincitore 100.000 euro." },
+    { anno: 2026, titolo: "Il rapper napoletano Luchè canta «Labirinto» a Sanremo", fatto: "Lui è rapper e anche produttore dei suoi pezzi." },
+    { anno: 2026, titolo: "Nayt debutta a Sanremo con «Prima che»", fatto: "Nella serata delle cover canta De André insieme a Joan Thiele." }
   ]
 });

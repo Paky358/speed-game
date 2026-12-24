@@ -98,3 +98,9 @@ Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 d
 - `data/es/eventi-<categoria>.js` e `data/es/linea-foto.js`: **2.020 carte** (1.234 con la foto): storia 268, invenzioni 281, cinema 257, TV 180, calcio 219, sport 174, videogiochi 241, fatto in Italia 93, musica 198, hip hop 109. Partite dall'inglese, stesse date; nessuno le carica.
 - Fuori 36, elencate in `docs/spagnolo/linea-fuori.md`: quasi tutte di campioni o marchi italiani poco noti nel mondo spagnolo.
 - Spagnolo unico per Spagna e America Latina. Un titolo di film o serie che cambia da un Paese all'altro resta originale, coi nomi locali nella spiegazione. Attrezzi in `D:/SG-spagnolo/linea/`; si rifà con `D:/SG-spagnolo/genera.js`.
+
+## 🆕 Carte nuove a blocchi, nelle categorie più corte (dal 24 dic 2026, il Cervello: lavoro approvato dal proprietario)
+- **Blocco 1: 113 carte** (Vita all'italiana 41, sport 30, videogiochi 23, rap 18, invenzioni 1), da 2.610 a **2.723**. Ne erano state scritte 132: tolte 19 (data incerta o fonte debole, troppe carte uguali di UNESCO e metropolitane, rap che conoscono in pochi, un doppione).
+- **Come**: chi scrive apre una fonte per ogni anno; un altro cerca lo stesso anno alla cieca (vede solo titolo e spiegazione). Entra solo se gli anni sono uguali. Per una trentina di carte, quasi tutte di Vita all'italiana, tutte e due le fonti sono Wikipedia.
+- **Senza foto**: i soggetti che servirebbero sono in `D:/SG-linea-nuove/foto-che-servono.txt`.
+- Regole, fonti e attrezzi in `D:/SG-linea-nuove2/` (`REGOLE.md`, `VERIFICA.md`, `cieche.js`, `confronta.js`, `unisci.js`).
