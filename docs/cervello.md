@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 11:50 · 📚 Il Quiz in inglese AMERICANO (dal Cervello) · salvato, SPENTO · 7.988 domande in 27 categorie: le 4.513 di prima portate all'americano (soccer, color, movie) e 13 categorie nuove, scritte e rilette da mani diverse; 1.157 lasciate fuori (elenco in docs/inglese/quiz-fuori.md). Da provare nel gioco e far leggere a un madrelingua prima di accenderle
 - 24 dic 11:27 · 📚 Il Quiz in inglese (dal Cervello) · salvato, SPENTO · 4.513 domande in inglese in 14 categorie, scritte e rilette da mani diverse; 213 lasciate fuori (elenco in docs/inglese/quiz-fuori.md). Per chi gioca non cambia niente. Da decidere prima di accendere: grafia britannica o americana, uguale in tutti i giochi.
 - 24 dic 2026 11:27 · chat «Rilettura e verifiche» (dal Cervello) · salvato · 🌍 Studio per una seconda lingua (solo studio, niente toccato): quante scritte, cosa serve a ogni gioco, tre strade, i passi; in `docs/inglese/piano-lingua.md`. Aspetta la scelta del proprietario · salvataggio di questa riga
 - 24 dic 11:26 · 📚 Il Quiz, domande nuove (dal Cervello) · PUBBLICATO · 298 domande nuove nelle 9 categorie più corte, tutte controllate da mani diverse: ora 10.502 (novità v763). Prova corta OK.

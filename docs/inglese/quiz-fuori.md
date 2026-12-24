@@ -1,9 +1,77 @@
-# Il Quiz in inglese: le domande lasciate fuori (213)
+# Il Quiz in inglese: le domande lasciate fuori (1.157)
 
 Restano tutte nel gioco italiano. Fatto il 24 dic 2026. Il motivo è scritto da chi ha tradotto o riletto, a volte in inglese.
 
-Non ancora tradotte, categorie intere: calcio, serie TV, cucina, libri, cartoni, anni 80-2000, famosi, motori, fumetti, moda, giochi, social, marche.
-Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, diritto e leggi, lingua e modi di dire.
+Fuori per scelta, categorie intere solo italiane: musica italiana, Italia e tradizioni, diritto e leggi, lingua e modi di dire.
+
+## Calcio (67)
+- Quale squadra è chiamata «la Beneamata»? — Italian club nickname
+- Quale squadra vinse lo scudetto 2001-02 all'ultima giornata, davanti all'Inter? — solo chi segue la Serie A
+- Quale squadra vinse il primo campionato italiano, nel 1898? — Early Italian league detail
+- Come è soprannominato Roberto Baggio? — Italian player nickname
+- Quale soprannome ha l'Atalanta? — Italian club nickname
+- Quale soprannome ha il Genoa? — Italian club nickname
+- Quale soprannome hanno i tifosi del Palermo? — Italian fan nickname
+- Come si chiama il derby di Milano? — Italian derby nickname
+- Come si chiama il derby tra Inter e Juventus? — Italian derby nickname
+- Con quale squadra Gigi Riva vinse lo scudetto 1969-70? — solo chi conosce la Serie A
+- Quale soprannome ha l'Udinese, per la maglia a strisce? — Italian club nickname
+- In quale città gioca le partite in casa il Sassuolo? — Minor Italian club detail
+- Quale giocatore ha il record di presenze nella storia della Serie A? — Italian league record detail
+- Chi è il miglior marcatore di sempre della Serie A, con 274 gol? — Italian league record detail
+- Quale animale è la mascotte del Napoli? — Italian club mascot detail
+- Quale squadra ligure vinse la prima Coppa Italia, nel 1922? — Obscure Italian cup detail
+- Di che colore è la maglia del Torino? — Italian club detail
+- Quale squadra è soprannominata «il Diavolo»? — Italian club nickname
+- In quale squadra italiana giocava Ahn quando eliminò l'Italia dai Mondiali 2002? — solo chi segue il calcio italiano
+- Chi aprì in mezza rovesciata Napoli-Cagliari, la partita dello scudetto 2025? — Italian league match detail
+- Battendo quale squadra l'Inter si assicurò lo scudetto della seconda stella nel 2024? — Italian league detail
+- Chi segnò 31 gol con la Fiorentina nella Serie A 2005-06? — Italian league record detail
+- Come si chiama lo stadio di Firenze dove gioca la Fiorentina? — Italian club stadium detail
+- Quale animale è il simbolo del Lecce? — Minor Italian club symbol
+- Quale squadra ha come simbolo un galletto? — Minor Italian club symbol
+- Quale squadra italiana è famosa per la maglia «crociata»? — Italian club jersey detail
+- Al Fantacalcio classico, quanto toglie un autogol? — Italian fantasy soccer rules
+- Chi allenava l'Italia femminile arrivata in semifinale a Euro 2025? — Coach known mainly in Italy
+- Quale arbitro espulse Totti in Italia-Corea del Sud ai Mondiali 2002? — arbitro noto quasi solo in Italia
+- Lo stadio Giuseppe Sinigaglia, in riva al lago, è la casa di quale squadra? — Minor Italian club stadium
+- Quale soprannome, preso da un pittore, diede Gianni Agnelli ad Alessandro Del Piero? — Italian player nickname
+- Quale soprannome ha Gennaro Gattuso? — Italian player nickname
+- Quale attaccante esultava correndo a braccia aperte, imitando un aeroplano? — Celebration known mainly in Italy
+- «Marekiaro» era il soprannome di quale capitano del Napoli? — Italian wordplay nickname
+- Quale bomber argentino di Fiorentina e Roma era detto «Re Leone»? — Italian player nickname
+- Quale attaccante italiano di origini egiziane è soprannominato «il Faraone»? — Italian player nickname
+- Quale attaccante esultava mimando di suonare il violino? — Celebration known mainly in Italy
+- Chi esultava ruotando la mano a coppa vicino all'orecchio? — Celebration known mainly in Italy
+- Chi segnò 36 gol con il Napoli nella Serie A 2015-16? — Italian league record detail
+- Chi fu il capocannoniere della Serie A 2009-10, giocando nell'Udinese? — Italian league record detail
+- Chi fu il capocannoniere della Serie A 2007-08 con 21 gol? — Italian league record detail
+- Come viene chiamato il derby tra Genoa e Sampdoria? — Italian derby nickname
+- Il «derby dell'Appennino» è la sfida tra il Bologna e quale squadra? — Italian derby nickname
+- Quale squadra italiana ha per simbolo un picchio? — Minor Italian club symbol
+- Quale squadra italiana ha una strega tra i suoi simboli? — Minor Italian club symbol
+- Quale squadra romagnola ha come simbolo il cavalluccio marino? — Minor Italian club symbol
+- Come si chiama il marinaio con la pipa dello stemma della Sampdoria? — Italian club crest detail
+- Lo stadio Luigi Ferraris di Genova è noto anche col nome di quale quartiere? — Italian stadium detail
+- Al Fantacalcio classico, quanto toglie un'ammonizione? — Italian fantasy soccer rules
+- Al Fantacalcio classico, con quanti punti di squadra scatta il primo gol? — Italian fantasy soccer rules
+- Al Fantacalcio classico, quanti punti toglie un rigore sbagliato? — Italian fantasy soccer rules
+- Un gol segnato negli ultimissimi minuti si dice segnato «in zona...» che cosa? — Italian idiom
+- Quale telecronista rese famoso il grido «Andiamo a Berlino!» ai Mondiali 2006? — Italian TV commentator
+- Chi urlò tre volte «Campioni del mondo!» in TV nella finale del 1982? — Italian TV commentator
+- Quale telecronista è famoso per la parola «sciabolata»? — Italian TV commentator
+- Quale allenatore boemo fece sognare il Foggia nei primi anni Novanta? — Coach story known mainly in Italy
+- Quale squadra gioca in casa allo stadio Renzo Barbera? — Italian club stadium detail
+- Lo stadio Via del Mare è la casa di quale squadra? — Minor Italian club stadium
+- Quale squadra di Londra ha due martelli nello stemma ed è detta «The Hammers»? — Name gives away the answer
+- I «Satanelli» sono i giocatori di quale squadra italiana? — Italian club nickname
+- Quale squadra italiana è soprannominata «il Delfino»? — Italian club nickname
+- Quale squadra gioca in casa allo stadio Arechi? — Minor Italian club stadium
+- I «grigiorossi» sono i giocatori di quale squadra? — Italian club nickname
+- Quale di queste squadre è soprannominata i «Canarini» per la maglia gialla? — Italian club nickname
+- Quale squadra italiana è soprannominata «il Biscione»? — Italian club nickname
+- Quale terzino brasiliano era soprannominato «Pendolino» per le sue corse sulla fascia? — Italian player nickname
+- Quale attaccante italiano era chiamato «SuperPippo»? — Italian player nickname
 
 ## Altri sport (39)
 - Quale soprannome aveva il ciclista Marco Pantani? — Italian nickname question
@@ -157,6 +225,137 @@ Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, d
 - Come si chiama la figlia del ragionier Fantozzi? — Italian cinema only
 - In «...altrimenti ci arrabbiamo!», che cosa si contendono Bud Spencer e Terence Hill? — serve cultura italiana su Spencer e Hill
 
+## Serie e programmi TV (129)
+- Quale attore, nato come Mario Girotti, ha interpretato Don Matteo? — Italian TV drama
+- Quale attore interpreta il commissario Montalbano in TV? — Italian TV drama
+- Quale talent show di Maria De Filippi è nato con il nome «Saranno famosi»? — Italian talent show
+- Chi condusse nel 2000 il primo «Chi vuol essere miliardario?», poi diventato «milionario»? — Italian quiz host
+- Quale conduttore televisivo era famoso per il saluto «Allegria!»? — Italian TV host
+- Chi condusse la prima edizione di «Avanti un altro!», nel 2011? — Italian game show
+- Come si chiama la fiction girata dentro la serie TV «Boris»? — Italian TV series
+- Chi ha ideato e condotto «Ciao Darwin»? — Italian TV show
+- Quale serie italiana sulla camorra è nata dal libro d'esordio di Roberto Saviano? — Italian TV drama
+- In quale città è ambientata la serie «Suburra»? — Italian TV drama
+- Chi interpreta il commissario Cattani ne «La piovra»? — Italian TV drama
+- In quale località immaginaria della Sicilia è ambientato «Il commissario Montalbano»? — Italian TV drama
+- Come si chiamano i protagonisti della coppia televisiva «Casa Vianello»? — Italian sitcom
+- In quale quartiere romano è ambientata «I Cesaroni»? — Italian TV series
+- Quanti pacchi ci sono all'inizio del gioco «Affari tuoi», uno per ogni regione? — Italian game show version
+- Chi NON era tra i giudici della prima edizione di «MasterChef Italia»? — Italian edition judges
+- Come viene soprannominato Ciro Di Marzio in «Gomorra»? — Italian TV drama
+- Come si chiama la fidanzata genovese del commissario Montalbano? — Italian TV drama
+- Chi condusse la prima edizione italiana del «Grande Fratello», nel 2000? — Italian edition host
+- Come si chiama il gioco finale de «L'eredità»? — Italian game show
+- Come si chiama il pupazzo rosso di «Striscia la notizia»? — Italian TV show
+- Quale programma di Rai 3 ebbe Donatella Raffai tra i suoi primi conduttori? — Italian TV show
+- Come si chiamano le ragazze che affiancavano i conduttori di «Striscia la notizia»? — Italian TV show
+- Come si chiamava il personaggio con cui Cino Tortorella presentava lo Zecchino d'Oro? — Italian children's show
+- Quale programma scientifico di Rai 1 è stato condotto per anni da Piero Angela? — Italian TV show
+- Quale contenitore domenicale di Rai 1 fu condotto per la prima volta da Corrado nel 1976? — Italian TV show
+- Quale serie italiana è ambientata in un carcere minorile di Napoli? — Italian TV drama
+- Quale serie TV italiana si ispira alla storia della Banda della Magliana? — Italian TV drama
+- Quale programma di Corrado mostrava i dilettanti giudicati dal pubblico? — Italian TV show
+- Quale attore interpreta il vicequestore Rocco Schiavone? — Italian TV drama
+- In quale località siciliana si trova la casa sul mare di Montalbano? — Italian TV drama
+- Come si chiama il medico legale scontroso e amante dei cannoli in «Montalbano»? — Italian TV drama
+- Quale attrice, dopo cinque anni di tentativi, fece parlare il pappagallo di «Portobello»? — Italian TV show
+- Quale castello piemontese fa da Castello di Rivombrosa in «Elisa di Rivombrosa»? — Italian TV drama
+- Quale attore, il Mimì Augello di «Montalbano», è il dottor Ceppi in «Elisa di Rivombrosa»? — Italian TV drama
+- Quale carcere minorile ha ispirato l'istituto di «Mare fuori»? — Italian TV drama
+- Come si intitola la sigla di «Mare fuori»? — Italian TV drama
+- In quale città ha sede la sezione RIS di «R.I.S. - Delitti imperfetti»? — Italian TV drama
+- Di quale nazionalità erano gli arbitri Olivieri e Pancaldi di «Giochi senza frontiere»? — Italian viewers' TV trivia
+- Chi condusse con Giulio Marchetti le prime edizioni italiane di «Giochi senza frontiere»? — Italian TV hosts
+- Chi ha dato la voce a Topo Gigio per quarantacinque anni? — Italian voice performer
+- Quale marchio di pentole pubblicizzava «La Linea» di Cavandoli in Carosello? — Italian TV commercials
+- Per quali biscotti faceva pubblicità Topo Gigio in Carosello? — Italian TV commercials
+- Chi condusse con Donatella Raffai la prima edizione di «Chi l'ha visto?», nel 1989? — Italian TV show
+- Chi realizzò le animazioni di «Quark», il programma di Piero Angela? — Italian TV show
+- Di quale compositore è la musica della sigla di «Quark»? — Italian TV show
+- Chi condusse con Ezio Greggio la prima edizione di «Striscia la notizia», nel 1988? — Italian TV show
+- Con quale accento parla il Gabibbo? — Italian TV puppet
+- Come fu trasmesso il primo Festival di Sanremo, nel 1951? — Italian song festival
+- Chi era il «Signor No» del «Rischiatutto»? — Italian quiz show
+- Quale compositore d'avanguardia andò a «Lascia o raddoppia?» come esperto di funghi? — Italian quiz show
+- Con quale attore ballò il «Tuca Tuca» Raffaella Carrà a «Canzonissima» 1971? — Italian variety show
+- In «Romanzo criminale», come si chiama il personaggio ispirato a Enrico De Pedis? — Italian TV drama
+- Come viene chiamata da tutti la moglie di Pietro Savastano in «Gomorra»? — Italian TV drama
+- Quale attore interpreta Roberto Ardenzi in «Distretto di polizia»? — Italian TV drama
+- In quale città è ambientata la serie «Il maresciallo Rocca»? — Italian TV drama
+- Chi diresse la miniserie «Sandokan» del 1976? — Italian miniseries
+- Chi condusse la prima edizione di «Domenica in», nel 1976? — Italian TV show
+- Di quale paese è il format originale della sitcom «Camera Café»? — serie poco nota nei paesi anglofoni
+- Con quale titolo nacque nel 2001 il talent «Amici» di Maria De Filippi? — Italian talent show
+- Da quale programma britannico è tratto «Il Collegio»? — Italian reality show
+- Da quale quiz americano prese l'idea Mike Bongiorno per «Rischiatutto»? — Italian quiz show
+- Chi condusse la prima edizione italiana di «X Factor», nel 2008? — Italian edition host
+- Da quale quiz americano deriva «Lascia o raddoppia?» di Mike Bongiorno? — Italian quiz show
+- Quale scrittore francese ha ispirato la serie «Il paradiso delle signore»? — Italian TV drama
+- Quale attore interpreta Genny Savastano in «Gomorra»? — Italian TV drama
+- In quale città indaga il pasticcione «L'ispettore Coliandro»? — Italian TV drama
+- In quale città lavora la sostituta procuratrice Imma Tataranni? — Italian TV drama
+- In quale città fa il vicequestore Lolita Lobosco, interpretata da Luisa Ranieri? — Italian TV drama
+- Chi interpreta lo scrittore-detective Saverio Lamanna in «Màkari»? — Italian TV drama
+- Quale attrice è Suor Angela in «Che Dio ci aiuti»? — Italian TV drama
+- Come si chiama il cane guida di Blanca, nella serie omonima? — Italian TV drama
+- Chi faceva coppia con Fabio De Luigi nella prima stagione di «Love Bugs»? — Italian sitcom
+- Chi fu il primo conduttore di «OK, il prezzo è giusto!», nel 1983? — Italian game show host
+- «Le Iene» è la versione italiana di un programma nato in quale paese? — Italian version of a show
+- Chi conduceva con Gene Gnocchi la prima edizione di «Scherzi a parte», nel 1992? — Italian TV show
+- In quale quartiere di Roma vivono le ragazze della serie «Baby»? — Italian TV series
+- In quale quartiere di Napoli è ambientata la soap «Un posto al sole»? — Italian soap opera
+- Chi interpreta l'autore televisivo diventato investigatore nella serie «Monterossi»? — Italian TV drama
+- Chi interpreta il maresciallo Cecchini in «Don Matteo»? — Italian TV drama
+- Come si chiama il paesino spagnolo della soap «Il segreto»? — English title gives answer away
+- Come si chiama il commissariato romano della serie «Distretto di polizia»? — Italian TV drama
+- Nei «Delitti del BarLume», che lavoro fa Massimo Viviani, l'investigatore per caso? — Italian TV drama
+- In quale cittadina umbra è ambientata la fiction «Carabinieri»? — Italian TV drama
+- Che locale di famiglia gestisce Giulio ne «I Cesaroni»? — Italian TV series
+- Chi è la protagonista di «Elisa di Rivombrosa»? — Italian TV drama
+- Chi ha portato su Rai 1, come conduttrice, «Il cantante mascherato»? — Italian TV host
+- Nella versione italiana di «Cucine da incubo», quale chef va a salvare i ristoranti? — Italian edition chef
+- Quale attore è diventato il padrone di casa delle aste di «Cash or Trash»? — Italian TV show
+- Nell'edizione italiana de «La tata», di dove è originaria la famiglia di Francesca Cacace? — Italian dub changes
+- Nelle prime edizioni del «Grande Fratello», in quali studi romani era allestita la casa? — Italian edition of Big Brother
+- Al «Grande Fratello», come si chiama la stanza scomoda dove finisce chi sta peggio degli altri? — Italian edition of Big Brother
+- Chi vinse la prima edizione de «L'isola dei famosi», nel 2003? — Italian reality show
+- In quale paese si sono svolte le prime tre edizioni de «L'isola dei famosi»? — Italian reality show
+- Chi condusse la prima edizione di «Pechino Express», nel 2012? — Italian edition host
+- A «Pechino Express», quanti euro al giorno in valuta locale ha ogni concorrente per arrangiarsi? — Italian edition rules
+- A «Bake Off Italia», di che colore è il grembiule che premia il migliore della puntata? — Italian edition rule
+- Chi ha condotto «Bake Off Italia» dal 2013 al 2024? — Italian edition host
+- Chi condusse la prima edizione di «Temptation Island VIP», nel 2018? — Italian edition host
+- In quale anno erano «catapultati» gli studenti della prima edizione de «Il Collegio»? — Italian reality show
+- A «4 Ristoranti», oltre a location, menù e servizio, quale altra voce si vota? — Italian TV show
+- Chi vinse la prima edizione italiana di «X Factor», nel 2008? — Italian edition winner
+- Su quale canale andò in onda la prima edizione di «Amici», allora «Saranno famosi»? — Italian talent show
+- Nella «Ghigliottina» de «L'eredità», quanti sono gli indizi per trovare la parola finale? — Italian game show
+- A «L'eredità», come sono state chiamate le ragazze che affiancavano il conduttore? — Italian game show
+- Chi condusse la prima edizione di «Affari tuoi», nel 2003? — Italian game show
+- Con quale soprannome è diventato famoso Gabriele Sbattella, campione di «Sarabanda»? — Italian quiz show
+- In «Ciao Darwin», come si chiama la modella statuaria che fa i sorteggi? — Italian TV show
+- Chi condusse con Lorella Cuccarini la puntata pilota di «Paperissima», nel 1990? — Italian TV show
+- A «Chi vuol essere milionario?», come si chiama l'aiuto aggiunto nel 2007 che cambia la domanda? — Date fits Italian edition only
+- In quale città si trova il locale di cabaret che ha dato il nome a «Zelig»? — Italian comedy club
+- In «Camera Café», qual è il cognome di Paolo, il responsabile vendite? — Italian edition character
+- In «LOL - Chi ride è fuori», quante ore devono resistere i comici senza ridere? — Italian edition rules
+- In «Mai dire Banzai» la Gialappa's commentava i filmati di quale show giapponese? — Italian TV commentators
+- Che animale è Boris, quello che dà il titolo alla serie «Boris»? — Italian TV series
+- Nella serie «Boris», che lavoro fa Biascica sul set? — Italian TV series
+- In «Mare fuori», quale strumento suona Filippo, il ragazzo milanese? — Italian TV drama
+- Ne «I Cesaroni», qual è il motto di Cesare? — Italian TV series
+- Come si chiama il quartiere immaginario dove va a vivere la famiglia di «Un medico in famiglia»? — Italian TV series
+- Nella serie «Romanzo criminale», come si chiama il commissario che dà la caccia alla banda? — Italian TV series
+- Nelle prime stagioni di «Don Matteo», in quale città umbra fa il parroco il protagonista? — Italian TV drama
+- In «Doc - Nelle tue mani», quanti anni di memoria ha perso il dottor Andrea Fanti? — Italian TV drama
+- Nella serie «Boris», come si chiama il regista interpretato da Francesco Pannofino? — Italian TV series
+- In quale città del Nord viene trasferito per punizione il vicequestore Rocco Schiavone? — Italian TV drama
+- In «Montalbano», come si chiama il poliziotto pasticcione che storpia sempre i nomi? — Italian TV drama
+- Come si chiamano i grandi palazzoni di Scampia resi famosi da «Gomorra»? — Italian TV drama
+- Ad «Affari tuoi», come viene chiamato il personaggio misterioso che telefona in studio? — Wrong option true in U.S. version
+- In «C'è posta per te», con quale mezzo girano i postini che consegnano l'invito? — Italian TV show
+- In «LOL - Chi ride è fuori», che cosa riceve un comico la prima volta che ride? — Italian edition rule
+
 ## Musica dal mondo (1)
 - Che cosa significa «Eine kleine Nachtmusik» di Mozart? — translation too easy in English
 
@@ -177,6 +376,80 @@ Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, d
 - Come si chiama il frutto del faggio? — beechnut gives the answer away
 - Di quale uccello si dice che «zirla»? — Italian verb for birdsong
 - Quale fungo pregiato, amato dagli antichi Romani, è chiamato anche «cocco»? — Italian mushroom nickname
+
+## Cucina (72)
+- In quale regione si produce il prosciutto crudo San Daniele? — regional product little known abroad
+- Il pane carasau, sottile e croccante, è tipico di quale regione? — regional bread little known abroad
+- Quale dolce natalizio è tipico di Siena? — regional sweet little known abroad
+- Quale città lombarda è famosa per il torrone? — regional sweet little known abroad
+- Il vitello tonnato è un piatto tipico di quale regione? — regional dish little known abroad
+- I pizzoccheri valtellinesi si fanno con quale farina? — regional dish little known abroad
+- Quale frutto secco si usa nel pesto alla trapanese? — regional sauce little known abroad
+- Il Montasio DOP è un formaggio tipico di quale regione? — regional cheese little known abroad
+- Quale paese ligure è famoso per la focaccia col formaggio? — small town specialty, little known
+- Cosa significa «lessare» un alimento? — Italian cooking word
+- La bagna cauda è un piatto tipico di quale regione? — regional dish little known abroad
+- I canederli sono un piatto tipico di quale zona? — regional dish little known abroad
+- Le trofie sono un formato di pasta tipico di quale regione? — regional pasta little known abroad
+- La ribollita è una zuppa tipica di quale regione? — regional soup little known abroad
+- Il baccalà mantecato è un piatto tipico di quale città? — regional dish little known abroad
+- Il pandoro è un dolce natalizio tipico di quale città? — regional sweet little known abroad
+- Quale cioccolatino piemontese ha la forma di una barchetta capovolta? — regional chocolate little known abroad
+- Cos'è il pinzimonio? — Italian dish name little known
+- I culurgiones sono ravioli tipici di quale regione? — regional pasta little known abroad
+- Quale cereale cotto si usa nella pastiera napoletana? — regional sweet little known abroad
+- Il lardo di Arnad DOP è tipico di quale regione? — regional product little known abroad
+- Il Taleggio è un formaggio tipico di quale regione? — regional cheese little known abroad
+- I pici sono una pasta fatta a mano tipica di quale zona? — regional pasta little known abroad
+- I bigoli, spaghetti spessi e ruvidi, sono tipici di quale regione? — regional pasta little known abroad
+- Il pane di Altamura DOP è tipico di quale regione? — regional bread little known abroad
+- Il culatello è un pregiato salume tipico di quale regione? — regional product little known abroad
+- Che parte del bovino è il lampredotto fiorentino? — local street food, little known
+- Di quale animale è la carne degli arrosticini abruzzesi? — regional dish little known abroad
+- Quale città toscana è famosa per il cacciucco, zuppa di pesce? — regional soup little known abroad
+- Che cosa c'è dentro la seada sarda, servita col miele? — regional sweet little known abroad
+- Il dolce friabile «sbrisolona» è tipico di quale città? — regional sweet little known abroad
+- Che cosa c'è nel panino palermitano «pani ca meusa»? — local street food, little known
+- Di che cosa è fatta la famosa colatura di Cetara, in Campania? — regional product little known abroad
+- In quale regione nasce il formaggio Castelmagno? — regional cheese little known abroad
+- Il Bitto, formaggio DOP d'alpeggio, è tipico di quale regione? — regional cheese little known abroad
+- Quale verdura si cuoce con il maiale nella cassoeula? — regional dish little known abroad
+- In quale zona si coltiva il pomodoro di Pachino IGP? — regional product little known abroad
+- La cipolla rossa di Tropea IGP si coltiva in quale regione? — regional product little known abroad
+- I ricciarelli sono un dolce tipico di quale città? — regional sweet little known abroad
+- Con quale uva si produce il Taurasi, rosso campano? — regional wine little known abroad
+- La «genovese» che si cucina a Napoli è un sugo di carne e tantissime... che cosa? — regional sauce little known abroad
+- I paccheri sono una pasta tipica di quale regione? — regional pasta little known abroad
+- Qual è l'ingrediente base dei passatelli, insieme a uova e parmigiano? — regional pasta little known abroad
+- Quale formaggio si usa per la fonduta valdostana? — regional dish little known abroad
+- Nel nome degli «agnolotti del plin», che cosa vuol dire «plin»? — Italian dialect word
+- Quale cittadina dei Castelli Romani è famosa per la porchetta IGP? — small town specialty, little known
+- I testaroli, cotti sul «testo», sono il piatto tipico di quale zona? — regional dish little known abroad
+- La mostarda di Cremona è fatta di frutta candita e di che cosa? — regional product little known abroad
+- La piadina è il pane tipico di quale zona d'Italia? — Italian area little known abroad
+- La farinata ligure si prepara con quale farina? — regional dish little known abroad
+- Il gorgonzola è un formaggio «erborinato»: che cosa vuol dire? — Italian cheese term
+- Gli spaghetti «alla chitarra» sono una specialità di quale regione? — regional pasta little known abroad
+- Con quale nome sono note a Roma le «chiacchiere» di Carnevale? — Italian regional names
+- Il pane carasau è soprannominato anche «carta…»? — regional bread nickname
+- Il pasticciotto, dolce di frolla ripieno di crema, è il simbolo di quale città? — regional sweet little known abroad
+- Quale liquore dà il colore rosso alla zuppa inglese? — Italian dessert and liqueur
+- Nelle sarde «in saor» veneziane, le sardine fritte sono coperte soprattutto da che cosa? — regional dish little known abroad
+- I malloreddus, pasta sarda rigata, sono conosciuti in italiano anche come...? — regional pasta little known abroad
+- I vincisgrassi, ricco pasticcio di pasta al forno, sono il piatto di quale regione? — regional dish little known abroad
+- La «salama da sugo», insaccato che si cuoce a lungo, è tipica di quale città? — regional product little known abroad
+- Perché il supplì romano si chiama anche «al telefono»? — Italian nickname wordplay
+- Che cosa si arrostisce nella «stigghiola», cibo da strada siciliano? — local street food, little known
+- Le «panelle» palermitane sono frittelle fatte con quale farina? — local street food, little known
+- L'erbazzone, torta salata alle erbe, è tipico di quale città? — regional dish little known abroad
+- In origine, a Modena, che cosa indicava la parola «tigella»? — Italian dialect word
+- Il parrozzo, dolce a forma di cupola coperto di cioccolato, è tipico di quale città? — regional sweet little known abroad
+- Le cartellate, dolci di Natale con vincotto o miele, sono tipiche di quale regione? — regional sweet little known abroad
+- Il «morzeddhu», carne e interiora nella pitta, è il piatto simbolo di quale città? — regional dish little known abroad
+- Qual è l'ingrediente principale del «frico» friulano? — regional dish little known abroad
+- A Parma come si chiama lo gnocco fritto? — Italian local names
+- Nell'impasto della pinsa romana, con il frumento, ci sono di solito le farine di riso e di...? — niche Italian product
+- Il nome «trapizzino», street food romano, unisce «pizza» e quale altra parola? — Italian wordplay
 
 ## Tecnologia e invenzioni (13)
 - In quale città nacque la Olivetti nel 1908? — Italian company's home town
@@ -200,12 +473,319 @@ Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, d
 - Il quadro «La Vucciria» di Renato Guttuso raffigura il mercato di quale città? — painting known mainly in Italy
 - Che segno hanno sulle guance quasi tutti i grandi volti dipinti dal napoletano Jorit? — artist known mainly in Italy
 
+## Libri e scrittori (64)
+- Chi scrisse la poesia «L'infinito»? — Italian school poetry
+- Chi scrisse «Il fu Mattia Pascal»? — Italian school literature
+- Chi scrisse «I Malavoglia»? — Italian school literature
+- Quale romanzo comincia con «Quel ramo del lago di Como»? — Manzoni opening line
+- Chi ha scritto «Sandokan»? — Italian adventure series
+- Chi ha scritto «Cuore»? — Italian school classic
+- Chi ha scritto «La coscienza di Zeno»? — Italian school literature
+- Chi ha scritto «Va' dove ti porta il cuore»? — Italian bestseller, little known
+- Chi ha scritto «Il deserto dei Tartari»? — Italian school literature
+- Chi scrisse la poesia «Mattina», con il verso «M'illumino d'immenso»? — Italian school poetry
+- Quale premio letterario italiano prende il nome da un liquore? — Italian literary prize
+- Chi ha scritto i racconti di Don Camillo e Peppone? — Italian popular stories
+- Chi ha scritto «La luna e i falò»? — Italian school literature
+- Chi ha scritto «Il giardino dei Finzi-Contini»? — Italian school literature
+- Chi ha scritto la poesia «La pioggia nel pineto»? — Italian school poetry
+- Chi ha scritto «Ed è subito sera»? — Italian school poetry
+- Quale scrittrice italiana vinse il Nobel per la Letteratura nel 1926? — Italian school literature
+- Qual era il vero cognome dello scrittore triestino Italo Svevo? — Italian school literature
+- Da quale scrittore spagnolo Camilleri prese il cognome di Montalbano? — answer given away by question
+- Di quale nazionalità è Yanez, il fedele amico di Sandokan? — Italian adventure series
+- Chi nel 1906 fu il primo italiano a vincere il Nobel per la Letteratura? — Italian school literature
+- Quale poeta nato a Genova vinse il Nobel per la Letteratura nel 1975? — Italian school literature
+- Come si chiamava la contrada vicino ad Agrigento dove nacque Pirandello? — Italian school trivia
+- Come si chiama la barca della famiglia nei «Malavoglia»? — Italian school literature
+- Come si chiama il cavallo di Orlando nell'«Orlando furioso»? — too Italian school detail
+- Quale fu il primo romanzo di Alberto Moravia, uscito nel 1929? — Italian school literature
+- Come si chiama il protagonista di «Uno, nessuno e centomila»? — Italian school literature
+- Come si chiama la monaca di Monza nei «Promessi sposi»? — Manzoni detail
+- Sulle pendici di quale vulcano cresce la ginestra di Leopardi? — Italian school poetry
+- Chi è il ragazzo cattivo della classe nel libro «Cuore»? — Italian school classic
+- Come si chiama l'isola covo di Sandokan? — Italian adventure series
+- Su quale isola è ambientato «L'isola di Arturo» di Elsa Morante? — Italian school literature
+- Quale raccolta del 1925 diede fama a Eugenio Montale? — Italian school poetry
+- In quale città nacque il poeta Giuseppe Ungaretti? — Italian school literature
+- Quale di queste raccolte di poesie è di Giovanni Pascoli? — Italian school poetry
+- Chi scrisse «Il giorno della civetta»? — Italian school literature
+- Chi sposa Zeno Cosini ne «La coscienza di Zeno»? — Italian school literature
+- Da che cosa prende il nome il genere «giallo» in Italia? — Italian genre name
+- Che cosa è un «campiello», da cui prende il nome un premio letterario? — Italian literary prize word
+- Come si chiama il curato dei «Promessi sposi» minacciato dai bravi? — Manzoni detail
+- Quale cardinale arcivescovo di Milano incontra l'Innominato nei «Promessi sposi»? — Manzoni detail
+- Qual era il vero cognome del poeta triestino Umberto Saba? — Italian school literature
+- In «Tre metri sopra il cielo» di Moccia, come si chiama la ragazza di cui si innamora Step? — Italian teen novel
+- Nei «Promessi sposi», a quale avvocato si rivolge Renzo per avere aiuto? — Manzoni detail
+- Chi ha scritto la raccolta «Favole al telefono»? — Italian children's book
+- Con quale pseudonimo Luigi Bertelli firmò «Il giornalino di Gian Burrasca»? — Italian children's classic
+- In «Seta» di Baricco, che cosa va a comprare in Giappone il protagonista? — Italian novel detail
+- Come si chiama l'esteta protagonista de «Il piacere» di D'Annunzio? — Italian school literature
+- Qual è il vero nome di Gian Burrasca? — Italian children's classic
+- Chi ha scritto «Lessico famigliare»? — Italian school literature
+- Chi ha scritto «La ragazza di Bube»? — Italian novel
+- Chi ha scritto «Il bar sotto il mare»? — Italian book
+- Chi ha scritto «Jack Frusciante è uscito dal gruppo»? — Italian novel
+- Nel monologo «Novecento» di Baricco, dove vive tutta la vita il pianista? — Italian monologue
+- Chi è soprannominata la «Perla di Labuan» nei romanzi di Salgari? — Italian adventure series
+- Nelle «Avventure di Cipollino» di Rodari, che frutto è il principe prepotente? — Italian children's book
+- Ne «I promessi sposi», come si chiama la domestica di don Abbondio? — Manzoni detail
+- Ne «Il deserto dei Tartari», come si chiama la fortezza dove Drogo aspetta il nemico? — Italian school literature
+- Con quale falso nome si ricostruisce una vita Mattia Pascal? — Italian school literature
+- In quale città è ambientato «Sostiene Pereira» di Antonio Tabucchi? — Italian novel
+- Nel libro «Matilde» di Roald Dahl, come si chiama la terribile direttrice della scuola? — doppione di Cinema
+- Chi ha scritto «La solitudine dei numeri primi»? — Italian novel
+- Chi ha scritto il romanzo «Io non ho paura»? — Italian novel
+- Quale scrittore ha esordito con «Bianca come il latte, rossa come il sangue»? — Italian novel
+
 ## Videogiochi (5)
 - Come si chiama in italiano la cagnolina segretaria di Animal Crossing? — asks the Italian character name
 - Che cosa si fa soprattutto in «Pokémon Snap»? — title Snap gives answer away
 - Che cosa aggiungeva il «Rumble Pak» al controller del Nintendo 64? — name Rumble gives answer away
 - Come si chiama, in italiano, il cavallo di Geralt nella saga di «The Witcher»? — asks the Italian horse name
 - In italiano, come si chiama la leggendaria spada di Link nella serie Zelda? — asks the Italian sword name
+
+## Cartoni animati (37)
+- Quale robot usa l'«Alabarda spaziale»? — Italian name of an anime weapon
+- Come si chiama il pulcino nero dei vecchi caroselli? — Italian TV ad character
+- Quale cantante è la regina delle sigle dei cartoni italiani? — Italian theme song singers
+- Chi è il pilota del robot Goldrake? — anime little known in US
+- Chi inventò Calimero, il pulcino nero? — Italian TV ad character
+- Quale Puffo è il saputello che fa sempre la predica agli altri? — English name gives it away
+- Quale conduttore tv italiano dà la voce a Woody nel primo «Toy Story»? — Italian dub voice
+- Chi ha creato la cagnolina bianca a pallini rossi Pimpa? — Italian comic character
+- Quale dei sette nani di Biancaneve ha la febbre da fieno e starnutisce fortissimo? — English name gives it away
+- Come si chiama in italiano il minimarket di Apu nei «Simpson»? — asks for Italian name
+- Da quale libro è tratto il cartone «Dagli Appennini alle Ande»? — English anime title unsure
+- Quale attore romano ha doppiato il Genio nell'edizione italiana di «Aladdin»? — Italian dub voice
+- Chi è stato la voce italiana di Homer Simpson nelle prime 23 stagioni? — Italian dub voice
+- Chi si rivela essere il misterioso «prozio William» in «Candy Candy»? — anime little known in US
+- In quale città Candy studia al Royal St. Paul College? — anime little known in US
+- Come si chiama il locale gestito dal padre di Licia in «Kiss me Licia»? — anime little known in US
+- Come si chiama la band di Mirko in «Kiss me Licia»? — anime little known in US
+- Con quale canzone debuttò allo Zecchino d'Oro, da bambina, Cristina D'Avena? — Italian children's song contest
+- In «Jeeg robot d'acciaio», quale parte del robot diventa Hiroshi Shiba? — anime little known in US
+- Come si chiama, nell'edizione italiana, il gatto randagio che aiuta gli Aristogatti? — asks for Italian name
+- Come si chiama, nell'edizione italiana, il cane randagio di «Lilli e il vagabondo»? — asks for Italian name
+- Come si chiama in italiano l'asinello pessimista amico di Winnie the Pooh? — asks for Italian name
+- Come si chiama il cane che accompagna Remi nell'omonimo cartone? — English anime title unsure
+- Come si chiama l'amico maialino di Winnie the Pooh? — English name gives it away
+- Come si chiama in italiano il bruco che fuma il narghilè in «Alice nel Paese delle Meraviglie»? — asks for Italian name
+- Come si chiama la fata madrina di Cenerentola nel film Disney? — only named in Italian edition
+- Come si chiama il grosso San Bernardo del nonno di Heidi? — English dog name unsure
+- Nella storica versione italiana di «Sailor Moon», come si chiama il ragazzo che diventa Milord? — Italian dub name
+- Come si chiama il pesciolino amico di Ariel nella «Sirenetta»? — English name gives it away
+- In «Yattaman», come si chiama la bionda a capo del trio dei cattivi? — anime little known in US
+- Come si chiama il pilota del robot Daitarn 3? — anime little known in US
+- Come si chiama la ragazza padrona del cane in «Hello! Spank»? — anime little known in US
+- Di quale dio greco è figlia la piccola Pollon? — anime little known in US
+- In quale disciplina combatte Naoto Date, l'Uomo Tigre del celebre cartone? — anime little known in US
+- Qual è la grande passione di Sampei, il ragazzino del cartone giapponese? — anime little known in US
+- Nell'edizione italiana di «Cars», come si chiama il carro attrezzi amico di Saetta McQueen? — asks for Italian name
+- In «È quasi magia Johnny», come si chiama la ragazza dai lunghi capelli scuri e dal carattere duro? — anime little known in US
+
+## Anni 80, 90 e 2000 (98)
+- Quale gruppo cantò «Sarà perché ti amo» nel 1981? — Italian song and band
+- Come si chiama la serie italiana iniziata nel 1998 con il nonno Libero e il dottor Lele? — Italian TV series
+- Quale gruppo pavese cantava «Hanno ucciso l'Uomo Ragno»? — Italian band and song
+- Chi cantò «Felicità» a Sanremo nel 1982? — Italian song festival
+- Quale robot spaziale giapponese arrivò in TV in Italia nel 1978? — Italian TV air date
+- Su quale rete debuttò il Grande Fratello italiano nel 2000? — Italian TV network
+- Quale gruppo cantò «50 Special» nel 1999? — Italian band and song
+- Chi ideò il programma televisivo Drive In? — Italian TV show
+- Chi condusse Il pranzo è servito dal 1982? — Italian TV show
+- Chi cantò con Raf «Gente di mare» nel 1987? — Italian song
+- Quale serie di Canale 5, iniziata nel 2006, racconta una famiglia della Garbatella? — Italian TV series
+- Quale serie italiana del 2007 prende in giro il dietro le quinte delle fiction? — Italian TV series
+- Quale squadra vinse lo scudetto nella stagione 1986-87? — Italian soccer league
+- Quando nacque Canale 5? — Italian TV network
+- Quale squadra vinse lo scudetto nel 1984-85? — Italian soccer league
+- In quale anno debuttò Le Iene su Italia 1? — Italian TV show
+- Quale giovanissima presentatrice di «Non è la Rai» riceveva le battute da un auricolare? — Italian TV show
+- Quale celebre disc jockey e talent scout cantò «Gioca Jouer»? — Italian DJ and song
+- Come si chiama in Giappone il protagonista del manga che in Italia è «Holly»? — English title gives it away
+- Chi condusse «La ruota della fortuna» su Canale 5 a partire dal 1989? — Italian TV show
+- Chi cantò con Edoardo Bennato «Un'estate italiana», la canzone di Italia '90? — Italian singers
+- Quale duo cantava «L'estate sta finendo»? — Italian song
+- Chi vinse la prima edizione del Grande Fratello italiano, nel 2000? — Italian reality show
+- Chi condusse «Karaoke» su Italia 1 a partire dal 1992? — Italian TV show
+- Chi cantò «Vita spericolata» a Sanremo nel 1983? — Italian song
+- Chi cantava il tormentone estivo del 2001 «Tre parole»? — Italian summer hit
+- Quale conduttrice riuniva parenti lontani in prima serata su Rai 1 dal 1995? — Italian TV show
+- Su quale rete andarono in onda per la prima volta in Italia «I Simpson», nel 1991? — Italian TV air date
+- Chi vinse il Festival di Sanremo del 1986 con «Adesso tu»? — Italian song festival
+- Quale duo vinse Sanremo nel 1997 con «Fiumi di parole»? — Italian song festival
+- Chi vinse Sanremo nel 1981 con la canzone «Per Elisa»? — Italian song festival
+- Su quale rete andava in onda «Mai dire Gol» della Gialappa's Band? — Italian TV show
+- Con chi cantò Anna Oxa «Ti lascerò», vincendo Sanremo 1989? — Italian song festival
+- Quale sport pratica Mila nel cartone «Mila e Shiro»? — English title and name unsure
+- Con quale attore Massimo Boldi formò la coppia dei film di Natale? — Italian holiday movies
+- Quale coppia di attori è protagonista di «Non ci resta che piangere»? — Italian movie
+- Quale attore interpretava il Paninaro nel programma «Drive In»? — Italian TV character
+- Come venivano chiamate le ragazze in abiti succinti che servivano i clienti nel «Drive In»? — Italian TV show
+- Con quale canzone Elio e le Storie Tese arrivarono secondi a Sanremo 1996? — Italian song festival
+- Chi vinse Sanremo nel 1994 con «Passerà»? — Italian song festival
+- Quale cantante italiano rappresentò l'Italia all'Eurovision 1991 con una canzone in napoletano? — Italian Eurovision singers
+- Che animale è Uan, il pupazzo rosa di «Bim Bum Bam»? — Italian TV puppet
+- Come si chiama il regno fiabesco in cui è ambientata la «Melevisione»? — Italian kids' show
+- Come si chiama il folletto protagonista delle prime stagioni della «Melevisione»? — Italian kids' show
+- Chi conduceva la versione italiana di «Art Attack»? — Italian TV host
+- Chi conduceva «Solletico», il contenitore pomeridiano per ragazzi di Rai 1? — Italian kids' show
+- Quale gruppo musicale nacque dalla serie «Paso adelante»? — Spanish show unknown in US
+- Ne «Il mondo di Patty», come si chiama il gruppo rivale guidato da Antonella? — show unknown in US
+- Quale rivista tascabile per ragazzine, piena di poster e regalini, esce in Italia dal 1980? — Italian magazine
+- Chi interpreta Step nel film «Tre metri sopra il cielo»? — Italian movie
+- Chi conduceva il gioco musicale «Sarabanda» fin dalla prima puntata? — Italian game show
+- Chi conduceva con Marco Maccarini le prime edizioni italiane di «TRL» su MTV? — Italian TV hosts
+- Nel cartone «Rossana», come si chiama in italiano il compagno di classe scontroso, Akito? — Italian character names
+- Quale azienda italiana lanciò il bambolotto Cicciobello negli anni 60? — Italian doll brand
+- Come si chiama il Signore del Male che risveglia la guerra sull'isola dei Gormiti? — toy line little known in US
+- Quale cantante lanciò negli anni 80 il tormentone «People from Ibiza»? — hit known mainly in Italy
+- Qual è il titolo originale del telefilm «Bayside School»? — about an Italian title
+- Quale coppia di comici è protagonista della versione italiana di «Camera Café»? — Italian TV version
+- In quale città si svolge la soap di Canale 5 «CentoVetrine»? — Italian soap opera
+- Chi conduceva il sabato sera di Rai 1 «Scommettiamo che...?», nato nel 1991? — Italian TV show
+- Con quale gruppo Francesco Baccini cantava «Sotto questo sole» nel 1990? — Italian song
+- Chi cantava «La mia banda suona il rock»? — Italian song
+- Quale cantante lanciò il brano «Kobra» nel 1980? — Italian song
+- Quale gruppo portò a Sanremo «Vacanze romane» nel 1983? — Italian song festival
+- Nel film «Cocktail», che lavoro fa il personaggio di Tom Cruise? — movie title gives it away
+- Quale conduttore presentava la prima edizione de «Il gioco delle coppie», nel 1985? — Italian game show
+- Chi conduceva il quiz di Canale 5 «Tra moglie e marito», nato nel 1987? — Italian game show
+- Quale catena di fast food italiana, ritrovo di tanti ragazzi, fu comprata da McDonald's nel 1996? — Italian fast-food chain
+- Nel «Drive In», che cosa faceva il cane Has Fidanken quando il padrone gli dava un ordine? — Italian TV sketch
+- In «Kiss me Licia», come si chiama il grosso gatto del piccolo Andrea? — Italian title and names
+- A «Indietro tutta!», chi faceva il «bravo presentatore» accanto a Renzo Arbore? — Italian TV show
+- Quale futuro re dei quiz conduceva da giovane «Bim Bum Bam» accanto al pupazzo Uan? — Italian TV host
+- Nel film «Il ciclone» di Pieraccioni, chi arriva per errore nel paese e sconvolge tutti? — Italian movie
+- Quale gelato di Algida a forma di taco tornò in vendita nel 2014 dopo anni di assenza? — Italian ice cream brand
+- Ne «I ragazzi della 3ª C», con quale soprannome è noto Enrico Lazzaretti? — Italian TV series
+- Nel cartone «Candy Candy», come si chiama l'orfanotrofio in cui cresce la protagonista? — English name unsure
+- Nel cartone «L'incantevole Creamy», come si chiama la bambina che si trasforma nella cantante? — English version names unsure
+- Come si chiama la celebre agenda-diario nata nel 1978, compagna di tanti studenti? — Italian school planner
+- Chi portò al successo in Italia il tormentone «La bomba» nell'estate del 2000? — Italian summer hit
+- Chi conduceva il programma «Colpo grosso»? — Italian TV show
+- Chi conduceva «Stranamore», il programma con il camper degli innamorati, dal 1994? — Italian TV show
+- Chi condusse «Ok, il prezzo è giusto!» dal 1987 al 2000? — Italian game show
+- Su quale piazza di Milano si affacciava lo studio di «TRL» su MTV? — Italian TV studio
+- Quale robot giocattolo degli anni 90 aveva uno slogan che finiva con «è meglio!»? — Italian ad slogan
+- Come si chiamavano in Italia i mostriciattoli di gomma da collezione di fine anni 80? — about Italian toy name
+- Quanto valeva in lire il gettone telefonico a metà anni 80? — Italian lira price
+- Chi era raffigurata sulla banconota da 1.000 lire degli anni 90? — Italian lira banknote
+- Quale artista compariva sulla banconota da 500.000 lire? — Italian lira banknote
+- Il «Grillo parlante» era un gioco elettronico con la voce: che cosa insegnava? — English toy name gives away
+- Che cosa si inseriva nelle cabine telefoniche italiane prima delle schede? — Italian pay phones
+- Quale moneta italiana, lanciata nel 1982, fu fatta con due metalli di colore diverso? — Italian lira coin
+- Chi conduceva il quiz preserale «Passaparola», nato nel 1999 su Canale 5? — Italian game show
+- Chi ideò il programma «Non è la Rai», pieno di ragazze che cantavano e ballavano? — Italian TV show
+- A «Giochi senza frontiere», che cosa giocava una squadra per raddoppiare i punti di una gara? — European show unknown in US
+- Il Festivalbar nacque come gara tra canzoni: come si esprimevano all'inizio le preferenze? — Italian music festival
+- Che cos'è Dodò, il pupazzo protagonista de «L'albero azzurro»? — Italian TV puppet
+- Con il Crystal Ball, che cosa si faceva con la pasta colorata e la cannuccia? — toy name known in Italy
+- Chi conduceva il programma musicale «Furore» su Rai 2, alla fine degli anni Novanta? — Italian TV show
+
+## Personaggi famosi (65)
+- Quale ciclista era detto «Ginettaccio»? — Italian-only nickname
+- Quale astrofisica italiana diresse l'Osservatorio astronomico di Trieste? — Known only in Italy
+- Chi è l'autore di «La canzone di Marinella»? — Italian song
+- Da quale paese del Modenese viene Vasco Rossi? — Italian singer
+- In quale città è nato il conduttore Mike Bongiorno? — Italian TV host
+- Qual era il vero cognome di Raffaella Carrà? — Italian TV star
+- Quale strumento suonava in gruppi jazz il giovane Piero Angela? — Italian TV personality
+- Che lavoro faceva Adriano Celentano prima del successo? — Italian singer
+- Quale attore napoletano è detto «il principe della risata»? — Italian comedian nickname
+- Come si chiamano nei Paesi di lingua inglese i comici Stanlio e Ollio? — About Italian names
+- Quale cantante italiano è detto «il Molleggiato»? — Italian singer nickname
+- Quale comico siciliano formava coppia con Ciccio Ingrassia? — Italian comedians
+- Quale personaggio per bambini, un clown, interpretava Sandra Mondaini? — Italian TV character
+- Quale strumento suona lo showman Renzo Arbore? — Italian showman
+- In quale città ligure è nato il conduttore Fabio Fazio? — Italian TV host
+- Quale teatro elisabettiano di Villa Borghese a Roma diresse Gigi Proietti? — Italian actor and theater
+- In quale quartiere di Napoli è nato Totò? — Italian comedian
+- In quale materia si laureò il cantautore Enzo Jannacci? — Italian singer-songwriter
+- In quale città è nata Mina, detta «la Tigre di Cremona»? — Italian singer
+- Chi ha scritto la commedia «Natale in casa Cupiello»? — Italian play
+- Chi ha scritto il romanzo «Tre metri sopra il cielo»? — Italian novel
+- In quale sport ha vinto medaglie olimpiche l'italiana Tania Cagnotto? — Little-known Italian athlete
+- Quale cuoca marchigiana ha condotto in TV «Fatto in casa per voi»? — Italian TV cook
+- Chi ha scritto «Le avventure di Cipollino»? — Italian children's book
+- In quale cittadina romagnola nacque Pellegrino Artusi, autore de «La scienza in cucina»? — Italian cookbook author
+- Quale chef fu il primo in Italia a ottenere tre stelle Michelin? — Italy-only record
+- Di quale regione è lo chef Antonino Cannavacciuolo? — Italian TV chef
+- Quale mago ha reso famosa in TV la formula «Sim sala bim»? — Italian TV magician
+- Quale strumento suona Giovanni Allevi? — Italian pianist
+- Dove lavorava Carlo Conti prima di dedicarsi a radio e TV? — Italian TV host
+- In che cosa si è laureato Checco Zalone? — Italian comedian
+- Qual è il vero nome del rapper Marracash? — Italian rapper
+- Con quale nome d'arte è diventato famoso l'attore Carlo Pedersoli? — Actor little known in US
+- In quale Paese è nata la conduttrice Michelle Hunziker? — Italian TV host
+- Qual è il vero cognome del rapper Fedez? — Italian rapper
+- Qual è il vero cognome del rapper Sfera Ebbasta? — Italian rapper
+- Qual è il vero cognome del rapper sardo Salmo? — Italian rapper
+- In quale città piemontese è nato il ballerino Roberto Bolle? — Little-known Italian dancer
+- Quale doppiatore dà la voce italiana a Russell Crowe ne «Il gladiatore»? — About Italian dubbing
+- Che lavoro ha fatto per molti anni Roberto Vecchioni, accanto a quello di cantautore? — Italian singer-songwriter
+- Con quale gruppo comico esordì Jerry Calà? — Italian comedy group
+- Di quale grande attore romano è stato allievo il comico Enrico Brignano? — Italian comedian
+- Il campione di sci Alberto Tomba gareggiava per il gruppo sportivo di quale corpo? — Italian police sports team
+- Il cantante Al Bano, a Cellino San Marco, è famoso anche come produttore di che cosa? — Italian singer
+- Quale cantante italiano attraversò la Patagonia in bicicletta? — Italian singer
+- In che cosa si è laureato Elio, il cantante di Elio e le Storie Tese? — Italian singer
+- In quale facoltà si è laureata, nel 1994, la cantante Gianna Nannini? — Italian singer
+- Quale cantante interpretò Gian Burrasca nello sceneggiato TV degli anni '60? — Italian TV series
+- Quale attore fu per molti anni il volto della pubblicità del caffè Lavazza? — Italian TV commercial
+- Con quale giallista Francesco Guccini ha scritto diversi romanzi polizieschi? — Italian writers
+- Quale chef gira l'Italia giudicando alberghi nel programma «4 Hotel»? — Italian TV show
+- Prima del successo Paolo Villaggio, il papà di Fantozzi, che lavoro faceva? — Italian comedian
+- Che lavoro faceva Fiorello da ragazzo, prima della radio e della TV? — Italian TV host
+- Quale attore comico all'anagrafe si chiama Pasquale Zagaria? — Italian comedian
+- Quale cantautore romano all'anagrafe di cognome fa Fiacchini? — Italian singer
+- In quale materia si è laureato Alberto Angela? — Italian TV personality
+- In quale disciplina sportiva gareggiava da giovane l'astrofisica Margherita Hack? — Known only in Italy
+- Qual era il vero cognome di Trilussa, il poeta in romanesco? — Italian dialect poet
+- Lo scrittore Carlo Emilio Gadda di mestiere faceva anche… — Writer little known in US
+- Quale poeta italiano rese popolare la parola «tramezzino» al posto di «sandwich»? — Italian word coinage
+- Prima di fare lo scrittore, Luciano De Crescenzo lavorò a lungo per quale azienda? — Italian writer
+- Quante lauree conseguì il velocista Pietro Mennea? — Italian-only trivia: Mennea's degree count
+- In quale provincia è nato il conduttore Gerry Scotti? — Italian TV host
+- Qual è il vero cognome del comico Checco Zalone? — Italian comedian
+- Il conduttore Amadeus si chiama Amedeo: qual è il suo cognome? — Italian TV host
+
+## Motori e viaggi (33)
+- Con quale soprannome gli italiani chiamavano la Fiat 500 del 1936? — Italian nickname
+- Cosa fa la candela in un motore a benzina? — spark plug gives it away
+- Cosa significa «CV» riferito a un motore? — Italian abbreviation for horsepower
+- Di che colore sono i cartelli che indicano le autostrade in Italia? — Italian road signs
+- Qual è il limite generale di velocità sulle strade extraurbane principali in Italia? — Italian speed limit
+- A chi è intitolato l'aeroporto di Milano Linate? — obscure Italian airport name
+- Quale lettera NON si usa nelle targhe italiane attuali? — Italian license plates
+- In quale anno fu completata l'Autostrada del Sole? — Italian highway date
+- In quale provincia si trova l'aeroporto di Milano Malpensa? — Italian province geography
+- Qual è l'autostrada italiana più lunga? — Italian highway
+- Il treno di lusso «Settebello», nato nel 1953, collegava Milano a quale città? — Italian train trivia
+- In quale città si teneva il «Motor Show», il salone di auto e moto di dicembre? — Italian auto show
+- Nel film «Le Mans '66», quale casa americana sfida la Ferrari? — U.S. title gives it away
+- Quale pilota di Formula 1 i tifosi della Ferrari chiamavano «il Leone»? — Italian nickname
+- Quale pilota di moto italiano era soprannominato «il Corsaro»? — Italian nickname
+- Quale casa produce lo scooter «SH», tra i più venduti in Italia? — scooter unknown in the U.S.
+- Quale marca produsse la piccola «A112», amata anche nella versione Abarth? — car little known outside Italy
+- In un'automobile, che cos'è il «lunotto»? — Italian word
+- Chi ha la patente B da meno di tre anni, quanto alcol nel sangue può avere al volante? — Italian license law
+- Che cosa aveva di speciale la bici «Graziella», icona degli anni Sessanta? — Italian bicycle model
+- Dove c'è l'obbligo di gomme invernali o catene a bordo, da che giorno scatta di norma? — Italian winter tire law
+- Hai 20 punti sulla patente: dopo due anni senza infrazioni, quanti ne guadagni? — Italian license points
+- Dopo quanti anni dalla prima immatricolazione un'auto nuova fa la prima revisione? — Italian inspection law
+- Ai caselli italiani, di che colore è lo sfondo del cartello delle corsie riservate al telepedaggio? — Italian toll booths
+- In Italia, quando piove, qual è il limite massimo di velocità in autostrada? — Italian speed limit
+- Chi ha la patente B da meno di tre anni, a quanto può andare al massimo in autostrada? — Italian license law
+- Nel 1947 quale imprenditore alimentare ideò il primo punto di ristoro autostradale italiano? — Italian rest stop history
+- In città, salvo diversa segnalazione, a meno di quanti metri da un incrocio è vietato sostare? — Italian parking law
+- Qual è la potenza massima di una moto che si può guidare con la patente A2? — European license rules
+- Nel film «Il sorpasso», quale auto guida Vittorio Gassman? — Italian movie
+- Con quale soprannome è famosa in Italia la Citroën DS? — Italian nickname
+- Quale utilitaria guida il ragionier Fantozzi? — Italian movie character
+- Su una nave, che cos'è la «cambusa»? — Italian nautical word
 
 ## Spazio e astronomia (13)
 - Chi è stata la prima donna italiana ad andare nello spazio? — Italian-only astronaut question
@@ -238,6 +818,104 @@ Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, d
 - Quale gruppo delle Dolomiti si tinge di rosa, secondo la leggenda del giardino di re Laurino? — little-known Dolomite local legend
 - Nel castello di Montebello si racconta del fantasma di una bambina. Come viene soprannominata? — little-known Italian castle ghost
 
+## Fumetti e supereroi (80)
+- Chi ha creato il fumetto «Dylan Dog»? — Italian-only comic
+- Come si chiama la compagna di Diabolik? — Italian-only comic
+- A quale tribù appartiene Tex Willer, detto Aquila della Notte? — Italian-only comic
+- Come si chiama il figlio di Tex Willer? — Italian-only comic
+- Come si chiama l'assistente di Dylan Dog che somiglia a un celebre comico? — Italian-only comic
+- In quale via di Londra abita Dylan Dog? — Italian-only comic
+- Come si chiama l'ispettore che dà la caccia a Diabolik? — Italian-only comic
+- Chi creò Lupo Alberto? — Italian-only comic
+- In che anno uscì in edicola il primo albo di Tex? — Italian-only comic
+- Come si chiama la foresta dove vive Zagor? — Italian-only comic
+- A chi si deve Diabolik, uscito nel 1962? — Italian-only comic
+- In che anno nasce Paperinik, l'alter ego mascherato di Paperino, su Topolino? — Italian Disney stories only
+- In quale tipo di negozio ha la sede segreta il Gruppo T.N.T. di Alan Ford? — Italian-only comic
+- Come si chiama il cane da guardia della fattoria McKenzie, nel fumetto «Lupo Alberto»? — Italian-only comic
+- Come si chiama la città immaginaria in cui agisce Diabolik? — Italian-only comic
+- Che auto guida Diabolik? — Italian-only comic
+- Quale attore inglese ha ispirato il volto di Dylan Dog? — Italian-only comic
+- Come si chiama il fedele amico navajo di Tex Willer? — Italian-only comic
+- Chi è Java, l'inseparabile compagno di Martin Mystère? — Italian-only comic
+- Come si chiama il goffo e mangione compagno messicano di Zagor? — Italian-only comic
+- Come si chiama, nelle edizioni italiane, il bardo del villaggio di Asterix? — asks about Italian edition
+- Quale arma lancia con precisione quasi infallibile Diabolik? — Italian-only comic
+- Quale animale è la coscienza che parla a Zerocalcare nei suoi fumetti? — Italian-only comic
+- Come si chiama la gallina di cui è innamorato Lupo Alberto? — Italian-only comic
+- Quale strumento musicale suona Dylan Dog nel tempo libero? — Italian-only comic
+- Che mestiere fa Cattivik, il furfante dei fumetti italiani? — Italian-only comic
+- Di che colore è la camicia di Tex Willer? — Italian-only comic
+- Di che colore è la camicia che Dylan Dog indossa sempre? — Italian-only comic
+- Che auto guida Dylan Dog? — Italian-only comic
+- Chi creò le Sturmtruppen, i soldati tedeschi più buffi del fumetto? — Italian-only comic
+- Chi ha creato il fumetto Rat-Man? — Italian-only comic
+- Che mestiere fa Julia Kendall, protagonista dell'omonimo fumetto Bonelli? — Italian-only comic
+- Qual è il soprannome di Zagor? — Italian-only comic
+- Quale quartiere di Roma è lo sfondo dei fumetti di Zerocalcare? — Italian-only comic
+- Come si chiama l'ispettore di Scotland Yard, ex capo e amico di Dylan Dog? — Italian-only comic
+- Quale soprannome ha Martin Mystère? — Italian-only comic
+- Quanto vinceva il Signor Bonaventura alla fine delle sue prime avventure? — Italian-only comic
+- Nel «Corriere dei Piccoli» delle origini i dialoghi non erano nei balloon. Dove stavano? — Italian-only magazine
+- Quale attrice del cinema muto ha ispirato il volto di Valentina di Crepax? — Italian-only comic
+- Quale attrice ha ispirato l'aspetto di Julia Kendall? — Italian-only comic
+- Quale personaggio letterario francese ha ispirato Angela Giussani nel creare Diabolik? — Italian-only comic
+- Quale attrice ha ispirato il volto di Eva Kant? — Italian-only comic
+- Come si chiama il mago illusionista, storico nemico di Tex? — Italian-only comic
+- Quale film di fantascienza ha ispirato il personaggio di Nathan Never? — Italian-only comic
+- Con quale pseudonimo Sergio Bonelli scriveva le storie di Zagor? — Italian-only comic
+- Come si chiama il ladro gentiluomo di cui Paperinik eredita costume e gadget? — Italian Disney stories only
+- In quale regione si tiene Lucca Comics & Games? — Italian event and region
+- Quale personaggio dei Peanuts è sempre avvolto da una nuvola di polvere? — name gives away the answer
+- In quale città ligure si tenne il primo Salone internazionale dei comics, poi passato a Lucca? — Italian local comics history
+- Come si definisce Dylan Dog, il personaggio dei fumetti Bonelli? — Italian-only comic
+- Come si intitola il primo albo di Diabolik, uscito nel 1962? — Italian-only comic
+- Come si intitola il primo albo di Dylan Dog, del 1986? — Italian-only comic
+- Chi è il creatore del fumetto «Alan Ford», insieme al disegnatore Magnus? — Italian-only comic
+- Nei fumetti di Dylan Dog, chi è Xabaras per il protagonista? — Italian-only comic
+- Nella serie «Strappare lungo i bordi», quale attore dà la voce all'Armadillo? — Italian series and voice cast
+- Come si intitola il primo libro a fumetti di Zerocalcare? — Italian-only comic
+- Come si chiama la fattoria attorno a cui si svolgono le storie di Lupo Alberto? — Italian-only comic
+- Come si chiama il cavallo di Tex Willer? — Italian-only comic
+- Per quale agenzia investigativa lavora Nathan Never? — Italian-only comic
+- Nei fumetti di Zerocalcare, come è soprannominato l'amico che vuole sempre «pijà er gelato»? — Italian-only comic
+- In quale città vive Mister No, il pilota dei fumetti Bonelli? — Italian-only comic
+- Che tipo di creature combatte Harlan Draka, il protagonista di «Dampyr»? — Italian-only comic
+- Come si chiama il pard e migliore amico di Tex Willer? — Italian-only comic
+- Quale disegnatore italiano ha creato il cowboy Cocco Bill? — Italian-only comic
+- Chi creò graficamente Tex Willer nel 1948, disegnandone le copertine per decenni? — Italian-only comic
+- Chi disegnò Nick Carter, il buffo detective di «SuperGulp!» creato con Guido De Maria? — Italian-only comic
+- Chi creò graficamente Zagor, ideato da Sergio Bonelli? — Italian-only comic
+- Quale diavolo buono è protagonista di un fumetto italiano edito da Bianconi dal 1954? — Italian-only comic
+- Chi interpreta Diabolik nel film dei Manetti Bros. uscito nel 2021? — Italian-only film
+- Che cosa si sente quando qualcuno suona il campanello di casa di Dylan Dog? — Italian-only comic
+- Quale modellino cerca da sempre di completare Dylan Dog? — Italian-only comic
+- Come si chiama il maggiordomo di Paperon de' Paperoni? — no clear English butler name
+- Che cosa disegnava spesso Jacovitti accanto alla sua firma? — Italian-only artist
+- Qual è il vero nome di Mister No, il pilota bonelliano rifugiato in Amazzonia? — Italian-only comic
+- Chi creò, insieme al disegnatore Ivo Milazzo, il western a fumetti «Ken Parker»? — Italian-only comic
+- Quale disegnatore ha creato Zanardi, cinico studente bolognese dei fumetti? — Italian-only comic
+- Quale nemico di Alan Ford ruba ai poveri per dare ai ricchi? — Italian-only comic
+- Come si chiamava la moglie navajo di Tex Willer, madre di Kit? — Italian-only comic
+- Come si chiama la fidanzata di Diabolik nei primi albi, prima di Eva Kant? — Italian-only comic
+- In quale anno uscì in Italia il primo numero della rivista a fumetti «Linus»? — Italian-only magazine
+
+## Moda e stile (14)
+- Come si dice in italiano «haute couture»? — asks for an Italian translation
+- Perché le scarpe da ginnastica si chiamano «sneakers» in inglese? — word “sneakers” gives it away
+- Che cosa significa in inglese «twig», da cui deriva il soprannome della modella Twiggy? — English word “twig” answers itself
+- Come si chiama il giubbotto di pelle dei motociclisti, simbolo del rock? — Italian nickname for biker jacket
+- Come si chiama il completo femminile formato da giacca e gonna? — “suit” is too obvious
+- Quale lavoro faceva Klaus Märtens, che dopo la guerra inventò gli scarponi con suola ad aria? — boot brand name reveals answer
+- Quale acrobata francese dell'Ottocento ha dato il nome inglese al body dei ginnasti? — choice name reveals the answer
+- Che cosa si intende per look «athleisure»? — term “athleisure” explains itself
+- Che cos'è una «skort»? — word “skort” answers itself
+- Come si chiama in inglese il tessuto «a spina di pesce»? — asks for the English word
+- Quale marchio produceva lo zaino «Jolly», un simbolo delle scuole italiane anni '80? — Italian school backpack only
+- Come si chiama il panno toscano di lana a riccioli, famoso in arancione? — Italian regional cloth, unknown abroad
+- Come si chiama la schiaritura delle punte che si fa dopo aver cotonato i capelli? — Italian salon term “shatush”
+- I «Moon Boot», i doposci italiani, furono ispirati da quale evento? — name “Moon Boot” reveals answer
+
 ## Numeri e logica (7)
 - Quale parola è sempre scritta male? — answer would appear in question
 - Al SuperEnalotto la sestina 1-2-3-4-5-6 è, rispetto a un'altra sestina qualsiasi… — Italian lottery
@@ -246,3 +924,294 @@ Fuori per scelta, perché solo italiane: musica italiana, Italia e tradizioni, d
 - Quante sestine diverse si possono giocare al SuperEnalotto, con 90 numeri? — Italian lottery
 - Quanti caratteri ha l'IBAN italiano? — Italian IBAN only
 - Per dire che si è faticato tantissimo, quante camicie si dice di aver sudato? — Italian idiom
+
+## Giochi e passatempi (73)
+- Quante carte ha un mazzo di carte napoletane? — Italian regional card deck
+- A scopa, quante carte si danno a ogni giocatore a ogni mano? — Italian card game
+- A scopa, come si chiama il sette di denari? — Italian card game
+- A scopa, quante carte si mettono scoperte sul tavolo all'inizio? — Italian card game
+- A briscola, qual è la carta che vale più punti? — Italian card game
+- Quanti punti vale il tre a briscola? — Italian card game
+- Quanti punti ci sono in tutto nel mazzo a briscola? — Italian card game
+- A briscola, quante carte si tengono in mano? — Italian card game
+- Nel tressette, qual è la carta che prende più di tutte? — Italian card game
+- Quanti sono i numeri della tombola? — Italian tombola
+- Quanti numeri ci sono in una cartella della tombola? — Italian tombola
+- Nella tombola, cos'è la «cinquina»? — Italian tombola
+- Quanti numeri si estraggono su ogni ruota del Lotto? — Italian lottery
+- Nella smorfia napoletana il 90 è… — Neapolitan dream book
+- Nella smorfia napoletana il 47 è… — Neapolitan dream book
+- Come si chiama in italiano la presa «en passant» degli scacchi? — asks for the Italian term
+- In quale paese sudamericano nacque probabilmente il Burraco? — Italian card game
+- Quante carte si usano a Scala 40, jolly compresi? — Italian card game
+- A scopa, quanti punti si assegnano a fine mano senza contare le scope? — Italian card game
+- In che anno nacque La Settimana Enigmistica? — Italian puzzle magazine
+- In quale città nacque il gioco del Lotto? — Italian lottery
+- Quante sono le ruote del Lotto italiano, compresa la Nazionale? — Italian lottery
+- Quale figura delle carte napoletane NON esiste nelle carte francesi? — Italian regional card deck
+- Come si chiama in italiano il «jack» delle carte francesi? — asks for the Italian term
+- Come si dice «alfiere» degli scacchi in inglese? — asks for the English term
+- Quanti punti vale il re a briscola? — Italian card game
+- A sette e mezzo, quanto valgono le figure? — Italian card game
+- A tressette in quattro, quante carte riceve ogni giocatore? — Italian card game
+- A tressette, come si chiama avere tre, due e asso dello stesso seme? — Italian card game
+- Nel Burraco in quattro, quante carte ha ogni pozzetto (il «morto»)? — Italian card game
+- In quanti si gioca di solito alla briscola «chiamata»? — Italian card game
+- Nella tombola, come si chiama avere due numeri sulla stessa riga? — Italian tombola
+- Nella smorfia napoletana il numero 1 è… — Neapolitan dream book
+- Nella smorfia napoletana il 33 sono… — Neapolitan dream book
+- Nella smorfia napoletana il 25 è… — Neapolitan dream book
+- Quante righe ha una cartella della tombola? — Italian tombola
+- Quale di queste città NON ha una ruota del Lotto? — Italian lottery
+- Da quale dio greco dei sogni si dice derivi la parola «smorfia»? — Neapolitan dream book
+- A Genova, nel Cinquecento, su che cosa si scommetteva all'origine del Lotto? — Italian lottery history
+- Quanti numeri si giocano in una combinazione minima al SuperEnalotto? — Italian lottery
+- Come si decide il seme di briscola a briscola? — Italian card game
+- A scopa, quanti punti vale il settebello? — Italian card game
+- Nel sette e mezzo, quanto vale l'asso? — Italian card game
+- Quanti punti bisogna fare per vincere una partita a briscola? — Italian card game
+- A tressette, quale carta vale un punto intero? — Italian card game
+- Nella primiera a scopa, quale carta vale di più? — Italian card game
+- Il soprannome «Balilla» era di un giovane patriota di quale città? — Italian nickname and history
+- Quante carte servono almeno per fare un burraco? — Italian card game
+- Che cosa indica il «40» nel nome del gioco Scala 40? — Italian card game
+- Nel calcio balilla classico, quanti omini ha ogni squadra? — US foosball differs: 13 men
+- A Burraco, come si chiama il burraco fatto senza jolly né altre matte? — Italian card game
+- A Scarabeo, il gioco italiano di parole, quante lettere tiene in mano ogni giocatore? — Italian word game
+- La Cirulla, parente della scopa, è il gioco di carte tipico di quale regione? — Italian regional card game
+- Alla morra, qual è il numero più alto che si può chiamare? — Italian finger game
+- A scopone scientifico, quante carte riceve ogni giocatore all'inizio? — Italian card game
+- A briscola, come vengono chiamati l'asso e il tre? — Italian card game
+- A tressette, che cosa chiede al compagno chi apre la presa dicendo «busso»? — Italian card game
+- A Burraco, quali carte usate come matte sono chiamate «pinelle»? — Italian card game
+- Quale azienda italiana ha creato i Gormiti? — Italian toy product
+- Quale azienda italiana è famosa per il «Sapientino»? — Italian toy product
+- Quale marca portò in Italia negli anni '70 il «Dolce Forno», il fornetto per piccoli pasticcieri? — Italian toy market
+- Quale famiglia di enigmisti ha firmato celebri cruciverba sulla Settimana Enigmistica? — Italian puzzle magazine
+- Nella dama italiana, che cosa NON può fare una pedina semplice? — Italian checkers rule only
+- Come si chiamava l'italiano che negli anni '50 creò lo «Scarabeo»? — Italian word game
+- In Nord America con quale nome si vende il «Cluedo»? — answer given away in English
+- In «Lupus in Tabula», chi può indicare di notte un giocatore in gioco e scoprire se è un lupo? — poco noto in America o doppione
+- A sette e mezzo, quale carta è di solito la «matta»? — Italian card game
+- Nella smorfia napoletana, che cosa indica il numero 22? — Neapolitan dream book
+- A Risiko con le regole italiane, quante armate vale un tris di tre cavalieri? — Italian Risk rule only
+- In quale Paese nacque «Non t'arrabbiare», il gioco delle pedine che rimandano a casa? — German title gives it away
+- Quante caselle per lato ha il tabellone di «Scarabeo», il gioco italiano di parole? — Italian word game
+- Nel «Mercante in fiera», quanti mazzi di carte uguali nelle figure si usano? — Italian card game
+- Come si chiamava l'antico gioco indiano da cui discendono gli scacchi? — poco noto in America o doppione
+
+## Internet e social (80)
+- Il nome del sito di video «Vimeo» è l'anagramma di quale parola inglese? — anagram solvable by English speakers
+- Quale piattaforma italiana di blog, popolarissima negli anni 2000, chiuse nel 2012? — Italian blog platform
+- Nella sigla FAQ, che cosa indica la «F»? — English acronym answers itself
+- Come si chiamava il sito di video della Rai prima di diventare RaiPlay? — Italian TV website
+- Come si chiama la sorpresa nascosta dai programmatori dentro un gioco o un sito? — English term answers itself
+- Come si chiama il titolo «acchiappa-clic» che promette molto e mantiene poco? — English term answers itself
+- Come si chiama il guardare un episodio dopo l'altro di una serie, senza fermarsi? — English term answers itself
+- Quando un gioco online va a scatti e le mosse arrivano in ritardo, si dice che c'è... — English term answers itself
+- Nei giochi online, come viene chiamato il principiante imbranato? — English term answers itself
+- Nel gergo di internet, come si chiama la lite a colpi di insulti in un forum o in una chat? — English term answers itself
+- L'ente che gestisce i siti che finiscono in «.it» fa parte del CNR: in quale città si trova? — Italian internet registry
+- Come si dice quando qualcuno si infila nella foto altrui, spesso per scherzo? — English term answers itself
+- La sigla «XOXO», in fondo a un messaggio, che cosa manda? — English acronym answers itself
+- Con che genere di video è diventato famoso lo youtuber italiano Favij? — Italian YouTuber
+- Se online ti scrivono «touch grass», cioè «tocca l'erba», che cosa ti stanno dicendo? — English slang answers itself
+- Se su TikTok qualcuno viene chiamato «delulu», che cosa gli si sta dicendo? — English slang answers itself
+- Nei video online, che cosa vuol dire la sigla «POV»? — English acronym answers itself
+- Se sotto un video scrivono che hai «slayato», che cosa vogliono dirti? — English slang answers itself
+- La parola «demure», tormentone di TikTok nel 2024, significa… — English word answers itself
+- La sigla «LOL» indica in inglese che chi scrive sta facendo che cosa? — English acronym answers itself
+- Che cosa vuol dire la sigla «IRL», usata in chat? — English acronym answers itself
+- Un'email comincia con la sigla «FYI»: che cosa ti stanno dicendo? — English acronym answers itself
+- Alla fine di una partita online si scrive «GG»: che cosa significa? — English acronym answers itself
+- Chi scrive «ROFL» vuol far sapere che… — English acronym answers itself
+- In una chat in inglese, che cosa vuol dire la sigla «BTW»? — English acronym answers itself
+- Che cosa significa la sigla «IIRC», che si trova nei forum? — English acronym answers itself
+- Se in chat un inglese comincia la frase con «TBH», che cosa sta per dire? — English acronym answers itself
+- Il programma di scambio file eMule nacque come alternativa a quale programma? — mule and donkey give it away
+- Registrare un sito col nome di uno famoso ma con un errore di battitura si chiama… — English term answers itself
+- Se in chat un amico scrive «BRB», che cosa vuol dire? — English acronym answers itself
+- Nel gergo dei social, che cosa vuol dire «blastare» qualcuno? — Italian slang
+- Che cosa vuol dire la sigla «IMHO»? — English acronym answers itself
+- Nel gergo dei social, un «NPC» è uno che... — English acronym answers itself
+- Se i ragazzi dicono che una scena è «cringe», che cosa provano? — English slang answers itself
+- Sui social, che cosa mostra un video di «glow up»? — English slang answers itself
+- Sui social, che cosa fa chi annuncia un fidanzamento con un «soft launch»? — English slang answers itself
+- Un link accompagnato dalla sigla «NSFW» ti avvisa che il contenuto... — English acronym answers itself
+- Che cosa indica la sigla «DIY» nei video? — English acronym answers itself
+- Un amico in chat ti chiede l'«ETA». Che cosa vuole sapere? — English acronym answers itself
+- Se rispondi «TMI» a un racconto, che cosa stai dicendo? — English acronym answers itself
+- Che cosa vuol dire la sigla «ICYMI» sopra un post? — English acronym answers itself
+- In una chat in inglese, chi scrive «SMH» sta... — English acronym answers itself
+- Che cosa risponde chi scrive «IDK»? — English acronym answers itself
+- In una chat in inglese, che cosa vuol dire «NVM»? — English acronym answers itself
+- In un forum, chi è l'«OP»? — English acronym answers itself
+- Nello slang reso famoso da «Among Us», se sei «sus» sei... — English slang answers itself
+- Chi si occupa di «SEO» cerca di far salire un sito... — English acronym answers itself
+- Di quale parola è l'accorciamento «blog»? — English word answers itself
+- Goodreads è un social dedicato a chi ama... — name gives away the answer
+- Quale sito italiano nacque come parodia di Wikipedia? — Italian parody site
+- Se scrivi «do a barrel roll» su Google, che cosa fa la pagina? — “barrel roll” gives it away
+- L'uccellino di Twitter si chiamava Larry in onore di chi? — surname Bird gives it away
+- Il nome «Reddit» gioca sul suono di quale frase inglese? — name gives away the pun
+- Nella versione inglese di MSN Messenger, come si chiamava il «trillo»? — doppione di Tecnologia
+- La sigla WYSIWYG, usata per certi programmi di scrittura, vuol dire che… — English acronym answers itself
+- Che cosa faceva chi praticava il «planking», moda da foto di qualche anno fa? — “plank” gives it away
+- Nella «Bottle Flip Challenge» del 2016 lo scopo era… — “flip” gives it away
+- Che cosa vuol dire la sigla FOMO? — English acronym answers itself
+- Che cosa indica la sigla JOMO, il contrario della FOMO? — English acronym answers itself
+- Se online «shippi» due persone, che cosa stai facendo? — English slang answers itself
+- Come si chiama lo scorrere senza fine brutte notizie sul telefono, anche se ti fanno stare male? — English term answers itself
+- Nello slang della Gen Z, chi ha tanto «rizz» ha… — English slang answers itself
+- Che cosa vuol dire entrare in «goblin mode»? — English slang answers itself
+- Che cosa vuol dire la sigla GOAT, quando la scrivono sotto il video di un campione? — English acronym answers itself
+- Un video «GRWM» che cosa mostra, di solito? — English acronym answers itself
+- Su TikTok, che cos'è la sezione abbreviata in «FYP»? — English acronym answers itself
+- La sigla TBT, sotto le vecchie foto, richiama quale giorno della settimana? — English acronym answers itself
+- La sigla «TL;DR», prima di un riassunto, significa che il testo era… — English acronym answers itself
+- Se un personaggio famoso apre un «AMA» online, che cosa ti invita a fare? — English acronym answers itself
+- Nel gergo dei ragazzi, che cosa vuol dire «flexare»? — English slang answers itself
+- I The Jackal diventarono famosissimi con «Gli effetti di ... sulla gente». Quale serie parodiavano? — Italian web comedy group
+- La sigla «OOTD», sotto una foto, di solito presenta… — English acronym answers itself
+- Nello slang dei social, che cosa vuol dire aggiungere «no cap» a una frase? — English slang answers itself
+- Come si chiama il cattivo dei film dei Me contro Te? — Italian YouTubers' movies
+- Se in chat un amico scrive «AFK», che cosa ti sta dicendo? — English acronym answers itself
+- Che cosa vuol dire la sigla «ASAP»? — English acronym answers itself
+- In quale città italiana è nata Satispay, l'app per pagare col telefono? — Italian payment app
+- «Tinder» non è solo un'app: che cosa indica questa parola inglese? — English word answers itself
+- Come si chiama in inglese il simbolo «&»? — English word answers itself
+- Il motore di ricerca Ask Jeeves aveva per mascotte quale personaggio? — name Jeeves gives it away
+
+## Marche e pubblicità (132)
+- Il nome «Vileda», quello dei panni per pulire, richiama l'espressione tedesca che significa... — brand unknown in the US
+- Quale azienda produce l'Estathé? — brand known only in Italy
+- Il nome degli accendini «Zippo» fu ispirato dalla parola inglese che indica che cosa? — name gives away the answer
+- In quale città nacque nel 1846 la birra Peroni? — obscure Italian towns
+- In quale città nacque la Birra Moretti, quella col signore coi baffi sull'etichetta? — obscure Italian towns
+- I supermercati Penny appartengono a quale gruppo tedesco? — chain unknown in the US
+- «Con quella bocca può dire ciò che vuole»: quale attrice lo ispirava nello spot di un dentifricio? — Italian TV commercial
+- In quale città nel 1854 aprì lo spaccio da cui si fa partire la storia delle Coop italiane? — Italian store history
+- In quale città piemontese si produce la birra Menabrea? — beer known only in Italy
+- Per sponsorizzare quale grappa Mike Bongiorno salì sul Cervino negli anni 70? — Italian TV commercial
+- Il nome «Velcro» unisce la parola francese per «uncino» a quella per quale tessuto? — name gives away the answer
+- La sigla Smeg, quella dei frigoriferi colorati: per che cosa sta la «E»? — Italian-language acronym
+- Che cosa c'è disegnato sui biscotti del gelato Cucciolone? — ice cream known only in Italy
+- Quale gusto si trova nel Cucciolone insieme a panna e cacao? — ice cream known only in Italy
+- Quale attore, negli spot, chiedeva alle massaie di scambiare il loro fustino di Dash con altri due? — Italian TV commercial
+- Come si chiama il coniglio mascotte del Nesquik? — name gives away the answer
+- Quale catena di supermercati è legata allo slogan «... sei tu»? — Italian store slogan
+- «Persone oltre le cose» è lo slogan di quale catena di supermercati? — Italian store slogan
+- Big Babol, Golia e Fruittella fanno parte della stessa azienda: quale? — candies known only in Italy
+- In quale città è nata la Bauli, quella dei pandori? — brand known only in Italy
+- Il detergente Cif in Gran Bretagna si chiamava in un altro modo: quale? — cleaner not sold in the US
+- Quale birra porta nel nome l'antico nome greco della Sardegna? — beers known only in Italy
+- In quale città ha sede Sperlari, quella di torroni e caramelle? — brand known only in Italy
+- In quale città toscana è nata la Sammontana, quella dei gelati? — brand known only in Italy
+- In quale città ha sede la Balocco, quella di biscotti e panettoni? — obscure Italian towns
+- In quale città ha sede la Fabbri, quella dell'amarena nel vaso bianco e blu? — obscure for Americans
+- Quale marchio di cioccolato ha reso famoso il motto «più latte, meno cacao»? — Italian slogan
+- In quale città piemontese è nata la Pernigotti, quella dei gianduiotti? — brand known only in Italy
+- Con quale nome è conosciuto in molti Paesi il robot da cucina che da noi è il «Bimby»? — Italian product name
+- Il nome della marca «Napapijri» viene da una parola finlandese: che cosa indica? — brand little known in US
+- Che animale è Chester, la mascotte delle patatine Cheetos? — Chester Cheetah gives it away
+- In quale città è nata Glovo, l'app delle consegne a domicilio? — app unknown in the US
+- Il nome «Fanta» viene da una parola tedesca: che cosa significa? — name gives away the answer
+- La bevanda Gatorade prende il nome dalla squadra universitaria per cui fu creata: che animali sono? — name gives away the answer
+- Chi ideò il Bacio Perugina? — obscure Italian names
+- In quale città fu creato nel 1959 il gelato Cornetto, poi legato ad Algida? — ice cream not sold in US
+- Quale attore diceva «Du gust is megl che uan» nello spot del Maxibon? — Italian TV commercial
+- In quale regione si trova il vero mulino scelto per gli spot del Mulino Bianco? — Italian TV commercial
+- Quale compositore firmò la musica degli spot della «famiglia del Mulino Bianco»? — Italian TV commercial
+- Come si chiamavano i piccoli omaggi nelle merende Mulino Bianco degli anni 80? — Italian snack giveaways
+- «Più lo mandi giù, più ti tira su!» era lo slogan di quale caffè? — Italian slogan
+- In Carosello, come si chiamava l'innamorata del pistolero Caballero nello spot Lavazza? — Italian TV commercial
+- L'«omino coi baffi», disegnato per Carosello, pubblicizzava quale marca? — Italian TV commercial
+- Quale attore beveva Cynar seduto a un tavolino «contro il logorio della vita moderna»? — Italian TV commercial
+- Completa il famoso slogan: «Liscia, gassata o...?» — Italian slogan
+- Quale marca di salumi e formaggi ha lo slogan «vuol dire fiducia»? — Italian slogan
+- Quale snack aveva lo slogan «Se non ti lecchi le dita godi solo a metà»? — Italian slogan
+- La bambina di Carosello «Susanna Tuttapanna» faceva pubblicità a quale marca? — Italian TV commercial
+- Il messicano Miguel di Carosello, con il suo «son sempre mi», pubblicizzava quale marca? — Italian TV commercial
+- Il cartone di Carosello «Il gigante amico» pubblicizzava quale prodotto? — Italian TV commercial
+- La cantante che dava voce al jingle della Cedrata Tassoni in Carosello era... — Italian TV commercial
+- L'aperitivo analcolico Crodino deve il nome a che cosa? — drink little known in US
+- Il «Guinness dei primati» fu ideato dal dirigente di che tipo di azienda? — Guinness name gives it away
+- Quale scrittore coniò il nome della marca di biscotti Saiwa? — brand known only in Italy
+- Come si chiamavano all'inizio i Pavesini? — brand known only in Italy
+- Quale azienda lanciò la merendina Buondì negli anni 50? — snack known only in Italy
+- Nelle pubblicità Esselunga con frutta e verdura diventate personaggi, come si chiama il limone? — Italian ad characters
+- Perché i negozi Flying Tiger furono chiamati «Tiger»? — chain little known in US
+- In italiano il mascara si chiama anche «rimmel»: da dove viene la parola? — Italian word for mascara
+- Quale di queste parole di uso comune è nata come marca di una ditta di Firenze? — Italian everyday words
+- In Germania, con quale insegna si presentano i negozi che in Italia sono MediaWorld? — Italian store name
+- In quale Paese è nata Leroy Merlin, la catena del fai da te? — chain unknown in the US
+- In quale città italiana nacque nel 1911 la casa di moto Benelli? — obscure Italian towns
+- In quale Paese è nato il K-Way, la giacca a vento che si ripiega nella sua tasca? — brand little known in US
+- Di quale Paese è Wizz Air, la compagnia aerea low cost? — airline unknown in the US
+- Di quale Paese è Vueling, la compagnia aerea low cost? — airline unknown in the US
+- Nello spot Ferrero Rocher, a chi dice la signora di avere «un leggero languorino»? — Italian TV commercial
+- Quale alpinista, tra le cime innevate, è legato agli spot dell'acqua Levissima? — Italian TV commercial
+- Nel celebre spot dei pennelli Cinghiale, chi ferma l'imbianchino in bici col pennello gigante? — Italian TV commercial
+- Quale attore non finiva più la sua chiamata nello spot SIP «Una telefonata allunga la vita»? — Italian TV commercial
+- Quale modella australiana diventò famosa in Italia con gli spot Omnitel? — Italian TV commercial
+- Negli spot di Banca Mediolanum, che cosa disegnava per terra Ennio Doris? — Italian TV commercial
+- Quale animale compare nel marchio delle assicurazioni Generali? — Italian insurer logo
+- Quale tonno è «così tenero che si taglia con un grissino»? — Italian slogan
+- Quale animale era il protagonista degli spot del Crodino nei primi anni 2000? — Italian TV commercial
+- Completa lo slogan: «Toglietemi tutto, ma non il mio...» — Italian slogan
+- Quale marca si è presentata per anni come «la cucina più amata dagli italiani»? — Italian slogan
+- Quale attrice è stata per anni il volto degli spot dei divani Poltronesofà? — Italian TV commercial
+- «Turista fai da te? No...? Ahi ahi ahi!»: quale marca manca nello spot? — Italian TV commercial
+- «Il gusto pieno della vita» è lo slogan di quale amaro? — Italian slogan
+- Quale animale è il simbolo di Deliveroo, l'app di consegne a domicilio? — app unknown in the US
+- Quale albero compare nel logo dei supermercati Despar? — chain unknown in the US
+- Quale marca di elettronica usa lo slogan «Life's Good»? — slogan initials give away answer
+- Completa il celebre slogan: «Che mondo sarebbe senza...» — Italian slogan
+- Quale prodotto di Carosello si presentava con lo slogan «Basta la parola!»? — Italian TV commercial
+- Che cosa saltava Nino Castelnuovo negli spot dell'Olio Cuore? — Italian TV commercial
+- «Milano da bere» nacque come slogan di quale amaro? — Italian slogan
+- «Per l'uomo che non deve chiedere mai»: era lo slogan di quale marca di profumi e dopobarba? — Italian slogan
+- Che animale è la mascotte della carta igienica Scottex? — brand not sold in US
+- Di quale città è il caffè Kimbo? — coffee little known in US
+- Di quale città è la pasta Rummo? — brand known only in Italy
+- Di quale regione è la liquirizia Amarelli, quella nelle scatoline di latta? — brand known only in Italy
+- In quale provincia si imbottiglia l'acqua S.Pellegrino? — obscure Italian provinces
+- In quale regione sgorga l'acqua Ferrarelle? — water little known in US
+- In quale città romagnola è nata Technogym, la marca di attrezzi da palestra? — obscure Italian towns
+- Di quale città veneta è De'Longhi, la marca di stufe e macchine da caffè? — obscure Italian towns
+- L'idea della colla stick Pritt venne guardando quale oggetto? — glue little known in US
+- Il nome dell'acqua Evian, letto al contrario, è una parola inglese che significa... — too obvious in English
+- Completa lo slogan di Unieuro: «L'ottimismo è il profumo della...» — Italian slogan
+- «Prevenire è meglio che curare» è lo slogan di quale marca di dentifrici? — Italian slogan
+- «Provare per credere» era il tormentone degli spot di quale mobilificio? — Italian TV commercial
+- «La nostra forza è il prezzo» è lo slogan di quale catena di mobili? — Italian slogan
+- Negli spot dell'acqua Uliveto, con quale animale chiacchierava Alessandro Del Piero? — Italian TV commercial
+- Come si chiamava in Italia l'operatore telefonico Vodafone, prima di cambiare nome? — Italian phone company
+- Negli spot del Mulino Bianco, come si chiamava la gallina che parlava con Antonio Banderas? — Italian TV commercial
+- Che animale è la mascotte dei Coco Pops? — US mascot is different
+- Quale acqua minerale si porta dietro il tormentone «plin plin»? — Italian slogan
+- Completa lo slogan: «Cosa vuoi di più dalla vita? Un...» — Italian slogan
+- Completa il famoso slogan: «Nuovo? No, lavato con...» — Italian slogan
+- Completa lo slogan degli anni Sessanta: «Chi ... mangia le mele» — Italian slogan
+- Il cane nero a sei zampe nacque come simbolo della benzina di quale marca? — brand unknown in the US
+- Come si chiama negli Stati Uniti il personaggio che da noi è Mastro Lindo? — asks for Italian name
+- Il pulcino Calimero nacque in Carosello per fare pubblicità a quale detersivo? — Italian TV commercial
+- «Antò, fa caldo!»: lo spot del 2001 con Luisa Ranieri pubblicizzava quale tè freddo? — Italian TV commercial
+- Da che cosa viene il nome dei supermercati Esselunga? — Italian store name
+- Completa lo slogan: «O così, o...» — Italian slogan
+- Le Gocciole, i biscotti con le gocce di cioccolato, sono di quale marca? — cookie known only in Italy
+- Nella merendina Fiesta classica, a quale gusto è il liquore che bagna il pan di Spagna? — snack known only in Italy
+- Quante stelline ci sono su un biscotto Pan di Stelle? — cookie known only in Italy
+- Quale pasta, in un celebre spot, chiedeva attenzione con la frase «Silenzio, parla...»? — Italian TV commercial
+- Nel nome dei supermercati Conad, per che cosa sta la «D» finale? — Italian-language acronym
+- Il personaggio di Carosello «Gringo» pubblicizzava quale carne in scatola? — Italian TV commercial
+- Quale di queste marche di Decathlon è pensata per escursioni e montagna? — store brands unknown in US
+- Da Decathlon, a quale attività è dedicata la marca Domyos? — store brands unknown in US
+- Di che cosa è fatto lo stecco del gelato Liuk, quello al limone? — ice pop known only in Italy
+- Quale gomma da masticare si faceva chiamare «la gomma del ponte»? — gum known only in Italy
+- Quale sponsor aveva sulla maglia il Napoli di Maradona nel primo scudetto, nel 1987? — Italian soccer sponsors
+- Quale marca di pasta era sulla maglia della Roma campione d'Italia nel 1983? — Italian soccer sponsors
+- Quale marca di videogiochi era sulla maglia viola di Batistuta nella stagione 1997-98? — Italian soccer sponsors
+- Quale marca fu nel 1981 il primo sponsor sulla maglia della Juventus? — Italian soccer sponsors
+- Quale discount si presenta con la frase «la spesa intelligente»? — Italian store slogan
+- Di quale Paese è Action, la catena di negozi piena di oggetti a prezzi bassi? — chain unknown in the US
