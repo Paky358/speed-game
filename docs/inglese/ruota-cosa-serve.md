@@ -48,3 +48,19 @@ Lo decide il proprietario. Una ricerca veloce sul web (24 dic 2026) non ha trova
 5. **Letter by Letter**: il tabellone che si scopre; non nomina la ruota.
 
 Scartati perché già presi: «Lucky Letters», «Spin and Solve» e «Phrase Wheel» (marchi registrati negli Stati Uniti), «Round We Go» (un gioco da tavolo).
+
+# La Ruota Fortunata in spagnolo: cosa serve al gioco
+
+Scritto il 24 dic 2026, senza cambiare niente nel gioco. Le frasi (2.631) sono in `data/es/ruota-frasi.js`, spente: spagnolo comune a Spagna e America Latina. Vale tutto quello scritto sopra per l'inglese (scritte, migliaia, frasi di riserva, altri giochi veloci); qui solo quello che è diverso.
+
+| Cosa | Adesso | In spagnolo |
+|---|---|---|
+| La **Ñ** | non esiste: né tastiera, né tabellone, né ruota la conoscono | è una lettera a sé, una consonante in più da chiamare, con il suo tasto. Non va trattata come una N |
+| Accenti | conosce solo À È É Ì Ò Ù; Á Í Ó Ú diventano À Ì Ò Ù, la Ü viene cambiata | servono Á É Í Ó Ú Ü così come sono. Chi chiama la A scopre anche la Á |
+| Segni **¿** e **¡** | non ammessi nelle frasi | vanno mostrati già scoperti, come il punto interrogativo |
+| Lettere preferite dai Bot | frequenza dell'italiano | consonanti L R N S D T C M P G B V H Y F J Q Z Ñ K W X, vocali A E O I U |
+| Giochi veloci a tema | categorie italiane | Animales (158), Canciones (165), Fiestas y tradiciones (154), Libros (160) |
+| «Il titolo di una canzone italiana» | scritto nel round musicale | «El título de una canción famosa» |
+
+- **Un solo spagnolo per tutti**: si dà del tú; fuori le parole che valgono da una parte sola. Quando si scriveranno i tasti e le regole vale lo stesso criterio.
+- **Il nome del gioco**: mai «La ruleta de la suerte» né «La rueda de la fortuna», che sono i titoli dei programmi. Serve un nome nostro, lo decide il proprietario.
