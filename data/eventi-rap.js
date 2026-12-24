@@ -266,6 +266,13 @@
     { anno: 2019, titolo: "Elodie e Marracash cantano «Margarita», hit dell'estate", fatto: "Tra chi l'ha prodotta ci sono Takagi & Ketra, specialisti di tormentoni." },
     { anno: 2019, titolo: "Sfera Ebbasta diventa giudice di X Factor", fatto: "A vincere è una ragazza della sua squadra, Sofia Tornambene." },
     { anno: 2022, titolo: "Rhove domina l'estate con «Shakerando»", fatto: "Il rapper viene da Rho, vicino a Milano; il brano resta per settimane in cima alla classifica." },
-    { anno: 2025, titolo: "Lazza suona per la prima volta allo stadio San Siro", fatto: "Tra i tanti ospiti ci sono Laura Pausini, Marracash, Geolier e Sfera Ebbasta." }
+    { anno: 2025, titolo: "Lazza suona per la prima volta allo stadio San Siro", fatto: "Tra i tanti ospiti ci sono Laura Pausini, Marracash, Geolier e Sfera Ebbasta." },
+    // 24 dic 2026, blocco 3: anno trovato due volte da due mani diverse
+    { anno: 2017, titolo: "Baby K fa ballare l'estate con «Voglio ballare con te»", fatto: "Con lei c'è lo spagnolo Andrés Dvicio, che canta quasi sempre in italiano." },
+    { anno: 2020, titolo: "Shiva va in vetta alla classifica con «Auto blu»", fatto: "Il pezzo riprende «Blue» degli Eiffel 65, che infatti compaiono nella canzone." },
+    { anno: 2022, titolo: "Il rapper Marracash vince la Targa Tenco per il miglior album", fatto: "È il premio della canzone d'autore: il suo disco batte quello di Cristina Donà per 53 voti a 47." },
+    { anno: 2024, titolo: "Lazza pubblica il singolo «100 messaggi»", fatto: "Lo fa sentire per la prima volta al Festival di Sanremo, fuori gara, prima che esca." },
+    { anno: 2024, titolo: "Rose Villain e Guè lanciano il tormentone «Come un tuono»", fatto: "Spopola su TikTok ancora prima di uscire come singolo, anche per la rima su Monica Bellucci." },
+    { anno: 2026, titolo: "J-Ax va a Sanremo da solista con «Italia starter pack»", fatto: "All'Ariston porta un brano country, con un banjo, una violinista e un gruppo di cheerleader." }
   ]
 });

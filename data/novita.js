@@ -9,6 +9,34 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 780,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 200 cruciverba nuovi e più superstizioni",
+    descrizione: [
+      "🧩 Cruciverba: 200 temi nuovi, dai gladiatori a Fantozzi, dai tipi di nuvole ai tre moschettieri. Ora sono 630.",
+      "🤞 Superstizioni: 27 frasi nuove, da «Tocca il naso al porcellino» a «Guardami negli occhi quando brindi!»."
+    ]
+  },
+  {
+    v: 779,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: ancora 87 notizie",
+    descrizione: [
+      "Altre 87 notizie vere ma incredibili: in tutto adesso sono 1.547.",
+      "C'è il pensionato fermato con uno strano passeggero al posto dei sedili, la mascotte retrocessa e il bar messo a soqquadro da un colpevole piccolissimo.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
+    v: 778,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 100 carte nuove",
+    descrizione: [
+      "34 di Storia, 33 di Invenzioni, 27 di TV e cartoni e 6 di Rap italiano: ora le carte sono 2.990.",
+      "Ci sono la bolla dei tulipani, la truffa della Torre Eiffel «venduta», il Teflon scoperto per caso, «Magnum, P.I.», «La Tata» e «Cobra Kai»."
+    ]
+  },
+  {
     v: 777,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 281 frasi e altre 193 voci nei giochi veloci",
