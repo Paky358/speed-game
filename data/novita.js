@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 771,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 249 domande nuove",
+    descrizione: [
+      "Cartoni animati, Altri sport, Geografia, Diritto e leggi, Scienza, Numeri e logica, Spazio, Moda e Lingua: sono le categorie che ne avevano meno.",
+      "In tutto adesso sono 10.922.",
+      "Che cosa colpì due volte il razzo dell'Apollo 12 appena partito? E di che colore doveva essere, per legge, la margarina in alcuni Stati americani?"
+    ]
+  },
+  {
     v: 770,
     data: "24 dicembre 2026",
     titolo: "🦉 Mini Asta: il gufo è tutto nostro",
