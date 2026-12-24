@@ -40,7 +40,7 @@
   function stile() {
     if (document.getElementById("sg-figure")) return;
     // (il primo pezzo: il rosso delle nostre immagini sui tasti lampone si perde, lì hanno un filo chiaro attorno)
-    var r = ["fg-i,fg-r{display:inline;}", "button fg-i.cartellino,button fg-i.ics,.g-prezzo fg-i.ics{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.7));}"], fatti = {};
+    var r = ["fg-i,fg-r{display:inline;}", "button fg-i.cartellino,button fg-i.ics,.btn-primario fg-i.ripeti,.g-prezzo fg-i.ics{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.7));}"], fatti = {};
     function una(n) {
       if (fatti[n]) return; fatti[n] = 1;
       r.push(".fg-in-" + n + " fg-i." + n + "{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;}");
