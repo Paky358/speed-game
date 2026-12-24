@@ -1779,6 +1779,17 @@
     var g = null; try { g = (leggiL("sg-gettone", null) || {})[String(o.nome).trim().toLowerCase()] || null; } catch (e) {}
     return { id: o.id, nome: o.nome, emoji: "🙂", omino: g, omini: null, ominoN: 0, cloud: false, ospite: true };
   }
+  // 😀 (23 dic 2026) il gettone di chi gioca da ospite, col colore della serata: per i giochi che prendono il mio gettone dal profilo
+  // (SGNube.profilo() da ospite è vuoto: finivano su un'emoji di riserva, diversa da quella della saletta e del Profilo).
+  // nome: solo se è il mio (dove il gioco chiede il gettone di uno qualsiasi); null = non sono ospite
+  function gettoneOspite(nome) {
+    try {
+      if (window.SGNube && SGNube.profilo && SGNube.profilo()) return null;
+      var p = profiloAttivo(); if (!p || !p.ospite || !p.omino) return null;
+      if (nome != null && String(nome).trim().toLowerCase() !== String(p.nome).trim().toLowerCase()) return null;
+      return cuore.gtMio ? cuore.gtMio(p.omino, p.nome) : p.omino;
+    } catch (e) { return null; }
+  }
   function profiloVero() { var p = profiloAttivo(); return !!(p && !p.ospite); }   // (un profilo, non un ospite)
   // ---- 👤 IL PROFILO (accesso, crea profilo, profili in cloud, profilo e avatar obbligatori, benvenuto, bentornato): in js/cuore/profilo.js ----
   // ---- AVATAR: l'editor degli avatar (e il primo avatar) sta in js/cuore/avatar.js ----
@@ -2408,7 +2419,8 @@
         var q = n.parentNode.querySelector(".punti"); if (!q || !/\S \S/.test(q.textContent)) return false;
         return n.offsetHeight > parseFloat(window.getComputedStyle(n).fontSize) * (/\s/.test(n.textContent.trim()) ? 3.2 : 2);
       })) ce.add("bj-chiusa");
-      function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
+      function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); var c = s._contenuto, giu = c && /auto|scroll/.test(window.getComputedStyle(c).overflowY) ? c.getBoundingClientRect().bottom : p.top;   // (24 dic 2026: se è il centro a scorrere, conta dove finisce il centro)
+        return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, giu, window.innerHeight) + 1; }
       while (copre() && k++ < 3) {
         if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
         else if (!ce.contains("fitta")) { ce.remove("bassa"); ce.add("fitta"); }
@@ -3407,6 +3419,7 @@
   cuore.apriOnlineSala = apriOnlineSala; cuore.audioCtx = audioCtx; cuore.avatarNuoviSpenti = avatarNuoviSpenti; cuore.avviaPartita = avviaPartita;
   cuore.caricaExtra = caricaExtra; cuore.catDi = catDi; cuore.chiDa = chiDa; cuore.chiediConferma = chiediConferma; cuore.lineaLegale = lineaLegale;
   cuore.chiediScelta = chiediScelta; cuore.cifre = cifre; cuore.classificaFitta = classificaFitta; cuore.classificaCiSta = classificaCiSta; cuore.nomeIntero = nomeIntero; cuore.conCodice = conCodice;
+  cuore.gettoneOspite = gettoneOspite;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
   cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;

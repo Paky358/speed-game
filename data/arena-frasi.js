@@ -1,4 +1,4 @@
-// 🏟️ L'Arena · le frasi (2550). Le legge js/games/arena-racconto.js: { "tipi|cond=val|…": [frasi] }.
+// 🏟️ L'Arena · le frasi (2547). Le legge js/games/arena-racconto.js: { "tipi|cond=val|…": [frasi] }.
 // Non si scrive a mano: si rifà con D:\SG-arena-prove\frasi\unisci.js dai pezzi (guida e controlli lì).
 window.SG_ARENA_FRASI = {
   "abbandona|cp=1": [
@@ -11,9 +11,9 @@ window.SG_ARENA_FRASI = {
   ],
   "abbandona|dur=lunga": [
     "Dopo {durata} insieme, {A} lascia {V}. ¦ Un'alleanza lunga, un addio corto.",
-    "{A} lascia {V} dopo tanta strada insieme. ¦ Ne fa un altro, ma da sol{A:o/a} e a passo più svelto.",
+    "{A} lascia {V} dopo tanta strada insieme. ¦ Ne fa ancora, ma da sol{A:o/a} e a passo più svelto.",
     "Dopo {durata} di alleanza {A} lascia {V}. ¦ {V} è sicur{V:o/a}: {A} è andat{A:o/a} a vedere come si vive senza {V}.",
-    "{A} lascia {V} dopo {durata} di alleanza. ¦ Motivazione: nessuna. Spiegazione: in arrivo, quando avranno altro da fare.",
+    "{A} lascia {V} dopo {durata} di alleanza. ¦ Motivazione: nessuna. Spiegazione: in arrivo, quando {A} avrà tempo.",
     "{A} abbandona {V} dopo {durata} insieme. ¦ {V} deve abituarsi alla solitudine: più economica, meno chiacchierona."
   ],
   "abbandona|o=coltello,lancia,ascia,arco,pistola,kit,cibo,borraccia,corda,tagliola": [
@@ -22,10 +22,10 @@ window.SG_ARENA_FRASI = {
     "{A} dice a {V} «arrivo» e va con {il_o}. ¦ {V} aspetta, ottimista per natura e per mancanza di alternative.",
     "{V} si volta: {A} non c'è più, né {il_o}. ¦ Almeno viaggiano in compagnia.",
     "{A} chiude con {V} e se ne va con {il_o}. ¦ Dopo {durata}. Il preavviso era incluso nel prezzo: zero.",
-    "{A} molla {V} e se ne va con {o}. ¦ «Mi servirà più a me,» deve aver pensato.",
+    "{A} molla {V} e se ne va con {o}. ¦ «Serve più a me», deve aver pensato.",
     "{A} divide: {il_o} a sé, i ricordi a {V}. ¦ Una divisione che solo uno dei due sa apprezzare.",
     "{A} se ne va con {il_o} e lascia {V}. ¦ Un abbandono con bottino, e una scrollata di spalle.",
-    "{A} se la fila con {il_o} e lascia {V}. ¦ {V} fa l'inventario: niente alleato, niente {il_o}, niente spiegazione.",
+    "{A} se la fila con {il_o} e lascia {V}. ¦ {V} fa l'inventario: addio alleato, addio {il_o}, niente spiegazioni.",
     "{A} lascia {V} e porta con sé {o}. ¦ L'alleanza finisce, la proprietà privata comincia.",
     "{A} dice addio a {V} e si porta via {il_o}. ¦ Con un sorriso. Il sorriso è tutto ciò che resta a {V}.",
     "{A} lascia {V} e sparisce con {il_o}. ¦ {V} aveva un'alleanza e {il_o}. Ora non ha più niente."
@@ -34,7 +34,7 @@ window.SG_ARENA_FRASI = {
     "{A} lascia {V} senza biglietto d'addio. ¦ Non è maleducazione: la carta, qui, costa troppo.",
     "{A} saluta {V} e prende un'altra strada. ¦ Con il passo di chi ha finalmente avuto una buona idea.",
     "{A} chiude l'alleanza con {V}: ognuno per sé. ¦ {V} lo scopre quando {A} è già lontan{A:o/a}.",
-    "{V} si gira per parlare ad {A}: non c'è più. ¦ L'ultima frase di {V} resta senza destinatario, e senza grande pubblico.",
+    "{V} si gira per parlare a {A}: non c'è più. ¦ L'ultima frase di {V} resta senza destinatario, e senza grande pubblico.",
     "{A} lascia {V} senza spiegare. ¦ Dopo {durata} insieme. Il motivo esiste: se lo tiene per sé, come ricordo.",
     "{A} dice «torno subito» e lascia {V}. ¦ Non tornerà. {V} aspetta, e poi capisce.",
     "{A} lascia {V} {in_p} senza dire perché. ¦ Le spiegazioni arriveranno quando {A} avrà un motivo, cioè mai.",
@@ -45,7 +45,7 @@ window.SG_ARENA_FRASI = {
   "alleanza|n=2": [
     "{A} e {B} si alleano con una stretta di mano. ¦ Da notaio: firmata, timbrata e già contestata.",
     "{A} porge a {B} una mano sputata: si alleano. ¦ {B} la guarda un attimo, poi la stringe lo stesso.",
-    "{A} e {B} si alleano e restano unit{AB:i/e}. ¦ Si danno anche un nome di squadra: «I Due Che Non Sanno Cosa Fanno».",
+    "{A} e {B} si alleano e restano unit{AB:i/e}. ¦ Si danno anche un nome di squadra: «{AB:I Due/Le Due} Che Non Sanno Cosa Fanno».",
     "{A} e {B} si abbracciano e sono alleat{AB:i/e}. ¦ Abbraccio impacciato, due pacche: nessuno sa dove mettere le mani.",
     "{A} e {B} si alleano con un contratto a voce. ¦ «Io non ti attacco e tu non attacchi me.» Senza clausole né fiducia.",
     "{A} si avvicina a {B} a mani alzate: si alleano. ¦ Chi alza le mani, qui, di solito pensa a qualcosa di brutto.",
@@ -59,7 +59,7 @@ window.SG_ARENA_FRASI = {
     "{A} e {B} si guardano, ridono e si alleano. ¦ Non hanno trovato di meglio.",
     "«Insieme?» «Insieme.» {A} e {B} si alleano. ¦ E ognuno pensa di aver fregato l'altro.",
     "{A} e {B} battono il cinque e si alleano. ¦ Il cinque va a vuoto, ma il patto regge.",
-    "{A} propone un'alleanza a {B}, che accetta. ¦ Con tanto di discorso: {B} dice sì solo per farlo smettere.",
+    "{A} propone un'alleanza a {B}, che accetta. ¦ Con tanto di discorso: {B} dice sì solo per {A:farlo/farla} smettere.",
     "{A} e {B} si alleano: un patto traballante. ¦ Solido come un tavolo a tre gambe: sta in piedi, nessuno ci appoggia i gomiti.",
     "{A} e {B} temono la solitudine e si alleano. ¦ Finché non arriva la fame.",
     "{A} e {B} si alleano senza fiatare. ¦ Parlare sarebbe un impegno.",
@@ -94,7 +94,7 @@ window.SG_ARENA_FRASI = {
     "{A} e {B} si ritrovano dopo un po'. ¦ Si erano pers{AB:i/e} di vista: fingono di non aver avuto paura.",
     "{A} vede {B} in lontananza e {B:gli/le} corre incontro. ¦ Sbracciandosi: per essere un'Arena, discrezione zero.",
     "{A} e {B} si incontrano {in_p} per caso. ¦ {A} cercava {B} dove {B} era appena stat{B:o/a}. E viceversa.",
-    "{A} e {B} si ritrovano: mai più divisi. ¦ Giurano di non lasciarsi più, almeno fino al prossimo rumore sospetto.",
+    "{A} e {B} si ritrovano: mai più divis{AB:i/e}. ¦ Giurano di non lasciarsi più, almeno fino al prossimo rumore sospetto.",
     "{A} e {B} tornano insieme, con cautela. ¦ Stavolta, prima di abbracciarsi, si controllano le mani.",
     "{A} e {B} si abbracciano commoss{AB:i/e}. ¦ Gli altri sfidanti prendono nota: ora i problemi sono due, e insieme.",
     "{A} e {B} si ritrovano. ¦ Regola nuova della coppia: nessuno si allontana, nemmeno per i bisogni.",
@@ -103,13 +103,13 @@ window.SG_ARENA_FRASI = {
     "{B} urla il nome di {A} e si ritrovano. ¦ Ma ora lo sa tutta l'Arena.",
     "{A} e {B} si ritrovano, tutt{AB:i/e} e due viv{AB:i/e}. ¦ Nessun piano. Come inizio, non è male.",
     "{A} e {B} si rimettono insieme {in_p}. ¦ Il vantaggio della coppia: ogni errore ha finalmente un colpevole.",
-    "{A} e {B} si ritrovano e litigano di nuovo. ¦ «Dove eri finit{B:o/a}?» «Dove ero sempre. E tu?» La discussione di sempre.",
+    "{A} e {B} si ritrovano e litigano di nuovo. ¦ «Dove eri finit{B:o/a}?» «Dove sono sempre stat{A:o/a}. E tu?» La discussione di sempre.",
     "{A} e {B} si ritrovano in due secondi. ¦ {B} aspettava solo {A}, e {A} solo {B}.",
     "{A} e {B} tornano coppia con un sorriso. ¦ Un cenno e non servono altre parole."
   ],
   "alleanza|n=2|t=notte": [
     "{A} e {B} bisbigliano nel buio e si alleano. ¦ Il patto è così sottovoce che domani non lo ricorderà nessuno.",
-    "{A} e {B} giurano di vegliare a turno. ¦ Sotto le stelle. Il primo a dormire è {A}, e si vede.",
+    "{A} e {B} giurano di vegliare a turno. ¦ Sotto le stelle. {A:Il primo/La prima} a dormire è {A}, e si vede.",
     "{A} e {B} si alleano per scaldarsi. ¦ Il calore umano vale un'alleanza; all'alba rivaluteranno.",
     "Al buio {A} e {B} si alleano. ¦ Si riconoscono dal respiro: fiducia che regge fino all'alba.",
     "Nel buio {A} e {B} si alleano senza vedersi. ¦ «Sei da sol{B:o/a}?» «Sì.» «Anch'io.» Una voce nel buio.",
@@ -124,7 +124,7 @@ window.SG_ARENA_FRASI = {
     "{gruppo} si alleano in {n}. ¦ «Più siamo, meglio è,» dice {A}. {B} annuisce.",
     "{gruppo} uniscono le forze. ¦ La prima decisione di gruppo è non decidere niente.",
     "{gruppo} fanno squadra. ¦ Si presentano con un cenno: tutti fingono di ricordare i nomi degli altri.",
-    "{gruppo} si mettono insieme. ¦ Un nome da banda inventato al volo, e già litigano sul nome.",
+    "{gruppo} si mettono insieme. ¦ Un nome da banda inventato al volo, e già litigano.",
     "Ora sono in {n}: {gruppo}. ¦ Nessuno è sicuro di chi abbia invitato chi, ma ormai sono dentro.",
     "Trio fatto: {gruppo}. ¦ Con un pane solo e tanti sospetti.",
     "{gruppo} si alleano: sono in {n}. ¦ Ormai è una riunione di condominio più che una squadra.",
@@ -162,7 +162,7 @@ window.SG_ARENA_FRASI = {
     "{gruppo} si mettono insieme. ¦ Ora il gruppo può litigare con la serenità di una vera famiglia.",
     "{gruppo} viaggiano insieme. ¦ In {n}, per scegliere una strada ci vuole una votazione, e una commissione.",
     "{gruppo} si giurano fedeltà. ¦ La parola d'ordine è che nessuno tradisce prima di cena.",
-    "{gruppo} formano un gruppo da {n}. ¦ Sono gli ultimi: un'alleanza così è bella finché c'è una cosa sola da dividere."
+    "{gruppo} formano un gruppo da {n}. ¦ Un'alleanza così è bella finché c'è una cosa sola da dividere."
   ],
   "alleanza|p=bosco": [
     "Nel Bosco {A} e {B} si alleano in silenzio. ¦ Spariscono insieme tra le frasche.",
@@ -194,7 +194,7 @@ window.SG_ARENA_FRASI = {
   ],
   "alleanza|p=vetta": [
     "Sulla Vetta {A} e {B} si alleano. ¦ Per scaldarsi: fa un freddo cane, e insieme si sta meglio.",
-    "Dalla Vetta {A} e {B} si guardano le spalle. ¦ Utile, con quel panorama."
+    "Sulla Vetta {A} e {B} si guardano le spalle. ¦ Utile, con quel panorama."
   ],
   "alleanza|p=vulc": [
     "Sul Vulcano {A} e {B} si alleano. ¦ Per respirare tra i fumi: da sol{AB:i/e} non ce la fanno.",
@@ -208,26 +208,26 @@ window.SG_ARENA_FRASI = {
     "{A} ferisce {V}, che scappa. ¦ Lascia un po' di dignità, ma è viv{V:o/a} e corre.",
     "{A} colpisce {V}, che se ne va zoppicando. ¦ {A} resta lì, soddisfatt{A:o/a} a metà.",
     "{A} colpisce {V}, che scappa malconci{V:o/a}. ¦ {A} non {V:lo/la} segue.",
-    "{A} ferisce {V}, che sparisce tenendosi la ferita. ¦ Con una mano la ferita e con l'altra le speranze."
+    "{A} ferisce {V}, che sparisce tenendosi il fianco. ¦ Con una mano il fianco e con l'altra le speranze."
   ],
   "attacca,via_scontro|e=ferisce|o=arco": [
-    "{A} ferisce {V} a un braccio: fugge. ¦ Sfiora il petto, ci ripensa e si accomoda nel braccio. Non era il posto prenotato.",
+    "{A} ferisce {V} a un braccio: fugge. ¦ La freccia sfiora il petto, ci ripensa e si accomoda nel braccio. Non era il posto prenotato.",
     "{A} scocca a due passi: {V} è ferit{V:o/a} e scappa. ¦ La freccia {V:lo/la} prende di striscio.",
     "{V} cade, si rialza e scappa, ferit{V:o/a} da {A}. ¦ {A} ha centrato per metà: il pubblico dà mezzo applauso.",
     "{V} fugge ferit{V:o/a} dal tiro di {A}. ¦ Un sibilo, un grido e la freccia ancora a metà strada tra il braccio e l'orgoglio.",
     "{A} ferisce {V}, che riesce a svignarsela. ¦ Non ha mirato male, ha mirato corto.",
     "La freccia di {A} ferisce {V}, che corre via. ¦ {V} scopre di saper correre molto più forte di quanto pensasse.",
     "{A} ferisce {V} alla gamba: zoppica via. ¦ Un vantaggio: a questo ritmo il pubblico riesce a seguir{V:lo/la}.",
-    "{A} ferisce {V} con un graffio profondo: scappa. ¦ Ha centrato ma non quanto voleva: {V} scappa con tanta voglia di non rivedersi."
+    "{A} ferisce {V} con un graffio profondo: scappa. ¦ {A} ha centrato, ma non quanto voleva: {V} non ha nessuna voglia di {A:rivederlo/rivederla}."
   ],
   "attacca,via_scontro|e=ferisce|o=ascia": [
     "{A} ferisce {V}, che scappa ferit{V:o/a}. ¦ «Di striscio», dice {A}. «Di striscio», dice {V}: ognuno ha la sua scala.",
     "{A} prende {V} alla spalla: scappa ferit{V:o/a}. ¦ Resta in gara, e con una storia da aperitivo.",
-    "{A} colpisce {V}, che grida e scappa ferit{V:o/a}. ¦ Resta {A} con {il_o} in mano e la faccia da duro.",
+    "{A} colpisce {V}, che grida e scappa ferit{V:o/a}. ¦ Resta {A} con {il_o} in mano e la faccia da {A:duro/dura}.",
     "{A} colpisce {V} al fianco: scappa ferit{V:o/a}. ¦ «Ahi», e via: la reazione più rapida dell'Arena.",
-    "{A} taglia {V}, che sparisce ferit{V:o/a}. ¦ Una gran voglia di sparire, e {A} resta a guardare.",
-    "{il_o} di {A} ferisce {V}, che scappa. ¦ Sbaglia di un dito. {V} scappa urlando cose in ordine sparso.",
-    "{A} ferisce {V} a un braccio: scappa. ¦ Mezzo colpo, mezza fortuna, e la pelle.",
+    "{A} taglia {V}, che sparisce ferit{V:o/a}. ¦ Una gran voglia di non esserci, e {A} resta a guardare.",
+    "{il_o} di {A} ferisce {V}, che scappa. ¦ Sbaglia di un dito. {V} urla cose in ordine sparso.",
+    "{A} ferisce {V} a un braccio: scappa. ¦ Mezzo colpo, mezza fortuna, e la pelle salva.",
     "{V} lascia {A} con {il_o} e scappa ferit{V:o/a}. ¦ Si promette di non farsi più prendere così."
   ],
   "attacca,via_scontro|e=ferisce|o=coltello": [
@@ -236,8 +236,8 @@ window.SG_ARENA_FRASI = {
     "Un fendente di {A} sul fianco: {V} scappa ferit{V:o/a}. ¦ Si tiene la ferita con una mano e fugge con l'altra.",
     "{V} para {A} con l'avambraccio e scappa ferit{V:o/a}. ¦ Perde un bel po' di pelle: via prima del secondo colpo.",
     "{A} taglia la spalla di {V}, che fugge ferit{V:o/a}. ¦ {A} resta con il coltello e un grande senso di incompiuto.",
-    "{A} graffia il fianco di {V}, che se ne va ferit{V:o/a}. ¦ Capisce di essere in svantaggio e se ne va in fretta.",
-    "{A} segna un taglio su {V}, che scappa. ¦ {A} ne è soddisfatt{A:o/a}. Il braccio resta, la dignità vediamo.",
+    "{A} graffia il fianco di {V}, che se ne va ferit{V:o/a}. ¦ Capisce di essere in svantaggio e non perde tempo.",
+    "{A} segna un braccio a {V}, che scappa. ¦ {A} ne è soddisfatt{A:o/a}. Il braccio resta, la dignità vediamo.",
     "La lama di {A} prende {V} alla spalla: scappa. ¦ Manca il collo di un dito: un dito, e una partita ancora aperta."
   ],
   "attacca,via_scontro|e=ferisce|o=lancia": [
@@ -246,7 +246,7 @@ window.SG_ARENA_FRASI = {
     "{A} colpisce {V} di striscio alla spalla: scappa. ¦ {V} non ha voglia di vedere il secondo.",
     "La punta di {A} ferisce {V} al braccio: scappa. ¦ {V} para con il braccio, che non era stato avvisato.",
     "{A} punzecchia {V} al polpaccio: salta via. ¦ Su un piede solo.",
-    "{A} ferisce {V} al fianco, che scappa. ¦ Preciso, e {V} non ha voglia di restare.",
+    "{A} ferisce al fianco {V}, che scappa. ¦ Preciso, e {V} non ha voglia di restare.",
     "La lancia di {A} ferisce {V} alla mano: scappa. ¦ Lascia cadere ciò che teneva e corre via.",
     "{A} colpisce {V} col manico e la punta: scappa. ¦ Ammaccat{V:o/a} e dolorante."
   ],
@@ -254,16 +254,16 @@ window.SG_ARENA_FRASI = {
     "{A} calcia {V} al fianco: {V} zoppica via. ¦ Il pubblico ha sentito un crac: forse era l'orgoglio.",
     "{A} colpisce {V} al sopracciglio: scappa ferit{V:o/a}. ¦ L'occhio si chiude per lutto, ma con l'altro {V} trova la via di fuga.",
     "{A} storce il polso di {V}, che scappa. ¦ Per un po' stringerà la mano solo con la sinistra.",
-    "{A} spinge {V}, che atterra male e se ne va. ¦ Sulla spalla. Si rialza dignitos{V:o/a}: dignità intatta, spalla in sciopero.",
+    "{A} spinge {V}, che atterra male e se ne va. ¦ Sulla spalla. Si rialza come se niente fosse: dignità intatta, spalla in sciopero.",
     "{A} colpisce {V} due volte: {V} scappa. ¦ {V} si divincola. Il livido enorme se lo porta via: souvenir gratuito.",
-    "{A} dà una testata a {V}, che si libera e fugge. ¦ Agguantat{V:o/a} per i capelli, {V} corre via con il naso rotto.",
+    "{A} dà una testata a {V}, che si libera e fugge. ¦ Agguantat{V:o/a} per i capelli, {V} si ritrova pure con il naso rotto.",
     "{A} dà una ginocchiata a {V}, che scappa. ¦ Nelle costole. {V} ha il fiato spezzato, ma ha le gambe buone.",
     "Un pugno di {A} apre il labbro di {V}, che fugge. ¦ Il sorriso per la foto ricordo andrà rifatto."
   ],
   "attacca,via_scontro|e=ferisce|o=pistola": [
     "{A} colpisce {V} alla spalla: scappa ferit{V:o/a}. ¦ Si porta via il dolore.",
     "{A} spara a due passi: {V} scappa ferit{V:o/a}. ¦ Si gira all'ultimo.",
-    "{A} colpisce {V} alla gamba: zoppica via. ¦ Di corsa, più veloce di quanto si possa.",
+    "{A} colpisce {V} alla gamba: zoppica via. ¦ Di corsa, più veloce di quanto si possa zoppicare.",
     "{V} salta, ma {A} {V:lo/la} prende: scappa ferit{V:o/a}. ¦ Sente il colpo e qualcosa brucia.",
     "Colpo di striscio di {A}: {V} sparisce ferit{V:o/a}. ¦ Ha il dito svelto, ma {V} ha il corpo ancora più svelto.",
     "Sparo di {A}, urlo: {V} schizza via ferit{V:o/a}. ¦ {A} resta con la pistola in mano.",
@@ -285,11 +285,11 @@ window.SG_ARENA_FRASI = {
     "{V} aveva già visto l'attacco: {A} resta ferit{A:o/a}. ¦ Lo scopre a sue spese."
   ],
   "attacca,via_scontro|e=respinge|o=arco": [
-    "{V} rimanda la freccia a {A}, ferit{A:o/a}. ¦ L'ha afferrata al volo, a mano, senza ricevuta.",
+    "{V} rimanda la freccia a {A}, che resta ferit{A:o/a}. ¦ L'ha afferrata al volo, a mano, senza ricevuta.",
     "{V} si butta a terra: la corda ferisce {A}. ¦ Frusta la mano, per colpa dell'attrezzatura: niente reclami.",
     "{V} è già addosso a {A}, che è ferit{A:o/a}. ¦ Prima che incocchi, una botta: ora guarda il suo arco.",
     "{V} gira l'arco di {A}: {A} è ferit{A:o/a}. ¦ Un arco serve anche a farsi male: {A} ne ha la prova, ancora in piedi.",
-    "{V} rimanda la freccia di {A}: ferit{A:o/a}. ¦ Torna al mittente, puntuale come un corriere. {V} non ha neanche firmato.",
+    "{V} rimanda la freccia e ferisce {A}. ¦ Torna al mittente, puntuale come un corriere. {V} non ha neanche firmato.",
     "{A} sbaglia e {V} risponde: {A} è ferit{A:o/a}. ¦ Incocca troppo in fretta e la freccia parte in basso: {V} ringrazia.",
     "{V} blocca l'arco di {A}: {A} è ferit{A:o/a}. ¦ Con uno strattone: l'unica corda tesa è quella dei nervi.",
     "{V} colpisce {A}, che mirava troppo: ferit{A:o/a}. ¦ {V} usa bene quel secondo di troppo: un colpo secco.",
@@ -309,7 +309,7 @@ window.SG_ARENA_FRASI = {
     "{V} si abbassa e {A} inciampa: ferit{A:o/a}. ¦ Si lancia con {il_o} alzata e si ferisce da sol{A:o/a}: figura impeccabile.",
     "{V} para {il_o} e {A} è ferit{A:o/a}. ¦ Fa un suono bellissimo. {A} no: si stringe il braccio.",
     "{V} para, gira, colpisce: {A} è ferit{A:o/a}. ¦ {V} non si fa sorprendere, e {A} resta senza più slancio.",
-    "{V} conosce la mossa di {A}: ferit{A:o/a}. ¦ Una mossa vista fare a qualcuno, non ricorda chi.",
+    "{V} conosce la mossa di {A}, che resta ferit{A:o/a}. ¦ Una mossa vista fare a qualcuno, non ricorda chi.",
     "{V} legge il fendente e risponde: {A} è ferit{A:o/a}. ¦ Lo legge come un menù: scontato. Passa all'incasso.",
     "{V} sguscia e risponde: {A} è ferit{A:o/a}. ¦ Sotto {il_o} di {A}, con gli interessi: l'ascia è intatta.",
     "{A} non aveva previsto che {V} reagisse: è ferit{A:o/a}. ¦ Adesso prende appunti.",
@@ -317,7 +317,7 @@ window.SG_ARENA_FRASI = {
     "{A} perde l'equilibrio, {V} {A:lo/la} ferisce. ¦ Perde anche il colpo e la faccia. {V} chiude il conto."
   ],
   "attacca,via_scontro|e=respinge|o=coltello": [
-    "{V} disarma {A} e {A:lo/la} calcia: resta ferit{A:o/a}. ¦ Al suo posto arriva un calcio.",
+    "{V} disarma {A} e {A:lo/la} calcia: resta ferit{A:o/a}.",
     "{A} manca {V} e si graffia il fianco. ¦ È un lavoro in autonomia.",
     "{V} si sposta e {A} si ferisce la mano. ¦ Primo infortunio fai-da-te dell'Arena.",
     "{V} schiva di lato e {A} si graffia un braccio. ¦ Elegante come a un ballo, ma la coreografia era un'altra.",
@@ -330,12 +330,12 @@ window.SG_ARENA_FRASI = {
     "{V} si sposta e {A} cade, ferendosi al ginocchio. ¦ {A} ci aveva messo tutta la forza, {V} solo un passo di lato.",
     "{V} vince la lotta di polsi: {A} resta ferit{A:o/a}. ¦ Col suo stesso coltello, di cui andava tanto fier{A:o/a}.",
     "{V} para con un ramo: {A} resta ferit{A:o/a}. ¦ Ne esce con il coltello storto.",
-    "{V} urla «{A:Fermo/Ferma}!» e {A:gli/le} molla un pugno. ¦ {A} si ferma davvero, e il pugno fa male lo stesso."
+    "{V} urla a {A} «{A:Fermo/Ferma}!» e {A:gli/le} molla un pugno. ¦ {A} si ferma davvero, e il pugno fa male lo stesso."
   ],
   "attacca,via_scontro|e=respinge|o=lancia": [
     "{V} afferra la lancia e tira: {A} cade ferit{A:o/a}. ¦ Sbatte il naso contro il terreno.",
     "{V} scarta e {A} si ferisce con la lancia. ¦ {A} prova entrambe le estremità: la seconda {A:lo/la} prende alle costole.",
-    "{V} torce l'asta di {A}, ferit{A:o/a} al polso. ¦ {A} si tiene alla lancia fino all'ultimo, il polso un po' meno.",
+    "{V} torce l'asta e ferisce {A} al polso. ¦ {A} si tiene alla lancia fino all'ultimo, il polso un po' meno.",
     "{A} strappa la lancia da terra: {V} {A:lo/la} colpisce. ¦ Alle spalle.",
     "{V} salta di lato: {A} si storce una spalla. ¦ L'aria ha una difesa migliore di quanto sembri.",
     "{V} restituisce la lancia di taglio: {A} è ferit{A:o/a}. ¦ «Posso?» chiede {V}. Il prestito è chiuso.",
@@ -351,8 +351,8 @@ window.SG_ARENA_FRASI = {
   "attacca,via_scontro|e=respinge|o=mani": [
     "{V} schiva {A} e risponde: {A} è ferit{A:o/a}. ¦ Un calcio, e {A} incassa senza chiedere lo scontrino.",
     "{V} ferma {A} stringendo il polso con due dita. ¦ L'attacco si annulla, la voglia pure.",
-    "{A} manca {V}, che colpisce lo stomaco. ¦ Il pugno di {A} non trova niente. L'Arena premia il senso dell'orientamento.",
-    "{V} si sposta: {A} finisce contro un tronco. ¦ {A} ci prova con una spallata.",
+    "{A} manca {V}, che {A:lo/la} colpisce allo stomaco. ¦ Il pugno di {A} non trova niente. L'Arena premia il senso dell'orientamento.",
+    "{V} si sposta: {A} finisce contro un tronco. ¦ {A} ci aveva provato con una spallata.",
     "{V} risponde con un montante a {A}. ¦ {A} fa due passi indietro, con la faccia di chi ha letto male il menù.",
     "{V} prende {A} al volo e {A:lo/la} schianta di lato. ¦ Niente di rotto, solo orgoglio e una spalla.",
     "{V} schiaffeggia {A}: è più svelt{V:o/a}. ¦ Gioco di mani, con la prova a cinque dita stampata in faccia.",
@@ -361,11 +361,11 @@ window.SG_ARENA_FRASI = {
     "{V} dà un calcio basso: {A} si piega in due. ¦ Da laggiù l'Arena ha tutto un altro panorama.",
     "{A} parte forte ma trova il ginocchio di {V}. ¦ Resta piegat{A:o/a} in due, in attesa del respiro.",
     "{A} cerca di afferrare {V}, che {A:lo/la} spinge via. ¦ {A} atterra sul gomito: primo minuto e già un gomito fuori servizio.",
-    "{V} tira polvere e {A} prende un pugno. ¦ {A} colpisce l'aria con convinzione. Il pugno di risposta, invece, trova benissimo.",
+    "{V} tira polvere e {A} prende un pugno. ¦ {A} colpisce l'aria con convinzione. Il pugno di risposta, invece, ci prende benissimo.",
     "Una testata di {V} e {A} si siede a riflettere. ¦ In testa {A:gli/le} suona una campana: non è ancora quella del conto.",
     "{A} carica a testa bassa e trova il gomito di {V}. ¦ Il gomito non ha avuto fretta e ha fatto tutto da solo.",
     "{V} schiva il destro di {A} e risponde. ¦ Da manuale: risponde con un manuale più lungo.",
-    "{V} {A:gli/le} torce un dito: {A} si ritira ferit{A:o/a}. ¦ Fino a {A:fargli/farle} cambiare idea. Si ritira soffiandosi sulla mano.",
+    "{V} torce un dito a {A}, che si ritira ferit{A:o/a}. ¦ Fino a {A:fargli/farle} cambiare idea. Se ne va soffiandosi sulla mano.",
     "{A} minaccia {V}, che {A:lo/la} ferma con un calcio. ¦ «Ora ti sistemo!» dice {A}, e resta a terra a ripensare alla frase.",
     "{V} si sposta e {A} abbraccia il terreno. ¦ {V} applaude piano, per non disturbare.",
     "{V} si divincola e {A} resta a terra. ¦ Si afferrano, rotolano, si graffiano: forse bastava fare stretching.",
@@ -373,7 +373,7 @@ window.SG_ARENA_FRASI = {
     "{A} colpisce la roccia al posto di {V}: ferit{A:o/a}. ¦ Si sente un crac: non è l'osso di {V}, è quello di {A}."
   ],
   "attacca,via_scontro|e=respinge|o=pistola": [
-    "{V} blocca il polso di {A}: {A} è ferit{A:o/a}. ¦ Il colpo parte nel nulla. Ha sparato al nulla e ha preso il resto.",
+    "{V} blocca il polso di {A}: {A} è ferit{A:o/a}. ¦ Il colpo parte a vuoto. Ha sparato al nulla e ha preso il resto.",
     "La pistola di {A} si inceppa, {V} {A:lo/la} ferisce. ¦ Nel momento peggiore: {V} ringrazia e restituisce il favore.",
     "{V} schiva il colpo e ferisce {A}. ¦ Il colpo fischia a vuoto. Il primo «ahi» è di chi ha sparato.",
     "{A} spara in fretta e {V} {A:lo/la} colpisce: ferit{A:o/a}. ¦ Il colpo va sopra, {V} va sotto, con un pugno.",
@@ -385,8 +385,8 @@ window.SG_ARENA_FRASI = {
     "{V} si abbassa, scatta e ferisce {A}. ¦ {A} ha il dito sul grilletto, {V} la testa sulle spalle. Nessuno se ne va.",
     "Il rinculo sorprende {A} e {V} {A:lo/la} ferisce. ¦ La pistola ha preso le parti di {V}.",
     "{A} spara sopra {V}, che risponde: ferit{A:o/a}. ¦ Restano lì a guardarsi in cagnesco.",
-    "{A} spara a vuoto, {V} risponde: ferit{A:o/a}. ¦ Risponde col pugno. Sparare è facile, incassare è un altro mestiere.",
-    "{A} spara a {V}: colpo perso e braccio ferito. ¦ Brutta idea fidarsi di una pistola a due passi da {V}."
+    "{A} spara a vuoto, {V} risponde: ferit{A:o/a}. ¦ Col pugno. Sparare è facile, incassare è un altro mestiere.",
+    "{A} spara a {V}, sbaglia e si ferisce al braccio. ¦ Brutta idea fidarsi di una pistola a due passi da {V}."
   ],
   "attacca,via_scontro|e=ribalta": [
     "{A} attacca, {V} ribalta: {A} è fuori. ¦ In due mosse.",
@@ -407,30 +407,30 @@ window.SG_ARENA_FRASI = {
     "{V} aggira l'arco di {A}: {A} è fuori. ¦ Ribalta tutto: a due passi un arco serve come un ombrello sotto la doccia.",
     "{V} usa le sue due mani: {A} è elimin{A:ato/ata}. ¦ {A} se l'era dimenticato.",
     "{V} intercetta la freccia: {A} esce di scena. ¦ La restituisce al mittente.",
-    "{V} è già lì, {A} è fuori. ¦ Non fa in tempo a incoccare. A due passi l'arco è un soprammobile.",
+    "{V} è già lì, {A} è fuori. ¦ Non fa in tempo a incoccare.",
     "{V} ribalta tutto: {A} è fuori gioco. ¦ Un arco è meraviglioso a distanza. Peccato che qui non ce ne sia."
   ],
   "attacca,via_scontro|e=ribalta|o=arco|tono=crudo": [
-    "{V} è già addosso a {A}, che muore. ¦ La freccia non parte. Muore con un bastone con aspirazioni in mano.",
+    "{V} è già addosso a {A}, che muore. ¦ La freccia non parte: in mano {A:gli/le} resta un bastone con aspirazioni.",
     "{V} rimanda la freccia a {A}, che muore. ¦ La afferra a mezz'aria: il servizio di consegna funziona.",
     "{V} sbatte {A} a terra: {A} muore. ¦ Con l'arco in mano, che da vicino serve quanto un violino.",
     "{V} è più vicin{V:o/a} del previsto: {A} muore. ¦ Con la corda ancora tesa."
   ],
   "attacca,via_scontro|e=ribalta|o=ascia": [
-    "{A} attacca {col_o}, ma {V} {A:lo/la} manda fuori. ¦ Già prepara il discorso della vittoria. Non lo pronuncia.",
+    "{A} attacca {col_o}, ma {V} {A:lo/la} manda fuori. ¦ {A} aveva già pronto il discorso della vittoria. Non lo pronuncia.",
     "{V} afferra {A} e, {col_o2}, {A:lo/la} manda fuori. ¦ Si sposta e rovescia la situazione.",
     "{V}, {col_o2}, manda fuori {A}. ¦ {A} voleva fare scena. {V} ha riscritto il finale.",
     "{A} colpisce l'aria, {V} {A:lo/la} manda fuori. ¦ Un fendente potentissimo. L'aria non reagisce, {V} sì.",
     "{A} carica, {V} risponde: {A} è fuori. ¦ Con un urlo da eroe, e un gesto sbrigativo.",
-    "{A} inciampa e {V} {A:lo/la} manda fuori. ¦ È fuori gioco, con {il_o} ancora in pugno.",
+    "{A} inciampa e {V} {A:lo/la} manda fuori. ¦ Esce con {il_o} ancora in pugno.",
     "{V} risponde a {A}: {A} è fuori. ¦ L'attacco dura un secondo. La risposta dura meno.",
-    "{V} restituisce tutto a {A}: esce di scena. ¦ Para il colpo, con tanto di ricevuta. Reso non accettato."
+    "{V} restituisce tutto a {A}, che esce di scena. ¦ Para il colpo, con tanto di ricevuta. Reso non accettato."
   ],
   "attacca,via_scontro|e=ribalta|o=ascia|tono=crudo": [
     "{V} è più rapid{V:o/a} di {A}, che muore. ¦ Sul posto, con l'aria di chi non se lo aspettava.",
-    "{V} ne approfitta: {A} muore. ¦ Alza {il_o} un secondo di troppo, e muore per eccesso di scena.",
+    "{V} ne approfitta: {A} muore. ¦ Alza {il_o} un secondo di troppo, e ci resta per eccesso di scena.",
     "{V} colpisce una volta sola: {A} muore. ¦ {il_o} di {A} sbatte nel vuoto. E basta.",
-    "{A} attacca per uccidere ma muore: vince {V}. ¦ {V} per sopravvivere. Vince chi ne ha più voglia."
+    "{A} attacca per uccidere ma muore: vince {V}. ¦ {V} combatteva per sopravvivere. Vince chi ne ha più voglia."
   ],
   "attacca,via_scontro|e=ribalta|o=coltello": [
     "{V} rigira il coltello contro {A}, che è fuori. ¦ Nel punto sbagliato.",
@@ -443,16 +443,16 @@ window.SG_ARENA_FRASI = {
     "{V} blocca il coltello e rovescia {A}: è fuori. ¦ L'attacco c'era, il piano B no."
   ],
   "attacca,via_scontro|e=ribalta|o=coltello|tono=crudo": [
-    "{V} gira il coltello contro {A}: muore. ¦ Cade e non si muove più.",
+    "{V} gira il coltello contro {A}, che muore. ¦ Cade e non si muove più.",
     "{A} attacca {V} ma si infilza da sol{A:o/a}: muore. ¦ Cercava la gola, ha trovato il proprio coltello.",
-    "{V} sopravvive, {A} muore: braccio sbagliato. ¦ Profondo, ma sul braccio sbagliato.",
+    "{V} sopravvive, {A} muore. ¦ Il taglio era profondo, ma sul braccio sbagliato.",
     "{V} pianta il coltello in {A}, che muore. ¦ Cade e resta lì."
   ],
   "attacca,via_scontro|e=ribalta|o=lancia": [
     "{V} gira la lancia contro {A}: è fuori dai giochi. ¦ Idea di {A}, esecuzione di {V}.",
     "{V} scarta e risponde {col_o2}: {A} è fuori. ¦ {A} aveva messo tutto il peso nell'attacco, ed è con quel peso che esce.",
     "{A} attacca, {V} schiva: {A} è fuori. ¦ Come nei libri. {V} i libri li ha letti.",
-    "{V} si sposta e {A} esce di scena da sol{A:o/a}. ¦ {V} deve solo spostarsi.",
+    "{V} si sposta e {A} esce di scena da sol{A:o/a}. ¦ {V} non deve fare altro.",
     "{A} perde la lancia e {V} {A:lo/la} elimina. ¦ Per essere una restituzione è stata brutale.",
     "{V} blocca l'asta: {A} è fuori. ¦ Senza fare in tempo a capire.",
     "{V} storce la lancia e ribalta tutto: {A} è fuori. ¦ {A} prende nota: la lancia ha due estremità.",
@@ -461,16 +461,16 @@ window.SG_ARENA_FRASI = {
   "attacca,via_scontro|e=ribalta|o=lancia|tono=crudo": [
     "{V} risponde con un colpo: {A} muore. ¦ Con l'espressione di chi aveva un piano B.",
     "{V} spinge, {A} si infilza e muore.",
-    "Lo slancio di {A} trova la punta di {V}: muore. ¦ Non si rialza.",
+    "{A} si lancia sulla punta di {V} e muore.",
     "{V} si difende: {A} muore con {il_o} in mano. ¦ E un reclamo da presentare a nessuno."
   ],
   "attacca,via_scontro|e=ribalta|o=mani": [
-    "{V} ribalta {A}: {A} è fuori dai giochi. ¦ {A} si butta su {V}, ma in due mosse è servito a domicilio.",
+    "{V} ribalta {A}: {A} è fuori dai giochi. ¦ {A} si butta su {V}, ma in due mosse è servit{A:o/a} a domicilio.",
     "{V} sa lottare: {A} è a terra e fuori dai giochi. ¦ {A} attacca senza leggere il curriculum.",
     "{A} carica, {V} alza il ginocchio: {A} esce. ¦ Era già alzato, ad aspettare: record di brevità.",
     "{V} manda {A} a gambe all'aria: fuori dai giochi. ¦ Sfrutta lo slancio. Vince la gravità.",
-    "{V} devia l'attacco di {A}: fuori dai giochi. ¦ {V} aspetta l'attacco e cambia solo la direzione: {A} cade con grande slancio.",
-    "{V} rovescia la presa di {A}: fuori dai giochi. ¦ Un attimo dopo {A} guarda il cielo da sdraiat{A:o/a}.",
+    "{V} devia l'attacco di {A} e {A:lo/la} mette fuori. ¦ Cambia solo la direzione: {A} cade con grande slancio.",
+    "{V} rovescia la presa di {A} e {A:lo/la} mette fuori. ¦ Un attimo dopo {A} guarda il cielo da sdraiat{A:o/a}.",
     "{V} elimina {A} con un controcolpo. ¦ Il pugno di {A} arriva piano, il controcolpo arriva tutto.",
     "{V} ha l'ultima mossa: {A} è fuori. ¦ {A} credeva di avere la prima mossa. {V} la seconda, e anche l'ultima."
   ],
@@ -481,13 +481,13 @@ window.SG_ARENA_FRASI = {
     "{V} butta a terra {A}, che muore. ¦ Ci resta sopra: le discussioni da sotto si vincono raramente."
   ],
   "attacca,via_scontro|e=ribalta|o=pistola": [
-    "{V} disarma {A}: è fuori gioco. ¦ La pistola salta via e {A} resta a guardarsi le mani vuote. Per poco.",
+    "{V} disarma {A}, che è fuori gioco. ¦ La pistola salta via e {A} resta a guardarsi le mani vuote. Per poco.",
     "{V} risponde {col_o2}: {A} è fuori. ¦ {A} spara e manca di poco. In questo mestiere «di poco» non esiste.",
     "{V} si fa sotto e {A} è elimin{A:ato/ata}. ¦ Prima che possa sparare di nuovo. La pistola vola via e {A} la segue.",
     "{V} chiude lo scontro: {A} è fuori. ¦ Clic. {A} guarda la pistola, la pistola guarda {A}.",
-    "{A} spara, {V} risponde: {A} è fuori. ¦ Spara per primo: vince chi risponde per ultimo.",
+    "{A} spara, {V} risponde: {A} è fuori. ¦ {A} spara per {A:primo/prima}: vince chi risponde per ultimo.",
     "{V} chiude il conto con {A}: {A} è fuori. ¦ {A} tiene la pistola in alto per la posa. {V} apprezza la posa.",
-    "{V} è più rapid{V:o/a}, {col_o2}: {A} è fuori. ¦ Punta con la sicurezza di chi ha già vinto. {V} ne ha una più rapida.",
+    "{V} è più rapid{V:o/a}, {col_o2}: {A} è fuori. ¦ Punta con la sicurezza di chi ha già vinto. {V} ha la mano più rapida.",
     "{V} aggira il colpo: {A} è fuori gioco. ¦ Arriva alle sue spalle, dove nessuno guarda mai."
   ],
   "attacca,via_scontro|e=ribalta|o=pistola|tono=crudo": [
@@ -504,10 +504,10 @@ window.SG_ARENA_FRASI = {
     "{A} sfiora {V}, che accelera e sparisce. ¦ Per un soffio.",
     "{V} scappa e lascia {A} a bocca asciutta. ¦ Le gambe buone e la testa migliore.",
     "{A} vince lo scontro, {V} la corsa e scappa. ¦ Per ora la corsa è l'unica che conta.",
-    "{V} lascia la presa di {A} e scappa nel fango. ¦ {A} non {V:lo/la} raggiunge più."
+    "{V} si libera di {A} e scappa nel fango. ¦ {A} non {V:lo/la} raggiunge più."
   ],
   "attacca,via_scontro|e=scappa|o=arco": [
-    "{A} scocca, ma {V} si è spostat{V:o/a}: sparisce illes{V:o/a}. ¦ Con la sicurezza di chi conosce solo bersagli fermi. La freccia vola vuota.",
+    "{A} scocca, ma {V} si è spostat{V:o/a}: sparisce illes{V:o/a}. ¦ Con la sicurezza di chi conosce solo bersagli fermi. Freccia a vuoto.",
     "{V} si abbassa e scappa: la freccia di {A} passa. ¦ {A} resta con l'arco e la faccia lunga.",
     "{A} sbaglia e {V} ne approfitta per scappare. ¦ A due passi, la freccia passa tra le sue braccia.",
     "{A} mira con calma, ma {V} è andat{V:o/a} via. ¦ La freccia parte a salutare l'aria.",
@@ -532,27 +532,26 @@ window.SG_ARENA_FRASI = {
   ],
   "attacca,via_scontro|e=scappa|o=lancia": [
     "{A} fa un affondo a vuoto: {V} scappa illes{V:o/a}. ¦ Non chiede il bis.",
-    "{V} scappa da {A} e dalla sua lancia con le gambe. ¦ {A} ha l'asta, {V} le gambe. Le gambe sono più utili.",
+    "{V} scappa da {A} e dalla sua lancia. ¦ {A} ha l'asta, {V} le gambe. Le gambe sono più utili.",
     "{V} scivola sotto la punta di {A} e scappa illes{V:o/a}. ¦ Come un gatto sotto una porta.",
     "{A} infilza un tronco al posto di {V}, che scappa. ¦ {V} se la ride a distanza di sicurezza.",
     "{A} affonda, {V} salta di lato e scappa illes{V:o/a}. ¦ La convinzione resta lì, da sola.",
     "{V} lascia la giacca sulla lancia di {A} e fugge. ¦ In maniche corte."
   ],
   "attacca,via_scontro|e=scappa|o=mani": [
-    "{A} afferra {V} per la maglia: sguscia via illes{V:o/a}. ¦ {A} resta a mani vuote e fa finta di controllare l'etichetta.",
+    "{V} sguscia via illes{V:o/a} dalla presa di {A}. ¦ {A} resta a mani vuote e fa finta di controllare l'etichetta.",
     "{V} tira terra in faccia a {A} e scappa. ¦ Prima che {A} ci veda di nuovo.",
-    "{V} scivola dalla presa di {A} e se ne va illes{V:o/a}. ¦ {A} stava per prender{V:lo/la}, ma {V} scivola via come un'anguilla.",
+    "{V} scivola dalla presa di {A} e se ne va illes{V:o/a}. ¦ {A} stava per farcela, ma era come tenere un'anguilla.",
     "{V} sguscia via mentre {A} abbraccia il terreno. ¦ Un tuffo mancato per un soffio.",
-    "{V} schiva {A} un'altra volta e scappa. ¦ Senza un livido. {A} ha placcato l'aria con grande convinzione.",
+    "{V} schiva {A} e scappa. ¦ Senza un livido. {A} ha placcato l'aria con grande convinzione.",
     "{V} si abbassa e scatta via dalla mano di {A}. ¦ {A} resta con la mano in aria, a salutare nessuno."
   ],
   "attacca,via_scontro|e=scappa|o=pistola": [
     "{A} spara, ma {V} si è chinat{V:o/a} e fugge illes{V:o/a}. ¦ Il colpo si perde.",
     "{A} spara e manca: {V} scappa intatt{V:o/a}. ¦ Il proiettile fora l'aria e niente altro.",
-    "{A} ha la pistola, {V} le gambe: scappa illes{V:o/a}. ¦ Hanno vinto le gambe.",
-    "{A} spara e {V} è già lontan{V:o/a}: ha sbagliato mira. ¦ Un botto, uno scatto.",
+    "{A} spara e sbaglia mira: {V} è già lontan{V:o/a}. ¦ Un botto, uno scatto.",
     "{V} svicola da {A} e scappa illes{V:o/a}. ¦ {A} spara dove c'era: fuga perfetta.",
-    "{A} spara e manca: {V} sparisce illes{V:o/a}. ¦ Guarda la pistola: scarica? No, solo storta."
+    "{A} spara e manca: {V} sparisce illes{V:o/a}. ¦ {A} guarda la pistola: scarica? No, solo storta."
   ],
   "attacca,via_scontro|e=uccide": [
     "{A} attacca {col_o} e {V} è eliminat{V:o/a}. ¦ {A} non ci pensa due volte, e {V} non capisce cosa succede.",
@@ -565,8 +564,8 @@ window.SG_ARENA_FRASI = {
     "{A} colpisce {V}: è fuori. ¦ Una cosa semplice, fatta bene.",
     "{A} resta in piedi, {V} lascia l'Arena.",
     "{V} prova a trattare, {A} no: eliminat{V:o/a}. ¦ {A} non era in vena di negoziati.",
-    "{A} aspetta che {V} giri la testa: è fuori. ¦ {V} gira la testa.",
-    "Un attacco preciso di {A}: {V} è fuori dai giochi. ¦ Furioso e preciso.",
+    "{V} gira la testa e {A} {V:lo/la} mette fuori.",
+    "Un attacco preciso di {A}: {V} è fuori dai giochi. ¦ Furioso, per giunta.",
     "{V} pensava di avere più tempo: {A} {V:lo/la} elimina. ¦ Il tempo, in compenso, ha deciso di stare con {A}.",
     "{A} è più veloce di {V}, che è fuori. ¦ Più veloce, più decis{A:o/a}, più fortunat{A:o/a}: tutte e tre le cose insieme.",
     "Un colpo di {A}: {V} è fuori gara. ¦ Il silenzio dopo dice tutto."
@@ -594,23 +593,23 @@ window.SG_ARENA_FRASI = {
     "La freccia di {A} trapassa {V}: è mort{V:o/a}.",
     "{V} cade con la freccia di {A}: non si rialza.",
     "{A} tira una freccia e fa centro: {V} muore. ¦ {A} parte con il cento per cento di successo.",
-    "{A} fissa {V} e lascia la corda: muore. ¦ Con la soddisfazione di non aver battuto ciglio.",
+    "{A} fissa {V}, lascia la corda e {V} muore. ¦ Con la soddisfazione di non aver battuto ciglio.",
     "Un colpo pulito di {A}: {V} muore. ¦ Di quelli che non si discutono. {A} raccoglie i pensieri."
   ],
   "attacca,via_scontro|e=uccide|o=arco|tono=leggero": [
-    "La freccia di {A} fa cadere {V}: fuori gioco. ¦ Ha la ventosa in punta, ma {V} cade con teatralità.",
+    "La freccia di {A} fa cadere {V}: fuori gioco. ¦ Ha la ventosa in punta, ma {V} ci mette tutta la teatralità.",
     "{A} scocca e {V} finisce in barella, fuori gioco. ¦ Si accascia con un «ahi» lunghissimo.",
     "{A} colpisce {V} sul sedere: è fuori. ¦ Lancia un urlo da cartone animato e torna a casa saltellando.",
     "{A} colpisce {V}, che cade: fuori gioco. ¦ Mano sul cuore e lingua fuori: recita esagerata, il pubblico applaude.",
-    "{A} sfiora {V}: sviene ed è elimin{V:ato/ata}. ¦ Con la freccia, per lo spavento: barella e tè caldo."
+    "{A} sfiora {V}, che sviene: è elimin{V:ato/ata}. ¦ Con la freccia, per lo spavento: barella e tè caldo."
   ],
   "attacca,via_scontro|e=uccide|o=ascia": [
     "{A} fa roteare {il_o}: {V} è fuori. ¦ Per darsi un tono. Il tono funziona.",
     "Un solo colpo di {A} e {V} è fuori dai giochi. ¦ Chiede la moviola, ma qui non c'è.",
     "{V} para, ma {il_o} di {A} passa: fuori. ¦ Con grande dignità, da entrambe le parti.",
-    "{A} spacca la guardia di {V}: è eliminat{V:o/a}. ¦ E subito dopo anche la partita.",
+    "{A} spacca la guardia di {V}: è eliminat{V:o/a}. ¦ Insieme alla guardia se ne va la partita.",
     "{il_o} di {A} cala su {V}: è eliminat{V:o/a}. ¦ {V} si accorge del problema quando è già risolto.",
-    "{V} scappa, ma {A} ha {il_o}: è fuori. ¦ La fuga è durata mezzo passo.",
+    "{V} scappa, ma {A} {V:lo/la} elimina {col_o}. ¦ La fuga è durata mezzo passo.",
     "{il_o} di {A} parla: {V} è fuori. ¦ Senza chiacchiere.",
     "{A} alza {il_o}: {V} è eliminat{V:o/a}. ¦ Ma è tardi.",
     "Un colpo {col_o} di {A} e {V} è fuori gioco. ¦ {V} perde ogni diritto di replica.",
@@ -624,8 +623,8 @@ window.SG_ARENA_FRASI = {
     "Due fendenti di {A}, spalla e petto: {V} muore. ¦ La spalla non ha fatto in tempo a lamentarsi.",
     "{A} cala {il_o} su {V}: è mort{V:o/a}. ¦ Come chi spacca la legna. {V} non è legna, ma il risultato è simile.",
     "Un colpo d'ascia di {A} e {V} è mort{V:o/a}. ¦ Neanche il tempo di scegliere un'ultima frase a effetto.",
-    "{A} abbatte {V} con un colpo solo: è mort{V:o/a}. ¦ Il conto dell'Arena parte con uno già segnato.",
-    "{il_o} di {A} è più veloce di {V}, che muore. ¦ Prova a gridare e muore a metà di una parola.",
+    "{A} abbatte {V} con un colpo solo: è mort{V:o/a}. ¦ Il conto dell'Arena ne segna uno in più.",
+    "{il_o} di {A} è più veloce di {V}, che muore. ¦ Prova a gridare e resta a metà di una parola.",
     "{il_o} di {A} colpisce {V}, che muore. ¦ Si pianta dove deve e {A} non si volta nemmeno.",
     "{A} colpisce {V} due volte: già mort{V:o/a} alla prima. ¦ La seconda era di troppo. Zelo, lo chiamano.",
     "{col_o}, {A} elimina {V}. ¦ L'Arena ne tiene uno di meno."
@@ -641,14 +640,14 @@ window.SG_ARENA_FRASI = {
     "Una stoccata di {A} e {V} è fuori dai giochi. ¦ {V} è ancora indecis{V:o/a} sul da farsi. {A} decide al suo posto.",
     "Il coltello di {A} fa centro: {V} è fuori. ¦ Al primo tentativo, il secondo non serve.",
     "{V} nota la lama di {A} ed è eliminat{V:o/a}. ¦ Stava ancora decidendo cosa dire. Prima della frase.",
-    "{A} scatta prima del previsto: {V} è fuori. ¦ {A} aspetta due secondi, poi scatta. {V} ne aveva calcolati tre.",
+    "{A} scatta prima del previsto: {V} è fuori. ¦ {V} aveva calcolato tre secondi, {A} ne aspetta solo due.",
     "Un fendente secco di {A} e {V} è fuori dai giochi. ¦ {V} fa una pausa. Lunga.",
-    "{A} colpisce due volte, {V} para una: è fuori. ¦ {V} para il primo colpo, non il secondo. {A} abbassa {il_o} e va avanti.",
+    "{A} colpisce due volte, {V} para una: è fuori. ¦ Il secondo arriva e basta. {A} abbassa il coltello e va avanti.",
     "{A} inganna {V} con una finta: è fuori. ¦ Finta a destra, e {V} la segue. Il coltello va a sinistra.",
     "{A} tira fuori il coltello: {V} è fuori. ¦ {V} tira fuori una scusa. Vince il coltello.",
     "{V} indietreggia, {A} {col_o} {V:lo/la} elimina. ¦ Finché c'è spazio, poi lo spazio finisce.",
     "{A} si avvicina in silenzio: {V} è eliminat{V:o/a}. ¦ Così in silenzio che sembra un favore. Un solo gesto.",
-    "{V} si distrae e {A} {V:lo/la} elimina. ¦ Si distrae un secondo a guardare {il_o}: il secondo di troppo.",
+    "{V} si distrae e {A} {V:lo/la} elimina. ¦ Un secondo a guardare {il_o}: il secondo di troppo.",
     "{A} usa il coltello come un timbro: {V} è fuori. ¦ Un gesto, e la pratica di {V} è chiusa."
   ],
   "attacca,via_scontro|e=uccide|o=coltello|tono=crudo": [
@@ -664,8 +663,8 @@ window.SG_ARENA_FRASI = {
     "{A} colpisce {V} dritto al cuore: {V} muore. ¦ Indignat{V:o/a}, come chi ha appena visto rubare il parcheggio."
   ],
   "attacca,via_scontro|e=uccide|o=coltello|tono=leggero": [
-    "{A} finta col coltello e {V} sviene: è fuori. ¦ Per l'emozione. {V:lo/la} portano via in barella.",
-    "{V} cade per il coltello di {A}: fuori gioco. ¦ Si ferma a un dito dal naso, ma per sicurezza cade all'indietro.",
+    "{A} finta col coltello e {V} sviene: è fuori. ¦ Per l'emozione. {V:Lo/La} portano via in barella.",
+    "{V} cade per il coltello di {A}: fuori gioco. ¦ Il coltello si ferma a un dito dal naso, ma {V} per sicurezza va giù lo stesso.",
     "{V} indietreggia dal coltello di {A}, fuori. ¦ E indietreggia, e indietreggia, fin fuori. Eliminat{V:o/a} senza un graffio.",
     "{A} colpisce {V} di piatto: vola fuori dall'Arena. ¦ Atterra con un bernoccolo e molta dignità in meno.",
     "{A} minaccia, {V} sviene: fuori gioco. ¦ Il pubblico premia l'interpretazione."
@@ -679,13 +678,13 @@ window.SG_ARENA_FRASI = {
     "{A} avanza con la lancia e {V} è fuori dai giochi. ¦ L'Arena è piccola e la lancia è lunga.",
     "Un affondo di {A} e {V} è fuori. ¦ Chiude il primo litigio dell'Arena: nessuno chiede il bis.",
     "{A} prende la mira e colpisce {V}: è fuori. ¦ {V} stava salutando il pubblico e ora lo saluta da fuori.",
-    "{V} blocca la lancia, ma {A} spinge: è fuori. ¦ La presa, almeno, era perfetta.",
+    "{V} blocca la lancia, ma {A} {V:lo/la} elimina. ¦ La presa, almeno, era perfetta.",
     "La punta di {A} colpisce {V}: fuori dai giochi. ¦ {V} guarda {A} come a dire «davvero?».",
     "{A} fa roteare la lancia e {V} è fuori. ¦ Come una majorette: il pubblico dà otto per lo stile.",
     "Un solo affondo di {A}: {V} è fuori dai giochi. ¦ Il regolamento restava da leggere, ma ormai è tardi."
   ],
   "attacca,via_scontro|e=uccide|o=lancia|tono=crudo": [
-    "La lancia di {A} colpisce {V}, che cade mort{V:o/a}. ¦ Prima {V:lo/la} lascia in piedi un secondo, per cortesia.",
+    "La lancia di {A} colpisce {V}, che cade mort{V:o/a}.",
     "{A} pianta la lancia nel petto di {V}: muore. ¦ La lancia, almeno, ha trovato casa.",
     "La lancia di {A} colpisce {V} alla schiena: muore. ¦ Cade in avanti. {A} non dice una parola.",
     "La punta di {A} prende {V} alla gola: muore. ¦ {V} cercava di afferrare l'asta con le mani.",
@@ -710,23 +709,23 @@ window.SG_ARENA_FRASI = {
     "Un pugno solo di {A} e {V} è fuori gioco. ¦ Preciso come un preventivo.",
     "{A} tiene la presa e {V} è fuori dai giochi. ¦ {V} si divincola con una certa convinzione, {A} ne ha una maggiore.",
     "{A} sbatte {V} contro una roccia: è fuori. ¦ Una volta sola. Basta e avanza.",
-    "{A} usa una mossa sporca e {V} è fuori dai giochi. ¦ Lotta corta e sporca, con una mossa che nessun manuale oserebbe stampare.",
+    "{A} usa una mossa sporca e {V} è fuori dai giochi. ¦ Lotta corta: nessun manuale oserebbe stamparla.",
     "{A} scaraventa {V} a terra: {V} è eliminat{V:o/a}. ¦ Un «tump» che sente tutto il pubblico, e il terreno chiede i danni.",
     "{A} piega {V} e {V:lo/la} lascia fuori dai giochi. ¦ Come un lenzuolo. {A} non ha armi e non ne sente la mancanza.",
-    "{V} inciampa, {A} ne approfitta: è fuori. ¦ Inciampa nella sua stessa fretta: il resto è silenzio.",
+    "{V} inciampa e {A} {V:lo/la} mette fuori. ¦ Tutta colpa della sua stessa fretta: il resto è silenzio.",
     "{A} apre le braccia, {V} ci casca ed è fuori. ¦ Quando le braccia si aprono, è finita.",
-    "{A} colpisce per prim{A:o/a}: {V} esce di scena. ¦ E non si ferma. Fa quello che si fa nelle risse vere.",
+    "{A} colpisce per prim{A:o/a}: {V} esce di scena. ¦ {A} non si ferma: fa quello che si fa nelle risse vere.",
     "Un gancio di {A} e {V} è eliminat{V:o/a}. ¦ {V} guarda in su, in cerca di un soffitto che non c'è.",
     "{A} chiude il discorso: {V} è fuori. ¦ {V} cerca di prendere tempo parlando. {A} non ascolta.",
     "{A} spinge {V}: volo corto, è fuori dai giochi. ¦ Con la forza di chi ha fretta, e un atterraggio definitivo.",
-    "Gomitata alla gola di {A}: {V} è fuori. ¦ {V} perde ogni argomento.",
+    "Gomitata di {A} alla gola: {V} è fuori. ¦ {V} perde ogni argomento.",
     "{A} atterra {V}: è fuori dai giochi. ¦ {V} fa in tempo a dire «aspetta». {A} non aspetta.",
     "{A} piega {V} a faccia in giù: fuori dai giochi. ¦ Un esercizio di yoga: la posizione del rospo."
   ],
   "attacca,via_scontro|e=uccide|o=mani|tono=crudo": [
     "{A} abbraccia {V} da dietro: {V} è mort{V:o/a}. ¦ Con troppa convinzione. Un abbraccio che non si ripeterà.",
     "{A} dà due testate a {V}: {V} è mort{V:o/a}. ¦ La prima bastava.",
-    "{A} cala una pietra su {V}: è finita. ¦ La corsa di {V} è finita per sempre.",
+    "{A} cala una pietra su {V}: è finita. ¦ La corsa di {V} si ferma qui, per sempre.",
     "{V} muore sotto i pugni di {A}. ¦ I regali col paracadute arrivano sempre tardi, e questa volta troppo.",
     "{A} si siede su {V} e {V} è mort{V:o/a}. ¦ Il peso è tutto. Mai sottovalutare un buon posto a sedere.",
     "Un calcio di {A} alla testa e {V} è mort{V:o/a}. ¦ Il regolamento non prevedeva il secondo round, e neanche il primo.",
@@ -745,14 +744,14 @@ window.SG_ARENA_FRASI = {
   "attacca,via_scontro|e=uccide|o=pistola": [
     "{A} spara e {V} è fuori dai giochi. ¦ La frase brillante di {V} resta inedita.",
     "{A} spara a due passi: {V} esce di scena. ¦ Un solo sparo, e {A} resta con la pistola ancora calda.",
-    "{V} alza le mani, {A} spara: {V} è fuori. ¦ Le interpreta come un applauso e ringrazia.",
+    "{V} alza le mani, {A} spara: {V} è fuori. ¦ {A} le prende per un applauso e ringrazia.",
     "La pistola di {A} spara: {V} è fuori dai giochi. ¦ Quello che resta di {V} nella partita è zero.",
-    "{A} punta, preme: elimina {V}. ¦ Nemmeno la faccia da duro.",
+    "{A} punta, preme: elimina {V}. ¦ Senza nemmeno fare la faccia da duro.",
     "{A} vince il duello: {V} esce. ¦ {V} cerca una scusa, {A} cerca il grilletto.",
     "Il colpo di {A} parte: {V} è fuori. ¦ Prima si sente il colpo, poi si capisce chi non c'è più.",
     "{A} spara a due passi e {V} esce. ¦ Il regolamento è semplice: chi ha la pistola in mano spara.",
     "{A} spara a due passi senza mirare: {V} è fuori. ¦ Sarebbe stata un'ottima occasione per sbagliare.",
-    "{V} si ripara con le mani ma {A} spara: è fuori. ¦ Come scudo hanno il vantaggio di essere già in dotazione.",
+    "{V} si ripara con le mani, {A} spara e {V:lo/la} elimina. ¦ Le mani come scudo hanno il vantaggio di essere già in dotazione.",
     "{A} spara senza pensarci: {V} è fuori dai giochi. ¦ Pensarci una sola volta sarebbe già stato troppo.",
     "Clic, botto: {A} spara e {V} è fuori dai giochi. ¦ Meno di una pubblicità. {A} si rimette la pistola alla cintola."
   ],
@@ -765,14 +764,14 @@ window.SG_ARENA_FRASI = {
     "{A} preme il grilletto e {V} muore. ¦ Cade all'indietro, prima ancora di sapere perché.",
     "{V} si scansa dalla pistola di {A}, ma muore. ¦ Un'idea geniale: peccato che il colpo sia più veloce delle idee.",
     "Un botto, un tonfo: {A} spara e {V} muore. ¦ {A} non si volta: la campana del conto pensa a tutti.",
-    "{A} spara un solo colpo: {V} muore. ¦ Ha già in tasca il record di munizioni risparmiate.",
+    "{A} spara un solo colpo: {V} muore. ¦ {A} ha già in tasca il record di munizioni risparmiate.",
     "{A} spara a due passi: {V} muore. ¦ Il proiettile non fa distinzioni e non perde tempo."
   ],
   "attacca,via_scontro|e=uccide|o=pistola|tono=leggero": [
     "{A} spara e {V} cade fuori gioco. ¦ Dalla pistola esce un cartellino «BANG» e {V} cade teatralmente.",
     "Bang! {A} fa fuoco: {V} è fuori, in barella. ¦ Si lancia a terra come in un film e si sistema i capelli.",
     "{A} colpisce {V}, che vola via: eliminat{V:o/a}. ¦ Un fischio comico e un «oooh» d'altri tempi.",
-    "{A} spara: {V} sviene ed è fuori gioco. ¦ Dà un'occhiata al buco nella manica, sviene con garbo e finisce in barella.",
+    "{A} spara: {V} sviene ed è fuori gioco. ¦ Dà un'occhiata al buco nella manica, si accascia con garbo e finisce in barella.",
     "{A} spara e {V} sparisce con un «plop». ¦ Dopo un giro su sé stess{V:o/a} come in un cartone."
   ],
   "attacca,via_scontro|e=uccide|tono=crudo": [
@@ -786,7 +785,7 @@ window.SG_ARENA_FRASI = {
     "{A} ferisce {V} troppo in profondità: muore. ¦ Nel punto esatto in cui è cadut{V:o/a}."
   ],
   "attacca,via_scontro|e=uccide|tono=leggero": [
-    "{A} placca {V}: finisce in un cespuglio, fuori. ¦ Con tanto entusiasmo. {V:lo/la} portano fuori col fiatone.",
+    "{A} placca {V}: finisce in un cespuglio, fuori. ¦ Con tanto entusiasmo. {V:Lo/La} portano fuori col fiatone.",
     "{V} sviene per lo spavento di {A}: è fuori. ¦ Gli organizzatori {V:lo/la} caricano su una barella.",
     "{A} spinge {V} fuori dall'Arena, rotolando. ¦ Gli organizzatori {V:lo/la} ripescano con un'aria piuttosto offesa.",
     "{A} manda {V} fuori con un bernoccolo. ¦ {A} alza le mani al pubblico.",
@@ -794,9 +793,9 @@ window.SG_ARENA_FRASI = {
     "{A} ferma {V} con una mossa vista in tv: fuori. ¦ Funziona benissimo."
   ],
   "attacca|cp=1|e=ferisce": [
-    "{A} ferisce {V}, che scappa ferit{V:o/a}. ¦ Della sua stessa coppia: {V} si chiede dove sia finita la fiducia.",
+    "{A} ferisce {V}, che scappa ferit{V:o/a}. ¦ E sono della stessa coppia: {V} si chiede dove sia finita la fiducia.",
     "{A} ferisce {V} a tradimento: fugge. ¦ Senza voltarsi.",
-    "{A} ferisce {V}, partit{V:o/a} dalla sua pedana: scappa. ¦ Scappa a gambe levate."
+    "{A} ferisce {V}, partit{V:o/a} dalla sua pedana: scappa. ¦ Se la dà a gambe levate."
   ],
   "attacca|cp=1|e=respinge": [
     "{A} attacca {V} {col_o}, ma resta ferit{A:o/a}. ¦ {V} si difende, e sono della stessa pedana. Imbarazzo.",
@@ -808,7 +807,7 @@ window.SG_ARENA_FRASI = {
   "attacca|cp=1|e=ribalta": [
     "{V} se l'aspettava: {A} è fuori. ¦ La pedana, adesso, è tutta di {V}.",
     "{A} attacca {V}, che {A:lo/la} manda fuori dai giochi. ¦ {V} conosce tutte le mosse di {A}, perché le ha viste da vicino.",
-    "{V} ribalta l'attacco di {A}: {A} è fuori. ¦ «Niente di personale», pensa {A}. Abbastanza personale, in effetti."
+    "{V} ribalta l'attacco di {A}: {A} è fuori."
   ],
   "attacca|cp=1|e=scappa": [
     "{A} attacca {V} {col_o}: sfugge illes{V:o/a}. ¦ {V} è più lest{V:o/a} del previsto.",
@@ -817,18 +816,18 @@ window.SG_ARENA_FRASI = {
   ],
   "attacca|cp=1|e=uccide": [
     "{V} è eliminat{V:o/a} da {A} {col_o}. ¦ Partiti insieme, ma {A} ha cambiato idea. Niente di personale.",
-    "{A} elimina {V} {col_o}: pedana tutta sua. ¦ Stessa pedana, stesso destino? No: sceglie per tutti e due.",
-    "{A} manda {V} fuori dai giochi {col_o}. ¦ «Niente di personale», dice {A}. Anche se la pedana era la stessa.",
-    "{A} {V:lo/la} elimina {col_o}: {V} è fuori. ¦ {V} dava per scontato di essere al sicuro vicino a {A}. Errore.",
-    "Resta solo {A}: {V} è fuori {col_o}. ¦ {V} non ha avuto voce in capitolo.",
+    "{A} elimina {V} {col_o}: pedana tutta sua. ¦ Partiti insieme, stesso destino? No: {A} sceglie per tutti e due.",
+    "{A} manda {V} fuori dai giochi {col_o}.",
+    "{A} elimina {V} {col_o}. ¦ {V} dava per scontato di essere al sicuro vicino a {A}. Errore.",
+    "Della coppia resta solo {A}: {V} è fuori. ¦ {V} non ha avuto voce in capitolo.",
     "{A} colpisce {V} {col_o}: {V} è fuori. ¦ Si sono guardati un secondo, forse per la nostalgia.",
     "{A} elimina {V} {col_o}: era la sua coppia. ¦ Adesso {A} divide solo i ricordi.",
     "{A} elimina {V} {col_o} e prende la gloria. ¦ Il patto non c'era, il rancore sì."
   ],
   "attacca|e=uccide|p=bosco": [
-    "{A} aspetta {V} dietro un albero: è fuori. ¦ Il tronco era largo, la pazienza di {A} di più.",
+    "Dietro un albero c'è {A}: {V} è fuori. ¦ Il tronco era largo, la pazienza di {A} di più.",
     "{V} si nasconde dietro un tronco: {A} {V:lo/la} elimina. ¦ Non basta.",
-    "{V} sente un ramo nel Bosco: era {A}. È fuori. ¦ Pensava a un cervo. {A}: più pericoloso, meno buono da mangiare."
+    "Un ramo scricchiola: è {A}, e {V} è fuori. ¦ Pensava a un cervo. {A}: più pericolos{A:o/a}, meno buon{A:o/a} da mangiare."
   ],
   "attacca|e=uccide|p=forz": [
     "Al Forziere {A} sorprende {V}: è fuori. ¦ Un coperchio si chiude. Anche la partita di {V}.",
@@ -836,8 +835,8 @@ window.SG_ARENA_FRASI = {
     "{A} aspetta {V} al Forziere: {V} è fuori. ¦ {V} era lì per prendere qualcosa, {A} per prendere {V}."
   ],
   "attacca|e=uccide|p=grotte": [
-    "Nelle Grotte {A} avanza piano: {V} è fuori. ¦ Avanza solo quando gocciola l'acqua, e {V} non sente niente.",
-    "{V} cerca riparo nelle Grotte e trova {A}: fuori.",
+    "Nelle Grotte {A} avanza piano: {V} è fuori. ¦ Si muove solo quando gocciola l'acqua, e {V} non sente niente.",
+    "Nelle Grotte {V} trova {A}, che {V:lo/la} elimina.",
     "Nelle Grotte {A} vede al buio: {V} è fuori. ¦ Non c'è luce. {A} vede lo stesso quello che serve."
   ],
   "attacca|e=uccide|p=lago": [
@@ -846,18 +845,18 @@ window.SG_ARENA_FRASI = {
     "{A} manda {V} a fare il bagno nel Lago: è fuori. ¦ Senza asciugamano, ma almeno è pulit{V:o/a}."
   ],
   "attacca|e=uccide|p=palude": [
-    "Nella Palude {A} sbuca dalle canne: {V} è fuori. ¦ Le canne coprono tutto: {V} non vede arrivare niente.",
+    "Nella Palude {A} sbuca dalle canne: {V} è fuori. ¦ Coprono tutto: {V} non vede arrivare niente.",
     "Il fango ferma {V}: {A} {V:lo/la} elimina. ¦ Proprio quando serviva correre.",
     "Tra le canne {A} colpisce e {V} è fuori. ¦ {V} sparisce tra le erbe alte."
   ],
   "attacca|e=uccide|p=relitto": [
     "Sul Relitto {V} scivola e {A} {V:lo/la} elimina. ¦ {A} approfitta del dislivello: {V} non risale.",
-    "Tra le casse del Relitto {V} trova {A}: è fuori. ¦ Cercava qualcosa di utile.",
-    "{A} colpisce {V} al Relitto: esce di scena. ¦ Il Relitto scricchiola: {A} aspetta il rumore giusto."
+    "Tra le casse del Relitto {A} elimina {V}. ¦ {V} cercava qualcosa di utile.",
+    "{A} colpisce {V} al Relitto: esce di scena. ¦ Il legno scricchiola: {A} aspetta il rumore giusto."
   ],
   "attacca|e=uccide|p=rovine": [
-    "{A} sbuca da una finestra: {V} è fuori. ¦ Tra i muri crollati delle Rovine, una finestra senza vetri.",
-    "Tra le Rovine {A} aspetta all'angolo: {V} è fuori. ¦ {V} gira l'angolo e la partita finisce.",
+    "{A} sbuca da una finestra: {V} è fuori. ¦ Nessun vetro da rompere, tra i muri crollati delle Rovine.",
+    "Tra le Rovine {A} aspetta all'angolo: {V} è fuori. ¦ {V} svolta e la sua partita finisce.",
     "In una cantina {A} colpisce {V}: è fuori. ¦ {V} resta tra le macerie."
   ],
   "attacca|e=uccide|p=vetta": [
@@ -871,87 +870,87 @@ window.SG_ARENA_FRASI = {
     "Nel fumo del Vulcano {V} perde {A}: è fuori. ¦ È l'ultima cosa che perde."
   ],
   "attacca|lont=1|o=arco|e=ferisce": [
-    "{A} tira e ferisce {V} alla spalla. ¦ Parte {da_p}, arriva {in_p2}. Il mittente è anonimo, la ferita no.",
-    "{A} ferisce {V} a un braccio, {in_p2}. ¦ Non sa neppure da dove: la freccia è venuta {da_p}.",
+    "{A} tira e ferisce {V} alla spalla. ¦ La freccia parte {da_p} e arriva {in_p2}. Il mittente è anonimo, la ferita no.",
+    "{A} ferisce {V} a un braccio, {in_p2}. ¦ {V} non sa neppure da dove: la freccia è venuta {da_p}.",
     "Una freccia di {A} ferisce {V} a una gamba. ¦ D'ora in poi {V} fa tutto con calma: l'Arena no.",
-    "La freccia di {A} ferisce {V}, {in_p2}. ¦ Non basta, ma fa male: stringe i denti e cerca {A} con gli occhi.",
-    "{A} sfiora e punge {V}, {in_p2}: ferit{V:o/a}. ¦ Dritta {da_p} verso {il_p2}. {V} è ferm{V:o/a}, per ora.",
+    "La freccia di {A} ferisce {V}, {in_p2}. ¦ Non basta, ma fa male: {V} stringe i denti e cerca {A} con gli occhi.",
+    "{A} sfiora e punge {V}, {in_p2}: ferit{V:o/a}. ¦ La freccia va dritta {da_p} verso {il_p2}. {V} è ferm{V:o/a}, per ora.",
     "{V}, {in_p2}, è ferit{V:o/a} al fianco da {A}. ¦ Adesso sa da che parte guardare: verso {il_p}, con rancore.",
     "{V}, {in_p2}, ha un braccio ferito da {A}. ¦ La freccia è partita {da_p}. Come accessorio non è il massimo.",
-    "{A} ferisce {V} da lontano, {in_p2}. ¦ Non vede {A}. La freccia partita {da_p} vede {V} benissimo."
+    "{A} ferisce {V} da lontano, {in_p2}. ¦ {V} non vede {A}. La freccia partita {da_p} vede {V} benissimo."
   ],
   "attacca|lont=1|o=arco|e=scappa,manca": [
     "{A} scocca e manca {V}, {in_p2}. ¦ Incocca di nuovo, convint{A:o/a} di aver colpito: {V} non ha cambiato espressione.",
-    "La freccia di {A} manca {V}, {in_p2}. ¦ Grida «preso!» {da_p}. Il pubblico applaude lo stesso, per l'entusiasmo.",
+    "La freccia di {A} manca {V}, {in_p2}. ¦ {A} grida «preso!» {da_p}. Il pubblico applaude lo stesso, per l'entusiasmo.",
     "{A} tira ma {V}, {in_p2}, è illes{V:o/a}. ¦ Il tiro va a vuoto: {V} ha starnutito al momento giusto.",
     "{A} tira e manca {V}, {in_p2}: illes{V:o/a}. ¦ Si congratula già da sol{A:o/a}: la freccia trova solo aria e {V} è ignar{V:o/a}.",
     "Una freccia di {A} sibila {in_p2} e manca {V}. ¦ {V} pensa a un uccello, {A} pensa ai prossimi tiri.",
-    "{V} si china {in_p2}: la freccia di {A} passa. ¦ Si china per allacciare la scarpa. La vita è strana.",
+    "{V} si china {in_p2}: la freccia di {A} passa. ¦ {V} stava solo allacciando la scarpa. La vita è strana.",
     "La freccia di {A} non scalfisce {V}, {in_p2}. ¦ Parte {da_p}, vola bene e atterra male.",
     "Una freccia di {A} vibra a un passo da {V}. ¦ È il modo di {A} di dire «ti ho visto».",
     "La freccia di {A} fa il giro largo: {V} è illes{V:o/a}. ¦ Non è stat{V:o/a} mancat{V:o/a}, solo snobbat{V:o/a}.",
-    "{V} si butta a terra: la freccia di {A} passa. ¦ Sente un «fiuuu» vicinissimo. {A}, {da_p}, impreca."
+    "{V} si butta a terra: la freccia di {A} passa. ¦ {V} sente un «fiuuu» vicinissimo. {A}, {da_p}, impreca."
   ],
   "attacca|lont=1|o=arco|e=uccide": [
     "{A} colpisce {V}, {in_p2}: è fuori. ¦ La freccia fa mezza Arena {da_p}. Biglietto di sola andata.",
-    "{A} scocca e {V}, {in_p2}, è fuori. ¦ Tende l'arco {da_p}, trattiene il fiato. {V} non saprà mai da dove.",
+    "{A} scocca e {V}, {in_p2}, è fuori. ¦ {A} tende l'arco {da_p}, trattiene il fiato. {V} non saprà mai da dove.",
     "{A} tira e {V}, {in_p2}, esce dalla partita. ¦ Mira lunga, tiro perfetto: la freccia arriva {da_p}.",
     "La freccia di {A} elimina {V} {in_p2}. ¦ A un'incredibile distanza dall'arco, ma la freccia non ha problemi.",
     "La freccia di {A} vola fino a {V}: è fuori. ¦ Vola, vola, vola {da_p}: un bel viaggio che finisce male.",
     "{V}, {in_p2}, è fuori: una freccia di {A}. ¦ Parte {da_p}. {V} sente un sibilo e si volta: curiosità punita.",
     "{A} fa centro: {V}, {in_p2}, è fuori. ¦ Stava per dire «che bel posto». Ora non lo dice più.",
-    "La freccia di {A} arriva prima: {V} è fuori. ¦ Aveva camminato fin lì per arrivare puntuale.",
+    "La freccia di {A} arriva prima: {V} è fuori. ¦ {V} aveva camminato fin lì per arrivare puntuale.",
     "La freccia di {A} colpisce {V}: è fuori. ¦ {V} si godeva la pausa {in_p2}. La freccia ha deciso che era finita.",
     "{A} tira verso {il_p2}: {V} è fuori. ¦ Un tiro da manuale. {V} non ha nemmeno il tempo di dire «ehi».",
-    "{V} alza lo sguardo: la freccia di {A} {V:lo/la} elimina. ¦ Vede solo una freccia: è l'ultima cosa che vede in gara.",
-    "{A} centra {V} da lontano: è fuori. ¦ Dal punto di vista di {V}, {in_p2}, è arrivata dal nulla."
+    "{V} alza lo sguardo: la freccia di {A} {V:lo/la} elimina. ¦ Solo una punta che scende: è l'ultima cosa che vede in gara.",
+    "{A} centra {V} da lontano: è fuori. ¦ Dal punto di vista di {V}, {in_p2}, la freccia è arrivata dal nulla."
   ],
   "attacca|lont=1|o=arco|e=uccide|tono=crudo": [
-    "La freccia di {A} arriva {da_p}: {V} muore. ¦ Trova {V} {in_p2}: muore senza sapere chi.",
+    "La freccia di {A} arriva {da_p}: {V} muore. ¦ {V:Lo/La} trova {in_p2}: non saprà mai chi è stato.",
     "{A} tira {da_p}: {V} muore. ¦ Cade {in_p2} con la freccia in pieno petto. Non si rialza.",
     "{A} non si muove: {V} muore {in_p2}. ¦ Un fischio, poi un tonfo.",
     "{V} muore per una freccia di {A}. ¦ Partita {da_p}. Distanza lunga, risultato corto.",
     "Una freccia di {A} da lontano: {V} muore. ¦ Cade {in_p2} e non vede mai {A}.",
-    "{A} mira {da_p}: {V}, {in_p2}, muore. ¦ Si prende il tempo di mirare."
+    "{A} mira {da_p}: {V}, {in_p2}, muore. ¦ {A} non aveva nessuna fretta."
   ],
   "attacca|lont=1|o=arco|e=uccide|tono=leggero": [
     "La freccia di {A} manda {V} fuori dall'Arena. ¦ Centra {V} sul cappello: svolazza via, sbalordit{V:o/a}.",
     "La freccia di {A} fa cadere {V}: fuori gioco. ¦ Con un «fiuuu» buffo, come un birillo. Tutt{V:o/a} int{V:ero/era}.",
-    "La ventosa di {A} attacca {V}: fuori gioco. ¦ Resta attaccat{V:o/a} dove capita. Poi gli organizzatori {V:lo/la} staccano.",
+    "La ventosa di {A} attacca {V}: fuori gioco. ¦ {V} resta appiccicat{V:o/a} dove capita. Poi gli organizzatori {V:lo/la} staccano.",
     "Un «tac» di {A}: {V}, {in_p2}, è fuori. ¦ Un «ahi» da vicino, con un bernoccolo a forma di freccia."
   ],
   "attacca|lont=1|o=pistola|e=ferisce": [
     "{A} ferisce {V} alla gamba, {in_p2}. ¦ Spara {da_p}. {V} resta dov'è e si guarda intorno.",
-    "{A} spara e ferisce {V} al braccio. ¦ Non prende bene, e {V} non sa da dove.",
-    "Il proiettile di {A} ferisce {V}. ¦ Da lontano, {in_p2}: strappa un grido, ma resta in piedi.",
-    "Lo sparo di {A} ferisce {V} al fianco. ¦ Si accascia con una mano sul fianco. Lo capirà più tardi.",
-    "Colpo di striscio di {A}: {V} è ferit{V:o/a}. ¦ Parte {da_p}: sente il bruciore, non vede nessuno e non si muove.",
+    "{A} spara e ferisce {V} al braccio. ¦ La mira non era perfetta, e {V} non sa da dove.",
+    "Il proiettile di {A} ferisce {V}. ¦ Da lontano, {in_p2}: {V} caccia un grido, ma resta in piedi.",
+    "Lo sparo di {A} ferisce {V} al fianco. ¦ {V} si accascia tenendosi la ferita. Il resto lo capirà più tardi.",
+    "Colpo di striscio di {A}: {V} è ferit{V:o/a}. ¦ È partito {da_p}: {V} sente il bruciore, non vede nessuno e non si muove.",
     "{V}, {in_p2}, è ferit{V:o/a} alla spalla da {A}. ¦ {A}, {da_p}, non ha centrato bene, ma ha centrato."
   ],
   "attacca|lont=1|o=pistola|e=scappa,manca": [
     "{A} spara: il colpo manca {V}, {in_p2}. ¦ Si pianta lontano. {V} non se ne accorge.",
-    "Il colpo di {A} manca {V}, {in_p2}. ¦ Si butta a terra al rumore: il colpo era già lontano, ma intanto sta comod{V:o/a}.",
-    "Il colpo di {A} va largo di {V}, {in_p2}. ¦ Resta immobile: coraggio o paralisi? Il pubblico scommette sulla seconda.",
+    "Il colpo di {A} manca {V}, {in_p2}. ¦ {V} si butta a terra al rumore: il colpo era già lontano, ma intanto sta comod{V:o/a}.",
+    "Il colpo di {A} va largo di {V}, {in_p2}. ¦ {V} resta immobile: coraggio o paralisi? Il pubblico scommette sulla seconda.",
     "{A} spara e manca {V}, {in_p2}. ¦ Colpisce il paesaggio: {V} è illes{V:o/a}, il paesaggio meno.",
     "Un proiettile di {A} manca {V}. ¦ Fischia {in_p2} e sbatte contro il niente. {V} tira avanti.",
     "Il colpo di {A} manca {V} e prende un sasso. ¦ Un «bang» lontano e un «ping» vicino.",
     "Il colpo di {A} cade a metà strada verso {V}. ¦ Parte {da_p}: la distanza è un'ambizione. {V} non ne sa niente.",
-    "{A} spara ma {V} si è appena spostat{V:o/a}. ¦ Per fortuna sua: il colpo passa dove c'era."
+    "{A} spara ma {V} si è appena spostat{V:o/a}. ¦ Per fortuna sua: il colpo passa dov'era un attimo prima."
   ],
   "attacca|lont=1|o=pistola|e=uccide": [
     "{A} spara {da_p}: {V}, {in_p2}, è fuori. ¦ Una pallottola sola. Ottimo rapporto qualità-prezzo, per {A}; meno per {V}.",
     "Lo sparo di {A} arriva {in_p2}: {V} è fuori. ¦ Prima del suo rumore.",
     "{A} spara e raggiunge {V}: è fuori. ¦ Stava organizzando il resto della partita. Piani annullati.",
-    "{A} spara e {V} è elimin{V:ato/ata}. ¦ Appoggia la pistola, controlla il bersaglio, spara {da_p}.",
+    "{A} spara e {V} è elimin{V:ato/ata}. ¦ {A} ha appoggiato la pistola, controllato il bersaglio e premuto il grilletto {da_p}.",
     "Il colpo di {A} arriva a {V}: è fuori. ¦ Consegna espressa partita {da_p}: non serve la firma.",
     "{A} spara con calma: {V}, {in_p2}, è fuori. ¦ Una calma da fare paura. {V} non se ne accorge.",
     "{A} spara {da_p}: {V} è fuori gioco. ¦ Resta lì un attimo, come a controllare di essere ancora in gara. Non lo è.",
     "Un colpo di {A}: {V}, {in_p2}, è elimin{V:ato/ata}. ¦ {A} aveva detto «un colpo e basta»: un colpo e basta.",
-    "{A} smentisce {V}, {in_p2}: è fuori. ¦ Giurava di essere al sicuro. Smentito con un colpo solo da {da_p}.",
-    "{A} spara da lontanissimo e {V} è fuori. ¦ Già si prepara a raccontare che erano il doppio dei metri."
+    "{A} smentisce {V}, {in_p2}: è fuori. ¦ Giurava di essere al sicuro. È bastato un colpo solo {da_p}.",
+    "{A} spara da lontanissimo e {V} è fuori. ¦ {A} già si prepara a raccontare che erano il doppio dei metri."
   ],
   "attacca|lont=1|o=pistola|e=uccide|tono=crudo": [
-    "Un colpo di {A}: {V}, {in_p2}, cade e muore. ¦ Parte {da_p}: un altro rumore.",
+    "Un colpo di {A}: {V}, {in_p2}, cade e muore. ¦ È partito {da_p}: sembrava un rumore qualunque.",
     "{A} spara {da_p}: {V}, {in_p2}, muore. ¦ Senza sapere da dove.",
     "Il proiettile di {A} trova {V}: muore sul colpo. ¦ In pieno petto, {in_p2}.",
     "{V} muore per un colpo di {A}. ¦ Partito {da_p}. Nessun rimorso, solo un po' di fumo.",
@@ -982,21 +981,21 @@ window.SG_ARENA_FRASI = {
   ],
   "attacca|t=notte|sorp=1|e=scappa": [
     "Un rametto si spezza: {V} scappa da {A}. ¦ {V} si sveglia e sparisce nel buio.",
-    "{V} scatta via prima che {A} faccia un gesto. ¦ E le gambe svelte.",
-    "{V} vede l'ombra di {A} e scappa illes{V:o/a}. ¦ Sopra il sacco a pelo, nel buio.",
+    "{V} scatta via prima che {A} faccia un gesto. ¦ Che gambe svelte.",
+    "{V} vede l'ombra di {A} e scappa illes{V:o/a}. ¦ Era proprio sopra il sacco a pelo, nel buio.",
     "{A} colpisce il giaciglio vuoto: {V} è lontan{V:o/a}. ¦ Con il fiato in gola."
   ],
   "attacca|t=notte|sorp=1|e=uccide": [
     "{A} sorprende {V} nel buio: {V} è fuori. ¦ {A} è solo un'ombra in più, {V} non fa domande.",
-    "{A} trova {V} dal russare: è fuori dai giochi. ¦ Il miglior navigatore della notte.",
+    "{A} trova {V} dal russare: è fuori dai giochi. ¦ Russare è il miglior navigatore della notte.",
     "{V} dormiva: {A} {V:lo/la} elimina nel sonno. ¦ Con un orecchio solo aperto: non è bastato.",
     "{A} aspetta tra due respiri e {V} è fuori.",
     "{V} dorme profondamente e {A} {V:lo/la} manda fuori. ¦ L'istinto di sopravvivenza era in ferie. {A} ringrazia.",
     "{A} sfrutta il buio come un mantello: {V} è fuori. ¦ Quando {V} apre gli occhi, è già finita.",
     "{A} elimina {V} senza fare rumore. ¦ Una notte tranquilla per tutti, tranne che per {V}.",
     "{A} manda {V} fuori dai giochi in punta di piedi. ¦ {V} dorme con un sorriso e {A} non vuole rovinar{V:gli/le} il sogno.",
-    "{A} arriva al sacco a pelo di {V}: è fuori. ¦ Una sola mossa.",
-    "{V} sente un fruscio: era {A}. È fuori.",
+    "{A} arriva di notte: {V} è fuori dai giochi. ¦ Una sola mossa, accanto al sacco a pelo.",
+    "{V} sente un fruscio: era {A}. {V} è fuori.",
     "{A} elimina {V} sotto le stelle. ¦ Le stelle non dicono niente: {A} ha scelto bene il pubblico.",
     "{A} elimina {V} senza farsi sentire. ¦ {A} si è allenat{A:o/a} a non respirare forte. {V} non sentirà altro."
   ],
@@ -1011,40 +1010,40 @@ window.SG_ARENA_FRASI = {
   "bestie|e=ferisce": [
     "{A} scappa dalle bestie con un graffio sul braccio. ¦ Il cuore batte in gola, ma è ancora in gara.",
     "Un morso alla gamba e {A} scappa, zoppicando. ¦ Uno strattone, una corsa folle.",
-    "{A} sfonda il cerchio delle bestie: ne esce malconci{A:o/a}. ¦ Una spallata: le bestie {A:lo/la} accerchiano, ma ne esce.",
+    "{A} sfonda il cerchio delle bestie: ne esce malconci{A:o/a}. ¦ Tutto merito di una spallata.",
     "{A} perde una scarpa, la maglia e un po' di pelle. ¦ Le bestie si accontentano della scarpa.",
     "{A} si difende col bastone finché le bestie si stancano. ¦ Resta in piedi, con più lividi che fiato.",
-    "{A} sale su un masso: una zampata {A:lo/la} prende di striscio. ¦ Troppo tardi: sopravvive.",
-    "{A} urla e le bestie si fermano: scappa, ma non intatt{A:o/a}. ¦ Un secondo: basta per scappare.",
-    "Le bestie se ne vanno e {A} si medica i graffi. ¦ Un graffio, due graffi, e poi il silenzio.",
-    "{A} rotola giù per un pendio e sfugge alle bestie. ¦ Il pendio non era morbido.",
+    "{A} sale su un masso: una zampata {A:lo/la} prende di striscio. ¦ Di striscio si sopravvive.",
+    "{A} urla e le bestie si fermano: scappa, ma non intatt{A:o/a}. ¦ Un secondo di silenzio: è bastato.",
+    "Le bestie se ne vanno e {A} si medica i graffi. ¦ Uno, due, tre, e poi il silenzio.",
+    "{A} rotola giù per un pendio e sfugge alle bestie. ¦ Non era morbido per niente.",
     "Le bestie mordono lo zaino di {A}: una botta al fianco. ¦ Quasi una fortuna: se la cava così.",
     "{A} fa scudo con una pietra: solo una zampata. ¦ Brucia, ma è viv{A:o/a} e in gara.",
-    "Le bestie inseguono {A} fino all'alba: ferit{A:o/a}, ma c'è. ¦ All'alba {A} c'è ancora, stanc{A:o/a}."
+    "Le bestie inseguono {A} a lungo: ferit{A:o/a}, ma c'è. ¦ Stanc{A:o/a}, ma in piedi."
   ],
   "bestie|e=ferisce|p=bosco": [
     "I cani mordono {A} a una gamba: si salva ferit{A:o/a}. ¦ Un ramo li tiene a bada, e ora {A} ha più rispetto per i cani.",
     "{A} scappa dai cani selvatici: si salva ferit{A:o/a}. ¦ Non li chiamerà mai più «cagnolini».",
     "Un cane stringe il polpaccio di {A}, che lo scrolla via. ¦ Ferit{A:o/a}, ma ancora in piedi.",
-    "{A} sale su un albero e il branco resta sotto: ferit{A:o/a}. ¦ Ha una ferita al braccio e molta pazienza."
+    "{A} sale su un albero, ferit{A:o/a}, e il branco resta sotto. ¦ Ha un braccio da medicare e molta pazienza."
   ],
   "bestie|e=ferisce|p=grotte": [
     "Un'ala di pipistrello taglia {A} sul braccio: ferit{A:o/a}. ¦ Con una scusa originale per la cicatrice.",
-    "{A} si butta a terra e i pipistrelli passano: ferit{A:o/a}. ¦ Si salva con una ferita alla spalla e una passione per il pavimento.",
-    "Un pipistrello morde {A} al polso: scappa ferit{A:o/a}. ¦ Poi {A:lo/la} molla subito: non era di suo gusto.",
+    "{A} si butta a terra e i pipistrelli passano: ferit{A:o/a}. ¦ Ne esce con la spalla graffiata e una passione per il pavimento.",
+    "Un pipistrello morde {A} al polso: scappa ferit{A:o/a}. ¦ Il pipistrello {A:lo/la} molla subito: non era di suo gusto.",
     "{A} urla e i pipistrelli scappano: ferit{A:o/a}, ma salv{A:o/a}. ¦ A volte il fiato serve più dell'arma."
   ],
   "bestie|e=ferisce|p=lago": [
     "Un'anguilla sfiora {A}: una scossa, risale ferit{A:o/a}. ¦ Con i capelli dritti.",
     "{A} sfugge alle anguille: ferit{A:o/a}, ma viv{A:o/a}. ¦ Ci lascia un po' di pelle.",
-    "Una scarica scuote {A} nel Lago: esce dall'acqua ferit{A:o/a}. ¦ Con i capelli in piedi e dei dubbi sul nuoto.",
+    "Una scarica scuote {A} nel Lago: esce dall'acqua ferit{A:o/a}.",
     "Un'anguilla pizzica {A}: se la cava con una ferita. ¦ Le altre {A:lo/la} mancano per un soffio."
   ],
   "bestie|e=ferisce|p=palude": [
     "Due bestie viscide attaccano {A}: si salva ferit{A:o/a}. ¦ Le stacca con un grido, e resta viscid{A:o/a}.",
     "{A} esce dal fango con le ventose addosso: ferit{A:o/a}. ¦ Con un'espressione da film dell'orrore, ma fuori pericolo.",
     "Una bestia morde {A} alla caviglia: si libera, ferit{A:o/a}.",
-    "{A} semina le bestie viscide: ferit{A:o/a}, ma viv{A:o/a}. ¦ Ci lascia un pezzo di polpaccio."
+    "{A} semina le bestie viscide: ferit{A:o/a}, ma viv{A:o/a}."
   ],
   "bestie|e=ferisce|p=relitto": [
     "Un granchio afferra {A} al piede: si salva ferit{A:o/a}. ¦ Zoppicante.",
@@ -1072,21 +1071,21 @@ window.SG_ARENA_FRASI = {
   ],
   "bestie|e=uccide": [
     "Le bestie puntano dritte su {A}: la sua corsa è finita. ¦ Arrivano tutte insieme.",
-    "{A} sente dieci versi: le bestie {A:lo/la} mettono fuori. ¦ Un verso, poi un altro, poi dieci: non c'è il tempo di contarli.",
+    "{A} sente dieci versi: le bestie {A:lo/la} mettono fuori. ¦ Non c'è nemmeno il tempo di contarli.",
     "Le bestie non ci cascano: {A} finisce fuori. ¦ Il trucco: fingersi svenut{A:o/a}.",
-    "{A} salta tra le rocce, ma le bestie arrivano: è fuori. ¦ Alla terza sono già lì.",
+    "{A} salta tra le rocce, ma le bestie arrivano: è fuori. ¦ Al terzo salto sono già lì.",
     "{A} agita le braccia, le bestie attaccano: è fuori. ¦ Voleva sembrare più {A:grosso/grossa}: le bestie lo prendono come un invito.",
-    "Le bestie circondano {A} in silenzio: è fuori. ¦ Poi tutte insieme.",
-    "{A} cade dal ramo tra le bestie: è fuori. ¦ Si arrampica, ma il ramo non regge: le bestie aspettavano proprio questo.",
-    "{A} lancia tutto alle bestie: non basta, è fuori. ¦ Tutto quello che ha in tasca.",
+    "Le bestie circondano {A} in silenzio: è fuori.",
+    "{A} cade dal ramo tra le bestie: è fuori. ¦ Aveva scelto il ramo peggiore: le bestie aspettavano proprio quello.",
+    "{A} lancia tutto alle bestie: non basta, è fuori. ¦ Comprese le briciole che aveva in tasca.",
     "{A} crede di avercela fatta: fine dei giochi. ¦ Poi si gira, e le bestie sono di più.",
     "{A} trova il riparo occupato dalle bestie: è fuori. ¦ Non fa in tempo a cambiare idea.",
-    "Le bestie sono più veloci di {A}: è fuori. ¦ Quella notte {A} era meno veloce: la campana suonerà anche per {A}.",
+    "Le bestie sono più veloci di {A}: è fuori. ¦ Oggi le gambe non c'erano: la campana suonerà anche per {A}.",
     "{A} prova a parlare con le bestie: è fuori. ¦ Con calma, come si fa coi cani dei vicini. Non funziona."
   ],
   "bestie|e=uccide|p=bosco": [
     "I cani selvatici accerchiano {A}: è fuori. ¦ Tra gli alberi. Il Bosco è bellissimo, peccato per la compagnia.",
-    "{A} prova a parlare ai cani selvatici: è fuori. ¦ Con voce calma. Non funziona.",
+    "{A} prova a parlare ai cani selvatici: è fuori.",
     "I cani selvatici scelgono {A} come cena: è fuori. ¦ La sua partita finisce tra le foglie.",
     "I cani selvatici sono troppi per {A}: è fuori. ¦ {A} scopre che sono più numerosi, più veloci e più affamati."
   ],
@@ -1096,8 +1095,8 @@ window.SG_ARENA_FRASI = {
   ],
   "bestie|e=uccide|p=grotte": [
     "I pipistrelli giganti calano su {A} nel buio: è fuori. ¦ Il silenzio che segue è tutto.",
-    "{A} accende una luce: i pipistrelli {A:lo/la} mettono fuori. ¦ I pipistrelli giganti ne approfittano.",
-    "Un vortice di ali si chiude su {A}: è eliminat{A:o/a}. ¦ Senza nemmeno aver visto chi.",
+    "{A} accende una luce: i pipistrelli {A:lo/la} mettono fuori. ¦ Erano giganti, e aspettavano proprio quella.",
+    "Un vortice di ali si chiude su {A}: è eliminat{A:o/a}. ¦ Senza nemmeno capire cos'è stato.",
     "Un gran battere d'ali nelle Grotte e {A} è fuori. ¦ Poi tornano le gocce."
   ],
   "bestie|e=uccide|p=grotte|tono=crudo": [
@@ -1131,7 +1130,7 @@ window.SG_ARENA_FRASI = {
     "I granchi giganti scelgono {A}: è fuori gioco. ¦ Per festeggiare sulla spiaggia."
   ],
   "bestie|e=uccide|p=relitto|tono=crudo": [
-    "Le chele dei granchi si chiudono su {A}: è finita. ¦ Finisce in un istante.",
+    "Le chele dei granchi si chiudono su {A}: è finita. ¦ Tutto in un istante.",
     "I granchi sommergono {A} sulla sabbia: muore sul colpo."
   ],
   "bestie|e=uccide|p=rovine": [
@@ -1165,12 +1164,12 @@ window.SG_ARENA_FRASI = {
     "Il suolo del Vulcano si fa rosso: {A} muore sepolt{A:o/a}."
   ],
   "bestie|e=uccide|tono=crudo": [
-    "Le bestie trascinano {A} nel buio: è finita. ¦ Un urlo, poi niente.",
+    "Le bestie trascinano via {A}: è finita. ¦ Un urlo, poi niente.",
     "{A} cade e le bestie {A:gli/le} sono sopra: non si rialza più.",
-    "Il branco non lascia scampo e {A} muore. ¦ Prima di capire da che parte arrivano.",
+    "Il branco non lascia scampo e {A} muore.",
     "{A} si difende, ma le bestie sono troppe: è finita. ¦ Di {A} resta solo uno zaino strappato.",
     "Le bestie finiscono {A} in pochi secondi: è fuori. ¦ Un morso, poi un altro.",
-    "Le bestie sbranano {A} sotto la luna: è finita. ¦ Gli altri, da lontano, sentono tutto."
+    "Le bestie sbranano {A}: è finita. ¦ Gli altri, da lontano, sentono tutto."
   ],
   "beve": [
     "{A} beve a lunghe sorsate. ¦ Si sente di nuovo una persona. In un'Arena, ma meglio di niente.",
@@ -1190,13 +1189,13 @@ window.SG_ARENA_FRASI = {
     "{A} beve al ruscello nel Bosco con le mani a coppa. ¦ L'acqua sa di muschio: per l'Arena è già un'ottima recensione.",
     "Nel Bosco {A} beve al ruscello e ascolta il mormorio. ¦ Poi ricorda che il mormorio potrebbe coprire dei passi.",
     "{A} si accovaccia accanto al ruscello e beve. ¦ Uno scoiattolo {A:lo/la} fissa con aria di rimprovero.",
-    "{A} trova un ruscello nel Bosco e beve. ¦ Si bagna la fronte. Acqua gratis: l'unica cosa gratis dell'Arena."
+    "{A} trova un ruscello nel Bosco e beve. ¦ Si bagna la fronte."
   ],
   "beve|p=grotte": [
     "{A} beve una a una le gocce che cadono nelle Grotte. ¦ È la bevuta più lenta dell'Arena, ma nessuno gliela ruba.",
     "{A} succhia un filo d'acqua dal muro delle Grotte. ¦ Mai stat{A:o/a} così vicin{A:o/a} a baciare una roccia, e per un buon motivo.",
     "{A} si ferma a bere nelle Grotte. ¦ Il gocciolio è l'unico rumore che non minaccia nessuno.",
-    "{A} beve la pozza minuscola delle Grotte. ¦ Fino all'ultimo: ha appena finito l'acqua di tutti, e se ne accorge solo dopo."
+    "{A} beve la pozza minuscola delle Grotte. ¦ Fino all'ultima goccia: era l'acqua di tutti, e se ne accorge solo dopo."
   ],
   "beve|p=lago": [
     "{A} beve al Lago. ¦ Nel riflesso si vede com'è ridott{A:o/a}. Almeno l'acqua non fa commenti.",
@@ -1206,7 +1205,7 @@ window.SG_ARENA_FRASI = {
     "{A} beve al Lago con le ginocchia nel fango. ¦ I pantaloni sono rovinati: dettaglio che pesa poco, nel bilancio generale."
   ],
   "beve|p=palude": [
-    "{A} beve a denti stretti l'acqua della Palude. ¦ La meno torbida. Verdetto: meno peggio di niente, ma di poco.",
+    "{A} beve a denti stretti l'acqua della Palude. ¦ La meno torbida. Verdetto: meglio di niente, ma di poco.",
     "{A} beve nella Palude senza guardare dentro. ¦ Il bicchiere sono le sue mani, ma il principio vale.",
     "{A} beve nella Palude con una smorfia. ¦ L'acqua ha un sapore che non si può dire in diretta.",
     "Tra le canne {A} beve guardando altrove. ¦ Se non vede cosa c'è nell'acqua, nell'acqua non c'è niente: logica da Palude."
@@ -1227,9 +1226,9 @@ window.SG_ARENA_FRASI = {
     "{A} segue un coniglio e poi lo lascia andare. ¦ Lo perde, lo ritrova e alla fine è troppo tenero.",
     "{A} esce dal Bosco con le mani piene di cibo. ¦ Il pubblico approva: ha appena fatto la spesa senza carrello.",
     "{A} insegue un fagiano ma ottiene solo funghi. ¦ Più una bella scivolata.",
-    "{A} raccoglie nel Bosco una radice, bacche e un fungo. ¦ Un fungo che sembra buono: spesa fatta.",
+    "{A} raccoglie nel Bosco una radice, bacche e un fungo. ¦ Sembra tutto commestibile: spesa fatta.",
     "{A} scuote un ramo e cade con una pioggia di mele. ¦ Selvatiche, ma sempre mele.",
-    "{A} si perde in un cespuglio di lamponi nel Bosco. ¦ Ne esce rosso fino alle orecchie."
+    "{A} si perde in un cespuglio di lamponi nel Bosco. ¦ Ne esce ross{A:o/a} fino alle orecchie."
   ],
   "colore": [
     "{A} prova a fischiare. ¦ Esce solo aria, ma riprova con la faccia di chi ha appena inventato la musica.",
@@ -1250,11 +1249,11 @@ window.SG_ARENA_FRASI = {
     "{A} prova la camminata sicura di chi ha già vinto. ¦ Dopo tre passi inciampa, e la camminata torna normale.",
     "{A} sistema i sassi in fila per grandezza. ¦ Quando ha finito, li rimette a caso: a {A} piaceva di più prima.",
     "{A} inventa una danza della vittoria. ¦ Non ha vinto niente, ma meglio farsi trovare pront{A:o/a}.",
-    "{A} lancia un sasso il più lontano possibile. ¦ Lo guarda atterrare con l'aria soddisfatta di un campione olimpico.",
+    "{A} lancia un sasso il più lontano possibile. ¦ Lo guarda atterrare con l'aria soddisfatta di {A:un campione olimpico/una campionessa olimpica}.",
     "{A} sussurra «adesso o mai più» a un fungo. ¦ Il fungo, saggio, non risponde.",
-    "{A} pensa al proprio pranzo preferito e saliva. ¦ Con tanto dettaglio. Poi smette di pensarci, per rispetto.",
+    "{A} pensa al pranzo preferito, con l'acquolina in bocca. ¦ Con tanto dettaglio. Poi smette di pensarci, per rispetto.",
     "{A} sbadiglia così forte da spaventarsi.",
-    "{A} cerca di capire se quel rumore è un'ombra. ¦ O un fruscio. Alla fine era il suo stomaco.",
+    "{A} cerca di capire se quell'ombra ha fatto rumore. ¦ Alla fine era il suo stomaco.",
     "{A} ripete il proprio nome al contrario. ¦ Suona malissimo, ma ormai a {A} piace.",
     "{A} prova a camminare solo sulle linee delle pietre. ¦ Perché sennò perde, anche se nessuno sa cosa.",
     "{A} prende la rincorsa per saltare una pozza minuscola. ¦ Salta, atterra e si inchina al pubblico che non c'è.",
@@ -1264,7 +1263,7 @@ window.SG_ARENA_FRASI = {
     "{A} organizza un matrimonio con trentadue invitati. ¦ Mentalmente. Non sa nemmeno chi sposa.",
     "{A} fa un nodo a un bastoncino per allenarsi. ¦ Poi lo scioglie e se ne vergogna un pochino.",
     "{A} sente un rumore e si mette in posa da eroe. ¦ Scopre che era una foglia. Si toglie la posa con classe.",
-    "{A} decide per mezz'ora da che parte guardare. ¦ L'orizzonte. Sceglie sinistra, per principio.",
+    "{A} decide per mezz'ora da che parte guardare. ¦ Alla fine sceglie sinistra, per principio.",
     "{A} racconta una barzelletta a un tronco. ¦ Aspetta la risata, poi spiega la battuta, e ride per tutti e due.",
     "{A} prova a reggersi su una gamba sola per un minuto. ¦ Dopo quaranta secondi il record è suo e di nessun altro.",
     "{A} dà il benvenuto a una lumaca sul proprio piede. ¦ Per educazione, resta fer{A:mo/ma} finché non se ne va.",
@@ -1277,15 +1276,15 @@ window.SG_ARENA_FRASI = {
     "{A} zoppica, ma con grande convinzione. ¦ Sembra una nuova andatura alla moda.",
     "{A} stringe i denti e si dice che è solo un graffio. ¦ Il graffio non è d'accordo, ma è maleducato a dirlo.",
     "{A} cerca una posizione comoda da ferit{A:o/a}. ¦ Non c'è, ma prova tutte e dodici quelle che ha in mente.",
-    "{A} si lamenta a mezza voce con un sasso. ¦ Il sasso, almeno, non dà consigli.",
-    "{A} si siede con calma, ferit{A:o/a}, e non si rialza. ¦ Come se fosse un piano: non rialzarsi finché il dolore non cambia idea.",
+    "{A} si lamenta a mezza voce con un sasso.",
+    "{A} si siede con calma, ferit{A:o/a}, e non si rialza. ¦ È un piano: restare lì finché il dolore non cambia idea.",
     "{A} fa sei passi dritt{A:o/a}, poi si appoggia a un masso. ¦ Finge di averlo deciso.",
-    "{A} si promette di non dire «ahi» per un'ora. ¦ Lo dice dopo undici minuti, ma è in ottima forma per un principiante.",
+    "{A} si promette di non dire «ahi» per un'ora. ¦ Lo dice dopo undici minuti, ma è un ottimo tempo per {A:un/una} principiante.",
     "{A} si guarda la ferita e le dice di guarire in fretta. ¦ La ferita, per ora, non risponde.",
-    "{A} prova a sembrare minaccios{A:o/a}, ma zoppica. ¦ Ha l'aria del cattivo al terzo atto: quello che sta per perdere.",
+    "{A} prova a sembrare minaccios{A:o/a}, ma zoppica. ¦ Ha l'aria {A:del cattivo/della cattiva} al terzo atto: {A:quello/quella} che sta per perdere.",
     "{A} fa tre respiri profondi per calmare il dolore. ¦ Al terzo scopre che anche respirare fa male: ottimo, un'altra cosa da evitare.",
     "{A} racconta a se stess{A:o/a} che i veri eroi si rialzano. ¦ Intanto, per sicurezza, resta a sedere.",
-    "{A} canta per distrarsi dal dolore. ¦ Ricorda solo il ritornello: lo ripete finché il dolore chiede di cambiare disco.",
+    "{A} canta per distrarsi dal dolore.",
     "{A} si trascina in un angolo e lo elegge ufficio. ¦ Orari di ricevimento: mai. L'unico cliente è il dolore.",
     "{A} si ripete che un po' di dolore tiene svegli. ¦ È vero, e infatti non si addormenta, nemmeno volendo.",
     "{A} fa la lista dei guai: ferita, sfidanti, Arena. ¦ La ferita almeno è già arrivata."
@@ -1402,7 +1401,7 @@ window.SG_ARENA_FRASI = {
   "colore|t=notte": [
     "{A} prova a contare le pecore. ¦ Ma ogni pecora ha la faccia di uno sfidante. Niente sonno stanotte.",
     "{A} dà un nome a ogni stella che riesce a vedere. ¦ Alla settima ha finito la fantasia e comincia con i nomi dei cugini.",
-    "La luna sembra puntare proprio {A}. ¦ Per non sembrare scortese, ricambia con un cenno della mano.",
+    "La luna sembra puntare proprio {A}. ¦ Per non sembrare scortese, {A} ricambia con un cenno della mano.",
     "{A} cerca di capire quale ombra è la sua. ¦ Dopo un po' si accorge di averne due e decide di non indagare.",
     "{A} sente un fruscio nel buio e decide che è un gufo. ¦ Non controlla: ai gufi si dà fiducia.",
     "{A} si addormenta in piedi e si sveglia di scatto. ¦ Dura un secondo. Giura di non aver mai chiuso gli occhi.",
@@ -1424,7 +1423,7 @@ window.SG_ARENA_FRASI = {
   "cura": [
     "{A} apre il kit medico e si cura. ¦ Con la serietà di un primario: quel kit vale più di un'alleanza.",
     "{A} si cura con bende e disinfettante. ¦ Poi fa un inchino: il pubblico non sa se applaudire o scommettere sul prossimo guaio.",
-    "{A} si cura da sol{A:o/a} e si guarda le mani, soddisfatt{A:o/a}. ¦ Medico, paziente e unico a congratularsi.",
+    "{A} si cura da sol{A:o/a} e si guarda le mani, soddisfatt{A:o/a}. ¦ Medico, paziente e {A:unico/unica} a congratularsi.",
     "{A} si medica in fretta col kit. ¦ Meglio finire prima che qualcuno si chieda dove l'ha trovato.",
     "{A} si fascia come una mummia. ¦ Poi si accorge di aver fasciato un braccio che non ne aveva bisogno. Pazienza.",
     "{A} usa il kit medico e si sente invincibile. ¦ Il kit è fatto di garze, non di magia: il pubblico sorride.",
@@ -1433,7 +1432,7 @@ window.SG_ARENA_FRASI = {
     "{A} si cura col kit medico e il dolore sparisce. ¦ Restano gli altri sfidanti, che di solito il dolore lo portano loro.",
     "{A} si cura da capo a piedi. ¦ Finisce per sembrare una statua di bende, ma sta benissimo.",
     "{A} si cura col kit medico e torna in forma. ¦ Gli altri sfidanti, ancora ammaccati, {A:lo/la} trovano molto antipatic{A:o/a}.",
-    "{A} sbaglia due volte la fasciatura e azzecca la terza. ¦ Il kit medico ne esce più provato del paziente.",
+    "{A} sbaglia due volte la fasciatura e azzecca la terza. ¦ Il kit medico ne esce più provato {A:del/della} paziente.",
     "{A} si fascia con ordine maniacale e ammira il lavoro. ¦ Per fortuna gli altri sfidanti guardano altro.",
     "{A} si cura col kit medico e fischietta. ¦ Meglio abbassare la voce: stare bene è il modo più rapido per essere bersaglio.",
     "{A} mette in ordine bende e disinfettante e si cura. ¦ Ci sono sfidanti ovunque, ma l'ordine prima di tutto.",
@@ -1455,7 +1454,7 @@ window.SG_ARENA_FRASI = {
     "{V} è fuori, {A} resta in gioco. ¦ Hanno fatto tanta strada per arrivare qui: solo {A} ne farà ancora un po'.",
     "Terzo affondo di {A} {col_o}: {V} è fuori. ¦ Un affondo, una parata, un altro affondo: il terzo è quello buono.",
     "{A} {col_o} ha la meglio: {V} è fuori. ¦ La campana suona sul destino di {V}, e l'Arena ha il suo nome.",
-    "{A} risponde {col_o} a {V}: è fuori. ¦ {V} sfida {A} sul serio, e {A} risponde con ancora più serietà.",
+    "{A} colpisce {V} {col_o}: {V} è fuori. ¦ {V} sfida {A} sul serio, e {A} risponde con ancora più serietà.",
     "Un colpo di {A} {col_o} e {V} è fuori. ¦ Dopo giorni di fughe e di fame, il duello è un lampo.",
     "{A} gira e {V} cade: fuori dal duello. ¦ {A} salta, {V} para: il duello finale è una danza, e balla meglio {A}.",
     "{A} elimina {V} con un ultimo gesto {col_o}. ¦ {V} chiede un attimo di pausa. E poi tutto tace."
@@ -1467,11 +1466,11 @@ window.SG_ARENA_FRASI = {
   ],
   "duello|o=ascia": [
     "{A} alza l'ascia e {V} è fuori dal gioco. ¦ {V} alza le mani, l'ascia vince.",
-    "{V} schiva l'ascia di {A}, ma è fuori. ¦ Con un saltello elegante. L'ascia non giudica lo stile.",
+    "{V} schiva l'ascia di {A} una volta sola: è fuori. ¦ Con un saltello elegante. L'ascia non giudica lo stile.",
     "L'ascia di {A} chiude il duello e {V} se ne va. ¦ Più pesante di qualunque discorso."
   ],
   "duello|o=coltello": [
-    "Il coltello di {A} basta: {V} è fuori. ¦ È corto, e il Forziere ha un solo nome da ricordare.",
+    "Il coltello di {A} basta: {V} è fuori.",
     "{A} avanza col coltello e {V} è fuori. ¦ {V} indietreggia. Conta i passi, perché sono gli ultimi.",
     "Col coltello {A} chiude il duello: {V} è fuori. ¦ Nessun fendente scenografico: lo usa come si usa un coltello vero."
   ],
@@ -1481,31 +1480,31 @@ window.SG_ARENA_FRASI = {
     "{A} con la lancia, un solo affondo: {V} è fuori. ¦ {V} ha solo le buone intenzioni."
   ],
   "duello|o=mani": [
-    "{A} mette {V} in ginocchio a mani nude: è fuori. ¦ La dignità aveva già lasciato {V:lo/la} prima.",
+    "{A} mette {V} in ginocchio a mani nude: è fuori. ¦ La dignità {V:lo/la} aveva già lasciat{V:o/a} prima.",
     "{A} e {V} si prendono a pugni: {V} è fuori. ¦ Finché hanno fiato. {A} ne ha un pugno in più, {V} uno in meno.",
     "{A} vince a mani nude: {V} è fuori. ¦ Col gancio migliore. {V} lo scopre con la faccia."
   ],
   "duello|o=pistola": [
     "{A} ha la pistola: uno sparo e {V} è fuori. ¦ {V} aveva preparato un discorso.",
     "{A} ha la pistola e {V} no: {V} è fuori. ¦ La matematica dell'Arena è semplice.",
-    "Un colpo di pistola di {A} e {V} è fuori. ¦ Rimette il silenzio nel Forziere."
+    "Un colpo di pistola di {A} e {V} è fuori. ¦ Nel Forziere torna il silenzio."
   ],
   "duello|tono=crudo": [
     "{A} uccide {V} {col_o} al Forziere. ¦ L'ultima goccia di sangue che serviva a stabilire chi vince.",
     "{V} cade, {A} resta in piedi tra le casse vuote. ¦ Nessuna pietà nell'ultimo duello.",
     "{V} muore sotto il colpo di {A} {col_o}. ¦ Davanti a tutti: non resta nessun altro da affrontare.",
-    "{A} colpisce {col_o}: {V} si spegne. ¦ Con l'ultima forza che ha. Il silenzio inghiotte l'Arena.",
+    "{A} colpisce {col_o}: {V} si spegne. ¦ {A} ci ha messo l'ultima forza che ha. Il silenzio inghiotte l'Arena.",
     "{V} muore: l'ultimo respiro è per {A}. ¦ {A} è {A:il suo avversario e il suo vincitore/la sua avversaria e la sua vincitrice}.",
     "{A} chiude il discorso {col_o}: {V} cade. ¦ Non c'è più nessun altro da battere.",
-    "{A} finisce {V} {col_o}. ¦ L'ultimo morto dell'Arena fa meno rumore del primo.",
-    "{A} uccide {V} {col_o}, tra le casse. ¦ Muore dove tutto è iniziato, ai piedi delle casse.",
+    "{A} finisce {V} {col_o}. ¦ {V:L'ultimo morto/L'ultima morta} dell'Arena fa meno rumore del primo.",
+    "{A} uccide {V} {col_o}. ¦ {V} muore dove tutto è iniziato, ai piedi delle casse.",
     "{A} {V:lo/la} uccide {col_o} in fretta. ¦ Il duello finisce male per {V} e l'Arena trattiene un solo respiro.",
     "{V} resta a terra, {A} resta in piedi. ¦ Sangue sulla polvere del Forziere, e basta così."
   ],
   "duello|tono=leggero": [
     "{A} {col_o} manda {V} a rotolare fuori. ¦ Giù dalle casse del Forziere, con un tuffo e un gran «uff».",
     "{A} vince: {V} è fuori, sedut{V:o/a} in una cassa. ¦ Duello all'ultimo fiato, e {A} alza le braccia al cielo.",
-    "{A} {col_o} dà la spinta: {V} è fuori. ¦ {V} si impiglia nei propri lacci. {A} ha vinto, si diceva, con classe.",
+    "{A} {col_o} dà la spinta: {V} è fuori. ¦ {V} si impiglia nei propri lacci. {A} ha vinto, si direbbe, con classe.",
     "{A} {V:lo/la} manda fuori con un colpetto. ¦ {V} scivola su una buccia: il duello finale finisce con una risata.",
     "{A} fa una finta, {V} guarda in alto: fuori gioco. ¦ La trappola più vecchia del mondo, con un bernoccolo.",
     "{V} dice a {A} «hai vinto» ed è fuori. ¦ {A} sorride, un po' imbarazzat{A:o/a}. Applausi."
@@ -1519,16 +1518,16 @@ window.SG_ARENA_FRASI = {
     "{A} guarda {il_p}, poi scappa {in_p2}. ¦ Un'ultima volta. Nessun rimpianto, solo fiatone.",
     "{A} corre {da_p} verso {il_p2} e ce la fa. ¦ Per un pelo, e se ne accorge solo dopo.",
     "{A} scappa senza una meta e finisce {in_p2}. ¦ Sa solo da dove deve andare via. Va benissimo.",
-    "{A} arriva {in_p2} sfinit{A:o/a}, trascinando tutto. ¦ Trascina quello che riesce. L'Arena è più piccola, ma {A} c'è ancora.",
+    "{A} arriva {in_p2} sfinit{A:o/a}. ¦ Trascina quello che riesce. L'Arena è più piccola, ma {A} c'è ancora.",
     "Fuga perfetta: {A} lascia {il_p} e arriva {in_p2}. ¦ Senza un graffio, come se fosse una passeggiata. Quasi."
   ],
   "fuga|tipo=eruzione": [
-    "{A} scatta {da_p} e arriva {in_p2}. ¦ Una bomba di lava passa a un palmo: non guarda più in alto.",
+    "{A} scatta {da_p} e arriva {in_p2}. ¦ Una bomba di lava {A:gli/le} passa a un palmo: meglio non guardare più in alto.",
     "La lava si prende {il_p}: {A} arriva {in_p2}. ¦ Prende le gambe in spalla, con la cenere nei capelli come ricordino.",
     "{A} corre via {da_p}, dritt{A:o/a} {in_p2}. ¦ Prende l'avviso sul serio. Gli altri aspettano la seconda puntata.",
     "{A} salta tra le pietre e arriva {in_p2}. ¦ Lascia {il_p} con le suole che fumano.",
     "{A} batte la lava in corsa e si salva {in_p2}. ¦ Per una volta più veloce: via {da_p}.",
-    "{A} esita davanti alla lava, poi corre {in_p2}. ¦ Capisce che il secondo costa caro."
+    "{A} esita davanti alla lava, poi corre {in_p2}. ¦ Capisce che ogni secondo costa caro."
   ],
   "fuga|tipo=frana": [
     "{A} corre meglio della frana e arriva {in_p2}. ¦ I sassi {A:lo/la} inseguono con impegno e restano a litigare tra loro.",
@@ -1540,8 +1539,8 @@ window.SG_ARENA_FRASI = {
   ],
   "fuga|tipo=mare": [
     "{A} scappa {da_p} e trova posto {in_p2}. ¦ Con l'acqua alle ginocchia. Il mare sfratta tutti senza preavviso.",
-    "{A} molla tutto {da_p} e corre {in_p2}. ¦ Ha visto il mare salire: senza voltarsi.",
-    "{A} esce {da_p} di corsa e arriva {in_p2}. ¦ Un'onda sfiora le spalle di {A}. Arriva con le scarpe zuppe.",
+    "{A} molla tutto {da_p} e corre {in_p2}. ¦ Ha visto il mare salire e non si è più voltat{A:o/a}.",
+    "{A} esce {da_p} di corsa e arriva {in_p2}. ¦ Un'onda {A:gli/le} sfiora le spalle. Risultato: scarpe zuppe.",
     "{A} lascia {il_p} e corre {in_p2}. ¦ Cercava di restare con dignità. Il mare non è d'accordo: la dignità annega.",
     "{A} scappa {da_p} verso {il_p2}. ¦ Il mare sale, {A} no.",
     "{A} arriva {in_p2} gocciolando. ¦ Come un ombrello. Doccia gratis, offerta dal mare.",
@@ -1554,10 +1553,10 @@ window.SG_ARENA_FRASI = {
     "{A} corre a occhi chiusi e arriva {in_p2}. ¦ Riapre gli occhi con tutti i polmoni ancora al loro posto.",
     "La nebbia invade {il_p}, {A} invade {il_p2}. ¦ Più veloce, insomma.",
     "{A} sguscia via {da_p} e arriva {in_p2}. ¦ Con la manica sul naso, in apnea. Record personale, nessuno ha cronometrato.",
-    "{A} lascia {il_p} e si ferma {in_p2}. ¦ Appena la nebbia si fa verde. Si ferma solo per prendere aria."
+    "{A} lascia {il_p} e si ferma {in_p2}. ¦ Se n'è andat{A:o/a} appena la nebbia si è fatta verde. Ora vuole solo prendere aria."
   ],
   "fuga|tipo=ultima": [
-    "{A} scappa {da_p} e corre verso {il_p2}. ¦ Col fuoco alle calcagna: l'Arena finisce i posti e {il_p2} è tra i pochi.",
+    "{A} scappa {da_p} e corre verso {il_p2}. ¦ Col fuoco alle calcagna: l'Arena sta finendo i posti.",
     "{A} attraversa le fiamme e si lancia {in_p2}. ¦ Lascia {il_p}. I capelli ringraziano a metà.",
     "{A} scatta {da_p} e si ferma {in_p2}. ¦ Non si volta: ha visto abbastanza film per sapere che chi si volta perde tempo.",
     "{A} scivola fuori dal fuoco e raggiunge {il_p2}. ¦ L'anello si stringe come un abbraccio di parenti. Senza salutare.",
@@ -1574,7 +1573,7 @@ window.SG_ARENA_FRASI = {
     "{A} mangia guardandosi alle spalle. ¦ Un boccone ogni dieci occhiate: un pasto così dura quanto un'alleanza.",
     "{A} mangia un morso dopo l'altro e ha la pancia piena. ¦ Un vantaggio, in un'Arena con le dispense vuote.",
     "{A} mangia come se il cibo potesse scappare. ¦ In effetti, qui scappa tutto.",
-    "{A} divide la razione in tre pasti. ¦ Il primo è già finito prima che finisca di dividerla.",
+    "{A} divide la razione in tre pasti. ¦ Il primo sparisce prima che finisca di dividerla.",
     "{A} assapora ogni briciola. ¦ In un'Arena a stomaco vuoto, la cosa più cattiva è mangiare con gusto.",
     "{A} si siede su un sasso per mangiare. ¦ Il sasso fa da sedia, il pericolo da cameriere."
   ],
@@ -1657,7 +1656,6 @@ window.SG_ARENA_FRASI = {
     "{A} si nasconde con cura. ¦ Come chi gioca a nascondino per un premio. Nessuno {A:lo/la} trova, per ora.",
     "{A} fa un passo indietro, uno di lato e sparisce. ¦ Se qualcuno passa, vedrà solo un posto vuoto.",
     "{A} si acquatta e trattiene il respiro. ¦ Il piano è semplice: restare fermi più a lungo degli altri.",
-    "{A} trova il nascondiglio perfetto. ¦ Il dubbio è che l'abbiano pensato anche gli altri sfidanti.",
     "{A} resta immobile come un sasso. ¦ I sassi hanno un vantaggio: nessuno chiede loro dove sono le provviste.",
     "{A} si fa piccol{A:o/a} piccol{A:o/a} in un angolo. ¦ E spera che il mondo si dimentichi di {A:lui/lei}.",
     "{A} si nasconde dietro un riparo di fortuna. ¦ Si convince di essere invisibile. Funziona, per ora.",
@@ -1678,7 +1676,7 @@ window.SG_ARENA_FRASI = {
     "Nelle Grotte {A} si appiattisce contro la parete. ¦ E diventa parte della roccia."
   ],
   "nascondi|p=palude": [
-    "{A} si nasconde tra le canne della Palude. ¦ Pur di non farsi trovare, accetta di puzzare di palude fino alla fine.",
+    "{A} si nasconde tra le canne della Palude. ¦ Pur di non farsi trovare, accetta di puzzare di fango fino alla fine.",
     "{A} si infila nelle canne della Palude. ¦ Naso appena fuori dall'acqua. Che schifo, che sicurezza.",
     "{A} si fa invisibile tra fango e canne nella Palude. ¦ Qualcosa sfiora la gamba di {A}: meglio non guardare."
   ],
@@ -1705,7 +1703,7 @@ window.SG_ARENA_FRASI = {
   "natura|causa=fame|e=ferisce": [
     "{A} non mangia da giorni e trema, ma resta in gara. ¦ Lo stomaco fa un rumore da bestia.",
     "La fame piega {A}, che si siede e mastica aria. ¦ Vede puntini e il mondo ondeggia, ma ci si accontenta.",
-    "{A} ha la pancia vuota e parla con un fungo. ¦ È indeciso se mangiarlo o chiedere consiglio.",
+    "{A} ha la pancia vuota e parla con un fungo. ¦ È indecis{A:o/a} se mangiarlo o chiedere consiglio.",
     "Lo stomaco di {A} si stringe in una morsa. ¦ Per un po' riesce solo a camminare piegato, come un punto interrogativo.",
     "La fame rende {A} debole e un po' cattiv{A:o/a}. ¦ Fissa un sasso come se fosse un panino.",
     "{A} ha le ginocchia molli per la fame e si ferma. ¦ Per un po' non è una persona raccomandabile.",
@@ -1717,10 +1715,10 @@ window.SG_ARENA_FRASI = {
     "Troppi giorni a stomaco vuoto: {A} è fuori.",
     "Il corpo di {A} dice basta: è fuori dalla gara. ¦ Aveva ancora un'idea di pranzo in testa.",
     "{A} perde contro la fame: è fuori gioco. ¦ È stata l'avversaria più testarda: nessuna lotta, solo l'ultimo passo.",
-    "Senza energie, {A} cade sull'erba ed è fuori. ¦ Il pubblico trattiene il fiato, poi è tutto finito."
+    "Senza energie, {A} cade a terra ed è fuori. ¦ Il pubblico trattiene il fiato, poi è tutto finito."
   ],
   "natura|causa=freddo|e=ferisce": [
-    "Il gelo arriva fino alle ossa di {A}, che resta in gara. ¦ Scricchiolano a ogni passo, con il fascino di una porta.",
+    "Il gelo arriva fino alle ossa di {A}, che resta in gara. ¦ Ora le ossa scricchiolano a ogni passo, con il fascino di una porta.",
     "{A} trema a intervalli regolari. ¦ Come un telefono in vibrazione. Nessuno risponde, ma la chiamata continua.",
     "{A} si raggomitola per conservare il calore. ¦ Il calore, ormai, vive altrove e non ha lasciato l'indirizzo.",
     "{A} infila le mani sotto le ascelle per scaldarle. ¦ Le ascelle, gelate, non sono state consultate.",
@@ -1778,7 +1776,7 @@ window.SG_ARENA_FRASI = {
   ],
   "natura|causa=malattia|e=uccide": [
     "La febbre vince su {A}, che cade ed è fuori. ¦ Si abbandona tra le canne della Palude.",
-    "L'acqua torbida vince: {A} cade ed è fuori. ¦ Ha fatto il suo dovere, senza una parola.",
+    "L'acqua torbida vince: {A} cade ed è fuori. ¦ La Palude ha fatto il suo dovere, senza una parola.",
     "{A} cede alla malattia ed è fuori. ¦ Esce dalla gara in silenzio, dopo aver resistito ancora un po'.",
     "La Palude si prende {A}: febbre ed eliminat{A:o/a}.",
     "L'acqua stagnante vince: {A} cede ed è fuori. ¦ Il male arriva fino in fondo, tra le canne."
@@ -1789,7 +1787,7 @@ window.SG_ARENA_FRASI = {
     "{A} per la sete vede doppio: sassi, problemi, sfidanti. ¦ Tutto raddoppiato, tranne l'acqua.",
     "La sete piega {A} in due. ¦ Per distrarsi, {A} elenca i fiumi che conosce. Ne conosce quattro.",
     "{A} prova a sorridere con le labbra secche. ¦ Mezzo sorriso: il massimo che la sete concede.",
-    "A {A} gira il mondo intorno e si siede ad aspettare. ¦ Il mondo non collabora. Come l'acqua.",
+    "A {A} gira la testa: si siede ad aspettare. ¦ Il mondo non collabora. Come l'acqua.",
     "{A} ha la bocca secca e prova a deglutire. ¦ Ottiene solo un rumore triste.",
     "La sete martella la testa di {A}. ¦ È l'unica compagnia che non {A:lo/la} abbandona.",
     "{A} cammina a zig-zag per la sete. ¦ Non è tattica, è che le gambe hanno smesso di fidarsi della testa.",
@@ -1853,13 +1851,13 @@ window.SG_ARENA_FRASI = {
     "Il Ponte crolla per {A}: {caduti} esce dai giochi. ¦ {A} guarda giù e pensa che tagliare costa meno che combattere.",
     "{A} taglia, il Ponte cede, {caduti} cade. ¦ Il Ponte non c'è più e l'Arena è un po' più piccola.",
     "{A} taglia le corde e {caduti} cade nel vuoto: fuori. ¦ Un attraversamento a senso unico.",
-    "{A} taglia e il Ponte porta via {caduti}: fuori. ¦ {A} sorride e taglia."
+    "{A} taglia e il Ponte porta via {caduti}: fuori. ¦ {A} sorride e se ne va."
   ],
   "ponte|n=2+": [
     "{A} taglia: {caduti} precipitano, eliminat{caduti:i/e}. ¦ Un colpo solo, un bel pasticcio.",
     "{A} spezza il Ponte e {caduti} cadono nel burrone. ¦ Giù insieme: il volo è lungo e senza applausi.",
-    "{A} coglie {gruppo}: {caduti} cadono giù. ¦ Sul Ponte: chi può si aggrappa alle corde.",
-    "{A} taglia il Ponte e {caduti} cadono nel burrone. ¦ Il burrone ha fatto il resto.",
+    "{A} taglia il Ponte: {caduti} cadono giù. ¦ Chi può si aggrappa alle corde.",
+    "{A} taglia il Ponte e {caduti} cadono nel burrone. ¦ La gravità ha fatto il resto.",
     "{A} taglia e il Ponte crolla: {caduti} fuori gioco. ¦ Un solo taglio, e il Ponte non esiste più.",
     "{A} spezza il Ponte: {caduti} precipitano. ¦ Non ce la fanno: un volo senza ritorno."
   ],
@@ -1907,7 +1905,7 @@ window.SG_ARENA_FRASI = {
   "regalo|o=cibo": [
     "{D} manda del cibo e perfino un dolce a {A}. ¦ Perché affronti l'Arena con la glicemia a posto.",
     "{D} manda del cibo e lo stomaco di {A} applaude. ¦ È l'unico pubblico che non ha mai tradito.",
-    "Il cibo di {D} arriva ancora tiepido a {A}. ¦ Si chiede chi l'abbia cucinato dentro un paracadute, poi smette.",
+    "Il cibo di {D} arriva ancora tiepido a {A}. ¦ {A} si chiede chi l'abbia cucinato dentro un paracadute, poi smette.",
     "{D} spedisce cibo da campioni a {A}. ¦ Per ora l'unica cosa da campioni in questa storia.",
     "{A} trova del cibo di {D}: «mangia tutto». ¦ Una raccomandazione da genitore.",
     "Del cibo col tovagliolino arriva a {A} da {D}. ¦ {D} sa come si trattano gli ospiti.",
@@ -1920,13 +1918,13 @@ window.SG_ARENA_FRASI = {
     "{D} manda un coltello a {A}: «ti servirà». ¦ {A} spera di no, ma il coltello ne è certo.",
     "{D} manda un coltello e {A} lo prende al volo. ¦ Dice «lo sapevo» a nessuno in particolare.",
     "Il pacco di {D} contiene un coltello, per {A}. ¦ Nessun biglietto, nessun fiocco: solo un messaggio chiaro.",
-    "Il coltello di {D} scende: {A} lo raccoglie. ¦ Col paracadute, con l'educazione di chi non vuole sembrare contento.",
+    "Il coltello di {D} scende: {A} lo raccoglie. ¦ Con l'educazione di chi non vuole sembrare contento.",
     "{A} apre il paracadute: dentro un coltello di {D}. ¦ E una nota: «non farlo cadere».",
     "Un coltello di {D} atterra a un passo da {A}. ¦ Lo raccoglie con la cura di chi sa dove andrà a finire.",
     "{D} manda un coltello a {A}. ¦ I fiori erano finiti.",
-    "{D} manda un coltello col nastrino: lo trova {A}. ¦ Sul manico: non si sa chi dei due abbia più fantasia.",
+    "{D} manda un coltello col nastrino: lo trova {A}. ¦ Il nastrino è sul manico: non si sa chi dei due abbia più fantasia.",
     "Sul coltello, a penna: «da {D}». Lo trova {A}. ¦ Se {A} lo perde, almeno chi lo trova sa a chi riportarlo.",
-    "Il coltello di {D} cade nell'erba e {A} lo afferra. ¦ Un tonfo gentile: ora si sente un po' più tranquill{A:o/a}."
+    "Il coltello di {D} cade a terra e {A} lo afferra. ¦ Un tonfo gentile: ora si sente un po' più tranquill{A:o/a}."
   ],
   "regalo|o=corda": [
     "{A} riceve una corda robusta dal cielo, da {D}. ¦ {D} ha pensato a tutto: nodi inclusi.",
@@ -1947,7 +1945,6 @@ window.SG_ARENA_FRASI = {
     "{D} manda a {A} un kit medico. ¦ Nessuna richiesta, nessuna ricevuta, solo un forte sospetto di pessimismo.",
     "Kit medico per {A}: biglietto di {D}, «resisti». ¦ «Ho puntato su di te»: più che un augurio, una scommessa.",
     "{D} manda un kit medico a {A}: garze e cerotti. ¦ E la certezza che {A:gli/le} serviranno.",
-    "{D} manda un kit medico, {A} lo accoglie con gioia. ¦ Come si accoglie una vecchia amicizia: un po' di cura fa bene.",
     "{D} manda un kit medico a {A}: non ferma gli altri. ¦ È il tifo di chi non sa menare.",
     "Un kit medico per {A}, firmato {D}. ¦ Gentile, certo, ma anche una previsione: {D} sa come vanno queste cose.",
     "Dal cielo un kit medico di {D}: {A} ringrazia. ¦ Intanto si chiede: che cosa sa {D} che io non so?"
@@ -1971,7 +1968,7 @@ window.SG_ARENA_FRASI = {
     "Una tagliola scende lenta per {A}, da parte di {D}. ¦ L'unico regalo che morde prima di essere scartato.",
     "{A} apre il paracadute di {D} e trova una tagliola. ¦ «Attenzione alle dita», dice il biglietto.",
     "Per {A} arriva una tagliola: il mittente è {D}. ¦ Che certo non pensava a un compleanno.",
-    "{A} gira la tagliola di {D}: cerca le istruzioni. ¦ L'unica istruzione: attenti alle dita.",
+    "{A} gira la tagliola di {D}: cerca le istruzioni.",
     "Una tagliola atterra vicino a {A}: la manda {D}. ¦ Non si vede, ma si sente.",
     "Il pubblico ricorda {A}: tagliola firmata {D}. ¦ Sulla scatola, un morso disegnato.",
     "{D} manda una tagliola e {A} la raccoglie piano. ¦ Come chi sa che anche i regali mordono."
@@ -1998,7 +1995,7 @@ window.SG_ARENA_FRASI = {
   "riparo|p=grotte": [
     "Nelle Grotte {A} si ricava un angolo asciutto. ¦ Lo chiude con sassi: una stanza tutta per sé, senza luce.",
     "{A} costruisce un riparo in fondo a una grotta. ¦ Pietre impilate e un telo. Fa un po' paura, ma è suo.",
-    "{A} spazza un angolo delle Grotte e lo chiama casa. ¦ Padrone e inquilino insieme: il mutuo dura quanto la partita."
+    "{A} spazza un angolo delle Grotte e lo chiama casa. ¦ {A:Padrone e inquilino/Padrona e inquilina} insieme: il mutuo dura quanto la partita."
   ],
   "riparo|p=relitto": [
     "{A} sistema un angolo del Relitto con assi e vele. ¦ Una cabina tutta sua, con vista sulla sabbia.",
@@ -2034,7 +2031,7 @@ window.SG_ARENA_FRASI = {
     "{V} lascia {il_o} incustodit{o:o/a}: {A} {o:lo/la} prende. ¦ Sbaglio fatale: {A} se ne va fischiettando.",
     "{A} sfiora {V} e se ne va con {il_o}. ¦ Come un'ombra. L'unica prova del furto è un leggero profumo di sfacciataggine.",
     "{V} guarda un rumore e {A} sfila {il_o}. ¦ Approfitta della distrazione e scompare tra le pieghe dell'Arena.",
-    "{A} alleggerisce {V} di {il_o}. ¦ Mossa da borseggiatore esperto: la vittima non sente neanche un brivido.",
+    "{A} porta via {il_o} a {V}. ¦ Mossa da borseggiatore esperto: la vittima non sente neanche un brivido.",
     "{A} chiacchiera con {V} e ruba {il_o}. ¦ Si alza con {il_o} in tasca. Educatissim{A:o/a}.",
     "{V} si sposta e {A} afferra {il_o}. ¦ Si chiama tempismo.",
     "{V} russa piano e {A} {V:gli/le} ruba {il_o}. ¦ Il sonno di {V} resta indisturbato.",
@@ -2045,7 +2042,7 @@ window.SG_ARENA_FRASI = {
   "ruba|o=arco": [
     "{A} soffia via l'arco dalle mani distratte di {V}. ¦ Un furto che sembra una magia.",
     "{A} allunga la mano e si prende l'arco di {V}. ¦ {V} non protesta: nessuno {V:gli/le} ha detto niente.",
-    "{V} posa l'arco e {A} lo prende. ¦ Per grattarsi il naso. Errore che costa caro: {A} è già lì."
+    "{V} posa l'arco e {A} lo prende. ¦ {V} voleva solo grattarsi il naso. Errore che costa caro: {A} è già lì."
   ],
   "ruba|o=ascia": [
     "{A} porta via l'ascia di {V} con due dita. ¦ Peso piuma: chi ne farà le spese lo scopre dopo.",
@@ -2063,7 +2060,7 @@ window.SG_ARENA_FRASI = {
     "{A} porta via il cibo di {V} senza far rumore. ¦ A {V} resta la parte migliore: l'immaginazione."
   ],
   "ruba|o=coltello": [
-    "{A} sfila il coltello di {V} senza un tintinnio. ¦ Peccato per il pubblico: l'ha visto tutto, {V} no.",
+    "{A} sfila il coltello di {V} senza un tintinnio. ¦ Peccato per {V}: il pubblico ha visto tutto, {V} no.",
     "Il coltello di {V} sparisce: l'ha preso {A}. ¦ Sotto la giacca: il trucco è vecchio, ma {V} non l'aveva mai visto.",
     "{A} prende il coltello di {V}, che guarda altrove. ¦ Guardare altrove, in Arena, è un lusso: costa un coltello."
   ],
@@ -2158,7 +2155,7 @@ window.SG_ARENA_FRASI = {
     "Boato dal Vulcano e lava ovunque. ¦ Se cercavi un posto tranquillo per una passeggiata, quel posto non esiste più.",
     "Cenere dal cielo e lava dai fianchi del Vulcano. ¦ Chiuso per eruzione. Orari di riapertura non pervenuti.",
     "Il Vulcano perde la pazienza e la lava scende. ¦ Le pietre calde, ora, sono semplicemente troppo calde.",
-    "Il Vulcano erutta e appende un cartello: «chiuso per lava». ¦ Riapre quando avrà finito di essere un vulcano.",
+    "Il Vulcano erutta e appende un cartello: «chiuso per lava».",
     "Il Vulcano esplode e la lava chiude il suo versante. ¦ Ha avuto un'idea geniale.",
     "Il terreno trema e il Vulcano tossisce fuoco. ¦ Le rocce bollenti, ora, sono lava: hanno fatto carriera.",
     "Boom: il Vulcano esplode e l'Arena ha un posto in meno. ¦ Si sveglia male e cancella se stesso.",
@@ -2234,7 +2231,7 @@ window.SG_ARENA_FRASI = {
     "{A} guarda esplodere il Vulcano: la lava {A:lo/la} elimina. ¦ Con curiosità scientifica.",
     "Una pioggia di cenere ricopre {A}: fuori dai giochi. ¦ Non fa in tempo a scappare. La sua corsa finisce qui.",
     "{A} sceglie la roccia sbagliata per ripararsi: è fuori. ¦ La lava ha altre idee.",
-    "Il Vulcano chiede il bis: {A} è fuori. ¦ Prende anche {A}, rimast{A:o/a} indietro di un passo.",
+    "Il Vulcano chiede il bis: {A} è fuori. ¦ Si prende anche chi era rimasto un passo indietro.",
     "{A} è eliminat{A:o/a} dalla lava. ¦ La lava non guarda in faccia nessuno.",
     "{A} salta su una pietra calda: fuori gioco. ¦ Un ultimo salto: atterra dall'altra parte del mondo.",
     "Troppo caldo per {A}: la lava {A:lo/la} porta fuori.",
@@ -2247,13 +2244,13 @@ window.SG_ARENA_FRASI = {
   ],
   "stretta|tipo=frana": [
     "Un masso grande come una porta ferma {A}: fuori. ¦ A metà strada, la sua partita finisce qui.",
-    "La frana ha il passo più lungo: {A} è eliminat{A:o/a}. ¦ Confidava nel passo veloce.",
+    "La frana ha il passo più lungo: {A} è eliminat{A:o/a}. ¦ Confidava nelle sue gambe.",
     "La frana prende {A}: la corsa è finita. ¦ Sassi, neve e un po' di sfortuna.",
     "{A} è sotto la montagna: fuori gioco. ¦ Nel punto sbagliato al momento sbagliato.",
     "La Vetta cede: {A} è fuori con tutta la polvere. ¦ L'Arena applaude in silenzio.",
     "{A} si ripara dietro un sasso ed esce di scena. ¦ Ma la frana ne ha portati altri mille.",
     "Un boato, una nuvola di polvere: {A} è fuori. ¦ Sul sentiero non c'è più traccia.",
-    "{A} scivola insieme alla frana, fuori dalla partita. ¦ La montagna scivola."
+    "{A} scivola insieme alla frana, fuori dalla partita. ¦ In buona compagnia: mezza montagna."
   ],
   "stretta|tipo=frana|tono=crudo": [
     "La frana travolge {A}: non si rialza. ¦ Schiacciat{A:o/a} sotto i massi.",
@@ -2262,7 +2259,7 @@ window.SG_ARENA_FRASI = {
   ],
   "stretta|tipo=mare": [
     "{A} guarda l'onda arrivare e il mare {A:lo/la} porta fuori. ¦ Decide che c'è tempo. Non c'era.",
-    "Un'onda più grande delle altre prende {A}: fuori gioco. ¦ Come si prende un cappello dal vento.",
+    "Un'onda più grande delle altre prende {A}: fuori gioco. ¦ Come fa il vento con un cappello.",
     "Il mare vince ai punti: {A} è fuori dai giochi. ¦ Con un po' di sale tra i capelli.",
     "Il mare sale più in fretta delle gambe di {A}: fuori. ¦ L'acqua {A:gli/le} fa compagnia.",
     "{A} si volta ad ammirare l'onda: fuori dai giochi. ¦ L'onda ricambia l'interesse.",
@@ -2275,7 +2272,7 @@ window.SG_ARENA_FRASI = {
   "stretta|tipo=mare|tono=crudo": [
     "Il mare sorprende {A} e {A:lo/la} trascina sotto. ¦ Non risale più.",
     "L'onda travolge {A}, la corrente fa il resto. ¦ La sua partita è chiusa.",
-    "{A} affoga tra le onde. ¦ Il mare è uscito vincitore, e una sfida in meno."
+    "{A} affoga tra le onde. ¦ Il mare è uscito vincitore: {A:uno sfidante/una sfidante} in meno."
   ],
   "stretta|tipo=nebbia": [
     "{A} respira la nebbia: tosse, vertigini, fuori gioco. ¦ Nel posto giusto al momento sbagliato.",
@@ -2290,7 +2287,7 @@ window.SG_ARENA_FRASI = {
   "stretta|tipo=nebbia|tono=crudo": [
     "La nebbia soffoca {A}: non si muove più.",
     "Il gas velenoso raggiunge {A}: un respiro e muore.",
-    "{A} inala veleno e crolla. ¦ La nebbia {A:lo/la} chiude per sempre."
+    "{A} inala veleno e crolla. ¦ La nebbia si chiude, per sempre."
   ],
   "stretta|tipo=ultima": [
     "L'anello di fuoco elimina {A}. ¦ Si chiude con {A} dalla parte sbagliata.",
@@ -2298,7 +2295,7 @@ window.SG_ARENA_FRASI = {
     "Una parete di fuoco ferma {A}: fuori dai giochi. ¦ Il Forziere era così vicino.",
     "{A} corre verso il Forziere: il fuoco {A:lo/la} elimina.",
     "Il cerchio di fuoco si stringe e {A} è fuori. ¦ Fuori dal cerchio buono. Sipario.",
-    "{A} era a tre passi dal Forziere: fuori dai giochi. ¦ Aveva quasi fatto: le fiamme ne avevano di più.",
+    "{A} era a tre passi dal Forziere: fuori dai giochi. ¦ Aveva quasi finito: le fiamme avevano più fretta.",
     "Troppo tardi per {A}: fuori dai giochi. ¦ L'anello di fuoco passa e cancella ogni speranza.",
     "{A} si ferma un attimo: il fuoco {A:lo/la} elimina. ¦ L'attimo era uno di troppo."
   ],
@@ -2308,19 +2305,19 @@ window.SG_ARENA_FRASI = {
     "{A} cade nel fuoco e non si rialza."
   ],
   "tradisce|e=ferisce": [
-    "{A} tradisce e ferisce {V}, che scappa. ¦ {V} scappa via, tradit{V:o/a} e incredul{V:o/a}.",
-    "{A} colpisce {V} alle spalle: fugge ferit{V:o/a}. ¦ Dopo {durata} insieme, ma ancora in partita.",
+    "{A} tradisce e ferisce {V}, che scappa. ¦ {V} se ne va tradit{V:o/a} e incredul{V:o/a}.",
+    "{V} fugge ferit{V:o/a}: {A} colpisce alle spalle. ¦ Dopo {durata} insieme, ma ancora in partita.",
     "{A} tradisce {V}, che scappa col braccio ferito. ¦ Il tradimento lascia il segno.",
     "{A} spezza l'alleanza: {V} zoppica via. ¦ {V} mormora qualcosa di poco gentile.",
-    "{A} colpisce {V}, che scappa ferit{V:o/a}. ¦ {V} capisce subito tutto: ora si scappa."
+    "{A} colpisce {V}, che scappa ferit{V:o/a}. ¦ {V} capisce subito tutto: meglio correre."
   ],
   "tradisce|e=respinge": [
     "{A} tradisce {V}, ma resta ferit{A:o/a}. ¦ Dopo {durata}, nel piano mancava la parte in cui va male.",
     "{A} colpisce {V} alle spalle, ma resta ferit{A:o/a}. ¦ Dopo {durata} certe mosse si riconoscono.",
-    "{V} smaschera {A}, che resta ferit{A:o/a}. ¦ Lo preparava da {durata}: ferit{A:o/a} non solo nell'orgoglio.",
-    "«Lo sapevo,» dice {V}, e {A:lo/la} lascia ferit{A:o/a} {col_o2}. ¦ Dopo {durata} di sospetti.",
+    "{V} smaschera {A}, che resta ferit{A:o/a}. ¦ {V} lo preparava da {durata}, e non fa male solo all'orgoglio.",
+    "«Lo sapevo,» dice {V}, e {A:lo/la} ferisce {col_o2}. ¦ Dopo {durata} di sospetti.",
     "{A} attacca {V} a sorpresa e resta ferit{A:o/a}. ¦ La sorpresa è tutta sua.",
-    "{V} respinge il tradimento: {A} è ferit{A:o/a}. ¦ {V} aspettava il tradimento da {durata}: puntualità reciproca.",
+    "{V} respinge il tradimento: {A} è ferit{A:o/a}. ¦ {V} {A:lo/la} aspettava al varco da {durata}: puntualità reciproca.",
     "{V} ha i riflessi pronti: {A} è ferit{A:o/a}. ¦ {A} resta lì con un sacco di silenzio.",
     "{V} para il tradimento di {A} e {A:lo/la} ferisce. ¦ Restituzione immediata, senza ricevuta.",
     "{A} attacca {V}, che sa dove far male: ferit{A:o/a}. ¦ Dopo {durata} insieme, {V} lo dimostra.",
@@ -2333,7 +2330,7 @@ window.SG_ARENA_FRASI = {
     "{A} ritira la mano ferit{A:o/a} e si allontana da {V}. ¦ Erano una coppia, e per un attimo ancora lo sono."
   ],
   "tradisce|e=ribalta": [
-    "{V} ribalta il tradimento di {A}: è fuori. ¦ {V} aspettava proprio questo. Piano buono, vittima sbagliata.",
+    "{V} ribalta il tradimento ed elimina {A}. ¦ {V} aspettava proprio questo. Piano buono, vittima sbagliata.",
     "{V} risponde {col_o2}: {A} è eliminat{A:o/a}. ¦ Il colpo alle spalle di {A} torna indietro: effetto boomerang.",
     "{V} sorprende {A}: {A:il traditore/la traditrice} è fuori. ¦ {A} credeva di sorprendere {V}.",
     "{V} risponde: {A} è fuori dai giochi. ¦ Dopo {durata} {V} sa quando {A} sta per tradirl{V:o/a}: sorride troppo.",
@@ -2343,41 +2340,41 @@ window.SG_ARENA_FRASI = {
     "{V} ferma {A}: {A} è fuori dai giochi. ¦ {A} rompe l'alleanza e {V} rompe i progetti di {A}."
   ],
   "tradisce|e=scappa": [
-    "{A} attacca {V} a tradimento: scappa illes{V:o/a}. ¦ Ha le gambe buone e lascia {A} a bocca aperta.",
+    "{V} scappa illes{V:o/a} dal tradimento di {A}. ¦ Ha le gambe buone e lascia {A} a bocca aperta.",
     "{V} sente il tradimento arrivare e scappa da {A}. ¦ {A} si ritrova sol{A:o/a}, a tradire l'aria.",
-    "{A} prova a colpire {V}, che scivola via. ¦ Dopo {durata} scivola via come un'anguilla, e la loro alleanza è finita.",
+    "{A} prova a colpire {V}, che scivola via. ¦ Dopo {durata}, un'anguilla: la loro alleanza è finita.",
     "{A} ha la meglio, ma {V} sparisce nel nulla. ¦ Il tradimento è fatto, la vittima no."
   ],
   "tradisce|e=uccide": [
     "{A} tradisce {V} {col_o}: {V} è fuori. ¦ {A} e {V} si volevano bene da {durata}. Ma l'Arena premia uno solo.",
     "{A} colpisce {V} {col_o}: è fuori. ¦ La fiducia di {V} è durata {durata}; il colpo, un secondo.",
     "{A} sistema il bavero a {V}, poi {V:lo/la} manda fuori. ¦ Alleanza di {durata}, un po' meno adesso.",
-    "{A} chiude la strada con {V}: è fuori. ¦ Strada fatta insieme per {durata}. {V} non vedrà il finale.",
+    "{A} chiude il viaggio a due: {V} è fuori. ¦ Strada fatta insieme per {durata}. {V} non vedrà il finale.",
     "{A} colpisce {V}: è fuori al primo litigio. ¦ Dopo {durata} senza un litigio, il primo è anche l'ultimo.",
     "{A} approfitta della posizione: {V} è fuori. ¦ Per {durata} {V} tiene {A} alle spalle senza pensieri.",
     "{A} rompe l'alleanza {col_o}: {V} è fuori. ¦ Durava da {durata}, record personale di {A}.",
-    "«Mi dispiace,» dice {A}: {V} è fuori {col_o}. ¦ Il dispiacere è chiaramente relativo.",
+    "«Mi dispiace,» dice {A}, ed elimina {V}. ¦ Il dispiacere è chiaramente relativo.",
     "{A} colpisce {V} {col_o} comunque: è fuori. ¦ {A} aspetta {durata} il momento giusto, poi si accorge che non esiste.",
     "{A} licenzia {V} {col_o}: è fuori. ¦ Nessun preavviso: il contratto prevedeva solo la sorpresa.",
     "{A} corregge l'errore {col_o}: {V} è fuori. ¦ Per {durata} {V} ha chiamato {A} «amic{A:o/a}».",
     "{A} elimina {V} {in_p}: è fuori. ¦ Dopo {durata}: per {A} «restare insieme» valeva solo fino a lì.",
-    "{A} risponde alla domanda di {V}: è fuori. ¦ Finiscono così {durata} insieme.",
+    "{A} risponde alla domanda di {V}: è fuori. ¦ Finisce così un'alleanza di {durata}.",
     "{A} stringe la mano a {V}, poi {V:lo/la} manda fuori. ¦ Come sempre da {durata}, ma stavolta la tiene di più, per prendere la mira."
   ],
   "tradisce|e=uccide|cp=1": [
     "{A} lascia la coppia {col_o}: {V} è fuori. ¦ La separazione è consensuale per metà: {A} ha deciso.",
-    "{A} tiene il premio {col_o}: {V} è fuori. ¦ In coppia si divide tutto, dicevano. Il premio no.",
-    "{A} manda {V} fuori {col_o}: si fidava. ¦ {V} pensava che {A} fosse l'ultima da temere. Si sbagliava.",
+    "{A} tiene il premio ed elimina {V} {col_o}. ¦ In coppia si divide tutto, dicevano. Il premio no.",
+    "{A} manda {V} fuori {col_o}: si fidava. ¦ {V} pensava che {A} fosse {A:l'ultimo/l'ultima} da temere. Si sbagliava.",
     "{A} cambia formazione: da due a uno, {V} è fuori. ¦ Dopo {durata} in coppia, un annuncio sbrigativo.",
     "Divorzio: {A} manda fuori {V:il suo compagno/la sua compagna}. ¦ Niente avvocati: il pubblico fa da testimone.",
-    "{A} manda {V} fuori {col_o}: coppia a uno. ¦ La coppia più affiatata dell'Arena.",
+    "{A} manda {V} fuori {col_o}: coppia a uno. ¦ Era la più affiatata dell'Arena.",
     "{A} {V:lo/la} sorprende {col_o}: {V} è fuori. ¦ {V} controllava ogni angolo, tranne il pericolo vero: {A:il suo compagno/la sua compagna}.",
     "{A} accelera la fine {col_o}: {V} è fuori. ¦ «Insieme fino alla fine,» dicevano {A} e {V}."
   ],
   "tradisce|e=uccide|cp=1|tono=crudo": [
     "{A} uccide {V:il suo compagno/la sua compagna} {col_o}. ¦ Dopo {durata}, un tradimento spietato.",
     "{A} abbatte {V} {col_o}: è fuori. ¦ Niente aiuto dalla coppia, stavolta.",
-    "{A} tradisce {V} {col_o}: {V} muore. ¦ {V} muore tradit{V:o/a} da {A:un compagno/una compagna} di coppia."
+    "{A} tradisce {V} {col_o}: {V} muore. ¦ Tradit{V:o/a} da {A:un compagno/una compagna} di coppia."
   ],
   "tradisce|e=uccide|dur=lunga": [
     "{A} si volta e colpisce {V} {col_o}: è fuori. ¦ Dopo {durata} insieme nessuno se l'aspettava. Un'amicizia solida, finita male.",
@@ -2389,7 +2386,7 @@ window.SG_ARENA_FRASI = {
   ],
   "tradisce|e=uccide|tono=crudo": [
     "{A} uccide {V} alle spalle {col_o}. ¦ Dopo {durata}, {V} si fida ancora una volta: l'ultima.",
-    "{A} spezza tutto {col_o}: {V} muore. ¦ {durata} insieme, e {V} ha ancora la faccia di chi non ci crede.",
+    "{A} spezza tutto {col_o}: {V} muore. ¦ Dopo {durata} insieme, {V} ha ancora la faccia di chi non ci crede.",
     "{A} uccide {V}, come si taglia un filo. ¦ {V} si fidava di {A}.",
     "{A} uccide {V}: niente «ci vediamo dopo». ¦ Dopo {durata} {V} lo diceva ancora. Previsione sbagliata.",
     "{A} colpisce {V} come previsto: {V} muore. ¦ {A} progetta il colpo da {durata}: almeno non ha dovuto improvvisare.",
@@ -2399,7 +2396,7 @@ window.SG_ARENA_FRASI = {
     "{A} scaraventa {V} fuori gioco {col_o}. ¦ {V} finisce con le gambe all'aria e un broncio enorme.",
     "{A} tradisce {V}: {V} è fuori dall'Arena. ¦ Dopo {durata}, come un tappo di spumante.",
     "«Niente di personale!» {A} manda {V} fuori. ¦ In barella, con un cerotto e un giro su sé stess{V:o/a}.",
-    "{A} risponde: {V} è fuori con un bernoccolo. ¦ {V} credeva che {durata} di amicizia contassero qualcosa."
+    "{A} risponde: {V} è fuori con un bernoccolo. ¦ {V} credeva che un'amicizia di {durata} contasse qualcosa."
   ],
   "trappola_mette": [
     "{A} nasconde la tagliola e si allontana soddisfatt{A:o/a}. ¦ Annotando mentalmente dove non andare.",
@@ -2460,18 +2457,18 @@ window.SG_ARENA_FRASI = {
     "{V} inciampa nella trappola di {A}: ferit{V:o/a}. ¦ Urla qualcosa di poco elegante e si libera con le mani sporche.",
     "{V} pesta la tagliola di {A} e si strappa via. ¦ Zoppica, furios{V:o/a}. {A} non c'è, ma la furia ha già un indirizzo.",
     "La tagliola di {A} chiude la caviglia di {V}. ¦ {V} resta in gara, ma con un piede di cattivo umore.",
-    "La tagliola di {A} morde la gamba di {V}. ¦ La apre a forza e se ne va zoppicando: la gamba è offesa, l'orgoglio pure.",
+    "La tagliola di {A} morde la gamba di {V}. ¦ {V} la apre a forza e se ne va zoppicando: la gamba è offesa, l'orgoglio pure.",
     "{V} sbaglia un passo: {A} {V:lo/la} ferisce di tagliola. ¦ Esce dalla morsa con un piede malconcio e un nuovo rispetto per il terreno.",
     "La tagliola di {A} morde il polpaccio di {V}. ¦ Dopo un po' di sforzi e di brutte parole, {V:lo/la} lascia andare.",
     "{V} cade nella trappola di {A}: gamba malconcia. ¦ Se la cava e resta in gara. L'Arena è così: il conto lo presenta a rate.",
-    "La tagliola di {A} prende {V}, ferit{V:o/a}. ¦ {A} avrebbe pagato per vedere la scena. Si libera con un sibilo.",
+    "La tagliola di {A} prende {V}, ferit{V:o/a}. ¦ {A} avrebbe pagato per vedere la scena. {V} si libera con un sibilo.",
     "La tagliola di {A} ferisce il piede di {V}. ¦ {V} calcola male un passo, la tagliola benissimo. Ma resta in gara.",
     "La tagliola di {A} scatta su {V}: ferit{V:o/a}. ¦ Urla, e per un attimo tutta l'Arena sa dove si trova. Ma in piedi.",
     "{V} si libera dalla tagliola di {A}, zoppicando. ¦ Con uno strattone e grande convinzione: come se fosse una scelta di stile."
   ],
   "trappola|e=uccide": [
     "{V} pesta la tagliola di {A} ed è fuori. ¦ Piede messo dove non doveva.",
-    "La tagliola di {A} scatta su {V}: è fuori. ¦ Aspettava da giorni di essere utile: il suo desiderio si avvera.",
+    "La tagliola di {A} scatta su {V}: è fuori. ¦ Quella trappola aspettava da un pezzo di essere utile: desiderio avverato.",
     "{V} finisce nella tagliola di {A} ed è fuori. ¦ Chi l'ha messa se n'è andat{A:o/a} a fare altro.",
     "Un clac: {V} è fuori per la tagliola di {A}. ¦ La tagliola aveva ragione.",
     "La tagliola di {A} mette fuori {V}. ¦ Cammina distratt{V:o/a}: lezione sul guardare dove si mette il piede. Costo: la gara.",
@@ -2480,7 +2477,7 @@ window.SG_ARENA_FRASI = {
     "{V} mette il piede nella trappola di {A}: fuori. ¦ Come in una pantofola. Poi la pantofola morde.",
     "{V} inciampa nella tagliola di {A}: fuori gioco. ¦ Il rumore è un clac, la sorpresa è totale.",
     "{V} arriva sulla tagliola di {A}: è fuori. ¦ La tagliola aveva aspettato con pazienza: {V} le fa la sorpresa.",
-    "La tagliola di {A} lavora da sola: {V} è fuori. ¦ Non c'è, ma la tagliola lavora al suo posto.",
+    "La tagliola di {A} lavora da sola: {V} è fuori. ¦ {A} non c'è nemmeno: ha delegato tutto.",
     "Il tranello di {A} aspetta {V}: arriva ed è fuori. ¦ Più pazienza di tutti gli sfidanti messi insieme, e la pazienza è premiata.",
     "{V} passa dove {A} ha messo la tagliola: è fuori. ¦ Convint{V:o/a} che il posto fosse libero. Lo era, ma non da tagliole.",
     "Clac: la tagliola di {A} chiude la gara di {V}. ¦ Era sicur{V:o/a} di non fare rumore. La tagliola ha obiettato.",
@@ -2489,15 +2486,15 @@ window.SG_ARENA_FRASI = {
   "trappola|e=uccide|tono=crudo": [
     "La tagliola di {A} si chiude su {V}: fine. ¦ Un colpo secco. Una lezione sul guardare dove si cammina: costosa, e senza bis.",
     "{V} pesta la trappola di {A} e muore all'istante. ¦ Le fauci si serrano. Il pubblico applaude la tagliola più di {V}.",
-    "La trappola di {A} morde e {V} crolla. ¦ Ha lavorato gratis, e ha lavorato bene.",
+    "La trappola di {A} morde e {V} crolla. ¦ Quella trappola ha lavorato gratis, e ha lavorato bene.",
     "{V} muore al primo colpo della tagliola di {A}. ¦ Urla una volta. Nessuna replica, nessuna lamentela.",
     "La trappola di {A} scatta e {V} cade, mort{V:o/a}. ¦ {A} ne sarebbe orgoglios{A:o/a}, se lo venisse a sapere.",
-    "Un clac sordo: {V} è a terra, mort{V:o/a}, per {A}. ¦ Ha fatto una cosa in vita sua, e benissimo."
+    "La trappola di {A} scatta: {V} muore. ¦ Un clac sordo: quella trappola ha fatto una cosa in vita sua, e benissimo."
   ],
   "trappola|e=uccide|tono=leggero": [
     "{V} pesta la tagliola di {A}: fuori, in barella. ¦ Clac! Vola in aria, ricade con un bernoccolo e {V:lo/la} portano via gli organizzatori.",
     "{V} resta appes{V:o/a} alla tagliola di {A}: fuori. ¦ Per l'orlo dei pantaloni. Sventola bandiera bianca e lascia la gara.",
-    "Clac! {V} resta agganciat{V:o/a} per la scarpa ed è fuori. ¦ I giudici {V:lo/la} dichiarano fuori con tanto di fischietto.",
+    "Clac! {V} resta agganciat{V:o/a} per la scarpa ed è fuori. ¦ I giudici fischiano: niente ricorso.",
     "{V} finisce nella tagliola di {A} ed esce. ¦ Tonfo da cartone animato, poi saluta il pubblico con la faccia schiacciata."
   ],
   "trova": [
@@ -2510,7 +2507,7 @@ window.SG_ARENA_FRASI = {
     "{A} rigira {il_o} tra le mani. ¦ Si chiede che storia abbia. Non lo sa e non lo saprà mai.",
     "{A} trova {o} abbandonat{o:o/a} e {o:lo/la} prende. ¦ Nessun biglietto, nessun cartello. {A} non fa domande.",
     "{A} scova {o} tra le cose abbandonate. ¦ Una piccola vittoria in una giornata che non regala nulla.",
-    "{A} trova {o} e scoppia in una risatina. ¦ Da perfetto estraneo: nessuno l'ha mai vist{A:o/a} così content{A:o/a}.",
+    "{A} trova {o} e scoppia in una risatina. ¦ Nessuno l'ha mai vist{A:o/a} così content{A:o/a}.",
     "Qualcosa luccica: {A} si avvicina e scopre {o}. ¦ Il cuore riprende a battere.",
     "{A} fa un passo in più del previsto e trova {o}. ¦ A volte la curiosità paga.",
     "Dopo una lunga ricerca {A} trova {o}. ¦ Non è quello che sognava, ma {o:lo/la} accetta senza storie.",
@@ -2520,7 +2517,7 @@ window.SG_ARENA_FRASI = {
   "trova|o=arco": [
     "{A} trova un arco e tende la corda. ¦ La lascia andare e il «tong» rimbalza ovunque: tanto per annunciarsi.",
     "{A} raccoglie un arco {in_p}, senza faretra. ¦ L'ottimismo non costa niente.",
-    "{A} trova un arco e si mette in posa da eroe. ¦ Manca solo la colonna sonora e qualcuno che la riprenda.",
+    "{A} trova un arco e si mette in posa da {A:eroe/eroina}. ¦ Manca solo la colonna sonora e qualcuno che {A:lo/la} riprenda.",
     "{A} trova un arco di legno chiaro e lo mette a tracolla. ¦ Prova a camminare con disinvoltura: ci riesce a metà.",
     "{A} trova un arco tra le pietre e mira a una nuvola.",
     "{A} trova un arco e non sa da che parte si tiene. ¦ Ci mette un minuto a capirlo, poi sorride come se l'avesse sempre saputo.",
@@ -2544,7 +2541,7 @@ window.SG_ARENA_FRASI = {
     "{A} trova una borraccia ammaccata ma intera. ¦ Come tutti qui: ammaccata ma intera. Il paragone non porta fortuna.",
     "{A} trova una borraccia e fantastica di cascate.",
     "{A} battezza una borraccia dal nome illeggibile. ¦ Ne sceglie uno suo: ora è ufficialmente sua.",
-    "{A} trova una borraccia e se la lega alla cintura. ¦ Con aria da veterano.",
+    "{A} trova una borraccia e se la lega alla cintura. ¦ Con aria da {A:veterano/veterana}.",
     "{A} trova una borraccia e pensa solo ad acqua. ¦ Il primo pensiero è: acqua. Il secondo è: ancora acqua."
   ],
   "trova|o=cibo": [
@@ -2571,7 +2568,7 @@ window.SG_ARENA_FRASI = {
     "{A} trova una corda e pensa a mille usi. ¦ Poi pensa agli altri sfidanti e ne restano due.",
     "{A} raccoglie una corda e guarda gli altri sfidanti. ¦ Con occhio nuovo: ognuno ha almeno una caviglia.",
     "{A} scova una corda e prova un nodo. ¦ Il nodo si scioglie da solo: bene, ci sarà tempo per esercitarsi.",
-    "{A} trova una corda robusta e se la mette a tracolla. ¦ Ora ha l'aspetto di un alpinista e l'anima di un malintenzionato.",
+    "{A} trova una corda robusta e se la mette a tracolla. ¦ Ora ha l'aspetto di {A:un alpinista/un'alpinista} e l'anima di {A:un malintenzionato/una malintenzionata}.",
     "{A} trova una corda e la tende tra i pugni: regge. ¦ Manca solo un volontario per il collaudo vero.",
     "{A} trova una corda e comincia a tirarla. ¦ Non finisce più: ormai non è un ritrovamento, è un impegno.",
     "{A} districa una corda aggrovigliata nodo per nodo. ¦ Con pazienza infinita. Serve per fare altri nodi, più cattivi.",
@@ -2612,7 +2609,7 @@ window.SG_ARENA_FRASI = {
     "{A} prende una tagliola arrugginita, aperta. ¦ Con la delicatezza di chi disinnesca una bomba senza saperlo fare.",
     "{A} scova una tagliola sotto un mucchio di foglie. ¦ Per fortuna l'ha vista prima di inciampare.",
     "{A} trova una tagliola vedendola, non calpestandola. ¦ Una differenza che apprezza moltissimo.",
-    "{A} solleva una tagliola con due dita. ¦ Come un calzino non suo. Prima o poi qualcuno ci metterà il piede.",
+    "{A} solleva una tagliola con due dita.",
     "{A} trova una tagliola e decide di tenerla. ¦ Il primo istinto è lanciarla via. Il secondo è tenerla. Vince il secondo.",
     "{A} trova una tagliola con la molla ancora tesa. ¦ Ha il carattere di un cane da guardia e la pazienza di un creditore.",
     "{A} raccoglie una tagliola lasciata {in_p}. ¦ Fa i conti: un oggetto, tanti sfidanti, zero rimorsi."
@@ -2630,7 +2627,7 @@ window.SG_ARENA_FRASI = {
     "In fondo alle Grotte {A} trova {o}. ¦ Ci arriva a quattro zampe: dignità zero, bottino uno."
   ],
   "trova|p=lago": [
-    "{A} entra nel Lago a prendere {o}. ¦ Entra fino alle ginocchia ed esce con scarpe che fanno glu glu a ogni passo.",
+    "{A} entra nel Lago a prendere {o}. ¦ Acqua fino alle ginocchia, e scarpe che fanno glu glu a ogni passo.",
     "Un'onda del Lago deposita {o} ai piedi di {A}. ¦ Il Lago non regala niente: sta ancora decidendo cosa chiedere in cambio."
   ],
   "trova|p=palude": [
@@ -2643,14 +2640,14 @@ window.SG_ARENA_FRASI = {
   ],
   "trova|p=rovine": [
     "{A} trova {o} sotto un muro delle Rovine. ¦ Il villaggio non ce l'ha fatta, {o} sì.",
-    "{A} trova {o} avvolt{o:o/a} in uno straccio. ¦ In una cantina senza tetto. Chi {o:lo/la} ha messo lì aveva dei progetti."
+    "{A} trova {o} avvolt{o:o/a} in uno straccio. ¦ In una cantina senza tetto. Chi l'ha mess{o:o/a} lì aveva dei progetti."
   ],
   "trova|p=vetta": [
     "Sulla Vetta {A} trova {o} tra le rocce. ¦ La vista da quassù è splendida: peccato che si veda anche chi arriva.",
-    "Lassù {A} trova {o} tra le rocce. ¦ Il vento fa lacrimare, ma giura che è per l'emozione."
+    "Lassù {A} trova {o} tra le rocce. ¦ Il vento fa lacrimare, ma {A} giura che è per l'emozione."
   ],
   "trova|p=vulc": [
-    "{A} afferra {o} nel Vulcano e {o:lo/la} molla: scotta. ¦ Riprova con la manica, e funziona.",
+    "{A} afferra {o} sul Vulcano e {o:lo/la} molla: scotta. ¦ Riprova con la manica, e funziona.",
     "{A} vede {o} nella cenere e corre a prender{o:lo/la}. ¦ Il Vulcano sbuffa e {A} salta come un gatto."
   ],
   "vendetta|e=ferisce": [
@@ -2660,15 +2657,15 @@ window.SG_ARENA_FRASI = {
     "{V} incassa il colpo di {A} e scappa. ¦ Se la dà a gambe con il resto del rispetto.",
     "{A} lascia il segno su {V}, che scappa ferit{V:o/a}. ¦ Lasciando indietro la dignità.",
     "{A} ferisce {V} e {V:lo/la} lascia andare. ¦ L'avviso era chiaro.",
-    "{A} versa un acconto a {V}, che scappa. ¦ Un acconto sul vecchio torto, in attesa del saldo.",
+    "{A} versa un acconto a {V}, che scappa. ¦ Sul vecchio torto, in attesa del saldo.",
     "{V} scappa ferit{V:o/a} e {A} lascia correre. ¦ {V} giura che era un malinteso: {A} ha già detto la sua."
   ],
   "vendetta|e=respinge": [
     "{A} attacca {V} e resta ferit{A:o/a}. ¦ Per un vecchio torto si prende un torto nuovo.",
     "{V} respinge {A} e {A:lo/la} lascia ferit{A:o/a}. ¦ A rivedere i piani di vendetta.",
-    "{A} vuole la rivincita su {V} e resta ferit{A:o/a}. ¦ La rivincita slitta a data da destinarsi.",
-    "{V} ferisce {A} con un colpo vero. ¦ {A} ci mette rabbia vera, {V} un colpo vero. Vince il secondo.",
-    "{V} respinge {A}, che si tiene il fianco ferit{A:o/a}. ¦ {V} è ancora in piedi, e un po' soddisfatt{V:o/a}.",
+    "{A} vuole la rivincita su {V} e resta ferit{A:o/a}. ¦ Se ne riparla a data da destinarsi.",
+    "{V} ferisce {A} con un colpo vero. ¦ {A} ci mette la rabbia, {V} la mira. Vince la mira.",
+    "{V} respinge {A}, che si tiene il fianco, ferit{A:o/a}. ¦ {V} è ancora in piedi, e un po' soddisfatt{V:o/a}.",
     "{V} respinge {A}, che indietreggia ferit{A:o/a}. ¦ {A} sperava di chiudere il debito: {V} non è dello stesso avviso.",
     "{A} passa da {V} per vendicarsi e riparte ferit{A:o/a}. ¦ Servizio pessimo: voto uno.",
     "{A} resta ferit{A:o/a}, {V} perde un po' di fiato. ¦ Tra i due stavolta non c'è un vincitore vero."
@@ -2678,15 +2675,15 @@ window.SG_ARENA_FRASI = {
     "{V} rispedisce {A} {col_o2}: è fuori. ¦ Una vendetta con ricevuta di ritorno.",
     "{V} manda fuori {A}, che attacca per rancore. ¦ Il rancore resta nell'Arena, {A} no.",
     "{V} sorprende {A} {col_o2}: è fuori. ¦ «Peggio non può andare», pensa {A}. {V} dimostra il contrario.",
-    "{V} risponde alla vendetta di {A}: è fuori. ¦ {A} puntava a una vendetta in grande stile: finita in un'uscita di scena.",
+    "{V} risponde alla vendetta ed elimina {A}. ¦ {A} puntava a una vendetta in grande stile: finita in un'uscita di scena.",
     "{V} ribalta il tavolo: {A} lascia l'Arena. ¦ {A} credeva di avere il vantaggio.",
-    "{V} manda fuori {A} {col_o2}: è fuori. ¦ Mai attaccare con la rabbia e basta: {A} lo impara da {V}.",
-    "{V} spegne la vendetta di {A}: è eliminat{A:o/a}. ¦ Dura il tempo di un respiro.",
+    "{V} respinge {A} {col_o2}: è fuori. ¦ Mai attaccare con la rabbia e basta: {A} lo impara da {V}.",
+    "La vendetta si spegne: {V} elimina {A}. ¦ Dura il tempo di un respiro.",
     "{V} si difende {col_o2}: {A} è fuori. ¦ {A} aveva pianificato tutto, tranne {V} che sapeva difendersi.",
     "{A} attacca {V}, che {A:lo/la} congeda: è fuori. ¦ Almeno ci prova."
   ],
   "vendetta|e=scappa": [
-    "{V} sfugge ad {A} e schizza via, illes{V:o/a}. ¦ {A} resta con la vendetta in mano e nessuno a cui consegnarla.",
+    "{V} sfugge a {A} e schizza via, illes{V:o/a}. ¦ {A} resta con la vendetta in mano e nessuno a cui consegnarla.",
     "{V} scappa da {A}, illes{V:o/a}. ¦ {V} ha un solo allenamento: scappare. {A} guarda la polvere.",
     "{V} sparisce nel nulla: {A} abbraccia l'aria. ¦ La vendetta di {A} prende il vento.",
     "{A} ha {V} a un passo, ma {V} sfugge illes{V:o/a}. ¦ {V} è un'anguilla.",
@@ -2694,10 +2691,10 @@ window.SG_ARENA_FRASI = {
     "{A} insegue {V}, che ha più fiato e scappa. ¦ {A} resta con la vendetta in canna."
   ],
   "vendetta|e=uccide": [
-    "{A} salda il conto con {V} {col_o}: è fuori. ¦ {A} aveva un conto in sospeso.",
+    "{A} salda il conto con {V} {col_o}: è fuori. ¦ {A} aspettava da tempo.",
     "{A} chiude con {V} {col_o}: è fuori. ¦ Non perde tempo.",
-    "{V} incontra {A} ed esce di scena {col_o}. ¦ Certe storie si chiudono presto.",
-    "{A} non ha dimenticato: {col_o}, {V} è fuori. ¦ {V} sperava che {A} avesse dimenticato.",
+    "{A} fa uscire di scena {V} {col_o}. ¦ Certe storie si chiudono presto.",
+    "{A} non ha dimenticato: {col_o}, {V} è fuori. ¦ {V} sperava nella sua cattiva memoria.",
     "{A} incrocia {V}: {col_o}, è eliminat{V:o/a}. ¦ Era scritto che le loro strade si sarebbero incrociate. Il saluto è breve.",
     "{A} punisce {V} {col_o}: è fuori dall'Arena. ¦ {A} si ricorda ogni torto. {V} ne ha fatto uno di troppo.",
     "{A} si vendica {in_p}: {V} è fuori. ¦ Vendetta servita fredda: {A} ci mette il rancore, {V} la faccia.",
@@ -2730,7 +2727,7 @@ window.SG_ARENA_FRASI = {
   ],
   "vendetta|perche=attacco|e=uccide": [
     "{A} risponde a {V} {col_o}: è fuori. ¦ E chiude la conversazione.",
-    "{A} manda {V} fuori {col_o}, per l'attacco. ¦ {A} ha una memoria eccellente per gli attacchi subiti.",
+    "{A} manda {V} fuori {col_o}, per l'attacco. ¦ {A} ha una memoria eccellente per i torti subiti.",
     "{A} vuole il bis {col_o}: {V} è fuori. ¦ {V} aveva attaccato {A} e aveva perso.",
     "{A} ritrova {V} e {V:lo/la} manda fuori {col_o}. ¦ «Ti ricordi di me?»",
     "{A} archivia {V} {col_o}: {V} è fuori. ¦ C'era una pratica aperta: l'attacco di {V}.",
@@ -2740,10 +2737,10 @@ window.SG_ARENA_FRASI = {
     "{A} fa cambiare idea a {V}: è eliminat{V:o/a}. ¦ {V} credeva di averla fatta franca. {A} no.",
     "{A} riconosce {V} e {V:lo/la} manda fuori {col_o}. ¦ Da lontano, e senza dubbi su cosa fare.",
     "{V} assaggia il rancore di {A}: è fuori. ¦ Il rancore è fresco e ben conservato.",
-    "{A} chiude la lite {col_o}: {V} è fuori. ¦ {V} ha cominciato la lite."
+    "{A} chiude la lite {col_o}: {V} è fuori. ¦ {V} l'aveva cominciata."
   ],
   "vendetta|perche=attacco|e=uccide|tono=crudo": [
-    "{A} colpisce {V} {col_o}: non si rialza. ¦ {V} aveva voluto la guerra con {A}, e gliela porta.",
+    "{A} colpisce {V} {col_o}: non si rialza. ¦ {V} aveva voluto la guerra con {A}, e {A} gliel'ha portata.",
     "{A} colpisce {V} {col_o}: {V} muore. ¦ Attaccare {A}, sul momento, sembrava un'ottima idea.",
     "{A} non sbaglia {col_o}: {V} muore. ¦ {V} aveva puntato {A} e aveva fallito. Adesso tocca a {A}.",
     "{A} finisce il lavoro {col_o}: {V} muore. ¦ {V} aveva attaccato {A} a metà: i lavori a metà non pagano.",
@@ -2752,21 +2749,21 @@ window.SG_ARENA_FRASI = {
   "vendetta|perche=attacco|e=uccide|tono=leggero": [
     "{A} stende {V} {col_o}: fuori dai giochi. ¦ {V} aveva attaccato {A} e ora ha le stelline intorno alla testa.",
     "{A} ricambia la cortesia: {V} è fuori. ¦ {V} fa tre capriole, finisce nel cespuglio e viene ripescat{V:o/a}.",
-    "«Ti avevo avvisato!» {A} manda {V} fuori. ¦ {V} esce dall'Arena camminando di lato come un granchio."
+    "«Ti avevo avvisat{V:o/a}!» {A} manda {V} fuori. ¦ {V} esce dall'Arena camminando di lato come un granchio."
   ],
   "vendetta|perche=compagno|e=respinge": [
     "{A} attacca {V} per {C}, ma resta ferit{A:o/a}. ¦ {V} si difende bene, e nessuno cade.",
     "Per {C}, {A} attacca {V} e ne esce ferit{A:o/a}. ¦ {A} ha l'entusiasmo, {V} il tempismo: vince il tempismo.",
     "{V} ferisce {A}, venut{A:o/a} per {C}. ¦ {V} vuole solo tenere la pelle. Vince {V}.",
     "{A} parla di {C}, ma {V} {A:lo/la} ferisce. ¦ {A} resta ferit{A:o/a} a metà frase.",
-    "{A} corre da {V} gridando «{C}!»: ferit{A:o/a}. ¦ Il grido diventa «ahi».",
+    "{A} grida «{C}!», ma {V} {A:lo/la} ferisce. ¦ Il grido diventa «ahi».",
     "{A} grida «per {C}!», ma {V} {A:lo/la} ferisce. ¦ «Non oggi,» risponde {V}: {A} si ritrova ferit{A:o/a} e senza fiato.",
     "{V} ferisce {A}, che voleva vendicare {C}. ¦ {C} resta da vendicare e {A} ferit{A:o/a}: due arretrati.",
     "{A} attacca {V} per {C} e resta ferit{A:o/a}. ¦ Prende un colpo non previsto: il programma è da rifare."
   ],
   "vendetta|perche=compagno|e=ribalta": [
     "{A} vuole vendicare {C}, ma {V} {A:lo/la} elimina. ¦ Almeno {C} non è più sol{C:o/a}.",
-    "{A} attacca {V} per {C} ed esce di scena. ¦ {A} ci mette il cuore, e il cuore esce di scena {col_o2}.",
+    "{A} attacca {V} per {C} ed esce di scena. ¦ {A} ci mette il cuore, ma il cuore da solo non basta.",
     "{V} manda fuori {A}, venut{A:o/a} per {C}. ¦ {A} segue {C} fuori dall'Arena.",
     "{A} grida «{C}!» e {V} {A:lo/la} manda fuori. ¦ Il grido finisce lì."
   ],
@@ -2792,7 +2789,7 @@ window.SG_ARENA_FRASI = {
     "{A} pareggia per {C}: {V} muore {in_p}. ¦ {V} ha ucciso {C} e si credeva in vantaggio.",
     "{A} presenta {C} a {V}: {V} muore. ¦ {V} pensava che {C} fosse sol{C:o/a}. {A} {V:gli/le} presenta la famiglia.",
     "{A} vendica {C}: {V} muore {in_p}. ¦ Con la faccia di chi aveva letto male il regolamento.",
-    "{A} colpisce {V} {col_o} per {C}: muore. ¦ {V} muore senza capire nemmeno da dove."
+    "{A} colpisce {V} {col_o} per {C}: muore. ¦ {V} non capisce nemmeno da dove sia arrivato il colpo."
   ],
   "vendetta|perche=compagno|e=uccide|tono=leggero": [
     "{A} vendica {C} e manda {V} fuori gioco. ¦ Con le orecchie rosse e i capelli all'aria.",
@@ -2802,7 +2799,7 @@ window.SG_ARENA_FRASI = {
   ],
   "vendetta|perche=ferito|e=uccide": [
     "{A} ringrazia {V} a modo suo: è fuori. ¦ {V} aveva ferito {A}.",
-    "{A} elimina {V} {col_o}: esce di scena. ¦ La ferita di {A} brucia ancora, ma {V} brucia di più.",
+    "{A} elimina {V} {col_o}. ¦ La ferita di {A} brucia ancora, ma {V} brucia di più.",
     "{A} rende il favore a {V} {col_o}: è fuori. ¦ {A} ha ancora il segno di {V} addosso.",
     "{A} restituisce il livido a {V}: è fuori. ¦ Con gli interessi.",
     "{A} zoppica fino a {V} e {V:lo/la} mette fuori. ¦ Per restituir{V:gli/le} il favore, {col_o}.",
@@ -2817,8 +2814,8 @@ window.SG_ARENA_FRASI = {
   "vendetta|perche=ruba|e=uccide": [
     "{A} riscuote {il_ro} da {V}: è fuori. ¦ Il furto meno redditizio dell'Arena.",
     "{A} punisce {V:il ladro/la ladra} {V}: è fuori. ¦ {A} non perdona i ladri: {V} paga fino all'ultimo centesimo.",
-    "{V} ha toccato {il_ro} di {A}: è fuori. ¦ Chi tocca {il_ro} di {A} firma la sua condanna.",
-    "{A} riprende {il_ro}: {V} è fuori. ¦ Con {il_ro} di {A}, {V} si sentiva in vacanza.",
+    "{V} ha toccato {il_ro} di {A}: è fuori. ¦ Chi tocca la roba di {A} firma la sua condanna.",
+    "{A} riprende {il_ro}: {V} è fuori. ¦ Con quella roba in tasca, {V} si sentiva in vacanza.",
     "{A} {V:lo/la} corregge {col_o}: {V} esce di scena. ¦ Rubare {il_ro} era stato lo sbaglio di {V}.",
     "{A} si fa risarcire: {V} è fuori. ¦ Per {il_ro} non accetta scuse, solo risarcimenti."
   ],
@@ -2851,7 +2848,7 @@ window.SG_ARENA_FRASI = {
     "{A} e {B} scelgono la discrezione e se ne vanno. ¦ La mischia ruggisce, e loro scelgono l'unica cosa che nessuno sceglie.",
     "{A} e {B} si prendono per mano e scappano. ¦ Qualcuno nel pubblico singhiozza di commozione.",
     "{A} e {B} escono dal caos, scivolando insieme. ¦ Una spinta, una scivolata, ancora insieme e con le scarpe ai piedi.",
-    "{A} fa strada, {B} segue a un passo. ¦ Le fughe migliori sono quelle in cui nessuno chiede «dove andiamo?».",
+    "{A} fa strada, {B} segue a un passo.",
     "{A} e {B} restano insieme e corrono veloci. ¦ Il piano: litigare dopo.",
     "{A} e {B} escono insieme dal Forziere. ¦ Come una pubblicità di assicurazioni. Qui l'assicurazione non copre nessuno.",
     "{A} e {B} escono di corsa dal Forziere. ¦ Come chi ha dimenticato il forno acceso a casa: senza guardare indietro.",
@@ -2883,7 +2880,7 @@ window.SG_ARENA_FRASI = {
   ],
   "via_insieme|p=grotte": [
     "{A} e {B} si infilano insieme verso {il_p}. ¦ Il buio è un amico che si fa pagare solo in brividi.",
-    "{A} e {B} scappano verso {il_p}. ¦ Buio, umido, nessuna vista. Ma almeno saranno al buio in due."
+    "{A} e {B} scappano verso {il_p}. ¦ Umido, freddo, nessuna vista. Ma almeno saranno al buio in due."
   ],
   "via_insieme|p=lago": [
     "{A} e {B} corrono verso {il_p}. ¦ Così in sintonia che sembrano un solo sfidante con quattro gambe e zero piani.",
@@ -2923,7 +2920,7 @@ window.SG_ARENA_FRASI = {
     "{A} impugna un coltello. ¦ È poco, ma tra le mani giuste sembra un piano."
   ],
   "via_prende|o=coltello,lancia,ascia,arco,pistola,kit,cibo,borraccia,corda,tagliola": [
-    "{A} esce da una cassa con {o}. ¦ Il gong vibra ancora, e ha una bella dose di paglia.",
+    "{A} riemerge da una cassa con {o}. ¦ Il gong vibra ancora, e {A} ha già addosso una bella dose di paglia.",
     "{A} si fa largo a gomitate e arraffa {o}. ¦ Le scuse arriveranno, forse.",
     "Tra urla e spintoni {A} mette le mani su {o}. ¦ Ha capito che qui le buone maniere sono un peso.",
     "{A} sceglie {o} senza pensarci. ¦ Pensare, al gong, è per chi vuole restare indietro.",
@@ -2931,9 +2928,9 @@ window.SG_ARENA_FRASI = {
     "{A} rovescia una cassa: paglia e {o}. ¦ È un inizio, tanto vale prenderlo.",
     "{A} sceglie con calma {o} e se ne va. ¦ Mentre gli altri sbirciano le casse grosse.",
     "{A} si tuffa tra le casse e riemerge con {o}. ¦ Con un sorriso da jackpot.",
-    "{A} si tuffa nel caos e pesca {o}. ¦ Il caos del via è un buffet libero.",
+    "{A} si tuffa nel caos e pesca {o}. ¦ Il via è un buffet libero.",
     "{A} apre una cassa e prende {o}. ¦ Tre gesti rapidi, come un rapinatore da film.",
-    "Di spalla {A} arriva alla cassa e afferra {o}. ¦ Le presentazioni: dopo, se resta qualcuno.",
+    "A spallate {A} arriva alla cassa e afferra {o}. ¦ Le presentazioni: dopo, se resta qualcuno.",
     "{A} scarta casse vuote e trova {o}.",
     "{A} stringe già {o} mentre il gong vibra ancora. ¦ Partenza lanciata: gli altri partiranno dopo la pubblicità.",
     "{A} intravede {o} nel caos e ci si fionda sopra. ¦ Il metodo è rozzo, ma efficace.",
@@ -2955,7 +2952,7 @@ window.SG_ARENA_FRASI = {
     "{A} prende la corda e ci fa un nodo. ¦ Tanto per: l'Arena sa già che sarà una giornata ingegnosa."
   ],
   "via_prende|o=kit": [
-    "{A} prende un kit medico mentre tutti cercano lame. ¦ Il più furbo del Forziere.",
+    "{A} prende un kit medico mentre tutti cercano lame. ¦ {A:Il più furbo/La più furba} del Forziere.",
     "{A} acchiappa il kit medico tra i coperchi. ¦ Con un'espressione da lungimirante.",
     "{A} sceglie il kit medico tra tante armi. ¦ Ha l'occhio lungo. Vedremo se ha ragione."
   ],
@@ -2991,8 +2988,8 @@ window.SG_ARENA_FRASI = {
     "{A} lascia il macello con {o} verso {il_p}.",
     "{A} prende {o} e fugge verso {il_p}. ¦ Dietro il Forziere, davanti {il_p}, in mano {o}: ha ripassato la geografia.",
     "{A} prende {o} e taglia verso {il_p}. ¦ Il fiato è un dettaglio: si recupera dopo.",
-    "{A} esce con {o} e corre verso {il_p}. ¦ {il_p} è la meta, il fiato è optional.",
-    "{A} infila il sentiero verso {il_p} con {o}. ¦ Con {o} sottobraccio, lascia gli altri alle loro botte.",
+    "{A} esce con {o} e corre verso {il_p}. ¦ Meta: {il_p}. Il fiato è optional.",
+    "{A} infila il sentiero verso {il_p} con {o}. ¦ Zitt{A:o/a} zitt{A:o/a}, lascia gli altri alle loro botte.",
     "{A} prende quel che serve e va verso {il_p}. ¦ I ripensamenti sono rimasti al Forziere.",
     "{A} arriva {in_p} con {o} in mano. ¦ Col fiatone. Primo respiro vero dell'Arena."
   ],
@@ -3013,7 +3010,7 @@ window.SG_ARENA_FRASI = {
   ],
   "via_scappa|o=cibo": [
     "{A} sgraffigna delle provviste e scappa. ¦ Le armi si spuntano, la fame no.",
-    "{A} porta via delle provviste, non le spade. ¦ Mentre tutti vogliono spade, ha un piano a lungo termine.",
+    "{A} porta via delle provviste, non le spade. ¦ Mentre tutti pensano a menarsi, ha un piano a lungo termine.",
     "{A} lascia le armi e va via con le provviste. ¦ La cena è salva."
   ],
   "via_scappa|o=coltello": [
@@ -3048,7 +3045,7 @@ window.SG_ARENA_FRASI = {
     "Tra gong e caos {A} prende {o} e fugge. ¦ Fa due più due.",
     "{A} arraffa {o}, non saluta nessuno e se ne va. ¦ In Arena il fiato serve per correre, non per le presentazioni.",
     "{A} se ne va con {o}. ¦ Non è il bottino perfetto, ma in Arena la perfezione dura poco comunque.",
-    "{A} pesca {o} da una cassa e corre via. ¦ Poteva uscire una scarpa. Corre prima che la sorte ci ripensi.",
+    "{A} pesca {o} da una cassa e corre via. ¦ Poteva uscire una scarpa. Meglio sparire prima che la sorte ci ripensi.",
     "{A} corre via con {o} tra le urla. ¦ Con la coscienza pulita.",
     "{A} afferra {o} e se la dà a gambe. ¦ Le casse perdono un pezzo, la fuga ci guadagna.",
     "{A} vede {o}, scatta e se ne va. ¦ Quando gli altri alzano la testa restano la cassa vuota e un po' di imbarazzo."
@@ -3061,7 +3058,7 @@ window.SG_ARENA_FRASI = {
   "via_scappa|o=kit": [
     "{A} prende un kit medico al volo e corre. ¦ Non ferisce nessuno, ma lo stringe come oro.",
     "{A} scappa col kit medico sotto il braccio. ¦ La vera arma dei saggi.",
-    "{A} sceglie il kit medico e se ne va. ¦ Tra le armi che tutti vogliono, in pace."
+    "{A} sceglie il kit medico e se ne va. ¦ Le armi le vogliano gli altri: {A} vuole stare in pace."
   ],
   "via_scappa|o=lancia": [
     "{A} scappa con una lancia sulle spalle. ¦ Urta ogni ramo: il problema ora è girare gli angoli.",
@@ -3070,7 +3067,7 @@ window.SG_ARENA_FRASI = {
   ],
   "via_scappa|o=niente": [
     "{A} scappa a mani vuote appena suona il gong. ¦ Casse niente, gambe sì, e non si volta.",
-    "{A} guarda le casse e decide di scappare. ¦ Guarda la folla che ci si lancia sopra e decide di essere altrove.",
+    "{A} guarda le casse e decide di scappare. ¦ La folla ci si lancia sopra: meglio essere altrove.",
     "Al gong gli altri corrono al centro, {A} scappa. ¦ Nella direzione esattamente opposta.",
     "{A} non prende niente e scappa senza salutare nessuno. ¦ Il piano è arrivare intatt{A:o/a} alla fine del primo minuto.",
     "{A} sparisce dal Forziere mentre il gong vibra. ¦ A mani vuote ma con le scarpe allacciate bene.",
@@ -3079,7 +3076,7 @@ window.SG_ARENA_FRASI = {
     "{A} vede la ressa, rinuncia all'arma e scappa. ¦ Il piano era prendere un'arma. Dura tre secondi: poi cambia in «correre».",
     "{A} scappa senza aprire una cassa. ¦ Convint{A:o/a} che il vero tesoro sia restare interi.",
     "{A} imbocca un sentiero a mani vuote e non lo molla più. ¦ Nessuna arma, nessun amico, nessun rimpianto.",
-    "{A} sente le urla alle spalle e accelera. ¦ Le urla, per fortuna, restano indietro.",
+    "{A} sente le urla alle spalle e accelera. ¦ Il baccano, per fortuna, resta indietro.",
     "{A} esce dal caos del via a mani alzate e gambe in fuga. ¦ A una velocità che non sapeva di avere.",
     "{A} lascia il Forziere agli altri e se ne va. ¦ Ci tengono tanto: che se lo tengano.",
     "{A} scavalca tutto e si butta fuori dalla mischia. ¦ Un sasso, un respiro, un salto.",
@@ -3121,9 +3118,9 @@ window.SG_ARENA_FRASI = {
     "{A} sceglie la salita a mani vuote. ¦ Se arriva in cima, almeno vedrà gli altri litigare da lontano."
   ],
   "via_scappa|o=pistola": [
-    "{A} acchiappa una pistola, la guarda e corre. ¦ Capisce che il momento è sbagliato per fare il pistolero.",
+    "{A} acchiappa una pistola, la guarda e corre. ¦ Capisce che il momento è sbagliato per {A:fare il pistolero/fare la pistolera}.",
     "{A} lascia il Forziere con una pistola in mano. ¦ Preferisce usare il fiato, per ora.",
-    "{A} stringe la pistola e si dà alla fuga. ¦ Come un portafortuna."
+    "{A} stringe la pistola e si dà alla fuga. ¦ La tiene come un portafortuna."
   ],
   "via_scappa|o=tagliola": [
     "{A} scappa con una tagliola in braccio. ¦ Attenzione a non inciampare, sarebbe una beffa.",
@@ -3131,46 +3128,46 @@ window.SG_ARENA_FRASI = {
     "{A} corre con la tagliola ben distante dal corpo. ¦ Non è un'arma da stringere al petto."
   ],
   "via_scontro|e=ferisce": [
-    "{A} colpisce {V} {col_o}, che fugge ferit{V:o/a}. ¦ Lasciando una scia di imprecazioni.",
+    "{A} ferisce {V} {col_o} e {V:lo/la} mette in fuga. ¦ Lasciando una scia di imprecazioni.",
     "{A} ferisce {V}, che se la dà a gambe. ¦ Tenendosi il fianco.",
     "Un colpo di {A} {col_o} e {V} scappa ferit{V:o/a}. ¦ Ma viv{V:o/a}.",
     "{V} si divincola da {A} e scappa ferit{V:o/a}. ¦ {A} non finisce il lavoro: la ferita è brutta.",
     "{A} la spunta su {V}, che corre via ferit{V:o/a}. ¦ {V} tenta di difendersi, poi indietreggia.",
-    "{V} si getta di lato ma {A} {V:lo/la} ferisce: fugge. ¦ Il colpo arriva, ma non basta: {V} sparisce nella confusione.",
+    "{V} si getta di lato e scappa, ferit{V:o/a} da {A}. ¦ Il colpo arriva, ma non basta: {V} sparisce nella confusione.",
     "{A} ferisce {V}, che se ne va barcollando. ¦ Con l'orgoglio a pezzi.",
     "{A} colpisce {V}, che fugge ferit{V:o/a}. ¦ {V} cerca di coprirsi, e il Forziere resta dietro.",
     "{V} scappa, ferit{V:o/a} da {A}. ¦ Una mano sul fianco e un'espressione di rabbia.",
     "{V} sfugge a {A} ma resta ferit{V:o/a}. ¦ All'ultimo istante, non indenne: la ferita se la porterà dietro."
   ],
   "via_scontro|e=respinge": [
-    "{V} respinge {A}, che è ferit{A:o/a}. ¦ {A} si butta {col_o} e trova un muro: si ritira massaggiandosi la ferita.",
+    "{V} respinge {A}, che è ferit{A:o/a}. ¦ {A} si butta {col_o} e trova un muro: si ritira massaggiandosi le ossa.",
     "{V} para e rimanda il colpo: {A} è ferit{A:o/a}. ¦ L'attacco {col_o} finisce male: {A} resta a terra con un bel graffio.",
-    "{A} attacca {V} per primo ma resta ferit{A:o/a}. ¦ Voleva il primo punto del via, prende una lezione e la porta in giro come un lividone.",
-    "{V} para {A}, che è ferit{A:o/a}. ¦ Il piano era perfetto, il braccio di {V} un po' meno prevedibile: {V} se la cava.",
+    "{A} attacca {V} per prim{A:o/a} ma resta ferit{A:o/a}. ¦ Voleva il primo punto del via: prende una lezione e se la porta in giro.",
+    "{V} para {A}, che è ferit{A:o/a}. ¦ Il piano era perfetto, il braccio di {V} un po' meno previsto: {V} se la cava.",
     "{V} intercetta il colpo di {A}, che resta ferit{A:o/a}. ¦ A un soffio dal bersaglio, e {V} lo ripaga con gli interessi.",
-    "{A} carica {V}, che risponde: ferit{A:o/a} al fianco. ¦ {V} si sposta di un passo e rimanda indietro il colpo.",
+    "{V} risponde alla carica: {A} ha un fianco ferito. ¦ {V} si sposta di un passo e rimanda indietro il colpo.",
     "{V} si difende e {A} resta ferit{A:o/a}. ¦ Con il fiato corto e una gran voglia di cambiare bersaglio.",
     "{V} respinge {A}, che se ne va ferit{A:o/a}. ¦ Doveva essere facile: {V} aveva altre idee, e {A} impreca in silenzio.",
-    "{A} affonda {col_o} e {V} para: ferit{A:o/a}. ¦ Un affondo, una parata, un controcolpo, e un braccio dolorante.",
+    "{V} para {col_o2} e ferisce {A}. ¦ Un affondo, una parata, un controcolpo, e un braccio dolorante.",
     "{A} attacca {V}, che ribatte: {A} è ferit{A:o/a}. ¦ Aveva scelto la vittima sbagliata, e si defila leccandosi le ferite.",
-    "{V} fa scudo e respinge {A}, che è ferit{A:o/a}. ¦ Con quello che trova. {A} indietreggia un po' più saggi{A:o/a}.",
+    "{V} fa scudo e respinge {A}, che è ferit{A:o/a}. ¦ Scudo improvvisato. {A} indietreggia un po' più saggi{A:o/a}.",
     "{A} attacca, {V} risponde: {A} resta ferit{A:o/a}. ¦ Botta e risposta, e la risposta di {V} fa più male.",
     "{V} blocca {A}, che è ferit{A:o/a}. ¦ Tra i coperchi che volano {V} {A:lo/la} rimette al suo posto, nell'orgoglio e non solo.",
     "{V} respinge {A} e {A:lo/la} ferisce. ¦ Sicur{A:o/a} di avere la meglio {col_o}, smentit{A:o/a} in tre secondi.",
     "{V} sfugge e risponde: {A} cade ferit{A:o/a}. ¦ {V} gira su sé stess{V:o/a} e restituisce il colpo; {A} si trascina via.",
     "Al via {A} sceglie {V}, ma ne esce ferit{A:o/a}. ¦ {V} sceglie di difendersi meglio.",
-    "{V} schiva e gira l'attacco: {A} è ferit{A:o/a}. ¦ Un urlo e uno scarto: l'attacco di {A} gira contro chi l'ha fatto.",
+    "{V} schiva e gira l'attacco: {A} è ferit{A:o/a}. ¦ Un urlo e uno scarto: l'attacco di {A} torna contro chi l'ha fatto.",
     "{V} resta in piedi e {A} si trascina via ferit{A:o/a}."
   ],
   "via_scontro|e=respinge|o=mani": [
     "{V} risponde con un gancio: {A} è ferit{A:o/a}. ¦ {A} si butta su {V} a mani nude come in un film. Qui niente montaggio.",
-    "{A} dà una spallata a {V}, rimbalza ed è ferit{A:o/a}. ¦ Come contro un muro: il muro resta, e la mano di {A} pulsa.",
+    "{A} dà una spallata a {V}, rimbalza ed è ferit{A:o/a}. ¦ Come contro un muro: il muro resta, e la spalla di {A} pulsa.",
     "{V} si sposta: {A} sbatte ed è ferit{A:o/a}. ¦ Contro una cassa: un placcaggio andato male, con la spalla in fiamme.",
-    "{V} schiva {A} e {A:lo/la} ferisce con un calcio. ¦ Un pugno, uno scatto, e {A} ruzzola via.",
+    "{V} schiva {A} e {A:lo/la} ferisce con un calcio. ¦ Un calcio, uno scatto, e {A} ruzzola via.",
     "{V} si divincola e picchia {A}, ferit{A:o/a}. ¦ {A} afferra {V} per la maglia: fuori combattimento, ma non dal gioco.",
     "{V} blocca {A} e {A:lo/la} posa a terra, ferit{A:o/a}. ¦ Come un pacco fragile. {A} rilegge il piano: sbagliato dal titolo.",
     "{A} tira un pugno, {V} schiva: {A} è ferit{A:o/a}. ¦ {V} risponde e non ha neanche un capello fuori posto.",
-    "{A} fa il duro, {V} di più: {A} è ferit{A:o/a}. ¦ {V} fa il più duro, e {A} è rassegnat{A:o/a}.",
+    "{A} fa {A:il duro/la dura}, {V} di più: {A} è ferit{A:o/a}. ¦ {V} è più dur{V:o/a}, e {A} si rassegna.",
     "Mischia tra le casse: {V} illes{V:o/a}, {A} ferit{A:o/a}. ¦ {V} ne esce con un po' di polvere, {A} con un polso da raddrizzare.",
     "{V} schiva {A} e risponde: {A} è ferit{A:o/a}. ¦ Spintone, gomito e {A} riconsidera i propri hobby.",
     "Un gancio di {V} ferma {A}, ferit{A:o/a}. ¦ {A} era sicur{A:o/a} di sorprendere {V}: {V} del contrario.",
@@ -3181,18 +3178,18 @@ window.SG_ARENA_FRASI = {
     "{V} risponde {col_o2} e {A} è fuori gioco. ¦ {A} pensava di aver scelto una preda facile.",
     "{V} {col_o2} elimina {A}, che attaccava. ¦ Caccia e preda si scambiano il ruolo, e il gong suona ancora.",
     "{V} colpisce {col_o2}: {A} esce di scena. ¦ {A} si lancia, ma {V} è più rapid{V:o/a}.",
-    "Al via {V} elimina {A} {col_o2}. ¦ Colpo di scena: {A}, che attaccava, finisce eliminat{A:o/a}, e {V} non ha perso tempo.",
-    "{V} chiude {col_o2}: {A} è fuori. ¦ {A} attacca per primo ma è {V} a chiudere.",
+    "Al via {V} elimina {A} {col_o2}. ¦ Colpo di scena: {A}, che attaccava, finisce fuori, e {V} non ha perso tempo.",
+    "{V} chiude {col_o2}: {A} è fuori. ¦ {A} attacca per prim{A:o/a} ma l'ultima parola è di {V}.",
     "{V} gira l'agguato {col_o2}: {A} è fuori. ¦ L'agguato di {A} fallisce clamorosamente.",
     "{V} si difende {col_o2}: {A} è fuori. ¦ {A} si ritrova eliminat{A:o/a} da chi voleva eliminare.",
     "{V} {col_o2} manda {A} fuori gioco. ¦ {A} ha scelto male la vittima: prima ancora del primo caffè.",
     "{V} risponde {col_o2}: {A} è fuori. ¦ Il piano di {A} svanisce in un attimo e il Forziere perde un'altra persona."
   ],
   "via_scontro|e=ribalta|tono=crudo": [
-    "{V} reagisce {col_o2}: {A} muore. ¦ {A} si getta su {V}: al primo scambio, tra le casse.",
-    "{V} accoglie l'attacco {col_o2}: {A} muore. ¦ Cade senza un grido: il primo morto del via è proprio chi voleva farlo.",
+    "{V} reagisce {col_o2}: {A} muore. ¦ {A} si getta su {V} e cade al primo scambio, tra le casse.",
+    "{V} accoglie l'attacco {col_o2}: {A} muore. ¦ Cade senza un grido: a morire è proprio chi voleva uccidere.",
     "{V} uccide {A} {col_o2}. ¦ E riprende a respirare.",
-    "{V} {A:lo/la} uccide {col_o2} in mezzo ai coperchi. ¦ {A} sbaglia bersaglio e prezzo.",
+    "{V} uccide {A} {col_o2} in mezzo ai coperchi. ¦ {A} sbaglia bersaglio e prezzo.",
     "{V} risponde {col_o2}: {A} è mort{A:o/a}. ¦ Un attacco, una risposta, un morto."
   ],
   "via_scontro|e=ribalta|tono=leggero": [
@@ -3202,7 +3199,7 @@ window.SG_ARENA_FRASI = {
   ],
   "via_scontro|e=scappa": [
     "{V} sguscia via da {A} e sparisce. ¦ {A} aveva {V} a un passo: via come un'anguilla.",
-    "{V} schiva l'affondo di {A} e scappa. ¦ Un affondo {col_o} taglia l'aria: già altrove, e corre ancora.",
+    "{V} schiva l'affondo di {A} e scappa. ¦ Un affondo {col_o} taglia l'aria: {V} è già altrove, e corre ancora.",
     "{V} scarta {A} all'ultimo e scappa illes{V:o/a}. ¦ E pure un po' offes{V:o/a}.",
     "{V} scappa da {A} con una finta e uno scatto. ¦ {A} aveva già l'occhio sul premio, ma {V} è più furb{V:o/a}.",
     "{V} sfugge alla presa di {A} e scappa lontano. ¦ La presa si chiude sul vuoto, e {V} ride nervos{V:o/a}.",
@@ -3210,31 +3207,31 @@ window.SG_ARENA_FRASI = {
     "{A} caccia {V}, che scappa. ¦ Per ora la caccia è solo una corsa a vuoto.",
     "{A} è più forte, ma {V} è più veloce e scappa.",
     "{V} sguscia via da {A} senza un graffio. ¦ Si butta in un varco tra due sfidanti.",
-    "{A} blocca la strada a {V}, che sfreccia via. ¦ Poi la strada si apre da sola, e {A} resta con un palmo di naso."
+    "{A} blocca la strada a {V}, che sfreccia via. ¦ Il blocco dura un attimo, e {A} resta con un palmo di naso."
   ],
   "via_scontro|e=uccide": [
     "{A} si getta su {V} {col_o}: è fuori. ¦ Il gioco finisce prima di cominciare.",
-    "{A} manda {V} fuori {col_o} nel caos. ¦ Primo fuori, primo brivido.",
+    "{A} manda {V} fuori {col_o} nel caos. ¦ Uno in meno, un brivido in più.",
     "{A} mette {V} fuori {col_o} al via. ¦ La partita dura meno di un gong, e tutti guardano altrove.",
     "{A} colpisce {V} {col_o}: è già fuori. ¦ Il gong, un urto: {A} ha già preso le misure.",
     "{A} trova {V} tra le casse e {V:lo/la} mette fuori gioco. ¦ L'incontro dura quanto un battito.",
-    "{A} colpisce {V} {col_o}: primo eliminato. ¦ Nessun discorso, nessun saluto.",
-    "{V} si china su una cassa: {A} {V:lo/la} mette fuori. ¦ Fuori dalla partita prima di aver aperto il coperchio.",
-    "{A} mette {V} fuori {col_o} e riparte. ¦ Il via fa il suo mestiere, e {A} riparte come se niente fosse.",
-    "{A} piomba su {V} da dietro una cassa: è fuori. ¦ Il resto è polvere, e {V} esce di scena.",
+    "{A} colpisce {V} {col_o}: è eliminat{V:o/a}. ¦ Nessun discorso, nessun saluto.",
+    "{V} si china su una cassa: {A} {V:lo/la} mette fuori. ¦ Partita finita prima di aver aperto il coperchio.",
+    "{A} mette {V} fuori {col_o} e riparte. ¦ Il via fa il suo mestiere, e {A} non fa una piega.",
+    "{A} piomba su {V} da dietro una cassa: è fuori. ¦ Il resto è polvere, e la scena si chiude lì.",
     "Colpo secco di {A}: {V} è fuori. ¦ E il gong suona ancora.",
     "Il gong suona e {A} manda {V} fuori. ¦ Aveva deciso in anticipo chi eliminare per primo: {V} è la risposta.",
     "{A} ferma {V} {col_o} al via: è fuori.",
-    "{A} mette {V} fuori gioco al primo passo. ¦ È il primo a restare indietro.",
+    "{A} mette {V} fuori gioco al primo passo. ¦ La corsa finisce lì.",
     "{A} sceglie la battaglia al via: {V} è fuori. ¦ Prima ancora del caffè: {V} paga il conto.",
-    "{A} va su {V} {col_o}: è fuori. ¦ Ignora le casse e {col_o} basta e avanza."
+    "{A} va su {V} {col_o}: è fuori. ¦ Le casse possono aspettare."
   ],
   "via_scontro|e=uccide|o=mani": [
     "{A} sceglie le mani e {V} è fuori in un attimo. ¦ Casse piene di armi lì davanti, e {V} non capisce di essere stat{V:o/a} il pacco dono.",
     "{A} butta fuori {V} con un abbraccio da lottatore.",
     "{A} spinge e afferra {V}: è fuori. ¦ {A} controlla le mani: sono ancora due, bene.",
     "{A} placca {V} e {V:lo/la} manda fuori dai giochi. ¦ Prima che il gong finisca: il pubblico non ha fatto in tempo a sedersi.",
-    "{A} manda {V} fuori dai giochi con una spallata. ¦ Due mosse e una spallata: era un riscaldamento.",
+    "{A} manda {V} fuori dai giochi con una spallata. ¦ Due mosse in tutto: era un riscaldamento.",
     "{A} afferra {V} per il bavero e {V:lo/la} porta fuori. ¦ Fuori gioco prima che il gong smetta di suonare.",
     "{A} non ha armi e {V} è fuori. ¦ Non ne sente la mancanza: {V} non capisce nemmeno quale delle due mani sia stata.",
     "{A} si tuffa su {V} e {V:lo/la} manda fuori. ¦ Come un fulmine. Quando la polvere si posa, {A} si pulisce le mani."
@@ -3247,11 +3244,11 @@ window.SG_ARENA_FRASI = {
   ],
   "via_scontro|e=uccide|tono=crudo": [
     "{A} affonda il colpo {col_o}: {V} muore. ¦ Prima ancora di capire cosa succede.",
-    "{A} uccide {V} {col_o}: primo sangue. ¦ Il primo sangue dell'Arena: non perdona, e il gong non è nemmeno finito.",
+    "{A} uccide {V} {col_o}: primo sangue. ¦ L'Arena non perdona, e il gong non è nemmeno finito.",
     "{A} uccide {V} tra le casse e riparte. ¦ {V} cade con gli occhi aperti: {A} non si volta.",
-    "{A} uccide {V} {col_o}: un nome in meno. ¦ Un colpo, un tonfo. L'Arena ha il suo primo morto.",
+    "{A} uccide {V} {col_o}: un nome in meno. ¦ Un colpo, un tonfo. L'Arena prende nota.",
     "{A} colpisce {V} alle spalle e {V:lo/la} uccide. ¦ Si spegne tra i coperchi in frantumi.",
-    "{A} uccide {V} {col_o} e passa oltre. ¦ Non ci sono parole per {V}: si passa oltre come davanti a un ostacolo.",
+    "{A} uccide {V} {col_o} e passa oltre. ¦ Non ci sono parole per {V}: {A} scavalca come davanti a un ostacolo.",
     "{A} è più veloce e {V} muore sulle assi sporche. ¦ Con la corsa spezzata.",
     "Con un colpo rapido {A} uccide {V} {col_o}. ¦ Il gong non è ancora finito.",
     "{V} muore al via, steso da {A} {col_o}. ¦ Nessuno ha tempo di piangere.",
@@ -3265,7 +3262,7 @@ window.SG_ARENA_FRASI = {
     "{A} manda {V} in un cesto di mele: fuori. ¦ Un volo di tre metri.",
     "{A} elimina {V}, che cade con un «oh no!». ¦ Eliminat{V:o/a} prima di colazione: arriva la barella.",
     "{A} colpisce {V} {col_o}: è fuori. ¦ Fa tre piroette, saluta il pubblico e se ne va barcollando.",
-    "{V} è fuori per un bernoccolo, grazie a {A}. ¦ Gli organizzatori accorrono con una barella: un bernoccolo grande come una noce."
+    "{V} è fuori per un bernoccolo, grazie a {A}. ¦ Gli organizzatori accorrono con una barella per una cosa grande come una noce."
   ],
   "vince": [
     "{A} è l'ultim{A:o/a} in piedi. ¦ L'Arena ha il suo nome.",

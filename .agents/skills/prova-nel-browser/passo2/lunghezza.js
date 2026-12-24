@@ -133,7 +133,7 @@
     var v = vm(C);
     if (v.formula !== "solo") no("in 3 non si gioca ognuno per sé (" + v.formula + ")");
     if (v.turniTot !== 6) no("i turni sono " + v.turniTot);
-    if (!/ognuno per sé/.test((v.avviso || {}).tx || "")) no("manca l'avviso «ognuno per sé»");
+    if (!/ognuno per sé|ognuno ha la sua lancetta/.test((v.avviso || {}).tx || "")) no("manca l'avviso «ognuno per sé»");
     // il sensitivo vede 3 parole, gli altri «sta pensando»
     var wS = tel(C, v.sens);
     if (!await W.aspetta(function () { return wS.document.querySelectorAll(".lu-btn.parola").length === 3; }, 4000)) no("il sensitivo non ha 3 parole");
@@ -639,7 +639,7 @@
     }
     var v2 = vm(C);
     if (v2.fase === "gioco" && v2.formula !== "solo") no("rimasti in 3 si gioca ancora a squadre");
-    if (!avvisi.some(function (x) { return /ognuno per sé/.test(x); }) && v2.fase === "gioco") no("manca l'avviso «ognuno per sé» (" + avvisi.join(" / ") + ")");
+    if (!avvisi.some(function (x) { return /ognuno per sé|ognuno ha la sua lancetta/.test(x); }) && v2.fase === "gioco") no("manca l'avviso «ognuno per sé» (" + avvisi.join(" / ") + ")");
     if (!await finoAllaFine(C, 200000, { veloce: true })) no("la partita non finisce");
     var f = vm(C).fine;
     if (!await W.aspetta(function () { return A.tastiFineDi(P); }, 6000)) no("mancano i tasti di fine");

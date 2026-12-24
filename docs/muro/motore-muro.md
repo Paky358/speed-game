@@ -38,7 +38,7 @@ Altri file: `js/core.js` (`muro` in `GIOCHI_ONLINE` e in `CAT_GIOCO` come `"paro
 ## Le domande
 `data/muro-domande.js`: `window.SG_MURO_ARG = [{ id, nome, icona }]` (i 12 argomenti, vedi progetto) e
 `window.SG_MURO_DOM = { calcio: [[difficoltà 1-3, domanda, giusta, sbagliata, sbagliata?], ...], ... }` (prima risposta =
-giusta; il gioco le mescola). Il file è GIÀ FATTO (692 domande) e si rifà con `.agents/skills/prova-nel-browser/muro/domande/
+giusta; il gioco le mescola). Il file è GIÀ FATTO (777 domande dal 24 dic 2026, corrette a mano: non rifarlo più) ed era fatto con `.agents/skills/prova-nel-browser/muro/domande/
 costruisci.js`: non modificarlo a mano. L'id di una domanda = `arg + ":" + impronta corta del testo` (non l'indice: il file può cambiare).
 Uscite ricordate sul telefono di chi tiene la partita: `localStorage "sg-muro-uscite"` (ultimi 900 id; prima quelle mai
 uscite; mai lo stesso argomento due volte di fila se si può; si salva a ogni domanda).

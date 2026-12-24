@@ -1608,6 +1608,11 @@
         P.nuv.appendChild(ui.el("span", { text: p.azione + (p.inGiro > 0 && /^(Chiama|Punta|Rilancia|All-in)/.test(p.azione) ? " " + fmtN(p.inGiro) : "") }));
         if (p.frase) P.nuv.appendChild(ui.el("small", { text: "«" + p.frase + "»" }));
         P.nuv.className = "pk-nuv " + tipoAz(p.azione) + (p.frase ? " lunga" : "");
+        // (chi sta in cima al tavolo: con la battuta la nuvoletta usciva dallo schermo in alto. Se c'è posto ai lati va su meno righe, poi scende quanto basta)
+        P.nuv.style.width = P.nuv.style.marginBottom = "";
+        var ra = P.av.getBoundingClientRect(), cx = ra.left + ra.width / 2, manca = 4 - (ra.top - 4 - P.nuv.offsetHeight);
+        if (manca > 0 && p.frase && cx > 82 && cx < window.innerWidth - 82) { P.nuv.style.width = "max-content"; manca = 4 - (ra.top - 4 - P.nuv.offsetHeight); }
+        if (manca > 0) P.nuv.style.marginBottom = Math.round(4 - manca) + "px";
         void P.nuv.offsetWidth; P.nuv.classList.add("su");
       }
     }

@@ -16,8 +16,8 @@ window.SG_STIMA_DOMANDE = [
   // https://it.wikipedia.org/wiki/Gondola · https://artsandculture.google.com/story/arts-and-crafts-symbols-of-venice-the-squero-and-the-gondola-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/NQUhAh7CFgbMIA?hl=en
   { id: "1y0avbs", c: "spettacolo", v: 1, d: "Quanti pezzi ha il set LEGO del Colosseo di Roma?", r: 9036, m: 200000, u: "pezzi", x: "Quando uscì, nel 2020, era il set LEGO più grande mai fatto." },
   // https://it.wikipedia.org/wiki/Lego · https://brickset.com/sets/10276-1/Colosseum
-  { id: "1mr7wr7", c: "arte", v: 1, d: "Quante tonnellate di vernice servono per ridipingere tutta la Torre Eiffel (si rifà circa ogni 7 anni)?", r: 60, m: 500, u: "tonnellate", x: "Dal 1889 è stata ridipinta a mano per 19 volte." },
-  // https://en.wikipedia.org/wiki/Eiffel_Tower · https://www.france.fr/en/article/9-anecdotes-revealing-all-you-need-to-know-about-the-eiffel-tower/
+  { id: "1mr7wr7", c: "arte", v: 1, d: "Quante tonnellate di vernice servono per ridipingere tutta la Torre Eiffel (si rifà circa ogni 7 anni)?", r: 60, m: 500, u: "tonnellate", x: "Dal 1889 è stata ridipinta a mano 20 volte." },
+  // https://en.wikipedia.org/wiki/Eiffel_Tower · https://www.toureiffel.paris/en/the-monument/painting-eiffel-tower
   { id: "7pplp0", c: "arte", v: 1, d: "Quante piastrelle di ceramica coprono il tetto dell'Opera House di Sydney?", r: 1056006, m: 20000000, u: "piastrelle", x: "Sono state fabbricate in Svezia, in due colori: bianco lucido e crema opaco." },
   // https://en.wikipedia.org/wiki/Sydney_Opera_House · https://www.sydneyoperahouse.com/our-story/the-spherical-solution
   { id: "1rpqbst", c: "storia", v: 3, d: "Quanti giorni ci sono voluti per costruire la struttura dell'Empire State Building, dall'inizio dei lavori?", r: 410, m: 10000, u: "giorni", x: "Fu finito 12 giorni prima del previsto." },
@@ -34,8 +34,8 @@ window.SG_STIMA_DOMANDE = [
   // https://it.wikipedia.org/wiki/Caproni_Ca.60 · https://www.geopop.it/transaereo-noviplano-caproni-ca60-progetto-storia-curiosita/
   { id: "19mrmsu", c: "spazio", v: 1, d: "In quante lingue ci sono saluti registrati sul Golden Record, il disco d'oro lanciato con le sonde Voyager?", r: 55, m: 1000, u: "lingue", x: "Il disco è largo 30 cm e ha anche suoni della Terra e musiche di tutto il mondo." },
   // https://en.wikipedia.org/wiki/Voyager_Golden_Record · https://science.nasa.gov/mission/voyager/voyager-golden-record-overview
-  { id: "k1muum", c: "scienza", v: 1, d: "Quanti brevetti americani ha ottenuto in tutta la vita l'inventore Thomas Edison?", r: 1093, m: 20000, u: "brevetti", x: "Nessun altro inventore ha mai raggiunto questo numero di brevetti americani." },
-  // https://en.wikipedia.org/wiki/Thomas_Edison · https://edison.rutgers.edu/life-of-edison/biography
+  { id: "k1muum", c: "scienza", v: 1, d: "Quanti brevetti americani ha ottenuto in tutta la vita l'inventore Thomas Edison?", r: 1093, m: 20000, u: "brevetti", x: "Il suo primato è durato per decenni, ma oggi diversi inventori hanno più brevetti americani di lui." },
+  // https://en.wikipedia.org/wiki/Thomas_Edison · https://en.wikipedia.org/wiki/List_of_prolific_inventors
   { id: "1ic4o2j", c: "arte", v: 3, d: "Quanti centimetri è alto il quadro della Gioconda di Leonardo, esposto al Louvre?", r: 77, m: 500, u: "cm", x: "È largo 53 cm ed è dipinto su una tavola di legno di pioppo: più piccolo di quanto si pensi." },
   // https://artsandculture.google.com/asset/uQGZ28lYUJ3OGw?hl=en · https://www.studenti.it/gioconda_leonardo_da_vinci.html
   { id: "1e1egc0", c: "corpo", v: 1, d: "Quante ossa ci sono in una sola mano (polso compreso)?", r: 27, m: 600, u: "ossa", x: "8 del polso, 5 del palmo e 14 delle dita." },
@@ -144,8 +144,8 @@ window.SG_STIMA_DOMANDE = [
   // https://www.york.ac.uk/news-and-events/news/2018/research/never-forget-a-face/ · https://eprints.whiterose.ac.uk/id/eprint/137103/
   { id: "148wtt0", c: "corpo", v: 1, d: "Quanti metri sarebbe lungo l'intero apparato digerente di un adulto, se lo si potesse stendere (circa)?", r: 9, m: 300, u: "metri", x: "Sta tutto arrotolato nella pancia: la parte più lunga è l'intestino tenue." },
   // https://my.clevelandclinic.org/health/body/7041-digestive-system · https://kidshealth.org/en/parents/digestive-system.html
-  { id: "achbzd", c: "corpo", v: 2, d: "Quanti chilometri sarebbero lunghi tutti i vasi sanguigni di una persona, messi in fila uno dopo l'altro (circa)?", r: 96000, m: 1500000, u: "km", x: "Basterebbero per fare più di due volte il giro della Terra." },
-  // https://www.texasheart.org/heart-health/heart-information-center/topics/cardiovascular-system/ · https://health.clevelandclinic.org/facts-about-the-heart
+  { id: "achbzd", c: "corpo", v: 2, d: "Secondo la stima più famosa, quanti chilometri sarebbero lunghi tutti i vasi sanguigni di una persona messi in fila?", r: 96000, m: 1500000, u: "km", x: "È una stima di un secolo fa, più di due giri della Terra: gli studi recenti dicono molti meno." },
+  // https://www.texasheart.org/heart-health/heart-information-center/topics/cardiovascular-system/ · https://en.wikipedia.org/wiki/Blood_vessel
   { id: "z166bz", c: "corpo", v: 1, d: "Quante espressioni del viso, comprese quelle «miste» come «felicemente sorpreso», trovò uno studio del 2014?", r: 21, m: 500, u: "espressioni", x: "Prima se ne contavano solo 6: felice, triste, impaurito, arrabbiato, sorpreso e disgustato." },
   // https://news.osu.edu/computer-maps-21-distinct-emotional-expressions--even-happily-disgusted/ · https://time.com/43758/human-faces-can-express-at-least-21-distinct-emotions/
   { id: "8b4qvo", c: "natura", v: 3, d: "Quanti centimetri può crescere al massimo in un solo giorno il bambù, la pianta più veloce del mondo?", r: 91, m: 2500, u: "cm", x: "Ai panda il bambù piace parecchio: ne devono mangiare fino a 38 chili al giorno." },
@@ -162,8 +162,8 @@ window.SG_STIMA_DOMANDE = [
   // https://www.sciencedaily.com/releases/2011/01/110106144252.htm · https://en.wikipedia.org/wiki/Chaser_(dog)
   { id: "ztpatz", c: "natura", v: 2, d: "Quanti fusti (alberi) ha circa Pando, il bosco di pioppi dello Utah che in realtà è un unico essere vivente?", r: 47000, m: 1500000, u: "fusti", x: "È considerato l'essere vivente più pesante del mondo." },
   // https://qanr.usu.edu/western-aspen-alliance/pando/sizing-up · https://en.wikipedia.org/wiki/Pando_(tree)
-  { id: "ssuaou", c: "animali", v: 3, d: "Quanti anni è vissuta Ming, la vongola islandese più vecchia mai trovata?", r: 507, m: 2000, u: "anni", x: "Secondo National Geographic aveva 52 anni quando Elisabetta I salì al trono d'Inghilterra." },
-  // https://www.guinnessworldrecords.com/world-records/oldest-mollusc · https://www.nationalgeographic.com/news/2013/11/131116-oldest-clam-dead-ming-science-ocean-507/
+  { id: "ssuaou", c: "animali", v: 3, d: "Quanti anni è vissuta Ming, la vongola islandese più vecchia mai trovata?", r: 507, m: 2000, u: "anni", x: "Quando Elisabetta I salì al trono d'Inghilterra, nel 1558, aveva già quasi 60 anni." },
+  // https://www.guinnessworldrecords.com/world-records/oldest-mollusc · https://en.wikipedia.org/wiki/Ming_(clam)
   { id: "2qx3wb", c: "animali", v: 3, d: "Quanti minuti è rimasto sott'acqua lo zifio che nel 2020 ha fatto l'immersione più lunga mai misurata per un mammifero?", r: 222, m: 2500, u: "minuti", x: "Il record precedente era di 137 minuti e mezzo: due ore e un quarto." },
   // https://www.guinnessworldrecords.com/world-records/341455-longest-dive-by-a-mammal · https://www.sciencenews.org/article/cuviers-beaked-whale-longest-record-dive
   { id: "12ja73x", c: "animali", v: 2, d: "Un grifone di Rüppell fu urtato da un aereo sopra l'Africa nel 1973: a quanti metri di quota volava?", r: 11300, m: 75000, u: "metri", x: "Il record non è mai stato battuto da un uccello." },
@@ -172,7 +172,7 @@ window.SG_STIMA_DOMANDE = [
   // https://www.nationalgeographic.com/animals/article/150414-gray-whale-pacific-migration-endangered-ocean-animal-science · https://phys.org/news/2015-04-migrating-whale-distance.html
   { id: "ypp0rk", c: "animali", v: 3, d: "Quanti anni è vissuta Creme Puff, la gatta più longeva del mondo secondo il Guinness?", r: 38, m: 500, u: "anni", x: "Il suo padrone aveva trasformato il garage in un cinema con documentari sulla natura." },
   // https://www.guinnessworldrecords.com/world-records/oldest-cat-ever · https://en.wikipedia.org/wiki/Creme_Puff_(cat)
-  { id: "1h74fnl", c: "animali", v: 3, d: "Quanti anni è vissuto Tish, il pesce rosso più longevo mai registrato?", r: 43, m: 2000, u: "anni", x: "Lo vinse a sette anni a una bancarella di fiera, nel 1956, nel nord dell'Inghilterra." },
+  { id: "1h74fnl", c: "animali", v: 3, d: "Quanti anni è vissuto Tish, il pesce rosso più longevo mai registrato?", r: 43, m: 2000, u: "anni", x: "Un bambino di sette anni lo vinse a una bancarella di fiera nel 1956, nel nord dell'Inghilterra." },
   // https://www.guinnessworldrecords.com/world-records/70745-oldest-goldfish-ever · https://www.odditycentral.com/news/oldest-goldfish-ever-was-so-old-its-scales-turned-silver.html
   { id: "kgg3ne", c: "animali", v: 3, d: "Quante volte il proprio peso riesce a trascinare lo scarabeo stercorario Onthophagus taurus, l'insetto più forte?", r: 1141, m: 10000, u: "volte", x: "Per un essere umano di 70 kg sarebbe come trascinare circa 80 tonnellate, il peso di sei autobus a due piani." },
   // https://www.abc.net.au/science/articles/2010/03/25/2855697.htm · https://www.discovermagazine.com/the-mightiest-mite-dung-beetle-is-crowned-worlds-strongest-bug-1403
@@ -308,20 +308,20 @@ window.SG_STIMA_DOMANDE = [
   // http://www.guinnessworldrecords.com/world-records/longest-eyelash · https://www.standardmedia.co.ke/business/entertainment/article/2001543629/meet-the-woman-with-the-worlds-longest-eyelash-at-205cm
   { id: "8q7sdm", c: "corpo", v: 2, d: "Per quanti minuti interi è rimasto in posizione di plank il ceco Josef Šálek nel suo record Guinness del 2023?", r: 578, m: 10000, u: "minuti", x: "Sono quasi 9 ore e 39 minuti: ha battuto il record precedente di 9 ore e 30 minuti." },
   // https://www.guinnessworldrecords.com/world-records/longest-time-in-an-abdominal-plank-position · https://uk.style.yahoo.com/watch-man-set-world-record-090300422.html
-  { id: "983v48", c: "corpo", v: 2, d: "Quante maratone di fila, una al giorno, corse l'inglese Ben Smith tra il 2015 e il 2016?", r: 401, m: 5000, u: "maratone", x: "Ha cominciato il 1° settembre 2015 e ha finito a Bristol il 5 ottobre 2016, contro il bullismo." },
-  // https://athleticsweekly.com/?p=54164 · https://www.euronews.com/2016/10/05/uk-marathon-man-completes-anti-bullying-awareness-quest
-  { id: "1q1nsxf", c: "corpo", v: 2, d: "Quanti millimetri misura dal ponte alla punta il naso più lungo mai misurato su una persona, quello di Mehmet Özyürek?", r: 88, m: 1000, u: "mm", x: "Misurato nel 2001, nel 2010 e nel 2021: sempre uguale, quindi il naso non cresce con l'età." },
-  // https://en.wikipedia.org/wiki/Mehmet_%C3%96zy%C3%BCrek · https://www.guinnessworldrecords.com/news/2021/11/i-have-been-blessed-mehmet-ozyurek-on-his-record-breaking-nose-683648
+  { id: "983v48", c: "corpo", v: 2, d: "Quante maratone corse l'inglese Ben Smith nella sua impresa contro il bullismo, tra il 2015 e il 2016?", r: 401, m: 5000, u: "maratone", x: "Una al giorno: un infortunio lo fermò per qualche giorno, poi recuperò tutti i chilometri persi." },
+  // https://athleticsweekly.com/?p=54164 · https://www.itv.com/news/2016-10-05/runner-on-last-of-his-401-marathons-in-401-days-challenge
+  { id: "1q1nsxf", c: "corpo", v: 2, d: "Quanti millimetri misura dal ponte alla punta il naso più lungo mai misurato su una persona, quello di Mehmet Özyürek?", r: 88, m: 1000, u: "mm", x: "Misurato nel 2001, nel 2010 e nel 2021: in vent'anni non è cambiato di un millimetro." },
+  // https://en.wikipedia.org/wiki/Mehmet_%C3%96zy%C3%BCrek · https://pubmed.ncbi.nlm.nih.gov/35994354/
   { id: "13lw61q", c: "corpo", v: 2, d: "Quanti tatuaggi aveva sul corpo Ötzi, l'uomo del ghiaccio trovato sulle Alpi, vissuto circa 5.000 anni fa?", r: 61, m: 300, u: "tatuaggi", x: "Sono righette e croci, soprattutto su schiena e gambe, vicino alle articolazioni." },
   // https://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery · https://en.wikipedia.org/wiki/%C3%96tzi
-  { id: "lbl5qc", c: "corpo", v: 3, d: "Per quante ore di fila ha abbracciato un albero la keniana Truphena Muthoni nel dicembre 2025, record Guinness?", r: 72, m: 750, u: "ore", x: "Il record precedente era suo: 48 ore, all'inizio del 2025." },
-  // https://www.guinnessworldrecords.com/world-records/118275-longest-time-to-hug-a-tree · https://news.mongabay.com/2025/12/kenyan-woman-hugs-tree-for-72-hours-in-protest-against-loss-of-beloved-trees/
+  { id: "lbl5qc", c: "corpo", v: 3, d: "Per quante ore di fila ha abbracciato un albero la keniana Truphena Muthoni nel dicembre 2025, record Guinness?", r: 72, m: 750, u: "ore", x: "All'inizio del 2025 ne aveva fatte 48: un ghanese le soffiò il record con 50, e lei rispose così." },
+  // https://www.guinnessworldrecords.com/world-records/118275-longest-time-to-hug-a-tree · https://www.the-star.co.ke/news/2026-01-26-guiness-recognises-truphenas-72-hour-record
   { id: "13emy7o", c: "corpo", v: 3, d: "Che numero di scarpe europeo portava, circa, Robert Wadlow, l'uomo più alto della storia?", r: 75, m: 500, u: "numero", x: "Secondo il sistema americano era un 37, contro il 12 di un uomo alto." },
   // https://en.wikipedia.org/wiki/Robert_Wadlow · https://www.guinnessworldrecords.com/world-records/largest-feet-ever
   { id: "539vby", c: "corpo", v: 2, d: "Quanti denti ha in bocca il malese Prathab Muniandy, record Guinness del 2023 per la bocca più piena?", r: 42, m: 150, u: "denti", x: "Un adulto di solito ne ha 32: lui se n'è accorto a un pranzo di famiglia nel 2021." },
   // https://www.guinnessworldrecords.com/world-records/most-teeth-in-a-mouth · https://www.thestar.com.my/news/nation/2026/03/18/malaysian-man-sets-guinness-world-record-for-most-teeth-in-mouth
-  { id: "93x4su", c: "scienza", v: 3, d: "Quanti anni aveva Frank Epperson quando inventò per caso il ghiacciolo, lasciando fuori una bibita una notte d'inverno?", r: 11, m: 200, u: "anni", x: "Lo brevettò nel 1923, da adulto." },
-  // https://en.wikipedia.org/wiki/Ice_pop · https://lemelson.mit.edu/resources/frank-epperson
+  { id: "93x4su", c: "scienza", v: 3, d: "Quanti anni aveva Frank Epperson quando inventò per caso il ghiacciolo, lasciando fuori una bibita una notte d'inverno?", r: 11, m: 200, u: "anni", x: "Lo brevettò nel 1924, da adulto." },
+  // https://en.wikipedia.org/wiki/Ice_pop · https://patents.google.com/patent/US1505592
   { id: "ugblp2", c: "scienza", v: 3, d: "In una stanza, quante persone servono perché sia più probabile che due di loro compiano gli anni lo stesso giorno?", r: 23, m: 400, u: "persone", x: "Con 70 persone la probabilità che due compiano gli anni insieme sale al 99,9%." },
   // https://en.wikipedia.org/wiki/Birthday_problem · https://math.hmc.edu/funfacts/?p=206
   { id: "1kawsf7", c: "animali", v: 2, d: "Quante vertebre ha nel collo una giraffa, il collo più lungo di tutti?", r: 7, m: 75, u: "vertebre", x: "Quante ne ha una persona: ogni osso della giraffa è però enorme." },
@@ -400,8 +400,8 @@ window.SG_STIMA_DOMANDE = [
   // https://archive.seattletimes.com/archive/19990803/2975327/snowfall-breaks-record----mt-baker-topped-out-at-95-feet · https://www.mtbaker.us/snow-report/snowfall-statistics
   { id: "rl1jte", c: "animali", v: 2, d: "Quanti grammi pesava la femmina di wētā gigante che detiene il record di insetto adulto più pesante mai pesato?", r: 71, m: 2000, u: "grammi", x: "Era piena di uova: di solito questi grilloni pesano meno della metà." },
   // http://www.guinnessworldrecords.com/world-records/heaviest-insect · https://predatorfreenz.org/?p=9681
-  { id: "5arvgu", c: "animali", v: 2, d: "Quanti centimetri è lungo, zampe stese, lo stecco del Borneo che fu l'insetto più lungo mai trovato?", r: 57, m: 300, u: "cm", x: "Un abitante lo regalò a uno studioso nel 1989, ma restò senza nome scientifico fino al 2008." },
-  // https://en.wikipedia.org/wiki/Phobaeticus_chani · https://www.nbcnews.com/id/wbna27228564
+  { id: "5arvgu", c: "animali", v: 2, d: "Quanti centimetri è lungo, zampe stese, lo stecco del Borneo che nel 2008 era l'insetto più lungo del mondo?", r: 57, m: 300, u: "cm", x: "Un abitante lo regalò a uno studioso nel 1989, ma restò senza nome scientifico fino al 2008." },
+  // https://en.wikipedia.org/wiki/Phobaeticus_chani · https://www.guinnessworldrecords.com/world-records/84831-longest-insect
   { id: "5f0ij3", c: "animali", v: 2, d: "Quanti centimetri era lunga Medusa, il pitone reticolato più lungo mai tenuto in cattività, misurato nel 2011?", r: 767, m: 5000, u: "centimetri", x: "Mangiava conigli, maiali e perfino cervi, ma solo un pasto ogni due settimane circa." },
   // https://www.guinnessworldrecords.com/world-records/longest-snake-ever-captivity · https://reptilesmagazine.com/reticulated-python-from-kansas-city-mo-is-worlds-longest-snake/
   { id: "o3c4je", c: "animali", v: 2, d: "Quanti km/h ha toccato, seguito da un aereo in Texas nel 2009, il pipistrello dalla coda libera, il più veloce?", r: 160, m: 6000, u: "km/h", x: "Di solito però vola molto più piano: in media circa 20 km/h." },
@@ -586,20 +586,20 @@ window.SG_STIMA_DOMANDE = [
   // https://www.istat.it/wp-content/uploads/2026/04/cultura-tempo-libero.pdf · https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf
   { id: "19sbqyd", c: "italiani", v: 3, p: 1, d: "Quanti ragazzi di 18 e 19 anni su 100 vanno a ballare almeno una volta in un anno?", r: 64, m: 100, u: "su 100", x: "Tra i 15 e i 17 anni sono le ragazze a ballare più dei ragazzi." },
   // https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf
-  { id: "1nrkphf", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, non guardano mai la TV?", r: 12, m: 100, u: "su 100", x: "Sopra i 65 anni quasi tutti la guardano: il telecomando è sacro." },
-  // https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf
-  { id: "1hvgy8v", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, in un anno non leggono neanche un libro per piacere?", r: 60, m: 100, u: "su 100", x: "Le donne leggono più degli uomini a tutte le età, con oltre 10 punti di distacco." },
-  // https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf
+  { id: "1nrkphf", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, non guardano mai la TV?", r: 13, m: 100, u: "su 100", x: "Sopra i 65 anni quasi tutti la guardano: il telecomando è sacro." },
+  // https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf · https://www.istat.it/comunicato-stampa/tv-radio-e-informazione-anni-2024-2025/
+  { id: "1hvgy8v", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, in un anno non leggono neanche un libro per piacere?", r: 58, m: 100, u: "su 100", x: "Le donne leggono più degli uomini a tutte le età, con oltre 10 punti di distacco." },
+  // https://www.istat.it/storage/ASI/2025/capitoli/C10.pdf · https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf
   { id: "1pvureb", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, non fanno sport con continuità?", r: 70, m: 100, u: "su 100", x: "Nel 1959 a fare sport con costanza erano meno di 3 su 100." },
   // https://www.istat.it/wp-content/uploads/2026/04/cultura-tempo-libero.pdf
-  { id: "1cdlv8n", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, nei giorni non festivi pranzano di solito a casa?", r: 72, m: 100, u: "su 100", x: "Al Sud e nelle Isole si torna molto di più; i meno a tavola a casa sono i bambini e gli uomini sui 40." },
-  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf
-  { id: "1t884n5", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, a colazione prendono solo caffè o tè, oppure la saltano?", r: 19, m: 100, u: "su 100", x: "Le donne fanno una colazione vera un po' più spesso degli uomini." },
-  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf
+  { id: "1cdlv8n", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, nei giorni non festivi pranzano di solito a casa?", r: 71, m: 100, u: "su 100", x: "Al Sud e nelle Isole si torna molto di più; i meno a tavola a casa sono i bambini e gli uomini tra i 35 e i 54 anni." },
+  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf · https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf
+  { id: "1t884n5", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, a colazione prendono solo caffè o tè, oppure la saltano?", r: 20, m: 100, u: "su 100", x: "Le donne fanno una colazione vera un po' più spesso degli uomini." },
+  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf · https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf
   { id: "10kl32u", c: "italiani", v: 2, p: 1, d: "Quante famiglie italiane su 100 hanno la lavastoviglie?", r: 58, m: 100, u: "su 100", x: "Al Sud e nelle Isole è molto meno diffusa che al Centro-Nord." },
   // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf
-  { id: "wrne7s", c: "italiani", v: 3, p: 1, d: "Quanti italiani che lavorano su 100 si dicono soddisfatti del proprio lavoro?", r: 78, m: 100, u: "su 100", x: "I più contenti stanno nel Nord-est." },
-  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf
+  { id: "wrne7s", c: "italiani", v: 3, p: 1, d: "Quanti italiani che lavorano su 100 si dicono soddisfatti del proprio lavoro?", r: 79, m: 100, u: "su 100", x: "I più contenti stanno al Centro-Nord." },
+  // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf · https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf
   { id: "1it62v4", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100 d'estate fanno una vacanza di almeno 4 notti?", r: 27, m: 100, u: "su 100" },
   // https://www.istat.it/wp-content/uploads/2025/12/ASI-2025-volume-integrale.pdf
   { id: "mfzy9l", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, in famiglia usano il dialetto, anche solo mescolato all'italiano?", r: 38, m: 100, u: "su 100", x: "Con gli estranei il dialetto quasi sparisce: lo usa poco più di uno su dieci." },
@@ -614,14 +614,14 @@ window.SG_STIMA_DOMANDE = [
   // https://www.istat.it/comunicato-stampa/gli-animali-domestici-in-italia-anno-2024/
   { id: "1vtbgb3", c: "italiani", v: 3, p: 1, d: "Quante famiglie italiane su 100 si fidano a bere l'acqua del rubinetto?", r: 70, m: 100, u: "su 100", x: "La fiducia è più alta nel Nord-est e più bassa nelle Isole." },
   // https://www.istat.it/storage/rapporti-tematici/sdgs/2026/Goal6-2026.pdf · https://www.istat.it/comunicato-stampa/le-statistiche-sullacqua-anni-2023-2025/
-  { id: "10mihdi", c: "italiani", v: 2, p: 1, d: "Quante famiglie italiane su 100 sono formate da una persona sola?", r: 36, m: 100, u: "su 100", x: "Trent'anni fa erano circa una su cinque." },
-  // https://www.istat.it/wp-content/uploads/2026/03/EV_30_03_2026_Orsini_Sante.pdf
-  { id: "17k6ehx", c: "italiani", v: 3, p: 1, d: "Quante famiglie italiane su 100 sono una coppia con figli?", r: 29, m: 100, u: "su 100", x: "Trent'anni fa erano quasi la metà." },
-  // https://www.istat.it/wp-content/uploads/2026/03/EV_30_03_2026_Orsini_Sante.pdf
-  { id: "vplzcd", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100, dai 14 anni in su, pensano che ci si possa fidare della maggior parte della gente?", r: 23, m: 100, u: "su 100", x: "La soddisfazione per gli amici invece è altissima: quasi 8 su 10 ne sono contenti." },
-  // https://www.istat.it/wp-content/uploads/2025/11/05-Relazioni-sociali.pdf
-  { id: "1e357xa", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, negli ultimi tre mesi non hanno usato internet?", r: 18, m: 100, u: "su 100", x: "Dai 75 anni in su usa la rete quasi uno su tre: erano molti meno pochi anni fa." },
-  // https://www.istat.it/comunicato-stampa/cittadini-e-ict-anno-2024/
+  { id: "10mihdi", c: "italiani", v: 2, p: 1, d: "Quante famiglie italiane su 100 sono formate da una persona sola?", r: 37, m: 100, u: "su 100", x: "Trent'anni fa erano circa una su cinque." },
+  // https://www.istat.it/wp-content/uploads/2026/03/EV_30_03_2026_Orsini_Sante.pdf · https://www.istat.it/wp-content/uploads/2026/05/Capitolo-2.pdf
+  { id: "17k6ehx", c: "italiani", v: 3, p: 1, d: "Quante famiglie italiane su 100 sono una coppia con figli?", r: 28, m: 100, u: "su 100", x: "Trent'anni fa erano quasi la metà." },
+  // https://www.istat.it/wp-content/uploads/2026/03/EV_30_03_2026_Orsini_Sante.pdf · https://www.istat.it/wp-content/uploads/2026/05/Capitolo-2.pdf
+  { id: "vplzcd", c: "italiani", v: 3, p: 1, d: "Quanti italiani su 100, dai 14 anni in su, pensano che ci si possa fidare della maggior parte della gente?", r: 22, m: 100, u: "su 100", x: "La soddisfazione per gli amici invece è altissima: quasi 8 su 10 ne sono contenti." },
+  // https://www.istat.it/wp-content/uploads/2025/11/05-Relazioni-sociali.pdf · https://www.istat.it/wp-content/uploads/2026/10/05-Relazioni-sociali.pdf
+  { id: "1e357xa", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 6 anni in su, negli ultimi tre mesi non hanno usato internet?", r: 17, m: 100, u: "su 100", x: "Dai 75 anni in su usa la rete più di uno su tre: erano molti meno pochi anni fa." },
+  // https://www.istat.it/comunicato-stampa/cittadini-e-ict-anno-2024/ · https://www.istat.it/comunicato-stampa/cittadini-e-ict-anno-2025/
   { id: "1xyxzzg", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, tra 18 e 69 anni, mangiano 5 porzioni di frutta e verdura al giorno?", r: 7, m: 100, u: "su 100", x: "Il traguardo del «five a day» resta un miraggio per quasi tutti." },
   // https://www.epicentro.iss.it/passi/pdf2026/Report%20PASSI%202023-2024.pdf
   { id: "hj6fbu", c: "italiani", v: 2, p: 1, d: "Quanti italiani adulti su 100 dicono di mangiare la pasta tutti i giorni o quasi?", r: 20, m: 100, u: "su 100", x: "In media gli italiani intervistati la mangiano 3,7 volte a settimana." },
@@ -652,8 +652,8 @@ window.SG_STIMA_DOMANDE = [
   // https://yougov.com/it-it/articoli/23340-2-italiani-su-10-hanno-paura-di-volare · https://www.unobravo.com/post/paura-di-volare-aerofobia
   { id: "vjqq9r", c: "italiani", v: 1, p: 1, d: "Tra gli italiani che hanno paura di volare, quanti su 100 dicono di prendere lo stesso l'aereo?", r: 58, m: 100, u: "su 100", x: "Quasi nessuno ha paura per un incidente vissuto di persona: solo il 2%." },
   // https://yougov.com/it-it/articoli/23340-2-italiani-su-10-hanno-paura-di-volare · https://www.santagostino.it/magazine-psiche/paura-di-volare/
-  { id: "14y47w8", c: "italiani", v: 3, p: 1, d: "Quanti italiani con animali in casa su 100 dicono di dormire insieme a loro nel letto?", r: 54, m: 100, u: "su 100", x: "Il 58% di chi ha un animale dice di spendere meno di 50 euro al mese per lui." },
-  // https://www.greenme.it/animali/eurispes-animali/ · https://www.ladige.it/attualita/eurispes-italiani-spendono-di-piu-e-dormono-insieme-ai-loro-animali-dehi18lw
+  { id: "14y47w8", c: "italiani", v: 3, p: 1, d: "Quanti italiani con animali in casa su 100 dicono di dormire insieme a loro nel letto?", r: 54, m: 100, u: "su 100", x: "Nel 2026 più della metà di chi ha un animale spende per lui tra 31 e 100 euro al mese." },
+  // https://www.greenme.it/animali/eurispes-animali/ · https://www.leurispes.it/gli-animali-nelle-famiglie-italiane-tra-amore-costi-e-nuove-tutele-legali/
   { id: "8x7t0b", c: "italiani", v: 2, p: 1, d: "Chi ha animali in casa: quanti su 100 dicono di rinunciare senza problemi a certe uscite o viaggi per loro?", r: 46, m: 100, u: "su 100", x: "Circa uno su tre dice di tagliare le proprie spese personali per spendere di più per l’animale." },
   // https://www.greenme.it/animali/eurispes-animali/ · https://www.ladige.it/attualita/eurispes-italiani-spendono-di-piu-e-dormono-insieme-ai-loro-animali-dehi18lw
   { id: "1e9y7xk", c: "italiani", v: 3, p: 1, d: "Sfida di Natale: quanti italiani su 100 preferiscono il pandoro al panettone?", r: 53, m: 100, u: "su 100", x: "Per 8 italiani su 10 questi due dolci sono i veri protagonisti delle feste." },
@@ -664,7 +664,7 @@ window.SG_STIMA_DOMANDE = [
   // https://www.damast.it/en/gli-italiani-e-la-doccia-indagine-doxa/ · https://www.geopop.it/quanto-spesso-ci-laviamo-davvero-i-numeri-dietro-il-mito-del-popolo-piu-pulito-deuropa/
   { id: "1ikxor3", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 dicono di cantare sotto la doccia?", r: 75, m: 100, u: "su 100", x: "Secondo lo stesso sondaggio c’è anche chi sotto la doccia risponde al telefono." },
   // https://www.damast.it/en/gli-italiani-e-la-doccia-indagine-doxa/ · https://sanmarinortv.sm/radio/music-news-c25/le-canzoni-italiane-piu-cantate-sotto-la-doccia-a261434
-  { id: "1gi7k96", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 dicono di aver ricevuto almeno un regalo sgradito lo scorso Natale?", r: 44, m: 100, u: "su 100", x: "Tra chi non rivende i regali sbagliati c’è anche chi ha paura di farsi scoprire." },
+  { id: "1gi7k96", c: "italiani", v: 2, p: 1, d: "In un sondaggio del 2025, quanti italiani su 100 avevano ricevuto almeno un regalo sgradito il Natale prima?", r: 44, m: 100, u: "su 100", x: "Tra chi non rivende i regali sbagliati c’è anche chi ha paura di farsi scoprire." },
   // https://www.quotidiano.net/economia/regali-indesiderati-natale-df119969 · https://www.teleborsa.it/News/2025/12/18/natale-regali-indesiderati-cresce-regifting-onlinge-strizzando-l-occhio-alla-sostenibilita-125.html
   { id: "1ll4o5x", c: "italiani", v: 3, p: 1, d: "Chi riceve un regalo di Natale sgradito: quanti su 100 dicono di rifilarlo a qualcun altro?", r: 22, m: 100, u: "su 100", x: "Dopo gli amici, i regali sbagliati arrivano soprattutto dal partner." },
   // https://www.quotidiano.net/economia/regali-indesiderati-natale-df119969 · https://www.teleborsa.it/News/2025/12/18/natale-regali-indesiderati-cresce-regifting-onlinge-strizzando-l-occhio-alla-sostenibilita-125.html
@@ -690,8 +690,8 @@ window.SG_STIMA_DOMANDE = [
   // https://www.istat.it/wp-content/uploads/2026/03/Trenta-anni-di-vita-quotidiana-Ebook.pdf
   { id: "15ydnz1", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100, dai 3 anni in su, considerano il pranzo il pasto principale della giornata?", r: 63, m: 100, u: "su 100", x: "Dal 1993 è cresciuto parecchio il partito di chi punta sulla colazione." },
   // https://www.istat.it/wp-content/uploads/2026/03/Trenta-anni-di-vita-quotidiana-Ebook.pdf
-  { id: "1f3w7si", c: "italiani", v: 2, p: 1, d: "Su 100 viaggi fatti dagli italiani in un anno, quanti restano in Italia?", r: 79, m: 100, u: "su 100", x: "La regione più scelta per le vacanze è la Toscana." },
-  // https://www.istat.it/it/files/2024/04/REPORT_VIAGGIEVACANZE_2023.pdf
+  { id: "1f3w7si", c: "italiani", v: 2, p: 1, d: "Su 100 viaggi fatti dagli italiani in un anno, quanti restano in Italia?", r: 79, m: 100, u: "su 100", x: "Nel 2024 la regione più scelta per le vacanze è stata l'Emilia-Romagna." },
+  // https://www.istat.it/it/files/2024/04/REPORT_VIAGGIEVACANZE_2023.pdf · https://noi-italia.istat.it/pagina.php?id=3&categoria=8&action=show&L=0
   { id: "1d6hps", c: "italiani", v: 3, p: 1, d: "Anas ha osservato chi viaggia per strada: su 100 passeggeri seduti dietro, quanti avevano la cintura?", r: 65, m: 100, u: "su 100", x: "Tre anni prima erano appena uno su quattro." },
   // https://tg24.sky.it/cronaca/2026/05/21/guida-italia-ricerca-anas · https://www.italpress.com/?p=687652
   { id: "15uh42n", c: "italiani", v: 3, p: 1, d: "Quanti automobilisti su 100 dicono ad Anas di non usare mai il telefono alla guida?", r: 35, m: 100, u: "su 100", x: "Eppure tre su quattro ritengono il cellulare al volante pericoloso." },
@@ -706,8 +706,8 @@ window.SG_STIMA_DOMANDE = [
   // https://www.cnos-fap.it/sites/default/files/rapporti/sintesi-eurispes2024.pdf · https://www.ilfattoquotidiano.it/2024/05/29/perche-gli-italiani-si-rivolgono-a-maghi-e-cartomanti-nellincertezza-dei-nostri-tempi-credere-in-qualcosa-diventa-sempre-piu-unurgenza/7566472/
   { id: "y3ds95", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 dicono di credere che certe persone abbiano poteri da sensitivi?", r: 26, m: 100, u: "su 100", x: "C'è chi crede pure ai numeri fortunati o sfortunati: quasi uno su quattro." },
   // https://www.cnos-fap.it/sites/default/files/rapporti/sintesi-eurispes2024.pdf · https://www.ilfattoquotidiano.it/2024/05/29/perche-gli-italiani-si-rivolgono-a-maghi-e-cartomanti-nellincertezza-dei-nostri-tempi-credere-in-qualcosa-diventa-sempre-piu-unurgenza/7566472/
-  { id: "f0y9u", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 si dichiarano vegetariani?", r: 7, m: 100, u: "su 100", x: "Quasi 9 vegetariani e vegani su 10 dicono di sentirsi meglio fisicamente." },
-  // https://www.cnos-fap.it/sites/default/files/rapporti/sintesi-eurispes2024.pdf · https://tg24.sky.it/lifestyle/2024/11/01/world-vegan-day-vegani-italia
+  { id: "f0y9u", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 si dichiarano vegetariani?", r: 5, m: 100, u: "su 100", x: "Quasi 9 vegetariani e vegani su 10 dicono di sentirsi meglio fisicamente." },
+  // https://www.cnos-fap.it/sites/default/files/rapporti/sintesi-eurispes2024.pdf · https://www.leurispes.it/vegetariani-vegani-italia-dati-eurispes/
   { id: "183dwvk", c: "italiani", v: 2, p: 1, d: "Quanti italiani adulti su 100 dicono di non bere mai caffè?", r: 6, m: 100, u: "su 100", x: "Più di uno su cinque si definisce invece un bevitore accanito." },
   // https://yougov.com/it-it/articoli/49778-6-curiosita-sul-rapporto-che-gli-italiani-hanno-con-il-caffe · https://beverfood.com/ricerca-you-gov-2024-comportamenti-e-abitudini-consumo-italiani-caffe-wd/
   { id: "1a7h8u", c: "italiani", v: 2, p: 1, d: "Quanti italiani su 100 dicono di preferire il tè al caffè?", r: 19, m: 100, u: "su 100", x: "Il tè va forte soprattutto tra i giovanissimi." },

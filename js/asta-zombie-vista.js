@@ -46,7 +46,7 @@
       ".zb-zaini{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;--th:44px;--te:26px;--tf:11.5px;--tl:3;}",
       ".zb-zaini.lx{--th:84px;--te:46px;--tf:15px;--tl:3;gap:10px;}.zb-zaini.l0{--th:68px;--te:38px;--tf:13.5px;--tl:3;gap:8px;}",
       ".zb-zaini.lx .zb-n{font-size:1.25rem;}.zb-zaini.l0 .zb-n{font-size:1.1rem;}.zb-zaini.lx .zb-z,.zb-zaini.l0 .zb-z{gap:7px;padding:9px 10px 10px;}.zb-zaini.lx .zb-p,.zb-zaini.l0 .zb-p{gap:7px;}.zb-zaini.lx .zb-t,.zb-zaini.l0 .zb-t{gap:10px;padding:0 10px 0 8px;border-radius:14px;}",
-      ".zb-zaini.l1{--th:56px;--te:32px;--tf:12.5px;--tl:3;}.zb-zaini.l2{--th:46px;--te:27px;--tf:11.5px;--tl:3;}.zb-zaini.l3{--th:36px;--te:22px;--tf:10.5px;--tl:3;}.zb-zaini.l3 .zb-t{height:auto;min-height:var(--th);}",
+      ".zb-zaini.l1{--th:56px;--te:32px;--tf:12.5px;--tl:3;}.zb-zaini.l2{--th:46px;--te:27px;--tf:11.5px;--tl:3;}.zb-zaini.l3{--th:36px;--te:22px;--tf:10.5px;--tl:3;}.zb-zaini.l3 .zb-t{height:auto;min-height:var(--th);}.zb-zaini.l3 .zb-z:not(.fuori) .zb-t{padding-top:3px;padding-bottom:3px;}",
       ".zb-zaini::-webkit-scrollbar{display:none;}",
       ".zb-z{flex:none;display:flex;flex-direction:column;gap:5px;padding:7px 8px 8px;border-radius:14px;background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);transition:opacity .4s;}",
       ".zb-z.ora{box-shadow:inset 0 0 0 1.5px var(--n-lampone),0 8px 18px -10px rgba(224,34,90,.7);background:var(--o-carta-viva);}",
@@ -302,7 +302,7 @@
       if (P.k === "fase") {
         carta.classList.add("fase");
         corpo.appendChild(el("div", "em", m.e));
-        corpo.appendChild(el("div", "t", (m.notte ? "Notte " : "Giorno ") + m.g + " · " + m.nome));
+        corpo.appendChild(el("div", "t", (m.titolo || (m.notte ? "Notte " : "Giorno ") + m.g) + " · " + m.nome));
         corpo.appendChild(el("div", "s", T.spiega[m.tipo] || ""));
       } else if (P.k === "m" || P.k === "deciso") {
         var mm = r.momenti[P.i];
@@ -384,7 +384,7 @@
       root.setAttribute("data-p", p);   // (la slide che si vede, per le prove)
       var tops = muovi ? righe.map(function (R0) { return R0.riga.offsetTop; }) : null, nvPrima = vivi.textContent;
       for (var q = P.i; q >= 0; q--) if (r.momenti[q].k === "fase") { faseOra = r.momenti[q]; break; }
-      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? T.alba : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
+      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? T.alba : faseOra.titolo ? (T.faseIcona || "🏁") + " " + faseOra.titolo : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
       var nv = S.filter(function (s) { return !s.fuori; }).length;
       vivi.innerHTML = ""; vivi.appendChild(document.createTextNode(T.vivi[0] + " " + nv + " ")); vivi.appendChild(el("small", null, T.vivi[1]));
       if (muovi && nvPrima && vivi.textContent !== nvPrima) anim(vivi, [{ transform: "scale(1.18)", opacity: 0.5 }, { transform: "none", opacity: 1 }], 520);
@@ -456,7 +456,8 @@
         }
         return true;
       }
-      ["lx", "l0", "l1", "l2", "l3"].some(function (l) { zaini.className = base + l; return zaini.scrollHeight <= zaini.clientHeight + 1 && paroleIntere(); }) || (zaini.className = base + "l3");
+      // (24 dic 2026, la regola «niente scritte ingrandite quando si è in pochi») sul telefono la misura è al massimo quella della partita piena: le due più grandi solo sul computer
+      (window.SG && SG.computer && SG.computer() ? ["lx", "l0", "l1", "l2", "l3"] : ["l1", "l2", "l3"]).some(function (l) { zaini.className = base + l; return zaini.scrollHeight <= zaini.clientHeight + 1 && paroleIntere(); }) || (zaini.className = base + "l3");
     }
     if (window.ResizeObserver) new ResizeObserver(function () { if (root.isConnected) requestAnimationFrame(misura); }).observe(root);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { NV.misura = ""; misura(); });
