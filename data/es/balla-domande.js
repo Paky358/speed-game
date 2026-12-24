@@ -2,7 +2,7 @@
    DATI — Le notizie de "La Balla Colossale" IN SPAGNOLO (24 dic 2026), per la Spagna e per l'America Latina insieme.
    SPENTO: nessuno carica questo file (la costruzione del sito prende solo data/*.js, non data/es/).
    Stessa forma e stesso nome (SG_BALLA) di data/balla-domande.js; cat resta la chiave italiana.
-   Regole e quelle rimaste fuori: docs/giochi/balla.md e docs/inglese/balla-fuori-spagnolo.md.
+   Regole e quelle rimaste fuori: docs/giochi/balla.md e docs/spagnolo/balla-fuori.md.
    ========================================================= */
 window.SG_BALLA = [
   { domanda: "Barbie no es Barbie a secas. El nombre completo de la muñeca es...", rispostaVera: "Barbara Millicent Roberts", balleCasa: ["Barbara Evelyn Carson", "Barbara Louise Miller", "Bernadette Mary Sinclair"], cat: "invenzioni" },

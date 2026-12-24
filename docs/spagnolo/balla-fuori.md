@@ -1,6 +1,6 @@
 # La Balla Colossale in spagnolo: le notizie rimaste fuori (24 dic 2026)
 
-Si è partiti dalle 1.000 inglesi: tenute 983, fuori 17. Quelle già fuori in inglese sono in balla-fuori.md. Il testo è quello italiano.
+Si è partiti dalle 1.000 inglesi: tenute 983, fuori 17. Quelle già fuori in inglese sono in docs/inglese/balla-fuori.md. Il testo è quello italiano.
 
 - Quando nel 1911 rubarono la Gioconda, tra i sospettati interrogati dalla polizia c'era... → **Pablo Picasso** (troppo nota: Picasso sospettato per la Gioconda e un aneddoto molto diffuso in spagnolo (e Picasso e spagnolo))
 - La parola «tifoso» viene da... → **il tifo, la malattia** (si indovina: «tifoso» porta al tifo)
