@@ -314,60 +314,93 @@ window.SG_IMPOSTORE = [
 
   { id: "social", icona: "📱", nome: "Internet e social",
     coppie:
-      "Ice Bucket Challenge/Harlem Shake|Sponsorizzata/Televendita|Diretta/Videomessaggio|Algoritmo/Cookie|Gruppo Facebook/Canale Telegram|" +
-      "Stato di WhatsApp/Nota di Instagram|Bloccare/Silenziare|Profilo falso/Account privato|Bufala/Clickbait|Balletto/Lip sync|LinkedIn/Indeed|" +
-      "Vinted/Subito.it|Temu/Shein|Just Eat/TheFork|Twitch/Discord|ChatGPT/Gemini|Catena di Sant'Antonio/Gruppo dei genitori|Spoiler/Anteprima|" +
-      "Uscire dal gruppo/Archiviare la chat|Didascalia/Biografia|Match/Superlike|Too Good To Go/Groupon|CapCut/Canva|Photoshop/Paint|Google Drive/WeTransfer|" +
-      "Satispay/Apple Pay|Intelligenza artificiale/Fotomontaggio|Sta scrivendo/Sta registrando un audio|Sito che si blocca/Coda per i biglietti|" +
-      "Facebook/Twitter|Spotify/Apple Music|Skype/Zoom|Gmail/Outlook|Storie/Reel|Post/Commento|Chat di gruppo/Chat privata|Meme/GIF|Troll/Hater|" +
-      "Streamer/Gamer|Maps/Waze|Booking/Airbnb|Foto profilo/Copertina|Nickname/Avatar|Disney+/Prime Video|Videoclip/Trailer|Codice sconto/Carta fedeltà|" +
-      "Carrello/Lista dei desideri|Spedizione/Reso|PayPal/Postepay|Chrome/Safari|Preferiti/Cronologia|Scaricare/Salvare|Link/Allegato|" +
-      "Screenshot/Registrazione schermo|Spunta blu/Spunta grigia|Ultimo accesso/Visualizzato|Phishing/Virus|Cloud/Backup|Sondaggio/Quiz|" +
-      "Sfida virale/Flash mob|E-book/Audiolibro|Modalità aereo/Non disturbare|Richiesta di amicizia/Invito|Tutorial/Recensione|Cliccare/Scrollare|" +
-      "Registrazione/Accesso" },
+      "Ice Bucket Challenge/Harlem Shake|Sponsorizzata/Televendita|Diretta/Videomessaggio|Gruppo Facebook/Canale Telegram|" +
+      "Stato di WhatsApp/Nota di Instagram|Bloccare/Silenziare|Profilo falso/Account privato|Bufala/Clickbait|" +
+      "Balletto/Lip sync|LinkedIn/Indeed|Vinted/Subito.it|Temu/Shein|Just Eat/TheFork|Twitch/Discord|ChatGPT/Gemini|" +
+      "Catena di Sant'Antonio/Gruppo dei genitori|Spoiler/Anteprima|Uscire dal gruppo/Archiviare la chat|" +
+      "Didascalia/Biografia|Match/Superlike|Too Good To Go/Groupon|CapCut/Canva|Photoshop/Paint|Google Drive/WeTransfer|" +
+      "Satispay/Apple Pay|Intelligenza artificiale/Fotomontaggio|Sta scrivendo/Sta registrando un audio|" +
+      "Sito che si blocca/Coda per i biglietti|Facebook/Twitter|Spotify/Apple Music|Skype/Zoom|Gmail/Outlook|" +
+      "Storie/Reel|Post/Commento|Chat di gruppo/Chat privata|Meme/GIF|Troll/Hater|Streamer/Gamer|Maps/Waze|" +
+      "Booking/Airbnb|Foto profilo/Copertina|Nickname/Avatar|Disney+/Prime Video|Videoclip/Trailer|Codice sconto/Carta fedeltà|" +
+      "Carrello/Lista dei desideri|Spedizione/Reso|PayPal/Postepay|Chrome/Safari|Preferiti/Cronologia|Scaricare/Salvare|" +
+      "Link/Allegato|Screenshot/Registrazione schermo|Spunta blu/Spunta grigia|Ultimo accesso/Visualizzato|" +
+      "Phishing/Virus|Cloud/Backup|Sondaggio/Quiz|Sfida virale/Flash mob|E-book/Audiolibro|Modalità aereo/Non disturbare|" +
+      "Richiesta di amicizia/Invito|Tutorial/Recensione|Cliccare/Scrollare" },
 
   { id: "anni90", icona: "📼", nome: "Anni '80, '90 e 2000",
     coppie:
-      "Rossana/Piccoli problemi di cuore|Ken il guerriero/L'Uomo Tigre|Le Superchicche/Kim Possible|Calippo/Solero|Scubidù/Perline|Diapositive/Rullino|" +
-      "Pallina rimbalzina/Manina appiccicosa|Totally Spies/Martin Mystère|Sister Act/School of Rock|One Direction/Tokio Hotel|Avril Lavigne/Hilary Duff|" +
-      "Drake & Josh/iCarly|Mucca e Pollo/Ed, Edd & Eddy|Beyblade/Bakugan|L'Allegro chirurgo/Indovina chi?|Forza 4/Battaglia navale|Micro Machines/Hot Wheels|" +
-      "Goleador/Fruittella|Tegolino/Kinder Brioss|Suonerie polifoniche/Loghi per il cellulare|Snake/Campo minato|Pagine Gialle/Agendina dei numeri|" +
-      "Televideo/Guida TV|Cresta col gel/Mèches|Piercing all'ombelico/Tatuaggio tribale|Sarabanda/La Corrida|Paperissima/Scherzi a parte|" +
-      "Tonio Cartonio/Giovanni Muciaccia|Super Liquidator/Gavettone|Morositas/Mentos|Chupa Chups/Push Pop|Giubbotto bomber/Giacca di jeans|Walkman/Discman|" +
-      "Tamagotchi/Furby|Cassetta/CD|Nokia/Motorola|SMS/MMS|Gettone/Scheda telefonica|Bim Bum Bam/Albero Azzurro|Striscia la notizia/Le Iene|" +
-      "Uomini e donne/Amici|Grande Fratello/L'isola dei famosi|Il Commissario Rex/Distretto di polizia|Medico in famiglia/I Cesaroni|" +
-      "Dragon Ball/Cavalieri dello zodiaco|Lady Oscar/Candy Candy|Sailor Moon/Magica Doremì|Digimon/Yu-Gi-Oh!|I Simpson/South Park|" +
-      "Super Nintendo/Sega Mega Drive|Tomb Raider/Resident Evil|Space Invaders/Pong|Polly Pocket/My Little Pony|Spice Girls/Backstreet Boys|883/Articolo 31|" +
-      "Whitney Houston/Celine Dion|Britney Spears/Christina Aguilera|Eminem/50 Cent|Macarena/Lambada|Lira/Euro|Fax/Segreteria telefonica|Cordless/Telefonino|" +
-      "Napster/eMule|Windows 95/Windows XP|Modem 56k/Chiavetta internet|Diddl/Hello Kitty|Smemoranda/Comix|Fiat Panda/Fiat Uno|Gormiti/Power Rangers|" +
-      "Figurine/Tazos|Radio Deejay/Radio Italia|Titanic/Pearl Harbor|Ritorno al futuro/E.T.|Zelig/Colorado|Big Babol/Brooklyn|Paninaro/Metallaro|" +
+      "Rossana/Piccoli problemi di cuore|Ken il guerriero/L'Uomo Tigre|Le Superchicche/Kim Possible|Calippo/Solero|" +
+      "Scubidù/Perline|Diapositive/Rullino|Pallina rimbalzina/Manina appiccicosa|Totally Spies/Martin Mystère|" +
+      "Sister Act/School of Rock|One Direction/Tokio Hotel|Avril Lavigne/Hilary Duff|Drake & Josh/iCarly|" +
+      "Mucca e Pollo/Ed, Edd & Eddy|Beyblade/Bakugan|L'Allegro chirurgo/Indovina chi?|Forza 4/Battaglia navale|" +
+      "Micro Machines/Hot Wheels|Goleador/Fruittella|Tegolino/Kinder Brioss|Suonerie polifoniche/Loghi per il cellulare|" +
+      "Snake/Campo minato|Pagine Gialle/Agendina dei numeri|Televideo/Guida TV|Cresta col gel/Mèches|Piercing all'ombelico/Tatuaggio tribale|" +
+      "Sarabanda/La Corrida|Paperissima/Scherzi a parte|Tonio Cartonio/Giovanni Muciaccia|Super Liquidator/Gavettone|" +
+      "Morositas/Mentos|Chupa Chups/Push Pop|Giubbotto bomber/Giacca di jeans|Walkman/Discman|Tamagotchi/Furby|" +
+      "Cassetta/CD|Nokia/Motorola|SMS/MMS|Gettone/Scheda telefonica|Bim Bum Bam/Albero Azzurro|Striscia la notizia/Le Iene|" +
+      "Uomini e donne/Amici|Grande Fratello/L'isola dei famosi|Il Commissario Rex/Distretto di polizia|" +
+      "Medico in famiglia/I Cesaroni|Dragon Ball/Cavalieri dello zodiaco|Lady Oscar/Candy Candy|Sailor Moon/Magica Doremì|" +
+      "Digimon/Yu-Gi-Oh!|I Simpson/South Park|Super Nintendo/Sega Mega Drive|Tomb Raider/Resident Evil|" +
+      "Space Invaders/Pong|Polly Pocket/My Little Pony|Spice Girls/Backstreet Boys|883/Articolo 31|Whitney Houston/Celine Dion|" +
+      "Britney Spears/Christina Aguilera|Eminem/50 Cent|Macarena/Lambada|Lira/Euro|Fax/Segreteria telefonica|" +
+      "Cordless/Telefonino|Napster/eMule|Windows 95/Windows XP|Modem 56k/Chiavetta internet|Diddl/Hello Kitty|" +
+      "Smemoranda/Comix|Fiat Panda/Fiat Uno|Gormiti/Power Rangers|Figurine/Tazos|Radio Deejay/Radio Italia|" +
+      "Titanic/Pearl Harbor|Ritorno al futuro/E.T.|Zelig/Colorado|Big Babol/Brooklyn|Paninaro/Metallaro|" +
       "Scaldamuscoli/Fascia per capelli|Sit-com/Soap opera|Carràmba! Che sorpresa/C'è posta per te|Willy il principe di Bel-Air/Otto sotto un tetto|" +
-      "Slime/Pongo|Jeans a zampa/Pantaloni a vita bassa|Timberland/Clarks|Swatch/Casio|Polaroid/Macchina usa e getta|Masterizzatore/Lettore DVD|" +
-      "Lettore MP3/Radiolina|Oasis/Blur|Aqua/Eiffel 65|Mountain bike/BMX|Il Mago Forest/Il Mago Silvan|Mara Venier/Raffaella Carrà|The Sims/SimCity|" +
-      "Linkin Park/Green Day|Il Gladiatore/Braveheart|Una mamma per amica/Settimo cielo|Dr. House/E.R.|Lost/Prison Break|Smallville/Buffy|" +
-      "Hannah Montana/Lizzie McGuire|High School Musical/Camp Rock|Cartoon Network/Disney Channel|Cioè/Top Girl|Super Mario Kart/Crash Team Racing|" +
-      "Armageddon/Deep Impact|Mamma ho perso l'aereo/Mrs. Doubtfire|Pretty Woman/Ghost|Dirty Dancing/Footloose|Grease/La febbre del sabato sera|" +
-      "Goonies/Stand by Me|Mission: Impossible/007|La Bella e la Bestia/La Sirenetta" },
+      "Slime/Pongo|Jeans a zampa/Pantaloni a vita bassa|Timberland/Clarks|Swatch/Casio|Polaroid/Macchina usa e getta|" +
+      "Masterizzatore/Lettore DVD|Lettore MP3/Radiolina|Oasis/Blur|Aqua/Eiffel 65|Mountain bike/BMX|Il Mago Forest/Il Mago Silvan|" +
+      "Mara Venier/Raffaella Carrà|The Sims/SimCity|Linkin Park/Green Day|Il Gladiatore/Braveheart|Una mamma per amica/Settimo cielo|" +
+      "Dr. House/E.R.|Lost/Prison Break|Smallville/Buffy|Hannah Montana/Lizzie McGuire|High School Musical/Camp Rock|" +
+      "Cartoon Network/Disney Channel|Cioè/Top Girl|Super Mario Kart/Crash Team Racing|Armageddon/Deep Impact|" +
+      "Mamma ho perso l'aereo/Mrs. Doubtfire|Pretty Woman/Ghost|Dirty Dancing/Footloose|Grease/La febbre del sabato sera|" +
+      "Goonies/Stand by Me|Mission: Impossible/007|La Bella e la Bestia/La Sirenetta|Flipper/Calcio balilla|" +
+      "Biglie/Tappi a corona|Mai dire gol/Quelli che il calcio|Lampada lava/Sfera al plasma|Frangetta/Codino|" +
+      "Crystal Ball/Sabbia magica|Tatuaggio trasferello/Brillantini sul viso|Canottiera a rete/Top a fascia|" +
+      "Gel/Lacca|Succo in brik/Bibita in lattina|Bigliettino in classe/Scritta sul banco|Colonia estiva/Scout|" +
+      "Recita scolastica/Saggio di danza|Televisore col tubo/Monitor del computer|Squillino/Trillo di MSN|" +
+      "Salvaschermo/Sfondo del desktop|Aserejé/Il ballo del qua qua|Gomma profumata/Temperino col serbatoio|" +
+      "Radiosveglia/Stereo col CD|Jingle della pubblicità/Sigla dei cartoni|Connessione che cade/Linea occupata|" +
+      "Sala LAN/Torneo alla console|Piccoli brividi/Il battello a vapore|Pista delle macchinine/Trenino elettrico|" +
+      "Canestro in cameretta/Freccette magnetiche|Scherzi telefonici/Suonare i campanelli|Caramelle Rossana/Mou|" +
+      "Fruttolo/Danette|Extension colorate/Treccine del mare|Ombretto azzurro/Matita nera sugli occhi|Pogo stick/Trampoli|" +
+      "Primo cellulare/Primo motorino|Top of the Pops/TRL|Robbie Williams/George Michael|Zaino a una spalla/Borsa a tracolla|" +
+      "Volantini dei giocattoli/Catalogo Postalmarket|Miccette/Stelline scintillanti" },
 
   { id: "storia", icona: "🏛️", nome: "Storia e miti",
     coppie:
       "Arciere/Lanciere|Ariete da guerra/Torre d'assedio|Plebeo/Patrizio|Ramo d'ulivo/Corona d'alloro|Messaggero a cavallo/Piccione viaggiatore|" +
       "Duello/Giostra medievale|Calamaio/Penna d'oca|Sigillo/Stemma|Aquila romana/Lupa capitolina|Filo di Arianna/Tela di Penelope|" +
       "Tallone d'Achille/Chioma di Sansone|Pomo della discordia/Mela di Newton|Caverna/Palafitta|Arco e frecce/Fionda|" +
-      "Scoperta del fuoco/Invenzione della ruota|Aratro/Mulino|Polvere da sparo/Dinamite|Ercole/Sansone|Fenice/Grifone|Yeti/Mostro di Loch Ness|" +
-      "Cavernicolo/Barbaro|Ponte levatoio/Fossato|Olimpo/Valhalla|Stregone/Druido|Thomas Edison/Nikola Tesla|Ghigliottina/Gogna|Zeus/Poseidone|" +
-      "Atena/Artemide|Apollo/Dioniso|Achille/Ulisse|Ettore/Paride|Ciclope/Minotauro|Pegaso/Centauro|Icaro/Prometeo|Cavallo di Troia/Vaso di Pandora|" +
-      "Romolo/Enea|Augusto/Costantino|Spartaco/Annibale|Gladiatore/Legionario|Centurione/Senatore|Acquedotto/Anfiteatro|Faraone/Sfinge|Piramide/Obelisco|" +
-      "Tutankhamon/Ramses|Geroglifici/Papiro|Spartani/Ateniesi|Socrate/Platone|Alessandro Magno/Attila|Carlo Magno/Re Artù|Lorenzo il Magnifico/Machiavelli|" +
-      "Spada/Scudo|Catapulta/Balestra|Drago/Unicorno|Maya/Aztechi|Etruschi/Fenici|Pompei/Ercolano|Magellano/Vasco da Gama|Odino/Thor|Valchiria/Amazzone|" +
+      "Scoperta del fuoco/Invenzione della ruota|Aratro/Mulino|Polvere da sparo/Dinamite|Ercole/Sansone|" +
+      "Fenice/Grifone|Yeti/Mostro di Loch Ness|Cavernicolo/Barbaro|Ponte levatoio/Fossato|Olimpo/Valhalla|" +
+      "Stregone/Druido|Thomas Edison/Nikola Tesla|Ghigliottina/Gogna|Zeus/Poseidone|Atena/Artemide|Apollo/Dioniso|" +
+      "Achille/Ulisse|Ettore/Paride|Ciclope/Minotauro|Pegaso/Centauro|Icaro/Prometeo|Cavallo di Troia/Vaso di Pandora|" +
+      "Romolo/Enea|Augusto/Costantino|Spartaco/Annibale|Gladiatore/Legionario|Centurione/Senatore|Acquedotto/Anfiteatro|" +
+      "Faraone/Sfinge|Piramide/Obelisco|Tutankhamon/Ramses|Geroglifici/Papiro|Spartani/Ateniesi|Socrate/Platone|" +
+      "Alessandro Magno/Attila|Carlo Magno/Re Artù|Lorenzo il Magnifico/Machiavelli|Spada/Scudo|Catapulta/Balestra|" +
+      "Drago/Unicorno|Maya/Aztechi|Etruschi/Fenici|Pompei/Ercolano|Magellano/Vasco da Gama|Odino/Thor|Valchiria/Amazzone|" +
       "Tavola rotonda/Santo Graal|Aristotele/Archimede|Pitagora/Euclide|Maria Antonietta/Luigi XVI|Rivoluzione francese/Rivoluzione industriale|" +
-      "Bastiglia/Versailles|Vittorio Emanuele II/Cavour|Alessandro Volta/Guglielmo Marconi|Medioevo/Rinascimento|Mammut/Dinosauro|Tirannosauro/Velociraptor|" +
-      "Clava/Ascia|Teseo/Perseo|Elena di Troia/Penelope|Cerbero/Idra|Afrodite/Ares|Ermes/Ade|Anubi/Ra|Mongoli/Unni|Zar/Kaiser|Alchimista/Astrologo|" +
-      "Atlantide/Eldorado|Foro romano/Pantheon|Mosaico/Affresco|Caligola/Marco Aurelio|Giuseppe Garibaldi/Camillo Benso di Cavour|Sirene/Arpie|" +
-      "Impero romano/Impero ottomano|Egizi/Babilonesi|Greci/Romani|Prima guerra mondiale/Seconda guerra mondiale|Guerra fredda/Guerra del Vietnam|" +
-      "Muraglia cinese/Vallo di Adriano|Peste nera/Colera|George Washington/Abramo Lincoln|Winston Churchill/Charles de Gaulle|Medici/Borgia|Cartagine/Troia|" +
-      "Iliade/Odissea|Seneca/Cicerone|Serse/Leonida|Marco Antonio/Ottaviano|Adriano/Traiano|Riccardo Cuor di Leone/Saladino|Federico II/Barbarossa|" +
-      "Francesco d'Assisi/Antonio da Padova|Maria Teresa d'Austria/Sissi|Hernán Cortés/Francisco Pizarro|Buffalo Bill/Billy the Kid" },
+      "Bastiglia/Versailles|Vittorio Emanuele II/Cavour|Alessandro Volta/Guglielmo Marconi|Medioevo/Rinascimento|" +
+      "Mammut/Dinosauro|Tirannosauro/Velociraptor|Clava/Ascia|Teseo/Perseo|Elena di Troia/Penelope|Cerbero/Idra|" +
+      "Afrodite/Ares|Ermes/Ade|Anubi/Ra|Mongoli/Unni|Zar/Kaiser|Alchimista/Astrologo|Atlantide/Eldorado|" +
+      "Foro romano/Pantheon|Mosaico/Affresco|Caligola/Marco Aurelio|Giuseppe Garibaldi/Camillo Benso di Cavour|" +
+      "Sirene/Arpie|Impero romano/Impero ottomano|Egizi/Babilonesi|Greci/Romani|Prima guerra mondiale/Seconda guerra mondiale|" +
+      "Guerra fredda/Guerra del Vietnam|Muraglia cinese/Vallo di Adriano|Peste nera/Colera|George Washington/Abramo Lincoln|" +
+      "Winston Churchill/Charles de Gaulle|Medici/Borgia|Cartagine/Troia|Iliade/Odissea|Seneca/Cicerone|" +
+      "Serse/Leonida|Marco Antonio/Ottaviano|Adriano/Traiano|Riccardo Cuor di Leone/Saladino|Federico II/Barbarossa|" +
+      "Francesco d'Assisi/Antonio da Padova|Maria Teresa d'Austria/Sissi|Hernán Cortés/Francisco Pizarro|" +
+      "Buffalo Bill/Billy the Kid|Trono/Corona|Armatura/Elmo|Botola/Passaggio segreto|Tesoro sepolto/Pentola d'oro|" +
+      "Castello stregato/Villa abbandonata|Giullare di corte/Saltimbanco|Cantastorie/Poeta|Spazzacamino/Lampionaio|" +
+      "Oracolo/Cartomante|Profezia/Maledizione|Pozione magica/Elisir di lunga vita|Sfera di cristallo/Specchio magico|" +
+      "Gatto nero/Specchio rotto|Kraken/Squalo gigante|Sarcofago/Bara|Statua/Busto|Colonna/Arco di trionfo|" +
+      "Galeone/Caravella|Bussola/Cannocchiale|Passerella dei pirati/Trampolino|Gamba di legno/Benda sull'occhio|" +
+      "Isola deserta/Oasi nel deserto|Pergamena/Messaggio in bottiglia|Telegrafo/Segnali di fumo|Moneta d'oro/Lingotto|" +
+      "Scrigno/Baule della nonna|Scimitarra/Katana|Cerbottana/Boomerang|Cannone/Bazooka|Trappola/Sabbie mobili|" +
+      "Museo delle cere/Casa degli orrori|Sbandieratori/Banda di paese|Carovana/Diligenza|Saloon/Osteria|" +
+      "Lazo/Frusta|Totem/Amuleto|Osso di dinosauro/Dente di squalo|Pittura rupestre/Graffito sul muro|Catene/Palla al piede|" +
+      "Grammofono/Carillon|Macchina del tempo/Teletrasporto|Mura di cinta/Filo spinato|Capanna sull'albero/Fortino di cuscini|" +
+      "Giardino segreto/Bosco incantato|Tana del drago/Nido d'aquila" },
 
   { id: "eroi", icona: "🦸", nome: "Supereroi, fumetti e videogiochi",
     coppie:
@@ -384,21 +417,24 @@ window.SG_IMPOSTORE = [
 
   { id: "lavoro", icona: "💼", nome: "Lavoro e soldi",
     coppie:
-      "Biglietto da visita/Cartellino col nome|Pos/Registratore di cassa|Milionario/Ereditiere|Lavoro da sogno/Posto fisso|Risorse umane/Ufficio reclami|" +
-      "Obiettivi mensili/Buoni propositi|Sterlina/Dollaro|Gioielleria/Compro oro|Tassa di soggiorno/Coperto|Cena aziendale/Pacco di Natale|" +
-      "Periodo di prova/Preavviso|Corso di aggiornamento/Team building|Ferie d'agosto/Ponte festivo|Catena di montaggio/Magazzino|" +
-      "Franchising/Negozio di famiglia|Raccolta punti/Cashback|Schedina/Superenalotto|Richiamo scritto/Sospensione|730/ISEE|Magazziniere/Scaffalista|" +
-      "Programmatore/Grafico|Bonifico/Assegno|Mutuo/Prestito|Scontrino/Fattura|Risparmio/Investimento|Pensione/Liquidazione|Tasse/Bollette|Banconota/Moneta|" +
-      "Conto corrente/Libretto di risparmio|Affitto/Condominio|Busta paga/Contratto|Aumento/Bonus|Licenziamento/Dimissioni|Sciopero/Manifestazione|" +
-      "Straordinari/Turni|Part-time/Tempo pieno|Stage/Apprendistato|Datore di lavoro/Dipendente|Direttore/Caporeparto|Fabbrica/Laboratorio|Cantiere/Officina|" +
-      "Cliente/Fornitore|Saldi/Sconto|Commercialista/Notaio|Codice fiscale/Tessera sanitaria|Azioni in borsa/Bitcoin|Paghetta/Mancia|Debito/Credito|" +
-      "Caparra/Rata|Prelievo/Versamento|Cassa integrazione/Disoccupazione|Eredità/Donazione|Permesso/Congedo|Maternità/Paternità|Operaio/Impiegato|" +
-      "Imprenditore/Libero professionista|Presentazione/Relazione|Excel/Word|Start-up/Multinazionale|Brevetto/Marchio|Volantino/Manifesto|" +
-      "Socio/Amministratore|Budget/Bilancio|Inflazione/Crisi|Agenzia interinale/Centro per l'impiego|Inquilino/Proprietario|Canone Rai/Bollo auto|" +
-      "Tuta da lavoro/Divisa|Vetrina/Insegna|Interessi/Commissioni|Contanti/Pagamento rateale|Colloquio/Concorso|Cartellino/Straordinario|" +
-      "Open space/Ufficio singolo|Mail/PEC|Macchinetta del caffè/Boccione dell'acqua|Smart working/Trasferta|Raccomandazione/Selezione|" +
-      "Contratto a termine/Contratto a tempo indeterminato|Turno di notte/Reperibilità|Riunione/Videochiamata|Ufficio/Coworking|Capo/Collega|" +
-      "Stipendio/Tredicesima|Ferie/Malattia|Pausa caffè/Pausa pranzo|Curriculum/Colloquio di lavoro|Carta di credito/Bancomat" },
+      "Biglietto da visita/Cartellino col nome|Pos/Registratore di cassa|Milionario/Ereditiere|Lavoro da sogno/Posto fisso|" +
+      "Risorse umane/Ufficio reclami|Obiettivi mensili/Buoni propositi|Sterlina/Dollaro|Gioielleria/Compro oro|" +
+      "Tassa di soggiorno/Coperto|Cena aziendale/Pacco di Natale|Periodo di prova/Preavviso|Corso di aggiornamento/Team building|" +
+      "Ferie d'agosto/Ponte festivo|Catena di montaggio/Magazzino|Franchising/Negozio di famiglia|Raccolta punti/Cashback|" +
+      "Schedina/Superenalotto|Richiamo scritto/Sospensione|730/ISEE|Magazziniere/Scaffalista|Programmatore/Grafico|" +
+      "Bonifico/Assegno|Mutuo/Prestito|Scontrino/Fattura|Risparmio/Investimento|Pensione/Liquidazione|Tasse/Bollette|" +
+      "Banconota/Moneta|Conto corrente/Libretto di risparmio|Affitto/Condominio|Busta paga/Contratto|Aumento/Bonus|" +
+      "Licenziamento/Dimissioni|Sciopero/Manifestazione|Straordinari/Turni|Part-time/Tempo pieno|Stage/Apprendistato|" +
+      "Datore di lavoro/Dipendente|Direttore/Caporeparto|Fabbrica/Laboratorio|Cantiere/Officina|Cliente/Fornitore|" +
+      "Saldi/Sconto|Commercialista/Notaio|Codice fiscale/Tessera sanitaria|Azioni in borsa/Bitcoin|Paghetta/Mancia|" +
+      "Debito/Credito|Caparra/Rata|Prelievo/Versamento|Cassa integrazione/Disoccupazione|Eredità/Donazione|" +
+      "Permesso/Congedo|Maternità/Paternità|Operaio/Impiegato|Imprenditore/Libero professionista|Presentazione/Relazione|" +
+      "Excel/Word|Start-up/Multinazionale|Brevetto/Marchio|Volantino/Manifesto|Budget/Bilancio|Inflazione/Crisi|" +
+      "Agenzia interinale/Centro per l'impiego|Inquilino/Proprietario|Canone Rai/Bollo auto|Tuta da lavoro/Divisa|" +
+      "Vetrina/Insegna|Interessi/Commissioni|Colloquio/Concorso|Open space/Ufficio singolo|Mail/PEC|Macchinetta del caffè/Boccione dell'acqua|" +
+      "Smart working/Trasferta|Contratto a termine/Contratto a tempo indeterminato|Turno di notte/Reperibilità|" +
+      "Riunione/Videochiamata|Ufficio/Coworking|Capo/Collega|Stipendio/Tredicesima|Ferie/Malattia|Pausa caffè/Pausa pranzo|" +
+      "Curriculum/Colloquio di lavoro|Carta di credito/Bancomat" },
 
   { id: "musica", icona: "🎵", nome: "Musica e cantanti",
     coppie:
@@ -470,51 +506,59 @@ window.SG_IMPOSTORE = [
       "Balenciaga/Off-White|Alfa Romeo/Maserati|Renault/Peugeot|Ford/Opel|Porsche/Mercedes|Yamaha/Kawasaki|Trivago/Skyscanner" },
   { id: "serie", icona: "🍿", nome: "Film, serie e programmi TV",
     coppie:
-      "Breaking Bad/Narcos|La casa di carta/Squid Game|Game of Thrones/Vikings|Friends/How I Met Your Mother|The Big Bang Theory/Modern Family|" +
-      "Grey's Anatomy/The Good Doctor|Gossip Girl/Pretty Little Liars|Riverdale/Teen Wolf|The Vampire Diaries/Twilight|Gomorra/Suburra|" +
-      "Mare Fuori/SKAM Italia|Sex Education/Euphoria|Mercoledì/Sabrina|The Walking Dead/The Last of Us|Emily in Paris/Sex and the City|" +
-      "Don Matteo/Che Dio ci aiuti|Doc - Nelle tue mani/Braccialetti rossi|CSI/Criminal Minds|Scrubs/Brooklyn Nine-Nine|Glee/Violetta|I Griffin/American Dad|" +
-      "Phineas e Ferb/Due fantagenitori|Winx/Witch|Hamtaro/Doraemon|Holly e Benji/Inazuma Eleven|La città incantata/Il mio vicino Totoro|" +
-      "Toy Story/Monsters & Co.|Alla ricerca di Nemo/Shark Tale|Ratatouille/Kung Fu Panda|Inside Out/Soul|Coco/Encanto|Frozen/Oceania|Il re leone/Madagascar|" +
-      "L'era glaciale/I Croods|Cattivissimo me/Megamind|Zootropolis/Sing|Lilo e Stitch/Dragon Trainer|Shining/It|Saw/Final Destination|Interstellar/Gravity|" +
-      "Inception/Matrix|Pulp Fiction/Kill Bill|Il padrino/Scarface|The Wolf of Wall Street/Il grande Gatsby|Forrest Gump/The Truman Show|" +
-      "Quo vado?/Benvenuti al Sud|Tre uomini e una gamba/Così è la vita|Notte prima degli esami/Tre metri sopra il cielo|Fantozzi/L'allenatore nel pallone|" +
-      "Fast and Furious/Need for Speed|Una notte da leoni/Project X|American Pie/Scary Movie|Mean Girls/Il diavolo veste Prada|" +
-      "La La Land/The Greatest Showman|Hunger Games/Maze Runner|Il Signore degli Anelli/Le cronache di Narnia|Pirati dei Caraibi/La mummia|" +
-      "MasterChef/Bake Off Italia|X Factor/The Voice|Ciao Darwin/Avanti un altro|Affari tuoi/Chi vuol essere milionario|" +
-      "La ruota della fortuna/Reazione a catena|4 Ristoranti/Cucine da incubo|Il boss delle cerimonie/Matrimonio a prima vista|" +
-      "Italia's Got Talent/Tú sí que vales|Ballando con le stelle/Tale e quale show|Art Attack/La Melevisione|Guardiani della Galassia/Suicide Squad|" +
-      "Dexter/You|The Office/Camera Café|Zack e Cody/I maghi di Waverly|Una poltrona per due/Il Grinch|Love Actually/L'amore non va in vacanza|" +
-      "Cinquanta sfumature/After|Paranormal Activity/L'esorcista|Cast Away/Vita di Pi|Ocean's Eleven/Now You See Me|Belve/Verissimo|" +
-      "Domenica In/Pomeriggio Cinque|TG1/Studio Aperto|Mamma Mia!/Bohemian Rhapsody|Space Jam/Shaolin Soccer|Tolo Tolo/Cado dalle nubi|Io e Marley/Hachiko|" +
-      "Io sono leggenda/World War Z|Sole a catinelle/Che bella giornata|50 volte il primo bacio/Se mi lasci ti cancello|" +
-      "Il codice da Vinci/Il mistero dei Templari|Lilli e il vagabondo/La carica dei 101|Hercules/Il gobbo di Notre Dame|Spirit/Balto|Rio/Happy Feet|" +
-      "La sposa cadavere/Coraline|Hotel Transylvania/La famiglia Addams|Pets/Bolt" },
+      "Breaking Bad/Narcos|La casa di carta/Squid Game|Game of Thrones/Vikings|Friends/How I Met Your Mother|" +
+      "The Big Bang Theory/Modern Family|Grey's Anatomy/The Good Doctor|Gossip Girl/Pretty Little Liars|" +
+      "Riverdale/Teen Wolf|The Vampire Diaries/Twilight|Gomorra/Suburra|Mare Fuori/SKAM Italia|Sex Education/Euphoria|" +
+      "Mercoledì/Sabrina|The Walking Dead/The Last of Us|Emily in Paris/Sex and the City|Don Matteo/Che Dio ci aiuti|" +
+      "Doc - Nelle tue mani/Braccialetti rossi|CSI/Criminal Minds|Scrubs/Brooklyn Nine-Nine|Glee/Violetta|" +
+      "I Griffin/American Dad|Phineas e Ferb/Due fantagenitori|Winx/Witch|Hamtaro/Doraemon|Holly e Benji/Inazuma Eleven|" +
+      "La città incantata/Il mio vicino Totoro|Toy Story/Monsters & Co.|Alla ricerca di Nemo/Shark Tale|" +
+      "Ratatouille/Kung Fu Panda|Inside Out/Soul|Coco/Encanto|Frozen/Oceania|Il re leone/Madagascar|L'era glaciale/I Croods|" +
+      "Cattivissimo me/Megamind|Zootropolis/Sing|Lilo e Stitch/Dragon Trainer|Shining/It|Saw/Final Destination|" +
+      "Interstellar/Gravity|Inception/Matrix|Pulp Fiction/Kill Bill|Il padrino/Scarface|The Wolf of Wall Street/Il grande Gatsby|" +
+      "Forrest Gump/The Truman Show|Quo vado?/Benvenuti al Sud|Tre uomini e una gamba/Così è la vita|Notte prima degli esami/Tre metri sopra il cielo|" +
+      "Fantozzi/L'allenatore nel pallone|Fast and Furious/Need for Speed|Una notte da leoni/Project X|American Pie/Scary Movie|" +
+      "Mean Girls/Il diavolo veste Prada|La La Land/The Greatest Showman|Hunger Games/Maze Runner|Il Signore degli Anelli/Le cronache di Narnia|" +
+      "Pirati dei Caraibi/La mummia|MasterChef/Bake Off Italia|X Factor/The Voice|Ciao Darwin/Avanti un altro|" +
+      "Affari tuoi/Chi vuol essere milionario|La ruota della fortuna/Reazione a catena|4 Ristoranti/Cucine da incubo|" +
+      "Il boss delle cerimonie/Matrimonio a prima vista|Italia's Got Talent/Tú sí que vales|Ballando con le stelle/Tale e quale show|" +
+      "Art Attack/La Melevisione|Guardiani della Galassia/Suicide Squad|Dexter/You|The Office/Camera Café|" +
+      "Zack e Cody/I maghi di Waverly|Una poltrona per due/Il Grinch|Love Actually/L'amore non va in vacanza|" +
+      "Cinquanta sfumature/After|Paranormal Activity/L'esorcista|Cast Away/Vita di Pi|Ocean's Eleven/Now You See Me|" +
+      "Belve/Verissimo|Domenica In/Pomeriggio Cinque|TG1/Studio Aperto|Mamma Mia!/Bohemian Rhapsody|Space Jam/Shaolin Soccer|" +
+      "Tolo Tolo/Cado dalle nubi|Io e Marley/Hachiko|Io sono leggenda/World War Z|Sole a catinelle/Che bella giornata|" +
+      "50 volte il primo bacio/Se mi lasci ti cancello|Lilli e il vagabondo/La carica dei 101|Hercules/Il gobbo di Notre Dame|" +
+      "Spirit/Balto|Rio/Happy Feet|La sposa cadavere/Coraline|Hotel Transylvania/La famiglia Addams|Pets/Bolt" },
   { id: "serata", icona: "🌶️", nome: "Serata", spento: true,   // 🌶️ spento di partenza: entra solo se l'host lo sceglie tra le categorie
     coppie:
-      "Succhiotto/Segno di rossetto|Festa di laurea/Diciottesimo|Autista designato/Taxi delle tre di notte|Cornetto notturno/Kebab delle quattro|" +
-      "Imbucato/Terzo incomodo|Foto compromettente/Messaggio all'ex|Night club/Casinò|Selfie allo specchio/Foto sfocata|" +
-      "Profumo sulla camicia/Capello sul cuscino|Ballare sul tavolo/Cantare a squarciagola|Prevendita/Timbro sul polso|Gioco dei mimi/Lupus in tabula|" +
-      "Chiacchiere in macchina/Panchina sotto casa|Primo appuntamento/Appuntamento al buio|Gelosia/Invidia|Shot/Cocktail|Addio al celibato/Addio al nubilato|" +
-      "San Valentino/Festa della donna|Cena romantica/Cena tra amici|Commedia romantica/Film horror|Fidanzato/Convivente|Single/Separato|" +
-      "Colpo di fulmine/Sbandata|Lite di coppia/Pace fatta|Tradimento/Bugia|Ballo lento/Ballo di gruppo|DJ/Presentatore|Minigonna/Pantaloncini|" +
-      "Dopobarba/Gel per capelli|Anello di fidanzamento/Fede nuziale|Luna di miele/Weekend romantico|Testimone/Damigella|" +
-      "Lancio del bouquet/Taglio della torta|Enoteca/Birreria|Timido/Sfacciato|Oroscopo/Tarocchi|Numero di telefono/Profilo social|" +
-      "Drink offerto/Cena offerta|Alla romana/Offro io|Limoncello/Grappa|Vodka/Tequila|Gin tonic/Rum e cola|Piano bar/Serata cabaret|" +
-      "Amore a prima vista/Amore a distanza|Gioco della bottiglia/Obbligo o verità|Cena con delitto/Serata a quiz|Occhi dolci/Sorrisetto|" +
-      "Arrossire/Sudare freddo|Playlist romantica/Canzone dedicata|Due di picche/Ghosting|Mazzo di rose/Scatola di cioccolatini|Sbronza/Postumi|" +
-      "Fuga d'amore/Nozze segrete|Corteggiatore/Ammiratore segreto|Margarita/Daiquiri|Lounge bar/Rooftop|Dj set/Concerto dal vivo|" +
-      "Serata a tema/Festa in maschera|Storia sui social/Messaggio in chat|Bacio alla francese/Bacio sulla guancia|Scenata/Broncio|Imbarazzo/Timidezza|" +
-      "Brindisi/Augurio|Cubista/Barman|Guardaroba/Privé|Tavolo riservato/Lista ospiti|Vestito sexy/Abito elegante|Candele profumate/Lenzuola di seta|" +
-      "Jacuzzi/Sauna|Cena a due/Colazione a letto|Serata film/Maratona di serie|Cena con i suoceri/Pranzo di Natale|Confetti/Riso|Bouquet/Giarrettiera|" +
-      "Sguardo/Occhiolino|Complimento/Battuta|Approccio/Frase di rimorchio|Whisky/Rum|Cuba libre/Gin fizz|Bloody Mary/Moscow Mule|" +
-      "Piña colada/Tequila sunrise|Nottata/Dopocena|Ultimo giro/Chiusura del locale|Cena di classe/Reunion|Festa in piscina/Festa in spiaggia|" +
-      "Storia d'amore/Storia di una notte|Pettegolezzo/Segreto|Chat notturna/Telefonata a mezzanotte|Sms romantico/Vocale lungo|" +
-      "Doppio appuntamento/Uscita di gruppo|Passeggiata sul lungomare/Giro in barca|Serata in terrazza/Serata in giardino|Sushi per due/Pizza a domicilio|" +
-      "Candele/Incenso|Champagne/Franciacorta|Vino rosso/Vino bianco|Buffet/Cena seduti|Lista invitati/Gruppo chat|Dress code/Outfit|Abito lungo/Tubino|" +
-      "Tacco dodici/Zeppa|Messa in piega/Piastra|Fiducia/Sospetto|Silenzio imbarazzante/Battuta fuori luogo|Figuraccia/Sbadataggine|Scusa/Alibi|" +
-      "Fidanzati/Sposini|Crush/Amore platonico|Amico del cuore/Compagno di bevute|Confidente/Complice|Sedurre/Ingelosire|Fare il vago/Fare il simpatico|" +
-      "Provarci/Prendere il numero|Rottura/Pausa di riflessione|Crisi di coppia/Terapia di coppia|Mettere like/Commentare|Festa a casa/Festa in locale|" +
+      "Succhiotto/Segno di rossetto|Festa di laurea/Diciottesimo|Autista designato/Taxi delle tre di notte|" +
+      "Cornetto notturno/Kebab delle quattro|Imbucato/Terzo incomodo|Foto compromettente/Messaggio all'ex|" +
+      "Night club/Casinò|Selfie allo specchio/Foto sfocata|Profumo sulla camicia/Capello sul cuscino|Ballare sul tavolo/Cantare a squarciagola|" +
+      "Prevendita/Timbro sul polso|Gioco dei mimi/Lupus in tabula|Chiacchiere in macchina/Panchina sotto casa|" +
+      "Primo appuntamento/Appuntamento al buio|Gelosia/Invidia|Shot/Cocktail|Addio al celibato/Addio al nubilato|" +
+      "San Valentino/Festa della donna|Cena romantica/Cena tra amici|Commedia romantica/Film horror|Fidanzato/Convivente|" +
+      "Single/Separato|Colpo di fulmine/Sbandata|Lite di coppia/Pace fatta|Tradimento/Bugia|Ballo lento/Ballo di gruppo|" +
+      "DJ/Presentatore|Minigonna/Pantaloncini|Dopobarba/Gel per capelli|Anello di fidanzamento/Fede nuziale|" +
+      "Luna di miele/Weekend romantico|Testimone/Damigella|Lancio del bouquet/Taglio della torta|Enoteca/Birreria|" +
+      "Timido/Sfacciato|Oroscopo/Tarocchi|Numero di telefono/Profilo social|Drink offerto/Cena offerta|" +
+      "Alla romana/Offro io|Limoncello/Grappa|Vodka/Tequila|Gin tonic/Rum e cola|Piano bar/Serata cabaret|" +
+      "Amore a prima vista/Amore a distanza|Gioco della bottiglia/Obbligo o verità|Cena con delitto/Serata a quiz|" +
+      "Occhi dolci/Sorrisetto|Arrossire/Sudare freddo|Playlist romantica/Canzone dedicata|Due di picche/Ghosting|" +
+      "Mazzo di rose/Scatola di cioccolatini|Sbronza/Postumi|Fuga d'amore/Nozze segrete|Corteggiatore/Ammiratore segreto|" +
+      "Margarita/Daiquiri|Lounge bar/Rooftop|Dj set/Concerto dal vivo|Serata a tema/Festa in maschera|Storia sui social/Messaggio in chat|" +
+      "Bacio alla francese/Bacio sulla guancia|Scenata/Broncio|Imbarazzo/Timidezza|Brindisi/Augurio|Cubista/Barman|" +
+      "Guardaroba/Privé|Tavolo riservato/Lista ospiti|Vestito sexy/Abito elegante|Candele profumate/Lenzuola di seta|" +
+      "Jacuzzi/Sauna|Cena a due/Colazione a letto|Serata film/Maratona di serie|Cena con i suoceri/Pranzo di Natale|" +
+      "Confetti/Riso|Bouquet/Giarrettiera|Sguardo/Occhiolino|Complimento/Battuta|Approccio/Frase di rimorchio|" +
+      "Whisky/Rum|Cuba libre/Gin fizz|Bloody Mary/Moscow Mule|Piña colada/Tequila sunrise|Nottata/Dopocena|" +
+      "Ultimo giro/Chiusura del locale|Cena di classe/Reunion|Festa in piscina/Festa in spiaggia|Storia d'amore/Storia di una notte|" +
+      "Pettegolezzo/Segreto|Chat notturna/Telefonata a mezzanotte|Sms romantico/Vocale lungo|Doppio appuntamento/Uscita di gruppo|" +
+      "Passeggiata sul lungomare/Giro in barca|Serata in terrazza/Serata in giardino|Sushi per due/Pizza a domicilio|" +
+      "Candele/Incenso|Champagne/Franciacorta|Vino rosso/Vino bianco|Buffet/Cena seduti|Dress code/Outfit|" +
+      "Abito lungo/Tubino|Tacco dodici/Zeppa|Messa in piega/Piastra|Fiducia/Sospetto|Silenzio imbarazzante/Battuta fuori luogo|" +
+      "Figuraccia/Sbadataggine|Scusa/Alibi|Fidanzati/Sposini|Crush/Amore platonico|Amico del cuore/Compagno di bevute|" +
+      "Confidente/Complice|Sedurre/Ingelosire|Fare il vago/Fare il simpatico|Provarci/Prendere il numero|" +
+      "Rottura/Pausa di riflessione|Crisi di coppia/Terapia di coppia|Mettere like/Commentare|Festa a casa/Festa in locale|" +
       "Serata in casa/Serata fuori|Festa universitaria/Serata Erasmus|Hugo/Negroni|Amaretto/Sambuca" }
 ];
 
