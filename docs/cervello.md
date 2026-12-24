@@ -291,6 +291,9 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 23:24 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: dodicesimo e ultimo blocco del 24 dic, 42 notizie nuove (scienza, invenzioni, animali) controllate a pagina aperta (da 1.942 a 1.984), giro finito (novità v796) · salvataggio di questa riga
+- 24 dic 2026 23:21 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 68 carte nuove (Storia 24, Invenzioni 24, Musica 20), ora 3.397; ogni anno trovato due volte da due mani diverse, senza foto; prove tp1, tp3, vs-timeline OK; giro delle carte nuove chiuso (novità v795)
+- 24 dic 2026 23:08 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: undicesimo blocco del 24 dic, 44 notizie nuove (scienza, invenzioni, animali) controllate a pagina aperta (da 1.898 a 1.942) (novità v794) · salvataggio di questa riga
 - 24 dic 2026 23:01 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 98 carte nuove (Storia 25, Musica 25, Cinema 25, Invenzioni 23), ora 3.329; ogni anno trovato due volte da due mani diverse, senza foto; prove tp2, tp3, vs-timeline OK (novità v793)
 - 24 dic 2026 22:54 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: decimo blocco del 24 dic, 31 notizie nuove (Italia, scienza, invenzioni) controllate a pagina aperta (da 1.867 a 1.898) (novità v792) · salvataggio di questa riga
 - 24 dic 22:24 · 📚 Il Quiz, settimo blocco (dal Cervello) · PUBBLICATO · altre 233 domande (Storia, Videogiochi, Cinema, Musica dal mondo, Serie TV, Cucina, Calcio), ora 12.469: tutte e 31 le categorie a circa 400 (novità v791). Prova corta OK. Giro finito, chat ferma in attesa del Cervello.

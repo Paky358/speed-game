@@ -375,6 +375,31 @@
     { anno: 2008, titolo: "Debutta Spotify, la musica in streaming nata a Stoccolma", fatto: "Viene pensato come alternativa legale alla pirateria musicale." },
     { anno: 2008, titolo: "In Lituania nasce Vinted, per vendere i vestiti usati", fatto: "L'idea nasce quando una ragazza, traslocando, si ritrova con troppi vestiti per la nuova casa." },
     { anno: 2013, titolo: "Apple presenta l'iPhone che si sblocca con l'impronta del dito", fatto: "La novità si chiama Touch ID e debutta sul modello 5s." },
-    { anno: 2017, titolo: "La sonda Cassini chiude la missione tuffandosi dentro Saturno", fatto: "Il carburante era quasi finito: così non rischiava di contaminare le lune del pianeta." }
+    { anno: 2017, titolo: "La sonda Cassini chiude la missione tuffandosi dentro Saturno", fatto: "Il carburante era quasi finito: così non rischiava di contaminare le lune del pianeta." },
+    // 24 dic 2026, blocco 7: anno trovato due volte da due mani diverse
+    { anno: 1851, titolo: "Isaac Singer brevetta la sua versione della macchina da cucire", fatto: "Il signor Singer era anche un attore." },
+    { anno: 1876, titolo: "La Heinz mette in vendita il suo ketchup di pomodoro", fatto: "Per tanto tempo sull'etichetta c'è stato un cetriolino, poi sostituito da un pomodoro." },
+    { anno: 1884, titolo: "Lewis Waterman ottiene il brevetto per la sua penna stilografica", fatto: "Prima di fabbricare penne, aveva lavorato come assicuratore." },
+    { anno: 1896, titolo: "Il dottor Kellogg ottiene il brevetto per i cereali in fiocchi", fatto: "L'inventore è un medico americano che lavorava in una casa di cura." },
+    { anno: 1903, titolo: "Vanno in vendita i pastelli a cera Crayola", fatto: "Il nome lo inventò una ex maestra, partendo dalla parola francese per «gesso»." },
+    { anno: 1906, titolo: "Willis Carrier ottiene il brevetto per il suo condizionatore d'aria", fatto: "Tutto partì da una tipografia, dove l'umidità allargava e restringeva la carta." },
+    { anno: 1911, titolo: "Arriva la crema Nivea", fatto: "Il nome viene dal latino e vuol dire «bianca come la neve»." },
+    { anno: 1914, titolo: "Mary Phelps Jacob ottiene il brevetto per un reggiseno senza schienale", fatto: "Il primo prototipo lo mise insieme con due fazzoletti e un nastro rosa." },
+    { anno: 1915, titolo: "Arrivano sul mercato le pirofile di vetro Pyrex", fatto: "La moglie di uno scienziato cucinò un dolce nel fondo tagliato di un vaso di vetro per batterie." },
+    { anno: 1927, titolo: "In Austria nascono le caramelle PEZ", fatto: "Il nome è preso dalle lettere della parola tedesca per «menta piperita»." },
+    { anno: 1933, titolo: "Esce il primo accendino Zippo", fatto: "Il nome fu scelto perché al fondatore piaceva il suono della parola «zipper», cerniera." },
+    { anno: 1952, titolo: "Negli Stati Uniti apre il primo «Kentucky Fried Chicken» in franchising", fatto: "Il primo fu nello Utah, a Salt Lake City, ben lontano dal Kentucky." },
+    { anno: 1955, titolo: "La Zenith presenta il telecomando senza fili per la TV", fatto: "Funzionava puntando una specie di torcia verso gli angoli dello schermo." },
+    { anno: 1965, titolo: "In un'università della Florida viene creata la bevanda Gatorade", fatto: "Il nome viene dai «Gators», gli sportivi dell'ateneo per cui fu preparata." },
+    { anno: 1965, titolo: "Apre il primo negozio di panini di quella che diventerà Subway", fatto: "Per partire bastarono 1.000 dollari, messi da un amico di famiglia." },
+    { anno: 1968, titolo: "Un astronauta fotografa la Terra che sorge dietro la Luna", fatto: "Lo scatto è di William Anders, durante il primo volo con persone in orbita attorno alla Luna." },
+    { anno: 1976, titolo: "La sonda Viking 1 atterra su Marte e manda le foto dal suolo", fatto: "Poco dopo, il suo braccio meccanico raccoglie un campione di terreno marziano." },
+    { anno: 1985, titolo: "La compagnia Ryanair fa il suo primo volo", fatto: "All'inizio gli assistenti di volo non potevano superare 1,57 metri: la cabina era minuscola." },
+    { anno: 1990, titolo: "La sonda Voyager 1 fotografa la Terra come un «pallido punto blu»", fatto: "Da circa 6 miliardi di chilometri il nostro pianeta è grande più o meno come un pixel." },
+    { anno: 1996, titolo: "Debutta ICQ, il programma per chattare su internet", fatto: "Il nome, letto in inglese, suona come «I seek you», cioè «ti cerco»." },
+    { anno: 1997, titolo: "Esce Winamp, il programma per ascoltare gli MP3", fatto: "La sua mascotte è un lama." },
+    { anno: 1998, titolo: "Cinque aziende annunciano il Bluetooth, per collegare senza fili", fatto: "Il nome, ispirato a un re vichingo, doveva essere solo provvisorio." },
+    { anno: 1999, titolo: "Esce il primo apparecchio col nome BlackBerry", fatto: "I tastini ricordavano i chicchi di una mora, che in inglese si dice proprio così." },
+    { anno: 2022, titolo: "La capsula Orion gira intorno alla Luna senza astronauti", fatto: "A bordo c'erano dei manichini pieni di sensori." }
   ]
 });

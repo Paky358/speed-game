@@ -9,6 +9,35 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 796,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 42 notizie",
+    descrizione: [
+      "Altre 42 notizie vere ma incredibili: in tutto adesso sono 1.984.",
+      "Dal robottino da ingoiare agli orologi a forma di cetriolo, fino ai lavori strani delle aziende prima di diventare famose.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
+    v: 795,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 68 carte nuove",
+    descrizione: [
+      "24 di Storia, 24 di Invenzioni e 20 di Musica: ora le carte sono 3.397.",
+      "Ci sono «L'urlo» di Munch, la principessa Sissi, il ketchup, l'accendino Zippo, «Last Christmas», «Dancing Queen» e le grandi opere, da «La traviata» allo «Schiaccianoci»."
+    ]
+  },
+  {
+    v: 794,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 44 notizie",
+    descrizione: [
+      "Altre 44 notizie vere ma incredibili: in tutto adesso sono 1.942.",
+      "Dal robot che fa il paziente per i futuri dentisti alle spugne di mare che si ripuliscono in un modo molto lento, fino ai brevetti più assurdi.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 793,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: altre 98 carte nuove",
