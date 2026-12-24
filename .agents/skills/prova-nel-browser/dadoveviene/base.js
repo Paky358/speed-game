@@ -168,7 +168,7 @@
 
   // ===================== dv1: le regole =====================
   COPIONE.aggiungi("dv1", { nome: "Da dove viene?: regole senza grafica, paesi, schede, riassunto, impostazioni fuori pagina", fai: async function () {
-    var w = await W.apriTel("Paky", { x: 0, prima: prima(null) }), D = w.__dadoveviene;
+    var w = await W.apriTel("Paky", { x: 0, prima: prima(null) }); if (w.SG.scaricaGioco) await w.SG.scaricaGioco("dadoveviene"); var D = w.__dadoveviene;
     if (!D) no("non vedo le regole (window.__dadoveviene)");
     var ok = function (c, m) { if (!c) no(m); };
     // distanze e direzioni su coppie note
