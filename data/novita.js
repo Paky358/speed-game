@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 745,
+    data: "24 dicembre 2026",
+    titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",
+    descrizione: [
+      "Se giochi senza profilo e apri tu la stanza, adesso ti vedono col tuo gettone: prima in alcuni giochi, come Scopa e Disegna e Indovina, ne usciva un altro.",
+      "Scopa 2 vs 2 e Scopone: quando il compagno fa scopa, il suo fumetto resta tutto nello schermo.",
+      "Black Jack in tanti: nella classifica finale il fumetto del banco non copre più i titoli.",
+      "Scopa in tre: «Settebello» si legge intero."
+    ]
+  },
+  {
     v: 744,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: controllate anche le carte storiche",
