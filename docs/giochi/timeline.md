@@ -76,3 +76,10 @@ Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 d
 - **2 carte tolte** perché raccontavano lo stesso avvenimento di un'altra: «La Germania Ovest solleva per prima la nuova Coppa del Mondo FIFA» (stessa finale dell'Olanda del calcio totale) e «Un'estate italiana» (stesso Mondiale delle «notti magiche»). Ora le carte sono **2.610**.
 - **25 spiegazioni cambiate**: nominavano il fatto di un'altra carta e aiutavano a metterla in fila.
 - Le 12 dubbie NON toccate. Attrezzi ed esiti in `D:/SG-linea-doppie/`.
+
+## 🇬🇧 Le carte in inglese, SPENTE (24 dic 2026)
+- Il proprietario: «iniziamo a fare l'inglese… sui giochi dove è più facile». File `data/en/eventi-<categoria>.js` (10) e `data/en/linea-foto.js` (le stesse foto col titolo inglese): stessa forma e stesse date dell'italiano. Nessuno li carica e non finiscono nel sito.
+- **1.783 carte su 2.610** (1.265 con la foto): History 270, Inventions 281, Movies 257, TV 181, Soccer 229, Sports 185, Video games 241, Made in Italy 100, Italian music 37, Italian rap 2.
+- **Fuori 827**, elencate una per una col motivo in `docs/inglese/linea-fuori.md`: 814 le conosce solo chi vive in Italia, 13 aspettano il proprietario (le 12 dubbie e l'Heysel). Dall'italiano non è stato tolto niente.
+- **Prima di accendere l'inglese** musica e rap vanno rifatti con carte internazionali: con 37 e 2 carte non reggono una partita.
+- Attrezzi in `D:/SG-inglese/linea/`; i file si rifanno con `D:/SG-inglese/genera.js`.
