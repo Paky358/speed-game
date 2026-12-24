@@ -168,6 +168,8 @@
       ".ar-corona{font-size:2.6rem;line-height:1;margin-bottom:-14px;position:relative;z-index:2}",
       ".ar-vince-n{font-size:2rem;font-weight:950;line-height:1.1}",
       ".ar-tutto>*{flex:none}",
+      // telefono basso e nomi lunghi: tutto un filo più raccolto, così «Avanti» resta intero
+      ".ar-tutto.fitto{gap:8px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}.ar-tutto.fitto .ar-vince-n{font-size:1.5rem}.ar-tutto.fitto .ar-vince-s{font-size:.8rem}.ar-tutto.fitto .ar-vince-f{font-size:.86rem;line-height:1.3}.ar-tutto.fitto .ar-premi{gap:5px}.ar-tutto.fitto .ar-premio{padding:5px 10px}.ar-tutto.fitto .ar-premio .tx b{font-size:.84rem}",
       ".ar-vince-s{font-size:.9rem;color:#a6acc8;font-weight:700}",
       ".ar-vince-f{font-size:1rem;line-height:1.4;font-weight:560;max-width:330px}",
       ".ar-premi{width:100%;max-width:360px;display:flex;flex-direction:column;gap:7px}",
@@ -197,7 +199,7 @@
       ".ar-piede{flex:none;display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06);background:rgba(13,16,32,.92)}",
       ".ar-fine-foto{display:flex;justify-content:center;margin-top:12px}.ar-fine-foto .btn{width:auto;min-width:0;padding:0 26px}",
       ".ar-vince-piede{display:flex;gap:8px;width:100%;max-width:360px;flex:none}.ar-vince-piede .ar-btn{flex:1;white-space:nowrap}.ar-vince-piede .ar-btn.vetro{flex:none;padding:0 16px}",
-      ".ar-piede .ar-btn{flex:1;white-space:nowrap}.ar-piede .ar-btn.vetro{flex:none;padding:0 14px}",
+      ".ar-piede .ar-btn{flex:1;min-width:0;padding:0 8px;white-space:nowrap}.ar-piede .ar-btn.vetro{flex:none;padding:0 14px}",
       // il foglio per fare uno sfidante
       ".ar-velo{position:absolute;inset:0;z-index:40;background:rgba(3,5,14,.62);display:flex;align-items:flex-end;animation:arVelo .25s ease both}",
       "@keyframes arVelo{from{opacity:0}to{opacity:1}}",
@@ -244,7 +246,7 @@
       ".ar-sh-t{flex:none;display:flex;align-items:center;gap:10px}.ar-sh-t>div{flex:1;min-width:0}.ar-sh-t b{display:block;font-size:1.12rem;font-weight:900;line-height:1.2}.ar-sh-t span{display:block;font-size:.8rem;color:#a6acc8;font-weight:650;line-height:1.3}",
       ".ar-sh-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 4px}",
       ".ar-sh-c{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px 4px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}",
-      ".ar-sh-c span{max-width:100%;font-size:.62rem;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.ar-sh-c span.lungo{font-size:.56rem}.ar-sh-c span.lungo2{font-size:.5rem}",
+      ".ar-sh-c span{max-width:100%;font-size:.62rem;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ar-sh-c span.lungo{font-size:.56rem}.ar-sh-c span.lungo2{font-size:.5rem}",
       ".ar-sh-c.si{background:rgba(224,34,90,.25);box-shadow:inset 0 0 0 1.5px #ff2e88}",
       ".ar-sh-doni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
       ".ar-sh-d{min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:rgba(30,36,62,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#f4f5fb;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer;padding:0 2px}",
@@ -283,8 +285,10 @@
     gioc.forEach(function (g, i) { C[i].s[0] = { nome: String(g.nome).slice(0, 18), gen: "", em: g.e || "🙂" }; C[i].s[1] = {}; });
     var bot = [];
     try { bot = (SG.bot && SG.bot.prendi) ? SG.bot.prendi(8, { escludi: gioc.map(function (g) { return g.nome; }) }) : []; } catch (e) {}
+    // (24 dic 2026) mai un Bot col gettone di chi gioca: al suo posto entra un famoso a caso (il gettone di un Bot non cambia mai)
+    bot = bot.map(slotBot).filter(function (b) { return !gioc.some(function (g) { return (g.e || "🙂") === b.em; }); });
     var k = gioc.length;
-    for (var b = 0; b + 1 < bot.length && k < 12; b += 2, k++) C[k].s = [slotBot(bot[b]), slotBot(bot[b + 1])];
+    for (var b = 0; b < bot.length && k < 12; b += 2, k++) C[k].s = [bot[b], bot[b + 1] || { caso: 1 }];
     for (; k < 12; k++) C[k].s = [{ caso: 1 }, { caso: 1 }];
     return C;
   }
@@ -298,6 +302,15 @@
   }
   function colCoppia(c) { return c.da >= 0 ? COL_GIOCATORI[c.da % 12] : COL_GIOCO; }
   function slotBot(b) { return { nome: b.nome, gen: BOT_GEN[b.id] || "m", em: (b.omino && b.omino.e) || "🤖", bot: b.id }; }
+  // (24 dic 2026) un cognome lungo resta su una riga sola: si rimpicciolisce solo quel nome, finché la parola più lunga ci sta (mai «Kovalevskaj-a»)
+  function stringiNomi(box, sel, min) {
+    [].forEach.call(box.querySelectorAll(sel), function (n) {
+      if (!n.clientWidth) return;
+      for (var p = parseFloat(getComputedStyle(n).fontSize); n.scrollWidth > n.clientWidth && p > min; ) { p = Math.max(min, p - .25); n.style.fontSize = p + "px"; }
+      if (n.scrollWidth > n.clientWidth && min < 7) { n.style.maxWidth = "calc(100% + 6px)"; n.style.margin = "0 -3px"; }   // («Schwarzenegger»: un filo oltre la sua colonna)
+      if (n.scrollWidth > n.clientWidth) n.style.overflowWrap = "anywhere";   // (una parola smisurata: meglio a capo che tagliata)
+    });
+  }
   function lungo(n) { n = String(n || ""); return n.length > 13 || n.split(" ").some(function (w) { return w.length >= 9; }); }
   function pieno(sl) { return !!(sl && sl.nome); }
   function nomiUsati(C) { var u = {}; C.forEach(function (c) { c.s.forEach(function (s) { if (s.nome) u[s.nome.toLowerCase()] = 1; }); }); return u; }
@@ -438,7 +451,10 @@
       // 🤖 un Bot sceglie CHI è lo sfidante (nome, lui/lei, faccia): sta accanto al famoso a caso, non sotto «La foto» (3 dic 2026)
       var bBot = el("button", { class: "ar-btn vetro ar-bot", text: "🤖 Un Bot", onclick: function () {
         var u = nomiUsati(C), tutti = []; try { tutti = SG.bot.tutti(); } catch (e) {}
-        var liberi = tutti.filter(function (b) { return !u[b.nome.toLowerCase()] || b.nome === sl.nome; }), b = liberi[Math.floor(Math.random() * liberi.length)] || tutti[0];
+        var ug = {}; C.forEach(function (c) { c.s.forEach(function (x) { if (x !== sl && x.em && !x.bot) ug[x.em] = 1; }); });
+        var liberi = tutti.filter(function (b) { return !u[b.nome.toLowerCase()] || b.nome === sl.nome; }), soli = liberi.filter(function (b) { return !(b.gettone && ug[b.gettone.e]); });
+        if (soli.length) liberi = soli;   // (prima i Bot con un gettone che non ha nessuno)
+        var b = liberi[Math.floor(Math.random() * liberi.length)] || tutti[0];
         if (!b) return; var x = slotBot(b); bozza.nome = x.nome; bozza.gen = x.gen; bozza.em = x.em; bozza.foto = ""; bozza.bot = x.bot; bozza.caso = 0;
         campo.value = x.nome; disegnaGen(); rifaiAnteprima(); griglia.innerHTML = ""; gbox.innerHTML = ""; togliZona(); msg.textContent = "";
       } });
@@ -1248,11 +1264,14 @@
         var lista = function (px, picc) { return '<div class="ar-conto-l' + (picc ? " picc" : "") + '">' + caduti.map(function (c) {
           return '<div class="r">' + facciaHTML(S[c.i], px, "fuori") + '<div class="tx"><b>' + esc(S[c.i].nome) + "</b><span>" + esc(causa(c, true)) + "</span></div></div>"; }).join("") + "</div>"; };
         var fatto = false;
-        for (var t2 = 0; t2 < prove.length && !fatto; t2++) { ev.innerHTML = h + griglia(prove[t2][0], prove[t2][1]); fatto = ev.scrollHeight <= ev.clientHeight + 1; }
+        // ci sta: niente esce e l'ultima riga resta sopra le frecce ◀ ▶
+        var ciSta = function () { var u = ev.lastElementChild.lastElementChild, sotto = parseFloat(getComputedStyle(ev).paddingBottom) || 0; return ev.scrollHeight <= ev.clientHeight + 1 && (!u || u.getBoundingClientRect().bottom <= ev.getBoundingClientRect().bottom - sotto + 2); };
+        for (var t2 = 0; t2 < prove.length && !fatto; t2++) { ev.innerHTML = h + griglia(prove[t2][0], prove[t2][1]); fatto = ciSta(); }
         var hp = h.replace('class="ar-conto-t"', 'class="ar-conto-t picc"');
-        if (!fatto) { ev.innerHTML = hp + lista(34); fatto = ev.scrollHeight <= ev.clientHeight + 1; }
-        if (!fatto) { ev.innerHTML = hp + lista(28, true); fatto = ev.scrollHeight <= ev.clientHeight + 1; }
+        if (!fatto) { ev.innerHTML = hp + lista(34); fatto = ciSta(); }
+        if (!fatto) { ev.innerHTML = hp + lista(28, true); fatto = ciSta(); }
         if (!fatto) ev.innerHTML = hp + lista(24, true).replace('class="ar-conto-l picc"', 'class="ar-conto-l picc tre"');
+        stringiNomi(ev, ".ar-conto-l b", 8);
       }
     }
     // la scheda dei regali (e quella della scommessa): un titolo grande e una riga che cambia
@@ -1312,7 +1331,12 @@
         var r = tutto.getBoundingClientRect(), a = tutto.firstElementChild.getBoundingClientRect(), b = tutto.lastElementChild.getBoundingClientRect();
         return tutto.scrollHeight <= tutto.clientHeight + 1 && a.top >= r.top + 8 && b.bottom <= r.bottom - 12;
       }
-      A.rifai = function () { for (var px = 150; px >= 70; px -= 10) { fai(px); if (ciSta()) break; } };
+      A.rifai = function () {
+        tutto.classList.remove("fitto");
+        for (var px = 150; px >= 70; px -= 10) { fai(px); if (ciSta()) return; }
+        tutto.classList.add("fitto");
+        for (px = 90; px >= 50; px -= 10) { fai(px); if (ciSta()) return; }
+      };
       A.rifai();
       vibra([60, 90, 60, 90, 120]);
     }
@@ -1389,6 +1413,7 @@
       f.fg.appendChild(testaFoglio("🎯", titolo, sotto));
       var bOk = el("button", { class: "ar-btn", text: "Tocca chi vince", disabled: true, onclick: function () { if (scelto < 0) return; f.chiudi(); cb(scelto); } });
       f.fg.appendChild(grigliaFacce(S.map(function (x, i) { return i; }), 40, function (i) { scelto = i; bOk.disabled = false; bOk.textContent = "🎯 Punto su " + nomeMappa(S[i].nome); }));
+      stringiNomi(f.fg, ".ar-sh-c span:last-child", 6.5);
       f.fg.appendChild(el("div", { class: "ar-sh-p" }, [el("button", { class: "ar-btn vetro", text: "Salta", onclick: function () { f.chiudi(); cb(-1); } }), bOk]));
       return f;
     }
@@ -1399,6 +1424,7 @@
       var bOk = el("button", { class: "ar-btn", text: "Scegli chi e cosa", disabled: true, onclick: function () { if (a < 0 || !o) return; f.chiudi(); cb(a, o); } });
       function pronto() { bOk.disabled = a < 0 || !o; bOk.textContent = a >= 0 && o ? "🪂 " + DONI_N[o] + " a " + nomeMappa(S[a].nome) : a >= 0 ? "Scegli il regalo" : o ? "Scegli a chi" : "Scegli chi e cosa"; }
       f.fg.appendChild(grigliaFacce(vivi, 40, function (i) { a = i; pronto(); }));
+      stringiNomi(f.fg, ".ar-sh-c span:last-child", 6.5);
       var dd = el("div", { class: "ar-sh-doni" });
       M.DONI.forEach(function (x) {
         dd.appendChild(el("button", { class: "ar-sh-d", "data-o": x, html: emOgg(x, 26) + "<span>" + esc(DONI_N[x] || x) + "</span>", onclick: function () {

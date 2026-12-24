@@ -390,7 +390,7 @@ Restano tutte nel gioco italiano. Fatto il 24 dic 2026.
 - 2019 · Matera è la Capitale europea della cultura — poco noto
 - 2022 · La metro M4 di Milano apre il primo tratto da Linate — apertura locale
 
-## musica (222)
+## musica (223)
 - 1955 · Il Festival di Sanremo va per la prima volta in televisione — Sanremo locale
 - 1964 · Gigliola Cinquetti vince Sanremo con «Non ho l'età» — Sanremo locale
 - 1966 · Celentano porta a Sanremo «Il ragazzo della via Gluck» — Sanremo locale
@@ -613,8 +613,9 @@ Restano tutte nel gioco italiano. Fatto il 24 dic 2026.
 - 2025 · Brunori Sas arriva terzo a Sanremo con «L'albero delle noci» — Sanremo locale
 - 2025 · I Coma_Cose cantano «Cuoricini» a Sanremo — Sanremo locale
 - 2025 · Giorgia porta «La cura per me» a Sanremo — Sanremo locale
+- 1974 · L'Italia seconda all'Eurovision dietro gli ABBA — c'è già la carta degli ABBA che vincono
 
-## rap (233)
+## rap (234)
 - 1993 · Gli Articolo 31 pubblicano il primo album, «Strade di città» — rap italiano
 - 1994 · I Sangue Misto pubblicano «SxM» — rap italiano
 - 1996 · Esce «Neffa & i Messaggeri della Dopa» — rap italiano
@@ -848,3 +849,4 @@ Restano tutte nel gioco italiano. Fatto il 24 dic 2026.
 - 2025 · Bresh porta «La tana del granchio» a Sanremo — rap italiano
 - 2025 · Sfera Ebbasta e Shiva pubblicano «Santana Money Gang» — rap italiano
 - 2025 · Salmo pubblica l'album «Ranch» — rap italiano
+- 2018 · Fedez e Chiara Ferragni si sposano a Noto — solo cronaca italiana, non è hip hop

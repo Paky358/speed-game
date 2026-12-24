@@ -130,7 +130,7 @@
     { anno: 1924, titolo: "Ottavio Bottecchia è il primo italiano a vincere il Tour de France", fatto: "Tiene la maglia gialla dalla prima all'ultima tappa." },
     { anno: 1929, titolo: "Enzo Ferrari fonda la Scuderia Ferrari", fatto: "All'inizio è una squadra che fa correre le Alfa Romeo: le macchine col suo nome arriveranno molti anni dopo." },
     { anno: 1930, titolo: "Il Giro d'Italia paga Alfredo Binda per non partecipare", fatto: "Aveva già vinto quattro Giri: gli organizzatori temevano che vincesse ancora e la corsa diventasse noiosa." },
-    { anno: 1935, titolo: "Tazio Nuvolari batte i tedeschi in casa loro al Nürburgring", fatto: "Con un'Alfa Romeo meno potente: gli organizzatori non avevano nemmeno il disco dell'inno italiano." },
+    { anno: 1935, titolo: "Tazio Nuvolari batte i tedeschi in casa loro al Nürburgring", fatto: "Con un'Alfa Romeo meno potente: si racconta che gli organizzatori non avessero nemmeno il disco dell'inno italiano." },
     { anno: 1936, titolo: "Ondina Valla è la prima italiana a vincere un oro olimpico", fatto: "A Berlino, negli 80 metri a ostacoli." },
     { anno: 1942, titolo: "Fausto Coppi batte il record dell'ora", fatto: "Al velodromo Vigorelli di Milano il «Campionissimo» firma il primato." },
     { anno: 1952, titolo: "Coppi e Bartali si passano la borraccia: la foto simbolo del ciclismo", fatto: "Al Tour de France, in salita sulle Alpi: chi l'abbia passata a chi non l'hanno mai chiarito." },

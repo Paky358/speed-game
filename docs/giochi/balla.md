@@ -94,3 +94,12 @@ Il proprietario: «piuttosto che fare una rilettura di tutto, iniziamo a fare l'
 - **Balla Finale e «Solo amici»**, stesso giorno e stesso metodo: 141 notizie a due buchi su 205 (`data/en/balla-finale.js`; le 64 fuori sono in fondo all'elenco) e tutte le 140 domande sugli amici (`SG_BALLA_AMICI`, in coda a `data/en/balla-domande.js`, con riferimenti che conosce chi vive in America e «they» per chiunque). Attrezzi in `D:/SG-balla-en/extra/` (`extra.js <progetto> en`, da lanciare SEMPRE dopo `unisci.js`, che riscrive il file senza gli amici).
 - Prima di accenderle mancano: le scritte del gioco, e la parte che confronta due risposte (articoli e preposizioni oggi sono solo italiani: `norm`, `minuscoli`).
 - Una notizia italiana corretta dopo il 24 dic non si aggiorna da sola in inglese. Attrezzi in `D:/SG-balla-en/`: `ISTRUZIONI.md`, `controlla.js`, `mie.jsonl` (ultime correzioni), `togli.txt`, `unisci.js <progetto>` (rifà il file).
+
+## 🇪🇸 Le notizie in spagnolo, SPENTE (24 dicembre 2026)
+Stesso ordine dell'inglese (dal Cervello): uno spagnolo solo, che capiscono sia in Spagna sia in America Latina, misure metriche.
+- `data/es/balla-domande.js`: **983 notizie** più le 140 domande «Solo amici»; `data/es/balla-finale.js`: **137** della Balla Finale. Stessa forma e stessi nomi dell'italiano; nessuno li carica, sul sito non ci sono.
+- Si è partiti dalle inglesi (1.000 e 141): fuori 17 e 4, quasi tutte già note a chi parla spagnolo, in `docs/spagnolo/balla-fuori.md`.
+- Regole: niente parole che da qualche parte sono volgari o di un Paese solo; passato semplice; mille col punto; mai un articolo prima del buco, né «de/a» davanti a risposte con «el» (diventa «del/al»). Le domande sugli amici non hanno maschile né femminile.
+- Metodo: chi scrive e chi rilegge sono mani diverse. Nessuno di loro è una persona: prima di accenderle farle guardare a qualcuno che parla spagnolo (e l'inglese a chi parla inglese).
+- Prima di accenderle mancano le scritte del gioco e il confronto delle risposte (articoli el, la, los, las, un, una), fermi finché il proprietario non sceglie la strada.
+- Attrezzi in `D:/SG-balla-es/`: `ISTRUZIONI.md`, `controlla.js`, `mie.jsonl`, `togli.txt`; si rifà con `unisci.js <progetto>` e poi SEMPRE `D:/SG-balla-en/extra/extra.js <progetto> es`.
