@@ -325,6 +325,31 @@
     { anno: 1997, titolo: "Il Regno Unito restituisce Hong Kong alla Cina", fatto: "La città mantenne regole proprie, diverse da quelle del resto del Paese." },
     { anno: 2004, titolo: "A Taiwan apre il Taipei 101, il nuovo grattacielo più alto del mondo", fatto: "Ha 101 piani e una forma che ricorda un fusto di bambù." },
     { anno: 2008, titolo: "Alle Svalbard apre il deposito mondiale dei semi", fatto: "È una specie di cassaforte nel ghiaccio per salvare le piante coltivate." },
-    { anno: 2018, titolo: "Lo Swaziland cambia nome e diventa eSwatini", fatto: "A deciderlo è stato il re, nel giorno della festa per il suo compleanno." }
+    { anno: 2018, titolo: "Lo Swaziland cambia nome e diventa eSwatini", fatto: "A deciderlo è stato il re, nel giorno della festa per il suo compleanno." },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1295, titolo: "Marco Polo torna a Venezia dal suo lungo viaggio in Cina", fatto: "Più tardi, prigioniero a Genova, dettò a un compagno di prigionia il racconto di ciò che aveva visto." },
+    { anno: 1837, titolo: "Vittoria diventa regina del Regno Unito", fatto: "Fu la prima sovrana ad andare ad abitare a Buckingham Palace." },
+    { anno: 1874, titolo: "A Parigi gli impressionisti fanno la loro prima mostra", fatto: "Il nome «impressionisti» nacque come presa in giro di un critico, ispirata a un quadro di Monet." },
+    { anno: 1882, titolo: "A Barcellona si posa la prima pietra della Sagrada Família", fatto: "Il cantiere partì con un altro architetto: Gaudí arrivò solo dopo." },
+    { anno: 1889, titolo: "Van Gogh dipinge la «Notte stellata»", fatto: "Nasce dalla vista dalla finestra della clinica di Saint-Rémy, in Provenza, dove era ricoverato." },
+    { anno: 1900, titolo: "Arthur Evans comincia a scavare il palazzo di Cnosso, a Creta", fatto: "È il palazzo legato al mito del labirinto e del Minotauro." },
+    { anno: 1932, titolo: "Amelia Earhart è la prima donna a sorvolare l'Atlantico da sola", fatto: "Per quell'impresa le diedero una medaglia militare di volo, la Distinguished Flying Cross." },
+    { anno: 1934, titolo: "Compare la foto più famosa del mostro di Loch Ness", fatto: "Era un trucco: secondo chi poi lo confessò, un sottomarino giocattolo con collo e testa finti." },
+    { anno: 1936, titolo: "Il re d'Inghilterra Edoardo VIII lascia il trono per amore", fatto: "Voleva sposare Wallis Simpson, un'americana divorziata, e restando re non poteva." },
+    { anno: 1938, titolo: "Orson Welles racconta alla radio un'invasione di marziani", fatto: "Il romanzo era recitato come un notiziario; i giornali poi gonfiarono il panico degli ascoltatori." },
+    { anno: 1953, titolo: "Elisabetta II viene incoronata nell'abbazia di Westminster", fatto: "Fu la prima incoronazione britannica che il pubblico poté seguire in TV dentro l'abbazia." },
+    { anno: 1956, titolo: "L'attrice Grace Kelly sposa il principe Ranieri di Monaco", fatto: "La cerimonia fu vista in televisione da 30 milioni di spettatori." },
+    { anno: 1971, titolo: "In Svizzera le donne ottengono il voto alle elezioni federali", fatto: "Per il voto cantonale, in Appenzello Interno servì poi una sentenza dei giudici." },
+    { anno: 1984, titolo: "A Livorno ripescano da un canale le teste «di Modigliani»", fatto: "Una era la burla di tre studenti: per provarlo mostrarono una foto di loro che la scolpivano." },
+    { anno: 1993, titolo: "La Cecoslovacchia si divide in Repubblica Ceca e Slovacchia", fatto: "Successe senza violenze, tanto che lo chiamano il «divorzio di velluto»." },
+    { anno: 2001, titolo: "Nei Paesi Bassi le coppie dello stesso sesso possono sposarsi", fatto: "È stato il primo Paese al mondo a permetterlo." },
+    { anno: 2009, titolo: "Un aereo di linea ammara sul fiume Hudson, a New York", fatto: "Uno stormo di oche aveva fermato i motori: le 155 persone a bordo si salvarono tutte." },
+    { anno: 2010, titolo: "In Cile vengono tirati fuori i 33 minatori intrappolati sottoterra", fatto: "Dopo 17 giorni una trivella riportò su un biglietto: stavano tutti bene nel rifugio." },
+    { anno: 2010, titolo: "Un vulcano islandese dal nome impronunciabile blocca i voli in Europa", fatto: "La sua nube di cenere fece cancellare moltissimi voli verso, da e dentro l'Europa." },
+    { anno: 2012, titolo: "Lo scheletro di re Riccardo III spunta sotto un parcheggio inglese", fatto: "A confermare che era lui fu il DNA, confrontato con quello di discendenti di sua sorella." },
+    { anno: 2016, titolo: "Sul lago d'Iseo apre la passerella galleggiante di Christo", fatto: "A camminare sull'acqua arrivarono circa un milione e duecentomila visitatori." },
+    { anno: 2018, titolo: "Un quadro di Banksy si distrugge da solo appena venduto all'asta", fatto: "Un tritacarte nascosto nella cornice tagliò la tela, che poi prese un nuovo titolo." },
+    { anno: 2018, titolo: "In Arabia Saudita le donne possono finalmente guidare l'auto", fatto: "Era l'ultimo Paese al mondo in cui alle donne era vietato guidare." },
+    { anno: 2019, titolo: "Maurizio Cattelan espone una banana attaccata al muro col nastro", fatto: "Due copie andarono a 120.000 dollari l'una, e un artista ne staccò una in fiera e la mangiò." }
   ]
 });

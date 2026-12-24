@@ -326,6 +326,31 @@
     { anno: 2007, titolo: "Google lancia Street View, per camminare nelle mappe", fatto: "All'inizio si potevano girare soltanto alcune città degli Stati Uniti." },
     { anno: 2012, titolo: "Duolingo, l'app del gufo verde per le lingue, apre a tutti", fatto: "Prima ancora dell'apertura c'era una lista d'attesa di circa 500.000 persone." },
     { anno: 2015, titolo: "Nasce Discord, per parlare mentre si gioca online", fatto: "Chi l'ha creato amava i videogiochi ma non trovava un modo comodo per parlare durante le partite." },
-    { anno: 2023, titolo: "Meta lancia l'app Threads", fatto: "La costruisce la squadra di Instagram, ed è pensata per chiacchierare a colpi di testo." }
+    { anno: 2023, titolo: "Meta lancia l'app Threads", fatto: "La costruisce la squadra di Instagram, ed è pensata per chiacchierare a colpi di testo." },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1930, titolo: "La Mars mette in vendita lo Snickers", fatto: "Il nome viene da un cavallo di famiglia a cui i proprietari erano molto affezionati." },
+    { anno: 1933, titolo: "René Lacoste fonda la marca di magliette col coccodrillo", fatto: "Da tennista lo chiamavano il coccodrillo, per una scommessa che riguardava una valigia." },
+    { anno: 1950, titolo: "Va in vendita la penna Bic Cristal", fatto: "Se ne sono vendute oltre cento miliardi: è la penna più venduta al mondo." },
+    { anno: 1955, titolo: "Negli Stati Uniti arriva il primo brevetto del velcro", fatto: "All'inventore viene l'idea vedendo le palline spinose attaccate ai pantaloni e al pelo del cane." },
+    { anno: 1960, titolo: "Negli Stati Uniti viene approvata la pillola anticoncezionale", fatto: "Si chiamava Enovid ed è la prima pillola per il controllo delle nascite approvata al mondo." },
+    { anno: 1964, titolo: "In Giappone parte il primo treno veloce Shinkansen", fatto: "Collega Tokyo e Osaka, e in giro per il mondo lo chiamano il «treno proiettile»." },
+    { anno: 1968, titolo: "Il Big Mac entra nel menu dei McDonald's di tutti gli Stati Uniti", fatto: "Lo inventa un gestore della zona di Pittsburgh, convinto che i clienti volessero un panino più grande." },
+    { anno: 1975, titolo: "In Giappone esce il primo oggetto con Hello Kitty", fatto: "Era un borsellino di plastica: la gattina stava tra una bottiglia di latte e una boccia col pesce." },
+    { anno: 1981, titolo: "In Francia entra in servizio il treno veloce TGV", fatto: "La nuova linea unisce Parigi e Lione, e all'inaugurazione sale a bordo il presidente Mitterrand." },
+    { anno: 1982, titolo: "La Coca-Cola presenta la Diet Coke", fatto: "È la prima bibita diversa dall'originale a portare il nome della Coca-Cola." },
+    { anno: 1993, titolo: "Va in vendita il DC01, l'aspirapolvere senza sacchetto di Dyson", fatto: "Il suo aspetto voleva ricordare i velivoli della NASA, col giallo aggiunto per allegria." },
+    { anno: 1997, titolo: "In Giappone va in vendita la Toyota Prius", fatto: "È la prima auto ibrida prodotta in grande serie, con un motore a benzina e uno elettrico." },
+    { anno: 1998, titolo: "Negli Stati Uniti viene approvato il Viagra", fatto: "Era studiato contro i problemi di cuore, ma nelle prove venne fuori tutt'altro effetto." },
+    { anno: 2002, titolo: "Debuttano le Crocs, a un salone di barche in Florida", fatto: "Nascono pensando alle barche e alle gite, e il primo modello si chiama «Beach», cioè spiaggia." },
+    { anno: 2003, titolo: "Il Concorde fa il suo ultimo volo di linea", fatto: "Andava da Londra a New York in circa tre ore e mezza, più veloce del suono." },
+    { anno: 2003, titolo: "Apple apre il negozio di musica iTunes", fatto: "Ogni canzone costa 99 centesimi di dollaro, senza bisogno di abbonamento." },
+    { anno: 2005, titolo: "Va online Reddit", fatto: "Il primo progetto dei due fondatori, subito accantonato, era ordinare da mangiare col cellulare." },
+    { anno: 2006, titolo: "Google mette online un traduttore con un sistema tutto suo", fatto: "All'inizio imparava anche dai documenti delle Nazioni Unite e dell'Unione europea." },
+    { anno: 2013, titolo: "Arriva Vine, l'app dei video brevissimi che si ripetono", fatto: "Ogni filmato dura al massimo sei secondi: per registrare si tiene il dito sullo schermo." },
+    { anno: 2018, titolo: "Parte la sonda Parker, diretta verso il Sole", fatto: "Diventerà il primo veicolo ad attraversare la corona, l'atmosfera esterna del Sole." },
+    { anno: 2018, titolo: "SpaceX spedisce nello spazio un'auto Tesla col suo primo Falcon Heavy", fatto: "Al volante c'è un manichino in tuta spaziale chiamato Starman, un nome che viene da David Bowie." },
+    { anno: 2019, titolo: "La Cina posa una sonda sulla faccia nascosta della Luna", fatto: "È la prima volta che qualcosa atterra dolcemente sul lato che dalla Terra non si vede mai." },
+    { anno: 2021, titolo: "Il rover Perseverance atterra su Marte", fatto: "Raccoglie pezzetti di roccia e li chiude in tubetti, a caccia di tracce di vita antica." },
+    { anno: 2022, titolo: "Una sonda della NASA si schianta apposta contro un asteroide", fatto: "È una prova di difesa della Terra: capire se con un urto si può spostare un sasso spaziale." }
   ]
 });
