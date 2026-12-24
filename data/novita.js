@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 747,
+    data: "24 dicembre 2026",
+    titolo: "👋 Sullo stesso telefono, ognuno il suo gettone",
+    descrizione: [
+      "Quando aggiungete un giocatore, il gettone proposto è sempre diverso da quelli già presi.",
+      "In Stessa Lunghezza d'Onda, Una Vita Perfetta… Quasi e Calcio a Dischi il gettone scelto resta uguale anche in partita.",
+      "Le regole di Una Vita Perfetta… Quasi ora dicono che giudice e squadre li scegliete voi, prima di ogni round.",
+      "I nomi lunghi si leggono interi nelle squadre di Calcio a Dischi, e in Una Vita Perfetta… Quasi il tasto «Chiudi» si vede sempre.",
+      "Nel CruciRuota della Ruota Fortunata, sui telefoni piccoli, le lettere sbagliate non finiscono più sotto i tasti."
+    ]
+  },
+  {
     v: 746,
     data: "24 dicembre 2026",
     titolo: "🕵️ L'Infiltrato: rilette tutte le coppie",
