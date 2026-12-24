@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 784,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 360 frasi nuove tra film, canzoni e proverbi",
+    descrizione: [
+      "Titoli e nomi che mancavano: film, serie, cartoni, programmi TV, videogiochi, canzoni, libri e personaggi famosi.",
+      "E poi proverbi, modi di dire, luoghi, opere d'arte e scienza. Le frasi adesso sono 7.191."
+    ]
+  },
+  {
     v: 783,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: altre 117 carte nuove",
