@@ -5039,7 +5039,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-g, .oro .pp-piu{ flex:0 0 auto; width:56px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:2px 0 0; background:none; border:0; font:inherit; color:var(--o-testo); cursor:pointer; }
 .pp-disco{ width:44px; height:44px; display:block; }
 .pp-disco > svg{ width:100%; height:100%; display:block; }
-.oro .pp-g .pp-n{ max-width:60px; font-size:.7rem; font-weight:700; line-height:1.1; padding-bottom:2px; letter-spacing:-.03em; text-align:center; overflow:hidden; text-overflow:ellipsis; color:var(--o-testo); }
+.oro .pp-g .pp-n{ max-width:60px; font-size:.7rem; font-weight:700; line-height:1.1; padding-bottom:2px; letter-spacing:-.03em; text-align:center; overflow-wrap:anywhere; color:var(--o-testo); }
 .oro .pp-piu{ height:44px; width:44px; margin:2px 4px 0 2px; border-radius:50%; font-size:1.7rem; font-weight:300; line-height:1; justify-content:center; padding:0 0 3px;
   color:var(--o-oro-testo); border:1.5px dashed rgba(255,79,134,.7); background:rgba(255,79,134,.08); }
 .oro .pp-gente.pochi .pp-piu{ background:rgba(255,79,134,.2); border-style:solid; }
@@ -5117,7 +5117,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .prova-anche .pa-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .prova-anche .pa-emoji{ font-size:1.5rem; }
 .prova-anche .pa-nome{ padding:4px 5px 5px; font-size:.72rem; font-weight:700; line-height:1.15; color:var(--o-testo); text-align:center;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  margin:auto 0; text-wrap:balance; }   /* (24 dic 2026) i nomi dei giochi interi, su due righe: mai coi puntini */
 @media (max-height:660px){ .prova-anche .pa-foto{ height:40px; } .prova-anche .pa-tit{ margin-bottom:3px; } }
 /* (7 dic 2026) nei giochi che disegnano da sé la fine (Tris, Air Hockey, Black Jack…): la riga sopra i loro tasti; se non ci sta, quella piccola (solo i nomi) */
 .prova-anche.pa-gioco-suo{ flex:0 0 auto; align-self:stretch; box-sizing:border-box; max-width:520px; margin-left:auto; margin-right:auto; }

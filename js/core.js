@@ -2408,7 +2408,8 @@
         var q = n.parentNode.querySelector(".punti"); if (!q || !/\S \S/.test(q.textContent)) return false;
         return n.offsetHeight > parseFloat(window.getComputedStyle(n).fontSize) * (/\s/.test(n.textContent.trim()) ? 3.2 : 2);
       })) ce.add("bj-chiusa");
-      function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, window.innerHeight) + 1; }
+      function copre() { if (s._tuttoInVista && document.documentElement.scrollHeight > window.innerHeight + 2) return true; p = s._piede.getBoundingClientRect(); var c = s._contenuto, giu = c && /auto|scroll/.test(window.getComputedStyle(c).overflowY) ? c.getBoundingClientRect().bottom : p.top;   // (24 dic 2026: se è il centro a scorrere, conta dove finisce il centro)
+        return p.height && ol.getBoundingClientRect().bottom > Math.min(p.top, giu, window.innerHeight) + 1; }
       while (copre() && k++ < 3) {
         if (!ce.contains("bassa") && !ce.contains("fitta")) ce.add("bassa");
         else if (!ce.contains("fitta")) { ce.remove("bassa"); ce.add("fitta"); }
