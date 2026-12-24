@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 792,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 31 notizie",
+    descrizione: [
+      "Altre 31 notizie vere ma incredibili: in tutto adesso sono 1.898.",
+      "Dal prototipo di letto della Ford al robot che corre la maratona sulle tue spalle, fino al salume italiano col nome meno elegante.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 791,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 233 domande, tutte le categorie a circa 400",
