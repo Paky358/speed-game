@@ -9,13 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 771,
+    v: 772,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 249 domande nuove",
     descrizione: [
       "Cartoni animati, Altri sport, Geografia, Diritto e leggi, Scienza, Numeri e logica, Spazio, Moda e Lingua: sono le categorie che ne avevano meno.",
       "In tutto adesso sono 10.922.",
       "Che cosa colpì due volte il razzo dell'Apollo 12 appena partito? E di che colore doveva essere, per legge, la margarina in alcuni Stati americani?"
+    ]
+  },
+  {
+    v: 771,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: 113 carte nuove",
+    descrizione: [
+      "41 di Vita all'italiana, 30 di Sport, 23 di Videogiochi, 18 di Rap italiano e 1 di Invenzioni: ora le carte sono 2.723.",
+      "Si va dalle palline gialle del tennis alla Postepay, dal primo Mondiale di «League of Legends» al padel inventato in un cortile."
     ]
   },
   {
