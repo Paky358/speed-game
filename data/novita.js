@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 776,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 167 carte nuove",
+    descrizione: [
+      "51 di Musica, 31 di Vita all'italiana, 30 di Sport, 28 di Calcio, 22 di Videogiochi e 5 di Rap italiano: ora le carte sono 2.890.",
+      "Ci sono «Bohemian Rhapsody» e «Thriller», il tiro al volo di Zidane, il «Gronchi rosa», il Solitario di Windows e il primo grande torneo di Nadal."
+    ]
+  },
+  {
     v: 775,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz supera le 11.000 domande",

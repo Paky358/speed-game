@@ -260,6 +260,12 @@
     { anno: 2024, titolo: "Rose Villain porta «Click boom!» al Festival di Sanremo", fatto: "Il brano è il secondo estratto dal suo album «Radio Sakura»." },
     { anno: 2024, titolo: "Debutta su Netflix «Nuova Scena», la gara tra rapper emergenti", fatto: "In giuria Fabri Fibra, Geolier e Rose Villain; al vincitore 100.000 euro." },
     { anno: 2026, titolo: "Il rapper napoletano Luchè canta «Labirinto» a Sanremo", fatto: "Lui è rapper e anche produttore dei suoi pezzi." },
-    { anno: 2026, titolo: "Nayt debutta a Sanremo con «Prima che»", fatto: "Nella serata delle cover canta De André insieme a Joan Thiele." }
+    { anno: 2026, titolo: "Nayt debutta a Sanremo con «Prima che»", fatto: "Nella serata delle cover canta De André insieme a Joan Thiele." },
+    // 24 dic 2026, blocco 2: anno trovato due volte da due mani diverse
+    { anno: 2016, titolo: "Emis Killa diventa coach di «The Voice of Italy»", fatto: "Siede accanto a Raffaella Carrà, Max Pezzali e Dolcenera." },
+    { anno: 2019, titolo: "Elodie e Marracash cantano «Margarita», hit dell'estate", fatto: "Tra chi l'ha prodotta ci sono Takagi & Ketra, specialisti di tormentoni." },
+    { anno: 2019, titolo: "Sfera Ebbasta diventa giudice di X Factor", fatto: "A vincere è una ragazza della sua squadra, Sofia Tornambene." },
+    { anno: 2022, titolo: "Rhove domina l'estate con «Shakerando»", fatto: "Il rapper viene da Rho, vicino a Milano; il brano resta per settimane in cima alla classifica." },
+    { anno: 2025, titolo: "Lazza suona per la prima volta allo stadio San Siro", fatto: "Tra i tanti ospiti ci sono Laura Pausini, Marracash, Geolier e Sfera Ebbasta." }
   ]
 });
