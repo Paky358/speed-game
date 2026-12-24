@@ -1747,7 +1747,7 @@
       ".pm-chip span{font-size:.7rem;font-weight:800;color:#ffe066;white-space:nowrap}",
       ".pm-chip.turno{background:rgba(92,70,10,.85);box-shadow:inset 0 0 0 2px #ffd43b}",
       ".pm-chip.via{opacity:.4}",
-      ".pm-punti.nome{font-size:1.02rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".pm-punti.nome{font-size:1.02rem;line-height:1.3;margin:-.15em 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".pm-multi .pm-avviso{top:calc(104px + env(safe-area-inset-top))}",
       ".pm-aiutanti.centro{justify-content:center;margin:6px 0}",
       ".pm-pot-nome.centro{text-align:center;font-size:.82rem;margin-bottom:4px}",

@@ -725,7 +725,7 @@
   function adattaNomi(ui) {
     Object.keys(ui.chip).forEach(function (id) {
       var b = ui.chip[id].n; b.style.fontSize = "";
-      for (var f = 0.76, fMin = ui.G ? 0.44 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth + 1 && f > fMin; f -= dF) b.style.fontSize = f.toFixed(2) + "rem";
+      for (var f = 0.76, fMin = ui.G ? 0.44 : 0.59, dF = ui.G ? 0.03 : 0.04; b.scrollWidth > b.clientWidth && f > fMin; f -= dF) b.style.fontSize = (f - dF).toFixed(2) + "rem";   // (24 dic: un pixel di troppo bastava a mettere i puntini)
     });
   }
   // (5 dic 2026) i nomi sulle righe delle stime: si rimpiccioliscono prima di tagliarsi (prima «IL / PAPPO» in 3, «IL…» in 8)
