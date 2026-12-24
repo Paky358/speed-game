@@ -376,6 +376,31 @@
     { anno: 2017, titolo: "Il «Salvator Mundi» di Leonardo diventa il quadro più pagato a un'asta", fatto: "In passato era stato venduto per sole 45 sterline, quando nessuno lo credeva di Leonardo." },
     { anno: 2018, titolo: "In Thailandia vengono salvati i ragazzi rimasti chiusi in una grotta", fatto: "Sono una squadretta di calcio col suo allenatore: la pioggia aveva allagato l'uscita." },
     { anno: 2018, titolo: "Il principe Harry sposa Meghan Markle", fatto: "La sposa è americana e faceva l'attrice: era nel cast della serie «Suits»." },
-    { anno: 2021, titolo: "La nave Ever Given si incastra e blocca il Canale di Suez", fatto: "La portacontainer è lunga 400 metri: per liberarla servono draghe, rimorchiatori e l'alta marea." }
+    { anno: 2021, titolo: "La nave Ever Given si incastra e blocca il Canale di Suez", fatto: "La portacontainer è lunga 400 metri: per liberarla servono draghe, rimorchiatori e l'alta marea." },
+    // 24 dic 2026, blocco 7: anno trovato due volte da due mani diverse
+    { anno: 1497, titolo: "Giovanni Caboto raggiunge il Nord America per il re d'Inghilterra", fatto: "Era un navigatore italiano: salpò dal porto di Bristol." },
+    { anno: 1500, titolo: "Il navigatore portoghese Cabral approda in Brasile", fatto: "Era partito con 13 navi e stava andando in India." },
+    { anno: 1543, titolo: "Copernico pubblica il libro che mette il Sole al centro", fatto: "Uscì a Norimberga: fino ad allora quasi tutti mettevano al centro la Terra." },
+    { anno: 1643, titolo: "Luigi XIV, il futuro Re Sole, diventa re di Francia", fatto: "Era un bambino che non aveva ancora cinque anni." },
+    { anno: 1770, titolo: "Maria Antonietta sposa il futuro re di Francia Luigi XVI", fatto: "Lasciò Vienna con un seguito di cinquantasette carrozze." },
+    { anno: 1833, titolo: "Il Parlamento britannico approva la fine della schiavitù nelle colonie", fatto: "La legge prevedeva un risarcimento, che andò ai proprietari e non agli schiavi liberati." },
+    { anno: 1854, titolo: "La principessa Sissi sposa l'imperatore Francesco Giuseppe", fatto: "All'inizio la sposa prevista era la sorella maggiore Elena, ma lui si innamorò di lei." },
+    { anno: 1859, titolo: "A San Francisco un uomo si proclama imperatore degli Stati Uniti", fatto: "Si chiamava Norton e stampò una sua moneta, che in città veniva spesso accettata." },
+    { anno: 1861, titolo: "In Russia lo zar abolisce la servitù della gleba", fatto: "Grazie al suo provvedimento più di 23 milioni di persone ottennero la libertà." },
+    { anno: 1893, titolo: "Edvard Munch dipinge la prima versione de «L'urlo»", fatto: "Sul quadro c'è una scritta a matita quasi illeggibile: «Può averlo dipinto solo un pazzo»." },
+    { anno: 1905, titolo: "La Norvegia rompe l'unione con la Svezia", fatto: "Poco dopo arrivò un principe danese, che salì al trono col nome di Haakon VII." },
+    { anno: 1906, titolo: "In Finlandia le donne ottengono il diritto di votare e candidarsi", fatto: "Allora non era ancora uno Stato indipendente: era un Granducato." },
+    { anno: 1913, titolo: "A Copenaghen viene scoperta la statua della Sirenetta", fatto: "Il volto è ispirato a una ballerina, mentre il corpo è quello della moglie dello scultore." },
+    { anno: 1915, titolo: "Un privato compra Stonehenge a un'asta", fatto: "Lo pagò 6.600 sterline e più tardi lo regalò alla nazione." },
+    { anno: 1917, titolo: "Marcel Duchamp presenta un orinatoio come opera d'arte", fatto: "Lo firmò con un nome finto e, anche se le regole lo ammettevano, non fu mai esposto in mostra." },
+    { anno: 1958, titolo: "In Giappone apre la Tokyo Tower", fatto: "Si ispira alla Torre Eiffel ed è dipinta di bianco e arancione per la sicurezza degli aerei." },
+    { anno: 1959, titolo: "Dodici Paesi firmano il Trattato sull'Antartide", fatto: "Stabilisce che il continente di ghiaccio si usi soltanto per scopi pacifici." },
+    { anno: 1962, titolo: "A Seattle apre lo Space Needle, la torre a forma di disco volante", fatto: "È stato costruito per l'Esposizione mondiale che la città ospitava." },
+    { anno: 1963, titolo: "Al largo dell'Islanda spunta dal mare una nuova isola, Surtsey", fatto: "Nata da un'eruzione sottomarina, porta il nome di un gigante del fuoco della mitologia nordica." },
+    { anno: 1965, titolo: "Singapore si separa dalla Malaysia e diventa indipendente", fatto: "Fu il Parlamento malese a votare la sua espulsione, senza nessun voto contrario." },
+    { anno: 1967, titolo: "Una famiglia occupa una piattaforma in mare e fonda Sealand", fatto: "Il «principato», al largo dell'Inghilterra, ha una bandiera, un inno e ha anche emesso passaporti." },
+    { anno: 1974, titolo: "Philippe Petit cammina su un filo teso tra le Torri Gemelle", fatto: "Andò avanti e indietro otto volte senza protezioni, e alla fine la polizia lo arrestò." },
+    { anno: 1975, titolo: "Junko Tabei è la prima donna in cima all'Everest", fatto: "Questa alpinista giapponese aveva fondato un club di scalata per sole donne." },
+    { anno: 2022, titolo: "La Turchia ottiene dall'ONU di essere chiamata «Türkiye»", fatto: "Tra i motivi c'è anche che in inglese il vecchio nome indica pure il tacchino." }
   ]
 });

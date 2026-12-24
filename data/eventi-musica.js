@@ -370,6 +370,27 @@
     { anno: 2023, titolo: "Shakira e il dj Bizarrap pubblicano la loro «Music Session»", fatto: "La collaborazione fu confermata sui social appena il giorno prima dell'uscita." },
     { anno: 2023, titolo: "Miley Cyrus pubblica il singolo «Flowers»", fatto: "Aveva annunciato la data di uscita durante il suo speciale TV di Capodanno." },
     { anno: 2024, titolo: "Lo svizzero Nemo vince l'Eurovision con «The Code»", fatto: "Oltre a cantare e rappare, Nemo suona anche violino, pianoforte e batteria." },
-    { anno: 2024, titolo: "I Linkin Park tornano con una nuova cantante, Emily Armstrong", fatto: "Con lei entra nel gruppo anche un nuovo batterista, Colin Brittain." }
+    { anno: 2024, titolo: "I Linkin Park tornano con una nuova cantante, Emily Armstrong", fatto: "Con lei entra nel gruppo anche un nuovo batterista, Colin Brittain." },
+    // 24 dic 2026, blocco 7: anno trovato due volte da due mani diverse
+    { anno: 1791, titolo: "Mozart mette in scena a Vienna «Il flauto magico»", fatto: "Alla prima, a dirigere l'orchestra c'era lui in persona." },
+    { anno: 1816, titolo: "A Roma debutta «Il barbiere di Siviglia» di Rossini", fatto: "La prima fu un fiasco tra i fischi, ma già alle repliche arrivò il successo." },
+    { anno: 1824, titolo: "A Vienna si esegue per la prima volta la Nona di Beethoven", fatto: "Il compositore era ormai quasi completamente sordo." },
+    { anno: 1853, titolo: "A Venezia debutta «La traviata» di Verdi", fatto: "La prima andò male, lo scrisse lui stesso; l'anno dopo, ritoccata, fu un grande successo." },
+    { anno: 1871, titolo: "L'«Aida» di Verdi debutta al Cairo", fatto: "A commissionarla a Verdi fu il sovrano d'Egitto, il chedivè Ismail." },
+    { anno: 1875, titolo: "A Parigi debutta la «Carmen» di Bizet", fatto: "All'inizio scandalizzò il pubblico perché rompeva le regole dell'opera." },
+    { anno: 1877, titolo: "A Mosca debutta il balletto «Il lago dei cigni»", fatto: "La prima va in scena al teatro Bolshoi, con le musiche di Čajkovskij." },
+    { anno: 1892, titolo: "In Russia debutta il balletto «Lo schiaccianoci»", fatto: "La musica di Čajkovskij è nota anche per la celesta, uno strumento a tastiera particolare." },
+    { anno: 1896, titolo: "A Torino debutta «La bohème» di Puccini", fatto: "A dirigere c'era un giovane Arturo Toscanini." },
+    { anno: 1963, titolo: "Gino Paoli canta «Sapore di sale»", fatto: "L'arrangiamento è di Ennio Morricone e al sax c'è Gato Barbieri." },
+    { anno: 1965, titolo: "Jimmy Fontana canta «Il mondo»", fatto: "L'arrangiamento dell'orchestra è di Ennio Morricone." },
+    { anno: 1965, titolo: "I Beatles suonano per la prima volta allo Shea Stadium di New York", fatto: "C'erano 55.600 persone: fino ad allora il loro concerto più grande." },
+    { anno: 1965, titolo: "I Rolling Stones pubblicano «Satisfaction»", fatto: "Keith Richards ideò il celebre giro di chitarra nel sonno e lo registrò su una cassetta." },
+    { anno: 1976, titolo: "Gli ABBA pubblicano il singolo «Dancing Queen»", fatto: "La cantarono a un gala alla vigilia delle nozze del re di Svezia." },
+    { anno: 1978, titolo: "Antonello Venditti pubblica l'album «Sotto il segno dei pesci»", fatto: "Nel disco ci sono anche «Sara» e «Bomba o non bomba»." },
+    { anno: 1978, titolo: "I Village People pubblicano «Y.M.C.A.»", fatto: "Nelle feste la folla compone con le braccia le quattro lettere del titolo." },
+    { anno: 1984, titolo: "Gli Wham! pubblicano «Last Christmas»", fatto: "Fu battuta nella corsa al primo posto di Natale da un brano benefico in cui cantava anche George Michael." },
+    { anno: 1992, titolo: "Whitney Houston canta «I Will Always Love You» per un film", fatto: "La canzone è di Dolly Parton, che l'aveva già incisa per conto suo." },
+    { anno: 1994, titolo: "Mariah Carey pubblica «All I Want for Christmas Is You»", fatto: "Col tempo ha superato le 20 settimane, non consecutive, in cima alla classifica americana." },
+    { anno: 2019, titolo: "Tones and I pubblica «Dance Monkey»", fatto: "La canzone parla di quando lei si esibiva per strada in Australia." }
   ]
 });
