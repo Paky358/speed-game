@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 784,
+    v: 785,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 374 domande",
     descrizione: [
       "Lingua, Scienza, Spazio, Sport, Arte, Corpo umano, Animali e Anni 80, 90 e 2000 arrivano anche loro sopra le 400 domande.",
       "In tutto sono 11.883.",
       "Che cosa vince il primo al mondiale finlandese di trasporto della moglie? E quale animale portò Dalí al guinzaglio per Parigi?"
+    ]
+  },
+  {
+    v: 784,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 97 notizie",
+    descrizione: [
+      "Altre 97 notizie vere ma incredibili: in tutto adesso sono 1.737.",
+      "Dalla segugia uscita solo per fare la pipì all’uomo che guidava seduto su un secchio, fino ai premi più strani per chi lavora in ufficio.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
     ]
   },
   {
