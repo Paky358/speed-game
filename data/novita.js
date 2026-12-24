@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 762,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: altre 202 frasi",
+    descrizione: [
+      "Più frasi nelle categorie che ne avevano meno: Al mare, Al telefono, Al ristorante, Serata tra amici, Bugie bianche, Superstizioni e altre quindici.",
+      "Ora sono più di 6.500: per rivederne una ci vorranno un bel po' di serate."
+    ]
+  },
+  {
     v: 761,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 80 notizie",
