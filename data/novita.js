@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 773,
+    v: 774,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz supera le 11.000 domande",
     descrizione: [
       "Altre 191 nuove in tredici categorie: Marche, Libri, Tecnologia, Giochi, Motori, Famosi, Internet, Anni 80, 90 e 2000, Arte, Animali, Videogiochi, Corpo umano e Storia.",
       "In tutto adesso sono 11.113, e ogni categoria ne ha più di 350.",
       "Quale animale si controlla nel gioco inglese più dispettoso del 2019? E che cosa pubblicizzava la prima email spam della storia?"
+    ]
+  },
+  {
+    v: 773,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 389 voci nuove nei giochi veloci",
+    descrizione: [
+      "⏳ Ruota del Tempo: 130 anni nuovi da indovinare, dalla Coppa del Mondo ritrovata da un cane allo schiaffo agli Oscar.",
+      "🌍 GiraMondo: 103 parole nuove dal mondo, come il giapponese IRUSU: far finta di non essere in casa.",
+      "🧩 Cruciverba: 156 temi nuovi, da One Piece ai piatti romani."
     ]
   },
   {
