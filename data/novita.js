@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 795,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 68 carte nuove",
+    descrizione: [
+      "24 di Storia, 24 di Invenzioni e 20 di Musica: ora le carte sono 3.397.",
+      "Ci sono «L'urlo» di Munch, la principessa Sissi, il ketchup, l'accendino Zippo, «Last Christmas», «Dancing Queen» e le grandi opere, da «La traviata» allo «Schiaccianoci»."
+    ]
+  },
+  {
     v: 794,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 44 notizie",
