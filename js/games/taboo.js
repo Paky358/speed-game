@@ -30,7 +30,7 @@
 
   function avatar(nome) {
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
-    return (p && p.omino) || (window.SGOmino ? SGOmino.casuale(nome || "io") : null);
+    return (p && p.omino) || (window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite()) || (window.SGOmino ? SGOmino.casuale(nome || "io") : null);
   }
   function valido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
   function mescola(a) {

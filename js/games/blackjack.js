@@ -2138,7 +2138,7 @@
     function disegnaPodio() {
       if (vm.fase !== "fine" || !vm.classifica) { if (podio) { podio.remove(); podio = null; } return; }
       var premi = (vm.gara && vm.gara.premi) || {}, kp = JSON.stringify([vm.classifica, vm.titoli, premi]);
-      if (podio && podio.dataset.k === kp) return;
+      if (podio && podio.dataset.k === kp) { fumettoEPodio(); return; }
       if (podio) podio.remove();
       var N = vm.classifica.length, md = ["🥇", "🥈", "🥉"];
       podio = el("div", { class: "bj-podio" + (N > 6 ? " fitto" : ""), "data-k": kp }, [ el("h3", { text: vm.uguali ? "🏆 Classifica del torneo" : "🏁 Classifica" }) ]);
@@ -2157,7 +2157,20 @@
       })));
       zBanco.appendChild(podio);
       // (23 dic 2026) i nomi lunghi sempre interi, mai coi puntini
-      var pod = podio; [0, 400].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(pod.querySelectorAll(".nm"), function (n) { SGCuore.nomeIntero(n); }); }, ms); });
+      var pod = podio; [0, 400].forEach(function (ms) { setTimeout(function () { if (window.SGCuore && SGCuore.nomeIntero) [].forEach.call(pod.querySelectorAll(".nm"), function (n) { SGCuore.nomeIntero(n); });
+      }, ms); });
+      fumettoEPodio();
+      if (window.ResizeObserver && !roPodio) { roPodio = new ResizeObserver(fumettoEPodio); roPodio.observe(zBanco); }   // (il riquadro sotto cresce dopo e il tavolo si accorcia: il fumetto sale)
+    }
+    // (24 dic 2026) in tanti la classifica arriva fino al fumetto del banco, che copriva l'ultimo titolo: lì il fumetto non c'è
+    var roPodio = null;
+    function fumettoEPodio() {
+      [0, 450].forEach(function (ms) { setTimeout(function () {
+        var fu = zBanco.querySelector(".bjr-fum"); if (!fu || !podio) return;
+        var rf = fu.getBoundingClientRect(); if (!rf.width) return;
+        var copre = [].some.call(podio.querySelectorAll(".bj-titoli span, .bj-pr"), function (x) { var r = x.getBoundingClientRect(); return r.bottom > rf.top && r.top < rf.bottom && r.right > rf.left && r.left < rf.right; });
+        fu.style.visibility = copre ? "hidden" : "";
+      }, ms); });
     }
     function disegnaBanco() { disegnaScena(); }
     function disegnaTavolata() { disegnaScena(); }

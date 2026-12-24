@@ -12,3 +12,12 @@ Partite vere a ×1: ospite appena arrivato sullo stesso telefono, online in 3 (t
 - I nomi lunghi dei paesi stanno su due righe nelle caselle; a due squadre, sotto i 390 px, la casella dice solo i km e la freccia (il grado lo dice il colore del bordo). Nella classifica fitta i nomi lunghi vanno a capo.
 - **Da far decidere al proprietario**: i 22 secondi della scheda se chi ospita non tocca «Prossima portata»; la foto più grande sui telefoni alti; i piatti il cui nome (terzo indizio) dice il paese: Singapore Sling, Pad thai, Sopa paraguaya, Cuba libre, Caffè turco; a due squadre sullo stesso telefono «5 portate» diventano 6 (3 a testa).
 - **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): «Due squadre» dice «Da 2 giocatori».
+
+## 🔎 Tutte le schede verificate sul web (24 dic 2026, lavoro della notte ordinato dal proprietario tramite il Cervello)
+357 schede controllate da cinque aiutanti con le fonti, decise a mano: 262 a posto, 95 corrette, nessuna tolta, nessuna nuova.
+- **In 45 schede valgono più paesi.** La regola: un paese si aggiunge se rivendica il piatto con ragioni serie o se è un piatto nazionale anche lì; «si mangia anche lì» non basta. Il primo paese resta quello di prima.
+- **60 ritocchi ai testi**: fatti sbagliati (il Cuba libre è della fine dell'Ottocento, la baklava è di pasta fillo, la CNN del massaman…) e leggende, che ora cominciano con «Si racconta» o «Secondo la leggenda».
+- **Restano dubbi**: l'eggnog, lasciato solo agli Stati Uniti (il suo antenato è inglese).
+- Le fonti, scheda per scheda: `D:/SG-ddv-verifica/esiti/1.txt`-`5.txt`.
+- I nomi che dicono il paese (Singapore Sling, Pad thai…) non sono stati toccati: li decide il proprietario.
+- Nessun annuncio nelle novità: il gioco è tra quelli «in arrivo», chi gioca non lo vede ancora.
