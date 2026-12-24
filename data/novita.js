@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 761,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 80 notizie",
+    descrizione: [
+      "Altre 80 notizie vere ma incredibili: in tutto adesso sono 1.281.",
+      "C'è il sindaco che vietò la cattiveria, Rossini che dava ai suoi brani nomi da antipasto e l'inventore che voleva irrigare il deserto con le palle di neve.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 760,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 178 frasi nuove",
