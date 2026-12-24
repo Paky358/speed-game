@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 768,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 171 domande nuove",
+    descrizione: [
+      "Nelle categorie che ne avevano meno: Famosi, Giochi, Marche, Internet, Anni 80, 90 e 2000, Animali, Motori, Tecnologia e Arte.",
+      "In tutto adesso sono 10.673.",
+      "Che lavoro faceva Giacomo prima del trio con Aldo e Giovanni? E a quale carta napoletana dicono «gatto mammone»?"
+    ]
+  },
+  {
     v: 767,
     data: "24 dicembre 2026",
     titolo: "🃏 Black Jack sul computer: a posto anche in dieci",
