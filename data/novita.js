@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 763,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: 298 domande nuove",
+    descrizione: [
+      "Nelle categorie che ne avevano meno: Marche, Internet, Numeri, Anni 80, 90 e 2000, Scienza, Spazio, Fumetti, Miti e Italia.",
+      "In tutto adesso sono 10.502, e abbiamo tolto le domande scritte due volte.",
+      "Che cosa porta ai piedi il coniglio delle pile Energizer? E quanto valeva un gettone del telefono?"
+    ]
+  },
+  {
     v: 762,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: altre 202 frasi",
