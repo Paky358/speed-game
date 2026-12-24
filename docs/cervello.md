@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 11:19 · 🎡 Ruota, secondo blocco di frasi (dal Cervello) · PUBBLICATO · 202 frasi nuove nelle 21 categorie che ne avevano meno (278 scritte, rilette da aiutanti diversi; le superstizioni verificate sul web); ora 6.523. Prove rp3, rp6, rp7 verdi (novità v762).
 - 24 dic 2026 10:42 · 🏮 Lanterne (resta in prova, solo ammessi): la partita comincia allo specchio (vedi il tuo lenzuolo e la squadra) e finisce nel Salone con la scena di chi ha vinto; il foglio aspetta il ruolo vero, lo schermo ha la stessa luce per tutti i ruoli · provata a uno e a più telefoni · SALVATO, aspetta il Push di Mario
 - 24 dic 2026 10:13 · chat «Balla e party game» · PUBBLICATO · La Balla Colossale: secondo blocco del 24 dic, 80 notizie nuove controllate a pagina aperta (da 1.201 a 1.281) (novità v761) · salvataggio di questa riga
 - 24 dic 2026 09:49 · 🎡 Ruota, frasi nuove (dal Cervello) · PUBBLICATO · 178 frasi nuove nelle 20 categorie che ne avevano meno (260 scritte, rilette da aiutanti diversi); ora 6.321. Prove rp3, rp6, rp7 verdi (novità v760).
