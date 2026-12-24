@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 752,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato e La Linea del Tempo, ancora più curati",
+    descrizione: [
+      "L'Infiltrato: via 48 coppie di parole troppo uguali o troppo facili da scoprire.",
+      "La Linea del Tempo: via due carte doppie, e 25 spiegazioni non aiutano più a piazzare un'altra carta."
+    ]
+  },
+  {
     v: 751,
     data: "24 dicembre 2026",
     titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",
