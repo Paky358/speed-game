@@ -351,6 +351,30 @@
     { anno: 2018, titolo: "SpaceX spedisce nello spazio un'auto Tesla col suo primo Falcon Heavy", fatto: "Al volante c'è un manichino in tuta spaziale chiamato Starman, un nome che viene da David Bowie." },
     { anno: 2019, titolo: "La Cina posa una sonda sulla faccia nascosta della Luna", fatto: "È la prima volta che qualcosa atterra dolcemente sul lato che dalla Terra non si vede mai." },
     { anno: 2021, titolo: "Il rover Perseverance atterra su Marte", fatto: "Raccoglie pezzetti di roccia e li chiude in tubetti, a caccia di tracce di vita antica." },
-    { anno: 2022, titolo: "Una sonda della NASA si schianta apposta contro un asteroide", fatto: "È una prova di difesa della Terra: capire se con un urto si può spostare un sasso spaziale." }
+    { anno: 2022, titolo: "Una sonda della NASA si schianta apposta contro un asteroide", fatto: "È una prova di difesa della Terra: capire se con un urto si può spostare un sasso spaziale." },
+    // 24 dic 2026, blocco 6: anno trovato due volte da due mani diverse
+    { anno: 1854, titolo: "A New York Elisha Otis mostra in pubblico l'ascensore che non precipita", fatto: "Il suo congegno di sicurezza ferma la cabina anche se la fune che la regge si rompe." },
+    { anno: 1898, titolo: "La bibita di un farmacista americano prende il nome di «Pepsi-Cola»", fatto: "Prima si chiamava «la bevanda di Brad», dal nome di chi la inventò e la vendeva nella sua farmacia." },
+    { anno: 1900, titolo: "Il primo dirigibile Zeppelin si alza in volo sul lago di Costanza", fatto: "È lungo 128 metri e parte da un hangar che galleggia sull'acqua." },
+    { anno: 1924, titolo: "Negli Stati Uniti arrivano in vendita le veline Kleenex", fatto: "All'inizio servivano a togliere la crema dal viso: l'uso per soffiarsi il naso prese piede dopo." },
+    { anno: 1953, titolo: "Escono le macchinine inglesi Matchbox", fatto: "Nascono per una bambina che a scuola poteva portare solo giochi che stessero in una scatola di fiammiferi." },
+    { anno: 1959, titolo: "Un hovercraft attraversa la Manica, da Calais a Dover", fatto: "Scivola su un cuscino d'aria e per la traversata ci mette poco più di due ore." },
+    { anno: 1964, titolo: "La Hasbro lancia G.I. Joe, il soldatino snodabile", fatto: "Chi lo vendeva stava bene attento a non chiamarlo mai «bambola»." },
+    { anno: 1965, titolo: "Gli USA concedono il brevetto al sacchetto di plastica per la spesa", fatto: "L'idea è dello svedese Sten Thulin: un tubo di plastica saldato e tagliato, coi manici, tutto in un pezzo." },
+    { anno: 1970, titolo: "Dall'Apollo 13 arriva l'allarme: «Houston, abbiamo un problema»", fatto: "Scoppia un serbatoio d'ossigeno e i tre astronauti usano il modulo lunare come scialuppa per tornare." },
+    { anno: 1978, titolo: "Va in orbita il primo satellite di prova del GPS", fatto: "È un progetto dei militari americani, e all'inizio il sistema si chiamava Navstar." },
+    { anno: 1980, titolo: "Il vaiolo viene dichiarato sparito dalla faccia della Terra", fatto: "Ad annunciarlo è l'Organizzazione mondiale della sanità: a sconfiggere la malattia è stato un vaccino." },
+    { anno: 1985, titolo: "A Dallas apre il primo negozio di videonoleggio Blockbuster", fatto: "All'inizio è un negozio solo; il suo fondatore prima aveva una società che si occupava di dati." },
+    { anno: 1995, titolo: "Microsoft mette in vendita il Windows col menu «Start»", fatto: "Per la pubblicità usa la canzone «Start Me Up» dei Rolling Stones." },
+    { anno: 1996, titolo: "Debutta Hotmail, l'email gratuita che si apre dal web", fatto: "Il nome contiene le lettere HTML, la lingua delle pagine web: all'inizio si scriveva «HoTMaiL»." },
+    { anno: 2001, titolo: "Dennis Tito parte come primo turista spaziale", fatto: "Il biglietto gli sarebbe costato 20 milioni di dollari, pagati di tasca sua." },
+    { anno: 2004, titolo: "Va in vendita la prima GoPro, una macchinetta da legare al polso", fatto: "Usa la pellicola: il suo inventore voleva avere belle foto di chi fa surf." },
+    { anno: 2005, titolo: "In Francia si esegue il primo trapianto parziale di faccia", fatto: "La paziente riceve naso, labbra e mento nuovi." },
+    { anno: 2005, titolo: "Debutta Google Earth, il mappamondo da esplorare sul computer", fatto: "Sotto c'è il programma di una società, la Keyhole, che Google aveva comprato." },
+    { anno: 2008, titolo: "Apple presenta il MacBook Air, il portatile sottilissimo", fatto: "Il suo punto più spesso è più sottile del punto più fine dei portatili concorrenti." },
+    { anno: 2008, titolo: "Debutta Spotify, la musica in streaming nata a Stoccolma", fatto: "Viene pensato come alternativa legale alla pirateria musicale." },
+    { anno: 2008, titolo: "In Lituania nasce Vinted, per vendere i vestiti usati", fatto: "L'idea nasce quando una ragazza, traslocando, si ritrova con troppi vestiti per la nuova casa." },
+    { anno: 2013, titolo: "Apple presenta l'iPhone che si sblocca con l'impronta del dito", fatto: "La novità si chiama Touch ID e debutta sul modello 5s." },
+    { anno: 2017, titolo: "La sonda Cassini chiude la missione tuffandosi dentro Saturno", fatto: "Il carburante era quasi finito: così non rischiava di contaminare le lune del pianeta." }
   ]
 });

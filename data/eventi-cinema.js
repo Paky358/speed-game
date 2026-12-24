@@ -355,6 +355,32 @@
     { anno: 2001, titolo: "Vin Diesel e Paul Walker debuttano in «Fast and Furious»", fatto: "L'idea nasce da un articolo di rivista sulle corse clandestine di New York." },
     { anno: 2002, titolo: "Halle Berry vince l'Oscar come miglior attrice", fatto: "È la prima donna afroamericana a riuscirci, con il film «Monster's Ball»." },
     { anno: 2010, titolo: "Debutta «Rapunzel - L'intreccio della torre» della Disney", fatto: "Secondo le stime è costato circa 260 milioni di dollari: è tra i cartoni più cari di sempre." },
-    { anno: 2010, titolo: "Debutta il primo cartone di «Dragon Trainer»", fatto: "È tratto da un libro per ragazzi della scrittrice inglese Cressida Cowell." }
+    { anno: 2010, titolo: "Debutta il primo cartone di «Dragon Trainer»", fatto: "È tratto da un libro per ragazzi della scrittrice inglese Cressida Cowell." },
+    // 24 dic 2026, blocco 6: anno trovato due volte da due mani diverse
+    { anno: 1973, titolo: "Marlon Brando rifiuta l'Oscar come miglior attore", fatto: "Al suo posto sale sul palco Sacheen Littlefeather, per protestare in difesa dei nativi americani." },
+    { anno: 1982, titolo: "Abatantuono è il re dei barbari in «Attila flagello di Dio»", fatto: "La tribù del film vive nelle campagne dove oggi c'è Segrate, vicino a Milano." },
+    { anno: 1986, titolo: "«Yuppies - I giovani di successo» arriva nelle sale", fatto: "Lo dirige Carlo Vanzina, e nel cast ci sono Massimo Boldi e Christian De Sica." },
+    { anno: 1988, titolo: "Sean Connery vince l'Oscar per «Gli intoccabili»", fatto: "Il suo è un Oscar da attore non protagonista, per il ruolo del poliziotto Jim Malone." },
+    { anno: 1991, titolo: "Robin Williams è un Peter Pan cresciuto in «Hook», negli Stati Uniti", fatto: "Il suo Peter è diventato un avvocato che ha dimenticato l'infanzia." },
+    { anno: 1994, titolo: "Roberto Benigni è scambiato per un maniaco ne «Il mostro»", fatto: "Il suo Loris studia il cinese, e la polizia gli mette accanto un'agente interpretata da Nicoletta Braschi." },
+    { anno: 1994, titolo: "Tom Hanks vince l'Oscar per «Philadelphia»", fatto: "Il film premia anche Bruce Springsteen, per la canzone «Streets of Philadelphia»." },
+    { anno: 1997, titolo: "«The Full Monty» arriva nelle sale", fatto: "Alcuni disoccupati di Sheffield si inventano uno spettacolo di spogliarello per guadagnare." },
+    { anno: 2000, titolo: "Jim Carrey diventa «Il Grinch», nelle sale americane", fatto: "Il trucco di Jim Carrey è di Rick Baker, e il film vince l'Oscar proprio per il trucco." },
+    { anno: 2001, titolo: "Julia Roberts vince l'Oscar per «Erin Brockovich»", fatto: "La vera Erin Brockovich compare nel film, nei panni di una cameriera." },
+    { anno: 2002, titolo: "«Il mio grosso grasso matrimonio greco» esce negli Stati Uniti", fatto: "È nato come monologo teatrale della protagonista, Nia Vardalos." },
+    { anno: 2004, titolo: "«Shrek 2» arriva nelle sale", fatto: "Entra in scena il Gatto con gli stivali, un mercenario assoldato per eliminare l'orco." },
+    { anno: 2005, titolo: "«Manuale d'amore» di Giovanni Veronesi arriva nelle sale", fatto: "La storia è divisa in quattro episodi: innamoramento, crisi, tradimento e abbandono." },
+    { anno: 2009, titolo: "«Coraline e la porta magica» arriva nelle sale", fatto: "È girato a passo uno, e nell'altro mondo i genitori hanno bottoni neri al posto degli occhi." },
+    { anno: 2010, titolo: "La commedia «Maschi contro femmine» arriva nelle sale", fatto: "Il regista è Fausto Brizzi, che poi racconta i personaggi secondari in «Femmine contro maschi»." },
+    { anno: 2011, titolo: "Natalie Portman vince l'Oscar per «Il cigno nero»", fatto: "Per fare la ballerina si era allenata per mesi, anche cinque ore al giorno." },
+    { anno: 2012, titolo: "Claudio Bisio e Alessandro Siani tornano in «Benvenuti al Nord»", fatto: "Stavolta è il personaggio di Siani a trasferirsi a Milano." },
+    { anno: 2012, titolo: "Esce il cartone Disney «Ralph Spaccatutto»", fatto: "Ci compaiono anche personaggi veri dei videogiochi, come Sonic e Bowser." },
+    { anno: 2014, titolo: "«Smetto quando voglio» di Sydney Sibilia arriva nelle sale", fatto: "Un gruppo di brillanti ricercatori senza un posto fisso si mette a produrre droghe «intelligenti»." },
+    { anno: 2014, titolo: "Ellen DeGeneres scatta un selfie di gruppo durante gli Oscar", fatto: "Nella foto ci sono tante star, e per un bel po' resta il tweet più condiviso di sempre." },
+    { anno: 2014, titolo: "Keanu Reeves debutta come «John Wick», negli Stati Uniti", fatto: "La vendetta comincia quando gli uccidono il cagnolino, ultimo regalo della moglie." },
+    { anno: 2015, titolo: "I Minions hanno un film tutto loro", fatto: "In originale la cattiva ha la voce di Sandra Bullock, e il film supera il miliardo di dollari d'incasso." },
+    { anno: 2015, titolo: "I dinosauri tornano al cinema con «Jurassic World»", fatto: "La nuova attrazione del parco è l'Indominus rex, un dinosauro creato in laboratorio." },
+    { anno: 2017, titolo: "Esce «Come un gatto in tangenziale» con Cortellesi e Albanese", fatto: "Una delle scene si svolge nella caotica spiaggia di Coccia di Morto, sul lido di Fiumicino." },
+    { anno: 2017, titolo: "Gal Gadot è protagonista del film «Wonder Woman»", fatto: "Dietro la macchina da presa c'è una donna, la regista Patty Jenkins." }
   ]
 });
