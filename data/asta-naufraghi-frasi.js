@@ -2147,7 +2147,7 @@ window.SG_ASTA_NAUFRAGHI = {
           "Con una ciabatta e una conchiglia l'ex naufrago estrae il riccio. «Imparato nel 2009.» {A} cammina."],
         scappa: ["L'ex naufrago vede un'isola più bella all'orizzonte. «Questa è già vista.» E si butta, salutando {A}."],
         ferito: ["L'ex naufrago cura il mal di pancia con la cura del 2011: tre ore a testa in giù. {A} vede il mondo storto."],
-        male: ["L'ex naufrago confessa a {A} che non è mai voluto tornare. Poi spiega perché, e convince anche {A}."]
+        male: ["L'ex naufrago confessa che non è mai voluto tornare. Poi spiega perché, e convince anche {A}. ¦ Addio, casa."]
       },
       indigeni: {
         ok: ["Gli abitanti riconoscono l'ex naufrago: «Ancora qui?» Gli devono un favore e lo girano a {A}: cena gratis.",
