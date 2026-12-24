@@ -82,3 +82,15 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Il terzo controllo (aprire la pagina della fonte) si fa PRIMA di pubblicare: trova quello che il riassunto della ricerca nasconde.
 - Le lezioni per chi scrive: `D:/SG-balla-frasi/LEZIONI-24DIC.md` (il primo giro ha perso 43 righe su 85, quasi tutte vere ma indovinabili o famose). Le fonti: `D:/SG-balla-frasi/terzo/esiti/5-1.jsonl`.
 - Secondo blocco: da 1.201 a 1.281, 95 scritte in quattro gruppi, 80 tenute. Qui chi verifica apre SUBITO la pagina della fonte (un passaggio solo al posto di due) e, se la risposta si indovina, sposta il buco su un altro dettaglio strano della stessa storia invece di buttarla: tenute 8 su 10. Le fonti: `D:/SG-balla-frasi/tenute-PQRS.json`.
+- Terzo blocco: da 1.281 a 1.373, 141 scritte in quattro filoni (brevetti e piccoli musei; ordinanze, giornali locali e record; archivi storici; paesi lontani e natura), 92 tenute. Le liste di curiosità sono esaurite: gli spunti nuovi vengono da lì. Le fonti: `D:/SG-balla-frasi/tenute-TWUV.json`.
+- Con «più di», «almeno», «fino a» davanti a un numero, una balla più bassa diventa vera: si scrive «circa» (corrette le statue del Duomo e i koala).
+
+## 🇬🇧 Le notizie in inglese, SPENTE (24 dicembre 2026)
+Il proprietario: «piuttosto che fare una rilettura di tutto, iniziamo a fare l'inglese… sui giochi dove è più facile». Lavoro ordinato dal Cervello.
+- `data/en/balla-domande.js`: **1.000 notizie** (stessa forma e stesso nome `SG_BALLA` dell'italiano; `cat` resta la chiave italiana). Nessuno lo carica: per chi gioca non cambia niente e sul sito non c'è.
+- Dalle 1.373 italiane ne restano fuori 373, una per una in `docs/inglese/balla-fuori.md`: 318 troppo note a chi parla inglese, 23 che in inglese si indovinano, 20 solo italiane, 8 delicate, 4 altro (giochi di parole, fiacche).
+- **Inglese AMERICANO** (regola del Cervello per tutti i giochi): color, soccer, railroad; misure in piedi, miglia, libbre e galloni con accanto quelle metriche.
+- Metodo: riscritte, non tradotte (un aiutante scrive, un altro rilegge contro l'italiano; quelle recuperate da chi rileggeva hanno avuto una terza mano). I fatti sono quelli già verificati in italiano.
+- **Balla Finale e «Solo amici»**, stesso giorno e stesso metodo: 141 notizie a due buchi su 205 (`data/en/balla-finale.js`; le 64 fuori sono in fondo all'elenco) e tutte le 140 domande sugli amici (`SG_BALLA_AMICI`, in coda a `data/en/balla-domande.js`, con riferimenti che conosce chi vive in America e «they» per chiunque). Attrezzi in `D:/SG-balla-en/extra/` (`extra.js <progetto> en`, da lanciare SEMPRE dopo `unisci.js`, che riscrive il file senza gli amici).
+- Prima di accenderle mancano: le scritte del gioco, e la parte che confronta due risposte (articoli e preposizioni oggi sono solo italiani: `norm`, `minuscoli`).
+- Una notizia italiana corretta dopo il 24 dic non si aggiorna da sola in inglese. Attrezzi in `D:/SG-balla-en/`: `ISTRUZIONI.md`, `controlla.js`, `mie.jsonl` (ultime correzioni), `togli.txt`, `unisci.js <progetto>` (rifà il file).
