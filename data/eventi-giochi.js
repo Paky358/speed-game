@@ -278,6 +278,29 @@
     { anno: 2025, titolo: "Esce «Death Stranding 2», il nuovo gioco di Hideo Kojima", fatto: "Nel cast c'è anche un attore italiano, Luca Marinelli." },
     { anno: 2025, titolo: "Esce «Donkey Kong Bananza», col gorilla che spacca tutto sottoterra", fatto: "Lo accompagna una giovane cantante: Pauline." },
     { anno: 2026, titolo: "Esce «Resident Evil Requiem», nuovo capitolo dell'horror di Capcom", fatto: "Tra le parti da giocare ci sono quelle con Leon, una vecchia conoscenza della serie." },
-    { anno: 2026, titolo: "Esce «Pokémon Pokopia», dove si costruisce un mondo tutto nuovo", fatto: "Il protagonista è un Ditto che ha preso sembianze umane." }
+    { anno: 2026, titolo: "Esce «Pokémon Pokopia», dove si costruisce un mondo tutto nuovo", fatto: "Il protagonista è un Ditto che ha preso sembianze umane." },
+    // 24 dic 2026, blocco 2: anno trovato due volte da due mani diverse
+    { anno: 1971, titolo: "Tre futuri insegnanti creano il videogioco «The Oregon Trail»", fatto: "Serve a far studiare la storia: si guida una carovana di carri fino in Oregon." },
+    { anno: 1974, titolo: "Esce in sala giochi «Tank», il duello tra carri armati nel labirinto", fatto: "Ogni giocatore guida il suo carro armato con due leve." },
+    { anno: 1975, titolo: "Esce «Gun Fight», il duello a gettoni tra due cowboy", fatto: "La versione americana usa un microprocessore: una novità per i videogiochi." },
+    { anno: 1976, titolo: "Esce la Channel F, la prima console con le cartucce", fatto: "I giochi stanno su cartucce da cambiare, chiamate «Videocart»." },
+    { anno: 1977, titolo: "Alcuni studenti americani cominciano a scrivere «Zork»", fatto: "Chi gira al buio senza luce rischia di essere mangiato da un «grue»." },
+    { anno: 1979, titolo: "Esce Microvision, la console tascabile con giochi da cambiare", fatto: "È la prima console portatile con le cartucce intercambiabili." },
+    { anno: 1990, titolo: "Windows inizia a includere il «Solitario»", fatto: "Serviva anche a far prendere confidenza col mouse, trascinando le carte." },
+    { anno: 1990, titolo: "Esce «Dr. Mario», il rompicapo delle pillole colorate", fatto: "Mario, in camice, lancia capsule in un barattolo per eliminare i virus." },
+    { anno: 1990, titolo: "Si gioca il primo Campionato mondiale Nintendo", fatto: "La cartuccia di gara mescola Super Mario Bros., Rad Racer e Tetris." },
+    { anno: 1990, titolo: "In Giappone esce «F-Zero», le corse di astronavi senza ruote", fatto: "Le vetture del gioco fluttuano sopra la pista." },
+    { anno: 1995, titolo: "In America esce al cinema il primo film di «Mortal Kombat»", fatto: "Doveva uscire in primavera, ma lo studio lo spostò ad agosto." },
+    { anno: 1997, titolo: "In Giappone esce il DualShock, il joypad che vibra", fatto: "Ha due levette e due motorini per la vibrazione." },
+    { anno: 1998, titolo: "Esce la Game Boy Camera, la macchina fotografica del Game Boy", fatto: "L'obiettivo si gira per farsi i selfie e le foto si possono stampare." },
+    { anno: 2001, titolo: "Esce al cinema «Lara Croft: Tomb Raider»", fatto: "La protagonista è Angelina Jolie." },
+    { anno: 2010, titolo: "Esce al cinema «Prince of Persia: Le sabbie del tempo»", fatto: "Il principe è interpretato da Jake Gyllenhaal." },
+    { anno: 2010, titolo: "Esce «Limbo», il rompicapo in bianco e nero", fatto: "Un bambino entra in un mondo oscuro per cercare la sorella." },
+    { anno: 2010, titolo: "Esce «Heavy Rain», il thriller interattivo di Quantic Dream", fatto: "Si controllano a turno quattro personaggi diversi." },
+    { anno: 2013, titolo: "Esce «My Talking Tom», il gatto virtuale da accudire", fatto: "Il suo trucco più famoso: ripete quello che dici con una vocina." },
+    { anno: 2019, titolo: "Esce al cinema «Pokémon: Detective Pikachu»", fatto: "Nella versione originale la voce di Pikachu è di Ryan Reynolds." },
+    { anno: 2020, titolo: "Esce al cinema «Sonic - Il film»", fatto: "Dopo le critiche al primo trailer, l'aspetto di Sonic fu rifatto da capo." },
+    { anno: 2023, titolo: "Esce «Monopoly GO!», il Monopoly per telefono", fatto: "Si tirano i dadi, si incassano soldi e si costruiscono i monumenti delle città." },
+    { anno: 2024, titolo: "Esce «Pokémon Pocket», le carte Pokémon sul telefono", fatto: "Ogni giorno si aprono bustine gratis: in pochi mesi supera i 100 milioni di download." }
   ]
 });
