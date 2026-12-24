@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 788,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 124 carte nuove",
+    descrizione: [
+      "24 di Storia, 24 di Invenzioni, 20 di Musica, 20 di Cinema, 18 di TV e cartoni e 18 di Sport: ora le carte sono 3.231.",
+      "Ci sono la «Notte stellata» di Van Gogh, la banana di Cattelan, la penna Bic, «Sister Act», «Never Gonna Give You Up», il Gabibbo e il primo Mondiale di Senna."
+    ]
+  },
+  {
     v: 787,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 374 domande",
