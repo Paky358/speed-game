@@ -26,3 +26,8 @@ Partite intere a velocità normale, da ospite e con un profilo finto, a 412x915 
 - **I cartellini coi nomi fino a 6 giocatori** (`sistemaNomi`): prima si posano uno sì e uno no, poi gli altri salgono solo quanto serve. Un nome lungo copriva il nome e le monete del vicino.
 
 - **24 dic 2026**: a fine partita, se la classifica arriva fino al fumetto del banco (da 6 in su sul telefono piccolo), il fumetto sparisce: copriva l'ultimo titolo scherzoso.
+
+## Sul computer con lo schermo basso (24 dic 2026, solo difetti chiari; provato in 3 e in 6 a 1366x768 e 1920x1080)
+
+- A 1366x768 il totale delle carte finiva sotto l'etichetta della puntata. Ora, quando il tavolo è largo e basso (`BASSA` in `costruisci`), l'etichetta sta DI FIANCO alle fiches (`.bjr-fval.lato`) e le carte un po' più in là; l'arco «L'assicurazione paga 2 a 1» è più piatto (terzo valore di `stampaPanno`) e non tocca più la riga sotto; la prima carta del banco non finisce più sotto il suo gettone.
+- Su tutti i computer, fino a 6 giocatori, il fumetto della mossa («Carta!», «Punto 100») sta di fianco al gettone e non copre la faccia. Il telefono non cambia.
