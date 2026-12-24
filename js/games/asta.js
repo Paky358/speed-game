@@ -857,6 +857,7 @@
     ".as-stretto .as-pt .n{font-size:.68rem;}.as-stretto .as-pt .c{font-size:.88rem;}.as-stretto .as-msg{font-size:.9rem;line-height:1.25;}",
     ".as-stretto .as-griglia.molte .as-carta .em{width:32px;height:32px;font-size:1.15rem;}",
     ".as-top.fitta{display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));gap:4px;overflow:visible;}.as-top.fitta .as-pt{min-width:0;padding:3px 3px;border-radius:10px;}.as-top.fitta .as-pt .n{max-width:100%;}",
+    ".as-top.fitta .as-pt .n.ln{font-size:.6rem!important;letter-spacing:-.02em;}",   // (un nome di 11-13 lettere sta su una riga, senza l’ultima lettera a capo)
     ".as-top.fitta.due .as-pt{padding:2px 3px;gap:0;}.as-top.fitta.due .as-pt .n{font-size:.68rem;line-height:1.15;}.as-top.fitta.due .as-pt .c{font-size:.82rem;line-height:1.15;}.as-top.fitta.due+.as-msg{margin-top:0;}",
     // il tempo per scegliere la carta (online) e l'avanzamento automatico: barre che si accorciano (solo transform)
     ".as-tbar{height:6px;border-radius:99px;background:var(--carta);overflow:hidden;margin:0 0 8px;}",
@@ -1849,6 +1850,7 @@
     "@media (min-height:780px){.as-giudice .as-stelle button,.as-giudici.tanti .as-giudice .as-stelle button{width:25px;height:36px;font-size:1.2rem;}.as-giudice b{font-size:.84rem;}}",
     // la classifica finale coi kit: accanto al nome le emoji degli oggetti
     ".as-cl-kit{display:block;font-size:.82rem;line-height:1.2;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    ".classifica.fitta>li:has(.as-cl-kit) .punti{font-size:.7rem;letter-spacing:-.01em;white-space:normal;min-width:0;}",   // (24 dic 2026: in 7-8 «🌴 Resta · Giorno 12» usciva dal riquadro)
     "@media (max-width:389px){.classifica:not(.fitta)>li:has(.as-cl-kit){gap:9px;padding-left:12px;padding-right:12px;}}.classifica:not(.fitta) .nome:has(.as-cl-kit){min-width:min-content;}",   // (a 360: i 4 oggetti si vedono tutti)
 
     // 🃏 il foglio «Le carte» della sala (le carte ancora in palio e i kit): era crema coi riquadri blu di prima
@@ -2638,7 +2640,7 @@
     st.giocatori.forEach(function (g, i) {
       var haCarta = st.senzaCarta.indexOf(i) < 0;
       top.appendChild(el("div", { class: "as-pt" + (i === attivoIdx ? " attivo" : "") + (haCarta ? " fatto" : "") }, [
-        el("div", { class: "n", text: g.nome }),
+        el("div", { class: "n" + (String(g.nome).length > 10 && String(g.nome).length < 14 ? " ln" : ""), text: g.nome }),
         el("div", { class: "c", text: g.crediti + "💰" })
       ]));
     });
