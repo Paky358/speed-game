@@ -67,7 +67,7 @@
         { nome: "La Nonna con la Patente del Sessantadue", emoji: "👵", f: "nonni" },
         { nome: "Il Neopatentato", emoji: "🔰", f: "patente" },
         { nome: "Lo Zio delle Scorciatoie", emoji: "🧭", f: "strade" },
-        { nome: "Quello che Guida in Ciabatte", emoji: "🩴" },
+        { nome: "Quello che Guida in Ciabatte", emoji: "👣" },
         { nome: "Il Cugino Bravo su Gran Turismo", emoji: "👾", f: "videogiochi" },
         { nome: "Il Vicino col Cappello", emoji: "👒" },
         { nome: "La Gattara del Quartiere", emoji: "🐈" },
