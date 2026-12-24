@@ -1,0 +1,466 @@
+# Taboo e La Patata Bollente in inglese: quello che è rimasto fuori o cambiato
+
+Fatto il 24 dic 2026, partendo dai contenuti online quel giorno. File spenti: `data/en/taboo-carte.js` (1353 carte) e `data/en/patata-categorie.js` (484 categorie normali e 77 difficili). Le parole vietate sono state ripensate nella lingua, non tradotte. Non provati nel gioco né letti da un madrelingua.
+
+# Lasciate fuori
+
+## Taboo (0)
+
+- nessuna
+
+## La Patata Bollente (0)
+
+- nessuna
+
+# Cambiate: al posto di quella italiana un'altra
+
+## Taboo (373)
+
+- Tiramisù → Cupcake
+- Crostata → Apple pie
+- Minestrone → Soup
+- Peperoncino → Hot sauce
+- Marmellata → Jelly
+- Nutella → Peanut butter
+- Brioche → Donut
+- Cotoletta → Chicken nugget
+- Olio → Olive oil
+- Succo di frutta → Juice box
+- Aranciata → Lemonade
+- Coca-Cola → Soda
+- Merenda → Snack
+- Frittata → Omelet
+- Panettone → Pumpkin pie
+- Colomba → Chocolate bunny
+- Tappeto → Rug
+- Cantina → Basement
+- Bicchiere → Straw
+- Ferro da stiro → Iron
+- Astuccio → Pencil case
+- Interrogazione → Pop quiz
+- Tabelline → Times table
+- Portiere → Pitcher
+- Piscina → Hot tub
+- Pallone → Football
+- Tifoso → Cheerleader
+- Formula 1 → NASCAR
+- Bocce → Cornhole
+- Equitazione → Horseback riding
+- Giardiniere → Florist
+- Postino → Mailman
+- Parrucchiere → Hairdresser
+- Muratore → Construction worker
+- Cameriere → Waiter
+- Barista → Bartender
+- Commessa → Cashier
+- Autista → Bus driver
+- Sarto → Tailor
+- Calciatore → Quarterback
+- Metropolitana → Subway
+- Rotonda → Roundabout
+- Piazza → Town square
+- Pasticceria → Deli
+- Mercato → Farmers market
+- Cinema → Drive-in
+- Edicola → Newsstand
+- Gelateria → Candy store
+- Mouse → Webcam
+- Tamburo → Tambourine
+- Magia → Potion
+- Quadro → Picture frame
+- Carnevale → Parade
+- Befana → Leprechaun
+- Pancia → Belly button
+- Raffreddore → Cold
+- Tram → Streetcar
+- Funivia → Ski lift
+- Gommone → Raft
+- Vespa → Golf cart
+- Benzina → Gasoline
+- Memory → Memory game
+- Carte da gioco → Deck of cards
+- Tombola → Bingo
+- Gioco dell'oca → Chutes and Ladders
+- Cerotto → Band-Aid
+- Stufa → Space heater
+- Zanzariera → Screen door
+- Sciroppo → Cough syrup
+- Siringa → Syringe
+- Bastone → Cane
+- Lettino → Hammock
+- Carbonara → Mac and cheese
+- Amatriciana → Sloppy joe
+- Pesto → Guacamole
+- Risotto → Fried rice
+- Arancino → Nachos
+- Bruschetta → Garlic bread
+- Mortadella → Bologna
+- Polenta → Grits
+- Gnocchi → Dumpling
+- Ragù → Gravy
+- Spritz → Margarita
+- Aperitivo → Happy hour
+- Kebab → Taco
+- Piadina → Tortilla
+- Focaccia → Bagel
+- Grissini → Pretzel
+- Bancomat → ATM
+- Bolletta → Utility bill
+- Stipendio → Salary
+- Pensione → Retirement
+- Saldi → Sale
+- Euro → Dollar
+- Gratta e Vinci → Scratch ticket
+- Tabaccheria → Convenience store
+- Condominio → Apartment building
+- Vicino di casa → Neighbor
+- Spesa → Grocery shopping
+- Coda → Waiting in line
+- Clacson → Car horn
+- Multa → Parking ticket
+- Autovelox → Speed camera
+- Autogrill → Rest stop
+- Navigatore → GPS
+- Benzinaio → Car wash
+- Parlamento → Congress
+- Ministro → Senator
+- Polizia → SWAT team
+- Carabiniere → Sheriff
+- Vigile urbano → Crossing guard
+- Testamento → Last will
+- Fidanzato → Boyfriend
+- Paradiso → Heaven
+- Torre di Pisa → Leaning Tower of Pisa
+- Fontana di Trevi → Big Ben
+- Vesuvio → Grand Canyon
+- Etna → Yellowstone
+- Dolomiti → Rocky Mountains
+- Sardegna → Hawaii
+- Sicilia → Alaska
+- Milano → New York
+- Napoli → New Orleans
+- Firenze → Las Vegas
+- Torino → Boston
+- Duomo di Milano → Empire State Building
+- Capri → Florida
+- Trullo → Igloo
+- Lago di Garda → Niagara Falls
+- Gardaland → Disney World
+- Bandiera italiana → American flag
+- Inno di Mameli → National anthem
+- Festa della Repubblica → Fourth of July
+- Ferragosto → Labor Day
+- Sanremo → Grammy Awards
+- Pasquetta → Thanksgiving
+- Palio di Siena → Kentucky Derby
+- Fuorigioco → Offside
+- Scudetto → Super Bowl
+- Derby → Rivalry
+- Juventus → New York Yankees
+- Nazionale → Team USA
+- Champions League → World Series
+- Fantacalcio → Fantasy football
+- Curva → Mascot
+- Telecronista → Sportscaster
+- Allenamento → Practice
+- Pesi → Weightlifting
+- Immersione → Scuba diving
+- Biliardo → Billiards
+- Atletica → Track and field
+- Staffetta → Relay race
+- Giro d'Italia → Triathlon
+- MotoGP → Indy 500
+- WhatsApp → Snapchat
+- Intelligenza artificiale → AI
+- Powerbank → Power bank
+- Cloud → Website
+- Giradischi → Jukebox
+- Videocassetta → VHS tape
+- Curriculum → Resume
+- Collega → Coworker
+- Ferie → Paid time off
+- Smart working → Work from home
+- Psicologo → Therapist
+- Farmacista → Optometrist
+- Hostess → Flight attendant
+- Spazzino → Garbage man
+- Fruttivendolo → Zookeeper
+- Gelataio → Food truck
+- Pizzaiolo → Lumberjack
+- Stilista → Fashion designer
+- Vergogna → Surprise
+- Sonno → Sleepiness
+- Ritardo → Running late
+- Riflesso → Reflection
+- Alba → Sunrise
+- Pozzo → Water well
+- Tana → Den
+- Aurora boreale → Northern lights
+- Palude → Swamp
+- Vendemmia → Vineyard
+- Raccolta differenziata → Recycling
+- Telegiornale → The news
+- Quiz → Trivia
+- Telenovela → Soap opera
+- Pubblicità → Commercial
+- Oscar → The Oscars
+- Ciak → Clapperboard
+- Fan → Fanatic
+- X Factor → American Idol
+- Opera lirica → Opera
+- Rock → Rock and roll
+- Stonato → Tone deaf
+- Tormentone → Earworm
+- Dante Alighieri → Mark Twain
+- Garibaldi → George Washington
+- Valentino Rossi → Dale Earnhardt
+- Totti → Shaquille O'Neal
+- Maradona → Pelé
+- Jannik Sinner → Serena Williams
+- Vasco Rossi → Bruce Springsteen
+- Laura Pausini → Beyoncé
+- Roberto Benigni → Jim Carrey
+- Sophia Loren → Audrey Hepburn
+- Pollicino → Tom Thumb
+- Ulisse → Achilles
+- In bocca al lupo → Break a leg
+- Acqua in bocca → My lips are sealed
+- Due piccioni con una fava → Two birds, one stone
+- Avere le mani bucate → Big spender
+- Tagliare la corda → Hit the road
+- Fare il ponte → Long weekend
+- Piove sul bagnato → When it rains, it pours
+- Essere al verde → Flat broke
+- Testa fra le nuvole → Head in the clouds
+- Non vedere l'ora → Can't wait
+- Costare un occhio → Cost an arm and a leg
+- Fare orecchie da mercante → Turn a deaf ear
+- Cadere dalle nuvole → Caught off guard
+- Essere in gamba → On the ball
+- Fare una figuraccia → Make a fool of yourself
+- Prendere un granchio → Barking up the wrong tree
+- Gatta da pelare → Can of worms
+- Andare a gonfie vele → Smooth sailing
+- Lavarsene le mani → Wash your hands of it
+- Carro davanti ai buoi → Cart before the horse
+- Chi dorme non piglia pesci → Early bird gets the worm
+- Botte piena e moglie ubriaca → Have your cake and eat it
+- Fare la scarpetta → Lick the plate
+- Pennichella → Power nap
+- Dolce far niente → Couch potato
+- Campanilismo → School spirit
+- Menefreghismo → Apathy
+- Raccomandazione → Nepotism
+- Burocrazia → Red tape
+- Chiacchiere da bar → Small talk
+- Mammone → Mama's boy
+- Fuga di notizie → News leak
+- Complotto → Conspiracy theory
+- Invidia → Greed
+- Luogo comune → Cliché
+- Scaramanzia → Knock on wood
+- Malocchio → Evil eye
+- Portafortuna → Wishbone
+- Grillo parlante → Jiminy Cricket
+- Virale → Going viral
+- Cotta → Crush
+- Addio al celibato → Bachelor party
+- Bomboniera → Party favor
+- Comunione → Graduation
+- Crisi economica → Recession
+- Spread → Stock market
+- Piazza Affari → Wall Street
+- Tredicesima → Christmas bonus
+- Partita IVA → Freelancer
+- Risorgimento → Gold Rush
+- Sbarco sulla Luna → Moon landing
+- Radiografia → X-ray
+- Extraterrestre → Alien
+- Ascendente → Birthstone
+- Ingranaggio → Gear
+- Identikit → Police sketch
+- Evasione → Jailbreak
+- Gioconda → Mona Lisa
+- Divina Commedia → The Odyssey
+- I Promessi Sposi → Moby-Dick
+- Barzelletta → Joke
+- Rebus → Escape room
+- Settimana Enigmistica → Word search
+- Dialetto → Slang
+- Congiuntivo → Grammar
+- Ventaglio → Chandelier
+- Moka → Coffee maker
+- Cassaforte → Safe
+- Stendino → Drying rack
+- Vestaglia → Nightgown
+- Gesso → Cast
+- Agenda → Planner
+- Scotch → Duct tape
+- Corriere → Delivery driver
+- Livella → Level
+- Fiammifero → Matches
+- La vita è bella → Home Alone
+- Matrix → The Matrix
+- Fantozzi → The Office
+- Totò → Lucille Ball
+- Alberto Sordi → Robin Williams
+- Federico Fellini → Steven Spielberg
+- La dolce vita → Forrest Gump
+- Montalbano → Law and Order
+- Don Matteo → Grey's Anatomy
+- Striscia la notizia → Saturday Night Live
+- Gabibbo → Big Bird
+- Zecchino d'Oro → Spelling bee
+- Carosello → Infomercial
+- Lupin III → Scooby-Doo
+- Holly e Benji → SpongeBob
+- Heidi → Mary Poppins
+- Sailor Moon → Wonder Woman
+- L'Eredità → Jeopardy
+- Affari tuoi → Deal or No Deal
+- Ciao Darwin → Wipeout
+- Isola dei Famosi → Survivor
+- Uomini e Donne → The Bachelor
+- Bill Gates → Colonel Sanders
+- Elon Musk → Oprah Winfrey
+- Mark Zuckerberg → Walt Disney
+- Chiara Ferragni → MrBeast
+- Fedez → Eminem
+- Måneskin → Coldplay
+- Eurovision → Halftime show
+- Andrea Bocelli → Frank Sinatra
+- Eros Ramazzotti → Elton John
+- Jovanotti → Bruno Mars
+- Adriano Celentano → Johnny Cash
+- Mina → Whitney Houston
+- Fiorello → Jimmy Fallon
+- Gerry Scotti → Alex Trebek
+- Maria De Filippi → Dolly Parton
+- Carlo Conti → Ryan Seacrest
+- Paolo Bonolis → Steve Harvey
+- Giacomo Leopardi → Edgar Allan Poe
+- Giuseppe Verdi → Beethoven
+- Enzo Ferrari → Henry Ford
+- Federica Pellegrini → Michael Phelps
+- Alberto Tomba → Lindsey Vonn
+- Marco Pantani → Tony Hawk
+- Marcell Jacobs → Usain Bolt
+- Gianluigi Buffon → Tom Brady
+- Fabio Cannavaro → Michael Jordan
+- Roberto Baggio → Babe Ruth
+- Margherita Hack → Stephen Hawking
+- Rita Levi-Montalcini → Marie Curie
+- Guglielmo Marconi → Thomas Edison
+- Alessandro Volta → Benjamin Franklin
+- Antonio Meucci → Alexander Graham Bell
+- Enrico Fermi → Isaac Newton
+- Maria Montessori → Helen Keller
+- Papa Francesco → Abraham Lincoln
+- Che Guevara → Amelia Earhart
+- Tom Cruise → Meryl Streep
+- Settimana bianca → Spring break
+- Gita fuori porta → Road trip
+- Sagra → County fair
+- Porchetta → Pulled pork
+- Mozzarella in carrozza → Grilled cheese
+- Pastiera → Cheesecake
+- Babà → Cinnamon roll
+- Sfogliatella → Croissant
+- Struffoli → Gingerbread man
+- Pandoro → Eggnog
+- Cassata → Key lime pie
+- Granita → Snow cone
+- Bagna cauda → Fondue
+- Ossobuco → Pot roast
+- Cacio e pepe → Buffalo wings
+- Supplì → Corn dog
+- Burrata → Cream cheese
+- Limoncello → Moonshine
+- Grappa → Tequila
+- Amaro → Whiskey
+- Negroni → Martini
+- Caffè corretto → Irish coffee
+- Fiat 500 → VW Beetle
+- Briscola → Go Fish
+- Totocalcio → Slot machine
+- Lotto → Jackpot
+- Smorfia → Fortune cookie
+- Commedia dell'arte → Improv
+- Arlecchino → Jester
+- Pulcinella → Ventriloquist
+- Carnevale di Venezia → Mardi Gras
+
+## La Patata Bollente (72)
+
+- Città italiane → Pro sports teams
+- Regioni italiane → Baseball words
+- Cose tipiche italiane → Typically American things
+- Piatti tipici italiani → American comfort foods
+- Piatti stranieri → International dishes
+- Sughi per la pasta → Sauces and dips
+- Serie TV → TV dramas
+- Programmi televisivi → Sitcoms
+- Conduttori TV italiani → Talk show hosts
+- Attori americani → Famous actors
+- Attori e attrici italiani → Famous actresses
+- Cantanti italiani → Female singers
+- Cantanti stranieri → Male singers
+- Canzoni italiane famose → Hit songs from the '80s
+- Personaggi famosi italiani → Famous Americans
+- Squadre di calcio straniere → Famous basketball players
+- Squadre di Serie A → College sports teams
+- Sportivi italiani → Famous Olympic athletes
+- Marche italiane → Luxury brands
+- Cose di Carnevale → Things you see at a parade
+- Parole straniere usate in Italia → Foreign words we use in English
+- Cognomi italiani → Common last names
+- Parole che iniziano con TRA → Words that start with TR
+- Parole che iniziano con PRE → Words that start with PRE
+- Parole che iniziano con CA → Words that start with CA
+- Parole che finiscono con -ONE → Words ending in -ING
+- Parole che finiscono con -INO → Words ending in -ER
+- Parole con la doppia Z → Words with a double E
+- Cose che pungono → Things that bite
+- Città italiane di mare → US cities on the coast
+- Cose che si vedono a Roma → Things you see in New York City
+- Cose tipiche di Napoli → Things you see in Las Vegas
+- Cose che si comprano all'autogrill → Things you buy at a gas station
+- Primi piatti → Appetizers
+- Secondi piatti → Main courses
+- Cartoni animati di una volta → Breakfast cereals
+- Comici italiani → Comedians
+- Supermercati e catene di negozi → Store chains
+- Cose che si comprano in edicola → Things you buy at an airport shop
+- Cose che si vendono al mercato → Things sold at a farmers market
+- Cose da sagra di paese → Things you see at a county fair
+- Travestimenti di Carnevale → Halloween costumes
+- Verbi che finiscono in -ARE → Verbs that start with S
+- Parole che iniziano con CON → Words that start with CON
+- Parole che iniziano con RI → Words that start with RE
+- Parole che iniziano con BA → Words that start with BA
+- Parole che iniziano con MA → Words that start with MA
+- Parole che finiscono con -ETTA → Words ending in -EST
+- Parole che finiscono con -ZIONE → Words ending in -TION
+- Parole che finiscono con -MENTE → Words ending in -LY
+- Parole che finiscono con -ORE → Words ending in -OR
+- Parole che finiscono con -ATA → Words ending in -ED
+- Parole con la doppia L → Words with a double L
+- Parole con la doppia T → Words with a double T
+- Laghi italiani → Famous lakes
+- Funghi → Salad dressings
+- Piloti di Formula 1 → Famous golfers
+- Allenatori di calcio → Famous sports coaches
+- Squadre di basket → NBA teams
+- Poeti italiani → Famous poets
+- Dialetti italiani → Slang words
+- Vincitori del Festival di Sanremo → Grammy winners
+- Capoluoghi di regione → US state capitals
+- Targhe delle province (MI, NA…) → Text abbreviations (LOL, BRB...)
+- Vini italiani → Types of wine
+- Tipi di caffè al bar → Coffee shop orders
+- Film comici italiani → Comedy movies
+- Rapper e trapper italiani → Rappers
+- Cantautori italiani → Singer-songwriters
+- Personaggi della storia d'Italia → Famous women in history
+- Squadre del campionato inglese → Sports team mascots
+- Parole latine usate in italiano → Latin words used in English

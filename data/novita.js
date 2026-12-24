@@ -9,6 +9,25 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 769,
+    data: "24 dicembre 2026",
+    titolo: "🔨 L'Asta: Scuderia e Naufraghi col loro sfondo",
+    descrizione: [
+      "🏎️ La Scuderia: si fanno le offerte nel box, di notte, con la pista illuminata fuori dalla saracinesca.",
+      "🏝️ I Naufraghi: si fanno le offerte sulla spiaggia, con la nave incagliata e un granchio che guarda."
+    ]
+  },
+  {
+    v: 768,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 171 domande nuove",
+    descrizione: [
+      "Nelle categorie che ne avevano meno: Famosi, Giochi, Marche, Internet, Anni 80, 90 e 2000, Animali, Motori, Tecnologia e Arte.",
+      "In tutto adesso sono 10.673.",
+      "Che lavoro faceva Giacomo prima del trio con Aldo e Giovanni? E a quale carta napoletana dicono «gatto mammone»?"
+    ]
+  },
+  {
     v: 767,
     data: "24 dicembre 2026",
     titolo: "🃏 Black Jack sul computer: a posto anche in dieci",
