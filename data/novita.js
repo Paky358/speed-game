@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 784,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 374 domande",
+    descrizione: [
+      "Lingua, Scienza, Spazio, Sport, Arte, Corpo umano, Animali e Anni 80, 90 e 2000 arrivano anche loro sopra le 400 domande.",
+      "In tutto sono 11.883.",
+      "Che cosa vince il primo al mondiale finlandese di trasporto della moglie? E quale animale portò Dalí al guinzaglio per Parigi?"
+    ]
+  },
+  {
     v: 783,
     data: "24 dicembre 2026",
     titolo: "📜 La Linea del Tempo: altre 117 carte nuove",
