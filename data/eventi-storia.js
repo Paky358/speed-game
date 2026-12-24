@@ -350,6 +350,32 @@
     { anno: 2016, titolo: "Sul lago d'Iseo apre la passerella galleggiante di Christo", fatto: "A camminare sull'acqua arrivarono circa un milione e duecentomila visitatori." },
     { anno: 2018, titolo: "Un quadro di Banksy si distrugge da solo appena venduto all'asta", fatto: "Un tritacarte nascosto nella cornice tagliò la tela, che poi prese un nuovo titolo." },
     { anno: 2018, titolo: "In Arabia Saudita le donne possono finalmente guidare l'auto", fatto: "Era l'ultimo Paese al mondo in cui alle donne era vietato guidare." },
-    { anno: 2019, titolo: "Maurizio Cattelan espone una banana attaccata al muro col nastro", fatto: "Due copie andarono a 120.000 dollari l'una, e un artista ne staccò una in fiera e la mangiò." }
+    { anno: 2019, titolo: "Maurizio Cattelan espone una banana attaccata al muro col nastro", fatto: "Due copie andarono a 120.000 dollari l'una, e un artista ne staccò una in fiera e la mangiò." },
+    // 24 dic 2026, blocco 6: anno trovato due volte da due mani diverse
+    { anno: 1518, titolo: "A Strasburgo scoppia la «febbre del ballo»: la gente non smette più", fatto: "Comincia da una donna sola, che si mette a ballare in strada, a quanto pare senza musica." },
+    { anno: 1533, titolo: "Anna Bolena viene incoronata regina d'Inghilterra", fatto: "Alla cerimonia nell'abbazia di Westminster arrivò che aspettava già un bambino." },
+    { anno: 1541, titolo: "Michelangelo finisce il «Giudizio Universale» nella Cappella Sistina", fatto: "Tanti corpi erano nudi: poi un altro pittore fu incaricato di coprirli con dei drappi." },
+    { anno: 1558, titolo: "Elisabetta I diventa regina d'Inghilterra", fatto: "Il giorno in cui salì al trono rimase per lunghissimo tempo una festa nazionale." },
+    { anno: 1682, titolo: "Il Re Sole trasferisce la corte nella reggia di Versailles", fatto: "Tutto era cominciato da un casino di caccia fatto costruire da suo padre." },
+    { anno: 1769, titolo: "A Firenze la Galleria degli Uffizi apre al pubblico", fatto: "Il nome viene dagli uffici: il palazzo era nato per ospitare quelli amministrativi e giudiziari della città." },
+    { anno: 1869, titolo: "In Baviera si posa la prima pietra del castello di Neuschwanstein", fatto: "Il re che lo volle, Ludovico II, riuscì a vederlo soltanto come un cantiere." },
+    { anno: 1888, titolo: "Il Brasile abolisce la schiavitù con la «Legge d'oro»", fatto: "A firmarla è una donna, la principessa Isabella, che reggeva il Paese mentre il padre era in Europa." },
+    { anno: 1920, titolo: "Negli Stati Uniti entra in vigore il voto alle donne", fatto: "Per farlo serve aggiungere alla Costituzione il diciannovesimo emendamento." },
+    { anno: 1920, titolo: "Il papà di Sherlock Holmes presenta come vere delle foto di fate", fatto: "Erano figurine ritagliate e fissate con spilloni: le due cugine lo ammisero solo molto più tardi." },
+    { anno: 1948, titolo: "L'ONU proclama la Dichiarazione universale dei diritti umani", fatto: "Viene approvata a Parigi ed è stata tradotta in oltre 500 lingue." },
+    { anno: 1959, titolo: "Le Hawaii diventano uno degli Stati Uniti d'America", fatto: "Entrano per ultime: la loro è la cinquantesima stella." },
+    { anno: 1965, titolo: "Il Canada alza per la prima volta la bandiera con la foglia d'acero", fatto: "L'idea della foglia rossa su fondo bianco venne da un professore di un collegio militare." },
+    { anno: 1967, titolo: "In Svezia, da un giorno all'altro, si comincia a guidare a destra", fatto: "Alle 4:50 del mattino le auto si fermano, cambiano lato della strada con calma e poi ripartono." },
+    { anno: 1982, titolo: "Un americano vola in cielo su una sedia da giardino coi palloni", fatto: "Si era portato panini, bibite e una pistola ad aria compressa per scoppiare i palloni e scendere." },
+    { anno: 1985, titolo: "Si firma l'accordo di Schengen per togliere i controlli alle frontiere", fatto: "Schengen è un paese del Lussemburgo; all'inizio a firmare sono solo cinque Stati." },
+    { anno: 1991, titolo: "La città russa di Leningrado torna a chiamarsi San Pietroburgo", fatto: "Il cambio arriva dopo un referendum tra gli abitanti, vinto con poco più della metà dei voti." },
+    { anno: 1992, titolo: "Si firma il Trattato di Maastricht, che crea l'Unione europea", fatto: "Prende il nome dalla città dei Paesi Bassi dove viene firmato." },
+    { anno: 1994, titolo: "In Francia si scopre la grotta Chauvet, piena di animali dipinti", fatto: "Sulle pareti ci sono leoni, rinoceronti e mammut: una frana aveva chiuso l'ingresso per millenni." },
+    { anno: 1995, titolo: "A Berlino Christo impacchetta il palazzo del Reichstag", fatto: "L'edificio resta coperto di tessuto argentato per due settimane e lo vanno a vedere milioni di persone." },
+    { anno: 2011, titolo: "Le isole Samoa saltano un giorno intero del calendario", fatto: "Cambiano lato della linea del cambio di data per lavorare negli stessi giorni di Australia e Nuova Zelanda." },
+    { anno: 2017, titolo: "Il «Salvator Mundi» di Leonardo diventa il quadro più pagato a un'asta", fatto: "In passato era stato venduto per sole 45 sterline, quando nessuno lo credeva di Leonardo." },
+    { anno: 2018, titolo: "In Thailandia vengono salvati i ragazzi rimasti chiusi in una grotta", fatto: "Sono una squadretta di calcio col suo allenatore: la pioggia aveva allagato l'uscita." },
+    { anno: 2018, titolo: "Il principe Harry sposa Meghan Markle", fatto: "La sposa è americana e faceva l'attrice: era nel cast della serie «Suits»." },
+    { anno: 2021, titolo: "La nave Ever Given si incastra e blocca il Canale di Suez", fatto: "La portacontainer è lunga 400 metri: per liberarla servono draghe, rimorchiatori e l'alta marea." }
   ]
 });
