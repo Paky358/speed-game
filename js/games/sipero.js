@@ -472,6 +472,7 @@
       ".oro.g-sipero .sp-esci{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra);font-weight:700}",
       ".oro.g-sipero .sp-fase b{font-family:var(--o-tit);font-size:1.2rem;font-weight:700;letter-spacing:.005em;color:var(--o-testo)}",
       ".oro.g-sipero .sp-fase small{color:var(--o-tenue)}",
+      "@media (max-width:380px){.oro.g-sipero .sp-fase b{font-size:1rem}}",   // (24 dic 2026: «Ghigliottina» si leggeva «Ghigliotti…» accanto a un giudice col nome lungo)
       ".oro.g-sipero .sp-giudice{background:var(--o-crema);color:var(--o-oro-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       // il ‹ delle schermate col titolo nascosto (Mettete il telefono al centro, ecc.): era un velo nero con la freccia bianca
       ".oro.g-sipero.senza-testa>.testa .btn-piccolo{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",

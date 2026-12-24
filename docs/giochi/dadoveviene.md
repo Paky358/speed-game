@@ -11,3 +11,4 @@ Partite vere a ×1: ospite appena arrivato sullo stesso telefono, online in 3 (t
 - Dopo la risposta giusta non compare più «Questo l'avete già provato!».
 - I nomi lunghi dei paesi stanno su due righe nelle caselle; a due squadre, sotto i 390 px, la casella dice solo i km e la freccia (il grado lo dice il colore del bordo). Nella classifica fitta i nomi lunghi vanno a capo.
 - **Da far decidere al proprietario**: i 22 secondi della scheda se chi ospita non tocca «Prossima portata»; la foto più grande sui telefoni alti; i piatti il cui nome (terzo indizio) dice il paese: Singapore Sling, Pad thai, Sopa paraguaya, Cuba libre, Caffè turco; a due squadre sullo stesso telefono «5 portate» diventano 6 (3 a testa).
+- **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): «Due squadre» dice «Da 2 giocatori».
