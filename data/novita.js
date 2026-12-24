@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 781,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 396 domande",
+    descrizione: [
+      "Italia, Fumetti, Cartoni, Geografia, Numeri, Miti, Diritto e Moda hanno adesso più di 400 domande a testa.",
+      "In tutto sono 11.509.",
+      "Che cosa cresce in cima alla Torre Guinigi, a Lucca? E un frutto che cade nel tuo giardino dall'albero del vicino, di chi è?"
+    ]
+  },
+  {
     v: 780,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 200 cruciverba nuovi e più superstizioni",
