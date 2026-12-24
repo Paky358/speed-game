@@ -723,7 +723,7 @@
           el("button", { class: "pn-cambia", type: "button", text: "✏️ Cambia", onclick: function () { modifica = true; zonaAgg(); } })]));
         return;
       }
-      var inp = el("input", { type: "text", class: "pn-input", maxlength: String(LUNGO), placeholder: cb.locale ? "La risposta di " + nomeDi(vm, cb.myId, cb) + "…" : "La risposta di tutti…",
+      var inp = el("input", { type: "text", class: "pn-input", maxlength: String(LUNGO), placeholder: cb.locale ? "La tua risposta…" : "La risposta di tutti…",
         autocomplete: "off", autocapitalize: "sentences", enterkeyhint: "send", spellcheck: "false" });
       if (w) inp.value = w;
       var b = el("button", { class: "btn btn-primario pn-invia", type: "button", text: "Invia" });

@@ -2675,7 +2675,7 @@
       "In ogni posto uno di voi è <b>sotto torchio</b>: le domande sono su di lui (anche lui gioca).",
       "🖼️ <b>Immagini</b>: scegli la carta giusta per lui. ✍️ <b>Scrivi</b> e 🎨 <b>Disegna</b>: tutti scrivono o disegnano, poi si vota. 👆 <b>Chi di noi</b>: tocca la faccia di un amico.",
       "<b>100 punti per ogni amico che sceglie come te</b> (nello Scrivi e nel Disegna il voto di chi è sotto torchio vale doppio). +100 a chi scrive la battuta o fa il disegno più votato.",
-      "🃏 <b>3 jolly</b> a testa: raddoppiano i punti di una domanda. Se votate tutti uguale: <b>TUTTI D'ACCORDO</b>, +100 a tutti.",
+      "🃏 <b>3 jolly</b> a testa: raddoppiano i punti di una domanda. Se votate tutti uguale: <b>TUTTI D'ACCORDO</b>, +100 a tutti (non nel gran finale).",
       "Gran finale: <b>«Passa il ritratto!»</b>, la faccia di un amico passa di telefono in telefono. Punti doppi!"
     ],
     impostazioni: function (box, dove, aiuti) {

@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 747,
+    v: 748,
     data: "24 dicembre 2026",
     titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",
     descrizione: [
@@ -17,6 +17,18 @@ window.SG_NOVITA = [
       "Scopa 2 vs 2 e Scopone: quando il compagno fa scopa, il suo fumetto resta tutto nello schermo.",
       "Black Jack in tanti: nella classifica finale il fumetto del banco non copre più i titoli.",
       "Scopa in tre: «Settebello» si legge intero."
+    ]
+  },
+  {
+    v: 747,
+    data: "24 dicembre 2026",
+    titolo: "👋 Sullo stesso telefono, ognuno il suo gettone",
+    descrizione: [
+      "Quando aggiungete un giocatore, il gettone proposto è sempre diverso da quelli già presi.",
+      "In Stessa Lunghezza d'Onda, Una Vita Perfetta… Quasi e Calcio a Dischi il gettone scelto resta uguale anche in partita.",
+      "Le regole di Una Vita Perfetta… Quasi ora dicono che giudice e squadre li scegliete voi, prima di ogni round.",
+      "I nomi lunghi si leggono interi nelle squadre di Calcio a Dischi, e in Una Vita Perfetta… Quasi il tasto «Chiudi» si vede sempre.",
+      "Nel CruciRuota della Ruota Fortunata, sui telefoni piccoli, le lettere sbagliate non finiscono più sotto i tasti."
     ]
   },
   {

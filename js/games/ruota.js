@@ -3293,7 +3293,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
   // in basso (la scritta sopra la tastiera, «Risolvi», i tasti): si nascondono finché non torna il posto
   function nienteSopraBarra(ui) {
     if (!ui.flat) return;
-    var S = ui.S, righe = [ui.striscia, ui.msg]; righe.forEach(function (e) { if (e.style.visibility) e.style.visibility = ""; });
+    var S = ui.S, righe = [ui.striscia, ui.msg, ui.sbagli]; righe.forEach(function (e) { if (e.style.visibility) e.style.visibility = ""; });
     if (!S.barraEl.classList.contains("on") || !S.barraEl.offsetHeight) return;
     var su = S.barraEl.getBoundingClientRect().top;
     righe.forEach(function (e) { if (e.offsetHeight && e.getBoundingClientRect().bottom > su - 2) e.style.visibility = "hidden"; });

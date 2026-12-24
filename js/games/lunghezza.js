@@ -1929,6 +1929,8 @@
   // =========================================================
   //  SULLO STESSO TELEFONO: il telefono in mezzo al tavolo
   // =========================================================
+  // (23 dic 2026) il gettone scelto in «Prepariamo la partita»: prima in partita ne compariva un altro
+  function gettoneQui(t, n) { var PR = window.SGCuore && SGCuore.prepara; return PR && PR.gettoneScelto ? PR.gettoneScelto(n, (t.giocatori || []).indexOf(n)) : null; }
   function locale(t) {
     stile();
     var imp = impNorm(conNostre(t.impostazioni)), nomi = (t.giocatori || []).slice();
@@ -1976,7 +1978,7 @@
       var T = L.T, ui = L.ui = scheletro(t, esci), Q = ui.Q;
       tx(ui.turnoTx, L.formula === "squadre" ? (L.spareggio ? "Spareggio" : "Turno " + T.n) : "Turno " + T.n + "/" + TURNI_INSIEME);
       mettiPunteggio();
-      mettiAvatar(ui, null, T.sens);
+      mettiAvatar(ui, gettoneQui(t, T.sens), T.sens);
       tx(ui.chi, "🔮 " + T.sens + (T.sq >= 0 ? " · Squadra " + SQ[T.sq] : ""));
       mettiScala(ui, T.scala, T.scalaN);
       ui.timer.style.visibility = "hidden";
@@ -2341,7 +2343,7 @@
       "<b>Ognuno per sé</b> (anche in meno di 4): ognuno ha la sua lancetta; il sensitivo prende la media dei punti degli altri.",
       "<b>🤝 Tutti insieme</b>: una lancetta sola, tutti contro il gioco. Alla fine il <b>voto alla compagnia</b>: quanto siete sulla stessa lunghezza d'onda? Online ognuno fa il sensitivo una volta per giro; sullo stesso telefono si giocano 7 turni.",
       "<b>Sullo stesso telefono</b>: il telefono sta in mezzo al tavolo. A squadre oppure tutti insieme.",
-      "📝 <b>Le nostre scale</b>: nelle regole (⚙️) l'host scrive le scale del vostro gruppo, una per riga (es. <b>Pizza al ristorante ↔ Pizza a casa</b>). Restano sul suo profilo e si giocano <b>mescolate</b> a quelle del gioco (circa un turno su 3), oppure <b>solo quelle</b>. In partita hanno la firma «📝 della compagnia» e non si ripetono.",
+      "📝 <b>Le nostre scale</b>: nelle regole (⚙️) chi ospita scrive le scale del vostro gruppo, una per riga (es. <b>Pizza al ristorante ↔ Pizza a casa</b>). Restano sul suo profilo e si giocano <b>mescolate</b> a quelle del gioco (circa un turno su 3), oppure <b>solo quelle</b>. In partita hanno la firma «📝 della compagnia» e non si ripetono.",
       "Online, dopo la rivelazione si va avanti da soli col conto, oppure subito se più di metà di chi gioca tocca <b>«⏩ Avanti»</b>."
     ],
     impostazioni: function (box, dove, aiuti) {

@@ -1879,6 +1879,7 @@
       ".mu-fine .sl-faccine.fine-faccine{flex:none;margin-top:" + fl(10, 16) + "}",
       ".schermata.mu-fine-targa{padding-bottom:calc(58px + env(safe-area-inset-bottom))}",
       ".mu-arg-griglia .mu-cn{font-size:.72rem;font-weight:800;opacity:.75;margin-left:2px}",
+      ".oro .pp-regole .pp-cat.pp-fitto.mu-arg-griglia > .cat-chip{gap:2px;padding:3px 3px 3px 4px}",   // (24 dic 2026: «Geografia» finiva sotto il suo numero)
       "@media (prefers-reduced-motion: reduce){.mu-tamburo,.mu-riga,.mu-annuncio,.mu-piu,.mu-lampo.on{animation:none!important}}"
     ].join("");
     document.head.appendChild(st);
