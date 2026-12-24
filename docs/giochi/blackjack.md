@@ -24,3 +24,5 @@ Partite intere a velocità normale, da ospite e con un profilo finto, a 412x915 
 - Da soli i testi parlano a uno: «Hai finito le monete», «500 di prova».
 - **Le monete dell'ospite**: al tavolo ha sempre 500 monete di prova, che non passano al profilo. È una scelta aperta del proprietario: non si cambia senza chiederlo.
 - **I cartellini coi nomi fino a 6 giocatori** (`sistemaNomi`): prima si posano uno sì e uno no, poi gli altri salgono solo quanto serve. Un nome lungo copriva il nome e le monete del vicino.
+
+- **24 dic 2026**: a fine partita, se la classifica arriva fino al fumetto del banco (da 6 in su sul telefono piccolo), il fumetto sparisce: copriva l'ultimo titolo scherzoso.
