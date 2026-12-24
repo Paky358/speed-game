@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 788,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz supera le 12.000 domande",
+    descrizione: [
+      "Altre 353 nuove: Famosi, Giochi, Libri, Marche, Motori, Musica italiana, Tecnologia e Internet arrivano a circa 400 a testa.",
+      "In tutto adesso sono 12.236.",
+      "Quale animale si portò Lord Byron al college, dove i cani erano vietati? E che cosa fu comprato nel primo celebre pagamento in bitcoin?"
+    ]
+  },
+  {
     v: 787,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 374 domande",
