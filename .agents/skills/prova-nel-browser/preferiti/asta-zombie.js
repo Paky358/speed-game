@@ -641,7 +641,7 @@
     await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra");
     var temiFoto = (vm(C).temi || []).map(function (t) { return t.id; }).join(",");
-    if (temiFoto !== "zombie,rapina") no("nella foto della stanza ci sono i temi: " + temiFoto);
+    if (temiFoto !== "zombie,rapina,scuderia,naufraghi") no("nella foto della stanza ci sono i temi: " + temiFoto);
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
     if (vm(C).temaId !== "zombie") no("online con la regola della pizza si gioca «" + vm(C).temaId + "»");
@@ -657,7 +657,7 @@
     K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
-    var chK = chipTemi(K); if (chK.length !== 3) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
+    var chK = chipTemi(K); if (chK.length !== 5) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
     var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
     senzaAnimazioni(B);
     await alleRegole(B, ["Bea", "Giulia"]);
