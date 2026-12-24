@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 754,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: 82 coppie di parole nuove",
+    descrizione: [
+      "Storia e miti: 45 coppie in più, tra pirati, castelli e tesori.",
+      "Anni '80, '90 e 2000: 37 in più, dal flipper allo squillino."
+    ]
+  },
+  {
     v: 753,
     data: "24 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: bonus sempre in vista",
