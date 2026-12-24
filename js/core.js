@@ -2702,6 +2702,7 @@
     // il link vale una volta sola: lo prende questa partita (t.linkParams) e poi si azzera,
     // così la prossima stanza che apri è davvero tua (niente link "attaccato")
     var lp = linkParams || {}; linkParams = {};
+    cuore.quiInsieme = salaCtx || lp.stanza || (impostazioni && /^(online|trova)$/.test(impostazioni.modo || "")) ? null : (giocatori || []).slice();   // (i gettoni scelti qui valgono in ogni gioco: prepara.js, sceltoQui)
     xpRiparti(); if (opts && opts.sola && opts.xp > 0) xpOrologio.t0 -= opts.xp; reteXp = null; giocoXp = g.id;   // gli XP contano da qui (e dall'ultima volta in saletta)
     try { if (cuore.numeriApre) cuore.numeriApre(g.id, impostazioni, { online: !!(salaCtx || lp.stanza || (impostazioni && impostazioni.modo === "online")), stanza: lp.stanza, guarda: !!lp.guarda }); } catch (e) {}   // 📊 i numeri: partita aperta
     // entrato da ospite con un invito: se la pagina si ricarica si rientra da soli; se l'app si riapre, in home c'è "Rientra nella partita"

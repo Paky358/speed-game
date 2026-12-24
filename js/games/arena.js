@@ -2069,9 +2069,9 @@
       "Nell'Arena entrano <b>24 sfidanti in 12 coppie</b>. Ognuno di voi fa la sua coppia: un amico, un famoso, chi volete. Le coppie che restano le riempie il gioco con i Bot e con <b>famosi a caso</b>.",
       "Prima del via, <b>la scommessa</b>: ognuno punta su chi vince. Alla fine si vede chi l'aveva detto.",
       "Poi si guarda: l'Arena va avanti da sola, <b>giorno e notte</b>, e racconta cosa succede. Si corre al Forziere, ci si allea, ci si tradisce, si cade nelle trappole, si scappa dal mare che sale.",
-      "La mappa dice sempre <b>dove sono tutti</b>: ci si incontra solo nello stesso posto. Con 📜 rileggi tutto quello che è successo.",
+      "La mappa dice sempre <b>dove sono tutti</b>: ci si incontra nello stesso posto, ma arco e pistola arrivano anche in quello accanto. Con 📜 rileggi tutto quello che è successo.",
       "Ogni notte suona <b>il conto</b>: chi è uscito e come. Chi ha già i suoi due sfidanti fuori, ogni tanto, manda <b>un regalo dal cielo</b> a chi è ancora in gara.",
-      "Alla fine restano in due, e il duello decide chi vince. Vince chi ha portato <b>lo sfidante che arriva più avanti</b>."
+      "Se alla fine restano in due, decide il duello. Vince chi ha portato <b>lo sfidante che arriva più avanti</b>."
     ],
     riassunto: function (imp) { return [imp.tono === "leggero" ? "😅 Leggero" : "🩸 Crudo", imp.scommessa === "no" ? "" : "🎯 Scommessa", imp.regali === "no" ? "" : "🪂 Regali"].filter(Boolean).join(" · "); },
     impostazioni: function (box, dove, aiuti) {

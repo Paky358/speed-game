@@ -1806,7 +1806,7 @@
       "Fai scoppiare tutti i pioli <b>arancioni</b> con <b>10 palline</b>. Più arancioni prendi, più vale ogni piolo: <b>x2, x3, x5, x10</b>.",
       "Il piolo <b>viola</b> vale 500 punti e cambia posto a ogni tiro. I pioli <b>verdi</b> attivano il potere del tuo <b>aiutante</b> (bomba, multipalla, mira lunga o palla di fuoco).",
       "Se la pallina entra nel <b>secchio</b> che si muove in fondo, la riprendi. Tanti punti in un tiro regalano palline.",
-      "Con l'ultimo arancione parte la <b>Febbre Matta</b>: in fondo ci sono i secchi da 10.000, 25.000 e 50.000 punti. Ogni pallina avanzata vale 10.000 punti.",
+      "Con l'ultimo arancione parte la <b>Febbre Matta</b>: in fondo ci sono i secchi da 10.000, 25.000 e 50.000 punti. Da soli, ogni pallina avanzata vale 10.000 punti.",
       "<b>Sfida</b> (sullo stesso telefono o online, da 2 a 4): stesso tavolo per tutti, <b>un tiro a testa</b>. I pezzi presi spariscono per tutti, ma <b>i punti vanno a chi ha tirato</b>. Ognuno ha il suo aiutante. Chi prende l'ultimo arancione fa la Febbre Matta. Alla fine <b>vince chi ha più punti</b>."
     ],
     impostazioni: function (box, dove, aiuti) {   // nelle sfide: il livello (o a caso); da solo niente (si va dritti ai livelli)

@@ -91,12 +91,22 @@
   // n bot diversi, sempre gli stessi nello stesso ordine: prima quelli del livello chiesto, poi i più vicini (facile ↔ difficile per ultimi).
   // escludi: id o nomi da non usare (es. i nomi delle persone in partita, così nessun bot si chiama come uno di loro).
   // caso: true = a sorte (es. il Bot del torneino), sempre preferendo il livello chiesto. Più di 8: "Bot 9", "Bot 10"…
+  // (24 dic 2026) sullo stesso telefono e contro il Bot: le emoji di chi gioca. Il gettone di un Bot non cambia mai: si prende prima un altro Bot
+  function emojiQui() {
+    var l = gtOn() && cuore.quiInsieme, P = cuore.prepara, e = [];
+    if (!l) return e;
+    try { var m = cuore.mioGettone && cuore.mioGettone(); if (m && m.e) e.push(m.e); } catch (x) {}
+    l.forEach(function (n) { try { var g = P && P.sceltoQui && P.sceltoQui(n); if (g && g.e) e.push(g.e); } catch (x) {} });
+    return e;
+  }
   function botPrendi(n, o) {
     o = o || {}; n = Math.max(0, Math.floor(+n) || 0);
     var via = [].concat(o.escludi || []).map(function (x) { return x && typeof x === "object" ? (x.id || x.nome) : x; }).filter(function (x) { return x != null; }).map(String);
     var fuori = function (id, nome) { return via.some(function (x) { return x === id || stessoNome(x, nome); }); };
     var lv = BOT_LIVELLI.indexOf(o.livello), lista = botTutti().filter(function (b) { return !fuori(b.id, b.nome); });
     if (o.caso) lista = mischia(lista);
+    var presi = emojiQui(), doppio = function (b) { return presi.length && b.gettone && presi.indexOf(b.gettone.e) >= 0 ? 1 : 0; };
+    if (presi.length) lista = lista.filter(function (b) { return !doppio(b); }).concat(lista.filter(doppio));   // (a parità di livello prima i Bot col gettone libero)
     if (lv >= 0) lista = lista.map(function (b, i) { return { b: b, d: Math.abs(BOT_LIVELLI.indexOf(b.livello) - lv) * 100 + i }; })
       .sort(function (x, y) { return x.d - y.d; }).map(function (x) { return x.b; });
     var out = lista.slice(0, n).map(copiaBot);

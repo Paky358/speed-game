@@ -1693,7 +1693,7 @@
     _scala: scalaDi,   // (solo le prove: la scala di una domanda, stima-b6)
     riassunto: function (imp) { return (+imp.domande || 7) + " domande" + (imp.gruppo === false ? "" : " · anche su di noi"); },
     regole: [
-      "A ogni domanda c'è un <b>numero</b> da indovinare. Ognuno dà il suo <b>in segreto</b>: <b>riempi la colonna</b> col dito (va da 1 a un numero assurdo per quella domanda); fermati un attimo per la <b>precisione</b>, e con ‹ › sistemi l'ultima cifra.",
+      "A ogni domanda c'è un <b>numero</b> da indovinare. Ognuno dà il suo <b>in segreto</b>: <b>riempi la colonna</b> col dito (va da 1 a un numero assurdo per quella domanda, o da 0 a 100 nelle percentuali); sui numeri grandi fermati un attimo per la <b>precisione</b>, e con ‹ › sistemi l'ultima cifra.",
             "Il numero vero <b>sale</b> tra le stime: la più vicina prende <b>+300</b>, e chi ci va entro l'1% fa <b>🎯 Centro! +200</b> (nelle domande «su 100» basta sbagliare di 1).",
       "<b>Da 4 giocatori in su</b> ci sono anche le <b>fiche</b>: prima del numero vero ognuno ne punta <b>2</b> sulla stima che secondo lui va più vicino (anche la sua). Ogni fiche giusta vale <b>100 × la quota</b>: <b>×2</b> in mezzo, <b>×3</b> e <b>×4</b> verso i lati.",
       "<b>Domande su di noi</b>: «Che percentuale di noi…?». Vince chi va più vicino alla <b>media</b> di tutti: +300, +150, +50. In due non ci sono: sareste sempre pari.",

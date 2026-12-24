@@ -248,7 +248,7 @@
       "Avanza solo chi ha scelto un numero <b>che nessun altro ha scelto</b>, di tanti gradini quanti il numero.",
       "Vince il primo che arriva in cima alla scalinata (gradino <b>" + TRAGUARDO + "</b>). Se ci arrivano in due nello stesso round, <b>vincono tutti e due</b>.",
       "<b>Scala grande</b>: in 5 o 6 si sceglie da <b>1 a 5</b>, in 7 o 8 da <b>1 a 6</b>. Così giocano tutti e la salita dura come in 4.",
-      "Nelle regole l'host sceglie la scala: <b>su misura</b> (4 posti, o tutti quelli che giocano fino a 8), <b>piccola</b> (sempre 4: se siete di più, gli altri guardano e alla partita dopo danno il cambio) o <b>grande</b> (sempre 8, anche coi Bot)."
+      "Nelle regole chi ospita sceglie la scala: <b>su misura</b> (4 posti, o tutti quelli che giocano fino a 8), <b>piccola</b> (4 posti: online chi è di troppo guarda e alla partita dopo dà il cambio; sullo stesso telefono giocate tutti) o <b>grande</b> (sempre 8, anche coi Bot)."
     ],
     riassunto: function (imp) {
       var s = scalaDa(imp);

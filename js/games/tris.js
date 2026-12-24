@@ -272,7 +272,7 @@
       ".tr-g.vince .tr-av{box-shadow:0 0 0 2px var(--o-carta),0 0 0 4.5px var(--o-oro)}",
       ".tr-sim{position:absolute;right:-5px;bottom:-3px;width:22px;height:22px;border-radius:50%;color:var(--o-scuro-testo);font-weight:900;font-size:.8rem;line-height:22px;text-align:center;box-shadow:0 0 0 2px var(--o-carta-piena),0 1px 4px rgba(0,0,0,.5)}",
       ".tr-g.X .tr-sim{background:" + CX + "}.tr-g.O .tr-sim{background:" + CO + "}",
-      ".tr-nome{font-weight:800;font-size:.86rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--o-testo)}",
+      ".tr-nome{font-weight:800;font-size:.86rem;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-align:center;line-height:1.12;color:var(--o-testo)}",
       ".tr-tu{font-size:.72rem;font-weight:700;color:var(--o-tenue);min-height:1.1em;line-height:1.1}",
       ".tr-punti{flex:0 0 auto;align-self:center;font-family:var(--o-tit);font-weight:700;font-size:2rem;white-space:nowrap;margin-bottom:12px;font-variant-numeric:lining-nums tabular-nums;text-align:center;line-height:1.05;color:var(--o-testo)}",
       ".tr-punti small{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;font-size:.66rem;font-weight:700;color:var(--o-tenue);letter-spacing:.02em}",

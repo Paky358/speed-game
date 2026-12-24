@@ -282,12 +282,14 @@
 
   // ---- con gli avatar spenti: SGOmino disegna i gettoni (tutto il resto dell'app e i giochi non cambiano) ----
   var acceso = false;
+  // (24 dic 2026) sullo stesso telefono: il gettone che «nome» ha scelto in «Prepariamo la partita», così ogni gioco mostra quello
+  function sceltoQui(nome) { var P = window.SGCuore && SGCuore.prepara; return P && P.sceltoQui ? P.sceltoQui(nome) : null; }
   function accendi() {
     if (acceso) return; acceso = true;
     var O = window.SGOmino || (window.SGOmino = {});
     O.__avatar = { svg: O.svg, casuale: O.casuale, norm: O.norm, illustrato: O.illustrato, stile: O.stile, parti: O.parti, gesti: O.gesti };
     O.svg = function (cfg, opts) { return svg(cfg, opts); };
-    O.casuale = function (nome) { return riserva(nome); };
+    O.casuale = function (nome) { return sceltoQui(nome) || riserva(nome); };
     var normA = O.norm;
     O.norm = function (cfg) { return eGettone(cfg) ? norm(cfg) : (normA ? normA(cfg) : cfg); };
     O.illustrato = function () { return false; };
@@ -301,7 +303,7 @@
   window.SGGettone = {
     COLORI: COLORI, VISTA: VISTA, coloreOk: coloreOk, conRiserva: conRiserva, scegli: scegli, colore: colore, chiaveColore: chiaveColore, coloreDi: function (k) { return PER_K[k] ? PER_K[k].c : GRIGIO; }, nomeColore: function (k) { return PER_K[k] ? PER_K[k].n : ""; },
     lista: lista, info: infoE, url: url, codice: codice, emojiOk: emojiOk, prepara: prepara, preparaTutte: preparaTutte, preparaGente: preparaGente,
-    eGettone: eGettone, norm: norm, riserva: riserva, daQualsiasi: daQualsiasi,
+    eGettone: eGettone, norm: norm, riserva: function (nome) { return sceltoQui(nome) || riserva(nome); }, daQualsiasi: daQualsiasi,
     svg: svg, palco: palco, palcoVuoto: palcoVuoto, urlGrande: urlGrande, nuovaMappa: nuovaMappa, assegna: assegna, accendi: accendi, acceso: function () { return acceso; }
   };
 })();

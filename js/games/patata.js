@@ -99,7 +99,7 @@
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     difficolta: 2,
     regole: [
-      "Si vota fra <b>3 categorie</b> o <b>🎲 a sorpresa</b> (una a caso, la sceglie la ruota): si gioca la più votata.",
+      "Si sceglie fra <b>3 categorie</b> o <b>🎲 a sorpresa</b> (una a caso, la sceglie la ruota): online vince la più votata, sullo stesso telefono basta un tocco.",
       "Chi ha la bomba dice a voce <b>una parola della categoria</b> e la passa toccando un altro giocatore. Chi la riceve ha <b>15 secondi</b> per fare lo stesso.",
       "Ogni <b>4 passaggi</b> il tempo cala di 2 secondi, fino a 5. Non puoi ripassarla a chi l'ha già avuta finché non ha fatto il giro.",
       "Se chi te l'ha data <b>non ha detto la parola</b> (o l'ha ripetuta), tocca <b>“↩️ Non valeva!”</b>: torna a lui, col tempo che aveva.",

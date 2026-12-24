@@ -303,7 +303,7 @@
       ".d4-g::after{content:'';position:absolute;top:calc(var(--av) + 6px - 20px);left:calc(50% + (var(--av) + 6px) / 2 - 14px);width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--o-carta-piena),0 1px 4px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.14)}",
       ".d4-g.G::after{background:radial-gradient(circle at 36% 30%,#ff9cbb 0,#e0225a 46%,#97103a 100%)}",
       ".d4-g.B::after{background:radial-gradient(circle at 36% 30%,#dcf8ff 0,#4fd8ff 46%,#1584ad 100%)}",
-      ".d4-nome{font-weight:800;font-size:.88rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--o-testo)}",
+      ".d4-nome{font-weight:800;font-size:.88rem;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-align:center;line-height:1.12;color:var(--o-testo)}",
       ".d4-serie{flex:0 0 auto;font-family:var(--o-tit);font-weight:700;font-size:2rem;font-variant-numeric:lining-nums tabular-nums;padding-bottom:12px;white-space:nowrap;color:var(--o-testo)}",
       // il «VS» di prima della sfida: una pillola di vetro col filo, scritta tenue (al posto dell'emoji 🆚, che era un riquadro grigio)
       ".d4-serie.vs{font-family:var(--o-tit);font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1;padding:7px 11px;margin-bottom:34px;border-radius:999px;color:var(--o-tenue);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo),inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px -8px rgba(0,0,0,.8)}",
