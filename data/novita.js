@@ -9,13 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 752,
+    v: 753,
     data: "24 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: bonus sempre in vista",
     descrizione: [
       "Nei quadretti della giornata l'ultimo bonus non finisce più sotto lo scarpino di chi è in campo.",
       "Anche in tanti, i nomi lunghi si leggono interi sul podio e nella pagella di chi vince.",
       "A fine partita gli avvisi, come il livello e le figurine, non coprono più i tuoi punti da allenatore."
+    ]
+  },
+  {
+    v: 752,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato e La Linea del Tempo, ancora più curati",
+    descrizione: [
+      "L'Infiltrato: via 48 coppie di parole troppo uguali o troppo facili da scoprire.",
+      "La Linea del Tempo: via due carte doppie, e 25 spiegazioni non aiutano più a piazzare un'altra carta."
     ]
   },
   {

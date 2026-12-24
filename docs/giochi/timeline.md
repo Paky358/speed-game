@@ -71,3 +71,8 @@ Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 d
 - **REGOLE**: il titolo dice il nome della cosa (MAI «pubblica il suo disco più famoso»); titolo entro 72 lettere, spiegazione entro 130; una canzone e il suo disco possono stare insieme solo se nessuna delle due nomina l'altra; «torna dopo «Persona»» va bene, «due anni dopo» no.
 - **Da decidere (il proprietario)**: tre carte su fatti dolorosi, lasciate com'erano: Heysel (il testo «una tragedia funesta» è brutto e lungo), la morte di Maradona, l'attentato di Monaco.
 - Attrezzi ed esiti in `D:/SG-linea-testi/`.
+
+## 👯 I quasi doppioni tra categorie diverse (24 dic 2026, dal Cervello)
+- **2 carte tolte** perché raccontavano lo stesso avvenimento di un'altra: «La Germania Ovest solleva per prima la nuova Coppa del Mondo FIFA» (stessa finale dell'Olanda del calcio totale) e «Un'estate italiana» (stesso Mondiale delle «notti magiche»). Ora le carte sono **2.610**.
+- **25 spiegazioni cambiate**: nominavano il fatto di un'altra carta e aiutavano a metterla in fila.
+- Le 12 dubbie NON toccate. Attrezzi ed esiti in `D:/SG-linea-doppie/`.
