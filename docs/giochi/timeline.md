@@ -63,3 +63,11 @@ Ora le carte sono **2.616**. Stesso metodo delle 722 nuove, ma con una fonte DIV
 - **12 tolte**: 11 antiche con la data solo stimata (Hammurabi, Qadesh, Euclide, Tolomeo…) e il forno a microonde (1946 o 1947 secondo la fonte). La Grande Piramide resta: è «circa», ma la carta dopo è molto lontana.
 - **REGOLA**: niente carte con la data «circa» se ce ne sono altre vicine.
 - Le 12 dubbie non sono state toccate. Attrezzi ed esiti in `D:/SG-linea-vecchie/`.
+
+## ✍️ Riletti i testi di tutte le carte (notte del 24 dic 2026, dal Cervello)
+Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 dubbie, ancora ferme), chi leggeva diverso da chi decideva. Ora le carte sono **2.612**.
+- **413 corrette**: soprattutto spiegazioni che ripetevano il titolo, da manuale di scuola (molte invenzioni) o troppo lunghe; una ventina dicevano età, decenni o altro che tradiva l'anno.
+- **4 tolte**: 3 doppioni (Gualazzi all'Eurovision, «Quelli che benpensano», l'album «20» di Capo Plaza) e «Dal basso» di Lou X (1993 o 1994 secondo la fonte). **1 spostata**: l'inizio della TV italiana ora è in «TV e cartoni».
+- **REGOLE**: il titolo dice il nome della cosa (MAI «pubblica il suo disco più famoso»); titolo entro 72 lettere, spiegazione entro 130; una canzone e il suo disco possono stare insieme solo se nessuna delle due nomina l'altra; «torna dopo «Persona»» va bene, «due anni dopo» no.
+- **Da decidere (il proprietario)**: tre carte su fatti dolorosi, lasciate com'erano: Heysel (il testo «una tragedia funesta» è brutto e lungo), la morte di Maradona, l'attentato di Monaco.
+- Attrezzi ed esiti in `D:/SG-linea-testi/`.

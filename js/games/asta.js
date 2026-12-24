@@ -595,7 +595,7 @@
     ".as-top{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px 10px;}",
     ".as-pt{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--carta);",
       "border:2px solid transparent;border-radius:14px;padding:7px 12px;min-width:66px;}",
-    ".as-pt .n{font-size:.78rem;font-weight:700;color:var(--testo-tenue);max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    ".as-pt .n{font-size:.78rem;font-weight:700;color:var(--testo-tenue);max-width:12ch;overflow-wrap:anywhere;text-align:center;line-height:1.12;margin:auto 0;}",
     ".as-pt .c{font-size:1.05rem;font-weight:900;}",
     ".as-pt.attivo{border-color:var(--accento);}",
     ".as-pt.fatto{opacity:.5;}",
@@ -676,7 +676,7 @@
     ".as-kits .as-kit h3{grid-column:1/-1;font-size:.92rem;margin:0 0 2px;}",
     ".as-kits .as-kit .riga{min-width:0;padding:1px 0;gap:5px;font-size:.76rem;line-height:1.2;}",
     ".as-kits .as-kit .riga>span[style]{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}",
-    ".as-kits .as-kit.temi .riga>span[style]{-webkit-line-clamp:3;}.as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
+    ".as-kits .as-kit.temi{column-gap:6px;}.as-kits .as-kit.temi .riga{gap:4px;}.as-kits .as-kit.temi .riga>span[style]{-webkit-line-clamp:5;letter-spacing:-.02em;}.as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
     ".as-stelle{display:flex;gap:6px;justify-content:center;margin-top:10px;}",
     ".as-stelle button{border:0;background:transparent;font-size:1.9rem;line-height:1;cursor:pointer;",
       "filter:grayscale(1);opacity:.4;padding:2px;}",
@@ -2695,14 +2695,14 @@
   // fantacalcio si apre col nome «astafanta» (il codice porta al gioco giusto) e un link vecchio «gioco=asta» del fanta apre il fanta
   // lo stesso (la foto dell'host dice il formato)
   var REGOLE_TEMI = [
-      "Un solo telefono <b>appoggiato al tavolo</b>: tutti vedono le carte e ognuno tocca il proprio tasto.",
-      "Due temi, si sceglie nel ⚙️: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno), e <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
-      "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo avatar).",
-      "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo chi vince.</b> Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo il suo avatar): è strategia, così chi ha pochi crediti non ci arriva più.",
-      "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni avatar si leggono i crediti e <b>fin dove può arrivare</b>.",
+      "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono le carte e ognuno offre toccando <b>il suo gettone</b>.",
+      "Due temi, si sceglie prima di cominciare: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno), e <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
+      "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo gettone).",
+      "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo chi vince.</b> Chi ha già l'offerta più alta <b>può rialzare ancora</b>: è strategia, così chi ha pochi crediti non ci arriva più.",
+      "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni gettone si leggono i crediti e <b>fin dove può arrivare</b>.",
       "<b>🎭 Quattro round diversi</b> (si spengono nel ⚙️): 1° <b>🔨 normale</b>; 2° <b>✉️ busta chiusa</b> (tutti scrivono in segreto quanto offrono e si aprono le buste insieme: vince l'offerta più alta, a pari offerta chi ha chiuso prima; chi ha scelto la carta offre almeno 1); 3° <b>📦 lotto doppio</b> (un lotto ha 2 carte: chi lo vince le prende tutte e due); 4° <b>🎁 pacco a sorpresa</b> (una carta è coperta: si scopre solo quando qualcuno la vince).",
       "<b>📖 Alla fine il racconto</b>: giorni e notti, e a ogni fase un imprevisto mette alla prova un pezzo del kit. Chi ha le carte migliori se la cava più spesso, ma con un po' di fortuna anche un cucchiaio può bastare. 🧟 Con gli zombie <b>vince chi resta in piedi più a lungo</b>. 🏦 Nel colpo in banca la prima notte si apre il caveau, poi arriva la polizia: chi finisce dentro (🚔) è fuori e <b>vince chi la fa franca</b>. Il racconto va avanti quando <b>chi tiene la partita tocca ▶</b>, con calma.",
-      "<b>🧨 La carta maledetta</b> (se l'host la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. <b>Chi se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>).",
+      "<b>🧨 La carta maledetta</b> (se chi tiene la partita la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. <b>Chi se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>).",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 mani bucate, 🧊 il braccino corto, 🎯 mira da ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
   function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
@@ -2747,7 +2747,7 @@
     giocatoriMin: 2,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova da solo sullo stesso telefono
     modi: (f === "fanta" && TROVA ? [Object.assign({ modo: "trova", icona: "🔎", nome: "Trova la partita", sotto: "Si gioca subito in " + TROVA_POSTI + " con chi c'è · 8 min", diretto: true, primo: true, min: 1 }, TROVA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : [])   // 🔎 (19 dic 2026) il tasto lampone, per primo
-      .concat([{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca il suo gettone" : "Vi passate il telefono per rilanciare", amici: true }])
+      .concat([{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: f === "fanta" ? "In mezzo al tavolo: ognuno tocca il suo gettone" : "In mezzo al tavolo: ognuno tocca il suo gettone", amici: true }])
       .concat(f === "fanta" && BOT_FANTA ? [Object.assign({ modo: "bot", icona: "🤖", nome: "Gioca coi Bot", sotto: "Tu contro 3 Bot, subito", min: 1 }, BOT_FANTA === "tutti" ? {} : { soloPer: "IL PAPPONE" })] : []),   // 🤖 (17 dic 2026) i Bot: per ora solo IL PAPPONE (BOT_FANTA)
     giocatoriMax: f === "fanta" ? MAX_FANTA : MAX_GIOCATORI,
     postiOnline: f === "fanta" ? MAX_FANTA : MAX_GIOCATORI,   // posti online (10; la Mini Asta 12)
@@ -3506,8 +3506,9 @@
   function gtColore(om) { return window.SGGettone && SGGettone.acceso() && SGGettone.eGettone(om) ? SGGettone.colore(om) : null; }
   function ominiLocali(nomi) {
     if (!(window.SGGettone && SGGettone.acceso())) return nomi.map(ominoLocale);
-    var M = SGGettone.nuovaMappa();
-    return nomi.map(function (n) { return SGGettone.assegna(M, n, ominoLocale(n) || SGGettone.riserva(n)); });
+    var M = SGGettone.nuovaMappa(), PR = window.SGCuore && SGCuore.prepara;
+    // (24 dic 2026) il gettone scelto in «Prepariamo la partita», come negli altri giochi: prima in partita ne compariva un altro
+    return nomi.map(function (n, i) { return SGGettone.assegna(M, n, (PR && PR.gettoneScelto && PR.gettoneScelto(n, i)) || ominoLocale(n) || SGGettone.riserva(n)); });
   }
   function cfgDi(nome, omino) { return omino || (window.SGOmino ? SGOmino.casuale(nome || "Giocatore") : null); }
   function srcSvg(k, fn) {   // un disegno SVG come immagine (fatto una volta e tenuto da parte)
@@ -5106,6 +5107,8 @@
   //  quadretti, da sola), il resto (gol annullato, niente rigore, scambio rifiutato) la X da sola. Si guarda quello che la segue nella scritta.
   var FX_RIG = /^\s*(RIGORE (ALTO|SBAGLIATO)|[−-]\s?\d|⚽|👟|🧤|❌|🙈|🟨|🟥|🥅|🔒|$)/;
   // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
+  // 🎨 (24 dic 2026) nell'Asta coi temi delle immagini nuove solo quelle delle scritte del gioco (le mani color pelle, mai gialle): gli oggetti all'asta restano come sono
+  var FX_TEMI = /^(🤫|🃏|🎬|🤝|👋|👍|👆|👉|👇|✋|👏)/;
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
   var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦|👟|🟨|🟥|🧤|❌|😮\u200D💨|💨|😱|⏸\uFE0F?|⏱\uFE0F?|🏁|🙌|🚀|🥊|📺|🖥\uFE0F?|✅|💎|📻)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album, .alb-velo", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
@@ -5206,12 +5209,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!solo && !FX_RE.test(v2)) return;
     var pezzi = v.split(FX_RE), fatti = [], coda = pezzi.pop(), fanta = !!p.closest(".g-astafanta");
     function quale(x, dopo) {   // l'immagine per questa emoji in questa scritta ("" = resta l'emoji). dopo: quello che la segue
-      var nu = FX_NUOVE[fxNome(x)]; if (nu) { if (!fanta && !alb) return ""; nu = FX_EMO[fxNome(x)]; if (!FXC.img[nu] && !FXC["_" + nu]) { FXC["_" + nu] = 1; fxCarica(nu, "carte/asta-faccine/" + nu + ".webp?v=" + FX_VER, 0); } return nu; }
+      var nu = FX_NUOVE[fxNome(x)]; if (nu) { if (!fanta && !alb && !FX_TEMI.test(x)) return ""; nu = FX_EMO[fxNome(x)]; if (!FXC.img[nu] && !FXC["_" + nu]) { FXC["_" + nu] = 1; fxCarica(nu, "carte/asta-faccine/" + nu + ".webp?v=" + FX_VER, 0); } return nu; }
       if (fuori && x !== "🔎" && !(alb && FX_IN_ALB.test(x))) return "";
       if (x === "‹") return solo ? "indietro" : "";
       if (x === "🦶") return pun ? "punizione" : fanta && /DI PIEDE/.test(v) ? "piede" : "";   // (la parata di piede: lo scarpino che respinge; accanto a PUNIZIONI il pallone a giro)
       if ((x === "📒" || x === "📦") && !alb) return "";
-      if (FX_FANTA.test(x) && !fanta && !alb) return "";
+      if (FX_FANTA.test(x) && !fanta && !alb && !/✅/.test(x)) return "";
       if (x === "❌" && fanta && FX_RIG.test(dopo)) return "rigoreno";
       if (x === "😱") return /PORTA VUOTA/.test(v) ? "rigoreno" : /PALO|TRAVERSA/.test(v) ? "palo" : "";
       if (x === "🙌" && !/RIMESSA/.test(v)) return "";
@@ -12544,7 +12547,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND,
       carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
       persone: persone, io: null, giro: a.giro, resta: a.scadenza - Date.now(), durata: SECONDI * 1000,
-      nota: "Scegli il salto e tocca il tuo avatar per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
+      nota: "Scegli il salto e tocca il tuo gettone per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
       sel: selettoreSalti(el, st, SALTI_TEMI), kPiede: "sel",
       onRilancia: function (i) { rilancia(t, st, i); }, onPassa: function (i) { passa(t, st, i); }, onIndietro: function () { esciAsta(t, st); },
       extra: { testo: "🃏 Carte", apri: function () { var b = el("div", {}), pal = dettaglioPalio(el, st.tavolo, vc.nome); if (pal) b.appendChild(pal); b.appendChild(pannelloKit(el, st.giocatori)); foglioSala(t, "🃏 Le carte", b); } } });
@@ -14124,8 +14127,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     });
     return box;
   }
-  // 📏 (23 dic 2026) da 5 in su la striscia dei crediti non scorre più di lato (non si vedevano tutti): colonne uguali, da 6 in su due file basse
-  function filaCrediti(n) { return n < 5 ? { class: "as-top" } : { class: "as-top fitta" + (n > 5 ? " due" : ""), style: "--col:" + (n > 5 ? Math.ceil(n / 2) : n) }; }
+  // 📏 (23 dic 2026; dal 24 dic da 3 in su: in 4 con un nome lungo il quarto restava fuori) la striscia dei crediti non scorre più di lato (non si vedevano tutti): colonne uguali, da 6 in su due file basse
+  function filaCrediti(n) { return n < 3 ? { class: "as-top" } : { class: "as-top fitta" + (n > 5 ? " due" : ""), style: "--col:" + (n > 5 ? Math.ceil(n / 2) : n) }; }
   function strisciaOnline(el, vm, myId) {
     var top = el("div", filaCrediti(vm.giocatori.length));
     vm.giocatori.forEach(function (g) {
