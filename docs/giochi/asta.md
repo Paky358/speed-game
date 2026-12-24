@@ -83,3 +83,12 @@ La Mini Asta del Fanta (id `astafanta`) ha i suoi file: docs/giochi/astafanta.md
     - Prova: cb20. Sul telefono piccolo la carta con 📌 ha la riga di chi e con cosa più bassa, se no copriva gli zaini.
   - **Modo 3 (due oggetti nella stessa prova): NON adesso** («sarebbe anche carino, però non è che devono essere chiamati due oggetti insieme per forza»). Al massimo, più avanti, qualche coppia speciale a sorpresa.
   - Prove: zb0 e cb0 controllano che la storia si fermi, la quarta prova in 2 e 3 e quante volte chi vince ha usato tutto.
+- **Il ripasso da chi arriva nuovo** (24 dic 2026 notte, novità v743, ordinato dal Cervello; partite intere da ospite su 360x640, i due temi, stesso telefono e online, in 2, 4 e 8). Corretti solo i difetti chiari:
+  - Sullo stesso telefono il gettone in partita è quello scelto in «Prepariamo la partita» (`ominiLocali` chiede prima a `SGCuore.prepara.gettoneScelto`; vale anche per la Mini Asta).
+  - I nomi interi, a capo e mai coi puntini: striscia dei crediti, «Chi gioca» di Prepariamo la partita, i titoli di «Prova anche».
+  - La striscia dei crediti è a colonne uguali da 3 in su (`filaCrediti`): in 4 con un nome lungo il quarto restava fuori.
+  - Classifica finale online: `classificaCiSta` (core.js) guarda anche dove finisce il centro che scorre: in 4 l'ultima riga era tagliata.
+  - Il racconto in 2: sul telefono le schede degli zaini non crescono più oltre la misura della partita piena (le misure `lx` e `l0` solo sul computer).
+  - I nomi degli oggetti interi anche nelle «Fasce svelate» (mai «…») e mai attaccati al bordo delle schede del racconto quando fanno tre righe.
+  - Le regole e il sottotitolo del modo dicono come si offre davvero (online dal proprio telefono, sullo stesso telefono toccando il proprio gettone); le immagini nuove delle mani e della carta anche nei temi (`FX_TEMI`). Le figure degli oggetti all'asta restano quelle.
+  - Prove: `D:/SG-asta-controllo/strumenti/giro2.sh` (una partita intera per nome: `s`/`o` = stesso telefono/online, `z`/`r` = il tema, il numero dei giocatori).

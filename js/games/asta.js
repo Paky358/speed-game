@@ -676,7 +676,7 @@
     ".as-kits .as-kit h3{grid-column:1/-1;font-size:.92rem;margin:0 0 2px;}",
     ".as-kits .as-kit .riga{min-width:0;padding:1px 0;gap:5px;font-size:.76rem;line-height:1.2;}",
     ".as-kits .as-kit .riga>span[style]{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}",
-    ".as-kits .as-kit.temi .riga>span[style]{-webkit-line-clamp:3;}.as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
+    ".as-kits .as-kit.temi .riga>span[style]{-webkit-line-clamp:5;}.as-kits .as-kit .riga .em{font-size:1rem;flex:none;}.as-kits .as-kit .tier{flex:none;}",
     ".as-stelle{display:flex;gap:6px;justify-content:center;margin-top:10px;}",
     ".as-stelle button{border:0;background:transparent;font-size:1.9rem;line-height:1;cursor:pointer;",
       "filter:grayscale(1);opacity:.4;padding:2px;}",
