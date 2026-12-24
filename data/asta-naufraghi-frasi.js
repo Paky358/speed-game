@@ -4297,7 +4297,7 @@ window.SG_ASTA_MONDI.naufraghi = {
       posto: "Una barca e un posto solo: decidono il compagno e il piano." },
     ok: "✅ {n} se la cava", cura: "💚 {n} torna in forma", male: "🌴 {n} resta sull'isola", ferito: "🤕 Un acciacco per {n}", scappa: "👋 Il compagno se ne va",
     perde: { salvato: "❌ {n} non ce l'ha più", riparo: "❌ {n} senza un riparo", compagno: "❌ {n} senza compagno", piano: "❌ {n} senza un piano" },
-    fuori: "🌴", feritoIcona: "🤕", vivi: ["🛟", "in attesa"], alba: "🚢 Si torna a casa", vince: "🏆 {n} torna a casa!",
+    fuori: "🌴", feritoIcona: "🤕", vivi: ["🏖️", "in attesa"], alba: "🚢 Si torna a casa", vince: "🏆 {n} torna a casa!",
     att: "👀 Si fa notare: ", coppia: "🤝 Ci si dà una mano: con ", incontro: "🐚 Vicini di spiaggia", allea: "🤝 Per un po' ci si dà una mano",
     sale: "⛵ {n} sale a bordo", senza: { compagno: "Senza compagno", piano: "Senza un piano" },
     classifica: { vince: "🚢 Torna a casa", terra: "🥈 Per un posto", fuori: "🌴 Resta · " },

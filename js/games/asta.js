@@ -1850,7 +1850,7 @@
     "@media (min-height:780px){.as-giudice .as-stelle button,.as-giudici.tanti .as-giudice .as-stelle button{width:25px;height:36px;font-size:1.2rem;}.as-giudice b{font-size:.84rem;}}",
     // la classifica finale coi kit: accanto al nome le emoji degli oggetti
     ".as-cl-kit{display:block;font-size:.82rem;line-height:1.2;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
-    ".classifica.fitta>li:has(.as-cl-kit) .punti{font-size:.7rem;letter-spacing:-.01em;white-space:normal;min-width:0;}",   // (24 dic 2026: in 7-8 «🌴 Resta · Giorno 12» usciva dal riquadro)
+    ".classifica.fitta>li:has(.as-cl-kit) .punti{font-size:.7rem;letter-spacing:-.01em;white-space:normal!important;min-width:0;}",   // (24 dic 2026: in 7-8 «🌴 Resta · Giorno 12» usciva dal riquadro)
     "@media (max-width:389px){.classifica:not(.fitta)>li:has(.as-cl-kit){gap:9px;padding-left:12px;padding-right:12px;}}.classifica:not(.fitta) .nome:has(.as-cl-kit){min-width:min-content;}",   // (a 360: i 4 oggetti si vedono tutti)
 
     // 🃏 il foglio «Le carte» della sala (le carte ancora in palio e i kit): era crema coi riquadri blu di prima
@@ -14170,7 +14170,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var top = el("div", filaCrediti(vm.giocatori.length));
     vm.giocatori.forEach(function (g) {
       top.appendChild(el("div", { class: "as-pt" + (g.id === myId ? " attivo" : "") + (g.haCarta ? " fatto" : "") }, [
-        el("div", { class: "n", text: g.nome }),
+        el("div", { class: "n" + (String(g.nome).length > 10 && String(g.nome).length < 14 ? " ln" : ""), text: g.nome }),
         el("div", { class: "c", text: g.crediti + "💰" })
       ]));
     });
