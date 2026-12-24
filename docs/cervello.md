@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 04:56 · ✍️ Nomi, Cose e Città: rilettura dell'elenco delle parole buone · PUBBLICATO · 11.780 rilette, 154 tolte, 2 corrette, ora 11.626 (senza novità: il gioco è in arrivo, non ancora in prima schermata) · lavori-in-corso + master
 - 24 dic 2026 04:56 · 🤐 Taboo (nascosto): rilettura di tutte le carte · PUBBLICATO · 1.372 rilette, 19 tolte, 61 corrette, 45 passate da difficili a facili, ora 1.353 (senza novità: il gioco è nascosto) · lavori-in-corso + master
 - 24 dic 2026 04:50 · ☝️ Una parola sola: rilettura di tutte le parole · PUBBLICATO · 600 rilette, 19 tolte, 0 spostate, ora 581 (senza novità: il gioco è in arrivo, non ancora in prima schermata) · lavori-in-corso + master
 - 24 dic 2026 04:41 · 🍹 Indovina il Paese: verifica sul web di tutte le schede · PUBBLICATO · 357 verificate, 95 corrette (45 con più paesi giusti, 60 testi), 0 tolte (senza novità: il gioco è in arrivo, non ancora in prima schermata) · lavori-in-corso + master
