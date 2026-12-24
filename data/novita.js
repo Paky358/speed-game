@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 781,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 93 notizie",
+    descrizione: [
+      "Altre 93 notizie vere ma incredibili: in tutto adesso sono 1.640.",
+      "Dai piatti stranieri coi nomi più assurdi al re che aveva un trono molto speciale, fino al gabbiano diventato tutto arancione.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 780,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 200 cruciverba nuovi e più superstizioni",
