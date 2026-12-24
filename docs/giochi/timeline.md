@@ -76,3 +76,25 @@ Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 d
 - **2 carte tolte** perché raccontavano lo stesso avvenimento di un'altra: «La Germania Ovest solleva per prima la nuova Coppa del Mondo FIFA» (stessa finale dell'Olanda del calcio totale) e «Un'estate italiana» (stesso Mondiale delle «notti magiche»). Ora le carte sono **2.610**.
 - **25 spiegazioni cambiate**: nominavano il fatto di un'altra carta e aiutavano a metterla in fila.
 - Le 12 dubbie NON toccate. Attrezzi ed esiti in `D:/SG-linea-doppie/`.
+
+## 🇬🇧 Le carte in inglese, SPENTE (24 dic 2026)
+- Il proprietario: «iniziamo a fare l'inglese… sui giochi dove è più facile». File `data/en/eventi-<categoria>.js` (10) e `data/en/linea-foto.js` (le stesse foto col titolo inglese): stessa forma e stesse date dell'italiano. Nessuno li carica e non finiscono nel sito.
+- **1.783 carte su 2.610** (1.265 con la foto): History 270, Inventions 281, Movies 257, TV 181, Soccer 229, Sports 185, Video games 241, Made in Italy 100, Italian music 37, Italian rap 2.
+- **Fuori 827**, elencate una per una col motivo in `docs/inglese/linea-fuori.md`: 814 le conosce solo chi vive in Italia, 13 aspettano il proprietario (le 12 dubbie e l'Heysel). Dall'italiano non è stato tolto niente.
+- Musica e rap rifatti internazionali lo stesso giorno: vedi sotto.
+- Attrezzi in `D:/SG-inglese/linea/`; i file si rifanno con `D:/SG-inglese/genera.js`.
+
+## 🔎 Quattro carte ricontrollate sul web (24 dic 2026, dal Cervello)
+- **Trevor Francis**: è il primo calciatore BRITANNICO da un milione di sterline; il primo in assoluto fu Savoldi (Bologna-Napoli, 1975). Corretto il titolo.
+- **Nuvolari al Nürburgring**: il disco dell'inno che mancava è un racconto senza fonte sicura («si racconta che»). **Il Re Leone**: una sola inquadratura è vera, l'alba iniziale (lo ha detto il regista).
+- **Giochi senza frontiere**: giusta, 30 partecipazioni italiane su 30 edizioni (1965-1982 e 1988-1999). Non toccata.
+- Le 12 dubbie e l'Heysel NON toccate.
+
+## 🎵 Musica e hip hop internazionali in inglese, SPENTI (24 dic 2026, il Cervello: «SÌ alle carte nuove»)
+- Inglese ora **2.055 carte**: storia 270, invenzioni 281, cinema 257, TV 181, calcio 229, sport 185, videogiochi 241, fatto in Italia 100, musica 200, hip hop 111. Le nuove sono 163 di musica e 111 di hip hop (id `rap`, nome «Hip hop»), senza foto. Ogni data verificata sul web da una mano diversa da chi ha scritto: nessun anno sbagliato, 6 spiegazioni ritoccate.
+- Fuori di proposito gli artisti condannati per reati gravi (Tupac, Diddy, R. Kelly, Chris Brown…): se il proprietario li vuole, si aggiungono. Tolte le carte già presenti in altre categorie. Testi e verifiche in `D:/SG-inglese/musica/`.
+
+## 🇪🇸 Le carte in spagnolo, SPENTE (24 dic 2026, dal Cervello)
+- `data/es/eventi-<categoria>.js` e `data/es/linea-foto.js`: **2.020 carte** (1.234 con la foto): storia 268, invenzioni 281, cinema 257, TV 180, calcio 219, sport 174, videogiochi 241, fatto in Italia 93, musica 198, hip hop 109. Partite dall'inglese, stesse date; nessuno le carica.
+- Fuori 36, elencate in `docs/spagnolo/linea-fuori.md`: quasi tutte di campioni o marchi italiani poco noti nel mondo spagnolo.
+- Spagnolo unico per Spagna e America Latina. Un titolo di film o serie che cambia da un Paese all'altro resta originale, coi nomi locali nella spiegazione. Attrezzi in `D:/SG-spagnolo/linea/`; si rifà con `D:/SG-spagnolo/genera.js`.

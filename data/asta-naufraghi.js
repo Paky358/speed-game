@@ -1,6 +1,6 @@
 /* =========================================================
-   DATI — Tema «I Naufraghi» per il gioco «L'Asta» (24 dic 2026, il proprietario: «mi piacciono tutti e 4 i round»). SPENTO: finché lui non lo legge
-   questo file NON sta in js/elenco-giochi.js. Le carte di ogni round, fasce A (le migliori), B (medie), C (scarse ma credibili).
+   DATI — Tema «I Naufraghi» per il gioco «L'Asta» (24 dic 2026, il proprietario: «mi piacciono tutti e 4 i round»). ACCESO il 24 dic 2026
+   (nel pezzo asta-temi). Le carte di ogni round, fasce A (le migliori), B (medie), C (scarse ma credibili).
    Sulla carta solo CHE COS'È («Il Messaggio in Bottiglia», punto): pregi, difetti e lieto fine li scopre la storia. Frasi: data/asta-naufraghi-frasi.js.
    ========================================================= */
 (window.SG_ASTA_TEMI = window.SG_ASTA_TEMI || []).push({

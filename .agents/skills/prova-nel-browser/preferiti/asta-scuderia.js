@@ -350,7 +350,7 @@
     W.clicca(P, /Classifica finale/); await W.dorme(400);
     var righe = qa(P, ".classifica li").map(function (l) { return l.textContent.replace(/\s+/g, " "); });
     if (righe.length !== 3) no("la classifica ha " + righe.length + " righe");
-    if (!/🏆 Vince il Gran Premio/.test(righe.join("|"))) no("in classifica non c'è chi vince: " + righe.join(" | "));
+    if (!/🏆 Vince la gara/.test(righe.join("|"))) no("in classifica non c'è chi vince: " + righe.join(" | "));
     if (!/🏳️ Ritiro · Giro\s\d|🥈 Per un soffio/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
     if (/Sopravvive|💀/.test(righe.join("|"))) no("in classifica ci sono le scritte dello zombie: " + righe.join(" | "));
     x.push(Object.keys(visti).length + " passi visti, " + dentro + " ritirati; classifica: " + righe.join(" | "));

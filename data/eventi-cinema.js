@@ -295,7 +295,7 @@
     { anno: 2017, titolo: "Esce al cinema «It», il primo capitolo col nuovo Pennywise", fatto: "Il clown dei palloncini rossi è interpretato da Bill Skarsgård." },
     { anno: 2018, titolo: "Esce al cinema «A Star Is Born» con Lady Gaga", fatto: "La canzone «Shallow» ha vinto l'Oscar." },
     { anno: 2018, titolo: "Esce al cinema «Avengers: Infinity War»", fatto: "Thanos schiocca le dita e metà dei viventi sparisce." },
-    { anno: 2019, titolo: "Esce al cinema il remake de «Il Re Leone» in computer grafica", fatto: "Sembra un documentario sugli animali, ma è tutto ricreato al computer." },
+    { anno: 2019, titolo: "Esce al cinema il remake de «Il Re Leone» in computer grafica", fatto: "Sembra un documentario sugli animali, ma di vero c'è una sola inquadratura: il resto è ricreato al computer." },
     { anno: 2019, titolo: "Esce al cinema «Frozen II - Il segreto di Arendelle»", fatto: "Elsa insegue una voce che solo lei riesce a sentire." },
     { anno: 2021, titolo: "Esce al cinema «Encanto» della Disney", fatto: "La canzone su zio Bruno divenne un successo enorme in tutto il mondo." },
     { anno: 2022, titolo: "Esce al cinema «Avatar - La via dell'acqua»", fatto: "Gli attori hanno recitato molte scene davvero sott'acqua." },

@@ -545,7 +545,7 @@
       }
       if (!await W.aspetta(function () { return w.__t; }, 3000)) no("l'Asta non parte");
     }
-    function dueTemi(ch) { return ch.length === 2 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]); }
+    function dueTemi(ch) { return ch.length === 4 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]) && /La Scuderia/.test(ch[2]) && /I Naufraghi/.test(ch[3]); }
     // 1) Bea (non è IL PAPPONE), nessuna regola ricordata del tema: Zombie di partenza, tocca il Colpo in Banca e lo gioca
     var B = await W.apriTel("Bea", { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = { formato: "temi", crediti: 15, round: "normali", maledetta: false }; w.__temaDalGioco = true; w.__astaZombieSeme = 4242; } });
     senzaAnimazioni(B);
@@ -576,7 +576,7 @@
     var G = await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 740, soloVisibili: true });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra");
     var temiFoto = (vm(C).temi || []).map(function (t) { return t.id; }).join(",");
-    if (temiFoto !== "zombie,rapina") no("nella foto della stanza ci sono i temi: " + temiFoto);
+    if (temiFoto !== "zombie,rapina,scuderia,naufraghi") no("nella foto della stanza ci sono i temi: " + temiFoto);
     if (!await W.aspetta(function () { return /Il Colpo in Banca/.test(T(G)); }, 6000)) no("nella saletta di Giulia non si legge il Colpo in Banca: «" + T(G).replace(/\s+/g, " ").slice(0, 200) + "»");
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");

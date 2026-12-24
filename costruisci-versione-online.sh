@@ -40,9 +40,9 @@ if [ "$CITTA" = si ]; then
 VER=$(impronta "$EXTRA")
 fi
 
-# 💤 i contenuti pronti ma ancora SPENTI (24 dic 2026: i temi «La Scuderia» e «I Naufraghi» dell'Asta, 750 KB): senza questa riga finirebbero nel cuore,
+# 💤 i contenuti pronti ma ancora SPENTI (es. un tema nuovo dell'Asta non ancora acceso; adesso nessuno: Scuderia e Naufraghi accesi il 24 dic 2026): senza questa riga finirebbero nel cuore,
 # scaricati da tutti all'apertura per niente. Quando si accendono si mettono nel loro pezzo di js/elenco-giochi.js e si tolgono da qui.
-SPENTI="data/asta-scuderia.js data/asta-scuderia-frasi.js data/asta-naufraghi.js data/asta-naufraghi-frasi.js"
+SPENTI=""
 
 # ---- 📦 i pezzi dei giochi (le righe pezzo("…", "…") dell'elenco): un file per pezzo, col pezzo d'impronta ----
 rm -rf dist/giochi; mkdir -p dist/giochi
