@@ -65,7 +65,7 @@
       C: [
         { nome: "Telecomando della Tv", emoji: "📺" },
         { nome: "Phon", emoji: "💨" },
-        { nome: "Ciabatta Sinistra", emoji: "🩴", f: "piedi" },
+        { nome: "Ciabatta Sinistra", emoji: "👣", f: "piedi" },
         { nome: "Smoking della Serata di Gala", emoji: "🎩", f: "vestiti" },
         { nome: "Ferro da Stiro", emoji: "👔" },
         { nome: "Boccia col Pesce Rosso", emoji: "🐠" },

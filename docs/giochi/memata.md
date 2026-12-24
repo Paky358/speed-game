@@ -24,3 +24,6 @@ Lavoro della notte ordinato dal proprietario: partite vere online in 2, 4 (con u
 - **La fine**: lo spazio vuoto sotto i tasti va al meme della serata; «⏳ 5/24» (era «Preparo 5/24» e copriva il titolo); la seconda riga delle frasi intera. «🔥 punti doppi» intero nella rivelazione a 360. Chi tiene la partita non legge più «Voti arrivati: 0» dopo aver votato.
 - **Tempi veri**: dal «tutti pronti» al voto 1,2 s; un meme da votare al massimo 12 s (avanti dopo 1,1 s se hanno votato tutti); podio 1,2 + 2,2 s a posto, rullo del primo 3 s; poi 8 s. In 4: 3 round in 3 minuti; in 8 in 4.
 - **🎬 L'ospite nuovo che arriva da TikTok** (23 dic 2026, lavoro approvato dal proprietario tramite il Cervello; prove in D:/SG-ospite-giochi): le regole dicono «🔄 Cambia», che all'ultimo round non c'è e che il 💯 è da 3 giocatori in su.
+
+## 24 dic 2026 · Rilettura una per una (dal Cervello): online solo le correzioni
+- I tagli proposti NON sono online: aspettano il sì del proprietario. Elenco coi motivi in `D:/SG-carte-tolte-24dic/`; la versione coi tagli già fatti è nel ramo `tagli-24dic`.
