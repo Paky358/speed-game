@@ -1,6 +1,6 @@
 /* =========================================================
-   DATI — Tema «La Scuderia» per il gioco «L'Asta» (24 dic 2026, il proprietario: «sì, facciamo la scuderia»). SPENTO: finché lui non lo legge
-   questo file NON sta in js/elenco-giochi.js. Le carte di ogni round, fasce A (le migliori), B (medie), C (scarse ma credibili).
+   DATI — Tema «La Scuderia» per il gioco «L'Asta» (24 dic 2026, il proprietario: «sì, facciamo la scuderia»). ACCESO il 24 dic 2026
+   (nel pezzo asta-temi). Le carte di ogni round, fasce A (le migliori), B (medie), C (scarse ma credibili).
    Sulla carta solo CHE COS'È: mai pregi, difetti o come andrà (li scopre la storia). Il mondo e le frasi: data/asta-scuderia-frasi.js.
    La macchina non è un round: è buona e uguale per tutti.
    ========================================================= */

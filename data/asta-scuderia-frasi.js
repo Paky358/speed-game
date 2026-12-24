@@ -4171,7 +4171,7 @@ window.SG_ASTA_MONDI.scuderia = {
     fuori: "🏳️", feritoIcona: "💥", vivi: ["🏎️", "in gara"], alba: "🏁 Il traguardo", vince: "🏆 {n} vince il Gran Premio!",
     att: "👀 Si fa notare: ", coppia: "🤝 Si danno la scia: con ", incontro: "🅿️ Nel paddock", allea: "🤝 Patto ai box: ci si copre le spalle",
     sale: "🏁 {n} passa per il traguardo", senza: { pilota: "Senza pilota", asso: "Senza tifo" },
-    classifica: { vince: "🏆 Vince il Gran Premio", terra: "🥈 Per un soffio", fuori: "🏳️ Ritiro · " },
+    classifica: { vince: "🏆 Vince la gara", terra: "🥈 Per un soffio", fuori: "🏳️ Ritiro · " },
     chi: "🏁 Chi taglia il traguardo?", aCheSiamo: "🏁 la gara: chi taglia il traguardo?",
     maledetta: "attira i commissari"
   },
