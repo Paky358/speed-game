@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 769,
+    data: "24 dicembre 2026",
+    titolo: "🔨 L'Asta: Scuderia e Naufraghi col loro sfondo",
+    descrizione: [
+      "🏎️ La Scuderia: si fanno le offerte nel box, di notte, con la pista illuminata fuori dalla saracinesca.",
+      "🏝️ I Naufraghi: si fanno le offerte sulla spiaggia, con la nave incagliata e un granchio che guarda."
+    ]
+  },
+  {
     v: 767,
     data: "24 dicembre 2026",
     titolo: "🃏 Black Jack sul computer: a posto anche in dieci",
