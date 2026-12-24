@@ -24,3 +24,8 @@ Partite vere a ×1: ospite appena arrivato sullo stesso telefono, online in 3 (t
 
 ## 24 dic 2026 · Seconda verifica indipendente sul web (dal Cervello)
 - Tutte le 357 schede ricontrollate da altri aiutanti con fonti diverse dalla prima verifica: delle 95 corrette nella notte **nessuna era sbagliata**; altre 7 corrette dove due fonti concordano (kleftiko, bibimbap, gallo pinto, haring, gumbo, roti canai; per il fattoush vale anche la Siria). In dubbio e lasciato com'è: gli anticuchos valgono solo per il Perù (in Bolivia sono cibo di strada tradizionale). Fonti scheda per scheda in `D:/SG-paese2/esiti/`.
+
+## 🇺🇸🇪🇸 Le schede in inglese e in spagnolo, SPENTE (24 dic 2026, dal Cervello)
+- 357 schede e 200 paesi in inglese americano (`data/en/`) e in uno spagnolo solo per la Spagna e l'America Latina (`data/es/`): stessa forma, stessi id, foto e paesi giusti dell'italiano; non li carica nessuno. Nessuna scheda fuori.
+- Scritte da un aiutante e rilette da un altro: 92 cambiate in inglese (più le virgolette), 75 in spagnolo. Non provate nel gioco né lette da un madrelingua.
+- Cose rifatte, nomi scelti per non svelare e piatti da decidere (empanada, sancocho: chi parla spagnolo li sente anche suoi) in `docs/inglese/paese-memata-fuori.md` e `docs/spagnolo/paese-memata-fuori.md`. Attrezzi e regole: `D:/SG-paese-lingue/` (`componi.js <progetto>` riscrive i quattro file: le correzioni si fanno in `mie/`, non nei file di `data/`).
