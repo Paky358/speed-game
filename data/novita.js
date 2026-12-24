@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 765,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: tre carte più precise",
+    descrizione: [
+      "Trevor Francis fu il primo calciatore britannico da un milione di sterline: nel mondo ci era già arrivato Savoldi, col Napoli.",
+      "Ritoccate anche le spiegazioni di Nuvolari al Nürburgring e del remake de «Il Re Leone»."
+    ]
+  },
+  {
     v: 762,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: altre 202 frasi",

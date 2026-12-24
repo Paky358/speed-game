@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 11:52 · 📜 La Linea del Tempo · PUBBLICATO · tre carte più precise (Trevor Francis, Nuvolari, Il Re Leone); «Giochi senza frontiere» era giusta (novità v765).
 - 24 dic 2026 11:19 · 🎡 Ruota, secondo blocco di frasi (dal Cervello) · PUBBLICATO · 202 frasi nuove nelle 21 categorie che ne avevano meno (278 scritte, rilette da aiutanti diversi; le superstizioni verificate sul web); ora 6.523. Prove rp3, rp6, rp7 verdi (novità v762).
 - 24 dic 2026 11:21 · chat «Rilettura e verifiche» (dal Cervello) · salvato · Disegna e Indovina: le parole in SPAGNOLO, 1.750 (923 facili, 827 difficili), per Spagna e America Latina, rilette da mani diverse; SPENTE come le inglesi, per chi gioca non cambia niente · salvataggio di questa riga
 - 24 dic 2026 11:20 · 🇬🇧 L'Infiltrato e La Linea del Tempo in inglese · salvato (SPENTO, il sito non cambia) · 2.198 coppie e 1.783 carte in `data/en/`; cosa è rimasto fuori in `docs/inglese/`. Musica e rap della Linea da rifare internazionali.

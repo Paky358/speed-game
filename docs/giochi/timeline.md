@@ -83,3 +83,9 @@ Dopo gli anni, titolo e spiegazione: **2.604 carte rilette** (tutte meno le 12 d
 - **Fuori 827**, elencate una per una col motivo in `docs/inglese/linea-fuori.md`: 814 le conosce solo chi vive in Italia, 13 aspettano il proprietario (le 12 dubbie e l'Heysel). Dall'italiano non è stato tolto niente.
 - **Prima di accendere l'inglese** musica e rap vanno rifatti con carte internazionali: con 37 e 2 carte non reggono una partita.
 - Attrezzi in `D:/SG-inglese/linea/`; i file si rifanno con `D:/SG-inglese/genera.js`.
+
+## 🔎 Quattro carte ricontrollate sul web (24 dic 2026, dal Cervello)
+- **Trevor Francis**: è il primo calciatore BRITANNICO da un milione di sterline; il primo in assoluto fu Savoldi (Bologna-Napoli, 1975). Corretto il titolo.
+- **Nuvolari al Nürburgring**: il disco dell'inno che mancava è un racconto senza fonte sicura («si racconta che»). **Il Re Leone**: una sola inquadratura è vera, l'alba iniziale (lo ha detto il regista).
+- **Giochi senza frontiere**: giusta, 30 partecipazioni italiane su 30 edizioni (1965-1982 e 1988-1999). Non toccata.
+- Le 12 dubbie e l'Heysel NON toccate.
