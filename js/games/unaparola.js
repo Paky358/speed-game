@@ -1470,10 +1470,10 @@
     },
     regole: [
       "A turno uno di voi <b>indovina</b>. Gli altri vedono la parola misteriosa e scrivono <b>di nascosto</b> un indizio di <b>una parola sola</b> (in 3 giocatori, due a testa).",
-      "Prima di mostrarli, gli indizi <b>uguali</b> si cancellano 💥 (anche al plurale: «gatto» e «gatti» sono uguali), e anche quelli che contengono la parola (per MARE, «marea» non vale). Poi chi ha scritto ha 15 secondi per cancellare i <b>quasi uguali</b> (pane e panino): tocca i due indizi.",
+      "Prima di mostrarli, gli indizi <b>uguali</b> si cancellano 💥 (anche al plurale: «gatto» e «gatti» sono uguali), e anche quelli che contengono la parola (per MARE, «marea» non vale). Poi si cancellano i <b>quasi uguali</b> (pane e panino) toccando i due indizi: online chi ha scritto ha 15 secondi, sullo stesso telefono ci pensa l'ultimo che ha scritto.",
       "Gli indizi rimasti si girano uno alla volta. Chi indovina ha <b>un tentativo solo</b>, oppure tocca «Passo».",
       "<b>🏆 A punti</b>: risposta giusta <b>+3</b> a chi indovina e <b>+1</b> a ogni indizio rimasto. Poi chi ha indovinato dà la <b>⭐ stella</b> all'indizio che l'ha aiutato di più: <b>+2</b> a chi l'ha scritto. Sbagliata o Passo: nessun punto. Ognuno indovina lo stesso numero di volte (1, 2 o 3 giri).",
-      "<b>🤝 Tutti insieme</b> (se l'host lo sceglie): siete una squadra sola e avete <b>13 parole</b>. Giusta +1; Passo = parola persa; sbagliata = si perde anche la parola dopo. Quante ne indovinate su 13?",
+      "<b>🤝 Tutti insieme</b> (se lo sceglie chi ospita): siete una squadra sola e avete <b>13 parole</b>. Giusta +1; Passo = parola persa; sbagliata = si perde anche la parola dopo. Quante ne indovinate su 13?",
       "Sullo stesso telefono ve lo passate: chi indovina non guarda finché non tocca a lui."
     ],
     impostazioni: function (box, dove, aiuti) {

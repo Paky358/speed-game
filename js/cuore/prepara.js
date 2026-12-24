@@ -183,6 +183,7 @@
       else if (corti) G.classList.add("pp-col3");
       else if (chips.length === 3) G.classList.add("pp-col3", "pp-alti");
       else G.classList.add("pp-col2");
+      if (G.classList.contains("pp-col3")) scelteStrette(G);
       // la frase della scelta accesa (il .ms dei riquadri), una volta sola sotto
       if (!chips.some(function (c) { return c.querySelector(".ms, .md"); })) return;
       var sp = el("p", { class: "pp-spiega" });
@@ -318,7 +319,7 @@
   // un filo più piccola («pp-stretto»), poi senza il disegno («pp-senza-ci»), e solo se non basta ancora la parola va a capo dove capita. Si misura quando si vede e
   // quando cambia la misura dello schermo, mai a ogni tocco.
   function fitto(G) {
-    function misura() {
+    misuraViva(G, function () {
       if (!G.isConnected || !G.offsetWidth) return;
       [].forEach.call(G.children, function (c) {
         var t = [].filter.call(c.children, function (x) { return x.tagName === "SPAN" && !/\b(ci|spunta)\b/.test(x.className); })[0];
@@ -326,7 +327,22 @@
         c.classList.remove("pp-stretto", "pp-senza-ci", "pp-spezza");
         ["pp-stretto", "pp-senza-ci", "pp-spezza"].some(function (k) { if (t.scrollWidth <= t.clientWidth + 1) return true; c.classList.add(k); });
       });
-    }
+    });
+  }
+  // le scelte a tre per riga sui telefoni stretti (es. «😠 Difficile»): la scritta uscirebbe dal tasto. Tutta la fila un filo più stretta
+  // («pp-strette»), e se non basta il disegno va sopra il nome («pp-sopra»)
+  function scelteStrette(G) {
+    misuraViva(G, function () {
+      if (!G.isConnected || !G.offsetWidth) return;
+      G.classList.remove("pp-strette", "pp-sopra");
+      ["pp-strette", "pp-sopra"].some(function (k) {
+        var esce = [].some.call(G.querySelectorAll(".mt"), function (t) { return t.offsetWidth && t.scrollWidth > t.clientWidth + 1; });
+        if (esce) G.classList.add(k);
+        return !esce;
+      });
+    });
+  }
+  function misuraViva(G, misura) {
     requestAnimationFrame(misura); setTimeout(misura, 450); setTimeout(misura, 1300);
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(misura); }); } catch (e) {}   // (il carattere arrivato dopo cambia le misure)
     if (!G.__ppFitto) {
@@ -453,6 +469,8 @@
     var p = (cuore.gruppo || [])[i];
     try { return p && (String(p.nome || "").trim() || "Giocatore " + (i + 1)) === String(nome || "").trim() ? gettoneDi(p, i) : null; } catch (e) { return null; }
   }
+  // (24 dic 2026) solo dal nome, e solo mentre si gioca sullo stesso telefono (cuore.quiInsieme, messo da avviaPartita)
+  function sceltoQui(nome) { var l = cuore.quiInsieme, i = l ? l.indexOf(nome) : -1; return i < 0 ? null : gettoneScelto(nome, i); }
   function disco(cfg, px) {
     var G = window.SGGettone;
     if (!G) return el("span", { class: "pp-disco", text: cfg.e });
@@ -545,5 +563,5 @@
     return velo;
   }
 
-  cuore.prepara = { on: variante, gettoneDi: gettoneDi, gettoneScelto: gettoneScelto, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
+  cuore.prepara = { on: variante, gettoneDi: gettoneDi, gettoneScelto: gettoneScelto, sceltoQui: sceltoQui, testata: testata, regole: regole, crea: crea, gente: gente, finestra: finestra, sfondo: sfondo, EMO: EMO, GIOCHI: GIOCHI, VISTA: VISTA };
 })();

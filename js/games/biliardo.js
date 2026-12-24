@@ -278,6 +278,7 @@
       "-webkit-mask:radial-gradient(circle,transparent 21px,#000 21.5px);mask:radial-gradient(circle,transparent 21px,#000 21.5px)}",
       ".bi-info{min-width:0;display:flex;flex-direction:column;gap:3px}",
       ".bi-info b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".bi-info b.due{white-space:normal;line-height:1.1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}",   // (il nome lungo su due righe, non coi puntini)
       ".bi-info small{font-size:11.5px;color:#a6acc8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".bi-palle{display:flex;gap:2px;align-items:center;min-width:0;overflow:hidden}",
       ".bi-pl.lui .bi-palle{flex-direction:row-reverse}",
@@ -563,7 +564,7 @@
       if (vm.fase === "fine" && vm.vincitore === q) h = "<small class='nera'>🏆 Ha vinto</small>";
       if (vm.dorme && q === 1) h += "<small> 📱</small>";
       if (p.fH !== h) { p.fH = h; p.sotto.innerHTML = h; p.fFit = null; }
-      if (p.fFit !== ui.firme.misura) { p.fFit = ui.firme.misura; stringi(p.nome, 10); [].forEach.call(p.sotto.querySelectorAll("small"), function (x) { stringi(x, 9); }); stringiPalle(p.sotto); }
+      if (p.fFit !== ui.firme.misura) { p.fFit = ui.firme.misura; p.nome.classList.remove("due"); stringi(p.nome, 10); if (p.nome.scrollWidth > p.nome.clientWidth) p.nome.classList.add("due"); [].forEach.call(p.sotto.querySelectorAll("small"), function (x) { stringi(x, 9); }); stringiPalle(p.sotto); }
       var att = vm.fase === "gioco" && vm.turno === q || (vm.fase === "fine" && vm.vincitore === q);
       if (p.box.classList.contains("attivo") !== att) p.box.classList.toggle("attivo", att);
       var tempo = att && vm.fase === "gioco" && !!ui.restaArrivo;

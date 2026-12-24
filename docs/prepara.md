@@ -20,6 +20,11 @@ Il proprietario, tramite il Cervello: le schermate prima della partita erano «f
 - Un riquadro che il gioco svuota (titolino e scelte nascosti, es. «Si può sforare?» di Indovina il prezzo col formato «Come in TV») sparisce tutto, anche la frase della scelta (`vuoti`, classe `pp-vuoto`).
 - Per le prove e le foto: `window.__prepara = "tutti"` (tutti i giochi), `"no"` (nessuno), `"A"` (lo sfondo della proposta A).
 
+## Il gettone sullo stesso telefono (24 dic 2026)
+- Il gettone proposto quando si aggiunge un giocatore non è mai uguale a uno già preso, e quello scelto qui vale in OGNI gioco anche se il gioco ridisegna i giocatori dal nome (`cuore.quiInsieme` in avviaPartita, `sceltoQui` in js/gettone.js e prepara.js).
+- I Bot tengono sempre emoji e colore loro: se uno ha la stessa emoji di chi gioca, a parità di livello si prende prima un altro Bot (`emojiQui` in js/cuore/bot.js).
+- Nei tasti a tre per riga la scritta non esce mai dal tasto: `scelteStrette` stringe (`pp-strette`) e, se non basta, mette il disegno sopra il nome (`pp-sopra`).
+
 ## Un gioco nuovo nella lista
 1. `node .agents/skills/prova-nel-browser/prepara/sezioni.js --porta 8971 --giochi <id>`: le sezioni di ogni modo (titolino, altezza, in vista o in «Altre regole») e quanto si scorre a 360x780.
 2. La riga in `VISTA`, l'id in `GIOCHI`; se il gioco guarda quanti siete, `aiuti.alCambioGiocatori`.

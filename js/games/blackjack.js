@@ -808,18 +808,20 @@
   };
   // Le scritte stampate sul panno (w × h = il panno), come nei tavoli veri: archi paralleli al bordo dei giocatori.
   // Stanno sotto carte e fiches; il colore lo dà il tavolo (--t-scritta).
-  function stampaPanno(w, h) {
+  // piatto (0-1): quanto si schiaccia l'arco. Sul computer con lo schermo basso il panno è largo e basso: le punte dell'arco finivano sulla riga sotto
+  function stampaPanno(w, h, piatto) {
     var cx = w / 2, cy = h / 2, rx = w / 2, ry = h / 2, fs = Math.max(10, Math.round(w / 40)), n = 0;
-    function p(r, a) { a = a * Math.PI / 180; return (cx + rx * r * Math.cos(a)).toFixed(1) + " " + (cy - ry * r * Math.sin(a)).toFixed(1); }
-    function arco(r, a1, a2) { return "M" + p(r, a1) + " A" + (rx * r).toFixed(1) + " " + (ry * r).toFixed(1) + " 0 0 1 " + p(r, a2); }
+    var pt = piatto || 0, ra = pt ? 0.37 : 0.40;
+    function p(r, a) { a = a * Math.PI / 180; return (cx + rx * r * Math.cos(a)).toFixed(1) + " " + (cy - ry * r * (pt + (1 - pt) * Math.sin(a))).toFixed(1); }
+    function arco(r, a1, a2) { return "M" + p(r, a1) + " A" + (rx * r).toFixed(1) + " " + (ry * r * (1 - pt)).toFixed(1) + " 0 0 1 " + p(r, a2); }
     function scritta(r, a1, a2, testo, f, sp) {
       var id = "bjs" + (++n) + "-" + Math.round(w);
       return "<path id='" + id + "' d='" + arco(r, a1, a2) + "' fill='none'/>" +
         "<text font-size='" + f + "' letter-spacing='" + sp + "' fill='currentColor' text-anchor='middle'><textPath href='#" + id + "' startOffset='50%'><tspan dy='.35em'>" + testo + "</tspan></textPath></text>";
     }
     return "<svg class='bjr-stampa' viewBox='0 0 " + Math.round(w) + " " + Math.round(h) + "' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'>" +
-      "<path class='banda' d='" + arco(0.35, 152, 28) + "'/><path class='banda' d='" + arco(0.45, 154, 26) + "'/>" +
-      scritta(0.40, 150, 30, "L'ASSICURAZIONE PAGA 2 A 1", fs * 0.78, 2) +
+      "<path class='banda' d='" + arco(ra - 0.05, 152, 28) + "'/><path class='banda' d='" + arco(ra + 0.05, 154, 26) + "'/>" +
+      scritta(ra, 150, 30, "L'ASSICURAZIONE PAGA 2 A 1", fs * 0.78, 2) +
       "<text x='" + cx + "' y='" + (cy - ry * 0.12).toFixed(1) + "' font-size='" + (fs * 1.15) + "' letter-spacing='3' fill='currentColor' text-anchor='middle'>BLACK JACK PAGA 3 A 2</text>" +
       "<text x='" + cx + "' y='" + (cy + ry * 0.04).toFixed(1) + "' font-size='" + (fs * 0.72) + "' letter-spacing='1.5' fill='currentColor' text-anchor='middle'>IL BANCO TIRA FINO A 16 · STA SU TUTTI I 17</text>" +
       "</svg>";
@@ -930,6 +932,7 @@
     ".bjr-fval{position:absolute;transform:translate(-50%,-100%);background:rgba(0,0,0,.72);color:#ffe58a;border:1px solid rgba(255,229,138,.5);border-radius:8px;padding:0 5px;font-size:.62rem;font-weight:900;white-space:nowrap;transition:opacity .3s}.bjr-fval.mini{font-size:.54rem;padding:0 3px}",
     ".bjr-bolla{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#12233a;font-weight:900;font-size:.72rem;padding:3px 8px;border-radius:11px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.45);animation:bjrPop .25s cubic-bezier(.3,1.6,.5,1)}",
     ".bjr-bolla.bj-doro{background:linear-gradient(135deg,#ffe066,#ffb300);color:#3b2400}.bjr-bolla.rossa{background:#ff8a8a;color:#3a0009}",
+    ".bjr-fval.lato,.bjr-bolla.lato{transform:translate(0,-50%)}.bjr-bolla.lato{animation-name:bjrPopD2}@keyframes bjrPopD2{from{transform:translate(0,-50%) scale(.3);opacity:0}}",
     "@keyframes bjrPop{from{transform:translate(-50%,-100%) scale(.3);opacity:0}}",
     ".bjr-matt{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;pointer-events:auto}",
     ".bjr-matt .bj-av{width:58px;height:58px;margin:0}.bjr-matt.turno .bj-av,.bjr-matt.turno .bjr-matt-nome{border-color:#ffd45e}",
@@ -1829,16 +1832,17 @@
       var strato = el("div", { class: "bjr-strato" + (ill() ? " ill" : "") }), prosp = el("div", { class: "bjr-prosp", style: "perspective:" + Math.round(H * 1.8) + "px" });
       var LARGA = largaBJ(); wrap.classList.toggle("bj-larga", LARGA);
       var PW = LARGA ? Math.round(Math.min(W * 0.96, H * 2.4)) : Math.round(W * 1.55), PH = LARGA ? Math.round(H * 0.82) : Math.round(H * 1.0), PWi = PW - 26, PHi = PH - 26;
+      var BASSA = LARGA && PW > PH * 2.1;   // 🖥️ (24 dic 2026) schermo largo e basso (1366x768): fra carte e bordo c'è poco posto
       var piano = el("div", { class: "bjr-piano", style: "width:" + PW + "px;height:" + PH + "px;margin-left:" + (-PW / 2) + "px;bottom:" + (LARGA ? Math.round(H * 0.145) : Math.round(-PH * 0.1)) + "px" });
       var panno = el("div", { class: "bjr-panno" }), sopra = el("div", { class: "bjr-sopra" }), bracc = el("div", { class: "bjr-bracc" });
       piano.appendChild(panno); prosp.appendChild(piano);
-      panno.insertAdjacentHTML("afterbegin", stampaPanno(PWi, PHi));   // le scritte stampate sul panno, come nei casinò
+      panno.insertAdjacentHTML("afterbegin", stampaPanno(PWi, PHi, BASSA ? 0.7 : 0));   // le scritte stampate sul panno, come nei casinò
       [strato, prosp, bracc, sopra].forEach(function (z) { cam.appendChild(z); });   // (le braccia illustrate stanno sopra il tavolo: le mani sul panno)
       function su(x, y, nodo) { nodo.style.left = Math.round(x) + "px"; nodo.style.top = Math.round(y) + "px"; panno.appendChild(nodo); return nodo; }
       var cx = PWi / 2, cy = PHi / 2, rx = PWi / 2, ry = PHi / 2;
       var ampiezza = N === 1 ? 0 : (LARGA ? Math.min(150, 46 + N * 13) : Math.min(98, 40 + N * 11));   // più siete, più l'arco si allarga lungo l'ovale
       var rCarte = N > 6 ? 0.66 : 0.56, rFiche = N > 6 ? 0.84 : 0.78, AL = Math.min(0.9, 0.25 + N * 0.085);
-      if (LARGA) { rCarte = N > 6 ? 0.6 : 0.5; rFiche = 0.87; }   // 🖥️ (8 dic 2026) le fiches davanti a chi gioca, le carte più in là: il punteggio sotto le carte non finisce sotto le fiches
+      if (LARGA) { rCarte = (N > 6 ? 0.6 : 0.5) - (BASSA ? 0.08 : 0); rFiche = 0.87; }   // 🖥️ (8 dic 2026) le fiches davanti a chi gioca, le carte più in là: il punteggio sotto le carte non finisce sotto le fiches
       var spI = 0;   // 🎨 illustrati: ogni mazzetto sta sotto il SUO avatar (prima i raggi del tavolo li avvicinavano e si accavallavano); da 5 in su a due file
       if (ill() && N > 1 && N <= 6) { var tA = (90 + ampiezza / 2) * Math.PI / 180, tB = (90 - ampiezza / 2) * Math.PI / 180; spI = Math.abs(rx * 1.04 * (Math.cos(tB) - Math.cos(tA))) / (N - 1) * 0.94; }
       var seg = vm.giocatori.map(function (g, i) {
@@ -1851,7 +1855,7 @@
                  cc: su(c[0], c[1], el("div", { class: "bjr-cc cascata" })), mira: su(c[0], c[1], el("div", { class: "bjr-segno" })),
                  spazio: N === 1 ? 999 : LARGA ? rx * rCarte * 2 * AL / (N - 1) : (spI ? spI * (N >= 5 ? 2 : 1) / 0.74 * 0.9 : rx * rCarte * (ampiezza / (N - 1)) * Math.PI / 180) };
       });
-      var yBanco = LARGA ? 0.14 : ill() ? (H / W > 1.5 ? 0.62 : 0.68) : (H / W > 1.7 ? 0.64 : 0.8);   // (23 nov 2026: sul telefono alto il banco più vicino ai giocatori)   // (illustrati: più in alto, così non finisce sotto il croupier in basso)
+      var yBanco = LARGA ? (BASSA ? 0.155 : 0.14) : ill() ? (H / W > 1.5 ? 0.62 : 0.68) : (H / W > 1.7 ? 0.64 : 0.8);   // (23 nov 2026: sul telefono alto il banco più vicino ai giocatori)   // (illustrati: più in alto, così non finisce sotto il croupier in basso)
       var bancoCC = su(cx, PHi * yBanco, el("div", { class: "bjr-cc" })), bancoMira = su(cx, PHi * yBanco, el("div", { class: "bjr-segno" }));
       // misuro dove sono finiti (telecamera ferma) e siedo le persone dietro al bordo
       var zr = zBanco.getBoundingClientRect();
@@ -1897,6 +1901,7 @@
         s.top0 = LARGA ? testa + w + 30 : testa + Math.round(w * (ill() ? -0.02 : 0.06)) - (ill() && A_PROP() ? 6 : 0);   // (largo: il cartellino sotto il gettone)   // (illustrati: il cartellino sta SOPRA la testa, mai su cappello e fronte)
         s.nome = el("div", { class: "bjr-nome" + (N > 6 || (ill() && N > 4) ? " mini" : "") + (ill() ? " ill" : ""), style: largo + "left:" + Math.round(p.x) + "px;top:" + s.top0 + "px" });
         s.fval = el("div", { class: "bjr-fval" + (ill() ? " ill" : ""), style: "left:" + Math.round(s.fp.x) + "px;top:" + Math.round(s.fp.y - (ill() ? 0 : 10)) + "px;opacity:0" });   // il valore sopra la pila
+        if (BASSA) { s.fval.classList.add("lato"); s.fval.style.left = Math.round(s.fp.x + 22) + "px"; s.fval.style.top = Math.round(s.fp.y) + "px"; }   // (di fianco alla pila: sopra copriva il punteggio delle carte)
         sopra.appendChild(s.nome); sopra.appendChild(s.fval);
         s.cw = N > 6 ? 22 : (N > 4 ? 31 : 40);
         if (spI) s.cw = N >= 5 ? 36 : (N === 2 ? 56 : 48);   // 🎨 illustrati: carte più grandi, ognuno ha il suo posto sotto l'avatar   // (1 nov 2026: carte più grandi, avatar un po più piccoli: il tavolo prima di tutto)
@@ -2041,7 +2046,9 @@
       [].forEach.call(R.sopra.querySelectorAll(".bjr-bolla"), function (b) { if (!bolla || +b.dataset.id !== bollaId) b.remove(); });
       if (bolla && R.seg[bolla.seat] && !R.sopra.querySelector(".bjr-bolla")) {
         var sb = R.seg[bolla.seat], tb = bolla.testo, tipo = /sball/i.test(tb) ? " rossa" : (/black|21/i.test(tb) ? " bj-doro" : "");
-        R.sopra.appendChild(el("div", { class: "bjr-bolla" + tipo, "data-id": bollaId, style: "left:" + Math.round(sb.x) + "px;top:" + (sb.nome.style.visibility !== "hidden" ? Math.max(20, Math.round(parseFloat(sb.nome.style.top) - sb.nome.offsetHeight - 3)) : Math.max(20, sb.testa - (ill() ? 16 : 6))) + "px", text: tb })); scostaBolla();   // (illustrati: la nuvoletta sta SOPRA il cartellino del nome, mai sopra le lettere)
+        R.sopra.appendChild(el("div", { class: "bjr-bolla" + tipo, "data-id": bollaId, style: "left:" + Math.round(sb.x) + "px;top:" + (sb.nome.style.visibility !== "hidden" ? Math.max(20, Math.round(parseFloat(sb.nome.style.top) - sb.nome.offsetHeight - 3)) : Math.max(20, sb.testa - (ill() ? 16 : 6))) + "px", text: tb }));
+        if (R.larga && R.N <= 6) { var bl = R.sopra.querySelector(".bjr-bolla"); bl.classList.add("lato"); bl.style.left = Math.round(sb.x + sb.w / 2 + 2) + "px"; bl.style.top = Math.round(sb.testa + sb.w * 0.4) + "px"; }   // 🖥️ di fianco al gettone: sopra il cartellino copriva la faccia
+        scostaBolla();   // (illustrati: la nuvoletta sta SOPRA il cartellino del nome, mai sopra le lettere)
       }
       // in grande sulla parete: chi sta giocando
       var gt = vm.giocatori[vm.turno], scritta = "", sotto = "", quale = vm.maniTot ? "mano " + Math.min(vm.maniTot, vm.mano + (vm.fase === "esito" ? 0 : 1)) + " di " + vm.maniTot : "";

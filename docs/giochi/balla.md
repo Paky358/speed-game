@@ -76,3 +76,9 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - È più difficile delle notizie normali: tutti e due i pezzi devono essere sorprendenti. Lo scarto più comune è un pezzo che si indovina dalla frase (Natale → Babbo Natale, punire → carcerati): si sposta il buco su un altro dettaglio strano della stessa storia, o si butta.
 - La prova `ballaN1` controlla anche che chi ha già visto le prime 114 ne trovi una nuova.
 - Le quattro notizie con la conferma debole hanno trovato la seconda fonte e restano; ai gerbilli dei servizi inglesi tolti gli aeroporti (una fonte dice aeroporti, l'altra interrogatori).
+
+## 📰 Le notizie nuove del 24 dicembre 2026 (dal Cervello)
+- Da 1.122 a 1.201: 145 scritte in due giri, 81 tenute dopo la seconda verifica, 2 tolte dopo il terzo controllo a pagina aperta (i 37 gatti postini di Liegi erano una burla di giornale del 1876; il fuoristrada di Puccini, fonti discordi). Restano 79.
+- Il terzo controllo (aprire la pagina della fonte) si fa PRIMA di pubblicare: trova quello che il riassunto della ricerca nasconde.
+- Le lezioni per chi scrive: `D:/SG-balla-frasi/LEZIONI-24DIC.md` (il primo giro ha perso 43 righe su 85, quasi tutte vere ma indovinabili o famose). Le fonti: `D:/SG-balla-frasi/terzo/esiti/5-1.jsonl`.
+- Secondo blocco: da 1.201 a 1.281, 95 scritte in quattro gruppi, 80 tenute. Qui chi verifica apre SUBITO la pagina della fonte (un passaggio solo al posto di due) e, se la risposta si indovina, sposta il buco su un altro dettaglio strano della stessa storia invece di buttarla: tenute 8 su 10. Le fonti: `D:/SG-balla-frasi/tenute-PQRS.json`.
