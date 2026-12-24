@@ -209,7 +209,7 @@
         { nome: "Sarta", emoji: "🧵" }
       ],
       C: [
-        { nome: "Il Turista in Ciabatte", emoji: "🩴", f: "turisti" },
+        { nome: "Il Turista in Ciabatte", emoji: "📸", f: "turisti" },
         { nome: "La Suocera", emoji: "👜", f: "parenti" },
         { nome: "Il Cugino al Primo Viaggio", emoji: "🧢", f: "parenti" },
         { nome: "Il Granchio", emoji: "🦀", f: "animali" },
