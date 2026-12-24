@@ -1,0 +1,40 @@
+# La Ruota Fortunata in inglese: cosa serve al gioco
+
+Scritto il 24 dic 2026 leggendo `js/games/ruota.js`, senza cambiare niente. Le frasi sono in `data/en/ruota-frasi.js`, spente.
+
+## Funziona già così com'è
+- **Vocali**: A E I O U, le stesse. La Y è già tra le consonanti, come nel gioco americano.
+- **Lettere**: J K W X Y ci sono già nella tastiera e tra le consonanti che si chiamano.
+- **Accenti**: in inglese non servono; le frasi usano solo A-Z, spazio e `' ? ! , . -`, tutti segni che il tabellone sa già mostrare. La soluzione si confronta guardando solo le lettere: `DON'T` e `DONT` sono uguali.
+- **Tabellone**: 4 righe da 12 caselle, parole intere. Le frasi inglesi sono controllate con le stesse misure.
+- **Memoria delle frasi viste**: è fatta di impronte del testo, quindi le due lingue non si confondono. Il limite di 9.000 però vale per la somma: chi gioca in tutte e due le lingue può arrivarci prima.
+
+## Da cambiare (piccole cose nel motore)
+| Cosa | Adesso | In inglese |
+|---|---|---|
+| Lettere preferite dai Bot (`FREQ_C`, `FREQ_V`) | frequenza dell'italiano: K, J, X, W, Y per ultime | consonanti T N R S H L D C G M Y P F W B K V J Z X Q, vocali E A O I U (contate sulle 3.057 frasi) |
+| Frasi corte per la finale (`corta`) | scarta le frasi con J K W X Y | scartare solo J, Q, X, Z: K, W e Y in inglese sono comuni (la finale oggi è spenta) |
+| Giochi veloci a tema (`TEMI`) | cercano le categorie per nome italiano | Animali → Animals, Canzoni italiane → Songs, Feste e tradizioni → Holidays and Traditions, Libri e romanzi → Books |
+| «Il titolo di una canzone italiana» | scritto nel round musicale | «The title of a famous song» |
+| Frasi di riserva (`FRASI_RISERVA`) | dieci frasi italiane nel codice | dieci frasi inglesi |
+| Migliaia (`fmtN`) | 1.000 | 1,000 |
+| Anni | «ANNO 79», «a.C.» | «YEAR 79», «BC» |
+| Accenti accettati nelle frasi degli amici | À È É Ì Ò Ù | possono restare: non danno fastidio |
+
+## Contenuti che mancano ancora
+- **Giochi veloci a tema**: in italiano ogni tema ha almeno 150 frasi; in inglese Songs e Animals ne hanno un centinaio, Books e Holidays and Traditions tra 60 e 80. Prima di accenderli conviene aggiungerne.
+- **Gli altri giochi veloci** (`data/ruota-speciali.js`): 192 frasi della Ruota del tempo, 274 parole del GiraMondo e 274 cruciverba. Quelle della Ruota del tempo escono anche nelle manche normali: finché non sono in inglese vanno tolte, se no arrivano frasi italiane.
+- I **cruciverba** vanno rifatti da zero: gli incroci dipendono dalle lettere, tradurli non si può. Lo schema lo fa lo script che c'è già (`.agents/skills/prova-nel-browser/ruota-cruci/schemi.js`).
+- Il **GiraMondo** spiega parole straniere: vanno riscritte le spiegazioni, e tolte le parole inglesi (in inglese non sono più straniere) mettendo al loro posto qualche parola italiana.
+
+## Le scritte
+Tutte le scritte del gioco (tasti, avvisi, regole, frasi del conduttore) stanno dentro il file del gioco, in italiano, spesso attaccate a pezzi («… compra una vocale», «✓ Compro la A»). Vanno raccolte in un elenco per lingua. È il lavoro più grosso e tocca il codice. Attenzione a:
+- gli articoli e il genere, che in italiano sono scritti nel testo e in inglese spariscono;
+- i tasti stretti sui telefoni piccoli, da rimisurare;
+- «Tocca» → «Clicca» sul computer, che oggi lavora solo sulle parole italiane.
+
+## Regole da decidere
+- **La Y è una consonante?** Sì, come nel gioco americano. Va detto nelle regole, perché molti la pensano come mezza vocale.
+- **Online tutti nella stessa lingua**: la frase è una sola per tutti, quindi la lingua è quella di chi tiene la partita e gli altri devono saperlo prima di entrare.
+- **Il nome del gioco**: mai «Wheel of Fortune», che è un titolo protetto. Serve un nome nostro.
+- **Grafia**: americana (COLOR), «soccer» per il calcio, come negli altri giochi già scritti in inglese.
