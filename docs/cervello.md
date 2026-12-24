@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 11:33 · chat «Balla e party game» · PUBBLICATO · La Balla Colossale: terzo blocco del 24 dic, 92 notizie nuove controllate a pagina aperta (da 1.281 a 1.373) (novità v764) · salvataggio di questa riga
 - 24 dic 2026 11:29 · chat «Rilettura e verifiche» (dal Cervello) · salvato · Disegna e Indovina, parole inglesi allineate all'americano, le forme britanniche valgono come risposta; sempre SPENTE · salvataggio di questa riga
 - 24 dic 11:27 · 📚 Il Quiz in inglese (dal Cervello) · salvato, SPENTO · 4.513 domande in inglese in 14 categorie, scritte e rilette da mani diverse; 213 lasciate fuori (elenco in docs/inglese/quiz-fuori.md). Per chi gioca non cambia niente. Da decidere prima di accendere: grafia britannica o americana, uguale in tutti i giochi.
 - 24 dic 2026 11:27 · chat «Rilettura e verifiche» (dal Cervello) · salvato · 🌍 Studio per una seconda lingua (solo studio, niente toccato): quante scritte, cosa serve a ogni gioco, tre strade, i passi; in `docs/inglese/piano-lingua.md`. Aspetta la scelta del proprietario · salvataggio di questa riga

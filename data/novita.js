@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 764,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 92 notizie",
+    descrizione: [
+      "Altre 92 notizie vere ma incredibili: in tutto adesso sono 1.373.",
+      "C'è il sindaco che vietò alla neve di cadere, il museo del cibo bruciato e la torre che si chiama «sbircia in cucina».",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 763,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: 298 domande nuove",
