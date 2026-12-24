@@ -1558,7 +1558,7 @@
     },
     regole: [
       "Si parte dai <b>cancelletti</b>: corsie dritte, 1.000 m per tutti. La telecamera segue la corsa e in alto la minimappa mostra dove siete.",
-      "In sella c'è il tuo <b>avatar</b>; sugli altri cavalli ci sono i <b>Bot</b>, sempre gli stessi personaggi, e a ogni corsa ognuno ha il suo carattere: c'è chi parte a razzo e chi rimonta nel finale.",
+      "In sella c'è il tuo <b>avatar</b>; sugli altri cavalli ci sono gli amici (online) o i <b>Bot</b>, sempre gli stessi personaggi, e a ogni corsa ognuno ha il suo carattere: c'è chi parte a razzo e chi rimonta nel finale.",
       "I cavalli corrono da soli a una <b>velocità minima</b>. Ogni tocco su <b>FRUSTA</b> dà una spinta di un attimo.",
       "Tocca <b>a ritmo, non a raffica</b>: toccare di nuovo mentre la spinta dura spreca energia (vedi ⚠️ Troppo presto).",
       "Ogni frustata consuma <b>energia</b> (la barra sopra il tasto). Se non frusti, l'energia si <b>ricarica</b>.",

@@ -4961,6 +4961,10 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .oro .pp-regole .pp-scelte > .modo-chip .mt{ font-size:.9rem; line-height:1.15; font-weight:700; color:inherit; }
 .oro .pp-regole .pp-scelte > .modo-chip :is(.ms, .md){ display:none; }
 .oro .pp-regole .pp-scelte > .modo-chip > div{ min-width:0; }
+/* (telefoni stretti: tre scelte per riga che non ci starebbero, prepara.js scelteStrette) */
+.oro .pp-regole .pp-strette > .modo-chip{ gap:4px; padding:6px 3px; }
+.oro .pp-regole .pp-strette > .modo-chip .mt{ font-size:.82rem; }
+.oro .pp-regole .pp-sopra > .modo-chip{ flex-direction:column; gap:2px; padding:4px 2px; }
 .oro .pp-regole .pp-scelte > .modo-chip.attiva{ color:var(--o-testo); background:var(--o-carta-viva); border-color:rgba(255,79,134,.75);
   box-shadow:inset 0 0 0 1px rgba(255,79,134,.45), 0 6px 16px -8px rgba(224,34,90,.55); }
 .oro .pp-regole .pp-due > .modo-chip.attiva{ background:linear-gradient(180deg, rgba(255,79,134,.30), rgba(224,34,90,.18)); }

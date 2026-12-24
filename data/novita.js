@@ -9,12 +9,24 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 759,
+    v: 760,
     data: "24 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: 178 frasi nuove",
     descrizione: [
       "Più frasi nelle categorie che ne avevano meno: Al cinema, In discoteca, Dal meccanico, Quando ero piccolo, Natale in famiglia e altre quindici.",
       "Ora sono più di 6.300: prima di rivederne una ce ne vuole."
+    ]
+  },
+  {
+    v: 759,
+    data: "24 dicembre 2026",
+    titolo: "👋 Il tuo gettone ti segue in ogni gioco",
+    descrizione: [
+      "Sullo stesso telefono il gettone che scegliete resta quello in ogni gioco.",
+      "Quando può, il Bot che gioca con voi ha un gettone diverso dal vostro.",
+      "I nomi lunghi si leggono interi in Tris, Tris Gigante, Quattro in Fila, Biliardo, Palla Matta e Indovina il Numero.",
+      "Sui telefoni stretti le scritte delle regole non escono più dai tasti.",
+      "Le regole di otto giochi sono state corrette: ora dicono proprio quello che succede in partita."
     ]
   },
   {

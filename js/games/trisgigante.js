@@ -299,7 +299,7 @@
       "<b>🎲 Campo a caso</b>: dopo ogni mossa è il gioco a scegliere a caso il campo dell'altro, tra quelli ancora aperti.",
       "Chi fa tris in un campo piccolo lo <b>vince</b>: il campo si copre con la sua X o la sua O grande. Un campo pieno senza tris non è di nessuno.",
       "Vince chi fa <b>tris di campi</b> sul tabellone grande. Se non ci riesce nessuno, vince chi ha vinto <b>più campi</b>; a pari campi è pareggio.",
-      "Il campo dove si deve giocare è acceso; la freccia parte dall'ultima mossa e mostra dove ti manda.",
+      "Il campo dove si deve giocare è acceso; nella Classica una freccia parte dall'ultima mossa e mostra dove ti manda.",
       "Modalità: <b>contro il Bot</b> (Facile / Medio / Difficile), <b>sullo stesso telefono</b> (se siete più di due, chi vince resta) oppure <b>online</b> (si gioca in due, gli altri guardano)."
     ],
     riassunto: function (imp) {
@@ -376,7 +376,7 @@
       ".tg-g.vince .tg-av{box-shadow:0 0 0 2px var(--o-carta-piena),0 0 0 4.5px #fff}",
       ".tg-sim{position:absolute;right:-6px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--o-carta-piena);box-shadow:0 0 0 2px var(--o-carta-piena),0 1px 4px rgba(0,0,0,.5)}",
       ".tg-sim svg{position:absolute;left:3px;top:3px;width:16px;height:16px;overflow:visible}",
-      ".tg-nome{font-weight:800;font-size:.84rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--o-testo);margin-top:2px}",
+      ".tg-nome{font-weight:800;font-size:.84rem;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-align:center;line-height:1.2;padding-bottom:1px;color:var(--o-testo);margin-top:2px}",
       ".tg-sotto{font-size:.7rem;font-weight:700;color:var(--o-tenue);min-height:1.1em;line-height:1.15;white-space:nowrap}",
       ".tg-sotto b{color:var(--o-testo)}",
       ".tg-punti{flex:0 0 auto;align-self:center;font-family:var(--o-tit);font-weight:700;font-size:1.7rem;white-space:nowrap;margin-bottom:10px;font-variant-numeric:lining-nums tabular-nums;text-align:center;line-height:1.05;color:var(--o-testo)}",
