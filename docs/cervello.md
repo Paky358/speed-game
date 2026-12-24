@@ -292,6 +292,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
 - 24 dic 2026 11:44 · chat «Balla e party game» (dal Cervello) · salvato, SPENTO · La Balla Colossale in inglese americano, il resto: 141 notizie della Balla Finale (su 205) e le 140 domande «Solo amici». Il sito non cambia; lo spagnolo è in lavorazione · salvataggio di questa riga
+- 24 dic 2026 11:40 · 🎡 Ruota, inglese secondo giro (dal Cervello) · salvato (SPENTO, il sito non cambia) · i quattro giochi veloci a tema sopra le 150 frasi, le frasi corrette rilette una seconda volta, cinque nomi inglesi da scegliere; ora 3.391 frasi · salvataggio di questa riga.
 - 24 dic 2026 11:36 · chat «Balla e party game» (dal Cervello) · salvato, SPENTO · La Balla Colossale in INGLESE americano: 1.000 notizie su 1.373 in data/en/, 373 lasciate fuori (elenco in docs/inglese/balla-fuori.md). Il sito non cambia · salvataggio di questa riga
 - 24 dic 2026 11:33 · chat «Balla e party game» · PUBBLICATO · La Balla Colossale: terzo blocco del 24 dic, 92 notizie nuove controllate a pagina aperta (da 1.281 a 1.373) (novità v764) · salvataggio di questa riga
 - 24 dic 2026 11:35 · 🎡 Ruota, frasi in inglese (dal Cervello) · salvato (SPENTO, il sito non cambia) · 3.057 frasi in inglese americano in 47 categorie, scritte da capo e rilette da mani diverse; a parte la nota su cosa serve al gioco per funzionare in inglese · salvataggio di questa riga.
