@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 780,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 200 cruciverba nuovi e più superstizioni",
+    descrizione: [
+      "🧩 Cruciverba: 200 temi nuovi, dai gladiatori a Fantozzi, dai tipi di nuvole ai tre moschettieri. Ora sono 630.",
+      "🤞 Superstizioni: 27 frasi nuove, da «Tocca il naso al porcellino» a «Guardami negli occhi quando brindi!»."
+    ]
+  },
+  {
     v: 779,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: ancora 87 notizie",
