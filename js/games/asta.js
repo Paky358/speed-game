@@ -1850,7 +1850,7 @@
     "@media (min-height:780px){.as-giudice .as-stelle button,.as-giudici.tanti .as-giudice .as-stelle button{width:25px;height:36px;font-size:1.2rem;}.as-giudice b{font-size:.84rem;}}",
     // la classifica finale coi kit: accanto al nome le emoji degli oggetti
     ".as-cl-kit{display:block;font-size:.82rem;line-height:1.2;letter-spacing:.06em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
-    ".classifica.fitta>li:has(.as-cl-kit) .punti{font-size:.7rem;letter-spacing:-.01em;white-space:normal;min-width:0;}",   // (24 dic 2026: in 7-8 «🌴 Resta · Giorno 12» usciva dal riquadro)
+    ".classifica.fitta>li:has(.as-cl-kit) .punti{font-size:.7rem;letter-spacing:-.01em;white-space:normal!important;min-width:0;}",   // (24 dic 2026: in 7-8 «🌴 Resta · Giorno 12» usciva dal riquadro)
     "@media (max-width:389px){.classifica:not(.fitta)>li:has(.as-cl-kit){gap:9px;padding-left:12px;padding-right:12px;}}.classifica:not(.fitta) .nome:has(.as-cl-kit){min-width:min-content;}",   // (a 360: i 4 oggetti si vedono tutti)
 
     // 🃏 il foglio «Le carte» della sala (le carte ancora in palio e i kit): era crema coi riquadri blu di prima
@@ -1915,7 +1915,8 @@
     ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
     ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}",
     // 🖥️ lo stadio largo del computer (vedi PC_LARGO): il contenuto in una fascia larga quanto la colonna larga, lo stadio dietro a tutto schermo
-    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv{--pvn:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
+    pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-stadio .sa-aggiudicato{left:calc(50% + min(var(--col-largo,1320px),100vw)*.15)}.st-sq-campo .st-slot{width:max(calc(var(--mg,52px)*1.9),84px)}.st-contatore b{font-size:clamp(1.6rem,calc(var(--alt,100dvh)*.17 - 85px),2.9rem)}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv{--pvn:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // (24 dic 2026: il timbro «AGGIUDICATO!» a destra, prima copriva il nome del calciatore; il numero della classifica più basso se la finestra è bassa, se no «CLASSIFICA» si tagliava; in 8 le targhette erano larghe 40 punti («Man…» per Mandas) con mezzo campetto vuoto: ora almeno 84)
+    // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
   ].join("");
   document.head.appendChild(stile);
 
@@ -3009,7 +3010,7 @@
 
     avvia: function (t) {
       caricaAspettoProp();   // 🎨 le correzioni di IL PAPPONE sull'aspetto dei calciatori
-      try { fxAccendi(); } catch (e) {}   // 🎨 le nostre faccine al posto delle emoji (vedi FX_EMO)
+      try { fxAccendi(); if (f === "fanta") fxPronte(); } catch (e) {}   // 🎨 le nostre faccine al posto delle emoji (vedi FX_EMO)
       t._formato = f;   // (il gioco della tessera: le regole di prima, se dicono altro, vincono)
       // Chi entra da un link è sempre un ospite: la modalità (temi o
       // fantacalcio) la decide l'host e arriva dentro la "foto" (vm).
@@ -4192,10 +4193,18 @@
   // 🔤 (23 dic 2026) a 360 punti in 4 le targhette tagliavano i nomi appena lunghi («Kolo M…», «Mandra…»): si scrivono un filo più piccoli, mai sotto i 9 punti
   function nomiTarghe(slot, tutti) {
     var l = slot.filter(function (s) { return s.k && (tutti || s.kT !== s.k); }); if (!l.length || !l[0].nome.clientWidth) return;
-    l.forEach(function (s) { s.kT = s.k; s.nome.style.fontSize = s.nome.style.letterSpacing = ""; });
+    l.forEach(function (s) { s.kT = s.k; s.nome.style.fontSize = s.nome.style.letterSpacing = s.nome.style.lineHeight = ""; });
     l.map(function (s) { var n = s.nome; return { n: n, c: n.clientWidth, w: n.scrollWidth, f: parseFloat(getComputedStyle(n).fontSize) || 10 }; }).forEach(function (x) {
       if (x.w <= x.c) return;
       x.n.style.letterSpacing = "-.03em"; if (x.f > 9) x.n.style.fontSize = Math.max(9, Math.floor(x.f * (x.c - 2.5) / (x.w - x.n.textContent.length * 0.03 * x.f) * 10) / 10) + "px"; if (parseFloat(x.n.style.fontSize) <= 9) x.n.style.letterSpacing = "-.05em";
+    });
+    // 🔤 (24 dic 2026) i cognomi doppi lunghissimi («Milinkovic-Savic», «Floriani Mussolini») avevano ancora i puntini: solo loro ancora un filo più
+    //  piccoli, quanto basta per starci interi (la targhetta resta alta uguale: niente si sposta)
+    l.forEach(function (s) {
+      var n = s.nome; if (n.scrollWidth <= n.clientWidth) return;
+      var c = getComputedStyle(n), f = parseFloat(c.fontSize) || 9, pd = (parseFloat(c.paddingLeft) || 0) + (parseFloat(c.paddingRight) || 0), h = parseFloat(c.lineHeight);
+      if (h) n.style.lineHeight = h + "px"; f = Math.floor(f * (n.clientWidth - pd - 0.5) / (n.scrollWidth - pd) * 10) / 10;
+      for (var i = 0; i < 6; i++, f -= 0.2) { n.style.fontSize = Math.max(6, f) + "px"; if (f <= 6 || n.scrollWidth <= n.clientWidth) break; }   // (il prezzo accanto al nome ha i margini fissi: un pelo in meno finché ci sta)
     });
   }
   function riempiCampo(slot, kit, salta, cerca, ombra) {   // la formazione su un campo (salta: un posto lasciato vuoto, ci arriva la maglia in volo; cerca: il ruolo all'asta)
@@ -5189,6 +5198,18 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     im.onload = function () { FXC.img[n] = im; H.classList.add("fx-ok-" + n); H.classList.remove("fx-in-" + n); };
     im.onerror = function () { H.classList.remove("fx-in-" + n); if (k < 6) setTimeout(function () { fxCarica(n, u, k + 1); }, 2000 * Math.pow(2, k)); };
     im.src = u;   // (una non arrivata non resta in memoria: si richiede uguale)
+  }
+  // 🎨 (24 dic 2026) la prima volta alcune icone arrivavano un attimo DOPO la scritta (il monitor del VAR, il fischietto finale): il browser chiede
+  //  l'immagine dello sfondo solo quando serve, e se è passato qualche minuto la richiede in rete. Qui, appena si apre la Mini Asta, si chiedono anche
+  //  quelle nuove della giornata (una alla volta, ~110 KB in tutto) e tutte restano pronte in un angolo che non si vede (visibility:hidden): compaiono insieme alla scritta
+  var FX_SUBITO = "⚡ 🔥 ✋ 🗣 💥 🔁 🃏 🎩 🛡 🤝 👆 👏 🙏 🥇 🥈 🥉 🎬 🧠 👥 🤖 🎁 🤫 ⚠".split(" ");
+  function fxPronte() {
+    if (FXC.pronte || !document.body) return; FXC.pronte = true;
+    var d = document.createElement("div"), l = {}; d.setAttribute("aria-hidden", "true"); d.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;";
+    function metti(n) { if (l[n]) return; l[n] = 1; var s = document.createElement("span"); s.className = "fx fx-" + n; d.appendChild(s); }
+    Object.keys(FX_EMO).forEach(function (e) { if (!FX_NUOVE[e]) metti(FX_EMO[e]); }); document.body.appendChild(d);
+    var c = FX_SUBITO.filter(function (e) { return FX_NUOVE[e]; });
+    (function una() { var e = c.shift(); if (!e) return; var n = FX_EMO[e]; if (!FXC.img[n] && !FXC["_" + n]) { FXC["_" + n] = 1; fxCarica(n, "carte/asta-faccine/" + n + ".webp?v=" + FX_VER, 0); } metti(n); setTimeout(una, 150); })();
   }
   function fxNome(x) { return Array.from(x)[0]; }   // (🙋 con la pelle o il genere, ▶️, ⏭️…: conta il primo segno)
   // 📺 🚩 le scritte disegnate sul CAMPO (canvas: il monitor del VAR, la bandierina di chi batte): l'immagine al posto dell'emoji, largo quanto l'emoji (il
@@ -12354,6 +12375,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var primi = R.righe.filter(function (r) { return r.pos === 1; });   // (a pari punti (o valore) e pari crediti vincono insieme)
     if (w) { R.magliaImg.src = srcAv(cfgDi(w.nome, w.omino), { quadrato: true }); R.nome.textContent = nomiInsieme(primi); R.prezzoN.textContent = gio ? numFanta(puntiFin(w)) : w.totale; R.chi.textContent = (gio ? "fantapunti · " : "") + (primi.length > 1 ? "pari merito! 🏆" : "vince! 🏆"); R.squadra.textContent = ""; R.schermo.classList.remove("vuoto"); rianima(R.schermo, "entra"); }   // 🏆 (15 dic 2026, ripasso: col «vuoto» dell'ultimo lotto il campione restava invisibile)
     R.ruolo.className = "st-ruolo st-ruolo-classifica"; R.ruolo.textContent = "CLASSIFICA"; R.chi.style.lineHeight = "1.1"; rigaVince(R);
+    // 🏆 (24 dic 2026) a pari merito i nomi dei vincitori non ci stavano («Mariagiovanna_B…»: il secondo non si leggeva): più piccoli, e se sono tanti su due righe
+    R.nome.style.whiteSpace = ""; if (primi.length > 1) { nomeStretto(R.nome, 12); if (R.nome.scrollWidth > R.nome.clientWidth) { R.nome.style.whiteSpace = "normal"; R.nome.style.lineHeight = "1.05"; } }
     var pariTx = pariPodio(R.righe, gio);
     rianima(R.ticker, "via", pariTx ? pariTx : gio ? "Vince chi fa più fantapunti " + (w.prima ? "in 3 giornate" : "nella giornata") + "! A pari punti, la rosa che vale di più." : "Vince la rosa che vale di più! A pari valore, chi ha più crediti avanzati.");
     // 🏅 poi sul maxischermo girano i titoli scherzosi, uno ogni 3 secondi
@@ -12377,7 +12400,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     });
     R.podio.appendChild(gradini);
     // (23 dic 2026) i nomi lunghi sul podio interi, mai coi puntini (prima si scrivono più piccoli, poi vanno a capo; 24 dic: in 8 «Mariagiovanna / _B» si spezzava, ora sta su una riga)
-    setTimeout(function () { try { [].forEach.call(gradini.querySelectorAll(".st-cart b"), function (x) { var ca = x.parentNode; if (x.scrollWidth > x.clientWidth) ca.style.paddingLeft = ca.style.paddingRight = "2px"; nomeStretto(x, 8.5); if (x.scrollWidth > x.clientWidth) { x.style.whiteSpace = "normal"; x.style.overflowWrap = "anywhere"; x.style.textAlign = "center"; } }); if (R.adPodio) R.adPodio(); } catch (e) {} }, 0);
+    // (24 dic 2026) si rifà anche dopo che i gradini si sono stretti (adPodio): prima il nome misurato sui gradini larghi restava coi puntini («Mariagiovann…»)
+    R.nomiPodio = function () { try { [].forEach.call(gradini.querySelectorAll(".st-cart b"), function (x) { x.style.whiteSpace = x.style.overflowWrap = x.style.textAlign = ""; var ca = x.parentNode; if (x.scrollWidth > x.clientWidth) ca.style.paddingLeft = ca.style.paddingRight = "2px"; nomeStretto(x, 8.5); if (x.scrollWidth > x.clientWidth) { x.style.whiteSpace = "normal"; x.style.overflowWrap = "anywhere"; x.style.textAlign = "center"; } }); } catch (e) {} };
+    setTimeout(function () { R.nomiPodio(); if (R.adPodio) R.adPodio(); }, 0);
     if (R.righe.length > 3) {
       var altri = el("div"); altri.className = "st-altri";
       R.righe.slice(3).forEach(function (r) { var riga = el("div"); riga.textContent = r.pos + "° " + r.nome + (gio ? " · " + numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " (" + tre(r).join(" + ") + ")" : "") : "") + (r.prima ? "" : " · " + valoreRosa(r)) + (gio ? "" : " · " + r.crediti + " 💰"); altri.appendChild(riga); });
@@ -12392,7 +12417,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     FX.festa();
     piedeRivela(R);
-    R.adPodio = function (soloAvv) { if (!soloAvv) { adattaPodio(R); fondoPodio(R); } try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
+    R.adPodio = function (soloAvv) { if (!soloAvv) { adattaPodio(R); fondoPodio(R); if (R.nomiPodio) R.nomiPodio(); } try { var ft = R.radice.querySelector(".fine-tasti"), y = ft ? ft.getBoundingClientRect().top : 0; if (y > 0) {   /* (15 dic 2026 notte) sopra anche l'avatar e «Avete giocato con», nel verde libero sotto «I premi»; se non c'è posto, al massimo sopra quella riga, mai sui tasti */
       var yS = y; [].forEach.call((ft.parentNode || ft).children, function (c) { var q = c.getBoundingClientRect(); if (q.height > 0 && q.top < yS && q.bottom <= y + 1) yS = q.top; });
       var pt = R.radice.querySelector(".st-podio-tasti"), lim = pt ? pt.getBoundingClientRect().bottom + 6 : 0, av = document.querySelector(".avviso-trofeo"), hA = av ? av.offsetHeight : 90;
       var yU = Math.min(y, Math.max(yS, lim + hA + 6)); document.body.style.setProperty("--ast-avv-b", Math.round(window.innerHeight - yU + 6) + "px"); } } catch (e) {} }; R.adPodio(); setTimeout(R.adPodio, 150); setTimeout(R.adPodio, 800); setTimeout(R.adPodio, 2500); (function segui(n) { if (n > 80 || !document.body.contains(R.radice)) return; R.adPodio(n > 0); setTimeout(function () { segui(n + 1); }, 250); })(0);   /* (15 dic 2026, il Cervello: i tasti della fine a volte arrivano dopo 2,5 s e il record li copriva: si rimisura per 20 s) */   // 🏆 (15 dic 2026) gli avvisi dei trofei e dei record, sul podio, scendono in basso, sopra i tasti della fine: in alto coprivano il campione, a metà il podio
@@ -12424,7 +12449,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function sta() {   // (la coppa diventa un'immagine un po' più larga del carattere: si tiene mezza lettera libera, se no arrivano i puntini)
       if (!c.clientWidth) return true; if (c.scrollWidth > c.clientWidth + 1) return false;
       var g = document.createRange(), z; g.selectNodeContents(c); z = c.getBoundingClientRect(); if (!z.width) return true;
-      return g.getBoundingClientRect().width / z.width * c.offsetWidth <= c.clientWidth - (parseFloat(getComputedStyle(c).fontSize) || 12) * 0.6;
+      // (24 dic 2026) lo spazio vero è quello della riga fino in fondo: la scritta è larga quanto le sue parole e così sembrava non starci mai (sempre piccola e senza «fantapunti»)
+      var p = c.parentNode, pz = p.getBoundingClientRect(), libero = pz.width ? (pz.right - z.left) / pz.width * p.offsetWidth : c.clientWidth;
+      return g.getBoundingClientRect().width / z.width * c.offsetWidth <= libero - (parseFloat(getComputedStyle(c).fontSize) || 12) * 0.6;
     }
     function stringi() { f = parseFloat(getComputedStyle(c).fontSize) || 12; for (var i = 0; i < 8 && !sta() && f > 10; i++) { f -= 0.5; s.fontSize = f + "px"; } return sta(); }
     if (!stringi()) { c.textContent = c.textContent.replace(/^fantapunti · /, ""); s.fontSize = ""; stringi(); }
@@ -14143,7 +14170,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var top = el("div", filaCrediti(vm.giocatori.length));
     vm.giocatori.forEach(function (g) {
       top.appendChild(el("div", { class: "as-pt" + (g.id === myId ? " attivo" : "") + (g.haCarta ? " fatto" : "") }, [
-        el("div", { class: "n", text: g.nome }),
+        el("div", { class: "n" + (String(g.nome).length > 10 && String(g.nome).length < 14 ? " ln" : ""), text: g.nome }),
         el("div", { class: "c", text: g.crediti + "💰" })
       ]));
     });

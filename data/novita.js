@@ -9,6 +9,26 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 755,
+    data: "24 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: nomi interi e icone puntuali",
+    descrizione: [
+      "I cognomi più lunghi, come Milinkovic-Savic, si leggono interi sul campetto dell'asta.",
+      "Nella giornata le icone compaiono insieme alla scritta, anche la prima volta.",
+      "Quando finisce a pari merito, nella classifica finale si leggono tutti i vincitori.",
+      "Sul computer il timbro «AGGIUDICATO!» non copre più il nome del calciatore e in 8 i nomi non sono più tagliati."
+    ]
+  },
+  {
+    v: 754,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: 82 coppie di parole nuove",
+    descrizione: [
+      "Storia e miti: 45 coppie in più, tra pirati, castelli e tesori.",
+      "Anni '80, '90 e 2000: 37 in più, dal flipper allo squillino."
+    ]
+  },
+  {
     v: 753,
     data: "24 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: bonus sempre in vista",
