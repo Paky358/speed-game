@@ -932,6 +932,7 @@
     ".bjr-fval{position:absolute;transform:translate(-50%,-100%);background:rgba(0,0,0,.72);color:#ffe58a;border:1px solid rgba(255,229,138,.5);border-radius:8px;padding:0 5px;font-size:.62rem;font-weight:900;white-space:nowrap;transition:opacity .3s}.bjr-fval.mini{font-size:.54rem;padding:0 3px}",
     ".bjr-bolla{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#12233a;font-weight:900;font-size:.72rem;padding:3px 8px;border-radius:11px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.45);animation:bjrPop .25s cubic-bezier(.3,1.6,.5,1)}",
     ".bjr-bolla.bj-doro{background:linear-gradient(135deg,#ffe066,#ffb300);color:#3b2400}.bjr-bolla.rossa{background:#ff8a8a;color:#3a0009}",
+    ".bjr-bolla.sotto{transform:translate(-50%,0);animation-name:bjrPopG}@keyframes bjrPopG{from{transform:translate(-50%,0) scale(.3);opacity:0}}",
     ".bjr-fval.lato,.bjr-bolla.lato{transform:translate(0,-50%)}.bjr-bolla.lato{animation-name:bjrPopD2}@keyframes bjrPopD2{from{transform:translate(0,-50%) scale(.3);opacity:0}}",
     "@keyframes bjrPop{from{transform:translate(-50%,-100%) scale(.3);opacity:0}}",
     ".bjr-matt{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;pointer-events:auto}",
@@ -1890,7 +1891,7 @@
           testa = Math.round(p.y + w * 0.17 - 1.0926 * w);
         }
         if (!ill()) { w = Math.round(w * 0.6); testa = Math.round(p.y - w * 0.9); }
-        if (LARGA) { w = Math.round(Math.max(50, Math.min(84, H * 0.1, vic * 0.6))); testa = Math.round(p.y - w * 0.3); }   // 🖥️ il gettone davanti al bordo, dalla nostra parte   // (23 nov 2026) i gettoni piccoli come sedie: il tavolo e le carte prima di tutto
+        if (LARGA) { w = Math.round(Math.max(50, Math.min(84, H * 0.1, vic * 0.6))); testa = Math.round(p.y - w * (BASSA ? 0.08 : 0.18)); }   // (un po' più giù: il bordo del tavolo tagliava la cima dei gettoni)   // 🖥️ il gettone davanti al bordo, dalla nostra parte   // (23 nov 2026) i gettoni piccoli come sedie: il tavolo e le carte prima di tutto
         s.x = p.x; s.y = p.y; s.w = w; s.testa = testa; s.carte = pt(s.mira); s.fp = pt(s.mf);
         s.fig = el("div", { class: "bjr-gioc", style: "left:" + Math.round(p.x - w / 2) + "px;top:" + testa + "px;width:" + w + "px;z-index:" + Math.round(p.y) });
         s.fig.onclick = function () { sbircia(i); };
@@ -2047,6 +2048,7 @@
       if (bolla && R.seg[bolla.seat] && !R.sopra.querySelector(".bjr-bolla")) {
         var sb = R.seg[bolla.seat], tb = bolla.testo, tipo = /sball/i.test(tb) ? " rossa" : (/black|21/i.test(tb) ? " bj-doro" : "");
         R.sopra.appendChild(el("div", { class: "bjr-bolla" + tipo, "data-id": bollaId, style: "left:" + Math.round(sb.x) + "px;top:" + (sb.nome.style.visibility !== "hidden" ? Math.max(20, Math.round(parseFloat(sb.nome.style.top) - sb.nome.offsetHeight - 3)) : Math.max(20, sb.testa - (ill() ? 16 : 6))) + "px", text: tb }));
+        if (R.larga && R.N > 6) { var bs = R.sopra.querySelector(".bjr-bolla"); bs.classList.add("sotto"); bs.style.top = Math.round(parseFloat(sb.nome.style.top) + 3) + "px"; }   // 🖥️ in 7-10 di fianco c'è il vicino: sta sotto il nome (sopra copriva la faccia)
         if (R.larga && R.N <= 6) { var bl = R.sopra.querySelector(".bjr-bolla"); bl.classList.add("lato"); bl.style.left = Math.round(sb.x + sb.w / 2 + 2) + "px"; bl.style.top = Math.round(sb.testa + sb.w * 0.4) + "px"; }   // 🖥️ di fianco al gettone: sopra il cartellino copriva la faccia
         scostaBolla();   // (illustrati: la nuvoletta sta SOPRA il cartellino del nome, mai sopra le lettere)
       }

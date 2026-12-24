@@ -7,3 +7,5 @@
 - **Passate alle facili** le cose di tutti i giorni: martello, candela, cerotto, scatola…
 - Due sinonimi tra le vietate (guscio e carapace) vanno bene: servono a chiudere la strada. Non è un difetto.
 - Prima e dopo: `D:/SG-ddv-verifica/taboo-prima.js` e `taboo-dopo.js`.
+
+- **24 dic 2026**: in alto «Squadra A · tu» si legge intera anche mentre c'è «Pronti?», fino ai telefoni larghi 320: meno bordo ai lati del riquadro, la scritta è grande come prima.

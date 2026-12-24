@@ -597,7 +597,7 @@
       var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
       return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); }).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); });
     }
-    function dueTemi(ch) { return ch.length === 2 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]); }   // (lo zombie per primo: è quello di partenza)
+    function dueTemi(ch) { return ch.length === 4 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]) && /La Scuderia/.test(ch[2]) && /I Naufraghi/.test(ch[3]); }   // (lo zombie per primo: è quello di partenza)
     async function alleRegole(w, nomi) {   // la tessera, «Su questo telefono», i nomi, «Avanti ▶»: le regole (crediti, round, tema)
       var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
       tess.click(); await W.dorme(400);
@@ -622,8 +622,8 @@
     var att = qa(P, ".cat-chip.attiva").map(function (c) { return c.textContent; }).join(" "); if (!/Zombie/.test(att)) no("di partenza non è scelto lo Zombie: «" + att + "»");
     var ga = P.__giochiAsta && P.__giochiAsta.asta; if (!ga) no("non trovo la registrazione dell'Asta sul telefono");
     var ri = ga.riassunto(IMPP); if (!/^🧟 Sopravvivenza Zombie · 15 crediti/.test(ri) || /Temi classici/.test(ri)) no("il riassunto con la regola vecchia della pizza: «" + ri + "»");
-    if (!/zombie/i.test(ga.descrizione) || !/colpo in banca/i.test(ga.descrizione) || /voteranno/.test(ga.descrizione)) no("la descrizione non parla dei due temi: «" + ga.descrizione + "»");
-    var reg = ga.regole.join(" "); if (/passerella|da 1 a 5 ⭐|Nel tema Sopravvivenza/.test(reg) || !/racconto/.test(reg) || !/Colpo in Banca/.test(reg) || !/Sopravvivenza Zombie/.test(reg)) no("le regole non parlano dei due temi col racconto");
+    if (!/zombie/i.test(ga.descrizione) || !/in banca/i.test(ga.descrizione) || !/Gran Premio/.test(ga.descrizione) || /voteranno/.test(ga.descrizione)) no("la descrizione non parla dei due temi: «" + ga.descrizione + "»");
+    var reg = ga.regole.join(" "); if (/passerella|da 1 a 5 ⭐|Nel tema Sopravvivenza/.test(reg) || !/racconto/.test(reg) || !/Colpo in Banca/.test(reg) || !/La Scuderia/.test(reg) || !/I Naufraghi/.test(reg) || !/Sopravvivenza Zombie/.test(reg)) no("le regole non parlano dei due temi col racconto");
     x.push("⚙️ con " + ch.join(" e ") + " (Zombie scelto); «" + ri.slice(0, 50) + "…»");
     for (var k = 0; k < 10 && !P.__t; k++) {
       await W.dorme(300); if (P.__t) break;
@@ -641,7 +641,7 @@
     await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra");
     var temiFoto = (vm(C).temi || []).map(function (t) { return t.id; }).join(",");
-    if (temiFoto !== "zombie,rapina") no("nella foto della stanza ci sono i temi: " + temiFoto);
+    if (temiFoto !== "zombie,rapina,scuderia,naufraghi") no("nella foto della stanza ci sono i temi: " + temiFoto);
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
     if (vm(C).temaId !== "zombie") no("online con la regola della pizza si gioca «" + vm(C).temaId + "»");
@@ -657,7 +657,7 @@
     K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
-    var chK = chipTemi(K); if (chK.length !== 3) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
+    var chK = chipTemi(K); if (chK.length !== 5) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
     var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
     senzaAnimazioni(B);
     await alleRegole(B, ["Bea", "Giulia"]);

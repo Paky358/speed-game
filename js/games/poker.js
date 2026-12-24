@@ -1910,7 +1910,7 @@
       // la nuvoletta con l'ultima mossa
       ".pk-nuv{position:absolute;left:50%;bottom:100%;margin-bottom:4px;transform:translate(-50%,4px) scale(.9);opacity:0;pointer-events:none;z-index:4;background:#fff;color:#111;border-radius:10px;padding:3px 7px;font-size:.68rem;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.45)}",
       ".pk-nuv small{display:block;font-size:.62rem;font-weight:700;font-style:italic;opacity:.8;max-width:130px;white-space:normal}",
-      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.pk-nuv{width:max-content}}",   // 🖥️ sul computer c'è posto: la battuta non va a capo a ogni parola
+      "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.pk-nuv{width:max-content}#app .pk-posto{width:max-content;min-width:76px;max-width:160px}#app .stretto .pk-posto{min-width:62px}#app .pk-dorsi.scoperte{max-width:76px}#app .pk-posto .pk-nome{max-width:none;padding:0 7px}}",   // 🖥️ sul computer c'è posto: la battuta non va a capo a ogni parola
       ".pk-nuv.passa{background:#d0ebff}.pk-nuv.chiama{background:#d3f9d8}.pk-nuv.punta{background:#ffe8cc}.pk-nuv.lascia{background:#dee2e6;color:#495057}.pk-nuv.cambia{background:#e5dbff}",
       ".pk-nuv.su{animation:pkNuv 1.8s ease-out forwards}.pk-nuv.su.lunga{animation-duration:2.8s}",
       "@keyframes pkNuv{0%{opacity:0;transform:translate(-50%,4px) scale(.9)}10%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-4px) scale(1)}}",
