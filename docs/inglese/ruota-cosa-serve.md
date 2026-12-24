@@ -23,9 +23,9 @@ Scritto il 24 dic 2026 leggendo `js/games/ruota.js`, senza cambiare niente. Le f
 
 ## Contenuti che mancano ancora
 - **Giochi veloci a tema**: a posto, ogni tema ha più di 150 frasi (Animals 167, Songs 183, Books 175, Holidays and Traditions 167).
-- **Gli altri giochi veloci** (`data/ruota-speciali.js`): 192 frasi della Ruota del tempo, 274 parole del GiraMondo e 274 cruciverba. Quelle della Ruota del tempo escono anche nelle manche normali: finché non sono in inglese vanno tolte, se no arrivano frasi italiane.
-- I **cruciverba** vanno rifatti da zero: gli incroci dipendono dalle lettere, tradurli non si può. Lo schema lo fa lo script che c'è già (`.agents/skills/prova-nel-browser/ruota-cruci/schemi.js`).
-- Il **GiraMondo** spiega parole straniere: vanno riscritte le spiegazioni, e tolte le parole inglesi (in inglese non sono più straniere) mettendo al loro posto qualche parola italiana.
+- **Gli altri giochi veloci**: pronti e spenti in `data/en/ruota-speciali.js` (Ruota del tempo 218, GiraMondo 260, cruciverba 321) e in `data/es/ruota-speciali.js` (215, 265, 323), nella stessa forma del file italiano. Vanno caricati insieme alle frasi della stessa lingua, al posto di quello italiano: le frasi della Ruota del tempo escono anche nelle manche normali.
+- I **cruciverba** hanno già lo schema (fatto con lo stesso calcolo di `schemi.js`, al massimo 12 x 9). In spagnolo negli incroci la lettera è la stessa anche nell'accento, e ci sono parole con la Ñ.
+- Il **GiraMondo** scrive nella categoria paese e parola (`Japan: TSUNDOKU`), anche con lettere straniere (Å, Ä, Ð, Ț): si vedono solo nella categoria, mai sul tabellone.
 
 ## Le scritte
 Tutte le scritte del gioco (tasti, avvisi, regole, frasi del conduttore) stanno dentro il file del gioco, in italiano, spesso attaccate a pezzi («… compra una vocale», «✓ Compro la A»). Vanno raccolte in un elenco per lingua. È il lavoro più grosso e tocca il codice. Attenzione a:
@@ -51,7 +51,7 @@ Scartati perché già presi: «Lucky Letters», «Spin and Solve» e «Phrase Wh
 
 # La Ruota Fortunata in spagnolo: cosa serve al gioco
 
-Scritto il 24 dic 2026, senza cambiare niente nel gioco. Le frasi (2.631) sono in `data/es/ruota-frasi.js`, spente: spagnolo comune a Spagna e America Latina. Vale tutto quello scritto sopra per l'inglese (scritte, migliaia, frasi di riserva, altri giochi veloci); qui solo quello che è diverso.
+Scritto il 24 dic 2026, senza cambiare niente nel gioco. Le frasi (2.631) sono in `data/es/ruota-frasi.js`, spente: spagnolo comune a Spagna e America Latina. Vale tutto quello scritto sopra per l'inglese (scritte, migliaia, frasi di riserva); qui solo quello che è diverso.
 
 | Cosa | Adesso | In spagnolo |
 |---|---|---|

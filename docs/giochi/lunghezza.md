@@ -12,3 +12,7 @@ Partite vere a ×1 guardate foto per foto a 412x915 e 360x640: in 4 a squadre co
 ## 24 dic 2026 · Scale e parole rilette una per una (lavoro della notte ordinato dal Cervello)
 - 706 scale e 909 parole lette e decise da aiutanti diversi, poi riviste da Claude: 64 scale tolte e 9 corrette (ne restano 642), 21 parole tolte e 1 corretta (ne restano 888). Elenco coi motivi in `D:/SG-rilettura/lunghezza/decisi/`.
 - Tolte, da non riscrivere: le scale che sono **un bivio senza via di mezzo** («In contanti / Con la carta»), quelle coi due lati che non sono davvero opposti e quelle che ripetono la stessa idea; le parole che sulla scala finiscono sempre nello stesso punto di un'altra.
+
+## 24 dic 2026 · Scale e parole in inglese e in spagnolo (dal Cervello): SPENTE
+- `data/en/lunghezza-scale.js` e `lunghezza-parole.js` (642 scale, 888 parole), `data/es/` gli stessi file (641 e 887): stessi temi e stessi tipi, nessuno li carica. Il tema «Italia e italiani» diventa «USA and Americans» e «Nuestra gente y costumbres». Scritte da un aiutante e rilette da un altro. Cose rifatte o lasciate fuori: `docs/inglese/` e `docs/spagnolo/gregge-onda-fuori.md`.
+- Da fare prima di accenderle: una partita di prova e un madrelingua per lingua.

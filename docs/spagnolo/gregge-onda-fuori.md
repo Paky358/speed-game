@@ -1,0 +1,492 @@
+# Tutti d'Accordo e Stessa Lunghezza d'Onda in spagnolo: quello che è rimasto fuori
+
+Fatto il 24 dic 2026, partendo dai contenuti online quel giorno. File spenti: `data/es/pecoranera-domande.js` (1067 domande), `data/es/lunghezza-scale.js` (641 scale), `data/es/lunghezza-parole.js` (887 parole). Dove la cosa italiana non funzionava, quasi sempre c'è un equivalente: 167 domande, 28 scale e 242 parole rifatte. Qui solo quelle senza un equivalente buono. Non provati nel gioco né letti da un madrelingua.
+
+## Tutti d'Accordo (30)
+
+- Una cosa che si trova in bagno: doppione di «Un oggetto del bagno»
+- Una cosa che si trova in una cassetta degli attrezzi: doppione di «Un attrezzo da bricolage»
+- Una frase che dicono tutti gli italiani: doppione di «Una frase da mamma»
+- Un cibo da mangiare in piedi: risposte sparpagliate
+- Un posto dove vanno le coppiette: doppione di «Un posto dove ci si apparta»
+- Un posto dove non si trova mai parcheggio: cambia parola da Paese a Paese (aparcar/estacionar)
+- Un canale televisivo: canali diversi da Paese a Paese
+- Una cosa che si fa a Ferragosto: solo italiana (Ferragosto)
+- Cosa si fa a Pasquetta?: solo italiana (Pasquetta)
+- Il colore di una macchina: cambia parola da Paese a Paese (coche/carro/auto)
+- Una cosa che si fa quando non si trova parcheggio: cambia parola da Paese a Paese (aparcar/estacionar)
+- Un dolce siciliano: risposte sparpagliate
+- Un dolce napoletano: risposte sparpagliate
+- Un dolce di Carnevale: doppione di «Un dolce di Natale» e dolci di Carnevale diversi per Paese
+- Un piatto messicano: doppione di «Un piatto tipico siciliano»
+- Una cosa che si mangia in autogrill: cambia parola da Paese a Paese (autogrill/gasolinera)
+- Un capitano della Nazionale: doppione dei calciatori famosi
+- Un programma della domenica pomeriggio: solo italiana (programmi della domenica)
+- Un telegiornale: telegiornali diversi da Paese a Paese
+- Un giudice di un talent show: giudici diversi da Paese a Paese
+- Un presentatore di Sanremo: solo italiana (Sanremo)
+- Un programma di Maria De Filippi: solo italiana (Maria De Filippi)
+- Una località di mare italiana: risposte sparpagliate
+- Una cosa che si fa in piscina: doppione di «Un'attività da fare al mare» (e piscina cambia nome da Paese a Paese)
+- Un posto dove si va a sciare: doppione di «Una località sciistica»
+- Una città di montagna: risposte sparpagliate
+- Una città del centro Italia: risposte sparpagliate
+- Una città famosa per un dolce: risposte sparpagliate
+- Una canzone triste: risposte sparpagliate
+- Una canzone dello Zecchino d'Oro: solo italiana (Zecchino d'Oro)
+
+## Lunghezza d'Onda, le scale (1)
+
+- Tipico del Nord / Tipico del Sud: doppione di «Da mangiare d'estate / Da mangiare d'inverno» e «Da mare / Da montagna»: caldo/freddo, «tierra caliente» è messicano
+
+## Lunghezza d'Onda, le parole (1)
+
+- Affari tuoi: quiz non diffuso in tutti i Paesi (in Messico poco noto), c'è già 695
+
+# Rifatte: al posto della cosa italiana, un equivalente
+
+## Tutti d'Accordo
+
+- Se dico Gian, voi dite… → Si digo Romeo, ustedes dicen…
+- Se dico Carnevale, voi dite… → Si digo Cupido, ustedes dicen…
+- Se dico Milano, voi dite… → Si digo Las Vegas, ustedes dicen…
+- Se dico Napoli, voi dite… → Si digo Sahara, ustedes dicen…
+- Se dico Sanremo, voi dite… → Si digo Hollywood, ustedes dicen…
+- Se dico aperitivo, voi dite… → Si digo Egipto, ustedes dicen…
+- Se dico Dante, voi dite… → Si digo Cervantes, ustedes dicen…
+- Se dico Ferragosto, voi dite… → Si digo Newton, ustedes dicen…
+- Se dico Befana, voi dite… → Si digo Reyes Magos, ustedes dicen…
+- Se dico Sicilia, voi dite… → Si digo Australia, ustedes dicen…
+- Pane e… → Blanco y…
+- Pasta e… → Sal y…
+- Pizza e… → Frutas y…
+- Latte e… → Café con…
+- Caffè e… → Churros con…
+- Prosciutto e… → Tic…
+- Mozzarella e… → Ping…
+- Fragole e… → Arriba y…
+- Burro e… → Día y…
+- Uova e… → Frío y…
+- Sole, mare e… → Salud, dinero y…
+- Rosso, giallo e… → Había una…
+- Aglio, olio e… → Luces, cámara y…
+- Una marca di jeans → Una marca de ropa famosa
+- Cosa si indossa a Carnevale? → ¿Qué se pone la gente en Halloween?
+- Il colore delle scarpe da ginnastica → El color más común de las camisetas
+- Un cognome molto italiano → Un apellido muy común en español
+- Se dico Giuseppe, voi dite… → Si digo Albert, ustedes dicen…
+- Una regione italiana → Un país de Europa
+- La regione più bella d'Italia → El país más grande del mundo
+- Dove si va a Ferragosto? → ¿Adónde va la gente a apostar dinero?
+- Un'isola italiana → Una isla del Caribe
+- Il mare più bello d'Italia → El océano más grande
+- La squadra di calcio più tifata d'Italia → El equipo de fútbol más famoso del mundo
+- Una canzone italiana famosa nel mondo → Una canción en español famosa en todo el mundo
+- Cosa si mangia a Pasqua? → ¿Qué animal trae los huevos de Pascua?
+- Cosa c'è nell'astuccio? → ¿Qué llevan los niños en el estuche escolar?
+- Una cosa che si perde sempre → Algo que siempre se acaba
+- Una cosa che si trova in frigo → Algo que se pone a enfriar
+- Una cosa che si trova nel portafoglio → Algo que se guarda junto con los billetes
+- Una cosa che si compra al bar → Algo que se pide en una cafetería
+- Se dico Alessandro, voi dite… → Si digo Frida, ustedes dicen…
+- Se dico Maria, voi dite… → Si digo Elvis, ustedes dicen…
+- Se dico Chiara, voi dite… → Si digo Salvador, ustedes dicen…
+- Se dico Gigi, voi dite… → Si digo Marilyn, ustedes dicen…
+- Se dico Giorgio, voi dite… → Si digo Lionel, ustedes dicen…
+- Se dico Peter, voi dite… → Si digo Indiana, ustedes dicen…
+- Se dico panino, voi dite… → Si digo queso, ustedes dicen…
+- Se dico benzina, voi dite… → Si digo pingüino, ustedes dicen…
+- Se dico ferie, voi dite… → Si digo jefe, ustedes dicen…
+- Se dico banana, voi dite… → Si digo miel, ustedes dicen…
+- Se dico tuffo, voi dite… → Si digo anzuelo, ustedes dicen…
+- Vino e… → Ida y…
+- Birra e… → Sano y…
+- Spaghetti e… → Tarde o…
+- Pomodoro e… → Más o…
+- Cappuccino e… → Damas y…
+- Patatine e… → Izquierda y…
+- Gelato e… → Todo o…
+- Topo e… → El gato y el…
+- Sole e… → Norte y…
+- Mare e… → Antes y…
+- Pioggia e… → Alto y…
+- Olio e… → Aceite y…
+- Tè e… → La Bella y la…
+- Tonno e… → Policías y…
+- Mele e… → Ojo por ojo, diente por…
+- Baci e… → Más vale tarde que…
+- Coccole e… → En las buenas y en las…
+- Chiavi e… → Contra viento y…
+- Pizza, birra e… → Reducir, reutilizar y…
+- Pane, salame e… → Uno, dos y…
+- Panna e… → De carne y…
+- Cioccolata calda e… → Ni fu ni…
+- Whisky e… → Padres e…
+- Sushi e… → Lápiz y…
+- Un posto dove ci si apparta → Donde se besan a escondidas las parejas
+- Una cosa che si succhia → Algo que se derrite en la boca
+- Una cosa che si tira su → Algo que te subes al vestirte
+- Il ripieno del cornetto → ¿Con qué se rellena una empanada?
+- Il miglior contorno → La mejor guarnición para la carne
+- Un gusto di patatine → Un sabor de chicle
+- Cosa c'è sotto il lavandino? → ¿Qué hay debajo de donde se lavan los platos?
+- Una parte del corpo che fa male dopo il calcetto → Una parte del cuerpo que duele después de jugar fútbol
+- Il colore della camicia da uomo → El color más común de una camisa de hombre
+- Se dico Francesco, voi dite… → Si digo Ricky, ustedes dicen…
+- Una città del nord → Un país de Asia
+- Una città del sud → Un país de África
+- Un paese esotico → Un país con forma de bota
+- Un lago italiano → Un lago con un monstruo famoso
+- Dove si fa il bagno? → ¿Dónde va la gente a darse un chapuzón?
+- Un calciatore italiano → Un futbolista brasileño
+- Un campione dello sport italiano → Un campeón olímpico famoso
+- Un talent show → Un programa para descubrir talentos
+- Una serie italiana → Una serie española
+- Una band italiana → Una banda de rock en español
+- Cosa succede in classe quando il prof esce? → ¿Qué hacen los alumnos cuando sale el profe?
+- Una figuraccia classica → Una metida de pata clásica
+- Una cosa che si monta → Algo que se arma siguiendo instrucciones
+- Una cosa che si infila → Algo que se enchufa
+- Una frase per attaccare bottone → Una frase para romper el hielo
+- Un piatto tipico romano → Un plato típico italiano
+- Un piatto tipico napoletano → Un plato típico español
+- Un piatto tipico siciliano → Un plato típico de México
+- Un piatto tipico milanese → Un plato típico de Japón
+- Un piatto tipico emiliano → Un plato típico de Argentina
+- Un tipo di risotto → Un plato con arroz
+- Un frutto con il nocciolo → Una fruta con un hueso grande dentro
+- Un gusto di succo di frutta → Una fruta que se exprime para beber
+- Un vino famoso → Un tipo de vino
+- Un gusto di granita → Un sabor de granizado
+- Una cosa che si mangia con il prosecco → Lo que se come mientras llega la comida
+- Una squadra di calcio straniera → Un equipo de fútbol español
+- Un derby famoso → Un clásico del fútbol
+- Una squadra di calcio del sud → Un equipo de fútbol inglés
+- Una squadra di calcio del nord → Un equipo de fútbol italiano
+- L'anno di un Mondiale vinto dall'Italia → El país que más Mundiales ha ganado
+- Un comico italiano → Un comediante muy famoso
+- Un film comico italiano → Una película de comedia
+- Un attore italiano → Un actor español famoso
+- Un'attrice italiana → Una actriz latina famosa
+- Un fumetto italiano → La niña más famosa de las tiras cómicas
+- Uno scrittore italiano → Un escritor muy famoso en español
+- Un personaggio dei Promessi sposi → Un personaje de Don Quijote
+- Un'isola del mondo → Una isla famosa por sus fiestas
+- Un posto famoso di Napoli → Un lugar famoso de Londres
+- Se dico Torino, voi dite… → Si digo Cuba, ustedes dicen…
+- Se dico Firenze, voi dite… → Si digo Holanda, ustedes dicen…
+- Se dico Bologna, voi dite… → Si digo Colombia, ustedes dicen…
+- Se dico Genova, voi dite… → Si digo Jamaica, ustedes dicen…
+- Se dico Palermo, voi dite… → Si digo Alaska, ustedes dicen…
+- Se dico Sardegna, voi dite… → Si digo Moscú, ustedes dicen…
+- Se dico Puglia, voi dite… → Si digo China, ustedes dicen…
+- Se dico Toscana, voi dite… → Si digo Pisa, ustedes dicen…
+- Una canzone di Vasco Rossi → Una canción de Queen
+- Una canzone di Lucio Battisti → Una canción de Michael Jackson
+- Una canzone napoletana → Una canción mexicana muy famosa
+- Una canzone famosa di Sanremo → Una canción de ABBA
+- Una canzone d'amore italiana → Un bolero famoso
+- Un cantautore italiano → Un cantante latino
+- Se dico Totti, voi dite… → Si digo Cristiano, ustedes dicen…
+- Se dico Juventus, voi dite… → Si digo Barça, ustedes dicen…
+- Se dico Inter, voi dite… → Si digo Manchester, ustedes dicen…
+- Se dico patente, voi dite… → Si digo examen, ustedes dicen…
+- Se dico rigore, voi dite… → Si digo gol, ustedes dicen…
+- Se dico Luca, voi dite… → Si digo Walt, ustedes dicen…
+- Se dico Anna, voi dite… → Si digo Will, ustedes dicen…
+- Se dico Paolo, voi dite… → Si digo Rafa, ustedes dicen…
+- Se dico Giulia, voi dite… → Si digo Freddie, ustedes dicen…
+- Se dico Lorenzo, voi dite… → Si digo Sherlock, ustedes dicen…
+- Se dico Elisa, voi dite… → Si digo Winnie, ustedes dicen…
+- Se dico Leonardo, voi dite… → Si digo Darth, ustedes dicen…
+- Se dico Valentino, voi dite… → Si digo Angelina, ustedes dicen…
+- Se dico Diego, voi dite… → Si digo Cristóbal, ustedes dicen…
+- Se dico Gardaland, voi dite… → Si digo Disneylandia, ustedes dicen…
+- Se dico pranzo, voi dite… → Si digo chef, ustedes dicen…
+- Riso e… → Zig…
+- Pollo e… → Poco a…
+- Polenta e… → Paso a…
+- Film e… → De vez en…
+- Spritz e… → Al pan, pan, y al vino…
+- Formaggio e… → Oro y…
+- Torta e… → En cuerpo y…
+- Rossetto e… → Cara a…
+- Jeans e… → Pros y…
+- Tuta e… → Ni más ni…
+- Scarpe e… → Cielo y…
+
+## Le scale
+
+- Parcheggio facile / Impossibile parcheggiare → Hay lugar de sobra / Está a reventar
+- Da sagra / Da ristorante elegante → De feria de pueblo / De restaurante elegante
+- Scarpetta vietata / Scarpetta obbligatoria → Se deja la salsa / Se limpia el plato con pan
+- Per niente italiano / Italianissimo → Nada típico nuestro / Muy típico nuestro
+- Famoso solo in Italia / Famoso nel mondo → Solo se conoce aquí / Famoso en todo el mundo
+- Da Natale / Da Ferragosto → Muy navideño / Muy playero
+- Figuraccia all'estero / Orgoglio all'estero → Nos da vergüenza ajena / Nos llena de orgullo
+- Meglio in Italia / Meglio all'estero → Mejor en nuestra tierra / Mejor en el extranjero
+- Italia di una volta / Italia di oggi → Muy de antes / Muy de hoy
+- Ogni italiano lo fa / Nessun italiano lo fa → Todos lo hacemos / Nadie lo hace
+- Parola italiana / Parola dialettale → Palabra de diccionario / Pura jerga
+- Gesto normale / Gesto da italiano vero → Reacción normal / Drama de telenovela
+- Cosa da Fantozzi / Cosa da James Bond → Muy de Mr. Bean / Muy de James Bond
+- Si dice in italiano / Si dice in inglese → Se dice en español / Se dice en inglés
+- Ferma tutta l'Italia / Passa quasi inosservato → Paraliza el país / Pasa sin que nadie lo note
+- Orrore per gli italiani / Piace agli italiani → Aquí causa horror / Aquí encanta
+- Colazione italiana / Colazione americana → Desayuno de casa / Desayuno de hotel
+- Ultimo a Sanremo / Vince Sanremo → Eliminado en La Voz / Ganador de La Voz
+- Da guardare coi popcorn / Da guardare coi fazzoletti → Para reírse a gusto / Para ver con pañuelos
+- Doppiato in italiano / In lingua originale → Mejor doblado / Mejor con subtítulos
+- Campione di simpatia / Campione di antipatia → Ídolo de la afición / Enemigo público
+- Da 4 in pagella / Da 10 in pagella → Nota para llorar / Nota perfecta
+- Testimone di nozze disastroso / Testimone di nozze ideale → Padrino de boda fatal / Padrino de boda ideal
+- Basta l'italiano / Serve il traduttore → Basta con el español / Hace falta traductor
+- Coi baffi: mai / Coi baffi: perfetto → Con bigote: horrible / Con bigote: perfecto
+- Mangia di tutto / Solo pasta in bianco → Come de todo / Solo arroz blanco
+- Da monovolume / Da cabriolet → De plan familiar / De plan aventurero
+- Addetto all'insalata / Capo della griglia → A cargo de la ensalada / Al mando de la parrilla
+
+## Le parole
+
+- Patatine fritte → Nuggets de pollo
+- Arancini → Empanadas
+- Cannoli → Flan
+- Pandoro → Turrón
+- Colomba → Huevo de Pascua
+- Trippa → Morcilla
+- Fegato alla veneziana → Hígado encebollado
+- Supplì → Croquetas
+- Piadina → Quesadillas
+- Brioche col gelato → Churros con chocolate
+- Carciofi → Espárragos
+- Pasta in bianco → Arroz blanco
+- Pasta e fagioli → Sopa de verduras
+- Tortellini in brodo → Sopa de pollo
+- Bistecca → Chuletas
+- Gorgonzola → Queso azul
+- Frittata → Omelette
+- Pane e burro → Pan con tomate
+- Toast → Sándwich de queso
+- Popcorn → Nachos
+- Babà → Tres leches
+- Sfogliatella → Milhojas
+- Cassata → Arroz con leche
+- Zucchine → Pepino
+- Peperonata → Ratatouille
+- Avocado → Guacamole
+- Pasta alla Norma → Macarrones con queso
+- Cacio e pepe → Fettuccine Alfredo
+- Amatriciana → Canelones
+- Tramezzino → Burrito
+- Pancake → Fondue
+- Pasta fredda → Ensalada César
+- Pizza fritta → Calzone
+- Zuppa inglese → Cheesecake
+- Torta di mele → Strudel de manzana
+- Panna montata → Merengue
+- Peperoncino → Jalapeños
+- 'Nduja → Salsa picante
+- Taralli → Pretzels
+- Merendina → Barritas de cereales
+- Cotechino → Chorizo
+- Mozzarella in carrozza → Queso fundido
+- Ciambellone → Brownie
+- Grappa → Tequila
+- Amaro → Whisky
+- Acqua del rubinetto → Agua mineral
+- Succo di frutta → Horchata
+- Latte di soia → Leche de almendras
+- Caffè d'orzo → Café con leche
+- Ginseng → Té matcha
+- Spremuta d'arancia → Limonada
+- Frullato → Smoothie
+- Chinotto → Ginger ale
+- Caffè corretto → Cuba libre
+- Gazzosa → Margarita
+- Torino → Guadalajara
+- Bologna → Buenos Aires
+- Palermo → Bogotá
+- Bari → Lima
+- Genova → Santiago de Chile
+- Verona → Sevilla
+- Matera → Machu Picchu
+- Cagliari → La Habana
+- Trieste → Montevideo
+- Lecce → Cartagena de Indias
+- Rimini → Cancún
+- Capri → Punta Cana
+- Portofino → Marbella
+- Cortina d'Ampezzo → Bariloche
+- Puglia → La Patagonia
+- Cinque Terre → Cataratas del Iguazú
+- Lago di Garda → La selva del Amazonas
+- Dolomiti → Los Andes
+- Gardaland → Universal Studios
+- Siena → Toledo
+- Assisi → Islas Galápagos
+- Taormina → Acapulco
+- Alberobello → Isla de Pascua
+- Positano → Miami
+- Lampedusa → Bora Bora
+- Autogrill → Área de descanso de la autopista
+- Terme → Aguas termales
+- Stabilimento balneare → Club de playa
+- Fiera → Centro de convenciones
+- Dante Alighieri → Miguel de Cervantes
+- Giuseppe Garibaldi → William Shakespeare
+- Cristoforo Colombo → Isaac Newton
+- Giuseppe Verdi → Beethoven
+- Totò → Cantinflas
+- Alberto Sordi → Will Smith
+- Sophia Loren → Marilyn Monroe
+- Roberto Benigni → Jim Carrey
+- Checco Zalone → Adam Sandler
+- Fiorello → Brad Pitt
+- Gerry Scotti → Salma Hayek
+- Maria De Filippi → Sofía Vergara
+- Carlo Conti → Antonio Banderas
+- Amadeus → Penélope Cruz
+- Paolo Bonolis → Jackie Chan
+- Mara Venier → Shakira
+- Alberto Angela → Walt Disney
+- Gianni Morandi → Juan Luis Guerra
+- Vasco Rossi → Joaquín Sabina
+- Jovanotti → Juanes
+- Mina → Gloria Estefan
+- Adriano Celentano → Julio Iglesias
+- Lucio Dalla → Luis Miguel
+- Raffaella Carrà → Celia Cruz
+- Måneskin → The Beatles
+- Al Bano → Enrique Iglesias
+- Zucchero → Chayanne
+- Renato Zero → Juan Gabriel
+- Ligabue → Ricky Martin
+- Francesco Totti → Andrés Iniesta
+- Alessandro Del Piero → Iker Casillas
+- Roberto Baggio → Ronaldinho
+- Diego Armando Maradona → Pelé
+- Valentino Rossi → Marc Márquez
+- Jannik Sinner → Rafa Nadal
+- Federica Pellegrini → Michael Phelps
+- Alberto Tomba → Fernando Alonso
+- Bebe Vio → Simone Biles
+- Gianmarco Tamberi → Usain Bolt
+- Sofia Goggia → Serena Williams
+- Gigi Buffon → Michael Jordan
+- Paolo Maldini → Carlos Alcaraz
+- Carlo Cracco → Gordon Ramsay
+- Bruno Barbieri → Jamie Oliver
+- Antonino Cannavacciuolo → Salvador Dalí
+- Benedetta Rossi → Frida Kahlo
+- Margherita Hack → Stephen Hawking
+- Rita Levi-Montalcini → Marie Curie
+- Zio Paperone → Tom y Jerry
+- La Befana → Los Reyes Magos
+- Homer Simpson → Mafalda
+- Lupin III → Indiana Jones
+- Geronimo Stilton → El Zorro
+- Zorro → Don Quijote
+- Pippi Calzelunghe → Garfield
+- Fantozzi → Mr. Bean
+- Diabolik → Snoopy
+- Moka → Cafetera
+- Ciabatte → Bata de casa
+- Infradito → Sandalias
+- Felpa → Gorra
+- Occhiali da sole → Protector solar
+- Bilancia → Reloj de arena
+- Barbecue → Parrilla
+- Camper → Trineo
+- Presepe → Luces de Navidad
+- Cannuccia → Palillos chinos
+- Calamita da frigo → Imán de recuerdo
+- Bomboniera → Recuerdo de boda
+- Salvadanaio → Cofre del tesoro
+- Telecomando → Timbre con cámara
+- Bimby → Robot de cocina
+- Tagliaerba → Máquina de coser
+- Coccinella → Libélula
+- Aperitivo → Salir a tomar algo
+- Parmigiano sul pesce → Ponerle queso al pescado
+- Spezzare gli spaghetti → Cortar la pasta con cuchillo
+- Collezionare francobolli → Coleccionar monedas
+- Guardare i cantieri → Mirar pasar a la gente
+- Andare a funghi → Observar pájaros
+- Fila alle poste → Fila en el banco
+- Lavare la macchina → Limpiar el baño
+- Cantare in macchina → Cantar durante un viaje
+- Un posto al sole → The Big Bang Theory
+- Don Matteo → Yo soy Betty, la fea
+- Il commissario Montalbano → La reina del sur
+- Gomorra → Narcos
+- Ritorno al futuro → Avatar
+- Nuovo Cinema Paradiso → Cinema Paradiso
+- La grande bellezza → Coco
+- Grease → El exorcista
+- Il diavolo veste Prada → La La Land
+- Notte prima degli esami → Élite
+- Benvenuti al Sud → Relatos salvajes
+- Mamma, ho perso l'aereo → Gremlins
+- Avengers → Jumanji
+- Cinepanettone → Películas de Navidad
+- Mare fuori → Rebelde
+- L'amica geniale → Dr. House
+- Il Gladiatore → Forrest Gump
+- Pretty Woman → Amélie
+- Ghostbusters → Up
+- Fast and Furious → Misión imposible
+- Festival di Sanremo → La Voz
+- Ciao Darwin → Programas de cámara oculta
+- La Ruota della Fortuna → Concursos de preguntas
+- Striscia la notizia → Monólogos de humor
+- Le Iene → Programas de reportajes
+- Uomini e donne → Programas de citas
+- Zelig → Programas de famosos
+- Pechino Express → Programas de viajes
+- Temptation Island → Realities de parejas
+- L'Eredità → Concursos de palabras
+- Reazione a catena → Infomerciales
+- Concertone del Primo Maggio → El show del Super Bowl
+- Tale e quale show → Concursos de imitadores
+- Domenica In → Programas matutinos
+- Techetechetè → Series antiguas
+- Il collegio → Realities de supervivencia
+- Bake Off Italia → Concursos de repostería
+- Superquark → Documentales de ciencia
+- Avanti un altro → Programas de entrevistas
+- Paperissima → Videos de caídas
+- Forum → Juicios en la tele
+- La prova del cuoco → Programas de recetas
+- Caduta libera → Concursos de obstáculos
+- Linea Verde → Programas de decoración
+- Idraulico → Carpintero
+- Commercialista → Banquero
+- Cameriere → Recepcionista de hotel
+- Bagnino → Instructor de buceo
+- Benzinaio → Bibliotecario
+- Edicolante → Florista
+- Pasquetta → Día de Reyes
+- Ferragosto → Baby shower
+- Esame di maturità → Examen final
+- Vacanze di agosto → Vacaciones de verano
+- Ponte del primo maggio → Fin de semana largo
+- Cena di classe → Reunión de exalumnos
+- Grigliata in campagna → Parrillada en el campo
+- Bocce → Gimnasia rítmica
+- Bowling → Lucha libre
+- Canoa → Remo
+- Salto con l'asta → Triatlón
+- Tombola → Bingo
+- Scopa → Solitario
+- Briscola → Canasta
+- Cluedo → Scrabble
+- Calcio balilla → Dominó
+- Corsa nei sacchi → Las sillas musicales
+- Fantacalcio → Fútbol fantasy
+- Gioco dell'oca → Serpientes y escaleras
+- Ruba bandiera → La búsqueda del tesoro
+- Burraco → Rummy
+- Pictionary → Dibujar y adivinar
+- Indovina chi? → Veo, veo
+- Tris → Laberinto
+- Sette e mezzo → Blackjack

@@ -1,0 +1,428 @@
+# Taboo e La Patata Bollente in spagnolo: quello che è rimasto fuori o cambiato
+
+Fatto il 24 dic 2026, partendo dai contenuti online quel giorno. File spenti: `data/es/taboo-carte.js` (1353 carte) e `data/es/patata-categorie.js` (484 categorie normali e 77 difficili). Le parole vietate sono state ripensate nella lingua, non tradotte. Non provati nel gioco né letti da un madrelingua.
+
+# Lasciate fuori
+
+## Taboo (0)
+
+- nessuna
+
+## La Patata Bollente (0)
+
+- nessuna
+
+# Cambiate: al posto di quella italiana un'altra
+
+## Taboo (352)
+
+- Patatine → Nachos
+- Torta → Flan
+- Popcorn → Churros
+- Crostata → Empanada
+- Banana → Mango
+- Fragola → Kiwi
+- Minestrone → Sopa
+- Pomodoro → Lechuga
+- Ananas → Coco
+- Patata → Maíz
+- Peperoncino → Canela
+- Brioche → Croqueta
+- Pancake → Yogur
+- Cotoletta → Taco
+- Bistecca → Chorizo
+- Salame → Salchicha
+- Succo di frutta → Limonada
+- Aranciata → Gelatina
+- Merenda → Postre
+- Pranzo → Banquete
+- Barbecue → Parrillada
+- Frittata → Paella
+- Panettone → Turrón
+- Colomba → Mazapán
+- Volpe → Ciervo
+- Armadio → Escritorio
+- Frigorifero → Microondas
+- Lavatrice → Radiador
+- Vasca da bagno → Persiana
+- Telecomando → Cortina
+- Coperta → Colchón
+- Lavastoviglie → Freidora
+- Termosifone → Calefacción
+- Comodino → Perchero
+- Gomma → Compás
+- Penna → Pincel
+- Astuccio → Plastilina
+- Interrogazione → Exposición
+- Compiti → Uniforme
+- Campanella → Colegio
+- Mappamondo → Mapamundi
+- Pagella → Diploma
+- Basket → Béisbol
+- Portiere → Delantero
+- Rigore → Trofeo
+- Piscina → Trampolín
+- Tuffo → Flotador
+- Skateboard → Marcador
+- Pallone → Raqueta
+- Tifoso → Capitán
+- Bocce → Judo
+- Idraulico → Cerrajero
+- Cameriere → Herrero
+- Autobus → Aduana
+- Metropolitana → Vagón
+- Rotonda → Peaje
+- Valigia → Equipaje
+- Tenda → Cabaña
+- Erba → Tronco
+- Conchiglia → Coral
+- Computer → Antena
+- Mouse → Enchufe
+- Cuffie → Pila
+- Lampadina → Interruptor
+- Cartone animato → Animación
+- Babbo Natale → Reyes Magos
+- Befana → Piñata
+- Maglietta → Blusa
+- Gonna → Vestido
+- Calzini → Gorra
+- Occhiali → Delantal
+- Giacca → Chaleco
+- Orecchini → Pulsera
+- Borsa → Corona
+- Ciabatte → Mocasines
+- Jeans → Bikini
+- Felpa → Capucha
+- Abito da sposa → Velo
+- Capelli → Trenza
+- Pancia → Ombligo
+- Automobile → Limusina
+- Ascensore → Grúa
+- Monopattino → Triciclo
+- Mongolfiera → Zepelín
+- Parcheggio → Retrovisor
+- Benzina → Motor
+- Nascondino → Paintball
+- Acchiapparella → Sombras chinescas
+- Puzzle → Cubo de Rubik
+- Aquilone → Bumerán
+- Biglie → Caleidoscopio
+- Memory → Ahorcado
+- Tiro alla fune → Monociclo
+- Altalena → Arenero
+- Scivolo → Montaña rusa
+- Giostra → Casa embrujada
+- Trottola → Slime
+- Gioco dell'oca → Twister
+- Bilancia → Cronómetro
+- Rossetto → Maquillaje
+- Cerotto → Venda
+- Accendino → Candelabro
+- Rasoio → Peine
+- Stufa → Hamaca
+- Cacciavite → Hacha
+- Frullatore → Exprimidor
+- Molletta → Hebilla
+- Francobollo → Buzón
+- Carbonara → Ceviche
+- Amatriciana → Mole
+- Pesto → Chimichurri
+- Risotto → Gazpacho
+- Arancino → Tamal
+- Cannolo → Alfajor
+- Bruschetta → Burrito
+- Parmigiano → Roquefort
+- Polenta → Puré
+- Tortellini → Canelones
+- Ragù → Salsa
+- Espresso → Cortado
+- Spritz → Sangría
+- Hot dog → Fajitas
+- Pancetta → Costillas
+- Frullato → Néctar
+- Pesca → Higo
+- Zucchina → Pepino
+- Peperone → Brócoli
+- Fagioli → Garbanzos
+- Gamberetto → Mejillón
+- Cioccolata calda → Horchata
+- Acqua frizzante → Tónica
+- Piadina → Quesadilla
+- Focaccia → Arepa
+- Grissini → Guacamole
+- Affitto → Contrato
+- Scontrino → Propina
+- Saldi → Descuento
+- Carta di credito → Cheque
+- Salvadanaio → Moneda
+- Portafoglio → Billete
+- Gratta e Vinci → Rifa
+- Tabaccheria → Juguetería
+- Condominio → Edificio
+- Bucato → Detergente
+- Coda → Sala de espera
+- Clacson → Freno
+- Autogrill → Resort
+- Benzinaio → Taller
+- Polizia → Juzgado
+- Carabiniere → Guardaespaldas
+- Vigile urbano → Vigilante
+- Ciuccio → Babero
+- Ninna nanna → Incubadora
+- Torre di Pisa → Torre Eiffel
+- Fontana di Trevi → Estatua de la Libertad
+- Vesuvio → Machu Picchu
+- Pompei → Atlántida
+- Etna → Everest
+- Dolomiti → Los Andes
+- Sardegna → Cuba
+- Sicilia → El Caribe
+- Milano → Madrid
+- Napoli → Buenos Aires
+- Firenze → Barcelona
+- Torino → Lima
+- Duomo di Milano → Sagrada Familia
+- Capri → Ibiza
+- Trullo → Iglú
+- Lago di Garda → Amazonas
+- Gardaland → Disneyland
+- Bandiera italiana → Bandera
+- Inno di Mameli → Himno nacional
+- Festa della Repubblica → Día de Muertos
+- Ferragosto → Semana Santa
+- Sanremo → Premios Grammy
+- Pasquetta → Nochebuena
+- Palio di Siena → San Fermín
+- Presepe → Villancico
+- Fuorigioco → Chilena
+- Scudetto → Liga
+- Derby → Clásico
+- Juventus → Real Madrid
+- Nazionale → Selección
+- Fantacalcio → Copa Libertadores
+- Curva → Tribuna
+- Allenamento → Calentamiento
+- Tapis roulant → Abdominales
+- Bungee jumping → Rafting
+- Bowling → Tiro con arco
+- Salto in alto → Triatlón
+- Giro d'Italia → Rally Dakar
+- Pit stop → Pole position
+- Powerbank → Algoritmo
+- Cloud → Servidor
+- Commercialista → Secretaria
+- Bagnino → Explorador
+- Hostess → Bibliotecario
+- Fruttivendolo → Apicultor
+- Gelataio → Zapatero
+- Pizzaiolo → Joyero
+- Sonno → Cansancio
+- Binocolo → Periscopio
+- Grande Fratello → CSI
+- Gossip → Farándula
+- Talent show → Audición
+- X Factor → La Voz
+- Tormentone → Reguetón
+- Dante Alighieri → Cervantes
+- Garibaldi → Simón Bolívar
+- Valentino Rossi → Rafael Nadal
+- Totti → Pelé
+- Jannik Sinner → Carlos Alcaraz
+- Vasco Rossi → Shakira
+- Laura Pausini → Gloria Estefan
+- Roberto Benigni → Antonio Banderas
+- Sophia Loren → Salma Hayek
+- In bocca al lupo → Cruzar los dedos
+- Acqua in bocca → Morderse la lengua
+- Avere le mani bucate → Tirar la casa por la ventana
+- Tagliare la corda → Salir volando
+- Essere al verde → Estar en la ruina
+- Non vedere l'ora → Contar los días
+- Fare orecchie da mercante → Hacerse el sordo
+- Cadere dalle nuvole → Quedarse de piedra
+- Essere in gamba → Ser un crack
+- Gatta da pelare → Hueso duro de roer
+- Carro davanti ai buoi → Tomar el pelo
+- Botte piena e moglie ubriaca → Buscarle tres pies al gato
+- Dolce far niente → Ocio
+- Campanilismo → Patriotismo
+- Menefreghismo → Indiferencia
+- Raccomandazione → Nepotismo
+- Chiacchiere da bar → Rumor
+- Mammone → Niño mimado
+- Compromesso → Acuerdo
+- Bluff → Trampa
+- Scaramanzia → Ritual
+- Grillo parlante → Genio de la lámpara
+- Binge watching → Zapping
+- Cotta → Enamoramiento
+- Single → Media naranja
+- Bomboniera → Ramo de novia
+- Confetti → Confeti
+- Spread → Devaluación
+- Piazza Affari → Bolsa de valores
+- Tredicesima → Indemnización
+- Partita IVA → Franquicia
+- Risorgimento → Independencia
+- Sbarco sulla Luna → Llegada a la Luna
+- Identikit → Cómplice
+- Divina Commedia → Don Quijote
+- I Promessi Sposi → Cien años de soledad
+- Affresco → Mural
+- Rebus → Jeroglífico
+- Settimana Enigmistica → Sopa de letras
+- Citofono → Mirilla
+- Zerbino → Bisagra
+- Gruccia → Cajón
+- Borsa dell'acqua calda → Ventosa
+- Vestaglia → Kimono
+- Cotton fioc → Gasa
+- Apribottiglie → Embudo
+- Pinzatrice → Carpeta
+- Annaffiatoio → Manguera
+- Tosaerba → Rastrillo
+- Fiammifero → Antorcha
+- Ritorno al futuro → Rocky
+- Jurassic Park → King Kong
+- Fantozzi → MacGyver
+- Totò → Cantinflas
+- Alberto Sordi → Mafalda
+- Federico Fellini → Almodóvar
+- La dolce vita → Toy Story
+- Montalbano → Narcos
+- Don Matteo → Betty la fea
+- Striscia la notizia → Los Picapiedra
+- Gabibbo → La Pantera Rosa
+- Zecchino d'Oro → Tom y Jerry
+- Carosello → Teletubbies
+- Lupin III → Doraemon
+- Holly e Benji → Naruto
+- L'Eredità → Bob Esponja
+- Affari tuoi → Got Talent
+- Ciao Darwin → Lucha libre
+- Ballando con le stelle → Scooby-Doo
+- Isola dei Famosi → Popeye
+- Uomini e Donne → Los Pitufos
+- Elon Musk → Walt Disney
+- Chiara Ferragni → Kim Kardashian
+- Fedez → Bad Bunny
+- Måneskin → Maná
+- Andrea Bocelli → Luis Miguel
+- Eros Ramazzotti → Ricky Martin
+- Jovanotti → Juanes
+- Adriano Celentano → Elton John
+- Mina → Thalía
+- Fiorello → Chayanne
+- Gerry Scotti → Enrique Iglesias
+- Maria De Filippi → Oprah Winfrey
+- Carlo Conti → Marc Anthony
+- Paolo Bonolis → Daddy Yankee
+- Giacomo Leopardi → Pablo Neruda
+- Giuseppe Verdi → Beethoven
+- Enzo Ferrari → Henry Ford
+- Federica Pellegrini → Michael Phelps
+- Alberto Tomba → Michael Schumacher
+- Marco Pantani → Muhammad Ali
+- Marcell Jacobs → Usain Bolt
+- Gianluigi Buffon → Iker Casillas
+- Fabio Cannavaro → Ronaldinho
+- Roberto Baggio → Zidane
+- Margherita Hack → Stephen Hawking
+- Rita Levi-Montalcini → Marie Curie
+- Guglielmo Marconi → Graham Bell
+- Alessandro Volta → Thomas Edison
+- Antonio Meucci → Gutenberg
+- Enrico Fermi → Isaac Newton
+- Papa Francesco → Moisés
+- Che Guevara → Frida Kahlo
+- Pausa caffè → Sobremesa
+- Settimana bianca → Temporada alta
+- Gita fuori porta → Escapada
+- Sagra → Desfile
+- Porchetta → Chicharrón
+- Mozzarella in carrozza → Fondue
+- Pastiera → Brownie
+- Babà → Buñuelo
+- Sfogliatella → Milhojas
+- Struffoli → Caramelo
+- Pandoro → Polvorón
+- Cassata → Arroz con leche
+- Granita → Merengue
+- Bagna cauda → Cuscús
+- Ossobuco → Enchiladas
+- Cacio e pepe → Ratatouille
+- Supplì → Brocheta
+- Burrata → Margarina
+- Limoncello → Tequila
+- Grappa → Ron
+- Amaro → Mezcal
+- Negroni → Mojito
+- Caffè corretto → Sidra
+- Fiat 500 → Jeep
+- Calcio balilla → Air hockey
+- Briscola → Póker
+- Totocalcio → Casino
+- Lotto → Ruleta
+- Smorfia → Numerología
+- Commedia dell'arte → Flamenco
+- Arlecchino → Tango
+- Pulcinella → Mariachi
+- Carnevale di Venezia → Oktoberfest
+
+## La Patata Bollente (55)
+
+- Città italiane → Ciudades donde se habla español
+- Regioni italiane → Regiones, estados o provincias de un país
+- Cose tipiche italiane → Cosas típicas del mundo hispano
+- Piatti tipici italiani → Platos típicos de España o Latinoamérica
+- Cose nel frigorifero → Alimentos que van refrigerados
+- Conduttori TV italiani → Presentadores de televisión
+- Attori e attrici italiani → Actores y actrices que hablan español
+- Cantanti italiani → Cantantes en español
+- Cantanti stranieri → Cantantes en inglés
+- Canzoni italiane famose → Canciones famosas en español
+- Personaggi famosi italiani → Famosos de España o Latinoamérica
+- Squadre di calcio straniere → Equipos de fútbol de Europa
+- Squadre di Serie A → Clubes de fútbol de Latinoamérica
+- Sportivi italiani → Deportistas de habla hispana
+- Marche italiane → Marcas de lujo
+- Malanni (tosse, mal di pancia…) → Males comunes (tos, dolor de muelas…)
+- Parole straniere usate in Italia → Palabras en inglés que usamos en español
+- Nomi che iniziano con la G → Nombres que empiezan con J
+- Cognomi italiani → Apellidos comunes en español
+- Parole che finiscono con -ONE → Palabras que terminan en -ÓN
+- Parole che finiscono con -INO → Palabras que terminan en -ILLO
+- Parole con la doppia Z → Palabras con doble R
+- Animali col guscio o la conchiglia → Animales con caparazón
+- Città italiane di mare → Ciudades con playa
+- Cose che si vedono a Roma → Cosas que se ven en Nueva York
+- Cose tipiche di Napoli → Cosas que hay en una isla tropical
+- Cose che si comprano all'autogrill → Cosas que venden en una estación de servicio
+- Primi piatti → Entradas o primeros platos
+- Secondi piatti → Platos principales
+- Cose che si fanno in piscina → Cosas que se hacen en el agua
+- Cose sul comodino → Cosas que dejas junto a la cama
+- Cose usa e getta → Cosas desechables
+- Mestieri dei sogni da bambino → Profesiones que sueñan tener los niños
+- Verbi che finiscono in -ARE → Verbos que terminan en -AR
+- Parole che iniziano con RI → Palabras que empiezan con RE
+- Parole che finiscono con -ETTA → Palabras que terminan en -ETA
+- Parole che finiscono con -ZIONE → Palabras que terminan en -DAD
+- Parole che finiscono con -ORE → Palabras que terminan en -OR
+- Parole che finiscono con -ATA → Palabras que terminan en -ADA
+- Parole con la doppia L → Palabras que llevan LL
+- Parole con la doppia T → Palabras que llevan CH
+- Cose che si fanno all'ultimo minuto → Cosas que se hacen a última hora
+- Laghi italiani → Lagos del mundo
+- Squadre di basket → Equipos de la NBA
+- Poeti italiani → Poetas famosos
+- Dialetti italiani → Palabras para decir que algo es muy bueno
+- Vincitori del Festival di Sanremo → Ganadores de un premio Grammy
+- Capoluoghi di regione → Países sin salida al mar
+- Targhe delle province (MI, NA…) → Siglas conocidas (ONU, FIFA…)
+- Vini italiani → Tipos de vino y de uva
+- Film comici italiani → Películas de comedia
+- Rapper e trapper italiani → Raperos y reguetoneros
+- Cantautori italiani → Cantantes o grupos de los años ochenta
+- Personaggi della storia d'Italia → Personajes de la historia de Latinoamérica
+- Parole latine usate in italiano → Palabras italianas que todos conocen

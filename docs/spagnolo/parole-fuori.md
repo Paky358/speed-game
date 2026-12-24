@@ -1,0 +1,719 @@
+# Parole in Codice e Una parola sola in spagnolo: le parole italiane rimaste fuori
+
+Fatto il 24 dic 2026. Al loro posto ci sono parole nuove, scelte per questa lingua.
+
+## Parole in Codice, Classico (376)
+
+- PESCA: nome diverso nei paesi
+- CALCIO: un significato solo
+- CODA: volgare in qualche paese
+- CUFFIA: nome diverso nei paesi
+- SCATOLA: doppione di CAJA
+- TACCO: doppione di TACO
+- BILANCIA: indizi deboli
+- BUSTO: parola rara o da specialisti
+- FUSO: un significato solo
+- POLVERE: volgare in qualche paese
+- PIUMINO: nome diverso nei paesi
+- CIABATTA: cambia nome secondo il paese
+- BASILICO: un significato solo
+- RIGORE: cambia nome secondo il paese
+- CANDELA: doppione di VELA
+- SVEGLIA: sconosciuta
+- FRIGO: nome diverso nei paesi
+- LAVATRICE: cambia nome secondo il paese
+- MENSOLA: indizi deboli
+- COMPUTER: nome diverso nei paesi
+- TASTIERA: doppione di TECLA
+- COLLA: volgare in qualche paese
+- SPAGO: un significato solo
+- MOKA: solo italiana
+- TEIERA: doppio senso volgare in qualche paese
+- BINOCOLO: indizi deboli
+- UOVO: volgare in qualche paese
+- BURRO: nome diverso nei paesi
+- TORTA: cambia nome secondo il paese
+- PANINO: nome diverso nei paesi
+- LASAGNA: un significato solo
+- PATATA: nome diverso nei paesi
+- BANANA: nome diverso nei paesi
+- FAGIOLO: nome diverso nei paesi
+- PISELLO: nome diverso nei paesi
+- SUCCO: nome diverso nei paesi
+- SPAGHETTI: indizi deboli
+- MOZZARELLA: un significato solo
+- SALAME: indizi deboli
+- SALSICCIA: doppio senso volgare in qualche paese
+- BISTECCA: nome diverso nei paesi
+- CANNOLO: solo italiana
+- TIRAMISÙ: solo italiana
+- PICCIONE: doppione di PALOMA
+- CRICETO: indizi deboli
+- COCCINELLA: volgare in qualche paese
+- IPPOPOTAMO: troppo lunga
+- FULMINE: doppione di RAYO
+- SCOGLIO: indizi deboli
+- SERRA: troppo lunga
+- FOGLIA: doppione di HOJA
+- FACCIA: indizi deboli
+- MURATORE: indizi deboli
+- IDRAULICO: nome diverso nei paesi
+- CAMERIERE: nome diverso nei paesi
+- NANO: può offendere
+- ALLENATORE: doppione di ENTRENADOR
+- VILLA: usata quasi solo in Spagna
+- SOFFITTA: usata quasi solo in Spagna
+- RISTORANTE: indizi deboli
+- BANCA: doppione di BANCO
+- NAPOLI: indizi deboli
+- FIRENZE: indizi deboli
+- TORINO: indizi deboli
+- VESUVIO: indizi deboli
+- ETNA: indizi deboli
+- SICILIA: indizi deboli
+- SARDEGNA: indizi deboli
+- CAPRI: solo italiana
+- SCI: indizi deboli
+- NUOTO: doppione di NATA
+- GARA: doppione di CARRERA
+- TUFFO: indizi deboli
+- MAZZA: indizi deboli
+- BIRILLO: indizi deboli
+- AQUILONE: doppione di COMETA
+- TROTTOLA: nome diverso nei paesi
+- REGISTA: un significato solo
+- GIACCA: volgare in qualche paese
+- CALZINO: nome diverso nei paesi
+- TUTA: nome diverso nei paesi
+- CERNIERA: doppione di CREMA
+- AUTOBUS: nome diverso nei paesi
+- ELICOTTERO: troppo lunga
+- RIMORCHIO: un significato solo
+- GOMMONE: indizi deboli
+- COMPLEANNO: troppo lunga
+- PACE: troppo astratta
+- SCHERZO: troppo astratta
+- PIUMA: doppione di PLUMA
+- SCALPELLO: parola rara o da specialisti
+- FIAMMIFERO: nome diverso nei paesi
+- ACCENDINO: nome diverso nei paesi
+- CITOFONO: un significato solo
+- CANCELLO: indizi deboli
+- TAMBURELLO: indizi deboli
+- DIZIONARIO: un significato solo
+- ZAFFERANO: un significato solo
+- LIQUIRIZIA: usata quasi solo in Spagna
+- ROSMARINO: un significato solo
+- SALVIA: un significato solo
+- DAINO: un significato solo
+- GAMBERO: nome diverso nei paesi
+- GECO: nome diverso nei paesi
+- PAVONE: due parole
+- PIOVRA: doppione di PULPO
+- SEPPIA: poco usata in vari paesi
+- VONGOLA: volgare in qualche paese
+- CORNACCHIA: doppione di CUERVO
+- ISTRICE: doppione di ERIZO
+- BRADIPO: nome diverso nei paesi
+- CAMOSCIO: un significato solo
+- BUFERA: poco usata in vari paesi
+- CONCHIGLIA: volgare in qualche paese
+- GHIANDA: poco usata in vari paesi
+- PIGNA: doppione di PIÑA
+- ORBITA: doppione di ÓRBITA
+- BIDONE: poco usata in vari paesi
+- BOLLITORE: nome diverso nei paesi
+- BORRACCIA: troppo lunga
+- CAVATAPPI: troppo lunga
+- CLESSIDRA: un significato solo
+- COPERCHIO: doppione di TAPA
+- DETERSIVO: un significato solo
+- FIASCO: un significato solo
+- FIONDA: nome diverso nei paesi
+- GANCIO: doppione di GANCHO
+- LAVELLO: cambia nome secondo il paese
+- LUCCHETTO: doppione di CANDADO
+- MANICO: doppione di MANGO
+- MESTOLO: indizi deboli
+- PANCHINA: usata quasi solo in Spagna
+- PUZZLE: usata quasi solo in Spagna
+- RASOIO: cambia nome secondo il paese
+- RUBINETTO: doppio senso volgare in qualche paese
+- SIRINGA: un significato solo
+- STECCA: doppione di TACO
+- TAGLIERE: un significato solo
+- TAPPARELLA: doppione di PERSIANA
+- ZERBINO: volgare in qualche paese
+- CUCCIA: indizi deboli
+- MOLLETTA: doppione di PINZA
+- SCOTCH: usata quasi solo in Spagna
+- POSTER: un significato solo
+- BABÀ: solo italiana
+- BRIOCHE: nome diverso nei paesi
+- BRUSCHETTA: solo italiana
+- CALZONE: solo italiana
+- CAPPUCCINO: un significato solo
+- CETRIOLO: doppio senso volgare in qualche paese
+- COTOLETTA: un significato solo
+- FINOCCHIO: volgare in qualche paese
+- GNOCCHI: un significato solo
+- GORGONZOLA: solo italiana
+- GRISSINO: sconosciuta
+- HAMBURGER: un significato solo
+- MERENDA: poco usata in vari paesi
+- MIRTILLO: nome diverso nei paesi
+- ORIGANO: un significato solo
+- PANNA: cambia nome secondo il paese
+- PARMIGIANO: solo italiana
+- PESTO: un significato solo
+- PIADINA: solo italiana
+- POLENTA: solo italiana
+- POPCORN: nome diverso nei paesi
+- RAVIOLI: un significato solo
+- RICOTTA: solo italiana
+- SPIEDINO: indizi deboli
+- TARALLO: solo italiana
+- TRAMEZZINO: nome diverso nei paesi
+- MANGO: doppione di MANGO
+- ARACHIDE: nome diverso nei paesi
+- PREZZEMOLO: un significato solo
+- TOAST: nome diverso nei paesi
+- CONFETTO: usata quasi solo in Spagna
+- CIAMBELLA: usata quasi solo in Spagna
+- PANNOCCHIA: indizi deboli
+- SORBETTO: poco usata in vari paesi
+- MINESTRONE: un significato solo
+- PATATINE: nome diverso nei paesi
+- AVOCADO: nome diverso nei paesi
+- FICO: doppio senso volgare in qualche paese
+- ALBICOCCA: nome diverso nei paesi
+- ZUCCHINA: nome diverso nei paesi
+- BAGNINO: cambia nome secondo il paese
+- CORRIERE: doppione di CORREO
+- GIOCOLIERE: troppo astratta
+- VIGILE: nome diverso nei paesi
+- FRATE: indizi deboli
+- PRETE: doppione di CURA
+- FIDANZATO: doppione di NOVIA
+- BADANTE: un significato solo
+- GRIFONE: doppione di GRIFO
+- ARENA: doppione di ARENA
+- BALESTRA: parola rara o da specialisti
+- ELMO: parola rara o da specialisti
+- MOUSE: doppione di RATÓN
+- ALGORITMO: indizi deboli
+- CANILE: indizi deboli
+- MANEGGIO: volgare in qualche paese
+- MINIERA: doppione di MINA
+- REGGIA: doppione di PALACIO
+- ROTONDA: cambia nome secondo il paese
+- TERME: parola rara o da specialisti
+- TRINCEA: indizi deboli
+- UNIVERSITÀ: troppo lunga
+- VIGNA: doppione di VIÑA
+- BOTTEGA: doppione di TIENDA
+- MOLO: doppione di MUELLE
+- MUNICIPIO: troppo lunga
+- TRATTORIA: usata quasi solo in Spagna
+- TOMBINO: troppo lunga
+- LAMPIONE: doppione di FARO
+- VICOLO: doppione di CALLE
+- TUNNEL: doppione di TÚNEL
+- ORATORIO: un significato solo
+- BOLOGNA: indizi deboli
+- CINA: doppione di CHINA
+- ISLANDA: doppione di ISLA
+- PALERMO: indizi deboli
+- TOSCANA: indizi deboli
+- VERONA: indizi deboli
+- GENOVA: indizi deboli
+- BRINDISI: solo italiana
+- DILIGENZA: parola rara o da specialisti
+- PATENTE: un significato solo
+- MOTORINO: doppione di MOTOR
+- PEDALÒ: un significato solo
+- SEGGIOVIA: sconosciuta
+- CABRIO: troppo lunga
+- BOCCE: usata quasi solo in Spagna
+- PALLONE: doppione di BALÓN
+- PARTITA: doppione di PARTIDA
+- PEDINA: doppione di FICHA
+- MONOPOLI: indizi deboli
+- NASCONDINO: indizi deboli
+- FUORIGIOCO: indizi deboli
+- SCUDETTO: solo italiana
+- RING: troppo lunga
+- JUDO: poco usata in vari paesi
+- SKATEBOARD: nome diverso nei paesi
+- BOWLING: poco usata in vari paesi
+- MEMORY: doppione di MEMORIA
+- POLPACCIO: un significato solo
+- POLLICE: doppione di PULGA
+- CANOTTIERA: nome diverso nei paesi
+- FELPA: nome diverso nei paesi
+- FIOCCO: doppione di LAZO
+- JEANS: nome diverso nei paesi
+- MUTANDE: nome diverso nei paesi
+- PELLICCIA: parola rara o da specialisti
+- GUINZAGLIO: doppione di CORREA
+- PAPILLON: cambia nome secondo il paese
+- GIRADISCHI: indizi deboli
+- STRUMENTO: indizi deboli
+- TARANTELLA: solo italiana
+- QUINTA: indizi deboli
+- MURALE: doppione di MURALLA
+- DESTINO: troppo astratta
+- ENIGMA: troppo astratta
+- FANTASIA: troppo astratta
+- GUERRA: troppo astratta
+- IDEA: troppo astratta
+- LIBERTÀ: indizi deboli
+- RICORDO: troppo astratta
+- SFIDA: troppo astratta
+- SILENZIO: troppo astratta
+- SORPRESA: troppo astratta
+- VERITÀ: indizi deboli
+- VACANZA: indizi deboli
+- COMPITO: usata quasi solo in Spagna
+- LAUREA: un significato solo
+- TASSA: troppo astratta
+- PRANZO: nome diverso nei paesi
+- GITA: indizi deboli
+- FERRAGOSTO: solo italiana
+- BEFANA: solo italiana
+- PRESEPE: usata quasi solo in Spagna
+- SCONTRINO: nome diverso nei paesi
+- INGORGO: cambia nome secondo il paese
+- RITARDO: indizi deboli
+- RISPOSTA: indizi deboli
+- DOMANDA: indizi deboli
+- PALLA: doppione di BALÓN
+- CROSTA: indizi deboli
+- PISTA: doppione di PISTA
+- VIA: doppione di VÍA
+- UNO: nome di gioco o persona
+- ASSO: troppo corta
+- TESSERA: doppione di CARNÉ
+- PEZZO: doppione di PIEZA
+- TRACCIA: doppione di PISTA
+- CORRENTE: doppione di CORRIENTE
+- FIAMMA: doppione di LLAMA
+- CUPOLA: doppione di CÚPULA
+- CROCE: doppione di CRUZ
+- SCUDO: doppione di ESCUDO
+- LANCIA: doppione di LANZA
+- FANTE: doppione di SOTA
+- ALFIERE: doppione di ALFIL
+- BANDA: doppione di BANDA
+- CARICA: doppione di CARGO
+- SITO: indizi deboli
+- RAPA: volgare in qualche paese
+- SUGO: nome diverso nei paesi
+- STANZA: doppione di CUARTO
+- BECCO: volgare in qualche paese
+- MONTONE: indizi deboli
+- TARLO: parola rara o da specialisti
+- PAPERA: doppione di PATO
+- LEVA: doppione di PALANCA
+- CAPPA: doppione di CAMPANA
+- BENDA: doppione di VENDA
+- CIMA: doppione di CUMBRE
+- CILINDRO: usata quasi solo in Spagna
+- ARIETE: parola rara o da specialisti
+- CARDINALE: doppione di CARDENAL
+- POMPA: doppione di BOMBA
+- MULINELLO: indizi deboli
+- ESCA: indizi deboli
+- CORNO: doppione di CUERNO
+- PRIMO: doppione di PRIMO
+- CAPITALE: doppione di CAPITAL
+- POTENZA: troppo astratta
+- SALUTE: indizi deboli
+- SCATTO: un significato solo
+- TIRO: doppione di TIRO
+- CIALDA: poco usata in vari paesi
+- FRUSTA: doppione di LÁTIGO
+- TRECCIA: doppione di TRENZA
+- SELLA: indizi deboli
+- CORTINA: doppione di CORTINA
+- BARI: solo italiana
+- COMO: solo italiana
+- PARMA: solo italiana
+- BUFALA: nome diverso nei paesi
+- MITRA: parola rara o da specialisti
+- COLONNA: doppione di COLUMNA
+- TRAVERSA: parola rara o da specialisti
+- AUTOGOL: un significato solo
+- NAZIONALE: indizi deboli
+- SPADA: doppione di ESPADA
+- SLALOM: parola rara o da specialisti
+- META: doppione di META
+- MISCHIA: parola rara o da specialisti
+- PALIO: solo italiana
+- MANUBRIO: indizi deboli
+- TRASFERTA: indizi deboli
+- RITIRO: troppo astratta
+- BOMBER: nome diverso nei paesi
+- LIBERO: troppo astratta
+- GRIGLIA: doppione di PARRILLA
+- OSCAR: nome di gioco o persona
+- SPOILER: indizi deboli
+- PROVINO: un significato solo
+- SIGLA: troppo astratta
+- PELLICOLA: doppione di PELÍCULA
+- MERCOLEDÌ: indizi deboli
+- MONTAGGIO: indizi deboli
+- LOTTO: un significato solo
+- COMPARE: poco usata in vari paesi
+- MARSUPIO: traduzione dall'italiano, non naturale
+- SCHEDA: doppione di FICHA
+- GETTONE: doppione di FICHA
+- FIGURINA: nome diverso nei paesi
+- ADESIVO: nome diverso nei paesi
+- GRANATA: doppione di GRANADA
+- SOMBRERO: doppione di SOMBRERO
+- RECUPERO: un significato solo
+- MEDIA: troppo astratta
+- MODULO: troppo astratta
+- FORMAZIONE: indizi deboli
+- RILANCIO: indizi deboli
+- FENOMENO: indizi deboli
+- MARCATORE: cambia nome secondo il paese
+- SCHEMA: troppo astratta
+
+## Parole in Codice, Serata (177)
+
+- FLIRT: usata quasi solo in Spagna
+- DEDICA: troppo lunga
+- MOCCOLO: solo italiana
+- CASANOVA: nome di persona o marca
+- PLAYBOY: nome di persona o marca
+- TOYBOY: sconosciuta
+- MARPIONE: parola rara o vecchia
+- PROVOLONE: solo italiana
+- CIVETTA: doppione di COQUETA
+- PAPPAGALLO: solo italiana
+- FARFALLONE: solo italiana
+- MALIZIA: parola rara o vecchia
+- BRIVIDO: indizi deboli
+- COLPO: doppione di FLECHAZO
+- TINDER: indizi deboli
+- SWIPE: sconosciuta
+- MESSAGGINO: doppione di MENSAJE
+- PESCA: nome diverso nei paesi
+- SPUNTA: indizi deboli
+- BOXER: un significato solo
+- PERIZOMA: nome diverso nei paesi
+- SPACCO: un significato solo
+- CERNIERA: doppione di CREMA
+- TARTARUGA: un significato solo
+- FUSTO: nome diverso nei paesi
+- PIUMA: indizi deboli
+- FEROMONI: parola rara o vecchia
+- PANNA: cambia nome secondo il paese
+- BANANA: volgare in qualche paese
+- CETRIOLO: doppio senso troppo volgare
+- PROSECCO: solo italiana
+- PRIVÉ: indizi deboli
+- CUBISTA: parola rara o vecchia
+- CELIBATO: doppione di DESPEDIDA
+- NOTTATA: usata solo in alcuni paesi
+- DOPOSOLE: un significato solo
+- SPOSA: doppione di NOVIO
+- AUTO: nome diverso nei paesi
+- SEDILE: indizi deboli
+- FINESTRINI: indizi deboli
+- SPRITZ: solo italiana
+- RIMORCHIO: doppione di LIGUE
+- SOLLETICO: troppo lunga
+- SCAPOLO: doppione di SOLTERO
+- PALO: indizi deboli
+- LAPDANCE: due parole
+- LECCALECCA: nome diverso nei paesi
+- GHIACCIOLO: nome diverso nei paesi
+- GEISHA: poco elegante
+- ODALISCA: sconosciuta
+- HAREM: poco elegante
+- SULTANO: poco elegante
+- IDRAULICO: nome diverso nei paesi
+- ISTRUTTORE: nome diverso nei paesi
+- NEO: doppione di LUNA
+- NETFLIX: nome di persona o marca
+- DIRECT: sconosciuta
+- CANNUCCIA: nome diverso nei paesi
+- SEGA: volgare in qualche paese
+- SBANDATA: doppione di FLECHAZO
+- PIEDINO: due parole
+- VALENTINO: nome di persona o marca
+- ELISIR: parola rara o vecchia
+- MANIGLIE: indizi deboli
+- MOGLIE: doppione di ESPOSAS
+- NOTIFICA: indizi deboli
+- CHIAMATA: doppione di LLAMA
+- PETTEGOLO: nome diverso nei paesi
+- INCIUCIO: doppione di CHISME
+- ADDIO: indizi deboli
+- NOSTALGIA: troppo astratta
+- ILLUSIONE: troppo astratta
+- DELUSIONE: usata quasi solo in Spagna
+- CALICE: un significato solo
+- SIMPATIA: indizi deboli
+- CARISMA: troppo astratta
+- CONVIVENZA: indizi deboli
+- BOMBONIERA: indizi deboli
+- ATTESA: troppo astratta
+- RIPICCA: doppione di VENGANZA
+- OFFESA: indizi deboli
+- RANCORE: troppo astratta
+- MENZOGNA: doppione di MENTIRA
+- APPROCCIO: indizi deboli
+- AUGURI: indizi deboli
+- FIDUCIA: troppo astratta
+- TORMENTONE: indizi deboli
+- GLITTER: usata quasi solo in Spagna
+- LIDO: nome diverso nei paesi
+- LOCALE: usata solo in alcuni paesi
+- SERATA: doppione di VELA
+- AMARO: indizi deboli
+- MEZZANOTTE: nome diverso nei paesi
+- GAZEBO: sconosciuta
+- FLUTE: sconosciuta
+- ABATJOUR: doppione di LÁMPARA
+- MERLETTO: doppione di ENCAJE
+- SGABUZZINO: nome diverso nei paesi
+- AZZARDO: troppo astratta
+- LISCIO: solo italiana
+- SMANCERIE: parola rara o vecchia
+- CRONOLOGIA: un significato solo
+- FICCANASO: nome diverso nei paesi
+- SBRONZA: doppione di BORRACHERA
+- GAFFE: indizi deboli
+- TIMIDEZZA: troppo astratta
+- IMBARAZZO: doppione di RUBOR
+- STRAPPO: indizi deboli
+- BRILLO: sconosciuta
+- FUOCHI: indizi deboli
+- ORGOGLIO: troppo astratta
+- FASCINO: doppione di ENCANTO
+- RIMORSO: indizi deboli
+- BOLLENTE: indizi deboli
+- SUSSULTO: un significato solo
+- AGGANCIO: indizi deboli
+- ALLEANZA: doppione di ALIANZA
+- BALERA: solo italiana
+- BELLEZZA: troppo astratta
+- CORAGGIO: troppo astratta
+- CORTEO: parola rara o vecchia
+- DEBOLEZZA: troppo astratta
+- ECCESSO: troppo astratta
+- ELEGANZA: troppo astratta
+- EMOZIONE: troppo astratta
+- FESTINO: usata quasi solo in Spagna
+- FINTA: troppo astratta
+- FRIZZANTE: indizi deboli
+- GRINTA: indizi deboli
+- GUSTO: troppo astratta
+- INTESA: doppione di QUÍMICA
+- INTIMO: un significato solo
+- ISTINTO: troppo astratta
+- NOTTURNO: indizi deboli
+- PALPITO: doppione di LATIDO
+- PUDORE: troppo astratta
+- RICHIAMO: indizi deboli
+- RISCHIO: troppo astratta
+- SEDUTTORE: doppione di SEDUCCIÓN
+- TREGUA: troppo astratta
+- SCAPPATA: doppione di ESCAPADA
+- SPUMANTE: usata quasi solo in Spagna
+- SCALETTA: un significato solo
+- BEFFA: troppo astratta
+- BUIO: troppo astratta
+- DELIRIO: troppo astratta
+- DISPETTO: un significato solo
+- EBBREZZA: indizi deboli
+- ESTASI: indizi deboli
+- FRENESIA: parola rara o vecchia
+- IRONIA: indizi deboli
+- LUME: parola rara o vecchia
+- MARACHELLA: parola rara o vecchia
+- SOTTANA: sconosciuta
+- STUPORE: troppo astratta
+- VORTICE: indizi deboli
+- BAGLIORE: troppo astratta
+- DIVIETO: troppo astratta
+- SBALLO: usata quasi solo in Spagna
+- TRAMA: un significato solo
+- BACIAMANO: parola rara o vecchia
+- CONFETTI: indizi deboli
+- SOMMELIER: usata quasi solo in Spagna
+- APERICENA: solo italiana
+- CANOTTA: nome diverso nei paesi
+- SLIP: nome diverso nei paesi
+- SFORTUNA: usata quasi solo in Spagna
+- NOTTAMBULO: parola rara o vecchia
+- DIGESTIVO: indizi deboli
+- SUONERIA: doppione di TIMBRE
+- CROSTINO: indizi deboli
+- TEPORE: indizi deboli
+- SDRAIO: nome diverso nei paesi
+- MUTANDINA: nome diverso nei paesi
+- ZEPPA: indizi deboli
+- ARACHIDI: nome diverso nei paesi
+- MAGNUM: un significato solo
+
+## Una parola sola, Facile (60)
+
+- PANINO: nome diverso nei paesi
+- TORTA: nome diverso nei paesi
+- POPCORN: nome diverso nei paesi
+- BANANA: nome diverso nei paesi
+- FRAGOLA: nome diverso nei paesi
+- ANGURIA: nome diverso nei paesi
+- UOVO: volgare in qualche paese
+- POMODORO: nome diverso nei paesi
+- PATATA: nome diverso nei paesi
+- CORNETTO: nome diverso nei paesi
+- SPAGHETTI: nome diverso nei paesi
+- MOZZARELLA: si direbbe queso
+- FRITTATA: nome diverso nei paesi
+- PATATINE: nome diverso nei paesi
+- CARAMELLA: nome diverso nei paesi
+- ANANAS: nome diverso nei paesi
+- PESCE: doppione di un sinonimo
+- MAIALE: nome diverso nei paesi
+- GALLINA: si confonde con pollo
+- ZANZARA: nome diverso nei paesi
+- DIVANO: doppione di un sinonimo
+- ARMADIO: nome diverso nei paesi
+- FRIGORIFERO: nome diverso nei paesi
+- DOCCIA: nome diverso nei paesi
+- TELECOMANDO: nome diverso nei paesi
+- COPERTA: nome diverso nei paesi
+- TETTO: nome diverso nei paesi
+- TELEVISIONE: si direbbe tele
+- LAVATRICE: nome diverso nei paesi
+- GOMMA: nome diverso nei paesi
+- PENNA: nome diverso nei paesi
+- ZAINO: nome diverso nei paesi
+- LAVAGNA: nome diverso nei paesi
+- COLLA: nome diverso nei paesi
+- MAESTRA: doppione di un sinonimo
+- COMPITI: nome diverso nei paesi
+- PUZZLE: nome diverso nei paesi
+- ALTALENA: nome diverso nei paesi
+- SCIVOLO: nome diverso nei paesi
+- AQUILONE: nome diverso nei paesi
+- PALLONCINO: nome diverso nei paesi
+- NASCONDINO: nome diverso nei paesi
+- PALLONE: nome diverso nei paesi
+- PISCINA: nome diverso nei paesi
+- PORTIERE: nome diverso nei paesi
+- MEDICO: doppione di un sinonimo
+- CUOCO: doppione di un sinonimo
+- CONTADINO: doppione di un sinonimo
+- SCUOLA: doppione di un sinonimo
+- ERBA: nome diverso nei paesi
+- CONCHIGLIA: volgare in qualche paese
+- MACCHINA: nome diverso nei paesi
+- AUTOBUS: nome diverso nei paesi
+- CAMION: nome diverso nei paesi
+- BARCA: doppione di un sinonimo
+- OCCHIALI: nome diverso nei paesi
+- GIACCA: volgare in qualche paese
+- MAGLIETTA: nome diverso nei paesi
+- CALZINI: nome diverso nei paesi
+- CAPELLI: doppione di un sinonimo
+
+## Una parola sola, Media (62)
+
+- VESUVIO: solo italiana
+- PARCHEGGIO: nome diverso nei paesi
+- ROTONDA: nome diverso nei paesi
+- EDICOLA: nome diverso nei paesi
+- PASTICCERIA: si confonde con panadería
+- ALIENO: troppo lunga
+- NANO: può offendere
+- BEFANA: solo italiana
+- BAGNINO: nome diverso nei paesi
+- IDRAULICO: nome diverso nei paesi
+- CAMERIERE: nome diverso nei paesi
+- BARISTA: nome diverso nei paesi
+- GIARDINIERE: doppione di JARDÍN
+- PIZZAIOLO: indizi deboli
+- TIFOSO: nome diverso nei paesi
+- CALCIATORE: doppione di FÚTBOL
+- REGISTA: indizi deboli
+- BALLERINA: doppione di BAILAR
+- PROFESSORE: si confonde con maestro
+- SINDACO: nome diverso nei paesi
+- FUNGO: nome diverso nei paesi
+- CLESSIDRA: due parole
+- BINOCOLO: nome diverso nei paesi
+- VALIGIA: nome diverso nei paesi
+- TENDA: nome diverso nei paesi
+- TAPPO: nome diverso nei paesi
+- CUFFIE: nome diverso nei paesi
+- SALVADANAIO: nome diverso nei paesi
+- PORTAFOGLIO: nome diverso nei paesi
+- CERNIERA: nome diverso nei paesi
+- ACCENDINO: nome diverso nei paesi
+- MONOPATTINO: nome diverso nei paesi
+- MONGOLFIERA: due parole
+- ASCENSORE: nome diverso nei paesi
+- METROPOLITANA: nome diverso nei paesi
+- TOMBOLA: indizi deboli
+- TROTTOLA: nome diverso nei paesi
+- GIOSTRA: nome diverso nei paesi
+- BOWLING: nome diverso nei paesi
+- ARANCINO: solo italiana
+- CANNOLO: solo italiana
+- BRUSCHETTA: solo italiana
+- POLENTA: solo italiana
+- GNOCCHI: sconosciuta
+- TORTELLINI: solo italiana
+- RISOTTO: sconosciuta
+- KEBAB: sconosciuta
+- PANETTONE: nome diverso nei paesi
+- COLOMBA: solo italiana
+- CROSTATA: solo italiana
+- FOCACCIA: solo italiana
+- PIADINA: solo italiana
+- GRISSINI: solo italiana
+- CASTAGNE: sconosciuta
+- ZUCCHINA: nome diverso nei paesi
+- PEPERONCINO: nome diverso nei paesi
+- FAGIOLI: nome diverso nei paesi
+- OSTRICA: nome diverso nei paesi
+- GAMBERO: nome diverso nei paesi
+- BRODO: gemella di sopa
+- FRULLATO: nome diverso nei paesi
+- TUFFO: nome diverso nei paesi
+
+## Una parola sola, Serata (26)
+
+- FIDANZATO: si confonde con novia
+- TRADIMENTO: doppione di un sinonimo
+- CORNA: nome diverso nei paesi
+- SPOSA: doppione di un sinonimo
+- TESTIMONE: nome diverso nei paesi
+- APERITIVO: nome diverso nei paesi
+- SPRITZ: sconosciuta
+- DISCOTECA: nome diverso nei paesi
+- BUTTAFUORI: nome diverso nei paesi
+- AUTOGRILL: solo italiana
+- FIGURACCIA: nome diverso nei paesi
+- PETTEGOLEZZO: nome diverso nei paesi
+- RITARDO: indizi deboli
+- ALIBI: doppione di un sinonimo
+- COMPLOTTO: indizi deboli
+- BOLLETTA: nome diverso nei paesi
+- AFFITTO: nome diverso nei paesi
+- STIPENDIO: doppione di un sinonimo
+- MUTUO: doppione di HIPO
+- TRAFFICO: nome diverso nei paesi
+- VIGILE: nome diverso nei paesi
+- NOTAIO: nome diverso nei paesi
+- ROSSETTO: nome diverso nei paesi
+- TACCHI: nome diverso nei paesi
+- SMOKING: in molti paesi altro nome
+- VOCALE: indizi deboli

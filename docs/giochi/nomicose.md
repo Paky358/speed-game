@@ -8,3 +8,6 @@ L'elenco (`parole/ncc.js`, 16 categorie) dà da solo il segno di «giusta»: una
 - Le categorie da scegliere (normali, serata, pacchetti, piccanti) sono state rilette: nessun cambio.
 - Prima e dopo: `D:/SG-ddv-verifica/ncc-prima.js` e `ncc-dopo.js`.
 - Nessun annuncio nelle novità: il gioco è tra quelli «in arrivo», chi gioca non lo vede ancora.
+
+## 24 dic 2026 · Categorie e lettere in inglese e in spagnolo (dal Cervello): SPENTE
+- `data/en/ncc-categorie.js` e `data/es/ncc-categorie.js`: 78 categorie come in italiano, più le lettere di ogni lingua (`SG_NCC_LETTERE`). Nessuno le carica. Il vocabolario delle risposte NON è fatto: cosa servirebbe, e cosa cambiare nel gioco, è in `docs/inglese/` e `docs/spagnolo/nomi-cose-citta-cosa-serve.md`.

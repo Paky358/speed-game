@@ -18,3 +18,7 @@ Partite intere online in 3, 4 (con un ospite) e 8, e sullo stesso telefono in 3 
 
 ## 24 dic 2026 · Rilettura una per una (dal Cervello): online solo le correzioni
 - I tagli proposti NON sono online: aspettano il sì del proprietario. Elenco coi motivi in `D:/SG-carte-tolte-24dic/`; la versione coi tagli già fatti è nel ramo `tagli-24dic`.
+
+## 24 dic 2026 · Le domande in inglese e in spagnolo (dal Cervello): SPENTE
+- `data/en/pecoranera-domande.js` (1.097, inglese americano) e `data/es/pecoranera-domande.js` (1.067, uno spagnolo solo per Spagna e America Latina), nate dalle 1.097 online. Nessuno le carica. Scritte da un aiutante e rilette da un altro. La regola: in quella lingua la risposta ovvia deve essere una sola e scritta da tutti uguale; le cose solo italiane sono rifatte. Elenco in `docs/inglese/` e `docs/spagnolo/gregge-onda-fuori.md`.
+- Da fare prima di accenderle: una partita di prova e un madrelingua per lingua; il controllo delle risposte uguali nel gioco (articoli, plurali) è pensato per l'italiano.

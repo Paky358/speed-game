@@ -27,3 +27,6 @@ Lavoro della notte ordinato dal proprietario: partite vere online in 2, 4 (con u
 
 ## 24 dic 2026 · Rilettura una per una (dal Cervello): online solo le correzioni
 - I tagli proposti NON sono online: aspettano il sì del proprietario. Elenco coi motivi in `D:/SG-carte-tolte-24dic/`; la versione coi tagli già fatti è nel ramo `tagli-24dic`.
+
+## 24 dic 2026 · Inglese e spagnolo: nei contenuti non c'è niente da tradurre (dal Cervello)
+- I meme sono immagini coi riquadri vuoti e le battute le scrive chi gioca: `data/memata.js` va bene in tutte le lingue, nessun file nuovo. Restano le scritte del gioco (piano in `docs/inglese/piano-lingua.md`); i nomi delle 8 categorie nelle due lingue sono in `paese-memata-fuori.md` di docs/inglese e docs/spagnolo.

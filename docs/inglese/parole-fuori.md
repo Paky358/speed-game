@@ -1,0 +1,612 @@
+# Parole in Codice e Una parola sola in inglese: le parole italiane rimaste fuori
+
+Fatto il 24 dic 2026. Al loro posto ci sono parole nuove, scelte per questa lingua.
+
+## Parole in Codice, Classico (345)
+
+- CUFFIA: troppo vicina a un'altra parola
+- VASO: un significato solo, debole
+- QUADRO: troppo vicina a PAINT
+- ZAINO: troppo vicina a un'altra parola
+- VALIGIA: troppo vicina a SUIT
+- BOA: un significato solo, debole
+- STORIA: astratta, pochi agganci
+- FUSO: un significato solo
+- PIUMINO: indizi deboli
+- CORNETTO: un significato solo, debole
+- BASILICO: spenta, pochi indizi
+- DAMA: troppo vicina a CHECK
+- PORTIERE: troppo vicina a un'altra parola
+- FARO: troppo vicina a un'altra parola
+- CARTONE: troppo vicina a un'altra parola
+- FINESTRA: troppo vicina a WIND
+- DOCCIA: troppo vicina a SHOW
+- QUADERNO: troppo vicina a NOTE
+- TOVAGLIA: indizi deboli
+- MATERASSO: un significato solo, debole
+- LENZUOLO: troppo vicina a SHEET
+- MOKA: solo italiana
+- TEIERA: spenta, pochi indizi
+- BINOCOLO: un significato solo, debole
+- COMPASSO: troppo vicina a COMPASS
+- TIMONE: troppo vicina a HELMET
+- ELICA: un significato solo, debole
+- BURRO: troppo vicina a BUTTERFLY
+- ACETO: spenta, pochi indizi
+- PANINO: troppo vicina a un'altra parola
+- LASAGNA: un significato solo, debole
+- BRODO: spenta, pochi indizi
+- ANGURIA: troppo vicina a WATER
+- ANANAS: troppo vicina a un'altra parola
+- CASTAGNA: troppo vicina a CHEST
+- MOZZARELLA: un significato solo
+- SALAME: indizi deboli
+- CANNOLO: solo italiana
+- TIRAMISÙ: solo italiana
+- POLPETTA: troppo vicina a un'altra parola
+- CORVO: troppo vicina a CROWN
+- MEDUSA: troppo vicina a JELLY
+- CRICETO: spenta, pochi indizi
+- TRICHECO: un significato solo, debole
+- CINGHIALE: troppo vicina a BOARD
+- FULMINE: troppo vicina a un'altra parola
+- GHIACCIO: troppo vicina a un'altra parola
+- CASCATA: troppo vicina a WATER
+- TULIPANO: spenta, pochi indizi
+- ALGA: un significato solo, debole
+- PIANETA: troppo vicina a PLANE
+- RAZZO: troppo vicina a un'altra parola
+- LEGNO: spenta, pochi indizi
+- VETRO: troppo vicina a un'altra parola
+- PANCIA: troppo vicina a un'altra parola
+- TALLONE: troppo vicina a un'altra parola
+- BARBA: troppo vicina a un'altra parola
+- POMPIERE: troppo vicina a un'altra parola
+- PITTORE: troppo vicina a PAINT
+- IDRAULICO: troppo vicina a PLUM
+- CONTADINO: troppo vicina a FARM
+- MARINAIO: troppo vicina a un'altra parola
+- POSTINO: troppo vicina a un'altra parola
+- SARTO: troppo vicina a un'altra parola
+- CASSIERE: un significato solo, debole
+- FATA: troppo vicina a un'altra parola
+- GIULLARE: poco comune in America
+- ALLENATORE: troppo vicina a un'altra parola
+- TURISTA: spenta, pochi indizi
+- VILLA: spenta, pochi indizi
+- SALOTTO: indizi deboli
+- CANTINA: troppo vicina a un'altra parola
+- NAPOLI: solo italiana
+- FIRENZE: indizi deboli
+- TORINO: solo italiana
+- MADRID: indizi deboli
+- VESUVIO: solo italiana
+- ETNA: solo italiana
+- SICILIA: spenta, pochi indizi
+- SARDEGNA: solo italiana
+- CAPRI: solo italiana
+- TRAGUARDO: indizi deboli
+- BIRILLO: troppo vicina a un'altra parola
+- TAMBURO: troppo vicina a DRUM
+- SANDALO: troppo vicina a un'altra parola
+- OCCHIALI: troppo vicina a un'altra parola
+- TUTA: un significato solo, debole
+- GOMMONE: indizi deboli
+- FORTUNA: troppo vicina a un'altra parola
+- INCUBO: troppo vicina a un'altra parola
+- CARTOLINA: troppo vicina a un'altra parola
+- CHIODO: troppo vicina a un'altra parola
+- PINZA: un significato solo, debole
+- SCALPELLO: spenta, pochi indizi
+- ACCENDINO: troppo vicina a un'altra parola
+- CITOFONO: poco comune in America
+- TAMBURELLO: un significato solo, debole
+- DIZIONARIO: un significato solo, debole
+- LAVAGNA: un significato solo, debole
+- ZAFFERANO: indizi deboli
+- LIQUIRIZIA: spenta, pochi indizi
+- ROSMARINO: indizi deboli
+- AIRONE: troppo vicina a un'altra parola
+- BRUCO: troppo lunga
+- CICALA: indizi deboli
+- CIVETTA: troppo vicina a OWL
+- DAINO: troppo vicina a un'altra parola
+- GAZZELLA: spenta, pochi indizi
+- GECO: spenta, pochi indizi
+- LIBELLULA: troppo vicina a DRAGON
+- LUCCIOLA: troppo vicina a un'altra parola
+- MERLO: indizi deboli
+- PIOVRA: troppo vicina a OCTOPUS
+- PULCINO: troppo vicina a CHICKEN
+- FURETTO: spenta, pochi indizi
+- ISTRICE: spenta, pochi indizi
+- CAMOSCIO: sconosciuta
+- AURORA: troppo vicina a un'altra parola
+- PENISOLA: astratta, pochi agganci
+- SORGENTE: indizi deboli
+- TERREMOTO: troppo vicina a EARTH
+- PIGNA: troppo vicina a un'altra parola
+- RUGIADA: spenta, pochi indizi
+- AGENDA: spenta, pochi indizi
+- BORRACCIA: poco comune in America
+- CAVATAPPI: troppo vicina a un'altra parola
+- DETERSIVO: un significato solo, debole
+- DONDOLO: indizi deboli
+- MANICO: troppo vicina a un'altra parola
+- MESTOLO: un significato solo, debole
+- PANCHINA: troppo vicina a BENCH
+- POLTRONA: un significato solo, debole
+- SIRINGA: spenta, pochi indizi
+- SPAZZOLA: troppo vicina a un'altra parola
+- STAMPANTE: troppo vicina a PRINT
+- TAGLIERE: due parole
+- ZERBINO: troppo vicina a DOOR
+- CUCCIA: spenta, pochi indizi
+- MOLLETTA: un significato solo, debole
+- POSTER: troppo vicina a un'altra parola
+- BABÀ: solo italiana
+- BRUSCHETTA: solo italiana
+- CALZONE: solo italiana
+- CARCIOFO: un significato solo, debole
+- COTOLETTA: poco comune in America
+- FINOCCHIO: indizi deboli
+- FRITTATA: spenta, pochi indizi
+- GNOCCHI: solo italiana
+- GORGONZOLA: solo italiana
+- LENTICCHIA: un significato solo, debole
+- MAIONESE: troppo vicina a MAYOR
+- MANDARINO: spenta, pochi indizi
+- ORIGANO: indizi deboli
+- PANNA: troppo vicina a un'altra parola
+- PARMIGIANO: indizi deboli
+- PERA: troppo vicina a PEARL
+- PESTO: solo italiana
+- POLENTA: indizi deboli
+- RAVIOLI: indizi deboli
+- RICOTTA: indizi deboli
+- SPIEDINO: poco comune in America
+- TARALLO: solo italiana
+- TORRONE: sconosciuta
+- TRAMEZZINO: troppo vicina a un'altra parola
+- NOCCIOLA: spenta, pochi indizi
+- PREZZEMOLO: spenta, pochi indizi
+- CONFETTO: indizi deboli
+- MERINGA: indizi deboli
+- SORBETTO: indizi deboli
+- MELOGRANO: troppo lunga
+- BROCCOLO: un significato solo, debole
+- ALPINISTA: troppo vicina a CLIMB
+- ARCHITETTO: troppo vicina a ARCH
+- BALLERINA: troppo vicina a DANCE
+- BOSCAIOLO: troppo vicina a NUMBER
+- INGEGNERE: troppo vicina a ENGINE
+- MONACO: troppo vicina a un'altra parola
+- SPAZZINO: britannica o innaturale in America
+- TENORE: spenta, pochi indizi
+- VIGILE: troppo vicina a OFFICE
+- FRATE: poco comune in America
+- PEGASO: sconosciuta
+- PROFEZIA: astratta, pochi agganci
+- PAPIRO: indizi deboli
+- BALESTRA: troppo vicina a CROSS
+- ELMO: troppo vicina a HELMET
+- MOLECOLA: troppo vicina a un'altra parola
+- VACCINO: politica o persona reale
+- MOUSE: troppo vicina a un'altra parola
+- ALGORITMO: astratta, pochi agganci
+- CANILE: troppo vicina a un'altra parola
+- CASERMA: poco comune in America
+- CONVENTO: poco comune in America
+- EDICOLA: un significato solo, debole
+- MINIERA: troppo vicina a un'altra parola
+- REGGIA: troppo vicina a PALACE
+- ROTONDA: britannica o innaturale in America
+- MUNICIPIO: indizi deboli
+- CANTIERE: indizi deboli
+- OBELISCO: poco comune in America
+- MURAGLIA: troppo vicina a un'altra parola
+- PAGODA: poco comune in America
+- LAMPIONE: troppo vicina a un'altra parola
+- CABINA: troppo vicina a un'altra parola
+- ORATORIO: solo italiana
+- BOLOGNA: solo italiana
+- PALERMO: solo italiana
+- TOSCANA: solo italiana
+- VERONA: solo italiana
+- GENOVA: solo italiana
+- TURCHIA: troppo vicina a TURKEY
+- BRINDISI: solo italiana
+- CATAMARANO: indizi deboli
+- FUNIVIA: due parole
+- GALEONE: poco comune in America
+- LOCOMOTIVA: un significato solo, debole
+- TANDEM: poco comune in America
+- VAGONE: indizi deboli
+- CLACSON: troppo vicina a un'altra parola
+- PEDALÒ: indizi deboli
+- SEGGIOVIA: troppo vicina a CHAIR
+- CABRIO: indizi deboli
+- CARAVELLA: sconosciuta
+- BILIARDO: troppo vicina a un'altra parola
+- BOCCE: indizi deboli
+- CRUCIVERBA: troppo vicina a CROSS
+- PALLONE: troppo vicina a un'altra parola
+- MONOPOLI: indizi deboli
+- BRISCOLA: politica o persona reale
+- NASCONDINO: due parole
+- DERBY: indizi deboli
+- FUORIGIOCO: poco comune in America
+- SCUDETTO: poco comune in America
+- TIFOSO: troppo vicina a un'altra parola
+- RING: troppo vicina a un'altra parola
+- JUDO: spenta, pochi indizi
+- SKATEBOARD: troppo vicina a SKATE
+- CARTELLINO: troppo vicina a un'altra parola
+- MEMORY: troppo vicina a MEMORY
+- SCARABEO: indizi deboli
+- NUCA: indizi deboli
+- PALPEBRA: un significato solo, debole
+- CANOTTIERA: troppo vicina a un'altra parola
+- FELPA: troppo vicina a un'altra parola
+- STRINGA: troppo vicina a un'altra parola
+- TURBANTE: stereotipo o poco elegante
+- BRETELLE: indizi deboli
+- PAPILLON: due parole
+- CERCHIETTO: indizi deboli
+- XILOFONO: un significato solo, debole
+- RITRATTO: troppo vicina a un'altra parola
+- ROCK: troppo vicina a un'altra parola
+- TARANTELLA: solo italiana
+- QUINTA: indizi deboli
+- MURALE: troppo vicina a MURAL
+- ALLARME: troppo vicina a ALARM
+- DESTINO: astratta, pochi agganci
+- GUERRA: violenza o tema pesante
+- IDEA: astratta, pochi agganci
+- RICORDO: spenta, pochi indizi
+- SILENZIO: astratta, pochi agganci
+- VITTORIA: astratta, pochi agganci
+- VOTO: politica o persona reale
+- LAUREA: troppo vicina a DEGREE
+- CAREZZA: indizi deboli
+- SOSPIRO: spenta, pochi indizi
+- FISCHIO: troppo vicina a WHISTLE
+- CENA: poco comune in America
+- FERRAGOSTO: solo italiana
+- BEFANA: solo italiana
+- PRESEPE: poco comune in America
+- RITARDO: astratta, pochi agganci
+- SEGNALE: troppo vicina a SIGN
+- RISPOSTA: astratta, pochi agganci
+- DOMANDA: troppo vicina a un'altra parola
+- PORCELLANA: troppo vicina a CHINA
+- LINO: troppo vicina a un'altra parola
+- SUGHERO: troppo vicina a un'altra parola
+- ARGILLA: troppo vicina a CLAY
+- PALLA: troppo vicina a un'altra parola
+- AMO: troppo vicina a un'altra parola
+- VIA: indizi deboli
+- UNO: un significato solo
+- CARTELLA: troppo vicina a un'altra parola
+- TAGLIA: astratta, pochi agganci
+- FANTE: troppo vicina a SOLDIER
+- PEDONE: troppo vicina a un'altra parola
+- TASTO: troppo vicina a KEY
+- ALICE: spenta, pochi indizi
+- PIDOCCHIO: poco comune in America
+- PAPERA: troppo vicina a un'altra parola
+- CAPPA: troppo vicina a un'altra parola
+- FASCIA: poco comune in America
+- BENDA: troppo vicina a un'altra parola
+- PILLOLA: troppo vicina a PILLOW
+- MONTE: troppo vicina a un'altra parola
+- CILINDRO: un significato solo, debole
+- ASSEGNO: troppo vicina a CHECK
+- LIRA: solo italiana
+- ARIETE: poco comune in America
+- CARDINALE: troppo vicina a un'altra parola
+- POMPA: troppo vicina a PUMPKIN
+- PRIMO: indizi deboli
+- SALUTE: astratta, pochi agganci
+- COPPIA: astratta, pochi agganci
+- TRIS: solo italiana
+- COLORE: astratta, pochi agganci
+- PIZZO: troppo vicina a un'altra parola
+- CORTINA: troppo vicina a CURTAIN
+- BARI: solo italiana
+- COMO: solo italiana
+- PARMA: solo italiana
+- CHIOCCIOLA: troppo vicina a SNAIL
+- BUFALA: spenta, pochi indizi
+- MITRA: indizi deboli
+- AUTOGOL: indizi deboli
+- PUNIZIONE: indizi deboli
+- NAZIONALE: indizi deboli
+- DORSO: troppo vicina a un'altra parola
+- PALIO: solo italiana
+- TRASFERTA: indizi deboli
+- PROMOZIONE: astratta, pochi agganci
+- BOMBER: troppo vicina a un'altra parola
+- FINALE: astratta, pochi agganci
+- PELLICOLA: troppo vicina a FILM
+- MERCOLEDÌ: indizi deboli
+- INCASSO: indizi deboli
+- MONTAGGIO: astratta, pochi agganci
+- SMORFIA: indizi deboli
+- SCHEDA: indizi deboli
+- CARTUCCIA: troppo vicina a un'altra parola
+- FIGURINA: troppo vicina a STICK
+- ADESIVO: troppo vicina a STICK
+- SALVAGENTE: due parole
+- EURO: poco comune in America
+- GRANATA: violenza o tema pesante
+- MANCINO: indizi deboli
+- SOMBRERO: stereotipo o poco elegante
+- INCROCIO: troppo vicina a CROSS
+- DIFESA: astratta, pochi agganci
+- MEDIA: astratta, pochi agganci
+- PRIMAVERA: troppo vicina a SPRING
+- FORMAZIONE: troppo vicina a un'altra parola
+- FENOMENO: poco comune in America
+- URNA: violenza o tema pesante
+
+## Parole in Codice, Serata (135)
+
+- DEDICA: indizi deboli
+- MOCCOLO: solo italiana
+- SPASIMANTE: spenta, pochi indizi
+- CASANOVA: politica o persona reale
+- PLAYBOY: spenta, pochi indizi
+- TOYBOY: stereotipo o poco elegante
+- PROVOLONE: solo italiana
+- PAPPAGALLO: solo italiana
+- FARFALLONE: solo italiana
+- MALIZIA: indizi deboli
+- SGUARDO: spenta, pochi indizi
+- COLPO: indizi deboli
+- FULMINE: indizi deboli
+- VOGLIA: astratta, pochi agganci
+- VIZIO: astratta, pochi agganci
+- CORNA: traduzione letterale, non rende
+- SUOCERA: britannica o innaturale in America
+- TINDER: indizi deboli
+- SPUNTA: indizi deboli
+- TANGA: troppo vicina a THONG
+- SPACCO: indizi deboli
+- LABBRA: troppo vicina a LIPSTICK
+- PENOMBRA: indizi deboli
+- SPIONCINO: spenta, pochi indizi
+- KAMASUTRA: indizi deboli
+- FEROMONI: poco comune in America
+- PANNA: troppo vicina a WHIP
+- PISTA: due parole
+- NUBILATO: indizi deboli
+- DAMIGELLA: troppo vicina a un'altra parola
+- PEGNO: indizi deboli
+- PENITENZA: britannica o innaturale in America
+- NOTTATA: due parole
+- DOPOSOLE: indizi deboli
+- AUTO: indizi deboli
+- FINESTRINI: indizi deboli
+- SPRITZ: solo italiana
+- CRUSH: troppo vicina a CRUSH
+- BATTICUORE: troppo vicina a HEART
+- GEISHA: stereotipo o poco elegante
+- ODALISCA: sconosciuta
+- HAREM: stereotipo o poco elegante
+- SULTANO: spenta, pochi indizi
+- ADONE: poco comune in America
+- BUGIA: poco comune in America
+- DIRECT: troppo corta
+- CANNUCCIA: troppo vicina a STRAWBERRY
+- LENTO: due parole
+- SEGA: solo italiana
+- SBANDATA: troppo vicina a CRUSH
+- ELISIR: poco comune in America
+- MANIGLIE: stereotipo o poco elegante
+- CERIMONIA: spenta, pochi indizi
+- NOTIFICA: astratta, pochi agganci
+- RUBRICA: astratta, pochi agganci
+- PETTEGOLO: britannica o innaturale in America
+- INVIDIA: astratta, pochi agganci
+- ESCLUSIVA: astratta, pochi agganci
+- ILLUSIONE: indizi deboli
+- DELUSIONE: astratta, pochi agganci
+- CALICE: poco comune in America
+- SIMPATIA: indizi deboli
+- BOMBONIERA: astratta, pochi agganci
+- CRISI: astratta, pochi agganci
+- ATTESA: indizi deboli
+- RIPICCA: astratta, pochi agganci
+- OFFESA: astratta, pochi agganci
+- RANCORE: astratta, pochi agganci
+- SOSPETTO: astratta, pochi agganci
+- INFEDELE: troppo vicina a CHEATER
+- MENZOGNA: troppo vicina a un'altra parola
+- CONFIDENZA: indizi deboli
+- APPROCCIO: spenta, pochi indizi
+- CIONDOLO: poco comune in America
+- VOCI: troppo vicina a WHISPER
+- AUGURI: indizi deboli
+- ANIMATORE: troppo lunga
+- LOCALE: astratta, pochi agganci
+- AMARO: spenta, pochi indizi
+- PETARDO: britannica o innaturale in America
+- GAZEBO: indizi deboli
+- MERLETTO: troppo vicina a LACE
+- SMANCERIE: indizi deboli
+- GAFFE: indizi deboli
+- FASCINO: poco comune in America
+- MADRINA: spenta, pochi indizi
+- SUSSULTO: spenta, pochi indizi
+- AFFETTO: indizi deboli
+- ALLEANZA: indizi deboli
+- BALERA: solo italiana
+- CORTEO: indizi deboli
+- DEBOLEZZA: astratta, pochi agganci
+- ECCESSO: indizi deboli
+- ELEGANZA: astratta, pochi agganci
+- EQUIVOCO: astratta, pochi agganci
+- GRINTA: indizi deboli
+- GUSTO: astratta, pochi agganci
+- INCONTRO: poco comune in America
+- ISTINTO: spenta, pochi indizi
+- LUSSO: astratta, pochi agganci
+- PALPITO: spenta, pochi indizi
+- PROIBITO: nome di un gioco
+- PUDORE: astratta, pochi agganci
+- RICHIAMO: indizi deboli
+- RISCHIO: nome di un gioco
+- SEDUTTORE: troppo vicina a CHARM
+- TREGUA: poco comune in America
+- SPUMANTE: troppo vicina a BUBBLY
+- SCALETTA: indizi deboli
+- DELIRIO: astratta, pochi agganci
+- DISPETTO: indizi deboli
+- ESTASI: astratta, pochi agganci
+- FRENESIA: troppo vicina a un'altra parola
+- INTRIGO: astratta, pochi agganci
+- LUME: indizi deboli
+- RIFLESSO: indizi deboli
+- STUPORE: indizi deboli
+- TRIONFO: indizi deboli
+- VORTICE: spenta, pochi indizi
+- CIPRIA: indizi deboli
+- CONTROLUCE: poco comune in America
+- BACIAMANO: poco comune in America
+- CONFETTI: indizi deboli
+- CUBETTO: due parole
+- SOMMELIER: indizi deboli
+- MESSAGGIO: indizi deboli
+- LUCCICHIO: troppo vicina a SPARK
+- CANOTTA: due parole
+- CROUPIER: stereotipo o poco elegante
+- NOTTAMBULO: due parole
+- DIGESTIVO: indizi deboli
+- SUONERIA: troppo vicina a un'altra parola
+- SDRAIO: spenta, pochi indizi
+- MUTANDINA: doppione di UNDERWEAR
+- MAGNUM: poco comune in America
+
+## Una parola sola, Facile (40)
+
+- GELATO: due parole
+- MARMELLATA: doppione di jelly e jam
+- MOZZARELLA: indizi deboli
+- ACQUA: inizio di watermelon
+- PATATINE: due parole
+- POLLO: troppo vicina a un'altra parola
+- COCCODRILLO: molti risponderebbero coccodrillo
+- GALLO: si confonde con chicken
+- DIVANO: doppione couch e sofa
+- TELECOMANDO: due parole
+- TAPPETO: si direbbe anche rug
+- SVEGLIA: troppo vicina a un'altra parola
+- PENTOLA: indizi deboli
+- BICCHIERE: inizio di glasses
+- TELEVISIONE: si direbbe TV
+- LAVATRICE: due parole
+- PENNA: troppo vicina a un'altra parola
+- LAVAGNA: detta anche blackboard o whiteboard
+- NASCONDINO: due parole
+- PELUCHE: due parole
+- NUOTO: troppo vicina a un'altra parola
+- PALLONE: inizio di balloon
+- PESCATORE: inizio di fish
+- MAMMA: troppo vicina a un'altra parola
+- SUPERMERCATO: in America si dice altrimenti
+- STAZIONE: due parole
+- CINEMA: doppione theater e movies
+- CITTÀ: indizi deboli
+- PIOGGIA: inizio di rainbow
+- NEVE: inizio di snowman
+- VENTO: inizio di window
+- SABBIA: inizio di sandwich
+- NAVE: troppo vicina a un'altra parola
+- GIACCA: si confonde con coat
+- MAGLIETTA: troppo vicina a un'altra parola
+- REGALO: doppione gift e present
+- CARNEVALE: poco sentita in America
+- MANO: inizio di handcuffs
+- DENTI: troppo vicina a un'altra parola
+- MANGIARE: indizi deboli
+
+## Una parola sola, Media (51)
+
+- MERCATO: indizi deboli
+- CARCERE: si direbbe anche prison
+- GHIACCIAIO: indizi deboli
+- POZZO: indizi deboli
+- VESUVIO: solo italiana
+- AUTOSTRADA: gemella di freeway
+- PARCHEGGIO: indizi deboli
+- SEMAFORO: due parole
+- ROTONDA: poco comune in America
+- EDICOLA: sconosciuta
+- GELATERIA: due parole
+- NANO: si confonde con dwarf
+- BEFANA: solo italiana
+- MURATORE: due parole
+- GIARDINIERE: troppo vicina a un'altra parola
+- PIZZAIOLO: due parole
+- TIFOSO: indizi deboli
+- CALCIATORE: due parole
+- REGISTA: poco distinta da producer
+- PROFESSORE: troppo vicina a un'altra parola
+- AUTUNNO: doppione fall e autumn
+- TIMONE: due parole
+- VIDEOGIOCO: due parole
+- SALVADANAIO: due parole
+- CHIODO: troppo vicina a un'altra parola
+- MONGOLFIERA: due parole
+- FUNIVIA: due parole
+- TRAGHETTO: troppo vicina a un'altra parola
+- TAMBURO: troppo vicina a un'altra parola
+- TOMBOLA: indizi deboli
+- TROTTOLA: poco comune
+- BILIARDO: troppo vicina a un'altra parola
+- ARANCINO: solo italiana
+- CANNOLO: poco conosciuta
+- BRUSCHETTA: poco indizi
+- POLENTA: sconosciuta
+- GNOCCHI: poco conosciuta
+- TORTELLINI: poco conosciuta
+- RISOTTO: troppo vicina a un'altra parola
+- PANETTONE: solo italiana
+- FOCACCIA: poco conosciuta
+- PIADINA: solo italiana
+- GRISSINI: poco conosciuta
+- PEPERONCINO: si risponderebbe pepper
+- LENTICCHIE: indizi deboli
+- BRODO: troppo vicina a un'altra parola
+- CARBONARA: poco conosciuta
+- CAPPUCCINO: troppo vicina a un'altra parola
+- FRULLATO: inizio di milk
+- INCHINO: doppione bow ha più sensi
+- SALUTO: risposta incerta, indizi deboli
+
+## Una parola sola, Serata (23)
+
+- FIDANZATO: si confonde con girlfriend
+- SUOCERA: due parole
+- CORNA: solo italiana
+- TESTIMONE: inizio di bride
+- SPRITZ: poco conosciuta
+- DISCOTECA: si direbbe club
+- AUTOGRILL: solo italiana
+- FIGURACCIA: due parole
+- VERITÀ: indizi deboli
+- RITARDO: indizi deboli
+- SCUSA: troppo vicina a un'altra parola
+- COMPLOTTO: indizi deboli
+- BOLLETTA: indizi deboli
+- STIPENDIO: si confonde con salary
+- MULTA: indizi deboli
+- AUTOVELOX: due parole
+- VIGILE: troppo vicina a un'altra parola
+- LADRO: si direbbe anche thief
+- NOTAIO: poco conosciuta
+- BARBA: inizio di bear
+- CRAVATTA: si direbbe tie
+- SONNAMBULO: inizio di sleep
+- CHAT: poco concreta
