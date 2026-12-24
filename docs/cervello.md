@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 19:21 · 🔨 L'Asta, pagina per Google (dal Cervello) · PUBBLICATO · la pagina racconta tutti e quattro i temi (Zombie, Colpo in Banca, La Scuderia, I Naufraghi): titolo in alto, descrizione, testo e due paragrafi nuovi; il titolo nei risultati di Google resta quello scelto il 17 dic; per chi gioca non cambia niente · ramo claude/elegant-bardeen-cd9075
 - 24 dic 2026 19:03 · 🎡 Ruota, GiraMondo italiano (il proprietario: «Correggile») · salvato, NON pubblicato · giuste le spiegazioni di due parole turche: GURBET = vivere lontano da casa, YAKAMOZ = il bagliore del mare di notte · salvataggio di questa riga.
 - 24 dic 19:02 · 📚 Il Quiz, altre domande nuove (dal Cervello) · PUBBLICATO · 171 domande nuove nelle 9 categorie più corte (Famosi, Giochi, Marche, Social, Anni 80, Natura, Motori, Tecnologia, Arte; Serie TV saltata: è la più piena), scritte da un aiutante e ricercate alla cieca da un altro: ora 10.673 (novità v768). Prova corta OK.
 - 24 dic 2026 18:04 · 🎡 Ruota, giochi veloci in inglese e spagnolo (dal Cervello) · salvato (SPENTO, il sito non cambia) · Ruota del tempo, GiraMondo e cruciverba rifatti: inglese 218 + 260 + 321, spagnolo 215 + 265 + 323; non provati nel gioco · salvataggio di questa riga.

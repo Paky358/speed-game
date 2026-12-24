@@ -105,14 +105,14 @@ module.exports = {
   },
   asta: {
     "titolo": "Gioco dell'asta online gratis con gli amici",   // (17 dic 2026: più clic da Google, il proprietario «Sì, falli»)
-    "descr": "Il gioco dell'asta gratis dal telefono, senza scaricare niente: da 2 a 10 amici, online o su un telefono solo. Compra il kit anti-zombie o la banda.",
-    "h1": "Il gioco dell'asta con gli amici: zombie o colpo in banca",
-    "intro": "Il gioco dell'asta da fare con gli amici, gratis dal telefono e senza scaricare niente: da 2 a 10, online o su un telefono solo. Un'asta, due avventure: il kit per sopravvivere agli zombie o la banda per il colpo in banca. Contro gli zombie servono un'arma, un rifugio, un mezzo e un compagno; per il colpo una mente, un travestimento, una fuga e un nascondiglio. Le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
+    "descr": "Il gioco dell'asta gratis dal telefono, senza scaricare niente: da 2 a 10 amici, online o su un telefono solo. 4 temi: zombie, banca, gara e isola.",
+    "h1": "Il gioco dell'asta con gli amici: zombie, banca, Gran Premio o isola",
+    "intro": "Il gioco dell'asta da fare con gli amici, gratis dal telefono e senza scaricare niente: da 2 a 10, online o su un telefono solo. Un'asta, quattro avventure: sopravvivere agli zombie, fare il colpo in banca, vincere il Gran Premio con la vostra scuderia o andarsene da un'isola tropicale. Ogni volta servono quattro cose: le comprate all'asta con gli amici, poi un racconto vi mette alla prova uno alla volta.",
     "sezioni": [
       {
         "t": "Come funziona l'asta",
         "p": [
-          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
+          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio; per il Gran Premio 🏎️ il pilota, 🔩 l'accessorio, 🧰 la squadra ai box e 📣 il tifo in tribuna; sull'isola 🧳 quello che hai salvato, 🛖 il riparo, 🦜 il compagno e 🗺️ il piano per andartene. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
         ],
         "li": [
           "Dopo ogni rilancio parte il conto alla rovescia: allo scadere vince l'offerta più alta.",
@@ -133,6 +133,18 @@ module.exports = {
         "p": [
           "La prima notte la banda apre il caveau. Poi arriva la polizia, una notte e un giorno dopo l'altro: inseguimenti, retate, posti di blocco, l'identikit al telegiornale, la perquisizione. Ogni volta tocca a una delle cose che hai comprato: te la cavi, diventi ricercato, oppure finisci dentro.",
           "Nessuno si fa male: è una commedia di ladri pasticcioni e di poliziotti svegli. Ogni tanto la banda si ritrova al bar e qualcuno prova a soffiare un pezzo a un altro, e alla fine può restare un solo posto sull'ultimo volo. Vince chi la fa franca."
+        ]
+      },
+      {
+        "t": "🏎️ La Scuderia: chi vince la gara?",
+        "p": [
+          "La macchina è uguale per tutti: la differenza la fa quello che hai comprato. Il Gran Premio si racconta giro per giro, dalla partenza alla bandiera a scacchi: sorpassi, acquazzoni, pit stop, guasti e commissari severi. Te la cavi, ammacchi la macchina, oppure ti ritiri. Chi resta senza pilota fa guidare un volontario della tribuna. Vince chi taglia il traguardo."
+        ]
+      },
+      {
+        "t": "🏝️ I Naufraghi: chi torna a casa?",
+        "p": [
+          "La crociera è finita sugli scogli e siete tutti sulla stessa isola, in ciabatte. I giorni passano tra dispensa vuota, tempeste, notti nella giungla e abitanti molto più svegli di voi. Nessuno si fa male sul serio: chi esce resta sull'isola, e di solito ci si trova benissimo. Vince chi torna a casa."
         ]
       },
       {
