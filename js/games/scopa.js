@@ -810,6 +810,7 @@
       ".sc-fumetto::after{content:'';position:absolute;left:-6px;bottom:6px;border:7px solid transparent;border-right-color:#fff;border-left:0}",
       ".sc-fumetto.scopa{background:linear-gradient(135deg,#ffe066,#ffb300);color:#3b2400;font-size:1.15rem}",
       ".sc-fumetto.scopa::after{border-right-color:#ffc21a}",
+      ".sc-fumetto.sotto::after{left:calc(50% - 7px);bottom:auto;top:-12px;transform:rotate(90deg)}",
       "@keyframes scFum{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}",
       ".sc-prosp{position:absolute;inset:0;perspective-origin:50% 0%;z-index:2}",
       ".sc-piano{position:absolute;left:50%;bottom:0;transform-origin:50% 100%;border-radius:34px;background:linear-gradient(#6b3f1f,#4a2a14);padding:12px;box-shadow:0 -5px 0 #82502a inset;transform-style:preserve-3d}",
@@ -900,7 +901,7 @@
       ".fs-v.vista{opacity:1;transform:none;transition:opacity .26s ease-out,transform .26s ease-out}",
       ".fs-v.su0.vista{background:rgba(24,48,30,.62);box-shadow:inset 0 0 0 1.5px rgba(105,219,124,.8),0 0 16px rgba(105,219,124,.22),0 4px 12px rgba(0,0,0,.3)}",
       ".fs-v.su1.vista{background:rgba(58,20,28,.62);box-shadow:inset 0 0 0 1.5px rgba(255,107,107,.8),0 0 16px rgba(255,107,107,.2),0 4px 12px rgba(0,0,0,.3)}",
-      ".fs-n{font-weight:800;font-size:var(--fs-nf,1.02rem);color:#f4f5fb;white-space:nowrap;overflow:hidden}",
+      ".fs-n{font-weight:800;font-size:var(--fs-nf,1.02rem);color:#f4f5fb;white-space:nowrap;min-width:0;overflow:visible}",
       ".fs-x{text-align:center;font-weight:800;font-size:1.08rem;color:#e9e6f3;white-space:nowrap;line-height:1.1}",
       ".fs-x small{font-size:.66rem;font-weight:700;opacity:.8;white-space:normal;display:inline-block;line-height:1.1}",
       ".fs-x.c0.vinto{color:#8ce99a}.fs-x.c1.vinto{color:#ffa8a8}",
@@ -1337,6 +1338,11 @@
     if (!sinistra) { f.style.left = x0 + "px"; if (lungo) f.style.maxWidth = Math.max(96, W - S.ax - x0 - 8) + "px"; }
     else { if (lungo) f.style.maxWidth = Math.max(96, S.ax + x0 - 8) + "px"; f.style.left = Math.round(x0 - f.offsetWidth) + "px"; }
     f.style.top = (S.dove === "su" ? 26 : 2) + "px";
+    if (S.dove === "su" && S.ax + x0 + f.offsetWidth > W - 6) {   // (telefono stretto o nome lungo: il fumetto usciva dallo schermo a destra. Se manca poco si accosta, se no va sotto la targa)
+      var gx = W - 6 - S.ax - f.offsetWidth;
+      if (x0 - gx > 7) { f.classList.add("sotto"); f.style.top = Math.round(S.targa.offsetTop + S.targa.offsetHeight + 9) + "px"; gx = Math.min(gx, Math.round(-f.offsetWidth / 2)); }
+      f.style.left = Math.round(gx) + "px";
+    }
   }
   // la cartina dell'ultima carta giocata (lo Scopone)
   function ultimaSedia(S, carta, testo) {
@@ -1793,6 +1799,7 @@
   function mioAvatar(nome) {
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
     if (p && p.omino) return p.omino;
+    var o = window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite(); if (o) return o;   // 👤 da ospite
     return window.SGOmino ? SGOmino.casuale(nome || "io") : null;
   }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
@@ -2325,7 +2332,7 @@
 
     // ---- scritte grandi: SCOPA!, le carte rimaste, i tre Re ----
     if (vm.presa && vm.presa.scopa && vm.presa.mio) sceltaBanner(m, cb.guarda ? "SCOPA di " + vm.nomi.io + "! 🧹" : "SCOPA! 🧹", " scopa");
-    else if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.mio ? (cb.guarda ? "Le carte rimaste vanno a " + vm.nomi.io : "Le carte rimaste sono tue! 🙌") : "Le carte rimaste vanno a " + vm.nomi.opp, "");
+    else if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.mio ? (cb.guarda ? "Le carte rimaste vanno a " + vm.nomi.io : "Le carte rimaste sono tue! 👏") : "Le carte rimaste vanno a " + vm.nomi.opp, "");
     else if (vm.rifatta && m.rifK !== chiaveRound) {
       m.rifK = chiaveRound;
       sceltaBanner(m, "👑 Tre Re in tavola: si rimescola!", "");
@@ -2596,7 +2603,7 @@
 
     // ---- scritte grandi: SCOPA!, le carte rimaste, i tre Re ----
     if (vm.presa && vm.presa.scopa) sceltaBanner(m, null);   // (la scopa ha il suo momento: momentoScopa)
-    else if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.mio ? (cb.guarda ? "Le carte rimaste vanno a " + vm.nomi.io : "Le carte rimaste sono tue! 🙌") : "Le carte rimaste vanno a " + vm.nomi.opp, "");
+    else if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.mio ? (cb.guarda ? "Le carte rimaste vanno a " + vm.nomi.io : "Le carte rimaste sono tue! 👏") : "Le carte rimaste vanno a " + vm.nomi.opp, "");
     else if (vm.rifatta && m.rifK !== chiaveRound) {
       m.rifK = chiaveRound;
       sceltaBanner(m, "👑 Tre Re in tavola: si rimescola!", "");
@@ -3514,7 +3521,7 @@
 
     // ---- le scritte: le carte rimaste, i tre Re, come prendere, gli avvisi ----
     var chiaveMano = vm.pid + ":" + vm.nMano;
-    if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.seat === io && !vm.guarda ? "Le carte rimaste sono tue! 🙌" : "Le carte rimaste vanno a " + vm.nomi[vm.presa.seat], "");
+    if (vm.presa && vm.presa.resto) sceltaBanner(m, vm.presa.seat === io && !vm.guarda ? "Le carte rimaste sono tue! 👏" : "Le carte rimaste vanno a " + vm.nomi[vm.presa.seat], "");
     else if (vm.rifatta && S3.rifK !== chiaveMano) {
       S3.rifK = chiaveMano;
       sceltaBanner(m, "👑 Tre Re in tavola: si rimescola!", "");
@@ -3775,7 +3782,7 @@
     var chiaveMano = vm.pid + ":" + vm.nMano, testo = null, forte = false;
     if (vm.rifatta && S3.rifK !== chiaveMano) { S3.rifK = chiaveMano; S3.rifFino = Date.now() + 2600; }
     if (vm.presa && vm.presa.scopa) { testo = (vm.presa.seat === io && !vm.guarda ? "SCOPA!" : "SCOPA di " + vm.nomi[vm.presa.seat] + "!") + " 🧹"; forte = true; }
-    else if (vm.presa && vm.presa.resto) testo = vm.presa.seat === io && !vm.guarda ? "Le carte rimaste sono tue! 🙌" : "Le carte rimaste vanno a " + vm.nomi[vm.presa.seat];
+    else if (vm.presa && vm.presa.resto) testo = vm.presa.seat === io && !vm.guarda ? "Le carte rimaste sono tue! 👏" : "Le carte rimaste vanno a " + vm.nomi[vm.presa.seat];
     else if (mioTurno && cartaSel && opts.length >= 2) testo = opts[0].length === 1 ? "Tocca la carta verde da prendere." : "Tocca le carte verdi che sommano a " + cartaSel.v + ".";
     else if (S3.rifK === chiaveMano && Date.now() < (S3.rifFino || 0)) testo = "👑 Tre Re in tavola: si rimescola!";
     if (testo) {

@@ -4148,7 +4148,7 @@ window.SG_ASTA_MONDI.scuderia = {
     sorpasso: { posto: "pilota", nome: "Il sorpasso", e: "🏎️" },
     acquazzone: { posto: "accessorio", nome: "L'acquazzone", e: "🌧️" },
     rettilineo: { posto: "accessorio", nome: "Il rettilineo", e: "💨" },
-    pitstop: { posto: "box", nome: "Il pit stop", e: "🛞" },
+    pitstop: { posto: "box", nome: "Il pit stop", e: "⏱️" },
     guasto: { posto: "box", nome: "Il guasto", e: "🔧" },
     caos: { posto: "asso", nome: "Caos in pista", e: "🌀" },
     reclamo: { posto: "asso", nome: "I commissari", e: "📋" }
@@ -4166,7 +4166,7 @@ window.SG_ASTA_MONDI.scuderia = {
       pitstop: "Tutti dentro per la sosta: tocca a chi sta ai box.", guasto: "Si accende una spia: tocca a chi sta ai box.",
       caos: "In pista succede di tutto: tocca al tifo in tribuna.", reclamo: "I commissari vogliono vederci chiaro: tocca al tifo in tribuna.",
       volata: "Due macchine e una coppa: decidono il pilota e il tifo." },
-    ok: "✅ {n} fila via", cura: "🛞 La macchina di {n} torna nuova", male: "🏳️ {n} si ritira", ferito: "💥 Macchina ammaccata per {n}", scappa: "🏃 Ai box non c'è più nessuno",
+    ok: "✅ {n} fila via", cura: "⏱️ La macchina di {n} torna nuova", male: "🏳️ {n} si ritira", ferito: "💥 Macchina ammaccata per {n}", scappa: "🏃 Ai box non c'è più nessuno",
     perde: { pilota: "❌ {n} senza pilota: guida un volontario", accessorio: "❌ {n} resta senza accessorio", box: "❌ {n} resta senza nessuno ai box", asso: "❌ In tribuna nessuno tifa più per {n}" },
     fuori: "🏳️", feritoIcona: "💥", vivi: ["🏎️", "in gara"], alba: "🏁 Il traguardo", vince: "🏆 {n} vince il Gran Premio!",
     att: "👀 Si fa notare: ", coppia: "🤝 Si danno la scia: con ", incontro: "🅿️ Nel paddock", allea: "🤝 Patto ai box: ci si copre le spalle",

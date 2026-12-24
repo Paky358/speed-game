@@ -4289,7 +4289,7 @@ window.SG_ASTA_MONDI.naufraghi = {
   N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.804,"salvato":1.537,"riparo":1.189,"piano":0.71},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.914,"salvato":1.294,"riparo":1.176,"piano":0.856},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.906,"salvato":1.165,"riparo":1.197,"piano":0.972}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     fasi: ["Giorno 1", "Giorno 3", "Giorno 7", "Giorno 12", "Giorno 20", "Giorno 33", "Giorno 47", "Giorno 64", "Giorno 90", "Giorno 120"], fasiDuello: "L'ultimo giorno",  faseIcona: "🏝️",
-    posto: { salvato: "🧳 Salvato", riparo: "🛖 Riparo", compagno: "👥 Compagno", piano: "🗺️ Piano" },
+    posto: { salvato: "🧳 Salvato", riparo: "⛺ Riparo", compagno: "🦜 Compagno", piano: "🗺️ Piano" },
     spiega: { sbarco: "La nave è andata: tocca a quello che hai salvato.", fame: "Si cerca da mangiare: tocca a quello che hai salvato.",
       tempesta: "Arriva la tempesta: tocca ai ripari.", notte: "Rumori nella giungla: tocca ai ripari.",
       malanno: "Qualcuno non si sente bene: tocca ai compagni.", indigeni: "Arrivano gli abitanti dell'isola: tocca ai compagni.",

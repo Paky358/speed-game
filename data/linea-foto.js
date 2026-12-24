@@ -954,7 +954,6 @@ window.SG_TL_FOTO = {
   "musica|Antonello Venditti canta «Grazie Roma»": "9/91/Antonello_Venditti_2.jpg|246",
   "musica|Antonello Venditti canta «Notte prima degli esami»": "b/b9/Venditti_padova.jpg|500",
   "musica|Arisa vince Sanremo con «Controvento»": "3/3b/Arisa_-_Conferenza_stampa_al_Festival_di_Sanremo_2026_01_(cropped).jpg|1863",
-  "musica|Ai Mondiali in Italia risuona «Un'estate italiana» di Bennato e Nannini": "e/ef/PERX0133_15.jpg|2736",
   "musica|Blanco prende a calci i fiori sul palco di Sanremo": "5/53/Blanco_during_an_interview_for_Radio_Bruno_in_2022.png|806",
   "musica|Bob Marley suona allo stadio San Siro di Milano": "3/3a/Bob-Marley-in-Concert_Zurich_05-30-80.jpg|600",
   "musica|Bruce Springsteen fa il suo primo concerto in Italia, a San Siro": "9/93/Bruce_Springsteen_Springsteen-79_(cropped).jpg|3068",

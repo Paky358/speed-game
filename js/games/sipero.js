@@ -995,7 +995,7 @@
   var QUI = null;
   function ominoProfilo(nome) {
     if (QUI) { var PR = window.SGCuore && SGCuore.prepara, G = PR && PR.gettoneScelto ? PR.gettoneScelto(nome, QUI.indexOf(nome)) : null; if (G) return G; }
-    try { var p = window.SGNube && SGNube.disponibile() && SGNube.profilo(); return p && p.omino && String(p.nome || "").trim().toLowerCase() === String(nome || "").trim().toLowerCase() ? p.omino : null; } catch (e) { return null; }
+    try { var p = window.SGNube && SGNube.disponibile() && SGNube.profilo(); return p && p.omino && String(p.nome || "").trim().toLowerCase() === String(nome || "").trim().toLowerCase() ? p.omino : (window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite(nome || "")) || null; } catch (e) { return null; }
   }
   function avatarHtml(nome, omino) {
     var cfg = omino || ominoProfilo(nome) || (window.SGOmino && SGOmino.casuale ? SGOmino.casuale(nome) : null);

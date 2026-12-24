@@ -212,3 +212,9 @@ I conti: `D:/SG-scopa-classificata/` (una mano: `mano.js`, `mano.txt`, `punti-ma
 - **Chi ospita tiene la partita sul suo telefono**: se ricarica torna in circa un secondo (provato), se sparisce in 2 la partita si ferma.
 - **Il conto a fine mano** dura circa 20 secondi e chi vince o perde lo vede solo lì: bello con gli amici, lungo se ripetuto con sconosciuti.
 - **Messaggi e reazioni**: con sconosciuti servono solo frasi pronte.
+
+## Ripasso della notte da ospite nuovo (24 dic 2026)
+- Partite intere su 360×640 di Scopa (Bot, in tre, online), 2 vs 2 e Scopone (Bot e online), con nomi lunghi. Strumenti e foto in `D:/SG-carte-notte/` (`giri.sh`).
+- **Il gettone da ospite**: `mioAvatar` guardava solo il profilo; ora chiede anche `SGCuore.gettoneOspite()` (core.js). Un gioco nuovo usa `t.mioOmino`; se legge `SGNube.profilo()` da solo, da ospite esce un gettone di riserva.
+- **Il fumetto di chi sta in alto** (`fumettoSedia`): se esce a destra si accosta; se coprirebbe la targa va sotto (classe `sotto`).
+- Ancora del proprietario: la Scopa nel torneo dalla saletta.

@@ -9,3 +9,9 @@ Partite intere guardate a 360x640 e 412x915: in 4 con due ospiti dal link e uno 
 - Chi arriva tardi legge in alto solo «✋ Entri al prossimo turno».
 - «🤷 Passo» sta al centro, online come sullo stesso telefono.
 - Prove: `.agents/skills/prova-nel-browser/unaparola/base.js` (up1-up6) e `controllo.js` (`upmisto`, le partite con le foto; ogni partita nel suo browser).
+
+## 🔎 Rilettura delle parole (24 dic 2026, lavoro della notte ordinato dal proprietario tramite il Cervello)
+600 rilette da un aiutante, che ne segnalava 27; decise a mano: 19 tolte, 0 spostate, 0 nuove. Ora sono 581.
+- **Tolte** (non si ripropongono): foresta, cucinare, cantare, panettiere, uragano, lampadina, fotografia, marionetta, nuotare, sciare, pescare, fischiare, flirt, spumante, gossip, obbligo, capoufficio, testamento, paillettes. O chi indovina dice un'altra parola (bosco, fornaio, champagne) o c'è già la gemella nella lista.
+- **Lasciate apposta** parole vicine ma con indizi diversi: patatine, mercato, ghiacciaio, gelateria, pizzaiolo, giardiniere, calciatore, cantante, ragnatela.
+- Nessun annuncio nelle novità: il gioco è tra quelli «in arrivo», chi gioca non lo vede ancora.
