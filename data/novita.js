@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 752,
+    data: "24 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: bonus sempre in vista",
+    descrizione: [
+      "Nei quadretti della giornata l'ultimo bonus non finisce più sotto lo scarpino di chi è in campo.",
+      "Anche in tanti, i nomi lunghi si leggono interi sul podio e nella pagella di chi vince.",
+      "A fine partita gli avvisi, come il livello e le figurine, non coprono più i tuoi punti da allenatore."
+    ]
+  },
+  {
     v: 751,
     data: "24 dicembre 2026",
     titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",

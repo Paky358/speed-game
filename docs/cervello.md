@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 05:01 · ⚽ Mini Asta del Fanta, secondo giro da ospite nuovo su telefono piccolo (notte, dal Cervello) · PUBBLICATO · tre partite online intere (una in 4, due in 8), nessuna schermata ferma. Corretti: lo scarpino copriva l'ultimo bonus, nomi spezzati sul podio in 8 e tagliati accanto a «Vince», «Anna e Leo e Giulia», avvisi sopra i punti da allenatore (novità v752) · lavori-in-corso + master
 - 24 dic 2026 04:56 · ✍️ Nomi, Cose e Città: rilettura dell'elenco delle parole buone · PUBBLICATO · 11.780 rilette, 154 tolte, 2 corrette, ora 11.626 (senza novità: il gioco è in arrivo, non ancora in prima schermata) · lavori-in-corso + master
 - 24 dic 2026 04:56 · 🤐 Taboo (nascosto): rilettura di tutte le carte · PUBBLICATO · 1.372 rilette, 19 tolte, 61 corrette, 45 passate da difficili a facili, ora 1.353 (senza novità: il gioco è nascosto) · lavori-in-corso + master
 - 24 dic 2026 04:50 · ☝️ Una parola sola: rilettura di tutte le parole · PUBBLICATO · 600 rilette, 19 tolte, 0 spostate, ora 581 (senza novità: il gioco è in arrivo, non ancora in prima schermata) · lavori-in-corso + master

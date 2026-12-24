@@ -12275,7 +12275,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!vivoRivela(R)) return;
       var primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
       R.provaM = "oro"; scopriPunti(R);
-      (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; nomeStretto(x.B.nodo.querySelector(".st-pf-testa span"), 9); });   // (24 dic 2026: accanto a «Vince» restava «Domenico_…»)
+      (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; var nn = x.B.nodo.querySelector(".st-pf-testa span"); nomeStretto(nn, 9); if (primi > 1 && nn && nn.scrollWidth > nn.clientWidth) { x.B.pos.textContent = "🏆 Pari"; nomeStretto(nn, 9); } });   // (24 dic 2026: accanto a «Vince» restava «Domenico_…»)
       if (!inRitardo(R)) { FX.festa(); SUONI.boato(1.25); vibra([40, 60, 40]); try { if (window.SGStudio && SGStudio.coriandoli) SGStudio.coriandoli(70); } catch (e) {} }
       R.dopo(window.__oroMs || ORO_MS, function () {   // (__oroMs: solo per le foto ferme)
         if (!vivoRivela(R)) return;
