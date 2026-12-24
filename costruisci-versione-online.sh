@@ -40,6 +40,10 @@ if [ "$CITTA" = si ]; then
 VER=$(impronta "$EXTRA")
 fi
 
+# 💤 i contenuti pronti ma ancora SPENTI (24 dic 2026: i temi «La Scuderia» e «I Naufraghi» dell'Asta, 750 KB): senza questa riga finirebbero nel cuore,
+# scaricati da tutti all'apertura per niente. Quando si accendono si mettono nel loro pezzo di js/elenco-giochi.js e si tolgono da qui.
+SPENTI="data/asta-scuderia.js data/asta-scuderia-frasi.js data/asta-naufraghi.js data/asta-naufraghi-frasi.js"
+
 # ---- 📦 i pezzi dei giochi (le righe pezzo("…", "…") dell'elenco): un file per pezzo, col pezzo d'impronta ----
 rm -rf dist/giochi; mkdir -p dist/giochi
 PEZZI_FILE=" "      # tutti i file che stanno in un pezzo (questi NON vanno nel cuore)
@@ -104,7 +108,7 @@ CUORE="$TMP/cuore.js"
   echo ''
   # (questi di solito stanno in un pezzo: qui solo se nessun pezzo li ha)
   for f in js/studio.js js/studio-piatto.js js/asta-sala-arte.js js/asta-stadio-arte.js js/asta-maglie.js js/chidinoi-arte.js js/chidinoi-foto.js; do [ "$f" = "$STUDIO_NO" ] || aggiungi "$f"; done
-  for f in data/*.js; do [ -e "$f" ] && [ "$f" != data/novita.js ] && aggiungi "$f"; done
+  for f in data/*.js; do [ -e "$f" ] && [ "$f" != data/novita.js ] && case " $SPENTI " in *" $f "*) false;; *) true;; esac && aggiungi "$f"; done
   for f in js/games/*.js; do [ -e "$f" ] && aggiungi "$f"; done
   cat "$ELENCO"   # 📦 l'elenco dei giochi: le schede (per la home) e i pezzi da scaricare quando si gioca
   echo ''
