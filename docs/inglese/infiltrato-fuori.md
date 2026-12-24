@@ -1,0 +1,385 @@
+# L'Infiltrato in inglese: le coppie italiane lasciate fuori perché le capisce solo chi vive in Italia
+
+Restano tutte nel gioco italiano. Fatto il 24 dic 2026.
+
+- cibo · Chiacchiere/Struffoli — dolci italiani
+- cibo · Roast beef/Vitello tonnato — piatto italiano
+- cibo · Insalata russa/Cocktail di gamberi — antipasti italiani
+- cibo · Pasta al tonno/Spaghetti aglio e olio — primi italiani
+- cibo · Pizza con l'ananas/Carbonara con la panna — scherzo italiano
+- cibo · Sushi del supermercato/Pizza surgelata — coppia debole
+- cibo · Bucatini/Linguine — pasta poco nota
+- cibo · Olive ascolane/Mozzarelline fritte — specialità italiane
+- cibo · Frittura di pesce/Impepata di cozze — piatti italiani
+- cibo · Carpaccio/Tartare — poco noti
+- cibo · Bresaola/Speck — salumi italiani
+- cibo · Gyoza/Bao — poco noti
+- cibo · Orzo/Ginseng — bevande italiane
+- cibo · Affogato/Crema di caffè — poco noto
+- cibo · Fish and chips/Bastoncini di pesce — parola in comune
+- cibo · Stracciatella/Fiordilatte — gusti italiani
+- cibo · Tofu/Seitan — seitan poco noto
+- cibo · Scaloppina/Saltimbocca — piatti italiani
+- cibo · Caponata/Peperonata — piatti italiani
+- cibo · More/Ribes — frutti poco chiari
+- cibo · Limoncino/Mirto — liquori italiani
+- cibo · Piadineria/Kebabbaro — negozi italiani
+- cibo · Bollito/Brasato — piatti italiani
+- cibo · Biscotto/Fetta biscottata — fetta biscottata
+- cibo · Pane/Grissino — parole si contengono
+- cibo · Minestrone/Passato di verdure — minestre italiane
+- cibo · Polenta/Purè di patate — polenta poco nota
+- cibo · Succo di frutta/Spremuta — succhi quasi uguali
+- cibo · Frullato/Centrifuga — troppo simile smoothie
+- cibo · Uovo sodo/Uovo al tegamino — parola in comune
+- cibo · Tagliolini/Pappardelle — pasta italiana
+- cibo · Pizza al taglio/Pinsa — pizze italiane
+- cibo · Maritozzo/Bomba fritta — dolci italiani
+- cibo · Cantucci/Amaretti — biscotti italiani
+- cibo · Savoiardi/Lingue di gatto — biscotti italiani
+- cibo · Zabaione/Crema pasticcera — creme italiane
+- cibo · Cremino/Gianduiotto — cioccolatini italiani
+- cibo · Cioccolatino/Confetto — confetti italiani
+- cibo · Radicchio/Cicoria — verdure italiane
+- cibo · Gnocco fritto/Panzerotto — fritti italiani
+- cibo · Pasta e fagioli/Ribollita — piatti italiani
+- cibo · Pizza margherita/Pizza marinara — parola in comune
+- cibo · Pasta frolla/Pan di Spagna — impasti tecnici
+- cibo · Marshmallow/Gelatina — gelatina ambigua
+- cibo · Brioche/Ciambellone — dolci italiani
+- cibo · Frollino/Sfogliatina — biscotti italiani
+- cibo · Fetta al latte/Plumcake confezionato — merendine italiane
+- animali · Guscio/Corazza — coppia debole
+- animali · Croccantini/Bocconcini — cibo per animali
+- animali · Gufo/Civetta — parole si contengono
+- animali · Cammello/Dromedario — dromedario poco noto
+- animali · Ostrica/Cozza nera — ostrica già usata
+- natura · Mareggiata/Acquazzone — mareggiata debole
+- natura · Macchia mediterranea/Pineta — paesaggio mediterraneo
+- natura · Scirocco/Tramontana — venti italiani
+- corpo · Frangia/Ciuffo — parole solo regionali
+- corpo · Scheletro/Teschio — teschio già usato
+- azioni · Telefonare/Citofonare — citofono poco comune
+- azioni · Sbadigliare/Stiracchiarsi — sbadiglio già usato
+- scuola · Ripetizioni/Doposcuola — doposcuola italiano
+- scuola · Occupazione/Autogestione — proteste italiane
+- scuola · Fuori corso/Ripetente — università italiana
+- scuola · Ricevimento genitori/Consiglio di classe — riunioni italiane
+- feste · Sanremo/Eurovision — festival italiano
+- feste · Torta di compleanno/Torta nuziale — parola in comune
+- feste · Tombolata/Cenone — tradizione italiana
+- feste · Vigilia/Santo Stefano — non ovunque
+- mezzi · Intercity/Regionale — treni italiani
+- mezzi · Carro armato/Jeep — mezzi militari
+- mezzi · Catena della bici saltata/Freni che fischiano — coppia debole
+- mezzi · Patente/Targa — parola in comune
+- mezzi · Roulotte/Camper — quasi sinonimi
+- casa · Trapano/Avvitatore — stessa parola
+- tecno · SIM/Scheda di memoria — parola ripetuta
+- tecno · Pile/Batteria dell'auto — stessa parola
+- tecno · Telefono nel riso/Spegni e riaccendi — frase italiana
+- tecno · Like/Cuoricino — stessa cosa
+- tecno · Fibra/ADSL — troppo tecnico
+- vestiti · Gilet/Cardigan — cambia senso
+- vestiti · Cintura/Bretelle — cambia senso
+- social · Too Good To Go/Groupon — poco noti
+- social · Spunta blu/Spunta grigia — parola ripetuta
+- lavoro · Schedina/Superenalotto — scommesse italiane
+- lavoro · 730/ISEE — moduli italiani
+- lavoro · Conto corrente/Libretto di risparmio — parola ripetuta
+- lavoro · Part-time/Tempo pieno — parola ripetuta
+- lavoro · Canone Rai/Bollo auto — tasse italiane
+- lavoro · Mail/PEC — PEC italiana
+- lavoro · Carta di credito/Bancomat — parola ripetuta
+- persone · Bagarino/Parcheggiatore abusivo — figure italiane
+- persone · Tecnico della caldaia/Antennista — tecnici italiani
+- sport · Sette e mezzo/Mercante in fiera — carte italiane
+- sport · Pallavolo/Beach volley — parola contenuta
+- sport · Golf/Minigolf — parola contenuta
+- quotidiano · Strisce blu/Strisce gialle — strisce italiane
+- quotidiano · Spese condominiali/Spese di riscaldamento — spese italiane
+- quotidiano · Nonno/Bisnonno — parola contenuta
+- quotidiano · Briscola/Scala quaranta — carte italiane
+- quotidiano · Poker/Blackjack — gioco d'azzardo
+- quotidiano · Roulette/Slot machine — gioco d'azzardo
+- quotidiano · Gratta e vinci/Lotteria — gioco d'azzardo
+- serie · Gomorra/Suburra — solo italiane
+- serie · Mare Fuori/SKAM Italia — solo italiana
+- serie · Don Matteo/Che Dio ci aiuti — solo italiane
+- serie · Doc - Nelle tue mani/Braccialetti rossi — solo italiane
+- serie · Glee/Violetta — poco noto
+- serie · Hamtaro/Doraemon — poco noto
+- serie · Holly e Benji/Inazuma Eleven — poco noti
+- serie · Quo vado?/Benvenuti al Sud — film italiani
+- serie · Tre uomini e una gamba/Così è la vita — film italiani
+- serie · Notte prima degli esami/Tre metri sopra il cielo — film italiani
+- serie · Fantozzi/L'allenatore nel pallone — film italiani
+- serie · Ciao Darwin/Avanti un altro — programmi italiani
+- serie · 4 Ristoranti/Cucine da incubo — programmi italiani
+- serie · Italia's Got Talent/Tú sí que vales — doppione italiano
+- serie · Art Attack/La Melevisione — programmi italiani
+- serie · Belve/Verissimo — programmi italiani
+- serie · Domenica In/Pomeriggio Cinque — programmi italiani
+- serie · TG1/Studio Aperto — telegiornali italiani
+- serie · Tolo Tolo/Cado dalle nubi — film italiani
+- serie · Sole a catinelle/Che bella giornata — film italiani
+- serie · Spirit/Balto — poco noti
+- personaggi · Nobita/Charlie Brown — poco noto
+- personaggi · La Pimpa/Barbapapà — poco noti
+- personaggi · Gatto e la Volpe/Banda Bassotti — coppie italiane
+- personaggi · Calimero/Pulcino Pio — poco noti
+- personaggi · Pinocchio/Lucignolo — poco noto
+- personaggi · Geronimo Stilton/Topo Gigio — poco noti
+- eroi · Talking Tom/Pou — poco noto
+- eroi · Lupin III/Detective Conan — poco noto
+- eroi · Dylan Dog/Diabolik — fumetti italiani
+- eroi · Tex Willer/Lucky Luke — poco noti
+- eroi · Goldrake/Mazinga — poco noti
+- eroi · Paperinik/Superpippo — poco noti
+- famosi · The Jackal/Casa Surace — youtuber italiani
+- famosi · Aldo Giovanni e Giacomo/Ficarra e Picone — comici italiani
+- famosi · Luciana Littizzetto/Geppi Cucciari — comiche italiane
+- famosi · Maurizio Crozza/Virginia Raffaele — comici italiani
+- famosi · Antonino Cannavacciuolo/Bruno Barbieri — chef italiani
+- famosi · Carlo Cracco/Giorgio Locatelli — chef italiani
+- famosi · Benedetta Rossi/Antonella Clerici — cuoche italiane
+- famosi · Chiara Ferragni/Giulia De Lellis — influencer italiane
+- famosi · Ilary Blasi/Michelle Hunziker — conduttrici italiane
+- famosi · Alessia Marcuzzi/Simona Ventura — conduttrici italiane
+- famosi · Flavio Insinna/Enrico Papi — conduttori italiani
+- famosi · Frank Matano/Lillo — comici italiani
+- famosi · Angelo Pintus/Enrico Brignano — comici italiani
+- famosi · Pio e Amedeo/I soliti idioti — comici italiani
+- famosi · Claudio Bisio/Diego Abatantuono — attori italiani
+- famosi · Pierfrancesco Favino/Alessandro Gassmann — attori italiani
+- famosi · Raoul Bova/Riccardo Scamarcio — attori italiani
+- famosi · Paolo Villaggio/Lino Banfi — attori italiani
+- famosi · Gianmarco Tamberi/Marcell Jacobs — atleti italiani
+- famosi · Marco Pantani/Vincenzo Nibali — ciclisti italiani
+- famosi · Marc Márquez/Pecco Bagnaia — poco noti
+- famosi · Luca Argentero/Can Yaman — poco noti
+- famosi · Giorgio Panariello/Leonardo Pieraccioni — comici italiani
+- famosi · Fabio De Luigi/Nino Frassica — comici italiani
+- famosi · Alessandro Borghese/Iginio Massari — chef italiani
+- famosi · Belén Rodríguez/Elisabetta Canalis — showgirl italiane
+- famosi · Diletta Leotta/Ilaria D'Amico — giornaliste italiane
+- famosi · Vasco Rossi/Ligabue — rocker italiani
+- famosi · Laura Pausini/Giorgia — cantanti italiane
+- famosi · Gianni Morandi/Al Bano — cantanti italiani
+- famosi · Eros Ramazzotti/Jovanotti — cantanti italiani
+- famosi · Ultimo/Tiziano Ferro — cantanti italiani
+- famosi · Sinner/Berrettini — tennisti italiani
+- famosi · Benigni/Verdone — comici italiani
+- famosi · Fiorello/Checco Zalone — comici italiani
+- famosi · Mike Bongiorno/Pippo Baudo — presentatori italiani
+- famosi · Paolo Bonolis/Gerry Scotti — presentatori italiani
+- famosi · Amadeus/Carlo Conti — presentatori italiani
+- famosi · Mina/Ornella Vanoni — cantanti italiane
+- famosi · Måneskin/Pooh — band italiane
+- famosi · Tom Hanks/Tom Cruise — stesso nome
+- musica · Ghali/Rocco Hunt — rapper italiani
+- musica · Gianna Nannini/Loredana Bertè — cantanti italiane
+- musica · Toto Cutugno/Pupo — cantanti italiani
+- musica · Gigi D'Alessio/Nino D'Angelo — cantanti napoletani
+- musica · The Kolors/Boomdabash — band italiane
+- musica · Francesca Michielin/Noemi — cantanti italiane
+- musica · Olly/Alfa — cantanti italiani
+- musica · Elettra Lamborghini/Baby K — cantanti italiane
+- musica · Bob Marley/Bob Dylan — stesso nome
+- musica · Lucio Dalla/Lucio Battisti — cantautori italiani
+- musica · Fabrizio De André/Francesco Guccini — cantautori italiani
+- musica · Renato Zero/Claudio Baglioni — cantanti italiani
+- musica · Max Pezzali/Biagio Antonacci — cantanti italiani
+- musica · Fedez/J-Ax — rapper italiani
+- musica · Elodie/Emma Marrone — cantanti italiane
+- musica · Mahmood/Blanco — cantanti italiani
+- musica · Adriano Celentano/Domenico Modugno — cantanti italiani
+- musica · Antonello Venditti/Francesco De Gregori — cantautori italiani
+- musica · Pino Daniele/Edoardo Bennato — cantautori italiani
+- musica · Negramaro/Modà — band italiane
+- musica · Marco Mengoni/Francesco Gabbani — cantanti italiani
+- musica · Achille Lauro/Sfera Ebbasta — rapper italiani
+- musica · Giuseppe Verdi/Giacomo Puccini — poco noti
+- musica · Annalisa/Alessandra Amoroso — cantanti italiane
+- musica · Raf/Umberto Tozzi — cantanti italiani
+- musica · Cesare Cremonini/Max Gazzè — cantanti italiani
+- musica · Marracash/Guè — rapper italiani
+- musica · Salmo/Fabri Fibra — rapper italiani
+- musica · Angelina Mango/Arisa — cantanti italiane
+- musica · Pinguini Tattici Nucleari/Thegiornalisti — band italiane
+- anni90 · Rossana/Piccoli problemi di cuore — anime italianizzati
+- anni90 · Ken il guerriero/L'Uomo Tigre — poco noti
+- anni90 · Calippo/Solero — gelati italiani
+- anni90 · Scubidù/Perline — moda italiana
+- anni90 · Totally Spies/Martin Mystère — poco noto
+- anni90 · Goleador/Fruittella — caramelle italiane
+- anni90 · Tegolino/Kinder Brioss — merendine italiane
+- anni90 · Tonio Cartonio/Giovanni Muciaccia — presentatori italiani
+- anni90 · Striscia la notizia/Le Iene — programmi italiani
+- anni90 · Uomini e donne/Amici — programmi italiani
+- anni90 · Il Commissario Rex/Distretto di polizia — poco noti
+- anni90 · Medico in famiglia/I Cesaroni — serie italiane
+- anni90 · Lady Oscar/Candy Candy — anime italianizzati
+- anni90 · 883/Articolo 31 — band italiane
+- anni90 · Lira/Euro — lire italiane
+- anni90 · Radio Deejay/Radio Italia — radio italiane
+- anni90 · Zelig/Colorado — programmi italiani
+- anni90 · Carràmba! Che sorpresa/C'è posta per te — programmi italiani
+- anni90 · Mara Venier/Raffaella Carrà — conduttrici italiane
+- anni90 · Mai dire gol/Quelli che il calcio — programmi italiani
+- anni90 · Caramelle Rossana/Mou — caramelle italiane
+- anni90 · Fruttolo/Danette — yogurt italiani
+- anni90 · Volantini dei giocattoli/Catalogo Postalmarket — catalogo italiano
+- estate · Lido/Spiaggia libera — stabilimenti italiani
+- estate · Animazione/Mini club — gergo italiano
+- estate · Gargano/Salento — zone italiane
+- estate · Rimini/Riccione — località italiane
+- estate · Viareggio/Forte dei Marmi — località italiane
+- estate · Elba/Lampedusa — isole italiane
+- calcio · Lautaro Martinez/Victor Osimhen — poco noti
+- calcio · Rafael Leão/Khvicha Kvaratskhelia — poco noti
+- calcio · Paulo Dybala/Federico Chiesa — poco noti
+- calcio · Romelu Lukaku/Olivier Giroud — poco noti
+- calcio · Nicolò Barella/Sandro Tonali — poco noti
+- calcio · Christian Pulisic/Theo Hernández — poco noti
+- calcio · Mike Maignan/Wojciech Szczesny — poco noti
+- calcio · Filippo Inzaghi/Christian Vieri — poco noti
+- calcio · Antonio Conte/Massimiliano Allegri — poco noti
+- calcio · Simone Inzaghi/Gian Piero Gasperini — poco noti
+- calcio · Luciano Spalletti/Maurizio Sarri — poco noti
+- calcio · Cagliari/Lecce — squadre minori
+- calcio · Como/Monza — squadre minori
+- calcio · Andriy Shevchenko/Hernán Crespo — poco noti
+- calcio · Marcus Thuram/Dusan Vlahovic — poco noti
+- calcio · Serie A/Serie B — solo italiana
+- calcio · Champions League/Europa League — parola comune
+- calcio · Scudetto/Coppa Italia — solo italiana
+- calcio · Fiorentina/Atalanta — squadre minori
+- calcio · Sampdoria/Genoa — squadre minori
+- calcio · Gol annullato/Autogol — parola comune
+- calcio · Tempi supplementari/Recupero — parola comune
+- calcio · Curva/Gradinata — solo italiana
+- calcio · Fantacalcio/Totocalcio — solo italiana
+- calcio · Gattuso/Materazzi — poco noti
+- calcio · Difesa a zona/Marcatura a uomo — parola comune
+- calcio · Gazzetta dello Sport/Corriere dello Sport — giornali italiani
+- calcio · DAZN/Sky — tv locali
+- calcio · Sacchi/Capello — poco noti
+- calcio · Vialli/Zola — poco noti
+- calcio · Chiellini/Bonucci — poco noti
+- calcio · Insigne/Immobile — poco noti
+- storia · Aquila romana/Lupa capitolina — poco nota
+- storia · Filo di Arianna/Tela di Penelope — miti difficili
+- storia · Pomo della discordia/Mela di Newton — parola comune
+- storia · Ettore/Paride — nome ambiguo
+- storia · Romolo/Enea — poco noto
+- storia · Lorenzo il Magnifico/Machiavelli — poco noti
+- storia · Etruschi/Fenici — poco noti
+- storia · Pompei/Ercolano — poco nota
+- storia · Rivoluzione francese/Rivoluzione industriale — parola comune
+- storia · Vittorio Emanuele II/Cavour — solo italiana
+- storia · Giuseppe Garibaldi/Camillo Benso di Cavour — solo italiana
+- storia · Impero romano/Impero ottomano — parola comune
+- storia · Prima guerra mondiale/Seconda guerra mondiale — tragedie
+- storia · Guerra fredda/Guerra del Vietnam — tragedie
+- storia · Muraglia cinese/Vallo di Adriano — parola comune
+- storia · Peste nera/Colera — tragedie
+- storia · Medici/Borgia — poco noti
+- storia · Seneca/Cicerone — poco noti
+- storia · Marco Antonio/Ottaviano — stessa persona
+- storia · Adriano/Traiano — poco noti
+- storia · Federico II/Barbarossa — poco noti
+- storia · Francesco d'Assisi/Antonio da Padova — religione
+- storia · Maria Teresa d'Austria/Sissi — poco noti
+- storia · Hernán Cortés/Francisco Pizarro — poco noti
+- storia · Sbandieratori/Banda di paese — solo italiana
+- marche · Roadhouse/America Graffiti — catene italiane
+- marche · Superga/Golden Goose — marche italiane
+- marche · Hogan/Tod's — marche italiane
+- marche · Yankee Candle/Thun — solo italiana
+- marche · Vileda/Swiffer — poco note
+- marche · Ace/Napisan — solo italiana
+- marche · Sofficini/4 Salti in Padella — solo italiana
+- marche · Crodino/Sanbittèr — solo italiana
+- marche · Mulino Bianco/Balocco — solo italiana
+- marche · Chicco/Prénatal — solo italiana
+- marche · Schweppes/Lemonsoda — poco note
+- marche · Tronky/Loacker — solo italiana
+- marche · Nescafé/Ciobar — solo italiana
+- marche · Flying Tiger/Disney Store — poco note
+- marche · Scottex/Tempo — marche locali
+- marche · Coccolino/Vanish — marche locali
+- marche · Viakal/Anitra WC — marche locali
+- marche · MSC Crociere/Alpitour — poco note
+- marche · Fiesta/Kinder Delice — solo italiana
+- marche · Pan di Stelle/Gocciole — solo italiana
+- marche · Baiocchi/Nutella Biscuits — solo italiana
+- marche · Algida/Sammontana — solo italiana
+- marche · Moretti/Ichnusa — birre locali
+- marche · Nespresso/Bialetti — poco note
+- marche · Barilla/De Cecco — marche italiane
+- marche · Rio Mare/Simmenthal — solo italiana
+- marche · Esselunga/Coop — solo italiana
+- marche · Conad/Carrefour — solo italiana
+- marche · Decathlon/Cisalfa — poco note
+- marche · Dacia/Citroën — poco note
+- marche · MediaWorld/Unieuro — solo italiana
+- marche · Mastro Lindo/Chanteclair — solo italiana
+- marche · TIM/Vodafone — operatori locali
+- marche · WindTre/Iliad — solo italiana
+- marche · Kinder Cereali/Duplo — solo italiana
+- marche · Pocket Coffee/Mon Chéri — poco note
+- marche · Giovanni Rana/Buitoni — solo italiana
+- marche · Guess/Liu Jo — poco note
+- marche · Poste Italiane/Bartolini — solo italiana
+- marche · Ritz/Tuc — poco note
+- marche · Galbani/Granarolo — solo italiana
+- marche · Vicks/Benagol — marche locali
+- marche · Aspirina/Tachipirina — marche locali
+- marche · Saccottino/Flauti — solo italiana
+- marche · Sottilette/Leerdammer — solo italiana
+- marche · Virgin Active/McFit — poco note
+- marche · Fiordifragola/Liuk — solo italiana
+- marche · Pritt/Vinavil — solo italiana
+- marche · Bostik/Attak — solo italiana
+- serata · Night club/Casinò — scommesse
+- serata · Primo appuntamento/Appuntamento al buio — parola comune
+- serata · Addio al celibato/Addio al nubilato — parola comune
+- serata · Fuga d'amore/Nozze segrete — sinonimi
+- serata · Cena di classe/Reunion — parola comune
+- serata · Festa in piscina/Festa in spiaggia — parola comune
+- serata · Vino rosso/Vino bianco — parola comune
+- serata · Scontrino diviso/Colletta per il regalo — doppia idea
+- luoghi · Anagrafe/Motorizzazione — uffici locali
+- luoghi · Portineria/Reception — sinonimi
+- luoghi · Piazzetta/Muretto — solo italiana
+- luoghi · Polo Nord/Polo Sud — parola comune
+- luoghi · Pronto soccorso/Sala d'attesa — parola comune
+- italia · David di Michelangelo/Bronzi di Riace — poco noti
+- italia · Murano/Burano — solo italiana
+- italia · Umarell/Nonnina alla finestra — solo italiana
+- italia · Bergamo/Brescia — poco note
+- italia · Catania/Messina — poco note
+- italia · Pisa/Lucca — poco note
+- italia · Perugia/Assisi — poco note
+- italia · Trieste/Trento — poco note
+- italia · Aosta/Bolzano — poco note
+- italia · Matera/Alberobello — poco note
+- italia · Sorrento/Positano — poco note
+- italia · Taormina/Siracusa — poco note
+- italia · Lombardia/Veneto — poco note
+- italia · Abruzzo/Molise — poco note
+- italia · Bologna/Modena — poco note
+- italia · Duomo di Milano/Basilica di San Pietro — religione
+- italia · Capri/Ischia — poco note
+- italia · Lago di Garda/Lago di Como — poco noti
+- italia · Arancini/Supplì — solo italiana
+- italia · Panettone/Pandoro — poco noti
+- italia · Pulcinella/Arlecchino — solo italiana
+- italia · Inter/Milan — parola comune
+- italia · Ferragosto/Pasquetta — solo italiana
+- italia · Tarantella/Pizzica — solo italiana
+- italia · Trullo/Nuraghe — solo italiana
+- italia · Puglia/Calabria — poco note
+- italia · Babà/Zeppola — solo italiana
+- italia · Piazza San Marco/Piazza del Campo — poco note
