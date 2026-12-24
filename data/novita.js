@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 749,
+    data: "24 dicembre 2026",
+    titolo: "✍️ La Linea del Tempo: carte più chiare",
+    descrizione: [
+      "Abbiamo riletto i testi delle carte una per una: più di 400 ora si capiscono al volo.",
+      "Via gli indizi che tradivano l'anno e qualche doppione."
+    ]
+  },
+  {
     v: 748,
     data: "24 dicembre 2026",
     titolo: "🔨 L'Asta: tutto si vede e tutto si legge",
