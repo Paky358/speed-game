@@ -14,16 +14,16 @@
        "Cavolfiore|Broccoli|Carciofi|Pasta in bianco|Pasta e fagioli|Tortellini in brodo|Gnocchi|Ragù|Bistecca|Pollo arrosto|" +
        "Mortadella|Prosciutto e melone|Mozzarella di bufala|Gorgonzola|Uova sode|Frittata|Pane e burro|Toast|Popcorn|Cioccolato fondente|" +
        "Liquirizia|Caramelle gommose|Babà|Sfogliatella|Cassata|Zucchine|Peperonata|Cipolla cruda|Aglio|Olive|" +
-       "Avocado|Cozze|Insalata di polpo|Baccalà|Tofu|Pasta al pomodoro|Pasta alla Norma|Cacio e pepe|Amatriciana|" +
+       "Avocado|Cozze|Calamari fritti|Insalata di polpo|Baccalà|Tofu|Pasta al pomodoro|Pasta alla Norma|Cacio e pepe|Amatriciana|" +
        "Tramezzino|Hot dog|Tacos|Ramen|Paella|Crêpes|Pancake|Cereali|Yogurt|Insalata di riso|" +
-       "Pizza fritta|Fritto misto|Zuppa inglese|Crostata|Torta di mele|Panna montata|Ketchup|Maionese|Peperoncino|" +
+       "Pasta fredda|Pizza fritta|Fritto misto|Zuppa inglese|Crostata|Torta di mele|Panna montata|Ketchup|Maionese|Peperoncino|" +
        "Spinaci|Funghi|Tartufo|Caviale|Ostriche|'Nduja|Burrata|Taralli|Bruschetta|Cuscus|" +
        "Merendina|Biscotti nel latte|Salame|Lenticchie|Cotechino|Pesce spada|Mozzarella in carrozza|Pasta al forno|Torta salata|Ciambellone",
 
     b: "Caffè|Cappuccino|Caffè americano|Tè freddo|Camomilla|Spritz|Prosecco|Vino rosso|Birra|Limoncello|" +
        "Grappa|Amaro|Coca-Cola|Acqua frizzante|Acqua del rubinetto|Succo di frutta|Latte di soia|Cioccolata calda|Caffè d'orzo|Ginseng|" +
-       "Spremuta d'arancia|Frullato|Energy drink|Aranciata|Chinotto|Tè verde|Sangria|Mojito|" +
-       "Caffè decaffeinato|Bubble tea|Champagne|Vin brulé|Caffè corretto|Granita|Gazzosa|Acqua tonica",
+       "Spremuta d'arancia|Frullato|Energy drink|Aranciata|Chinotto|Tè verde|Tisana|Sangria|Mojito|" +
+       "Caffè decaffeinato|Bubble tea|Champagne|Vin brulé|Caffè corretto|Latte macchiato|Granita|Gazzosa|Acqua tonica",
 
     p: "Napoli|Milano|Roma|Venezia|Firenze|Torino|Bologna|Palermo|Bari|Genova|" +
        "Verona|Matera|Cagliari|Trieste|Lecce|Pisa|Rimini|Capri|Portofino|Cortina d'Ampezzo|" +
@@ -77,11 +77,11 @@
     a: "Karaoke|Fai da te|Palestra alle 6 del mattino|Yoga|Fare la spesa|Stirare|Lavare i piatti|Cucinare per tanti|Bagno di mezzanotte|" +
        "Prendere il sole|Dormire fino a mezzogiorno|Serie TV tutta la notte|Mangiare davanti alla TV|Telefonate di un'ora|Messaggi vocali|Fare selfie|Fotografare il piatto|Doccia fredda|Cantare sotto la doccia|" +
        "Leggere in spiaggia|Uncinetto|Giardinaggio|Shopping|Trekking|Andare al lavoro in bici|Imparare il cinese|Suonare la chitarra|Volontariato|Andare ai concerti|" +
-       "Aperitivo|Cenare alle 18|Colazione al bar|Fare la scarpetta|Parmigiano sul pesce|Spezzare gli spaghetti|Pisolino dopo pranzo|Arrivare in ritardo|" +
+       "Ballare in discoteca|Aperitivo|Cenare alle 18|Colazione al bar|Fare la scarpetta|Parmigiano sul pesce|Spezzare gli spaghetti|Pisolino dopo pranzo|Arrivare in ritardo|" +
        "Puzzle da 1.000 pezzi|Collezionare francobolli|Guardare i cantieri|Bagno dopo mangiato|Chiacchierare coi vicini|Andare a funghi|Viaggiare da soli|Farsi un tatuaggio|Tingersi i capelli|Truccarsi ogni giorno|" +
        "Scrivere un diario|Meditare|Dormire con la luce accesa|Mangiare in piedi|Telefonare alla mamma ogni giorno|Liste delle cose da fare|Rispondere alle email|Fila alle poste|Lavare la macchina|Raccolta differenziata|" +
-       "Annaffiare le piante|Portare a spasso il cane|Pizza fatta in casa|Cambio di stagione|Montare un mobile Ikea|Riciclare i regali|Guardare le stelle|Ascensore per un piano|" +
-       "Uscire senza telefono|Bagno nella vasca|Sauna|Cantare in macchina|Treno di notte|Fischiettare|Imparare a ballare il tango",
+       "Annaffiare le piante|Portare a spasso il cane|Fare il pane in casa|Pizza fatta in casa|Cambio di stagione|Montare un mobile Ikea|Riciclare i regali|Guardare le stelle|Ascensore per un piano|" +
+       "Uscire senza telefono|Bagno nella vasca|Sauna|Cantare in macchina|Treno di notte|Fischiettare|Fare le pulizie di primavera|Imparare a ballare il tango",
 
     s: "Un posto al sole|Don Matteo|Il commissario Montalbano|Gomorra|La casa di carta|Stranger Things|Il trono di spade|I Simpson|Il Re Leone|Titanic|" +
        "Star Wars|Il Padrino|Frozen|Toy Story|Il Signore degli Anelli|Jurassic Park|Ritorno al futuro|La vita è bella|Nuovo Cinema Paradiso|La grande bellezza|" +
@@ -91,8 +91,8 @@
 
     v: "Festival di Sanremo|Grande Fratello|X Factor|MasterChef|Ciao Darwin|Affari tuoi|Chi vuol essere milionario|La Ruota della Fortuna|Striscia la notizia|Le Iene|" +
        "Telegiornale|Previsioni del tempo|Ballando con le stelle|Uomini e donne|Zelig|Pechino Express|Temptation Island|L'Eredità|Reazione a catena|Concertone del Primo Maggio|" +
-       "Notte degli Oscar|Tale e quale show|Documentario sugli animali|Domenica In|Il collegio|Bake Off Italia|Superquark|Avanti un altro|Paperissima|" +
-       "Forum|Caduta libera",
+       "Notte degli Oscar|Tale e quale show|Documentario sugli animali|Domenica In|Techetechetè|Il collegio|Bake Off Italia|Superquark|Avanti un altro|Paperissima|" +
+       "Forum|La prova del cuoco|Caduta libera|Linea Verde",
 
     m: "Dentista|Idraulico|Elettricista|Avvocato|Notaio|Commercialista|Medico|Infermiere|Maestra elementare|Professore di matematica|" +
        "Pilota d'aereo|Astronauta|Chef|Pizzaiolo|Barista|Cameriere|Parrucchiere|Estetista|Postino|Vigile urbano|" +
@@ -116,6 +116,6 @@
     j: "Scacchi|Dama|Monopoli|Risiko|Tombola|Scopa|Briscola|Poker|Uno|Cluedo|" +
        "Jenga|Twister|Nascondino|Campana|Calcio balilla|Corsa nei sacchi|Tiro alla fune|Fantacalcio|Sudoku|" +
        "Cruciverba|Gioco dell'oca|Ruba bandiera|Mosca cieca|Burraco|Pictionary|Indovina chi?|Battaglia navale|Tris|Mimo|" +
-       "Obbligo o verità|Memory|Forza quattro|Sette e mezzo"
+       "Obbligo o verità|Shanghai|Memory|Forza quattro|Sette e mezzo"
   };
 })();

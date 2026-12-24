@@ -100,6 +100,7 @@
         "Si fa con gli avanzi|Si compra apposta|c",
         "Ketchup ci sta|Ketchup è un delitto|c",
         "Una pentola sola|Cucina distrutta|c",
+        "Il pane non serve|Serve tanto pane|c",
         "Smetto quando voglio|Non riesco a smettere|cbaj",
         "Dopo mi addormento|Dopo ho energia|cb"
       ] },
@@ -227,6 +228,7 @@
         "Va bene anche registrato|Solo in diretta|v",
         "Voce da radio|Voce da cartone animato|-",
         "Canzone da matrimonio|Canzone da funerale|-",
+        "Da guardare cenando|Meglio a stomaco vuoto|sv",
         "Concorrente da quiz|Concorrente da reality|fxm",
         "Lo canticchiano tutti|Non lo canta nessuno|-",
         "Canzone da ninna nanna|Canzone da sveglia|-",
@@ -459,6 +461,7 @@
         "Basta l'italiano|Serve il traduttore|p",
         "Caffè imbevibile|Caffè buono come a casa|pl",
         "Sabbia fine|Sassi e scogli|pl",
+        "In aeroporto presto|In aeroporto di corsa|-",
         "Di sera è un deserto|Di sera è in festa|pl"
       ] },
 
@@ -560,6 +563,7 @@
         "Prezzo da bar|Prezzo da aeroporto|-",
         "Bastano 10 euro|Neanche per un milione|ae",
         "Sembra da due soldi|Sembra costosissimo|otl",
+        "Lo regalo|Lo rivendo|ot",
         "Investimento sicuro|Soldi persi|-",
         "Lusso vero|Lusso finto|-",
         "Lo compro senza pensarci|Ci penso un mese|otp",

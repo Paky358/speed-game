@@ -5,7 +5,7 @@
    squadra (devono incastrarsi in modo esilarante con QUALSIASI
    bonus, non con uno in particolare).
    Elenco unico per tipo: aggiungere/togliere si fa qui.
-   (30 ott 2026: da 612 a 1.004 carte; 24 dic 2026: rilette tutte, restano le 676 migliori; il telefono che tiene il mazzo ricorda le ultime 320 uscite per tipo)
+   (30 ott 2026: da 612 a 1.004 carte; 24 dic 2026: rilette tutte, restano le 678 migliori; il telefono che tiene il mazzo ricorda le ultime 320 uscite per tipo)
    ========================================================= */
 window.SG_SIPERO = {
   bonus: [
@@ -512,6 +512,7 @@ window.SG_SIPERO = {
     "Hai un fan scatenato che ti segue ovunque chiedendo selfie, anche in bagno.",
     "In pubblico hai sempre i capelli come se fossi appena uscito da un tornado.",
     "Ogni volta che usi un Bonus devi offrire il caffè a tutti i presenti.",
+    "Ogni volta che sei felice inizia a piovere. Solo su di te.",
     "Puoi usare i tuoi Bonus solo di martedì.",
     "Il correttore automatico cambia ogni tuo messaggio in qualcosa di imbarazzante.",
     "Ogni frase che dici deve contenere la parola «patata».",
@@ -691,5 +692,6 @@ window.SG_SIPERO = {
     "La videochiamata si blocca sempre sul tuo viso con la bocca spalancata.",
     "Allo sportello ti dicono sempre che manca un documento. Sempre uno diverso.",
     "Fai un'ora di fila e solo allo sportello scopri che era la fila sbagliata.",
+    "Per rinnovare un documento te ne serve uno valido, e i tuoi sono sempre scaduti ieri.",
   ]
 };

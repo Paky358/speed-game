@@ -10,5 +10,5 @@ Partite vere a ×1 guardate foto per foto a 412x915 e 360x640: in 4 a squadre co
 - **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): sullo stesso telefono in 3 fino alla classifica. Il gettone scelto in «Prepariamo la partita» resta in partita (`gettoneQui`); nelle regole «chi ospita».
 
 ## 24 dic 2026 · Scale e parole rilette una per una (lavoro della notte ordinato dal Cervello)
-- 706 scale e 909 parole lette e decise da aiutanti diversi, poi riviste da Claude: 68 scale tolte e 9 corrette (ne restano 638), 32 parole tolte e 1 corretta (ne restano 877). Elenco coi motivi in `D:/SG-rilettura/lunghezza/decisi/`.
+- 706 scale e 909 parole lette e decise da aiutanti diversi, poi riviste da Claude: 64 scale tolte e 9 corrette (ne restano 642), 21 parole tolte e 1 corretta (ne restano 888). Elenco coi motivi in `D:/SG-rilettura/lunghezza/decisi/`.
 - Tolte, da non riscrivere: le scale che sono **un bivio senza via di mezzo** («In contanti / Con la carta»), quelle coi due lati che non sono davvero opposti e quelle che ripetono la stessa idea; le parole che sulla scala finiscono sempre nello stesso punto di un'altra.

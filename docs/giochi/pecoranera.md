@@ -16,5 +16,5 @@ Partite intere online in 3, 4 (con un ospite) e 8, e sullo stesso telefono in 3 
 - **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): sullo stesso telefono in 3 fino alla classifica. Nel campo «La tua risposta…» (il nome lungo era tagliato: chi scrive lo dice già la riga sotto).
 
 ## 24 dic 2026 · Le domande rilette una per una (lavoro della notte ordinato dal Cervello)
-- 1.097 domande lette e decise da aiutanti diversi, poi riviste da Claude: 172 tolte, 5 corrette, ne restano 925. Elenco coi motivi in `D:/SG-rilettura/pecoranera/decisi/`.
+- 1.097 domande lette e decise da aiutanti diversi, poi riviste da Claude: 166 tolte, 5 corrette, ne restano 931. Elenco coi motivi in `D:/SG-rilettura/pecoranera/decisi/`.
 - Tolte, da non riscrivere: quelle **con una risposta sola** («Cappuccino e…», «Il mese più freddo»), le troppo larghe («Un capo di abbigliamento»), e le doppie dette con altre parole (di ogni coppia ne resta una). La domanda buona ha tre o quattro risposte probabili: così ci si chiede cosa scriveranno gli altri.
