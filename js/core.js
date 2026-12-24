@@ -3201,7 +3201,8 @@
       var c = T === "T" ? "C" : "c";
       return p + c + { a: "licca", hi: "licchi", are: "liccare", ando: "liccando", ala: "liccala", alo: "liccalo", ale: "liccale", ali: "liccali", ata: "liccata" }[f];
     });
-    s = s.replace(/(^|[^A-Za-zÀ-ÿ])(un|il|al|primo|secondo|doppio|ogni|del|dal|nel|un solo|un altro)\s+tocco(?![A-Za-zÀ-ÿ])/gi, function (m, p, a) { return p + a + " clic"; });
+    s = s.replace(/(^|[^A-Za-zÀ-ÿ])Toccate(?=\s+(i|gli|le|la|il|lo|un|una|qui|chi)(?![A-Za-zÀ-ÿ]))/g, "$1Cliccate");   // (24 dic 2026: «Toccate i calciatori da scambiare»; «le carte toccate» resta. Sotto: «un tocco di mano» del VAR non è un clic)
+    s = s.replace(/(^|[^A-Za-zÀ-ÿ])(un|il|al|primo|secondo|doppio|ogni|del|dal|nel|un solo|un altro)\s+tocco(?![A-Za-zÀ-ÿ])(?!\s+(di|corto)(?![A-Za-zÀ-ÿ]))/gi, function (m, p, a) { return p + a + " clic"; });
     s = s.replace(/(^|[^A-Za-zÀ-ÿ])(col|con il|con un|coi)\s+(dito|dita)(?![A-Za-zÀ-ÿ])/gi, function (m, p, a) { return p + (/^coi$/i.test(a) ? "col" : a) + " mouse"; });
     return s;
   }
