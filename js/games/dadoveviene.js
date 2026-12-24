@@ -1398,7 +1398,7 @@
       function salva() { scrivi(CHIAVE_REGOLE, { stile: dove.stile, portate: dove.portate, mazzi: dove.mazzi }); }
       box.appendChild(el("div", { class: "etichetta", text: "Come si gioca" }));
       var gs = el("div", { class: "modo-griglia" }), bs = {};
-      [["squadra", "🤝", "Tutti in squadra", "Una squadra sola: quanti punti fate?"], ["due", "⚔️", "Due squadre", "Stesso piatto, vince chi fa più punti"]].forEach(function (o) {
+      [["squadra", "🤝", "Tutti in squadra", "Una squadra sola: quanti punti fate?"], ["due", "⚔️", "Due squadre", "Da 2 giocatori: vince chi fa più punti"]].forEach(function (o) {
         var b = bs[o[0]] = el("button", { class: "modo-chip", type: "button", onclick: function () { dove.stile = o[0]; aggiorna(); salva(); } },
           [el("span", { class: "mi", text: o[1] }), el("div", {}, [el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] })])]);
         gs.appendChild(b);

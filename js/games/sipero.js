@@ -393,6 +393,7 @@
       ".sp-lente-r{font-size:1.08rem;line-height:1.4;padding:10px 12px;border-radius:12px;margin-bottom:8px}",
       ".sp-lente-r.b{background:rgba(55,212,126,.24)}.sp-lente-r.m{background:rgba(255,93,108,.28)}",
       ".sp-lente-box .btn{width:100%;margin-top:4px}",
+      ".sp-lente-box:not(.sp-scrivi)>.btn-primario:last-child{position:sticky;bottom:0;z-index:2}",   // (24 dic 2026: «Chiudi» si vede sempre, anche con tante carte)
       // schermata del round (stesso telefono)
       ".sp-round{display:flex;flex-direction:column;gap:10px}",
       ".sp-giudbox{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(255,202,58,.14);font-weight:800}",
@@ -471,6 +472,7 @@
       ".oro.g-sipero .sp-esci{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra);font-weight:700}",
       ".oro.g-sipero .sp-fase b{font-family:var(--o-tit);font-size:1.2rem;font-weight:700;letter-spacing:.005em;color:var(--o-testo)}",
       ".oro.g-sipero .sp-fase small{color:var(--o-tenue)}",
+      "@media (max-width:380px){.oro.g-sipero .sp-fase b{font-size:1rem}}",   // (24 dic 2026: «Ghigliottina» si leggeva «Ghigliotti…» accanto a un giudice col nome lungo)
       ".oro.g-sipero .sp-giudice{background:var(--o-crema);color:var(--o-oro-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro)}",
       // il ‹ delle schermate col titolo nascosto (Mettete il telefono al centro, ecc.): era un velo nero con la freccia bianca
       ".oro.g-sipero.senza-testa>.testa .btn-piccolo{background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra)}",
@@ -989,12 +991,16 @@
     setTimeout(chiudi, d.ms || 3200);
   }
   // sullo stesso telefono chi ha il nome del profilo gioca col suo avatar vero (gli altri ne hanno uno a caso, sempre uguale per nome)
+  // (23 dic 2026: prima di tutto il gettone scelto in «Prepariamo la partita», QUI = i nomi di chi gioca sullo stesso telefono)
+  var QUI = null;
   function ominoProfilo(nome) {
+    if (QUI) { var PR = window.SGCuore && SGCuore.prepara, G = PR && PR.gettoneScelto ? PR.gettoneScelto(nome, QUI.indexOf(nome)) : null; if (G) return G; }
     try { var p = window.SGNube && SGNube.disponibile() && SGNube.profilo(); return p && p.omino && String(p.nome || "").trim().toLowerCase() === String(nome || "").trim().toLowerCase() ? p.omino : null; } catch (e) { return null; }
   }
   function avatarHtml(nome, omino) {
     var cfg = omino || ominoProfilo(nome) || (window.SGOmino && SGOmino.casuale ? SGOmino.casuale(nome) : null);
-    try { return cfg && window.SGOmino ? SGOmino.svg(cfg) : ""; } catch (e) { return ""; }
+    try { return cfg && window.SGOmino ? SGOmino.svg(cfg, { busto: true }) : ""; }   // (24 dic 2026: il disco intero; prima il gettone usciva piccolo e in basso nel cerchio)
+     catch (e) { return ""; }
   }
   function avatar(t, nome, omino) { return t.el("span", { class: "sp-av", html: avatarHtml(nome, omino) }); }
   // ✍️ la carta bianca: si scrive una carta propria (al massimo 60 lettere).
@@ -1054,13 +1060,13 @@
     // la riga "📜 Si gioca così" che gli amici leggono in saletta
     riassunto: function (imp) { return riassuntoImp(imp); },
     regole: [
-      "A ogni round uno di voi fa da <b>giudice</b> (a turno: tutti lo stesso numero di volte) e gli altri si dividono <b>a sorte</b> in due squadre. Bastano 3 giocatori.",
+      "A ogni round uno di voi fa da <b>giudice</b> e gli altri si dividono in <b>due squadre</b>: prima di ogni round scegliete voi chi fa cosa. Bastano 3 giocatori.",
       "Le squadre giocano a turno le carte: i <b>Bonus</b> rendono più bello il proprio scenario, i <b>Malus</b> rovinano quello avversario. Nella classica: 😇 <b>Paradiso</b> (2 Bonus), 💥 <b>Schianto</b> (2 Malus agli avversari), 🩹 <b>Rinforzo</b> (1 Bonus), 🪓 <b>Ghigliottina</b> (2 Malus finali). Si può anche comporre una sequenza personalizzata.",
       "Il tavolo si vede sempre: scegliete il Malus che incastra meglio i Bonus degli avversari. Tieni premuta una carta per leggerla in grande.",
       "👑 <b>Online ogni squadra ha un capo</b> (cambia a ogni round). Tutti toccano le carte che gli piacciono e sulla carta compare la loro faccina, anche mentre gioca l'altra squadra; poi il capo decide e tocca «Gioca». Se il tempo finisce, vanno le carte con più faccine.",
       "Poi l'<b>arringa</b>: ogni squadra convince a voce il giudice che il suo scenario, guai compresi, è il migliore da vivere (libera o a tempo).",
-      "Il giudice sceglie la squadra vincente (un tocco per scegliere, uno per confermare): la luce passa da uno scenario all'altro e si ferma su chi ha vinto. Chi ne fa parte prende un punto. Poi il giudice tocca ⭐ la carta che l'ha convinto: alla fine si rivedono tutte. Vince chi ha più punti. Online chi apre la stanza può anche scegliere lui squadre e giudice, per un round solo.",
-      "✋ <b>Chi arriva a partita in corso</b>, mentre si giocano le carte, sceglie la sua squadra ed entra subito (in «Ognuno per sé» entra subito se si stanno ancora scegliendo i Bonus, se no dal round dopo). Fa il giudice anche lui: la partita si allunga di un round.",
+      "Il giudice sceglie la squadra vincente (un tocco per scegliere, uno per confermare): la luce passa da uno scenario all'altro e si ferma su chi ha vinto. Chi ne fa parte prende un punto. Poi il giudice tocca ⭐ la carta che l'ha convinto: alla fine si rivedono tutte. Vince chi ha più punti.",
+      "✋ <b>Chi arriva a partita in corso</b> guarda il round e, prima di quello dopo, sceglie anche lui dove giocare. In «Ognuno per sé» entra subito se si stanno ancora scegliendo i Bonus, se no dal round dopo; fa il giudice anche lui, e la partita si allunga.",
       "🙋 <b>Ognuno per sé</b> (si sceglie nelle regole): niente squadre. Ognuno ha la sua mano (4 Bonus e 3 Malus nuovi a ogni round): prima gioca <b>in segreto 2 Bonus</b> sul suo scenario, poi, visti i Bonus di tutti, <b>1 Malus sullo scenario del vicino</b> (l'app dice a chi). Gli scenari si svelano uno alla volta, ognuno difende il suo e il giudice sceglie il migliore: <b>+1 a chi l'ha presentato</b>.",
       "🃏 <b>Carta bianca</b> (accesa di partenza): una volta a partita ognuno può toccare «✍️ Scrivi tu» e scrivere una carta sua, Bonus o Malus (al massimo 60 lettere), da giocare al posto di una della mano. Sul tavolo ha il bordo d'oro e la firma. Se non la giochi nel round, si perde."
     ],
@@ -1167,6 +1173,7 @@
     },
 
     avvia: function (t) {
+      QUI = null;
       var dati = window.SG_SIPERO || { bonus: [], malus: [] };
       if (dati.bonus.length < 20 || dati.malus.length < 20) return niente(t, "Mancano le carte del gioco.");
       if (t.linkParams && t.linkParams.stanza) return ospiteSipero(t, t.linkParams.stanza);
@@ -1187,6 +1194,7 @@
   //  STESSO TELEFONO
   // =========================================================
   function avviaLocale(t, dati) {
+    QUI = (t.giocatori || []).slice();
     var imp = t.impostazioni || {};
     var giri = [1, 2, 3].indexOf(+imp.giri) >= 0 ? +imp.giri : 1;
     var sq = seqDa(imp);

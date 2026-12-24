@@ -27,7 +27,7 @@ async function giro(nome, fn) {
     page.on("pageerror", e => scrivi("❗ errore pagina: " + e.message));
     page.on("console", m => { if (m.type() === "error" && !/vibrate|favicon/.test(m.text())) scrivi("❗ console: " + m.text().slice(0, 200)); });
     await page.goto(BASE + "/sw.js", { waitUntil: "load" });
-    await page.evaluate(async f => { (0, eval)(await (await fetch("/.agents/skills/prova-nel-browser/copione-prova.js?" + Date.now())).text()); await window.COPIONE.carica(); for (const x of f) await window.COPIONE.carica(x); window.COPIONE.aiuti.pulisci(); }, G.carica || []);
+    await page.evaluate(async f => { (0, eval)(await (await fetch("/.agents/skills/prova-nel-browser/copione-prova.js?" + Date.now())).text()); await window.COPIONE.aiuti.carica(); for (const x of f) await window.COPIONE.carica(x); window.COPIONE.aiuti.pulisci(); }, G.carica || []);
     const ev = (f, a) => page.evaluate(f, a), dorme = ms => page.waitForTimeout(ms), tel = [];
     // il registro dentro la pagina: la schermata di ogni telefono ogni 100 ms (scritte che si vedono, senza cifre)
     await ev(() => {

@@ -108,3 +108,5 @@ Sul PC fisso ci sono Node.js e Playwright (cartella `C:\Users\joetr\sg-strumenti
 - Prima prova (17 ott): 507, 509, 510, 101 e 56 tris in 5 schede insieme, 36 s, tutto OK; il vice subentra in 6,1 s (nella scheda di Claude, nascosta, ci metteva ~10 s e dava NO finti).
 - Sintassi di un file in un secondo: `"C:\Program Files\nodejs\node.exe" --check js\games\tris.js`.
 - La finestra del browser di Claude resta per guardare a occhio (misure, colori, foto dello schermo).
+
+- **Chi ospita senza profilo**: `ospite/chi-ospita-senza-profilo.js`, caricato DOPO le prove di un gioco (`--carica muro/muro.js,ospite/chi-ospita-senza-profilo.js`), fa arrivare «Paky» come ospite nuovo.

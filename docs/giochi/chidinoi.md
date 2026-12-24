@@ -11,3 +11,4 @@
 - **In 7 o più**: la classifica tra un posto e l'altro è su una colonna sola (su due i nomi diventavano «M…», «L…»); i nomi lunghissimi sotto le facce si stringono di un filo invece di tagliarsi.
 - **Medaglie finali** come nel resto dell'app: contano i posti da gara (dopo due secondi a pari merito c'è il 4°, senza bronzo).
 - Tempi misurati a ×1 (robot che rispondono in 3-6 secondi): in 3 giocatori 13 minuti e 37, in 8 giocatori 15 minuti.
+- **👋 Da ospite nuovo sul telefono piccolo** (24 dic 2026, lavoro approvato dal proprietario tramite il Cervello; dalla tessera in poi, senza profilo): nelle regole il +100 di «Tutti d'accordo» dice «non nel gran finale» (era già così nel gioco).
