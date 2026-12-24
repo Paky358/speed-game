@@ -12,7 +12,7 @@ Scritto il 24 dic 2026 leggendo `js/games/ruota.js`, senza cambiare niente. Le f
 ## Da cambiare (piccole cose nel motore)
 | Cosa | Adesso | In inglese |
 |---|---|---|
-| Lettere preferite dai Bot (`FREQ_C`, `FREQ_V`) | frequenza dell'italiano: K, J, X, W, Y per ultime | consonanti T N R S H L D C G M Y P F W B K V J Z X Q, vocali E A O I U (contate sulle 3.057 frasi) |
+| Lettere preferite dai Bot (`FREQ_C`, `FREQ_V`) | frequenza dell'italiano: K, J, X, W, Y per ultime | consonanti T N R S H L D C G M Y P F W B K V J Z X Q, vocali E A O I U (contate sulle 3.391 frasi) |
 | Frasi corte per la finale (`corta`) | scarta le frasi con J K W X Y | scartare solo J, Q, X, Z: K, W e Y in inglese sono comuni (la finale oggi è spenta) |
 | Giochi veloci a tema (`TEMI`) | cercano le categorie per nome italiano | Animali → Animals, Canzoni italiane → Songs, Feste e tradizioni → Holidays and Traditions, Libri e romanzi → Books |
 | «Il titolo di una canzone italiana» | scritto nel round musicale | «The title of a famous song» |
@@ -22,7 +22,7 @@ Scritto il 24 dic 2026 leggendo `js/games/ruota.js`, senza cambiare niente. Le f
 | Accenti accettati nelle frasi degli amici | À È É Ì Ò Ù | possono restare: non danno fastidio |
 
 ## Contenuti che mancano ancora
-- **Giochi veloci a tema**: in italiano ogni tema ha almeno 150 frasi; in inglese Songs e Animals ne hanno un centinaio, Books e Holidays and Traditions tra 60 e 80. Prima di accenderli conviene aggiungerne.
+- **Giochi veloci a tema**: a posto, ogni tema ha più di 150 frasi (Animals 167, Songs 183, Books 175, Holidays and Traditions 167).
 - **Gli altri giochi veloci** (`data/ruota-speciali.js`): 192 frasi della Ruota del tempo, 274 parole del GiraMondo e 274 cruciverba. Quelle della Ruota del tempo escono anche nelle manche normali: finché non sono in inglese vanno tolte, se no arrivano frasi italiane.
 - I **cruciverba** vanno rifatti da zero: gli incroci dipendono dalle lettere, tradurli non si può. Lo schema lo fa lo script che c'è già (`.agents/skills/prova-nel-browser/ruota-cruci/schemi.js`).
 - Il **GiraMondo** spiega parole straniere: vanno riscritte le spiegazioni, e tolte le parole inglesi (in inglese non sono più straniere) mettendo al loro posto qualche parola italiana.
@@ -38,3 +38,13 @@ Tutte le scritte del gioco (tasti, avvisi, regole, frasi del conduttore) stanno 
 - **Online tutti nella stessa lingua**: la frase è una sola per tutti, quindi la lingua è quella di chi tiene la partita e gli altri devono saperlo prima di entrare.
 - **Il nome del gioco**: mai «Wheel of Fortune», che è un titolo protetto. Serve un nome nostro.
 - **Grafia**: americana (COLOR), «soccer» per il calcio, come negli altri giochi già scritti in inglese.
+
+## Il nome in inglese: cinque proposte
+Lo decide il proprietario. Una ricerca veloce sul web (24 dic 2026) non ha trovato giochi, app o marchi con questi nomi esatti; prima di usarne uno va controllato nel registro ufficiale dei marchi (USPTO e TMview).
+1. **Give It a Spin**: «dagli un giro» e anche «provaci»; allegro, si capisce subito. È il nostro consiglio.
+2. **One More Spin**: «ancora un giro»; dice la voglia di rigiocare, ma ricorda un po' le slot machine.
+3. **Wheel Talk**: gioca con «we'll talk»; la ruota e le parole insieme.
+4. **Spin the Phrase**: il più chiaro, dice proprio cosa si fa; meno simpatico.
+5. **Letter by Letter**: il tabellone che si scopre; non nomina la ruota.
+
+Scartati perché già presi: «Lucky Letters», «Spin and Solve» e «Phrase Wheel» (marchi registrati negli Stati Uniti), «Round We Go» (un gioco da tavolo).
