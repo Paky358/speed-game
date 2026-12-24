@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 783,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 117 carte nuove",
+    descrizione: [
+      "32 di Vita all'italiana, 32 di Cinema, 27 di Videogiochi e 26 di Calcio: ora le carte sono 3.107.",
+      "Ci sono «Profondo rosso», «Notting Hill» e «Mamma Mia!», il «Campo minato» di Windows, lo scorpione di Higuita e la Bianchina di Fantozzi."
+    ]
+  },
+  {
     v: 782,
     data: "24 dicembre 2026",
     titolo: "💡 Il Quiz: altre 396 domande",
