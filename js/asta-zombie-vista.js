@@ -384,7 +384,7 @@
       root.setAttribute("data-p", p);   // (la slide che si vede, per le prove)
       var tops = muovi ? righe.map(function (R0) { return R0.riga.offsetTop; }) : null, nvPrima = vivi.textContent;
       for (var q = P.i; q >= 0; q--) if (r.momenti[q].k === "fase") { faseOra = r.momenti[q]; break; }
-      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? T.alba : faseOra.titolo ? "🏁 " + faseOra.titolo : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
+      fase.textContent = P.k === "fine" || P.k === "deciso" || !faseOra ? T.alba : faseOra.titolo ? (T.faseIcona || "🏁") + " " + faseOra.titolo : (faseOra.notte ? "🌙 Notte " : "☀️ Giorno ") + faseOra.g;
       var nv = S.filter(function (s) { return !s.fuori; }).length;
       vivi.innerHTML = ""; vivi.appendChild(document.createTextNode(T.vivi[0] + " " + nv + " ")); vivi.appendChild(el("small", null, T.vivi[1]));
       if (muovi && nvPrima && vivi.textContent !== nvPrima) anim(vivi, [{ transform: "scale(1.18)", opacity: 0.5 }, { transform: "none", opacity: 1 }], 520);
