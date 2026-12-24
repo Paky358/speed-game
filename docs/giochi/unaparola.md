@@ -15,3 +15,8 @@ Partite intere guardate a 360x640 e 412x915: in 4 con due ospiti dal link e uno 
 - **Tolte** (non si ripropongono): foresta, cucinare, cantare, panettiere, uragano, lampadina, fotografia, marionetta, nuotare, sciare, pescare, fischiare, flirt, spumante, gossip, obbligo, capoufficio, testamento, paillettes. O chi indovina dice un'altra parola (bosco, fornaio, champagne) o c'è già la gemella nella lista.
 - **Lasciate apposta** parole vicine ma con indizi diversi: patatine, mercato, ghiacciaio, gelateria, pizzaiolo, giardiniere, calciatore, cantante, ragnatela.
 - Nessun annuncio nelle novità: il gioco è tra quelli «in arrivo», chi gioca non lo vede ancora.
+
+## 🌍 Le parole in inglese e in spagnolo, SPENTE (24 dic 2026, dal Cervello)
+- `data/en/unaparola-parole.js` e `data/es/unaparola-parole.js`, stessa forma e stesso nome di quello italiano: si caricano AL POSTO dell'italiano. Inglese americano; uno spagnolo solo per Spagna e America Latina. Restano fuori le cose che si chiamano in un modo diverso da un Paese all'altro e quelle con un sinonimo che chi indovina direbbe al suo posto. Escluse, col motivo: `docs/inglese/parole-fuori.md`, `docs/spagnolo/parole-fuori.md`.
+- **Cosa serve al gioco per accenderle** (niente è stato toccato): `radice` e `forme` conoscono solo singolari e plurali italiani (in inglese -s, -es, -ies; in spagnolo -s, -es e -z/-ces); la ñ oggi si legge n; memoria delle parole uscite divisa per lingua.
+- **Non provato:** nessuna partita con queste parole, nessun madrelingua le ha lette.
