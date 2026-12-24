@@ -292,6 +292,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
 - 24 dic 2026 11:19 · 🎡 Ruota, secondo blocco di frasi (dal Cervello) · PUBBLICATO · 202 frasi nuove nelle 21 categorie che ne avevano meno (278 scritte, rilette da aiutanti diversi; le superstizioni verificate sul web); ora 6.523. Prove rp3, rp6, rp7 verdi (novità v762).
+- 24 dic 2026 11:21 · chat «Rilettura e verifiche» (dal Cervello) · salvato · Disegna e Indovina: le parole in SPAGNOLO, 1.750 (923 facili, 827 difficili), per Spagna e America Latina, rilette da mani diverse; SPENTE come le inglesi, per chi gioca non cambia niente · salvataggio di questa riga
 - 24 dic 2026 11:20 · 🇬🇧 L'Infiltrato e La Linea del Tempo in inglese · salvato (SPENTO, il sito non cambia) · 2.198 coppie e 1.783 carte in `data/en/`; cosa è rimasto fuori in `docs/inglese/`. Musica e rap della Linea da rifare internazionali.
 - 24 dic 2026 11:16 · chat «Rilettura e verifiche» (dal Cervello) · salvato · Disegna e Indovina: le parole in INGLESE, 1.903 (977 facili, 926 difficili), scritte per chi parla inglese e rilette da mani diverse; SPENTE, nessuno le carica, per chi gioca non cambia niente. Lo spagnolo è in lavorazione · salvataggio di questa riga
 - 24 dic 2026 10:13 · chat «Balla e party game» · PUBBLICATO · La Balla Colossale: secondo blocco del 24 dic, 80 notizie nuove controllate a pagina aperta (da 1.201 a 1.281) (novità v761) · salvataggio di questa riga
