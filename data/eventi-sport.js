@@ -319,6 +319,25 @@
     { anno: 2024, titolo: "Il Tour de France parte per la prima volta dall'Italia", fatto: "Si comincia da Firenze e, per una volta, non si finisce a Parigi ma a Nizza." },
     { anno: 2025, titolo: "Luke Littler vince il suo primo Mondiale di freccette, giovanissimo", fatto: "L'inglese, detto «the Nuke», è il campione del mondo più giovane di sempre." },
     { anno: 2025, titolo: "Clamoroso in NBA: i Dallas Mavericks cedono Dončić ai Lakers", fatto: "È considerato uno degli scambi più scioccanti di sempre." },
-    { anno: 2025, titolo: "Wimbledon manda a casa i giudici di linea: decide l'elettronica", fatto: "Ora «out» lo grida una voce registrata, al posto delle persone in giacca ai bordi del campo." }
+    { anno: 2025, titolo: "Wimbledon manda a casa i giudici di linea: decide l'elettronica", fatto: "Ora «out» lo grida una voce registrata, al posto delle persone in giacca ai bordi del campo." },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1971, titolo: "Gustav Thöni vince per la prima volta la Coppa del Mondo di sci", fatto: "La classifica generale l'ha poi conquistata altre tre volte." },
+    { anno: 1979, titolo: "Villeneuve e Arnoux danno vita al famoso duello di Digione", fatto: "Si battevano solo per il secondo posto: la gara la vinse Jabouille." },
+    { anno: 1984, titolo: "Torvill e Dean danzano sul «Boléro» e vincono l'oro olimpico", fatto: "Sul ghiaccio, tutti i giudici diedero loro 6,0 per l'impressione artistica." },
+    { anno: 1988, titolo: "Ayrton Senna vince il suo primo Mondiale di Formula 1", fatto: "Alla McLaren aveva Alain Prost come compagno: insieme vinsero 15 gare su 16." },
+    { anno: 1988, titolo: "Il saltatore Eddie «l'Aquila» arriva ultimo e diventa un idolo", fatto: "Sotto quelli da salto portava occhiali molto spessi, che si appannavano." },
+    { anno: 1992, titolo: "Derek Redmond si fa male in pista e il padre lo porta al traguardo", fatto: "Il papà superò la sicurezza per sorreggerlo: per questo lui fu squalificato." },
+    { anno: 1992, titolo: "Stefania Belmondo vince il suo primo oro olimpico nel fondo", fatto: "La fondista piemontese in carriera ha raccolto dieci medaglie olimpiche." },
+    { anno: 1994, titolo: "Max Biaggi vince il suo primo Mondiale, nella classe 250", fatto: "Nella stessa classe ne ha poi vinti altri tre di fila." },
+    { anno: 1995, titolo: "Fiona May vince per la prima volta il Mondiale di salto in lungo", fatto: "L'azzurra è nata in Inghilterra e poi ha fatto anche l'attrice." },
+    { anno: 1995, titolo: "Jonah Lomu segna quattro mete all'Inghilterra in semifinale", fatto: "Il gigante neozelandese era detto «treno merci in scarpette da ballo»." },
+    { anno: 1996, titolo: "La ginnasta Kerri Strug salta con la caviglia ferita: è oro", fatto: "Con la caviglia sinistra infortunata atterra, saltella su un piede e prende 9,712." },
+    { anno: 1996, titolo: "Il canoista Antonio Rossi vince due ori in una sola Olimpiade", fatto: "Uno da solo e uno in coppia con Daniele Scarpa." },
+    { anno: 1999, titolo: "Lo skater Tony Hawk chiude il primo «900» agli X Games", fatto: "Sono due giri e mezzo in aria: gli riesce solo dopo diversi tentativi falliti." },
+    { anno: 1999, titolo: "Il velista Soldini devia in regata e salva Isabelle Autissier", fatto: "La barca di lei era capovolta: lui lanciò un martello contro lo scafo e lei uscì." },
+    { anno: 2000, titolo: "Il nuotatore Ian Thorpe vince tre ori olimpici in casa", fatto: "I suoi piedi insolitamente grandi spiegavano, si diceva, la potenza della sua gambata." },
+    { anno: 2002, titolo: "Il gigante cinese Yao Ming è la prima scelta al draft NBA", fatto: "È alto 2 metri e 29 centimetri." },
+    { anno: 2004, titolo: "Kristian Ghedina fa la spaccata sull'ultimo salto di Kitzbühel", fatto: "La fece in gara, a quasi 140 all'ora, per una scommessa: non vinse, ma divenne leggenda." },
+    { anno: 2004, titolo: "Paolo Bettini vince l'oro olimpico nella gara di ciclismo su strada", fatto: "Per tifosi e giornali era «il Grillo»." }
   ]
 });

@@ -334,6 +334,27 @@
     { anno: 2016, titolo: "Ennio Morricone vince l'Oscar per «The Hateful Eight»", fatto: "Il maestro aveva già ricevuto un Oscar alla carriera prima di vincerne uno in gara." },
     { anno: 2020, titolo: "Sofì e Luì arrivano al cinema con «La vendetta del Signor S»", fatto: "È il primo film dei Me contro Te: nella storia il cattivo li rapisce e li sostituisce con due cloni." },
     { anno: 2025, titolo: "Il cartone cinese «Ne Zha 2» esce nelle sale in Cina", fatto: "In circa tre settimane diventa il film d'animazione con il maggiore incasso di sempre." },
-    { anno: 2025, titolo: "Debutta «FolleMente» di Paolo Genovese", fatto: "Al primo appuntamento di Piero e Lara assistiamo alle discussioni tra le voci nelle loro teste." }
+    { anno: 2025, titolo: "Debutta «FolleMente» di Paolo Genovese", fatto: "Al primo appuntamento di Piero e Lara assistiamo alle discussioni tra le voci nelle loro teste." },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1980, titolo: "Celentano e Ornella Muti recitano ne «Il bisbetico domato»", fatto: "Lui è un ricco agricoltore burbero che non vuole sposarsi, lei la ragazza che lo conquista." },
+    { anno: 1981, titolo: "Carlo Verdone porta al cinema «Bianco, rosso e Verdone»", fatto: "Alberto Sordi lo vide in anteprima privata e apprezzò molto il pignolissimo Furio." },
+    { anno: 1982, titolo: "Diego Abatantuono è il tifoso di «Eccezzziunale... veramente»", fatto: "Si fa in tre: interpreta un tifoso del Milan, uno dell'Inter e uno della Juventus." },
+    { anno: 1984, titolo: "Kevin Bacon balla in «Footloose»", fatto: "Il suo personaggio arriva in una cittadina dove ballare è vietato." },
+    { anno: 1984, titolo: "Renato Pozzetto è Artemio ne «Il ragazzo di campagna»", fatto: "La parte era stata proposta a Enrico Montesano, che era impegnato su un altro set." },
+    { anno: 1989, titolo: "Debutta «Batman» di Tim Burton, con Michael Keaton", fatto: "Jack Nicholson accettò di fare il Joker solo a patto di avere il primo nome in locandina." },
+    { anno: 1989, titolo: "Debutta «Indiana Jones e l'ultima crociata»", fatto: "Sean Connery, celebre come James Bond, qui fa il padre di Indy." },
+    { anno: 1992, titolo: "Whoopi Goldberg si traveste da suora in «Sister Act»", fatto: "La parte era stata pensata per Bette Midler, che però non voleva vestirsi da suora." },
+    { anno: 1996, titolo: "Will Smith combatte gli alieni in «Independence Day»", fatto: "In America la gente lo aspettava così tanto che le proiezioni iniziarono un giorno prima." },
+    { anno: 1996, titolo: "Tom Cruise è l'agente Ethan Hunt nel primo «Mission: Impossible»", fatto: "Nasce da una vecchia serie TV, e Cruise ne è anche il produttore." },
+    { anno: 1997, titolo: "Debutta «Hercules», il cartone della Disney", fatto: "A raccontare la storia ci sono le Muse, che cantano come un coro." },
+    { anno: 1998, titolo: "Bruce Willis parte per lo spazio in «Armageddon»", fatto: "La missione è distruggere un asteroide grande come il Texas diretto sulla Terra." },
+    { anno: 1998, titolo: "Aldo, Giovanni e Giacomo tornano con «Così è la vita»", fatto: "La colonna sonora è tutta affidata al gruppo dei Negrita." },
+    { anno: 2000, titolo: "Debutta il primo film degli «X-Men»", fatto: "Hugh Jackman fu preso per fare Wolverine all'ultimo momento, a riprese già iniziate." },
+    { anno: 2000, titolo: "«Cast Away» esce in America: Tom Hanks resta solo su un'isola", fatto: "Il suo unico compagno è un pallone da pallavolo con la faccia, battezzato Wilson." },
+    { anno: 2000, titolo: "Le galline scappano dal pollaio nel film «Galline in fuga»", fatto: "È fatto muovendo pupazzi un fotogramma alla volta, ed è un record d'incassi nel suo genere." },
+    { anno: 2001, titolo: "Vin Diesel e Paul Walker debuttano in «Fast and Furious»", fatto: "L'idea nasce da un articolo di rivista sulle corse clandestine di New York." },
+    { anno: 2002, titolo: "Halle Berry vince l'Oscar come miglior attrice", fatto: "È la prima donna afroamericana a riuscirci, con il film «Monster's Ball»." },
+    { anno: 2010, titolo: "Debutta «Rapunzel - L'intreccio della torre» della Disney", fatto: "Secondo le stime è costato circa 260 milioni di dollari: è tra i cartoni più cari di sempre." },
+    { anno: 2010, titolo: "Debutta il primo cartone di «Dragon Trainer»", fatto: "È tratto da un libro per ragazzi della scrittrice inglese Cressida Cowell." }
   ]
 });

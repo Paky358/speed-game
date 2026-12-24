@@ -325,6 +325,25 @@
     { anno: 2011, titolo: "Debutta «Suits», con Harvey Specter e il suo pupillo", fatto: "Mike Ross entra in un grande studio legale senza avere una laurea in legge." },
     { anno: 2015, titolo: "Debutta «Better Call Saul», con l'avvocato Jimmy McGill", fatto: "Il protagonista è destinato a farsi chiamare Saul Goodman." },
     { anno: 2018, titolo: "Debutta «Cobra Kai», con Johnny Lawrence che riapre il dojo", fatto: "Da ragazzo era stato il grande rivale di Daniel LaRusso sul tappeto del karate." },
-    { anno: 2021, titolo: "Debutta «WandaVision», la serie Marvel che imita le sitcom", fatto: "Wanda e Visione vivono una vita di provincia perfetta, ma qualcosa non torna." }
+    { anno: 2021, titolo: "Debutta «WandaVision», la serie Marvel che imita le sitcom", fatto: "Wanda e Visione vivono una vita di provincia perfetta, ma qualcosa non torna." },
+    // 24 dic 2026, blocco 5: anno trovato due volte da due mani diverse
+    { anno: 1974, titolo: "Negli Stati Uniti debutta «La casa nella prateria»", fatto: "La famiglia Ingalls viene dai libri di Laura Ingalls Wilder." },
+    { anno: 1982, titolo: "Negli Stati Uniti debutta la serie «Saranno famosi»", fatto: "Studenti e insegnanti di una scuola di spettacolo di New York, fra balli e canzoni." },
+    { anno: 1983, titolo: "Negli Stati Uniti debutta il cartone di «He-Man»", fatto: "La serie fu prodotta per sostenere una linea di pupazzi della Mattel." },
+    { anno: 1983, titolo: "Debutta in Giappone «L'incantevole Creamy»", fatto: "Una bambina riceve un medaglione magico e diventa una cantante adolescente." },
+    { anno: 1984, titolo: "Debutta in Giappone il cartone di «Mila e Shiro»", fatto: "In originale il titolo è «Attacker You!», dal nome della pallavolista." },
+    { anno: 1985, titolo: "Debutta «Il gioco delle coppie», con Marco Predolin", fatto: "Si sceglieva un partner senza vederlo: il muro si apriva solo dopo la scelta." },
+    { anno: 1986, titolo: "«La Corrida» di Corrado passa dalla radio alla TV", fatto: "In studio il pubblico, armato di campanacci e fischietti, giudicava i dilettanti." },
+    { anno: 1987, titolo: "Sulla TV giapponese parte la serie di «È quasi magia Johnny»", fatto: "Il protagonista ha poteri paranormali; in Italia le puntate arrivarono censurate." },
+    { anno: 1990, titolo: "Il Gabibbo, il pupazzo rosso di Antonio Ricci, compare in TV", fatto: "Parla con accento genovese, e il suo nome è una parola già usata in Liguria." },
+    { anno: 1993, titolo: "Negli Stati Uniti debutta «Walker Texas Ranger»", fatto: "Il Ranger interpretato da Chuck Norris ferma spesso i cattivi con le arti marziali." },
+    { anno: 1994, titolo: "Su Rai 1 debutta «Solletico», il pomeriggio dei ragazzi", fatto: "Fra cartoni e telefilm, si giocava in diretta telefonando da casa." },
+    { anno: 1994, titolo: "In Austria debutta «Il commissario Rex»", fatto: "Il protagonista è un pastore tedesco che aiuta la squadra omicidi di Vienna." },
+    { anno: 2000, titolo: "Debutta in Giappone il cartone di «Hamtaro»", fatto: "Il protagonista è un piccolo criceto bianco e arancione degli Ham-Ham." },
+    { anno: 2001, titolo: "Debutta in Giappone il cartone di «Beyblade»", fatto: "Viene da un manga: i giocatori lanciano trottole che si scontrano in un'arena." },
+    { anno: 2002, titolo: "Debutta in Spagna la serie «Paso adelante»", fatto: "Alcuni attori della serie sono entrati nel gruppo pop UPA Dance." },
+    { anno: 2007, titolo: "Debutta in Argentina «Il mondo di Patty»", fatto: "La protagonista lascia Bariloche e si trasferisce con la mamma a Buenos Aires." },
+    { anno: 2011, titolo: "Su Rai 1 debutta «Che Dio ci aiuti»", fatto: "Suor Angela ha un passato in carcere e apre un bar nel convento." },
+    { anno: 2011, titolo: "Terence Hill comincia «Un passo dal cielo»", fatto: "Fa il comandante della Forestale a San Candido, tra i monti dell'Alto Adige." }
   ]
 });

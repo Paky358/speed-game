@@ -291,6 +291,10 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 22:09 · 📚 Il Quiz, sesto blocco (dal Cervello) · PUBBLICATO · altre 353 domande (Famosi, Giochi, Libri, Marche, Motori, Musica italiana, Tecnologia, Internet), ora 12.236 (novità v789). Prova corta OK. Settimo e ultimo blocco (Storia, Videogiochi, Cinema, Musica dal mondo, Serie TV, Cucina, Calcio: 233 domande) scritto, NON nel gioco: manca il ricontrollo, aspetta il via dopo l'1:50.
+- 24 dic 2026 22:02 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 124 carte nuove (Storia 24, Invenzioni 24, Musica 20, Cinema 20, TV 18, Sport 18), ora 3.231; ogni anno trovato due volte da due mani diverse, senza foto; prove tp1, tp3, vs-timeline OK (novità v788)
+- 24 dic 21:37 · 📚 Il Quiz, quinto blocco (dal Cervello) · PUBBLICATO · altre 374 domande (Lingua, Scienza, Spazio, Sport, Arte, Corpo, Animali, Anni 80 sopra 400), ora 11.883 (novità v787). Prova corta OK.
+- 24 dic 2026 21:32 · 🎡 Ruota, frasi verificabili (dal Cervello) · PUBBLICATO · 360 frasi nuove tra titoli, nomi, luoghi, proverbi e modi di dire (ora 7191), novità v786 · salvataggio di questa riga.
 - 24 dic 2026 21:39 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: ottavo blocco del 24 dic, 92 notizie nuove controllate a pagina aperta (da 1.737 a 1.829) (novità v785) · salvataggio di questa riga
 - 24 dic 2026 21:29 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: settimo blocco del 24 dic, 97 notizie nuove controllate a pagina aperta (da 1.640 a 1.737) (novità v784) · salvataggio di questa riga
 - 24 dic 2026 21:21 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 117 carte nuove (Vita all'italiana 32, Cinema 32, Videogiochi 27, Calcio 26), ora 3.107; ogni anno trovato due volte da due mani diverse, senza foto; prove tp2, tp3, vs-timeline OK (novità v783)

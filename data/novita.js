@@ -9,6 +9,44 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 789,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz supera le 12.000 domande",
+    descrizione: [
+      "Altre 353 nuove: Famosi, Giochi, Libri, Marche, Motori, Musica italiana, Tecnologia e Internet arrivano a circa 400 a testa.",
+      "In tutto adesso sono 12.236.",
+      "Quale animale si portò Lord Byron al college, dove i cani erano vietati? E che cosa fu comprato nel primo celebre pagamento in bitcoin?"
+    ]
+  },
+  {
+    v: 788,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: altre 124 carte nuove",
+    descrizione: [
+      "24 di Storia, 24 di Invenzioni, 20 di Musica, 20 di Cinema, 18 di TV e cartoni e 18 di Sport: ora le carte sono 3.231.",
+      "Ci sono la «Notte stellata» di Van Gogh, la banana di Cattelan, la penna Bic, «Sister Act», «Never Gonna Give You Up», il Gabibbo e il primo Mondiale di Senna."
+    ]
+  },
+  {
+    v: 787,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 374 domande",
+    descrizione: [
+      "Lingua, Scienza, Spazio, Sport, Arte, Corpo umano, Animali e Anni 80, 90 e 2000 arrivano anche loro sopra le 400 domande.",
+      "In tutto sono 11.883.",
+      "Che cosa vince il primo al mondiale finlandese di trasporto della moglie? E quale animale portò Dalí al guinzaglio per Parigi?"
+    ]
+  },
+  {
+    v: 786,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: 360 frasi nuove tra film, canzoni e proverbi",
+    descrizione: [
+      "Titoli e nomi che mancavano: film, serie, cartoni, programmi TV, videogiochi, canzoni, libri e personaggi famosi.",
+      "E poi proverbi, modi di dire, luoghi, opere d'arte e scienza. Le frasi adesso sono 7.191."
+    ]
+  },
+  {
     v: 785,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 92 notizie",
