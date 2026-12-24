@@ -370,7 +370,9 @@
       elic = V2.filter(function (s) { return s !== vince; }).map(function (s) { return s.i; });
       V2.forEach(function (s) { if (s !== vince) { s.vivo = false; usciti.push(s.i); s.quando = "alba"; } });
     } else vince = V2[0];
-    var fin = frase(R, ctx, duello ? FE.duello.fine : elic ? (F.finale || {}).elicottero : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
+    // 🏝️ (24 dic 2026, i Naufraghi) in un mondo con M.finale il lieto fine lo racconta l'oggetto di quel posto (il piano per andarsene), se chi vince ce l'ha ancora
+    var oF = M.finale && !duello && !elic ? vince.kit[M.finale][0] : null, suo = oF && (F.ogg[oF.nome] || {}).finale;
+    var fin = frase(R, ctx, duello ? FE.duello.fine : elic ? (F.finale || {}).elicottero : suo && suo.length ? suo : (F.finale || {}).alba, vince) || { fatto: vince.nome + " vince.", battuta: "" };
     var nomiB = elic ? elic.map(function (i) { return S[i].nome; }).join(" e ") : "";
     momenti.push({ k: "fine", chi: vince.i, elic: elic, duello: duello ? 1 : 0, fatto: fin.fatto.replace(/\{B\}/g, nomiB), battuta: (fin.battuta || "").replace(/\{B\}/g, nomiB) });
     // il momento che ha deciso: quello in cui è uscito l'ultimo rivale (o l'elicottero)
