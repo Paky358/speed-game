@@ -5127,7 +5127,7 @@
   var FX_RIG = /^\s*(RIGORE (ALTO|SBAGLIATO)|[−-]\s?\d|⚽|👟|🧤|❌|🙈|🟨|🟥|🥅|🔒|$)/;
   // ⚽ (21 dic 2026) il 🦶 diventa il pallone a giro SOLO accanto a «PUNIZIONI» (chi batte le punizioni); il 🦶 della parata di piede resta emoji
   // 🎨 (24 dic 2026) nell'Asta coi temi delle immagini nuove solo quelle delle scritte del gioco (le mani color pelle, mai gialle): gli oggetti all'asta restano come sono
-  var FX_TEMI = /^(🤫|🃏|🎬|🤝|👋|👍|👆|👉|👇|✋|👏)/;
+  var FX_TEMI = /^(🤫|🃏|🎬|🤝|👋|👍|👆|👉|👇|✋|👏|🧨)/;
   var FX_TASTO = { avanti: 1, salta: 1, triangolo: 0.8, indietro: 0.6 };   // (quanto è alta la loro immagine, in «em»: come il segno di prima)
   var FX_RE = /(💰|✉\uFE0F?|🔨|🏆|⏳\uFE0F?|⚽\uFE0F?|👑|⭐\uFE0F?|🆚|⏩\uFE0F?|⏭\uFE0F?|🙋(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|🔎|🔒\uFE0F?|🥅|🙈|▶\uFE0F?|💬|👕|📋|🏅|🏠|📸|🎯|🚩|‹|🦶|📒|📦|👟|🟨|🟥|🧤|❌|😮\u200D💨|💨|😱|⏸\uFE0F?|⏱\uFE0F?|🏁|🙌|🚀|🥊|📺|🖥\uFE0F?|✅|💎|📻)/, FX_ALB = ".alb-entra, .alb-tab, .alb, .lb, .lb-pk, .tl-album, .alb-velo", FX_SU = ".g-asta, .g-astafanta, .modo-fissa .modo-grande.primo .mg-ico, .al-vuota, .al-spiega, " + FX_ALB, FXC = { oss: null, coda: [], prev: false, css: false, giri: 0, t0: 0, rotto: false, img: {} };
   // 🩹 (21 dic 2026, il proprietario dal Galaxy: bloccato il telefono e rientrato, tutte le emoji di prima, anche nella partita dopo) il conto di
@@ -5202,7 +5202,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🎨 (24 dic 2026) la prima volta alcune icone arrivavano un attimo DOPO la scritta (il monitor del VAR, il fischietto finale): il browser chiede
   //  l'immagine dello sfondo solo quando serve, e se è passato qualche minuto la richiede in rete. Qui, appena si apre la Mini Asta, si chiedono anche
   //  quelle nuove della giornata (una alla volta, ~110 KB in tutto) e tutte restano pronte in un angolo che non si vede (visibility:hidden): compaiono insieme alla scritta
-  var FX_SUBITO = "⚡ 🔥 ✋ 🗣 💥 🔁 🃏 🎩 🛡 🤝 👆 👏 🙏 🥇 🥈 🥉 🎬 🧠 👥 🤖 🎁 🤫 ⚠".split(" ");
+  var FX_SUBITO = "⚡ 🔥 ✋ 🗣 💥 🔁 🃏 🎩 🛡 🤝 👆 👏 🙏 🥇 🥈 🥉 🎬 🧠 👥 🤖 🎁 🤫 ⚠ 🦉 🍀 💪 😴 🧱".split(" ");
   function fxPronte() {
     if (FXC.pronte || !document.body) return; FXC.pronte = true;
     var d = document.createElement("div"), l = {}; d.setAttribute("aria-hidden", "true"); d.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;";
