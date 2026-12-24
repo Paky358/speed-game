@@ -1401,7 +1401,7 @@
     ".st-gio-nomi{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;}.st-gio-nomi>.st-gio-nome{align-self:flex-start;max-width:100%;}.st-gio-nomi>.st-gio-sotto{align-self:stretch;}.st-gio-sotto{display:flex!important;flex-wrap:wrap;align-items:center;align-content:flex-start;column-gap:0;row-gap:0;min-width:0;max-width:100%;}",
     ".st-gio-sotto .st-gio-pt{margin-right:3px;}.st-gio-sotto .st-gio-fr{margin-right:2px;}.st-gio-sotto .st-gio-ev{display:contents!important;}.st-gio-sotto .st-gio-zona{flex-basis:100%;}",
     ".st-gio-riga{padding-left:7px;}.st-gio-nome{font-size:.88rem;}.st-gio-pt{font-size:1.16rem;}.st-gio-tab.fitto .st-gio-riga{padding-left:5px;}.st-gio-tab.fitto .st-gio-nome{font-size:.82rem;}.st-gio-tab.fitto .st-gio-pt{font-size:1.06rem;}.st-gio-tab.fittissimo .st-gio-nome{font-size:.78rem;}.st-gio-tab.fittissimo .st-gio-pt{font-size:1rem;}.st-gio-tab.basso .st-gio-nome{font-size:.8rem;}.st-gio-tab.basso .st-gio-pt{font-size:1.02rem;}.st-rivela.zona .st-gio-tab.fitto .st-gio-pt{font-size:.98rem;}.st-rivela.zona .st-gio-tab.fittissimo .st-gio-pt{font-size:.92rem;}.st-gio-altri .st-gio-pt{font-size:.96rem;}",   // 🔎 (18 nov 2026) senza la faccina: nome e punti più grandi
-    ".st-gio-ev>span{flex:none;position:relative;margin:0 0 0 var(--ova,0em);line-height:1.15;}.st-gio-ev>span.rip{margin-left:var(--ovr,0em);}.st-gio-ev>span:first-child{margin-left:0;}",
+    ".st-gio-ev>span{z-index:1;flex:none;position:relative;margin:0 0 0 var(--ova,0em);line-height:1.15;}.st-gio-ev>span.rip{margin-left:var(--ovr,0em);}.st-gio-ev>span:first-child{margin-left:0;}",   // (z-index, 24 dic 2026: con tanti bonus lo scarpino di chi è in campo copriva l'ultimo; ora sta dietro)
     ".st-gio.pag-int .st-gio-tab{visibility:hidden;}",
     // 📋 (15 nov 2026 sera) le pagelle finali come quelle del primo tempo: i calciatori escono uno alla volta, il posto accanto al totale
     ".st-pag.fin .st-pv{transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1);}.st-pag.fin .st-pv.nasc{opacity:0;transform:scale(.85);}",
@@ -3671,6 +3671,8 @@
   function svuotaNodo(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   // (ripasso del 12 nov 2026: le frasi lunghe della riga gialla finivano coi puntini, anche la regola del pari merito) se non ci sta, la frase
   // scorre piano verso sinistra e si ferma sulla fine; __tkFine dice quando ha finito (i titoli del podio aspettano)
+  // (24 dic 2026) i nomi in fila come si scrivono: «Anna, Leo e Giulia» (in 3 veniva «Anna e Leo e Giulia»)
+  function nomiInsieme(l) { l = l.map(function (x) { return x.nome; }); return l.length < 2 ? l[0] || "" : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
   function tickerScorre(n, testo) {
     n.classList.remove("scorre"); n.__tkFine = 0;
     requestAnimationFrame(function () {
@@ -12267,7 +12269,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!vivoRivela(R)) return;
       var primi = R.righe.filter(function (r) { return r.pos === 1; }).length;
       R.provaM = "oro"; scopriPunti(R);
-      (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; });
+      (R.bloPag || []).forEach(function (x) { if (x.g.r.pos !== 1) return; x.B.nodo.classList.add("st-oro"); x.B.pos.textContent = primi > 1 ? "🏆 Pari merito" : "🏆 Vince"; nomeStretto(x.B.nodo.querySelector(".st-pf-testa span"), 9); });   // (24 dic 2026: accanto a «Vince» restava «Domenico_…»)
       if (!inRitardo(R)) { FX.festa(); SUONI.boato(1.25); vibra([40, 60, 40]); try { if (window.SGStudio && SGStudio.coriandoli) SGStudio.coriandoli(70); } catch (e) {} }
       R.dopo(window.__oroMs || ORO_MS, function () {   // (__oroMs: solo per le foto ferme)
         if (!vivoRivela(R)) return;
@@ -12286,7 +12288,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         listaGio(R).forEach(function (g) { g.nodo.classList.toggle("capo", R.righe.length > 1 && g.r.pos === 1); });   // (la 👑 su chi vince davvero)
         var w = R.righe[0], primi = R.righe.filter(function (r) { return r.pos === 1; });
         var rbF = ribaltoneVero(R);   // (🏆 3 giornate: ha vinto chi dopo 2 giornate non comandava)
-        avvisoCampo(R, 50, [primi.length > 1 ? "🏆 PARI MERITO!" : "🏆 " + w.nome.toUpperCase() + " VINCE!", numFanta(puntiFin(w)) + " fantapunti" + (R.gk != null ? " in 3 giornate" : "") + (primi.length > 1 ? ": " + primi.map(function (r) { return r.nome; }).join(" e ") : ""), rbF ? "💥 ribaltone: dopo 2 giornate comandava " + rbF : ""]);
+        avvisoCampo(R, 50, [primi.length > 1 ? "🏆 PARI MERITO!" : "🏆 " + w.nome.toUpperCase() + " VINCE!", numFanta(puntiFin(w)) + " fantapunti" + (R.gk != null ? " in 3 giornate" : "") + (primi.length > 1 ? ": " + nomiInsieme(primi) : ""), rbF ? "💥 ribaltone: dopo 2 giornate comandava " + rbF : ""]);
         if (!inRitardo(R)) FX.festa();
         R.dopo(2800, function () { podioRivela(R); });
         return;
@@ -12342,7 +12344,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     R.campoBox.style.display = "none"; R.gio.style.display = "none"; R.podio.style.display = "";
     if (R.clas) { R.clas.style.display = "none"; if (R.board) R.board.style.display = ""; }
     var primi = R.righe.filter(function (r) { return r.pos === 1; });   // (a pari punti (o valore) e pari crediti vincono insieme)
-    if (w) { R.magliaImg.src = srcAv(cfgDi(w.nome, w.omino), { quadrato: true }); R.nome.textContent = primi.map(function (r) { return r.nome; }).join(" e "); R.prezzoN.textContent = gio ? numFanta(puntiFin(w)) : w.totale; R.chi.textContent = (gio ? "fantapunti · " : "") + (primi.length > 1 ? "pari merito! 🏆" : "vince! 🏆"); R.squadra.textContent = ""; R.schermo.classList.remove("vuoto"); rianima(R.schermo, "entra"); }   // 🏆 (15 dic 2026, ripasso: col «vuoto» dell'ultimo lotto il campione restava invisibile)
+    if (w) { R.magliaImg.src = srcAv(cfgDi(w.nome, w.omino), { quadrato: true }); R.nome.textContent = nomiInsieme(primi); R.prezzoN.textContent = gio ? numFanta(puntiFin(w)) : w.totale; R.chi.textContent = (gio ? "fantapunti · " : "") + (primi.length > 1 ? "pari merito! 🏆" : "vince! 🏆"); R.squadra.textContent = ""; R.schermo.classList.remove("vuoto"); rianima(R.schermo, "entra"); }   // 🏆 (15 dic 2026, ripasso: col «vuoto» dell'ultimo lotto il campione restava invisibile)
     R.ruolo.className = "st-ruolo st-ruolo-classifica"; R.ruolo.textContent = "CLASSIFICA"; R.chi.style.lineHeight = "1.1"; rigaVince(R);
     var pariTx = pariPodio(R.righe, gio);
     rianima(R.ticker, "via", pariTx ? pariTx : gio ? "Vince chi fa più fantapunti " + (w.prima ? "in 3 giornate" : "nella giornata") + "! A pari punti, la rosa che vale di più." : "Vince la rosa che vale di più! A pari valore, chi ha più crediti avanzati.");
@@ -12366,8 +12368,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       gradini.appendChild(g);
     });
     R.podio.appendChild(gradini);
-    // (23 dic 2026) i nomi lunghi sul podio interi, mai coi puntini (prima si scrivono più piccoli, poi vanno a capo)
-    setTimeout(function () { try { [].forEach.call(gradini.querySelectorAll(".st-cart b"), function (x) { SGCuore.nomeIntero(x, 10); if (x.style.fontSize) { x.style.whiteSpace = "normal"; x.style.overflowWrap = "anywhere"; x.style.textAlign = "center"; } }); if (R.adPodio) R.adPodio(); } catch (e) {} }, 0);
+    // (23 dic 2026) i nomi lunghi sul podio interi, mai coi puntini (prima si scrivono più piccoli, poi vanno a capo; 24 dic: in 8 «Mariagiovanna / _B» si spezzava, ora sta su una riga)
+    setTimeout(function () { try { [].forEach.call(gradini.querySelectorAll(".st-cart b"), function (x) { var ca = x.parentNode; if (x.scrollWidth > x.clientWidth) ca.style.paddingLeft = ca.style.paddingRight = "2px"; nomeStretto(x, 8.5); if (x.scrollWidth > x.clientWidth) { x.style.whiteSpace = "normal"; x.style.overflowWrap = "anywhere"; x.style.textAlign = "center"; } }); if (R.adPodio) R.adPodio(); } catch (e) {} }, 0);
     if (R.righe.length > 3) {
       var altri = el("div"); altri.className = "st-altri";
       R.righe.slice(3).forEach(function (r) { var riga = el("div"); riga.textContent = r.pos + "° " + r.nome + (gio ? " · " + numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " (" + tre(r).join(" + ") + ")" : "") : "") + (r.prima ? "" : " · " + valoreRosa(r)) + (gio ? "" : " · " + r.crediti + " 💰"); altri.appendChild(riga); });
@@ -12461,7 +12463,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var lista = premi.map(function (p) {
       var chi = [].concat(p.chi);
       return el("div", { class: "st-premio" }, [ el("div", { class: "ic", text: p.icona }),
-        el("div", { class: "tx" }, [ el("b", { text: p.titolo }), el("span", { class: "chi", text: chi.map(function (r) { return r.nome; }).join(" e ") }), el("span", { class: "d", text: p.dett }) ]),
+        el("div", { class: "tx" }, [ el("b", { text: p.titolo }), el("span", { class: "chi", text: nomiInsieme(chi) }), el("span", { class: "d", text: p.dett }) ]),
         el("div", { class: "fc" }, chi.slice(0, 2).map(faccia)) ]);
     });
     var foglio = el("div", { class: "st-premi" }, [ el("div", { class: "st-premi-in" }, [ el("div", { class: "st-premi-tit", text: "🏅 I premi della giornata" }), el("div", { class: "st-premi-sotto", text: "Non sono trofei: sono sfottò" }) ].concat(lista).concat([
@@ -12487,7 +12489,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0d1020"); bg.addColorStop(0.55, "#1a1440"); bg.addColorStop(1, "#0d1020"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
         var luce = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 520); luce.addColorStop(0, "rgba(255,194,71,.35)"); luce.addColorStop(1, "rgba(255,194,71,0)"); ctx.fillStyle = luce; ctx.fillRect(0, 0, W, H);
         ctx.textAlign = "center"; ctx.fillStyle = "#ffc247"; ctx.font = "900 46px " + FONT; ctx.fillText(r.prima ? "🏆 CAMPIONE DELLE 3 GIORNATE" : "🏆 CAMPIONE DELLA GIORNATA", W / 2, 84);
-        ctx.fillStyle = "#fff"; ctx.font = "900 92px " + FONT; ctx.fillText(testoCorto(ctx, w.map(function (x) { return x.nome; }).join(" e "), W - 360), W / 2 + 120, 230);
+        ctx.fillStyle = "#fff"; ctx.font = "900 92px " + FONT; ctx.fillText(testoCorto(ctx, nomiInsieme(w), W - 360), W / 2 + 120, 230);
         ctx.font = "800 40px " + FONT; ctx.fillStyle = "#ffe066"; ctx.fillText(numFanta(puntiFin(r)) + " fantapunti · rosa da " + r.totale, W / 2 + 120, 290);
         if (imgs[0] && imgs[0].naturalWidth) { var ah = 300, aw = ah * imgs[0].naturalWidth / imgs[0].naturalHeight; ctx.drawImage(imgs[0], 60, 20, aw, ah); }
         // il campo con le maglie girate e i fantavoti
@@ -12508,7 +12510,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // sotto: i premi (in una riga ciascuno, al massimo 3)
         var pr = premiGiornata(righe).slice(0, 2), y0 = cy + ch + 50;
         ctx.font = "800 30px " + FONT; ctx.fillStyle = "rgba(255,255,255,.88)";
-        pr.forEach(function (p, i) { ctx.fillText(testoCorto(ctx, p.icona + " " + p.titolo + ": " + [].concat(p.chi).map(function (x) { return x.nome; }).join(" e "), W - 120), W / 2, y0 + i * 40); });
+        pr.forEach(function (p, i) { ctx.fillText(testoCorto(ctx, p.icona + " " + p.titolo + ": " + nomiInsieme([].concat(p.chi)), W - 120), W / 2, y0 + i * 40); });
         pieTela(ctx, W, H);
         condividiTela(cv, "asta-campione.png", (r.prima ? "Campione delle 3 giornate" : "Campione della giornata") + ": " + r.nome + " 🏆⚽");
       })();
@@ -13179,7 +13181,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         });
       }
       ctx.textAlign = "center"; ctx.fillStyle = "#ffc247"; ctx.font = "800 44px " + FONT_BF; ctx.fillText(w.prima ? "🏆 CAMPIONE DELLE 3 GIORNATE" : "🏆 CAMPIONE DELLA GIORNATA", W / 2, 86);
-      ctx.fillStyle = "#fff"; ctx.font = "800 86px " + FONT_BF; ctx.fillText(testoCorto(ctx, primi.map(function (x) { return x.nome; }).join(" e "), W - 80), W / 2, 186);
+      ctx.fillStyle = "#fff"; ctx.font = "800 86px " + FONT_BF; ctx.fillText(testoCorto(ctx, nomiInsieme(primi), W - 80), W / 2, 186);
       ctx.fillStyle = "#ffe066"; ctx.font = "800 40px " + FONT_BF; ctx.fillText(numFanta(puntiFin(w)) + " fantapunti" + (primi.length > 1 ? " · pari merito" : ""), W / 2, 240);
       rett(ctx, 40, yW, cardW, cardH, 30); ctx.fillStyle = "rgba(16,20,42,.92)"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "#ffc247"; ctx.stroke();
       busti(w, (W - (5 * BW + 4 * GAPB)) / 2, yW + 26, BW, GAPB, 46);

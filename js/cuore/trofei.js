@@ -1043,7 +1043,7 @@
   function prossimoAvviso() {
     if (avvisoAttivo) return;
     if (avvisiFermi()) return;   // 🤫 (21 dic 2026) la giornata della Mini Asta: XP, livelli e trofei si vedono solo dal podio («hai vinto» prima del fischio d'inizio svelava tutto)
-    if (document.querySelector(".al-esito")) return;   // ✋ (21 dic 2026) sopra i punti da allenatore: aspettano in fila, li fa partire «Avanti»
+    if (cuore.esitoInArrivo || document.querySelector(".al-esito")) return;   // ✋ (21 dic 2026) sopra i punti da allenatore: aspettano in fila, li fa partire «Avanti»
     // 🃏 (22 dic 2026) Scopa, Scopa a coppie e Scopone: «hai vinto» arrivava prima del conto a fine mano e svelava tutto: aspetta il riepilogo
     if (codaTrofei.length && (document.querySelector(".sc-cm") || (codaTrofei[0].tipo === "xp" && document.querySelector(".sc-terra")))) { setTimeout(prossimoAvviso, 500); return; }
     if (!codaTrofei.length) { filaTrofei = 0; riassunto = null; return; }   // la fila è finita: la prossima riparte da 3
