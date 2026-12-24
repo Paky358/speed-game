@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 757,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: 79 notizie nuove",
+    descrizione: [
+      "Altre 79 notizie vere ma incredibili: in tutto adesso sono 1.201.",
+      "C'è il presidente che parlava cinese con la moglie per non farsi capire, i broccoli al gusto di gomma da masticare e il lupo robot contro gli orsi.",
+      "Ogni notizia è stata controllata tre volte, aprendo la pagina della fonte."
+    ]
+  },
+  {
     v: 756,
     data: "24 dicembre 2026",
     titolo: "🃏 Black Jack sul computer: si legge tutto",
