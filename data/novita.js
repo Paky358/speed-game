@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 749,
+    data: "24 dicembre 2026",
+    titolo: "🎨 Altre 32 immagini nostre nei giochi",
+    descrizione: [
+      "Il coltello di «A eliminazione» nell'Infiltrato, il cilindro del Banco nel Black Jack, il puzzle di CruciRuota, la scopa della Scopa e tante altre faccine ora sono disegnate da noi, coi nostri colori.",
+      "Sono uguali su ogni telefono."
+    ]
+  },
+  {
     v: 748,
     data: "24 dicembre 2026",
     titolo: "🔨 L'Asta: tutto si vede e tutto si legge",
