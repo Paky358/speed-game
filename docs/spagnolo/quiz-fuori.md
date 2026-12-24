@@ -14,7 +14,6 @@ Restano nel gioco italiano e in quello inglese. Fatto il 24 dic 2026. In più re
 
 ## Geografia (1)
 - In quale Paese si trova la città di Marrakech? → **Marocco** — Marrakech fa capire Marruecos
-## Serie e programmi TV (0)
 
 ## Scienza (2)
 - Qual è il simbolo chimico dell'azoto? → **N** — in spagnolo «nitrógeno» svela il simbolo N
@@ -35,7 +34,6 @@ Restano nel gioco italiano e in quello inglese. Fatto il 24 dic 2026. In più re
 - Che cosa si fa fermentare per ottenere l'idromele? → **Il miele** — «hidromiel» contiene già la risposta
 - Come si chiama il liquido di cottura dei ceci, che si può montare al posto degli albumi? → **Aquafaba** — «aquafaba» fa capire che è un liquido
 - Un piatto «en papillote», alla francese, è cotto in che modo? → **Chiuso in un cartoccio** — «papillote» ricorda «papel», si capisce
-## Arte (0)
 
 ## Libri e scrittori (1)
 - Cosa indicano le «ventimila leghe» del titolo del romanzo di Verne? → **La strada fatta dal Nautilus** — il titolo spagnolo dice già «de viaje submarino»

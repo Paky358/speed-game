@@ -104,7 +104,7 @@
       ".tb.tb-con-targa{padding-bottom:calc(62px + env(safe-area-inset-bottom))}",   // chi guarda: il posto della targhetta del core
       ".tb-top{display:grid;grid-template-columns:36px minmax(0,1fr) auto minmax(0,1fr) 36px;align-items:center;gap:6px}",
       ".tb-mini{width:36px;height:36px;border:0;border-radius:50%;background:var(--o-carta);color:var(--o-testo);box-shadow:inset 0 0 0 1px var(--o-filo-oro),var(--o-ombra);font:inherit;font-size:16px;padding:0;touch-action:manipulation}",
-      ".tb-squadra{min-width:0;text-align:center;border-radius:14px;padding:5px 6px 7px;background:var(--o-carta);box-shadow:inset 0 -4px var(--tb-c,var(--o-oro)),inset 0 0 0 1px var(--o-filo),var(--o-ombra)}.tb-squadra.a{--tb-c:var(--tb-a-l)}.tb-squadra.b{--tb-c:var(--tb-b-l)}",
+      ".tb-squadra{min-width:0;text-align:center;border-radius:14px;padding:5px 2px 7px;background:var(--o-carta);box-shadow:inset 0 -4px var(--tb-c,var(--o-oro)),inset 0 0 0 1px var(--o-filo),var(--o-ombra)}.tb-squadra.a{--tb-c:var(--tb-a-l)}.tb-squadra.b{--tb-c:var(--tb-b-l)}",
       ".tb-squadra span{display:block;font-size:clamp(10px,2.9vw,13px);font-weight:700;color:var(--o-tenue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb-squadra.mia{background:var(--o-carta-viva);outline:2px solid var(--o-oro);outline-offset:-2px}.tb-squadra.mia span::after{content:' · tu'}",
       ".tb-squadra b{display:block;font-family:var(--o-tit);font-size:clamp(26px,8vw,36px);font-weight:700;line-height:1.05;font-variant-numeric:lining-nums}",
       ".tb-bump{animation:tbBump .35s ease-out}@keyframes tbBump{0%{transform:scale(1.35)}100%{transform:scale(1)}}",
@@ -161,6 +161,7 @@
       ".tb-btn .tb-q{display:block;font-size:.62em;font-weight:700;opacity:.85}",
       ".tb-turno.tre{color:var(--o-oro-testo)}.tb-corpo:has(>.tb-round){justify-content:center}",
       "@media(max-height:700px){.tb-round{padding:8px 10px}.tb-round b{font-size:32px}.tb-rub{font-size:72px}}",
+      "@media(max-width:343px){.tb-top{gap:3px}.tb-squadra{padding-left:1px;padding-right:1px}}",   // «Squadra A · tu» intera accanto a «Pronti?» anche sul telefono più stretto
       "@media(max-height:700px){.tb{gap:6px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}.tb-timer{font-size:38px}.tb-btn{min-height:60px}.tb-btn.buzz{min-height:78px}.tb-carta{gap:7px;padding:9px}.tb-vietata{padding:5px}.tb-av{height:84px}}"
     ].join("");
     document.head.appendChild(s);

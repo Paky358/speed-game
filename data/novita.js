@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 767,
+    data: "24 dicembre 2026",
+    titolo: "🃏 Black Jack sul computer: a posto anche in dieci",
+    descrizione: [
+      "Da sette a dieci giocatori i fumetti come «Carta!» e «Passo» stanno sotto il nome e non coprono più la faccia.",
+      "I gettoni di chi siede in basso si vedono interi: prima il bordo del tavolo ne tagliava la cima."
+    ]
+  },
+  {
     v: 766,
     data: "24 dicembre 2026",
     titolo: "🔨 L'Asta: due temi nuovi, Scuderia e Naufraghi",
