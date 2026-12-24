@@ -290,6 +290,8 @@
     { anno: 2021, titolo: "Facebook cambia il nome della società in Meta", fatto: "La scelta puntava sul cosiddetto metaverso." },
     { anno: 2023, titolo: "Twitter cambia nome in X", fatto: "Sparisce il celebre uccellino azzurro." },
     { anno: 2024, titolo: "Apple mette in vendita il visore Vision Pro", fatto: "Il prezzo di partenza superava i tremila dollari." },
-    { anno: 2024, titolo: "La torre di lancio di SpaceX afferra al volo un razzo che torna", fatto: "I bracci meccanici sono chiamati scherzosamente bacchette." }
+    { anno: 2024, titolo: "La torre di lancio di SpaceX afferra al volo un razzo che torna", fatto: "I bracci meccanici sono chiamati scherzosamente bacchette." },
+    // 24 dic 2026: carte nuove, anno trovato due volte da due mani diverse
+    { anno: 1974, titolo: "Esce la prima edizione del gioco di ruolo «Dungeons & Dragons»", fatto: "La prima tiratura è di sole mille copie, messe insieme a mano nel seminterrato di uno degli autori." }
   ]
 });

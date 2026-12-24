@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 771,
+    data: "24 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: 113 carte nuove",
+    descrizione: [
+      "41 di Vita all'italiana, 30 di Sport, 23 di Videogiochi, 18 di Rap italiano e 1 di Invenzioni: ora le carte sono 2.723.",
+      "Si va dalle palline gialle del tennis alla Postepay, dal primo Mondiale di «League of Legends» al padel inventato in un cortile."
+    ]
+  },
+  {
     v: 770,
     data: "24 dicembre 2026",
     titolo: "🦉 Mini Asta: il gufo è tutto nostro",
