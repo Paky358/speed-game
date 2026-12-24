@@ -9,7 +9,7 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 745,
+    v: 747,
     data: "24 dicembre 2026",
     titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",
     descrizione: [
@@ -17,6 +17,27 @@ window.SG_NOVITA = [
       "Scopa 2 vs 2 e Scopone: quando il compagno fa scopa, il suo fumetto resta tutto nello schermo.",
       "Black Jack in tanti: nella classifica finale il fumetto del banco non copre più i titoli.",
       "Scopa in tre: «Settebello» si legge intero."
+    ]
+  },
+  {
+    v: 746,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: rilette tutte le coppie",
+    descrizione: [
+      "Dopo le nuove, abbiamo riletto anche le 1.755 coppie che c'erano già: via 220 troppo uguali, doppie o poco conosciute.",
+      "Temi più ordinati: feste, scuola e giochi da tavolo ora stanno in «Vita di tutti i giorni». In tutto le coppie sono 2.564."
+    ]
+  },
+  {
+    v: 745,
+    data: "24 dicembre 2026",
+    titolo: "🎨 Disegna e Indovina: parole rilette una per una",
+    descrizione: [
+      "Abbiamo riletto tutte le parole: via quelle che non si riuscivano a disegnare o che si confondevano con un'altra. Ora sono 2.088.",
+      "Facili e difficili 🔥 sono divise meglio.",
+      "Più risposte valgono come giuste: per esempio «jeans» per «pantaloni» e «baciare» per «bacio».",
+      "Sistemato: alcune frasi lunghe, come «gallina dalle uova d'oro», non venivano mai accettate. Ora sì.",
+      "Le parole lunghe si leggono intere anche sotto i vostri disegni, a fine partita."
     ]
   },
   {
