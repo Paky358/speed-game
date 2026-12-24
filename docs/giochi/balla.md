@@ -83,6 +83,7 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Le lezioni per chi scrive: `D:/SG-balla-frasi/LEZIONI-24DIC.md` (il primo giro ha perso 43 righe su 85, quasi tutte vere ma indovinabili o famose). Le fonti: `D:/SG-balla-frasi/terzo/esiti/5-1.jsonl`.
 - Secondo blocco: da 1.201 a 1.281, 95 scritte in quattro gruppi, 80 tenute. Qui chi verifica apre SUBITO la pagina della fonte (un passaggio solo al posto di due) e, se la risposta si indovina, sposta il buco su un altro dettaglio strano della stessa storia invece di buttarla: tenute 8 su 10. Le fonti: `D:/SG-balla-frasi/tenute-PQRS.json`.
 - Terzo blocco: da 1.281 a 1.373, 141 scritte in quattro filoni (brevetti e piccoli musei; ordinanze, giornali locali e record; archivi storici; paesi lontani e natura), 92 tenute. Le liste di curiosità sono esaurite: gli spunti nuovi vengono da lì. Le fonti: `D:/SG-balla-frasi/tenute-TWUV.json`.
+- Quarto blocco (24 dic, sera): da 1.373 a 1.460, 120 scritte in quattro gruppi (spettacolo, cibo e sport; paesi italiani, animali e parole; cronaca buffa, laboratori e aste; paesi lontani, artisti e computer), 87 tenute. Il filone migliore: comunicati della polizia e animali combinaguai (22 tenute su 25). Le fonti: `D:/SG-balla-frasi/tenute-JKXY.json`.
 - Con «più di», «almeno», «fino a» davanti a un numero, una balla più bassa diventa vera: si scrive «circa» (corrette le statue del Duomo e i koala).
 
 ## 🇬🇧 Le notizie in inglese, SPENTE (24 dicembre 2026)

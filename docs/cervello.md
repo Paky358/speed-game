@@ -291,7 +291,8 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
-- 24 dic 20:02 · 📚 Il Quiz, terzo blocco di domande nuove (dal Cervello) · PUBBLICATO · 191 domande nuove in 13 categorie, scritte da un aiutante e ricercate alla cieca da un altro: ora 11.113, tutte le 31 categorie sopra 350 (novità v774). Prova corta OK.
+- 24 dic 20:02 · 📚 Il Quiz, terzo blocco di domande nuove (dal Cervello) · PUBBLICATO · 191 domande nuove in 13 categorie, scritte da un aiutante e ricercate alla cieca da un altro: ora 11.113, tutte le 31 categorie sopra 350 (novità v775). Prova corta OK.
+- 24 dic 2026 19:55 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: quarto blocco del 24 dic, 87 notizie nuove controllate a pagina aperta (da 1.373 a 1.460) (novità v774) · salvataggio di questa riga
 - 24 dic 2026 19:52 · 🎡 Ruota, voci nuove nei giochi veloci (dal Cervello) · PUBBLICATO · 389 voci nuove in italiano: Ruota del tempo 322, GiraMondo 377, cruciverba 430 (novità v773) · salvataggio di questa riga.
 - 24 dic 19:53 · 📚 Il Quiz, secondo blocco di domande nuove (dal Cervello) · PUBBLICATO · 249 domande nuove (Cartoni, Sport, Geografia, Diritto, Scienza, Numeri, Spazio, Moda, Lingua: ora tutte a 353-354), scritte da un aiutante e ricercate alla cieca da un altro: ora 10.922 (novità v772). Prova corta OK.
 - 24 dic 2026 19:42 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 113 carte nuove (Vita all'italiana 41, Sport 30, Videogiochi 23, Rap 18, Invenzioni 1), ora 2.723; ogni anno trovato due volte da due mani diverse, senza foto; prove tp1, tp3, vs-timeline OK (novità v771)
