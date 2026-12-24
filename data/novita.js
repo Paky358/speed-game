@@ -9,6 +9,35 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 764,
+    data: "24 dicembre 2026",
+    titolo: "🤥 La Balla Colossale: altre 92 notizie",
+    descrizione: [
+      "Altre 92 notizie vere ma incredibili: in tutto adesso sono 1.373.",
+      "C'è il sindaco che vietò alla neve di cadere, il museo del cibo bruciato e la torre che si chiama «sbircia in cucina».",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
+    v: 763,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: 298 domande nuove",
+    descrizione: [
+      "Nelle categorie che ne avevano meno: Marche, Internet, Numeri, Anni 80, 90 e 2000, Scienza, Spazio, Fumetti, Miti e Italia.",
+      "In tutto adesso sono 10.502, e abbiamo tolto le domande scritte due volte.",
+      "Che cosa porta ai piedi il coniglio delle pile Energizer? E quanto valeva un gettone del telefono?"
+    ]
+  },
+  {
+    v: 762,
+    data: "24 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: altre 202 frasi",
+    descrizione: [
+      "Più frasi nelle categorie che ne avevano meno: Al mare, Al telefono, Al ristorante, Serata tra amici, Bugie bianche, Superstizioni e altre quindici.",
+      "Ora sono più di 6.500: per rivederne una ci vorranno un bel po' di serate."
+    ]
+  },
+  {
     v: 761,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 80 notizie",
