@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 746,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato: rilette tutte le coppie",
+    descrizione: [
+      "Dopo le nuove, abbiamo riletto anche le 1.755 coppie che c'erano già: via 220 troppo uguali, doppie o poco conosciute.",
+      "Temi più ordinati: feste, scuola e giochi da tavolo ora stanno in «Vita di tutti i giorni». In tutto le coppie sono 2.564."
+    ]
+  },
+  {
     v: 745,
     data: "24 dicembre 2026",
     titolo: "🎨 Disegna e Indovina: parole rilette una per una",
