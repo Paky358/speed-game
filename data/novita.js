@@ -9,6 +9,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 756,
+    data: "24 dicembre 2026",
+    titolo: "👋 Il tuo gettone ti segue in ogni gioco",
+    descrizione: [
+      "Sullo stesso telefono il gettone che scegliete resta quello in ogni gioco.",
+      "Quando può, il Bot che gioca con voi ha un gettone diverso dal vostro.",
+      "I nomi lunghi si leggono interi in Tris, Tris Gigante, Quattro in Fila, Biliardo, Palla Matta e Indovina il Numero.",
+      "Sui telefoni stretti le scritte delle regole non escono più dai tasti.",
+      "Le regole di otto giochi sono state corrette: ora dicono proprio quello che succede in partita."
+    ]
+  },
+  {
     v: 755,
     data: "24 dicembre 2026",
     titolo: "⚽ Mini Asta del Fanta: nomi interi e icone puntuali",
