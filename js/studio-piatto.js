@@ -157,6 +157,7 @@
   function mioAvatar(nome) {
     var p = window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo();
     if (p && p.omino) return p.omino;
+    var o = window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite(); if (o) return o;   // 👤 da ospite
     return window.SGOmino ? SGOmino.casuale(nome || "io") : null;
   }
   function avatarValido(o) { return o && typeof o === "object" && JSON.stringify(o).length < 3000 ? o : null; }
@@ -171,7 +172,7 @@
   function avatarDi(g, faccia) {
     if (!window.SGOmino || !g) return "";
     var cfg = avatarValido(g.omino);
-    if (!cfg) { var p = window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo(); cfg = (p && p.omino && p.nome === g.nome) ? p.omino : SGOmino.casuale(g.nome || "?"); }
+    if (!cfg) { var p = window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo(); cfg = (p && p.omino && p.nome === g.nome) ? p.omino : (window.SGCuore && SGCuore.gettoneOspite && SGCuore.gettoneOspite(g.nome || "")) || SGOmino.casuale(g.nome || "?"); }
     if (faccia && FACCE[faccia]) { var c2 = {}, n; for (n in cfg) c2[n] = cfg[n]; for (n in FACCE[faccia]) c2[n] = FACCE[faccia][n]; cfg = c2; }
     var k = JSON.stringify(cfg);
     if (faccia && BRACCIA[faccia]) k += "|" + BRACCIA[faccia];

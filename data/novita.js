@@ -9,6 +9,36 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 753,
+    data: "24 dicembre 2026",
+    titolo: "⚽ Mini Asta del Fanta: bonus sempre in vista",
+    descrizione: [
+      "Nei quadretti della giornata l'ultimo bonus non finisce più sotto lo scarpino di chi è in campo.",
+      "Anche in tanti, i nomi lunghi si leggono interi sul podio e nella pagella di chi vince.",
+      "A fine partita gli avvisi, come il livello e le figurine, non coprono più i tuoi punti da allenatore."
+    ]
+  },
+  {
+    v: 752,
+    data: "24 dicembre 2026",
+    titolo: "🕵️ L'Infiltrato e La Linea del Tempo, ancora più curati",
+    descrizione: [
+      "L'Infiltrato: via 48 coppie di parole troppo uguali o troppo facili da scoprire.",
+      "La Linea del Tempo: via due carte doppie, e 25 spiegazioni non aiutano più a piazzare un'altra carta."
+    ]
+  },
+  {
+    v: 751,
+    data: "24 dicembre 2026",
+    titolo: "🃏 Giochi di carte: il tuo gettone e scritte intere",
+    descrizione: [
+      "Se giochi senza profilo e apri tu la stanza, adesso ti vedono col tuo gettone: prima in alcuni giochi, come Scopa e Disegna e Indovina, ne usciva un altro.",
+      "Scopa 2 vs 2 e Scopone: quando il compagno fa scopa, il suo fumetto resta tutto nello schermo.",
+      "Black Jack in tanti: nella classifica finale il fumetto del banco non copre più i titoli.",
+      "Scopa in tre: «Settebello» si legge intero."
+    ]
+  },
+  {
     v: 750,
     data: "24 dicembre 2026",
     titolo: "🎨 Altre 32 immagini nostre nei giochi",

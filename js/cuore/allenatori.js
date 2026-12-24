@@ -422,8 +422,14 @@
   function sottoNome(n) { if (n == null || !visibile() || !(n >= 0)) return null; var E = etichetta(n); return el("small", { class: "sl-grado al-g" + E.n }, [ stemma(E.n, "mini"), el("span", { text: E.corto }) ]); }
 
   // ---- lo svelamento a fine partita: i punti presi o persi; salire o scendere di gradino in grande, con un po' di suspense ----
-  function mostraEsito(es) {
+  function mostraEsito(es, subito) {
     if (!es || !es.prima || document.querySelector(".al-esito")) return;
+    // (24 dic 2026) se c'è un avviso in vista (livello, figurine) copriva questa schermata: si aspetta che se ne vada, e i prossimi restano in fila
+    if (subito !== true && document.querySelector(".avviso-trofeo")) {
+      var da = Date.now(); cuore.esitoInArrivo = true;
+      (function aspetta() { if (document.querySelector(".avviso-trofeo") && Date.now() - da < 5000) { setTimeout(aspetta, 120); return; } cuore.esitoInArrivo = false; mostraEsito(es, true); })();
+      return;
+    }
     var vibra = function (x) { try { if (navigator.vibrate) navigator.vibrate(x); } catch (e) {} };
     var G0 = GRADI[es.prima.g], N0 = GRADI[es.prima.g + 1], p0 = es.prima.p, p1 = es.dopo.p;
     function perc(p, g) { var a = GRADI[g].soglia, b = GRADI[g + 1] ? GRADI[g + 1].soglia : a + 400; return Math.max(0, Math.min(1, (p - a) / (b - a))); }
