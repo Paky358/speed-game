@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 791,
+    data: "24 dicembre 2026",
+    titolo: "💡 Il Quiz: altre 233 domande, tutte le categorie a circa 400",
+    descrizione: [
+      "Storia, Videogiochi, Cinema, Musica dal mondo, Serie TV, Cucina e Calcio raggiungono le altre: adesso le categorie sono 31, ognuna con circa 400 domande.",
+      "In tutto sono 12.469.",
+      "Che cosa scrisse Luigi XVI nel suo diario il giorno della Bastiglia? E che cos'è davvero la «Bombay duck»?"
+    ]
+  },
+  {
     v: 790,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 38 notizie",
