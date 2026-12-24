@@ -193,3 +193,8 @@ curiosità non mi sono mai uscite», «magari potremmo fare domande anche ineren
 - **Da decidere (proposta, non fatta)**: in 2 e in 3 senza fiche capita il pari al primo posto (simulato: in 2 circa 12 partite da 7 su 100, in 3 circa 14). In 3
   +150 al secondo più vicino lo dimezza (7 su 100) e nessuno resta a zero; in 2 si potrebbe fare una domanda di spareggio.
 Prove: stima-b1, b3, b7, b9 aggiornate, **stima-b11** nuova (in 2: percentuale vera, 35 s, niente fiche, viste solo quando compaiono). Foto in 2: `stima/foto.js --due`.
+
+## 24 dicembre 2026, notte: tutti i numeri ricontrollati sul web (dal Cervello)
+- Ricontrollate tutte le 356 domande vere: 23 corrette, nessuna tolta. **I numeri sbagliati erano solo quelli che invecchiano**: 9 percentuali Istat (ora dati 2025) e i vegetariani (Eurispes 2026: 5 su 100, prima 7). Le altre 13 sono curiosità false o superate (Edison non ha più il primato dei brevetti) e domande scritte meglio (Ben Smith si fermò per un infortunio: non «di fila»).
+- **Da rifare una volta l'anno, tra novembre e dicembre** (quando escono l'Annuario Istat e i dati nuovi): le domande del tema «italiani». Le domande nuove su dati e record si scrivono con l'anno dentro («In un sondaggio del 2025…», «nel 2008 era…»): così non invecchiano.
+- Le correzioni sono sia in `data/stima-domande.js` sia in `D:/SG-stima-prove/domande/critica/vere-tutte.jsonl` (nel gioco la domanda corretta tiene il suo id: chi l'ha già vista non la rivede).

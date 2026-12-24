@@ -1,8 +1,9 @@
-// IL MURO — le domande (791), divise per argomento. Scritto da .agents/skills/prova-nel-browser/muro/domande/costruisci.js:
+// IL MURO — le domande (777), divise per argomento. Scritto da .agents/skills/prova-nel-browser/muro/domande/costruisci.js:
 // NON modificarlo a mano (si rifà dai file controllati). Ogni domanda: [difficoltà 1-3, domanda, GIUSTA, sbagliata, sbagliata?];
 // il gioco mescola le risposte. Scritte da aiutanti e ricontrollate da altri (10 nov 2026).
 // 1 dic 2026: 100 domande aggiunte a mano in fondo a ogni argomento, con la fonte accanto (copia in D:/SG-muro-prove/finali.json):
 // se si rifà il file col costruttore vanno rimesse.
+// 24 dic 2026: rilettura di tutte, 14 tolte e 24 corrette A MANO qui (elenco in D:/SG-rilettura-notte/muro/): il costruttore non va più rifatto.
 window.SG_MURO_ARG = [{"id":"calcio","nome":"Calcio","icona":"⚽"},{"id":"sport","nome":"Altri sport","icona":"🏅"},{"id":"storia","nome":"Storia","icona":"🏛️"},{"id":"geografia","nome":"Geografia","icona":"🌍"},{"id":"cinema","nome":"Cinema e TV","icona":"🎬"},{"id":"musica","nome":"Musica","icona":"🎵"},{"id":"scienza","nome":"Scienza e corpo umano","icona":"🔬"},{"id":"natura","nome":"Animali e natura","icona":"🐾"},{"id":"cucina","nome":"Cucina","icona":"🍝"},{"id":"italia","nome":"Italia e tradizioni","icona":"🇮🇹"},{"id":"tecnologia","nome":"Tecnologia e invenzioni","icona":"📱"},{"id":"cultura","nome":"Arte, libri e parole","icona":"🎨"}];
 window.SG_MURO_DOM = {
   calcio: [
@@ -12,10 +13,10 @@ window.SG_MURO_DOM = {
     [1,"Chi era il capitano dell'Italia campione del mondo nel 1982?","Dino Zoff","Gianluca Pagliuca","Walter Zenga"],
     [1,"Con quale altra squadra la Sampdoria divide lo stadio Marassi?","Genoa","Torino"],
     [1,"Quale squadra rimontò dallo 0-3 al Milan nella finale di Champions 2005 a Istanbul?","Liverpool","Chelsea","Arsenal"],
-    [1,"Da cosa deriva il colore azzurro delle maglie della Nazionale?","Dai colori di Casa Savoia","Dal mare del Tirreno"],
+    [1,"Da cosa deriva il colore azzurro delle maglie della Nazionale?","Dai colori di Casa Savoia","Dal mar Tirreno"],
     [1,"Chi vinse il Pallone d'Oro nel 2006?","Fabio Cannavaro","Alessandro Nesta","Paolo Maldini"],
     [1,"Quale squadra inglese gioca allo stadio Old Trafford?","Manchester United","Liverpool"],
-    [1,"Chi colpì con una testata Zidane nella finale dei Mondiali 2006?","Marco Materazzi","Fabio Cannavaro","Gennaro Gattuso"],
+    [1,"Chi ricevette la famosa testata di Zidane nella finale dei Mondiali 2006?","Marco Materazzi","Fabio Cannavaro","Gennaro Gattuso"],
     [1,"Quale squadra spagnola è detta «Los Blancos»?","Real Madrid","Barcellona"],
     [1,"Con quale squadra Francesco Totti ha giocato tutta la carriera in Serie A?","Roma","Lazio"],
     [1,"Quanti Palloni d'Oro ha vinto Cristiano Ronaldo?","5","7","3"],
@@ -33,7 +34,7 @@ window.SG_MURO_DOM = {
     [2,"Contro chi la Juventus vinse la finale di Champions 1996 ai rigori?","Ajax","Borussia Dortmund","Real Madrid"],
     [2,"Quale squadra è chiamata «la Beneamata»?","Inter","Milan","Lazio"],
     [2,"Chi segnò l'ultimo rigore, quello della vittoria, nella finale dei Mondiali 2006?","Fabio Grosso","Francesco Totti","Fabio Cannavaro"],
-    [2,"Come fu chiamato il gol di mano di Maradona all'Inghilterra nel 1986?","La mano de Dios","El Pibe de Oro","Il gol del secolo"],
+    [2,"Come fu chiamato il primo gol di Maradona all'Inghilterra ai Mondiali 1986?","La mano de Dios","El Pibe de Oro","Il gol del secolo"],
     [2,"Con quale squadra Roberto Baggio vinse il Pallone d'Oro nel 1993?","Juventus","Fiorentina"],
     [2,"Chi vinse il Pallone d'Oro nel 2018?","Luka Modrić","Kylian Mbappé","Mohamed Salah"],
     [2,"Quale numero di maglia ha indossato Paolo Maldini al Milan?","3","6","5"],
@@ -94,11 +95,10 @@ window.SG_MURO_DOM = {
     [2,"Negli Slam di tennis maschili si gioca al meglio di quanti set?","5","3"],
     [2,"Quale disciplina dello sci alpino è la più veloce?","Discesa libera","Slalom speciale"],
     [1,"Michael Jordan ha vinto i suoi titoli NBA con quale squadra?","Chicago Bulls","Los Angeles Lakers"],
-    [3,"Dove nacquero i Giochi olimpici dell'antica Grecia?","Olimpia","Atene"],
     [2,"Come si chiama il giocatore di pallavolo specializzato in difesa, con maglia diversa?","Libero","Schiacciatore"],
     [2,"Quanti punti vale una meta nel rugby a 15?","5","3"],
     [2,"Tra Federer e Nadal, chi ha vinto più tornei del Grande Slam?","Rafael Nadal","Roger Federer"],
-    [2,"Nel golf, come si chiama un colpo sotto il par in una buca?","Birdie","Eagle"],
+    [2,"Nel golf, come si chiama una buca chiusa con un colpo in meno del par?","Birdie","Eagle"],
     [2,"Quante medaglie d'oro olimpiche ha vinto il nuotatore Michael Phelps?","23","18"],
     [1,"Quale soprannome aveva il ciclista Marco Pantani?","Il Pirata","Il Campionissimo"],
     [2,"Quanti round dura un incontro mondiale di boxe professionistica?","12","15"],
@@ -260,7 +260,7 @@ window.SG_MURO_DOM = {
     [2,"Qual è la capitale del Kenya?","Nairobi","Mombasa"],
     [2,"Qual è la moneta della Polonia?","Zloty","Corona","Forint"],
     [2,"Qual è la moneta dell'India?","Rupia","Dinaro","Yuan"],
-    [2,"Qual è la moneta della Svizzera?","Franco svizzero","Euro"],
+    [2,"Qual è la moneta della Svizzera?","Franco","Euro","Corona"],
     [2,"Qual è la lingua ufficiale del Brasile?","Portoghese","Spagnolo"],
     [2,"Qual è la lingua più parlata in Svizzera?","Tedesco","Francese","Italiano"],
     [2,"Qual è lo Stato più piccolo del mondo?","Città del Vaticano","Monaco"],
@@ -274,7 +274,7 @@ window.SG_MURO_DOM = {
     [2,"Quale regione italiana ha più abitanti?","Lombardia","Lazio","Campania"],
     [2,"Qual è la regione più piccola d'Italia?","Valle d'Aosta","Molise"],
     [2,"Quale di questi paesi non confina con l'Italia?","Germania","Svizzera","Slovenia"],
-    [2,"Quale di questi paesi è attraversato dall'equatore?","Ecuador","Perù","Venezuela"],
+    [2,"Quale di questi Paesi è attraversato dall'equatore?","Kenya","Perù","Venezuela"],
     [2,"Qual è la capitale della Colombia?","Bogotà","Medellín","Cali"],
     [3,"Qual è la capitale del Myanmar (ex Birmania)?","Naypyidaw","Yangon","Mandalay"],
     [3,"Qual è la capitale del Kazakistan?","Astana","Almaty","Taškent"],
@@ -309,14 +309,14 @@ window.SG_MURO_DOM = {
     [1,"In quale film Disney Elsa canta «Let It Go»?","Frozen","Oceania"],
     [1,"Chi interpreta il capitano Jack Sparrow nei «Pirati dei Caraibi»?","Johnny Depp","Orlando Bloom"],
     [1,"Chi interpreta Tony Stark/Iron Man nei film Marvel?","Robert Downey Jr.","Chris Evans"],
-    [1,"Chi interpreta Don Matteo nella serie TV omonima, dal 2000?","Terence Hill","Bud Spencer"],
+    [1,"Chi ha interpretato Don Matteo nella serie TV omonima?","Terence Hill","Bud Spencer"],
     [1,"In «Matrix», di che colore è la pillola che Neo prende per scoprire la verità?","Rossa","Blu"],
     [1,"Chi ha creato e interpretato il ragionier Ugo Fantozzi?","Paolo Villaggio","Renato Pozzetto"],
     [1,"Che pesce è il protagonista del film Pixar «Alla ricerca di Nemo»?","Pesce pagliaccio","Pesce palla","Pesce angelo"],
     [1,"In quale serie TV Walter White diventa un produttore di metanfetamina?","Breaking Bad","Dexter","Narcos"],
     [1,"Quale attore interpreta il commissario Montalbano in TV?","Luca Zingaretti","Michele Placido","Raoul Bova"],
     [1,"Quale talent show di Maria De Filippi unisce canto e ballo?","Amici","X Factor","The Voice"],
-    [1,"Chi conduce in Italia «Chi vuol essere milionario?» dal 2000?","Gerry Scotti","Paolo Bonolis","Carlo Conti"],
+    [1,"Chi ha condotto in Italia «Chi vuol essere milionario?»","Gerry Scotti","Paolo Bonolis","Carlo Conti"],
     [1,"Quale uccellino cerca di catturare il gatto Silvestro?","Titti","Beep Beep","Duffy"],
     [1,"Nella serie spagnola «La casa di carta», quale maschera indossano i ladri?","Salvador Dalí","Pablo Picasso","Joan Miró"],
     [1,"Che auto è la macchina del tempo in «Ritorno al futuro»?","DeLorean","Ford Mustang","Chevrolet Camaro"],
@@ -344,21 +344,21 @@ window.SG_MURO_DOM = {
     [2,"Chi è il creatore della serie animata «I Simpson»?","Matt Groening","Seth MacFarlane"],
     [2,"Chi interpreta Miranda Priestly ne «Il diavolo veste Prada»?","Meryl Streep","Anne Hathaway"],
     [2,"Quale conduttore televisivo era famoso per il saluto «Allegria!»?","Mike Bongiorno","Pippo Baudo","Corrado"],
-    [2,"Quale robot esclama «Alabarda spaziale!»?","Goldrake","Mazinga Z","Jeeg Robot"],
+    [2,"Quale robot dei cartoni combatte con l'«alabarda spaziale»?","Goldrake","Mazinga Z","Jeeg Robot"],
     [2,"Quale film uscito nel 1994 vinse l'Oscar come miglior film, battendo «Pulp Fiction»?","Forrest Gump","Le ali della libertà","Quiz Show"],
     [2,"Quale attrice italiana vinse l'Oscar per «La ciociara»?","Sophia Loren","Gina Lollobrigida","Anna Magnani"],
     [2,"Chi interpreta Rick Deckard in «Blade Runner» (1982)?","Harrison Ford","Rutger Hauer","Sean Young"],
     [2,"Chi interpreta il signor Spock nella serie originale di «Star Trek»?","Leonard Nimoy","William Shatner","DeForest Kelley"],
     [2,"Quale film di Kubrick è ambientato nell'Overlook Hotel?","Shining","2001: Odissea nello spazio","Full Metal Jacket"],
-    [2,"Chi conduce in TV il quiz «Avanti un altro!» fin dal 2011?","Paolo Bonolis","Gerry Scotti","Enrico Papi"],
+    [2,"Chi condusse nel 2011 la prima edizione del quiz «Avanti un altro!»?","Paolo Bonolis","Gerry Scotti","Enrico Papi"],
     [2,"Chi ha diretto «Ladri di biciclette»?","Vittorio De Sica","Roberto Rossellini","Luchino Visconti"],
     [3,"Quale attore interpreta «il Buono» in «Il buono, il brutto, il cattivo»?","Clint Eastwood","Lee Van Cleef","Eli Wallach"],
     [3,"Quale attore ha vinto tre Oscar come migliore attore protagonista?","Daniel Day-Lewis","Tom Hanks"],
-    [3,"Come si chiama la fiction girata dentro la serie TV «Boris»?","Gli occhi del cuore 2","Un medico in famiglia","Incantesimo"],
+    [3,"Nella prima stagione di «Boris», come si chiama la fiction che stanno girando?","Gli occhi del cuore 2","Medical Dimension"],
     [3,"Chi interpretò Don Camillo nei film degli anni Cinquanta?","Fernandel","Gino Cervi","Totò"],
     [3,"Chi diresse «Il Gattopardo» (1963)?","Luchino Visconti","Federico Fellini","Michelangelo Antonioni"],
     [3,"Chi compose la musica de «Il postino», premiata con l'Oscar?","Luis Bacalov","Ennio Morricone","Nicola Piovani"],
-    [3,"Qual è l'ultima parola pronunciata da Kane in «Quarto potere»?","Rosebud","Xanadu"],
+    [3,"Qual è l'ultima parola pronunciata da Kane in «Quarto potere»?","Rosebud («Rosabella»)","Xanadu"],
     [3,"In quale serie TV compare il locale «Bada Bing»?","I Soprano","Boardwalk Empire","Peaky Blinders"],
     [3,"Quale film di Nanni Moretti vinse la Palma d'oro a Cannes?","La stanza del figlio","Caro diario","Habemus Papam"],
     [3,"Chi vinse l'Oscar come regista per «Il silenzio degli innocenti»?","Jonathan Demme","Ridley Scott"],
@@ -367,8 +367,6 @@ window.SG_MURO_DOM = {
     // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
     // fonte: https://movies.disney.com/the-lion-king-1994
     [1,"Come si chiama il leoncino protagonista del «Re Leone»?","Simba","Mufasa","Nala"],
-    // fonte: https://en.wikipedia.org/wiki/Money_Heist
-    [2,"In quale serie un «Professore» organizza la rapina alla Zecca di Spagna?","La casa di carta","Narcos","Élite"],
     // fonte: https://www.imdb.com/title/tt0120338/
     [1,"Chi interpreta Jack in «Titanic»?","Leonardo DiCaprio","Brad Pitt","Matt Damon"],
     // fonte: https://www.oscars.org/oscars/ceremonies/2002
@@ -451,10 +449,8 @@ window.SG_MURO_DOM = {
     [2,"Chi ha scritto l'opera «La traviata»?","Giuseppe Verdi","Giacomo Puccini","Gioachino Rossini"],
     // fonte: https://www.rockol.it/news-679794/francesco-de-gregori-donna-cannone-vinile
     [2,"Chi ha scritto e cantato «La donna cannone»?","Francesco De Gregori","Lucio Battisti","Fabrizio De André"],
-    // fonte: https://www.britannica.com/art/piano
-    [3,"Quanti tasti ha un pianoforte moderno?","88","76","100"],
     // fonte: https://www.quirinale.it/page/inno_en
-    [3,"Chi ha composto la musica dell'Inno di Mameli?","Michele Novaro","Giuseppe Verdi","Goffredo Mameli"],
+    [3,"Chi ha composto la musica dell'inno nazionale italiano?","Michele Novaro","Giuseppe Verdi","Goffredo Mameli"],
     // fonte: https://en.wikipedia.org/wiki/Albachiara
     [1,"Chi canta «Albachiara»?","Vasco Rossi","Luciano Ligabue","Zucchero"],
     // fonte: https://www.npr.org/2011/02/25/134057255/Jimi-Hendrix-King-Of-The-Electric-Guitar
@@ -506,7 +502,7 @@ window.SG_MURO_DOM = {
     [2,"Quale fisico italiano guidò il primo reattore nucleare, nel 1942?","Enrico Fermi","Ettore Majorana","Emilio Segrè"],
     [2,"Con James Watson, chi scoprì la doppia elica del DNA nel 1953?","Francis Crick","Linus Pauling"],
     [2,"In quale campo vinse il Nobel Rita Levi-Montalcini nel 1986?","Medicina","Chimica"],
-    [2,"Qual è l'ottavo e ultimo pianeta del Sistema Solare?","Nettuno","Urano"],
+    [2,"Qual è il pianeta più lontano dal Sole?","Nettuno","Urano"],
     [2,"Quale gruppo sanguigno è considerato donatore universale?","0 negativo","AB positivo","A negativo"],
     [2,"A quanti gradi Celsius si trova lo zero assoluto?","-273 °C","-100 °C","-373 °C"],
     [2,"Il ghiaccio, rispetto all'acqua liquida, è...","Meno denso","Più denso"],
@@ -525,16 +521,12 @@ window.SG_MURO_DOM = {
     // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
     // fonte: https://www.colgate.com/en-gb/oral-health/basics/mouth-and-teeth-anatomy/sw-281474979043251
     [2,"Quanti denti ha un adulto, compresi quelli del giudizio?","32","28","36"],
-    // fonte: https://www.britannica.com/science/speed-of-light
-    [3,"Quanto va veloce la luce, più o meno?","300.000 km al secondo","30.000 km al secondo","3 milioni di km al secondo"],
     // fonte: https://www.usgs.gov/media/images/mercury-only-metal-liquid-normal-temperatures
     [2,"Quale metallo è liquido a temperatura ambiente?","Mercurio","Piombo","Alluminio"],
     // fonte: https://www.ncbi.nlm.nih.gov/books/NBK526077
     [3,"Quanti litri di sangue ha più o meno un adulto?","Circa 5","Circa 2","Circa 10"],
     // fonte: https://science.nasa.gov/mars/moons/
     [3,"Quante lune ha Marte?","2","0","1"],
-    // fonte: https://www.britannica.com/science/iron-chemical-element
-    [2,"Quale elemento chimico ha il simbolo «Fe»?","Ferro","Fosforo","Fluoro"],
     // fonte: https://medlineplus.gov/ency/article/002386.htm
     [2,"Quale parte dell'occhio dà il colore agli occhi?","Iride","Pupilla","Retina"],
     // fonte: https://earthsky.org/astronomy-essentials/proxima-centauri-our-suns-nearest-neighbor/
@@ -549,9 +541,9 @@ window.SG_MURO_DOM = {
     [1,"Qual è il fiore simbolo dei Paesi Bassi?","Tulipano","Rosa"],
     [1,"Il barrito è il verso di quale animale?","Elefante","Rinoceronte","Ippopotamo"],
     [1,"Quale dinosauro aveva tre corna sul muso?","Triceratopo","Stegosauro","Velociraptor"],
-    [1,"Come si chiama la luce colorata che si vede nei cieli del Polo Nord?","Aurora boreale","Eclissi lunare","Arcobaleno"],
+    [1,"Come si chiama l'aurora che si vede nei cieli del Polo Sud?","Aurora australe","Aurora boreale"],
     [2,"Quanti cuori ha un polpo?","3","2","4"],
-    [2,"Come si chiama il cucciolo del canguro?","Joey","Kit","Pup"],
+    [2,"Come si chiama in inglese il cucciolo del canguro?","Joey","Kit","Pup"],
     [2,"Quale uccello è l'animale più veloce al mondo in picchiata?","Falco pellegrino","Aquila reale"],
     [2,"Quale piccolo uccello sa volare anche all'indietro?","Colibrì","Passero"],
     [2,"Quale albero è il più alto del mondo?","Sequoia sempreverde","Quercia","Baobab"],
@@ -568,9 +560,7 @@ window.SG_MURO_DOM = {
     [2,"Quale dinosauro aveva una grande vela sul dorso?","Spinosauro","Brachiosauro","Allosauro"],
     [2,"Circa quando si estinsero i dinosauri non aviani?","66 milioni di anni fa","6 milioni di anni fa","250 milioni di anni fa"],
     [2,"Come comunicano le api dove trovare i fiori?","Con una danza","Con un canto","Con la luce"],
-    [2,"Da quale albero si ricava il sughero?","Sughera","Pioppo","Cipresso"],
     [2,"Quale albero ha una foglia sulla bandiera del Canada?","Acero","Betulla"],
-    [2,"Quale mammifero terrestre ha la gestazione più lunga?","Elefante","Rinoceronte","Giraffa"],
     [2,"Oltre ai pipistrelli, quale animale usa l'ecolocazione?","Delfino","Gufo","Rana"],
     [2,"Dove tornano a deporre le uova i salmoni?","Nel fiume dove sono nati","In mare aperto","In un lago salato"],
     [2,"Come si chiama il maschio dell'ape?","Fuco","Operaio","Bruco"],
@@ -587,12 +577,9 @@ window.SG_MURO_DOM = {
     [3,"Qual è lo squalo più veloce, oltre 70 km/h?","Mako","Squalo bianco","Squalo tigre"],
     [3,"Cos'è il «fuoco di Sant'Elmo»?","Scarica elettrica luminosa","Un fulmine globulare","Un incendio di gas"],
     [3,"Come si chiama il supercontinente unico di 250 milioni di anni fa?","Pangea","Laurasia"],
-    [3,"Cosa sono gli stomi delle foglie?","Pori per gli scambi di gas","Le nervature","I semi"],
     // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
     // fonte: https://www.britannica.com/animal/spider-arachnid
     [2,"Quante zampe ha un ragno?","8","6","10"],
-    // fonte: https://libreriamo.it/lingua-italiana/versi-degli-animali-italiano-giusto/
-    [2,"Come si chiama il cucciolo del cavallo?","Puledro","Vitello","Agnello"],
     // fonte: https://www.nhm.ac.uk/discover/what-is-the-biggest-bird-in-the-world.html
     [1,"Qual è l'uccello più grande del mondo?","Struzzo","Emù","Condor"],
     // fonte: https://www.nps.gov/subjects/bats/how-bats-fly.htm
@@ -611,8 +598,6 @@ window.SG_MURO_DOM = {
     [2,"Quale pianta carnivora chiude le foglie a scatto sugli insetti?","Dionea","Ortica","Felce"],
     // fonte: https://libreriamo.it/lingua-italiana/versi-degli-animali-italiano-giusto/
     [2,"Come si chiama il verso dell'asino?","Raglio","Nitrito","Muggito"],
-    // fonte: https://www.britannica.com/animal/silkworm-moth
-    [1,"Da quale animale si ottiene la seta?","Baco da seta","Ragno","Formica"],
     // fonte: https://www.aph.gov.au/Visit_Parliament/Art/Stories/Australias_Coat_of_Arms
     [3,"Quale animale c'è sullo stemma dell'Australia insieme all'emù?","Canguro","Koala","Ornitorinco"],
     // fonte: https://www.nationalgeographic.com/animals/reptiles/facts/galapagos-tortoise
@@ -628,12 +613,12 @@ window.SG_MURO_DOM = {
     [1,"Con quale farina si prepara la polenta classica?","Farina di mais","Farina di riso","Farina di orzo"],
     [1,"Le orecchiette sono un formato di pasta tipico di quale regione?","Puglia","Sardegna","Veneto"],
     [1,"Il panettone è un dolce natalizio tipico di quale città?","Milano","Torino","Verona"],
-    [1,"Di quale paese è il piatto tipico kimchi, cavolo fermentato e piccante?","Corea","Giappone"],
+    [1,"Da quale Paese viene il kimchi, il cavolo fermentato e piccante?","Corea","Giappone"],
     [1,"Il guacamole si prepara con quale frutto?","Avocado","Mango"],
     [1,"L'hummus è una crema a base di quale legume?","Ceci","Lenticchie"],
     [1,"Il prosciutto di Parma è un prosciutto crudo o cotto?","Crudo","Cotto"],
     [1,"Quale formaggio ha le tipiche venature di muffa blu-verde?","Gorgonzola","Asiago","Fontina"],
-    [1,"Nelle lasagne emiliane, oltre al ragù, quale salsa bianca si usa?","Besciamella","Maionese","Salsa tartara"],
+    [1,"Nelle lasagne emiliane, oltre al ragù, quale salsa bianca si usa?","Besciamella","Fonduta","Panna"],
     [1,"Quale tipo di riso si usa spesso per fare il risotto?","Carnaroli","Basmati","Jasmine"],
     [1,"Quale azienda italiana produce la Nutella?","Ferrero","Barilla"],
     [1,"Il Chianti è un vino rosso di quale regione?","Toscana","Piemonte"],
@@ -646,7 +631,7 @@ window.SG_MURO_DOM = {
     [2,"Quale sugo romano si fa con guanciale, pomodoro e pecorino?","Amatriciana","Arrabbiata","Puttanesca"],
     [2,"Oltre a olive e capperi, quale pesce c'è nella puttanesca?","Acciughe","Salmone","Merluzzo"],
     [2,"Quale ingrediente caratterizza la pizza Marinara?","Aglio","Mozzarella","Basilico"],
-    [2,"Secondo la tradizione, la pizza Margherita (1889) fu dedicata a quale regina?","Margherita di Savoia","Elena di Montenegro"],
+    [2,"A quale regina sarebbe stata dedicata nel 1889 una pizza famosissima?","Margherita di Savoia","Elena di Montenegro"],
     [2,"In che anno l'arte del pizzaiuolo napoletano è entrata nel patrimonio UNESCO?","2017","2007"],
     [2,"Quale spezia dà il colore giallo al curry?","Curcuma","Zafferano"],
     [2,"Da quale parte del fiore si ricava lo zafferano?","Stigmi","Petali"],
@@ -661,7 +646,7 @@ window.SG_MURO_DOM = {
     [2,"Con quale ortaggio si prepara la pasta alla Norma?","Melanzane","Zucchine","Peperoni"],
     [2,"Il vitello tonnato è un piatto tipico di quale regione?","Piemonte","Sicilia"],
     [2,"I pizzoccheri valtellinesi si fanno con quale farina?","Grano saraceno","Mais","Castagne"],
-    [2,"Di quale regione spagnola è originaria la paella?","Valencia","Andalusia"],
+    [2,"Di quale città spagnola è originaria la paella?","Valencia","Siviglia"],
     [2,"La feta è un formaggio tipico di quale paese?","Grecia","Turchia"],
     [2,"Con quale ortaggio si prepara la salsa greca tzatziki, insieme allo yogurt?","Cetriolo","Zucchina"],
     [2,"A cosa serve la mezzaluna, utensile da cucina?","Tritare erbe aromatiche","Girare le frittate","Scolare la pasta"],
@@ -682,8 +667,6 @@ window.SG_MURO_DOM = {
     [3,"Cos'è il roux, base di tante salse francesi?","Burro e farina cotti","Uova e zucchero"],
     [3,"Cosa significa «mantecare» un risotto?","Unire burro e formaggio","Tostare il riso","Aggiungere il brodo"],
     // 1 dic 2026: domande nuove, ognuna controllata su internet (fonte accanto).
-    // fonte: https://www.italia.it/it/liguria/cosa-fare/pesto-alla-genovese
-    [1,"Da quale regione viene il pesto alla genovese?","Liguria","Piemonte","Toscana"],
     // fonte: https://www.britannica.com/topic/nduja
     [3,"Che cos'è la 'nduja calabrese?","Un salume piccante spalmabile","Un formaggio stagionato","Un dolce fritto"],
     // fonte: https://www.linkiesta.it/2025/03/la-ricetta-del-risotto-alla-milanese/
@@ -735,8 +718,8 @@ window.SG_MURO_DOM = {
     [2,"Arlecchino è la maschera tipica di quale città?","Bergamo","Verona","Firenze"],
     [2,"Nella tradizione napoletana, che cos'è la «tammorra»?","Un tamburo","Un ballo","Un dolce"],
     [2,"In siciliano, che cos'è un «picciotto»?","Un ragazzo","Un anziano","Un pescatore"],
-    [2,"In Italia quale numero porta sfortuna perché XVII, in numeri romani, ricorda «VIXI»?","17","13"],
-    [2,"Il lunedì dopo Pasqua si chiama ufficialmente...","Lunedì dell'Angelo","Lunedì Santo"],
+    [2,"In Italia quale numero porta sfortuna, secondo la tradizione?","17","13"],
+    [2,"Come si chiama, nella tradizione cristiana, il lunedì dopo Pasqua?","Lunedì dell'Angelo","Lunedì Santo"],
     [2,"Chi allestì il primo presepe a Greccio nel 1223?","San Francesco","Sant'Antonio da Padova","Sant'Ignazio"],
     [2,"L'«estate di San Martino» prende il nome da un santo che si festeggia il...","11 novembre","1 novembre","30 novembre"],
     [2,"Quale santo è patrono d'Italia insieme a Santa Caterina da Siena?","San Francesco d'Assisi","Sant'Antonio da Padova","San Benedetto"],
@@ -752,7 +735,7 @@ window.SG_MURO_DOM = {
     [3,"In quale città nacque il tricolore italiano nel 1797?","Reggio Emilia","Milano"],
     [3,"Da quanti giudici è composta la Corte costituzionale?","15","12","9"],
     [3,"In quale città nacquero i cappelli Borsalino?","Alessandria","Biella"],
-    [3,"Chi brevettò la moka nel 1933?","Alfonso Bialetti","Achille Gaggia","Luigi Bezzera"],
+    [3,"Quale imprenditore lanciò la moka nel 1933?","Alfonso Bialetti","Achille Gaggia","Luigi Bezzera"],
     [3,"Nella smorfia napoletana, a quale numero corrisponde «'a paura»?","90","47","33"],
     [3,"Nel dialetto milanese chi è un «bauscia»?","Uno spaccone","Uno sciocco","Un barbone"],
     [3,"Il cavallino rampante della Ferrari era lo stemma di un aviatore: chi?","Francesco Baracca","Italo Balbo","Gabriele D'Annunzio"],
@@ -794,7 +777,6 @@ window.SG_MURO_DOM = {
     [1,"Chi ha fondato l'azienda spaziale SpaceX?","Elon Musk","Jeff Bezos"],
     [1,"Di quale Paese è l'azienda Samsung?","Corea del Sud","Giappone","Cina"],
     [1,"Android è il sistema operativo mobile di quale azienda?","Google","Apple"],
-    [1,"Per quale invenzione è famoso Guglielmo Marconi?","La radio","Il telefono","La televisione"],
     [1,"Quale azienda produce le auto Model S e Cybertruck?","Tesla","Rivian","Lucid"],
     [1,"Cosa significa la sigla RAM, la memoria dei computer?","Random Access Memory","Read Access Memory","Rapid Active Module"],
     [2,"In che anno uscì il primo iPhone?","2007","2005","2009"],
@@ -826,7 +808,6 @@ window.SG_MURO_DOM = {
     [2,"Quale azienda ha creato il videogioco Fortnite?","Epic Games","Valve","Riot Games"],
     [2,"Come si chiama il rover NASA atterrato su Marte nel 2021?","Perseverance","Curiosity","Opportunity"],
     [2,"In che anno fu fondato YouTube?","2005","2008"],
-    [2,"Chi fu il secondo uomo a camminare sulla Luna?","Buzz Aldrin","Michael Collins"],
     [3,"Chi, insieme a Jobs e Wozniak, fondò la Apple nel 1976?","Ronald Wayne","Paul Allen","Larry Ellison"],
     [3,"Come si chiama la macchina programmabile da tavolo Olivetti degli anni Sessanta, antenata dei PC?","Programma 101","Elea 9003","Lettera 22"],
     [3,"Come si chiamava il browser del 1993 creato all'NCSA che rese popolare il web?","Mosaic","Netscape Navigator","Opera"],
@@ -847,7 +828,7 @@ window.SG_MURO_DOM = {
     // fonte: https://fortune.com/2023/07/24/twitter-x-rebrand-elon-musk-linda-yaccarino-unicode-ux/
     [1,"Come si chiamava X prima del 2023?","Twitter","Tumblr","Threads"],
     // fonte: https://www.congress.gov/107/bills/hres269/BILLS-107hres269eh.pdf
-    [3,"Quale inventore italiano il Congresso USA ha riconosciuto per il telefono nel 2002?","Antonio Meucci","Guglielmo Marconi","Galileo Ferraris"],
+    [3,"Quale inventore italiano la Camera USA ha riconosciuto per il telefono nel 2002?","Antonio Meucci","Guglielmo Marconi","Galileo Ferraris"],
     // fonte: https://www.nobelprize.org/alfred-nobel/list-of-alfred-nobels-patents/
     [2,"Chi inventò la dinamite?","Alfred Nobel","Thomas Edison","Nikola Tesla"],
     // fonte: https://www.britannica.com/topic/Morse-Code
@@ -886,7 +867,6 @@ window.SG_MURO_DOM = {
     [2,"Chi scrisse «Cent'anni di solitudine»?","Gabriel García Márquez","Jorge Luis Borges","Mario Vargas Llosa"],
     [2,"Chi uccise il Minotauro nel labirinto di Creta?","Teseo","Ercole"],
     [2,"Quale titano reggeva il cielo sulle spalle?","Atlante","Prometeo","Crono"],
-    [2,"Da quanti giorni di isolamento prende il nome la «quarantena»?","40","14","30"],
     [2,"Chi disse «Penso dunque sono»?","Cartesio","Immanuel Kant","Baruch Spinoza"],
     [2,"A chi si attribuisce la frase «So di non sapere»?","Socrate","Platone"],
     [2,"Chi scrisse la «Critica della ragion pura»?","Immanuel Kant","Georg Hegel"],
