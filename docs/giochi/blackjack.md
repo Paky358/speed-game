@@ -31,3 +31,4 @@ Partite intere a velocità normale, da ospite e con un profilo finto, a 412x915 
 
 - A 1366x768 il totale delle carte finiva sotto l'etichetta della puntata. Ora, quando il tavolo è largo e basso (`BASSA` in `costruisci`), l'etichetta sta DI FIANCO alle fiches (`.bjr-fval.lato`) e le carte un po' più in là; l'arco «L'assicurazione paga 2 a 1» è più piatto (terzo valore di `stampaPanno`) e non tocca più la riga sotto; la prima carta del banco non finisce più sotto il suo gettone.
 - Su tutti i computer, fino a 6 giocatori, il fumetto della mossa («Carta!», «Punto 100») sta di fianco al gettone e non copre la faccia. Il telefono non cambia.
+- **In 7-10 sul computer (24 dic 2026)**: il fumetto della mossa sta SOTTO il nome (`.bjr-bolla.sotto`), perché di fianco c'è il vicino e sopra copriva la faccia. I gettoni stanno un po' più giù: il bordo del tavolo tagliava la cima di quelli in basso. Provato in 7 e in 10 a 1366x768 e 1920x1080 (`D:/SG-carte-notte/pc4.sh`).
