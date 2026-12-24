@@ -1,0 +1,472 @@
+# Tutti d'Accordo e Stessa Lunghezza d'Onda in inglese: quello che è rimasto fuori
+
+Fatto il 24 dic 2026, partendo dai contenuti online quel giorno. File spenti: `data/en/pecoranera-domande.js` (1097 domande), `data/en/lunghezza-scale.js` (642 scale), `data/en/lunghezza-parole.js` (888 parole). Dove la cosa italiana non funzionava, quasi sempre c'è un equivalente: 197 domande, 34 scale e 215 parole rifatte. Qui solo quelle senza un equivalente buono. Non provati nel gioco né letti da un madrelingua.
+
+## Tutti d'Accordo (0)
+
+- nessuna
+
+## Lunghezza d'Onda, le scale (0)
+
+- nessuna
+
+## Lunghezza d'Onda, le parole (0)
+
+- nessuna
+
+# Rifatte: al posto della cosa italiana, un equivalente
+
+## Tutti d'Accordo
+
+- Se dico Gian, voi dite… → If I say Thelma, you say…
+- Se dico Carnevale, voi dite… → If I say Cupid, you say…
+- Se dico calcio, voi dite… → If I say football, you say…
+- Se dico Milano, voi dite… → If I say Las Vegas, you say…
+- Se dico Napoli, voi dite… → If I say Hawaii, you say…
+- Se dico Sanremo, voi dite… → If I say Hollywood, you say…
+- Se dico aperitivo, voi dite… → If I say happy hour, you say…
+- Se dico Dante, voi dite… → If I say Shakespeare, you say…
+- Se dico Ferragosto, voi dite… → If I say Fourth of July, you say…
+- Se dico Befana, voi dite… → If I say Thanksgiving, you say…
+- Se dico Sicilia, voi dite… → If I say Texas, you say…
+- Pasta e… → Macaroni and…
+- Gatto e… → Bride and…
+- Amore e… → Bed and…
+- Pizza e… → Salt and…
+- Caffè e… → Peanut butter and…
+- Mozzarella e… → Spaghetti and…
+- Burro e… → Fish and…
+- Sole, mare e… → Reduce, reuse and…
+- La vita è… → Lights, camera…
+- Rosso, giallo e… → Red, white and…
+- Aglio, olio e… → Ready, set…
+- Il pesce più famoso → A fish that comes in a can
+- Un piatto della nonna → What soup do you eat when you're sick?
+- Dove si lasciano le chiavi di casa? → Where do you keep the ice cream?
+- Un oggetto per cucinare → What do you boil spaghetti in?
+- Un prodotto per pulire la casa → What do you spray on windows to clean them?
+- Cosa si indossa a Carnevale? → What do you wear on Halloween?
+- Un mestiere che fa paura → A doctor people are scared to visit
+- Un cognome molto italiano → A very common American last name
+- Se dico Giuseppe, voi dite… → If I say Homer, you say…
+- Una cosa che non sopporti → A bug that drives everyone crazy
+- Se dico Napoleone, voi dite… → If I say Albert, you say…
+- La città più bella d'Italia → The most famous city in the USA
+- Una regione italiana → A state famous for its oranges
+- La regione più bella d'Italia → The tiniest U.S. state
+- Dove si va a Ferragosto? → Where do Americans go to gamble?
+- Un'isola italiana → A U.S. state made of islands
+- Il mare più bello d'Italia → The biggest ocean
+- Un posto dove si va a fare la spesa → A giant store that sells everything
+- Il posto più caldo del mondo → A super hot place full of sand
+- Il calciatore più forte di sempre → The best basketball player of all time
+- La squadra di calcio più tifata d'Italia → The most famous NFL team
+- Il gatto dei cartoni → The lazy orange cartoon cat
+- Il topo dei cartoni → The most famous cartoon rabbit
+- Una canzone italiana famosa nel mondo → A song everyone sings at a baseball game
+- Un cantante italiano → A boy band
+- Il momento più bello del lavoro → The best day of the month at work
+- Una cosa che si perde sempre → Something you always run out of
+- Una cosa che si fa in treno → Something you do on a long car ride
+- Una cosa che si trova in bagno → Trick or…
+- Una cosa che si trova in una cassetta degli attrezzi → A superhero who can fly
+- Una frase che dicono tutti gli italiani → What does a cow say?
+- Una cosa che si compra al bar → Something you order at a coffee shop
+- Se dico Laura, voi dite… → If I say Marilyn, you say…
+- Se dico Maria, voi dite… → If I say Britney, you say…
+- Se dico Chiara, voi dite… → If I say Taylor, you say…
+- Se dico Gigi, voi dite… → If I say Elvis, you say…
+- Se dico Giorgio, voi dite… → If I say Oprah, you say…
+- Se dico WhatsApp, voi dite… → If I say TikTok, you say…
+- Se dico ferie, voi dite… → If I say day off, you say…
+- Se dico tuffo, voi dite… → If I say cannonball, you say…
+- Birra e… → Pork and…
+- Spaghetti e… → Meat and…
+- Pomodoro e… → Fun and…
+- Cappuccino e… → Ladies and…
+- Patatine e… → Burger and…
+- Gelato e… → Cake and…
+- Topo e… → Rise and…
+- Sole e… → Thunder and…
+- Mare e… → Black and…
+- Pioggia e… → Lost and…
+- Olio e… → Rock and…
+- Tè e… → Hide and…
+- Tonno e… → Safe and…
+- Coccole e… → Arts and…
+- Chiavi e… → Lock and…
+- Pizza, birra e… → Sugar, spice and everything…
+- Pane, salame e… → Bacon, lettuce and…
+- Panna e… → Cheese and…
+- Whisky e… → Gin and…
+- Sushi e… → Surf and…
+- Un gelato difficile da mangiare senza sporcarsi → A frozen treat that's messy to eat
+- Il ripieno del cornetto → What's inside a filled donut?
+- Un cibo di Capodanno → A Thanksgiving food
+- Una parte del corpo che fa male dopo il calcetto → A body part that hurts after a pickup game
+- Se dico Francesco, voi dite… → If I say Kermit, you say…
+- Il difetto più comune degli amici → That one friend who's always…
+- Una città del nord → A freezing cold U.S. city
+- Una città del sud → A really hot U.S. city
+- Un lago italiano → The biggest of the Great Lakes
+- Un calciatore italiano → A famous NFL quarterback
+- Un campione dello sport italiano → A famous Olympic athlete
+- Una serie italiana → A TV show with dragons
+- Una serie comica → A classic sitcom
+- Un film romantico → If I say Houston, you say…
+- Una band italiana → A country music star
+- Una cosa che si fa a Ferragosto → Something you do on the Fourth of July
+- Cosa si fa a Pasquetta? → What do people do on Labor Day?
+- Una cosa che si fa alla macchinetta del caffè → What do people do around the water cooler?
+- Quanti amici veri si hanno → The perfect number of kids
+- Un numero di scarpe → The most common shoe size for men
+- Una cosa che si fa solo di notte → What do you set before going to sleep?
+- Una cosa che si monta → Something you ride
+- Una cosa che si infila → Something you slip on
+- La parola più scritta su WhatsApp → The word you text the most
+- Una cosa che si fa solo in vacanza → Something you only do on your birthday
+- Una frase per attaccare bottone → What do people talk about when there's nothing to say?
+- Un piatto tipico romano → A classic New York food
+- Un piatto tipico napoletano → A classic Southern dish
+- Un piatto tipico siciliano → A classic Chicago food
+- Un piatto tipico milanese → A classic French food
+- Un piatto tipico emiliano → A classic German food
+- Un tipo di risotto → A kind of soup
+- Un dolce siciliano → An Italian dessert
+- Un dolce napoletano → A kind of pie
+- Un dolce di Carnevale → A Halloween candy
+- Una crema per i dolci → A kind of frosting
+- Un cibo da sagra → A county fair food
+- Il piatto della vigilia di Natale → The main dish at Christmas dinner
+- Una cosa che si mangia in autogrill → A snack you grab at a gas station
+- Un gusto di granita → A snow cone flavor
+- Una cosa che si mangia con il prosecco → Something you serve with champagne
+- Una squadra di calcio straniera → A famous Chicago sports team
+- Un allenatore famoso → A famous football coach
+- Un portiere famoso → A famous baseball player
+- Un ruolo nel calcio → A position in football
+- Una coppa del calcio → The most famous hockey trophy
+- Un derby famoso → A famous sports rivalry
+- Una nazionale fortissima → A country that's great at soccer
+- Un calciatore straniero → A famous soccer player
+- Una squadra di calcio del sud → A famous NBA team
+- Una squadra di calcio del nord → A famous baseball team
+- L'anno di un Mondiale vinto dall'Italia → What do Olympic winners wear around their necks?
+- Un ciclista famoso → A famous golfer
+- Un capitano della Nazionale → A famous gymnast
+- Un programma della domenica pomeriggio → What's on TV on a Sunday afternoon?
+- Un telegiornale → A TV morning show
+- Un comico italiano → A famous comedian
+- Un film comico italiano → A Will Ferrell movie
+- Un attore italiano → A famous action movie star
+- Un'attrice italiana → A rom-com actress
+- Un presentatore di Sanremo → A famous awards show
+- Un programma di Maria De Filippi → A dating show
+- Un fumetto italiano → A famous comic strip
+- Un attore di Hollywood → Knock, knock…
+- Uno scrittore italiano → A famous American author
+- Un personaggio dei Promessi sposi → A character from A Christmas Carol
+- Il colore del grembiule → What color is a school bus?
+- Una canzone della gita in pullman → A song kids sing on the bus
+- Un gioco del pranzo di Natale → A game the family plays at Christmas
+- Un'isola del mondo → What do you say when someone sneezes?
+- Una località di mare italiana → A famous beach
+- Un posto dove si va a sciare → What do you say when you pick up the phone?
+- Una città del centro Italia → A city in California
+- Un posto famoso di Napoli → A famous sight in San Francisco
+- Una città famosa per un dolce → A city famous for its music
+- Se dico Torino, voi dite… → If I say Idaho, you say…
+- Se dico Firenze, voi dite… → If I say Georgia, you say…
+- Se dico Bologna, voi dite… → If I say Seattle, you say…
+- Se dico Genova, voi dite… → If I say Nashville, you say…
+- Se dico Palermo, voi dite… → If I say Miami, you say…
+- Se dico Sardegna, voi dite… → If I say Alaska, you say…
+- Se dico Puglia, voi dite… → If I say Wisconsin, you say…
+- Se dico Toscana, voi dite… → If I say Colorado, you say…
+- Una canzone di Vasco Rossi → A Taylor Swift song
+- Una canzone di Lucio Battisti → A Michael Jackson song
+- Una canzone napoletana → An Elvis song
+- Una canzone famosa di Sanremo → A Queen song
+- Una canzone d'amore italiana → A Whitney Houston song
+- Una canzone dello Zecchino d'Oro → A children's song
+- Un oggetto che si trova in ogni cucina → What do you flip pancakes with?
+- Un gioco da serata in casa → A card game for little kids
+- Se dico Totti, voi dite… → If I say LeBron, you say…
+- Se dico Juventus, voi dite… → If I say Yankees, you say…
+- Se dico Inter, voi dite… → If I say Lakers, you say…
+- Se dico maestra, voi dite… → If I say kindergarten, you say…
+- Se dico rigore, voi dite… → If I say touchdown, you say…
+- Se dico Champions, voi dite… → If I say champion, you say…
+- Se dico Luca, voi dite… → If I say Luke, you say…
+- Se dico Paolo, voi dite… → If I say Bonnie, you say…
+- Se dico Giulia, voi dite… → If I say Julia, you say…
+- Se dico Lorenzo, voi dite… → If I say Lady, you say…
+- Se dico Elisa, voi dite… → If I say Justin, you say…
+- Se dico Valentino, voi dite… → If I say Valentine, you say…
+- Se dico Diego, voi dite… → If I say Dora, you say…
+- Se dico Gardaland, voi dite… → If I say Disney World, you say…
+- Riso e… → Rice and…
+- Pollo e… → Cops and…
+- Polenta e… → Biscuits and…
+- Film e… → Netflix and…
+- Spritz e… → Rum and…
+- Formaggio e… → Dungeons and…
+- Torta e… → Birds and…
+- Rossetto e… → Nuts and…
+- Tuta e… → Cap and…
+- Scarpe e… → Suit and…
+
+## Le scale
+
+- Da lunedì / Da domenica → Total Monday vibes / Total Sunday vibes
+- Da sagra / Da ristorante elegante → County fair food / Fine dining food
+- Scarpetta vietata / Scarpetta obbligatoria → Leave the sauce / Lick the plate clean
+- Tipico del Nord / Tipico del Sud → A Northern thing / A Southern thing
+- Per niente italiano / Italianissimo → Not American at all / As American as it gets
+- Famoso solo in Italia / Famoso nel mondo → Famous only in America / Famous worldwide
+- Da Natale / Da Ferragosto → Feels like Christmas / Feels like July 4th
+- Figuraccia all'estero / Orgoglio all'estero → Makes America cringe / Makes America proud
+- Uguale ovunque / Ogni paese diverso → Same everywhere / Different in every state
+- Meglio in Italia / Meglio all'estero → Better in America / Better overseas
+- Italia di una volta / Italia di oggi → Old-school America / Today's America
+- Ogni italiano lo fa / Nessun italiano lo fa → Every American does it / No American does it
+- Parola italiana / Parola dialettale → Plain English / Total slang
+- Gesto normale / Gesto da italiano vero → Could happen anywhere / Only in America
+- Cosa da Fantozzi / Cosa da James Bond → Very Homer Simpson / Very James Bond
+- Da bar sotto casa / Da salotto buono → Dive bar / Country club
+- Si dice in italiano / Si dice in inglese → Americans say it / Brits say it
+- Cena alle sette / Cena alle dieci → Dinner at five / Dinner at nine
+- Orrore per gli italiani / Piace agli italiani → Americans hate it / Americans love it
+- Colazione italiana / Colazione americana → European breakfast / American breakfast
+- Tormentone estivo / Canzone d'autore → Mindless summer bop / Deep, serious song
+- Ultimo a Sanremo / Vince Sanremo → Cut from American Idol / Wins American Idol
+- Doppiato in italiano / In lingua originale → Dubbed in English / Original with subtitles
+- Campione di simpatia / Campione di antipatia → Fan favorite / Public enemy
+- Da 4 in pagella / Da 10 in pagella → F on the report card / A+ on the report card
+- Basta l'italiano / Serve il traduttore → English is enough / You need a translator
+- Bastano 10 euro / Neanche per un milione → I'd do it for 10 bucks / Not even for a million
+- Nome da dinosauro / Nome da pasta → Dinosaur name / Pasta name
+- Coi baffi: mai / Coi baffi: perfetto → Can't pull off a mustache / Born to wear a mustache
+- Mangia di tutto / Solo pasta in bianco → Eats anything / Only eats plain noodles
+- Faccia da scatola di tonno / Faccia da banconota → Face for radio / Face for Hollywood
+- Da riunione di condominio / Da festa di Capodanno → HOA meeting / New Year's Eve party
+- Da monovolume / Da cabriolet → Minivan vibes / Convertible vibes
+- Addetto all'insalata / Capo della griglia → Salad duty / Grill master
+
+## Le parole
+
+- Polenta → Grits
+- Arancini → Nachos
+- Panettone → Fruitcake
+- Pandoro → Candy corn
+- Colomba → Peeps
+- Trippa → Spam
+- Fegato alla veneziana → Liver and onions
+- Cotoletta → Fried chicken
+- Supplì → Corn dogs
+- Piadina → Quesadilla
+- Brioche col gelato → Ice cream sandwich
+- Pasta in bianco → Buttered noodles
+- Pasta e fagioli → Chili
+- Tortellini in brodo → Chicken noodle soup
+- Ragù → Spaghetti and meatballs
+- Mortadella → Bologna
+- Prosciutto e melone → Chicken and waffles
+- Toast → Grilled cheese
+- Babà → Cheesecake
+- Sfogliatella → Donuts
+- Cassata → Carrot cake
+- Peperonata → Bell peppers
+- Insalata di polpo → Coleslaw
+- Baccalà → Fish sticks
+- Pasta alla Norma → Mac and cheese
+- Cacio e pepe → Fettuccine Alfredo
+- Amatriciana → Penne alla vodka
+- Tramezzino → Club sandwich
+- Insalata di riso → Potato salad
+- Pizza fritta → Deep-dish pizza
+- Fritto misto → Onion rings
+- Zuppa inglese → Banana pudding
+- Crostata → Pop-Tarts
+- Peperoncino → Jalapenos
+- 'Nduja → Buffalo wings
+- Taralli → Pretzels
+- Merendina → Twinkies
+- Biscotti nel latte → Milk and cookies
+- Cotechino → Meatloaf
+- Mozzarella in carrozza → Mozzarella sticks
+- Pasta al forno → Baked ziti
+- Torta salata → Quiche
+- Ciambellone → Banana bread
+- Caffè americano → Espresso
+- Grappa → Tequila
+- Amaro → Whiskey
+- Caffè d'orzo → Pumpkin spice latte
+- Ginseng → Matcha latte
+- Aranciata → Orange soda
+- Chinotto → Root beer
+- Vin brulé → Eggnog
+- Caffè corretto → Irish coffee
+- Latte macchiato → Iced latte
+- Granita → Slushie
+- Gazzosa → Lemonade
+- Torino → Boston
+- Bologna → Chicago
+- Palermo → Nashville
+- Bari → New Orleans
+- Genova → San Francisco
+- Verona → Seattle
+- Matera → Austin
+- Cagliari → San Diego
+- Trieste → Denver
+- Lecce → Miami
+- Rimini → Myrtle Beach
+- Portofino → The Hamptons
+- Cortina d'Ampezzo → Aspen
+- Sardegna → Hawaii
+- Puglia → Alaska
+- Cinque Terre → Yellowstone
+- Lago di Garda → Lake Tahoe
+- Dolomiti → The Grand Canyon
+- Gardaland → Universal Studios
+- Siena → Washington, D.C.
+- Assisi → Salem
+- Taormina → Key West
+- Alberobello → Nantucket
+- Positano → Malibu
+- Lampedusa → Bora Bora
+- Isole Canarie → The Bahamas
+- Autogrill → Truck stop
+- Sagra di paese → County fair
+- Bar sotto casa → Neighborhood bar
+- Terme → Spa
+- Stabilimento balneare → Beach resort
+- Fiera → Convention center
+- Dante Alighieri → William Shakespeare
+- Giuseppe Garibaldi → Isaac Newton
+- Cristoforo Colombo → Amelia Earhart
+- Giuseppe Verdi → Beethoven
+- Totò → Robin Williams
+- Alberto Sordi → Jim Carrey
+- Sophia Loren → Marilyn Monroe
+- Roberto Benigni → Adam Sandler
+- Checco Zalone → Will Ferrell
+- Fiorello → Jimmy Fallon
+- Gerry Scotti → Steve Harvey
+- Maria De Filippi → Oprah Winfrey
+- Carlo Conti → Alex Trebek
+- Amadeus → Ryan Seacrest
+- Paolo Bonolis → Jimmy Kimmel
+- Mara Venier → Kelly Ripa
+- Alberto Angela → Bill Nye
+- Gianni Morandi → Paul McCartney
+- Vasco Rossi → Bruce Springsteen
+- Laura Pausini → Taylor Swift
+- Eros Ramazzotti → Ed Sheeran
+- Jovanotti → Bruno Mars
+- Mina → Aretha Franklin
+- Adriano Celentano → Frank Sinatra
+- Lucio Dalla → Billy Joel
+- Raffaella Carrà → Cher
+- Måneskin → The Beatles
+- Al Bano → Dolly Parton
+- Zucchero → Stevie Wonder
+- Renato Zero → Elton John
+- Ligabue → Jon Bon Jovi
+- Francesco Totti → Tom Brady
+- Alessandro Del Piero → LeBron James
+- Roberto Baggio → Michael Jordan
+- Diego Armando Maradona → Muhammad Ali
+- Valentino Rossi → Tony Hawk
+- Jannik Sinner → Serena Williams
+- Federica Pellegrini → Michael Phelps
+- Alberto Tomba → Lindsey Vonn
+- Bebe Vio → Simone Biles
+- Gianmarco Tamberi → Usain Bolt
+- Sofia Goggia → Shaun White
+- Gigi Buffon → Patrick Mahomes
+- Paolo Maldini → Shaquille O'Neal
+- Carlo Cracco → Gordon Ramsay
+- Bruno Barbieri → Guy Fieri
+- Antonino Cannavacciuolo → Julia Child
+- Benedetta Rossi → Ina Garten
+- Margherita Hack → Stephen Hawking
+- Rita Levi-Montalcini → Marie Curie
+- La Befana → The Easter Bunny
+- Lupin III → Indiana Jones
+- Heidi → Dora the Explorer
+- Geronimo Stilton → Scooby-Doo
+- Asterix → Snoopy
+- Fantozzi → Mr. Bean
+- Diabolik → Catwoman
+- Moka → French press
+- Motorino → Moped
+- Sciarpa della squadra → Foam finger
+- Bimby → Stand mixer
+- Aperitivo → Happy hour
+- Cenare alle 18 → Early bird dinner
+- Colazione al bar → Breakfast at a diner
+- Fare la scarpetta → Licking the plate
+- Parmigiano sul pesce → Parmesan on seafood
+- Guardare i cantieri → People-watching
+- Fila alle poste → Waiting at the DMV
+- Cambio di stagione → Cleaning out your closet
+- Un posto al sole → General Hospital
+- Don Matteo → Murder, She Wrote
+- Il commissario Montalbano → Law & Order
+- Gomorra → The Sopranos
+- Nuovo Cinema Paradiso → Forrest Gump
+- La grande bellezza → La La Land
+- Notte prima degli esami → Mean Girls
+- Benvenuti al Sud → The Hangover
+- Cinepanettone → Hallmark Christmas movies
+- Telenovela → Soap operas
+- Mare fuori → Outer Banks
+- L'amica geniale → Grey's Anatomy
+- Perfetti sconosciuti → Knives Out
+- Festival di Sanremo → The Grammys
+- X Factor → American Idol
+- Ciao Darwin → Wipeout
+- Affari tuoi → Deal or No Deal
+- Striscia la notizia → Saturday Night Live
+- Le Iene → 60 Minutes
+- Uomini e donne → The Bachelor
+- Zelig → Stand-up comedy specials
+- Pechino Express → The Amazing Race
+- Temptation Island → Love Island
+- L'Eredità → Jeopardy!
+- Reazione a catena → Family Feud
+- Concertone del Primo Maggio → Super Bowl halftime show
+- Tale e quale show → The Masked Singer
+- Domenica In → Morning talk shows
+- Techetechetè → Old TV reruns
+- Il collegio → Survivor
+- Bake Off Italia → The Great British Baking Show
+- Superquark → Shark Tank
+- Avanti un altro → The Price Is Right
+- Paperissima → America's Funniest Home Videos
+- Forum → Judge Judy
+- La prova del cuoco → Chopped
+- Caduta libera → American Ninja Warrior
+- Linea Verde → HGTV home makeovers
+- Notaio → Banker
+- Animatore turistico → Camp counselor
+- Edicolante → Librarian
+- Pasquetta → Fourth of July
+- Ferragosto → Thanksgiving
+- Carnevale → Mardi Gras
+- Esame di maturità → Final exams
+- Riunione di condominio → HOA meeting
+- Vacanze di agosto → Summer vacation
+- Ponte del primo maggio → Memorial Day weekend
+- Cena di classe → High school reunion
+- Grigliata in campagna → Backyard barbecue
+- Padel → Pickleball
+- MotoGP → NASCAR
+- Bocce → Cornhole
+- Tombola → Bingo
+- Scopa → Go Fish
+- Briscola → Hearts
+- Gioco dell'oca → Chutes and Ladders
+- Burraco → Rummy
+- Sette e mezzo → Blackjack
