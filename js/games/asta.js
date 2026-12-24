@@ -3830,7 +3830,7 @@
   // fatta col Gemini dal proprietario (regola del 3 dic 2026): carte/asta/sfondi/<tema>.webp; si accende scrivendo il tema in SFONDI_TEMI
   // (es. { zombie: 1 }). Finché manca, sotto c'è il fondo scuro della schermata. Il testo da dare a Gemini: D:/SG-asta-prove/asta-banco/gemini-sfondo-zombie.md
   // e (🏦 Il Colpo in Banca, 3 dic 2026 notte) D:/SG-asta-prove/rapina/gemini-sfondo-rapina.md: quando arriva, carte/asta/sfondi/rapina.webp e qui rapina: 1
-  var ASTA_BANCO = true, SFONDI_TEMI = { zombie: 1, rapina: 1 };   // (🧟 e 🏦 gli sfondi di Gemini sono arrivati il 4 dic 2026)
+  var ASTA_BANCO = true, SFONDI_TEMI = { zombie: 1, rapina: 1, scuderia: 1, naufraghi: 1 };   // (gli sfondi di Gemini: 🧟 e 🏦 dal 4 dic 2026, 🏎️ e 🏝️ dal 24 dic 2026)
   function salaAsta(t, d) {
     if (SALA && SALA.chiave === d.chiave && document.body.contains(SALA.radice)) return aggiornaSala(d);
     if (ASTA_BANCO) return bancoAsta(t, d);
