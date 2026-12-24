@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 24 dic 2026 23:01 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 98 carte nuove (Storia 25, Musica 25, Cinema 25, Invenzioni 23), ora 3.329; ogni anno trovato due volte da due mani diverse, senza foto; prove tp2, tp3, vs-timeline OK (novità v793)
 - 24 dic 2026 22:54 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: decimo blocco del 24 dic, 31 notizie nuove (Italia, scienza, invenzioni) controllate a pagina aperta (da 1.867 a 1.898) (novità v792) · salvataggio di questa riga
 - 24 dic 22:24 · 📚 Il Quiz, settimo blocco (dal Cervello) · PUBBLICATO · altre 233 domande (Storia, Videogiochi, Cinema, Musica dal mondo, Serie TV, Cucina, Calcio), ora 12.469: tutte e 31 le categorie a circa 400 (novità v791). Prova corta OK. Giro finito, chat ferma in attesa del Cervello.
 - 24 dic 2026 22:18 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: nono blocco del 24 dic, 38 notizie nuove (Italia e scienza) controllate a pagina aperta (da 1.829 a 1.867) (novità v790) · salvataggio di questa riga
