@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 👻 L'Asta · Una Notte nella Casa Stregata (25 dic 2026), IN PROVA: lo vede solo IL PAPPONE (chi lo vede: se3 in asta-superpoteri.js). Dopo preferiti/asta.js.
-// ct0 Senza telefoni: le frasi dei 400 oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). ct7 Niente spoiler in alto: 200 racconti.
-// ct1 Stesso telefono in 3: l'asta, il racconto a prove, la classifica («🏡 Fuori dalla villa · …»).
+// ct0 Senza telefoni: le frasi dei 600 oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). ct7 Niente spoiler in alto: 200 racconti.
+// ct1 Stesso telefono in 3: l'asta, il racconto a prove, la classifica («🏡 Scommessa persa · …»).
 // =========================================================================================================================
 (function () {
   "use strict";
@@ -39,7 +39,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== nf0
-  COPIONE.aggiungi("ct0", { nome: "👻 Le frasi dei 400 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("ct0", { nome: "👻 Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -58,7 +58,7 @@
         }); });
       }); });
     });
-    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
+    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
@@ -188,13 +188,13 @@
     var vv = root.querySelector(".zb-vivi");
     return { vivi: vv ? parseInt(vv.textContent.replace(/\D+/g, " ").trim(), 10) : null, viviTx: vv ? vv.textContent : "", righe: [].map.call(root.querySelectorAll(".zb-z"), function (z) {
       var fer = z.querySelector(".zb-n i");
-      return { fuori: z.classList.contains("fuori"), ferito: !!(fer && fer.textContent === "🤕"), ferZ: !!(fer && fer.textContent === "🩹"), slot: [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", perso: t.classList.contains("perso") }; }) };
+      return { fuori: z.classList.contains("fuori"), ferito: !!(fer && fer.textContent === "😨"), ferZ: !!(fer && fer.textContent === "🩹"), slot: [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", perso: t.classList.contains("perso") }; }) };
     }) };
   }
   function confrontaR(root, r, passi, p) {
     var E = attesoR(r, passi, p), L = lettoR(root), x = [], vivi = E.filter(function (z) { return !z.fuori; }).length;
     if (L.vivi !== vivi) x.push("«in gara» " + L.vivi + " invece di " + vivi);
-    if (!/nella villa/.test(L.viviTx) || /in piedi/.test(L.viviTx)) x.push("in alto «" + L.viviTx + "» (atteso «👻 N in gara»)");
+    if (!/in gara/.test(L.viviTx) || /in piedi/.test(L.viviTx)) x.push("in alto «" + L.viviTx + "» (atteso «👻 N in gara»)");
     E.forEach(function (z, i) {
       var l = L.righe[i]; if (!l) { x.push("manca lo zaino " + i); return; }
       if (l.ferZ) x.push(r.nomi[i] + ": c'è il 🩹 dello zombie");
@@ -323,7 +323,7 @@
     var f0 = faseZ(P), p0 = passoZ(P);
     if (!/Ora 1.*(portone)/i.test(f0 + " " + p0)) no("il primo passo non è la partenza: «" + f0 + "» «" + p0.slice(0, 80) + "»");
     var sz = scritteZombie(P); if (sz) no("nel racconto di casastregata c'è una scritta dello zombie: «" + sz + "»");
-    if (!/nella villa/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «👻 N in gara»");
+    if (!/in gara/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «👻 N in gara»");
     if (P.SG_ASTA_TEMI.filter(function (y) { return y.id.indexOf("casastregata") === 0; }).length !== 1) no("il tema non è caricato una volta sola");
     var q4 = [].concat.apply([], ["A", "B", "C"].map(function (k) { return P.SG_ASTA_TEMI.filter(function (y) { return y.id === (V[1] || "casastregata"); })[0].round[3][k]; })).map(function (c) { return c.nome; });
     var t4 = qa(P, ".zb-z").map(function (z) { return (z.querySelectorAll(".zb-t .nm")[3] || {}).textContent; }); if (!t4.every(function (n) { return q4.indexOf(n) >= 0; })) no("il quarto round non è quello giusto: " + t4.join(", "));
@@ -341,7 +341,7 @@
     torna.click(); await W.dorme(200);
     var visti = {}, dentro = 0, fine = Date.now() + 120000, decisoVisto = false;
     while (Date.now() < fine && q(P, ".zb")) {
-      var tx = passoZ(P); if (!visti[tx]) { visti[tx] = 1; if (/🏡 .* lascia la villa/.test(tx)) dentro++; if (/ha deciso/i.test(tx)) decisoVisto = true; var sz2 = scritteZombie(P); if (sz2) no("nel racconto c'è una scritta dello zombie: «" + sz2 + "» («" + tx.slice(0, 80) + "»)"); }
+      var tx = passoZ(P); if (!visti[tx]) { visti[tx] = 1; if (/🏡 .* perde la scommessa/.test(tx)) dentro++; if (/ha deciso/i.test(tx)) decisoVisto = true; var sz2 = scritteZombie(P); if (sz2) no("nel racconto c'è una scritta dello zombie: «" + sz2 + "» («" + tx.slice(0, 80) + "»)"); }
       var av = qa(P, ".zb-nav")[1]; if (av) av.click(); await W.dorme(600);
     }
     if (q(P, ".zb")) no("il racconto non finisce");
@@ -350,8 +350,8 @@
     W.clicca(P, /Classifica finale/); await W.dorme(400);
     var righe = qa(P, ".classifica li").map(function (l) { return l.textContent.replace(/\s+/g, " "); });
     if (righe.length !== 3) no("la classifica ha " + righe.length + " righe");
-    if (!/🌅 Arriva all'alba/.test(righe.join("|"))) no("in classifica non c'è chi vince: " + righe.join(" | "));
-    if (!/🏡 Fuori dalla villa · Ora|🥈 A un passo/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
+    if (!/🌅 Vince la scommessa/.test(righe.join("|"))) no("in classifica non c'è chi vince: " + righe.join(" | "));
+    if (!/🏡 Scommessa persa · Ora|🥈 A un passo/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
     if (/Sopravvive|💀/.test(righe.join("|"))) no("in classifica ci sono le scritte dello zombie: " + righe.join(" | "));
     x.push(Object.keys(visti).length + " passi visti, " + dentro + " ritirati; classifica: " + righe.join(" | "));
     return x.join(" · ");

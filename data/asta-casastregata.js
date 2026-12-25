@@ -7,8 +7,8 @@
   id: "casastregata",
   nome: "Una Notte nella Casa Stregata",
   icona: "👻",
-  sottotitolo: "Una villa, mille spaventi: chi arriva all'alba?", riga: true,
-  scenari: [{"emoji":"👻","testo":"Una notte nella villa stregata: chi è ancora dentro quando sorge il sole?"}],
+  sottotitolo: "Vietato dormire: chi resta fino all'alba?", riga: true,
+  scenari: [{"emoji":"👻","testo":"Una notte nella villa stregata senza dormire: chi resta fino all'alba?"}],
   round: [
     {
       nome: "La Luce", icona: "🔦",

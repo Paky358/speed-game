@@ -2,8 +2,8 @@
    👻 L'ASTA · UNA NOTTE NELLA CASA STREGATA · il mondo e le frasi del racconto (25 dic 2026, il Cervello per il proprietario; bozze di un'altra chat).
    IN PROVA: lo vede solo IL PAPPONE (TEMI_IN_PROVA in js/games/asta.js). Lo stesso motore e lo stesso disegno dello zombie: qui il MONDO
    (SG_ASTA_MONDI.casastregata) e le FRASI (SG_ASTA_CASASTREGATA). Le carte: data/asta-casastregata.js.
-   LA STORIA: amici che hanno scommesso di passare la notte in una villa stregata. 🔦 la luce (il portone che si chiude, sempre per primo, e le luci che saltano), 🧄 la protezione
-   (fantasma, quadro), 🐈 il compagno (passi in soffitta, fifa = la cura), 🚪 il nascondiglio (cantina, bambola e il finale: chi vince lo deve al suo nascondiglio). Nessuno si fa male: chi esce torna a casa (🏡).
+   LA STORIA: amici che hanno scommesso di passare la notte SVEGLI in una villa stregata: chi se ne va o si addormenta perde la scommessa (🏡). 🔦 la luce (il portone che si chiude, sempre per primo,
+   e le luci che saltano), 🧄 la protezione (fantasma, quadro), 🐈 il compagno (passi in soffitta, fifa = la cura), 🚪 il nascondiglio (cantina, bambola e il finale: chi vince lo deve al suo nascondiglio).
    Le sorgenti e la guida: D:/SG-asta-prove/casastregata/ (LEGGIMI.md); questi due file li rifà D:/SG-asta-prove/monta-tema.js casastregata.
    ========================================================= */
 window.SG_ASTA_CASASTREGATA = {
@@ -91,10 +91,10 @@ window.SG_ASTA_CASASTREGATA = {
      "Al buio il faro da stadio di {A} attira il fantasma di un arbitro, che fischia e se lo porta via."
     ],
     "ferito": [
-     "Saltano le luci, il faro da stadio di {A} scalda come un forno: ora ha la faccia color pomodoro."
+     "Saltano le luci, il faro da stadio scalda come un forno: {A} ne esce con la faccia color pomodoro."
     ],
     "male": [
-     "Saltano le luci, il faro da stadio di {A} si vede dal paese: arriva una squadra intera, e serve un portiere."
+     "Il faro da stadio si vede dal paese: arriva il pullman della squadra e si porta via {A} in panchina."
     ]
    }
   },
@@ -1441,7 +1441,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Saltano le luci, il fantasma del Conte chiede i guanti a {A} per la festa e non li riporta più."
     ],
     "ferito": [
-     "Saltano le luci, i guanti di {A} fanno sul muro l'ombra di un mostro: capelli dritti, per colpa propria."
+     "Saltano le luci, i guanti di {A} fanno sul muro l'ombra di un mostro: capelli dritti dallo spavento."
     ],
     "male": [
      "Saltano le luci, {A} agita i guanti dalla finestra e un taxi di passaggio si ferma: si sale."
@@ -2113,7 +2113,7 @@ window.SG_ASTA_CASASTREGATA = {
    "portone": {
     "ok": [
      "Il portone si chiude e {A} accende il semaforo: atrio verde, i fantasmi attraversano sulle strisce.",
-     "Il semaforo di {A} scatta sul rosso appena sbatte il portone, e il fantasma del Conte si ferma a aspettare."
+     "Sbatte il portone, il semaforo di {A} scatta sul rosso e il fantasma del Conte si ferma ad aspettare."
     ],
     "perde": [
      "Il portone sbatte contro il semaforo di {A}: vetri colorati ovunque e nessuna luce mai più."
@@ -2134,7 +2134,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Saltano le luci, il semaforo lampeggia giallo e {A} comincia a parlare al rallentatore."
     ],
     "male": [
-     "Saltano le luci, il semaforo di {A} diventa verde proprio verso il portone. ¦ Il codice è codice."
+     "Saltano le luci, il semaforo diventa verde verso il portone: {A} passa, esce e torna a casa."
     ]
    }
   },
@@ -4084,7 +4084,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Al buio {A} beve dalla tazza che brilla: brillava la tazza, ma anche quello che c'era dentro. Lingua verde."
     ],
     "male": [
-     "Saltano le luci, la tazza di {A} è vuota e il latte è finito: a casa ce n'è, e c'è pure il letto."
+     "Saltano le luci, la tazza è vuota e il latte è finito: {A} va a prenderlo a casa e resta nel letto."
     ]
    }
   },
@@ -4363,7 +4363,7 @@ window.SG_ASTA_CASASTREGATA = {
    "portone": {
     "ok": [
      "Il portone si chiude e {A} tira i dadi fosforescenti: due puntini verdi mostrano la strada.",
-     "Il portone sbatte, {A} lancia i dadi fosforescenti: il fantasma del Conte vuole la rivincita, e accende lui."
+     "Il portone sbatte, {A} lancia i dadi: il fantasma del Conte vuole la rivincita e riaccende la luce."
     ],
     "perde": [
      "Il portone sbatte, i dadi di {A} finiscono in un buco del pavimento, uno dietro l'altro."
@@ -5539,7 +5539,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il fantasma vede lo scarabeo sull'amuleto di {A}, crede sia vivo e scappa sopra una sedia."
     ],
     "perde": [
-     "L'amuleto di {A} si apre ed esce una mummia: prende sottobraccio il fantasma, l'amuleto, e vanno a ballare."
+     "La mummia uscita dall'amuleto di {A} se lo riprende e va a ballare col fantasma."
     ],
     "ferito": [
      "L'amuleto fa la sua magia al contrario: il fantasma sparisce e {A} parla in geroglifici."
@@ -6205,7 +6205,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il quadrifoglio è secco e la fortuna a metà: il fantasma va via, ma {A} scivola. Bernoccolo."
     ],
     "male": [
-     "Il fantasma arriva, {A} stringe il quadrifoglio: che fortuna, passa un taxi libero. ¦ Di notte. In campagna."
+     "{A} stringe il quadrifoglio al fantasma: che fortuna, passa un taxi libero, ci sale e va a casa."
     ]
    },
    "quadro": {
@@ -6400,7 +6400,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il fantasma del Conte trova il casco bellissimo, lo sfila a {A} e sfreccia via sul passamano."
     ],
     "ferito": [
-     "Il fantasma alita sulla visiera di {A}, che non vede più niente: dentro l'armadio, tra le grucce."
+     "Il fantasma appanna la visiera e {A} va dritto contro l'armadio: un bel bernoccolo sul ginocchio."
     ],
     "male": [
      "Col casco {A} non vede il fantasma e nemmeno il portone: esce, attraversa il paese e arriva a casa."
@@ -6913,7 +6913,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il cappuccio scivola sugli occhi di {A} davanti al quadro: naso contro la cornice."
     ],
     "male": [
-     "«Se ha l'impermeabile, fuori piove», dice la Contessa del quadro. {A} apre per controllare, e la porta sbatte."
+     "«Fuori piove», dice la Contessa: {A} esce a controllare, il portone sbatte e non si rientra più."
     ]
    }
   },
@@ -7111,7 +7111,7 @@ window.SG_ASTA_CASASTREGATA = {
      "{A} si nasconde al quadro con la testa nel retino: ora ha la faccia a quadretti."
     ],
     "male": [
-     "La Contessa del quadro ordina «una farfalla gialla». {A} la cerca nel prato, e al buio sono tutte nere."
+     "La Contessa ordina «una farfalla gialla»: {A} la insegue col retino oltre il cancello e non torna."
     ]
    }
   },
@@ -7540,7 +7540,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Davanti al quadro, l'asciugacapelli risucchia una ciocca a {A}: esce riccia come un pompon."
     ],
     "male": [
-     "{A} asciuga la Contessa, il quadro si secca, la villa salta: serve un fusibile, e il negozio è in paese."
+     "{A} asciuga la Contessa, salta la corrente di tutta la villa: esce a cercare un fusibile e non torna."
     ]
    }
   },
@@ -7549,7 +7549,7 @@ window.SG_ASTA_CASASTREGATA = {
    "fantasma": {
     "ok": [
      "Il fantasma del Conte arriva: {A} stende la tovaglia a quadri per terra e lui si siede al picnic.",
-     "{A} sventola la tovaglia a quadri come un torero: il fantasma carica, olé, e finisce nel muro."
+     "{A} sventola la tovaglia a quadri, olé: il fantasma carica e finisce dritto nel muro."
     ],
     "perde": [
      "Il fantasma vede la tovaglia di {A}, la preferisce al suo lenzuolo e se la mette addosso."
@@ -8413,7 +8413,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il fantasma del Conte ruba la calamita di {A} per il suo frigorifero e la porta nel muro."
     ],
     "ferito": [
-     "{A} agita la calamita contro il fantasma, clac, si incolla al termosifone: polso a molla."
+     "{A} agita la calamita contro il fantasma e, clac, resta col polso incollato al termosifone: che male!"
     ],
     "male": [
      "Il fantasma arriva e la calamita sente la nostalgia: tira {A} fino al frigorifero di casa. ¦ C'è il dolce."
@@ -8989,7 +8989,7 @@ window.SG_ASTA_CASASTREGATA = {
      "La mano della Contessa prende le mollette di {A} per fissare la parrucca: tutte, dalla prima all'ultima."
     ],
     "ferito": [
-     "{A} si pinza l'orecchio per stare sveglio davanti al quadro: resta rosso come un pomodorino."
+     "{A} si pinza l'orecchio per non dormire davanti al quadro: resta rosso come un pomodorino."
     ],
     "male": [
      "La Contessa del quadro pinza una manica di {A} al bucato steso: il vento tira, e si vola in giardino."
@@ -9289,7 +9289,7 @@ window.SG_ASTA_CASASTREGATA = {
      "{A} si mette il guscio davanti all'occhio come monocolo per il quadro: resta la riga tonda."
     ],
     "male": [
-     "La Contessa ride del guscio di noce: {A} si offende, lo prende ed esce. ¦ Tutti e due, a testa alta."
+     "La Contessa ride del guscio di noce: {A} si offende, lo prende e lascia la villa a testa alta."
     ]
    }
   },
@@ -9972,8 +9972,8 @@ window.SG_ASTA_CASASTREGATA = {
    },
    "fifa": {
     "ok": [
-     "{A} trema: il domatore parla piano come a un gattino, gratta la testa e la fifa fa le fusa.",
-     "Il domatore fa saltare a {A} un cerchio immaginario con applauso finale: chi è così bravo non trema."
+     "Il domatore parla a {A} piano come a un gattino, con due grattini, e la fifa fa le fusa.",
+     "Il domatore fa saltare a {A} un cerchio immaginario, con applauso finale: la fifa è sparita."
     ],
     "scappa": [
      "Il domatore vede {A} tremare e trema anche lui, che ha paura solo dei fantasmi: torna dai suoi leoni."
@@ -10716,7 +10716,7 @@ window.SG_ASTA_CASASTREGATA = {
    "tag": "r",
    "passi": {
     "ok": [
-     "Passi in soffitta: la principessa sale sul corrimano al contrario. Era un topo che balla: {A} chiede il bis.",
+     "La principessa sale sul corrimano e scopre che i passi erano un topo ballerino: {A} chiede il bis.",
      "Passi in soffitta: la principessa lancia la scarpetta nella botola. {A} sente un «Ahi», e poi silenzio."
     ],
     "scappa": [
@@ -10741,7 +10741,7 @@ window.SG_ASTA_CASASTREGATA = {
      "{A} trema: la principessa insegna il salto del coraggio, giù dal divano. Coraggio sì, ginocchio no."
     ],
     "male": [
-     "{A} trema: la principessa dice «Aria fresca!» e propone una corsa fino al suo castello. ¦ Colazione inclusa."
+     "La principessa grida «Aria fresca!» e trascina {A} di corsa fino al suo castello."
     ]
    }
   },
@@ -11032,7 +11032,7 @@ window.SG_ASTA_CASASTREGATA = {
      "A {A} battono i denti: la trapezista dondola sulla trave e saluta con un piede. Coraggio tornato."
     ],
     "scappa": [
-     "La trapezista vede le mani di {A} tremare, capisce che non sarà mai un portatore e lascia la villa."
+     "La trapezista vede le mani di {A} tremare: con quelle non si fa il numero, e lascia la villa."
     ],
     "ferito": [
      "{A} trema: la trapezista propone un giro sull'altalena, triplo salto. Paura passata, pancia sottosopra."
@@ -11626,7 +11626,7 @@ window.SG_ASTA_CASASTREGATA = {
      "L'infermiera prepara a {A} un latte e miele in una tazza da ospedale: al secondo sorso la fifa sparisce."
     ],
     "scappa": [
-     "L'infermiera sente di un fantasma col raffreddore più grave di {A}: prende la borsa e va da lui per sempre."
+     "L'infermiera sente di un fantasma col raffreddore, più grave della fifa di {A}: va da lui per sempre."
     ],
     "ferito": [
      "L'infermiera dà a {A} un cucchiaio di sciroppo antififa amarissimo: la paura passa, la smorfia resta."
@@ -12109,7 +12109,7 @@ window.SG_ASTA_CASASTREGATA = {
      "In soffitta il procione trova una dispensa di panettoni: si chiude dentro e tanti saluti, {A}."
     ],
     "ferito": [
-     "Passi in soffitta: il procione rovescia un secchio dalla botola, e a {A} resta una buccia di banana in testa."
+     "Il procione rovescia un secchio dalla botola e prende {A} dritto in testa: che bernoccolo."
     ],
     "male": [
      "Ai passi il procione scappa dalla finestra con la borsa di {A}: inseguimento nell'orto, e la villa resta là."
@@ -12828,7 +12828,7 @@ window.SG_ASTA_CASASTREGATA = {
    "tag": "",
    "passi": {
     "ok": [
-     "Il criceto rotola in soffitta nella palla: chi pesta crede sia un mostro e scappa: {A} fa il tifo.",
+     "Il criceto rotola in soffitta nella palla: chi pesta lo crede un mostro e scappa, mentre {A} fa il tifo.",
      "Passi in soffitta: il criceto sparge semini sulla scala, chi scende scivola e risale offeso. {A} ride."
     ],
     "scappa": [
@@ -13927,7 +13927,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Passi in soffitta: l'amico freddoloso si spaventa e mette le mani nel collo di {A}. Mani di marmo: brividi."
     ],
     "male": [
-     "Passi in soffitta: «A casa mia c'è la stufa», dice l'amico freddoloso. {A} ci pensa un secondo solo."
+     "«A casa mia c'è la stufa», dice l'amico freddoloso: {A} ha già le scarpe in mano e lo segue."
     ]
    },
    "fifa": {
@@ -14272,7 +14272,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Il burattino consola {A} dandogli una nasata di legno: paura via, bozzo sulla fronte."
     ],
     "male": [
-     "{A} trema: «È già mattina, si può uscire», dice il burattino. Il naso cresce, ma la porta è già chiusa."
+     "«È mattina, si può uscire», dice il burattino: {A} esce, il portone si chiude ed è ancora notte."
     ]
    }
   },
@@ -14733,7 +14733,7 @@ window.SG_ASTA_CASASTREGATA = {
      "La bambola suona il campanello del maggiordomo accanto a {A} per un'ora: adesso ogni parola fa «drin»."
     ],
     "male": [
-     "La bambola scambia {A} per il maggiordomo e ordina la spesa: si esce col cestino, e il negozio apre all'alba."
+     "La bambola ordina a {A} la spesa: si esce col cestino, e il negozio apre solo all'alba."
     ]
    },
    "finale": [
@@ -15267,7 +15267,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Sale qualcosa: {A} timbra «respinto» su un foglio sotto la porta e il mostro, mortificato, torna giù."
     ],
     "perde": [
-     "La cosa della cantina gira la rotella e apre: lo studio era di suo zio. {A} chiede permesso ed esce."
+     "La cosa della cantina apre la cassaforte: lo studio era di suo zio, e {A} deve cedere la poltrona."
     ],
     "ferito": [
      "Arriva la cosa della cantina, {A} chiude la porta blindata, ma il pollice era ancora fuori."
@@ -15378,7 +15378,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Sale la cosa della cantina: {A} apre con parrucca e nasone, «Tocca a te, in scena!». Quella è timida, e fugge."
     ],
     "perde": [
-     "La cosa della cantina ha uno spettacolo tra dieci minuti: il camerino serve a lei, e {A} esce."
+     "La cosa della cantina va in scena tra dieci minuti: il camerino serve a lei, e {A} deve cambiare stanza."
     ],
     "ferito": [
      "Bussa la cosa della cantina, {A} si nasconde nella cipria: starnuti a raffica, e rosa."
@@ -15390,7 +15390,7 @@ window.SG_ASTA_CASASTREGATA = {
    "bambola": {
     "ok": [
      "La bambola entra in camerino e {A} le fa le trecce davanti allo specchio: lei resta lì a rimirarsi.",
-     "La bambola bussa, {A} dice «cinque minuti!» come una diva e lei aspetta seduta fuori per ore."
+     "La bambola bussa, {A} strilla «cinque minuti!» da dietro la porta e lei aspetta seduta per ore."
     ],
     "perde": [
      "La bambola si prende il camerino e ci scrive sopra «Stella»: {A} non ha più un posto."
@@ -15489,7 +15489,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Sale qualcosa dalle scale: {A} intona una marcetta sul tamburo e il mostro marcia dritto in cantina."
     ],
     "perde": [
-     "Il mostro della cantina prende il violino e fa un concerto: la stanza di {A} è piena di ospiti."
+     "Il mostro fa un concerto col violino: la stanza si riempie di spettatori e {A} non ci sta più."
     ],
     "ferito": [
      "Per scappare dalla cosa della cantina {A} inciampa nella batteria: BONG, e le orecchie suonano ancora."
@@ -15615,7 +15615,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Dalla botola {A} fa ondeggiare il tappeto: la bambola crede che sia il mare e va a mettersi il costume."
     ],
     "perde": [
-     "La bambola arrotola il tappeto per fare pulizia: la botola di {A} ora ha anche il cartello."
+     "La bambola arrotola il tappeto per le pulizie: la botola di {A} resta lì, scoperta e inutile."
     ],
     "ferito": [
      "Con la bambola che cammina sopra, {A} aspira la polvere del tappeto e starnutisce a raffica."
@@ -15833,7 +15833,7 @@ window.SG_ASTA_CASASTREGATA = {
    },
    "bambola": {
     "ok": [
-     "La bambola cerca {A}, che la vede arrivare dal periscopio e spegne la luce: per lei è un grosso bidone.",
+     "{A} vede la bambola dal periscopio e spegne la luce: lei pensa a un vecchio bidone e se ne va.",
      "La bambola vuole comandare: {A} le dà il berretto da capitano, e lei ordina «Tutti a nanna». Obbedisce lei."
     ],
     "perde": [
@@ -16181,7 +16181,7 @@ window.SG_ASTA_CASASTREGATA = {
    },
    "finale": [
     "Il sole entra dai finestrini del vagone: {A} si stira sul sedile e annuncia «capolinea: vittoria».",
-    "All'alba il capotreno di turno è {A}, che fischia la fine della notte: ha vinto."
+    "All'alba {A} fischia dal vagone la fine della notte, col berretto in testa: ha vinto."
    ]
   },
   "Stanza dei Gomitoli": {
@@ -16758,7 +16758,7 @@ window.SG_ASTA_CASASTREGATA = {
    },
    "bambola": {
     "ok": [
-     "La bambola entra, trova il tè pronto coi peluche e {A} fa il cameriere: lei è al settimo cielo.",
+     "La bambola entra, trova il tè pronto coi peluche e {A} che serve i biscotti: lei è al settimo cielo.",
      "La bambola cerca tra i pupazzi: {A} si mette un naso rosso e lei crede sia un clown di pezza."
     ],
     "perde": [
@@ -16891,7 +16891,7 @@ window.SG_ASTA_CASASTREGATA = {
    "tag": "",
    "cantina": {
     "ok": [
-     "Il mostro della cantina vede {A} nella cesta, lo crede un cagnolino e gli lancia un biscotto.",
+     "Il mostro della cantina sbircia nella cesta, ci crede un cagnolino e lascia a {A} un biscotto.",
      "Sale qualcosa dalla cantina: {A} nella cesta fa un «bau» profondo e il mostro, che ha paura dei cani, fila."
     ],
     "perde": [
@@ -17117,10 +17117,10 @@ window.SG_ASTA_CASASTREGATA = {
      "Sale qualcosa dalle scale: {A} fa tintinnare le tazzine nella credenza, e la cosa scappa per paura di rompere."
     ],
     "perde": [
-     "Le botti della cantina urtano la credenza: cocci ovunque e {A} scappa via con un piattino in testa."
+     "Le botti urtano la credenza: cocci ovunque e {A} resta senza riparo, con un piattino in testa."
     ],
     "ferito": [
-     "Con la cosa della cantina alle calcagna, {A} si infila nella credenza e la zuccheriera fa da cappello."
+     "Con la cosa alle calcagna {A} si tuffa nella credenza: la zuccheriera fa da cappello e da bernoccolo."
     ],
     "male": [
      "Sale la cosa della cantina e nella credenza squilla il telefono: è la nonna di {A}. «A casa, subito.»"
@@ -17623,7 +17623,7 @@ window.SG_ASTA_CASASTREGATA = {
     ]
    },
    "finale": [
-    "Il sole illumina la criniera di pietra: {A} esce dalla pancia del cavallo come un eroe. Ha vinto!",
+    "Il sole illumina la criniera di pietra: {A} esce dalla pancia del cavallo e saluta la folla. Ha vinto!",
     "All'alba lo sportello del cavallo si apre e {A} salta giù tra gli applausi: scommessa vinta."
    ]
   },
@@ -18264,7 +18264,7 @@ window.SG_ASTA_CASASTREGATA = {
      "Sale qualcosa: {A} si accartoccia nel cesto, fa «crr crr» come carta viva e il mostro scappa."
     ],
     "perde": [
-     "La cosa della cantina ha segnato tre canestri di fila e vuole il cesto come premio: {A} esce."
+     "La cosa della cantina ha fatto tre canestri di fila e vince il cesto: {A} resta senza nascondiglio."
     ],
     "ferito": [
      "Arriva la cosa della cantina, {A} si infila nel cesto a testa in giù: esce coi coriandoli nei capelli."
@@ -18396,12 +18396,12 @@ window.SG_ASTA_CASASTREGATA = {
      "La bambola spinge la porta forte e {A} prende un colpo sul ginocchio: ora saltella."
     ],
     "male": [
-     "La bambola lascia tutto aperto e c'è corrente: a {A} viene un raffreddore da letto di casa."
+     "La bambola lascia tutto aperto e c'è corrente: {A} starnutisce e va a curarsi nel letto di casa."
     ]
    },
    "finale": [
     "Il sole entra da fuori: {A} esce da dietro la porta, allarga le braccia e ha vinto.",
-    "È mattina: {A} chiude la porta alle spalle e saluta gli amici con un sorriso da campione."
+    "È mattina: {A} chiude la porta alle spalle e saluta gli amici: la scommessa è vinta."
    ]
   },
   "Frigorifero": {
@@ -19170,7 +19170,7 @@ window.SG_ASTA_CASASTREGATA = {
      "La bambola vuole tutti i calzini per i suoi pupazzi: {A} resta in un sacco vuoto, che si vede benissimo."
     ],
     "ferito": [
-     "La bambola tira il cordino del sacco e {A} i capelli restano fuori: un ciuffo da ananas."
+     "La bambola tira il cordino del sacco e a {A} restano fuori i capelli: un ciuffo da ananas."
     ],
     "male": [
      "La bambola butta un calzino puzzolente nel sacco: {A} scappa per la puzza fino a casa sua."
@@ -20414,7 +20414,7 @@ window.SG_ASTA_MONDI.casastregata = {
   },
   "ok": "✅ {n} se la cava",
   "cura": "💚 {n} torna in forma",
-  "male": "🏡 {n} lascia la villa",
+  "male": "🏡 {n} perde la scommessa",
   "ferito": "😨 Che spavento per {n}",
   "scappa": "👋 Il compagno se ne va",
   "perde": {
@@ -20427,7 +20427,7 @@ window.SG_ASTA_MONDI.casastregata = {
   "feritoIcona": "😨",
   "vivi": [
    "👻",
-   "nella villa"
+   "in gara"
   ],
   "alba": "🌅 Sorge il sole",
   "vince": "🏆 {n} arriva all'alba!",
@@ -20441,9 +20441,9 @@ window.SG_ASTA_MONDI.casastregata = {
    "protezione": "Senza protezione"
   },
   "classifica": {
-   "vince": "🌅 Arriva all'alba",
+   "vince": "🌅 Vince la scommessa",
    "terra": "🥈 A un passo dall'alba",
-   "fuori": "🏡 Fuori dalla villa · "
+   "fuori": "🏡 Scommessa persa · "
   },
   "chi": "👻 Chi arriva all'alba?",
   "aCheSiamo": "👻 il racconto: chi arriva all'alba?",
