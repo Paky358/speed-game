@@ -9,13 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 802,
+    v: 803,
     data: "25 dicembre 2026",
     titolo: "🏎️ L'Asta: 100 carte per ogni round anche nella Scuderia",
     descrizione: [
       "La Scuderia passa da 260 a 400 carte: 100 piloti, 100 accessori, 100 persone ai box e 100 sponsor.",
       "Arrivano l'astronauta e la sposa in ritardo, la turbina supplementare e la paperella di gomma, l'artificiere e il maestro di yoga, la casa cinematografica e il rifugio dei gatti.",
       "Ogni carta nuova ha le sue frasi nel racconto della gara."
+    ]
+  },
+  {
+    v: 802,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: storie più chiare",
+    descrizione: [
+      "Quasi 200 frasi delle carte nuove riscritte: adesso si capisce subito che cosa succede e che cosa fa ogni oggetto.",
+      "Le carte e le regole restano le stesse."
     ]
   },
   {
