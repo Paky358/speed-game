@@ -92,6 +92,7 @@ Partite vere a ×1: ospite appena arrivato, online in 3, 4 e 8, stesso telefono 
 - Decimo blocco (24 dic, sera): da 1.867 a 1.898, 45 scritte in due gruppi (Italia; scienza, invenzioni e animali), 31 tenute. Le fonti: `D:/SG-balla-frasi/tenute-WAWB.json`.
 - Undicesimo blocco (24 dic, sera): da 1.898 a 1.942, 51 scritte in due gruppi (scienza e animali; invenzioni e prodotti), 44 tenute. Italia lasciata ferma: le notizie buone scarseggiano. Le fonti: `D:/SG-balla-frasi/tenute-WCWD.json`.
 - Dodicesimo blocco (24 dic, sera): da 1.942 a 1.984, 66 scritte in due gruppi (scienza, animali e piante; invenzioni e prodotti), 42 tenute. Giro finito: sotto le 2.000 apposta, per non tenere notizie deboli. Le fonti: `D:/SG-balla-frasi/tenute-WEWF.json`.
+- Tredicesimo blocco (25 dic, notte): da 1.984 a 2.008, 32 scritte in due gruppi (scienza e animali; invenzioni e prodotti), 24 tenute. Giro chiuso. Le fonti: `D:/SG-balla-frasi/tenute-WGWH.json`.
 - Con «più di», «almeno», «fino a» davanti a un numero, una balla più bassa diventa vera: si scrive «circa» (corrette le statue del Duomo e i koala).
 
 ## 🇬🇧 Le notizie in inglese, SPENTE (24 dicembre 2026)

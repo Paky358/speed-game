@@ -9,6 +9,26 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 798,
+    data: "25 dicembre 2026",
+    titolo: "🧟 L'Asta: 100 carte per ogni round contro gli zombie",
+    descrizione: [
+      "Sopravvivenza Zombie passa da 264 a 400 carte: 100 armi, 100 rifugi, 100 trasporti e 100 compagni.",
+      "Arrivano le trappole per orsi e la baguette rafferma, la funivia ferma a metà montagna e l'armadio a due ante, il monster truck e il pedalò a forma di cigno, il falconiere e il criceto.",
+      "Ogni carta nuova ha le sue frasi nella storia, e due carte simili non escono più nello stesso round, finché ce ne sono altre."
+    ]
+  },
+  {
+    v: 797,
+    data: "25 dicembre 2026",
+    titolo: "🤥 La Balla Colossale supera le 2.000 notizie!",
+    descrizione: [
+      "Altre 24 notizie vere ma incredibili: in tutto adesso sono 2.008.",
+      "Dalla gara tra le automobiline più piccole del mondo alla lavatrice che faceva anche un altro mestiere in cucina.",
+      "Per ogni notizia è stata aperta la pagina di una fonte."
+    ]
+  },
+  {
     v: 796,
     data: "24 dicembre 2026",
     titolo: "🤥 La Balla Colossale: altre 42 notizie",
